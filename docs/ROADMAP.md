@@ -40,8 +40,8 @@ the other cusp. Ramanujan's `τ(n) ≡ σ₁₁(n) (mod 691)` is the level-one c
 
 | Stage | Result | Needs | Size |
 |---|---|---|---|
-| **C1** | *Propagation*: two multiplicative sequences with the same Hecke recursion that agree modulo 𝔭 at every prime agree modulo 𝔭 at every n (with the bad-prime case `c(p^r) = c(p)^r`) | nothing beyond Mathlib | small; first result |
-| **C2** | *Ramanujan's family at level one*: for k = 12, 16, 18, 20, 22, 26 (where S_k has dimension 1), the normalised cusp form Δ·E_{k−12} has coefficients ≡ σ_{k−1}(n) modulo 691, 3617, 43867, 283·617, 131·593, 657931 (the primes in the numerator of B_k / 2k) | Mathlib's level-one Sturm bound and dimension formula, exact identities in M_k, integrality; same method as `Tau691.lean` | medium; one theorem, six instances |
+| **C1** | *Propagation*: two multiplicative sequences with the same Hecke recursion that agree modulo 𝔭 at every prime agree modulo 𝔭 at every n (with the bad-prime case `c(p^r) = c(p)^r`) | nothing beyond Mathlib | **done 27 Oct 2026**: `Workshop/HeckePropagation`, comparator passes |
+| **C2** | *Ramanujan's family at level one*: for k = 12, 16, 18, 20, 22, 26 (where S_k has dimension 1), the normalised cusp form Δ·E_{k−12} has coefficients ≡ σ_{k−1}(n) modulo 691, 3617, 43867, 283·617, 131·593, 657931 (the primes in the numerator of B_k / 2k) | Mathlib's level-one Sturm bound and dimension formula, exact identities in M_k, integrality; same method as `Tau691.lean` | **done 27 Oct 2026**: `Workshop/RamanujanCongruences`, comparator passes |
 | **C3** | *Hecke at level one*: E_k and Δ·E_{k−12} are Hecke eigenforms; with C1, the C2 congruences read as congruences of eigenvalues at the primes | TauCeti (T_p, Mordell) | medium; needs TauCeti pinned |
 | **C4** | *11.4.a.a*: build it in M_4(Γ₀(11)) from η²(τ)η²(11τ) and E₂(τ) − 11E₂(11τ); prove a(2) = 1 + √3 and the congruence mod (61, √3 − 8) | η's transformation law (missing), TauCeti's Sturm bound at Γ₀(11) (bound 4), integrality at 𝔭 | large; the headline |
 

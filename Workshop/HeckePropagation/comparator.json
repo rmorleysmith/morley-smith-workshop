@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Workshop.HeckePropagation.Challenge",
+  "solution_module": "Workshop.HeckePropagation.Solution",
+  "theorem_names": ["HeckePropagation.congr_of_prime", "HeckePropagation.sigma_recursion"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

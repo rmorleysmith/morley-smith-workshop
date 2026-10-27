@@ -33,14 +33,14 @@ sources:
 
 related_formalizations:
   - id: "https://github.com/rmorleysmith/fugue-formal/tree/v1.0.0"
-    relationship: "ports"
+    relationship: "adapts"
     note: "Fugue/LeibnizL.lean (Lean v4.34.1), ported to Lean v4.35.0 and the module system."
 
 status:
   scope: "Fully proved."
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms: []
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
 
 automation:
   methods:

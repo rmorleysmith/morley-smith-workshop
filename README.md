@@ -20,7 +20,8 @@ idea (private notes)  →  Workshop/<Name>/ (here, private)  →  public results
 3. **Prove it.** Put definitions and lemmas in `Basic.lean` (and more files if needed).
 4. **Connect them.** Restate the theorem word for word in `Solution.lean` and prove it from
    `Basic.lean`. List its name in `comparator.json`.
-5. **Check it.** `scripts/check.sh` builds everything and runs the comparator on every result.
+5. **Check it.** `scripts/check.sh` builds everything, runs the comparator on every result and
+   checks every `formalization.yaml` against the v0.4 schema.
    A result passes when its Solution proves exactly the Challenge's statement using only Lean's
    three standard axioms. The same check runs on GitHub on every push.
 6. **Describe it.** Fill in `formalization.yaml`: what it says in words, sources, what was
@@ -32,6 +33,8 @@ idea (private notes)  →  Workshop/<Name>/ (here, private)  →  public results
 | Result | Statement | Status |
 |---|---|---|
 | [`Leibniz`](Workshop/Leibniz) | `L(1, χ₋₄) = π/4` | comparator passes; pilot, already public in fugue-formal |
+| [`HeckePropagation`](Workshop/HeckePropagation) | sequences with the same Hecke recursion that agree mod `I` at the primes agree mod `I` everywhere; `σ_k` obeys the recursion | comparator passes (roadmap C1) |
+| [`RamanujanCongruences`](Workshop/RamanujanCongruences) | for `k = 12, 16, 18, 20, 22, 26`, the cusp form `Δ E₄^a E₆^b` has coefficients `≡ σ_{k−1}(n)` mod 691, 3617, 43867, 283·617, 131·593, 657931 | comparator passes (roadmap C2) |
 
 Next: the Hecke and congruence track (C1–C4), planned in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 

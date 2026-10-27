@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Build everything, then run Lean's comparator on every result.
 # A result passes when its Solution proves exactly the Challenge's statements,
-# using only propext, Classical.choice and Quot.sound.
+# using only propext, Classical.choice and Quot.sound, and every formalization.yaml
+# matches the v0.4 schema.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 lake build
@@ -14,4 +15,5 @@ for cfg in Workshop/*/comparator.json; do
     echo "FAIL  $name"; status=1
   fi
 done
+python3 scripts/validate-yaml.py || status=1
 exit $status
