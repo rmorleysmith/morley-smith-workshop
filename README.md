@@ -1,0 +1,54 @@
+# Workshop — new formal results (private)
+
+This is the private workspace for new Lean results. Each result lives in its own folder, is
+stated separately from its proof, and is checked by Lean's comparator exactly as the
+[Palomar registry](https://palomar-registry.org/) checks submissions. When a result is finished
+it is **promoted**: copied to the public results repository, released with a DOI, and, if it is
+research-level, submitted to Palomar. Nothing here is public until it is promoted.
+
+Lean `v4.35.0`, Mathlib `v4.35.0`, every file in the module system.
+
+## How a result moves
+
+```
+idea (private notes)  →  Workshop/<Name>/ (here, private)  →  public results repo  →  release + DOI  →  Palomar
+```
+
+1. **Start it.** `scripts/new-result.sh Name` creates `Workshop/Name/` from the template.
+2. **State it.** Write the theorem in `Challenge.lean`, using only Mathlib definitions, with
+   `sorry` as the proof. Keep it short: this is what a reader checks to know what was proved.
+3. **Prove it.** Put definitions and lemmas in `Basic.lean` (and more files if needed).
+4. **Connect them.** Restate the theorem word for word in `Solution.lean` and prove it from
+   `Basic.lean`. List its name in `comparator.json`.
+5. **Check it.** `scripts/check.sh` builds everything and runs the comparator on every result.
+   A result passes when its Solution proves exactly the Challenge's statement using only Lean's
+   three standard axioms. The same check runs on GitHub on every push.
+6. **Describe it.** Fill in `formalization.yaml`: what it says in words, sources, what was
+   original, how AI was used, what is not covered. Palomar requires this file.
+7. **Promote it** when you are ready to make it public.
+
+## Results
+
+| Result | Statement | Status |
+|---|---|---|
+| [`Leibniz`](Workshop/Leibniz) | `L(1, χ₋₄) = π/4` | comparator passes; pilot, already public in fugue-formal |
+
+## Layout
+
+```
+Workshop/<Name>/Basic.lean        definitions and proofs
+Workshop/<Name>/Challenge.lean    the statement only (with sorry)
+Workshop/<Name>/Solution.lean     the statement again, proved from Basic
+Workshop/<Name>/comparator.json   which theorems the comparator checks
+Workshop/<Name>/formalization.yaml  the description Palomar requires
+template/                         what new-result.sh copies
+scripts/check.sh                  build + comparator on every result
+docs/WHERE-THINGS-GO.md           Mathlib, Physlib, formal-conjectures, Palomar: what goes where
+```
+
+## How AI is used
+
+The ideas are Richard Morley-Smith's. Claude, through Claude Code, helps formalise them in Lean
+and write out the working. Correctness does not rely on trusting the AI: the Lean kernel checks
+every proof, and the comparator checks that each proof matches its stated theorem using only
+the standard axioms. Each result's `formalization.yaml` records how AI was used for it.

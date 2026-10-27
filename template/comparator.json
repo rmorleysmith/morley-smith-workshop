@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Workshop.__NAME__.Challenge",
+  "solution_module": "Workshop.__NAME__.Solution",
+  "theorem_names": ["__NAME__.main"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

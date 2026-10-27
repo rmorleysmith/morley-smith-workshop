@@ -1,0 +1,76 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "L(1, χ₋₄) = π/4: Leibniz's series as a Dirichlet L-value"
+  description: >-
+    The Dirichlet L-function of the non-trivial character modulo 4, evaluated at s = 1, equals
+    π/4. The proof pairs the terms of the Dirichlet series, identifies the paired series with
+    Leibniz's alternating series for arctan 1 (Mathlib's Real.tendsto_sum_pi_div_four), and
+    passes from Re s > 1 to s = 1 by continuity of the L-function, which is entire for a
+    non-trivial character.
+  authors:
+    - "Richard Morley-Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Richard Morley-Smith"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11M06", "11A25"]
+
+sources:
+  - title: "Introduction to Analytic Number Theory"
+    authors:
+      - "T. M. Apostol"
+    id: "Springer Undergraduate Texts in Mathematics (1976)"
+    type: "book"
+    location: "Chapter 6, Dirichlet L-functions"
+    relationship: "independently-proves"
+    note: "Classical result; the Lean proof follows the standard pairing argument rather than a particular text."
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/rmorleysmith/fugue-formal/tree/v1.0.0"
+    relationship: "ports"
+    note: "Fugue/LeibnizL.lean (Lean v4.34.1), ported to Lean v4.35.0 and the module system."
+
+status:
+  scope: "Fully proved."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The author directed the work; Claude, through Claude Code, wrote and checked the Lean
+        proof and the port, and the Lean kernel and Comparator verified the result.
+      cost:
+        wall_time: "under one hour for the port"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  spend_usd: "not tracked"
+  notes: >-
+    Statement audited against Apostol Ch. 6. The Challenge uses only Mathlib definitions
+    (DirichletCharacter.LFunction, ZMod.χ₄).
+
+fidelity:
+  divergences: "none"
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Not independently reviewed."
+
+alignment:
+  namespace: "Leibniz"
+  statements:
+    - source: "L(1, χ₋₄) = π/4 (Leibniz)"
+      lean: "Leibniz.LFunction_chi4_one"
+      module: "Workshop.Leibniz.Challenge"
+      status: "proved"

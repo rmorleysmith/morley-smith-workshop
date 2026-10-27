@@ -1,0 +1,57 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "__NAME__"
+  description: >-
+    One paragraph: the statement in words, and the route of the proof.
+  authors:
+    - "Richard Morley-Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Richard Morley-Smith"
+
+classification:
+  arxiv: ["math.NT"]          # one or two arXiv categories
+  msc2020: ["11-00"]          # one to eight MSC2020 codes
+
+sources: []                   # each with title, authors, id, type, relationship (formalizes / adapts / independently-proves / background)
+
+related_formalizations: []
+
+status:
+  scope: "What is fully proved, what is not, and any extra hypotheses."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The author directed the work; Claude, through Claude Code, wrote and checked the Lean
+        proofs, and the Lean kernel and Comparator verified the result.
+      cost:
+        wall_time: "unknown"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  spend_usd: "not tracked"
+  notes: "How the statement was checked against its sources."
+
+fidelity:
+  divergences: "none"
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Not independently reviewed."
+
+alignment:
+  namespace: "__NAME__"
+  statements:
+    - source: "Where the statement comes from"
+      lean: "__NAME__.main"
+      module: "Workshop.__NAME__.Challenge"
+      status: "proved"

@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Workshop.Leibniz.Challenge",
+  "solution_module": "Workshop.Leibniz.Solution",
+  "theorem_names": ["Leibniz.LFunction_chi4_one"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
