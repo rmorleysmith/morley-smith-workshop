@@ -33,6 +33,8 @@ idea (private notes)  →  Workshop/<Name>/ (here, private)  →  public results
 |---|---|---|
 | [`Leibniz`](Workshop/Leibniz) | `L(1, χ₋₄) = π/4` | comparator passes; pilot, already public in fugue-formal |
 
+Next: the Hecke and congruence track (C1–C4), planned in [`docs/ROADMAP.md`](docs/ROADMAP.md).
+
 ## Layout
 
 ```
@@ -43,7 +45,9 @@ Workshop/<Name>/comparator.json   which theorems the comparator checks
 Workshop/<Name>/formalization.yaml  the description Palomar requires
 template/                         what new-result.sh copies
 scripts/check.sh                  build + comparator on every result
-docs/WHERE-THINGS-GO.md           Mathlib, Physlib, formal-conjectures, Palomar: what goes where
+docs/WHERE-THINGS-GO.md           Mathlib, Physlib, TauCeti, formal-conjectures, Palomar: what goes where
+docs/ROADMAP.md                   the Hecke and congruence track
+scripts/explore/                  numerical checks behind planned results
 ```
 
 ## How AI is used

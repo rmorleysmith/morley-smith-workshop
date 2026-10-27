@@ -1,0 +1,57 @@
+# Roadmap: the Hecke and congruence track
+
+Written 27 October 2026. Private. The question it answers: how does the 11.4.a.a congruence fit
+with Hecke operators and the Hecke recursion at the primes?
+
+## The picture
+
+A Hecke eigenform is a tune made from its prime notes. Its Fourier coefficients satisfy, at each
+good prime p,
+
+    c(p^{r+2}) = c(p) · c(p^{r+1}) − χ(p) p^{k−1} · c(p^r),    c(mn) = c(m) c(n) when gcd(m, n) = 1,
+
+so the values c(p) at the primes decide every c(n). Two eigenforms of the same weight and level
+obey the *same* recursion. So if their prime values agree modulo some prime ideal 𝔭, every value
+agrees modulo 𝔭: the congruence is born at the primes and the recursion carries it everywhere.
+
+11.4.a.a is the example (checked exactly for n < 150 by `scripts/explore/level11_congruence.py`):
+`a(2) = 1 + √3`, `a(p) ≡ 1 + p³` for p ≠ 11, and at the bad prime `a(11) = −11 ≡ 11³ (mod 61)`.
+That gives `a(n) ≡ σ₃(n) − σ₃(n/11) (mod (61, √3 − 8))` for every n. The modulus is itself a
+prime-level fact: 61 divides 11⁴ − 1 = 14640, the size of the Eisenstein series' constant term at
+the other cusp. Ramanujan's `τ(n) ≡ σ₁₁(n) (mod 691)` is the level-one case of the same story.
+
+## What already exists (do not rebuild)
+
+- **Mathlib v4.35** (our pin): level-one Sturm bound (`ModularForm.sturm_bound_levelOne`),
+  dimension formula, `E_k` q-expansions, Δ, norm and trace maps between levels, Dedekind η
+  (definition, no transformation law).
+- **[TauCeti](https://github.com/TauCetiProject/TauCeti)** (Lean FRO and Mathlib Initiative;
+  Apache-2.0; AI-written, human roadmaps; tracks Mathlib master, Lean v4.36.0-rc1):
+  Hecke operators T_p at every level, with the coefficient recurrence
+  `a_m(T_p f) = a_{pm}(f) + χ(p) p^{k−1} a_{m/p}(f)` (`HeckeSlash/Recurrence.lean`); Δ as a full
+  Hecke eigenform with multiplicative τ and the prime-power recurrence, i.e. Mordell's theorem
+  (`LevelOne/DiscriminantEigenform.lean`); eigenforms built from prime eigenvalues
+  (`Newforms/EigenFromPrimes.lean`); the Sturm bound for every finite-index subgroup
+  (`SturmBound.lean`); newforms; the parity lemma `χ(−1) = (−1)^k` (`Parity.lean`).
+- **Not found in either** (search of 27 October 2026): congruences *between* forms modulo a
+  prime, Ramanujan-type or Eisenstein. That is the gap this track fills.
+
+## Stages
+
+| Stage | Result | Needs | Size |
+|---|---|---|---|
+| **C1** | *Propagation*: two multiplicative sequences with the same Hecke recursion that agree modulo 𝔭 at every prime agree modulo 𝔭 at every n (with the bad-prime case `c(p^r) = c(p)^r`) | nothing beyond Mathlib | small; first result |
+| **C2** | *Ramanujan's family at level one*: for k = 12, 16, 18, 20, 22, 26 (where S_k has dimension 1), the normalised cusp form Δ·E_{k−12} has coefficients ≡ σ_{k−1}(n) modulo 691, 3617, 43867, 283·617, 131·593, 657931 (the primes in the numerator of B_k / 2k) | Mathlib's level-one Sturm bound and dimension formula, exact identities in M_k, integrality; same method as `Tau691.lean` | medium; one theorem, six instances |
+| **C3** | *Hecke at level one*: E_k and Δ·E_{k−12} are Hecke eigenforms; with C1, the C2 congruences read as congruences of eigenvalues at the primes | TauCeti (T_p, Mordell) | medium; needs TauCeti pinned |
+| **C4** | *11.4.a.a*: build it in M_4(Γ₀(11)) from η²(τ)η²(11τ) and E₂(τ) − 11E₂(11τ); prove a(2) = 1 + √3 and the congruence mod (61, √3 − 8) | η's transformation law (missing), TauCeti's Sturm bound at Γ₀(11) (bound 4), integrality at 𝔭 | large; the headline |
+
+## Choices to make before C3
+
+- **Depend on TauCeti, or not.** It tracks Mathlib master and moves hourly; we would pin one
+  commit and its matching Mathlib in a separate Lake package. Palomar requires the *Challenge*
+  to import only Lean core and Mathlib, and every statement above can be written that way; only
+  the proofs would use TauCeti.
+- **Contribute upstream instead.** TauCeti's code is AI-written, but its roadmaps are written
+  and reviewed by humans in [TauCetiRoadmap](https://github.com/TauCetiProject/TauCetiRoadmap).
+  A roadmap for "congruences between modular forms" (C1–C4, plus a mod-ℓ Sturm bound) is a way
+  for the author to direct work there, credited.
