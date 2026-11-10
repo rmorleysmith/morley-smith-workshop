@@ -23,6 +23,16 @@ classification:
   msc2020: ["11F33", "11F25", "11A25"]
 
 sources:
+  - title: "Congruences between multiplicative Hecke sequences are decided at the primes"
+    type: "folklore"
+    relationship: "independently-proves"
+    note: >-
+      Deducing a congruence at every n from congruences at the primes, through multiplicativity
+      and the Hecke recursion, is a standard step in the literature on congruences between
+      modular forms. No particular text was followed; the general statement for an arbitrary
+      commutative ring and ideal was written for this formalisation.
+    license: "unknown"
+    author_endorsement: "n/a"
   - title: "A Course in Arithmetic"
     authors:
       - "J.-P. Serre"
@@ -62,18 +72,17 @@ automation:
       models: ["Claude (Anthropic)"]
       framework: "Claude Code"
       tool_setup: >-
-        The author proposed reading the 11.4.a.a congruence through the Hecke recursion at the
-        primes; Claude, through Claude Code, chose the general statement, wrote and checked the
-        Lean proofs, and the Lean kernel and Comparator verified the result.
+        The author proposed studying congruences between modular forms through the Hecke
+        recursion at the primes; Claude, through Claude Code, chose the general statement, wrote
+        and checked the Lean proofs, and the Lean kernel and Comparator verified the result.
       cost:
         wall_time: "under one hour"
         spend_usd: "not tracked"
         hardware: "local machine"
   spend_usd: "not tracked"
   notes: >-
-    The motivating case was checked numerically first: for the newform 11.4.a.a and
-    (E₄(τ) − E₄(11τ))/240, exact arithmetic in Q(√3) for n < 150
-    (scripts/explore/level11_congruence.py).
+    Ramanujan's τ(n) ≡ σ₁₁(n) (mod 691), proved in the companion entry RamanujanCongruences, has
+    this shape with w(p) = p¹¹ on both sides.
 
 fidelity:
   divergences: "none"

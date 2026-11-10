@@ -15,7 +15,10 @@ classification:
   arxiv: ["math.NT"]          # one or two arXiv categories
   msc2020: ["11-00"]          # one to eight MSC2020 codes
 
-sources: []                   # each with title, authors, id, type, relationship (formalizes / adapts / independently-proves / background)
+# Palomar: type is paper / book / web discussion / folklore / original-proof / other. At least one source
+# must formalize / adapt / independently-prove the result; or, for a new result, one source has
+# type original-proof with relationship other, and every other source is background.
+sources: []                   # each with title, authors, id, type, relationship
 
 related_formalizations: []
 

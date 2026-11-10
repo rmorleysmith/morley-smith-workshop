@@ -31,7 +31,7 @@ sources:
     authors:
       - "S. Ramanujan"
     id: "Transactions of the Cambridge Philosophical Society 22 (1916)"
-    type: "article"
+    type: "paper"
     relationship: "independently-proves"
     note: >-
       Source of the congruence τ(n) ≡ σ₁₁(n) (mod 691), the case k = 12. The Lean proof
@@ -44,7 +44,7 @@ sources:
     authors:
       - "H. P. F. Swinnerton-Dyer"
     id: "Modular Functions of One Variable III, Lecture Notes in Mathematics 350, Springer (1973)"
-    type: "article"
+    type: "paper"
     relationship: "independently-proves"
     note: >-
       Treats the congruences for the coefficients of the cusp forms of weights 12, 16, 18, 20,
