@@ -35,7 +35,7 @@ idea (private notes)  →  Workshop/<Name>/ (here, private)  →  public results
 | [`Leibniz`](Workshop/Leibniz) | `L(1, χ₋₄) = π/4` | comparator passes; pilot, already public in fugue-formal |
 | [`HeckePropagation`](Workshop/HeckePropagation) | sequences with the same Hecke recursion that agree mod `I` at the primes agree mod `I` everywhere; `σ_k` obeys the recursion | promoted to [morley-smith-formal](https://github.com/rmorleysmith/morley-smith-formal) (roadmap C1) |
 | [`RamanujanCongruences`](Workshop/RamanujanCongruences) | for `k = 12, 16, 18, 20, 22, 26`, the cusp form `Δ E₄^a E₆^b` has coefficients `≡ σ_{k−1}(n)` mod 691, 3617, 43867, 283·617, 131·593, 657931 | promoted to [morley-smith-formal](https://github.com/rmorleysmith/morley-smith-formal) (roadmap C2) |
-
+| [`RamanujanTau`](tau-track/TauTrack/RamanujanTau) | `τ : ℕ → ℤ` with the coefficients of `Δ` as values: multiplicative, the prime-power recursion, the product formula, and `τ(n) ≡ σ₁₁(n)` mod 691 | comparator passes (roadmap C3); separate package `tau-track/` with TauCeti pinned; not in CI yet |
 Next: the Hecke and congruence track (C1–C4), planned in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 
 ## Layout
