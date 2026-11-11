@@ -4,6 +4,9 @@ version: "v0.4"
 project:
   name: "The newform of weight 2 and level 11"
   description: >-
+    The first newform of weight 2 with trivial character, the one attached to the elliptic
+    curves of conductor 11, is constructed and characterised completely, in one statement that
+    uses only Mathlib definitions.
     f(z) = η(z)²η(11z)² = q∏(1 − qⁿ)²(1 − q¹¹ⁿ)² (LMFDB 11.2.a.a) is a cusp form of weight 2 for
     Γ₀(11) with integer coefficients a(n), a(1) = 1, a(2) = −2. It spans the cusp forms of weight
     2 for Γ₀(11); a modular form of that weight and level agreeing with it up to q² (the Sturm
@@ -53,12 +56,19 @@ related_formalizations:
       trivial-character space with S_k(Γ₀(N)). New here: the multiplier of η² on SL(2,ℤ), the
       Γ₀(11)-invariance and cuspidality of η(z)²η(11z)², the vanishing criterion for cusp
       forms of weight 2 and level 11, dimension one, the eigenform relations and integrality.
+      A search of this TauCeti commit and its Mathlib on 10 November 2026 found no eta quotient
+      proved modular at a level above one, no transformation law for η under a general element
+      of SL(2,ℤ), and no explicit newform of level above one.
 
 status:
   scope: >-
     Fully proved. The statement is an existence statement; the form is pinned down by its first
     clause (its values are η(z)²η(11z)²) and the coefficients by the second. Not included: the
-    equality of a(p) with p + 1 − #E(𝔽_p) for the elliptic curve of conductor 11 (Eichler).
+    equality of a(p) with p + 1 − #E(𝔽_p) for the elliptic curve of conductor 11 (Eichler);
+    the congruence a(n) ≡ σ₁(n) − 11σ₁(n/11) (mod 5); the operator form of the Hecke
+    statement, which is proved in TauTrack.LevelEleven.Hecke but is not a selected statement
+    because it needs TauCeti's definitions; and other levels (the cancellation of multipliers
+    is proved for 11 only).
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Classical.choice", "Quot.sound"]
