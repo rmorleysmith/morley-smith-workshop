@@ -55,3 +55,22 @@ the other cusp. Ramanujan's `τ(n) ≡ σ₁₁(n) (mod 691)` is the level-one c
   and reviewed by humans in [TauCetiRoadmap](https://github.com/TauCetiProject/TauCetiRoadmap).
   A roadmap for "congruences between modular forms" (C1–C4, plus a mod-ℓ Sturm bound) is a way
   for the author to direct work there, credited.
+
+## The Siegel track (started 11 November 2026)
+
+Goal: Siegel modular forms of degree n, with theta series and Eisenstein series as the first
+examples, then their Fourier and Fourier–Jacobi expansions. Nothing on Siegel modular forms was
+found in Mathlib or TauCeti at our pin (text search, 11 Nov 2026).
+
+| Stage | Result | Needs | Status |
+|---|---|---|---|
+| **S1** | ℍ_n and the action of Sp(2n, ℝ): CZ + D invertible, M·Z ∈ ℍ_n, action law | Mathlib | **done 11 Nov 2026**: `tau-track/TauTrack/Siegel`, comparator passes |
+| **S2** | Definition of a Siegel modular form of weight k and degree n: holomorphic on ℍ_n (an open subset of the complex vector space of symmetric matrices), `F(M·Z) = det(CZ + D)^k F(Z)` for M ∈ Sp(2n, ℤ); the slash action and its cocycle; for n = 1, agreement with Mathlib's modular forms | S1; a choice of how to state holomorphy | next |
+| **S3** | Theta series of an even unimodular lattice in degree n is a Siegel modular form of weight rank/2. Invariance under Z ↦ Z + S and Z ↦ UZUᵀ is direct; Z ↦ −Z⁻¹ needs Poisson summation on the lattice with a matrix Gaussian; then generators of Sp(2n, ℤ) | S2; TauCeti's degree-one lattice theta (`ThetaSeries/Inversion.lean`) as a model; generation of Sp(2n, ℤ) is a separate piece | large |
+| **S4** | Fourier expansion `F = ∑_T a(T) e^{2πi tr(TZ)}` over half-integral T ≥ 0 (Koecher for n ≥ 2), and `a(UTUᵀ) = det(U)^k a(T)` | S2 | medium |
+| **S5** | Degree 2: Fourier–Jacobi expansion `F(τ, z, τ') = ∑_m φ_m(τ, z) e^{2πi m τ'}`; the Maass Spezialschar relation `A(n, r, m) = ∑_{d ∣ (n, r, m)} d^{k−1} A(nm/d², r/d, 1)` stated; the operator V_m on Jacobi forms | S4; Jacobi forms (not found in Mathlib or TauCeti) | large |
+| **S6** | Siegel Eisenstein series (convergence for k > n + 1), the Φ operator | S2 | large |
+
+The link to the level-one track: the τ product formula says `T_m Δ = τ(m) Δ`; the Spezialschar
+relation says `φ_m = V_m φ_1`. Both are the coefficient formula of one index-raising Hecke
+operator, `a ↦ ∑_{d ∣ gcd} d^{k−1} a(mn/d²)`.
