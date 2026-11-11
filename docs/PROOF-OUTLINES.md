@@ -135,6 +135,22 @@ Not yet proved: the inversion `Z ↦ −Z⁻¹`; generation of `Sp(2n, ℤ)`. Un
 is not yet a `SiegelModularForm` for `n ≥ 2`; the only missing field is invariance under all of
 `Sp(2n, ℤ)`.
 
+### S9(a). The Petersson integrand is invariant (`Petersson.lean`, 11 Nov 2026)
+
+Statement. `petersson k F G Z = conj(F(Z))·G(Z)·(det Im Z)^k`. For Siegel modular forms `F`, `G`
+of weight `k` and `γ` in `Sp(2n, ℤ)`: `petersson k F G (γ·Z) = petersson k F G Z`.
+
+1. S1 gave `Im(M·Z) = (CZ + D)⁻ᴴ · Im Z · (CZ + D)⁻¹`. Take determinants:
+   `det Im(M·Z) = det Im Z / |j(M, Z)|²` (`detIm_act`).
+2. `(F ∣[k] M)(Z) = j^{−k} F(M·Z)`, so the two factors `j^{−k}` and `conj(j)^{−k}` cancel
+   against `|j|^{2k}` from step 1: `petersson k (F∣M) (G∣M) Z = petersson k F G (M·Z)`.
+3. For modular forms `F∣γ = F`, `G∣γ = G`.
+4. `petersson k F F = |F|²·(det Im Z)^k ≥ 0`.
+
+So the integrand is a function on the quotient `Sp(2n, ℤ)\ℍ_n`. What is still missing for a
+Hilbert space is on the roadmap as S9(b)–(f): the invariant measure, a finite-volume
+fundamental domain, cusp forms, convergence, finite dimension.
+
 ### Sources read for the geometric side (11 Nov 2026)
 
 - **K. Hulek, G. K. Sankaran, *The Geometry of Siegel Modular Varieties*, Adv. Stud. Pure Math.
