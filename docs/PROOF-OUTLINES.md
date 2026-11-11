@@ -118,8 +118,22 @@ Definition. `L` a discrete subgroup of a Euclidean space, `x = (x_i)` in `Lⁿ`,
   first and third lines and TauCeti's `Θ_{E8} = E₄`. This is the identity the original
   investigation checked numerically to `1e−15` (`Fugue/02-threads/architecture.md` §5).
 
-Not yet proved: holomorphy in `Z`; the inversion `Z ↦ −Z⁻¹`; generation of `Sp(2n, ℤ)`. Until
-those are done `Θ_L` is not yet a `SiegelModularForm` for `n ≥ 2`.
+**Holomorphy and boundedness** (`ThetaHolomorphic.lean`: `isHolomorphic_siegelTheta`,
+`isBoundedAtInfinity_siegelTheta`).
+
+1. `tr(G X) = tr(G Xᵀ)` for symmetric `G`, so `Θ(X) = Θ((X + Xᵀ)/2)` for every square `X`: the
+   series is already defined on all matrices and only sees the symmetric part.
+2. The term is `exp(πi·ℓ(X))` with `ℓ(X) = tr(G X)` linear, so its derivative is the term times
+   `πi·ℓ`, and `‖ℓ‖ ≤ ∑|G_ij| ≤ |n|·t`, `t = ∑‖x_i‖²` (Cauchy–Schwarz).
+3. On `Im X ≥ c·1` the derivative has norm `≤ π|n|·t·e^{−πct} ≤ const·e^{−πct/2}`
+   (`t·e^{−2bt} ≤ b⁻¹e^{−bt}`), which is summable over `Lⁿ` as before.
+4. Around any point choose `c` and a ball on which `Im X − c·1` stays positive definite; apply
+   Mathlib's term-by-term differentiation on the ball (`hasFDerivAt_tsum_of_isPreconnected`).
+5. Boundedness: the bound of the convergence step with `c = 1`.
+
+Not yet proved: the inversion `Z ↦ −Z⁻¹`; generation of `Sp(2n, ℤ)`. Until those are done `Θ_L`
+is not yet a `SiegelModularForm` for `n ≥ 2`; the only missing field is invariance under all of
+`Sp(2n, ℤ)`.
 
 ### Sources read for the geometric side (11 Nov 2026)
 
@@ -153,6 +167,16 @@ those are done `Θ_L` is not yet a `SiegelModularForm` for `n ≥ 2`.
   `θ(t) = arg Γ(1/4 + it/2) − (t/2) log π`. These concern `ζ` on the critical line. The link
   to this track is only through Siegel's name and the fact that `θ(t)` comes from the gamma
   factor of the functional equation, which itself comes from a theta inversion.
+  How it ties in (owner, 11 Nov 2026; roadmap S8): the gamma factor is the Mellin transform
+  of a Gaussian, so the completed zeta function is a Mellin transform of a theta series
+  (Riemann for `ζ`, Hecke for the Dedekind zeta function `ζ_K`), and the functional equation is
+  the theta inversion. For imaginary quadratic `K`, `ζ_K` is a sum over the class group of
+  Epstein zeta functions, i.e. Mellin transforms of degree-one theta series of rank-2 lattices.
+  Siegel's own contributions on this side (references to be checked by the owner, stated from
+  memory): the Riemann–Siegel formula (1932); values of `ζ_K` at negative integers for totally
+  real `K` by restricting a Hilbert Eisenstein series to the diagonal (1969; Klingen–Siegel
+  rationality); the Siegel–Weil formula (a weighted average of theta series over a genus is
+  an Eisenstein series). Mathlib already has the Hardy `Z`-function (`hardyZ`).
 - **MathWorld, Siegel's Theorem**: finiteness of integral points on an elliptic curve; and
   `|ξ − p/q| > A(ξ)/q^{2√r}` for algebraic `ξ` of degree `r`. Not used in this track.
 

@@ -127,8 +127,8 @@ theorem summable_majorant (L : Submodule ℤ E) [DiscreteTopology L] {c : ℝ} (
     (fun _ _ => (Real.exp_pos _).le) fun _ => h
 
 /-- A positive definite real matrix dominates a positive multiple of the identity. -/
-theorem exists_pos_posSemidef_sub {Y : Matrix n n ℝ} (hY : Y.PosDef) :
-    ∃ c : ℝ, 0 < c ∧ (Y - c • (1 : Matrix n n ℝ)).PosSemidef := by
+theorem exists_pos_posDef_sub {Y : Matrix n n ℝ} (hY : Y.PosDef) :
+    ∃ c : ℝ, 0 < c ∧ (Y - c • (1 : Matrix n n ℝ)).PosDef := by
   have hsa : ∀ c : ℝ, Y - c • (1 : Matrix n n ℝ) ∈ selfAdjoint (Matrix n n ℝ) := fun c => by
     rw [selfAdjoint.mem_iff, star_sub, star_smul, star_one]
     congr 1
@@ -146,7 +146,12 @@ theorem exists_pos_posSemidef_sub {Y : Matrix n n ℝ} (hY : Y.PosDef) :
   have : ε / 2 ∈ Metric.ball (0 : ℝ) ε := by
     rw [Metric.mem_ball, Real.dist_eq, sub_zero, abs_of_pos (half_pos hε)]
     exact half_lt_self hε
-  exact (hball this : (Y - (ε / 2) • (1 : Matrix n n ℝ)).PosDef).posSemidef
+  exact hball this
+
+theorem exists_pos_posSemidef_sub {Y : Matrix n n ℝ} (hY : Y.PosDef) :
+    ∃ c : ℝ, 0 < c ∧ (Y - c • (1 : Matrix n n ℝ)).PosSemidef := by
+  obtain ⟨c, hc, h⟩ := exists_pos_posDef_sub hY
+  exact ⟨c, hc, h.posSemidef⟩
 
 /-- The theta series converges absolutely when `Im Z` is positive definite. -/
 theorem summable_norm_thetaTerm (L : Submodule ℤ E) [DiscreteTopology L] {Z : Matrix n n ℂ}
