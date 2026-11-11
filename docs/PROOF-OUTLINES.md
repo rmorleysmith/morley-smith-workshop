@@ -156,6 +156,51 @@ is not yet a `SiegelModularForm` for `n ≥ 2`; the only missing field is invari
 Needed that we do not have yet: `Lⁿ` as a lattice in `PiLp 2 (n → E)` with its covolume and
 dual; the map `φ_R`; holomorphy of `Z ↦ Θ(−Z⁻¹)`.
 
+### S4 (theta case). Fourier expansion of the theta series (`ThetaFourier.lean`, 11 Nov 2026)
+
+| Result | Outline |
+|---|---|
+| `finite_gramL_fiber`: finitely many `x ∈ Lⁿ` have a given Gram matrix `T` | At `Z = i·1` the series converges absolutely and its terms are the constant `e^{−π tr T} ≠ 0` on the fibre; a nonzero constant is summable only over a finite set |
+| `siegelTheta_eq_tsum_repNumber`: `Θ_L(Z) = ∑_T r_L(T)·e^{πi tr(TZ)}` | Reindex `Lⁿ` as the disjoint union of the fibres of `x ↦ G(x)` (`Equiv.sigmaFiberEquiv`), sum fibre by fibre (`Summable.tsum_sigma'`); on a fibre the term is constant, so the inner sum is `r_L(T)` times it (`tsum_const`) |
+| `repNumber_zero`: `r_L(0) = 1` | `G(x) = 0` forces every `‖x_i‖² = 0` |
+| `posSemidef_of_repNumber_ne_zero` | A Gram matrix is positive semidefinite |
+
+The sum is written over all real matrices; `r_L(T) = 0` off the Gram matrices. Consequence for
+the cusp-form stage: the constant coefficient of every theta series is `1`, so `Θ_L` is not a
+cusp form; cusp forms arise as differences such as `Θ_{E8⊕E8} − Θ_{D16⁺}` (degree 4, Schottky;
+stated from memory, to be checked).
+
+Not yet done: the expansion of a *general* Siegel modular form (S4 proper), which needs Fourier
+series of a holomorphic function periodic in each entry of `X`, and Koecher.
+
+### Sources read for cusp forms and Haar measure (11 Nov 2026)
+
+Wikipedia, *Cusp form*, *Cuspidal representation*, *Haar measure* (owner's links).
+
+- Cusp form = zero constant Fourier coefficient at every cusp. Petersson product
+  `∫_{Γ\ℍ} f·conj(g)·y^k dx dy/y²`, finite when one of the two is a cusp form;
+  `M_k = E_k ⊕ S_k` orthogonally. Adelic form: constant term `∫_{U(k)\U(𝔸)} φ(ug) du` along
+  every proper parabolic vanishes. The page does not treat Siegel forms.
+- `L²₀(G(K)\G(𝔸), ω)` is a Hilbert space and is a Hilbert direct sum of irreducibles, each with
+  finite multiplicity (cited there: Cogdell–Kim–Murty, *Lectures on Automorphic L-functions*).
+  This is the representation-theoretic form of S9(e),(f).
+- Haar: unique left-invariant Radon measure up to scale; `GL(n, ℝ)` has `dX/|det X|^n`; an
+  invariant measure on `G/H` exists iff `Δ_G|_H = Δ_H`. For us `ℍ_n = Sp(2n, ℝ)/U(n)`, both
+  unimodular, so the invariant measure exists and is unique up to scale; it is
+  `(det Y)^{−(n+1)} dX dY`.
+- None of the three pages mentions Heegner numbers, class numbers or volumes.
+- Mathlib already has degree one: `Analysis/Complex/UpperHalfPlane/Measure.lean` defines
+  `dx dy/y²` on `ℍ` and proves `SMulInvariantMeasure (GL (Fin 2) ℝ) ℍ volume`. This is S9(b)
+  for `n = 1` and the template for general `n`.
+
+On Heegner numbers and volumes (assistant's note, from memory, to be checked): the volume of
+`Sp(2n, ℤ)\ℍ_n` is Siegel's product of `ζ(2j)` values, `j = 1..n` (`π/3` for `n = 1`); no
+class-number-one condition enters. Heegner numbers do enter for groups over the ring of integers
+of an imaginary quadratic field `K`: `PSL₂(𝒪_K)` acting on hyperbolic 3-space has covolume
+`|d_K|^{3/2} ζ_K(2)/(4π²)` (Humbert) and its number of cusps is the class number `h_K`, so the
+nine Heegner fields are exactly those with one cusp. The same holds for Hermitian modular groups
+over `𝒪_K`. This ties to S8(b) (`ζ_K` for imaginary quadratic `K`).
+
 ### S9(a). The Petersson integrand is invariant (`Petersson.lean`, 11 Nov 2026)
 
 Statement. `petersson k F G Z = conj(F(Z))·G(Z)·(det Im Z)^k`. For Siegel modular forms `F`, `G`
