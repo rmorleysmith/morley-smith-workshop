@@ -135,6 +135,27 @@ Not yet proved: the inversion `Z ↦ −Z⁻¹`; generation of `Sp(2n, ℤ)`. Un
 is not yet a `SiegelModularForm` for `n ≥ 2`; the only missing field is invariance under all of
 `Sp(2n, ℤ)`.
 
+### S3(c). Plan for the inversion `Θ(−Z⁻¹) = (−i)^{nk}·det(Z)^k·Θ(Z)` (not started; 11 Nov 2026)
+
+`L` even unimodular of rank `2k`. A route that needs no Gaussian with a matrix parameter:
+
+1. **Purely imaginary `Z = iY`.** Let `R` be the positive square root of `Y`. The linear map
+   `φ_R : Eⁿ → Eⁿ`, `(φ_R x)_i = ∑_j R_ij x_j`, has `‖φ_R x‖² = tr(G(x) Y)`. So
+   `Θ_L(iY)` is the *degree-one* theta series at `τ = i` of the lattice `φ_R(Lⁿ)` in `Eⁿ`.
+2. **Scalar inversion for that lattice** (TauCeti `ZLattice.thetaSeries_S_smul`, valid for any
+   lattice): `Θ_Λ(i) = covol(Λ)⁻¹·Θ_{Λ*}(i)`. Here `covol = det(R)^{2k} = det(Y)^k` and the dual
+   is `φ_{R⁻¹}(Lⁿ)` (TauCeti `covolume_comap_continuousLinearEquiv`,
+   `dual_comap_continuousLinearEquiv`; `Lⁿ` unimodular because `L` is). Result:
+   `Θ_L(iY⁻¹) = det(Y)^k·Θ_L(iY)`.
+3. **General `Z = X + iY`.** For `s` in the open convex set `U = {s ∈ ℂ : Y + Im(s)·X > 0}`
+   put `Z_s = iY + sX`. Both sides of the identity are holomorphic in `s` on `U`
+   (`ThetaHolomorphic.lean`; `det(Z)^k` is a polynomial since the rank is even). They agree
+   for `s = it`, `t` real and small, by step 2. `U` is connected and contains `1`: the
+   one-variable identity theorem (Mathlib) gives the identity at `s = 1`.
+
+Needed that we do not have yet: `Lⁿ` as a lattice in `PiLp 2 (n → E)` with its covolume and
+dual; the map `φ_R`; holomorphy of `Z ↦ Θ(−Z⁻¹)`.
+
 ### S9(a). The Petersson integrand is invariant (`Petersson.lean`, 11 Nov 2026)
 
 Statement. `petersson k F G Z = conj(F(Z))·G(Z)·(det Im Z)^k`. For Siegel modular forms `F`, `G`
