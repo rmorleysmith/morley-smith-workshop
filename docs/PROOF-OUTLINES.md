@@ -243,6 +243,14 @@ automated access); the body is still to be read from the arXiv version.
   integers from theta/Eisenstein data). "Quantum" refers to quantum modular forms and quantum
   invariants of 3-manifolds; no Hilbert space or spinor appears in the abstract or references.
 
+### Source noted for later: cluster algebras (12 Nov 2026)
+
+S. Fomin, L. Williams, A. Zelevinsky, *Introduction to Cluster Algebras. Chapters 1–3*,
+arXiv:1608.05735 (total positivity; mutations of quivers and matrices; clusters and seeds).
+Owner's interest: the Grassmannian, geodesics, braid groups. The owner reports an announcement
+that AxiomMath has formalised it; not yet located. Check in the next ecosystem scan. Not on the
+roadmap yet.
+
 ### S9(a). The Petersson integrand is invariant (`Petersson.lean`, 11 Nov 2026)
 
 Statement. `petersson k F G Z = conj(F(Z))·G(Z)·(det Im Z)^k`. For Siegel modular forms `F`, `G`
