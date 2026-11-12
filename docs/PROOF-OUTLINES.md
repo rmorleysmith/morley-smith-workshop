@@ -135,6 +135,28 @@ Not yet proved: the inversion `Z ↦ −Z⁻¹`; generation of `Sp(2n, ℤ)`. Un
 is not yet a `SiegelModularForm` for `n ≥ 2`; the only missing field is invariance under all of
 `Sp(2n, ℤ)`.
 
+### S3(c), first two steps. Inversion on scalar multiples of real matrices (`ThetaInversion.lean`, 12 Nov 2026)
+
+Statement (`siegelTheta_inversion_smul`): `L` unimodular of rank `2k`, `R S = S R = 1` real,
+`τ ∈ ℍ`:
+
+  `Θ_L(−τ⁻¹·RᵀR) = |det S|^{2k}·(−i)^{nk}·τ^{nk}·Θ_L(τ·SSᵀ)`.
+
+With `Z = τ·SSᵀ` this is `Θ_L(−Z⁻¹) = det(−iZ)^k·Θ_L(Z)`. It covers every `Z = τ·Y`, `Y` real
+positive definite, in particular the whole "imaginary axis" `Z = iY`.
+
+| Step | Result | Outline |
+|---|---|---|
+| 1 | `piLattice L` = `Lⁿ` in `PiLp 2 (n → E)`; `dual_piLattice`: `(Lⁿ)^∨ = (L^∨)ⁿ` | Inner product on the sum is the sum of inner products; test against tuples supported at one index |
+| 2 | `isUnimodular_piLattice` | From 1. TauCeti then gives discreteness, full rank and covolume 1 for free (`IsUnimodular.covolume_eq_one`) |
+| 3 | `mix R : x ↦ (∑_j R_{ij} x_j)_i`; `mix (RS) = mix R ∘ mix S`; `inner_mix`: adjoint of `mix R` is `mix Rᵀ` | Direct |
+| 4 | `norm_mix_sq`: `‖mix R x‖² = tr(G(x)·RᵀR)` | From 3 |
+| 5 | `det_mix`: `det(mix R) = (det R)^{dim E}` | In coordinates of a basis of `E`, `mix R` is `dim E` independent copies of `R` (`LinearMap.det_conj`, `LinearMap.det_pi`) |
+| 6 | `thetaSeries_comap_mix`: the degree-one theta series of the lattice `mix R (Lⁿ)` at `τ` equals `Θ_L(τ·RᵀR)` | Reindex by `x ↦ mix R x`, then 4 |
+| 7 | the inversion | TauCeti `thetaSeries_S_smul` for the lattice `mix R (Lⁿ)` of rank `2nk`; its dual is `mix Sᵀ (Lⁿ)` (TauCeti `dual_comap_continuousLinearEquiv` + 1 + 3); its covolume is `|det S|^{−2k}` (TauCeti `covolume_comap_continuousLinearEquiv` + 2 + 5) |
+
+Remaining for S3(c): step 3 of the plan below, the continuation from `Z = iY` to all of `ℍ_n`.
+
 ### S3(c). Plan for the inversion `Θ(−Z⁻¹) = (−i)^{nk}·det(Z)^k·Θ(Z)` (not started; 11 Nov 2026)
 
 `L` even unimodular of rank `2k`. A route that needs no Gaussian with a matrix parameter:
