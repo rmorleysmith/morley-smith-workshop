@@ -223,6 +223,26 @@ of an imaginary quadratic field `K`: `PSL₂(𝒪_K)` acting on hyperbolic 3-spa
 nine Heegner fields are exactly those with one cusp. The same holds for Hermitian modular groups
 over `𝒪_K`. This ties to S8(b) (`ζ_K` for imaginary quadratic `K`).
 
+### Source noted: Bringmann–Rolen on quantum modular forms (12 Nov 2026)
+
+K. Bringmann, L. Rolen, *Half-integral weight Eichler integrals and quantum modular forms*,
+J. Number Theory 161 (2016) 240–254, doi 10.1016/j.jnt.2015.03.001, arXiv:1409.3781 (owner's
+link). **Only the abstract and the reference list were read** (the publisher page refused
+automated access); the body is still to be read from the arXiv version.
+
+- Abstract: Lawrence and Zagier studied Eichler integrals of certain half-integral weight
+  modular forms; these were prototypes of Zagier's quantum modular forms. The paper develops the
+  theory in general and obtains a well-defined class of quantum modular forms.
+- From the reference list: Lawrence–Zagier, *Modular forms and quantum invariants of
+  3-manifolds* (1999); Zagier, *Quantum modular forms* (2010); Zagier's "strange identity" for
+  the Dedekind eta function (2001); Hikami on `q`-series and `L`-functions (2006).
+- Assistant's reading, from memory, to be checked against the body: the half-integral weight
+  forms in question are one-variable theta functions; their Eichler integrals have asymptotic
+  expansions at roots of unity whose coefficients are values of `L`-functions at negative
+  integers. That is the same kind of statement as roadmap S8(d) (values of `ζ_K` at negative
+  integers from theta/Eisenstein data). "Quantum" refers to quantum modular forms and quantum
+  invariants of 3-manifolds; no Hilbert space or spinor appears in the abstract or references.
+
 ### S9(a). The Petersson integrand is invariant (`Petersson.lean`, 11 Nov 2026)
 
 Statement. `petersson k F G Z = conj(F(Z))·G(Z)·(det Im Z)^k`. For Siegel modular forms `F`, `G`
