@@ -627,6 +627,47 @@ fundamental domain, cusp forms, convergence, finite dimension.
 - **Mathlib, CFSG, Stacks, Weil**: nothing on Siegel modular forms found (Mathlib and TauCeti by
   local text search at our pin; the AxiomMath repositories by GitHub code search).
 
+## The two rings (`tau-track/TauTrack/TwoRings/`)
+
+### S16(a), (b). Ring B acts on Ring A; Lambert series; Noetherian (`Basic.lean`, `Noetherian.lean`, 13 Nov 2026)
+
+**Setting.** A sequence `(a_n)_{n ≥ 1}` is a `q`-series `∑ a_n qⁿ` (`qSeries`) or an arithmetic
+function. Ring A: product of `q`-series (Cauchy, `coeff_qSeries_mul`). Ring B: Mathlib's
+`ArithmeticFunction` with Dirichlet product. The owner's witness that the two products differ
+(`rings_disagree_on_zeta`) is in the June corpus and is not repeated here.
+
+**Statement.** `V_d F(q) = F(q^d)` is an endomorphism of Ring A (`V_mul`) with `V_d V_e = V_{de}`
+(`V_V`). Put `g • F = ∑_d g(d) V_d F` (`dirichletAct`, defined by coefficients:
+`∑_{d ∣ n} g(d) F_{n/d}`). Then `g • qSeries f = qSeries (g * f)` (`dirichletAct_qSeries`). So
+`q`-series without constant term are a module over Ring B (`dirichletAct_mul`, `dirichletAct_one`,
+`dirichletAct_add_left`), free of rank one on `q` (`dirichletAct_X : g • q = qSeries g`).
+
+| Step | Outline |
+|---|---|
+| `V_d` is a ring map | for `d ≠ 0` it is Mathlib's `PowerSeries.expand` (compare coefficients), an algebra homomorphism |
+| the action is the Dirichlet product | `(g * f)(n) = ∑_{de = n} g(d) f(e) = ∑_{d ∣ n} g(d) f(n/d)` (`Nat.sum_divisorsAntidiagonal`) |
+| module laws | every `F` with `F(0) = 0` is a `qSeries f`; then the laws are associativity and unit of Ring B |
+| Lambert series | `qSeries ζ = q/(1 − q)` (`qSeries_zeta_mul_one_sub`); `n^k • q/(1 − q) = ∑ σ_k(n) qⁿ` (`dirichletAct_pow_qSeries_zeta`) is `ζ * n^k = σ_k` (Mathlib `zeta_mul_pow_eq_sigma`) |
+
+So the non-constant part of Ramanujan's Eisenstein series `E_{k+1}` is one element of Ring B
+(`n ↦ n^k`) acting on one element of Ring A (the geometric series). In words: Ring B is the
+(completed) monoid algebra of `(ℕ_{>0}, ×)`, and that monoid acts on Ring A by the ring
+endomorphisms `q ↦ q^d`.
+
+**Noetherian.** `⨁_k M_k(SL(2, ℤ))` is Noetherian (`isNoetherianRing_levelOne`): it is
+`ℂ[E₄, E₆]` (TauCeti) and Hilbert's basis theorem is in Mathlib. `K⟦q⟧` is Noetherian
+(`isNoetherianRing_powerSeries`, a Mathlib instance). Not proved, stated from memory (Cashwell and
+Everett 1959, to be checked): Ring B over a field is a power series ring in countably many
+variables, one per prime, a unique factorisation domain that is *not* Noetherian.
+
+**What "module in the graded-ring sense" can mean, precisely.** Two structures, which do not
+combine: (1) over the graded ring `M_*` (Ring A side): cusp forms `S_* = Δ·M_*`, Jacobi forms of
+fixed index, quasimodular forms; (2) over Ring B / the Hecke algebra, one weight at a time:
+`T_p = U_p + p^{k−1}V_p` on `M_k`. `T_n` is not `M_*`-linear (`T_n(fg) ≠ f·T_n g`). Not yet in
+Lean: (1) as a `DirectSum.Gmodule` instance (no graded module of modular forms was found in
+Mathlib or TauCeti); the weight-`k` twist of the action that gives Hecke operators. Standard
+axioms only.
+
 ## Level one and level eleven
 
 ### S10(b), (c). The Serre derivative of `Δ`; `D` as a Lie derivative (`SerreDerivative/Basic.lean`, 13 Nov 2026)
