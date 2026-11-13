@@ -234,6 +234,52 @@ stated from memory, to be checked).
 Not yet done: the expansion of a *general* Siegel modular form (S4 proper), which needs Fourier
 series of a holomorphic function periodic in each entry of `X`, and Koecher.
 
+### S10(a). The graded ring of Siegel modular forms (`GradedRing.lean`, 13 Nov 2026)
+
+**Statement.** For a fixed degree `n`, each `M_k` (Siegel modular forms of weight `k`) is a complex
+vector space, and `M_* = ⨁_k M_k` is a commutative graded `ℂ`-algebra
+(`SiegelModularForm.instGCommRing`, `instGAlgebra`). Evaluation `M_* → (ℍ_n → ℂ)` is a homomorphism
+of `ℂ`-algebras (`evalAlgHom`). The `m`-th power of a form of weight `k` has weight `m·k` (`pow`).
+
+| Step | Outline |
+|---|---|
+| Vector space | `−F`, `F − G`, `m • F` are defined through `c • F`; the group and module laws are pulled back from functions along the injective map `F ↦ (Z ↦ F(Z))` |
+| Unit | the constant `1`, of weight `0` |
+| Graded laws | each law (`1·F = F`, associativity, commutativity, distributivity) is an identity of functions, after a cast along an equality of weights such as `0 + k = k` (`mcast`, `gradedMonoid_eq_of_cast`) |
+| Algebra | constants `c ↦ const c` in weight `0` |
+
+Same pattern as Mathlib's `DirectSum.GCommRing (ModularForm Γ)`. Standard axioms only.
+
+### Where the directions of 13 Nov 2026 stand in the libraries (checked 13 Nov 2026 at our pins)
+
+| Direction | Exists | Where | Not found |
+|---|---|---|---|
+| Graded ring, degree one | yes | Mathlib `ModularForms/Basic.lean` (`instGCommRing`); `M_*(SL₂(ℤ)) = ℂ[E₄, E₆]` in Mathlib `LevelOne/GradedRing.lean` (generation, `Δ = (E₄³ − E₆²)/1728`) and TauCeti `LevelOne/GradedRing.lean` (algebraic independence) | for Siegel forms: now ours |
+| Serre derivative | yes | Mathlib `ModularForms/Derivative.lean`: `D = (2πi)⁻¹ d/dz`, `∂_k = D − (k/12)E₂`, Leibniz rule, maps `M_k(Γ) → M_{k+2}(Γ)` (`serreDerivativeMF`); `RamanujanFormula.lean`: `∂E₄ = −E₆/3`, `∂E₆ = −E₄²/2`, `DE₂ = (E₂² − E₄)/12` | `∂_{12}Δ = 0` (text search); any analogue for Siegel forms |
+| Lie derivative | as formulas | Ramanujan's three formulas are the statement that `D` is differentiation along one vector field on `ℂ³` with coordinates `(E₂, E₄, E₆)` | the vector-field / `sl₂` formulation |
+| Fricke involution | yes, degree one | TauCeti `ModularForms/Fricke/` (`W_N`, `W_N² = scalar`, relation to Hecke and Atkin–Lehner, Petersson unitarity) | for Siegel forms |
+| Theta inversion, any lattice | yes, degree one | TauCeti `thetaSeries_S_smul`: `Θ_L(−1/τ) = covol(L)⁻¹ (−i)^k τ^k Θ_{L^∨}(τ)` | degree `n` for a lattice that is not unimodular (ours covers unimodular) |
+| Period domain, Hodge structures | yes | TauCeti `Geometry/Hodge/` (polarisations, period-domain points, weight one, Riemann forms); `WeightOne/Standard.lean` is the single point `Z = i·1` on `ℤ^{2g}` with form `Matrix.J` | the point attached to a general `Z ∈ ℍ_g` |
+| Fuchsian groups, orbifold quotients | yes, real dimension 2 | TauCeti `Analysis/Complex/Fuchsian/` (cusps, compactification, fundamental polygon, covolume, Euler characteristic, coarse quotient; covolume of `PSL₂(ℤ)`) | Teichmüller space, mapping class groups, period matrices of Riemann surfaces (text search) |
+| Generation of `Sp` | over a field | TauCeti `Symplectic/GaussianGeneration.lean` (root subgroups and torus); CFSG has `Sp` over finite fields | over `ℤ` (Stacks, Weil, Mordell: no hits for `symplecticGroup`) |
+| Faltings, Jacobians, heights | yes | AxiomMath/Mordell (Bombieri–Vojta; Mordell–Weil, Jacobians, theta divisor, Néron–Tate) on AxiomMath/Stacks | no Siegel modular forms there |
+| Cluster algebras | yes | AxiomMath/ClusterAlgebras (not yet read); TauCeti `Geometry/ScatteringDiagram` | |
+
+**Precise forms of the three geometric goals** (assistant's reading, to be confirmed by the owner):
+
+1. *Teichmüller link.* A compact Riemann surface of genus `g` with a symplectic basis of `H₁` has
+   a period matrix in `ℍ_g`; this is a map `T_g → ℍ_g` from Teichmüller space, equivariant for
+   mapping class group → `Sp(2g, ℤ)`. For `g = 1` it is the identity of `ℍ`. A Siegel modular
+   form pulled back along it is a function on moduli of curves (a Teichmüller modular form).
+   Reachable first step: every `Z ∈ ℍ_g` gives a Riemann form on `ℤ^{2g}` (a polarised weight-one
+   Hodge structure in TauCeti's sense), extending `WeightOne/Standard.lean` from `Z = i·1`.
+2. *Fricke.* On `ℍ_n` the map is `Z ↦ −(NZ)⁻¹`. For a lattice `L` of level `N` it exchanges
+   `Θ_L` and the theta series of the rescaled dual `√N·L^∨`. Reachable first step: the inversion
+   for a lattice that is not unimodular, `Θ_L(−Z⁻¹) = covol(L)^{−n} (−i)^{nk} det(Z)^k Θ_{L^∨}(Z)`.
+3. *Frobenius.* It exists in characteristic `p`, on the reduction of a modular curve or abelian
+   variety; its link to modular forms is the Eichler–Shimura relation `T_p = Frob + Ver`. Nothing
+   reachable yet on the Siegel side; recorded as a destination.
+
 ### Sources read for cusp forms and Haar measure (11 Nov 2026)
 
 Wikipedia, *Cusp form*, *Cuspidal representation*, *Haar measure* (owner's links).
