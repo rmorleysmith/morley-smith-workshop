@@ -368,6 +368,52 @@ the two complex vector spaces. Not yet done: the same statement for TauCeti's `H
 objects (transport of `siegelHodgeStructure` along the lattice automorphism `g_γ` for
 `γ ∈ Sp(2n, ℤ)`). Standard axioms only.
 
+### S11(e). The Siegel upper half-space is Kähler (`Kaehler.lean`, `KaehlerCalculus.lean`, 13 Nov 2026)
+
+Owner's suggestion of 13 Nov 2026. `ℍ_n` is an open subset of the complex vector space of
+symmetric matrices, so its tangent space at every point is that space and its complex structure
+is multiplication by `i` (constant, hence integrable). A Kähler structure is then a positive
+definite Hermitian form `h_Z` on tangent vectors whose imaginary part is a closed 2-form.
+
+Mathlib has no Kähler manifolds (`KaehlerDifferential` is the algebraic module of differentials,
+a different thing). TauCeti has the pointwise linear algebra (`AlmostComplexStructure.kahlerForm`)
+and, on manifolds, `SmoothTwoForm.IsSymplectic` and `Compatible`, but no definition of a Kähler
+manifold and no instance for `ℍ_n`. So the statement is proved here unpacked, on the open set.
+
+At `Z = X + iY`: `h_Z(U, V) = tr(Y⁻¹ U Y⁻¹ Vᴴ)` (`hermForm`).
+
+1. **Hermitian and positive definite** (`hermForm_conj`, `hermForm_self_pos`). Write
+   `Y⁻¹ = S Sᵀ` (square root, `exists_mul_transpose_of_posDef`). Then
+   `h(U, U) = tr(A Aᴴ)` with `A = Sᵀ U S`, which is `> 0` unless `A = 0`, i.e. `U = 0`.
+2. **Invariant under `Sp(2n, ℝ)`** (`hermForm_act`). With `Q = CZ + D`:
+   `(Im γZ)⁻¹ = Q (Im Z)⁻¹ Qᴴ` (`cx_inv_im_act`, from `imH_act`), and also `= Q̄ (Im Z)⁻¹ Qᵀ`
+   by transposing (`cx_inv_im_act'`). The tangent action is `U ↦ Q⁻ᵀ U Q⁻¹` (`tangentAct`).
+   Substituting, every `Q` cancels against a `Q⁻¹` (`trace_conj_aux`).
+3. **`tangentAct` is the derivative of the action, and the action is holomorphic**
+   (`hasDerivAt_act`). Product and inverse rules give the derivative
+   `(A − γZ·C) U Q⁻¹`; and `A − γZ·C = Q⁻ᵀ` (`sub_act_mul_eq`) because `γZ` is symmetric and
+   `Qᵀ A − Nᵀ C = 1` by the symplectic relations.
+4. **`h = g − iω`** on symmetric matrices (`hermForm_eq`), with real forms
+   `g(U,V) = tr(PU₁PV₁) + tr(PU₂PV₂)`, `ω(U,V) = tr(PU₁PV₂) − tr(PU₂PV₁)`, `P = Y⁻¹`,
+   `U = U₁ + iU₂`. `ω(U,V) = g(iU,V)`, `g(iU,iV) = g(U,V)`, `ω` alternating, `g` symmetric and
+   positive definite on symmetric matrices (`metricForm_self_pos`).
+5. **`dω = 0`** (`kaehlerForm_closed`). `d/dt (Y + tW₂)⁻¹ = −P W₂ P` (`hasDerivAt_matrix_inv`,
+   from Mathlib's derivative of `Ring.inverse`). So
+   `D_W ω(U,V) = −tr(PW₂PU₁PV₂) − tr(PU₁PW₂PV₂) + tr(PW₂PU₂PV₁) + tr(PU₂PW₂PV₁)`
+   (`hasDerivAt_kaehlerForm`), and the cyclic sum over `(W,U,V)` cancels in pairs by the cyclic
+   invariance of the trace (`dKaehlerForm_cyclic`). No symmetry of the matrices is used.
+6. **Potential** `φ = −log det Y`. Jacobi's formula on a line (`hasDerivAt_det_line`, from
+   Mathlib's `det_one_add_smul`) gives `D_V φ = −tr(P V₂)` (`hasDerivAt_potential`), then
+   `D²φ(U,V) = tr(PU₂PV₂)` (`hasDerivAt_dPotential`). Hence
+   `g(U,V) = D²φ(U,V) + D²φ(iU,iV)` (`metricForm_eq_hessForm`), which is `g = 4 Re ∂∂̄φ`, and
+   `ω(U,V) = D²φ(V,iU) − D²φ(U,iV)` (`kaehlerForm_eq_hessForm`): `ω` is exact with primitive
+   `θ(U) = −Dφ(iU) = tr(P U₁)`. Also `φ(γZ) = φ(Z) + log|det(CZ+D)|²` (`potential_act`).
+
+Form of the statements: derivatives are taken along lines `t ↦ Z + tW` (`HasDerivAt` in one
+variable), at every point with `Im Z` invertible. Not done: packaging as a `SmoothTwoForm` on a
+manifold structure for `ℍ_n` (TauCeti's `IsSymplectic`, `Compatible`), and `extDeriv ω = 0` in
+Mathlib's sense. Not done either: the metric descends to `Sp(2n, ℤ)\ℍ_n`, which is an orbifold.
+
 ### S15(a). The orthogonal group of the lattice and the theta series (`ThetaOrthogonal.lean`, 13 Nov 2026)
 
 **Statement.** `latticeOrthogonalGroup L` is the group `O(L)` of isometries `g` of the ambient
