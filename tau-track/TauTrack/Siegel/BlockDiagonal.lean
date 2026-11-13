@@ -23,8 +23,11 @@ block-diagonal matrices, satisfies the transformation law of weight `k` and degr
 * `SiegelModularForm.restrict_smul`: `F(diag(γ·Z₁, Z₂)) = det(C Z₁ + D)^k · F(diag(Z₁, Z₂))` for
   `γ ∈ Sp(2n, ℤ)`.
 
-Not yet shown: holomorphy and boundedness of the restriction (so that it is a
-`SiegelModularForm n k` in `Z₁`).
+* `isHolomorphic_restrictLeft`: the restriction `Z₁ ↦ F(diag(Z₁, Z₂))` is holomorphic.
+
+Not shown: boundedness of the restriction on `Im Z₁ ≥ c` for fixed `Z₂`. It does not follow from
+the definition (which bounds `F` only where the whole of `Im Z` is large); it needs the Fourier
+expansion of `F` (Koecher), stage S4.
 -/
 
 @[expose] public section
@@ -171,5 +174,52 @@ theorem restrict_smul (F : SiegelModularForm (n ⊕ m) k) (γ : symplecticGroup 
   rw [← hs', ← mul_assoc, ← zpow_add₀ hj0, add_neg_cancel, zpow_zero, one_mul]
 
 end SiegelModularForm
+
+/-! ## Holomorphy of the restriction -/
+
+/-- The restriction of a function on `ℍ_{n+m}` to block-diagonal matrices, with the second block
+fixed. -/
+noncomputable def restrictLeft (F : SiegelUpperHalfSpace (n ⊕ m) → ℂ)
+    (Z₂ : SiegelUpperHalfSpace m) : SiegelUpperHalfSpace n → ℂ :=
+  fun Z₁ => F ⟨fromBlocks Z₁.1 0 0 Z₂.1, isSiegel_fromBlocks Z₁.2 Z₂.2⟩
+
+/-- `X ↦ diag(X, Z₂)` on arrays of complex numbers. -/
+def blockFun (Z₂ : Matrix m m ℂ) (X : n → n → ℂ) : (n ⊕ m) → (n ⊕ m) → ℂ :=
+  fromBlocks (Matrix.of X) 0 0 Z₂
+
+theorem symPart_blockFun {Z₂ : Matrix m m ℂ} (hZ₂ : Z₂.IsSymm) (X : n → n → ℂ) :
+    symPart (Matrix.of (blockFun Z₂ X)) = fromBlocks (symPart (Matrix.of X)) 0 0 Z₂ := by
+  have h : Matrix.of (blockFun Z₂ X) = fromBlocks (Matrix.of X) 0 0 Z₂ := rfl
+  rw [h, symPart, fromBlocks_transpose, fromBlocks_add, fromBlocks_smul]
+  have h2 : (1 / 2 : ℂ) • (Z₂ + Z₂ᵀ) = Z₂ := symPart_of_isSymm hZ₂
+  rw [h2]
+  simp [symPart]
+
+theorem blockFun_mem_domain (Z₂ : SiegelUpperHalfSpace m) {X : n → n → ℂ} (hX : X ∈ domain n) :
+    blockFun Z₂.1 X ∈ domain (n ⊕ m) := by
+  change IsSiegel (symPart (Matrix.of (blockFun Z₂.1 X)))
+  rw [symPart_blockFun Z₂.2.1]
+  exact isSiegel_fromBlocks hX Z₂.2
+
+theorem differentiable_blockFun (Z₂ : Matrix m m ℂ) :
+    Differentiable ℂ (blockFun Z₂ : (n → n → ℂ) → (n ⊕ m) → (n ⊕ m) → ℂ) := by
+  refine differentiable_pi.mpr fun i => differentiable_pi.mpr fun j => ?_
+  rcases i with i | i <;> rcases j with j | j
+  · change Differentiable ℂ fun X : n → n → ℂ => X i j
+    exact differentiable_pi.mp (differentiable_pi.mp differentiable_id i) j
+  · exact differentiable_const _
+  · exact differentiable_const _
+  · exact differentiable_const _
+
+/-- **The restriction of a holomorphic function to block-diagonal matrices is holomorphic.** -/
+theorem isHolomorphic_restrictLeft {F : SiegelUpperHalfSpace (n ⊕ m) → ℂ} (hF : IsHolomorphic F)
+    (Z₂ : SiegelUpperHalfSpace m) : IsHolomorphic (restrictLeft F Z₂) := by
+  have hcomp : DifferentiableOn ℂ (extend F ∘ blockFun Z₂.1) (domain n) :=
+    hF.comp (differentiable_blockFun Z₂.1).differentiableOn fun X hX => blockFun_mem_domain Z₂ hX
+  refine hcomp.congr fun X hX => ?_
+  rw [extend_apply hX, Function.comp_apply, extend_apply (blockFun_mem_domain Z₂ hX)]
+  change F _ = F _
+  congr 1
+  exact Subtype.ext (symPart_blockFun Z₂.2.1 X).symm
 
 end TauTrack.Siegel

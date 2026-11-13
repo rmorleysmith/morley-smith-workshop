@@ -62,7 +62,8 @@ theorem cyclicHom_ofAdd_one {G : Type*} [Group G] (n : ℕ) (g : G) (hg : g ^ n 
   simpa using cyclicHom_ofAdd_intCast n g hg 1
 
 theorem cyclicHom_apply {G : Type*} [Group G] (n : ℕ) [NeZero n] (g : G) (hg : g ^ n = 1)
-    (h : Multiplicative (ZMod n)) : cyclicHom n g hg h = g ^ (ZMod.val (Multiplicative.toAdd h)) := by
+    (h : Multiplicative (ZMod n)) :
+    cyclicHom n g hg h = g ^ (ZMod.val (Multiplicative.toAdd h)) := by
   have := cyclicHom_ofAdd_intCast n g hg ((ZMod.val (Multiplicative.toAdd h) : ℕ) : ℤ)
   rwa [zpow_natCast, Int.cast_natCast, ZMod.natCast_zmod_val, ofAdd_toAdd] at this
 

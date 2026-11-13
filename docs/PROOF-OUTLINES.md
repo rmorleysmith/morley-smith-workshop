@@ -500,6 +500,31 @@ parabolic cocycle with value `X^w − Y^w` at `S` (`eisensteinCocycle_S`), TauCe
 TauCeti's `W_w ≅ M_k × S_k` this is the Eichler–Shimura statement `H¹_par ≅ S_k ⊕ S_k`
 (the quotient and that last identification are not yet written in Lean). Standard axioms only.
 
+### S13(b), completed. `PSL(2, ℤ) = ⟨S, U | S², U³⟩` and `W_w` = values of parabolic cocycles (`Cohomology/Presentation.lean`, `PeriodCocycleIff.lean`, 13 Nov 2026)
+
+**Statement.** For any group `G` and `s, u ∈ G` with `s² = 1`, `u³ = 1` there is a homomorphism
+`PSL(2, ℤ) → G` with `S ↦ s`, `U = TS ↦ u` (`exists_hom_of_relations`); it is unique
+(`hom_ext_S_U`); `coprodEquiv : C₂ * C₃ ≃* PSL(2, ℤ)`. Consequently, for `w` even and `2`
+invertible: `P ∈ W_w ⟺ P = φ(S)` for a 1-cocycle `φ` with `φ(T) = 0`
+(`mem_periodPolynomials_iff_exists_cocycle`), and that cocycle is unique
+(`existsUnique_cocycle_of_mem_periodPolynomials`).
+
+The presentation was written by a background agent from the plan below and re-checked here
+(build, no `sorry`, standard axioms only, statement as specified).
+
+| Step | Outline |
+|---|---|
+| factors | `C₂ = Multiplicative (ZMod 2)`, `C₃ = Multiplicative (ZMod 3)`, mapped to `S` and `U` |
+| ping-pong space | integer `2 × 2` matrices with `M ↦ gMgᵀ` (`−1` acts trivially, so `PSL(2, ℤ)` acts) |
+| ping-pong sets | symmetric `(a b; b c)` with `a, c ≥ 0` and `b < 0` (`X₀`), resp. `b > 0` (`X₁`) |
+| inclusions | `S : (a, b, c) ↦ (c, −b, a)` sends `X₁` into `X₀`; `U : (a, b, c) ↦ (a − 2b + c, a − b, a)` and `U² : ↦ (c, c − b, a − 2b + c)` send `X₀` into `X₁` |
+| injectivity | Mathlib's ping-pong lemma for free products (`Monoid.CoprodI.lift_injective_of_ping_pong`) |
+| surjectivity | `S, U` generate (TauCeti `closure_coe_S_coe_T_mul_coe_S`) |
+
+Not found in Mathlib or TauCeti (text search by the agent and earlier by me). Still to write:
+parabolic `H¹` as the quotient `W_w / ⟨X^w − Y^w⟩`, and the comparison with Mathlib's
+`groupCohomology`.
+
 ### S10(d), first step. A Siegel form on block-diagonal matrices (`Siegel/BlockDiagonal.lean`, 13 Nov 2026)
 
 **Statement.** `diag(Z₁, Z₂) ∈ ℍ_{n+m}` (`isSiegel_fromBlocks`). The embedding
@@ -508,9 +533,13 @@ TauCeti's `W_w ≅ M_k × S_k` this is the Eichler–Shimura statement `H¹_par 
 (`act_blockEmbed`) and the same automorphy factor (`j_blockEmbed`). Hence for a Siegel modular form
 `F` of degree `n + m`, weight `k`, and `γ ∈ Sp(2n, ℤ)`:
 `F(diag(γZ₁, Z₂)) = det(CZ₁ + D)^k F(diag(Z₁, Z₂))` (`SiegelModularForm.restrict_smul`).
-Proofs: block multiplication; `(CZ + D)` becomes `diag(CZ₁ + D, 1)`. Not yet: holomorphy and
-boundedness of `Z₁ ↦ F(diag(Z₁, Z₂))`, which would make it a `SiegelModularForm n k` and the
-restriction a homomorphism of graded rings `M_*(Sp(2(n+m))) → M_*(Sp(2n)) ⊗ M_*(Sp(2m))`. The
+Proofs: block multiplication; `(CZ + D)` becomes `diag(CZ₁ + D, 1)`. The restriction is holomorphic
+(`isHolomorphic_restrictLeft`: compose with the affine map `X ↦ diag(X, Z₂)`). **Obstacle:**
+boundedness of `Z₁ ↦ F(diag(Z₁, Z₂))` on `Im Z₁ ≥ c` for *fixed* `Z₂` does not follow from our
+definition of a Siegel modular form, which bounds `F` only where all of `Im Z` is large. It
+follows from the Fourier expansion (Koecher), stage S4. Until then the restriction is not yet a
+`SiegelModularForm n k`, and the homomorphism of graded rings
+`M_*(Sp(2(n+m))) → M_*(Sp(2n)) ⊗ M_*(Sp(2m))` is not yet defined. The
 theta case `Θ(diag(Z₁, Z₂)) = Θ(Z₁)Θ(Z₂)` was already in `Theta.lean`. Standard axioms only.
 
 ### S10(c), second half. The `sl₂` of Ramanujan's vector field (`SerreDerivative/Sl2.lean`, 13 Nov 2026)
