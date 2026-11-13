@@ -571,6 +571,46 @@ Not found in Mathlib or TauCeti (text search by the agent and earlier by me). St
 parabolic `H¹` as the quotient `W_w / ⟨X^w − Y^w⟩`, and the comparison with Mathlib's
 `groupCohomology`.
 
+### S13(b'), parabolic cohomology and Eichler–Shimura (`Cohomology/Parabolic.lean`, `EichlerShimura.lean`, 13 Nov 2026)
+
+Objects: `Cochain R w` (functions `SL(2, ℤ) → V_w`), `cocycles`, `coboundaryMap v = (γ ↦ v∣γ − v)`,
+`parabolicCocycles` (cocycles with `φ(T) = v∣T − v` for some `v`), and
+`ParabolicH1 R w = parabolicCocycles ⧸ coboundaries`.
+
+1. **`W_w → H¹_par` is onto** (`periodToH1_surjective`, `2` invertible, `w` even). For a period
+   polynomial `P` let `φ_P` be the unique cocycle with `φ(T) = 0`, `φ(S) = P`
+   (`cocycleOfPeriod`); uniqueness makes `P ↦ φ_P` linear (`periodToCocycle`). Given a parabolic
+   `φ` with `φ(T) = v∣T − v`, the cocycle `φ − ∂v` vanishes at `T`, so it is `φ_P` for
+   `P = (φ − ∂v)(S) ∈ W_w`, and `[φ] = [φ_P]`.
+2. **Kernel** (`periodToH1_eq_zero_iff`): `[φ_P] = 0` iff `P = v∣S − v` for some `v` with
+   `v∣T = v`. (If `φ_P = ∂v`, evaluate at `T` and at `S`; conversely `∂v` is a cocycle vanishing
+   at `T` with value `P` at `S`, so it is `φ_P`.)
+3. **Forms fixed by `T` are multiples of `Y^w`** over a field of characteristic zero
+   (`eq_smul_yPow_of_act_T`). Dehomogenise: `p(x) = P(x, 1)` (`dehom`). Then `P∣T = P` becomes
+   `p(x + 1) = p(x)` (`dehom_linearSubst_T`), so `p − p(0)` vanishes at every natural number and
+   is zero (`eq_C_of_comp_X_add_one`). Dehomogenisation is injective on forms of fixed degree
+   (TauCeti's `dehomogenize_injOn`), and `Y^w ↦ 1`.
+4. Hence the kernel is the line of `X^w − Y^w` (`ker_periodToH1`, using
+   `eisensteinCocycle_S`), and **`W_w ⧸ ⟨X^w − Y^w⟩ ≃ H¹_par`** (`parabolicH1Equiv`).
+5. **Eichler–Shimura** (`eichlerShimuraParabolic`, `w` even, `w ≠ 0`, over `ℂ`):
+   `S_{w+2} × S_{w+2} ≃ H¹_par`, `(f, g) ↦ [r_f⁺ + r_g⁻]`. TauCeti gives
+   `periodPolynomialEquiv : M_k × S_k ≃ W_w` with `(E_k, 0) ↦ X^w − Y^w`
+   (`extendedEvenPeriodPolynomialEquiv_E`) and `M_k = S_k ⊕ ℂE_k`
+   (`isCompl_cuspFormSubmodule_span_E`). Injective: if the class is zero then
+   `(f, g) = c·(E_k, 0)`, so `g = 0` and `f ∈ S_k ∩ ℂE_k = 0`. Surjective: write
+   `F = f + cE_k`; the `E_k` part maps to the class of `X^w − Y^w`, which is zero.
+   Corollary `finrank_parabolicH1`: `dim H¹_par = 2 dim S_{w+2}`.
+
+Lean obstacle met and worked around: for a submodule `p` of TauCeti's
+`homogeneousSubmodule (Fin 2) R w` (or of functions into it), `p ⧸ q` and `q.mkQ` fail to
+elaborate (the unifier does not match the two `AddCommMonoid` instance paths on `↥p`). Wrapping
+the ambient types in definitions `Cochain`, `PeriodSpace` with their instances declared once
+fixes it. `PeriodSpace R w` is `W_w` (`periodSpaceEquiv` is the identity).
+
+Not done: the comparison with Mathlib's `groupCohomology` (left action, `Rep` category); Hecke
+operators on `H¹_par` and the Hecke-equivariance of the isomorphism; the full `H¹` (which also
+contains the Eisenstein class).
+
 ### S10(d), first step. A Siegel form on block-diagonal matrices (`Siegel/BlockDiagonal.lean`, 13 Nov 2026)
 
 **Statement.** `diag(Z₁, Z₂) ∈ ℍ_{n+m}` (`isSiegel_fromBlocks`). The embedding
