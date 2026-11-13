@@ -347,6 +347,74 @@ form are the same for all `Z`; only the complex structure moves. TauCeti had the
 is a block of its inverse). Not proved: equivariance under `Sp(2n, ℤ)` (S11(b)); that `Z ↦` this point
 is injective; anything about curves. Standard axioms only.
 
+### S11(b). `Sp(2n, ℝ)` permutes the complex structures `J_Z` (`Equivariance.lean`, 13 Nov 2026)
+
+**Statement.** For `γ = (A B; C D) ∈ Sp(2n, ℝ)` put `g_γ = (Dᵀ Bᵀ; Cᵀ Aᵀ) = σγᵀσ`, `σ = (0 1; 1 0)`
+(`periodAction`). Then `g_γ J_{γZ} = J_Z g_γ` (`periodAction_mul_complexStructureOf_act`,
+`complexStructureOf_smul`). `g_γ` is symplectic, `g_{γγ′} = g_{γ′}g_γ`, and `g_γ⁻¹ = εγε` with
+`ε = diag(1, −1)`, so `J_{γZ} = h J_Z h⁻¹` with `h = εγε` (`complexStructureOf_act`).
+
+| Step | Outline |
+|---|---|
+| The period map as a matrix | `φ_Z(x, y) = x + Zy` is the complex matrix `Π_Z = (1 Z; 0 0)` (`periodMatrix`) |
+| `J_Z` is multiplication by `i` | `Π_Z · J_Z = i · Π_Z` (`periodMatrix_mul_complexStructureOf`): two block identities using `Z = X + iY`, `YY⁻¹ = 1` |
+| `J_Z` is the only such real matrix | if `Π_Z N = Π_Z N′` with `N, N′` real then `N = N′` (`periodMatrix_mul_cx_injective`): real and imaginary parts of `K₁ + ZK₂ = 0` give `YK₂ = 0`, then `K₁ = 0` |
+| How `γ` moves the period map | `Π_Z · g_γ = (CZ + D)ᵀ · Π_{γZ}` (`periodMatrix_mul_periodAction`): first block is `(CZ + D)ᵀ = ZCᵀ + Dᵀ`; second is `(CZ + D)ᵀ(γZ) = (AZ + B)ᵀ`, which is the symmetry of `γZ` (`key_transpose`) |
+| Conclusion | `Π_Z g_γ J_{γZ} = (CZ+D)ᵀ Π_{γZ} J_{γZ} = i (CZ+D)ᵀ Π_{γZ} = i Π_Z g_γ = Π_Z J_Z g_γ`, then uniqueness |
+
+The reason in one line: `(CZ + D)ᵀ` is a *complex* linear map `ℂⁿ → ℂⁿ`, so it commutes with `i`.
+That is also why `det(CZ + D)` is the automorphy factor: it is the determinant of the map between
+the two complex vector spaces. Not yet done: the same statement for TauCeti's `HodgeStructure`
+objects (transport of `siegelHodgeStructure` along the lattice automorphism `g_γ` for
+`γ ∈ Sp(2n, ℤ)`). Standard axioms only.
+
+### S15(a). The orthogonal group of the lattice and the theta series (`ThetaOrthogonal.lean`, 13 Nov 2026)
+
+**Statement.** `latticeOrthogonalGroup L` is the group `O(L)` of isometries `g` of the ambient
+space with `g(L) = L`. It acts on tuples (`orthAct`); the Gram matrix and so every theta term is
+invariant (`gramL_orthAct`, `thetaTerm_orthAct`); the action commutes with the action of integral
+matrices on the index (`orthAct_tupleMul`). Isometric lattices have the same theta series in every
+degree (`siegelTheta_map_isometry`). Proofs are one line each: an isometry preserves inner
+products. Standard axioms only.
+
+What this is the start of: `Lⁿ = L ⊗ ℤⁿ` carries `O(L)` on the left factor and `GL(n, ℤ)` on the
+right. `Sp(2n, ℤ)` extends the `GL(n, ℤ)` action, not on `Lⁿ` but on functions on it (the theta
+series). See S15(c).
+
+### S15(b). Quadratic Hamiltonians are `sp(2n, ℝ)`; the oscillator of `Z` (`Hamiltonian.lean`, 13 Nov 2026)
+
+**Statement.** Phase space `ℝⁿ ⊕ ℝⁿ ∋ z = (q, p)`; `H_K(z) = ½ zᵀKz` for `K` symmetric; Hamilton's
+equations are `z′ = −JKz` (`hamiltonianField K`, with Mathlib's `J = (0 −1; 1 0)`).
+
+| Result | Outline |
+|---|---|
+| `A ∈ sp(2n, ℝ) ⟺ JA` symmetric (`mem_sp_iff_isSymm`) | Mathlib's `sp` is `AᵀJ = −JA`; transpose `JA` |
+| `sp(2n, ℝ) = {−JK : K symmetric}` (`mem_sp_iff_exists`) | `K = JA`, and `−J(JA) = A` |
+| `[X_K, X_L] = X_{{K, L}}`, `{K, L} = LJK − KJL` (`lie_hamiltonianField`) | noncommutative ring identity |
+| `½ zᵀ{K, L}z = (Kz)·(X_L z)` (`dotProduct_poissonBracket`) | `K`, `L` symmetric and `J` antisymmetric; the right side is the derivative of `H_K` along the flow of `H_L`, given `∇H_K = Kz` (that one line of calculus is not formalised) |
+| Energy conservation `(Kz)·(X_K z) = 0` | `{K, K} = 0` |
+| `exp(tA) ∈ Sp(2n, ℝ)` for `A ∈ sp` (`exp_smul_mem_symplecticGroup`) | `J Aᵀ J⁻¹ = −A`, so `J exp(Aᵀ) = exp(−A) J` (Mathlib `Matrix.exp_conj`), so `exp(A) J exp(A)ᵀ = J` |
+| `exp((s+t)A) = exp(sA)exp(tA)` (`exp_add_smul`) | Mathlib `Matrix.exp_add_of_commute` |
+| `X_{G_Z} = −J_Z` (`hamiltonianField_metricMatrix`) | `G_Z J_Z = J` and `J_Z² = −1` from S11(a) |
+| `exp(tM) = cos t + sin t·M` if `M² = −1` (`exp_smul_of_mul_self_eq_neg_one`) | `a + bi ↦ a + bM` is a continuous ring homomorphism `ℂ → Mat`; apply it to `e^{it} = cos t + i sin t` (Mathlib `NormedSpace.map_exp`, `Complex.liftAux`) |
+| Flow of the oscillator of `Z` is `cos t − sin t·J_Z`, period `2π` | the two rows above |
+
+So a point `Z ∈ ℍ_n` is the same thing as a harmonic oscillator on phase space with all
+frequencies 1: the Hamiltonian `½ zᵀG_Zz`, whose flow is rotation by `−t` in the complex structure
+`J_Z`. `Z = i·1` is the standard oscillator `½(|q|² + |p|²)`. Standard axioms only.
+
+### S15(c). The pair `(O(S), Sp(2n))` inside one symplectic group (`DualPair.lean`, 13 Nov 2026)
+
+**Statement.** For `S` symmetric `m × m` and `J` the standard symplectic matrix: `S ⊗ J` is
+alternating (`transpose_kronecker_J`), nondegenerate if `S` is (`isUnit_det_kronecker_J`); if
+`gᵀSg = S` and `γ ∈ Sp(2n)` then `g ⊗ γ` preserves `S ⊗ J` (`kronecker_preserves`); `g ⊗ 1` and
+`1 ⊗ γ` commute (`kronecker_one_commute`). Over any commutative ring; proofs are
+`(A ⊗ B)(C ⊗ D) = AC ⊗ BD`. Standard axioms only.
+
+Not done: identifying `S ⊗ J` with the standard `J` of size `2nm` after reindexing (so that the
+pair literally lands in Mathlib's `symplecticGroup (m × n)`); that each group is the full
+centraliser of the other (Howe's "dual pair" property); the Weil representation.
+
 ### S10(c), second half. The `sl₂` of Ramanujan's vector field (`SerreDerivative/Sl2.lean`, 13 Nov 2026)
 
 **Statement.** On `ℂ[X₀, X₁, X₂]`: `L` (`ramanujanDerivation`), `W` (`weightDerivation`,
