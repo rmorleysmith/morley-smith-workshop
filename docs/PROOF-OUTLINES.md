@@ -435,7 +435,16 @@ Survey of TauCeti and Mathlib by text search and reading module headers; the two
 | `sp`, `so` | Mathlib `LieAlgebra.Symplectic.sp`, `LieAlgebra.Orthogonal.so`, `so'` | `Mathlib/Algebra/Lie/Classical.lean` |
 | Hamiltonian mechanics, Poisson bracket | not found in Mathlib or TauCeti (text search) | |
 
-Not checked this time: CFSG, Stacks, Weil (AxiomMath) for these topics.
+AxiomMath repositories (GitHub code search across the organisation, 13 Nov 2026; file names only,
+nothing opened or built): CFSG has Spin groups of Lie type over finite fields
+(`CFSG/LieType/Universal/Spin/`, `CurtisTits/Spin.lean`), orthogonal groups and Heisenberg groups
+in the finite-group setting. No hits for "spinor genus" or "Poisson bracket". A repository not on
+our list, `AxiomMath/DedekindZetaZeroFree` (Apache-2.0, last pushed 13 Oct 2026), has a
+`Metaplectic/` directory (`Weil/`, `Kubota/`, `Torus/`, `Iwasawa/`, `Intertwining/`, …; file names
+such as `Weil/ThetaAndQuadraticOperators.lean`, `Weil/GlobalPhaseProductAndThetaSymmetries.lean`,
+`Torus/FiniteHeisenbergInducingData.lean`). Its README states the result as `ζ_K(s) ≠ 0` for
+`Re(s) > 31/32` for every number field `K`, formalising a paper by Cureton and Thorner; that is
+the repository's own claim, not checked here. To read before building anything metaplectic.
 
 Overlap to resolve later: our `latticeOrthogonalGroup` is the real-model counterpart of TauCeti's
 `Isometry L L`; the bridge is TauCeti's `realModel`.
