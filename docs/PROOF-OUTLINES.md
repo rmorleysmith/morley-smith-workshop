@@ -238,8 +238,9 @@ axioms only. Not found in Mathlib, TauCeti (field case only), CFSG, Stacks, Weil
 | Product at `i·1` | `tr(G(x)) = ∑_i ‖x_i‖²`, so each term is a product over `i`; a product of absolutely convergent series is the series over tuples (TauCeti `prod_tsum_of_summable_norm`) |
 | Fricke | the inversion at `N·Z` |
 
-Not proved: `covol(Lⁿ) = covol(L)ⁿ` in odd rank (true, not needed here); `Θ_{L^∨}(NZ) = Θ_{√N·L^∨}(Z)`
-(a rescaling); the comparison with TauCeti's `W_N` in degree one; that for `L` even of level `N` both
+Added 13 Nov 2026: `siegelTheta_smul_lattice` (`Θ_{c·L}(Z) = Θ_L(c²Z)`, by the bijection `v ↦ cv`) and
+`siegelTheta_fricke_sqrt` (the Fricke formula with `Θ_{√N·L^∨}(Z)` on the right).
+Not proved: `covol(Lⁿ) = covol(L)ⁿ` in odd rank (true, not needed here); the comparison with TauCeti's `W_N` in degree one; that for `L` even of level `N` both
 sides are modular forms for `Γ₀^{(n)}(N)`. Standard axioms only.
 
 ### S3(c). Original plan for the inversion (11 Nov 2026; carried out 12 Nov 2026, see above)

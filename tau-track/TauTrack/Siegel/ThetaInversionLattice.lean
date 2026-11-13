@@ -2,6 +2,7 @@ module
 
 public import TauTrack.Siegel.ThetaInversionGeneral
 public import TauCeti.Analysis.Normed.Ring.InfiniteSum
+public import TauCeti.Algebra.Module.ZLattice.Scaling
 
 /-!
 # The inversion of the theta series of any lattice, and the Fricke involution
@@ -26,12 +27,14 @@ Applied to `N·Z` it gives the action of the Fricke involution `Z ↦ −(N Z)�
 * `covolume_piLattice`: `covol(Lⁿ) = covol(L)ⁿ` (even rank).
 * `siegelTheta_inversion_lattice`: the inversion on `ℍ_n`.
 * `siegelTheta_fricke`: `Θ_L(−(N Z)⁻¹) = covol(L)^{−n} (−i)^{nk} N^{nk} det(Z)^k Θ_{L^∨}(N Z)`.
+* `siegelTheta_smul_lattice`: `Θ_{c·L}(Z) = Θ_L(c² Z)`; `siegelTheta_fricke_sqrt`: the Fricke
+  formula with `Θ_{√N·L^∨}(Z)` on the right.
 -/
 
 @[expose] public section
 
 open Matrix Complex Module Filter Topology
-open scoped Real RealInnerProductSpace ComplexOrder MatrixOrder
+open scoped Real RealInnerProductSpace ComplexOrder MatrixOrder Pointwise
 
 namespace TauTrack.Siegel
 
@@ -362,5 +365,47 @@ theorem siegelTheta_fricke (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattic
         siegelTheta (ZLattice.dual L) ((N : ℂ) • Z) := by
   rw [siegelTheta_inversion_lattice L hk (hZ.smul_pos hN), det_smul, mul_pow, ← pow_mul]
   ring
+
+/-! ## Rescaling the lattice -/
+
+omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
+/-- The theta series of the scaled lattice `c • L` at `Z` is the theta series of `L` at
+`c² Z`. -/
+theorem siegelTheta_smul_lattice (L : Submodule ℤ E) {c : ℝ} (hc : c ≠ 0) (Z : Matrix n n ℂ) :
+    siegelTheta (c • L) Z = siegelTheta L (((c ^ 2 : ℝ) : ℂ) • Z) := by
+  let e : L ≃ (c • L : Submodule ℤ E) := Equiv.ofBijective
+    (fun v => ⟨c • (v : E), Submodule.smul_mem_pointwise_smul _ c _ v.2⟩)
+    ⟨fun v w h => Subtype.ext (smul_right_injective E hc (congrArg Subtype.val h)),
+      fun w => by
+        obtain ⟨v, hv, hvw⟩ := (Submodule.mem_smul_pointwise_iff_exists _ _ _).mp w.2
+        exact ⟨⟨v, hv⟩, Subtype.ext hvw⟩⟩
+  rw [siegelTheta, siegelTheta, ← (Equiv.arrowCongr (Equiv.refl n) e).tsum_eq]
+  refine tsum_congr fun x => ?_
+  have hG : gramL (Equiv.arrowCongr (Equiv.refl n) e x) = (c ^ 2) • gramL x := by
+    have he : ∀ v : L, ((e v : (c • L : Submodule ℤ E)) : E) = c • (v : E) := fun v => rfl
+    ext i j
+    change ⟪((e (x i) : (c • L : Submodule ℤ E)) : E), ((e (x j) : (c • L : Submodule ℤ E)) : E)⟫ =
+      c ^ 2 * ⟪(x i : E), (x j : E)⟫
+    rw [he, he, real_inner_smul_left, real_inner_smul_right]
+    ring
+  rw [thetaTerm, thetaTerm, hG]
+  congr 2
+  have hcx : cx ((c ^ 2) • gramL x) = ((c ^ 2 : ℝ) : ℂ) • cx (gramL x) := by
+    ext i j; simp [cx]
+  rw [hcx, Matrix.smul_mul, Matrix.mul_smul]
+
+/-- **The Fricke involution exchanges `L` and `√N · L^∨`.** For a lattice `L` of rank `2k`,
+a real `N > 0` and `Z ∈ ℍ_n`:
+
+  `Θ_L(−(N Z)⁻¹) = covol(L)^{−n} · (−i)^{nk} · N^{nk} · det(Z)^k · Θ_{√N · L^∨}(Z)`. -/
+theorem siegelTheta_fricke_sqrt (L : Submodule ℤ E) [DiscreteTopology L] [IsZLattice ℝ L]
+    {k : ℕ} (hk : finrank ℝ E = 2 * k) {Z : Matrix n n ℂ} (hZ : IsSiegel Z) {N : ℝ}
+    (hN : 0 < N) :
+    siegelTheta L (-((N : ℂ) • Z)⁻¹) =
+      ((ZLattice.covolume L : ℂ) ^ Fintype.card n)⁻¹ * (-I) ^ (Fintype.card n * k) *
+        (N : ℂ) ^ (Fintype.card n * k) * Z.det ^ k *
+        siegelTheta (√N • ZLattice.dual L) Z := by
+  rw [siegelTheta_fricke L hk hZ hN,
+    siegelTheta_smul_lattice _ (Real.sqrt_ne_zero'.mpr hN), Real.sq_sqrt hN.le]
 
 end TauTrack.Siegel
