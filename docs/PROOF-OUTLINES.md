@@ -668,6 +668,59 @@ Lean: (1) as a `DirectSum.Gmodule` instance (no graded module of modular forms w
 Mathlib or TauCeti); the weight-`k` twist of the action that gives Hecke operators. Standard
 axioms only.
 
+### S16(c). Cusp forms are a graded module over `M_*`, free on `Δ` at level one (`CuspModule.lean`, `CuspModuleFree.lean`, 13 Nov 2026)
+
+**Statement.** For any `Γ` (with determinants `±1`): `DirectSum.Gmodule (ModularForm Γ) (CuspForm Γ)`
+(`instGmodule`), so `⨁ S_k` is a module over `⨁ M_k`. At level one: every cusp form is a modular
+form times `Δ` (`of_cuspForm_eq_smul_discriminant`), so `Δ` generates (`span_discriminant_eq_top`);
+`f • Δ = 0` only for `f = 0` (`smul_discriminant_eq_zero_iff`); hence
+`discriminantModuleEquiv : M_* ≃ S_*`, `f ↦ f • Δ`, an isomorphism of `M_*`-modules.
+
+| Step | Outline |
+|---|---|
+| graded action | Mathlib's `CuspForm.mulModularForm` (cusp × modular is cusp), cast along `j + i = i + j`; the six module laws are pointwise identities in `ℂ` |
+| generation | Mathlib's `CuspForm.discriminantEquiv` (`g ↦ g/Δ`), and `(g/Δ)·Δ = g` since `Δ` has no zeros |
+| freeness | the inclusion `ι : S_* → M_*` is `M_*`-linear (`cuspToModular_smul`, checked on homogeneous pieces) and injective; `ι(f • Δ) = f·Δ`; `M_*` is a domain (TauCeti) and `Δ ≠ 0` |
+
+`CuspModule.lean` imports only Mathlib. Standard axioms only.
+
+### S16(e). `E₄² = E₈` as an identity in both rings (`SigmaSeven.lean`, 13 Nov 2026)
+
+**Statement.** `E₄² = E₈` (`E₄_mul_E₄_eq_E_eight`); `σ₇(n) = σ₃(n) + 120 ∑_{i+j=n} σ₃(i)σ₃(j)` for
+all `n` (`sigma_seven_eq`, in `ℕ`); for Lambert series, with `G = q/(1 − q)`:
+`n⁷ • G = n³ • G + 120·(n³ • G)²` (`dirichletAct_pow_seven`). The `•` is Ring B, the square is
+Ring A.
+
+| Step | Outline |
+|---|---|
+| `E₄² = E₈` | both have weight 8 and constant term 1; the difference has `q`-expansion of order `> 8/12`, so it vanishes (Mathlib `sturm_bound_levelOne_nat`) |
+| `q`-expansions | `E₄ = 1 + 240 ∑σ₃(n)qⁿ`, `E₈ = 1 + 480 ∑σ₇(n)qⁿ` (Mathlib `E_qExpansion_coeff`, `B₄ = B₈ = −1/30`) |
+| compare | `(1 + 240s₃)² = 1 + 480s₃ + 57600s₃²`; divide by 480; coefficients are natural numbers |
+
+TauCeti proves `Θ_L = E₄²` and `= E₈` for rank 16 lattices; the convolution identity for `σ₇` was
+not found in Mathlib or TauCeti (text search). Imports only Mathlib. Standard axioms only.
+
+### S16(d). Hecke operators on `q`-series as the weight-`k` action (`Hecke.lean`, 13 Nov 2026)
+
+**Statement.** With `U_d(∑c_m q^m) = ∑c_{dm}q^m` and `V_a F(q) = F(q^a)`:
+`heckeSeries k n = ∑_{ad = n} a^{k−1}·V_a ∘ U_d` (`heckeSeries_eq_sum`), where `heckeSeries k n` has
+coefficients `∑_{d ∣ (m,n)} d^{k−1}c_{mn/d²}`. For `p` prime, `T_p = U_p + p^{k−1}V_p`
+(`heckeSeries_prime`). `U_d V_d = 1` (`U_V`). On level-one modular forms the `q`-expansion of
+TauCeti's `T_n f` is `heckeSeries k n` of the `q`-expansion of `f` (`qExpansion_heckeTLevelOne`), and
+the Eisenstein series are common eigenvectors with eigenvalue `σ_{k−1}(n)`
+(`heckeSeries_qExpansion_E`, from TauCeti's `heckeTLevelOne_E`).
+
+| Step | Outline |
+|---|---|
+| the sum over `ad = n` | the coefficient of `q^m` in `V_a U_d F` is `c_{d·m/a}` if `a ∣ m`, else 0; the `a ∣ n` with `a ∣ m` are the divisors of `gcd(m, n)`; `(n/a)(m/a) = mn/a²` |
+| to modular forms | TauCeti's `qExpansion_coeff_heckeTLevelOne` is the same coefficient formula |
+
+So the picture is: Ring B acts on `q`-series through `V` alone (weight "one", no `U`); the Hecke
+operators are the Dirichlet convolution of the family `a ↦ a^{k−1}V_a` with the family `d ↦ U_d`.
+Not proved here: the multiplication rule `T_mT_n = ∑_{d ∣ (m,n)} d^{k−1}T_{mn/d²}` for `heckeSeries`
+(TauCeti has Hecke multiplicativity for modular forms); that a normalised common eigenvector has
+multiplicative coefficients. Standard axioms only.
+
 ## Level one and level eleven
 
 ### S10(b), (c). The Serre derivative of `Δ`; `D` as a Lie derivative (`SerreDerivative/Basic.lean`, 13 Nov 2026)
