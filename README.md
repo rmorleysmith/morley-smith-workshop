@@ -59,6 +59,8 @@ idea (private notes)  →  Workshop/<Name>/ (here, private)  →  public results
 | [`TwoRings` (cusp forms as a graded module)](tau-track/TauTrack/TwoRings/CuspModule.lean) | `⨁ S_k(Γ)` is a graded module over `⨁ M_k(Γ)`; at level one it is free of rank one on `Δ` (`CuspModuleFree.lean`: `M_* ≃ S_*`, `f ↦ f • Δ`) | builds, standard axioms only (S16(c)) |
 | [`TwoRings` (`E₄² = E₈`)](tau-track/TauTrack/TwoRings/SigmaSeven.lean) | `E₄² = E₈`; `σ₇(n) = σ₃(n) + 120 ∑_{i+j=n} σ₃(i)σ₃(j)`; the Lambert-series form using both products | builds, standard axioms only (S16(e)); imports only Mathlib |
 | [`TwoRings` (Hecke operators)](tau-track/TauTrack/TwoRings/Hecke.lean) | `T_n = ∑_{ad=n} a^{k−1}V_aU_d` on `q`-series; `T_p = U_p + p^{k−1}V_p`; agrees with TauCeti's `T_n` on level-one forms; `E_k` are common eigenvectors with eigenvalue `σ_{k−1}(n)` | builds, standard axioms only (S16(d)) |
+| [`Siegel` (block-diagonal restriction)](tau-track/TauTrack/Siegel/BlockDiagonal.lean) | `Sp(2n) → Sp(2(n+m))`; for `F` of degree `n+m`: `F(diag(γZ₁, Z₂)) = det(CZ₁+D)^k F(diag(Z₁, Z₂))` | builds, standard axioms only (S10(d), first step; holomorphy of the restriction not yet shown) |
+| [`Cohomology` (Eisenstein coboundary)](tau-track/TauTrack/Cohomology/EisensteinCoboundary.lean) | The coboundary of `Y^w` is a parabolic cocycle with value `X^w − Y^w` at `S` | builds, standard axioms only |
 | [`Siegel` (Petersson)](tau-track/TauTrack/Siegel/Petersson.lean) | `det Im(M·Z) = det Im Z / |j|²`; the Petersson integrand `conj(F)·G·(det Im Z)^k` of two Siegel modular forms is `Sp(2n, ℤ)`-invariant | builds, standard axioms only; the integral itself is not yet defined |
 Next: the Hecke and congruence track (C1–C4), planned in [`docs/ROADMAP.md`](docs/ROADMAP.md).
 

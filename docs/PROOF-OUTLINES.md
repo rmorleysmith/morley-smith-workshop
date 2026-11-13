@@ -479,6 +479,40 @@ After that: the quotient by coboundaries with `P∣T = P` gives parabolic `H¹`,
 with Mathlib's `groupCohomology` (`RepresentationTheory/Homological/GroupCohomology/LowDegree.lean`).
 Standard axioms only.
 
+### S13(b), second half. From a period polynomial to a cocycle; the Eisenstein coboundary (`Cohomology/PeriodCocycleConverse.lean`, `EisensteinCoboundary.lean`, 13 Nov 2026)
+
+**Statement (converse).** Given the presentation of `PSL(2, ℤ)` (`HasPresentation G`: for `s, u ∈ G`
+with `s² = 1`, `u³ = 1` there is a homomorphism `S ↦ s`, `U ↦ u`), for `G` the permutations of
+`V_w`: for `w` even and `P ∈ W_w` there is a cocycle `φ` with `φ(T) = 0`, `φ(S) = P`
+(`exists_cocycle_of_mem_periodPolynomials`).
+
+| Step | Outline |
+|---|---|
+| affine maps | `A_{γ,c} : v ↦ v∣γ + c` (`aff`); `A_{δ,d} ∘ A_{γ,c} = A_{γδ, c∣δ + d}` (`aff_mul_aff`); `A_{γ,c}⁻¹ = A_{γ⁻¹, −c∣γ⁻¹}` |
+| the relations | `A_{S,P}² = A_{−1, P∣S + P} = 1` is the first condition of `W_w`; `A_{U,P}³ = A_{−1, P∣U² + P∣U + P} = 1` is the second (`−1` acts trivially, `w` even) |
+| the homomorphism | the presentation gives `Ψ : SL(2, ℤ) → Perm(V_w)` with `Ψ(S) = A_{S,P}⁻¹`, `Ψ(U) = A_{U,P}⁻¹` |
+| the cocycle | by induction over the generators, `Ψ(γ)⁻¹ = A_{γ, c}` for some `c`; put `φ(γ) = Ψ(γ)⁻¹(0)`; the composition rule is the cocycle rule |
+| parabolic | `P = φ(U) = φ(T)∣S + φ(S) = φ(T)∣S + P`, so `φ(T)∣S = 0`, so `φ(T) = 0` |
+
+**Statement (Eisenstein).** `Y^w∣T = Y^w` and `Y^w∣S = X^w`, so the coboundary of `Y^w` is a
+parabolic cocycle with value `X^w − Y^w` at `S` (`eisensteinCocycle_S`), TauCeti's
+`eisensteinPeriodPolynomial`. So parabolic `H¹` is `W_w` modulo the line of `X^w − Y^w`; with
+TauCeti's `W_w ≅ M_k × S_k` this is the Eichler–Shimura statement `H¹_par ≅ S_k ⊕ S_k`
+(the quotient and that last identification are not yet written in Lean). Standard axioms only.
+
+### S10(d), first step. A Siegel form on block-diagonal matrices (`Siegel/BlockDiagonal.lean`, 13 Nov 2026)
+
+**Statement.** `diag(Z₁, Z₂) ∈ ℍ_{n+m}` (`isSiegel_fromBlocks`). The embedding
+`ι : (A B; C D) ↦ (A⊕1, B⊕0; C⊕0, D⊕1)` (`blockEmbed`) maps `Sp(2n)` into `Sp(2(n+m))`
+(`blockEmbed_mem`, over any commutative ring), with `ι(γ)·diag(Z₁, Z₂) = diag(γZ₁, Z₂)`
+(`act_blockEmbed`) and the same automorphy factor (`j_blockEmbed`). Hence for a Siegel modular form
+`F` of degree `n + m`, weight `k`, and `γ ∈ Sp(2n, ℤ)`:
+`F(diag(γZ₁, Z₂)) = det(CZ₁ + D)^k F(diag(Z₁, Z₂))` (`SiegelModularForm.restrict_smul`).
+Proofs: block multiplication; `(CZ + D)` becomes `diag(CZ₁ + D, 1)`. Not yet: holomorphy and
+boundedness of `Z₁ ↦ F(diag(Z₁, Z₂))`, which would make it a `SiegelModularForm n k` and the
+restriction a homomorphism of graded rings `M_*(Sp(2(n+m))) → M_*(Sp(2n)) ⊗ M_*(Sp(2m))`. The
+theta case `Θ(diag(Z₁, Z₂)) = Θ(Z₁)Θ(Z₂)` was already in `Theta.lean`. Standard axioms only.
+
 ### S10(c), second half. The `sl₂` of Ramanujan's vector field (`SerreDerivative/Sl2.lean`, 13 Nov 2026)
 
 **Statement.** On `ℂ[X₀, X₁, X₂]`: `L` (`ramanujanDerivation`), `W` (`weightDerivation`,
