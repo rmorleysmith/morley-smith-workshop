@@ -1,6 +1,7 @@
 module
 
-public import TauTrack.Siegel.ThetaForm
+public import TauTrack.Siegel.Generators
+import Mathlib.Tactic
 
 /-!
 # Generation of `Sp(2n, ℤ)` by the standard generators

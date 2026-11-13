@@ -1,6 +1,7 @@
 module
 
 public import TauTrack.Siegel.Generation
+public import TauTrack.Siegel.ThetaForm
 public import TauTrack.Siegel.GradedRing
 public import TauTrack.Siegel.Examples
 

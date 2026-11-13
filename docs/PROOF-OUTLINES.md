@@ -459,7 +459,7 @@ fundamental domain, cusp forms, convergence, finite dimension.
 
 ## Level one and level eleven
 
-### S10(b), (c). The Serre derivative of `Δ`; `D` as a Lie derivative (`RamanujanTau/SerreDerivative.lean`, 13 Nov 2026)
+### S10(b), (c). The Serre derivative of `Δ`; `D` as a Lie derivative (`SerreDerivative/Basic.lean`, 13 Nov 2026)
 
 **Statements.** With `D = (2πi)⁻¹ d/dz` and `∂_k = D − (k/12)E₂` (Mathlib's definitions):
 
