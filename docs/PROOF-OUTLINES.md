@@ -301,7 +301,13 @@ Done in stage A:
 
 Plan for the remaining stages (not started):
 
-* **Stage B, the torus.** For fixed `Y`, `G_Y(X) = F(X + Xᵀ + iY)` on real `n × n` matrices is
+* **Stage B.1, done 14 Nov 2026** (`TorusLift.lean`, Mathlib only, general). A function `G` on
+  `ℝ^d` periodic under `ℤ^d` defines `torusLift G` on Mathlib's `UnitAddTorus d`, with
+  `torusLift G (torusMk x) = G x`; it is continuous when `G` is, because `torusMk` is an open
+  surjection, hence a quotient map. Its Fourier coefficients are box integrals
+  `∫_{(0,1]^d} e^{−2πi⟨m,x⟩} G(x) dx` (`mFourierCoeff_torusLift`), and if they are summable
+  then `G(x) = ∑_m c_m e^{2πi⟨m,x⟩}` at every point (`hasSum_mFourier_of_summable`).
+* **Stage B.2, the torus for a Siegel form (next).** For fixed `Y`, `G_Y(X) = F(X + Xᵀ + iY)` on real `n × n` matrices is
   continuous and `ℤ^{n×n}`-periodic, so it is a function on Mathlib's `UnitAddTorus (n × n)`.
   (Using all of `n × n` avoids ordering the index set; the price is to show that the coefficient
   at `M` vanishes unless `M` is symmetric with even diagonal, which follows from invariance under
