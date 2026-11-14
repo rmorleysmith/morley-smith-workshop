@@ -281,6 +281,44 @@ stated from memory, to be checked).
 Not yet done: the expansion of a *general* Siegel modular form (S4 proper), which needs Fourier
 series of a holomorphic function periodic in each entry of `X`, and Koecher.
 
+### S4, stage A. Periodicity, the `GL(n, ℤ)` law and the contour shift (`Fourier.lean`, 14 Nov 2026)
+
+Target of S4: `F(Z) = ∑_{T ≥ 0} a(T) e^{2πi tr(TZ)}` for every Siegel modular form, absolutely
+convergent on `ℍ_n`, with `a(UᵀTU) = det(U)^k a(T)`; and as a consequence `F` is bounded on every
+region `Im Z ≥ c·1`, `c > 0` (this unblocks S10(d) and the definition of cusp forms).
+
+Done in stage A:
+
+1. **Periodicity** (`map_add_ci`): `F(Z + S) = F(Z)`, from the generator `(1 S; 0 1)`.
+2. **`GL(n, ℤ)` law** (`map_gU`, `smul_gU_val`): `F(U Z Uᵀ) = det(V)^k F(Z)` for `VU = 1`, from
+   the generator `(U 0; 0 Vᵀ)`.
+3. **Contour shift** (`integral_lineFun_eq`). For `N` symmetric integral and `m ∈ ℤ` put
+   `g(w) = F(Z + wN) e^{−2πi m w}` (`lineFun`). It is holomorphic where `Z + wN ∈ ℍ_n`
+   (`differentiableAt_lineFun`) and has period 1 (`lineFun_add_one`, by 1). Cauchy's theorem on
+   the rectangle `[0,1] × [t₁,t₂]` (Mathlib's `integral_boundary_rect_eq_zero_of_differentiableOn`)
+   gives bottom − top + right − left = 0, and right = left by periodicity
+   (`integral_eq_of_periodic_of_differentiableOn`). So `∫₀¹ g(x + it) dx` does not depend on `t`.
+
+Plan for the remaining stages (not started):
+
+* **Stage B, the torus.** For fixed `Y`, `G_Y(X) = F(X + Xᵀ + iY)` on real `n × n` matrices is
+  continuous and `ℤ^{n×n}`-periodic, so it is a function on Mathlib's `UnitAddTorus (n × n)`.
+  (Using all of `n × n` avoids ordering the index set; the price is to show that the coefficient
+  at `M` vanishes unless `M` is symmetric with even diagonal, which follows from invariance under
+  antisymmetric shifts and under `X ↦ X + E_ii/2`.) Mathlib: `mFourierCoeff`,
+  `mFourierCoeff_eq_integral` (integral over a box).
+* **Stage C, independence of `Y`.** Fubini puts the integral over one coordinate innermost; the
+  contour shift with `N = E_ii` or `E_ij + E_ji` shows `c_T(Y) e^{2π tr(TY)}` is unchanged when
+  one entry of `Y` moves. The cone of positive matrices is open and connected, so this quantity
+  is a constant `a(T)`.
+* **Stage D, positivity and convergence.** If `T` is not positive semidefinite take `v` with
+  `vᵀTv < 0` and `Y = c₀ + λvvᵀ`: `|a(T)| ≤ B e^{2π tr(TY)} → 0`, so `a(T) = 0` (our definition
+  includes boundedness, so Koecher's principle is not needed for this). Parseval
+  (`hasSum_sq_mFourierCoeff`) at `Y = ε` gives `|a(T)| ≤ C_ε e^{2πε tr T}`, hence absolute
+  convergence at every `Y` and the pointwise expansion
+  (`hasSum_mFourier_series_apply_of_summable`), and the bound on `Im Z ≥ c·1`.
+* **Stage E.** `a(UᵀTU) = det(U)^k a(T)` from the `GL(n, ℤ)` law and a change of variables.
+
 ### S10(a). The graded ring of Siegel modular forms (`GradedRing.lean`, 13 Nov 2026)
 
 **Statement.** For a fixed degree `n`, each `M_k` (Siegel modular forms of weight `k`) is a complex
