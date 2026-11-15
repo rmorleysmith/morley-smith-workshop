@@ -396,8 +396,30 @@ definition, stated from memory). `F.fourierJacobi m : JacobiForm k m` has functi
 `a(M) ≠ 0` have `M` symmetric with even `M₀₀`, so they are indexed by `(n, r)`; and `M ≥ 0` gives
 `det M = 4nm − r² ≥ 0`. `hasSum_fourierJacobi_nat`: `F(τ, z, τ') = ∑_{m ≥ 0} φ_m(τ, z) e^{2πi m τ'}`.
 
-**Not yet done.** The vector space of Jacobi forms; `τ ↦ φ_0(τ)` as an elliptic modular form
-(Siegel's `Φ`) and the cusp condition; `V_m` and the Maass relation.
+**Siegel's `Φ` operator in degree two (`SiegelPhi.lean`, 15 Nov 2026).**
+`F.siegelPhi : ModularForm 𝒮ℒ k` is `τ ↦ φ_0(τ, 0)`, a modular form of level one in Mathlib's
+sense.
+
+| Field | Outline |
+|---|---|
+| modular law | `fjCoeff_modular` with `c = 0`, `z = 0`: `φ_0(γτ, 0) = (rτ+s)^k φ_0(τ, 0)`; matched to Mathlib's slash action as in `DegreeOne.lean` |
+| holomorphy | `differentiableAt_fjCoeff` composed with `τ ↦ (τ, 0)` |
+| bounded at `i∞` | for `Im τ ≥ 1`: `|φ_0(τ, 0)| ≤ ∑_{M₁₁ = 0} |a(M)| e^{−π M₀₀}`, because `a(M) ≠ 0` forces `M₀₀ ≥ 0` and the terms shrink as `Im τ` grows |
+| `q`-expansion | `(Φ F)(τ) = ∑_{n ≥ 0} a(2n 0; 0 0) e^{2πi n τ}` (`hasSum_siegelPhi`): in the expansion of `φ_0` the coefficients with `r ≠ 0` or `n < 0` vanish |
+
+**Cusp forms are the kernel of `Φ` (`SiegelPhiCusp.lean`, 15 Nov 2026).**
+`F.IsCusp ⟺ F.siegelPhi = 0` (`isCusp_iff_siegelPhi_eq_zero`), where `IsCusp` means `a(M) = 0`
+unless `M` is positive definite.
+
+| Step | Outline |
+|---|---|
+| `⟹` | every term of `φ_0` has `M₁₁ = 0`, so `M` is not positive definite |
+| `Φ F = 0 ⟹ a(2n 0; 0 0) = 0` | uniqueness of the expansion on the line `Im τ = 1` (`eq_of_hasSum_cexp_int`) |
+| `⟹ a(M) = 0` if `M₁₁ = 0` | such `M` with `a(M) ≠ 0` is `(2n 0; 0 0)` |
+| general `M ≥ 0`, not `> 0` | then `M₀₁² = M₀₀ M₁₁` (else `posDef_two`). If `M₀₀ = 0`: exchange the variables (`coeff_swap`). Otherwise write `M₀₀ = g a'`, `M₀₁ = g b'` with `g = gcd`, take Bézout `a'A + b'B = 1` and `W = (A −b'; B a') ∈ SL(2, ℤ)`: its second column `(−b', a')` is in the kernel of `M`, so `(WᵀMW)₁₁ = 0`, and `a(WᵀMW) = a(M)` (`coeff_conj`) |
+
+**Not yet done.** The vector space of Jacobi forms; `Φ` is linear and multiplicative;
+`Φ(Θ⁽²⁾_L) = Θ_L`; `V_m` and the Maass relation.
 
 **The theta case (`ThetaJacobi.lean`, 15 Nov 2026).** For `L` even unimodular,
 `φ_c(τ, z) = ∑_{v ∈ L, ‖v‖² = c} ϑ_L(τ; z, v)` (`fjCoeff_thetaModularForm`), with `ϑ_L` the lattice
