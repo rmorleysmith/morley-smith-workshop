@@ -337,9 +337,12 @@ Files: `TorusLift.lean` and `ParametricRect.lean` (Mathlib only, general), `Four
 * `CuspForm.lean`: `F ↦ a_F(M)` is linear (by uniqueness); `IsCusp F` means `a(M) = 0` unless
   `M` is positive definite; `cuspSubmodule n k`.
 
-**Not yet done.** The coefficients of `Θ_L` as representation numbers (needs the Gram matrices
-to be integral and a reindexing of `ThetaFourier.lean`'s sum over real matrices); coefficients of
-a product; Koecher's principle; the Siegel `Φ` operator (S6).
+* `ThetaCoeff.lean`: for `L` even unimodular, `a_{Θ_L}(M) = r_L(M)`, the number of tuples in
+  `Lⁿ` with Gram matrix `M` (`coeff_thetaModularForm`). Proof: group the theta series by the
+  (integral) Gram matrix (`hasSum_fiber`: a sum over the fibres of a map with finite fibres), then
+  uniqueness. Since `r_L(0) = 1`, `Θ_L` is not a cusp form.
+
+**Not yet done.** Coefficients of a product; Koecher's principle; the Siegel `Φ` operator (S6).
 
 ### S10(a). The graded ring of Siegel modular forms (`GradedRing.lean`, 13 Nov 2026)
 
