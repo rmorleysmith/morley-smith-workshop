@@ -299,31 +299,47 @@ Done in stage A:
    gives bottom − top + right − left = 0, and right = left by periodicity
    (`integral_eq_of_periodic_of_differentiableOn`). So `∫₀¹ g(x + it) dx` does not depend on `t`.
 
-Plan for the remaining stages (not started):
+### S4, stages B–E. The Fourier expansion of a Siegel modular form (15 Nov 2026)
 
-* **Stage B.1, done 14 Nov 2026** (`TorusLift.lean`, Mathlib only, general). A function `G` on
-  `ℝ^d` periodic under `ℤ^d` defines `torusLift G` on Mathlib's `UnitAddTorus d`, with
-  `torusLift G (torusMk x) = G x`; it is continuous when `G` is, because `torusMk` is an open
-  surjection, hence a quotient map. Its Fourier coefficients are box integrals
-  `∫_{(0,1]^d} e^{−2πi⟨m,x⟩} G(x) dx` (`mFourierCoeff_torusLift`), and if they are summable
-  then `G(x) = ∑_m c_m e^{2πi⟨m,x⟩}` at every point (`hasSum_mFourier_of_summable`).
-* **Stage B.2, the torus for a Siegel form (next).** For fixed `Y`, `G_Y(X) = F(X + Xᵀ + iY)` on real `n × n` matrices is
-  continuous and `ℤ^{n×n}`-periodic, so it is a function on Mathlib's `UnitAddTorus (n × n)`.
-  (Using all of `n × n` avoids ordering the index set; the price is to show that the coefficient
-  at `M` vanishes unless `M` is symmetric with even diagonal, which follows from invariance under
-  antisymmetric shifts and under `X ↦ X + E_ii/2`.) Mathlib: `mFourierCoeff`,
-  `mFourierCoeff_eq_integral` (integral over a box).
-* **Stage C, independence of `Y`.** Fubini puts the integral over one coordinate innermost; the
-  contour shift with `N = E_ii` or `E_ij + E_ji` shows `c_T(Y) e^{2π tr(TY)}` is unchanged when
-  one entry of `Y` moves. The cone of positive matrices is open and connected, so this quantity
-  is a constant `a(T)`.
-* **Stage D, positivity and convergence.** If `T` is not positive semidefinite take `v` with
-  `vᵀTv < 0` and `Y = c₀ + λvvᵀ`: `|a(T)| ≤ B e^{2π tr(TY)} → 0`, so `a(T) = 0` (our definition
-  includes boundedness, so Koecher's principle is not needed for this). Parseval
-  (`hasSum_sq_mFourierCoeff`) at `Y = ε` gives `|a(T)| ≤ C_ε e^{2πε tr T}`, hence absolute
-  convergence at every `Y` and the pointwise expansion
-  (`hasSum_mFourier_series_apply_of_summable`), and the bound on `Im Z ≥ c·1`.
-* **Stage E.** `a(UᵀTU) = det(U)^k a(T)` from the `GL(n, ℤ)` law and a change of variables.
+**Statement.** For a Siegel modular form `F` of degree `n` and weight `k` there are numbers
+`a(M)`, `M` an integral `n × n` matrix (`SiegelModularForm.coeff`), with
+
+  `F(Z) = ∑_M a(M) e^{πi ⟨M, Z⟩}`,  `⟨M, Z⟩ = ∑ M_ij Z_ij = tr(Mᵀ Z)`,
+
+absolutely convergent on `ℍ_n` (`hasSum_fourier`, `summable_norm_fourier`). `a(M) = 0` unless `M`
+is symmetric, positive semidefinite and has even diagonal. With `T = M/2` this is the textbook
+`∑_{T ≥ 0 half-integral} a(T) e^{2πi tr(TZ)}`. Consequences: `F` is bounded on every region
+`Im Z ≥ c·1`, `c > 0` (`exists_bound_of_pos`); the coefficients are unique
+(`coeff_eq_of_hasSum`); `a(Vᵀ M V) = det(V)^k a(M)` for `V ∈ GL(n, ℤ)` (`coeff_conj`).
+
+Files: `TorusLift.lean` and `ParametricRect.lean` (Mathlib only, general), `FourierCoeff.lean`,
+`FourierExpansion.lean`, `FourierUnique.lean`. Standard axioms only.
+
+| Stage | Outline |
+|---|---|
+| B.1 torus (`TorusLift.lean`) | A `ℤ^d`-periodic `G` on `ℝ^d` gives `torusLift G` on Mathlib's `UnitAddTorus d`; continuous when `G` is (the covering map is an open surjection). Coefficients are box integrals; if summable, `G(x) = ∑ c_m e^{2πi⟨m,x⟩}`. **Translation**: `G(· + b)` has coefficients `e^{2πi⟨m,b⟩} c_m` (Haar measure on the torus is translation invariant). **Bound**: `|c_m| ≤ sup |G|`. **Uniqueness**: if `G(x) = ∑ c_m e^{2πi⟨m,x⟩}` with `∑ |c_m| < ∞` then the `c_m` are the Fourier coefficients (the series converges uniformly, hence in `L²`, and the characters are orthonormal) |
+| B.2 slice (`FourierCoeff.lean`) | `slice F W x = F(W + X + Xᵀ)` for a real array `x` (all of `n × n`, so no ordering of the index set is needed). It is continuous and `ℤ^{n×n}`-periodic by `F(Z + S) = F(Z)`. `fc F W M` is its Fourier coefficient at `M` |
+| C real shifts | `slice F W (x + b) = slice F (W + B + Bᵀ) x`, so by the translation law `fc F (W + N) M = e^{πi⟨M,N⟩} fc F W M` for `N` real symmetric (`fc_add_cx`) |
+| C imaginary shifts | Claim: `fc F (W + iN) M = e^{−π⟨M,N⟩} fc F W M` if `Im W + tN > 0` on `[0,1]` (`fc_add_I_smul_cx`). Put `K(x, w) = e^{−2πi⟨M,x⟩} F(W + wN + X + Xᵀ) e^{−πi⟨M,N⟩w}` and `k(w) = ∫_box K(x, w) dx`. `K` is holomorphic in `w` on the unit square and jointly continuous. By the real-shift law `k(w + s) = k(w)` for real `s`. **Cauchy with a parameter** (`ParametricRect.lean`): for each `x` the integral of `K(x, ·)` round the square is 0; integrate over `x` and exchange the integrals (Fubini, continuous on a compact set); so the integral of `k` round the square is 0. The vertical sides cancel and the horizontal sides are `k(0)` and `k(i)`, so `k(i) = k(0)` |
+| C conclusion | The cone of positive matrices is convex: join `1` to `Y = Im Z` by a segment (`posDef_segment`), then add `Re Z`. So `fc F Z M = a(M) e^{πi⟨M,Z⟩}` for all `Z ∈ ℍ_n` (`fc_eq`), where `a(M)` is defined at the base point `i·1` |
+| D support | Not symmetric: the slice is invariant under antisymmetric `b`, and a suitable `b` has `e^{2πi⟨M,b⟩} = −1`. Odd diagonal: shift by `E_ii` (integral, so the slice is unchanged) gives the factor `e^{πi M_ii} = −1`. `vᵀMv < 0`: on `Im Z = c₁·1 + λ vvᵀ` the form is bounded by `B` (the definition's bound), so `|a(M)| e^{−π c₁ tr M} e^{πλ|vᵀMv|} ≤ B` for all `λ ≥ 0`, hence `a(M) = 0`. Our definition includes boundedness on one region, so Koecher's principle is not used |
+| D growth | On the compact torus `Im Z = ε·1` the form is bounded by some `C_ε`, so `|a(M)| ≤ C_ε e^{πε tr M}` (`exists_coeff_bound`) |
+| D convergence | For `M ≥ 0` and `Im Z ≥ 2ε·1`: `⟨M, Im Z⟩ ≥ 2ε tr M` (trace of a product of positive semidefinite matrices), so the term is at most `C_ε e^{−πε tr M}`. Entries of `M ≥ 0` satisfy `|M_ij| ≤ tr M`, so this is at most `C_ε ∏_{ij} e^{−δ|M_ij|}`, summable over all integral matrices as a product of geometric series (`summable_matrix_majorant`) |
+| D expansion | Fourier inversion for the slice at base point `Z` itself, evaluated at `x = 0` (`hasSum_fourier`). The same majorant bounds `F` on `Im Z ≥ c·1` |
+| E uniqueness | For `b` supported on symmetric matrices the series `∑ b(M) e^{πi⟨M, Z₀ + X + Xᵀ⟩}` is a Fourier series in `x` with coefficients `b(M) e^{πi⟨M,Z₀⟩}`; apply torus uniqueness (`coeff_eq_of_hasSum`). The restriction to symmetric `b` is needed: `M` and `Mᵀ` give the same function of `x` |
+| E `GL(n, ℤ)` | For `VU = 1`: `F(UZUᵀ) = det(V)^k F(Z)` and `⟨VᵀMV, UZUᵀ⟩ = ⟨M, Z⟩`. Reindex the expansion at `UZUᵀ` by `M ↦ VᵀMV` and compare coefficients, using `det(V)^{2k} = 1` |
+
+**Consequences proved the same day.**
+
+* `BlockRestriction.lean`: `Z₁ ↦ F(diag(Z₁, Z₂))` is a Siegel modular form of degree `n`
+  (`SiegelModularForm.restrictLeft`). Boundedness: pick `c > 0` with `Im Z₂ ≥ c·1`; then
+  `Im diag(Z₁, Z₂) ≥ c·1` whenever `Im Z₁ ≥ c·1`, and `F` is bounded there.
+* `CuspForm.lean`: `F ↦ a_F(M)` is linear (by uniqueness); `IsCusp F` means `a(M) = 0` unless
+  `M` is positive definite; `cuspSubmodule n k`.
+
+**Not yet done.** The coefficients of `Θ_L` as representation numbers (needs the Gram matrices
+to be integral and a reindexing of `ThetaFourier.lean`'s sum over real matrices); coefficients of
+a product; Koecher's principle; the Siegel `Φ` operator (S6).
 
 ### S10(a). The graded ring of Siegel modular forms (`GradedRing.lean`, 13 Nov 2026)
 
@@ -685,12 +701,12 @@ contains the Eisenstein class).
 `F` of degree `n + m`, weight `k`, and `γ ∈ Sp(2n, ℤ)`:
 `F(diag(γZ₁, Z₂)) = det(CZ₁ + D)^k F(diag(Z₁, Z₂))` (`SiegelModularForm.restrict_smul`).
 Proofs: block multiplication; `(CZ + D)` becomes `diag(CZ₁ + D, 1)`. The restriction is holomorphic
-(`isHolomorphic_restrictLeft`: compose with the affine map `X ↦ diag(X, Z₂)`). **Obstacle:**
-boundedness of `Z₁ ↦ F(diag(Z₁, Z₂))` on `Im Z₁ ≥ c` for *fixed* `Z₂` does not follow from our
-definition of a Siegel modular form, which bounds `F` only where all of `Im Z` is large. It
-follows from the Fourier expansion (Koecher), stage S4. Until then the restriction is not yet a
-`SiegelModularForm n k`, and the homomorphism of graded rings
-`M_*(Sp(2(n+m))) → M_*(Sp(2n)) ⊗ M_*(Sp(2m))` is not yet defined. The
+(`isHolomorphic_restrictLeft`: compose with the affine map `X ↦ diag(X, Z₂)`). **Obstacle, resolved
+15 Nov 2026:** boundedness of `Z₁ ↦ F(diag(Z₁, Z₂))` on `Im Z₁ ≥ c` for *fixed* `Z₂` does not
+follow from our definition, which bounds `F` on one region only. It follows from the Fourier
+expansion (S4, `exists_bound_of_pos`), and `SiegelModularForm.restrictLeft` in
+`BlockRestriction.lean` is now a `SiegelModularForm n k`. The homomorphism of graded rings
+`M_*(Sp(2(n+m))) → M_*(Sp(2n))` is still to be written down. The
 theta case `Θ(diag(Z₁, Z₂)) = Θ(Z₁)Θ(Z₂)` was already in `Theta.lean`. Standard axioms only.
 
 ### S10(c), second half. The `sl₂` of Ramanujan's vector field (`SerreDerivative/Sl2.lean`, 13 Nov 2026)
