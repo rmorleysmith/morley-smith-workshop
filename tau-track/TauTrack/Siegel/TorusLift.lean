@@ -215,4 +215,56 @@ theorem exists_bound_of_periodic {G : (d → ℝ) → ℂ}
   have := hB (torusMk x) (Set.mem_univ _)
   rwa [torusLift_torusMk hG] at this
 
+/-! ## Uniqueness of the coefficients -/
+
+/-- **An absolutely convergent Fourier series determines its coefficients.** -/
+theorem mFourierCoeff_eq_of_hasSum {f : C(UnitAddTorus d, ℂ)} {c : (d → ℤ) → ℂ}
+    (hc : Summable fun m => ‖c m‖)
+    (h : ∀ t, HasSum (fun m => c m • UnitAddTorus.mFourier m t) (f t)) (m₀ : d → ℤ) :
+    UnitAddTorus.mFourierCoeff f m₀ = c m₀ := by
+  classical
+  have hsum : Summable fun m => c m • UnitAddTorus.mFourier (d := d) m := by
+    refine Summable.of_norm ?_
+    simpa only [norm_smul, UnitAddTorus.mFourier_norm, mul_one] using hc
+  have hg : HasSum (fun m => c m • UnitAddTorus.mFourier (d := d) m) f := by
+    have h1 := hsum.hasSum
+    have : (∑' m, c m • UnitAddTorus.mFourier (d := d) m) = f := by
+      ext t
+      have h2 := (ContinuousMap.evalCLM ℂ t).hasSum h1
+      simp only [map_smul] at h2
+      exact h2.unique (h t)
+    rwa [this] at h1
+  have hL := (ContinuousMap.toLp (E := ℂ) 2 (volume : Measure (UnitAddTorus d)) ℂ).hasSum hg
+  simp only [map_smul] at hL
+  have hin := (innerSL ℂ (UnitAddTorus.mFourierLp (d := d) 2 m₀)).hasSum hL
+  simp only [innerSL_apply_apply, inner_smul_right] at hin
+  have horth := orthonormal_iff_ite.mp (UnitAddTorus.orthonormal_mFourier (d := d)) m₀
+  have hin' : HasSum (fun m => c m * if m₀ = m then (1 : ℂ) else 0)
+      (inner ℂ (UnitAddTorus.mFourierLp (d := d) 2 m₀) (ContinuousMap.toLp 2 volume ℂ f)) := by
+    convert hin using 2 with m
+    rw [← horth m]
+  have hval : inner ℂ (UnitAddTorus.mFourierLp (d := d) 2 m₀) (ContinuousMap.toLp 2 volume ℂ f) =
+      UnitAddTorus.mFourierCoeff f m₀ := by
+    rw [← UnitAddTorus.mFourierCoeff_toLp, ← UnitAddTorus.mFourierBasis_repr,
+      HilbertBasis.repr_apply_apply, UnitAddTorus.coe_mFourierBasis]
+  rw [hval] at hin'
+  have hsingle : HasSum (fun m => c m * if m₀ = m then (1 : ℂ) else 0) (c m₀) := by
+    convert hasSum_ite_eq m₀ (c m₀) using 2 with m
+    by_cases hm : m = m₀
+    · simp [hm]
+    · simp [hm, Ne.symm hm]
+  exact hin'.unique hsingle
+
+/-- The same for a periodic function on `ℝ^d`: if `G(x) = ∑_m c_m e^{2πi ⟨m, x⟩}` with
+`∑ |c_m| < ∞`, then the `c_m` are the Fourier coefficients of `G`. -/
+theorem mFourierCoeff_torusLift_eq_of_hasSum {G : (d → ℝ) → ℂ}
+    (hG : ∀ (x : d → ℝ) (m : d → ℤ), G (x + fun i => (m i : ℝ)) = G x) (hcont : Continuous G)
+    {c : (d → ℤ) → ℂ} (hc : Summable fun m => ‖c m‖)
+    (h : ∀ x, HasSum (fun m => c m * Complex.exp (2 * π * I * ∑ i, (m i : ℂ) * x i)) (G x))
+    (m₀ : d → ℤ) : UnitAddTorus.mFourierCoeff (torusLift G) m₀ = c m₀ := by
+  refine mFourierCoeff_eq_of_hasSum (f := ⟨torusLift G, continuous_torusLift hG hcont⟩) hc
+    (fun t => ?_) m₀
+  obtain ⟨x, rfl⟩ := surjective_torusMk t
+  simpa only [ContinuousMap.coe_mk, smul_eq_mul, mFourier_torusMk, torusLift_torusMk hG] using h x
+
 end TauTrack
