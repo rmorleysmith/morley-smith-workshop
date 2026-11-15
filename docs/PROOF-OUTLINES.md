@@ -364,7 +364,16 @@ axioms only.
 
 **Not yet done.** The modular law `φ_c((aτ+b)/(cτ+d), z/(cτ+d)) = (cτ+d)^k e^{πi c·cz²/(cτ+d)} φ_c`
 (needs the embedded `SL(2, ℤ) ⊂ Sp(4, ℤ)` and uniqueness of the expansion in `τ'`); holomorphy of
-`φ_c`; Jacobi forms as a definition; `φ_c` of `Θ_L` as `∑_{‖v‖² = c} ϑ_L(τ; z, v)`.
+`φ_c`; Jacobi forms as a definition; `φ_0` and the cusp condition; `V_m` and the Maass relation.
+
+**The theta case (`ThetaJacobi.lean`, 15 Nov 2026).** For `L` even unimodular,
+`φ_c(τ, z) = ∑_{v ∈ L, ‖v‖² = c} ϑ_L(τ; z, v)` (`fjCoeff_thetaModularForm`), with `ϑ_L` the lattice
+Jacobi theta function of `ThetaCoupled.lean`. Both sides are the sum of
+`e^{πi(‖u‖²τ + 2⟪u,v⟫z)}` over pairs `(u, v)` with `‖v‖² = c` (it converges: it is a sub-sum of the
+theta series divided by `e^{πi c τ'}`). Grouping the pairs by Gram matrix gives
+`∑_{M₁₁ = c} r_L(M) e^{πi(M₀₀τ + 2M₀₁z)}`, which is `φ_c` because `a(M) = r_L(M)`; grouping by `v`
+gives the right side. So the elliptic law proved for single `ϑ_L(τ; z, v)` in `ThetaCoupled.lean`
+and the elliptic law of `φ_c` are the same statement, summed over the vectors of norm `c`.
 
 ### S10(a). The graded ring of Siegel modular forms (`GradedRing.lean`, 13 Nov 2026)
 
