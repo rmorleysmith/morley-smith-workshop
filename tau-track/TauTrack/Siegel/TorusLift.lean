@@ -188,4 +188,31 @@ theorem mFourierCoeff_torusLift_add {G : (d → ℝ) → ℂ}
   exact integral_add_right_eq_self
     (fun s : UnitAddTorus d => UnitAddTorus.mFourier (-m) s • torusLift G s) (torusMk b)
 
+/-! ## Bounds -/
+
+/-- A Fourier coefficient is bounded by the supremum of the function. -/
+theorem norm_mFourierCoeff_torusLift_le {G : (d → ℝ) → ℂ} {B : ℝ} (hB : ∀ x, ‖G x‖ ≤ B)
+    (m : d → ℤ) : ‖UnitAddTorus.mFourierCoeff (torusLift G) m‖ ≤ B := by
+  unfold UnitAddTorus.mFourierCoeff
+  have h := norm_integral_le_of_norm_le_const (μ := (volume : Measure (UnitAddTorus d)))
+    (f := fun t => UnitAddTorus.mFourier (-m) t • torusLift G t) (C := B)
+    (Filter.Eventually.of_forall fun t => by
+      rw [norm_smul]
+      have h1 : ‖UnitAddTorus.mFourier (-m) t‖ ≤ 1 :=
+        (ContinuousMap.norm_coe_le_norm _ t).trans_eq UnitAddTorus.mFourier_norm
+      calc ‖UnitAddTorus.mFourier (-m) t‖ * ‖torusLift G t‖ ≤ 1 * B :=
+            mul_le_mul h1 (hB _) (norm_nonneg _) zero_le_one
+        _ = B := one_mul B)
+  simpa using h
+
+/-- A continuous periodic function is bounded. -/
+theorem exists_bound_of_periodic {G : (d → ℝ) → ℂ}
+    (hG : ∀ (x : d → ℝ) (m : d → ℤ), G (x + fun i => (m i : ℝ)) = G x) (hc : Continuous G) :
+    ∃ B : ℝ, ∀ x, ‖G x‖ ≤ B := by
+  obtain ⟨B, hB⟩ := isCompact_univ.exists_bound_of_continuousOn
+    (continuous_torusLift hG hc).continuousOn
+  refine ⟨B, fun x => ?_⟩
+  have := hB (torusMk x) (Set.mem_univ _)
+  rwa [torusLift_torusMk hG] at this
+
 end TauTrack
