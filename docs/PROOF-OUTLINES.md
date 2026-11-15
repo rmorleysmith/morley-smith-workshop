@@ -344,6 +344,28 @@ Files: `TorusLift.lean` and `ParametricRect.lean` (Mathlib only, general), `Four
 
 **Not yet done.** Coefficients of a product; Koecher's principle; the Siegel `Φ` operator (S6).
 
+### S5 / S17(b), first part. The Fourier–Jacobi expansion in degree two (`FourierJacobi.lean`, 15 Nov 2026)
+
+**Setting.** `Z = (τ z; z τ')`, `⟨M, Z⟩ = M₀₀τ + (M₀₁ + M₁₀)z + M₁₁τ'`. For a Siegel modular form
+`F` of degree two put `φ_c(τ, z) = ∑_{M₁₁ = c} a(M) e^{πi(M₀₀τ + (M₀₁+M₁₀)z)}` (`fjCoeff F c`). The
+`φ_m` of the literature is `φ_c` with `c = 2m`.
+
+| Statement | Outline |
+|---|---|
+| `F(τ, z, τ') = ∑_c φ_c(τ, z) e^{πi c τ'}` (`hasSum_fourierJacobi`) | Group the absolutely convergent Fourier expansion by the value of `M₁₁` (`HasSum.sigma` over the fibres). Each fibre sum converges: it is a sub-sum of the full series divided by `e^{πi c τ'}`; a `τ'` with `(τ z; z τ') ∈ ℍ₂` exists for every `τ` with `Im τ > 0` (`exists_isSiegel_two`) |
+| `φ_c = 0` for `c` odd or `c < 0` | every `a(M)` in the fibre vanishes (even diagonal; `M ≥ 0` has `M₁₁ ≥ 0`) |
+| period 1 in `z` and in `τ` | term by term: `M` symmetric gives `e^{2πi M₀₁} = 1`; `M₀₀` even gives `e^{πi M₀₀} = 1`; otherwise `a(M) = 0` |
+| elliptic law `φ_c(τ, z + λτ) = e^{−πi c(λ²τ + 2λz)} φ_c(τ, z)` (`fjCoeff_add_int_mul`) | The shear `V = (1 0; λ 1)` has `(VᵀMV)₁₁ = M₁₁`, so `M ↦ VᵀMV` permutes the fibre; `a(VᵀMV) = a(M)` (`coeff_conj`, `det V = 1`); and `(VᵀMV)₀₀ τ + 2(VᵀMV)₀₁ z = M₀₀τ + 2M₀₁(z + λτ) + c(λ²τ + 2λz)`. Reindex the sum |
+| exchange `F(τ', z, τ) = (−1)^k F(τ, z, τ')` (`swap_two`), `a(c b; b a) = (−1)^k a(a b; b c)` | the `GL(2, ℤ)` law with `U = V = (0 1; 1 0)`, `det = −1` |
+
+The shear here is the owner's "shear in the coupling": on the Fourier side it moves
+`(a, b, c) ↦ (a + 2λb + λ²c, b + λc, c)`, keeping `c` and the discriminant `ac − b²`. Standard
+axioms only.
+
+**Not yet done.** The modular law `φ_c((aτ+b)/(cτ+d), z/(cτ+d)) = (cτ+d)^k e^{πi c·cz²/(cτ+d)} φ_c`
+(needs the embedded `SL(2, ℤ) ⊂ Sp(4, ℤ)` and uniqueness of the expansion in `τ'`); holomorphy of
+`φ_c`; Jacobi forms as a definition; `φ_c` of `Θ_L` as `∑_{‖v‖² = c} ϑ_L(τ; z, v)`.
+
 ### S10(a). The graded ring of Siegel modular forms (`GradedRing.lean`, 13 Nov 2026)
 
 **Statement.** For a fixed degree `n`, each `M_k` (Siegel modular forms of weight `k`) is a complex
