@@ -418,8 +418,49 @@ unless `M` is positive definite.
 | `⟹ a(M) = 0` if `M₁₁ = 0` | such `M` with `a(M) ≠ 0` is `(2n 0; 0 0)` |
 | general `M ≥ 0`, not `> 0` | then `M₀₁² = M₀₀ M₁₁` (else `posDef_two`). If `M₀₀ = 0`: exchange the variables (`coeff_swap`). Otherwise write `M₀₀ = g a'`, `M₀₁ = g b'` with `g = gcd`, take Bézout `a'A + b'B = 1` and `W = (A −b'; B a') ∈ SL(2, ℤ)`: its second column `(−b', a')` is in the kernel of `M`, so `(WᵀMW)₁₁ = 0`, and `a(WᵀMW) = a(M)` (`coeff_conj`) |
 
-**Not yet done.** The vector space of Jacobi forms; `Φ` is linear and multiplicative;
-`Φ(Θ⁽²⁾_L) = Θ_L`; `V_m` and the Maass relation.
+**`Φ` as a limit; linear, multiplicative; the theta case (`SiegelPhiHom.lean`, 15 Nov 2026).**
+
+| Statement | Outline |
+|---|---|
+| `F(diag(τ, τ')) → (Φ F)(τ)` as `Im τ' → ∞` (`tendsto_siegelPhi`) | `F(diag(τ, τ')) = ∑_c φ_c(τ, 0) e^{πi c τ'}` (`hasSum_diagPoint`). Dominated convergence for series: each term with `c > 0` tends to `0`, terms with `c < 0` are `0`, and for `Im τ' ≥ 1` the terms are bounded by their values at `τ' = i`, which are summable (`summable_norm_fourierJacobi`). This is the classical definition of `Φ` |
+| `Φ` linear (`siegelPhiₗ`) | `φ_c` is linear in `F` (`fjCoeff_add`, `fjCoeff_smul`), from linearity of `a(M)` |
+| `ker Φ = ` cusp forms (`ker_siegelPhiₗ`) | restates `isCusp_iff_siegelPhi_eq_zero` |
+| `Φ(F G) = Φ(F) Φ(G)` (`siegelPhi_mul`), `Φ(c) = c` (`siegelPhi_const`) | both sides are the limit of the same function along the diagonal; limits are unique |
+| `Φ(Θ⁽²⁾_L) = Θ_L` (`siegelPhi_thetaModularForm`, `…_eq`) | `φ_0 = ∑_{‖v‖² = 0} ϑ_L(τ; z, v)` (`fjCoeff_thetaModularForm`), only `v = 0` contributes, and `ϑ_L(τ; 0, 0) = Θ_L(τ)` |
+
+**The operators `V_l` (`JacobiV.lean`, `JacobiVForm.lean`, 15 Nov 2026).**
+`(V_l φ)(τ, z) = l^{k−1} ∑_{ad = l} d^{−k} ∑_{b mod d} φ((aτ + b)/d, a z)` (`jacobiV`; written as
+`∑ a^{k−1} d^{−1} …`, the same thing). Source for the shape of the definition and of the
+coefficient formula: S. Das, *Some aspects of Hermitian Jacobi forms*, arXiv:0910.4306,
+Definition 5.1 and Lemma 5.1 (the Hermitian analogue, quoting Eichler–Zagier). Eichler–Zagier's
+own Theorem 4.2 has **not** been read; the owner should check it.
+
+| Statement | Outline |
+|---|---|
+| `∑_{b < d} e^{2πi n b/d} = d` if `d ∣ n`, else `0` (`sum_cexp_range`) | geometric sum of a `d`-th root of unity |
+| coefficient formula (`hasSum_jacobiV`): if `φ = ∑ c(n, r) e^{2πi(nτ + rz)}` then `V_l φ = ∑ c*(n, r) e^{2πi(nτ + rz)}`, `c*(n, r) = ∑_{a ∣ (n, r, l)} a^{k−1} c(nl/a², r/a)` (`coefV`) | for one divisor `a` (`hasSum_vAverage`): add the expansions of the `d` translates; the character sum keeps `d ∣ n`; put `n = d n'` (an injective reindexing with zeros outside its range), and the term `c(dn', r) e^{2πi(an'τ + arz)}` sits at the place `(an', ar)` (a second such reindexing). Then add over the divisors |
+| Hermite normal form (`hnf_exists`, `hnf_unique`) | `(α β; γ δ)` of determinant `l > 0`: `g = gcd(α, γ)`, `α = gp`, `γ = gr`, Bézout `px + ry = 1`; `d = pδ − rβ`, `b₀ = xβ + yδ`; then `(p, −y; r, x)` and `(g, b₀; 0, d)` work, and replacing `b₀` by `b₀ mod d` is absorbed by a translation. Uniqueness: `(p q; r s)(a b; 0 d)` triangular forces `r = 0`, `p = s = 1`, then `q = 0` because `0 ≤ b, b' < d` |
+| `A ↦ σ(A)` with `Aγ = γ_A σ(A)` permutes the representatives (`exists_rep`, `rep_eq_of_mul`, `sum_comp_of_injOn`) | existence from the normal form of `Aγ`; if `σ(A₁) = σ(A₂)` then `A₂ = γ₂ γ₁⁻¹ A₁`, so `A₁ = A₂` by uniqueness; an injective self-map of a finite set is onto |
+| modular law, term by term (`vTerm_modular`) | with `τ₁ = (a'τ + b')/d'`: `(a·γτ + b)/d = γ'τ₁` and `a z/(rτ + s) = a'z/(r'τ₁ + s')`, because `r'τ₁ + s' = d(rτ + s)/d'`. Apply the modular law of `φ` for `γ'` at `(τ₁, a'z)`. The weight factors match since `ad = a'd'`, and the exponent since `r'a' = dr` |
+| `V_l φ` has the modular law of index `ml` (`jacobiV_modular`) | sum `vTerm_modular` over the representatives and reindex by `σ` |
+| elliptic law of index `ml` (`jacobiV_elliptic`) | `a(z + λτ + μ) = az + (λd)τ₁ + (aμ − λb)` with `τ₁ = (aτ + b)/d`; apply the elliptic law of `φ`; the extra factor `e^{−2πi mλ²db}` is `1` |
+| holomorphy, support (`differentiableAt_jacobiV`, `coefV_support`) | finite sum of compositions with affine maps; `c(nl/a², r/a) ≠ 0 ⟹ (r/a)² ≤ 4(nl/a²)m ⟹ r² ≤ 4n(ml)` |
+| `JacobiForm.V φ l : JacobiForm k (m·l)` | the four conditions above |
+
+**The Maass relation (`Maass.lean`, 15 Nov 2026).** With `A(n, r, m) = a(2n r; r 2m)`:
+`F.IsMaass` means `A(n, r, l) = ∑_{a ∣ (n, r, l)} a^{k−1} A(nl/a², r/a, 1)` for all `l ≥ 1`, that is,
+the coefficients of `φ_l` are `coefV k l` of those of `φ_1`. The forms with this property are a
+subspace (`maassSubmodule`). For such `F`, `φ_l = V_l φ_1` as functions
+(`IsMaass.fourierJacobi_eq`): both sides have expansions with the same coefficients
+(`hasSum_fjCoeff`, `hasSum_jacobiV`).
+
+**Not yet done.** The converse `φ_l = V_l φ_1 ⟹` Maass relation (needs uniqueness of the
+coefficients `c(n, r)` of a Jacobi form: the two-variable torus argument); a Maass form is
+determined by `φ_1` (needs the case `l = 0`: `A(n, 0, 0)` from the exchange symmetry, and
+`A(0, 0, 0)` because a level-one modular form of weight `k ≠ 0` with no higher coefficients is
+zero); the composition law of the `V_l`; the Maass lift `φ ↦ ∑ (V_m φ) e^{2πi m τ'}` (needs
+`V_0`, convergence, and the generation of `Sp(4, ℤ)`); the vector space of Jacobi forms and
+`E_{4,1}`.
 
 **The theta case (`ThetaJacobi.lean`, 15 Nov 2026).** For `L` even unimodular,
 `φ_c(τ, z) = ∑_{v ∈ L, ‖v‖² = c} ϑ_L(τ; z, v)` (`fjCoeff_thetaModularForm`), with `ϑ_L` the lattice
