@@ -278,8 +278,8 @@ the cusp-form stage: the constant coefficient of every theta series is `1`, so `
 cusp form; cusp forms arise as differences such as `Θ_{E8⊕E8} − Θ_{D16⁺}` (degree 4, Schottky;
 stated from memory, to be checked).
 
-Not yet done: the expansion of a *general* Siegel modular form (S4 proper), which needs Fourier
-series of a holomorphic function periodic in each entry of `X`, and Koecher.
+The expansion of a *general* Siegel modular form was proved on 15 Nov 2026 (stages A–E below),
+and `ThetaCoeff.lean` identifies its coefficients for `Θ_L` with the representation numbers.
 
 ### S4, stage A. Periodicity, the `GL(n, ℤ)` law and the contour shift (`Fourier.lean`, 14 Nov 2026)
 
