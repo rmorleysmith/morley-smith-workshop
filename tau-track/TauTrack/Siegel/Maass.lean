@@ -2,6 +2,7 @@ module
 
 public import TauTrack.Siegel.JacobiVForm
 public import TauTrack.Siegel.CuspForm
+public import TauTrack.Siegel.JacobiUnique
 import Mathlib.Tactic
 
 /-!
@@ -20,6 +21,11 @@ that is, if the coefficients of `φ_m` are obtained from those of `φ_1` by `V_m
   Spezialschar).
 * `SiegelModularForm.IsMaass.fourierJacobi_eq`: **for such a form, `φ_m = V_m φ_1`** as functions,
   for every `m ≥ 1`.
+* `SiegelModularForm.isMaass_iff_fourierJacobi`: and conversely; the Maass relation says exactly
+  that `φ_m = V_m φ_1` for all `m ≥ 1`.
+
+Source for the definition of `V_l`, its coefficient formula and the Maass relation: G. van der
+Geer, *Siegel modular forms*, arXiv:math/0605346, §21 (read 15 Nov 2026).
 -/
 
 @[expose] public section
@@ -88,5 +94,23 @@ theorem SiegelModularForm.IsMaass.fourierJacobi_eq {F : SiegelModularForm (Fin 2
   convert h2 using 1
   funext nr
   rw [hF l hl]
+
+/-- **The Maass relation says exactly that `φ_l = V_l φ_1` for all `l ≥ 1`.** -/
+theorem SiegelModularForm.isMaass_iff_fourierJacobi (F : SiegelModularForm (Fin 2) k) :
+    F.IsMaass ↔ ∀ (l : ℕ) (hl : 0 < l) (τ : ℂ), 0 < τ.im → ∀ z : ℂ,
+      (F.fourierJacobi l).toFun τ z = ((F.fourierJacobi 1).V l hl).toFun τ z := by
+  refine ⟨fun hF l hl τ hτ z => hF.fourierJacobi_eq hl hτ z, fun hyp l hl n r => ?_⟩
+  have hA : ∀ τ : ℂ, 0 < τ.im → ∀ z : ℂ, HasSum (fun nr : ℤ × ℤ =>
+      F.coeff (fjMatrix l nr.1 nr.2) * cexp (2 * π * I * (nr.1 * τ + nr.2 * z)))
+      (fjCoeff F (2 * (l : ℤ)) τ z) := fun τ hτ z => hasSum_fjCoeff F l hτ z
+  refine coef_eq_of_hasSum_two (c := fun n r => F.coeff (fjMatrix l n r))
+    (c' := coefV k l (fun n r => F.coeff (fjMatrix 1 n r))) hA (fun τ hτ z => ?_) n r
+  have h2 : HasSum (fun nr : ℤ × ℤ => coefV k l (fun n r => F.coeff (fjMatrix 1 n r)) nr.1 nr.2 *
+      cexp (2 * π * I * (nr.1 * τ + nr.2 * z))) (jacobiV k l (F.fourierJacobi 1).toFun τ z) :=
+    hasSum_jacobiV (fun τ hτ z => hasSum_fjCoeff F 1 hτ z) hl hτ z
+  have e := hyp l hl τ hτ z
+  rw [SiegelModularForm.fourierJacobi_apply, JacobiForm.V_apply] at e
+  rw [← e] at h2
+  exact h2
 
 end TauTrack.Siegel

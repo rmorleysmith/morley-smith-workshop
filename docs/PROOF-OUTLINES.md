@@ -432,8 +432,14 @@ unless `M` is positive definite.
 `(V_l φ)(τ, z) = l^{k−1} ∑_{ad = l} d^{−k} ∑_{b mod d} φ((aτ + b)/d, a z)` (`jacobiV`; written as
 `∑ a^{k−1} d^{−1} …`, the same thing). Source for the shape of the definition and of the
 coefficient formula: S. Das, *Some aspects of Hermitian Jacobi forms*, arXiv:0910.4306,
-Definition 5.1 and Lemma 5.1 (the Hermitian analogue, quoting Eichler–Zagier). Eichler–Zagier's
-own Theorem 4.2 has **not** been read; the owner should check it.
+Definition 5.1 and Lemma 5.1 (the Hermitian analogue, quoting Eichler–Zagier). **Confirmed
+15 Nov 2026** against G. van der Geer, *Siegel modular forms*, arXiv:math/0605346, §21 (sketch of
+the proof of Theorem 21.1): it gives the same definition of `V_l`, the same coefficient formula
+`∑_{a ∣ (n, r, l)} a^{k−1} c(nl/a², r/a)`, the statement `V_l : J_{k,m} → J_{k,ml}`, the lift
+`φ ↦ ∑_{m ≥ 0} (φ|V_m) e^{2πi m τ'}` and the Maass relation
+`a([n, r, m]) = ∑_{d ∣ (n, r, m)} d^{k−1} c((4mn − r²)/d²)`. (Its last displayed line prints
+`a([nm/d², r, 1])`; the line before it forces `r/d`, which is what we use.) Eichler–Zagier's own
+Theorem 4.2 has not been read.
 
 | Statement | Outline |
 |---|---|
@@ -452,10 +458,13 @@ own Theorem 4.2 has **not** been read; the owner should check it.
 the coefficients of `φ_l` are `coefV k l` of those of `φ_1`. The forms with this property are a
 subspace (`maassSubmodule`). For such `F`, `φ_l = V_l φ_1` as functions
 (`IsMaass.fourierJacobi_eq`): both sides have expansions with the same coefficients
-(`hasSum_fjCoeff`, `hasSum_jacobiV`).
+(`hasSum_fjCoeff`, `hasSum_jacobiV`). Conversely, if `φ_l = V_l φ_1` for all `l ≥ 1` then `F` has
+the Maass relation (`isMaass_iff_fourierJacobi`), because the coefficients `c(n, r)` of an
+expansion `∑ c(n, r) e^{2πi(nτ + rz)}` are unique (`coef_eq_of_hasSum_two`, `JacobiUnique.lean`):
+the difference of two expansions is an expansion of `0` on the torus `(Re τ, z) ∈ (ℝ/ℤ)²` at
+height `Im τ = 1`.
 
-**Not yet done.** The converse `φ_l = V_l φ_1 ⟹` Maass relation (needs uniqueness of the
-coefficients `c(n, r)` of a Jacobi form: the two-variable torus argument); a Maass form is
+**Not yet done.** A Maass form is
 determined by `φ_1` (needs the case `l = 0`: `A(n, 0, 0)` from the exchange symmetry, and
 `A(0, 0, 0)` because a level-one modular form of weight `k ≠ 0` with no higher coefficients is
 zero); the composition law of the `V_l`; the Maass lift `φ ↦ ∑ (V_m φ) e^{2πi m τ'}` (needs
