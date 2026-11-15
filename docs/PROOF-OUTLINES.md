@@ -458,6 +458,27 @@ variable), at every point with `Im Z` invertible. Not done: packaging as a `Smoo
 manifold structure for `ℍ_n` (TauCeti's `IsSymplectic`, `Compatible`), and `extDeriv ω = 0` in
 Mathlib's sense. Not done either: the metric descends to `Sp(2n, ℤ)\ℍ_n`, which is an orbifold.
 
+### S17(a). The degree-two theta series as two variables and a coupling (`ThetaCoupled.lean`, 15 Nov 2026)
+
+Owner's picture of 15 Nov 2026 (two fields `Z11`, `Z22` coupled through `Z12`), made exact for
+theta series. With `Z = (τ z; z τ')` and a pair `(u, v)` of lattice vectors,
+`tr(G(u,v) Z) = ‖u‖²τ + 2⟪u,v⟫z + ‖v‖²τ'` (`thetaTerm_two`).
+
+1. `siegelTheta_two`: `Θ⁽²⁾(τ, z, τ') = ∑_{v ∈ L} e^{πi‖v‖²τ'} ϑ_L(τ; z, v)` with
+   `ϑ_L(τ; z, v) = ∑_{u ∈ L} e^{πi‖u‖²τ + 2πi⟪u,v⟫z}` (`jacobiThetaL`). Proof: the series over
+   `L²` is absolutely summable (`summable_thetaTerm`), so it can be summed over `v` and then `u`
+   (`Summable.tsum_prod`); pull the `v`-factor out.
+2. `jacobiThetaL_zero`: at `z = 0` the inner sum is the degree-one theta series, for every `v`.
+   This recovers `Θ⁽²⁾(diag(τ, τ')) = Θ(τ)Θ(τ')`.
+3. `jacobiThetaL_add_one`: period 1 in `z` when `⟪u, v⟫ ∈ ℤ` for all `u`: each term changes by
+   `e^{2πi⟪u,v⟫} = 1`.
+4. `jacobiThetaL_add_tau`: `ϑ(τ; z + τ, v) = e^{−πi‖v‖²(τ + 2z)} ϑ(τ; z, v)` for `v ∈ L`: replace
+   `u` by `u + v` in the sum and expand `‖u + v‖²`.
+
+3 and 4 are the elliptic laws of a Jacobi form of index `‖v‖²/2`. Not done: grouping the `v` with
+`‖v‖² = 2m` into the Fourier–Jacobi coefficient `φ_m`, its modular law in `τ`, the definition of
+Jacobi forms, and `φ_m = φ₁ | V_m` (roadmap S5).
+
 ### S15(a). The orthogonal group of the lattice and the theta series (`ThetaOrthogonal.lean`, 13 Nov 2026)
 
 **Statement.** `latticeOrthogonalGroup L` is the group `O(L)` of isometries `g` of the ambient
