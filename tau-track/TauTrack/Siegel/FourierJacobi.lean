@@ -158,6 +158,26 @@ theorem SiegelModularForm.hasSum_fourierJacobi (F : SiegelModularForm (Fin 2) k)
     ring
   · rfl
 
+/-- The Fourier–Jacobi expansion converges absolutely. -/
+theorem SiegelModularForm.summable_norm_fourierJacobi (F : SiegelModularForm (Fin 2) k)
+    {τ z τ' : ℂ} (hZ : IsSiegel (!![τ, z; z, τ'] : Matrix (Fin 2) (Fin 2) ℂ)) :
+    Summable fun c : ℤ => ‖fjCoeff F c τ z * cexp (π * I * (c * τ'))‖ := by
+  let e := Equiv.sigmaFiberEquiv (fun M : Matrix (Fin 2) (Fin 2) ℤ => M 1 1)
+  have hn : Summable fun s : (Σ c : ℤ, {M : Matrix (Fin 2) (Fin 2) ℤ // M 1 1 = c}) =>
+      ‖F.coeff (e s) * cexp (π * I * fpair (e s) !![τ, z; z, τ'])‖ :=
+    (e.summable_iff).mpr (F.summable_norm_fourier hZ)
+  refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun c => ?_) hn.sigma
+  have h1 : fjCoeff F c τ z * cexp (π * I * (c * τ')) =
+      ∑' M : {M : Matrix (Fin 2) (Fin 2) ℤ // M 1 1 = c},
+        F.coeff M.1 * cexp (π * I * fpair M.1 !![τ, z; z, τ']) := by
+    unfold fjCoeff
+    rw [← tsum_mul_right]
+    refine tsum_congr fun M => ?_
+    rw [cexp_fpair_two, M.2]
+    ring
+  rw [h1]
+  exact norm_tsum_le_tsum_norm (hn.sigma_factor c)
+
 theorem fjCoeff_eq_zero_of_odd (F : SiegelModularForm (Fin 2) k) {c : ℤ} (hc : Odd c)
     (τ z : ℂ) : fjCoeff F c τ z = 0 := by
   have h : ∀ M : {M : Matrix (Fin 2) (Fin 2) ℤ // M 1 1 = c},

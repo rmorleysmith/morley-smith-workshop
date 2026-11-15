@@ -362,9 +362,26 @@ The shear here is the owner's "shear in the coupling": on the Fourier side it mo
 `(a, b, c) ↦ (a + 2λb + λ²c, b + λc, c)`, keeping `c` and the discriminant `ac − b²`. Standard
 axioms only.
 
-**Not yet done.** The modular law `φ_c((aτ+b)/(cτ+d), z/(cτ+d)) = (cτ+d)^k e^{πi c·cz²/(cτ+d)} φ_c`
-(needs the embedded `SL(2, ℤ) ⊂ Sp(4, ℤ)` and uniqueness of the expansion in `τ'`); holomorphy of
-`φ_c`; Jacobi forms as a definition; `φ_0` and the cusp condition; `V_m` and the Maass relation.
+**The modular law (`JacobiModular.lean`, 15 Nov 2026).** For `(p q; r s) ∈ SL(2, ℤ)` and
+`Im τ > 0`:
+
+  `φ_c((pτ+q)/(rτ+s), z/(rτ+s)) = (rτ+s)^k e^{πi c · r z²/(rτ+s)} φ_c(τ, z)`  (`fjCoeff_modular`).
+
+| Step | Outline |
+|---|---|
+| Embedding | `jacobiEmbed p q r s` is the element `(A B; C D)` of `Sp(4, ℤ)` with `A = diag(p, 1)`, `B = diag(q, 0)`, `C = diag(r, 0)`, `D = diag(s, 1)` (block criterion `AᵀC`, `BᵀD` symmetric, `AᵀD − CᵀB = 1`) |
+| Action | `CZ + D = (rτ+s, rz; 0, 1)`, determinant `rτ + s`; `AZ + B = (pτ+q, pz; z, τ')`. Check `W·(CZ + D) = AZ + B` entry by entry for `W = ((pτ+q)/(rτ+s), z/(rτ+s); z/(rτ+s), τ' − rz²/(rτ+s))`; the entry `(0,1)` uses `ps − qr = 1` (`act_jacobiEmbed`) |
+| Two expansions | `F(γZ) = (rτ+s)^k F(Z)`. Expand both sides in `τ'`: `∑_c [φ_c(γτ, z/(rτ+s)) e^{−πi c w}] e^{πi c τ'} = ∑_c [(rτ+s)^k φ_c(τ, z)] e^{πi c τ'}` with `w = rz²/(rτ+s)`, for all `τ' = x + it`, `t` fixed and large |
+| Uniqueness in `τ'` | Two absolutely convergent expansions `∑ α_c e^{πi c(x+it)}` of the same function of `x` have the same coefficients (`eq_of_hasSum_cexp_int` in `TorusLift.lean`: the difference is a Fourier series on the circle summing to 0). Absolute convergence of the Fourier–Jacobi expansion is `summable_norm_fourierJacobi` |
+
+Special case `τ ↦ −1/τ`: `φ_c(−1/τ, z/τ) = τ^k e^{πi c z²/τ} φ_c(τ, z)` (`fjCoeff_inv`).
+
+`φ_0(τ, z)` does not depend on `z` (`fjCoeff_zero_eq`): a positive semidefinite `M` with
+`M₁₁ = 0` has `M₀₁ = 0`, so only `M = (a 0; 0 0)` contribute.
+
+**Not yet done.** Holomorphy of `φ_c`; Jacobi forms as a definition, and `φ_c` as one;
+`τ ↦ φ_0(τ)` as an elliptic modular form (Siegel's `Φ`) and the cusp condition; `V_m` and the
+Maass relation.
 
 **The theta case (`ThetaJacobi.lean`, 15 Nov 2026).** For `L` even unimodular,
 `φ_c(τ, z) = ∑_{v ∈ L, ‖v‖² = c} ϑ_L(τ; z, v)` (`fjCoeff_thetaModularForm`), with `ϑ_L` the lattice

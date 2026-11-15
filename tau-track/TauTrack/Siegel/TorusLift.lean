@@ -267,4 +267,52 @@ theorem mFourierCoeff_torusLift_eq_of_hasSum {G : (d → ℝ) → ℂ}
   obtain ⟨x, rfl⟩ := surjective_torusMk t
   simpa only [ContinuousMap.coe_mk, smul_eq_mul, mFourier_torusMk, torusLift_torusMk hG] using h x
 
+/-- **Uniqueness of an expansion `∑_c α_c e^{πi c τ'}` on a horizontal line** `Im τ' = t`: two
+absolutely convergent expansions of the same function have the same coefficients. -/
+theorem eq_of_hasSum_cexp_int {α β : ℤ → ℂ} {g : ℝ → ℂ} (t : ℝ)
+    (hαs : Summable fun c : ℤ => ‖α c * Complex.exp (π * I * (c * (t * I)))‖)
+    (hβs : Summable fun c : ℤ => ‖β c * Complex.exp (π * I * (c * (t * I)))‖)
+    (hα : ∀ x : ℝ, HasSum (fun c : ℤ => α c * Complex.exp (π * I * (c * (x + t * I)))) (g x))
+    (hβ : ∀ x : ℝ, HasSum (fun c : ℤ => β c * Complex.exp (π * I * (c * (x + t * I)))) (g x))
+    (c : ℤ) : α c = β c := by
+  let δ : ℤ → ℂ := fun c => (α c - β c) * Complex.exp (π * I * (c * (t * I)))
+  let e : (Unit → ℤ) ≃ ℤ := Equiv.funUnique Unit ℤ
+  have he : ∀ m : Unit → ℤ, e m = m () := fun _ => rfl
+  have hδs : Summable fun m : Unit → ℤ => ‖δ (e m)‖ := by
+    refine (e.summable_iff (f := fun c => ‖δ c‖)).mpr ?_
+    refine Summable.of_nonneg_of_le (fun _ => norm_nonneg _) (fun c => ?_) (hαs.add hβs)
+    simp only [δ]
+    rw [sub_mul]
+    exact norm_sub_le _ _
+  have hδ : ∀ y : Unit → ℝ, HasSum (fun m : Unit → ℤ =>
+      δ (e m) * Complex.exp (2 * π * I * ∑ i, (m i : ℂ) * y i)) ((fun _ => 0 : (Unit → ℝ) → ℂ) y) := by
+    intro y
+    have h := (hα (2 * y ())).sub (hβ (2 * y ()))
+    rw [sub_self] at h
+    have h' : HasSum (fun c : ℤ => δ c * Complex.exp (2 * π * I * ((c : ℂ) * y ()))) 0 := by
+      convert h using 1
+      funext c
+      simp only [δ]
+      rw [← sub_mul, mul_assoc, ← Complex.exp_add]
+      congr 2
+      push_cast
+      ring
+    have h'' := (e.hasSum_iff).mpr h'
+    convert h'' using 1
+    funext m
+    simp only [Function.comp_apply, he, Finset.univ_unique, Finset.sum_singleton]
+  have k1 := mFourierCoeff_torusLift_eq_of_hasSum (G := fun _ : Unit → ℝ => (0 : ℂ))
+    (fun _ _ => rfl) continuous_const hδs hδ (e.symm c)
+  have k2 := mFourierCoeff_torusLift_eq_of_hasSum (G := fun _ : Unit → ℝ => (0 : ℂ))
+    (c := fun _ => 0) (fun _ _ => rfl) continuous_const (by simp)
+    (fun y => by simp) (e.symm c)
+  have h0 : δ c = 0 := by
+    have := k1.symm.trans k2
+    simpa using this
+  have h1 : α c - β c = 0 := by
+    rcases mul_eq_zero.mp h0 with h | h
+    · exact h
+    · exact absurd h (Complex.exp_ne_zero _)
+  exact sub_eq_zero.mp h1
+
 end TauTrack
