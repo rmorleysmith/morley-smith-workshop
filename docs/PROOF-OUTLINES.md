@@ -471,6 +471,23 @@ zero); the composition law of the `V_l`; the Maass lift `φ ↦ ∑ (V_m φ) e^{
 `V_0`, convergence, and the generation of `Sp(4, ℤ)`); the vector space of Jacobi forms and
 `E_{4,1}`.
 
+**S18, Hecke operators in degree two: route chosen 15 Nov 2026, nothing proved yet.**
+Source read: van der Geer, arXiv:math/0605346, §16. There: `O_g(m)` is the set of integral
+`γ` with `γᵗJγ = mJ`; it is a finite union of cosets `Γγ_i`, each with a representative
+`(a b; 0 d)` (Lemma 16.1); `T_M f = ∑_i f|γ_i` is independent of the representatives, and is
+again a modular form because `M Γ ⊂ M` (after Definition 16.5); `T(p)` is the double coset of
+`diag(1, p)`, and `O_g(p)` is that one double coset (Definition 16.4). The survey does not give
+the action on Fourier coefficients; that needs another source.
+
+| Step | Route |
+|---|---|
+| slash by a matrix of similitude `p` | divide by `√p` to land in `Sp(4, ℝ)` and use the existing `slash` (`Form.lean`, with `slash_mul`) |
+| the sum is `Sp(4, ℤ)`-invariant | right multiplication by `Γ` acts on the set of cosets `Γ\O(p)`, so it permutes the terms; no normal form is needed for this |
+| `Γ\O(p)` is finite | the coset `ΓM` is determined by the row lattice `ℤ⁴M`, which contains `pℤ⁴`, hence by a subset of `(ℤ/p)⁴` |
+| every coset has a triangular representative | clear the lower-left block column by column with the Euclidean descent of `Generation.lean` (`reach_clear`), which does not use that the matrix has similitude `1` |
+| holomorphic and bounded | on a triangular representative the term is `det(D)^{−k} F((AZ + B)D⁻¹)`, affine in `Z`, and `Im` is `p·D⁻ᵀ Y D⁻¹` |
+| Fourier coefficients of `T(p)F` | explicit representatives: `D = 1`; `D` of determinant `p` (`p + 1` classes, `p` values of `B` each); `D = p` (`p³` values of `B`); `1 + p + p² + p³` in all (count from memory) |
+
 **The theta case (`ThetaJacobi.lean`, 15 Nov 2026).** For `L` even unimodular,
 `φ_c(τ, z) = ∑_{v ∈ L, ‖v‖² = c} ϑ_L(τ; z, v)` (`fjCoeff_thetaModularForm`), with `ϑ_L` the lattice
 Jacobi theta function of `ThetaCoupled.lean`. Both sides are the sum of
