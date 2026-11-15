@@ -379,9 +379,25 @@ Special case `τ ↦ −1/τ`: `φ_c(−1/τ, z/τ) = τ^k e^{πi c z²/τ} φ_c
 `φ_0(τ, z)` does not depend on `z` (`fjCoeff_zero_eq`): a positive semidefinite `M` with
 `M₁₁ = 0` has `M₀₁ = 0`, so only `M = (a 0; 0 0)` contribute.
 
-**Not yet done.** Holomorphy of `φ_c`; Jacobi forms as a definition, and `φ_c` as one;
-`τ ↦ φ_0(τ)` as an elliptic modular form (Siegel's `Φ`) and the cusp condition; `V_m` and the
-Maass relation.
+**Holomorphy (`JacobiHolomorphic.lean`, 15 Nov 2026).** `(τ, z) ↦ φ_c(τ, z)` is complex
+differentiable in both variables at every point with `Im τ > 0` (`differentiableAt_fjCoeff`). The
+series is differentiated term by term (`hasFDerivAt_tsum_of_isPreconnected`). Near `(τ₀, z₀)`
+pick `T` with `(τ z; z iT)` in a region `Im Z ≥ 2ε·1` for all `(τ, z)` in a small ball; there the
+term of the Fourier series of `F` at `M` is at most `C e^{−δ ∑|M_ij|}` (`norm_term_le`), the term
+of `φ_c` is `e^{πcT}` times that, and the derivative costs a factor `π ∑|M_ij|`, absorbed by half
+the exponent (`t e^{−2bt} ≤ b⁻¹ e^{−bt}`).
+
+**Jacobi forms (`JacobiForm.lean`, 15 Nov 2026).** `JacobiForm k m` is a function `φ(τ, z)` with:
+holomorphy on `Im τ > 0`; the modular law with factor `(rτ+s)^k e^{2πi m r z²/(rτ+s)}`; the
+elliptic law `φ(τ, z + λτ + μ) = e^{−2πi m(λ²τ + 2λz)} φ(τ, z)`; and an expansion
+`∑_{n,r} c(n, r) e^{2πi(nτ + rz)}` with `c(n, r) = 0` unless `r² ≤ 4nm` (Eichler–Zagier's
+definition, stated from memory). `F.fourierJacobi m : JacobiForm k m` has function
+`φ_m = fjCoeff F (2m)` and coefficients `c(n, r) = a(2n, r; r, 2m)`: the terms of `φ_{2m}` with
+`a(M) ≠ 0` have `M` symmetric with even `M₀₀`, so they are indexed by `(n, r)`; and `M ≥ 0` gives
+`det M = 4nm − r² ≥ 0`. `hasSum_fourierJacobi_nat`: `F(τ, z, τ') = ∑_{m ≥ 0} φ_m(τ, z) e^{2πi m τ'}`.
+
+**Not yet done.** The vector space of Jacobi forms; `τ ↦ φ_0(τ)` as an elliptic modular form
+(Siegel's `Φ`) and the cusp condition; `V_m` and the Maass relation.
 
 **The theta case (`ThetaJacobi.lean`, 15 Nov 2026).** For `L` even unimodular,
 `φ_c(τ, z) = ∑_{v ∈ L, ‖v‖² = c} ϑ_L(τ; z, v)` (`fjCoeff_thetaModularForm`), with `ϑ_L` the lattice
