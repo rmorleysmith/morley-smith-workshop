@@ -17,12 +17,23 @@ Mathlib's Fourier theory in several variables is stated for functions on
   `∫ e^{−2πi ⟨m, x⟩} G(x) dx`.
 * `hasSum_mFourier_of_summable`: if the coefficients are summable then
   `G(x) = ∑_m c_m e^{2πi ⟨m, x⟩}`.
+* `mFourierCoeff_torusLift_add`: translating `G` by `b` multiplies the coefficient at `m` by
+  `e^{2πi ⟨m, b⟩}` (invariance of Haar measure on the torus).
 -/
 
 @[expose] public section
 
 open scoped Real
-open Complex
+open Complex MeasureTheory
+
+/-- The measure on `ℝ / ℤ` of total mass 1, as in Mathlib's file on Fourier series on the torus. -/
+noncomputable local instance : MeasureSpace UnitAddCircle := ⟨AddCircle.haarAddCircle⟩
+
+local instance : Measure.IsAddHaarMeasure (volume : Measure UnitAddCircle) :=
+  inferInstanceAs (Measure.IsAddHaarMeasure AddCircle.haarAddCircle)
+
+local instance : IsProbabilityMeasure (volume : Measure UnitAddCircle) :=
+  inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
 
 namespace TauTrack
 
@@ -124,5 +135,57 @@ theorem hasSum_mFourier_of_summable {G : (d → ℝ) → ℂ}
     (f := ⟨torusLift G, continuous_torusLift hG hc⟩) hs (torusMk x)
   simp only [ContinuousMap.coe_mk, smul_eq_mul, mFourier_torusMk, torusLift_torusMk hG] at h
   exact h
+
+/-! ## Translations -/
+
+theorem torusMk_add (x y : d → ℝ) : torusMk (x + y) = torusMk x + torusMk y := rfl
+
+theorem torusLift_add {G : (d → ℝ) → ℂ}
+    (hG : ∀ (x : d → ℝ) (m : d → ℤ), G (x + fun i => (m i : ℝ)) = G x) (b : d → ℝ)
+    (t : UnitAddTorus d) :
+    torusLift (fun x => G (x + b)) t = torusLift G (t + torusMk b) := by
+  obtain ⟨x, rfl⟩ := surjective_torusMk t
+  have hG' : ∀ (x : d → ℝ) (m : d → ℤ),
+      (fun x => G (x + b)) (x + fun i => (m i : ℝ)) = (fun x => G (x + b)) x := by
+    intro x m
+    change G (x + (fun i => (m i : ℝ)) + b) = G (x + b)
+    rw [add_right_comm]
+    exact hG _ m
+  rw [torusLift_torusMk hG', ← torusMk_add, torusLift_torusMk hG]
+
+theorem mFourier_add_point (m : d → ℤ) (s t : UnitAddTorus d) :
+    UnitAddTorus.mFourier m (s + t) = UnitAddTorus.mFourier m s * UnitAddTorus.mFourier m t := by
+  change ∏ i, fourier (m i) (s i + t i) = (∏ i, fourier (m i) (s i)) * ∏ i, fourier (m i) (t i)
+  rw [← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl fun i _ => ?_
+  rw [fourier_apply, fourier_apply, fourier_apply, smul_add, AddCircle.toCircle_add,
+    Circle.coe_mul]
+
+/-- **Translating a periodic function by `b` multiplies its Fourier coefficient at `m` by
+`e^{2πi ⟨m, b⟩}`.** -/
+theorem mFourierCoeff_torusLift_add {G : (d → ℝ) → ℂ}
+    (hG : ∀ (x : d → ℝ) (m : d → ℤ), G (x + fun i => (m i : ℝ)) = G x) (b : d → ℝ)
+    (m : d → ℤ) :
+    UnitAddTorus.mFourierCoeff (torusLift fun x => G (x + b)) m =
+      Complex.exp (2 * π * I * ∑ i, (m i : ℂ) * b i) *
+        UnitAddTorus.mFourierCoeff (torusLift G) m := by
+  unfold UnitAddTorus.mFourierCoeff
+  have h1 : ∀ t : UnitAddTorus d,
+      UnitAddTorus.mFourier (-m) t • torusLift (fun x => G (x + b)) t =
+        Complex.exp (2 * π * I * ∑ i, (m i : ℂ) * b i) *
+          (fun s => UnitAddTorus.mFourier (-m) s • torusLift G s) (t + torusMk b) := by
+    intro t
+    have h2 : UnitAddTorus.mFourier m (torusMk b) * UnitAddTorus.mFourier (-m) (torusMk b) = 1 := by
+      rw [← UnitAddTorus.mFourier_add, add_neg_cancel, UnitAddTorus.mFourier_zero]
+      rfl
+    rw [torusLift_add hG, ← mFourier_torusMk]
+    simp only [smul_eq_mul]
+    rw [mFourier_add_point]
+    linear_combination (-(UnitAddTorus.mFourier (-m) t * torusLift G (t + torusMk b))) * h2
+  simp_rw [h1]
+  rw [integral_const_mul]
+  congr 1
+  exact integral_add_right_eq_self
+    (fun s : UnitAddTorus d => UnitAddTorus.mFourier (-m) s • torusLift G s) (torusMk b)
 
 end TauTrack
