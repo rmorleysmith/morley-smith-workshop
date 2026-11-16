@@ -37,9 +37,9 @@ symmetric. Reduce `A` modulo `p`:
 * second column `≢ 0` and `det A ≡ 0`: then the first column of `A` is `≡ −b ·` (second column)
   for one `b`, and the coset is that of `rep₃ b a` for one `a`.
 
-In geometric terms: the cosets correspond to the Lagrangian planes in `𝔽_p⁴` (here through the
-kernel of `Aᵀ` and `Dᵀ` modulo `p`), and the four families are the four Schubert cells, of sizes
-`1`, `p³`, `p`, `p²`.
+In geometric terms (not formalised here): the row space of `γ` modulo `p` depends only on the
+coset and is isotropic, so the cosets map to the Lagrangian planes of `𝔽_p⁴`, of which there are
+`(p + 1)(p² + 1) = p³ + p² + p + 1`.
 -/
 
 @[expose] public section

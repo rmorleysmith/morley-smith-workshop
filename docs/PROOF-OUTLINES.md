@@ -515,47 +515,63 @@ When `s` is everything, step 2 shows all lower halves vanish. This differs from 
 generation of `Sp(2n, ℤ)`, where frozen columns are equal to `e_j`; here the columns are not
 unimodular, so the invariant is about the saturation of their span and no rank argument is needed.
 
-**Not proved, S18.** That `O(p)` is the single double coset of `diag(1, p)` for `p` prime (so
-`heckeSum p` is `T(p)` by definition only); the explicit list of representatives in degree two; the
-Fourier coefficients of `T(p)F`; cusp forms, the Maass space, `Φ`, `V_p`; commutativity of the
-`T(m)`.
+**S18(b), the cosets of `T(p)` and the Fourier coefficients of `T(p)F` (`HeckeCosets.lean`,
+`HeckeRep.lean`, `FourierDegreeTwo.lean`, `HeckeFourier.lean`, 16 Nov 2026).**
+Sources for the statements: the list of representatives is Colman, Ghitza, Ryan, arXiv:1806.01612,
+Proposition 8 (attributed there to Andrianov and to Cléry and van der Geer); the coefficient
+formula is in Skoruppa, *Computations of Siegel modular forms of genus two*, MPI preprint 1990-82,
+§2, for even weight (from Andrianov's book, Exercise 4.2.10), and Walling, arXiv:1608.00158,
+Theorem 2.1, in the language of lattices. The proofs below are ours.
 
-**S18(b), Fourier coefficients of `T(p)F`: sources read 16 Nov 2026, nothing proved yet.**
+**Statements.**
 
-*Representatives* (Colman, Ghitza, Ryan, arXiv:1806.01612, Proposition 8, attributed there to
-Andrianov and to Cléry and van der Geer): for `p` prime the `p³ + p² + p + 1` left cosets of `T_p`
-are those of
+1. *Coset criterion, any degree* (`Sim.mk_eq_mk_iff_dvd`): for `γ, γ' ∈ O(m)`, `Γγ = Γγ'` if and
+   only if every entry of `γ' J γᵀ` is divisible by `m`. For triangular elements
+   (`Sim.mk_eq_mk_iff_of_blocks`): `(A B; 0 D)` and `(A' B'; 0 D')` are in the same coset if and
+   only if `A' Dᵀ ≡ 0`, `D' Aᵀ ≡ 0` and `B' Aᵀ ≡ A' Bᵀ` modulo `m`.
+2. *The cosets for `p` prime, degree two* (`heckeRepEquiv`, `card_heckeQuot`): `Γ\O(p)` has
+   exactly `p³ + p² + p + 1` elements, the cosets of
+   - `rep₀ = diag(p, p, 1, 1)`;
+   - `rep₁ S = (1 S; 0 p)`, `S = (a b; b c)` modulo `p` (`p³`);
+   - `rep₂ a`: `A = diag(1, p)`, `B = diag(a, 0)`, `D = diag(p, 1)` (`p`);
+   - `rep₃ b a`: `A = (p 0; −b 1)`, `B = diag(0, a)`, `D = (1 b; 0 p)` (`p²`).
+3. *Coefficients* (`coeff₂_hecke`): with `A(n, r, m) = F.coeff₂ (n, r, m)` the coefficient of `F`
+   at `(2n r; r 2m)`, the coefficients of `T(p)F = hecke k p F` are
 
-- `diag(p, p, 1, 1)` (one);
-- `(1 B; 0 p)` with `B = (a b; b c)`, `0 ≤ a, b, c < p` (`p³`);
-- `(0 −p 0 0; 1 0 a 0; 0 0 0 −1; 0 0 p 0)`, `0 ≤ a < p` (`p`);
-- `(p 0 0 0; −m 1 0 a; 0 0 1 m; 0 0 0 p)`, `0 ≤ a, m < p` (`p²`).
+   `A*(n, r, m) = A(pn, pr, pm) + p^{2k−3} A(n/p, r/p, m/p) + p^{k−2} A(pn, r, m/p)`
+   `            + p^{k−2} ∑_{v mod p} A((n + rv + mv²)/p, r + 2mv, pm)`,
 
-The same paper defines `T_m` as the sum of all double cosets of similitude `m`, which is our
-`heckeSum` over all of `O(m)`.
+   a term being omitted when an argument is not an integer. Any integer weight `k`. (Skoruppa
+   writes the third term as `A(m/p, r, pn)`; for even `k` the two agree by the exchange law.)
+4. *Corollaries*: `A*(n, 0, 0) = (1 + p^{k−2})(A(pn, 0, 0) + p^{k−1} A(n/p, 0, 0))`
+   (`coeff₂_hecke_left`): on the coefficients of `ΦF` the operator `T(p)` acts as `(1 + p^{k−2})`
+   times the degree one `T_p`. The constant term is multiplied by `(1 + p^{k−1})(1 + p^{k−2})`
+   (`coeff₂_hecke_zero`).
 
-*Coefficient formula* (Skoruppa, *Computations of Siegel modular forms of genus two*, MPI preprint
-1990-82, §2, for even weight, derived there from Andrianov's book, Exercise 4.2.10): with
-`a(n, r, m)` the coefficient of `[n, r, m]`,
-
-  `a_{T(p)F}(n, r, m) = a(pn, pr, pm) + p^{2k−3} a(n/p, r/p, m/p) + p^{k−2} a(m/p, r, pn)`
-  `                      + p^{k−2} ∑_{v mod p} a((n + rv + mv²)/p, r + 2mv, pm)`,
-
-where `a = 0` at non-integral arguments. Walling, arXiv:1608.00158, Theorem 2.1 gives the same
-shape in the language of lattices (`c(Λ^p) + p^{k−2} ∑_{[Λ:Ω] = (1,p)} c(Ω^{1/p}) + p^{2k−3} c(Λ^{1/p})`,
-`p + 1` sublattices). For odd weight the third term needs care: `a(m/p, r, pn)` and
-`a(pn, r, m/p)` differ by the sign `(−1)^k`; our statement must come out of our own derivation.
-
-*Plan* (general shape, then degree two and `p` prime):
-
-| Step | Route |
+| Step | Outline |
 |---|---|
-| two triangular matrices in the same coset differ by a triangular element of `Γ` | if `g(A B; 0 D) = (A' B'; 0 D')` then the lower left block `c` of `g` has `cA = 0`, and `A` is invertible over `ℚ` |
-| so `Γ\O(m)` is the set of pairs (class of `D` under `GL_n(ℤ)` acting on the left by `U⁻ᵀ`, class of `B` modulo `B ↦ B + SD`, `S` symmetric integral) | for fixed `D` the classes of `B` form the finite group `{R symmetric rational : RD integral} / Sym(ℤ)` via `R = BD⁻¹` |
-| Fourier expansion of one triangular term | `F((AZ + B)D⁻¹) = ∑_T a(T) e(tr(T B D⁻¹)) e(tr(D⁻¹TA Z))` |
-| sum over `B` for fixed `D` | orthogonality of characters on that finite group: the sum is the order of the group if `tr(TR) ∈ ℤ` for all `R` in it, and `0` otherwise |
-| degree two, `p` prime | classes of `D`: `1`, `p·1`, and the `p + 1` Hermite forms of determinant `p` (`hnf_exists`, `hnf_unique` of `JacobiVForm.lean`); the group has order `1`, `p³`, `p` |
-| read off the coefficient | uniqueness of Fourier coefficients (`FourierUnique.lean`) |
+| criterion | `γ⁻¹ = −J γᵀ J/m`, so `γ'γ⁻¹ = −(γ' J γᵀ) J/m`; if `γ' J γᵀ = mG` then `g = −GJ` is integral with `gγ = γ'`, and an integral `g` with `gγ = γ'` is symplectic (`exists_smul_eq_of_mul`). Conversely `γ' = gγ` gives `γ' J γᵀ = m·gJ` |
+| triangular form of the criterion | `(A' B'; 0 D') J (A B; 0 D)ᵀ = (B'Aᵀ − A'Bᵀ, −A'Dᵀ; D'Aᵀ, 0)` |
+| the representatives are pairwise inequivalent (`mk_heckeRep_injective`) | for two different representatives an entry of `A'Dᵀ` or `D'Aᵀ` is `1`, or an entry of these matrices or of `B'Aᵀ − A'Bᵀ` is a difference of two parameters in `[0, p)` |
+| every coset contains a representative (`exists_heckeRep`) | take a triangular element `(A B; 0 D)` (S18(a)); then `ADᵀ = p` and `ABᵀ = BAᵀ`. Work in the field `ℤ/p`. `A ≡ 0`: `rep₀`. `det A ≢ 0`: `D ≡ 0` by Cramer, and `S ≡ A⁻¹B` is symmetric: `rep₁ S`. Second column of `A` is `≡ 0`, `A ≢ 0`: first column of `D` is `≡ 0` and the first column of `B` is `≡ a·`(first column of `A`): `rep₂ a`. Otherwise: first column of `A` is `≡ −b·`(second column), second column of `D` is `≡ b·`(first column), and `(B₀₁ − bB₀₀, B₁₁ − bB₁₀) ≡ a·`(second column of `A`): `rep₃ b a`. In each case the three congruences of the criterion hold |
+| the term of `γ = (A B; 0 D)` (`heckeTerm_of_blocks`, `smul_val_of_blocks`) | `(F∣(γ/√p))(Z) = (det D/p)^{−k} F((AZ + B)Aᵀ/p)` |
+| expansion in triples (`hasSum_coeff₂`, `coeff₂_eq_of_hasSum`) | only the matrices `(2n r; r 2m)` have non-zero coefficient, so `F(Z) = ∑_{(n,r,m)} A(n,r,m) e^{2πi(nτ + rz + mτ')}`; uniqueness from `FourierUnique.lean` |
+| `rep₀` | point `pZ`; `∑ A(t) e(pt·Z)`; reindex by `t ↦ pt` |
+| `rep₁` | point `(Z + S)/p`; `∑_S e(t·S/p)` is `p³` if `p ∣ t` and `0` otherwise (`sum_cexp_range`); the surviving terms are `A(pN) e(N·Z)` |
+| `rep₂` | point `((τ + a)/p, z; z, pτ')`; the sum over `a` keeps `p ∣ n`; the term of `(pn', r, m)` sits at `N = (n', r, pm)` |
+| `rep₃ b` | point `(pτ, z − bτ; z − bτ, (b²τ − 2bz + τ' + a)/p)`; the sum over `a` keeps `p ∣ m`; the term of `(n, r, pm')` sits at `N = (pn − br + b²m', r − 2bm', m')`, an injective map of `ℤ³` with image `{p ∣ N₁ + bN₂ + b²N₃}` |
+| factors | `p^{k−3}` times `(det D/p)^{−k}`: `p^{2k−3}`, `p^{−3}`, `p^{k−3}`, `p^{k−3}`; the character sums give `1`, `p³`, `p`, `p` |
+
+In the language of the Lagrangian Grassmannian (not formalised, roadmap S19): the row space of
+`γ` modulo `p` depends only on the coset `Γγ`, and it is isotropic because `γ J γᵀ ≡ 0`; so the
+cosets map to the Lagrangian planes of `𝔽_p⁴`, of which there are `(p + 1)(p² + 1)`, and the four
+families, of sizes `1, p³, p, p²`, should be the Schubert cells.
+
+**Not proved, S18.** That `O(p)` is the single double coset of `diag(1, 1, p, p)` (so
+`hecke k p` is `T(p)` as the sum over all of `O(p)`); that `T(p)` preserves cusp forms and the
+Maass space; `Φ ∘ T(p) = (1 + p^{k−2}) T_p ∘ Φ` as an identity of modular forms (the coefficient
+identity is statement 4; what is missing is the match with TauCeti's `T_p`); the relation with
+`V_p`; commutativity of the `T(m)`; the second generator `T_1(p²)`.
 
 **The theta case (`ThetaJacobi.lean`, 15 Nov 2026).** For `L` even unimodular,
 `φ_c(τ, z) = ∑_{v ∈ L, ‖v‖² = c} ϑ_L(τ; z, v)` (`fjCoeff_thetaModularForm`), with `ϑ_L` the lattice
