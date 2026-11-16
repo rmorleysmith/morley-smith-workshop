@@ -264,4 +264,47 @@ theorem realEisenstein_I_two :
   rw [h]
   ring
 
+/-! ## Catalan's constant -/
+
+theorem chiFour_natCast (n : ℕ) :
+    chiFour (n : ZMod 4) = ((ZMod.χ₄ (n : ZMod 4) : ℤ) : ℂ) := rfl
+
+/-- **`L(2, χ₄) = ∑_{k ≥ 0} (−1)^k / (2k + 1)²`**: the value `L(2, χ₄)` is Catalan's constant
+`1 − 1/9 + 1/25 − 1/49 + …`. -/
+theorem hasSum_LFunction_chiFour_two :
+    HasSum (fun k : ℕ => (-1 : ℂ) ^ k / ((2 * k + 1 : ℕ) : ℂ) ^ 2) (chiFour.LFunction 2) := by
+  have hs : (1 : ℝ) < (2 : ℂ).re := by norm_num
+  have hsum : Summable (LSeries.term (fun n => chiFour n) 2) :=
+    chiFour.LSeriesSummable_of_one_lt_re hs
+  have he : ∀ k : ℕ, LSeries.term (fun n => chiFour n) 2 (2 * k) = 0 := fun k => by
+    rcases eq_or_ne k 0 with rfl | hk
+    · simp
+    · rw [LSeries.term_of_ne_zero (by positivity)]
+      have h0 : ZMod.χ₄ ((2 * k : ℕ) : ZMod 4) = 0 := by
+        rw [ZMod.χ₄_nat_eq_if_mod_four, ite_eq_left (by omega)]
+      rw [chiFour_natCast, h0]
+      simp
+  have ho : ∀ k : ℕ, LSeries.term (fun n => chiFour n) 2 (2 * k + 1) =
+      (-1 : ℂ) ^ k / ((2 * k + 1 : ℕ) : ℂ) ^ 2 := fun k => by
+    rw [LSeries.term_of_ne_zero (by omega)]
+    have h1 : ZMod.χ₄ ((2 * k + 1 : ℕ) : ZMod 4) = (-1) ^ k := by
+      rw [ZMod.χ₄_eq_neg_one_pow (by omega)]
+      congr 1
+      omega
+    rw [chiFour_natCast, h1]
+    push_cast
+    congr 1
+    norm_cast
+  have hodd : HasSum (fun k : ℕ => LSeries.term (fun n => chiFour n) 2 (2 * k + 1))
+      (chiFour.LFunction 2) := by
+    have h1 : HasSum (fun k : ℕ => LSeries.term (fun n => chiFour n) 2 (2 * k)) 0 := by
+      simp_rw [he]
+      exact hasSum_zero
+    have h2 := hsum.comp_injective (i := fun k : ℕ => 2 * k + 1) (fun a b h => by simpa using h)
+    have h3 := HasSum.even_add_odd h1 h2.hasSum
+    rw [zero_add] at h3
+    rw [chiFour.LFunction_eq_LSeries hs, LSeries, h3.tsum_eq]
+    exact h2.hasSum
+  simpa only [ho] using hodd
+
 end TauTrack
