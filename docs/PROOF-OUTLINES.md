@@ -629,6 +629,24 @@ theta series divided by `e^{πi c τ'}`). Grouping the pairs by Gram matrix give
 gives the right side. So the elliptic law proved for single `ϑ_L(τ; z, v)` in `ThetaCoupled.lean`
 and the elliptic law of `φ_c` are the same statement, summed over the vectors of norm `c`.
 
+### S26(a), S19(b). Duality on `(ℤ/m)^{2n}` and the size of a Lagrangian (`Siegel/LagrangianCount.lean`, 16 Nov 2026)
+
+`V = (ℤ/m)^{2n}`, `ω` the symplectic form, `e(t) = e^{2πit/m}` (Mathlib's `ZMod.stdAddChar`). The
+pairing `(y, z) ↦ e(ω(y, z))` identifies `V` with its own Pontryagin dual; the file proves the
+counting form.
+
+| Statement | Outline |
+|---|---|
+| `ω` is nondegenerate: `ω(y, z) = 0` for all `y` forces `z = 0` (`omegaMod_eq_zero_left`) | `ω(eᵢ, z) = (Jz)ᵢ`, so `Jz = 0`, and `J² = −1` |
+| `y ↦ e(ω(y, z))` is a nontrivial character of `V` for `z ≠ 0` (`pairCharLeft_ne_one`) | some `(Jz)ᵢ ≠ 0`; `e` is primitive, so `e(t(Jz)ᵢ) ≠ 1` for some `t`; take `y = t eᵢ` |
+| `z ↦ e(ω(y, z))` is a nontrivial character of `L` for `y ∉ L^⊥` (`pairCharRight_ne_one`) | `ω(y, z₀) = c ≠ 0` for some `z₀ ∈ L`; `e(tc) ≠ 1` for some `t`; `t z₀ ∈ L` |
+| **`|L| · |L^⊥| = m^{2n}`** for every submodule `L` (`card_mul_card_orth`) | `S = ∑_{z∈L}∑_{y∈V} e(ω(y, z))`. Inner sum over `y`: `|V|` if `z = 0`, else `0` (a nontrivial character sums to zero), so `S = |V|`. Inner sum over `z`: `|L|` if `y ∈ L^⊥`, else `0`, so `S = |L||L^⊥|` |
+| **`|L(γ)| = m^n`** for `γ ∈ O(m)` (`Sim.card_rowSpace`) | `L(γ)^⊥ = L(γ)` (`mem_rowSpace_iff_omegaMod`), so `|L(γ)|² = m^{2n}` |
+
+For `m = p` prime this says the row space has dimension `n`: a Lagrangian subspace of `𝔽_p^{2n}`.
+Not proved: the isomorphism `V ≅ V^` as groups (only the count); `L^{⊥⊥} = L`; surjectivity of
+`Γγ ↦ L(γ)` onto the self-orthogonal submodules that are free of rank `n` (S19(b)).
+
 ### S10(a). The graded ring of Siegel modular forms (`GradedRing.lean`, 13 Nov 2026)
 
 **Statement.** For a fixed degree `n`, each `M_k` (Siegel modular forms of weight `k`) is a complex
