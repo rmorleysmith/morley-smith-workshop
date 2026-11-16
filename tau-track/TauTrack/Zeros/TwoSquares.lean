@@ -307,4 +307,49 @@ theorem hasSum_LFunction_chiFour_two :
     exact h2.hasSum
   simpa only [ho] using hodd
 
+/-! ## The critical value `L(3, χ₄) = π³/32`, for comparison -/
+
+theorem sin_pi_mul_natCast_div_two (n : ℕ) :
+    Real.sin (Real.pi * n / 2) = ((ZMod.χ₄ (n : ZMod 4) : ℤ) : ℝ) := by
+  obtain ⟨q, r, hr, rfl⟩ : ∃ q r, r < 4 ∧ n = 4 * q + r :=
+    ⟨n / 4, n % 4, Nat.mod_lt _ (by norm_num), (Nat.div_add_mod n 4).symm⟩
+  have e : Real.pi * ((4 * q + r : ℕ) : ℝ) / 2 = Real.pi * r / 2 + q * (2 * Real.pi) := by
+    push_cast
+    ring
+  have hmod : (4 * q + r) % 4 = r := by omega
+  rw [e, Real.sin_add_nat_mul_two_pi, ZMod.χ₄_nat_mod_four, hmod]
+  interval_cases r
+  · simp
+  · have : ZMod.χ₄ ((1 : ℕ) : ZMod 4) = 1 := by decide
+    rw [this]
+    simp
+  · have : ZMod.χ₄ ((2 : ℕ) : ZMod 4) = 0 := by decide
+    rw [this, show Real.pi * ((2 : ℕ) : ℝ) / 2 = Real.pi by push_cast; ring, Real.sin_pi]
+    simp
+  · have : ZMod.χ₄ ((3 : ℕ) : ZMod 4) = -1 := by decide
+    rw [this, show Real.pi * ((3 : ℕ) : ℝ) / 2 = Real.pi / 2 + Real.pi by push_cast; ring,
+      Real.sin_add_pi, Real.sin_pi_div_two]
+    simp
+
+/-- **`L(3, χ₄) = π³/32`** (from Mathlib's `hasSum_L_function_mod_four_eval_three`). At the odd
+argument `3` the value is a rational multiple of a power of `π`; at the even argument `2` it is
+Catalan's constant, for which no such formula is known. -/
+theorem LFunction_chiFour_three : chiFour.LFunction 3 = (Real.pi : ℂ) ^ 3 / 32 := by
+  have hs : (1 : ℝ) < (3 : ℂ).re := by norm_num
+  rw [chiFour.LFunction_eq_LSeries hs, LSeries]
+  have h := Complex.hasSum_ofReal.mpr hasSum_L_function_mod_four_eval_three
+  have key : (fun n : ℕ => LSeries.term (fun n => chiFour n) 3 n) =
+      fun n : ℕ => (((1 : ℝ) / (n : ℝ) ^ 3 * Real.sin (Real.pi * n / 2) : ℝ) : ℂ) := by
+    funext n
+    rcases eq_or_ne n 0 with rfl | hn
+    · simp
+    · rw [LSeries.term_of_ne_zero hn, chiFour_natCast, sin_pi_mul_natCast_div_two]
+      push_cast
+      have e : ((n : ℂ)) ^ (3 : ℂ) = (n : ℂ) ^ 3 := by norm_cast
+      rw [e]
+      ring
+  rw [key, h.tsum_eq]
+  push_cast
+  ring
+
 end TauTrack
