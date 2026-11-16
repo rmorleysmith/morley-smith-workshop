@@ -1309,6 +1309,19 @@ corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: 
 `E₆` (`−3024E₄Δ` gives a formula for the coefficients of `E₄Δ`); the symmetrised form
 `60∑(2n − 3m)(n − 3m)σ₃(m)σ₃(n − m)`.
 
+### S24(a), part. Primes and the rows of zeros (`Zeros/Primes.lean`, 16 Nov 2026)
+
+| Statement | Outline |
+|---|---|
+| For `p` prime: `E₆` has a zero at height `1/p` `⟺ p ≢ 3 (mod 4)` (`exists_E₆_zero_im_eq_inv_prime_iff`) | heights are `1/(c² + d²)`, `(c, d)` coprime (S21(a)). `⟸`: Fermat's two-square theorem (Mathlib `Nat.Prime.sq_add_sq`), and `a² + b² = p` forces `gcd(a, b) = 1` because `gcd² ∣ p`. `⟹`: a sum of two squares is not `3 mod 4` |
+| If `E₄` has a zero at height `(√3/2)/p` then `p ≢ 2 (mod 3)` (`mod_three_of_E₄_zero_im`) | `c² − cd + d²` is never `2 mod 3` |
+
+So the primes that are not Gaussian primes (`2` and `p ≡ 1 mod 4`) are exactly the primes `p` with
+a row of zeros of `E₆` at height `1/p`. Not proved: the converse for `E₄`, that every prime
+`p = 3` or `p ≡ 1 (mod 3)` is of the form `c² − cd + d²` (Fermat's theorem for the Eisenstein
+integers); neither Mathlib nor TauCeti states it in this form (TauCeti has the Jacobi sum of the
+cubic residue symbol, from which it follows).
+
 ### S23(b). The first Rankin–Cohen bracket; the Hessian of any modular form (`SerreDerivative/RankinCohen.lean`, `HessianForm.lean`, 16 Nov 2026)
 
 `κ_γ(z) = (2πi)⁻¹ c/(cz + d)` for `γ = (a b; c d) ∈ SL(2, ℤ)` (`kap`). All forms are of level one.
