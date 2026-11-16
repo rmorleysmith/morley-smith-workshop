@@ -2,6 +2,7 @@ module
 
 public import TauTrack.Siegel.HeckeTriangular
 public import TauTrack.Siegel.SlashTriangular
+public import TauTrack.Siegel.GradedRing
 import Mathlib.Tactic
 
 /-!
@@ -345,5 +346,86 @@ theorem heckeSum_apply (m : ℕ) [NeZero m] (F : SiegelModularForm n k)
 theorem heckeTerm_mk_apply [NeZero m] (F : SiegelModularForm n k) (γ : Sim n m)
     (Z : SiegelUpperHalfSpace n) :
     heckeTerm F (Sim.mk γ) Z = j γ.toReal.1 Z.1 ^ (-k) * F (γ.toReal • Z) := rfl
+
+/-! ## `m = 1` -/
+
+/-- The identity matrix, in `O(1)`. -/
+def Sim.one : Sim n 1 := ⟨1, by simp⟩
+
+theorem Sim.exists_smul_one (γ : Sim n 1) : ∃ g : symplecticGroup n ℤ, g • Sim.one = γ :=
+  ⟨⟨γ.1, SymplecticGroup.mem_iff.mpr (by simpa using γ.2)⟩, Subtype.ext (Matrix.mul_one _)⟩
+
+theorem Sim.toReal_one : (Sim.one : Sim n 1).toReal = 1 := by
+  apply Subtype.ext
+  rw [Sim.toReal_val]
+  change (Real.sqrt ((1 : ℕ) : ℝ))⁻¹ •
+    (Int.castRingHom ℝ).mapMatrix (1 : Matrix (n ⊕ n) (n ⊕ n) ℤ) = 1
+  rw [Nat.cast_one, Real.sqrt_one, inv_one, one_smul, map_one]
+
+/-- **For `m = 1` the Hecke sum is the identity**: `O(1) = Sp(2n, ℤ)` is a single coset. -/
+theorem heckeSum_one (F : SiegelModularForm n k) : heckeSum 1 F = F := by
+  have huniq : ∀ q : HeckeQuot n 1, q = Sim.mk Sim.one := fun q => by
+    induction q using Quotient.inductionOn with
+    | _ γ =>
+      obtain ⟨g, rfl⟩ := Sim.exists_smul_one γ
+      exact Sim.mk_smul g _
+  ext Z
+  rw [heckeSum_apply, Fintype.sum_eq_single (Sim.mk Sim.one) fun q hq => absurd (huniq q) hq,
+    heckeTerm_mk, Sim.toReal_one, slash_one]
+  rfl
+
+/-! ## Linearity -/
+
+theorem heckeTerm_add [NeZero m] (F G : SiegelModularForm n k) (q : HeckeQuot n m) :
+    heckeTerm (F + G) q = heckeTerm F q + heckeTerm G q := by
+  induction q using Quotient.inductionOn with
+  | _ γ => exact slash_add k γ.toReal F.toFun G.toFun
+
+theorem heckeTerm_smul [NeZero m] (c : ℂ) (F : SiegelModularForm n k) (q : HeckeQuot n m) :
+    heckeTerm (c • F) q = c • heckeTerm F q := by
+  induction q using Quotient.inductionOn with
+  | _ γ => exact slash_smul k γ.toReal c F.toFun
+
+theorem heckeSum_add (m : ℕ) [NeZero m] (F G : SiegelModularForm n k) :
+    heckeSum m (F + G) = heckeSum m F + heckeSum m G := by
+  ext Z
+  rw [SiegelModularForm.coe_add, Pi.add_apply, heckeSum_apply, heckeSum_apply, heckeSum_apply,
+    ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun q _ => congrFun (heckeTerm_add F G q) Z
+
+theorem heckeSum_smul (m : ℕ) [NeZero m] (c : ℂ) (F : SiegelModularForm n k) :
+    heckeSum m (c • F) = c • heckeSum m F := by
+  ext Z
+  rw [SiegelModularForm.coe_smul, Pi.smul_apply, heckeSum_apply, heckeSum_apply, Finset.smul_sum]
+  exact Finset.sum_congr rfl fun q _ => congrFun (heckeTerm_smul c F q) Z
+
+/-- The Hecke sum as a linear map `M_k → M_k`. -/
+noncomputable def heckeSumₗ (n : Type*) [Fintype n] [DecidableEq n] (k : ℤ) (m : ℕ) [NeZero m] :
+    SiegelModularForm n k →ₗ[ℂ] SiegelModularForm n k where
+  toFun := heckeSum m
+  map_add' := heckeSum_add m
+  map_smul' := heckeSum_smul m
+
+@[simp] theorem heckeSumₗ_apply (m : ℕ) [NeZero m] (F : SiegelModularForm n k) :
+    heckeSumₗ n k m F = heckeSum m F := rfl
+
+/-! ## Degree two -/
+
+/-- **The Hecke operator `T(m)` on Siegel modular forms of degree two**, in the classical
+normalisation
+
+  `T(m) F (Z) = m^{2k−3} ∑_{Γγ ∈ Γ\O(m)} det (C Z + D)^{−k} F((A Z + B)(C Z + D)⁻¹)`.
+
+The factor here is `m^{k−3}` because the slash by `γ/√m` already contains `m^k` in degree two.
+For `m = p` prime this is the operator `T(p)`. -/
+noncomputable def hecke (k : ℤ) (m : ℕ) [NeZero m] :
+    SiegelModularForm (Fin 2) k →ₗ[ℂ] SiegelModularForm (Fin 2) k :=
+  ((m : ℂ) ^ (k - 3)) • heckeSumₗ (Fin 2) k m
+
+theorem hecke_apply (m : ℕ) [NeZero m] (F : SiegelModularForm (Fin 2) k) :
+    hecke k m F = ((m : ℂ) ^ (k - 3)) • heckeSum m F := rfl
+
+theorem hecke_one (F : SiegelModularForm (Fin 2) k) : hecke k 1 F = F := by
+  rw [hecke_apply, heckeSum_one, Nat.cast_one, _root_.one_zpow, one_smul]
 
 end TauTrack.Siegel

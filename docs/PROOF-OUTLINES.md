@@ -471,22 +471,54 @@ zero); the composition law of the `V_l`; the Maass lift `φ ↦ ∑ (V_m φ) e^{
 `V_0`, convergence, and the generation of `Sp(4, ℤ)`); the vector space of Jacobi forms and
 `E_{4,1}`.
 
-**S18, Hecke operators in degree two: route chosen 15 Nov 2026, nothing proved yet.**
-Source read: van der Geer, arXiv:math/0605346, §16. There: `O_g(m)` is the set of integral
-`γ` with `γᵗJγ = mJ`; it is a finite union of cosets `Γγ_i`, each with a representative
-`(a b; 0 d)` (Lemma 16.1); `T_M f = ∑_i f|γ_i` is independent of the representatives, and is
-again a modular form because `M Γ ⊂ M` (after Definition 16.5); `T(p)` is the double coset of
-`diag(1, p)`, and `O_g(p)` is that one double coset (Definition 16.4). The survey does not give
-the action on Fourier coefficients; that needs another source.
+**S18(a), Hecke operators on Siegel modular forms (`HeckeTriangular.lean`,
+`SlashTriangular.lean`, `Hecke.lean`, 16 Nov 2026; any degree `n`).**
+Source for the framework: van der Geer, arXiv:math/0605346, §16 (`O(m)`, Lemma 16.1 on triangular
+representatives, `T_M f = ∑_i f|γ_i`). The proofs below are ours.
 
-| Step | Route |
+**Statement.** `O(m)` (`Sim n m`) is the set of integral `γ` with `γ J γᵀ = m J`; `Γ = Sp(2n, ℤ)`.
+For `F` of weight `k`, `heckeSum m F = ∑_{Γγ ∈ Γ\O(m)} F ∣[k] (γ/√m)` is again a Siegel modular
+form of weight `k`; it is linear in `F` (`heckeSumₗ`) and the identity for `m = 1`
+(`heckeSum_one`). In degree two `hecke k m = m^{k−3} · heckeSum m`, which is the classical
+`m^{2k−3} ∑ det(CZ + D)^{−k} F(γ·Z)`.
+
+| Step | Outline |
 |---|---|
-| slash by a matrix of similitude `p` | divide by `√p` to land in `Sp(4, ℝ)` and use the existing `slash` (`Form.lean`, with `slash_mul`) |
-| the sum is `Sp(4, ℤ)`-invariant | right multiplication by `Γ` acts on the set of cosets `Γ\O(p)`, so it permutes the terms; no normal form is needed for this |
-| `Γ\O(p)` is finite | the coset `ΓM` is determined by the row lattice `ℤ⁴M`, which contains `pℤ⁴`, hence by a subset of `(ℤ/p)⁴` |
-| every coset has a triangular representative | clear the lower-left block column by column with the Euclidean descent of `Generation.lean` (`reach_clear`), which does not use that the matrix has similitude `1` |
-| holomorphic and bounded | on a triangular representative the term is `det(D)^{−k} F((AZ + B)D⁻¹)`, affine in `Z`, and `Im` is `p·D⁻ᵀ Y D⁻¹` |
-| Fourier coefficients of `T(p)F` | explicit representatives: `D = 1`; `D` of determinant `p` (`p + 1` classes, `p` values of `B` each); `D = p` (`p³` values of `B`); `1 + p + p² + p³` in all (count from memory) |
+| slash by `γ ∈ O(m)` | `γ/√m` is real symplectic (`Sim.toReal`), so the slash of `Form.lean` and `slash_mul` apply; `(gγ)/√m = g·(γ/√m)` and `(γg)/√m = (γ/√m)·g` |
+| the term depends only on the coset `Γγ` (`heckeTerm`) | `F ∣ g = F` for `g ∈ Γ` |
+| the sum is `Γ`-invariant | slashing the term of `Γγ` by `g` gives the term of `Γγg` (`slash_heckeTerm`), and `Γγ ↦ Γγg` is a bijection of `Γ\O(m)` (`HeckeQuot.mulRightEquiv`); no normal form is used |
+| `Γ\O(m)` is finite (`instFiniteHeckeQuot`) | if `γ' = γ + mE` then `γ'γ⁻¹ = 1 − E J γᵀ J` is integral, and an integral `g` with `gγ = γ'` is symplectic (cancel `m`); so the coset is determined by `γ mod m`, an element of the finite set of matrices over `ℤ/m` |
+| `γᵀ J γ = m J` from `γ J γᵀ = m J` (`Sim.transpose_rel`) | pass to `γ/√m ∈ Sp(2n, ℝ)`, where both forms of the relation are known, and come back by injectivity of `ℤ → ℝ` |
+| every coset has a representative `(A B; 0 D)` (`exists_mul_toBlocks₂₁_eq_zero`) | induction on the number of non-frozen indices, see below |
+| a triangular slash keeps holomorphy (`isHolomorphic_slash_of_toBlocks₂₁`) | for `M = (A B; 0 D)` real symplectic: `A Dᵀ = 1`, `B Aᵀ` symmetric, so `M·Z = (AZ + B)Aᵀ` is affine in `Z` and `det(CZ + D) = det D` is constant |
+| a triangular slash keeps boundedness at infinity (`isBoundedAtInfinity_slash_of_toBlocks₂₁`) | `Im(M·Z) = A Y Aᵀ`; choose `t` with `DᵀD ≤ t` (Cauchy–Schwarz); if `Y ≥ ct` with `c ≥ 0` then `A Y Aᵀ − c = A(Y − ct)Aᵀ + c·A(t − DᵀD)Aᵀ ≥ 0`, using `A DᵀD Aᵀ = 1` |
+| holomorphy and boundedness of the sum | each term is computed with a triangular representative of its coset |
+
+**Triangular representatives, the induction (`Generation.clear_aux`).** Only the first `n` columns
+`V i = γ e_i` matter, and only that they are pairwise orthogonal for the symplectic form. For a set
+`s` of frozen indices the invariant is: *every integral `u` with `u ⬝ V i = 0` for all `i` has
+`u ⬝ e_j = 0`, for each `j ∈ s`* (that is, `e_j` lies in the double orthogonal complement of the
+span of the columns, for the ordinary dot product).
+
+1. If every column has zero lower half, stop.
+2. Otherwise take a column `v = (a, c)` with `c ≠ 0`. `J v` is orthogonal to all columns, so the
+   invariant gives `c j = 0` for `j ∈ s`.
+3. The Euclidean descent `reach_clear` of `Generation.lean` (it fixes `e_j`, `j ∈ s`) moves `v` to
+   `(a', 0)`; `GLReach.descent` then moves it to `(b, 0)` with at most one non-zero entry of `b`
+   outside `s`. Call the element of `Γ` used `h`.
+4. Some `b l ≠ 0` with `l ∉ s`: otherwise `(b, 0)` is a combination of the `e_j`, `j ∈ s`, hence
+   fixed by `h`, hence `v = (b, 0)`, contradicting `c ≠ 0`.
+5. The invariant holds for `s ∪ {l}` and the columns `h V i`: for `j ∈ s` because `h` fixes `e_j`;
+   for `l` because `h v = ∑_{j ∈ s} b_j e_j + b_l e_l` with `b_l ≠ 0`.
+
+When `s` is everything, step 2 shows all lower halves vanish. This differs from the proof for the
+generation of `Sp(2n, ℤ)`, where frozen columns are equal to `e_j`; here the columns are not
+unimodular, so the invariant is about the saturation of their span and no rank argument is needed.
+
+**Not proved, S18.** That `O(p)` is the single double coset of `diag(1, p)` for `p` prime (so
+`heckeSum p` is `T(p)` by definition only); the explicit list of representatives in degree two
+(`1 + p + p² + p³` of them, count from memory); the Fourier coefficients of `T(p)F` (no source
+read yet); cusp forms, the Maass space, `Φ`, `V_p`; commutativity of the `T(m)`.
 
 **The theta case (`ThetaJacobi.lean`, 15 Nov 2026).** For `L` even unimodular,
 `φ_c(τ, z) = ∑_{v ∈ L, ‖v‖² = c} ϑ_L(τ; z, v)` (`fjCoeff_thetaModularForm`), with `ϑ_L` the lattice
