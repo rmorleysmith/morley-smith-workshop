@@ -25,9 +25,10 @@ is the sum over all pairs; the sum over coprime pairs differs from it by the fac
   of the hexagonal lattice (the Eisenstein integers).
 
 Each term is an eigenfunction of the hyperbolic Laplacian with eigenvalue `s (s − 1)`
-(`EisensteinTerm.lean`). Not proved here: that the series can be differentiated term by term, so
-that `E*(·, s)` itself is an eigenfunction; `E*(i, s) = 4 ζ(s) L(s, χ₋₄)` and
-`E*(ρ, s) = 6 (√3/2)^s ζ(s) L(s, χ₋₃)`; the functional equation `s ↔ 1 − s`.
+(`EisensteinTerm.lean`). `E*(i, s) = 4 ζ(s) L(s, χ₋₄)` is in `TwoSquares.lean` and
+`E*(ρ, s) = 6 (√3/2)^s ζ(s) L(s, χ₋₃)` in `EisensteinLattice.lean`. Not proved: that the series
+can be differentiated term by term, so that `E*(·, s)` itself is an eigenfunction; the functional
+equation `s ↔ 1 − s`.
 -/
 
 @[expose] public section

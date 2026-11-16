@@ -1309,6 +1309,33 @@ corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: 
 `E₆` (`−3024E₄Δ` gives a formula for the coefficients of `E₄Δ`); the symmetrised form
 `60∑(2n − 3m)(n − 3m)σ₃(m)σ₃(n − m)`.
 
+### S22(a), (b), S24(c). Jacobi's two-square count; the lattice sums as `ζ · L`; Catalan's constant (`Zeros/TwoSquares.lean`, `Zeros/EisensteinLattice.lean`, 16 Nov 2026)
+
+| Statement | Outline |
+|---|---|
+| In a number field with `𝓞 K` a principal ideal ring, `#{α : N(α𝓞) = n} = #units · #{ideals of norm n}` for `n ≥ 1` (`card_absNorm_span_eq`) | the map (ideal `I`, unit `u`) `↦ u · gen(I)` is a bijection: `span{u·g} = span{g}`; two generators of one ideal are associated; `g ≠ 0` so `u` is determined |
+| **Jacobi**: `#{(a, b) ∈ ℤ² : a² + b² = n} = 4 ∑_{d∣n} χ₄(d)` (`card_sq_add_sq`) | `K = ℚ(i)` (fourth cyclotomic field). TauCeti: `𝓞 K` is a PID, 4 units, every element is `a + bi` with norm `a² + b²`, `discr = −4`, `#{ideals of norm n} = ∑_{d∣n} χ_D(d)` for quadratic `K`, and `χ_{−4} = χ₄`. `(c, d) ↦ d + ci` is a bijection `ℤ² → 𝓞 K` (injective: the norm of a difference is a sum of two squares) |
+| `#{(c, d) : c² − cd + d² = n} = 6 ∑_{e∣n} χ₋₃(e)` (`card_sq_sub_mul_add_sq`) | the same with `K = ℚ(ζ₃)`: PID (Mathlib `three_pid`), 6 units, norm `a² − ab + b²` (TauCeti), `discr = −3` (Mathlib `discr_prime`), `χ_{−3}` = the quadratic character mod 3 |
+| Regrouping: `∑_a g(N a) = ∑_n #{a : N a = n} · g(n)` (`tsum_comp_eq_tsum_card_mul`) | sum over the fibres of `N` (`Equiv.sigmaFiberEquiv`, `Summable.tsum_sigma`); the inner sum is constant |
+| If `#{a : N a = n} = w ∑_{d∣n} χ(d)` for `n ≥ 1` then `∑_a N(a)^{−s} = w ζ(s) L(s, χ)`, real `s > 1` (`tsum_natCast_rpow_eq`) | regroup; the result is `w` times the Dirichlet series of `ζ * χ` (Mathlib's `zetaMul`), which is `ζ(s)L(s, χ)` (TauCeti `LSeries_zetaMul`); the term `n = 0` vanishes on both sides |
+| **`∑ (c² + d²)^{−s} = 4ζ(s)L(s, χ₄)`** (`tsum_sq_add_sq_rpow`), **`E*(i, s) = 4ζ(s)L(s, χ₄)`** (`realEisenstein_I_eq`) | the two lines above; summability from `summable_epsteinTerm` |
+| **`∑ (c² − cd + d²)^{−s} = 6ζ(s)L(s, χ₋₃)`**, `E*(ρ, s) = 6(√3/2)^s ζ(s)L(s, χ₋₃)` (`tsum_sq_sub_mul_add_sq_rpow`, `realEisenstein_ρ_eq`) | the same |
+| **`E*(i, 2) = (2π²/3) L(2, χ₄)`**, `E*(ρ, 2) = (3π²/4) L(2, χ₋₃)` (`realEisenstein_I_two`, `realEisenstein_ρ_two`) | `ζ(2) = π²/6` (Mathlib) |
+| **`L(2, χ₄) = ∑_{k≥0} (−1)^k/(2k + 1)²`** (`hasSum_LFunction_chiFour_two`) | `L = ` its Dirichlet series for `Re s > 1`; even terms vanish, `χ₄(2k + 1) = (−1)^k` |
+
+So Catalan's constant `G = 1 − 1/9 + 1/25 − …` is `L(2, χ₄)`, and the value of the real-analytic
+Eisenstein series at the zero `i` of `E₆` is `E*(i, 2) = (2π²/3)·G`. The sums are over all of
+`ℤ²` with the term `(0, 0)` equal to `0`.
+
+Status of Jacobi's theorem: classical (Jacobi 1829); the count for `c² − cd + d²` is equally
+classical. I did not find either stated in Mathlib or TauCeti at our pins (TauCeti has the
+ideal count `∑_{d∣n} χ_D(d)`, from which both follow as above). No claim of a first formalisation.
+
+Not proved: `E*(·, s)` as an eigenfunction (term-by-term differentiation); the analytic
+continuation and functional equation of `E*`; `L(−1, χ₄) = 0` and `G = (π/2)L′(−1, χ₄)` (S22(d));
+the theta series `θ(τ)² = 1 + 4∑_n (∑_{d∣n}χ₄(d)) q^n` as a modular form of weight 1 and level 4
+(the count is proved, the modularity is not). Irrationality of `G` is an open problem.
+
 ### S20(a), rank one. The heat equation for the Jacobi theta function (`Laplace/ThetaHeat.lean`, 16 Nov 2026)
 
 `θ(z, τ) = ∑_{n ∈ ℤ} e^{2πi n z + πi n² τ}` is Mathlib's `jacobiTheta₂`; `θ′` is its `z`-derivative.

@@ -17,8 +17,8 @@ The zeros of `E₆` lie at the heights `1/(c² + d²)` and those of `E₄` at th
 * `mod_three_of_E₄_zero_im`: if `E₄` has a zero at height `(√3/2)/p` for a prime `p`, then
   `p ≢ 2 (mod 3)`.
 
-Not proved: the converse for `E₄` (every prime `p = 3` or `p ≡ 1 mod 3` is `c² − c d + d²`), which
-is the analogue of Fermat's theorem for the Eisenstein integers.
+The converse for `E₄` (every prime `p = 3` or `p ≡ 1 mod 3` is `c² − c d + d²`, the analogue of
+Fermat's theorem for the Eisenstein integers) is in `EisensteinPrimes.lean`.
 -/
 
 @[expose] public section
