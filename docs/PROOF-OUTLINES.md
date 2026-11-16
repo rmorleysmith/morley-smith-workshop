@@ -1309,6 +1309,39 @@ corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: 
 `E₆` (`−3024E₄Δ` gives a formula for the coefficients of `E₄Δ`); the symmetrised form
 `60∑(2n − 3m)(n − 3m)σ₃(m)σ₃(n − m)`.
 
+### S23(b). The first Rankin–Cohen bracket; the Hessian of any modular form (`SerreDerivative/RankinCohen.lean`, `HessianForm.lean`, 16 Nov 2026)
+
+`κ_γ(z) = (2πi)⁻¹ c/(cz + d)` for `γ = (a b; c d) ∈ SL(2, ℤ)` (`kap`). All forms are of level one.
+
+| Statement | Outline |
+|---|---|
+| If `f∣[k]γ = f` then `(Df)∣[k+2]γ = Df + kκf` (`D_slash_of_invariant`) | Mathlib's `normalizedDerivOfComplex_SL_slash`, rearranged |
+| `[f, g]₁ = k f Dg − l g Df` satisfies `[f, g]₁∣[k+l+2]γ = [f, g]₁` (`rankinCohenFun_slash`) | slash of a product is the product of slashes; the two error terms are `klκfg` and cancel |
+| `[f, g]₁` is a cusp form of weight `k + l + 2` (`rankinCohenOne`) | holomorphic; `Df → 0` at `i∞` (Mathlib), so `f·Dg → 0` |
+| `[E₄, E₆]₁ = −3456Δ` (`rankinCohenOne_E₄_E₆`) | Ramanujan's formulas: `2E₂E₄E₆ − 2E₄³ − 2E₂E₄E₆ + 2E₆²` |
+| `Dκ = −κ²` (`D_kap`) | derivative of `c/(cz + d)` |
+| `(D²f)∣[k+4]γ = D²f + (2k+2)κDf + k(k+1)κ²f` (`D_D_slash_of_invariant`) | apply the law of `D` in weight `k + 2` to `Df∣[k+2]γ = Df + kκf`, with the product rule and `Dκ = −κ²` |
+| `H(f) = k f D²f − (k+1)(Df)²` satisfies `H(f)∣[2k+4]γ = H(f)` (`hessianFun_slash`) | substitute the two lines above: the coefficient of `κ f Df` is `2k(k+1) − 2k(k+1)` and that of `κ²f²` is `k²(k+1) − k²(k+1)` |
+| `H(f)` is a cusp form of weight `2k + 4` (`hessianForm`); `H(E₄) = 960Δ`, `H(E₆) = −3024E₄Δ` as cusp forms | as for the bracket |
+
+This closes the gap left in S23(a): there the Hessian was shown free of `E₂` only on polynomials in
+`E₄, E₆`. `[f, f]₂ = (k + 1) H(f)` in the usual normalisation. Not proved: the brackets `[f, g]_n`
+for `n ≥ 2` and `f ≠ g`; levels above one; that `[·,·]₁` makes `M_*` a graded Lie algebra.
+
+### S22(c), part. `Im(γz)^s` is an eigenfunction (`Zeros/EisensteinTerm.lean`, 16 Nov 2026)
+
+| Statement | Outline |
+|---|---|
+| For `g` holomorphic: `|∇ Im g|² = |g′|²` (`norm_gradient_im_sq`) | the real derivative of `Im g` is `v ↦ Im(g′ v)`; at `v = 1, i` this gives `Im g′`, `Re g′` |
+| `Δ (Im g)^s = s(s − 1)(Im g)^{s−2}|g′|²` where `Im g > 0` (`laplacian_im_rpow_comp`) | TauCeti's chain rule `Δ(F∘q) = F″(q)|∇q|² + F′(q)Δq`, and `Im g` is harmonic |
+| For real `a, b, c, d` with `ad − bc = 1`: `Im((az+b)/(cz+d)) = y/|cz+d|²`, derivative `1/(cz+d)²` (`im_mobius`, `hasDerivAt_mobius`) | computation |
+| `y²Δ(Im(γz)^s) = s(s − 1) Im(γz)^s` for `γ ∈ SL(2, ℝ)` (`im_sq_mul_laplacian_mobius_rpow`) | `|γ′|² = (Im γz / y)²` |
+
+So every term of the real-analytic Eisenstein series `E(z, s) = ∑ Im(γz)^s` is an eigenfunction of
+`y²Δ` with eigenvalue `s(s − 1)`. Not proved: convergence for `s > 1` and term-by-term
+differentiation, hence the statement for `E(z, s)` itself; the invariance of `y²Δ` for general
+functions (only for functions of `Im`).
+
 ### S20(c), S21(c). The hyperbolic Laplacian and the potential (`Zeros/Potential.lean`, 16 Nov 2026)
 
 `Δ` is Mathlib's Laplacian on `ℂ`; the hyperbolic Laplacian is `y²Δ`. For real `k` and `f`
