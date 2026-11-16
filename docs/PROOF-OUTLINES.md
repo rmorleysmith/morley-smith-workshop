@@ -1355,6 +1355,40 @@ continuation and functional equation of `E*`; `G = (π/2)L′(−1, χ₄)` (S22
 the theta series `θ(τ)² = 1 + 4∑_n (∑_{d∣n}χ₄(d)) q^n` as a modular form of weight 1 and level 4
 (the count is proved, the modularity is not). Irrationality of `G` is an open problem.
 
+### S24(b). `ζ_{ℚ(ζ₁₂)} = ζ · L(χ₋₄) · L(χ₋₃) · L(χ₁₂)` (`Dedekind/LocalFactor.lean`, `Dedekind/Cyclotomic.lean`, `Dedekind/Twelve.lean`, 16 Nov 2026)
+
+`K` is the twelfth cyclotomic field, `ℚ(ζ₁₂) = ℚ(i, √−3)`; `χ₁₂ = χ₋₄χ₋₃` is the character
+modulo 12 (`chiTwelve`); `twelveAF = ζ * χ₋₄ * χ₋₃ * χ₁₂` (Dirichlet convolution).
+
+| Statement | Outline |
+|---|---|
+| Bell series `bell p f = ∑_k f(p^k)X^k`; `bell p (f * g) = bell p f · bell p g` for `p` prime (`bell_mul`) | a convolution at `p^k` only sees the divisors `p^i`; this is the Cauchy product |
+| Local factor of `ζ_K` (any number field): if every prime above `p` has norm `p^f` and there are `g` of them, then `bell p (ideal count) = (1 + X^f + X^{2f} + …)^g` (`bell_normCoeff_one`) | TauCeti: the ideal count at `p^k` is the value at `p^k` of the product of the local factors at the primes above `p`; a local factor at a prime of norm `p^f` is the arithmetic function of `1 + X^f + …` (Mathlib `ofPowerSeries_pow`); `ofPowerSeries p` is multiplicative |
+| Cyclotomic `K = ℚ(ζ_n)`, `n = p^k m`, `p ∤ m`, `f = ord_m(p)`, `g = φ(m)/f`: every prime above `p` has norm `p^f` and `bell p (ideal count) = (1 − X^f)^{−g}` (`absNorm_eq_pow_orderOf`, `bell_normCoeff_one_cyclotomic`) | TauCeti's splitting law (`inertiaDegIn_eq_orderOf`, `ncard_primesOver_mul_orderOf_eq_totient_of_eq_pow_mul`); the norm is `p^{residue degree}`; in a Galois extension all primes above `p` have the same residue degree |
+| If `(1 − X^f)^g = (1 − X)(1 − aX)(1 − bX)(1 − cX)` then `(1 − X^f)^{−g}` is the product of the four geometric series (`stepSeries_pow_eq_geomSeries_mul`) | both are inverses of the same polynomial |
+| `bell p (ideal count of K) = bell p (ζ * χ₋₄ * χ₋₃ * χ₁₂)` for every prime `p` (`bell_normCoeff_one_twelve`) | six cases, table below; in each the polynomial identity is checked by `ring` |
+| **The number of ideals of `ℤ[ζ₁₂]` of norm `n` is `(ζ * χ₋₄ * χ₋₃ * χ₁₂)(n)`** (`normCoeff_one_twelve`, `dedekindZetaCoeff_twelve`) | both sides are multiplicative and agree at prime powers |
+| **`ζ_K(s) = ζ(s)L(s, χ₋₄)L(s, χ₋₃)L(s, χ₁₂)`**, `Re s > 1` (`dedekindZeta_twelve`) | the Dirichlet series of a convolution is the product of the Dirichlet series |
+| `ζ_K = ζ_{ℚ(i)} · L(χ₋₃)L(χ₁₂) = ζ_{ℚ(ρ)} · L(χ₋₄)L(χ₁₂)` (`dedekindZeta_twelve_eq_gaussian_mul`, `…_eisenstein_mul`) | the quadratic cases of `Zeros/IdealCount.lean` |
+| **`ℤ[ζ₁₂]` has 4 ideals of prime norm `p` if `p ≡ 1 mod 12`, and none otherwise** (`dedekindZetaCoeff_twelve_prime`) | the value at `p` is `1 + χ₋₄(p) + χ₋₃(p) + χ₁₂(p)`; for `p ∤ 12` this is `(1 + χ₋₄(p))(1 + χ₋₃(p))` |
+
+| `p` | `f` | `g` | `χ₋₄(p)` | `χ₋₃(p)` | `χ₁₂(p)` | Euler factor |
+|---|---|---|---|---|---|---|
+| `≡ 1 mod 12` | 1 | 4 | 1 | 1 | 1 | `(1 − X)⁻⁴` |
+| `≡ 5` | 2 | 2 | 1 | −1 | −1 | `(1 − X²)⁻²` |
+| `≡ 7` | 2 | 2 | −1 | 1 | −1 | `(1 − X²)⁻²` |
+| `≡ 11` | 2 | 2 | −1 | −1 | 1 | `(1 − X²)⁻²` |
+| `2` (ramified) | 2 | 1 | 0 | −1 | 0 | `(1 − X²)⁻¹` |
+| `3` (ramified) | 2 | 1 | −1 | 0 | 0 | `(1 − X²)⁻¹` |
+
+So the ideal count of the field containing both `ℤ[i]` and `ℤ[ρ]` is a convolution of four
+characters, and its value at a prime `p ∤ 12` is the product of the two counts
+`(1 + χ₋₄(p))(1 + χ₋₃(p))` of `ℤ[i]` and `ℤ[ρ]`. Status: classical (the factorisation of the zeta
+function of an abelian field into Dirichlet `L`-functions). The general lemmas
+(`bell_normCoeff_one`, `bell_normCoeff_one_cyclotomic`) hold for every cyclotomic field; only the
+comparison with the characters is done by cases for `n = 12`. Not proved: the general statement
+`ζ_{ℚ(ζ_n)} = ∏_χ L(s, χ*)` over the primitive characters of conductor dividing `n`.
+
 ### S24(a), (b), quadratic case. Convolving `ζ` with a character counts ideals (`Zeros/IdealCount.lean`, 16 Nov 2026)
 
 The underlying theorem is TauCeti's (`normCoeff_one_eq_zetaMul`): for a quadratic field of
