@@ -573,6 +573,21 @@ Maass space; `Φ ∘ T(p) = (1 + p^{k−2}) T_p ∘ Φ` as an identity of modula
 identity is statement 4; what is missing is the match with TauCeti's `T_p`); the relation with
 `V_p`; commutativity of the `T(m)`; the second generator `T_1(p²)`.
 
+**S19(a), `ℍ_n` inside the Lagrangian Grassmannian (`Lagrangian.lean`, 16 Nov 2026).**
+For a complex `n × n` matrix `Z` let `L_Z ⊆ ℂ^{2n}` be the set of vectors `(Zv, v)`, the column
+space of `(Z; 1)`; it has dimension `n`. Let `ω(x, y) = xᵀ J y`.
+
+| Statement | Outline |
+|---|---|
+| `L_Z` is isotropic `⟺ Z` is symmetric (`isotropic_iff_isSymm`) | `ω((Zv, v), (Zw, w)) = vᵀ(Z − Zᵀ)w` |
+| `M (Zv, v) = ((M·Z)w, w)` with `w = (CZ + D)v` (`mulVec_frame`) | `M (Zv, v) = ((AZ + B)v, (CZ + D)v)` and `(M·Z)(CZ + D) = AZ + B` |
+| `M · L_Z = L_{M·Z}` for `M ∈ Sp(2n, ℝ)`, `Z ∈ ℍ_n` (`map_lagrangian`) | the previous line, and `CZ + D` is invertible |
+
+So the formula `(AZ + B)(CZ + D)⁻¹` is the linear action of `Sp(2n, ℝ)` on `n`-dimensional
+subspaces written in the chart `Z ↦ L_Z`, and `CZ + D` is the change of frame; its determinant is
+the automorphy factor. Not proved: that `ℍ_n` is exactly the set of Lagrangians on which
+`−i ω(x̄, x)` is positive definite.
+
 **The theta case (`ThetaJacobi.lean`, 15 Nov 2026).** For `L` even unimodular,
 `φ_c(τ, z) = ∑_{v ∈ L, ‖v‖² = c} ϑ_L(τ; z, v)` (`fjCoeff_thetaModularForm`), with `ϑ_L` the lattice
 Jacobi theta function of `ThetaCoupled.lean`. Both sides are the sum of
