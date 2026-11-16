@@ -1284,6 +1284,50 @@ Not proved: that `H_k(f)` is a modular form of weight `2k + 4` for a general `f`
 on polynomials in `E₄, E₆`, through `δ` and `W`; that `δP = 0` characterises modular forms is not
 proved); the higher Rankin–Cohen brackets; critical points of the invariant height `y^{k/2}|f|`.
 
+**Status of the Hessian identity: classical.** `H(E₄) = 960Δ` is the statement that the second
+Rankin–Cohen bracket `[E₄, E₄]₂ = 5·H(E₄)` equals `4800Δ` (Zagier 1994, as quoted in
+arXiv:1912.12809). Its `q`-expansion is van der Pol's identity for `τ(n)` (1951; other proofs by
+Lanphier, and by Ramakrishnan–Sahu, arXiv:0711.3512, equation (1), with Rankin–Cohen brackets).
+References found by web search on 16 Nov 2026 and not read in full; for the owner to check. What
+is ours is the formalisation.
+
+### S23(a′). `D` on `q`-expansions and van der Pol's identity (`SerreDerivative/QExpansion.lean`, 16 Nov 2026)
+
+`IsQNice f`: `f` is 1-periodic, holomorphic on `ℍ`, bounded at `i∞`; closed under `+`, `·`,
+scalars and `D`. `θ` is the operator on `ℂ⟦q⟧` multiplying the `n`-th coefficient by `n`
+(`theta`).
+
+| Statement | Outline |
+|---|---|
+| `D f(τ) = ∑ n aₙ qⁿ` (`hasSum_D`) | on the half-plane `Im w > Im τ/2` the terms `aₙ e^{2πi n w}` are bounded by `|aₙ| rⁿ`, `r = e^{−π Im τ}`, which is summable because the `q`-expansion converges at `q = r`; so the series may be differentiated term by term (Mathlib `hasSum_deriv_of_summable_norm`) |
+| the `n`-th coefficient of `D f` is `n aₙ`; `qExpansion (D f) = θ (qExpansion f)` (`qExpansion_coeff_D`, `qExpansion_D`) | uniqueness of `q`-expansions (TauCeti) |
+| `∑ τ(n)qⁿ = θ²S + 240·S·θ²S − 300·(θS)²`, `S = ∑ σ₃(n)qⁿ` (`discriminantSeries_eq`) | take `q`-expansions in `4E₄D²E₄ = 5(DE₄)² + 960Δ` (`hessian_E₄`), with `E₄ = 1 + 240S` (`qExpansion_E₄`), `θ(1) = 0`, and divide by 960 |
+| `τ(n) = n²σ₃(n) + 60∑_{i+j=n}(4j² − 5ij)σ₃(i)σ₃(j)` (`ramanujanTau_vanDerPol`), in `ℤ` | the coefficient of `qⁿ` |
+
+So the analytic `D` and the formal derivation of Ring A are the same operator, which is the
+corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: the same for
+`E₆` (`−3024E₄Δ` gives a formula for the coefficients of `E₄Δ`); the symmetrised form
+`60∑(2n − 3m)(n − 3m)σ₃(m)σ₃(n − m)`.
+
+### S20(c), S21(c). The hyperbolic Laplacian and the potential (`Zeros/Potential.lean`, 16 Nov 2026)
+
+`Δ` is Mathlib's Laplacian on `ℂ`; the hyperbolic Laplacian is `y²Δ`. For real `k` and `f`
+holomorphic, `u = (k/2)log y + log|f|` (`potential`).
+
+| Statement | Outline |
+|---|---|
+| `Δ(g ∘ Im) = g″ ∘ Im` (`laplacian_comp_im`) | the second derivative of `g ∘ Im` is `g″ · Im ⊗ Im` (composition with a linear map); `Im 1 = 0`, `Im i = 1` |
+| `Δ log y = −1/y²` (`laplacian_log_im`); `y²Δ(y^s) = s(s − 1)y^s` (`im_sq_mul_laplacian_im_rpow`) | `g″` for `g = log`, `g = x^s` |
+| `Δu = −(k/2)/y²` where `f ≠ 0` (`laplacian_potential`); `y²Δu = −k/2` for `f` on `ℍ` (`im_sq_mul_laplacian_potential`) | `log|f|` is harmonic off the zeros (Mathlib `AnalyticAt.harmonicAt_log_norm`); add the previous line |
+| `|f|²y^k` and `u` are `Γ`-invariant for `f` of weight `k` (`sq_norm_mul_im_zpow_smul`, `potential_smul`) | `|f|²y^k` is the norm of Mathlib's Petersson product of `f` with itself, which is invariant; take logarithms |
+| `E₄`: `y²Δu = −2` off `Γ·ρ`; `E₆`: `−3` off `Γ·i` | S21(a) |
+
+Reading: `u` lives on the orbifold, its hyperbolic Laplacian is the constant `−k/2` away from the
+zeros (a uniform background fixed by the weight), and the zeros are the sources. Not proved: the
+local form `u ∼ m log|z − a|` at a zero of order `m`; Gauss's law (integrating `y²Δu` over the
+orbifold of area `π/3` gives the valence formula); invariance of `y²Δ` under Möbius maps; that the
+real-analytic Eisenstein series `∑ Im(γz)^s` is an eigenfunction.
+
 ### S21(a). The zeros of `E₄` and `E₆` (`Zeros/Eisenstein.lean`, 16 Nov 2026)
 
 | Statement | Outline |
