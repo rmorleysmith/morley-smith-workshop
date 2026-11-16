@@ -1309,6 +1309,37 @@ corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: 
 `E₆` (`−3024E₄Δ` gives a formula for the coefficients of `E₄Δ`); the symmetrised form
 `60∑(2n − 3m)(n − 3m)σ₃(m)σ₃(n − m)`.
 
+### S20(a), rank one. The heat equation for the Jacobi theta function (`Laplace/ThetaHeat.lean`, 16 Nov 2026)
+
+`θ(z, τ) = ∑_{n ∈ ℤ} e^{2πi n z + πi n² τ}` is Mathlib's `jacobiTheta₂`; `θ′` is its `z`-derivative.
+
+| Statement | Outline |
+|---|---|
+| `∂θ/∂τ = ∑ πi n² · (term)` (`hasSum_deriv_jacobiTheta₂_snd`) | on `Im t > Im τ/2` the terms are bounded by Mathlib's `e^{−π(T n² − 2S|n|)}`, which is summable; a locally uniform limit of holomorphic functions is differentiated term by term (`hasSum_deriv_of_summable_norm`) |
+| `∂²θ/∂z² = ∑ (2πi n)² · (term)` (`hasSum_deriv_jacobiTheta₂'`) | the same for the series of `θ′` on the strip `|Im w| < |Im z| + 1`, with the bound multiplied by `2π|n|` |
+| **`∂²θ/∂z² = 4πi · ∂θ/∂τ`** (`jacobiTheta₂_heat`, `iteratedDeriv_two_jacobiTheta₂`) | `(2πi n)² = 4πi · πi n²` term by term, and uniqueness of sums |
+
+At `τ = it`: `∂θ/∂t = (1/4π) ∂²θ/∂x²`. Not proved: the lattice case `Δ_w ϑ_L = 4πi ∂_τ ϑ_L` in
+rank above one; the heat operator of a Jacobi form of index `m`; the statement that `θ` is the heat
+kernel of the circle.
+
+### S22(c). The real-analytic Eisenstein series (`Zeros/RealEisenstein.lean`, 16 Nov 2026)
+
+`E*(z, s) = ∑_{(c, d) ∈ ℤ²} y^s/|cz + d|^{2s}` (`realEisenstein`; the term of `(0, 0)` is `0`).
+
+| Statement | Outline |
+|---|---|
+| The series converges for `s > 1` (`summable_epsteinTerm`) | Mathlib: `|cz + d|^{−k} ≤ r(z)^{−k}‖(c, d)‖^{−k}` and `∑ ‖(c, d)‖^{−k} < ∞` for `k > 2`; take `k = 2s` |
+| The term of `(c, d)` at `γz` is the term of `(c, d)γ` at `z` (`epsteinTerm_smul`) | `c(γz) + d = ((c, d)γ)(z)/(c′z + d′)` (Mathlib `eisSummand_SL2_apply` with `k = 1`) and `Im(γz) = y/|c′z + d′|²` |
+| `E*(γz, s) = E*(z, s)`, `γ ∈ SL(2, ℤ)` (`realEisenstein_smul`) | `(c, d) ↦ (c, d)γ` is a bijection of `ℤ²` |
+| `E*(i, s) = ∑ (c² + d²)^{−s}` (`realEisenstein_I`); `E*(ρ, s) = (√3/2)^s ∑ (c² − cd + d²)^{−s}` (`realEisenstein_ρ`) | `|ci + d|² = c² + d²`, `|cρ + d|² = c² − cd + d²` |
+
+So the values of `E*` at the two elliptic points are the Epstein zeta functions of the Gaussian and
+of the Eisenstein integers. Not proved: `E*(·, s)` is an eigenfunction of `y²Δ` (each term is,
+`EisensteinTerm.lean`; term-by-term differentiation of the series is missing);
+`E*(i, s) = 4ζ(s)L(s, χ₋₄)` (then `E*(i, 2) = (2π²/3)·G`, Catalan) and
+`E*(ρ, s) = 6(√3/2)^s ζ(s)L(s, χ₋₃)`; analytic continuation and the functional equation.
+
 ### S24(a), part. Primes and the rows of zeros (`Zeros/Primes.lean`, 16 Nov 2026)
 
 | Statement | Outline |
@@ -1317,10 +1348,19 @@ corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: 
 | If `E₄` has a zero at height `(√3/2)/p` then `p ≢ 2 (mod 3)` (`mod_three_of_E₄_zero_im`) | `c² − cd + d²` is never `2 mod 3` |
 
 So the primes that are not Gaussian primes (`2` and `p ≡ 1 mod 4`) are exactly the primes `p` with
-a row of zeros of `E₆` at height `1/p`. Not proved: the converse for `E₄`, that every prime
-`p = 3` or `p ≡ 1 (mod 3)` is of the form `c² − cd + d²` (Fermat's theorem for the Eisenstein
-integers); neither Mathlib nor TauCeti states it in this form (TauCeti has the Jacobi sum of the
-cubic residue symbol, from which it follows).
+a row of zeros of `E₆` at height `1/p`.
+
+**The converse for `E₄` (`Zeros/EisensteinPrimes.lean`, 16 Nov 2026).**
+
+| Statement | Outline |
+|---|---|
+| For `p ≡ 1 (mod 3)` prime there is `x` with `x² + x + 1 ≡ 0 (mod p)` (`exists_sq_add_self_add_one_eq_zero`) | `3` divides the order `p − 1` of `(ℤ/p)ˣ`, so there is `u` of order 3 (Cauchy); `(u − 1)(u² + u + 1) = u³ − 1 = 0` in a field |
+| Every prime `p ≡ 1 (mod 3)` is `c² − cd + d²` (`prime_eq_sq_sub_mul_add_sq`) | Thue: with `k = ⌊√p⌋` there are `(k+1)² > p` pairs `(a, b)`, `0 ≤ a, b ≤ k`, so two have the same `a − xb mod p`; their difference has `|a|, |b| ≤ k`, `a ≡ xb`, so `p ∣ a² + ab + b²` and `0 < a² + ab + b² < 3p`. It is not `2p`: if `a² + ab + b²` is even then `a, b` are even and `4` divides it. Take `c = a`, `d = −b` |
+| For `p` prime: `E₄` has a zero at height `(√3/2)/p` `⟺ p ≢ 2 (mod 3)` (`exists_E₄_zero_im_eq_prime_iff`) | the line above, `3 = 1² − 1·(−1) + (−1)²`, and `gcd(c, d)² ∣ p` forces coprimality |
+
+So: a prime `p` has a row of zeros of `E₆` at height `1/p` iff it is not a Gaussian prime, and a
+row of zeros of `E₄` at height `(√3/2)/p` iff it is not an Eisenstein prime. By `p mod 12`:
+`1`: both; `5`: `E₆` only; `7`: `E₄` only; `11`: neither (and `2`: `E₆`; `3`: `E₄`).
 
 ### S23(b). The first Rankin–Cohen bracket; the Hessian of any modular form (`SerreDerivative/RankinCohen.lean`, `HessianForm.lean`, 16 Nov 2026)
 
