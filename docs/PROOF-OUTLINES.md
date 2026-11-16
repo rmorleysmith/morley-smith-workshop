@@ -1327,7 +1327,7 @@ corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: 
 `E₆` (`−3024E₄Δ` gives a formula for the coefficients of `E₄Δ`); the symmetrised form
 `60∑(2n − 3m)(n − 3m)σ₃(m)σ₃(n − m)`.
 
-### S22(c), (d) completed. `E*(·, s)` is an eigenfunction; the coprime sum; `G = (π/2)L′(−1, χ₄)` (`Zeros/EisensteinLaplace.lean`, `Zeros/CoprimeEisenstein.lean`, `Zeros/CatalanDerivative.lean`, 16 Nov 2026)
+### S22(c), (d) completed. `E*(·, s)` is an eigenfunction; the coprime sum; `G = (π/2)L′(−1, χ₄)`; `L′(−1, χ)` for odd `χ` (`Zeros/EisensteinLaplace.lean`, `Zeros/CoprimeEisenstein.lean`, `Zeros/CatalanDerivative.lean`, `Zeros/OddDerivative.lean`, 16 Nov 2026)
 
 **The eigenfunction.** For `s > 1`: `y²Δ E*(·, s) = s(s − 1) E*(·, s)`
 (`im_sq_mul_laplacian_realEisenstein`). With `E*(γz, s) = E*(z, s)` this makes `E*(·, s)` a
@@ -1366,9 +1366,19 @@ carried by the two linear forms `D(∂ₓf)` and `D(∂ᵧf)`.
 | `1/Γ_ℝ` has derivative `1/2` at `0` (`hasDerivAt_inv_Gammaℝ_zero`) | `sΓ_ℝ(s) → 2` as `s → 0` (Mathlib) |
 | `L′(−1) = Λ(−1)/2` (`hasDerivAt_LFunction_chiFour_neg_one`) | `L(s) = Λ(s)·(1/Γ_ℝ(s + 1))`, product rule, `1/Γ_ℝ(0) = 0` |
 
+**Every primitive odd character; the hexagonal case** (`Zeros/OddDerivative.lean`).
+
+| Statement | Outline |
+|---|---|
+| `L′(−1, χ) = N^{3/2} ε(χ) L(2, χ⁻¹)/(4π)` for `χ` primitive and odd modulo `N` (`hasDerivAt_LFunction_neg_one_of_odd`) | the proof for `χ₄` word for word: `Λ(−1, χ) = N^{3/2}ε(χ)Λ(2, χ⁻¹)`, `Λ(2, χ⁻¹) = L(2, χ⁻¹)/(2π)`, `L′(−1) = Λ(−1)/2` |
+| `χ₋₃` is primitive; Gauss sum `i√3`; root number `1` (`chiThree_isPrimitive`, `gaussSum_chiThree`, `rootNumber_chiThree`) | the conductor divides the prime `3` and `χ₋₃ ≠ 1`; `ω − ω² = i√3` with `ω = e^{2πi/3} = −1/2 + i√3/2` |
+| `L′(−1, χ₋₃) = (3√3/(4π)) L(2, χ₋₃)` (`deriv_LFunction_chiThree_neg_one`) | `N = 3`, `3^{3/2} = 3√3` |
+
+From memory, not checked against a source and not formalised: the number `L′(−1, χ₋₃)` is the
+logarithmic Mahler measure of `1 + x + y` (Smyth).
+
 Not proved: the Fourier expansion of `E(z, s)` in `x` (Bessel functions), its continuation in `s`
-and the functional equation `s ↔ 1 − s`; complex `s`; the growth condition; the same derivative
-formula for `χ₋₃`.
+and the functional equation `s ↔ 1 − s` (roadmap S27); complex `s`; the growth condition.
 
 ### S22(a), (b), S24(c). Jacobi's two-square count; the lattice sums as `ζ · L`; Catalan's constant (`Zeros/TwoSquares.lean`, `Zeros/EisensteinLattice.lean`, 16 Nov 2026)
 
