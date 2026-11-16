@@ -352,4 +352,19 @@ theorem LFunction_chiFour_three : chiFour.LFunction 3 = (Real.pi : ℂ) ^ 3 / 32
   push_cast
   ring
 
+/-! ## The trivial zero at `−1` -/
+
+/-- `χ₄` is an odd character: `χ₄(−1) = −1`. -/
+theorem chiFour_odd : chiFour.Odd := by
+  have h : ZMod.χ₄ (-1 : ZMod 4) = -1 := by decide
+  change ((ZMod.χ₄ (-1 : ZMod 4) : ℤ) : ℂ) = -1
+  rw [h]
+  simp
+
+/-- **`L(−1, χ₄) = 0`**: the trivial zero of an odd character at `−1`. (By the functional
+equation, Catalan's constant is `(π/2) L′(−1, χ₄)`; that formula is not proved here.) -/
+theorem LFunction_chiFour_neg_one : chiFour.LFunction (-1) = 0 := by
+  have h := chiFour_odd.LFunction_neg_two_mul_nat_sub_one 0
+  simpa using h
+
 end TauTrack

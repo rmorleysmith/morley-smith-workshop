@@ -1340,6 +1340,7 @@ corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: 
 | **`∑ (c² − cd + d²)^{−s} = 6ζ(s)L(s, χ₋₃)`**, `E*(ρ, s) = 6(√3/2)^s ζ(s)L(s, χ₋₃)` (`tsum_sq_sub_mul_add_sq_rpow`, `realEisenstein_ρ_eq`) | the same |
 | **`E*(i, 2) = (2π²/3) L(2, χ₄)`**, `E*(ρ, 2) = (3π²/4) L(2, χ₋₃)` (`realEisenstein_I_two`, `realEisenstein_ρ_two`) | `ζ(2) = π²/6` (Mathlib) |
 | **`L(2, χ₄) = ∑_{k≥0} (−1)^k/(2k + 1)²`** (`hasSum_LFunction_chiFour_two`) | `L = ` its Dirichlet series for `Re s > 1`; even terms vanish, `χ₄(2k + 1) = (−1)^k` |
+| `L(3, χ₄) = π³/32` (`LFunction_chiFour_three`); `L(−1, χ₄) = 0` (`LFunction_chiFour_neg_one`) | Mathlib's `hasSum_L_function_mod_four_eval_three` with `sin(πn/2) = χ₄(n)`; `χ₄` is odd and Mathlib has the trivial zeros of odd characters |
 
 So Catalan's constant `G = 1 − 1/9 + 1/25 − …` is `L(2, χ₄)`, and the value of the real-analytic
 Eisenstein series at the zero `i` of `E₆` is `E*(i, 2) = (2π²/3)·G`. The sums are over all of
@@ -1350,7 +1351,7 @@ classical. I did not find either stated in Mathlib or TauCeti at our pins (TauCe
 ideal count `∑_{d∣n} χ_D(d)`, from which both follow as above). No claim of a first formalisation.
 
 Not proved: `E*(·, s)` as an eigenfunction (term-by-term differentiation); the analytic
-continuation and functional equation of `E*`; `L(−1, χ₄) = 0` and `G = (π/2)L′(−1, χ₄)` (S22(d));
+continuation and functional equation of `E*`; `G = (π/2)L′(−1, χ₄)` (S22(d));
 the theta series `θ(τ)² = 1 + 4∑_n (∑_{d∣n}χ₄(d)) q^n` as a modular form of weight 1 and level 4
 (the count is proved, the modularity is not). Irrationality of `G` is an open problem.
 
