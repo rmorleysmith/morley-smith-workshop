@@ -17,7 +17,7 @@ import Mathlib.Tactic
   (from `Sim.exists_smul_toBlocks₂₁_eq_zero`).
 * `Sim.mk_tri_eq_mk_tri_iff`: for triangular elements the criterion reads
   `A' Dᵀ ≡ 0`, `D' Aᵀ ≡ 0`, `B' Aᵀ ≡ A' Bᵀ` modulo `m`, entry by entry.
-* `j_tri`, `smul_tri_val`: for `γ = (A B; 0 D)`, `j(γ/√m, Z) = m^{−n/2} det D` and
+* `j_of_blocks`, `smul_val_of_blocks`: for `γ = (A B; 0 D)`, `j(γ/√m, Z) = m^{−n/2} det D` and
   `(γ/√m) · Z = (A Z + B) Aᵀ / m`.
 -/
 
@@ -177,30 +177,28 @@ theorem sqrt_inv_mul_sqrt_inv (m : ℕ) [NeZero m] :
   simp
 
 /-- `j(γ/√m, Z) = (√m)^{−n} det D` for `γ = (A B; 0 D)`. -/
-theorem j_tri [NeZero m] (A B D : Matrix n n ℤ) (h1 : A * Dᵀ = (m : ℤ) • 1)
-    (h2 : A * Bᵀ = B * Aᵀ) (Z : Matrix n n ℂ) :
-    j (Sim.tri A B D h1 h2).toReal.1 Z =
-      ((Real.sqrt m : ℝ) : ℂ)⁻¹ ^ Fintype.card n * (D.det : ℂ) := by
-  have h0 : (Sim.tri A B D h1 h2).1.toBlocks₂₁ = 0 := by rw [Sim.tri_val, toBlocks_fromBlocks₂₁]
-  rw [j_of_toBlocks₂₁ (Sim.toReal_toBlocks₂₁ h0), cx_toReal_toBlocks₂₂, Sim.tri_val,
+theorem j_of_blocks [NeZero m] (γ : Sim n m) {A B D : Matrix n n ℤ}
+    (hγ : γ.1 = fromBlocks A B 0 D) (Z : Matrix n n ℂ) :
+    j γ.toReal.1 Z = ((Real.sqrt m : ℝ) : ℂ)⁻¹ ^ Fintype.card n * (D.det : ℂ) := by
+  have h0 : γ.1.toBlocks₂₁ = 0 := by rw [hγ, toBlocks_fromBlocks₂₁]
+  rw [j_of_toBlocks₂₁ (Sim.toReal_toBlocks₂₁ h0), cx_toReal_toBlocks₂₂, hγ,
     toBlocks_fromBlocks₂₂, det_smul, ci, ← Int.cast_det]
 
 /-- `(γ/√m) · Z = (A Z + B) Aᵀ / m` for `γ = (A B; 0 D)`. -/
-theorem smul_tri_val [NeZero m] (A B D : Matrix n n ℤ) (h1 : A * Dᵀ = (m : ℤ) • 1)
-    (h2 : A * Bᵀ = B * Aᵀ) (Z : SiegelUpperHalfSpace n) :
-    ((Sim.tri A B D h1 h2).toReal • Z).1 = (m : ℂ)⁻¹ • ((ci A * Z.1 + ci B) * (ci A)ᵀ) := by
-  have h0 : (Sim.tri A B D h1 h2).1.toBlocks₂₁ = 0 := by rw [Sim.tri_val, toBlocks_fromBlocks₂₁]
-  rw [smul_val, act_of_toBlocks₂₁ (Sim.tri A B D h1 h2).toReal.2 (Sim.toReal_toBlocks₂₁ h0),
-    cx_toReal_toBlocks₁₁, cx_toReal_toBlocks₁₂, Sim.tri_val, toBlocks_fromBlocks₁₁,
+theorem smul_val_of_blocks [NeZero m] (γ : Sim n m) {A B D : Matrix n n ℤ}
+    (hγ : γ.1 = fromBlocks A B 0 D) (Z : SiegelUpperHalfSpace n) :
+    (γ.toReal • Z).1 = (m : ℂ)⁻¹ • ((ci A * Z.1 + ci B) * (ci A)ᵀ) := by
+  have h0 : γ.1.toBlocks₂₁ = 0 := by rw [hγ, toBlocks_fromBlocks₂₁]
+  rw [smul_val, act_of_toBlocks₂₁ γ.toReal.2 (Sim.toReal_toBlocks₂₁ h0),
+    cx_toReal_toBlocks₁₁, cx_toReal_toBlocks₁₂, hγ, toBlocks_fromBlocks₁₁,
     toBlocks_fromBlocks₁₂, transpose_smul, Matrix.smul_mul, ← smul_add, Matrix.smul_mul,
     Matrix.mul_smul, smul_smul, sqrt_inv_mul_sqrt_inv]
 
-/-- The term of the coset of `(A B; 0 D)` in a Hecke sum. -/
-theorem heckeTerm_tri [NeZero m] {k : ℤ} (F : SiegelModularForm n k) (A B D : Matrix n n ℤ)
-    (h1 : A * Dᵀ = (m : ℤ) • 1) (h2 : A * Bᵀ = B * Aᵀ) (Z : SiegelUpperHalfSpace n) :
-    heckeTerm F (Sim.mk (Sim.tri A B D h1 h2)) Z =
-      (((Real.sqrt m : ℝ) : ℂ)⁻¹ ^ Fintype.card n * (D.det : ℂ)) ^ (-k) *
-        F ((Sim.tri A B D h1 h2).toReal • Z) := by
-  rw [heckeTerm_mk_apply, j_tri]
+/-- The term of the coset of `γ = (A B; 0 D)` in a Hecke sum. -/
+theorem heckeTerm_of_blocks [NeZero m] {k : ℤ} (F : SiegelModularForm n k) (γ : Sim n m)
+    {A B D : Matrix n n ℤ} (hγ : γ.1 = fromBlocks A B 0 D) (Z : SiegelUpperHalfSpace n) :
+    heckeTerm F (Sim.mk γ) Z =
+      (((Real.sqrt m : ℝ) : ℂ)⁻¹ ^ Fintype.card n * (D.det : ℂ)) ^ (-k) * F (γ.toReal • Z) := by
+  rw [heckeTerm_mk_apply, j_of_blocks γ hγ]
 
 end TauTrack.Siegel
