@@ -1263,6 +1263,46 @@ multiplicative coefficients. Standard axioms only.
 Not proved here: that `E₂, E₄, E₆` are algebraically independent (so that `L_v` is *the* derivation
 induced by `D`); the weight operator and `∂/∂X₀`, which with `L_v` span an `sl₂`. Standard axioms only.
 
+### S23(a). The second derivative and the modular Hessian (`SerreDerivative/Hessian.lean`, 16 Nov 2026)
+
+`D = (2πi)⁻¹ d/dz`; `L`, `W`, `δ` are the derivations of `ℂ[X₀, X₁, X₂]` of `Sl2.lean` (Lie
+derivative along Ramanujan's field, weight, `−12 ∂/∂X₀`). For weight `k` put
+`H_k(P) = k · P · L²P − (k + 1)(LP)²` (`hessianPoly`); on functions `H_k(f) = k f D²f − (k+1)(Df)²`,
+the second Rankin–Cohen bracket of `f` with itself up to a constant.
+
+| Statement | Outline |
+|---|---|
+| If `δP = 0` and `WP = kP` then `δ(H_k P) = 0` (`lowering_hessianPoly`): the Hessian of a modular form has no `E₂` | `δL = Lδ − W` gives `δLP = −kP`; `WL = LW + 2L` gives `W(LP) = (k+2)LP`, so `δL²P = L(δLP) − W(LP) = −k·LP − (k+2)LP = −(2k+2)LP`; then `δ(H_k P) = k·P·(−(2k+2)LP) − (k+1)·2·LP·(−kP) = 0` |
+| `W(H_k P) = (2k + 4) H_k P` (`weight_hessianPoly`) | `L` raises the weight by 2, twice |
+| `D²E₄ = (5/36)(E₂²E₄ − 2E₂E₆ + E₄²)`, `D²E₆ = (7/24)(E₂²E₆ − 2E₂E₄² + E₄E₆)` (`D_D_E₄`, `D_D_E₆`) | `D_aeval` twice, then a computation |
+| `4E₄D²E₄ − 5(DE₄)² = 960Δ` (`hessian_E₄`) | substitute; the `E₂` terms cancel and `(5/9)(E₄³ − E₆²)` is left |
+| `6E₆D²E₆ − 7(DE₆)² = −3024 E₄Δ` (`hessian_E₆`) | the same; `−(7/4)E₄(E₄³ − E₆²)` is left |
+| Zeros of `E₄` and of `E₆` are simple (`D_E₄_ne_zero_of_E₄_eq_zero`, `D_E₆_ne_zero_of_E₆_eq_zero`) | at a zero the Hessian is `−(k+1)(Df)²`, and the right side is not `0` there (`Δ ≠ 0`; `E₄`, `E₆` have no common zero) |
+| Every critical point of `E₄` is non-degenerate (`D_D_E₄_ne_zero_of_D_E₄_eq_zero`) | where `DE₄ = 0`: `4E₄D²E₄ = 960Δ ≠ 0` |
+
+Not proved: that `H_k(f)` is a modular form of weight `2k + 4` for a general `f` (here it is shown
+on polynomials in `E₄, E₆`, through `δ` and `W`; that `δP = 0` characterises modular forms is not
+proved); the higher Rankin–Cohen brackets; critical points of the invariant height `y^{k/2}|f|`.
+
+### S21(a). The zeros of `E₄` and `E₆` (`Zeros/Eisenstein.lean`, 16 Nov 2026)
+
+| Statement | Outline |
+|---|---|
+| `E₄(ρ) = 0` (`E₄_ρ`), `E₆(i) = 0` (`E₆_I`) | TauCeti's valence formula `N + ½ord_i + ⅓ord_ρ + ord_∞ = k/12` times 6: for `k = 4`, `6N + 3ord_i + 2ord_ρ + 6ord_∞ = 2` forces `ord_ρ ≠ 0`; for `k = 6` the right side is 3 and `ord_i` is odd |
+| `E₄(z) = 0 ⟺ z ∈ Γ·ρ` (`E₄_eq_zero_iff`) | an orbit of elliptic order `e` has no zero when `ke < 12` (TauCeti); `e ≤ 2` off the orbit of `ρ`; the order is constant on orbits |
+| `E₆(z) = 0 ⟺ z ∈ Γ·i` (`E₆_eq_zero_iff`) | orbits with `e = 1`: `6 < 12`; the orbit of `ρ`: `E₄` vanishes there and `E₄`, `E₆` have no common zero |
+| `Im(γ·ρ) = (√3/2)/(c² − cd + d²)`, `Im(γ·i) = 1/(c² + d²)` (`im_smul_ρ`, `im_smul_I`) | `Im(γz) = Im z/|cz + d|²` (Mathlib) and `|cρ + d|² = c² − cd + d²` |
+| The heights of the zeros of `E₄` are `(√3/2)/(c² − cd + d²)`, `(c, d)` coprime; of `E₆`: `1/(c² + d²)` (`exists_E₄_zero_im_iff`, `exists_E₆_zero_im_iff`) | bottom rows of `SL(2, ℤ)` are exactly the coprime pairs (Mathlib `bottom_row_coprime`, `bottom_row_surj`) |
+
+So the rows of zeros in the half-plane picture of `E₄` sit at heights `(√3/2)/N` with `N` a norm
+of a primitive Eisenstein integer (`1, 3, 7, 13, 19, 21, …`), and those of `E₆` at `1/N` with `N`
+a norm of a primitive Gaussian integer (`1, 2, 5, 10, 13, 17, …`). With S23(a) the divisors are
+`div E₄ = Γ·ρ` and `div E₆ = Γ·i`, each point with multiplicity one.
+
+Not proved: the tree (the orbit of the arc from `i` to `ρ` is a trivalent tree with vertices
+`Γ·ρ` and edge midpoints `Γ·i`); `PSL(2, ℤ) ≅ ℤ/2 ∗ ℤ/3`; zeros placed freely at weight 12 each
+(S21(g)); the Nullstellensatz dictionary (S21(h)).
+
 See the description field of each `formalization.yaml`:
 `Workshop/RamanujanCongruences`, `tau-track/TauTrack/LevelEleven`, `tau-track/TauTrack/RamanujanTau`,
 `Workshop/HeckePropagation`.
