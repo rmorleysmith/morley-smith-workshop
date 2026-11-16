@@ -1327,6 +1327,49 @@ corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: 
 `E₆` (`−3024E₄Δ` gives a formula for the coefficients of `E₄Δ`); the symmetrised form
 `60∑(2n − 3m)(n − 3m)σ₃(m)σ₃(n − m)`.
 
+### S22(c), (d) completed. `E*(·, s)` is an eigenfunction; the coprime sum; `G = (π/2)L′(−1, χ₄)` (`Zeros/EisensteinLaplace.lean`, `Zeros/CoprimeEisenstein.lean`, `Zeros/CatalanDerivative.lean`, 16 Nov 2026)
+
+**The eigenfunction.** For `s > 1`: `y²Δ E*(·, s) = s(s − 1) E*(·, s)`
+(`im_sq_mul_laplacian_realEisenstein`). With `E*(γz, s) = E*(z, s)` this makes `E*(·, s)` a
+Maass form of weight `0` for `SL(2, ℤ)` (the growth condition is not treated).
+
+| Statement | Outline |
+|---|---|
+| `Δ(∑ fᵢ) = ∑ Δfᵢ` on an open connected `U ⊂ ℂ`, if the first derivatives `Dfᵢ` and the derivatives of `∂ₓfᵢ`, `∂ᵧfᵢ` are bounded on `U` by summable sequences (`laplacian_tsum`) | Mathlib's theorem on the derivative of a series (`hasFDerivAt_tsum_of_isPreconnected`), applied to `∑ fᵢ` and then to `∑ ∂ₓfᵢ` and `∑ ∂ᵧfᵢ`; a linear form on `ℂ` is `L(1)·Re + L(i)·Im` (`clm_eq_re_im`), so the derivative of `D(∑ fᵢ)` exists and `Δ = ∂ₓ∂ₓ + ∂ᵧ∂ᵧ` (`laplacian_eq_of_hasFDerivAt`) |
+| For `g` holomorphic, `Im g > 0`: `D(Im g)^s = s(Im g)^{s−1}·Im(g′·)`, and the derivative of `w ↦ D(Im g)^s(w)v` is explicit (`hasFDerivAt_rpowIm`, `hasFDerivAt_rpowImD1`) | chain rule and product rule; `D(Im g) = Im(g′·)` |
+| `‖D(Im g)^s‖ ≤ s(Im g)^{s−1}|g′|`; second derivatives `≤ s(Im g)^{s−1}|g″| + s|s − 1|(Im g)^{s−2}|g′|²` (`norm_rpowImD1_le`, `norm_rpowImD2_le`) | `|Im(av)| ≤ |a||v|` |
+| For the term `T = y^s/|cw + d|^{2s}`: `‖DT‖ ≤ (s/y)T`, second derivatives `≤ (s(s + 1)/y²)T` (`exists_epsteinFun_deriv`) | `T = Im(g)^s` with `g(w) = (aw + b)/(cw + d)`, `ad − bc = 1` (real `a, b`); `|g′| = Im g/y`, `|g″| = 2|c|/|cw + d|³ ≤ 2 Im g/y²` because `|c|y ≤ |cw + d|` |
+| `y²Δ(∑ T) = s(s − 1)∑ T` for any family of distinct pairs (`im_sq_mul_laplacian_tsum_epsteinFun_comp`) | on the disc of radius `y/2` around `z`: `T ≤ K‖(c, d)‖^{−2s}` (Mathlib's bound on vertical strips), summable for `s > 1`; each term is an eigenfunction (`EisensteinTerm.lean`) |
+
+A point of technique: in this Mathlib the norm on `ℂ →L[ℝ] ℂ →L[ℝ] ℝ` (where a second derivative
+lives) unifies only after heavy unfolding (`rw [norm_zero]` fails on it, `Summable.of_norm_bounded`
+times out). The proof therefore never uses a bilinear map with a norm: the second derivative is
+carried by the two linear forms `D(∂ₓf)` and `D(∂ᵧf)`.
+
+**The coprime sum.** `E(z, s) = ∑_{gcd(c, d) = 1} y^s/|cz + d|^{2s}` (`coprimeEisenstein`).
+
+| Statement | Outline |
+|---|---|
+| The term of the bottom row of `γ ∈ SL(2, ℤ)` is `Im(γz)^s` (`epsteinTerm_bottomRow`) | `Im(γz) = y/|cz + d|²` |
+| `E*(z, s) = ζ(2s)·E(z, s)` (`realEisenstein_eq_riemannZeta_mul`) | sort the pairs by `n = gcd(c, d)` (Mathlib `gammaSetDivGcdSigmaEquiv`); the pairs with gcd `n` are `n` times the coprime pairs and the term is homogeneous of degree `−2s` (`epsteinTerm_nsmul`); this is the proof of Mathlib's `G_k = ζ(k)E_k` with `|·|^{−2s}` in place of `(·)^{−k}` |
+| `E(γz, s) = E(z, s)` (`coprimeEisenstein_smul`) | divide the statement for `E*` by `ζ(2s) > 0` |
+| `y²Δ E(·, s) = s(s − 1)E(·, s)` (`im_sq_mul_laplacian_coprimeEisenstein`) | the series theorem above for the family of coprime pairs |
+
+**Catalan's constant as a derivative.** `L′(−1, χ₄) = (2/π)L(2, χ₄)`, that is
+`G = (π/2)L′(−1, χ₄)` (`deriv_LFunction_chiFour_neg_one`, `LFunction_chiFour_two_eq_deriv`).
+
+| Statement | Outline |
+|---|---|
+| `χ₄` is primitive (`chiFour_isPrimitive`) | the conductor divides `4`; if it divided `2`, `χ₄` would be trivial on the units `≡ 1 mod 2`, but `χ₄(−1) = −1` |
+| Gauss sum `∑ χ₄(a)e^{2πia/4} = 2i`; root number `ε(χ₄) = 1` (`gaussSum_chiFour`, `rootNumber_chiFour`) | `i − (−i)`; `ε = 2i/(i·√4)` |
+| `Λ(−1, χ₄) = (4/π)L(2, χ₄)` (`completedLFunction_chiFour_neg_one`) | Mathlib's functional equation `Λ(1 − s, χ) = N^{s−1/2}ε(χ)Λ(s, χ⁻¹)` at `s = 2`: `4^{3/2} = 8`, `χ₄⁻¹ = χ₄`, `Λ(2) = Γ_ℝ(3)L(2)`, `Γ_ℝ(3) = 1/(2π)` |
+| `1/Γ_ℝ` has derivative `1/2` at `0` (`hasDerivAt_inv_Gammaℝ_zero`) | `sΓ_ℝ(s) → 2` as `s → 0` (Mathlib) |
+| `L′(−1) = Λ(−1)/2` (`hasDerivAt_LFunction_chiFour_neg_one`) | `L(s) = Λ(s)·(1/Γ_ℝ(s + 1))`, product rule, `1/Γ_ℝ(0) = 0` |
+
+Not proved: the Fourier expansion of `E(z, s)` in `x` (Bessel functions), its continuation in `s`
+and the functional equation `s ↔ 1 − s`; complex `s`; the growth condition; the same derivative
+formula for `χ₋₃`.
+
 ### S22(a), (b), S24(c). Jacobi's two-square count; the lattice sums as `ζ · L`; Catalan's constant (`Zeros/TwoSquares.lean`, `Zeros/EisensteinLattice.lean`, 16 Nov 2026)
 
 | Statement | Outline |
@@ -1471,10 +1514,10 @@ kernel of the circle.
 | `E*(i, s) = ∑ (c² + d²)^{−s}` (`realEisenstein_I`); `E*(ρ, s) = (√3/2)^s ∑ (c² − cd + d²)^{−s}` (`realEisenstein_ρ`) | `|ci + d|² = c² + d²`, `|cρ + d|² = c² − cd + d²` |
 
 So the values of `E*` at the two elliptic points are the Epstein zeta functions of the Gaussian and
-of the Eisenstein integers. Not proved: `E*(·, s)` is an eigenfunction of `y²Δ` (each term is,
-`EisensteinTerm.lean`; term-by-term differentiation of the series is missing);
-`E*(i, s) = 4ζ(s)L(s, χ₋₄)` (then `E*(i, 2) = (2π²/3)·G`, Catalan) and
-`E*(ρ, s) = 6(√3/2)^s ζ(s)L(s, χ₋₃)`; analytic continuation and the functional equation.
+of the Eisenstein integers. Proved later the same day: `E*(·, s)` is an eigenfunction of `y²Δ`
+(`Zeros/EisensteinLaplace.lean`); `E*(i, s) = 4ζ(s)L(s, χ₋₄)` and
+`E*(ρ, s) = 6(√3/2)^s ζ(s)L(s, χ₋₃)` (`Zeros/TwoSquares.lean`, `Zeros/EisensteinLattice.lean`).
+Not proved: analytic continuation and the functional equation.
 
 ### S24(a), part. Primes and the rows of zeros (`Zeros/Primes.lean`, 16 Nov 2026)
 

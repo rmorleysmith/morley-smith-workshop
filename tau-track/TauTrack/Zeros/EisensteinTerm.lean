@@ -20,8 +20,9 @@ The real-analytic Eisenstein series is `E(z, s) = ∑ Im(γ z)^s`, the sum over
   `γ ∈ SL(2, ℝ)`. So every term of the Eisenstein series is an eigenfunction of the hyperbolic
   Laplacian `y² Δ` with the same eigenvalue `s (s − 1)`.
 
-Not proved here: that the series may be differentiated term by term, hence that `E(z, s)`
-itself is an eigenfunction; its convergence for `s > 1`.
+The convergence of the series for `s > 1` is in `RealEisenstein.lean`; that it may be
+differentiated term by term, hence that `E(z, s)` itself is an eigenfunction, is in
+`EisensteinLaplace.lean`.
 -/
 
 @[expose] public section

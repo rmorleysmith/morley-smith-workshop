@@ -362,7 +362,7 @@ theorem chiFour_odd : chiFour.Odd := by
   simp
 
 /-- **`L(−1, χ₄) = 0`**: the trivial zero of an odd character at `−1`. (By the functional
-equation, Catalan's constant is `(π/2) L′(−1, χ₄)`; that formula is not proved here.) -/
+equation, Catalan's constant is `(π/2) L′(−1, χ₄)`: `CatalanDerivative.lean`.) -/
 theorem LFunction_chiFour_neg_one : chiFour.LFunction (-1) = 0 := by
   have h := chiFour_odd.LFunction_neg_two_mul_nat_sub_one 0
   simpa using h
