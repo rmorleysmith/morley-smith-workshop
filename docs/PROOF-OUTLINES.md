@@ -1354,6 +1354,24 @@ continuation and functional equation of `E*`; `L(−1, χ₄) = 0` and `G = (π/
 the theta series `θ(τ)² = 1 + 4∑_n (∑_{d∣n}χ₄(d)) q^n` as a modular form of weight 1 and level 4
 (the count is proved, the modularity is not). Irrationality of `G` is an open problem.
 
+### S24(a), (b), quadratic case. Convolving `ζ` with a character counts ideals (`Zeros/IdealCount.lean`, 16 Nov 2026)
+
+The underlying theorem is TauCeti's (`normCoeff_one_eq_zetaMul`): for a quadratic field of
+discriminant `D`, the number of ideals of norm `n` is `(1 * χ_D)(n) = ∑_{d∣n} χ_D(d)`. Here it is
+stated for `ℤ[i]` and `ℤ[ρ]` with the concrete characters, and joined to the zeros and to `E*`.
+
+| Statement | Outline |
+|---|---|
+| `#{ideals of ℤ[i] of norm n} = ∑_{d∣n} χ₄(d) = (ζ * χ₄)(n)` (`dedekindZetaCoeff_gaussian`, `…_eq_zetaMul`); the same for `ℤ[ρ]` with `χ₋₃` | TauCeti's count, with `discr = −4` (`−3`) and `χ_{−4} = χ₄` (`χ_{−3}` = quadratic character mod 3) |
+| `r₂(n) = 4 × #{ideals of norm n}`; `#{c² − cd + d² = n} = 6 × #{ideals of norm n}` | previous line and the counts of `TwoSquares.lean`, `EisensteinLattice.lean` |
+| For `p` prime: `#{ideals of ℤ[i] of norm p} = 1 + χ₄(p)`: `1` if `p = 2`, `2` if `p ≡ 1 mod 4`, `0` if `p ≡ 3 mod 4` (`dedekindZetaCoeff_gaussian_prime_eq`); for `ℤ[ρ]`: `1` if `p = 3`, `2` if `p ≡ 1 mod 3`, `0` if `p ≡ 2 mod 3` | the divisors of `p` are `1, p` |
+| `ζ_{ℚ(i)}(s) = ζ(s)L(s, χ₄)`, `ζ_{ℚ(ρ)}(s) = ζ(s)L(s, χ₋₃)`, `Re s > 1` (`dedekindZeta_gaussian`, `dedekindZeta_eisenstein`) | `ζ_K` is the Dirichlet series of the ideal count; the series of `ζ * χ` is `ζ · L(χ)` |
+| **`E₆` has a zero at height `1/p` `⟺` `ℤ[i]` has an ideal of norm `p`**; **`E₄` has a zero at height `(√3/2)/p` `⟺` `ℤ[ρ]` has an ideal of norm `p`** (`exists_E₆_zero_iff_exists_ideal`, `exists_E₄_zero_iff_exists_ideal`) | both sides are `p ≢ 3 mod 4` (`p ≢ 2 mod 3`): an ideal is `(α)`, `α = d + ci`, of norm `c² + d²` |
+| **`E*(i, s) = 4ζ_{ℚ(i)}(s)`**, **`E*(ρ, s) = 6(√3/2)^s ζ_{ℚ(ρ)}(s)`** (`realEisenstein_I_eq_dedekindZeta`, `realEisenstein_ρ_eq_dedekindZeta`) | `E*(i, s) = 4ζ(s)L(s, χ₄)` and the line above |
+
+Not proved: the case of `ℚ(ζ₁₂)` (four characters; needs the splitting of primes in a field of
+degree four, not in TauCeti); the general abelian case.
+
 ### S20(a), rank one. The heat equation for the Jacobi theta function (`Laplace/ThetaHeat.lean`, 16 Nov 2026)
 
 `θ(z, τ) = ∑_{n ∈ ℤ} e^{2πi n z + πi n² τ}` is Mathlib's `jacobiTheta₂`; `θ′` is its `z`-derivative.
