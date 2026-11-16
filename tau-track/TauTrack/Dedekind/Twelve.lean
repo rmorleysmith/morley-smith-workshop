@@ -1,6 +1,7 @@
 module
 
 public import TauTrack.Dedekind.Cyclotomic
+public import TauTrack.Dedekind.BellHom
 public import TauTrack.Zeros.IdealCount
 import Mathlib.Tactic
 
@@ -37,43 +38,6 @@ open ArithmeticFunction PowerSeries NumberField Ideal
 open TauCeti TauCeti.IdealArithmeticFunction TauCeti.NumberField
 
 namespace TauTrack
-
-/-! ## Characters as arithmetic functions -/
-
-/-- A Dirichlet character as an arithmetic function. -/
-noncomputable abbrev charAF {N : ℕ} (χ : DirichletCharacter ℂ N) : ArithmeticFunction ℂ :=
-  toArithmeticFunction fun n => χ n
-
-theorem bell_charAF {N : ℕ} (χ : DirichletCharacter ℂ N) {p : ℕ} (hp : p.Prime) :
-    bell p (charAF χ) = geomSeries (χ p) := by
-  ext k
-  rw [coeff_bell]
-  simp [geomSeries, toArithmeticFunction, hp.ne_zero]
-
-theorem bell_zeta {p : ℕ} (hp : p.Prime) :
-    bell p ((ArithmeticFunction.zeta : ArithmeticFunction ℕ) : ArithmeticFunction ℂ) = geomSeries 1 := by
-  ext k
-  rw [coeff_bell]
-  simp [geomSeries, hp.ne_zero]
-
-theorem LSeriesSummable_charAF {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {s : ℂ}
-    (hs : 1 < s.re) : LSeriesSummable (fun n => charAF χ n) s :=
-  (LSeriesSummable_congr _ fun h => (χ.apply_eq_toArithmeticFunction_apply h).symm).mpr <|
-    ZMod.LSeriesSummable_of_one_lt_re χ hs
-
-theorem LSeries_charAF {N : ℕ} [NeZero N] (χ : DirichletCharacter ℂ N) {s : ℂ}
-    (hs : 1 < s.re) : LSeries (fun n => charAF χ n) s = χ.LFunction s := by
-  rw [χ.LFunction_eq_LSeries hs]
-  exact (LSeries_congr χ.apply_eq_toArithmeticFunction_apply s).symm
-
-theorem LSeriesSummable_zetaC {s : ℂ} (hs : 1 < s.re) :
-    LSeriesSummable (fun n => ((ArithmeticFunction.zeta : ArithmeticFunction ℕ) : ArithmeticFunction ℂ) n) s :=
-  ArithmeticFunction.LSeriesSummable_zeta_iff.mpr hs
-
-theorem LSeries_zetaC {s : ℂ} (hs : 1 < s.re) :
-    LSeries (fun n => ((ArithmeticFunction.zeta : ArithmeticFunction ℕ) : ArithmeticFunction ℂ) n) s =
-      riemannZeta s := by
-  simp_rw [← ArithmeticFunction.LSeries_zeta_eq_riemannZeta hs, ← ArithmeticFunction.natCoe_apply]
 
 /-! ## The characters at a prime -/
 
