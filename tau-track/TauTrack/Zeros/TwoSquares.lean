@@ -1,0 +1,262 @@
+module
+
+public import TauTrack.Zeros.RealEisenstein
+public import TauCeti.NumberTheory.NumberField.Quadratic.DedekindZeta
+public import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.Basic
+public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Values
+public import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
+public import TauCeti.NumberTheory.LSeries.ZetaMul
+public import TauCeti.NumberTheory.NumberField.Quadratic.Units
+import Mathlib.Tactic
+
+/-!
+# Sums of two squares: Jacobi's count and the Epstein zeta function of `ℤ[i]`
+
+* `card_absNorm_span_eq`: in a number field whose ring of integers is a principal ideal ring, the
+  number of elements `α` with `N(α 𝓞) = n` is `(number of units) × (number of ideals of norm n)`.
+* `card_sq_add_sq`: **Jacobi's two-square theorem**: for `n ≥ 1`, the number of `(a, b) ∈ ℤ²` with
+  `a² + b² = n` is `4 ∑_{d ∣ n} χ₄(d)`.
+* `tsum_sq_add_sq_rpow`: **`∑_{(c, d) ∈ ℤ²} (c² + d²)^{−s} = 4 ζ(s) L(s, χ₄)`** for real `s > 1`.
+* `realEisenstein_I_eq`: `E*(i, s) = 4 ζ(s) L(s, χ₄)`.
+* `realEisenstein_I_two`: **`E*(i, 2) = (2π²/3) L(2, χ₄)`**; `L(2, χ₄) = 1 − 1/9 + 1/25 − …` is
+  Catalan's constant.
+
+## Proof
+
+The Gaussian integers `ℤ[i]` are realised as the ring of integers of a field `K` with
+`IsCyclotomicExtension {4} ℚ K`. TauCeti provides: `𝓞 K` is a principal ideal ring; it has four
+units; every element is `a + b i` with norm `a² + b²`; the discriminant is `−4`; the number of
+ideals of norm `n` in a quadratic field of discriminant `D` is `∑_{d ∣ n} χ_D(d)`; and
+`χ_{−4} = χ₄`. Every nonzero ideal has exactly as many generators as there are units, which gives
+the count. The series is then regrouped by the value of `c² + d²` and compared with the Dirichlet
+series of `ζ * χ₄`, which is `ζ(s) L(s, χ₄)`.
+-/
+
+@[expose] public section
+
+open NumberField Ideal Module UpperHalfPlane
+open TauCeti.Multiquadratic
+
+namespace TauTrack
+
+/-! ## Elements and ideals of a given norm -/
+
+/-- The number of ideals of norm `n ≠ 0`, as a subtype of all ideals. -/
+theorem card_ideal_absNorm_eq (K : Type*) [Field K] [NumberField K] {n : ℕ} (hn : n ≠ 0) :
+    Nat.card {I : Ideal (𝓞 K) // absNorm I = n} = TauCeti.dedekindZetaCoeff K n := by
+  rw [← TauCeti.card_normFiber_eq_dedekindZetaCoeff K hn, ← Nat.card_eq_finsetCard]
+  symm
+  refine Nat.card_congr ((Equiv.subtypeEquivRight fun I => TauCeti.mem_normFiber (K := K)).trans
+    { toFun := fun I => ⟨I.1.1, I.2⟩
+      invFun := fun I => ⟨⟨I.1, by
+        rw [← Ideal.absNorm_ne_zero_iff_mem_nonZeroDivisors]
+        exact fun hzero => hn (I.2.symm.trans hzero)⟩, I.2⟩
+      left_inv := fun _ => rfl
+      right_inv := fun _ => rfl })
+
+/-- In a number field whose ring of integers is a principal ideal ring, the elements generating an
+ideal of norm `n ≠ 0` are in bijection with pairs (ideal of norm `n`, unit). -/
+theorem card_absNorm_span_eq {K : Type*} [Field K] [NumberField K] [IsPrincipalIdealRing (𝓞 K)]
+    {n : ℕ} (hn : n ≠ 0) :
+    Nat.card {α : 𝓞 K // absNorm (span {α}) = n} =
+      Nat.card (𝓞 K)ˣ * TauCeti.dedekindZetaCoeff K n := by
+  rw [← card_ideal_absNorm_eq K hn, mul_comm, ← Nat.card_prod]
+  symm
+  have key : ∀ (I : Ideal (𝓞 K)) (u : (𝓞 K)ˣ),
+      span {(u : 𝓞 K) * Submodule.IsPrincipal.generator I} = I := fun I u => by
+    rw [Ideal.span_singleton_mul_left_unit u.isUnit, Ideal.span_singleton_generator]
+  let f : {I : Ideal (𝓞 K) // absNorm I = n} × (𝓞 K)ˣ → {α : 𝓞 K // absNorm (span {α}) = n} :=
+    fun p => ⟨(p.2 : 𝓞 K) * Submodule.IsPrincipal.generator p.1.1, by rw [key]; exact p.1.2⟩
+  refine Nat.card_congr (Equiv.ofBijective f ⟨?_, ?_⟩)
+  · rintro ⟨⟨I, hI⟩, u⟩ ⟨⟨I', hI'⟩, u'⟩ h
+    have h1 : (u : 𝓞 K) * Submodule.IsPrincipal.generator I =
+        (u' : 𝓞 K) * Submodule.IsPrincipal.generator I' := congrArg Subtype.val h
+    have hII : I = I' := by
+      rw [← key I u, ← key I' u', h1]
+    subst hII
+    have hg : Submodule.IsPrincipal.generator I ≠ 0 := by
+      intro h0
+      have hbot : I = ⊥ := by
+        rw [← Ideal.span_singleton_generator I, h0]
+        simp
+      rw [hbot] at hI
+      simp at hI
+      exact hn hI.symm
+    have hu : (u : 𝓞 K) = u' := mul_right_cancel₀ hg h1
+    rw [Units.ext hu]
+  · rintro ⟨α, hα⟩
+    have hassoc : Associated (Submodule.IsPrincipal.generator (span {α})) α :=
+      Ideal.span_singleton_eq_span_singleton.mp (Ideal.span_singleton_generator _)
+    obtain ⟨u, hu⟩ := hassoc
+    exact ⟨⟨⟨span {α}, hα⟩, u⟩, Subtype.ext ((mul_comm _ _).trans hu)⟩
+
+/-! ## The Gaussian integers in coordinates -/
+
+section Gaussian
+
+variable (K : Type*) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
+
+/-- `(c, d) ↦ d + c i`. -/
+noncomputable def gaussCoord (x : Fin 2 → ℤ) : 𝓞 K :=
+  (x 1 : 𝓞 K) + (x 0 : 𝓞 K) * (IsCyclotomicExtension.zeta_spec 4 ℚ K).toInteger
+
+theorem norm_gaussCoord (x : Fin 2 → ℤ) :
+    Algebra.norm ℤ (gaussCoord K x) = x 0 ^ 2 + x 1 ^ 2 := by
+  unfold gaussCoord
+  rw [(IsCyclotomicExtension.zeta_spec 4 ℚ K).norm_intCast_add_intCast_mul_toInteger_of_four]
+  ring
+
+theorem absNorm_span_gaussCoord (x : Fin 2 → ℤ) :
+    (absNorm (span {gaussCoord K x}) : ℤ) = x 0 ^ 2 + x 1 ^ 2 := by
+  rw [NumberField.RingOfIntegers.natCast_absNorm_span_singleton_of_four, norm_gaussCoord]
+
+theorem gaussCoord_bijective : Function.Bijective (gaussCoord K) := by
+  constructor
+  · intro x y h
+    have h0 : gaussCoord K (x - y) = 0 := by
+      unfold gaussCoord at h ⊢
+      simp only [Pi.sub_apply, Int.cast_sub]
+      linear_combination h
+    have hN := norm_gaussCoord K (x - y)
+    rw [h0, Algebra.norm_zero] at hN
+    simp only [Pi.sub_apply] at hN
+    have e0 : x 0 - y 0 = 0 := by nlinarith [sq_nonneg (x 0 - y 0), sq_nonneg (x 1 - y 1)]
+    have e1 : x 1 - y 1 = 0 := by nlinarith [sq_nonneg (x 0 - y 0), sq_nonneg (x 1 - y 1)]
+    funext i
+    fin_cases i
+    · exact sub_eq_zero.mp e0
+    · exact sub_eq_zero.mp e1
+  · intro α
+    obtain ⟨a, b, hab⟩ :=
+      (IsCyclotomicExtension.zeta_spec 4 ℚ K).exists_intCast_add_intCast_mul_toInteger_eq
+        (by decide) α
+    exact ⟨![b, a], by simpa [gaussCoord] using hab⟩
+
+end Gaussian
+
+/-- The character of a fundamental discriminant equal to `−4` is `χ₄`. -/
+theorem fundamentalDiscriminantChar_eq_χ₄ {D : ℤ} (hD : Int.IsFundamentalDiscr D) (h : D = -4)
+    (d : ℕ) : fundamentalDiscriminantChar D hD (d : ZMod D.natAbs) = ZMod.χ₄ (d : ZMod 4) := by
+  subst h
+  have := fundamentalDiscriminantChar_neg_four (d : ℤ)
+  simp only [Int.cast_natCast] at this
+  exact this
+
+theorem card_sq_add_sq_aux (K : Type*) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
+    {n : ℕ} (hn : n ≠ 0) :
+    (Nat.card {x : Fin 2 → ℤ // x 0 ^ 2 + x 1 ^ 2 = (n : ℤ)} : ℤ) =
+      4 * ∑ d ∈ n.divisors, ZMod.χ₄ (d : ZMod 4) := by
+  have hζ := IsCyclotomicExtension.zeta_spec 4 ℚ K
+  have hmin := hζ.minpoly_toInteger_eq_X_sq_add_one
+  have hgen : Algebra.adjoin ℚ {(hζ.toInteger : K)} = ⊤ :=
+    IsCyclotomicExtension.adjoin_primitive_root_eq_top hζ
+  have hK : finrank ℚ K = 2 := TauCeti.NumberField.GaussianRationals.finrank_eq_two hmin hgen
+  have hdisc : discr K = -4 := TauCeti.NumberField.GaussianRationals.discr_eq_neg_four hmin hgen
+  have : IsTotallyComplex K := TauCeti.NumberField.GaussianRationals.isTotallyComplex hmin
+  have : IsPrincipalIdealRing (𝓞 K) := TauCeti.isPrincipalIdealRing_ringOfIntegers_four K
+  have hunits : Nat.card (𝓞 K)ˣ = 4 := by
+    rw [TauCeti.NumberField.Units.card_units_of_isTotallyComplex_of_discr hK, ite_eq_left hdisc]
+  have hcard : Nat.card {x : Fin 2 → ℤ // x 0 ^ 2 + x 1 ^ 2 = (n : ℤ)} =
+      Nat.card {α : 𝓞 K // absNorm (span {α}) = n} := by
+    refine Nat.card_congr (Equiv.subtypeEquiv (Equiv.ofBijective _ (gaussCoord_bijective K))
+      fun x => ?_)
+    rw [Equiv.ofBijective_apply, ← absNorm_span_gaussCoord K x, Nat.cast_inj]
+  rw [hcard, card_absNorm_span_eq hn, hunits, Nat.cast_mul,
+    TauCeti.NumberField.dedekindZetaCoeff_eq_sum_divisors hK hn]
+  congr 1
+  exact Finset.sum_congr rfl fun d _ => fundamentalDiscriminantChar_eq_χ₄ _ hdisc d
+
+/-- **Jacobi's two-square theorem**: for `n ≥ 1`, the number of pairs `(a, b)` of integers with
+`a² + b² = n` is `4 ∑_{d ∣ n} χ₄(d)`. -/
+theorem card_sq_add_sq {n : ℕ} (hn : n ≠ 0) :
+    (Nat.card {x : Fin 2 → ℤ // x 0 ^ 2 + x 1 ^ 2 = (n : ℤ)} : ℤ) =
+      4 * ∑ d ∈ n.divisors, ZMod.χ₄ (d : ZMod 4) := by
+  have : IsCyclotomicExtension {4} ℚ (CyclotomicField 4 ℚ) :=
+    CyclotomicField.isCyclotomicExtension 4 ℚ
+  exact card_sq_add_sq_aux (CyclotomicField 4 ℚ) hn
+
+/-! ## The Epstein zeta function of the square lattice -/
+
+/-- Regrouping a sum by the value of a function to `ℕ`. -/
+theorem tsum_comp_eq_tsum_card_mul {α : Type*} (N : α → ℕ) (g : ℕ → ℝ)
+    (hs : Summable fun a => g (N a)) :
+    ∑' a, g (N a) = ∑' n, (Nat.card {a // N a = n} : ℝ) * g n := by
+  rw [← (Equiv.sigmaFiberEquiv N).tsum_eq (fun a => g (N a))]
+  have hs' : Summable fun p : (Σ n, {a // N a = n}) => g (N ((Equiv.sigmaFiberEquiv N) p)) :=
+    (Equiv.sigmaFiberEquiv N).summable_iff.mpr hs
+  rw [hs'.tsum_sigma]
+  refine tsum_congr fun n => ?_
+  have h : ∀ c : {a // N a = n}, g (N ((Equiv.sigmaFiberEquiv N) ⟨n, c⟩)) = g n := fun c => by
+    simp [Equiv.sigmaFiberEquiv, c.2]
+  simp_rw [h]
+  rw [tsum_const, nsmul_eq_mul]
+
+/-- `χ₄` as a complex Dirichlet character modulo `4`. -/
+noncomputable def chiFour : DirichletCharacter ℂ 4 := ZMod.χ₄.ringHomComp (Int.castRingHom ℂ)
+
+theorem zetaMul_chiFour (n : ℕ) :
+    chiFour.zetaMul n = ((∑ d ∈ n.divisors, ZMod.χ₄ (d : ZMod 4) : ℤ) : ℂ) := by
+  simp only [DirichletCharacter.zetaMul, ArithmeticFunction.coe_zeta_mul_apply, Int.cast_sum]
+  refine Finset.sum_congr rfl fun d hd => ?_
+  simp [toArithmeticFunction, Nat.ne_of_gt (Nat.pos_of_mem_divisors hd), chiFour]
+
+/-- **`∑_{(c, d) ∈ ℤ²} (c² + d²)^{−s} = 4 ζ(s) L(s, χ₄)`** for real `s > 1`. -/
+theorem tsum_sq_add_sq_rpow {s : ℝ} (hs : 1 < s) :
+    ((∑' x : Fin 2 → ℤ, ((x 0 : ℝ) ^ 2 + (x 1 : ℝ) ^ 2) ^ (-s) : ℝ) : ℂ) =
+      4 * (riemannZeta s * chiFour.LFunction s) := by
+  set N : (Fin 2 → ℤ) → ℕ := fun x => (x 0 ^ 2 + x 1 ^ 2).natAbs with hN
+  have hNx : ∀ x : Fin 2 → ℤ, (x 0 : ℝ) ^ 2 + (x 1 : ℝ) ^ 2 = (N x : ℝ) := fun x => by
+    have h1 : ((N x : ℕ) : ℤ) = x 0 ^ 2 + x 1 ^ 2 :=
+      Int.natAbs_of_nonneg (by positivity)
+    have h2 : ((N x : ℕ) : ℝ) = ((x 0 ^ 2 + x 1 ^ 2 : ℤ) : ℝ) := by
+      rw [← h1]
+      push_cast
+      rfl
+    rw [h2]
+    push_cast
+    rfl
+  have hsum : Summable fun x : Fin 2 → ℤ => (fun n : ℕ => (n : ℝ) ^ (-s)) (N x) := by
+    have h := summable_epsteinTerm hs I
+    refine h.congr fun x => ?_
+    rw [epsteinTerm_I, hNx]
+  simp_rw [hNx]
+  rw [tsum_comp_eq_tsum_card_mul N (fun n : ℕ => (n : ℝ) ^ (-s)) hsum, Complex.ofReal_tsum,
+    ← DirichletCharacter.LSeries_zetaMul chiFour (by simpa using hs), LSeries, ← tsum_mul_left]
+  refine tsum_congr fun n => ?_
+  rcases eq_or_ne n 0 with rfl | hn
+  · rw [LSeries.term_zero]
+    simp only [CharP.cast_eq_zero, mul_zero]
+    rw [Real.zero_rpow (by linarith)]
+    simp
+  · have hcardN : Nat.card {x : Fin 2 → ℤ // N x = n} =
+        Nat.card {x : Fin 2 → ℤ // x 0 ^ 2 + x 1 ^ 2 = (n : ℤ)} := by
+      refine Nat.card_congr (Equiv.subtypeEquivRight fun x => ?_)
+      have h1 : ((N x : ℕ) : ℤ) = x 0 ^ 2 + x 1 ^ 2 :=
+        Int.natAbs_of_nonneg (by positivity)
+      rw [← h1, Nat.cast_inj]
+    have hJ := card_sq_add_sq hn
+    rw [← hcardN] at hJ
+    have hJ' : ((Nat.card {x : Fin 2 → ℤ // N x = n} : ℝ) : ℂ) =
+        4 * ((∑ d ∈ n.divisors, ZMod.χ₄ (d : ZMod 4) : ℤ) : ℂ) := by
+      have := congrArg (fun t : ℤ => (t : ℂ)) hJ
+      simpa using this
+    rw [LSeries.term_of_ne_zero hn, zetaMul_chiFour n, Complex.ofReal_mul, hJ',
+      Complex.ofReal_cpow (Nat.cast_nonneg n), Complex.ofReal_neg, Complex.cpow_neg]
+    simp only [Complex.ofReal_natCast]
+    ring
+
+/-- **`E*(i, s) = 4 ζ(s) L(s, χ₄)`** for real `s > 1`. -/
+theorem realEisenstein_I_eq {s : ℝ} (hs : 1 < s) :
+    (realEisenstein s I : ℂ) = 4 * (riemannZeta s * chiFour.LFunction s) := by
+  rw [realEisenstein_I, tsum_sq_add_sq_rpow hs]
+
+/-- **`E*(i, 2) = (2π²/3) L(2, χ₄)`**, where `L(2, χ₄)` is Catalan's constant. -/
+theorem realEisenstein_I_two :
+    (realEisenstein 2 I : ℂ) = 2 * (Real.pi : ℂ) ^ 2 / 3 * chiFour.LFunction 2 := by
+  have h := realEisenstein_I_eq (s := 2) (by norm_num)
+  have e : ((2 : ℝ) : ℂ) = 2 := by norm_num
+  rw [e, riemannZeta_two] at h
+  rw [h]
+  ring
+
+end TauTrack
