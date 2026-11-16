@@ -516,9 +516,46 @@ generation of `Sp(2n, ℤ)`, where frozen columns are equal to `e_j`; here the c
 unimodular, so the invariant is about the saturation of their span and no rank argument is needed.
 
 **Not proved, S18.** That `O(p)` is the single double coset of `diag(1, p)` for `p` prime (so
-`heckeSum p` is `T(p)` by definition only); the explicit list of representatives in degree two
-(`1 + p + p² + p³` of them, count from memory); the Fourier coefficients of `T(p)F` (no source
-read yet); cusp forms, the Maass space, `Φ`, `V_p`; commutativity of the `T(m)`.
+`heckeSum p` is `T(p)` by definition only); the explicit list of representatives in degree two; the
+Fourier coefficients of `T(p)F`; cusp forms, the Maass space, `Φ`, `V_p`; commutativity of the
+`T(m)`.
+
+**S18(b), Fourier coefficients of `T(p)F`: sources read 16 Nov 2026, nothing proved yet.**
+
+*Representatives* (Colman, Ghitza, Ryan, arXiv:1806.01612, Proposition 8, attributed there to
+Andrianov and to Cléry and van der Geer): for `p` prime the `p³ + p² + p + 1` left cosets of `T_p`
+are those of
+
+- `diag(p, p, 1, 1)` (one);
+- `(1 B; 0 p)` with `B = (a b; b c)`, `0 ≤ a, b, c < p` (`p³`);
+- `(0 −p 0 0; 1 0 a 0; 0 0 0 −1; 0 0 p 0)`, `0 ≤ a < p` (`p`);
+- `(p 0 0 0; −m 1 0 a; 0 0 1 m; 0 0 0 p)`, `0 ≤ a, m < p` (`p²`).
+
+The same paper defines `T_m` as the sum of all double cosets of similitude `m`, which is our
+`heckeSum` over all of `O(m)`.
+
+*Coefficient formula* (Skoruppa, *Computations of Siegel modular forms of genus two*, MPI preprint
+1990-82, §2, for even weight, derived there from Andrianov's book, Exercise 4.2.10): with
+`a(n, r, m)` the coefficient of `[n, r, m]`,
+
+  `a_{T(p)F}(n, r, m) = a(pn, pr, pm) + p^{2k−3} a(n/p, r/p, m/p) + p^{k−2} a(m/p, r, pn)`
+  `                      + p^{k−2} ∑_{v mod p} a((n + rv + mv²)/p, r + 2mv, pm)`,
+
+where `a = 0` at non-integral arguments. Walling, arXiv:1608.00158, Theorem 2.1 gives the same
+shape in the language of lattices (`c(Λ^p) + p^{k−2} ∑_{[Λ:Ω] = (1,p)} c(Ω^{1/p}) + p^{2k−3} c(Λ^{1/p})`,
+`p + 1` sublattices). For odd weight the third term needs care: `a(m/p, r, pn)` and
+`a(pn, r, m/p)` differ by the sign `(−1)^k`; our statement must come out of our own derivation.
+
+*Plan* (general shape, then degree two and `p` prime):
+
+| Step | Route |
+|---|---|
+| two triangular matrices in the same coset differ by a triangular element of `Γ` | if `g(A B; 0 D) = (A' B'; 0 D')` then the lower left block `c` of `g` has `cA = 0`, and `A` is invertible over `ℚ` |
+| so `Γ\O(m)` is the set of pairs (class of `D` under `GL_n(ℤ)` acting on the left by `U⁻ᵀ`, class of `B` modulo `B ↦ B + SD`, `S` symmetric integral) | for fixed `D` the classes of `B` form the finite group `{R symmetric rational : RD integral} / Sym(ℤ)` via `R = BD⁻¹` |
+| Fourier expansion of one triangular term | `F((AZ + B)D⁻¹) = ∑_T a(T) e(tr(T B D⁻¹)) e(tr(D⁻¹TA Z))` |
+| sum over `B` for fixed `D` | orthogonality of characters on that finite group: the sum is the order of the group if `tr(TR) ∈ ℤ` for all `R` in it, and `0` otherwise |
+| degree two, `p` prime | classes of `D`: `1`, `p·1`, and the `p + 1` Hermite forms of determinant `p` (`hnf_exists`, `hnf_unique` of `JacobiVForm.lean`); the group has order `1`, `p³`, `p` |
+| read off the coefficient | uniqueness of Fourier coefficients (`FourierUnique.lean`) |
 
 **The theta case (`ThetaJacobi.lean`, 15 Nov 2026).** For `L` even unimodular,
 `φ_c(τ, z) = ∑_{v ∈ L, ‖v‖² = c} ϑ_L(τ; z, v)` (`fjCoeff_thetaModularForm`), with `ϑ_L` the lattice
