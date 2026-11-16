@@ -1373,6 +1373,22 @@ stated for `ℤ[i]` and `ℤ[ρ]` with the concrete characters, and joined to th
 Not proved: the case of `ℚ(ζ₁₂)` (four characters; needs the splitting of primes in a field of
 degree four, not in TauCeti); the general abelian case.
 
+### S22(a). The values `L(1, χ)` of the June corpus (`Zeros/ClassNumberValues.lean`, 16 Nov 2026)
+
+The five values checked numerically in `PythonAndVisualizations/lfunctions.py` (figure 39) are now
+theorems: four here, and `L(2, χ₋₄) = G` as a series in `TwoSquares.lean`.
+
+| Statement | Outline |
+|---|---|
+| **`L(1, χ₋₄) = π/4`** (`LFunction_chiFour_one`) | TauCeti's class number formula for `D = −4`: `h = 4L(1, χ)/π`; `h = 1` (`ℤ[i]` is a PID); the character of discriminant `−4` is `χ₄` |
+| **`L(1, χ₋₃) = π/(3√3)`** (`LFunction_chiThree_one`) | the same for `D = −3`: `h = 3√3·L(1, χ)/π`, `h = 1` (Mathlib `three_pid`) |
+| **`L(1, χ_D) = π/√|D|`** for imaginary quadratic `K`, `D ≠ −3, −4`, `|D| ≤ 9`; **`π/√7`** for `D = −7` (`LFunction_one_of_natAbs_discr_le_nine`, `LFunction_one_of_discr_eq_neg_seven`) | `h = √|D|·L(1, χ)/π` (two units); `h = 1` by Minkowski's bound for `|D| ≤ 9` (TauCeti) |
+| **`L(1, χ₈) = log(1 + √2)/√2`** for `K = ℚ(√2)` (`LFunction_one_sqrt_two`) | `Res_{s=1}ζ_K = L(1, χ_D)` (TauCeti); the residue is `2^{r₁}(2π)^{r₂}hR/(w√|D|)` with `(r₁, r₂) = (2, 0)`, `h = 1`, `R = log(1 + √2)` (TauCeti), `w = 2`, `D = 8` |
+
+For `D = −7` and `D = 8` the statement is about any field with that discriminant (resp. generated
+by a root of `X² − 2`), with TauCeti's character `χ_D`; the field itself is not constructed here,
+and `χ_D` is not rewritten as an explicit table of values. All four are classical (Dirichlet).
+
 ### S20(a), rank one. The heat equation for the Jacobi theta function (`Laplace/ThetaHeat.lean`, 16 Nov 2026)
 
 `θ(z, τ) = ∑_{n ∈ ℤ} e^{2πi n z + πi n² τ}` is Mathlib's `jacobiTheta₂`; `θ′` is its `z`-derivative.
