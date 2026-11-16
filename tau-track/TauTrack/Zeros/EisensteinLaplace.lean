@@ -391,11 +391,12 @@ theorem im_sq_mul_laplacian_epsteinFun {s : ℝ} (hs : 0 < s) (x : Fin 2 → ℤ
 
 /-! ## The series -/
 
-/-- **`y² Δ (∑ T) = s (s − 1) ∑ T`** for `s > 1`: the series of the terms is an eigenfunction of
-the hyperbolic Laplacian. -/
-theorem im_sq_mul_laplacian_tsum_epsteinFun {s : ℝ} (hs : 1 < s) {z : ℂ} (hz : 0 < z.im) :
-    z.im ^ 2 * Δ (fun w : ℂ => ∑' x : Fin 2 → ℤ, epsteinFun s x w) z =
-      s * (s - 1) * ∑' x : Fin 2 → ℤ, epsteinFun s x z := by
+/-- **`y² Δ (∑ T) = s (s − 1) ∑ T`** for `s > 1`, for the sum over any family of distinct pairs
+`(c, d)` (all pairs, or the coprime pairs). -/
+theorem im_sq_mul_laplacian_tsum_epsteinFun_comp {s : ℝ} (hs : 1 < s) {ι : Type*}
+    {e : ι → Fin 2 → ℤ} (he : Function.Injective e) {z : ℂ} (hz : 0 < z.im) :
+    z.im ^ 2 * Δ (fun w : ℂ => ∑' i : ι, epsteinFun s (e i) w) z =
+      s * (s - 1) * ∑' i : ι, epsteinFun s (e i) z := by
   choose D1 P R hD using fun x : Fin 2 → ℤ => exists_epsteinFun_deriv hs x
   -- the disc of radius `y/2` around `z`
   set δ : ℝ := z.im / 2 with hδ
@@ -451,14 +452,24 @@ theorem im_sq_mul_laplacian_tsum_epsteinFun {s : ℝ} (hs : 1 < s) {z : ℂ} (hz
   have hzU : z ∈ U := Metric.mem_ball_self hδpos
   have hfz : Summable fun x : Fin 2 → ℤ => epsteinFun s x z :=
     summable_epsteinTerm hs ⟨z, hz⟩
-  rw [laplacian_tsum Metric.isOpen_ball (convex_ball z δ).isPreconnected
-    ((hsum.mul_left K).mul_left (s / δ)) ((hsum.mul_left K).mul_left (s * (s + 1) / δ ^ 2))
-    (fun x w hw => (hD x w (hpos w hw)).1) (fun x w hw => (hD x w (hpos w hw)).2.1)
-    (fun x w hw => (hD x w (hpos w hw)).2.2.1) hb1
-    (fun x w hw => hb2 (fun v => ‖P x v‖) w hw x (hD x w (hpos w hw)).2.2.2.2.1)
-    (fun x w hw => hb2 (fun v => ‖R x v‖) w hw x (hD x w (hpos w hw)).2.2.2.2.2)
-    hzU hfz, ← tsum_mul_left, ← tsum_mul_left]
-  exact tsum_congr fun x => im_sq_mul_laplacian_epsteinFun (by linarith) x hz
+  rw [laplacian_tsum (f := fun i w => epsteinFun s (e i) w) (D1 := fun i => D1 (e i))
+    (P := fun i => P (e i)) (R := fun i => R (e i))
+    Metric.isOpen_ball (convex_ball z δ).isPreconnected
+    (((hsum.mul_left K).mul_left (s / δ)).comp_injective he)
+    (((hsum.mul_left K).mul_left (s * (s + 1) / δ ^ 2)).comp_injective he)
+    (fun i w hw => (hD (e i) w (hpos w hw)).1) (fun i w hw => (hD (e i) w (hpos w hw)).2.1)
+    (fun i w hw => (hD (e i) w (hpos w hw)).2.2.1) (fun i => hb1 (e i))
+    (fun i w hw => hb2 (fun v => ‖P (e i) v‖) w hw (e i) (hD (e i) w (hpos w hw)).2.2.2.2.1)
+    (fun i w hw => hb2 (fun v => ‖R (e i) v‖) w hw (e i) (hD (e i) w (hpos w hw)).2.2.2.2.2)
+    hzU (hfz.comp_injective he), ← tsum_mul_left, ← tsum_mul_left]
+  exact tsum_congr fun i => im_sq_mul_laplacian_epsteinFun (by linarith) (e i) hz
+
+/-- **`y² Δ (∑ T) = s (s − 1) ∑ T`** for `s > 1`: the series of the terms is an eigenfunction of
+the hyperbolic Laplacian. -/
+theorem im_sq_mul_laplacian_tsum_epsteinFun {s : ℝ} (hs : 1 < s) {z : ℂ} (hz : 0 < z.im) :
+    z.im ^ 2 * Δ (fun w : ℂ => ∑' x : Fin 2 → ℤ, epsteinFun s x w) z =
+      s * (s - 1) * ∑' x : Fin 2 → ℤ, epsteinFun s x z :=
+  im_sq_mul_laplacian_tsum_epsteinFun_comp hs (e := id) Function.injective_id hz
 
 /-- **The real-analytic Eisenstein series is an eigenfunction of the hyperbolic Laplacian:
 `y² Δ E*(·, s) = s (s − 1) E*(·, s)`** for `s > 1`. -/
