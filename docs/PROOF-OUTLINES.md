@@ -1355,6 +1355,28 @@ continuation and functional equation of `E*`; `G = (π/2)L′(−1, χ₄)` (S22
 the theta series `θ(τ)² = 1 + 4∑_n (∑_{d∣n}χ₄(d)) q^n` as a modular form of weight 1 and level 4
 (the count is proved, the modularity is not). Irrationality of `G` is an open problem.
 
+### S24(b), general `n`, and S25(b). Every cyclotomic field; the Bell series as a ring homomorphism (`Dedekind/BellHom.lean`, `Dedekind/CharacterProduct.lean`, `Dedekind/CyclotomicGeneral.lean`, 16 Nov 2026)
+
+`K = ℚ(ζ_n)`, `n ≥ 1`. `charProd n = ∏_{χ mod n} χ` is the Dirichlet convolution of all Dirichlet
+characters modulo `n`.
+
+| Statement | Outline |
+|---|---|
+| `bellHom p`: for `p` prime, `f ↦ ∑_k f(p^k)X^k` is a ring homomorphism from arithmetic functions under Dirichlet convolution to power series; `bell p μ = 1 − X`; a multiplicative function is determined by its Bell series at all primes (`bell_moebius`, `eq_of_bell_eq`) | `bell_mul` of `LocalFactor.lean`, and the values of `μ` at prime powers |
+| `∏_{ζ^d = 1}(1 − ζX) = 1 − X^d`; for a finite subgroup of `ℂˣ` with `d` elements, `∏_u (1 − uX) = 1 − X^d` (`prod_one_sub_root_mul_X`, `prod_subgroup_one_sub`) | evaluate at every `x ∈ ℂ` and use Mathlib's `xⁿ − yⁿ = ∏(x − ζy)`; a finite subgroup of `ℂˣ` is cyclic, so it is the group of `d`-th roots of unity |
+| **`∏_{χ mod n}(1 − χ(a)X) = (1 − X^f)^{φ(n)/f}`**, `f` the order of the unit `a` (`prod_one_sub_dirichletCharacter`) | `χ ↦ χ(a)` is a homomorphism to `ℂˣ`; all its fibres have the same size `c`; its image is a subgroup with `d` elements, `cd = φ(n)`; `d ∣ f` because `χ(a)^f = 1`; `f ∣ d` because `χ(a^d) = 1` for all `χ` forces `a^d = 1` (characters separate points, Mathlib) |
+| For `p ∤ n`: the local factors of `ζ_K` and of `charProd n` agree (`bell_normCoeff_one_eq_bell_charProd`) | number field side `(1 − X^f)^{−g}`, `f = ord_n(p)`, `gf = φ(n)` (`Cyclotomic.lean`); character side `∏_χ (1 − χ(p)X)^{−1}`; both are inverse to the same polynomial |
+| For `p ∣ n`: the local factor of `charProd n` is `1` (`bell_charProd_of_dvd`) | every character vanishes at `p` |
+| **`charProd n (N)` = number of ideals of `ℤ[ζ_n]` of norm `N` if `(N, n) = 1`, and `0` otherwise** (`normCoeff_one_pmul_trivial_eq_charProd`, `dedekindZetaCoeff_cyclotomic_of_coprime`) | both sides are multiplicative with the same Bell series at every prime |
+| **`∏_{χ mod n} L(s, χ) = ∑_{(N,n)=1} #{ideals of norm N}·N^{−s}`**, `Re s > 1` (`LSeries_charProd`, `prod_LFunction_eq_LSeries_coprime`) | the Dirichlet series of a finite convolution product is the product of the Dirichlet series (induction) |
+
+This is `ζ_K` with its Euler factors at the primes dividing `n` removed. Not proved: the
+statement with all Euler factors, `ζ_K = ∏_χ L(s, χ*)` over the primitive characters (for
+`n = 12` it is `Twelve.lean`, by cases); the analytic continuation of the identity; the
+consequence `L(1, χ) ≠ 0`. Status: classical. For S25(b): `bellHom` is the precise sense in which
+Dirichlet convolution is, prime by prime, multiplication of power series; the coalgebra
+formulation is not written.
+
 ### S24(b). `ζ_{ℚ(ζ₁₂)} = ζ · L(χ₋₄) · L(χ₋₃) · L(χ₁₂)` (`Dedekind/LocalFactor.lean`, `Dedekind/Cyclotomic.lean`, `Dedekind/Twelve.lean`, 16 Nov 2026)
 
 `K` is the twelfth cyclotomic field, `ℚ(ζ₁₂) = ℚ(i, √−3)`; `χ₁₂ = χ₋₄χ₋₃` is the character
