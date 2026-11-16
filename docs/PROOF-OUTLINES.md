@@ -567,11 +567,43 @@ In the language of the Lagrangian Grassmannian (not formalised, roadmap S19): th
 cosets map to the Lagrangian planes of `𝔽_p⁴`, of which there are `(p + 1)(p² + 1)`, and the four
 families, of sizes `1, p³, p, p²`, should be the Schubert cells.
 
-**Not proved, S18.** That `O(p)` is the single double coset of `diag(1, 1, p, p)` (so
-`hecke k p` is `T(p)` as the sum over all of `O(p)`); that `T(p)` preserves cusp forms and the
-Maass space; `Φ ∘ T(p) = (1 + p^{k−2}) T_p ∘ Φ` as an identity of modular forms (the coefficient
-identity is statement 4; what is missing is the match with TauCeti's `T_p`); the relation with
-`V_p`; commutativity of the `T(m)`; the second generator `T_1(p²)`.
+**S18(c), `T(p)` and `Φ`; cusp forms; one double coset (`HeckePhi.lean`, `HeckeDouble.lean`,
+16 Nov 2026).** Degree two, `p` prime, any integer weight `k`.
+
+| Statement | Outline |
+|---|---|
+| The `q`-expansion of `ΦF` is `∑_{n ≥ 0} A(n, 0, 0) qⁿ` (`qExpansion_coeff_siegelPhi`) | `ΦF(τ) = φ_0(τ, 0) = ∑_{n ∈ ℤ} A(n, 0, 0) e^{2πi nτ}` (`hasSum_fjCoeff_zero_int`), the terms with `n < 0` vanish, and `q`-expansions are unique |
+| `Φ(T(p)F) = (1 + p^{k−2}) · T_p(ΦF)` (`siegelPhi_hecke`; as linear maps `siegelPhiₗ_comp_hecke`) | both sides are modular forms of level one, so compare `q`-expansions (`ModularForm.qExpansion_injective`): left is `A*(n, 0, 0)` from `coeff₂_hecke_left`, right is `U_p + p^{k−1}V_p` on `∑ A(n, 0, 0)qⁿ` (`qExpansion_heckeTLevelOne_prime`); `T_p` is TauCeti's `heckeTLevelOne` |
+| `T(p)` maps cusp forms to cusp forms (`IsCusp.hecke`, `heckeCusp`) | cusp `⟺ ΦF = 0` (`isCusp_iff_siegelPhi_eq_zero`), and `Φ(T(p)F) = c · T_p(0) = 0` |
+| If `T(p)F = λF` then `(1 + p^{k−2}) T_p(ΦF) = λ ΦF` (`siegelPhi_eigen`) | apply `Φ` |
+| `Γ` acts transitively on `Γ\O(p)` by right multiplication (`exists_mulRight_diagRep`); `O(p) = Γ · diag(1, 1, p, p) · Γ` (`exists_smul_mulRight_diagRep`) | enough for the four families of `exists_heckeRep`; with `δ = diag(1, 1, p, p)`: `rep₁ = δ (1 S; 0 1)`, `J rep₀ = δ J`, `rep₂(a) = K δ h₂(a)`, `rep₃(b, a) = g₃ δ h₃(b, a)`, for explicit `K, g₃, h₂, h₃ ∈ Sp(4, ℤ)` (`K` is `J` in the second pair of coordinates) |
+
+So `hecke k p` is the classical `T(p)`, the operator of the double coset of `diag(1, 1, p, p)`.
+
+**Not proved, S18.** That `T(p)` preserves the Maass space (the classical proof goes through the
+action on the Fourier–Jacobi coefficients); the relation with `V_p`; commutativity of the `T(m)`;
+the second generator `T_1(p²)`; the spinor zeta function and its Euler factor of degree 4.
+
+**S19(b), the cosets of `T(m)` are Lagrangians modulo `m` (`HeckeLagrangian.lean`, 16 Nov
+2026).** Any degree `n`, any `m ≥ 1`. Let `ω(x, y) = x J yᵀ` on `(ℤ/m)^{2n}` (`omegaMod`) and let
+`L(γ)` be the row space of `γ ∈ O(m)` modulo `m` (`Sim.rowSpace`).
+
+| Statement | Outline |
+|---|---|
+| `ω(xγ', yγ) = x (γ' J γᵀ) yᵀ` (`omegaMod_vecMul`) | associativity |
+| `Γγ = Γγ' ⟺ L(γ')` is orthogonal to `L(γ)` (`mk_eq_mk_iff_omegaMod`) | the coset criterion `γ' J γᵀ ≡ 0` of S18(b), read through the previous line |
+| `L(γ)` is its own orthogonal complement (`mem_rowSpace_iff_omegaMod`) | isotropic: the criterion with `γ' = γ`. Conversely let `y ⟂ L(γ)` and lift `y` to an integral `X`; then `X J γᵀ = m w` with `w` integral, and multiplying by `J γ` and using `γᵀ J γ = m J` gives `−m X = m (wJ)γ`, so `X = −(wJ)γ` is an integral combination of the rows |
+| `Γγ = Γγ' ⟺ L(γ) = L(γ')` (`mk_eq_mk_iff_rowSpace_eq`) | `Γγ = Γγ' ⟺ L(γ') ⊆ L(γ)^⟂ = L(γ)`, and the relation is symmetric |
+| `Γγ ↦ L(γ)` is injective (`HeckeQuot.lagrangian_injective`) and its values are self-orthogonal (`HeckeQuot.mem_lagrangian_iff`) | the two lines above |
+| `L(γg) = L(γ)·g` for `g ∈ Sp(2n, ℤ)` (`rowSpace_mulRight`) | rows of `γg` are rows of `γ` times `g` |
+
+For `m = p` prime: a subspace equal to its own orthogonal complement is a Lagrangian subspace of
+`𝔽_p^{2n}`, so the cosets of `T(p)` inject into the Lagrangian Grassmannian over `𝔽_p`, and by
+`rowSpace_mulRight` the right action of `Γ` on cosets is the action of `Sp(2n, 𝔽_p)` on
+Lagrangians. For `n = 2` there are `p³ + p² + p + 1` cosets (`card_heckeQuot`), which is the
+number `(p + 1)(p² + 1)` of Lagrangian planes in `𝔽_p⁴` (the count of planes is from memory and
+is not formalised). Not proved: surjectivity (every Lagrangian is the row space of some `γ`), in
+any degree; that needs the lift of a Lagrangian basis to `Sp(2n, ℤ)`.
 
 **S19(a), `ℍ_n` inside the Lagrangian Grassmannian (`Lagrangian.lean`, 16 Nov 2026).**
 For a complex `n × n` matrix `Z` let `L_Z ⊆ ℂ^{2n}` be the set of vectors `(Zv, v)`, the column
