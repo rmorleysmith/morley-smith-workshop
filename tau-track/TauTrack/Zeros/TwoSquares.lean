@@ -200,50 +200,55 @@ theorem zetaMul_chiFour (n : ℕ) :
   refine Finset.sum_congr rfl fun d hd => ?_
   simp [toArithmeticFunction, Nat.ne_of_gt (Nat.pos_of_mem_divisors hd), chiFour]
 
-/-- **`∑_{(c, d) ∈ ℤ²} (c² + d²)^{−s} = 4 ζ(s) L(s, χ₄)`** for real `s > 1`. -/
-theorem tsum_sq_add_sq_rpow {s : ℝ} (hs : 1 < s) :
-    ((∑' x : Fin 2 → ℤ, ((x 0 : ℝ) ^ 2 + (x 1 : ℝ) ^ 2) ^ (-s) : ℝ) : ℂ) =
-      4 * (riemannZeta s * chiFour.LFunction s) := by
-  set N : (Fin 2 → ℤ) → ℕ := fun x => (x 0 ^ 2 + x 1 ^ 2).natAbs with hN
-  have hNx : ∀ x : Fin 2 → ℤ, (x 0 : ℝ) ^ 2 + (x 1 : ℝ) ^ 2 = (N x : ℝ) := fun x => by
-    have h1 : ((N x : ℕ) : ℤ) = x 0 ^ 2 + x 1 ^ 2 :=
-      Int.natAbs_of_nonneg (by positivity)
-    have h2 : ((N x : ℕ) : ℝ) = ((x 0 ^ 2 + x 1 ^ 2 : ℤ) : ℝ) := by
-      rw [← h1]
-      push_cast
-      rfl
-    rw [h2]
-    push_cast
-    rfl
-  have hsum : Summable fun x : Fin 2 → ℤ => (fun n : ℕ => (n : ℝ) ^ (-s)) (N x) := by
-    have h := summable_epsteinTerm hs I
-    refine h.congr fun x => ?_
-    rw [epsteinTerm_I, hNx]
-  simp_rw [hNx]
+/-- **A lattice sum as a Dirichlet series.** If the number of `a` with `N a = n` is
+`w ∑_{d ∣ n} χ(d)` for every `n ≥ 1`, then `∑_a N(a)^{−s} = w ζ(s) L(s, χ)` for real `s > 1`. -/
+theorem tsum_natCast_rpow_eq {α : Type*} {m : ℕ} [NeZero m] (χ : DirichletCharacter ℂ m)
+    (N : α → ℕ) (w : ℂ)
+    (hcard : ∀ n : ℕ, n ≠ 0 → (Nat.card {a // N a = n} : ℂ) = w * χ.zetaMul n)
+    {s : ℝ} (hs : 1 < s) (hsum : Summable fun a => (N a : ℝ) ^ (-s)) :
+    ((∑' a, (N a : ℝ) ^ (-s) : ℝ) : ℂ) = w * (riemannZeta s * χ.LFunction s) := by
   rw [tsum_comp_eq_tsum_card_mul N (fun n : ℕ => (n : ℝ) ^ (-s)) hsum, Complex.ofReal_tsum,
-    ← DirichletCharacter.LSeries_zetaMul chiFour (by simpa using hs), LSeries, ← tsum_mul_left]
+    ← DirichletCharacter.LSeries_zetaMul χ (by simpa using hs), LSeries, ← tsum_mul_left]
   refine tsum_congr fun n => ?_
   rcases eq_or_ne n 0 with rfl | hn
   · rw [LSeries.term_zero]
     simp only [CharP.cast_eq_zero, mul_zero]
     rw [Real.zero_rpow (by linarith)]
     simp
-  · have hcardN : Nat.card {x : Fin 2 → ℤ // N x = n} =
-        Nat.card {x : Fin 2 → ℤ // x 0 ^ 2 + x 1 ^ 2 = (n : ℤ)} := by
-      refine Nat.card_congr (Equiv.subtypeEquivRight fun x => ?_)
-      have h1 : ((N x : ℕ) : ℤ) = x 0 ^ 2 + x 1 ^ 2 :=
-        Int.natAbs_of_nonneg (by positivity)
-      rw [← h1, Nat.cast_inj]
-    have hJ := card_sq_add_sq hn
-    rw [← hcardN] at hJ
-    have hJ' : ((Nat.card {x : Fin 2 → ℤ // N x = n} : ℝ) : ℂ) =
-        4 * ((∑ d ∈ n.divisors, ZMod.χ₄ (d : ZMod 4) : ℤ) : ℂ) := by
-      have := congrArg (fun t : ℤ => (t : ℂ)) hJ
-      simpa using this
-    rw [LSeries.term_of_ne_zero hn, zetaMul_chiFour n, Complex.ofReal_mul, hJ',
+  · rw [LSeries.term_of_ne_zero hn, Complex.ofReal_mul, Complex.ofReal_natCast, hcard n hn,
       Complex.ofReal_cpow (Nat.cast_nonneg n), Complex.ofReal_neg, Complex.cpow_neg]
     simp only [Complex.ofReal_natCast]
     ring
+
+/-- **`∑_{(c, d) ∈ ℤ²} (c² + d²)^{−s} = 4 ζ(s) L(s, χ₄)`** for real `s > 1`. -/
+theorem tsum_sq_add_sq_rpow {s : ℝ} (hs : 1 < s) :
+    ((∑' x : Fin 2 → ℤ, ((x 0 : ℝ) ^ 2 + (x 1 : ℝ) ^ 2) ^ (-s) : ℝ) : ℂ) =
+      4 * (riemannZeta s * chiFour.LFunction s) := by
+  set N : (Fin 2 → ℤ) → ℕ := fun x => (x 0 ^ 2 + x 1 ^ 2).natAbs with hN
+  have hNint : ∀ x : Fin 2 → ℤ, ((N x : ℕ) : ℤ) = x 0 ^ 2 + x 1 ^ 2 := fun x =>
+    Int.natAbs_of_nonneg (by positivity)
+  have hNx : ∀ x : Fin 2 → ℤ, (x 0 : ℝ) ^ 2 + (x 1 : ℝ) ^ 2 = (N x : ℝ) := fun x => by
+    have h2 : ((N x : ℕ) : ℝ) = ((x 0 ^ 2 + x 1 ^ 2 : ℤ) : ℝ) := by
+      rw [← hNint x]
+      push_cast
+      rfl
+    rw [h2]
+    push_cast
+    rfl
+  have hsum : Summable fun x : Fin 2 → ℤ => (N x : ℝ) ^ (-s) := by
+    refine (summable_epsteinTerm hs I).congr fun x => ?_
+    rw [epsteinTerm_I, hNx]
+  simp_rw [hNx]
+  refine tsum_natCast_rpow_eq chiFour N 4 (fun n hn => ?_) hs hsum
+  have hcardN : Nat.card {x : Fin 2 → ℤ // N x = n} =
+      Nat.card {x : Fin 2 → ℤ // x 0 ^ 2 + x 1 ^ 2 = (n : ℤ)} := by
+    refine Nat.card_congr (Equiv.subtypeEquivRight fun x => ?_)
+    rw [← hNint x, Nat.cast_inj]
+  have hJ := card_sq_add_sq hn
+  rw [← hcardN] at hJ
+  have := congrArg (fun t : ℤ => (t : ℂ)) hJ
+  rw [zetaMul_chiFour]
+  simpa using this
 
 /-- **`E*(i, s) = 4 ζ(s) L(s, χ₄)`** for real `s > 1`. -/
 theorem realEisenstein_I_eq {s : ℝ} (hs : 1 < s) :
