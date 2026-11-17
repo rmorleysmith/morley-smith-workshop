@@ -1327,6 +1327,28 @@ corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: 
 `E₆` (`−3024E₄Δ` gives a formula for the coefficients of `E₄Δ`); the symmetrised form
 `60∑(2n − 3m)(n − 3m)σ₃(m)σ₃(n − m)`.
 
+### S25(b), application. Ramanujan's formula `ζ(s)ζ(s−α)ζ(s−β)ζ(s−α−β) = ζ(2s−α−β)∑σ_α(n)σ_β(n)n^{−s}` (`Dedekind/Ramanujan.lean`, 17 Nov 2026)
+
+For complex `α, β` and `Re s, Re(s − α), Re(s − β), Re(s − α − β) > 1`
+(`riemannZeta_mul_eq_LSeries_sigmaC_mul`). Iwaniec–Kowalski, *Analytic Number Theory*, (1.28).
+In the PNT+ project (`PrimeNumberTheoremAnd/IwaniecKowalskiCh1.lean`, read 17 Nov 2026) the
+statement `zeta_mul_zeta_mul_zeta_mul_zeta_eq` is a `sorry`; ours has the same shape, with
+`sigmaC ν n = ∑_{d ∣ n} d^ν` (`sigmaC_apply`) in place of their `σᴿ`. With `α = β = 0`:
+`ζ(s)⁴ = ζ(2s)∑τ(n)²n^{−s}`.
+
+| Statement | Outline |
+|---|---|
+| `powC ν : n ↦ n^ν` is multiplicative, Bell series at `p` is `∑ aᵏXᵏ`, `a = p^ν`; `sigmaC ν = ζ * powC ν`, `σ_ν(pᵏ) = 1 + a + … + aᵏ` (`bell_powC`, `sigmaC_prime_pow`) | `(pᵏ)^ν = (p^ν)ᵏ`; the Bell series is a ring homomorphism (`BellHom.lean`) |
+| `∑ₖ SₖTₖXᵏ = (1 − abX²)/((1 − X)(1 − aX)(1 − bX)(1 − abX))`, `Sₖ = 1 + … + aᵏ`, `Tₖ = 1 + … + bᵏ` (`mk_geomSum_mul`) | no division by `a − 1` (it may vanish): `SₖTₖ − Sₖ₋₁Tₖ₋₁ = aᵏTₖ + bᵏSₖ − (ab)ᵏ`, so `(1 − X)∑SₖTₖXᵏ = G_{ab}G_a + G_{ab}G_b − G_{ab}` with `G_x = 1/(1 − xX)`, because `∑aᵏTₖXᵏ = G_aG_{ab}`; then `G_a + G_b − 1 = G_aG_b(1 − abX²)` |
+| `sqLift f : m² ↦ f(m)`, zero off the squares, is multiplicative when `f` is (`isMultiplicative_sqLift`) | for coprime `m, n`: `mn` is a square iff both are (Mathlib `exists_associated_pow_of_mul_eq_pow`) |
+| `sqLift f (pᵏ) = f(p^{k/2})` for `k` even, `0` for `k` odd; Bell series of `sqLift(μ·n^c)` is `1 − p^cX²` (`sqLift_prime_pow`, `bell_sqLift_moebius`) | a square dividing `pᵏ` is `p^{2i}`; `μ(pʲ) = 0` for `j ≥ 2` |
+| `L(sqLift f, s) = L(f, 2s)`; `L(f·n^c, s) = L(f, s − c)` (`LSeries_sqLift`, `LSeries_pmul_powC`) | reindex the sum over squares by `m ↦ m²`; `n^c/n^s = 1/n^{s−c}` |
+| `σ_α·σ_β = ζ * n^α * n^β * n^{α+β} * sqLift(μ·n^{α+β})` (`sigmaC_pmul_eq`) | both sides multiplicative with the same Bell series at each prime (`eq_of_bell_eq`) |
+| the formula | L-series of a convolution is the product; `L(sqLift(μ·n^{α+β}), s) = 1/ζ(2s − α − β)`; writing `σ_α·σ_β` as a convolution of summable series also gives the convergence of `∑σ_ασ_βn^{−s}` |
+
+Not done: the other open statements of that PNT+ file; offering this proof to PNT+ (the owner's
+decision; their definitions differ in name only).
+
 ### S22(c), (d) completed. `E*(·, s)` is an eigenfunction; the coprime sum; `G = (π/2)L′(−1, χ₄)`; `L′(−1, χ)` for odd `χ` (`Zeros/EisensteinLaplace.lean`, `Zeros/CoprimeEisenstein.lean`, `Zeros/CatalanDerivative.lean`, `Zeros/OddDerivative.lean`, 16 Nov 2026)
 
 **The eigenfunction.** For `s > 1`: `y²Δ E*(·, s) = s(s − 1) E*(·, s)`
