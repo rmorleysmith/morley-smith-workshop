@@ -1327,6 +1327,29 @@ corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: 
 `E₆` (`−3024E₄Δ` gives a formula for the coefficients of `E₄Δ`); the symmetrised form
 `60∑(2n − 3m)(n − 3m)σ₃(m)σ₃(n − m)`.
 
+### Ramanujan's `L`-function and the `L`-function of a theta series of rank 24 (`Dedekind/ThetaLFunction.lean`, 17 Nov 2026)
+
+What existed before: Mathlib's `L(f, s)` and `Λ(f, s)` for any modular form (entire for cusp
+forms, Mellin transform of `f(it)`); TauCeti's Euler product for eigenforms, its Fricke
+functional equation, non-vanishing for `Re s > k/2 + 1`, and the identification of `L(f, s)` with
+the Dirichlet series of the `q`-coefficients; the workshop's `τ` (multiplicative, recursion,
+congruence mod 691, `RamanujanTau/`). TauCeti's `Θ_L = E₁₂ + (N₂ − 65520/691)Δ` for an even
+unimodular lattice of rank 24, `N₂ = r_L(2)` the number of roots.
+
+| Statement | Outline |
+|---|---|
+| `∑ σ₁₁(n) n^{−s} = ζ(s)ζ(s − 11)`, `Re s > 12` (`LSeries_sigma_eleven`) | `σ₁₁ = ζ * n¹¹` (`sigmaC`, `Ramanujan.lean`), multiplicativity of Dirichlet series |
+| `∑ τ(n) n^{−s} = L(Δ, s)`, `Re s > 7` (`LSeries_ramanujanTau_eq_L`) | TauCeti's `CuspForm.LSeries_qExpansion_coeff_eq`, width `1` |
+| **`∑_{m≥1} r_L(2m) m^{−s} = (65520/691)ζ(s)ζ(s − 11) + (N₂ − 65520/691)L(Δ, s)`**, `Re s > 12` (`LSeries_representationNumber`) | TauCeti's representation numbers in rank 24, termwise; linearity of Dirichlet series |
+| **`L(Θ_L, s)` is the same combination**, `Re s > 13` (`L_thetaForm`) | TauCeti's `ModularForm.LSeries_qExpansion_coeff_eq` and `qExpansion_thetaForm_coeff` |
+| **Leech lattice**: `∑ r(2m) m^{−s} = (65520/691)(ζ(s)ζ(s − 11) − L(Δ, s))` (`LSeries_representationNumber_leech`) | `N₂ = 0` (TauCeti's `representationNumber_leechLattice_two_mul`) |
+
+The left side is the Epstein zeta function of the lattice in Dirichlet-series form
+(`∑_{v ≠ 0} (|v|²/2)^{−s}`). **Not proved:** that form of the sum over lattice vectors; the
+statement in terms of TauCeti's Mellin transform of `Θ_L(it) − 1`; the analogue in rank 16
+(`E₄² = E₈`, no cusp form) and rank 8; the Euler product of `L(Δ, s)` stated for `τ`
+(TauCeti has it for eigenforms; the transport to `Δ` is not written here).
+
 ### S30(h), first part. `(E₄, E₆)` and `j` as a weighted Hopf coordinate (`Orbifold/WeightedHopf.lean`, 17 Nov 2026)
 
 `ℂ^×` acts on `ℂ²` with weights `(4, 6)`: `c · (a, b) = (c⁴a, c⁶b)`; on `S³` the circle part is
