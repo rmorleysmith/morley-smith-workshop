@@ -1343,12 +1343,24 @@ unimodular lattice of rank 24, `N₂ = r_L(2)` the number of roots.
 | **`∑_{m≥1} r_L(2m) m^{−s} = (65520/691)ζ(s)ζ(s − 11) + (N₂ − 65520/691)L(Δ, s)`**, `Re s > 12` (`LSeries_representationNumber`) | TauCeti's representation numbers in rank 24, termwise; linearity of Dirichlet series |
 | **`L(Θ_L, s)` is the same combination**, `Re s > 13` (`L_thetaForm`) | TauCeti's `ModularForm.LSeries_qExpansion_coeff_eq` and `qExpansion_thetaForm_coeff` |
 | **Leech lattice**: `∑ r(2m) m^{−s} = (65520/691)(ζ(s)ζ(s − 11) − L(Δ, s))` (`LSeries_representationNumber_leech`) | `N₂ = 0` (TauCeti's `representationNumber_leechLattice_two_mul`) |
+| `∑ σ_k(n) n^{−s} = ζ(s)ζ(s − k)`, `Re s > k + 1`, every `k : ℕ` (`LSeries_sigma`) | same proof as `k = 11` |
+| **Rank 8** (`E₈`): `∑ r_L(2m) m^{−s} = 240 ζ(s)ζ(s − 3)` (`LSeries_representationNumber_eight`, `LSeries_representationNumber_E₈`) | TauCeti's `Θ = E₄`, `r(2m) = 240σ₃(m)` |
+| **Rank 16** (`E₈ ⊕ E₈`, `D₁₆⁺`): `∑ r_L(2m) m^{−s} = 480 ζ(s)ζ(s − 7)` (`LSeries_representationNumber_sixteen`) | TauCeti's `Θ = E₄² = E₈` (weight 8), `r(2m) = 480σ₇(m)`; the two lattices have the same Epstein zeta function |
 
 The left side is the Epstein zeta function of the lattice in Dirichlet-series form
 (`∑_{v ≠ 0} (|v|²/2)^{−s}`). **Not proved:** that form of the sum over lattice vectors; the
-statement in terms of TauCeti's Mellin transform of `Θ_L(it) − 1`; the analogue in rank 16
-(`E₄² = E₈`, no cusp form) and rank 8; the Euler product of `L(Δ, s)` stated for `τ`
-(TauCeti has it for eigenforms; the transport to `Δ` is not written here).
+statement in terms of TauCeti's Mellin transform of `Θ_L(it) − 1`; the Euler product of
+`L(Δ, s)` stated for `τ` (TauCeti has it for eigenforms; the transport to `Δ` is not written
+here).
+
+**Related, already in the workshop.** `E₄² = E₈` (weight 8) as `σ₇(n) = σ₃(n) + 120 ∑ σ₃(i)σ₃(j)`
+(`TwoRings/SigmaSeven.lean`); `E₄³ = E₁₂ + (720 − 65520/691)Δ` (`RamanujanTau/Basic.lean`,
+`E₄_cube_eq`), which is the rank-24 formula for the lattice `E₈ ⊕ E₈ ⊕ E₈` (`N₂ = 720`) and the
+source of `τ ≡ σ₁₁ (mod 691)`. **Ramanujan's theta function** `f(a, b) = ∑_{n ∈ ℤ}
+a^{n(n+1)/2} b^{n(n−1)/2}` is not defined under that name; it is Mathlib's two-variable Jacobi
+theta `jacobiTheta₂ z τ` with `a = e^{πiτ + 2πiz}`, `b = e^{πiτ − 2πiz}`. Mathlib has the
+pentagonal number theorem (`f(−q, −q²)`); the Jacobi triple product was not found in Mathlib
+or TauCeti (17 Nov 2026 grep).
 
 ### S30(h), first part. `(E₄, E₆)` and `j` as a weighted Hopf coordinate (`Orbifold/WeightedHopf.lean`, 17 Nov 2026)
 

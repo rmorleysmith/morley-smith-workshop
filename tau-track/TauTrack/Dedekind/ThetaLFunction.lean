@@ -4,6 +4,7 @@ public import TauTrack.Dedekind.Ramanujan
 public import TauTrack.RamanujanTau.Basic
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.RankTwentyFour
 public import TauCeti.NumberTheory.ModularForms.ThetaSeries.Leech
+public import TauCeti.NumberTheory.ModularForms.ThetaSeries.E8
 public import TauCeti.NumberTheory.ModularForms.LFunction.Basic
 import Mathlib.Tactic
 public import Mathlib.NumberTheory.LSeries.Linearity
@@ -145,5 +146,74 @@ theorem LSeries_representationNumber_leech {s : ℂ} (hs : 12 < s.re) :
   rw [LSeries_congr hcoef s, LSeries_smul,
     LSeries_sub (LSeriesSummable_sigma_eleven hs) (LSeriesSummable_ramanujanTau (by linarith)),
     LSeries_sigma_eleven hs, LSeries_ramanujanTau_eq_L (by linarith)]
+
+/-! ### Ranks 8 and 16: no cusp form, so only the zeta product -/
+
+/-- `σ_k(n)` as a complex number is `sigmaC k n`. -/
+theorem sigma_eq_sigmaC (k n : ℕ) : (σ k n : ℂ) = sigmaC k n := by
+  rw [sigmaC_apply, sigma_apply]
+  push_cast
+  refine Finset.sum_congr rfl fun d _ => ?_
+  rw [Complex.cpow_natCast]
+
+/-- **`∑ σ_k(n) n^{−s} = ζ(s) ζ(s − k)`** for `Re s > k + 1`. -/
+theorem LSeries_sigma (k : ℕ) {s : ℂ} (hs : (k : ℝ) + 1 < s.re) :
+    LSeries (fun n => (σ k n : ℂ)) s = riemannZeta s * riemannZeta (s - k) := by
+  have hk : (0 : ℝ) ≤ k := Nat.cast_nonneg k
+  have h1 : 1 < s.re := by linarith
+  have h2 : 1 < (s - k).re := by simp; linarith
+  rw [LSeries_congr (fun {n} _ => sigma_eq_sigmaC k n) s, sigmaC,
+    LSeries_mul' (LSeriesSummable_zetaC h1) (LSeriesSummable_powC h2), LSeries_zetaC h1,
+    LSeries_powC h2]
+
+section LatticeLow
+
+variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
+  {L : Submodule ℤ E} [DiscreteTopology L] [IsZLattice ℝ L]
+
+/-- **Rank 8** (the `E₈` lattice): `∑_{m ≥ 1} r_L(2m) m^{−s} = 240 ζ(s) ζ(s − 3)`. -/
+theorem LSeries_representationNumber_eight (hL : ZLattice.IsEven L)
+    (hU : ZLattice.IsUnimodular L) (hr : Module.finrank ℝ E = 8) {s : ℂ} (hs : 4 < s.re) :
+    LSeries (fun m => (ZLattice.representationNumber L (2 * m : ℝ) : ℂ)) s =
+      240 * (riemannZeta s * riemannZeta (s - 3)) := by
+  have hcoef : ∀ {m : ℕ}, m ≠ 0 →
+      (ZLattice.representationNumber L (2 * m : ℝ) : ℂ) =
+        ((240 : ℂ) • (fun n => (σ 3 n : ℂ))) m := by
+    intro m hm
+    rw [hL.representationNumber_two_mul_of_finrank_eq_eight hU hr hm]
+    simp [smul_eq_mul]
+  rw [LSeries_congr hcoef s, LSeries_smul, LSeries_sigma 3 (by norm_num; linarith)]
+  norm_num
+
+/-- **Rank 16** (`E₈ ⊕ E₈` and `D₁₆⁺`): `∑_{m ≥ 1} r_L(2m) m^{−s} = 480 ζ(s) ζ(s − 7)`.
+The two lattices have the same Epstein zeta function. -/
+theorem LSeries_representationNumber_sixteen (hL : ZLattice.IsEven L)
+    (hU : ZLattice.IsUnimodular L) (hr : Module.finrank ℝ E = 16) {s : ℂ} (hs : 8 < s.re) :
+    LSeries (fun m => (ZLattice.representationNumber L (2 * m : ℝ) : ℂ)) s =
+      480 * (riemannZeta s * riemannZeta (s - 7)) := by
+  have hcoef : ∀ {m : ℕ}, m ≠ 0 →
+      (ZLattice.representationNumber L (2 * m : ℝ) : ℂ) =
+        ((480 : ℂ) • (fun n => (σ 7 n : ℂ))) m := by
+    intro m hm
+    rw [hL.representationNumber_two_mul_of_finrank_eq_sixteen hU hr hm]
+    simp [smul_eq_mul]
+  rw [LSeries_congr hcoef s, LSeries_smul, LSeries_sigma 7 (by norm_num; linarith)]
+  norm_num
+
+end LatticeLow
+
+/-- **The Epstein zeta function of the `E₈` root lattice** is `240 ζ(s) ζ(s − 3)`. -/
+theorem LSeries_representationNumber_E₈ {s : ℂ} (hs : 4 < s.re) :
+    LSeries (fun m =>
+        ((TauCeti.IntegralLattice.typeE₈RootLattice).representationNumber (2 * (m : ℚ)) : ℂ)) s =
+      240 * (riemannZeta s * riemannZeta (s - 3)) := by
+  have hcoef : ∀ {m : ℕ}, m ≠ 0 →
+      ((TauCeti.IntegralLattice.typeE₈RootLattice).representationNumber (2 * (m : ℚ)) : ℂ) =
+        ((240 : ℂ) • (fun n => (σ 3 n : ℂ))) m := by
+    intro m hm
+    rw [TauCeti.IntegralLattice.representationNumber_typeE₈RootLattice_two_mul hm]
+    simp [smul_eq_mul]
+  rw [LSeries_congr hcoef s, LSeries_smul, LSeries_sigma 3 (by norm_num; linarith)]
+  norm_num
 
 end TauTrack
