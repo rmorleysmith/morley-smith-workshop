@@ -1327,6 +1327,58 @@ corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: 
 `E₆` (`−3024E₄Δ` gives a formula for the coefficients of `E₄Δ`); the symmetrised form
 `60∑(2n − 3m)(n − 3m)σ₃(m)σ₃(n − m)`.
 
+### S27(c). The Fourier expansion of the completed Eisenstein series (`Zeros/EisensteinFourier.lean`, `Zeros/EisensteinConstantTerm.lean`, `Zeros/EisensteinFourierSeries.lean`, 17 Nov 2026)
+
+**Result** (`completedEisenstein_fourier`). For `z = x + iy` and `Re s > 1`:
+
+  `Λ(z, s) = 2ξ(2s)y^s + 2ξ(2s − 1)y^{1−s} + 8√y ∑_{m ≥ 1} m^{s−1/2} σ_{1−2s}(m) K_{s−1/2}(2πmy) cos(2πmx)`,
+
+with `ξ(s) = π^{−s/2}Γ(s/2)ζ(s)` (Mathlib's `completedRiemannZeta`), `σ_{1−2s}(m) = ∑_{d∣m} d^{1−2s}`
+and `K` the function of S27(b). The formula agrees with the published one (checked 17 Nov 2026
+against lecture notes found by search, arXiv 2303.02520, which normalise the series to have
+constant term `y^s + …`; ours is `2ξ(2s)` times theirs). No Fourier transform of
+`(x² + y²)^{−s}` is used.
+
+**Stage 1: a sum over pairs** (`EisensteinFourier.lean`). `Λ(z, s) = ∑_{(c, n) ∈ ℤ²} G(c, n)`
+(`hasSum_eisFourierCoeff`), where `G = eisFourierCoeff` is
+
+* `Γ(s)(πn²/y)^{−s}` for `c = 0`, `n ≠ 0`;
+* `√y·Γ(s − 1/2)(πyc²)^{−(s − 1/2)}` for `c ≠ 0`, `n = 0`;
+* `2√y(|n|/|c|)^{s−1/2}K_{s−1/2}(2πy|cn|)e^{−2πixcn}` for `c, n ≠ 0`.
+
+| Statement | Outline |
+|---|---|
+| For `t > 0`: `t^{s−1}(Θ_z(t) − 1) = ∑_{(c, n)} F_{c,n}(t)` (`hasSum_eisFourierFun`), with `F_{0,n} = t^{s−1}e^{−πtn²/y}` (`n ≠ 0`) and `F_{c,n} = t^{s−1}√(y/t)e^{−πtyc² − π(y/t)n²}e^{−2πixcn}` (`c ≠ 0`) | the terms `(0, d)` of `Θ_z` are kept; for each `c ≠ 0` the sum over `d` is replaced by its Poisson transform (`tsum_epsteinTheta_inner`, from S27(a)); the two families are summable over `ℤ²` and have the same sum over each row `c` |
+| `∫₀^∞ |t^{w−1}|e^{−at − b/t}dt ≤ e^{−r}(2/a)^{Re w}Γ(Re w)` if `r² ≤ ab` (`integral_norm_mellin_exp_le`) | `at + b/t ≥ (a/2)t + r` (`add_div_ge`: a quadratic in `t` with negative discriminant), then the Gamma integral |
+| `∑_{(c, n)} ∫₀^∞ |F_{c,n}| < ∞` (`integral_norm_eisFourierFun_le`, `summable_eisFourierBound`) | with `a = πyc²`, `b = πyn²`, `r = πy|cn|`: the integral is `≤ C|c|^{−(2σ−1)}e^{−πy|n|}`, a product of two summable sequences since `2σ − 1 > 1`; the row `c = 0` is `C|n|^{−2σ}` |
+| `Λ(z, s) = ∑_{(c, n)} ∫₀^∞ F_{c,n}` (`hasSum_integral_eisFourierFun`) | Mathlib's `hasSum_integral_of_summable_integral_norm` (sum and integral may be exchanged when the integrals of the norms are summable); `Λ` is the Mellin transform of `Θ_z − 1` for `Re s > 1` |
+| the values of the integrals (`integral_eisFourierFun`) | Gamma integrals for `c = 0` or `n = 0`; for `c, n ≠ 0` the formula `∫₀^∞ e^{−at − b/t}t^{ν−1}dt = 2(b/a)^{ν/2}K_ν(2√(ab))` of S27(b) with `ν = s − 1/2` |
+
+**Stage 2: the constant term** (`EisensteinConstantTerm.lean`).
+
+| Statement | Outline |
+|---|---|
+| `∑_{n ≠ 0} |n|^{−v} = 2ζ(v)` (`hasSum_int_natAbs_cpow`) | split `ℤ` into `n ≥ 0` and `n < 0` |
+| the pairs `(0, n)` sum to `2π^{−s}Γ(s)ζ(2s)y^s`; the pairs `(c, 0)` to `2π^{−(s−1/2)}Γ(s − 1/2)ζ(2s − 1)y^{1−s}` (`hasSum_eisFourierCoeff_zero_left`, `_zero_right`) | `(1/(An²))^w = A^{−w}|n|^{−2w}`; `√y·y^{−(s−1/2)} = y^{1−s}` |
+| `ξ(2w) = π^{−w}Γ(w)ζ(2w)` (`completedRiemannZeta_two_mul`) | Mathlib's `riemannZeta_def_of_ne_zero` and `Gammaℝ_def` |
+| `Λ = 2ξ(2s)y^s + 2ξ(2s − 1)y^{1−s} + ∑_{c, n ≠ 0} G(c, n)` (`completedEisenstein_eq_constantTerm_add`) | subtract the two families from the sum over all pairs |
+
+**Stage 3: divisor sums** (`EisensteinFourierSeries.lean`).
+
+| Statement | Outline |
+|---|---|
+| a sum over `ℤ²` of a function vanishing on the axes is the sum over `a, b ≥ 1` of the four terms `(±a, ±b)` (`tsum_int_prod_eq_tsum_pnat_prod`) | Mathlib's `tsum_int_eq_zero_add_tsum_pnat` in each variable |
+| the four terms add up to `8√y(b/a)^{s−1/2}K_{s−1/2}(2πyab)cos(2πxab)` (`eisFourierOsc_four`) | the phases are `e^{∓2πixab}`, twice each |
+| a sum over `(a, b)` is the sum over `m = ab` of the sum over factorisations (`tsum_pnat_prod_eq_tsum_divisorsAntidiagonal`) | Mathlib's `sigmaAntidiagonalEquivProd` (used there for Lambert series) |
+| `∑_{ab = m}(b/a)^{ν} = m^{ν}∑_{d∣m}d^{−2ν}` (`sum_eisFourierPair`) | `b/a = m/a²` |
+
+**Not proved.** The expansion for `Re s ≤ 1` (each term on the right is entire in `s` and the
+series converges for every `s`, so the identity extends by the identity theorem once the
+series is shown to be holomorphic in `s`; this needs a bound for `K_ν(x)` uniform in `ν` on
+compact sets); the functional equation read off from the expansion (`K_{−ν} = K_ν` and
+`m^{ν}σ_{−2ν}(m) = m^{−ν}σ_{2ν}(m)` exchange `s` and `1 − s` term by term); moderate growth as
+`y → ∞`; Kronecker's limit formula (S27(d)).
+
 ### S27(b), first part. The Bessel function `K_ν` (`Zeros/BesselK.lean`, 17 Nov 2026)
 
 **Definition.** For `x > 0` and complex `ν`: `K_ν(x) = ½∫₀^∞ e^{−(x/2)(t + 1/t)} t^{ν−1} dt`
@@ -1347,18 +1399,7 @@ variable `t = e^u`.
 **Not proved.** The differential equation `x²K″ + xK′ = (x² + ν²)K`; the recurrences;
 `K_ν(x) > 0` for real `ν`; the asymptotics for general `ν`.
 
-**Plan for S27(c), the Fourier expansion** (derived here, not yet checked against a source or
-proved). No Fourier transform of `(x² + y²)^{−s}` is needed: `tsum_epsteinTheta_inner`
-(`EisensteinTheta.lean`) already gives, for each `c`,
-`∑_d e^{−πtQ_z(c, d)} = √(y/t)∑_n e^{−πtyc² − π(y/t)n² − 2πixcn}`, which is a Fourier series in
-`x`. Keep the terms `c = 0` as they are and apply this to `c ≠ 0`; the Mellin transform in `t`
-of the term `(c, n)`, `n ≠ 0`, is `2√y(|n|/|c|)^{s−1/2}K_{s−1/2}(2πy|cn|)` by
-`mellin_exp_neg_add_div`. Collecting `|cn| = m`:
-
-  `Λ(z, s) = 2ξ(2s)y^s + 2ξ(2s − 1)y^{1−s} + 8√y ∑_{m ≥ 1} m^{s−1/2}σ_{1−2s}(m)K_{s−1/2}(2πmy)cos(2πmx)`,
-
-with `ξ(s) = π^{−s/2}Γ(s/2)ζ(s)` (Mathlib's `completedRiemannZeta`). What remains to be done is
-the exchange of the sum over `(c, n)` with the Mellin integral.
+The Fourier expansion that uses this function is the next section above (S27(c)).
 
 ### S27(a). Continuation and functional equation of `E*(z, s)`; the values at `s = 0` and the residue at `s = 1` (`Zeros/EisensteinTheta.lean`, `Zeros/EisensteinFE.lean`, `Zeros/EisensteinValues.lean`, 17 Nov 2026)
 
