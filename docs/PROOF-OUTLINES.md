@@ -1357,6 +1357,12 @@ The triangle with vertices `i`, `ρ`, `∞` in the upper half-plane has sides `R
 | The reflections satisfy the Coxeter relations of the matrix `m₁₂ = 2`, `m₂₃ = 3`, `m₁₃ = ∞` (`isLiftable_reflections`), so the Coxeter group of that matrix (Mathlib's `CoxeterMatrix.Group`) acts on `ℍ` with the `i`-th generator acting as `σᵢ` (`triangleAction`, `triangleAction_simple`) | the universal property of a Coxeter group (Mathlib's `CoxeterSystem.lift`) |
 | Every `γ ∈ SL(2, ℤ)` acts on `ℍ` as some element of the Coxeter group (`exists_triangleAction_eq_smul`) | `S` and `T` generate `SL(2, ℤ)` (Mathlib) and each is a product of two reflections |
 
+**Overlap, found after this was written (scan of 17 Nov 2026).** TauCeti's
+`Analysis/Complex/Fuchsian/LevelOne/TriangleGroup.lean` already has the triangle, its angles, the
+products of reflections in consecutive sides and `PSL(2, ℤ) ≅ Δ(3, 2, ∞)`; its `LevelOne/Basic.lean`
+has the covolume `π/3`. What this file adds is the link to Mathlib's Coxeter groups. The items
+below are therefore to be taken from TauCeti where it has them.
+
 **Not proved.** That the action of the Coxeter group is faithful and that the triangle is a
 fundamental domain for it (then the Coxeter group is `PGL(2, ℤ)` and `PSL(2, ℤ)` is its
 subgroup of index two of products of an even number of reflections); the orbifold Euler
