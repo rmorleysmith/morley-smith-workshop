@@ -1327,6 +1327,73 @@ corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: 
 `E₆` (`−3024E₄Δ` gives a formula for the coefficients of `E₄Δ`); the symmetrised form
 `60∑(2n − 3m)(n − 3m)σ₃(m)σ₃(n − m)`.
 
+### S27(a). Continuation and functional equation of `E*(z, s)`; the values at `s = 0` and the residue at `s = 1` (`Zeros/EisensteinTheta.lean`, `Zeros/EisensteinFE.lean`, `Zeros/EisensteinValues.lean`, 17 Nov 2026)
+
+**Result.** For every `z` in the upper half-plane there is a function `Λ(z, s)` of `s ∈ ℂ`
+(`completedEisenstein`) with
+
+* `Λ(z, s) = π^{−s} Γ(s) E*(z, s)` for `Re s > 1` (`completedEisenstein_eq`);
+* **`Λ(z, 1 − s) = Λ(z, s)`** (`completedEisenstein_one_sub`);
+* `Λ(z, s) + 1/s + 1/(1 − s)` entire (`completedEisenstein_eq_sub`,
+  `differentiable_completedEisenstein₀`);
+* `Λ(γz, s) = Λ(z, s)` for `γ ∈ SL(2, ℤ)`, every `s` (`completedEisenstein_smul`).
+
+`E*(z, s)` itself continues to `ℂ` (`eisensteinCont`), holomorphic for `s ≠ 1`
+(`differentiableAt_eisensteinCont`), equal to `realEisenstein` for real `s > 1`
+(`eisensteinCont_ofReal`), with **residue `π` at `s = 1`** (`tendsto_eisensteinCont_residue`) and
+**`E*(z, 0) = −1`** (`eisensteinCont_zero`), both for every `z`. No Bessel function is used.
+
+Here `E*(z, s) = ∑_{(c, d) ≠ 0} Q_z(c, d)^{−s}` with `Q_z(c, d) = |cz + d|²/y`, a positive
+definite binary form of determinant `1` (`epsteinForm`, `epsteinTerm_eq_rpow`).
+
+**The theta function** (`EisensteinTheta.lean`). `Θ_z(t) = ∑_{(c, d) ∈ ℤ²} e^{−πtQ_z(c, d)}`
+(`epsteinTheta`).
+
+| Statement | Outline |
+|---|---|
+| The series converges for `t > 0` (`summable_epsteinTheta_term`) | `e^{−u} ≤ 2/u²`, so a term with `(c, d) ≠ 0` is `≤ (2/(πt)²)·Q_z(c, d)^{−2}`, the term of `E*(z, 2)`, which converges (`RealEisenstein.lean`) |
+| `Θ_z(t) − 1 ≤ e^{−πm(t − 1)}(Θ_z(1) − 1)` for `t ≥ 1`, `m = r(z)²/y` (`epsteinTheta_sub_one_le`) | `Q_z ≥ m` on nonzero vectors (Mathlib's `r(z)‖(c, d)‖ ≤ |cz + d|`); compare term by term |
+| `Θ_z` is continuous on `t > 0` (`continuousOn_epsteinTheta`) | on `t ≥ a` the terms are bounded by those at `t = a` |
+| `∑_n e^{−πan² + 2πivn} = a^{−1/2}∑_m e^{−π(m − v)²/a}` (`tsum_gauss_phase`) | Mathlib's `Complex.tsum_exp_neg_quadratic` (Poisson summation for a Gaussian) with `b = iv` |
+| Poisson in `d` for fixed `c`: `∑_d e^{−πtQ_z(c, d)} = √(y/t)·∑_n K(c, n)`, `K(c, n) = e^{−πtyc² − π(y/t)n² − 2πixcn}` (`tsum_epsteinTheta_inner`, `thetaKernel`) | `Q_z(c, d) = (cx + d)²/y + c²y`; the formula above read from right to left with `a = y/t`, `v = −cx` |
+| Poisson in `c` for fixed `n`: `∑_c K(c, n) = (ty)^{−1/2}·∑_m e^{−πQ_z(n, m)/t}` (`tsum_thetaKernel_outer`) | the same formula with `a = ty`, `v = −nx` |
+| **`Θ_z(1/t) = tΘ_z(t)`** (`epsteinTheta_inv`) | write `Θ_z(t) = ∑_c∑_d`, apply the first step, exchange `∑_c∑_n = ∑_n∑_c` (`K` is absolutely summable on `ℤ²`: a product of two Gaussians), apply the second step; the constants are `√(y/t)/√(ty) = 1/t` |
+| `Θ_{γz} = Θ_z` (`epsteinTheta_smul`) | `Q_{γz}(c, d) = Q_z((c, d)γ)`, from the same statement for the terms of `E*` |
+
+**The functional equation** (`EisensteinFE.lean`).
+
+| Statement | Outline |
+|---|---|
+| `∫₀^∞ (Θ_z(t) − 1)t^{s−1}dt = π^{−s}Γ(s)E*(z, s)` for `Re s > 1` (`mellin_epsteinTheta_sub_one`) | Mathlib's `hasSum_mellin_pi_mul` (Mellin transform of a sum of exponentials, term by term), with coefficient `0` at `(0, 0)` and `1` elsewhere |
+| `Θ_z` is a `WeakFEPair` with `f = g = Θ_z`, weight `1`, root number `1`, constants `f₀ = g₀ = 1` (`eisensteinFEPair`) | the three inputs are continuity, the inversion, and the decay of `Θ_z − 1` faster than any power (`isBigO_epsteinTheta_sub_one`) |
+| `Λ`, its functional equation, its poles and residues | Mathlib's `WeakFEPair.Λ`, `functional_equation`, `differentiable_Λ₀`, `Λ_residue_k`, `Λ_residue_zero`: Riemann's splitting of the Mellin integral at `t = 1`, done once for all such pairs |
+| `E*(z, s) := π^s(Λ₀(s)/Γ(s) − 1/Γ(s + 1) − 1/((1 − s)Γ(s)))` is `π^sΛ(z, s)/Γ(s)` for `s ≠ 0` and is holomorphic for `s ≠ 1` (`eisensteinCont_eq_completed`, `differentiableAt_eisensteinCont`) | `1/Γ` is entire and `1/(sΓ(s)) = 1/Γ(s + 1)`, so the pole of `Λ` at `0` is cancelled |
+| `E*(z, 0) = −1` | `1/Γ(0) = 0`, `Γ(1) = 1` |
+| residue `π` at `s = 1` | `(s − 1)E*(z, s) = π^s((s − 1)(Λ₀/Γ − 1/Γ(s + 1)) + 1/Γ(s))`, continuous, value `π` at `s = 1` |
+
+**At `i` and `ρ`** (`EisensteinValues.lean`). An identity for real `s > 1` between `E*(z, s)` and
+a function holomorphic on `s ≠ 1` holds for all `s ≠ 1` (`eisensteinCont_eq_of_ofReal`; the
+identity theorem on the connected set `ℂ ∖ {1}`). So
+
+* `E*(i, s) = 4ζ(s)L(s, χ₄)` and `E*(ρ, s) = 6(√3/2)^sζ(s)L(s, χ₋₃)` for every `s ≠ 1`
+  (`eisensteinCont_I`, `eisensteinCont_ρ`);
+* `s = 0`: **`L(0, χ₄) = 1/2`, `L(0, χ₋₃) = 1/3`** (`LFunction_chiFour_zero`,
+  `LFunction_chiThree_zero`), from `E*(z, 0) = −1` and `ζ(0) = −1/2`. These are `2h/w` for
+  `ℚ(i)` and `ℚ(√−3)`;
+* residue at `1`: `L(1, χ₄) = π/4`, `L(1, χ₋₃) = π/(3√3)` (`LFunction_chiFour_one_of_residue`,
+  `LFunction_chiThree_one_of_residue`), a second proof of the values of `ClassNumberValues.lean`;
+* the functional equation of `ζ(s)L(s, χ₄) = ζ_{ℚ(i)}(s)`: `π^{−s}Γ(s)ζ(s)L(s, χ₄)` is invariant
+  under `s ↦ 1 − s` (`completed_zeta_mul_chiFour_one_sub`).
+
+The statement "the residue of `E*(z, s)` at `s = 1` does not depend on `z`" is the analytic class
+number formula for the two fields, read at the points `i` and `ρ`.
+
+**Not proved.** That the continued `E*(·, s)` is an eigenfunction of `y²Δ` for every `s`
+(proved only for real `s > 1`); the Fourier expansion in `x` (S27(b), (c)); Kronecker's limit
+formula, the constant term at `s = 1` (S27(d)); the general statement
+`E*(z_Q, s) = w·(√|D|/2)^s·ζ_K(s)` at a CM point for class number one, and the sum over the
+class group otherwise.
+
 ### S25(b), application. Ramanujan's formula `ζ(s)ζ(s−α)ζ(s−β)ζ(s−α−β) = ζ(2s−α−β)∑σ_α(n)σ_β(n)n^{−s}` (`Dedekind/Ramanujan.lean`, 17 Nov 2026)
 
 For complex `α, β` and `Re s, Re(s − α), Re(s − β), Re(s − α − β) > 1`

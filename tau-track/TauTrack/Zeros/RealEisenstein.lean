@@ -28,8 +28,8 @@ Each term is an eigenfunction of the hyperbolic Laplacian with eigenvalue `s (s 
 (`EisensteinTerm.lean`). `E*(i, s) = 4 ζ(s) L(s, χ₋₄)` is in `TwoSquares.lean` and
 `E*(ρ, s) = 6 (√3/2)^s ζ(s) L(s, χ₋₃)` in `EisensteinLattice.lean`. That the series can be
 differentiated term by term, so that `E*(·, s)` itself is an eigenfunction, is in
-`EisensteinLaplace.lean`; the sum over coprime pairs is in `CoprimeEisenstein.lean`. Not proved:
-the functional equation `s ↔ 1 − s`.
+`EisensteinLaplace.lean`; the sum over coprime pairs is in `CoprimeEisenstein.lean`. The
+continuation to complex `s` and the functional equation `s ↔ 1 − s` are in `EisensteinFE.lean`.
 -/
 
 @[expose] public section
