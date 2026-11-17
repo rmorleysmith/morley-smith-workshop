@@ -1327,6 +1327,41 @@ corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: 
 `E₆` (`−3024E₄Δ` gives a formula for the coefficients of `E₄Δ`); the symmetrised form
 `60∑(2n − 3m)(n − 3m)σ₃(m)σ₃(n − m)`.
 
+### S31(b). The Hodge structure on the parabolic cohomology of `SL(2, ℤ)` (`Cohomology/PeriodConj.lean`, `Cohomology/PeriodConjPoly.lean`, `Cohomology/HodgeStructure.lean`, 17 Nov 2026)
+
+**Result** (`parabolicHodgeStructure`). For `w` even and positive, `k = w + 2`: the parabolic
+cohomology `H¹_par(SL(2, ℤ), V_w ⊗ ℂ)`, in the model `W_w ⧸ ⟨X^w − Y^w⟩` (period polynomials
+modulo the Eisenstein line, `parabolicH1Equiv`), with the conjugation "conjugate the
+coefficients", is a **pure Hodge structure of weight `k − 1`** in TauCeti's sense
+(`TauCeti.Hodge.HodgeStructureOn`). Its filtration is `F^p = everything` for `p ≤ 0`,
+`F^p = H^{k−1,0}` for `1 ≤ p ≤ k − 1`, `F^p = 0` beyond, where `H^{k−1,0}` (`hodgeF`) is the
+set of classes of the period polynomials `r_f`, `f ∈ S_k`. So the Hodge types are `(k − 1, 0)`
+and `(0, k − 1)`, and `dim H^{k−1,0} = dim S_k` (`finrank_hodgeF`). This is the Hodge
+realisation of the cusp forms of weight `k`; for `k = 12` it is the Hodge structure of `Δ`, of
+weight `11` and rank `2`.
+
+`r_f(X, Y) = ∫₀^{i∞} f(τ)(X − τY)^w dτ` is TauCeti's `periodPolynomial`;
+`f^c(τ) = conj f(−conj τ)` is TauCeti's `CuspForm.conj` (`conjForm`).
+
+| Statement | Outline |
+|---|---|
+| `conj Λ(f, n + 1) = Λ(f^c, n + 1)` (`conj_Λ_natCast_add_one`) | `Λ(f, s)` is the Mellin transform of `t ↦ f(it)` (Mathlib), and `f^c(it) = conj f(it)` because `−conj(it) = it` |
+| `conj ρ_n(f) = (−1)^{n+1} ρ_n(f^c)` for the periods `ρ_n(f) = ∫₀^{i∞} f(τ)τⁿ dτ` (`conj_cuspIntegral_mul_pow`) | `ρ_n(f) = i^{n+1}Λ(f, n + 1)` (TauCeti) |
+| `conj r_f(x, 1) = −r_{f^c}(−x, 1)` for `x` real (`conj_eval_periodPolynomial`) | `r_f(x, 1) = ∑_j (w choose j)(−x)^{w−j}ρ_j(f)` (TauCeti's binomial expansion); the signs `(−1)^{w−j}(−1)^{j+1} = −1` since `w` is even |
+| Conjugation of coefficients `binaryConj` is a conjugate-linear involution of the binary forms of degree `w`, commutes with integer substitutions and preserves `W_w` (`binaryConj_binaryFormRep`, `binaryConj_mem_periodPolynomials`) | two ring homomorphisms of polynomials that agree on constants and variables are equal; integers are fixed by conjugation |
+| A form of degree `w` is determined by its values at `(x, 1)`, `x` real (`eq_of_eval_real`) | dehomogenise (`dehom_injOn`, from `Parabolic.lean`); a polynomial with infinitely many prescribed values |
+| **`conj(r_f) = −r_{f^c} ∣ ε`**, `ε = diag(−1, 1)` (`binaryConj_periodPolynomial`) | the two previous rows |
+| On `W_w ⧸ ⟨X^w − Y^w⟩` conjugation is well defined (`parabolicConjugation`) | `X^w − Y^w` has real coefficients; TauCeti's `Conjugation.restrict`, `Conjugation.quotient` |
+| The conjugate of the class of `r_f` is the image of `(−f^c, f^c)` under the Eichler–Shimura isomorphism `(f, g) ↦ [r_f⁺ + r_g⁻]` (`parabolicConjugation_diag`) | `−r ∣ ε = −r⁺ + r⁻` |
+| `H^{k−1,0}` and its conjugate are complementary (`isCompl_hodgeF`, `conj_hodgeF`) | they are the images of the diagonal `{(f, f)}` and the antidiagonal `{(−g, g)}` of `S_k × S_k`, which are complementary; `f ↦ f^c` is a bijection of `S_k` |
+
+**Not proved.** That the conjugation corresponds, under `parabolicH1Equiv`, to conjugating the
+values of cocycles (clear, not written); that its fixed points are `H¹_par(SL(2, ℤ), V_w ⊗ ℝ)`,
+and the integral structure `H¹_par(SL(2, ℤ), V_w)`; a polarization (the pairing of period
+polynomials and its relation to the Petersson product, Haberland's formula); compatibility
+with Hecke operators (the Hodge structure of one eigenform, e.g. of `Δ` alone); the `ℓ`-adic
+realisation.
+
 ### S33(c). Fifths and octaves: the Pythagorean comma (`Tones/Comma.lean`, 17 Nov 2026)
 
 A pure fifth is the ratio `3/2`, an octave is `2`.
