@@ -229,20 +229,37 @@ theorem summable_thetaKernel {a b : ℝ} (ha : 0 < a) (hb : 0 < b) (w : ℝ) :
   simp only [Function.uncurry, thetaKernel, norm_mul, Complex.norm_exp, Complex.ofReal_re]
   simp
 
+theorem epsteinForm_zero_left (z : ℍ) (n : ℤ) : epsteinForm z ![0, n] = (n : ℝ) ^ 2 / z.im := by
+  rw [epsteinForm_eq]
+  simp
+
+/-- The terms of `Θ_z(t)`, indexed by `ℤ × ℤ`, are summable. -/
+theorem summable_cexp_epsteinForm_prod (z : ℍ) {t : ℝ} (ht : 0 < t) :
+    Summable fun p : ℤ × ℤ => Complex.exp ((-π * epsteinForm z ![p.1, p.2] * t : ℝ)) := by
+  have h' : Summable fun p : ℤ × ℤ => Real.exp (-π * epsteinForm z ![p.1, p.2] * t) :=
+    (finTwoArrowEquiv ℤ).symm.summable_iff.mpr (summable_epsteinTheta_term z ht)
+  simpa only [Complex.ofReal_exp] using (Complex.hasSum_ofReal.mpr h'.hasSum).summable
+
+/-- `Θ_z(t)` as a sum over `ℤ × ℤ`. -/
+theorem hasSum_cexp_epsteinForm_prod (z : ℍ) {t : ℝ} (ht : 0 < t) :
+    HasSum (fun p : ℤ × ℤ => Complex.exp ((-π * epsteinForm z ![p.1, p.2] * t : ℝ)))
+      (epsteinTheta z t : ℂ) := by
+  have hs := summable_cexp_epsteinForm_prod z ht
+  have e : (epsteinTheta z t : ℂ) =
+      ∑' p : ℤ × ℤ, Complex.exp ((-π * epsteinForm z ![p.1, p.2] * t : ℝ)) := by
+    rw [epsteinTheta, Complex.ofReal_tsum, ← (finTwoArrowEquiv ℤ).symm.tsum_eq]
+    refine tsum_congr fun p => ?_
+    rw [Complex.ofReal_exp]
+    rfl
+  rw [e]
+  exact hs.hasSum
+
 /-- `Θ_z(t)` as an iterated sum over `c` and `d`. -/
 theorem epsteinTheta_eq_tsum_tsum (z : ℍ) {t : ℝ} (ht : 0 < t) :
     (epsteinTheta z t : ℂ) =
       ∑' c : ℤ, ∑' d : ℤ, Complex.exp ((-π * epsteinForm z ![c, d] * t : ℝ)) := by
-  have h' : Summable fun p : ℤ × ℤ => Real.exp (-π * epsteinForm z ![p.1, p.2] * t) :=
-    (finTwoArrowEquiv ℤ).symm.summable_iff.mpr (summable_epsteinTheta_term z ht)
-  have hs : Summable fun p : ℤ × ℤ =>
-      Complex.exp ((-π * epsteinForm z ![p.1, p.2] * t : ℝ)) := by
-    simpa only [Complex.ofReal_exp] using (Complex.hasSum_ofReal.mpr h'.hasSum).summable
-  rw [← hs.tsum_prod, epsteinTheta, Complex.ofReal_tsum,
-    ← (finTwoArrowEquiv ℤ).symm.tsum_eq]
-  refine tsum_congr fun p => ?_
-  rw [Complex.ofReal_exp]
-  rfl
+  rw [← (summable_cexp_epsteinForm_prod z ht).tsum_prod]
+  exact (hasSum_cexp_epsteinForm_prod z ht).tsum_eq.symm
 
 /-- Poisson summation in `d`, for fixed `c`. -/
 theorem tsum_epsteinTheta_inner (z : ℍ) {t : ℝ} (ht : 0 < t) (c : ℤ) :
