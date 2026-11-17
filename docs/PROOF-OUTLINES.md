@@ -1327,6 +1327,26 @@ corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: 
 `E₆` (`−3024E₄Δ` gives a formula for the coefficients of `E₄Δ`); the symmetrised form
 `60∑(2n − 3m)(n − 3m)σ₃(m)σ₃(n − m)`.
 
+### S30(a). The modular orbifold as a triangle: three reflections and the `(2, 3, ∞)` Coxeter group (`Orbifold/Triangle.lean`, 17 Nov 2026)
+
+The triangle with vertices `i`, `ρ`, `∞` in the upper half-plane has sides `Re z = 0`, `|z| = 1`,
+`Re z = −1/2` and angles `π/2`, `π/3`, `0`; two copies make the standard fundamental domain of
+`SL(2, ℤ)`. The reflections in its sides are `σ₁(z) = −z̄`, `σ₂(z) = 1/z̄`, `σ₃(z) = −1 − z̄`
+(anti-holomorphic maps of `ℍ`).
+
+| Statement | Outline |
+|---|---|
+| The mirrors are the three sides (`refl₁_eq_self_iff`, `refl₂_eq_self_iff`, `refl₃_eq_self_iff`) | compare real parts; `1/z̄ = z ⟺ z z̄ = 1` |
+| `σ₁σ₂ = S`, `σ₁σ₃ = T`, `σ₂σ₃ = ST` as maps of `ℍ` (`refl₁_refl₂`, `refl₁_refl₃`, `refl₂_refl₃`) | `−conj(1/z̄) = −1/z`; `−conj(−1 − z̄) = z + 1` |
+| `(σ₁σ₂)² = 1`, `(σ₂σ₃)³ = 1` (`σ₁_mul_σ₂_sq`, `σ₂_mul_σ₃_cube`) | `w ↦ −1/(w + 1)` applied three times is the identity |
+| The reflections satisfy the Coxeter relations of the matrix `m₁₂ = 2`, `m₂₃ = 3`, `m₁₃ = ∞` (`isLiftable_reflections`), so the Coxeter group of that matrix (Mathlib's `CoxeterMatrix.Group`) acts on `ℍ` with the `i`-th generator acting as `σᵢ` (`triangleAction`, `triangleAction_simple`) | the universal property of a Coxeter group (Mathlib's `CoxeterSystem.lift`) |
+| Every `γ ∈ SL(2, ℤ)` acts on `ℍ` as some element of the Coxeter group (`exists_triangleAction_eq_smul`) | `S` and `T` generate `SL(2, ℤ)` (Mathlib) and each is a product of two reflections |
+
+**Not proved.** That the action of the Coxeter group is faithful and that the triangle is a
+fundamental domain for it (then the Coxeter group is `PGL(2, ℤ)` and `PSL(2, ℤ)` is its
+subgroup of index two of products of an even number of reflections); the orbifold Euler
+characteristic `1/2 + 1/3 − 1 = −1/6` and Gauss–Bonnet (area `π/3`).
+
 ### S27(c). The Fourier expansion of the completed Eisenstein series (`Zeros/EisensteinFourier.lean`, `Zeros/EisensteinConstantTerm.lean`, `Zeros/EisensteinFourierSeries.lean`, 17 Nov 2026)
 
 **Result** (`completedEisenstein_fourier`). For `z = x + iy` and `Re s > 1`:
