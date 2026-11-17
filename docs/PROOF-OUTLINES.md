@@ -3,6 +3,11 @@
 One short outline per formal result, so the machinery can be followed without reading Lean.
 Private. Newest track first.
 
+**"Not proved" lists.** Each result ends with what a reader might assume it covers but it does
+not. The list is scoped to that result, not to the roadmap. From 17 Nov 2026 each item carries a
+tag: `[S31(b)]` and the like for a roadmap row in `ROADMAP.md`, or `[not on the roadmap]`.
+Earlier lists are untagged.
+
 ## Siegel track (`tau-track/TauTrack/Siegel/`)
 
 ### S1. The symplectic group acts on the Siegel upper half-space (`Basic.lean`, 11 Nov 2026)
@@ -1436,12 +1441,55 @@ numbers `h^{11,0} = h^{0,11} = 1`, and `Tₙ = τ(n)`.
 | `Tₙ = τ(n)` on `S₁₂` (`heckeTCuspLevelOne_twelve`) | `dim S₁₂ = 1` (TauCeti's dimension formula), `Tₙ Δ = τ(n) Δ` (`RamanujanTau/Basic.lean`) |
 | **`dim H¹_par(SL(2, ℤ), V₁₀) = 2`, `Tₙ = τ(n)` on it, Hodge numbers `(1, 1)`** (`finrank_parabolic_ten`, `heckeParabolic_ten`, `hodgeNumber_ten`) | the rows above at `w = 10` |
 
-**Not proved.** That a normalised eigenform has real coefficients (true at level one; needed
-to apply `isSubstructure_eigenPlane` beyond `Δ`); that `H¹_par` is the direct sum of the planes
-of the eigenforms (TauCeti has an eigenbasis at level one; the sum decomposition is not written
-here); the polarization; the real and integral structures; the `ℓ`-adic realisation and the
-Galois action, which is what turns "`Tₙ = τ(n)` on a rank-two Hodge structure" into
-"`tr(Frob_p) = τ(p)`".
+**Not proved.**
+- That a normalised eigenform has real coefficients (true at level one; needed to apply
+  `isSubstructure_eigenPlane` beyond `Δ`). `[not on the roadmap]`
+- That `H¹_par` is the direct sum of the planes of the eigenforms (TauCeti has an eigenbasis at
+  level one; the sum decomposition is not written here). `[S31(b)]`
+- The polarization. `[S31(b)]`, blocked: see the next section.
+- The `ℓ`-adic realisation and the Galois action, which is what turns "`Tₙ = τ(n)` on a rank-two
+  Hodge structure" into "`tr(Frob_p) = τ(p)`". `[S31(c)]`, statements only.
+
+### S31(b), continued. The integral structure: the lattice `H¹_par(SL(2, ℤ), V_w)` (`Cohomology/IntegralStructure.lean`, 17 Nov 2026)
+
+**Results.** The lattice is `L_w = W_w(ℤ) ⧸ ℤ(X^w − Y^w)`: period polynomials with integer
+coefficients modulo the Eisenstein one. Extending coefficients gives a map
+`L_w → W_w(ℂ) ⧸ ℂ(X^w − Y^w)` which is a base change (`isBaseChange_latticeMap`): the complex
+cohomology is `ℂ ⊗_ℤ L_w`. The conjugation defined by the lattice is conjugation of
+coefficients (`latticeConjugation_eq`), so the Hodge structure of the previous sections is an
+**integral Hodge structure** in TauCeti's sense (`parabolicIntegralHodgeStructure :
+HodgeStructure (isBaseChange_latticeMap hw) (w + 1)`). `L_w` is free of rank `2 dim S_k`
+(`free_parabolicLattice`, `finrank_parabolicLattice_eq`); for `w = 10` the rank is 2.
+
+| Statement | Outline |
+|---|---|
+| A linear map sending a basis to a basis is a base change (`isBaseChange_of_basis`); so is `f × f` (`isBaseChange_prodMap_of_basis`) | compare with the basis `1 ⊗ bᵢ` of the tensor product |
+| Binary forms: `V_w(ℂ) = ℂ ⊗ V_w(ℤ)` (`isBaseChange_coeffMap`) | monomial bases (TauCeti's `binaryFormMonomialBasis`) |
+| Extending coefficients commutes with the action of integer matrices (`coeffMap_binaryFormRep`) | both sides are ring maps on polynomials; compare on constants and variables |
+| `W_w` is the kernel of `P ↦ (P + P∣S, P + P∣U + P∣U²)` (`ker_periodRelMap`) | TauCeti's `mem_periodPolynomials_iff` |
+| **`W_w(ℂ) = ℂ ⊗ W_w(ℤ)`** (`isBaseChange_periodSpaceMap`) | kernels commute with flat base change (Mathlib's `IsBaseChange.of_left_exact`; `ℂ` is flat over `ℤ`, being torsion-free) |
+| **`W_w(ℂ) ⧸ ℂe = ℂ ⊗ (W_w(ℤ) ⧸ ℤe)`**, `e = X^w − Y^w` (`isBaseChange_latticeMap`) | cokernels commute with base change (Mathlib's `IsBaseChange.of_right_exact`), applied to `ℤ → W_w(ℤ) → L_w → 0` |
+| The lattice conjugation is conjugation of coefficients (`latticeConjugation_eq`) | TauCeti's `latticeConj_unique`: a conjugate-linear map fixing the lattice; integer coefficients are fixed |
+| `L_w` is torsion-free (`isTorsionFree_parabolicLattice`) | if `nP = m e`, compare coefficients of `X^w`: `m = n c`, so `P = c e` (`e` is primitive; needs `w ≠ 0`) |
+| `L_w` is free, of rank `dim_ℂ = 2 dim S_k` (`free_parabolicLattice`, `finrank_parabolicLattice_eq`, `finrank_parabolicLattice_ten`) | finitely generated and torsion-free over `ℤ`; rank is preserved by base change |
+
+**Not proved.**
+- That `Tₙ` preserves the lattice (so that its characteristic polynomial has integer
+  coefficients). Popa–Zagier's elements exist over `ℤ` in TauCeti (`exists_periodRelation`),
+  but TauCeti has no lemma for changing their coefficient ring; that transfer is the missing
+  step. `[S31(b)]`
+- That `L_w` is `H¹_par(SL(2, ℤ), V_w(ℤ))` computed with integral cocycles (over `ℤ` the map
+  from period polynomials to cohomology need not be an isomorphism: the workshop's
+  `parabolicH1Equiv` is over a field). `L_w` is a lattice in the right complex space; whether
+  it is the image of integral cohomology is not addressed. `[S31(b)]`
+- **The polarization.** TauCeti's `Polarization` needs an integral bilinear form on `L_w` with
+  the Hodge–Riemann relations. The form is the pairing of period polynomials; the relations
+  are Haberland's formula (pairing of `r_f`, `r_g` = Petersson product up to a constant). Its
+  proof integrates over the fundamental domain with Stokes' theorem. Searched 17 Nov 2026: no
+  Haberland formula in TauCeti or Mathlib, and no Stokes or Green theorem for a region like the
+  fundamental domain (Mathlib has the divergence theorem on boxes only). `[S31(b)]`, **blocked**
+  on that analysis; the algebraic half (the `SL₂`-invariant pairing on binary forms and on
+  `L_w`) can be done without it.
 
 ### S33(c). Fifths and octaves: the Pythagorean comma (`Tones/Comma.lean`, 17 Nov 2026)
 
