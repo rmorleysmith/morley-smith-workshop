@@ -1327,6 +1327,21 @@ corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: 
 `E₆` (`−3024E₄Δ` gives a formula for the coefficients of `E₄Δ`); the symmetrised form
 `60∑(2n − 3m)(n − 3m)σ₃(m)σ₃(n − m)`.
 
+### S33(c). Fifths and octaves: the Pythagorean comma (`Tones/Comma.lean`, 17 Nov 2026)
+
+A pure fifth is the ratio `3/2`, an octave is `2`.
+
+| Statement | Outline |
+|---|---|
+| `3^m ≠ 2^n` for `m > 0` (`three_pow_ne_two_pow`) | one side is odd, the other even (or `1`) |
+| `log₂ 3` is irrational (`irrational_logb_two_three`) | `log₂ 3 = a/b` gives `3^{|b|} = 2^{|a|}` |
+| twelve fifths over seven octaves is `3¹²/2¹⁹ = 531441/524288`, between `1` and `74/73` (`pythagorean_comma`, `pythagorean_comma_bounds`) | arithmetic |
+| `(2^{7/12})¹² = 2⁷` and `2^{7/12} < 3/2 < 2^{7/12}(1 + 1/800)` (`tempered_fifth_pow`, `tempered_fifth_lt`, `pure_fifth_lt`) | compare twelfth powers |
+| fifty-three fifths over thirty-one octaves lies between `1` and `1.0021` (`mercator_comma_bounds`) | arithmetic |
+| `2^{k/N} ≠ 3/2` for all `k`, `N > 0`: no equal temperament contains a pure fifth (`equal_temperament_fifth_ne`) | the `N`-th power gives `3^N = 2^{k+N}` |
+
+Not proved: that `7/12` and `31/53` are convergents of the continued fraction of `log₂(3/2)`.
+
 ### S30(a). The modular orbifold as a triangle: three reflections and the `(2, 3, ∞)` Coxeter group (`Orbifold/Triangle.lean`, 17 Nov 2026)
 
 The triangle with vertices `i`, `ρ`, `∞` in the upper half-plane has sides `Re z = 0`, `|z| = 1`,
