@@ -1411,9 +1411,37 @@ weight `11` and rank `2`.
 **Not proved.** That the conjugation corresponds, under `parabolicH1Equiv`, to conjugating the
 values of cocycles (clear, not written); that its fixed points are `H¹_par(SL(2, ℤ), V_w ⊗ ℝ)`,
 and the integral structure `H¹_par(SL(2, ℤ), V_w)`; a polarization (the pairing of period
-polynomials and its relation to the Petersson product, Haberland's formula); compatibility
-with Hecke operators (the Hodge structure of one eigenform, e.g. of `Δ` alone); the `ℓ`-adic
-realisation.
+polynomials and its relation to the Petersson product, Haberland's formula); the `ℓ`-adic
+realisation. (Compatibility with Hecke operators: done, next section.)
+
+### S31(b), continued. Hecke operators on the Hodge structure; the Hodge realisation of `Δ` (`Cohomology/HodgeHecke.lean`, 17 Nov 2026)
+
+**Results.** `Tₙ` acts on `H¹_par(SL(2, ℤ), V_w ⊗ ℂ)` and is an endomorphism of its Hodge
+structure (`isMorphism_heckeParabolic`, TauCeti's `HodgeStructureOn.IsMorphism`). Each
+eigenform with real coefficients gives a sub-Hodge structure of rank two on which `Tₙ` is the
+eigenvalue. For `w = 10` the whole space is that piece for `Δ`: rank 2, weight 11, Hodge
+numbers `h^{11,0} = h^{0,11} = 1`, and `Tₙ = τ(n)`.
+
+| Statement | Outline |
+|---|---|
+| `(Tₙ f)^c = Tₙ (f^c)` (`conjForm_hecke`) | compare `q`-expansions: `aₘ(Tₙ f) = ∑_{d ∣ (m,n)} d^{k−1} a_{mn/d²}(f)` has real structure constants (TauCeti's `qExpansion_coeff_heckeTCuspLevelOne`, `CuspForm.qExpansion_conj`) |
+| `Tₙ` on `W_w ⧸ ⟨X^w − Y^w⟩` (`heckeParabolic`) | defined by transport of `Tₙ × Tₙ` on `S_k × S_k` along the Eichler–Shimura isomorphism |
+| **`Tₙ [P] = [P ∣ ξ]`** for every solution `ξ` of Popa–Zagier's period relation (A) (`heckeParabolic_mk`) | TauCeti's `PeriodRelation.periodAction_periodPolynomialEquiv` on `M_k × S_k`; split `M_k = S_k ⊕ ℂE_k`; `Tₙ E_k = σ_{k−1}(n) E_k` and `(E_k, 0) ↦ X^w − Y^w`, which is zero in the quotient |
+| The conjugation is `(f, g) ↦ (−f^c, g^c)` on `S_k × S_k` (`parabolicConjugation_eichlerShimuraPeriod`) | known on the diagonal (`parabolicConjugation_diag`); on the antidiagonal by applying the involution; then `(f, g) = (a, a) + (−b, b)` |
+| `Tₙ` commutes with the conjugation (`heckeParabolic_conj`) | the two previous rows and `conjForm_hecke` |
+| **`Tₙ` is a morphism of Hodge structures** (`isMorphism_heckeParabolic`) | it preserves the image of the diagonal, which is `H^{k−1,0}` |
+| `H^{k−1,0}` and `H^{0,k−1}` are the images of the diagonal and antidiagonal; **`h^{k−1,0} = h^{0,k−1} = dim S_k`** (`piece_top`, `piece_zero`, `hodgeNumber_top`, `hodgeNumber_zero`) | unfold the filtration; TauCeti's Hodge symmetry |
+| The plane of `f ≠ 0` (image of `ℂf × ℂf`) has dimension 2; if `Tₙ f = a f` then `Tₙ = a` on it; if `f^c = f` it is a sub-Hodge structure (`finrank_eigenPlane`, `heckeParabolic_eigenPlane`, `isSubstructure_eigenPlane`) | `(c₁f, c₂f)` splits into a diagonal and an antidiagonal part, both in the plane |
+| `Δ^c = Δ` (`conjForm_discriminant`) | the coefficients `τ(n)` are integers |
+| `Tₙ = τ(n)` on `S₁₂` (`heckeTCuspLevelOne_twelve`) | `dim S₁₂ = 1` (TauCeti's dimension formula), `Tₙ Δ = τ(n) Δ` (`RamanujanTau/Basic.lean`) |
+| **`dim H¹_par(SL(2, ℤ), V₁₀) = 2`, `Tₙ = τ(n)` on it, Hodge numbers `(1, 1)`** (`finrank_parabolic_ten`, `heckeParabolic_ten`, `hodgeNumber_ten`) | the rows above at `w = 10` |
+
+**Not proved.** That a normalised eigenform has real coefficients (true at level one; needed
+to apply `isSubstructure_eigenPlane` beyond `Δ`); that `H¹_par` is the direct sum of the planes
+of the eigenforms (TauCeti has an eigenbasis at level one; the sum decomposition is not written
+here); the polarization; the real and integral structures; the `ℓ`-adic realisation and the
+Galois action, which is what turns "`Tₙ = τ(n)` on a rank-two Hodge structure" into
+"`tr(Frob_p) = τ(p)`".
 
 ### S33(c). Fifths and octaves: the Pythagorean comma (`Tones/Comma.lean`, 17 Nov 2026)
 
