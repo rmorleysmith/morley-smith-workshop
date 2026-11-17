@@ -1327,6 +1327,39 @@ corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: 
 `E₆` (`−3024E₄Δ` gives a formula for the coefficients of `E₄Δ`); the symmetrised form
 `60∑(2n − 3m)(n − 3m)σ₃(m)σ₃(n − m)`.
 
+### S27(b), first part. The Bessel function `K_ν` (`Zeros/BesselK.lean`, 17 Nov 2026)
+
+**Definition.** For `x > 0` and complex `ν`: `K_ν(x) = ½∫₀^∞ e^{−(x/2)(t + 1/t)} t^{ν−1} dt`
+(`besselK`), half the Mellin transform at `ν` of the kernel `e^{−(x/2)(t + 1/t)}`
+(`besselKernel`). That this integral is the standard `K_ν` is DLMF 10.32.10 after the
+substitution `t ↦ xt/2` (reference from memory; the value at `ν = 1/2` proved below agrees with
+the standard one). AxiomMath's `modifiedBesselK` is the same integral for real `ν` in the
+variable `t = e^u`.
+
+| Statement | Outline |
+|---|---|
+| The integral converges for every `ν` (`mellinConvergent_besselKernel`) | the kernel is `≤ e^{−(x/2)t}`, and it is invariant under `t ↦ 1/t`, so it is `O(t^{−b})` at `0` for every `b`; Mathlib's `mellinConvergent_of_isBigO_rpow_exp` |
+| **`K_{−ν} = K_ν`** (`besselK_neg`) | Mathlib's `mellin_comp_inv` and the invariance of the kernel |
+| **`∫₀^∞ e^{−at − b/t}t^{ν−1}dt = 2(b/a)^{ν/2}K_ν(2√(ab))`**, `a, b > 0` (`mellin_exp_neg_add_div`) | `e^{−at − b/t}` is the kernel at `x = 2√(ab)` evaluated at `t/√(b/a)`; Mathlib's `mellin_comp_mul_left` |
+| `∫₀^∞ e^{−b(w − 1/w)²}dw = ½√(π/b)` (`integral_gauss_sub_inv`) | Cauchy–Schlömilch. `φ(w) = w − 1/w` is a bijection `(0, ∞) → ℝ` with `φ′ = 1 + w^{−2}`, so `∫_ℝ e^{−bu²}du = ∫₀^∞ (1 + w^{−2})e^{−bφ(w)²}dw` (Mathlib's change of variables `integral_image_eq_integral_abs_deriv_smul`); the two halves are equal by `w ↦ 1/w` |
+| **`K_{1/2}(x) = √(π/(2x))e^{−x}`** (`besselK_one_half`) | `t = w²` (Mathlib's `mellin_comp_rpow`) gives `∫₀^∞ e^{−(x/2)(w² + w^{−2})}dw`, and `w² + w^{−2} = (w − 1/w)² + 2` |
+
+**Not proved.** The differential equation `x²K″ + xK′ = (x² + ν²)K`; the recurrences;
+`K_ν(x) > 0` for real `ν`; the asymptotics for general `ν`.
+
+**Plan for S27(c), the Fourier expansion** (derived here, not yet checked against a source or
+proved). No Fourier transform of `(x² + y²)^{−s}` is needed: `tsum_epsteinTheta_inner`
+(`EisensteinTheta.lean`) already gives, for each `c`,
+`∑_d e^{−πtQ_z(c, d)} = √(y/t)∑_n e^{−πtyc² − π(y/t)n² − 2πixcn}`, which is a Fourier series in
+`x`. Keep the terms `c = 0` as they are and apply this to `c ≠ 0`; the Mellin transform in `t`
+of the term `(c, n)`, `n ≠ 0`, is `2√y(|n|/|c|)^{s−1/2}K_{s−1/2}(2πy|cn|)` by
+`mellin_exp_neg_add_div`. Collecting `|cn| = m`:
+
+  `Λ(z, s) = 2ξ(2s)y^s + 2ξ(2s − 1)y^{1−s} + 8√y ∑_{m ≥ 1} m^{s−1/2}σ_{1−2s}(m)K_{s−1/2}(2πmy)cos(2πmx)`,
+
+with `ξ(s) = π^{−s/2}Γ(s/2)ζ(s)` (Mathlib's `completedRiemannZeta`). What remains to be done is
+the exchange of the sum over `(c, n)` with the Mellin integral.
+
 ### S27(a). Continuation and functional equation of `E*(z, s)`; the values at `s = 0` and the residue at `s = 1` (`Zeros/EisensteinTheta.lean`, `Zeros/EisensteinFE.lean`, `Zeros/EisensteinValues.lean`, 17 Nov 2026)
 
 **Result.** For every `z` in the upper half-plane there is a function `Λ(z, s)` of `s ∈ ℂ`
