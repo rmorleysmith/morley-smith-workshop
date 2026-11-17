@@ -1327,6 +1327,24 @@ corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: 
 `E₆` (`−3024E₄Δ` gives a formula for the coefficients of `E₄Δ`); the symmetrised form
 `60∑(2n − 3m)(n − 3m)σ₃(m)σ₃(n − m)`.
 
+### S30(h), first part. `(E₄, E₆)` and `j` as a weighted Hopf coordinate (`Orbifold/WeightedHopf.lean`, 17 Nov 2026)
+
+`ℂ^×` acts on `ℂ²` with weights `(4, 6)`: `c · (a, b) = (c⁴a, c⁶b)`; on `S³` the circle part is
+a weighted Hopf (Seifert) fibration with base the weighted projective line `ℙ(4, 6)`. The
+curve `a³ = b²` meets `S³` in the trefoil. TauCeti has `j = E₄³/Δ`, its invariance, `j(ρ) = 0`,
+`j(i) = 1728`, its ramification; what is added here is the weighted picture.
+
+| Statement | Outline |
+|---|---|
+| `E₄(z)³ ≠ E₆(z)²`, so `(E₄, E₆)(z) ≠ 0` (`E₄_cube_ne_E₆_sq`, `E₄_E₆_ne_zero`) | `Δ = (E₄³ − E₆²)/1728` and `Δ` has no zero (both Mathlib) |
+| `(E₄, E₆)(γz) = (cz + d) · (E₄, E₆)(z)` for the weighted action (`E₄_smul`, `E₆_smul`) | modularity in weights 4 and 6 |
+| `j(z) = j(w) ⟺ E₄(z)³E₆(w)² = E₄(w)³E₆(z)²` (`j_eq_j_iff_cross`) | `j = 1728a³/(a³ − b²)`; clear denominators |
+| **`j(z) = j(w) ⟺ (E₄, E₆)(w) = c · (E₄, E₆)(z)` for some `c ≠ 0`** (`j_eq_j_iff`) | three cases: `a = 0` (then `a′ = 0`, take `c⁶ = b′/b`), `b = 0` (take `c⁴ = a′/a`), otherwise `c² = b′a/(a′b)`; the identity `a³b′² = a′³b²` gives `a′ = c⁴a`, `b′ = c⁶b` |
+
+**Not proved.** That `j(z) = j(w)` forces `w ∈ SL(2, ℤ)·z` (not found in TauCeti either; it
+needs the valence formula or the fundamental domain); `SL(2, ℤ)\SL(2, ℝ) ≅ S³ ∖ trefoil`;
+Ghys's linking-number theorem.
+
 ### S31(b). The Hodge structure on the parabolic cohomology of `SL(2, ℤ)` (`Cohomology/PeriodConj.lean`, `Cohomology/PeriodConjPoly.lean`, `Cohomology/HodgeStructure.lean`, 17 Nov 2026)
 
 **Result** (`parabolicHodgeStructure`). For `w` even and positive, `k = w + 2`: the parabolic
