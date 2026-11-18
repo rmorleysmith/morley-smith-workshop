@@ -53,5 +53,8 @@ and symmetric, `⟨P∣M, Q⟩ = ⟨P, Q∣adj M⟩`, the bracket `{P, Q} = ⟨P
 on `W_w` with radical exactly the line of `X^w − Y^w` (rank of the form: 0, 0, 2, 0, 2, 4).
 
 For `w = 10`: `P⁺ = X²Y²(X² − Y²)³` and `P⁻ = 4X⁹Y − 25X⁷Y³ + 42X⁵Y⁵ − 25X³Y⁷ + 4XY⁹` are integral
-period polynomials, and `{P⁺, P⁻} = −6`, `{P⁺, P⁺} = {P⁻, P⁻} = 0`. Not checked: that the classes
-of `P⁺`, `P⁻` are a `ℤ`-basis of the lattice `L₁₀`.
+period polynomials, and `{P⁺, P⁻} = −6`, `{P⁺, P⁺} = {P⁻, P⁻} = 0`. `lattice_basis.py`: the `3 × 3` minors of
+`[P⁺, P⁻, X¹⁰ − Y¹⁰]` have gcd 1, so the three are a `ℤ`-basis of `W₁₀(ℤ)` and the Gram matrix of
+the bracket on `L₁₀` is `[[0, −6], [6, 0]]` (determinant 36). `delta_linear_powers.py`: `43545600 P⁻`
+as an integer combination of tenth powers of linear forms, used in `Cohomology/DeltaLattice.lean`
+(where `{P⁺, 43545600 P⁻} = −261273600` is proved).

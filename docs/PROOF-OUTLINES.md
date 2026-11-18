@@ -1552,6 +1552,53 @@ every period polynomial. (3) So the bracket descends to an **antisymmetric bilin
 - The Hodge–Riemann relations (`{r_f, r_g} = 0`, and positivity), i.e. that this is a
   polarization. `[S31(b)]`, blocked on Haberland / Stokes.
 
+### S31(b), continued. The integral pairing on the lattice (`Cohomology/LatticePairing.lean`, 18 Nov 2026)
+
+**Results.** `w!` times the invariant pairing is integer-valued on forms with integer
+coefficients (`intPairing`, `intPairing_cast`). So `w!` times the bracket descends to an
+**integer-valued antisymmetric bilinear form on the lattice `L_w`** (`latticePairing`), and
+`(latticePairing u v : ℂ) = w! · parabolicPairing (ι u) (ι v)` (`latticePairing_cast`).
+
+| Statement | Outline |
+|---|---|
+| Two biadditive functions on a free `ℤ`-module agreeing on a basis are equal (`biadditive_ext`) | basis extensionality, twice |
+| `intPairing` is defined on monomials by `(−1)^k k!(w − k)!` if `i + k = w`, else `0`; it is `w! ⟨ , ⟩` (`intPairing_cast`) | `invariantPairing_basis` and `C(w, k) k! (w − k)! = w!` |
+| `intBracket = w! { , }`, antisymmetric, kills `X^w − Y^w` against integral period polynomials (`intBracket_cast`, `intBracket_antisymm`, `intBracket_eisenstein`) | the complex statements and injectivity of `ℤ → ℂ` |
+| The form on `L_w` (`latticePairing`, `latticePairing_cast`, `latticePairing_antisymm`) | `Submodule.liftQ` twice |
+
+**Not proved.**
+- The factor `w!` is not optimal: numerically the bracket itself is already integer-valued on
+  `W₁₀(ℤ)` (Gram matrix `[[0, −6], [6, 0]]` on a basis). The smallest multiple that is integral
+  for general `w` is not determined. `[not on the roadmap]`
+- `Tₙ` self-adjoint for `latticePairing`. `[S31(b)]`
+
+### S31(b), continued. The lattice of `Δ`: the pairing is nondegenerate in weight 12 (`Cohomology/DeltaLattice.lean`, 18 Nov 2026)
+
+Numerics first (`scripts/numerics/lattice_basis.py`, `delta_linear_powers.py`): `P⁺ =
+X²Y²(X² − Y²)³`, `P⁻ = 4X⁹Y − 25X⁷Y³ + 42X⁵Y⁵ − 25X³Y⁷ + 4XY⁹` and `X¹⁰ − Y¹⁰` are a `ℤ`-basis of
+`W₁₀(ℤ)` (the `3 × 3` minors have gcd 1), and `{P⁺, P⁻} = −6`.
+
+**Results.** `P⁺` and `43545600 · P⁻` are period polynomials; their bracket is
+`−6 · 43545600` (`bracket_deltaEven_deltaOdd`); so **the pairing on `H¹_par(SL(2, ℤ), V₁₀ ⊗ ℂ)`
+is nondegenerate** (`parabolicPairing_ten_nondegenerate`), and the integral form on the
+rank-two lattice is not zero (`latticePairing_delta`).
+
+| Statement | Outline |
+|---|---|
+| `43545600 · P⁻ = ∑_{t=1}^{5} n_t [(Y − tX)¹⁰ − (Y + tX)¹⁰]`, `n = (−18456438, 7193472, −1947753, 334912, −27203)` (`deltaOdd`, `coe_deltaOdd`) | solve a `5 × 5` Vandermonde system (script); `ring` checks the identity |
+| `P⁺`, `43545600 · P⁻` are period polynomials (`deltaEven_mem`, `deltaOdd_mem`) | substitute `S` and `U = TS` explicitly; four polynomial identities, by `ring` |
+| `⟨P⁺ ∣ T − P⁺ ∣ T⁻¹, (Y − tX)¹⁰⟩ = P⁺(1 + t, t) − P⁺(1 − t, t)` (`pairing_deltaEven_linearFormPow`) | the reproducing property; `T(1, t) = (1 + t, t)`, `T⁻¹(1, t) = (1 − t, t)` |
+| **`{P⁺, 43545600 · P⁻} = −261273600`** (`bracket_deltaEven_deltaOdd`) | sum the previous row over `t = ±1, …, ±5` with weights `n_t`; arithmetic |
+| **Nondegeneracy** (`parabolicPairing_ten_nondegenerate`) | the two classes pair to a nonzero number and each pairs to `0` with itself, so they are independent; the space has dimension 2 (`finrank_parabolic_ten`), so they span; a vector orthogonal to both is `0` |
+| On the lattice: `latticePairing = 10! · (−261273600)` on the two classes (`latticePairing_delta`) | `latticePairing_cast` |
+
+**Not proved.**
+- That `P⁺`, `P⁻` are the period polynomials of `Δ` up to the two real periods (numerically:
+  `docs/NUMERICS.md`). `[S31(b)]`
+- That the classes of `P⁺`, `P⁻` are a `ℤ`-basis of `L₁₀` (numerically yes), hence that the
+  Gram matrix of the bracket on `L₁₀` is `[[0, −6], [6, 0]]`, of determinant `36`. `[S31(b)]`
+- Nondegeneracy for general `w`. `[S31(b)]`
+
 ### S33(c). Fifths and octaves: the Pythagorean comma (`Tones/Comma.lean`, 17 Nov 2026)
 
 A pure fifth is the ratio `3/2`, an octave is `2`.
