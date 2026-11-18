@@ -1669,6 +1669,39 @@ Numerical agreement (`docs/NUMERICS.md`): `L(4)/L(2) = 3.42694…`, `25π²/72 =
   periods of `Δ`. Whether they have been formalised elsewhere was not checked beyond TauCeti and
   Mathlib, which do not have them.
 
+### S31(b), continued. The end values of `L(Δ, s)` and the prime `691` (`Cohomology/HeckeTwo.lean`, `Cohomology/DeltaEndValues.lean`, 18–19 Nov 2026)
+
+**Results.** **`691 Λ(Δ, 1) = 1620 Λ(Δ, 3)`** and `Λ(Δ, 11) = Λ(Δ, 1)` (`Λ_delta_one`,
+`Λ_delta_eleven`); so **`L(Δ, 1) = 810/(691π²) · L(Δ, 3)`** (`L_delta_one`) and
+`L(Δ, 11) = (2π)¹⁰/10! · L(Δ, 1)` (`L_delta_eleven`). Numerically `L(Δ, 1) = 0.0374412812…`,
+`810/(691π²) · L(Δ, 3) = 0.03744128…`.
+
+With the previous section, every critical value `L(Δ, s)`, `s = 1, …, 11`, is now a rational
+multiple of a power of `π` times `L(Δ, 2)` or `L(Δ, 3)`, and the `691` of Ramanujan's congruence
+appears in the odd ones.
+
+| Statement | Outline |
+|---|---|
+| `heckeTwo`: Popa–Zagier's element `T̃₂` written out (nine matrices of determinant 2, coefficients `±1/2`, `−1`) | computed from TauCeti's `PopaZagier.weight` (`scripts/numerics/pz_witness.py`) |
+| `T₂^∞ = (2 0; 0 1) + (1 0; 0 2) + (1 1; 0 2)` (`upperTriangularSum_two`) | the upper-triangular representatives of determinant 2: `a > 0`, `ad = 2`, `0 ≤ b < d`, by `interval_cases` |
+| **`T̃₂` satisfies the period relation (A)** (`periodRelation_heckeTwo`) | an explicit witness `y` (seven terms) with `(1 − S)T̃₂ − T₂^∞(1 − S) = (1 − T)y`; nineteen matrix products computed and normalised up to sign, then a linear identity (`module`) |
+| `T̃₂` sends `X¹⁰ − Y¹⁰ ↦ 2049(X¹⁰ − Y¹⁰)`, `P⁺ ↦ −24P⁺ + 108(X¹⁰ − Y¹⁰)`, `P⁻ ↦ −24P⁻` (`periodAction_heckeTwo_*`) | evaluate both sides at a point `(x, y)` (polynomials over `ℂ` are determined by their values) and `ring` |
+| `T₂Δ = −24Δ`, so `r_Δ ∣ T̃₂ = −24 r_Δ` (`heckeTwo_discriminant`, `periodAction_heckeTwo_deltaPeriodPolynomial`) | `τ(2) = −24` (TauCeti), `Δ` is an eigenform (`RamanujanTau/Basic.lean`), TauCeti's `periodAction_periodPolynomial` |
+| `2073α + 108a = 0` for `r_Δ = α(X¹⁰ − Y¹⁰) + aP⁺ + bP⁻` (`deltaPeriod_eisenstein_coeff`) | apply `T̃₂`; `2049 + 24 = 2073 = 3 · 691` |
+| The end values | `α = iΛ(1) = iΛ(11)` (coefficients of `X¹⁰`, `Y¹⁰`), `a = −45iΛ(3)` (coefficient of `X⁸Y²`) |
+
+Also in this step: the L-value proofs no longer go through Eichler–Shimura. `dim W₁₀ = 3` comes
+from TauCeti's direct count (`finrank_periodPolynomials_add_eq`), and the pairing on binary forms
+was split out (`Cohomology/BinaryPairing.lean`, `Cohomology/DeltaPeriods.lean`), so
+`DeltaLValues.lean` imports 108 TauCeti modules instead of 455.
+
+**Not proved.**
+- The analogous statements for other eigenforms (would need `T̃₂` acting on period polynomials
+  of other degrees: the element is the same, only the polynomial identities change). `[S31(b)]`
+- That the comparator check of these results fits in a CI runner: `leanchecker` used about
+  12.5 GB of memory on the `RamanujanLValues` entry (19 Nov 2026), cause not yet found.
+  `[not on the roadmap]`
+
 ### S33(c). Fifths and octaves: the Pythagorean comma (`Tones/Comma.lean`, 17 Nov 2026)
 
 A pure fifth is the ratio `3/2`, an octave is `2`.
