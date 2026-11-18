@@ -1474,10 +1474,7 @@ HodgeStructure (isBaseChange_latticeMap hw) (w + 1)`). `L_w` is free of rank `2 
 | `L_w` is free, of rank `dim_ℂ = 2 dim S_k` (`free_parabolicLattice`, `finrank_parabolicLattice_eq`, `finrank_parabolicLattice_ten`) | finitely generated and torsion-free over `ℤ`; rank is preserved by base change |
 
 **Not proved.**
-- That `Tₙ` preserves the lattice (so that its characteristic polynomial has integer
-  coefficients). Popa–Zagier's elements exist over `ℤ` in TauCeti (`exists_periodRelation`),
-  but TauCeti has no lemma for changing their coefficient ring; that transfer is the missing
-  step. `[S31(b)]`
+- That `Tₙ` preserves the lattice: done, next section.
 - That `L_w` is `H¹_par(SL(2, ℤ), V_w(ℤ))` computed with integral cocycles (over `ℤ` the map
   from period polynomials to cohomology need not be an isomorphism: the workshop's
   `parabolicH1Equiv` is over a field). `L_w` is a lattice in the right complex space; whether
@@ -1490,6 +1487,34 @@ HodgeStructure (isBaseChange_latticeMap hw) (w + 1)`). `L_w` is free of rank `2 
   fundamental domain (Mathlib has the divergence theorem on boxes only). `[S31(b)]`, **blocked**
   on that analysis; the algebraic half (the `SL₂`-invariant pairing on binary forms and on
   `L_w`) can be done without it.
+
+### S31(b), continued. The Hecke operators preserve the lattice (`Cohomology/IntegralHecke.lean`, 18 Nov 2026)
+
+**Results.** `Tₙ` maps the lattice `L_w` into itself (`heckeParabolic_latticeMap`), so there is
+an endomorphism `heckeLattice` of `L_w` with `latticeMap (Tₙ v) = Tₙ (latticeMap v)`. Hence
+**the characteristic polynomial of `Tₙ` on `H¹_par` has integer coefficients**
+(`charpoly_heckeParabolic`). For `w = 10`, `Tₙ` on the rank-two lattice is multiplication by the
+integer `τ(n)` (`heckeLattice_ten`).
+
+| Statement | Outline |
+|---|---|
+| Extension of coefficients `ℤ[X] → ℂ[X]` commutes with a permutation action and sends Popa–Zagier's `Tₙ^∞` over `ℤ` to the one over `ℂ` (`cmapAlg_ofMulAction`, `cmapAlg_upperTriangularSum`) | check on single terms |
+| **An integral solution of the period relation (A) is a complex solution** (`periodRelation_cmapAlg`) | apply the coefficient map to the witness of the relation |
+| The action on binary forms commutes with extension of coefficients (`periodAction_cmapAlg`) | on a single matrix it is `coeffMap_binaryFormRep` |
+| A form with integer coefficients is a period polynomial iff it is one over `ℂ` (`coeffMap_mem_periodPolynomials_iff`) | the coefficient map is injective and commutes with the defining relations |
+| **`Tₙ` of a lattice vector is a lattice vector** (`heckeParabolic_latticeMap`) | take `ξ` over `ℤ` (TauCeti's `exists_periodRelation ℤ`); `Tₙ[P] = [P ∣ ξ]` (`heckeParabolic_mk`); `P ∣ ξ` has integer coefficients |
+| `L_w → ℂ ⊗ L_w` is injective (`latticeMap_injective`) | `L_w` is free, hence flat |
+| `Tₙ` on the lattice (`heckeLattice`, `latticeMap_heckeLattice`) | choose the lattice vector of the previous row; additive by injectivity |
+| **`charpoly(Tₙ | H¹_par) = charpoly(Tₙ | L_w)`, coefficients in `ℤ`** (`charpoly_heckeParabolic`) | `Tₙ` on `ℂ ⊗ L_w` is the base change of `Tₙ` on `L_w`; Mathlib's `LinearMap.charpoly_baseChange` |
+| `Tₙ = τ(n)` on the lattice for `w = 10` (`heckeLattice_ten`) | injectivity and `heckeParabolic_ten` |
+
+**Not proved.**
+- That the eigenvalues of `Tₙ` on `S_k` are algebraic integers. It follows from the last-but-one
+  row and `charpoly(Tₙ | H¹_par) = charpoly(Tₙ | S_k)²`, which is not written. `[S31(b)]`
+- That `heckeLattice` does not depend on choices is automatic (it is determined by `Tₙ`), but
+  that it is given by the action of an integral `ξ` on integral period polynomials is only used
+  inside the proof, not stated. `[not on the roadmap]`
+- The invariant pairing on `L_w` and its Hecke self-adjointness. `[S31(b)]`, next.
 
 ### S33(c). Fifths and octaves: the Pythagorean comma (`Tones/Comma.lean`, 17 Nov 2026)
 
