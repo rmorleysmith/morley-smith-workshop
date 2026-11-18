@@ -1630,6 +1630,45 @@ So the pairing divided by `10!` is `6` times the standard symplectic form on `�
   algebraic identity for the Hecke elements under the adjugate; its proof is a paper-length
   argument, not blocked on analysis. `[S31(b)]`
 
+### S31(b), continued. Rational ratios of the critical values of `L(Δ, s)` (`Cohomology/DeltaLValues.lean`, 18 Nov 2026)
+
+`L(Δ, s)` is Mathlib's `ModularForm.L` for `Δ`: the continuation to `ℂ` of `∑ τ(n) n^{−s}` (the
+series itself converges for `Re s > 13/2`; see `Dedekind/ThetaLFunction.lean`). `Λ(Δ, s) =
+(2π)^{−s} Γ(s) L(Δ, s)`.
+
+**Results.**
+- `48 Λ(Δ, 4) = 25 Λ(Δ, 2)`, `12 Λ(Δ, 6) = 5 Λ(Δ, 2)`, `14 Λ(Δ, 5) = 9 Λ(Δ, 3)`
+  (`Λ_delta_four`, `Λ_delta_six`, `Λ_delta_five`), and `Λ(Δ, s) = Λ(Δ, 12 − s)` for
+  `s = 2, 3, 4, 5` (`Λ_delta_symm`).
+- **`L(Δ, 4) = (25π²/72) L(Δ, 2)`**, **`L(Δ, 6) = (π⁴/18) L(Δ, 2)`**,
+  **`L(Δ, 5) = (3π²/14) L(Δ, 3)`** (`L_delta_four`, `L_delta_six`, `L_delta_five`).
+
+Numerical agreement (`docs/NUMERICS.md`): `L(4)/L(2) = 3.42694…`, `25π²/72 = 3.42695…`;
+`L(6)/L(2) = 5.41161…`, `π⁴/18 = 5.41161…`; `L(5)/L(3) = 2.11491…`, `3π²/14 = 2.11491…`.
+
+| Statement | Outline |
+|---|---|
+| The coefficient of `X^jY^{10−j}` in `r_Δ` is `(−1)^{10−j} C(10, j) i^{11−j} Λ(Δ, 11 − j)` (`repr_deltaPeriodPolynomial`) | TauCeti's `binaryFormMonomialBasis_repr_periodPolynomial` |
+| For `0 < j < 10` that coefficient is `a·(P⁺)_j + b·(P⁻)_j` for two complex numbers `a, b` (`exists_deltaPeriod_coords`) | `r_Δ` is a period polynomial; its class is a combination of the classes of `P⁺`, `P⁻` (they span, `exists_deltaClasses_coords`); the coefficient functionals `coordQuot` are defined on the quotient |
+| `10Λ(2) = 4b`, `120Λ(4) = 25b`, `252Λ(6) = 42b`, `120Λ(8) = 25b`, `10Λ(10) = 4b` (`exists_odd_coords`) | `j = 9, 7, 5, 3, 1`; `P⁻ = 4X⁹Y − 25X⁷Y³ + 42X⁵Y⁵ − 25X³Y⁷ + 4XY⁹`; powers of `i` |
+| `−45iΛ(3) = a`, `210iΛ(5) = −3a`, `−210iΛ(7) = 3a`, `45iΛ(9) = −a` (`exists_even_coords`) | `j = 8, 6, 4, 2`; `P⁺ = X⁸Y² − 3X⁶Y⁴ + 3X⁴Y⁶ − X²Y⁸` |
+| The ratios of `Λ` | eliminate `a` and `b` |
+| `L(Δ, n + 1) = Λ(Δ, n + 1) (2π)^{n+1} / n!` (`LΔ_natCast_add_one`) | Mathlib's `L = Λ · 2/Γ_ℂ`, `Γ_ℂ(s) = 2(2π)^{−s}Γ(s)`, `Γ(n + 1) = n!` |
+| The ratios of `L` | the two previous rows |
+
+**Not proved.**
+- The values at the ends: `Λ(Δ, 1) = Λ(Δ, 11)` in terms of `Λ(Δ, 3)` (numerically
+  `r₀ : r₂ = 1620/691 : 1`). The coefficients of `X¹⁰` and `Y¹⁰` are not visible modulo
+  `X¹⁰ − Y¹⁰`, so the period relations alone do not give it; it needs the Eisenstein series
+  (Rankin's method or the extended period polynomial of `E₁₂`). `[S31(b)]`
+- That `L(Δ, 2)` and `L(Δ, 3)` are not rational multiples of each other times a power of `π`
+  (expected, not known to me as a theorem). `[not on the roadmap]`
+- Manin's theorem for a general eigenform (ratios in the field of its Hecke eigenvalues).
+  `[S31(b)]`
+- No claim is made that these statements are new: they are instances of Manin's theorem on the
+  periods of `Δ`. Whether they have been formalised elsewhere was not checked beyond TauCeti and
+  Mathlib, which do not have them.
+
 ### S33(c). Fifths and octaves: the Pythagorean comma (`Tones/Comma.lean`, 17 Nov 2026)
 
 A pure fifth is the ratio `3/2`, an octave is `2`.

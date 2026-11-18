@@ -44,7 +44,9 @@ These are the coefficients of the classical period polynomials of `Δ`,
 
 So `L(Δ, s)` at `s = 1, …, 11` is two real numbers (`r₁ = 0.00370771046494806529…` and
 `r₂ = 0.00254175605419664343…`) times rational numbers, and the prime `691` appears in the even
-ones. Not proved here; the rationality of these ratios is Manin's theorem.
+ones. The rationality of these ratios is Manin's theorem. Proved in `Cohomology/DeltaLValues.lean`
+(18 Nov 2026): the ratios among `s = 2, 4, 6, 8, 10` and among `s = 3, 5, 7, 9`. Not proved: the
+ratio `1620/691` involving `s = 1, 11`.
 
 ## The pairing (`pairing_check.py`, `delta_pairing.py`, 18 Nov 2026)
 
