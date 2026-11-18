@@ -1,0 +1,57 @@
+# Numerical checks
+
+Computations that are **not proofs**. They are here to check formulas before formalising them
+and to answer "what does it give numerically". Scripts are in `scripts/numerics/` (plain Python;
+`ramanujan_L.py` needs `mpmath`). Private.
+
+## Ramanujan's `L`-function `L(Δ, s) = ∑ τ(n) n^{−s}` (`ramanujan_L.py`, 18 Nov 2026)
+
+Method: `Λ(s) = (2π)^{−s} Γ(s) L(Δ, s) = ∑ τ(n) [(2πn)^{−s} Γ(s, 2πn) + (2πn)^{s−12} Γ(12 − s, 2πn)]`
+(split the Mellin integral of `Δ(it)` at `t = 1` and use `Δ(i/t) = t¹² Δ(it)`), 40 terms, 40 digits.
+Check: the direct Dirichlet series at `s = 12` agrees to 16 digits.
+
+| `s` | `L(Δ, s)` |
+|---|---|
+| 1 | 0.037441281268515542 |
+| 2 | 0.146374542091265989 |
+| 3 | 0.315241565880993084 |
+| 4 | 0.501617647510902215 |
+| 5 | 0.666709188434003644 |
+| 6 (centre) | 0.792122838646030569 |
+| 7 | 0.877354125388660916 |
+| 8 | 0.930707030298126094 |
+| 9 | 0.962126459694425863 |
+| 10 | 0.979809088251220516 |
+| 11 | 0.989432913100337600 |
+| 12 | 0.994543692918443749 |
+
+Zeros `6 + iγ` on the critical line, `γ < 40`:
+9.22237939992, 13.9075498614, 17.4427769782, 19.656513142, 22.3361036372, 25.2746365481,
+26.8043911584, 28.8316826242, 31.1782094984, 32.7748753822, 35.1969958412, 36.7414629767,
+37.7539159756.
+
+Periods `r_n = ∫₀^∞ Δ(it) tⁿ dt = n! (2π)^{−n−1} L(Δ, n + 1)`, `0 ≤ n ≤ 10`; `r_n = r_{10−n}`.
+To 40 digits:
+
+- even: `r₀ : r₂ : r₄ = 1620/691 : 1 : 9/14`;
+- odd: `r₁ : r₃ : r₅ = 1 : 25/48 : 5/12`.
+
+Multiplying by the binomial coefficients `C(10, n)`: even `36/691 : 1 : 3`, odd `4 : 25 : 42`.
+These are the coefficients of the classical period polynomials of `Δ`,
+
+- `r⁺ ∝ (36/691)(X¹⁰ − Y¹⁰) − X²Y²(X² − Y²)³`,
+- `r⁻ ∝ 4X⁹Y − 25X⁷Y³ + 42X⁵Y⁵ − 25X³Y⁷ + 4XY⁹`.
+
+So `L(Δ, s)` at `s = 1, …, 11` is two real numbers (`r₁ = 0.00370771046494806529…` and
+`r₂ = 0.00254175605419664343…`) times rational numbers, and the prime `691` appears in the even
+ones. Not proved here; the rationality of these ratios is Manin's theorem.
+
+## The pairing (`pairing_check.py`, `delta_pairing.py`, 18 Nov 2026)
+
+Exact rational arithmetic, `w = 2, 4, 10, 12, 16, 22`: the invariant pairing is `SL₂`-invariant
+and symmetric, `⟨P∣M, Q⟩ = ⟨P, Q∣adj M⟩`, the bracket `{P, Q} = ⟨P∣T − P∣T⁻¹, Q⟩` is antisymmetric
+on `W_w` with radical exactly the line of `X^w − Y^w` (rank of the form: 0, 0, 2, 0, 2, 4).
+
+For `w = 10`: `P⁺ = X²Y²(X² − Y²)³` and `P⁻ = 4X⁹Y − 25X⁷Y³ + 42X⁵Y⁵ − 25X³Y⁷ + 4XY⁹` are integral
+period polynomials, and `{P⁺, P⁻} = −6`, `{P⁺, P⁺} = {P⁻, P⁻} = 0`. Not checked: that the classes
+of `P⁺`, `P⁻` are a `ℤ`-basis of the lattice `L₁₀`.
