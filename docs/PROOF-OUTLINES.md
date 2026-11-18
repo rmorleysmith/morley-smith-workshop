@@ -1514,7 +1514,43 @@ integer `τ(n)` (`heckeLattice_ten`).
 - That `heckeLattice` does not depend on choices is automatic (it is determined by `Tₙ`), but
   that it is given by the action of an integral `ξ` on integral period polynomials is only used
   inside the proof, not stated. `[not on the roadmap]`
-- The invariant pairing on `L_w` and its Hecke self-adjointness. `[S31(b)]`, next.
+- The invariant pairing: done over a field, next section. Its Hecke self-adjointness is open. `[S31(b)]`
+
+### S31(b), continued. The invariant pairing and the pairing on parabolic cohomology (`Cohomology/Pairing.lean`, 18 Nov 2026)
+
+Over a field `K` of characteristic zero. Checked numerically first (exact rational arithmetic,
+`w = 2, 4, 10, 12, 16, 22`): invariance, symmetry, adjointness, antisymmetry of the bracket, and
+that its radical on `W_w` is exactly the Eisenstein line (rank 2 for `w = 10`, 4 for `w = 22`).
+
+**Results.** (1) The `SL₂`-invariant pairing `⟨ , ⟩` on binary forms of degree `w`, defined as
+the inverse of TauCeti's `binaryFormDual`, with `⟨P, (xY − yX)^w⟩ = P(x, y)`. (2) The bracket
+`{P, Q} = ⟨P ∣ T − P ∣ T⁻¹, Q⟩` is antisymmetric for `w` even, and `X^w − Y^w` is orthogonal to
+every period polynomial. (3) So the bracket descends to an **antisymmetric bilinear form on
+`W_w ⧸ ⟨X^w − Y^w⟩ = H¹_par`** (`parabolicPairing`).
+
+| Statement | Outline |
+|---|---|
+| `binaryFormDual : V_w^* → V_w` is an isomorphism (`binaryFormDualEquiv`) | injective when the binomial coefficients are invertible (TauCeti), equal dimensions |
+| `⟨P, (xY − yX)^w⟩ = P(x, y)` (`invariantPairing_linearFormPow`) | TauCeti's `eval_binaryFormDual` |
+| `⟨P ∣ M, Q⟩ = ⟨P, Q ∣ adj M⟩` for every integer matrix `M` (`invariantPairing_binaryFormRep`) | TauCeti's equivariance `(Dφ) ∣ M = D(φ ∘ (· ∣ adj M))` and injectivity of `D` |
+| `⟨P ∣ γ, Q ∣ γ⟩ = ⟨P, Q⟩` for `γ ∈ SL(2, ℤ)` (`invariantPairing_SL`) | `γ · adj γ = 1` |
+| `⟨X^iY^{w−i}, X^kY^{w−k}⟩ = (−1)^k / C(w, k)` if `i + k = w`, else `0` (`invariantPairing_basis`) | read off the coefficients of `D⟨P, ·⟩ = P` |
+| `⟨Q, P⟩ = (−1)^w ⟨P, Q⟩` (`invariantPairing_symm`) | the previous row, on the monomial basis |
+| **`{Q, P} = −{P, Q}`** for `w` even (`bracket_antisymm`) | `⟨Q ∣ T, P⟩ = ⟨Q, P ∣ T⁻¹⟩ = ⟨P ∣ T⁻¹, Q⟩`, and the same with `T⁻¹`; no period relation is used |
+| A period polynomial vanishes at `(1, 1)` and `(−1, 1)` (`eval_one_one`, `eval_neg_one_one`) | the `U`-relation at `(1, 0)` gives `Q(1,0) + Q(1,1) + Q(0,1) = 0`; the `S`-relation at `(1, 0)` gives `Q(1,0) + Q(0,1) = 0`; the `S`-relation at `(1, 1)` gives `Q(1,1) + Q(−1,1) = 0` |
+| **`{Q, X^w − Y^w} = Q(1, 1) − Q(−1, 1) = 0`** for `Q ∈ W_w` (`bracket_eisenstein`) | `X^w − Y^w = (0·Y − 1·X)^w − (1·Y − 0·X)^w`; reproducing property; `T(0,1) = (1,1)`, `T⁻¹(0,1) = (−1,1)`, `T^{±1}(1,0) = (1,0)` |
+| The bracket descends to `W_w ⧸ ⟨X^w − Y^w⟩` and is antisymmetric there (`parabolicPairing`, `parabolicPairing_mk`, `parabolicPairing_antisymm`) | the Eisenstein line is in both radicals; `Submodule.liftQ` twice |
+
+**Not proved.**
+- **Nondegeneracy on `H¹_par`** (the radical of the bracket on `W_w` is exactly the Eisenstein
+  line). True numerically in every case tried. A proof is Poincaré duality for the orbifold, or
+  it follows from Haberland's formula and the positivity of the Petersson product. `[S31(b)]`
+- That the pairing of two lattice vectors is rational, with bounded denominator (it is: the
+  values on monomials are `±1/C(w, k)`), so that a multiple is an integral form on `L_w`.
+  `[S31(b)]`, next.
+- That `Tₙ` is self-adjoint for the pairing. `[S31(b)]`
+- The Hodge–Riemann relations (`{r_f, r_g} = 0`, and positivity), i.e. that this is a
+  polarization. `[S31(b)]`, blocked on Haberland / Stokes.
 
 ### S33(c). Fifths and octaves: the Pythagorean comma (`Tones/Comma.lean`, 17 Nov 2026)
 
