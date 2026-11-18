@@ -163,36 +163,51 @@ theorem parabolicPairing_self {w : ℕ} (hw : Even w) (x : PeriodSpace ℂ w ⧸
   have h := parabolicPairing_antisymm (K := ℂ) hw x x
   linear_combination (1 / 2 : ℂ) * h
 
-/-- **The pairing on `H¹_par(SL(2, ℤ), V₁₀ ⊗ ℂ)` is nondegenerate.** -/
-theorem parabolicPairing_ten_nondegenerate
-    (x : PeriodSpace ℂ 10 ⧸ eisensteinLine (w := 10) (by decide))
-    (hx : ∀ y, parabolicPairing (K := ℂ) (w := 10) (by decide) x y = 0) : x = 0 := by
+theorem parabolicPairing_deltaClasses' :
+    parabolicPairing (K := ℂ) (w := 10) (by decide) deltaOddClass deltaEvenClass = 261273600 := by
+  rw [parabolicPairing_antisymm, parabolicPairing_deltaClasses, neg_neg]
+
+/-- The two classes are linearly independent. -/
+theorem linearIndependent_deltaClasses :
+    LinearIndependent ℂ ![deltaEvenClass, deltaOddClass] := by
   have hc := parabolicPairing_deltaClasses
-  have hc' : parabolicPairing (K := ℂ) (w := 10) (by decide) deltaOddClass deltaEvenClass =
-      261273600 := by
-    rw [parabolicPairing_antisymm, hc, neg_neg]
+  have hc' := parabolicPairing_deltaClasses'
   have huu := parabolicPairing_self (w := 10) (by decide) deltaEvenClass
   have hvv := parabolicPairing_self (w := 10) (by decide) deltaOddClass
-  have hli : LinearIndependent ℂ ![deltaEvenClass, deltaOddClass] := by
-    rw [LinearIndependent.pair_iff]
-    intro a b hab
-    have h1 := congrArg (fun z => parabolicPairing (K := ℂ) (w := 10) (by decide) z deltaOddClass) hab
-    have h2 := congrArg (fun z => parabolicPairing (K := ℂ) (w := 10) (by decide) z deltaEvenClass) hab
-    simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul, hc, hc',
-      huu, hvv, map_zero, LinearMap.zero_apply, mul_zero, add_zero, zero_add] at h1 h2
-    refine ⟨?_, ?_⟩
-    · have : a * (-261273600 : ℂ) = 0 := h1
-      simpa using this
-    · have : b * (261273600 : ℂ) = 0 := h2
-      simpa using this
+  rw [LinearIndependent.pair_iff]
+  intro a b hab
+  have h1 := congrArg (fun z => parabolicPairing (K := ℂ) (w := 10) (by decide) z deltaOddClass) hab
+  have h2 := congrArg (fun z => parabolicPairing (K := ℂ) (w := 10) (by decide) z deltaEvenClass) hab
+  simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul, hc, hc',
+    huu, hvv, map_zero, LinearMap.zero_apply, mul_zero, add_zero, zero_add] at h1 h2
+  refine ⟨?_, ?_⟩
+  · have : a * (-261273600 : ℂ) = 0 := h1
+    simpa using this
+  · have : b * (261273600 : ℂ) = 0 := h2
+    simpa using this
+
+/-- **The two classes span `H¹_par(SL(2, ℤ), V₁₀ ⊗ ℂ)`.** -/
+theorem exists_deltaClasses_coords (x : PeriodSpace ℂ 10 ⧸ eisensteinLine (w := 10) (by decide)) :
+    ∃ a b : ℂ, a • deltaEvenClass + b • deltaOddClass = x := by
   have htop : Submodule.span ℂ (Set.range ![deltaEvenClass, deltaOddClass]) = ⊤ :=
-    hli.span_eq_top_of_card_eq_finrank' (by rw [finrank_parabolic_ten]; rfl)
+    linearIndependent_deltaClasses.span_eq_top_of_card_eq_finrank'
+      (by rw [finrank_parabolic_ten]; rfl)
   have hmem : x ∈ Submodule.span ℂ (Set.range ![deltaEvenClass, deltaOddClass]) := by
     rw [htop]
     trivial
   rw [Matrix.range_cons, Matrix.range_cons, Matrix.range_empty, Set.union_empty,
     Set.singleton_union, Submodule.mem_span_pair] at hmem
-  obtain ⟨a, b, rfl⟩ := hmem
+  exact hmem
+
+/-- **The pairing on `H¹_par(SL(2, ℤ), V₁₀ ⊗ ℂ)` is nondegenerate.** -/
+theorem parabolicPairing_ten_nondegenerate
+    (x : PeriodSpace ℂ 10 ⧸ eisensteinLine (w := 10) (by decide))
+    (hx : ∀ y, parabolicPairing (K := ℂ) (w := 10) (by decide) x y = 0) : x = 0 := by
+  have hc := parabolicPairing_deltaClasses
+  have hc' := parabolicPairing_deltaClasses'
+  have huu := parabolicPairing_self (w := 10) (by decide) deltaEvenClass
+  have hvv := parabolicPairing_self (w := 10) (by decide) deltaOddClass
+  obtain ⟨a, b, rfl⟩ := exists_deltaClasses_coords x
   have h1 := hx deltaOddClass
   have h2 := hx deltaEvenClass
   simp only [map_add, map_smul, LinearMap.add_apply, LinearMap.smul_apply, smul_eq_mul, hc, hc',

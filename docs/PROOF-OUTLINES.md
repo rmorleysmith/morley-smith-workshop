@@ -1595,9 +1595,33 @@ rank-two lattice is not zero (`latticePairing_delta`).
 **Not proved.**
 - That `P⁺`, `P⁻` are the period polynomials of `Δ` up to the two real periods (numerically:
   `docs/NUMERICS.md`). `[S31(b)]`
-- That the classes of `P⁺`, `P⁻` are a `ℤ`-basis of `L₁₀` (numerically yes), hence that the
-  Gram matrix of the bracket on `L₁₀` is `[[0, −6], [6, 0]]`, of determinant `36`. `[S31(b)]`
+- That the classes of `P⁺`, `P⁻` are a `ℤ`-basis of `L₁₀`: done, next section.
 - Nondegeneracy for general `w`. `[S31(b)]`
+
+### S31(b), continued. A basis of the lattice of `Δ` and the Gram matrix (`Cohomology/DeltaBasis.lean`, 18 Nov 2026)
+
+**Results.** The classes of `P⁺ = X²Y²(X² − Y²)³` and `P⁻ = 4X⁹Y − 25X⁷Y³ + 42X⁵Y⁵ − 25X³Y⁷ +
+4XY⁹` are a `ℤ`-basis of `L₁₀ = W₁₀(ℤ) ⧸ ℤ(X¹⁰ − Y¹⁰)` (`deltaLatticeBasis`), and in that basis
+
+  `latticePairing x y = −6 · 10! · (x₀ y₁ − x₁ y₀)`   (`latticePairing_deltaBasis`).
+
+So the pairing divided by `10!` is `6` times the standard symplectic form on `ℤ²`: Gram matrix
+`[[0, −6], [6, 0]]`, determinant `36`.
+
+| Statement | Outline |
+|---|---|
+| Coordinates in the monomial basis commute with extension of coefficients (`repr_coeffMap`) | both sides are additive; check on the basis |
+| The coefficient of `X^jY^{10−j}`, `j ≠ 0, 10`, is a functional on `H¹_par ⊗ ℂ` (`coordQuot`) | it vanishes on `X¹⁰ − Y¹⁰` |
+| `P⁻` is an integral period polynomial (`coeffMap_deltaOddPrim_mem`) | `43545600 · P⁻` is one (previous section) and period polynomials over `ℂ` form a subspace |
+| **Every lattice vector is `m[P⁺] + n[P⁻]` with `m, n ∈ ℤ`** (`exists_lattice_coords`) | over `ℂ` it is `a[P⁺] + b[P⁻]` (the classes span, previous section); the coefficient of `X⁸Y²` gives `a ∈ ℤ`; those of `X⁹Y` and `X⁷Y³` give `4b, −25b ∈ ℤ`, so `b = 25b − 6·4b ∈ ℤ`; then injectivity of the lattice in its complexification |
+| The classes are independent over `ℤ` and form a basis (`linearIndependent_deltaLattice`, `deltaLatticeBasis`) | pair a relation with each class |
+| **Gram matrix** (`latticePairing_deltaEven_deltaOddPrim`, `latticePairing_deltaBasis`) | `latticePairing_delta` divided by `43545600`; bilinearity |
+
+**Not proved.**
+- That `10!` divides nothing more: the statement is about `latticePairing`, which carries the
+  factor `10!` by construction; "the form divided by `10!`" is not introduced as an object.
+  `[not on the roadmap]`
+- That `P⁺`, `P⁻` are the period polynomials of `Δ` up to its two real periods. `[S31(b)]`
 
 ### S33(c). Fifths and octaves: the Pythagorean comma (`Tones/Comma.lean`, 17 Nov 2026)
 
