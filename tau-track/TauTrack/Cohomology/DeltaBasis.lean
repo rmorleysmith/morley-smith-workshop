@@ -242,4 +242,12 @@ theorem latticePairing_deltaBasis (x y : ParabolicLattice 10 (by decide)) :
     latticePairing_deltaEven_deltaOddPrim, latticePairing_deltaOddPrim_deltaEven]
   ring
 
+/-- **In weight 12 the Hecke operators are self-adjoint for the lattice pairing** (they are
+scalars). -/
+theorem latticePairing_heckeLattice_ten (n : ℕ) [NeZero n] (x y : ParabolicLattice 10 (by decide)) :
+    latticePairing (w := 10) (by decide) (heckeLattice (w := 10) (by decide) (by decide) n x) y =
+      latticePairing (w := 10) (by decide) x
+        (heckeLattice (w := 10) (by decide) (by decide) n y) := by
+  rw [heckeLattice_ten, heckeLattice_ten, map_zsmul, map_zsmul, LinearMap.smul_apply]
+
 end TauTrack.Cohomology

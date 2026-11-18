@@ -58,3 +58,20 @@ period polynomials, and `{P⁺, P⁻} = −6`, `{P⁺, P⁺} = {P⁻, P⁻} = 0`
 the bracket on `L₁₀` is `[[0, −6], [6, 0]]` (determinant 36). `delta_linear_powers.py`: `43545600 P⁻`
 as an integer combination of tenth powers of linear forms, used in `Cohomology/DeltaLattice.lean`
 (where `{P⁺, 43545600 P⁻} = −261273600` is proved).
+
+## Hecke self-adjointness of the bracket (`hecke_adjoint.py`, 18 Nov 2026)
+
+Popa–Zagier's explicit element `T̃_n` (their eq. (15), implemented from TauCeti's
+`PopaZagier.weight`), acting on period polynomials. Exact arithmetic.
+
+| `w` | `n` | preserves `W_w` | `(X^w − Y^w) ∣ T̃_n = σ_{w+1}(n)(X^w − Y^w)` | `{P ∣ T̃_n, Q} = {P, Q ∣ T̃_n}` on `W_w` | note |
+|---|---|---|---|---|---|
+| 10 | 2 | yes | yes | yes | acts as `τ(2) = −24` modulo `X¹⁰ − Y¹⁰` |
+| 10 | 3 | yes | yes | yes | acts as `τ(3) = 252` modulo `X¹⁰ − Y¹⁰` |
+| 22 | 2 | yes | yes | yes | trace on `W₂₂` is `8390769 = σ₂₃(2) + 2 · 1080`, and `1080 = Tr(T₂ ∣ S₂₄)` |
+
+So self-adjointness holds in a case where `Tₙ` is not a scalar (weight 24, rank 4). The general
+statement is a theorem of Paşol and Popa (arXiv 1207.5766, Theorem 1): for every `T̃_n` satisfying
+the period relation, `T̃_n (T − T⁻¹) + (T⁻¹ − T) T̃_n^∨ ∈ I + I^∨`, where `I = (1 + S)R_n +
+(1 + U + U²)R_n` and `∨` is the adjugate; their proof is algebraic (matrix bookkeeping with a
+four-term relation). Their conventions for left and right actions differ from TauCeti's.

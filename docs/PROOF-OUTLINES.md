@@ -1622,6 +1622,13 @@ So the pairing divided by `10!` is `6` times the standard symplectic form on `�
   factor `10!` by construction; "the form divided by `10!`" is not introduced as an object.
   `[not on the roadmap]`
 - That `P⁺`, `P⁻` are the period polynomials of `Δ` up to its two real periods. `[S31(b)]`
+  Within reach: the odd period polynomial of `Δ` lies in the odd part of `W₁₀(ℂ)`, which is the
+  line of `P⁻`, and the even one in the span of `P⁺` and `X¹⁰ − Y¹⁰`.
+- `Tₙ` self-adjoint for the pairing, for general `w`. Proved here only for `w = 10`
+  (`latticePairing_heckeLattice_ten`, where `Tₙ` is a scalar). True numerically in weight 24
+  (`docs/NUMERICS.md`). The general statement is Paşol–Popa's Theorem 1 (arXiv 1207.5766), an
+  algebraic identity for the Hecke elements under the adjugate; its proof is a paper-length
+  argument, not blocked on analysis. `[S31(b)]`
 
 ### S33(c). Fifths and octaves: the Pythagorean comma (`Tones/Comma.lean`, 17 Nov 2026)
 
