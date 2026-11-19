@@ -2416,3 +2416,25 @@ multiplicity one), transported through `q`-expansions.
 **Not proved.** That the Hodge structure is the direct sum of the planes as TauCeti Hodge
 structures (an internal direct sum statement) `[S31(b)]`; the integral version on `L_w` (the
 planes are defined over the field of coefficients of `f`, not over `ℤ`) `[S31(b)]`.
+
+### S34(b). The moments of `E_k` at the puncture (`Puncture/EisensteinMoments.lean`, 19 Nov 2026)
+
+**Results** (standard axioms), for `k ≥ 4` even, `E_k` Mathlib's normalised Eisenstein series and
+`Λ(f, s)` Mathlib's completed `L`-function (the regularised Mellin transform of `f(it) − a₀`):
+
+* `L_E`: `L(E_k, s) = −(2k/B_k) ζ(s) ζ(s − k + 1)` for `s ∉ {0, 1, k}`;
+* `tendsto_mul_Λ_E_zero`: `s Λ(E_k, s) → −1` as `s → 0` (the pole at the puncture, residue `−a₀`);
+* `Λ_E_two_mul`: `Λ(E_k, 2m) = (−1)^{m+1} k B_{2m} B_{k−2m} / (2m (k − 2m) B_k)` for `2 ≤ 2m ≤ k − 2`;
+* `Λ_E_two_mul_add_one`: `Λ(E_k, 2m + 1) = 0` for `3 ≤ 2m + 1 ≤ k − 3`.
+
+| Statement | Outline |
+|---|---|
+| Half-plane | Coefficients `−(2k/B_k)σ_{k−1}(n)` (Mathlib's `E_qExpansion_coeff`); TauCeti's `LSeries_qExpansion_coeff_eq`; our `LSeries_sigma` (`Dedekind/ThetaLFunction.lean`). |
+| Continuation | `L = Λ · 2/Γ_ℂ` is differentiable off `{0, k}` (`WeakFEPair.differentiableAt_Λ`, `differentiable_Gammaℂ_inv`); `ζ(s)ζ(s − k + 1)` off `{1, k}`; `ℂ ∖ {0, 1, k}` is connected (complement of a countable set, `ℂ` of real rank 2); identity theorem from `s = k + 2`. |
+| Residue | `WeakFEPair.Λ_residue_zero` with `f₀ = a₀ = 1`. |
+| Even moments | `Λ(f, n + 1) = n!/(2π)^{n+1} L(f, n + 1)` (TauCeti); `ζ(2m) = (−1)^{m+1}2^{2m−1}π^{2m}B_{2m}/(2m)!`, `ζ(2m + 1 − k) = −B_{k−2m}/(k − 2m)` (`k − 1 − 2m` odd); the powers of `π` cancel. Check: `k = 4`, `m = 1` gives `−5/6 = 240 ζ(2) ζ(−1)/(2π)²`. |
+| Odd moments | `ζ(2m + 2 − k) = ζ(−2(k/2 − m − 1)) = 0` (trivial zero). |
+
+**Not proved.** The regularised period polynomial of `E_k` as a rational function with the
+`X⁻¹`, `X^{k−1}` terms and its period relations (Kohnen–Zagier) `[S34(b)]`; Rankin–Selberg
+`[S34(b)]`; the transcendence of the periods of `Δ` `[not on the roadmap]`.
