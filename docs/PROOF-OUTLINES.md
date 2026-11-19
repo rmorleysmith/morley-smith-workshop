@@ -2243,11 +2243,37 @@ Numerical check (`scripts/numerics/haberland.py`, 30 digits, `f = g = Δ`): `(Δ
 1.0353620568043209223…·10⁻⁶`; `6 C_k (Δ, Δ)`, `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` and six times the
 arc integral of step 4 all agree.
 
-Not proved yet:
-- Step 1–2 in Lean: Green's theorem on `𝒟_Y` by pulling back along
-  `(u, v) ↦ u + i(√(1 − u²) + v(Y − √(1 − u²)))` from `[−½, ½] × [0, 1]`
-  (TauCeti `integral_fderiv_sub_fderiv_Icc`); the Petersson integral over `𝒟_Y` tends to
-  TauCeti's `CuspForm.peterssonInnerFd`. `[S34(c)]`, next.
+Green's theorem, **done 19 Nov 2026** (`Haberland/ShearGreen.lean`, standard axioms). The
+cut-off is along the translate `√(1 − u²) + L` of the arc rather than at a fixed height: the
+shear `(u, v) ↦ (u, h(u) + v)` has Jacobian 1 (it preserves area, as the owner noted), so the
+pull-back has the same curl and no change-of-variables factor. Built on Mathlib's divergence
+theorem on a rectangle (`integral_divergence_prod_Icc_of_hasFDerivAt_of_le`), which is
+vector-valued, so complex forms need no splitting into real and imaginary parts.
+- `integral_curl_shear`: Green for `P dx + Q dy` on the sheared rectangle, any `C²` shear `h`.
+- `integral_dzbar_shear`: the case `G dz̄`, curl `−i G'(1) − G'(i)`; bottom and top edges carry
+  `(1 − i h'(u)) du`, the sides `−i dv`.
+- `curl_conj_mul`: for `a`, `B` holomorphic the curl of `conj(a) B dz̄` is `−2i conj(a) B'`.
+- `arcHeight u = √(1 − u²)`, `C²` on `u² < 1`, positive there.
+
+Plan for the rest (all `[S34(c)]`). The one object is the vector-valued Eichler integral
+`𝓡_f(z) = ∫_z^{i∞} f(t)(t − X)^w dt` (vertical ray), with
+- (R1) holomorphic, `d𝓡_f/dz = −f(z)(z − X)^w`. Route: `(t − X)^w = ∑_m C(w,m)(t − z)^m (z − X)^{w−m}`
+  gives `𝓡_f(z) = ∑_m C(w,m)(z − X)^{w−m} κ_m E_{m+1}f(z)`, `κ_m = m!/(−2πi)^{m+1}`, with
+  TauCeti's `eichlerIntegral` (holomorphic, `D E_{m+1} = E_m`, `E_0 f = f` for a cusp form,
+  `eichlerIntegral_eq_integral` for the ray integral); the derivative telescopes since
+  `2πi κ_m = −m κ_{m−1}`.
+- (R2) `𝓡_f(z + 1) = 𝓡_f(z) ∣ T⁻¹`, (R3) `𝓡_f(Sz) = (𝓡_f(z) − ρ_f) ∣ S`: both sides have the same
+  derivative by (R1) and modularity of `f`, so they differ by a constant on `ℍ`; the constant
+  is found as `z → i∞` (`𝓡_f → 0`, `𝓡_f(i/y) → ρ_f`, and `ρ_f ∣ S = −ρ_f`).
+- (R4) exponential decay of `𝓡_f(z)` as `Im z → ∞`, uniformly for `|Re z| ≤ ½` (Mathlib's
+  `Function.Periodic.exp_decay_of_zero_at_inf` for each `E_{m+1}f`).
+Then `G(z) = −𝓡_f(z)(z̄) · ḡ(z)` is a sum of terms `conj(a_j) B_j` (so `curl_conj_mul` applies,
+giving curl `C_k f ḡ y^{k−2}`), is `1`-periodic by (R2), decays by (R4), and satisfies the
+`S`-relation on the arc by (R3). The arc integral becomes `⟨ρ̄_f, 𝓡_g(ρ) − 𝓡_g(i)⟩` by the
+fundamental theorem of calculus along the arc with the primitive `⟨ρ̄_f, 𝓡_g(·)⟩` from (R1), and
+(R3) at `i` and (R2)+(R3) at `ρ` are exactly the hypotheses of `six_mul_pairing_sub`. Also
+needed: the Petersson integral over `𝒟` as the limit of the sheared-rectangle integrals (the
+measure on `ℍ` is `dx dy / y²`), and `ρ_f` against TauCeti's `periodPolynomial` conventions.
 - Steps 3–5: the transformation laws of `F` and `R` (TauCeti's
   `EichlerIntegral/Transformation.lean` has the scalar Eichler integral's law, with
   `(z − τ)ⁿ` in place of `(t − z̄)^w`); the identification of `ρ_f` with TauCeti's
