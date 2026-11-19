@@ -320,4 +320,156 @@ theorem lintegral_strip_traceWeight (σ : ℝ) :
   rw [← hU, hΨ, lintegral_const_mul _ hAm, ENNReal.ofReal_add zero_le_one
       (Real.rpow_nonneg (by norm_num) _), ENNReal.ofReal_one, add_mul, one_mul]
 
+/-! ## The level-11 identity and the kernel -/
+
+open Filter Topology Asymptotics
+
+/-- The coefficients `aₙ` of `f = η(z)²η(11z)²`. -/
+noncomputable abbrev a11 (n : ℕ) : ℂ := (qExpansion 1 eta11Form).coeff n
+
+/-- `∫_{strip} |f|²y² y^σ dμ = ∑ |aₙ|² (4πn)^{−(σ+1)} Γ(σ + 1)`. -/
+theorem lintegral_strip_eta11 {σ : ℝ} (hσ : -1 < σ) :
+    ∫⁻ z in strip, ENNReal.ofReal (‖eta11Form z‖ ^ 2 * z.im ^ (2 : ℤ)) * imPow σ z =
+      ∑' n : ℕ, ENNReal.ofReal (‖a11 n‖ ^ 2 *
+        ((1 / (4 * π * n)) ^ (σ + 1) * Real.Gamma (σ + 1))) := by
+  have h := lintegral_strip_eq_tsum one_mem_strictPeriods_Γ₁₁ eta11Form (σ := σ)
+    (by push_cast; linarith)
+  rw [show σ + ((2 : ℤ) : ℝ) - 1 = σ + 1 by push_cast; ring] at h
+  exact h
+
+/-- **The level-11 Rankin–Selberg identity**: for `σ > 1`,
+`∫_𝒟 G E(z, σ) dμ = 2(1 + 11^σ) ∑ |aₙ|² (4πn)^{−(σ+1)} Γ(σ + 1)`. -/
+theorem rankinSelberg_eleven {σ : ℝ} (hσ : 1 < σ) :
+    ∫⁻ z in fdo, ENNReal.ofReal (traceWeight (Γ := Gamma0 11) eta11Form z) *
+        ENNReal.ofReal (coprimeEisenstein σ z) =
+      2 * ENNReal.ofReal (1 + 11 ^ σ) * ∑' n : ℕ, ENNReal.ofReal (‖a11 n‖ ^ 2 *
+        ((1 / (4 * π * n)) ^ (σ + 1) * Real.Gamma (σ + 1))) := by
+  rw [lintegral_traceWeight_coprimeEisenstein _ hσ, lintegral_strip_traceWeight,
+    lintegral_strip_eta11 (by linarith), mul_assoc]
+
+/-- Hecke's bound at level 11: `∑ |aₙ|² (4πn)^{−s} Γ(s)` converges for `s > 3`. -/
+theorem summable_a11 {s : ℝ} (hs : 3 < s) :
+    Summable fun n : ℕ ↦ ‖a11 n‖ ^ 2 * ((1 / (4 * π * n)) ^ s * Real.Gamma s) := by
+  have hH := CuspFormClass.qExpansion_isBigO eta11Form
+  rw [show Γ₁₁.strictWidthInfty = 1 from CongruenceSubgroup.strictWidthInfty_Gamma0 11] at hH
+  have hA : (fun n : ℕ ↦ ‖a11 n‖ ^ 2) =O[atTop] fun n : ℕ ↦ (n : ℝ) ^ (2 : ℝ) := by
+    refine (hH.norm_left.pow 2).congr' (Eventually.of_forall fun _ ↦ rfl)
+      (Eventually.of_forall fun n ↦ ?_)
+    simp only
+    rw [← Real.rpow_natCast, ← Real.rpow_mul (Nat.cast_nonneg n)]
+    push_cast
+    ring_nf
+  have hB : (fun n : ℕ ↦ (1 / (4 * π * n)) ^ s * Real.Gamma s) =O[atTop]
+      fun n : ℕ ↦ (n : ℝ) ^ (-s) := by
+    refine ((Asymptotics.isBigO_refl (fun n : ℕ ↦ (n : ℝ) ^ (-s)) atTop).const_mul_left
+      ((4 * π) ^ (-s) * Real.Gamma s)).congr' (Eventually.of_forall fun n ↦ ?_)
+      (Eventually.of_forall fun _ ↦ rfl)
+    simp only
+    rw [one_div, Real.inv_rpow (by positivity), Real.mul_rpow (by positivity) (Nat.cast_nonneg n),
+      Real.rpow_neg (by positivity), Real.rpow_neg (Nat.cast_nonneg n), mul_inv]
+    ring
+  refine summable_of_isBigO_nat' (Real.summable_nat_rpow.mpr (show (2 : ℝ) - s < -1 by linarith))
+    ((hA.mul hB).congr' (Eventually.of_forall fun _ ↦ rfl) ?_)
+  filter_upwards [eventually_gt_atTop 0] with n hn
+  rw [← Real.rpow_add (by exact_mod_cast hn)]
+  ring_nf
+
+/-- **Moments of the trace weight**: `∫_𝒟 G y^σ dμ < ∞` for `σ > 2`. -/
+theorem integrableOn_traceWeight_mul_rpow {σ : ℝ} (hσ : 2 < σ) :
+    IntegrableOn (fun z ↦ traceWeight (Γ := Gamma0 11) eta11Form z * z.im ^ σ) fdo := by
+  have hfin : ∫⁻ z in fdo, ENNReal.ofReal (traceWeight (Γ := Gamma0 11) eta11Form z) *
+      ENNReal.ofReal (z.im ^ σ) ≠ ∞ := by
+    have hle : ∫⁻ z in fdo, ENNReal.ofReal (traceWeight (Γ := Gamma0 11) eta11Form z) *
+        ENNReal.ofReal (z.im ^ σ) ≤ ∫⁻ z in fdo, ENNReal.ofReal
+          (traceWeight (Γ := Gamma0 11) eta11Form z) * ENNReal.ofReal (coprimeEisenstein σ z) :=
+      lintegral_mono fun z ↦ by
+        gcongr
+        exact im_rpow_le_coprimeEisenstein (by linarith) z
+    refine ne_top_of_le_ne_top ?_ hle
+    rw [rankinSelberg_eleven (by linarith), ← ENNReal.ofReal_tsum_of_nonneg
+      (fun n ↦ mul_nonneg (sq_nonneg _) (mul_nonneg (Real.rpow_nonneg (by positivity) _)
+        (Real.Gamma_nonneg_of_nonneg (by linarith)))) (summable_a11 (by linarith))]
+    exact ENNReal.mul_ne_top (ENNReal.mul_ne_top (by norm_num) ENNReal.ofReal_ne_top)
+      ENNReal.ofReal_ne_top
+  have hm : Measurable fun z : ℍ ↦ ENNReal.ofReal (traceWeight (Γ := Gamma0 11) eta11Form z) *
+      ENNReal.ofReal (z.im ^ σ) :=
+    (ENNReal.measurable_ofReal.comp (continuous_traceWeight _).measurable).mul
+      (ENNReal.measurable_ofReal.comp (UpperHalfPlane.continuous_im.measurable.pow_const σ))
+  refine (integrable_toReal_of_lintegral_ne_top hm.aemeasurable hfin).congr
+    (Eventually.of_forall fun z ↦ ?_)
+  simp only
+  rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal (traceWeight_nonneg _ z),
+    ENNReal.toReal_ofReal (Real.rpow_nonneg z.im_pos.le _)]
+
+/-- **The trace weight of `η(z)²η(11z)²` is a Rankin–Selberg kernel.** -/
+theorem isKernel_eta11 : IsKernel (traceWeight (Γ := Gamma0 11) eta11Form) :=
+  ⟨continuous_traceWeight _, traceWeight_nonneg _,
+    fun _ hσ ↦ integrableOn_traceWeight_mul_rpow hσ⟩
+
+/-! ## The completed Rankin–Selberg function at level 11 -/
+
+/-- **The completed Rankin–Selberg function of `η(z)²η(11z)²`**, meromorphic on `ℂ`. -/
+noncomputable def rsΛ11 (s : ℂ) : ℂ := kernelΛ isKernel_eta11 s
+
+/-- **The functional equation** `Λ₁₁(1 − s) = Λ₁₁(s)`. -/
+theorem rsΛ11_one_sub (s : ℂ) : rsΛ11 (1 - s) = rsΛ11 s := kernelΛ_one_sub _ s
+
+theorem differentiableAt_rsΛ11 {s : ℂ} (hs0 : s ≠ 0) (hs1 : s ≠ 1) :
+    DifferentiableAt ℂ rsΛ11 s :=
+  differentiableAt_kernelΛ _ hs0 hs1
+
+/-- `∫_𝒟 G dμ = ⟨f, f⟩_{Γ₀(11)}`. -/
+theorem kernelNorm_eta11 : kernelNorm (traceWeight (Γ := Gamma0 11) eta11Form) =
+    (CuspForm.peterssonInnerCosets eta11Form eta11Form).re :=
+  integral_traceWeight _
+
+/-- **The residue at `s = 1` is the Petersson norm** `⟨f, f⟩_{Γ₀(11)}`. -/
+theorem tendsto_rsΛ11_residue_one :
+    Tendsto (fun s : ℂ ↦ (s - 1) * rsΛ11 s) (𝓝[≠] 1)
+      (𝓝 ((CuspForm.peterssonInnerCosets eta11Form eta11Form).re : ℂ)) := by
+  rw [← kernelNorm_eta11]
+  exact tendsto_kernelΛ_residue_one _
+
+theorem a11_term (n : ℕ) (s : ℝ) :
+    ‖a11 n‖ ^ 2 * ((1 / (4 * π * n)) ^ s * Real.Gamma s) =
+      gammaFactor s * (‖a11 n‖ ^ 2 * (n : ℝ) ^ (-s)) := by
+  rw [gammaFactor, one_div, Real.inv_rpow (by positivity),
+    Real.mul_rpow (by positivity) (Nat.cast_nonneg n), Real.rpow_neg (by positivity),
+    Real.rpow_neg (Nat.cast_nonneg n), mul_inv]
+  ring
+
+/-- **`∑ aₙ² n^{−s}` converges for `s > 2`** (from the finiteness of the kernel integral; no Hecke
+bound needed). -/
+theorem summable_a11_rpow_neg {s : ℝ} (hs : 2 < s) :
+    Summable fun n : ℕ ↦ ‖a11 n‖ ^ 2 * (n : ℝ) ^ (-s) := by
+  have hσ : 1 < s - 1 := by linarith
+  have h := isKernel_eta11.lintegral_coprimeEisenstein_ne_top hσ
+  rw [rankinSelberg_eleven hσ, show s - 1 + 1 = s by ring] at h
+  have h' : ∑' n : ℕ, ENNReal.ofReal (‖a11 n‖ ^ 2 *
+      ((1 / (4 * π * n)) ^ s * Real.Gamma s)) ≠ ∞ := fun h0 ↦ h (by
+    rw [h0, ENNReal.mul_top (by positivity)])
+  have hsum : Summable fun n : ℕ ↦ gammaFactor s * (‖a11 n‖ ^ 2 * (n : ℝ) ^ (-s)) := by
+    refine (ENNReal.summable_toReal h').congr fun n ↦ ?_
+    rw [ENNReal.toReal_ofReal (mul_nonneg (sq_nonneg _) (mul_nonneg
+      (Real.rpow_nonneg (by positivity) _) (Real.Gamma_nonneg_of_nonneg (by linarith)))),
+      a11_term]
+  exact (summable_mul_left_iff (gammaFactor_pos (by linarith)).ne').mp hsum
+
+/-- **`Λ₁₁` at real `σ > 1`**:
+`Λ₁₁(σ) = π^{−σ}Γ(σ)ζ(2σ) · 2(1 + 11^σ) Γ(σ + 1)(4π)^{−(σ+1)} ∑ aₙ² n^{−(σ+1)}`. -/
+theorem rsΛ11_ofReal {σ : ℝ} (hσ : 1 < σ) :
+    rsΛ11 σ = ((π ^ (-σ) * Real.Gamma σ * (∑' n : ℕ, (n : ℝ) ^ (-(2 * σ))) *
+      (2 * (1 + 11 ^ σ) * gammaFactor (σ + 1) *
+        ∑' n : ℕ, ‖a11 n‖ ^ 2 * (n : ℝ) ^ (-(σ + 1))) : ℝ) : ℂ) := by
+  rw [rsΛ11, kernelΛ_ofReal _ hσ, rankinSelberg_eleven hσ]
+  congr 2
+  have hs : (0 : ℝ) < σ + 1 := by linarith
+  simp_rw [a11_term]
+  rw [ENNReal.toReal_mul, ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity),
+    ENNReal.tsum_toReal_eq (fun _ ↦ ENNReal.ofReal_ne_top)]
+  simp_rw [ENNReal.toReal_ofReal (mul_nonneg (gammaFactor_pos hs).le
+    (mul_nonneg (sq_nonneg _) (Real.rpow_nonneg (Nat.cast_nonneg _) _)))]
+  rw [tsum_mul_left, ENNReal.toReal_ofNat]
+  ring
+
 end TauTrack.RankinSelberg
