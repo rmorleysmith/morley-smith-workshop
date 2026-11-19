@@ -2438,3 +2438,24 @@ planes are defined over the field of coefficients of `f`, not over `ℤ`) `[S31(
 **Not proved.** The regularised period polynomial of `E_k` as a rational function with the
 `X⁻¹`, `X^{k−1}` terms and its period relations (Kohnen–Zagier) `[S34(b)]`; Rankin–Selberg
 `[S34(b)]`; the transcendence of the periods of `Δ` `[not on the roadmap]`.
+
+### S34(b), plan. Rankin–Selberg by unfolding (planned 19 Nov 2026, not started)
+
+Goal: for a level-one cusp form `f = ∑ aₙqⁿ` of weight `k`, and `Re s > 1`,
+`∫_𝒟 |f|² yᵏ E(z, s) dμ = (4π)^{−(s+k−1)} Γ(s + k − 1) ∑ |aₙ|² n^{−(s+k−1)}`, with
+`E(z, s) = ∑_{Γ∞\PSL(2,ℤ)} Im(γz)^s = E*(z, s)/(2ζ(2s))`; then continuation and the residue
+`Res_{s=k} ∑|aₙ|² n^{−s} = (4π)ᵏ/Γ(k) · (3/π) ⟨f, f⟩` (statement from memory, to be checked).
+
+Steps and what exists (scan of 19 Nov 2026: no Rankin–Selberg in TauCeti or Mathlib):
+1. `Γ∞ ≤ PSL(2, ℤ)` (the image of `⟨T, −1⟩`); the strip `{0 < Re z < 1}` is a fundamental domain
+   for it. To write.
+2. TauCeti's `isFundamentalDomain_iUnion_out_inv_smul_fdo Γ∞`: the translates of `𝒟ᵒ` over
+   `Γ∞\PSL(2, ℤ)` tile another fundamental domain; Mathlib's
+   `IsFundamentalDomain.setIntegral_eq` compares the two integrals of a `Γ∞`-invariant function.
+3. Split the union (countable, disjoint), move each piece back to `𝒟ᵒ` (the action preserves the
+   measure), exchange sum and integral (absolute convergence for `Re s > 1`, `|f|²yᵏ` bounded).
+4. The coset sum is the coprime Eisenstein series: `Im(γz)^s = y^s/|cz + d|^{2s}`;
+   `Zeros/CoprimeEisenstein.lean` relates it to `E*(z, s)` of S27.
+5. The strip integral: Parseval in `x` for `f(x + iy)` (orthogonality of `e^{2πinx}` on `[0, 1]`),
+   then the Mellin integral `∫₀^∞ e^{−4πny} y^{s+k−2} dy = Γ(s + k − 1)(4πn)^{−(s+k−1)}`.
+6. Continuation and residue from S27 (`eisensteinCont`, residue `π` of `E*` at `s = 1`).
