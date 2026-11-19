@@ -2605,3 +2605,32 @@ Numerics (`scripts/numerics/sym_square_periods.py`, mpmath, 30 digits): all thre
 digits; `L(Δ, 5) = 0.6667091884`, `L(Δ, 6) = 0.7921228386`, `L(Sym²Δ, 12) = 0.6317929457`.
 The general rationality statement `L(Sym² f, k) ∈ π^{k+1}ω₊ω₋ℚ(f)` (Sturm, Zagier; from memory)
 needs Manin's rationality of the periods for every `f`, which we have only for `Δ` `[S34(b)]`.
+
+### S34(b), plan. Rankin–Selberg at level 11 (planned 19 Nov 2026)
+
+Route: reuse the level-one theta continuation with any `SL(2, ℤ)`-invariant kernel `F` in place of
+`|f|²yᵏ`, and feed it the trace of `|f|²y²` over the twelve cosets of `Γ₀(11)`. No fundamental
+domain for `Γ₀(11)` is needed beyond TauCeti's coset form of the Petersson product.
+1. `RankinSelberg/Kernel.lean` (generic): for continuous `F ≥ 0` with `∫_𝒟 F y^σ dμ < ∞` for
+   `σ > 2`: `Φ_F(t) = ∫_𝒟 F(Θ_z(t) − 1)`, the `WeakFEPair`, `Λ_F(1 − s) = Λ_F(s)`, poles at `0, 1`
+   with residues `∓∫_𝒟 F`, and `Λ_F(σ) = π^{−σ}Γ(σ)ζ(2σ)∫_𝒟 F·E(z, σ)` for `σ > 1`.
+   `Continuation.lean` becomes the instance `F = |f|²yᵏ`.
+2. `RankinSelberg/Trace.lean` (any finite-index `Γ ≤ SL(2, ℤ)`):
+   `G_f(z) = ∑_{q ∈ SL₂(ℤ)/Γ·{±I}} |(f∣q⁻¹)(z)|²yᵏ` is continuous and `SL(2, ℤ)`-invariant, and
+   `∫_𝒟 G_f = ⟨f, f⟩_Γ` (TauCeti's `peterssonInnerCosets`).
+3. Level 11: coset representatives `1`, `T^{−j}S` (`j < 11`); the Fricke relation
+   `f∣S = −(1/11) f(z/11)` for `f = η(z)²η(11z)²` (from `η(−1/z)² = −iz η(z)²`); so
+   `G(z) = y²(|f(z)|² + (1/121)∑_{j<11}|f((z + j)/11)|²)`.
+4. The strip: `∫_{strip} G y^σ dμ = (1 + 11^σ)Γ(σ + 1)∑ aₙ²(4πn)^{−σ−1}` (Parseval at heights `y` and
+   `y/11`; the eleven translates tile `[0, 1]`).
+5. Hence `Λ₁₁(σ) = π^{−σ}Γ(σ)ζ(2σ)·2(1 + 11^σ)Γ(σ + 1)(4π)^{−σ−1}D(σ + 1)`, `D(s) = ∑aₙ²n^{−s}`:
+   continuation, `Λ₁₁(1 − s) = Λ₁₁(s)`, and **`Res_{s=2} D(s) = 4π⟨f, f⟩_{Γ₀(11)}`**
+   (in general `3(4π)ᵏ/(π(N + 1)Γ(k))⟨f, f⟩_{Γ₀(N)}` for prime `N`).
+Numerics (`scripts/numerics/level11_petersson.py`): the Fricke relation and the invariance of `G` to
+30 digits; `⟨f, f⟩_{Γ₀(11)} = 0.0469001478735` (quadrature over `𝒟`); smoothed sums
+`∑aₙ²e^{−n/X}/X² = 0.59288, 0.59078, 0.58906` for `X = 150, 300, 600` against `4π⟨f, f⟩ = 0.58936`;
+and **`4π²⟨f, f⟩ = 1.851543623455959` = the area of the period lattice of 11a1**
+(`Ω·Im ω₂ = 1.26920930427955 × 1.45881661693850`), to 16 digits: the Petersson norm is the area of
+the torus `X₀(11)`, as Zagier's degree formula `deg φ = 4π²⟨f, f⟩/vol(E)` predicts for the
+degree-one parametrisation `X₀(11) → 11a1` (from memory). That area statement needs the
+Abel–Jacobi map and is not planned `[S34(b)]`.
