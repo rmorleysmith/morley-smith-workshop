@@ -2285,11 +2285,26 @@ The analytic half, **done 19 Nov 2026** except the limit (all standard axioms):
   sides cancelling by periodicity (`green_boundaryG`):
   `∫∫ −2i f ḡ (z̄ − z)ʷ = ∫_arc G dz̄ − top(T)`.
 
-Remaining `[S34(c)]`: (i) `top(T) → 0` as `T → ∞` (`Φ_f` grows at most polynomially in
-`Im z`, `g` decays exponentially); (ii) the area integral over the sheared rectangle equals the
-integral over `{|x| ≤ ½, h(x) ≤ y ≤ h(x) + T}` (the shear is measure-preserving: Mathlib's
-`MeasurePreserving.skew_product`), which increases to the fundamental domain; (iii) the plane
-integral of `f ḡ y^w` over the domain is TauCeti's `peterssonInner k 𝒟 g f`
-(`volume` on `ℍ` is `dx dy / y²`; TauCeti's `image_idealRegion_eq_preimage` has the domain in
-coordinates). Then, with `(z̄ − z)ʷ = (2i)ʷ yʷ` (`w` even),
-`6 · (−(2i)^{w+1}) · (f, g) = conj {r̄_f, r_g} = {r_f, r̄_g}`.
+The limit, **done 19 Nov 2026**:
+- `Haberland/TopDecay.lean`. `Φ_f(z) = ∑ⱼ C(w,j)(−1)ʲ (z̄ − z)^{w−j} e_j(z)` with `|z̄ − z| = 2y`
+  and the `e_j` bounded at `i∞` (TauCeti's `isZeroAtImInfty_eichlerIntegral`), so `Φ_f = O(yʷ)`;
+  `g = O(e^{−2πy})` (Mathlib's `CuspFormClass.exp_decay_atImInfty`); hence `G → 0` at `i∞` and
+  `top(T) → 0` (`tendsto_topIntegral`).
+- `Haberland/PeterssonPlane.lean`. Mathlib's measure on `ℍ` is the pull-back of Lebesgue
+  measure with density `1/y²`; set integrals and integrability over measurable `D ⊆ ℍ` move to
+  `ℝ × ℝ` (`setIntegral_upperHalfPlane`, `integrableOn_upperHalfPlane_iff`), and `𝒟` is
+  `{|x| ≤ ½, y ≥ √(1 − x²)}` in coordinates (`toC_preimage_fd`).
+- `Haberland/Formula.lean`. The shear is measure preserving (`MeasurePreserving.skew_product`
+  with translations), so the rectangle integral is the integral over the truncated domain
+  `fdTrunc T`; `fdTrunc n` increases to `𝒟` (`tendsto_setIntegral_of_monotone`, integrability from
+  TauCeti's `integrableOn_petersson_fd_left`); on `𝒟` the area integrand is `(−2i)ʷ` times the
+  plane Petersson integrand.
+
+**Haberland's formula, done 19 Nov 2026** (`TauTrack.Haberland.haberland`, standard axioms):
+for level-one cusp forms `f`, `g` of weight `w + 2`, `w` even,
+`6 (−2i)^{w+1} ⟨g, f⟩ = conj {r̄_f, r_g}`, with `⟨g, f⟩ = peterssonInner (w + 2) 𝒟 g f`
+(`= ∫_𝒟 ḡ f yᵏ dμ`, Paşol–Popa's `(f, g)`), `{P, Q} = ⟨P ∣ T − P ∣ T⁻¹, Q⟩`. Since
+`(−2i)^{w+1} = −(2i)^{k−1} = C_k` for `w` even, this is Paşol–Popa's Theorem 3.2(a). The `6`
+is `2 · 3`, the orders of the stabilisers of `i` and `ρ`. Files, in order: `ShearGreen`,
+`VectorEichler`, `ArcPairing`, `BoundaryForm`, `BoundaryGreen`, `TopDecay`, `PeterssonPlane`,
+`Formula` (all in `tau-track/TauTrack/Haberland/`), with `Cohomology/HaberlandAlgebra`.
