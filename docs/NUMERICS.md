@@ -77,3 +77,11 @@ statement is a theorem of Paşol and Popa (arXiv 1207.5766, Theorem 1): for ever
 the period relation, `T̃_n (T − T⁻¹) + (T⁻¹ − T) T̃_n^∨ ∈ I + I^∨`, where `I = (1 + S)R_n +
 (1 + U + U²)R_n` and `∨` is the adjugate; their proof is algebraic (matrix bookkeeping with a
 four-term relation). Their conventions for left and right actions differ from TauCeti's.
+
+## Haberland's formula for Δ (19 Nov 2026, `scripts/numerics/haberland.py`)
+
+Computed, not proved. 30 digits, `q`-series to 60 terms.
+- Petersson norm `(Δ, Δ) = ∫_𝒟 |Δ|² y¹² dx dy / y² = 1.03536205680432092234781681223·10⁻⁶`.
+- `6 C₁₂ (Δ, Δ) = 0.0127225289540114954938099729886 i` (`C_k = −(2i)^{k−1}`), equal to
+  `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
+- The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.

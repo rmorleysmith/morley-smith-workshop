@@ -2212,3 +2212,44 @@ Not proved: the tree (the orbit of the arc from `i` to `ρ` is a trivalent tree 
 See the description field of each `formalization.yaml`:
 `Workshop/RamanujanCongruences`, `tau-track/TauTrack/LevelEleven`, `tau-track/TauTrack/RamanujanTau`,
 `Workshop/HeckePropagation`.
+
+### S34(c). Haberland's formula through the standard fundamental domain (19 Nov 2026)
+
+Source for the statement: Paşol–Popa, arXiv 1202.5802, Theorem 3.2(a), conventions of their §2–3
+(read 19 Nov 2026 through ar5iv): `ρ_f(X) = ∫₀^{i∞} f(t)(t − X)^w dt`,
+`(f, g) = ∫_{SL₂(ℤ)\ℍ} f ḡ y^k dx dy / y²`, `⟨(aX + b)^w, (cX + d)^w⟩ = (ad − bc)^w`,
+`P ∣ g = P(gX)(cX + d)^w` (this is TauCeti's `binaryFormRep (op g)`), and
+`6 C_k (f, g) = ⟨ρ_f ∣ (T − T⁻¹), ρ̄_g⟩`, `C_k = −(2i)^{k−1}`. Their proof uses Stokes on the
+ideal quadrilateral `i∞, −1, 0, 1` (six copies of the fundamental domain, three cusps). The
+derivation below (mine) uses the standard domain `𝒟`, which has one cusp, so that it can run
+on TauCeti's Green theorem for a rectangle.
+
+1. `F(z) = ∫_{i∞}^z f(t)(t − z̄)^w dt`; `∂F/∂z = f(z)(z − z̄)^w` and `ḡ` is antiholomorphic, so
+   `d(F ḡ dz̄) = f ḡ (2iy)^w dz ∧ dz̄ = C_k f ḡ y^k dx dy / y²`.
+2. Stokes on `𝒟` cut at height `Y`; the top edge tends to `0` (both factors decay at the cusp).
+3. Vertical sides: `F(z + 1) = F(z)` (the period of `T` vanishes), so they cancel.
+4. Arc: `S` maps the arc `ρ → i` onto `i → ρ + 1`; with `j(S, z̄)^w F(Sz) = F(z) + ρ_f(z̄)`
+   (Paşol–Popa (3.5) at level one) the weights cancel and
+   `C_k (f, g) = −∫_ρ^i ρ_f(τ̄) ḡ(τ) dτ̄ = −conj ⟨ρ̄_f, R_ρ − R_i⟩`,
+   `R_z = ∫_z^{i∞} g(t)(t − X)^w dt` (using `P(τ) = ⟨P, (X − τ)^w⟩` for `w` even).
+5. `R_{Sz} = (R_z − ρ_g) ∣ S` and `R_{Tz} = R_z ∣ T⁻¹`; at the fixed points `S i = i` and
+   `S T ρ = ρ`: `R_i = (R_i − ρ_g) ∣ S`, `R_ρ = (R_ρ ∣ T⁻¹ − ρ_g) ∣ S`.
+6. Algebra (**done 19 Nov 2026**, `Cohomology/HaberlandAlgebra.lean`, standard axioms):
+   `2⟨P, R_i⟩ = ⟨P, ρ⟩` (order 2 at `i`), `3⟨P, R_ρ⟩ = ⟨P, ρ⟩ + ⟨P ∣ T⁻¹, ρ⟩` (order 3 at `ρ`),
+   `⟨P ∣ T, Q⟩ + ⟨P, Q ∣ T⟩ = ⟨P, Q⟩`, hence `6⟨P, R_ρ − R_i⟩ = −{P, ρ}`
+   (`six_mul_pairing_sub`). With step 4: `6 C_k (f, g) = {ρ_f, ρ̄_g}`.
+
+Numerical check (`scripts/numerics/haberland.py`, 30 digits, `f = g = Δ`): `(Δ, Δ) =
+1.0353620568043209223…·10⁻⁶`; `6 C_k (Δ, Δ)`, `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` and six times the
+arc integral of step 4 all agree.
+
+Not proved yet:
+- Step 1–2 in Lean: Green's theorem on `𝒟_Y` by pulling back along
+  `(u, v) ↦ u + i(√(1 − u²) + v(Y − √(1 − u²)))` from `[−½, ½] × [0, 1]`
+  (TauCeti `integral_fderiv_sub_fderiv_Icc`); the Petersson integral over `𝒟_Y` tends to
+  TauCeti's `CuspForm.peterssonInnerFd`. `[S34(c)]`, next.
+- Steps 3–5: the transformation laws of `F` and `R` (TauCeti's
+  `EichlerIntegral/Transformation.lean` has the scalar Eichler integral's law, with
+  `(z − τ)ⁿ` in place of `(t − z̄)^w`); the identification of `ρ_f` with TauCeti's
+  `periodPolynomial` (its binary form convention to be checked). `[S34(c)]`
+- The decay of the top edge. `[S34(c)]`
