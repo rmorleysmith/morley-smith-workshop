@@ -2661,3 +2661,34 @@ Numerically `4π⟨f, f⟩ = 0.589365 = Area(11a1)/π`. Not done: the complex-`s
 `LFunction.lean`, routine); the symmetric square at level 11 (Euler factor `1/(1 − 11^{−s})` at the
 bad prime, since `a(11^r) = 1`); the area statement `4π²⟨f, f⟩ = vol(E)` (Abel–Jacobi)
 `[S34(b)]`.
+
+### S34(b), continued. The symmetric square at level 11 (`RankinSelberg/SymSquare11.lean`, 19 Nov 2026)
+
+**Results** (standard axioms). For `f = η(z)²η(11z)²` and `χ₀` the trivial character mod 11:
+* `newform11_eleven`: `a₁₁ = 1` (the `q¹⁰` coefficient of `∏(1 − qⁿ)²`, from `q⁵·q⁵`; pentagonal
+  numbers up to 11 by bounding `k`), so `a(11ʳ) = 1`.
+* `symSq11 = (n ↦ aₙ²) * (n ↦ χ₀(n)μ(n)n) * sqLift(m ↦ χ₀(m)m²)`, i.e.
+  `L(Sym² f, s) = D(s) L(χ₀, 2s − 2)/L(χ₀, s − 1)`; Euler factors: `bell_symSq11`
+  (`p ≠ 11`): `1/((1 − (a_p² − 2p)X + p²X²)(1 − pX))` `= 1/((1 − α²X)(1 − αβX)(1 − β²X))`;
+  `bell_symSq11_eleven`: `1/(1 − X)` at `p = 11`.
+* `LSeries_symSq11_mul`: `L(Sym² f, s) L(χ₀, s − 1) = L(χ₀, 2s − 2) D(s)` for `Re s > 2` (Mathlib's
+  `LSeries.mul_mu_eq_one`, `LFunctionTrivChar`).
+* **`tendsto_LSeries_symSq11`: `L(Sym² f, s) → 8π³⟨f, f⟩_{Γ₀(11)}/11` as `s → 2⁺`**: `(s − 2)D(s) → 4π⟨f, f⟩`,
+  `L(χ₀, 2) = (1 − 1/121)π²/6`, `(s − 2)L(χ₀, s − 1) → 1 − 1/11` (Mathlib's
+  `LFunctionTrivChar_residue_one`). In general (same proof) `L(Sym² f, k) = (π/2)(4π)ᵏ/(NΓ(k))·⟨f, f⟩_{Γ₀(N)}`
+  for prime `N` and `a_N² = 1` — the level-one formula divided by `N`.
+Numerics (`scripts/numerics/level11_symsquare.py`, numpy venv): partial Euler products at `s = 2` with
+the factor `1/(1 − 11^{−s})` give `1.059454, 1.057451, 1.057619, 1.057658` to `10⁴, 10⁵, 10⁶, 2·10⁶`,
+against `8π³⟨f, f⟩/11 = 1.0575992` (ratio `1.00002` at `10⁶`); the naive factor `(1 + 11X)/(1 − X)` would
+give `1.1537`. With the lattice area: `L(Sym² E, 2) = 2π·vol(E)/11`. Sources: the degree formula
+`L(Sym²E, 2)/(πiΩ) = deg φ/(N c²)·∏_{p²|N} U_p(2)` (Shimura, reformulated by Flach; Watkins, *Exp.
+Math.* 11 (2002); quoted in arXiv 2308.13708; Watkins' paper itself could not be fetched, 503) with
+`Ω` the complex volume (`πiΩ = 2π vol` if `Ω = ∫ω∧ω̄`) gives `deg φ = 1` for 11a, consistent; the
+normalisation of `Ω` there is not checked `[S34(b)]`.
+**Correction (19 Nov 2026).** I had suggested that Hida's theorem would connect `L(Sym² f, 2)` to the
+mod-5 Eisenstein congruence of ElevenFive. That is wrong as stated: Hida's congruence primes (Hida
+1981, Ribet 1983; search of 19 Nov) are congruences between *cusp forms*, detected by the adjoint
+value `L(1, Ad f) ~ L(Sym² f, k)`. `S₂(Γ₀(11))` is one-dimensional, so 11a has no cusp-form
+congruences (congruence number 1, matching `deg φ = 1`). The mod-5 congruence is with the Eisenstein
+series; it belongs to `L(f, 1)/Ω⁺ = 1/5` and the torsion point (Mazur's Eisenstein ideal), not to the
+symmetric square.
