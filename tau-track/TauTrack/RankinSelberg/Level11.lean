@@ -197,4 +197,127 @@ theorem traceWeight_eta11Form (z : ℍ) :
     rw [h]
     ring
 
+/-! ## The strip: the eleven translates tile it -/
+
+/-- The vertical strip `{j/11 ≤ Re w < (j + 1)/11}`. -/
+def subStrip (j : Fin 11) : Set ℍ := {w | ((j : ℕ) : ℝ) / 11 ≤ w.re ∧ w.re < (((j : ℕ) : ℝ) + 1) / 11}
+
+theorem measurableSet_subStrip (j : Fin 11) : MeasurableSet (subStrip j) :=
+  (measurableSet_le measurable_const UpperHalfPlane.continuous_re.measurable).inter
+    (measurableSet_lt UpperHalfPlane.continuous_re.measurable measurable_const)
+
+theorem shrinkPt_preimage (j : Fin 11) : shrinkPt j ⁻¹' subStrip j = strip := by
+  ext z
+  simp only [mem_preimage, subStrip, strip, mem_ofPred_eq, re_shrinkPt]
+  have h11 : (0 : ℝ) < 11 := by norm_num
+  constructor
+  · rintro ⟨h1, h2⟩
+    have h1' := (div_le_div_iff_of_pos_right h11).mp h1
+    have h2' := (div_lt_div_iff_of_pos_right h11).mp h2
+    constructor <;> linarith
+  · rintro ⟨h1, h2⟩
+    exact ⟨(div_le_div_iff_of_pos_right h11).mpr (by linarith),
+      (div_lt_div_iff_of_pos_right h11).mpr (by linarith)⟩
+
+theorem pairwise_disjoint_subStrip : Pairwise (Function.onFun Disjoint subStrip) := by
+  intro i j hij
+  rw [Function.onFun, Set.disjoint_left]
+  rintro w ⟨hi1, hi2⟩ ⟨hj1, hj2⟩
+  have h11 : (0 : ℝ) < 11 := by norm_num
+  have a := (div_lt_div_iff_of_pos_right h11).mp (hi1.trans_lt hj2)
+  have b := (div_lt_div_iff_of_pos_right h11).mp (hj1.trans_lt hi2)
+  have a' : (i : ℕ) < (j : ℕ) + 1 := by exact_mod_cast a
+  have b' : (j : ℕ) < (i : ℕ) + 1 := by exact_mod_cast b
+  exact hij (Fin.ext (by omega))
+
+theorem iUnion_subStrip : ⋃ j, subStrip j = strip := by
+  ext w
+  simp only [mem_iUnion, subStrip, strip, mem_ofPred_eq]
+  constructor
+  · rintro ⟨j, h1, h2⟩
+    have hj := j.isLt
+    have hj' : ((j : ℕ) : ℝ) + 1 ≤ 11 := by exact_mod_cast hj
+    constructor
+    · exact le_trans (by positivity) h1
+    · calc w.re < (((j : ℕ) : ℝ) + 1) / 11 := h2
+        _ ≤ 11 / 11 := by gcongr
+        _ = 1 := by norm_num
+  · rintro ⟨h1, h2⟩
+    have h0 : 0 ≤ 11 * w.re := by linarith
+    refine ⟨⟨⌊11 * w.re⌋₊, ?_⟩, ?_, ?_⟩
+    · have := Nat.floor_lt h0 |>.mpr (show 11 * w.re < ((11 : ℕ) : ℝ) by push_cast; linarith)
+      exact this
+    · rw [div_le_iff₀ (by norm_num)]
+      have := Nat.floor_le h0
+      simp only
+      linarith
+    · rw [lt_div_iff₀ (by norm_num)]
+      have := Nat.lt_floor_add_one (11 * w.re)
+      simp only
+      linarith
+
+theorem shrinkPt_eq_smul (j : Fin 11) (z : ℍ) :
+    shrinkPt j z = ((scaleGL 11)⁻¹ * ((T ^ ((j : ℕ) : ℤ) : SL(2, ℤ)) : GL (Fin 2) ℝ)) • z := by
+  rw [mul_smul, ← sl_moeb, modular_T_zpow_smul, shrinkPt, div11, Int.cast_natCast]
+
+theorem measurePreserving_shrinkPt (j : Fin 11) : MeasurePreserving (shrinkPt j) volume volume := by
+  have h : shrinkPt j = fun z ↦
+      ((scaleGL 11)⁻¹ * ((T ^ ((j : ℕ) : ℤ) : SL(2, ℤ)) : GL (Fin 2) ℝ)) • z :=
+    funext (shrinkPt_eq_smul j)
+  rw [h]
+  exact measurePreserving_smul _ volume
+
+theorem continuous_norm_sq_eta11 :
+    Continuous fun z : ℍ ↦ ‖eta11Form z‖ ^ 2 * z.im ^ (2 : ℤ) :=
+  ((ModularFormClass.continuous eta11Form).norm.pow 2).mul
+    (UpperHalfPlane.continuous_im.zpow₀ 2 fun z ↦ Or.inl z.im_ne_zero)
+
+/-- **The strip integral of the trace weight**: the eleven translates contribute `11^σ` times the
+first term, `∫_{strip} G y^σ dμ = (1 + 11^σ) ∫_{strip} |f|²y² y^σ dμ`. -/
+theorem lintegral_strip_traceWeight (σ : ℝ) :
+    ∫⁻ z in strip, ENNReal.ofReal (traceWeight (Γ := Gamma0 11) eta11Form z) * imPow σ z =
+      ENNReal.ofReal (1 + 11 ^ σ) *
+        ∫⁻ z in strip, ENNReal.ofReal (‖eta11Form z‖ ^ 2 * z.im ^ (2 : ℤ)) * imPow σ z := by
+  set A : ℍ → ℝ≥0∞ := fun z ↦ ENNReal.ofReal (‖eta11Form z‖ ^ 2 * z.im ^ (2 : ℤ)) * imPow σ z
+    with hA
+  set Ψ : ℍ → ℝ≥0∞ := fun w ↦ ENNReal.ofReal (11 ^ σ) * A w with hΨ
+  have hAm : Measurable A := (ENNReal.measurable_ofReal.comp continuous_norm_sq_eta11.measurable).mul
+    (ENNReal.measurable_ofReal.comp (UpperHalfPlane.continuous_im.measurable.pow_const σ))
+  have hΨm : Measurable Ψ := hAm.const_mul _
+  -- the integrand, split
+  have hpt : ∀ z : ℍ, ENNReal.ofReal (traceWeight (Γ := Gamma0 11) eta11Form z) * imPow σ z =
+      A z + ∑ j : Fin 11, Ψ (shrinkPt j z) := by
+    intro z
+    have hy := z.im_pos
+    have hnn : ∀ j : Fin 11, 0 ≤ ‖eta11Form (shrinkPt j z)‖ ^ 2 / 121 * z.im ^ (2 : ℤ) :=
+      fun j ↦ by positivity
+    rw [traceWeight_eta11Form, ENNReal.ofReal_add (by positivity)
+      (Finset.sum_nonneg fun j _ ↦ hnn j), ENNReal.ofReal_sum_of_nonneg fun j _ ↦ hnn j,
+      add_mul, Finset.sum_mul]
+    congr 1
+    refine Finset.sum_congr rfl fun j _ ↦ ?_
+    have hw : z.im = 11 * (shrinkPt j z).im := by rw [im_shrinkPt]; ring
+    have hw0 := (shrinkPt j z).im_pos
+    have hyσ : 0 ≤ (shrinkPt j z).im ^ σ := Real.rpow_nonneg hw0.le _
+    simp only [hΨ, hA, imPow]
+    repeat rw [← ENNReal.ofReal_mul (by positivity)]
+    congr 1
+    rw [hw, Real.mul_rpow (by norm_num) hw0.le]
+    simp only [zpow_two, pow_two]
+    ring
+  rw [setLIntegral_congr_fun measurableSet_strip (fun z _ ↦ hpt z),
+    lintegral_add_left hAm, lintegral_finsetSum (f := fun j z ↦ Ψ (shrinkPt j z)) _
+      fun j _ ↦ hΨm.comp (measurePreserving_shrinkPt j).measurable]
+  -- each translate
+  have hj : ∀ j : Fin 11, ∫⁻ z in strip, Ψ (shrinkPt j z) = ∫⁻ w in subStrip j, Ψ w := by
+    intro j
+    rw [← shrinkPt_preimage j]
+    exact (measurePreserving_shrinkPt j).setLIntegral_comp_preimage (measurableSet_subStrip j) hΨm
+  have hU : ∫⁻ w in strip, Ψ w = ∑ j, ∫⁻ w in subStrip j, Ψ w := by
+    rw [← iUnion_subStrip, lintegral_iUnion measurableSet_subStrip pairwise_disjoint_subStrip,
+      tsum_fintype]
+  simp_rw [hj]
+  rw [← hU, hΨ, lintegral_const_mul _ hAm, ENNReal.ofReal_add zero_le_one
+      (Real.rpow_nonneg (by norm_num) _), ENNReal.ofReal_one, add_mul, one_mul]
+
 end TauTrack.RankinSelberg
