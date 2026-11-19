@@ -130,8 +130,8 @@ theorem isElliptic_E11 : (E11 F).IsElliptic := by
   simp only [map_neg, map_pow, map_ofNat]
   exact (neg_ne_zero.mpr (pow_ne_zero _ h11)).isUnit
 
-/-- **The trace of Frobenius is `|F| + 1` modulo 5** over every finite field with `11 ≠ 0`. -/
 omit [DecidableEq F] in
+/-- **The trace of Frobenius is `|F| + 1` modulo 5** over every finite field with `11 ≠ 0`. -/
 theorem frobeniusTrace_modEq [Finite F] :
     (E11 F).frobeniusTrace ≡ Nat.card F + 1 [ZMOD 5] := by
   have := isElliptic_E11 h11
