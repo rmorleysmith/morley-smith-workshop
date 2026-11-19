@@ -98,20 +98,21 @@ theorem coe_pt (x : ℝ) {y : ℝ} (hy : 0 < y) : (pt x hy : ℂ) = x + y * I :=
 variable {k : ℤ}
 
 /-- **Parseval along a horizontal line** (Mathlib's
-`UpperHalfPlane.hasSum_norm_sq_qExpansion_coeff_mul_exp`, at level one):
+`UpperHalfPlane.hasSum_norm_sq_qExpansion_coeff_mul_exp`, for forms of period `1`):
 `∑ |aₙ|² e^{−4πny} = ∫₀¹ |f(x + iy)|² dx`. -/
-theorem hasSum_norm_sq_horizontal (f : ModularForm 𝒮ℒ k) {y : ℝ} (hy : 0 < y) :
+theorem hasSum_norm_sq_horizontal {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArithmetic]
+    (hΓ : (1 : ℝ) ∈ Γ.strictPeriods) (f : ModularForm Γ k) {y : ℝ} (hy : 0 < y) :
     HasSum (fun n : ℕ ↦ ‖(qExpansion 1 f).coeff n‖ ^ 2 * Real.exp (-(4 * π * n * y)))
       (∫ x in Ioc (0 : ℝ) 1, ‖f (pt x hy)‖ ^ 2) := by
   have h := UpperHalfPlane.hasSum_norm_sq_qExpansion_coeff_mul_exp one_pos
-    (SlashInvariantFormClass.periodic_comp_ofComplex f one_mem_strictPeriods_SL)
+    (SlashInvariantFormClass.periodic_comp_ofComplex f hΓ)
     (ModularFormClass.holo f) (ModularFormClass.bdd_at_infty f) hy
   simp only [div_one, inv_one, one_mul] at h
   rw [intervalIntegral.integral_of_le zero_le_one] at h
   convert h using 3 with x
   rfl
 
-theorem continuousOn_comp_ofComplex (f : ModularForm 𝒮ℒ k) :
+theorem continuousOn_comp_ofComplex {Γ : Subgroup (GL (Fin 2) ℝ)} (f : ModularForm Γ k) :
     ContinuousOn (fun z ↦ f (ofComplex z)) {z : ℂ | 0 < z.im} :=
   (UpperHalfPlane.mdifferentiable_iff.mp (ModularFormClass.holo f)).continuousOn
 
@@ -124,17 +125,19 @@ theorem im_pt (x : ℝ) {y : ℝ} (hy : 0 < y) : (pt x hy).im = y := by
   change ((x : ℂ) + y * I).im = y
   simp
 
-/-- **The strip integral of `|f|² yᵏ · y^σ`**: for a level-one cusp form `f` of weight `k > 0` and
+/-- **The strip integral of `|f|² yᵏ · y^σ`**: for a cusp form `f` of weight `k` with period `1`
+(for an arithmetic `Γ` with `1 ∈ Γ.strictPeriods`) and
 `s = σ + k − 1 > 0`,
 
 `∫_{strip} |f|² yᵏ y^σ dμ = ∑ₙ |aₙ|² (4πn)^{−s} Γ(s)`. -/
-theorem lintegral_strip_eq_tsum (f : CuspForm 𝒮ℒ k) {σ : ℝ}
+theorem lintegral_strip_eq_tsum {Γ : Subgroup (GL (Fin 2) ℝ)} [Γ.IsArithmetic]
+    (hΓ : (1 : ℝ) ∈ Γ.strictPeriods) (f : CuspForm Γ k) {σ : ℝ}
     (hs : 0 < σ + k - 1) :
     ∫⁻ z in strip, ENNReal.ofReal (‖f z‖ ^ 2 * z.im ^ k) * imPow σ z =
       ∑' n : ℕ, ENNReal.ofReal (‖(qExpansion 1 f).coeff n‖ ^ 2 *
         ((1 / (4 * π * n)) ^ (σ + k - 1) * Real.Gamma (σ + k - 1))) := by
   set s : ℝ := σ + k - 1 with hs_def
-  set F : ModularForm 𝒮ℒ k := (f : ModularForm 𝒮ℒ k) with hFdef
+  set F : ModularForm Γ k := (f : ModularForm Γ k) with hFdef
   have hFf : ∀ z, F z = f z := fun _ ↦ rfl
   have hFq : qExpansion 1 ⇑F = qExpansion 1 ⇑f := rfl
   -- measurability of the integrand on `ℍ`
@@ -210,7 +213,7 @@ theorem lintegral_strip_eq_tsum (f : CuspForm 𝒮ℒ k) {σ : ℝ}
     rw [← ofReal_integral_eq_lintegral_ofReal
       ((hc.continuousOn.integrableOn_Icc).mono_set Ico_subset_Icc_self)
       (Filter.Eventually.of_forall fun x ↦ sq_nonneg _),
-      integral_Ico_eq_integral_Ioc, ← (hasSum_norm_sq_horizontal F hy').tsum_eq,
+      integral_Ico_eq_integral_Ioc, ← (hasSum_norm_sq_horizontal hΓ F hy').tsum_eq,
       ← ENNReal.ofReal_mul (tsum_nonneg fun n ↦ by positivity), ← tsum_mul_right]
     congr 1
     refine tsum_congr fun n ↦ ?_
@@ -225,7 +228,7 @@ theorem lintegral_strip_eq_tsum (f : CuspForm 𝒮ℒ k) {σ : ℝ}
     intro y hy
     have hy' : (0 : ℝ) < y := hy
     refine ENNReal.ofReal_tsum_of_nonneg (fun n ↦ by positivity) ?_
-    have h := (hasSum_norm_sq_horizontal F hy').summable.mul_left (y ^ (s - 1))
+    have h := (hasSum_norm_sq_horizontal hΓ F hy').summable.mul_left (y ^ (s - 1))
     refine h.congr fun n ↦ ?_
     rw [hFq]
     ring
@@ -236,7 +239,7 @@ theorem lintegral_strip_eq_tsum (f : CuspForm 𝒮ℒ k) {σ : ℝ}
   refine tsum_congr fun n ↦ ?_
   rcases Nat.eq_zero_or_pos n with rfl | hn
   · have h0 : (qExpansion 1 f).coeff 0 = 0 :=
-      CuspFormClass.qExpansion_coeff_zero f one_pos one_mem_strictPeriods_SL
+      CuspFormClass.qExpansion_coeff_zero f one_pos hΓ
     simp [h0]
   · have hr : (0 : ℝ) < 4 * π * n := by positivity
     exact lintegral_rpow_mul_exp hs hr (sq_nonneg ‖(qExpansion 1 f).coeff n‖)
