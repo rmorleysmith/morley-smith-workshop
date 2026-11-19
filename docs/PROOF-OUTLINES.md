@@ -1484,9 +1484,16 @@ HodgeStructure (isBaseChange_latticeMap hw) (w + 1)`). `L_w` is free of rank `2 
   are Haberland's formula (pairing of `r_f`, `r_g` = Petersson product up to a constant). Its
   proof integrates over the fundamental domain with Stokes' theorem. Searched 17 Nov 2026: no
   Haberland formula in TauCeti or Mathlib, and no Stokes or Green theorem for a region like the
-  fundamental domain (Mathlib has the divergence theorem on boxes only). `[S31(b)]`, **blocked**
-  on that analysis; the algebraic half (the `SL₂`-invariant pairing on binary forms and on
-  `L_w`) can be done without it.
+  fundamental domain (Mathlib has the divergence theorem on boxes only). `[S31(b)]`, was marked
+  **blocked** on that analysis; the algebraic half (the `SL₂`-invariant pairing on binary forms
+  and on `L_w`) can be done without it. **Update 19 Nov 2026:** that search missed TauCeti's
+  `Analysis/Calculus/DifferentialForm/`, which has Green's theorem on rectangles
+  (`TauCeti.integral_fderiv_sub_fderiv_Icc`), Stokes on annuli and on the standard simplex, and
+  pullbacks of forms. Route: truncate the fundamental domain at height `Y`; the map
+  `(u, v) ↦ u + i(√(1 − u²) + v(Y − √(1 − u²)))` from `[−½, ½] × [0, 1]` is smooth and onto
+  it; pull the one-form back and apply Green on the rectangle. The sides `u = ±½` cancel
+  under `T`, the halves of the arc `v = 0` under `S`, and the edge `v = 1` is the boundary term
+  at the cusp, which tends to `0` as `Y → ∞` for cusp forms. See ROADMAP S34(c). Not started.
 
 ### S31(b), continued. The Hecke operators preserve the lattice (`Cohomology/IntegralHecke.lean`, 18 Nov 2026)
 
@@ -1550,7 +1557,8 @@ every period polynomial. (3) So the bracket descends to an **antisymmetric bilin
   `[S31(b)]`, next.
 - That `Tₙ` is self-adjoint for the pairing. `[S31(b)]`
 - The Hodge–Riemann relations (`{r_f, r_g} = 0`, and positivity), i.e. that this is a
-  polarization. `[S31(b)]`, blocked on Haberland / Stokes.
+  polarization. `[S31(b)]`, needs Haberland; route through TauCeti's Green theorem found 19 Nov
+  2026 (see above and ROADMAP S34(c)).
 
 ### S31(b), continued. The integral pairing on the lattice (`Cohomology/LatticePairing.lean`, 18 Nov 2026)
 
