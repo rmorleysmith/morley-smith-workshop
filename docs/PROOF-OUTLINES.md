@@ -2439,7 +2439,7 @@ planes are defined over the field of coefficients of `f`, not over `ℤ`) `[S31(
 `X⁻¹`, `X^{k−1}` terms and its period relations (Kohnen–Zagier) `[S34(b)]`; Rankin–Selberg
 `[S34(b)]`; the transcendence of the periods of `Δ` `[not on the roadmap]`.
 
-### S34(b), plan. Rankin–Selberg by unfolding (planned 19 Nov 2026; steps 1–5 and the identity done the same day, see below)
+### S34(b), plan. Rankin–Selberg by unfolding (planned 19 Nov 2026; steps 1–6, the identity and the residue done the same day, see below)
 
 Goal: for a level-one cusp form `f = ∑ aₙqⁿ` of weight `k`, and `Re s > 1`,
 `∫_𝒟 |f|² yᵏ E(z, s) dμ = (4π)^{−(s+k−1)} Γ(s + k − 1) ∑ |aₙ|² n^{−(s+k−1)}`, with
@@ -2477,7 +2477,35 @@ Eisenstein series of S27:
 | 5c. Strip | `StripLIntegral.lean` | Nonnegative integrals over `D ⊆ ℍ` in coordinates (`dx dy/y²`); the strip is `[0, 1) × (0, ∞)`; Tonelli; the inner integral by 5a–b; the outer by `∫₀^∞ y^{s−1}e^{−ry} dy = r^{−s}Γ(s)`; `a₀ = 0`. |
 | 6. Identity | `Identity.lean` | `|f|²yᵏ` is `PSL(2, ℤ)`-invariant (`petersson_slash_SL`); combine. |
 
-**Not proved yet.** Finiteness of both sides as a real identity, and the form with
-`E*(z, σ) = ζ(2σ)E(z, σ)` (immediate); the meromorphic continuation in `s`; the residue
-`Res_{s=k} ∑|aₙ|²n^{−s} = (3/π)(4π)ᵏ/Γ(k) ⟨f, f⟩` (needs a bound for `(σ − 1)E(z, σ)` on `𝒟`
-uniform as `σ → 1⁺`, from the Fourier expansion of S27) `[S34(b)]`.
+**Not proved yet.** The form with `E*(z, σ) = ζ(2σ)E(z, σ)` (immediate); the meromorphic
+continuation in `s` `[S34(b)]`. (Finiteness and the residue: done, next section.)
+
+### S34(b), continued. The residue and convergence (`RankinSelberg/EisensteinBound.lean`, `Residue.lean`, 19 Nov 2026)
+
+**Results** (standard axioms). For a level-one cusp form `f = ∑ aₙqⁿ` of weight `k > 0`, with
+`D(s) = ∑ |aₙ|² n^{−s}` and `⟨f, f⟩` TauCeti's `peterssonInner k fd f f`:
+* `D(s)` converges for every real `s > k` (`summable_norm_sq_mul_rpow_neg`); Hecke's bound alone
+  gives only `s > k + 1`;
+* `(∫_𝒟 |f|² yᵏ E(z, σ) dμ).toReal = 2Γ(s)(4π)^{−s} D(s)`, `s = σ + k − 1` (`toReal_lintegral_eq`);
+* **`(s − k) D(s) → (3/π)(4π)ᵏ/Γ(k) · ⟨f, f⟩` as `s → k⁺`** (`tendsto_residue`). The constant was
+  stated from memory in the plan; it is now proved. Numerical check for `Δ`
+  (`scripts/numerics/rankin_selberg_residue.py`): `⟨Δ, Δ⟩ = 1.0353620568·10⁻⁶` by quadrature over
+  `𝒟`, predicted residue `0.384084`; smoothed sums `∑τ(n)²e^{−n/X}/(Γ(12)X¹²)` give
+  `0.38509, 0.38389, 0.38370, 0.38436` for `X = 25, 50, 100, 150`.
+
+| Step | File | Outline |
+|---|---|---|
+| 1. Termwise bound | `EisensteinBound.lean` | On `𝒟`: `r(z) ≥ r₀ = r(½ + i√3/2)` (`𝒟` lies in Mathlib's `verticalStrip ½ (√3/2)`, `r_lower_bound_on_verticalStrip`); Mathlib's `summand_bound` `|cz + d|^{−2σ} ≤ r^{−2σ}‖(c, d)‖_∞^{−2σ}`, and `‖·‖_∞² ≥ (c² + d²)/2`; so `E*(z, σ) ≤ (2y/r₀²)^σ E*(i, σ)`. No Fourier expansion needed. |
+| 2. At `z = i` | `EisensteinBound.lean` | `(σ − 1)E*(i, σ)` extends continuously to `[1, 2]` (value `π` at `1`, S27's `tendsto_eisensteinCont_residue`; holomorphy elsewhere), hence is bounded on `(1, 2]`. |
+| 3. Domination | `EisensteinBound.lean` | `E ≤ E*` (`ζ(2σ) ≥ 1`), `E(z, 3) ≥ y³` (the pair `(0, 1)`), `y ≥ √3/2`, `b^σ ≤ 1 + b²` for `σ ≤ 2`: `(σ − 1)E(z, σ) ≤ C·E(z, 3)` on `𝒟`, `σ ∈ (1, 2]`. |
+| 4. Pointwise limit | `Residue.lean` | `(σ − 1)E*(z, σ) → π` (S27) and `ζ(2σ) → π²/6` (Mathlib's `riemannZeta_two`, continuity of `ζ` at 2), so `(σ − 1)E(z, σ) → 6/π`. |
+| 5. Finite dominant | `Residue.lean` | The identity at `σ = 3` and Mathlib's Hecke bound `aₙ = O(n^{k/2})` (`CuspFormClass.qExpansion_isBigO`): `∫_𝒟 |f|²yᵏE(z, 3) dμ < ∞`. |
+| 6. Limit of integrals | `Residue.lean` | Dominated convergence in `ℝ≥0∞` (`tendsto_lintegral_filter_of_dominated_convergence`, filter `𝓝[>] 1`): `(σ − 1)∫_𝒟 |f|²yᵏE(z, σ) → (6/π)∫_𝒟 |f|²yᵏ`. |
+| 7. Real form | `Residue.lean` | `∫_𝒟 |f|²yᵏ < ∞` (TauCeti's `integrableOn_petersson_fd_left`) and equals `⟨f, f⟩` (`fd =ᵃᵉ fdo`); divide by `2Γ(s)(4π)^{−s} → 2Γ(k)(4π)^{−k}`; substitute `σ = s − k + 1`. |
+| 8. Convergence for `s > k` | `Residue.lean` | For `σ ∈ (1, 2]`, `E(z, σ) ≤ C/(σ − 1)·E(z, 3)` on `𝒟`, so the integral is finite; the identity makes `∑ ofReal(|aₙ|²n^{−s})` finite. |
+
+**Not proved yet.** The continuation of `D(s)` past `Re s = k` (from the continuation and
+functional equation of `E*(z, s)` in S27, which needs moderate growth uniform in `s`, or the
+Fourier expansion for all `s`) `[S34(b)]`; complex `s` in the identity `[S34(b)]`; the
+consequence `∑_{n≤X}|aₙ|² ~ (R/k)Xᵏ` (a Tauberian theorem; not in Mathlib as far as checked)
+`[S34(b)]`.
