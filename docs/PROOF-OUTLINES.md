@@ -2504,8 +2504,46 @@ continuation in `s` `[S34(b)]`. (Finiteness and the residue: done, next section.
 | 7. Real form | `Residue.lean` | `∫_𝒟 |f|²yᵏ < ∞` (TauCeti's `integrableOn_petersson_fd_left`) and equals `⟨f, f⟩` (`fd =ᵃᵉ fdo`); divide by `2Γ(s)(4π)^{−s} → 2Γ(k)(4π)^{−k}`; substitute `σ = s − k + 1`. |
 | 8. Convergence for `s > k` | `Residue.lean` | For `σ ∈ (1, 2]`, `E(z, σ) ≤ C/(σ − 1)·E(z, 3)` on `𝒟`, so the integral is finite; the identity makes `∑ ofReal(|aₙ|²n^{−s})` finite. |
 
-**Not proved yet.** The continuation of `D(s)` past `Re s = k` (from the continuation and
-functional equation of `E*(z, s)` in S27, which needs moderate growth uniform in `s`, or the
-Fourier expansion for all `s`) `[S34(b)]`; complex `s` in the identity `[S34(b)]`; the
-consequence `∑_{n≤X}|aₙ|² ~ (R/k)Xᵏ` (a Tauberian theorem; not in Mathlib as far as checked)
-`[S34(b)]`.
+**Not proved yet.** The continuation of `D(s)` past `Re s = k` `[S34(b)]` (plan below); complex
+`s` in the identity `[S34(b)]`; the consequence `∑_{n≤X}|aₙ|² ~ (R/k)Xᵏ` (a Tauberian theorem; not
+in Mathlib as far as checked) `[S34(b)]`.
+
+### S34(b), continued. The continuation of the Rankin–Selberg series through theta (`RankinSelberg/Continuation.lean`, 19 Nov 2026; done the same day)
+
+Route (no Bessel functions; the same `WeakFEPair` machinery as S27(a)). With `w(z) = |f(z)|²yᵏ`,
+`P = ∫_𝒟 w dμ = ⟨f, f⟩` and `Θ_z` the theta function of S27:
+1. **Moments**: `∫_𝒟 w y^σ dμ ≤ ∫_𝒟 w E(z, σ) dμ < ∞` for `σ > 1` (`y^σ ≤ E(z, σ)`, the pair
+   `(0, 1)`; finiteness from `Residue.lean`). No exponential decay of `f` needed.
+2. **Theta bound on `𝒟`**: `Θ_z(t) − 1 ≤ e^{−π r(z)²(t−1)/y}(Θ_z(1) − 1)` (S27), `r(z) ≥ r₀`,
+   `Θ_z(1) − 1 ≤ (2/π²)E*(z, 2) ≤ A y²` (`EisensteinBound.lean`): `Θ_z(t) − 1 ≤ A y² e^{−c(t−1)/y}`.
+3. **`Φ(t) = ∫_𝒟 w (Θ_z(t) − 1) dμ`**: integrable in `z` (step 2 for `t ≥ 1`, `Θ_z(t) = Θ_z(1/t)/t`
+   otherwise); `Φ(1/t) = tΦ(t) + (t − 1)P` from `Θ_z(1/t) = tΘ_z(t)`; antitone, hence locally
+   integrable; `Φ(t) = O(t^{−n})` for every `n` (`e^{−u} ≤ n!/uⁿ` and step 1).
+4. **The pair** `(Φ + P, Φ + P)`, weight 1, root number 1, constant terms `P`: Mathlib gives
+   `Λ_RS` meromorphic, `Λ_RS(1 − s) = Λ_RS(s)`, `Λ_RS + P/s + P/(1 − s)` entire.
+5. **Mellin transform** for real `σ > 1` (Tonelli in `ℝ≥0∞`; S27's term-by-term Gamma integral):
+   `Λ_RS(σ) = π^{−σ}Γ(σ)ζ(2σ) · 2Γ(s)(4π)^{−s} D(s)`, `s = σ + k − 1`.
+Check against `tendsto_residue`: `(σ − 1)Λ_RS(σ) → P` gives `(σ − 1)D → 6P/(2πΓ(k)(4π)^{−k})`,
+the same constant.
+
+**Results** (standard axioms). `rsFEPair` (the pair), `rsΛ` (`Λ_RS`), `rsΛ₀` (entire):
+`rsΛ_one_sub` (`Λ_RS(1 − s) = Λ_RS(s)` for all `s`), `differentiable_rsΛ₀`,
+`differentiableAt_rsΛ` (`s ≠ 0, 1`), `rsΛ_eq_sub` (`Λ_RS = Λ₀ − P/s − P/(1 − s)`),
+`tendsto_rsΛ_residue_one` (residue `P = ⟨f, f⟩` at `s = 1`, `rsNorm_eq`), `tendsto_rsΛ_residue_zero`
+(residue `−P` at `0`), and `rsΛ_ofReal`: for real `σ > 1`,
+`Λ_RS(σ) = π^{−σ}Γ(σ)ζ(2σ) · 2Γ(s)(4π)^{−s} ∑|aₙ|²n^{−s}`, `s = σ + k − 1`.
+So `∑|aₙ|²n^{−s} = Λ_RS(s − k + 1)/(π^{−w}Γ(w)ζ(2w) · 2Γ(s)(4π)^{−s})`, `w = s − k + 1`, continues
+meromorphically to `ℂ` (poles possible at the zeros of `ζ(2w)` as well; the usual normalisation
+`ζ(2s − 2k + 2)∑|aₙ|²n^{−s}` removes them).
+
+Lean notes: the moments came for free from the identity (`y^σ ≤ E(z, σ)`), so no exponential
+decay of `f` was needed; local integrability of `Φ + P` from monotonicity
+(`AntitoneOn.integrableOn_isCompact`); measurability of `(t, z) ↦ Θ_z(t)` from Mathlib's
+`Measurable.tsum`; the Mellin integral of `Φ` by Tonelli in `ℝ≥0∞` and S27's term-by-term Gamma
+integral redone in `ℝ≥0∞` (`lintegral_rpow_mul_epsteinTheta`).
+
+**Not proved yet.** `rsΛ_ofReal` for complex `s` with `Re s > 1` (follows by the identity theorem
+once the right side is known to be holomorphic there) `[S34(b)]`; the Rankin–Selberg `L`-function
+of two different forms `∑ aₙ b̄ₙ n^{−s}` (the same proof with `f ḡ`) `[S34(b)]`; the
+symmetric-square interpretation `ζ(2s − 2k + 2)∑|aₙ|²n^{−s} = ζ(s − k + 1)L(Sym² f, s)` for
+eigenforms (classical; from memory) `[S34(b)]`.
