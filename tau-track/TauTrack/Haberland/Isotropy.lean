@@ -195,8 +195,9 @@ theorem tendsto_isoG (hw : Even w) (f g : CuspForm 𝒮ℒ k) :
 
 /-- **The period polynomials of cusp forms are isotropic for the bracket**:
 `{r_f, r_g} = 0`. -/
-theorem bracket_periodPolynomial_eq_zero (hw : Even w) (f g : CuspForm 𝒮ℒ ((w : ℤ) + 2)) :
-    bracket ℂ w (periodPolynomial rfl f) (periodPolynomial rfl g) = 0 := by
+theorem bracket_periodPolynomial_eq_zero (hk : k = w + 2) (hw : Even w) (f g : CuspForm 𝒮ℒ k) :
+    bracket ℂ w (periodPolynomial hk f) (periodPolynomial hk g) = 0 := by
+  subst hk
   set B := ∫ u in (-(1 / 2) : ℝ)..(1 / 2),
     (1 - ((deriv arcHeight u : ℝ) : ℂ) * I) * isoG w f g (arcPt u) with hB
   -- Green on each truncated domain: the area term vanishes

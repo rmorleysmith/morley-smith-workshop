@@ -34,12 +34,13 @@ open scoped MatrixGroups ModularForm ComplexConjugate ComplexOrder
 
 namespace TauTrack.Haberland
 
-variable {w : ℕ}
+variable {k : ℤ} {w : ℕ}
 
 /-- **The period pairing of `r_f` with its conjugate is the Petersson norm.** -/
-theorem I_pow_mul_bracket_self (hw : Even w) (f : CuspForm 𝒮ℒ ((w : ℤ) + 2)) :
-    I ^ (w + 1) * bracket ℂ w (periodPolynomial rfl f) (binaryConj w (periodPolynomial rfl f)) =
-      6 * 2 ^ (w + 1) * UpperHalfPlane.peterssonInner ((w : ℤ) + 2) ModularGroup.fd f f := by
+theorem I_pow_mul_bracket_self (hk : k = w + 2) (hw : Even w) (f : CuspForm 𝒮ℒ k) :
+    I ^ (w + 1) * bracket ℂ w (periodPolynomial hk f) (binaryConj w (periodPolynomial hk f)) =
+      6 * 2 ^ (w + 1) * UpperHalfPlane.peterssonInner k ModularGroup.fd f f := by
+  subst hk
   have h := haberland hw f f
   set N := UpperHalfPlane.peterssonInner ((w : ℤ) + 2) ModularGroup.fd f f with hN
   have hNc : conj N = N := by
@@ -57,7 +58,7 @@ theorem I_pow_mul_bracket_self (hw : Even w) (f : CuspForm 𝒮ℒ ((w : ℤ) + 
   linear_combination (-6 * N) * hI
 
 /-- The Petersson norm of a nonzero cusp form is a positive real number. -/
-theorem peterssonInner_self_pos {k : ℤ} {f : CuspForm 𝒮ℒ k} (hf : f ≠ 0) :
+theorem peterssonInner_self_pos {f : CuspForm 𝒮ℒ k} (hf : f ≠ 0) :
     0 < UpperHalfPlane.peterssonInner k ModularGroup.fd f f := by
   have hne : CuspForm.peterssonInnerFd f f ≠ 0 :=
     fun h ↦ hf (CuspForm.peterssonInnerFd_definite f h)
@@ -69,10 +70,10 @@ theorem peterssonInner_self_pos {k : ℤ} {f : CuspForm 𝒮ℒ k} (hf : f ≠ 0
 
 /-- **The second Hodge–Riemann relation for period polynomials**: `0 < i^{w+1} {r_f, r̄_f}` for
 every nonzero cusp form `f`. -/
-theorem hodgeRiemann_pos (hw : Even w) {f : CuspForm 𝒮ℒ ((w : ℤ) + 2)} (hf : f ≠ 0) :
+theorem hodgeRiemann_pos (hk : k = w + 2) (hw : Even w) {f : CuspForm 𝒮ℒ k} (hf : f ≠ 0) :
     0 < I ^ (w + 1) *
-      bracket ℂ w (periodPolynomial rfl f) (binaryConj w (periodPolynomial rfl f)) := by
-  rw [I_pow_mul_bracket_self hw]
+      bracket ℂ w (periodPolynomial hk f) (binaryConj w (periodPolynomial hk f)) := by
+  rw [I_pow_mul_bracket_self hk hw]
   exact mul_pos (by norm_num) (peterssonInner_self_pos hf)
 
 end TauTrack.Haberland
