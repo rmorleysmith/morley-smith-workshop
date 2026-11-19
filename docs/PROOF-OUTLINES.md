@@ -2339,3 +2339,20 @@ is `2 · 3`, the orders of the stabilisers of `i` and `ρ`. Files, in order: `Sh
   (orthogonal for the polarization). `[S31(b)]`
 - Haberland's formula and (1) at other levels, or for Eisenstein series (regularised periods).
   `[S34(b)]`
+
+### S35(a). The Eisenstein congruence modulo 5 at level 11 (`ElevenFive/Lattice.lean`, `Theta.lean`, `Congruence.lean`, 19 Nov 2026)
+
+**Result** (standard axioms; Palomar entry `ElevenFive`, Mathlib-only Challenge). For
+`f = η(z)²η(11z)² = ∑ a(n)qⁿ`: `a(n) ≡ σ*(n) (mod 5)` for `n ≥ 1`, `σ*(n) = ∑_{d ∣ n, 11 ∤ d} d`
+(`newform11_modEq_sigmaStar`, `sigmaStar_eq_sum`), and `a(p) ≡ 1 + p (mod 5)` for primes `p ≠ 11`
+(`newform11_prime_modEq`). The level-11 analogue of Ramanujan's 691 (`Workshop/RamanujanCongruences`).
+
+| Statement | Outline |
+|---|---|
+| The lattice (`lattice11`) | TauCeti's `IntegralLattice.ofGramMatrix` on `ℚ⁴` with `G = (2 1; 1 6) ⊕ (2 1; 1 6)`. Even (diagonal even), positive definite (`2Q = ((2x₀ + x₁)² + 11x₁² + …)/2`), determinant `121` (cofactor expansion), level `∣ 11` (`11·G⁻¹ = (6 −1; −1 2) ⊕ (6 −1; −1 2)`, integral with even diagonal; TauCeti's `level_dvd_iff_gramMatrix`). |
+| `θ` on `Γ₀(11)` (`theta11`) | The real model `L11` (TauCeti `realModel`) is even, of rank 4, level `∣ 11`, signed discriminant `121`. Hecke–Schoeneberg (`thetaSeries_slash_of_mem_Gamma0`) on `Γ₀(level) ⊇ Γ₀(11)`; the theta character is trivial for a square discriminant (`thetaCharacter_eq_one_of_isSquare`), and `d` is a unit mod `N` for `(a b; c d) ∈ Γ₀(N)`. Coefficients: representation numbers, `r(0) = 1`. |
+| `θ = Ẽ + c f` (`theta11_eq`) | TauCeti's `sub_smul_correctedE2_mem_cuspFormSubmodule_iff`: at prime level, `θ − (r(0)/(1 − 11))·(E₂(z) − 11E₂(11z))` is a cusp form; `S₂(Γ₀(11)) = ℂ f` (`cuspForm_eq_coeff_one_smul`). |
+| Coefficients | `E₂(z) − 11E₂(11z) = −10 − 24∑σ*(n)qⁿ` (TauCeti's `qExpansion_coeff_correctedE2`); so `r(n) = (12/5)σ*(n) + c a(n)`, `c = r(1) − 12/5`, i.e. `5r(n) = 12σ*(n) + (5r(1) − 12)a(n)` in `ℤ`, and `5 ∣ 12(σ*(n) − a(n))`. |
+
+**Not proved.** `r(1) = 4` (so `5θ = 5Ẽ + 8f`), not needed `[S35(a)]`; the curve side `5 ∣ #E(F)`
+`[S35(b)]`; `a(p) = p + 1 − #E(𝔽_p)` `[S35(d)]`; other prime levels `[not on the roadmap]`.
