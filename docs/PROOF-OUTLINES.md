@@ -2356,3 +2356,23 @@ is `2 · 3`, the orders of the stabilisers of `i` and `ρ`. Files, in order: `Sh
 
 **Not proved.** `r(1) = 4` (so `5θ = 5Ẽ + 8f`), not needed `[S35(a)]`; the curve side `5 ∣ #E(F)`
 `[S35(b)]`; `a(p) = p + 1 − #E(𝔽_p)` `[S35(d)]`; other prime levels `[not on the roadmap]`.
+
+### S35(b). The point of order 5 on 11a1 (`ElevenFive/Torsion.lean`, 19 Nov 2026)
+
+**Results** (standard axioms). For `E: y² + y = x³ − x² − 10x − 20` (TauCeti's `curve11a2`) over
+a field `F` with `11 ≠ 0`: `P = (5, 5)` has order 5 (`addOrderOf_P`); `5 ∣ #E(F)` (`five_dvd_card`);
+for `F` finite, TauCeti's `frobeniusTrace ≡ |F| + 1 (mod 5)` (`frobeniusTrace_modEq`); over `𝔽_p`,
+`p ≠ 11` prime: `a_p(E) ≡ 1 + p (mod 5)` (`frobeniusTrace_zmod_modEq`).
+
+| Statement | Outline |
+|---|---|
+| Nonsingularity | Mathlib's `nonsingular_iff'`: the equation, and `y ≠ −y − a₁x − a₃`, i.e. `2y + 1 ≠ 0`; at `(5, 5)`, `(16, −61)` this is `11 ≠ 0`, `−121 ≠ 0`. |
+| `2P = (16, −61)` | `Point.add_self_of_Y_ne`; tangent slope `(3·25 − 10 − 10)/11 = 5`; `addX = 25 + 1 − 10 = 16`, `addY = −61`. |
+| `2(2P) = −P` | slope `(768 − 32 − 10)/(−121) = −6`; `addX = 5`, `addY = −6 = negY(5, 5)`. |
+| `5P = 0`, order 5 | `5P = 2(2P) + P = −P + P`; `addOrderOf_eq_prime`. |
+| `5 ∣ #E(F)` | Lagrange (`addOrderOf_dvd_natCard`). |
+| Trace | `E` is elliptic (`Δ = −11⁵ ≠ 0`); TauCeti's `frobeniusTrace_eq_card_point`: `a = |F| + 1 − #E(F)`. |
+
+**Not proved.** That `a_p(E)` equals the coefficient `a(p)` of `η(z)²η(11z)²` (modularity of
+11a1; Eichler 1954, from memory) `[S35(d)]`; so the form-side and curve-side congruences are
+proved separately and are not deduced from each other.
