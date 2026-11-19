@@ -2439,7 +2439,7 @@ planes are defined over the field of coefficients of `f`, not over `ℤ`) `[S31(
 `X⁻¹`, `X^{k−1}` terms and its period relations (Kohnen–Zagier) `[S34(b)]`; Rankin–Selberg
 `[S34(b)]`; the transcendence of the periods of `Δ` `[not on the roadmap]`.
 
-### S34(b), plan. Rankin–Selberg by unfolding (planned 19 Nov 2026, not started)
+### S34(b), plan. Rankin–Selberg by unfolding (planned 19 Nov 2026; steps 1–5 and the identity done the same day, see below)
 
 Goal: for a level-one cusp form `f = ∑ aₙqⁿ` of weight `k`, and `Re s > 1`,
 `∫_𝒟 |f|² yᵏ E(z, s) dμ = (4π)^{−(s+k−1)} Γ(s + k − 1) ∑ |aₙ|² n^{−(s+k−1)}`, with
@@ -2459,3 +2459,26 @@ Steps and what exists (scan of 19 Nov 2026: no Rankin–Selberg in TauCeti or Ma
 5. The strip integral: Parseval in `x` for `f(x + iy)` (orthogonality of `e^{2πinx}` on `[0, 1]`),
    then the Mellin integral `∫₀^∞ e^{−4πny} y^{s+k−2} dy = Γ(s + k − 1)(4πn)^{−(s+k−1)}`.
 6. Continuation and residue from S27 (`eisensteinCont`, residue `π` of `E*` at `s = 1`).
+
+### S34(b), continued. The Rankin–Selberg identity (`RankinSelberg/`, 19 Nov 2026)
+
+**Result** (standard axioms; `RankinSelberg.rankinSelberg`). For a level-one cusp form
+`f = ∑ aₙqⁿ` of weight `k > 0` and real `σ > 1`, `s = σ + k − 1`, `E(z, σ)` the coprime
+Eisenstein series of S27:
+
+`∫_{𝒟ᵒ} |f|² yᵏ E(z, σ) dμ = 2 Γ(s) ∑ₙ |aₙ|² (4πn)^{−s}`   (in `ℝ≥0∞`).
+
+| Step | File | Outline |
+|---|---|---|
+| 1. `Γ∞`, the strip | `Unfolding.lean` | `Γ∞ = ⟨T⟩ ≤ PSL(2, ℤ)`; `{0 ≤ Re z < 1}` is a fundamental domain (`IsFundamentalDomain.mk'`, the unique `n = −⌊Re z⌋`). |
+| 2–3. Unfolding | `Unfolding.lean` | TauCeti's coset tiling `⋃ γ⁻¹𝒟ᵒ` is another fundamental domain for `Γ∞`; Mathlib's `setLIntegral_eq` compares the two; split the union (a.e. disjoint, `lintegral_iUnion₀`), move each piece to `𝒟ᵒ` (measure preserving), exchange sum and integral (Tonelli, `lintegral_tsum`). Works for any nonnegative `PSL(2, ℤ)`-invariant `F`. |
+| 4. Coset sum | `CosetSum.lean` | `v ↦ γ_v⁻¹Γ∞` from coprime pairs onto `PSL(2, ℤ)/Γ∞` is two-to-one with fibres `{v, −v}` (matrices with `c = 0` are `±Tᵐ`); so `2∑_γ Im(γ⁻¹z)^σ = E(z, σ)`. |
+| 5a. Parseval | `Parseval.lean` | `∫₀¹ |∑ cₙ e^{2πinx}|² = ∑ |cₙ|²` for `∑ |cₙ| < ∞` (expand, exchange, `∫₀¹ e^{2πijx} = δ_{j0}`). |
+| 5b. Horizontal | `StripIntegral.lean` | `f(x + iy) = ∑ (aₙe^{−2πny}) e^{2πinx}` (Mathlib's `hasSum_qExpansion`); absolute convergence from `aₙ = O(nᵏ)`; so `∫₀¹ |f(x + iy)|² dx = ∑ |aₙ|² e^{−4πny}`. |
+| 5c. Strip | `StripLIntegral.lean` | Nonnegative integrals over `D ⊆ ℍ` in coordinates (`dx dy/y²`); the strip is `[0, 1) × (0, ∞)`; Tonelli; the inner integral by 5b; the outer by `∫₀^∞ y^{s−1}e^{−ry} dy = r^{−s}Γ(s)`; `a₀ = 0`. |
+| 6. Identity | `Identity.lean` | `|f|²yᵏ` is `PSL(2, ℤ)`-invariant (`petersson_slash_SL`); combine. |
+
+**Not proved yet.** Finiteness of both sides as a real identity, and the form with
+`E*(z, σ) = ζ(2σ)E(z, σ)` (immediate); the meromorphic continuation in `s`; the residue
+`Res_{s=k} ∑|aₙ|²n^{−s} = (3/π)(4π)ᵏ/Γ(k) ⟨f, f⟩` (needs a bound for `(σ − 1)E(z, σ)` on `𝒟`
+uniform as `σ → 1⁺`, from the Fourier expansion of S27) `[S34(b)]`.
