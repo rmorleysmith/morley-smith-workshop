@@ -2308,3 +2308,34 @@ for level-one cusp forms `f`, `g` of weight `w + 2`, `w` even,
 is `2 · 3`, the orders of the stabilisers of `i` and `ρ`. Files, in order: `ShearGreen`,
 `VectorEichler`, `ArcPairing`, `BoundaryForm`, `BoundaryGreen`, `TopDecay`, `PeterssonPlane`,
 `Formula` (all in `tau-track/TauTrack/Haberland/`), with `Cohomology/HaberlandAlgebra`.
+
+### S31(b), completed. The polarization: both Hodge–Riemann relations and Poincaré duality (`Haberland/Isotropy.lean`, `Haberland/Positivity.lean`, `Haberland/Polarization.lean`, 19 Nov 2026)
+
+**Results** (standard axioms). For `w` even and positive, `k = w + 2`:
+1. **`{r_f, r_g} = 0`** for all cusp forms `f`, `g` of weight `k` (`bracket_periodPolynomial_eq_zero`):
+   the first Hodge–Riemann relation, `H^{k−1,0}` is isotropic.
+2. **`i^{w+1} {r_f, r̄_f} = 6 · 2^{w+1} ⟨f, f⟩`** (`I_pow_mul_bracket_self`), hence
+   **`0 < i^{w+1} {r_f, r̄_f}`** for `f ≠ 0` (`hodgeRiemann_pos`): the second relation.
+3. **The pairing on `H¹_par(SL(2, ℤ), V_w ⊗ ℂ)` is nondegenerate** (`parabolicPairing_nondegenerate`),
+   and so is `w!{·, ·}` on the lattice `L_w` (`latticePairing_nondegenerate`). This was the open
+   item "nondegeneracy for general `w`" (Poincaré duality); before, only `w = 10` was done.
+4. **`w!{·, ·}` is a polarization in TauCeti's sense** of the integral Hodge structure of weight
+   `k − 1` on `L_w` (`isPolarization_latticePairing`, `parabolicPolarization`,
+   `isPolarizable_parabolicIntegralHodgeStructure`).
+
+| Statement | Outline |
+|---|---|
+| (1) | The holomorphic companion of Haberland's argument. Boundary form `G = −conj(Ψ_f g)` with `Ψ_f(z) = R^f_z(z, 1) = ∫_z^{i∞} f(τ)(z − τ)ʷ dτ`. `Ψ_f g` is holomorphic, so the curl of `G dz̄` is `0` (`curl_conj_mul` with a constant second factor). `Ψ_f(z + 1) = Ψ_f(z)`, `zʷ Ψ_f(−1/z) = Ψ_f(z) − r_f(z, 1)` (same proof as for `Φ_f`, evaluating at `z` instead of `z̄`), so `G(−1/z) = z̄²(G(z) + r̄_f(z̄, 1) ḡ(z))`: the law of the arc reflection with `r̄_f` in place of `r_f`, giving `6 ∫_arc G dz̄ = conj {r_f, r_g}`. `Ψ_f = e_w` (the Eichler integral, for `w` even), bounded at `i∞`, and `g → 0`, so the top edge vanishes. Green: `0 = ∫_arc G dz̄ − top(T)`; let `T → ∞`. |
+| Reuse | The arc reflection, Green's theorem and the top-edge limit were restated for any boundary form with the right laws (`integral_bottom_eq_of_S`, `six_mul_integral_bottom_of_S`, `green_of_periodic`, `tendsto_topEdge`); Haberland's formula now goes through these. |
+| (2) | Haberland with `g = f`; `⟨f, f⟩` is real; conjugate; antisymmetry of the bracket; `i^{w+1}(2i)^{w+1} = (−2)^{w+1} = −2^{w+1}` for `w` even. Positivity of `⟨f, f⟩` for `f ≠ 0` is TauCeti's `CuspForm.peterssonInnerFd_definite`. |
+| (3) over `ℂ` | `H¹_par = H^{k−1,0} ⊕ H^{0,k−1}` (`isCompl_hodgeF`), the second the conjugate of the first. Both are isotropic (the second because the pairing is real: `{x̄, ȳ} = conj{x, y}`, from TauCeti's `bilinForm_latticeConj`). If `x = a + c̄` pairs to zero with everything, pair with `ā`: `{a, ā} = 0`, so `a = 0` by (2); pair with `c`: `{c̄, c} = −{c, c̄} = 0`, so `c = 0`. |
+| (3) over `ℤ` | The complexification of `w!{·, ·}` is `w!` times the complex pairing (`bilinForm_latticePairing`, TauCeti's `bilinForm_unique`); nondegeneracy descends along `ℤ → ℂ` on a free module (TauCeti's `nondegenerate_of_nondegenerate_baseChange`; `L_w` is free by `free_parabolicLattice`). |
+| (4) | Antisymmetry is the weight sign (`k − 1` odd). The pieces: a nonzero vector of a Hodge component lies in `H^{k−1,0}` (`p = k − 1`) or its conjugate does (`p = 0`) (`mem_piece_cases`). Orthogonality of `F^p` and `F^{k−p}` is (1) (or one of them is `0`). Positivity at `p = k − 1` is (2); at `p = 0` it is (2) for the conjugate vector, with `i^{−(k−1)} = −i^{k−1}` and antisymmetry. TauCeti's convention `0 < i^{p−q} Q(x, x̄)` matches with no extra sign. |
+
+**Not proved.**
+- Hecke self-adjointness for general `w` (Paşol–Popa Theorem 1). `[S31(b)]`
+- That `L_w` is the image of cohomology with integer coefficients. `[S31(b)]`
+- The decomposition of `H¹_par` into the planes of the eigenforms as a Hodge-theoretic statement
+  (orthogonal for the polarization). `[S31(b)]`
+- Haberland's formula and (1) at other levels, or for Eisenstein series (regularised periods).
+  `[S34(b)]`
