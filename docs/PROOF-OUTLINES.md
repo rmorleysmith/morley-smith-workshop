@@ -2408,5 +2408,11 @@ the planes span `H¹_par` (`iSup_eigenPlane_basis`); planes of distinct `f`, `g`
 | Spanning | `u ↦ ES(u, 0)` and `v ↦ ES(0, v)` land in the sum of the planes on the basis vectors (`(1, 0)`, `(0, 1)` in `ℂf × ℂf`), hence everywhere (`Basis.span_eq`). |
 | Nondegeneracy on a plane | If `x` pairs to zero with its own plane, it pairs to zero with every plane, hence with everything; global nondegeneracy (`parabolicPairing_separatingLeft`). |
 
-**Not proved.** That each plane is a sub-Hodge structure for every basis eigenform (needs real
-coefficients, `f^c = f`; `isSubstructure_eigenPlane` takes it as a hypothesis) `[S31(b)]`.
+Each plane is a sub-Hodge structure (`isSubstructure_eigenPlane_basis`): the basis eigenforms
+have real coefficients, `f^c = f` (`conjForm_levelOneNewformBasis`), by TauCeti's
+`Newform.conj_eq_self_of_χ_eq_one` (trivial nebentypus: real good eigenvalues, then strong
+multiplicity one), transported through `q`-expansions.
+
+**Not proved.** That the Hodge structure is the direct sum of the planes as TauCeti Hodge
+structures (an internal direct sum statement) `[S31(b)]`; the integral version on `L_w` (the
+planes are defined over the field of coefficients of `f`, not over `ℤ`) `[S31(b)]`.

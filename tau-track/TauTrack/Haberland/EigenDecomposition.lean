@@ -1,6 +1,7 @@
 module
 
 public import TauTrack.Haberland.HeckeSelfAdjoint
+public import TauCeti.NumberTheory.ModularForms.Newforms.Conjugate
 import Mathlib.Tactic
 
 /-!
@@ -19,7 +20,10 @@ by the eigenvalue `a_n(f)`. This file proves:
   basis vectors are orthogonal (`parabolicPairing_eigenPlane_basis`);
 * `iSup_eigenPlane_basis`: the planes span `H¹_par`;
 * `parabolicPairing_eigenPlane_nondegenerate`: the pairing restricted to each plane is
-  nondegenerate.
+  nondegenerate;
+* `isSubstructure_eigenPlane_basis`: each plane is a sub-Hodge structure, because the level-one
+  eigenforms have real coefficients (`conjForm_levelOneNewformBasis`, from TauCeti's
+  `Newform.conj_eq_self_of_χ_eq_one`).
 
 So `H¹_par` is the orthogonal sum of the rank-two planes of the eigenforms, and the polarization
 restricts to each: the Hodge realisations of the motives of the eigenforms of level one.
@@ -117,5 +121,24 @@ theorem parabolicPairing_eigenPlane_nondegenerate (hw : Even w) (hw0 : w ≠ 0)
     · exact parabolicPairing_eigenPlane_basis hw hw0 hfg hx hy
   | zero => exact map_zero _
   | add y₁ y₂ _ _ h₁ h₂ => rw [map_add, h₁, h₂, add_zero]
+
+/-! ## Each plane is a sub-Hodge structure -/
+
+/-- **The level-one eigenforms have real coefficients**: `f^c = f` (TauCeti's
+`Newform.conj_eq_self_of_χ_eq_one`: the nebentypus is trivial). -/
+theorem conjForm_levelOneNewformBasis {k : ℤ} (f : Newform 1 k) :
+    conjForm (levelOneNewformBasis k f) = levelOneNewformBasis k f := by
+  apply CuspForm.qExpansion_injective one_pos one_mem_strictPeriods_SL
+  change UpperHalfPlane.qExpansion 1 ⇑(conjForm (levelOneNewformBasis k f)) =
+    UpperHalfPlane.qExpansion 1 ⇑(levelOneNewformBasis k f)
+  rw [CuspForm.qExpansion_conj one_pos one_mem_strictPeriods_SL, coe_levelOneNewformBasis_apply,
+    ← Newform.qExpansion_conj, Newform.conj_eq_self_of_χ_eq_one f (Subsingleton.elim _ _)]
+
+/-- **Each eigen-plane is a sub-Hodge structure** of the Hodge structure on `H¹_par`. -/
+theorem isSubstructure_eigenPlane_basis (hw : Even w) (hw0 : w ≠ 0)
+    (f : Newform 1 ((w + 2 : ℕ) : ℤ)) :
+    (parabolicHodgeStructure hw hw0).IsSubstructure
+      (eigenPlane hw hw0 (levelOneNewformBasis _ f)) :=
+  isSubstructure_eigenPlane hw hw0 (conjForm_levelOneNewformBasis f)
 
 end TauTrack.Haberland
