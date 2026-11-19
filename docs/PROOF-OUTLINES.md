@@ -2558,6 +2558,31 @@ are orthogonal** (`peterssonInnerFd_levelOneNewformBasis_of_ne`: `Tₚ` self-adj
 real by `conj_eq_self_of_χ_eq_one`, different at some prime by strong multiplicity one), so
 **`Λ_RS(f, g)` is entire for distinct eigenforms** (`differentiable_rsΛ₂_of_ne`).
 
-**Not proved yet.** The symmetric-square interpretation
-`ζ(2s − 2k + 2)∑|aₙ|²n^{−s} = ζ(s − k + 1)L(Sym² f, s)` for eigenforms (classical; from memory;
-next) `[S34(b)]`.
+### S34(b), continued. The symmetric square (`RankinSelberg/SymSquare.lean`, 19 Nov 2026)
+
+**Results** (standard axioms). For a normalised level-one eigenform `f = ∑ aₙqⁿ` (TauCeti's
+`Newform 1 k`, `levelOneNewformBasis`), `q = p^{k−1}`:
+* `powerSeries_sq_of_recurrence` (pure algebra, any commutative ring): if `c₀ = 1`, `c₁ = a`,
+  `c_{r+2} = a c_{r+1} − q c_r`, then `(1 − (a² − 2q)X + q²X²)(1 − qX)∑c_r²X^r = 1 + qX`. Proof:
+  coefficients `0, 1, 2` by hand, then for `r ≥ 3` substitute the recursion twice and `ring` (the
+  three-term recursion of `c_r²` is Cayley–Hamilton for the action on `(c_r², c_r c_{r−1}, c_{r−1}²)`).
+* `isMultiplicative_eigenAF`, `eigenAF_prime_pow_add_two`: TauCeti's
+  `EigenformAwayFromLevel.qExpansion_coeff_mul` and `qExpansion_coeff_prime_pow_add_two` at level 1
+  (`χ` trivial).
+* `symSq := (aₙ²) * (μ(n)n^{k−1}) * (m² ↦ m^{2k−2})`, i.e. `L(Sym² f, s) = ζ(2s−2k+2)D(s)/ζ(s−k+1)`;
+  `bell_symSq`: its Bell series times `(1 − (a_p² − 2q)X + q²X²)(1 − qX)` is `1`;
+  `bell_symSq_satake`: `= 1/((1 − α²X)(1 − αβX)(1 − β²X))` for `α + β = a_p`, `αβ = q` (Shimura's
+  Euler factor). Uses S25's Bell-series ring homomorphism (`Dedekind/BellHom.lean`) and the
+  `sqLift`/`powC` toolkit of `Dedekind/Ramanujan.lean`, unchanged.
+* `LSeries_symSq_mul_riemannZeta`: `L(Sym² f, s)ζ(s − k + 1) = ζ(2s − 2k + 2)∑aₙ²n^{−s}` for
+  `Re s > k` (aₙ real: `conj_coeff_newform`).
+* **`tendsto_LSeries_symSq`: `L(Sym² f, s) → (π/2)(4π)ᵏ/Γ(k) · ⟨f, f⟩` as `s → k⁺`**, i.e.
+  `L(Sym² f, k) = 2^{2k−1}π^{k+1}/(k−1)! · ⟨f, f⟩` (the classical formula as I remember it, Zagier
+  1977; not checked against the paper). From the residue: `(π²/6)·(3/π) = π/2`.
+Numerical checks (`scripts/numerics/sym_square_delta.py`): for `Δ`, `Sym(p) = τ(p)² − p¹¹ = τ(p²)`
+for `p ≤ 13`, multiplicativity, the Euler factor at 2 to order 8; and
+`L(Sym²Δ, 12) = (π/2)(4π)¹²/11! · ⟨Δ, Δ⟩ = 0.631793`.
+
+**Not proved yet.** Shimura's theorem that `L(Sym² f, s)` is entire (needs the half-integral
+weight theta function; far) `[S34(b)]`; the general level, where the bad Euler factors differ
+`[S34(b)]`.
