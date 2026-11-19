@@ -2586,3 +2586,22 @@ for `p ≤ 13`, multiplicativity, the Euler factor at 2 to order 8; and
 **Not proved yet.** Shimura's theorem that `L(Sym² f, s)` is entire (needs the half-integral
 weight theta function; far) `[S34(b)]`; the general level, where the bad Euler factors differ
 `[S34(b)]`.
+
+### S34(b), continued. `L(Sym² f, k)` through the periods (`RankinSelberg/SturmZagier.lean`, 19 Nov 2026)
+
+**Results** (standard axioms).
+* `tendsto_LSeries_symSq_bracket`: `L(Sym² f, k) = 2^{w+1}π^{w+3}/(3 (w+1)!) · i^{w+1}{r_f, r̄_f}`,
+  `k = w + 2` (the special value and Haberland's `i^{w+1}{r_f, r̄_f} = 6·2^{w+1}⟨f, f⟩`).
+* `peterssonInner_discriminant`: **`⟨Δ, Δ⟩ = (225/2048) Λ(Δ, 2) Λ(Δ, 3)`**. Proof:
+  `r_Δ = αE + aP⁺ + bD` (S31(b) coordinates; `D = 43545600 P⁻`), `a = −45iΛ(Δ, 3)` and
+  `4·43545600·b = 10Λ(Δ, 2)` read off the coefficients of `X⁸Y²`, `X⁹Y`; `r̄_Δ = −r_Δ∣ε`,
+  `ε = diag(−1, 1)` (`binaryConj_periodPolynomial`, `Δ^c = Δ`) fixes `E`, `P⁺` and negates `D`, so
+  `{r_Δ, r̄_Δ} = −2ab{D, P⁺} = 1350iΛ(Δ, 2)Λ(Δ, 3)` (`{P⁺, D} = −261273600`, `{E, ·} = 0`). This avoids
+  proving that `Λ(Δ, s)` is real.
+* `tendsto_LSeries_symSq_discriminant`, `symSq_discriminant_value_eq`:
+  **`L(Sym²Δ, 12) = π⁸ L(Δ, 2) L(Δ, 3)/693 = (4π²/33) L(Δ, 5) L(Δ, 6)`** (with the period relations
+  `L(Δ, 6) = (π⁴/18)L(Δ, 2)`, `L(Δ, 5) = (3π²/14)L(Δ, 3)` of S31(b)).
+Numerics (`scripts/numerics/sym_square_periods.py`, mpmath, 30 digits): all three agree to 28
+digits; `L(Δ, 5) = 0.6667091884`, `L(Δ, 6) = 0.7921228386`, `L(Sym²Δ, 12) = 0.6317929457`.
+The general rationality statement `L(Sym² f, k) ∈ π^{k+1}ω₊ω₋ℚ(f)` (Sturm, Zagier; from memory)
+needs Manin's rationality of the periods for every `f`, which we have only for `Δ` `[S34(b)]`.
