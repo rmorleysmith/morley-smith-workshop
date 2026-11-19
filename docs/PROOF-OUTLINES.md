@@ -2542,8 +2542,22 @@ decay of `f` was needed; local integrability of `Φ + P` from monotonicity
 `Measurable.tsum`; the Mellin integral of `Φ` by Tonelli in `ℝ≥0∞` and S27's term-by-term Gamma
 integral redone in `ℝ≥0∞` (`lintegral_rpow_mul_epsteinTheta`).
 
-**Not proved yet.** `rsΛ_ofReal` for complex `s` with `Re s > 1` (follows by the identity theorem
-once the right side is known to be holomorphic there) `[S34(b)]`; the Rankin–Selberg `L`-function
-of two different forms `∑ aₙ b̄ₙ n^{−s}` (the same proof with `f ḡ`) `[S34(b)]`; the
-symmetric-square interpretation `ζ(2s − 2k + 2)∑|aₙ|²n^{−s} = ζ(s − k + 1)L(Sym² f, s)` for
-eigenforms (classical; from memory) `[S34(b)]`.
+**Complex `s` done 19 Nov 2026** (`RankinSelberg/LFunction.lean`; standard axioms): with
+`D = LSeries (n ↦ |aₙ|²)` (Mathlib), `abscissaOfAbsConv ≤ k`, and `rsΛ_eq`:
+`Λ_RS(s) = π^{−s}Γ(s)ζ(2s) · 2Γ(s + k − 1)(4π)^{−(s+k−1)} D(s + k − 1)` for all `Re s > 1`, by the
+identity theorem (`eqOn_of_preconnected_of_frequently_eq`) from the real points.
+
+**Two forms done 19 Nov 2026** (`RankinSelberg/TwoForms.lean`; standard axioms), by
+**polarization** rather than by redoing the unfolding: `4ab̄ = ∑ⱼ iʲ|a + iʲb|²`
+(`mul_conj_eq_polarization`) and the coefficients of `f + iʲg` are `aₙ + iʲbₙ` (Mathlib's
+`qExpansion_add`, `qExpansion_smul`). `Λ_RS(f, g) = ¼∑ⱼ iʲΛ_RS(f + iʲg)`: functional equation,
+holomorphic off `0, 1`, `= Λ₀ − ⟨g, f⟩/s − ⟨g, f⟩/(1 − s)` with `Λ₀` entire (TauCeti's
+sesquilinearity of `peterssonInnerFd`: `∑ⱼ iʲ⟨f + iʲg, f + iʲg⟩ = 4⟨g, f⟩`), residue `⟨g, f⟩` at
+`1`, and for `Re s > 1` the same formula with `∑ aₙb̄ₙn^{−s}`. **Distinct level-one eigenforms
+are orthogonal** (`peterssonInnerFd_levelOneNewformBasis_of_ne`: `Tₚ` self-adjoint, eigenvalues
+real by `conj_eq_self_of_χ_eq_one`, different at some prime by strong multiplicity one), so
+**`Λ_RS(f, g)` is entire for distinct eigenforms** (`differentiable_rsΛ₂_of_ne`).
+
+**Not proved yet.** The symmetric-square interpretation
+`ζ(2s − 2k + 2)∑|aₙ|²n^{−s} = ζ(s − k + 1)L(Sym² f, s)` for eigenforms (classical; from memory;
+next) `[S34(b)]`.
