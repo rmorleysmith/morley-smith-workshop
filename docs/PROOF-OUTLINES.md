@@ -2393,3 +2393,20 @@ Paşol–Popa's Theorem 1 at primes, previously only `w = 10` here.
 **Not proved.** General `n` (needs `T_{mn} = T_m T_n` for coprime `m`, `n` at level one, not in
 TauCeti) `[S31(b)]`; the integral form of the statement on `L_w` (immediate from the complex one by
 `latticePairing_cast`, not written) `[S31(b)]`.
+
+### S31(b), continued. The orthogonal decomposition into eigen-planes (`Haberland/EigenDecomposition.lean`, 19 Nov 2026)
+
+**Results** (standard axioms). For `f` in TauCeti's basis of normalized eigenforms of
+`S_{w+2}(SL(2, ℤ))` (`levelOneNewformBasis`), with plane `eigenPlane f = ES(ℂf × ℂf)`:
+the planes span `H¹_par` (`iSup_eigenPlane_basis`); planes of distinct `f`, `g` are orthogonal
+(`parabolicPairing_eigenPlane_basis`); the pairing on each plane is nondegenerate
+(`parabolicPairing_eigenPlane_nondegenerate`).
+
+| Statement | Outline |
+|---|---|
+| Orthogonality | `a{x, y} = {Tₚx, y} = {x, Tₚy} = b{x, y}` for `x`, `y` in planes with `Tₚ`-eigenvalues `a ≠ b`; distinct level-one newforms differ at a prime (TauCeti's `Newform.eq_of_forall_prime_eigenvalue_eq`, as in its `levelOneNewformBasis_mem_of_forall_prime`). |
+| Spanning | `u ↦ ES(u, 0)` and `v ↦ ES(0, v)` land in the sum of the planes on the basis vectors (`(1, 0)`, `(0, 1)` in `ℂf × ℂf`), hence everywhere (`Basis.span_eq`). |
+| Nondegeneracy on a plane | If `x` pairs to zero with its own plane, it pairs to zero with every plane, hence with everything; global nondegeneracy (`parabolicPairing_separatingLeft`). |
+
+**Not proved.** That each plane is a sub-Hodge structure for every basis eigenform (needs real
+coefficients, `f^c = f`; `isSubstructure_eigenPlane` takes it as a hypothesis) `[S31(b)]`.
