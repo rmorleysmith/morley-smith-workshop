@@ -15,11 +15,25 @@ For `f = η(z)²η(11z)² = ∑ aₙqⁿ` (the newform of `Γ₀(11)`, curve 11a
 
 from the coset representatives `1`, `T^{−j}S` of `Γ₀(11)` (`bijective_rep11`) and the Fricke
 relation `f(−1/z) = −(z²/11) f(z/11)` (`eta11_S_smul`). The eleven maps `z ↦ (z + j)/11` tile the
-strip, so the second part contributes `11^σ` times the first (`lintegral_strip_traceWeight`).
+strip, so the second part contributes `11^σ` times the first (`lintegral_strip_traceWeight`), and
+
+`∫_𝒟 G E(z, σ) dμ = 2(1 + 11^σ) ∑ aₙ² (4πn)^{−(σ+1)} Γ(σ + 1)`   (`rankinSelberg_eleven`).
+
+`G` is a kernel (`isKernel_eta11`; moments from Hecke's bound), so `Kernel.lean` gives the
+completed function `Λ₁₁` (`rsΛ11`): meromorphic, `Λ₁₁(1 − s) = Λ₁₁(s)`, residue `⟨f, f⟩_{Γ₀(11)}`
+at `s = 1` (TauCeti's `peterssonInnerCosets`), and for `σ > 1`
+
+`Λ₁₁(σ) = π^{−σ}Γ(σ)ζ(2σ) · 2(1 + 11^σ) Γ(σ + 1)(4π)^{−(σ+1)} ∑ aₙ² n^{−(σ+1)}`   (`rsΛ11_ofReal`).
+
+Hence `∑ aₙ² n^{−s}` converges for `s > 2` and
+
+`(s − 2) ∑ aₙ² n^{−s} → 4π ⟨f, f⟩_{Γ₀(11)}`  as `s → 2⁺`   (`tendsto_residue_eleven`).
+
+(Numerically `4π²⟨f, f⟩_{Γ₀(11)}` is the area of the period lattice of 11a1, so the residue is that
+area divided by `π`; see `scripts/numerics/level11_petersson.py`. Not proved here.)
 
 Part of S34(b) in `docs/ROADMAP.md` (Rankin–Selberg at level 11).
 -/
-
 @[expose] public section
 
 open Complex MeasureTheory Set ModularGroup Matrix.SpecialLinearGroup CongruenceSubgroup
@@ -471,5 +485,95 @@ theorem rsΛ11_ofReal {σ : ℝ} (hσ : 1 < σ) :
     (mul_nonneg (sq_nonneg _) (Real.rpow_nonneg (Nat.cast_nonneg _) _)))]
   rw [tsum_mul_left, ENNReal.toReal_ofNat]
   ring
+
+/-! ## The residue of `∑ aₙ² n^{−s}` at `s = 2` -/
+
+/-- The factor `c(σ) = π^{−σ}Γ(σ)ζ(2σ) · 2(1 + 11^σ)Γ(σ + 1)(4π)^{−(σ+1)}` with `Λ₁₁(σ) = c(σ)D(σ + 1)`. -/
+noncomputable def c11 (σ : ℝ) : ℝ :=
+  π ^ (-σ) * Real.Gamma σ * (∑' n : ℕ, (n : ℝ) ^ (-(2 * σ))) * (2 * (1 + 11 ^ σ) * gammaFactor (σ + 1))
+
+theorem c11_pos {σ : ℝ} (hσ : 1 < σ) : 0 < c11 σ := by
+  have h1 := pi_rpow_mul_Gamma_mul_tsum_pos hσ
+  have h2 := gammaFactor_pos (show (0 : ℝ) < σ + 1 by linarith)
+  have h3 : 0 < (11 : ℝ) ^ σ := Real.rpow_pos_of_pos (by norm_num) _
+  unfold c11
+  positivity
+
+/-- `c(σ) → 1/(4π)` as `σ → 1⁺`. -/
+theorem tendsto_c11 : Tendsto c11 (𝓝[>] 1) (𝓝 (1 / (4 * π))) := by
+  have hΓ : ∀ x : ℝ, 0 < x → ContinuousAt Real.Gamma x := fun x hx ↦
+    (Real.differentiableAt_Gamma fun m h ↦ by
+      have : (0 : ℝ) ≤ m := Nat.cast_nonneg m
+      linarith).continuousAt
+  have hπ : Tendsto (fun σ : ℝ ↦ π ^ (-σ)) (𝓝[>] 1) (𝓝 (π ^ (-(1 : ℝ)))) :=
+    (((Real.continuousAt_const_rpow Real.pi_pos.ne').comp
+      (f := fun σ : ℝ ↦ -σ) (by fun_prop)).tendsto).mono_left nhdsWithin_le_nhds
+  have hG : Tendsto Real.Gamma (𝓝[>] 1) (𝓝 (Real.Gamma 1)) :=
+    (hΓ 1 one_pos).tendsto.mono_left nhdsWithin_le_nhds
+  have h11 : Tendsto (fun σ : ℝ ↦ (11 : ℝ) ^ σ) (𝓝[>] 1) (𝓝 ((11 : ℝ) ^ (1 : ℝ))) :=
+    ((Real.continuousAt_const_rpow (by norm_num)).tendsto).mono_left nhdsWithin_le_nhds
+  have hg : Tendsto (fun σ : ℝ ↦ gammaFactor (σ + 1)) (𝓝[>] 1) (𝓝 (gammaFactor (1 + 1))) := by
+    have hc : ContinuousAt (fun σ : ℝ ↦ gammaFactor (σ + 1)) 1 := by
+      unfold gammaFactor
+      refine ContinuousAt.mul ?_ ?_
+      · exact (hΓ (1 + 1) (by norm_num)).comp (f := fun σ : ℝ ↦ σ + 1) (by fun_prop)
+      · exact (Real.continuousAt_const_rpow (by positivity)).comp
+          (f := fun σ : ℝ ↦ -(σ + 1)) (by fun_prop)
+    exact hc.tendsto.mono_left nhdsWithin_le_nhds
+  have h := ((hπ.mul hG).mul tendsto_tsum_rpow_two_mul).mul
+    (((tendsto_const_nhds (x := (2 : ℝ))).mul ((tendsto_const_nhds (x := (1 : ℝ))).add h11)).mul hg)
+  unfold c11
+  convert h using 2
+  rw [Real.Gamma_one, Real.rpow_one, show (1 : ℝ) + 1 = 2 by norm_num, gammaFactor, Real.Gamma_two,
+    Real.rpow_neg_one, Real.rpow_neg (by positivity), show (2 : ℝ) = ((2 : ℕ) : ℝ) by norm_num,
+    Real.rpow_natCast]
+  field_simp
+  ring
+
+/-- **The residue at `s = 2`**: `(s − 2) ∑ aₙ² n^{−s} → 4π ⟨f, f⟩_{Γ₀(11)}` as `s → 2⁺`, for
+`f = η(z)²η(11z)² = ∑ aₙqⁿ`. -/
+theorem tendsto_residue_eleven :
+    Tendsto (fun s : ℝ ↦ (s - 2) * ∑' n : ℕ, ‖a11 n‖ ^ 2 * (n : ℝ) ^ (-s)) (𝓝[>] 2)
+      (𝓝 (4 * π * (CuspForm.peterssonInnerCosets eta11Form eta11Form).re)) := by
+  set P := (CuspForm.peterssonInnerCosets eta11Form eta11Form).re with hP
+  set D : ℝ → ℝ := fun s ↦ ∑' n : ℕ, ‖a11 n‖ ^ 2 * (n : ℝ) ^ (-s) with hD
+  have hmap : Tendsto (fun σ : ℝ ↦ (σ : ℂ)) (𝓝[>] 1) (𝓝[≠] (1 : ℂ)) := by
+    refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
+    · simpa using (continuous_ofReal.tendsto 1).mono_left nhdsWithin_le_nhds
+    · filter_upwards [self_mem_nhdsWithin] with σ hσ
+      intro h
+      have h1 : σ = 1 := by exact_mod_cast Set.mem_singleton_iff.mp h
+      have h2 : (1 : ℝ) < σ := hσ
+      linarith
+  have h1 := (Complex.continuous_re.tendsto _).comp (tendsto_rsΛ11_residue_one.comp hmap)
+  rw [Complex.ofReal_re] at h1
+  have h2 : Tendsto (fun σ : ℝ ↦ (σ - 1) * (c11 σ * D (σ + 1))) (𝓝[>] 1) (𝓝 P) := by
+    refine h1.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with σ hσ
+    have hσ' : (1 : ℝ) < σ := hσ
+    simp only [Function.comp_apply]
+    rw [rsΛ11_ofReal hσ', ← Complex.ofReal_one, ← Complex.ofReal_sub, ← Complex.ofReal_mul,
+      Complex.ofReal_re, c11, hD]
+    ring
+  have h3 := h2.div tendsto_c11 (by positivity)
+  have h4 : Tendsto (fun σ : ℝ ↦ (σ - 1) * D (σ + 1)) (𝓝[>] 1) (𝓝 (4 * π * P)) := by
+    rw [show 4 * π * P = P / (1 / (4 * π)) by field_simp]
+    refine h3.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with σ hσ
+    have hc := (c11_pos (show (1 : ℝ) < σ from hσ)).ne'
+    simp only [Pi.div_apply]
+    field_simp
+  have hmap2 : Tendsto (fun s : ℝ ↦ s - 1) (𝓝[>] 2) (𝓝[>] 1) := by
+    refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ ?_ ?_
+    · have hc : Continuous fun s : ℝ ↦ s - 1 := by fun_prop
+      simpa [show (2 : ℝ) - 1 = 1 by norm_num] using
+        (hc.tendsto 2).mono_left (nhdsWithin_le_nhds (s := Ioi (2 : ℝ)))
+    · filter_upwards [self_mem_nhdsWithin] with s hs
+      show 1 < s - 1
+      have : (2 : ℝ) < s := hs
+      linarith
+  refine (h4.comp hmap2).congr fun s ↦ ?_
+  simp only [Function.comp_apply, hD]
+  rw [show s - 1 + 1 = s by ring, show s - 1 - 1 = s - 2 by ring]
 
 end TauTrack.RankinSelberg

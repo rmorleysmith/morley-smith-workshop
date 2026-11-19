@@ -2634,3 +2634,30 @@ and **`4π²⟨f, f⟩ = 1.851543623455959` = the area of the period lattice of 
 the torus `X₀(11)`, as Zagier's degree formula `deg φ = 4π²⟨f, f⟩/vol(E)` predicts for the
 degree-one parametrisation `X₀(11) → 11a1` (from memory). That area statement needs the
 Abel–Jacobi map and is not planned `[S34(b)]`.
+
+### S34(b), continued. Rankin–Selberg at level 11 (`RankinSelberg/Kernel.lean`, `Trace.lean`, `Level11.lean`, 19 Nov 2026)
+
+**Results** (standard axioms).
+* `Kernel.lean`: the theta continuation of S34(b) for any continuous `F ≥ 0` on `ℍ` with
+  `∫_𝒟 F y^σ dμ < ∞` for `σ > 2` (`IsKernel`): `Φ_F(1/t) = tΦ_F(t) + (t − 1)∫_𝒟 F`,
+  `kernelΛ` meromorphic with `Λ_F(1 − s) = Λ_F(s)`, residues `∓∫_𝒟 F` at `0, 1`, and
+  `Λ_F(σ) = π^{−σ}Γ(σ)ζ(2σ)∫_𝒟 F E(z, σ)` for `σ > 1` (so that integral is finite).
+  `Continuation.lean` is now the instance `F = |f|²yᵏ` (same theorem names downstream).
+* `Trace.lean` (any finite-index `Γ ≤ SL(2, ℤ)`): `traceWeight f = ∑_{q} |(f ∣ q⁻¹)|²yᵏ` over
+  `SL₂(ℤ)/Γ·{±I}` is continuous, `SL(2, ℤ)`-invariant (`traceWeight_smul`), computed by any set of
+  coset representatives (`traceWeight_eq_sum`), with `∫_𝒟 traceWeight f = ⟨f, f⟩_Γ`
+  (`integral_traceWeight`, TauCeti's `peterssonInnerCosets`), and it unfolds:
+  `∫_𝒟 G E(z, σ) = 2∫_{strip} G y^σ`.
+* `Level11.lean`: representatives `1`, `T^{−j}S`; the Fricke relation `f(−1/w) = −(w²/11)f(w/11)`
+  for `f = η(z)²η(11z)²` (from `η(−1/u)² = −iuη(u)²`); `G = y²(|f|² + (1/121)∑_j|f((z + j)/11)|²)`;
+  the maps `z ↦ (z + j)/11` are hyperbolic isometries (elements of `GL(2, ℝ)`) carrying the strip
+  onto the eleven substrips `{j/11 ≤ Re w < (j + 1)/11}`, so the second term is `11^σ` times the
+  first (no Parseval at the second cusp); `rankinSelberg_eleven`; `isKernel_eta11` (Hecke's bound
+  `aₙ = O(n)`); `rsΛ11` with `rsΛ11_one_sub`, `tendsto_rsΛ11_residue_one` (residue
+  `⟨f, f⟩_{Γ₀(11)}`), `rsΛ11_ofReal`; `summable_a11_rpow_neg` (`∑aₙ²n^{−s}` converges for `s > 2`,
+  from the finiteness of the kernel integral); **`tendsto_residue_eleven`:
+  `(s − 2)∑aₙ²n^{−s} → 4π⟨f, f⟩_{Γ₀(11)}`** (`c(1) = (π/6)·24·(4π)^{−2} = 1/(4π)`).
+Numerically `4π⟨f, f⟩ = 0.589365 = Area(11a1)/π`. Not done: the complex-`s` identification (as in
+`LFunction.lean`, routine); the symmetric square at level 11 (Euler factor `1/(1 − 11^{−s})` at the
+bad prime, since `a(11^r) = 1`); the area statement `4π²⟨f, f⟩ = vol(E)` (Abel–Jacobi)
+`[S34(b)]`.
