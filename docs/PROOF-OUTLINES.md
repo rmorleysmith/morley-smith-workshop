@@ -2255,27 +2255,41 @@ vector-valued, so complex forms need no splitting into real and imaginary parts.
 - `curl_conj_mul`: for `a`, `B` holomorphic the curl of `conj(a) B dz̄` is `−2i conj(a) B'`.
 - `arcHeight u = √(1 − u²)`, `C²` on `u² < 1`, positive there.
 
-Plan for the rest (all `[S34(c)]`). The one object is the vector-valued Eichler integral
-`𝓡_f(z) = ∫_z^{i∞} f(t)(t − X)^w dt` (vertical ray), with
-- (R1) holomorphic, `d𝓡_f/dz = −f(z)(z − X)^w`. Route: `(t − X)^w = ∑_m C(w,m)(t − z)^m (z − X)^{w−m}`
-  gives `𝓡_f(z) = ∑_m C(w,m)(z − X)^{w−m} κ_m E_{m+1}f(z)`, `κ_m = m!/(−2πi)^{m+1}`, with
-  TauCeti's `eichlerIntegral` (holomorphic, `D E_{m+1} = E_m`, `E_0 f = f` for a cusp form,
-  `eichlerIntegral_eq_integral` for the ray integral); the derivative telescopes since
-  `2πi κ_m = −m κ_{m−1}`.
-- (R2) `𝓡_f(z + 1) = 𝓡_f(z) ∣ T⁻¹`, (R3) `𝓡_f(Sz) = (𝓡_f(z) − ρ_f) ∣ S`: both sides have the same
-  derivative by (R1) and modularity of `f`, so they differ by a constant on `ℍ`; the constant
-  is found as `z → i∞` (`𝓡_f → 0`, `𝓡_f(i/y) → ρ_f`, and `ρ_f ∣ S = −ρ_f`).
-- (R4) exponential decay of `𝓡_f(z)` as `Im z → ∞`, uniformly for `|Re z| ≤ ½` (Mathlib's
-  `Function.Periodic.exp_decay_of_zero_at_inf` for each `E_{m+1}f`).
-Then `G(z) = −𝓡_f(z)(z̄) · ḡ(z)` is a sum of terms `conj(a_j) B_j` (so `curl_conj_mul` applies,
-giving curl `C_k f ḡ y^{k−2}`), is `1`-periodic by (R2), decays by (R4), and satisfies the
-`S`-relation on the arc by (R3). The arc integral becomes `⟨ρ̄_f, 𝓡_g(ρ) − 𝓡_g(i)⟩` by the
-fundamental theorem of calculus along the arc with the primitive `⟨ρ̄_f, 𝓡_g(·)⟩` from (R1), and
-(R3) at `i` and (R2)+(R3) at `ρ` are exactly the hypotheses of `six_mul_pairing_sub`. Also
-needed: the Petersson integral over `𝒟` as the limit of the sheared-rectangle integrals (the
-measure on `ℍ` is `dx dy / y²`), and `ρ_f` against TauCeti's `periodPolynomial` conventions.
-- Steps 3–5: the transformation laws of `F` and `R` (TauCeti's
-  `EichlerIntegral/Transformation.lean` has the scalar Eichler integral's law, with
-  `(z − τ)ⁿ` in place of `(t − z̄)^w`); the identification of `ρ_f` with TauCeti's
-  `periodPolynomial` (its binary form convention to be checked). `[S34(c)]`
-- The decay of the top edge. `[S34(c)]`
+The analytic half, **done 19 Nov 2026** except the limit (all standard axioms):
+- `Haberland/VectorEichler.lean`. The functional `𝓡_f(z) : P ↦ ∫_z^{i∞} f(τ) P(τ, 1) dτ`
+  (vertical ray), defined on the monomial basis by the moments `A_m(z) = ∫_z^{i∞} f(τ) τ^m dτ`.
+  - (R1) `hasDerivAt_rayMoment`: `A_m' = −f zᵐ`. The moments are written through TauCeti's
+    Eichler integrals `e_j = j!/(−2πi)^{j+1} E_{j+1}f`, with `e_j' = −j e_{j−1}` and
+    `e_0' = −f`; the derivative telescopes since `C(m,j)(m − j) = C(m,j+1)(j + 1)`.
+    `hasDerivAt_eichlerFunctional`: `d/dz 𝓡_f(z)(P) = −f(z) P(z, 1)`.
+  - (R2)/(R3) `eichlerFunctional_binaryFormRep`: for `γ ∈ SL(2, ℤ)`,
+    `𝓡_f(z)(P ∣ γ) = 𝓡_f(γz)(P) + ∫_{i∞}^{γ∞} f(τ) P(τ, 1) dτ`. Not by the constant-of-integration
+    argument planned earlier: TauCeti already has the substitution `z ↦ γz` for an integral from a
+    point of `ℍ` to `i∞` (`integral_Ioi_slash_eq_add_cuspIntegral`, Cauchy for the triangle
+    `γz, γ∞, i∞`), with the hypotheses supplied by its period-integrand lemmas.
+- `Haberland/ArcPairing.lean`. `R_z = binaryFormDual(𝓡_g(z))`; `R_{Tz} = R_z ∣ T⁻¹`,
+  `R_{Sz} = (R_z − r_g) ∣ S` with TauCeti's `periodPolynomial` `r_g` (whose binary form is
+  `binaryFormDual` of `P ↦ ∫₀^{i∞} g P`, so the conventions agree). At `S i = i` and `S T ρ = ρ`
+  these are the hypotheses of `six_mul_pairing_sub`: `6(𝓡_g(ρ)(P) − 𝓡_g(i)(P)) = −{P, r_g}`.
+  The fundamental theorem of calculus along `z(u) = u + i√(1 − u²)`, `u ∈ [−½, 0]`, with
+  primitive `−𝓡_g(z)(P)`: **`6 ∫_ρ^i g(z) P(z, 1) dz = −{P, r_g}`** for every period polynomial
+  `P` (`six_mul_integral_arc`).
+- `Haberland/BoundaryForm.lean`. `Φ_f(z) = R^f_z(z̄, 1)`, `G = −Φ_f ḡ`. `Φ_f(z + 1) = Φ_f(z)`;
+  `z̄ʷ Φ_f(−1/z) = Φ_f(z) − r_f(z̄, 1)` (homogeneity of `R` in degree `w`);
+  `G(−1/z) = z̄²(G(z) + r_f(z̄, 1) ḡ(z))`. On the arc `S z(u) = z(−u)` and
+  `(1 + i h'(u)) z̄(u)² = −(1 − i h'(u))`, so the right half of the arc folds onto the left:
+  `∫_arc G dz̄ = −conj ∫_ρ^i g r̄_f dz` and **`6 ∫_arc G dz̄ = conj {r̄_f, r_g}`**
+  (`six_mul_integral_bottom`; `r̄_f` = coefficients conjugated, `binaryConj`).
+- `Haberland/BoundaryGreen.lean`. `G = ∑ⱼ cⱼ conj(zʲ g) A_{w−j}` is `C¹` on `ℍ` with curl
+  `−2i f ḡ (z̄ − z)ʷ` (`curl_boundaryG`). Green on `{|x| ≤ ½, h(x) ≤ y ≤ h(x) + T}` with the
+  sides cancelling by periodicity (`green_boundaryG`):
+  `∫∫ −2i f ḡ (z̄ − z)ʷ = ∫_arc G dz̄ − top(T)`.
+
+Remaining `[S34(c)]`: (i) `top(T) → 0` as `T → ∞` (`Φ_f` grows at most polynomially in
+`Im z`, `g` decays exponentially); (ii) the area integral over the sheared rectangle equals the
+integral over `{|x| ≤ ½, h(x) ≤ y ≤ h(x) + T}` (the shear is measure-preserving: Mathlib's
+`MeasurePreserving.skew_product`), which increases to the fundamental domain; (iii) the plane
+integral of `f ḡ y^w` over the domain is TauCeti's `peterssonInner k 𝒟 g f`
+(`volume` on `ℍ` is `dx dy / y²`; TauCeti's `image_idealRegion_eq_preimage` has the domain in
+coordinates). Then, with `(z̄ − z)ʷ = (2i)ʷ yʷ` (`w` even),
+`6 · (−(2i)^{w+1}) · (f, g) = conj {r̄_f, r_g} = {r_f, r̄_g}`.
