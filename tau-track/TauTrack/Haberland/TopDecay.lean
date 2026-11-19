@@ -137,9 +137,10 @@ theorem tendsto_boundaryG (f g : CuspForm 𝒮ℒ k) :
     simp [boundaryG, ofComplex_apply]
   exact hG.trans_tendsto (tendsto_im_pow_mul_exp w)
 
-/-- **The top edge tends to `0`** as the truncation height goes to `∞`. -/
-theorem tendsto_topIntegral (f g : CuspForm 𝒮ℒ k) :
-    Tendsto (topIntegral w f g) atTop (𝓝 0) := by
+/-- **The top edge tends to `0`** as the truncation height goes to `∞`, for any `G` that tends
+to `0` at `i∞`. -/
+theorem tendsto_topEdge {G : ℂ → ℂ} (hG : Tendsto (fun τ : ℍ ↦ G τ) atImInfty (𝓝 0)) :
+    Tendsto (topEdge G) atTop (𝓝 0) := by
   -- a bound for the factor `1 − i h'(u)` on `[−1/2, 1/2]`
   have hd : ContinuousOn (fun u : ℝ ↦ (1 - ((deriv arcHeight u : ℝ) : ℂ) * I))
       (Icc (-(1 / 2) : ℝ) (1 / 2)) :=
@@ -150,14 +151,14 @@ theorem tendsto_topIntegral (f g : CuspForm 𝒮ℒ k) :
   rw [Metric.tendsto_atTop]
   intro ε hε
   have hM' : 0 < max M 1 := lt_max_of_lt_right one_pos
-  have hsmall := (tendsto_boundaryG (w := w) f g).eventually
+  have hsmall := hG.eventually
     (Metric.ball_mem_nhds 0 (div_pos hε (mul_pos two_pos hM')))
   obtain ⟨A, hA⟩ := (atImInfty_mem _).mp hsmall
   refine ⟨max A 0, fun T hT ↦ ?_⟩
-  rw [dist_zero_right, topIntegral]
+  rw [dist_zero_right, topEdge]
   have hbound : ∀ u ∈ Ι (-(1 / 2) : ℝ) (1 / 2),
       ‖(1 - ((deriv arcHeight u : ℝ) : ℂ) * I) *
-        boundaryG w f g (u + (arcHeight u + T) * I)‖ ≤ max M 1 * (ε / (2 * max M 1)) := by
+        G (u + (arcHeight u + T) * I)‖ ≤ max M 1 * (ε / (2 * max M 1)) := by
     intro u hu
     rw [uIoc_of_le (by norm_num)] at hu
     have hu' : u ∈ Icc (-(1 / 2) : ℝ) (1 / 2) := ⟨hu.1.le, hu.2⟩
@@ -175,12 +176,17 @@ theorem tendsto_topIntegral (f g : CuspForm 𝒮ℒ k) :
     rw [norm_mul]
     exact mul_le_mul ((hM u hu').trans (le_max_left M 1)) h1.le (norm_nonneg _) hM'.le
   calc ‖∫ u in (-(1 / 2) : ℝ)..(1 / 2), (1 - ((deriv arcHeight u : ℝ) : ℂ) * I) *
-        boundaryG w f g (u + (arcHeight u + T) * I)‖
+        G (u + (arcHeight u + T) * I)‖
       ≤ max M 1 * (ε / (2 * max M 1)) * |1 / 2 - (-(1 / 2) : ℝ)| :=
         intervalIntegral.norm_integral_le_of_norm_le_const hbound
     _ = ε / 2 := by
         rw [show |1 / 2 - (-(1 / 2) : ℝ)| = 1 by norm_num]
         field_simp
     _ < ε := half_lt_self hε
+
+/-- **The top edge tends to `0`** for the boundary form `G = −Φ_f ḡ`. -/
+theorem tendsto_topIntegral (f g : CuspForm 𝒮ℒ k) :
+    Tendsto (topIntegral w f g) atTop (𝓝 0) :=
+  tendsto_topEdge (tendsto_boundaryG f g)
 
 end TauTrack.Haberland

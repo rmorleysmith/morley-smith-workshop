@@ -140,29 +140,32 @@ theorem im_toC_shear_pos {T : ℝ} {p : ℝ × ℝ} (hp : p ∈ Icc ((-(1 / 2) :
   have h2 : 0 ≤ p.2 := hp.1.2
   simpa using add_pos_of_pos_of_nonneg (arcHeight_pos (sq_lt_one_of_mem_Icc h1)) h2
 
+/-- The top edge of the truncated fundamental domain, at height `T` above the arc, for a
+general `G`. -/
+noncomputable def topEdge (G : ℂ → ℂ) (T : ℝ) : ℂ :=
+  ∫ u in (-(1 / 2) : ℝ)..(1 / 2),
+    (1 - ((deriv arcHeight u : ℝ) : ℂ) * I) * G (u + (arcHeight u + T) * I)
+
 /-- The top edge of the truncated fundamental domain, at height `T` above the arc. -/
 noncomputable def topIntegral (w : ℕ) (f g : ℍ → ℂ) (T : ℝ) : ℂ :=
-  ∫ u in (-(1 / 2) : ℝ)..(1 / 2),
-    (1 - ((deriv arcHeight u : ℝ) : ℂ) * I) * boundaryG w f g (u + (arcHeight u + T) * I)
+  topEdge (boundaryG w f g) T
 
 /-- **Green's theorem for `G dz̄` on the truncated fundamental domain**
-`{|x| ≤ 1/2, h(x) ≤ y ≤ h(x) + T}` (as the shear of `[−1/2, 1/2] × [0, T]`): the vertical sides
-cancel, leaving the arc and the top edge. -/
-theorem green_boundaryG (hk : k = w + 2) (f g : CuspForm 𝒮ℒ k) {T : ℝ} (hT : 0 ≤ T) :
-    ∫ p in Icc ((-(1 / 2) : ℝ), (0 : ℝ)) ((1 / 2 : ℝ), T),
-        -2 * I * (f (ofComplex (toC (shear arcHeight p))) *
-          conj (g (ofComplex (toC (shear arcHeight p)))) *
-          (conj (toC (shear arcHeight p)) - toC (shear arcHeight p)) ^ w) =
-      (∫ u in (-(1 / 2) : ℝ)..(1 / 2),
-        (1 - ((deriv arcHeight u : ℝ) : ℂ) * I) * boundaryG w f g (arcPt u)) -
-        topIntegral w f g T := by
+`{|x| ≤ 1/2, h(x) ≤ y ≤ h(x) + T}` (as the shear of `[−1/2, 1/2] × [0, T]`), for any `G` that is
+smooth on the upper half-plane and `1`-periodic, with curl `c`: the vertical sides cancel,
+leaving the arc and the top edge. -/
+theorem green_of_periodic {G c : ℂ → ℂ} (hsm : ContDiffOn ℝ 1 G upperSet)
+    (hcurl : ∀ z : ℂ, 0 < z.im → -I * fderiv ℝ G z 1 - fderiv ℝ G z I = c z)
+    (hper : ∀ z : ℍ, G ((ModularGroup.T • z : ℍ) : ℂ) = G z) {T : ℝ} (hT : 0 ≤ T) :
+    ∫ p in Icc ((-(1 / 2) : ℝ), (0 : ℝ)) ((1 / 2 : ℝ), T), c (toC (shear arcHeight p)) =
+      (∫ u in (-(1 / 2) : ℝ)..(1 / 2), (1 - ((deriv arcHeight u : ℝ) : ℂ) * I) * G (arcPt u)) -
+        topEdge G T := by
   have hU : IsOpen upperSet := isOpen_lt continuous_const Complex.continuous_im
   have hab : ((-(1 / 2) : ℝ), (0 : ℝ)) ≤ ((1 / 2 : ℝ), T) := ⟨by norm_num, hT⟩
-  have hsm := contDiffOn_boundaryG (w := w) f g
   have hshear : Continuous fun p : ℝ × ℝ ↦ toC (shear arcHeight p) :=
     toC.continuous.comp (continuous_fst.prodMk
       ((continuous_arcHeight.comp continuous_fst).add continuous_snd))
-  have key := integral_dzbar_shear (G := boundaryG w f g) (h' := deriv arcHeight)
+  have key := integral_dzbar_shear (G := G) (h' := deriv arcHeight)
     (h'' := deriv (deriv arcHeight)) hab
     (fun u hu ↦ hasDerivAt_arcHeight (sq_lt_one_of_mem_Icc hu))
     (fun u hu ↦ hasDerivAt_deriv_arcHeight (sq_lt_one_of_mem_Icc hu))
@@ -171,10 +174,10 @@ theorem green_boundaryG (hk : k = w + 2) (f g : CuspForm 𝒮ℒ k) {T : ℝ} (h
     ((hsm.continuousOn_fderiv_of_isOpen hU le_rfl).comp hshear.continuousOn
       fun p hp ↦ im_toC_shear_pos hp)
   rw [MeasureTheory.setIntegral_congr_fun measurableSet_Icc fun p hp ↦
-    (curl_boundaryG f g (im_toC_shear_pos hp)).symm, key]
+    (hcurl _ (im_toC_shear_pos hp)).symm, key]
   -- the vertical sides cancel by periodicity
-  have hside : ∫ v in (0 : ℝ)..T, boundaryG w f g (↑(1 / 2 : ℝ) + (arcHeight (1 / 2) + v) * I) =
-      ∫ v in (0 : ℝ)..T, boundaryG w f g (↑(-(1 / 2) : ℝ) + (arcHeight (-(1 / 2)) + v) * I) := by
+  have hside : ∫ v in (0 : ℝ)..T, G (↑(1 / 2 : ℝ) + (arcHeight (1 / 2) + v) * I) =
+      ∫ v in (0 : ℝ)..T, G (↑(-(1 / 2) : ℝ) + (arcHeight (-(1 / 2)) + v) * I) := by
     refine intervalIntegral.integral_congr fun v hv ↦ ?_
     rw [uIcc_of_le hT] at hv
     have hpos : 0 < arcHeight (-(1 / 2)) + v :=
@@ -186,11 +189,23 @@ theorem green_boundaryG (hk : k = w + 2) (f g : CuspForm 𝒮ℒ k) {T : ℝ} (h
       simp only [z]
       push_cast
       ring
-    rw [← hcoe, boundaryG_T hk f g z]
+    rw [← hcoe, hper z]
   dsimp only
-  rw [hside, topIntegral]
+  rw [hside, topEdge]
   simp only [Complex.ofReal_zero, add_zero]
   rw [sub_add_cancel]
   rfl
+
+/-- **Green's theorem for the boundary form `G = −Φ_f ḡ`** on the truncated fundamental domain. -/
+theorem green_boundaryG (hk : k = w + 2) (f g : CuspForm 𝒮ℒ k) {T : ℝ} (hT : 0 ≤ T) :
+    ∫ p in Icc ((-(1 / 2) : ℝ), (0 : ℝ)) ((1 / 2 : ℝ), T),
+        -2 * I * (f (ofComplex (toC (shear arcHeight p))) *
+          conj (g (ofComplex (toC (shear arcHeight p)))) *
+          (conj (toC (shear arcHeight p)) - toC (shear arcHeight p)) ^ w) =
+      (∫ u in (-(1 / 2) : ℝ)..(1 / 2),
+        (1 - ((deriv arcHeight u : ℝ) : ℂ) * I) * boundaryG w f g (arcPt u)) -
+        topIntegral w f g T :=
+  green_of_periodic (contDiffOn_boundaryG f g) (fun _ hz ↦ curl_boundaryG f g hz)
+    (boundaryG_T hk f g) hT
 
 end TauTrack.Haberland

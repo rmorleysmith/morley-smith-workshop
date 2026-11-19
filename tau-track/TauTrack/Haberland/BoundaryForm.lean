@@ -211,16 +211,31 @@ theorem intervalIntegral_conj (f : ℝ → ℂ) (a b : ℝ) :
     ∫ x in a..b, conj (f x) = conj (∫ x in a..b, f x) := by
   simp only [intervalIntegral, integral_conj, map_sub]
 
-/-- **The reflection of the arc integral.** Along the whole arc from `ρ` to `ρ + 1`,
+/-- Conjugating the coefficients of a binary form conjugates its values. -/
+theorem eval_binaryConj (P : homogeneousSubmodule (Fin 2) ℂ w) (x : ℂ) :
+    eval ![conj x, 1] (binaryConj w P : MvPolynomial (Fin 2) ℂ) =
+      conj (eval ![x, 1] (P : MvPolynomial (Fin 2) ℂ)) := by
+  have hv : (![conj x, 1] : Fin 2 → ℂ) = fun i ↦ conj ((![x, 1] : Fin 2 → ℂ) i) := by
+    ext i
+    fin_cases i <;> simp
+  rw [coe_binaryConj, hv, eval_cmap]
 
-`∫ G dz̄ = −conj ∫_ρ^i g(z) r̄_f(z, 1) dz`. -/
-theorem integral_bottom_eq (hk : k = w + 2) (hw : Even w) (f g : CuspForm 𝒮ℒ k) :
+/-- **The reflection of an arc integral**, for any `G` with the law
+`G(−1/z) = z̄² (G(z) + Q(z̄, 1) conj(g(z)))` under `S`: along the whole arc from `ρ` to `ρ + 1`,
+
+`∫ G dz̄ = −conj ∫_ρ^i g(z) Q̄(z, 1) dz`,
+
+with `Q̄` the form `Q` with conjugated coefficients. -/
+theorem integral_bottom_eq_of_S {G : ℂ → ℂ} (g : ℍ → ℂ) (Q : homogeneousSubmodule (Fin 2) ℂ w)
+    (hGc : ContinuousOn G {z : ℂ | 0 < z.im})
+    (hGS : ∀ z : ℍ, G ((S • z : ℍ) : ℂ) = conj (z : ℂ) ^ 2 * (G z +
+      eval ![conj (z : ℂ), 1] (Q : MvPolynomial (Fin 2) ℂ) * conj (g z))) :
     ∫ u in (-(1 / 2) : ℝ)..(1 / 2),
-        (1 - ((deriv arcHeight u : ℝ) : ℂ) * I) * boundaryG w f g (arcPt u) =
+        (1 - ((deriv arcHeight u : ℝ) : ℂ) * I) * G (arcPt u) =
       -conj (∫ u in (-(1 / 2) : ℝ)..0, g (ofComplex (arcPt u)) *
-        aeval ![arcPt u, 1] (binaryConj w (periodPolynomial hk f) : MvPolynomial (Fin 2) ℂ) *
+        aeval ![arcPt u, 1] (binaryConj w Q : MvPolynomial (Fin 2) ℂ) *
           (1 + ((deriv arcHeight u : ℝ) : ℂ) * I)) := by
-  set ψ : ℝ → ℂ := fun u ↦ (1 - ((deriv arcHeight u : ℝ) : ℂ) * I) * boundaryG w f g (arcPt u)
+  set ψ : ℝ → ℂ := fun u ↦ (1 - ((deriv arcHeight u : ℝ) : ℂ) * I) * G (arcPt u)
     with hψ
   have hI : ∀ u ∈ Icc (-(1 / 2) : ℝ) (1 / 2), u ^ 2 < 1 := fun u hu ↦ sq_lt_one_of_mem_Icc hu
   have hcont : ContinuousOn ψ (Icc (-(1 / 2) : ℝ) (1 / 2)) := by
@@ -228,8 +243,7 @@ theorem integral_bottom_eq (hk : k = w + 2) (hw : Even w) (f g : CuspForm 𝒮�
       (hasDerivAt_deriv_arcHeight (hI u hu)).continuousAt.continuousWithinAt
     refine (continuousOn_const.sub ((continuous_ofReal.comp_continuousOn hd).mul
       continuousOn_const)).mul ?_
-    exact (continuousOn_boundaryG f g).comp continuous_arcPt.continuousOn
-      fun u hu ↦ arcPt_im_pos (hI u hu)
+    exact hGc.comp continuous_arcPt.continuousOn fun u hu ↦ arcPt_im_pos (hI u hu)
   have hsub1 : Icc (-(1 / 2) : ℝ) 0 ⊆ Icc (-(1 / 2)) (1 / 2) :=
     Icc_subset_Icc le_rfl (by norm_num)
   have hsub2 : Icc (0 : ℝ) (1 / 2) ⊆ Icc (-(1 / 2)) (1 / 2) :=
@@ -255,36 +269,57 @@ theorem integral_bottom_eq (hk : k = w + 2) (hw : Even w) (f g : CuspForm 𝒮�
   have hu1 : u ^ 2 < 1 := hI u (hsub1 hu)
   set z : ℍ := ofComplex (arcPt u) with hz
   have hzc : (z : ℂ) = arcPt u := by rw [hz, ofComplex_apply_of_im_pos (arcPt_im_pos hu1)]
-  have hGS : boundaryG w f g (arcPt (-u)) = conj (arcPt u) ^ 2 * (boundaryG w f g (arcPt u) +
-      eval ![conj (arcPt u), 1] (periodPolynomial hk f : MvPolynomial (Fin 2) ℂ) *
-        conj (g z)) := by
-    have h := boundaryG_S hk hw f g z
+  have hGS' : G (arcPt (-u)) = conj (arcPt u) ^ 2 * (G (arcPt u) +
+      eval ![conj (arcPt u), 1] (Q : MvPolynomial (Fin 2) ℂ) * conj (g z)) := by
+    have h := hGS z
     rw [← ofComplex_arcPt_neg hu1, hzc] at h
     rw [← h, ofComplex_apply_of_im_pos (arcPt_im_pos (by simpa using hu1))]
-  have hconj : aeval ![arcPt u, 1] (binaryConj w (periodPolynomial hk f) :
-      MvPolynomial (Fin 2) ℂ) =
-      conj (eval ![conj (arcPt u), 1] (periodPolynomial hk f : MvPolynomial (Fin 2) ℂ)) := by
+  have hconj : aeval ![arcPt u, 1] (binaryConj w Q : MvPolynomial (Fin 2) ℂ) =
+      conj (eval ![conj (arcPt u), 1] (Q : MvPolynomial (Fin 2) ℂ)) := by
     change eval ![arcPt u, 1] _ = _
-    have hv : (![arcPt u, 1] : Fin 2 → ℂ) =
-        fun i ↦ conj ((![conj (arcPt u), 1] : Fin 2 → ℂ) i) := by
-      ext i
-      fin_cases i <;> simp
-    rw [coe_binaryConj, hv, eval_cmap]
+    rw [← eval_binaryConj, conj_conj]
   simp only [hψ]
-  rw [hGS, deriv_arcHeight_neg hu1, hconj]
+  rw [hGS', deriv_arcHeight_neg hu1, hconj]
   have ht := arc_tangent_identity hu1
   simp only [map_mul, map_add, map_one, Complex.conj_ofReal, conj_I, conj_conj]
   push_cast
-  linear_combination (boundaryG w f g (arcPt u) +
-    eval ![conj (arcPt u), 1] (periodPolynomial hk f : MvPolynomial (Fin 2) ℂ) * conj (g z)) * ht
+  linear_combination (G (arcPt u) +
+    eval ![conj (arcPt u), 1] (Q : MvPolynomial (Fin 2) ℂ) * conj (g z)) * ht
+
+/-- **The reflection of the arc integral** for the boundary form `G = −Φ_f ḡ`. Along the whole
+arc from `ρ` to `ρ + 1`,
+
+`∫ G dz̄ = −conj ∫_ρ^i g(z) r̄_f(z, 1) dz`. -/
+theorem integral_bottom_eq (hk : k = w + 2) (hw : Even w) (f g : CuspForm 𝒮ℒ k) :
+    ∫ u in (-(1 / 2) : ℝ)..(1 / 2),
+        (1 - ((deriv arcHeight u : ℝ) : ℂ) * I) * boundaryG w f g (arcPt u) =
+      -conj (∫ u in (-(1 / 2) : ℝ)..0, g (ofComplex (arcPt u)) *
+        aeval ![arcPt u, 1] (binaryConj w (periodPolynomial hk f) : MvPolynomial (Fin 2) ℂ) *
+          (1 + ((deriv arcHeight u : ℝ) : ℂ) * I)) :=
+  integral_bottom_eq_of_S g _ (continuousOn_boundaryG f g) (boundaryG_S hk hw f g)
+
+/-- **The bottom of the fundamental domain**, for any `G` with the law
+`G(−1/z) = z̄² (G(z) + Q(z̄, 1) conj(g(z)))` under `S`, where `Q̄ ∈ W_w`:
+`6 ∫_arc G dz̄ = conj {Q̄, r_g}`. -/
+theorem six_mul_integral_bottom_of_S (hk : k = w + 2) (hw : Even w) {G : ℂ → ℂ}
+    (g : CuspForm 𝒮ℒ k) (Q : homogeneousSubmodule (Fin 2) ℂ w)
+    (hQ : binaryConj w Q ∈ periodPolynomials ℂ w)
+    (hGc : ContinuousOn G {z : ℂ | 0 < z.im})
+    (hGS : ∀ z : ℍ, G ((S • z : ℍ) : ℂ) = conj (z : ℂ) ^ 2 * (G z +
+      eval ![conj (z : ℂ), 1] (Q : MvPolynomial (Fin 2) ℂ) * conj (g z))) :
+    6 * ∫ u in (-(1 / 2) : ℝ)..(1 / 2),
+        (1 - ((deriv arcHeight u : ℝ) : ℂ) * I) * G (arcPt u) =
+      conj (bracket ℂ w (binaryConj w Q) (periodPolynomial hk g)) := by
+  rw [integral_bottom_eq_of_S g Q hGc hGS, mul_neg, ← map_ofNat (starRingEnd ℂ) 6, ← map_mul,
+    six_mul_integral_arc hk hw g hQ, map_neg, neg_neg]
 
 /-- **The bottom of the fundamental domain**: `6 ∫_arc G dz̄ = conj {r̄_f, r_g}`. -/
 theorem six_mul_integral_bottom (hk : k = w + 2) (hw : Even w) (f g : CuspForm 𝒮ℒ k) :
     6 * ∫ u in (-(1 / 2) : ℝ)..(1 / 2),
         (1 - ((deriv arcHeight u : ℝ) : ℂ) * I) * boundaryG w f g (arcPt u) =
-      conj (bracket ℂ w (binaryConj w (periodPolynomial hk f)) (periodPolynomial hk g)) := by
-  rw [integral_bottom_eq hk hw, mul_neg, ← map_ofNat (starRingEnd ℂ) 6, ← map_mul,
-    six_mul_integral_arc hk hw g (binaryConj_mem_periodPolynomials (periodPolynomial hk f).2),
-    map_neg, neg_neg]
+      conj (bracket ℂ w (binaryConj w (periodPolynomial hk f)) (periodPolynomial hk g)) :=
+  six_mul_integral_bottom_of_S hk hw g _
+    (binaryConj_mem_periodPolynomials (periodPolynomial hk f).2) (continuousOn_boundaryG f g)
+    (boundaryG_S hk hw f g)
 
 end TauTrack.Haberland
