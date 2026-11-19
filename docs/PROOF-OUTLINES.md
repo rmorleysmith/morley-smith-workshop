@@ -2376,3 +2376,20 @@ for `F` finite, TauCeti's `frobeniusTrace ≡ |F| + 1 (mod 5)` (`frobeniusTrace_
 **Not proved.** That `a_p(E)` equals the coefficient `a(p)` of `η(z)²η(11z)²` (modularity of
 11a1; Eichler 1954, from memory) `[S35(d)]`; so the form-side and curve-side congruences are
 proved separately and are not deduced from each other.
+
+### S31(b), continued. Hecke self-adjointness for the polarization, every even `w` (`Haberland/HeckeSelfAdjoint.lean`, 19 Nov 2026)
+
+**Results** (standard axioms). For `p` prime and `w > 0` even: `⟨Tₚ f, g⟩ = ⟨f, Tₚ g⟩` for the
+Petersson product over `𝒟` at level one (`peterssonInner_heckeTCuspLevelOne_prime`), and
+**`{Tₚ x, y} = {x, Tₚ y}`** on `H¹_par(SL(2, ℤ), V_w ⊗ ℂ)` (`parabolicPairing_heckeParabolic_prime`):
+Paşol–Popa's Theorem 1 at primes, previously only `w = 10` here.
+
+| Statement | Outline |
+|---|---|
+| Level-one adjointness | TauCeti: `⟪Tₚ f, g⟫ = ⟪f, χ(p)⁻¹ Tₚ g⟫` on `S_k(Γ₁(N), χ)`; at `N = 1`, `χ = 1`; `SL(2, ℤ) ⧸ Γ₁(1)·{±1}` is a point, so the coset pairing is `∫_𝒟` (`peterssonInnerCosets_gamma1_one`); the level-one `Tₚ` is the `Γ₁(1)` one (`heckeTCuspLevelOne_cuspFormGamma1OneEquiv`, `heckeTCompositeGamma0_prime`). |
+| The mixed pairing | Haberland with `f`, `g` exchanged, conjugated, and antisymmetry: `{r_f, r̄_g} = −6(2i)^{w+1}⟨g, f⟩` (`bracket_conj_eq`). |
+| Self-adjointness | Write `x = [r_a] + conj[r_c]`, `y = [r_b] + conj[r_d]` (`exists_eq_diag_add_conj`). `Tₚ[r_f] = [r_{Tₚf}]`, `Tₚ` commutes with conjugation. The pure terms vanish (isotropy and its conjugate); the mixed terms are `−6(2i)^{w+1}⟨d, Tₚa⟩` against `−6(2i)^{w+1}⟨Tₚd, a⟩`, and `6(2i)^{w+1}⟨Tₚc, b⟩` against `6(2i)^{w+1}⟨c, Tₚb⟩`, equal by level-one adjointness. |
+
+**Not proved.** General `n` (needs `T_{mn} = T_m T_n` for coprime `m`, `n` at level one, not in
+TauCeti) `[S31(b)]`; the integral form of the statement on `L_w` (immediate from the complex one by
+`latticePairing_cast`, not written) `[S31(b)]`.
