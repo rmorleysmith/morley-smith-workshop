@@ -2473,9 +2473,8 @@ Eisenstein series of S27:
 | 1. `Γ∞`, the strip | `Unfolding.lean` | `Γ∞ = ⟨T⟩ ≤ PSL(2, ℤ)`; `{0 ≤ Re z < 1}` is a fundamental domain (`IsFundamentalDomain.mk'`, the unique `n = −⌊Re z⌋`). |
 | 2–3. Unfolding | `Unfolding.lean` | TauCeti's coset tiling `⋃ γ⁻¹𝒟ᵒ` is another fundamental domain for `Γ∞`; Mathlib's `setLIntegral_eq` compares the two; split the union (a.e. disjoint, `lintegral_iUnion₀`), move each piece to `𝒟ᵒ` (measure preserving), exchange sum and integral (Tonelli, `lintegral_tsum`). Works for any nonnegative `PSL(2, ℤ)`-invariant `F`. |
 | 4. Coset sum | `CosetSum.lean` | `v ↦ γ_v⁻¹Γ∞` from coprime pairs onto `PSL(2, ℤ)/Γ∞` is two-to-one with fibres `{v, −v}` (matrices with `c = 0` are `±Tᵐ`); so `2∑_γ Im(γ⁻¹z)^σ = E(z, σ)`. |
-| 5a. Parseval | `Parseval.lean` | `∫₀¹ |∑ cₙ e^{2πinx}|² = ∑ |cₙ|²` for `∑ |cₙ| < ∞` (expand, exchange, `∫₀¹ e^{2πijx} = δ_{j0}`). |
-| 5b. Horizontal | `StripIntegral.lean` | `f(x + iy) = ∑ (aₙe^{−2πny}) e^{2πinx}` (Mathlib's `hasSum_qExpansion`); absolute convergence from `aₙ = O(nᵏ)`; so `∫₀¹ |f(x + iy)|² dx = ∑ |aₙ|² e^{−4πny}`. |
-| 5c. Strip | `StripLIntegral.lean` | Nonnegative integrals over `D ⊆ ℍ` in coordinates (`dx dy/y²`); the strip is `[0, 1) × (0, ∞)`; Tonelli; the inner integral by 5b; the outer by `∫₀^∞ y^{s−1}e^{−ry} dy = r^{−s}Γ(s)`; `a₀ = 0`. |
+| 5a–b. Horizontal | `StripLIntegral.lean` | `∫₀¹ |f(x + iy)|² dx = ∑ |aₙ|² e^{−4πny}`: Mathlib's `UpperHalfPlane.hasSum_norm_sq_qExpansion_coeff_mul_exp` (Parseval for `q`-expansions, Mathlib PR #43558). Our own Parseval files (`Parseval.lean`, `StripIntegral.lean`, commits 9990f46, bffe946) duplicated it and were deleted the same day. |
+| 5c. Strip | `StripLIntegral.lean` | Nonnegative integrals over `D ⊆ ℍ` in coordinates (`dx dy/y²`); the strip is `[0, 1) × (0, ∞)`; Tonelli; the inner integral by 5a–b; the outer by `∫₀^∞ y^{s−1}e^{−ry} dy = r^{−s}Γ(s)`; `a₀ = 0`. |
 | 6. Identity | `Identity.lean` | `|f|²yᵏ` is `PSL(2, ℤ)`-invariant (`petersson_slash_SL`); combine. |
 
 **Not proved yet.** Finiteness of both sides as a real identity, and the form with

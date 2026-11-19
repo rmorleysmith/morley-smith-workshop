@@ -58,7 +58,7 @@ theorem rankinSelberg (hk : 0 < k) (f : CuspForm 𝒮ℒ k) {σ : ℝ} (hσ : 1 
   have hs : 0 < σ + k - 1 := by
     have : (1 : ℝ) ≤ k := by exact_mod_cast hk
     linarith
-  rw [← lintegral_strip_eq_tsum hk f hs]
+  rw [← lintegral_strip_eq_tsum f hs]
   have hcont : Continuous fun z : ℍ ↦ ‖f z‖ ^ 2 * z.im ^ k :=
     ((ModularFormClass.continuous f).norm.pow 2).mul
       (UpperHalfPlane.continuous_im.zpow₀ k fun z ↦ Or.inl z.im_ne_zero)

@@ -1,7 +1,7 @@
 module
 
-public import TauTrack.RankinSelberg.StripIntegral
 public import TauTrack.RankinSelberg.Unfolding
+public import Mathlib.NumberTheory.ModularForms.Bounds
 public import TauTrack.Haberland.PeterssonPlane
 public import Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral
 import Mathlib.Tactic
@@ -76,14 +76,6 @@ theorem toC_preimage_strip :
 
 open scoped Real
 
-/-- Squares of an absolutely summable sequence are summable. -/
-theorem summable_norm_sq_of_summable_norm {c : ℕ → ℂ} (hc : Summable fun n ↦ ‖c n‖) :
-    Summable fun n ↦ ‖c n‖ ^ 2 := by
-  refine Summable.of_nonneg_of_le (fun n ↦ by positivity) (fun n ↦ ?_)
-    (hc.mul_left (∑' m, ‖c m‖))
-  rw [pow_two]
-  exact mul_le_mul_of_nonneg_right (hc.le_tsum n fun j _ ↦ norm_nonneg _) (norm_nonneg _)
-
 /-- **The `y`-integral**: `∫₀^∞ c y^{a−1} e^{−ry} dy = c r^{−a} Γ(a)`, as a nonnegative integral. -/
 theorem lintegral_rpow_mul_exp {a r c : ℝ} (ha : 0 < a) (hr : 0 < r) (hc : 0 ≤ c) :
     ∫⁻ y in Ioi (0 : ℝ), ENNReal.ofReal (c * (y ^ (a - 1) * Real.exp (-(r * y)))) =
@@ -98,7 +90,26 @@ theorem lintegral_rpow_mul_exp {a r c : ℝ} (ha : 0 < a) (hr : 0 < r) (hc : 0 �
   refine (ae_restrict_iff' measurableSet_Ioi).mpr (Filter.Eventually.of_forall fun y hy ↦ ?_)
   exact mul_nonneg hc (mul_nonneg (Real.rpow_nonneg (le_of_lt hy) _) (Real.exp_pos _).le)
 
+/-- The point `x + iy` of `ℍ`. -/
+def pt (x : ℝ) {y : ℝ} (hy : 0 < y) : ℍ := ⟨x + y * I, by simpa using hy⟩
+
+theorem coe_pt (x : ℝ) {y : ℝ} (hy : 0 < y) : (pt x hy : ℂ) = x + y * I := rfl
+
 variable {k : ℤ}
+
+/-- **Parseval along a horizontal line** (Mathlib's
+`UpperHalfPlane.hasSum_norm_sq_qExpansion_coeff_mul_exp`, at level one):
+`∑ |aₙ|² e^{−4πny} = ∫₀¹ |f(x + iy)|² dx`. -/
+theorem hasSum_norm_sq_horizontal (f : ModularForm 𝒮ℒ k) {y : ℝ} (hy : 0 < y) :
+    HasSum (fun n : ℕ ↦ ‖(qExpansion 1 f).coeff n‖ ^ 2 * Real.exp (-(4 * π * n * y)))
+      (∫ x in Ioc (0 : ℝ) 1, ‖f (pt x hy)‖ ^ 2) := by
+  have h := UpperHalfPlane.hasSum_norm_sq_qExpansion_coeff_mul_exp one_pos
+    (SlashInvariantFormClass.periodic_comp_ofComplex f one_mem_strictPeriods_SL)
+    (ModularFormClass.holo f) (ModularFormClass.bdd_at_infty f) hy
+  simp only [div_one, inv_one, one_mul] at h
+  rw [intervalIntegral.integral_of_le zero_le_one] at h
+  convert h using 3 with x
+  rfl
 
 theorem continuousOn_comp_ofComplex (f : ModularForm 𝒮ℒ k) :
     ContinuousOn (fun z ↦ f (ofComplex z)) {z : ℂ | 0 < z.im} :=
@@ -117,7 +128,7 @@ theorem im_pt (x : ℝ) {y : ℝ} (hy : 0 < y) : (pt x hy).im = y := by
 `s = σ + k − 1 > 0`,
 
 `∫_{strip} |f|² yᵏ y^σ dμ = ∑ₙ |aₙ|² (4πn)^{−s} Γ(s)`. -/
-theorem lintegral_strip_eq_tsum (hk : 0 < k) (f : CuspForm 𝒮ℒ k) {σ : ℝ}
+theorem lintegral_strip_eq_tsum (f : CuspForm 𝒮ℒ k) {σ : ℝ}
     (hs : 0 < σ + k - 1) :
     ∫⁻ z in strip, ENNReal.ofReal (‖f z‖ ^ 2 * z.im ^ k) * imPow σ z =
       ∑' n : ℕ, ENNReal.ofReal (‖(qExpansion 1 f).coeff n‖ ^ 2 *
@@ -199,12 +210,11 @@ theorem lintegral_strip_eq_tsum (hk : 0 < k) (f : CuspForm 𝒮ℒ k) {σ : ℝ}
     rw [← ofReal_integral_eq_lintegral_ofReal
       ((hc.continuousOn.integrableOn_Icc).mono_set Ico_subset_Icc_self)
       (Filter.Eventually.of_forall fun x ↦ sq_nonneg _),
-      integral_Ico_eq_integral_Ioc, integral_norm_sq_horizontal hk.le F hy',
+      integral_Ico_eq_integral_Ioc, ← (hasSum_norm_sq_horizontal F hy').tsum_eq,
       ← ENNReal.ofReal_mul (tsum_nonneg fun n ↦ by positivity), ← tsum_mul_right]
     congr 1
     refine tsum_congr fun n ↦ ?_
-    have : -4 * π * n * y = -(4 * π * n * y) := by ring
-    rw [this, hFq]
+    rw [hFq]
     ring
   rw [setLIntegral_congr_fun measurableSet_Ioi hinner]
   -- exchange the sum and the outer integral
@@ -215,13 +225,9 @@ theorem lintegral_strip_eq_tsum (hk : 0 < k) (f : CuspForm 𝒮ℒ k) {σ : ℝ}
     intro y hy
     have hy' : (0 : ℝ) < y := hy
     refine ENNReal.ofReal_tsum_of_nonneg (fun n ↦ by positivity) ?_
-    have h := (summable_norm_sq_of_summable_norm (summable_norm_horizCoeff hk.le F hy')).mul_left
-      (y ^ (s - 1))
+    have h := (hasSum_norm_sq_horizontal F hy').summable.mul_left (y ^ (s - 1))
     refine h.congr fun n ↦ ?_
-    rw [horizCoeff, norm_mul, Complex.norm_real, Real.norm_of_nonneg (Real.exp_pos _).le,
-      mul_pow, ← Real.exp_nat_mul]
-    have : (2 : ℕ) * (-2 * π * n * y) = -(4 * π * n * y) := by push_cast; ring
-    rw [this, hFq]
+    rw [hFq]
     ring
   rw [setLIntegral_congr_fun measurableSet_Ioi hsum,
     lintegral_tsum (f := fun (n : ℕ) (y : ℝ) ↦ ENNReal.ofReal (‖(qExpansion 1 f).coeff n‖ ^ 2 *
