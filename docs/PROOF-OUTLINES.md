@@ -2916,3 +2916,22 @@ Steps:
 **Not proved** `[S36(b)]`: the general-level and higher-weight statements (level one is TauCeti's
 `periodPolynomialEquiv` and our `Cohomology/EichlerShimura.lean`); `H¹_par` as Mathlib group
 cohomology (here a predicate on functions); Hecke-equivariance at level 11.
+
+### S36(c), continued. The two Riemann bilinear relations at any level (`Manin/Bilinear2.lean`, 20 Nov 2026)
+
+**Results** (standard axioms; `f, g ∈ S₂(Γ)`, `Γ` of finite index, `σ q = (ST)⁻¹ • q`):
+* **`intersection_eq_zero` (R1): `∑_q m_f(q) m_g(σq) = ∑_q m_f(σq) m_g(q)`**: `H₂ = ∑ conj(h^g_q Ψ^f_q)`
+  is antiholomorphic (`curl_H₂ = 0`, `curl_conj_mul` with `B = 1`), so `arcH₂_eq_zero` and
+  `sum_m_mul_sub_eq_zero`: `∑_q m_f(q)(Ψ^g_q(ρ) − Ψ^g_q(i)) = 0`.
+* **`peterssonInnerCosets_eq_intersection` (R2): `⟨g, f⟩ = (i/12) ∑_q (m_f(σq) conj m_g(q) −
+  m_f(q) conj m_g(σq))`**: `G₂ = ∑ conj(h^g_q) Ψ^f_q`, `arcG₂_eq` (`= 2i⟨g, f⟩`), `arcG₂_eq_sum`.
+* Finite sums, for any ring endomorphism `F` of `ℂ`: `three_term_of`; `sum_mul_map_of_involution`
+  (`2∑ m F(b) = ∑ m F(m')`); `sum_mul_map_of_order_three` (`3∑ m F(a) = 2∑ m F(m') + ∑ m F(m'∘σ)`);
+  `sum_symm_of_three_term`; `six_mul_sum` combines them.
+For `g = f`, (R2) gives back `Bilinear.peterssonInnerCosets_eq`. Meaning: `⟪m, m'⟫ = ∑_q (m(σq)m'(q) −
+m(q)m'(σq))` is the intersection pairing in Manin-symbol coordinates; (R1), (R2) are Riemann's
+bilinear relations; for a basis `f₁, …, f_g` they put the period matrix against a symplectic basis
+of `H₁` in Siegel's `𝔥_g` (from memory, standard).
+**Not proved** `[S36(c)]`: a symplectic basis of `H₁(Γ\ℍ*)` and the period matrix in `𝔥_g` (needs
+the cuspidal homology as a lattice with its intersection form); a genus-2 example (`X₀(23)`,
+`X₀(37)`).
