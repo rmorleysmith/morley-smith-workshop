@@ -1,6 +1,7 @@
 module
 
 public import TauTrack.LevelEleven.Basic
+public import TauTrack.ElevenFunctionalEquation.CentralValue
 public import TauCeti.NumberTheory.ModularForms.LFunction.Period
 public import TauCeti.NumberTheory.ModularForms.ModularSymbols.Period.Integral
 public import TauCeti.NumberTheory.ModularForms.HeckeSlash.UpperTri.QExpansion
@@ -40,8 +41,9 @@ period with the central `L`-value, `∫₀^{i∞} f(z) dz = L(f, 1)/(−2πi)`:
 
 `5 ∫₀^{i∞} f(z) dz = ∫₀^{1/2} f(z) dz = period of γ₀`,   `5 L(f, 1) = −2πi · (period of γ₀)`.
 
-**The central value is positive** (`L_one_eq_two_pi_integral`, `L_one_pos`). On the imaginary
-axis `η(iy) = e^{−2πy/24} ∏ (1 − e^{−2πny})` is real and nonzero (`eta_I_mul_re`), so
+**The central value is positive** (`L_one_eq_two_pi_integral`, `L_one_pos`, both in
+`TauTrack.ElevenFunctionalEquation.CentralValue`). On the imaginary axis
+`η(iy) = e^{−2πy/24} ∏ (1 − e^{−2πny})` is real and nonzero (`eta_I_mul_re`), so
 `f(iy) = η(iy)² η(11iy)² > 0`, and `L(f, 1) = 2π ∫₀^∞ f(iy) dy > 0`. Hence the period of `γ₀` is
 not zero (`period11_gamma0Eleven_ne_zero`).
 
@@ -409,95 +411,9 @@ theorem five_mul_L_eq :
 
 end Periods
 
-/-! ## `L(f, 1) > 0` -/
+/-! ## `L(f, 1) > 0`: the period of `γ₀` is not zero -/
 
 section Positivity
-
-open ModularForm in
-/-- `η(iy)` is real for `y > 0`: every factor of `q^{1/24} ∏ (1 − qⁿ)` is real when `q = e^{−2πy}`. -/
-theorem eta_I_mul_re {y : ℝ} (hy : 0 < y) : ((η (I * y)).re : ℂ) = η (I * y) := by
-  rw [← conj_eq_iff_re]
-  set r : ℝ := Real.exp (-2 * π * y) with hr
-  have hq : cexp (2 * π * I * (I * y)) = (r : ℂ) := by
-    rw [hr, ofReal_exp]
-    congr 1
-    push_cast
-    ring_nf
-    rw [I_sq]
-    ring
-  have hr1 : ‖(r : ℂ)‖ < 1 := by
-    rw [norm_real, Real.norm_of_nonneg (Real.exp_pos _).le]
-    have h : Real.exp (-2 * π * y) < Real.exp 0 :=
-      Real.exp_lt_exp.mpr (by nlinarith [Real.pi_pos])
-    simpa using h
-  have h24 : Function.Periodic.qParam 24 (I * y) = ((Real.exp (-2 * π * y / 24) : ℝ) : ℂ) := by
-    rw [Function.Periodic.qParam, ofReal_exp]
-    congr 1
-    push_cast
-    ring_nf
-    rw [I_sq]
-    ring
-  simp only [ModularForm.eta, eta_q_eq_pow, hq, map_mul]
-  rw [(multipliable_one_sub_pow hr1).map_tprod (starRingEnd ℂ) continuous_conj, h24,
-    conj_ofReal]
-  congr 1
-  refine tprod_congr fun n ↦ ?_
-  rw [map_sub, map_one, map_pow, conj_ofReal]
-
-open ModularForm in
-theorem eta11Form_apply (z : ℍ) : eta11Form z = η z ^ 2 * η (11 * z) ^ 2 := by
-  show eta11 z = _
-  simp [eta11, etaSq, coe_scaleGL_smul]
-
-/-- **`f(iy) > 0`** for `y > 0`: `f(iy) = η(iy)² η(11iy)²` is the product of squares of nonzero
-reals. -/
-theorem resToImagAxis_eta11Form_pos {t : ℝ} (ht : 0 < t) :
-    ((resToImagAxis eta11Form t).re : ℂ) = resToImagAxis eta11Form t ∧
-      0 < (resToImagAxis eta11Form t).re := by
-  have h11 : (0 : ℝ) < 11 * t := by positivity
-  have e1 := eta_I_mul_re ht
-  have e2 := eta_I_mul_re h11
-  have n1 : ModularForm.eta (I * t) ≠ 0 := ModularForm.eta_ne_zero (by simpa using ht)
-  have n2 : ModularForm.eta (I * ((11 * t : ℝ) : ℂ)) ≠ 0 :=
-    ModularForm.eta_ne_zero (by simpa using h11)
-  have hval : resToImagAxis eta11Form t =
-      (((ModularForm.eta (I * t)).re ^ 2 * (ModularForm.eta (I * ((11 * t : ℝ) : ℂ))).re ^ 2 :
-        ℝ) : ℂ) := by
-    rw [resToImagAxis_of_pos _ ht, eta11Form_apply, ofReal_mul, ofReal_pow, ofReal_pow, e1, e2]
-    show ModularForm.eta (I * t) ^ 2 * ModularForm.eta (11 * (I * t)) ^ 2 = _
-    rw [show (11 : ℂ) * (I * t) = I * ((11 * t : ℝ) : ℂ) by push_cast; ring]
-  have r1 : (ModularForm.eta (I * t)).re ≠ 0 := fun h ↦ n1 (by rw [← e1, h, ofReal_zero])
-  have r2 : (ModularForm.eta (I * ((11 * t : ℝ) : ℂ))).re ≠ 0 :=
-    fun h ↦ n2 (by rw [← e2, h, ofReal_zero])
-  rw [hval, ofReal_re]
-  exact ⟨rfl, by positivity⟩
-
-/-- **The central value is a positive real**:
-`L(f, 1) = 2π ∫₀^∞ f(iy) dy`, and the integrand is positive. -/
-theorem L_one_eq_two_pi_integral :
-    ModularForm.L (by norm_num : (0 : ℤ) < 2) eta11Form 1 =
-      ((2 * π * ∫ t in Ioi (0 : ℝ), (resToImagAxis eta11Form t).re : ℝ) : ℂ) := by
-  rw [ModularForm.L_apply_of_ne_zero _ _ one_ne_zero, CuspForm.Λ_eq_mellin, Gammaℂ_one, mellin,
-    sub_self]
-  have hcongr : ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ (0 : ℂ) • eta11Form (ofComplex (I * t)) =
-      ∫ t in Ioi (0 : ℝ), (((resToImagAxis eta11Form t).re : ℝ) : ℂ) := by
-    refine setIntegral_congr_fun measurableSet_Ioi fun t (ht : 0 < t) ↦ ?_
-    rw [cpow_zero, one_smul, (resToImagAxis_eta11Form_pos ht).1, resToImagAxis_of_pos _ ht,
-      ofComplex_apply_of_im_pos (by simpa using ht)]
-  rw [hcongr, integral_complex_ofReal]
-  push_cast
-  field_simp
-
-theorem L_one_pos : 0 < 2 * π * ∫ t in Ioi (0 : ℝ), (resToImagAxis eta11Form t).re := by
-  have hint : IntegrableOn (resToImagAxis eta11Form) (Ioi 0) := by
-    simpa using integrableOn_resToImagAxis_slash eta11Form (g := 1) (by simp)
-  have hpos : 0 < ∫ t in Ioi (0 : ℝ), (resToImagAxis eta11Form t).re := by
-    rw [setIntegral_pos_iff_support_of_nonneg_ae
-      (ae_restrict_of_forall_mem measurableSet_Ioi fun t (ht : 0 < t) ↦
-        (resToImagAxis_eta11Form_pos ht).2.le) hint.re]
-    refine lt_of_lt_of_le (by simp) (measure_mono (s := Ioi (0 : ℝ)) fun t (ht : 0 < t) ↦
-      ⟨(resToImagAxis_eta11Form_pos ht).2.ne', ht⟩)
-  positivity
 
 /-- **The period of `γ₀` is not zero**, so neither is `∫₀^{i∞} f`. -/
 theorem period11_gamma0Eleven_ne_zero : period11 gamma0Eleven ≠ 0 := by

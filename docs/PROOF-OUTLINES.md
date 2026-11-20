@@ -2936,15 +2936,25 @@ of `H₁` in Siegel's `𝔥_g` (from memory, standard).
 the cuspidal homology as a lattice with its intersection form); a genus-2 example (`X₀(23)`,
 `X₀(37)`).
 
-### S35(e). Positivity, modelling: the explicit formula and the functional equation at level 11 (`Manin/Level11FunctionalEquation.lean`, `scripts/numerics/explicit_formula.py`, 20 Nov 2026)
+### S35(e). Positivity, modelling: the explicit formula and the functional equation at level 11 (`ElevenFunctionalEquation/`, `scripts/numerics/explicit_formula.py`, 20 Nov 2026)
 
 **Formal** (standard axioms):
 * `eta11_frickeGL_smul`: `f(−1/(11z)) = −11z² f(z)` (TauCeti `frickeGL_smul_eq_S_smul` and the
-  Fricke relation `RankinSelberg.eta11_S_smul`).
+  Fricke relation `eta11_S_smul`, both now in `ElevenFunctionalEquation/Fricke.lean`).
 * **`normalizedFrickeOperatorCusp_eta11Form₁`: `f ∣ W₁₁ = −f`.**
 * **`frickeCompletedL_eta11_two_sub`: `Λ₁₁(2 − s) = Λ₁₁(s)` (root number `i²·(−1) = +1`)**; and
   `Λ_eta11_two_sub`: `Λ(2 − s) = 11^{s−1}Λ(s)` (Mathlib's `ModularForm.Λ`). TauCeti's
   `frickeCompletedL_sub_eq_of_normalizedFrickeOperatorCusp_eq_smul` does the analysis.
+* `Λ_eta11Form₁`, `Λ_eta11Form_two_sub`: the same for the form on `Γ₀(11)`; `Λ` is the Mellin
+  transform of `t ↦ f(it)` (Mathlib's `CuspForm.Λ_eq_mellin`), so it does not see the group.
+* `CentralValue.lean`: `f(it) > 0` (`resToImagAxis_eta11Form_pos`), `L(f, 1) = 2π∫₀^∞ f(it) dt > 0`
+  (`L_one_pos`; integrability from Mathlib's `IsStrongFEPair.hasMellin` at `s = 1`);
+  **`Λ_eta11Form_conj`: `Λ(s̄) = conj Λ(s)`** (`integral_conj`, `Complex.cpow_conj`, `f(it)` real);
+  **`im_cpow_mul_Λ_eta11Form`: `11^{s/2}Λ(s)` is real for `s = 1 + it`** (on the line `2 − s = s̄`, so
+  `conj Λ(s) = 11^{s−1}Λ(s)`, and `conj(11^{s/2}) · 11^{s−1} = 11^{s/2}`). This is Hardy's `Z` for
+  `L(f, s)`: its real zeros are the zeros on the critical line.
+* Public result `ElevenFunctionalEquation` (`Challenge.lean` Mathlib-only: `fricke_relation`,
+  `exists_newform_functional_equation`); comparator passes with the standard axioms.
 
 **Numerical** (modelling only): Weil's explicit formula
 `∑_γ h(γ) = (1/π)∫ h(r)[log(√N/2π) + Re ψ(k/2 + ir)] dr − 2∑ Λ_f(n) g(log n)/√n` (derived by

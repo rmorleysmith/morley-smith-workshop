@@ -3,6 +3,7 @@ module
 public import TauTrack.RankinSelberg.Trace
 public import TauTrack.RankinSelberg.Residue
 public import TauTrack.LevelEleven.Basic
+public import TauTrack.ElevenFunctionalEquation.Fricke
 import Mathlib.Tactic
 
 /-!
@@ -113,49 +114,8 @@ theorem bijective_rep11 :
 
 /-! ## The Fricke relation -/
 
-/-- `η(−1/u)² = −iu η(u)²`, on `ℍ`. -/
-theorem etaSq_S_smul (u : ℍ) : etaSq (S • u) = -I * u * etaSq u := by
-  rw [modular_S_smul]
-  change ModularForm.eta ((-(u : ℂ))⁻¹) ^ 2 = -I * u * ModularForm.eta u ^ 2
-  rw [show (-(u : ℂ))⁻¹ = -1 / u by field_simp,
-    TauCeti.ModularForm.eta_neg_one_div_sq u.im_pos]
-
-/-- `w ↦ w/11` on `ℍ`, as the action of `diag(11, 1)⁻¹`. -/
-noncomputable def div11 (w : ℍ) : ℍ := (scaleGL 11)⁻¹ • w
-
-theorem coe_div11 (w : ℍ) : (div11 w : ℂ) = w / 11 := by
-  have h := coe_scaleGL_smul (d := 11) (div11 w)
-  rw [div11, smul_inv_smul] at h
-  rw [div11]
-  conv_rhs => rw [h]
-  push_cast
-  ring
-
-theorem im_div11 (w : ℍ) : (div11 w).im = w.im / 11 := by
-  change (div11 w : ℂ).im = (w : ℂ).im / 11
-  rw [coe_div11]
-  simp
-
-theorem re_div11 (w : ℍ) : (div11 w).re = w.re / 11 := by
-  change (div11 w : ℂ).re = (w : ℂ).re / 11
-  rw [coe_div11]
-  simp
-
-theorem scaleGL_smul_S_smul (w : ℍ) : scaleGL 11 • (S • w) = S • div11 w := by
-  apply UpperHalfPlane.ext
-  simp only [coe_scaleGL_smul, modular_S_smul, UpperHalfPlane.coe_mk]
-  rw [coe_div11]
-  have := w.ne_zero
-  push_cast
-  field_simp
-
-theorem scaleGL_smul_div11 (w : ℍ) : scaleGL 11 • div11 w = w := smul_inv_smul _ _
-
-/-- **The Fricke relation** for `f = η(z)²η(11z)²`: `f(−1/w) = −(w²/11) f(w/11)`. -/
-theorem eta11_S_smul (w : ℍ) : eta11 (S • w) = -((w : ℂ) ^ 2 / 11) * eta11 (div11 w) := by
-  rw [eta11, eta11, scaleGL_smul_S_smul, scaleGL_smul_div11, etaSq_S_smul, etaSq_S_smul,
-    coe_div11]
-  linear_combination ((w : ℂ) ^ 2 / 11 * etaSq w * etaSq (div11 w)) * Complex.I_sq
+/-! The Fricke relation `eta11_S_smul` and the map `div11` are in
+`TauTrack.ElevenFunctionalEquation.Fricke`. -/
 
 theorem S_inv_smul (w : ℍ) : S⁻¹ • w = S • w := by
   have h : (S⁻¹ : SL(2, ℤ)) = -S := by

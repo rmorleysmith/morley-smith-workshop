@@ -299,10 +299,6 @@ section Modular
 
 variable {m : ℕ} [NeZero m]
 
-/-- `f` as a cusp form for `Γ₁(11)`. -/
-noncomputable def eta11Form₁ : CuspForm ((Gamma1 11).map (mapGL ℝ)) 2 :=
-  CuspForm.restrict (Subgroup.map_mono (Gamma1_in_Gamma0 11)) eta11Form
-
 /-- **The twist `f ⊗ χ` as a cusp form for `Γ₁(11m²)`**: TauCeti's `CuspForm.twist`, built from
 the translates `f(z + a/m)` and Mathlib's `CuspForm.translate`. -/
 noncomputable def twistForm (χ : DirichletCharacter ℂ m) :

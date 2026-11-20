@@ -2,7 +2,7 @@
 
 Analytic normalisation L(s) = sum lambda(n) n^{-s}, lambda(n) = a(n)/n^{(k-1)/2}, centre s = 1/2,
 completed Lambda(s) = N^{s/2} (2 pi)^{-s} Gamma(s + (k-1)/2) L(s) = Lambda(1 - s) (root number +1 in
-both cases; the level-11 sign is proved in Lean, Manin/Level11FunctionalEquation.lean).
+both cases; the level-11 sign is proved in Lean, ElevenFunctionalEquation/Fricke.lean).
 
 For an even test function h with h(r) = int g(x) e^{irx} dx, the explicit formula (contour
 integration of Phi(s) Lambda'/Lambda(s), Phi(1/2 + ir) = h(r)) reads
