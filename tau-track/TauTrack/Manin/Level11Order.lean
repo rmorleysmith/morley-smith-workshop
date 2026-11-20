@@ -45,10 +45,19 @@ chain of symbols. Tracking imaginary parts modulo `(5κ/2) ℤ`: `Im ∫_{i∞}^
 has `Im ∈ (5κ/2) ℤ` (`im_mem_of_mem_periodLattice11`). If `k I₀ ∈ Λ_f` then `kκ ∈ (5κ/2) ℤ`, so
 `5 ∣ 2k`, so `5 ∣ k`.
 
-No numerics enter. The numerical values (`scripts/numerics/level11_symbols.py`) are
-`5 I₀ = 0.2020009345943163960… i` and `w = 0.2321778756503574855… − 0.1010004672971581980… i`,
-so `Λ_f = ℤ · 5I₀ + ℤ · w` and `Im Λ_f = (5κ/2) ℤ` exactly; that `Λ_f` is a lattice is not
-needed here and not proved.
+No numerics enter.
+
+**The period group** (`periodLattice11_eq`). The same induction with no correction term shows
+that every integral of `f(z) dz` between two cusps lies in `ℤ I₀ + ℤ w`
+(`cuspIntegral_mem_relPeriods`, a general form of the trick is `manin_trick`). Combined with the
+imaginary parts:
+
+`Λ_f = ℤ · 5I₀ + ℤ · w`,   `5I₀ = ∫₀^{1/2} f`,   `w = ∫_{−1/3}^0 f`,
+
+both explicit periods. Numerically (`scripts/numerics/level11_symbols.py`)
+`5 I₀ = 0.2020009345943163960… i` and `w = 0.2321778756503574855… − 0.1010004672971581980… i`.
+That `Λ_f` is a lattice, i.e. `Re w ≠ 0`, is not proved: it needs either certified numerics or
+the Riemann bilinear relation (`Im (conj(5I₀) w) = −5κ Re w` against the Petersson norm).
 
 Geometrically (with `ℂ/Λ_f ≅ X₀(11)`, not proved): the cusps `0` and `∞` are distinct points of
 the torus and differ by a point of order exactly 5, which is the rational 5-torsion point of
@@ -314,6 +323,11 @@ theorem κ_pos : 0 < κ := by
   rw [κ, h, e]
   positivity
 
+/-- `I₀ = ∫₀^{i∞} f(z) dz` is purely imaginary. -/
+theorem re_cuspIntegral_zero_infty : (cuspIntegral eta11Form 𝟎 ∞).re = 0 := by
+  rw [cuspIntegral_zero_infty_eq_L, L_one_eq_two_pi_integral, div_re]
+  simp
+
 /-- The subgroup `(5κ/2) ℤ ⊆ ℝ`. -/
 noncomputable def A : AddSubgroup ℝ := AddSubgroup.zmultiples (5 * κ / 2)
 
@@ -386,9 +400,33 @@ section Trick
 /-- `τ c = 0` if `11 ∣ c` (the cusp is equivalent to `∞`), `−κ` otherwise (equivalent to `0`). -/
 noncomputable def τ (c : ℤ) : ℝ := if (11 : ℤ) ∣ c then 0 else -κ
 
+theorem mem_Gamma0_of_dvd {g : SL(2, ℤ)} (hc : (11 : ℤ) ∣ g 1 0) : g ∈ Gamma0 11 := by
+  rw [Gamma0_mem]
+  exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ 11).mpr (by exact_mod_cast hc)
+
+/-- **The coset of `g`**: if `11 ∤ c`, the symbol of `g` is `x j` with `j ≡ d c⁻¹ (mod 11)`, and
+`j = 0` exactly when `11 ∣ d`. -/
+theorem exists_sym_eq_x (g : SL(2, ℤ)) (hc : ¬ (11 : ℤ) ∣ g 1 0) :
+    ∃ j : ℕ, j < 11 ∧ sym g = x j ∧ (j = 0 ↔ (11 : ℤ) ∣ g 1 1) := by
+  have : Fact (Nat.Prime 11) := ⟨by norm_num⟩
+  have hcz : ((g 1 0 : ℤ) : ZMod 11) ≠ 0 := by
+    rw [Ne, ZMod.intCast_zmod_eq_zero_iff_dvd]
+    exact_mod_cast hc
+  set j : ℕ := (((g 1 1 : ℤ) : ZMod 11) * ((g 1 0 : ℤ) : ZMod 11)⁻¹).val with hj
+  have hjz : ((j : ℤ) : ZMod 11) = ((g 1 1 : ℤ) : ZMod 11) * ((g 1 0 : ℤ) : ZMod 11)⁻¹ := by
+    rw [Int.cast_natCast, hj, ZMod.natCast_zmod_val]
+  have hdvd : (11 : ℤ) ∣ g 1 0 * j - g 1 1 := by
+    have h0 : (((g 1 0 * j - g 1 1 : ℤ)) : ZMod 11) = 0 := by
+      rw [Int.cast_sub, Int.cast_mul, hjz, mul_comm ((g 1 1 : ℤ) : ZMod 11), ← mul_assoc,
+        mul_inv_cancel₀ hcz, one_mul, sub_self]
+    exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd _ 11).mp h0
+  refine ⟨j, ZMod.val_lt _, sym_eq_of_dvd_sub g j hdvd, ?_⟩
+  rw [hj, ZMod.val_eq_zero, mul_eq_zero, inv_eq_zero, or_iff_left hcz,
+    ZMod.intCast_zmod_eq_zero_iff_dvd]
+  norm_cast
+
 /-- **Every symbol**: `Im (sym g) ≡ τ(c) − τ(d) (mod (5κ/2) ℤ)` for the bottom row `(c, d)`. -/
 theorem im_sym_mem (g : SL(2, ℤ)) : (sym g).im - (τ (g 1 0) - τ (g 1 1)) ∈ A := by
-  have : Fact (Nat.Prime 11) := ⟨by norm_num⟩
   have hdet : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by
     have h := g.det_coe
     rwa [Matrix.det_fin_two] at h
@@ -399,28 +437,11 @@ theorem im_sym_mem (g : SL(2, ℤ)) : (sym g).im - (τ (g 1 0) - τ (g 1 1)) ∈
         rw [← hdet]
         exact dvd_sub (dvd_mul_of_dvd_right hd _) (dvd_mul_of_dvd_right hc _)
       norm_num at this
-    have hmem : g ∈ Gamma0 11 := by
-      rw [Gamma0_mem]
-      exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ 11).mpr (by exact_mod_cast hc)
-    rw [sym_of_mem hmem, τ, τ]
+    rw [sym_of_mem (mem_Gamma0_of_dvd hc), τ, τ]
     simp only [hc, hd, ite_true, ite_false]
     exact int_mul_mem_A 0 (by rw [κ]; ring)
-  · have hcz : ((g 1 0 : ℤ) : ZMod 11) ≠ 0 := by
-      rw [Ne, ZMod.intCast_zmod_eq_zero_iff_dvd]
-      exact_mod_cast hc
-    set j : ℕ := (((g 1 1 : ℤ) : ZMod 11) * ((g 1 0 : ℤ) : ZMod 11)⁻¹).val with hj
-    have hjz : ((j : ℤ) : ZMod 11) = ((g 1 1 : ℤ) : ZMod 11) * ((g 1 0 : ℤ) : ZMod 11)⁻¹ := by
-      rw [Int.cast_natCast, hj, ZMod.natCast_zmod_val]
-    have hdvd : (11 : ℤ) ∣ g 1 0 * j - g 1 1 := by
-      have h0 : (((g 1 0 * j - g 1 1 : ℤ)) : ZMod 11) = 0 := by
-        rw [Int.cast_sub, Int.cast_mul, hjz, mul_comm ((g 1 1 : ℤ) : ZMod 11), ← mul_assoc,
-          mul_inv_cancel₀ hcz, one_mul, sub_self]
-      exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd _ 11).mp h0
-    have hj0 : j = 0 ↔ (11 : ℤ) ∣ g 1 1 := by
-      rw [hj, ZMod.val_eq_zero, mul_eq_zero, inv_eq_zero, or_iff_left hcz,
-        ZMod.intCast_zmod_eq_zero_iff_dvd]
-      norm_cast
-    rw [sym_eq_of_dvd_sub g j hdvd, τ, τ]
+  · obtain ⟨j, hj11, hs, hj0⟩ := exists_sym_eq_x g hc
+    rw [hs, τ, τ]
     simp only [hc, ite_false]
     by_cases h0 : j = 0
     · simp only [hj0.mp h0, ite_true]
@@ -429,22 +450,24 @@ theorem im_sym_mem (g : SL(2, ℤ)) : (sym g).im - (τ (g 1 0) - τ (g 1 1)) ∈
     · have hd : ¬ (11 : ℤ) ∣ g 1 1 := fun h ↦ h0 (hj0.mpr h)
       simp only [hd, ite_false]
       rw [sub_neg_eq_add, neg_add_cancel, sub_zero]
-      exact im_x_mem (Nat.one_le_iff_ne_zero.mpr h0) (Nat.le_of_lt_succ (ZMod.val_lt _))
+      exact im_x_mem (Nat.one_le_iff_ne_zero.mpr h0) (Nat.le_of_lt_succ hj11)
 
-/-- **Manin's trick**: `Im ∫_{i∞}^{g∞} f(z) dz ≡ τ(c) (mod (5κ/2) ℤ)`, by induction on `|c|`:
-`g (1 k; 0 1)` has bottom row `(c, d mod c)` and the same `g∞`, and `g (1 k; 0 1) S` has bottom
-row `(d mod c, −c)`. -/
-theorem im_cuspIntegral_infty_mem :
-    ∀ (n : ℕ) (g : SL(2, ℤ)), (g 1 0).natAbs = n →
-      (cuspIntegral eta11Form ∞ (mapGL ℚ g • ∞)).im - τ (g 1 0) ∈ A := by
+/-- **Manin's trick**, in general form: if every symbol satisfies `sym g − (t c − t d) ∈ H` for
+its bottom row `(c, d)`, and `t 0 = 0`, then `∫_{i∞}^{g∞} f(z) dz − t c ∈ H` for every `g`. By
+induction on `|c|`: `g (1 k; 0 1)` has bottom row `(c, d mod c)` and the same `g∞`, and
+`g (1 k; 0 1) S` has bottom row `(d mod c, −c)` and sends `∞` to `g (1 k; 0 1) 0`. -/
+theorem manin_trick (H : AddSubgroup ℂ) (t : ℤ → ℂ) (ht0 : t 0 = 0)
+    (hsym : ∀ g : SL(2, ℤ), sym g - (t (g 1 0) - t (g 1 1)) ∈ H) (g : SL(2, ℤ)) :
+    cuspIntegral eta11Form ∞ (mapGL ℚ g • ∞) - t (g 1 0) ∈ H := by
+  suffices key : ∀ (n : ℕ) (g : SL(2, ℤ)), (g 1 0).natAbs = n →
+      cuspIntegral eta11Form ∞ (mapGL ℚ g • ∞) - t (g 1 0) ∈ H from key _ g rfl
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
   intro g hn
   by_cases hc : g 1 0 = 0
-  · rw [mapGL_smul_infty', hc, τ]
-    simp only [ite_true, cuspIntegral_same, dvd_zero]
-    exact int_mul_mem_A 0 (by simp)
+  · rw [mapGL_smul_infty', hc, ht0]
+    simp
   have hT : ∀ k : ℤ, (g * mk2 1 k 0 1 (by ring)) 1 0 = g 1 0 ∧
       (g * mk2 1 k 0 1 (by ring)) 1 1 = g 1 0 * k + g 1 1 := fun k ↦ by
     simp [Matrix.SpecialLinearGroup.coe_mul, Matrix.mul_apply, Fin.sum_univ_two]
@@ -468,20 +491,30 @@ theorem im_cuspIntegral_infty_mem :
     rw [← hn]
     omega
   have ih' := ih _ hlt g'' (by rw [hg''10, hg'11])
-  have hs := im_sym_mem g'
+  have hs := hsym g'
   have hsplit := cuspIntegral_add_adjacent' eta11Form ∞ (mapGL ℚ g' • 𝟎) (mapGL ℚ g' • ∞)
   rw [hg''inf, hg''10, hg'11] at ih'
   rw [hg'10, hg'11] at hs
-  rw [← hg'inf, ← hsplit, add_im]
+  rw [← hg'inf, ← hsplit]
   have := add_mem ih' hs
   rw [sym] at this
   convert this using 1
   ring
 
+/-- **Manin's trick for imaginary parts**: `Im ∫_{i∞}^{g∞} f(z) dz ≡ τ(c) (mod (5κ/2) ℤ)`. -/
+theorem im_cuspIntegral_infty_mem (g : SL(2, ℤ)) :
+    (cuspIntegral eta11Form ∞ (mapGL ℚ g • ∞)).im - τ (g 1 0) ∈ A := by
+  have h := manin_trick (A.comap imAddGroupHom) (fun c ↦ (τ c : ℂ) * I)
+    (by simp [τ]) (fun g ↦ by
+      rw [AddSubgroup.mem_comap, coe_imAddGroupHom]
+      simpa using im_sym_mem g) g
+  rw [AddSubgroup.mem_comap, coe_imAddGroupHom] at h
+  simpa using h
+
 /-- **The imaginary part of every period lies in `(5κ/2) ℤ`.** -/
 theorem im_mem_of_mem_periodLattice11 {z : ℂ} (hz : z ∈ periodLattice11) : z.im ∈ A := by
   obtain ⟨γ, hγ, rfl⟩ := hz
-  have h := im_cuspIntegral_infty_mem _ γ rfl
+  have h := im_cuspIntegral_infty_mem γ
   have hc : (11 : ℤ) ∣ γ 1 0 := by
     have := Gamma0_mem.mp hγ
     exact_mod_cast (ZMod.intCast_zmod_eq_zero_iff_dvd _ 11).mp this
@@ -545,5 +578,114 @@ theorem five_dvd_one_add_sub {p : ℕ} (hp : p.Prime) (hp11 : p ≠ 11) :
   ring
 
 end Order
+
+/-! ## The period group: `Λ_f = ℤ · 5I₀ + ℤ · w` -/
+
+section Group
+
+/-- The group `ℤ I₀ + ℤ w` generated by `I₀ = ∫₀^{i∞} f` and `w = x 3 = ∫_{−1/3}^0 f`: it
+contains every integral of `f(z) dz` between cusps (`cuspIntegral_mem_relPeriods`). -/
+noncomputable def relPeriods : AddSubgroup ℂ :=
+  AddSubgroup.zmultiples (cuspIntegral eta11Form 𝟎 ∞) ⊔ AddSubgroup.zmultiples (x 3)
+
+theorem int_mul_add_mem_relPeriods (a b : ℤ) :
+    (a : ℂ) * cuspIntegral eta11Form 𝟎 ∞ + b * x 3 ∈ relPeriods :=
+  add_mem (AddSubgroup.mem_sup_left (AddSubgroup.mem_zmultiples_iff.mpr ⟨a, by
+      rw [zsmul_eq_mul]⟩))
+    (AddSubgroup.mem_sup_right (AddSubgroup.mem_zmultiples_iff.mpr ⟨b, by rw [zsmul_eq_mul]⟩))
+
+theorem mem_relPeriods_iff {z : ℂ} :
+    z ∈ relPeriods ↔ ∃ a b : ℤ, z = a * cuspIntegral eta11Form 𝟎 ∞ + b * x 3 := by
+  constructor
+  · intro hz
+    obtain ⟨y, hy, y', hy', rfl⟩ := AddSubgroup.mem_sup.mp hz
+    obtain ⟨a, rfl⟩ := AddSubgroup.mem_zmultiples_iff.mp hy
+    obtain ⟨b, rfl⟩ := AddSubgroup.mem_zmultiples_iff.mp hy'
+    exact ⟨a, b, by rw [zsmul_eq_mul, zsmul_eq_mul]⟩
+  · rintro ⟨a, b, rfl⟩
+    exact int_mul_add_mem_relPeriods a b
+
+theorem sym_mem_relPeriods (g : SL(2, ℤ)) : sym g ∈ relPeriods := by
+  obtain ⟨e0, e1, e10, e5, e6, e2, e9, e7, e4, e8, -⟩ := x_values
+  by_cases hc : (11 : ℤ) ∣ g 1 0
+  · rw [sym_of_mem (mem_Gamma0_of_dvd hc)]
+    simpa using int_mul_add_mem_relPeriods 1 0
+  obtain ⟨j, hj, hs, -⟩ := exists_sym_eq_x g hc
+  rw [hs]
+  have key : ∀ (y : ℂ) (a b : ℤ), y = a * cuspIntegral eta11Form 𝟎 ∞ + b * x 3 →
+      y ∈ relPeriods := fun y a b h ↦ h ▸ int_mul_add_mem_relPeriods a b
+  interval_cases j <;> push_cast
+  · exact key _ (-1) 0 (by rw [e0]; push_cast; ring)
+  · exact key _ 0 0 (by rw [e1]; push_cast; ring)
+  · exact key _ (-5) 0 (by rw [e2]; push_cast; ring)
+  · exact key _ 0 1 (by push_cast; ring)
+  · exact key _ 5 1 (by rw [e4]; push_cast; ring)
+  · exact key _ 5 0 (by rw [e5]; push_cast; ring)
+  · exact key _ 5 0 (by rw [e6]; push_cast; ring)
+  · exact key _ 0 (-1) (by rw [e7]; push_cast; ring)
+  · exact key _ (-5) (-1) (by rw [e8]; push_cast; ring)
+  · exact key _ (-5) 0 (by rw [e9]; push_cast; ring)
+  · exact key _ 0 0 (by rw [e10]; push_cast; ring)
+
+/-- **Every integral of `f(z) dz` between cusps lies in `ℤ I₀ + ℤ w`.** -/
+theorem cuspIntegral_mem_relPeriods (α β : OnePoint ℚ) :
+    cuspIntegral eta11Form α β ∈ relPeriods := by
+  have hV (γ : OnePoint ℚ) : cuspIntegral eta11Form ∞ γ ∈ relPeriods := by
+    obtain ⟨g, rfl⟩ := OnePoint.exists_mem_SL2 ℤ γ
+    simpa using manin_trick relPeriods (fun _ ↦ 0) rfl
+      (fun g ↦ by simpa using sym_mem_relPeriods g) g
+  have h := cuspIntegral_add_adjacent' eta11Form α ∞ β
+  rw [cuspIntegral_symm] at h
+  rw [← h]
+  exact add_mem (neg_mem (hV α)) (hV β)
+
+theorem five_mul_mem_periodLattice11 : 5 * cuspIntegral eta11Form 𝟎 ∞ ∈ periodLattice11 := by
+  rw [five_mul_cuspIntegral]
+  exact period11_mem gamma0Eleven_mem
+
+/-- `w = x 3 = ∫_{−1/3}^0 f` is a period: `−1/3 = γ 0` with `γ = (4 −1; −11 3) ∈ Γ₀(11)`. -/
+theorem x_three_mem : x 3 ∈ periodLattice11 := by
+  set γ : SL(2, ℤ) := mk2 4 (-1) (-11) 3 (by norm_num)
+  have hγ : γ ∈ Gamma0 11 := mem_Gamma0_of_dvd (by simp [γ])
+  have h := cuspIntegral_smul_self hγ 𝟎
+  have h0 : mapGL ℚ γ • 𝟎 = mapGL ℚ (M 3) • 𝟎 := by simp [mapGL_smul_zero', γ, M]
+  have hinf : mapGL ℚ (M 3) • ∞ = 𝟎 := by simp [mapGL_smul_infty', M]
+  have hx : x 3 = -period11 γ := by
+    rw [x, sym, hinf, ← h0, ← h, cuspIntegral_symm]
+  rw [hx]
+  exact neg_mem (period11_mem hγ)
+
+/-- **The period group of `f` is `ℤ · 5I₀ + ℤ · w`**, with `5I₀ = ∫₀^{1/2} f` (the period of
+`(6 1; 11 2)`) and `w = ∫_{−1/3}^0 f` (the period of `(4 −1; −11 3)`, up to sign). -/
+theorem periodLattice11_eq : periodLattice11 =
+    AddSubgroup.zmultiples (5 * cuspIntegral eta11Form 𝟎 ∞) ⊔ AddSubgroup.zmultiples (x 3) := by
+  apply le_antisymm
+  · rintro z ⟨γ, hγ, rfl⟩
+    obtain ⟨a, b, hab⟩ := mem_relPeriods_iff.mp (cuspIntegral_mem_relPeriods ∞ (mapGL ℚ γ • ∞))
+    have him := im_mem_of_mem_periodLattice11 (period11_mem hγ)
+    rw [period11, hab] at him
+    obtain ⟨n, hn⟩ := AddSubgroup.mem_zmultiples_iff.mp him
+    have h3 := im_x_three
+    have hk : (cuspIntegral eta11Form 𝟎 ∞).im = κ := rfl
+    rw [zsmul_eq_mul, add_im, mul_im, mul_im, intCast_re, intCast_im, intCast_re, intCast_im, hk,
+      h3] at hn
+    have hκ := κ_pos
+    have h2 : ((2 * a : ℤ) : ℝ) = ((5 * (n + b) : ℤ) : ℝ) := by
+      push_cast
+      have : (2 * a - 5 * (n + b) : ℝ) * κ = 0 := by linear_combination -2 * hn
+      have := (mul_eq_zero.mp this).resolve_right hκ.ne'
+      linarith
+    have h2' : 2 * a = 5 * (n + b) := by exact_mod_cast h2
+    obtain ⟨c, rfl⟩ : (5 : ℤ) ∣ a := by omega
+    rw [period11, hab]
+    refine add_mem (AddSubgroup.mem_sup_left (AddSubgroup.mem_zmultiples_iff.mpr ⟨c, ?_⟩))
+      (AddSubgroup.mem_sup_right (AddSubgroup.mem_zmultiples_iff.mpr ⟨b, by rw [zsmul_eq_mul]⟩))
+    rw [zsmul_eq_mul]
+    push_cast
+    ring
+  · exact sup_le (AddSubgroup.zmultiples_le.mpr five_mul_mem_periodLattice11)
+      (AddSubgroup.zmultiples_le.mpr x_three_mem)
+
+end Group
 
 end TauTrack.Manin
