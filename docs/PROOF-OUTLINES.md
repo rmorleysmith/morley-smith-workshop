@@ -2692,3 +2692,34 @@ value `L(1, Ad f) ~ L(Sym² f, k)`. `S₂(Γ₀(11))` is one-dimensional, so 11a
 congruences (congruence number 1, matching `deg φ = 1`). The mod-5 congruence is with the Eisenstein
 series; it belongs to `L(f, 1)/Ω⁺ = 1/5` and the torsion point (Mazur's Eisenstein ideal), not to the
 symmetric square.
+
+### S35, continued. Manin's argument at level 11: the 5 in `L(f, 1)` (`Manin/Level11.lean`, 20 Nov 2026)
+
+**Results** (standard axioms). `f = η(z)²η(11z)²`, `∫_α^β` = TauCeti's `cuspIntegral` of `f(z) dz`
+between cusps (additivity, substitution `z ↦ gz` for rational `g` of positive determinant, and
+`∫₀^{i∞} f = L(f, 1)/(−2πi)` are all TauCeti's).
+* `newform11_hecke`: `a(pj) + p·a(j/p) = a(p)a(j)` for prime `p ≠ 11` (from `newform11_mul`).
+* `slash_diagRep_add_heckeSlashUpperTri`: `f ∣ diag(p, 1) + ∑_{b<p} f ∣ (1 b; 0 p) = a(p) f` as
+  functions on `ℍ` (TauCeti's `hasSum_slash_natDiagGL_d_one`, `hasSum_qExpansion_heckeSlashUpperTri`,
+  uniqueness of sums).
+* **`manin_relation`: `(1 + p − a(p)) ∫₀^{i∞} f = ∑_{b<p} ∫₀^{b/p} f`** (integrate the previous line
+  from `0` to `i∞`; `diag(p, 1)` fixes `0, ∞`; `(1 b; 0 p)` sends `0 ↦ b/p`, `∞ ↦ ∞`; then
+  `∫_{b/p}^{i∞} = ∫₀^{i∞} − ∫₀^{b/p}`).
+* `period11 γ = ∫_{i∞}^{γ i∞} f`; `cuspIntegral_smul_self`: `∫_α^{γα} f = period11 γ` for every cusp
+  `α` (`γ ∈ Γ₀(11)`); `period11_mul`: a homomorphism; `periodLattice11`: its image, a subgroup of `ℂ`.
+* `cuspIntegral_zero_div_mem`: `b/p = γ0` with `γ = (u b; −11w p)`, `up + 11wb = 1`, so
+  `∫₀^{b/p} f ∈ Λ_f`. **`manin_mem_periodLattice11`: `(1 + p − a(p))·∫₀^{i∞} f ∈ Λ_f` for all primes
+  `p ≠ 11`.**
+* **`five_mul_cuspIntegral`: `5 ∫₀^{i∞} f = period11 γ₀`, `γ₀ = (6 1; 11 2)`; `five_mul_L_eq`:
+  `5 L(f, 1) = −2πi · period11 γ₀`** (`p = 2`, `a(2) = −2`).
+Numerics (`scripts/numerics/level11_manin.py`, mpmath, 30 digits): `L(f, 1) = 0.2538418608559106843`,
+`∫₀^{i∞} f = 0.0404001869188633 i`, `period(γ₀) = 0.2020009345943164 i` at two base points `= 5∫₀^{i∞} f`;
+the relation checked also at `p = 3, 5, 7` (truncation error `~10⁻⁹`). `2π · 0.20200093459 = 1.26920930428`,
+the LMFDB real period of 11a1 (searched 20 Nov), so `5 L(f, 1) = Ω` numerically.
+Geometric reading: `z ↦ ∫_{i∞}^z f` maps `X₀(11)` to `ℂ/Λ_f`, `∞ ↦ 0`, `0 ↦ −∫₀^{i∞} f`; the cusp
+`0` lands on a point of order dividing 5, and `1 + p − a(p) = #E(𝔽_p)` kills it for every good `p`
+(ElevenFive: 5 divides every one of these; `p = 2` gives exactly 5).
+**Not proved** `[S35(f)]`: `∫₀^{i∞} f ∉ Λ_f` (order exactly 5; needs Abel–Jacobi for the genus-1
+curve, or generators of `Γ₀(11)` with certified period numerics); `Λ_f` a lattice with
+`ℂ/Λ_f ≅ X₀(11) ≅ E` (Manin constant 1), turning this into `L(E, 1)/Ω_E = 1/5`. Possible cheap
+addition: `L(f, 1) > 0`, since `f(iy) = η(iy)²η(11iy)² > 0` and `L(f, 1) = 2π∫₀^∞ f(iy) dy`.
