@@ -2727,3 +2727,67 @@ product, Mathlib's `Multipliable.map_tprod`), `resToImagAxis_eta11Form_pos` (`f(
 **`L_one_eq_two_pi_integral`: `L(f, 1) = 2π∫₀^∞ f(iy) dy`, `L_one_pos`: this is `> 0`**, and
 `period11_gamma0Eleven_ne_zero`. (Nonvanishing of `L(E, 1)` is the rank-0 side of BSD for 11a; the
 positivity argument works for any eta quotient that is positive on the imaginary axis.)
+
+### S35, continued. The cusp `0` has order exactly 5; the period group (`Manin/Level11Order.lean`, 20 Nov 2026)
+
+Owner's request (20 Nov 2026): "Continue with (1) and (2) and the roadmap"; (1) was the order.
+
+**Results** (standard axioms). `I₀ = ∫₀^{i∞} f`, `κ = Im I₀ = L(f, 1)/(2π) > 0` (`κ_pos`), `Re I₀ = 0`.
+* Manin symbols: `sym g = ∫_{g0}^{g∞} f` for `g ∈ SL(2, ℤ)`; `x j = sym (0 −1; 1 j)`, the row
+  `(1 : j)`. `sym_eq_of_dvd_sub`: `sym g = x j` when `c j ≡ d (mod 11)` (coset `Γ₀(11) g`);
+  `exists_sym_eq_x`: every `g` with `11 ∤ c` has `sym g = x j`, `j = d c⁻¹ mod 11`.
+* Relations: `x_two_term` (`x j' = −x j` for `j j' ≡ −1`, reversed path); `sym_three_term`,
+  `x_three_term` (triangle `{g0, g∞, g1}`, additivity); `x_six` (`x 6 = ∫₀^{1/2} f = 5I₀`, Manin
+  at `p = 2`); **`conj_sym`: `conj (sym g) = −sym (ε g ε)`, `ε = diag(−1, 1)`** (`η(−z̄) = conj η(z)`,
+  `eta_neg_conj`; on the imaginary axis the reflected integrand is the conjugate, then
+  Mathlib's `integral_conj`). This is complex conjugation acting on paths, the real structure.
+* **`x_values`**: `x0 = −I₀`, `x1 = x10 = 0`, `x5 = x6 = 5I₀`, `x2 = x9 = −5I₀`, and with `w = x3`:
+  `x7 = −w`, `x4 = 5I₀ + w`, `x8 = −5I₀ − w`, `conj w = 5I₀ + w`. Solving uses the two-term
+  pairs `(1,10), (2,5), (3,7), (4,8), (6,9)`, the triangles at `j = 0, 1, 2` and the reflection at
+  `j = 3`. Hence `Im w = −5κ/2` and `Im x_j ∈ (5κ/2)ℤ` for `1 ≤ j ≤ 10` (`im_x_mem`).
+* **`manin_trick`** (general): if `sym g − (t c − t d) ∈ H` for all `g` and `t 0 = 0`, then
+  `∫_{i∞}^{g∞} f − t c ∈ H` for all `g`. Induction on `|c|`: `g (1 k; 0 1)` has row
+  `(c, d mod c)`, the same `g∞`, and `g (1 k; 0 1) S` has row `(d mod c, −c)`.
+  With `H = {z : Im z ∈ (5κ/2)ℤ}`, `t c = iτ(c)`, `τ(c) = 0` if `11 ∣ c`, `−κ` otherwise:
+  `im_cuspIntegral_infty_mem`; for `γ ∈ Γ₀(11)`: `im_mem_of_mem_periodLattice11`.
+* **`int_mul_mem_periodLattice11_iff`: `k I₀ ∈ Λ_f ⟺ 5 ∣ k`.
+  `addOrderOf_cuspIntegral_zero_infty`: the order of `I₀` in `ℂ/Λ_f` is 5.
+  `five_dvd_one_add_sub`: `5 ∣ 1 + p − a(p)` for every prime `p ≠ 11`**, a second proof of the
+  ElevenFive congruence, from `a(2) = −2`, the Hecke recursion and the geometry.
+* **`cuspIntegral_mem_relPeriods`: every `∫_α^β f` between cusps lies in `ℤI₀ + ℤw`**
+  (`manin_trick` with `t = 0`), and **`periodLattice11_eq`: `Λ_f = ℤ·5I₀ + ℤ·w`**, with `5I₀` the
+  period of `(6 1; 11 2)` and `w = −`(period of `(4 −1; −11 3)`) (`x_three_mem`).
+Numerics (`scripts/numerics/level11_symbols.py`): the twelve values match `x_values`;
+`w = 0.2321778756503574855 − 0.1010004672971581980 i`, `5I₀ = 0.2020009345943163960 i`.
+Correction to `[S35(f)]` above: order exactly 5 needed neither Abel–Jacobi nor certified numerics;
+the reflection fixes the imaginary parts of all symbols exactly.
+**Not proved** `[S35(g)]`: `Λ_f` is a lattice (`Re w ≠ 0`; numerically `0.2322`): by the Riemann
+bilinear relation (`Im(conj(5I₀)·w) = −5κ Re w`, to be compared with the Petersson norm) or by
+certified numerics; `ℂ/Λ_f ≅ X₀(11) ≅ E` and Manin constant 1.
+
+### S35, continued. Twisted central values: Birch–Manin (`Manin/Level11Twist.lean`, 20 Nov 2026)
+
+**Results** (standard axioms). `χ`, `ψ` Dirichlet characters mod `m`, `g(ψ) = gaussSum ψ stdAddChar`.
+* `twist11 χ = ∑ χ(n) a(n) qⁿ`; `twistL χ = −2πi ∫₀^{i∞} twist11 χ`.
+* `slash_transGL`: `(F ∣[2] (1 r; 0 1))(τ) = F(τ + r)`; `qParam_vadd_pow`.
+* **`gaussSum_mul_twist11` (Birch): `g(ψ) f_{ψ⁻¹}(z) = ∑_a ψ(a) f(z + a/m)`** for primitive `ψ`
+  (Mathlib `gaussSum_mulShift_of_isPrimitive`; `g ≠ 0` from `norm_gaussSum_stdAddChar`, `|g| = √m`).
+* **`gaussSum_mul_twistL_eq`: `g(ψ) L(f ⊗ ψ⁻¹, 1) = 2πi ∑_a ψ(a) ∫₀^{a/m} f`** for primitive
+  `ψ ≠ 1` (`∑ ψ(a) = 0` removes the `I₀` terms).
+* `cuspIntegral_zero_div_mem'`: `gcd(m, 11b) = 1 ⇒ ∫₀^{b/m} f ∈ Λ_f`.
+  **`exists_gaussSum_mul_twistL`: `g(ψ) L(f ⊗ ψ⁻¹, 1) ∈ 2πi·ℤ[ψ]Λ_f`; `gaussSum_mul_twistL_mem`:
+  `∈ 2πiΛ_f` for real `ψ`** (`gcd(m, 11) = 1`).
+* **`twistForm χ`** = TauCeti's `CuspForm.twist` of `f|Γ₁(11)` (level `Γ₁(11m²)`);
+  `coe_twistForm`: its function is `twist11 χ`; **`twistL_eq_L`: `twistL χ` = Mathlib's
+  `L(twistForm χ, 1)`**; `hasSum_L_twistForm`: `L(f ⊗ χ, s) = ∑ χ(n)a(n)n^{−s}` for `Re s > 2`.
+Numerics (`scripts/numerics/level11_twists.py`): the formula for the 22 quadratic characters of
+conductor `≤ 41` prime to 11, to `10⁻²³`; even twists with `L ≠ 0` (`d = 5, 12, 37`):
+`∑ ψ(a)∫₀^{a/m} f = −5·5I₀`, `L(f⊗χ_d, 1)√d/Ω = 5`; odd (`d = −3, −4, −15, −20, −23, −31`):
+`∑ = 5I₀ + 2w` (real); `χ(−11) = −1` gives `0` on both sides (root number `w(f)χ(−11)`, from
+memory, confirmed by the period side).
+Source note: TauCeti's `Twist/Basic.lean` (twist as a cusp form; translate formula with the DFT
+`𝓕χ`) was missed by the first scan (truncated grep output) and found afterwards; `twist11` and
+`gaussSum_mul_twist11` stay as the Gauss-sum form and are tied to it by `coe_twistForm`.
+**Not proved** `[S35(h)]`: parity refinements (`L(f⊗χ, 1)√m/Ω ∈ ½ℤ` for even real `χ`), which
+need `conj_sym` for general cusps; the root-number formula; Manin's symbols at general level `N`.
+
