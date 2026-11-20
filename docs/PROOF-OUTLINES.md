@@ -2721,5 +2721,9 @@ Geometric reading: `z ↦ ∫_{i∞}^z f` maps `X₀(11)` to `ℂ/Λ_f`, `∞ �
 (ElevenFive: 5 divides every one of these; `p = 2` gives exactly 5).
 **Not proved** `[S35(f)]`: `∫₀^{i∞} f ∉ Λ_f` (order exactly 5; needs Abel–Jacobi for the genus-1
 curve, or generators of `Γ₀(11)` with certified period numerics); `Λ_f` a lattice with
-`ℂ/Λ_f ≅ X₀(11) ≅ E` (Manin constant 1), turning this into `L(E, 1)/Ω_E = 1/5`. Possible cheap
-addition: `L(f, 1) > 0`, since `f(iy) = η(iy)²η(11iy)² > 0` and `L(f, 1) = 2π∫₀^∞ f(iy) dy`.
+`ℂ/Λ_f ≅ X₀(11) ≅ E` (Manin constant 1), turning this into `L(E, 1)/Ω_E = 1/5`. 
+**Added the same day:** `eta_I_mul_re` (`η(iy)` real: conjugation commutes with the convergent
+product, Mathlib's `Multipliable.map_tprod`), `resToImagAxis_eta11Form_pos` (`f(iy) > 0`),
+**`L_one_eq_two_pi_integral`: `L(f, 1) = 2π∫₀^∞ f(iy) dy`, `L_one_pos`: this is `> 0`**, and
+`period11_gamma0Eleven_ne_zero`. (Nonvanishing of `L(E, 1)` is the rank-0 side of BSD for 11a; the
+positivity argument works for any eta quotient that is positive on the imaginary axis.)
