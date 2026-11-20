@@ -3,6 +3,7 @@ module
 public import TauTrack.Manin.Level11Order
 public import Mathlib.NumberTheory.LSeries.Nonvanishing
 public import Mathlib.NumberTheory.DirichletCharacter.GaussSum
+public import TauCeti.NumberTheory.ModularForms.Twist.Basic
 import Mathlib.Tactic
 
 /-!
@@ -37,6 +38,15 @@ which `ψ⁻¹ = ψ`), `g(ψ) L(f ⊗ ψ⁻¹, 1) ∈ 2πi Λ_f = ℤ · 5L(f, 1
 So the twisted central values are, up to the Gauss sum, integer combinations of two periods.
 This is the algebraicity of twisted `L`-values (Manin 1972; Shimura), in its simplest case.
 
+**`twistL` is the central `L`-value** (`twistL_eq_L`, `hasSum_L_twistForm`). TauCeti's
+`CuspForm.twist` makes `f ⊗ χ` a cusp form for `Γ₁(11m²)` (`twistForm`), whose function is
+`twist11 χ` (`coe_twistForm`). So `twistL χ` is Mathlib's `L(f ⊗ χ, 1)`, the value at `s = 1`
+of an entire function equal to `∑ χ(n) a(n) n^{−s}` for `Re s > 2`.
+
+TauCeti's `Twist/Basic.lean` also states the translate formula, with the discrete Fourier
+transform `𝓕χ` in place of `g(ψ) ψ⁻¹`; `gaussSum_mul_twist11` is its Gauss-sum form, proved here
+directly from the `q`-expansion (the TauCeti file was found after this one was written).
+
 ## Numerics
 
 `scripts/numerics/level11_twists.py` checks the formula for the 22 quadratic characters of
@@ -50,10 +60,6 @@ side).
 
 ## Not proved here
 
-* That `L(f ⊗ χ, 1)` as defined here is the value at `s = 1` of the analytic continuation of
-  `∑ χ(n) a(n) n^{−s}`. This needs `f_χ` as a cusp form of level `11m²` (Mathlib's `L` then
-  applies); the integral `2π ∫₀^∞ f_χ(iy) dy` is its completed value at `s = 1` in the
-  standard theory.
 * The sharper parity statements visible in the numerics (`L(f ⊗ χ, 1) √m / Ω ∈ ½ℤ` for even
   real `χ`), which need the reflection of `Level11Order.lean` for general cusps.
 
@@ -286,5 +292,64 @@ theorem gaussSum_mul_twistL_mem {ψ : DirichletCharacter ℂ m} (hψ : ψ.IsPrim
   exact AddSubgroup.zsmul_mem _ (hl a) n
 
 end Twist
+
+/-! ## The twist as a cusp form of level `Γ₁(11m²)`: `twistL` is the central `L`-value -/
+
+section Modular
+
+variable {m : ℕ} [NeZero m]
+
+/-- `f` as a cusp form for `Γ₁(11)`. -/
+noncomputable def eta11Form₁ : CuspForm ((Gamma1 11).map (mapGL ℝ)) 2 :=
+  CuspForm.restrict (Subgroup.map_mono (Gamma1_in_Gamma0 11)) eta11Form
+
+/-- **The twist `f ⊗ χ` as a cusp form for `Γ₁(11m²)`**: TauCeti's `CuspForm.twist`, built from
+the translates `f(z + a/m)` and Mathlib's `CuspForm.translate`. -/
+noncomputable def twistForm (χ : DirichletCharacter ℂ m) :
+    CuspForm ((Gamma1 (11 * m * m)).map (mapGL ℝ)) 2 :=
+  CuspForm.twist (⇑χ) (⟨m, rfl⟩ : 11 * m ∣ 11 * m * m) (⟨11, by ring⟩ : m * m ∣ 11 * m * m)
+    eta11Form₁
+
+theorem qExpansion_twistForm_coeff (χ : DirichletCharacter ℂ m) (n : ℕ) :
+    (qExpansion 1 (twistForm χ)).coeff n = χ n * newform11 n := by
+  rw [twistForm, CuspForm.qExpansion_twist_coeff]
+  congr 1
+  exact newform11_spec n
+
+/-- The cusp form `f ⊗ χ` is the function `twist11 χ = ∑ χ(n) a(n) qⁿ`. -/
+theorem coe_twistForm (χ : DirichletCharacter ℂ m) : ⇑(twistForm χ) = twist11 χ := by
+  funext τ
+  have h := ModularForm.hasSum_qExpansion (twistForm χ) one_pos
+    (one_mem_strictPeriods_Gamma1_map _) τ
+  rw [twist11, ← h.tsum_eq]
+  congr 1
+  funext n
+  rw [qExpansion_twistForm_coeff]
+
+/-- **`twistL χ` is the central value of the `L`-function of `f ⊗ χ`**, Mathlib's `L` of the
+cusp form `twistForm χ` at `s = 1`. -/
+theorem twistL_eq_L (χ : DirichletCharacter ℂ m) :
+    twistL χ = ModularForm.L (by norm_num : (0 : ℤ) < 2) (twistForm χ) 1 := by
+  have h := TauCeti.cuspIntegral_mul_pow_zero_infty_eq_L (by norm_num : (0 : ℤ) < 2)
+    (twistForm χ) 0
+  simp only [pow_zero, mul_one, Nat.factorial_zero, Nat.cast_one, zero_add, pow_one,
+    Nat.cast_zero] at h
+  rw [show (fun τ : ℍ ↦ twistForm χ τ) = twist11 χ from coe_twistForm χ] at h
+  rw [twistL, h]
+  have : (-2 * π * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, I_ne_zero]
+  field_simp
+
+/-- **The Dirichlet series**: for `Re s > 2`, `L(f ⊗ χ, s) = ∑ χ(n) a(n) n^{−s}`. Mathlib's `L` is
+entire (`CuspForm.differentiable_L`), so `twistL χ` is the value at `s = 1` of the analytic
+continuation of this series. -/
+theorem hasSum_L_twistForm (χ : DirichletCharacter ℂ m) {s : ℂ} (hs : 2 < s.re) :
+    HasSum (fun n : ℕ ↦ χ n * newform11 n / (n : ℂ) ^ s)
+      (ModularForm.L (by norm_num : (0 : ℤ) < 2) (twistForm χ) s) := by
+  have h := CuspForm.hasSum_L (by norm_num : (0 : ℤ) < 2) (twistForm χ)
+    (s := s) (by norm_num; linarith)
+  simp only [CongruenceSubgroup.strictWidthInfty_Gamma1, ofReal_one, one_cpow, one_mul] at h
+  simpa only [qExpansion_twistForm_coeff] using h
+
+end Modular
 
 end TauTrack.Manin
