@@ -2791,3 +2791,50 @@ Source note: TauCeti's `Twist/Basic.lean` (twist as a cusp form; translate formu
 **Not proved** `[S35(h)]`: parity refinements (`L(f⊗χ, 1)√m/Ω ∈ ½ℤ` for even real `χ`), which
 need `conj_sym` for general cusps; the root-number formula; Manin's symbols at general level `N`.
 
+
+### S35(i). The period group is a lattice (`Manin/Level11Lattice.lean`, `Manin/Level11TwistThree.lean`, 20 Nov 2026)
+
+**Results** (standard axioms).
+* **`CuspForm.eq_zero_of_periods_mem_zmultiples`** (any finite-index `Γ ≤ SL(2, ℤ)`): a weight-2
+  cusp form whose periods `∫_{σ⁻¹ i∞}^{i∞} f`, `σ ∈ Γ`, all lie in `ℤμ`, `μ ≠ 0`, is `0`.
+  Proof: TauCeti's Eichler integral `E = E₁ f` satisfies `E(στ) = E(τ) + 2πi·period(σ)`
+  (`eichlerIntegral_slash_apply_of_mem`, `n = 0`), so `φ = exp(E/μ)` is `Γ`-invariant; it is
+  holomorphic, and at each cusp `E ∘ σ` is the Eichler integral of the translate (→ 0) plus a
+  constant (`eichlerIntegral_slash_apply`), so `φ` is bounded there. Thus `φ` is a modular form
+  of weight 0, constant (Mathlib `ModularForm.eq_const_of_weight_zero`); differentiating,
+  `exp(E/μ)·E'/μ = 0`, and `D E = f` (`iterate_normalizedDerivOfComplex_eichlerIntegral`).
+  (Template: TauCeti's proof of `periodMap_injective`.)
+* **`re_x_three_ne_zero`: `Re w ≠ 0`.** If `Re w = 0` then `w = −(5/2)I₀`, so
+  `Λ_f = ℤ·5I₀ + ℤ·w ⊆ ℤ·(5/2)I₀` and `f = 0`, but `f(i) > 0`.
+* `linearIndependent_periods`: `(5I₀, w)` is `ℝ`-independent; `periodBasis` an `ℝ`-basis of `ℂ`;
+  **`periodLatticeℤ_toAddSubgroup`: `Λ_f` = the `ℤ`-span of `periodBasis`**, with Mathlib's
+  `DiscreteTopology` and `IsZLattice ℝ` instances.
+* **`L_twistForm_three_ne_zero`, `norm_twistL_three`**: for the nontrivial `χ` mod 3,
+  `g(χ) L(f ⊗ χ⁻¹, 1) = 2πi(∫₀^{1/3} f − ∫₀^{2/3} f) = 2πi(5I₀ + 2w) = 2πi·2 Re w`
+  (`∫₀^{1/3} f = x 4 = 5I₀ + w` by `(1 0; 3 1)`; `∫₀^{2/3} f = x 6 + x 8 = −w` through `1/2`),
+  so `|L(f ⊗ χ, 1)| = 4π|Re w|/√3 ≠ 0`, as Mathlib's `L` of TauCeti's twist (level `Γ₁(99)`).
+  Numerically `1.684496332975` (`level11_twists.py`, `d = −3`).
+Geometric reading: a nonconstant holomorphic function on the compact curve `X₀(11)` would be
+needed; the cyclic case is where `exp` makes the Abel–Jacobi integral single-valued.
+**Not proved** `[S35(i)]`: `ℂ/Λ_f ≅ X₀(11)` (needs `X₀(11)` as a compact Riemann surface of genus
+1); the area of `ℂ/Λ_f` against `‖f‖²` (Riemann bilinear, S36(c)).
+
+### S35(j). Integrality of quadratic twisted central values (`Manin/Level11Integrality.lean`, 20 Nov 2026)
+
+**Results** (standard axioms). `χ` primitive mod `m`, `χ² = 1`, `χ ≠ 1`, `gcd(m, 11) = 1`.
+* **`conj_cuspIntegral`: `conj ∫_α^β f = −∫_{−α}^{−β} f` for all cusps** (`εGL = diag(−1, 1)`
+  acts by `α ↦ −α`; `reflGL g = εgε`; `slash_reflGL_I_mul` for every `g ∈ GL(2, ℚ)⁺`; the cusps
+  are `g·0`, `g·∞` by TauCeti's `OnePoint.exists_smul_zero_infty_eq`).
+* `cuspIntegral_zero_add_one`: `∫₀^{x+1} f = ∫₀^x f` (`(1 1; 0 1) ∈ Γ₀(11)`, `∫₀^1 f = 0`).
+* **`conj_birchSum`: `conj S = −χ(−1) S`**, `S = ∑_a χ(a)∫₀^{a/m} f` (reindex `a ↦ −a`).
+* `exists_eq_of_mem_of_re_eq_zero`: `Λ_f ∩ iℝ = ℤ·5I₀`; `exists_eq_of_mem_of_im_eq_zero`:
+  `Λ_f ∩ ℝ = ℤ·(5I₀ + 2w)` (both from `Re w ≠ 0`).
+* `L_eta11Form_one`: Mathlib's `L(f, 1) = 2πκ`.
+* **`norm_twistL_mul_sqrt_even`: `χ(−1) = 1 ⇒ |L(f ⊗ χ, 1)|√m = n·5L(f, 1)`;
+  `norm_twistL_mul_sqrt_odd`: `χ(−1) = −1 ⇒ |L(f ⊗ χ, 1)|√m = n·4π|Re w|`**, `n ∈ ℕ`.
+This replaces the planned `½ℤ` statement: with the lattice known, the intersections with the
+real and imaginary axes are cyclic and the values are integers. Numerically `n = 5` (even, `L ≠ 0`)
+and `n = 1` (odd). The Gauss-sum sign (`g = √m` or `i√m`) is not needed, only `|g| = √m`.
+Classical (Birch; Manin 1972; Mazur–Tate–Teitelbaum 1986, from memory); no novelty claimed.
+**Not proved** `[S35(j)]`: the sign of `L(f ⊗ χ, 1)` (needs the Gauss sign); `n = 5`, `n = 1`
+in general; vanishing when `χ(−11) = −1` (root number, functional equation of the twist).
