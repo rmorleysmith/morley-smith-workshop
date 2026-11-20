@@ -51,9 +51,21 @@ def F_cusp(num, den):
 w = F_cusp(0, 1) - F_cusp(-1, 3)
 print("5 I =", 5 * I0, "  w =", w)
 
+def jacobi_symbol(a, n):
+    # Jacobi symbol (a/n) for odd n > 0, by quadratic reciprocity
+    a %= n
+    res = 1
+    while a:
+        while a % 2 == 0:
+            a //= 2
+            if n % 8 in (3, 5): res = -res
+        a, n = n, a
+        if a % 4 == 3 and n % 4 == 3: res = -res
+        a %= n
+    return res if n == 1 else 0
+
 def kronecker(d, n):
     # Kronecker symbol (d/n) for n > 0
-    from sympy.functions.combinatorial.numbers import jacobi_symbol
     from math import gcd
     if gcd(d, n) != 1: return 0
     res = 1
