@@ -2894,3 +2894,25 @@ Rankin–Selberg value); `L(Sym² f, 2) = 1.0575992…`.
 **Not proved** `[S36(c)]`: the general Haberland formula `⟨f, g⟩` (two forms; only the norm here);
 higher weight at level `N`; `ℂ/Λ_f ≅ X₀(11)` (so "area" is the area of the torus `ℂ/Λ_f`, not yet of
 the curve).
+
+### S36(b). Eichler–Shimura at level 11, weight 2 (`Manin/Level11EichlerShimura.lean`, 20 Nov 2026)
+
+**Result** (standard axioms). `IsParHom φ`: `φ : SL(2, ℤ) → ℂ`, additive on `Γ₀(11)`, zero on the
+`Γ₀(11)`-stabilisers of `∞` and `0`. **`eichlerShimura`: every such `φ` equals `α π + β π̄` on
+`Γ₀(11)` for exactly one `(α, β) ∈ ℂ²`, `π = period11`** (`H¹_par(Γ₀(11), ℂ) = ℂπ ⊕ ℂπ̄`).
+Steps:
+* `smul_zero_ne_infty` (`0`, `∞` inequivalent: `γ 0 = ∞` forces `γ₁₀ = ±1`); `exists_orbit`
+  (`11 ∣ c`: `γ = g`; else `g (M j)⁻¹ ∈ Γ₀(11)`); `orb` (choice).
+* `Φ φ α = φ(orb α)`; `Φ_smul_infty`, `Φ_smul_zero` (`Φ(γ∞) = Φ(γ0) = φ(γ)`), `Φ_smul`
+  (`Φ(δα) = φ(δ) + Φ(α)`); `Φ_infty = Φ_zero = 0`.
+* `msym φ g = Φ(g∞) − Φ(g0)`, `y φ j = msym φ (M j)`: `msym_mul_left`, `msym_eq_of_dvd_sub`,
+  `y_two_term`, `y_three_term`; **`y_values`**: `y 0 = y 1 = y 10 = 0`, `y 9 = −y 6`, `y 5 = y 6`,
+  `y 2 = −y 6`, `y 7 = −y 3`, `y 4 = y 6 + y 3`, `y 8 = −y 6 − y 3` (the bare relation system has
+  rank 9, nullity 3, checked by row reduction; `m(1) = 0` fixes the third parameter).
+* `Φ_sub_mem` (Manin's trick for a function on cusps); **`eq_zero_of_y`**: `y 3 = y 6 = 0 ⇒ φ = 0`.
+* `y_add`, `y_conj` (linearity: the choices do not depend on `φ`); `y_period_three = x 3`,
+  `y_period_six = 5I₀`; existence by solving the 2×2 system (determinant `∝ κ Re w ≠ 0`);
+  uniqueness at `(6 1; 11 2)` (period `5I₀`) and `(4 −1; −11 3)` (period `−w`).
+**Not proved** `[S36(b)]`: the general-level and higher-weight statements (level one is TauCeti's
+`periodPolynomialEquiv` and our `Cohomology/EichlerShimura.lean`); `H¹_par` as Mathlib group
+cohomology (here a predicate on functions); Hecke-equivariance at level 11.
