@@ -2935,3 +2935,24 @@ of `H₁` in Siegel's `𝔥_g` (from memory, standard).
 **Not proved** `[S36(c)]`: a symplectic basis of `H₁(Γ\ℍ*)` and the period matrix in `𝔥_g` (needs
 the cuspidal homology as a lattice with its intersection form); a genus-2 example (`X₀(23)`,
 `X₀(37)`).
+
+### S35(e). Positivity, modelling: the explicit formula and the functional equation at level 11 (`Manin/Level11FunctionalEquation.lean`, `scripts/numerics/explicit_formula.py`, 20 Nov 2026)
+
+**Formal** (standard axioms):
+* `eta11_frickeGL_smul`: `f(−1/(11z)) = −11z² f(z)` (TauCeti `frickeGL_smul_eq_S_smul` and the
+  Fricke relation `RankinSelberg.eta11_S_smul`).
+* **`normalizedFrickeOperatorCusp_eta11Form₁`: `f ∣ W₁₁ = −f`.**
+* **`frickeCompletedL_eta11_two_sub`: `Λ₁₁(2 − s) = Λ₁₁(s)` (root number `i²·(−1) = +1`)**; and
+  `Λ_eta11_two_sub`: `Λ(2 − s) = 11^{s−1}Λ(s)` (Mathlib's `ModularForm.Λ`). TauCeti's
+  `frickeCompletedL_sub_eq_of_normalizedFrickeOperatorCusp_eq_smul` does the analysis.
+
+**Numerical** (modelling only): Weil's explicit formula
+`∑_γ h(γ) = (1/π)∫ h(r)[log(√N/2π) + Re ψ(k/2 + ir)] dr − 2∑ Λ_f(n) g(log n)/√n` (derived by
+contour integration of `Φ Λ'/Λ`, recorded in the script). For 11a and `Δ` the zeros below height 32
+come from sign changes on the critical line (11a: `6.362613895`, …; `Δ`: `9.2223794`, …). Both
+sides agree to `~10⁻³⁰` for Gaussian `h`, so no off-line zero contributes at these heights. The zero
+side is a sum of `h(γ) ≥ 0`. Weil's criterion (from memory): GRH ⟺ the right side is `≥ 0` for all
+`g` of positive type. This is the sign Alpöge's RH note works with.
+
+**Not proved** `[S35(e)]`: the explicit formula itself (needs zeros of entire functions of order 1,
+Hadamard products); Weil's criterion; anything about RH.
