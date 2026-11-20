@@ -2862,3 +2862,35 @@ Already general: `CuspForm.eq_zero_of_periods_mem_zmultiples` (S35(i)), for any 
 `η(3z)²η(9z)²`, `η(4z)²η(8z)²`, `η(6z)⁴` for `N = 14, 15, 20, 24, 27, 32, 36`, from memory; levels 17,
 19, 21, 49 have no eta product) and `dim S₂(Γ₀(N)) = 1` for them; finiteness of the set of symbols
 (`[SL₂(ℤ) : Γ₀(N)]` values) and finite generation of `Λ_f`.
+
+### S36(c). Weight-2 Haberland formula at any level; the Riemann bilinear relation at level 11 (`Manin/Bilinear.lean`, `Level11Bilinear.lean`, `Level11Periods.lean`, 20 Nov 2026)
+
+**General** (standard axioms; `Γ ≤ SL(2, ℤ)` of finite index, `f ∈ S₂(Γ)`, `Q = SL(2, ℤ)/Γ·{±1}`,
+`A_q = q.out⁻¹`, `h_q = f ∣ A_q`, `m(q) = ∫₀^{i∞} h_q = ∫_{A_q 0}^{A_q ∞} f`):
+**`Bilinear.peterssonInnerCosets_eq`: `⟨f, f⟩ = (1/6) Im ∑_q m(q) conj m(q⋅ST)`** (TauCeti's
+`peterssonInnerCosets`; `q⋅ST` is `(ST)⁻¹ • q`). Steps:
+* `h_smul`: `h_{gq} = h_q ∣ g⁻¹`; `smul_eq_of_mem_center`; `S_inv_smul`; `ST_pow_three`: `(ST)³ = −1`.
+* `Ψ_q = rayEichler h_q 0` (`= ∫_z^{i∞} h_q`), `hasDerivAt_Ψ` (`Ψ' = −h`); `Ψ_add_one`:
+  `Ψ_q(z+1) = Ψ_{T⁻¹q}(z)`; **`Ψ_S_smul`: `Ψ_q(Sτ) = Ψ_{S⁻¹q}(τ) − m(S⁻¹q)`** (TauCeti
+  `eichlerIntegral_slash_apply`, `n = 0`); `m_S_inv_smul`: `m(S⁻¹q) = −m(q)`.
+* `G = ∑_q conj(h_q) Ψ_q`: `contDiffOn_G`, `curl_G` (`= 2i ∑ |h_q|²`, `curl_conj_mul`), `G_T`
+  (periodic, reindexing by `T⁻¹`), `tendsto_G`; **`arcG_eq`: `∫_arc G dz̄ = 2i⟨f, f⟩`** (Haberland's
+  `green_of_periodic`, `setIntegral_Icc_shear`, `tendsto_topEdge`; `integral_area` identifies the
+  area integral with `peterssonInnerCosets` through `setIntegral_fd`).
+* `G_S`: `G(Sz) = z̄²(G(z) + K(z))`, `K = −∑ m(q) conj h_q`; `integral_arc_reflect` (the level-one
+  reflection with a general `K`); `integral_arc_h` (FTC: `∫_ρ^i h_q dz = Ψ_q(ρ) − Ψ_q(i)`);
+  **`arcG_eq_sum`: `∫_arc G dz̄ = ∑_q m(q) conj(Ψ_q(ρ) − Ψ_q(i))`**.
+* `Ψ_I`: `Ψ_q(i) = Ψ_{Sq}(i) + m(q)`; `Ψ_rho`: `Ψ_q(ρ) = Ψ_{(ST)⁻¹q}(ρ) + m(q)`;
+  `im_sum_mul_conj_of_involution` (the `i` sum is real); `im_sum_mul_conj_of_order_three`
+  (`3 Im ∑ m conj a = Im ∑ m conj (m ∘ σ)` when `a = a ∘ σ + m`, `σ³ = 1`).
+**Level 11** (standard axioms): `e_bijective`: `ℙ¹(𝔽₁₁) ≅ Q` (reps `1`, `M j`); `m_mk_inv`:
+`m(Γ g) = sym g`; `sum_m_mul_conj`, `sym_M_mul_ST` (`x j ↦ x j'`, `j' = (j − 1)/j`);
+`im_sum_m_mul_conj`: `Im ∑ = 30κ Re w`; **`peterssonInnerCosets_eta11Form`: `⟨f, f⟩ = 5κ Re w`
+`= Im(conj(w)·5I₀)` (area of `ℂ/Λ_f`)**; **`re_x_three_pos`: `Re w > 0`** (second proof of the
+lattice, with orientation). **`tendsto_LSeries_symSq11_eq_L_values`: `L(Sym² f, 2) = (40π³/11)κ Re w
+= (5√3π/11) L(f, 1)|L(f ⊗ χ₋₃, 1)|`** (with `RankinSelberg.tendsto_LSeries_symSq11`).
+Numerics: `scripts/numerics/level11_bilinear.py` (`0.0469001478734952`, both sides and the
+Rankin–Selberg value); `L(Sym² f, 2) = 1.0575992…`.
+**Not proved** `[S36(c)]`: the general Haberland formula `⟨f, g⟩` (two forms; only the norm here);
+higher weight at level `N`; `ℂ/Λ_f ≅ X₀(11)` (so "area" is the area of the torus `ℂ/Λ_f`, not yet of
+the curve).
