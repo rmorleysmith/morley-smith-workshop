@@ -79,6 +79,7 @@ sums of two and four squares; three squares to be checked), the identity `θD²�
 Possible contributions to Physlib (owner to decide; its AI policy requires the human author to vouch for
 every line, check references personally and conduct all review communication): the hypercharge solution as
 the trivial solutions of the Fermat cubic (Physlib has the gravitational consequence), `n²` for hydrogen.
+**21 Nov 2026:** three more public Palomar-ready results at morley-smith-formal bda9fe8 (CI green): `Tones` (twelve characters, pitch = abelianisation, explicit formula), `ModularSystole` (displacement formula, `4 log φ`, `tanh d(i, ρ) = ½`), `Hypercharge` (gauge anomaly solutions by Fermat for cubes). Notes at v0.6.0 (Zenodo 10.5281/zenodo.24409312) with note 11, three laws for a lattice of impulses (duality, size `r₃(N)/(4π√N) = L(1, χ_D)/ζ(2)`, shape `a(N)²/N^{9/2} = L(5, F ⊗ χ_D)/L(5, F ⊗ χ₋₄)`; the single constant in the shape law is computed, not proved; its historical section is from memory and needs checking). Next formal candidates: free group of the six rotations, Hurwitz units as `SL(2, 𝔽₃)`, two-square count.
 Palomar: LevelEleven, SiegelTheta and SymplecticGeneration registered (`…-11-19-000029`, `…-11-20-000014`,
 `…-11-20-000021`); ElevenFive is next (owner to submit), then ElevenFunctionalEquation.
 
