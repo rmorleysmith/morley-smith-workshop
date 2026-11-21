@@ -59,7 +59,7 @@ the other cusp. Ramanujan's `τ(n) ≡ σ₁₁(n) (mod 691)` is the level-one c
 **Current priority (owner, 20 Nov 2026):** S39 (twelve tones in the modular setting, the class-number-one fields, light and hydrogen) and S38 (the physics programme, mathematical counterparts) come first; then S36(e) (the Siegel bridge at level 23) and S35(k′) (the CM levels 27, 32, 36, 49).
 
 **Public exposition (owner, 20 Nov 2026):** the S38/S39 material is published as formal notes in
-`github.com/rmorleysmith/l-functions-and-physics` (`~/Math/l-functions-and-physics`), notes 01–10 at v0.5.0:
+`github.com/rmorleysmith/l-functions-and-physics` (`~/Math/l-functions-and-physics`), notes 01–10 at v0.5.0 (Zenodo 10.5281/zenodo.24408788):
 01 twelve characters of `SL(2, ℤ)`; 02 quadratic characters, lattices and waves; 03 light; 04 what an
 L-function looks like; 05 the golden ratio; 06 towards a number-theoretic standard model (five conjectures;
 the hypercharge equations as Fermat's cubic, Lohitsiri–Tong, Lean in Physlib); 07 impulses, packets and
