@@ -89,8 +89,8 @@ automation:
       models: ["Claude (Anthropic)"]
       framework: "Claude Code"
       tool_setup: >-
-        The author asked for an exact statement linking Bianconi's theory of gravity from entropy
-        to the number-theoretic setting of lattices and the modular group. Claude, through Claude
+        The author asked whether a functional of Bianconi's theory of gravity from entropy can be
+        evaluated exactly on lattices and the modular group. Claude, through Claude
         Code, read the definitions of the theory, proposed evaluating the cosmological-term
         functional on lattice metrics, checked the identities numerically, wrote the statements
         and the Lean proofs; an independent review corrected the identification of the functional;

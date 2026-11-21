@@ -14,8 +14,8 @@ A point `z = x + iy` of the upper half-plane gives the lattice `ℤ + ℤz` with
 `c ∈ ℂˣ`. The Gram matrix of the basis divided by the covolume `y` is
 `M(z) = (1/y) · [[x² + y², x], [x, 1]]` (`latticeMetric`), of determinant one. For `2 × 2` matrices
 `A`, `B` let `divergence A B = tr(A B⁻¹) − 2 − log det(A B⁻¹)`; for positive definite `A`, `B` this is
-`tr(G − 1 − log G)` with `G = A B⁻¹`, twice the Kullback–Leibler divergence of the centred Gaussian
-distributions with covariances `A` and `B`. The statements say, with `G = M(z) · M(w)⁻¹`:
+`tr(G − 1 − log G)` with `G = A B⁻¹`, twice the Kullback–Leibler divergence
+`KL(N(0, A) ‖ N(0, B))` of the centred Gaussian distributions. The statements say, with `G = M(z) · M(w)⁻¹`:
 
 1. `det_mul_inv`, `trace_mul_inv`: `det G = 1` and `tr G = 2 cosh d(z, w)`, `d` the hyperbolic
    distance;
