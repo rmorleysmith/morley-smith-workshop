@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Workshop.FermatCubicModP.Challenge",
+  "solution_module": "Workshop.FermatCubicModP.Solution",
+  "theorem_names": ["FermatCubicModP.cube_bijective", "FermatCubicModP.card_solutions"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

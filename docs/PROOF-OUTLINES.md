@@ -3054,3 +3054,14 @@ has two and four squares but not three (checked `Mathlib/NumberTheory`, 21 Nov 2
 one of the three cubes is zero. (3) Cubing is injective on ℚ: `e = 0` forces `2Nq = 0`, so `q = 0`
 (here `N ≠ 0` is used); the other two cases give `e³ = (2Nq)³`. Found during the adversarial review of
 note 06 (21 Nov 2026): the exponent 3 is the triangle diagram's, not SU(3)'s.
+
+## FermatCubicModP (`Workshop/FermatCubicModP`, 21 Nov 2026)
+
+**Statement.** For a prime `p ≡ 2 (mod 3)`: cubing is a bijection of `ℤ/p`, and `x³ + y³ = z³` has `p²`
+solutions in `(ℤ/p)³`.
+
+**Outline.** `p = 3m + 2` gives `3(2m + 1) = 2(p − 1) + 1` (`omega`), so `(x³)^(2m+1) = x` by Fermat's
+little theorem (`ZMod.pow_card_sub_one_eq_one`; `x = 0` separately). So `y ↦ y^(2m+1)` is a two-sided
+inverse of cubing. The solution set is equivalent to `ℤ/p × ℤ/p` by `(x, y) ↦ (x, y, (x³+y³)^(2m+1))`.
+Why it matters: this is `a(p) = 0` for the L-function of the hypercharge curve (note 06, Derivation 6.1).
+Next step on this line: Gauss's count for `p ≡ 1 (mod 3)` through Mathlib's `JacobiSum`.

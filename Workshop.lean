@@ -11,3 +11,4 @@ public import Workshop.ModularSystole.Solution
 public import Workshop.Hypercharge.Basic
 public import Workshop.Hypercharge.Solution
 public import Workshop.SilentShells.Solution
+public import Workshop.FermatCubicModP.Solution
