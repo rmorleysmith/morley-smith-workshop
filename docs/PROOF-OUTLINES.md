@@ -3088,3 +3088,20 @@ Bianconi's *cosmological term* `Λ_𝒢 ∝ Tr(𝒢 − I − ln 𝒢)` (her eq.
 `−Tr ln(𝐆̃g̃⁻¹)` (eq. 9), which is `log det G = 0` on equal-determinant lattice metrics. Challenge now defines
 `divergence A B := tr(AB⁻¹) − 2 − log det(AB⁻¹)` and states `divergence_eq_discriminant_iff` (equality ⟺
 `c(x²+y²) + (d−a)x − b = 0`) and `divergence_golden` with an explicit `golden`.
+
+## SquareFrameEnergies (`Workshop/SquareFrameEnergies`, 21 Nov 2026)
+
+Statement. For `ad − bc = 1`: `a² + b² + c² + d² − 2 = (a − d)² + (b + c)²` and
+`(a − d)² + (b + c)² + 4 = (a + d)² + (b − c)²`; and `n = (a − d)² + (b + c)²` for such a matrix iff
+`n` and `n + 4` are both sums of two squares. (Note 13, Derivation 13.2: `S(M(i), M(γi))`.)
+
+1. **Identities** (`identities`): `linear_combination ±k * h`.
+2. **Squares mod 4** (`sq_emod_four`): `x² % 4 = x % 2`, by `x = 2k` or `2k + 1`.
+3. **Parity matching** (`parity_match`): from `r² + s² = p² + q² + 4` the residues mod 2 of `(r, s)`
+   are those of `(p, q)` in some order. Generalise the squares to atoms and split on the four parities
+   (`omega` alone failed on the unsplit goal: it does not implement the full decision procedure).
+4. **Construction** (`construct`): with `r + p = 2x`, `s + q = 2y`, take `a = x`, `b = y`,
+   `c = y − s`, `d = x − p`; then `4(ad − bc) = 4` by `linear_combination h`, cancel 4.
+
+Not proved: the count `r₂(n) r₂(n + 4)` (halved for odd `n`) of matrices with value `n`
+[not on the roadmap]; anything about Lorentz transformations [not on the roadmap].

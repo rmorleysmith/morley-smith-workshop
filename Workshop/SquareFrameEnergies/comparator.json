@@ -1,0 +1,6 @@
+{
+  "challenge_module": "Workshop.SquareFrameEnergies.Challenge",
+  "solution_module": "Workshop.SquareFrameEnergies.Solution",
+  "theorem_names": ["SquareFrameEnergies.identities", "SquareFrameEnergies.exists_iff"],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

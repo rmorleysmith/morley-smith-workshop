@@ -14,3 +14,5 @@ public import Workshop.SilentShells.Solution
 public import Workshop.FermatCubicModP.Solution
 public import Workshop.LatticeMetricDivergence.Basic
 public import Workshop.LatticeMetricDivergence.Solution
+public import Workshop.SquareFrameEnergies.Basic
+public import Workshop.SquareFrameEnergies.Solution
