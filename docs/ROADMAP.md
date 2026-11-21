@@ -59,16 +59,28 @@ the other cusp. Ramanujan's `τ(n) ≡ σ₁₁(n) (mod 691)` is the level-one c
 **Current priority (owner, 20 Nov 2026):** S39 (twelve tones in the modular setting, the class-number-one fields, light and hydrogen) and S38 (the physics programme, mathematical counterparts) come first; then S36(e) (the Siegel bridge at level 23) and S35(k′) (the CM levels 27, 32, 36, 49).
 
 **Public exposition (owner, 20 Nov 2026):** the S38/S39 material is published as formal notes in
-`github.com/rmorleysmith/l-functions-and-physics` (`~/Math/l-functions-and-physics`), notes 01–09 at v0.4.0:
+`github.com/rmorleysmith/l-functions-and-physics` (`~/Math/l-functions-and-physics`), notes 01–10 at v0.5.0:
 01 twelve characters of `SL(2, ℤ)`; 02 quadratic characters, lattices and waves; 03 light; 04 what an
-L-function looks like; 05 the golden ratio; 06 towards a number-theoretic standard model (five conjectures);
-07 impulses, packets and spectra; 08 the speed of light, light cone and spheres; 09 the zeros as energy levels.
+L-function looks like; 05 the golden ratio; 06 towards a number-theoretic standard model (five conjectures;
+the hypercharge equations as Fermat's cubic, Lohitsiri–Tong, Lean in Physlib); 07 impulses, packets and
+spectra; 08 the speed of light, light cone and spheres; 09 the zeros as energy levels; 10 spheres (echoes
+of a cubic lattice with strengths `L(1, χ_D)/ζ(2)`; the hexadecapole of a shell as the coefficient of
+`θ^d ψ`, eta products in `d = 2, 3, 4`; its square as a central value `L(5, F ⊗ χ_D)/L(5, F ⊗ χ₋₄)`
+(Waldspurger, one constant for all classes, computed); cubic crystal field `= 0.888064766…` × nearest
+neighbours; roundness and Ramanujan; Hurwitz units, Klein's forms and the newforms of level 2;
+Lubotzky–Phillips–Sarnak rotations).
 Lean items that let the notes cite public proofs: **done 20 Nov 2026**, the functional equation at level 11
 as the public result `ElevenFunctionalEquation` (Fricke relation, `Λ(2 − s) = 11^{s−1}Λ(s)`, `L(f, 1) > 0`,
-`11^{s/2}Λ(s)` real on `Re s = 1`; Mathlib-only Challenge, comparator passes; the former
-`Manin/Level11FunctionalEquation.lean`, with the Fricke lemmas moved out of `RankinSelberg/Level11` and the
-positivity lemmas out of `Manin/Level11`). Still open: `(b′)` of S39 through `galCyclotomicEquivUnitsZMod`. Palomar: SiegelTheta and SymplecticGeneration
-registered 20 Nov 2026 (`…000014`, `…000021`); ElevenFive is next (owner to submit).
+`11^{s/2}Λ(s)` real on `Re s = 1`; Mathlib-only Challenge, comparator passes; public commit b5ae0b9; cited
+by notes 02 and 04). Still open: `(b′)` of S39 through `galCyclotomicEquivUnitsZMod`.
+Candidates for formal work arising from note 10 (none started): `r₃(N) = 0 ⟺ N = 4^a(8b + 7)` (Mathlib has
+sums of two and four squares; three squares to be checked), the identity `θD²θ − 3(Dθ)² = 2θ²ψ`
+(needs Rankin–Cohen brackets or a Sturm bound on `Γ₀(4)`), and the count `dim V_l^{2T} = dim S_{l+2}^{new}(Γ₀(2))`.
+Possible contributions to Physlib (owner to decide; its AI policy requires the human author to vouch for
+every line, check references personally and conduct all review communication): the hypercharge solution as
+the trivial solutions of the Fermat cubic (Physlib has the gravitational consequence), `n²` for hydrogen.
+Palomar: LevelEleven, SiegelTheta and SymplecticGeneration registered (`…-11-19-000029`, `…-11-20-000014`,
+`…-11-20-000021`); ElevenFive is next (owner to submit), then ElevenFunctionalEquation.
 
 ## The Siegel track (started 11 November 2026)
 
