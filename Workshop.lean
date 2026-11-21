@@ -12,5 +12,5 @@ public import Workshop.Hypercharge.Basic
 public import Workshop.Hypercharge.Solution
 public import Workshop.SilentShells.Solution
 public import Workshop.FermatCubicModP.Solution
-public import Workshop.LatticeMetricEntropy.Basic
-public import Workshop.LatticeMetricEntropy.Solution
+public import Workshop.LatticeMetricDivergence.Basic
+public import Workshop.LatticeMetricDivergence.Solution

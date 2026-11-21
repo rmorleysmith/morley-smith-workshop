@@ -1,6 +1,0 @@
-{
-  "challenge_module": "Workshop.LatticeMetricEntropy.Challenge",
-  "solution_module": "Workshop.LatticeMetricEntropy.Solution",
-  "theorem_names": ["LatticeMetricEntropy.det_mul_inv", "LatticeMetricEntropy.trace_mul_inv", "LatticeMetricEntropy.eigenvalue_equation", "LatticeMetricEntropy.entropy_eigenvalues", "LatticeMetricEntropy.entropy_smul", "LatticeMetricEntropy.five_le_entropy", "LatticeMetricEntropy.exists_entropy_eq_five"],
-  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
-}

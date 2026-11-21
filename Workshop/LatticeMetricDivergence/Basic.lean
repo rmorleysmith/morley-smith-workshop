@@ -8,26 +8,18 @@ public import Workshop.ModularSystole.Basic
 import Mathlib.Tactic
 
 /-!
-# The relative entropy of two lattice metrics
+# The log-determinant divergence of two lattice metrics
 
-A point `z = x + iy` of the upper half-plane is a lattice `ℤ + ℤz` up to scale. Its metric, the
-quadratic form `(m, n) ↦ |m z + n|² / y` normalised to determinant one, has matrix
+A point `z = x + iy` of the upper half-plane gives the lattice `ℤ + ℤz` with the oriented basis
+`(z, 1)`. The Gram matrix of that basis divided by the covolume `y` is
 
-`M(z) = (1/y) · [[x² + y², x], [x, 1]]`.
+`M(z) = (1/y) · [[x² + y², x], [x, 1]]`,
 
-For two points `z`, `w` put `G = M(z) · M(w)⁻¹`. Then `det G = 1` and
-`tr G = 2 cosh d(z, w)`, with `d` the hyperbolic distance, so the eigenvalues of `G` are
-`e^{d}` and `e^{−d}` and
-
-`tr (G − 1 − log G) = (e^d − 1 − d) + (e^{−d} − 1 + d) = 2 cosh d(z, w) − 2`.
-
-The left side is the relative entropy of the two metrics in the form
-`∑ (λ − 1 − log λ)` over the eigenvalues of `G` (the logarithmic-determinant divergence).
-
-For a change of basis `γ ∈ SL(2, ℤ)` of the lattice, `w = γ z`, the displacement formula of
-`Workshop.ModularSystole` gives
-`2 cosh d(z, γz) − 2 = t² − 4 + (c(x² + y²) + (d − a)x − b)² / y²`, `t = tr γ`:
-the relative entropy is at least `t² − 4`, the discriminant of `γ`, with equality on its axis.
+of determinant one. For two points `z`, `w` put `G = M(z) · M(w)⁻¹`. Then `det G = 1` and
+`tr G = 2 cosh d(z, w)`, with `d` the hyperbolic distance, so the eigenvalues of `G` are `e^{±d}` and
+the log-determinant divergence `tr G − 2 − log det G = tr(G − 1 − log G)` equals `2 cosh d − 2`.
+For a change of basis `γ ∈ SL(2, ℤ)`, `w = γ z`, the displacement formula of
+`Workshop.ModularSystole` gives `t² − 4 + (c(x² + y²) + (d − a)x − b)² / y²`, `t = tr γ`.
 -/
 
 @[expose] public section
@@ -35,7 +27,7 @@ the relative entropy is at least `t² − 4`, the discriminant of `γ`, with equ
 open UpperHalfPlane Matrix
 open scoped MatrixGroups
 
-namespace Workshop.LatticeMetricEntropy
+namespace Workshop.LatticeMetricDivergence
 
 /-- The metric of the lattice `ℤ + ℤz`, normalised to determinant one. -/
 noncomputable def latticeMetric (z : ℍ) : Matrix (Fin 2) (Fin 2) ℝ :=
@@ -128,4 +120,53 @@ theorem entropy_golden :
   rw [Workshop.ModularSystole.dist_I_smul_golden, Workshop.ModularSystole.cosh_four_mul_log_goldenRatio]
   norm_num
 
-end Workshop.LatticeMetricEntropy
+/-- The log-determinant divergence `tr(A B⁻¹) − 2 − log det(A B⁻¹)` of two `2 × 2` matrices. For
+positive definite `A`, `B` it is `tr(G − 1 − log G)` with `G = A B⁻¹`, twice the Kullback–Leibler
+divergence of the centred Gaussian distributions with covariances `A` and `B`. -/
+noncomputable def divergence (A B : Matrix (Fin 2) (Fin 2) ℝ) : ℝ :=
+  (A * B⁻¹).trace - 2 - Real.log (A * B⁻¹).det
+
+theorem divergence_latticeMetric (z w : ℍ) :
+    divergence (latticeMetric z) (latticeMetric w) = 2 * Real.cosh (dist z w) - 2 := by
+  rw [divergence, det_mul_inv, trace_mul_inv, Real.log_one, sub_zero]
+
+theorem divergence_smul (γ : SL(2, ℤ)) (z : ℍ) :
+    divergence (latticeMetric z) (latticeMetric (γ • z)) =
+      (((γ 0 0 + γ 1 1 : ℤ) : ℝ)) ^ 2 - 4 +
+        (((γ 1 0 : ℤ) : ℝ) * (z.re ^ 2 + z.im ^ 2) + (((γ 1 1 : ℤ) : ℝ) - (γ 0 0 : ℤ)) * z.re -
+          (γ 0 1 : ℤ)) ^ 2 / z.im ^ 2 := by
+  rw [divergence_latticeMetric, entropy_smul]
+
+theorem discriminant_le_divergence (γ : SL(2, ℤ)) (z : ℍ) :
+    (((γ 0 0 + γ 1 1 : ℤ) : ℝ)) ^ 2 - 4 ≤ divergence (latticeMetric z) (latticeMetric (γ • z)) := by
+  rw [divergence_latticeMetric]
+  exact discriminant_le_entropy γ z
+
+theorem divergence_eq_discriminant_iff (γ : SL(2, ℤ)) (z : ℍ) :
+    divergence (latticeMetric z) (latticeMetric (γ • z)) = (((γ 0 0 + γ 1 1 : ℤ) : ℝ)) ^ 2 - 4 ↔
+      ((γ 1 0 : ℤ) : ℝ) * (z.re ^ 2 + z.im ^ 2) + (((γ 1 1 : ℤ) : ℝ) - (γ 0 0 : ℤ)) * z.re -
+        (γ 0 1 : ℤ) = 0 := by
+  have hy : z.im ^ 2 ≠ 0 := pow_ne_zero 2 z.im_pos.ne'
+  rw [divergence_smul]
+  constructor
+  · intro h
+    have h0 : (((γ 1 0 : ℤ) : ℝ) * (z.re ^ 2 + z.im ^ 2) + (((γ 1 1 : ℤ) : ℝ) - (γ 0 0 : ℤ)) * z.re -
+        (γ 0 1 : ℤ)) ^ 2 / z.im ^ 2 = 0 := by linarith
+    rw [div_eq_zero_iff] at h0
+    exact pow_eq_zero_iff (n := 2) (by norm_num) |>.mp (h0.resolve_right hy)
+  · intro h
+    rw [h]
+    simp
+
+theorem five_le_divergence (γ : SL(2, ℤ)) (h : 2 < |γ 0 0 + γ 1 1|) (z : ℍ) :
+    5 ≤ divergence (latticeMetric z) (latticeMetric (γ • z)) := by
+  rw [divergence_latticeMetric]
+  exact five_le_entropy γ h z
+
+theorem divergence_golden :
+    divergence (latticeMetric UpperHalfPlane.I)
+      (latticeMetric (Workshop.ModularSystole.golden • UpperHalfPlane.I)) = 5 := by
+  rw [divergence_latticeMetric]
+  exact entropy_golden
+
+end Workshop.LatticeMetricDivergence

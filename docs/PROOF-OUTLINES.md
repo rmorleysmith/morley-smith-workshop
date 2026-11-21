@@ -3082,3 +3082,9 @@ arXiv:2610.34496); this is that functional on two flat lattice metrics. Chain to
 not formalised): min entropy `= t² − 4 = D`; translation length `ℓ = 2 log ε_t`; Dirichlet:
 `L(1, χ_D) = 2h log ε_D/√D`. For `t = 3`: `L(1, χ₅) = 2 log φ/√5 = ℓ/(2√S)` with `ℓ = 4 log φ`, `S = 5`.
 This is a toy evaluation of her functional, not a statement about her theory of gravity.
+
+**Update (21 Nov 2026, after review):** renamed `LatticeMetricDivergence`. The functional is the form of
+Bianconi's *cosmological term* `Λ_𝒢 ∝ Tr(𝒢 − I − ln 𝒢)` (her eq. 19), not her entropy Lagrangian
+`−Tr ln(𝐆̃g̃⁻¹)` (eq. 9), which is `log det G = 0` on equal-determinant lattice metrics. Challenge now defines
+`divergence A B := tr(AB⁻¹) − 2 − log det(AB⁻¹)` and states `divergence_eq_discriminant_iff` (equality ⟺
+`c(x²+y²) + (d−a)x − b = 0`) and `divergence_golden` with an explicit `golden`.
