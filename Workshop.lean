@@ -6,3 +6,7 @@ public import Workshop.HeckePropagation.Basic
 public import Workshop.HeckePropagation.Solution
 public import Workshop.RamanujanCongruences.Basic
 public import Workshop.RamanujanCongruences.Solution
+public import Workshop.ModularSystole.Basic
+public import Workshop.ModularSystole.Solution
+public import Workshop.Hypercharge.Basic
+public import Workshop.Hypercharge.Solution

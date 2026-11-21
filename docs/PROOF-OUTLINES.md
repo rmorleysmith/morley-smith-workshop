@@ -2966,3 +2966,70 @@ side is a sum of `h(γ) ≥ 0`. Weil's criterion (from memory): GRH ⟺ the righ
 
 **Not proved** `[S35(e)]`: the explicit formula itself (needs zeros of entire functions of order 1,
 Hadamard products); Weil's criterion; anything about RH.
+
+### S39, packaged. The twelve characters of the modular group as a Palomar-ready result (`tau-track/TauTrack/Tones/Challenge.lean`, `Solution.lean`, 21 Nov 2026)
+
+**Formal** (standard axioms; Mathlib-only Challenge; comparator passes):
+* `Tones.character_determined`: for every commutative group `G` and `χ : SL(2, ℤ) →* G`:
+  `χ(S) = χ(T)⁻³`, `χ(T)¹² = 1`, and `χ(T)` determines `χ` (from `char_S`, `char_T_pow_twelve`,
+  `char_ext`).
+* `Tones.exists_pitch`: the map `p = etaSqExp : SL(2, ℤ) → ℤ/12` (the explicit exponent of
+  `LevelEleven/EtaSq.lean`) satisfies
+  1. `p(γδ) = p(γ) + p(δ)`: the two descriptions of the multiplier agree,
+     `etaChar γ = stdAddChar(etaSqExp γ)` (both scalars multiply the same nonzero function), and
+     `stdAddChar` is injective on `ℤ/12`;
+  2. `p(T) = 1`, `p(S) = 9`, `p(−1) = 6`;
+  3. **universal property**: `χ(γ) = χ(T)^{p(γ)}` for every `χ` into a commutative group: the map
+     `γ ↦ χ(T)^{p(γ)}` is a homomorphism (`χ(T)¹² = 1` and `ZMod.val_add`) agreeing with `χ` at `T`;
+  4. the explicit formula `(a + d)c − bd(c² − 1) − 3c` (`c` odd),
+     `(a + d)c − bd(c² − 1) + 3d − 3 − 3cd` (`c` even), entries modulo 12 (Rademacher's formula for
+     the multiplier of `η`, squared; from memory);
+  5. `η(γτ)² = e^{2πi p(γ)/12}(cτ + d)η(τ)²` (`etaSq_smul`);
+  6. every `χ : SL(2, ℤ) →* ℂˣ` is `γ ↦ e^{2πi k p(γ)/12}` for exactly one `k ∈ ℤ/12`
+     (`exists_eq_pow`; uniqueness by evaluating at `T`).
+
+**Not proved** `[S39]`: the multiplier of `η` itself (24th roots of unity, metaplectic); the kernel of
+`p` as a congruence subgroup; the Galois action on the characters (`(b′)`).
+
+### Note 05 and note 08, formal. The shortest closed geodesic `4 log φ`; `tanh d(i, ρ) = 1/2` (`Workshop/ModularSystole/`, 21 Nov 2026)
+
+**Formal** (root package, Mathlib only; standard axioms; comparator passes):
+* **`cosh_dist_smul`**: for `γ = (a b; c d) ∈ SL(2, ℤ)`, `t = a + d`, `z = x + iy`:
+  `cosh d(z, γz) = t²/2 − 1 + (c(x² + y²) + (d − a)x − b)²/(2y²)`.
+  1. Mathlib: `cosh d(z, w) = 1 + |z − w|²/(2 Im z Im w)`, `Im γz = y/|cz + d|²`,
+     `γz = (az + b)/(cz + d)`.
+  2. `z − γz = (cz² + (d − a)z − b)/(cz + d)`, so `cosh d = 1 + |cz² + (d − a)z − b|²/(2y²)`.
+  3. `normSq_identity`: `|cz² + (d − a)z − b|² = (c|z|² + (d − a)x − b)² + (t² − 4)y²`, a polynomial
+     identity equal to `−4y²(ad − bc − 1)` (one `linear_combination`).
+* **`four_mul_log_goldenRatio_le_dist`**: `|t| > 2 ⟹ d(z, γz) ≥ 4 log φ`. `t ∈ ℤ`, so `t² ≥ 9`,
+  `cosh d ≥ 7/2 = cosh(4 log φ)` (`φ⁴ = 3φ + 2`, `φ⁻⁴ = 5 − 3φ` from `φ² = φ + 1`), and `cosh` is
+  monotone in `|·|`.
+* `dist_I_smul_golden`: `(2 1; 1 1)` moves `i` exactly `4 log φ` (the square term vanishes at `i`).
+* `exists_cosh_dist_smul_eq`: for `|t| > 2` the point `x = (a − d)/(2c)`, `y = √(t² − 4)/(2|c|)` is
+  moved exactly `arcosh(t²/2 − 1)`; `c ≠ 0` since `c = 0` forces `a = d = ±1`.
+* `dist_I_of_re_im`, `tanh_dist_I_of_re_im`: `d(i, ρ) = (log 3)/2`, `tanh d(i, ρ) = 1/2`
+  (`cosh d = 2/√3 = cosh(log √3)`).
+* Already in TauCeti (not used; the root package has no TauCeti): `tr² − 4 ≤ 2(cosh d(gz, z) − 1)`
+  for `SL(2, ℝ)` and positivity of the systole of a cofinite Fuchsian group.
+
+**Not proved** `[note 05; not on the roadmap]`: closed geodesics on the quotient and their
+correspondence with hyperbolic conjugacy classes; the reciprocal structure of the shortest geodesic.
+
+### Note 06, formal. The hypercharges from Fermat's theorem for cubes (`Workshop/Hypercharge/`, 21 Nov 2026)
+
+**Formal** (root package, Mathlib only; standard axioms; comparator passes):
+* `cubic_eq`: with `l = −3q`, `d = −2q − u`: `6q³ + 3u³ + 3d³ + 2l³ + e³ = e³ + (u − 2q)³ − (u + 4q)³`
+  (`ring`).
+* `fermat_cubic`: over `ℚ`, `x³ + y³ = z³ ⟹ xyz = 0` (Mathlib's `fermatLastTheoremThree` and
+  `fermatLastTheoremFor_iff_rat`).
+* **`solutions_iff`** (`Hypercharge.gauge_anomaly_iff`): the three gauge conditions hold iff
+  `q = l = e = 0, d = −u`, or `(u, d, l, e) = (2q, −4q, −3q, 6q)`, or `(−4q, 2q, −3q, 6q)`. Cases of
+  `fermat_cubic`: `e = 0` gives `(u − 2q)³ = (u + 4q)³`, so `q = 0` (cubing is injective,
+  `Odd.strictMono_pow`); `u = 2q` and `u = −4q` give `e³ = (6q)³`.
+* **`gravitational`**: the three conditions imply `6q + 3u + 3d + 2l + e = 0` (check on each family).
+* Related: Physlib's `SM.SMNoGrav.One.accGravSatisfied` (the gravitational consequence, through its
+  own definitions of the anomaly cancellation conditions). Source: Lohitsiri–Tong 2020 (not
+  consulted; known through its title and Physlib).
+
+**Not proved** `[note 06; not on the roadmap]`: the derivation of the anomaly conditions from the
+representations; several generations; a right-handed neutrino.
