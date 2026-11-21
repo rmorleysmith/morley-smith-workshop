@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "The relative entropy of two lattice metrics is 2 cosh d − 2"
+  description: >-
+    A point z = x + iy of the upper half-plane is a lattice Z + Zz up to scale; its metric,
+    normalised to determinant one, is M(z) = (1/y)[[x² + y², x], [x, 1]]. For two points z, w and
+    G = M(z)M(w)⁻¹: det G = 1 and tr G = 2 cosh d(z, w), with d the hyperbolic distance, so the
+    eigenvalues of G are e^d and e^{−d} and the relative entropy of the two metrics in its
+    logarithmic-determinant form, tr(G − 1 − log G) = ∑(λ − 1 − log λ), equals
+    2 cosh d(z, w) − 2. For a change of basis γ = (a b; c d) in SL(2, Z) with trace t,
+    tr(M(z)M(γz)⁻¹) − 2 = t² − 4 + (c(x² + y²) + (d − a)x − b)²/y²: at least the discriminant
+    t² − 4, with equality on the axis of γ; for |t| > 2 it is at least 5, and 5 is attained.
+    Method: explicit 2 × 2 matrices and Mathlib's formula for cosh of the hyperbolic distance;
+    the change of basis uses the displacement formula of the result ModularSystole in this
+    repository.
+  authors:
+    - "Richard Morley-Smith"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Richard Morley-Smith"
+
+classification:
+  arxiv: ["math.NT", "math-ph"]
+  msc2020: ["11F06", "51M10", "94A17"]
+
+sources:
+  - title: "The symmetric space of positive definite binary forms of determinant one is the hyperbolic plane"
+    authors:
+      - "folklore"
+    id: "standard fact: tr(A B⁻¹) = 2 cosh d for the points of the upper half-plane attached to A, B"
+    type: "folklore"
+    relationship: "independently-proves"
+    note: >-
+      The identity tr(M(z)M(w)⁻¹) = 2 cosh d(z, w) is the standard description of the hyperbolic
+      plane as the space of positive definite binary quadratic forms of determinant one. No
+      specific text was followed; the statements were checked numerically on 2000 random pairs
+      and proved directly.
+    license: "n/a"
+    author_endorsement: "n/a"
+  - title: "Gravity from entropy"
+    authors:
+      - "Ginestra Bianconi"
+    id: "Physical Review D 111 (2025), 066001, arXiv:2408.14391"
+    type: "paper"
+    relationship: "background"
+    note: >-
+      Source of the motivation, not of the statements. In Bianconi's theory the Lagrangian of
+      gravity is a relative entropy between the metric of spacetime and the metric induced by
+      matter fields, and the emergent cosmological term is (1/6β) Tr_F(G − I − ln G) for the
+      G-field. The same functional, tr(G − 1 − log G), is evaluated here on two flat metrics of
+      a two-dimensional lattice; nothing about spacetime, matter or gravity is stated or proved.
+      Read on 21 November 2026: the abstract of arXiv:2408.14391v7, and the restatement of the
+      theory (equations 8 to 21) in G. Bianconi, Λ-Gravity from Entropy, arXiv:2610.34496v1
+      (25 October 2026). The Physical Review D paper itself was not read in full.
+    license: "unknown"
+    author_endorsement: "n/a"
+
+related_formalizations:
+  - id: "https://github.com/leanprover-community/mathlib4"
+    relationship: "builds-on"
+    note: >-
+      Mathlib's UpperHalfPlane.cosh_dist and its 2 × 2 determinant, inverse and trace lemmas.
+  - id: "https://github.com/rmorleysmith/morley-smith-formal/tree/main/MorleySmithFormal/ModularSystole"
+    relationship: "builds-on"
+    note: >-
+      The displacement formula cosh d(z, γz) = t²/2 − 1 + (c(x² + y²) + (d − a)x − b)²/(2y²)
+      and the value at (2 1; 1 1), i are taken from that result.
+
+status:
+  scope: >-
+    Fully proved. The matrix logarithm is not used: the entropy is stated for the eigenvalues
+    e^d, e^{−d}, which are shown to be the roots of the characteristic equation of G. Not
+    included: metrics of different determinant (for A = s·M(z) the entropy is
+    2s cosh d − 2 − 2 log s, checked numerically only); lattices of higher rank; any statement
+    about Bianconi's theory, about gravity, or about L-functions (the link from the discriminant
+    t² − 4 to L(1, χ) is Dirichlet's class number formula, which is not formalised here).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude (Anthropic)"]
+      framework: "Claude Code"
+      tool_setup: >-
+        The author asked whether Bianconi's entropic action has an exact counterpart in the
+        number-theoretic setting of lattices and the modular group. Claude, through Claude Code,
+        read the definitions of the theory, proposed evaluating its entropy functional on
+        lattice metrics, found and checked the identities numerically, wrote the statements and
+        the Lean proofs, and the Lean kernel and Comparator verified the result.
+      cost:
+        wall_time: "about an hour"
+        spend_usd: "not tracked"
+        hardware: "local machine"
+  spend_usd: "not tracked"
+  notes: "The Challenge imports only Mathlib; its one auxiliary definition, latticeMetric, is written out."
+
+fidelity:
+  divergences: >-
+    The Challenge defines latticeMetric itself. The relative entropy tr(G − 1 − log G) is not
+    stated with a matrix logarithm: statements 1 to 3 give det G, tr G, the eigenvalues and the
+    sum over eigenvalues, and statements 4 to 5 are stated for tr G − 2, which equals it.
+
+review:
+  status: "self-assessed"
+  reviewers: []
+  notes: "Not independently reviewed."
+
+alignment:
+  namespace: "LatticeMetricEntropy"
+  statements:
+    - source: "det(M(z)M(w)⁻¹) = 1"
+      lean: "LatticeMetricEntropy.det_mul_inv"
+      module: "Workshop.LatticeMetricEntropy.Challenge"
+      status: "proved"
+    - source: "tr(M(z)M(w)⁻¹) = 2 cosh d(z, w)"
+      lean: "LatticeMetricEntropy.trace_mul_inv"
+      module: "Workshop.LatticeMetricEntropy.Challenge"
+      status: "proved"
+    - source: "e^{±d} are the roots of the characteristic equation"
+      lean: "LatticeMetricEntropy.eigenvalue_equation"
+      module: "Workshop.LatticeMetricEntropy.Challenge"
+      status: "proved"
+    - source: "∑(λ − 1 − log λ) over the eigenvalues is 2 cosh d − 2"
+      lean: "LatticeMetricEntropy.entropy_eigenvalues"
+      module: "Workshop.LatticeMetricEntropy.Challenge"
+      status: "proved"
+    - source: "Change of basis by γ in SL(2, Z): the entropy is t² − 4 plus a square"
+      lean: "LatticeMetricEntropy.entropy_smul"
+      module: "Workshop.LatticeMetricEntropy.Challenge"
+      status: "proved"
+    - source: "For |t| > 2 the entropy is at least 5"
+      lean: "LatticeMetricEntropy.five_le_entropy"
+      module: "Workshop.LatticeMetricEntropy.Challenge"
+      status: "proved"
+    - source: "The value 5 is attained"
+      lean: "LatticeMetricEntropy.exists_entropy_eq_five"
+      module: "Workshop.LatticeMetricEntropy.Challenge"
+      status: "proved"

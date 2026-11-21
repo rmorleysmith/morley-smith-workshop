@@ -3065,3 +3065,20 @@ little theorem (`ZMod.pow_card_sub_one_eq_one`; `x = 0` separately). So `y ↦ y
 inverse of cubing. The solution set is equivalent to `ℤ/p × ℤ/p` by `(x, y) ↦ (x, y, (x³+y³)^(2m+1))`.
 Why it matters: this is `a(p) = 0` for the L-function of the hypercharge curve (note 06, Derivation 6.1).
 Next step on this line: Gauss's count for `p ≡ 1 (mod 3)` through Mathlib's `JacobiSum`.
+
+## LatticeMetricEntropy (`Workshop/LatticeMetricEntropy`, 21 Nov 2026; private until the owner agrees the framing)
+
+**Statement.** For `M(z) = (1/y)[[x²+y², x],[x, 1]]` and `G = M(z)M(w)⁻¹`: `det G = 1`, `tr G = 2 cosh d(z,w)`;
+`e^{±d}` are the roots of `λ² − (tr G)λ + det G`; `∑(λ − 1 − log λ) = 2 cosh d − 2`. For `γ ∈ SL(2,ℤ)`:
+`tr(M(z)M(γz)⁻¹) − 2 = t² − 4 + (c(x²+y²) + (d−a)x − b)²/y²`, so `≥ t² − 4`, `≥ 5` if `|t| > 2`, `= 5` at `(2 1;1 1)`, `i`.
+
+**Outline.** `M(w)⁻¹` is written explicitly (`Matrix.inv_eq_right_inv`); the trace is
+`(|z|² − 2xx' + |w|²)/(yy') = 2 + |z − w|²/(yy')`, which is `2 cosh d` by `UpperHalfPlane.cosh_dist`.
+The change of basis is `ModularSystole.cosh_dist_smul` multiplied by 2. No matrix logarithm.
+
+**Why.** The owner asked (21 Nov 2026) for an exact counterpart of Bianconi's *Gravity from entropy* in
+the number-theoretic setting. Her emergent cosmological term is `(1/6β) Tr_F(G − I − ln G)` (eq. 19 of
+arXiv:2610.34496); this is that functional on two flat lattice metrics. Chain to L-functions (classical,
+not formalised): min entropy `= t² − 4 = D`; translation length `ℓ = 2 log ε_t`; Dirichlet:
+`L(1, χ_D) = 2h log ε_D/√D`. For `t = 3`: `L(1, χ₅) = 2 log φ/√5 = ℓ/(2√S)` with `ℓ = 4 log φ`, `S = 5`.
+This is a toy evaluation of her functional, not a statement about her theory of gravity.
