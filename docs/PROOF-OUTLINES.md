@@ -3042,3 +3042,15 @@ representations; several generations; a right-handed neutrino.
 `a + 1`: cast to `ZMod 4`; the sum of squares is 0 there, and `decide` gives `2x = 2y = 2z = 0` in `ZMod 4`,
 i.e. `x, y, z` even; write `x = 2x'` etc. and cancel 4. The converse (Legendre–Gauss) is not attempted; Mathlib
 has two and four squares but not three (checked `Mathlib/NumberTheory`, 21 Nov 2026).
+
+## Hypercharge with N colours (`Workshop/Hypercharge`, 21 Nov 2026)
+
+**Statement.** For `N ≥ 1` and rational `q, u, d, l, e`: `2q + u + d = 0`, `Nq + l = 0`,
+`2Nq³ + Nu³ + Nd³ + 2l³ + e³ = 0` hold exactly when `q = l = e = 0, d = −u`, or
+`{u, d} = {(N − 1)q, −(N + 1)q}`, `l = −Nq`, `e = 2Nq`; and they imply `2Nq + Nu + Nd + 2l + e = 0`.
+
+**Outline.** Same three steps as `N = 3`. (1) `ring`: with `l = −Nq`, `d = −2q − u` the cubic is
+`e³ + (u + (1 − N)q)³ − (u + (N + 1)q)³` (`cubic_eq_colours`). (2) Mathlib's Fermat for cubes over ℚ:
+one of the three cubes is zero. (3) Cubing is injective on ℚ: `e = 0` forces `2Nq = 0`, so `q = 0`
+(here `N ≠ 0` is used); the other two cases give `e³ = (2Nq)³`. Found during the adversarial review of
+note 06 (21 Nov 2026): the exponent 3 is the triangle diagram's, not SU(3)'s.
