@@ -3033,3 +3033,12 @@ correspondence with hyperbolic conjugacy classes; the reciprocal structure of th
 
 **Not proved** `[note 06; not on the roadmap]`: the derivation of the anomaly conditions from the
 representations; several generations; a right-handed neutrino.
+
+## SilentShells (`Workshop/SilentShells`, 21 Nov 2026)
+
+**Statement.** `x² + y² + z² ≠ 4^a (8b + 7)` over ℤ; the shell of that squared radius in ℤ³ is empty.
+
+**Outline.** Induction on `a`. `a = 0`: cast to `ZMod 8`, where `decide` shows three squares never sum to 7.
+`a + 1`: cast to `ZMod 4`; the sum of squares is 0 there, and `decide` gives `2x = 2y = 2z = 0` in `ZMod 4`,
+i.e. `x, y, z` even; write `x = 2x'` etc. and cancel 4. The converse (Legendre–Gauss) is not attempted; Mathlib
+has two and four squares but not three (checked `Mathlib/NumberTheory`, 21 Nov 2026).

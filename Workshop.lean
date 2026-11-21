@@ -10,3 +10,4 @@ public import Workshop.ModularSystole.Basic
 public import Workshop.ModularSystole.Solution
 public import Workshop.Hypercharge.Basic
 public import Workshop.Hypercharge.Solution
+public import Workshop.SilentShells.Solution
