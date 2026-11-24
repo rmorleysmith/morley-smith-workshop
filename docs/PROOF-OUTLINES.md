@@ -3105,3 +3105,20 @@ Statement. For `ad − bc = 1`: `a² + b² + c² + d² − 2 = (a − d)² + (b 
 
 Not proved: the count `r₂(n) r₂(n + 4)` (halved for odd `n`) of matrices with value `n`
 [not on the roadmap]; anything about Lorentz transformations [not on the roadmap].
+
+### S41 stage 2a. The Epstein zeta function of any lattice: continuation, functional equation, residue (`tau-track/TauTrack/S41/EpsteinFE.lean`, 24 Nov 2026)
+
+Statement. For a full lattice `L` in the mixed space of a number field of degree `n` (every Euclidean
+lattice of rank `n` is one), `Z_L(s) = ∑′ ‖x‖^{−2s}` continues to `ℂ` holomorphically away from `n/2`,
+`Λ_L(n/2 − s) = covol(L)⁻¹ Λ_{L^∨}(s)` with `Λ_L = π^{−s}Γ(s)Z_L`, and the residue at `n/2` is
+`π^{n/2}/(Γ(n/2) covol(L))`.
+
+1. **Pair** (`epsteinFEPair`): `f = θ_L`, `g = θ_{L^∨}` on the diagonal; `f(1/x) = covol⁻¹ x^{n/2} g(x)`
+   is TauCeti's `latticeTheta_inv` with `archNorm(1/x, …, 1/x) = x^{−n}` (`∑ mult w = n`); decay from
+   `exists_norm_latticeTheta_sub_one_le` and `isLittleO_exp_neg_mul_rpow_atTop`.
+2. **Mellin** (`completedEpstein_eq`): Mathlib's `WeakFEPair.hasMellin` against TauCeti's
+   `radialMellin_eq_epsteinZeta`.
+3. **Symmetry** (`epsteinFEPair_symm`): `congr 1` on the structure; biduality and `covol(L^∨) = covol(L)⁻¹`.
+4. **Continuation and residue** (`epsteinCont`, `tendsto_epsteinCont_residue`): write
+   `Z = π^s(Λ₀/Γ − 1/Γ(s+1) − ε/((k − s)Γ))`, entire except at `k = n/2` because `1/Γ` is entire;
+   `(s − k)Z(s)` agrees off `k` with a continuous function whose value at `k` is `π^k ε/Γ(k)`.
