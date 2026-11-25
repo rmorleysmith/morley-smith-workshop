@@ -86,6 +86,17 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S42 stage 5(c): `E₈ ⊕ E₈` against `D₁₆⁺` (25 Nov 2026, `scripts/numerics/e8e8_d16.py`)
+
+Standard library, under a second, exact, asserting. Record: `docs/S42-PROGRESS.md`, "Stage 5(c)".
+- Degree 1: both theta series are `E₄² = 1 + 480q + 61920q² + 1050240q³ + …` (norms `≤ 20`).
+- Degree 2 on roots: inner products `−2..2` occur `480, 26880, 175680, 26880, 480` times in both.
+- Degree 3 on roots: all 49 Gram matrices of root triples have equal counts.
+- Degree 4 on roots, `r_4` at the Cartan matrices `A₁⁴, A₂A₁², A₂², A₃A₁, A₄, D₄`: `E₈ ⊕ E₈`
+  `9064742400, 1799884800, 399974400, 203212800, 11612160, 7257600`; `D₁₆⁺` `8858304000, 1861816320,
+  369008640, 192890880, 16773120, 2096640`; differences `5160960·(40, −12, 6, 2, −1, 1)`. The `A₁⁴`
+  values are those of Dalla Piazza–Girola–Cacciatori, Table 1.
+
 ## S42 stage 5(a): the Siegel tower of `ℤ[i]` and `ℤ[ρ]` (25 Nov 2026, `scripts/numerics/siegel_tower_gauss.py`)
 
 Standard library, under a second, exact, asserting. Record: `docs/S42-PROGRESS.md`, "Stage 5(a)".

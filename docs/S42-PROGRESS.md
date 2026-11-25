@@ -23,7 +23,7 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 4. Periods: 42 critical values of six Hecke L-functions of `ℚ(i)` as `r·πᵐ(ϖ/π)^{k−1}`, `r ∈ ℚ`; Kronecker's limit formula and Chowla–Selberg at `z = i`; Deligne's conjecture for `T` stated; gamma factors from Hodge numbers | **done 25 Nov 2026** (script only; no Lean in this stage) | scripts/numerics/lemniscate_periods.py | see git log |
 | 5(a). The Siegel tower of `ℤ[i]` and `ℤ[ρ]`: the degree-two identity, `Φ`, degree three, the Koecher–Maass series `= ζ(2s)ζ(2s − 1)` split by conductor into `ψ_K(f)f^{−2s}ζ_K(2s)` | **done 25 Nov 2026** | scripts/numerics/siegel_tower_gauss.py | see git log |
 | 5(b). Lean: the bijection `(α, β) ↦ (α, αβ̄)`; `r_2(a b; b c) = #{α : Nα = a, α ∣ b + di} + #{α ∣ b − di}`; `Φ`; the link to `Siegel.repNumber` of `gaussLat` | **done 25 Nov 2026** | tau-track/TauTrack/S42/SiegelGauss.lean | see git log |
-| 5(c). Statement with source: `E₈ ⊕ E₈` and `D₁₆⁺` in degrees ≤ 3 and 4 | not started | | |
+| 5(c). `E₈ ⊕ E₈` and `D₁₆⁺`: equal in degree ≤ 3, differ in degree 4 by the Schottky form (stated with sources); root-tuple counts in degrees 1–4 | **done 25 Nov 2026** | scripts/numerics/e8e8_d16.py | see git log |
 | 6. Characters, Jacobi sums and Pham's polyhedron for the Fermat quartic | not started | | |
 | 7. Gluing: `NS ⊕ T ⊂ H²`, integral Hodge classes in `T ⊗ T`, the flux constant | not started | | |
 | 8. The Fermat quartic fourfold explained | not started | | |
@@ -1135,7 +1135,96 @@ instance `α = 2 + i`, `γ = 3 + 4i`, `γ/α = 2 + i`, `β = 2 − i`: indeed `N
 determinant). The bijection says that a pair of lattice vectors is fixed by its first vector and this
 complex "interaction", provided the first vector divides it: a selection rule.
 
+## Stage 5(c): `E₈ ⊕ E₈` and `D₁₆⁺` part in degree 4 (statement and script, 25 Nov 2026)
+
+`scripts/numerics/e8e8_d16.py`: standard library, under a second, exact, exits 0. Results 1–4 are
+`[script]`; the statement is graded source by source.
+
+### Definitions
+- A lattice `L ⊂ ℝⁿ` is **even** if every `x·x` is even and **unimodular** (self-dual) if `L = L^∨`
+  (covolume 1). In rank 16 there are exactly two even unimodular lattices `[memory]`:
+  `E₈ ⊕ E₈`, and `D₁₆⁺ = D₁₆ ∪ (D₁₆ + (½, …, ½))` with `D₁₆ = {x ∈ ℤ¹⁶ : ∑xᵢ even}`.
+- A **root** is a lattice vector of norm 2. Both lattices have 480 roots; those of `D₁₆⁺` are the
+  `±eᵢ ± eⱼ`, since its glue vectors `(±½)¹⁶` have norm 4.
+- `θ_L^{(g)}` is the Siegel theta series of degree `g` (stage 5(a)); for even unimodular `L` of rank `2k`
+  it is a Siegel modular form of weight `k` for `Sp_{2g}(ℤ)` (our `Siegel/ThetaModular.lean` `[Lean]`).
+  Here `k = 8`. Its coefficient at `T` is `r_g(T)`, the number of ordered `g`-tuples with Gram matrix `T`
+  (`Siegel/ThetaCoeff.lean` `[Lean]`).
+- A **cusp form** is a modular form killed by Siegel's `Φ`. The **Schottky form** `J` is a cusp form of
+  degree 4 and weight 8 that vanishes on the locus of Jacobians of curves of genus 4 (Schottky 1888;
+  the solution of the Schottky problem in genus 4).
+
+### Statement and its sources
+**The degree-`g` theta series of `E₈ ⊕ E₈` and `D₁₆⁺` are equal for `g ≤ 3`; for `g = 4` their difference
+is a non-zero multiple of the Schottky form `J`.**
+- Degree 4: `J = θ⁽⁴⁾_{E₈⊕E₈} − θ⁽⁴⁾_{D₁₆⁺}` up to a non-zero constant (Igusa 1981). `[source]`, SECONDARY:
+  Oura–Poor–Salvati Manni–Yuen, arXiv:0811.2259 (Math. Ann.), read verbatim, define
+  `J^{(g)} = θ^{(g)}_{E₈⊕E₈} − θ^{(g)}_{D₁₆⁺}` and say that at `g = 4` it is the Schottky form; Wikipedia
+  ("Schottky form") attributes the identity to Igusa, *Schottky's invariant and quadratic forms*,
+  Christoffel Symposium, Birkhäuser 1981, 352–362 (not read).
+- The cusp forms of degree 4 and weight 8 form a space of dimension 1, spanned by `J` (Poor–Yuen,
+  Bull. Austral. Math. Soc. 54 (1996) 309–315). `[source]`, SECONDARY (Wikipedia; paper not read).
+- Degrees `≤ 3`: equality, with the work of Witt (1941) and Kneser (1967) and Igusa's degree-3 case
+  `[memory]` for the attributions; Oura et al. state it in a part of the text that was not read verbatim.
+  The structural reason `[memory]`: the space of Siegel modular forms of weight 8 for `Sp_{2g}(ℤ)` has
+  dimension 1 for `g ≤ 3` (the Eisenstein series), and two theta series with constant term 1 in a
+  one-dimensional space are equal. In degree 4 the space has dimension 2 (Eisenstein series and `J`);
+  the difference has `Φ`-image the degree-3 difference, which is 0, so it is a cusp form, hence a
+  multiple of `J`.
+
+### Results (`[script]`)
+1. **Degree 1**: `θ_{E₈⊕E₈} = θ_{D₁₆⁺} = E₄² = 1 + 480q + 61920q² + 1050240q³ + …`, up to norm 20, from
+   `θ_{E₈} = (θ₂⁸ + θ₃⁸ + θ₄⁸)/2`, `θ_{D₁₆⁺} = (θ₂¹⁶ + θ₃¹⁶ + θ₄¹⁶)/2`.
+2. **Degree 2 on roots**: pairs of roots with inner product `−2, −1, 0, 1, 2`: `480, 26880, 175680, 26880, 480`
+   in both.
+3. **Degree 3 on roots**: all 49 Gram matrices of root triples have the same number of triples in both
+   lattices (`480³` triples in all; the count with the first root fixed is the same for five choices of
+   that root, as transitivity of the automorphism groups on roots requires).
+4. **Degree 4 on roots**: `r_4(T)` for `T` the Cartan matrices of the rank-4 root systems:
+
+   | `T` | `E₈ ⊕ E₈` | `D₁₆⁺` | difference | difference / 5160960 |
+   |---|---|---|---|---|
+   | `A₁⁴` | 9,064,742,400 | 8,858,304,000 | 206,438,400 | 40 |
+   | `A₂A₁²` | 1,799,884,800 | 1,861,816,320 | −61,931,520 | −12 |
+   | `A₂²` | 399,974,400 | 369,008,640 | 30,965,760 | 6 |
+   | `A₃A₁` | 203,212,800 | 192,890,880 | 10,321,920 | 2 |
+   | `A₄` | 11,612,160 | 16,773,120 | −5,160,960 | −1 |
+   | `D₄` | 7,257,600 | 2,096,640 | 5,160,960 | 1 |
+
+   The `A₁⁴` row reproduces Table 1 of Dalla Piazza–Girola–Cacciatori (arXiv:1009.4133, JHEP 11 (2010)
+   082; column `(2,2,2,2,0)`) exactly `[source]` (read through the HTML version). Every difference is a
+   multiple of `5160960 = 2¹⁰·7!`, in the ratios `40 : −12 : 6 : 2 : −1 : 1`. By the statement, these are
+   ratios of Fourier coefficients of `J`; the smallest determinant among the six is that of `D₄`
+   (`det = 4`), where the difference is `±1` unit.
+
+### Worked example: four orthogonal roots
+In `E₈ ⊕ E₈`, fix a root `x₁` in the first `E₈`. The roots orthogonal to it are the 126 roots of an `E₇`
+in the same `E₈` and all 240 roots of the other: 366. In `D₁₆⁺`, take `x₁ = e₁ + e₂`: the roots
+orthogonal to it are `±(e₁ − e₂)` and the `±eᵢ ± eⱼ` with `i, j ≥ 3`, `2 + 364 = 366`. Same number: this is
+degree 2. Going on, `E₈ ⊕ E₈` has `9064742400/480 = 18884880` ordered triples of further mutually
+orthogonal roots, `D₁₆⁺` has `18454800`; the counts first part at four vectors.
+
+### Physical reading (analogy, with one real link)
+`E₈ ⊕ E₈` and `D₁₆⁺` are the gauge lattices of the two heterotic strings (`E₈ × E₈` and
+`Spin(32)/ℤ₂`) `[memory]`. The degree-`g` theta series is the lattice part of the genus-`g` partition
+function of the 16 chiral bosons (Dalla Piazza et al. and arXiv:2112.05168 treat it so `[source]`,
+SECONDARY, abstract level). So the two theories have the same lattice partition function on every
+surface of genus `≤ 3`, and a genus-4 surface can tell them apart, at a cost measured by the Schottky
+form, which vanishes on Jacobians: the difference lives off the locus of actual Riemann surfaces.
+For our thread this is the opposite of stage 5(a)(C): a rank-2 lattice is exhausted at degree 2; these
+rank-16 lattices first part at degree 4. The tower sees more than any one level.
+
+### Not done in 5(c)
+Lean (the counts are too large for `decide`; a Lean proof of equality in degree `≤ 3` needs the
+dimension of `M_8(Sp_{2g}(ℤ))`). The coefficient of `J` itself in Igusa's normalisation. Vectors of norm
+`> 2` in degrees 3 and 4.
+
 ## Reusable components
+`scripts/numerics/e8e8_d16.py` (stage 5(c)): `e8_roots`, the roots of `E₈ ⊕ E₈` and `D₁₆⁺` in doubled
+coordinates, `masks` (bitsets of roots by inner product), `triples_from`, `count4` (ordered root
+4-tuples with a given Gram matrix), `theta_series`, `power` (theta functions `θ₂, θ₃, θ₄` as
+`q^{1/4}`-series).
+
 `tau-track/TauTrack/S42/SiegelGauss.lean` (stage 5(b)): `gaussInt_norm_eq`, `re_mul_star`,
 `finite_norm_eq` (finitely many Gaussian integers of a given norm), `pairSet`, `divSet`, `pairDiv`,
 `ne_zero_of_norm_pos`, `bijOn_pairDiv`, `mem_gamma_iff`, `divSet_eq_empty`, `pairSet_eq_empty`,
@@ -1259,6 +1348,10 @@ PRIMARY = the paper's own text or abstract was read. SECONDARY = stated by a lat
 | Degree 2, weight 1 Siegel forms are theta series | R. Weissauer, Math. Z. 210 (1992) 91–96; Raum–Ryan–Skoruppa–Tornaría, arXiv:1205.6255, eq. (9); Ibukiyama–Skoruppa, Abh. Math. Sem. Hamburg 77 (2007) 229–235 | SECONDARY |
 | Hodge conjecture for `X × X` (S41) | N. Buskin, arXiv:1510.02852; Ramón-Marí (through Buskin's abstract) | SECONDARY |
 | RH and Dirichlet GRH, formal proof | Lean FRO and Mathlib Initiative, statement of 21 Nov 2026, leanprover-community.github.io/blog/posts/riemann-hypothesis/ | PRIMARY |
+
+| Schottky form `= θ⁽⁴⁾_{E₈⊕E₈} − θ⁽⁴⁾_{D₁₆⁺}` (stage 5(c)) | Oura–Poor–Salvati Manni–Yuen, *Modular forms of weight 8 for Γ_g(1,2)*, arXiv:0811.2259 (Math. Ann.); J.-I. Igusa, *Schottky's invariant and quadratic forms*, Christoffel Symposium, Birkhäuser 1981, 352–362 (not read); Wikipedia, "Schottky form" | SECONDARY |
+| `dim S_8(Sp_8(ℤ)) = 1` | C. Poor, D. S. Yuen, Bull. Austral. Math. Soc. 54 (1996) 309–315 (through Wikipedia) | SECONDARY |
+| `r_4(A₁⁴)` of `E₈ ⊕ E₈` and `D₁₆⁺` | Dalla Piazza, Girola, Cacciatori, arXiv:1009.4133, JHEP 11 (2010) 082, Table 1 (HTML version read) | PRIMARY (and reproduced by script) |
 
 Still `[memory]`: Milnor's "join" description; Koecher–Maass series for theta series of binary forms;
 Gauss's articles on representation of forms by forms (headings seen, text not read).
