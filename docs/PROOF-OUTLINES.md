@@ -3170,3 +3170,15 @@ extended by `0`) is multiplicative, trivial on units, `α²` on `α ≡ 1 (mod 2
 4. **Coefficients** (`psiCoeff_eq_zero`): for even `n`, `a² + b² ≡ 0 (mod 2)` gives `a ≡ b` and `λ = 0`; for
    `n ≡ 3 (mod 4)` there are no pairs, `a² + b² ≢ 3 (mod 4)` (`decide` in `ZMod 4`).
 5. **Ideals** (`HeckeCharacterPID.onIdeal_mul`): unit-invariance gives `ψ(gen(IJ)) = ψ(gen I · gen J)`.
+
+### S41 stage 4a. Pole counting for products of Dirichlet L-functions; `NS ⊗ NS` of the Fermat quartic (`PoleCount.lean`, `FermatQuartic.lean`, 25 Nov 2026)
+
+Statement. `∏_{i∈S} L(s, χ_i)` has a pole of order exactly `#{i : χ_i = 1}` at `s = 1`; for pairs the order
+is `∑_i #{j : χ′_j = χ̄_i}`. For the 20 characters of `NS(X)` (`1⁵, χ₋₄³, χ₈⁶, χ₋₈⁶`) the order is 106.
+
+1. **Order** (`HasPoleOfOrder.unique`): if `k < l`, `(s − s₀)^l F = (s − s₀)^{l−k}·(s − s₀)^k F → 0·c = 0`.
+2. **Split** (`hasPoleOfOrder_prod_LFunction`): `(s−1)^k ∏_S L = ∏_{χ_i=1}((s−1)L(s, 1_N)) · ∏_{χ_i≠1} L`;
+   the first tends to `(∏_{p∣N}(1 − p⁻¹))^k ≠ 0`, the second to `∏ L(1, χ_i) ≠ 0` (Mathlib).
+3. **Pairs**: apply 2 to `S × T` and count the trivial products fibrewise (`χ_iχ′_j = 1 ↔ χ′_j = χ_i⁻¹`).
+4. **Instance**: `χ₋₄ := χ₈χ₋₈`; quadratic, separated by values at `3, 5`, so `χ_aχ_b = 1 ↔ a = b`;
+   the count `5² + 3² + 6² + 6² = 106` by `decide`; shift `s ↦ s − 2` moves the pole to `s = 3`.

@@ -8,12 +8,21 @@
 | 2b. Instance ℤ[i] ↦ 4ζ(s)L(s, χ₋₄) = 4ζ_{ℚ(i)}(s), covol 1, residue π (Lean) | **done 25 Nov 2026** | tau-track/TauTrack/S41/GaussianFlux.lean; reusable lemmas added to EpsteinFE.lean | see git log |
 | 2c. Scaling Z_{aL}(s) = (a²)^{−s} Z_L(s), continuation, residue; flux lattice √c·ℤ[i] (½∫G∧G = c(c₁² + c₂²)), residue π/c (Lean) | **done 25 Nov 2026** | EpsteinFE.lean (scaling), GaussianFlux.lean (flux lattice) | see git log |
 | 3. Hecke characters of K: `HeckeCharacterPID` (Lean); ψ of η(4z)⁶ (Lean + numerics) | **done 25 Nov 2026** | tau-track/TauTrack/S41/HeckePID.lean, GaussianHecke.lean; scripts/numerics/hecke_psi_eta4.py | see git log |
-| 4. Pole counting; T⊗T Euler factors | next | | |
+| 4a. Pole counting for ∏ L(s, χ_i) and for pairs (Lean); instance NS ⊗ NS: order 106 at s = 3 | **done 25 Nov 2026** | tau-track/TauTrack/S41/PoleCount.lean, FermatQuartic.lean | see git log |
+| 4b. T⊗T = L(ψ², s)ζ(s−2)L(χ₋₄, s−2) as Euler factors at every odd p (numeric p < 2000; Lean algebra) | next | | |
 | 5. Table 109 / 212 / 404 | pending | | |
 | 6. Λ², Sp(4) → SO(3,3) | pending | | |
 | 7. Rankin–Selberg statements | pending | | |
 
 ## Results so far
+- Stage 4a: `HasPoleOfOrder F s₀ k` ((s − s₀)^k F → c ≠ 0; the order is unique). For Dirichlet
+  characters mod `N`, `∏_{i∈S} L(s, χ_i)` has a pole of order exactly `#{i : χ_i = 1}` at `s = 1`
+  (Mathlib's `LFunctionTrivChar_residue_one` and `LFunction_apply_one_ne_zero`); for pairs the order
+  is `∑_i #{j : χ′_j = χ̄_i}` = `∑_χ m_χ m′_χ̄`. Instance: the four characters `1, χ₋₄ = χ₈χ₋₈, χ₈, χ₋₈`
+  mod 8 are quadratic and distinct (values at 3 and 5), so for NS = 5·1 ⊕ 3χ₋₄ ⊕ 6χ₈ ⊕ 6χ₋₈ the pairs
+  with χχ′ = 1 number 5² + 3² + 6² + 6² = 106 (`decide`), and `∏_{i,j} L(s − 2, χ_iχ_j)` has a pole of
+  order 106 at s = 3. No `sorry`. The pole order is our own `HasPoleOfOrder`, not Mathlib's
+  `meromorphicOrderAt` (link not made).
 - Stage 3: ψ(a + bi) = λ(a + bi)(a + bi)², λ = 1 (a odd, b even), −1 (a even, b odd), 0 (a ≡ b mod 2), is
   a Hecke character of ℚ(i) of modulus (2) and infinity type z² (Lean `psiGauss`: multiplicative,
   trivial on units, α² on α ≡ 1 mod 2, zero off the units mod 2). Lean also: ψ(ᾱ) = conj ψ(α);
@@ -66,6 +75,11 @@
   to a multiplicative function on ideals of a PID).
 - `psiGauss`, `gaussSign`, `psiGauss_star`, `psiGauss_add_star`, `psiCoeff`, `psiCoeff_eq_zero`
   (`GaussianHecke.lean`): the character of η(4z)⁶. `hecke_psi_eta4.py`: theta series of ψ = η(4z)⁶.
+- `HasPoleOfOrder`, `HasPoleOfOrder.unique`, `HasPoleOfOrder.comp_sub`,
+  `hasPoleOfOrder_prod_LFunction`, `hasPoleOfOrder_prod_pairs` (`PoleCount.lean`): pole orders of
+  products of Dirichlet L-functions at `s = 1`.
+- `chi8`, `chiM8`, `chiM4`, `nsChars`, `nsChars_mul_eq_one_iff`, `nsChar`, `card_nsPairs`,
+  `hasPoleOfOrder_nsTensor_shift` (`FermatQuartic.lean`): the Fermat-quartic instance (106).
 - `fermat_quartic_ns.py`: exact `rank_and_basis`, `solve` over ℚ; Galois trace on a lattice spanned by
   permuted curves (trace of the permutation in a basis of the span) — reusable for any surface whose NS
   is spanned by Galois-permuted curves.
@@ -79,6 +93,12 @@
   Jacobi's triple product or the modularity of the theta series of ψ; neither is in Mathlib or TauCeti.
 
 ## Library searches
+- Stage 4a (25 Nov 2026). Mathlib: `DirichletCharacter.LFunction_apply_one_ne_zero` (Nonvanishing.lean),
+  `LFunctionTrivChar_residue_one` (residue `∏_{p∣N}(1 − p⁻¹)`), `differentiable_LFunction`,
+  `riemannZeta_residue_one`, `ZMod.χ₈`, `ZMod.χ₈'`, `isQuadratic_χ₈`, `MulChar.IsQuadratic.comp`,
+  `IsQuadratic.sq_eq_one`, `tendsto_finsetProd`; `meromorphicOrderAt` exists but was not used. TauCeti:
+  no pole-counting lemma for products (grep `primeFactors`/`residue` in `LFunctions/`). CFSG, Stacks,
+  Weil: not relevant.
 - Stage 3 (25 Nov 2026). TauCeti: `Global/HeckeCharacter/` (idelic `HeckeCharacter K :=
   ContinuousMonoidHom (IdeleClassGroup) ℂˣ`, `idealCharacter`, `IsAlgebraic`, `infinityType`,
   `conductor` for finite order, `ofDirichletCharacter`); no construction from ideal data, no CM forms.
