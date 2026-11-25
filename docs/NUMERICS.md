@@ -86,6 +86,19 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S45 stage 4: the critical points, upstairs and on the modular curve (25 Nov 2026, `scripts/numerics/systole_critical.py`)
+
+Standard library, about 90 seconds, asserting. Sign changes of `sys − sys(p)` on small hyperbolic circles about `p`
+(2 at a regular point, 4 at a saddle, 0 at an extremum):
+- upstairs: 4 at i, 0 at ρ (all lower), 2 at 400 random points of the fundamental domain (interior, open arc,
+  vertical sides). Off the arc the radius is `min(0.05, (|τ| − 1)/(4 Im τ))`; a first run with a fixed radius
+  failed 0.03 from the arc, where the circle crossed the corner line;
+- on the modular curve (quotient chart): S acts as `z ↦ −z` at i (exact), ST as a rotation by `2π/3` at ρ; on the
+  quotient circle the count is 2 at i (regular) and 0 at ρ (maximum);
+- orbifold count `1 − 1/2 + 1/3 = 5/6 = 1 − area/2π`, with the area `π/3` re-computed by quadrature (`10⁻⁹`);
+  coarse count `1 + 1 = 2 = χ(S²)`;
+- grid (step 0.01, 21 208 points): no local minimum; larger neighbours everywhere except at the two corners.
+
 ## S45 stage 3: the saddle at i (25 Nov 2026, `scripts/numerics/systole_saddle.py`)
 
 Standard library, 0.3 seconds, asserting. Lengths `ℓ_(m,n) = |m + nτ|²/Im τ`, hyperbolic metric `g`.

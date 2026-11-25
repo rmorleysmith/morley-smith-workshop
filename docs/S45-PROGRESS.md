@@ -19,9 +19,9 @@ pinching that produces products and the cusp, seen in its simplest case.
 | 0(b) | Sources read and graded | done 25 Nov 2026 | `a0deb10` |
 | 1 | `sys = 1/Im τ` on the fundamental domain; invariance (Lean) | done 25 Nov 2026 | `f0a0289` |
 | 2 | The maximum at ρ, `γ₂ = 2/√3` (Lean) | done 25 Nov 2026 | `db0caf4` |
-| 3 | The saddle at i (Lean + script) | done 25 Nov 2026 | this commit |
-| 4 | No other critical points | next | |
-| 5 | The squeeze to the cusp | pending | |
+| 3 | The saddle at i (Lean + script) | done 25 Nov 2026 | `ab8606c` |
+| 4 | No other critical points (Lean + script) | done 25 Nov 2026 | this commit |
+| 5 | The squeeze to the cusp | next | |
 | 6 | Genus 2 and beyond (statements) | pending | |
 | 7 | Dictionary and outlines | pending | |
 
@@ -42,6 +42,8 @@ pinching that produces products and the cusp, seen in its simplest case.
 | i is neither a local maximum nor a local minimum; ρ is a local maximum | `not_isLocalMax_sys_I`, `not_isLocalMin_sys_I`, `isLocalMax_sys_rho` | same | `[Lean]` |
 | Ties: `±1, ±i` at i; `±1, ±ρ, ±(1 + ρ)` at ρ; `±1` in the interior of `𝒟`; `±1, ±τ` on the open arc | `lengthSq_I_eq_one_iff`, `lengthSq_rho_eq_iff`, `normSq_eq_one_of_mem_fdo`, `normSq_eq_one_of_arc` | same | `[Lean]` |
 | `Hess ℓ = ℓ·g`; tying gradients, rank 1 at i and 2 at ρ; both geodesics at distance `|s|` from i | `systole_saddle.py` | `scripts/numerics/` | `[script]` |
+| No local minimum anywhere; local maximum exactly on the orbit of ρ; extrema are `SL(2, ℤ)`-invariant | `not_isLocalMin_sys`, `isLocalMax_sys_iff`, `frequently_lt_sys`, `isLocalMax_smul_iff`, `isLocalMin_smul_iff` | `TauTrack/S44/Systole/Extrema.lean` | `[Lean]` |
+| Regular everywhere except i (saddle) and ρ (max) upstairs; on the modular curve i is regular; orbifold count `5/6`, coarse count `2` | `systole_critical.py` | `scripts/numerics/` | `[script]` |
 
 ## Open problems
 
@@ -366,3 +368,80 @@ curves are built from the lines of slope `0, ∞, 1, i` through these vectors.
 `UpperHalfPlane.I_re`, `I_im`, `coe_I`. Failures fixed on the way: `I` was ambiguous with both `Complex` and
 `UpperHalfPlane` open; `simp` turned the real casts in `arc` into complex `sinh`/`cosh` (`arc` is now built with
 `Complex.mk`); one `linear_combination` coefficient. Full `lake build` passes (22 487 jobs).
+
+## Stage 4: no other critical points, and what happens on the quotient (25 Nov 2026)
+
+**Definitions.**
+- *Topologically regular point* (Morse 1959, stage 0(b)). `f` is regular at `p` if near `p` it is a coordinate
+  function in some continuous chart. On a surface this can be seen on small circles around `p`: `f − f(p)`
+  changes sign exactly twice. At a non-degenerate saddle it changes sign four times (`+ − + −`), and at a local
+  maximum or minimum it never does.
+- *Orbifold point, stabiliser.* A point fixed by a nontrivial element of `PSL(2, ℤ)`. At i the stabiliser is
+  `{1, S}`, of order 2, and acts as a half-turn `z ↦ −z` about i. At ρ it is `{1, ST, (ST)²}`, of order 3, and acts
+  as a third of a turn.
+- *Coarse modular curve.* The quotient `ℍ/PSL(2, ℤ)` as a plain surface (the j-line), compactified by one point for
+  the cusp. Near i its coordinate is `w = z²`; near ρ it is `z³`.
+- *Orbifold Euler characteristic.* The Euler characteristic with each orbifold point counted with weight
+  `1/(order of its stabiliser)`.
+
+**Result.**
+- `[Lean]` (`TauTrack/S44/Systole/Extrema.lean`, no `sorry`, standard axioms only):
+  - `not_isLocalMin_sys`: **the systole has no local minimum anywhere in ℍ.** Moving straight up from any point
+    of `𝒟` stays in `𝒟` and lowers `sys = 1/Im`.
+  - `isLocalMax_sys_iff`: **its local maxima are exactly the orbit of ρ.** From any other point of `𝒟`, a short
+    path `t ↦ (Re τ ± t) + i Im τ e^{−t²/(2 Im²)}` stays in `𝒟` and raises `sys`: sideways away from the centre,
+    or inward from the vertical sides, while dipping slightly.
+  - With stage 3, i is the only other point where `sys` is neither increasing nor decreasing in a monotone way.
+- `[script]` (`systole_critical.py`), **upstairs on ℍ**: the sign-change count is 4 at i (a saddle), 0 at ρ (a
+  maximum), and 2 at 400 random points of `𝒟`, on the arc, the vertical sides and the interior (all regular). So
+  the systole is a topological Morse function on ℍ with critical points exactly the orbits of i (index 1) and ρ
+  (index 2), as Akrout's theorem says for every genus (`[source, S]`).
+- `[script]`, **downstairs on the modular curve**: in the quotient coordinate `w = z²` at i, the four sign changes
+  pair up under `z ↦ −z` into two. **On the coarse modular curve the square torus is a regular point**, and only
+  the hexagonal torus (maximum) and the cusp (minimum, stage 5) remain:
+  - coarse count `1 + 1 = 2 = χ(sphere)`;
+  - orbifold count `1 − 1/2 + 1/3 = 5/6`. This equals both `2 − (1 − 1/2) − (1 − 1/3)` (a sphere with cone
+    points of orders 2 and 3) and `1 − area/2π` with `area(𝒟) = π/3` (Gauss–Bonnet, TauCeti's `volume_fd`).
+
+  This settles the count left open in stage 3's reading.
+
+**Worked example.** At `p = 0.3 + 1.5i`, an interior point with only one shortest pair `±1`, `sys = 1/Im τ` near
+`p`. On a small circle around `p` this is above `sys(p) = 2/3` on the lower half and below it on the upper half:
+two sign changes, so `p` is regular.
+
+At i, the circle shows four sign changes:
+- above, `sys` drops (`1/y < 1`);
+- below, it drops too (`τ` is shortest, `|τ|²/y < 1`);
+- left and right along the arc it rises (`cosh s > 1`).
+
+Now fold the circle in half by `z ↦ −z`, as the moduli space does: "above" and "below" become one arc, and "left"
+and "right" become another. That leaves two sign changes, so i is regular on the fold.
+
+**Reading.** This is the owner's "orbifold points", made precise in genus 1. The Hessian sees i as a saddle only
+on the cover ℍ, where the square torus is counted with its extra symmetry. On the moduli space itself, the
+symmetry `S` folds the saddle into a regular point. In Morse-theory terms the saddle at i is an artefact of the
+orbifold chart. What it records is the stabiliser `{1, S}`, which is the `1/2` in the orbifold Euler
+characteristic. Only ρ and the cusp are critical "for real".
+
+**Motif line.** Boundary row: with no local minimum anywhere, every downward path ends at the cusp. The pinch
+(stage 5) is the only place the systole can go to its infimum. **Four-curve key fact:** the extra symmetry of
+`E_i` (stabiliser `{1, S}`, the automorphism `i`) is the symmetry that gives the graph `Γ_i`, the fourth of S43's
+four curves. It is also what folds i from a saddle into a regular point downstairs.
+
+**Search record (Lean).** Mathlib: `IsLocalMax.comp_continuous`, `IsLocalMin.comp_continuous`,
+`continuous_const_smul` (`instContinuousGLSMul`), `sl_moeb`, `Real.add_one_le_exp`, `Real.one_le_exp`,
+`Real.exp_lt_exp`, `Frequently.and_eventually`, `Tendsto.frequently`. Failures fixed on the way:
+- a looping `simp` in `bend_zero`;
+- names that do not exist in this Mathlib: `Real.one_lt_exp`, `Real.exp_lt_one`, `mem_Ioi` (it is
+  `Set.mem_Ioi`);
+- the deprecations `Real.exp_nat_mul`, `if_pos` and `if_true`;
+- combining the local-max filter with the "frequently larger" statement.
+
+Full `lake build` passes (22 489 jobs).
+
+**Planned for stage 5** (from the owner's side session, 25 Nov 2026, relayed in chat). The Schottky form on block
+sums. With `E = E₈ ⊕ E₈` and `D = D₁₆⁺`, `siegelTheta_fromBlocks` gives `J(diag(Z_A, Z_B)) = J(Z_A) · Θ_D(Z_B)`
+whenever `Z_B` has genus `≤ 3`. So `J/f₄²` is unchanged by gluing on a block of genus `≤ 3`. The side session's
+throwaway runs (random period matrices, not Jacobians) showed this at genus 4, 5, 6, to relative error
+`1.6·10⁻¹³`. Block sums are the separating-pinch boundary: this is S45 stage 5's "separating pinch gives product
+Jacobians" in its exact form, and the theta-series counterpart of Chen's product rule for `sys_T`.

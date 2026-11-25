@@ -3750,3 +3750,26 @@ at `ρ`; only `±1` in the interior of `𝒟`; exactly `±1, ±τ` on the open a
    `m² + n² = 1` and `m² − mn + n² = 1` bound `|m|, |n| ≤ 1` (using `4(m² − mn + n²) = (2m − n)² + 3n²`), then
    `interval_cases`. In the interior of `𝒟`, `n ≠ 0` makes `|m + nτ|² > m² − |mn| + n² ≥ 1` strict (from
    `|τ| > 1`); on the open arc, `mn ≠ 0` makes `2mn Re τ > −|mn|` strict (from `|Re τ| < 1/2`).
+
+### S45 stage 4. No local minimum; a local maximum exactly on the orbit of ρ (`tau-track/TauTrack/S44/Systole/Extrema.lean`, 25 Nov 2026)
+
+Statement. `¬ IsLocalMin sys τ` for every `τ ∈ ℍ`; `IsLocalMax sys τ ↔ ∃ g, g • τ = ρ`.
+
+1. **Transport.** `z ↦ g • z` is continuous (`sl_moeb`, `continuous_const_smul` for `GL(2, ℝ)`), and
+   `sys ∘ (g • ·) = sys` (stage 1). `IsLocalMax.comp_continuous` moves a local extremum at `g • τ` back to `τ`;
+   apply it with `g⁻¹` for the converse.
+2. **Paths.** `bend τ σ c t = (Re τ + σt) + i Im τ e^{ct²}`, continuous (`Continuous.upperHalfPlaneMk`), equal to `τ`
+   at `t = 0`; only `t → 0⁺` is used (`𝓝[>] 0`).
+3. **No minimum.** Move `τ` into `𝒟`. Along `bend τ 0 1` (straight up) the point stays in `𝒟` (`|·|²` only grows,
+   since `e^{t²} ≥ 1`), and `sys = 1/(Im τ e^{t²}) < 1/Im τ` for `t > 0`. A local minimum would give
+   `sys τ ≤ sys(bend t)` for small `t > 0`: contradiction.
+4. **Larger values away from the corners.** For `w ∈ 𝒟` not a corner, take `c = −1/(2 (Im w)²)`, so that
+   `(Im w)² e^{2ct²} ≥ (Im w)² − t²` (`1 + u ≤ eᵘ`). Then `|bend|² ≥ |w|² + 2σ Re w · t`.
+   - If `|Re w| < 1/2`, take `σ = sign Re w`. Then `|bend|² ≥ |w|² ≥ 1`, and `|Re|` stays below `1/2` for small `t`.
+   - If `|Re w| = 1/2`, then `|w| > 1`, since the corners are excluded. Take `σ = −sign Re w`, moving inward. Then
+     `|bend|² ≥ |w|² − t ≥ 1` for `t < |w|² − 1`.
+
+   In both cases `Im` drops, so `sys` rises.
+5. **Maximum.** A local maximum at a non-corner of `𝒟` contradicts step 4
+   (`Frequently.and_eventually`). At a corner `|w| = 1`, `|Re w| = 1/2`, so `Im w = √3/2`, `sys = 2/√3`, and stage
+   2's equality case gives the orbit of ρ. Conversely ρ is a local maximum (stage 3), and step 1 transports it.
