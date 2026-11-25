@@ -86,6 +86,17 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S42 stage 6(b): Jacobi sums and the Fermat quartic (25 Nov 2026, `scripts/numerics/fermat_jacobi.py`)
+
+Standard library, exact in `ℤ[i]`, under a second, asserting, all odd `p < 200`. Record:
+`docs/S42-PROGRESS.md`, "Stage 6(b)".
+- `#X(𝔽_p) = 1 + p + p² + ∑_{21 a} j(a)` with exact Jacobi-sum terms, `|j(a)| = p` (`p ≡ 1 mod 4`);
+  `#X(𝔽_p) = (p + 1)²` (`p ≡ 3 mod 4`); against the point count.
+- `π = −χ(−1)J(χ, χ)` primary of norm `p`, `χ = (·/π)₄`; `j(1,1,1,1) = J(χ,χ)² = π² = ψ(π)`;
+  `j(1,1,1,1) + j(3,3,3,3) = a_p(η(4z)⁶)`.
+- Level 2: `j(a) ∈ p·{±1, ±i}`, sum `p(4 + 3χ₋₄ + 6χ₈ + 6χ₋₈)(p)`;
+  `#X(𝔽_p) = 1 + p² + p(5 + 3χ₋₄ + 6χ₈ + 6χ₋₈)(p) + a_p(η(4z)⁶)`. Example `#X(𝔽₁₃) = 128`.
+
 ## S42 stage 5(c): `E₈ ⊕ E₈` against `D₁₆⁺` (25 Nov 2026, `scripts/numerics/e8e8_d16.py`)
 
 Standard library, under a second, exact, asserting. Record: `docs/S42-PROGRESS.md`, "Stage 5(c)".

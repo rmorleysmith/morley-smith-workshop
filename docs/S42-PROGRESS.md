@@ -25,7 +25,7 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 5(b). Lean: the bijection `(α, β) ↦ (α, αβ̄)`; `r_2(a b; b c) = #{α : Nα = a, α ∣ b + di} + #{α ∣ b − di}`; `Φ`; the link to `Siegel.repNumber` of `gaussLat` | **done 25 Nov 2026** | tau-track/TauTrack/S42/SiegelGauss.lean | see git log |
 | 5(c). `E₈ ⊕ E₈` and `D₁₆⁺`: equal in degree ≤ 3, differ in degree 4 by the Schottky form (stated with sources); root-tuple counts in degrees 1–4 | **done 25 Nov 2026** | scripts/numerics/e8e8_d16.py | see git log |
 | 6(a). Lean (`decide`): the 21 characters of the Fermat quartic, levels 1/19/1, the action of `(ℤ/4)ˣ`, `T = {(1,1,1,1), (3,3,3,3)}`; in general `⟨−a⟩ = m − ⟨a⟩` | **done 25 Nov 2026** | tau-track/TauTrack/S42/FermatChars.lean, FermatQuarticChars.lean | see git log |
-| 6(b). Script: Jacobi sums and `#X(𝔽_p)`; `ψ(π)` (Weil) | not started | | |
+| 6(b). Script: `#X(𝔽_p)` from 21 exact Jacobi-sum terms; `j(1,1,1,1) = J(χ,χ)² = π² = ψ(π)`; the NS and `T` traces | **done 25 Nov 2026** | scripts/numerics/fermat_jacobi.py | see git log |
 | 6(c). Script: Pham's polyhedron, its homology, the period of the 2-form | not started | | |
 | 7. Gluing: `NS ⊕ T ⊂ H²`, integral Hodge classes in `T ⊗ T`, the flux constant | not started | | |
 | 8. The Fermat quartic fourfold explained | not started | | |
@@ -1280,7 +1280,68 @@ swaps `(p, q)` with `(q, p)` (result 1). The 19 neutral-sector states (level 2) 
 Galois "flavour" rotations and are all algebraic; the two charged states `(1,1,1,1)` and `(3,3,3,3)`
 are swapped by them and carry the transcendental part, the periods of stage 4.
 
+## Stage 6(b): Jacobi sums count the points of `X` and give `ψ` (script, 25 Nov 2026)
+
+`scripts/numerics/fermat_jacobi.py`: standard library, exact arithmetic in `ℤ[i]`, well under a second,
+exits 0, all odd `p < 200`. Results are `[script]` except where tagged.
+
+### Definitions
+- For `p ≡ 1 mod 4` fix a primitive root `g` mod `p` and the **quartic character** `χ` of `𝔽_p^×` with
+  `χ(g) = i`; its values lie in `ℤ[i]`. `χ^r` for `r ∈ ℤ/4`.
+- **Gauss sum** `g(χ^r) = ∑_t χ^r(t)e^{2πit/p}`; **Jacobi sum** `J(χ^r, χ^s) = ∑_{x+y=1} χ^r(x)χ^s(y)`.
+  They satisfy `g(χ^r)g(χ^s) = J(χ^r, χ^s)g(χ^{r+s})` if `r + s ≠ 0` and `g(χ^r)g(χ^{−r}) = χ^r(−1)p`
+  (Ireland–Rosen, ch. 8 `[memory]`).
+- A Gaussian integer `π` is **primary** if `π ≡ 1 mod (1 + i)³`; each prime `p ≡ 1 mod 4` has exactly
+  one primary prime factor in each conjugate pair. The **quartic residue symbol** `(x/π)₄` is the power
+  of `i` congruent to `x^{(p−1)/4}` mod `π`.
+- `ψ(α) = λ(α)α²` is the Hecke character (Grössencharakter) of `η(4z)⁶` (S41 stage 3; stage 3(a)).
+
+### Results
+A. **Weil's formula** (Weil 1949 `[memory]`): for `p ≡ 1 mod 4`
+
+   `#X(𝔽_p) = 1 + p + p² + ∑_{a ∈ A} j(a)`, `j(a) = g(χ^{a₁})g(χ^{a₂})g(χ^{a₃})g(χ^{a₄})/p`,
+
+   over the 21 characters `A` of stage 6(a). By the two Gauss-sum identities each `j(a)` is the exact
+   Gaussian integer `J(χ^{a₁}, χ^{a₂})J(χ^{a₃}, χ^{a₄})χ^{a₁+a₂}(−1)` (or `χ^{a₁}(−1)χ^{a₃}(−1)p` when
+   `a₁ + a₂ ≡ 0`). The formula equals the point count for every `p ≡ 1 mod 4` below 200, and
+   `|j(a)| = p` for all 21 `a`: the Riemann hypothesis for `X` (Deligne), term by term. For `p ≡ 3 mod 4`,
+   `x⁴` and `x²` take the same values, `X(𝔽_p)` is the split quadric and `#X(𝔽_p) = (p + 1)²`.
+B. **The transcendental part is `ψ`.** `π = −χ(−1)J(χ, χ)` has norm `p` and is primary, and `χ = (·/π)₄`
+   (checked: `g^{(p−1)/4} ≡ i mod π`). This is TauCeti's `isPrimaryGaussian_neg_apply_neg_one_mul_jacobiSum`
+   and `norm_jacobiSum_eq_card_of_orderOf_eq_four` `[Lean, TauCeti]` (at our pin). Then
+
+   **`j(1,1,1,1) = J(χ, χ)² = π² = ψ(π)`**, `j(3,3,3,3) = π̄² = ψ(π̄)`,
+
+   so `j(1,1,1,1) + j(3,3,3,3) = a_p(η(4z)⁶)` (against the coefficients of `q∏(1 − q^{4n})⁶`). The two
+   characters of `T` (stage 6(a)) carry Frobenius eigenvalues `ψ(π), ψ(π̄)`.
+C. **The algebraic part.** For the 19 characters of level 2, `j(a) = p·u` with `u ∈ {1, i, −1, −i}`, and
+   their sum is `p(4 + 3χ₋₄(p) + 6χ₈(p) + 6χ₋₈(p))`: the Galois character of `NS(X)` from S41 (multiplicities
+   `5, 3, 6, 6` of `1, χ₋₄, χ₈, χ₋₈`), less the hyperplane. Hence for every odd `p < 200`:
+
+   **`#X(𝔽_p) = 1 + p² + p(5 + 3χ₋₄(p) + 6χ₈(p) + 6χ₋₈(p)) + a_p(η(4z)⁶)`.**
+
+The formulas are classical (Weil; the identification of the Jacobi sum with a primary prime goes back
+to Gauss and Jacobi, and TauCeti formalises it); no novelty is claimed.
+
+### Worked example: `p = 13`
+`g = 2`, `χ(2) = i`. `J(χ, χ) = 3 − 2i`, `χ(−1) = i⁶ = −1`, so `π = 3 − 2i`: norm 13, primary
+(`3 ≡ 3`, `−2 ≡ 2 mod 4`). Check `χ = (·/π)₄`: `2³ = 8` and `(8 − i)/(3 − 2i) = 2 + i`, so `8 ≡ i mod π`.
+`j(1,1,1,1) = π² = 5 − 12i`, `j(3,3,3,3) = 5 + 12i`, sum `10 = a₁₃(η(4z)⁶)`. The 19 level-2 terms are
+`+13` seven times and `−13` twelve times: `13·(7 − 12) = −65 = 13(4 + 3 − 6 − 6)` (`13 ≡ 5 mod 8`). So
+`#X(𝔽₁₃) = 1 + 13 + 169 + 10 − 65 = 128`, which is the direct count.
+
+### Physical reading (analogy)
+A Jacobi sum is a discrete Fourier amplitude: it sums the phases `χ(x)χ(1 − x)` over the points of the
+line `x + y = 1`, and `|J| = √p` says the phases are as balanced as random ones can be, exactly. The
+point count is a sum of 21 such interference terms, one per character (per "charge" of stage 6(a)); the
+19 neutral ones contribute pure phases `±p, ±ip` and the two charged ones contribute `π²` and `π̄²`, the
+Gaussian prime squared, the same `ψ` whose L-function has the periods of stage 4.
+
 ## Reusable components
+`scripts/numerics/fermat_jacobi.py` (stage 6(b)): Gaussian-integer arithmetic as pairs (`gmul`,
+`gadd`, `gconj`, `gnorm`, `gdiv_exact`, `is_primary`), `count_points` (sparse convolution of the law of
+`x⁴`), `primitive_root`, exact Jacobi sums of a quartic character and the Weil terms `j(a)`.
+
 `tau-track/TauTrack/S42/FermatChars.lean` (stage 6(a)): `fermatChars d m`, `charLevel`,
 `mem_fermatChars`, `dvd_sum_val`, `val_pos_of_mem`, `one_le_charLevel`, `charLevel_lt`,
 `neg_mem_fermatChars`, `charLevel_neg`, `unitAct`, `unitAct_mem_fermatChars`.
