@@ -86,6 +86,14 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S43 stage 7: the Hodge locus of a plane on the Fermat quartic fourfold (25 Nov 2026, `scripts/numerics/hodge_locus_plane.py`)
+
+Standard library, exact over `ℚ` (rational model `Σ(x_p⁴ − x_q⁴)`, `P = {x_p = x_q}`), under a second, asserting. Record: `docs/S43-PROGRESS.md`, "Stage 7".
+- Surface and line: moduli 19, `T_cont` 18, period functional = indicator of 9 monomials, `T_L = T_cont`.
+- `Y`: Jacobian ring `1, 6, 21, 50, 90, 126, 141, …`; `21 + 141 + 21 + 1 = 184`.
+- `T_cont` has dimension 84; `T_cont · R₂` spans 140 of 141 in `R₆`; the period functional is the indicator of the 27 monomials with pair sums `(2,2,2)`.
+- The 21 Hodge-locus conditions have rank 6; `T_P = T_cont`, dimension 84.
+
 ## S43 stage 6: Weil classes on abelian fourfolds with `ℚ(i)` of signature `(2, 2)` (25 Nov 2026, `scripts/numerics/weil_classes.py`)
 
 Standard library, exact, about 3 s, asserting; imports helpers from `shioda_inose.py`. Record: `docs/S43-PROGRESS.md`, "Stage 6".
