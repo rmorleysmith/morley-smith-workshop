@@ -82,6 +82,19 @@ sums of a Fermat variety, as functions of the prime, are algebraic Hecke charact
 
 ## 2. Lattices and theta series
 
+**Genus (three meanings)** (added 25 Nov 2026, night). (1) *Of a curve or surface*: the number of holes. The
+sphere has genus 0, a torus such as `E_i = ℂ/ℤ[i]` genus 1, and a plane curve of degree `d` genus `(d − 1)(d − 2)/2`
+(the Fermat quartic curve `x⁴ + y⁴ = z⁴` has genus 3). (2) *Of a Siegel modular form or theta series*: the same
+as **degree**, the size `g` of the matrix `Z ∈ ℍ_g`. Our docs and Lean say "degree"; "genus" is the reason for
+the name: a curve with `g` holes has `g` holomorphic 1-forms and `2g` loops, and integrating one against the
+other gives a `g × g` period matrix `Z`. A block-diagonal `Z` is a product, e.g. `Z = i·1₂` is `E_i × E_i`, two
+one-holed tori `[Lean: Siegel/Theta.lean, siegelTheta_fromBlocks]`. Up to `g = 3` a general point of `ℍ_g` comes
+from a curve (`3g − 3 = g(g + 1)/2` for `g = 2, 3`); at `g = 4` the Jacobians form a hypersurface, cut out by the
+Schottky form `Θ⁽⁴⁾_{E₈⊕E₈} − Θ⁽⁴⁾_{D₁₆⁺}` `[source, S: S42 stage 5(c)]`. (3) *Of a lattice or quadratic form*
+(Gauss): the lattices that look alike modulo every prime power. `E₈ ⊕ E₈` and `D₁₆⁺` share a genus, and `ℤ³` is
+alone in its genus. Siegel–Weil averages theta series over a genus (S43 stage 8). This meaning has nothing to
+do with holes.
+
 **Néron–Severi group; Picard number** (old: "the lattice of the lines"). `NS(X)` is the group of divisors
 modulo algebraic equivalence, a lattice under the intersection form; `ρ = rank NS`. *Example:* the 48 lines
 span `NS(X)`, rank 20, discriminant `−64`, discriminant group `(ℤ/8)²` `[script: fermat_glue.py]`.

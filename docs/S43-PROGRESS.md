@@ -849,6 +849,56 @@ compactifications (the Gromov–Witten/NL correspondence of Maulik–Pandharipan
 (`ρ = 20`) is an attractor point, where the largest number of charges become supersymmetric at once: 48 line
 charges, 656 conic charges, and so on up the tower.
 
+## Stage 8 addendum: the local theta series of the four-curve surface (script, 25 Nov 2026, night)
+
+`scripts/numerics/four_curves_hermitian.py`: standard library, exact, about 1 s, exits 0 (imports helpers
+from `shioda_inose.py` and `special_cycles_theta.py`). Asked by the owner: does Gauss's `r₃` of stage 8 meet
+the four curves?
+
+### Definitions
+- **Hermitian matrix over `ℤ[i]`**: `M = (q w; w̄ r)` with `q, r ∈ ℤ`, `w ∈ ℤ[i]`. **Pauli matrices**:
+  `σ_x = (0 1; 1 0)`, `σ_y = (0 −i; i 0)`, `σ_z = (1 0; 0 −1)`; every traceless hermitian matrix is
+  `xσ_x + yσ_y + zσ_z`, with determinant `−(x² + y² + z²)`.
+- For `v = (a, b) ∈ ℤ[i]²`, `vv† = (N(a) āb; ab̄ N(b))`: a hermitian matrix of rank one (determinant 0).
+- **Local theta series** of a polarised abelian surface `(A, θ)`: as in stage 8 for `X`, it counts the classes
+  `β ∈ NS(A)` by `θ·β` and `β²`. The classes with `θ·β = 0` label the special surfaces (Humbert surfaces, the
+  Noether–Lefschetz loci of abelian surfaces) through the point `[memory, for the name]`.
+
+### Results `[script]`
+A. **`NS(E_i × E_i)` is the lattice of hermitian 2×2 matrices over `ℤ[i]`**: with `β = pf₁ + qe₁₃ + re₂₄ + sf₂`
+   and `M(β) = (q, s − ip; s + ip, r)`, the intersection form is `β·β′ = tr M tr M′ − tr(MM′)`, so `β² = 2 det M`;
+   the polarisation `θ = [E × 0] + [0 × E]` is the identity matrix (`θ² = 2`, `θ·β = tr M`). (For an abelian
+   variety, divisor classes are the symmetric endomorphisms, here hermitian matrices over `End(E_i) = ℤ[i]`
+   `[memory: Mumford §21]`.)
+B. **The four curves are rank-one matrices `vv†`**: `E × 0 ← v = (1, 0)`, `0 × E ← (0, 1)`, `Δ ← (1, 1)`,
+   `Γ_i ← (1, i)`.
+C. **The classes orthogonal to `θ` are the Pauli matrices**: `σ_z = [E × 0] − [0 × E]`, `σ_x = [Δ] − [E × 0] − [0 × E]`,
+   `σ_y = [E × 0] + [0 × E] − [Γ_i]`. The last two are stage 6's surface Weil classes (`weilIm`, `weilRe`,
+   `[Lean]`). Gram `diag(−2, −2, −2)`; `ℤθ + ℤσ_x + ℤσ_y + ℤσ_z` has index 2 in `NS`, glued by
+   `[E × 0] = (θ + σ_z)/2`.
+D. **The local theta series is Gauss's**: the number of `β` with `θ·β = 0`, `β² = −2n` is `r₃(n)`
+   `= 12(H(4n) − 2H(n))` for every `n ≤ 300` (`6, 12, 8, 6, 24, 24, 0, 12, …`; `r₃(7) = 0`, Legendre).
+E. **Elliptic curves are the rank-one matrices**: the primitive classes with `β² = 0`, `θ·β = d` are exactly
+   the `vv†`, `v ∈ ℤ[i]²` primitive, up to the 4 units (`d ≤ 30`). `d = 1`: the two axes; `d = 2`: the graphs of
+   `1, −1, i, −i`. `[hand]`: the curve is the image of `z ↦ (az, bz)`, and `θ·β = N(a) + N(b)`.
+F. **`E_i × E_{Ni}`** (stage 5): the classes orthogonal to `θ` have Gram `diag(−2, −2N, −2N)`, so the local
+   theta series counts `x² + N(y² + z²) = n` (`N = 1, 2, 4` by enumeration). At `N = 4`, the Shioda–Inose partner
+   of the Fermat quartic, it is `x² + 4y² + 4z²`.
+
+**Reading** `[hand]`.
+- **The "3" in `r₃`** is the three Pauli matrices: `ρ(E_i × E_i) − 1 = 4 − 1`.
+- **The four curves generate everything**, in the language of matrices: the identity (`θ`) and three
+  directions, each a combination of the four rank-one matrices `vv†`.
+- **The off-diagonal entry** `āb` of `vv†` is S42 stage 5(a)'s `γ = αβ̄`, the quantity behind the degree-two
+  Siegel theta series of `ℤ[i]`. The elliptic curves on `E_i × E_i` are the pairs of Gaussian integers
+  counted by that series, remembered with the imaginary part of `āb` as well.
+
+### Physical reading (analogy)
+The classes orthogonal to the polarisation form a spin: three components `(x, y, z)` along `σ_x, σ_y, σ_z`, with
+`−β²/2 = x² + y² + z²` its length squared. `r₃(n)` counts integer spin vectors of length `√n`, and the
+symmetries of `E_i × E_i` that keep `θ` (unitary matrices over `ℤ[i]`) rotate them, as `SU(2)` rotates spin
+through the Pauli matrices.
+
 ## Stage 9: the shape of a proof (synthesis, 25 Nov 2026)
 
 No new computation. Every claim carries the tag of the stage or source it comes from; `[speculation]` marks

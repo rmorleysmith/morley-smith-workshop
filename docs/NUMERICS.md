@@ -86,6 +86,14 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S43 stage 8 addendum: the four-curve surface as hermitian matrices (25 Nov 2026, `scripts/numerics/four_curves_hermitian.py`)
+
+Standard library, exact, about 1 s, asserting; imports helpers from `shioda_inose.py`, `special_cycles_theta.py`. Record: `docs/S43-PROGRESS.md`, "Stage 8 addendum".
+- `NS(E_i × E_i)` = hermitian 2×2 matrices over `ℤ[i]` (`β² = 2 det`, `θ` = identity); the four curves are `vv†` for `v = (1,0), (0,1), (1,1), (1,i)`.
+- `θ^⊥` = the Pauli matrices (`σ_z = [E×0] − [0×E]`, `σ_x`, `σ_y` = the surface Weil classes), Gram `diag(−2,−2,−2)`, index 2.
+- `#{θ·β = 0, β² = −2n} = r₃(n) = 12(H(4n) − 2H(n))`, `n ≤ 300`; elliptic curves = `vv†`, `v` primitive, `d ≤ 30`.
+- `E_i × E_{Ni}`: `x² + N(y² + z²)` for `N = 1, 2, 4`.
+
 ## S43 stage 8: special cycles and theta series (25 Nov 2026, `scripts/numerics/special_cycles_theta.py`)
 
 Standard library, exact (enumeration bounds in floating point, every vector checked exactly), about 12 s, asserting. Record: `docs/S43-PROGRESS.md`, "Stage 8".
