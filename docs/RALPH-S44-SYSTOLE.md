@@ -1,7 +1,14 @@
-# S44 addendum (draft, 25 Nov 2026): the systole of a torus as a Morse function on M₁
+# Ralph loop: S45 (S44 addendum), the systole of a torus as a Morse function on M₁
 
-Status: **on the roadmap as S45** (owner's decision, 25 Nov 2026), not started. S44 itself is complete; this is a
-short follow-on with the same rules as `docs/RALPH-S44.md` ("Rules for every iteration"). The owner's question,
+You are in ~/Math/formal-workshop (private). Keep the shell there. Each iteration: read the state, do
+ONE stage (or one sub-stage), verify it, commit, update the state, stop.
+
+Read first, every iteration: `docs/S45-PROGRESS.md` (create it in stage 0). Read once: `docs/S44-PROGRESS.md`
+(stages 3 and 8, the synthesis, the S43 key fact "Four curves give everything"), `docs/DICTIONARY.md` (genus,
+Jacobian, Schottky form), ROADMAP rows S44 and S45, and `ModularSystole` in morley-smith-formal (read only).
+
+Status: **on the roadmap as S45** (owner's decision, 25 Nov 2026), launched 25 Nov 2026. S44 itself is complete;
+this is a short follow-on with the rules at the end of this file (those of `docs/RALPH-S44.md`). The owner's question,
 25 Nov 2026: can a Hessian find the singularities of moduli space and the squeeze points between genera? And,
 later the same day: "the Hessian can be used to show singularities as nodal curves, and orbifold points". This
 addendum does the genus-1 case.
@@ -40,8 +47,9 @@ surfaces) [memory, check in stage 0].
 0. **Sources and scan.** Grade: Akrout (systole is topologically Morse), Bavard (Voronoi theory for the systole),
    Schmutz Schaller (critical points, genus 2), Jenni (the Bolza surface maximises the genus-2 systole), Hermite and
    Lagrange/Gauss for `γ₂ = 2/√3`, Deligne–Mumford for the nodal boundary. `ls` Mathlib and TauCeti for Hermite's
-   constant, reduced binary quadratic forms, and the minimum of a lattice; record in `docs/S44-PROGRESS.md`
-   under a new "Addendum" heading.
+   constant, reduced binary quadratic forms, and the minimum of a lattice. Create `docs/S45-PROGRESS.md` (stage
+   table, components, open problems, searches, sources) and record everything there; add a one-line pointer to it
+   at the end of `docs/S44-PROGRESS.md`.
 1. **The formula on the fundamental domain** (Lean). For `τ` in `fd`: `|m + nτ|² ≥ 1` for `(m, n) ≠ 0`
    (from `m² + 2mn Re τ + n²|τ|² ≥ m² − |mn| + n² ≥ 1`), so `sys(τ) = 1/Im τ`. With `exists_smul_mem_fd` and
    invariance, `sys` is well defined on M₁. Worked example: `τ = 2i`, shortest vector 1, `sys = 1/2`.
@@ -77,3 +85,35 @@ Lean goes in `tau-track/TauTrack/S44/Systole/`. Not for Palomar on its own (nota
 ## Motif line
 Up to 3 / at 4 does not apply in genus 1; the stage's place in the S44 table is the "boundary" row: the
 pinching that produces products and the cusp, seen in its simplest case.
+
+## Rules for every iteration
+- **One idea per stage, stated before it is used.** Each stage's entry opens with the definitions it needs, in
+  full, then the result, then one worked example with numbers, then (where there is one) a physical reading
+  marked as an analogy. Modern term with the old one in brackets at first use. Teach with explicit examples:
+  the owner has no formal course in Riemann surfaces, Morse theory or moduli spaces.
+- **Search first.** Before any Lean, `ls` and grep Mathlib and TauCeti; reuse what exists; record the search. Lean
+  goes in `tau-track/TauTrack/S44/Systole/`; general definitions first, instances in their own files.
+- **Verification.** `lake build` passes in tau-track; no `sorry` unless listed under open problems; every numeric
+  claim lives in an asserting script (standard library) that has been run and exits 0; add each script to
+  `docs/NUMERICS.md`. Floating-point claims state their precision and margin. Record failures; never hide them.
+- **Grading.** Every claim tagged `[Lean]`, `[script]`, `[source, P]`, `[source, S]`, `[memory]` or `[hand]`. The
+  `[memory]` attributions in this file (Akrout, Bavard, Schmutz Schaller, Jenni, Kerckhoff, Wolpert,
+  Picard–Lefschetz) are checked in stage 0 and regraded. No claim of novelty; where a stage reaches an open case,
+  say that it is open and stop there.
+- **The motif.** Each stage says in one line where it sits in S44's table (the "boundary" row) and how it relates
+  to the four-curve key fact (products of elliptic curves are where the separating pinch lands).
+- **Hard lemmas.** If a lemma resists two iterations, write `docs/hard-lemmas/<name>.md` (self-contained) and list
+  it in `S45-PROGRESS.md` as "parked for /math-proof:solo"; move on. If `math-proof/<name>/proof.md` exists, read it.
+- **Outlines.** Add an outline to `docs/PROOF-OUTLINES.md` for each theorem proved.
+- **Git.** Commit to formal-workshop only; `git add` only files you changed; end each commit message with the
+  Co-Authored-By line the session specifies. Never push from the ~/Math root; never touch l-functions-and-physics,
+  private/, Richard/, morley-smith-formal. Do not push without the owner's word. `docs/RALPH-S41.md` has an
+  uncommitted edit of the owner's: leave it.
+
+## Done
+When stages 0–5 are verified and stages 6–7 are done or parked as hard lemmas, update row S45 in
+`docs/ROADMAP.md` (summary and a pointer to `docs/S45-PROGRESS.md`; replace "proposed"), commit, and begin your
+final message with exactly:
+<promise>S45 SYSTOLE COMPLETE</promise>
+If the stop hook does not pick the promise up after one retry, say so and stop; the owner will run
+`/ralph-loop:cancel-ralph`.
