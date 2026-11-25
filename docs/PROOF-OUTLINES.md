@@ -3508,3 +3508,26 @@ Statement. For integral symmetric `G` and `Ω` with `⟨Ω,Ω⟩ = 0 ≠ ⟨Ω,�
 Not proved. `T ⊗ T` as TauCeti's tensor product of `hodgeT` with itself; the integral structure with the
 true form (stage 7, `[script]`).
 
+### S42 stage 9(d). The 404 Hodge classes of `X × X` from Künneth pieces (`tau-track/TauTrack/S42/KunnethCount.lean`, 25 Nov 2026)
+
+Statement. The direct sum `pure(rank 2) ⊕ pure(rank 400) ⊕ off(rank 80) ⊕ hodgeTT` (weight 4) has Hodge
+classes of rank `2 + 400 + 0 + 2 = 404`; so does any weight-4 Hodge structure whose Hodge classes are
+isomorphic to the model's (the named hypothesis `hKunneth`).
+
+1. **Direct sums**: TauCeti's `prod_piece` gives `H^{k,n−k}(V ⊕ V') = H^{k,n−k}(V) × H^{k,n−k}(V')`; the lattice
+   map is `ιℂ × ι'ℂ`; so `x` is a Hodge class iff both components are (`Submodule.mem_prod`).
+2. **Pure `(k,k)`**: `F^p = ⊤` for `p ≤ k`, `0` after; opposedness pairs `⊤` with `0` because
+   `q = 2k + 1 − p` lies on the other side of `k`. Every lattice vector is in `F^k`, so is a Hodge class
+   (9(a)).
+3. **Off-middle `(k+1,k−1) + (k−1,k+1)`**: `A = {v_{inr} = i v_{inl}}`, `conj A = {v_{inr} = −i v_{inl}}`.
+   `A ∩ conj A = 0` (subtract: `2i v_{inl} = 0`); `A + conj A = ⊤` by `v = a + b`, `a_{inl} = (v_{inl} − i v_{inr})/2`,
+   `b_{inl} = (v_{inl} + i v_{inr})/2`. Filtration `⊤ / A / 0` with breaks at `k − 1`, `k + 1`: for
+   `k ≤ p ≤ k + 1` also `k ≤ q ≤ k + 1`, and `A` meets `conj A`. Hodge classes: `F^k = A`; a real vector in
+   `A` has `x_{inr} = i x_{inl}`, so imaginary part `x_{inl} = 0` and real part `x_{inr} = 0`.
+4. **Count**: 1–3 and 9(c) give the Hodge classes of the model as `(ℤ² × ℤ⁴⁰⁰) × 0 × ℤ²`; `finrank` is additive
+   on products.
+
+Not proved. Künneth for `X × X`, `H¹(X) = H³(X) = 0`, `H²(X, ℚ) = NS ⊕ T` and the types of `NS` and `T`: these
+are the content of `hKunneth`. Tensor products are not built functorially (as in 9(b), 9(c)): the pieces
+are given by their types.
+

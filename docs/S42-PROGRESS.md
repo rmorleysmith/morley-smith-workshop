@@ -34,7 +34,7 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 9(a). Lean: `hodgeClasses hs k` on TauCeti's `HodgeStructure`; `F^k` criterion at `n = 2k`; none off the middle or in odd weight; saturated; none for `siegelHodgeStructure Z` | **done 25 Nov 2026** | tau-track/TauTrack/S42/HodgeClasses.lean, HodgeClassesSiegel.lean | see git log |
 | 9(b). Lean: weight-two K3-type structure on `Λ²ℤ⁴` from `Ω`; Hodge classes `= {x ∧ Ω = 0}`; at `Z = i·1₂`, `Ω₀ = ω₁∧ω₂` with `ω₁, ω₂ ∈ H^{1,0}(siegelHodgeStructure)`, Hodge classes `v₁₂ = v₃₄`, `v₁₄ = v₂₃`, rank 4 | **done 25 Nov 2026** (the structure on `Λ²` is built from `Ω`, not as a functorial exterior power) | tau-track/TauTrack/S42/WeightTwoPlucker.lean, SiegelLambdaTwo.lean | see git log |
 | 9(c). Lean: weight-`2w` structures with `h^{2w,0} = 1` from an isotropic `Ω`; `T` (no Hodge classes, CM by `i`); `T ⊗ T` with `Ω = ω ⊗ ω`: Hodge classes `x₁₁ = x₂₂`, `x₂₁ = −x₁₂`, rank 2 | **done 25 Nov 2026** (`T ⊗ T` built from `ω ⊗ ω`, not via TauCeti's tensor product) | tau-track/TauTrack/S42/IsotropicHodge.lean | see git log |
-| 9(d). Lean: `2 + 400 + 2 = 404` from Künneth pieces | not started | | |
+| 9(d). Lean: `2 + 400 + 2 = 404` from Künneth pieces | **done 25 Nov 2026** (direct sums of TauCeti Hodge structures; pure `(k,k)` and `(k+1,k−1)+(k−1,k+1)` pieces; the model has 404 Hodge classes; the geometric input is the named hypothesis `hKunneth`) | tau-track/TauTrack/S42/KunnethCount.lean, scripts/numerics/kunneth_count.py | see git log |
 | 10. Dictionary | not started | | |
 
 ## Stage 0: prior art and library scan
@@ -1852,7 +1852,73 @@ flux `ι`), and they are exactly the symmetries of `T`: a flux is supersymmetric
 `T → T`, it commutes with the complex structure. A generic K3 has only `id_T`; complex multiplication
 doubles the count.
 
+## Stage 9(d): the 404 Hodge classes of `X × X` from Künneth pieces (Lean, 25 Nov 2026)
+
+`tau-track/TauTrack/S42/KunnethCount.lean`. Builds (`lake build`, 21,379 jobs), no `sorry`, axioms
+`propext, Classical.choice, Quot.sound`. Lean results `[Lean]`; the Hodge-number bookkeeping is
+`scripts/numerics/kunneth_count.py` `[script]`.
+
+Search (25 Nov 2026): TauCeti `Geometry/Hodge/Prod.lean` has the direct sum `HodgeStructureOn.prod` with
+`prod_F` and `prod_piece`; with Mathlib's `IsBaseChange.prodMap` (`RingTheory/TensorProduct/IsBaseChangePi.lean`)
+and TauCeti's `latticeConjugation_prodMap_toEquiv_apply` it is a direct sum of Hodge structures on lattices.
+`grep -rn "hodgeClasses\|Kunneth\|Künneth"` in Mathlib and TauCeti: no Hodge classes and no Künneth
+decomposition of Hodge structures. TauCeti's tensor product of Hodge structures is again not used.
+
+### Definitions
+- The **direct sum** `V ⊕ V'` of two Hodge structures of weight `n` (`hsProd`): `F^p(V ⊕ V') = F^pV × F^pV'`.
+- A Hodge structure of weight `2k` is **pure of type `(k,k)`** (`pureHodgeStructure l k`) when
+  `H^{k,k}` is everything: `F^p = ⊤` for `p ≤ k`, `0` for `p > k`. Example: `NS(X) ⊗ NS(X)`, or
+  `H⁰ ⊗ H⁴` (the Tate structure `ℤ(−2)` [Tate twist]).
+- A Hodge structure of weight `2k` of **type `(k+1,k−1) + (k−1,k+1)`** (`offHodgeStructure l k`): on
+  `ℂ^{l ⊕ l}`, `H^{k+1,k−1} = A = {v : v_{inr j} = i v_{inl j}}` and `H^{k−1,k+1} = conj A`; the filtration is
+  `⊤ / A / 0` with breaks at `k − 1` and `k + 1`. Example: `NS ⊗ T ⊕ T ⊗ NS` (`(1,1) ⊗ ((2,0) + (0,2))`).
+- The **Künneth model** of `H⁴(X × X)` (`kunnethModel`): `pure(Fin 1, 2) ⊕ pure(Fin 200, 2) ⊕ off(Fin 40, 2) ⊕
+  hodgeTT` of ranks `2 + 400 + 80 + 4 = 486 = b₄(X × X)`.
+
+### Results
+1. `mem_hodgeClasses_prod`, `hodgeClassesProdEquiv`: **the Hodge classes of a direct sum are the pairs of
+   Hodge classes** (from `prod_piece`).
+2. `hodgeClasses_pure_eq_top`, `pureEquiv`: **in a pure `(k,k)` structure every lattice vector is a Hodge
+   class.**
+3. `isCompl_kerA_kerB`, `offHodgeStructure`: `A` and `conj A` are complementary (`map_conj_kerA`), so the
+   filtration is a TauCeti `HodgeStructure`. `mem_hodgeClasses_off`, `subsingleton_hodgeClasses_off`:
+   **it has no Hodge classes.**
+4. `finrank_hodgeClasses_kunnethModel`: **the Künneth model has Hodge classes of rank `2 + 400 + 0 + 2 = 404`.**
+5. `finrank_hodgeClasses_XxX`: **any Hodge structure `H` with `hKunneth : hodgeClasses H 2 ≃ₗ[ℤ]
+   hodgeClasses kunnethModel 2` has 404.** The named hypothesis carries the geometric input: Künneth,
+   `H¹(X) = H³(X) = 0`, `H²(X, ℚ) = NS ⊕ T`, `NS` of rank 20 and type `(1,1)` (`ρ = 20`, stage 7 `[script]`),
+   `T` the structure `hodgeT` of 9(c) up to the form `diag(8,8)` versus `1` (same Hodge structure).
+6. `[script]` `kunneth_count.py`: the Hodge numbers of `H⁴(X × X)` are `1, 40, 404, 40, 1`, so the 404 Hodge
+   classes span `H^{2,2}` over `ℂ`; the pieces reproduce these numbers type by type. For a K3 of Picard
+   number `ρ` with `End_Hdg(T_ℚ)` a field of degree `d` `[source: Zarhin 1983]` the same count gives
+   `2 + ρ² + d`: 404 for Fermat, 4 for a generic projective K3.
+
+This matches stage 5 of S41 (`fermat_quartic_table.py` `[script]`): 404 explicit algebraic classes over
+`ℚ(ζ₈)` and a pole of order 404 at `s = 3` of `L(H⁴(X × X), s)`. Outline: `docs/PROOF-OUTLINES.md`, "S42 stage
+9(d)".
+
+### Worked example
+In `off(Fin 1, k)` take the lattice vector `x = (1, 0)` (`x_{inl} = 1`, `x_{inr} = 0`). Then
+`φ_A(x) = x_{inr} − i x_{inl} = −i ≠ 0`, so `x ∉ F^k = A`: not a Hodge class. Its decomposition is
+`x = a + conj(a)` with `a = (½, i/2) ∈ A` (`a_{inr} = i·a_{inl}`) and `conj(a) = (½, −i/2) ∈ conj A`: half
+`(k+1,k−1)`, half `(k−1,k+1)`, nothing in `(k,k)`. In the model: `2` (points) `+ 20·20` (products of lines)
+`+ 0` (the 80 mixed directions, each split like `x`) `+ 2` (`id_T`, `ι`) `= 404` of the `486` directions.
+
+### Physical reading (analogy)
+On the eight-dimensional `X × X` a four-form flux preserves the complex structure when it has type `(2,2)`.
+Products of two-cycle fluxes on each factor (`NS ⊗ NS`) all do; a product of an algebraic flux on one
+factor with a transcendental one on the other (`NS ⊗ T`) never does: like `x` above, it is a sum of a
+`(3,1)` and a `(1,3)` part, which is the condition a supersymmetric flux must avoid. The count
+`2 + ρ² + d` is then a census of allowed fluxes, and the Fermat quartic, with `ρ = 20` and `d = 2`, allows
+every `(2,2)` direction.
+
 ## Reusable components
+`tau-track/TauTrack/S42/KunnethCount.lean` (stage 9(d)): `hsProd`, `mem_hodgeClasses_prod`,
+`hodgeClassesProdEquiv`, `pureF`, `pureHodgeStructure`, `hodgeClasses_pure_eq_top`, `pureEquiv`, `phiA`,
+`phiB`, `mem_ker_phiA`, `mem_ker_phiB`, `map_conj_kerA`, `isCompl_kerA_kerB`, `offF`, `offHodgeStructure`,
+`mem_hodgeClasses_off`, `subsingleton_hodgeClasses_off`, `kunnethModel`, `kunnethEquiv`,
+`finrank_hodgeClasses_kunnethModel`, `finrank_hodgeClasses_XxX`.
+
 `tau-track/TauTrack/S42/IsotropicHodge.lean` (stage 9(c)): `pairWith`, `pairWith_star`, `pairWith_symm`,
 `map_conj_span'`, `map_conj_ker'`, `map_conj_top'`, `isoF` (with `isoF_top/ker/span/bot`),
 `isoHodgeStructure`, `mem_hodgeClasses_iso`; `omegaT`, `hodgeT`, `hodgeClasses_T_eq_bot`, `iotaT`,

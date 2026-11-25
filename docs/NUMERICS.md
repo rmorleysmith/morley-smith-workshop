@@ -86,6 +86,14 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S42 stage 9(d): Künneth bookkeeping for `H⁴(X × X)` (25 Nov 2026, `scripts/numerics/kunneth_count.py`)
+
+Standard library, exact, instant, asserting. Record: `docs/S42-PROGRESS.md`, "Stage 9(d)".
+- Hodge numbers of `H⁴(X × X)`: `1, 40, 404, 40, 1`; `b₄ = 1 + 22² + 1 = 486`.
+- Pieces `H⁰⊗H⁴ + H⁴⊗H⁰`, `NS⊗NS`, `NS⊗T + T⊗NS`, `T⊗T`: ranks `2, 400, 80, 4`, types matching type by type.
+- Hodge classes `2 + 400 + 0 + 2 = 404 = h^{2,2}`; `2 + ρ² + d`: Fermat `(20, 2)` 404, generic `(1, 1)` 4.
+- Worked example: `(1, 0) = (½, i/2) + (½, −i/2)`, `φ_A(1, 0) = −i`.
+
 ## S42 stage 8: the Fermat quartic fourfold (25 Nov 2026, `scripts/numerics/fermat_fourfold.py`)
 
 Standard library, exact, about 17 s (imports `s42_evidence.py`), asserting. Record:
