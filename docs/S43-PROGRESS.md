@@ -46,7 +46,11 @@ later arguments come back to:
 | 7. Hodge loci at the Fermat point | **done 25 Nov 2026** | `hodge_locus_plane.py` | see git log |
 | 8. Special cycles and theta series | **done 25 Nov 2026** | `special_cycles_theta.py` | see git log |
 | 9. The shape of a proof | **done 25 Nov 2026** | this file | see git log |
-| 10. Dictionary additions | not started | | |
+| 10. Dictionary additions | **done 25 Nov 2026** | `docs/DICTIONARY.md` §5 (12 entries) | see git log |
+
+**S43 complete, 25 Nov 2026.** Stages 0–8 verified (6 Lean files in `tau-track/TauTrack/S43/`, no `sorry`;
+the full `lake build` passes, 22,331 jobs, with `sorry` only in the existing `Challenge.lean` statement files;
+6 asserting scripts), stages 9–10 done, nothing parked. ROADMAP row S43.
 
 ## Stage 0(a): what exists in Lean (25 Nov 2026)
 

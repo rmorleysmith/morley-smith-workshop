@@ -170,3 +170,78 @@ fermat_quartic_table.py]`; `H⁴(Y)`: 46 / 92 / 142 `[script: fermat_fourfold.py
 **Join of finite sets; vanishing cycles** (old: "Pham's polyhedron"). The affine Fermat surface
 retracts onto the join `μ₄ ∗ μ₄ ∗ μ₄` (Pham 1965 `[source]`). *Example:* 12, 48, 64 cells, `H₂ = ℤ²⁷`,
 `27 = 21 + 6` characters `[script: pham_polyhedron.py]`.
+
+## 5. Cycles and the Hodge conjecture (S43 stage 10, 25 Nov 2026)
+
+Tags as in `docs/S43-PROGRESS.md`: `[source, P]` the paper's own text or abstract was read, `[source, S]` a
+later source states it, `[hand]` computed by hand in the progress file. Throughout, `E_i = ℂ/ℤ[i]`.
+
+**Cycle class map** (old: "the class of a curve in `H²`"; for subtori, "the Plücker vector"). The map
+`cl: CH^k(X) → H^{2k}(X, ℤ)` sending a codimension-`k` subvariety to the Poincaré dual of its fundamental
+class; its image consists of Hodge classes. *Example:* a complex subtorus `span(u, Ju)` of `E_i × E_i` has class
+`u ∧ Ju`, a Hodge class `[Lean: Subtori.lean, pluckerZ_Jz_mem]`. Our libraries have no cycle class map, so
+`HodgeConjectureFor` takes the algebraic classes as an input `[Lean: HodgeConjectureFor.lean]`.
+
+**Algebraic class** (old: "a class that comes from a curve, a plane, a graph"). A rational combination of
+cycle classes. The Hodge conjecture says that in `H^{2k}(X, ℚ)` the algebraic classes are exactly the Hodge
+classes. *Example:* the 960 planes on `Y` span 142 dimensions, the number of Hodge classes `[script:
+s42_evidence.py, linear_cycle_periods.py]`; on `E_i × E_i` four curves span the Hodge lattice over `ℤ`
+`[Lean: integralHodgeConjectureFor_EiEi]`.
+
+**Hodge locus** (old: "where the class stays Hodge"). In a family `X_t`, the set of `t` at which the flat
+continuation of a class `λ` stays of type `(k,k)`; it is algebraic (Cattani–Deligne–Kaplan `[source, S]`). At a
+hypersurface its tangent space is `{G ∈ R_d : c_λ(GQ) = 0 for all Q}` in the Jacobian ring. *Example:* a plane
+`P` on `Y` imposes 21 conditions of rank 6, and `T_P` equals the 84-dimensional tangent space of fourfolds
+containing a plane `[script: hodge_locus_plane.py]`.
+
+**Noether–Lefschetz locus** (old: "the quartics with an extra curve"). The Hodge locus for `H²` of surfaces:
+where the Picard number jumps. On the moduli of quartic surfaces the components are divisors labelled by
+`(h·β, β²)`. *Example:* the quartics containing a line form a divisor (codimension 1 at `X`) `[script:
+hodge_locus_plane.py, A]`, and `X` lies on 48 of its branches, on 656 branches of the conic divisor
+`[script: special_cycles_theta.py]`.
+
+**Absolute Hodge class** (old: "Hodge for every Galois conjugate"). A class that stays Hodge on every conjugate
+variety `X^σ`, `σ ∈ Aut(ℂ)` (Deligne). Every Hodge class on an abelian variety is absolutely Hodge (Deligne 1982
+`[source, S]`). *Example:* Shioda's criterion `|tα| = dℓ/2` for every unit `t` asks a Fermat character to be Hodge
+for every Galois conjugate `ζ_d ↦ ζ_d^t` `[script: fermat_hodge_characters.py]`.
+
+**Motivated cycle** (old: "a cycle with the inverse Lefschetz operator allowed"). André (1996): classes of the
+form `pr_*(α ∪ ∗β)` with `α, β` algebraic on `X × Y` and `∗` the Lefschetz involution of `Y`. They sit between
+algebraic and absolutely Hodge, and every Hodge class on an abelian variety is motivated `[source, P, record]`.
+*Example:* the Weil classes of stage 6 are motivated by André's theorem, before any cycle is known.
+
+**Weil class** (old: "the extra classes on a fourfold with `ℚ(i)`"). For `ℚ(i)` acting on an abelian fourfold
+with signature `(2, 2)`, the real and imaginary parts of the `ℚ(i)`-determinant `Λ⁴W₊` of the `i`-eigenspace. They
+are Hodge, and on a very general member no product of divisors reaches them (Weil `[source, S]`). *Example:*
+`SU(H)` fixes 1, 3, 1 classes in `Λ², Λ⁴, Λ⁶`, and products of divisors give one of the three in `Λ⁴` `[script:
+weil_classes.py]`. On a surface the same construction gives `e₁₂ + e₃₄ = [E × 0] + [0 × E] − [Γ_i]` `[Lean:
+WeilClasses.lean]`.
+
+**Kuga–Satake construction** (old: "the abelian variety behind a K3"). To a Hodge structure of K3 type `T`, the
+even Clifford algebra `C⁺(T)` gets a weight-one Hodge structure, hence an abelian variety `KS(T)` with
+`T ⊂ H¹(KS) ⊗ H¹(KS)` `[source, S]`. *Example* `[hand]`: for `T(X) = diag(8, 8)`, `C⁺(T) = ℚ ⊕ ℚ·t₁t₂` with
+`(t₁t₂)² = −64`, so `C⁺(T) ≅ ℚ(i)`. The Kuga–Satake variety of `T(X)` is, up to isogeny, built from `E_i`, as in
+the Shioda–Inose picture of stage 5.
+
+**Shioda–Inose structure** (old: "the K3 that is secretly a product of elliptic curves"). A K3 surface with an
+involution whose quotient resolves to a Kummer surface `Km(A)`, with `T(X) ≅ T(A)` (Morrison `[source, S]`).
+*Example:* `X` with `A = E_i × E_{4i}`: `T(E_i × E_{Ni}) = diag(2N, 2N)` `[Lean: ShiodaInose.lean, wedgeZ_tN]`,
+`diag(8, 8)` at `N = 4`; and `X = Km(E_i × E_{2i})` (Schütt, Ex. 7 `[source, P]`).
+
+**Special cycle** (old: "the curves a theta series counts"). On an orthogonal or unitary Shimura variety, the
+sub-Shimura variety where given lattice vectors become Hodge classes; in codimension `r` they are labelled by
+Gram matrices `T`, and their generating series is modular (Kudla–Millson `[memory]`). *Example:* the CM points of
+discriminant `−64` are `4i, 2i, i, −1/2 + i`, of total weight `H(64) = 7/2`, and `r₃(n) = 12(H(4n) − 2H(n))` for
+`n ≤ 1000` `[script: special_cycles_theta.py]`.
+
+**Lefschetz standard conjecture** (old: "the inverse of hard Lefschetz is algebraic"). Grothendieck: the
+inverse of the hard Lefschetz isomorphism `L^{n−k}: H^k → H^{2n−k}` is induced by an algebraic correspondence.
+The Hodge conjecture implies it in characteristic 0 (that inverse is a Hodge class on `X × X`) `[source, S]`.
+*Example* `[hand]`: on `X`, `L: H⁰ → H⁴` sends `1` to `h² = 4[pt]`, and its inverse is the correspondence
+`(1/4)[pt × X]`.
+
+**Integral Hodge conjecture** (old: "the four curves span over `ℤ`"). Every integral class whose image is of type
+`(k,k)` is an integral combination of cycle classes. It is false in general (Atiyah–Hirzebruch, Kollár, very
+general abelian varieties `[source, S]`) and true in degree 2 (Lefschetz). *Example:*
+`IntegralHodgeConjectureFor hodgeI 1` `[Lean: Subtori.lean]`; on `E_i⁴` the four curves on pairs of factors span
+all integral Hodge classes of `H₂` and `H₄` (elementary divisors all 1) `[script: shioda_inose.py]`.
