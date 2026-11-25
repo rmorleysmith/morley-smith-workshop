@@ -28,7 +28,9 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 6(b). Script: `#X(𝔽_p)` from 21 exact Jacobi-sum terms; `j(1,1,1,1) = J(χ,χ)² = π² = ψ(π)`; the NS and `T` traces | **done 25 Nov 2026** | scripts/numerics/fermat_jacobi.py | see git log |
 | 6(c). Script: Pham's polyhedron `μ₄ ∗ μ₄ ∗ μ₄` (12, 48, 64), `H₂ = ℤ²⁷` by Smith normal form, `27 = 21 + 6` characters; `∫_Δ ω = ϖ²/(2√2)`, Pham's cycle `−ζ₈ϖ²`; Deligne for `T` by hand, up to `ℚ̄^×` | **done 25 Nov 2026** | scripts/numerics/pham_polyhedron.py | see git log |
 | 7. Gluing: `NS` (disc −64, `(ℤ/8)²`) `⊕ T = diag(8,8)` `⊂ H²` (the K3 lattice), `σ` glues; Hodge classes in `T ⊗ T`: `c = 64` (in `T ⊗ T`), `c = 1` (`T ⊗ T`-parts); 69 / 0 classes with `½G·G ≤ 24` | **done 25 Nov 2026** | scripts/numerics/fermat_glue.py | see git log |
-| 8. The Fermat quartic fourfold explained | not started | | |
+| 8(a)(b). The fourfold: `P·P = 7`, `P·P′ = −2` from Chern classes and from `H² = ` four planes; the Galois character `(142, 0, 42, 0)` from level-3 characters (`j(a) = p²(2/p)^{n₁(a)}`) | **done 25 Nov 2026** | scripts/numerics/fermat_fourfold.py (parts A, B) | see git log |
+| 8(c)(d). The signs 21, 9 from Jacobi sums; `L(H⁴(Y), s)` as Euler factors, pole orders 46/92/142 | not started | | |
+| 8(e). Discriminant of the plane lattice; Lean `decide` 21/141/21; Shioda, Ran | not started | | |
 | 9. Hodge classes in Lean | not started | | |
 | 10. Dictionary | not started | | |
 
@@ -1489,7 +1491,82 @@ supersymmetric fluxes needs the `NS ⊗ NS` part and primitivity and was not don
 The full list of primitive `(2,2)` fluxes `G = G_NS + G_T` with `½G·G ≤ 24` (needs a Kähler class and the
 `NS ⊗ NS` part). The integral Hodge conjecture for `X × X` (only the rational one is known, S41).
 
+## Stage 8(a)(b): the fourfold's intersection numbers and Galois character, explained (script, 25 Nov 2026)
+
+`scripts/numerics/fermat_fourfold.py`, parts A and B: standard library, exact, about 7 s (it imports
+`s42_evidence.py`, whose part E builds the 960 planes and re-checks the known input), exits 0. Results
+are `[script]` unless tagged.
+
+### Definitions
+- `Y : x₀⁴ + ⋯ + x₅⁴ = 0` in `ℙ⁵`, a smooth quartic fourfold. Its **planes** (linear `ℙ²`s): for a matching
+  of `{0, …, 5}` into three pairs `{a,b}, {c,d}, {e,f}` and `z₁, z₂, z₃` with `zᵢ⁴ = −1`, the plane
+  `x_a = z₁x_b, x_c = z₂x_d, x_e = z₃x_f`: `15 · 4³ = 960` of them.
+- The **intersection number** `P·P′` of two surfaces in a fourfold is the degree of their product in
+  `H⁸`. For transverse surfaces it counts intersection points; for `P = P′` it is `c₂` of the **normal
+  bundle** `N_{P/Y}`; for surfaces meeting along a curve it is the degree of the **excess normal bundle**
+  (Fulton, *Intersection theory*, ch. 6 `[memory]`).
+- `h = c₁(O(1))`; `H²` is the class of a codimension-2 linear section (a surface of degree 4).
+- The **characters** of `μ₄⁶/μ₄` for `Y` are `a ∈ {1,2,3}⁶` with `∑aᵢ ≡ 0 mod 4`, as in stage 6(a); level
+  `⟨a⟩ = ∑aᵢ/4`; level 3 is Hodge type `(2,2)`. `n₁(a)` is the number of entries equal to 1.
+
+### Results
+A. **Intersection numbers, two ways.**
+   1. *Chern classes.* From `0 → N_{P/Y} → N_{P/ℙ⁵} = O(1)³ → N_{Y/ℙ⁵}|_P = O(d) → 0`:
+      `c(N_{P/Y}) = (1 + h)³/(1 + dh) = 1 + (3 − d)h + (d² − 3d + 3)h²`, so **`P·P = d² − 3d + 3 = 7`** for `d = 4`.
+      For planes meeting along a line `ℓ` (their span is a `ℙ³`), the excess bundle is
+      `T_Y|_ℓ/T_{ℙ³}|_ℓ`, of degree `(6 − d) − 4`, so **`P·P′ = 2 − d = −2`**. For cubic fourfolds (`d = 3`) the same
+      formulas give the familiar 3 and −1 `[memory]` for the cubic values.
+   2. *From the planes alone.* `Y ∩ {x_a = z₁x_b, x_c = z₂x_d}` is the union of the four planes with
+      `x_e = zx_f`, `z⁴ = −1`; so **`H² = P₁ + P₂ + P₃ + P₄`**, and there are 720 such groups (each plane in 3).
+      Every plane meets every group in one of three patterns of common dimensions,
+      `(0,0,0,1)`, `(1,1,1,2)`, `(2,2,2,3)`, and `H²·P = deg P = 1` gives `v₁ + 3v₀ = 1`, `3v₁ + v₂ = 1`, `3v₂ + v₃ = 1`
+      for the unknown values `v_k` of an intersection of common dimension `k`. With `v₀ = 0` (disjoint
+      planes), **`(v₁, v₂, v₃) = (1, −2, 7)`**: the intersection numbers of the known input follow from
+      degree alone. Also `H²·H² = 4·7 + 12·(−2) = 4 = deg Y`, and, since for each choice of the free pair the
+      240 groups partition the 960 planes, **`∑_P P = 240H²`**: the row sums 240 of the known input.
+B. **The Galois character from characters.** The 183 characters have levels 2, 3, 4 with counts
+   21, 141, 21. Weil's formula with all 183 exact Jacobi-sum terms reproduces `#Y(𝔽_p)` for the 21
+   primes `p ≡ 1 mod 4` below 200. For the 141 characters of level 3:
+
+   **`j(a) = p²·(2/p)^{n₁(a)}`**,
+
+   so Frobenius at `p ≡ 5 mod 8`, which acts on `ℚ(ζ₈)` as `ζ₈ ↦ ζ₈⁵` (fixing `i`), acts on the class of `a` by
+   `(−1)^{n₁(a)}`: the class is defined over `ℚ(i)` when `n₁(a)` is even, and needs `ℚ(ζ₈) = ℚ(i, √2)` when it
+   is odd (the identification of Frobenius on a Tate class with the Galois action on its field of
+   definition is `[memory]`). By shape: `(2⁶)` 1 and `(1²2²3²)` 90 are over `ℚ(i)` (91); `(1 2⁴ 3)` 30 and
+   `(1³3³)` 20 need `√2` (50). For `p ≡ 3 mod 4`, `x⁴` and `x²` take the same values, `Y(𝔽_p)` is a non-split
+   quadric, `#Y = 1 + p + p³ + p⁴`, and the one Frobenius-fixed character `(2,2,2,2,2,2)` has eigenvalue `−p²`
+   (the rest are swapped in pairs `a ↔ −a`). With the class `h²`:
+
+   **`t(k) = 1 + χ₋₄(k) + [k ≡ 1 mod 4]·∑_{a ≠ (2⁶)} χ₈(k)^{n₁(a)} = (142, 0, 42, 0)`**,
+
+   the character computed geometrically from the planes in `s42_evidence.py`, part E. Hence the table:
+   `46 = (142 + 42)/4` classes over `ℚ`, `92 = 1 + 91` over `ℚ(i)`, `142` over `ℚ(ζ₈)`.
+
+That the planes span all Hodge classes and the integral Hodge conjecture for Fermat varieties are in
+Aljovin–Movasati–Villaflor (§0.3, `[source]`); the derivations here are by standard tools, no
+novelty claimed. (§0.3 found no published statement of `(142, 0, 42, 0)` or the 46/92/142 table.)
+
+### Worked example: one group and one character
+The four planes `{x₀ = ζ₈x₁, x₂ = ζ₈x₃, x₄ = zx₅}`, `z ∈ {ζ₈, ζ₈³, ζ₈⁵, ζ₈⁷}`, pairwise share the line
+`{x₀ = ζ₈x₁, x₂ = ζ₈x₃, x₄ = x₅ = 0}`. Their sum is `H²`: `(P₁ + ⋯ + P₄)·P₁ = 7 − 2 − 2 − 2 = 1 = deg P₁`.
+For the character `a = (1,1,2,2,3,3)` (level 3, `n₁ = 2`), `j(a) = +p²` at every `p ≡ 1 mod 4`: its class is
+defined over `ℚ(i)`. For `a = (1,2,2,2,2,3)` (`n₁ = 1`), `j(a) = (2/p)·p²`: at `p = 5`, `−25`; the class
+needs `√2`.
+
+### Physical reading (analogy)
+Read the planes as D-brane-like algebraic cycles and `H²` as the "unit" cycle. The equations of A2
+say that four branes stacked along a common line add up to the unit, and that is enough to fix their
+mutual couplings 7, −2, 1, 0: the self-coupling `7` is the anomaly `c₂(N)` of a single brane. In B
+each character is a charge sector; the Galois group acts on sectors like a discrete flavour symmetry,
+and the sectors with an odd number of unit charges carry an extra `ℤ/2` (`√2 ↦ −√2`) that the even
+ones do not.
+
 ## Reusable components
+`scripts/numerics/fermat_fourfold.py` (stage 8): `chern_planes(d)` (self- and line-intersection of
+planes in a degree-`d` fourfold), the 720 groups of four planes summing to `H²`, `weil_terms(p)` (all 183
+exact Jacobi-sum terms of the fourfold), the level-3 rule `j(a) = p²(2/p)^{n₁(a)}`.
+
 `scripts/numerics/fermat_glue.py` (stage 7): exact rational linear algebra (`inverse`, `det`, `inertia`
 (Sylvester), `rat_lattice_basis`, `int_lattice_basis`, `smith_divisors`), `disc_group` and `qform`/`bform`
 (discriminant quadratic forms), the search for anti-isometries, `overlattice` (gluing), the action of

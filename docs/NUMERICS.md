@@ -86,6 +86,16 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S42 stage 8: the Fermat quartic fourfold (25 Nov 2026, `scripts/numerics/fermat_fourfold.py`)
+
+Standard library, exact, about 7 s (imports `s42_evidence.py`), asserting. Record:
+`docs/S42-PROGRESS.md`, "Stage 8".
+- (a) `P·P = d² − 3d + 3`, `P·P′ = 2 − d` from Chern classes (`7, −2` at `d = 4`; `3, −1` at `d = 3`); the 720
+  groups of four planes summing to `H²` and `H²·P = 1` force `(v₀..v₃) = (0, 1, −2, 7)`; `∑P = 240H²`.
+- (b) 183 characters (21/141/21); Weil's formula exact at the 21 primes `p ≡ 1 mod 4 < 200`; level 3:
+  `j(a) = p²(2/p)^{n₁(a)}`; `#Y = 1 + p + p³ + p⁴` at `p ≡ 3 mod 4`; `t = (142, 0, 42, 0)` from characters equals
+  the plane-lattice character; 46/92/142.
+
 ## S42 stage 7: gluing on the Fermat quartic (25 Nov 2026, `scripts/numerics/fermat_glue.py`)
 
 Standard library, exact, about 3.5 s (imports `fermat_quartic_ns.py`), asserting. Record:
