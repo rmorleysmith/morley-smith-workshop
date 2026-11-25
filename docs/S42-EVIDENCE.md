@@ -77,9 +77,19 @@ checks against `h²·h² = 4` (`960 · 240 = 240² · 4`).
 ## 4. Standing
 
 The identities are instances of the theorems named in the last column, which is why they can be built
-on. The numbers `46 / 92 / 142`, `(142, 0, 42, 0)`, `21` and `9`, `240`, the intersection numbers and
-the Gaussian-divisor formula were computed here and not looked up; whether they are in print is part of
-stage 0 of `docs/RALPH-S42.md`.
+on. All the numbers were computed here before any source was consulted. Stage 0 of the brief then
+checked the literature (`docs/S42-PROGRESS.md` §0.3, 25 Nov 2026):
+
+- **In print:** the 960 planes, the intersection numbers `7, −2, 1, 0` (as
+  `P·P′ = (1 − (1 − d)^{m+1})/d`), rank 142 and the stronger integral statement
+  (Aljovin–Movasati–Villaflor, arXiv:1711.02628; Degtyarev–Shimada 2016); `L(η(4z)⁶, 2) = Γ(1/4)⁴/(64π)`
+  (Rogers–Wan–Zucker, arXiv:1303.2259); the `D = −23` identity (Serre 2003, after Hecke); Hurwitz's sum.
+  Our independent values agree with all of them.
+- **Not found in that search:** the Galois character `(142, 0, 42, 0)` and the table 46 / 92 / 142; the
+  point-count formula for `Y` with `s = 21, 9`; the Gaussian-divisor formula for the degree-two theta
+  series of `ℤ[i]` (its frame, representation of binary forms by binary forms, is classical).
+- **A discrepancy:** Rogers–Wan–Zucker print `L(η(4z)⁶, 1)` as twice our value. Ours satisfies the
+  functional equation and the 45-digit check.
 
 ## 5. Sources
 

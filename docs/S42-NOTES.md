@@ -204,6 +204,9 @@ Weil, *Jacobi sums as "Grössencharaktere"*, Trans. AMS 73 (1952) 487–495; the
 range (arXiv:1207.4709); Aspinwall–Kallosh hep-th/0506014; Moore hep-th/9807087; Buskin
 arXiv:1510.02852; the Lean FRO and Mathlib Initiative statement of 21 Nov 2026.
 
-From memory, to be checked in stage 0 of the brief: Pham 1965; Hurwitz 1899; Damerell 1970;
-Chowla–Selberg 1967; Deligne 1979; Bombieri–Hejhal 1995; Kudla's persistence principle; the Schottky
-form; the transcendental lattice of the Fermat quartic (`⟨8⟩ ⊕ ⟨8⟩`); Koecher–Maass series.
+The items that were from memory when these notes were written (Pham, Hurwitz, Damerell,
+Chowla–Selberg, Deligne, Bombieri–Hejhal, the tower of theta lifts, the Schottky form, the
+transcendental lattice `⟨8⟩ ⊕ ⟨8⟩`) were checked in stage 0 of the brief: see `docs/S42-PROGRESS.md`,
+"Sources", with the corrections in its §0.4 (Pham does not say "join"; Bombieri–Hejhal assume a
+spacing hypothesis, not pair correlation; Ran's theorem is for prime degree). Koecher–Maass series for
+theta series of binary forms is still from memory.

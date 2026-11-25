@@ -1,0 +1,204 @@
+# S42 progress (Ralph loop; instructions in docs/RALPH-S42.md)
+
+Started 25 Nov 2026. Notes: `docs/S42-NOTES.md`. Evidence: `docs/S42-EVIDENCE.md`,
+`scripts/numerics/s42_evidence.py` (run at the start of stage 0: exits 0).
+
+**Grading tags.** `[Lean]` proved in Lean, no `sorry`. `[script]` asserted by a script that has been
+run. `[source]` read in a source named in "Sources" (PRIMARY = the paper or its abstract; SECONDARY = a
+survey or later paper). `[memory]` from memory, not yet checked. No statement here claims novelty.
+
+## Stages
+| Stage | Status | Files | Commit |
+|---|---|---|---|
+| 0. Prior art and library scan | **done 25 Nov 2026** | this file | see git log |
+| 1. Ideal classes: partial zeta = Epstein zeta of an ideal lattice; class-group L-functions | not started | | |
+| 2. Symmetry is not stability: zeros of `Z_{x²+5y²}` off the line | not started | | |
+| 3. Harmonic twists; continuation of `L(ψ, s)`, `L(ψ², s)`; `L(ψ², 3) ≠ 0` | not started | | |
+| 4. Periods: `ϖ`, Kronecker limit, critical values | not started | | |
+| 5. The Siegel tower of `𝒪_K` | not started | | |
+| 6. Characters, Jacobi sums and Pham's polyhedron for the Fermat quartic | not started | | |
+| 7. Gluing: `NS ⊕ T ⊂ H²`, integral Hodge classes in `T ⊗ T`, the flux constant | not started | | |
+| 8. The Fermat quartic fourfold explained | not started | | |
+| 9. Hodge classes in Lean | not started | | |
+| 10. Dictionary | not started | | |
+
+## Stage 0: prior art and library scan
+
+### 0.1 What the scan changes in the plan
+
+The local TauCeti pin (83769e4) already has much of the algebraic frame for stages 1, 4, 6, 7 and 9.
+What is missing is each bridge to our analytic results. Per stage:
+
+| Stage | Already in Mathlib / TauCeti (local pin) | Still to do |
+|---|---|---|
+| 1 | Mathlib `mixedEmbedding.idealLattice` (a full lattice; `covolume_idealLattice`). TauCeti: `rayClassCoeff (Modulus.one K) c` and its Dirichlet series (the partial zeta function of an ideal class, `LFunctions/DedekindZeta/PartialZeta.lean`); `LSeries_rayClassCoeff_one_eq_tsum_idealSet` (partial zeta `= N(J)^s/w · ∑_{x ∈ σ(J) ∩ cone} N(x)^{−s}`, `UnitQuotient.lean`); `L(s, χ) = ∑_c χ(c) ζ(s, c)` and its inverse on `Re s > 1` (`Hecke/Orthogonality.lean`); `mixedDual_idealLattice` and `covolume_idealLattice_dual` (the Euclidean dual of an ideal lattice is the lattice of the trace-dual ideal, `CanonicalEmbedding/TraceDual.lean`); positive definite form classes ≃ Picard group (`BinaryQuadraticForm/Ideal/PicEquivalence.lean`, after Cox, Thm 7.7). | For `K` imaginary quadratic: the cone is all of the lattice minus 0, and `N(x) = ‖x‖²` (our `mixedInner_self_eq_norm`), so the partial zeta function is `N(J)^s/w · epsteinZeta(σ(J))`. Then continuation and functional equation from our `epsteinFEPair`. No continuation or functional equation of a partial zeta function or of a Hecke L-function was found in the local pin (the files `Hecke/Basic.lean`, `Hecke/Primitive.lean` define `heckeLFunctionC` as a canonical continuation "whether or not a continuation to the plane exists"). |
+| 2 | Mathlib `hardyZ`, Dirichlet L-functions. | Numerics only. |
+| 3 | TauCeti: harmonic polynomials as algebra (`RingTheory/MvPolynomial/Harmonic.lean`, `Harmonic/Orthogonal.lean`, `Analysis/MvPolynomial/Laplacian.lean`, `Sphere.lean`); `LFunctions.Grossencharacter K 𝔪` (algebraic Hecke character presented at a modulus, with `unitaryWeight` and `infinityType`). | Theta inversion with a harmonic polynomial: not found (no hit for "harmonic" under `NumberTheory/ModularForms/` or `LFunctions/Theta/`). `ψ` as a `Grossencharacter`: the S41 open problem, now with a target structure. |
+| 4 | TauCeti `Analysis/SpecialFunctions/EllipticIntegral/Lemniscate.lean`: `lemniscateConstant`, `lemniscateConstant_eq_beta`, `lemniscateConstant_eq_Gamma` (`ϖ = Γ(1/4)²/(2√(2π))`), `lemniscateConstant_eq_pi_div_agm`; `Gauss.lean` (`K(k) = π/(2·agm 1 √(1 − k²))`). Mathlib `Analysis/SpecialFunctions/ArithmeticGeometricMean.lean`. | No Kronecker limit formula, no Chowla–Selberg, no link from `ϖ` to an L-value or to `E₄(i)`. |
+| 5 | Nothing on Siegel theta series or Koecher–Maass series outside our own `TauTrack/Siegel/`. | All of it. |
+| 6 | Mathlib `NumberTheory/JacobiSum/Basic.lean` (`jacobiSum_eq_gaussSum_mul_gaussSum_div_gaussSum`, `gaussSum_pow_eq_prod_jacobiSum`); TauCeti `JacobiSum/Quartic.lean` (`−χ(−1)J(χ, χ)` is primary modulo `(1 + i)³`), `GaussSum/Stickelberger.lean`. TauCeti simplicial complexes: `AlgebraicTopology/SimplicialComplex/` with `Join/`, `ChainComplex.lean` (ordered simplicial chains), `Collapse/`. | No Fermat or diagonal hypersurface, no point counts by Jacobi sums. Pham's polyhedron as a join of finite sets is within reach of `SimplicialComplex/Join`. |
+| 7 | TauCeti `LinearAlgebra/IntegralLattice/Discriminant/` (discriminant group, bilinear and quadratic forms, `Smith.lean`), `Overlattice/` (intermediate lattices `L ≤ M ≤ L^∨` ≃ subgroups of the discriminant group; isotropic subgroups; `Graph.lean`), `LinearAlgebra/Matrix/SmithNormalForm/`. | The instance: `NS` and `T` of the Fermat quartic. |
+| 8 | TauCeti `AlgebraicGeometry/IntersectionNumber/` (curves on arithmetic surfaces: special fibres), `LowDimTopology/Plumbing/IntersectionForm.lean`. | Nothing for planes in a fourfold; no Chern classes of normal bundles. Stays numeric plus `decide`. |
+| 9 | TauCeti `Geometry/Hodge/`: `HodgeStructureOn`, `HodgeStructure`, `piece`, `IsHodgeDecomposition`, `tensorProduct`, `internalHom`, `tate`, `IsPolarization`, `isMorphism_iff_mem_internalHom_piece` (morphisms = real `(0,0)` classes of the internal Hom), `WeightOne/` (complex structures ↔ weight-one structures). Ours: `Siegel/Hodge.lean` (`siegelHodgeStructure Z`). | No predicate "Hodge class of type `(p, p)`"; no exterior or symmetric power of a Hodge structure (no hit under `Geometry/Hodge/`). `Λ²` must be built, or taken as a sub-structure of the tensor square. |
+
+### 0.2 Library searches (local, 25 Nov 2026)
+
+Method: `ls` of `Mathlib/NumberTheory`, `Mathlib/NumberTheory/NumberField`, `TauCeti/NumberTheory`,
+`TauCeti/NumberTheory/LFunctions`, `TauCeti/Geometry/Hodge` and the directories named below; then
+`grep -rliE` over each library with the full list of hits (or a count by directory where the list was
+long); then the module docstrings of the files named in 0.1.
+
+| Term | Mathlib | TauCeti (local pin) |
+|---|---|---|
+| `idealLattice` | 5 files (`CanonicalEmbedding/Basic.lean`, `ConvexBody.lean`, `FundamentalCone.lean`, `Ideal/Asymptotics.lean`, `Discriminant/Basic.lean`) | 7 files (`CanonicalEmbedding/IdealLattice.lean`, `TraceDual.lean`, `PoissonSummation.lean`, `UnitAction.lean`, `Global/Counting/CongruenceLattice.lean`, `LFunctions/Theta/Gaussian.lean`, `MellinKernel.lean`) |
+| harmonic / spherical polynomial, Hecke–Bochner | none | 8 files, none on theta series (see 0.1, stage 3) |
+| Epstein | none | `LFunctions/Theta/Epstein.lean` only (plus three unrelated hits on the name) |
+| Kronecker limit, Chowla, lemniscate, AGM | `ArithmeticGeometricMean.lean` | `EllipticIntegral/` (19 files incl. `Lemniscate.lean`, `Gauss.lean`, `AGM/`, `BrentSalamin.lean`); no Kronecker limit, no Chowla–Selberg |
+| Hodge class | none | the phrase only, in `Geometry/Hodge/InternalHom/Basic.lean` |
+| Koecher, Siegel–Weil, Siegel theta, Siegel modular | none (one unrelated hit, `HardyZ.lean`) | none (one unrelated hit, `SiegelFunction/Asymptotics.lean`) |
+| Fermat curve / hypersurface / quartic, diagonal hypersurface | none | none |
+| intersection number / pairing | none | 55 files, all on curves, arithmetic surfaces and low-dimensional topology (`AlgebraicGeometry/IntersectionNumber/`, `Curves/StableReduction/`, `LowDimTopology/`) |
+| discriminant group / form | none | `LinearAlgebra/IntegralLattice/Discriminant/` (11 files), `Overlattice/` (10), `FiniteBilinearModule/`, `NumberTheory/ModularForms/ThetaSeries/DiscriminantGroup.lean`, `Milgram.lean` |
+| Smith normal form | 5 files (`LinearAlgebra/FreeModule/PID.lean` and neighbours) | 19 files (`LinearAlgebra/Matrix/SmithNormalForm/`, `IntegralLattice/Discriminant/Smith.lean`) |
+| simplicial complex | `AlgebraicTopology/SimplicialComplex/Basic.lean`, `Analysis/Convex/SimplicialComplex/` | 186 files (`AlgebraicTopology/SimplicialComplex/` with `Join/`, `ChainComplex.lean`, `Realization/`, `Subdivision/`, `Collapse/`) |
+| theta series of lattices as modular forms | — | `NumberTheory/ModularForms/ThetaSeries/` (29 files): `GeneralLevel.lean` is the Hecke–Schoeneberg theorem (`ZLattice.thetaFormOfLevel`: an even lattice of rank `2k` and level `N` gives a form of weight `k` on `Γ₁(N)` with nebentypus), `Nebentypus.lean`, `Fricke.lean`, `E8.lean`, `RankSixteen.lean`, `Leech.lean` |
+| binary quadratic forms | `NumberTheory/Zsqrtd/`, `SumTwoSquares.lean` | `NumberTheory/BinaryQuadraticForm/` (reduction, finiteness of classes, composition, `Ideal/ClassNumber.lean`, `Ideal/PicEquivalence.lean`, `HilbertClassPolynomial.lean`), `ClassNumberOne/HeegnerNumbers.lean` |
+
+A search for "glue" was too broad to be useful (837 TauCeti files, mostly topology); the lattice
+meaning is covered by "discriminant group" and `Overlattice/`.
+
+Consequence worth acting on: `ZLattice.thetaFormOfLevel` in rank 2 makes the theta series of
+`x² + xy + 6y²` and `2x² + xy + 3y²` modular forms of weight 1 on `Γ₁(23)` in Lean, so the identity
+`θ_{Q₀} − θ_{Q₁} = 2η(z)η(23z)` could be proved by a Sturm bound (TauCeti has Sturm for finite index)
+once `η(z)η(23z)` is a form at that level. Recorded as an option for stage 1; not attempted.
+
+### 0.3 Prior art: what is in print and what was not found
+
+The working assumption of `S42-NOTES.md` §2 was tested against the literature (search of 25 Nov 2026;
+"not found" means not found in that search, nothing more).
+
+| Our result | In print? |
+|---|---|
+| Fermat quartic fourfold: 960 planes; rank 142; `P·P′ = 7, −2, 1, 0` | **Yes.** Degtyarev–Shimada 2016 count `(2d+1)!!·m^{d+1}` standard subspaces (960). Aljovin–Movasati–Villaflor, arXiv:1711.02628, eq. (6): `P_i·P_j = (1 − (1 − d)^{m+1})/d` with `m = dim(P_i ∩ P_j)` (gives 7, −2, 1, 0 for `d = 4`); Table 1: for `(n, d) = (4, 4)` rank 142, elementary divisors `1¹⁰⁰·2²·4⁴·8³⁰·16⁴·32²`, and the planes generate the full lattice of Hodge cycles (the **integral** Hodge conjecture, by computer). `[source: PRIMARY, read 25 Nov]` |
+| The same table for the surface | `(n, d) = (2, 4)`: rank 20, elementary divisors `1¹⁸·8²`, so discriminant −64 and discriminant group `(ℤ/8)²`. Agrees with S41 stage 1 and fixes the glue group for stage 7. `[source: PRIMARY]` |
+| Galois character `(142, 0, 42, 0)`; 46 / 92 / 142 classes over ℚ / ℚ(i) / ℚ(ζ₈) | Not found. |
+| `#Y(𝔽_p) = 1 + p + p² + p³ + p⁴ + p²(t − 1) + s·p·a_p(η(4z)⁶)`, `s = 21, 9` | Not found. The surface analogue is in print: Schütt, arXiv:1202.1066, Ex. 30: `#X(𝔽_p) = 1 + b_p + h·p + p²`, `h = 5 + 3χ₋₁(p) + 6(χ₂(p) + χ₋₂(p))`, which is S41 stage 1. `[source: SECONDARY]` |
+| `L(η(4z)⁶, 2) = ϖ²/8` | **Yes.** Rogers–Wan–Zucker, arXiv:1303.2259, Thm 5 and eq. (24): `L(η⁶(4τ), 2) = Γ(1/4)⁴/(64π)`. Their Example 2 prints `L(f, 1) = Γ(1/4)⁴/(16π²)`, twice our `ϖ²/(4π) = Γ(1/4)⁴/(32π²)`; ours satisfies the functional equation and the 45-digit check, so theirs reads as a misprint (arXiv v2; published version not checked). Yang, arXiv:2004.00820, checks Deligne's conjecture for the Fermat quartic numerically. `[source: PRIMARY for L(f, 2)]` |
+| `θ_{x²+xy+6y²} − θ_{2x²+xy+3y²} = 2η(z)η(23z)` and its Artin reading | **Yes.** Serre, *On a theorem of Jordan*, Bull. AMS 40 (2003) 429–440, §5.3; van der Blij 1952. `[source: PRIMARY]` |
+| Degree-two theta of `ℤ[i]` counts Gaussian divisors | The statement was not found. The frame is classical: the coefficient is the number of representations of the binary form `T` by the lattice (Raum–Ryan–Skoruppa–Tornaría, arXiv:1205.6255, eq. (9)); forms of degree 2 and weight 1 are all theta series (Weissauer, Math. Z. 210 (1992)); the square-determinant condition is `det T = (det X)²·det S`. Gauss, *Disquisitiones*, arts. 157 ff. treat representation of forms by forms (text not read). |
+
+Reading: the convolution and the tower are classical, as S42-NOTES §2 says. On the fourfold, the lattice
+side (planes, intersection numbers, rank, even the integral statement) is published; the arithmetic side
+(Galois character, fields of definition, point counts, the factorisation of `L(H⁴(Y), s)`) was not
+found. Not finding something in one search is weak evidence; a specialist may know it.
+
+A Lean repository exists: `github.com/BenFrohman/FermatPlanes` (Apache-2.0, created 21 Sep 2026, "planes
+on the Fermat quartic fourfold with ζ⁴ = −1. Not the Hodge conjecture."). Not read beyond its description.
+
+### 0.4 Corrections to the brief and the notes, from the source check
+
+1. **Pham** proves that the complex of translates of one real simplex is an equivariant deformation
+   retract and that the homology is the cyclic module `J/I` generated by
+   `e = (1 − ω₁)⋯(1 − ω_{n+1})·(simplex)` (Théorème 1). The word "join" is Milnor's (*Singular points of
+   complex hypersurfaces*, §9; not checked). Stage 6 should cite both.
+2. **Hurwitz** writes `E_n` for the numbers now called Hurwitz numbers: `∑′(r + is)^{−4n} =
+   (2ω)^{4n}E_n/(4n)!`, `E₁ = 1/10`, `E₂ = 3/10`, `E₃ = 567/130` (eq. (D) and Table II). These give
+   stage 3(a) three values to assert, not one.
+3. **Bombieri–Hejhal**: the hypotheses are GRH for each constituent and "a modest spacing hypothesis"
+   on its zeros (few abnormally small gaps), with Euler products, a common functional equation,
+   Ramanujan on average and Selberg orthogonality. It is not a pair-correlation hypothesis.
+4. **Shioda–Ran**: Ran's Theorem 4.9 is stated for prime degree; the degree-4 case is quoted from
+   Shioda (Math. Ann. 245 (1979) 175–184; one search result gave the pages as 175–198) through
+   da Silva's notes, arXiv:2101.04739 Thm 2.6 and arXiv:2105.04695 Thm 2.26. For `(n, d) = (4, 4)` the
+   stronger integral statement is Aljovin–Movasati–Villaflor's.
+5. **The Hodge-type rule** `⟨a⟩ = ∑aᵢ/m` was not found in Shioda–Katsura §3 (which has the zeta
+   function as a product over characters of `1 − j(a)T`); da Silva attributes it to Ran and Shioda.
+6. **Stage 8(e)** has a target: the plane lattice of `Y` should have discriminant
+   `2²·4⁴·8³⁰·16⁴·32² = 2¹²⁶`.
+7. **Stage 7** can start from published data: `disc NS = −64`, glue group `(ℤ/8)²`, `T = diag(8, 8)`.
+
+### 0.5 Remote scan (25 Nov 2026): what exists outside our pin
+
+Scope: TauCeti `main` (55ade22, 25 Nov; Lean v4.37.0-rc1; tau-track is on v4.36.0-rc2 with the pin
+83769e4; about 13,000 Lean files are newer than the pin), AxiomMath (Stacks, Weil, MMP, CFSG,
+DedekindZetaZeroFree, TernaryPoly), PNT+, `leanprover-community/riemann-hypothesis`,
+`Paul-Lez/HodgeConjecture`, open Mathlib and TauCeti pull requests. Path listings were complete for
+every repository; declarations were read in about 110 files, the rest is by path name. GitHub code
+search does not index the riemann-hypothesis repository. The four TauCeti statements marked ✓ were
+re-read by me on `main`.
+
+| Stage | Upstream or elsewhere (not at our pin) |
+|---|---|
+| 1 | **TauCeti `main`, `LFunctions/DedekindZeta/CompletedPartialZeta.lean`** ✓: `completedPartialZeta I`, `completedPartialZeta_one_sub : completedPartialZeta I (1 − s) = completedPartialZeta (FractionalIdeal.dualEquiv ℤ ℚ I) s`, `completedDedekindZeta_eq_sum_completedPartialZeta`, `analyticAt_completedPartialZeta_iff`, the residue. This is the continuation and functional equation of the partial zeta function of every ideal class of every number field. Also new: `BinaryQuadraticForm/GenusCharacter`, `Ideal/ComplexLattice.lean` (`complexOrderIdeal f D ⊂ ℂ`). DedekindZetaZeroFree (Apache-2.0, Lean v4.35.0-rc3): `partialDedekindZeta`, `hasMellin_classTheta`, `topRayClassEquivClassGroup`. Open Mathlib PRs #45713, #46355, #46387, #46389, #46394 move covolume from `ZLattice` to `Submodule.covolume`. |
+| 3 | **TauCeti `main`, `LFunctions/Theta/Harmonic.lean`** ✓: `tsum_harmonicFactor_mul_archGaussian_add_eq_mixedDual` (theta inversion with weight `z^k` or `z̄^k` at the complex places, any full lattice of the mixed space, shifted) and `mixedFourier_harmonicFactor_mul_archGaussian`. At our pin: `Analysis/SpecialFunctions/Gaussian/Harmonic.lean` (`fourier_complexHarmonicMonomial_mul_cexp_neg_mul_norm_sq`, on `ℂ`). New upstream: `Grossencharacter/{Harmonic, Theta, GaussSum, Conductor}.lean`, `Hecke/LogDeriv.lean` (`threeFourOne_re_neg_logDeriv_LSeries_nonneg`). On `main` there is still no continuation, functional equation or non-vanishing theorem for `heckeLFunctionC`; open TauCeti PRs #43130 (`Hecke/Nonvanishing.lean`), #43188, #42121, and **#42178 (Grössencharaktere of `ℚ(i)`)**. DedekindZetaZeroFree: `heckeFunctionalEquation`, `heckeL_ne_zero` (ray class characters, so finite order: non-vanishing for `Re s > 31/32`). riemann-hypothesis (no licence): `continuation_ne_zero_of_one_le_re` for every unitary idele-class character, the only place that covers `ψ²`. |
+| 4 | No Kronecker limit formula or Chowla–Selberg in TauCeti. riemann-hypothesis has `KroneckerLimit : Prop` (a statement) and a file on Chowla–Selberg mean log periods (names only). |
+| 5 | Nothing on Siegel theta series of degree `g` in TauCeti. riemann-hypothesis has a directory `SiegelThetaTransformation/` (247 files, hermitian setting; names only). |
+| 6, 8 | **TauCeti `main`, `NumberTheory/JacobiSum/Diagonal.lean`** ✓: `card_sum_mul_pow_eq`, the number of solutions of `∑ aᵢxᵢ^{dᵢ} = b` over a finite field as `q^{n−1}` plus a sum of multiple Jacobi sums (Weil 1949 in Lean), with `JacobiSum/Multiple.lean` (`multiJacobiSum`). AxiomMath Stacks: `ProjectiveSpace/FermatQuartic/` (`fermatQuartic k` is smooth with trivial dualizing module; no point counts). `BenFrohman/FermatPlanes` (Apache-2.0): the planes lie on the fourfold. Intersection theory: Stacks has a Chow ring, Chern classes and an excess intersection formula (`Chow/BivariantLemmas/ExcessIntersectionFormula.lean`); MMP has the Hodge index theorem on surfaces; nothing specific to fourfolds. |
+| 7 | **TauCeti `main`, `LinearAlgebra/IntegralLattice/Overlattice/Embedding.lean`** ✓: `nonempty_discriminant_neg_isometry_iff_exists_primitive_overlattice` (Nikulin: an even unimodular overlattice of `L ⊕ M` in which both are primitive exists iff the discriminant forms are anti-isometric), with `FiniteBilinearModule/NikulinDecomposition.lean` and `IntegralLattice/PrimitiveEmbedding.lean`. |
+| 9 | No Hodge-class predicate and no exterior powers of Hodge structures on TauCeti `main`. New there: `Geometry/Hodge/MumfordTate.lean`, `DeligneTorus.lean`, `NumberField/CMType/`. `Paul-Lez/HodgeConjecture` is **Apache-2.0** (NOTICE: "Copyright 2026 The Formal Conjectures Authors"); its abstract definition is `HodgeStructure.Pure.hodgeClasses p H := Submodule.comap (ofBase ℚ V) ((H.piece p p).restrictScalars ℚ)` (`Lemmas/LinearAlgebra/HodgeStructure.lean`). It may be used as a model with attribution. |
+| 2 | TauCeti `main`: `LFunctions/Zeros/` (`zeroCountingFunction`, `AllOnCriticalLine`, `HeckeGRH` as a statement). PNT+: `RectangleArgumentPrinciple.lean`. Nothing anywhere on zeros of linear combinations of L-functions. |
+
+### 0.6 Plan adjustments and one decision for the owner
+
+- **Stage 1(b) is no longer a new Lean result in general.** TauCeti `main` has the functional equation
+  of every partial zeta function. On our pin the stage still does something that is not upstream: it
+  identifies the partial zeta function of a class of an imaginary quadratic field with the Epstein zeta
+  function of the ideal lattice (`N(J)^s/w · Z_{σ(J)}(s)`) and gets the functional equation from
+  `epsteinFEPair`. It is to be written and described as the Epstein route to a result TauCeti has.
+- **Stage 3(b)** on our pin starts from `fourier_complexHarmonicMonomial_mul_cexp_neg_mul_norm_sq`;
+  the lattice statement is upstream. Same wording rule.
+- **Stage 3(c)**: `ψ²` has infinite order, so DedekindZetaZeroFree's `heckeL_ne_zero` does not apply;
+  only the riemann-hypothesis corpus covers it, and it has no licence.
+- **Stage 9(a)** may follow `Pure.hodgeClasses`, with the Apache-2.0 attribution in the file header.
+- **Decision for the owner (not taken in the loop):** moving the TauCeti pin from 83769e4 to `main`
+  would bring `CompletedPartialZeta`, `Theta/Harmonic`, `JacobiSum/Diagonal`, the Nikulin overlattice
+  theorem, `CMType` and `MumfordTate`. The cost is a toolchain change (v4.36.0-rc2 → v4.37.0-rc1) and a
+  rebuild and repair of all of tau-track against about 18,000 changed upstream files. The loop stays
+  on the present pin.
+
+## Reusable components
+None yet from S42. S41's are listed in `docs/S41-PROGRESS.md`. `scripts/numerics/s42_evidence.py` has
+`count_points` (points of a diagonal hypersurface by convolving the law of `x⁴`), `common_dim` (the
+dimension of the intersection of two standard linear subspaces of a Fermat variety, by monodromy
+around the cycles of two matchings) and an exact rank / inverse modulo `2⁶¹ − 1`.
+
+## Open problems
+- The Gaussian-divisor formula for the degree-two theta series of `ℤ[i]` is asserted by script only;
+  a proof (stage 5(b)) and a published statement are both outstanding.
+- The Galois character `(142, 0, 42, 0)` and the point-count formula for `Y` are asserted by script
+  only; no source found. Stage 8 derives them.
+- Rogers–Wan–Zucker's printed `L(η(4z)⁶, 1)` differs from ours by a factor 2; the published version
+  of their paper has not been checked.
+
+## Sources (stage 0, 25 Nov 2026)
+
+PRIMARY = the paper's own text or abstract was read. SECONDARY = stated by a later source that was read.
+
+| Topic | Citation | Grade |
+|---|---|---|
+| Fermat varieties, linear cycles, integral Hodge | E. Aljovin, H. Movasati, R. Villaflor Loyola, *Integral Hodge conjecture for Fermat varieties*, arXiv:1711.02628 (eq. (6), Table 1; journal reference not verified) | PRIMARY |
+| Linear subspaces of Fermat varieties | A. Degtyarev, I. Shimada, *On the topology of projective subspaces in complex Fermat varieties*, J. Math. Soc. Japan 68 (2016) 975–996, arXiv:1405.4683 | PRIMARY |
+| Hodge conjecture, prime degree | Z. Ran, *Cycles on Fermat hypersurfaces*, Compositio Math. 42 (1980) 121–142, Thm 4.9, numdam.org/item/CM_1980__42_1_121_0/ | PRIMARY |
+| Hodge conjecture, degree 4 | T. Shioda, *The Hodge conjecture for Fermat varieties*, Math. Ann. 245 (1979) 175–184; G. da Silva Jr., arXiv:2101.04739 Thm 2.6, arXiv:2105.04695 Thm 2.26 | SECONDARY |
+| Zeta function of a Fermat variety by Jacobi sums | T. Shioda, T. Katsura, *On Fermat varieties*, Tohoku Math. J. 31 (1979) 97–115, §3 | PRIMARY |
+| Point counts, Jacobi sums as Hecke characters | A. Weil, Bull. AMS 55 (1949) 497–508; Trans. AMS 73 (1952) 487–495 | SECONDARY |
+| The polyhedron of a Fermat variety | F. Pham, *Formules de Picard–Lefschetz généralisées et ramification des intégrales*, Bull. SMF 93 (1965) 333–367, Théorème 1, numdam.org/item/BSMF_1965__93__333_0/ | PRIMARY |
+| Lemniscate sums | A. Hurwitz, *Ueber die Entwickelungscoefficienten der lemniscatischen Functionen*, Math. Ann. 51 (1899) 196–226, eq. (D), Table II, zenodo.org/records/1739284 | PRIMARY |
+| Critical values of Hecke L-functions of imaginary quadratic fields | R. M. Damerell, *L-functions of elliptic curves with complex multiplication* I, II, Acta Arith. 17 (1970) 287–301; 19 (1971) 311–317 (normalisation not confirmed) | SECONDARY |
+| Chowla–Selberg; `η(i) = Γ(1/4)/(2π^{3/4})` | S. Chowla, A. Selberg, *On Epstein's zeta-function*, J. reine angew. Math. 227 (1967) 86–110 (paper not read) | SECONDARY |
+| Deligne's conjecture; gamma factors from Hodge numbers | P. Deligne, *Valeurs de fonctions L et périodes d'intégrales*, Proc. Sympos. Pure Math. 33(2) (1979) 313–346: Def. 1.3, Conj. 1.8, Table 5.3 (English translation by Ghate–Beineke read) | PRIMARY |
+| Zeros of Epstein zeta functions off the line | H. Davenport, H. Heilbronn, *On the zeros of certain Dirichlet series* I, II, J. London Math. Soc. 11 (1936) 181–185, 307–312; through Y. Lee, arXiv:1204.6297 | SECONDARY |
+| Zeros of linear combinations of Euler products | E. Bombieri, D. Hejhal, Duke Math. J. 80 (1995) 821–862; through Hejhal, C. R. Acad. Sci. Paris 338 (2004), and Lamzouri–Lee, arXiv:2010.10490 | SECONDARY |
+| Towers of theta lifts | S. Rallis, Compositio Math. 51 (1984) 333–399; S. Kudla, Invent. Math. 83 (1986) 229–255; through W. T. Gan, arXiv:2303.14918, Props 2.3, 3.2 | SECONDARY |
+| `E₈ ⊕ E₈` and `D₁₆⁺` in degree ≤ 3 and 4 | Witt 1941; Igusa 1967; Kneser 1967; Igusa 1981; through Chenevier–Lannes, arXiv:1409.7616, ch. V §2 | SECONDARY |
+| `NS` of the Fermat quartic: 48 lines, discriminant −64 | M. Schütt, T. Shioda, R. van Luijk, *Lines on Fermat surfaces*, J. Number Theory 130 (2010) 1939–1963, arXiv:0812.2377, Prop. 6.2 | PRIMARY |
+| `T = diag(8, 8)`; the form `η(4τ)⁶`; point counts of `X` | M. Schütt, *Two lectures on the arithmetic of K3 surfaces*, arXiv:1202.1066, Ex. 17, 19, 30, Thm 29 (Livné 1995); LMFDB 16.3.c.a | SECONDARY |
+| `L(η(4z)⁶, 2) = Γ(1/4)⁴/(64π)` | M. Rogers, J. Wan, I. Zucker, *Moments of elliptic integrals and critical L-values*, Ramanujan J., arXiv:1303.2259, Thm 5, eq. (24) | PRIMARY |
+| Deligne's conjecture for the Fermat quartic, numerically | W. Yang, arXiv:2004.00820 | SECONDARY (abstract level) |
+| `η(z)η(23z)` and `x³ − x − 1` | J.-P. Serre, *On a theorem of Jordan*, Bull. AMS 40 (2003) 429–440, §5.3 | PRIMARY |
+| Degree 2, weight 1 Siegel forms are theta series | R. Weissauer, Math. Z. 210 (1992) 91–96; Raum–Ryan–Skoruppa–Tornaría, arXiv:1205.6255, eq. (9); Ibukiyama–Skoruppa, Abh. Math. Sem. Hamburg 77 (2007) 229–235 | SECONDARY |
+| Hodge conjecture for `X × X` (S41) | N. Buskin, arXiv:1510.02852; Ramón-Marí (through Buskin's abstract) | SECONDARY |
+| RH and Dirichlet GRH, formal proof | Lean FRO and Mathlib Initiative, statement of 21 Nov 2026, leanprover-community.github.io/blog/posts/riemann-hypothesis/ | PRIMARY |
+
+Still `[memory]`: Milnor's "join" description; Koecher–Maass series for theta series of binary forms;
+Gauss's articles on representation of forms by forms (headings seen, text not read).
