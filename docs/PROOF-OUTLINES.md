@@ -3556,3 +3556,21 @@ Not proved. Künneth for `X × X`, `H¹(X) = H³(X) = 0`, `H²(X, ℚ) = NS ⊕ 
 are the content of `hKunneth`. Tensor products are not built functorially (as in 9(b), 9(c)): the pieces
 are given by their types.
 
+### S42 stage 2(b). Thirteen certified zeros of `Z_{x²+5y²}` off the critical line (`scripts/numerics/epstein_certified_zero.py`, 25 Nov 2026)
+
+Statement. For each of 13 explicit centres `s₀` with `0.59 < Re s₀ < 0.94`, `15 < Im s₀ < 97`,
+`Z = ζL(χ₋₂₀) + L(χ₋₄)L(χ₅)` has exactly one zero in `|s − s₀| < 10⁻⁶`. Computer-assisted.
+
+1. **Enclosures.** Balls in correctly rounded decimal arithmetic; `Z` from the twenty series
+   `∑(20m + r)^{−s}` by Euler–Maclaurin (DLMF 2.10.1) with the remainder bounded by
+   `|B̃_{2K}| ≤ |B_{2K}|` (Fourier series) and `∫_N^∞|f^{(2K)}|`.
+2. **A priori bound.** On `|w − s₀| ≤ 0.1`, each Euler–Maclaurin term is bounded by its absolute value at
+   `Re w = Re s₀ − 0.1`, `|w| ≤ |s₀| + 0.1`, `|w − 1| ≥ |s₀ − 1| − 0.1`; `|Z| ≤ 2(∑_r|H_r|)²`.
+3. **Derivatives.** Cauchy's estimates give `|Z''|` on the small disc and the error of the central
+   difference quotient for `Z'(s₀)`.
+4. **Rouché.** Taylor: `Z(s) = Z(s₀) + Z'(s₀)(s − s₀) + E`, `|E| ≤ |Z''|ρ²/2`; on `|s − s₀| = ρ`,
+   `|Z(s) − Z'(s₀)(s − s₀)| ≤ |Z(s₀)| + |Z''|ρ²/2 < |Z'(s₀)|ρ`, so one zero inside, as for the linear map.
+
+Not proved in Lean. The script is the proof; the identity `Z_{x²+5y²} = A + B` is stage 1 (Lean for the
+general class-sum statement, script for this instance).
+

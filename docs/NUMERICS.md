@@ -86,6 +86,14 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S42 stage 2(b): certified zeros off the line (25 Nov 2026, `scripts/numerics/epstein_certified_zero.py`)
+
+Standard library (`decimal`, 45 digits, ball arithmetic), about 45 s, asserting. Record:
+`docs/S42-PROGRESS.md`, "Stage 2(b)".
+- Evaluator: balls for `ζ(2)`, `L(3, χ₋₄)` contain `π²/6`, `π³/32`; three Euler–Maclaurin choices overlap at `0.7 + 20.5i`.
+- The 13 zeros of `Z = ζL(χ₋₂₀) + L(χ₋₄)L(χ₅)` with `Re s > 1/2`, `Im s ≤ 100`: each the unique zero in a disc of
+  radius `10⁻⁶` (Rouché, Cauchy estimates, `R₀ = 0.1`); first `0.93296969748541410476 + 15.66824953127847236i`.
+
 ## S42 stage 3(b4): theta inversion for `ψ` (25 Nov 2026, `scripts/numerics/psi_theta_inversion.py`)
 
 Standard library, floating point, under a second, asserting. Record: `docs/S42-PROGRESS.md`, "Stage 3(b4)".

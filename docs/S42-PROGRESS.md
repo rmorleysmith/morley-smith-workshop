@@ -15,10 +15,11 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 1(b). Lean: every lattice of the plane is similar to its dual; `Λ_L(1 − s) = covol(L)^{2s−1}Λ_L(s)`; ideal lattices | **done 25 Nov 2026** | tau-track/TauTrack/S42/PlanarEpstein.lean | see git log |
 | 1(c). Lean: the partial zeta function of a class = `N(J)^s/w ·` Epstein zeta of the ideal lattice; `ζ_K` and `L(s, χ)` as sums over classes; functional equation and residue of `L(s, χ)` | **done 25 Nov 2026** (the `D = −20` instance is script only) | tau-track/TauTrack/S42/ClassZeta.lean; part F of scripts/numerics/epstein_class_group.py | see git log |
 | 2. Symmetry is not stability: zeros of `Z_{x²+5y²}` off the line | **done 25 Nov 2026** | scripts/numerics/epstein_offline_zeros.py | see git log |
+| 2(b). Certified enclosures: the 13 zeros of `Z_{x²+5y²}` with `Re s > 1/2`, `Im s ≤ 100`, each the unique zero in a disc of radius `10⁻⁶` (ball arithmetic in correctly rounded decimal, Euler–Maclaurin with remainder bound, Rouché with Cauchy estimates) | **done 25 Nov 2026** | scripts/numerics/epstein_certified_zero.py | see git log |
 | 3(a). Harmonic twists of the Epstein zeta function of `ℤ[i]` are Hecke L-functions; Hurwitz numbers; `L(ψ², 3) = ϖ⁴/(16π)` numerically | **done 25 Nov 2026** | scripts/numerics/harmonic_twists.py | see git log |
 | 3(b1). Lean: theta inversion with the harmonic polynomial `αⁿ` on `ℤ[i]`: `θ_n(t) = (−i)ⁿ t^{−(n+1)} θ_n(1/t)`; `θ_n = 0` unless `4 ∣ n` | **done 25 Nov 2026** | tau-track/TauTrack/S42/GaussTheta.lean | see git log |
 | 3(b2). Lean: the Mellin transform of `θ_n`: `Λ_n` entire, `Λ_n(n + 1 − s) = (−i)ⁿΛ_n(s)`, `Λ_n = π^{−s}Γ(s)Z_n` for `Re s > n/2 + 1`; `Λ₄(5 − s) = Λ₄(s)` | **done 25 Nov 2026** | tau-track/TauTrack/S42/GaussL.lean | see git log |
-| 3(b3). Lean: `∑ψ(α)²/|α|^{2s} = (1 + 4·2^{−s})·Z₄(s)` for `Re s > 3`; `(1 + 4·2^{−s})Λ₄(s)` entire: the continuation of `L(ψ², s)` | **done 25 Nov 2026** (`L(ψ, s)` itself not done: open problem) | tau-track/TauTrack/S42/GaussPsi.lean | see git log |
+| 3(b3). Lean: `∑ψ(α)²/|α|^{2s} = (1 + 4·2^{−s})·Z₄(s)` for `Re s > 3`; `(1 + 4·2^{−s})Λ₄(s)` entire: the continuation of `L(ψ², s)` | **done 25 Nov 2026** (`L(ψ, s)` itself: stage 3(b4)) | tau-track/TauTrack/S42/GaussPsi.lean | see git log |
 | 3(b4). Lean: theta inversion for `ψ` (`S(t) = 8(4t)^{−3}S(1/(4t))`, Poisson summation shifted by `½`); `Λ_ψ` entire, **`Λ_ψ(3 − s) = Λ_ψ(s)`**, `Λ_ψ(s) = 2^sπ^{−s}Γ(s)Z_ψ(s)` for `Re s > 2`: the continuation and functional equation of `L(ψ, s)` (`η(4z)⁶`) | **done 25 Nov 2026** | tau-track/TauTrack/S42/GaussPsiL.lean; scripts/numerics/psi_theta_inversion.py | see git log |
 | 3(c). Lean: `Re θ₄(t) > 0` for all `t > 0`, so `Λ₄(σ) > 0` at real `σ`; **`L(ψ², 3) ≠ 0`** (by positivity on the real axis, not by the `3–4–1` inequality) | **done 25 Nov 2026** (the line `Re s = 3` off the real axis is not covered) | tau-track/TauTrack/S42/GaussNonvanishing.lean; scripts/numerics/gauss_theta_positivity.py | see git log |
 | 4. Periods: 42 critical values of six Hecke L-functions of `ℚ(i)` as `r·πᵐ(ϖ/π)^{k−1}`, `r ∈ ℚ`; Kronecker's limit formula and Chowla–Selberg at `z = i`; Deligne's conjecture for `T` stated; gamma factors from Hodge numbers | **done 25 Nov 2026** (script only; no Lean in this stage) | scripts/numerics/lemniscate_periods.py | see git log |
@@ -492,9 +493,57 @@ mixture `A ± B`; only the combinations over the class group (`A`, the sum; `B`,
 pure, in the sense of having an Euler product.
 
 ### Not done in stage 2
-Interval arithmetic. Heights above 100, where the Davenport–Heilbronn zeros with `Re s > 1` and the
+Interval arithmetic (done in stage 2(b): the 13 zeros are certified). Heights above 100, where the Davenport–Heilbronn zeros with `Re s > 1` and the
 Bombieri–Hejhal proportion would be seen. The same experiment for `D = −23`, where the summands are
 not Dirichlet L-functions and GRH is a hypothesis.
+
+## Stage 2(b): certified zeros off the line (script, 25 Nov 2026)
+
+`scripts/numerics/epstein_certified_zero.py`, standard library (`decimal`, 45 digits), about 45 seconds,
+exits 0. A computer-assisted proof: every number is a ball that contains the true value. `[script]`
+
+### Definitions
+- A **ball** `(c, r)` is a complex centre `c` and a radius `r ≥ 0`; it *contains* `x` if `|x − c| ≤ r`.
+  Arithmetic on balls returns a ball containing every result of the operation on contained values;
+  the rounding of each operation is added to the radius. Python's `decimal` `+, −, ×, ÷, exp, ln` are
+  correctly rounded (documented: "the result is correctly rounded"), so one unit in the last place
+  bounds each rounding; radii are computed rounding towards `+∞`. `e^{iθ}` is a Taylor series at
+  `θ/2^k` with its remainder, squared `k` times.
+- **Euler–Maclaurin** (DLMF 2.10.1 `[source, PRIMARY]`): for `f(x) = (20x + r)^{−s}` and `X = 20N + r`,
+  `∑_{m≥0} f(m) = ∑_{m<N} f(m) + X^{1−s}/(20(s−1)) + X^{−s}/2 + ∑_{k=1}^{K−1} B_{2k}/(2k)!·20^{2k−1}(s)_{2k−1}X^{−s−2k+1} + R`,
+  `R = ∫_N^∞ (B_{2K} − B̃_{2K}(x))/(2K)!·f^{(2K)}(x)dx`, valid for `Re s > 1 − 2K` by analytic continuation.
+  From the Fourier series of `B̃_{2K}` (DLMF 24.8.1 `[memory]`), `|B̃_{2K}(x)| ≤ |B_{2K}|`, so
+  `|R| ≤ 2|B_{2K}|/(2K)!·20^{2K}|(s)_{2K}|X^{1−σ−2K}/(20(σ + 2K − 1))`.
+- **Rouché's theorem**: if `|f − g| < |g|` on a circle, `f` and `g` have the same number of zeros inside.
+  **Cauchy's estimates**: if `|f| ≤ M_F` on `|w − s₀| ≤ R₀`, then `|f''(s)| ≤ 2R₀M_F/(R₀ − ρ)³` for
+  `|s − s₀| ≤ ρ`, and the central difference `D_h = (f(s₀+h) − f(s₀−h))/2h` satisfies
+  `|f'(s₀) − D_h| ≤ h²·6R₀M_F/(R₀ − h)⁴/6`.
+
+### Results
+1. Checks of the evaluator: the balls for `ζ(2)` and `L(3, χ₋₄)` contain `π²/6` and `π³/32` (`π` by
+   Machin's formula); at `0.7 + 20.5i` the balls for `(N, K) = (50, 16), (70, 20), (50, 12)` overlap (radii
+   `1.5·10⁻³⁰`, `3.7·10⁻³⁶`, `6.7·10⁻²⁴`; the coarse centre is within `3·10⁻²⁸` of the fine one).
+2. **Each of the 13 zeros of `Z = ζL(χ₋₂₀) + L(χ₋₄)L(χ₅)` with `Re s > 1/2` and `Im s ≤ 100` found in stage 2
+   is certified**: with `ρ = 10⁻⁶`, `h = 10⁻⁴`, `R₀ = 0.1`, the inequality
+   `|Z(s₀)| + M₂ρ²/2 < (|D_h| − h²M₃/6)ρ` holds with a margin of at least 3 (at most `8·10⁻⁷ < 2.8·10⁻⁶`),
+   so `Z` has exactly one zero in `|s − s₀| < 10⁻⁶`, and `Re s₀ − 10⁻⁶ > 1/2`. With the functional
+   equation their mirror images `1 − s̄₀` are zeros too: 26 certified zeros of `Z` off the critical line.
+
+The brief's "at least one zero off the line with a certified enclosure" is met, 13 times over. The
+first centre agrees with the independent mpmath value of stage 2 to all 20 printed digits.
+
+### Worked example: the first zero
+`s₀ = 0.93296969748541410476 + 15.66824953127847236i`. The ball for `Z(s₀)` has `|Z(s₀)| ≤ 4.2·10⁻³⁰`;
+`|Z'(s₀)| ≥ 3.829`; on the disc `|w − s₀| ≤ 0.1`, `|Z(w)| ≤ 381` (every Euler–Maclaurin term at
+`Re w ≥ 0.833`, squared and doubled for the two products); so `|Z''| ≤ 2·0.1·381/0.1³ ≈ 7.6·10⁴` near `s₀`,
+and `4.2·10⁻³⁰ + 7.6·10⁴·10⁻¹²/2 = 3.8·10⁻⁸ < 3.83·10⁻⁶ = 3.829·10⁻⁶`. One zero within `10⁻⁶` of `s₀`, at
+distance `0.43` from the critical line.
+
+### Physical reading (analogy)
+A numerical zero is a measurement; a certified one is a measurement with an error bar that has been
+propagated through every step, including the instrument's own rounding. Rouché's inequality is the
+statement that the signal (`Z'(s₀)(s − s₀)`, of size `3.8·10⁻⁶` on the circle) beats the total noise
+(`3.8·10⁻⁸`) everywhere on a closed loop, so the winding number, an integer, cannot be wrong.
 
 ## Stage 3(a): harmonic twists are Hecke L-functions (script, 25 Nov 2026)
 
