@@ -15,7 +15,7 @@ statement here claims novelty or progress on the Hodge conjecture.
 | 0(a). Library scan: what exists in Lean for cycles, cycle classes, the conjecture, Mumford–Tate, Weil classes, Kuga–Satake | **done 25 Nov 2026** | this file | see git log |
 | 0(b). Literature re-check: Shioda's definitions, Kang (resolved: all Fermat fourfolds), Markman's assembly, Ramón-Marí for `X × X` (applies), the 2026 claims, the reductions | **done 25 Nov 2026** | this file | see git log |
 | 1. The conjecture as a statement on our objects: `HodgeConjectureFor`, the integral form, the rank criterion; instances for `X × X` (404) and `Y` (142) with named geometric inputs | **done 25 Nov 2026** (Künneth not yet functorial: see below) | tau-track/TauTrack/S43/HodgeConjectureFor.lean, FermatInstances.lean | see git log |
-| 2. Cycle classes of subtori; `E_i × E_i` integral Hodge in Lean | not started | | |
+| 2. Cycle classes of subtori: Plücker vectors; a `J`-stable plane gives a Hodge class; `E × 0`, `0 × E`, `Δ`, `Γ_i` span the Hodge classes of `E_i × E_i` over `ℤ` | **done 25 Nov 2026** | tau-track/TauTrack/S43/Subtori.lean | see git log |
 | 3. Hodge characters of Fermat varieties; decomposability tables | not started | | |
 | 4. Cycle classes of linear subspaces by periods | not started | | |
 | 5. Shioda–Inose: `T(X) = T(E_i × E_{4i})` | not started | | |
@@ -230,11 +230,69 @@ spanning is "with the exact quantum". The gap between them is a finite group (he
 of discrete ambiguity that shows up physically as torsion fluxes: invisible to rational measurements,
 visible to quantised ones.
 
+## Stage 2: cycle classes of subtori; the integral Hodge conjecture for `E_i × E_i` (Lean, 25 Nov 2026)
+
+`tau-track/TauTrack/S43/Subtori.lean`. Builds, no `sorry`, axioms `propext, Classical.choice, Quot.sound`.
+All `[Lean]`.
+
+Search (25 Nov 2026): TauCeti `Topology/Grassmannian/Plucker.lean` (`pluckerMap` on Grassmannians over a
+field) and exterior-power Plücker coordinates exist (stage 0(a)); our S42 9(b) file already works in the six
+Plücker coordinates of `Λ²ℤ⁴` with the Hodge structure `hodgeI` of `Z = i·1₂`, so this stage builds on that
+directly. No subtorus or cycle-class statement in Mathlib or TauCeti.
+
+### Definitions
+- **The abelian surface** `A = ℂ²/(ℤ² + iℤ²) = E_i × E_i`. Its first homology `H₁(A, ℤ) = ℤ⁴` has basis
+  `e₁, e₂` (the real directions of the two factors) and `e₃ = Je₁`, `e₄ = Je₂` (the imaginary ones); `J` is
+  multiplication by `i`, the matrix `Matrix.J` of S42 (`mulVec_J_eq_Jz`), with `J² = −1` (`Jz_Jz`).
+- **The class of a 2-torus.** A rank-2 sublattice `span(u, v) ⊂ ℤ⁴` spans a real plane in `ℝ⁴`; its image in
+  `A` is a 2-dimensional real torus. Its class in `H₂(A, ℤ) = Λ²ℤ⁴` is the **Plücker vector** `u ∧ v`, with
+  coordinates `v_{ab} = u_a v_b − u_b v_a` (`pluckerZ`). Changing the basis of the sublattice multiplies it by
+  the determinant, `±1`.
+- **Complex subtorus.** The torus is a complex curve in `A` (an elliptic curve, hence an algebraic cycle)
+  exactly when its plane is `J`-stable: `J` maps `span(u, v)` to itself.
+- **Hodge classes of `A` in degree 2** (S42 9(b)): `v₁₂ = v₃₄` and `v₁₄ = v₂₃`, a lattice of rank 4.
+
+### Results
+1. `pluckerZ_Jz_mem`: **`u ∧ Ju` is a Hodge class for every `u`**: for `u = (a, b, c, d)`,
+   `v₁₂ = v₃₄ = bc − ad` and `v₁₄ = v₂₃ = ab + cd`.
+2. `pluckerZ_mem_of_Jz_mem_span`: **a `J`-stable plane gives a Hodge class**: if `u ≠ 0` and
+   `Ju = αu + βv`, then `u ∧ v` is a Hodge class. Indeed `u ∧ Ju = β(u ∧ v)`, and `β ≠ 0` (otherwise
+   `J²u = α²u`, but `J²u = −u`, so `(α² + 1)u = 0`); the Hodge classes are saturated (S42 9(a)), so `u ∧ v` is
+   one. This is "complex subtori are algebraic and their classes are Hodge" on `A`.
+3. `pluckerZ_e₁_e₂_not_mem`: **a real torus that is not complex is not Hodge**: `span(e₁, e₂)` has
+   `v₁₂ = 1 ≠ 0 = v₃₄`.
+4. `integralHodgeConjectureFor_EiEi`: **the classes of `E × 0`, `0 × E`, the diagonal `Δ` and the graph `Γ_i` of
+   multiplication by `i` span the Hodge classes over `ℤ`**: with `(p, q, r, s) = (v₁₂, v₁₃, v₂₄, v₁₄)`, a Hodge
+   class is `x = (q + p − s)[E × 0] + (r + p − s)[0 × E] + s[Δ] − p[Γ_i]`. So `IntegralHodgeConjectureFor` holds
+   for `hodgeI` in degree 2 with explicit cycles, and with it the rational form (`hodgeConjectureFor_EiEi`).
+
+This is the Lefschetz `(1,1)` theorem on one abelian surface, made explicit: every Hodge class is an integer
+combination of four elliptic curves. On a general abelian surface the Hodge classes have rank 1 (the
+polarisation only); on `E_i × E_i` the extra symmetry `i` raises it to 4, and the graph of `i` is the cycle
+that the symmetry provides.
+
+### Worked example
+The graph of `i` is `{(z, iz)}`; in `H₁` it is spanned by `u = e₁ + e₄` and `Ju = e₃ − e₂`. Its Plücker
+vector (`classGraphI_eq`) is `e₁₃ − e₁₂ − e₃₄ + e₂₄`: `v₁₂ = −1 = v₃₄`, `v₁₄ = 0 = v₂₃`, a Hodge class. In the
+coordinates `(p, q, r, s)` the four cycles are `(0,1,0,0)`, `(0,0,1,0)`, `(0,1,1,1)`, `(−1,1,1,0)`; the
+coefficients `−1` on `Γ_i` (for `p`) and `1` on `Δ` (for `s`) make the matrix unimodular. The real torus
+`span(e₁, e₂)`, by contrast, has `v₁₂ = 1`, `v₃₄ = 0`: it carries flux of type `(2,0) + (0,2)`.
+
+### Physical reading (analogy)
+A 2-torus wrapped by a brane inside the four-torus `A` preserves the complex structure exactly when it is a
+complex curve; its "charge" (Plücker vector) then has no `(2,0)` component. The four curves `E × 0`, `0 × E`,
+`Δ`, `Γ_i` are enough branes to produce every allowed charge, with integer coefficients: on this background
+every supersymmetric flux has a brane source, exactly quantised.
+
 ## Reusable components
 `tau-track/TauTrack/S43/HodgeConjectureFor.lean` (stage 1): `HodgeConjectureFor`, `IntegralHodgeConjectureFor`,
 `IntegralHodgeConjectureFor.hodgeConjectureFor`, `hodgeConjectureFor_iff_finrank`, `hodgeConjectureFor_of_equiv`.
 `FermatInstances.lean`: `hodgeConjectureFor_XxX`, `yModel`, `yModelEquiv`, `finrank_hodgeClasses_yModel`,
 `hodgeConjectureFor_Y`.
+`Subtori.lean` (stage 2): `Jz`, `mulVec_J_eq_Jz`, `Jz_Jz`, `pluckerZ`, `pluckerZ_comb`, `pluckerZ_Jz_mem`,
+`pluckerZ_mem_of_Jz_mem_span`, `pluckerZ_e₁_e₂_not_mem`, `e₁`–`e₄`, `classEx0`, `class0xE`, `classDiag`,
+`classGraphI` (with `_mem`, `classGraphI_eq`), `algEiEi`, `integralHodgeConjectureFor_EiEi`,
+`hodgeConjectureFor_EiEi`.
 
 ## Open problems
 - (stage 1, optional) Künneth as a functor: identify TauCeti's `HodgeStructure.tensorProduct hodgeT hodgeT`

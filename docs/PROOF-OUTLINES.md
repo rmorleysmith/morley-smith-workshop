@@ -3594,3 +3594,19 @@ has Hodge classes of rank 142; with named inputs, the conjecture holds for `H⁴
 Not proved in Lean. The geometric inputs: Künneth and Hodge types, that cycle classes are Hodge classes,
 the ranks of the explicit cycle lattices (scripts).
 
+### S43 stage 2. Subtori of `E_i × E_i`: complex planes give Hodge classes, and four elliptic curves span them over `ℤ` (`tau-track/TauTrack/S43/Subtori.lean`, 25 Nov 2026)
+
+Statement. On `Λ²ℤ⁴` with the Hodge structure of `Z = i·1₂`: `u ∧ Ju` is a Hodge class; if `u ≠ 0` and
+`Ju ∈ span(u, v)` then `u ∧ v` is a Hodge class; `e₁ ∧ e₂` is not; the classes of `E × 0`, `0 × E`, `Δ`, `Γ_i`
+span the Hodge classes over `ℤ`.
+
+1. **`u ∧ Ju`.** Direct computation of the six coordinates: `v₁₂ = v₃₄ = bc − ad`, `v₁₄ = v₂₃ = ab + cd`.
+2. **`J`-stable planes.** `pluckerZ` is alternating and bilinear, so `u ∧ (αu + βv) = β(u ∧ v)`. If `β = 0`,
+   `Ju = αu`, so `−u = J²u = α²u` and `(α² + 1)u = 0`, forcing `u = 0`. Hence `β ≠ 0`, `β(u ∧ v)` is Hodge by
+   step 1, and saturation (`mem_hodgeClasses_of_smul`) gives `u ∧ v`.
+3. **Non-example.** `e₁ ∧ e₂` has `v₁₂ = 1`, `v₃₄ = 0`.
+4. **Spanning.** Each of the four is `u ∧ Ju` (`Je₁ = e₃`, `Je₂ = e₄`, `J(e₁ + e₂) = e₃ + e₄`,
+   `J(e₁ + e₄) = e₃ − e₂`), hence Hodge. Conversely, for a Hodge class with `(v₁₂, v₁₃, v₂₄, v₁₄) = (p, q, r, s)`
+   (and `v₃₄ = p`, `v₂₃ = s`), the combination `(q + p − s)[E × 0] + (r + p − s)[0 × E] + s[Δ] − p[Γ_i]` agrees in
+   all six coordinates (`omega` after unfolding).
+
