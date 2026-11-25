@@ -3786,3 +3786,18 @@ Statement. `sys τ ≤ 1/Im τ`; `sys → 0` along `atImInfty`; `sys(i eˢ) → 
 4. **Iff.** `sys τ = 1/Im(g • τ)` (stage 1) and `inv_lt_comm₀`.
 5. **q-formula.** `|e^{2πiτ}| = e^{Re(2πiτ)} = e^{−2π Im τ}` (`Complex.norm_exp`), so `log|q| = −2π Im τ`
    (`Real.log_exp`), and `1/Im τ = −2π/log|q|`.
+
+### S45 stage 5(b). The split: the Schottky form on block sums; the hexagonal torus kills it (`tau-track/TauTrack/S44/Systole/Split.lean`, 25 Nov 2026)
+
+Statement. For lattices `A`, `B` and Siegel `Z₁`, `Z₂`: if `J(Z₂) = 0` then `J(diag(Z₁, Z₂)) = J(Z₁) · Θ_B(Z₂)`, and
+`J/Θ_A²` is unchanged when moreover `Θ_A(Z₂) ≠ 0`. For `E₈`, `D₁₆⁺` and any `Z₁`:
+`J(diag(Z₁, τ)) = J(Z₁) · E₄(τ)²`, and `J(diag(Z₁, ρ)) = 0 = Θ_{E₈}(diag(Z₁, ρ))`.
+
+1. **Factor.** `siegelTheta_fromBlocks` for `A` and for `B` (it needs only `Im Z₁`, `Im Z₂` positive definite);
+   `(Θ_A(Z₁)Θ_A(Z₂))² = Θ_A(Z₁)²Θ_A(Z₂)²` (`mul_pow`); substitute `Θ_A(Z₂)² = Θ_B(Z₂)`; `ring`.
+2. **Ratio.** The numerator is `J(Z₁)Θ_A(Z₂)²` and the denominator `Θ_A(Z₁)²Θ_A(Z₂)²`; cancel the non-zero
+   `Θ_A(Z₂)²` (`mul_div_mul_right`). (If `Θ_A(Z₁) = 0` both sides are `x/0 = 0` in Lean's convention.)
+3. **Degree 1.** `J` vanishes on `m1 τ` (S44's `schottkyVanishes_E8_D16_one`); `Θ_{D₁₆⁺}(m1 τ) = (E₄²)(τ)`
+   (`siegelTheta_m1`, TauCeti's `thetaSeries_realModel_checkerboardPlusLattice_sixteen`), `Θ_{E₈}(m1 τ) = E₄(τ)`.
+4. **ρ.** TauCeti's `E₄_ρ : E₄ ρ = 0` (the forced zero of a weight-4 form at the order-3 elliptic point) makes
+   both `J(diag(Z₁, ρ))` and `Θ_{E₈}(diag(Z₁, ρ))` zero.

@@ -36,9 +36,9 @@ pinching that produces products and the cusp, seen in its simplest case.
 | 2 | The maximum at ρ, `γ₂ = 2/√3` (Lean) | done 25 Nov 2026 | `db0caf4` |
 | 3 | The saddle at i (Lean + script) | done 25 Nov 2026 | `ab8606c` |
 | 4 | No other critical points (Lean + script) | done 25 Nov 2026 | `780cf98` |
-| 5(a) | The squeeze in genus 1: `sys → 0`, the q-formula, the Tate curve's node (Lean + script) | done 25 Nov 2026 | this commit |
-| 5(b) | Higher genus: block sums (the split), the Φ operator (Lean + script) | next | |
-| 6 | Genus 2 and beyond (statements) | pending | |
+| 5(a) | The squeeze in genus 1: `sys → 0`, the q-formula, the Tate curve's node (Lean + script) | done 25 Nov 2026 | `1bfd57f` |
+| 5(b) | Higher genus: block sums (the split), the hexagonal torus, the Φ operator (Lean + script) | done 25 Nov 2026 | this commit |
+| 6 | Genus 2 and beyond (statements) | next | |
 | 7 | Dictionary and outlines | pending | |
 
 ## Components (filled as they are proved)
@@ -62,6 +62,9 @@ pinching that produces products and the cusp, seen in its simplest case.
 | Regular everywhere except i (saddle) and ρ (max) upstairs; on the modular curve i is regular; orbifold count `5/6`, coarse count `2` | `systole_critical.py` | `scripts/numerics/` | `[script]` |
 | `sys ≤ 1/Im`; `sys → 0` at the cusp (`atImInfty`) and along `i eˢ`; small systole iff near the cusp; `sys = 2π/log(1/|q|)` on `𝒟` | `sys_le_inv_im`, `tendsto_sys_atImInfty`, `tendsto_sys_up`, `sys_lt_iff`, `sys_eq_neg_two_pi_div_log_norm_q` | `TauTrack/S44/Systole/Squeeze.lean` | `[Lean]` |
 | Tate curve: discriminant `= Δ(q)`, order 1 at `q = 0`; the `q = 0` fibre `y² + xy = x³` has one node, found by its Hessian; monodromy = transvection about the pinched cycle | `systole_squeeze.py` | `scripts/numerics/` | `[script]` |
+| The split: `J(diag(Z₁, Z₂)) = J(Z₁)·Θ_B(Z₂)` when `J(Z₂) = 0`; `J/Θ_A²` unchanged; `J(diag(Z₁, τ)) = J(Z₁)·E₄(τ)²` in every genus | `schottkyForm_fromBlocks_of_eq_zero_right`, `_left`, `schottkyForm_div_fromBlocks`, `schottkyForm_E8_D16_fromBlocks_one`, `schottkyForm_E8_D16_div_fromBlocks_one` | `TauTrack/S44/Systole/Split.lean` | `[Lean]` |
+| The hexagonal torus kills it: `J(diag(Z₁, ρ)) = 0 = Θ_{E₈}(diag(Z₁, ρ))` for every Siegel `Z₁` | `schottkyForm_E8_D16_fromBlocks_rho`, `siegelTheta_E8_fromBlocks_rho` | same | `[Lean]` |
+| Block sums in genus 4, 5; `A × E_ρ`; the Φ pinch: `J/f₄² ∼ e^{−πt}`, `f₄ →` its genus-3 value | `systole_split.py` | `scripts/numerics/` | `[script]` |
 
 ## Open problems
 
@@ -529,3 +532,80 @@ script's docstring and in `docs/NUMERICS.md`:
 - a wrong tolerance on `jq`.
 
 Full `lake build` passes (22 491 jobs).
+
+## Stage 5(b): the two pinches in higher genus (25 Nov 2026)
+
+**Definitions.**
+- *Separating and non-separating pinch.* Pinch a simple closed loop on a genus-`g` surface to a point (a node).
+  - If the loop cuts the surface in two (*separating*), the result is two surfaces of genera `g₁ + g₂ = g` joined at
+    a point. Its period matrix is block-diagonal, `diag(Z₁, Z₂)`, and its Jacobian is the product
+    `J(C₁) × J(C₂)`.
+  - If the loop does not separate (*non-separating*), the result is one surface of genus `g − 1` with two points
+    glued. Its period matrix has one diagonal entry `Z_gg → i∞`.
+- *Siegel's Φ operator.* `(ΦF)(Z') = lim_{t→∞} F([[Z', 0], [0, it]])`. It sends Siegel modular forms of genus `g`
+  to genus `g − 1`. For theta series, `ΦΘ_L^{(g)} = Θ_L^{(g−1)}` (the terms with `n_g ≠ 0` die). A *cusp form* is
+  one with `ΦF = 0`.
+- *The split* (the owner's key fact; top of this file): on a block sum, theta sees only the blocks.
+
+**Result.**
+- `[Lean]` (`TauTrack/S44/Systole/Split.lean`, no `sorry`, standard axioms only):
+  - `schottkyForm_fromBlocks_of_eq_zero_right`: **the split for the Schottky form.** If `J(Z₂) = 0` then
+    `J(diag(Z₁, Z₂)) = J(Z₁)·Θ_{D₁₆⁺}(Z₂)`.
+  - `schottkyForm_div_fromBlocks`: `J/f₄²` is unchanged by such a gluing, when `f₄(Z₂) ≠ 0`.
+  - `schottkyForm_E8_D16_fromBlocks_one`: in every genus, **`J(diag(Z₁, τ)) = J(Z₁)·E₄(τ)²`**, with no hypothesis.
+  - `schottkyForm_E8_D16_fromBlocks_rho`, `siegelTheta_E8_fromBlocks_rho`: **gluing on the hexagonal torus kills
+    both `J` and `f₄`.** `J(diag(Z₁, ρ)) = 0 = f₄(diag(Z₁, ρ))` for every `Z₁`, because `E₄(ρ) = 0` (TauCeti's
+    `E₄_ρ`: a weight-4 form must vanish at the order-3 orbifold point).
+  - The converse direction of the split (a block of genus `≥ 4` keeps `J ≠ 0`) is *not* proved. It holds at the
+    random points tested.
+- `[script]` (`systole_split.py`):
+  - block sums with all blocks of genus `≤ 3` give `|J|/|f₄²| ≤ 2·10⁻¹⁵` (1+1+1+1, 1+3, 2+2, 3+2, 2+2+1);
+  - generic points give `4.33·10⁻³` (genus 4) and `1.19` (genus 5), all at `Im Z = 0.9·1 + 0.25·(ones − 1)`;
+  - 4+1 keeps the genus-4 value to `10⁻⁹`, and `J(Z₄ ⊕ τ) = J(Z₄)·E₄(τ)²`;
+  - at ρ, `E₄(ρ) ≈ 0`, and `J(Z₄ ⊕ ρ)` is `< 10⁻¹⁰` of `J(Z₄ ⊕ i)`;
+  - along `Z₄₄ = it` the Schottky form dies like **`e^{−2πt}`** (`J/f₄² = 6.7·10⁻⁷, 2.9·10⁻⁸, 1.3·10⁻⁹, 5.4·10⁻¹¹` at `t = 2, 2.5, 3, 3.5`; ratio per half-step `0.043 = e^{−π}`) while `f₄` tends to its genus-3 value:
+    `ΦJ⁽⁴⁾ = J⁽³⁾ = 0`, so **`J` is a cusp form** `[hand + script]`.
+
+**Worked example.** Take the generic genus-4 point `Z₄` of the script, with `J/f₄² = 4.33·10⁻³`, and glue on an elliptic curve:
+- glued to `E_i` (`E₄(i) = 1.4558`): the ratio is still `4.33·10⁻³`, and `J` itself is multiplied by `E₄(i)² ≈ 2.12` (`|J| = 0.48`);
+- glued to `E_ρ`: `|J| = 8.5·10⁻¹⁴`, zero to working precision, and `f₄` vanishes with it.
+
+The same genus-4 period matrix, glued to two different elliptic curves, gives a non-zero and a zero Schottky
+form. The difference is only the orbifold point.
+
+**Reading.** The two pinches answer the owner's "squeeze points between genera" in their two forms.
+- *Separating:* genus `g` splits into `g₁ + g₂`, and the Schottky form factors over the pieces. Pieces of genus
+  `≤ 3` are invisible to it. Gluing on the hexagonal torus erases it altogether.
+- *Non-separating:* genus `g` drops to `g − 1` at the cusp, and the Schottky form, a cusp form, dies there like
+  `e^{−2πt}`. This is the same rate as `Δ(q) ≈ q = e^{2πiτ}` in stage 5(a): both are cusp forms, whose
+  expansion at the cusp starts with the first power of the nome.
+
+In genus 1 the systole measured the pinch (`sys → 0`). In genus 4 the Schottky form measures it, and it vanishes
+on both kinds of boundary: exactly on separating ones made of small blocks, and asymptotically at the cusp.
+
+**Motif line.** Boundary row, now complete: separating pinches land on block sums (the split, `[Lean]`), the
+non-separating pinch lands at the cusp (Φ, `[script]`). **Four-curve key fact:** `E_i⁴` is the block sum
+1+1+1+1 of four copies of the square torus, where `J = 0` (S44 stage 3). Gluing on `E_i` keeps `J/f₄²`; gluing on
+`E_ρ` kills `J`. The two orbifold points of genus 1, the saddle and the peak of the systole, behave in opposite
+ways under gluing.
+
+**The owner's side session** (25 Nov 2026, relayed in chat, scratch scripts, not asserted here). Genus-6 block
+sums: 3+3 zero (`9.2·10⁻¹⁶`); 4+2 and 4+1+1 carry the genus-4 value; 5+1 carries the genus-5 value; generic
+`1.08·10⁻¹`. These are consistent with the Lean theorems, which hold in every genus. The asserting script stops
+at genus 5, because a genus-6 point with a low block costs about 20 minutes with one uniform truncation radius
+(a first run was stopped; recorded).
+
+**Script failures, recorded** (in `systole_split.py`'s docstring):
+- generic points placed high (`Im ≈ 1.5`) gave `J/f₄² = 5·10⁻⁷` at genus 5. That is the cusp-form decay itself, so
+  the points were lowered.
+- A genus-6 run with a low block was stopped after 10 minutes (about `64·11⁶` Gaussian terms per point with one
+  truncation radius). Genus 6 is left to the Lean theorems and to the side session's unasserted values.
+- I expected the Φ decay to be `e^{−πt}`, from the half-integer periods of individual theta constants. The run
+  showed `e^{−2πt}`: `J` is periodic in `Z₄₄` with period 1. From `t = 1` to `1.5` the ratio is still `0.093`, since
+  the higher Fourier–Jacobi terms still count, so the check starts at `t = 2`.
+
+**Search record (Lean).** S44's `ProductPrinciple.lean` (`schottkyForm`, `schottkyVanishes_E8_D16_one`,
+`isSiegel_m1`), `siegelTheta_fromBlocks`, `siegelTheta_m1`. TauCeti: `thetaSeries_realModel_typeE₈RootLattice`,
+`thetaSeries_realModel_checkerboardPlusLattice_sixteen`, and `TauCeti.ModularForm.E₄_ρ`
+(`Analysis/Complex/ModularForms/LevelOne/JInputs.lean`, found by grep for `E₄ ρ`). Built first time. Full
+`lake build` passes with this file (22 493 jobs).

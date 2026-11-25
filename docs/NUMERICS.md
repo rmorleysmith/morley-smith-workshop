@@ -86,6 +86,18 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S45 stage 5(b): the two pinches in higher genus (25 Nov 2026, `scripts/numerics/systole_split.py`)
+
+Standard library (imports S44's `schottky_theta.py`), about 80 seconds, asserting. Random period matrices, not
+Jacobians.
+- Block sums with all blocks of genus `≤ 3`: `|J|/|f₄²| ≤ 2·10⁻¹⁵` (1+1+1+1, 1+3, 2+2, 3+2, 2+2+1); generic
+  `4.33·10⁻³` (genus 4), `1.19` (genus 5); 4+1 keeps `4.332538·10⁻³` to `10⁻⁹`; `J(Z₄ ⊕ τ) = J(Z₄)E₄(τ)²` to `10⁻⁹`.
+- The hexagonal torus: `E₄(ρ) = 4·10⁻¹⁶`, `|J(Z₄ ⊕ ρ)| = 8.5·10⁻¹⁴` against `|J(Z₄ ⊕ i)| = 0.48`; `E₄(i) = 1.455763`.
+- Φ: along `Z₄₄ = it`, `J/f₄² = 6.7·10⁻⁷, 2.9·10⁻⁸, 1.3·10⁻⁹, 5.4·10⁻¹¹` at `t = 2, 2.5, 3, 3.5` (`e^{−2πt}`), and
+  `f₄ →` its genus-3 value to `10⁻⁶`.
+- Failures recorded in the docstring: generic points too high (cusp-form decay); a genus-6 run stopped (one uniform
+  truncation radius); the Φ rate first expected as `e^{−πt}`.
+
 ## S45 stage 5(a): the squeeze in genus 1, the Tate curve (25 Nov 2026, `scripts/numerics/systole_squeeze.py`)
 
 Standard library (`decimal` for 60-digit checks), 0.1 seconds, asserting.
