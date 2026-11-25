@@ -17,7 +17,7 @@ novelty or progress on the Schottky problem or the Hodge conjecture.
 | 0(b). Sources: Igusa, Poor–Yuen, Grushevsky–Salvati Manni (genus 5), the Torelli criterion, van Geemen on Weil type, arXiv:1209.5997, Mumford 1969, heterotic references; a curve-theoretic construction for `y² = x·h(x²)`? | **done 25 Nov 2026** | this file | see git log |
 | 1. The count: `dim ℍ_g = g(g + 1)/2`, `3g − 3`, defect `(g − 2)(g − 3)/2` | **done 25 Nov 2026** | `S44/DimensionCount.lean` | see git log |
 | 2. The formula evaluated: theta constants, `J⁽ᵍ⁾` for `g ≤ 5` | **done 25 Nov 2026** | `schottky_theta.py` | see git log |
-| 3. The product principle in Lean | not started | | |
+| 3. The product principle in Lean | **done 25 Nov 2026** | `S44/ProductPrinciple.lean` | see git log |
 | 4. A genus-4 Jacobian, numerically | not started | | |
 | 5. Weil-type Jacobians `y² = x·h(x²)` | not started | | |
 | 6. What the curve gives | not started | | |
@@ -261,6 +261,54 @@ period matrix is `Z` (stage 0(b), Dalla Piazza et al.). Up to genus 3 they canno
 **Motif line**: D is "up to 3", E is "at 4" with the formula, F is "after 4". The four curves: `E_i⁴ = i·1₄` is a
 product, so `J = 0` there (E).
 
+## Stage 3: the product principle (Lean, 25 Nov 2026)
+
+`tau-track/TauTrack/S44/ProductPrinciple.lean`: builds with no warnings, no `sorry`, axioms
+`propext, Classical.choice, Quot.sound` for every theorem, including those that go through TauCeti's
+`RankSixteen.lean`.
+
+Search: ours `siegelTheta_fromBlocks`, `siegelTheta_orthSum`, `siegelTheta_m1`, `isSiegel_fromBlocks`,
+`DegreeOne.toSiegel`, `DegreeOne.eq_m1`; TauCeti `thetaSeries_realModel_typeE₈RootLattice` (`Θ_{E₈} = E₄`) and
+`thetaSeries_realModel_checkerboardPlusLattice_sixteen` (`Θ_{D₁₆⁺} = E₄²`); both lattices as TauCeti's real models.
+
+### Definitions
+- **Block-diagonal period matrix** `diag(Z₁, Z₂) = fromBlocks Z₁ 0 0 Z₂`: the period matrix of a product of two
+  principally polarised abelian varieties (S43 stage 5: `diag(i, Ni)` is `E_i × E_{Ni}`).
+- `ThetaAgree L M n`: the degree-`n` theta series of `L` and `M` agree on `ℍ_n`.
+- `schottkyForm A B Z = Θ_A(Z)² − Θ_B(Z)`, equal to `Θ_{A⊕A}(Z) − Θ_B(Z)` (`schottkyForm_eq_orthSum`); for
+  `A = E₈`, `B = D₁₆⁺` in degree 4 it is the Schottky form `J`. `SchottkyVanishes A B n`: it vanishes on `ℍ_n`.
+
+### Results `[Lean]`
+1. `siegelTheta_fromBlocks_congr`: **equal theta series in degrees `n` and `m` give equal degree-`(n + m)` series on
+   `diag(Z₁, Z₂)`**: the direct-sum rule for the period matrix, used twice.
+2. `schottkyForm_fromBlocks_of_eq_zero`: **pointwise**: `J(Z₁) = 0` and `J(Z₂) = 0` give `J(diag(Z₁, Z₂)) = 0`;
+   `schottkyForm_fromBlocks`: the version for forms vanishing identically.
+3. `schottkyVanishes_E8_D16_one`: **in degree 1, `Θ_{E₈}² = E₄² = Θ_{D₁₆⁺}`: the Schottky form is zero, with no
+   hypothesis** (TauCeti's two theorems through `siegelTheta_m1`).
+4. `schottkyForm_E8_D16_diag4`: **`J(diag(τ₁, τ₂, τ₃, τ₄)) = 0` for every product of four elliptic curves, with no
+   hypothesis**; `diag4_I`, `schottkyForm_E8_D16_Ei4`: in particular **at `E_i⁴ = i·1₄`**.
+5. `schottkyForm_E8_D16_one_three`, `schottkyForm_E8_D16_two_two`: with the degree-3 and degree-2 equalities as named
+   hypotheses (`SchottkyVanishes … (Fin 3)`, `(Fin 2)`; Igusa's and Riemann's relations, stage 0(b)), `J` vanishes on
+   `diag(Z₁, Z₃)` and `diag(Z₂, Z₂′)`, i.e. on every product in genus 4.
+
+What is not in Lean: the degree-2 and degree-3 equalities themselves (stage 2 checks them numerically,
+`|J| ≤ 2.8·10⁻¹⁴`); that `J` vanishes on Jacobians of smooth curves (Schottky, Igusa; stage 4 checks one numerically).
+The index type of `diag4` is `(Fin 1 ⊕ Fin 1) ⊕ (Fin 1 ⊕ Fin 1)`, a four-element type, not `Fin 4`; a reindexing lemma
+would move the statement to `Fin 4` (not needed for the content).
+
+### Worked example
+At `E_i⁴`: `Θ⁽⁴⁾_{E₈}(i·1₄) = Θ_{E₈}(i)⁴ = E₄(i)⁴` and `Θ⁽⁴⁾_{D₁₆⁺}(i·1₄) = Θ_{D₁₆⁺}(i)⁴ = (E₄(i)²)⁴`, so
+`J = E₄(i)⁸ − E₄(i)⁸ = 0`. Stage 2's script found `1.4·10⁻¹⁵` there; Lean says exactly `0`. Off the products the
+argument has nothing to say, and stage 2 shows `J ≈ 10⁻²`.
+
+### Physical reading (analogy)
+A product of four elliptic curves is a worldsheet that has come apart into four tori. Each torus sees the two
+heterotic lattices identically (genus 1), and a product sees nothing more than its factors: the two theories agree
+on every such degenerate surface. The difference `J` lives only where the four tori are coupled.
+
+**Motif line**: "the formula" `J`, and the place it must vanish because of "up to 3": every product of pieces of
+genus `≤ 3`. **The four curves**: `E_i⁴` is the four-curve point on pairs of factors, and `J(E_i⁴) = 0` is now a theorem.
+
 ## Notes for later stages (second opinion, pasted by the owner, 25 Nov 2026)
 - **Stage 2, cancellation.** `f₄²` and `f₈` both start `1 + …` and first differ at the quartic root
   configurations, so `J⁽⁴⁾(Z)` is a small difference of numbers near 1. With `Im Z` large it drowns in double
@@ -279,6 +327,10 @@ product, so `J = 0` there (E).
 `schottkyDefect_four`, `schottkyDefect_five`, `siegelDim_table`.
 Script `schottky_theta.py` (stage 2): `even_chars`, `theta_consts(Z, R)` (all even theta constants, one pass per `a`),
 `f4_f8`, `schottky`, `point` (a test point with prescribed `Im Z`), `R_for` (truncation), `blockdiag`, `e8_vectors`.
+`ProductPrinciple.lean` (stage 3): `ThetaAgree`, `siegelTheta_fromBlocks_congr`, `schottkyForm`,
+`schottkyForm_eq_orthSum`, `schottkyForm_fromBlocks_of_eq_zero`, `SchottkyVanishes`, `schottkyForm_fromBlocks`,
+`schottkyVanishes_E8_D16_one`, `diag4`, `isSiegel_m1`, `isSiegel_diag4`, `schottkyForm_E8_D16_diag4`, `diag4_I`,
+`schottkyForm_E8_D16_Ei4`, `schottkyForm_E8_D16_one_three`, `schottkyForm_E8_D16_two_two`.
 
 ## Open problems
 (none yet)

@@ -3674,3 +3674,20 @@ for `g ≥ 2` exactly at `g = 2, 3`, is positive for `g ≥ 4`, and equals 1 at 
 4. **The defect.** `g(g + 1)` is even, so `2·(g(g + 1)/2) = g(g + 1)`; for `g ≥ 1`, `3g − 3` casts to `ℤ` without
    truncation; then `g(g + 1) − 2(3g − 3) = (g − 2)(g − 3)` by `ring`. Zero forces `g = 2` or `g = 3`
    (`mul_eq_zero`); for `g ≥ 4` both factors are positive. The values at 4 and 5 by `decide`.
+
+### S44 stage 3. The product principle: the Schottky form vanishes on products (`tau-track/TauTrack/S44/ProductPrinciple.lean`, 25 Nov 2026)
+
+Statement. For lattices `L, M` with equal theta series in degrees `n` and `m`, the degree-`(n + m)` series agree on
+`diag(Z₁, Z₂)`. With `J_{A,B} = Θ_A² − Θ_B`: `J(Z₁) = J(Z₂) = 0` implies `J(diag(Z₁, Z₂)) = 0`. For `A = E₈`, `B = D₁₆⁺`
+(TauCeti's real models), `J` vanishes identically in degree 1 and at every `diag(τ₁, τ₂, τ₃, τ₄)`, in particular at
+`i·1₄`; with the degree-2 and degree-3 equalities as hypotheses, on `diag(Z₂, Z₂′)` and `diag(Z₁, Z₃)`.
+
+1. **Congruence.** `siegelTheta_fromBlocks` (needs only `Im Z₁, Im Z₂` positive definite, the second half of
+   `IsSiegel`) turns both sides into products; rewrite the factors by the two hypotheses.
+2. **Pointwise.** `J(Zₖ) = 0` means `Θ_A(Zₖ)² = Θ_B(Zₖ)`; on `diag(Z₁, Z₂)`,
+   `Θ_A² = (Θ_A(Z₁)Θ_A(Z₂))² = Θ_A(Z₁)²Θ_A(Z₂)² = Θ_B(Z₁)Θ_B(Z₂) = Θ_B` (`mul_pow`).
+3. **Degree 1.** A `1 × 1` Siegel matrix is `m1 τ` with `Im τ > 0` (`eq_m1`, `posDef_m1`); `siegelTheta_m1` turns both
+   series into `ZLattice.thetaSeries`, which TauCeti identifies with `E₄` and `E₄²`; `simp` closes `E₄(τ)² − E₄(τ)² = 0`.
+4. **Four elliptic curves.** `diag4` is two levels of `fromBlocks`; apply step 2 at the inner level (four times degree
+   1) and then at the outer level. `diag4_I`: entrywise on the nested sum type (`Fin 1` is a subsingleton).
+5. **Genus 4 products.** Step 2 in its identical form, with degree 1 proved and degrees 2, 3 as hypotheses.
