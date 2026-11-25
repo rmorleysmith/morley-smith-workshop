@@ -33,6 +33,9 @@ real of degree `n`). The Epstein zeta function is `Z_L(s) = ∑_{x ∈ L, x ≠ 
   points with `‖x‖² ≤ X` is `πX/covol(L) + o(X)`, and the residue is that area constant.
 * `eq_of_ofReal_gt`, `epsteinCont_eq_of_ofReal`: an identity for real `t > n/2` holds for the
   continuation at every `s ≠ n/2` (identity theorem).
+* `scaleLattice L a`, `epsteinZeta_scale`, `epsteinCont_scale`, `tendsto_epsteinCont_scale_residue`:
+  **`Z_{aL}(s) = (a²)^{−s} Z_L(s)`** for the series and the continuation; the residue scales by
+  `(a²)^{−n/2}`.
 * `mixedInner_self_eq_norm`: in an imaginary quadratic field `‖x‖² = N(x)` on the mixed space.
 
 The rank-two case with `L = ℤ z + ℤ` and `‖c z + d‖² = |c z + d|²/y` is the real-analytic
@@ -283,6 +286,77 @@ theorem epsteinCont_eq_of_ofReal {F : ℂ → ℂ} (hF : DifferentiableOn ℂ F 
     (h : ∀ t : ℝ, halfRank K < t → epsteinCont L t = F t) {s : ℂ} (hs : s ≠ halfRank K) :
     epsteinCont L s = F s :=
   eq_of_ofReal_gt (fun _ hw ↦ (differentiableAt_epsteinCont L hw).differentiableWithinAt) hF h hs
+
+/-! ## Scaling -/
+
+omit [DiscreteTopology L] [IsZLattice ℝ L] in
+/-- `‖a x‖² = a² ‖x‖²`. -/
+theorem mixedInner_smul_self (a : ℝ) (x : mixedSpace K) :
+    mixedInner K (a • x) (a • x) = a ^ 2 * mixedInner K x x := by
+  rw [mixedInner_self_eq_sum, mixedInner_self_eq_sum, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun w _ ↦ ?_
+  rw [normAtPlace_smul, mul_pow, sq_abs]
+
+/-- Multiplication by `a⁻¹` on the mixed space, `a ≠ 0`. -/
+noncomputable def scaleEquiv (a : ℝ) (ha : a ≠ 0) : mixedSpace K ≃L[ℝ] mixedSpace K :=
+  (LinearEquiv.smulOfNeZero ℝ (mixedSpace K) a⁻¹ (inv_ne_zero ha)).toContinuousLinearEquiv
+
+theorem scaleEquiv_symm_apply (a : ℝ) (ha : a ≠ 0) (x : mixedSpace K) :
+    (scaleEquiv a ha).toLinearEquiv.symm x = a • x := by
+  rw [LinearEquiv.symm_apply_eq]
+  simp [scaleEquiv, smul_smul, mul_inv_cancel₀ ha]
+
+/-- **The rescaled lattice `a L`** (`a ≠ 0` real): the points `y` with `a⁻¹ y ∈ L`. -/
+noncomputable def scaleLattice (a : ℝ) (ha : a ≠ 0) : Submodule ℤ (mixedSpace K) :=
+  ZLattice.comap ℝ L (scaleEquiv a ha).toLinearMap
+
+instance (a : ℝ) (ha : a ≠ 0) : DiscreteTopology (scaleLattice L a ha) := by
+  unfold scaleLattice
+  infer_instance
+
+instance (a : ℝ) (ha : a ≠ 0) : IsZLattice ℝ (scaleLattice L a ha) := by
+  unfold scaleLattice
+  infer_instance
+
+omit [DiscreteTopology L] [IsZLattice ℝ L] in
+/-- **`Z_{aL}(s) = (a²)^{−s} Z_L(s)`**, as series (for every `s`). -/
+theorem epsteinZeta_scale (a : ℝ) (ha : a ≠ 0) (s : ℂ) :
+    epsteinZeta (scaleLattice L a ha) s = ((a ^ 2 : ℝ) : ℂ) ^ (-s) * epsteinZeta L s := by
+  let e := ZLattice.comap_equiv ℝ L (scaleEquiv a ha).toLinearEquiv
+  let e' : {x : L // x ≠ 0} ≃ {y : scaleLattice L a ha // y ≠ 0} :=
+    e.toEquiv.subtypeEquiv fun _ ↦ e.map_ne_zero_iff.symm
+  rw [epsteinZeta_def, epsteinZeta_def, ← tsum_mul_left]
+  refine (e'.tsum_eq _).symm.trans (tsum_congr fun x ↦ ?_)
+  have hx : (((e' x : scaleLattice L a ha)) : mixedSpace K) = a • ((x : L) : mixedSpace K) :=
+    scaleEquiv_symm_apply a ha _
+  rw [hx, mixedInner_smul_self, ofReal_mul,
+    mul_cpow_ofReal_nonneg (sq_nonneg a) (mixedInner_self_nonneg K _)]
+
+/-- **`Z_{aL}(s) = (a²)^{−s} Z_L(s)` for the continuations**, at every `s ≠ n/2`. -/
+theorem epsteinCont_scale (a : ℝ) (ha : a ≠ 0) {s : ℂ} (hs : s ≠ halfRank K) :
+    epsteinCont (scaleLattice L a ha) s = ((a ^ 2 : ℝ) : ℂ) ^ (-s) * epsteinCont L s := by
+  have ha2 : ((a ^ 2 : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.mpr (pow_ne_zero 2 ha)
+  refine epsteinCont_eq_of_ofReal (scaleLattice L a ha)
+    (F := fun s ↦ ((a ^ 2 : ℝ) : ℂ) ^ (-s) * epsteinCont L s) (fun w hw ↦ ?_) (fun t ht ↦ ?_) hs
+  · exact ((differentiableAt_id.neg.const_cpow (Or.inl ha2)).mul
+      (differentiableAt_epsteinCont L hw)).differentiableWithinAt
+  · have ht' : halfRank K < (t : ℂ).re := by rwa [ofReal_re]
+    rw [epsteinCont_eq _ ht', epsteinCont_eq _ ht', epsteinZeta_scale]
+
+/-- **The residue of `Z_{aL}` at `n/2`** is `(a²)^{−n/2}` times that of `Z_L`. -/
+theorem tendsto_epsteinCont_scale_residue (a : ℝ) (ha : a ≠ 0) :
+    Tendsto (fun s : ℂ ↦ (s - halfRank K) * epsteinCont (scaleLattice L a ha) s)
+      (𝓝[≠] (halfRank K : ℂ))
+      (𝓝 (((a ^ 2 : ℝ) : ℂ) ^ (-(halfRank K : ℂ)) * ((π : ℂ) ^ (halfRank K : ℂ) *
+        (ZLattice.covolume L : ℂ)⁻¹ * (Gamma (halfRank K))⁻¹))) := by
+  have ha2 : ((a ^ 2 : ℝ) : ℂ) ≠ 0 := ofReal_ne_zero.mpr (pow_ne_zero 2 ha)
+  have hc : Tendsto (fun s : ℂ ↦ ((a ^ 2 : ℝ) : ℂ) ^ (-s)) (𝓝[≠] (halfRank K : ℂ))
+      (𝓝 (((a ^ 2 : ℝ) : ℂ) ^ (-(halfRank K : ℂ)))) :=
+    ((continuous_neg.const_cpow (Or.inl ha2)).tendsto _).mono_left nhdsWithin_le_nhds
+  refine (hc.mul (tendsto_epsteinCont_residue L)).congr' ?_
+  filter_upwards [self_mem_nhdsWithin] with s hs
+  rw [epsteinCont_scale L a ha hs]
+  ring
 
 /-! ## Imaginary quadratic fields -/
 

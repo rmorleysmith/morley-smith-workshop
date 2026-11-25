@@ -25,9 +25,12 @@ general Epstein machinery of `EpsteinFE.lean`.
 * `tendsto_epsteinCont_gaussLattice_residue`: **the residue at `s = 1` is `π`**, the general
   residue `π^{n/2}/(Γ(n/2) covol L)` at `n = 2`, `covol = 1`.
 
-In the flux reading, the lattice of supersymmetric fluxes in `T ⊗ T` is a rescaling of `ℤ[i]`,
-with `½ ∫ G ∧ G` a multiple of `c² + d²`; the scaling of the Epstein zeta function is treated
-separately.
+**The flux lattice.** The supersymmetric fluxes in `T ⊗ T` form a rescaled `ℤ[i]`, with
+`½ ∫ G ∧ G = c (c₁² + c₂²)` for a constant `c > 0` (`fluxLattice K c = √c · ℤ[i]`).
+
+* `epsteinCont_fluxLattice`: **`Z_flux(s) = c^{−s} · 4 ζ(s) L(s, χ₋₄)`** for every `s ≠ 1`.
+* `tendsto_epsteinCont_fluxLattice_residue`: **the residue at `s = 1` is `π/c`**: the number of
+  fluxes with `½ ∫ G ∧ G ≤ X` grows like `πX/c` (the Gauss circle constant of the scaled lattice).
 -/
 
 @[expose] public section
@@ -134,5 +137,28 @@ theorem tendsto_epsteinCont_gaussLattice_residue :
   have h := tendsto_epsteinCont_residue (gaussLattice K)
   rw [covolume_gaussLattice K, halfRank_gaussian K] at h
   simpa [Gamma_one] using h
+
+/-! ## The flux lattice `√c · ℤ[i]` -/
+
+/-- **The flux lattice** `√c · ℤ[i]`, `c > 0`: its Euclidean form is `c (c₁² + c₂²)`. -/
+noncomputable abbrev fluxLattice (c : ℝ) (hc : 0 < c) : Submodule ℤ (mixedSpace K) :=
+  scaleLattice (gaussLattice K) (√c) (Real.sqrt_ne_zero'.mpr hc)
+
+/-- **`Z_flux(s) = c^{−s} · 4 ζ(s) L(s, χ₋₄)`** for every `s ≠ 1`. -/
+theorem epsteinCont_fluxLattice {c : ℝ} (hc : 0 < c) {s : ℂ} (hs : s ≠ 1) :
+    epsteinCont (fluxLattice K c hc) s =
+      (c : ℂ) ^ (-s) * (4 * (riemannZeta s * chiFour.LFunction s)) := by
+  have hk : s ≠ ((halfRank K : ℝ) : ℂ) := by rwa [halfRank_gaussian K, ofReal_one]
+  rw [epsteinCont_scale _ _ _ hk, Real.sq_sqrt hc.le, epsteinCont_gaussLattice K hs]
+
+/-- **The residue of `Z_flux` at `s = 1` is `π/c`.** -/
+theorem tendsto_epsteinCont_fluxLattice_residue {c : ℝ} (hc : 0 < c) :
+    Tendsto (fun s : ℂ ↦ (s - 1) * epsteinCont (fluxLattice K c hc) s) (𝓝[≠] 1)
+      (𝓝 (π / c)) := by
+  have h := tendsto_epsteinCont_scale_residue (gaussLattice K) (√c) (Real.sqrt_ne_zero'.mpr hc)
+  rw [covolume_gaussLattice K, halfRank_gaussian K, Real.sq_sqrt hc.le, ofReal_one] at h
+  convert h using 2
+  rw [cpow_neg_one, cpow_one, Gamma_one]
+  ring
 
 end TauTrack.S41

@@ -3139,3 +3139,18 @@ Statement. For `K = ℚ(i)` and `L = σ(ℤ[i])` in the mixed space, `covol L = 
    (`eq_of_ofReal_gt`, reusable) from agreement on real `t > 1`.
 5. **Constants** (`covolume_gaussLattice`, `tendsto_epsteinCont_gaussLattice_residue`): Mathlib's
    `covol = 2^{−r₂}√|d_K| = ½ · 2`; the general residue `π^{n/2}/(Γ(n/2) covol)` at `n = 2` is `π`.
+
+### S41 stage 2c. Rescaling a lattice; the flux lattice `√c·ℤ[i]` (`EpsteinFE.lean`, `GaussianFlux.lean`, 25 Nov 2026)
+
+Statement. For a full lattice `L` and real `a ≠ 0`, `Z_{aL}(s) = (a²)^{−s} Z_L(s)` (series, every `s`;
+continuation, every `s ≠ n/2`), so the residue at `n/2` scales by `(a²)^{−n/2}`. For `√c·ℤ[i]`:
+`Z(s) = c^{−s}·4ζ(s)L(s, χ₋₄)` (`s ≠ 1`), residue `π/c`.
+
+1. **Lattice** (`scaleLattice`): `ZLattice.comap` of `L` by multiplication by `a⁻¹`, a continuous linear
+   equivalence, so Mathlib's instances give discreteness and full rank.
+2. **Series** (`epsteinZeta_scale`): reindex the nonzero points by `ZLattice.comap_equiv` (`x ↦ a x`),
+   `‖ax‖² = a²‖x‖²` (`normAtPlace_smul`), `(a²q)^{−s} = (a²)^{−s}q^{−s}` for `a², q ≥ 0`, `tsum_mul_left`.
+3. **Continuation** (`epsteinCont_scale`): both sides holomorphic off `n/2` and equal for real `t > n/2`;
+   identity theorem (`epsteinCont_eq_of_ofReal`).
+4. **Residue**: multiply the residue limit of `Z_L` by the continuous factor `(a²)^{−s}`. For the flux
+   lattice, `a = √c`, `covol(ℤ[i]) = 1`, `n/2 = 1`: `c^{−1}·π`.

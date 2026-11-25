@@ -6,14 +6,19 @@
 | 1. Lines on X, NS as Galois rep | **done 24 Nov 2026** | scripts/numerics/fermat_quartic_ns.py | see git log |
 | 2a. Epstein zeta of any lattice: continuation, FE, residue (Lean) | **done 24 Nov 2026** | tau-track/TauTrack/S41/EpsteinFE.lean | see git log |
 | 2b. Instance ℤ[i] ↦ 4ζ(s)L(s, χ₋₄) = 4ζ_{ℚ(i)}(s), covol 1, residue π (Lean) | **done 25 Nov 2026** | tau-track/TauTrack/S41/GaussianFlux.lean; reusable lemmas added to EpsteinFE.lean | see git log |
-| 2c. Scaling: Z_{aL}(s) = a^{−2s} Z_L(s) for a > 0, continuation; flux lattice with ½∫G∧G = c(c₁² + c₂²), residue π/c | next | | |
-| 3. Hecke characters of K | pending | | |
+| 2c. Scaling Z_{aL}(s) = (a²)^{−s} Z_L(s), continuation, residue; flux lattice √c·ℤ[i] (½∫G∧G = c(c₁² + c₂²)), residue π/c (Lean) | **done 25 Nov 2026** | EpsteinFE.lean (scaling), GaussianFlux.lean (flux lattice) | see git log |
+| 3. Hecke characters of K | next | | |
 | 4. Pole counting; T⊗T Euler factors | pending | | |
 | 5. Table 109 / 212 / 404 | pending | | |
 | 6. Λ², Sp(4) → SO(3,3) | pending | | |
 | 7. Rankin–Selberg statements | pending | | |
 
 ## Results so far
+- Stage 2c: for any full lattice `L` and real `a ≠ 0`, the lattice `aL` (`scaleLattice`, a `ZLattice.comap`)
+  has `Z_{aL}(s) = (a²)^{−s} Z_L(s)` as series and for the continuation off `n/2`, with residue
+  `(a²)^{−n/2} π^{n/2}/(Γ(n/2) covol L)`. The flux lattice `√c·ℤ[i]` has
+  `Z(s) = c^{−s}·4ζ(s)L(s, χ₋₄)` for `s ≠ 1` and residue `π/c`: fluxes with `½∫G∧G ≤ X` number about
+  `πX/c` (the counting step is the Tauberian theorem, not formalised). Stage 2 complete.
 - Stage 2b: for `L = σ(ℤ[i])` in the mixed space of `ℚ(i)`: `covol L = 1`,
   `Z_L(s) = 4ζ(s)L(s, χ₋₄)` for every `s ≠ 1` (continuation; series identity for real `s > 1` from
   Jacobi's count `tsum_sq_add_sq_rpow`), `= 4ζ_{ℚ(i)}(s)` for `Re s > 1`, residue `π` at `s = 1`. The 4
@@ -44,6 +49,11 @@
   field (`IsTotallyComplex`, degree 2) the Euclidean length on the mixed space is the norm.
 - `gaussLattice`, `gaussEquiv`, `covolume_gaussLattice`, `epsteinCont_gaussLattice`,
   `tendsto_epsteinCont_gaussLattice_residue` (`GaussianFlux.lean`): the `ℤ[i]` instance.
+- `mixedInner_smul_self`, `scaleEquiv`, `scaleLattice L a ha` (instances `DiscreteTopology`, `IsZLattice`),
+  `epsteinZeta_scale`, `epsteinCont_scale`, `tendsto_epsteinCont_scale_residue` (`EpsteinFE.lean`):
+  rescaling a lattice.
+- `fluxLattice K c hc`, `epsteinCont_fluxLattice`, `tendsto_epsteinCont_fluxLattice_residue`
+  (`GaussianFlux.lean`): the flux lattice `√c·ℤ[i]`.
 - `fermat_quartic_ns.py`: exact `rank_and_basis`, `solve` over ℚ; Galois trace on a lattice spanned by
   permuted curves (trace of the permutation in a basis of the span) — reusable for any surface whose NS
   is spanned by Galois-permuted curves.
@@ -52,6 +62,10 @@
 - (none yet)
 
 ## Library searches
+- Stage 2c (25 Nov 2026). Mathlib: `ZLattice.comap` with instances `instIsZLatticeComap` and
+  `DiscreteTopology` for a continuous linear equivalence, `ZLattice.comap_equiv`,
+  `LinearEquiv.smulOfNeZero`, `LinearEquiv.toContinuousLinearEquiv`, `normAtPlace_smul`,
+  `Complex.mul_cpow_ofReal_nonneg`. No scaling lemma for Epstein zeta in TauCeti or Mathlib.
 - Stage 2b (25 Nov 2026). Mathlib: `mixedEmbedding.integerLattice` (instances `DiscreteTopology`,
   `IsZLattice`), `covolume_integerLattice` (`2^{−r₂}√|d_K|`), `mixedEmbedding.norm_eq_norm`,
   `Algebra.coe_norm_int`, `IsCyclotomicExtension.Rat.isTotallyComplex`, `IsTotallyComplex.finrank`,
