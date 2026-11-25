@@ -3154,3 +3154,19 @@ continuation, every `s ≠ n/2`), so the residue at `n/2` scales by `(a²)^{−n
    identity theorem (`epsteinCont_eq_of_ofReal`).
 4. **Residue**: multiply the residue limit of `Z_L` by the continuous factor `(a²)^{−s}`. For the flux
    lattice, `a = √c`, `covol(ℤ[i]) = 1`, `n/2 = 1`: `c^{−1}·π`.
+
+### S41 stage 3. The Hecke character `ψ` of `ℚ(i)` behind `η(4z)⁶` (`HeckePID.lean`, `GaussianHecke.lean`, 25 Nov 2026)
+
+Statement. `ψ(a + bi) = λ(a + bi)(a + bi)²` (`λ` the character of `(ℤ[i]/2)ˣ = {1, i}` with `λ(i) = −1`,
+extended by `0`) is multiplicative, trivial on units, `α²` on `α ≡ 1 (mod 2)` and `0` off the units mod
+`2`; `ψ(π) + ψ(π̄) = 2(a² − b²)`; `(1/4)∑_{Nα=n} ψ(α) = 0` unless `n ≡ 1 (mod 4)`.
+
+1. **Sign** (`gaussSign_mul`): `λ` depends on `(a, b) mod 2`; multiplicativity is a 16-case check in
+   `ZMod 2` (`decide`) after casting `re(zw) = ac − bd`, `im(zw) = ad + bc`.
+2. **Units** (`psiGaussFun_of_norm_eq_one`): `a² + b² = 1` forces `(a, b) ∈ {(±1, 0), (0, ±1)}`
+   (`nlinarith`, `interval_cases`); `ψ(±i) = (−1)(−1) = 1`.
+3. **Modulus** (`gaussSign_of_sub_one_mem`, `isCoprime_of_gaussSign_ne_zero`): `α = 1 + 2β` gives
+   `λ(α) = 1`; `λ(α) ≠ 0` makes `N(α) = 1 − 2k` odd, so `ᾱ·α + k·2 = 1`.
+4. **Coefficients** (`psiCoeff_eq_zero`): for even `n`, `a² + b² ≡ 0 (mod 2)` gives `a ≡ b` and `λ = 0`; for
+   `n ≡ 3 (mod 4)` there are no pairs, `a² + b² ≢ 3 (mod 4)` (`decide` in `ZMod 4`).
+5. **Ideals** (`HeckeCharacterPID.onIdeal_mul`): unit-invariance gives `ψ(gen(IJ)) = ψ(gen I · gen J)`.

@@ -7,13 +7,20 @@
 | 2a. Epstein zeta of any lattice: continuation, FE, residue (Lean) | **done 24 Nov 2026** | tau-track/TauTrack/S41/EpsteinFE.lean | see git log |
 | 2b. Instance ℤ[i] ↦ 4ζ(s)L(s, χ₋₄) = 4ζ_{ℚ(i)}(s), covol 1, residue π (Lean) | **done 25 Nov 2026** | tau-track/TauTrack/S41/GaussianFlux.lean; reusable lemmas added to EpsteinFE.lean | see git log |
 | 2c. Scaling Z_{aL}(s) = (a²)^{−s} Z_L(s), continuation, residue; flux lattice √c·ℤ[i] (½∫G∧G = c(c₁² + c₂²)), residue π/c (Lean) | **done 25 Nov 2026** | EpsteinFE.lean (scaling), GaussianFlux.lean (flux lattice) | see git log |
-| 3. Hecke characters of K | next | | |
-| 4. Pole counting; T⊗T Euler factors | pending | | |
+| 3. Hecke characters of K: `HeckeCharacterPID` (Lean); ψ of η(4z)⁶ (Lean + numerics) | **done 25 Nov 2026** | tau-track/TauTrack/S41/HeckePID.lean, GaussianHecke.lean; scripts/numerics/hecke_psi_eta4.py | see git log |
+| 4. Pole counting; T⊗T Euler factors | next | | |
 | 5. Table 109 / 212 / 404 | pending | | |
 | 6. Λ², Sp(4) → SO(3,3) | pending | | |
 | 7. Rankin–Selberg statements | pending | | |
 
 ## Results so far
+- Stage 3: ψ(a + bi) = λ(a + bi)(a + bi)², λ = 1 (a odd, b even), −1 (a even, b odd), 0 (a ≡ b mod 2), is
+  a Hecke character of ℚ(i) of modulus (2) and infinity type z² (Lean `psiGauss`: multiplicative,
+  trivial on units, α² on α ≡ 1 mod 2, zero off the units mod 2). Lean also: ψ(ᾱ) = conj ψ(α);
+  ψ(π) + ψ(π̄) = 2(a² − b²) for a odd, b even; the coefficient `(1/4)∑_{Nα=n} ψ(α)` vanishes unless
+  n ≡ 1 mod 4 (so a_p = 0 at inert p and at 2). Numerics (`hecke_psi_eta4.py`, ~1 s): η(4z)⁶ equals
+  the theta series of ψ coefficient by coefficient for n ≤ 8000; a_p = ψ(π) + ψ(π̄) = 2(a² − b²) at 499
+  split primes, a_p = 0 at 507 inert primes; a_{p²} = a_p² − χ₋₄(p)p² (weight 3, character χ₋₄).
 - Stage 2c: for any full lattice `L` and real `a ≠ 0`, the lattice `aL` (`scaleLattice`, a `ZLattice.comap`)
   has `Z_{aL}(s) = (a²)^{−s} Z_L(s)` as series and for the continuation off `n/2`, with residue
   `(a²)^{−n/2} π^{n/2}/(Γ(n/2) covol L)`. The flux lattice `√c·ℤ[i]` has
@@ -54,14 +61,31 @@
   rescaling a lattice.
 - `fluxLattice K c hc`, `epsteinCont_fluxLattice`, `tendsto_epsteinCont_fluxLattice_residue`
   (`GaussianFlux.lean`): the flux lattice `√c·ℤ[i]`.
+- `HeckeCharacterPID R σ m k` (`HeckePID.lean`): algebraic Hecke character on generators (modulus `m`,
+  infinity type `σ^k`); `map_associated`, `map_pow`; `onIdeal`, `onIdeal_span`, `onIdeal_mul` (descends
+  to a multiplicative function on ideals of a PID).
+- `psiGauss`, `gaussSign`, `psiGauss_star`, `psiGauss_add_star`, `psiCoeff`, `psiCoeff_eq_zero`
+  (`GaussianHecke.lean`): the character of η(4z)⁶. `hecke_psi_eta4.py`: theta series of ψ = η(4z)⁶.
 - `fermat_quartic_ns.py`: exact `rank_and_basis`, `solve` over ℚ; Galois trace on a lattice spanned by
   permuted curves (trace of the permutation in a basis of the span) — reusable for any surface whose NS
   is spanned by Galois-permuted curves.
 
 ## Open problems / hard lemmas
-- (none yet)
+- (stage 3) Bridge to TauCeti's idelic `HeckeCharacter K` (`Global/HeckeCharacter/`): construct the
+  continuous idele-class character whose `idealCharacter` is `psiGauss` (needs the ideal → idele
+  direction of the ray class correspondence for an infinite-order character). Not attempted; the
+  generator-level `HeckeCharacterPID` is the classical definition for class number one.
+- (stage 3) The identity `∑ psiCoeff n qⁿ = η(4z)⁶` is numeric only (n ≤ 8000). A Lean proof would need
+  Jacobi's triple product or the modularity of the theta series of ψ; neither is in Mathlib or TauCeti.
 
 ## Library searches
+- Stage 3 (25 Nov 2026). TauCeti: `Global/HeckeCharacter/` (idelic `HeckeCharacter K :=
+  ContinuousMonoidHom (IdeleClassGroup) ℂˣ`, `idealCharacter`, `IsAlgebraic`, `infinityType`,
+  `conductor` for finite order, `ofDirichletCharacter`); no construction from ideal data, no CM forms.
+  Mathlib: no Hecke characters; `GaussianInt` (`toComplex`, `toComplex_star`, Euclidean domain),
+  `Zsqrtd.norm_eq_one_iff'`, `Zsqrtd.norm_eq_mul_conj`, `Ideal.isCoprime_span_singleton_iff`,
+  `Ideal.span_singleton_generator`, `ZMod.intCast_eq_intCast_iff_dvd_sub`. CFSG, Stacks, Weil: no
+  Hecke characters by name (not re-searched since 16 Nov 2026).
 - Stage 2c (25 Nov 2026). Mathlib: `ZLattice.comap` with instances `instIsZLatticeComap` and
   `DiscreteTopology` for a continuous linear equivalence, `ZLattice.comap_equiv`,
   `LinearEquiv.smulOfNeZero`, `LinearEquiv.toContinuousLinearEquiv`, `normAtPlace_smul`,
