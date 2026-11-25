@@ -14,7 +14,7 @@ novelty or progress on the Schottky problem or the Hodge conjecture.
 | Stage | Status | Files | Commit |
 |---|---|---|---|
 | 0(a). Library scan: theta constants with characteristics, Riemann theta, Jacobians, Torelli, Schottky, rank-16 lattices, dimension formulas, hyperelliptic curves | **done 25 Nov 2026** | this file | see git log |
-| 0(b). Sources: Igusa, Poor–Yuen, Grushevsky–Salvati Manni (genus 5), the Torelli criterion, van Geemen on Weil type, arXiv:1209.5997, Mumford 1969, heterotic references; a curve-theoretic construction for `y² = x·h(x²)`? | not started | | |
+| 0(b). Sources: Igusa, Poor–Yuen, Grushevsky–Salvati Manni (genus 5), the Torelli criterion, van Geemen on Weil type, arXiv:1209.5997, Mumford 1969, heterotic references; a curve-theoretic construction for `y² = x·h(x²)`? | **done 25 Nov 2026** | this file | see git log |
 | 1. The count: `dim ℍ_g = g(g + 1)/2`, `3g − 3`, defect `(g − 2)(g − 3)/2` | not started | | |
 | 2. The formula evaluated: theta constants, `J⁽ᵍ⁾` for `g ≤ 5` | not started | | |
 | 3. The product principle in Lean | not started | | |
@@ -99,6 +99,70 @@ formula `Θ_{E₈} = ½(θ₂⁸ + θ₃⁸ + θ₄⁸)` is the sum over the 3, 
 
 **Motif line**: degree 1 of "up to 3" is in the library already; the rest of "up to 3" (degrees 2, 3) and all of
 "at 4" are ours to build.
+
+## Stage 0(b): the sources, read and graded (25 Nov 2026)
+
+Read directly (arXiv API abstracts; full text through ar5iv where a statement had to be checked):
+Grushevsky–Salvati Manni arXiv:0809.1391 (full text); Howe arXiv:1108.5393 (full text, §§3–4); abstracts of
+Oura–Poor–Salvati Manni–Yuen 0811.2259, Dalla Piazza–Girola–Cacciatori 1009.4133, Henriksson–Kakkar–McPeak
+2112.05168, Dunin-Barkowski–Sleptsov–Stern 1208.2324, Lombardo–Peters–Schütt 1209.5997, van Geemen math/9903146 and
+2108.02087, Koike math/0211304, Moonen–Zarhin math/9901113.
+
+### Definitions
+- A curve is **hyperelliptic** if it is a double cover of the line (`y² = f(x)`), **trigonal** if it has a map of
+  degree 3 to the line. In genus 5 the trigonal curves form a divisor (dimension 11 in `M₅`, dimension 12), the
+  **Brill–Noether divisor**; hyperelliptic curves lie in it (a `g¹₂` plus a base point is a `g¹₃`) `[hand]`.
+- The **Prym variety** of a double cover `C̃ → C` is the part of `J(C̃)` on which the involution acts by `−1`. Pryms of
+  genus-5 double covers are 4-dimensional (the Prym map `R₅ → A₄`).
+
+### Results
+| Statement | Grade | Where | Used in |
+|---|---|---|---|
+| Schottky built a modular form vanishing on the genus-4 Jacobians; **Igusa proved it irreducible, so it defines `M₄ ⊂ A₄`**, and showed it equals a weight-8 form in theta constants | `[source, S]` (Grushevsky–Salvati Manni §1, citing Igusa 1981) | 0809.1391 | 2, 3, 4 |
+| **`F_g` vanishes identically on `A_g` for `g ≤ 3`**: by Riemann's bilinear relations for `g = 1, 2`; for `g = 3` it is the only relation among second-order theta constants | `[source, S]` (GSM §1) | 0809.1391 | 2 ("up to 3") |
+| **Igusa's identity in every genus**: `(f₄⁽ᵍ⁾)² − f₈⁽ᵍ⁾ = 2^{−2g}((1 − 2^g) S_{0,16} + 2 S_{1,8})`, where `f₄, f₈` are the theta series of `E₈` and `D₁₆⁺` and `S_{a,b}` are symmetric sums of theta constants (`S_{0,16} = Σθ_m¹⁶`) | `[source, S]` (GSM eq. (2), citing Igusa) | 0809.1391 | 2 (normalisation of `J`) |
+| **Genus 5: `F₅` does not vanish identically on the Jacobians (`M₅`) (Thm 15), and its zero locus in `M₅` is the Brill–Noether divisor, i.e. the trigonal curves (Cor. 17)**; `F_g` is known to vanish on hyperelliptic Jacobians in every genus | `[source, P]` | 0809.1391 | 7 |
+| The cosmological constant of the original genus-5 superstring ansatz is `Ξ⁽⁵⁾ = −(51/217)((f₄⁽⁵⁾)² − f₈⁽⁵⁾)` (Thm 13), hence non-zero; a modified ansatz vanishes | `[source, P]` | 0809.1391 | 8 |
+| **Torelli criterion**: if a polarised Jacobian has automorphism group of order divisible by 4, then `C` has an involution with quotient of positive genus, or `C` is hyperelliptic with an automorphism of order 4 squaring to the hyperelliptic involution | `[source, P]` (Howe §3, citing Milne, *Jacobian varieties*, Thm 12.1) | 1108.5393 | 5 |
+| Every order-4 automorphism of a genus-4 hyperelliptic curve squares to the hyperelliptic involution | `[source, S]` (Howe §4.2, citing his ref. [5], Thm 1.1) | 1108.5393 | 5 |
+| Theta series of the rank-16 self-dual lattices: their linear relations classified in each genus; `dim [Γ₄(1,2), 8]₀ = 2` | `[source, P]` abstract | 0811.2259 | 2 |
+| Classical theta constants and lattice theta series agree for the superstring proposals up to genus 4; in genus 5, up to the Schottky form | `[source, P]` abstract | 1009.4133 | 8 |
+| Higher-genus partition functions of code CFTs as enumerator polynomials, with `Sp(2g, ℤ)` acting linearly on `2^g` variables | `[source, P]` abstract | 2112.05168 | 8 |
+| The two genus-5 superstring ansätze (Grushevsky, OPSMY) differ; a combined one gives a vanishing genus-4 two-point function | `[source, P]` abstract | 1208.2324 | 8 |
+| K3 double planes branched in 6 lines and abelian fourfolds of Weil type: two moduli interpretations compared; Kuga–Satake on special divisors | `[source, P]` abstract | 1209.5997 | 7, 9 |
+| `k ↦ (k, k, k̄, k̄)` on `E⁴` (`End_ℚ(E) = K`) gives a fourfold of Weil type; which Hodge classes on `J × J` deform to Weil type | `[source, P]` abstract; the `(k, k, k̄, k̄)` sentence `[source, S via search summary]` | 2108.02087 | 5 (our CM point is this) |
+| Kuga–Satake varieties and a connection between the Hodge conjecture for abelian fourfolds and Kuga–Satake | `[source, P]` abstract | math/9903146 | 7 |
+| **Hodge rings of all abelian varieties of dimension ≤ 5 are generated by divisor classes and Weil classes on (quotients of) them** | `[source, P]` abstract | Moonen–Zarhin math/9901113 | 6, 7 |
+| Weil classes on Weil-type **sixfolds** over `ℚ(i)`, discriminant 1, are algebraic (a Prym map is dominant, then Schoen); inside, fourfolds over `ℚ(i)` through Schoen's Prop. 10 | `[source, P]` abstract for sixfolds; `[source, S via search summary]` for fourfolds | math/0211304 | 6 |
+| Shiota (KP equation), Krichever (trisecants): the general Schottky problem | `[memory]` | not read | 7 |
+| Poor–Yuen: weight-8 cusp forms in degree 4 spanned by `J` | `[source, S]` (S42 5(c)) | — | 2 |
+
+**Corrections to `docs/S44-NOTES.md` (kept here, the notes stay as written):**
+1. *Mumford's fourfolds*: the notes say "extra Hodge classes with `End = ℤ`". By Moonen–Zarhin, the Hodge ring of
+   any abelian variety of dimension ≤ 5 is generated by divisors and Weil classes on quotients; with `End = ℤ` there
+   are no Weil classes, so **a Mumford fourfold has no exceptional classes in its own cohomology ring**. What
+   Mumford showed is that its Hodge group is smaller than `Sp₈` although `End = ℤ` `[memory]`: the symmetry is not
+   detected by endomorphisms. Exceptional classes then appear on powers `A^k` `[memory]`. Stage 7 must say this.
+2. *Koike* is about sixfolds; its fourfold statement is a quoted remark, graded `[source, S]`.
+3. *Normalisation*: GSM print `F_g := (2^g − 1)Σθ_m¹⁶ − 2(Σθ_m⁸)²` in §1 next to eq. (2), which has
+   `2 S_{1,8}`; the two agree only if `S_{1,8}` is the sum over unordered pairs `m ≠ n` of `θ_m⁸θ_n⁸`. Stage 2 uses
+   the lattice definition `J⁽ᵍ⁾ = (f₄⁽ᵍ⁾)² − f₈⁽ᵍ⁾` with `f₄ = 2^{−g}Σθ_m⁸`, `f₈ = 2^{−g}Σθ_m¹⁶`, which gives
+   `2^{−2g}((Σθ_m⁸)² − 2^gΣθ_m¹⁶) = 2^{−2g}((1 − 2^g)Σθ_m¹⁶ + 2Σ_{m<n}θ_m⁸θ_n⁸)`, matching eq. (2) `[hand]`, and checks
+   it numerically.
+
+**A curve-theoretic construction of Weil classes on `J(C)`, `C: y² = x·h(x²)`**: not found in anything read.
+Algebraicity on these Jacobians follows from Markman (all abelian fourfolds) and, by the quoted remark, from
+Schoen and Koike's route for `ℚ(i)`; van Geemen 2108.02087 obtains Weil-type families by deforming classes from
+`J × J`. Stage 6 records this as the state of the sources.
+
+### Worked example (genus 5)
+`dim M₅ = 3·5 − 3 = 12` inside `dim A₅ = 15`; the trigonal divisor has dimension 11, and the hyperelliptic locus
+dimension `2·5 − 1 = 9` `[memory]`. `F₅` vanishes on the 9- and 11-dimensional loci and on no other curves: the
+formula that cut out all of `M₄` in genus 4 sees only one divisor of `M₅`.
+
+**Motif line**: the sources confirm "up to 3" (`F_g ≡ 0`), "at 4" (`F₄` cuts out `M₄`, Igusa) and "after 4" (`F₅`
+vanishes on `M₅` only along the trigonal divisor); and they correct the Hodge side of "after 4": exceptional classes
+in dimension ≤ 5 are all Weil classes.
 
 ## Reusable components
 (none yet; library pieces listed in stage 0(a))
