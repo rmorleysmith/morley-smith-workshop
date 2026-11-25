@@ -3370,6 +3370,31 @@ Statement. `∑_α ψ(α)²/|α|^{2s} = (1 + 4·2^{−s})Z₄(s)` for `Re s > 3`
 
 Not proved. `L(ψ, s)` `[S42 open problem]`. Non-vanishing of `L(ψ², 3)` `[S42 3(c)]`.
 
+### S42 stage 3(b4). Theta inversion and functional equation for `L(ψ, s)` (`tau-track/TauTrack/S42/GaussPsiL.lean`, 25 Nov 2026)
+
+Statement. `S(t) = ∑ w(α)α²e^{−πt|α|²}` (`w` the indicator of `a` odd, `b` even) satisfies
+`S(t) = 8(4t)^{−3}S(1/(4t))`; `f(t) = S(t/2)` gives an entire `Λ_ψ = mellin f` with `Λ_ψ(3 − s) = Λ_ψ(s)` and
+`Λ_ψ(s) = 2^sπ^{−s}Γ(s)∑w(α)α²/|α|^{2s}` for `Re s > 2`.
+
+1. **Coset.** `ℓ ↦ 1 + 2ℓ` is injective and its image contains the support of `w`: `w(α) ≠ 0` forces
+   `e^{πia} ≠ 1` (so `a` odd) and `e^{πib} ≠ −1` (so `b` even); on the image `w = 1`. `Injective.tsum_eq`
+   (no summability needed) and `(1 + 2ℓ)² = 4(½ + ℓ)²`, `t|1 + 2ℓ|² = 4t|½ + ℓ|²` give
+   `S(t)/4 = ∑_ℓ (½ + ℓ)²e^{−4πt|½+ℓ|²}`.
+2. **Poisson** with shift `v = ½` for `z²e^{−4πt|z|²}`: the right side is
+   `∑_m (1/(4t))³(−i)²m²e^{−π|m|²/(4t)}e^{2πi⟨½, m⟩}`, and `⟨½, m⟩ = Re(m)/2`: `−(4t)^{−3}A(1/(4t))`.
+3. **Twisted sum.** Reindex `A` and `S` by `α ↦ iα` (`Re(iα) = −Im α`, `(−1)^{−b} = (−1)^b`,
+   `(iα)² = −α²`): `A = −B`, `S = −S'`. Pointwise `(−1)^a − (−1)^b = −2w + 2w'` (ring), and all four sums
+   converge absolutely (weights of norm `≤ 1` times the summable `|α|²e^{−πu|α|²}`), so
+   `A − B = −2S + 2S'`, i.e. `2A = −4S`.
+4. **Inversion.** `S(t)/4 = −(4t)^{−3}(−2S(1/(4t)))`.
+5. **Pair.** At `t = x/2`: `S(1/(2x)) = x³S(x/2)`. Decay: `|S(t)| ≤ ∑|α|²e^{−πt|α|²} ≤ Ce^{−πt}` (`|α| ≥ 1`
+   off `0`, `w(0) = 0`), so `f = O(e^{−πt/2})`; continuity by locally uniform convergence. Mathlib's
+   `StrongFEPair` gives entire `Λ` and `Λ(k − s) = εΛ(s)` with `k = 3`, `ε = 1`.
+6. **Dirichlet series.** `hasSum_mellin_pi_mul` with `a(α) = w(α)α²`, `q(α) = |α|²/2`; summability from
+   `|a|/q^σ ≤ 2^σ|α|^{2−2σ}` and `ZLattice.summable_norm_rpow` for `σ > 2`; then `(x/2)^s = x^s/2^s`.
+
+Not proved in Lean. That `Z_ψ = 2L(ψ, s)` as a sum over ideals (the coefficients are checked by script).
+
 ### S42 stage 3(c). `Re θ₄ > 0`, hence `Λ₄(σ) ≠ 0` at real `σ` and `L(ψ², 3) ≠ 0` (`tau-track/TauTrack/S42/GaussNonvanishing.lean`, 25 Nov 2026)
 
 Statement. `Re θ₄(t) > 0` for every `t > 0` (`re_gaussTheta_four_pos`); `Re Λ₄(σ) > 0` for every real

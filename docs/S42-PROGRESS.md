@@ -19,7 +19,7 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 3(b1). Lean: theta inversion with the harmonic polynomial `αⁿ` on `ℤ[i]`: `θ_n(t) = (−i)ⁿ t^{−(n+1)} θ_n(1/t)`; `θ_n = 0` unless `4 ∣ n` | **done 25 Nov 2026** | tau-track/TauTrack/S42/GaussTheta.lean | see git log |
 | 3(b2). Lean: the Mellin transform of `θ_n`: `Λ_n` entire, `Λ_n(n + 1 − s) = (−i)ⁿΛ_n(s)`, `Λ_n = π^{−s}Γ(s)Z_n` for `Re s > n/2 + 1`; `Λ₄(5 − s) = Λ₄(s)` | **done 25 Nov 2026** | tau-track/TauTrack/S42/GaussL.lean | see git log |
 | 3(b3). Lean: `∑ψ(α)²/|α|^{2s} = (1 + 4·2^{−s})·Z₄(s)` for `Re s > 3`; `(1 + 4·2^{−s})Λ₄(s)` entire: the continuation of `L(ψ², s)` | **done 25 Nov 2026** (`L(ψ, s)` itself not done: open problem) | tau-track/TauTrack/S42/GaussPsi.lean | see git log |
-| 3(b4). Lean: continuation and functional equation of `L(ψ, s)` (`η(4z)⁶`, level 16): `θ_ψ` as a coset sum over `α ≡ 1 mod 2` with `α²`, its inversion `t ↔ 1/(16t)`, Mellin transform | **not started** (required by the brief's stage 3(b); blocks the done condition) | | |
+| 3(b4). Lean: theta inversion for `ψ` (`S(t) = 8(4t)^{−3}S(1/(4t))`, Poisson summation shifted by `½`); `Λ_ψ` entire, **`Λ_ψ(3 − s) = Λ_ψ(s)`**, `Λ_ψ(s) = 2^sπ^{−s}Γ(s)Z_ψ(s)` for `Re s > 2`: the continuation and functional equation of `L(ψ, s)` (`η(4z)⁶`) | **done 25 Nov 2026** | tau-track/TauTrack/S42/GaussPsiL.lean; scripts/numerics/psi_theta_inversion.py | see git log |
 | 3(c). Lean: `Re θ₄(t) > 0` for all `t > 0`, so `Λ₄(σ) > 0` at real `σ`; **`L(ψ², 3) ≠ 0`** (by positivity on the real axis, not by the `3–4–1` inequality) | **done 25 Nov 2026** (the line `Re s = 3` off the real axis is not covered) | tau-track/TauTrack/S42/GaussNonvanishing.lean; scripts/numerics/gauss_theta_positivity.py | see git log |
 | 4. Periods: 42 critical values of six Hecke L-functions of `ℚ(i)` as `r·πᵐ(ϖ/π)^{k−1}`, `r ∈ ℚ`; Kronecker's limit formula and Chowla–Selberg at `z = i`; Deligne's conjecture for `T` stated; gamma factors from Hodge numbers | **done 25 Nov 2026** (script only; no Lean in this stage) | scripts/numerics/lemniscate_periods.py | see git log |
 | 5(a). The Siegel tower of `ℤ[i]` and `ℤ[ρ]`: the degree-two identity, `Φ`, degree three, the Koecher–Maass series `= ζ(2s)ζ(2s − 1)` split by conductor into `ψ_K(f)f^{−2s}ζ_K(2s)` | **done 25 Nov 2026** | scripts/numerics/siegel_tower_gauss.py | see git log |
@@ -736,7 +736,65 @@ Worked example. At `s = 3`: `1 + 4·2^{−3} = 3/2`, so `L(ψ², 3) = (3/2)L(χ�
 Not done: `L(ψ, s)` itself. `∑ψ(α)e^{−πt|α|²} = 2∑_{β ∈ 2ℤ[i]}(1 + β)²e^{−πt|1+β|²}` is a shifted
 lattice sum; its inversion needs Poisson summation with a shift on `2ℤ[i]` (TauCeti's
 `tsum_eq_tsum_dual_fourier` at `v = 1`) and a regrouping of the dual sum by parity. Listed under
-"Open problems". The regrouping of `Z₄/4` by norm into `∑a_n n^{−s}`.
+"Open problems". The regrouping of `Z₄/4` by norm into `∑a_n n^{−s}`. (`L(ψ, s)`: done in stage 3(b4).)
+
+## Stage 3(b4): continuation and functional equation of `L(ψ, s)` (Lean, 25 Nov 2026)
+
+`tau-track/TauTrack/S42/GaussPsiL.lean`. Builds (`lake build`, 21,381 jobs), no `sorry`, axioms
+`propext, Classical.choice, Quot.sound`. Lean results `[Lean]`; the numerical cross-check is
+`scripts/numerics/psi_theta_inversion.py` `[script]`.
+
+Search (25 Nov 2026): TauCeti at the pin has Poisson summation over the span of an orthonormal basis
+with a shift `v` (`SchwartzMap.tsum_eq_tsum_fourier_span_orthonormalBasis`, used at `v = 0` in 3(b1))
+and the Fourier transform of `zⁿe^{−b|z|²}` (`fourier_pow_mul_cexp_neg_mul_norm_sq`). No theta series
+with characteristics, no coset sums and no Hecke L-function of a ramified character in Mathlib or at the
+TauCeti pin (`grep -rn "characteristic\|coset\|shift" TauCeti/NumberTheory/LFunctions/Theta/`: none);
+TauCeti `main` has the general mixed-space inversion (stage 0), not at the pin. Mathlib's
+`Function.Injective.tsum_eq` moves a sum over `ℤ[i]` to a sum over the coset without summability.
+
+### Definitions
+- `ψ((α)) = α²` for `α ≡ 1 mod 2` (`a` odd, `b` even): the Hecke character of conductor `(2)` and infinity
+  type `z²` (Grössencharakter) whose theta series is `η(4z)⁶` (stage 10, `[script: dictionary_examples.py, A]`).
+- The **weight of the coset** `1 + 2ℤ[i]`: `w(a + bi) = ((1 − (−1)^a)/2)((1 + (−1)^b)/2)`, with `(−1)^x`
+  written `e^{πix}` (`psiWeight`, `sgnPi`); `w'` is the weight of `i + 2ℤ[i]`.
+- `S(t) = ∑_{α ∈ ℤ[i]} w(α)α²e^{−πt|α|²}` (`psiTheta`), the **theta series of `ψ`** (twice it);
+  the **twisted sum** `A(u) = ∑(−1)^{Re α}α²e^{−πu|α|²}` (`altTheta`).
+- `Z_ψ(s) = ∑ w(α)α²/|α|^{2s}` (`psiZ`), absolutely convergent for `Re s > 2`. Each ideal prime to 2
+  has exactly two generators `±α` in the coset, so `Z_ψ = 2L(ψ, s)`; with S41's `psiGauss`,
+  `∑ψ(α)|α|^{−2s} = 4L(ψ, s)` `[script: dictionary_examples.py, A, coefficientwise]`.
+
+### Results
+1. `psiTheta_eq_coset`: `S(t)/4 = ∑_{ℓ ∈ ℤ[i]} (½ + ℓ)²e^{−4πt|½+ℓ|²}`, the sum over `½ + ℤ[i]`.
+2. `altTheta_eq`: **`A(u) = −2S(u)`**. Rotation by `i` gives `A = −B` (`B` with `(−1)^{Im α}`) and
+   `S = −S'` (`S'` with `w'`); the identity `(−1)^a − (−1)^b = −2w + 2w'` (pure algebra, `sgnPi_sub_sgnPi`)
+   gives `A − B = −2S + 2S'`; so `2A = −4S`.
+3. `psiTheta_inv`: **`S(t) = 8(4t)^{−3}S(1/(4t))`**. Poisson summation over `ℤ[i]` shifted by `½`
+   turns the coset sum of 1 into `−(4t)^{−3}A(1/(4t))`; then 2. This is the Fricke involution of level
+   16 with sign `+1` (stated as known input, `[script: s42_evidence.py]`).
+4. `psiFEPair`: `f(t) = S(t/2)` has `f(1/x) = x³f(x)`: a strong functional-equation pair, weight 3,
+   root number 1. `completedPsiL`, `differentiable_completedPsiL`, `completedPsiL_sub`:
+   **`Λ_ψ` is entire and `Λ_ψ(3 − s) = Λ_ψ(s)`**. `completedPsiL_eq`: **`Λ_ψ(s) = 2^sπ^{−s}Γ(s)Z_ψ(s)`**
+   for `Re s > 2`, i.e. `Λ_ψ = 2(2/π)^sΓ(s)L(ψ, s) = 2(√16/2π)^sΓ(s)L(ψ, s)`, the completion with
+   `N = 16` and the gamma factor `Γ_ℂ(s)` of stage 4.
+
+So the brief's stage 3(b) is complete: `L(ψ, s)` and `L(ψ², s)` both continue to entire completed
+functions with functional equations, from theta inversion with a harmonic polynomial. Outline:
+`docs/PROOF-OUTLINES.md`, "S42 stage 3(b4)".
+
+### Worked example
+`t = 1/2` is the fixed point of `t ↦ 1/(4t)`, and `8(4·½)^{−3} = 1`: the identity is `S(½) = S(½)`,
+`S(½) = 0.4111137902…`. At `t = 1`: `S(1) = 8·4^{−3}S(¼) = S(¼)/8 = 0.0864260281…` `[script:
+psi_theta_inversion.py]`. The functional equation pairs `s = 1` with `s = 2`:
+`2(2/π)Γ(1)L(ψ, 1) = 2(2/π)²Γ(2)L(ψ, 2)`, so **`L(ψ, 1) = (2/π)L(ψ, 2)`**; with `L(ψ, 2) = ϖ²/8` this is
+`L(ψ, 1) = ϖ²/(4π)`, the second known value of the stage-0 input, now a consequence of the first. Both
+completed values equal `ϖ²/π² = 0.6966019648…` `[script: psi_theta_inversion.py, s42_evidence.py]`.
+
+### Physical reading (analogy)
+Poisson summation on a shifted lattice exchanges a shift for a phase: summing over the lattice displaced
+by `½` is dual to summing over the original lattice with the sign `(−1)^{Re α}`, as a half-integer
+Aharonov–Bohm flux through a torus turns periodic boundary conditions into antiperiodic ones. The coset
+`1 + 2ℤ[i]` plays the part of a twisted sector; the rotation by `i` is what carries the antiperiodic sum
+back to the twisted one.
 
 ## Stage 3(c): `L(ψ², 3) ≠ 0` from the positivity of a theta function (Lean, 25 Nov 2026)
 
@@ -1951,6 +2009,13 @@ the Tate twist a change of the unit of that scale. The Mumford–Tate group play
 symmetry group: Hodge classes are its singlets, and the count 404 is a count of singlets.
 
 ## Reusable components
+`tau-track/TauTrack/S42/GaussPsiL.lean` (stage 3(b4)): `sgnPi`, `norm_sgnPi`, `sgnPi_two_mul`,
+`sgnPi_two_mul_add_one`, `sgnPi_int_of_even`, `sgnPi_int_of_odd`, `sgnPi_neg_int`, `psiWeight`, `psiWeight'`,
+`norm_psiWeight_le`, `sgnPi_sub_sgnPi`, `psiWeight_I_mul`, `psiTheta`, `altTheta`, `summable_mul_gaussTerm`,
+`altTheta_eq`, `cosetMap`, `cosetMap_injective`, `mem_range_cosetMap`, `psiTheta_eq_coset`, `psiTheta_inv`,
+`psiFE`, `psiFEPair`, `completedPsiL`, `differentiable_completedPsiL`, `completedPsiL_sub`, `psiZ`,
+`completedPsiL_eq`, `tsum_norm_gaussTerm_two_le`.
+
 `tau-track/TauTrack/S42/KunnethCount.lean` (stage 9(d)): `hsProd`, `mem_hodgeClasses_prod`,
 `hodgeClassesProdEquiv`, `pureF`, `pureHodgeStructure`, `hodgeClasses_pure_eq_top`, `pureEquiv`, `phiA`,
 `phiB`, `mem_ker_phiA`, `mem_ker_phiB`, `map_conj_kerA`, `isCompl_kerA_kerB`, `offF`, `offHodgeStructure`,
@@ -2093,10 +2158,6 @@ dimension of the intersection of two standard linear subspaces of a Fermat varie
 around the cycles of two matchings) and an exact rank / inverse modulo `2⁶¹ − 1`.
 
 ## Open problems
-- (stage 3(b3), now row 3(b4)) The continuation and functional equation of `L(ψ, s)` (`η(4z)⁶`) in
-  Lean: a shifted lattice sum on `2ℤ[i]`; not attempted yet. `L(χ₄, s)` and `L(ψ², s)` are done. The brief's
-  stage 3(b) asks for it, so the S42 done condition waits on it (or on its parking as a hard lemma after
-  two iterations).
 - (stage 3(c)) `L(ψ², 3 + iτ) ≠ 0` for `τ ≠ 0`: needs the `3–4–1` inequality and a zero-free
   region argument for Hecke L-functions, or upstream (TauCeti `main`,
   `threeFourOne_re_neg_logDeriv_LSeries_nonneg`; riemann-hypothesis, `continuation_ne_zero_of_one_le_re`,

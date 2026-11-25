@@ -86,6 +86,13 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S42 stage 3(b4): theta inversion for `ψ` (25 Nov 2026, `scripts/numerics/psi_theta_inversion.py`)
+
+Standard library, floating point, under a second, asserting. Record: `docs/S42-PROGRESS.md`, "Stage 3(b4)".
+- `S(t) = 8(4t)^{−3}S(1/(4t))` at `t = 0.2, 0.35, 0.5, 1, 1.7, 3` (relative `10⁻¹²`); `S(1) = S(¼)/8 = 0.086426028116274`.
+- `f(1/x) = x³f(x)` for `f(t) = S(t/2)`.
+- `Λ_ψ(1) = Λ_ψ(2) = ϖ²/π² = 0.696601964842838` (incomplete gamma series); `L(ψ, 1) = ϖ²/(4π)`, `L(ψ, 2) = ϖ²/8`.
+
 ## S42 stage 10: dictionary examples (25 Nov 2026, `scripts/numerics/dictionary_examples.py`)
 
 Standard library, exact, under a second, asserting. Record: `docs/S42-PROGRESS.md`, "Stage 10";
