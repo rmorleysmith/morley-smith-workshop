@@ -317,3 +317,75 @@ symmetry is not detected by endomorphisms, but in dimension `≤ 5` every Hodge 
 classes on quotients (Moonen–Zarhin `[source, P]`), so they have no exceptional classes in their own cohomology. *Our
 objects:* the contrast with S43 stage 6, where the Hodge group `SU(H)` is smaller than the Lefschetz group `U(H)` and
 the Weil classes fill the gap.
+
+## 7. Systoles, Morse functions and the boundary of moduli (S45 stage 7, 25 Nov 2026)
+
+Tags as in `docs/S45-PROGRESS.md`. The Lean files are in `tau-track/TauTrack/S44/Systole/`.
+
+**Systole** (old: "the shortest loop"; "the squeeze"). The length of the shortest closed geodesic of a surface; for a
+flat torus `ℂ/(ℤ + ℤτ)` rescaled to area 1, `sys(τ) = min_{(m,n) ≠ 0} |m + nτ|²/Im τ` (squared), a function on the modular
+curve. Not to be confused with the systole *of* the modular surface, one number (`4 log φ`, `ModularSystole`).
+*Example:* `sys = 1/Im τ` on the fundamental domain, `sys(2i) = 1/2`, `sys ≤ 2/√3` with equality only at the hexagonal
+torus `[Lean: Basic.lean, Maximum.lean]`; `sys = 2π/log(1/|q|)` `[Lean: Squeeze.lean]`.
+
+**Topological Morse function** (old: "a Morse function with corners"). A continuous `f` on a manifold that, near every
+point, is either a coordinate in some continuous chart (a regular point) or `x₁² + ⋯ + x_r² − x_{r+1}² − ⋯ − x_n²` in some
+continuous chart (a non-degenerate critical point, of index `n − r`) (Morse 1959 `[source, S]`). The systole of a surface
+is one, in every genus (Akrout 2003 `[source, S]`). *Example:* on the upper half-plane the systole has a saddle at i
+(index 1) and a maximum at ρ (index 2), and is regular elsewhere (sign changes 4, 0, 2 on small circles)
+`[Lean: Saddle.lean, Extrema.lean; script: systole_critical.py]`.
+
+**Eutactic point** (old: "a point where the shortest curves balance"). A point where 0 lies inside the convex hull of the
+gradients of the tying shortest lengths; its rank is the dimension of their span. Akrout: the critical points of the
+systole are exactly the eutactic points, and the index is the rank `[source, S]`. *Example:* at i the gradients
+`(0, −1)`, `(0, 1)` (rank 1); at ρ `(0, −4/3)`, `(∓2/√3, 2/3)` (rank 2) `[script: systole_saddle.py]`.
+
+**Hermite constant** (old: "the best packing constant"). `γₙ`: the least `γ` such that every positive definite form in
+`n` variables takes a value `≤ γ·det^{1/n}` at a nonzero integer vector; equivalently the largest systole of a flat
+`n`-torus of volume 1. `γ₂ = 2/√3`, attained only by the hexagonal lattice. *Example:* `hermite_two` (real binary forms)
+and `hexagonal_form_sharp` (`m² − mn + n²`) `[Lean: Maximum.lean]`; TauCeti proves the integral version in every rank
+`[Lean, TauCeti: BilinearForm/Hermite.lean]`.
+
+**Perfect and eutactic form** (old: Voronoi's "formes parfaites, eutactiques"). A positive form is *perfect* if its
+minimal vectors determine it, and *eutactic* if it is a positive combination of the squares `⟨v, ·⟩²` over its minimal
+vectors. Voronoi: a form is a local maximum of Hermite's invariant iff it is perfect and eutactic (1908 `[source, S]`).
+*Example:* `m² − mn + n²` has the six minimal vectors `±1, ±ρ, ±(1 + ρ)` `[Lean: Saddle.lean, lengthSq_rho_eq_iff]`; they
+determine it (three equations for its three coefficients, `[hand]`) and their gradients sum to 0
+`[script: systole_saddle.py]`: it is perfect and eutactic, the maximum.
+
+**Orbifold point** (old: "elliptic point"; the owner's "singularities of moduli"). A point of the moduli space fixed by
+a nontrivial symmetry: a curve with extra automorphisms. Singular for the orbifold structure, though the coarse space
+may be smooth there. *Example:* i (the square torus, stabiliser of order 2 in `PSL(2, ℤ)`) and ρ (the hexagonal torus,
+order 3). Upstairs the systole has a saddle at i, but on the modular curve i is a regular point
+`[script: systole_critical.py]`. A convex orbit sum of lengths finds both points as its unique minima
+`[Lean: Convexity.lean]`. `E₄(ρ) = 0` makes every product `A × E_ρ` a zero of the Schottky form
+`[Lean: Split.lean]`.
+
+**Nodal curve** (old: "a pinched curve"; "a squeeze point"). A curve whose only singularities are nodes, points where it
+looks like `uv = 0`: two smooth branches crossing with distinct tangents. A singular point is a node exactly when
+the Hessian of the local equation is non-degenerate there
+`[Lean, TauCeti: RingTheory/Node/Hessian.lean, CriticalChart.lean]`. *Example:* `y² + xy = x³` has one singular
+point, `(0, 0)`, with Hessian `[[0, 1], [1, 2]]` of determinant `−1`, and branches `y = 0` and `y = −x`
+`[script: systole_squeeze.py]`.
+
+**Deligne–Mumford compactification** (old: "moduli of curves with the pinched curves added"). `M̄_g`: the moduli space of
+*stable* curves, connected nodal curves with finitely many automorphisms (Deligne–Mumford 1969 `[source, S]`). It is a
+proper smooth Deligne–Mumford stack, whose boundary (the nodal curves) is a normal-crossings divisor. A separating
+node gives a product of lower-genus pieces; a non-separating one lowers the genus and adds two glued points. *Example:*
+`M̄₁` is the modular curve plus one cusp, the nodal cubic `[script: systole_squeeze.py]`; Chen's `sys_T` is a C²-Morse
+function on `M̄_{g,n}` `[source, S]`.
+
+**Tate curve** (old: "the curve in the variable q"). The family `E_q : y² + xy = x³ + a₄(q)x + a₆(q)`, `q = e^{2πiτ}`,
+smooth for `0 < |q| < 1` and the nodal cubic at `q = 0`: the formal neighbourhood of the cusp of `M̄₁` (Silverman
+Ch. V, Tate `[source, S]`). *Example:* its discriminant is `Δ(q) = q∏(1 − qⁿ)²⁴` (60 digits) and vanishes to order 1
+at `q = 0` `[script: systole_squeeze.py]`.
+
+**Φ operator** (Siegel's; old: "restriction to the cusp"). `(ΦF)(Z′) = lim_{t→∞} F([[Z′, 0], [0, it]])`, from genus `g`
+to `g − 1`; `ΦΘ_L^{(g)} = Θ_L^{(g−1)}`. A *cusp form* has `ΦF = 0`. *Example:* the Schottky form has `ΦJ⁽⁴⁾ = J⁽³⁾ = 0`,
+and along `Z₄₄ = it` it dies like `e^{−2πt}` `[script: systole_split.py]`, the genus-4 counterpart of `Δ(q) ≈ q`.
+
+**Vanishing cycle** (old: "the loop that shrinks"; Picard–Lefschetz). The loop on the nearby smooth fibres that
+collapses into a node. Going once round the singular fibre acts on loops by the Dehn twist about it, on `H₁` the
+transvection `x ↦ x + ⟨δ, x⟩δ` (Picard–Simart 1897, Lefschetz 1924 `[source, S]`). *Example:* for the Tate curve the
+vanishing cycle is `[1]`, the loop the systole measures, and the monodromy `τ ↦ τ + 1` is the transvection about it
+`[script: systole_squeeze.py]`.

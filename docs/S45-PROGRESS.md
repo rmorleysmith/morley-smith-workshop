@@ -38,8 +38,8 @@ pinching that produces products and the cusp, seen in its simplest case.
 | 4 | No other critical points (Lean + script) | done 25 Nov 2026 | `780cf98` |
 | 5(a) | The squeeze in genus 1: `sys → 0`, the q-formula, the Tate curve's node (Lean + script) | done 25 Nov 2026 | `1bfd57f` |
 | 5(b) | Higher genus: block sums (the split), the hexagonal torus, the Φ operator (Lean + script) | done 25 Nov 2026 | `e866cac` |
-| 6 | Genus 2 and beyond (statements; genus-1 Nielsen realisation in Lean) | done 25 Nov 2026 | this commit |
-| 7 | Dictionary and outlines | next | |
+| 6 | Genus 2 and beyond (statements; genus-1 Nielsen realisation in Lean) | done 25 Nov 2026 | `ef7e60c` |
+| 7 | Dictionary (11 entries, `DICTIONARY.md` §7) and outlines; ROADMAP row S45 done | done 25 Nov 2026 | this commit |
 
 ## Components (filled as they are proved)
 
@@ -70,7 +70,15 @@ pinching that produces products and the cusp, seen in its simplest case.
 
 ## Open problems
 
-None yet.
+- **Not formalised** (graded `[script]` or `[source]` in the stages): topological regularity away from i and ρ (the
+  sign-change counts of stage 4 are numerical; Lean proves the extremum classification only); Akrout's theorem; the
+  Tate curve and its node; the Φ operator and `ΦJ = 0`; the Hessian `Hess ℓ = ℓ·g`.
+- **Numerical only:** the converse of the split (a block of genus `≥ 4` keeps `J ≠ 0`), at random period matrices;
+  genus-6 block sums (owner's side session, unasserted).
+- **Open in the literature:** the maximal systole in genus 3 (Schmutz Schaller's conjecture `cosh(sys/2) ≤ 2 + √3`,
+  Parlier `[source, S]`), and in every genus `≥ 3`.
+- **From the split** (the owner's key fact, strings recorded in `S43-PROGRESS.md`): the order to which `J` switches on in
+  the coupling `Z₁₂` at a product point, a candidate source for S44's second-order vanishing at hyperelliptic Jacobians.
 
 ## Stage 0(a): library scan (25 Nov 2026)
 
@@ -686,3 +694,28 @@ pinches are the boundary. **Four-curve key fact:** `E_i` is the bottom of the `S
 and Mathlib's `UpperHalfPlane.I_re`, `I_im`, `coe_I`. Built first time. No Teichmüller space, Weil–Petersson
 metric or Nielsen realisation in the libraries (stage 0(a)), so genus `≥ 2` stays as statements. Full
 `lake build` passes (22 495 jobs).
+
+## Stage 7: dictionary, outlines, and the synthesis (25 Nov 2026)
+
+`docs/DICTIONARY.md` §7 adds 11 entries (64 in all): systole, topological Morse function, eutactic point, Hermite
+constant, perfect and eutactic form, orbifold point, nodal curve, Deligne–Mumford compactification, Tate curve, Φ
+operator, vanishing cycle; each with an example from S45 and its grade. `docs/PROOF-OUTLINES.md` has an outline for every
+S45 theorem (stages 1, 2, 3, 4, 5(a), 5(b), 6). ROADMAP row S45 is marked done.
+
+**Synthesis: the owner's sentence, in genus 1 and beyond.** "The Hessian can be used to show singularities as nodal
+curves, and orbifold points."
+
+| Meaning of "singular" | Where it is | What finds it | Grade |
+|---|---|---|---|
+| Nodal curve (boundary) | the cusp `q = 0`; separating pinches = block sums | the Hessian of the curve's equation at the singular point is non-degenerate (`y² + xy = x³`: det `−1`); the systole `→ 0` as `2π/log(1/|q|)`; the Schottky form factors over blocks (the split) and dies at the cusp (`ΦJ = 0`) | TauCeti `[Lean]` (Hessian criterion), `[Lean]` (squeeze, split), `[script]` (Tate, Φ) |
+| Orbifold point (interior) | i (order 2), ρ (order 3) | ties of shortest vectors (saddle, maximum) upstairs; a strictly convex orbit sum of lengths (Hessian `L·g`) has its unique minimum there | `[Lean]` (saddle, maximum, Nielsen in genus 1), `[script]` (Hessian, crossing counts) |
+| Critical point of the systole | i and ρ upstairs; ρ only on the coarse curve | the tie rank replaces the missing Hessian (Akrout); on the quotient the saddle at i folds into a regular point, leaving the orbifold weight `1/2` in `χ_orb = 5/6` | `[Lean]` (extrema), `[script]` (regularity), `[source, S]` (Akrout) |
+
+The systole has no Hessian at its interesting points, but each length function has one (`ℓ·g`, positive definite),
+and the two classical ways of using it, the tie rank (Akrout) and convex orbit sums (Kerckhoff, Wolpert), find the
+same two orbifold points. At the boundary the Hessian reappears in the curve itself, as the non-degeneracy that
+makes the singular fibre nodal. And the owner's split ties the boundary to S44: on separating pinches the Schottky
+form sees only the blocks, so small blocks are invisible to it, the square torus preserves its ratio, and the
+hexagonal torus erases it.
+
+**S45 complete** (25 Nov 2026). Push awaits the owner's word.
