@@ -14,7 +14,7 @@ statement here claims novelty or progress on the Hodge conjecture.
 |---|---|---|---|
 | 0(a). Library scan: what exists in Lean for cycles, cycle classes, the conjecture, Mumford–Tate, Weil classes, Kuga–Satake | **done 25 Nov 2026** | this file | see git log |
 | 0(b). Literature re-check: Shioda's definitions, Kang (resolved: all Fermat fourfolds), Markman's assembly, Ramón-Marí for `X × X` (applies), the 2026 claims, the reductions | **done 25 Nov 2026** | this file | see git log |
-| 1. The conjecture as a statement on our objects (`HodgeConjectureFor`) | not started | | |
+| 1. The conjecture as a statement on our objects: `HodgeConjectureFor`, the integral form, the rank criterion; instances for `X × X` (404) and `Y` (142) with named geometric inputs | **done 25 Nov 2026** (Künneth not yet functorial: see below) | tau-track/TauTrack/S43/HodgeConjectureFor.lean, FermatInstances.lean | see git log |
 | 2. Cycle classes of subtori; `E_i × E_i` integral Hodge in Lean | not started | | |
 | 3. Hodge characters of Fermat varieties; decomposability tables | not started | | |
 | 4. Cycle classes of linear subspaces by periods | not started | | |
@@ -171,11 +171,74 @@ Kang's argument is a dimensional reduction: a field configuration on the fourfol
 three-dimensional wall (a divisor), and the wall's own physics, one dimension down, finishes the job. The
 planes are the explicit branes; Kang's proof shows they must exist without writing them down.
 
+## Stage 1: the conjecture as a statement on our objects (Lean, 25 Nov 2026)
+
+`tau-track/TauTrack/S43/HodgeConjectureFor.lean` (general), `FermatInstances.lean` (instances). Builds,
+no `sorry`, axioms `propext, Classical.choice, Quot.sound`. All `[Lean]`.
+
+Search (25 Nov 2026): stage 0(a) for the conjecture and cycle class maps (none importable). Mathlib:
+`rank_quotient_add_rank_of_isDomain` (rank–nullity over a domain), `rank_eq_zero_iff` (rank zero ⇔ every
+element is killed by a nonzero scalar), `Submodule.comapSubtypeEquivOfLe`. TauCeti `main`:
+`HodgeStructure.tensorProduct` on lattice Hodge structures, with `tensorProduct_F`, `tensorProduct_piece`
+(`Geometry/Hodge/TensorProduct/Basic.lean`).
+
+### Definitions
+- **Algebraic classes as an input.** For a Hodge structure `hs` of weight `n` on a lattice `V` (think
+  `V = H^{2k}(M, ℤ)/torsion`), a submodule `Alg ⊆ V` stands for the span of the classes of subvarieties.
+  Nothing in our libraries computes it from `M` (stage 0(a)), so it is an argument.
+- `HodgeConjectureFor hs k Alg`: `Alg ⊆ hodgeClasses hs k` and **every Hodge class has a nonzero integer
+  multiple in `Alg`**. This is "`Alg` spans the Hodge classes over `ℚ`" with no `ℚ` in sight: `m·x ∈ Alg`
+  means `x = (1/m)·(m·x)` is a rational combination of algebraic classes.
+- `IntegralHodgeConjectureFor hs k Alg`: `Alg = hodgeClasses hs k` (span over `ℤ`).
+
+### Results
+1. `IntegralHodgeConjectureFor.hodgeConjectureFor`: the integral form implies the rational one (take
+   `m = 1`).
+2. `hodgeConjectureFor_iff_finrank`: **for a finite lattice the rational form is an equality of ranks**:
+   if `Alg ⊆ hodgeClasses hs k`, then `HodgeConjectureFor hs k Alg ↔ rank Alg = rank (hodgeClasses hs k)`.
+   Rank–nullity over `ℤ` gives `rank(Hdg/Alg) + rank Alg = rank Hdg`, and `rank(Hdg/Alg) = 0` exactly when
+   every element of the quotient is torsion, which is the multiple condition. This is the precise form of
+   what S41 and S42 checked: "404 = 404" and "142 = 142" are this criterion.
+3. `hodgeConjectureFor_of_equiv`: the conjecture transfers along any isomorphism of the Hodge classes with
+   those of a model; only the rank enters.
+4. `hodgeConjectureFor_XxX`: **the Hodge conjecture for `H⁴(X × X)`** from three named inputs: `hKunneth`
+   (Künneth and the Hodge types, the S42 9(d) model), `hAlgHodge` (cycle classes are Hodge classes, a
+   theorem in geometry not available here), `hAlg` (rank 404 of the explicit cycles, `[script]`
+   `fermat_quartic_table.py`).
+5. `yModel`, `finrank_hodgeClasses_yModel`: **a model of `H⁴(Y)` with 142 Hodge classes**: a pure `(2,2)`
+   piece of rank 142 and a `(3,1) + (1,3)` piece of rank 42 (Hodge numbers `(0, 21, 142, 21, 0)`, `b₄ = 184`;
+   the 21/141/21 primitive counts and the Galois stability of the middle level are `[Lean decide]`, S42
+   8(e)). `hodgeConjectureFor_Y`: the conjecture for `H⁴(Y)` from `hY`, `hAlgHodge` and `hAlg` (rank 142 of
+   the 960 planes, `[script]` `s42_evidence.py`, `fermat_fourfold.py`).
+
+**Not done: Künneth as a functor.** TauCeti `main` has `HodgeStructure.tensorProduct` for lattice Hodge
+structures, so `H⁴(X × X) = ⊕ Hᵃ(X) ⊗ H^{4−a}(X)` could be built from Hodge structures on `H²(X)` rather than
+from typed pieces. That needs an explicit identification of TauCeti's `hodgeT ⊗ hodgeT` (on the tensor
+lattice) with our `hodgeTT` (on `ℤ⁴`, S42 9(c)), compatible with conjugation. Listed under open problems as
+optional; nothing later in S43 depends on it.
+
+### Worked example: rational but not integral
+On `T ⊗ T` (S42 9(c)) the Hodge classes are `ℤ(e₁₁ + e₂₂) ⊕ ℤ(e₁₂ − e₂₁)`, rank 2. Suppose the cycles only
+reached `Alg = 8·Hdg`, the lattice `8ℤ[ι]` that S42 stage 7 found for the integral Hodge classes lying in
+`T ⊗ T` with the true form `diag(8, 8)` `[script]`. Then every Hodge class `x` has `8x ∈ Alg`, the ranks are
+`2 = 2`, and `HodgeConjectureFor` holds; but `Alg ≠ Hdg` (index `8² = 64`), so `IntegralHodgeConjectureFor`
+fails for this `Alg`. The two forms separate exactly by a finite index, here `64 = |A_T|`.
+
+### Physical reading (analogy)
+Rational spanning is "every allowed flux is sourced by branes, up to an overall multiple"; integral
+spanning is "with the exact quantum". The gap between them is a finite group (here of order 64), the kind
+of discrete ambiguity that shows up physically as torsion fluxes: invisible to rational measurements,
+visible to quantised ones.
+
 ## Reusable components
-(none yet)
+`tau-track/TauTrack/S43/HodgeConjectureFor.lean` (stage 1): `HodgeConjectureFor`, `IntegralHodgeConjectureFor`,
+`IntegralHodgeConjectureFor.hodgeConjectureFor`, `hodgeConjectureFor_iff_finrank`, `hodgeConjectureFor_of_equiv`.
+`FermatInstances.lean`: `hodgeConjectureFor_XxX`, `yModel`, `yModelEquiv`, `finrank_hodgeClasses_yModel`,
+`hodgeConjectureFor_Y`.
 
 ## Open problems
-(none yet)
+- (stage 1, optional) Künneth as a functor: identify TauCeti's `HodgeStructure.tensorProduct hodgeT hodgeT`
+  with `hodgeTT`, and build the model of `H⁴(X × X)` from `H²(X)`.
 
 ## Sources
 See `docs/S43-NOTES.md` §3 (survey of 25 Nov 2026) and the graded table of stage 0(b) above.

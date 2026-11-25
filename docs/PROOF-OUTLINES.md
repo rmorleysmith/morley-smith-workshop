@@ -3574,3 +3574,23 @@ Statement. For each of 13 explicit centres `s₀` with `0.59 < Re s₀ < 0.94`, 
 Not proved in Lean. The script is the proof; the identity `Z_{x²+5y²} = A + B` is stage 1 (Lean for the
 general class-sum statement, script for this instance).
 
+### S43 stage 1. The Hodge conjecture for a Hodge structure and a sublattice; the rank criterion (`tau-track/TauTrack/S43/HodgeConjectureFor.lean`, `FermatInstances.lean`, 25 Nov 2026)
+
+Statement. For a Hodge structure `hs` on a finite lattice `V` and `Alg ≤ hodgeClasses hs k`:
+(every Hodge class has a nonzero multiple in `Alg`) ⟺ `rank Alg = rank hodgeClasses`. The model of `H⁴(Y)`
+has Hodge classes of rank 142; with named inputs, the conjecture holds for `H⁴(X × X)` and `H⁴(Y)`.
+
+1. Put `H = hodgeClasses hs k` and `A = Alg` viewed inside `H` (`comap` along the inclusion, isomorphic to
+   `Alg` because `Alg ≤ H`). Rank–nullity over the domain `ℤ`: `rank(H/A) + rank A = rank H`; all ranks are
+   finite (`V` finite, `ℤ` Noetherian), so this is an identity of natural numbers.
+2. (⇒) Each `x ∈ H` has `m·x ∈ A` with `m ≠ 0`, so every element of `H/A` is torsion and `rank(H/A) = 0`
+   (`rank_eq_zero_iff`); hence `rank A = rank H`.
+3. (⇐) `rank A = rank H` forces `rank(H/A) = 0`, so the class of `x` in `H/A` is killed by some `m ≠ 0`, that
+   is, `m·x ∈ A`.
+4. Models: `yModel = pure(Fin 71) ⊕ off(Fin 21)` in weight 4; its Hodge classes are those of the pure piece
+   (rank `2·71 = 142`) and none of the off-middle piece (S42 9(d)); the instances apply 1–3 through the
+   isomorphism `hKunneth` or `hY`.
+
+Not proved in Lean. The geometric inputs: Künneth and Hodge types, that cycle classes are Hodge classes,
+the ranks of the explicit cycle lattices (scripts).
+
