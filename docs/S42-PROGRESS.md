@@ -19,7 +19,7 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 3(b1). Lean: theta inversion with the harmonic polynomial `αⁿ` on `ℤ[i]`: `θ_n(t) = (−i)ⁿ t^{−(n+1)} θ_n(1/t)`; `θ_n = 0` unless `4 ∣ n` | **done 25 Nov 2026** | tau-track/TauTrack/S42/GaussTheta.lean | see git log |
 | 3(b2). Lean: the Mellin transform of `θ_n`: `Λ_n` entire, `Λ_n(n + 1 − s) = (−i)ⁿΛ_n(s)`, `Λ_n = π^{−s}Γ(s)Z_n` for `Re s > n/2 + 1`; `Λ₄(5 − s) = Λ₄(s)` | **done 25 Nov 2026** | tau-track/TauTrack/S42/GaussL.lean | see git log |
 | 3(b3). Lean: `∑ψ(α)²/|α|^{2s} = (1 + 4·2^{−s})·Z₄(s)` for `Re s > 3`; `(1 + 4·2^{−s})Λ₄(s)` entire: the continuation of `L(ψ², s)` | **done 25 Nov 2026** (`L(ψ, s)` itself not done: open problem) | tau-track/TauTrack/S42/GaussPsi.lean | see git log |
-| 3(c). `L(ψ², 3) ≠ 0`: proof or exact statement that closes it | not started | | |
+| 3(c). Lean: `Re θ₄(t) > 0` for all `t > 0`, so `Λ₄(σ) > 0` at real `σ`; **`L(ψ², 3) ≠ 0`** (by positivity on the real axis, not by the `3–4–1` inequality) | **done 25 Nov 2026** (the line `Re s = 3` off the real axis is not covered) | tau-track/TauTrack/S42/GaussNonvanishing.lean; scripts/numerics/gauss_theta_positivity.py | see git log |
 | 4. Periods: `ϖ`, Kronecker limit, critical values | not started | | |
 | 5. The Siegel tower of `𝒪_K` | not started | | |
 | 6. Characters, Jacobi sums and Pham's polyhedron for the Fermat quartic | not started | | |
@@ -728,7 +728,116 @@ lattice sum; its inversion needs Poisson summation with a shift on `2ℤ[i]` (Ta
 `tsum_eq_tsum_dual_fourier` at `v = 1`) and a regrouping of the dual sum by parity. Listed under
 "Open problems". The regrouping of `Z₄/4` by norm into `∑a_n n^{−s}`.
 
+## Stage 3(c): `L(ψ², 3) ≠ 0` from the positivity of a theta function (Lean, 25 Nov 2026)
+
+`tau-track/TauTrack/S42/GaussNonvanishing.lean`. Builds (`lake build`, 21,345 jobs), no `sorry`,
+axioms `propext, Classical.choice, Quot.sound`; no hypothesis left (the numeric inequality is proved
+in the file). Script: `scripts/numerics/gauss_theta_positivity.py` (exits 0, under 2 seconds).
+"Results" 1–6 are `[Lean]`; the numbers in the worked example are `[script]`.
+
+### Definitions
+
+- `θ₄(t) = ∑_{α ∈ ℤ[i]} α⁴e^{−πt|α|²}` (`gaussTheta 4 t`, stage 3(b1)). Grouped by norm it is
+  `∑_n A(n)e^{−πnt}` with `A(n) = ∑_{Nα=n} α⁴ = 4a_n(χ₄)`, a **real integer**:
+  `A(1), A(2), A(4), A(5) = 4, −16, 64, −56`.
+- `N₄(t) = ∑_{α ∈ ℤ[i]} |α|⁴e^{−πt|α|²}` (`gaussAbs t`): the same sum with absolute values. It
+  bounds `|θ₄(t)|`.
+- `Λ₄(s) = ∫₀^∞ t^{s−1}θ₄(t) dt` (`completedGaussL 4`, stage 3(b2)): entire, `Λ₄(5 − s) = Λ₄(s)`,
+  `Λ₄(s) = π^{−s}Γ(s)·4L(χ₄, s)`.
+- The **critical strip** of `L(χ₄, s)` (weight 5) is `2 < Re s < 3`: the series converges absolutely
+  for `Re s > 3`, and `s ↦ 5 − s` reflects across the **central point** `s = 5/2`. The point
+  `s = 3` is on the right **edge**. `L(ψ², s) = (1 + 4·2^{−s})L(χ₄, s)` (stage 3(b3)) has the same
+  strip.
+- The **`3–4–1` inequality** (Mertens): `3 + 4cos θ + cos 2θ ≥ 0`. It is the classical route to
+  `L(1 + iτ) ≠ 0` for every real `τ`. The route here is different and only covers `τ = 0`.
+
+### Results
+
+1. `gaussAbs_one_lt`: **`N₄(1) < 8e^{−π}`** (`0.2029881 < 0.3457113`). Proof inside Lean, by three
+   elementary facts: `n² ≤ 4^{n−1}` for integers `n ≥ 1` (`succ_sq_le_four_pow`); `e^π ≥ 20`
+   (`twenty_le_exp_pi`, from Mathlib's `e > 2.7182818283` and `π > 3`); so the term at
+   `a + bi ≠ 0`, with `n = a² + b² ≥ |a| + |b|`, is at most `5e^{−π}·5^{−|a|−|b|}`
+   (`gaussAbs_term_le`). Summing over `ℤ²` (`hasSum_fifthPow_mul`, `∑_a 5^{−|a|} = 3/2`):
+   `N₄(1) ≤ 5e^{−π}(9/4 − 1) = (25/4)e^{−π}` (`gaussAbs_one_le`).
+2. `eight_mul_exp_le`: **`8e^{−πt} ≤ Re θ₄(t) + N₄(t)`** for `t > 0`. The summands
+   `(Re α⁴ + |α|⁴)e^{−πt|α|²}` are `≥ 0` everywhere and equal `2e^{−πt}` at each of the four units.
+3. `gaussAbs_le`: `N₄(t) ≤ e^{−π(t−1)}N₄(1)` for `t ≥ 1`.
+4. `re_gaussTheta_four_pos`: **`Re θ₄(t) > 0` for every `t > 0`.** For `t ≥ 1`, 1–3 give
+   `Re θ₄(t) ≥ e^{−π(t−1)}(8e^{−π} − N₄(1)) > 0`. For `t < 1`, `θ₄(t) = t^{−5}θ₄(1/t)` (stage 3(b1)).
+5. `re_completedGaussL_four_pos`, `completedGaussL_four_ne_zero`: **`Re Λ₄(σ) > 0` for every real
+   `σ`**, since `Re Λ₄(σ) = ∫₀^∞ t^{σ−1}Re θ₄(t) dt` is the integral of a positive function over a set
+   of infinite measure. So `L(χ₄, s) = π^sΛ₄(s)/(4Γ(s))` has no real zero except the trivial zeros
+   `s = 0, −1, −2, …` (the poles of `Γ`); in particular the central value is not `0`
+   (`completedGaussL_four_central_ne_zero`).
+6. `completedPsiSqL_ofReal_ne_zero`, `completedPsiSqL_three_ne_zero`: `(1 + 4·2^{−σ})Λ₄(σ) ≠ 0` at
+   real `σ` (the Euler factor at `1 + i` is a positive real number there). In particular
+   **`L(ψ², 3) ≠ 0`**.
+
+Why this closes the brief's item. S41 stage 7 showed that Rankin's mean square
+`∑_{n≤x}a_n(η(4z)⁶)²` has leading constant `L(ψ², 3)/(3π)` (stage 3(a) checked it numerically). Result 6
+makes that constant non-zero in Lean, with the continuation of stage 3(b3). The brief proposed the
+`3–4–1` inequality; for the single real point `s = 3` it is not needed.
+
+What is not covered. `L(ψ², 3 + iτ) ≠ 0` for `τ ≠ 0` (the whole edge of the strip). That is the
+prime number theorem for this Hecke character. At our pin there is no tool for it. Upstream (§0.5):
+TauCeti `main` has `threeFourOne_re_neg_logDeriv_LSeries_nonneg` (the inequality for Hecke
+L-series) but no continuation; `leanprover-community/riemann-hypothesis` (no licence; statement
+only, no code copied) has `continuation_ne_zero_of_one_le_re` for unitary idele-class characters,
+which would give the whole line once `ψ²/|·|²` is presented as such a character. Listed under "Open
+problems".
+
+The method (positivity of a theta function on the imaginary axis, used through the Mellin
+transform) is classical `[memory]`; no novelty is claimed. Outline: `docs/PROOF-OUTLINES.md`,
+"S42 stage 3(c)".
+
+### Worked example: `t = 1` and `s = 3`
+
+| quantity | value | |
+|---|---|---|
+| `e^{−π}` | `0.0432139` | |
+| `θ₄(1) = 4e^{−π} − 16e^{−2π} + 64e^{−4π} − 56e^{−5π} + …` | `0.1431913` | `0.17286 − 0.02988 + 0.00022 − 0.00001` |
+| `N₄(1) = 4e^{−π} + 16e^{−2π} + 64e^{−4π} + 200e^{−5π} + …` | `0.2029881` | |
+| proved lower bound `8e^{−π} − N₄(1)` for `θ₄(1)` | `0.1427232` | `0.33%` below the true value |
+| `(25/4)e^{−π}`, the proved upper bound for `N₄(1)` | `0.2700870` | |
+| `Λ₄(3) = ϖ⁴/(3π⁴)` | `0.1617514` | 45 digits, from `∫₁^∞(t² + t)θ₄(t) dt` |
+| `(1 + 4·2^{−3})Λ₄(3) = ϖ⁴/(2π⁴)` | `0.2426271` | completed `L(ψ², 3)` |
+| `L(ψ², 3) = ϖ⁴/(16π)` | `0.9403706` | stage 3(a) |
+| `Λ₄(5/2)`, the minimum of `Λ₄` on the real axis | `0.1580837` | grid `σ = −6, …, 11` |
+
+The bound is nearly sharp at `t = 1`. `8e^{−π} − N₄(1)` is `4e^{−π}` (the units) minus the absolute
+value of every other shell: it treats each shell as if its sign were negative. The norm-2 shell is
+negative (`(1 + i)⁴ = −4`), so nothing is lost there; the first shell that is lost is the positive
+norm-4 shell (`2⁴ = 16`, four points), counted as `−64e^{−4π}` instead of `+64e^{−4π}`. That costs
+`128e^{−4π} = 0.00045` of the gap `θ₄(1) − (8e^{−π} − N₄(1)) = 0.00047`.
+
+### Physical reading (analogy)
+
+Read `θ₄(t)` as a partition function at inverse temperature `t` for a particle on the square
+lattice, weighted by the character `α⁴` of the fourfold rotation. At low temperature (large `t`) the
+four lightest states, the units, dominate and all carry weight `+1`, so the sum is positive.
+Theta inversion is a high/low-temperature duality (`t ↔ 1/t`), and it carries positivity to every
+temperature. The Mellin transform `Λ₄(σ)` is a "spectral zeta function" of this heat trace; a positive
+heat trace at every temperature cannot produce a zero on the real axis. Off the real axis `t^{iτ}`
+oscillates, positivity is lost, and that is why the edge of the strip needs a different argument.
+
+### Not done in 3(c)
+`L(ψ², 3 + iτ) ≠ 0` for `τ ≠ 0`. The same statement for `L(ψ, s)` (whose continuation is itself open).
+
 ## Reusable components
+`tau-track/TauTrack/S42/GaussNonvanishing.lean` (stage 3(c)): `gaussUnit` (the units as lattice
+points), `gaussUnit_injective`, `norm_gaussUnit`, `gaussUnit_pow_four`; `gaussAbs`, `hasSum_gaussAbs`,
+`gaussAbs_le`; `twenty_le_exp_pi`, `exp_neg_pi_le`, `succ_sq_le_four_pow`, `sq_mul_exp_le`;
+`gaussPairEquiv : ℤ × ℤ ≃ gaussLat`, `norm_sq_gaussPair`; `fifthPow`, `hasSum_fifthPow`,
+`hasSum_fifthPow_mul` (a geometric series over `ℤ²`); `gaussAbs_term_le`, `gaussAbs_one_le`,
+`gaussAbs_one_lt`; `re_pow_four_add_nonneg`, `eight_mul_exp_le`; `re_gaussTheta_four_pos`;
+`re_completedGaussL_four_pos` (the template: positivity of a Mellin transform at real points from a
+positive integrand, via `reCLM.integral_comp_comm` and `setIntegral_pos_iff_support_of_nonneg_ae`);
+`completedGaussL_four_ne_zero`, `completedPsiSqL_ofReal_ne_zero`, `completedPsiSqL_three_ne_zero`.
+
+`scripts/numerics/gauss_theta_positivity.py` (stage 3(c)): `N4(t)`, `theta4(t)` (by shells),
+`tail_integral(k, c)` (`∫₁^∞t^ke^{−ct}dt`, `Decimal`), `Lambda4(σ)` (Simpson on the split Mellin
+integral).
+
 `tau-track/TauTrack/S42/GaussPsi.lean` (stage 3(b3)): `gaussIntEquiv`, `gaussLTerm`,
 `gaussL_eq_tsum_gaussInt`, `summable_gaussLTerm`, `mulOnePlusI`, `evenSet`, `range_mulOnePlusI`,
 `psiGauss_sq`, `gaussLTerm_mulOnePlusI`, `psiSqL`, `psiSqL_eq`, `completedPsiSqL`,
@@ -781,6 +890,10 @@ around the cycles of two matchings) and an exact rank / inverse modulo `2⁶¹ �
 ## Open problems
 - (stage 3(b3)) The continuation and functional equation of `L(ψ, s)` (`η(4z)⁶`) in Lean: a shifted
   lattice sum on `2ℤ[i]`; not attempted. `L(χ₄, s)` and `L(ψ², s)` are done.
+- (stage 3(c)) `L(ψ², 3 + iτ) ≠ 0` for `τ ≠ 0`: needs the `3–4–1` inequality and a zero-free
+  region argument for Hecke L-functions, or upstream (TauCeti `main`,
+  `threeFourOne_re_neg_logDeriv_LSeries_nonneg`; riemann-hypothesis, `continuation_ne_zero_of_one_le_re`,
+  statement only). The real point `s = 3` is done.
 - The Gaussian-divisor formula for the degree-two theta series of `ℤ[i]` is asserted by script only;
   a proof (stage 5(b)) and a published statement are both outstanding.
 - The Galois character `(142, 0, 42, 0)` and the point-count formula for `Y` are asserted by script

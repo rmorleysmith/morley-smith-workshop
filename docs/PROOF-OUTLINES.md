@@ -3369,3 +3369,30 @@ Statement. `∑_α ψ(α)²/|α|^{2s} = (1 + 4·2^{−s})Z₄(s)` for `Re s > 3`
 5. **Conclusion.** `∑_{Eᶜ} f = (1 + 4·2^{−s})∑f`; multiply the completed identity of stage 3(b2).
 
 Not proved. `L(ψ, s)` `[S42 open problem]`. Non-vanishing of `L(ψ², 3)` `[S42 3(c)]`.
+
+### S42 stage 3(c). `Re θ₄ > 0`, hence `Λ₄(σ) ≠ 0` at real `σ` and `L(ψ², 3) ≠ 0` (`tau-track/TauTrack/S42/GaussNonvanishing.lean`, 25 Nov 2026)
+
+Statement. `Re θ₄(t) > 0` for every `t > 0` (`re_gaussTheta_four_pos`); `Re Λ₄(σ) > 0` for every real
+`σ` (`re_completedGaussL_four_pos`); `(1 + 4·2^{−3})Λ₄(3) ≠ 0` (`completedPsiSqL_three_ne_zero`).
+
+1. **The number.** For an integer `n ≥ 1`: `n² ≤ 4^{n−1}` (induction) and `e^{−π(n−1)} ≤ 20^{−(n−1)}`
+   (`e^π ≥ e³ ≥ 2.718³ ≥ 20`), so `n²e^{−πn} ≤ e^{−π}5^{−(n−1)}`. For `α = a + bi ≠ 0`,
+   `n = a² + b² ≥ |a| + |b|`, so the term of `N₄(1)` at `α` is `≤ 5e^{−π}5^{−|a|}5^{−|b|}`. Sum over
+   `ℤ²` through `(a, b) ↦ a + bi` (`gaussPairEquiv`): `5e^{−π}((3/2)² − 1) = (25/4)e^{−π} < 8e^{−π}`.
+   The bound subtracts the `(0, 0)` term with `hasSum_ite_eq` and compares with `hasSum_le`.
+2. **Units.** `Re z⁴ + |z|⁴ ≥ 0` (`|Re w| ≤ |w|`), so the family
+   `(Re α⁴ + |α|⁴)e^{−πt|α|²}` is non-negative; its sum is `Re θ₄(t) + N₄(t)` (`Complex.hasSum_re`).
+   The four units `i^k` (`gaussUnit`, injective by `IsPrimitiveRoot.pow_inj`) each give `2e^{−πt}`, and a
+   sub-sum of a non-negative family is at most the sum (`tsum_comp_le_tsum_of_inj`).
+3. **Large `t`.** `N₄(t) ≤ e^{−π(t−1)}N₄(1)` for `t ≥ 1` (termwise, as in stage 3(b2)), so
+   `Re θ₄(t) ≥ 8e^{−πt} − N₄(t) ≥ e^{−π(t−1)}(8e^{−π} − N₄(1)) > 0`.
+4. **Small `t`.** `θ₄(1/t) = t⁵θ₄(t)` (`gaussTheta_four_inv`) with `t⁵ > 0` real.
+5. **Mellin.** `Λ₄ = mellin θ₄` (strong pair); the integrand `t^{σ−1}θ₄(t)` is integrable on
+   `(0, ∞)` (`IsStrongFEPair.hasMellin`). Real part through the integral (`reCLM.integral_comp_comm`);
+   for real `σ` the factor `t^{σ−1}` is real (`ofReal_cpow`), so the integrand of `Re Λ₄(σ)` is
+   `t^{σ−1}Re θ₄(t) > 0`; its support is `(0, ∞)`, of infinite measure, so the integral is positive
+   (`setIntegral_pos_iff_support_of_nonneg_ae`).
+6. **`ψ²`.** `1 + 4·2^{−σ}` is a positive real number at real `σ`.
+
+Not proved. Non-vanishing at `3 + iτ`, `τ ≠ 0` `[S42 open problem]`.
+

@@ -86,6 +86,21 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S42 stage 3(c): positivity of `θ₄` and `L(ψ², 3) ≠ 0` (25 Nov 2026, `scripts/numerics/gauss_theta_positivity.py`)
+
+Standard library, under two seconds, asserting. Record: `docs/S42-PROGRESS.md`, "Stage 3(c)"; the Lean
+proof is `tau-track/TauTrack/S42/GaussNonvanishing.lean`.
+- `N₄(1) = ∑|α|⁴e^{−π|α|²} = 0.2029880903 ≤ (25/4)e^{−π} = 0.2700870 < 8e^{−π} = 0.3457113`.
+- The steps of the Lean proof: `n² ≤ 4^{n−1}` (`n ≤ 200`), `e^π ≥ 20`, `n²e^{−πn} ≤ e^{−π}5^{−(n−1)}` at
+  integers (false at `n = 3/2`), the term bound at `a + bi` for `|a|, |b| ≤ 30`, `∑5^{−|a|} = 3/2`
+  (exact partial sums).
+- `θ₄(t) > 0` at 400 points of `[0.05, 20]`; `θ₄(1) = 0.143191`; the bounds of results 2–4 hold on the
+  grid; `θ₄(1/t) = t⁵θ₄(t)` for `1/4 ≤ t ≤ 4` (relative `10⁻⁸`).
+- 45 digits: `Λ₄(3) = ϖ⁴/(3π⁴) = 0.16175143247430103582…` (exact termwise integrals); completed
+  `L(ψ², 3) = ϖ⁴/(2π⁴) = 0.2426271487…`.
+- `Λ₄(σ) > 0` for `σ = −6, −5.5, …, 11` (Simpson), symmetric under `σ ↦ 5 − σ`, minimum
+  `Λ₄(5/2) = 0.1580836819`.
+
 ## S42 stage 3(a): harmonic twists and Hurwitz numbers (25 Nov 2026, `scripts/numerics/harmonic_twists.py`)
 
 Standard library, under a second, asserting. Record: `docs/S42-PROGRESS.md`, "Stage 3(a)".
