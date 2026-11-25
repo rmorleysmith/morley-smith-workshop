@@ -2206,6 +2206,35 @@ S41's components are listed in `docs/S41-PROGRESS.md`. `scripts/numerics/s42_evi
 dimension of the intersection of two standard linear subspaces of a Fermat variety, by monodromy
 around the cycles of two matchings) and an exact rank / inverse modulo `2⁶¹ − 1`.
 
+## Statements kept as statements (per the brief: Mumford–Tate, Kudla–Millson, the Hodge conjecture for `X × X`)
+
+**Mumford–Tate group.** For a rational Hodge structure `V` with `h : 𝕊 = Res_{ℂ/ℝ}𝔾_m → GL(V_ℝ)`, the
+Mumford–Tate group `MT(V)` is the smallest `ℚ`-algebraic subgroup of `GL(V)` whose real points contain
+`h(𝕊(ℝ))`; the Hodge group `Hg(V)` is the smallest one containing `h(U(1))`. The Hodge classes in the
+tensor spaces `V^{⊗m} ⊗ (V^∨)^{⊗n}` are exactly the invariants of `Hg(V)` `[memory]`. For `T` of the
+Fermat quartic, `End_Hdg(T_ℚ) = ℚ(i)` (complex multiplication, `iotaT_omega` `[Lean]`) and
+`Hg(T) = SO(T_ℚ)`, the norm-one torus of `ℚ(i)` (Zarhin 1983 `[memory]`); its invariants on `H⁴(X × X)`
+number `2 + 400 + 0 + 2 = 404` `[script: dictionary_examples.py, F]`, the count of `kunnethModel` `[Lean]`.
+
+**Kudla–Millson.** For an even lattice `L` of signature `(p, q)`, an arithmetic quotient `M = Γ∖D` of the
+symmetric space of `SO(p, q)` and `n ≤ p`, the special cycles `C_T` of codimension `nq` (cut out by
+`n`-tuples of lattice vectors with Gram matrix `T`, with a correction for singular `T`) have a generating
+series `∑_T [C_T] q^T` that is a Siegel modular form of degree `n` and weight `(p + q)/2` with values in
+`H^{nq}(M)` (Kudla–Millson, Publ. Math. IHÉS 71 (1990) `[memory]`). It is the cohomological form of the
+Siegel tower of stage 5: the degree-`n` theta series counts `n`-tuples with Gram matrix `T`, and
+Kudla–Millson replaces the count by the class of the cycle. As in S41, a statement only.
+
+**The Hodge conjecture for `X × X`.** Every class in `H^{2k}(X × X, ℚ) ∩ H^{k,k}` is a `ℚ`-combination of
+classes of algebraic cycles. For `k = 0, 4` this is trivial and for `k = 1, 3` it is the Lefschetz
+`(1,1)` theorem with hard Lefschetz `[memory]`. For `k = 2`: the Hodge classes have rank `404 = h^{2,2}`
+(`[Lean]` for the Künneth model, with the geometric input as the hypothesis `hKunneth`;
+`[script: kunneth_count.py]` for `h^{2,2}`), and S41 exhibits 404 linearly independent algebraic classes
+(`pt × X`, `X × pt`, 400 products of lines, `Δ_T`, the `T`-part of the graph of `σ`)
+`[script: fermat_quartic_table.py]`. Algebraic classes are Hodge classes, so these span: the rational Hodge
+conjecture for this `X × X` follows from the counts, in agreement with the literature (Buskin; Ramón-Marí
+`[source, SECONDARY]`). Not formalised. The integral Hodge conjecture for `X × X` is not settled here
+(stage 7 computes the integral Hodge classes in `T ⊗ T`, not their algebraicity).
+
 ## Open problems
 - (stage 3(c)) `L(ψ², 3 + iτ) ≠ 0` for `τ ≠ 0`: needs the `3–4–1` inequality and a zero-free
   region argument for Hecke L-functions, or upstream (TauCeti `main`,
