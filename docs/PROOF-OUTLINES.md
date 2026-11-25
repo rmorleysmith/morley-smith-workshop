@@ -3710,3 +3710,20 @@ Statement. `sys τ = inf_{(m,n) ≠ 0} |m + nτ|²/Im τ`. Then `sys (g • τ) 
    `|Re τ| ≤ 1/2` gives `2mn Re τ ≥ −|mn|` (two cases on the sign of `mn`). So `|m + nτ|² ≥ m² − |mn| + n² ≥ 1`.
 5. **The infimum.** `(1, 0)` gives `1/Im τ` (`ciInf_le`, bounded below by 0); every value is
    `≥ 1/Im τ` by step 4 (`le_ciInf`).
+
+### S45 stage 2. The maximum of the systole at ρ, and Hermite's constant `γ₂ = 2/√3` for real binary forms (`tau-track/TauTrack/S44/Systole/Maximum.lean`, 25 Nov 2026)
+
+Statement. `sys τ ≤ 2/√3` on ℍ, with equality iff `g • τ = ρ` for some `g ∈ SL(2, ℤ)`; the infimum defining
+`sys` is attained. For real `a > 0`, `ac − b² > 0`, some nonzero integer `(m, n)` has
+`am² + 2bmn + cn² ≤ (2/√3)√(ac − b²)`, and `m² − mn + n²` attains the bound.
+
+1. **Bound.** Move `τ` into `𝒟` (`exists_smul_mem_fd`); `sys τ = 1/Im (g • τ)` (stage 1). Mathlib's
+   `three_le_four_mul_im_sq_of_mem_fd` gives `(2 Im)² ≥ 3`, so `2 Im ≥ √3` (`Real.sqrt_le_iff`), i.e. `1/Im ≤ 2/√3`.
+2. **Equality.** If `1/Im w = 2/√3` with `w ∈ 𝒟` then `Im w = √3/2`; `|w|² ≥ 1` forces `(Re w)² ≥ 1/4`, and
+   `|Re w| ≤ 1/2` forces `(Re w)² ≤ 1/4`, so `(Re w − 1/2)(Re w + 1/2) = 0`. `Re w = −1/2` is `w = ρ`; `Re w = 1/2`
+   is `T⁻¹ • w = ρ` (`re_T_zpow_smul`). Conversely `sys` is invariant and `sys ρ = 1/(√3/2)`.
+3. **Attained.** For `g = (a b; c d)` with `g • τ ∈ 𝒟`, stage 1's change of basis sends `(d, c)` to
+   `(ad − bc, −cd + dc) = (1, 0)`, whose length is `1/Im (g • τ) = sys τ`; `(d, c) ≠ 0` since `ad − bc = 1`.
+4. **Hermite.** Put `τ = (b + i√D)/a`, `D = ac − b²`. Then `|m + nτ|²/Im τ = (am² + 2bmn + cn²)/√D` (rewrite
+   `(n√D/a)² = n²D/a²`, clear denominators, `ring`). Apply steps 1 and 3.
+5. **Sharpness.** `(2/√3)√(3/4) = 1`, and `m² − mn + n² ≥ m² − |mn| + n² ≥ 1` (stage 1's integer lemma).

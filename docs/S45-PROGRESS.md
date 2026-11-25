@@ -17,9 +17,9 @@ pinching that produces products and the cusp, seen in its simplest case.
 |---|---|---|---|
 | 0(a) | Library scan (Mathlib, TauCeti) | done 25 Nov 2026 | `bee0fea` |
 | 0(b) | Sources read and graded | done 25 Nov 2026 | `a0deb10` |
-| 1 | `sys = 1/Im τ` on the fundamental domain; invariance (Lean) | done 25 Nov 2026 | this commit |
-| 2 | The maximum at ρ, `γ₂ = 2/√3` (Lean) | next | |
-| 3 | The saddle at i (Lean) | pending | |
+| 1 | `sys = 1/Im τ` on the fundamental domain; invariance (Lean) | done 25 Nov 2026 | `f0a0289` |
+| 2 | The maximum at ρ, `γ₂ = 2/√3` (Lean) | done 25 Nov 2026 | this commit |
+| 3 | The saddle at i (Lean) | next | |
 | 4 | No other critical points | pending | |
 | 5 | The squeeze to the cusp | pending | |
 | 6 | Genus 2 and beyond (statements) | pending | |
@@ -34,6 +34,10 @@ pinching that produces products and the cusp, seen in its simplest case.
 | `|m + nτ|² ≥ 1` on `𝒟` for `(m, n) ≠ 0` | `one_le_sq_sub_abs_mul_add_sq`, `one_le_normSq_of_mem_fd` | same | `[Lean]` |
 | `sys τ = 1/Im τ` on `𝒟`; `sys τ = 1/Im (g • τ)` with `g • τ ∈ 𝒟`; `sys > 0` | `sys_eq_inv_im_of_mem_fd`, `sys_eq_inv_im_smul`, `sys_pos` | same | `[Lean]` |
 | `sys (t i) = 1/t` for `t ≥ 1`; `sys (2i) = 1/2` | `sys_mkI`, `sys_two_I` | same | `[Lean]` |
+| `sys ≤ 2/√3`, equality exactly on the orbit of ρ | `sys_le_two_div_sqrt_three`, `sys_rho`, `sys_eq_two_div_sqrt_three_iff` | `TauTrack/S44/Systole/Maximum.lean` | `[Lean]` |
+| The systole is attained, by `(d, c)` | `exists_lengthSq_eq_sys` | same | `[Lean]` |
+| Hermite's `γ₂ = 2/√3` for real binary forms, sharp at `m² − mn + n²` | `hermite_two`, `hexagonal_form_sharp` | same | `[Lean]` |
+| `sys ρ = 1/covolume` of TauCeti's hexagonal lattice | `sys_rho_eq_inv_covolume_hexagonal` | same | `[Lean]` |
 
 ## Open problems
 
@@ -246,3 +250,49 @@ live on `E_i × E_i`, and `sys(i) = 1`, the value at the saddle (stage 3).
 minimum). Used: `ModularGroup.fd`, `exists_smul_mem_fd`, `ModularGroup.im_smul_eq_div_normSq`, `denom_apply`,
 `coe_specialLinearGroup_apply`, `div_le_div_of_nonneg_right`, `Int.one_le_abs`. Full `lake build` passes
 (22 481 jobs; the only `sorry` warnings are the Palomar challenge statements in `SerreDerivative/Challenge.lean`).
+
+## Stage 2: the maximum at ρ, and Hermite's constant (25 Nov 2026)
+
+**Definitions.**
+- *ρ = e^{2πi/3} = −1/2 + i√3/2*, the lower-left corner of the fundamental domain. The lattice `ℤ + ℤρ` is the
+  *hexagonal* (triangular) lattice: every point has six nearest neighbours at distance 1, in a regular hexagon.
+- *Binary quadratic form* `Q(m, n) = am² + 2bmn + cn²` with real coefficients, *positive definite* if `a > 0`
+  and `ac − b² > 0`. Its *determinant* is `ac − b²`, the squared area of the lattice it measures.
+- *Hermite's constant* `γ₂`: the least `γ` such that every positive definite binary form takes a value
+  `≤ γ √det` at some nonzero integer vector. Equivalently, the largest systole of a flat torus of area 1.
+
+**Result** `[Lean]` (`TauTrack/S44/Systole/Maximum.lean`, no `sorry`, standard axioms only).
+- `sys_le_two_div_sqrt_three`: **`sys τ ≤ 2/√3` for every torus.** On the fundamental domain `Im τ ≥ √3/2`
+  (Mathlib), so `1/Im τ ≤ 2/√3`.
+- `sys_eq_two_div_sqrt_three_iff`: **equality exactly at the hexagonal torus** (the `SL(2, ℤ)`-orbit of ρ). The
+  height `√3/2` is reached only at the two corners ρ and `ρ + 1`, which are glued by `T`.
+- `exists_lengthSq_eq_sys`: the systole is attained, by `(d, c)` for any `(a b; c d)` moving `τ` into `𝒟`.
+- `hermite_two`, `hexagonal_form_sharp`: **`γ₂ = 2/√3`**. Every positive definite real form is `√det` times the
+  systole function at `τ = (b + i√(ac − b²))/a`, so it takes a value `≤ (2/√3)√det`. The form `m² − mn + n²`
+  (determinant `3/4`, minimum 1) shows the bound cannot be lowered. This extends TauCeti's integral Hermite
+  inequality to real forms, in rank 2.
+- `sys_rho_eq_inv_covolume_hexagonal`: `sys ρ = 1/covolume` of TauCeti's hexagonal lattice: shortest vectors of
+  length 1, area `√3/2`.
+
+**Worked examples.**
+- The hexagonal torus is a rhombus with angle 60° and sides 1, of area `√3/2 ≈ 0.866`. Rescaled to area 1, its
+  sides have squared length `1/0.866 = 2/√3 ≈ 1.1547`, the largest possible.
+- The square torus (`τ = i`) gives only `1`; the `1 × 2` rectangle (`2i`) gives `1/2`.
+- Hermite on a form: `Q = 2m² + 2mn + 3n²` (`a = 2`, `b = 1`, `c = 3`, determinant 5). The bound is
+  `(2/√3)√5 ≈ 2.582`, and `Q(1, 0) = 2` is below it.
+
+**Reading** (an analogy) `[memory]`. Hermite's invariant is disc packing: discs of diameter equal to the
+shortest vector, one per lattice point, cover the fraction `(π/4)·(min/area)` of the plane. So `γ₂ = 2/√3` gives
+the densest lattice packing of discs, `π/(2√3) ≈ 0.9069`, the honeycomb arrangement (Lagrange; Thue for all
+packings). The same triangular lattice appears as the lowest-energy arrangement of vortices in a type-II
+superconductor (Abrikosov's lattice), where the systole function's maximum is an energy minimum.
+
+**Motif line.** Boundary row: the maximum is the point of `M₁` farthest from the pinch. ρ is the lowest point of
+the fundamental domain (height `√3/2`), as far as possible from the cusp at `Im τ = ∞`. **Four-curve key fact:**
+ρ is the other orbifold point. `E_ρ × E_ρ` (complex multiplication by `ℤ[ρ]`) is the hexagonal counterpart of
+S43's `E_i × E_i`, also with Néron–Severi rank 4 `[memory]`.
+
+**Search record (Lean).** Mathlib: `UpperHalfPlane.ρ` (defined by its coordinates, so `rho_re`, `rho_im` are
+`rfl`), `ρ_mem_fd`, `three_le_four_mul_im_sq_of_mem_fd`, `re_T_zpow_smul`, `im_T_zpow_smul`, `Real.sqrt_le_iff`.
+TauCeti: `HexagonalLattice.covolume_lattice`. No real-form Hermite inequality in either library (stage 0(a)).
+Full `lake build` passes (22 485 jobs).
