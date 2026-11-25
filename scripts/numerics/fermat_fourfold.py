@@ -40,6 +40,10 @@ D (stage 8(d)). L(H^4(Y), s) = zeta(s-2)^46 L(s-2, chi_-4)^46 L(s-2, chi_8)^25 L
    the eigenlines a, -a; Frob^2 acts on each by the Jacobi-sum term over F_(p^2), which is p^4 for all 183
    (exact, one pass over F_(p^2)); the fixed line (2,...,2) has eigenvalue g(eta)^6/p = -p^2. Pole order at
    s = 3: 46 over Q, 92 over Q(i), 142 over Q(zeta_8) (characters trivial on Gal(Q(zeta_8)/K)).
+E (stage 8(e)). The plane lattice L (rank 142) has elementary divisors 1^100 2^2 4^4 8^30 16^4 32^2 and
+   discriminant 2^126 (Aljovin-Movasati-Villaflor, Table 1): the 2-adic part by a Smith normal form of the
+   960 x 960 Gram matrix over Z/2^8 (rows packed into integers), the odd part 1 because det(L) divides the
+   determinant of every rank-142 principal minor and two such minors have coprime odd parts.
 """
 import contextlib
 import io
@@ -295,4 +299,95 @@ print(f"D. L(H^4(Y), s) = zeta(s-2)^46 L(s-2, chi_-4)^46 L(s-2, chi_8)^25 L(s-2,
       f"L(eta(4z)^6, s-1)^15 L(eta(4z)^6 x chi_8, s-1)^6: Euler factors equal (degree 184) at all "
       f"{n1 + n3} odd primes < 1000 ({n3} with F_(p^2) Jacobi sums)")
 print(f"   pole order at s = 3: {POLES['Q']} / {POLES['Q(i)']} / {POLES['Q(zeta_8)']} over Q / Q(i) / Q(zeta_8)")
-print("all stage 8(a)-(d) assertions passed")
+
+# ---------------------------------------------------------------- E. the discriminant of the plane lattice
+# L = the Z-span of the 960 planes (rank 142, positive definite). With A : Z^960 -> L onto and M the Gram
+# matrix of a basis of L, the plane Gram matrix is G = A^T M A and A^T is split injective, so the non-zero
+# elementary divisors of G are those of M.
+G = E["G"]
+NP = 960
+# (1) the 2-adic elementary divisors: Smith normal form over Z/2^8 with rows packed into one integer each
+K, W = 8, 17                                          # 8-bit entries in 17-bit fields (room for products)
+MOD = 1 << K
+MASK_K = sum((MOD - 1) << (W * j) for j in range(NP))
+ONES = sum(1 << (W * j) for j in range(NP))
+def low_bits(v): return sum(((1 << (v + 1)) - 1) << (W * j) for j in range(NP))
+rows = [sum((G[i][j] % MOD) << (W * j) for j in range(NP)) for i in range(NP)]
+vals = []
+for v in range(K):
+    probe = low_bits(v)                               # an entry has valuation <= v iff one of its bits 0..v is set
+    while True:
+        r_idx = next((i for i, r in enumerate(rows) if r & probe), None)
+        if r_idx is None:
+            break
+        r = rows.pop(r_idx)
+        x = r & probe
+        jcol = ((x & -x).bit_length() - 1) // W
+        a = (r >> (W * jcol)) & (MOD - 1)
+        assert a % (1 << v) == 0 and (a >> v) % 2 == 1
+        uinv = pow(a >> v, -1, MOD)
+        vals.append(v)
+        for i, srow in enumerate(rows):
+            c = (srow >> (W * jcol)) & (MOD - 1)
+            if c:
+                f = ((c >> v) * uinv) % MOD           # c is divisible by 2^v: v is the least valuation left
+                fp = (f * r) & MASK_K
+                rows[i] = (srow + ((fp ^ MASK_K) + ONES)) & MASK_K
+assert all(r == 0 for r in rows)                      # everything left is 0 mod 2^8
+assert len(vals) == 142                               # so all 142 non-zero divisors have valuation < 8
+VALS = Counter(vals)
+assert VALS == {0: 100, 1: 2, 2: 4, 3: 30, 4: 4, 5: 2}  # 1^100 2^2 4^4 8^30 16^4 32^2
+assert sum(vals) == 126
+# (2) the odd part: det(L) divides det G[B, B] for every set B of 142 planes independent over Q;
+#     two such minors with coprime odd parts show that det(L) is a power of 2
+PM = (1 << 61) - 1
+def greedy_basis(order):
+    piv, basis = [], []
+    for i in order:
+        vv = [x % PM for x in G[i]]
+        for c, rr in piv:
+            f = vv[c]
+            if f:
+                vv = [(x - f * y) % PM for x, y in zip(vv, rr)]
+        c = next((c for c, x in enumerate(vv) if x), None)
+        if c is not None:
+            inv = pow(vv[c], PM - 2, PM); piv.append((c, [x * inv % PM for x in vv])); basis.append(i)
+            if len(basis) == 142:
+                break
+    return basis
+def bareiss_det(Mx):
+    Mx = [row[:] for row in Mx]; n = len(Mx); sign, prev = 1, 1
+    for k in range(n - 1):
+        if Mx[k][k] == 0:
+            sw = next(i for i in range(k + 1, n) if Mx[i][k])
+            Mx[k], Mx[sw] = Mx[sw], Mx[k]; sign = -sign
+        for i in range(k + 1, n):
+            for j in range(k + 1, n):
+                Mx[i][j] = (Mx[i][j] * Mx[k][k] - Mx[i][k] * Mx[k][j]) // prev
+        prev = Mx[k][k]
+    return sign * Mx[n - 1][n - 1]
+def odd_part(nn):
+    while nn % 2 == 0:
+        nn //= 2
+    return nn
+from math import gcd as _gcd
+orders = [list(range(NP)), list(range(NP - 1, -1, -1)), [(7 * i) % NP for i in range(NP)]]
+dets, g_odd = [], 0
+for order in orders:
+    Bs = greedy_basis(order)
+    assert len(Bs) == 142
+    d = bareiss_det([[G[i][j] for j in Bs] for i in Bs])
+    assert d > 0
+    dets.append(d)
+    g_odd = _gcd(g_odd, odd_part(d))
+    if g_odd == 1:
+        break
+assert g_odd == 1                                     # det(L) = 2^126 exactly
+idx2 = dets[0] // (1 << 126)
+from math import isqrt as _isqrt
+assert dets[0] % (1 << 126) == 0 and _isqrt(idx2) ** 2 == idx2   # [L : L_B]^2 = det G[B,B] / det L
+print(f"E. plane lattice: 2-adic elementary divisors 1^100 2^2 4^4 8^30 16^4 32^2 (Smith form over Z/2^8 of the "
+      f"960 x 960 Gram matrix); odd part 1 (a rank-142 principal minor has determinant 2^{dets[0].bit_length() - 1}"
+      f"{'' if len(dets) == 1 else ', with coprime odd parts across ' + str(len(dets)) + ' minors'}): det = 2^126; "
+      f"that greedy basis has index {_isqrt(idx2)} in L")
+print("all stage 8 assertions passed")

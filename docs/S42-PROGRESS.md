@@ -30,7 +30,7 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 7. Gluing: `NS` (disc −64, `(ℤ/8)²`) `⊕ T = diag(8,8)` `⊂ H²` (the K3 lattice), `σ` glues; Hodge classes in `T ⊗ T`: `c = 64` (in `T ⊗ T`), `c = 1` (`T ⊗ T`-parts); 69 / 0 classes with `½G·G ≤ 24` | **done 25 Nov 2026** | scripts/numerics/fermat_glue.py | see git log |
 | 8(a)(b). The fourfold: `P·P = 7`, `P·P′ = −2` from Chern classes and from `H² = ` four planes; the Galois character `(142, 0, 42, 0)` from level-3 characters (`j(a) = p²(2/p)^{n₁(a)}`) | **done 25 Nov 2026** | scripts/numerics/fermat_fourfold.py (parts A, B) | see git log |
 | 8(c)(d). Type `(3,1)`: `j(a) = pπ²(2/p)^{n₁(a)}`, so 15 characters carry `ψ`, 6 carry `ψχ₈`, `s = 15 + 6(2/p)`; `L(H⁴(Y), s) = ζ(s−2)^{46}L(s−2,χ₋₄)^{46}L(s−2,χ₈)^{25}L(s−2,χ₋₈)^{25}L(η(4z)⁶, s−1)^{15}L(η(4z)⁶⊗χ₈, s−1)⁶` at all odd `p < 1000`; poles 46/92/142 | **done 25 Nov 2026** | scripts/numerics/fermat_fourfold.py (parts C, D) | see git log |
-| 8(e). Discriminant of the plane lattice; Lean `decide` 21/141/21; Shioda, Ran | not started | | |
+| 8(e). Plane lattice `1¹⁰⁰2²4⁴8³⁰16⁴32²`, `det = 2¹²⁶` (2-adic Smith form + coprime minors); Lean `decide`: 183 characters, 21/141/21, 91/50 by parity of 1s, middle level Galois-stable (general `m = 2k`); Shioda and Ran stated | **done 25 Nov 2026** | scripts/numerics/fermat_fourfold.py (part E); tau-track/TauTrack/S42/FermatFourfoldChars.lean | see git log |
 | 9. Hodge classes in Lean | not started | | |
 | 10. Dictionary | not started | | |
 
@@ -1440,8 +1440,8 @@ Lean.
 ### Results
 A. **`NS` = the ℤ-span of the 48 lines**: rank 20, even, signature `(1, 19)`, `det = −64`, elementary
    divisors `1¹⁸·8²`, so `A_NS = (ℤ/8)²` (agrees with Aljovin–Movasati–Villaflor, §0.3 `[source]`). That the
-   48 lines span all of `NS(X)` (the span is primitive) is a theorem (Mizukami; Schütt–Shioda–van Luijk
-   `[memory]`); it is consistent with B and C.
+   48 lines span all of `NS(X)`, of discriminant −64, is Schütt–Shioda–van Luijk, Prop. 6.2 (`[source]`,
+   PRIMARY, stage 0 sources table; Mizukami earlier `[memory]`); it is consistent with B and C.
 B. **`T` from the gluing condition**: of the 4 reduced even positive definite binary forms of
    determinant 64, exactly one has discriminant form `≅ −q_NS`: **`T = diag(8, 8)`** (classical for the
    Fermat quartic, Pjateckii-Shapiro–Shafarevich, Shioda–Inose `[memory]`). There are 16 anti-isometries
@@ -1627,7 +1627,74 @@ sector of the K3 surface, the `ψ` of `η(4z)⁶`, twisted in 6 of them by `χ�
 the sectors that are neutral over the chosen field: the more roots of unity are allowed, the more
 sectors become neutral (46, 92, 142).
 
+## Stage 8(e): the plane lattice, the characters in Lean, and the theorems of Shioda and Ran (25 Nov 2026)
+
+`scripts/numerics/fermat_fourfold.py`, part E (the whole script: exact, about 17 s, exits 0) and
+`tau-track/TauTrack/S42/FermatFourfoldChars.lean` (`decide`, about 33 s to build; `lake build` 21,353 jobs,
+no `sorry`, axioms `propext, Classical.choice, Quot.sound`).
+
+### Definitions
+- The **plane lattice** `L` is the ℤ-span of the 960 plane classes in `H⁴(Y, ℤ)`: rank 142, positive definite
+  (part E of `s42_evidence.py`). Its **elementary divisors** are the diagonal entries of the Smith normal form
+  of its Gram matrix; their product is `det L = |L^∨/L|`.
+- If `A : ℤ⁹⁶⁰ → L` sends the standard basis to the planes and `M` is the Gram matrix of a basis of `L`, then
+  the 960 × 960 plane Gram matrix is `G = AᵀMA`; `A` is onto and `Aᵀ` is split injective, so **the non-zero
+  elementary divisors of `G` are those of `M`**. For any 142 planes `B` independent over `ℚ`,
+  `det G[B,B] = det(A_B)²·det M`, so `det L` divides every such minor.
+
+### Results
+1. **`det L = 2¹²⁶`, with elementary divisors `1¹⁰⁰·2²·4⁴·8³⁰·16⁴·32²`** `[script]`, as in
+   Aljovin–Movasati–Villaflor, Table 1 (`[source]`, PRIMARY, §0.3). The 2-adic part: a Smith normal form of
+   `G` over `ℤ/2⁸`, with each row packed into one Python integer (17-bit fields) so that a row operation is
+   three integer operations; 142 pivots with valuations `0¹⁰⁰1²2⁴3³⁰4⁴5²` (sum 126) and the rest `≡ 0 mod 2⁸`.
+   The odd part: the first greedy rank-142 principal minor has determinant `2¹²⁸`, a power of 2, so `det L`
+   has no odd factor; that basis has index 2 in `L`.
+2. **Lean, by `decide`** (`FermatFourfoldChars.lean`): `card_fermatChars_four_six` (**183 characters**),
+   levels 1–5 occurring **0, 21, 141, 21, 0** times (`card_six_level_*`); the level-3 characters with an even
+   number of 1s number **91**, with an odd number **50** (`card_six_level_three_even_ones/odd_ones`), the
+   two classes of stage 8(b) (over `ℚ(i)`, needing `√2`). `[Lean]`
+3. **Galois stability of the middle type**, in general: `middle_level_stable`: on a quartic Fermat
+   hypersurface in `2k` variables, a character of level `k` keeps level `k` under `(ℤ/4)ˣ` (from
+   `charLevel_neg`: `2k − k = k`), and `six_level_three_stable` is the case `k = 3`. So every one of the 141
+   type-`(2,2)` eigenlines of `Y` is a Hodge class: with `h²`, 142. `[Lean]`
+
+### The theorems of Shioda and Ran
+- **Ran** (Z. Ran, *Cycles on Fermat hypersurfaces*, Compositio Math. 42 (1980) 121–142, Thm 4.9;
+  `[source]`, PRIMARY, stage 0): for a Fermat hypersurface of **prime** degree, every Hodge class is a
+  rational combination of classes of algebraic cycles built inductively from linear subspaces.
+- **Shioda** (T. Shioda, *The Hodge conjecture for Fermat varieties*, Math. Ann. 245 (1979) 175–184;
+  `[source]`, SECONDARY, through da Silva, arXiv:2101.04739 Thm 2.6): the Hodge conjecture holds for Fermat
+  varieties of degree `m` when `m` is prime or `m = 4` (and under a combinatorial condition on `m` in
+  general).
+- **For `Y`** (degree 4, dimension 4) the Hodge classes have dimension 142 (result 3), and the 960 planes
+  already span them (rank 142, `s42_evidence.py`, part E `[script]`; AMV prove the integral version for
+  these cases `[source]`). So the Hodge conjecture for `Y` is visible here directly: every Hodge class is
+  a rational combination of planes.
+
+### Worked example: the 2-adic elimination
+Before any pivot, all 960 × 960 entries are `7, −2, 1, 0` mod `2⁸`; 100 pivots have odd value (valuation 0).
+After them every remaining entry is even; the next two pivots have valuation 1, then four of valuation 2,
+thirty of valuation 3, four of 4, two of 5: `2² · 4⁴ · 8³⁰ · 16⁴ · 32² = 2^{2 + 8 + 90 + 16 + 10} = 2¹²⁶`. The
+discriminant group `L^∨/L` is therefore `(ℤ/2)² × (ℤ/4)⁴ × (ℤ/8)³⁰ × (ℤ/16)⁴ × (ℤ/32)²`, of order `2¹²⁶`.
+
+### A consequence, then the physical reading (analogy)
+`L^∨/L` has `2 + 4 + 30 + 4 + 2 = 42` cyclic factors, and 42 is the rank of the transcendental part
+`T_Y = L^⊥` of `H⁴(Y, ℤ)` (`2·21`). This is forced to be at most 42: if `L` is primitive (it is the lattice of
+all integral Hodge classes, by AMV's integral Hodge conjecture `[source]`) and `H⁴(Y, ℤ)` is unimodular
+(Poincaré duality `[memory]`), then `L^∨/L ≅ T_Y^∨/T_Y`, a quotient of `ℤ⁴²`, which needs at most 42
+generators. Here it needs exactly 42.
+
+Analogy: for the K3 surface the glue group was `(ℤ/8)²` (stage 7), two directions in which algebraic and
+transcendental classes have to be combined to be integral. For the fourfold the glue group uses every one
+of the 42 transcendental directions; `H⁴(Y, ℤ)` is the plane lattice and `T_Y` glued along it, the
+fourfold version of stage 7.
+
 ## Reusable components
+`tau-track/TauTrack/S42/FermatFourfoldChars.lean` (stage 8(e)): `card_fermatChars_four_six`,
+`card_six_level_one` … `card_six_level_five`, `onesCount`, `card_six_level_three_even_ones/odd_ones`,
+`unitAct_three'`, `unitAct_one'` (any number of variables), `six_level_three_stable`,
+`middle_level_stable` (quartic Fermat in `2k` variables).
+
 `scripts/numerics/fermat_fourfold.py` (stage 8): `chern_planes(d)` (self- and line-intersection of
 planes in a degree-`d` fourfold), the 720 groups of four planes summing to `H²`, `weil_terms(p)` (all 183
 exact Jacobi-sum terms of the fourfold), the level-3 rule `j(a) = p²(2/p)^{n₁(a)}`; `jacobi_fp2(p)` (all

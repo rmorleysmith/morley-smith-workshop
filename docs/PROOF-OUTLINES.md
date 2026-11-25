@@ -3437,3 +3437,17 @@ Statement. For `a ∈ fermatChars d m`: `d ∣ ∑aᵢ`, `1 ≤ ⟨a⟩ ≤ m �
 Not proved. That the characters index `H²_prim` with these Hodge types (Weil, Shioda; `[memory]`). The
 fourfold count (stage 8).
 
+### S42 stage 8(e). The characters of the Fermat quartic fourfold (`tau-track/TauTrack/S42/FermatFourfoldChars.lean`, 25 Nov 2026)
+
+Statement. `(fermatChars 4 6).card = 183`; levels 1..5 occur 0, 21, 141, 21, 0 times; at level 3, 91 have
+an even and 50 an odd number of entries 1; on a quartic Fermat hypersurface in `2k` variables the middle
+level `k` is stable under `(ℤ/4)ˣ`.
+
+1. **Counts** by `decide` over the 4096 elements of `(ℤ/4)⁶`, with `maxRecDepth` raised to `100000` for the
+   kernel's evaluation of `Finset.univ` on a Pi type.
+2. **Stability**: `(ℤ/4)ˣ = {1, 3}` (`units_zmod_four`, `fin_cases`); `1` acts trivially, `3 = −1` acts as
+   `a ↦ −a` (`unitAct_three'`), and `charLevel_neg` (stage 6(a)) gives `⟨−a⟩ = 2k − ⟨a⟩ = k`.
+
+Not proved. That the characters index `H⁴_prim(Y)` with these Hodge types (Weil, Shioda; `[memory]`);
+the discriminant `2¹²⁶` (`[script]`, part E of `fermat_fourfold.py`).
+
