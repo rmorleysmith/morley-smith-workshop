@@ -1395,7 +1395,7 @@ statement with `ℚ^×` needs the rational cycles of `T` and was not attempted. 
 conjecture is a theorem (Blasius 1986 `[memory]`); this is a check by hand, not a proof.
 
 ### Worked example: the Gamma values
-`Γ(1/4) = 3.6256099082…`, `Γ(3/4) = π√2/Γ(1/4) = 1.2254167024…`. `Γ(1/4)³/(16Γ(3/4)) = 47.6593…/(16·1.22542) =
+`Γ(1/4) = 3.6256099082…`, `Γ(3/4) = π√2/Γ(1/4) = 1.2254167024…`. `Γ(1/4)³/(16Γ(3/4)) = 47.6588…/(16·1.22542) =
 2.43075`, and `ϖ²/(2√2) = 6.87519/2.82843 = 2.43075`. The identity is `Γ(1/4)⁴ = 8πϖ²` (TauCeti's
 `lemniscateConstant_eq_Gamma` `[Lean, TauCeti]`) with the reflection formula
 `Γ(1/4)Γ(3/4) = π/sin(π/4)`.
