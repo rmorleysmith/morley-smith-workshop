@@ -86,6 +86,13 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S44 stage 4: a genus-4 hyperelliptic Jacobian, numerically (25 Nov 2026, `scripts/numerics/genus4_jacobian.py`)
+
+Standard library, about 23 s, asserting; imports `schottky_theta.py`. Record: `docs/S44-PROGRESS.md`, "Stage 4".
+- Of 128 intersection-sign patterns only the uniform ones satisfy Riemann's first relation (`≤ 10⁻¹²`; next `0.36`, `0.21`).
+- `Ω J Ωᵀ = 0`, `Z = Zᵀ` to `10⁻¹²`; `Im Z > 0` for one orientation; exactly 10 of 136 even theta constants vanish.
+- `|J|/|f₄²| ≈ 5·10⁻¹⁶` at both curves; off the locus `10⁻⁸–10⁻⁶` at `d = 10⁻²`, with `J(2d)/J(d) = 3.7–4.2`: order `≥ 2`.
+
 ## S44 stage 2: the Schottky form in theta constants, genus 1–5 (25 Nov 2026, `scripts/numerics/schottky_theta.py`)
 
 Standard library, double precision, about 15 s, asserting. Record: `docs/S44-PROGRESS.md`, "Stage 2".

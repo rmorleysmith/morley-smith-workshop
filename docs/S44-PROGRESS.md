@@ -18,7 +18,7 @@ novelty or progress on the Schottky problem or the Hodge conjecture.
 | 1. The count: `dim ℍ_g = g(g + 1)/2`, `3g − 3`, defect `(g − 2)(g − 3)/2` | **done 25 Nov 2026** | `S44/DimensionCount.lean` | see git log |
 | 2. The formula evaluated: theta constants, `J⁽ᵍ⁾` for `g ≤ 5` | **done 25 Nov 2026** | `schottky_theta.py` | see git log |
 | 3. The product principle in Lean | **done 25 Nov 2026** | `S44/ProductPrinciple.lean` | see git log |
-| 4. A genus-4 Jacobian, numerically | not started | | |
+| 4. A genus-4 Jacobian, numerically | **done 25 Nov 2026** | `genus4_jacobian.py` | see git log |
 | 5. Weil-type Jacobians `y² = x·h(x²)` | not started | | |
 | 6. What the curve gives | not started | | |
 | 7. After four | not started | | |
@@ -309,6 +309,61 @@ on every such degenerate surface. The difference `J` lives only where the four t
 **Motif line**: "the formula" `J`, and the place it must vanish because of "up to 3": every product of pieces of
 genus `≤ 3`. **The four curves**: `E_i⁴` is the four-curve point on pairs of factors, and `J(E_i⁴) = 0` is now a theorem.
 
+## Stage 4: a genus-4 Jacobian, numerically (script, 25 Nov 2026)
+
+`scripts/numerics/genus4_jacobian.py`: standard library, about 23 s, exits 0 (imports `schottky_theta.py`).
+
+### Definitions
+- **Hyperelliptic curve of genus 4**: `y² = (x − e₁)⋯(x − e₉)`; over each `x` two values `±y`, joined at the 10 branch
+  points `e₁, …, e₉, ∞`. Holomorphic 1-forms: `ω_k = xᵏ dx/y`, `k = 0, …, 3` (four of them: genus 4).
+- **Segment cycles** `γ_j`: go from `e_j` to `e_{j+1}` on one sheet and back on the other. Their periods are
+  `2∫_{e_j}^{e_{j+1}} ω_k`. The substitution `x = mid + half·sin t` cancels the two `1/√` singularities exactly, leaving
+  a smooth integrand (Gauss–Legendre, 160 nodes). Adjacent segments meet once, others not at all, so the
+  intersection matrix is tridiagonal with entries `±1`.
+- **Riemann's bilinear relations** `[memory, standard]`: (1) for a symplectic basis `Ω J_symp Ωᵀ = 0`, i.e. `Z` is
+  symmetric; (2) `Im Z` is positive definite. In a general basis with intersection matrix `K`, (1) reads
+  `P K⁻¹ Pᵀ = 0`.
+- **Vanishing theta constants** `[memory: Thomae; Mumford, Tata Lectures II]`: on a hyperelliptic Jacobian of genus 4,
+  exactly `136 − C(9, 4) = 10` even theta constants vanish; on other Jacobians at most one does.
+
+### Results `[script]` (two curves, branch points `−3.1, −2.2, −1.4, −0.3, 0.5, 1.2, 2.6, 3.3, 4.7` and
+`−2.7, −1.9, −0.8, 0.1, 0.9, 1.7, 2.4, 3.6, 5.2`)
+A. **The intersection signs, decided by Riemann**: of the 128 sign patterns of the tridiagonal `K`, exactly the two
+   uniform ones satisfy the first bilinear relation (residual `≤ 10⁻¹²`; the next best `0.36` and `0.21`). The predicted
+   form is confirmed, not assumed.
+B. Integer symplectic reduction of `K` gives `A_k·B_l = δ_{kl}`; **the guard `Ω J_symp Ωᵀ = 0` holds to `10⁻¹²` before `Z`
+   is formed** (the second opinion's check); `Z = Zᵀ` to `10⁻¹²`; `Im Z > 0` for exactly one orientation. `Z` is purely
+   imaginary (real branch points), with `λ_min(Im Z) ≈ 0.35` and off-diagonal coupling up to `0.65`.
+C. **Exactly 10 of the 136 even theta constants vanish** (`< 10⁻¹²` of the largest); the eleventh is `0.07` and `0.08`.
+   The computed `Z` is a hyperelliptic Jacobian.
+D. **The Schottky form vanishes on it**: `|J|/|f₄²| = 4.7·10⁻¹⁶` and `5.0·10⁻¹⁶`.
+E. **Off the locus it does not, and it switches on quadratically**: at `Z + dX`, `d = 10⁻²`, `|J|/|f₄²|` is `6·10⁻⁸` to
+   `2·10⁻⁶` for a real, an imaginary and two random complex symmetric directions, and `J(2d)/J(d) = 3.7–4.2` in every
+   one (a simple zero would give 2). **At these hyperelliptic Jacobians the gradient of `J` vanishes.**
+
+**A failure, recorded**: the first version of the script asserted a linear switch-on (`J(2d)/J(d) ≈ 2`) and failed
+with ratio `4.0`. Testing ten directions on both curves (real, imaginary, complex) found no linear one. The
+assertion now tests order `≥ 2`. Reading `[memory, not checked]`: the Torelli map is an immersion exactly away from
+the hyperelliptic locus (Oort–Steenbrink); at a hyperelliptic curve the multiplication `Sym²H⁰(K) → H⁰(K²)` has
+rank `2g − 1 = 7` instead of `3g − 3 = 9` (Max Noether's theorem fails). So near a hyperelliptic Jacobian the
+hypersurface `J = 0` would be singular, which forces `dJ = 0` there. A source for "the Schottky locus is singular
+along the hyperelliptic locus" is an open item.
+
+### Worked example (curve 1)
+`Z ≈ i·(1.198 −0.356 −0.107 −0.061; · 1.242 −0.525 −0.110; · · 1.533 −0.650; · · · 1.167)` (symmetric). It is not
+block-diagonal (the couplings are up to `0.65`), so `J = 0` here is not the product principle of stage 3: it is
+Schottky–Igusa on an indecomposable Jacobian. Moving `Z` by `0.01` in a random direction gives
+`|J|/|f₄²| ≈ 5·10⁻⁷`, and by `0.02` about four times that.
+
+### Physical reading (analogy)
+A hyperelliptic surface is a worldsheet with an extra reflection symmetry. On it the two heterotic lattices agree
+(`J = 0`), and they keep agreeing to first order however the worldsheet is deformed: the disagreement starts only
+at second order.
+
+**Motif line**: "at 4": the formula vanishes on an actual curve, not only on products. **The four curves**: the
+products of stage 3 are the boundary of the Jacobian locus; this stage is a point in its interior (on its
+hyperelliptic part, where it turns out to be singular).
+
 ## Notes for later stages (second opinion, pasted by the owner, 25 Nov 2026)
 - **Stage 2, cancellation.** `f₄²` and `f₈` both start `1 + …` and first differ at the quartic root
   configurations, so `J⁽⁴⁾(Z)` is a small difference of numbers near 1. With `Im Z` large it drowns in double
@@ -331,9 +386,14 @@ Script `schottky_theta.py` (stage 2): `even_chars`, `theta_consts(Z, R)` (all ev
 `schottkyForm_eq_orthSum`, `schottkyForm_fromBlocks_of_eq_zero`, `SchottkyVanishes`, `schottkyForm_fromBlocks`,
 `schottkyVanishes_E8_D16_one`, `diag4`, `isSiegel_m1`, `isSiegel_diag4`, `schottkyForm_E8_D16_diag4`, `diag4_I`,
 `schottkyForm_E8_D16_Ei4`, `schottkyForm_E8_D16_one_three`, `schottkyForm_E8_D16_two_two`.
+Script `genus4_jacobian.py` (stage 4): `gauss_legendre`, `seg_period` (singularity-free segment periods),
+`tridiag`, `bilinear_residual`, `symplectic_basis` (integer symplectic reduction), `period_matrix` (signs decided by
+Riemann's relations), `lam_min`, `check_curve`.
 
 ## Open problems
-(none yet)
+- (stage 4) A source for the observation that `J` vanishes to order `≥ 2` at hyperelliptic Jacobians (the Schottky
+  locus singular along the hyperelliptic locus; Oort–Steenbrink on the Torelli map). And a non-hyperelliptic genus-4
+  Jacobian (e.g. from a plane model), to see `J` switch on linearly there.
 
 ## Sources
 See `docs/S44-NOTES.md` §3; graded in stage 0(b).
