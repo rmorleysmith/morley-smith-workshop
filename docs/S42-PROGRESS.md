@@ -16,7 +16,8 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 1(c). Lean: the partial zeta function of a class = `N(J)^s/w ·` Epstein zeta of the ideal lattice; `ζ_K` and `L(s, χ)` as sums over classes; functional equation and residue of `L(s, χ)` | **done 25 Nov 2026** (the `D = −20` instance is script only) | tau-track/TauTrack/S42/ClassZeta.lean; part F of scripts/numerics/epstein_class_group.py | see git log |
 | 2. Symmetry is not stability: zeros of `Z_{x²+5y²}` off the line | **done 25 Nov 2026** | scripts/numerics/epstein_offline_zeros.py | see git log |
 | 3(a). Harmonic twists of the Epstein zeta function of `ℤ[i]` are Hecke L-functions; Hurwitz numbers; `L(ψ², 3) = ϖ⁴/(16π)` numerically | **done 25 Nov 2026** | scripts/numerics/harmonic_twists.py | see git log |
-| 3(b). Lean: theta inversion with a harmonic polynomial; continuation and functional equation of `L(χ₄, s)`, `L(ψ, s)`, `L(ψ², s)` | not started | | |
+| 3(b1). Lean: theta inversion with the harmonic polynomial `αⁿ` on `ℤ[i]`: `θ_n(t) = (−i)ⁿ t^{−(n+1)} θ_n(1/t)`; `θ_n = 0` unless `4 ∣ n` | **done 25 Nov 2026** | tau-track/TauTrack/S42/GaussTheta.lean | see git log |
+| 3(b2). Lean: from 3(b1), the Mellin transform: continuation and functional equation of `L(χ₄, s)`, then `L(ψ², s)`; `L(ψ, s)` if reachable | not started | | |
 | 3(c). `L(ψ², 3) ≠ 0`: proof or exact statement that closes it | not started | | |
 | 4. Periods: `ϖ`, Kronecker limit, critical values | not started | | |
 | 5. The Siegel tower of `𝒪_K` | not started | | |
@@ -569,7 +570,72 @@ are powers of one length, the period `ϖ` of the lattice (results D, E).
 Proofs. The rational multiples for `k = 8, 12` and for the critical values of `L(ψ, s)` (stage 4). The
 continuation and functional equation in Lean (stage 3(b)).
 
+## Stage 3(b1): theta inversion with a harmonic polynomial on `ℤ[i]` (Lean, 25 Nov 2026)
+
+`tau-track/TauTrack/S42/GaussTheta.lean`. Builds (`lake build`, 21,339 jobs), no `sorry`, axioms
+`propext, Classical.choice, Quot.sound`. Everything in "Results" is `[Lean]`.
+
+### Definitions
+
+- `ℂ` is taken as a real inner product space, `⟨z, w⟩ = Re(z̄w)`, with orthonormal basis `1, i`
+  (Mathlib's `Complex.orthonormalBasisOneI`).
+- `gaussLat` is the lattice `ℤ[i] = ℤ·1 + ℤ·i ⊂ ℂ`, the `ℤ`-span of that basis. It has covolume 1 and is
+  its own dual lattice (TauCeti's `dual_span_orthonormalBasis`).
+- The **theta series with the harmonic polynomial `αⁿ`** is
+  `θ_n(t) = ∑_{α ∈ ℤ[i]} αⁿ e^{−πt|α|²}`, `t > 0` (`gaussTheta n t`). For `n = 0` it is the theta
+  series of the lattice, `θ(t)²` with `θ` Jacobi's.
+- A **Schwartz function** is a smooth function that decays, with all derivatives, faster than any
+  power; **Poisson summation** says the sum of a Schwartz function over a lattice equals the sum of its
+  Fourier transform over the dual lattice, divided by the covolume.
+
+### Results
+
+1. `mem_gaussLat`: `z ∈ ℤ[i] ⟺ z = a + bi` with integers `a, b`.
+2. `gaussTheta_inv`: **`θ_n(t) = (−i)ⁿ·t^{−(n+1)}·θ_n(1/t)`** for every `n` and `t > 0`. This is
+   Hecke's theta inversion with a harmonic polynomial, for the lattice `ℤ[i]`.
+3. `gaussTheta_eq_zero`: **`θ_n = 0` unless `4 ∣ n`** (the fourfold symmetry `α ↦ iα`; this is
+   stage 3(a), result A, for the theta series).
+4. `gaussTheta_four_inv`: **`θ₄(1/t) = t⁵·θ₄(t)`**. With `t = 2y` this is the transformation
+   `f(−1/(4z)) = (−2iz)⁵f(z)` at `z = iy` that stage 3(a) checked numerically, for
+   `f = ¼∑α⁴q^{N(α)}`, the form with `L(f, s) = L(χ₄, s)`.
+
+The proof is two citations and a computation. TauCeti (at our pin) has the Fourier transform of
+`zⁿe^{−b|z|²}` on `ℂ` (`fourier_pow_mul_cexp_neg_mul_norm_sq`: it is
+`(π/b)^{n+1}(−i)ⁿξⁿe^{−π²|ξ|²/b}`) and Poisson summation over the span of an orthonormal basis
+(`SchwartzMap.tsum_eq_tsum_fourier_span_orthonormalBasis`). At `b = πt` the transform is
+`t^{−(n+1)}(−i)ⁿξⁿe^{−π|ξ|²/t}`. Outline: `docs/PROOF-OUTLINES.md`, "S42 stage 3(b1)".
+
+Relation to what exists (§0.5): TauCeti `main` has
+`tsum_harmonicFactor_mul_archGaussian_add_eq_mixedDual`, the same inversion for any lattice of the
+mixed space of any number field, with a shift. This file is the case `ℤ[i] ⊂ ℂ` at our pin.
+
+### Worked example: `n = 4`, `t = 1`
+
+`θ₄(1) = ∑ α⁴e^{−π|α|²}`. The four units give `4e^{−π}`; the four `±1 ± i` give
+`4·(−4)e^{−2π}`; the four of norm 4 give `4·16e^{−4π}`; the eight of norm 5 give
+`4·(−14)e^{−5π}`. So `θ₄(1) = 4(e^{−π} − 4e^{−2π} + 16e^{−4π} − 14e^{−5π} + …) = 0.143191…`, with the
+coefficients `1, −4, 16, −14` of stage 3(a), result B. Result 4 at `t = 1` reads `θ₄(1) = θ₄(1)`:
+`t = 1` is the fixed point of `t ↦ 1/t`, the point `z = i/2` of the upper half-plane.
+For `n = 2` the units already cancel, `1² + (−1)² + i² + (−i)² = 0`, and so does every orbit:
+`α²` changes sign under `α ↦ iα`. (Numerically, `θ₄(1/t)/(t⁵θ₄(t)) = 1` to 15 digits at `t = 0.6`.)
+
+### Physical reading (analogy)
+
+`θ_n(t)` is the heat kernel of the torus `ℂ/ℤ[i]` in the channel of angular momentum `n`: the lattice
+sum of a wave `αⁿ` damped by a Gaussian. Inversion exchanges short time and long time (position and
+momentum), and each angular channel is carried to itself with the factor `(−i)ⁿ t^{−(n+1)}`: the
+Fourier transform does not mix angular momenta, it only multiplies them by a phase.
+
+### Not done in 3(b1)
+The Mellin transform (stage 3(b2)): continuity and decay of `θ₄`, the pair `(θ₄, θ₄)` as a Mathlib
+`StrongFEPair` of weight 5, and `mellin θ₄ = π^{−s}Γ(s)·4L(χ₄, s)`. The character `ψ` itself needs the
+lattice `2ℤ[i]` with a shift (Poisson with `v ≠ 0`).
+
 ## Reusable components
+`tau-track/TauTrack/S42/GaussTheta.lean` (stage 3(b1)): `gaussLat`, `mem_gaussLat`,
+`I_mul_mem_gaussLat`, `gaussTheta`, `gaussTheta_inv`, `mulI`, `gaussTheta_eq_I_pow_mul`,
+`gaussTheta_eq_zero`, `gaussTheta_four_inv`.
+
 `scripts/numerics/harmonic_twists.py` (stage 3(a)): `gpow` (exact powers of Gaussian integers),
 `harmonic_sum(k)`, `psi_power_coeff(j)`, `compute_pi`, `agm`, `bernoulli`, `gamma_inc` (`Γ(n, x)` for
 integer `n`, `Decimal`), `L_chi4(s)` (critical values from the functional equation), `lattice_sum`.

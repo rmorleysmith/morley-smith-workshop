@@ -3299,3 +3299,28 @@ Not proved. Holomorphy of the continuation of `L(s, χ)` at `s = 1` for `χ ≠ 
 defined at the pin without an existence theorem) `[S42 3]`. The instance `D = −20` and Kronecker's
 factorisation `L(s, χ) = L(s, χ₋₄)L(s, χ₅)` in Lean (script only) `[S42 1(a)]`. The points
 `s = 0, −1, −2, …`.
+
+### S42 stage 3(b1). Theta inversion with a harmonic polynomial on the Gaussian integers (`tau-track/TauTrack/S42/GaussTheta.lean`, 25 Nov 2026)
+
+Statement. `ℤ[i] ⊂ ℂ` is the span of the orthonormal basis `1, i` (`gaussLat`). For
+`θ_n(t) = ∑_{α ∈ ℤ[i]} αⁿ e^{−πt|α|²}`: `θ_n(t) = (−i)ⁿ t^{−(n+1)} θ_n(1/t)` for `t > 0`
+(`gaussTheta_inv`); `θ_n = 0` unless `4 ∣ n` (`gaussTheta_eq_zero`); `θ₄(1/t) = t⁵θ₄(t)`
+(`gaussTheta_four_inv`).
+
+1. **The function.** `z ↦ zⁿ e^{−b|z|²}` with `b = πt` is a Schwartz function on `ℂ` (TauCeti's
+   `SchwartzMap.complexPowMulGaussian`).
+2. **Its Fourier transform** (TauCeti's `fourier_pow_mul_cexp_neg_mul_norm_sq`, by induction on `n`
+   with the conjugate Wirtinger derivative): `(π/b)^{n+1}(−i)ⁿ ξⁿ e^{−π²|ξ|²/b}`. At `b = πt`:
+   `π/b = 1/t` and `π²/b = π/t`.
+3. **Poisson summation** over the span of an orthonormal basis (TauCeti's
+   `tsum_eq_tsum_fourier_span_orthonormalBasis`, at the point `v = 0`): the sum over `ℤ[i]` of the
+   function equals the sum over `ℤ[i]` of its transform. No covolume and no dual lattice appear,
+   because the basis is orthonormal.
+4. **Inversion.** Pull the constant `(−i)ⁿ t^{−(n+1)}` out of the sum (`tsum_mul_left`).
+5. **Symmetry.** `α ↦ iα` is a bijection of `ℤ[i]` (`mulI`; `i(a + bi) = −b + ai`), `|iα| = |α|` and
+   `(iα)ⁿ = iⁿαⁿ`, so `θ_n = iⁿθ_n`; `iⁿ ≠ 1` unless `4 ∣ n` (`isPrimitiveRoot_I`).
+6. **`n = 4`**: `(−i)⁴ = 1`, and `t^{−5}` moves to the other side.
+
+Not proved. Continuity and decay of `θ_n`, its Mellin transform and the continuation of `L(χ₄, s)`
+`[S42 3(b2)]`. The twisted sum for `ψ` (a shift by `1` on the lattice `2ℤ[i]`) `[S42 3(b2)]`.
+Lattices other than `ℤ[i]` `[not on the roadmap; TauCeti main has the general statement]`.
