@@ -39,7 +39,8 @@ pinching that produces products and the cusp, seen in its simplest case.
 | 5(a) | The squeeze in genus 1: `sys → 0`, the q-formula, the Tate curve's node (Lean + script) | done 25 Nov 2026 | `1bfd57f` |
 | 5(b) | Higher genus: block sums (the split), the hexagonal torus, the Φ operator (Lean + script) | done 25 Nov 2026 | `e866cac` |
 | 6 | Genus 2 and beyond (statements; genus-1 Nielsen realisation in Lean) | done 25 Nov 2026 | `ef7e60c` |
-| 7 | Dictionary (11 entries, `DICTIONARY.md` §7) and outlines; ROADMAP row S45 done | done 25 Nov 2026 | this commit |
+| 7 | Dictionary (11 entries, `DICTIONARY.md` §7) and outlines; ROADMAP row S45 done | done 25 Nov 2026 | `2d29daf` |
+| 8 | The Epstein zeta function as the smooth systole (8(a) sources and library, 8(b) Lean, 8(c) script, 8(d) synthesis) | proposed 25 Nov 2026 (owner's choice) | |
 
 ## Components (filled as they are proved)
 
@@ -718,4 +719,19 @@ makes the singular fibre nodal. And the owner's split ties the boundary to S44: 
 form sees only the blocks, so small blocks are invisible to it, the square torus preserves its ratio, and the
 hexagonal torus erases it.
 
-**S45 complete** (25 Nov 2026). Push awaits the owner's word.
+**S45 stages 0–7 complete** (25 Nov 2026). Push awaits the owner's word.
+
+## Stage 8 (proposed, 25 Nov 2026): the Epstein zeta function as the smooth systole
+
+Added by the owner's choice after stages 0–7; plan in `docs/RALPH-S44-SYSTOLE.md` (stage 8). The idea, from a
+fork session, checked by hand and logged in the ideas log:
+- `Z(τ, s) = Σ′ ℓ_{m,n}(τ)^{−s}`, the real-analytic Eisenstein series normalised to area 1, is a soft minimum of
+  the lengths: `Z^{−1/s} → sys` as `s → ∞` `[hand]`.
+- Stage 3's `Hess ℓ = ℓ·g` gives `Δℓ = 2ℓ` and `|∇ℓ|² = ℓ²`, hence `Δ(ℓ^{−s}) = s(s − 1)ℓ^{−s}` for
+  `Δ = y²(∂ₓ² + ∂ᵧ²)` `[hand]`. In TauCeti's convention it is `s(1 − s)`, available from its `Laplacian.lean`.
+- Being smooth and invariant, `Z` has forced critical points at i and ρ for every `s`, with a scalar Hessian at ρ
+  `[hand]`. Its global minimum is at ρ (Rankin, Cassels, Ennola, Diananda `[memory]`).
+- Kronecker's limit formula puts `−(π/6) log(y⁶|Δ(τ)|)` in the constant term at `s = 1` `[memory]`. So `y⁶|Δ|` has
+  its maximum at ρ, a saddle at i, and tends to 0 at the node `q = 0` of stage 5(a): the Hessian, the orbifold
+  points and the node in one function.
+- Correction recorded: Epstein zeta functions of a direct sum do not factor. Theta series do.

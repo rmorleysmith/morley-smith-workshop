@@ -78,6 +78,29 @@ surfaces) [memory, check in stage 0].
    All graded; no claims beyond the sources.
 7. **Dictionary and outlines.** `docs/DICTIONARY.md`: systole, topological Morse function, Hermite constant,
    perfect and eutactic form, nodal curve, Deligne–Mumford compactification. Outlines in `docs/PROOF-OUTLINES.md`.
+8. **The Epstein zeta function as the smooth systole** (added 25 Nov 2026 after stages 0–7, by the owner's
+   choice; the idea came from a fork session, endorsed by the owner as "extremely useful" for the exposition of
+   ζ and L-functions; `private/ideas/IDEAS-LOG.md`, 25 Nov 2026). Split into sub-stages:
+   - 8(a) **Sources and library.** Grade: the real-analytic Eisenstein series and its Fourier expansion; Rankin
+     1953, Cassels 1959, Ennola 1964, Diananda 1964 (the Epstein zeta function is minimal at the hexagonal lattice
+     for every `s > 0`); Montgomery 1988 (the same for theta functions); Kronecker's first limit formula. Reuse
+     TauCeti's `Analysis/Complex/UpperHalfPlane/Laplacian.lean` (`Δ = −y²(∂ₓ² + ∂ᵧ²)`, `Δ y^s = s(1 − s)y^s`,
+     isometry invariance) and `NumberTheory/LFunctions/Theta/Epstein.lean` (Mellin of `θ_L − 1`), and the
+     corpus's S41/S42 Epstein functional equation and S27 Eisenstein series.
+   - 8(b) **Lean.** `Z(τ, s) = Σ′ ℓ_{m,n}(τ)^{−s}` (area-1 normalisation of the real-analytic Eisenstein series);
+     each term satisfies `Δ(ℓ^{−s}) = s(1 − s)ℓ^{−s}` (TauCeti's convention; `s(s − 1)` for `y²(∂ₓ² + ∂ᵧ²)`), from
+     TauCeti's power law and isometry invariance (each `ℓ^{−s}` is a constant times `(Im γτ)^s`). If reachable:
+     `ΔZ = s(1 − s)Z` for `Re s > 1` (differentiation under the sum).
+   - 8(c) **Script.** `Z^{−1/s} → sys` as `s → ∞` (the soft minimum; Chen's `sys_T` with `T = 1/s` on
+     log-lengths); `ΔZ = s(s − 1)Z` by finite differences; `∇Z = 0` at i and ρ, and a scalar Hessian at ρ (forced by
+     the order-3 rotation); `Z` minimal at ρ for several `s`; Kronecker's limit formula numerically, in the
+     τ-differences `Z(τ₁, s) − Z(τ₂, s) → −(π/6) log(y₁⁶|Δ(τ₁)|/(y₂⁶|Δ(τ₂)|))` as `s → 1`, so that `y⁶|Δ|` has its
+     maximum at ρ, a saddle at i, and `→ 0` at the node `q = 0` (stage 5(a)).
+   - 8(d) **Synthesis.** One function with a Hessian at both orbifold points and the node in its constant term;
+     the owner's Mellin/Möbius question (the functional equation as the Fourier dual of `S`, Riemann's split at
+     `t = 1` as a split at the square torus i); the correction that Epstein zeta functions of a direct sum do
+     not factor (theta does; Garrett's pullback formula for Siegel Eisenstein series). Dictionary: Epstein zeta
+     function, real-analytic Eisenstein series, Kronecker limit formula.
 
 Lean goes in `tau-track/TauTrack/S44/Systole/`. Not for Palomar on its own (notability floor, see
 `submissions/palomar/siegel.md`, 21 Nov afternoon); it belongs with the notes on orbifold points.
@@ -117,3 +140,8 @@ final message with exactly:
 <promise>S45 SYSTOLE COMPLETE</promise>
 If the stop hook does not pick the promise up after one retry, say so and stop; the owner will run
 `/ralph-loop:cancel-ralph`.
+
+Stages 0–7 were completed on 25 Nov 2026 (promise given). **Stage 8** (added afterwards): when 8(a)–8(d) are done
+or parked as hard lemmas, update row S45 in `docs/ROADMAP.md`, commit, and, if it runs as a loop, begin the final
+message with exactly:
+<promise>S45 STAGE 8 COMPLETE</promise>
