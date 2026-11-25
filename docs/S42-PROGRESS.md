@@ -22,7 +22,7 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 3(c). Lean: `Re θ₄(t) > 0` for all `t > 0`, so `Λ₄(σ) > 0` at real `σ`; **`L(ψ², 3) ≠ 0`** (by positivity on the real axis, not by the `3–4–1` inequality) | **done 25 Nov 2026** (the line `Re s = 3` off the real axis is not covered) | tau-track/TauTrack/S42/GaussNonvanishing.lean; scripts/numerics/gauss_theta_positivity.py | see git log |
 | 4. Periods: 42 critical values of six Hecke L-functions of `ℚ(i)` as `r·πᵐ(ϖ/π)^{k−1}`, `r ∈ ℚ`; Kronecker's limit formula and Chowla–Selberg at `z = i`; Deligne's conjecture for `T` stated; gamma factors from Hodge numbers | **done 25 Nov 2026** (script only; no Lean in this stage) | scripts/numerics/lemniscate_periods.py | see git log |
 | 5(a). The Siegel tower of `ℤ[i]` and `ℤ[ρ]`: the degree-two identity, `Φ`, degree three, the Koecher–Maass series `= ζ(2s)ζ(2s − 1)` split by conductor into `ψ_K(f)f^{−2s}ζ_K(2s)` | **done 25 Nov 2026** | scripts/numerics/siegel_tower_gauss.py | see git log |
-| 5(b). Lean: the bijection behind the degree-two identity for `ℤ[i]` | not started | | |
+| 5(b). Lean: the bijection `(α, β) ↦ (α, αβ̄)`; `r_2(a b; b c) = #{α : Nα = a, α ∣ b + di} + #{α ∣ b − di}`; `Φ`; the link to `Siegel.repNumber` of `gaussLat` | **done 25 Nov 2026** | tau-track/TauTrack/S42/SiegelGauss.lean | see git log |
 | 5(c). Statement with source: `E₈ ⊕ E₈` and `D₁₆⁺` in degrees ≤ 3 and 4 | not started | | |
 | 6. Characters, Jacobi sums and Pham's polyhedron for the Fermat quartic | not started | | |
 | 7. Gluing: `NS ⊕ T ⊂ H²`, integral Hodge classes in `T ⊗ T`, the flux constant | not started | | |
@@ -1081,7 +1081,68 @@ Lean (stage 5(b)). Lattices of higher rank (`𝒪_K^m` with a Hermitian form), w
 not degenerate. The Koecher–Maass series with the functional equation of the theta series (only its
 Dirichlet series was used).
 
+## Stage 5(b): the degree-two identity for `ℤ[i]` in Lean (25 Nov 2026)
+
+`tau-track/TauTrack/S42/SiegelGauss.lean`. Builds (`lake build`, 21,347 jobs), no `sorry`, axioms
+`propext, Classical.choice, Quot.sound`. All results `[Lean]`.
+
+Search (25 Nov 2026). Mathlib's `GaussianInt` (`ℤ√−1`) supplies `Zsqrtd.norm_mul`, `norm_conj`,
+`re_star`, `im_star`, `GaussianInt.norm_eq_zero`, `toComplex_mul`, `toComplex_star`, `intCast_re`;
+`Complex.inner` gives `⟪w, z⟫ = Re(z·w̄)`; `Set.BijOn`, `Set.InjOn.ncard_image`,
+`Set.ncard_union_eq`. No representation-number results for binary forms by binary forms exist in
+Mathlib or TauCeti (§0.2). Our `Siegel/ThetaFourier.lean` defines `repNumber L T = #{x ∈ Lⁿ : gram(x) = T}`
+for any lattice in a real inner product space; `Siegel/ThetaCoeff.lean` identifies it with the Fourier
+coefficient for even unimodular `L`. `ℤ[i]` is unimodular but odd, so the link below is to `repNumber`.
+
+### Definitions
+- `pairSet a b c = {(α, β) ∈ ℤ[i]² : Nα = a, Re(αβ̄) = b, Nβ = c}`: the pairs with Gram matrix
+  `T = (a b; b c)`.
+- `divSet a b c = {(α, γ) : Nα = a, Re γ = b, Nγ = ac, α ∣ γ}`.
+- `divisorsOfNorm a γ = {α : Nα = a, α ∣ γ}`.
+- `pairDiv (α, β) = (α, αβ̄)`.
+
+### Results
+1. `bijOn_pairDiv`: for `a > 0`, **`(α, β) ↦ (α, αβ̄)` is a bijection `pairSet a b c → divSet a b c`.**
+   The inverse is `(α, γ) ↦ (α, conj(γ/α))`.
+2. `mem_gamma_iff`, `divSet_eq_empty`, `pairSet_eq_empty`: if `ac − b² = d²` then `Re γ = b`,
+   `Nγ = ac` holds exactly for `γ = b ± di`; if `ac − b²` is not a square there are no pairs.
+3. `ncard_pairSet`: **for `a > 0` and `ac − b² = d²` with `d > 0`,
+   `#pairSet a b c = #{α : Nα = a, α ∣ b + di} + #{α : Nα = a, α ∣ b − di}`**;
+   `ncard_pairSet_of_eq`: for `ac = b²`, one term with `γ = b`.
+4. `ncard_pairSet_zero`: Siegel's `Φ`: `#pairSet 0 0 c = #{β : Nβ = c}`, the coefficient `r_L(c)` of the
+   degree-one theta series.
+5. `repNumber_gaussLat`: **`Siegel.repNumber gaussLat (a b; b c) = #pairSet a b c`**: the count above is
+   the representation number of our Siegel library for the lattice `gaussLat ⊂ ℂ` of stage 3(b1).
+
+Together, 3 and 5 are the known input of S42 ("degree-two theta of `ℤ[i]` = Gaussian divisor counts"),
+now proved; until this stage it was asserted by script only (`s42_evidence.py`, part A, and stage 5(a))
+and listed as an open problem. The argument is elementary, and no novelty is claimed: it is the
+classical correspondence between pairs of vectors and their Hermitian product (§0.3 lists what was
+and was not found in print). Outline: `docs/PROOF-OUTLINES.md`, "S42 stage 5(b)".
+
+### Worked example: `T = (5 3; 3 5)`
+`ac − b² = 25 − 9 = 16 = 4²`, so `γ = 3 ± 4i`. The Gaussian integers of norm 5 are
+`±(2 ± i)`, `±(1 ± 2i)` (8 of them). `3 + 4i = (2 + i)²`; its divisors of norm 5 are the
+associates of `2 + i`: `2 + i, −1 + 2i, −2 − i, 1 − 2i` (4). Likewise `3 − 4i = (2 − i)²` has the 4
+associates of `2 − i`. So `r_2(5 3; 3 5) = 4 + 4 = 8`: the pairs are `(α, β)` with `β = conj(γ/α)`, for
+instance `α = 2 + i`, `γ = 3 + 4i`, `γ/α = 2 + i`, `β = 2 − i`: indeed `N(2 − i) = 5` and
+`Re((2 + i)(2 + i)) = Re(3 + 4i) = 3`. `[script]` agrees (`siegel_tower_gauss.py`, part A, checks every
+`T` with entries `≤ 25`).
+
+### Physical reading (analogy)
+`γ = αβ̄` is the complex form of the two-body data: `Re γ` is the inner product of the two vectors and
+`Im γ` the oriented area of the parallelogram they span (`±d`, the square root of the Gram
+determinant). The bijection says that a pair of lattice vectors is fixed by its first vector and this
+complex "interaction", provided the first vector divides it: a selection rule.
+
 ## Reusable components
+`tau-track/TauTrack/S42/SiegelGauss.lean` (stage 5(b)): `gaussInt_norm_eq`, `re_mul_star`,
+`finite_norm_eq` (finitely many Gaussian integers of a given norm), `pairSet`, `divSet`, `pairDiv`,
+`ne_zero_of_norm_pos`, `bijOn_pairDiv`, `mem_gamma_iff`, `divSet_eq_empty`, `pairSet_eq_empty`,
+`divisorsOfNorm`, `finite_divisorsOfNorm`, `divSet_eq_union`, `ncard_pairSet_eq_divSet`,
+`ncard_pairSet`, `ncard_pairSet_of_eq`, `pairSet_zero`, `ncard_pairSet_zero`, `coe_gaussIntEquiv`,
+`inner_gaussInt`, `repNumber_gaussLat`.
+
 `scripts/numerics/siegel_tower_gauss.py` (stage 5(a)): arithmetic in `ℤ[i]` and `ℤ[ρ]` as integer pairs
 (`mul`, `conj`, `norm`, `tr`, `bil`, `of_norm`, `divides`, `gammas`); `r2_formula` (degree-two
 coefficients by the divisor identity), `r2_brute`; `reduced(det)` (reduced binary forms), `eps`
@@ -1162,8 +1223,8 @@ around the cycles of two matchings) and an exact rank / inverse modulo `2⁶¹ �
   region argument for Hecke L-functions, or upstream (TauCeti `main`,
   `threeFourOne_re_neg_logDeriv_LSeries_nonneg`; riemann-hypothesis, `continuation_ne_zero_of_one_le_re`,
   statement only). The real point `s = 3` is done.
-- The Gaussian-divisor formula for the degree-two theta series of `ℤ[i]` is asserted by script only;
-  a proof (stage 5(b)) and a published statement are both outstanding.
+- The Gaussian-divisor formula for the degree-two theta series of `ℤ[i]`: proved in Lean in stage 5(b);
+  a published statement was not found (§0.3).
 - The Galois character `(142, 0, 42, 0)` and the point-count formula for `Y` are asserted by script
   only; no source found. Stage 8 derives them.
 - Rogers–Wan–Zucker's printed `L(η(4z)⁶, 1)` differs from ours by a factor 2; the published version

@@ -3396,3 +3396,27 @@ Statement. `Re θ₄(t) > 0` for every `t > 0` (`re_gaussTheta_four_pos`); `Re �
 
 Not proved. Non-vanishing at `3 + iτ`, `τ ≠ 0` `[S42 open problem]`.
 
+### S42 stage 5(b). The degree-two theta series of `ℤ[i]` counts divisors (`tau-track/TauTrack/S42/SiegelGauss.lean`, 25 Nov 2026)
+
+Statement. For `a > 0` and `ac − b² = d²`, `d > 0`: `#{(α, β) : Nα = a, Re(αβ̄) = b, Nβ = c} =
+#{α : Nα = a, α ∣ b + di} + #{α : Nα = a, α ∣ b − di}` (`ncard_pairSet`); this is
+`Siegel.repNumber gaussLat (a b; b c)` (`repNumber_gaussLat`).
+
+1. **Forward map** `(α, β) ↦ (α, αβ̄)`: `N(αβ̄) = NαNβ = ac` (`norm_mul`, `norm_conj`),
+   `Re(αβ̄) = b`, `α ∣ αβ̄`.
+2. **Injective**: `α ≠ 0` (norm `a > 0`), so `αβ̄ = αβ̄′` gives `β̄ = β̄′` (`mul_left_cancel₀`), then
+   `β = β′` (`star_injective`).
+3. **Surjective**: `γ = ακ`; take `β = κ̄`. `Nκ = c` from `a·Nκ = ac`, `a ≠ 0`.
+4. **The two `γ`**: `Nγ = (Re γ)² + (Im γ)²`, so `Re γ = b`, `Nγ = ac` iff `(Im γ)² = d²` iff
+   `Im γ = ±d` (`sq_eq_sq_iff_eq_or_eq_neg`).
+5. **Count**: `divSet` is the disjoint union of `{(α, b + di)}` and `{(α, b − di)}` over the divisors
+   (disjoint since `d ≠ −d`); both are finite (finitely many `α` of norm `a`: `|Re α|, |Im α| ≤ a`).
+   `ncard` of an image under an injective map, of a disjoint union, of an image under `InjOn`.
+6. **Gram matrix**: `⟪g, h⟫ = Re(h·ḡ) = Re(g·h̄)` for Gaussian integers (`Complex.inner`,
+   `toComplex_mul`, `toComplex_star`, `intCast_re`); `(Fin 2 → gaussLat) ≃ ℤ[i] × ℤ[i]`
+   (`finTwoArrowEquiv`, `gaussIntEquiv`), and `gram x = (a b; b c)` matches `pairSet` entry by entry
+   (`Equiv.subtypeEquiv`, `Nat.card_congr`).
+
+Not proved. The analogue for `ℤ[ρ]` (`[script]`, stage 5(a)). The Koecher–Maass identity of stage
+5(a) (`[script]`).
+
