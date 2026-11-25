@@ -5,7 +5,8 @@
 |---|---|---|---|
 | 1. Lines on X, NS as Galois rep | **done 24 Nov 2026** | scripts/numerics/fermat_quartic_ns.py | see git log |
 | 2a. Epstein zeta of any lattice: continuation, FE, residue (Lean) | **done 24 Nov 2026** | tau-track/TauTrack/S41/EpsteinFE.lean | see git log |
-| 2b. Instance ℤ[i] ↦ 4ζ(s)L(s, χ₋₄), residue π; scaled flux lattice | next | | |
+| 2b. Instance ℤ[i] ↦ 4ζ(s)L(s, χ₋₄) = 4ζ_{ℚ(i)}(s), covol 1, residue π (Lean) | **done 25 Nov 2026** | tau-track/TauTrack/S41/GaussianFlux.lean; reusable lemmas added to EpsteinFE.lean | see git log |
+| 2c. Scaling: Z_{aL}(s) = a^{−2s} Z_L(s) for a > 0, continuation; flux lattice with ½∫G∧G = c(c₁² + c₂²), residue π/c | next | | |
 | 3. Hecke characters of K | pending | | |
 | 4. Pole counting; T⊗T Euler factors | pending | | |
 | 5. Table 109 / 212 / 404 | pending | | |
@@ -13,6 +14,10 @@
 | 7. Rankin–Selberg statements | pending | | |
 
 ## Results so far
+- Stage 2b: for `L = σ(ℤ[i])` in the mixed space of `ℚ(i)`: `covol L = 1`,
+  `Z_L(s) = 4ζ(s)L(s, χ₋₄)` for every `s ≠ 1` (continuation; series identity for real `s > 1` from
+  Jacobi's count `tsum_sq_add_sq_rpow`), `= 4ζ_{ℚ(i)}(s)` for `Re s > 1`, residue `π` at `s = 1`. The 4
+  is the unit group `{±1, ±i}`. No `sorry`; axioms `propext, Classical.choice, Quot.sound`.
 - Stage 2a: the Epstein zeta function of every full lattice continues to `ℂ` with one simple pole at
   `n/2`, residue `π^{n/2}/(Γ(n/2) covol L)`, and `Λ_L(n/2 − s) = covol(L)⁻¹ Λ_{L^∨}(s)`. Lean lives in
   tau-track (it needs TauCeti), not in Workshop/ (Mathlib only). Builds with no `sorry`; axioms are
@@ -33,6 +38,12 @@
 - `epsteinCont L`, `epsteinCont_eq`, `differentiableAt_epsteinCont`: the continuation of `Z_L`,
   holomorphic off `n/2`.
 - `tendsto_epsteinCont_residue`: residue `π^{n/2}/(Γ(n/2) covol(L))` at `s = n/2`.
+- `eq_of_ofReal_gt`, `epsteinCont_eq_of_ofReal` (`EpsteinFE.lean`): identity theorem on `ℂ ∖ {c}`;
+  an identity for real `t > n/2` holds for the continuation everywhere off `n/2`.
+- `nrComplexPlaces_eq_one`, `mixedInner_self_eq_norm` (`EpsteinFE.lean`): in an imaginary quadratic
+  field (`IsTotallyComplex`, degree 2) the Euclidean length on the mixed space is the norm.
+- `gaussLattice`, `gaussEquiv`, `covolume_gaussLattice`, `epsteinCont_gaussLattice`,
+  `tendsto_epsteinCont_gaussLattice_residue` (`GaussianFlux.lean`): the `ℤ[i]` instance.
 - `fermat_quartic_ns.py`: exact `rank_and_basis`, `solve` over ℚ; Galois trace on a lattice spanned by
   permuted curves (trace of the permutation in a basis of the span) — reusable for any surface whose NS
   is spanned by Galois-permuted curves.
@@ -41,6 +52,15 @@
 - (none yet)
 
 ## Library searches
+- Stage 2b (25 Nov 2026). Mathlib: `mixedEmbedding.integerLattice` (instances `DiscreteTopology`,
+  `IsZLattice`), `covolume_integerLattice` (`2^{−r₂}√|d_K|`), `mixedEmbedding.norm_eq_norm`,
+  `Algebra.coe_norm_int`, `IsCyclotomicExtension.Rat.isTotallyComplex`, `IsTotallyComplex.finrank`,
+  `card_eq_nrRealPlaces_add_nrComplexPlaces`; TauCeti: `mixedInner_self_eq_sum`. No link between
+  `epsteinZeta` and `integerLattice` or Dedekind zeta in TauCeti (grep for `epsteinZeta`: only
+  `Theta/Epstein.lean`). Our tree: `gaussCoord_bijective`, `norm_gaussCoord`, `tsum_sq_add_sq_rpow`
+  (`Zeros/TwoSquares.lean`), `finrank_gaussian`, `discr_gaussian`, `dedekindZeta_gaussian`
+  (`Zeros/IdealCount.lean`), `chiFour_ne_one` (`Zeros/CatalanDerivative.lean`). CFSG, Stacks, Weil:
+  not relevant (no mixed-space lattices); not re-searched.
 - Stage 2 (24 Nov 2026). Already in our own tree: rank 2 is done (S22(b), S27(a)):
   `Zeros/TwoSquares.lean` (`∑′(c² + d²)^{−s} = 4ζ(s)L(s, χ₄)`, real `s > 1`), `Zeros/IdealCount.lean`
   (`E*(i, s) = 4ζ_{ℚ(i)}(s)`), `Zeros/EisensteinFE.lean`, `Zeros/EisensteinValues.lean` (`E*(i, s)`

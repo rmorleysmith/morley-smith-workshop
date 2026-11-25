@@ -3122,3 +3122,20 @@ lattice of rank `n` is one), `Z_L(s) = ∑′ ‖x‖^{−2s}` continues to `ℂ
 4. **Continuation and residue** (`epsteinCont`, `tendsto_epsteinCont_residue`): write
    `Z = π^s(Λ₀/Γ − 1/Γ(s+1) − ε/((k − s)Γ))`, entire except at `k = n/2` because `1/Γ` is entire;
    `(s − k)Z(s)` agrees off `k` with a continuous function whose value at `k` is `π^k ε/Γ(k)`.
+
+### S41 stage 2b. The Epstein zeta function of `ℤ[i]` (`tau-track/TauTrack/S41/GaussianFlux.lean`, 25 Nov 2026)
+
+Statement. For `K = ℚ(i)` and `L = σ(ℤ[i])` in the mixed space, `covol L = 1` and
+`Z_L(s) = ∑′_{(c,d)≠0} (c² + d²)^{−s} = 4ζ(s)L(s, χ₋₄) = 4ζ_{ℚ(i)}(s)`, the first equality for real
+`s > 1`, the second for every `s ≠ 1` (the continuation), the third for `Re s > 1`; the residue at `1` is `π`.
+
+1. **Length is norm** (`mixedInner_self_eq_norm`, reusable): an imaginary quadratic field has one
+   infinite place, complex (`IsTotallyComplex.finrank`), so `∑_w |x_w|² = ∏_w |x_w|^{mult w}`.
+2. **Coordinates** (`gaussEquiv`): `ℤ² ≃ 𝓞K ≃ L` from `gaussCoord_bijective` and the injective
+   `ℤ`-linear embedding; `‖σ(d + ci)‖² = |N(d + ci)| = c² + d²` (`norm_eq_norm`, `coe_norm_int`).
+3. **Series** (`epsteinZeta_gaussLattice`): move the sum to `ℝ`, drop the restriction `x ≠ 0` (the term
+   at `0` vanishes), reindex by `gaussEquiv`, then `tsum_sq_add_sq_rpow` (Jacobi's count).
+4. **Continuation** (`epsteinCont_gaussLattice`): the identity theorem on `ℂ ∖ {c}`
+   (`eq_of_ofReal_gt`, reusable) from agreement on real `t > 1`.
+5. **Constants** (`covolume_gaussLattice`, `tendsto_epsteinCont_gaussLattice_residue`): Mathlib's
+   `covol = 2^{−r₂}√|d_K| = ½ · 2`; the general residue `π^{n/2}/(Γ(n/2) covol)` at `n = 2` is `π`.

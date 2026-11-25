@@ -5,6 +5,9 @@ public import TauCeti.NumberTheory.LFunctions.Theta.Inversion
 public import TauCeti.NumberTheory.LFunctions.Theta.Decay
 public import Mathlib.NumberTheory.LSeries.AbstractFuncEq
 public import Mathlib.Analysis.SpecialFunctions.Gamma.Beta
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Complex.CauchyIntegral
+public import Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex
 import Mathlib.Tactic
 
 /-!
@@ -28,6 +31,9 @@ real of degree `n`). The Epstein zeta function is `Z_L(s) = ∑_{x ∈ L, x ≠ 
 * `tendsto_epsteinCont_residue`: **the residue of `Z_L` at `s = n/2` is
   `π^{n/2} / (Γ(n/2) covol(L))`**. In rank two this is `π / covol(L)`: the number of lattice
   points with `‖x‖² ≤ X` is `πX/covol(L) + o(X)`, and the residue is that area constant.
+* `eq_of_ofReal_gt`, `epsteinCont_eq_of_ofReal`: an identity for real `t > n/2` holds for the
+  continuation at every `s ≠ n/2` (identity theorem).
+* `mixedInner_self_eq_norm`: in an imaginary quadratic field `‖x‖² = N(x)` on the mixed space.
 
 The rank-two case with `L = ℤ z + ℤ` and `‖c z + d‖² = |c z + d|²/y` is the real-analytic
 Eisenstein series of `Zeros/EisensteinFE.lean`; this file is the same argument (Riemann's second
@@ -239,5 +245,66 @@ theorem tendsto_epsteinCont_residue :
       mul_inv_cancel₀ hsk]
   simp only [h, epsteinCont]
   linear_combination ((π : ℂ) ^ s * (ZLattice.covolume L : ℂ)⁻¹ * (Gamma s)⁻¹) * e
+
+/-! ## Identities by continuation -/
+
+/-- **An identity for real `t > c` extends to every `s ≠ c`**, for two functions holomorphic
+off `c` (the identity theorem on the connected set `ℂ ∖ {c}`). -/
+theorem eq_of_ofReal_gt {c : ℝ} {f F : ℂ → ℂ} (hf : DifferentiableOn ℂ f {(c : ℂ)}ᶜ)
+    (hF : DifferentiableOn ℂ F {(c : ℂ)}ᶜ) (h : ∀ t : ℝ, c < t → f t = F t) {s : ℂ}
+    (hs : s ≠ c) : f s = F s := by
+  have hopen : IsOpen ({(c : ℂ)}ᶜ : Set ℂ) := isOpen_compl_singleton
+  have hconn : IsPreconnected ({(c : ℂ)}ᶜ : Set ℂ) :=
+    (isConnected_compl_singleton_of_one_lt_rank (by simp) _).isPreconnected
+  have hc1 : ((c + 1 : ℝ) : ℂ) ∈ ({(c : ℂ)}ᶜ : Set ℂ) := fun hmem ↦ by
+    have := ofReal_injective (mem_singleton_iff.mp hmem)
+    linarith
+  have hfreq : ∃ᶠ w in 𝓝[≠] ((c + 1 : ℝ) : ℂ), f w = F w := by
+    have htend0 : Tendsto (fun t : ℝ ↦ (t : ℂ)) (𝓝[>] (c + 1)) (𝓝 ((c + 1 : ℝ) : ℂ)) :=
+      (continuous_ofReal.tendsto _).mono_left nhdsWithin_le_nhds
+    have htend : Tendsto (fun t : ℝ ↦ (t : ℂ)) (𝓝[>] (c + 1)) (𝓝[≠] ((c + 1 : ℝ) : ℂ)) := by
+      refine tendsto_nhdsWithin_of_tendsto_nhds_of_eventually_within _ htend0 ?_
+      filter_upwards [self_mem_nhdsWithin] with t ht
+      have ht' : c + 1 < t := ht
+      intro hmem
+      have := ofReal_injective (mem_singleton_iff.mp hmem)
+      linarith
+    have hev : ∀ᶠ t : ℝ in 𝓝[>] (c + 1), f t = F t := by
+      filter_upwards [self_mem_nhdsWithin] with t ht
+      have ht' : c + 1 < t := ht
+      exact h t (by linarith)
+    exact htend.frequently hev.frequently
+  exact (hf.analyticOnNhd hopen).eqOn_of_preconnected_of_frequently_eq (hF.analyticOnNhd hopen)
+    hconn hc1 hfreq hs
+
+/-- **Identities for `Z_L` by continuation**: a function holomorphic off `n/2` that agrees with
+`Z_L` for real `t > n/2` agrees with its continuation everywhere off `n/2`. -/
+theorem epsteinCont_eq_of_ofReal {F : ℂ → ℂ} (hF : DifferentiableOn ℂ F {(halfRank K : ℂ)}ᶜ)
+    (h : ∀ t : ℝ, halfRank K < t → epsteinCont L t = F t) {s : ℂ} (hs : s ≠ halfRank K) :
+    epsteinCont L s = F s :=
+  eq_of_ofReal_gt (fun _ hw ↦ (differentiableAt_epsteinCont L hw).differentiableWithinAt) hF h hs
+
+/-! ## Imaginary quadratic fields -/
+
+omit [DiscreteTopology L] [IsZLattice ℝ L] in
+/-- An imaginary quadratic field has exactly one infinite place, and it is complex. -/
+theorem nrComplexPlaces_eq_one [IsTotallyComplex K] (h2 : Module.finrank ℚ K = 2) :
+    nrComplexPlaces K = 1 := by
+  have h := IsTotallyComplex.finrank (K := K)
+  omega
+
+/-- **In an imaginary quadratic field `‖x‖² = N(x)`** on the whole mixed space: the single
+complex place is counted once in the Euclidean form and twice in the norm. -/
+theorem mixedInner_self_eq_norm [IsTotallyComplex K] (h2 : Module.finrank ℚ K = 2)
+    (x : mixedSpace K) : mixedInner K x x = mixedEmbedding.norm x := by
+  have hcard : Fintype.card (InfinitePlace K) = 1 := by
+    rw [card_eq_nrRealPlaces_add_nrComplexPlaces, IsTotallyComplex.nrRealPlaces_eq_zero,
+      nrComplexPlaces_eq_one h2]
+  obtain ⟨w₀, hw₀⟩ := Fintype.card_eq_one_iff.mp hcard
+  have hu : (Finset.univ : Finset (InfinitePlace K)) = {w₀} := by
+    ext w
+    simp [hw₀ w]
+  rw [mixedInner_self_eq_sum, mixedEmbedding.norm_apply, hu, Finset.sum_singleton,
+    Finset.prod_singleton, (IsTotallyComplex.isComplex w₀).mult_eq_two]
 
 end TauTrack.S41
