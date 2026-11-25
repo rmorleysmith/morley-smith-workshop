@@ -8,6 +8,21 @@ a *separating* pinch of a genus-g curve lands on a product of lower-genus Jacobi
 curves are the deepest such points, where S44 stage 3 proved the Schottky form vanishes. Genus 1 has only the
 *non-separating* pinch, which runs to the cusp; S45 studies that case completely.
 
+**Key fact: the split** (owner, 25 Nov 2026, late; full text at the top of `S43-PROGRESS.md` and
+`S44-PROGRESS.md`). On a direct sum `A ⊕ B`:
+- theta sees only the diagonal blocks;
+- Hodge classes live in the cross terms `Hom(A, B)`;
+- the coupling `Z₁₂` joins the two.
+
+**Its S45 face is Chen's product rule.** On a boundary stratum `∏ M_i`, reached through separating nodes, a point
+is `sys_T`-critical iff each factor is critical, and the indices add (stage 0(b), `[source, S]`). The smoothed
+systole, like theta, sees only the blocks.
+
+Stage 5 relates the separating pinch to it. Block sums are where separating nodes land, and
+`J(A ⊕ B) = J(A)·Θ_{D₁₆⁺}(B)` when `B` has genus `≤ 3`: `[hand]`, Lean planned for 5(b). The converse, that a
+block of genus `≥ 4` keeps `J ≠ 0`, is numerical at random points only. The non-separating pinch runs to the
+cusp (the Φ operator).
+
 **Motif line.** "Up to 3 / at 4" does not apply in genus 1. S45 fills the "boundary" row of S44's table: the
 pinching that produces products and the cusp, seen in its simplest case.
 

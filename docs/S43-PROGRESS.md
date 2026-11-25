@@ -9,6 +9,28 @@ run. `[source, P]` the paper's own text or abstract was read; `[source, S]` a la
 `[memory]` from memory, not yet checked. `[hand]` computed by hand in the notes, to be asserted. No
 statement here claims novelty or progress on the Hodge conjecture.
 
+## Key fact: the split (theta sees the blocks, Hodge lives off the diagonal)
+Owner's flagged key fact, 25 Nov 2026 (late), alongside "Four curves give everything". On a direct sum
+`A ⊕ B` (a block-diagonal period matrix `diag(Z₁, Z₂)`, a product of abelian varieties):
+- **Theta sees only the blocks.** `Θ_{A⊕B} = Θ_A Θ_B` (`siegelTheta_fromBlocks`, `[Lean]`), so the Schottky form
+  obeys `J(A ⊕ B) = J(A)·Θ_{D₁₆⁺}(B)` whenever `B` has genus `≤ 3` (`[hand]`; checked numerically to relative
+  error `1.6·10⁻¹³`, `[script, scratch]`). `J` vanishes on a sum iff every block has genus `≤ 3`, and a block of
+  genus `≥ 4` carries its own `J/f₄²` unchanged up the ladder (`9.667·10⁻³` at genus 4, again at 4+1, 4+2,
+  4+1+1; `[script, scratch]`, 25 Nov 2026).
+- **Hodge lives in the cross terms.** `H(A × B) = H(A) ⊗ H(B)` (Künneth); the exotic Hodge classes of a product
+  come from correlations between blocks, `Hom(A, B)`: the diagonal `Δ` and graph `Γ_i` of the four-curve fact
+  are exactly such cross-term classes.
+- **The coupling joins them.** The off-diagonal block `Z₁₂` is the period-matrix form of `Hom(A, B)`; the order
+  to which `J` switches on in `Z₁₂` at a product point is the open test (expected second order, `[hand]`, untested;
+  a candidate source for S44's second-order vanishing at hyperelliptic Jacobians).
+- **The two rings** (June corpus, `hsln_two_rings.py`; IDEAS-LOG 13 Nov): the Cauchy ring (q-series products)
+  is the theta side, multiplying over blocks; the Dirichlet/Hecke ring acts by `V_d`, `T_n`, whose
+  correspondences are graphs of isogenies, i.e. cross-term Hodge classes. "`T_n` is not `M_*`-linear" is the
+  split seen on modular forms (`[hand]`, a parallel).
+Strings: (1) order of `J` in `Z₁₂` at products; (2) `E_i⁴` as the crossing of the Jacobian closure, the Weil
+family and the product stratum; (3) genus 6, 3+3: `J = 0` on products of threefolds, Hodge on the sixfolds via
+`Hom(H³(A), H³(B))` (literature to check).
+
 ## Key fact: four curves give everything
 On `E_i × E_i` the classes of four elliptic curves, **`E × 0`, `0 × E`, the diagonal `Δ` and the graph `Γ_i`
 of multiplication by `i`**, span the whole rank-4 lattice of Hodge classes in degree 2 **over `ℤ`** (stage 2,
