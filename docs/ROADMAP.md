@@ -26,7 +26,8 @@ the other cusp. Ramanujan's `τ(n) ≡ σ₁₁(n) (mod 691)` is the level-one c
   dimension formula, `E_k` q-expansions, Δ, norm and trace maps between levels, Dedekind η
   (definition, no transformation law).
 - **[TauCeti](https://github.com/TauCetiProject/TauCeti)** (Lean FRO and Mathlib Initiative;
-  Apache-2.0; AI-written, human roadmaps; tracks Mathlib master, Lean v4.36.0-rc1):
+  Apache-2.0; AI-written, human roadmaps; tracks Mathlib master; `tau-track` pins it at `main`
+  `522d48f`, Lean v4.37.0-rc1, since 25 Nov 2026, before that at `83769e4`):
   Hecke operators T_p at every level, with the coefficient recurrence
   `a_m(T_p f) = a_{pm}(f) + χ(p) p^{k−1} a_{m/p}(f)` (`HeckeSlash/Recurrence.lean`); Δ as a full
   Hecke eigenform with multiplicative τ and the prime-power recurrence, i.e. Mordell's theorem

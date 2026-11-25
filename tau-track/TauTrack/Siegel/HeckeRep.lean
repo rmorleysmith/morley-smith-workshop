@@ -114,14 +114,14 @@ theorem mk_heckeRep_injective {p : ℕ} [NeZero p] (hp : p.Prime) :
     · have e1 := c3 0 0
       have e2 := c3 0 1
       have e3 := c3 1 1
-      simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two] at e1 e2 e3
+      simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail, Function.swap] at e1 e2 e3
       rw [fin_eq_of_dvd_sub e1, fin_eq_of_dvd_sub e2, fin_eq_of_dvd_sub e3]
     · exact absurd (by simpa [Matrix.mul_apply, Fin.sum_univ_two] using c2 1 1) hp1
     · exact absurd (by simpa [Matrix.mul_apply, Fin.sum_univ_two] using c2 0 0) hp1
     · exact absurd (by simpa [Matrix.mul_apply, Fin.sum_univ_two] using c2 0 0) hp1
     · exact absurd (by simpa [Matrix.mul_apply, Fin.sum_univ_two] using c1 1 1) hp1
     · have e1 := c3 0 0
-      simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two] at e1
+      simp [Matrix.vecMul, dotProduct, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail, Function.swap] at e1
       rw [fin_eq_of_dvd_sub e1]
     · exact absurd (by simpa [Matrix.mul_apply, Fin.sum_univ_two] using c1 1 1) hp1
     · exact absurd (by simpa [Matrix.mul_apply, Fin.sum_univ_two] using c2 1 1) hp1
@@ -129,7 +129,7 @@ theorem mk_heckeRep_injective {p : ℕ} [NeZero p] (hp : p.Prime) :
     · exact absurd (by simpa [Matrix.mul_apply, Fin.sum_univ_two] using c1 0 0) hp1
     · have e1 := c1 1 0
       have e2 := c3 1 1
-      simp [Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_two] at e1 e2
+      simp [Matrix.mul_apply, Matrix.vecMul, dotProduct, Fin.sum_univ_two, Matrix.vecHead, Matrix.vecTail, Function.swap] at e1 e2
       have hb : b = b' := (fin_eq_of_dvd_sub (by rw [sub_eq_neg_add]; exact e1)).symm
       rw [hb, fin_eq_of_dvd_sub e2]
   exact fun x y h => key x y h

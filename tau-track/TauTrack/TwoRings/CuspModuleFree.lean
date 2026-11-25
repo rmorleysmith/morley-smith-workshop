@@ -1,7 +1,7 @@
 module
 
 public import TauTrack.TwoRings.CuspModule
-public import TauCeti.NumberTheory.ModularForms.LevelOne.GradedRing
+public import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
 import Mathlib.Tactic
 
 /-!

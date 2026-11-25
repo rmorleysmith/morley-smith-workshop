@@ -1,5 +1,6 @@
 module
 
+public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 public import TauCeti.NumberTheory.ModularForms.EichlerIntegral.Transformation
 import TauCeti.NumberTheory.ModularForms.Cusps.Basic
 import TauCeti.NumberTheory.ModularForms.Cusps.ModularGroup
@@ -315,7 +316,7 @@ theorem hasDerivAt_eichlerFunctional [CuspFormClass F Γ k] (f : F) (hh : 0 < h)
 
 /-- A level-one cusp form is invariant under `SL(2, ℤ)`. -/
 theorem slash_SL_eq {k : ℤ} (f : CuspForm 𝒮ℒ k) (γ : SL(2, ℤ)) : ⇑f ∣[k] γ = ⇑f := by
-  rw [ModularForm.SL_slash, TauCeti.Matrix.SpecialLinearGroup.coe_GL_eq_mapGL,
+  rw [ModularForm.SL_slash, Matrix.SpecialLinearGroup.coe_GL_eq_mapGL,
     SlashInvariantFormClass.slash_action_eq f _ (MonoidHom.mem_range.mpr ⟨γ, rfl⟩)]
 
 /-- **The transformation law of `𝓡_f`.** For a level-one cusp form `f` of weight `w + 2`,
@@ -332,7 +333,7 @@ theorem eichlerFunctional_binaryFormRep {k : ℤ} (hk : k = w + 2) (f : CuspForm
     rw [periodIntegrand_slash_mapGL hk, slash_SL_eq]
   have hsmul : (Matrix.GeneralLinearGroup.map (algebraMap ℚ ℝ) (mapGL ℚ γ) • z : ℍ) = γ • z := by
     rw [Matrix.SpecialLinearGroup.map_mapGL,
-      ← TauCeti.Matrix.SpecialLinearGroup.coe_GL_eq_mapGL, ← ModularGroup.sl_moeb]
+      ← Matrix.SpecialLinearGroup.coe_GL_eq_mapGL, ← ModularGroup.sl_moeb]
   have hh : (0 : ℝ) < 1 := one_pos
   have hΓ : (1 : ℝ) ∈ (𝒮ℒ).strictPeriods := one_mem_strictPeriods_SL
   have key := integral_Ioi_slash_eq_add_cuspIntegral

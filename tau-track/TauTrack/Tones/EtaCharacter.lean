@@ -4,7 +4,7 @@ public import Mathlib.NumberTheory.ModularForms.DedekindEta
 public import Mathlib.NumberTheory.ModularForms.SlashActions
 public import Mathlib.LinearAlgebra.Matrix.FixedDetMatrices
 public import Mathlib.RingTheory.RootsOfUnity.Complex
-public import TauCeti.NumberTheory.ModularForms.DedekindEta
+public import TauCeti.NumberTheory.ModularForms.DedekindEta.Basic
 import Mathlib.Tactic
 
 /-!

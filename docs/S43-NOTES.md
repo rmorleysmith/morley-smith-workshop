@@ -221,7 +221,7 @@ and show exactly where it stops; that is the plan of S43.
   TauCeti's `TensorProduct` and `Semisimple` to make Künneth and the decomposition into simple pieces
   functorial; Shioda's criterion by `decide` for small `m`.
 - **The TauCeti pin.** `main` has the Mumford–Tate group and Chow groups, which stages 1 and 6 could use.
-  Moving the pin from `83769e4` is the owner's decision (still open from S42).
+  The owner moved the pin from `83769e4` to `main` (`522d48f`, Lean v4.37.0-rc1) on 25 Nov 2026, before S43.
 - **Scripts.** Hodge characters and decomposability for `m ≤ 24`; periods of linear cycles; the Weil-type
   Hodge structure on an abelian fourfold; the Jacobian ring at the Fermat point; `r₃(n) = 12H(4n)`.
 - **Reading, in order.** Voisin's 2026 post (the status, for a general reader); Lewis, *A Survey of the

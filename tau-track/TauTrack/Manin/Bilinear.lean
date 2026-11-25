@@ -80,7 +80,7 @@ noncomputable def tr (A : SL(2, ℤ)) : CuspForm (conjGroup Γ A) 2 :=
 omit [Γ.FiniteIndex] in
 theorem coe_tr (A : SL(2, ℤ)) : ⇑(tr f A) = ⇑f ∣[(2 : ℤ)] A := by
   rw [tr, CuspForm.coe_translate, ModularForm.SL_slash,
-    TauCeti.Matrix.SpecialLinearGroup.coe_GL_eq_mapGL]
+    Matrix.SpecialLinearGroup.coe_GL_eq_mapGL]
 
 /-- A width of `A⁻¹ Γ A` at `i∞`. -/
 noncomputable def wd (A : SL(2, ℤ)) : ℝ := (conjGroup Γ A).strictWidthInfty
@@ -171,7 +171,7 @@ noncomputable def m (q : SL(2, ℤ) ⧸ Γ.withCenter) : ℂ := cuspIntegral (h 
 
 theorem m_eq (q : SL(2, ℤ) ⧸ Γ.withCenter) :
     m f q = cuspIntegral f (mapGL ℚ (rep q) • 𝟎) (mapGL ℚ (rep q) • ∞) := by
-  rw [m, h_eq, ModularForm.SL_slash, TauCeti.Matrix.SpecialLinearGroup.coe_GL_eq_mapGL,
+  rw [m, h_eq, ModularForm.SL_slash, Matrix.SpecialLinearGroup.coe_GL_eq_mapGL,
     ← ModularForm.rat_slash_mapGL, cuspIntegral_slash _ (det_mapGL_pos _)]
 
 theorem hasDerivAt_Ψ (q : SL(2, ℤ) ⧸ Γ.withCenter) {z : ℂ} (hz : 0 < z.im) :
@@ -221,7 +221,7 @@ theorem mapGL_S_smul_infty' : mapGL ℚ S • (∞ : OnePoint ℚ) = 𝟎 := by
 
 /-- **The two-term relation**: `m(S⁻¹q) = −m(q)`. -/
 theorem m_S_inv_smul (q : SL(2, ℤ) ⧸ Γ.withCenter) : m f (S⁻¹ • q) = -m f q := by
-  rw [m, h_inv_smul, ModularForm.SL_slash, TauCeti.Matrix.SpecialLinearGroup.coe_GL_eq_mapGL,
+  rw [m, h_inv_smul, ModularForm.SL_slash, Matrix.SpecialLinearGroup.coe_GL_eq_mapGL,
     ← ModularForm.rat_slash_mapGL, cuspIntegral_slash _ (det_mapGL_pos _),
     mapGL_S_smul_zero, mapGL_S_smul_infty', cuspIntegral_symm, m]
 

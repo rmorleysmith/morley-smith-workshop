@@ -109,7 +109,7 @@ theorem isBoundedAtImInfty_eichlerIntegral_slash (f : CuspForm (Γ.map (mapGL �
   let f' := _root_.CuspForm.translate f (mapGL ℝ σ)
   have hf' : ⇑f' = ⇑f ∣[(2 : ℤ)] σ := by
     rw [CuspForm.coe_translate, ModularForm.SL_slash,
-      TauCeti.Matrix.SpecialLinearGroup.coe_GL_eq_mapGL]
+      Matrix.SpecialLinearGroup.coe_GL_eq_mapGL]
   have hE : (eichlerIntegral h 1 f ∣[(0 : ℤ)] σ) = fun τ ↦
       eichlerIntegral Γ'.strictWidthInfty 1 f' τ +
         2 * π * I * cuspIntegral f' (mapGL ℚ σ⁻¹ • ∞) ∞ := by
@@ -168,7 +168,7 @@ theorem CuspForm.eq_zero_of_periods_mem_zmultiples (f : CuspForm (Γ.map (mapGL 
     toFun := φ
     slash_action_eq' := by
       rintro γ ⟨σ, hσ, rfl⟩
-      rw [← TauCeti.Matrix.SpecialLinearGroup.coe_GL_eq_mapGL, ← ModularForm.SL_slash]
+      rw [← Matrix.SpecialLinearGroup.coe_GL_eq_mapGL, ← ModularForm.SL_slash]
       funext τ
       rw [slash_zero_apply]
       exact hφinv σ hσ τ

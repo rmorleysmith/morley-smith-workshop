@@ -171,7 +171,8 @@ re-read by me on `main`.
   would bring `CompletedPartialZeta`, `Theta/Harmonic`, `JacobiSum/Diagonal`, the Nikulin overlattice
   theorem, `CMType` and `MumfordTate`. The cost is a toolchain change (v4.36.0-rc2 → v4.37.0-rc1) and a
   rebuild and repair of all of tau-track against about 18,000 changed upstream files. The loop stays
-  on the present pin.
+  on the present pin. **Taken by the owner, 25 Nov 2026 (after S42):** the pin moved to TauCeti `main`
+  at `522d48f` (Lean v4.37.0-rc1); the S42 entries below describe the work as done on `83769e4`.
 
 ## Stage 1(a): ideal classes as lattices (script, 25 Nov 2026)
 

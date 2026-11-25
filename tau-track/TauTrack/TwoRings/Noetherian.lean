@@ -1,6 +1,6 @@
 module
 
-public import TauCeti.NumberTheory.ModularForms.LevelOne.GradedRing
+public import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
 public import Mathlib.RingTheory.Polynomial.Basic
 public import Mathlib.RingTheory.PowerSeries.Inverse
 
@@ -8,7 +8,7 @@ public import Mathlib.RingTheory.PowerSeries.Inverse
 # Noetherian rings on the modular side
 
 * `isNoetherianRing_levelOne`: the graded ring `⨁_k M_k(SL(2, ℤ))` of level-one modular forms is
-  Noetherian. It is the polynomial ring `ℂ[E₄, E₆]` (TauCeti's `mvPolynomialEquivModularForms`),
+  Noetherian. It is the polynomial ring `ℂ[E₄, E₆]` (Mathlib's `ModularForm.mvPolynomialEquiv`),
   and polynomial rings in finitely many variables over a field are Noetherian (Hilbert's basis
   theorem, in Mathlib).
 * `isNoetherianRing_powerSeries`: Ring A, the ring `ℂ⟦q⟧` of `q`-series, is Noetherian.
@@ -26,7 +26,7 @@ namespace TauTrack.TwoRings
 /-- **The graded ring of level-one modular forms is Noetherian.** -/
 theorem isNoetherianRing_levelOne : IsNoetherianRing (DirectSum ℤ (ModularForm 𝒮ℒ)) :=
   isNoetherianRing_of_ringEquiv (MvPolynomial (Fin 2) ℂ)
-    TauCeti.ModularForm.mvPolynomialEquivModularForms.toRingEquiv
+    ModularForm.mvPolynomialEquiv.toRingEquiv
 
 /-- The ring of `q`-series over a field is Noetherian. -/
 theorem isNoetherianRing_powerSeries (K : Type*) [Field K] : IsNoetherianRing (PowerSeries K) :=

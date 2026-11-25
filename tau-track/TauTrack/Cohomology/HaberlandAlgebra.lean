@@ -72,9 +72,7 @@ theorem pairing_sl (γ : SL(2, ℤ)) (P Q : homogeneousSubmodule (Fin 2) K w) :
   invariantPairing_SL γ P Q
 
 theorem S_mul_S_SL : (S * S : SL(2, ℤ)) = -1 :=
-  Subtype.ext <| by
-    rw [Matrix.SpecialLinearGroup.coe_mul, ModularGroup.S_mul_S_eq,
-      Matrix.SpecialLinearGroup.coe_neg, Matrix.SpecialLinearGroup.coe_one]
+  ModularGroup.S_mul_S_eq
 
 omit [CharZero K] in
 theorem sl_S_S (hw : Even w) (P : homogeneousSubmodule (Fin 2) K w) :

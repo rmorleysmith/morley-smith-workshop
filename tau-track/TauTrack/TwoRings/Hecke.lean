@@ -107,10 +107,10 @@ theorem qExpansion_heckeTLevelOne_prime (k : ℤ) {p : ℕ} (hp : p.Prime) (f : 
 open scoped ArithmeticFunction.sigma in
 /-- **The Eisenstein series are common eigenvectors of the weight-`k` operators**, and the
 eigenvalue `σ_{k−1}(n)` is the same arithmetic function that gives their coefficients. -/
-theorem heckeSeries_qExpansion_E {k : ℕ} (hk : 3 ≤ k) (hk2 : Even k) (n : ℕ) [NeZero n] :
+theorem heckeSeries_qExpansion_E {k : ℕ} (hk : 3 ≤ k) (n : ℕ) [NeZero n] :
     heckeSeries k n (qExpansion 1 (ModularForm.E hk)) =
       (σ (k - 1) n : ℂ) • qExpansion 1 (ModularForm.E hk) := by
-  rw [← qExpansion_heckeTLevelOne, TauCeti.heckeTLevelOne_E hk hk2 n]
+  rw [← qExpansion_heckeTLevelOne, TauCeti.heckeTLevelOne_E hk n]
   exact ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL _ (ModularForm.E hk)
 
 end TauTrack.TwoRings

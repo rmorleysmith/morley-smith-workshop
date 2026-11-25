@@ -98,7 +98,7 @@ theorem Psi_S (hk : k = w + 2) (hw : Even w) (f : CuspForm 𝒮ℒ k) (z : ℍ) 
     (eichlerForm w f z - (periodPolynomial hk f : homogeneousSubmodule (Fin 2) ℂ w)).2
   have hneg : (z : ℂ) * -(z : ℂ)⁻¹ = -1 := by
     rw [mul_neg, mul_inv_cancel₀ hz]
-  rw [Psi, eichlerForm_S hk hw, eval_sl_S, hv, hQ.eval_smul, smul_eq_mul, ← mul_assoc,
+  rw [Psi, eichlerForm_S hk hw, eval_sl_S, hv, hQ.eval_smul, ← mul_assoc,
     ← mul_pow, hneg, hw.neg_one_pow, one_mul, Psi, Submodule.coe_sub, map_sub]
 
 /-! ## The boundary form -/

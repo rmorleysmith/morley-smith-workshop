@@ -191,7 +191,7 @@ local notation "𝟎" => ((0 : ℚ) : OnePoint ℚ)
 theorem cuspIntegral_zero_infty_sum {ι : Type*} (s : Finset ι) {G : ι → ℍ → ℂ}
     (hG : ∀ i ∈ s, IntegrableOn (resToImagAxis (G i)) (Ioi 0)) :
     cuspIntegral (∑ i ∈ s, G i) 𝟎 ∞ = ∑ i ∈ s, cuspIntegral (G i) 𝟎 ∞ := by
-  have h := cuspIntegral_sum s (F := G) (g := 1) (by simp) (fun i hi ↦ by simpa using hG i hi)
+  have h := cuspIntegral_sum s (F := G) (g := 1) (fun i hi ↦ by simpa using hG i hi)
   simpa using h
 
 /-- The `p + 1` Hecke representatives: `diag(p, 1)` and `(1 b; 0 p)` for `b < p`. -/

@@ -5,7 +5,7 @@ public import TauCeti.NumberTheory.NumberField.Quadratic.DedekindZeta
 public import TauCeti.NumberTheory.NumberField.Cyclotomic.Four.Basic
 public import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Values
 public import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
-public import TauCeti.NumberTheory.LSeries.ZetaMul
+public import TauCeti.NumberTheory.LSeries.Zeta.Mul
 public import TauCeti.NumberTheory.NumberField.Quadratic.Units
 import Mathlib.Tactic
 
