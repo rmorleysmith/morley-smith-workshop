@@ -86,6 +86,13 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S44 stage 5: Weil-type Jacobians `y² = x·h(x²)` (25 Nov 2026, `scripts/numerics/weil_jacobian.py`)
+
+Standard library, about 7 s, asserting; imports `genus4_jacobian.py`, `schottky_theta.py`, `weil_classes.py`. Record: `docs/S44-PROGRESS.md`, "Stage 5".
+- `σ_*γ_j = (−1)^{j+1}γ_{7−j}` from period ratios (`10⁻¹²`); `M` integral symplectic, `M² = −1`, `[M, J_Z] = 10⁻¹⁵`; signature `(2, 2)`.
+- `Re H` of signature `(4, 4)`; `det H = 1` (a norm): same discriminant class as S43 stage 6's family.
+- Hyperelliptic (10 vanishing thetas), `|J|/|f₄²| = 2.3·10⁻¹⁶`; at `E_i⁴` `1.4·10⁻¹⁵`; at three Cayley points `5.7·10⁻⁷, 7.3·10⁻³, 2.3·10⁻³` (reduction-invariant).
+
 ## S44 stage 4: a genus-4 hyperelliptic Jacobian, numerically (25 Nov 2026, `scripts/numerics/genus4_jacobian.py`)
 
 Standard library, about 23 s, asserting; imports `schottky_theta.py`. Record: `docs/S44-PROGRESS.md`, "Stage 4".

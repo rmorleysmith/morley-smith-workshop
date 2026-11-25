@@ -19,7 +19,7 @@ novelty or progress on the Schottky problem or the Hodge conjecture.
 | 2. The formula evaluated: theta constants, `J⁽ᵍ⁾` for `g ≤ 5` | **done 25 Nov 2026** | `schottky_theta.py` | see git log |
 | 3. The product principle in Lean | **done 25 Nov 2026** | `S44/ProductPrinciple.lean` | see git log |
 | 4. A genus-4 Jacobian, numerically | **done 25 Nov 2026** | `genus4_jacobian.py` | see git log |
-| 5. Weil-type Jacobians `y² = x·h(x²)` | not started | | |
+| 5. Weil-type Jacobians `y² = x·h(x²)` | **done 25 Nov 2026** | `weil_jacobian.py` | see git log |
 | 6. What the curve gives | not started | | |
 | 7. After four | not started | | |
 | 8. Physical reading and synthesis | not started | | |
@@ -364,6 +364,64 @@ at second order.
 products of stage 3 are the boundary of the Jacobian locus; this stage is a point in its interior (on its
 hyperelliptic part, where it turns out to be singular).
 
+## Stage 5: Weil-type Jacobians (script, 25 Nov 2026)
+
+`scripts/numerics/weil_jacobian.py`: standard library, about 7 s, exits 0 (imports `genus4_jacobian.py`,
+`schottky_theta.py`, `weil_classes.py`). No Lean: TauCeti has the basis `xᵏ dx/y` of regular differentials of a
+hyperelliptic function field, but no action of an automorphism on differentials; the signature count is kept as a
+script (and is a one-line computation by hand).
+
+### Definitions
+- **The curve** `C: y² = x·h(x²)`, `h(t) = (t − a₁²)⋯(t − a₄²)`, here `a = (0.6, 1.3, 2.1, 3.2)`: branch points `0, ±a_j, ∞`,
+  genus 4. **The automorphism** `σ(x, y) = (−x, iy)` (it maps the curve to itself since `(iy)² = −x·h(x²)`).
+  `σ²(x, y) = (x, −y)` is the hyperelliptic involution, which acts by `−1` on `H₁`. On differentials
+  `σ*(xᵏ dx/y) = (−x)ᵏ(−dx)/(iy) = (−1)ᵏ i·xᵏ dx/y`: eigenvalues `i, −i, i, −i` `[hand]`.
+- **Weil type**: `M = σ_*` makes `H₁(C, ℤ) = ℤ⁸` a `ℤ[i]`-module; `H(x, y) = E(x, My) + iE(x, y)` (`E` the intersection
+  form) is hermitian (conjugate-linear in `x`, linear in `y`). Signature `(p, q)`: `p = dim{M = i} ∩ H^{1,0}`.
+- **The meeting** `[hand]`: the curves `y² = x·h(x²)` form a 3-dimensional family (4 coefficients of `h`, minus the
+  scaling `x ↦ λx`). The Weil family has dimension 4 and the Jacobians are a hypersurface (9 in 10), so `4 + 9 − 10 = 3`
+  is the expected dimension of their meeting. By the Torelli criterion (stage 0(b)) the Jacobians in a Weil family
+  with `ℚ(i)` acting through automorphisms are of this kind.
+
+### Results `[script]`
+A. **`σ` on cycles, from the periods**: `σ_*γ_j = (−1)^{j+1}γ_{7−j}`. For each `j` the four ratios
+   `(−1)ᵏi·P_k(γ_j)/P_k(γ_{7−j})` agree and equal `(−1)^{j+1}` to `10⁻¹²`; no cycle bookkeeping by hand.
+B. In the symplectic basis `σ_*` is an **integral matrix `M` with `MᵀJ_symp M = J_symp`, `M² = −1`, and `MJ_Z = J_ZM`** to
+   `1.1·10⁻¹⁵`: `J(C)` carries `ℚ(i)`.
+C. **Signature `(2, 2)`**: the joint eigenspaces `{M = i, J_Z = i}` and `{M = i, J_Z = −i}` each have dimension 2.
+D. **The hermitian form**: `Re H = E(x, My)` is integral symmetric of signature `(4, 4)`; `A₁, …, A₄` is a `ℤ[i]`-basis;
+   **`det H = 1`**, a norm from `ℚ(i)`: the same discriminant class as S43 stage 6's `H = diag(1, 1, −1, −1)`. Over
+   `ℚ(i)` a hermitian space is fixed by its dimension, signature and discriminant (Landherr `[memory]`), so **this
+   Jacobian lies in the same Weil family as S43 stage 6** (up to the choice of lattice), Markman's trivial
+   discriminant case (stage 0(b)).
+E. The Jacobian is hyperelliptic (10 of 136 even theta constants vanish) and **`|J|/|f₄²| = 2.3·10⁻¹⁶`**.
+F. **`J` along the Weil family of S43 stage 6**: `J = 1.4·10⁻¹⁵` at the CM point `i·1₄` (`E_i⁴`, a product). At the three
+   Cayley points the period matrix `Z′ = C⁻¹D + iC⁻¹` of `gJ₀g⁻¹` is symmetric with `Im Z′ > 0` and `J_{Z′} = gJ₀g⁻¹`;
+   after Siegel reduction (`λ_min(Im Z′)` from `0.20, 0.07, 0.10` to `0.93, 0.40, 0.64`; the ratio is unchanged, checked at
+   the first point against the unreduced `Z′` to `10⁻⁶`), **`|J|/|f₄²| = 5.7·10⁻⁷, 7.3·10⁻³, 2.3·10⁻³`**: these Weil-type
+   fourfolds are neither Jacobians nor products. Two even theta constants vanish at each Cayley point (observed,
+   not analysed).
+
+**The picture** `[hand]`: on the 4-dimensional Weil family over `ℚ(i)` with discriminant 1, the Schottky form is a
+function that vanishes on the hyperelliptic Weil Jacobians `y² = x·h(x²)` (3 dimensions) and at the product `E_i⁴`, and
+not at the Cayley points. The two phenomena of "at 4", the Schottky hypersurface and the Weil classes, meet in a
+divisor of the Weil family made of Jacobians of curves with the automorphism `σ`.
+
+### Worked example
+For `k = 0`: `σ*(dx/y) = d(−x)/(iy) = −dx/(iy) = i·dx/y`. For `k = 1`: `σ*(x dx/y) = (−x)(−dx)/(iy) = x dx/(iy) = −i·x dx/y`.
+So `H^{1,0} = ⟨dx/y, x² dx/y⟩ ⊕ ⟨x dx/y, x³ dx/y⟩` splits 2 + 2 under `σ`, exactly the signature `(2, 2)` that makes the Weil
+classes Hodge (S43 stage 6: `J ∈ 𝔰𝔲(H)` iff `p = q`). In homology, `M` is the integer matrix of result B; its square is
+`−1` because `σ²` is `y ↦ −y`.
+
+### Physical reading (analogy)
+A worldsheet with a symmetry of order four: the symmetry splits its holomorphic modes evenly, two and two, and that
+balance is what lets the Weil fluxes be supersymmetric. On such worldsheets the two heterotic lattices agree
+(`J = 0`); on the other members of the same family, tori with the same symmetry but no curve behind them, they do not.
+
+**Motif line**: "at 4", where the curve side (Schottky) and the Hodge side (Weil classes) meet. **The four curves**:
+`E_i⁴` with `ℚ(i)` acting by `(i, i, −i, −i)` is the CM point of this same family, where `J = 0` because it is a product,
+and where the Weil classes are products of the four-curve classes (S43 stage 6).
+
 ## Notes for later stages (second opinion, pasted by the owner, 25 Nov 2026)
 - **Stage 2, cancellation.** `f₄²` and `f₈` both start `1 + …` and first differ at the quartic root
   configurations, so `J⁽⁴⁾(Z)` is a small difference of numbers near 1. With `Im Z` large it drowns in double
@@ -389,6 +447,8 @@ Script `schottky_theta.py` (stage 2): `even_chars`, `theta_consts(Z, R)` (all ev
 Script `genus4_jacobian.py` (stage 4): `gauss_legendre`, `seg_period` (singularity-free segment periods),
 `tridiag`, `bilinear_residual`, `symplectic_basis` (integer symplectic reduction), `period_matrix` (signs decided by
 Riemann's relations), `lam_min`, `check_curve`.
+Script `weil_jacobian.py` (stage 5): `J_of_Z` (Siegel complex structure), `crank`, `int_signature`,
+`sum_two_squares`, `lll_gram`, `reduce_siegel` (LLL, `Re` mod 1, `Z₁₁ ↦ −1/Z₁₁`), `ratio_and_vanishing`.
 
 ## Open problems
 - (stage 4) A source for the observation that `J` vanishes to order `≥ 2` at hyperelliptic Jacobians (the Schottky
