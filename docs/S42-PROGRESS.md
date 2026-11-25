@@ -33,7 +33,7 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 8(e). Plane lattice `1¹⁰⁰2²4⁴8³⁰16⁴32²`, `det = 2¹²⁶` (2-adic Smith form + coprime minors); Lean `decide`: 183 characters, 21/141/21, 91/50 by parity of 1s, middle level Galois-stable (general `m = 2k`); Shioda and Ran stated | **done 25 Nov 2026** | scripts/numerics/fermat_fourfold.py (part E); tau-track/TauTrack/S42/FermatFourfoldChars.lean | see git log |
 | 9(a). Lean: `hodgeClasses hs k` on TauCeti's `HodgeStructure`; `F^k` criterion at `n = 2k`; none off the middle or in odd weight; saturated; none for `siegelHodgeStructure Z` | **done 25 Nov 2026** | tau-track/TauTrack/S42/HodgeClasses.lean, HodgeClassesSiegel.lean | see git log |
 | 9(b). Lean: weight-two K3-type structure on `Λ²ℤ⁴` from `Ω`; Hodge classes `= {x ∧ Ω = 0}`; at `Z = i·1₂`, `Ω₀ = ω₁∧ω₂` with `ω₁, ω₂ ∈ H^{1,0}(siegelHodgeStructure)`, Hodge classes `v₁₂ = v₃₄`, `v₁₄ = v₂₃`, rank 4 | **done 25 Nov 2026** (the structure on `Λ²` is built from `Ω`, not as a functorial exterior power) | tau-track/TauTrack/S42/WeightTwoPlucker.lean, SiegelLambdaTwo.lean | see git log |
-| 9(c). Lean: Hodge classes in `T ⊗ T` have rank 2 | not started | | |
+| 9(c). Lean: weight-`2w` structures with `h^{2w,0} = 1` from an isotropic `Ω`; `T` (no Hodge classes, CM by `i`); `T ⊗ T` with `Ω = ω ⊗ ω`: Hodge classes `x₁₁ = x₂₂`, `x₂₁ = −x₁₂`, rank 2 | **done 25 Nov 2026** (`T ⊗ T` built from `ω ⊗ ω`, not via TauCeti's tensor product) | tau-track/TauTrack/S42/IsotropicHodge.lean | see git log |
 | 9(d). Lean: `2 + 400 + 2 = 404` from Künneth pieces | not started | | |
 | 10. Dictionary | not started | | |
 
@@ -1805,7 +1805,60 @@ integral flux directions, four are allowed: this is the familiar count of supers
 on a square `T⁴` (the condition `F^{2,0} = 0`), and at a generic `Z` only one (the Kähler direction) would
 survive.
 
+## Stage 9(c): the Hodge classes of `T ⊗ T` have rank 2 (Lean, 25 Nov 2026)
+
+`tau-track/TauTrack/S42/IsotropicHodge.lean`. Builds (`lake build`, 21,363 jobs), no `sorry`, axioms
+`propext, Classical.choice, Quot.sound`. All results `[Lean]`.
+
+Search (25 Nov 2026): as for 9(b); TauCeti's `TensorProduct/Basic.lean` (tensor products of Hodge
+structures) is not used: `T ⊗ T` is built directly from `ω ⊗ ω`, as `Λ²` was in 9(b).
+
+### Definitions
+- On the standard lattice `ℤ^{l ⊕ l}` with an integral symmetric matrix `G`, the pairing
+  `⟨u, v⟩ = ∑ uᵢGᵢⱼvⱼ` (`pairWith`). For `Ω` with `⟨Ω, Ω⟩ = 0` and `⟨Ω, Ω̄⟩ ≠ 0` and `w ≥ 1`, the **Hodge
+  structure of weight `2w` with `H^{2w,0} = ℂΩ`** (`isoHodgeStructure`): `F^p = ⊤` (`p ≤ 0`), `Ω^⊥`
+  (`1 ≤ p ≤ w`), `ℂΩ` (`w < p ≤ 2w`), `0` (`p > 2w`). Its Hodge numbers are `h^{2w,0} = h^{0,2w} = 1` and
+  `h^{w,w} = rank − 2`; nothing else.
+- `T = ℤe₁ ⊕ ℤe₂` with `ω = e₁ + ie₂`: the transcendental lattice of the Fermat quartic (stage 7), whose form
+  `diag(8,8)` is replaced by the identity (proportional, so the same orthogonals and the same Hodge
+  structure). **Complex multiplication by `i`** is the rotation `ι : e₁ ↦ e₂ ↦ −e₁`.
+- `T ⊗ T` with basis `eₐ ⊗ e_b` and the product form; `H^{4,0} = ℂ(ω ⊗ ω)`.
+
+### Results
+1. `isoHodgeStructure`: a TauCeti `HodgeStructure` of weight `2w`, for every such `Ω` (same complement
+   argument as 9(b), now for any `w ≥ 1` and any symmetric `G`).
+2. `mem_hodgeClasses_iso`: **its Hodge classes of type `(w,w)` are the lattice vectors orthogonal to `Ω`.**
+3. `hodgeT`, `hodgeClasses_T_eq_bot`: **`T` (weight 2, type `(2,0) + (0,2)`) has no Hodge classes**; and
+   `iotaT_omega`: **`ι(ω) = −iω`**, so `ι` preserves the Hodge decomposition: `T` has complex multiplication by
+   `ℤ[i]`.
+4. `kron_omegaT`, `hodgeTT`: `T ⊗ T` with `Ω = ω ⊗ ω = e₁₁ + ie₁₂ + ie₂₁ − e₂₂`, weight 4.
+   `mem_hodgeClasses_TT`: **its Hodge classes are the `x` with `x₁₁ = x₂₂` and `x₂₁ = −x₁₂`**, and
+   `finrank_hodgeClasses_TT`: **they have rank 2** (`hodgeClassesTTEquiv`: `m(e₁⊗e₁ + e₂⊗e₂) + n(e₁⊗e₂ − e₂⊗e₁)`).
+   Under `T ⊗ T ≅ End(T)` these are `id_T` and the complex multiplication `ι`, the two classes of stage 7;
+   there, with the true form `diag(8,8)`, the integral ones have `½G·G = 64(m² + n²)` (`c = 64`).
+
+So the rational statement of stage 7(D) (the Hodge classes of `T ⊗ T` form `ℚ(ι)`, rank 2) is now in Lean,
+for the rank-2 structure with CM by `i`. Outline: `docs/PROOF-OUTLINES.md`, "S42 stage 9(c)".
+
+### Worked example
+`⟨ω ⊗ ω, x⟩ = x₁₁ + ix₁₂ + ix₂₁ − x₂₂ = (x₁₁ − x₂₂) + i(x₁₂ + x₂₁)`. For `x = e₁⊗e₁ + e₂⊗e₂` it is `1 − 1 = 0`: a
+Hodge class (the identity). For `x = e₁⊗e₂ − e₂⊗e₁`: `i(1 − 1) = 0`: a Hodge class (`ι`). For `x = e₁⊗e₁`: `1 ≠ 0`. For
+`x = e₁⊗e₂ + e₂⊗e₁` (the symmetric partner of `ι`): `2i ≠ 0`. `⟨Ω, Ω⟩ = 1 − 1 − 1 + 1 = 0`, `⟨Ω, Ω̄⟩ = 4`.
+
+### Physical reading (analogy)
+`T ⊗ T` is the space of fluxes on `X × X` built from the transcendental cycles. Of its four integral
+directions, two are compatible with the complex structure (the "diagonal" flux `id_T` and the "twisted"
+flux `ι`), and they are exactly the symmetries of `T`: a flux is supersymmetric when, read as a map
+`T → T`, it commutes with the complex structure. A generic K3 has only `id_T`; complex multiplication
+doubles the count.
+
 ## Reusable components
+`tau-track/TauTrack/S42/IsotropicHodge.lean` (stage 9(c)): `pairWith`, `pairWith_star`, `pairWith_symm`,
+`map_conj_span'`, `map_conj_ker'`, `map_conj_top'`, `isoF` (with `isoF_top/ker/span/bot`),
+`isoHodgeStructure`, `mem_hodgeClasses_iso`; `omegaT`, `hodgeT`, `hodgeClasses_T_eq_bot`, `iotaT`,
+`iotaT_omega`; `kron`, `omegaTT`, `kron_omegaT`, `hodgeTT`, `mem_hodgeClasses_TT`, `hodgeClassesTTEquiv`,
+`finrank_hodgeClasses_TT`.
+
 `tau-track/TauTrack/S42/WeightTwoPlucker.lean` (stage 9(b)): `pluckerSign`, `dualVec`, `wedgeWith`,
 `wedgeWith_star`, `isCompl_ker_span`, `k3F`, `latticeConjugation_std_apply`, `map_conj_span`,
 `map_conj_ker`, `map_conj_top`, `k3HodgeStructure`, `mem_hodgeClasses_k3`, `omegaI`, `hodgeI`,

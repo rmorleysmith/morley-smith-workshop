@@ -3491,3 +3491,20 @@ the Hodge classes are `v₁₂ = v₃₄`, `v₁₄ = v₂₃`, of rank 4.
 
 Not proved. `Λ²` as a functor on TauCeti's Hodge structures; `F¹(Λ²) = Ω^⊥` from it.
 
+### S42 stage 9(c). Weight-`2w` structures with `h^{2w,0} = 1`; the Hodge classes of `T ⊗ T` (`tau-track/TauTrack/S42/IsotropicHodge.lean`, 25 Nov 2026)
+
+Statement. For integral symmetric `G` and `Ω` with `⟨Ω,Ω⟩ = 0 ≠ ⟨Ω,Ω̄⟩`, the filtration `⊤ / Ω^⊥ / ℂΩ / 0`
+(breaks at `0, w, 2w`) is a Hodge structure of weight `2w` whose `(w,w)` Hodge classes are `Ω^⊥ ∩ ℤ^{l⊕l}`.
+`T` (`ω = e₁ + ie₂`) has none; `T ⊗ T` (`Ω = ω ⊗ ω`) has `x₁₁ = x₂₂`, `x₂₁ = −x₁₂`, rank 2.
+
+1. **Opposedness**, `q = 2w + 1 − p`: `p ≤ 0` ⟹ `q > 2w`: `⊤` against `0`. `1 ≤ p ≤ w` ⟹ `w < q ≤ 2w`:
+   `Ω^⊥` against `conj(ℂΩ) = ℂΩ̄`, complementary as `⟨Ω, Ω̄⟩ ≠ 0`. `w < p ≤ 2w` ⟹ `1 ≤ q ≤ w`: `ℂΩ` against
+   `conj(Ω^⊥) = Ω̄^⊥` (`G` real), complementary as `⟨Ω̄, Ω⟩ = ⟨Ω, Ω̄⟩ ≠ 0` (`G` symmetric). `p > 2w`: `0`
+   against `⊤`.
+2. **Hodge classes**: stage 9(a), `F^w = Ω^⊥`.
+3. **`T`**: `⟨ω, x⟩ = x₁ + ix₂ = 0` forces `x = 0`.
+4. **`T ⊗ T`**: real and imaginary parts of `(x₁₁ − x₂₂) + i(x₁₂ + x₂₁)`; an explicit isomorphism with `ℤ²`.
+
+Not proved. `T ⊗ T` as TauCeti's tensor product of `hodgeT` with itself; the integral structure with the
+true form (stage 7, `[script]`).
+
