@@ -9,6 +9,26 @@ run. `[source, P]` the paper's own text or abstract was read; `[source, S]` a la
 `[memory]` from memory, not yet checked. `[hand]` computed by hand in the notes, to be asserted. No
 statement here claims novelty or progress on the Hodge conjecture.
 
+## Key fact: four curves give everything
+On `E_i × E_i` the classes of four elliptic curves, **`E × 0`, `0 × E`, the diagonal `Δ` and the graph `Γ_i`
+of multiplication by `i`**, span the whole rank-4 lattice of Hodge classes in degree 2 **over `ℤ`** (stage 2,
+`integralHodgeConjectureFor_EiEi`, `[Lean]`). For a Hodge class with `(v₁₂, v₁₃, v₂₄, v₁₄) = (p, q, r, s)`:
+
+`x = (q + p − s)[E × 0] + (r + p − s)[0 × E] + s[Δ] − p[Γ_i]`.
+
+This is the Lefschetz `(1,1)` theorem on one example, with explicit cycles, and it is the base case the
+later arguments come back to:
+- **Products of `E_i`** (stage 5, `[script]`): on `E_i⁴` the same four curves, placed on each of the six
+  pairs of factors (16 distinct curves: 4 axes, 6 diagonals, 6 graphs of `i`), span **all integral Hodge
+  classes in `H₂`**, and the 120 abelian surfaces they sum to span **all integral Hodge classes in `H₄`**.
+- **The Fermat quartic `X`** (stage 5, `[hand]` on `[Lean]` and `[script]` inputs): the two Hodge classes of
+  `T ⊗ T` on `X × X` come from the diagonal of `X` and the graph of the order-4 symmetry `x₀ ↦ ix₀`: the
+  same two cycles, `Δ` and the graph of "multiplication by `i`", one level up.
+- **Shioda–Inose** (stage 5, `[source, S]` with `[Lean]` lattices): `T(X) = T(E_i × E_{4i})`, and
+  `(E_i × E_{4i})²` is isogenous to `E_i⁴`, where the four curves give everything.
+- **Weil classes** (stage 6): Hodge classes on an abelian fourfold that products of divisor classes do not
+  reach; the place where "the curves give everything" stops on its own.
+
 ## Stages
 | Stage | Status | Files | Commit |
 |---|---|---|---|
@@ -18,7 +38,7 @@ statement here claims novelty or progress on the Hodge conjecture.
 | 2. Cycle classes of subtori: Plücker vectors; a `J`-stable plane gives a Hodge class; `E × 0`, `0 × E`, `Δ`, `Γ_i` span the Hodge classes of `E_i × E_i` over `ℤ` | **done 25 Nov 2026** | tau-track/TauTrack/S43/Subtori.lean | see git log |
 | 3. Hodge characters of Fermat varieties: Shioda's criterion; linear, join-decomposable, indecomposable, quasi-decomposable, `d ≤ 24`, `n = 2, 4`; first failure of quasi-decomposability at `d = 25` (Aoki's standard characters); the exceptional tuples `ξ₃₃, ξ₄₄, ξ₅₁, ξ₅₂` | **done 25 Nov 2026** | scripts/numerics/fermat_hodge_characters.py; tau-track/TauTrack/S43/FermatHodgeChars.lean | see git log |
 | 4. Cycle classes of linear subspaces by periods: lines and planes in character coordinates; ranks 19/141 (20/142 with `h`); S41's 48 × 48 and S42's 960 × 960 intersection matrices recovered from periods, entry by entry | **done 25 Nov 2026** | scripts/numerics/linear_cycle_periods.py | see git log |
-| 5. Shioda–Inose: `T(X) = T(E_i × E_{4i})` | not started | | |
+| 5. Shioda–Inose: `T(X) = T(E_i × E_{4i})` | **done 25 Nov 2026** | `S43/ShiodaInose.lean`, `shioda_inose.py` | see git log |
 | 6. Weil classes on an abelian fourfold | not started | | |
 | 7. Hodge loci at the Fermat point | not started | | |
 | 8. Special cycles and theta series | not started | | |
@@ -269,7 +289,8 @@ directly. No subtorus or cycle-class statement in Mathlib or TauCeti.
 This is the Lefschetz `(1,1)` theorem on one abelian surface, made explicit: every Hodge class is an integer
 combination of four elliptic curves. On a general abelian surface the Hodge classes have rank 1 (the
 polarisation only); on `E_i × E_i` the extra symmetry `i` raises it to 4, and the graph of `i` is the cycle
-that the symmetry provides.
+that the symmetry provides. **Four curves give everything**: see the key fact at the top of this file for
+where the later stages use it.
 
 ### Worked example
 The graph of `i` is `{(z, iz)}`; in `H₁` it is spanned by `u = e₁ + e₄` and `Ju = e₃ − e₂`. Its Plücker
@@ -425,6 +446,105 @@ constant: the detectors are orthogonal and equally calibrated. In that picture t
 `X` and `Y` is the statement that the branes (lines, planes) light up every detector that the supersymmetry
 allows, which the rank computation confirms.
 
+## Stage 5: the bridge to abelian surfaces: `E_i × E_{Ni}`, Shioda–Inose and Kummer (Lean + script, 25 Nov 2026)
+
+`tau-track/TauTrack/S43/ShiodaInose.lean`: builds, no `sorry`, axioms `propext, Classical.choice, Quot.sound`.
+`scripts/numerics/shioda_inose.py`: standard library, exact over `ℚ(i)`, under a second, exits 0.
+
+Search (25 Nov 2026, with stage 0(a)): no Kummer surface, Shioda–Inose structure or Kuga–Satake construction in
+Mathlib or TauCeti (TauCeti's "Kummer" files are Kummer theory of fields). What exists and is reused: TauCeti's
+weight-one Hodge structure of a complex structure, our `siegelHodgeStructure` and S42's `mem_F_one_siegel_iff`
+(9(b)), S42's `k3HodgeStructure`, `plucker`, `omega1`.
+
+### Definitions
+- **The Siegel point** `Z_N = diag(i, Ni)` (`siegelPointN`) and the abelian surface `A_N = E_i × E_{Ni}`,
+  `E_τ = ℂ/(ℤ + τℤ)`. Its lattice `ℤ⁴` has `e₁, e₂` (the real periods) and `e₃, e₄` (the periods `i`, `Ni`);
+  `H^{1,0}` is the `i`-eigenspace of the complex structure `J_Z` (S42 9(b)).
+- **Néron–Severi lattice** `NS(A)`: the Hodge classes in `H²(A, ℤ) = Λ²ℤ⁴` (all algebraic, by Lefschetz
+  `(1,1)`). **Transcendental lattice** `T(A) = NS(A)^⊥`, a lattice with a Hodge structure of its own.
+- **Intersection form.** In these coordinates it is `−wedgeZ`, where `wedgeZ(x, y)` is the coefficient of
+  `e₁ ∧ e₂ ∧ e₃ ∧ e₄` in `x ∧ y` (the sign: three independent checks in script A).
+- **Kummer surface** `Km(A)`: resolve the 16 singular points of `A/±1`; a K3 surface with
+  `T(Km A) = T(A)(2)` (form multiplied by 2) `[source, S]` (Morrison 1984; Schütt Ex. 7).
+- **Shioda–Inose structure** `[source, S]` (Morrison 1984): a K3 surface `X` with an involution whose quotient
+  resolves to `Km(A)`, so that `T(X) ≅ T(A)` by an algebraic correspondence. **Singular K3 surfaces** (`ρ = 20`)
+  correspond to positive definite even binary forms `T` (Shioda–Inose 1977) `[source, S]`.
+
+### Results
+1. **`Λ²` of the Siegel Hodge structure at `diag(i, Ni)`** `[Lean]`: `omegaN_mem_F_one`: `ω₁ = e₁ − ie₃` and
+   `ω₂ = Ne₂ − ie₄` lie in `H^{1,0}(siegelHodgeStructure Z_N)`; `plucker_omegaN`:
+   `ω₁ ∧ ω₂ = Ω_N = Ne₁₂ − ie₁₄ + Nie₂₃ − e₃₄`; `omegaN_one`: at `N = 1` this is S42's `Ω₀`; `hodgeN`: the
+   weight-two Hodge structure with `(2,0)`-line `ℂΩ_N`.
+2. **`NS(E_i × E_{Ni})`** `[Lean]`: `mem_hodgeClasses_N`: the Hodge classes are the `x` with `x₁₂ = Nx₃₄` and
+   `x₂₃ = Nx₁₄`; `finrank_hodgeClasses_N`: rank 4, free coordinates `(x₃₄, x₁₃, x₂₄, x₁₄)`. `[script]`: on the
+   basis `f₁ = Ne₁₂ + e₃₄`, `e₁₃`, `e₂₄`, `f₂ = e₁₄ + Ne₂₃` the intersection form is `U ⊕ ⟨−2N⟩ ⊕ ⟨−2N⟩`, of
+   signature `(1, 3)` (the Hodge index theorem).
+3. **`T(E_i × E_{Ni})`** `[Lean]`: `perp_hodgeClasses_iff`: `T = ℤt₁ ⊕ ℤt₂` with `t₁ = e₃₄ − Ne₁₂`,
+   `t₂ = e₁₄ − Ne₂₃`; `wedgeZ_tN`: Gram `diag(−2N, −2N)` for `wedgeZ`, so **`T ≅ diag(2N, 2N)`**;
+   `omegaN_eq_T`: **`Ω_N = −(t₁ + it₂)`**, the period of `T` is `[1 : i]`, fixed by the rotation
+   `t₁ ↦ t₂ ↦ −t₁` (complex multiplication by `ℤ[i]`). `[script]`: `[Λ²ℤ⁴ : NS ⊕ T] = 4N²`, glued by
+   `e₁₂ = (f₁ − t₁)/2N`, `e₂₃ = (f₂ − t₂)/2N`; `q_NS = −q_T` on the discriminant groups `(ℤ/2N)²`.
+4. **The Fermat quartic** `[Lean]` + `[script]` + `[source]`: `wedgeZ_tN_four`: `T(E_i × E_{4i}) = diag(8, 8)`,
+   which is `T(X)` (S42 stage 7, `fermat_glue.py`); Schütt's formula `τ = (−b + √D)/2a`, `τ′ = (b + √D)/2` for
+   `T = (2a b; b 2c)` gives back `τ = i`, `τ′ = Ni` for every `N` (script B). `wedgeZ_tN_two`:
+   `T(E_i × E_{2i}) = diag(4, 4)`, and the Kummer construction doubles it to `diag(8, 8)`. By the Shioda–Inose
+   classification (`[source, S]`), **`X ≅ Km(E_i × E_{2i})`, and `X` has a Shioda–Inose structure with
+   `E_i × E_{4i}`** (Schütt Ex. 7 `[source, P]`). Only `N = 4` (Shioda–Inose) and `N = 2` (Kummer) give
+   `diag(8, 8)` (script B).
+5. **Products of `E_i`: the character count** `[script]`: at `Z = diag(i, i, i, i)` (`E_i⁴`) and at
+   `Z = diag(i, 4i, i, 4i)` (`(E_i × E_{4i})²`), the rational Hodge classes in `H², H⁴, H⁶` have dimensions
+   **16, 36, 16 = C(4, p)²**: the number of characters `w_S ∧ w̄_T` with `|S| = |T| = p`, where `w_k` spans
+   the `χ`-eigenline of `ℤ[i]` on the `k`-th factor. **Products of two classes of `H²` span all 36 classes of
+   `H⁴`** (divisors generate, as Imai and Tate show in general for products of elliptic curves, `[source, S]`).
+6. **Four curves give everything, on `E_i⁴`** `[script]`: `E × 0`, `0 × E`, `Δ`, `Γ_i` placed on each of the six
+   pairs of factors are 16 distinct elliptic curves (4 axes, 6 diagonals `Δ_{jk}`, 6 graphs `{z_k = iz_j}`). Their
+   classes `u ∧ Ju` span the **integral** Hodge classes of `Λ²ℤ⁸ = H₂(E_i⁴, ℤ)` (rank 16, every elementary
+   divisor 1), and the 120 classes `u ∧ Ju ∧ v ∧ Jv` (the abelian surfaces `E_u + E_v`, with multiplicity) span
+   the **integral** Hodge classes of `Λ⁴ℤ⁸ = H₄(E_i⁴, ℤ)` (rank 36, every elementary divisor 1). So the integral
+   Hodge conjecture holds for curves and for surfaces on `E_i⁴`, with cycles built from the four curves alone.
+7. **`X × X` by characters** `[script]`: of the 21 primitive characters of `X = X_4^2`, 19 are Hodge; the Hodge
+   classes of `H⁴(X × X)` number `2 + 20·20 + 2 = 404`, matching S42 9(d) (`finrank_hodgeClasses_XxX`, `[Lean]`,
+   conditional on Künneth). The two transcendental ones, `(1111) ∗ (3333)` and `(3333) ∗ (1111)`, are Hodge and
+   **linear** characters of length 8 (pairs `1 + 3 = 4`): Shioda's inductive structure carries them to linear
+   cycles on `X_4^6`. The symmetry `σ: x₀ ↦ ix₀` acts on `(1111)` and `(3333)` by `i` and `−i`.
+
+### The Hodge conjecture for `X × X` in degree 4, three ways
+`H⁴(X × X)` has Hodge classes `(H⁰ ⊗ H⁴ ⊕ H⁴ ⊗ H⁰) ⊕ (NS ⊗ NS) ⊕ (T ⊗ T)` of ranks `2 + 400 + 2` (S42 9(d)).
+The first two pieces are points and products of divisors, so algebraic. Everything rests on the rank-2 piece
+`T ⊗ T`, spanned by `id_T` and the complex multiplication `ι` (S42 9(c), `finrank_hodgeClasses_TT`, `[Lean]`).
+- **Directly, by the symmetry** `[hand]`: the diagonal `Δ_X` has `T ⊗ T`-component `id_T`; the graph `Γ_σ` of
+  `σ` has `T ⊗ T`-component `σ*|_T`, which acts by `i`, `−i` on the two eigenlines (result 7), so it is `±ι`.
+  The other Künneth components of `Δ_X` and `Γ_σ` lie in the first two pieces (`σ*` preserves `NS` and `T`, so
+  there is no `NS ⊗ T` part), which are algebraic; subtracting them, `id_T` and `ι` are algebraic. **This is
+  the four-curve pattern one level up**: on `E_i × E_i` the new classes came from `Δ` and the graph of `i`; on
+  `X × X` they come from `Δ_X` and the graph of the symmetry that acts on `T` as `i`. It works for `X` because
+  `ℤ[i]` is realised by automorphisms.
+- **Through `E_i × E_{4i}`** (`[source, S]` + `[script]`): the Shioda–Inose correspondence is algebraic and
+  gives a Hodge isometry `T(X)_ℚ ≅ T(A)_ℚ`, `A = E_i × E_{4i}`; it carries the Hodge classes of
+  `T(A) ⊗ T(A) ⊂ H⁴(A × A)` onto those of `T(X) ⊗ T(X)`. On `A × A` every Hodge class in `H⁴` is a sum of
+  products of divisors (result 5), and on the isogenous `E_i⁴` they come from the four curves (result 6).
+- **Ramón-Marí's theorem** (`[source, P]`, abstract): the conjecture for all self-products of a K3 surface
+  whose `End_Hdg(T)` is a CM field; it covers every `Xⁿ`, and does not need the CM to come from
+  automorphisms.
+
+### Worked example (`N = 4`)
+`Ω₄ = 4e₁₂ − ie₁₄ + 4ie₂₃ − e₃₄`. `NS`: `f₁ = 4e₁₂ + e₃₄` with `f₁² = −wedgeZ(f₁, f₁) = −2·4 = −8`, `e₁₃·e₂₄ = 1`,
+`f₂ = e₁₄ + 4e₂₃` with `f₂² = −8`. `T`: `t₁ = e₃₄ − 4e₁₂`, `t₁² = −wedgeZ(t₁, t₁) = −2·(1)(−4) = 8`, `t₂ = e₁₄ − 4e₂₃`, `t₂² = 8`,
+`t₁·t₂ = 0`: `diag(8, 8)`. Check `Ω₄ = −(t₁ + it₂) = 4e₁₂ − e₃₄ − ie₁₄ + 4ie₂₃`. Glue: `e₁₂ = (f₁ − t₁)/8`.
+Schütt: `T = (8 0; 0 8)`, `a = c = 4`, `b = 0`, `D = −64`, `√D = 8i`: `τ = 8i/8 = i`, `τ′ = 8i/2 = 4i`. Kummer
+(`N = 2`): `t₁ = e₃₄ − 2e₁₂`, `t₁² = 4`, doubled to 8. Character count on `E_i⁴`: `H⁴` has the 70 basis vectors
+`w_S ∧ w̄_T` with `|S| + |T| = 4`, and the Hodge ones are the `6·6 = 36` with `|S| = |T| = 2`.
+
+### Physical reading (analogy)
+`NS` is the charge lattice that the visible branes (curves) can carry; `T` is the sector they cannot see. For
+`E_i × E_{Ni}` the hidden sector is a copy of `ℤ[i]` with norm form `2N|z|²`, a two-dimensional lattice with a
+rotation symmetry. The Shioda–Inose correspondence is a duality that identifies the hidden sector of the K3
+surface `X` with that of the torus `E_i × E_{4i}`, so a question about `X` becomes a question about tori, where
+the four curves, and the symmetry `i` behind the fourth, account for everything. In string language, K3
+surfaces and tori with complex multiplication are where rational conformal field theories and attractor
+points sit (Gukov–Vafa; Moore) `[memory]`: the arithmetic of `ℤ[i]` is what makes the hidden sector
+computable.
+
 ## Reusable components
 `tau-track/TauTrack/S43/HodgeConjectureFor.lean` (stage 1): `HodgeConjectureFor`, `IntegralHodgeConjectureFor`,
 `IntegralHodgeConjectureFor.hodgeConjectureFor`, `hodgeConjectureFor_iff_finrank`, `hodgeConjectureFor_of_equiv`.
@@ -439,6 +559,12 @@ allows, which the rank computation confirms.
 `is_decomposable`, `is_quasi_decomposable`, `hodge_multisets`, `table`.
 Script `linear_cycle_periods.py` (stage 4): `subspaces`, `coeff_exp` (the coefficient rule), `rank_mod_p`,
 the intersection formula in character coordinates.
+`ShiodaInose.lean` (stage 5): `siegelPointN`, `complexStructure_siegelPointN`, `omegaN₂`, `omegaN_mem_F_one`,
+`omegaN`, `plucker_omegaN`, `omegaN_one`, `wedge_omegaN_self`, `wedge_omegaN_star`, `hodgeN`,
+`mem_hodgeClasses_N`, `hodgeClassesNEquiv`, `finrank_hodgeClasses_N`, `wedgeZ`, `tN₁`, `tN₂`, `wedgeZ_tN`,
+`perp_hodgeClasses_iff`, `omegaN_eq_T`, `wedgeZ_tN_four`, `wedgeZ_tN_two`. Script `shioda_inose.py`: class `G`
+(exact `ℚ(i)`), `wedge` on multivectors, `hodge_classes(omegas, k)` (rational Hodge classes of `Λ^k` at a
+diagonal Siegel point, any `n`), `signature`, `diagonal_product` (saturation test over `ℤ`); stage 6 reuses them.
 
 ## Open problems
 - (stage 1, optional) Künneth as a functor: identify TauCeti's `HodgeStructure.tensorProduct hodgeT hodgeT`

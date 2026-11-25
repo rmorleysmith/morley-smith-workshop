@@ -86,6 +86,16 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S43 stage 5: `E_i × E_{Ni}`, Shioda–Inose, Kummer, and four curves on `E_i⁴` (25 Nov 2026, `scripts/numerics/shioda_inose.py`)
+
+Standard library, exact over `ℚ(i)`, under a second, asserting. Record: `docs/S43-PROGRESS.md`, "Stage 5".
+- `Z = diag(i, Ni)`, `N ≤ 8`: `ω₁ ∧ ω₂ = Ne₁₂ − ie₁₄ + Nie₂₃ − e₃₄`; Hodge classes `x₁₂ = Nx₃₄`, `x₂₃ = Nx₁₄` (rank 4).
+- Intersection form `= −wedge` (orientation, Hodge index `(1, 3)`, `Ω·Ω̄ = 4N > 0`); `NS = U ⊕ ⟨−2N⟩²`, `T = diag(2N, 2N)`, `Ω = −(t₁ + it₂)`, index `4N²`, `q_NS = −q_T`.
+- Schütt's formula gives `τ = i`, `τ′ = Ni`; `diag(8, 8)` only for `N = 4` (Shioda–Inose) and, doubled, `N = 2` (Kummer).
+- `E_i⁴`, `(E_i × E_{4i})²`: Hodge classes in `H², H⁴, H⁶` = 16, 36, 16 = `C(4,p)²`; products of `H²` classes span `H⁴`.
+- Four curves on the six pairs of factors of `E_i⁴`: 16 curves span the integral Hodge classes of `H₂` and their 120 sums those of `H₄` (elementary divisors all 1).
+- `X × X`: 19 of 21 characters Hodge; `2 + 400 + 2 = 404`; `T ⊗ T` characters `(1111)∗(3333)`, `(3333)∗(1111)` linear of length 8.
+
 ## S43 stage 4: cycle classes of lines and planes by periods (25 Nov 2026, `scripts/numerics/linear_cycle_periods.py`)
 
 Standard library, about 5 s, asserting. Record: `docs/S43-PROGRESS.md`, "Stage 4".

@@ -3621,3 +3621,24 @@ Statement. Among the characters `a ∈ (ℤ/6)⁴` (all `aᵢ ≠ 0`, `∑aᵢ =
 2. Both cardinalities are evaluated by the kernel (`decide`, recursion depth raised), and agree with the
    script.
 
+
+### S43 stage 5. `E_i × E_{Ni}`: `Λ²` of the Siegel Hodge structure, `NS` and `T` (`tau-track/TauTrack/S43/ShiodaInose.lean`, 25 Nov 2026)
+
+Statement. At `Z_N = diag(i, Ni)`: `ω₁ = e₁ − ie₃`, `ω₂ = Ne₂ − ie₄` lie in `H^{1,0}(siegelHodgeStructure Z_N)` and
+`ω₁ ∧ ω₂ = Ω_N = Ne₁₂ − ie₁₄ + Nie₂₃ − e₃₄`; the Hodge classes of the weight-two structure with `(2,0)`-line `ℂΩ_N`
+are the `x` with `x₁₂ = Nx₃₄`, `x₂₃ = Nx₁₄` (rank 4); their `wedgeZ`-orthogonal complement is `ℤt₁ ⊕ ℤt₂`
+(`t₁ = e₃₄ − Ne₁₂`, `t₂ = e₁₄ − Ne₂₃`) with Gram `diag(−2N, −2N)`, and `Ω_N = −(t₁ + it₂)`.
+
+1. **The complex structure.** `Re Z_N = 0`, `Im Z_N = diag(1, N)` (`diagonal_map`), whose inverse is
+   `diag(1, 1/N)` (`inv_eq_left_inv`); so `J_Z = (0, −Y; Y⁻¹, 0)` (`complexStructure_siegelPointN`).
+2. **`H^{1,0}`.** By S42's `mem_F_one_siegel_iff`, `v ∈ F¹` iff `J_Z v = iv`; for `ω₁`, `ω₂` this is four
+   coordinate identities (`simp`).
+3. **Plücker.** `plucker ω₁ ω₂` coordinate by coordinate; at `N = 1` it is S42's `omegaI`.
+4. **Hodge structure.** `Ω_N ∧ Ω_N = 2(N·(−1) + (−i)(Ni)) = 0` and `Ω_N ∧ Ω̄_N = −4N ≠ 0`, so S42's
+   `k3HodgeStructure` applies (`hodgeN`).
+5. **Hodge classes.** `mem_hodgeClasses_k3`: `x` is Hodge iff `x ∧ Ω_N = 0`, i.e.
+   `(Nx₃₄ − x₁₂) + i(Nx₁₄ − x₂₃) = 0`; real and imaginary parts (`linarith`, `exact_mod_cast`).
+   The coordinates `(x₃₄, x₁₃, x₂₄, x₁₄)` are free, which gives the equivalence with `ℤ⁴` and rank 4.
+6. **The complement.** Testing `y` against the Hodge classes `e₁₃`, `e₂₄`, `Ne₁₂ + e₃₄`, `e₁₄ + Ne₂₃` gives
+   `y₂₄ = y₁₃ = 0`, `y₁₂ = −Ny₃₄`, `y₂₃ = −Ny₁₄`, i.e. `y = y₃₄t₁ + y₁₄t₂`; conversely `wedgeZ(x, t_k)` vanishes
+   on the Hodge equations (`ring`). The Gram matrix and `Ω_N = −(t₁ + it₂)` are coordinate computations.
