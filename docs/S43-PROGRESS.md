@@ -45,7 +45,7 @@ later arguments come back to:
 | 6. Weil classes on an abelian fourfold | **done 25 Nov 2026** | `S43/WeilClasses.lean`, `weil_classes.py` | see git log |
 | 7. Hodge loci at the Fermat point | **done 25 Nov 2026** | `hodge_locus_plane.py` | see git log |
 | 8. Special cycles and theta series | **done 25 Nov 2026** | `special_cycles_theta.py` | see git log |
-| 9. The shape of a proof | not started | | |
+| 9. The shape of a proof | **done 25 Nov 2026** | this file | see git log |
 | 10. Dictionary additions | not started | | |
 
 ## Stage 0(a): what exists in Lean (25 Nov 2026)
@@ -844,6 +844,88 @@ Lattice vectors are charges and theta series are partition functions that count 
 compactifications (the Gromov–Witten/NL correspondence of Maulik–Pandharipande `[memory]`). A CM point like `X`
 (`ρ = 20`) is an attractor point, where the largest number of charges become supersymmetric at once: 48 line
 charges, 656 conic charges, and so on up the tower.
+
+## Stage 9: the shape of a proof (synthesis, 25 Nov 2026)
+
+No new computation. Every claim carries the tag of the stage or source it comes from; `[speculation]` marks
+graded speculation, which claims nothing.
+
+### Definitions
+- **A strategy** is a source of cycles: a way to produce algebraic cycles whose classes fill out the Hodge
+  classes. **Where it stops** means the first class on our test-beds that the strategy cannot reach.
+- **Absolutely Hodge class** (Deligne): a class that stays Hodge under every automorphism `σ` of `ℂ`, i.e. on
+  every conjugate variety `X^σ`, compared through algebraic de Rham cohomology. Lattice example: stage 3's
+  criterion. A Fermat character `α` is Hodge when `|α| = dℓ/2`, and stays Hodge under the Galois automorphisms
+  `ζ_d ↦ ζ_d^t` when `|tα| = dℓ/2` for every unit `t`. That "for every `t`" is the character-level shadow of
+  "absolutely".
+- **Motivated cycle** (André): a class built from algebraic cycles and the inverse of the Lefschetz operator.
+  It sits between algebraic and absolutely Hodge.
+- **Deligne's Principle B** `[memory]` (LNM 900): if a class is absolutely Hodge on one member of a family and
+  its flat continuation stays Hodge, it is absolutely Hodge on every member. **The variational Hodge
+  conjecture** is the same sentence with "algebraic" in place of "absolutely Hodge", and it is open.
+- **Tate class**: an ℓ-adic class fixed (up to a twist) by Galois; it shows up as a pole of an L-function
+  (S41–S42).
+
+### The strategies
+| # | Strategy | What it proves | Where it works here | Where it stops, exactly |
+|---|---|---|---|---|
+| 1 | **Divisors and hard Lefschetz** (Lefschetz `(1,1)` 1924 `[S]`) | every `(1,1)` class; all varieties of dimension ≤ 3 | `E_i × E_i`: four curves, integrally (stage 2, `[Lean]`); `NS(X)` = the 48 lines (stage 8, `[script]`); `H²` of `E_i⁴` (stage 5, `[script]`) | `H⁴` of a fourfold: on the Weil family, products of divisors give `θ²` only and miss the two Weil classes (stage 6, `[script]`) |
+| 2 | **Linear subspaces, Shioda's inductive structure, Aoki's cycles** | Fermat varieties of degree ≤ 20 or prime; all Fermat fourfolds (Kang, Cor. 3.2, `[source, P]`) | `X`, `Y`: every Hodge character is linear for `d = 4`, the lines give 20 and the planes 142 (stages 3–4, `[script]`); the `T ⊗ T` characters of `X × X` are linear of length 8 (stage 5) | characters that no construction reaches: under our reading of quasi-decomposability, first at `d = 25` (Aoki's standard characters, which his cycles do reach), then MMRV's exceptional tuples; **the first open Fermat case is the sixfold `X^6_{44}`** (`[source, P]`) |
+| 3 | **Motives of abelian type; absolute Hodge** (Deligne 1982 `[S]`; André 1996 `[P, record]`) | every Hodge class on an abelian variety is absolutely Hodge (and motivated) | `X` reduced to `E_i × E_{4i}` (stage 5: `T(X) ≅ T(E_i × E_{4i})`, `[Lean]` lattices, `[source, S]` correspondence) | absolutely Hodge is not algebraic: on our test-beds the gap sits exactly on the Weil classes (stage 6), absolutely Hodge by Deligne and algebraic only by Schoen and Markman |
+| 4 | **Explicit constructions for exceptional classes** (Schoen 1988 `[S]`; Markman 2025 `[P]`) | Weil classes for `ℚ(i)` and `ℚ(√−3)` (Schoen); all abelian fourfolds (Markman, Cor. 1.6.1) | the Weil family over `ℚ(i)` (stage 6) | each construction is built for one kind of family (automorphisms of order 3 or 4; secant sheaves on sixfolds) |
+| 5 | **Hodge loci and families** (Cattani–Deligne–Kaplan 1995 `[S]`; Bakker–Klingler–Tsimerman 2020 `[P]`; Baldi–Klingler–Ullmo `[P]`) | Hodge loci are algebraic; at level ≥ 3 their positive-dimensional part is a finite union of special subvarieties | the Hodge locus of a plane on `Y` is, near the Fermat point, the locus of fourfolds containing a plane (stage 7, `[script]` + `[hand]`) | a cycle must be found at one point of each component *and* must deform; stage 6 shows the CM-point cycles (four-curve products) do not deform along the Weil family |
+| 6 | **Theta lifts and special cycles** (Kudla–Millson 1990 `[memory]`; BMM `[P]`; BLMM 2017 `[P]`) | the conjecture on orthogonal Shimura varieties in degree `< (p + 1)/3`; NL cycles span `H^{2r}` of the K3 moduli for `r ≤ 4` | `X` is a CM point of the K3 moduli on 48 line branches, 656 conic branches, … (stage 8, `[script]`) | low degree; only the Shimura variety itself; it does not see `X × X` or `Y` |
+| 7 | **The ℓ-adic shadow** (Tate; S41–S42) | pole orders count Tate classes | the pole of `L(H⁴(X × X), s)` at `s = 3` has order 109 / 212 / 404 over `ℚ / ℚ(i) / ℚ(ζ₈)`, equal to the explicit cycle counts (S41, `[script]`) | a pole predicts a cycle but builds none; Tate's conjecture is itself open |
+
+### The 2026 status (claims recorded as claims)
+- **Proved**: all abelian fourfolds (Markman, arXiv:2502.03415, Cor. 1.6.1 `[source, P]`); all Fermat
+  fourfolds (Kang 2016 `[source, P]`; the proof was not audited here).
+- **Status**: Voisin's guest post (12 Sep 2026): Markman's work is "a big recent progress", and the conjecture
+  is open `[source, P]`.
+- **Open frontier on Fermat varieties**: the sixfold `X^6_{44}` (MMRV, arXiv:2609.27301 `[source, P]`).
+- **Unrefereed claim**: the rational Hodge conjecture for all CM abelian varieties (OpenAI, `openai/math`,
+  30 Sep 2026, revised 6 Oct; companion claims withdrawn 6–7 Oct; a Lean Comparator challenge added 26 Oct)
+  `[source, P for what the repository says]`. **Recorded, not checked, and not used.** Every test-bed of S43 is
+  of CM type, so it would reach them all if correct; nothing here depends on it.
+
+### What the test-beds say together `[speculation]`, graded
+1. **At CM points, symmetry supplies the cycles.** This is solid on our test-beds (`[Lean]`, `[script]`). The
+   classes beyond the generic ones come with an extra symmetry, and the cycle is the graph of that symmetry:
+   - `Γ_i` on `E_i × E_i`;
+   - `Γ_σ` (`σ: x₀ ↦ ix₀`) on `X × X`;
+   - Schoen's automorphisms of order 3 and 4.
+
+   This is the key fact, "four curves give everything", in its general form.
+2. **Away from CM points, the class persists but the cycle must be rebuilt.** Shown on our test-beds
+   (stages 6–7). Along the Weil family the Weil classes stay Hodge while the curves' classes stop being Hodge;
+   along the plane's Hodge locus the plane survives. The difference between these two pictures is exactly the
+   difference between **Deligne's Principle B** (absolute Hodge classes deform: a theorem) and **the variational
+   Hodge conjecture** (algebraic classes deform: open).
+   - Combining stages 6 and 7 `[hand]`: the Weil class is algebraic at the CM point `E_i⁴` and Hodge on the
+     whole family. So the variational Hodge conjecture alone would make it algebraic everywhere on the family.
+     Markman's sheaves are, in effect, cycles that do this deforming.
+3. **The shape this suggests** `[speculation]`: (CM points + symmetry) give the cycles, and a deformation
+   principle carries them along Hodge loci. This is the shape of the known proofs for abelian varieties (Deligne
+   for absolute Hodge; Markman for cycles), not a new idea. It stops in general for two reasons:
+   - the variational Hodge conjecture is open;
+   - a Hodge locus need not contain a special point where the cycle is known.
+
+   Positive-dimensional Hodge loci of level ≥ 3 are special subvarieties (Baldi–Klingler–Ullmo); level ≤ 2
+   behaves differently `[source, P]`. Whether such a locus contains a point where a cycle is known is a
+   separate question, which this structure theorem does not answer `[hand]`.
+4. **Integrally** the picture is cleaner than in general: on `E_i⁴` the four curves give all integral Hodge
+   classes in `H₂` and `H₄` (stage 5). The integral conjecture fails in general (Atiyah–Hirzebruch, Kollár, very
+   general abelian varieties `[S]`), so the integral statement is special to these CM points.
+
+### Physical reading (analogy)
+Hodge classes are supersymmetric fluxes; algebraic cycles are the branes that source them; the conjecture says
+every supersymmetric flux has a brane source. At a CM point (an attractor point, a rational CFT) the symmetries
+supply the branes directly: graphs of symmetries, the four curves. Moving in moduli, a flux can stay
+supersymmetric (Hodge locus) while its branes stop being supersymmetric, and then the source has to be a bound
+state that moves with the moduli: a sheaf, as in Markman's proof (D-branes are sheaves `[memory]`). The integral
+question is charge quantisation. D-brane charges live in K-theory rather than cohomology (Minasian–Moore,
+Witten `[memory]`), and the failure of the integral Hodge conjecture is the mathematical side of that
+mismatch.
 
 ## Reusable components
 `tau-track/TauTrack/S43/HodgeConjectureFor.lean` (stage 1): `HodgeConjectureFor`, `IntegralHodgeConjectureFor`,
