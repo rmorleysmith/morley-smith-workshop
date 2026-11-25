@@ -28,6 +28,18 @@ B (stage 8(b)). The Galois character (142, 0, 42, 0), a second way.
    Hence, with the class h^2,
      t(k) = 1 + chi_-4(k) + [k = 1 mod 4] sum over the other 140 of chi_8(k)^{n_1(a)} = (142, 0, 42, 0),
    which is the character computed geometrically from the planes in s42_evidence.py, part E.
+C (stage 8(c)). The signs s = 21, 9. For the 21 characters of level 2 (type (3,1)):
+     j(a) = p pi^2 (2/p)^{n_1(a)},  and for level 4 the conjugate p pibar^2 (2/p)^{n_3(a)},
+   pi = -chi(-1) J(chi, chi) primary (stage 6(b)). So the 15 characters of shape (1^4 2^2) carry psi and the
+   6 of shape (1^5 3) carry psi chi_8, and s(p) = 15 + 6 (2/p) = 21 (p = 1 mod 8), 9 (p = 5 mod 8).
+D (stage 8(d)). L(H^4(Y), s) = zeta(s-2)^46 L(s-2, chi_-4)^46 L(s-2, chi_8)^25 L(s-2, chi_-8)^25
+                             * L(eta(4z)^6, s-1)^15 L(eta(4z)^6 (x) chi_8, s-1)^6,
+   as an identity of Euler factors (multisets of the 184 Frobenius eigenvalues) at every odd p < 1000.
+   p = 1 mod 4: eigenvalues p^2 (the class h^2) and the 183 Jacobi-sum terms j(a), against the right side
+   built from p = a^2 + b^2 (psi(pi) = pi^2, pi primary) without Jacobi sums. p = 3 mod 4: Frobenius swaps
+   the eigenlines a, -a; Frob^2 acts on each by the Jacobi-sum term over F_(p^2), which is p^4 for all 183
+   (exact, one pass over F_(p^2)); the fixed line (2,...,2) has eigenvalue g(eta)^6/p = -p^2. Pole order at
+   s = 3: 46 over Q, 92 over Q(i), 142 over Q(zeta_8) (characters trivial on Gal(Q(zeta_8)/K)).
 """
 import contextlib
 import io
@@ -150,4 +162,137 @@ print("   shapes (2^6) 1, (1 2^4 3) 30, (1^2 2^2 3^2) 90, (1^3 3^3) 20: classes 
       "of 1s (1 + 90 = 91), over Q(zeta_8) otherwise (30 + 20 = 50)")
 print("   t(k) = 1 + chi_-4(k) + [k = 1 mod 4] sum chi_8(k)^(n_1) = (142, 0, 42, 0) = the plane-lattice "
       "character; 46 / 92 / 142 classes over Q / Q(i) / Q(zeta_8)")
-print("all stage 8(a)(b) assertions passed")
+
+# ---------------------------------------------------------------- C. the signs s(p) = 21, 9
+LEVEL2 = [a for a in CH6 if level(a) == 2]
+LEVEL4 = [a for a in CH6 if level(a) == 4]
+assert Counter(shape(a) for a in LEVEL2) == {(1, 1, 1, 1, 2, 2): 15, (1, 1, 1, 1, 1, 3): 6}
+def jacobi_11(p):                                     # J(chi, chi) for the quartic character with chi(g) = i
+    g = primitive_root(p); ind = [0] * p; x = 1
+    for k in range(p - 1):
+        ind[x] = k; x = x * g % p
+    c = [0, 0, 0, 0]
+    for t in range(2, p):
+        c[(ind[t] + ind[(1 - t) % p]) % 4] += 1
+    return (c[0] - c[2], c[1] - c[3])
+for p in [q for q in range(5, 200) if is_prime(q) and q % 4 == 1]:
+    js = weil_terms(p)
+    J = jacobi_11(p); pi2 = gmul(J, J); pibar2 = (pi2[0], -pi2[1])
+    for a in LEVEL2:
+        assert js[a] == gmul((p * legendre2(p) ** a.count(1), 0), pi2), (p, a)
+    for a in LEVEL4:
+        assert js[a] == gmul((p * legendre2(p) ** a.count(3), 0), pibar2), (p, a)
+    s_p = sum(legendre2(p) ** a.count(1) for a in LEVEL2)
+    assert s_p == {1: 21, 5: 9}[p % 8]
+print("C. type (3,1): j(a) = p pi^2 (2/p)^(number of 1s), type (1,3) the conjugate: the 15 characters "
+      "(1^4 2^2) carry psi, the 6 characters (1^5 3) carry psi chi_8; s(p) = 15 + 6 (2/p) = 21, 9")
+
+# ---------------------------------------------------------------- D. Euler factors and pole orders
+def primary_pi(p):                                    # p = pi pibar, pi = a + bi primary (a odd, b even, a + b = 1 mod 4)
+    for b in range(0, isqrt(p) + 1, 2):
+        a2 = p - b * b; a = isqrt(a2)
+        if a * a == a2 and a % 2:
+            for aa, bb in ((a, b), (-a, b), (a, -b), (-a, -b)):
+                if (aa + bb) % 4 == 1:
+                    return (aa, bb)
+    raise AssertionError(p)
+def jacobi_fp2(p):                                    # all J(chi^r, chi^s) over F_{p^2}, p = 3 mod 4, t^2 = -1
+    q = p * p
+    def mul(u, w): return ((u[0] * w[0] - u[1] * w[1]) % p, (u[0] * w[1] + u[1] * w[0]) % p)
+    def power(u, e):
+        r = (1, 0)
+        while e:
+            if e & 1:
+                r = mul(r, u)
+            u = mul(u, u); e >>= 1
+        return r
+    n = q - 1
+    fac = [r for r in range(2, isqrt(n) + 2) if n % r == 0 and is_prime(r)]
+    m = n
+    for r in fac:
+        while m % r == 0:
+            m //= r
+    if m > 1:
+        fac.append(m)
+    g = next((a, b) for a in range(p) for b in range(1, p)
+             if all(power((a, b), n // r) != (1, 0) for r in fac))
+    ci = bytearray(q)                                 # chi-index (exponent mod 4) of a + b t at a + b p
+    x0, x1 = 1, 0; g0, g1 = g
+    for k in range(n):
+        ci[x0 + x1 * p] = k & 3
+        x0, x1 = (x0 * g0 - x1 * g1) % p, (x0 * g1 + x1 * g0) % p
+    assert (x0, x1) == (1, 0)
+    joint = [[0] * 4 for _ in range(4)]
+    for idx in range(q):
+        a0, a1 = idx % p, idx // p
+        if (a0, a1) in ((0, 0), (1, 0)):
+            continue
+        y = (1 - a0) % p + ((-a1) % p) * p
+        joint[ci[idx]][ci[y]] += 1
+    J = {}
+    for r in (1, 2, 3):
+        for s_ in (1, 2, 3):
+            re = im = 0
+            for u in range(4):
+                for v in range(4):
+                    w = IPOW[(r * u + s_ * v) % 4]
+                    re += joint[u][v] * w[0]; im += joint[u][v] * w[1]
+            J[r, s_] = (re, im)
+    chim1 = ci[(p - 1) + 0 * p]
+    return J, chim1
+def weil_terms_q(J, chim1, q):
+    def j_of(a):
+        coef, cur = (1, 0), None
+        for r in a:
+            if cur is None:
+                cur = r; continue
+            if (cur + r) % 4:
+                coef = gmul(coef, J[cur, r]); cur = (cur + r) % 4
+            else:
+                coef = gmul(gmul(coef, IPOW[(cur * chim1) % 4]), (q, 0)); cur = None
+        assert cur is None and coef[0] % q == 0 and coef[1] % q == 0
+        return (coef[0] // q, coef[1] // q)
+    return {a: j_of(a) for a in CH6}
+# multiplicities of the Galois representation H^4(Y) over Q (from B and C)
+MULT = {"1": 46, "chi_-4": 46, "chi_8": 25, "chi_-8": 25}
+CHAR = {"1": lambda p: 1, "chi_-4": lambda p: 1 if p % 4 == 1 else -1,
+        "chi_8": legendre2, "chi_-8": lambda p: (1 if p % 4 == 1 else -1) * legendre2(p)}
+N_PSI, N_PSI8 = 15, 6
+n1, n3 = 0, 0
+for p in [q for q in range(3, 1000) if is_prime(q)]:
+    rhs = Counter()
+    for name, mlt in MULT.items():                    # zeta(s-2)^46 L(s-2, chi_-4)^46 L(s-2, chi_8)^25 L(s-2, chi_-8)^25
+        rhs[(CHAR[name](p) * p * p, 0)] += mlt
+    if p % 4 == 1:
+        a, b = primary_pi(p); pi = (a, b)
+        psi_pi, psi_pibar = gmul(pi, pi), gmul((a, -b), (a, -b))    # psi(pi) = pi^2 for primary pi
+        for e, cnt in ((1, N_PSI), (legendre2(p), N_PSI8)):         # L(eta(4z)^6, s-1)^15 L(eta(4z)^6 x chi_8, s-1)^6
+            rhs[(e * p * psi_pi[0], e * p * psi_pi[1])] += cnt
+            rhs[(e * p * psi_pibar[0], e * p * psi_pibar[1])] += cnt
+        js = weil_terms(p)
+        lhs = Counter(js.values()); lhs[(p * p, 0)] += 1           # the class h^2
+        n1 += 1
+    else:
+        for cnt in (N_PSI, N_PSI8):                   # inert p: a_p = 0, det = -p^2: eigenvalues +-p, twisted: +-p^2
+            rhs[(p * p, 0)] += cnt; rhs[(-p * p, 0)] += cnt
+        J, chim1 = jacobi_fp2(p)
+        assert chim1 % 4 == 0                         # chi(-1) = 1: chi is trivial on F_p^x
+        jq = weil_terms_q(J, chim1, p * p)
+        assert all(v == (p ** 4, 0) for v in jq.values()), p        # Frob^2 = p^4 on every eigenline
+        lhs = Counter({(p * p, 0): 1, (-p * p, 0): 1})              # h^2, and (2,...,2) with g(eta)^6/p = -p^2
+        pairs = {frozenset((a, tuple((-x) % 4 for x in a))) for a in CH6 if a != (2,) * 6}
+        assert len(pairs) == 91
+        for _ in pairs:                               # Frob swaps a, -a: roots of 1 - p^4 X^2
+            lhs[(p * p, 0)] += 1; lhs[(-p * p, 0)] += 1
+        n3 += 1
+    assert sum(rhs.values()) == sum(lhs.values()) == 184
+    assert lhs == rhs, p
+# pole order at s = 3 over K with Galois group H <= (Z/8)^x: multiplicities of characters trivial on H
+def pole_order(H): return sum(m for name, m in MULT.items() if all(CHAR[name](k) == 1 for k in H))
+POLES = {"Q": pole_order((1, 3, 5, 7)), "Q(i)": pole_order((1, 5)), "Q(zeta_8)": pole_order((1,))}
+assert POLES == {"Q": 46, "Q(i)": 92, "Q(zeta_8)": 142}
+print(f"D. L(H^4(Y), s) = zeta(s-2)^46 L(s-2, chi_-4)^46 L(s-2, chi_8)^25 L(s-2, chi_-8)^25 "
+      f"L(eta(4z)^6, s-1)^15 L(eta(4z)^6 x chi_8, s-1)^6: Euler factors equal (degree 184) at all "
+      f"{n1 + n3} odd primes < 1000 ({n3} with F_(p^2) Jacobi sums)")
+print(f"   pole order at s = 3: {POLES['Q']} / {POLES['Q(i)']} / {POLES['Q(zeta_8)']} over Q / Q(i) / Q(zeta_8)")
+print("all stage 8(a)-(d) assertions passed")

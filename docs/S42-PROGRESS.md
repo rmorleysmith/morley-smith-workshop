@@ -29,7 +29,7 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 6(c). Script: Pham's polyhedron `μ₄ ∗ μ₄ ∗ μ₄` (12, 48, 64), `H₂ = ℤ²⁷` by Smith normal form, `27 = 21 + 6` characters; `∫_Δ ω = ϖ²/(2√2)`, Pham's cycle `−ζ₈ϖ²`; Deligne for `T` by hand, up to `ℚ̄^×` | **done 25 Nov 2026** | scripts/numerics/pham_polyhedron.py | see git log |
 | 7. Gluing: `NS` (disc −64, `(ℤ/8)²`) `⊕ T = diag(8,8)` `⊂ H²` (the K3 lattice), `σ` glues; Hodge classes in `T ⊗ T`: `c = 64` (in `T ⊗ T`), `c = 1` (`T ⊗ T`-parts); 69 / 0 classes with `½G·G ≤ 24` | **done 25 Nov 2026** | scripts/numerics/fermat_glue.py | see git log |
 | 8(a)(b). The fourfold: `P·P = 7`, `P·P′ = −2` from Chern classes and from `H² = ` four planes; the Galois character `(142, 0, 42, 0)` from level-3 characters (`j(a) = p²(2/p)^{n₁(a)}`) | **done 25 Nov 2026** | scripts/numerics/fermat_fourfold.py (parts A, B) | see git log |
-| 8(c)(d). The signs 21, 9 from Jacobi sums; `L(H⁴(Y), s)` as Euler factors, pole orders 46/92/142 | not started | | |
+| 8(c)(d). Type `(3,1)`: `j(a) = pπ²(2/p)^{n₁(a)}`, so 15 characters carry `ψ`, 6 carry `ψχ₈`, `s = 15 + 6(2/p)`; `L(H⁴(Y), s) = ζ(s−2)^{46}L(s−2,χ₋₄)^{46}L(s−2,χ₈)^{25}L(s−2,χ₋₈)^{25}L(η(4z)⁶, s−1)^{15}L(η(4z)⁶⊗χ₈, s−1)⁶` at all odd `p < 1000`; poles 46/92/142 | **done 25 Nov 2026** | scripts/numerics/fermat_fourfold.py (parts C, D) | see git log |
 | 8(e). Discriminant of the plane lattice; Lean `decide` 21/141/21; Shioda, Ran | not started | | |
 | 9. Hodge classes in Lean | not started | | |
 | 10. Dictionary | not started | | |
@@ -1562,10 +1562,77 @@ each character is a charge sector; the Galois group acts on sectors like a discr
 and the sectors with an odd number of unit charges carry an extra `ℤ/2` (`√2 ↦ −√2`) that the even
 ones do not.
 
+## Stage 8(c)(d): the transcendental part and the L-function of `H⁴(Y)` (script, 25 Nov 2026)
+
+`scripts/numerics/fermat_fourfold.py`, parts C and D: standard library, exact, about 13 s in all
+(parts A–D), exits 0. Results are `[script]` unless tagged.
+
+### Definitions
+- For `p ≡ 1 mod 4`, `χ`, `J(χ, χ)` and the primary prime `π = −χ(−1)J(χ, χ)` are those of stage 6(b);
+  `ψ(π) = π²` for primary `π` (λ(π) = 1). `n₁(a)`, `n₃(a)` count the entries 1 and 3 of a character `a`.
+- The **Euler factor** of a Galois representation `V` at a good prime `p` is `det(1 − Frob_p·X | V)`, with
+  `X = p^{−s}`; two L-functions agree at `p` when their Euler factors agree, that is when the multisets of
+  Frobenius eigenvalues agree.
+- `H⁴(Y)` has rank 184: the class `h²`, 141 characters of level 3 (type `(2,2)`), 21 of level 2 (type
+  `(3,1)`) and 21 of level 4 (type `(1,3)`).
+- For `p ≡ 3 mod 4`, Frobenius sends the eigenline of `a` to that of `pa = −a` (it acts on `μ₄` by
+  `ζ ↦ ζ^p` `[memory]`), so on `V_a ⊕ V_{−a}` its characteristic polynomial is `1 − c_aX²`, with `c_a` the
+  eigenvalue of `Frob_p²`, the Jacobi-sum term of `a` over `𝔽_{p²}`.
+
+### Results
+C. **The signs `s(p)`.** For the 21 characters of type `(3,1)`:
+
+   **`j(a) = p·π²·(2/p)^{n₁(a)}`**, and for type `(1,3)` the conjugate `p·π̄²·(2/p)^{n₃(a)}`
+
+   (all 21 primes `p ≡ 1 mod 4` below 200). So **the 15 characters of shape `(1⁴2²)` carry `ψ`** (their
+   eigenvalues are `pψ(π), pψ(π̄)`) and **the 6 of shape `(1⁵3)` carry `ψχ₈`**; the transcendental part of
+   `H⁴(Y)` is `15·T(−1) ⊕ 6·(T ⊗ χ₈)(−1)`, and `s(p) = 15 + 6(2/p) = 21, 9` for `p ≡ 1, 5 mod 8`: the signs of the
+   known input, derived. The rule `(2/p)^{n₁}` is the same as for level 3 (stage 8(b)).
+D. **The L-function.**
+
+   **`L(H⁴(Y), s) = ζ(s−2)⁴⁶ L(s−2, χ₋₄)⁴⁶ L(s−2, χ₈)²⁵ L(s−2, χ₋₈)²⁵ · L(η(4z)⁶, s−1)¹⁵ L(η(4z)⁶ ⊗ χ₈, s−1)⁶`**
+
+   as an identity of Euler factors of degree 184 at **all 167 odd primes `p < 1000`**:
+   - `p ≡ 1 mod 4`: the left side is `{p²} ∪ {j(a)}` from exact Jacobi sums; the right side is built from
+     `p = a² + b²` alone (`ψ(π) = π²`, `π` primary), with no Jacobi sums;
+   - `p ≡ 3 mod 4` (87 primes): one pass over `𝔽_{p²}` (`t² = −1`) gives all Jacobi sums there; **`Frob_p²` acts
+     by `p⁴` on all 183 eigenlines**; the fixed line `(2,…,2)` has eigenvalue `g(η)⁶/p = (η(−1)p)³/p = −p²`
+     (Gauss's `g(η)² = η(−1)p` `[memory]`, and the `𝔽_p` count of part B for `p < 200`); so the left side is
+     `(1 − p⁴X²)⁹²`, as is the right side (`a_p = 0`, `det = −p²` at inert `p`).
+
+   **Pole order at `s = 3`**: only `ζ(s − 2)` has a pole there (`L(1, χ) ≠ 0` for the three non-trivial
+   characters; `L(η(4z)⁶, 2) = ϖ²/8 ≠ 0`, stage 4; `L(η(4z)⁶ ⊗ χ₈, 2) ≠ 0` `[memory]`, the edge of the strip).
+   Over a field `K ⊂ ℚ(ζ₈)` the pole order is the number of characters trivial on `Gal(ℚ(ζ₈)/K)`, weighted:
+   **46 over `ℚ`, 92 over `ℚ(i)`, 142 over `ℚ(ζ₈)`**, equal to the ranks of the algebraic classes defined over
+   those fields (stage 8(b)): the Tate conjecture for `Y`, which holds here because the planes span
+   (`[source]`, Aljovin–Movasati–Villaflor, §0.3).
+
+The factorisation is the shape the Weil–Shioda theory of Fermat varieties predicts; no novelty is
+claimed. §0.3 found no published statement of these exponents.
+
+### Worked example: `p = 5` and `p = 3`
+`p = 5 = 1² + 2²`. The primary prime (`a` odd, `b` even, `a + b ≡ 1 mod 4`) is `π = −1 + 2i`;
+`ψ(π) = π² = −3 − 4i`, `a₅ = ψ(π) + ψ(π̄) = −6`, `(2/5) = −1`. Eigenvalues on `H⁴`:
+`25` (×92), `−25` (×50), `5ψ(π) = −15 − 20i` and its conjugate (×15 each), `−5ψ(π)` and its conjugate
+(×6 each). Trace: `25·92 − 25·50 + 15·5·(−6) − 6·5·(−6) = 2300 − 1250 − 450 + 180 = 780`, and
+`#Y(𝔽₅) = 1 + 5 + 5³ + 5⁴ + 780 = 1536`.
+At `p = 3`: all 184 eigenvalues are `±9` (92 each), the trace is 0, and `#Y(𝔽₃) = 1 + 3 + 9 + 27 + 81 − 9 = 112`
+(the non-split quadric).
+
+### Physical reading (analogy)
+The L-function of `H⁴(Y)` is a partition function over the "states" of the fourfold, and the
+factorisation is its decomposition into sectors: 142 algebraic sectors, each a Dirichlet L-function
+shifted to the middle (a pure phase `±p²` at each prime), and 21 copies of the one transcendental
+sector of the K3 surface, the `ψ` of `η(4z)⁶`, twisted in 6 of them by `χ₈`. The pole at `s = 3` counts
+the sectors that are neutral over the chosen field: the more roots of unity are allowed, the more
+sectors become neutral (46, 92, 142).
+
 ## Reusable components
 `scripts/numerics/fermat_fourfold.py` (stage 8): `chern_planes(d)` (self- and line-intersection of
 planes in a degree-`d` fourfold), the 720 groups of four planes summing to `H²`, `weil_terms(p)` (all 183
-exact Jacobi-sum terms of the fourfold), the level-3 rule `j(a) = p²(2/p)^{n₁(a)}`.
+exact Jacobi-sum terms of the fourfold), the level-3 rule `j(a) = p²(2/p)^{n₁(a)}`; `jacobi_fp2(p)` (all
+Jacobi sums of a quartic character over `𝔽_{p²}` in one pass, `p ≡ 3 mod 4`), `weil_terms_q`, `primary_pi`,
+the Euler-factor comparison as multisets of eigenvalues.
 
 `scripts/numerics/fermat_glue.py` (stage 7): exact rational linear algebra (`inverse`, `det`, `inertia`
 (Sylvester), `rat_lattice_basis`, `int_lattice_basis`, `smith_divisors`), `disc_group` and `qform`/`bform`

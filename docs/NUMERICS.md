@@ -88,13 +88,17 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
 
 ## S42 stage 8: the Fermat quartic fourfold (25 Nov 2026, `scripts/numerics/fermat_fourfold.py`)
 
-Standard library, exact, about 7 s (imports `s42_evidence.py`), asserting. Record:
+Standard library, exact, about 13 s (imports `s42_evidence.py`), asserting. Record:
 `docs/S42-PROGRESS.md`, "Stage 8".
 - (a) `P·P = d² − 3d + 3`, `P·P′ = 2 − d` from Chern classes (`7, −2` at `d = 4`; `3, −1` at `d = 3`); the 720
   groups of four planes summing to `H²` and `H²·P = 1` force `(v₀..v₃) = (0, 1, −2, 7)`; `∑P = 240H²`.
 - (b) 183 characters (21/141/21); Weil's formula exact at the 21 primes `p ≡ 1 mod 4 < 200`; level 3:
   `j(a) = p²(2/p)^{n₁(a)}`; `#Y = 1 + p + p³ + p⁴` at `p ≡ 3 mod 4`; `t = (142, 0, 42, 0)` from characters equals
   the plane-lattice character; 46/92/142.
+- (c) type `(3,1)`: `j(a) = pπ²(2/p)^{n₁(a)}`, type `(1,3)` the conjugate; `s = 15 + 6(2/p)`.
+- (d) Euler factors of `L(H⁴(Y), s)` against `ζ(s−2)⁴⁶L(s−2,χ₋₄)⁴⁶L(s−2,χ₈)²⁵L(s−2,χ₋₈)²⁵L(η(4z)⁶, s−1)¹⁵
+  L(η(4z)⁶⊗χ₈, s−1)⁶`, degree 184, all 167 odd `p < 1000` (87 via exact Jacobi sums over `𝔽_{p²}`, where
+  `Frob_p²` is `p⁴` on all 183 eigenlines); pole orders 46/92/142. Runtime of the whole script about 13 s.
 
 ## S42 stage 7: gluing on the Fermat quartic (25 Nov 2026, `scripts/numerics/fermat_glue.py`)
 
