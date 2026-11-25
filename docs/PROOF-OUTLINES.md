@@ -3260,3 +3260,42 @@ TauCeti's partial zeta function `rayClassCoeff` (stage 1(c)) `[S42 1(c)]`. The p
 of the functional equation (removable; not treated) `[not on the roadmap]`. TauCeti `main` has the
 functional equation of every partial zeta function of every number field
 (`completedPartialZeta_one_sub`); this file does not use it and does not replace it.
+
+### S42 stage 1(c). Partial zeta functions of an imaginary quadratic field are Epstein zeta functions; class group L-functions (`tau-track/TauTrack/S42/ClassZeta.lean`, 25 Nov 2026)
+
+Statement. `K` imaginary quadratic, `J` a non-zero integral ideal, `c` the class of `J⁻¹`. Then
+`ζ(s, c) = N(J)^s/w · Z_J(s)` for `Re s > 1` (`partialZeta_eq_LSeries`); the right side continues it,
+with residue `2π/(w√|d_K|)` at `s = 1` (`tendsto_partialZeta_residue`) and
+`ξ(1 − s, c) = ξ(s, c)` for `ξ(s, c) = (√|d_K|/2π)^s Γ(s) ζ(s, c)` (`completedPartialZeta_one_sub`).
+`ζ_K = ∑_c ζ(·, c)`; for a class group character `χ`, `L(s, χ) = ∑_c χ(c) ζ(s, c)` continues to
+`ℂ ∖ {1}`, `ξ(1 − s, χ) = ξ(s, χ)`, and the residue vanishes for `χ ≠ 1`.
+
+1. **Cone** (`fundamentalCone_eq`): Mathlib's cone is `logMap⁻¹(fundamental domain of the unit
+   lattice) ∖ {norm = 0}`. The unit lattice has a basis indexed by `Fin (rank K)`, and
+   `rank K = #places − 1 = 0`, so the condition "all coordinates in `[0, 1)`" is empty.
+2. **Points** (`idealSetEquivNonzero`): in the mixed space of `K`, `norm x = ⟨x, x⟩`
+   (`mixedInner_self_eq_norm`), which is positive for `x ≠ 0`. So the points of the lattice of `J` in
+   the cone are its non-zero points, and TauCeti's sum over `idealSet K J` is the Epstein series
+   (`tsum_idealSet_eq_epsteinZeta`).
+3. **Partial zeta** (`partialZeta_eq_LSeries`): TauCeti's
+   `LSeries_rayClassCoeff_one_eq_tsum_idealSet` (Neukirch VII (5.3)–(5.4)) gives
+   `ζ(s, c) = N(J)^s/w · ∑_{idealSet}`; steps 1–2 and `epsteinCont_eq` finish.
+4. **Residue**: `Z_J` has residue `π/covol(J)` (S41), `covol(J) = N(J)√|d_K|/2`
+   (`covolume_idealLattice_mk0`, from Mathlib's `covolume_idealLattice`), and `N(J)^s/w → N(J)/w`.
+   The norms cancel.
+5. **Functional equation** (`completedPartialZeta_one_sub`): `ξ = V^s/w · Λ_J` with `V = covol(J)`.
+   Stage 1(b) gives `Λ_J(1 − s) = V⁻¹ (V²)^s Λ_J(s)`; `V^{1−s} = V/V^s` and `(V²)^s = V^s·V^s` for
+   `V > 0`. The classical normalisation (`completedPartialZeta_eq`) splits
+   `V^s = N(J)^s (√|d_K|/2)^s`.
+6. **Sums**: representatives exist because `idealClass` is onto (TauCeti's moving lemma,
+   `exists_classRep`). `ζ_K = ∑_c ζ(·, c)` is TauCeti's `sum_LSeries_rayClassCoeff_one`, and
+   `L(s, χ) = ∑_c χ(c)ζ(s, c)` its `sum_mul_LSeries_rayClassCoeff`; the functional equation and
+   differentiability pass to finite sums.
+7. **Residue of `L(s, χ)`**: the sum of the residues is `(∑_c χ(c))·2π/(w√|d_K|)`, and
+   `∑_c χ(c) = 0` for `χ ≠ 1` (Mathlib's `sum_hom_units_eq_zero`).
+
+Not proved. Holomorphy of the continuation of `L(s, χ)` at `s = 1` for `χ ≠ 1`, and `L(1, χ) ≠ 0`
+`[not on the roadmap]`. The identification with TauCeti's `heckeLFunctionC` (a canonical continuation
+defined at the pin without an existence theorem) `[S42 3]`. The instance `D = −20` and Kronecker's
+factorisation `L(s, χ) = L(s, χ₋₄)L(s, χ₅)` in Lean (script only) `[S42 1(a)]`. The points
+`s = 0, −1, −2, …`.

@@ -211,4 +211,27 @@ for D in DISCS:
             assert err < 1e-12, (D, (a, b, c), t, err)
 print(f"E. theta of each class is self-dual: theta(1/t) = t theta(t) for all "
       f"{sum(len(v) for v in FORMS.values())} reduced forms, relative error <= {worst:.1e}")
+# ---------------------------------------------------------------- F. residues and the value at s = 1
+# (stage 1(c)) Every class has the same residue 2 pi / (w sqrt|D|) at s = 1, so for D = -20 the
+# residue of zeta_K is h times that, pi / sqrt 5, and the genus character L-function
+# (Z_{Q0} - Z_{Q1}) / 2 = L(s, chi_-4) L(s, chi_5) has no pole: its value at s = 1 is
+# (pi / 4) (2 log(phi) / sqrt 5), phi the golden ratio (class number formula of Q(sqrt 5)).
+from math import log
+def L1(D, blocks=200000):                               # sum chi_D(n)/n, one period at a time
+    period = abs(D)
+    vals = [kron(D, r) for r in range(1, period + 1)]
+    tot = 0.0
+    for k in range(blocks):
+        tot += sum(v / (period * k + r) for r, v in enumerate(vals, start=1))
+    return tot
+phi = (1 + sqrt(5)) / 2
+L1_m4, L1_5 = L1(-4), L1(5)
+assert abs(L1_m4 - pi / 4) < 1e-6 and abs(L1_5 - 2 * log(phi) / sqrt(5)) < 1e-6, (L1_m4, L1_5)
+value = L1_m4 * L1_5
+assert abs(value - pi * log(phi) / (2 * sqrt(5))) < 1e-6
+h20, w20 = len(FORMS[-20]), units(-20)
+assert abs(h20 * 2 * pi / (w20 * sqrt(20)) - pi / sqrt(5)) < 1e-15
+print(f"F. D = -20: residue of each partial zeta 2 pi/(w sqrt 20) = {2 * pi / (w20 * sqrt(20)):.6f}, "
+      f"of zeta_K pi/sqrt 5 = {pi / sqrt(5):.6f}; L(1, genus character) = "
+      f"pi log(phi)/(2 sqrt 5) = {value:.6f}")
 print("all stage 1(a) assertions passed")

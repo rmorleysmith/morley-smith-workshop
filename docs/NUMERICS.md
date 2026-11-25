@@ -98,6 +98,9 @@ Standard library, under a second, asserting. Record: `docs/S42-PROGRESS.md`, "St
 - `D = −23, −31, −59`: `(r_{Q₀} − r_{Q₁})/2` multiplicative, `a_p = #roots(f mod p) − 1`
   (`f = x³ − x − 1`, `x³ + x + 1`, `x³ + 2x + 1`), `p ≤ 400`; for `−23` equal to `η(z)η(23z)`.
 - `θ_{Q̃}(1/t) = t·θ_{Q̃}(t)` for every reduced form (floating point, `10⁻¹⁵`).
+- Part F (stage 1(c)), `D = −20`: residue of each partial zeta function `2π/(w√20) = 0.702481`, of
+  `ζ_K` `π/√5 = 1.404963`; `L(1, χ₋₄) = π/4`, `L(1, χ₅) = 2 log φ/√5`, product
+  `π log φ/(2√5) = 0.338042` (sums over `2·10⁵` periods, tolerance `10⁻⁶`).
 
 ## S42 evidence (25 Nov 2026, `scripts/numerics/s42_evidence.py`)
 

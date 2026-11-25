@@ -13,7 +13,7 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 0. Prior art and library scan | **done 25 Nov 2026** | this file | see git log |
 | 1(a). Ideal classes as lattices: reduced forms, class numbers, `ζ_K` as a sum over classes, genus characters, `D = −23, −31, −59` | **done 25 Nov 2026** | scripts/numerics/epstein_class_group.py | see git log |
 | 1(b). Lean: every lattice of the plane is similar to its dual; `Λ_L(1 − s) = covol(L)^{2s−1}Λ_L(s)`; ideal lattices | **done 25 Nov 2026** | tau-track/TauTrack/S42/PlanarEpstein.lean | see git log |
-| 1(c). Lean: the partial zeta function of a class = `N(J)^s/w ·` Epstein zeta of the ideal lattice; `ζ_K` and `L(s, χ)` as sums over classes; `D = −20` | not started | | |
+| 1(c). Lean: the partial zeta function of a class = `N(J)^s/w ·` Epstein zeta of the ideal lattice; `ζ_K` and `L(s, χ)` as sums over classes; functional equation and residue of `L(s, χ)` | **done 25 Nov 2026** (the `D = −20` instance is script only) | tau-track/TauTrack/S42/ClassZeta.lean; part F of scripts/numerics/epstein_class_group.py | see git log |
 | 2. Symmetry is not stability: zeros of `Z_{x²+5y²}` off the line | not started | | |
 | 3. Harmonic twists; continuation of `L(ψ, s)`, `L(ψ², s)`; `L(ψ², 3) ≠ 0` | not started | | |
 | 4. Periods: `ϖ`, Kronecker limit, critical values | not started | | |
@@ -315,7 +315,95 @@ The identification of the partial zeta function of an ideal class (TauCeti's `ra
 `N(J)^s/w·Z` of the ideal lattice, and the sums over the class group: stage 1(c). The functional
 equation at `s = 0, −1, −2, …`.
 
+## Stage 1(c): partial zeta functions are Epstein zeta functions; class group L-functions (Lean, 25 Nov 2026)
+
+`tau-track/TauTrack/S42/ClassZeta.lean`. Builds (`lake build`, 21,311 jobs), no `sorry`, axioms
+`propext, Classical.choice, Quot.sound`. "Results" 1–6 are `[Lean]`; the worked example is `[script]`.
+
+### Definitions
+
+- `K` imaginary quadratic, `w` the number of roots of unity in `K` (Mathlib's `torsionOrder K`), `d_K`
+  the discriminant.
+- The **ideal class group** `Cl(K)` is, in TauCeti, the ray class group of the trivial modulus
+  [`RayClassGroup (Modulus.one K)`]; `idealClass` sends a non-zero integral ideal to its class.
+- For a class `c`, the **partial zeta function** is `ζ(s, c) = ∑_{𝔟 ∈ c} N(𝔟)^{−s}` (`Re s > 1`). In
+  TauCeti it is the Dirichlet series `LSeries (normCoeff K (rayClassCoeff (Modulus.one K) c))`: the
+  coefficient of `n^{−s}` is the number of integral ideals of norm `n` in the class `c`.
+- A **class group character** is a homomorphism `χ : Cl(K) → ℂˣ` [`RayClassCharacter (Modulus.one K)`];
+  its L-series is `L(s, χ) = ∑_𝔞 χ(𝔞) N(𝔞)^{−s}`. In modern terms: an everywhere unramified Hecke
+  character of finite order, or a one-dimensional representation of `Gal(H/K)`.
+- The **fundamental cone** (Mathlib) is a set of representatives of the mixed space modulo the units
+  of infinite order. TauCeti writes `ζ(s, c)` as a sum over the lattice points of `J` in that cone.
+- New here: `partialZeta J s = N(J)^s / w · Z_J(s)`, with `Z_J` the continued Epstein zeta function
+  (`epsteinCont`) of the ideal lattice of `J`; `completedPartialZeta J s = covol(J)^s / w · Λ_J(s)`;
+  `classL rep χ s = ∑_c χ(c)·partialZeta (rep c) s` and `completedClassL`, for a choice `rep` of an
+  integral ideal in the inverse of each class (`exists_classRep`).
+
+### Results
+
+1. `fundamentalCone_eq`: for imaginary quadratic `K` the fundamental cone is the whole mixed space
+   minus the points of norm zero. There are no units of infinite order, so nothing is divided out.
+2. `partialZeta_eq_LSeries`: **`ζ(s, c) = N(J)^s / w · Z_J(s)`** for `Re s > 1`, where `c` is the
+   class of `J⁻¹`. The right side is defined for all `s` and holomorphic off `s = 1`
+   (`differentiableAt_partialZeta`): it is the continuation of the partial zeta function.
+3. `tendsto_partialZeta_residue`: the residue at `s = 1` is **`2π / (w √|d_K|)`**, the same for
+   every class. (Ideals are equidistributed among the classes.)
+4. `completedPartialZeta_one_sub`: **`ξ(1 − s, c) = ξ(s, c)`**, with
+   `ξ(s, c) = (√|d_K| / 2π)^s Γ(s) ζ(s, c)` (`completedPartialZeta_eq`). Each class has its own
+   functional equation.
+5. `dedekindZeta_eq_sum_partialZeta`: **`ζ_K(s) = ∑_c ζ(s, c)`** for `Re s > 1`: the Dedekind zeta
+   function is a sum of `h` Epstein zeta functions.
+6. `classL_eq_LSeries`, `differentiableAt_classL`, `completedClassL_one_sub`,
+   `tendsto_classL_residue`, `tendsto_classL_residue_of_ne_one`: for every class group character `χ`,
+   **`L(s, χ) = ∑_c χ(c) ζ(s, c)`** for `Re s > 1`; the right side continues `L(s, χ)` to `ℂ ∖ {1}`;
+   its completion satisfies **`ξ(1 − s, χ) = ξ(s, χ)`**; and for `χ ≠ 1`, `(s − 1)L(s, χ) → 0` at
+   `s = 1` (the poles of the classes cancel, because `∑_c χ(c) = 0`).
+
+Hypotheses in the functional equations: `s ≠ 1` and `s ∉ {0, −1, −2, …}`.
+
+Relation to what exists: items 2 and 5 rest on TauCeti's `LSeries_rayClassCoeff_one_eq_tsum_idealSet`
+and `sum_LSeries_rayClassCoeff_one`, item 6 on `sum_mul_LSeries_rayClassCoeff`, all at our pin. The
+continuation and functional equation come from S41 and stage 1(b). TauCeti `main` has
+`completedPartialZeta_one_sub` and `completedDedekindZeta_eq_sum_completedPartialZeta` for every number
+field; on `main` there is still no functional equation for `heckeLFunctionC` (§0.5), so item 6 is, for
+class group characters of imaginary quadratic fields, a statement not found there on 25 Nov 2026.
+
+### Worked example: `K = ℚ(√−5)`, `d_K = −20`, `w = 2`, `h = 2`
+
+- Each of the two partial zeta functions has residue `2π/(2√20) = 0.702481` at `s = 1`.
+- `ζ_K` has residue `2 × 0.702481 = π/√5 = 1.404963`: the class number formula `2πh/(w√|d_K|)`.
+- The genus character `χ` (`+1` on the class of `x² + 5y²`, `−1` on the other) has
+  `L(s, χ) = ζ(s, c₀) − ζ(s, c₁) = ½(Z_{x²+5y²} − Z_{2x²+2xy+3y²})`. Its two poles cancel
+  (`tendsto_classL_residue_of_ne_one`), and its value at `s = 1` is
+  `L(1, χ₋₄)·L(1, χ₅) = (π/4)·(2 log φ/√5) = π log φ/(2√5) = 0.338042`, with `φ` the golden ratio.
+  The factorisation `L(s, χ) = L(s, χ₋₄)L(s, χ₅)` is asserted on coefficients (stage 1(a), C); the two
+  values at 1 are asserted numerically to `10⁻⁶` (script, part F). `[script]`
+
+So the difference of the Epstein zeta functions of the two forms of discriminant `−20`, at `s = 1`,
+is `π log φ/√5`: the regulator of the real field `ℚ(√5)` appears in a statement about two positive
+definite lattices.
+
+### Physical reading (analogy)
+
+The two tori of `D = −20` have the same area, so the same Weyl law: the residue, which counts states
+to leading order, cannot tell them apart. The L-function of the non-trivial character is the
+difference of their spectra, and it is finite at `s = 1`: the tori differ only below leading order.
+
+### Not done in 1(c)
+The `D = −20` instance in Lean: it needs the field `ℚ(√−5)`, its class group of order 2 and Kronecker's
+genus theorem; TauCeti `main` has `BinaryQuadraticForm/GenusCharacter`, not at our pin. It is asserted by
+script. That the continuation of `L(s, χ)`, `χ ≠ 1`, extends holomorphically across `s = 1` (only the
+vanishing of the residue is proved). Non-vanishing of `L(1, χ)`.
+
 ## Reusable components
+`tau-track/TauTrack/S42/ClassZeta.lean` (stage 1(c)): `card_infinitePlace`, `norm_ne_zero_iff`,
+`fundamentalCone_eq`, `idealSetEquivNonzero`, `tsum_idealSet_eq_epsteinZeta`; `partialZeta`,
+`partialZeta_eq_LSeries`, `differentiableAt_partialZeta`, `covolume_idealLattice_mk0`,
+`tendsto_partialZeta_residue`; `completedPartialZeta`, `completedPartialZeta_one_sub`,
+`completedPartialZeta_eq`; `exists_classRep`, `dedekindZeta_eq_sum_partialZeta`; `classL`,
+`classL_eq_LSeries`, `differentiableAt_classL`, `completedClassL`, `completedClassL_one_sub`,
+`tendsto_classL_residue`, `tendsto_classL_residue_of_ne_one`.
+
 `tau-track/TauTrack/S42/PlanarEpstein.lean` (stage 1(b)): `mixedInner_add_left`, `_smul_left`,
 `_add_right`, `_smul_right`, `_neg_right`, `_zero_right` (bilinearity of TauCeti's `mixedInner`);
 `rotLin`, `mixedInner_rot_rot`, `mixedInner_rot_left`, `mixedInner_self_rot`, `rot_rot`,
