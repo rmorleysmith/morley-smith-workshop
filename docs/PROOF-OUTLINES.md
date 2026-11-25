@@ -3194,3 +3194,17 @@ for `α` prime to 2; at split `p = ππ̄` the factor is `(1 − ψ(π)²X)(1 �
    `a² + b² ≡ 1 mod 2` by `decide` in `ZMod 2`), so `N α ≡ 1 (mod 2)` and `ψ(N α) = (N α)²`.
 3. **Split / inert** (`tensorCharPoly_split`, `tensorCharPoly_inert`): substitute `d = ψ(π)ψ(π̄)` and use 1;
    at inert `p`, `ψ(p) = p²` and `ring`.
+
+### S41 stage 6. `Sp(4)` on `Λ²` of a symplectic 4-space; signature `(2, 3)`; `ℍ₂` as positive 2-planes (`SymplecticOrthogonal.lean`, 25 Nov 2026)
+
+Statement. `Pf(gAgᵀ) = det g·Pf(A)`; symplectic `g` fixes `ω = J`, has `det g = 1`, and preserves `Pf` and `ω^⊥`;
+`(ω^⊥, −Pf)` has an orthogonal basis with values `1, 1, −1, −1, −1`; for symmetric `Z` the Plücker vector `w` of
+`[Z; 1]` is null with `−Pf(Re w) = −Pf(Im w) = det Im Z`, `Re w ⊥ Im w`.
+
+1. **Plücker** (`act_eq`): `(gAgᵀ)_{ij} = ∑_{k<l} a_{kl}(g_{ik}g_{jl} − g_{il}g_{jk})`, i.e. `Λ²g`; coordinatewise `ring`.
+2. **Pfaffian** (`pf_act`): `det_fin_four` (TauCeti) and `ring` on the degree-6 polynomial identity.
+3. **ω fixed** (`mul_J4_mul_transpose`): `(−JgᵀJ)g = −J·J = 1`, so `g(−JgᵀJ) = 1` and `gJgᵀ = J`.
+4. **det = 1** (`det_eq_one_of_isSp`): `Pf(ω) = Pf(gωgᵀ) = det g·Pf(ω)` with `Pf(ω) = −1`.
+5. **Pairing** (`pfPair_act_of_isSp`): polarize `Pf(g(a+b)gᵀ) = Pf(a+b)` with additivity of the action.
+6. **Signature**: `ω^⊥ = {a₁₃ + a₂₄ = 0}`; explicit coordinates of `a` in `perpBasis` (division by 2).
+7. **ℍ₂**: expand the 2 × 2 determinant and real/imaginary parts with `z₁₂ = z₂₁`; `ring`.

@@ -11,10 +11,23 @@
 | 4a. Pole counting for ∏ L(s, χ_i) and for pairs (Lean); instance NS ⊗ NS: order 106 at s = 3 | **done 25 Nov 2026** | tau-track/TauTrack/S41/PoleCount.lean, FermatQuartic.lean | see git log |
 | 4b. T⊗T = L(ψ², s)ζ(s−2)L(χ₋₄, s−2) as Euler factors at every odd p (numeric p < 2000; Lean algebra) | **done 25 Nov 2026** | tau-track/TauTrack/S41/TensorEuler.lean, FermatQuartic.lean, GaussianHecke.lean; scripts/numerics/fermat_tensor_euler.py | see git log |
 | 5. Table 109 / 212 / 404: explicit classes = pole orders (asserting script) | **done 25 Nov 2026** | scripts/numerics/fermat_quartic_table.py | see git log |
-| 6. Λ², Sp(4) → SO(3,3) | next | | |
-| 7. Rankin–Selberg statements | pending | | |
+| 6. Λ² of a symplectic 4-space: Sp(4) → O(Λ², Pf) fixing ω, signature (2,3) on ω^⊥, ℍ₂ → positive 2-planes (Lean) | **done 25 Nov 2026** | tau-track/TauTrack/S41/SymplecticOrthogonal.lean | see git log |
+| 7. Rankin–Selberg statements | next | | |
 
 ## Results so far
+- Stage 6 (`SymplecticOrthogonal.lean`, builds in ~18 s, no `sorry`). In Plücker coordinates on Λ²R⁴ ≅ R⁶,
+  `Pf(a) = a₁₂a₃₄ − a₁₃a₂₄ + a₁₄a₂₃`, g acts by A ↦ gAgᵀ, i.e. by Λ²g (2 × 2 minors; `act_eq`), multiplicatively
+  (`act_mul`). Proved over any commutative ring: `Pf(gAgᵀ) = det g · Pf(A)` (via TauCeti's `det_fin_four`);
+  a symplectic g (gᵀJg = J) fixes ω = J, hence `det g = 1` (Pfaffian proof; Pf(ω) = −1) and Sp(4) preserves
+  Pf, the wedge pairing and ω^⊥. ω^⊥ = {a₁₃ + a₂₄ = 0} has the orthogonal basis `perpBasis` with −Pf values
+  (1, 1, −1, −1, −1) (spanning and independent over any field with 2 ≠ 0): signature (2, 3), so
+  Sp(4) → O(2, 3). For Z ∈ Mat₂(ℂ) the frame [Z; 1] has Plücker vector w with Pf(w) = 0 and
+  ⟨w, ω⟩ = z₂₁ − z₁₂; for symmetric Z, −Pf(Re w) = −Pf(Im w) = det(Im Z) and Re w ⊥ Im w: ℍ₂ maps to
+  positive-definite 2-planes in (ω^⊥, −Pf), the symmetric domain of SO(2, 3). At Z = i·1₂ (`isSiegel_I`)
+  the plane is span(perpBasis 0, perpBasis 1). Not proved: det Λ²g = 1 (the "S" of SO), the spin double
+  cover Sp(4, ℝ) ≅ Spin(2, 3) (S15(f)), Sp(4)-equivariance of Z ↦ span(Re w, Im w), and the bridge from
+  `IsSp` on `Fin 4` to Mathlib's `symplecticGroup (Fin 2)` (a reindexing; Mathlib's `det_eq_one` is the
+  same statement there).
 - Stage 5 (`fermat_quartic_table.py`, ~6 s; reruns stage 1). Over F = ℚ, ℚ(i), ℚ(ζ₈) (H = Gal(ℚ(ζ₈)/F) =
   {1,3,5,7}, {1,5}, {1}):
 
@@ -115,6 +128,11 @@
 - `fermat_quartic_table.py`: `rank_mod` (exact rank mod 2⁶¹ − 1), `averaged_products(H)` (Galois-rational
   products of curves on X × X), Lefschetz traces of an automorphism on T from a curve permutation; the
   table 109 / 212 / 404.
+- `Wedge.antisym`, `coords`, `pf`, `pfPair`, `act`, `wedge2`, `act_eq`, `act_mul`, `pf_act`, `J4`, `omega`,
+  `IsSp`, `mul_J4_mul_transpose`, `act_omega`, `det_eq_one_of_isSp`, `pf_act_of_isSp`, `pfPair_act_of_isSp`,
+  `pfPair_act_omega`, `perpBasis`, `neg_pf_perpBasis`, `eq_sum_perpBasis`, `linearIndependent_perpBasis`,
+  `plucker`, `pf_plucker`, `pfPair_plucker_omega`, `neg_pf_re_plucker`, `neg_pf_im_plucker`,
+  `pfPair_re_im_plucker`, `isSiegel_I` (`SymplecticOrthogonal.lean`).
 - `fermat_quartic_ns.py`: exact `rank_and_basis`, `solve` over ℚ; Galois trace on a lattice spanned by
   permuted curves (trace of the permutation in a basis of the span) — reusable for any surface whose NS
   is spanned by Galois-permuted curves.
@@ -134,6 +152,12 @@
   Jacobi's triple product or the modularity of the theta series of ψ; neither is in Mathlib or TauCeti.
 
 ## Library searches
+- Stage 6 (25 Nov 2026). Mathlib: `Matrix.J`, `symplecticGroup`, `symplecticGroup.transpose_mem`,
+  `symplecticGroup.det_eq_one` (via localization), `mul_eq_one_comm`, `Matrix.PosDef.one`; no Pfaffian.
+  TauCeti: `Matrix.det_fin_four` (used), `Determinant/Skew.lean` (det of skew matrices is a square; no
+  Pfaffian), `Clifford/Spin` (`Spin₅ ≅ Sp₄` over a field when the even Clifford algebra splits, per S15).
+  Our tree: `Siegel.IsSiegel`, `SiegelUpperHalfSpace`, `Siegel/Lagrangian.lean` (`frame Z`). CFSG, Stacks,
+  Weil: not relevant.
 - Stage 4b (25 Nov 2026). Mathlib/TauCeti: no characteristic polynomial of a Kronecker or tensor product
   (grep `charpoly.*kronecker`, `charpoly_tensorProduct`); the identity is proved directly on
   `Polynomial` by `ring`. `Zsqrtd.norm_eq_mul_conj`, `map_intCast`.
