@@ -365,8 +365,9 @@ Relation to what exists: items 2 and 5 rest on TauCeti's `LSeries_rayClassCoeff_
 and `sum_LSeries_rayClassCoeff_one`, item 6 on `sum_mul_LSeries_rayClassCoeff`, all at our pin. The
 continuation and functional equation come from S41 and stage 1(b). TauCeti `main` has
 `completedPartialZeta_one_sub` and `completedDedekindZeta_eq_sum_completedPartialZeta` for every number
-field; on `main` there is still no functional equation for `heckeLFunctionC` (§0.5), so item 6 is, for
-class group characters of imaginary quadratic fields, a statement not found there on 25 Nov 2026.
+field, from which item 6 follows by the same finite sum. No theorem stating a functional equation for
+`heckeLFunctionC` was found on `main` on 25 Nov 2026 (§0.5); several open pull requests there are
+about it.
 
 ### Worked example: `K = ℚ(√−5)`, `d_K = −20`, `w = 2`, `h = 2`
 
