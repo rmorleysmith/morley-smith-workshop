@@ -12,9 +12,33 @@
 | 4b. T⊗T = L(ψ², s)ζ(s−2)L(χ₋₄, s−2) as Euler factors at every odd p (numeric p < 2000; Lean algebra) | **done 25 Nov 2026** | tau-track/TauTrack/S41/TensorEuler.lean, FermatQuartic.lean, GaussianHecke.lean; scripts/numerics/fermat_tensor_euler.py | see git log |
 | 5. Table 109 / 212 / 404: explicit classes = pole orders (asserting script) | **done 25 Nov 2026** | scripts/numerics/fermat_quartic_table.py | see git log |
 | 6. Λ² of a symplectic 4-space: Sp(4) → O(Λ², Pf) fixing ω, signature (2,3) on ω^⊥, ℍ₂ → positive 2-planes (Lean) | **done 25 Nov 2026** | tau-track/TauTrack/S41/SymplecticOrthogonal.lean | see git log |
-| 7. Rankin–Selberg statements | next | | |
+| 7. Rankin–Selberg: local identity (Lean), global identity for η(4z)⁶ (numeric), statements with sources | **done 25 Nov 2026** | tau-track/TauTrack/S41/RankinSelberg.lean; scripts/numerics/rankin_selberg_eta4.py | see git log |
 
 ## Results so far
+- Stage 7. Lean (`RankinSelberg.lean`, no `sorry`): for a 2-dimensional g with trace a, determinant d and
+  `a_{p^m}` from the Hecke recursion, `a_{p^m}²` satisfies the order-3 recursion of
+  `(1 − α²X)(1 − β²X)(1 − αβX)` (a ring identity at each m), so in `R⟦X⟧`
+  `∑ a_{p^m}² X^m · (1 − (a² − 2d)X + d²X²)(1 − dX)² = 1 − d²X²`: the local Rankin–Selberg identity at a
+  good prime. Numerics (`rankin_selberg_eta4.py`, < 1 s): for f = η(4z)⁶ the local identity at all 1006 odd
+  p ≤ 8000 with a_{p^m} read off f, and, coefficient by coefficient for n ≤ 8000,
+  `∑ a_n² n^{−s} · ζ^{(2)}(2s − 4) = L(T⊗T, s) = L(ψ², s) ζ^{(2)}(s − 2) L(χ₋₄, s − 2)`.
+  Statements (not proved here; sources checked 25 Nov 2026 by bibliographic search):
+  * Rankin, *Contributions to the theory of Ramanujan's function τ(n) and similar arithmetical functions*,
+    I and II, Proc. Cambridge Philos. Soc. 35 (1939), 351–356 and 357–372; Selberg, *Bemerkungen über eine
+    Dirichletsche Reihe, die mit der Theorie der Modulformen nahe verbunden ist*, Arch. Math. Naturvid. 43
+    (1940), 47–50: for a cusp form f of weight k, `∑ |a_n|² n^{−s}` continues meromorphically, with a simple
+    pole at s = k whose residue is a positive multiple of the Petersson norm ⟨f, f⟩ (the constant depends on
+    the normalisation of ⟨,⟩ and the level; not checked).
+  * Shimura, *The special values of the zeta functions associated with cusp forms*, Comm. Pure Appl. Math.
+    29 (1976), 783–804: `L(s, f ⊗ g) = L(2s + 2 − k − l, χψ) ∑ a_n b_n n^{−s}` up to bad primes (citation
+    confirmed; the displayed form confirmed only through a secondary source, level-1 case, and here
+    verified numerically for f = g = η(4z)⁶).
+  * Consequence for X: the residue of `∑ a_n² n^{−s}` at s = 3 is `L(ψ², 3)·L(χ₋₄, 1)·½ / ζ^{(2)}(2) =
+    L(ψ², 3)/π`, so ⟨η(4z)⁶, η(4z)⁶⟩ is a positive multiple of `L(ψ², 3)/π`; the pole is the one Tate class
+    `Δ_T` of T⊗T over ℚ (stage 5).
+  * Kudla–Millson (statement only, per the brief): theta lifts of Kudla–Millson Schwartz forms on a lattice
+    of signature (p, q) give generating series of special cycles that are modular; for the flux lattice this
+    is the expected modularity of flux-vacuum counting functions. Not checked against a source.
 - Stage 6 (`SymplecticOrthogonal.lean`, builds in ~18 s, no `sorry`). In Plücker coordinates on Λ²R⁴ ≅ R⁶,
   `Pf(a) = a₁₂a₃₄ − a₁₃a₂₄ + a₁₄a₂₃`, g acts by A ↦ gAgᵀ, i.e. by Λ²g (2 × 2 minors; `act_eq`), multiplicatively
   (`act_mul`). Proved over any commutative ring: `Pf(gAgᵀ) = det g · Pf(A)` (via TauCeti's `det_fin_four`);
@@ -133,6 +157,8 @@
   `pfPair_act_omega`, `perpBasis`, `neg_pf_perpBasis`, `eq_sum_perpBasis`, `linearIndependent_perpBasis`,
   `plucker`, `pf_plucker`, `pfPair_plucker_omega`, `neg_pf_re_plucker`, `neg_pf_im_plucker`,
   `pfPair_re_im_plucker`, `isSiegel_I` (`SymplecticOrthogonal.lean`).
+- `heckeSeq`, `heckeSeq_sq_rec`, `rankinSelberg_local'`, `rankinSelberg_local` (`RankinSelberg.lean`):
+  the local Rankin–Selberg identity. `rankin_selberg_eta4.py`: local and global identities for η(4z)⁶.
 - `fermat_quartic_ns.py`: exact `rank_and_basis`, `solve` over ℚ; Galois trace on a lattice spanned by
   permuted curves (trace of the permutation in a basis of the span) — reusable for any surface whose NS
   is spanned by Galois-permuted curves.
@@ -152,6 +178,11 @@
   Jacobi's triple product or the modularity of the theta series of ψ; neither is in Mathlib or TauCeti.
 
 ## Library searches
+- Stage 7 (25 Nov 2026). Mathlib and TauCeti: no Rankin–Selberg (grep `rankin`: only a "Rankin-style"
+  ideal count in `EffectiveBounds/IdealCount` and citations of Zagier in a volume Rankin edited).
+  `PowerSeries.coeff_mul_X_pow`, `coeff_mul_X_pow'`, `coeff_C_mul`, `coeff_X`. Sources: web search for the
+  three papers above (Cambridge Core, Wikipedia/MathWorld for Rankin and Selberg; Wiley DOI
+  10.1002/cpa.3160290618 for Shimura).
 - Stage 6 (25 Nov 2026). Mathlib: `Matrix.J`, `symplecticGroup`, `symplecticGroup.transpose_mem`,
   `symplecticGroup.det_eq_one` (via localization), `mul_eq_one_comm`, `Matrix.PosDef.one`; no Pfaffian.
   TauCeti: `Matrix.det_fin_four` (used), `Determinant/Skew.lean` (det of skew matrices is a square; no

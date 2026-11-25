@@ -3208,3 +3208,15 @@ Statement. `Pf(gAgᵀ) = det g·Pf(A)`; symplectic `g` fixes `ω = J`, has `det 
 5. **Pairing** (`pfPair_act_of_isSp`): polarize `Pf(g(a+b)gᵀ) = Pf(a+b)` with additivity of the action.
 6. **Signature**: `ω^⊥ = {a₁₃ + a₂₄ = 0}`; explicit coordinates of `a` in `perpBasis` (division by 2).
 7. **ℍ₂**: expand the 2 × 2 determinant and real/imaginary parts with `z₁₂ = z₂₁`; `ring`.
+
+### S41 stage 7. The local Rankin–Selberg identity (`RankinSelberg.lean`, 25 Nov 2026)
+
+Statement. With `a_{p^0} = 1`, `a_{p} = a`, `a_{p^{m+2}} = a·a_{p^{m+1}} − d·a_{p^m}`:
+`∑ a_{p^m}² X^m · (1 − (a² − 2d)X + d²X²)(1 − dX)² = 1 − d²X²` in `R⟦X⟧`.
+
+1. **Recursion** (`heckeSeq_sq_rec`): write `a_{p^{m+3}}, a_{p^{m+2}}` in terms of `x = a_{p^{m+1}}, y = a_{p^m}`; then
+   `((a² − d)x − ady)² = (a² − d)(ax − dy)² − (a²d − d²)x² + d³y²` by `ring`.
+2. **Series** (`rankinSelberg_local'`): coefficient `n` of `S·(1 − uX + vX² − wX³)` is `c_n − u c_{n−1} + v c_{n−2} − w c_{n−3}`
+   (`coeff_mul_X_pow`); `n = 0, 1, 2` by evaluation, `n ≥ 3` by 1; the product is `1 + dX`.
+3. **Euler factor** (`rankinSelberg_local`): `(1 − (a² − 2d)X + d²X²)(1 − dX) = 1 − uX + vX² − wX³`, then multiply
+   `1 + dX` by `1 − dX`.
