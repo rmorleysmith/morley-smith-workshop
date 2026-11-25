@@ -3468,3 +3468,26 @@ Statement. `hodgeClasses hs k = ιℂ⁻¹(H^{k,n−k})`. For `n = 2k`: `x` Hodg
 
 Not proved. Hodge classes for weight 2 instances (9(b)–(d)).
 
+### S42 stage 9(b). `Λ²` of the Siegel Hodge structure at `Z = i·1₂` (`tau-track/TauTrack/S42/WeightTwoPlucker.lean`, `SiegelLambdaTwo.lean`, 25 Nov 2026)
+
+Statement. For `Ω ∈ Λ²ℂ⁴`, `Ω ∧ Ω = 0`, `Ω ∧ Ω̄ ≠ 0`: a weight-two Hodge structure with `F² = ℂΩ`, `F¹ = Ω^⊥`,
+Hodge classes `{x : x ∧ Ω = 0}`. At `Z = i·1₂`: `ω₁, ω₂ ∈ H^{1,0}(siegelHodgeStructure Z)`, `Ω₀ = ω₁ ∧ ω₂`, and
+the Hodge classes are `v₁₂ = v₃₄`, `v₁₄ = v₂₃`, of rank 4.
+
+1. **Filtration**: `⊤ ⊇ Ω^⊥ ⊇ ℂΩ ⊇ 0` (`ℂΩ ⊆ Ω^⊥` is `Ω ∧ Ω = 0`).
+2. **Opposedness** at `p = 1`: `Ω^⊥` and `conj(ℂΩ) = ℂΩ̄` are complementary because `Ω ∧ Ω̄ ≠ 0`
+   (a non-zero functional is surjective, its kernel is a coatom, and a vector outside a coatom spans a
+   complement). At `p = 2` the same with the roles of `Ω, Ω̄` exchanged; `conj(Ω^⊥) = Ω̄^⊥` because the
+   pairing has integer coefficients (`wedgeWith_star`). Other `p`: `⊤`/`⊥`.
+3. **Hodge classes**: stage 9(a), `F¹` criterion.
+4. **`H^{1,0}` in coordinates**: the transported `J` and `mulVec` of the complex structure matrix are
+   ℂ-linear maps agreeing on lattice vectors (`IsBaseChange.algHom_ext`): on `ιℂ x` the transported `J` is
+   `1 ⊗ J(1 ⊗ x)` (TauCeti), whose coordinates are `M·x` (`realCoord_matrixACS`); a real vector `1 ⊗ r` has
+   coordinates `realCoord r` (induction on the tensor).
+5. **At `i·1₂`**: `Re Z = 0`, `Im Z = 1`, so the matrix is `J` (`complexStructure_zero_one`); `Jω = iω` by
+   computation; `ω₁ ∧ ω₂ = Ω₀` coordinatewise.
+6. **Rank 4**: `x ∧ Ω₀ = (x₃₄ − x₁₂) + i(x₁₄ − x₂₃)`; real and imaginary parts; an explicit `ℤ`-linear
+   isomorphism with `ℤ⁴`.
+
+Not proved. `Λ²` as a functor on TauCeti's Hodge structures; `F¹(Λ²) = Ω^⊥` from it.
+

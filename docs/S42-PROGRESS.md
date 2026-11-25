@@ -32,7 +32,7 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 8(c)(d). Type `(3,1)`: `j(a) = pπ²(2/p)^{n₁(a)}`, so 15 characters carry `ψ`, 6 carry `ψχ₈`, `s = 15 + 6(2/p)`; `L(H⁴(Y), s) = ζ(s−2)^{46}L(s−2,χ₋₄)^{46}L(s−2,χ₈)^{25}L(s−2,χ₋₈)^{25}L(η(4z)⁶, s−1)^{15}L(η(4z)⁶⊗χ₈, s−1)⁶` at all odd `p < 1000`; poles 46/92/142 | **done 25 Nov 2026** | scripts/numerics/fermat_fourfold.py (parts C, D) | see git log |
 | 8(e). Plane lattice `1¹⁰⁰2²4⁴8³⁰16⁴32²`, `det = 2¹²⁶` (2-adic Smith form + coprime minors); Lean `decide`: 183 characters, 21/141/21, 91/50 by parity of 1s, middle level Galois-stable (general `m = 2k`); Shioda and Ran stated | **done 25 Nov 2026** | scripts/numerics/fermat_fourfold.py (part E); tau-track/TauTrack/S42/FermatFourfoldChars.lean | see git log |
 | 9(a). Lean: `hodgeClasses hs k` on TauCeti's `HodgeStructure`; `F^k` criterion at `n = 2k`; none off the middle or in odd weight; saturated; none for `siegelHodgeStructure Z` | **done 25 Nov 2026** | tau-track/TauTrack/S42/HodgeClasses.lean, HodgeClassesSiegel.lean | see git log |
-| 9(b). Lean: `Λ²` of `siegelHodgeStructure Z`; rank 4 at `Z = i·1₂` | not started | | |
+| 9(b). Lean: weight-two K3-type structure on `Λ²ℤ⁴` from `Ω`; Hodge classes `= {x ∧ Ω = 0}`; at `Z = i·1₂`, `Ω₀ = ω₁∧ω₂` with `ω₁, ω₂ ∈ H^{1,0}(siegelHodgeStructure)`, Hodge classes `v₁₂ = v₃₄`, `v₁₄ = v₂₃`, rank 4 | **done 25 Nov 2026** (the structure on `Λ²` is built from `Ω`, not as a functorial exterior power) | tau-track/TauTrack/S42/WeightTwoPlucker.lean, SiegelLambdaTwo.lean | see git log |
 | 9(c). Lean: Hodge classes in `T ⊗ T` have rank 2 | not started | | |
 | 9(d). Lean: `2 + 400 + 2 = 404` from Künneth pieces | not started | | |
 | 10. Dictionary | not started | | |
@@ -1747,7 +1747,73 @@ fluxes can be neutral, result 4 that neutrality is a property of directions in t
 neutral flux by an integer and it stays neutral), and result 5 that a torus (weight one) has no neutral
 one-cycles at all.
 
+## Stage 9(b): `Λ²` of the Siegel Hodge structure at `Z = i·1₂` (Lean, 25 Nov 2026)
+
+`tau-track/TauTrack/S42/WeightTwoPlucker.lean` (general, and the instance) and `SiegelLambdaTwo.lean` (the
+link to `siegelHodgeStructure`). Builds (`lake build`, 21,361 jobs), no `sorry`, axioms
+`propext, Classical.choice, Quot.sound`. All results `[Lean]` unless tagged.
+
+Search (25 Nov 2026). TauCeti at the pin has tensor products of Hodge structures
+(`Geometry/Hodge/TensorProduct/`) but no exterior powers (none on `main` either, §0.5). It has
+`latticeHodgeStructure_F` (`F¹` of a weight-one structure is the `i`-eigenspace of the transported `J`),
+`latticeComplexification_realificationComplexEquiv_one_tmul`, `realificationComplexEquiv_tmul_tmul`, and
+the standard lattice `ℤ^{l ⊕ l} → ℂ^{l ⊕ l}` with coordinatewise conjugation (`latticeConj_apply`). Our
+`Siegel/ComplexStructure.lean` has `complexStructure_zero_one` (`J` at `Z = i·1`), and
+`Siegel/FourierExpansion.lean` has `isSiegel_basePoint`. Mathlib supplies
+`isCompl_span_singleton_of_isCoatom_of_notMem` and `LinearMap.isCoatom_ker_of_surjective`.
+
+### Definitions
+- `Λ²ℤ⁴` in **Plücker coordinates** `v₁₂, v₁₃, v₁₄, v₂₃, v₂₄, v₃₄`, indexed as TauCeti's `ℤ^{Fin 3 ⊕ Fin 3}`
+  with each index paired with its complement (`inl 0, 1, 2 = 12, 13, 14`; `inr 0, 1, 2 = 34, 24, 23`). The
+  **wedge pairing** `x ∧ y = x₁₂y₃₄ + x₃₄y₁₂ − x₁₃y₂₄ − x₂₄y₁₃ + x₁₄y₂₃ + x₂₃y₁₄` (`wedgeWith`).
+- A **Hodge structure of weight 2 of K3 type** (`h^{2,0} = 1`): given `Ω ∈ Λ²ℂ⁴` with `Ω ∧ Ω = 0` and
+  `Ω ∧ Ω̄ ≠ 0`, `F² = ℂΩ = H^{2,0}`, `F¹ = Ω^⊥` (`k3HodgeStructure`). Since `H^{2,0} ∧ H^{p,q} ≠ 0` only for
+  `(p,q) = (0,2)`, `Ω^⊥ = H^{2,0} ⊕ H^{1,1}`: this is the usual `F¹` (by hand).
+- For `Z ∈ ℍ₂`, `H^{1,0}` of `siegelHodgeStructure Z` is the `i`-eigenspace of its complex structure
+  (TauCeti); `Λ²H^{1,0}` is the `(2,0)`-line of `Λ²H¹`.
+
+### Results
+1. `k3HodgeStructure`: a TauCeti `HodgeStructure` of weight 2 on `Λ²ℤ⁴` for every such `Ω`. The opposedness
+   at `p = 1, 2` is `isCompl_ker_span`: the kernel of a non-zero functional and a line it does not contain
+   are complementary; conjugation maps `ℂΩ` to `ℂΩ̄` and `Ω^⊥` to `Ω̄^⊥` (`map_conj_span`, `map_conj_ker`).
+2. `mem_hodgeClasses_k3`: **its Hodge classes are the `x ∈ Λ²ℤ⁴` with `x ∧ Ω = 0`** (from stage 9(a)'s `F^k`
+   criterion).
+3. `latticeComplexification_siegel`: **the transported complex structure of `Z` acts on `ℂ^{n ⊕ n}` by the
+   matrix `complexStructure (Re Z, Im Z)`** (two ℂ-linear maps agreeing on the lattice); so
+   `mem_F_one_siegel_iff`: `v ∈ H^{1,0}` iff that matrix sends `v` to `iv`.
+4. `omega_mem_F_one`: at `Z = i·1₂` (`basePointTwo`; the matrix is `J`), **`ω₁ = e₁ − ie₃` and `ω₂ = e₂ − ie₄`
+   lie in `H^{1,0}(siegelHodgeStructure (i·1₂))`**, and `plucker_omega`: **`ω₁ ∧ ω₂ = Ω₀ = e₁₂ − ie₁₄ + ie₂₃ − e₃₄`**.
+5. `mem_hodgeClasses_omegaI`: **for `Ω₀` the Hodge classes are `v₁₂ = v₃₄`, `v₁₄ = v₂₃`**, and
+   `finrank_hodgeClasses_omegaI`: **they form a lattice of rank 4**, through an explicit isomorphism with
+   `ℤ⁴` (`hodgeClassesEquiv`). This is the Picard number of `E_i × E_i` (`2 + rank End(E_i) = 4` `[memory]`).
+
+Scope: the weight-two structure on `Λ²` is built directly from `Ω₀ = Λ²` of `H^{1,0}` (results 3–4), not
+as a functorial exterior power of `siegelHodgeStructure`, which TauCeti does not provide. Outline:
+`docs/PROOF-OUTLINES.md`, "S42 stage 9(b)".
+
+### Worked example: the wedge with `Ω₀`
+For `x = Σv_{ab}e_a ∧ e_b`, `x ∧ Ω₀ = (v₃₄ − v₁₂) + i(v₁₄ − v₂₃)`. So `e₁₂ + e₃₄` (the class `dx₁dx₂ + dy₁dy₂`,
+`v₁₂ = v₃₄ = 1`) is a Hodge class, `e₁₂` alone is not (`x ∧ Ω₀ = −1`), and `e₁₃` is (`v₁₃` does not appear):
+in `E_i × E_i` with coordinates `(x₁ + iy₁, x₂ + iy₂)`, `e₁ ∧ e₃ = dx₁ ∧ dy₁` is the class of a fibre
+`{pt} × E_i`'s dual, a divisor. A basis of the rank-4 lattice: `e₁₂ + e₃₄`, `e₁₃`, `e₂₄`, `e₁₄ + e₂₃`.
+`Ω₀ ∧ Ω₀ = 2(1·(−1) + (−i)(i)) = 0` and `Ω₀ ∧ Ω̄₀ = −4`.
+
+### Physical reading (analogy)
+On the torus `ℂ²/(ℤ² + iℤ²)` a two-form flux `x ∈ Λ²ℤ⁴` preserves the complex structure (it is `(1,1)`, a
+"magnetic field" compatible with the holomorphic coordinates) exactly when `x ∧ Ω₀ = 0`. Of the six
+integral flux directions, four are allowed: this is the familiar count of supersymmetric magnetic fluxes
+on a square `T⁴` (the condition `F^{2,0} = 0`), and at a generic `Z` only one (the Kähler direction) would
+survive.
+
 ## Reusable components
+`tau-track/TauTrack/S42/WeightTwoPlucker.lean` (stage 9(b)): `pluckerSign`, `dualVec`, `wedgeWith`,
+`wedgeWith_star`, `isCompl_ker_span`, `k3F`, `latticeConjugation_std_apply`, `map_conj_span`,
+`map_conj_ker`, `map_conj_top`, `k3HodgeStructure`, `mem_hodgeClasses_k3`, `omegaI`, `hodgeI`,
+`mem_hodgeClasses_omegaI`, `hodgeClassesEquiv`, `finrank_hodgeClasses_omegaI`, `omega1`, `omega2`,
+`J_mulVec_omega`, `plucker`, `plucker_omega`. `SiegelLambdaTwo.lean`:
+`realificationComplexEquiv_one_tmul_std`, `latticeComplexification_siegel`, `mem_F_one_siegel_iff`,
+`basePointTwo`, `complexStructure_basePointTwo`, `omega_mem_F_one`.
+
 `tau-track/TauTrack/S42/HodgeClasses.lean` (stage 9(a)): `hodgeClasses`, `mem_hodgeClasses`,
 `latticeConjugation_ι`, `mem_hodgeClasses_iff_F`, `iota_eq_zero_of_mem_hodgeClasses`,
 `iota_injective_of_flat`, `hodgeClasses_eq_bot`, `hodgeClasses_eq_bot_of_odd`, `mem_hodgeClasses_of_smul`.
