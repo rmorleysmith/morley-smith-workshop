@@ -22,7 +22,7 @@ novelty or progress on the Schottky problem or the Hodge conjecture.
 | 5. Weil-type Jacobians `y² = x·h(x²)` | **done 25 Nov 2026** | `weil_jacobian.py` | see git log |
 | 6. What the curve gives | **done 25 Nov 2026** | `curve_classes.py` | see git log |
 | 7. After four | **done 25 Nov 2026** | `genus5_after_four.py`, this file | see git log |
-| 8. Physical reading and synthesis | not started | | |
+| 8. Physical reading and synthesis | **done 25 Nov 2026** | this file | see git log |
 | 9. Dictionary additions | not started | | |
 
 ## Stage 0(a): what exists in Lean (25 Nov 2026)
@@ -536,6 +536,80 @@ they differ on the worldsheets that are not trigonal.
 
 **Motif line**: this stage *is* "after 4". **The four curves**: products are the boundary throughout, and after 4 a
 product is safe only if its pieces are.
+
+## Stage 8: the physical reading and the synthesis (25 Nov 2026)
+
+No new computation; every number below is from a script or Lean file of stages 1–7.
+
+### Definitions
+- **Heterotic strings** `[memory, standard]`: closed strings whose left-moving side carries 16 extra chiral bosons
+  on a torus `ℝ¹⁶/Λ`; consistency (modular invariance) forces `Λ` to be even and unimodular, so `Λ = E₈ ⊕ E₈` (the
+  `E₈ × E₈` string) or `Λ = D₁₆⁺` (the `Spin(32)/ℤ₂` string).
+- **The lattice part of the partition function**: on a worldsheet of genus `g` with period matrix `Z`, the 16 chiral
+  bosons contribute `Θ⁽ᵍ⁾_Λ(Z)` (times factors that do not depend on `Λ`) `[source, S]` (Dalla Piazza–Girola–Cacciatori
+  and Henriksson–Kakkar–McPeak treat the degree-`g` theta series so, abstracts read in stage 0(b)). A worldsheet is
+  a curve, so `Z` is a point of the Jacobian locus.
+- **Indefinite unimodular lattices** `[memory, standard: Milnor–Husemoller]`: an even unimodular lattice that is
+  indefinite is determined by its rank and signature. So `E₈ ⊕ E₈ ⊕ U ≅ D₁₆⁺ ⊕ U` (`U` the hyperbolic plane), both being
+  the unique even unimodular lattice of signature `(17, 1)`.
+
+### The physical reading, graded
+| Statement | Grade |
+|---|---|
+| The two heterotic lattice partition functions are equal on every worldsheet of genus `≤ 3`: `J⁽ᵍ⁾ = 0` identically | `[Lean]` degree 1 (TauCeti); `[script]` `g ≤ 3` to `2.8·10⁻¹⁴`; `[source, S]` Riemann, Igusa (GSM §1) |
+| At genus 4 they differ (`J⁽⁴⁾ ≠ 0`), but only off the Jacobian locus: on every actual genus-4 worldsheet they agree | `[source, S]` Schottky–Igusa; `[script]` `5·10⁻¹⁶` on two Jacobians; `[Lean]` on products of four tori |
+| At genus 5 they differ on actual worldsheets (all but the trigonal ones), and this is the cosmological constant of the original genus-5 chiral superstring ansatz, `Ξ⁽⁵⁾ = −(51/217)J⁽⁵⁾` on `M₅` | `[source, P]` GSM Thm 13, 15, Cor. 17 |
+| The two lattices become one after adding a hyperbolic plane: `E₈ ⊕ E₈ ⊕ U ≅ D₁₆⁺ ⊕ U`, the lattice side of the two heterotic strings being connected on a circle (T-duality) | `[memory]` |
+| Whether the full genus-4 amplitudes agree (beyond the lattice factor) | not addressed here |
+
+**Plainly**: the two heterotic strings cannot be told apart by their lattice factors on surfaces with up to three
+holes; a surface with four holes could tell them apart, but no actual worldsheet does (Schottky–Igusa); from five
+holes on, actual worldsheets do. And adding one more direction, a circle, makes the two lattices the same: a direct
+sum (`⊕ U`) that removes the difference the theta series detect.
+
+### The synthesis: what S44 showed
+1. **The motif is exact at 4.** "Up to 3": `J⁽ᵍ⁾ = 0` (`[Lean]` in degree 1, `[script]` to `10⁻¹⁴` in genus 2, 3, `[source]`).
+   "At 4": a formula `J` that is non-zero (`10⁻²`) and vanishes exactly on the Jacobian hypersurface (defect
+   `(g − 2)(g − 3)/2 = 1`, `[Lean]`). "After 4": the same formula is no longer enough (codimension 3; `J⁽⁵⁾` vanishes on
+   `M₅` only along the trigonal divisor, `[source, P]`).
+2. **The four curves are the boundary.** Products of elliptic curves are block-diagonal period matrices, and the
+   product principle (`[Lean]`, from the direct-sum rule `siegelTheta_fromBlocks`) makes `J` vanish on every product of
+   pieces of genus `≤ 3`; at `E_i⁴`, the four curves on pairs of factors, unconditionally. The Jacobians of smooth
+   curves are the interior (stage 4), and the hyperelliptic ones are a singular part of it: `J` vanishes to second
+   order there (`[script]`, source open).
+3. **The two "at 4" phenomena meet** in the Weil-type Jacobians `y² = x·h(x²)`: Jacobians (so `J = 0`) carrying `ℚ(i)` with
+   signature `(2, 2)` and `det H = 1`, in the same Weil family as S43's `E_i⁴`; the Cayley points of that family are not
+   Jacobians (`J ≠ 0`) (`[script]`).
+4. **Where "symmetries give everything" stops, on a curve.** Everything built from `(J(C), θ, σ)` is fixed by `U(H)` and
+   lies in `ℚθ∨ᵏ`; the Weil classes are Hodge on `J(C)` but only `SU(H)`-fixed (`[script]`, exact). The construction has to
+   break `U(H)`.
+5. **The Hodge side has its own "after 3"** `[hand]`: Weil classes need signature `p = q`; in dimension 2 that is
+   `(1, 1)` and the Weil classes are divisors (S43 `WeilClasses.lean`, `[Lean]`: `e₁₂ + e₃₄ = [E × 0] + [0 × E] − [Γ_i]`);
+   dimension 4 is the first where they are new. The gap between the Lefschetz group (`U(H)`) and the Hodge group
+   (`SU(H)`) opens exactly there.
+
+### The four-curve key fact in the table
+| | Up to 3 | At 4 | After 4 |
+|---|---|---|---|
+| The four curves `E × 0, 0 × E, Δ, Γ_i` | span all Hodge classes of `E_i × E_i` over `ℤ` (S43, `[Lean]`); `E_i × E_i` is a point of `ℍ₂` on the boundary of the Jacobians | on `E_i⁴` they give all integral Hodge classes (S43, `[script]`); `E_i⁴` is a product, so `J = 0` (`[Lean]`); the Weil classes there are products of four-curve classes | on a Jacobian of a smooth curve in the same Weil family the curve's classes give only `θ∨²` (stage 6); in genus 5 a product needs its genus-4 factor to be a Jacobian (stage 7) |
+
+### Graded speculation `[speculation]`
+- On the 4-dimensional Weil family over `ℚ(i)` with discriminant 1, the zero set of `J` is the closure of the
+  hyperelliptic Weil-type Jacobians together with the products; stage 5 sees `J = 0` at a curve and at `E_i⁴` and
+  `J ≠ 0` at three Cayley points, which is consistent with this and does not prove it.
+- The two vanishing even theta constants at each Cayley point suggest that the Weil family meets the theta-null
+  divisor along a special locus forced by the symmetry `M`; not analysed.
+- The second-order vanishing of `J` at hyperelliptic Jacobians (stage 4) should be the singularity of the Schottky
+  locus along the hyperelliptic locus (Oort–Steenbrink); a source is the open item.
+
+### Physical reading (analogy)
+The two heterotic lattices are two charge lattices that no worldsheet with fewer than four holes can tell apart.
+At four holes the formula that would tell them apart is ready, but nature (the Jacobian locus) hides it. At five
+holes it shows. Adding a circle, a direct sum with `U`, makes them one lattice. On the Hodge side the same number
+four is where a symmetry (`ℚ(i)` with balanced signature) first creates fluxes that no brane built from the
+worldsheet's own symmetry can source.
+
+**Motif line**: the whole stage. **The four curves**: the boundary of every picture in S44.
 
 ## Notes for later stages (second opinion, pasted by the owner, 25 Nov 2026)
 - **Stage 2, cancellation.** `f₄²` and `f₈` both start `1 + …` and first differ at the quartic root
