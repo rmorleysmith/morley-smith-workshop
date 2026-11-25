@@ -1348,7 +1348,6 @@ PRIMARY = the paper's own text or abstract was read. SECONDARY = stated by a lat
 | Degree 2, weight 1 Siegel forms are theta series | R. Weissauer, Math. Z. 210 (1992) 91–96; Raum–Ryan–Skoruppa–Tornaría, arXiv:1205.6255, eq. (9); Ibukiyama–Skoruppa, Abh. Math. Sem. Hamburg 77 (2007) 229–235 | SECONDARY |
 | Hodge conjecture for `X × X` (S41) | N. Buskin, arXiv:1510.02852; Ramón-Marí (through Buskin's abstract) | SECONDARY |
 | RH and Dirichlet GRH, formal proof | Lean FRO and Mathlib Initiative, statement of 21 Nov 2026, leanprover-community.github.io/blog/posts/riemann-hypothesis/ | PRIMARY |
-
 | Schottky form `= θ⁽⁴⁾_{E₈⊕E₈} − θ⁽⁴⁾_{D₁₆⁺}` (stage 5(c)) | Oura–Poor–Salvati Manni–Yuen, *Modular forms of weight 8 for Γ_g(1,2)*, arXiv:0811.2259 (Math. Ann.); J.-I. Igusa, *Schottky's invariant and quadratic forms*, Christoffel Symposium, Birkhäuser 1981, 352–362 (not read); Wikipedia, "Schottky form" | SECONDARY |
 | `dim S_8(Sp_8(ℤ)) = 1` | C. Poor, D. S. Yuen, Bull. Austral. Math. Soc. 54 (1996) 309–315 (through Wikipedia) | SECONDARY |
 | `r_4(A₁⁴)` of `E₈ ⊕ E₈` and `D₁₆⁺` | Dalla Piazza, Girola, Cacciatori, arXiv:1009.4133, JHEP 11 (2010) 082, Table 1 (HTML version read) | PRIMARY (and reproduced by script) |
