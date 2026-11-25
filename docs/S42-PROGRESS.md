@@ -21,7 +21,9 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 3(b3). Lean: `∑ψ(α)²/|α|^{2s} = (1 + 4·2^{−s})·Z₄(s)` for `Re s > 3`; `(1 + 4·2^{−s})Λ₄(s)` entire: the continuation of `L(ψ², s)` | **done 25 Nov 2026** (`L(ψ, s)` itself not done: open problem) | tau-track/TauTrack/S42/GaussPsi.lean | see git log |
 | 3(c). Lean: `Re θ₄(t) > 0` for all `t > 0`, so `Λ₄(σ) > 0` at real `σ`; **`L(ψ², 3) ≠ 0`** (by positivity on the real axis, not by the `3–4–1` inequality) | **done 25 Nov 2026** (the line `Re s = 3` off the real axis is not covered) | tau-track/TauTrack/S42/GaussNonvanishing.lean; scripts/numerics/gauss_theta_positivity.py | see git log |
 | 4. Periods: 42 critical values of six Hecke L-functions of `ℚ(i)` as `r·πᵐ(ϖ/π)^{k−1}`, `r ∈ ℚ`; Kronecker's limit formula and Chowla–Selberg at `z = i`; Deligne's conjecture for `T` stated; gamma factors from Hodge numbers | **done 25 Nov 2026** (script only; no Lean in this stage) | scripts/numerics/lemniscate_periods.py | see git log |
-| 5. The Siegel tower of `𝒪_K` | not started | | |
+| 5(a). The Siegel tower of `ℤ[i]` and `ℤ[ρ]`: the degree-two identity, `Φ`, degree three, the Koecher–Maass series `= ζ(2s)ζ(2s − 1)` split by conductor into `ψ_K(f)f^{−2s}ζ_K(2s)` | **done 25 Nov 2026** | scripts/numerics/siegel_tower_gauss.py | see git log |
+| 5(b). Lean: the bijection behind the degree-two identity for `ℤ[i]` | not started | | |
+| 5(c). Statement with source: `E₈ ⊕ E₈` and `D₁₆⁺` in degrees ≤ 3 and 4 | not started | | |
 | 6. Characters, Jacobi sums and Pham's polyhedron for the Fermat quartic | not started | | |
 | 7. Gluing: `NS ⊕ T ⊂ H²`, integral Hodge classes in `T ⊗ T`, the flux constant | not started | | |
 | 8. The Fermat quartic fourfold explained | not started | | |
@@ -966,7 +968,125 @@ No Lean (TauCeti has `ϖ` and the AGM; it has no Kronecker limit formula, §0.5)
 form in the style of Hurwitz (values of `℘` at 2-torsion points) was not looked for. `c^±(T)` itself:
 stage 6(c).
 
+## Stage 5(a): the Siegel tower of `ℤ[i]` and `ℤ[ρ]` (script, 25 Nov 2026)
+
+`scripts/numerics/siegel_tower_gauss.py`: standard library, under a second, exact integer
+arithmetic, exits 0. "Results" are `[script]`; the derivations under them are elementary and written
+out here (Lean for A: stage 5(b)).
+
+### Definitions
+
+- `L = ℤ[i]` (`D = −4`, `w = 4` units) or `L = ℤ[ρ]`, `ρ = e^{2πi/3}` (`D = −3`, `w = 6`), as lattices
+  in `ℂ` with the inner product `⟨u, v⟩ = Re(uv̄)`. `N` is the norm, `tr = 2Re`.
+- For a `g`-tuple `x = (x_1, …, x_g) ∈ L^g`, the **Gram matrix** is `T(x) = (⟨x_i, x_j⟩)`; the script uses
+  `G = 2T`, which is integral. The **Siegel theta series of degree `g`** (genus `g`) is
+  `θ_L^{(g)}(Z) = ∑_{x ∈ L^g} e^{πi tr(T(x)Z)}` on the Siegel upper half space
+  `{Z = Zᵗ ∈ M_g(ℂ) : Im Z > 0}`. Its Fourier coefficients are the **representation numbers**
+  `r_g(T) = #{x ∈ L^g : T(x) = T}` (our `Siegel/ThetaCoeff.lean`, `coeff_thetaModularForm`, for even
+  unimodular `L` `[Lean]`). Degree 1 is the ordinary theta series `∑ r_L(n)qⁿ`.
+- **Siegel's `Φ` operator** takes a form of degree `g` to one of degree `g − 1` by
+  `Z ↦ lim_{t→∞} F(diag(Z, it))`; on coefficients it keeps the `T` of block shape `(T′ 0; 0 0)`.
+- `GL₂(ℤ)` acts on Gram matrices by `T ↦ UᵗTU` (change of basis); `[T]` is the class and
+  `ε(T) = #{U ∈ GL₂(ℤ) : UᵗTU = T}` the **automorphism number**. Each class has one **reduced**
+  representative `0 ≤ 2b ≤ a ≤ c` (Lagrange–Gauss reduction).
+- The **Koecher–Maass series** of a degree-two form with coefficients `a(T)` is
+  `∑_{[T] > 0} a(T)/(ε(T) det(T)^s)`.
+- An **order** of `K = ℚ(√D)` is a subring of finite index in `𝒪_K`; they are `O_f = ℤ + f𝒪_K`,
+  `f ≥ 1` the **conductor**. The **multiplier ring** (ring of multipliers) of a lattice `M ⊂ K` is
+  `O(M) = {λ ∈ K : λM ⊂ M}`; it is always an order, and `M` is a proper (invertible) ideal of it
+  (Cox, *Primes of the form x² + ny²*, §7 `[memory]`). `O(M) = 𝒪_K` exactly when `M` is an ideal of `𝒪_K`.
+- `a_K(m)` = number of ideals of `𝒪_K` of norm `m` `= r_L(m)/w`; `ζ_K(s) = ∑a_K(m)m^{−s}`;
+  `ψ_K(f) = f∏_{p∣f}(1 − χ_D(p)/p)`, the index `[(𝒪_K/f)^× : (ℤ/f)^×]`.
+
+### Results
+
+A. **The degree-two identity** (both rings). For `T = (a b; b c)`:
+
+   `r_2(T) = ∑_γ #{α ∈ L : Nα = a, α ∣ γ}`, the sum over the (at most two) `γ ∈ L` with `Nγ = ac`,
+   `tr γ = 2b`.
+
+   Derivation: for a pair `(α, β)` with Gram matrix `T` put `γ = αβ̄`. Then `Nγ = NαNβ = ac`,
+   `tr γ = 2Re(αβ̄) = 2b`, and `β = conj(γ/α)`. So the pairs are the `(α, γ)` with `α ∣ γ`. Since
+   `(Im γ)² = ac − b² = det T`, `γ = b ± i√det T`; `γ ∈ L` forces `det T = m²` for `ℤ[i]` and
+   `det T = 3m²/4` for `ℤ[ρ]`, the covolume squared times the square of an index. For `ℤ[i]` this is
+   the known input `#{α : Nα = a, α ∣ b + id} + #{α ∣ b − id}` (up to `α ↦ ᾱ`). Checked against direct
+   enumeration for all `T` with `a, c ≤ 25`: 29,296 matrices per ring.
+B. **`Φ` returns degree one.** `r_2(diag(a, 0)) = r_L(a)`, and `r_L(a) = 4∑_{d∣a}χ₋₄(d)` for `ℤ[i]`,
+   `6∑_{d∣a}χ₋₃(d)` for `ℤ[ρ]` (`r_hex`), `a ≤ 400`.
+C. **Degree three is supported on singular `T`.** Every triple of elements of norm `≤ 5` has a Gram
+   matrix of determinant 0 (9,261 and 6,859 triples): three vectors in a plane are dependent. On
+   singular `T` it is degree two again: the Gram matrix of `(α, β, α + β)` forces the third vector, and
+   `r_3 = r_2` there (all `T` with `a, c ≤ 10`). The same holds for every `g ≥ 3`: **for a lattice of
+   rank 2 the tower is exhausted at degree 2.**
+D. **The Koecher–Maass series, split by conductor.** For every `n ≤ 40` and both rings:
+   - `∑_{[T], det T = covol²·n²} r_2(T)/ε(T) = σ(n)`;
+   - the classes whose sublattice has multiplier ring `O_f` contribute exactly `ψ_K(f)·a_K(n/f)`, where
+     `f = n/gcd(a, 2b, c)` is read off `T`.
+
+   As Dirichlet series (`covol² = 1` for `ℤ[i]`, `3/4` for `ℤ[ρ]`):
+
+   **`∑_{[T]>0} r_2(T)/(ε(T)det(T)^s) = covol^{−2s}·ζ(2s)ζ(2s − 1) = covol^{−2s}·ζ_K(2s)·ζ(2s − 1)/L(2s, χ_D)`,**
+
+   **the layer of conductor `f` being `covol^{−2s}·ψ_K(f)f^{−2s}·ζ_K(2s)`.**
+
+   The coefficient identity `σ(n) = ∑_{f∣n}ψ_K(f)a_K(n/f)` is asserted for `n ≤ 2000`. `ε(T)` takes the
+   values 2, 4, 8 on `ℤ[i]` and 2, 4, 12 on `ℤ[ρ]`.
+
+   Derivation. A pair `(α, β)` with `T > 0` is a basis of a sublattice `M ⊂ L` of index `n`,
+   `det T = covol²n²`. A sublattice whose Gram class is `[T]` has exactly `ε(T)` bases with Gram matrix
+   `T`, so `∑_{[T]} r_2(T)/ε(T)` counts sublattices of index `n`: `σ(n)`, the coefficient of
+   `ζ(2s)ζ(2s − 1)` (Hermite normal form). Split by `O(M) = O_f`: `𝒪_K M` is an ideal `𝔄` of index `f`
+   over `M`, and locally `M` is `x·O_{f,p}`, so the `M` over a given `𝔄` are counted by
+   `∏_p[𝒪_{K,p}^× : O_{f,p}^×] = ψ_K(f)`; hence the layer `ψ_K(f)f^{−s}ζ_K(s)` in the index variable. The
+   sum over `f` is the Euler product `∏_p(1 − χ_D(p)p^{−s})/(1 − p^{1−s}) = ζ(s − 1)/L(s, χ_D)`. The local
+   count is the one behind the class number formula for orders,
+   `h(O_f) = h_K ψ_K(f)/[𝒪_K^× : O_f^×]` (Cox, Thm 7.24 `[memory]`).
+
+**What this says about the working assumption** (S42-NOTES §2). The degree-two coefficients of `ℤ[i]`
+are divisor counts in `ℤ[i]` (A), and their Koecher–Maass series sees every order of `ℚ(i)` with its
+class-number factor `ψ_K(f)` (D). Two cautions, both found here: the **total** series
+`ζ(2s)ζ(2s − 1)` is the same for every lattice of rank 2 and given covolume, so it does not see `K` at
+all; the arithmetic sits in the split by class and conductor. And for a lattice of rank 2 the tower
+stops at degree 2 (C); to climb higher the lattice has to grow (`𝒪_K^m`, or rank-16 lattices in
+5(c)). Sublattice counting and the formula for `h(O_f)` are classical; the layer identity in this form
+was not looked up in print (`[memory]` that it is standard). No novelty is claimed.
+
+### Worked example: index 2 and index 5
+
+| ring | `n` | reduced `T` | `r_2(T)` | `ε(T)` | `r_2/ε` | `f` | prediction |
+|---|---|---|---|---|---|---|---|
+| `ℤ[i]` | 2 | `(2 0; 0 2)` | 8 | 8 | 1 | 1 | `a_K(2) = 1`: the ideal `(1 + i)` |
+| | | `(1 0; 0 4)` | 8 | 4 | 2 | 2 | `ψ_K(2)a_K(1) = 2`: `2ℤ + iℤ` and `ℤ + 2iℤ` |
+| `ℤ[i]` | 5 | `(5 0; 0 5)` | 16 | 8 | 2 | 1 | `a_K(5) = 2`: `(2 + i)`, `(2 − i)` |
+| | | `(1 0; 0 25)`, `(2 1; 1 13)` | 8, 8 | 4, 4 | 2, 2 | 5 | `ψ_K(5) = 5·(4/5) = 4` |
+| `ℤ[ρ]` | 2 | `(1 ½; ½ 1)·2` | 0 | 12 | 0 | 1 | `a_K(2) = 0`: 2 is inert in `ℤ[ρ]` |
+| | | `(1 0; 0 3)` | 12 | 4 | 3 | 2 | `ψ_K(2) = 2·(1 + 1/2) = 3` |
+
+The totals are `σ(2) = 3` and `σ(5) = 6`. For `ℤ[ρ]`, `n = 2`: the class of the hexagonal lattice
+scaled by `√2` is not represented (no element of norm 2), and the three sublattices of index 2 are
+rotations of each other by `ρ`, all with multiplier ring `ℤ[2ρ]`.
+
+### Physical reading (analogy)
+
+In crystallography the sublattices of index `n` of a planar lattice are its **supercells** (derivative
+superlattices); there are `σ(n)` of them `[memory]`. Those with conductor 1 are the ideals: supercells
+that keep the full rotation group of the crystal (fourfold for the square lattice, sixfold for the
+hexagonal one), counted by `ζ_K`. Every other supercell breaks the rotation symmetry, and its conductor
+`f` measures by how much: `O_f = ℤ + f𝒪_K` is the ring of symmetries left. The degree-two theta series
+is the two-body generating function of the crystal (pairs of lattice vectors weighted by their mutual
+Gram matrix), and the Koecher–Maass series reorganises it by supercell.
+
+### Not done in 5(a)
+Lean (stage 5(b)). Lattices of higher rank (`𝒪_K^m` with a Hermitian form), where degree three is
+not degenerate. The Koecher–Maass series with the functional equation of the theta series (only its
+Dirichlet series was used).
+
 ## Reusable components
+`scripts/numerics/siegel_tower_gauss.py` (stage 5(a)): arithmetic in `ℤ[i]` and `ℤ[ρ]` as integer pairs
+(`mul`, `conj`, `norm`, `tr`, `bil`, `of_norm`, `divides`, `gammas`); `r2_formula` (degree-two
+coefficients by the divisor identity), `r2_brute`; `reduced(det)` (reduced binary forms), `eps`
+(automorphism numbers in `GL₂(ℤ)`), `psi_K`.
+
 `scripts/numerics/lemniscate_periods.py` (stage 4): `log_gamma` (Stirling, `Decimal`), `euler_gamma`,
 `coefficients(kind, j)` (the six forms), `L_value(a, N, k, m)` (critical values of a form with root
 number 1 from the split Mellin integral), `e1_cf`, `e1_series` (the exponential integral two ways),

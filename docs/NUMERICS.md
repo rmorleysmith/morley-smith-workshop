@@ -86,6 +86,17 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S42 stage 5(a): the Siegel tower of `ℤ[i]` and `ℤ[ρ]` (25 Nov 2026, `scripts/numerics/siegel_tower_gauss.py`)
+
+Standard library, under a second, exact, asserting. Record: `docs/S42-PROGRESS.md`, "Stage 5(a)".
+- Degree two: `r_2(T) = ∑_γ #{α : Nα = a, α ∣ γ}` (`Nγ = ac`, `tr γ = 2b`) against direct enumeration,
+  `a, c ≤ 25`, 29,296 matrices per ring; support on `det T = m²` (`ℤ[i]`), `3m²/4` (`ℤ[ρ]`).
+- `Φ`: `r_2(diag(a, 0)) = r_L(a) = 4∑χ₋₄(d)`, `6∑χ₋₃(d)`, `a ≤ 400`.
+- Degree three: all Gram matrices of triples of norm `≤ 5` are singular; `r_3(Gram(α, β, α + β)) =
+  r_2(Gram(α, β))`, `a, c ≤ 10`.
+- Koecher–Maass, `n ≤ 40`: `∑_{[T]} r_2/ε = σ(n)`; the conductor-`f` layer is `ψ_K(f)a_K(n/f)`;
+  `σ(n) = ∑_{f∣n}ψ_K(f)a_K(n/f)` for `n ≤ 2000`.
+
 ## S42 stage 4: periods (25 Nov 2026, `scripts/numerics/lemniscate_periods.py`)
 
 Standard library, under a second, asserting to `10⁻⁶⁰`. Record: `docs/S42-PROGRESS.md`, "Stage 4".
