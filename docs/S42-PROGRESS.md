@@ -15,7 +15,9 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 1(b). Lean: every lattice of the plane is similar to its dual; `Λ_L(1 − s) = covol(L)^{2s−1}Λ_L(s)`; ideal lattices | **done 25 Nov 2026** | tau-track/TauTrack/S42/PlanarEpstein.lean | see git log |
 | 1(c). Lean: the partial zeta function of a class = `N(J)^s/w ·` Epstein zeta of the ideal lattice; `ζ_K` and `L(s, χ)` as sums over classes; functional equation and residue of `L(s, χ)` | **done 25 Nov 2026** (the `D = −20` instance is script only) | tau-track/TauTrack/S42/ClassZeta.lean; part F of scripts/numerics/epstein_class_group.py | see git log |
 | 2. Symmetry is not stability: zeros of `Z_{x²+5y²}` off the line | **done 25 Nov 2026** | scripts/numerics/epstein_offline_zeros.py | see git log |
-| 3. Harmonic twists; continuation of `L(ψ, s)`, `L(ψ², s)`; `L(ψ², 3) ≠ 0` | not started | | |
+| 3(a). Harmonic twists of the Epstein zeta function of `ℤ[i]` are Hecke L-functions; Hurwitz numbers; `L(ψ², 3) = ϖ⁴/(16π)` numerically | **done 25 Nov 2026** | scripts/numerics/harmonic_twists.py | see git log |
+| 3(b). Lean: theta inversion with a harmonic polynomial; continuation and functional equation of `L(χ₄, s)`, `L(ψ, s)`, `L(ψ², s)` | not started | | |
+| 3(c). `L(ψ², 3) ≠ 0`: proof or exact statement that closes it | not started | | |
 | 4. Periods: `ϖ`, Kronecker limit, critical values | not started | | |
 | 5. The Siegel tower of `𝒪_K` | not started | | |
 | 6. Characters, Jacobi sums and Pham's polyhedron for the Fermat quartic | not started | | |
@@ -482,7 +484,96 @@ Interval arithmetic. Heights above 100, where the Davenport–Heilbronn zeros wi
 Bombieri–Hejhal proportion would be seen. The same experiment for `D = −23`, where the summands are
 not Dirichlet L-functions and GRH is a hypothesis.
 
+## Stage 3(a): harmonic twists are Hecke L-functions (script, 25 Nov 2026)
+
+`scripts/numerics/harmonic_twists.py`, standard library, well under a second, exits 0. Results A–C are
+exact integer arithmetic; D and E hold to 45 digits; F is statistical. All `[script]`.
+
+### Definitions
+
+- A polynomial `P` on `ℝ²` is **harmonic** when `ΔP = 0`. In the complex coordinate `α = x + iy` the
+  harmonic polynomials of degree `k` are spanned by `α^k` and `ᾱ^k`.
+- The **harmonic twist** of the Epstein zeta function of `ℤ[i]` is
+  `Z_k(s) = ∑′ α^k N(α)^{−s}`, the sum over non-zero Gaussian integers. `Z_0` is the Epstein zeta
+  function `4ζ(s)L(s, χ₋₄)`.
+- A **Hecke character** [Grössencharakter] of `ℚ(i)` assigns to each ideal a complex number,
+  multiplicatively. It has **infinity type** `z^k` when its value on a principal ideal `(α)` (with `α`
+  suitably normalised) is `α^k`, and it is **unramified** when it is defined and non-zero on every
+  ideal. For `4 ∣ k`, `χ_k((α)) = α^k` is well defined, because `u^k = 1` for the four units `u`; it is
+  unramified of infinity type `z^k`. Its L-function is `L(χ_k, s) = ∑_𝔞 χ_k(𝔞)N(𝔞)^{−s} = ∑ a_n n^{−s}`
+  with `a_n = ¼∑_{Nα=n} α^k`.
+- `ψ(α) = λ(α)α²` is the character of S41 stage 3 (`λ = 1, −1, 0` for `α` of type (odd, even),
+  (even, odd), same parity): infinity type `z²`, ramified at `1 + i`.
+- A **CM newform** is a Hecke eigenform whose L-function is that of a Hecke character of an imaginary
+  quadratic field; `∑ a_n qⁿ` above has weight `k + 1`, level 4 and character `χ₋₄`.
+- The **critical points** of `L(χ_k, s)` are the integers `1 ≤ s ≤ k`; the series converges absolutely
+  for `Re s > k/2 + 1`.
+- `ϖ = π/AGM(1, √2) = 2.62205755…` is the **lemniscate constant**: the period of the elliptic curve
+  `ℂ/ℤ[i]` (`y² = x³ − x`) is `ϖ`, up to rational factors. In TauCeti: `lemniscateConstant`.
+- The **Hurwitz numbers** `E_n` are defined by `∑′ α^{−4n} = (2ϖ)^{4n}E_n/(4n)!` (Hurwitz 1899,
+  `[source, PRIMARY]`): the analogue for `ℤ[i]` of the Bernoulli numbers in `ζ(2n)`.
+
+### Results
+
+A. `∑_{Nα=n} α^k = 0` unless `4 ∣ k` (`k ≤ 12`, `n ≤ 400`). So `Z_k = 0` unless `4 ∣ k`, and then
+   **`Z_k(s) = 4·L(χ_k, s)`**: a harmonic twist of the Epstein zeta function is a Hecke L-function.
+B. For `k = 4, 8, 12` the `a_n` are integers and multiplicative, with `a_2 = (−4)^{k/4}`, `a_p = 0` for
+   `p ≡ 3 mod 4`, `a_p = π^k + π̄^k` for `p = ππ̄`, and `a_{p²} = a_p² − χ₋₄(p)p^k` (`n ≤ 400`). These
+   are the Hecke relations of a newform of weight `k + 1`. For `k = 4`:
+   `a_1, a_2, … = 1, −4, 0, 16, −14, 0, 0, −64, 81, 56`.
+C. `¼∑_{Nα=n}ψ(α)` is the coefficient of `qⁿ` in `η(4z)⁶` (as in S41). The even powers of `ψ` are the
+   unramified characters with the Euler factor at `1 + i` removed:
+   **`L(ψ², s) = (1 + 4·2^{−s})·L(χ₄, s)`** and `L(ψ⁴, s) = (1 − 16·2^{−s})·L(χ₈, s)`.
+D. **Hurwitz's values**, 45 digits: `∑′α^{−4} = ϖ⁴/15`, `∑′α^{−8} = (2ϖ)⁸·(3/10)/8!`,
+   `∑′α^{−12} = (2ϖ)¹²·(567/130)/12!`, that is `E₁, E₂, E₃ = 1/10, 3/10, 567/130`. The left sides are
+   computed as `2ζ(4n)E_{4n}(i)` and, at lower precision, as direct lattice sums. In our terms
+   `∑′α^{−k} = Z_k(k) = 4L(χ_k, k)`: Hurwitz's sum is the value of the twisted Epstein zeta function
+   at the right-hand critical point.
+E. **The critical values of `L(χ₄, s)`**, 45 digits:
+
+   | `s` | 1 | 2 | 3 | 4 |
+   |---|---|---|---|---|
+   | `L(χ₄, s)` | `ϖ⁴/(10π³)` | `ϖ⁴/(12π²)` | `ϖ⁴/(24π)` | `ϖ⁴/60` |
+
+   Hence, with C, **`L(ψ², 3) = (3/2)·L(χ₄, 3) = ϖ⁴/(16π) = 0.94037056288743960926…`**, which is not
+   zero. This is the value S41 stage 4(b) needed non-zero for the pole of `L(T ⊗ T, s)` at `s = 3` to
+   have order exactly 1. It is a numerical identity to 45 digits, not a proof.
+F. **Rankin's mean square.** S41 stage 7 gave the residue of `∑a_n(η(4z)⁶)² n^{−s}` at `s = 3` as
+   `L(ψ², 3)/π`. With E it is `ϖ⁴/(16π²)`, so `∑_{n≤x}a_n² ~ ϖ⁴/(48π²)·x³`. Observed ratio to that
+   prediction: `1.0017` at `x = 20000`, `1.0032` at `x = 60000`.
+
+The method for E: `f = ∑a_n qⁿ` satisfies `f(−1/(4z)) = (−2iz)⁵f(z)` (checked numerically; it is the
+theta inversion with a harmonic polynomial that stage 3(b) is to prove), which gives a rapidly
+convergent series for `L(f, s)`. The value at `s = 4` agrees with Hurwitz's independent `ϖ⁴/60`.
+
+In print (§0.3 and "Sources"): Hurwitz's formula; algebraicity of such values divided by periods
+(Damerell, `[source, SECONDARY]`). The table in E was computed here and not looked up.
+
+### Worked example: the prime 5
+
+`5 = (2 + i)(2 − i)`. `(2 + i)⁴ = −7 + 24i` and `(2 − i)⁴ = −7 − 24i`, so `a_5 = −14` (result B).
+`ψ(2 + i)`: `2 + i` is (even, odd), `λ = −1`, `ψ = −(2 + i)² = −3 − 4i`, and `ψ(2 − i) = −3 + 4i`;
+their sum `−6` is the coefficient of `q⁵` in `η(4z)⁶`, and their squares `−7 ± 24i` sum to
+`−14 = a_5` again (result C: `ψ² = χ₄` on ideals prime to 2). The Euler factor of `L(χ₄, s)` at 5 is
+`(1 + 14·5^{−s} + 5⁴·5^{−2s})⁻¹`, and `|−7 ± 24i| = 25 = 5²`.
+
+### Physical reading (analogy)
+
+`α^k = r^k e^{ikθ}` is a wave of angular momentum `k` on the plane. Summing it over the lattice `ℤ[i]`
+keeps only the angular momenta the lattice allows: its fourfold symmetry kills every `k` not divisible
+by 4 (result A), as a square crystal has no response in angular channels other than multiples of 4.
+The allowed channels `k = 4, 8, 12, …` each give one Hecke L-function, and their values at integers
+are powers of one length, the period `ϖ` of the lattice (results D, E).
+
+### Not done in 3(a)
+Proofs. The rational multiples for `k = 8, 12` and for the critical values of `L(ψ, s)` (stage 4). The
+continuation and functional equation in Lean (stage 3(b)).
+
 ## Reusable components
+`scripts/numerics/harmonic_twists.py` (stage 3(a)): `gpow` (exact powers of Gaussian integers),
+`harmonic_sum(k)`, `psi_power_coeff(j)`, `compute_pi`, `agm`, `bernoulli`, `gamma_inc` (`Γ(n, x)` for
+integer `n`, `Decimal`), `L_chi4(s)` (critical values from the functional equation), `lattice_sum`.
+
 `scripts/numerics/epstein_offline_zeros.py` (stage 2): `classes(s)` (Euler–Maclaurin for
 `∑(20m + r)^{−s}`, complex `s`), `parts(s)` (`ζ`, `L(χ₋₂₀)`, `L(χ₋₄)`, `L(χ₅)`), `loggamma` (complex),
 `rectangle`, `windings` (argument principle for several functions along one polygon), `newton`.

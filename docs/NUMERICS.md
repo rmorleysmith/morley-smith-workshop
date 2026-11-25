@@ -86,6 +86,21 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S42 stage 3(a): harmonic twists and Hurwitz numbers (25 Nov 2026, `scripts/numerics/harmonic_twists.py`)
+
+Standard library, under a second, asserting. Record: `docs/S42-PROGRESS.md`, "Stage 3(a)".
+- `∑_{Nα=n} α^k = 0` unless `4 ∣ k`; for `k = 4, 8, 12`, `a_n = ¼∑α^k` is multiplicative with the Hecke
+  relations of weight `k + 1` (`n ≤ 400`, exact).
+- `L(ψ², s) = (1 + 4·2^{−s})L(χ₄, s)`, `L(ψ⁴, s) = (1 − 16·2^{−s})L(χ₈, s)` (coefficients, exact).
+- Hurwitz, 45 digits: `∑′α^{−4} = ϖ⁴/15 = 3.151212002153897538…`, `E₁, E₂, E₃ = 1/10, 3/10, 567/130`.
+- `L(χ₄, s)`, `s = 1, 2, 3, 4`: `ϖ⁴/(10π³)`, `ϖ⁴/(12π²)`, `ϖ⁴/(24π)`, `ϖ⁴/60` (45 digits).
+  `L(ψ², 3) = ϖ⁴/(16π) = 0.9403705628874396092620230817…`.
+- Rankin: `∑_{n≤x} a_n(η(4z)⁶)²/x³` over `ϖ⁴/(48π²) = 0.099776`: `1.0017` (`x = 20000`), `1.0032`
+  (`x = 60000`).
+- Seen in exploration, not asserted (70 digits; stage 4 is to assert them): `L(χ₈, s)π^{8−s}/ϖ⁸ =
+  12/5, 8/7, 1/3, 1/12, 1/48, 1/180, 1/630, 1/2100` for `s = 1..8`; `L(χ₁₂, s)π^{12−s}/ϖ¹² = 24192/65,
+  1152/11, 16, 16/9, 1/6, 1/60, 1/360, 1/1260, 1/3780, 1/11340, 1/34650, 1/107250` for `s = 1..12`.
+
 ## S42 stage 2: zeros of the Epstein zeta function of `x² + 5y²` (25 Nov 2026, `scripts/numerics/epstein_offline_zeros.py`)
 
 Standard library, double precision, about 27 seconds, asserting. Record: `docs/S42-PROGRESS.md`,
