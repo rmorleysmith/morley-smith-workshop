@@ -3352,3 +3352,20 @@ transform `Λ_n` of `θ_n` is entire (`differentiable_completedGaussL`),
 Not proved. The regrouping of `Z₄/4` by norm into `∑a_n n^{−s}` and the Euler product
 `[S42 3(b3)]`. `L(ψ, s)` and `L(ψ², s)` `[S42 3(b3)]`. Non-vanishing on the line `Re s = n/2 + 1`
 `[S42 3(c)]`. Values at integers (`[script]`, stage 3(a)).
+
+### S42 stage 3(b3). `L(ψ², s) = (1 + 4·2^{−s})L(χ₄, s)` and its continuation (`tau-track/TauTrack/S42/GaussPsi.lean`, 25 Nov 2026)
+
+Statement. `∑_α ψ(α)²/|α|^{2s} = (1 + 4·2^{−s})Z₄(s)` for `Re s > 3` (`psiSqL_eq`);
+`(1 + 4·2^{−s})Λ₄(s)` is entire and equals `π^{−s}Γ(s)` times that sum there (`completedPsiSqL_eq`).
+
+1. **Parity.** `λ(α)² = 1` if `a + b` is odd, `0` if even (16 cases in `ZMod 2`, `decide`), so
+   `ψ(α)² = α⁴` off the set `E` of even `a + b`, and `0` on it (`psiGauss_sq`).
+2. **`E = (1 + i)ℤ[i]`** (`range_mulOnePlusI`): `(1 + i)(c + di) = (c − d) + (c + d)i`; conversely
+   `a + b = 2k` gives `c = k`, `d = k − a`.
+3. **Split.** The terms `f(α) = α⁴/|α|^{2s}` are summable for `Re s > 3` (stage 3(b2)). So
+   `∑f = ∑_E f + ∑_{Eᶜ} f` (indicators), and `∑_{Eᶜ} f` is the sum for `ψ²`.
+4. **The even part.** Reindex `E` by `β ↦ (1 + i)β` (injective, `Function.Injective.tsum_eq`):
+   `f((1 + i)β) = (1 + i)⁴/2^s · f(β) = −4·2^{−s}f(β)` since `(1 + i)⁴ = −4` and `|1 + i|² = 2`.
+5. **Conclusion.** `∑_{Eᶜ} f = (1 + 4·2^{−s})∑f`; multiply the completed identity of stage 3(b2).
+
+Not proved. `L(ψ, s)` `[S42 open problem]`. Non-vanishing of `L(ψ², 3)` `[S42 3(c)]`.

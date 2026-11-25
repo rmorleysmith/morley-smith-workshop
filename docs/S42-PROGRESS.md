@@ -18,7 +18,7 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 3(a). Harmonic twists of the Epstein zeta function of `ℤ[i]` are Hecke L-functions; Hurwitz numbers; `L(ψ², 3) = ϖ⁴/(16π)` numerically | **done 25 Nov 2026** | scripts/numerics/harmonic_twists.py | see git log |
 | 3(b1). Lean: theta inversion with the harmonic polynomial `αⁿ` on `ℤ[i]`: `θ_n(t) = (−i)ⁿ t^{−(n+1)} θ_n(1/t)`; `θ_n = 0` unless `4 ∣ n` | **done 25 Nov 2026** | tau-track/TauTrack/S42/GaussTheta.lean | see git log |
 | 3(b2). Lean: the Mellin transform of `θ_n`: `Λ_n` entire, `Λ_n(n + 1 − s) = (−i)ⁿΛ_n(s)`, `Λ_n = π^{−s}Γ(s)Z_n` for `Re s > n/2 + 1`; `Λ₄(5 − s) = Λ₄(s)` | **done 25 Nov 2026** | tau-track/TauTrack/S42/GaussL.lean | see git log |
-| 3(b3). Lean: `L(ψ², s) = (1 + 4·2^{−s})·Z₄(s)/4` as lattice sums; `L(ψ, s)` (a shifted lattice sum) as a statement | not started | | |
+| 3(b3). Lean: `∑ψ(α)²/|α|^{2s} = (1 + 4·2^{−s})·Z₄(s)` for `Re s > 3`; `(1 + 4·2^{−s})Λ₄(s)` entire: the continuation of `L(ψ², s)` | **done 25 Nov 2026** (`L(ψ, s)` itself not done: open problem) | tau-track/TauTrack/S42/GaussPsi.lean | see git log |
 | 3(c). `L(ψ², 3) ≠ 0`: proof or exact statement that closes it | not started | | |
 | 4. Periods: `ϖ`, Kronecker limit, critical values | not started | | |
 | 5. The Siegel tower of `𝒪_K` | not started | | |
@@ -699,7 +699,41 @@ The identification of `Z₄/4` with the Dirichlet series `∑a_n n^{−s}`, `a_n
 regrouping by norm). `L(ψ², s)` and `L(ψ, s)` (stage 3(b3)). Non-vanishing on `Re s = 3`
 (stage 3(c)).
 
+## Stage 3(b3): `L(ψ², s)` is `L(χ₄, s)` without its Euler factor at `1 + i` (Lean, 25 Nov 2026)
+
+`tau-track/TauTrack/S42/GaussPsi.lean`. Builds (`lake build`, 21,343 jobs), no `sorry`, axioms
+`propext, Classical.choice, Quot.sound`. All `[Lean]`.
+
+Definitions. `ψ(α) = λ(α)α²` is S41's `psiGauss` on Mathlib's Gaussian integers; `psiSqL s =
+∑_α ψ(α)²/|α|^{2s}` is `4L(ψ², s)`; `Z₄` and `Λ₄` are those of stage 3(b2).
+
+Results.
+1. `gaussIntEquiv`: Mathlib's `GaussianInt` is the lattice `gaussLat ⊂ ℂ`.
+2. `range_mulOnePlusI`: the multiples of `1 + i` are the `a + bi` with `a + b` even.
+   `psiGauss_sq`: `ψ(α)² = α⁴` when `a + b` is odd and `0` when it is even.
+3. `gaussLTerm_mulOnePlusI`: `((1 + i)α)⁴/|(1 + i)α|^{2s} = −4·2^{−s}·α⁴/|α|^{2s}`.
+4. `psiSqL_eq`: **`∑ψ(α)²/|α|^{2s} = (1 + 4·2^{−s})·Z₄(s)`** for `Re s > 3`, that is
+   `L(ψ², s) = (1 + 4·2^{−s})L(χ₄, s)` (stage 3(a), result C, was the script form).
+5. `completedPsiSqL`, `differentiable_completedPsiSqL`, `completedPsiSqL_eq`:
+   **`(1 + 4·2^{−s})Λ₄(s)` is entire and equals `π^{−s}Γ(s)∑ψ(α)²/|α|^{2s}` for `Re s > 3`**. So
+   `L(ψ², s)` continues to the whole plane. `completedPsiSqL_sub`: its functional equation under
+   `s ↦ 5 − s`, with both Euler factors (`ψ²` is not primitive).
+
+Worked example. At `s = 3`: `1 + 4·2^{−3} = 3/2`, so `L(ψ², 3) = (3/2)L(χ₄, 3)`, the relation behind
+`L(ψ², 3) = ϖ⁴/(16π)` of stage 3(a) `[script]`. The value at `s = 3` is a value of the continuation
+(the series needs `Re s > 3`).
+
+Not done: `L(ψ, s)` itself. `∑ψ(α)e^{−πt|α|²} = 2∑_{β ∈ 2ℤ[i]}(1 + β)²e^{−πt|1+β|²}` is a shifted
+lattice sum; its inversion needs Poisson summation with a shift on `2ℤ[i]` (TauCeti's
+`tsum_eq_tsum_dual_fourier` at `v = 1`) and a regrouping of the dual sum by parity. Listed under
+"Open problems". The regrouping of `Z₄/4` by norm into `∑a_n n^{−s}`.
+
 ## Reusable components
+`tau-track/TauTrack/S42/GaussPsi.lean` (stage 3(b3)): `gaussIntEquiv`, `gaussLTerm`,
+`gaussL_eq_tsum_gaussInt`, `summable_gaussLTerm`, `mulOnePlusI`, `evenSet`, `range_mulOnePlusI`,
+`psiGauss_sq`, `gaussLTerm_mulOnePlusI`, `psiSqL`, `psiSqL_eq`, `completedPsiSqL`,
+`differentiable_completedPsiSqL`, `completedPsiSqL_eq`, `completedPsiSqL_sub`.
+
 `tau-track/TauTrack/S42/GaussL.lean` (stage 3(b2)): `gaussTerm_eq`, `norm_gaussTerm`,
 `summable_gaussTerm`, `summable_norm_gaussTerm`, `hasSum_gaussTheta`, `one_le_norm_of_ne_zero`,
 `norm_gaussTheta_le`, `isBigO_gaussTheta`, `continuousOn_gaussTheta`, `gaussTheta_feq`,
@@ -745,6 +779,8 @@ dimension of the intersection of two standard linear subspaces of a Fermat varie
 around the cycles of two matchings) and an exact rank / inverse modulo `2⁶¹ − 1`.
 
 ## Open problems
+- (stage 3(b3)) The continuation and functional equation of `L(ψ, s)` (`η(4z)⁶`) in Lean: a shifted
+  lattice sum on `2ℤ[i]`; not attempted. `L(χ₄, s)` and `L(ψ², s)` are done.
 - The Gaussian-divisor formula for the degree-two theta series of `ℤ[i]` is asserted by script only;
   a proof (stage 5(b)) and a published statement are both outstanding.
 - The Galois character `(142, 0, 42, 0)` and the point-count formula for `Y` are asserted by script
