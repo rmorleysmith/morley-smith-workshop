@@ -1,6 +1,8 @@
 module
 
 public import TauTrack.S41.PoleCount
+public import TauTrack.S41.TensorEuler
+public import TauTrack.S41.GaussianHecke
 public import Mathlib.NumberTheory.LegendreSymbol.ZModChar
 import Mathlib.Tactic
 
@@ -19,6 +21,17 @@ the 48 lines) through the characters `1, χ₋₄, χ₈, χ₋₈` with multipl
 * `card_nsPairs`: **`#{(i, j) : χ_i χ_j = 1} = 5² + 3² + 6² + 6² = 106`**.
 * `hasPoleOfOrder_nsTensor`: **`∏_{i,j} L(s, χ_i χ_j)` has a pole of order 106 at `s = 1`**, and
   `hasPoleOfOrder_nsTensor_shift`: `L(NS ⊗ NS, s)` has a pole of order 106 at `s = 3`.
+
+**`T ⊗ T`** (stage 4b). `T` is the transcendental part of `H²(X)`: Frobenius at odd `p` has trace
+`a_p(η(4z)⁶) = ψ(π) + ψ(π̄)` (split `p = ππ̄`) or `0` (inert `p`), and determinant `χ₋₄(p) p²`.
+
+* `tensorCharPoly_split`: **at a split prime, `det(1 − X Frob | T ⊗ T) = (1 − ψ(π)²X)(1 − ψ(π̄)²X) ·
+  (1 − p²X)²`**;
+* `tensorCharPoly_inert`: **at an inert prime, `= (1 − ψ((p))² X²) · (1 − p²X)(1 + p²X)`**.
+
+These are the Euler factors of `L(ψ², s) ζ(s − 2) L(χ₋₄, s − 2)`
+(`scripts/numerics/fermat_tensor_euler.py` checks both sides independently for all odd `p < 2000`).
+Only `ζ(s − 2)` has a pole at `s = 3`: one algebraic class in `T ⊗ T`, the `T`-part of the diagonal.
 
 The 106 classes are the products `D ⊗ D′` of Galois-averaged line classes in the same isotypic
 component. Over `ℚ` the full pole of `L(H⁴(X × X), s)` at `s = 3` adds `2` (the point classes
@@ -143,5 +156,31 @@ theorem hasPoleOfOrder_nsTensor_shift :
   have h := hasPoleOfOrder_nsTensor.comp_sub 2
   norm_num at h
   exact h
+
+/-! ## `T ⊗ T` -/
+
+open Polynomial
+
+/-- **`T ⊗ T` at a split prime** `p = N(π)`, `π` prime to `2`: trace `ψ(π) + ψ(π̄)`, determinant
+`p²`, and `det(1 − X Frob | T ⊗ T) = (1 − ψ(π)²X)(1 − ψ(π̄)²X) · (1 − p²X)(1 − χ₋₄(p) p²X)` with
+`χ₋₄(p) = 1`: the Euler factor of `L(ψ², s) ζ(s − 2) L(χ₋₄, s − 2)`. -/
+theorem tensorCharPoly_split {π : GaussianInt} (h : gaussSign π ≠ 0) :
+    tensorCharPoly (psiGauss π + psiGauss (star π)) (((π.norm : ℤ) : ℂ) ^ 2) =
+      ((1 - C (psiGauss π ^ 2) * X) * (1 - C (psiGauss (star π) ^ 2) * X)) *
+        ((1 - C (((π.norm : ℤ) : ℂ) ^ 2) * X) * (1 - C (((π.norm : ℤ) : ℂ) ^ 2) * X)) := by
+  rw [← psiGauss_mul_star h, tensorCharPoly_eq_prod]
+  ring
+
+/-- **`T ⊗ T` at an inert prime** `p`: trace `0`, determinant `χ₋₄(p) p² = −p²`, and
+`det(1 − X Frob | T ⊗ T) = (1 − ψ((p))² X²) · (1 − p²X)(1 + p²X)`, where `(p)` has norm `p²` and
+`ψ((p)) = p²`: the Euler factor of `L(ψ², s) ζ(s − 2) L(χ₋₄, s − 2)`. -/
+theorem tensorCharPoly_inert {p : ℤ} (hp : Odd p) :
+    tensorCharPoly (0 : ℂ) (-(p : ℂ) ^ 2) =
+      (1 - C (psiGauss (p : GaussianInt) ^ 2) * X ^ 2) *
+        ((1 - C ((p : ℂ) ^ 2) * X) * (1 + C ((p : ℂ) ^ 2) * X)) := by
+  rw [psiGauss_intCast_of_odd hp]
+  unfold tensorCharPoly
+  simp only [map_sub, map_mul, map_pow, map_neg, map_ofNat, map_zero]
+  ring
 
 end TauTrack.S41.FermatQuartic

@@ -3182,3 +3182,15 @@ is `∑_i #{j : χ′_j = χ̄_i}`. For the 20 characters of `NS(X)` (`1⁵, χ�
 3. **Pairs**: apply 2 to `S × T` and count the trivial products fibrewise (`χ_iχ′_j = 1 ↔ χ′_j = χ_i⁻¹`).
 4. **Instance**: `χ₋₄ := χ₈χ₋₈`; quadratic, separated by values at `3, 5`, so `χ_aχ_b = 1 ↔ a = b`;
    the count `5² + 3² + 6² + 6² = 106` by `decide`; shift `s ↦ s − 2` moves the pole to `s = 3`.
+
+### S41 stage 4b. Euler factors of `T ⊗ T` for the Fermat quartic (`TensorEuler.lean`, `FermatQuartic.lean`, `GaussianHecke.lean`, 25 Nov 2026)
+
+Statement. `det(1 − X(g⊗g)) = (1 − (a² − 2d)X + d²X²)(1 − dX)² = (1 − α²X)(1 − β²X)(1 − αβX)²`; `ψ(α)ψ(ᾱ) = N(α)²`
+for `α` prime to 2; at split `p = ππ̄` the factor is `(1 − ψ(π)²X)(1 − ψ(π̄)²X)(1 − p²X)²`, at inert `p` it is
+`(1 − ψ((p))²X²)(1 − p²X)(1 + p²X)`.
+
+1. **Tensor** (`tensorCharPoly_eq_prod`): expand with `a = α + β`, `d = αβ`; `ring` in `R[X]`.
+2. **`ψψ̄ = N²`** (`psiGauss_mul_star`): `ψ(α)ψ(ᾱ) = ψ(αᾱ) = ψ(N α)`; `N α` is odd (`λ(α) ≠ 0` gives
+   `a² + b² ≡ 1 mod 2` by `decide` in `ZMod 2`), so `N α ≡ 1 (mod 2)` and `ψ(N α) = (N α)²`.
+3. **Split / inert** (`tensorCharPoly_split`, `tensorCharPoly_inert`): substitute `d = ψ(π)ψ(π̄)` and use 1;
+   at inert `p`, `ψ(p) = p²` and `ring`.

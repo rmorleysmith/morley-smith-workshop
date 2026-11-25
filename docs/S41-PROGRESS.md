@@ -9,12 +9,21 @@
 | 2c. Scaling Z_{aL}(s) = (a²)^{−s} Z_L(s), continuation, residue; flux lattice √c·ℤ[i] (½∫G∧G = c(c₁² + c₂²)), residue π/c (Lean) | **done 25 Nov 2026** | EpsteinFE.lean (scaling), GaussianFlux.lean (flux lattice) | see git log |
 | 3. Hecke characters of K: `HeckeCharacterPID` (Lean); ψ of η(4z)⁶ (Lean + numerics) | **done 25 Nov 2026** | tau-track/TauTrack/S41/HeckePID.lean, GaussianHecke.lean; scripts/numerics/hecke_psi_eta4.py | see git log |
 | 4a. Pole counting for ∏ L(s, χ_i) and for pairs (Lean); instance NS ⊗ NS: order 106 at s = 3 | **done 25 Nov 2026** | tau-track/TauTrack/S41/PoleCount.lean, FermatQuartic.lean | see git log |
-| 4b. T⊗T = L(ψ², s)ζ(s−2)L(χ₋₄, s−2) as Euler factors at every odd p (numeric p < 2000; Lean algebra) | next | | |
-| 5. Table 109 / 212 / 404 | pending | | |
+| 4b. T⊗T = L(ψ², s)ζ(s−2)L(χ₋₄, s−2) as Euler factors at every odd p (numeric p < 2000; Lean algebra) | **done 25 Nov 2026** | tau-track/TauTrack/S41/TensorEuler.lean, FermatQuartic.lean, GaussianHecke.lean; scripts/numerics/fermat_tensor_euler.py | see git log |
+| 5. Table 109 / 212 / 404 | next | | |
 | 6. Λ², Sp(4) → SO(3,3) | pending | | |
 | 7. Rankin–Selberg statements | pending | | |
 
 ## Results so far
+- Stage 4b: `det(1 − X Frob_p | T⊗T) = L_p(ψ², X)(1 − p²X)(1 − χ₋₄(p)p²X)` at every odd p < 2000 (147 split,
+  155 inert; `fermat_tensor_euler.py`, left side from a_p(η(4z)⁶) by power sums and Newton, right side
+  from Gaussian integers). Lean: `tensorCharPoly a d = (1 − (a² − 2d)X + d²X²)(1 − dX)²` equals
+  `(1 − α²X)(1 − β²X)(1 − αβX)²`; `ψ(α)ψ(ᾱ) = N(α)²` for α prime to 2; `ψ(n) = n²` for odd n; the split
+  identity (trace ψ(π) + ψ(π̄), det p²) and the inert identity (trace 0, det −p², factor 1 − ψ((p))²X²)
+  are proved. Hence L(T⊗T, s) = L(ψ², s)ζ(s−2)L(χ₋₄, s−2) up to the factor at 2, and the pole at s = 3 has
+  order 1 from ζ(s − 2), given L(χ₋₄, 1) = π/4 (proved in `Zeros/EisensteinValues.lean`) and
+  L(ψ², 3) ≠ 0 (Hecke's non-vanishing on the edge Re s = 3 of absolute convergence; not formalised).
+  The class: `Sym²T ⊇ ℚ(−2)`, the T-component of the diagonal (the intersection form on T).
 - Stage 4a: `HasPoleOfOrder F s₀ k` ((s − s₀)^k F → c ≠ 0; the order is unique). For Dirichlet
   characters mod `N`, `∏_{i∈S} L(s, χ_i)` has a pole of order exactly `#{i : χ_i = 1}` at `s = 1`
   (Mathlib's `LFunctionTrivChar_residue_one` and `LFunction_apply_one_ne_zero`); for pairs the order
@@ -80,6 +89,10 @@
   products of Dirichlet L-functions at `s = 1`.
 - `chi8`, `chiM8`, `chiM4`, `nsChars`, `nsChars_mul_eq_one_iff`, `nsChar`, `card_nsPairs`,
   `hasPoleOfOrder_nsTensor_shift` (`FermatQuartic.lean`): the Fermat-quartic instance (106).
+- `tensorCharPoly`, `tensorCharPoly_eq_prod` (`TensorEuler.lean`): Euler factor of `g ⊗ g` from trace and
+  determinant. `psiGauss_intCast_of_odd`, `odd_norm_of_gaussSign_ne_zero`, `psiGauss_mul_star`
+  (`GaussianHecke.lean`). `tensorCharPoly_split`, `tensorCharPoly_inert` (`FermatQuartic.lean`).
+  `fermat_tensor_euler.py`: the T⊗T Euler-factor identity, p < 2000.
 - `fermat_quartic_ns.py`: exact `rank_and_basis`, `solve` over ℚ; Galois trace on a lattice spanned by
   permuted curves (trace of the permutation in a basis of the span) — reusable for any surface whose NS
   is spanned by Galois-permuted curves.
@@ -89,10 +102,15 @@
   continuous idele-class character whose `idealCharacter` is `psiGauss` (needs the ideal → idele
   direction of the ray class correspondence for an infinite-order character). Not attempted; the
   generator-level `HeckeCharacterPID` is the classical definition for class number one.
+- (stage 4b) `L(ψ², 3) ≠ 0` (Hecke L-functions do not vanish on the edge of absolute convergence):
+  statement only; needed for "order exactly 1" of the T⊗T pole, not for the Euler-factor identity.
 - (stage 3) The identity `∑ psiCoeff n qⁿ = η(4z)⁶` is numeric only (n ≤ 8000). A Lean proof would need
   Jacobi's triple product or the modularity of the theta series of ψ; neither is in Mathlib or TauCeti.
 
 ## Library searches
+- Stage 4b (25 Nov 2026). Mathlib/TauCeti: no characteristic polynomial of a Kronecker or tensor product
+  (grep `charpoly.*kronecker`, `charpoly_tensorProduct`); the identity is proved directly on
+  `Polynomial` by `ring`. `Zsqrtd.norm_eq_mul_conj`, `map_intCast`.
 - Stage 4a (25 Nov 2026). Mathlib: `DirichletCharacter.LFunction_apply_one_ne_zero` (Nonvanishing.lean),
   `LFunctionTrivChar_residue_one` (residue `∏_{p∣N}(1 − p⁻¹)`), `differentiable_LFunction`,
   `riemannZeta_residue_one`, `ZMod.χ₈`, `ZMod.χ₈'`, `isQuadratic_χ₈`, `MulChar.IsQuadratic.comp`,

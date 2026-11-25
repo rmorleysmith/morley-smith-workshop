@@ -21,6 +21,8 @@ trivial on the units `±1, ±i` and `ψ(α) = α²` for `α ≡ 1 (mod 2)`.
   (`HeckeCharacterPID ℤ[i] toComplex (2) 2`).
 * `psiGauss_star`: `ψ(ᾱ) = conj ψ(α)`; `psiGauss_add_star`: **`ψ(π) + ψ(π̄) = 2(a² − b²)`** for
   `π = a + bi`, `a` odd, `b` even.
+* `psiGauss_intCast_of_odd`: `ψ(n) = n²` for odd `n ∈ ℤ`; `psiGauss_mul_star`: **`ψ(α)ψ(ᾱ) = N(α)²`**
+  for `α` prime to `2`.
 * `psiCoeff n = (1/4) ∑_{N α = n} ψ(α)`: the `n`-th coefficient of `L(ψ, s)` (four units per
   ideal); `psiCoeff_eq_zero`: **it vanishes unless `n ≡ 1 (mod 4)`**, in particular at every
   inert prime `p ≡ 3 (mod 4)` and at `2`.
@@ -161,6 +163,29 @@ theorem psiGauss_add_star {a b : ℤ} (ha : Odd a) (hb : Even b) :
     simp [signTable]
   rw [psiGauss_star, psiGauss_apply, hs, toComplex_def']
   apply Complex.ext <;> simp [sq] <;> ring
+
+/-- **`ψ(n) = n²` for odd integers `n`** (`n ≡ 1 (mod 2)` in `ℤ[i]`). -/
+theorem psiGauss_intCast_of_odd {n : ℤ} (hn : Odd n) : psiGauss (n : ℤ[i]) = (n : ℂ) ^ 2 := by
+  obtain ⟨m, rfl⟩ := hn
+  have hmem : (((2 * m + 1 : ℤ)) : ℤ[i]) - 1 ∈ Ideal.span {(2 : ℤ[i])} :=
+    Ideal.mem_span_singleton'.mpr ⟨(m : ℤ[i]), by push_cast; ring⟩
+  rw [psiGauss.map_one_mod hmem, map_intCast]
+
+/-- An element prime to `2` has odd norm. -/
+theorem odd_norm_of_gaussSign_ne_zero {α : ℤ[i]} (h : gaussSign α ≠ 0) : Odd α.norm := by
+  have hodd : ((α.norm : ℤ) : ZMod 2) = ((1 : ℤ) : ZMod 2) := by
+    rw [Zsqrtd.norm_def, Int.cast_one]
+    push_cast
+    convert signTable_ne_zero _ _ h using 1
+    ring
+  obtain ⟨k, hk⟩ := (ZMod.intCast_eq_intCast_iff_dvd_sub _ _ 2).mp hodd
+  exact ⟨-k, by push_cast at hk; linarith⟩
+
+/-- **`ψ(α) ψ(ᾱ) = N(α)²`** for `α` prime to `2`: `ψψ̄ = N²` on ideals prime to `2`. -/
+theorem psiGauss_mul_star {α : ℤ[i]} (h : gaussSign α ≠ 0) :
+    psiGauss α * psiGauss (star α) = ((α.norm : ℤ) : ℂ) ^ 2 := by
+  rw [← HeckeCharacterPID.map_mul, ← Zsqrtd.norm_eq_mul_conj,
+    psiGauss_intCast_of_odd (odd_norm_of_gaussSign_ne_zero h)]
 
 /-! ## The coefficients of `L(ψ, s)` -/
 
