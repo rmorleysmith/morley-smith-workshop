@@ -16,7 +16,7 @@ novelty or progress on the Schottky problem or the Hodge conjecture.
 | 0(a). Library scan: theta constants with characteristics, Riemann theta, Jacobians, Torelli, Schottky, rank-16 lattices, dimension formulas, hyperelliptic curves | **done 25 Nov 2026** | this file | see git log |
 | 0(b). Sources: Igusa, Poor–Yuen, Grushevsky–Salvati Manni (genus 5), the Torelli criterion, van Geemen on Weil type, arXiv:1209.5997, Mumford 1969, heterotic references; a curve-theoretic construction for `y² = x·h(x²)`? | **done 25 Nov 2026** | this file | see git log |
 | 1. The count: `dim ℍ_g = g(g + 1)/2`, `3g − 3`, defect `(g − 2)(g − 3)/2` | **done 25 Nov 2026** | `S44/DimensionCount.lean` | see git log |
-| 2. The formula evaluated: theta constants, `J⁽ᵍ⁾` for `g ≤ 5` | not started | | |
+| 2. The formula evaluated: theta constants, `J⁽ᵍ⁾` for `g ≤ 5` | **done 25 Nov 2026** | `schottky_theta.py` | see git log |
 | 3. The product principle in Lean | not started | | |
 | 4. A genus-4 Jacobian, numerically | not started | | |
 | 5. Weil-type Jacobians `y² = x·h(x²)` | not started | | |
@@ -209,6 +209,58 @@ Counting moduli is counting the free parameters of a string worldsheet against t
 into. Up to genus 3 the worldsheets account for every direction of `ℍ_g`; from genus 4 there are directions no
 worldsheet reaches, and the first one is a single constraint, the Schottky form.
 
+## Stage 2: the formula, evaluated (script, 25 Nov 2026)
+
+`scripts/numerics/schottky_theta.py`: standard library (`cmath`, double precision), about 15 s, exits 0.
+
+### Definitions
+- **Theta constant with characteristic** `θ[a, b](Z)`, `a, b ∈ {0, 1}^g`: the theta series of the shifted lattice
+  `ℤ^g + a/2`, twisted by the signs `exp(πi (n + a/2)·b)` (formula in stage 0(a)). Even (`a·b` even) ones are the
+  values at `0` of even functions; odd ones vanish identically at `0`. Genus 1: `θ₃, θ₄, θ₂` are `θ[00], θ[01], θ[10]`.
+- **The two rank-16 theta series in theta constants** `[memory; checked here in degrees 1 and 2]`:
+  `f₄ = Θ_{E₈} = 2^{−g} Σ_{even} θ[ε]⁸`, `f₈ = Θ_{D₁₆⁺} = 2^{−g} Σ_{even} θ[ε]¹⁶`. **The Schottky form**
+  `J⁽ᵍ⁾ = f₄² − f₈ = Θ_{E₈⊕E₈} − Θ_{D₁₆⁺}` (`Θ_{E₈⊕E₈} = Θ_{E₈}²` by `siegelTheta_orthSum`), Igusa's form up to the
+  factor `2^{−2g}` (stage 0(b), eq. (2)).
+- **Computing them**: `exp(πi(n + a/2)·b) = i^{a·b}(−1)^{n·b}`, so one pass over `n ∈ [−R, R]^g` per `a`, sorted by
+  `n mod 2`, gives `θ[a, b]` for all `b`. The tail beyond `R` is below `e^{−40}` relative (`πλ(R − ½)² > 40`, `λ` the
+  smallest eigenvalue of `Im Z`).
+
+### Results `[script]`
+A. **Genus 1, exactly** (integer `q`-series): `½(θ₂⁸ + θ₃⁸ + θ₄⁸) = E₄ = 1 + 240Q + 2160Q² + 6720Q³` and
+   `½(θ₂¹⁶ + θ₃¹⁶ + θ₄¹⁶) = E₄² = 1 + 480Q + 61920Q² + 1050240Q³` (`Q = e^{2πiτ}`): S42 5(c)'s numbers, and TauCeti's
+   `Θ_{E₈⊕E₈} = Θ_{D₁₆⁺} = E₄²` (stage 0(a)) seen in theta constants.
+B. Even characteristics: **3, 10, 36, 136, 528** `= 2^{g−1}(2^g + 1)`.
+C. **Degree 2 against the lattice**: at `Z = (0.1 + 1.5i, 0.15 + 0.3i; ·, −0.2 + 1.6i)` the theta-constant `f₄` agrees
+   with the direct sum over pairs of `E₈` vectors of norm `≤ 4` (one representative `u` per norm, the Weyl group being
+   transitive on each norm) to `3.7·10⁻⁹`, the size of the omitted norm-6 terms. So the normalisation `2^{−g}Σθ⁸` is
+   right in genus 2.
+D. **Up to 3**: `|J|/|f₄²| ≤ 2.8·10⁻¹⁴` at nine random points of genus 1, 2, 3: zero to double precision (Riemann's
+   relations in genus 1, 2 and Igusa's genus-3 relation, stage 0(b)).
+E. **At 4**: `|J|/|f₄²| = 1.0·10⁻², 1.7·10⁻², 2.8·10⁻¹` at three points with `Im Z = 0.9·1 + 0.15(ones − 1)`, unchanged to
+   `10⁻⁶` when `R → R + 1`; and **`6.5·10⁻¹⁶`, `3.9·10⁻¹⁵`, `1.4·10⁻¹⁵` at `diag(Z₁, Z₃)`, `diag(Z₂, Z₂′)` and at `i·1₄`
+   (`E_i⁴`)**. The gap between "zero" and "non-zero" is eleven orders of magnitude.
+F. **After 4 (genus 5)**: `|J|/|f₄²| = 3.3·10⁻⁵` at a coupled point; `3.2·10⁻¹⁶` on `diag(Z₂, Z₃)`; and
+   `J(diag(τ, Z₄)) = E₈(τ)·J(Z₄)` with `|J|/|f₄²| = 2.0·10⁻⁶`. A product vanishes when all its pieces have genus `≤ 3`;
+   a genus-4 piece carries its own `J` along.
+
+**Precision, honestly**: double precision; the residuals of D, E, F are `10⁻¹⁴–10⁻¹⁶` relative (rounding in sums of
+136 or 528 terms of size up to `|θ|¹⁶`), the truncation below `e^{−40}`, and every "non-zero" is at least `2·10⁻⁶`, so
+no claim sits within four orders of magnitude of the noise. Following the second opinion, the points keep
+`Im Z` near `0.9` with off-diagonal coupling (in genus 5, `1.2`), where `J` is large enough.
+
+### Worked example
+At `i·1₄` (the four-curve point `E_i⁴`): `f₄(i·1₄) = f₄(i)⁴` and `f₈(i·1₄) = f₈(i)⁴` (products), and `f₄(i)² = f₈(i)` (genus
+1), so `J = f₄(i)⁸ − f₈(i)⁴ = 0`: the script gets `1.4·10⁻¹⁵`. Moving `Im Z` off the diagonal by `0.15` and adding a real
+part gives `|J|/|f₄²| ≈ 10⁻²`: the formula sees the coupling, and only the coupling.
+
+### Physical reading (analogy)
+`f₄²` and `f₈` are the lattice parts of the partition functions of the two heterotic strings on a surface whose
+period matrix is `Z` (stage 0(b), Dalla Piazza et al.). Up to genus 3 they cannot be told apart on any `Z`; at genus
+4 they differ by `J`, and the difference vanishes whenever the surface splits into pieces of genus `≤ 3`.
+
+**Motif line**: D is "up to 3", E is "at 4" with the formula, F is "after 4". The four curves: `E_i⁴ = i·1₄` is a
+product, so `J = 0` there (E).
+
 ## Notes for later stages (second opinion, pasted by the owner, 25 Nov 2026)
 - **Stage 2, cancellation.** `f₄²` and `f₈` both start `1 + …` and first differ at the quartic root
   configurations, so `J⁽⁴⁾(Z)` is a small difference of numbers near 1. With `Im Z` large it drowns in double
@@ -225,6 +277,8 @@ worldsheet reaches, and the first one is a single constraint, the Schottky form.
 `siegelDim`, `finrank_symMatrices_fin`, `siegel_mem_symMatrices`, `siegel_nonempty`, `curveModuli`,
 `schottkyDefect`, `two_mul_siegelDim`, `two_mul_schottkyDefect`, `schottkyDefect_eq_zero_iff`, `schottkyDefect_pos`,
 `schottkyDefect_four`, `schottkyDefect_five`, `siegelDim_table`.
+Script `schottky_theta.py` (stage 2): `even_chars`, `theta_consts(Z, R)` (all even theta constants, one pass per `a`),
+`f4_f8`, `schottky`, `point` (a test point with prescribed `Im Z`), `R_for` (truncation), `blockdiag`, `e8_vectors`.
 
 ## Open problems
 (none yet)

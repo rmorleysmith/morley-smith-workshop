@@ -86,6 +86,14 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S44 stage 2: the Schottky form in theta constants, genus 1–5 (25 Nov 2026, `scripts/numerics/schottky_theta.py`)
+
+Standard library, double precision, about 15 s, asserting. Record: `docs/S44-PROGRESS.md`, "Stage 2".
+- Genus 1 exactly: `½Σθ⁸ = E₄`, `½Σθ¹⁶ = E₄² = 1 + 480Q + 61920Q² + 1050240Q³`. Even characteristics 3, 10, 36, 136, 528.
+- Genus 2: theta-constant `Θ_{E₈}` = direct sum over pairs of `E₈` vectors, to `3.7·10⁻⁹`.
+- `|J|/|f₄²|`: `≤ 2.8·10⁻¹⁴` for `g ≤ 3`; `10⁻²–0.28` at coupled genus-4 points; `≤ 4·10⁻¹⁵` at genus-4 products and `i·1₄`.
+- Genus 5: `3.3·10⁻⁵` coupled; `3·10⁻¹⁶` on `diag(Z₂, Z₃)`; `J(diag(τ, Z₄)) = E₈(τ)J(Z₄) ≠ 0`.
+
 ## S43 stage 8 addendum: the four-curve surface as hermitian matrices (25 Nov 2026, `scripts/numerics/four_curves_hermitian.py`)
 
 Standard library, exact, about 1 s, asserting; imports helpers from `shioda_inose.py`, `special_cycles_theta.py`. Record: `docs/S43-PROGRESS.md`, "Stage 8 addendum".
