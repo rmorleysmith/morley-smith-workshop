@@ -168,6 +168,29 @@ def ratio_and_vanishing(Z, R=None):
     return abs(s8 * s8 - s16) / abs(s8 * s8), nv, R
 
 
+def curve_data():
+    """(Z, M, J_symp) for the curve: its period matrix and sigma_* in the symplectic basis (asserts A, B)."""
+    e = sorted([-x for x in A_PARAM] + [0.0] + list(A_PARAM))
+    gap, sgn, Z = period_matrix(e)
+    P = [[seg_period(e, j, k) for j in range(2 * G)] for k in range(G)]
+    c = [(-1) ** k * 1j for k in range(G)]
+    for j in range(2 * G):
+        for k in range(G):
+            assert abs(c[k] * P[k][j] / P[k][7 - j] - (-1) ** (j + 1)) < 1e-12
+    Mg = [[0] * 8 for _ in range(8)]
+    for j in range(8):
+        Mg[7 - j][j] = (-1) ** (j + 1)
+    A, B = symplectic_basis(tridiag((sgn,) * 7))
+    T = [[(A + B)[col][row] for col in range(8)] for row in range(8)]
+    Ms = fmul(fmul(inverse(T), Mg), T)
+    assert all(Fr(x).denominator == 1 for r in Ms for x in r)
+    Ms = [[int(x) for x in r] for r in Ms]
+    Js = [[0] * 8 for _ in range(8)]
+    for k in range(G):
+        Js[k][G + k], Js[G + k][k] = 1, -1
+    return Z, Ms, Js
+
+
 def curve_part():
     e = sorted([-x for x in A_PARAM] + [0.0] + list(A_PARAM))
     gap, sgn, Z = period_matrix(e)

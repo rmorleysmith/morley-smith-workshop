@@ -20,7 +20,7 @@ novelty or progress on the Schottky problem or the Hodge conjecture.
 | 3. The product principle in Lean | **done 25 Nov 2026** | `S44/ProductPrinciple.lean` | see git log |
 | 4. A genus-4 Jacobian, numerically | **done 25 Nov 2026** | `genus4_jacobian.py` | see git log |
 | 5. Weil-type Jacobians `y² = x·h(x²)` | **done 25 Nov 2026** | `weil_jacobian.py` | see git log |
-| 6. What the curve gives | not started | | |
+| 6. What the curve gives | **done 25 Nov 2026** | `curve_classes.py` | see git log |
 | 7. After four | not started | | |
 | 8. Physical reading and synthesis | not started | | |
 | 9. Dictionary additions | not started | | |
@@ -422,6 +422,59 @@ balance is what lets the Weil fluxes be supersymmetric. On such worldsheets the 
 `E_i⁴` with `ℚ(i)` acting by `(i, i, −i, −i)` is the CM point of this same family, where `J = 0` because it is a product,
 and where the Weil classes are products of the four-curve classes (S43 stage 6).
 
+## Stage 6: what the curve gives (script + statement, 25 Nov 2026)
+
+`scripts/numerics/curve_classes.py`: standard library, exact (Gaussian rationals) except part D, about 1.4 s,
+exits 0 (imports `shioda_inose.py`, `weil_classes.py`, `weil_jacobian.py`, which now exposes `curve_data()`).
+
+### Definitions
+- **Homology picture** (as in S43 stage 5): the lattice is `H₁(J(C)) = H₁(C) = ℤ⁸`, a curve or surface in `J(C)` has a
+  class in `Λ²` or `Λ⁴` of it, and the **Pontryagin product** (adding points: the image of `X × Y` under `(x, y) ↦ x + y`)
+  is the wedge product. For an endomorphism `φ`, `φ(X)` has class `Λᵏφ([X])`.
+- **The curve's class and its symmetric powers** `[memory: Poincaré's formula]`: `[C] = θ∨ = Σ_k A_k ∧ B_k`, and the
+  image `W_d` of the `d`-th symmetric power `C^{(d)}` is `θ∨^d/d!`.
+- **Natural constructions**: those that use only `(J(C), θ, ℤ[i])`: images of `C` and of `W_d` under `φ = a + bσ`, sums of
+  such (surfaces `φ(C) + ψ(C)`), and products. They commute with every automorphism of that structure, so their classes
+  are fixed by the group `U(H)` (lattice example: `U(H)` contains the rotations of each `ℤ[i]`-line, and the
+  Lie-algebra test is a linear condition).
+
+### Results
+A. `[script]` **Every curve-built class lies in `ℚθ∨ᵏ`**: for all `φ = a + bσ` with `|a|, |b| ≤ 2`,
+   `φ_*[C] = N(φ)[C]` and `φ_*W₂ = N(φ)²W₂` (`N(φ) = a² + b²`); the surface `C + φ(C)` has class `N(φ)θ∨²`, and
+   `φ(C) + ψ(C)` has class `N(φ)N(ψ)θ∨²` (exact). The reason `[hand]`: `φ` multiplies the intersection form by `N(φ)`
+   (`φᵀEφ = N(φ)E`), so it multiplies the bivector `θ∨ = E⁻¹` by `N(φ)`.
+B. `[script]` On the curve's own lattice and `ℤ[i]`-structure: **`U(H)`-invariants in `Λ⁴` are `ℚθ∨²` (dimension 1),
+   `SU(H)`-invariants have dimension 3** (as in S43 stage 6, there for `E_i⁴` with `(i, i, −i, −i)`); all 17 curve-built
+   classes of A are killed by all of `𝔲(H)`.
+C. `[script]` **The Weil classes** `w = w₁ ∧ ⋯ ∧ w₄`, `w_k = A_k − iMA_k`: `Re w`, `Im w` are `SU(H)`-invariant and independent
+   of `θ∨²`, and **the centre `M` rotates them**: `M·Re w = −4 Im w`, `M·Im w = 4 Re w`.
+D. `[script]` **They are Hodge on this Jacobian**: the derivation of `J_Z` (the curve's own complex structure) kills
+   `θ∨²`, `Re w`, `Im w` to `10⁻¹⁵` and moves the control class `A₁∧A₂∧A₃∧A₄` by `3.3`.
+
+**Plainly** `[hand]`: every class the curve gives through its polarisation and its symmetry `σ` is fixed by the full
+unitary group `U(H)`, and the `U(H)`-fixed classes in `Λ⁴` are the multiples of `θ∨²`. The Weil classes are fixed only by
+`SU(H)`: the scalar circle of `U(H)` turns them. So **no natural construction from `(J(C), θ, ℤ[i])` reaches them**. A
+construction must break `U(H)` down to `SU(H)`: it must use data that the scalar circle moves. Markman's `K`-secant
+sheaves do this (stage 0(b), `[source, P]` for the theorem). For this family, Schoen's and Koike's Prym route covers
+`ℚ(i)` by the quoted remark (`[source, S]`). **No curve-theoretic construction on `y² = x·h(x²)` was found in the
+sources read** (stage 0(b)).
+
+### Worked example
+`φ = 1 + σ`, `N(φ) = 2`: the curve `(1 + σ)(C) = {p + σ(p)}` has class `2[C]` (exact), and the surface
+`C + (1 + σ)(C)` has class `2θ∨²`, which is `4W₂`. And `w` itself: `M` multiplies each of `w₁, …, w₄` by `i`, so as a
+group element it multiplies `w` by `i⁴ = 1` (`σ` fixes `w`), but the circle `e^{tM}` multiplies it by `e^{4it}`. That
+circle is the part of `U(H)` that `SU(H)` removes.
+
+### Physical reading (analogy)
+A brane built only from the worldsheet and its symmetry carries charge along `θ∨²`. The Weil fluxes carry a charge
+under the overall phase of the symmetry (charge 4), so no such brane can source them. A source has to carry that
+phase itself, which is what a sheaf with the right Chern character does.
+
+**Motif line**: "at 4", the Hodge side: the formula `w` exists and is Hodge on this Jacobian, and the curve's own
+geometry, which is enough for divisors (the four-curve pattern), stops here. **The four curves**: at the CM point
+`E_i⁴` the Weil classes are products of four-curve classes (S43 stage 6); on this Jacobian of a smooth curve they are
+not products of the curve's classes.
+
 ## Notes for later stages (second opinion, pasted by the owner, 25 Nov 2026)
 - **Stage 2, cancellation.** `f₄²` and `f₈` both start `1 + …` and first differ at the quartic root
   configurations, so `J⁽⁴⁾(Z)` is a small difference of numbers near 1. With `Im Z` large it drowns in double
@@ -448,7 +501,9 @@ Script `genus4_jacobian.py` (stage 4): `gauss_legendre`, `seg_period` (singulari
 `tridiag`, `bilinear_residual`, `symplectic_basis` (integer symplectic reduction), `period_matrix` (signs decided by
 Riemann's relations), `lam_min`, `check_curve`.
 Script `weil_jacobian.py` (stage 5): `J_of_Z` (Siegel complex structure), `crank`, `int_signature`,
-`sum_two_squares`, `lll_gram`, `reduce_siegel` (LLL, `Re` mod 1, `Z₁₁ ↦ −1/Z₁₁`), `ratio_and_vanishing`.
+`sum_two_squares`, `lll_gram`, `reduce_siegel` (LLL, `Re` mod 1, `Z₁₁ ↦ −1/Z₁₁`), `ratio_and_vanishing`, `curve_data`.
+Script `curve_classes.py` (stage 6): `push` (`Λᵏφ` on multivectors), the curve-built classes, the Hodge test by the
+derivation of `J_Z`.
 
 ## Open problems
 - (stage 4) A source for the observation that `J` vanishes to order `≥ 2` at hyperelliptic Jacobians (the Schottky

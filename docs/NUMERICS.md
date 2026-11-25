@@ -86,6 +86,13 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S44 stage 6: what the curve gives (25 Nov 2026, `scripts/numerics/curve_classes.py`)
+
+Standard library, exact except the Hodge test, about 1.4 s, asserting; imports `shioda_inose.py`, `weil_classes.py`, `weil_jacobian.py`. Record: `docs/S44-PROGRESS.md`, "Stage 6".
+- `φ_*[C] = N(φ)[C]`, `φ_*W₂ = N(φ)²W₂`, `[C + φ(C)] = N(φ)θ∨²` for `φ = a + bσ`, `|a|, |b| ≤ 2`.
+- On the curve's lattice: `U(H)`-invariants in `Λ⁴`: 1; `SU(H)`: 3; all 17 curve-built classes `U(H)`-invariant.
+- Weil classes: `SU(H)`-invariant, `M·Re w = −4 Im w`; Hodge on `J(C)` (`|J_Z·x|/|x| ≤ 1.1·10⁻¹⁵`, control 3.3).
+
 ## S44 stage 5: Weil-type Jacobians `y² = x·h(x²)` (25 Nov 2026, `scripts/numerics/weil_jacobian.py`)
 
 Standard library, about 7 s, asserting; imports `genus4_jacobian.py`, `schottky_theta.py`, `weil_classes.py`. Record: `docs/S44-PROGRESS.md`, "Stage 5".
