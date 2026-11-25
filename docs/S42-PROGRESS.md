@@ -17,7 +17,8 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 2. Symmetry is not stability: zeros of `Z_{x²+5y²}` off the line | **done 25 Nov 2026** | scripts/numerics/epstein_offline_zeros.py | see git log |
 | 3(a). Harmonic twists of the Epstein zeta function of `ℤ[i]` are Hecke L-functions; Hurwitz numbers; `L(ψ², 3) = ϖ⁴/(16π)` numerically | **done 25 Nov 2026** | scripts/numerics/harmonic_twists.py | see git log |
 | 3(b1). Lean: theta inversion with the harmonic polynomial `αⁿ` on `ℤ[i]`: `θ_n(t) = (−i)ⁿ t^{−(n+1)} θ_n(1/t)`; `θ_n = 0` unless `4 ∣ n` | **done 25 Nov 2026** | tau-track/TauTrack/S42/GaussTheta.lean | see git log |
-| 3(b2). Lean: from 3(b1), the Mellin transform: continuation and functional equation of `L(χ₄, s)`, then `L(ψ², s)`; `L(ψ, s)` if reachable | not started | | |
+| 3(b2). Lean: the Mellin transform of `θ_n`: `Λ_n` entire, `Λ_n(n + 1 − s) = (−i)ⁿΛ_n(s)`, `Λ_n = π^{−s}Γ(s)Z_n` for `Re s > n/2 + 1`; `Λ₄(5 − s) = Λ₄(s)` | **done 25 Nov 2026** | tau-track/TauTrack/S42/GaussL.lean | see git log |
+| 3(b3). Lean: `L(ψ², s) = (1 + 4·2^{−s})·Z₄(s)/4` as lattice sums; `L(ψ, s)` (a shifted lattice sum) as a statement | not started | | |
 | 3(c). `L(ψ², 3) ≠ 0`: proof or exact statement that closes it | not started | | |
 | 4. Periods: `ϖ`, Kronecker limit, critical values | not started | | |
 | 5. The Siegel tower of `𝒪_K` | not started | | |
@@ -631,7 +632,81 @@ The Mellin transform (stage 3(b2)): continuity and decay of `θ₄`, the pair `(
 `StrongFEPair` of weight 5, and `mellin θ₄ = π^{−s}Γ(s)·4L(χ₄, s)`. The character `ψ` itself needs the
 lattice `2ℤ[i]` with a shift (Poisson with `v ≠ 0`).
 
+## Stage 3(b2): continuation and functional equation of `L(χ_n, s)` on `ℤ[i]` (Lean, 25 Nov 2026)
+
+`tau-track/TauTrack/S42/GaussL.lean`. Builds (`lake build`, 21,341 jobs), no `sorry`, axioms
+`propext, Classical.choice, Quot.sound`. "Results" 1–5 are `[Lean]`.
+
+### Definitions
+
+- `Z_n(s) = ∑_{α ∈ ℤ[i]} αⁿ/|α|^{2s}` (`gaussL n s`, `n ≥ 1`; the term `α = 0` is `0`). It converges
+  absolutely for `Re s > n/2 + 1`. For `4 ∣ n` it is `4L(χ_n, s)` with `χ_n((α)) = αⁿ` (stage 3(a));
+  for `4 ∤ n` it is `0`.
+- The **Mellin transform** of `f` is `∫₀^∞ f(t) t^{s−1} dt`. It turns `e^{−πqt}` into
+  `π^{−s}Γ(s)q^{−s}`, so a theta series becomes a Dirichlet series with a gamma factor.
+- A **functional-equation pair** (Mathlib's `WeakFEPair`) is a pair `f, g` on `(0, ∞)` with
+  `f(1/x) = ε·x^k·g(x)` and rapid decay at infinity after subtracting constants `f₀, g₀`; it is
+  **strong** when `f₀ = g₀ = 0`. Mathlib then gives: the Mellin transform `Λ` of `f` is entire and
+  `Λ(k − s) = ε·Λ_g(s)`.
+- `Λ_n(s)` (`completedGaussL n hn s`) is the Mellin transform of `θ_n` of stage 3(b1): the
+  **completed L-function**.
+
+### Results
+
+1. `norm_gaussTheta_le`, `isBigO_gaussTheta`: for `n ≥ 1`, `θ_n(t) = O(e^{−πt})` as `t → ∞`. Two
+   facts are used: there is no constant term (`0ⁿ = 0`), and `|α| ≥ 1` for `α ≠ 0`
+   (`one_le_norm_of_ne_zero`).
+2. `continuousOn_gaussTheta`: `θ_n` is continuous on `(0, ∞)`.
+3. `gaussFEPair`, `isStrong_gaussFEPair`: `(θ_n, θ_n)` is a strong pair of weight `n + 1` and root
+   number `(−i)ⁿ`, by the inversion of stage 3(b1).
+4. `differentiable_completedGaussL`: **`Λ_n` is entire.** `completedGaussL_sub`:
+   **`Λ_n(n + 1 − s) = (−i)ⁿ·Λ_n(s)`**. `completedGaussL_four_sub`: **`Λ₄(5 − s) = Λ₄(s)`**.
+5. `hasSum_mellin_gaussTheta`, `completedGaussL_eq`: **`Λ_n(s) = π^{−s}Γ(s)·Z_n(s)`** for
+   `Re s > n/2 + 1`.
+
+Together: `Z₄(s) = 4L(χ₄, s)` has a continuation to `ℂ` such that `π^{−s}Γ(s)Z₄(s)` is entire and
+invariant under `s ↦ 5 − s`. This is the functional equation that stage 3(a) used numerically (in
+the form `f(−1/(4z)) = (−2iz)⁵f(z)`) to compute the critical values. Outline:
+`docs/PROOF-OUTLINES.md`, "S42 stage 3(b2)".
+
+Relation to what exists (§0.5): the general machine is Mathlib's (`WeakFEPair`,
+`hasSum_mellin_pi_mul`, `ZLattice.summable_norm_rpow`). TauCeti `main` has the theta inversion for
+all lattices and open pull requests on Hecke L-functions of Grössencharaktere, one of them on `ℚ(i)`;
+no continuation theorem for such L-functions was found there on 25 Nov 2026.
+
+### Worked example: `n = 4`
+
+`Λ₄(s) = π^{−s}Γ(s)·4L(χ₄, s)`. With the values of stage 3(a) (`[script]`):
+
+| `s` | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| `Λ₄(s)` | `2ϖ⁴/(5π⁴) = 0.194102` | `ϖ⁴/(3π⁴) = 0.161751` | `ϖ⁴/(3π⁴) = 0.161751` | `2ϖ⁴/(5π⁴) = 0.194102` |
+
+The symmetry `Λ₄(1) = Λ₄(4)`, `Λ₄(2) = Λ₄(3)` is result 4 `[Lean]`; it is what ties
+`L(χ₄, 1) = ϖ⁴/(10π³)` to Hurwitz's `L(χ₄, 4) = ϖ⁴/60`. Only `s = 4` lies in the region `Re s > 3`
+where the series converges; the other three values are values of the continuation.
+
+### Physical reading (analogy)
+
+`θ_n(t)` is a heat trace in the channel of angular momentum `n`; the Mellin transform reads it as a
+spectrum. For `n = 0` the zero mode `α = 0` gives the constant term `1`, which is the source of the
+poles of the Epstein zeta function at `s = 0` and `s = 1`. For `n ≥ 1` the zero mode is absent
+(`0ⁿ = 0`), and the completed function is entire: no pole, because nothing sits at rest in a channel
+that carries angular momentum.
+
+### Not done in 3(b2)
+The identification of `Z₄/4` with the Dirichlet series `∑a_n n^{−s}`, `a_n = ¼∑_{Nα=n}α⁴` (a
+regrouping by norm). `L(ψ², s)` and `L(ψ, s)` (stage 3(b3)). Non-vanishing on `Re s = 3`
+(stage 3(c)).
+
 ## Reusable components
+`tau-track/TauTrack/S42/GaussL.lean` (stage 3(b2)): `gaussTerm_eq`, `norm_gaussTerm`,
+`summable_gaussTerm`, `summable_norm_gaussTerm`, `hasSum_gaussTheta`, `one_le_norm_of_ne_zero`,
+`norm_gaussTheta_le`, `isBigO_gaussTheta`, `continuousOn_gaussTheta`, `gaussTheta_feq`,
+`gaussFEPair`, `isStrong_gaussFEPair`, `completedGaussL`, `completedGaussL_eq_mellin`,
+`differentiable_completedGaussL`, `completedGaussL_sub`, `gaussL`, `pow_div_sq_rpow`,
+`finrank_gaussLat`, `hasSum_mellin_gaussTheta`, `completedGaussL_eq`, `completedGaussL_four_sub`.
+
 `tau-track/TauTrack/S42/GaussTheta.lean` (stage 3(b1)): `gaussLat`, `mem_gaussLat`,
 `I_mul_mem_gaussLat`, `gaussTheta`, `gaussTheta_inv`, `mulI`, `gaussTheta_eq_I_pow_mul`,
 `gaussTheta_eq_zero`, `gaussTheta_four_inv`.

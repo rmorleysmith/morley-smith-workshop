@@ -3324,3 +3324,31 @@ Statement. `ℤ[i] ⊂ ℂ` is the span of the orthonormal basis `1, i` (`gaussL
 Not proved. Continuity and decay of `θ_n`, its Mellin transform and the continuation of `L(χ₄, s)`
 `[S42 3(b2)]`. The twisted sum for `ψ` (a shift by `1` on the lattice `2ℤ[i]`) `[S42 3(b2)]`.
 Lattices other than `ℤ[i]` `[not on the roadmap; TauCeti main has the general statement]`.
+
+### S42 stage 3(b2). The Hecke L-function of `α ↦ αⁿ` on `ℤ[i]`: continuation and functional equation (`tau-track/TauTrack/S42/GaussL.lean`, 25 Nov 2026)
+
+Statement. For `n ≥ 1`, `θ_n` as in stage 3(b1) and `Z_n(s) = ∑_{α ∈ ℤ[i]} αⁿ/|α|^{2s}`: the Mellin
+transform `Λ_n` of `θ_n` is entire (`differentiable_completedGaussL`),
+`Λ_n(n + 1 − s) = (−i)ⁿ Λ_n(s)` (`completedGaussL_sub`), and `Λ_n(s) = π^{−s}Γ(s)Z_n(s)` for
+`Re s > n/2 + 1` (`completedGaussL_eq`). For `n = 4`: `Λ₄(5 − s) = Λ₄(s)`.
+
+1. **Terms.** `e^{−πt|z|²}` as a real exponential (`gaussTerm_eq`); the series for `θ_n(t)` converges
+   absolutely because `zⁿe^{−πt|z|²}` is a Schwartz function (TauCeti's
+   `ZLattice.summable_poisson_left`).
+2. **Decay** (`norm_gaussTheta_le`). A non-zero Gaussian integer `a + bi` has `a² + b² ≥ 1`. For
+   `t ≥ 1` and `α ≠ 0`: `e^{−πt|α|²} ≤ e^{−π(t−1)}e^{−π|α|²}`. The term `α = 0` vanishes since
+   `n ≥ 1`. Sum: `|θ_n(t)| ≤ e^{−π(t−1)}·C`, hence `O(t^r)` for every `r`.
+3. **Continuity** (`continuousOn_gaussTheta`). On `(t/2, ∞)` the terms are dominated by their values
+   at `t/2`, a summable family (`continuousOn_tsum`).
+4. **The pair** (`gaussFEPair`). `f = g = θ_n`, `k = n + 1`, `ε = (−i)ⁿ`, `f₀ = g₀ = 0`; the
+   functional equation `f(1/x) = ε x^k g(x)` is `gaussTheta_inv` at `t = 1/x`.
+5. **Mathlib's theorems for strong pairs**: `Λ = mellin f` is entire, and
+   `Λ(k − s) = ε·Λ_g(s)`; here `Λ_g = Λ` because `g = f`.
+6. **Mellin transform term by term** (`hasSum_mellin_gaussTheta`): Mathlib's `hasSum_mellin_pi_mul`
+   with `a_α = αⁿ`, `q_α = |α|²`. Its hypotheses: `a_α = 0` or `q_α > 0` (true: `α = 0` has
+   `a = 0`); `∑|α|ⁿ/|α|^{2σ} < ∞` for `σ > n/2 + 1`, which is `∑|α|^{n−2σ}` with exponent below
+   `−2 = −rank` (`ZLattice.summable_norm_rpow`).
+
+Not proved. The regrouping of `Z₄/4` by norm into `∑a_n n^{−s}` and the Euler product
+`[S42 3(b3)]`. `L(ψ, s)` and `L(ψ², s)` `[S42 3(b3)]`. Non-vanishing on the line `Re s = n/2 + 1`
+`[S42 3(c)]`. Values at integers (`[script]`, stage 3(a)).
