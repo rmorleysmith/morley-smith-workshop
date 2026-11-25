@@ -86,6 +86,25 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S42 stage 4: periods (25 Nov 2026, `scripts/numerics/lemniscate_periods.py`)
+
+Standard library, under a second, asserting to `10⁻⁶⁰`. Record: `docs/S42-PROGRESS.md`, "Stage 4".
+- `ϖ = π/AGM(1, √2) = 2.622057554292119810464839589891…`; `Γ(1/4) = 3.625609908221908311930685155867…`
+  (Stirling) with `Γ(1/4)² = 2ϖ√(2π)`; `γ = 0.5772156649015328606…` (Euler–Maclaurin).
+- Root number `+1` for `ψ, ψ³, ψ⁵` (level 16) and `χ₄, χ₈, χ₁₂` (level 4).
+- 42 critical values `L(f, m) = r·ϖ^{k−1}/π^{k−1−m}`, `r ∈ ℚ`: `ψ`: `1/4, 1/8`; `ψ³`: `12, 2, 1/4, 1/24,
+  1/96, 1/320`; `ψ⁵`: `12096, 1056, 52, 2, 1/12, 1/120, 1/480, 13/20160, 11/53760, 1/15360`; `χ₄`: `1/10,
+  1/12, 1/24, 1/60`; `χ₈`: `12/5, 8/7, 1/3, 1/12, 1/48, 1/180, 1/630, 1/2100`; `χ₁₂`: `24192/65, 1152/11,
+  16, 16/9, 1/6, 1/60, 1/360, 1/1260, 1/3780, 1/11340, 1/34650, 1/107250`. Exact: the functional
+  equation on the rationals; the edges are Hurwitz's numbers.
+- `L(ψ², m)`: `3/10, 1/6, 1/16, 1/48`; `L(ψ⁴, m)`: `−84/5, −24/7, −1/3, 0, 1/96, 1/240, 1/720, 1/2240`
+  (same normalisation).
+- `η(i) = Γ(1/4)/(2π^{3/4}) = 0.76822542232605665900…`, `η(i)⁴ = ϖ²/(2π²) = Λ(η(4z)⁶, 1) =
+  Λ(η(4z)⁶, 2) = 0.3483009824…`; `Δ(i) = ϖ¹²/(64π¹²)`; `E₄(i) = 3ϖ⁴/π⁴`; `E₄(i)³ = 1728Δ(i)`.
+- Kronecker at `z = i`: `E*(i, s) = 1/(s − 1) + C + O(s − 1)`, `C = γ − log(4π|η(i)|⁴) =
+  γ − log(2ϖ²/π) = −0.8991203010720860017…` (theta integral with `E₁` by continued fraction and by
+  series).
+
 ## S42 stage 3(c): positivity of `θ₄` and `L(ψ², 3) ≠ 0` (25 Nov 2026, `scripts/numerics/gauss_theta_positivity.py`)
 
 Standard library, under two seconds, asserting. Record: `docs/S42-PROGRESS.md`, "Stage 3(c)"; the Lean
@@ -112,9 +131,8 @@ Standard library, under a second, asserting. Record: `docs/S42-PROGRESS.md`, "St
   `L(ψ², 3) = ϖ⁴/(16π) = 0.9403705628874396092620230817…`.
 - Rankin: `∑_{n≤x} a_n(η(4z)⁶)²/x³` over `ϖ⁴/(48π²) = 0.099776`: `1.0017` (`x = 20000`), `1.0032`
   (`x = 60000`).
-- Seen in exploration, not asserted (70 digits; stage 4 is to assert them): `L(χ₈, s)π^{8−s}/ϖ⁸ =
-  12/5, 8/7, 1/3, 1/12, 1/48, 1/180, 1/630, 1/2100` for `s = 1..8`; `L(χ₁₂, s)π^{12−s}/ϖ¹² = 24192/65,
-  1152/11, 16, 16/9, 1/6, 1/60, 1/360, 1/1260, 1/3780, 1/11340, 1/34650, 1/107250` for `s = 1..12`.
+- The values of `L(χ₈, s)` and `L(χ₁₂, s)` seen here in exploration are asserted in stage 4
+  (`lemniscate_periods.py`).
 
 ## S42 stage 2: zeros of the Epstein zeta function of `x² + 5y²` (25 Nov 2026, `scripts/numerics/epstein_offline_zeros.py`)
 

@@ -20,7 +20,7 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 3(b2). Lean: the Mellin transform of `θ_n`: `Λ_n` entire, `Λ_n(n + 1 − s) = (−i)ⁿΛ_n(s)`, `Λ_n = π^{−s}Γ(s)Z_n` for `Re s > n/2 + 1`; `Λ₄(5 − s) = Λ₄(s)` | **done 25 Nov 2026** | tau-track/TauTrack/S42/GaussL.lean | see git log |
 | 3(b3). Lean: `∑ψ(α)²/|α|^{2s} = (1 + 4·2^{−s})·Z₄(s)` for `Re s > 3`; `(1 + 4·2^{−s})Λ₄(s)` entire: the continuation of `L(ψ², s)` | **done 25 Nov 2026** (`L(ψ, s)` itself not done: open problem) | tau-track/TauTrack/S42/GaussPsi.lean | see git log |
 | 3(c). Lean: `Re θ₄(t) > 0` for all `t > 0`, so `Λ₄(σ) > 0` at real `σ`; **`L(ψ², 3) ≠ 0`** (by positivity on the real axis, not by the `3–4–1` inequality) | **done 25 Nov 2026** (the line `Re s = 3` off the real axis is not covered) | tau-track/TauTrack/S42/GaussNonvanishing.lean; scripts/numerics/gauss_theta_positivity.py | see git log |
-| 4. Periods: `ϖ`, Kronecker limit, critical values | not started | | |
+| 4. Periods: 42 critical values of six Hecke L-functions of `ℚ(i)` as `r·πᵐ(ϖ/π)^{k−1}`, `r ∈ ℚ`; Kronecker's limit formula and Chowla–Selberg at `z = i`; Deligne's conjecture for `T` stated; gamma factors from Hodge numbers | **done 25 Nov 2026** (script only; no Lean in this stage) | scripts/numerics/lemniscate_periods.py | see git log |
 | 5. The Siegel tower of `𝒪_K` | not started | | |
 | 6. Characters, Jacobi sums and Pham's polyhedron for the Fermat quartic | not started | | |
 | 7. Gluing: `NS ⊕ T ⊂ H²`, integral Hodge classes in `T ⊗ T`, the flux constant | not started | | |
@@ -823,7 +823,155 @@ oscillates, positivity is lost, and that is why the edge of the strip needs a di
 ### Not done in 3(c)
 `L(ψ², 3 + iτ) ≠ 0` for `τ ≠ 0`. The same statement for `L(ψ, s)` (whose continuation is itself open).
 
+## Stage 4: periods (script, 25 Nov 2026)
+
+`scripts/numerics/lemniscate_periods.py`: standard library, under a second, exits 0, every value to
+60 digits (`Decimal`, 80-digit working precision). All "Results" are `[script]` unless tagged.
+
+### Definitions
+
+- A **period** (Kontsevich–Zagier) is a complex number whose real and imaginary parts are absolutely
+  convergent integrals of rational functions with rational coefficients over domains in `ℝⁿ` cut out
+  by polynomial inequalities with rational coefficients `[memory]`. `π = ∫_{x²+y²≤1}dx dy` is one.
+- The **lemniscate constant** `ϖ = 2∫₀¹dx/√(1 − x⁴) = π/AGM(1, √2) = Γ(1/4)²/(2√(2π)) = 2.62205755…`
+  is a period. The three expressions are equal by TauCeti's `lemniscateConstant_eq_beta`,
+  `lemniscateConstant_eq_pi_div_agm` and `lemniscateConstant_eq_Gamma` `[Lean, TauCeti]`. It is the
+  real period, up to a factor 2, of the lemniscatic curve `y² = 1 − x⁴`, which has complex
+  multiplication by `ℤ[i]` `[memory]`.
+- **Gamma factors.** `Γ_ℝ(s) = π^{−s/2}Γ(s/2)`, `Γ_ℂ(s) = 2(2π)^{−s}Γ(s)`. For a pure Hodge
+  structure of weight `w`, each pair `H^{p,q} ⊕ H^{q,p}` with `p < q` contributes `Γ_ℂ(s − p)`
+  (S40(g); Deligne 1979, Table 5.3 `[source]`). A **critical integer** `m` of `L(M, s)` is one where
+  the gamma factors of both sides of the functional equation are finite: neither `Γ_∞(M, s)` at
+  `s = m` nor `Γ_∞(M^∨, w + 1 − s)` at `s = m` has a pole.
+- **The six forms.** All are Hecke characters of `ℚ(i)` of infinity type `z^{2j}` `[script, stage 3(a)]`:
+  `ψ^j(α) = λ(α)α^{2j}` for odd `j` (`λ = +1, −1, 0` on `(odd, even)`, `(even, odd)`, same parity):
+  weight `k = 2j + 1`, level 16, `ψ` = `η(4z)⁶`; `χ_{4j}((α)) = α^{4j}`: weight `k = 4j + 1`, level 4.
+  Each has Hodge type `(k − 1, 0) + (0, k − 1)`, so its gamma factor is `Γ_ℂ(s)` and
+  `Λ(s) = N^{s/2}Γ_ℂ(s)L(s)`; up to the constant 2 this is `(√N/2π)^sΓ(s)L(s)`, and the critical
+  integers are `1 ≤ m ≤ k − 1`.
+- **Eisenstein series and the Dedekind eta function.** For `z = x + iy`, `y > 0`:
+  `E(z, s) = ∑′_{(m,n)} y^s/|mz + n|^{2s}`, `E*(z, s) = π^{−s}Γ(s)E(z, s)`,
+  `η(z) = e^{πiz/12}∏_{n≥1}(1 − e^{2πinz})`, `Δ = η²⁴`, `E₄ = 1 + 240∑σ₃(n)qⁿ`.
+  At `z = i`, `E(i, s) = ∑′(m² + n²)^{−s} = 4ζ(s)L(s, χ₋₄)`, the Epstein zeta function of `ℤ[i]`
+  (stage 1).
+- **Deligne's periods** (Deligne 1979, Def. 1.3 `[source]`). A motive `M` over `ℚ` has a Betti
+  realisation `H_B` (a `ℚ`-space with an involution `F_∞` from complex conjugation; `H_B^±` its
+  eigenspaces, of dimensions `d^±`) and a de Rham realisation `H_dR` (a `ℚ`-space with the Hodge
+  filtration `F^p`), and an isomorphism `H_B ⊗ ℂ ≅ H_dR ⊗ ℂ`. `F^±` is the step of the Hodge
+  filtration of dimension `d^±`. The period `c^±(M)` is the determinant of
+  `H_B^± ⊗ ℂ → (H_dR/F^∓) ⊗ ℂ`, computed in `ℚ`-bases: well defined up to `ℚ^×`.
+
+### Results
+
+1. **Constants.** `ϖ` by the AGM; `Γ(1/4)` by Stirling's series (independent of the AGM) with
+   `Γ(1/4)² = 2ϖ√(2π)` to 60 digits; Euler's `γ` by Euler–Maclaurin.
+2. **Root numbers.** All six forms satisfy `f(i/(Ny)) = (√N·y)^k f(iy)`: root number `+1` (tested at
+   `y = 0.37, 0.61` to `10⁻⁴⁰`).
+3. **42 critical values.** For every critical integer `m`:
+
+   `L(f, m) = r_m · ϖ^{k−1}/π^{k−1−m} = r_m · πᵐ · (ϖ/π)^{k−1}`, `r_m ∈ ℚ`:
+
+   | form | `N` | `k` | `r_1, …, r_{k−1}` |
+   |---|---|---|---|
+   | `ψ = η(4z)⁶` | 16 | 3 | `1/4, 1/8` |
+   | `ψ³` | 16 | 7 | `12, 2, 1/4, 1/24, 1/96, 1/320` |
+   | `ψ⁵` | 16 | 11 | `12096, 1056, 52, 2, 1/12, 1/120, 1/480, 13/20160, 11/53760, 1/15360` |
+   | `χ₄` | 4 | 5 | `1/10, 1/12, 1/24, 1/60` |
+   | `χ₈` | 4 | 9 | `12/5, 8/7, 1/3, 1/12, 1/48, 1/180, 1/630, 1/2100` |
+   | `χ₁₂` | 4 | 13 | `24192/65, 1152/11, 16, 16/9, 1/6, 1/60, 1/360, 1/1260, 1/3780, 1/11340, 1/34650, 1/107250` |
+
+   The rationals were found by continued fractions and then asserted to 60 digits; their
+   denominators are at most `107250`. In particular **`L(η(4z)⁶, 1) = ϖ²/(4π)`** and
+   **`L(η(4z)⁶, 2) = ϖ²/8`** (the brief's two values; Rogers–Wan–Zucker for the second
+   `[source]`, §0.3). Two exact checks on the table, in `Fraction` arithmetic:
+   - the functional equation with gamma factor `Γ_ℂ(s)`: `(√N/2)ᵐ(m − 1)!·r_m` is symmetric under
+     `m ↦ k − m` (for `ψ³`, `m = 1` against `m = 6`: `2¹·0!·12 = 24 = 2⁶·5!·(1/320)`);
+   - the right edge `m = 4j` of `χ_{4j}` is Hurwitz's value `2^{4j}E_j/(4·(4j)!)` with
+     `E₁, E₂, E₃ = 1/10, 3/10, 567/130` (stage 3(a)): `4L(χ_{4j}, 4j) = ∑′α^{−4j}`.
+4. **Even powers of `ψ`** through the Euler factor at `1 + i`, `L(ψ^{2j}, s) = (1 − (−4)^j2^{−s})L(χ_{4j}, s)`:
+   `ψ²`: `3/10, 1/6, 1/16, 1/48` (so `L(ψ², 3) = ϖ⁴/(16π)`, stage 3(c));
+   `ψ⁴`: `−84/5, −24/7, −1/3, 0, 1/96, 1/240, 1/720, 1/2240`. The zero `L(ψ⁴, 4) = 0` is the Euler factor:
+   `χ₈((1 + i)) = (1 + i)⁸ = 16 = N(1 + i)⁴`, so `1 − 16·2^{−s}` vanishes at `s = 4`. The primitive
+   value `L(χ₈, 4) = ϖ⁸/(12π⁴)` is not zero.
+5. **Chowla–Selberg at `z = i`.** `η(i) = e^{−π/12}∏(1 − e^{−2πn}) = Γ(1/4)/(2π^{3/4}) = 0.76822542…`;
+   equivalently **`η(i)⁴ = ϖ²/(2π²)`**. Also `Δ(i) = ϖ¹²/(64π¹²)`, `E₄(i) = 3ϖ⁴/π⁴`,
+   `E₄(i)³ = 1728Δ(i)` (`j(i) = 1728`).
+6. **A link between 3 and 5.** The completed critical values of `η(4z)⁶` are
+   **`Λ(1) = Λ(2) = η(i)⁴ = ϖ²/(2π²) = 0.3483009824…`**, where `Λ(m) = (2/π)ᵐΓ(m)L(η(4z)⁶, m)`. It
+   follows from 3 and 5 and is asserted directly.
+7. **Kronecker's first limit formula at `z = i`.** From the theta integral
+   `E*(i, s) = 1/(s − 1) − 1/s + ∫₁^∞(θ(t) − 1)(t^{s−1} + t^{−s})dt`, `θ(t) = ∑_{ℤ[i]}e^{−πt|α|²}`, the
+   constant term at `s = 1` is `C = ∫₁^∞(θ(t) − 1)(1 + 1/t)dt − 1 = ∑r₂(n)(e^{−πn}/(πn) + E₁(πn)) − 1`
+   (`E₁` the exponential integral, by its continued fraction, checked against its power series). Then
+
+   **`E*(i, s) = 1/(s − 1) + C + O(s − 1)`, `C = γ − log(4π·|η(i)|⁴) = γ − log(2ϖ²/π) = −0.89912030107…`**,
+
+   which is Kronecker's formula `C(z) = γ − log(4π·y|η(z)|⁴)` at `z = i` (the general formula
+   `[memory]`), and, with 5, its Chowla–Selberg form.
+
+**Deligne's conjecture for `T`.** `T = H²_tr(X, ℚ)` is the rank-2 transcendental part of `H²` of the
+Fermat quartic, Hodge type `(2, 0) + (0, 2)`, `L(T, s) = L(η(4z)⁶, s)` (S41 stage 3 `[script]`).
+- Gamma factor (S40(g)): `Γ_ℂ(s)`. Critical integers: `m = 1, 2`. `d^+ = d^− = 1` `[memory]`.
+- Deligne 1979, Conj. 1.8 `[source]`: for a critical motive `M`, `L(M, 0) ∈ c^+(M)·ℚ^×` (if the value
+  is not zero). With `L(T, m) = L(T(m), 0)` and `c^+(T(m)) = (2πi)^{m·d^{±}}c^{±}(T)`,
+  `± = (−1)ᵐ` (Deligne (5.1.8) `[memory]`):
+
+  **`L(T, 1) ∈ 2πi·c^−(T)·ℚ^×`, `L(T, 2) ∈ (2πi)²·c^+(T)·ℚ^×`.**
+- What result 3 says: `L(T, m)/πᵐ ∈ ℚ·(ϖ/π)²` for `m = 1, 2`. So the conjecture holds for `T` if and
+  only if `c^+(T)` and `c^−(T)` are both in `ℚ̄^×·(ϖ/π)²` with the algebraic factors matching. The
+  `π^{−2}` is the normalisation of the de Rham trace (`1/2πi` per degree; `[memory]`); the `ϖ²` should
+  be the integral of the algebraic 2-form of `X` over a rational 2-cycle. Stage 6(c) computes that
+  integral over a cell of Pham's polyhedron, a Beta value, and closes the comparison by hand.
+- For Hecke characters of CM fields, Deligne's conjecture is a theorem (Blasius 1986) `[memory]`; the
+  six forms of result 3 are of this kind, and their uniform shape `r·πᵐ(ϖ/π)^{k−1}` is what the theorem
+  predicts with `c^± ∈ ℚ̄^×(ϖ/π)^{k−1}`.
+
+The values in result 3 are classical in kind (Hurwitz 1899, Damerell 1970 for algebraicity
+`[memory]`); no novelty is claimed. Several are in Rogers–Wan–Zucker `[source]`.
+
+### Worked example: `L(η(4z)⁶, 2)` from four coefficients, and the constant at `z = i`
+
+`Λ(s) = (2/π)ˢΓ(s)L(s)` with `a_1, a_5, a_9, a_13 = 1, −6, 9, 10`. At `s = 2` the split Mellin integral
+gives `L(2) = (π/2)²∑a_n[(2/(πn))²Γ(2, πn/2) + (2/(πn))Γ(1, πn/2)]`:
+
+| `n` | `a_n` | contribution to `L(2)` |
+|---|---|---|
+| 1 | 1 | `0.8609525262` |
+| 5 | −6 | `−0.0015566604` |
+| 9 | 9 | `0.0000023580` |
+| 13 | 10 | `0.0000000034` |
+| sum | | `0.8593982272 = ϖ²/8` |
+
+Then `Λ(2) = (2/π)²·ϖ²/8 = ϖ²/(2π²) = 0.3483009824 = η(i)⁴` (result 6).
+
+For the constant at `z = i`: the shells `n = 1, 2, 4, 5` contribute `0.0986469, 0.0022305, 0.0000021,
+0.0000001` to `∫₁^∞(θ − 1)(1 + 1/t)dt = 0.1008797`, so `C = −0.8991203`; and
+`γ − log(2ϖ²/π) = 0.5772157 − 1.4763360 = −0.8991203`.
+
+### Physical reading (analogy)
+
+Two readings, the first of which is more than an analogy. The lattice sums `∑′α^{−4n}` of the square
+lattice are the multipole sums of Rayleigh's method for the conductivity of a square array of
+cylinders (Rayleigh 1892 `[memory]`): Hurwitz's numbers are the coefficients with which a square
+crystal responds to a field, each a rational multiple of `ϖ^{4n}`. Second, `y|η(z)|⁴` is, up to
+constants, the ζ-regularised determinant of the Laplacian of the flat torus `ℂ/(ℤ + zℤ)`
+(Ray–Singer `[memory]`), and `|η|^{−2}` is the oscillator part of the partition function of a free
+boson on that torus. Kronecker's constant `C` is then a log-determinant: the finite part left once the
+zero mode (the pole `1/(s − 1)`) is removed. At `z = i` it is governed by `ϖ`, the size of the square
+torus measured by its own holomorphic form.
+
+### Not done in stage 4
+No Lean (TauCeti has `ϖ` and the AGM; it has no Kronecker limit formula, §0.5). The edge values
+`L(ψ^j, 2j) = (1/8, 1/320, 1/15360)·ϖ^{2j}` for odd `j` are lattice sums `¼∑′λ(α)ᾱ^{−2j}`; a closed
+form in the style of Hurwitz (values of `℘` at 2-torsion points) was not looked for. `c^±(T)` itself:
+stage 6(c).
+
 ## Reusable components
+`scripts/numerics/lemniscate_periods.py` (stage 4): `log_gamma` (Stirling, `Decimal`), `euler_gamma`,
+`coefficients(kind, j)` (the six forms), `L_value(a, N, k, m)` (critical values of a form with root
+number 1 from the split Mellin integral), `e1_cf`, `e1_series` (the exponential integral two ways),
+`RATIONALS` (the table of result 3).
+
 `tau-track/TauTrack/S42/GaussNonvanishing.lean` (stage 3(c)): `gaussUnit` (the units as lattice
 points), `gaussUnit_injective`, `norm_gaussUnit`, `gaussUnit_pow_four`; `gaussAbs`, `hasSum_gaussAbs`,
 `gaussAbs_le`; `twenty_le_exp_pi`, `exp_neg_pi_le`, `succ_sq_le_four_pow`, `sq_mul_exp_le`;
