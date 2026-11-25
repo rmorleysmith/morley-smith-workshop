@@ -3657,3 +3657,20 @@ both parts are Hodge classes, equal to `[E × 0] + [0 × E] − [Γ_i]` and `[Δ
 4. **The four curves.** Rewrite `[Γ_i]` by `classGraphI_eq`; the identities then hold in each of the six
    coordinates by `rfl` (the Plücker coordinates of the curves are integers computed by the kernel).
 5. **Signature `(2, 0)`.** `e₁₂ − e₃₄` has `x₁₂ = 1 ≠ −1 = x₃₄`; `e₂₃ − e₁₄` has `x₁₄ = −1 ≠ 1 = x₂₃` (`simp`).
+
+### S44 stage 1. Symmetric matrices, `dim ℍ_g = g(g + 1)/2`, and the defect `(g − 2)(g − 3)/2` (`tau-track/TauTrack/S44/DimensionCount.lean`, 25 Nov 2026)
+
+Statement. The symmetric `n × n` matrices over a field form a subspace of dimension `(card n + 1).choose 2`
+(`g(g + 1)/2` for `n = Fin g`); `ℍ_g` lies in it and is non-empty; with `curveModuli g = 3g − 3`, the integer
+`schottkyDefect g = g(g + 1)/2 − (3g − 3)` satisfies `2·schottkyDefect g = (g − 2)(g − 3)` for `g ≥ 1`, vanishes
+for `g ≥ 2` exactly at `g = 2, 3`, is positive for `g ≥ 4`, and equals 1 at `g = 4`, 3 at `g = 5`.
+
+1. **Symmetric matrices = functions on `Sym2 n`.** Send `A` to `Sym2.lift` of `(i, j) ↦ A i j` (well defined by
+   `IsSymm.apply`), and `f` to the matrix `(i, j) ↦ f s(i, j)` (symmetric by `Sym2.eq_swap`); linearity and the two
+   inverse laws are checked on `s(i, j)` (`Sym2.ind`).
+2. **Dimension.** `finrank (Sym2 n → K) = card (Sym2 n) = (card n + 1).choose 2` (`Sym2.card`); for `Fin g`,
+   `(g + 1).choose 2 = (g + 1)g/2` (`Nat.choose_two_right`).
+3. **`ℍ_g`.** Membership is the first half of `IsSiegel`; `i·1` is in it (`isSiegel_basePoint`).
+4. **The defect.** `g(g + 1)` is even, so `2·(g(g + 1)/2) = g(g + 1)`; for `g ≥ 1`, `3g − 3` casts to `ℤ` without
+   truncation; then `g(g + 1) − 2(3g − 3) = (g − 2)(g − 3)` by `ring`. Zero forces `g = 2` or `g = 3`
+   (`mul_eq_zero`); for `g ≥ 4` both factors are positive. The values at 4 and 5 by `decide`.

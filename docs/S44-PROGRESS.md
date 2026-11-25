@@ -15,7 +15,7 @@ novelty or progress on the Schottky problem or the Hodge conjecture.
 |---|---|---|---|
 | 0(a). Library scan: theta constants with characteristics, Riemann theta, Jacobians, Torelli, Schottky, rank-16 lattices, dimension formulas, hyperelliptic curves | **done 25 Nov 2026** | this file | see git log |
 | 0(b). Sources: Igusa, Poor–Yuen, Grushevsky–Salvati Manni (genus 5), the Torelli criterion, van Geemen on Weil type, arXiv:1209.5997, Mumford 1969, heterotic references; a curve-theoretic construction for `y² = x·h(x²)`? | **done 25 Nov 2026** | this file | see git log |
-| 1. The count: `dim ℍ_g = g(g + 1)/2`, `3g − 3`, defect `(g − 2)(g − 3)/2` | not started | | |
+| 1. The count: `dim ℍ_g = g(g + 1)/2`, `3g − 3`, defect `(g − 2)(g − 3)/2` | **done 25 Nov 2026** | `S44/DimensionCount.lean` | see git log |
 | 2. The formula evaluated: theta constants, `J⁽ᵍ⁾` for `g ≤ 5` | not started | | |
 | 3. The product principle in Lean | not started | | |
 | 4. A genus-4 Jacobian, numerically | not started | | |
@@ -164,8 +164,67 @@ formula that cut out all of `M₄` in genus 4 sees only one divisor of `M₅`.
 vanishes on `M₅` only along the trigonal divisor); and they correct the Hodge side of "after 4": exceptional classes
 in dimension ≤ 5 are all Weil classes.
 
+## Stage 1: the count (Lean, 25 Nov 2026)
+
+`tau-track/TauTrack/S44/DimensionCount.lean`: builds, no `sorry`, axioms `propext, Classical.choice, Quot.sound`
+(`siegelDim_table` uses none).
+
+Search: Mathlib has `Sym2.card` (`card (Sym2 α) = (card α + 1).choose 2`, `Data/Sym/Card.lean`) and the `IsSymm` API
+(`IsSymm.add`, `.smul`, `.apply`, `.ext`, `isSymm_zero`), but no subspace of symmetric matrices with its dimension;
+TauCeti none; our `Siegel/Basic.lean` has `IsSiegel` (symmetric with positive definite imaginary part) and no
+dimension statement.
+
+### Definitions
+- A **symmetric matrix** has `A i j = A j i`. Example (`g = 2`): `Z = (τ z; z τ′)` has three free entries; that is
+  why S17 called `ℍ₂` "two fields `Z₁₁`, `Z₂₂` and their coupling `Z₁₂`".
+- An **unordered pair** `{i, j}` (`Sym2`) is a pair with `{i, j} = {j, i}`; for `g` indices there are
+  `g(g + 1)/2 = (g + 1 choose 2)` of them (the `g` pairs `{i, i}` and the `g(g − 1)/2` pairs with `i ≠ j`).
+- **Moduli** (old: "the number of parameters"): the dimension of the space of objects up to isomorphism. Riemann
+  counted `3g − 3` for curves of genus `g ≥ 2` `[memory, standard: Harris–Morrison Ch. 1]`.
+
+### Results `[Lean]`
+1. `symMatricesEquiv`: **a symmetric matrix is a function on unordered pairs**; `finrank_symMatrices`: the symmetric
+   `n × n` matrices have dimension `(card n + 1).choose 2`; `finrank_symMatrices_fin`: `g(g + 1)/2` (`siegelDim`).
+2. `siegel_mem_symMatrices`, `siegel_nonempty`: `ℍ_g` sits in that space and contains `i·1`. (That it is open there
+   is not formalised.)
+3. `two_mul_schottkyDefect`: **`2·(g(g + 1)/2 − (3g − 3)) = (g − 2)(g − 3)`** for `g ≥ 1`.
+4. `schottkyDefect_eq_zero_iff`: among `g ≥ 2` the defect vanishes **exactly at `g = 2, 3`**; `schottkyDefect_pos`:
+   positive from 4; `schottkyDefect_four = 1`, `schottkyDefect_five = 3`; `siegelDim_table`.
+
+### Worked example
+| `g` | `dim ℍ_g` | `3g − 3` | defect `(g − 2)(g − 3)/2` | meaning |
+|---|---|---|---|---|
+| 1 | 1 | 0 (really 1: `τ`) | (1, from the formula) | every `ℍ₁` point is an elliptic curve |
+| 2 | 3 | 3 | 0 | Jacobians fill `ℍ₂` (up to products) |
+| 3 | 6 | 6 | 0 | Jacobians fill `ℍ₃` |
+| 4 | 10 | 9 | **1** | Jacobians form a hypersurface: one equation, the Schottky form |
+| 5 | 15 | 12 | 3 | codimension 3; one formula is no longer enough |
+
+**Motif line**: this stage *is* "up to 3, then at 4": the defect is the formula, zero at 2 and 3, one at 4. The four
+curves sit in the `g = 2` row: `E_i × E_i` is a point of `ℍ₂` (`i·1₂`) on the boundary of the Jacobian locus (a
+product, not a Jacobian of a smooth curve).
+
+### Physical reading (analogy)
+Counting moduli is counting the free parameters of a string worldsheet against those of the space it is mapped
+into. Up to genus 3 the worldsheets account for every direction of `ℍ_g`; from genus 4 there are directions no
+worldsheet reaches, and the first one is a single constraint, the Schottky form.
+
+## Notes for later stages (second opinion, pasted by the owner, 25 Nov 2026)
+- **Stage 2, cancellation.** `f₄²` and `f₈` both start `1 + …` and first differ at the quartic root
+  configurations, so `J⁽⁴⁾(Z)` is a small difference of numbers near 1. With `Im Z` large it drowns in double
+  precision. Keep `Im Z ≈ 0.7–1.0·1₄` with off-diagonal coupling, report `|J|` relative to `|f₄²|`, and if needed use
+  extended precision (`decimal`).
+- **Stages 4–5, the homology basis.** The branch points of `y² = x·h(x²)` (`0`, `∞`, `±α_j`) are symmetric, and
+  hand-built `a`- and `b`-cycles are easy to get wrong by a sign. Assert Riemann's first bilinear relation
+  `Ω J_symp Ωᵀ = 0` on the `4 × 8` period matrix before forming `Z = A⁻¹B`; a wrong sign breaks it at once.
+- **S43's 320 conics**: the second opinion says the number agrees with the literature (Degtyarev, Bauer). Not read
+  here; the S43 open item stays open until a source is.
+
 ## Reusable components
-(none yet; library pieces listed in stage 0(a))
+`DimensionCount.lean` (stage 1): `symMatrices`, `mem_symMatrices`, `symMatricesEquiv`, `finrank_symMatrices`,
+`siegelDim`, `finrank_symMatrices_fin`, `siegel_mem_symMatrices`, `siegel_nonempty`, `curveModuli`,
+`schottkyDefect`, `two_mul_siegelDim`, `two_mul_schottkyDefect`, `schottkyDefect_eq_zero_iff`, `schottkyDefect_pos`,
+`schottkyDefect_four`, `schottkyDefect_five`, `siegelDim_table`.
 
 ## Open problems
 (none yet)
