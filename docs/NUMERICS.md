@@ -86,6 +86,14 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S42 stage 6(c): Pham's polyhedron (25 Nov 2026, `scripts/numerics/pham_polyhedron.py`)
+
+Standard library, under a second, asserting. Record: `docs/S42-PROGRESS.md`, "Stage 6(c)".
+- `μ₄ ∗ μ₄ ∗ μ₄`: 12, 48, 64 cells; Smith normal forms all 1; `H₀ = ℤ`, `H₁ = 0`, `H₂ = ℤ²⁷`.
+- `μ₄³` on `H₂` (Hopf trace formula): each character in `{1,2,3}³` once; `27 = 21 + 6`.
+- `∫_Δ du dv/t³ = Γ(1/4)³/(16Γ(3/4)) = ϖ²/(2√2) = 2.43074525691989325830…` (50 digits); by Gamma-free
+  quadrature `(ϖ/2)(ϖ/√2)` to `10⁻¹²`; Pham's cycle closed, period `(1 − i)³ϖ²/(2√2) = −ζ₈ϖ²`.
+
 ## S42 stage 6(b): Jacobi sums and the Fermat quartic (25 Nov 2026, `scripts/numerics/fermat_jacobi.py`)
 
 Standard library, exact in `ℤ[i]`, under a second, asserting, all odd `p < 200`. Record:

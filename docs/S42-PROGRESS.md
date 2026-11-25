@@ -26,7 +26,7 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 5(c). `E₈ ⊕ E₈` and `D₁₆⁺`: equal in degree ≤ 3, differ in degree 4 by the Schottky form (stated with sources); root-tuple counts in degrees 1–4 | **done 25 Nov 2026** | scripts/numerics/e8e8_d16.py | see git log |
 | 6(a). Lean (`decide`): the 21 characters of the Fermat quartic, levels 1/19/1, the action of `(ℤ/4)ˣ`, `T = {(1,1,1,1), (3,3,3,3)}`; in general `⟨−a⟩ = m − ⟨a⟩` | **done 25 Nov 2026** | tau-track/TauTrack/S42/FermatChars.lean, FermatQuarticChars.lean | see git log |
 | 6(b). Script: `#X(𝔽_p)` from 21 exact Jacobi-sum terms; `j(1,1,1,1) = J(χ,χ)² = π² = ψ(π)`; the NS and `T` traces | **done 25 Nov 2026** | scripts/numerics/fermat_jacobi.py | see git log |
-| 6(c). Script: Pham's polyhedron, its homology, the period of the 2-form | not started | | |
+| 6(c). Script: Pham's polyhedron `μ₄ ∗ μ₄ ∗ μ₄` (12, 48, 64), `H₂ = ℤ²⁷` by Smith normal form, `27 = 21 + 6` characters; `∫_Δ ω = ϖ²/(2√2)`, Pham's cycle `−ζ₈ϖ²`; Deligne for `T` by hand, up to `ℚ̄^×` | **done 25 Nov 2026** | scripts/numerics/pham_polyhedron.py | see git log |
 | 7. Gluing: `NS ⊕ T ⊂ H²`, integral Hodge classes in `T ⊗ T`, the flux constant | not started | | |
 | 8. The Fermat quartic fourfold explained | not started | | |
 | 9. Hodge classes in Lean | not started | | |
@@ -1337,7 +1337,88 @@ point count is a sum of 21 such interference terms, one per character (per "char
 19 neutral ones contribute pure phases `±p, ±ip` and the two charged ones contribute `π²` and `π̄²`, the
 Gaussian prime squared, the same `ψ` whose L-function has the periods of stage 4.
 
+## Stage 6(c): Pham's polyhedron and the period of the 2-form (script, 25 Nov 2026)
+
+`scripts/numerics/pham_polyhedron.py`: standard library, under a second, exits 0. Results are
+`[script]` unless tagged.
+
+### Definitions
+- `U = {u⁴ + v⁴ + t⁴ = 1} ⊂ ℂ³` is the affine part of `X : u⁴ + v⁴ + t⁴ = w⁴`, which is isomorphic to
+  `x⁴ + y⁴ + z⁴ + w⁴ = 0` over `ℚ(ζ₈)`. Its complement in `X` is the curve at infinity
+  `C : u⁴ + v⁴ + t⁴ = 0`, a smooth plane quartic of genus 3.
+- The **join** `A ∗ B ∗ C` of three finite sets is the simplicial complex with vertex set `A ⊔ B ⊔ C` and a
+  triangle for each triple `(a, b, c)` (edges for each pair from different sets). **Pham's polyhedron**
+  is `μ₄ ∗ μ₄ ∗ μ₄`: the vertex `ζʲ` of the first factor is the point `(ζʲ, 0, 0)` of `U`, and the triangle
+  `(ζ^{j₁}, ζ^{j₂}, ζ^{j₃})` is the cell `{(ζ^{j₁}s₁^{1/4}, ζ^{j₂}s₂^{1/4}, ζ^{j₃}s₃^{1/4}) : s ≥ 0, ∑sᵢ = 1}`.
+  `U` retracts onto it (Pham 1965 `[memory]`; "join" is Milnor's word, §0.4). `Δ` is the real cell
+  (`j = 0`).
+- `g = (g₁, g₂, g₃) ∈ μ₄³` acts by `u ↦ i^{g₁}u`, etc. The **Smith normal form** of an integer matrix is
+  its diagonal form under invertible integer row and column operations; its entries give the ranks and
+  torsion of homology.
+- `ω = du ∧ dv/t³` is the holomorphic 2-form (the residue of `du dv dt/(u⁴ + v⁴ + t⁴ − 1)`); it is defined
+  over `ℚ`.
+
+### Results
+A. **The complex**: 12 vertices, 48 edges, 64 triangles. The boundary matrices have Smith normal forms
+   with all elementary divisors 1 (ranks 11 and 37), so **`H₀ = ℤ`, `H₁ = 0`, `H₂ = ℤ²⁷`**, no torsion;
+   Euler characteristic `12 − 48 + 64 = 28 = 1 + 27`.
+B. **The symmetry.** By the Hopf trace formula, the character of `μ₄³` on `H₂` is
+   `∑(−1)^k tr(g | C_k) − 1`; decomposing it, **each character `a ∈ {1,2,3}³` occurs exactly once** and none
+   with some `aᵢ = 0` (as `H₂ = H̃₀(μ₄)^{⊗3}` predicts). The 21 with `a₁ + a₂ + a₃ ≢ 0 mod 4` extend to the
+   characters `(a₁, a₂, a₃, −∑aᵢ)` of `H²_prim(X)` (exactly the 21 of stage 6(a)); the 6 with sum `≡ 0`
+   belong to `H¹(C)`, `2g = 6`. So **`27 = 21 + 6`**, the exact sequence of `X ⊃ C` read on characters.
+C. **The period.** `ω` has character `(1,1,1)`: `u ↦ iu`, `v ↦ iv`, `t ↦ it` multiply it by `i·i·i⁻³ = i`;
+   with `a₄ = 1` this is `(1,1,1,1)`, the type-`(2,0)` character of `T`. Over the real cell,
+
+   **`∫_Δ du dv/t³ = Γ(1/4)³/(16Γ(3/4)) = ϖ²/(2√2) = 2.4307452569198932583…`**
+
+   (50 digits from Stirling and the AGM; and, without the Gamma function, by quadrature: the substitution
+   `v = (1 − u⁴)^{1/4}w` factorises it as `∫₀¹(1 − u⁴)^{−1/2}du · ∫₀¹(1 − w⁴)^{−3/4}dw = (ϖ/2)·(ϖ/√2)`, each
+   factor to `10⁻¹²`). **Pham's cycle** `γ = (1 − g₁)(1 − g₂)(1 − g₃)Δ` is closed (its boundary in the
+   simplicial model is 0), and
+
+   **`∫_γ ω = (1 − i)³·ϖ²/(2√2) = −ζ₈ϖ²`**, `ζ₈ = (1 + i)/√2`.
+
+**Deligne's conjecture for `T`, by hand** (stage 4 stated it). `ω` is defined over `ℝ`, so the period over
+the conjugate cycle `F_∞γ` is the complex conjugate: `−ζ̄₈ϖ²`. The `F_∞`-eigencycles `γ^± = γ ± F_∞γ` have
+periods `P^+ = −√2ϖ²` and `P^− = −√2·iϖ²`. With stage 4:
+
+| | value | ratio |
+|---|---|---|
+| `L(T, 2)` | `ϖ²/8` | `L(T, 2)/P^+ = −1/(8√2)` |
+| `L(T, 1)` | `ϖ²/(4π)` | `π·L(T, 1)/P^− = i/(4√2)` |
+
+Both ratios are algebraic. This is Deligne's prediction `L(T, m) ∈ (2πi)^m c^{±}(T)·ℚ^×` with
+`c^±(T) = P^±/(2πi)²` up to `ℚ̄^×` (the `(2πi)^{−2}` is the de Rham trace normalisation of stage 4,
+`[memory]`). The `√2` is there because `γ^±` are not the `ℚ`-rational `F_∞`-eigenvectors of `T`; the
+statement with `ℚ^×` needs the rational cycles of `T` and was not attempted. For CM motives the
+conjecture is a theorem (Blasius 1986 `[memory]`); this is a check by hand, not a proof.
+
+### Worked example: the Gamma values
+`Γ(1/4) = 3.6256099082…`, `Γ(3/4) = π√2/Γ(1/4) = 1.2254167024…`. `Γ(1/4)³/(16Γ(3/4)) = 47.6593…/(16·1.22542) =
+2.43075`, and `ϖ²/(2√2) = 6.87519/2.82843 = 2.43075`. The identity is `Γ(1/4)⁴ = 8πϖ²` (TauCeti's
+`lemniscateConstant_eq_Gamma` `[Lean, TauCeti]`) with the reflection formula
+`Γ(1/4)Γ(3/4) = π/sin(π/4)`.
+
+### Physical reading (a real link, then an analogy)
+`ϖ/2 = ∫₀¹dx/√(1 − x⁴)` is, up to the factor `√2`, a quarter of the period of a particle in the quartic
+potential `V(x) = x⁴` at energy 1 (`T = 4∫₀^{E^{1/4}}dx/√(2(E − x⁴))`). So the outer factor is an
+oscillator period, and the cell integral is a product of two such "quartic oscillator" integrals. As an
+analogy: the Dirichlet integral `∫s₁^{−3/4}s₂^{−3/4}s₃^{−3/4}δ(1 − ∑s)` is the microcanonical volume of three
+quartic oscillators sharing energy 1 (`xᵢ⁴ = sᵢ`, density of states `∝ s^{−3/4}`); the period of the
+holomorphic 2-form is this phase-space volume, with the roots of unity recording which sheet of the
+cover each oscillator is on.
+
+### Not done in 6(c)
+The `ℚ`-rational version of Deligne's conjecture for `T` (rational eigencycles, exact `ℚ^×` ratio). The
+image of `H₂(U)` in `H₂(X)` and the intersection form on Pham's cycles (stage 7 uses lines instead).
+Lean.
+
 ## Reusable components
+`scripts/numerics/pham_polyhedron.py` (stage 6(c)): the join complex `μ₄ ∗ μ₄ ∗ μ₄`, boundary matrices,
+`smith_diagonal` (elementary divisors of an integer matrix), `trace_H2` (Hopf trace formula),
+`tanh_sinh` (double-exponential quadrature with accurate endpoint distances), `log_gamma`.
+
 `scripts/numerics/fermat_jacobi.py` (stage 6(b)): Gaussian-integer arithmetic as pairs (`gmul`,
 `gadd`, `gconj`, `gnorm`, `gdiv_exact`, `is_primary`), `count_points` (sparse convolution of the law of
 `x⁴`), `primitive_root`, exact Jacobi sums of a quartic character and the Weil terms `j(a)`.
