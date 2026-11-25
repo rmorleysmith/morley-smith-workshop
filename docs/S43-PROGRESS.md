@@ -17,7 +17,7 @@ statement here claims novelty or progress on the Hodge conjecture.
 | 1. The conjecture as a statement on our objects: `HodgeConjectureFor`, the integral form, the rank criterion; instances for `X × X` (404) and `Y` (142) with named geometric inputs | **done 25 Nov 2026** (Künneth not yet functorial: see below) | tau-track/TauTrack/S43/HodgeConjectureFor.lean, FermatInstances.lean | see git log |
 | 2. Cycle classes of subtori: Plücker vectors; a `J`-stable plane gives a Hodge class; `E × 0`, `0 × E`, `Δ`, `Γ_i` span the Hodge classes of `E_i × E_i` over `ℤ` | **done 25 Nov 2026** | tau-track/TauTrack/S43/Subtori.lean | see git log |
 | 3. Hodge characters of Fermat varieties: Shioda's criterion; linear, join-decomposable, indecomposable, quasi-decomposable, `d ≤ 24`, `n = 2, 4`; first failure of quasi-decomposability at `d = 25` (Aoki's standard characters); the exceptional tuples `ξ₃₃, ξ₄₄, ξ₅₁, ξ₅₂` | **done 25 Nov 2026** | scripts/numerics/fermat_hodge_characters.py; tau-track/TauTrack/S43/FermatHodgeChars.lean | see git log |
-| 4. Cycle classes of linear subspaces by periods | not started | | |
+| 4. Cycle classes of linear subspaces by periods: lines and planes in character coordinates; ranks 19/141 (20/142 with `h`); S41's 48 × 48 and S42's 960 × 960 intersection matrices recovered from periods, entry by entry | **done 25 Nov 2026** | scripts/numerics/linear_cycle_periods.py | see git log |
 | 5. Shioda–Inose: `T(X) = T(E_i × E_{4i})` | not started | | |
 | 6. Weil classes on an abelian fourfold | not started | | |
 | 7. Hodge loci at the Fermat point | not started | | |
@@ -369,6 +369,62 @@ dimensional ones, and the exceptional tuples are charges for which no known boun
 the Fermat family the open part of the conjecture is a finite list of such charges, beginning in six
 dimensions.
 
+## Stage 4: cycle classes of lines and planes, by periods (script, 25 Nov 2026)
+
+`scripts/numerics/linear_cycle_periods.py`, standard library, about 5 s, exits 0. `[script]` unless tagged.
+
+### Definitions
+- **Primitive part.** For `X_d^n ⊂ ℙ^{n+1}` with hyperplane class `h`, a class `[Z] ∈ H^n` splits as
+  `[Z] = ((Z·h^{n/2})/d)·h^{n/2} + [Z]₀`, where `[Z]₀` is orthogonal to `h^{n/2}` (`d = h^n`).
+- **Character coordinates.** `H^n_prim(X_d^n, ℂ)` has a basis `ω_α` of eigenvectors of `μ_d^{n+2}`, one per
+  character `α` (Griffiths' basis of residues of the Fermat form). Writing `[Z]₀ = ∑ c_Z(α) ω_α`, the
+  coordinates `c_Z(α)` are, up to normalisation, the **periods** of `Z` against the forms dual to `ω_α`: how
+  much of each eigenline the cycle carries. A class is Hodge exactly when it has no component on characters
+  of other Hodge types.
+- **Linear subspaces.** For a perfect matching of the coordinates into pairs `(p_j, q_j)` and odd `c_j`,
+  `L = {x_{p_j} = ζ₈^{c_j} x_{q_j}}` (`(ζ₈^c)⁴ = −1`): 3·4² = 48 lines on `X = X_4^2`, 15·4³ = 960 planes on
+  `Y = X_4^4`.
+- **The coefficient rule** (Villaflor Loyola 2022, Cor. 8.3, as quoted in MMRV Prop. 3.6 `[source, P via
+  MMRV]`, moved by the symmetries): `c_L(α) = ε_M ∏_j ζ₈^{c_j α_{q_j}}` if `α_{p_j} + α_{q_j} = 4` for every pair,
+  and `0` otherwise; `ε_M` is the sign of the permutation `(p₀ q₀ p₁ q₁ …)` (found in C below).
+
+### Results
+A. **Supports**: each line's class lies on exactly 9 characters and each plane's on 27, all of them Hodge
+   characters (the paired ones); together they cover all 19 (resp. 141) Hodge characters. The primitive
+   parts of all the subspaces sum to zero.
+B. **Ranks**: the coefficient matrices (48 × 19 and 960 × 141) have full rank **19** and **141** (modulo the
+   prime `p = 2³² + 81 ≡ 1 mod 8`, with `ζ₈` sent to an element of order 8; reduction cannot raise the rank, so
+   this is the rank over `ℚ(ζ₈)`). With `h` (each subspace has `h`-component `h^{n/2}/4`, and the primitive
+   parts sum to zero, so `h` is in the span) the subspaces span **20** and **142** dimensions: `NS(X)` and the
+   plane lattice of S42, recovered from periods instead of intersection numbers.
+C. **The intersection form in character coordinates**: one weight `W(α) = −1/4` for every Hodge character
+   and the permutation signs reproduce S41's whole intersection matrix of the 48 lines (residual `2·10⁻¹⁶`):
+   `L·L′ = 1/4 − (1/4) ∑_α ε ε′ ζ₈^{e_L(α) − e_{L′}(α)}`.
+D. **The planes, entry by entry**: the same formula with the sign of the middle dimension flipped,
+   `P·P′ = 1/4 + (1/4) ∑_α ε ε′ ζ₈^{e_P(α) − e_{P′}(α)}`, equals the geometric intersection number (`7, −2, 1, 0`
+   for the same plane, meeting in a line, in a point, disjoint) for all 460,320 pairs; every row sums to 240.
+   Each plane meets 33 others in a line, 299 in a point, and misses 627.
+
+So the algebraic side of the conjecture for `X` and `Y` is now written in the same coordinates as the Hodge
+side: a cycle is a vector of periods on the character lines, the Hodge condition is "supported on Hodge
+characters", and the conjecture is "these vectors span the Hodge lines". For `d = 4` the lines and planes do
+it alone (stage 3: all Hodge characters are linear).
+
+### Worked example
+`L = {x₀ = ζ₈x₁, x₂ = ζ₈x₃}` and `L′ = {x₀ = ζ₈x₁, x₂ = ζ₈³x₃}` (same pairing, `ε = ε′`). Both are supported on the 9
+characters `(4−i, i, 4−j, j)`, `i, j ∈ {1, 2, 3}`, with `c_L = ζ₈^{i+j}` and `c_{L′} = ζ₈^{i+3j}`.
+- `L·L = 1/4 − 9/4 = −2`: a smooth rational curve on a K3 surface.
+- `L·L′ = 1/4 − (1/4)·∑_{i,j} ζ₈^{−2j} = 1/4 − (1/4)·3·(ζ₈^{−2} + ζ₈^{−4} + ζ₈^{−6}) = 1/4 − (1/4)·3·(−1) = 1`: they meet in
+  one point (`x₀ = ζ₈x₁`, `x₂ = x₃ = 0`).
+Nine roots of unity per line encode its whole position in `H²`.
+
+### Physical reading (analogy)
+Each character is a detector tuned to one "charge" of the symmetry group, and a cycle's period vector is
+what the detectors read. Two cycles' intersection is the overlap of their readings, weighted by a single
+constant: the detectors are orthogonal and equally calibrated. In that picture the Hodge conjecture for
+`X` and `Y` is the statement that the branes (lines, planes) light up every detector that the supersymmetry
+allows, which the rank computation confirms.
+
 ## Reusable components
 `tau-track/TauTrack/S43/HodgeConjectureFor.lean` (stage 1): `HodgeConjectureFor`, `IntegralHodgeConjectureFor`,
 `IntegralHodgeConjectureFor.hodgeConjectureFor`, `hodgeConjectureFor_iff_finrank`, `hodgeConjectureFor_of_equiv`.
@@ -381,6 +437,8 @@ dimensions.
 `FermatHodgeChars.lean` (stage 3): `IsHodge6`, `IsLinear4`, `card_hodge_sextic_surface`,
 `card_nonlinear_hodge_sextic_surface`. Script `fermat_hodge_characters.py`: `is_hodge`, `is_linear`,
 `is_decomposable`, `is_quasi_decomposable`, `hodge_multisets`, `table`.
+Script `linear_cycle_periods.py` (stage 4): `subspaces`, `coeff_exp` (the coefficient rule), `rank_mod_p`,
+the intersection formula in character coordinates.
 
 ## Open problems
 - (stage 1, optional) Künneth as a functor: identify TauCeti's `HodgeStructure.tensorProduct hodgeT hodgeT`

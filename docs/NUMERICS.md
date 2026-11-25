@@ -86,6 +86,14 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S43 stage 4: cycle classes of lines and planes by periods (25 Nov 2026, `scripts/numerics/linear_cycle_periods.py`)
+
+Standard library, about 5 s, asserting. Record: `docs/S43-PROGRESS.md`, "Stage 4".
+- 48 lines (9 characters each), 960 planes (27 each), supported on Hodge characters and covering all 19 / 141.
+- Coefficient matrices of rank 19 and 141 (mod `2³² + 81`), so 20 and 142 with `h`.
+- `L·L′ = 1/4 − (1/4)∑ εε′ζ₈^{e−e′}` reproduces S41's 48 × 48 matrix (residual `2·10⁻¹⁶`, `W = −1/4`, `ε` = permutation sign).
+- `P·P′ = 1/4 + (1/4)∑ εε′ζ₈^{e−e′}` equals the geometric intersection number for all 460,320 pairs; 33 / 299 / 627 per plane.
+
 ## S43 stage 3: Hodge characters of Fermat varieties (25 Nov 2026, `scripts/numerics/fermat_hodge_characters.py`)
 
 Standard library, exact, under a second, asserting. Record: `docs/S43-PROGRESS.md`, "Stage 3".
