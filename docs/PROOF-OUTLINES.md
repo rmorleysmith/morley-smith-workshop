@@ -3610,3 +3610,14 @@ span the Hodge classes over `ℤ`.
    (and `v₃₄ = p`, `v₂₃ = s`), the combination `(q + p − s)[E × 0] + (r + p − s)[0 × E] + s[Δ] − p[Γ_i]` agrees in
    all six coordinates (`omega` after unfolding).
 
+### S43 stage 3. Hodge characters of the Fermat sextic surface by `decide` (`tau-track/TauTrack/S43/FermatHodgeChars.lean`, 25 Nov 2026)
+
+Statement. Among the characters `a ∈ (ℤ/6)⁴` (all `aᵢ ≠ 0`, `∑aᵢ = 0`), exactly 85 have level 2 under both units
+`t = 1, 5` (Shioda's Hodge condition), and 24 of those admit no pairing into sums `0`.
+
+1. `fermatChars 6 4` is a finite filter of `Fin 4 → ZMod 6` (1296 functions); `IsHodge6` and `IsLinear4` are
+   decidable (finite conjunctions and disjunctions of equalities in `ℤ/6`, and `charLevel` is a computable
+   natural number).
+2. Both cardinalities are evaluated by the kernel (`decide`, recursion depth raised), and agree with the
+   script.
+

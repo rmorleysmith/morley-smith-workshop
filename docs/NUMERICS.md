@@ -86,6 +86,14 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S43 stage 3: Hodge characters of Fermat varieties (25 Nov 2026, `scripts/numerics/fermat_hodge_characters.py`)
+
+Standard library, exact, under a second, asserting. Record: `docs/S43-PROGRESS.md`, "Stage 3".
+- `X_4^2`, `X_4^4`: 19, 141 Hodge characters, all linear. `X_6^2`, `X_6^4`: 85 and 1751, of which 24 and 750 not linear, all joins.
+- For `n = 2, 4`, `d ≤ 24`: all Hodge characters linear iff `d = 4`, `d` prime or `gcd(d, (n+2)!) = 1` (Aoki).
+- Fourfolds, `d ≤ 24`: every indecomposable Hodge character is quasi-decomposable (Shioda); first failure `d = 25`, exactly the standard characters `s_{5,i}`.
+- `ξ₃₃`, `ξ₄₄` (and lift), `ξ₅₁`, `ξ₅₂` (lifted): Hodge, indecomposable, not quasi-decomposable.
+
 ## S42 stage 2(b): certified zeros off the line (25 Nov 2026, `scripts/numerics/epstein_certified_zero.py`)
 
 Standard library (`decimal`, 45 digits, ball arithmetic), about 45 s, asserting. Record:

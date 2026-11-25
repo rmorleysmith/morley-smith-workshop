@@ -16,7 +16,7 @@ statement here claims novelty or progress on the Hodge conjecture.
 | 0(b). Literature re-check: Shioda's definitions, Kang (resolved: all Fermat fourfolds), Markman's assembly, Ramón-Marí for `X × X` (applies), the 2026 claims, the reductions | **done 25 Nov 2026** | this file | see git log |
 | 1. The conjecture as a statement on our objects: `HodgeConjectureFor`, the integral form, the rank criterion; instances for `X × X` (404) and `Y` (142) with named geometric inputs | **done 25 Nov 2026** (Künneth not yet functorial: see below) | tau-track/TauTrack/S43/HodgeConjectureFor.lean, FermatInstances.lean | see git log |
 | 2. Cycle classes of subtori: Plücker vectors; a `J`-stable plane gives a Hodge class; `E × 0`, `0 × E`, `Δ`, `Γ_i` span the Hodge classes of `E_i × E_i` over `ℤ` | **done 25 Nov 2026** | tau-track/TauTrack/S43/Subtori.lean | see git log |
-| 3. Hodge characters of Fermat varieties; decomposability tables | not started | | |
+| 3. Hodge characters of Fermat varieties: Shioda's criterion; linear, join-decomposable, indecomposable, quasi-decomposable, `d ≤ 24`, `n = 2, 4`; first failure of quasi-decomposability at `d = 25` (Aoki's standard characters); the exceptional tuples `ξ₃₃, ξ₄₄, ξ₅₁, ξ₅₂` | **done 25 Nov 2026** | scripts/numerics/fermat_hodge_characters.py; tau-track/TauTrack/S43/FermatHodgeChars.lean | see git log |
 | 4. Cycle classes of linear subspaces by periods | not started | | |
 | 5. Shioda–Inose: `T(X) = T(E_i × E_{4i})` | not started | | |
 | 6. Weil classes on an abelian fourfold | not started | | |
@@ -284,6 +284,91 @@ complex curve; its "charge" (Plücker vector) then has no `(2,0)` component. The
 `Δ`, `Γ_i` are enough branes to produce every allowed charge, with integer coefficients: on this background
 every supersymmetric flux has a brane source, exactly quantised.
 
+## Stage 3: Hodge characters of Fermat varieties (script and Lean `decide`, 25 Nov 2026)
+
+`scripts/numerics/fermat_hodge_characters.py` (standard library, exact, under a second, exits 0) and
+`tau-track/TauTrack/S43/FermatHodgeChars.lean` (`decide`; axioms `propext, Classical.choice, Quot.sound`).
+
+Search (25 Nov 2026): S42 `FermatChars.lean` (`fermatChars`, `charLevel`); no Hodge-character or
+decomposability code in Mathlib or TauCeti (stage 0(a)). Definitions from MMRV arXiv:2609.27301 §3–4 (read in
+stage 0(b)).
+
+### Definitions
+- A **tuple** of degree `d` and length `ℓ` is `α = (a₁, …, a_ℓ)`, `aᵢ ∈ {1, …, d−1}`. For `ℓ = n + 2` with
+  `∑aᵢ ≡ 0 mod d` it is a **character** of the Fermat variety `X_d^n`, indexing one line of `H^n_prim` (the
+  `μ_d`-actions on the coordinates split the cohomology into such lines).
+- **Hodge** (Shioda; MMRV Def. 3.9): `|tα| := ∑⟨taᵢ⟩ = dℓ/2` for every `t` prime to `d` (`⟨x⟩` the
+  representative in `{1, …, d−1}`). For `t = 1` this says the line has type `(n/2, n/2)`; for the other `t`,
+  that its Galois conjugates do too, so the line is spanned by a **rational** Hodge class. Odd `ℓ` is allowed
+  when `d` is even (then `∑aᵢ ≡ d/2`); `ε_d = (d/2)` is the Hodge tuple of length 1.
+- **Linear** (Ran, Shioda; MMRV Def. 3.6, Remark 4.6): the entries split into pairs `a + b ≡ 0` and singletons
+  `d/2`. A linear character is carried by a linear subspace of `X_d^n` (the classes of S42's 48 lines and 960
+  planes are of this kind).
+- **Join** (MMRV Def. 3.4): concatenation `α ∗ β`; geometrically the inductive structure
+  `X^r × X^s ⇢ X^{r+s}` (Shioda–Katsura). Deleting a Hodge sub-tuple from a Hodge tuple leaves a Hodge tuple.
+  **Join-decomposable**: some proper sub-multiset is Hodge. **Indecomposable**: none is.
+- **Quasi-decomposable** (Shioda; MMRV §4.3): an indecomposable `α` such that, for some pair `(b, d−b)`, the
+  tuple `α ∗ (b, d−b)` splits into Hodge tuples none of which is linear. Shioda's induction (from `n ≥ 4`)
+  needs every indecomposable Hodge character to be quasi-decomposable.
+- **Standard characters** (Aoki; MMRV Def. 3.7): for `d = pk`, `p` prime, `k ≥ 3`,
+  `s_{p,i} = (i, k+i, 2k+i, …, (p−1)k+i, d − pi)`; algebraic by Aoki's construction.
+
+### Results `[script]` (the counts are of characters, i.e. dimensions of eigenspaces)
+| `d` | `X_d^2`: Hodge / linear / join-dec. / indec. (quasi-dec.) | `X_d^4`: Hodge / linear / join-dec. / indec. (quasi-dec.) |
+|---|---|---|
+| 4 | 19 / 19 / 0 / 0 | 141 / 141 / 0 / 0 |
+| 5 | 36 / 36 / 0 / 0 | 400 / 400 / 0 / 0 |
+| 6 | 85 / 61 / 24 / 0 | 1751 / 1001 / 750 / 0 |
+| 8 | 175 / 127 / 48 / 0 | 5881 / 3301 / 2580 / 0 |
+| 9 | 216 / 168 / 0 / 48 (0) | 8000 / 5120 / 2880 / 0 |
+| 12 | 643 / 331 / 168 / 144 (144) | 52991 / 15101 / 37890 / 0 |
+| 15 | 834 / 546 / 0 / 288 (0) | 78260 / 32900 / 43200 / 2160 (2160) |
+| 18 | 1657 / 817 / 312 / 528 (480) | 264671 / 61601 / 196590 / 6480 (6480) |
+| 24 | 3079 / 1519 / 504 / 1056 (1056) | 745211 / 159941 / 557550 / 27720 (27720) |
+
+(full table for `3 ≤ d ≤ 24` in the script output.)
+1. **All Hodge characters are linear exactly when `d = 4`, `d` is prime, or `gcd(d, (n+2)!) = 1`**, for
+   `n = 2, 4`, `d ≤ 24`: Aoki's theorem (MMRV Thm 3.1) `[source, P]`, reproduced. The scratch observation of
+   the S43 brief ("prime or 4") is this theorem in our range.
+2. **Lean** `[Lean decide]`: the Fermat sextic surface has 85 Hodge characters (`card_hodge_sextic_surface`),
+   24 not linear (`card_nonlinear_hodge_sextic_surface`).
+3. **Degree 6 needs no new cycles beyond joins**: on `X_6^4`, all 750 non-linear Hodge characters are joins of
+   shorter Hodge tuples (no indecomposable ones). Indecomposable characters of fourfolds first appear at
+   `d = 15`.
+4. **Consistent with Shioda's theorem**: for every `d ≤ 24`, every indecomposable Hodge character of a Fermat
+   fourfold is quasi-decomposable (asserted). (On surfaces some are not, e.g. 48 at `d = 9`; they are
+   algebraic by Lefschetz `(1,1)`, and Shioda's induction does not need them.)
+5. **The first failure of quasi-decomposability on fourfolds is at `d = 25`**, on exactly four characters:
+   Aoki's standard characters `s_{5,i} = (i, 5+i, 10+i, 15+i, 20+i, 25−5i)`, `i = 1, …, 4`. They are algebraic
+   (Aoki 1987; `d = 5²` is a prime power, MMRV Cor. 4.3). The survey's "Shioda's criterion fails first at
+   `m = 33`" is **not confirmed**: under MMRV's restatement it fails at 25, where Aoki's standard cycles take
+   over. (33 is the first degree in MMRV Table 2 whose exceptional tuple has length 6.)
+6. **The exceptional tuples** `ξ₃₃ = (1, 4, 16, 22, 25, 31)₃₃`, `ξ₄₄ = (8, 11, 15, 19, 27, 31, 43)₄₄` (and its
+   lift to degree 132), `ξ₅₁`, `ξ₅₂` (lifted, degrees 102 and 156): each is a Hodge tuple, indecomposable, and
+   not quasi-decomposable. These are what remains of the conjecture for Fermat varieties after linear,
+   standard and join constructions (Aoki); `ξ₄₄, ξ₅₁, ξ₅₂, ξ₆₈` are the open ones (MMRV), and the sixfold
+   `X_{44}^6` is the smallest open Fermat case. (`ξ₆₈` has no printed representative.)
+
+Proved and open, plainly: every entry of the table (`d ≤ 24`, `n = 2, 4`) is a **proved** case (surfaces:
+Lefschetz; fourfolds: Kang 2016 for all `d`, Shioda for `d ≤ 20`); the open cases begin in dimension 6, degree
+44.
+
+### Worked example
+`(1, 3, 4, 4)` mod 6 on the sextic surface: `|α| = 12 = 6·4/2`, and `5·α = (5, 3, 2, 2)`, `|5α| = 12`: Hodge.
+It is not linear (`1 + 5`? no 5; `4 + 2`? no 2; `3` needs a partner). It is a join: `ε₆ ∗ (1, 4, 4)`, where
+`(1, 4, 4)` has `|·| = 9 = 6·3/2` and `5·(1, 4, 4) = (5, 2, 2)`, `|·| = 9`: a Hodge tuple of odd length. So the
+class lives on the join of a point-like piece and a "curve-like" piece of the inductive structure, not on a
+line. At `d = 25` the standard character `(1, 6, 11, 16, 21, 20)` has no Hodge sub-tuple at all, and adding any
+pair `(b, 25 − b)` does not split it into non-linear pieces: Shioda's induction stops, and Aoki's explicit
+cycle is what carries it.
+
+### Physical reading (analogy)
+Characters are the "charges" of the symmetry group `μ_d^{n+2}`; a Hodge character is a charge that the
+supersymmetry allows. Linear cycles are the elementary branes, joins are bound states built from lower-
+dimensional ones, and the exceptional tuples are charges for which no known bound state has been found: in
+the Fermat family the open part of the conjecture is a finite list of such charges, beginning in six
+dimensions.
+
 ## Reusable components
 `tau-track/TauTrack/S43/HodgeConjectureFor.lean` (stage 1): `HodgeConjectureFor`, `IntegralHodgeConjectureFor`,
 `IntegralHodgeConjectureFor.hodgeConjectureFor`, `hodgeConjectureFor_iff_finrank`, `hodgeConjectureFor_of_equiv`.
@@ -293,6 +378,9 @@ every supersymmetric flux has a brane source, exactly quantised.
 `pluckerZ_mem_of_Jz_mem_span`, `pluckerZ_e₁_e₂_not_mem`, `e₁`–`e₄`, `classEx0`, `class0xE`, `classDiag`,
 `classGraphI` (with `_mem`, `classGraphI_eq`), `algEiEi`, `integralHodgeConjectureFor_EiEi`,
 `hodgeConjectureFor_EiEi`.
+`FermatHodgeChars.lean` (stage 3): `IsHodge6`, `IsLinear4`, `card_hodge_sextic_surface`,
+`card_nonlinear_hodge_sextic_surface`. Script `fermat_hodge_characters.py`: `is_hodge`, `is_linear`,
+`is_decomposable`, `is_quasi_decomposable`, `hodge_multisets`, `table`.
 
 ## Open problems
 - (stage 1, optional) Künneth as a functor: identify TauCeti's `HodgeStructure.tensorProduct hodgeT hodgeT`
