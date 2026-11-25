@@ -44,7 +44,7 @@ later arguments come back to:
 | 5. Shioda–Inose: `T(X) = T(E_i × E_{4i})` | **done 25 Nov 2026** | `S43/ShiodaInose.lean`, `shioda_inose.py` | see git log |
 | 6. Weil classes on an abelian fourfold | **done 25 Nov 2026** | `S43/WeilClasses.lean`, `weil_classes.py` | see git log |
 | 7. Hodge loci at the Fermat point | **done 25 Nov 2026** | `hodge_locus_plane.py` | see git log |
-| 8. Special cycles and theta series | not started | | |
+| 8. Special cycles and theta series | **done 25 Nov 2026** | `special_cycles_theta.py` | see git log |
 | 9. The shape of a proof | not started | | |
 | 10. Dictionary additions | not started | | |
 
@@ -735,6 +735,116 @@ it fixes 6 of the 90 complex-structure moduli and leaves an 84-dimensional flat 
 is exactly the set of deformations that carry a holomorphic plane, i.e. the moduli of a brane wrapped on it.
 (Our quartic is a Fano fourfold, not a Calabi–Yau, so this is an analogy of the equations, not of the physics.)
 
+## Stage 8: special cycles and theta series (script + statements, 25 Nov 2026)
+
+`scripts/numerics/special_cycles_theta.py`: standard library, exact (the lattice enumeration uses floating
+Cholesky bounds with an exact check of every vector found), about 12 s, exits 0. No Lean this stage.
+
+### Definitions
+- **CM points** (old: singular moduli). A positive definite binary form `ax² + bxy + cy²` of discriminant
+  `b² − 4ac = −N` gives the point `τ = (−b + √−N)/2a` of the upper half-plane, and the elliptic curve
+  `E_τ = ℂ/(ℤ + τℤ)` has extra endomorphisms (complex multiplication). Reduced forms (`|b| ≤ a ≤ c`) give one
+  point each in the fundamental domain. Example: discriminant −64 gives `[1, 0, 16]`, `[2, 0, 8]`, `[4, 0, 4]`,
+  `[4, 4, 5]`, i.e. `τ = 4i, 2i, i, −1/2 + i`.
+- **Hurwitz class number** `H(N)`: the number of these points, with `i` counted `1/2` and `ρ = e^{2πi/3}` counted
+  `1/3` (one over the number of extra automorphisms). It is the **degree of a special cycle**: the 0-cycle of
+  CM points of discriminant `−N` on the modular curve.
+- **Theta series** of a lattice: `Σ_v q^{Q(v)}`, the generating function of the number of lattice vectors of
+  each length. For `ℤ³`: `θ(τ)³ = Σ r₃(n)qⁿ`.
+- **Siegel–Weil** `[memory]`: averaged over a genus, theta series equal Eisenstein series, whose coefficients
+  are local densities, here class numbers. `ℤ³` is alone in its genus, so its theta series is the class-number
+  series itself (Zagier's weight-3/2 series, which needs a non-holomorphic correction to be modular
+  `[memory]`).
+- **The moduli of quartic surfaces** (quasi-polarised K3 surfaces of degree 4): a period domain for the lattice
+  `h^⊥` (signature `(2, 19)`) in the K3 lattice, modulo an arithmetic group: an **orthogonal Shimura variety**.
+  **Noether–Lefschetz (NL) divisors**: the loci where `NS` contains a class `β` with given `h·β = d`,
+  `β² = s`. These are the Hodge loci of stage 7 (the divisor of quartics containing a line is `(d, s) = (1, −2)`).
+  NL divisors are the **special divisors** of this Shimura variety; intersections of `r` of them are special
+  cycles of codimension `r`.
+- **Local theta series of a point.** A K3 surface `X` lies on the NL divisor `(d, s)` once for each `β ∈ NS(X)`
+  with `h·β = d`, `β² = s`. Writing `v = β − (d/4)h ∈ h^⊥ ⊗ ℚ`, these are the vectors of length `−v²/2 = d²/8 − s/2`
+  in the definite lattice `π(NS(X))`, graded by `d mod 4`: `Θ_X = Σ_v q^{−v²/2} e_{d mod 4}`.
+- **Theta lift.** A construction that takes a modular form on one group and produces cohomology classes (or
+  forms) on a Shimura variety of another, by integrating against a theta kernel; the Kudla–Millson kernel
+  produces exactly the classes of special cycles.
+
+### Results `[script]`
+A. **Gauss**: `r₃(n) = 12(H(4n) − 2H(n))` for every `n ≤ 1000`; for `n ≡ 1, 2 mod 4`, `H(n) = 0` and
+   `r₃(n) = 12H(4n)`; `r₃(n) = 0` exactly when `n = 4^a(8b + 7)` (Legendre). A theta series counts CM points.
+B. **CM points of discriminant −4, −16, −64**: `H = 1/2, 3/2, 7/2`, with points `{i}`, `{2i, i}`,
+   `{4i, 2i, i, −1/2 + i}`. The curves `E_i`, `E_{2i}`, `E_{4i}` of stage 5's Kummer and Shioda–Inose models of `X` are
+   all CM points of discriminant −64.
+C. **`NS(X)` from the lines**: the 48 lines span a lattice of rank 20 and determinant −64 = −det T(X), so they
+   span `NS(X)`; the hyperplane class `h` (the 4 coplanar lines of `{x₀ = ζ₈x₁}`) has `h² = 4` and `h·L = 1` for
+   every line; each line meets 14 others.
+D. **`X` on the Noether–Lefschetz divisors**: `N(d, s) = #{β ∈ NS(X) : h·β = d, β² = s}`, by enumeration in
+   `h^⊥ ∩ NS(X)` (rank 19, negative definite):
+
+| `(d, s)` | `−v²/2` | `N` | meaning `[hand]` |
+|---|---|---|---|
+| `(1, 0)`, `(2, 0)` | `1/8`, `1/2` | 0, 0 | no curve of degree 1 or 2 with square 0 |
+| `(0, −2)` | `1` | 0 | `h` is ample: no `(−2)`-class of degree 0 (the quartic is smooth) |
+| `(1, −2)` | `9/8` | **48** | the lines: 48 branches of the line divisor through `X` |
+| `(3, 0)` | `9/8` | 48 | `h − L`, the plane cubics residual to a line (an elliptic pencil); `v(h − L) = −v(L)` |
+| `(2, −2)` | `3/2` | **656** | conics: `336` pairs of meeting lines and `320` irreducible conics |
+| `(0, −4)` | `2` | 7554 | |
+| `(1, −4)`, `(3, −2)` | `17/8` | 12144, 12144 | paired by `β ↦ h − β` |
+
+   So **`Θ_X = 1 + 48q^{9/8}(e₁ + e₃) + 656q^{3/2}e₂ + 7554q²e₀ + 12144q^{17/8}(e₁ + e₃) + …`**, a theta series of a
+   definite lattice of rank 19 (weight 19/2, vector-valued `[hand]`). The 320 is read as follows `[hand]`: on a K3
+   surface a class with `β² = −2` and `h·β = 2 > 0` is effective, and an effective curve of degree 2 is either a
+   conic or two lines (a pair `L + L′` has square −2 exactly when the lines meet); an irreducible conic is
+   rigid, and no conic class equals a pair of lines (it would meet `L` negatively). So `656 − 336 = 320` irreducible
+   conics lie on the Fermat quartic. The literature value is not checked here.
+
+### The theorems, as statements
+- **Kudla–Millson** (Publ. Math. IHÉS 71, 1990) `[memory]`: on an orthogonal Shimura variety of signature
+  `(p, 2)`, the generating series `Σ_T [Z(T)] q^T` of special cycles of codimension `r` is a Siegel modular form
+  of degree `r` and weight `(p + 2)/2` with values in cohomology. For `r = 1` and the K3 moduli this is the
+  modularity of the NL generating series (Borcherds; used by Maulik–Pandharipande `[memory]`), weight `21/2`.
+- **Bergeron–Millson–Moeglin** (arXiv:1110.3049) `[source, P]` (stage 0): on `SO(p, 2)` Shimura varieties every
+  cohomology class of the right Hodge type in degree `2r`, `r < (p + 1)/3`, is a theta lift, hence a combination
+  of special cycles; the Hodge conjecture holds there. It uses Arthur's classification.
+- **Bergeron–Li–Millson–Moeglin** (Invent. Math. 208, 2017) `[source, P]` (stage 0): `H^{2r}` of the moduli of
+  quasi-polarised K3 surfaces is spanned by NL cycles for `r ≤ 4`; `r = 1` is the Noether–Lefschetz conjecture
+  of Maulik–Pandharipande.
+
+### Where our Siegel tower sits, and where the argument stops
+- **The generating-series side.** S42 stage 5 built the Siegel tower of `ℤ[i]`: degree-`n` theta series that
+  count `n`-tuples of vectors with a given Gram matrix. Kudla–Millson replaces each count by the class of a
+  special cycle. At a point, the count comes back: `Θ_X` (degree 1) counts the NL divisors through `X`, the
+  degree-`n` series of `π(NS(X))` counts the codimension-`n` NL cycles through it, and at `n = 19` the special
+  cycle is `X` itself, a CM point of the K3 moduli (`ρ = 20`). Gauss's identity (A) is the smallest case of the
+  same pattern, with CM points of the modular curve in place of K3 surfaces `[hand]`.
+- **What a "Hodge classes are theta lifts" argument proves**: the conjecture for the cohomology of the Shimura
+  variety itself, in low degree (BMM, BLMM).
+- **Where it stops** `[hand]`, on our test-beds:
+  1. **The degree bound.** Above roughly a third of the dimension, other Arthur parameters contribute classes
+     that are not theta lifts.
+  2. **The wrong space.** The theorems are about the moduli space, not about one variety. Our `X` is a point of
+     the K3 moduli, and the theta machinery counts the special cycles through it (D), but it does not see the
+     Hodge classes of `X × X` or of `Y`.
+  3. **Nothing new on our test-beds.** For our test-beds the conjecture is already settled by other means
+     (Lefschetz `(1,1)`, stage 5). The theta picture adds the global structure: the NL divisor of lines is the
+     Hodge locus of stage 7, `X` lies on 48 of its branches, and its class is a coefficient of a modular form of
+     weight `21/2`.
+
+  **Against the key fact:** the special cycles through `X` are built from the same curves, the lines and conics
+  (the four-curve pattern on a K3: rigid rational curves cut out the special divisors).
+
+### Worked example
+`r₃(5) = 24` (`5 = 0² + 1² + 2²`: `3!` orders times `2²` signs). Discriminant `−20` has reduced forms `[1, 0, 5]` and
+`[2, 2, 3]` (`τ = i√5` and `(−1 + i√5)/2`), so `H(20) = 2` and `12H(20) = 24`. On `X`, a line `L` has `h·L = 1`,
+`L² = −2`, so `v = L − h/4` has `v² = −2 − 1/4 = −9/4`, exponent `9/8`. A meeting pair `L + L′` has `h·β = 2`,
+`β² = −2 − 2 + 2 = −2`, so `v² = −2 − 1 = −3`, exponent `3/2`.
+
+### Physical reading (analogy)
+Lattice vectors are charges and theta series are partition functions that count them. Modularity is the
+`S`-duality that the counting function must respect. Noether–Lefschetz numbers count BPS states of K3-fibred
+compactifications (the Gromov–Witten/NL correspondence of Maulik–Pandharipande `[memory]`). A CM point like `X`
+(`ρ = 20`) is an attractor point, where the largest number of charges become supersymmetric at once: 48 line
+charges, 656 conic charges, and so on up the tower.
+
 ## Reusable components
 `tau-track/TauTrack/S43/HodgeConjectureFor.lean` (stage 1): `HodgeConjectureFor`, `IntegralHodgeConjectureFor`,
 `IntegralHodgeConjectureFor.hodgeConjectureFor`, `hodgeConjectureFor_iff_finrank`, `hodgeConjectureFor_of_equiv`.
@@ -764,6 +874,9 @@ Cayley points of `U(H)`, `inverse`.
 Script `hodge_locus_plane.py` (stage 7): `Setup(n)` (Jacobian ring of the rational Fermat model, degrees
 `d`, `(n/2)d − n − 2`, `(n/2 + 1)d − n − 2`), `spanning_cont` (`I(P)_d + S₁A_j`, with `F = Σℓ_jA_j` checked),
 `tangent_rows`, `indicator`, `basis_rows`, `rref_rank` (with kernel).
+Script `special_cycles_theta.py` (stage 8): `hurwitz`, `reduced_points`, `r3`; the ℤ-basis of `NS(X)` from the
+48 lines (`hnf_rows`, `solve_rational`), the integer kernel of `h·`, exact `lll` for a rational positive form,
+and a Fincke–Pohst `count(d, s)` of lattice vectors in a slice (reusable for any definite lattice).
 
 ## Open problems
 - (stage 1, optional) Künneth as a functor: identify TauCeti's `HodgeStructure.tensorProduct hodgeT hodgeT`

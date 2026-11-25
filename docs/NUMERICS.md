@@ -86,6 +86,14 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S43 stage 8: special cycles and theta series (25 Nov 2026, `scripts/numerics/special_cycles_theta.py`)
+
+Standard library, exact (enumeration bounds in floating point, every vector checked exactly), about 12 s, asserting. Record: `docs/S43-PROGRESS.md`, "Stage 8".
+- `r₃(n) = 12(H(4n) − 2H(n))` for `n ≤ 1000`; `= 12H(4n)` for `n ≡ 1, 2 mod 4`; zero iff `n = 4^a(8b + 7)`.
+- CM points of discriminant −4, −16, −64: `H = 1/2, 3/2, 7/2`; `{4i, 2i, i, −1/2 + i}` at −64.
+- The 48 lines span `NS(X)` (rank 20, det −64); `h² = 4`, `h·L = 1`; each line meets 14 others.
+- `N(d, s)`: `(0, −2)`: 0; `(1, −2)`: 48; `(2, −2)`: 656 = 336 + 320; `(0, −4)`: 7554; `(1, −4) = (3, −2)`: 12144; `(1, 0) = (2, 0)`: 0.
+
 ## S43 stage 7: the Hodge locus of a plane on the Fermat quartic fourfold (25 Nov 2026, `scripts/numerics/hodge_locus_plane.py`)
 
 Standard library, exact over `ℚ` (rational model `Σ(x_p⁴ − x_q⁴)`, `P = {x_p = x_q}`), under a second, asserting. Record: `docs/S43-PROGRESS.md`, "Stage 7".
