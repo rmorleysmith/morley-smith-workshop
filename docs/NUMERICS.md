@@ -86,6 +86,12 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S44 stage 7: after four, genus 5 (25 Nov 2026, `scripts/numerics/genus5_after_four.py`)
+
+Standard library, about 2.5 min, asserting; imports `genus4_jacobian.py`, `schottky_theta.py`, `weil_jacobian.py`. Record: `docs/S44-PROGRESS.md`, "Stage 7".
+- Hyperelliptic genus-5 curve: Riemann residual `2.5·10⁻¹⁵`, single sign flips `≥ 0.71`; 66 of 528 even theta constants vanish.
+- `|J⁽⁵⁾|/|f₄²| = 1.6·10⁻¹⁵` on it; on `diag(τ, Z₄)`: `1.5·10⁻¹⁵` with `Z₄` a genus-4 Jacobian, `1.0·10⁻²` with `Z₄` not.
+
 ## S44 stage 6: what the curve gives (25 Nov 2026, `scripts/numerics/curve_classes.py`)
 
 Standard library, exact except the Hodge test, about 1.4 s, asserting; imports `shioda_inose.py`, `weil_classes.py`, `weil_jacobian.py`. Record: `docs/S44-PROGRESS.md`, "Stage 6".
