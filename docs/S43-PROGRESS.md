@@ -355,7 +355,7 @@ Lefschetz; fourfolds: Kang 2016 for all `d`, Shioda for `d ≤ 20`); the open ca
 
 ### Worked example
 `(1, 3, 4, 4)` mod 6 on the sextic surface: `|α| = 12 = 6·4/2`, and `5·α = (5, 3, 2, 2)`, `|5α| = 12`: Hodge.
-It is not linear (`1 + 5`? no 5; `4 + 2`? no 2; `3` needs a partner). It is a join: `ε₆ ∗ (1, 4, 4)`, where
+It is not linear: `3 = d/2` may stand alone, but then `1, 4, 4` cannot be paired into sums `≡ 0`. It is a join: `ε₆ ∗ (1, 4, 4)`, where
 `(1, 4, 4)` has `|·| = 9 = 6·3/2` and `5·(1, 4, 4) = (5, 2, 2)`, `|·| = 9`: a Hodge tuple of odd length. So the
 class lives on the join of a point-like piece and a "curve-like" piece of the inductive structure, not on a
 line. At `d = 25` the standard character `(1, 6, 11, 16, 21, 20)` has no Hodge sub-tuple at all, and adding any
