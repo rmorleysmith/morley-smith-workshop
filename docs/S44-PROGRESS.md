@@ -651,3 +651,6 @@ derivation of `J_Z`.
 
 ## Sources
 See `docs/S44-NOTES.md` §3; graded in stage 0(b).
+
+## Addendum: S45
+The systole of a torus as a Morse function on M₁ (owner's decision, 25 Nov 2026) continues this round in genus 1: see `docs/S45-PROGRESS.md`.
