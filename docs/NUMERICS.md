@@ -86,6 +86,15 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S42 stage 10: dictionary examples (25 Nov 2026, `scripts/numerics/dictionary_examples.py`)
+
+Standard library, exact, under a second, asserting. Record: `docs/S42-PROGRESS.md`, "Stage 10";
+`docs/DICTIONARY.md`.
+- `η(4z)⁶ = ½∑_{α ≡ 1 mod 2} α²q^{Nα}` to `n = 400` (coefficients `1, −6, 9, 10` at `1, 5, 9, 13`).
+- `p = 5`: `π = −1 + 2i` primary, `ψ(π) = −3 − 4i`, trace `−6`, det `25`; `|a_p| ≤ 2p`, `a_p = 0` for `p ≡ 3 mod 4`, `p < 1000`.
+- Conductor `(2)` of `ψ`, level 16; `r₂(n) = 4(1 ∗ χ₋₄)(n)`, `n ≤ 400`; `#ℙᵐ(𝔽_p) = 1 + ⋯ + pᵐ`.
+- Hodge group `U(1)` of `T`: invariants `2 + 400 + 0 + 2 = 404` of `486` on `H⁴(X × X)`.
+
 ## S42 stage 9(d): Künneth bookkeeping for `H⁴(X × X)` (25 Nov 2026, `scripts/numerics/kunneth_count.py`)
 
 Standard library, exact, instant, asserting. Record: `docs/S42-PROGRESS.md`, "Stage 9(d)".

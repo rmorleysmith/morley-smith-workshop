@@ -1,0 +1,172 @@
+# Dictionary: old names and modern names, on our examples
+
+Written 25 Nov 2026, S42 stage 10. Each entry gives the modern name, the older or informal name we
+used (in brackets, quoted when it is our own phrase), a definition in one or two lines, and our example. Tags as in
+`docs/S42-PROGRESS.md`: `[Lean]` proved in Lean, `[script]` asserted by a script that has been run
+(scripts in `scripts/numerics/`, listed in `docs/NUMERICS.md`), `[source]` read in a source listed in
+the progress file, `[memory]` not yet checked against a source. The numbers in the examples that are
+not covered by an earlier stage are asserted by `dictionary_examples.py`.
+
+Throughout: `X` is the Fermat quartic surface `x₀⁴ + x₁⁴ + x₂⁴ + x₃⁴ = 0`, `Y` the Fermat quartic
+fourfold, `K = ℚ(i)`, `ψ` the Hecke character of `η(4z)⁶`, `ϖ = Γ(1/4)²/(2√(2π))` the lemniscate
+constant.
+
+## 1. Characters and L-functions
+
+**Hecke character of `ℚ` of finite order** (old: "Dirichlet character mod `n`"). A homomorphism
+`(ℤ/n)ˣ → ℂˣ`; equivalently a one-dimensional representation of `Gal(ℚ(ζₙ)/ℚ)`, or an automorphic
+representation of `GL₁`. *Example:* `χ₋₄`, `χ₈`, `χ₋₈` are the factors of `L(H⁴(Y), s)` beyond `ζ`
+`[script: fermat_fourfold.py]`.
+
+**Artin factorisation** (old: "convolution of characters gives the field"). For an abelian field
+`K/ℚ`, `ζ_K(s) = ∏_χ L(s, χ)` over the characters of `Gal(K/ℚ)`: the regular representation is the sum
+of its characters. *Example:* `ζ_{ℚ(i)} = ζ·L(χ₋₄)`, i.e. the number of ideals of norm `n` is
+`(1 ∗ χ₋₄)(n) = r₂(n)/4` for `n ≤ 400` `[script: dictionary_examples.py, D]`; `ζ_{ℚ(√−5)} = ζ·L(χ₋₂₀)`
+`[script: epstein_class_group.py]`.
+
+**Partial zeta function of an ideal class** (old: "Epstein zeta function of a form class").
+`ζ_A(s) = ∑_{𝔞 ∈ A} N𝔞^{−s}` over the integral ideals in the class `A`; it equals `N(J)^s/w` times the
+Epstein zeta function of the ideal lattice `J` of `A⁻¹`. *Example:* `x² + 5y²` is the principal class of
+`ℚ(√−5)` `[Lean: ClassZeta.lean]`.
+
+**Class-group character; genus character** (old: "the sign that turns the sum into a difference"). A
+character `χ` of the class group `Cl(K)`, with `L(s, χ) = ∑_A χ(A)ζ_A(s)`; a genus character is one of
+order 2, and its `L`-function is a product of two Dirichlet `L`-functions. *Example:* for `D = −20`,
+`r_{x²+5y²} − r_{2x²+2xy+3y²} = 2(χ₋₄ ∗ χ₅)`, so `L(s, χ_genus) = L(s, χ₋₄)L(s, χ₅)`
+`[script: s42_evidence.py, epstein_class_group.py]`.
+
+**Algebraic Hecke character (Grössencharakter)** (old: "`ψ(a + bi) = ±(a + bi)²`"). A character `ψ` of
+the ideals of `K` prime to a modulus `𝔣` with `ψ((α)) = α^{m}ᾱ^{n}` whenever `α ≡ 1 mod 𝔣`. *Example:* for
+`ψ`, `ψ((α)) = α²` for `α ≡ 1 mod 2`; at `p = 5` with the primary prime `π = −1 + 2i`, `ψ(π) = −3 − 4i`
+`[script: dictionary_examples.py, B]`.
+
+**Infinity type** (old: "the exponent in `α²`"). The pair `(m, n)` in `ψ((α)) = α^{m}ᾱ^{n}`. It fixes the
+Hodge type `(m, n) + (n, m)` and the weight `m + n` of the attached motive. *Example:* `ψ` has infinity
+type `(2, 0)`; `T` has Hodge type `(2, 0) + (0, 2)` and `|ψ(π)| = p` `[script: dictionary_examples.py, B]`.
+
+**Conductor; level** (old: "the modulus" and "the level"). The conductor of a Hecke character is the
+smallest `𝔣` that works in the definition above; the attached modular form has level `|d_K|·N𝔣`.
+*Example:* `ψ` is defined modulo `(2)` (the units `≡ 1 mod 2` are `±1`, and `(−α)² = α²`) but not modulo
+`(1 + i)` (`(iα)² = −α²`); level `4·4 = 16` `[script: dictionary_examples.py, C]`, which is the level of the
+Fricke sign `+1` `[script: s42_evidence.py]`. The formula `level = |d_K|·N𝔣` is `[memory]`.
+
+**Automorphic induction from `GL₁(K)` to `GL₂(ℚ)`; theta series of a Hecke character** (old: "CM
+modular form"). For `ψ` of infinity type `(m, 0)`, `θ_ψ = ∑_𝔞 ψ(𝔞)q^{N𝔞}` is a newform of weight `m + 1`
+`[memory]`. *Example:*
+`η(4z)⁶ = ½∑_{α ≡ 1 mod 2} α² q^{Nα}`, coefficients `1, −6, 9, 10` at `n = 1, 5, 9, 13`, checked to
+`n = 400` `[script: dictionary_examples.py, A]`.
+
+**Frobenius; trace of Frobenius** (old: "the coefficient `a_p`"). For a prime `p` of good reduction, the
+geometric Frobenius `Frob_p` acts on `H^i_ét(X_ℚ̄, ℚ_ℓ)`; the Lefschetz trace formula gives
+`#X(𝔽_p) = ∑(−1)^i tr(Frob_p | H^i)`. *Example:* on `T` at `p = 5` the eigenvalues are `ψ(π), ψ(π̄) = −3 ∓ 4i`,
+trace `−6 = a_5`, determinant `25 = p²` `[script: dictionary_examples.py, B]`; `#X(𝔽_p)` from 21 Jacobi
+sums `[script: fermat_jacobi.py]`.
+
+**Weight** (old: "the size of the eigenvalues" and "`p + q`"). `H^i` of a smooth projective variety is
+pure of weight `i`: every Frobenius eigenvalue has absolute value `p^{i/2}` (Deligne 1974 `[memory]`),
+and the Hodge types satisfy `p + q = i`. *Example:* `|a_p| ≤ 2p` for all `p < 1000`, as weight 2 requires
+of two eigenvalues `[script: dictionary_examples.py, B]`.
+
+**Hasse–Weil L-function; L-function of a motive** (old: "the L-function of `X`"). `L(H^i(X), s) =
+∏_p det(1 − Frob_p p^{−s} | H^i)^{−1}` (good primes). *Example:* `L(H⁴(Y), s) = ζ(s−2)^{46}L(s−2,χ₋₄)^{46}
+L(s−2,χ₈)^{25}L(s−2,χ₋₈)^{25}L(η(4z)⁶, s−1)^{15}L(η(4z)⁶⊗χ₈, s−1)⁶` as Euler factors at all odd `p < 1000`
+`[script: fermat_fourfold.py]`.
+
+**Gamma factor** (old: "the `Γ` in front"). The Euler factor at the infinite place: each pair
+`H^{p,q} ⊕ H^{q,p}` with `p < q` contributes `Γ_ℂ(s − p) = 2(2π)^{−(s−p)}Γ(s − p)` (Deligne 1979, Table 5.3
+`[source]`). *Example:* `T` contributes `Γ_ℂ(s)`; the critical integers of `L(T, s)` are `1, 2` (S42 stage 4).
+
+**Hecke character from a Jacobi sum** (old: "the Jacobi sum of `(1,1,1,1)`"). Weil (1952): the Jacobi
+sums of a Fermat variety, as functions of the prime, are algebraic Hecke characters. *Example:*
+`j(1,1,1,1) = J(χ, χ)² = π² = ψ(π)` for `p ≡ 1 mod 4` `[script: fermat_jacobi.py]`.
+
+## 2. Lattices and theta series
+
+**Néron–Severi group; Picard number** (old: "the lattice of the lines"). `NS(X)` is the group of divisors
+modulo algebraic equivalence, a lattice under the intersection form; `ρ = rank NS`. *Example:* the 48 lines
+span `NS(X)`, rank 20, discriminant `−64`, discriminant group `(ℤ/8)²` `[script: fermat_glue.py]`.
+
+**Transcendental lattice** (old: "what is left of `H²`"). `T = NS^⊥` in `H²(X, ℤ)`. *Example:*
+`T = diag(8, 8)` `[script: fermat_glue.py]`, with Hodge structure `hodgeT` `[Lean: IsotropicHodge.lean]`.
+
+**Primitive overlattice; gluing along discriminant forms** (old: "gluing `NS` and `T`"). An even
+unimodular lattice containing `L ⊕ M` with both primitive exists if and only if the discriminant forms of
+`L` and `M` are anti-isometric (Nikulin 1979 `[memory]`; TauCeti `main`, `Overlattice/Embedding.lean`).
+*Example:* `NS ⊕ T` glues to the K3 lattice, of index 64 `[script: fermat_glue.py]`.
+
+**Theta series with a harmonic polynomial** (old: "theta with `(x + iy)ⁿ`"). `θ_P(z) = ∑_v P(v)q^{Q(v)}`
+for `P` harmonic of degree `n`: modular of weight `rank/2 + n`. *Example:* `θ_n(t) = (−i)ⁿt^{−(n+1)}θ_n(1/t)`
+on `ℤ[i]` `[Lean: GaussTheta.lean]`.
+
+**Theta correspondence for the dual pair `(O(n), Sp(2g))`; Rallis tower** (old: "the Siegel theta series
+of a lattice in all degrees"). The Siegel theta series of degree `g` counts `g`-tuples of lattice vectors
+with given Gram matrix; as `g` grows these are the theta lifts of a tower (Rallis 1984, Kudla 1986
+`[source]`). *Example:* in degree two, `r(a b; b c)` for `ℤ[i]` is a count of Gaussian divisors
+`[Lean: SiegelGauss.lean]`.
+
+## 3. Hodge theory and motives
+
+**Hodge structure** (old: "the decomposition of `H²` into `(2,0)`, `(1,1)`, `(0,2)`"). A lattice `V` of weight
+`n` with `V_ℂ = ⊕_{p+q=n} H^{p,q}`, `H^{q,p} = conj H^{p,q}`; equivalently a filtration `F^p` opposed to its
+conjugate. *Example:* TauCeti's `HodgeStructure`; `hodgeT`, `hodgeTT`, `kunnethModel`
+`[Lean: IsotropicHodge.lean, KunnethCount.lean]`.
+
+**Hodge class** (old: "a rational class orthogonal to `Ω`"). A lattice vector in `H^{k,k}` of a structure
+of weight `2k`. *Example:* the Künneth model of `H⁴(X × X)` has Hodge classes of rank `2 + 400 + 0 + 2 = 404`
+`[Lean: KunnethCount.lean]`, and `h^{2,2}(X × X) = 404` `[script: kunneth_count.py]`.
+
+**Tate twist** (old: "the shift by `p`"). `ℚ(1)` is the Hodge structure of rank 1, type `(−1,−1)`, weight
+`−2`; `M(n) = M ⊗ ℚ(1)^{⊗n}`; geometric Frobenius acts on `ℚ_ℓ(−1) = H²(ℙ¹)` by `p`, and
+`L(M(n), s) = L(M, s + n)`. *Example:* `#ℙᵐ(𝔽_p) = 1 + p + ⋯ + pᵐ` `[script: dictionary_examples.py, E]`;
+`H⁰ ⊗ H⁴ ≅ ℚ(−2)`, the pure `(2,2)` piece `[Lean: KunnethCount.lean]`; `L(T, m) = L(T(m), 0)` (stage 4).
+
+**Correspondence** (old: "a cycle on `X × X` acting on cohomology"). An algebraic cycle `Γ` on `X × Y`,
+acting by `Γ_*(x) = pr_{2*}(pr_1^* x ∪ [Γ])`; composition by intersecting on `X × Y × Z`. *Example:* the graph
+of `σ : x₀ ↦ ix₀` acts on `T` as the complex multiplication `ι`, `ι(ω) = −iω` `[Lean: IsotropicHodge.lean,
+iotaT_omega; script: fermat_glue.py]`; the diagonal acts as the identity.
+
+**Chow–Künneth projector** (old: "the `T`-part of the diagonal"). Idempotent correspondences `π_i` with
+`Δ = ∑π_i` acting as the projections onto the pieces of cohomology; for a surface the middle one splits
+as `π_NS + π_T` (Kahn–Murre–Pedrini 2008 `[memory]`). *Example:* `Δ_T`, built in S41 stage 5; its class in `T ⊗ T` is
+`id_T`, and the `T`-part of the graph of `σ` is the second Hodge class `ι` `[script: fermat_quartic_table.py]`.
+
+**Pure motive** (old: "the piece of `X` that `T` comes from"). A triple `(X, p, n)`: a smooth projective
+variety, an idempotent correspondence, a twist; morphisms are correspondences (Grothendieck `[memory]`).
+*Example:* the transcendental motive `t(X) = (X, Δ_T, 0)`; `h(X) = 𝟙 ⊕ 𝕃^{⊕20} ⊕ t(X) ⊕ 𝕃²` with `𝕃 = ℚ(−1)`
+`[memory]`.
+
+**Realisation** (old: "the same object seen as a lattice, a form, a Galois representation"). A functor
+from motives to linear data: Betti (a `ℚ`-space with the involution `F_∞`), de Rham (a `ℚ`-space with the
+Hodge filtration), `ℓ`-adic (a Galois representation), Hodge (a Hodge structure), with comparison
+isomorphisms. *Example:* `t(X)` realises as `T` of rank 2 (Betti), `F² = ℂω` (de Rham), the trace `a_p` of
+`η(4z)⁶` (`ℓ`-adic), type `(2,0) + (0,2)` (Hodge).
+
+**Mumford–Tate group; Hodge group** (old: "the symmetry that decides which classes are Hodge"). The
+smallest `ℚ`-algebraic subgroup of `GL(V)` whose real points contain the image of the Deligne torus
+`𝕊 = Res_{ℂ/ℝ}𝔾_m`. The Hodge group is its part in `SL(V)`; the Hodge classes in the tensor spaces
+`V^{⊗m} ⊗ (V^∨)^{⊗n}` are exactly the invariants of the Hodge group `[memory]`. *Example:* for `T` with complex multiplication by `ℚ(i)` the Hodge group is the norm-one
+torus `SO(T_ℚ) ≅ U(1)_{ℚ(i)}` (Zarhin 1983 `[memory]`), acting on `ω, ω̄` by `z, z⁻¹`; its invariants on
+`H⁴(X × X)` number `2 + 400 + 0 + 2 = 404` `[script: dictionary_examples.py, F]`, the count of
+`kunnethModel` `[Lean]`.
+
+## 4. Periods and special values
+
+**Period** (old: "the transcendental number in the value"). An integral of an algebraic differential form
+over a rational cycle; Deligne's `c^±(M)` is the determinant of the comparison between Betti and de Rham
+realisations (Deligne 1979, Def. 1.3 `[source]`). *Example:* Pham's cycle on `X` has period `−ζ₈ϖ²`
+`[script: pham_polyhedron.py]`; `ϖ` is a period of the lemniscatic curve, with CM by `ℤ[i]`
+(TauCeti's `lemniscateConstant` `[Lean, TauCeti]`).
+
+**Deligne's conjecture** (old: "critical value `= πᵃ ×` period"). For `M` critical at `0`,
+`L(M, 0) ∈ c^+(M)·ℚˣ` (Deligne 1979, Conj. 1.8 `[source]`); a theorem for Hecke characters of CM fields
+(Blasius 1986 `[memory]`). *Example:* `L(η(4z)⁶, 2) = ϖ²/8`, `L(η(4z)⁶, 1) = ϖ²/(4π)` to 45 digits
+`[script: s42_evidence.py]`.
+
+**Tate's conjecture with poles** (old: "pole order = number of cycles"). Over a number field `F`,
+`−ord_{s=k+1} L(H^{2k}(X), s)` equals the rank of the algebraic cycles of codimension `k` defined over `F`
+`[memory]`. *Example:* `H⁴(X × X)`: 109 / 212 / 404 over `ℚ / ℚ(i) / ℚ(ζ₈)` `[script:
+fermat_quartic_table.py]`; `H⁴(Y)`: 46 / 92 / 142 `[script: fermat_fourfold.py]`.
+
+**Join of finite sets; vanishing cycles** (old: "Pham's polyhedron"). The affine Fermat surface
+retracts onto the join `μ₄ ∗ μ₄ ∗ μ₄` (Pham 1965 `[source]`). *Example:* 12, 48, 64 cells, `H₂ = ℤ²⁷`,
+`27 = 21 + 6` characters `[script: pham_polyhedron.py]`.

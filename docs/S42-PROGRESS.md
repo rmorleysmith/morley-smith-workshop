@@ -35,7 +35,7 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 9(b). Lean: weight-two K3-type structure on `Λ²ℤ⁴` from `Ω`; Hodge classes `= {x ∧ Ω = 0}`; at `Z = i·1₂`, `Ω₀ = ω₁∧ω₂` with `ω₁, ω₂ ∈ H^{1,0}(siegelHodgeStructure)`, Hodge classes `v₁₂ = v₃₄`, `v₁₄ = v₂₃`, rank 4 | **done 25 Nov 2026** (the structure on `Λ²` is built from `Ω`, not as a functorial exterior power) | tau-track/TauTrack/S42/WeightTwoPlucker.lean, SiegelLambdaTwo.lean | see git log |
 | 9(c). Lean: weight-`2w` structures with `h^{2w,0} = 1` from an isotropic `Ω`; `T` (no Hodge classes, CM by `i`); `T ⊗ T` with `Ω = ω ⊗ ω`: Hodge classes `x₁₁ = x₂₂`, `x₂₁ = −x₁₂`, rank 2 | **done 25 Nov 2026** (`T ⊗ T` built from `ω ⊗ ω`, not via TauCeti's tensor product) | tau-track/TauTrack/S42/IsotropicHodge.lean | see git log |
 | 9(d). Lean: `2 + 400 + 2 = 404` from Künneth pieces | **done 25 Nov 2026** (direct sums of TauCeti Hodge structures; pure `(k,k)` and `(k+1,k−1)+(k−1,k+1)` pieces; the model has 404 Hodge classes; the geometric input is the named hypothesis `hKunneth`) | tau-track/TauTrack/S42/KunnethCount.lean, scripts/numerics/kunneth_count.py | see git log |
-| 10. Dictionary | not started | | |
+| 10. Dictionary: 30 entries in four sections (characters and L-functions; lattices and theta series; Hodge theory and motives; periods), each with definition, our example and a tag | **done 25 Nov 2026** | docs/DICTIONARY.md, scripts/numerics/dictionary_examples.py | see git log |
 
 ## Stage 0: prior art and library scan
 
@@ -1890,7 +1890,7 @@ decomposition of Hodge structures. TauCeti's tensor product of Hodge structures 
    `T` the structure `hodgeT` of 9(c) up to the form `diag(8,8)` versus `1` (same Hodge structure).
 6. `[script]` `kunneth_count.py`: the Hodge numbers of `H⁴(X × X)` are `1, 40, 404, 40, 1`, so the 404 Hodge
    classes span `H^{2,2}` over `ℂ`; the pieces reproduce these numbers type by type. For a K3 of Picard
-   number `ρ` with `End_Hdg(T_ℚ)` a field of degree `d` `[source: Zarhin 1983]` the same count gives
+   number `ρ` with `End_Hdg(T_ℚ)` a field of degree `d` (Zarhin 1983 `[memory]`) the same count gives
    `2 + ρ² + d`: 404 for Fermat, 4 for a generic projective K3.
 
 This matches stage 5 of S41 (`fermat_quartic_table.py` `[script]`): 404 explicit algebraic classes over
@@ -1911,6 +1911,43 @@ factor with a transcendental one on the other (`NS ⊗ T`) never does: like `x` 
 `(3,1)` and a `(1,3)` part, which is the condition a supersymmetric flux must avoid. The count
 `2 + ρ² + d` is then a census of allowed fluxes, and the Fermat quartic, with `ρ = 20` and `d = 2`, allows
 every `(2,2)` direction.
+
+## Stage 10: the dictionary (25 Nov 2026)
+
+`docs/DICTIONARY.md`; the numbers it quotes that no earlier stage asserts are in
+`scripts/numerics/dictionary_examples.py` (standard library, exact, under a second, exits 0). No Lean in
+this stage; no search needed beyond the stage-0 list.
+
+### Definitions
+An entry has four parts: the **modern name**; the older or informal name we used, in brackets; a
+definition in one or two lines; one example from S41–S42 with its tag. Started from S42-NOTES §1.6 (12
+rows) and extended by the brief's list: motive, realisation, correspondence, Chow–Künneth projector, Tate
+twist, weight, conductor, infinity type, Frobenius, Mumford–Tate group.
+
+### Results
+1. 30 entries: characters and L-functions (13), lattices and theta series (5), Hodge theory and motives
+   (8), periods and special values (4). Every example is
+   tagged; the statements of Deligne 1974 (weight), Nikulin 1979, Kahn–Murre–Pedrini 2008, Zarhin 1983,
+   Blasius 1986, Tate's conjecture with poles and the level formula `|d_K|·N𝔣` are `[memory]`.
+2. `[script]` `dictionary_examples.py`: (A) `η(4z)⁶ = ½∑_{α ≡ 1 mod 2} α²q^{Nα}` to `n = 400`; (B) at `p = 5`,
+   `π = −1 + 2i` primary, `ψ(π) = −3 − 4i`, trace `−6`, determinant `25`, and `|a_p| ≤ 2p`, `a_p = 0` for
+   `p ≡ 3 mod 4`, all `p < 1000`; (C) `ψ` has conductor `(2)`, level 16; (D) `r₂(n) = 4(1 ∗ χ₋₄)(n)`,
+   `n ≤ 400`; (E) `#ℙᵐ(𝔽_p)`; (F) the Hodge group `U(1)` of `T` has `2 + 400 + 0 + 2 = 404` invariants on
+   `H⁴(X × X)`, the Lean count of stage 9(d) obtained a second way.
+
+### Worked example: one object through four realisations
+The transcendental motive `t(X) = (X, Δ_T, 0)` of the Fermat quartic. **Betti**: `T = diag(8, 8)`, rank 2
+`[script: fermat_glue.py]`. **Hodge**: type `(2,0) + (0,2)`, `ω = e₁ + ie₂` `[Lean: hodgeT]`. **ℓ-adic**: at
+`p = 5`, Frobenius eigenvalues `ψ(π) = −3 − 4i` and `−3 + 4i`, trace `a_5 = −6` `[script]`. **Periods**:
+`L(t(X), 2) = ϖ²/8` `[script]`. The infinity type `(2, 0)` of `ψ` is the Hodge type; the weight 2 is
+`|−3 − 4i| = 5 = p^{2/2}`; the Hodge group `U(1)` explains why `T ⊗ T` has exactly 2 Hodge classes.
+
+### Physical reading (analogy)
+A motive is like a particle species and its realisations like the measurements made on it: Betti is
+the topological charge lattice, Hodge the splitting by helicity `(p, q)`, `ℓ`-adic the spectrum of a
+discrete time evolution (`Frob_p`, with `|eigenvalue| = p^{w/2}` an energy scale set by the weight), and
+the Tate twist a change of the unit of that scale. The Mumford–Tate group plays the part of the
+symmetry group: Hodge classes are its singlets, and the count 404 is a count of singlets.
 
 ## Reusable components
 `tau-track/TauTrack/S42/KunnethCount.lean` (stage 9(d)): `hsProd`, `mem_hodgeClasses_prod`,
