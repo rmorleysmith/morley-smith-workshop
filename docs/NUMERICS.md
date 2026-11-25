@@ -86,6 +86,17 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S42 stage 7: gluing on the Fermat quartic (25 Nov 2026, `scripts/numerics/fermat_glue.py`)
+
+Standard library, exact, about 3.5 s (imports `fermat_quartic_ns.py`), asserting. Record:
+`docs/S42-PROGRESS.md`, "Stage 7".
+- Span of the 48 lines: rank 20, even, signature `(1, 19)`, `det −64`, `1¹⁸·8²`, `A_NS = (ℤ/8)²`.
+- Of 4 reduced even binary forms of det 64 only `diag(8, 8)` has discriminant form `−q_NS`; 16
+  anti-isometries.
+- `NS ⊕ T + glue`: even, `det −1`, signature `(3, 19)`; `σ : x₀ ↦ ix₀` glued with `ι` preserves it.
+- Hodge classes in `T ⊗ T`: pure integral `8ℤ[ι]` (`c = 64`); `T ⊗ T`-parts `ℤ[ι]` (`c = 1`); with `½G·G ≤ 24`:
+  0 and 69 classes.
+
 ## S42 stage 6(c): Pham's polyhedron (25 Nov 2026, `scripts/numerics/pham_polyhedron.py`)
 
 Standard library, under a second, asserting. Record: `docs/S42-PROGRESS.md`, "Stage 6(c)".

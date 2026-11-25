@@ -27,7 +27,7 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 6(a). Lean (`decide`): the 21 characters of the Fermat quartic, levels 1/19/1, the action of `(ℤ/4)ˣ`, `T = {(1,1,1,1), (3,3,3,3)}`; in general `⟨−a⟩ = m − ⟨a⟩` | **done 25 Nov 2026** | tau-track/TauTrack/S42/FermatChars.lean, FermatQuarticChars.lean | see git log |
 | 6(b). Script: `#X(𝔽_p)` from 21 exact Jacobi-sum terms; `j(1,1,1,1) = J(χ,χ)² = π² = ψ(π)`; the NS and `T` traces | **done 25 Nov 2026** | scripts/numerics/fermat_jacobi.py | see git log |
 | 6(c). Script: Pham's polyhedron `μ₄ ∗ μ₄ ∗ μ₄` (12, 48, 64), `H₂ = ℤ²⁷` by Smith normal form, `27 = 21 + 6` characters; `∫_Δ ω = ϖ²/(2√2)`, Pham's cycle `−ζ₈ϖ²`; Deligne for `T` by hand, up to `ℚ̄^×` | **done 25 Nov 2026** | scripts/numerics/pham_polyhedron.py | see git log |
-| 7. Gluing: `NS ⊕ T ⊂ H²`, integral Hodge classes in `T ⊗ T`, the flux constant | not started | | |
+| 7. Gluing: `NS` (disc −64, `(ℤ/8)²`) `⊕ T = diag(8,8)` `⊂ H²` (the K3 lattice), `σ` glues; Hodge classes in `T ⊗ T`: `c = 64` (in `T ⊗ T`), `c = 1` (`T ⊗ T`-parts); 69 / 0 classes with `½G·G ≤ 24` | **done 25 Nov 2026** | scripts/numerics/fermat_glue.py | see git log |
 | 8. The Fermat quartic fourfold explained | not started | | |
 | 9. Hodge classes in Lean | not started | | |
 | 10. Dictionary | not started | | |
@@ -1414,7 +1414,87 @@ The `ℚ`-rational version of Deligne's conjecture for `T` (rational eigencycles
 image of `H₂(U)` in `H₂(X)` and the intersection form on Pham's cycles (stage 7 uses lines instead).
 Lean.
 
+## Stage 7: gluing `NS` and `T`, and the flux constant (script, 25 Nov 2026)
+
+`scripts/numerics/fermat_glue.py`: standard library, exact, about 3.5 s (it imports S41's
+`fermat_quartic_ns.py`, which re-checks the 48 lines), exits 0. Results are `[script]` unless tagged.
+
+### Definitions
+- A **lattice** is a free ℤ-module `L` with a symmetric integral form; **even** if all `x·x` are even;
+  `L^∨ = {x ∈ L ⊗ ℚ : x·L ⊂ ℤ}` is its **dual**. The **discriminant group** `A_L = L^∨/L` is finite of order
+  `|det L|`; for even `L` it carries the **discriminant quadratic form** `q_L(x) = x·x mod 2ℤ`.
+- **Gluing** (Nikulin 1979 `[memory]`; TauCeti `main`'s `Overlattice/Embedding.lean` `[Lean, TauCeti main]`,
+  §0.5): if `L ⊕ M ⊂ H` with `H` unimodular and `L, M` mutually orthogonal and primitive, then
+  `H/(L ⊕ M)` is the graph of an **anti-isometry** `γ : (A_M, q_M) → (A_L, −q_L)`; conversely every
+  anti-isometry gives such an `H`. The elements `(γ(t), t)` are the **glue vectors**.
+- `NS(X)` (Néron–Severi lattice) = the algebraic classes in `H²(X, ℤ)`; `T(X) = NS^⊥` the
+  **transcendental lattice**. For a K3 surface `H²(X, ℤ)` is the **K3 lattice**, even unimodular of rank
+  22 and signature `(3, 19)`.
+- `H⁴(X × X, ℤ) ⊇ H² ⊗ H²` (Künneth; the cohomology of a K3 is torsion-free with `H¹ = H³ = 0`
+  `[memory]`), and `H² ⊗ H² ≅ End(H²)` by `a ⊗ b ↦ (v ↦ (b·v)a)`, with intersection form `tr(φψ*)`. A class is
+  a **Hodge class** if it lies in `H^{2,2}`; in `End(H²)` these are the endomorphisms preserving the Hodge
+  decomposition.
+
+### Results
+A. **`NS` = the ℤ-span of the 48 lines**: rank 20, even, signature `(1, 19)`, `det = −64`, elementary
+   divisors `1¹⁸·8²`, so `A_NS = (ℤ/8)²` (agrees with Aljovin–Movasati–Villaflor, §0.3 `[source]`). That the
+   48 lines span all of `NS(X)` (the span is primitive) is a theorem (Mizukami; Schütt–Shioda–van Luijk
+   `[memory]`); it is consistent with B and C.
+B. **`T` from the gluing condition**: of the 4 reduced even positive definite binary forms of
+   determinant 64, exactly one has discriminant form `≅ −q_NS`: **`T = diag(8, 8)`** (classical for the
+   Fermat quartic, Pjateckii-Shapiro–Shafarevich, Shioda–Inose `[memory]`). There are 16 anti-isometries
+   `A_T → A_NS` (on a fixed basis of `A_T`).
+C. **The glue**: `H = NS ⊕ T + {(γ(t), t)}` is even, unimodular (`det = −1`) of rank 22 and signature
+   `(3, 19)`: the K3 lattice. **The Fermat automorphism `σ : x₀ ↦ ix₀`** permutes the 48 lines (`(P, a, b) ↦
+   (P, a + 2, b)`), is an isometry of `NS`, and acts on `A_NS` as `γιγ⁻¹` for the rotation `ι : e₁ ↦ e₂ ↦ −e₁` of
+   `T` (for all 16 choices of `γ`); `σ_NS ⊕ ι` maps `H` to `H`. So `σ` acts on `T` by complex multiplication
+   by `i`, and the glue is what lets an automorphism of `NS` and one of `T` be one automorphism of `H²`.
+D. **Hodge classes in `T ⊗ T`.** The Hodge endomorphisms of `T_ℚ` are `m + nι`, `m, n ∈ ℚ`
+   (`End_Hdg(T_ℚ) = ℚ(i)`; stage 9(c) will prove the rank 2 in Lean). The projection of `H` to `T_ℚ` is
+   `T^∨ = T/8` (asserted). Two lattices:
+   - (i) **integral Hodge classes lying in `T ⊗ T`**: `φ = 0 ⊕ φ_T` is integral on `H` iff `φ_T(T^∨) ⊂ T`, iff
+     `8 ∣ m, n` (asserted over all `(m, n) mod 8`). So the lattice is `8ℤ[ι]`, with
+     **`½G·G = 64(m′² + n′²)`: flux constant `c = 64`**. These classes are algebraic with integer
+     coefficients: `8·id_T = 8[Δ]₂₂ − 8·id_NS` (and `8 id_NS ∈ NS ⊗ NS` because `8NS^∨ ⊂ NS`), and `8ι` likewise
+     from the graph of `σ`.
+   - (ii) **the `T ⊗ T`-parts of integral Hodge classes of `H ⊗ H`**: `ℤ[ι]`. `id_T` is the `T ⊗ T`-part of
+     the diagonal `Δ`, `ι` that of the graph of `σ` (C), and no more is possible since `φ_T(T) ⊂ T`. Here
+     **`½G·G = m² + n²`: `c = 1`**.
+
+   The index of (i) in (ii) is `64 = |A_T|`: the glue group. **Classes with `½G·G ≤ 24`**: in (i) only
+   `G = 0`; in (ii) `∑_{k≤24} r₂(k) = 69` vectors, with `½G·G ∈ {0, 1, 2, 4, 5, 8, 9, 10, 13, 16, 17, 18, 20}`.
+
+So S41 stage 2c's flux lattice `√c·ℤ[i]` has `c = 64` if a flux must lie in `T ⊗ T`, and `c = 1` for the
+`T ⊗ T`-component of a flux that also has an `NS ⊗ NS`-component. The integral structure of `T ⊗ T` in
+`H⁴(X × X, ℤ)` is therefore settled (no parking needed), given the two `[memory]` inputs of A and the
+Künneth statement.
+
+### Worked example: one glue vector
+`A_T = (ℤ/8)²` is generated by `g₁ = (0, 1/8)`, `g₂ = (1/8, 0)` with `q_T(gᵢ) = 8/64 = 1/8` and
+`b_T(g₁, g₂) = 0`. An anti-isometry sends `g₁` to an element `h₁` of order 8 in `A_NS` with
+`q_NS(h₁) = 15/8 ≡ −1/8 mod 2` (48 of the 64 elements of `A_NS` have order 8). The glue vector `(h₁, g₁)` has
+norm `15/8 + 1/8 ≡ 0 mod 2`; the representative found has norm 6, even, as unimodularity of an even lattice
+requires.
+
+### Physical reading (analogy, with a real constraint)
+In M-theory on `X × X` the four-form flux `G` must satisfy the tadpole condition
+`N_{M2} + ½∫G ∧ G = χ(X × X)/24 = 24²/24 = 24` (Becker–Becker, Sethi–Vafa–Witten `[memory]`), and
+supersymmetry wants `G` primitive of type `(2,2)`. With `c = 64` no non-zero flux fits entirely in
+`T ⊗ T`; a flux with a transcendental component must carry an algebraic (`NS ⊗ NS`) component as well,
+through the glue, and then its `T ⊗ T`-part runs over the 69 vectors of (ii). This is the mechanism by
+which fluxes fix the complex structure on `K3 × K3` (Aspinwall–Kallosh 2005 `[memory]`); the count of
+supersymmetric fluxes needs the `NS ⊗ NS` part and primitivity and was not done.
+
+### Not done in 7
+The full list of primitive `(2,2)` fluxes `G = G_NS + G_T` with `½G·G ≤ 24` (needs a Kähler class and the
+`NS ⊗ NS` part). The integral Hodge conjecture for `X × X` (only the rational one is known, S41).
+
 ## Reusable components
+`scripts/numerics/fermat_glue.py` (stage 7): exact rational linear algebra (`inverse`, `det`, `inertia`
+(Sylvester), `rat_lattice_basis`, `int_lattice_basis`, `smith_divisors`), `disc_group` and `qform`/`bform`
+(discriminant quadratic forms), the search for anti-isometries, `overlattice` (gluing), the action of
+`σ` on the 48 lines and on `NS`.
+
 `scripts/numerics/pham_polyhedron.py` (stage 6(c)): the join complex `μ₄ ∗ μ₄ ∗ μ₄`, boundary matrices,
 `smith_diagonal` (elementary divisors of an integer matrix), `trace_H2` (Hopf trace formula),
 `tanh_sinh` (double-exponential quadrature with accurate endpoint distances), `log_gamma`.
