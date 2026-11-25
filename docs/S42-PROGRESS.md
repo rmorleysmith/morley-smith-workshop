@@ -19,6 +19,7 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 3(b1). Lean: theta inversion with the harmonic polynomial `αⁿ` on `ℤ[i]`: `θ_n(t) = (−i)ⁿ t^{−(n+1)} θ_n(1/t)`; `θ_n = 0` unless `4 ∣ n` | **done 25 Nov 2026** | tau-track/TauTrack/S42/GaussTheta.lean | see git log |
 | 3(b2). Lean: the Mellin transform of `θ_n`: `Λ_n` entire, `Λ_n(n + 1 − s) = (−i)ⁿΛ_n(s)`, `Λ_n = π^{−s}Γ(s)Z_n` for `Re s > n/2 + 1`; `Λ₄(5 − s) = Λ₄(s)` | **done 25 Nov 2026** | tau-track/TauTrack/S42/GaussL.lean | see git log |
 | 3(b3). Lean: `∑ψ(α)²/|α|^{2s} = (1 + 4·2^{−s})·Z₄(s)` for `Re s > 3`; `(1 + 4·2^{−s})Λ₄(s)` entire: the continuation of `L(ψ², s)` | **done 25 Nov 2026** (`L(ψ, s)` itself not done: open problem) | tau-track/TauTrack/S42/GaussPsi.lean | see git log |
+| 3(b4). Lean: continuation and functional equation of `L(ψ, s)` (`η(4z)⁶`, level 16): `θ_ψ` as a coset sum over `α ≡ 1 mod 2` with `α²`, its inversion `t ↔ 1/(16t)`, Mellin transform | **not started** (required by the brief's stage 3(b); blocks the done condition) | | |
 | 3(c). Lean: `Re θ₄(t) > 0` for all `t > 0`, so `Λ₄(σ) > 0` at real `σ`; **`L(ψ², 3) ≠ 0`** (by positivity on the real axis, not by the `3–4–1` inequality) | **done 25 Nov 2026** (the line `Re s = 3` off the real axis is not covered) | tau-track/TauTrack/S42/GaussNonvanishing.lean; scripts/numerics/gauss_theta_positivity.py | see git log |
 | 4. Periods: 42 critical values of six Hecke L-functions of `ℚ(i)` as `r·πᵐ(ϖ/π)^{k−1}`, `r ∈ ℚ`; Kronecker's limit formula and Chowla–Selberg at `z = i`; Deligne's conjecture for `T` stated; gamma factors from Hodge numbers | **done 25 Nov 2026** (script only; no Lean in this stage) | scripts/numerics/lemniscate_periods.py | see git log |
 | 5(a). The Siegel tower of `ℤ[i]` and `ℤ[ρ]`: the degree-two identity, `Φ`, degree three, the Koecher–Maass series `= ζ(2s)ζ(2s − 1)` split by conductor into `ψ_K(f)f^{−2s}ζ_K(2s)` | **done 25 Nov 2026** | scripts/numerics/siegel_tower_gauss.py | see git log |
@@ -2092,8 +2093,10 @@ dimension of the intersection of two standard linear subspaces of a Fermat varie
 around the cycles of two matchings) and an exact rank / inverse modulo `2⁶¹ − 1`.
 
 ## Open problems
-- (stage 3(b3)) The continuation and functional equation of `L(ψ, s)` (`η(4z)⁶`) in Lean: a shifted
-  lattice sum on `2ℤ[i]`; not attempted. `L(χ₄, s)` and `L(ψ², s)` are done.
+- (stage 3(b3), now row 3(b4)) The continuation and functional equation of `L(ψ, s)` (`η(4z)⁶`) in
+  Lean: a shifted lattice sum on `2ℤ[i]`; not attempted yet. `L(χ₄, s)` and `L(ψ², s)` are done. The brief's
+  stage 3(b) asks for it, so the S42 done condition waits on it (or on its parking as a hard lemma after
+  two iterations).
 - (stage 3(c)) `L(ψ², 3 + iτ) ≠ 0` for `τ ≠ 0`: needs the `3–4–1` inequality and a zero-free
   region argument for Hecke L-functions, or upstream (TauCeti `main`,
   `threeFourOne_re_neg_logDeriv_LSeries_nonneg`; riemann-hypothesis, `continuation_ne_zero_of_one_le_re`,
