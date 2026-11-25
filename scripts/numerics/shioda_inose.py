@@ -207,6 +207,12 @@ def omegas_diag(y):
 def hodge_classes(omegas, k):
     """A rational basis of the Hodge classes in Lambda^k Q^{2n}: x has no component of type (a', b') with
     a' != b', i.e. x ^ y = 0 for every y = omega_S ^ conj(omega_T) of complementary type (n-a', n-b')."""
+    basis, rows = hodge_rows(omegas, k)
+    return basis, kernel(rows, len(basis))
+
+
+def hodge_rows(omegas, k):
+    """The rational linear conditions (real and imaginary parts) cutting out the Hodge classes of Lambda^k."""
     n = len(omegas)
     m = 2 * n
     p = k // 2
@@ -231,7 +237,7 @@ def hodge_classes(omegas, k):
                     row.append(sign_merge(B, Bc) * y.get(Bc, ZERO))
                 rows.append([c.re for c in row])
                 rows.append([c.im for c in row])
-    return basis, kernel(rows, len(basis))
+    return basis, rows
 
 
 def as_mv(v, basis):

@@ -26,8 +26,11 @@ later arguments come back to:
   same two cycles, `Δ` and the graph of "multiplication by `i`", one level up.
 - **Shioda–Inose** (stage 5, `[source, S]` with `[Lean]` lattices): `T(X) = T(E_i × E_{4i})`, and
   `(E_i × E_{4i})²` is isogenous to `E_i⁴`, where the four curves give everything.
-- **Weil classes** (stage 6): Hodge classes on an abelian fourfold that products of divisor classes do not
-  reach; the place where "the curves give everything" stops on its own.
+- **Weil classes** (stage 6, `[Lean]` + `[script]`): on a surface the construction gives exactly two
+  combinations of the four curves (`weilRe_eq`, `weilIm_eq`). On `E_i⁴` with `ℚ(i)` of signature `(2, 2)` the
+  Weil classes are products of four-curve classes; along the Weil family the curve classes stop being Hodge,
+  while the Weil classes stay Hodge on every member and no product of divisors reaches them. **This is where the
+  curves stop: not at a point, but under deformation.**
 
 ## Stages
 | Stage | Status | Files | Commit |
@@ -39,7 +42,7 @@ later arguments come back to:
 | 3. Hodge characters of Fermat varieties: Shioda's criterion; linear, join-decomposable, indecomposable, quasi-decomposable, `d ≤ 24`, `n = 2, 4`; first failure of quasi-decomposability at `d = 25` (Aoki's standard characters); the exceptional tuples `ξ₃₃, ξ₄₄, ξ₅₁, ξ₅₂` | **done 25 Nov 2026** | scripts/numerics/fermat_hodge_characters.py; tau-track/TauTrack/S43/FermatHodgeChars.lean | see git log |
 | 4. Cycle classes of linear subspaces by periods: lines and planes in character coordinates; ranks 19/141 (20/142 with `h`); S41's 48 × 48 and S42's 960 × 960 intersection matrices recovered from periods, entry by entry | **done 25 Nov 2026** | scripts/numerics/linear_cycle_periods.py | see git log |
 | 5. Shioda–Inose: `T(X) = T(E_i × E_{4i})` | **done 25 Nov 2026** | `S43/ShiodaInose.lean`, `shioda_inose.py` | see git log |
-| 6. Weil classes on an abelian fourfold | not started | | |
+| 6. Weil classes on an abelian fourfold | **done 25 Nov 2026** | `S43/WeilClasses.lean`, `weil_classes.py` | see git log |
 | 7. Hodge loci at the Fermat point | not started | | |
 | 8. Special cycles and theta series | not started | | |
 | 9. The shape of a proof | not started | | |
@@ -545,6 +548,113 @@ surfaces and tori with complex multiplication are where rational conformal field
 points sit (Gukov–Vafa; Moore) `[memory]`: the arithmetic of `ℤ[i]` is what makes the hidden sector
 computable.
 
+## Stage 6: Weil classes, the first Hodge classes that divisors do not explain (Lean + script, 25 Nov 2026)
+
+`tau-track/TauTrack/S43/WeilClasses.lean`: builds, no `sorry`, axioms `propext, Classical.choice, Quot.sound`.
+`scripts/numerics/weil_classes.py`: standard library, exact, about 3 s, exits 0 (it imports the exterior-algebra
+helpers of `shioda_inose.py`, whose Hodge conditions were factored out as `hodge_rows`).
+
+Search (with stage 0(a)): "Weil class" in Mathlib means Weil divisors (`CartierDivisor/Factorial.lean`); no
+Weil Hodge classes, unitary groups of hermitian forms on lattices, or Hodge groups computed anywhere. TauCeti's
+Mumford–Tate group (a Hopf ideal) is not used: the script computes Lie-algebra invariants directly. Lean for
+the fourfold rank count is not cheap to reach (our Lean has `Λ²` of the Siegel Hodge structure in Plücker
+coordinates, built by hand in S42, but no `Λ⁴`); the surface version of the construction is in Lean.
+
+### Definitions
+- **Complex multiplication by `ℚ(i)`.** A map `M` on the lattice `H₁(A, ℤ)` with `M² = −1` that commutes with
+  the complex structure `J` is an endomorphism "multiplication by `i`" of `A`. Example: on `E_i⁴` (Siegel
+  coordinates of stage 5, `J e_k = e_{4+k}`), pick signs `ε ∈ {±1}⁴` and set `M e_k = ε_k e_{4+k}`,
+  `M e_{4+k} = −ε_k e_k`: multiplication by `i` on factor `k` when `ε_k = 1`, by `−i` when `ε_k = −1`.
+- **Signature.** `M` splits `H₁ ⊗ ℂ` into its eigenspaces `W₊` (eigenvalue `i`) and `W₋`. The signature is
+  `(p, q) = (dim W₊ ∩ H^{1,0}, dim W₊ ∩ H^{0,1})`. In the example `W₊` is spanned by `w_k = e_k − iε_k e_{4+k}`,
+  which is `ω_k ∈ H^{1,0}` when `ε_k = 1` and `ω̄_k ∈ H^{0,1}` when `ε_k = −1`: `p` counts the `+1`s.
+- **Hermitian form.** `H(x, y) = E(x, My) + iE(x, y)` (`E` the symplectic form, `E(e_k, e_{4+k}) = 1`); in the
+  example `H = diag(ε)` on the `ℚ(i)`-basis `e₁, …, e₄`, of signature `(p, q)` as a hermitian form.
+- **Weil class** (Weil 1977 `[source, S]`): the `ℚ(i)`-determinant `w = w₁ ∧ w₂ ∧ w₃ ∧ w₄`, a line `Λ⁴W₊` inside
+  `Λ⁴(H₁ ⊗ ℂ)` defined over `ℚ(i)`; its real and imaginary parts are rational classes. Its Hodge type is `(p, q)`
+  (two `ω`'s and two `ω̄`'s when `p = q = 2`), so it is a Hodge class exactly when the signature is `(2, 2)`.
+- **Abelian fourfold of Weil type**: `ℚ(i)` acting with signature `(2, 2)`. **The Weil family**: all complex
+  structures `gJg⁻¹` with `g` in the unitary group `U(H)` (the maps commuting with `M` and preserving `E`); it
+  is 4-dimensional, the hermitian symmetric domain of `U(2, 2)` (type `I_{2,2}`) `[memory]`.
+- **Hodge group** (special Mumford–Tate group): the smallest group defined over `ℚ` containing the circle
+  `cos θ + J sin θ`. **The Hodge classes are exactly the classes it fixes** `[source, S]` (standard; Deligne,
+  van Geemen). For a connected group, "fixed by the group" is "killed by its Lie algebra", a linear condition.
+  Lattice example: on `Λ²ℚ⁸` the class `θ = Σ_k e_k ∧ e_{4+k}` (the sum of the four axis curves: the
+  polarisation) is killed by every `R` with `RᵀE + ER = 0`.
+- **`𝔲(H)`, `𝔰𝔲(H)`**: the rational `8 × 8` matrices `R` with `RM = MR` and `RᵀE + ER = 0` (dimension 16), and
+  those with also `tr(MR) = 0` (complex trace zero; dimension 15).
+
+### Results
+1. **The surface version** `[Lean]` (`WeilClasses.lean`, on `E_i × E_i` with `M = (i, −i)`, signature `(1, 1)`):
+   `Mc_omega1`, `Mc_omegaBar2`: `W₊ = ℂω₁ ⊕ ℂω̄₂`; `plucker_weil`: `ω₁ ∧ ω̄₂ = (e₁₂ + e₃₄) + i(e₁₄ + e₂₃)`;
+   `weilRe_mem`, `weilIm_mem`: both parts are Hodge; **`weilRe_eq`, `weilIm_eq`: the four curves give them**,
+   `e₁₂ + e₃₄ = [E × 0] + [0 × E] − [Γ_i]`, `e₁₄ + e₂₃ = [Δ] − [E × 0] − [0 × E]`. With `M = (i, i)`
+   (signature `(2, 0)`) the determinant is `Ω₀`, and `omegaI_re_not_mem`, `omegaI_im_not_mem`: its parts are not
+   Hodge. On a surface the Weil classes are divisors, as Lefschetz `(1,1)` requires.
+2. **The signature is where the Hodge circle sits** `[script A]`: `tr(MJ) = −2(p − q)`, so `J ∈ 𝔰𝔲(H)` exactly
+   for `(2, 2)`. Consequence `[hand]`: for signature `(2, 2)` the Hodge group of every member of the family lies
+   in `SU(H)`, so **every `SU(H)`-invariant class is Hodge on every member**.
+3. **The invariants** `[script B]`: `SU(H)`-invariants in `Λ²`, `Λ⁴`, `Λ⁶` have dimensions **1, 3, 1**: `θ`; `θ²`,
+   `Re w`, `Im w`; `θ³`. `U(H)`-invariants: 1, 1, 1. The centre `M` acts on `w` by `4i`: the Weil classes are
+   fixed by `SU(H)` and not by `U(H)`.
+4. **The classes Hodge on every member** `[script C]`: intersecting the Hodge conditions at `J` and at three
+   rational points `g = (1 − X)⁻¹(1 + X)` of `U(H)` (Cayley transforms of `X ∈ 𝔲(H)`), the common Hodge classes go
+   **16 → 6 → 1 → 1** in `H²` and **36 → 11 → 3 → 3** in `H⁴`, and equal the `SU(H)`-invariants. With result 2
+   this is exact: the classes that are Hodge on every member are `ℚθ` in `H²` and `ℚθ² ⊕ ℚRe w ⊕ ℚIm w` in `H⁴`.
+5. **Divisors cannot** `[script D]`: products of the `H²` classes Hodge on every member span `ℚθ²`, one dimension;
+   **the Weil classes are the two dimensions that no product of divisors reaches.** (A very general member has
+   only the classes of result 4 `[source, S]`, since its Hodge group is all of `SU(H)` (Weil; van Geemen).)
+6. **At the CM point the four curves give them** `[script E]`: at `J` itself (`E_i⁴`, `ε = (1, 1, −1, −1)`) the
+   Weil classes are Hodge, lie in the span of products of the 16 four-curve classes of stage 5, and factor
+   explicitly: `w = −(a + ib) ∧ (a′ + ib′)`, where `a + ib`, `a′ + ib′` are the surface Weil classes of result 1
+   on the factor pairs `(1, 3)` and `(2, 4)`.
+7. **Only signature `(2, 2)`** `[script F]`: at `J`, the determinant `w` is Hodge for `(2, 2)` and not for
+   `(4, 0)`, `(3, 1)`, `(1, 3)`, `(0, 4)`.
+
+**The point of the stage, against the key fact.** At the CM point `E_i⁴` the four curves give everything,
+the Weil classes included. Move along the Weil family and the curve classes stop being Hodge (`H²` drops from
+16 to the polarisation alone), but the Weil classes stay Hodge at every point. So a proof must supply cycles
+that **deform with the family**; the four-curve cycles of the special point do not. This is the first place
+where "the curves give everything" stops, and it stops by deformation, not at any single point.
+
+### What the proofs constructed
+- **Weil** (1977) `[source, S]`: defined the classes, showed they are Hodge and, for a very general member, not
+  products of divisors (results 4–5 are the computation behind this).
+- **Schoen** (Compositio 65, 1988) `[source, S]`: algebraicity for `ℚ(i)` with one discriminant (Markman's
+  2025 introduction states "discriminant −1"), and for `ℚ(√−3)` with every discriminant. The title, "Hodge
+  classes on self-products of a variety with an automorphism", names the mechanism `[source, title]`: cycles on
+  a self-product built from an automorphism of order 4 or 3, the same pattern as `Δ_X` and the graph of `σ` on
+  `X × X` in stage 5; the construction itself is not read here.
+- **Markman** (JEMS 2023; arXiv:2112.12815) `[source, S via search summary]`: Weil classes on fourfolds of Weil
+  type with trivial discriminant, every `K`; **Markman 2025** (arXiv:2502.03415, Cor. 1.6.1, `[source, P]`, stage
+  0(b)): all abelian fourfolds, through `K`-secant sheaves on sixfolds whose Chern characters stay Hodge as the
+  sixfold deforms, and Schoen's degeneration. Sheaves are the cycles that deform, which is what result 6 says
+  the curves cannot do.
+- **Which discriminant is ours** (open bookkeeping): `det H = 1`, and signature `(2, 2)` forces `det H > 0`, so in
+  the convention "discriminant = `det H` modulo norms" ours is the trivial class; families containing a product
+  `A × A` have discriminant `(−1)ⁿ = 1` in van Geemen–Rapagnetta's convention (arXiv:2607.18341, `[source, S via
+  search summary]`); Debarre's notes use `(−1)ⁿ det`. So this family is Markman's trivial-discriminant case.
+  **Whether it is also Schoen's "`ℚ(i)`, discriminant −1" case depends on conventions not checked here**; the
+  brief's description "Schoen's case" is not confirmed. Markman 2025 covers every discriminant, so the
+  algebraicity is not in doubt.
+
+### Worked example
+Surface (`E_i × E_i`, `M = (i, −i)`): `ω₁ ∧ ω̄₂ = (e₁ − ie₃) ∧ (e₂ + ie₄) = e₁₂ + ie₁₄ − ie₃₂ + e₃₄
+= (e₁₂ + e₃₄) + i(e₁₄ + e₂₃)`. In the four-curve coordinates `(v₁₂, v₁₃, v₂₄, v₁₄) = (p, q, r, s)`: `e₁₂ + e₃₄` is
+`(1, 0, 0, 0)`, so `x = (0 + 1 − 0)[E × 0] + (0 + 1 − 0)[0 × E] + 0[Δ] − 1[Γ_i]`; `e₁₄ + e₂₃` is `(0, 0, 0, 1)`, so
+`x = −[E × 0] − [0 × E] + [Δ]`.
+Fourfold (`E_i⁴`, `ε = (1, 1, −1, −1)`, 1-based labels): `a = e₁∧e₃ + e₅∧e₇`, `b = e₁∧e₇ + e₃∧e₅` (pair 1, 3),
+`a′ = e₂∧e₄ + e₆∧e₈`, `b′ = e₂∧e₈ + e₄∧e₆` (pair 2, 4); `Re w = −(a∧a′ − b∧b′)`, `Im w = −(a∧b′ + b∧a′)`, against
+`θ² = 2Σ_{k<l} e_k∧e_{4+k}∧e_l∧e_{4+l}`. The Lie algebra kills all three; the centre `M` kills `θ²` and multiplies
+`w` by `4i`.
+
+### Physical reading (analogy)
+The `ℚ(i)` action is a symmetry of the compactification, and the Weil classes are fluxes it protects: they stay
+supersymmetric (Hodge) over the whole moduli space of the family. At the special point `E_i⁴` they are sourced
+by branes wrapped on the four curves, but those branes are not supersymmetric away from the special point. What
+sources the flux everywhere has to be a bound state that moves with the moduli, and Markman's sheaves play that
+role: in string language D-branes are sheaves and their charges are Chern characters `[memory]`.
+
 ## Reusable components
 `tau-track/TauTrack/S43/HodgeConjectureFor.lean` (stage 1): `HodgeConjectureFor`, `IntegralHodgeConjectureFor`,
 `IntegralHodgeConjectureFor.hodgeConjectureFor`, `hodgeConjectureFor_iff_finrank`, `hodgeConjectureFor_of_equiv`.
@@ -564,11 +674,20 @@ the intersection formula in character coordinates.
 `mem_hodgeClasses_N`, `hodgeClassesNEquiv`, `finrank_hodgeClasses_N`, `wedgeZ`, `tN₁`, `tN₂`, `wedgeZ_tN`,
 `perp_hodgeClasses_iff`, `omegaN_eq_T`, `wedgeZ_tN_four`, `wedgeZ_tN_two`. Script `shioda_inose.py`: class `G`
 (exact `ℚ(i)`), `wedge` on multivectors, `hodge_classes(omegas, k)` (rational Hodge classes of `Λ^k` at a
-diagonal Siegel point, any `n`), `signature`, `diagonal_product` (saturation test over `ℤ`); stage 6 reuses them.
+diagonal Siegel point, any `n`), `hodge_rows` (the conditions themselves), `signature`, `diagonal_product`
+(saturation test over `ℤ`).
+`WeilClasses.lean` (stage 6): `Mz`, `Mz_Mz`, `Mz_Jz`, `Mc`, `omegaBar2`, `omegaBar2_eq_star`, `Mc_omega1`,
+`Mc_omegaBar2`, `weilRe`, `weilIm`, `plucker_weil`, `weilRe_mem`, `weilIm_mem`, `weilRe_eq`, `weilIm_eq`,
+`omegaI_re_not_mem`, `omegaI_im_not_mem`, `omegaI_re_im`. Script `weil_classes.py`: `M_eps`, `lie_algebra`
+(`𝔲(H)`, `𝔰𝔲(H)` from linear conditions), `act` (a matrix as a derivation of `Λ^k`), `invariants`, `weil_class`,
+Cayley points of `U(H)`, `inverse`.
 
 ## Open problems
 - (stage 1, optional) Künneth as a functor: identify TauCeti's `HodgeStructure.tensorProduct hodgeT hodgeT`
   with `hodgeTT`, and build the model of `H⁴(X × X)` from `H²(X)`.
+- (stage 6, bookkeeping) Read the discriminant conventions in Schoen (1988) and Markman (arXiv:2502.03415 §1)
+  and decide whether the family `H = diag(1, 1, −1, −1)` over `ℚ(i)` is Schoen's case.
+- (stage 6, optional Lean) `Λ⁴` of the Siegel Hodge structure in Lean, for the rank count 3 of result 4.
 
 ## Sources
 See `docs/S43-NOTES.md` §3 (survey of 25 Nov 2026) and the graded table of stage 0(b) above.

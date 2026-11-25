@@ -3642,3 +3642,18 @@ are the `x` with `x₁₂ = Nx₃₄`, `x₂₃ = Nx₁₄` (rank 4); their `wed
 6. **The complement.** Testing `y` against the Hodge classes `e₁₃`, `e₂₄`, `Ne₁₂ + e₃₄`, `e₁₄ + Ne₂₃` gives
    `y₂₄ = y₁₃ = 0`, `y₁₂ = −Ny₃₄`, `y₂₃ = −Ny₁₄`, i.e. `y = y₃₄t₁ + y₁₄t₂`; conversely `wedgeZ(x, t_k)` vanishes
    on the Hodge equations (`ring`). The Gram matrix and `Ω_N = −(t₁ + it₂)` are coordinate computations.
+
+### S43 stage 6. Weil classes in dimension 2: the signature decides, and the four curves give them (`tau-track/TauTrack/S43/WeilClasses.lean`, 25 Nov 2026)
+
+Statement. With `M = (i, −i)` on `H₁(E_i × E_i) = ℤ⁴` (`e₁ ↦ e₃ ↦ −e₁`, `e₂ ↦ −e₄ ↦ −e₂`; `M² = −1`, `MJ = JM`), the
+`i`-eigenvectors `ω₁ = e₁ − ie₃ ∈ H^{1,0}` and `ω̄₂ = e₂ + ie₄ ∈ H^{0,1}` have `ω₁ ∧ ω̄₂ = (e₁₂ + e₃₄) + i(e₁₄ + e₂₃)`;
+both parts are Hodge classes, equal to `[E × 0] + [0 × E] − [Γ_i]` and `[Δ] − [E × 0] − [0 × E]`; the parts of
+`Ω₀ = ω₁ ∧ ω₂` (signature `(2, 0)`) are not Hodge.
+
+1. **`M`.** `Mz`, `Mc` are given by coordinates; `M² = −1` and `MJ = JM` are coordinate checks (`simp`), and so
+   are the eigenvector equations `Mω₁ = iω₁`, `Mω̄₂ = iω̄₂`; `ω̄₂ = star ω₂`.
+2. **The determinant.** `plucker ω₁ ω̄₂`, coordinate by coordinate (`simp`).
+3. **Hodge.** S42's `mem_hodgeClasses_omegaI`: `x` is Hodge iff `x₁₂ = x₃₄` and `x₁₄ = x₂₃`; both hold by `rfl`.
+4. **The four curves.** Rewrite `[Γ_i]` by `classGraphI_eq`; the identities then hold in each of the six
+   coordinates by `rfl` (the Plücker coordinates of the curves are integers computed by the kernel).
+5. **Signature `(2, 0)`.** `e₁₂ − e₃₄` has `x₁₂ = 1 ≠ −1 = x₃₄`; `e₂₃ − e₁₄` has `x₁₄ = −1 ≠ 1 = x₂₃` (`simp`).

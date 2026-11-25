@@ -86,6 +86,15 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S43 stage 6: Weil classes on abelian fourfolds with `ℚ(i)` of signature `(2, 2)` (25 Nov 2026, `scripts/numerics/weil_classes.py`)
+
+Standard library, exact, about 3 s, asserting; imports helpers from `shioda_inose.py`. Record: `docs/S43-PROGRESS.md`, "Stage 6".
+- `dim 𝔲(H) = 16`, `dim 𝔰𝔲(H) = 15`; `tr(MJ) = −2(p − q)`, so `J ∈ 𝔰𝔲(H)` only for signature `(2, 2)`.
+- `SU(H)`-invariants in `Λ², Λ⁴, Λ⁶`: 1, 3, 1 (`θ`; `θ², Re w, Im w`; `θ³`); `U(H)`-invariants 1, 1, 1; `M` acts on `w` by `4i`.
+- Common Hodge classes at `J` and three Cayley points of `U(H)`: `H²` 16, 6, 1, 1; `H⁴` 36, 11, 3, 3; equal to the `SU(H)`-invariants.
+- Products of `H²` classes common to all members span 1 (`θ²`): the Weil classes are the other 2.
+- At `E_i⁴` (`ε = (1, 1, −1, −1)`): `w = −(a + ib) ∧ (a′ + ib′)`, surface Weil classes from the four curves; `w` Hodge only for `(2, 2)`.
+
 ## S43 stage 5: `E_i × E_{Ni}`, Shioda–Inose, Kummer, and four curves on `E_i⁴` (25 Nov 2026, `scripts/numerics/shioda_inose.py`)
 
 Standard library, exact over `ℚ(i)`, under a second, asserting. Record: `docs/S43-PROGRESS.md`, "Stage 5".
