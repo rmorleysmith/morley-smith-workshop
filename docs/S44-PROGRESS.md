@@ -23,7 +23,10 @@ novelty or progress on the Schottky problem or the Hodge conjecture.
 | 6. What the curve gives | **done 25 Nov 2026** | `curve_classes.py` | see git log |
 | 7. After four | **done 25 Nov 2026** | `genus5_after_four.py`, this file | see git log |
 | 8. Physical reading and synthesis | **done 25 Nov 2026** | this file | see git log |
-| 9. Dictionary additions | not started | | |
+| 9. Dictionary additions | **done 25 Nov 2026** | `docs/DICTIONARY.md` §6 (10 entries) | see git log |
+
+**S44 complete, 25 Nov 2026.** Stages 0–7 verified (2 Lean files in `tau-track/TauTrack/S44/`, no `sorry`, standard
+axioms; the full `lake build` passes, 22,479 jobs; 7 asserting scripts), stages 8–9 done, nothing parked. ROADMAP row S44.
 
 ## Stage 0(a): what exists in Lean (25 Nov 2026)
 

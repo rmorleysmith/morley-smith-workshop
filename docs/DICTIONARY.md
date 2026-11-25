@@ -258,3 +258,62 @@ The Hodge conjecture implies it in characteristic 0 (that inverse is a Hodge cla
 general abelian varieties `[source, S]`) and true in degree 2 (Lefschetz). *Example:*
 `IntegralHodgeConjectureFor hodgeI 1` `[Lean: Subtori.lean]`; on `E_i⁴` the four curves on pairs of factors span
 all integral Hodge classes of `H₂` and `H₄` (elementary divisors all 1) `[script: shioda_inose.py]`.
+
+## 6. Curves, Jacobians and the Schottky problem (S44 stage 9, 25 Nov 2026)
+
+Tags as in `docs/S44-PROGRESS.md`.
+
+**Jacobian** (old: "the torus of the periods"). For a curve `C` of genus `g`, `J(C) = ℂ^g/(ℤ^g + Zℤ^g)` with `Z` its period
+matrix: a principally polarised abelian variety of dimension `g`, and `H₁(J(C)) = H₁(C)`. *Example:* the hyperelliptic
+curve `y² = x·h(x²)` of S44 stage 5 has a Jacobian carrying `ℚ(i)` with signature `(2, 2)` and `det H = 1`
+`[script: weil_jacobian.py]`.
+
+**Period matrix** (Riemann; old: "the periods of the abelian integrals"). Choose loops `a₁, …, a_g, b₁, …, b_g` with
+`a_k·b_l = δ_{kl}` and holomorphic forms with `∫_{a_k}ω_j = δ_{jk}`; then `Z_{jk} = ∫_{b_k}ω_j` is symmetric with `Im Z > 0`
+(Riemann's bilinear relations), a point of `ℍ_g`. *Example:* for a genus-4 hyperelliptic curve the intersection signs
+are fixed by the first relation (only 2 of 128 sign patterns pass) and `Z = Zᵀ` to `10⁻¹²` `[script:
+genus4_jacobian.py]`; `dim ℍ_g = g(g + 1)/2` `[Lean: S44/DimensionCount.lean]`.
+
+**Torelli theorem** (old: "the curve is its periods"). A curve is determined by its Jacobian with its polarisation
+`[memory]`; the Torelli map `M_g → A_g` is injective on points, and an immersion away from the hyperelliptic curves
+(Oort–Steenbrink `[memory]`). *Example:* the Torelli criterion for automorphisms of order 4 (Howe, citing Milne)
+`[source, P]`, used in S44 stage 5; the second-order vanishing of the Schottky form at hyperelliptic Jacobians
+`[script: genus4_jacobian.py]` is consistent with the failure of immersion there (source open).
+
+**Schottky problem** (old: "which periods come from curves?"). Describe the image of the Torelli map. Up to genus 3
+Jacobians fill `A_g`: the defect `(g − 2)(g − 3)/2` is `0` `[Lean: schottkyDefect_eq_zero_iff]`. In genus 4 they form a
+hypersurface, cut out by the Schottky form (Igusa `[source, S]`). In general the problem was solved by Shiota (KP
+equation) and Krichever (trisecants) `[memory]`.
+
+**Schottky form** (old: "Schottky's invariant"). `J = Θ⁽⁴⁾_{E₈⊕E₈} − Θ⁽⁴⁾_{D₁₆⁺}`, a cusp form of weight 8 in degree 4,
+equal up to a factor to Igusa's polynomial in theta constants. *Example:* `|J|/|f₄²| ≤ 2.8·10⁻¹⁴` in genus `≤ 3`, `10⁻²`
+at coupled genus-4 points, `5·10⁻¹⁶` on Jacobians `[script: schottky_theta.py, genus4_jacobian.py]`; `J = 0` at every
+product of four elliptic curves, in particular `E_i⁴` `[Lean: S44/ProductPrinciple.lean]`; its genus-5 analogue
+vanishes on the curves only along the trigonal divisor (Grushevsky–Salvati Manni `[source, P]`).
+
+**Theta constant with characteristic** (old: "theta-null"). `θ[a, b](Z) = Σ_n exp(πi(n + a/2)ᵀZ(n + a/2) + πi(n + a/2)·b)`,
+`a, b ∈ {0, 1}^g`; even when `a·b` is even (`2^{g−1}(2^g + 1)` of them: 3, 10, 36, 136, 528). *Example:*
+`Θ_{E₈} = 2^{−g}Σθ⁸` and `Θ_{D₁₆⁺} = 2^{−g}Σθ¹⁶` (checked exactly in genus 1 and against the lattice in genus 2)
+`[script: schottky_theta.py]`.
+
+**Hyperelliptic curve** (old: "a curve `y² = f(x)`"). A double cover of the line; genus `g` when `f` has degree `2g + 1`
+or `2g + 2`. On its Jacobian exactly `2^{g−1}(2^g + 1) − C(2g + 1, g)` even theta constants vanish (Thomae `[memory]`).
+*Example:* 10 of 136 in genus 4, 66 of 528 in genus 5 `[script: genus4_jacobian.py, genus5_after_four.py]`.
+
+**Trigonal curve** (old: "a curve with a `g¹₃`"). A curve with a map of degree 3 to the line. In genus 5 the trigonal
+curves form a divisor of `M₅` (the Brill–Noether divisor), and **it is exactly where the genus-5 Schottky-type form
+vanishes among curves** (Grushevsky–Salvati Manni, Cor. 17 `[source, P]`). *Example:* hyperelliptic curves are in its
+closure, and `J⁽⁵⁾ = 1.6·10⁻¹⁵` on one `[script: genus5_after_four.py]`.
+
+**Even unimodular lattice** (old: "a positive form of determinant 1 with even norms"). A lattice with `L = L∨` and
+`v·v ∈ 2ℤ`; positive definite ones exist exactly in ranks divisible by 8. In rank 16 there are two, `E₈ ⊕ E₈` and `D₁₆⁺`,
+with equal theta series in degrees 1–3 and different ones in degree 4. *Example:* TauCeti proves both have degree-1
+theta series `E₄²` and are not isometric `[Lean, TauCeti: RankSixteen.lean]`; S42 5(c) counts their root tuples
+`[script: e8e8_d16.py]`; adding a hyperbolic plane makes them isomorphic (`E₈ ⊕ E₈ ⊕ U ≅ D₁₆⁺ ⊕ U`) `[memory]`.
+
+**Mumford's fourfolds** (old: "abelian fourfolds not of Weil type with exceptional Hodge group"). Simple abelian
+fourfolds with `End = ℤ` whose Hodge group is a form of `SL₂³` instead of `Sp₈` (Mumford 1969 `[memory]`). Their
+symmetry is not detected by endomorphisms, but in dimension `≤ 5` every Hodge ring is generated by divisors and Weil
+classes on quotients (Moonen–Zarhin `[source, P]`), so they have no exceptional classes in their own cohomology. *Our
+objects:* the contrast with S43 stage 6, where the Hodge group `SU(H)` is smaller than the Lefschetz group `U(H)` and
+the Weil classes fill the gap.
