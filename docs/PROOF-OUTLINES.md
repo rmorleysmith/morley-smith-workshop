@@ -3773,3 +3773,16 @@ Statement. `¬ IsLocalMin sys τ` for every `τ ∈ ℍ`; `IsLocalMax sys τ ↔
 5. **Maximum.** A local maximum at a non-corner of `𝒟` contradicts step 4
    (`Frequently.and_eventually`). At a corner `|w| = 1`, `|Re w| = 1/2`, so `Im w = √3/2`, `sys = 2/√3`, and stage
    2's equality case gives the orbit of ρ. Conversely ρ is a local maximum (stage 3), and step 1 transports it.
+
+### S45 stage 5(a). The squeeze: `sys → 0` at the cusp, `sys = 2π/log(1/|q|)` (`tau-track/TauTrack/S44/Systole/Squeeze.lean`, 25 Nov 2026)
+
+Statement. `sys τ ≤ 1/Im τ`; `sys → 0` along `atImInfty`; `sys(i eˢ) → 0`; with `g • τ ∈ 𝒟`,
+`sys τ < ε ↔ 1/ε < Im(g • τ)`; on `𝒟`, `sys τ = −2π/log|e^{2πiτ}|`.
+
+1. **Bound.** The vector `(1, 0)` has `lengthSq = 1/Im τ`.
+2. **Limit.** `Im → ∞` along `atImInfty` (`tendsto_comap`, as `atImInfty = comap im atTop`), so `1/Im → 0`
+   (`tendsto_inv_atTop_zero`); squeeze between `0 ≤ sys ≤ 1/Im`.
+3. **Geodesic.** `sys(up s) = e^{−|s|} = e^{−s}` for `s ≥ 0` (stage 3); `Real.tendsto_exp_neg_atTop_nhds_zero`.
+4. **Iff.** `sys τ = 1/Im(g • τ)` (stage 1) and `inv_lt_comm₀`.
+5. **q-formula.** `|e^{2πiτ}| = e^{Re(2πiτ)} = e^{−2π Im τ}` (`Complex.norm_exp`), so `log|q| = −2π Im τ`
+   (`Real.log_exp`), and `1/Im τ = −2π/log|q|`.

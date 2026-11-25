@@ -86,6 +86,19 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S45 stage 5(a): the squeeze in genus 1, the Tate curve (25 Nov 2026, `scripts/numerics/systole_squeeze.py`)
+
+Standard library (`decimal` for 60-digit checks), 0.1 seconds, asserting.
+- `sys = 2π/log(1/|q|)` on the fundamental domain (300 points, `10⁻¹²`); `sys(iy) = 1/y` for `y = 10, 100, 1000`.
+- Tate curve `y² + xy = x³ + a₄x + a₆`: discriminant `= q∏(1 − qⁿ)²⁴`, to `10⁻⁴⁰` (60 digits, 6 real `q`) and, in
+  floats, to `10⁻¹³` times the size of the cancelling terms (12 real and complex `q`). A first run with a plain
+  relative tolerance `10⁻¹²` failed at `q = 0.2` (relative error `10⁻⁸`, cancellation). `Δ/q → 1`: one node.
+  `(j − 1/q − 744)/q = 196884` to within 1 at `q = 10⁻⁸` (a first, wrong tolerance on `jq` failed and is corrected).
+- At `q = 0`: `y² + xy = x³` has exactly one singular point, `(0, 0)`, with Hessian `[[0, 1], [1, 2]]`, determinant
+  `−1`: a node, tangents `y = 0`, `y = −x` (exact).
+- Monodromy `τ ↦ τ + 1` = the transvection about the pinched cycle `[1]`; other primitive cycles have squared
+  length `≥ y`.
+
 ## S45 stage 4: the critical points, upstairs and on the modular curve (25 Nov 2026, `scripts/numerics/systole_critical.py`)
 
 Standard library, about 90 seconds, asserting. Sign changes of `sys − sys(p)` on small hyperbolic circles about `p`

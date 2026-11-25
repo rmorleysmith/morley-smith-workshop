@@ -35,8 +35,9 @@ pinching that produces products and the cusp, seen in its simplest case.
 | 1 | `sys = 1/Im τ` on the fundamental domain; invariance (Lean) | done 25 Nov 2026 | `f0a0289` |
 | 2 | The maximum at ρ, `γ₂ = 2/√3` (Lean) | done 25 Nov 2026 | `db0caf4` |
 | 3 | The saddle at i (Lean + script) | done 25 Nov 2026 | `ab8606c` |
-| 4 | No other critical points (Lean + script) | done 25 Nov 2026 | this commit |
-| 5 | The squeeze to the cusp | next | |
+| 4 | No other critical points (Lean + script) | done 25 Nov 2026 | `780cf98` |
+| 5(a) | The squeeze in genus 1: `sys → 0`, the q-formula, the Tate curve's node (Lean + script) | done 25 Nov 2026 | this commit |
+| 5(b) | Higher genus: block sums (the split), the Φ operator (Lean + script) | next | |
 | 6 | Genus 2 and beyond (statements) | pending | |
 | 7 | Dictionary and outlines | pending | |
 
@@ -59,6 +60,8 @@ pinching that produces products and the cusp, seen in its simplest case.
 | `Hess ℓ = ℓ·g`; tying gradients, rank 1 at i and 2 at ρ; both geodesics at distance `|s|` from i | `systole_saddle.py` | `scripts/numerics/` | `[script]` |
 | No local minimum anywhere; local maximum exactly on the orbit of ρ; extrema are `SL(2, ℤ)`-invariant | `not_isLocalMin_sys`, `isLocalMax_sys_iff`, `frequently_lt_sys`, `isLocalMax_smul_iff`, `isLocalMin_smul_iff` | `TauTrack/S44/Systole/Extrema.lean` | `[Lean]` |
 | Regular everywhere except i (saddle) and ρ (max) upstairs; on the modular curve i is regular; orbifold count `5/6`, coarse count `2` | `systole_critical.py` | `scripts/numerics/` | `[script]` |
+| `sys ≤ 1/Im`; `sys → 0` at the cusp (`atImInfty`) and along `i eˢ`; small systole iff near the cusp; `sys = 2π/log(1/|q|)` on `𝒟` | `sys_le_inv_im`, `tendsto_sys_atImInfty`, `tendsto_sys_up`, `sys_lt_iff`, `sys_eq_neg_two_pi_div_log_norm_q` | `TauTrack/S44/Systole/Squeeze.lean` | `[Lean]` |
+| Tate curve: discriminant `= Δ(q)`, order 1 at `q = 0`; the `q = 0` fibre `y² + xy = x³` has one node, found by its Hessian; monodromy = transvection about the pinched cycle | `systole_squeeze.py` | `scripts/numerics/` | `[script]` |
 
 ## Open problems
 
@@ -460,3 +463,69 @@ whenever `Z_B` has genus `≤ 3`. So `J/f₄²` is unchanged by gluing on a bloc
 throwaway runs (random period matrices, not Jacobians) showed this at genus 4, 5, 6, to relative error
 `1.6·10⁻¹³`. Block sums are the separating-pinch boundary: this is S45 stage 5's "separating pinch gives product
 Jacobians" in its exact form, and the theta-series counterpart of Chen's product rule for `sys_T`.
+
+## Stage 5(a): the squeeze in genus 1 (25 Nov 2026)
+
+**Definitions.**
+- *The cusp.* The one point added to the modular curve at `Im τ = ∞` (Mathlib's filter `atImInfty`). Every
+  downward path of the systole ends there (stage 4).
+- *Tate parameter* (the nome) `q = e^{2πiτ}`. It is invariant under `τ ↦ τ + 1`, and `|q| = e^{−2π Im τ} → 0` at
+  the cusp. Near the cusp, `q` is the coordinate on the compactified modular curve, and the cusp is `q = 0`.
+- *Tate curve.* The family `E_q : y² + xy = x³ + a₄(q)x + a₆(q)` with
+  - `a₄ = −5 s₃`, `a₆ = −(5 s₃ + 7 s₅)/12`, where `s_k = Σ nᵏqⁿ/(1 − qⁿ)`.
+
+  For `0 < |q| < 1` it is the elliptic curve `ℂ/(ℤ + ℤτ)`, written algebraically. At `q = 0` it becomes
+  `y² + xy = x³`, a cubic with a *node* (stage 0(b), Silverman Ch. V, `[source, S]`).
+- *Node* (ordinary double point). A singular point where the curve looks like `uv = 0`: two smooth branches
+  crossing with distinct tangents. By the Hessian criterion (TauCeti's `RingTheory/Node/Hessian.lean`, `[Lean]`
+  in TauCeti), a singular point of `F = 0` is a node exactly when the Hessian of `F` there is non-degenerate.
+- *Vanishing cycle.* The loop on the smooth curves that shrinks to the node as `q → 0`. *Monodromy*: the effect on
+  loops of going once round `q = 0`.
+
+**Result.**
+- `[Lean]` (`TauTrack/S44/Systole/Squeeze.lean`, no `sorry`, standard axioms only):
+  - `tendsto_sys_atImInfty`: **`sys → 0` at the cusp.**
+  - `sys_lt_iff`: **small systole means close to the cusp, and only that.** `sys τ < ε` iff the representative
+    in `𝒟` has `Im > 1/ε`, and the infimum `0` is never attained (`sys_pos`).
+  - `sys_eq_neg_two_pi_div_log_norm_q`: on `𝒟`, **`sys = 2π / log(1/|q|)`**.
+- `[script]` (`systole_squeeze.py`):
+  - The Tate curve's discriminant is `Δ(q) = q∏(1 − qⁿ)²⁴` (60-digit agreement). It vanishes to order exactly 1
+    at `q = 0`, a single node.
+  - At `q = 0` the only singular point of `y² + xy = x³` is `(0, 0)`, where the **Hessian is `[[0, 1], [1, 2]]`,
+    determinant `−1`**: non-degenerate, so a node, with branches `y = 0` and `y = −x`.
+  - The monodromy `τ ↦ τ + 1` acts on loops as the transvection about the cycle `[1]` (Picard–Lefschetz, in one
+    sign convention). That cycle is exactly the one the systole measures, the one being pinched.
+
+**Worked example.** At `τ = 10i`:
+- the torus is a `1 × 10` rectangle;
+- rescaled to area 1, its short circle has squared length `sys = 1/10`;
+- `|q| = e^{−20π} ≈ 2·10⁻²⁸`, and `2π/log(1/|q|) = 2π/(20π) = 1/10` ✓.
+
+At `τ = 1000i`, `sys = 0.001` while `|q| = e^{−2000π}`, far below anything a double can hold. The torus is
+already, to every practical precision, the nodal cubic, yet its systole is still `10⁻³`. Pinching in `q` is
+exponentially faster than pinching in length.
+
+**Reading.** This is the owner's sentence in its genus-1 form: *the Hessian shows the singularity as a nodal
+curve.* The degenerate member of the family has a singular point. The Hessian of its equation there is
+non-degenerate, which is what makes the singular point a node (two branches, tangents `y = 0` and `y = −x`).
+The loop that collapses into it is the shortest closed geodesic of the torus, whose length is the systole. The
+analytic description (systole `→ 0`, a short geodesic pinched) and the algebraic one (Hessian non-degenerate at
+the singular point) describe the same degeneration.
+
+*Physical reading* (an analogy) `[memory]`: in string theory a torus worldsheet pinching along a cycle is the
+infrared limit of the one-loop amplitude, a particle running round a long thin tube. The parameter `q` is the
+Boltzmann-like weight `e^{−2π t}` of that long propagation.
+
+**Motif line.** Boundary row: this is the non-separating pinch, the only kind in genus 1. In genus `g` the same
+pinch sends one diagonal entry `Z_gg → i∞`, the Φ operator (stage 5(b)). **Four-curve key fact / the split:** a
+separating pinch does not occur in genus 1. In genus 2 and up it produces block sums, the products where
+theta sees only the blocks (stage 5(b)).
+
+**Search record (Lean).** Mathlib: `UpperHalfPlane.atImInfty` (`comap im atTop`), `tendsto_comap`,
+`tendsto_inv_atTop_zero`, `tendsto_of_tendsto_of_tendsto_of_le_of_le`, `Real.tendsto_exp_neg_atTop_nhds_zero`,
+`inv_lt_comm₀`, `Complex.norm_exp`, `Real.log_exp`. Built first time. Script failures fixed and recorded in the
+script's docstring and in `docs/NUMERICS.md`:
+- a floating-point cancellation in the discriminant at `q = 0.2`;
+- a wrong tolerance on `jq`.
+
+Full `lake build` passes (22 491 jobs).
