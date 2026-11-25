@@ -86,6 +86,19 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S42 stage 2: zeros of the Epstein zeta function of `x² + 5y²` (25 Nov 2026, `scripts/numerics/epstein_offline_zeros.py`)
+
+Standard library, double precision, about 27 seconds, asserting. Record: `docs/S42-PROGRESS.md`,
+"Stage 2". `Z = A + B`, `A = ζ·L(χ₋₂₀)`, `B = L(χ₋₄)·L(χ₅)`. Method: Euler–Maclaurin for
+`∑(20m + r)^{−s}`; Hardy functions on the line (step 0.005); argument principle on
+`[−1, 2] × [0.05, 100]` (step 0.004, largest phase step 0.08); Newton's method and circles of winding
+number 1 for the zeros off the line.
+- Zeros in the box: `A` 105, `B` 104, `Z` 105. On the line: 105, 104, 79.
+- `Z` has 26 zeros off the line (13 pairs `s`, `1 − s̄`), none with `Re s ≥ 1`. First:
+  `0.9329696975 + 15.6682495313i` (mpmath, 30 digits: `0.93296969748541410476 + 15.668249531278472362i`),
+  where `A = −B = 0.151124 + 0.921092i`.
+- Functional equation of `Z` checked to `6·10⁻¹³` at five points.
+
 ## S42 stage 1(a): class groups of forms (25 Nov 2026, `scripts/numerics/epstein_class_group.py`)
 
 Standard library, under a second, asserting. Record: `docs/S42-PROGRESS.md`, "Stage 1(a)".

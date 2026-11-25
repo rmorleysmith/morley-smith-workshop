@@ -14,7 +14,7 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 1(a). Ideal classes as lattices: reduced forms, class numbers, `ζ_K` as a sum over classes, genus characters, `D = −23, −31, −59` | **done 25 Nov 2026** | scripts/numerics/epstein_class_group.py | see git log |
 | 1(b). Lean: every lattice of the plane is similar to its dual; `Λ_L(1 − s) = covol(L)^{2s−1}Λ_L(s)`; ideal lattices | **done 25 Nov 2026** | tau-track/TauTrack/S42/PlanarEpstein.lean | see git log |
 | 1(c). Lean: the partial zeta function of a class = `N(J)^s/w ·` Epstein zeta of the ideal lattice; `ζ_K` and `L(s, χ)` as sums over classes; functional equation and residue of `L(s, χ)` | **done 25 Nov 2026** (the `D = −20` instance is script only) | tau-track/TauTrack/S42/ClassZeta.lean; part F of scripts/numerics/epstein_class_group.py | see git log |
-| 2. Symmetry is not stability: zeros of `Z_{x²+5y²}` off the line | not started | | |
+| 2. Symmetry is not stability: zeros of `Z_{x²+5y²}` off the line | **done 25 Nov 2026** | scripts/numerics/epstein_offline_zeros.py | see git log |
 | 3. Harmonic twists; continuation of `L(ψ, s)`, `L(ψ², s)`; `L(ψ², 3) ≠ 0` | not started | | |
 | 4. Periods: `ϖ`, Kronecker limit, critical values | not started | | |
 | 5. The Siegel tower of `𝒪_K` | not started | | |
@@ -396,7 +396,97 @@ genus theorem; TauCeti `main` has `BinaryQuadraticForm/GenusCharacter`, not at o
 script. That the continuation of `L(s, χ)`, `χ ≠ 1`, extends holomorphically across `s = 1` (only the
 vanishing of the residue is proved). Non-vanishing of `L(1, χ)`.
 
+## Stage 2: symmetry is not stability (script, 25 Nov 2026)
+
+`scripts/numerics/epstein_offline_zeros.py`, standard library, double precision, about 27 seconds,
+exits 0. Everything in "Results" is `[script]`: floating point with stated margins, not interval
+arithmetic.
+
+### Definitions
+
+- `Z(s) = ∑′(x² + 5y²)^{−s}` is the Epstein zeta function of the principal form of discriminant
+  `−20`, continued to `ℂ ∖ {1}` (stage 1). By stage 1(a), result C,
+  **`Z = A + B`** with `A(s) = ζ(s)L(s, χ₋₂₀) = ζ_{ℚ(√−5)}(s)` and `B(s) = L(s, χ₋₄)L(s, χ₅)`.
+  The other form gives `A − B`.
+- An **Euler product** is a factorisation `∏_p (local factor at p)`, the analytic form of a
+  multiplicative coefficient sequence. `A` and `B` have one. `Z` does not: `r_{x²+5y²}` is not
+  multiplicative (`r(3)·r(7) = 0 ≠ 8 = r(21)`, stage 1(a)).
+- **Symmetry**: the functional equation. For `F ∈ {A, B, Z}`, `ξ_F(s) = (√5/π)^s Γ(s)F(s)` satisfies
+  `ξ_F(1 − s) = ξ_F(s)`. All three have the same one. (Stages 1(b), 1(c) prove it `[Lean]` for the
+  lattice of any ideal and for any class group character of any imaginary quadratic field; the field
+  `ℚ(√−5)` itself is not instantiated in Lean. The script checks it numerically for `Z`.)
+- **Stability**, in the sense used here: all zeros in the strip `0 < Re s < 1` lie on the
+  **critical line** `Re s = 1/2`.
+- The **Hardy function** of `F` is `H_F(t) = e^{iθ(t)}F(1/2 + it)`, `θ(t) = Im log Γ(1/2 + it) +
+  t·log(√5/π)`. The functional equation makes it real, so zeros on the line are sign changes.
+- The **argument principle**: the number of zeros of `F` inside a closed curve (no poles inside) is
+  the number of times `F` winds around 0 along the curve.
+
+### Results (box `−1 ≤ Re s ≤ 2`, `0.05 ≤ Im s ≤ 100`)
+
+| Function | Zeros in the box (argument principle) | Sign changes on the line | Off the line |
+|---|---|---|---|
+| `A = ζ·L(χ₋₂₀)` | 105 | 105 | 0 |
+| `B = L(χ₋₄)·L(χ₅)` | 104 | 104 | 0 |
+| `Z = A + B` | 105 | 79 | **26** |
+
+1. Both summands have every zero on the line; their sum has 26 of 105 off it: 13 zeros with
+   `Re s > 1/2` and their mirror images `1 − s̄`. The proportion on the line up to height 100 is
+   `79/105 = 0.752`.
+2. Each of the 13 is enclosed by a circle (radius ≤ 0.02, and at most a quarter of its distance to
+   the line) on which `Z` winds once around 0, with the smallest `|Z|` on 48 sample points at least
+   6.9 times the largest jump between neighbours.
+3. The 13 zeros with `Re s > 1/2`:
+   `0.932970 + 15.668250i`, `0.937667 + 29.983395i`, `0.696927 + 36.374064i`, `0.823187 + 44.000113i`,
+   `0.634908 + 46.758409i`, `0.597437 + 52.743266i`, `0.811172 + 58.507737i`, `0.799778 + 61.140256i`,
+   `0.724850 + 64.991945i`, `0.845467 + 75.340005i`, `0.807718 + 79.419545i`, `0.907993 + 89.559828i`,
+   `0.850281 + 96.107171i`.
+4. No zero of `Z` with `Re s ≥ 1` in this range; the largest real part is `0.937667`.
+
+Checks of the evaluator (Euler–Maclaurin for the twenty series `∑(20m + r)^{−s}`): `ζ(2)`, Catalan's
+constant, the first zero of `ζ`, the Dirichlet series of `Z` at `Re s = 4`, and the functional
+equation of `Z` at five points of the strip to `6·10⁻¹³`. Independent check, outside the script
+(mpmath 1.3.0, 30 digits): the first zero is `0.93296969748541410476 + 15.668249531278472362i`.
+
+### Statements from the literature
+
+- **The summands.** The Riemann hypothesis for `ζ` and for Dirichlet L-functions: formal proof by
+  Alpöge, certified by the Lean FRO and the Mathlib Initiative on 21 Nov 2026 (statement and proof;
+  no human-readable account yet). It covers `ζ`, `χ₋₄`, `χ₅`, `χ₋₂₀`, hence `A` and `B`. `[source,
+  PRIMARY]` The table above agrees with it up to height 100.
+- **Davenport–Heilbronn (1936)**: the Epstein zeta function of a positive definite binary form of
+  fundamental discriminant with class number > 1 has infinitely many zeros in `Re s > 1`.
+  `[source, SECONDARY]` None of them lies below height 100 for `x² + 5y²` (result 4).
+- **Bombieri–Hejhal (1995)**: for a real linear combination of L-functions with Euler products and a
+  common functional equation, assuming GRH for each and a spacing hypothesis on their zeros,
+  asymptotically all zeros lie on the critical line. `[source, SECONDARY]` At height 100 the
+  proportion is 0.752; the script does not test the asymptotic statement.
+
+### Worked example: the first zero off the line
+
+At `s₀ = 0.932970 + 15.668250i`: `A(s₀) = 0.151124 + 0.921092i` and `B(s₀) = −0.151124 − 0.921092i`.
+Neither factor is near zero (`|A| = |B| = 0.933`); they are equal and opposite. A zero of `Z` off the
+line is a point of exact cancellation between the two Euler products, and `1 − s̄₀ =
+0.067030 + 15.668250i` is another.
+
+### Physical reading (analogy)
+
+`A` and `B` are two signals, each with all its nodes on one line. They have the same symmetry, so
+their sum has it too, but a sum of two tuned signals interferes: where `A = −B` away from the line,
+a node appears off it. In the torus picture, a single torus (`x² + 5y²`, or `2x² + 2xy + 3y²`) is a
+mixture `A ± B`; only the combinations over the class group (`A`, the sum; `B`, the difference) are
+pure, in the sense of having an Euler product.
+
+### Not done in stage 2
+Interval arithmetic. Heights above 100, where the Davenport–Heilbronn zeros with `Re s > 1` and the
+Bombieri–Hejhal proportion would be seen. The same experiment for `D = −23`, where the summands are
+not Dirichlet L-functions and GRH is a hypothesis.
+
 ## Reusable components
+`scripts/numerics/epstein_offline_zeros.py` (stage 2): `classes(s)` (Euler–Maclaurin for
+`∑(20m + r)^{−s}`, complex `s`), `parts(s)` (`ζ`, `L(χ₋₂₀)`, `L(χ₋₄)`, `L(χ₅)`), `loggamma` (complex),
+`rectangle`, `windings` (argument principle for several functions along one polygon), `newton`.
+
 `tau-track/TauTrack/S42/ClassZeta.lean` (stage 1(c)): `card_infinitePlace`, `norm_ne_zero_iff`,
 `fundamentalCone_eq`, `idealSetEquivNonzero`, `tsum_idealSet_eq_epsteinZeta`; `partialZeta`,
 `partialZeta_eq_LSeries`, `differentiableAt_partialZeta`, `covolume_idealLattice_mk0`,
