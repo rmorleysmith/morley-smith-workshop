@@ -3727,3 +3727,26 @@ Statement. `sys τ ≤ 2/√3` on ℍ, with equality iff `g • τ = ρ` for som
 4. **Hermite.** Put `τ = (b + i√D)/a`, `D = ac − b²`. Then `|m + nτ|²/Im τ = (am² + 2bmn + cn²)/√D` (rewrite
    `(n√D/a)² = n²D/a²`, clear denominators, `ring`). Apply steps 1 and 3.
 5. **Sharpness.** `(2/√3)√(3/4) = 1`, and `m² − mn + n² ≥ m² − |mn| + n² ≥ 1` (stage 1's integer lemma).
+
+### S45 stage 3. The saddle at i, the maximum at ρ, and the ties (`tau-track/TauTrack/S44/Systole/Saddle.lean`, 25 Nov 2026)
+
+Statement. `sys (t i) = min t (1/t)` for `t > 0`; along `up s = i eˢ`, `sys = e^{−|s|}`; along
+`arc s = tanh s + i sech s`, `sys = cosh s` while `2|sinh s| ≤ cosh s`. Hence `i` is neither a local maximum nor
+a local minimum, and `ρ` is a local maximum. Shortest vectors: exactly `±1, ±i` at `i`; exactly `±1, ±ρ, ±(1 + ρ)`
+at `ρ`; only `±1` in the interior of `𝒟`; exactly `±1, ±τ` on the open arc.
+
+1. **Imaginary axis.** `(0, 1)` gives `t` and `(1, 0)` gives `1/t`, so `sys ≤ min`. Conversely, if `n ≠ 0` then
+   `(m² + n²t²)/t ≥ n²t ≥ t`; if `n = 0` then `m² ≥ 1` and `m²/t ≥ 1/t`. With `t = eˢ`, the minimum of `eˢ` and
+   `e^{−s}` is `e^{−|s|}` (two cases on the sign of `s`).
+2. **Arc.** `|arc s|² = (sinh² s + 1)/cosh² s = 1` (`cosh² − sinh² = 1`); `2|sinh s| ≤ cosh s` is `|Re| ≤ 1/2`, so
+   `arc s ∈ 𝒟` and stage 1 gives `sys = 1/Im = cosh s`.
+3. **Not a local maximum.** Suppose `sys ≤ sys i = 1` near `i`. Composing with the continuous `arc`
+   (`Continuous.upperHalfPlaneMk`) and `arc 0 = i`, `cosh s ≤ 1` for `s` near 0, where also `2|sinh s| < cosh s`
+   (`ContinuousAt.eventually_lt`). `Real.one_lt_cosh` then forces `s = 0` on a neighbourhood of 0: impossible
+   (take `s = ε/2`).
+4. **Not a local minimum.** Likewise along `up`: `1 ≤ e^{−|s|}` forces `|s| = 0` near 0.
+5. **ρ.** `sys ≤ 2/√3 = sys ρ` everywhere (stage 2).
+6. **Ties.** At `i`, `ℓ = m² + n²`; at `ρ`, `ℓ = (2/√3)(m² − mn + n²)` (`linear_combination` with `√3² = 3`).
+   `m² + n² = 1` and `m² − mn + n² = 1` bound `|m|, |n| ≤ 1` (using `4(m² − mn + n²) = (2m − n)² + 3n²`), then
+   `interval_cases`. In the interior of `𝒟`, `n ≠ 0` makes `|m + nτ|² > m² − |mn| + n² ≥ 1` strict (from
+   `|τ| > 1`); on the open arc, `mn ≠ 0` makes `2mn Re τ > −|mn|` strict (from `|Re τ| < 1/2`).

@@ -18,9 +18,9 @@ pinching that produces products and the cusp, seen in its simplest case.
 | 0(a) | Library scan (Mathlib, TauCeti) | done 25 Nov 2026 | `bee0fea` |
 | 0(b) | Sources read and graded | done 25 Nov 2026 | `a0deb10` |
 | 1 | `sys = 1/Im τ` on the fundamental domain; invariance (Lean) | done 25 Nov 2026 | `f0a0289` |
-| 2 | The maximum at ρ, `γ₂ = 2/√3` (Lean) | done 25 Nov 2026 | this commit |
-| 3 | The saddle at i (Lean) | next | |
-| 4 | No other critical points | pending | |
+| 2 | The maximum at ρ, `γ₂ = 2/√3` (Lean) | done 25 Nov 2026 | `db0caf4` |
+| 3 | The saddle at i (Lean + script) | done 25 Nov 2026 | this commit |
+| 4 | No other critical points | next | |
 | 5 | The squeeze to the cusp | pending | |
 | 6 | Genus 2 and beyond (statements) | pending | |
 | 7 | Dictionary and outlines | pending | |
@@ -38,6 +38,10 @@ pinching that produces products and the cusp, seen in its simplest case.
 | The systole is attained, by `(d, c)` | `exists_lengthSq_eq_sys` | same | `[Lean]` |
 | Hermite's `γ₂ = 2/√3` for real binary forms, sharp at `m² − mn + n²` | `hermite_two`, `hexagonal_form_sharp` | same | `[Lean]` |
 | `sys ρ = 1/covolume` of TauCeti's hexagonal lattice | `sys_rho_eq_inv_covolume_hexagonal` | same | `[Lean]` |
+| `sys (t i) = min t (1/t)`; `sys (i eˢ) = e^{−|s|}`; `sys (tanh s + i sech s) = cosh s` in `𝒟` | `sys_mkI_eq_min`, `sys_up`, `sys_arc` | `TauTrack/S44/Systole/Saddle.lean` | `[Lean]` |
+| i is neither a local maximum nor a local minimum; ρ is a local maximum | `not_isLocalMax_sys_I`, `not_isLocalMin_sys_I`, `isLocalMax_sys_rho` | same | `[Lean]` |
+| Ties: `±1, ±i` at i; `±1, ±ρ, ±(1 + ρ)` at ρ; `±1` in the interior of `𝒟`; `±1, ±τ` on the open arc | `lengthSq_I_eq_one_iff`, `lengthSq_rho_eq_iff`, `normSq_eq_one_of_mem_fdo`, `normSq_eq_one_of_arc` | same | `[Lean]` |
+| `Hess ℓ = ℓ·g`; tying gradients, rank 1 at i and 2 at ρ; both geodesics at distance `|s|` from i | `systole_saddle.py` | `scripts/numerics/` | `[script]` |
 
 ## Open problems
 
@@ -296,3 +300,69 @@ S43's `E_i × E_i`, also with Néron–Severi rank 4 `[memory]`.
 `rfl`), `ρ_mem_fd`, `three_le_four_mul_im_sq_of_mem_fd`, `re_T_zpow_smul`, `im_T_zpow_smul`, `Real.sqrt_le_iff`.
 TauCeti: `HexagonalLattice.covolume_lattice`. No real-form Hermite inequality in either library (stage 0(a)).
 Full `lake build` passes (22 485 jobs).
+
+## Stage 3: the saddle at i (25 Nov 2026)
+
+**Definitions.**
+- *Local maximum / minimum.* `f` has a local maximum at `a` if `f(τ) ≤ f(a)` for all `τ` near `a`, and a local
+  minimum if `f(τ) ≥ f(a)` for all `τ` near `a`. A *saddle* is neither: every neighbourhood holds larger and
+  smaller values. For a smooth function a non-degenerate saddle has a Hessian with one negative and one positive
+  eigenvalue (index 1 in two dimensions).
+- *Hyperbolic geodesic, unit speed.* The upper half-plane carries the metric `(dx² + dy²)/y²`. Its straightest
+  lines are vertical half-lines and semicircles centred on the real axis. Two of them pass through `i`:
+  - `up s = i eˢ`, the imaginary axis;
+  - `arc s = tanh s + i sech s`, the unit circle.
+
+  Both are parametrised so that `arc s` and `up s` lie at hyperbolic distance `|s|` from `i` `[script]`.
+- *Ties.* The shortest vectors at a point. Where only one pair `±v` is shortest, `sys` equals one smooth length
+  function nearby. Where several tie, `sys` is the minimum of several and has a corner.
+- *Eutactic point, rank, index* (stage 0(b), Akrout): `X` is eutactic if 0 is inside the convex hull of the
+  gradients of the tying lengths. Its index is the rank of those gradients.
+
+**Result** `[Lean]` (`TauTrack/S44/Systole/Saddle.lean`, no `sorry`, standard axioms only), `[script]`
+(`systole_saddle.py`).
+- `sys_up`, `sys_arc`: **`sys (i eˢ) = e^{−|s|}` and `sys (tanh s + i sech s) = cosh s`.** On the axis the
+  systole is largest at `i`; on the arc it is smallest at `i`.
+- `not_isLocalMax_sys_I`, `not_isLocalMin_sys_I`: **the square torus is a saddle**, neither a local maximum nor a
+  local minimum. `isLocalMax_sys_rho`: the hexagonal torus is a local maximum.
+- The ties:
+  - **exactly `±1, ±i` at `i`** (two pairs);
+  - **exactly `±1, ±ρ, ±(1 + ρ)` at `ρ`** (three pairs);
+  - only `±1` in the interior of `𝒟` (one pair);
+  - exactly `±1, ±τ` on the open arc (two pairs).
+
+  So `sys` has corners exactly along the arc, which is where two lengths cross. It is smooth with nonzero
+  gradient everywhere else in the interior of `𝒟`.
+- **The Hessian is there, inside each length** `[script]`: `Hess ℓ = ℓ·g`, exactly (rational arithmetic) and by
+  finite differences. At the two corners the tying gradients are:
+  - at `i`: `(0, −1)` and `(0, 1)`, which sum to 0 with rank 1, so the index is 1 (a saddle);
+  - at `ρ`: `(0, −4/3)` and `(∓2/√3, 2/3)`, which sum to 0 with rank 2, so the index is 2 (a maximum).
+
+  This is Akrout's theorem (Chen, Thm 2.4, `[source, S]`) in its first case, checked by hand and script. The
+  Lean statements give the saddle and maximum directly, without using Akrout.
+
+**Worked example.** Start at the square torus `i` (`sys = 1`) and move a hyperbolic distance `s = 0.3`:
+- *up* to `i e^{0.3} ≈ 1.35 i`: a `1 × 1.35` rectangle, `sys = e^{−0.3} ≈ 0.741`, smaller;
+- *along the arc* to `tanh 0.3 + i sech 0.3 ≈ 0.291 + 0.957 i`: a rhombus with sides of length 1, leaning over,
+  `sys = cosh 0.3 ≈ 1.045`, larger.
+
+So `i` is a mountain pass. Keep going along the arc, to `s* = (log 3)/2 ≈ 0.549`: there the rhombus has angle
+60°, the point is `ρ + 1` (glued to `ρ`), and `sys = cosh s* = 2/√3`, the summit `[script]`. This also recovers
+`tanh d(i, ρ) = 1/2` from ModularSystole.
+
+**Reading** (an analogy). On a landscape whose height is the systole, the hexagonal torus is the single peak, the
+square torus is the pass, and the cusp is the valley floor, height 0 (stage 5). Euler's count for the modular
+orbifold (with the cusp as the floor) is peak − pass + floor = 1 − 1 + 1 = 1. In Morse theory the corresponding
+count of critical points gives the Euler characteristic of the compactified j-line, a sphere with χ = 2. That
+count needs the orbifold weights (`1/2` at i, `1/3` at ρ), so it is left to stage 4 `[memory]`.
+
+**Motif line.** Boundary row: the saddle is the gateway to the pinch. From `i`, the descending direction
+(up the axis) is the only route to the cusp, where the torus degenerates. **Four-curve key fact:** `i` is the
+point `E_i`. Its two tying shortest vectors `1` and `i` are the two factors' directions. On `E_i × E_i`, S43's four
+curves are built from the lines of slope `0, ∞, 1, i` through these vectors.
+
+**Search record (Lean).** Mathlib: `Continuous.upperHalfPlaneMk` (`fun_prop`), `ContinuousAt.eventually_lt`,
+`Real.one_lt_cosh` (needs `Trigonometric.DerivHyp`), `Real.cosh_sq_sub_sinh_sq`, `abs_two_mul_re_lt_one_of_mem_fdo`,
+`UpperHalfPlane.I_re`, `I_im`, `coe_I`. Failures fixed on the way: `I` was ambiguous with both `Complex` and
+`UpperHalfPlane` open; `simp` turned the real casts in `arc` into complex `sinh`/`cosh` (`arc` is now built with
+`Complex.mk`); one `linear_combination` coefficient. Full `lake build` passes (22 487 jobs).

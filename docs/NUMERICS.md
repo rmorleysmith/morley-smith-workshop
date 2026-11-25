@@ -86,6 +86,16 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S45 stage 3: the saddle at i (25 Nov 2026, `scripts/numerics/systole_saddle.py`)
+
+Standard library, 0.3 seconds, asserting. Lengths `ℓ_(m,n) = |m + nτ|²/Im τ`, hyperbolic metric `g`.
+- `Hess ℓ = ℓ·g` for every length function: exact in rational arithmetic (480 cases), and by central differences
+  (step `10⁻⁴`, relative error `< 10⁻⁶`, 30 cases).
+- Tying gradients: at i `(0, −1)`, `(0, 1)` (sum 0, rank 1); at ρ `(0, −4/3)`, `(∓2/√3, 2/3)` (sum 0, rank 2).
+- Ties by brute force (`|m|, |n| ≤ 6`): 4 at i, 6 at ρ, 2 at 200 interior points, 4 at 50 points of the open arc.
+- `sys(i eˢ) = e^{−|s|}` and `sys(tanh s + i sech s) = cosh s` (401 values each, `10⁻¹²`), both curves at hyperbolic
+  distance `|s|` from i (`10⁻⁹`); the arc reaches `ρ + 1` at `s* = (log 3)/2`, where `sys = 2/√3`.
+
 ## S44 stage 7: after four, genus 5 (25 Nov 2026, `scripts/numerics/genus5_after_four.py`)
 
 Standard library, about 2.5 min, asserting; imports `genus4_jacobian.py`, `schottky_theta.py`, `weil_jacobian.py`. Record: `docs/S44-PROGRESS.md`, "Stage 7".
