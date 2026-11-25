@@ -15,9 +15,9 @@ pinching that produces products and the cusp, seen in its simplest case.
 
 | Stage | Content | Status | Commit |
 |---|---|---|---|
-| 0(a) | Library scan (Mathlib, TauCeti) | done 25 Nov 2026 | this commit |
-| 0(b) | Sources read and graded | next | |
-| 1 | `sys = 1/Im τ` on the fundamental domain (Lean) | pending | |
+| 0(a) | Library scan (Mathlib, TauCeti) | done 25 Nov 2026 | `bee0fea` |
+| 0(b) | Sources read and graded | done 25 Nov 2026 | this commit |
+| 1 | `sys = 1/Im τ` on the fundamental domain (Lean) | next | |
 | 2 | The maximum at ρ, `γ₂ = 2/√3` (Lean) | pending | |
 | 3 | The saddle at i (Lean) | pending | |
 | 4 | No other critical points | pending | |
@@ -114,10 +114,87 @@ same condition read prime by prime.
   `Geometry/Manifold/Morse/`, `RingTheory/Node/`, `AlgebraicGeometry/Curves/Node/`.
 - Hits grouped by directory and read through module docstrings and declaration lists.
 
-## Sources (to read and grade in 0(b))
+## Stage 0(b): sources read and graded (25 Nov 2026)
 
-Akrout (the systole is a topological Morse function); Bavard (Voronoi theory for the systole); Schmutz Schaller
-(critical points of the systole, genus 2); Jenni (the Bolza surface maximises the genus-2 systole); Hermite and
-Lagrange/Gauss (`γ₂ = 2/√3`, reduction of binary forms); Voronoi (perfect and eutactic forms); Deligne–Mumford
-(nodal boundary); Kerckhoff (Nielsen realisation, 1983); Wolpert (Weil–Petersson convexity, 1987); Tate curve;
-Picard–Lefschetz and Morse polynomials (Serre, *Topics in Galois Theory*).
+**Definitions used in this stage.**
+- *Grades.* `[source, P]`: the statement was read in the source itself. `[source, S]`: read in a paper or
+  reference that cites the source (named), not in the source. `[memory]`: not yet checked. `[hand]`: a
+  computation done here, to be checked by Lean or a script in a later stage.
+- *Topological Morse function* (Morse 1959). Let `f : M → ℝ` be continuous on an n-manifold. A point is
+  *regular* if, in some continuous chart around it, `f` is a coordinate function, and *critical* otherwise. A
+  critical point is *non-degenerate* if, in some continuous chart, `f − f(x) = x₁² + ⋯ + x_r² − x_{r+1}² − ⋯ − x_n²`.
+  Its *index* is `n − r`, the number of directions in which `f` decreases. `f` is *topologically Morse* if every
+  critical point is non-degenerate. This is the smooth definition with "smooth chart" weakened to "continuous
+  chart", so corners are allowed.
+- *Eutactic point.* At `X`, let `S(X)` be the set of shortest curves and `∇ℓ_γ` the gradients of their lengths.
+  `X` is eutactic if 0 lies in the interior of the convex hull of `{∇ℓ_γ : γ ∈ S(X)}`, taken inside their span.
+  Its *rank* is the dimension of that span.
+- *Perfect, eutactic, extreme* (for lattices). A lattice is *perfect* if its minimal vectors determine its
+  quadratic form (one form only takes value `min` on all of them). It is *eutactic* if the form is a positive
+  combination of the squares `⟨v, ·⟩²` over its minimal vectors `v`. It is *extreme* if it is a local maximum
+  of Hermite's invariant `min/det^{1/n}`.
+
+**The sources.**
+
+| Claim used in S45 | Source | Grade |
+|---|---|---|
+| Definition of a topologically non-degenerate function | M. Morse, *Topologically non-degenerate functions on a compact n-manifold M*, J. Analyse Math. 7 (1959) 189–208 | `[source, S]` (Chen 2309.05801, Def. 2.3 and ref. [14]) |
+| The systole is topologically Morse on Teichmüller space and on every `M_{g,n}`. `X` is critical iff eutactic, and then its index is `rank{∇ℓ_γ : γ ∈ S(X)}` | H. Akrout, *Singularités topologiques des systoles généralisées*, Topology 42(2) (2003) 291–308 | `[source, S]` (Chen, Thm 2.4; Parlier 0912.1540, Thm 4.1) |
+| **Akrout's hypothesis: a minimum of finitely many functions with positive definite Hessians.** A Morse point of index r is a eutactic point of rank r. The systole qualifies because length functions have positive definite Weil–Petersson Hessians | Akrout 2003; S. Wolpert, *Geodesic length functions and the Nielsen problem*, J. Differential Geom. 25(2) (1987) 275–296 | `[source, S]` (Parlier §4.1) |
+| Length functions are strictly convex along Weil–Petersson geodesics; convexity and properness of a filling sum of lengths solves the Nielsen realisation problem | Wolpert 1987 | `[source, S]` (search summaries of citing papers; Parlier's ref. [72]) |
+| Kerckhoff solved the Nielsen realisation problem (every finite subgroup of the mapping class group fixes a point of Teichmüller space) using convexity of length along earthquake paths, with Thurston's earthquake theorem | S. Kerckhoff, *The Nielsen realization problem*, Ann. of Math. (1983) | `[source, S]` (citing papers; Thurston retrospective arXiv 2009.06344). Volume 117, pages 235–265: `[memory]` |
+| Schmutz Schaller began the systematic study of systoles on hyperbolic surfaces and drew the parallel with sphere packings. Local maxima: GAFA 3(6) (1993) 564–631. Topological Morse functions: J. Differential Geom. 52(3) (1999) 407–452, which builds a critical point of index `2g − 1` in every `M_g` and conjectures that index is the lowest (disproved by Fortier Bourque, Comment. Math. Helv. 95(3) (2020)). The critical points in the exceptional cases `(1,1)`, `(0,4)` are due to him | Schmutz Schaller 1993, 1999 | `[source, S]` (Parlier §4.1 and refs. [58], [65]; Chen §1, §7 and ref. [18]) |
+| Bavard generalised Hermite invariants to systolic problems on manifolds, giving the framework for extremal points of systole-type functions (keywords: Busemann function, perfection, eutaxy) | C. Bavard, *Systole et invariant d'Hermite*, J. reine angew. Math. 482 (1997) 93–120 | `[source, S]` (Parlier §4.1; mathdoc record). Its theorems: unread |
+| Genus 2: `cosh(sys/2) ≤ 1 + √2`, with equality for a unique surface, the Bolza curve (48 conformal self-maps). So the maximal genus-2 systole is `2 arcosh(1 + √2) ≈ 3.057` | F. Jenni, *Über den ersten Eigenwert des Laplace-Operators auf ausgewählten Beispielen kompakter Riemannscher Flächen*, Comment. Math. Helv. 59(2) (1984) 193–203 | `[source, S]` (Parlier Thm 4.2 and ref. [33]; Dey, arXiv 2610.40750). The value matches Fortier Bourque–Rafi's `L₁ ≈ 3.057` (arXiv 1807.08367, abstract, `[source, P]`) |
+| A lattice is extreme iff it is perfect and eutactic | G. Voronoi, *Nouvelles applications des paramètres continus à la théorie des formes quadratiques. Premier mémoire*, J. reine angew. Math. 133 (1908) 97–178 | `[source, S]` (Ash 1977; Pahe 0804.0173; reference entries). That the theorem is in the first memoir: `[memory]` |
+| Eutactic forms, reproofs of Voronoi | A. Ash, *On eutactic forms*, Canad. J. Math. 29(5) (1977) 1040–1054 | `[source, S]` (Parlier ref. [4]) |
+| Hermite's inequality `min ≤ (4/3)^{(n−1)/2} det^{1/n}`; sharp in rank 2 at `A₂` | C. Hermite, letters to Jacobi (1850) | `[source, S]` (TauCeti docstring); the integral statements `[Lean]` (TauCeti) |
+| Lagrange–Gauss reduction: in a plane lattice every shortest pair is a basis | Lagrange (1773), Gauss (1801) | `[source, S]` (TauCeti `ShortestPair.lean` docstring); `[Lean]` (TauCeti, `IsShortestPair.span_eq`) |
+| Smoothed systole `sys_T = −T log Σ_γ e^{−ℓ_γ/T}` (`0 < T < 1`), defined on nodal surfaces too. For small `T` it is a C²-Morse function on the Deligne–Mumford compactification `M̄_{g,n}`. Its critical points pair with the eutactic points, with equal index, and converge to them as `T → 0`. On a boundary stratum `∏ M_i`, a point is critical iff each factor is critical, and the indices add. Its Weil–Petersson gradient flow keeps to strata | C. Chen, *Morse theory on moduli of curves*, arXiv 2307.16119 (2023) | `[source, S]` (Chen 2309.05801, Thm 2.5) |
+| Index gap: every critical point in `M_{g,n}` has index `≥ C log log(g + n)`. So the low-degree rational homology of `M̄_{g,n}` comes from its boundary | C. Chen, *Index gap of the systole function*, arXiv 2309.05801 | `[source, P]` (abstract, Thm 1.1; read in the HTML) |
+| **`M_{1,1}` (hyperbolic once-punctured torus).** The index-1 critical points have two shortest curves meeting at `π/2` (Fig. 4; §4: the "Euclidean punctured square torus", `∇ℓ_α + ∇ℓ_β = 0` by symmetry). The index-2 critical point has three (Fig. 6). `(1,1)` and `(0,4)` are the exceptions to Lemma 7.1 (two shortest curves have independent gradients) | Chen 2309.05801, §4, §7 | `[source, P]` |
+| The modular torus (cusped one-holed torus) is conformally the hexagonal torus, and is the unique one with isometry group of order 12 | Parlier 0912.1540, Rk 4.4, §3.2 | `[source, P]` |
+| Stable curves (nodes only, finite automorphisms); stable reduction over a DVR; the moduli stack of stable curves is a proper smooth Deligne–Mumford stack, with boundary a normal-crossings divisor | P. Deligne, D. Mumford, *The irreducibility of the space of curves of given genus*, Publ. Math. IHÉS 36 (1969) 75–109 | `[source, S]` (Numdam record; stable-curve references) |
+| Tate curve: over `ℤ((q))`, `q = e^{2πiτ}`, the curve `y² + xy = x³ + B(q)x + C(q)` is smooth and degenerates at `q = 0` to a nodal cubic (the sphere with 0 and ∞ glued: a torus with one cycle pinched). It is the formal neighbourhood of the nodal curve in `M̄_{1,1}` | J. Silverman, *Advanced Topics in the Arithmetic of Elliptic Curves*, Ch. V; J. Tate (1995) | `[source, S]` (arXiv 2208.06338; nLab, nodal cubic) |
+| Picard–Lefschetz: going round a critical value of a Lefschetz fibration acts on the fibre by the Dehn twist about the vanishing cycle `δ`, and on `H₁` by `a ↦ a + ⟨a, δ⟩δ`. Picard and Simart (1897) for surfaces, Lefschetz (1924) in general | Picard–Simart 1897; Lefschetz 1924 | `[source, S]` (Seidel, arXiv math/0309012; reference entries) |
+| A critical point with non-degenerate Hessian is a node: algebraically, étale locally `uv = h` | TauCeti `exists_etale_nodeAlgebra_hom_of_critical` | `[Lean]` (TauCeti). The holomorphic form `z₁² + z₂² = (z₁ + iz₂)(z₁ − iz₂) = uv`: `[hand]` |
+| Morse polynomials have Galois group `Sₙ` | J.-P. Serre, *Topics in Galois Theory*, §4.4 | `[source, S]` (Mathlib docstring); the theorem `[Lean]` (Mathlib) |
+
+**Regrading of the brief's `[memory]` tags.** Akrout, Wolpert, Schmutz Schaller and Jenni are now
+`[source, S]`. Kerckhoff's attribution is `[source, S]`, its volume and pages `[memory]`. Bavard's role is
+`[source, S]` but his theorems are unread. Picard–Lefschetz is `[source, S]`. The brief's stage 3 sentence
+"the index is the rank of the gradients of the tying lengths (Akrout)" is now `[source, S]` (Chen, Thm 2.4).
+
+**One correction to the brief.** Bavard 1997 does not appear in Chen's bibliography, and Parlier credits Bavard
+with the framework (Hermite invariants for systoles) rather than with a Voronoi-type theorem by name. The brief's
+"Bavard (Voronoi theory for the systole)" stays as a description of the framework, with his exact statements
+unread.
+
+**Where the Hessian enters in genus 1** `[hand]`; a throwaway finite-difference check (step `10⁻⁴`, the lengths
+`(1,0)`, `(1,1)`, `(2,−3)`, `(0,1)` at four points) gave `Hess ℓ/(ℓ g) = 1, 1, 0` to six decimals; the asserting
+script comes in stage 3. Give ℍ the hyperbolic
+metric `g = (dx² + dy²)/y²`. Its Christoffel symbols are `Γ^x_{xy} = −1/y`, `Γ^y_{xx} = 1/y` and
+`Γ^y_{yy} = −1/y`. For `h = 1/y` the Riemannian Hessian `∂_i∂_j h − Γ^k_{ij} ∂_k h` is:
+- `Hess_xx = 0 − (1/y)(−1/y²) = 1/y³`;
+- `Hess_yy = 2/y³ − (−1/y)(−1/y²) = 1/y³`;
+- `Hess_xy = 0`.
+
+So `Hess h = (1/y³)(dx² + dy²) = h·g`, which is positive definite. Every other length function is a translate:
+`ℓ_{m,n}(τ) = |m + nτ|²/Im τ = 1/Im(γτ)` for an isometry `γ` sending the cusp `−m/n` to ∞. So every
+`ℓ_{m,n}` has `Hess ℓ = ℓ·g`. (Equivalently `ℓ = e^{b}` for the Busemann function `b` of that cusp, which
+matches Bavard's keyword.)
+
+This is the genus-1 case of Wolpert's positivity and exactly Akrout's hypothesis. So the owner's Hessian is
+present at every point, including i and ρ, *inside each length function*. What fails at the corners is
+smoothness of their minimum, and there Akrout's tie rank replaces the Hessian of the minimum.
+
+**For later stages.**
+- *Stage 3*: check `Hess ℓ = ℓ·g` numerically at i and ρ for the tying lengths, and state the index through
+  Chen's Thm 2.4.
+- *Stage 5*: Chen's product rule (III) is the Morse-theory counterpart of S44's product principle
+  (`siegelTheta_fromBlocks`). It places the four-curve key fact. Products of four elliptic curves are Jacobians
+  of compact-type stable curves with four elliptic tails. On such a boundary stratum, `sys_T`-critical points
+  are tuples of critical points (square or hexagonal tails), with indices adding.
+- *Stage 6*: the flat torus and the hyperbolic once-punctured torus have the same Morse picture on `M_{1,1}`
+  (saddle with two ties at right angles, maximum with three ties at the hexagonal point). Add Jenni's value
+  `2 arcosh(1 + √2)` to a script.
