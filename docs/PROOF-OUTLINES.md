@@ -3691,3 +3691,22 @@ Statement. For lattices `L, M` with equal theta series in degrees `n` and `m`, t
 4. **Four elliptic curves.** `diag4` is two levels of `fromBlocks`; apply step 2 at the inner level (four times degree
    1) and then at the outer level. `diag4_I`: entrywise on the nested sum type (`Fin 1` is a subsingleton).
 5. **Genus 4 products.** Step 2 in its identical form, with degree 1 proved and degrees 2, 3 as hypotheses.
+
+### S45 stage 1. The systole of a flat torus: invariant under `SL(2, ℤ)`, and `1/Im τ` on the fundamental domain (`tau-track/TauTrack/S44/Systole/Basic.lean`, 25 Nov 2026)
+
+Statement. `sys τ = inf_{(m,n) ≠ 0} |m + nτ|²/Im τ`. Then `sys (g • τ) = sys τ` for `g ∈ SL(2, ℤ)`;
+`sys τ = 1/Im τ` for `τ ∈ 𝒟`; hence `sys τ = 1/Im (g • τ)` whenever `g • τ ∈ 𝒟`, and `sys (t i) = 1/t` for `t ≥ 1`.
+
+1. **Change of basis.** For `g = (a b; c d)` and `D = cτ + d`: `g • τ = (aτ + b)/D` (`coe_specialLinearGroup_apply`)
+   and `Im (g • τ) = Im τ/|D|²` (`ModularGroup.im_smul_eq_div_normSq`). `D ≠ 0` because `Im (g • τ) > 0`. With
+   `(m′, n′) = (am − bn, −cm + dn)`: `m′ + n′ (g • τ) = (m + nτ)/D`, by clearing `D` and `linear_combination` with
+   `ad − bc = 1`. So `|m′ + n′(g • τ)|²/Im (g • τ) = (|m + nτ|²/|D|²)/(Im τ/|D|²) = |m + nτ|²/Im τ`.
+2. **Bijection.** `(m′, n′) = 0` forces `m = dm′ + bn′ = 0` and `n = cm′ + an′ = 0` (`linear_combination` with the
+   determinant). So every value for `τ` is a value for `g • τ`: `sys (g • τ) ≤ sys τ`. Apply this to `g⁻¹` and
+   `g • τ` for the reverse (`inv_smul_smul`).
+3. **Integers.** `m² − |m||n| + n² ≥ 1` unless `m = n = 0`. If one is zero, the other has `|·| ≥ 1`. Otherwise
+   `m² − |m||n| + n² = (|m| − |n|)² + |m||n| ≥ |m||n| ≥ 1`.
+4. **The domain.** `|m + nτ|² = m² + 2mn Re τ + n²|τ|²`. On `𝒟`, `|τ|² ≥ 1` gives `n²|τ|² ≥ n²`, and
+   `|Re τ| ≤ 1/2` gives `2mn Re τ ≥ −|mn|` (two cases on the sign of `mn`). So `|m + nτ|² ≥ m² − |mn| + n² ≥ 1`.
+5. **The infimum.** `(1, 0)` gives `1/Im τ` (`ciInf_le`, bounded below by 0); every value is
+   `≥ 1/Im τ` by step 4 (`le_ciInf`).

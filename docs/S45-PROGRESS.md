@@ -16,9 +16,9 @@ pinching that produces products and the cusp, seen in its simplest case.
 | Stage | Content | Status | Commit |
 |---|---|---|---|
 | 0(a) | Library scan (Mathlib, TauCeti) | done 25 Nov 2026 | `bee0fea` |
-| 0(b) | Sources read and graded | done 25 Nov 2026 | this commit |
-| 1 | `sys = 1/Im τ` on the fundamental domain (Lean) | next | |
-| 2 | The maximum at ρ, `γ₂ = 2/√3` (Lean) | pending | |
+| 0(b) | Sources read and graded | done 25 Nov 2026 | `a0deb10` |
+| 1 | `sys = 1/Im τ` on the fundamental domain; invariance (Lean) | done 25 Nov 2026 | this commit |
+| 2 | The maximum at ρ, `γ₂ = 2/√3` (Lean) | next | |
 | 3 | The saddle at i (Lean) | pending | |
 | 4 | No other critical points | pending | |
 | 5 | The squeeze to the cusp | pending | |
@@ -27,7 +27,13 @@ pinching that produces products and the cusp, seen in its simplest case.
 
 ## Components (filled as they are proved)
 
-None yet.
+| Component | Declaration | File | Grade |
+|---|---|---|---|
+| The systole `sys τ = inf_{(m,n) ≠ 0} |m + nτ|²/Im τ` | `sys`, `lengthSq` | `TauTrack/S44/Systole/Basic.lean` | definition |
+| Invariance under `SL(2, ℤ)` (a function on `M₁`) | `lengthSq_smul`, `sys_smul` | same | `[Lean]` |
+| `|m + nτ|² ≥ 1` on `𝒟` for `(m, n) ≠ 0` | `one_le_sq_sub_abs_mul_add_sq`, `one_le_normSq_of_mem_fd` | same | `[Lean]` |
+| `sys τ = 1/Im τ` on `𝒟`; `sys τ = 1/Im (g • τ)` with `g • τ ∈ 𝒟`; `sys > 0` | `sys_eq_inv_im_of_mem_fd`, `sys_eq_inv_im_smul`, `sys_pos` | same | `[Lean]` |
+| `sys (t i) = 1/t` for `t ≥ 1`; `sys (2i) = 1/2` | `sys_mkI`, `sys_two_I` | same | `[Lean]` |
 
 ## Open problems
 
@@ -198,3 +204,45 @@ smoothness of their minimum, and there Akrout's tie rank replaces the Hessian of
 - *Stage 6*: the flat torus and the hyperbolic once-punctured torus have the same Morse picture on `M_{1,1}`
   (saddle with two ties at right angles, maximum with three ties at the hexagonal point). Add Jenni's value
   `2 arcosh(1 + √2)` to a script.
+
+## Stage 1: the systole on the fundamental domain (25 Nov 2026)
+
+**Definitions.**
+- *Flat torus.* For `τ ∈ ℍ`, the torus `ℂ/(ℤ + ℤτ)` is the parallelogram on `1` and `τ` with opposite sides glued.
+  Its area is `Im τ`.
+- *Closed geodesic in the class `(m, n)`.* The straight segment from `0` to `m + nτ` closes up on the torus (it
+  wraps `m` times one way and `n` times the other). After rescaling to area 1 its squared length is
+  `lengthSq τ (m, n) = |m + nτ|²/Im τ`.
+- *Systole.* `sys τ`, the least of these over `(m, n) ≠ (0, 0)`: the squared length of the shortest closed
+  geodesic.
+- *Fundamental domain* `𝒟 = {τ : |τ| ≥ 1, |Re τ| ≤ 1/2}` (Mathlib's `ModularGroup.fd`). Every `τ` can be moved
+  into it by some `g ∈ SL(2, ℤ)` (`exists_smul_mem_fd`).
+
+**Result** `[Lean]` (`TauTrack/S44/Systole/Basic.lean`, no `sorry`, standard axioms only).
+- `sys_smul`: `sys (g • τ) = sys τ`. Moving `τ` by `g = (a b; c d)` is a change of basis of the same lattice, up to
+  rotation and scaling. The vector `(am − bn, −cm + dn)` for `g • τ` has the same rescaled length as `(m, n)`
+  for `τ`. So the systole depends only on the torus, not on the chosen `τ`: it is a function on `M₁`.
+- `one_le_normSq_of_mem_fd`: on `𝒟`, every nonzero lattice vector has `|m + nτ|² ≥ 1`. The proof is two
+  inequalities, `|m + nτ|² = m² + 2mn Re τ + n²|τ|² ≥ m² − |mn| + n²`, then `m² − |mn| + n² ≥ 1` for integers
+  not both zero.
+- `sys_eq_inv_im_of_mem_fd`: **on `𝒟` the shortest vector is `1`, and `sys τ = 1/Im τ`.** For every `τ`,
+  `sys τ = 1/Im (g • τ)` once `g • τ ∈ 𝒟` (`sys_eq_inv_im_smul`), and `sys > 0`.
+
+**Worked example.** At `τ = 2i` the torus is a `1 × 2` rectangle. Rescaled to area 1, the sides have lengths
+`1/√2` and `√2`, so the shortest closed geodesic is the short side, with squared length `1/2`. In Lean this is
+`sys_two_I : sys (2i) = 1/2`. The same holds at `τ = ti` for every `t ≥ 1`: `sys = 1/t` (`sys_mkI`), so going up
+the imaginary axis the torus gets longer and thinner and the systole falls.
+
+**Reading** (an analogy, not a claim). The fundamental domain is a map of all flat tori of area 1, one point each
+(boundary points glued). On that map the systole is simply the reciprocal of height: the higher the point, the
+thinner the torus. Height `Im τ` measures how far a torus is from being pinched.
+
+**Motif line.** Boundary row of S44's table: `sys = 1/Im τ` is the coordinate in which the pinch (stage 5)
+happens, `Im τ → ∞`. **Four-curve key fact:** at `τ = i` all four curves `E_i × 0`, `0 × E_i`, `Δ`, `Γ_i` of S43
+live on `E_i × E_i`, and `sys(i) = 1`, the value at the saddle (stage 3).
+
+**Search record (Lean).** No existing `|m + nτ| ≥ 1` on `𝒟` in Mathlib or TauCeti (grep of theorems on `𝒟` /
+`mem_fd` with norm bounds; Mathlib proves `abs_c_le_one` and the `𝒟ᵒ` uniqueness lemmas, not the lattice
+minimum). Used: `ModularGroup.fd`, `exists_smul_mem_fd`, `ModularGroup.im_smul_eq_div_normSq`, `denom_apply`,
+`coe_specialLinearGroup_apply`, `div_le_div_of_nonneg_right`, `Int.one_le_abs`. Full `lake build` passes
+(22 481 jobs; the only `sorry` warnings are the Palomar challenge statements in `SerreDerivative/Challenge.lean`).
