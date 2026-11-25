@@ -13,7 +13,7 @@ statement here claims novelty or progress on the Hodge conjecture.
 | Stage | Status | Files | Commit |
 |---|---|---|---|
 | 0(a). Library scan: what exists in Lean for cycles, cycle classes, the conjecture, Mumford–Tate, Weil classes, Kuga–Satake | **done 25 Nov 2026** | this file | see git log |
-| 0(b). Literature re-check: Shioda's definitions, Kang, Markman's assembly, Ramón-Marí for `X × X`, the 2026 claims, the reductions | not started | | |
+| 0(b). Literature re-check: Shioda's definitions, Kang (resolved: all Fermat fourfolds), Markman's assembly, Ramón-Marí for `X × X` (applies), the 2026 claims, the reductions | **done 25 Nov 2026** | this file | see git log |
 | 1. The conjecture as a statement on our objects (`HodgeConjectureFor`) | not started | | |
 | 2. Cycle classes of subtori; `E_i × E_i` integral Hodge in Lean | not started | | |
 | 3. Hodge characters of Fermat varieties; decomposability tables | not started | | |
@@ -111,6 +111,66 @@ not yet been calibrated against each other. The conjecture is the claim that eve
 allowed by the symmetry has a source; the formal libraries cannot yet even pose that comparison inside one
 system.
 
+## Stage 0(b): the literature, re-checked (25 Nov 2026)
+
+Read directly, 25 Nov 2026: Kang 2016 (full text, the publisher's PDF); Miranda–Movasati–Rufino–Villaflor
+arXiv:2609.27301v2 (full text); Markman arXiv:2502.03415v2 (§1.5–1.6); Schütt arXiv:0808.1061 (Ex. 7);
+Ramón-Marí's arXiv abstract math/0505357; da Silva arXiv:2105.04695 (§2); the OpenAI repository
+(`openai/math`: `README.md`, `CONTENTS.md`, `history.md`, commits, the Comparator challenge file). Everything
+else in S43-NOTES §3 keeps the grade the survey gave it.
+
+### Definitions
+- **Characters of a Fermat variety.** `X_d^n : x₀^d + ⋯ + x_{n+1}^d = 0`, `n` even. A character is
+  `α = (a₀, …, a_{n+1})`, `aᵢ ∈ {1, …, d−1}`, `∑aᵢ ≡ 0 mod d`; it indexes a line of `H^n_prim`. It is a **Hodge
+  character** (the line is spanned by a Hodge class over `ℚ(ζ_d)`) iff `∑⟨taᵢ⟩ = d(n/2 + 1)` for every `t`
+  prime to `d` (Shioda), `⟨x⟩` the representative in `{1, …, d−1}`. MMRV write `B_d^n` for the Hodge
+  characters and `C_d^n ⊆ B_d^n` for the algebraic ones; the conjecture for `X_d^n` is `B_d^n = C_d^n`.
+- **Linear (decomposable) characters** (Ran, Shioda; MMRV Def. 3.6): `α` whose entries can be paired,
+  `⟨a_{σ(2i)}⟩ + ⟨a_{σ(2i+1)}⟩ = d` for some permutation `σ`. Each is carried by a linear subspace
+  `L = {x₀ − ζ_{2d}x₁ = x₂ − ζ_{2d}x₃ = ⋯ = 0}` of dimension `n/2` (MMRV Prop. 3.6, with the explicit class
+  `[L]` from Villaflor Loyola 2022, Cor. 8.3). This is exactly the "pair-split" count of the scratch table.
+- **Standard characters** (Aoki 1987, MMRV Def. 3.7): further algebraic characters for `d = p^k`, from the
+  Aoki–Shioda varieties.
+- **The inductive structure** (Shioda–Katsura 1979; as stated by Kang, diagram (2.1)): for `r + s = n` a rational
+  map `φ : X_d^r × X_d^s ⇢ X_d^n` of degree `d`, `φ(x, y) = [y_{s+1}x₀ : ⋯ : y_{s+1}x_r : x_{r+1}y₀ : ⋯ : x_{r+1}y_s]`,
+  resolved by blowing up `Y ≅ X_d^{r−1} × X_d^{s−1}`, followed by a quotient by `μ_d`. On characters it is the
+  **join** `α ∗ β`.
+- **Quasi-decomposable** (Shioda; MMRV §4.3): an indecomposable Hodge character `α` is quasi-decomposable if,
+  for some linear `δ`, `α ∗ δ` is a join of non-linear Hodge characters of smaller length. Shioda's induction
+  needs every indecomposable Hodge character to be quasi-decomposable.
+- **The generalised Hodge conjecture** (Grothendieck's corrected form, as in Kang §2): the coniveau filtration
+  (classes supported on subvarieties of codimension `≥ p`) equals the largest sub-Hodge structure of level
+  `≤ i − 2p`. For `H^{2p}` and coniveau `p` it is the Hodge conjecture.
+
+### Results (graded)
+| Claim | Grade | Note |
+|---|---|---|
+| The conjecture holds for `X_d^n` with `d` prime or `d ≤ 20`, all `n` | `[source, P]` Kang, Remark 4.4; MMRV §4.3 | Shioda 1979, Ran 1980 |
+| **The conjecture holds for every Fermat fourfold `X_d^4`, any `d`** | `[source, P]` Kang 2016, **Corollary 3.2** ("dimension three or four and any positive integer degree m"); MMRV Remark 3.9 | **The discrepancy is resolved.** Route: the generalised conjecture in codimension one for every `d` (Kang Thm 3.1, induction on `n` through the inductive structure with `r = 1`, starting from Lefschetz `(1,1)`), then Steenbrink's lemma (Kang Lemma 2.1: coniveau `p − 1` implies coniveau `p` in `H^{2p}`). Statement read; proof not audited. da Silva 2021 and Jumagulov 2026 treat some fourfolds as open; they do not engage with Kang |
+| All `d < 65` except `44, 51, 52`, all `n`; smallest open case the sixfold `X_{44}^6`; sixfolds reduce to the exceptional tuples `ξ₄₄, ξ₅₁, ξ₅₂, ξ₆₈` (conjecturally) | `[source, P]` MMRV abstract, §1, Thm 4.4 | the Fermat frontier |
+| Shioda's criterion first fails at `d = 33` | `[source, S]` (survey); not found in MMRV, which lists `ξ₃₃ = (1, 4, 16, 22, 25, 31)` and says Thm 1.1 settles `d = 28, 33, 35, 39, 55, 56, 57` | stage 3 checks it |
+| The conjecture for all abelian fourfolds | `[source, P]` Markman Cor. 1.6.1 | Assembly: Thm 1.5.1 (Hodge–Weil classes on abelian sixfolds of Weil type with discriminant −1 are algebraic, every `K = ℚ(√−d)`); Schoen's degeneration (sixfolds → products of Weil fourfolds of any discriminant × abelian surfaces); Moonen–Zarhin (a simple fourfold's `H^{2,2}` is spanned by divisor products and Weil classes); isogeny invariance; Ramón-Marí for products of two abelian surfaces; Moonen–Zarhin for `B × E`. Method of Thm 1.5.1: Chern characters of sheaves (`K`-secant sheaves, Orlov's derived equivalence) that stay Hodge and deform with the Weil-type structure |
+| The conjecture for every self-product of a K3 surface whose `End_Hdg(T)` is a CM field | `[source, P]` Ramón-Marí, abstract | **applies to `X × X` and all `Xⁿ`:** `End_Hdg(T_ℚ) = ℚ(i)`, a CM field, since `T ⊗ T` has Hodge classes of rank exactly 2 (`finrank_hodgeClasses_TT`, `[Lean]`) spanned by `id_T` and `ι` with `ι² = −1` (`iotaT_omega`, `[Lean]`) |
+| `T(S) = diag(8, 8)`; Shioda–Inose model through `E_i, E_{4i}`; Kummer model `Km(E_i × E_{2i})`, defined over `ℚ` | `[source, P]` Schütt Ex. 7 (citing Inose for the 4-divisibility of `T`) | stage 5 |
+| Hodge classes on products of elliptic curves are generated in degree 2 (divisors) | `[source, S]` Kahn arXiv:2303.06690 (as cited; Imai 1976, Tate, Murasaki); Kahn's abstract does not state it | stage 5 |
+| "CM abelian ⇒ Fermat varieties" | **not found in a source read**; da Silva Thm 2.30 (Shioda) gives the converse direction (Fermat ⇒ abelian varieties of Fermat type). A route from sourced ingredients: products of Fermat curves ⇐ products of their (CM) Jacobians; the inductive structure; Kang Lemma 2.3 (surjective morphisms transfer the conjecture, Lewis 13.6) `[hand]` | not used as a fact |
+| "CM abelian ⇒ `X × X`" | not needed: Ramón-Marí proves `X × X` directly. Via `X = Km(E_i × E_{2i})` it would also follow `[hand]` | — |
+| The 2026 claim for CM abelian varieties | **recorded, not checked.** `openai/math` (README, `CONTENTS.md`, `history.md`): manuscript 30 Sep, revised 6 Oct; "A Lean formalization was added" (26 Oct); the Comparator challenge's namespaces aligned with "the Lean solution" (29 Oct). The challenge states `Hdg^p(X; ℚ) ≤ algebraicCycleClassSpan X p` for every smooth projective integral `X` over `ℂ` with a group structure and complex multiplication on `H¹`, in the Paul-Lez style. Withdrawn 6–7 Oct: Kuga–Satake algebraicity for K3 surfaces, the conjecture for products of K3 surfaces. We have not built it; no independent verification found | `[source, P]` for what the repository says |
+| Voisin's post (12 Sep 2026): Markman's work "a big recent progress"; the conjecture open | `[source, P via survey]` | — |
+
+### Worked example: Kang's route on the fourfold `Y = X_4^4`
+`n = 4`, `r = 1`, `s = 3`: the inductive structure maps a blow-up of `X_4^1 × X_4^3` onto `Y`. Codimension one
+(Kang Thm 3.1): every class in `H⁴(Y)` of level `≤ 2` is supported on a divisor, by induction from Lefschetz
+`(1,1)` on surfaces. The Hodge classes of `H⁴(Y)` have level 0 (type `(2,2)`), so they are supported on a
+divisor `D ⊂ Y`; Steenbrink's lemma then puts them on surfaces in `D`: algebraic. Our numbers agree: the 142
+Hodge classes of `Y` `[Lean decide, S42 8(e)]` are spanned by the 960 planes `[script]`, explicit surfaces
+that this abstract argument does not name.
+
+### Physical reading (analogy)
+Kang's argument is a dimensional reduction: a field configuration on the fourfold is first localised on a
+three-dimensional wall (a divisor), and the wall's own physics, one dimension down, finishes the job. The
+planes are the explicit branes; Kang's proof shows they must exist without writing them down.
+
 ## Reusable components
 (none yet)
 
@@ -118,4 +178,4 @@ system.
 (none yet)
 
 ## Sources
-See `docs/S43-NOTES.md` §3 (survey of 25 Nov 2026); stage 0(b) re-checks and grades each entry here.
+See `docs/S43-NOTES.md` §3 (survey of 25 Nov 2026) and the graded table of stage 0(b) above.
