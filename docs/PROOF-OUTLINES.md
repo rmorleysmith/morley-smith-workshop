@@ -3812,3 +3812,31 @@ Statement. `ℓ₁ + ℓ_τ ≥ 2` with equality iff `τ = i`; `ℓ₁ + ℓ_τ 
    `2 + 2x + 2x² + 2y² − 2√3 y = 2(x + 1/2)² + 2(y − √3/2)² ≥ 0` (with `√3² = 3`); `nlinarith`.
 3. **Equality.** Both squares vanish: `x = 0, y = 1` (the point `I`, by `UpperHalfPlane.ext`, `Complex.ext`) and
    `x = −1/2, y = √3/2` (`eq_rho_of`). Conversely evaluate at `I` and `ρ` (`norm_num`, `field_simp`).
+
+### S45 stage 8. The Epstein zeta function as the smooth systole: soft minimum, tie count, forced critical points (`tau-track/TauTrack/S44/Systole/Epstein.lean`, 25 Nov 2026)
+
+Statement. `E*(τ, s) = ∑_{p ∈ ℤ²} ℓ_p(τ)^{−s}`; `E*(τ, s)^{−1/s} → sys(τ)` and `sys(τ)^s E*(τ, s) → #{p : ℓ_p = sys}` as
+`s → ∞` (6 at ρ, 4 at i); `DE*(·, s) = 0` at i and ρ for every `s > 1`.
+
+1. **The bridge.** `y^s‖cτ + d‖^{−2s} = (normSq(d + cτ)/y)^{−s}` by `norm_rpow_neg_two_mul` (S27), `Real.div_rpow`,
+   `Real.rpow_neg`; reindex `ℤ² ≃ ℤ × ℤ`, `x ↦ (x 1, x 0)` (`vecPairEquiv`, `Equiv.tsum_eq`).
+2. **Two bounds.** A shortest vector (`exists_lengthSq_eq_sys`) gives `sys^{−s} ≤ E*(s)` (`Summable.le_tsum`, terms
+   `≥ 0`). For `s ≥ 2` and `p ≠ 0`, `ℓ_p ≥ sys` (`sys_le`) gives `ℓ_p^{−s} = ℓ_p^{2−s}ℓ_p^{−2} ≤ sys^{2−s}ℓ_p^{−2}`
+   (`Real.rpow_le_rpow_of_nonpos`); the zero vector contributes 0; sum (`Summable.tsum_le_tsum`).
+3. **The soft minimum.** Raise to `−1/s ≤ 0` (order reverses): `sys^{1−2/s}E*(2)^{−1/s} ≤ E*(s)^{−1/s} ≤ sys`. Both
+   bounds tend to `sys` (`Real.continuousAt_const_rpow`, `2/s → 0`); squeeze
+   (`tendsto_of_tendsto_of_tendsto_of_le_of_le'`).
+4. **The tie count.** `sys^s ℓ_p^{−s} = (sys/ℓ_p)^s`, which is `1` if `ℓ_p = sys` and tends to 0 if `ℓ_p > sys`
+   (`tendsto_rpow_atTop_of_base_lt_one`); for `s ≥ 2` it is at most `(sys/ℓ_p)²` (`rpow_le_rpow_of_exponent_ge`), a
+   summable bound (step 1 at `s = 2`). Dominated convergence for series (`tendsto_tsum_of_dominated_convergence`).
+   At ρ and i the indicator sums over the explicit six and four vectors of `lengthSq_rho_eq_iff`,
+   `lengthSq_I_eq_one_iff` (`tsum_eq_sum`).
+5. **Invariance forces a critical point.** If `F ∘ m = F` near `z₀`, `m(z₀) = z₀`, `m′(z₀) = a`, then
+   `L ∘ (a·) = L` for `L = DF(z₀)` (chain rule, `HasFDerivAt.unique`). With `w = v/(a − 1)`,
+   `L v = L(wa) − L(w) = 0` when `a ≠ 1`.
+6. **Differentiability.** On the disc of radius `y/2` about `z`, the derivative of each term is at most
+   `(s/δ)·K‖(c, d)‖^{−2s}` (S27's `exists_epsteinFun_deriv`, Mathlib's `summand_bound_of_mem_verticalStrip`),
+   summable for `s > 1`; `hasFDerivAt_tsum_of_isPreconnected`; then `ofComplex_apply_of_im_pos`.
+7. **At i and ρ.** `m(w) = −w⁻¹` (`S`, `modular_S_smul`), derivative `(i²)⁻¹ = −1`; `m(w) = −(w + 1)⁻¹` (`ST`,
+   `mul_smul`, `modular_T_smul`, `coe_vadd`), derivative `((ρ + 1)²)⁻¹`, and `Re (ρ + 1)² = 1/4 − 3/4 ≠ 1`. The
+   fixed point `−(ρ + 1)⁻¹ = ρ` from `(ρ + 1)ρ = −1`. Invariance: `realEisenstein_smul`.

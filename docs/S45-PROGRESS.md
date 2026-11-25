@@ -40,7 +40,7 @@ pinching that produces products and the cusp, seen in its simplest case.
 | 5(b) | Higher genus: block sums (the split), the hexagonal torus, the Φ operator (Lean + script) | done 25 Nov 2026 | `e866cac` |
 | 6 | Genus 2 and beyond (statements; genus-1 Nielsen realisation in Lean) | done 25 Nov 2026 | `ef7e60c` |
 | 7 | Dictionary (11 entries, `DICTIONARY.md` §7) and outlines; ROADMAP row S45 done | done 25 Nov 2026 | `2d29daf` |
-| 8 | The Epstein zeta function as the smooth systole (8(a) sources and library, 8(b) Lean, 8(c) script, 8(d) synthesis) | proposed 25 Nov 2026 (owner's choice) | |
+| 8 | The Epstein zeta function as the smooth systole: 8(a) sources and library, 8(b) Lean (`Epstein.lean`), 8(c) script (`systole_epstein.py`), 8(d) synthesis | done 25 Nov 2026 (owner's choice, "Start it now") | see git log |
 
 ## Components (filled as they are proved)
 
@@ -68,6 +68,11 @@ pinching that produces products and the cusp, seen in its simplest case.
 | Block sums in genus 4, 5; `A × E_ρ`; the Φ pinch: `J/f₄² ∼ e^{−2πt}`, `f₄ →` its genus-3 value | `systole_split.py` | `scripts/numerics/` | `[script]` |
 | Nielsen realisation in genus 1: `ℓ₁ + ℓ_τ ≥ 2` with equality only at i; `ℓ₁ + ℓ_τ + ℓ_{1+τ} ≥ 2√3` with equality only at ρ | `sumS_eq_two_iff`, `two_le_sumS`, `sumST_eq_iff`, `two_sqrt_three_le_sumST` | `TauTrack/S44/Systole/Convexity.lean` | `[Lean]` |
 | Jenni's value; Bolza octagon area; 48 automorphisms of `y² = x⁵ − x`; orbit sums convex, invariant, minimised at i and ρ | `systole_genus2.py` | `scripts/numerics/` | `[script]` |
+| The Epstein zeta function of the torus is the corpus's `E*`: `E*(τ, s) = ∑_p ℓ_p(τ)^{−s}` | `epsteinTerm_eq_lengthSq_rpow`, `realEisenstein_eq_tsum_lengthSq` | `TauTrack/S44/Systole/Epstein.lean` | `[Lean]` |
+| The soft minimum: `sys^{−s} ≤ E*(s) ≤ sys^{2−s}E*(2)` (`s ≥ 2`), so `E*(τ, s)^{−1/s} → sys(τ)` | `sys_rpow_neg_le_realEisenstein`, `realEisenstein_le`, `tendsto_realEisenstein_rpow_neg_inv` | same | `[Lean]` |
+| The tie count: `sys^s E*(s) →` the number of shortest vectors; 6 at ρ, 4 at i | `tendsto_sys_rpow_mul_realEisenstein`, `_rho`, `_I` | same | `[Lean]` |
+| Forced critical points: `E*(·, s)` has zero derivative at i and ρ for every `s > 1` (stabilisers act by `−1` and by a rotation of order 3) | `fderiv_eq_zero_of_comp_eq`, `exists_hasFDerivAt_realEisenstein`, `fderiv_realEisenstein_I`, `fderiv_realEisenstein_rho` | same | `[Lean]` |
+| `|∇ℓ|² = ℓ²`, `Δℓ = 2ℓ`, `Δℓ^{−s} = s(s − 1)ℓ^{−s}` exactly; Hessian of `Z` at ρ scalar `= ½s(s − 1)Z·g`, a saddle at i, no other critical point on a grid; Kronecker's limit formula; `y⁶|Δ|` maximal at ρ; `Δ_zΘ = ∂_t(t²∂_tΘ)`; Riemann's split | `systole_epstein.py` | `scripts/numerics/` | `[script]` |
 
 ## Open problems
 
@@ -80,6 +85,12 @@ pinching that produces products and the cusp, seen in its simplest case.
   Parlier `[source, S]`), and in every genus `≥ 3`.
 - **From the split** (the owner's key fact, strings recorded in `S43-PROGRESS.md`): the order to which `J` switches on in
   the coupling `Z₁₂` at a product point, a candidate source for S44's second-order vanishing at hyperelliptic Jacobians.
+- **Stage 8, not formalised:** the Hessian of `E*` at ρ (scalar by the order-3 symmetry; needs the second-order chain
+  rule, with the bounds on `P`, `R` of `EisensteinLaplace.lean` as input); Rankin's theorem (global minimum at ρ);
+  Kronecker's limit formula (S27(d), not started; `[script]` and `[source, S]` here); the term-wise identity in
+  TauCeti's convention for complex `s` (S27 has it for real `s` and for the whole series, so it was not repeated).
+- **Stage 8, open in the sources found:** that ρ and i are the only critical points of `Z(·, s)` for `0 < s ≤ 1`
+  (Bétermin 2018 covers `s > 1`; no source found below).
 
 ## Stage 0(a): library scan (25 Nov 2026)
 
@@ -721,17 +732,206 @@ hexagonal torus erases it.
 
 **S45 stages 0–7 complete** (25 Nov 2026). Push awaits the owner's word.
 
-## Stage 8 (proposed, 25 Nov 2026): the Epstein zeta function as the smooth systole
+## Stage 8: the Epstein zeta function as the smooth systole (25 Nov 2026)
 
-Added by the owner's choice after stages 0–7; plan in `docs/RALPH-S44-SYSTOLE.md` (stage 8). The idea, from a
-fork session, checked by hand and logged in the ideas log:
-- `Z(τ, s) = Σ′ ℓ_{m,n}(τ)^{−s}`, the real-analytic Eisenstein series normalised to area 1, is a soft minimum of
-  the lengths: `Z^{−1/s} → sys` as `s → ∞` `[hand]`.
-- Stage 3's `Hess ℓ = ℓ·g` gives `Δℓ = 2ℓ` and `|∇ℓ|² = ℓ²`, hence `Δ(ℓ^{−s}) = s(s − 1)ℓ^{−s}` for
-  `Δ = y²(∂ₓ² + ∂ᵧ²)` `[hand]`. In TauCeti's convention it is `s(1 − s)`, available from its `Laplacian.lean`.
-- Being smooth and invariant, `Z` has forced critical points at i and ρ for every `s`, with a scalar Hessian at ρ
-  `[hand]`. Its global minimum is at ρ (Rankin, Cassels, Ennola, Diananda `[memory]`).
-- Kronecker's limit formula puts `−(π/6) log(y⁶|Δ(τ)|)` in the constant term at `s = 1` `[memory]`. So `y⁶|Δ|` has
-  its maximum at ρ, a saddle at i, and tends to 0 at the node `q = 0` of stage 5(a): the Hessian, the orbifold
-  points and the node in one function.
-- Correction recorded: Epstein zeta functions of a direct sum do not factor. Theta series do.
+Added by the owner's choice after stages 0–7 ("S45 stage 8"; started on "Start it now"); plan in
+`docs/RALPH-S44-SYSTOLE.md` (stage 8). The idea came from a fork session and is in the ideas log. Run in the main
+session, not as a loop.
+
+**Definitions.** For `τ = x + iy ∈ ℍ` and `p = (m, n) ∈ ℤ² ∖ 0`, the *length function* `ℓ_p(τ) = |m + nτ|²/y` is the
+squared length of the closed geodesic of class `p` on the flat torus `ℂ/(ℤ + ℤτ)` scaled to area 1 (stage 1). The
+**Epstein zeta function** of the torus (Epstein 1903 `[memory]`) is the power sum of these lengths,
+
+  `Z(τ, s) = ∑_{p ≠ 0} ℓ_p(τ)^{−s}`,  convergent for `Re s > 1`,
+
+and as a function of `τ` it is the **real-analytic Eisenstein series** `E*(τ, s) = ∑_{(c, d) ≠ 0} y^s/|cτ + d|^{2s}`
+(non-holomorphic Eisenstein series; Maass 1949 `[memory]`), the corpus's `realEisenstein` (S27). The Laplacian here is
+`Δ = y²(∂ₓ² + ∂ᵧ²)`; TauCeti's `hyperbolicLaplacian` is `−Δ`.
+
+**Motif line.** "Boundary" row of S44's table: at `s = 1` the constant term of `Z` is `−(π/6) log(y⁶|Δ|)`, and
+`Δ(q) = q + ⋯` has a simple zero at the node `q = 0`, the same order-1 vanishing as the Tate discriminant (stage
+5(a)). Four curves: at the square torus `E_i`, `Z(i, s) = 4ζ(s)L(s, χ₋₄)`, the Dedekind zeta function of `ℚ(i)`
+(S27 `realEisenstein_I`), so the product `E_i × E_i` of the four-curve fact has its own zeta function in the corpus.
+
+### 8(a): sources and library
+
+**Library (searched 25 Nov 2026).** The corpus already had almost everything about `E*` as a function of `s`
+(S27, 17 Nov 2026, `tau-track/TauTrack/Zeros/`):
+- `RealEisenstein.lean`: `realEisenstein`, `summable_epsteinTerm` (`s > 1`), `realEisenstein_smul`,
+  `realEisenstein_I`, `realEisenstein_ρ`;
+- `EisensteinTerm.lean`, `EisensteinLaplace.lean`: each term, and the whole series, satisfy
+  `y²ΔE* = s(s − 1)E*` (`im_sq_mul_laplacian_realEisenstein`, real `s > 1`), with the derivative bounds
+  `‖DT‖ ≤ (s/y)T` (`exists_epsteinFun_deriv`);
+- `EisensteinFE.lean`: continuation, `Λ(z, 1 − s) = Λ(z, s)`, residue `π`, `E*(z, 0) = −1`;
+- `EisensteinFourierSeries.lean`, `BesselK.lean`: the Fourier expansion with `K_{s−1/2}`.
+
+So the "if reachable" clause of 8(b), the eigenvalue equation for the whole series, was done in S27. TauCeti:
+`Analysis/Complex/UpperHalfPlane/Laplacian.lean` (`hyperbolicLaplacian_im_cpow`: `Δ y^s = s(1 − s)y^s` for complex
+`s`, TauCeti's sign; `hyperbolicLaplacian_comp_smul`), `NumberTheory/LFunctions/Theta/Epstein.lean`
+(`epsteinZeta`, `radialMellin_eq_epsteinZeta`). Not found in Mathlib, TauCeti or the corpus: Kronecker's limit
+formula (S42 §0.5; the riemann-hypothesis repository has only a `Prop`), Rankin's theorem, determinants of
+Laplacians on tori. Decision: no new proof of the term-wise identity in TauCeti's convention (S27 has it for real
+`s`); the new Lean is the bridge from `E*` to the systole.
+
+**Sources** (checked 25 Nov 2026 by a source-check agent; `[source, P]` where the pages were read, `[source, S]` where
+only a secondary account was):
+1. R. A. Rankin, *A minimum problem for the Epstein zeta-function*, Proc. Glasgow Math. Assoc. **1** (1953), 149–158:
+   the hexagonal form minimises `Z(·, s)` among forms of determinant 1 for every `s ≥ 1.035`, uniquely; conjectured
+   for all `s > 1` `[source, P]`.
+2. J. W. S. Cassels, *On a problem of Rankin about the Epstein zeta-function*, Proc. Glasgow Math. Assoc. **4**
+   (1959), 73–80: claims all `s ≥ 0` (proof for `0 ≤ s ≤ 3`); **Corrigendum**, same journal **6** (1963), 116: an
+   error found by Ennola "vitiates the entire argument" `[source, P]`. Cassels 1959 alone is not a proof (this
+   corrects the plan's `[memory]` list).
+3. P. Ennola, *A lemma about the Epstein zeta-function*, Proc. Glasgow Math. Assoc. **6** (1964), 198–201: re-proves
+   Cassels's key lemma (`∂ₓZ < 0` for `0 < s ≤ 3`, `y ≥ 3/5`, `0 < x < 1/2`) `[source, P]` (first page). His paper in
+   Proc. Cambridge Philos. Soc. **60** (1964) is about dimension 3 and is not cited here.
+4. P. H. Diananda, *Notes on two lemmas concerning the Epstein zeta-function*, Proc. Glasgow Math. Assoc. **6**
+   (1964), 202–204: a simpler repair; final form `Γ(s)(Z_h(s) − Z_Q(s)) ≥ 0` for real `s ≠ 0, −1, −2, …`, equality
+   iff `h ∼ Q` (at `s = 0` every `Z` is `−1`) `[source, P]` (first page). **So, for every real `s > 0`,
+   `Z(τ, s) ≥ Z(ρ, s)` with equality exactly on the `SL(2, ℤ)`-orbit of ρ** (Rankin; Cassels, repaired by Ennola
+   and Diananda), the continued function for `0 < s < 1` and the regular difference at `s = 1`.
+5. H. L. Montgomery, *Minimal theta functions*, Glasgow Math. J. **30** (1988), 75–85: for every `α > 0` the theta
+   function `∑_{v ∈ L} e^{−πα|v|²}` over lattices of area 1 is minimal at the hexagonal lattice; equality at one `α`
+   forces it; the Epstein statement follows by the Mellin transform `[source, P]`.
+6. Kronecker's first limit formula: `E*(τ, s) = π/(s − 1) + 2π(γ − log 2 − log(√y|η(τ)|²)) + O(s − 1)`
+   for the full sum over `(m, n) ≠ 0` `[source, S]` (Wikipedia, citing Lang, *Elliptic Functions*, ch. 20, and
+   Siegel's Tata lectures); derived below from the corpus's Fourier expansion `[hand]` and asserted `[script]`.
+   Since `y⁶|Δ| = (√y|η|²)¹²`, the constant term is `2π(γ − log 2) − (π/6) log(y⁶|Δ(τ)|)`.
+7. B. Osgood, R. Phillips, P. Sarnak, *Extremals of determinants of Laplacians*, J. Funct. Anal. **80** (1988),
+   148–211, Cor. 1.3(b): for flat tori of area 1, `det′Δ_τ = y|η(τ)|⁴` (eigenvalues `(2π|λ|)²`, `λ` in the dual
+   lattice), maximal exactly at the hexagonal torus `[source, S]` (through Faulhuber, arXiv 1709.06006). The sign:
+   `log det′Δ = +log(y|η|⁴)`. So Kronecker's constant term is `2π(γ − log 2) − π log det′Δ_τ`.
+8. L. Bétermin, *Local variational study of 2d lattice energies and application to Lennard-Jones type
+   interactions*, Nonlinearity **31** (2018), 3973–4005, Prop. 3.5 and Ex. 3.6: for `s > 1` (in this
+   normalisation), `∂ₓZ < 0` and `∂ᵧZ > 0` on `0 < x < 1/2`, `y > √3/2`; the hexagonal lattice is the only minimiser,
+   the square lattice a saddle, and there is no other critical point `[source, P]` (read through the arXiv HTML).
+   Sarnak (*Extremal geometries*, 1997) attributes the same picture for `det′Δ` to Karnaukh `[source, S]`; not
+   confirmed.
+
+**S42's constant, reconciled.** S42 stage 4 (`NUMERICS.md`) writes `E*(i, s) = 1/(s − 1) + C`,
+`C = γ − log(4π|η(i)|⁴) = −0.89912…`. Its theta integral has `−1/s` and residue 1, so that object is the completed
+`Λ(i, s) = π^{−s}Γ(s)E*(i, s)`, not `E*`. With `π^{−s}Γ(s) = π^{−1}(1 − (log π + γ)(s − 1) + ⋯)` the two forms agree:
+`C = γ − log π + c_E/π` with `c_E` Kronecker's constant above. Script G asserts S42's number from the Fourier
+expansion. S42's record is left as it is.
+
+### 8(b): Lean (`tau-track/TauTrack/S44/Systole/Epstein.lean`)
+
+- `epsteinTerm_eq_lengthSq_rpow`, `realEisenstein_eq_tsum_lengthSq`: **`E*(τ, s) = ∑_{p ∈ ℤ²} ℓ_p(τ)^{−s}`**. The
+  term of `(c, d)` is the length of the vector `d + cτ`: `y^s|cτ + d|^{−2s} = (|d + cτ|²/y)^{−s}`. The corpus's
+  Eisenstein series is the Epstein zeta function of the S45 torus, term by term.
+- `sys_rpow_neg_le_realEisenstein`, `realEisenstein_le`, `tendsto_realEisenstein_rpow_neg_inv`: **the soft
+  minimum.** One term gives `sys^{−s} ≤ E*(s)`; every length is at least `sys`, so
+  `ℓ^{−s} = ℓ^{−2}ℓ^{2−s} ≤ ℓ^{−2}sys^{2−s}` and `E*(s) ≤ sys^{2−s}E*(2)` for `s ≥ 2`. Hence
+  `sys^{1−2/s}E*(2)^{−1/s} ≤ E*(s)^{−1/s} ≤ sys`, and both bounds tend to `sys`.
+- `tendsto_sys_rpow_mul_realEisenstein` (dominated convergence, Mathlib's `tendsto_tsum_of_dominated_convergence`),
+  `_rho`, `_I`: **`sys^s E*(s) →` the number of shortest vectors**: each term is `(sys/ℓ_p)^s`, which is `1` for a
+  shortest vector and tends to 0 otherwise, dominated by `(sys/ℓ_p)²`. With stage 3's ties the limit is **6 at ρ**
+  and **4 at i**.
+- `fderiv_eq_zero_of_comp_eq`: if `F ∘ m = F` near `z₀`, `m(z₀) = z₀` and `m′(z₀) = a ≠ 1` (`m` holomorphic), then
+  `DF(z₀) = 0`: the chain rule gives `DF(z₀)(av) = DF(z₀)(v)`, so `DF(z₀)((a − 1)w) = 0` for every `w`.
+- `exists_hasFDerivAt_realEisenstein`: `E*(·, s)` is differentiable on `ℍ` (Mathlib's
+  `hasFDerivAt_tsum_of_isPreconnected` on a disc of radius `y/2`, with S27's bounds).
+- `fderiv_realEisenstein_I`, `fderiv_realEisenstein_rho`: **`DE*(·, s) = 0` at i and at ρ for every `s > 1`.**
+
+**Worked example.** At ρ the stabiliser is `ST : τ ↦ −1/(τ + 1)`, with derivative `1/(τ + 1)²`. Since
+`ρ² + ρ + 1 = 0`, `(ρ + 1)² = ρ² + 2ρ + 1 = ρ`, so the derivative at ρ is `1/ρ = ρ² = e^{4πi/3}`: a rotation of the
+tangent plane by `240°`, of order 3. At i, `S : τ ↦ −1/τ` has derivative `1/i² = −1`, the rotation by `180°`. Neither
+is `1`, so both points are critical for `E*`. At `s = 80` the soft minimum at i is `E*^{−1/80} ≈ 4^{−1/80}·sys =
+0.98282…` (four shortest vectors, `sys(i) = 1`), and at ρ it is `≈ 6^{−1/80}·(2/√3) = 0.97785…·(2/√3)`; the ratios
+`E*^{−1/80}/sys` match `4^{−1/80}`, `6^{−1/80}` to `10⁻⁸` (script D).
+
+### 8(c): script (`scripts/numerics/systole_epstein.py`, under a second, exit 0)
+
+- A (exact, hyper-dual numbers over `ℚ`, 288 cases): `|∇ℓ|² = y²(ℓₓ² + ℓᵧ²) = ℓ²`, `Δℓ = 2ℓ`, and
+  `Δ(ℓ^{−s}) = s(s − 1)ℓ^{−s}` for `s = 1, …, 4`.
+- B: `ζ` by Euler–Maclaurin (`ζ(2)`, `ζ(4)`, `ζ(1/2)`, the Laurent coefficients `γ₀`, `γ₁` at 1); `K_ν` by the
+  trapezoid rule (`K_{1/2}` exact, `K₀(1)`, `K₁(1)`).
+- C: the Fourier expansion (S27's `completedEisenstein_fourier`, divided by `π^{−s}Γ(s)`) agrees with the lattice sum
+  (box 200; `s = 3, 4`; 4 points) to `10⁻⁸` (observed `1.3·10⁻¹⁰`).
+- D: `Z^{−1/s} < sys`, `Z^{−1/s} → sys`, `sys^s Z → 2` (interior), `4` (i), `6` (ρ), `4` (open arc), `2` (line
+  `x = −1/2`), at `s = 80` to `10⁻⁶`.
+- E: `ΔZ = s(s − 1)Z` by fourth-order differences (`s = 1.5, 2, 3`; 8 points; `10⁻⁷`).
+- F: `∇Z = 0` at i and ρ; `y²Hess Z(ρ) = ½s(s − 1)Z(ρ)·id` = `3.334779` (`s = 1.5`), `5.783359` (2), `12.423770` (3),
+  `38.030854` (6); at i, `Z_xy = 0` and `Z_xx < 0 < Z_yy`; on 4031 grid points of the half fundamental domain
+  (`y ≤ 2.5`) `Z ≥ Z(ρ)`, and the relative hyperbolic gradient `y|∇Z|/Z` is at least `0.0131`, `0.0340`, `0.0936`,
+  `0.3252` outside discs of radius `0.06` about i and ρ.
+- G: Kronecker's formula at 5 points (Richardson extrapolation in `s − 1`, `10⁻⁷`); S42's `−0.8991203011` for
+  `Λ(i, s)`; `Δ log(y⁶|Δ|) = −6`; `y²Hess log(y⁶|Δ|)(ρ) = −3·id`, a saddle at i; `det′Δ = (y⁶|Δ|)^{1/6}` is
+  `0.3557527628` at ρ and `0.3483009824 = η(i)⁴` at i (S42's value), maximal at ρ on the grid (`y ≤ 4`);
+  `|Δ(q)/q − 1| ≤ 25|q|` towards the node.
+- H: `Δ_zΘ_z(t) = ∂_t(t²∂_tΘ_z(t))`; `Θ_z(1/t) = tΘ_z(t)`; `Λ(z, 0.3) = Λ(z, 0.7)` through the Fourier expansion;
+  Riemann's split at `t = 1` reproduces `ξ(s)` (`s = 0.3, 0.75, 2.5`, `10⁻¹⁰`); `Θ_ℤ² = Θ_{ℤ²}` but
+  `Z_{ℤ²}(2) = 4ζ(2)G = 6.0268120397 ≠ (2ζ(4))² = 4.6856943289`.
+
+Failures, recorded: (1) the first test of `ζ(1 + d) − 1/d → γ` failed at `d = 10⁻⁶` by `8·10⁻⁵`, because `1 + d` is
+rounded and `1/d ≠ 1/((1 + d) − 1)`; the test now uses `1/(σ − 1)`, and so do the Kronecker checks. (2) Its tolerance
+then ignored the next Laurent term `−γ₁(σ − 1)`, `γ₁ = −0.0728…`; included. (3) Riemann's split by the trapezoid rule
+missed by `5·10⁻⁶` (its endpoint error is `O(h²)` on a non-periodic interval); replaced by Simpson's rule.
+
+### 8(d): synthesis
+
+**1. The Hessian at the orbifold points, smooth version.** `E*(·, s)` is smooth and `SL(2, ℤ)`-invariant, so its
+derivative vanishes at every point whose stabiliser acts on the tangent plane by a non-trivial rotation `[Lean]`.
+The Hessian at such a point is a symmetric form invariant under that rotation. Split it into its trace part (a
+multiple of `g`) and its trace-free part: a rotation by `θ` turns the trace-free part by `2θ` `[hand]`.
+- At ρ, `θ = 240°` and `2θ ≢ 0`, so the trace-free part vanishes: **the Hessian is scalar**. Its trace is the
+  Laplacian, which the eigenvalue equation fixes: `y² tr Hess = s(s − 1)E*(ρ, s) > 0`. So
+  `y²Hess E*(ρ) = ½s(s − 1)E*(ρ, s)·id`, positive definite: **ρ is a strict local minimum for every `s > 1`**, from
+  local data alone `[hand]`, `[script]`. Rankin–Cassels–Ennola–Diananda make it global `[source, P]`.
+- At i, `θ = 180°` and `2θ ≡ 0`: the symmetry gives no constraint on the trace-free part. The trace is still
+  `s(s − 1)E*(i, s) > 0`, but the sign of each eigenvalue needs global information; numerically, and by Bétermin, i
+  is a saddle.
+
+This is the smooth counterpart of stages 2–3: the systole has no Hessian at ρ, but six shortest vectors whose
+gradients span the plane (rank 2, a maximum), and at i four whose gradients are antiparallel (rank 1, a saddle).
+An orbifold point of order 3 forces an isotropic Hessian; one of order 2 forces only a critical point. And
+`E*` is a decreasing function of the lengths, so the roles flip: the systole's maximum is `E*`'s minimum.
+
+**2. The node in the same function.** At `s = 1`: `E*(τ, s) = π/(s − 1) + C(τ) + O(s − 1)` with
+`C(τ) = 2π(γ − log 2) − (π/6) log(y⁶|Δ(τ)|) = 2π(γ − log 2) − π log det′Δ_τ`. The derivation from the corpus's
+Fourier expansion `[hand]`: the constant term `2ζ(2s)y^s → π²y/3`; the second term
+`2√πΓ(s − 1/2)ζ(2s − 1)y^{1−s}/Γ(s) = π/(s − 1) + 2πγ − 2π log 2 − π log y + O(s − 1)` (with
+`Γ′(1/2)/Γ(1/2) = −γ − 2 log 2`); the Bessel terms at `s = 1` (`K_{1/2}` is elementary) sum to
+`−4π ∑ log|1 − qᵏ| = −4π log|η| − π²y/3`. The eigenvalue equation at order `(s − 1)⁰` gives `ΔC = π`, that is
+`Δ log(y⁶|Δ|) = −6`, and the same symmetry argument makes `y²Hess C(ρ) = (π/2)·id`. So `y⁶|Δ|` (equivalently the
+determinant of the Laplacian of the flat torus) has a strict local maximum at ρ, a saddle at i, and, towards the
+cusp, `y⁶|Δ| ∼ y⁶|q| → 0`: `Δ(q) = q + ⋯` has a simple zero at the node, the Tate discriminant of stage 5(a).
+
+| Point | What `E*(·, s)` sees | What `C = −(π/6) log(y⁶|Δ|) + const` sees | Grade |
+|---|---|---|---|
+| ρ (orbifold, order 3) | critical; Hessian `½s(s − 1)E*·g`, minimum | Hessian `(π/2)g`, minimum (maximum of `det′Δ`) | `[Lean]` (critical), `[hand]`, `[script]`, `[source, P]` (global) |
+| i (orbifold, order 2) | critical; saddle | saddle | `[Lean]` (critical), `[script]`, `[source, P]` (Bétermin) |
+| `q = 0` (the node) | `E* ∼ 2ζ(2s)y^s → ∞` | `C ∼ (π/6)·2πy → ∞`; `Δ` has a simple zero | `[Lean]` (`sys → 0`, stage 5(a)), `[script]` |
+
+*Physical reading (an analogy).* `det′Δ_τ` is the one-loop partition function of a free boson on the torus (Ray–Singer
+torsion; Polchinski, vol. 1, §7.2 `[memory]`). Kronecker's formula says that the Epstein zeta function at its pole
+remembers this determinant, and the hexagonal torus extremises it.
+
+**3. The owner's question: "Yes Mellin between them, but it's also just a mobius transformation isn't it?"** The
+Mellin transform is an integral transform, not a Möbius map (the fork said so too). But it is the change of
+variables in which the Möbius involution `S` becomes the reflection `s ↦ 1 − s`, and the Laplacian on moduli becomes
+multiplication by `s(s − 1)`. Three steps:
+- (i) For the theta function of the torus, `Θ_z(t) = ∑_p e^{−πtℓ_p(z)}`, the identities `|∇ℓ|² = ℓ²` and `Δℓ = 2ℓ`
+  give `Δ(φ ∘ ℓ) = φ″(ℓ)ℓ² + 2φ′(ℓ)ℓ`. With `φ = e^{−πtℓ}` this is **`Δ_zΘ_z(t) = ∂_t(t²∂_tΘ_z(t))`**: on theta
+  functions the Laplacian of the moduli space acts as a scaling operator in the heat time `t` `[hand]`, `[script]`.
+- (ii) The Mellin transform diagonalises scaling: `t∂_t ↦ −s`, so `∂_t t²∂_t = (t∂_t)(t∂_t + 1) ↦ s(s − 1)`. This
+  is why `ΔE* = s(s − 1)E*`: the eigenvalue is the Mellin symbol of the scaling operator.
+- (iii) Poisson summation gives `Θ_z(1/t) = tΘ_z(t)` (S27, `[Lean]`): the inversion `t ↦ 1/t` of the scaling line
+  with a weight. Under Mellin it becomes `s ↦ 1 − s`, which preserves the symbol: `(1 − s)(−s) = s(s − 1)`.
+  The functional equation and the eigenvalue equation are compatible for this reason.
+
+Riemann's split of the Mellin integral at `t = 1` is a split at a fixed point. For Jacobi's `ϑ(τ) = ∑ e^{πin²τ}`,
+`t ↦ 1/t` on the imaginary axis `τ = it` is the Möbius map `S` itself, and `t = 1` is its fixed point i, the square
+torus, the orbifold point that is S45's saddle. Script H reproduces `ξ(s)` from the split. For the torus's theta
+function `t` is a scale, not a point of ℍ, but the inversion has the same fixed point `t = 1` for every `z`, because
+in the plane every lattice of area 1 is congruent to its dual (S42 `PlanarEpstein.lean`).
+
+**4. Direct sums: theta factors, Epstein zeta does not.** `Θ_{L⊕M} = Θ_LΘ_M` (S44 `siegelTheta_orthSum`; the
+owner's split in every genus). The Mellin transform of a product is a convolution, not a product, so
+`Z_{L⊕M} ≠ Z_LZ_M`. Example: `Z_{ℤ²}(2) = 6.0268…` but `Z_ℤ(2)² = (2ζ(4))² = 4.6857…` `[script]`. The factorisation
+`Z_{ℤ²}(s) = 4ζ(s)L(s, χ₋₄)` (S27 `realEisenstein_I`) does exist, but it comes from unique factorisation in `ℤ[i]`,
+not from `ℤ² = ℤ ⊕ ℤ`. For Siegel Eisenstein series, the restriction to block-diagonal matrices is Garrett's pullback
+formula, a sum over eigenforms rather than one product `[memory]`. The split belongs to theta; the Epstein zeta
+function sees a sum of blocks only through a convolution.
+
+**S45 stage 8 complete** (25 Nov 2026). Push awaits the owner's word.

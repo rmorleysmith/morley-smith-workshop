@@ -86,6 +86,28 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S45 stage 8: the Epstein zeta function as the smooth systole (25 Nov 2026, `scripts/numerics/systole_epstein.py`)
+
+Standard library, under a second, asserting. Laplacian `Δ = y²(∂ₓ² + ∂ᵧ²)`. Record: `docs/S45-PROGRESS.md`, stage 8.
+- Exact (hyper-dual numbers over `ℚ`, 288 cases): `|∇ℓ|² = ℓ²`, `Δℓ = 2ℓ`, `Δ(ℓ^{−s}) = s(s − 1)ℓ^{−s}`, `s = 1, …, 4`.
+- `ζ` by Euler–Maclaurin (`ζ(2)`, `ζ(4)` to `10⁻¹⁴`; `ζ(1/2)`; `γ₀`, `γ₁` at the pole, `10⁻⁹`); `K_ν` by the trapezoid rule
+  (`K_{1/2}` exact, `K₀(1)`, `K₁(1)`, `10⁻¹⁵`).
+- The Fourier expansion of `E*` (S27) against the lattice sum (box 200, `s = 3, 4`, 4 points): `10⁻⁸` (observed
+  `1.3·10⁻¹⁰`).
+- Soft minimum: `Z^{−1/s} < sys`, `→ sys`; `sys^s Z → 2, 4, 6, 4, 2` (interior, i, ρ, arc, `x = −1/2`) at `s = 80`, `10⁻⁶`.
+- `ΔZ = s(s − 1)Z` (`s = 1.5, 2, 3`, 8 points, fourth-order differences, `10⁻⁷`).
+- `∇Z = 0` at i and ρ; `y²Hess Z(ρ) = ½s(s − 1)Z(ρ)·id` (`3.334779`, `5.783359`, `12.423770`, `38.030854` at
+  `s = 1.5, 2, 3, 6`); a saddle at i; on 4031 grid points `Z ≥ Z(ρ)` and `y|∇Z|/Z ≥ 0.0131, 0.0340, 0.0936, 0.3252`
+  outside discs of radius `0.06` about i and ρ.
+- Kronecker's limit formula at 5 points (`10⁻⁷`); `Λ(i, s) − 1/(s − 1) → −0.8991203011` (S42's constant, which is that
+  of `Λ`); `Δ log(y⁶|Δ|) = −6`; Hessian `−3·id` at ρ, a saddle at i; `det′Δ = (y⁶|Δ|)^{1/6}`: `0.3557527628` (ρ, maximal
+  on the grid), `0.3483009824 = η(i)⁴` (i); `|Δ(q)/q − 1| ≤ 25|q|`.
+- `Δ_zΘ_z(t) = ∂_t(t²∂_tΘ_z(t))`; `Θ_z(1/t) = tΘ_z(t)` (`10⁻¹²`); `Λ(z, 0.3) = Λ(z, 0.7)` (`10⁻¹⁰`); Riemann's split at
+  `t = 1` gives `ξ(0.3)`, `ξ(0.75)`, `ξ(2.5)` (`10⁻¹⁰`, Simpson); `Z_{ℤ²}(2) = 4ζ(2)G = 6.0268120397 ≠ (2ζ(4))²`.
+- Failures recorded in the progress file: a rounding artefact in the first `ζ(1 + d)` test (`1/d` against
+  `1/((1 + d) − 1)`, `8·10⁻⁵`), a missing `γ₁` term in its tolerance, and the trapezoid rule's endpoint error
+  (`5·10⁻⁶`) in Riemann's split.
+
 ## S45 stage 6: genus 2 and beyond; Nielsen realisation in genus 1 (25 Nov 2026, `scripts/numerics/systole_genus2.py`)
 
 Standard library, 0.2 seconds, asserting.

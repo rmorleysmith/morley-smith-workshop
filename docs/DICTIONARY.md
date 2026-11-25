@@ -389,3 +389,25 @@ collapses into a node. Going once round the singular fibre acts on loops by the 
 transvection `x ↦ x + ⟨δ, x⟩δ` (Picard–Simart 1897, Lefschetz 1924 `[source, S]`). *Example:* for the Tate curve the
 vanishing cycle is `[1]`, the loop the systole measures, and the monodromy `τ ↦ τ + 1` is the transvection about it
 `[script: systole_squeeze.py]`.
+
+**Epstein zeta function** (old: "the zeta function of a quadratic form"). For a lattice `L ⊂ ℝⁿ`,
+`Z_L(s) = ∑_{v ∈ L ∖ 0} |v|^{−2s}`, convergent for `Re s > n/2` (Epstein 1903 `[memory]`; TauCeti `epsteinZeta`). For the
+flat torus `ℂ/(ℤ + ℤτ)` of area 1 it is the power sum of the squared lengths of the closed geodesics,
+`Z(τ, s) = ∑_{p ≠ 0} ℓ_p(τ)^{−s}`, a smooth ("soft") minimum: `Z^{−1/s} → sys` as `s → ∞`, and `sys^s Z →` the number
+of shortest vectors `[Lean: Systole/Epstein.lean]`. *Example:* `Z(i, s) = 4ζ(s)L(s, χ₋₄)` `[Lean: S27 realEisenstein_I]`;
+over lattices of area 1, `Z(·, s)` is minimal exactly at the hexagonal lattice for every `s > 0` (Rankin 1953; Cassels
+1959, corrected 1963; Ennola, Diananda 1964 `[source, P]`).
+
+**Real-analytic Eisenstein series** (old: "non-holomorphic Eisenstein series"; Maass). `E*(τ, s) =
+∑_{(c, d) ≠ 0} y^s/|cτ + d|^{2s}`: invariant under `SL(2, ℤ)`, with `y²ΔE* = s(s − 1)E*` and the functional equation
+`Λ(τ, 1 − s) = Λ(τ, s)`, `Λ = π^{−s}Γ(s)E*` `[Lean: S27, Zeros/]`. It is the Epstein zeta function of the torus, term by
+term `[Lean: realEisenstein_eq_tsum_lengthSq]`. *Example:* its derivative vanishes at i and ρ for every `s > 1`, forced
+by the stabilisers `[Lean: fderiv_realEisenstein_I, fderiv_realEisenstein_rho]`; at ρ the order-3 rotation makes the
+Hessian scalar, `½s(s − 1)E*(ρ, s)·g`, a strict minimum `[script: systole_epstein.py]`.
+
+**Kronecker limit formula** (the first; old: "Kronecker's formula for the constant term"). At the pole `s = 1`,
+`E*(τ, s) = π/(s − 1) + 2π(γ − log 2) − (π/6) log(y⁶|Δ(τ)|) + O(s − 1)` (Kronecker; Lang, *Elliptic Functions*, ch. 20
+`[source, S]`; `[script: systole_epstein.py]` at 5 points). For the flat torus of area 1, `y⁶|Δ| = (det′Δ_τ)⁶`, the
+sixth power of the determinant of its Laplacian (Osgood–Phillips–Sarnak 1988 `[source, S]`). *Example:* `det′Δ` is
+`0.3557527628` at ρ (its maximum) and `η(i)⁴ = 0.3483009824` at i (a saddle), and `y⁶|Δ| → 0` like `|q|` at the node
+`[script]`.
