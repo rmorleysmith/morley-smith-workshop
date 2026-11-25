@@ -3420,3 +3420,20 @@ Statement. For `a > 0` and `ac − b² = d²`, `d > 0`: `#{(α, β) : Nα = a, R
 Not proved. The analogue for `ℤ[ρ]` (`[script]`, stage 5(a)). The Koecher–Maass identity of stage
 5(a) (`[script]`).
 
+### S42 stage 6(a). Characters of Fermat hypersurfaces; the 21 characters of the quartic (`tau-track/TauTrack/S42/FermatChars.lean`, `FermatQuarticChars.lean`, 25 Nov 2026)
+
+Statement. For `a ∈ fermatChars d m`: `d ∣ ∑aᵢ`, `1 ≤ ⟨a⟩ ≤ m − 1`, `⟨−a⟩ = m − ⟨a⟩`. For `d = m = 4`:
+21 characters, levels 1/19/1, level 2 Galois-stable, transcendental characters `{(1,1,1,1), (3,3,3,3)}`.
+
+1. **Exactness** (`dvd_sum_val`): `∑(aᵢ.val : ZMod d) = ∑aᵢ = 0`, so `d ∣ ∑aᵢ.val`
+   (`ZMod.natCast_eq_zero_iff`, `natCast_zmod_val`).
+2. **Bounds**: each `aᵢ.val ∈ [1, d − 1]`, so `0 < ∑ < md`; with `∑ = dk`, `1 ≤ k < m`.
+3. **Conjugation** (`charLevel_neg`): `(−aᵢ).val + aᵢ.val = d` for `aᵢ ≠ 0`
+   (`ZMod.val_neg_of_ne_zero`); summing, `∑(−a)ᵢ.val = dm − dk = d(m − k)`.
+4. **Galois action**: `u·aᵢ ≠ 0` for a unit `u`, and `∑u·aᵢ = u·∑aᵢ = 0`.
+5. **The quartic** (`decide` over the 256 elements of `(ℤ/4)⁴`): counts and the two exceptional
+   characters. Level 2 is stable because the only non-trivial unit is `3 = −1` and `4 − 2 = 2`.
+
+Not proved. That the characters index `H²_prim` with these Hodge types (Weil, Shioda; `[memory]`). The
+fourfold count (stage 8).
+

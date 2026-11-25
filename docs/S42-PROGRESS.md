@@ -24,7 +24,9 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 5(a). The Siegel tower of `ℤ[i]` and `ℤ[ρ]`: the degree-two identity, `Φ`, degree three, the Koecher–Maass series `= ζ(2s)ζ(2s − 1)` split by conductor into `ψ_K(f)f^{−2s}ζ_K(2s)` | **done 25 Nov 2026** | scripts/numerics/siegel_tower_gauss.py | see git log |
 | 5(b). Lean: the bijection `(α, β) ↦ (α, αβ̄)`; `r_2(a b; b c) = #{α : Nα = a, α ∣ b + di} + #{α ∣ b − di}`; `Φ`; the link to `Siegel.repNumber` of `gaussLat` | **done 25 Nov 2026** | tau-track/TauTrack/S42/SiegelGauss.lean | see git log |
 | 5(c). `E₈ ⊕ E₈` and `D₁₆⁺`: equal in degree ≤ 3, differ in degree 4 by the Schottky form (stated with sources); root-tuple counts in degrees 1–4 | **done 25 Nov 2026** | scripts/numerics/e8e8_d16.py | see git log |
-| 6. Characters, Jacobi sums and Pham's polyhedron for the Fermat quartic | not started | | |
+| 6(a). Lean (`decide`): the 21 characters of the Fermat quartic, levels 1/19/1, the action of `(ℤ/4)ˣ`, `T = {(1,1,1,1), (3,3,3,3)}`; in general `⟨−a⟩ = m − ⟨a⟩` | **done 25 Nov 2026** | tau-track/TauTrack/S42/FermatChars.lean, FermatQuarticChars.lean | see git log |
+| 6(b). Script: Jacobi sums and `#X(𝔽_p)`; `ψ(π)` (Weil) | not started | | |
+| 6(c). Script: Pham's polyhedron, its homology, the period of the 2-form | not started | | |
 | 7. Gluing: `NS ⊕ T ⊂ H²`, integral Hodge classes in `T ⊗ T`, the flux constant | not started | | |
 | 8. The Fermat quartic fourfold explained | not started | | |
 | 9. Hodge classes in Lean | not started | | |
@@ -1219,7 +1221,73 @@ Lean (the counts are too large for `decide`; a Lean proof of equality in degree 
 dimension of `M_8(Sp_{2g}(ℤ))`). The coefficient of `J` itself in Igusa's normalisation. Vectors of norm
 `> 2` in degrees 3 and 4.
 
+## Stage 6(a): the characters of the Fermat quartic in Lean (25 Nov 2026)
+
+`tau-track/TauTrack/S42/FermatChars.lean` (general `d`, `m`) and `FermatQuarticChars.lean`
+(`d = m = 4`, by `decide`). Builds (`lake build`, 21,351 jobs), no `sorry`, axioms
+`propext, Classical.choice, Quot.sound`. All results `[Lean]`.
+
+Search (25 Nov 2026). Mathlib has `ZMod`, `ZMod.val_neg_of_ne_zero`, `ZMod.natCast_eq_zero_iff`; TauCeti
+at the pin has quartic Jacobi sums (`NumberTheory/JacobiSum/Quartic.lean`,
+`NumberField/Cyclotomic/Four/JacobiSum.lean`, for stage 6(b)). Neither has the characters of a Fermat
+variety or their Hodge levels. S41's `FermatQuartic.lean` works with the Dirichlet characters mod 8
+that act on `NS(X)`, a different object.
+
+### Definitions
+- The group `μ_d^m/μ_d` (diagonal scalars removed) acts on `X_d^{m−2} : x₁^d + ⋯ + x_m^d = 0` by
+  `xᵢ ↦ ζᵢxᵢ`. Its **characters** (eigenvalue labels) that occur in the primitive middle cohomology
+  are the `a = (a₁, …, a_m) ∈ (ℤ/d)^m` with every `aᵢ ≠ 0` and `∑aᵢ = 0` (`fermatChars d m`), each with
+  multiplicity one (Weil 1949; Shioda `[memory]`).
+- The **level** `⟨a⟩ = (∑aᵢ)/d` with `aᵢ` read in `{1, …, d − 1}` (`charLevel`). The eigenline of `a`
+  lies in `H^{p,q}` with `q = ⟨a⟩ − 1` (one of the two standard conventions `[memory]`).
+- The **Galois action**: `u ∈ (ℤ/d)ˣ = Gal(ℚ(μ_d)/ℚ)` sends `a` to `ua` (`unitAct`). An eigenline is a
+  **Hodge class** if its whole orbit has level `m/2` (type `(p, p)`); the others span the
+  **transcendental** part.
+
+### Results
+1. General (`FermatChars.lean`): `dvd_sum_val` (`d ∣ ∑aᵢ`, so `⟨a⟩` is an exact quotient);
+   `one_le_charLevel`, `charLevel_lt` (`1 ≤ ⟨a⟩ ≤ m − 1`); `neg_mem_fermatChars` and
+   **`charLevel_neg`: `⟨−a⟩ = m − ⟨a⟩`**, the Hodge symmetry `H^{p,q} ↔ H^{q,p}` read on characters;
+   `unitAct_mem_fermatChars`.
+2. Quartic surface (`FermatQuarticChars.lean`, `decide`): **21 characters**
+   (`card_fermatChars_four`), **levels 1, 2, 3 occurring 1, 19, 1 times**
+   (`card_level_one/two/three`); level 1 is `(1,1,1,1)` and level 3 is `(3,3,3,3)`.
+3. `units_zmod_four`, `unitAct_three`: `(ℤ/4)ˣ = {1, 3}` and `3` acts as `a ↦ −a`.
+   **`level_two_stable`**: a character of level 2 keeps level 2 under the Galois group (from
+   `charLevel_neg`, `4 − 2 = 2`), so all 19 level-2 eigenlines are Hodge classes; with the hyperplane
+   class, 20 = the Picard number of `X` (S41).
+4. **`transcendental_chars`**: the characters whose orbit leaves level 2 are exactly
+   `T = {(1,1,1,1), (3,3,3,3)}`, one orbit (`orbit_one`): `rank T = 2`.
+5. `level_two_selfConjugate`: `(2,2,2,2)` is the only level-2 character with `−a = a`, so the 19 fall
+   into 10 Galois orbits (`1 + 9·2`).
+
+Note for stage 8: the fourfold count `(fermatChars 4 6).card = 183` (4096 tuples) exceeds the default
+recursion depth of `decide`; stage 8 will raise `maxRecDepth` or count by shapes.
+
+Outline: `docs/PROOF-OUTLINES.md`, "S42 stage 6(a)". The counts are classical (Shioda's description of
+the Picard number of Fermat surfaces `[memory]`; asserted by `s42_evidence.py`, part D, `[script]`).
+
+### Worked example: the 19 characters of level 2
+They have three shapes. Permutations of `(1,1,3,3)`: `4!/(2!2!) = 6`, sum `8`, level 2. Permutations of
+`(1,3,2,2)`: `4!/2! = 12`, sum `8`. And `(2,2,2,2)`: 1. Total `6 + 12 + 1 = 19`. Conjugation swaps
+`1 ↔ 3`: `(1,1,3,3) ↦ (3,3,1,1)` and `(1,3,2,2) ↦ (3,1,2,2)` stay in their shapes, `(2,2,2,2)` is fixed.
+By contrast `(1,1,1,1)` (sum 4, level 1) goes to `(3,3,3,3)` (sum 12, level 3 = 4 − 1).
+
+### Physical reading (analogy)
+Read the characters as charges under the symmetry group `μ₄⁴/μ₄` of the quartic, and the level as the
+holomorphic degree of the state. Complex conjugation is charge conjugation: it negates the charge and
+swaps `(p, q)` with `(q, p)` (result 1). The 19 neutral-sector states (level 2) are closed under the
+Galois "flavour" rotations and are all algebraic; the two charged states `(1,1,1,1)` and `(3,3,3,3)`
+are swapped by them and carry the transcendental part, the periods of stage 4.
+
 ## Reusable components
+`tau-track/TauTrack/S42/FermatChars.lean` (stage 6(a)): `fermatChars d m`, `charLevel`,
+`mem_fermatChars`, `dvd_sum_val`, `val_pos_of_mem`, `one_le_charLevel`, `charLevel_lt`,
+`neg_mem_fermatChars`, `charLevel_neg`, `unitAct`, `unitAct_mem_fermatChars`.
+`FermatQuarticChars.lean`: `card_fermatChars_four`, `card_level_one/two/three`, `level_one_chars`,
+`level_three_chars`, `units_zmod_four`, `unitAct_three`, `unitAct_one`, `level_two_stable`,
+`transcendental_chars`, `orbit_one`, `level_two_selfConjugate`.
+
 `scripts/numerics/e8e8_d16.py` (stage 5(c)): `e8_roots`, the roots of `E₈ ⊕ E₈` and `D₁₆⁺` in doubled
 coordinates, `masks` (bitsets of roots by inner product), `triples_from`, `count4` (ordered root
 4-tuples with a given Gram matrix), `theta_series`, `power` (theta functions `θ₂, θ₃, θ₄` as
