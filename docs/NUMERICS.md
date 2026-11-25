@@ -85,3 +85,18 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
 - `6 C₁₂ (Δ, Δ) = 0.0127225289540114954938099729886 i` (`C_k = −(2i)^{k−1}`), equal to
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
+
+## S42 evidence (25 Nov 2026, `scripts/numerics/s42_evidence.py`)
+
+Standard library, about 6 seconds, asserting. The full record is `docs/S42-EVIDENCE.md`.
+- Degree-two theta series of `ℤ[i]`: `r(a b; b c) = #{α : Nα = a, α ∣ b ± i√det}` (0 unless the
+  determinant is a square); 14,667 matrices, exact.
+- `D = −20`: `r_{x²+5y²} ± r_{2x²+2xy+3y²} = 2(1 ∗ χ₋₂₀)`, `2(χ₋₄ ∗ χ₅)`; `D = −23`:
+  `θ_{x²+xy+6y²} − θ_{2x²+xy+3y²} = 2η(z)η(23z)`; `n ≤ 300`, exact.
+- `ϖ = π/AGM(1, √2) = 2.62205755429211981046…`; `L(η(4z)⁶, 2) = ϖ²/8 = 0.85939822725254660343…`,
+  `L(η(4z)⁶, 1) = ϖ²/(4π)`, `E₄(i) = 3ϖ⁴/π⁴`; 45 digits. Method: the Mellin integral split at
+  `y = 1/4` with `f(−1/(16z)) = i(4z)³f(z)`.
+- Fermat quartic fourfold `Y ⊂ ℙ⁵`: 960 planes, Gram matrix (`7`, `−2`, `1`, `0`) of rank 142, positive
+  definite, row sums 240; Galois character `(142, 0, 42, 0)`; 46 / 92 / 142 classes over ℚ / ℚ(i) /
+  ℚ(ζ₈); `#Y(𝔽_p) = 1 + p + p² + p³ + p⁴ + p²(t(p) − 1) + s(p)·p·a_p(η(4z)⁶)` with `s = 21, 0, 9, 0`
+  for `p ≡ 1, 3, 5, 7 mod 8`, exact at the 45 odd primes below 200.
