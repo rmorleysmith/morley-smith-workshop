@@ -86,6 +86,19 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S42 stage 1(a): class groups of forms (25 Nov 2026, `scripts/numerics/epstein_class_group.py`)
+
+Standard library, under a second, asserting. Record: `docs/S42-PROGRESS.md`, "Stage 1(a)".
+- Reduced forms for the 50 discriminants `−100 ≤ D < 0` (132 forms); class numbers equal Dirichlet's
+  formula (fundamental `D`) and the formula for orders. `h(D)` for fundamental `D`: `−3:1 −4:1 −7:1
+  −8:1 −11:1 −15:2 −19:1 −20:2 −23:3 −24:2 −31:3 −35:2 −39:4 −40:2 −43:1 −47:5 −51:2 −52:2 −55:4 −56:4
+  −59:3 −67:1 −68:4 −71:7 −79:5 −83:3 −84:4 −87:6 −88:2 −91:2 −95:8`.
+- `∑_Q r_Q(n) = w(1 ∗ χ_D)(n)` (31 fundamental `D`, `n ≤ 400`); genus characters
+  `∑_Q χ(Q)r_Q(n) = w(χ_{D₁} ∗ χ_{D₂})(n)` (18 pairs).
+- `D = −23, −31, −59`: `(r_{Q₀} − r_{Q₁})/2` multiplicative, `a_p = #roots(f mod p) − 1`
+  (`f = x³ − x − 1`, `x³ + x + 1`, `x³ + 2x + 1`), `p ≤ 400`; for `−23` equal to `η(z)η(23z)`.
+- `θ_{Q̃}(1/t) = t·θ_{Q̃}(t)` for every reduced form (floating point, `10⁻¹⁵`).
+
 ## S42 evidence (25 Nov 2026, `scripts/numerics/s42_evidence.py`)
 
 Standard library, about 6 seconds, asserting. The full record is `docs/S42-EVIDENCE.md`.

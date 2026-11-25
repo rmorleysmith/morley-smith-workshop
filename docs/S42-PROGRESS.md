@@ -11,7 +11,9 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | Stage | Status | Files | Commit |
 |---|---|---|---|
 | 0. Prior art and library scan | **done 25 Nov 2026** | this file | see git log |
-| 1. Ideal classes: partial zeta = Epstein zeta of an ideal lattice; class-group L-functions | not started | | |
+| 1(a). Ideal classes as lattices: reduced forms, class numbers, `ζ_K` as a sum over classes, genus characters, `D = −23, −31, −59` | **done 25 Nov 2026** | scripts/numerics/epstein_class_group.py | see git log |
+| 1(b). Lean: partial zeta = Epstein zeta of the ideal lattice (imaginary quadratic `K`); functional equation of each class | not started | | |
+| 1(c). Lean: `ζ_K` and `L(s, χ)` as sums over classes; `D = −20` | not started | | |
 | 2. Symmetry is not stability: zeros of `Z_{x²+5y²}` off the line | not started | | |
 | 3. Harmonic twists; continuation of `L(ψ, s)`, `L(ψ², s)`; `L(ψ², 3) ≠ 0` | not started | | |
 | 4. Periods: `ϖ`, Kronecker limit, critical values | not started | | |
@@ -156,8 +158,104 @@ re-read by me on `main`.
   rebuild and repair of all of tau-track against about 18,000 changed upstream files. The loop stays
   on the present pin.
 
+## Stage 1(a): ideal classes as lattices (script, 25 Nov 2026)
+
+`scripts/numerics/epstein_class_group.py`, standard library, under a second, exits 0. Everything in
+this section is `[script]` unless tagged otherwise.
+
+### Definitions
+
+- A **binary quadratic form** is `Q(x, y) = ax² + bxy + cy²` with integers `a, b, c`, written
+  `(a, b, c)`. Its **discriminant** is `D = b² − 4ac`. It is **positive definite** when `D < 0` and
+  `a > 0`, and **primitive** when `gcd(a, b, c) = 1`.
+- A positive definite form is the same thing as a lattice in the plane with a chosen basis `v₁, v₂`:
+  `Q(x, y) = ‖xv₁ + yv₂‖²`, with Gram matrix `(a, b/2; b/2, c)` and covolume `√|D|/2`.
+- Two forms are **properly equivalent** when one is the other after a change of basis in `SL(2, ℤ)`
+  (the same lattice with another oriented basis). Each class has exactly one **reduced** form:
+  `|b| ≤ a ≤ c`, and `b ≥ 0` if `|b| = a` or `a = c`.
+- The **class number** `h(D)` is the number of classes of primitive forms of discriminant `D`. A
+  discriminant is **fundamental** when it is the discriminant of a quadratic field `K = ℚ(√D)`; then
+  the classes of forms correspond to the ideal classes of `K` and form the same finite abelian group,
+  the **class group** `Cl(K)` (Gauss composition; in TauCeti, `PicEquivalence.lean`). `[source]`
+- `r_Q(n)` is the number of `(x, y) ∈ ℤ²` with `Q(x, y) = n`. The **Epstein zeta function** of `Q` is
+  `Z_Q(s) = ∑′ Q(x, y)^{−s} = ∑_n r_Q(n) n^{−s}`.
+- `χ_D` is the **Kronecker symbol** `(D/·)`, the quadratic Dirichlet character of `K`. `w` is the
+  number of units of `K`: 6, 4, 2 for `D = −3`, `−4`, other.
+- The **partial zeta function** of an ideal class `A` is `ζ(s, A) = ∑_{𝔞 ∈ A} N(𝔞)^{−s}`. For the
+  form `Q` matching the class, `Z_Q(s) = w·ζ(s, A)`: an ideal of norm `n` in the class is a value
+  `n` of `Q`, counted once for each unit.
+- A **class group character** is a homomorphism `χ : Cl(K) → ℂˣ`. Its L-function is
+  `L(s, χ) = ∑_A χ(A) ζ(s, A)`. In modern terms `χ` is an unramified Hecke character of finite order
+  [a character of the ideal class group], and by class field theory a one-dimensional representation
+  of `Gal(H/K)`, `H` the Hilbert class field.
+
+### Results
+
+A. **Reduced forms and class numbers** for all 50 discriminants `−100 ≤ D < 0` (132 reduced forms).
+   The counts equal Dirichlet's class number formula `h = −(w/2|D|) ∑_{n<|D|} n·χ_D(n)` at the 31
+   fundamental discriminants, and `h(D_K f²) = h(D_K)·f·∏_{p∣f}(1 − χ_{D_K}(p)/p)/[𝒪_K^× : 𝒪^×]` at the
+   others.
+B. **`ζ_K` is the sum over the classes**: `∑_Q r_Q(n) = w·(1 ∗ χ_D)(n)` for the 31 fundamental `D`,
+   `n ≤ 400`. As Dirichlet series: `∑_Q Z_Q(s) = w·ζ(s)L(s, χ_D) = w·ζ_K(s)`.
+C. **Genus characters (Kronecker).** For `D = D₁D₂` with `D₁, D₂` coprime fundamental discriminants,
+   `χ(Q) = χ_{D₁}(m)` for any `m` represented by `Q` and prime to `2D` is a well-defined class
+   character, and `∑_Q χ(Q) r_Q(n) = w·(χ_{D₁} ∗ χ_{D₂})(n)`: 18 pairs `(D; D₁, D₂)` with `|D| ≤ 100`,
+   `n ≤ 400`. As L-functions: `L(s, χ) = L(s, χ_{D₁})L(s, χ_{D₂})`. A class character of order 2 is
+   still built from Dirichlet characters.
+D. **Class number 3: the first L-functions that are not Dirichlet.** For `D = −23, −31, −59` there
+   are three classes `Q₀` (principal), `Q₁`, `Q₂`, with `r_{Q₁} = r_{Q₂}` (mirror images). The cubic
+   class character has `L(s, χ) = ½(Z_{Q₀} − Z_{Q₁})`, with coefficients `a_n = (r_{Q₀}(n) − r_{Q₁}(n))/2`.
+   Asserted for `n, p ≤ 400`: `a_n` is multiplicative, and for `p ∤ D`,
+   `a_p = #{roots of f mod p} − 1`, where `f = x³ − x − 1`, `x³ + x + 1`, `x³ + 2x + 1` has
+   discriminant `D`. So `a_p ∈ {2, 0, −1}` is the trace of Frobenius in the 2-dimensional
+   representation of `S₃ = Gal(H/ℚ)`: `L(s, χ)` is at once a Hecke L-function of `K` and an Artin
+   L-function of `ℚ` of dimension 2. For `D = −23`, `a_n` is the coefficient of `qⁿ` in `η(z)η(23z)`
+   (Serre 2003, §5.3 `[source]`).
+E. **Each class is its own dual.** With `Q̃ = (2/√|D|)·Q` (covolume 1), `θ_{Q̃}(1/t) = t·θ_{Q̃}(t)` for
+   all 132 reduced forms, relative error below `2·10⁻¹⁵` (floating point). Reason: the dual lattice of
+   `(a, b, c)` has form `(4/|D|)·(c, −b, a)`, and `(c, −b, a)` is `(a, b, c)` after `(x, y) ↦ (y, −x)`.
+   Hence each `Z_Q` has its own functional equation: `Λ_Q(s) = (√|D|/2π)^s Γ(s) Z_Q(s)` satisfies
+   `Λ_Q(1 − s) = Λ_Q(s)`. This is the statement stage 1(b) proves in Lean from `epsteinFEPair`.
+
+### Worked example: `D = −20`
+
+Two classes: `Q₀ = x² + 5y²` (principal) and `Q₁ = 2x² + 2xy + 3y²`. `−20 = (−4)(5)`, and the genus
+character is `+1` on `Q₀`, `−1` on `Q₁`.
+
+| `n` | `r_{Q₀}(n)` | `r_{Q₁}(n)` | `2(1 ∗ χ₋₂₀)(n)` | `2(χ₋₄ ∗ χ₅)(n)` |
+|---|---|---|---|---|
+| 3 | 0 | 4 | 4 | −4 |
+| 7 | 0 | 4 | 4 | −4 |
+| 21 | 8 | 0 | 8 | 8 |
+
+The primes 3 and 7 are values of `Q₁` only (`3 = Q₁(0, 1)`, `7 = Q₁(1, 1)`); their product 21 is a
+value of `Q₀` only (`21 = 1² + 5·2² = 4² + 5·1²`). That is the group law of `Cl = ℤ/2`: non-principal
+times non-principal is principal. In ideals: `(3) = 𝔭₃𝔭₃′` and `(7) = 𝔭₇𝔭₇′` with all four primes
+non-principal, and `𝔭₃𝔭₇ = (1 + 2√−5)` is principal.
+
+`D = −23`, for comparison: `a_p` for `p = 2, 3, 5, …, 61` is
+`−1, −1, 0, 0, 0, −1, 0, 0, 1, −1, −1, 0, −1, 0, −1, 0, 2, 0`. The first prime with `a_p = 2` is 59:
+it is the first prime modulo which `x³ − x − 1` has three roots, and the first prime other than the
+ramified 23 that is a value of the principal form `x² + xy + 6y²` (`59 = Q₀(5, 2)`).
+
+### Physical reading (analogy)
+
+`θ_Q(t) = ∑ e^{−πtQ(x,y)}` is the heat trace of a flat torus `ℝ²/L`: the list of `Q`-values is the
+spectrum of its Laplacian up to scale. The `h(D)` classes are tori of the same area with different
+shapes. Result E says each of these tori is its own dual. Result D says the two non-principal tori of
+`D = −23` are mirror images with the same spectrum, and that the difference of the spectra of the
+principal and a non-principal torus is the multiplicative sequence `a_n`.
+
+### Not done in 1(a)
+Lean (1(b), 1(c)). The identity `θ_{Q₀} − θ_{Q₁} = 2η(z)η(23z)` is asserted to `n = 400`, not proved;
+§0.2 records a route through `ZLattice.thetaFormOfLevel` and a Sturm bound.
+
 ## Reusable components
-None yet from S42. S41's are listed in `docs/S41-PROGRESS.md`. `scripts/numerics/s42_evidence.py` has
+`scripts/numerics/epstein_class_group.py` (stage 1(a)): `reduced_forms(D)`, `kron(D, n)` (Kronecker
+symbol), `is_fundamental`, `class_number_formula`, `rep(Q, D)` (representation numbers),
+`fundamental_divisors(D)` (splittings `D = D₁D₂`), `roots_mod`.
+
+S41's components are listed in `docs/S41-PROGRESS.md`. `scripts/numerics/s42_evidence.py` has
 `count_points` (points of a diagonal hypersurface by convolving the law of `x⁴`), `common_dim` (the
 dimension of the intersection of two standard linear subspaces of a Fermat variety, by monodromy
 around the cycles of two matchings) and an exact rank / inverse modulo `2⁶¹ − 1`.
