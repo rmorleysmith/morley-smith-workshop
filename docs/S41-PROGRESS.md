@@ -1,5 +1,8 @@
 # S41 progress (Ralph loop; instructions in docs/RALPH-S41.md)
 
+All seven stages done 25 Nov 2026; row S41 added to `docs/ROADMAP.md`. Verification sweep the same day:
+all five scripts exit 0, `lake build` in tau-track passes, no `sorry` in `TauTrack/S41/`.
+
 ## Stages
 | Stage | Status | Files | Commit |
 |---|---|---|---|
