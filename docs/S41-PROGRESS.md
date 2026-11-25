@@ -10,11 +10,30 @@
 | 3. Hecke characters of K: `HeckeCharacterPID` (Lean); ψ of η(4z)⁶ (Lean + numerics) | **done 25 Nov 2026** | tau-track/TauTrack/S41/HeckePID.lean, GaussianHecke.lean; scripts/numerics/hecke_psi_eta4.py | see git log |
 | 4a. Pole counting for ∏ L(s, χ_i) and for pairs (Lean); instance NS ⊗ NS: order 106 at s = 3 | **done 25 Nov 2026** | tau-track/TauTrack/S41/PoleCount.lean, FermatQuartic.lean | see git log |
 | 4b. T⊗T = L(ψ², s)ζ(s−2)L(χ₋₄, s−2) as Euler factors at every odd p (numeric p < 2000; Lean algebra) | **done 25 Nov 2026** | tau-track/TauTrack/S41/TensorEuler.lean, FermatQuartic.lean, GaussianHecke.lean; scripts/numerics/fermat_tensor_euler.py | see git log |
-| 5. Table 109 / 212 / 404 | next | | |
-| 6. Λ², Sp(4) → SO(3,3) | pending | | |
+| 5. Table 109 / 212 / 404: explicit classes = pole orders (asserting script) | **done 25 Nov 2026** | scripts/numerics/fermat_quartic_table.py | see git log |
+| 6. Λ², Sp(4) → SO(3,3) | next | | |
 | 7. Rankin–Selberg statements | pending | | |
 
 ## Results so far
+- Stage 5 (`fermat_quartic_table.py`, ~6 s; reruns stage 1). Over F = ℚ, ℚ(i), ℚ(ζ₈) (H = Gal(ℚ(ζ₈)/F) =
+  {1,3,5,7}, {1,5}, {1}):
+
+  | F | pt×X, X×pt | NS⊗NS | T⊗T | classes | pole at s = 3 | Haar-mean of tr Frob (p < 2·10⁶) |
+  |---|---|---|---|---|---|---|
+  | ℚ | 2 | 106 | 1 | 109 | 109 | 108.979 |
+  | ℚ(i) | 2 | 208 | 2 | 212 | 212 | 211.958 |
+  | ℚ(ζ₈) | 2 | 400 | 2 | 404 | 404 | 403.921 |
+
+  Classes: `pt×X`, `X×pt`; the Galois-averaged products `∑_{k∈H} L_{ka} × L_{kb}` of the 48 lines (rank
+  computed mod 2⁶¹ − 1; since they are H-invariant, rank_p ≤ rank_ℚ ≤ dim of invariants = (1/|H|)∑χ_NS(k)²,
+  so equality proves they span); `Δ_T`, the T-part of the diagonal; over ℚ(i) and ℚ(ζ₈) also `Γ_{σ,T}` for
+  σ: x₀ ↦ i x₀. σ permutes the lines by (P, a, b) ↦ (P, a + 2, b); the Lefschetz formula with fixed curve
+  x₀ = 0 (genus 3, e = −4) gives tr(σ|H²) = tr(σ²|H²) = −6, hence tr(σ|T) = 0, tr(σ²|T) = −2, so σ_T has
+  characteristic polynomial x² + 1, is not a scalar, and Gal(ℚ(i)/ℚ) (σ ↦ σ³ = −σ on T) leaves only Δ_T
+  over ℚ. Pole side: points 2; NS⊗NS from characters (stage 4a); NS⊗T 0; T⊗T = #trivial among {1, χ₋₄} on H
+  (stage 4b). The mean of the normalized Frobenius trace is weighted uniformly over H (Chebotarev); a
+  count-weighted mean reads 108.67 at 2·10⁶, low by Chebyshev's bias (primes ≡ 1 mod 8 are rarer, and that
+  class carries t² = 400).
 - Stage 4b: `det(1 − X Frob_p | T⊗T) = L_p(ψ², X)(1 − p²X)(1 − χ₋₄(p)p²X)` at every odd p < 2000 (147 split,
   155 inert; `fermat_tensor_euler.py`, left side from a_p(η(4z)⁶) by power sums and Newton, right side
   from Gaussian integers). Lean: `tensorCharPoly a d = (1 − (a² − 2d)X + d²X²)(1 − dX)²` equals
@@ -93,6 +112,9 @@
   determinant. `psiGauss_intCast_of_odd`, `odd_norm_of_gaussSign_ne_zero`, `psiGauss_mul_star`
   (`GaussianHecke.lean`). `tensorCharPoly_split`, `tensorCharPoly_inert` (`FermatQuartic.lean`).
   `fermat_tensor_euler.py`: the T⊗T Euler-factor identity, p < 2000.
+- `fermat_quartic_table.py`: `rank_mod` (exact rank mod 2⁶¹ − 1), `averaged_products(H)` (Galois-rational
+  products of curves on X × X), Lefschetz traces of an automorphism on T from a curve permutation; the
+  table 109 / 212 / 404.
 - `fermat_quartic_ns.py`: exact `rank_and_basis`, `solve` over ℚ; Galois trace on a lattice spanned by
   permuted curves (trace of the permutation in a basis of the span) — reusable for any surface whose NS
   is spanned by Galois-permuted curves.
@@ -102,6 +124,10 @@
   continuous idele-class character whose `idealCharacter` is `psiGauss` (needs the ideal → idele
   direction of the ray class correspondence for an infinite-order character). Not attempted; the
   generator-level `HeckeCharacterPID` is the classical definition for class number one.
+- (stage 5) Inputs taken as theorems, not checked by the script: the Lefschetz fixed-point formula and
+  e(C) = −4 for the plane quartic C; the absence of poles from NS⊗T (twists of the CM L-function, non-zero
+  on the edge); that the pole order over F is the Haar mean of the Frobenius trace (Chebotarev / Tate's
+  conjecture, which here the two computed sides confirm).
 - (stage 4b) `L(ψ², 3) ≠ 0` (Hecke L-functions do not vanish on the edge of absolute convergence):
   statement only; needed for "order exactly 1" of the T⊗T pole, not for the Euler-factor identity.
 - (stage 3) The identity `∑ psiCoeff n qⁿ = η(4z)⁶` is numeric only (n ≤ 8000). A Lean proof would need
