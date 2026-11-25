@@ -12,8 +12,8 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 |---|---|---|---|
 | 0. Prior art and library scan | **done 25 Nov 2026** | this file | see git log |
 | 1(a). Ideal classes as lattices: reduced forms, class numbers, `ζ_K` as a sum over classes, genus characters, `D = −23, −31, −59` | **done 25 Nov 2026** | scripts/numerics/epstein_class_group.py | see git log |
-| 1(b). Lean: partial zeta = Epstein zeta of the ideal lattice (imaginary quadratic `K`); functional equation of each class | not started | | |
-| 1(c). Lean: `ζ_K` and `L(s, χ)` as sums over classes; `D = −20` | not started | | |
+| 1(b). Lean: every lattice of the plane is similar to its dual; `Λ_L(1 − s) = covol(L)^{2s−1}Λ_L(s)`; ideal lattices | **done 25 Nov 2026** | tau-track/TauTrack/S42/PlanarEpstein.lean | see git log |
+| 1(c). Lean: the partial zeta function of a class = `N(J)^s/w ·` Epstein zeta of the ideal lattice; `ζ_K` and `L(s, χ)` as sums over classes; `D = −20` | not started | | |
 | 2. Symmetry is not stability: zeros of `Z_{x²+5y²}` off the line | not started | | |
 | 3. Harmonic twists; continuation of `L(ψ, s)`, `L(ψ², s)`; `L(ψ², 3) ≠ 0` | not started | | |
 | 4. Periods: `ϖ`, Kronecker limit, critical values | not started | | |
@@ -250,7 +250,80 @@ principal and a non-principal torus is the multiplicative sequence `a_n`.
 Lean (1(b), 1(c)). The identity `θ_{Q₀} − θ_{Q₁} = 2η(z)η(23z)` is asserted to `n = 400`, not proved;
 §0.2 records a route through `ZLattice.thetaFormOfLevel` and a Sturm bound.
 
+## Stage 1(b): each lattice of the plane has its own functional equation (Lean, 25 Nov 2026)
+
+`tau-track/TauTrack/S42/PlanarEpstein.lean`. Builds (`lake build`, 21,141 jobs), no `sorry`, axioms
+`propext, Classical.choice, Quot.sound`. Everything in "Results" is `[Lean]`.
+
+### Definitions
+
+- `K` is an **imaginary quadratic field** (in Lean: `[IsTotallyComplex K]` and `finrank ℚ K = 2`).
+  Its **mixed space** [Minkowski space] is `ℝ^{r₁} × ℂ^{r₂}` with `r₁ = 0`, `r₂ = 1`: one copy of `ℂ`.
+  The **Euclidean pairing** is `⟨x, y⟩ = Re(x·ȳ)` (TauCeti's `mixedInner`), and `⟨x, x⟩ = N(x)`.
+- A **full lattice** `L` is a discrete subgroup that spans the plane; `covol(L)` is the area of a
+  fundamental parallelogram.
+- The **dual lattice** is `L^∨ = {y : ⟨x, y⟩ ∈ ℤ for all x ∈ L}` (TauCeti's `mixedDual`).
+- The **quarter turn** `rot` is multiplication by `i` (`rotLin`); `rot⁻¹(L) = {y : rot y ∈ L}`
+  (`rotLattice`); `a·L` is S41's `scaleLattice`.
+- `Z_L(s) = ∑′ ⟨x, x⟩^{−s}` is the Epstein zeta function, continued to `ℂ ∖ {1}` (`epsteinCont`), and
+  `Λ_L(s) = π^{−s}Γ(s)Z_L(s)` is its completion (`completedEpstein`), both from S41.
+- For a fractional ideal `I` of `K`, the **ideal lattice** is the image of `I` in the mixed space
+  (Mathlib's `mixedEmbedding.idealLattice`).
+
+### Results
+
+1. `exists_mixedDual_eq`: **`L^∨ = d⁻¹·rot⁻¹(L)`** for some real `d ≠ 0`. A lattice of the plane is
+   similar to its dual.
+2. `epsteinCont_mixedDual`: **`Z_{L^∨}(s) = covol(L)^{2s}·Z_L(s)`** for `s ≠ 1`.
+3. `completedEpstein_one_sub`: **`Λ_L(1 − s) = covol(L)^{2s−1}·Λ_L(s)`** for `s ≠ 1` and
+   `s ∉ {0, −1, −2, …}`. Equivalently `covol(L)^s·Λ_L(s)` is invariant under `s ↦ 1 − s`.
+   `completedEpstein_one_sub_of_covolume_eq_one`: `Λ_L(1 − s) = Λ_L(s)` when `covol(L) = 1`.
+4. `epsteinZeta_idealLattice`, `covolume_idealLattice_imagQuad`,
+   `completedEpstein_idealLattice_one_sub`: for a fractional ideal `I`, `Z(s) = ∑ N(x)^{−s}` over
+   its non-zero elements, `covol = N(I)·√|d_K|/2`, and the functional equation of item 3. So the
+   Epstein zeta function of every ideal class has its own functional equation `s ↔ 1 − s`.
+
+How the constant is found: the similarity gives `Z_{L^∨}(s) = c^{−s}Z_L(s)` with `c = d⁻²`. Comparing
+residues at `s = 1` (`π·covol(L)` on the left, `c⁻¹·π/covol(L)` on the right) gives `c = covol(L)⁻²`.
+No determinant or area computation is needed. Outline: `docs/PROOF-OUTLINES.md`, "S42 stage 1(b)".
+
+Relation to what exists (§0.5): TauCeti `main` has `completedPartialZeta_one_sub`, the functional
+equation of the partial zeta function of every ideal class of every number field, relating `I` to its
+trace dual. The result here is for every lattice of the plane (ideals or not) and uses S41's Epstein
+functional equation; for ideals of an imaginary quadratic field it is the same theorem by another
+route. It is not at the pin.
+
+### Worked example: `x² + 5y²`
+
+`L = ℤ + ℤ√−5`, basis `b₀ = 1`, `b₁ = i√5`. Then `rot b₁ = −√5`, `d = ⟨b₀, rot b₁⟩ = −√5`, and
+`covol(L) = √5 = |d|`. The dual lattice is `d⁻¹·rot⁻¹(L) = ℤ·(i/√5) + ℤ`, with form
+`x²/5 + y² = (x² + 5y²)/5 = covol⁻²·Q`. The functional equation reads
+`Λ_L(1 − s) = 5^{s − 1/2}·Λ_L(s)`, that is, `(√5/π)^s Γ(s) Z_{x²+5y²}(s)` is symmetric under
+`s ↦ 1 − s`. The residue of `Z_L` at `s = 1` is `π/√5 ≈ 1.405`. The other class `2x² + 2xy + 3y²` has
+the same covolume, the same residue and its own equation of the same shape; the two residues add to
+`2π/√5 = w·Res ζ_K`, in agreement with the class number formula for `h = 2` (stage 1(a), result A).
+
+### Physical reading (analogy)
+
+On a flat torus `ℝ²/L` the momenta of a free particle lie in `L^∨` and the windings of a closed string
+lie in `L`. Result 1 says that in two dimensions the two lattices have the same shape, a quarter turn
+and a rescaling apart, so exchanging momentum and winding costs only a change of scale. The functional
+equation `s ↔ 1 − s` is that exchange read on the spectrum.
+
+### Not done in 1(b)
+The identification of the partial zeta function of an ideal class (TauCeti's `rayClassCoeff`) with
+`N(J)^s/w·Z` of the ideal lattice, and the sums over the class group: stage 1(c). The functional
+equation at `s = 0, −1, −2, …`.
+
 ## Reusable components
+`tau-track/TauTrack/S42/PlanarEpstein.lean` (stage 1(b)): `mixedInner_add_left`, `_smul_left`,
+`_add_right`, `_smul_right`, `_neg_right`, `_zero_right` (bilinearity of TauCeti's `mixedInner`);
+`rotLin`, `mixedInner_rot_rot`, `mixedInner_rot_left`, `mixedInner_self_rot`, `rot_rot`,
+`mixedInner_rot_comb`; `rotLattice`, `epsteinZeta_rot`, `epsteinCont_rot`; `mem_scaleLattice`;
+`epsteinCont_congr`; `completedEpstein_eq_cont` (`Λ = π^{−s}Γ(s)Z` off the poles of `Γ`);
+`halfRank_eq_one`; `exists_mixedDual_eq`, `epsteinCont_mixedDual`, `completedEpstein_one_sub`;
+`epsteinZeta_idealLattice`, `covolume_idealLattice_imagQuad`.
+
 `scripts/numerics/epstein_class_group.py` (stage 1(a)): `reduced_forms(D)`, `kron(D, n)` (Kronecker
 symbol), `is_fundamental`, `class_number_formula`, `rep(Q, D)` (representation numbers),
 `fundamental_divisors(D)` (splittings `D = D₁D₂`), `roots_mod`.

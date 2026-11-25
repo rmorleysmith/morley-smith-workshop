@@ -3220,3 +3220,43 @@ Statement. With `a_{p^0} = 1`, `a_{p} = a`, `a_{p^{m+2}} = a·a_{p^{m+1}} − d�
    (`coeff_mul_X_pow`); `n = 0, 1, 2` by evaluation, `n ≥ 3` by 1; the product is `1 + dX`.
 3. **Euler factor** (`rankinSelberg_local`): `(1 − (a² − 2d)X + d²X²)(1 − dX) = 1 − uX + vX² − wX³`, then multiply
    `1 + dX` by `1 − dX`.
+
+### S42 stage 1(b). A lattice of the plane is similar to its dual; each Epstein zeta function has its own functional equation (`tau-track/TauTrack/S42/PlanarEpstein.lean`, 25 Nov 2026)
+
+Statement. `K` imaginary quadratic (mixed space = one copy of `ℂ`, `‖x‖² = N(x)`), `L` any full
+lattice of the mixed space. Then `L^∨ = d⁻¹·rot⁻¹(L)` for a real `d ≠ 0` (`exists_mixedDual_eq`);
+`Z_{L^∨}(s) = covol(L)^{2s}·Z_L(s)` for the continuations, `s ≠ 1` (`epsteinCont_mixedDual`); and
+`Λ_L(1 − s) = covol(L)^{2s−1}·Λ_L(s)` for `s ≠ 1`, `s ∉ {0, −1, −2, …}` (`completedEpstein_one_sub`).
+For a fractional ideal `I`: `Z(s) = ∑ N(x)^{−s}`, `covol = N(I)√|d_K|/2`.
+
+1. **Quarter turn** (`rotLin`): multiplication by `I` at the complex places. It preserves the pairing
+   (`mixedInner_rot_rot`: `I·conj(I) = 1`). With no real places it is skew (`mixedInner_rot_left`) and
+   squares to `−1` (`rot_rot`), so `ω(x, z) = ⟨x, rot z⟩` is alternating: `ω(x, x) = 0`,
+   `ω(z, x) = −ω(x, z)`.
+2. **Basis.** `L` is free of rank 2 over `ℤ` (`finrank_lattice`); take a basis `b₀, b₁`
+   (`Module.finBasisOfFinrankEq`), also a real basis of the plane (`ofZLatticeBasis`). Put
+   `d = ω(b₀, b₁)`. On combinations, `ω(m b₀ + n b₁, m′b₀ + n′b₁) = (m n′ − n m′)·d`
+   (`mixedInner_rot_comb`).
+3. **`d ≠ 0`.** If `d = 0`, `rot b₁` is orthogonal to `b₀` and to `b₁`, hence to a basis, hence zero
+   (TauCeti's `eq_of_forall_mixedInner_eq`), so `b₁ = 0`.
+4. **The dual.** Claim: `y ∈ L^∨ ⟺ rot(d·y) ∈ L`.
+   (⇒) `m = ⟨b₀, y⟩`, `n = ⟨b₁, y⟩` are integers. Then `d·y = rot(−n b₀ + m b₁)`: both sides have the
+   same pairing with `b₀` (`d m`) and with `b₁` (`d n`). Apply `rot` and use `rot² = −1`.
+   (⇐) `u = rot(d·y) ∈ L` gives `d·y = −rot u`; for `x ∈ L`, `d·⟨x, y⟩ = −ω(x, u) = (n m′ − m n′)·d`
+   with integer coordinates, and `d` cancels.
+   In terms of lattices: `L^∨ = scaleLattice (rotLattice L) d⁻¹`.
+5. **Zeta functions.** `Z_{rot⁻¹L} = Z_L` (reindex the sum; `rot` is an isometry), also for the
+   continuations (identity theorem, as for scaling in S41). With S41's scaling law,
+   `Z_{L^∨}(s) = c^{−s} Z_L(s)` with `c = d⁻²`.
+6. **The constant, without a determinant.** Compare residues at `s = 1`
+   (`tendsto_epsteinCont_residue`): the left side has `π/covol(L^∨) = π·covol(L)`
+   (`covolume_mixedDual`), the right side `c⁻¹·π/covol(L)`. Limits are unique, so `c = covol(L)⁻²`.
+7. **Functional equation.** S41: `Λ_L(1 − s) = covol(L)⁻¹ Λ_{L^∨}(s)`. Away from the poles of `Γ`,
+   `Λ = π^{−s}Γ(s)·Z` (`completedEpstein_eq_cont`), so step 6 gives
+   `Λ_{L^∨}(s) = covol(L)^{2s} Λ_L(s)`.
+
+Not proved. That `|d| = covol(L)` directly (only `d² = covol²` is used, through step 6). The link to
+TauCeti's partial zeta function `rayClassCoeff` (stage 1(c)) `[S42 1(c)]`. The points `s = 0, −1, −2, …`
+of the functional equation (removable; not treated) `[not on the roadmap]`. TauCeti `main` has the
+functional equation of every partial zeta function of every number field
+(`completedPartialZeta_one_sub`); this file does not use it and does not replace it.
