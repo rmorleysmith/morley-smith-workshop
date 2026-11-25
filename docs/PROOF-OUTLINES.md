@@ -3801,3 +3801,14 @@ Statement. For lattices `A`, `B` and Siegel `Z₁`, `Z₂`: if `J(Z₂) = 0` the
    (`siegelTheta_m1`, TauCeti's `thetaSeries_realModel_checkerboardPlusLattice_sixteen`), `Θ_{E₈}(m1 τ) = E₄(τ)`.
 4. **ρ.** TauCeti's `E₄_ρ : E₄ ρ = 0` (the forced zero of a weight-4 form at the order-3 elliptic point) makes
    both `J(diag(Z₁, ρ))` and `Θ_{E₈}(diag(Z₁, ρ))` zero.
+
+### S45 stage 6. Nielsen realisation in genus 1: orbit sums of lengths are minimised exactly at i and ρ (`tau-track/TauTrack/S44/Systole/Convexity.lean`, 25 Nov 2026)
+
+Statement. `ℓ₁ + ℓ_τ ≥ 2` with equality iff `τ = i`; `ℓ₁ + ℓ_τ + ℓ_{1+τ} ≥ 2√3` with equality iff `τ = ρ`.
+
+1. **Formulas.** `ℓ_{(m,n)} = ((m + nx)² + (ny)²)/y` (`normSq_add_mul`), so the sums are `(1 + x² + y²)/y` and
+   `(2 + 2x + 2x² + 2y²)/y`.
+2. **Sums of squares.** Multiply by `y > 0`: `1 + x² + y² − 2y = x² + (y − 1)² ≥ 0`, and
+   `2 + 2x + 2x² + 2y² − 2√3 y = 2(x + 1/2)² + 2(y − √3/2)² ≥ 0` (with `√3² = 3`); `nlinarith`.
+3. **Equality.** Both squares vanish: `x = 0, y = 1` (the point `I`, by `UpperHalfPlane.ext`, `Complex.ext`) and
+   `x = −1/2, y = √3/2` (`eq_rho_of`). Conversely evaluate at `I` and `ρ` (`norm_num`, `field_simp`).

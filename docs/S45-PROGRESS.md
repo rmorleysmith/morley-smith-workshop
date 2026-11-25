@@ -37,9 +37,9 @@ pinching that produces products and the cusp, seen in its simplest case.
 | 3 | The saddle at i (Lean + script) | done 25 Nov 2026 | `ab8606c` |
 | 4 | No other critical points (Lean + script) | done 25 Nov 2026 | `780cf98` |
 | 5(a) | The squeeze in genus 1: `sys → 0`, the q-formula, the Tate curve's node (Lean + script) | done 25 Nov 2026 | `1bfd57f` |
-| 5(b) | Higher genus: block sums (the split), the hexagonal torus, the Φ operator (Lean + script) | done 25 Nov 2026 | this commit |
-| 6 | Genus 2 and beyond (statements) | next | |
-| 7 | Dictionary and outlines | pending | |
+| 5(b) | Higher genus: block sums (the split), the hexagonal torus, the Φ operator (Lean + script) | done 25 Nov 2026 | `e866cac` |
+| 6 | Genus 2 and beyond (statements; genus-1 Nielsen realisation in Lean) | done 25 Nov 2026 | this commit |
+| 7 | Dictionary and outlines | next | |
 
 ## Components (filled as they are proved)
 
@@ -64,7 +64,9 @@ pinching that produces products and the cusp, seen in its simplest case.
 | Tate curve: discriminant `= Δ(q)`, order 1 at `q = 0`; the `q = 0` fibre `y² + xy = x³` has one node, found by its Hessian; monodromy = transvection about the pinched cycle | `systole_squeeze.py` | `scripts/numerics/` | `[script]` |
 | The split: `J(diag(Z₁, Z₂)) = J(Z₁)·Θ_B(Z₂)` when `J(Z₂) = 0`; `J/Θ_A²` unchanged; `J(diag(Z₁, τ)) = J(Z₁)·E₄(τ)²` in every genus | `schottkyForm_fromBlocks_of_eq_zero_right`, `_left`, `schottkyForm_div_fromBlocks`, `schottkyForm_E8_D16_fromBlocks_one`, `schottkyForm_E8_D16_div_fromBlocks_one` | `TauTrack/S44/Systole/Split.lean` | `[Lean]` |
 | The hexagonal torus kills it: `J(diag(Z₁, ρ)) = 0 = Θ_{E₈}(diag(Z₁, ρ))` for every Siegel `Z₁` | `schottkyForm_E8_D16_fromBlocks_rho`, `siegelTheta_E8_fromBlocks_rho` | same | `[Lean]` |
-| Block sums in genus 4, 5; `A × E_ρ`; the Φ pinch: `J/f₄² ∼ e^{−πt}`, `f₄ →` its genus-3 value | `systole_split.py` | `scripts/numerics/` | `[script]` |
+| Block sums in genus 4, 5; `A × E_ρ`; the Φ pinch: `J/f₄² ∼ e^{−2πt}`, `f₄ →` its genus-3 value | `systole_split.py` | `scripts/numerics/` | `[script]` |
+| Nielsen realisation in genus 1: `ℓ₁ + ℓ_τ ≥ 2` with equality only at i; `ℓ₁ + ℓ_τ + ℓ_{1+τ} ≥ 2√3` with equality only at ρ | `sumS_eq_two_iff`, `two_le_sumS`, `sumST_eq_iff`, `two_sqrt_three_le_sumST` | `TauTrack/S44/Systole/Convexity.lean` | `[Lean]` |
+| Jenni's value; Bolza octagon area; 48 automorphisms of `y² = x⁵ − x`; orbit sums convex, invariant, minimised at i and ρ | `systole_genus2.py` | `scripts/numerics/` | `[script]` |
 
 ## Open problems
 
@@ -609,3 +611,78 @@ at genus 5, because a genus-6 point with a low block costs about 20 minutes with
 `thetaSeries_realModel_checkerboardPlusLattice_sixteen`, and `TauCeti.ModularForm.E₄_ρ`
 (`Analysis/Complex/ModularForms/LevelOne/JInputs.lean`, found by grep for `E₄ ρ`). Built first time. Full
 `lake build` passes with this file (22 493 jobs).
+
+## Stage 6: genus 2 and beyond (25 Nov 2026)
+
+**Definitions.**
+- *Hyperbolic surface of genus `g ≥ 2`.* A closed surface with `g` holes and a metric of constant curvature `−1`.
+  It is the higher-genus counterpart of a flat torus, and its area is `2π(2g − 2)` (Gauss–Bonnet). Its *systole*
+  is the length of its shortest closed geodesic, a function on the moduli space `M_g`.
+- *Teichmüller space* `T_g` and the *mapping class group*. `T_g` is the space of marked surfaces, the
+  higher-genus `ℍ`. The mapping class group acts on it as `SL(2, ℤ)` acts on `ℍ`, and `M_g` is the quotient. A
+  curve with extra symmetries is a point fixed by a finite subgroup: an orbifold point.
+- *Weil–Petersson metric.* A natural Riemannian metric on `T_g`. *Convex* along its geodesics means a positive
+  semi-definite Hessian.
+- *Nielsen realisation.* Every finite group of mapping classes is the symmetry group of some surface, that is,
+  fixes a point of `T_g`.
+
+**Statements, graded.** No new claim here; where a question is open it is marked open.
+
+1. **Jenni (1984)** `[source, S]` (Parlier 0912.1540, Thm 4.2): in genus 2, `cosh(sys/2) ≤ 1 + √2`, with
+   equality only for the Bolza surface. The maximal genus-2 systole is `2 arcosh(1 + √2) = 3.0571`
+   `[script]`, matching Fortier Bourque–Rafi's `L₁ ≈ 3.057` `[source, P]`, abstract. The Bolza surface is the
+   regular octagon with angles `π/4` and opposite sides glued (area `4π` `[script]`). As an algebraic curve it
+   is `y² = x⁵ − x`, whose 48 automorphisms are the most possible in genus 2: 24 Möbius maps of its six branch
+   points (an octahedron) times `y ↦ −y` `[script]`.
+2. **The systole is topologically Morse in every genus** (Akrout 2003, Thm 2.4 of Chen `[source, S]`):
+   critical points are the eutactic points, of index the rank of the tying gradients. Stage 4 checked this in
+   genus 1 `[Lean + script]`.
+3. **Schmutz Schaller** `[source, S]` (Chen §1, §7; Parlier §4.1):
+   - local maxima of the systole (GAFA 1993), the Bolza surface among them;
+   - a critical point of index `2g − 1` in every `M_g` (JDG 1999), with the conjecture that this index is the
+     lowest. Fortier Bourque disproved that conjecture (Comment. Math. Helv. 2020).
+   - In genus 3 he conjectured the maximum `cosh(sys/2) ≤ 2 + √3`, attained by a surface `M(3)`, a local
+     maximum. **Open** as a global statement (Parlier).
+4. **Many maxima** (Fortier Bourque–Rafi, arXiv 1807.08367, `[source, P]` abstract): infinitely many local
+   maxima. For each `n ≥ 3` the number at height `L_n` grows super-exponentially along an arithmetic sequence of
+   genera, and level sets of the systole can have arbitrarily many components.
+5. **A C²-Morse function on the compactification** (Chen 2023, `[source, S]` via 2309.05801, Thm 2.5): the
+   smoothed systole `sys_T` is C²-Morse on `M̄_{g,n}`, with the product rule on boundary strata (the split's S45
+   face). **Index gap** (Chen 2309.05801, Thm 1.1, `[source, P]`): every critical point in `M_{g,n}` has index
+   `≥ C log log(g + n)`, so the low-degree rational homology of `M̄_{g,n}` comes from its boundary, the
+   nodal curves.
+6. **The smooth Hessian that finds orbifold points** (Kerckhoff 1983, Wolpert 1987, `[source, S]`):
+   - length functions are strictly convex along earthquake paths (Kerckhoff) or along Weil–Petersson
+     geodesics (Wolpert), and a filling sum of them is proper;
+   - so a sum over the orbit of a finite group has a unique minimum, which the group must fix. This proves
+     Nielsen realisation.
+
+   **Its genus-1 case is now in Lean** (`Convexity.lean`, no `sorry`):
+   - `ℓ₁ + ℓ_τ ≥ 2`, with equality **only at i**: the `S`-orbit `{1, τ}`;
+   - `ℓ₁ + ℓ_τ + ℓ_{1+τ} ≥ 2√3`, with equality **only at ρ**: the `ST`-orbit.
+
+   The script adds that both sums have Hessian `L·g`, are strictly convex along geodesics, and are invariant
+   under `S` and `ST`.
+
+**Worked example.** At `τ = 0.3 + 1.2i`:
+- `ℓ₁ = 1/1.2 = 0.833` and `ℓ_τ = (0.09 + 1.44)/1.2 = 1.275`, so `ℓ₁ + ℓ_τ = 2.108`, above 2.
+- Moving to `i` lowers the sum to exactly 2, the only point where it equals 2.
+- `S` sends `τ` to `−1/τ = −0.196 + 0.784i`, which swaps the two lengths. Their sum is unchanged at `2.108`.
+
+A symmetric convex bowl has its bottom on the axis of symmetry. Here the bowl's bottom is the square torus, the
+curve that `S` fixes.
+
+**Reading.** This answers the owner's "orbifold points" from the smooth side, complementing stage 4. The
+systole has corners at the orbifold points and finds them through ties. A sum of lengths over a symmetry orbit
+is smooth with a positive definite Hessian and finds the same points as its unique minima. In genus 1 both
+methods land on i and ρ. In genus `g` the second is Kerckhoff's and Wolpert's proof that every finite symmetry
+group is realised, which is why the orbifold points of `M_g` are exactly the curves with extra automorphisms.
+
+**Motif line.** Boundary row, and the interior: the orbifold points are the interior features (peak, pass), the
+pinches are the boundary. **Four-curve key fact:** `E_i` is the bottom of the `S`-bowl. Its symmetry `i` gives
+`Γ_i`, the fourth of the four curves on `E_i × E_i`.
+
+**Search record (Lean).** Only stage 1 to 3 lemmas (`lengthSq`, `normSq_add_mul`, `eq_rho_of`, `rho_re`, `rho_im`)
+and Mathlib's `UpperHalfPlane.I_re`, `I_im`, `coe_I`. Built first time. No Teichmüller space, Weil–Petersson
+metric or Nielsen realisation in the libraries (stage 0(a)), so genus `≥ 2` stays as statements. Full
+`lake build` passes (22 495 jobs).

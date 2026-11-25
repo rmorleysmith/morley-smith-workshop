@@ -86,6 +86,16 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S45 stage 6: genus 2 and beyond; Nielsen realisation in genus 1 (25 Nov 2026, `scripts/numerics/systole_genus2.py`)
+
+Standard library, 0.2 seconds, asserting.
+- Jenni's maximal genus-2 systole `2 arcosh(1 + √2) = 3.057142`, matching Fortier Bourque–Rafi's `L₁ ≈ 3.057`; the
+  Bolza octagon (angles `π/4`) has area `4π = 2π(2g − 2)`.
+- Exactly 24 Möbius maps permute the branch points `{0, ∞, ±1, ±i}` of `y² = x⁵ − x` (exact, Gaussian rationals); with
+  `y ↦ −y`, the 48 automorphisms of the Bolza curve.
+- Genus-1 orbit sums `ℓ₁ + ℓ_τ` and `ℓ₁ + ℓ_τ + ℓ_{1+τ}`: Hessian `L·g` (exact), strictly convex along 200 random
+  geodesics, invariant under `S` and `ST` (`10⁻¹²`), minimised exactly at i (value 2) and ρ (value `2√3`), `10⁻⁴`.
+
 ## S45 stage 5(b): the two pinches in higher genus (25 Nov 2026, `scripts/numerics/systole_split.py`)
 
 Standard library (imports S44's `schottky_theta.py`), about 80 seconds, asserting. Random period matrices, not
