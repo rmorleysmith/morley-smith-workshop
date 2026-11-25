@@ -3451,3 +3451,20 @@ level `k` is stable under `(ℤ/4)ˣ`.
 Not proved. That the characters index `H⁴_prim(Y)` with these Hodge types (Weil, Shioda; `[memory]`);
 the discriminant `2¹²⁶` (`[script]`, part E of `fermat_fourfold.py`).
 
+### S42 stage 9(a). Hodge classes of a Hodge structure on a lattice (`tau-track/TauTrack/S42/HodgeClasses.lean`, `HodgeClassesSiegel.lean`, 25 Nov 2026)
+
+Statement. `hodgeClasses hs k = ιℂ⁻¹(H^{k,n−k})`. For `n = 2k`: `x` Hodge iff `ιℂ x ∈ F^k`. For `n ≠ 2k`: only
+`0` (lattice embedding). Odd weight: none. Saturated. `siegelHodgeStructure Z`: none.
+
+1. **Lattice vectors are real**: the lattice conjugation fixes `ιℂ v` (`latticeConj_ι`).
+2. **`F^k` criterion**: for a real vector, `x ∈ H^{k,n−k} ⟺ x ∈ F^k ∧ x ∈ F^{n−k}`
+   (`mem_piece_iff_of_conj_eq`); with `n − k = k` the two conditions coincide.
+3. **Off the middle**: conjugation maps `H^{k,n−k}` to `H^{n−k,k}` (`conj_mem_piece`); a real vector in
+   the first is in both; the components are independent (`piece_iSupIndep.pairwiseDisjoint`), so it is 0.
+4. **Injectivity**: `ιℂ x = hℂ.equiv (1 ⊗ x)`, and `x ↦ 1 ⊗ x` is injective for flat `V`
+   (`Module.Flat.tensorProduct_mk_injective`).
+5. **Saturation**: `ιℂ(m • x) = (m : ℂ) • ιℂ x`; a complex subspace is closed under `(m : ℂ)⁻¹`.
+6. **Siegel**: weight 1 is odd; `ℤ^{n⊕n}` is free, hence flat.
+
+Not proved. Hodge classes for weight 2 instances (9(b)–(d)).
+

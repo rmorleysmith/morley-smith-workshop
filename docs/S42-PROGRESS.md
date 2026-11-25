@@ -31,7 +31,10 @@ survey or later paper). `[memory]` from memory, not yet checked. No statement he
 | 8(a)(b). The fourfold: `P·P = 7`, `P·P′ = −2` from Chern classes and from `H² = ` four planes; the Galois character `(142, 0, 42, 0)` from level-3 characters (`j(a) = p²(2/p)^{n₁(a)}`) | **done 25 Nov 2026** | scripts/numerics/fermat_fourfold.py (parts A, B) | see git log |
 | 8(c)(d). Type `(3,1)`: `j(a) = pπ²(2/p)^{n₁(a)}`, so 15 characters carry `ψ`, 6 carry `ψχ₈`, `s = 15 + 6(2/p)`; `L(H⁴(Y), s) = ζ(s−2)^{46}L(s−2,χ₋₄)^{46}L(s−2,χ₈)^{25}L(s−2,χ₋₈)^{25}L(η(4z)⁶, s−1)^{15}L(η(4z)⁶⊗χ₈, s−1)⁶` at all odd `p < 1000`; poles 46/92/142 | **done 25 Nov 2026** | scripts/numerics/fermat_fourfold.py (parts C, D) | see git log |
 | 8(e). Plane lattice `1¹⁰⁰2²4⁴8³⁰16⁴32²`, `det = 2¹²⁶` (2-adic Smith form + coprime minors); Lean `decide`: 183 characters, 21/141/21, 91/50 by parity of 1s, middle level Galois-stable (general `m = 2k`); Shioda and Ran stated | **done 25 Nov 2026** | scripts/numerics/fermat_fourfold.py (part E); tau-track/TauTrack/S42/FermatFourfoldChars.lean | see git log |
-| 9. Hodge classes in Lean | not started | | |
+| 9(a). Lean: `hodgeClasses hs k` on TauCeti's `HodgeStructure`; `F^k` criterion at `n = 2k`; none off the middle or in odd weight; saturated; none for `siegelHodgeStructure Z` | **done 25 Nov 2026** | tau-track/TauTrack/S42/HodgeClasses.lean, HodgeClassesSiegel.lean | see git log |
+| 9(b). Lean: `Λ²` of `siegelHodgeStructure Z`; rank 4 at `Z = i·1₂` | not started | | |
+| 9(c). Lean: Hodge classes in `T ⊗ T` have rank 2 | not started | | |
+| 9(d). Lean: `2 + 400 + 2 = 404` from Künneth pieces | not started | | |
 | 10. Dictionary | not started | | |
 
 ## Stage 0: prior art and library scan
@@ -1689,7 +1692,67 @@ transcendental classes have to be combined to be integral. For the fourfold the 
 of the 42 transcendental directions; `H⁴(Y, ℤ)` is the plane lattice and `T_Y` glued along it, the
 fourfold version of stage 7.
 
+## Stage 9(a): Hodge classes in Lean (25 Nov 2026)
+
+`tau-track/TauTrack/S42/HodgeClasses.lean` (general) and `HodgeClassesSiegel.lean` (instance). Builds
+(`lake build`, 21,357 jobs), no `sorry`, axioms `propext, Classical.choice, Quot.sound`. All results
+`[Lean]`.
+
+Search (25 Nov 2026). TauCeti at the pin has `Geometry/Hodge/` (35 files): `HodgeStructureOn W ω n` (a
+bounded decreasing filtration `F` on a complex space with conjugation `ω`, `n`-opposed to its conjugate),
+`HodgeStructure hℂ n` (the case of the conjugation induced by a lattice `ιℂ : V → Vℂ`), the Hodge
+components `piece p = F^p ∩ conj F^{n−p}`, `mem_piece_iff_of_conj_eq`, `conj_mem_piece`,
+`piece_iSupIndep`, `latticeConj_ι`, and weight-one structures (`WeightOne/`). It has no Hodge-class
+predicate (§0.5: none on `main` either). `Paul-Lez/HodgeConjecture` is Apache-2.0; its
+`HodgeStructure.Pure.hodgeClasses` (on a rational structure) is the model, credited in the file header;
+no code is copied.
+
+### Definitions
+- A **pure Hodge structure of weight `n`** on a lattice `V` (TauCeti): a decreasing filtration
+  `F^p ⊂ Vℂ = ℂ ⊗ V` such that `F^p ⊕ conj(F^{n+1−p}) = Vℂ` for every `p`. Its **Hodge components** are
+  `H^{p,n−p} = F^p ∩ conj(F^{n−p})`, and `Vℂ = ⊕_p H^{p,n−p}` (TauCeti's `isInternal_piece`).
+- The **Hodge classes of type `(k, n−k)`**: `hodgeClasses hs k = {x ∈ V : ιℂ x ∈ H^{k,n−k}}`, a subgroup of
+  `V`. The interesting case is `n = 2k`: classes of type `(k, k)`.
+
+### Results
+1. `mem_hodgeClasses_iff_F`: **for `n = 2k`, `x ∈ V` is a Hodge class iff `ιℂ x ∈ F^k`**. A lattice vector is
+   fixed by conjugation (`latticeConjugation_ι`), so it lies in `F^k ∩ conj F^k = H^{k,k}` as soon as it
+   lies in `F^k`.
+2. `iota_eq_zero_of_mem_hodgeClasses`, `hodgeClasses_eq_bot`: **off the middle (`n ≠ 2k`) there are no
+   non-zero Hodge classes**: such an `x` would lie in `H^{k,n−k}` and, by conjugation, in `H^{n−k,k}`, and
+   distinct Hodge components meet only in 0 (`piece_iSupIndep`).
+3. `hodgeClasses_eq_bot_of_odd`: **a Hodge structure of odd weight has no Hodge classes.**
+   `iota_injective_of_flat`: a flat lattice embeds in its complexification (so the hypotheses apply to
+   every free lattice).
+4. `mem_hodgeClasses_of_smul`: **the Hodge classes are saturated**: `m • x` Hodge with `m ≠ 0` implies `x`
+   Hodge. So the lattice of integral Hodge classes is always primitive in `V`, the fact used for `NS(X)`
+   in stage 7 and for the plane lattice of `Y` in stage 8(e).
+5. `hodgeClasses_siegel_eq_bot`: **for every `Z` in the Siegel upper half-space, `siegelHodgeStructure Z`
+   (weight one, our `Siegel/Hodge.lean`) has no Hodge classes**: the first cohomology of an abelian
+   variety carries none. They first appear in `Λ²` (stage 9(b)).
+
+Outline: `docs/PROOF-OUTLINES.md`, "S42 stage 9(a)".
+
+### Worked example: the Fermat quartic, by hand
+For `X` (stage 6–7) `H²` has weight 2, so Hodge classes have type `(1,1)`: by result 1 they are the integral
+classes in `F¹ = H^{2,0} ⊕ H^{1,1}`, i.e. the classes orthogonal to the holomorphic 2-form `ω`. In `T`
+(`diag(8,8)`, `ω = e₁ + ie₂`, stage 7) an integral `x = ae₁ + be₂` has `x·ω = 8(a + ib)`, which vanishes only for
+`x = 0`: `T` contains no Hodge class, as the definition of `T` requires; the 20 independent Hodge classes
+are those of `NS`. (This instance is not in Lean; 9(c) does the analogous computation for `T ⊗ T`.)
+
+### Physical reading (analogy)
+A Hodge class is an integral flux that is "neutral" for the complex structure: it has no `(2,0)` or
+`(0,2)` part, so it does not couple to the holomorphic form. Result 2 says that only middle-degree
+fluxes can be neutral, result 4 that neutrality is a property of directions in the lattice (divide a
+neutral flux by an integer and it stays neutral), and result 5 that a torus (weight one) has no neutral
+one-cycles at all.
+
 ## Reusable components
+`tau-track/TauTrack/S42/HodgeClasses.lean` (stage 9(a)): `hodgeClasses`, `mem_hodgeClasses`,
+`latticeConjugation_ι`, `mem_hodgeClasses_iff_F`, `iota_eq_zero_of_mem_hodgeClasses`,
+`iota_injective_of_flat`, `hodgeClasses_eq_bot`, `hodgeClasses_eq_bot_of_odd`, `mem_hodgeClasses_of_smul`.
+`HodgeClassesSiegel.lean`: `hodgeClasses_siegel_eq_bot`.
+
 `tau-track/TauTrack/S42/FermatFourfoldChars.lean` (stage 8(e)): `card_fermatChars_four_six`,
 `card_six_level_one` … `card_six_level_five`, `onesCount`, `card_six_level_three_even_ones/odd_ones`,
 `unitAct_three'`, `unitAct_one'` (any number of variables), `six_level_three_stable`,
