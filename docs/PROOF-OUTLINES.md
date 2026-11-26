@@ -4375,3 +4375,17 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
    to the axis class. S46's `esymmF` on the set of a list without repetition equals `e_m` of the list (induction,
    `esymmF_insert`); so S47's `esymmClass g c` is `e_c` of the axis classes, and 1 gives the image. Stage 2 says
    that image is Hodge at every `Z`.
+
+### S48 stage 11(b). The gap 64 as an index (`tau-track/TauTrack/S48/GlueIndex.lean`, 26 Nov 2026)
+
+1. **The two subgroups.** `NS = {x₁₂ = N x₃₄, x₂₃ = N x₁₄}` and `T = {x₁₂ = −N x₃₄, x₂₃ = −N x₁₄, x₁₃ = x₂₄ = 0}`: closed
+   under sums and negatives because the conditions are linear. S43's two theorems identify them with the Hodge
+   classes and their orthogonal complement.
+2. **`NS ∩ T = 0`.** `N x₃₄ = −N x₃₄` with `N > 0` gives `x₃₄ = 0`; likewise `x₁₄ = 0`; the other coordinates follow.
+3. **The kernel.** On `NS` the two coordinates of the glue map are `2N·x₃₄` and `2N·x₁₄`; on `T` they are `0`.
+   Conversely, if `x₁₂ + N x₃₄ = 2N s` and `x₂₃ + N x₁₄ = 2N t`, put `y = (x₃₄ − s)·t₁ + (x₁₄ − t)·t₂ ∈ T`; then
+   `x − y ∈ NS` (two linear checks).
+4. **Onto.** The class with `x₁₂ = a`, `x₂₃ = b` and the rest zero maps to `(a, b)`.
+5. **The index.** The index of a kernel is the size of the image (Mathlib), and `|(ℤ/2N)²| = 4N²`. The first
+   isomorphism theorem gives the quotient group.
+6. **The discriminant.** S43's Gram matrix `diag(−2N, −2N)` has determinant `4N²`.

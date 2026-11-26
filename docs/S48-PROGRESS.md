@@ -35,7 +35,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 8(c) | **Added 26 Nov 2026 on the owner's word** ("Yes, add it. I think this will augment things"; asked in a fork: Ramanujan, secants and geodesics). **Geodesic periods on `X₀(11)`: the real-quadratic twin of stage 1.** For `D > 0` with 11 split, the closed geodesic of `Q = [11, b, c]`; its period `p(Q) = period of γ_Q ∈ Γ₀(11)`, an integer vector of `Λ_f`; the class sum `P_D`; **`P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)`**. A probe exists and passes for 13 discriminants (`scripts/numerics/geodesic_periods_11a.py`, untracked until this stage records it). To do: the entry (objects and maps first; tandem lines: Heegner point ↔ geodesic, `L′` ↔ `L`, extension ↔ period); grade the sources (Waldspurger, Popa 2006, Shintani, Kohnen; Duke–Imamoḡlu–Tóth 2011; Bruinier–Ono 2010; Lalín–Rodrigue–Rogers 2014, Berndt–Straub 2016: all `[memory]` now); `docs/NUMERICS.md`; then Lean: `period11 γ_Q` for `D = 5` (`γ = [[−2, −1], [11, 5]]`, period `Ω` by the probe) as an explicit lattice vector if S36's symbols reach it, else a construction sheet | (i) recorded 26 Nov 2026: the script is tracked, the law holds to `10⁻¹¹` on 13 discriminants, the sources are graded `[memory]` (entry "Stage 8(c)(i)"). (ii) done 26 Nov 2026: Lean: **the period of the geodesic of `D = 5` is `−5·I₀`** (in the normalisation `2πi∫`: `5L(f, 1) = Ω`); the four cusps `a/5`; **`g(χ)·L(f ⊗ χ, 1) = 25·L(f, 1)`** for the quadratic character mod 5; **the law `(2πi·period)² = L(f, 1)·g(χ)·L(f ⊗ χ, 1)`** (`S48/GeodesicFive.lean`) | see git log |
 | 9 | C2: the Tate parameter as an extension class. Lean: `q = e^{2πiζ}`; **extensions of `ℤ` by `ℤ(1)` are classified by `q`** (`Ext¹(ℤ, ℤ(1)) = ℂ^×`), in the period-map model and on TauCeti's `MixedHodgeStructure`; **the monodromy `1 + N` is the shear by `m`, an isomorphism `E_ζ → E_{ζ+m}` that leaves `q` unchanged**; **on graded pieces `N` is multiplication by `m`, with cokernel of order `|m|`**; at `p = 11` for 11a1: `Δ = −11⁵`, local index 5, cokernel of order 5 (`S48/TateExtension.lean`) | done 26 Nov 2026 | see git log |
 | 10 | B3: `X₀(23)` inside its Jacobian, exactly. Script, integers only: the lattice `H¹(X₀(23), ℤ)` from Manin symbols, with unimodular pairing; the Hecke action, **`T₂² + T₂ − 1 = 0`** (real multiplication by `ℤ[φ]`); **the cusp class has order 11**; **`NS(J₀(23)) = ℤθ ⊕ ℤθ₂`, Gram `[[2, −1], [−1, −2]]`, spanned by the curve and its image under the automorphism `T₂`**; **Picard number exactly 2** (Frobenius at `p = 2, 5, 7`, with Tate's theorem); `#J(𝔽_p) = 11, 11, 44, 44`; an equation checked by point counts (`x0_23_exact.py`) | done 26 Nov 2026 | see git log |
-| 11 | Integral classes in Lean. (a): **`θ^c/c!` is a primitive vector of `Λ^{2c}(ℤ^{2g})`, for every `g` and `c ≤ g`**: the divided power `e_c` over any commutative ring; `θ^c = c!·e_c`; two contractions act as `∂/∂ν_k`; a linear functional with value 1 on `e_c`; so `e_c = m·x ⟹ m = ±1`, `n·x = m·e_c ⟹ n ∣ m`, and `θ^c = m·x ⟹ m ∣ c!`; **the ring map `Λ^*ℤ^{2g} → Λ^*ℝ^{2g}` carries `e_c` to S47's class, Hodge at every `Z ∈ ℍ_g`** (`S48/IntegralClasses.lean`). (b): S43's gap 64 as an index of lattices: open | (a) done 26 Nov 2026 | see git log |
+| 11 | Integral classes in Lean. (a): **`θ^c/c!` is a primitive vector of `Λ^{2c}(ℤ^{2g})`, for every `g` and `c ≤ g`**: the divided power `e_c` over any commutative ring; `θ^c = c!·e_c`; two contractions act as `∂/∂ν_k`; a linear functional with value 1 on `e_c`; so `e_c = m·x ⟹ m = ±1`, `n·x = m·e_c ⟹ n ∣ m`, and `θ^c = m·x ⟹ m ∣ c!`; **the ring map `Λ^*ℤ^{2g} → Λ^*ℝ^{2g}` carries `e_c` to S47's class, Hodge at every `Z ∈ ℍ_g`** (`S48/IntegralClasses.lean`). (b): **S43's gap 64 as an index**: for `E_i × E_{Ni}`, the map `x ↦ (x₁₂ + N·x₃₄, x₂₃ + N·x₁₄)` from `Λ²ℤ⁴` onto `(ℤ/2N)²` has kernel `NS ⊕ T`; so **`Λ²ℤ⁴/(NS ⊕ T) ≅ (ℤ/2N)²` and the index is `4N²`**, the determinant of the Gram matrix of `T`; 64 at `N = 4` (`S48/GlueIndex.lean`) | done 26 Nov 2026 | see git log |
 | 12 | BSD for 11a1, conditional, against TauCeti's statement | | |
 | 13 | D4 and the `(p, p)` comparison | | |
 | 14 | The package | | |
@@ -51,7 +51,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 5 | `η(z)²η(11z)² ≡ Δ (mod 11)` | `[Lean]` (stage 7(a)): the series identity over `𝔽₁₁` and `τ(n) ≡ a_n (mod 11)` | `[Lean]` | 7 | done |
 | 6 | Points as extensions | `[Lean]`: the period-map model with integral isomorphisms (5(a)); the mixed Hodge structure on TauCeti's `MixedHodgeStructure`, with the two classifications matched (5(b)). `[memory]`: Carlson's general theorem; not computed: the `Ext¹` group of the category | `[Lean]` | 5 | done |
 | 7 | The Clifford module; Markman at `n = 1` | the module and the first pure spinors: `[Lean]` (stage 3(b)); the spinor square at `n = 1, 2, 3`: `[script]`, exact (stage 6(a)); the annihilator of `exp(ω)`, the `K`-structure and `Ωⁿ = n!·Λ^{2n}W` for every `n`: `[Lean]` (stage 6(b)); `E_i⁴` against S43: `[script]`, exact (stage 6(c)) | `[Lean]` | 3(b), 6 | done; the spinor square stays `[script]`, `n ≤ 3` |
-| 8 | `θ^c/c!` primitive; S43's gap 64 | primitivity: `[Lean]`, every `g` and `c ≤ g` (stage 11(a)); the gap 64: the Gram matrices `[Lean]` (S43, S47), the index `[script]` | `[Lean]` | 11 | (a) done; (b) open |
+| 8 | `θ^c/c!` primitive; S43's gap 64 | primitivity: `[Lean]`, every `g` and `c ≤ g` (stage 11(a)); the gap 64: the index `[Lean]`, with the quotient group `(ℤ/2N)²` (stage 11(b)) | `[Lean]` | 11 | done |
 | 9 | Gross–Zagier, Gross–Kohnen–Zagier numerically | Gross–Zagier on four points: `[script]`, 25 digits (stage 8(a)); the theorem `[memory]`. Gross–Kohnen–Zagier on 37a1: the multiples `b(d)`, the Hecke relation and the `L`-values `[script]` (stage 8(b)); Zagier's theorem `b(d) = c(d)` `[source, P, OCR]`; `g` not built | `[script]` | 8 | (a), (b) done |
 | 10 | BSD for 11a1, conditional | pieces `[Lean]` | `[Lean]`, conditional | 12 | |
 | 11 | `X₀(23) ⊂ J₀(23)`, exact | `[script]`, numerical | `[script]`, exact | 10 | done |
@@ -63,6 +63,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **S43's gap 64 as an index**: `NS` and `T` of `E_i × E_{Ni}` as additive subgroups of `Λ²ℤ⁴ = ℤ⁶`; they are S43's Hodge classes and their orthogonal complement for the wedge pairing; `NS ∩ T = 0`; the glue map `x ↦ (x₁₂ + N·x₃₄, x₂₃ + N·x₁₄)` to `(ℤ/2N)²`, onto; **its kernel is `NS ⊕ T`**; **`Λ²ℤ⁴/(NS ⊕ T) ≅ (ℤ/2N)²`**; **the index is `4N²`**; it equals `det Gram(T)`; it is the index at `N = 1` times `N²`; **64 at `N = 4`**, 16 at `N = 2`, 4 at `N = 1` | `L6`, `nsLattice`, `trLattice`, `mem_nsLattice`, `mem_trLattice`, `mem_nsLattice_iff_hodge`, `mem_trLattice_iff_perp`, `nsLattice_inf_trLattice`, `glue`, `glue_apply`, `glue_surjective`, `ker_glue`, `glueEquiv`, `index_ns_sup_tr`, `index_eq_disc`, `index_eq_index_one_mul_sq`, `gap_sixty_four_index`, `index_two`, `index_one` | `tau-track/TauTrack/S48/GlueIndex.lean` | `[Lean]` (uses S43's `mem_hodgeClasses_N`, `perp_hodgeClasses_iff`, `wedgeZ_tN`; Mathlib's `AddSubgroup.index_ker`) |
 | **`θ^c/c!` is primitive in `Λ^*ℤ^{2g}`**: `e_m(ν)` of a list of classes in any ring, preserved by ring maps; `(x + s)^{m+1} = s^{m+1} + (m + 1)·x·s^m` for commuting `x, s`, `x² = 0`; **`(Σ ν_k)^m = m!·e_m(ν)`**; `δ ⌟ (x ∧ y ∧ z) = δ(x)·(y ∧ z) − δ(y)·(x ∧ z) + x ∧ y ∧ (δ ⌟ z)`; a functional killing the `a_j, b_j` of the list passes through `e_m` and kills it; **`β_k ⌟ (α_k ⌟ e_{m+1}(k :: l)) = e_m(l)`**; **a linear functional with value 1 on `e_c`, `c ≤ \|l\|`**; **`e_c = m·x ⟹ m` a unit**; **`n·x = m·e_c ⟹ n ∣ m`**; **`θ^c = m·x ⟹ m ∣ c!`**; over `ℤ` on `ℤ^{Fin g ⊕ Fin g}`: `θ^c = c!·e_c`, `m = ±1`, saturation, `m ∣ c!`; `esymmF` of a list's set is `e_m` of the list; S47's `esymmClass g c` is `e_c` of the axis classes; **the ring map `Λ^*ℤ^{2g} → Λ^*ℝ^{2g}` sends `e_c` to `esymmClass g c`**; **`e_c` is Hodge at every `Z ∈ ℍ_g`** | `divPowL`, `divPowL_zero`, `divPowL_nil_succ`, `divPowL_cons_succ`, `map_divPowL`, `add_pow_succ_of_mul_self_eq_zero`, `sum_pow_eq_factorial_smul_divPowL`, `pairClass`, `pairClass_mul_self`, `pairClass_commute`, `contractLeft_pair_mul`, `DualFrame`, `contractLeft_divPowL_mul`, `contractLeft_divPowL`, `lower_divPowL`, `exists_linearMap_divPowL_eq_one`, `exists_dual_divPowL_eq_one`, `isUnit_of_divPowL_eq_smul`, `dvd_of_smul_eq_smul_divPowL`, `dvd_factorial_of_sum_pow_eq_smul`, `stdA`, `stdB`, `dualFrame_std`, `latticeTheta`, `latticeDivPow`, `latticeTheta_eq`, `latticeTheta_pow`, `latticeDivPow_primitive`, `latticeDivPow_saturated`, `dvd_factorial_of_latticeTheta_pow`, `esymmF_toFinset_eq_divPowL`, `esymmClass_eq_divPowL`, `latticeToRealLin`, `latticeToReal`, `latticeToReal_ι`, `latticeToReal_pairClass`, `latticeToReal_divPow`, `latticeDivPow_hodge` | `tau-track/TauTrack/S48/IntegralClasses.lean` | `[Lean]`, the first part over any commutative ring (uses stage 6(b)'s `wedgePair_commute`, `wedgePair_mul_self`; S46's `esymmF`; S47's `esymmClass`; stage 2's `esymmClass_mem_siegel`) |
 | **`X₀(23)` inside `J₀(23)`, exactly**: `M*` of rank 5, `δ ∈ M*` in the radical of `P`; **`P/6` integral and unimodular on `H¹ = M*/ℤδ`**; Merel's `T_p` preserve `M*`, `T_pδ = (p + 1)δ`, commute, self-adjoint (`p = 2, 3, 5, 7`); on `S₂ = ⟨η(z)²η(23z)², η(z)η(23z)θ_Q⟩`: `x² + x − 1`, `x² − 5`, `x² + 2x − 4`, `x² − 2x − 4`; **the same polynomials annihilate `T_p` on `H¹`**; **`(T₂² + T₂ − 1)v = n_vδ`, `n_δ = 11`, the others of gcd 1: the cusp class has order 11**; **`θ·θ = 2`, `θ·θ_p = t_p`, `θ_p·θ_p = 2n_p`; Gram of `(θ, θ₂)` is `[[2, −1], [−1, −2]]`, determinant `−5`**; **`θ(T₂·, T₂·) = θ − θ₂`; the curve and its image under `T₂`: `[[2, 3], [3, 2]]`**; the Frobenius quartics irreducible; **`s_m(a_p) ∉ ℚ` for `m ≤ 30`, `p = 2, 5, 7`** (Picard number 2, with Tate's theorem); `Nm(p + 1 − a_p) = P_p(1) = 11, 11, 44, 44`; `τ(n) ≡ c(n) (mod 23)`, `n ≤ 400`; `y² = (x³ − x + 1)(x³ − 8x² + 3x − 7)` has `p + 1 − t_p` points at ten primes | asserts A–J | `scripts/numerics/x0_23_exact.py` | `[script]`, exact (standard library, 0.1 s) |
 | **The Tate parameter as an extension class**: `tateParam ζ = e^{2πiζ} ≠ 0`; `q(ζ) = q(ζ′)` iff `ζ′ − ζ ∈ ℤ`; every `q ≠ 0` occurs; `q(ζ + m) = q(ζ)`; **`E_ζ ≅ E_{ζ′}` iff `q(ζ) = q(ζ′)`** (period map `k ↦ k` of `ℤ(1)`); `tateExtension ζ`, a mixed Hodge structure on `ℤ × ℤ` with weights `−2`, `0`; **an integral shear respects its Hodge filtrations iff the parameters agree**; `N_m(h, n) = (m·n, 0)`, `N² = 0`; **the shear by `m` is `1 + N_m`**; the shear by `μ` is an isomorphism `E_z → E_{z + p(μ)}`; **the monodromy is an isomorphism `E_ζ → E_{ζ+m}`**; `N_m` on graded pieces is multiplication by `m`, its range is `mℤ`, **of index `|m|`**; **11a1 at 11: `Δ = −11⁵`, local index 5, cokernel of order 5** | `tateParam`, `tateParam_ne_zero`, `tateParam_eq_iff`, `exists_tateParam_eq`, `tateParam_add_int`, `exists_isExtIso_tate_iff`, `mem_tateMHS_WC`, `tateExtension`, `tateExtension_shear_iff`, `monoN`, `monoN_apply`, `monoN_monoN`, `shear_eq_add_monoN`, `isExtIso_shear`, `monodromy_isExtIso`, `grN`, `monoN_eq_grN`, `range_grN`, `index_range_grN`, `level11_three_fives` | `tau-track/TauTrack/S48/TateExtension.lean` | `[Lean]` (uses stage 5's `exists_isExtIso_iff`, `extension`, `shearC_map_F_iff`; TauCeti's `Δ_curve11a2`, `tateLocalIndex_curve11a2_11`) |
@@ -93,6 +94,15 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 ## Open problems
 
+- **Stage 11(b): what the index statement leaves out.**
+  - The general theorem (in a unimodular lattice, a primitive sublattice and its orthogonal complement have
+    isomorphic discriminant groups, and the index of their sum is that order) is not formalised. `index_eq_disc`
+    is proved by computing both sides for this family.
+  - That `−wedgeZ` is the intersection form (the orientation; `[script]` in S43), and that the transcendental
+    lattice of the Fermat quartic is `diag(8, 8)` (`[source, S]`, S43).
+  - The isogeny reading in Lean is `index_eq_index_one_mul_sq`, a relation between two indices. That `f^*T(B) = T(A)`
+    for the isogeny `f` of degree `N` is `[script]` (`N ≤ 8`, S47 stage 7(c)).
+
 - **Stage 11(a): what the Lean statement leaves out.**
   - It is stated in the whole exterior algebra. That `e_c` lies in the graded piece `Λ^{2c}` is not proved (primitive
     in the algebra implies primitive in the piece, so nothing is lost for the result).
@@ -103,7 +113,6 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
     input of stage 2); for a very general variety of dimension `≥ 4` and `2 ≤ c ≤ g − 1` it is claimed not
     (Engel–de Gaay Fortman–Schreieder, unrefereed).
   - `exp(θ) = Σ_c e_c` (the pure spinor of stage 6(b) is the sum of the divided powers) is `[hand]`.
-  - **Stage 11(b), open**: S43's gap 64 as the index of `NS ⊕ T` in `Λ²ℤ⁴`.
 - **Stage 6(d), open** (added in a fork on the owner's word; found unstarted on 26 Nov 2026 at stage 11): the Weil
   classes of `X × X̂` are Hodge for every `Z`. To be done before the package.
 
@@ -1892,3 +1901,74 @@ not make them fractional, which is the statement `θ^c = c!·e_c`. `docs/PHYSICS
   is their sum and `e₂` is the class of a point. `θ` and its divided powers are sums over the blocks: they are on
   the theta side of the split and contain no cross term.
 - *The landscape.* `exp(θ)` is the pure spinor behind Markman's sheaves (stage 6); the level-11 form does not enter.
+
+## Stage 11(b): S43's gap 64 as an index: `Λ²ℤ⁴/(NS ⊕ T) ≅ (ℤ/2N)²` (26 Nov 2026)
+
+**Search first.**
+- Ours: S43 `ShiodaInose.lean` (`mem_hodgeClasses_N`, `perp_hodgeClasses_iff`, `tN₁`, `tN₂`, `wedgeZ_tN`, all on the
+  integral lattice `ℤ⁶`); S47 `Isogenies.lean` (`gap_sixty_four`: the arithmetic `8·8 = (2·2)·4²`; the Gram matrices
+  through the projection formula, over `ℝ`).
+- Mathlib: `AddSubgroup.index_ker` (the index of a kernel is the size of the image),
+  `QuotientAddGroup.quotientKerEquivOfSurjective`, `ZMod.intCast_zmod_eq_zero_iff_dvd`;
+  `AddSubgroup.index_eq_natAbs_det` (index as a determinant of a basis; not needed).
+- TauCeti: no discriminant groups of lattices.
+
+**Objects.**
+- `A = E_i × E_{Ni}`, with `H₁ = ℤ⁴`: `e₁, e₃` belong to the first factor and `e₂, e₄` to the second.
+- `H²(A, ℤ) = Λ²ℤ⁴ = ℤ⁶`, with coordinates `x₁₂, x₁₃, x₁₄, x₃₄, x₂₄, x₂₃`, and the wedge pairing (the intersection form
+  up to sign).
+- The **Néron–Severi lattice** `NS`: the Hodge classes. In coordinates: `x₁₂ = N·x₃₄` and `x₂₃ = N·x₁₄`. Rank 4.
+- The **transcendental lattice** `T`: the classes orthogonal to `NS`. It is `ℤt₁ ⊕ ℤt₂` with `t₁ = e₃₄ − N e₁₂`,
+  `t₂ = e₁₄ − N e₂₃`, and Gram matrix `diag(2N, 2N)`. Rank 2.
+- `NS ⊕ T`: a subgroup of `H²` of rank 6, so of finite index. The quotient `H²/(NS ⊕ T)` is the **glue group**
+  (the discriminant group of `T`): it measures how far `H²` is from splitting into an algebraic and a transcendental
+  part over `ℤ`.
+
+**Maps.**
+- The **glue map** `H² → ℤ/2N × ℤ/2N`, `x ↦ (x₁₂ + N·x₃₄, x₂₃ + N·x₁₄)`.
+- The isogeny `E_i × E_{Ni} → E_i × E_i` of degree `N` (S47 stage 7(c)).
+
+**Result** `[Lean]`, `tau-track/TauTrack/S48/GlueIndex.lean` (standard axioms, no `sorry`), for every `N ≥ 1`.
+- `mem_nsLattice_iff_hodge`, `mem_trLattice_iff_perp`: the two subgroups are S43's Hodge classes and their
+  orthogonal complement.
+- `nsLattice_inf_trLattice`: `NS ∩ T = 0`.
+- `ker_glue`: **the kernel of the glue map is `NS ⊕ T`.** `glue_surjective`: it is onto.
+- `glueEquiv`: **`H²/(NS ⊕ T) ≅ (ℤ/2N)²`.**
+- `index_ns_sup_tr`: **`[H² : NS ⊕ T] = 4N²`.** `index_eq_disc`: it is the determinant of the Gram matrix of `T`.
+- `index_eq_index_one_mul_sq`: the index at `N` is the index at `N = 1` times `N²`.
+- `gap_sixty_four_index`: **64 at `N = 4`.** Also 16 at `N = 2` and 4 at `N = 1`.
+
+**Worked example** (`N = 4`, the partner of the Fermat quartic).
+- `n₁ = 4e₁₂ + e₃₄ ∈ NS` and `t₁ = e₃₄ − 4e₁₂ ∈ T`. Then `n₁ − t₁ = 8e₁₂` and `n₁ + t₁ = 2e₃₄`.
+- The glue map sends `e₁₂` to `(1, 0)`, of order 8: `8e₁₂` lies in `NS ⊕ T` and no smaller multiple does.
+  It sends `e₃₄` to `(4, 0)`, of order 2.
+- So `e₁₂ = n₁/8 − t₁/8`: an integral class whose algebraic part `n₁/8` is not integral.
+- The quotient is `(ℤ/8)²`, of order 64.
+
+**What it means.**
+1. S47 had the number as arithmetic, `8·8 = (2·2)·4²`. It is now an index of subgroups of `H²(A, ℤ)`, with the
+   quotient group named.
+2. `64 = 4·4²` in Lean: the 4 is the index for `E_i × E_i` (the group `(ℤ/2)²`), and `4² = N²` is the square of the
+   degree of the isogeny.
+3. Every integral class is `x = x_NS + x_T` with denominators dividing `2N`. The glue group records the
+   denominators. It is not a failure of the Hodge conjecture: in degree 2 every integral Hodge class is algebraic
+   (Lefschetz, `[source, S]`).
+4. With 11(a): two statements about division in a lattice. `θ^c/c!` cannot be divided at all; `e₁₂` cannot be split
+   into algebraic and transcendental parts, and `2N·e₁₂` can.
+
+**Physical reading (an analogy).** `docs/PHYSICS-LINKS.md`, A8: an isogeny is a quotient by a finite group of
+translations, a free orbifold; it leaves the rational charges alone and changes the charge lattice by a finite
+index. The glue group is where that shows.
+
+**The tandem line.**
+- *Twin (BSD).* The finite groups of the Birch and Swinnerton-Dyer formula (torsion, components, `Ш`) are invisible
+  to rational data in the same way, and an isogeny moves them: the three curves of conductor 11 differ by
+  isogenies of degree 5, and stage 9's cokernel of `N_m` has order `|m|`. Here the isogeny of degree `N` multiplies
+  the glue by `N²`.
+- *Special point and transport.* The special point is the CM point: the period of `T` is `[1 : i]` (S43,
+  `omegaN_eq_T`). The transport is the isogeny of degree `N`.
+- *Four curves, Heegner points, the split.* The glue map reads only the four cross coordinates `x₁₂, x₃₄, x₂₃, x₁₄`;
+  the block classes `e₁₃, e₂₄` (the two factors) are in its kernel. The cross terms have rank 4: half is Hodge
+  (`N e₁₂ + e₃₄`, `e₁₄ + N e₂₃`, the part that graphs of maps between the factors contribute) and half is `T`. The glue is the index of that splitting.
+- *The landscape.* At `N = 4`, `T = diag(8, 8)` is the transcendental lattice of the Fermat quartic, whose point
+  counts carry `η(4z)⁶` (S43).
