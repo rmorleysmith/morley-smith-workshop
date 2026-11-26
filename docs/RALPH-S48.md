@@ -68,7 +68,11 @@ The first is in hand: our level-11 Abel–Jacobi map sends the CM points for `D 
 7. **B2 and the eta congruence (BSD, landscape).** Lean: the `q`-expansion form of
    `div (η(z)/η(11z))¹² = 5(0) − 5(∞)`; `η(z)²η(11z)² ≡ Δ (mod 11)`, so `τ(n) ≡ a_n(11a) (mod 11)`.
 8. **A2, numerics (BSD).** (a) Gross–Zagier on 11a1's twists, with our `⟨f, f⟩`. (b) Heegner points on 37a1 as
-   multiples of `(0, 0)` against the coefficients of the weight-3/2 form.
+   multiples of `(0, 0)` against the coefficients of the weight-3/2 form. (c) **Added 26 Nov 2026 on the owner's
+   word**: geodesic periods on `X₀(11)` for `D > 0`, the real-quadratic twin of stage 1
+   (`scripts/numerics/geodesic_periods_11a.py`; `P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)`); record it, grade its sources, then
+   one period in Lean through `period11`. (The running loop's copy of this brief is frozen; the stage table in
+   `docs/S48-PROGRESS.md` carries this sub-stage.)
 9. **C2, the Tate parameter as an extension class.** Lean; link with S47 stage 6 and `c_p = v_p(q)`.
 10. **B3, genus 2.** Script, exact: `X₀(23) ⊂ J₀(23)`, the lattice, the Hecke action, Néron–Severi rank 2.
 11. **Integral classes in Lean** (plan queue 8): `θ^c/c!` primitive; S43's gap 64.
