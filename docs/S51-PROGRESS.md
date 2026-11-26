@@ -42,8 +42,8 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 8(a) | R2 `[Lean]` (`TauTrack/S51/RankLower.lean`, `Rank389.lean`). General: **a relation among integral points of a curve over `ℤ` holds modulo every prime `p ∤ Δ`** (`sum_zsmul_some_zmod_eq_zero`); a parity functional from a point of order 2 (`even_sum_mul_of_sum_zsmul_eq_zero`); descent (`linearIndependent_of_forall_even`); torsion-free from two point counts (`torsion_eq_bot_of_coprime`). **389a1: `E(ℚ)` is torsion-free** (`#E(𝔽₂) = 5`, `#E(𝔽₇) = 13`), **`(0, 0)` and `(−1, 1)` are independent, and `2 ≤ rank E(ℚ)`** (`two_le_finrank_point_curve389a1`); certificates modulo 3 and 17 (`rank_lower_certificates.py`). Rank ≥ 1 for 37a1 is TauCeti's `finrank_point_curve37a1_pos` | done 26 Nov 2026 | see git log |
 | 8(b) | R2 `[Lean]` (`TauTrack/S51/Rank5077.lean`). **5077a1: `E(ℚ)` is torsion-free** (`#E(𝔽₂) = 5`, `#E(𝔽₃) = 7`), **`(−2, 3)`, `(−1, 3)`, `(0, 2)` are independent, and `3 ≤ rank E(ℚ)`** (`three_le_finrank_point_curve5077a1`); three parity functionals, modulo 5, 11, 13. **37a1 is torsion-free** (`torsion_curve37a1_eq_bot`, counts 5 and 7). `[script]`: the functionals see the index: the triple `(−3, 0), (−2, 3), (−1, 3)` of index 2 gives only a plane modulo 2, because `(−3, 0) + (−2, 3) = 2·(1, −1)`. Stage 8 complete: the three lower bounds `1, 2, 3` and the three torsion statements are in Lean | done 26 Nov 2026 | see git log |
 | 9(a) | R3 by script (`descent_37a.py`, exact). **37a1: `Sel₂ = {1, [θ² − 3]} = μ(⟨(0, 0)⟩)`, so rank 1 and `Ш[2] = 0`.** Levels 16 → 8 → 4 → 2: unramified outside 2; even at the prime above 2, **forced by the norm** (the cubic `θ³ − 4θ + 2` is Eisenstein at 2, and so is the cubic of every curve `y² + y = x³ + a₂x² + a₄x + a₆`); square norm; positive at the smallest real root. The image of `E(ℚ₂)` cuts nothing further. Decision: **a Lean route with no local analysis at 2**, from TauCeti's `Cubic148` (class number 1, unit rank 2), `card_selmerGroupFactor_empty`, the real place (`mem_localCondition_real_iff`) and two new lemmas (9(b), 9(c)) | done 26 Nov 2026 | see git log |
-| 9(b) | R3 `[Lean]`: the parity at 2. A class of square norm has even valuation at a prime that is the only prime above 2 and has norm 2; hence `Sel₂ ≤ A(∅, 2)` for 37a1 | | |
-| 9(c) | R3 `[Lean]`: `rank 37a1 = 1`, `E(ℚ) ≅ ℤ`, `#Sel₂ = 2`. The count `#A(∅, 2) = 8`, the cuts by `−1` (norm) and `θ − 1` (sign at the smallest root), and the change of variables to `curve37a1` | | |
+| 9(b) | R3 `[Lean]` (`TauTrack/S51/ParityAtTwo.lean`). **The parity at 2.** For a prime `w = (θ)` of any Dedekind domain with `v₂(N θ) = 1`, and norms of elements outside `w` 2-adic units, `v₂(N u) = −v_w(u)` (`padicValRat_norm_eq_neg_toAdd_valuationOfNeZero`); so a unit of square norm has even valuation at `w` (`two_dvd_toAdd_valuationOfNeZero_of_isSquare`). Outside the only prime above 2, norms are odd (`odd_norm_of_notMem`, by Cauchy in `𝓞/(x)`). In TauCeti's field of discriminant 148: `(θ)` is the only prime above 2 (`Cubic148.eq_span_generator_of_two_mem`) and the parity holds there (`Cubic148.two_dvd_toAdd_valuationOfNeZero_of_isSquare`). Standard axioms | done 26 Nov 2026 | see git log |
+| 9(c) | R3 `[Lean]`: `rank 37a1 = 1`, `E(ℚ) ≅ ℤ`, `#Sel₂ = 2`. `Sel₂ ≤ A(∅, 2)`: the parity of 9(b) carried to TauCeti's factor ring (an integral closure over `𝓞 ℚ`, through `IsIntegralClosure.equiv` with `𝓞 K`) and to the norm of `W.M`. Then the count `#A(∅, 2) = 8`, the cuts by `−1` (norm) and `θ − 1` (sign at the smallest root), and the change of variables to `curve37a1` | | |
 | 9(d) | R3 for 389a1 and 5077a1. The descent by script (cubics `θ³ + 2θ² − 8θ + 2` and `θ³ − 28θ + 50`, discriminants `4·389` and `4·5077`, both Eisenstein at 2); then Lean as far as the fields allow, and a sheet naming where it stops | | |
 | 10 | T2: codimension 2 on `Eⁿ` | | |
 | 11 | R4: `w = −1 ⇒ L(f, 1) = 0` at every level, from TauCeti's Fricke functional equation; the analytic half for 37a1 | | |
@@ -65,7 +65,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 6 | `Δ(z)/Δ(Nz)` on `Γ₀(N)`; the roots at 23, 37 | E2, E3 | `[Lean]` | 6 | done, at every `N > 1` |
 | 7 | The split of `S₂(Γ₀(p))`; exact `L(E, 1)/Ω` by modular symbols | E4 | `[script]` | 7 | done, at 11, 23, 37, 389; with the Dedekind–Rademacher homomorphism and the two Eisenstein classes modulo `n_p` |
 | 8 | `r ≤ rank` for 37a1, 389a1, 5077a1 | R2 | `[Lean]` | 8 | done: `1 ≤ rank` (TauCeti), `2 ≤ rank`, `3 ≤ rank` for 37a1, 389a1, 5077a1, each curve torsion-free |
-| 9 | Exact ranks by 2-descent | R3 | `[Lean]` | 9 | 9(a) done: `#Sel₂(37a1) = 2` by script, and a Lean route that needs no image at 2; 9(b), 9(c) carry it out; 389a1 and 5077a1 in 9(d) |
+| 9 | Exact ranks by 2-descent | R3 | `[Lean]` | 9 | 9(a) done: `#Sel₂(37a1) = 2` by script, and a Lean route that needs no image at 2; 9(b) done: the parity at 2 in Lean, general and for the field of 148; 9(c) assembles the rank; 389a1 and 5077a1 in 9(d) |
 | 10 | Codimension 2 on `Eⁿ` | T2 | `[script]`, `[Lean]` | 10 | |
 | 11 | The functional equation at level `N`; the analytic half for 37a1 | R4 | `[Lean]` | 11 | |
 | 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | to be attempted through targets (A)–(F) of CS-R2 |
@@ -75,6 +75,12 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 ## Components (filled as they are proved)
 
+- **The parity at 2** (stage 9(b), `[Lean]`, `TauTrack/S51/ParityAtTwo.lean`): `odd_card_of_isUnit_two`,
+  `odd_norm_of_notMem` (for `𝓞 F`), `padicValRat_norm_eq_neg_toAdd_valuationOfNeZero` and
+  `two_dvd_toAdd_valuationOfNeZero_of_isSquare` (any Dedekind domain `B` with fraction field `L` finite over `ℚ`);
+  in `Cubic148`: `absNorm_span_generator`, `isMaximal_span_generator`, `eq_span_generator_of_two_mem`,
+  `primeAboveTwo`, `odd_norm_of_notMem_span_generator`, `two_dvd_toAdd_valuationOfNeZero_of_isSquare`. For 9(c),
+  9(d).
 - **2-descent for 37a1** (stage 9(a), `[script]`, `descent_37a.py`): arithmetic in `ℤ[θ]`, `θ³ = 4θ − 2` (`mul`,
   `norm`, `vp`, `signs`); `sqrt_in_K` (square roots through the three real embeddings, checked exactly); the four
   levels of the Selmer bound; `class_of` (the class of `μ(nP)`); `ec_add` on `y² + y = x³ − x`; units modulo `θ⁷`
@@ -363,13 +369,16 @@ scope (with the reason). No row stays blank.
 | Stage 8(b): three parity functionals of full rank for `(−2, 3), (−1, 3), (0, 2)`, each the map to `E(𝔽_p)/2` | the three points are independent in `E(ℚ)/2E(ℚ)`, so the group they generate has odd index in `E(ℚ)`: saturation at 2, from below. For the triple of index 2 the functionals span a plane, and `(−3, 0) + (−2, 3) = 2·(1, −1)` | pursued by script (`rank_lower_certificates.py`, E; 20 primes below 200). In Lean only independence over `ℤ` is stated; index 1 (stage 2, by heights) is `[script]` | stage 8(b) |
 | Stage 8(b): `#T = 1` at the three rungs of positive rank, in Lean | the torsion factor of the formula at 37a1, 389a1, 5077a1 was a `[script]` value in stage 2 and is now a theorem; with stage 7, the cusp classes of order 3, 97 (and 423 at 5077, not computed) are not on these curves | recorded; for the package | 16 |
 | Stage 8(b): 37a1 torsion-free with rank at least 1 | with the upper bound, `E(ℚ) ≅ ℤ`, generated by `(0, 0)` once saturation is known | pursued by script: `Sel₂ = μ(⟨(0, 0)⟩)` (9(a)), so `(0, 0)` generates `E(ℚ)/2E(ℚ)`; that it generates `E(ℚ)` needs heights (stage 2). `E(ℚ) ≅ ℤ` in Lean at 9(c) | 9(a); 9(c) |
-| Stage 9(a): `v₂(N α) = v_𝔭(α)` when `𝔭` is the only prime above 2 and has degree 1 | a class of square norm is even at `𝔭`, so 2 leaves `S` with no local analysis, for every curve `y² + y = x³ + a₂x² + a₄x + a₆` (the cubic in `θ = 2x` is Eisenstein at 2). In Lean it is one lemma about the ideals of `𝓞_K` | later stage | 9(b) |
+| Stage 9(a): `v₂(N α) = v_𝔭(α)` when `𝔭` is the only prime above 2 and has degree 1 | a class of square norm is even at `𝔭`, so 2 leaves `S` with no local analysis, for every curve `y² + y = x³ + a₂x² + a₄x + a₆` (the cubic in `θ = 2x` is Eisenstein at 2). In Lean it is one lemma about the ideals of `𝓞_K` | pursued: `padicValRat_norm_eq_neg_toAdd_valuationOfNeZero` and `two_dvd_toAdd_valuationOfNeZero_of_isSquare` (`[Lean]`, any Dedekind domain), with the field of 148 in `Cubic148.two_dvd_toAdd_valuationOfNeZero_of_isSquare` | 9(b) |
 | Stage 9(a): the levels 16, 8, 4, 2 at 37a1 | TauCeti's count reaches `2·#Sel₂ ≤ #A(∅, 2) = 8`, rank `≤ 2`. The cut by `θ − 1` (norm 1, negative at the smallest root) halves it again. Only two classes are named, `−1` and `θ − 1`: `#A(∅, 2)` comes from Dirichlet and the class number, with no fundamental units | later stage | 9(c) |
 | Stage 9(a): the real place cuts at 37a1 and not at 11a3 | with three real roots `E(ℝ)` has two components, and the sign at the smallest root is a condition beyond the norm. With one real root the norm implies it, so at rank 0 with `Δ < 0` the last cut must come from a finite place | pursued (CS-R1 updated) | CS-R1 |
 | Stage 9(a): the signs of `−1`, `θ − 1`, `θ² − 3` are independent over `𝔽₂` | `U/U² → {±1}³` is an isomorphism: `K` has units of every signature, so its narrow class number is 1 (`[hand]`). The three real conditions of the descent see the whole unit group | pursued (asserted, E); the Lean route of 9(c) needs only the sign of `θ − 1` | 9(a) |
 | Stage 9(a): `Sel₂(37a1) = μ(⟨(0, 0)⟩)` | `Ш(37a1)[2] = 0`. With Miller's theorem (`[source, P]`, stage 4(c)) all of `Ш` is trivial. In Lean, `Ш[2] = 0` follows from TauCeti's exact sequence once `#Sel₂ ≤ 2` | later stage | 9(c) |
 | Stage 9(a): the image of `E(ℚ₂)` is `{1, [θ² − 3]}` | consistency only: the global class satisfies the condition at 2 because it is the image of a global point. The bound never uses the condition at 2 | pursued (asserted, I) | 9(a) |
-| Stage 9(a): `(θ)` is the prime above 2, and `Cubic148` has `eq_span_generator_of_absNorm_eq_two` | "every prime containing 2 is `(θ)`" follows from `θ³ = 4θ − 2 ∈ (2)` and the maximality of `(θ)`. The parity lemma of 9(b) needs exactly this and `absNorm (θ) = 2` | later stage | 9(b) |
+| Stage 9(a): `(θ)` is the prime above 2, and `Cubic148` has `eq_span_generator_of_absNorm_eq_two` | "every prime containing 2 is `(θ)`" follows from `θ³ = 4θ − 2 ∈ (2)` and the maximality of `(θ)`. The parity lemma of 9(b) needs exactly this and `absNorm (θ) = 2` | pursued: `Cubic148.eq_span_generator_of_two_mem`, `absNorm_span_generator` (`[Lean]`) | 9(b) |
+| Stage 9(b): the parity lemma is stated for any Dedekind domain `B` with fraction field finite over `ℚ` | it applies to TauCeti's factor ring `integralClosure (𝓞 ℚ) (𝕃 p)` once `w = (θ)` and the oddness of norms are carried from `𝓞 K` along `IsIntegralClosure.equiv` (an isomorphism over `𝓞 ℚ` compatible with the maps to `𝕃 p`); this is the first step of 9(c) | later stage | 9(c) |
+| Stage 9(b): the hypotheses are `w = (θ)` with `v₂(N θ) = 1` and odd norms outside `w` | at 389a1 the cubic `θ³ + 2θ² − 8θ + 2` has `N(θ) = −2`, so `θ` is the generator; at 5077a1, `θ³ − 28θ + 50` has `N(θ) = −50`, so `(θ)` is not prime, but `N(θ − 2) = −f(2) = −2` and `θ − 2` generates the prime above 2 (`[hand]`; asserted in 9(d)). At 11a3, `N(β) = −2` | later stage | 9(d); CS-R1 |
+| Stage 9(b): `odd_norm_of_notMem` uses only that every maximal ideal containing 2 is `𝔭` | the same proof gives: outside the primes above any `p`, norms are prime to `p`. With several primes above 2 the parity needs the residue degrees (`v₂(N α) = Σ f_w v_w(α)`), and then it is a statement about a sum, not about one valuation | out of scope: the four rungs have a single prime above 2 of degree 1 (Eisenstein); recorded | — |
 
 ## Stage 0(a): library scan (26 Nov 2026)
 
@@ -1514,3 +1523,68 @@ lemmas about one number field, not about 2-adic points. The same shape (Eisenste
 here it comes from the arithmetic of `K`. The eta quotient: absent (37a1 has no torsion; at 37 the Eisenstein curve
 is 37b1, stage 7). Landscape: rank 1 with `Ш[2] = 0` is the case of Gross–Zagier–Kolyvagin; this route reaches the
 rank from the arithmetic of one cubic field.
+
+## Stage 9(b) (R3, Lean): the parity at 2 (26 Nov 2026)
+
+`tau-track/TauTrack/S51/ParityAtTwo.lean`, `[Lean]`, standard axioms only (`propext`, `Classical.choice`,
+`Quot.sound`); `lake build` passes. Named inputs: none. Outline: `docs/PROOF-OUTLINES.md`, "S51 stage 9(b)".
+
+**Search first.** Mathlib has the adic valuation of a Dedekind domain (`HeightOneSpectrum.valuation`,
+`intValuation_singleton`, `valuation_eq_one_iff_notMem`), its value on units (`valuationOfNeZero`, the map used by
+Mathlib's and TauCeti's Selmer groups), the absolute norm of an ideal (`Ideal.absNorm_span_singleton`:
+`|N x|` for `(x)`), finite multiplicity in a Noetherian domain (`FiniteMultiplicity.of_not_isUnit`), and Cauchy's
+theorem (`exists_prime_addOrderOf_dvd_card`). Neither library relates the valuation at a prime above `p` to the
+`p`-adic valuation of the norm. TauCeti's `Cubic148.eq_span_generator_of_absNorm_eq_two` proves, inside its
+proof, that a prime containing 2 contains `θ`; it states only the case of norm 2. TauCeti upstream `main`
+(`557dcf0`, 26 Nov 2026) has no use of `Cubic148` and no open pull request on the descent of 37a1.
+
+**Objects.**
+- `B`: a Dedekind domain with fraction field `L`, finite over `ℚ` (for 37a1, the ring of integers of `K`).
+- `w`: a prime of `B` (a point of the height-one spectrum), **principal**, `w = (θ)`.
+- `N = N_{L/ℚ}`, the norm; `v₂ : ℚ^× → ℤ`, the 2-adic valuation (`padicValRat 2`).
+- `v_w : L^× → ℤ`, the valuation at `w` (`toAdd ∘ w.valuationOfNeZero`, so that `v_w(θ) = −1` in Mathlib's sign
+  convention: `v_w` is minus the exponent of `θ`).
+- `𝓞 F ⧸ (x)`, the residue ring of an element, of order `|N x|`.
+
+**Morphisms.**
+- `v₂ ∘ N` and `v_w` are both homomorphisms `L^× → ℤ`; the theorem says they agree up to sign.
+- `x ↦ θ^k·a`: every nonzero `x ∈ B` is a power of `θ` times an element outside `w` (finite multiplicity).
+
+**Result** `[Lean]`.
+1. `odd_card_of_isUnit_two`: **a finite commutative ring in which 2 is a unit has odd order.**
+2. `odd_norm_of_notMem`: **if every maximal ideal of `𝓞 F` containing 2 is `𝔭`, then `N x` is odd for every
+   `x ∉ 𝔭`.** The ideals `(x)` and `(2)` are coprime, so 2 is a unit in `𝓞 F ⧸ (x)`, whose order is `|N x|`.
+3. `padicValRat_norm_eq_neg_toAdd_valuationOfNeZero`: **if `w = (θ)` with `v₂(N θ) = 1`, and `v₂(N a) = 0` for
+   every `a ∉ w`, then `v₂(N u) = −v_w(u)` for every `u ∈ L^×`.**
+4. `two_dvd_toAdd_valuationOfNeZero_of_isSquare`: **under the same hypotheses, if `N u` is a square in `ℚ`, then
+   `v_w(u)` is even.**
+5. In TauCeti's field of discriminant 148 (`θ³ − 4θ + 2 = 0`): `absNorm_span_generator` (`(θ)` has norm 2),
+   `isMaximal_span_generator`, **`eq_span_generator_of_two_mem` (every prime containing 2 is `(θ)`)**,
+   `primeAboveTwo` (`(θ)` as a point of the height-one spectrum), `odd_norm_of_notMem_span_generator`, and
+   **`Cubic148.two_dvd_toAdd_valuationOfNeZero_of_isSquare`: a unit of `K` of square norm has even valuation at
+   `(θ)`.**
+
+**What is not proved here.** The application to the Selmer group, `Sel₂ ≤ A(∅, 2)`: TauCeti's classes live in
+the factor ring `integralClosure (𝓞 ℚ) (𝕃 p)`, not in `𝓞 K`, and their norm condition is stated for `W.M`. Carrying
+items 4 and 5 there is the first step of 9(c).
+
+**Worked example: five elements of `K`.**
+
+| `u` | `N u` | `v₂(N u)` | `u` in terms of `θ` | `v_𝔭(u)` (exponent of `θ`) |
+|---|---|---|---|---|
+| `θ` | `−2` | 1 | `θ` | 1 |
+| `2` | `8` | 3 | `ηθ³`, `η = 15 − 2θ − 4θ²` a unit | 3 |
+| `θ − 1` | `1` | 0 | a unit | 0 |
+| `θ + 1` | `−5` | 0 | outside `(θ)`: odd norm (item 2) | 0 |
+| `−2θ`, the class of `(0, 0)` | `16` | 4 | `−ηθ⁴` | 4: square norm, even (item 4) |
+
+(`N(θ − a) = −(a³ − 4a + 2)`, so `N(θ − 1) = 1` and `N(θ + 1) = −5`, `[hand]`; both elements lie in the box on
+which stage 9(a), D, checks `v_𝔭 = v₂ ∘ N`.)
+
+**Physical analogy.** The norm is a total charge and the valuations at the primes are its parts; with one prime
+above 2, of degree 1, the part at that prime is the whole 2-adic charge. An analogy only.
+
+**Ladder line.** Rung 1 of the point ladder: the first of the two new lemmas of the route is proved, so the condition
+at 2 is now a theorem about the field, with no 2-adic points. Twin on the cycle ladder: the degree of a cycle is
+read off its class (stage 5(b), `degree_pos`); here the valuation at 2 is read off the norm. The eta quotient:
+absent. Landscape: the same lemma serves 389a1 (`N(θ) = −2`), 5077a1 (`N(θ − 2) = −2`) and 11a3 (`N(β) = −2`).

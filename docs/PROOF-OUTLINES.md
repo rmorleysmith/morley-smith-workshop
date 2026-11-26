@@ -4700,3 +4700,19 @@ used. Not Lean yet (9(b), 9(c)).
    independent, so the kernel, which contains `Sel₂`, has order `8/4 = 2`.
 5. **Equality.** `μ(0, 0) = [θ² − 3] ≠ 1` (`(−2θ)(θ² − 3) = (θ² − 2)²`, and `θ² − 3` is not a square), so
    `Sel₂ = μ(E(ℚ))` has order 2: `E(ℚ)/2E(ℚ) ≅ ℤ/2` with `E(ℚ)[2] = 0`, rank 1, and `Ш[2] = 0`.
+
+### S51 stage 9(b). The parity at 2 (`tau-track/TauTrack/S51/ParityAtTwo.lean`, 26 Nov 2026)
+
+1. **Odd rings.** In a finite commutative ring `Q` with `2` a unit, an element `r` of additive order 2 (Cauchy, if
+   `#Q` were even) satisfies `2·r = 0`, so `r = 0`, which has order 1. So `#Q` is odd.
+2. **Odd norms.** If `x ∉ 𝔭` and every maximal ideal containing 2 is `𝔭`, then `(x) + (2)` lies in no maximal ideal,
+   so `ax + 2c = 1` for some `a, c`. Then `2·c ≡ 1` in `𝓞 ⧸ (x)`, a ring of order `|N x| ≠ 0`, and step 1 makes
+   `N x` odd.
+3. **One element.** For `x ≠ 0` in `B`, finite multiplicity of the non-unit `θ` gives `x = θ^k·a` with `θ ∤ a`, i.e.
+   `a ∉ w`. Then `w(x) = w(θ)^k·w(a) = exp(−1)^k·1 = exp(−k)` and `v₂(N x) = k·v₂(N θ) + v₂(N a) = k`.
+4. **Every unit.** `u = x/y` with `x, y ∈ B` nonzero; `u·y = x` gives `v₂(N u) + j = i` on the norm side and
+   `w(u)·exp(−j) = exp(−i)` on the valuation side, so `v₂(N u) = i − j = −v_w(u)`.
+5. **Parity.** If `N u = q²` then `v₂(N u) = 2·v₂(q)`, so `v_w(u) = −2·v₂(q)` is even.
+6. **The field of 148.** A prime containing 2 contains `4θ` and 2, hence `θ³ = 4θ − 2`, hence `θ`, hence the maximal
+   ideal `(θ)` (norm 2, so prime, and nonzero). Steps 2 and 5 apply with `w = (θ)`: `v₂(N θ) = v₂(−2) = 1`, and
+   `N a` odd for `a ∉ (θ)` gives `v₂(N a) = 0`.
