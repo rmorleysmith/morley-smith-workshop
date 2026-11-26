@@ -3883,3 +3883,13 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
 3. **Cusp ⇒ 0.** `diag(M, 0)` is not positive definite (`dotProduct_mulVec_pos` fails at `e_last`).
 4. **0 ⇒ zero-corner coefficients vanish.** Step 2 and `eq_padZero_of_coeff_ne_zero`.
 5. **0 ⇒ cusp, given `CornerCompletion`.** `a(VᵀMV) = det(V)^k a(M)` (`coeff_conj`), `det V = ±1`, step 4.
+
+### S46 stage 1(c′). Corner completion and `ker Φ = cusp forms` in every degree (`tau-track/TauTrack/Siegel/CornerCompletion.lean`, 26 Nov 2026)
+
+1. **A kernel vector.** `det M = 0` gives `v ≠ 0`, `Mv = 0` (`exists_mulVec_eq_zero_iff`), so `N = ker M ≠ 0`.
+2. **Smith normal form.** `N.smithNormalForm (Pi.basisFun ℤ ι)`: `bN i = aᵢ • bM (f i)`; rank `r > 0` (a basis indexed by
+   `Fin 0` forces `N = 0`); `a₀ ≠ 0` (`Basis.ne_zero`); `a₀ • M u = 0` gives `M u = 0`, `u = bM (f 0)`.
+3. **Unimodular matrix.** `b' = bM.reindex (swap (f 0) l)`, `b' l = u`; `V = (Pi.basisFun).toMatrix b'`,
+   `U = b'.toMatrix (Pi.basisFun)`, `V * U = 1`; column `l` of `V` is `u`.
+4. **Corner.** `(VᵀMV)_{ll} = ∑ᵢ V_{il}(MV)_{il} = uᵀ(Mu) = 0`.
+5. **Positive semidefinite, not definite ⇒ singular** (`posDef_iff_det_ne_zero`, `RingHom.map_det`); then stage 1(c).

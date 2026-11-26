@@ -29,7 +29,7 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | 1(a) | Φ in every degree (Lean): the limit formula, boundedness, the transformation law (`Siegel/SiegelPhiN.lean`) | done 26 Nov 2026 | see git log |
 | 1(b) | Holomorphy of `ΦF`; `ΦF` as a `SiegelModularForm` (`Siegel/SiegelPhiNForm.lean`) | done 26 Nov 2026 | see git log |
 | 1(c) | Linear, multiplicative, `Φ(c) = c`; `a_{ΦF}(M) = a_F(diag(M, 0))`; cusp ⇒ `ΦF = 0`; `ΦF = 0` ⇒ cusp given `CornerCompletion` (`Siegel/SiegelPhiNHom.lean`) | done 26 Nov 2026 | see git log |
-| 1(c′) | `CornerCompletion` in every degree (primitive vectors complete to unimodular matrices) | | |
+| 1(c′) | `CornerCompletion` in every degree; **`ker Φ = cusp forms` unconditionally** (`Siegel/CornerCompletion.lean`) | done 26 Nov 2026 | see git log |
 | 1(d) | Agreement with the degree-two `siegelPhi`; worked example `Φ(thetaE8 2) = thetaE8 1` | | |
 | 2 | Φ on theta series; the cone (Lean) | | |
 | 3 | The Schottky form as a cusp form (Lean, under S44's degree-3 hypothesis); genus of birth | | |
@@ -55,11 +55,11 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | `Φ` linear (`phiₗ`), multiplicative, `Φ(c) = c` | `phi_add`, `phi_smul`, `phi_zero`, `phiₗ`, `phi_mul`, `phi_const` | `tau-track/TauTrack/Siegel/SiegelPhiNHom.lean` | `[Lean]` |
 | **`a_{ΦF}(M) = a_F(diag(M, 0))`** | `coeff_phi` | same | `[Lean]` |
 | Cusp forms are killed by Φ; `ΦF = 0` kills every coefficient with zero corner; **`ker Φ = cusp forms` given `CornerCompletion`** | `phi_eq_zero_of_isCusp`, `coeff_eq_zero_of_phi_eq_zero`, `isCusp_of_phi_eq_zero`, `phi_eq_zero_iff_isCusp` | same | `[Lean]` (conditional on `CornerCompletion n`) |
+| An integral `M` with `det M = 0` kills a column of some unimodular `V`; **`CornerCompletion` in every degree; `ker Φ = cusp forms` with no hypothesis** | `exists_unimodular_col_mem_ker`, `transpose_mul_mul_apply_self`, `cornerCompletion`, `phi_eq_zero_iff_isCusp'` | `tau-track/TauTrack/Siegel/CornerCompletion.lean` | `[Lean]` |
 
 ## Open problems
 
-- `CornerCompletion n` (stage 1(c′)): a primitive integral vector is the last column of a unimodular matrix; Mathlib has no such
-  lemma (searched: `LinearAlgebra/FreeModule/`, `PID.lean`; Smith normal form exists). Degree two did it by Bézout.
+- (`CornerCompletion`, open at stage 1(c), was proved in stage 1(c′) through the Smith normal form.)
 
 ## Stage 0(a): library scan (26 Nov 2026)
 
@@ -245,3 +245,28 @@ form with `ΦF = 0`, `a(2 2; 2 2) = ±a(2 0; 0 0) = 0`.
 **Motif.** Boundary row: the exact sequence `0 → S_k → M_k →Φ M_k` of stage 8 is now Lean in every degree, conditional on
 `CornerCompletion`. Four curves: the coefficients `a(diag(M, 0))` that Φ keeps are those of pairs `(u, 0)`; the cross
 inner products, which carry `Hom`, are exactly what a zero last row forbids.
+
+## Stage 1(c′): the corner completion property, and `ker Φ = cusp forms` in every degree (26 Nov 2026)
+
+**Definitions.** A matrix `V` with integer entries is *unimodular* when it has an integral inverse (`det V = ±1`). The
+*Smith normal form* (old: "elementary divisors") of a submodule `N ⊆ ℤ^m` is a basis `b₁, …, b_m` of `ℤ^m` and non-zero
+integers `a₁, …, a_r` such that `a₁b_{f(1)}, …, a_r b_{f(r)}` is a basis of `N`.
+
+**Result** `[Lean]`, `Siegel/CornerCompletion.lean`: `exists_unimodular_col_mem_ker`: an integral matrix `M` with
+`det M = 0` kills some column of some unimodular matrix, in any prescribed position. Hence `cornerCompletion` (every
+singular positive semidefinite `M` is `GL(n + 1, ℤ)`-equivalent to one with zero corner) and
+**`phi_eq_zero_iff_isCusp'`: `ΦF = 0` iff `F` is a cusp form, in every degree, with no hypothesis.**
+
+**Proof.** The kernel `N` of `M` in `ℤ^m` is non-zero (`det M = 0`, Mathlib's `exists_mulVec_eq_zero_iff`). Its Smith
+normal form (`Submodule.smithNormalForm`) gives a basis vector `u = b_{f(1)}` of `ℤ^m` with `a₁u ∈ N`, `a₁ ≠ 0`; no torsion
+gives `Mu = 0`. The change-of-basis matrix to `b`, reindexed so that `u` is the last column, is unimodular
+(`Basis.toMatrix_mul_toMatrix_flip`), and the corner of `VᵀMV` is `uᵀMu = 0`. A positive semidefinite, non-definite `M`
+has `det M = 0` (`PosSemidef.posDef_iff_det_ne_zero`). This replaces the degree-two Bézout argument and needs no gcd.
+
+**Worked example.** `M = (2 2 0; 2 2 0; 0 0 2)` (two equal roots and an orthogonal one): `det M = 0`, kernel spanned by
+`u = (1, −1, 0)`, which is primitive and a basis vector of `(1, −1, 0), (0, 1, 0), (0, 0, 1)`. Putting `u` last,
+`V = (0 0 1; 1 0 −1; 0 1 0)` has `det V = 1` and `VᵀMV = (2 0 0; 0 2 0; 0 0 0)`.
+
+**Motif.** Boundary row: with stage 1 complete, the exact sequence `0 → S_k^{(n+1)} → M_k^{(n+1)} →Φ M_k^{(n)}` is Lean in
+every degree. Four curves: the vector `u` killed by `M` is a direction in which the Gram matrix of the lattice vectors
+degenerates; Φ is the pinch along it.
