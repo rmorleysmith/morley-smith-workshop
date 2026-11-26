@@ -3909,3 +3909,9 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
 3. **`J⁽¹⁾ = 0`.** S44's `schottkyVanishes_E8_D16_one`.
 4. **Cusp iff vanishing below.** `phi_eq_zero_iff_isCusp'` and step 2; degree 2 from step 3; degree 4 from the named
    degree-3 hypothesis.
+
+### S46 stage 4. The split in Fourier coefficients (`tau-track/TauTrack/S46/Dictionary.lean`, 26 Nov 2026)
+
+1. `⟨M, diag(Z₁, Z₂)⟩ = ⟨M₁₁, Z₁⟩ + ⟨M₂₂, Z₂⟩` (`Fintype.sum_sum_type`; the off-diagonal blocks of `diag(Z₁, Z₂)` are 0).
+2. `hasSum_fourier` at `diag(Z₁, Z₂)`, rewritten by step 1: the expansion on the product locus.
+3. Two indices with the same diagonal blocks give the same exponential (step 1).

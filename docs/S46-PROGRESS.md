@@ -33,7 +33,7 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | 1(d) | Agreement with the degree-two `siegelPhi` | deferred 26 Nov 2026: needs forms transported along `Fin 2 ≃ Fin 1 ⊕ Fin 1`, which the corpus lacks (see open problems); the worked example `ΦΘ⁽²⁾ = Θ⁽¹⁾` is stage 2's `phi_thetaModularForm` | |
 | 2 | **`ΦΘ_L^{(n+1)} = Θ_L^{(n)}` in every degree**; the cone (`Siegel/SiegelPhiTheta.lean`) | done 26 Nov 2026 | see git log |
 | 3 | The Schottky form as a cusp form: `J⁽ⁿ⁺¹⁾` cusp iff `J⁽ⁿ⁾ = 0`; `J⁽²⁾` cusp; `J⁽⁴⁾` cusp under the degree-3 hypothesis (`S46/Schottky.lean`); genus of birth 4 (`schottky_birth.py`) | done 26 Nov 2026 | see git log |
-| 4 | The Fourier dictionary of the split and the pinch; order of `J` in `Z₁₂` | | |
+| 4 | The Fourier dictionary of the split and the pinch (`S46/Dictionary.lean`); **`J` switches on at order `2r` in the coupling at a product of `r` blocks**, `κ(det C₁₂)²ε⁴` at 2 + 2 (`split_dictionary.py`) | done 26 Nov 2026 | see git log |
 | 5 | The minimal class and the four curves (Lean + statements); the ladder effective ⊂ algebraic ⊂ Hodge | | |
 | 6(a) | What a pinch does to the four curves (limiting mixed Hodge structures, script) | | |
 | 6(b) | From the cusp: reflection lines as flow lines (Lean), the Morse–Smale complex (script), what the cusp determines | | |
@@ -59,6 +59,8 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | `Θ_L(it) → 1`; **`ΦΘ_L^{(n+1)} = Θ_L^{(n)}` in every degree** | `thetaTerm_itPt`, `tendsto_siegelTheta_itPt`, `phi_thetaModularForm` | `tau-track/TauTrack/Siegel/SiegelPhiTheta.lean` | `[Lean]` |
 | The Schottky form as a Siegel form `J⁽ⁿ⁾ = Θ_{E₈}² − Θ_{D₁₆⁺}`; `ΦJ⁽ⁿ⁺¹⁾ = J⁽ⁿ⁾`; `J⁽¹⁾ = 0`; **`J⁽ⁿ⁺¹⁾` is a cusp form iff `J⁽ⁿ⁾ = 0`**; `J⁽²⁾` cusp; **`J⁽⁴⁾` cusp** given `J⁽³⁾ = 0` | `thetaD16`, `schottky`, `schottky_apply`, `phi_schottky`, `schottky_one`, `schottky_eq_zero_iff`, `isCusp_schottky_iff`, `isCusp_schottky_two`, `isCusp_schottky_four` | `tau-track/TauTrack/S46/Schottky.lean` | `[Lean]` (degree 4 conditional on S44's named hypothesis) |
 | Representation numbers agree for `E₈ ⊕ E₈` and `D₁₆⁺` at all root Gram matrices of degree `≤ 3`, differ in degree 4 (at D₄ by `5160960`) | `schottky_birth.py` | `scripts/numerics/` | `[script]` |
+| The split in Fourier coefficients: at `diag(Z₁, Z₂)` the exponent is `⟨M₁₁, Z₁⟩ + ⟨M₂₂, Z₂⟩` (the coupling index is invisible); the pinch keeps `a(diag(M, 0))` | `fpair_fromBlocks_diag`, `hasSum_fromBlocks`, `cexp_fromBlocks_eq`, `coeff_phi_eq` | `tau-track/TauTrack/S46/Dictionary.lean` | `[Lean]` |
+| `E₈` pairs by norms and inner product: summing out the inner product gives the product (split), `v = 0` gives Φ; the order of `J` in the coupling: 4 (3 + 1), 4 (2 + 2, coefficient `κ(det C₁₂)²`), 6 (2 + 1 + 1), 8 (1 + 1 + 1 + 1, also at `E_i⁴`) | `split_dictionary.py` | `scripts/numerics/` | `[script]` |
 
 ## Open problems
 
@@ -349,3 +351,46 @@ orthogonal. In `E₈` there are `3628800 = 10!` such ordered quadruples, so `725
 counts above and the sources), and the Lean equivalence `J⁽ⁿ⁺¹⁾ cusp ⟺ J⁽ⁿ⁾ = 0` turns that into "born in `ker Φ` in
 degree 4". Four curves: `J` vanishes at `E_i⁴` (S44 `ProductPrinciple.lean`), a product point where the minimal class
 is the sum of the four axis curves (stage 5).
+
+## Stage 4: the Fourier dictionary of the two boundary operations, and how `J` switches on in the coupling (26 Nov 2026)
+
+**Definitions.** Write an index matrix in blocks, `M = (M₁₁ M₁₂; M₂₁ M₂₂)`. The *coupling* of `Z = (Z₁ Z₁₂; Z₂₁ Z₂)` is the
+off-diagonal block `Z₁₂`; the *product locus* is `Z₁₂ = 0`. For a theta series, `M` is the Gram matrix of a tuple of lattice
+vectors split into two blocks `u`, `v`, so `M₁₂` is the matrix of cross inner products `⟨uᵢ, vⱼ⟩`. The *order* to which a
+function switches on in a direction `C` at a point `P` is the least `k` with a non-zero `ε^k` term in `f(P + εC)`.
+
+**Result** `[Lean]`, `S46/Dictionary.lean`: `fpair_fromBlocks_diag`, `hasSum_fromBlocks`: at `diag(Z₁, Z₂)` the exponent of
+the term `M` is `⟨M₁₁, Z₁⟩ + ⟨M₂₂, Z₂⟩`: the coupling index `M₁₂` is invisible on the product locus, so the split sums over it.
+The pinch (`coeff_phi`) keeps `a(diag(M, 0))`. The split forgets the cross inner products; the pinch forgets the vectors of
+the pinched block.
+
+**Result** `[script]`, `scripts/numerics/split_dictionary.py` (34 s):
+- A (exact, `E₈` in degree 2): the pairs `(u, v)` with `|u|² = a`, `|v|² = b` have inner product distribution, e.g. for
+  `a = b = 2`: `r = ±2: 240, ±1: 13440, 0: 30240`, which sums to `240 × 240` (the split: `Θ⁽²⁾(diag(τ, τ′)) = Θ(τ)Θ(τ′)`); `b = 0`
+  forces `v = 0` (the pinch).
+- B (the open string of S44's split, `[script]`): at a product point `P` (`J(P) = 0`) and a coupling direction `C`,
+  `J(P + εC)` switches on at order **4** at a genus 3 + 1 product, **4** at 2 + 2, **6** at 2 + 1 + 1, and **8** at a product of
+  four elliptic curves (also at `E_i⁴`): **order `2r` for a product of `r` blocks**, for couplings that join the blocks
+  non-degenerately. At 3 + 1 and 2 + 2, `J` is even in `ε` (the reflection `diag(1, −1)` of the blocks fixes `P` and reverses
+  `C`); with three or more blocks there is an odd part, of order `2r + 1`. At 2 + 2 the `ε⁴` coefficient is
+  **`κ·(det C₁₂)²`** (`κ = 1.0661` relative to `Θ_{E₈}(P)²` at the tested point, constant to `0.03%` over four directions), and
+  a singular coupling block gives order 6. A control (only factors 1 and 2 of `E_i⁴` coupled) stays a block sum of pieces of
+  genus `≤ 2`, so `J = 0` for every `ε`.
+
+**Reading** `[hand]`, a heuristic, not a proof. The `ε^k` term of a theta series is a sum, over tuples of lattice vectors, of
+the `k`-th power of the cross inner products. The Schottky form only sees data that involve four lattice vectors jointly,
+because `E₈ ⊕ E₈` and `D₁₆⁺` agree on all data of degree `≤ 3` (stage 3). Pairing two blocks through `(uᵢ · vⱼ)²`, with the
+determinant condition at 2 + 2, is the cheapest way to make four vectors interact; each block must be reached at least twice.
+
+**Failures, recorded.** The first run asserted that `J` is even at `E_i⁴` with all six couplings; it is not (no sign
+change `diag(±1)` reverses all six couplings at once), and the odd part has order 9. The first random 2 + 2 direction gave
+order 6 because its coupling block was nearly singular (`det = 0.037`); that led to the `(det C₁₂)²` law. The hand
+prediction "order 4 at `E_i⁴`" was wrong: the order-4 and order-6 terms only involve pairs and triples of roots, whose
+statistics agree (both root systems have inner-product distribution `1, 56, 366, 56, 1` from a fixed root).
+
+**Worked example.** `P = diag(Z₂, Z₂′)`, `C₁₂ = (0.6 −0.3; 0.4 0.5)`, `det C₁₂ = 0.42`: `J(P + εC)/Θ_{E₈}(P)² ≈ 1.066 × 0.42² × ε⁴
+= 0.188 ε⁴`, so `4.8·10⁻⁷` at `ε = 0.04`.
+
+**Motif.** S44's open string, "the order to which `J` switches on in `Z₁₂` at a product point", is answered numerically: order
+`2r`. "Up to 3 / at 4" reappears as "four vectors jointly". Four curves: at `E_i⁴`, the product of four copies of the four-curve
+surface's factor, `J` switches on only at order 8, the slowest of all products of four blocks.

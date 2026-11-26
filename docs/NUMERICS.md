@@ -86,6 +86,17 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S46 stage 4: the Fourier dictionary and the order of `J` in the coupling (26 Nov 2026, `scripts/numerics/split_dictionary.py`)
+
+Standard library, 34 seconds, asserting; A exact, B double precision (S44's `schottky_theta.py`). Record: `docs/S46-PROGRESS.md`,
+stage 4.
+- A: pairs of `E₈` vectors of norms `a, b ∈ {2, 4}` by inner product; the sums are `N(a)N(b)` (240, 2160); `b = 0` forces `v = 0`.
+- B: order of `J(P + εC)/Θ_{E₈}(P)²` in `ε` at product points (orders from halvings `ε = 0.32 … 0.04`, tolerance 0.25): 3 + 1: 4;
+  2 + 2: 4; 2 + 1 + 1: 6 (odd part 7); 1 + 1 + 1 + 1 and `E_i⁴`: 8 (odd part 9). At 2 + 2 the `ε⁴` coefficient is `κ(det C₁₂)²`,
+  `κ = 1.0661`, constant to `0.03%` over four directions; `det C₁₂ = 0` gives order 6. Control: a coupling inside a genus-2 block
+  of `E_i⁴` keeps `|J|/Θ² < 10⁻¹²`.
+- Failures recorded: evenness wrongly asserted at `E_i⁴`; a nearly singular random 2 + 2 direction (`det = 0.037`).
+
 ## S46 stage 3: the genus of birth of the Schottky form (26 Nov 2026, `scripts/numerics/schottky_birth.py`)
 
 Standard library, 2 seconds, exact integer counts, asserting. Record: `docs/S46-PROGRESS.md`, stage 3.
