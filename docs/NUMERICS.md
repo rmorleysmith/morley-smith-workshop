@@ -918,3 +918,18 @@ Integers and rationals for A–D; numpy point counts for E; 27 seconds; assertin
   (`E_i × E_i`), `2.0013` (`E_i × E_i`, `p ≡ 1 mod 4`); tolerances `0.051, 0.051, 0.072, 0.102` (five standard
   errors). Statistical.
 
+## S51 stage 4(a): a complete 2-descent at conductor 11 (26 Nov 2026, `scripts/numerics/descent_11a.py`)
+
+Standard library, integers and rationals only, 0.1 seconds, asserting (A–G). Record: `docs/S51-PROGRESS.md`,
+stage 4(a).
+- The field `ℚ(β)`, `β³ − 2β² + 2 = 0`: discriminant `−44`; `f = X³ − 4X² + 16` (11a3) has the root `2β` and
+  discriminant `−2⁸·11`; Minkowski's bound below 2.
+- `N(β − 1) = −1`, `N(β + 1) = 1`, `N(β) = −2`, `β³ = 2(β − 1)(β + 1)`; `β − 1` is a non-residue at `(13, β − 7)`
+  and `1 − β` at `(7, β − 5)`; the classes of square norm among the 8 are `1` and `1 − β`.
+- Modulo `β⁷`: 64 units, 4 squares, 16 classes.
+- `f(X)` is a square in `ℚ₂` for `X ≡ 0 (mod 4)` and `X ≡ 5 (mod 8)` (96 residues modulo `2⁸`), and for
+  `X = u/4^k`, `u ≡ 1 (mod 8)`; the classes of `X − θ` are `1` and that of `5 − θ`; the torsion points `X = 0, 4`
+  have trivial class.
+- `1 − β` is not a square in `ℚ₂(β)` and not in the class of `5 − θ`.
+- The cubic of 11a1, `X³ − 4X² − 160X − 1264`, has the root `−14β + 8β²`.
+

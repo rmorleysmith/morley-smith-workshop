@@ -4537,3 +4537,25 @@ Arguments by hand on classical facts, with the arithmetic asserted by the script
 6. **Conjugation.** `Γ_{−i}` has intersection numbers `1, 1, 2, 4` with `h, v, Δ, Γ_i`, which are those of
    `2h + 2v − Γ_i`; the lattice is non-degenerate, so the classes are equal.
 
+### S51 stage 4(a). The 2-Selmer group of 11a3 is trivial (`scripts/numerics/descent_11a.py`, 26 Nov 2026)
+
+The classical descent, with every computation asserted by the script. Not Lean (CS-R1).
+
+1. **Where `Sel₂` lives.** `Sel₂ ⊂ A(S, 2)`, the classes unramified outside `S`, for any `S` outside which the
+   coefficients are integral and `v(disc f) ≤ 1` (TauCeti). `disc f = −2⁸·11`, so `S = {2}`.
+2. **`A({2}, 2)`.** The class number is 1, so it is the units outside 2 modulo squares. By Dirichlet they are
+   `±1 × ℤ²`, so the quotient has order 8; `−1`, `β − 1`, `β` are independent modulo squares (valuation for `β`,
+   quadratic characters for the other two).
+3. **The norm.** `Sel₂` lies in the kernel of the norm to `ℚ^×/(ℚ^×)²`: the classes `1` and `η = 1 − β`.
+4. **The condition at 2.** `Sel₂` lies in the classes whose image in `K₂^×/(K₂^×)²` is `μ₂` of a point of `E(ℚ₂)`.
+   - Squares in `K₂`: if `u ≡ w² (mod 4β)` then `u/w² = 1 + 4t` with `t` in the maximal ideal, and
+     `1 + 4t = (1 + 2s)²` for the root `s` of `s² + s = t` (Hensel).
+   - Which `X` give points: by the valuation and the residue modulo 8 of `f(X)`.
+   - The class of `X − θ` for integral `X` depends on `X` modulo `2⁸` (its valuation is at most 4); for
+     `X = u/4^k` it is the class of `u ≡ 1 (mod 8)`, trivial.
+   - The enumeration gives two classes, `1` and `[5 − θ]`.
+5. **`η` is not among them**, so `Sel₂ = 1`; then `E(ℚ)/2E(ℚ) = 0` gives rank 0 (the group is finitely generated)
+   and `Ш[2] = Sel₂/μ(E(ℚ)) = 0`.
+6. **11a1.** An isogeny of degree 5 with its dual gives maps both ways whose composites are multiplication by 5:
+   equal ranks, and isomorphic 2-parts of `Ш`.
+
