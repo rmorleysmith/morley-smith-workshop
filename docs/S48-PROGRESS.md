@@ -30,7 +30,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 5 | C1: points as extensions. (a): **a point of a complex torus as an extension of `ℤ` by the lattice**: the extension `E_z` (the lattice `H × ℤ` with period map `(h, n) ↦ p(h) − n·z`); **`E_z ≅ E_{z′}` iff `z′ − z` is a period**, so the classes are the points of the torus `L/p(H)`; **an integral class in `F⁰` lifting 1 exists iff the class is zero**; the Baer sum is the sum of the points; **the cusp class at level 11 has order exactly 5** (`S48/PointExtension.lean`); the classes of the cusp and of the four Heegner points in coordinates `ℝ²/ℤ²` (`scripts/numerics/point_extensions_11a.py`). (b): **the same object as a mixed Hodge structure in TauCeti's sense**: the twist of a mixed Hodge structure by an automorphism acting trivially on the weight-graded pieces is a mixed Hodge structure; **the extension of `ℤ(m)` by `X` attached to `ζ ∈ W_{−2m−1}X_ℂ`**, with its Hodge filtration, the maps `X → E_ζ → ℤ(m)` as morphisms, and **shears between two of them respect `F` iff `ζ′ − ζ − μ ∈ F^{−m}`**, which for integral `μ` is the classification of (a); **torsion classes split over `ℚ`**; the example for every `Z ∈ ℍ_n` (`S48/MixedExtension.lean`) | done 26 Nov 2026 | see git log |
 | 6 | D3: Markman at `n = 1, 2` in our coordinates. (a): **the spinor square, exactly, for `n = 1, 2, 3`**: `ℓ = exp(√−d·Θ)` is killed by `W = ⟨∂_j − √−d·(∂_j ⌟ Θ)⟩`; the action of `K` on `X × X̂` is rational (`η² = −d`); **`Λ^{2n}W = Ωⁿ/n!` with `Ω = B − dA + √−d·π`**; **`T(ℓ, ℓ) = 4ⁿ·Ωⁿ/n!`, in degree `2n` only** (Markman's Prop. 1.2.1); so **the Weil classes of `X × X̂` are the real and imaginary parts of `(B − dA + √−d·π)ⁿ/n!`**, polynomials in three divisor classes, integral and primitive; the image of `P ⊗ P` in degree `2n` is these two and `(B + dA)ⁿ/n!`; at `n = 1` on `E × E`: `[E × pt] − d[pt × E]` and `[Δ] − [E × pt] − [pt × E]` (`scripts/numerics/markman_spinors.py`). (b): Lean, every `n`, any commutative ring: **`δ ⌟ exp(ω) = (δ ⌟ ω) ∧ exp(ω)`**, so **`exp(ω)` is killed by the isotropic graph `{(δ, −δ ⌟ ω)}`**; `exp(tΘ)` by `∂x_j − t·y_j`, `∂y_j + t·x_j`; the `K`-structure `η` (`η² = −d`, the pairing scales by `d`, `η = t` on the graph); **`(Σ a_i ∧ b_i)ⁿ = n!·(a₁ ∧ b₁ ∧ ⋯ ∧ a_n ∧ b_n)`** and **`Ωⁿ = n!·Λ^{2n}W`** (`S48/SecantSpinor.lean`). (c): **on `E_i⁴`, Markman's action of `ℚ(i)` (the swap `N`) against S43's (`M = (i, i, −i, −i)`)**: the isogeny `c` of degree 16 with `Nc = cM`; **`Λ⁴(c)w_M = 4w_N`**; **the image of `P ⊗ P` in degree 4 is the space of `SU(H_N)`-invariants `⟨θ², Re w_N, Im w_N⟩`**; **`w_N` is a polynomial in axis curves and diagonals (no complex multiplication), `w_M` is not** (`scripts/numerics/markman_ei4.py`) | done 26 Nov 2026 | see git log |
 | 6(d) | **Added 26 Nov 2026 on the owner's word** ("I think the extra lemma will be useful, let's include it"; asked in a fork: generalised complex geometry and the Siegel modular group). **The Weil classes of `X × X̂` are Hodge for every `Z ∈ ℍ_n`.** Lean, linear algebra. On `V = M* ⊕ M` the complex structure of `X × X̂` is `J` on `M` (`siegelJ Z`) and its inverse transpose on `M*`. Either form, or both: (i) `η` commutes with that complex structure exactly when `J` preserves `Θ` (the Riemann form condition, `isRiemannForm_siegelACS`; in matrices `MᵀJM = J`), so `η` is an endomorphism of the Hodge structure of `X × X̂`; (ii) `π = Σ ∂_j ∧ x_j` is fixed by `g` on `M` with its inverse transpose on `M*` for every invertible `g`, and `A`, `B` are fixed when `g` preserves `Θ`; so `A`, `B`, `π` lie in the Hodge subalgebra, and with them the real and imaginary parts of `(B − dA + √−d·π)ⁿ/n!`. It closes the item "of type `(n, n)`: not checked" of stage 6(a), and is the formal version of physics link A14 (that commuting is the generalised Kähler condition is `[memory]`). It may also be done as part of stage 13 | | |
-| 7 | B2 and the eta congruence mod 11. (a): Lean: **the `q`-expansion of `Δ` is the integer series `q∏(1 − qⁿ)²⁴`**, so `τ(n)` is its `n`-th coefficient; **`q∏(1 − qⁿ)²⁴ = q∏(1 − qⁿ)²(1 − q¹¹ⁿ)²` in `𝔽₁₁⟦q⟧`**; **`τ(n) ≡ a_n (mod 11)` for every `n`** (`S48/EtaCongruence.lean`); the numbers (`scripts/numerics/eta_congruence_11.py`). (b), next: the `q`-expansion form of `div (η(z)/η(11z))¹² = 5(0) − 5(∞)` | (a) done 26 Nov 2026 | see git log |
+| 7 | B2 and the eta congruence mod 11. (a): Lean: **the `q`-expansion of `Δ` is the integer series `q∏(1 − qⁿ)²⁴`**, so `τ(n)` is its `n`-th coefficient; **`q∏(1 − qⁿ)²⁴ = q∏(1 − qⁿ)²(1 − q¹¹ⁿ)²` in `𝔽₁₁⟦q⟧`**; **`τ(n) ≡ a_n (mod 11)` for every `n`** (`S48/EtaCongruence.lean`); the numbers (`scripts/numerics/eta_congruence_11.py`). (b): Lean: **the function `u = (η(z)/η(11z))¹²`**: invariant under `Γ₀(11)`; no zero on the upper half-plane; **`u·q⁵ = ∏((1 − qⁿ)/(1 − q¹¹ⁿ))¹² → 1`** at `∞`; **`u(−1/(11z))·u(z) = 11⁶`**; read together: `div u = 5(0) − 5(∞)` (`S48/EtaQuotient.lean`); the numbers (`scripts/numerics/eta_quotient_11.py`) | done 26 Nov 2026 | see git log |
 | 8 | A2: Gross–Zagier and Gross–Kohnen–Zagier numerically | | |
 | 8(c) | **Added 26 Nov 2026 on the owner's word** ("Yes, add it. I think this will augment things"; asked in a fork: Ramanujan, secants and geodesics). **Geodesic periods on `X₀(11)`: the real-quadratic twin of stage 1.** For `D > 0` with 11 split, the closed geodesic of `Q = [11, b, c]`; its period `p(Q) = period of γ_Q ∈ Γ₀(11)`, an integer vector of `Λ_f`; the class sum `P_D`; **`P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)`**. A probe exists and passes for 13 discriminants (`scripts/numerics/geodesic_periods_11a.py`, untracked until this stage records it). To do: the entry (objects and maps first; tandem lines: Heegner point ↔ geodesic, `L′` ↔ `L`, extension ↔ period); grade the sources (Waldspurger, Popa 2006, Shintani, Kohnen; Duke–Imamoḡlu–Tóth 2011; Bruinier–Ono 2010; Lalín–Rodrigue–Rogers 2014, Berndt–Straub 2016: all `[memory]` now); `docs/NUMERICS.md`; then Lean: `period11 γ_Q` for `D = 5` (`γ = [[−2, −1], [11, 5]]`, period `Ω` by the probe) as an explicit lattice vector if S36's symbols reach it, else a construction sheet | | |
 | 9 | C2: the Tate parameter as an extension class | | |
@@ -63,6 +63,8 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **The function `(η(z)/η(11z))¹²` on `X₀(11)`**: `u = (η²(z)/η²(11z))⁶`; `η² ≠ 0`, `u ≠ 0` on `ℍ`; **`u(γz) = u(z)` for `γ ∈ Γ₀(11)`**; **`u(z)·q⁵ = (∏(1 − qⁿ)/∏(1 − q¹¹ⁿ))¹²`**; **`u·q⁵ → 1` as `Im z → ∞`**; **`u(−1/w)·u(w/11) = 11⁶`** | `etaQuot11`, `etaSq_ne_zero`, `etaQuot11_ne_zero`, `etaQuot11_smul`, `etaQuot11_mul_qParam`, `tendsto_etaQuot11_mul_qParam`, `etaQuot11_S_smul` | `tau-track/TauTrack/S48/EtaQuotient.lean` | `[Lean]` (uses S35's `etaSq_smul`, `etaSqExp_conjScale`, `etaSq_S_smul`) |
+| **The numbers of `u`**: `q⁵u = 1 − 12q + 54q² − 88q³ − 99q⁴ + 540q⁵ − 418q⁶ − 648q⁷ + 594q⁸ + 836q⁹ + 1056q¹⁰ − 4092q¹¹ + ⋯` (it leaves `∏(1 − qⁿ)¹²` at `q¹¹`); invariance under four elements of `Γ₀(11)` at three points; `u(−1/(11z))u(z) = 1771561`; `u(i/√11) = 1331` | asserts A–C | `scripts/numerics/eta_quotient_11.py` | `[script]` (A exact; B, C double precision, relative error below `10⁻⁹`) |
 | **`τ(n) ≡ a_n (mod 11)`**: powers of a represented series; `deltaSeries = q·P²⁴` over `ℤ`; it represents `q∏(1 − qⁿ)²⁴` on the unit disc; **the `q`-expansion of `Δ` is `deltaSeries`**; **`τ(n)` is its `n`-th coefficient**; `P` reduces to `P` over any ring; **`q·P²⁴ = q·P²·P(q¹¹)²` in `𝔽₁₁⟦q⟧`**; **`τ(n) ≡ a_n (mod 11)`** | `Rep.pow_add_one`, `Rep.pow`, `deltaSeries`, `rep_deltaSeries`, `discriminant_coeff`, `ramanujanTau_eq_coeff`, `map_pentagonalSeries`, `map_deltaSeries`, `ramanujanTau_modEq_newform11` | `tau-track/TauTrack/S48/EtaCongruence.lean` | `[Lean]` (uses Mathlib's `discriminant_eq_q_prod`, `pentagonalSeries`, `FiniteField.PowerSeries.expand_card`; ours `Rep`, `eta11Series`) |
 | **The numbers of `τ(n) ≡ a_n (mod 11)`**: `τ(1..12)`, `a_1..a_12`; the congruence for `n ≤ 3000`; `(τ(p) − a_p)/11 = −2, 23, 439, −1522, 48601` for `p = 2, 3, 5, 7, 11`; `τ(2) − a_2 = −22`, so not modulo 121 | asserts A–D | `scripts/numerics/eta_congruence_11.py` | `[script]`, exact |
 | **Two actions of `ℚ(i)` on `E_i⁴`**: `M = (i, i, −i, −i)` (S43) and the swap `N` (Markman's `η`, `d = 1`): squares `−1`, commute with `J`, preserve the form; the isogeny `c` with `Nc = cM`, `c*E = 2E`, `det c = 16`; `w_N = Ω²/2`, `Ω = B − A + iπ`, `π = D₁₃ + D₂₄`, `D_ab = [Δ_ab] − [E_a] − [E_b]`; **`Λ⁴(c)w_M = 4w_N`**, `Λ²(c)θ = 2θ`; **image of `P ⊗ P` in degree 4 `= ⟨θ², Re w_N, Im w_N⟩ =` the `SU(H_N)`-invariants (dimension 3) `= Λ⁴(c)⟨θ², Re w_M, Im w_M⟩`**; all four Weil classes Hodge at `J`; **products of axis curves and diagonals span 20 dimensions, containing `Re w_N`, `Im w_N` and neither `Re w_M` nor `Im w_M`** | asserts A–F | `scripts/numerics/markman_ei4.py` | `[script]`, exact (uses `weil_classes.py`, `shioda_inose.py`) |
@@ -99,6 +101,11 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
   period matrix, and that `W_{g−d}` has class `γ^d/d!`, are inputs (`PoincareFormula`; still `[memory]`, no source read).
   Lean has no curve of genus `g` with a map to its Jacobian torus. The equivalence "fixed by the circle ⟺ killed by
   the derivation `J_*`" used in the script is `[hand]`.
+
+- **Stage 7(b): the sentence about divisors is a reading.** Lean has no compact modular curve with divisors. The
+  statement `div u = 5(0) − 5(∞)` is the four theorems read together (`[hand]`): `u` descends to `X₀(11)`; it has no
+  zero or pole away from the cusps; in the coordinate `q` at `∞` it is `q⁻⁵·(1 + ⋯)`; and the involution that exchanges
+  the cusps sends `u` to `11⁶/u`. That `X₀(11)` has exactly the two cusps `0`, `∞` is `[memory]`.
 
 - **Stage 6(c): what is not shown.** That the 20-dimensional span `G` of products of axis curves and diagonals is
   the whole space of Hodge classes of `E⁴` in degree 4 for a general `E` (`[memory]`); the script shows the
@@ -1187,3 +1194,68 @@ transverse modes of the bosonic string, `[memory]`). The identity `(1 − qⁿ)�
 - *Four curves, Heegner points, the split.* `f` is the form of 11a1, the curve of the Heegner points of stage 1. So
   `τ(p)` modulo 11 counts points on the curve that carries them.
 - *The landscape.* `τ`, 691 and the level-11 form, joined: see item 3.
+
+## Stage 7(b): the function `(η(z)/η(11z))¹²`, with divisor `5(0) − 5(∞)` (26 Nov 2026)
+
+**Search first.** Everything needed is ours, from S35 and S36: `LevelEleven/EtaSq.lean` (`etaSq = η²`, its multiplier
+on `SL(2, ℤ)`), `LevelEleven/Invariance.lean` (`etaSq_smul`, `etaSqExp_conjScale`), `LevelEleven/QExpansion.lean`
+(`tendsto_tprod_one_sub_pow`), `ElevenFunctionalEquation/Fricke.lean` (`etaSq_S_smul`, `div11`). Mathlib: `eta_ne_zero`.
+No eta quotient of weight 0 in Mathlib or TauCeti.
+
+**Objects.**
+- `Γ₀(11)`: the matrices of `SL(2, ℤ)` whose lower-left entry is divisible by 11.
+- The **modular curve** `X₀(11)`: the upper half-plane modulo `Γ₀(11)`, with two points added, the **cusps** `∞` and `0`.
+  It is a curve of genus 1: the elliptic curve 11a1.
+- `η(z) = q^{1/24}∏(1 − qⁿ)`, `q = e^{2πiz}`: Dedekind's eta function. It has no zero on the upper half-plane.
+- `u(z) = (η(z)/η(11z))¹²`.
+- The **divisor** of a function on a curve: the formal sum of its zeros and poles with their orders. A divisor of
+  this kind is called **principal**, and two divisors that differ by one are **linearly equivalent**. The
+  **Jacobian** of the curve is the group of divisors of degree 0 modulo the principal ones.
+- The **cusp class** `(0) − (∞)`, a divisor of degree 0.
+
+**Maps.**
+- `γ ∈ Γ₀(11)` acts by `z ↦ (az + b)/(cz + d)`.
+- The **Fricke involution** `z ↦ −1/(11z)`. It normalises `Γ₀(11)` and exchanges the two cusps.
+- `q` is the coordinate of `X₀(11)` at the cusp `∞`.
+
+**Result** `[Lean]`, `tau-track/TauTrack/S48/EtaQuotient.lean` (standard axioms, no `sorry`).
+- `etaQuot11_smul`: **`u(γz) = u(z)` for every `γ ∈ Γ₀(11)`.** So `u` is a function on `X₀(11)`.
+- `etaQuot11_ne_zero`: `u` has no zero on the upper half-plane.
+- `etaQuot11_mul_qParam`, `tendsto_etaQuot11_mul_qParam`: **`u·q⁵ = ∏((1 − qⁿ)/(1 − q¹¹ⁿ))¹²`, which tends to 1 at `∞`.**
+  A pole of order 5 at `∞`.
+- `etaQuot11_S_smul`: **`u(−1/(11z))·u(z) = 11⁶`.** So the pole of order 5 at `∞` is a zero of order 5 at `0`.
+
+Read together (`[hand]`): **`div u = 5(0) − 5(∞)`**, an explicit linear equivalence `5(0) ~ 5(∞)`.
+
+**Proof of the invariance.** `η²(γz)` and `η²(11γz)` pick up the same factor `cz + d` and two roots of unity `χ, χ′`.
+S35 proved `χχ′ = 1`. So the quotient picks up `χ/χ′ = χ²`, and its 6th power `χ¹²` is 1.
+
+**Worked example** `[script]`, `scripts/numerics/eta_quotient_11.py`.
+- `q⁵u = 1 − 12q + 54q² − 88q³ − 99q⁴ + 540q⁵ − 418q⁶ − 648q⁷ + 594q⁸ + 836q⁹ + 1056q¹⁰ − 4092q¹¹ + ⋯`. Up to `q¹⁰` these
+  are the coefficients of `∏(1 − qⁿ)¹²`; the level shows at `q¹¹`.
+- `11⁶ = 1771561`. At the fixed point `z = i/√11` of the involution, `u² = 11⁶`, and `u = 11³ = 1331`.
+- `u(γz) = u(z)` at three points for `γ = [[1, 0], [11, 1]], [[3, 1], [11, 4]], [[5, −1], [11, −2]], [[10, 1], [−11, −1]]`.
+
+**What it means.**
+1. An explicit relation between cycles: 5 times one point is equivalent to 5 times another, and the function that
+   shows it is written down. On a curve the cycles are points, and this is the simplest explicit rational
+   equivalence in the corpus.
+2. So the cusp class has order dividing 5 in the Jacobian. S36 proved by periods that its order is exactly 5
+   (`int_mul_mem_periodLattice11_iff`), and stage 5(a) restated that as an extension of order 5. `u` is the reason
+   that 5 times the extension splits: a function, where stage 5(b) found only a rational shear.
+3. `u` has degree 5 as a map `X₀(11) → ℙ¹`. The curve has genus 1, so no function of degree 1 exists; 5 is the order
+   of the torsion point.
+4. `u² = Δ(z)/Δ(11z)`: the discriminant against its translate to level 11.
+
+**Physical reading.** None.
+
+**The tandem line.**
+- *Twin (Hodge).* Cohomology sees a cycle only up to homological equivalence, and `(0) − (∞)` is zero there. The
+  finer relation, rational equivalence, is what the Abel–Jacobi map and the extension classes of stage 5 measure.
+  The Hodge-side twin is S47's integral wall: which multiple of a class is algebraic. Here the multiple is 5.
+- *Special point and transport.* The special points are the two cusps. The transport is the Fricke involution,
+  which carries the behaviour at `∞` to `0`.
+- *Four curves, Heegner points, the split.* The traces of the Heegner points of stage 1 are this torsion class
+  (`(16, −61) = 2·(5, 5)`; in stage 5(a), `2a + b ≡ 1/5`).
+- *The landscape.* The 5 is the 5 of S35's congruence `a_n ≡ σ*(n) (mod 5)`, the numerator of `(11 − 1)/12`
+  (`[memory]`, Ogg, Mazur); the 11 is the level; `u²` is a quotient of two copies of `Δ`.

@@ -4320,3 +4320,14 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
    `X·P²⁴ = X·(P·P·(P¹¹·P¹¹))`.
 5. **Coefficients.** Equal reductions of two integers mean a congruence modulo 11.
 
+### S48 stage 7(b). The function `(η(z)/η(11z))¹²` (`tau-track/TauTrack/S48/EtaQuotient.lean`, 26 Nov 2026)
+
+1. **Invariance.** For `γ ∈ Γ₀(11)`, `11·γz = γ′·(11z)` with `γ′` the conjugate of `γ` (`conjScale`), with the same
+   `cz + d`. `η²(γz) = χ·η²(z)·(cz + d)` and `η²(γ′·11z) = χ′·η²(11z)·(cz + d)` (`etaSq_smul`), and `χχ′ = 1`
+   (`etaSqExp_conjScale`). The quotient is multiplied by `χ/χ′ = χ²`; `χ¹² = 1` since the exponent lives in `ℤ/12`.
+2. **No zeros.** `η ≠ 0` on the upper half-plane (Mathlib).
+3. **At `∞`.** `η(z)¹² = q^{1/2}∏(1 − qⁿ)¹²`, `η(11z)¹² = q^{11/2}∏(1 − q¹¹ⁿ)¹²`, and `q^{1/2}·q⁵ = q^{11/2}`. The products tend
+   to 1 as `q → 0` (`tendsto_tprod_one_sub_pow`).
+4. **Fricke.** `η²(−1/w) = −iw·η²(w)` (`etaSq_S_smul`), applied at `w` and at `w/11`; `11·(−1/w) = −1/(w/11)`. The
+   factors `−iw` and `−iw/11` leave `11`, to the 6th power.
+

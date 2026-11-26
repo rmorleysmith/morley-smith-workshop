@@ -86,6 +86,15 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S48 stage 7(b): the function `(η(z)/η(11z))¹²` (26 Nov 2026, `scripts/numerics/eta_quotient_11.py`)
+
+Standard library, instant, asserting. Record: `docs/S48-PROGRESS.md`, stage 7(b). The theorems are Lean
+(`S48/EtaQuotient.lean`); the script records the numbers.
+- Exact: `q⁵u = 1 − 12q + 54q² − 88q³ − 99q⁴ + 540q⁵ − 418q⁶ − 648q⁷ + 594q⁸ + 836q⁹ + 1056q¹⁰ − 4092q¹¹ + ⋯`; equal to
+  `∏(1 − qⁿ)¹²` up to `q¹⁰`, different by 12 at `q¹¹`.
+- Double precision, relative error below `10⁻⁹`: `u(γz) = u(z)` for four elements of `Γ₀(11)` at three points;
+  `u(−1/(11z))u(z) = 11⁶ = 1771561`; `u(i/√11) = 1331`.
+
 ## S48 stage 7(a): `τ(n) ≡ a_n (mod 11)` (26 Nov 2026, `scripts/numerics/eta_congruence_11.py`)
 
 Standard library, exact, 5 seconds, asserting. Record: `docs/S48-PROGRESS.md`, stage 7(a). The theorem is Lean
