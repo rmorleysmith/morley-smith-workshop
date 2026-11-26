@@ -4291,3 +4291,19 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
 9. **Rational splitting.** `0 − ζ + l/n = −(1/n)(nζ − l)`.
 10. **Siegel.** `siegelHodgeStructure Z` has weight `1 = −2·(−1) − 1`, and `W₁ = ⊤` for a pure structure.
 
+### S48 stage 6(b). The pure spinor `exp(ω)` and `Λ^{2n}W = Ωⁿ/n!` (`tau-track/TauTrack/S48/SecantSpinor.lean`, 26 Nov 2026)
+
+1. **`δ ⌟ exp(ω) = (δ ⌟ ω) ∧ exp(ω)`.** Induction on the list of pairs. With `δ ⌟ s = m ∧ s`, expand
+   `δ ⌟ (s + a ∧ b ∧ s)` by `δ ⌟ (v ∧ x) = δ(v)x − v ∧ (δ ⌟ x)` twice; the target expands to the same four terms once
+   `b ∧ a ∧ b ∧ s = 0`, `a ∧ a ∧ b ∧ s = 0` and `m ∧ a ∧ b ∧ s = a ∧ b ∧ m ∧ s` are used; `module` matches them.
+2. **Annihilator.** `c(δ, −δ ⌟ ω)exp(ω) = −(δ ⌟ ω) ∧ exp(ω) + δ ⌟ exp(ω) = 0`.
+3. **Isotropy.** `δ(δ′ ⌟ ω) = Σ δ′(a_i)δ(b_i) − δ′(b_i)δ(a_i)`, antisymmetric in `(δ, δ′)`.
+4. **A symplectic basis.** `δ ⌟ Σ x_i ∧ y_i = Σ δ(x_i)y_i − δ(y_i)x_i` (induction on `n`); the dual vectors pick out one
+   term.
+5. **`η`.** Componentwise: `η²(δ, x) = (−g(d·fδ), d·f(−gx)) = −d(δ, x)`; `Q(η(δ, x)) = −d·(gx)(fδ) = d·δ(f(gx)) = d·δ(x)`
+   by skewness; on the graph, `(tδ, d·fδ) = t(δ, −t·fδ)` because `−t² = d`.
+6. **Top power.** The `a_i ∧ b_i` commute pairwise and square to zero, so they generate a commutative subalgebra;
+   S46's `(Σ x_i)ⁿ = n!·∏ x_i` holds there, and the product over `Fin n` is the list product.
+7. **`weil_top`.** `(p − ts) ∧ (q + tr) = p ∧ q + t(p ∧ r + q ∧ s) + t²(r ∧ s)` (two sign changes); sum over `i` and
+   apply 6.
+
