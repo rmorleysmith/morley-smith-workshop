@@ -4142,3 +4142,15 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
 5. **Closure.** `(mγ)^{k}` lies in `S` for `k ≥ 1` by induction (`pow_succ`, closure under products); by 3 it is
    `m^k k!·e_k`; with `c!·e_k ∈ S`, apply 4.
 6. **The gcds.** `decide` (the kernel evaluates `Nat.gcd` and small factorials).
+
+### S47 stage 9(a). No cusp forms of weight 8 ⟹ `J = 0` (`tau-track/TauTrack/S47/SchottkyCusp.lean`, 26 Nov 2026)
+
+1. **Degree types.** `Deg 0 = Fin 1`, `Deg (m+1) = Deg m ⊕ Fin 1` (reducible), with `Fintype` and `DecidableEq`
+   instances by the same recursion (`inferInstanceAs` on the sum), so S46's `isCusp_schottky_iff` applies with
+   `n := Deg m` and its conclusion is about `Deg (m + 1)` definitionally.
+2. **Induction.** `m = 0`: `schottky_one` (TauCeti). Step: the hypothesis for `j < m` gives `J(Deg m) = 0`; then
+   `isCusp_schottky_iff.2` makes `J(Deg (m+1))` a cusp form, and `NoCuspForms (Deg (m+1)) 8` sends it to 0.
+3. **Degrees 2, 3, 4.** Specialise 2 (`omega` to enumerate `j < 2`); `J⁽⁴⁾` cusp is `isCusp_schottky_iff.2` of
+   `J⁽³⁾ = 0`.
+4. **Birth.** If `J(Deg m) = 0` and `J(Deg (m+1)) ≠ 0`, a hypothesis `NoCuspForms (Deg (m+1)) 8` would kill the cusp
+   form `J(Deg (m+1))`: contradiction.

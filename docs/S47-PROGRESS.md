@@ -35,13 +35,14 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 | 6 | Degenerations of cycles: **the monodromy `1 + N` (`N² = 0`) fixes the class of a subtorus `W` iff `N(W) ⊆ W`**, in every dimension; `W₀ ⊆ W₁`, `N : Gr₂ ≅ Gr₀`; S46 6(a)'s two pinches as theorems (blocks survive both, `Δ` survives the simultaneous pinch only, `Γ_i` neither, `θ` both) (`S47/Degenerations.lean`); ledger L4 | done 26 Nov 2026 | see git log |
 | 7 | Torsion, isogenies and Tamagawa numbers. (a, b, d, e): 11a1's 5-torsion seen three ways (the point `(5, 5)`, `a_p ≡ 1 + p mod 5` with `E[5] ≅ ℤ/5 ⊕ μ_5`, the node at 11 carrying `Φ₁₁ = ℤ/5`, `c₁₁ = 5`), the Tate monodromy on `(ℤ/n)²`, Ogg's eta quotient (`scripts/numerics/torsion_tamagawa.py`); Lean: **`Γ_φ · Γ_ψ = deg(φ − ψ)`** on `E × E`, `Δ · Γ_φ = deg(1 − φ)`, the four curves' Gram, **the Hodge index theorem on the graphs** (`S47/Intersections.lean`); ledger L5. (c): **the projection formula** `f_*x · f_*y = deg f · (x · y)`, and **`T(E_i × E_{Ni}) = T(E_i × E_i)(N)` read through the degree-`N` isogeny**, so S43's gap is `64 = 4 · 4²` (`S47/Isogenies.lean`, `scripts/numerics/isogeny_classes.py`) | done 26 Nov 2026 | see git log |
 | 8 | The frontier atlas. (a): exceptional classes by dimension and who made them algebraic (Moonen–Zarhin, Markman, Mostaed; the Hexagon claims flagged as claims); **the first open case is stage 5(a)'s Weil sixfold with one polarisation weight changed from 1 to 3**: same Hodge numbers, same Weil plane, same CM point `E_i⁶`, but `det h = −3` is non-split and the Witt index drops from 3 to 2 (`scripts/numerics/frontier_atlas.py`); Lean: **a prime `p ≡ 3 mod 4` is not a sum of two rational squares**, so `[−p]` is non-split for `ℚ(i)`; `[−2]` is non-split for `ℚ(√−3)`; the discriminant is a class mod norms (`S47/Discriminant.lean`); ledger L6. (b): **the Fermat sixfold `X^6_{44}`, exhaustively**: of its 822,935,947 Hodge characters, the ones no known construction reaches are exactly the 20 Galois conjugates of `ξ₄₄ ⊔ (22)`, i.e. `20 · 8! = 806400` characters; the surface and fourfold of degree 44 are fully reached (`scripts/numerics/fermat_sixfold_44.py`); Lean: that character is Hodge under all 20 units, its only Hodge sub-tuples are `ξ₄₄` and `(22)`, its orbit has 20 members (`S47/FermatSixfold.lean`); ledger L7. (c): **the integral wall**: on `E_i⁴` the 16 curves and their Pontryagin products span the integral Hodge lattice in every degree (ranks 16, 36, 16, 1, elementary divisors 1); on a very general ppav the integral Hodge lattice is `ℤθ^c/c!` and `θ` with the subtori reaches index `c!`; the closure from the curve class reaches everything iff `g ≤ 3`, from twice it (Pryms) index 2 iff `g ≤ 5`; with the claimed lower bound, **the index is exactly 2 for `g = 4, 5`** (`scripts/numerics/integral_wall.py`); Lean: **divided powers `e_a e_b = C(a+b, a) e_{a+b}`**, the closure `gcd(c!, m^k k!)` (`S47/IntegralWall.lean`); ledger L2 extended | 8(a), 8(b), 8(c) done 26 Nov 2026 | see git log |
-| 9 | The Schottky and `τ` thread | | |
+| 9 | The Schottky and `τ` thread. (a): **"up to 3" as "no cusp forms of weight 8"**: if `S₈ = 0` in degrees `2, …, g` then `J⁽ᵍ⁾ = 0`, by induction on the degree through `isCusp_schottky_iff`; with the named dimension facts `S₈(Γ₂) = S₈(Γ₃) = 0` (Igusa), `J⁽²⁾ = J⁽³⁾ = 0` and `J⁽⁴⁾` is a cusp form; where `J` is born there is a non-zero cusp form of weight 8 (`S47/SchottkyCusp.lean`); ledger L8 | 9(a) done 26 Nov 2026; (b), (c) next | see git log |
 | 10 | The limits ledger and the package | | |
 
 ## Components (filled as they are proved)
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **"Up to 3" as "no cusp forms of weight 8"**: the degree types `Deg m` (degree `m + 1`); `NoCuspForms n k` (`S_k(Γ_n) = 0`); **`S₈ = 0` in degrees `2, …, g` ⟹ `J⁽ᵍ⁾ = 0`**; `J⁽²⁾ = 0`, `J⁽³⁾ = 0` from the dimension facts; **`J⁽⁴⁾` is a cusp form** from them (replacing S44's degree-3 theta identity); **where `J` is born, `S₈ ≠ 0`** | `Deg`, `instFintypeDeg`, `instDecidableEqDeg`, `NoCuspForms`, `schottky_deg_eq_zero`, `schottky_two_eq_zero`, `schottky_three_eq_zero`, `isCusp_schottky_four_of_noCusp`, `isCusp_schottky_birth`, `not_noCuspForms_of_birth`, `not_noCuspForms_four` | `tau-track/TauTrack/S47/SchottkyCusp.lean` | `[Lean]` (dimension facts named, `[source, S]`) |
 | **Divided powers of the curve class**: for commuting square-zero `x_i` over any commutative ring, **`e_a(x)·e_b(x) = C(a+b, a)·e_{a+b}(x)`**; the same for the axis classes of `E_i^g`; `(m·γ)^k = m^k k!·e_k`; Bézout in a subgroup; **`curve_closure`: `m·γ, c!·e_k ∈ S` (`S` closed under the Pontryagin product) `⟹ gcd(c!, m^k k!)·e_k ∈ S`**; the gcd is 1 for `m = 1`, `g ≤ 3`, and 2 for `m = 2`, `g = 4, 5`; it is 2 at `g = 4`, `m = 1`, `k = 2` and 6 at `g = 6`, `m = 2`, `k = 3` | `esymmF_mul_esymmF`, `esymmClass_mul`, `natCast_mul_sum_pow`, `gcd_mul_mem`, `pow_succ_mem`, `curve_closure`, `gcd_jacobian`, `gcd_jacobian_four`, `gcd_prym`, `gcd_prym_six` | `tau-track/TauTrack/S47/IntegralWall.lean` | `[Lean]` |
 | **The integral wall**: on `E_i⁴` the 16 curves and their products span the integral Hodge lattice in every degree (ranks 16, 36, 16, 1; elementary divisors 1); a generic product of four elliptic curves: coordinate subtori, saturated; very general ppav: `sp_{2g}`-invariants `ℚγ^d` (`g ≤ 4`), coefficients of `γ^d` all `±d!` (`g ≤ 8`), so the integral Hodge lattice is `ℤγ^d/d!`; the closure under both products from `θ` (index `c!`), from `γ` (all 1 iff `g ≤ 3`), from `2γ` (all `≤ 2` iff `g ≤ 5`); dimension counts of `M_g`, `R_{g+1}`, `A_g`; the wall-height table | `run` (asserts A–F) | `scripts/numerics/integral_wall.py` | `[script]` |
 | **The open character of `X^6_{44}`**: `χ = (8, 11, 15, 19, 27, 31, 43, 22)` is a character; **Shioda's criterion: level 4 under every unit of `ℤ/44`**; **its only proper Hodge sub-tuples are `ξ₄₄` and `ε = (22)`** (the class is the join `ξ₄₄ ∗ ε`); no unit `t ≠ 1` stabilises `ξ₄₄`, so its Galois orbit has 20 members | `chi44`, `chi44_mem`, `chi44_hodge`, `IsHodgeSub44`, `chi44_hodge_subtuples`, `xi44_stabiliser` | `tau-track/TauTrack/S47/FermatSixfold.lean` | `[Lean]` (`decide`) |
@@ -245,6 +246,19 @@ have to supply.
       group (`[source, S]`). So the class pulls back to a Hodge class on a power of the CM Jacobian `J(F₄₄)`: the open
       Fermat case is a CM-abelian case.
     - The unrefereed OpenAI CM-abelian claim exists (claimed only). We have not checked whether it bears on this.
+- **L8. Dimensions of spaces of Siegel modular forms** (stage 9(a)).
+  - *What we express.* The reduction (`SchottkyCusp.lean`): no cusp forms of weight 8 in degrees `2, …, g` forces
+    `J⁽ᵍ⁾ = 0`; where `J` is born, a non-zero cusp form exists. `J⁽¹⁾ = 0` is TauCeti's; `Φ`, cusp forms and
+    `ker Φ = S_k` are S46's.
+  - *Where it stops.*
+    - `S₈(Γ₂) = 0` and `S₈(Γ₃) = 0` are named hypotheses. They come from Igusa's structure theorems (the ring of
+      degree-2 forms, 1962; `M₈(Γ₃) = ℂf₄²`, 1967), `[source, S]`. Neither is in Lean; Mathlib has the degree-1 fact
+      (`CuspForm.rank_eq_zero_of_weight_lt_twelve`).
+    - `J⁽⁴⁾ ≠ 0` is `[script]` (`schottky_birth.py`: the coefficient `5160960` at `D₄`), and `dim S₈(Γ₄) = 1`
+      (Poor–Yuen) is `[source, P]`. Lean has no Fourier coefficient of a degree-4 theta series at a given Gram matrix.
+  - *What would be needed.* Either Igusa's generators and Φ's image in degree 2 and 3 (heavy), or a direct proof of
+    `Θ⁽³⁾_{E₈⊕E₈} = Θ⁽³⁾_{D₁₆⁺}` (Kneser's neighbour method; S44's named `SchottkyVanishes … (Fin 3)`), plus a
+    Lean evaluation of one Fourier coefficient of `J⁽⁴⁾` (a finite count of root quadruples).
 
 ## Leads
 
@@ -1109,6 +1123,60 @@ Sixfolds not of Weil type, and Mumford's `X²`, are not surveyed further (ledger
 - *The split.* The divided power `θ^c/c!` is effective when `θ` splits into blocks: on a product, `θ^c/c! = e_c(ν)` is
   a sum of products of block classes. On a very general ppav `θ` has no blocks and no cross terms (`End = ℤ`), and the
   claimed wall appears.
+
+## Stage 9(a): "up to 3" as "no cusp forms of weight 8" (26 Nov 2026)
+
+**Definitions.**
+- A **Siegel modular form** of degree `g` and weight `k` is a holomorphic function `F` on the Siegel upper half-space
+  `ℍ_g` (symmetric complex `g × g` matrices with positive definite imaginary part) with
+  `F((AZ + B)(CZ + D)⁻¹) = det(CZ + D)^k F(Z)` for `(A B; C D) ∈ Sp_{2g}(ℤ)`. Degree 1 is the classical case (S16).
+- **Siegel's Φ-operator** (S46): `ΦF(Z) = lim_{t→∞} F(diag(Z, it))`, from degree `g` to degree `g − 1`. A **cusp form**
+  is a form with `ΦF = 0` (S46: `ker Φ = S_k`). `S_k(Γ_g)` is the space of cusp forms, `M_k(Γ_g)` of all forms.
+- The **Schottky form** `J⁽ᵍ⁾ = Θ⁽ᵍ⁾_{E₈⊕E₈} − Θ⁽ᵍ⁾_{D₁₆⁺}`, the difference of the degree-`g` theta series of the two even
+  unimodular lattices of rank 16 (weight 8). Its Fourier coefficient at a Gram matrix `G` is the difference of the
+  numbers of `g`-tuples of lattice vectors with Gram matrix `G`. `ΦJ⁽ᵍ⁺¹⁾ = J⁽ᵍ⁾` (S46, `phi_schottky`).
+- In Lean the degree is a finite index type. `Deg m` is `Fin 1 ⊕ Fin 1 ⊕ ⋯` with `m + 1` summands (degree `m + 1`), so
+  that `Φ` goes from `Deg (m + 1) = Deg m ⊕ Fin 1` to `Deg m`. `NoCuspForms n k` says `S_k(Γ_n) = 0`.
+
+**Result** (`[Lean]`, `tau-track/TauTrack/S47/SchottkyCusp.lean`; axioms `propext`, `Classical.choice`, `Quot.sound`).
+1. `schottky_deg_eq_zero`: **if `S₈ = 0` in degrees `2, …, g`, then `J⁽ᵍ⁾ = 0`.** Induction on the degree: `J⁽¹⁾ = 0`
+   (TauCeti); if `J⁽ᵐ⁾ = 0` then `J⁽ᵐ⁺¹⁾` is a cusp form (`isCusp_schottky_iff`), hence zero.
+2. `schottky_two_eq_zero`, `schottky_three_eq_zero`: `J⁽²⁾ = J⁽³⁾ = 0` from the named facts `S₈(Γ₂) = 0` (Igusa 1962)
+   and `S₈(Γ₃) = 0` (Igusa 1967, via Poor–Yuen), both `[source, S]` (`S47-SOURCES.md` item 10).
+3. `isCusp_schottky_four_of_noCusp`: **`J⁽⁴⁾` is a cusp form**, from the two dimension facts. S46 had it from S44's
+   named degree-3 theta identity (Witt, Igusa, Kneser); now the input is a statement about spaces of forms, not about
+   lattices.
+4. `isCusp_schottky_birth`, `not_noCuspForms_of_birth`, `not_noCuspForms_four`: **where `J` is born there is a non-zero
+   cusp form of weight 8**: if `J⁽ᵐ⁾ = 0` and `J⁽ᵐ⁺¹⁾ ≠ 0`, then `S₈(Γ_{m+1}) ≠ 0`. With `J⁽⁴⁾ ≠ 0` (`[script]`) and
+   `dim S₈(Γ₄) = 1` (Poor–Yuen 1996, Thm 2.6, `[source, P]`), `J⁽⁴⁾` spans `S₈(Γ₄)`.
+
+**What it means.**
+1. **"Up to 3" is a statement about modular forms.** `J` vanishes in degrees `≤ 3` because there is no room for it:
+   every weight-8 form there is a multiple of the Eisenstein series, and `J` is cuspidal at each step. At degree 4 a
+   cusp form of weight 8 exists for the first time, and `J` is it.
+2. The direction proved is "no cusp forms ⟹ `J = 0`". The converse at degree 4 is the birth statement 4.
+3. The two inputs of S46's version (a lattice identity in degree 3) and of this one (two dimension facts) are equivalent
+   in effect but of different kinds; both are named, neither is proved in Lean (ledger L8).
+
+**Worked example** (`[script]`, `scripts/numerics/schottky_birth.py`, S46).
+- Degree 2, `G = A₂` (two roots with inner product `−1`): `E₈ ⊕ E₈` has `480 · 56 = 26880` such ordered pairs, and so
+  does `D₁₆⁺`. In `E₈` each root has 56 roots at inner product `−1`; in `D₁₆` each root `±eᵢ ± e_j` has `4(16 − 2) = 56`.
+- Degree 3, `G = A₃`: `725760` for both; `G = A₁³`: `47174400` for both.
+- Degree 4, `G = D₄`: `7257600` against `2096640`, difference `5160960 = 2¹⁰ · 7!`. So `J⁽⁴⁾ ≠ 0`, and by result 3 it is
+  a cusp form: its coefficients at Gram matrices of rank `< 4` vanish (`[hand]`: a tuple with a singular Gram matrix
+  spans a sublattice of rank `≤ 3`, and its count reduces to degree-3 counts, which agree).
+
+**Physical reading** (analogy; S44, `docs/PHYSICS-LINKS.md` B). The two theta series are the lattice parts of the
+partition functions of the two heterotic strings (`E₈ × E₈` and `Spin(32)/ℤ₂`) on a worldsheet of genus `g`. They agree
+for genus `≤ 3`, because no weight-8 cusp form exists to tell them apart. At genus 4 they differ by the one cusp form,
+which vanishes at every degeneration of the surface (a cusp form is killed by Φ, the pinch of a handle).
+
+**Motif, four curves, the split.**
+- *Motif.* Exactly "up to 3 / at 4": `S₈ = 0` in degrees `≤ 3`, `dim S₈ = 1` at degree 4.
+- *Four curves.* On a product of four elliptic curves (block-diagonal `Z`) `J⁽⁴⁾ = 0` (S44, `[Lean]`
+  `schottkyForm_E8_D16_diag4`), in particular at `E_i⁴`: the four axis curves see nothing.
+- *The split.* `J` vanishes on the diagonal blocks (products of lower-degree period matrices, S44's product principle)
+  and lives on the cross terms: a cusp form is the part of a modular form that the block degenerations do not see.
 
 ## Stage 2: Hodge classes on a complex torus in every dimension (26 Nov 2026)
 
