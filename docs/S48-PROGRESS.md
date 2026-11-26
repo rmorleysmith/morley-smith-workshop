@@ -37,7 +37,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 10 | B3: `X₀(23)` inside its Jacobian, exactly. Script, integers only: the lattice `H¹(X₀(23), ℤ)` from Manin symbols, with unimodular pairing; the Hecke action, **`T₂² + T₂ − 1 = 0`** (real multiplication by `ℤ[φ]`); **the cusp class has order 11**; **`NS(J₀(23)) = ℤθ ⊕ ℤθ₂`, Gram `[[2, −1], [−1, −2]]`, spanned by the curve and its image under the automorphism `T₂`**; **Picard number exactly 2** (Frobenius at `p = 2, 5, 7`, with Tate's theorem); `#J(𝔽_p) = 11, 11, 44, 44`; an equation checked by point counts (`x0_23_exact.py`) | done 26 Nov 2026 | see git log |
 | 11 | Integral classes in Lean. (a): **`θ^c/c!` is a primitive vector of `Λ^{2c}(ℤ^{2g})`, for every `g` and `c ≤ g`**: the divided power `e_c` over any commutative ring; `θ^c = c!·e_c`; two contractions act as `∂/∂ν_k`; a linear functional with value 1 on `e_c`; so `e_c = m·x ⟹ m = ±1`, `n·x = m·e_c ⟹ n ∣ m`, and `θ^c = m·x ⟹ m ∣ c!`; **the ring map `Λ^*ℤ^{2g} → Λ^*ℝ^{2g}` carries `e_c` to S47's class, Hodge at every `Z ∈ ℍ_g`** (`S48/IntegralClasses.lean`). (b): **S43's gap 64 as an index**: for `E_i × E_{Ni}`, the map `x ↦ (x₁₂ + N·x₃₄, x₂₃ + N·x₁₄)` from `Λ²ℤ⁴` onto `(ℤ/2N)²` has kernel `NS ⊕ T`; so **`Λ²ℤ⁴/(NS ⊕ T) ≅ (ℤ/2N)²` and the index is `4N²`**, the determinant of the Gram matrix of `T`; 64 at `N = 4` (`S48/GlueIndex.lean`) | done 26 Nov 2026 | see git log |
 | 12 | BSD for 11a1, conditional, against TauCeti's statement. (a): **`WeierstrassCurve.BirchSwinnertonDyer` for 11a1 from six named inputs** (modularity, Manin constant 1, rank 0, `Ш` trivial, `∏c_p = 5`, `#tors = 5`): every continuation of `L(E, s)` agrees with Mathlib's entire `L(f, s)`; `L(f, 1) ≠ 0`; the quotient is `Ω·1·1·5/5² = L(f, 1)` (`S48/BSD11.lean`). (b): **`#E(ℚ)_tors = 5`**: `#E(𝔽₃) = 5`, reduction modulo 3 is injective on torsion, and `(5, 5)` has order 5 (`S48/Torsion11.lean`); the torsion input is removed, **five inputs remain**. (c): **`c_p = 1` at every prime other than 11, so `∏c_p = c₁₁`** (`S48/Tamagawa11.lean`); (d): **`c₁₁ = 5` over `ℚ₁₁`**: 11 is a uniformiser of the integers of `ℚ₁₁`, Tate's algorithm stops there at `I₅`, and TauCeti's local index is the Tamagawa number; so `∏c_p = 5`. **The conditional theorem now has exactly the four inputs of the brief**: modularity, Manin constant 1, rank 0, `Ш` trivial | done 26 Nov 2026 | see git log |
-| 13 | D4 and the `(p, p)` comparison. (a): **the shape of Markman's theorem**: `SemiregularTransport` as the named input (a class that is Hodge at every member of the family is algebraic at every member); with it, and S47's theorem that the Weil classes are Hodge on the whole family, **the Weil classes are algebraic at every member** (signature `(n, n)`); for `p ≠ q` they are not both algebraic anywhere; the `K`-determinant has weight `p − q`, and a class of weight `w` is fixed by the circle iff `w = 0` (`S48/MarkmanShape.lean`). (b): the comparison of circle-invariants with type `(p, p)` on TauCeti's Hodge structures: open | (a) done 26 Nov 2026 | see git log |
+| 13 | D4 and the `(p, p)` comparison. (a): **the shape of Markman's theorem**: `SemiregularTransport` as the named input (a class that is Hodge at every member of the family is algebraic at every member); with it, and S47's theorem that the Weil classes are Hodge on the whole family, **the Weil classes are algebraic at every member** (signature `(n, n)`); for `p ≠ q` they are not both algebraic anywhere; the `K`-determinant has weight `p − q`, and a class of weight `w` is fixed by the circle iff `w = 0` (`S48/MarkmanShape.lean`). (b): **on a pure Hodge structure of weight `2k` (TauCeti's), a vector is of type `(k, k)` iff every point of the circle of the Deligne torus fixes it** (`S48/CircleType.lean`). The bridge from there to our exterior algebra of a torus is construction sheet CS5 | done 26 Nov 2026 | see git log |
 | 14 | The package | | |
 
 ## The queue (plan §5; one result at a time)
@@ -55,7 +55,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 9 | Gross–Zagier, Gross–Kohnen–Zagier numerically | Gross–Zagier on four points: `[script]`, 25 digits (stage 8(a)); the theorem `[memory]`. Gross–Kohnen–Zagier on 37a1: the multiples `b(d)`, the Hecke relation and the `L`-values `[script]` (stage 8(b)); Zagier's theorem `b(d) = c(d)` `[source, P, OCR]`; `g` not built | `[script]` | 8 | (a), (b) done |
 | 10 | BSD for 11a1, conditional | `[Lean]`, conditional on four named inputs (stages 12(a)–(d)): modularity, Manin constant 1, rank 0, `Ш` trivial; `#tors = 5`, `∏c_p = 5`, `L(f, 1) ≠ 0` and the regulator are `[Lean]` | `[Lean]`, conditional | 12 | done |
 | 11 | `X₀(23) ⊂ J₀(23)`, exact | `[script]`, numerical | `[script]`, exact | 10 | done |
-| 12 | Circle-invariants are the classes of type `(p, p)` | degree 2: `[Lean]` (S47, `isRiemannType_iff_circle`); a class of weight `w` is fixed iff `w = 0`, and the Weil form has weight `p − q`: `[Lean]` (stage 13(a)); in general `[source, S]` | `[Lean]` | 13 | (a) done; (b) open |
+| 12 | Circle-invariants are the classes of type `(p, p)` | degree 2: `[Lean]` (S47, `isRiemannType_iff_circle`); a class of weight `w` is fixed iff `w = 0`, and the Weil form has weight `p − q`: `[Lean]` (stage 13(a)); on any abstract Hodge structure of weight `2k`: `[Lean]` (stage 13(b), `mem_piece_iff_circle_fixed`); for `Λ^k` of a torus the Hodge structure itself is not built (CS5) | `[Lean]` | 13 | done on abstract Hodge structures; CS5 for the bridge |
 | 13 | Geodesic periods on `X₀(11)`: `P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)` (added 26 Nov 2026 on the owner's word) | `[script]` probe, 13 discriminants; the theorem behind it `[memory]` | `[script]` recorded; `[Lean]` for one period | 8(c) | done: `[script]` on 13 discriminants; `[Lean]` for `D = 5`, including the law |
 | 14 | The Weil classes of `X × X̂` are Hodge for every `Z`: `η` commutes with the complex structure (added 26 Nov 2026 on the owner's word) | `[Lean]` (stage 6(d)): `A`, `B`, `π` and both Weil classes Hodge at every `Z`; `η` commutes iff `J` preserves the form | `[Lean]` | 6(d) | done |
 
@@ -63,6 +63,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **Fixed by the circle is type `(k, k)`**: the point `e^{iπ/m}` of the circle, with `m`-th power `−1`; on a pure Hodge structure of weight `2k`, a point `z` of the circle acts on `H^{p, 2k−p}` by `z^{2(k−p)}`; **`x ∈ H^{k,k}` iff every point of the circle `z·z̄ = 1` of the Deligne torus fixes `x`** | `circleUnit`, `circleUnit_mul_star`, `circleUnit_zpow`, `deligneAction_circle_of_mem`, `mem_piece_iff_circle_fixed` | `tau-track/TauTrack/S48/CircleType.lean` | `[Lean]` (uses TauCeti's `HodgeStructureOn`, `deligneAction`, `deligneAction_realPointsMulEquiv_symm_apply_of_mem`, `proj_pieceSMul`, `mem_of_proj_mem`) |
 | **The shape of Markman's theorem**: `e^{iwθ} = 1` for all `θ` iff `w = 0`; **a non-zero class of weight `w` is fixed by the circle iff `w = 0`**; the two Weil classes as real classes; Hodge at a member; **the two Weil classes are Hodge at a member iff `p = q`**; **the `K`-determinant has weight `p − q`**; **`SemiregularTransport`** (the named input); **for signature `(n, n)`, semiregular transport of the two Weil classes implies they are algebraic at every member**; **for `p ≠ q`, if algebraic classes are Hodge, the two Weil classes are not both algebraic at any member** | `exp_weight_eq_one_iff`, `fixed_iff_weight_eq_zero`, `WClass`, `weilRe`, `weilIm`, `IsHodgeAt`, `isHodgeAt_weil_iff`, `weilForm_weight`, `SemiregularTransport`, `weil_algebraic_of_semiregularTransport`, `not_weil_algebraic_of_ne` | `tau-track/TauTrack/S48/MarkmanShape.lean` | `[Lean]`, conditional: `SemiregularTransport` is a hypothesis, and `Alg` a parameter (uses S47's `weilClasses_circle_iff`, `det_circleMat_Jfam_eq_exp`) |
 | **The Tamagawa number of 11a1 at 11 is 5**: the valuation of 11 in `ℚ₁₁` is `exp(−1)`; **11 is a uniformiser of the integers of `ℚ₁₁`**; **Tate's algorithm stops at `I₅` over that ring** on the equation changed by `(1, 5, 0, 5)`; **`c₁₁ = 5`**; **`∏_v c_v = 5`** | `valued_eleven`, `irreducible_eleven_integer`, `isTateTerminal_curve11a2_integer`, `finiteQuotientInt` (a local instance), `tamagawaNumberAt_curve11a2_primeEleven`, `tamagawaProduct_curve11a2_eq_five` | `tau-track/TauTrack/S48/Tamagawa11.lean` | `[Lean]` (uses TauCeti's `tamagawaNumber_smul`, `tamagawaNumber_eq_tateLocalIndex`, `tateLocalIndex_curve11a2_11`, `isTateTerminal_map_iff`, `Nat.Prime.pow_dvd_intCast_iff`, `integralModel_eq_of_baseChange_eq`, `mem_maximalIdeal_integer_pow_iff`) |
 | **The Tamagawa product of 11a1 is its factor at 11**: an integer is integral in every completion `ℚ_v`; **`c_v = 1` at every prime `v` not containing 11** (the equation is integral over `ℤ_v` and `Δ = −11⁵` is a unit there: good reduction); the prime `(11)`, the only one containing 11; **`∏_v c_v = c₁₁`** | `algebraRatAdicCompletion` (a local instance), `exists_integer_adicCompletion`, `tamagawaNumberAt_curve11a2_of_notMem`, `primeEleven`, `primeEleven_asIdeal`, `eq_primeEleven_of_mem`, `tamagawaProduct_curve11a2` | `tau-track/TauTrack/S48/Tamagawa11.lean` | `[Lean]` (uses TauCeti's `tamagawaProduct_eq_prod`, `tamagawaNumberAt_eq_one_of_hasGoodReduction`, `hasGoodReduction_iff_isUnit_integralModel_Δ`, `isUnit_integer_adicCompletion_iff_valuation_eq_one`) |
@@ -101,6 +102,12 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 ## Open problems
 
+- **Stage 13(b): what the comparison does not reach.** It is a statement about TauCeti's abstract Hodge
+  structures. Our Hodge classes are circle-invariants in the real exterior algebra `Λ^*V` of a torus, and no Hodge
+  structure on `Λ^k V ⊗ ℂ` is built in Lean, so the theorem is not yet applied to them. Construction sheet CS5.
+  Conventions: TauCeti's `z` acts on `H^{1,0}` of a weight-one structure by `z⁻¹`, ours by `e^{iθ}`; the set of
+  invariants of the whole circle is the same.
+
 - **Stage 13(a): what the named input hides.** `SemiregularTransport` stands for three things, none in any library:
   - the sheaf `E` on `X × X̂` whose characteristic class involves the Weil classes (stage 6(a): the spinor square,
     `[script]`, `n ≤ 3`; Markman, `[source, P]`);
@@ -110,8 +117,6 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
   (`[hand]`); the bridge between S47's coordinates (`ℂ^{2n}`, the `K`-determinant) and stage 6(d)'s (`M* ⊕ M`, the
   classes `A`, `B`, `π`); and that the family used here (all conjugates of `J₀` by `K`-linear maps) contains the
   family of Weil type proper (S47).
-  - **Stage 13(b), open**: circle-invariants against type `(p, p)` on TauCeti's Hodge structures, through its
-    Deligne torus action (`Geometry/Hodge/DeligneTorus.lean`).
 
 - **Stage 12: the inputs.** Six in stage 12(a); stage 12(b) proved the torsion order and stages 12(c), 12(d) the
   Tamagawa product. **Four remain, the four the brief names.** What stands behind each:
@@ -309,6 +314,35 @@ The three sheets of the plan (§6) were regraded in stage 0(b); the plan holds t
 
 New sheets are added here as the loop meets them: objects in our coordinates, how they interact, what cannot work
 and why, what works nearby, what is missing, what to read.
+
+### CS5, from stage 13(b): the Hodge structure on `Λ^k` of a torus
+
+- **Objects, in our coordinates.**
+  - `V = H₁(A, ℝ) = ℝ^{2g}` with the complex structure `J` (`siegelJ Z`).
+  - `V_ℂ = V^{1,0} ⊕ V^{0,1}`: the eigenspaces of `J` for `i` and `−i`.
+  - `Λ^k V_ℂ = ⊕_{a+b=k} Λ^a V^{1,0} ⊗ Λ^b V^{0,1}`: the piece of type `(a, b)`.
+  - Our circle `h(θ) = cos θ + sin θ·J`, acting on `Λ^k V` by `Λ^k(h(θ))`.
+- **How they interact.** `Λ^k(h(θ))` multiplies the piece of type `(a, b)` by `e^{i(a−b)θ}`. So the vectors fixed by
+  the circle are those of type `(a, a)`, and S47's `hodgeSubalgebra J` is the real part of `⊕_a H^{a,a}` (`[source, S]`).
+  Stage 13(b) proves exactly this on any TauCeti `HodgeStructureOn` of weight `2k`.
+- **What is needed.** One object: a `HodgeStructureOn (Λ^{2k}V_ℂ) ω (2k)` whose `deligneAction` on the circle is
+  `Λ^{2k}(h(θ))` (up to `θ ↦ −θ`). Then `mem_piece_iff_circle_fixed` identifies `hodgeSubalgebra J` in degree `2k`
+  with the real classes of type `(k, k)`.
+- **What cannot work directly.** TauCeti has no exterior powers of Hodge structures. Mathlib has base change for
+  the exterior algebra (`ExteriorAlgebra/BaseChange.lean`) but no decomposition of `Λ^k(V₁ ⊕ V₂)` into
+  `Λ^a V₁ ⊗ Λ^b V₂`.
+- **What works nearby.**
+  - Degree 2: S47's `isRiemannType_iff_circle` (fixed by the circle iff `E(Jx, Jy) = E(x, y)`); S42 and S43 built `Λ²`
+    of the weight-one structure by hand (`k3HodgeStructure`).
+  - Classes with a weight: stage 13(a), `fixed_iff_weight_eq_zero`; the Weil form has weight `p − q`.
+  - TauCeti has tensor products of Hodge structures with the tensor action
+    (`tensorProduct_complexDeligneAction`), the weight-one structure of a torus (`WeightOne/Standard.lean`), and
+    images of idempotent morphisms (`Retract.lean`).
+- **What is missing.** The `k`-fold tensor power as a `HodgeStructureOn`; the antisymmetriser as an idempotent
+  morphism of Hodge structures; the identification of its image with `Λ^k V ⊗ ℂ`; and the check that the action on
+  the weight-one structure is our circle.
+- **What to read.** Deligne, *Théorie de Hodge II*, §2.1 (Hodge structures as representations of `S`); Milne,
+  *Introduction to Shimura varieties*, §2; Voisin, *Hodge Theory and Complex Algebraic Geometry I*, §7.
 
 ## Leads
 
@@ -2431,4 +2465,64 @@ brane has no other reason to fail: if the charge survives, so does the brane.
   sheaf.
 - *Four curves, Heegner points, the split.* At `n = 1` the special member is `E × E` and the Weil classes are
   combinations of the classes of three of the four curves, `E × pt`, `pt × E` and `Δ` (stage 6(a)). The `K`-determinant mixes the blocks: it is a cross-term class.
+- *The landscape.* It does not enter.
+
+## Stage 13(b): fixed by the circle is the same as type `(k, k)` (26 Nov 2026)
+
+**Search first.**
+- TauCeti:
+  - `Geometry/Hodge/Decomposition.lean`: `HodgeStructureOn W ω n`, its pieces `hs.piece p = H^{p, n−p}`, the projections
+    `hs.proj`, `pieceSMul`, `mem_of_proj_mem`;
+  - `Geometry/Hodge/DeligneTorus.lean`: `deligneAction` (the real points of the Deligne torus acting on `W`), with
+    `z` acting on `H^{p, n−p}` by `z^{−p}·z̄^{p−n}`; `mem_piece_iff_complexDeligneAction_mu` (the pieces are the
+    eigenspaces of the cocharacter `μ`), whose proof is the template used here;
+  - no statement about the circle, or about Hodge classes as invariants; no exterior powers of Hodge structures.
+- Ours: S47 `hodgeSubalgebra` (the circle on `Λ^*V` over `ℝ`), `isRiemannType_iff_circle` (degree 2); stage 13(a).
+- Mathlib: `Complex.exp_pi_mul_I`.
+
+**Objects.**
+- A **pure Hodge structure of weight `n`** on a complex vector space `W` with a conjugation: a decomposition
+  `W = ⊕_p H^{p, n−p}` whose pieces are exchanged by the conjugation, `conj H^{p,q} = H^{q,p}`. (`W` is the
+  complexification of a real space; the conjugation is complex conjugation.)
+- A vector **of type `(p, q)`**: one that lies in `H^{p,q}`. A **Hodge class** of a structure of weight `2k`, in the
+  classical sense: a real (rational, integral) vector of type `(k, k)`.
+- The **Deligne torus** `S`: the group `ℂ^×`, regarded as an algebraic group over `ℝ`. Its real points are `ℂ^×`. A
+  Hodge structure is the same thing as a representation of `S`: `z` acts on `H^{p,q}` by `z^{−p}·z̄^{−q}`.
+- The **circle** `{z : z·z̄ = 1}` inside `S(ℝ)`.
+
+**Maps.**
+- The action `S(ℝ) → GL(W)` (TauCeti's `deligneAction`).
+- The projections `W → H^{p,q}`.
+
+**Result** `[Lean]`, `tau-track/TauTrack/S48/CircleType.lean` (standard axioms, no `sorry`).
+- `deligneAction_circle_of_mem`: in weight `2k`, a point `z` of the circle acts on `H^{p, 2k−p}` by `z^{2(k−p)}`.
+- `mem_piece_iff_circle_fixed`: **`x ∈ H^{k,k}` iff every point of the circle fixes `x`.**
+
+**Worked example** (weight 2, `k = 1`: the second cohomology of a complex torus of dimension 2).
+- The pieces are `H^{2,0}`, `H^{1,1}`, `H^{0,2}`, and `z` on the circle acts on them by `z^{−2}`, `1`, `z²`.
+- At `z = i`: `−1`, `1`, `−1`. So `H^{1,1}` is fixed, and a vector with a component in `H^{2,0}` or `H^{0,2}` is not.
+- The proof uses, for each `q ≠ k`, the point `z = e^{iπ/m}` with `m = 2(k − q)`. For `q = 2`: `m = −2`, `z = −i`, and
+  `z^m = (−i)^{−2} = −1`.
+
+**What it means.**
+1. The definition of Hodge class used through S47 and S48 (fixed by the Deligne circle) and the classical one
+   (type `(k, k)`) agree, on every abstract Hodge structure of even weight. This is queue row 12 at the level of
+   TauCeti's Hodge structures.
+2. It is not yet applied to our classes: the Hodge structure on `Λ^{2k}` of a torus is not built in Lean. That is
+   one construction, stated in CS5.
+3. It matches stage 13(a): a vector of type `(p, q)` has weight `±(p − q)` under the circle, and the fixed ones are
+   those of weight 0.
+
+**Physical reading (an analogy).** The circle is a `U(1)` symmetry and `p − q` is the charge of a state of type
+`(p, q)` (`[memory]`: in an `N = 2` superconformal theory the Hodge numbers `h^{p,q}` count states by a pair of `U(1)`
+charges). Hodge classes are the neutral states.
+
+**The tandem line.**
+- *Twin (BSD).* A rational point is a point fixed by the Galois group; a Tate class is a class fixed by Frobenius
+  (stage 10); a Hodge class is a class fixed by the circle. Three kinds of cycle, each defined as the invariants of
+  a symmetry.
+- *Special point and transport.* None: the statement holds for every Hodge structure.
+- *Four curves, Heegner points, the split.* On `E_i × E_i` (weight 2) the classes of the four curves are of type
+  `(1, 1)`, fixed by the circle (S47, `fourCurves_mem`). The transcendental part is `H^{2,0} ⊕ H^{0,2}`, on which the
+  circle acts by `z^{∓2}`.
 - *The landscape.* It does not enter.

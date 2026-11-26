@@ -4472,3 +4472,14 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
 4. **The shape.** `SemiregularTransport` asks for "Hodge at every member"; 3 with `p = q = n` supplies it for both
    classes.
 5. **Necessity.** If both classes were algebraic at a member and algebraic classes are Hodge there, 3 gives `p = q`.
+
+### S48 stage 13(b). Fixed by the circle is type `(k, k)` (`tau-track/TauTrack/S48/CircleType.lean`, 26 Nov 2026)
+
+1. **The action on a piece.** TauCeti: `z` acts on `H^{p, n−p}` by `z^{−p}·z̄^{p−n}`. On the circle `z̄ = z⁻¹`, so with
+   `n = 2k` this is `z^{−p}·z^{2k−p} = z^{2(k−p)}`.
+2. **Type `(k, k)` is fixed.** `p = k` gives `z⁰ = 1`.
+3. **Fixed is type `(k, k)`.** Let `x` be fixed and `q ≠ k`. Put `m = 2(k − q) ≠ 0` and `z = e^{iπ/m}`, a point of the
+   circle with `z^m = e^{iπ} = −1`. Apply the projection to `H^{q, 2k−q}` to `h(z)x = x`: the projection turns the
+   action into the scalar `z^m` (TauCeti's `proj_pieceSMul`), so `−x_q = x_q`, and `x_q = 0`.
+4. A vector whose projections to every piece other than `H^{k,k}` vanish lies in `H^{k,k}` (TauCeti's
+   `mem_of_proj_mem`).
