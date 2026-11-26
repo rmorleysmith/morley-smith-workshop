@@ -86,6 +86,17 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S48 probe: Heegner points on 11a1 (26 Nov 2026, `scripts/numerics/heegner_points_11a.py`)
+
+Needs mpmath (70 digits; run with `~/Math/Fugue/04-verify/.venv/bin/python`), 20 seconds, asserting; the last check is
+exact. Record: `docs/S48-PLAN.md` §3.
+- Periods of seven elements of `Γ₀(11)` lie in `ℤΩ + ℤω₂`, `Ω = 5L(f, 1) = 1.26920930427955…`,
+  `ω₂ = Ω/2 + 1.45881661693850…i`; `z = Ω/5` uniformises to `(16, −61) = 2·(5, 5)`.
+- `φ(τ) = Σ(a_n/n)qⁿ` at `τ = (−9 + √−7)/22`, `(−6 + √−8)/22`, `(−5 + √−19)/22` gives, to 60 digits,
+  `((1 − √−7)/2, −2 − 2√−7)`, `(−3 + √−2, 3 + 3√−2)`, `(−7 + 2√−19, 37 + 2√−19)`.
+- Each satisfies `y² + y = x³ − x² − 10x − 20` exactly in `ℤ[√D]`; `2 Re z` is a multiple of `Ω/5`.
+- Not asserted: infinite order; heights. Uses Manin constant 1 (`Λ_E = Λ_f`), a source statement.
+
 ## S47 stage 9(c): the 691 congruence in degree 4 (26 Nov 2026, `scripts/numerics/eisenstein_691.py`)
 
 Standard library, exact, 2.7 seconds (the root counts of S46), asserting. Record: `docs/S47-PROGRESS.md`, stage 9(c).
