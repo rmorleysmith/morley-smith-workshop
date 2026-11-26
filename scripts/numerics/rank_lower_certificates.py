@@ -23,6 +23,16 @@ C. The parity certificates (p, m, T, e):
 D. The search: for each curve, the least m at each good prime below 60 that gives a functional; the table is
    printed. (37a1 needs no functional: one point of infinite order, TauCeti's `finrank_point_curve37a1_pos`.)
 
+E. **Index, seen from below.** A functional with m = #E(F_p)/2 and cyclic 2-part factors through
+   E(Q)/2E(Q) -> E(F_p)/2E(F_p). So if such functionals give r independent vectors, the r points are independent
+   in E(Q)/2E(Q), and the group they generate has odd index in its saturation. For 5077a1:
+   the triple (-2, 3), (-1, 3), (0, 2) gives 3 independent vectors (primes 5, 11, 13 above);
+   the triple (-3, 0), (-2, 3), (-1, 3), which has index 2 (stage 2, by heights), gives vectors that span only a
+   plane modulo 2 over all good primes below 200: every one of them kills (1, 1, 0), and indeed
+   (-3, 0) + (-2, 3) = 2 (1, -1) exactly (asserted over Q).
+   Also over Q: (-2, 3) = (-3, 0) - 2 (-1, 3) - 2 (0, 2), so the triple of the Lean theorem and the saturated
+   basis (-3, 0), (-1, 3), (0, 2) of stage 2 differ by a matrix of determinant 1 and generate the same group.
+
 Standard library only.
 """
 
@@ -144,4 +154,58 @@ for name, c in CURVES.items():
         print("   search: e = %s at (p, m, T) = %s" % (e, lst[:3]))
     for _, _, _, e in c["certs"]:
         assert e in found
+
+# E. index 2, seen from below
+from fractions import Fraction
+
+
+def add_Q(a, P, Q):
+    a1, a2, a3, a4, a6 = a
+    if P is None:
+        return Q
+    if Q is None:
+        return P
+    (x1, y1), (x2, y2) = P, Q
+    if x1 == x2:
+        if y1 + y2 + a1 * x2 + a3 == 0:
+            return None
+        lam = (3 * x1 * x1 + 2 * a2 * x1 + a4 - a1 * y1) / (2 * y1 + a1 * x1 + a3)
+    else:
+        lam = (y2 - y1) / (x2 - x1)
+    x3 = lam * lam + a1 * lam - a2 - x1 - x2
+    return (x3, -(lam * (x3 - x1) + y1) - a1 * x3 - a3)
+
+
+def full_functionals(a, D, points, bound):
+    out = []
+    for p in [t for t in range(3, bound) if all(t % d for d in range(2, t)) and D % t]:
+        G = Reduced(a, p)
+        n = len(G.pts)
+        tt = G.two_torsion()
+        if n % 2 or len(tt) != 1:
+            continue
+        T = tt[0]
+        vals = [G.mul(n // 2, (x % p, y % p)) for x, y in points]
+        assert all(v in (None, T) for v in vals)
+        out.append(tuple(int(v == T) for v in vals))
+    return out
+
+
+a5077 = CURVES["5077a1"]["a"]
+good = full_functionals(a5077, 5077, [(-2, 3), (-1, 3), (0, 2)], 200)
+bad = full_functionals(a5077, 5077, [(-3, 0), (-2, 3), (-1, 3)], 200)
+assert len(good) == len(bad) and len(good) >= 20
+assert rank_mod2([e for e in good if any(e)]) == 3
+assert rank_mod2([e for e in bad if any(e)]) == 2
+assert all((e[0] + e[1]) % 2 == 0 for e in bad)
+F = Fraction
+assert F(-1) ** 2 + F(-1) == F(1) ** 3 - 7 * F(1) + 6                      # (1, -1) is on the curve
+assert add_Q(a5077, (F(-3), F(0)), (F(-2), F(3))) == add_Q(a5077, (F(1), F(-1)), (F(1), F(-1)))
+neg_Q = lambda P: (P[0], -P[1] - 1)
+dbl = lambda P: add_Q(a5077, P, P)
+comb = add_Q(a5077, add_Q(a5077, (F(-3), F(0)), neg_Q(dbl((F(-1), F(3))))), neg_Q(dbl((F(0), F(2)))))
+assert comb == (F(-2), F(3))
+print("E. (-2,3) = (-3,0) - 2(-1,3) - 2(0,2): the Lean triple and stage 2's basis generate the same group")
+print("E. 5077a1, %d primes below 200 with cyclic 2-part: (-2,3), (-1,3), (0,2) give rank 3 modulo 2;"
+      " (-3,0), (-2,3), (-1,3) give rank 2, all killing (1, 1, 0); and (-3,0) + (-2,3) = 2 (1,-1)" % len(good))
 print("all assertions passed")

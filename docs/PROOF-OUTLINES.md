@@ -4673,3 +4673,13 @@ A script, not a Lean proof; this is the argument that turns its integers into th
    mod 3, `3·(0, 0) = 0`, `3·(2, 1) = (2, 1)`, `2·(2, 1) = 0`; mod 17, `6·(0, 0) = 6·(16, 1) = (5, 8)`,
    `2·(5, 8) = 0`. So `a₂` and `a₁ + a₂` are even.
 6. **The rank.** `LinearIndependent.fintype_card_le_finrank`, with Mordell–Weil for finite generation.
+
+### S51 stage 8(b). Rank at least 3 for 5077a1; torsion of 37a1 (`tau-track/TauTrack/S51/Rank5077.lean`, 26 Nov 2026)
+
+1. **Torsion.** `torsion_eq_bot_of_coprime` (stage 8(a)) with the counts 5 (mod 2) and 7 (mod 3) for both 5077a1
+   and 37a1; `gcd(10, 21) = 1`.
+2. **Three functionals.** By `decide +kernel` over `ZMod 5`, `ZMod 11`, `ZMod 13`: `5·P̄ = (T, 0, T)` with
+   `T = (0, 2)`; `9·P̄ = (0, 0, T)` with `T = (5, 5)`; `9·P̄ = (T, T, 0)` with `T = (4, 6)`; each `T` has order 2.
+3. **Parity.** Stage 8(a)'s `sum_zsmul_some_zmod_eq_zero` and `even_sum_mul_of_sum_zsmul_eq_zero` give
+   `a₁ + a₃`, `a₃`, `a₁ + a₂` even; so all three are even.
+4. **Descent and rank.** `linearIndependent_of_forall_even`, then `LinearIndependent.fintype_card_le_finrank`.

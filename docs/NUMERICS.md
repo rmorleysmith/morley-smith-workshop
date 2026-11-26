@@ -983,3 +983,7 @@ Lean files check each number again in the kernel.
   and `(17, 6, (5, 8), (1, 1))`; for 5077a1, `(5, 5, (0, 2), (1, 0, 1))`, `(11, 9, (5, 5), (0, 0, 1))`,
   `(13, 9, (4, 6), (1, 1, 0))`. The vectors `e` are independent modulo 2.
 - The search over good primes below 60 (least `m` for each `T` of order 2), printed.
+- Block E (stage 8(b)): for 5077a1 and the 20 primes below 200 at which `E(𝔽_p)` has even order and cyclic
+  2-part, the functional `R ↦ (#E/2)·R` gives vectors of rank 3 modulo 2 for `(−2, 3), (−1, 3), (0, 2)` and of
+  rank 2 for `(−3, 0), (−2, 3), (−1, 3)`, all killing `(1, 1, 0)`; `(−3, 0) + (−2, 3) = 2·(1, −1)` over `ℚ`; and
+  `(−2, 3) = (−3, 0) − 2(−1, 3) − 2(0, 2)`, so the Lean triple and stage 2's basis generate the same group.
