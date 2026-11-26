@@ -4613,3 +4613,15 @@ The classical descent, with every computation asserted by the script. Not Lean (
 7. **Fixed classes on `E_i × E_i`.** Hodge: `x₁₂ = x₃₄`, `x₁₄ = x₂₃`. Fixed: `x₁₂ = x₃₄ = 0`. Together: free
    coordinates `x₁₃, x₂₄, x₁₄`.
 
+### S51 stage 6. `(η(τ)/η(Nτ))^r` on `Γ₀(N)` (`tau-track/TauTrack/S51/EtaQuotientPrime.lean`, 26 Nov 2026)
+
+1. **Two divisors.** With exponents `r` at 1 and `−r` at `N`: `Σr_δ = 0`, `Σδr_δ = r(1 − N)`, `Σ(N/δ)r_δ = r(N − 1)`,
+   and the product over the divisors of `N` is `η(τ)^r·η(Nτ)^{−r}`.
+2. **The criterion** (TauCeti): at weight 0, `f(γτ) = (1/d)^r·(N/d)^{−r}·f(τ)` for `γ ∈ Γ₀(N)` with lower right
+   entry `d`, when 24 divides both sums.
+3. **The character.** `ad − bc = 1` with `N ∣ c` gives `gcd(N, d) = 1`, so `(N/d)² = 1`, and an even power is 1.
+4. **The exponent `r_N`.** Even, and `r_N(N − 1) = 24·n_N` (stage 1).
+5. **Orders** (TauCeti): the order at a cusp of denominator `c` is `Σ gcd(δ, c)²r_δ/(24δ)`. At `c = 0` (the cusp
+   `∞`): `r/24 − Nr/24 = r(1 − N)/24 = −n_N`. At `c = 1` (the cusp 0): `r/24 − r/(24N) = r(N − 1)/(24N) = n_N/N`.
+6. **Level 11.** `η(τ)^{12}·η(11τ)^{−12} = (η(τ)/η(11τ))^{12}`, S48's `u`.
+

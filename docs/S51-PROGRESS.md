@@ -36,8 +36,8 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 5(a) | T1 `[Lean]` (`TauTrack/S51/ProductPicard.lean`): for every `τ, τ′` off the real line, the Hodge classes of `E_τ × E_τ′` are `ℤ[E × 0] ⊕ ℤ[0 × E′] ⊕ Hom(E, E′)`, so **`ρ = 2 + rank Hom(E, E′)`** and `2 ≤ ρ ≤ 4`; **the fibres and the graphs span the Hodge classes over `ℤ`** (`integralHodgeConjectureFor_prod`, generalising S43); the ladder `ρ = 2, 3, 4` on explicit pairs; a pair with `Hom = ℤ·α`, `deg α = 5` | done 26 Nov 2026 | see git log |
 | 5(b) | `[Lean]` (`TauTrack/S51/ProductIntersection.lean`): the intersection form on the Hodge classes of `E × E′` is **`U ⊕ (Hom, −2·deg)`** (`inter_decomp`); `Γ_α·Γ_β = deg(α − β)`; `deg α·Im τ′ = |α|²·Im τ`, so the form is negative definite on `Hom` (signature `(1, ρ − 1)`); the Gram determinants **`−1`, `2·deg α`, `−4`** (10 for the 5-isogeny; the four curves of S43) | done 26 Nov 2026 | see git log |
 | 5(c) | `[Lean]` (`TauTrack/S51/ProductEndomorphisms.lean`): **`ρ(E × E) = 4` iff `τ` is quadratic**, otherwise 3; at `ρ = 4` the Gram determinant is `B² − 4AC`, the discriminant of the equation of `τ`; the lattice sits in TauCeti's `ellipticHodgeEndomorphisms`. Conjugation on the classes of `E_{ti} × E_{si}`: an isometry, `Γ_α ↦ Γ_ᾱ`; on `E_i × E_i` **the fixed Hodge classes have rank 3** (the fibres and the diagonal), and `Γ_i ↦ 2[E × 0] + 2[0 × E] − Γ_i` | done 26 Nov 2026 | see git log |
-| 5(d) | `[script]` (`artin_tate_products.py`): for `E × E` over `𝔽_p` the pole at `s = 1` has order exactly 4 and leading coefficient `(4p − a²)/p`; `4p − a² = n²·|disc End|` with `n = [End_{𝔽_p}(E) : ℤ[π]]` computed by a torsion test; so the Artin–Tate formula reads **`#Br(E × E) = n²`**: `4, 4, 16, 4, 36` for `E_i` at `5, 13, 17, 29, 37`, and `1` for 11a1 at seven primes. The same surface is a **rank-2 rung of the point ladder over a function field**: `E` over `𝔽_p(E)` has the points `1` and `(π − m)/n`, and its `Ш` is this `Br`. Sources: a reader is out; the statement of the formula is `[memory]` until its report is filed | done 26 Nov 2026 (sources pending) | see git log |
-| 6 | E2, E3: `Δ(z)/Δ(Nz)` and `(η(z)/η(pz))^{r_p}` on `Γ₀`, from TauCeti's eta-quotient criterion | | |
+| 5(d) | `[script]` (`artin_tate_products.py`): for `E × E` over `𝔽_p` the pole at `s = 1` has order exactly 4 and leading coefficient `(4p − a²)/p`; `4p − a² = n²·|disc End|` with `n = [End_{𝔽_p}(E) : ℤ[π]]` computed by a torsion test; so the Artin–Tate formula reads **`#Br(E × E) = n²`**: `4, 4, 16, 4, 36` for `E_i` at `5, 13, 17, 29, 37`, and `1` for 11a1 at seven primes. The same surface is a **rank-2 rung of the point ladder over a function field**: `E` over `𝔽_p(E)` has the points `1` and `(π − m)/n`, and its `Ш` is this `Br`. Sources filed (`docs/S51-SOURCES.md` §6): the formula is Tate's (C), a theorem for these surfaces; `#Br(E × E) = (End : ℤ[F])²` and `(n₁ − n₂)²` for non-isogenous curves are **Milne's corollary (1968)**, `[source, P]` | done 26 Nov 2026 | see git log |
+| 6 | E2, E3 `[Lean]` (`TauTrack/S51/EtaQuotientPrime.lean`), from TauCeti's criterion: **`(η(τ)/η(Nτ))^r` is invariant under `Γ₀(N)` for even `r` with `24 ∣ r(N − 1)`**, so `(η(τ)/η(Nτ))^{r_N}` and `Δ(τ)/Δ(Nτ)` are, for every `N > 1`; no zero on the upper half-plane; orders at the cusps **`−n_N` at `∞` and `n_N` at `0`** (width `N`), so at a prime the divisor is `n_p((0) − (∞))`; S48's `etaQuot11_smul` is an instance. CS-E closed | done 26 Nov 2026 | see git log |
 | 7 | E4: the Eisenstein split of `S₂(Γ₀(p))`; exact `L(E, 1)/Ω` by modular symbols | | |
 | 8 | R2: `r ≤ rank` for 37a1, 389a1, 5077a1 | | |
 | 9 | R3: exact ranks, or a construction sheet | | |
@@ -57,8 +57,8 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 2 | The ladder, convergent: heights to 25 digits, roots, saturation | R0 | `[script]` | 2 | done |
 | 3 | Poles count cycles: Rankin–Selberg means; `ρ` by Frobenius | T0 | `[script]` | 3 | done |
 | 4 | Rank 0 for 11a1 by 2-descent; BSD for 11a1 from three inputs | R1 | `[Lean]` | 4 | rank 0: `[script]` (Selmer group trivial), Lean open with CS-R1; BSD for 11a1: `[Lean]` from four inputs, the Manin one in lattice form (4(b)); inputs graded (4(c)) |
-| 5 | `ρ(E × E′) = 2 + rank Hom`; the ladder `ρ = 2, 3, 4` | T1 | `[Lean]` | 5 | 5(a) done: the rank formula, the integral statement, the ladder; 5(b) done: the intersection form and the Gram determinants; 5(c) done: `ρ = 4` iff `τ` quadratic, conjugation; 5(d) done: the leading coefficient over `𝔽_p` (sources pending) |
-| 6 | `Δ(z)/Δ(Nz)` on `Γ₀(N)`; the roots at 23, 37 | E2, E3 | `[Lean]` | 6 | |
+| 5 | `ρ(E × E′) = 2 + rank Hom`; the ladder `ρ = 2, 3, 4` | T1 | `[Lean]` | 5 | 5(a) done: the rank formula, the integral statement, the ladder; 5(b) done: the intersection form and the Gram determinants; 5(c) done: `ρ = 4` iff `τ` quadratic, conjugation; 5(d) done: the leading coefficient over `𝔽_p` |
+| 6 | `Δ(z)/Δ(Nz)` on `Γ₀(N)`; the roots at 23, 37 | E2, E3 | `[Lean]` | 6 | done, at every `N > 1` |
 | 7 | The split of `S₂(Γ₀(p))`; exact `L(E, 1)/Ω` by modular symbols | E4 | `[script]` | 7 | |
 | 8 | `r ≤ rank` for 37a1, 389a1, 5077a1 | R2 | `[Lean]` | 8 | |
 | 9 | Exact ranks by 2-descent | R3 | `[Lean]` | 9 | |
@@ -71,6 +71,10 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 ## Components (filled as they are proved)
 
+- **The eta quotient on `X₀(N)`** (stage 6, `[Lean]`, `TauTrack/S51/EtaQuotientPrime.lean`): `rootExponents`,
+  `etaQuotient_rootExponents`, `etaQuotient_rootExponents_smul`, `etaRoot_smul`, `discriminantQuot_smul`,
+  `etaQuotientOrder_etaRoot_zero`, `natCast_mul_etaQuotientOrder_etaRoot_one`, `orderAtInfty_etaRoot`,
+  `orderAtInfty_etaRoot_S`, `etaQuot11_smul_of_criterion`. For stages 7, 14.
 - **The pole over `𝔽_p`** (stage 5(d), `[script]`, `artin_tate_products.py`): `end_index` (the index of `ℤ[π]`
   in `End` by the torsion test on the curve and its twist), `count_Fp2`, the table of `#Br`. For stage 12.
 - **Endomorphisms and conjugation** (stage 5(c), `[Lean]`, `TauTrack/S51/ProductEndomorphisms.lean`):
@@ -163,6 +167,8 @@ None yet beyond the walls of plan §5.
 
 ### CS-E, from the plan: the eta multiplier at prime level
 
+**Closed in stage 6**: `TauTrack/S51/EtaQuotientPrime.lean` applies TauCeti's criterion at every `N > 1`.
+
 Largely closed by the scan: TauCeti has the multiplier (`etaMultiplier`, Dedekind-sum and Kronecker forms) and the
 eta-quotient criterion of Ligozat type (`etaQuotient_slash_eq_smul`, `etaQuotientChar`, `etaQuotientModularForm`)
 with orders at the cusps (`etaQuotientOrder`, Ligozat's formula). Stage 6 applies them.
@@ -205,7 +211,7 @@ scope (with the reason). No row stays blank.
 | S48 `SemiregularTransport` fix | the seed `P₀ = X × X̂` must be a member of S47's family | later stage | 13 |
 | S48 `BSDInputs11` | rank 0 is provable by descent; `Ш[2]` from the same Selmer group | construction sheet, then stage | CS-R1, 4 |
 | S48 Eisenstein congruence mod 5 | the eta quotient's log-derivative is the Eisenstein series | pursued (`eta_arrow_eleven`) | stage 1 |
-| S48 cusp class of order 11 at 23 | the root `(η(z)/η(pz))^{r_p}` at every prime, divisor `cuspidalIndex p` | later stage | 6 |
+| S48 cusp class of order 11 at 23 | the root `(η(z)/η(pz))^{r_p}` at every prime, divisor `cuspidalIndex p` | pursued (`etaRoot_smul`, `orderAtInfty_etaRoot`, `natCast_mul_etaQuotientOrder_etaRoot_one`) | stage 6 |
 | Probe: index 2 at 5077a1 | saturation must be checked at every rung | pursued (each basis saturated, `[script]`) | stage 2 |
 | Probe: genuine zeros at 389, 5077 | exact vanishing by modular symbols at 389 | later stage | 7 |
 | `τ ≡ a_n (mod 11)` (M₂₄ twining) | eta products of cycle shapes at other levels | later stage, record only | 14, S50 |
@@ -214,7 +220,7 @@ scope (with the reason). No row stays blank.
 | S43 `integralHodgeConjectureFor_EiEi` | the integral statement at every rung of T, not only over `ℚ` | pursued: `integralHodgeConjectureFor_prod`, for every product of two elliptic curves | stage 5(a) |
 | Proposal: rank 0 from `L(E, 1) ≠ 0` and Kolyvagin | out of scope: it hides modularity and the Heegner-point inputs behind one citation, for no gain over 2-descent | out of scope (reason given) | — |
 | Proposal: prove `η(z)²η(11z)²` is the newform | already done (`LevelEleven.exists_newform`) | done earlier | — |
-| Scan: TauCeti's eta-quotient criterion | S48's hand proof of `etaQuot11_smul` is an instance; the invariance at every prime level is a corollary | later stage | 6 |
+| Scan: TauCeti's eta-quotient criterion | S48's hand proof of `etaQuot11_smul` is an instance; the invariance at every prime level is a corollary | pursued (`etaQuot11_smul_of_criterion`, `etaRoot_smul`) | stage 6 |
 | Scan: TauCeti's Fricke functional equation at level `N` | `w = −1 ⇒ L(f, 1) = 0` is a corollary at every level; S36's `ElevenFunctionalEquation` is an instance | later stage | 11 |
 | Scan: the descent bound needs `v(disc f) ≤ 1` | it fails at 11 for 11a1, and at 2 for every curve with good reduction at 2 (all four rungs); local images at bad primes are needed | construction sheet | CS-R1, 4, 9 |
 | Scan: no Néron–Severi group or Picard number in any library | T0–T2 rest on our own classes (S43, S47 `endoGraph`, S48 stage 10) | later stage | 3, 5 |
@@ -224,6 +230,11 @@ scope (with the reason). No row stays blank.
 | 0(c) F4: S43's `Alg` is abstract | wording in every summary: the cycle side is a script fact | later stage | 16 |
 | 0(c): missing witnesses (Künneth model, `NoCuspForms` in degree 1, `PoincareFormula g ⊥` false) | add the lemmas | later stage | 15 |
 | 0(c): TauCeti's `sha` must be the classical group | read its definition before using the `sha` input again | pursued: it is (stage 4(c)) | stage 4(c) |
+| Stage 6: `u_p` is a function on `X₀(p)` with divisor `n_p((0) − (∞))` | the class of `(0) − (∞)` in the Jacobian is killed by `n_p` at every prime. That its order is exactly `n_p` (Ogg) needs that no smaller power of `η(τ)/η(pτ)` is a function with trivial character; S48 has "exactly 5" at 11 through periods | later stage (modular symbols at 23, 37) | 7 |
+| Stage 6 with stage 1: `u_N` is invariant and `dlog u_N = 2πi·(r_N/24)·Ẽ_N dτ` | the integral of `(r_N/24)·Ẽ_N` from `τ` to `γτ` is an integer for `γ ∈ Γ₀(N)`: the homomorphism of the stage 1 row now has its hypothesis in Lean | later stage (script on generators) | 7 |
+| Stage 6: the invariance needs `r` even | for odd `r` with `24 ∣ r(N − 1)` the quotient transforms by the quadratic character `(N/d)`: at `N ≡ 1 (mod 24)` the function `η(τ)/η(Nτ)` lives on a double cover of `X₀(N)` | out of scope: no curve of the ladder has `N ≡ 1 (mod 24)` (11, 37, 389, 5077 are `11, 13, 5, 13 mod 24`); recorded | — |
+| Stage 6: the statement holds at every `N > 1` | at composite `N` there are more cusps, with orders from TauCeti's `etaQuotientOrder` at each divisor of `N` | out of scope: the ladder has prime conductors | — |
+| Stage 6: `Δ(τ)/Δ(Nτ) = u_N^{gcd(N − 1, 12)}` | the root is extracted exactly as far as the cuspidal index allows: `gcd(N − 1, 12)` is the denominator of `(N − 1)/12`'s complement, the same arithmetic as stage 1 | pursued (both functions are in the file; `etaRootExponent_eq_two_mul_den`) | stage 6 |
 | Stage 5(d): `E` over `K = 𝔽_p(E)` has rank 2, with the points `1` and `(π − m)/n` | over a function field the rank-2 rung of the point ladder is a theorem with explicit independent points, and they are cycles (graphs) on `E × E`: the two ladders are one ladder there. Yun–Zhang's higher derivatives live in the same world | later stage (CS-R2: what the function-field case has that `ℚ` lacks, namely Frobenius as an extra endomorphism) | 12 |
 | Stage 5(d): `#Br = [End : ℤ[π]]²` | the twin of `Ш` is computable here and is a square for a visible reason; over `ℚ` no such description of `Ш` exists. At 11a1 the index is 1 at the seven primes tried: the reduction has the smallest endomorphism ring | out of scope: a statement about reductions of 11a1, not about the ladder; recorded | — |
 | Stage 5(d): the leading coefficient is `(4p − a²)/p = #Br·|disc NS|/p` | the regulator of the constant curve over `𝔽_p(E)` is `|disc End|` up to powers of `log p`: on this rung the regulator of points is the discriminant of cycles, literally | pursued (stated in the entry); the source's exact normalisation when the reader reports | stage 5(d) |
@@ -273,7 +284,7 @@ scope (with the reason). No row stays blank.
 | 0(b): rank = analytic rank and `Ш` finite at rank `≤ 1` needs three theorems | the `sha` input of S48 names one fact about one curve; its source for the exact order is still `[memory]` | pursued: `[source, P]`, Miller Thm 1.2 (stage 4(c)) | stage 4(c) |
 | 0(b): "exactly 3" at 5077a1 is numerical | the package says so wherever the analytic rank of 5077a1 is quoted | later stage | 16 |
 | 0(b): the CM count `C(n, k)²` and the value 2 of the mean over `ℚ(i)` are `[hand]` | assert both by script | the mean: pursued (2.001 over the split primes below `10⁵`, `[script]`); the count: later stage | stage 3; 10 |
-| Stage 1: the constant term of `θ log u_N` is `−n_N` at every `N` | it is the order of `u_p` at `∞` once `u_p` is a function on `X₀(p)`; the Fricke involution moves it to the cusp 0; the divisor is `n_p((0) − (∞))` | later stage | 6 |
+| Stage 1: the constant term of `θ log u_N` is `−n_N` at every `N` | it is the order of `u_p` at `∞` once `u_p` is a function on `X₀(p)`; the Fricke involution moves it to the cusp 0; the divisor is `n_p((0) − (∞))` | pursued: the order at `∞` is `−n_N` by the criterion too (`orderAtInfty_etaRoot`), and `n_N` at the cusp 0 | stage 6 |
 | Stage 1: `dlog u_N` has integer residues | its periods over `Γ₀(N)` lie in `2πi·ℤ`: `γ ↦ (r_N/24)·∫_z^{γz} Ẽ_N dz` is a homomorphism `Γ₀(N) → ℤ` (Dedekind–Rademacher, `[memory]`); modulo `n_p` it is the Eisenstein class | later stage (script on generators at 11, 23, 37) | 7 |
 | Stage 1: the coefficients of `θ log u_p` are `−r_p·σ*_p(n)` | the Eisenstein congruence at every rung: a newform of level `p` congruent to `σ*_p` modulo a prime over `n_p` (Mazur, `[memory]`); S35 proved it at 11, where `dim S₂ = 1` | later stage (exact, by modular symbols) | 7 |
 | Stage 1 with TauCeti's `isCompl_span_correctedE2_cuspFormSubmodule` | at every prime level, `M₂(Γ₀(p)) = ℂ·dlog u_p ⊕ S₂(Γ₀(p))`: the one form that is not a cusp form is the `dlog` of the eta quotient | pursued (stated in the stage 1 entry; both halves `[Lean]`) | stage 1 |
@@ -947,8 +958,11 @@ are defined over the same kind of field. The eta quotient does not enter. Landsc
 ## Stage 5(d) (T1): the leading coefficient at the pole, for `E × E` over `𝔽_p` (26 Nov 2026)
 
 `scripts/numerics/artin_tate_products.py`, `[script]`, integers and rationals, under a second, asserting (A–E);
-`docs/NUMERICS.md`. Named inputs: none. No Lean. Sources: `docs/S51-SOURCES.md` §6 (a reader is out; until its
-report is filed the statement of the formula is `[memory]`).
+`docs/NUMERICS.md`. Named inputs: none. No Lean. Sources: `docs/S51-SOURCES.md` §6, filed with stage 6: the formula
+is Tate's conjecture (C) (1966), a theorem for products of two curves (Tate 1966; Milne 1968, 1975), `[source, P]`;
+the two formulas for `#Br` below are Milne's corollary (1968), `[source, P]`, except the supersingular row
+(11a1 at `p = 19`), which is our reading (`[hand]`). The script also has the non-isogenous case:
+`#Br(E_i × 11a1) = (a − a′)² = 1, 9, 4, 4, 16` at `p = 3, 5, 7, 13, 17`.
 
 **Objects.**
 - `E` over `𝔽_p`, with `a = a_p(E)` and Frobenius `π` (`π² − aπ + p = 0`); `X = E × E`, a surface over `𝔽_p`.
@@ -992,8 +1006,9 @@ report is filed the statement of the formula is `[memory]`).
 `E(K) = E(𝔽_p) ⊕ End(E)`: **rank 2**, with the independent points `1` and `(π − m)/n`. Its `L`-function vanishes to
 order 2 at the centre (the factor `(1 − p^{1−s})²` that the two fibres do not account for), its regulator is the
 discriminant of the degree form on `End`, and its `Ш` is `Br(E × E)`. So over a function field the rank-2 rung is
-a theorem, the two points are explicit, and they are cycles. (`[memory]` for the dictionary between the two
-formulas, until the reader's report.)
+a theorem, the two points are explicit, and they are cycles. (`[source, P]`: Milne 1968, Theorem 3: for a constant
+abelian variety the points modulo torsion are `Hom`, the height pairing is the trace form, `Ш` is finite and the
+formula holds; Tate's Theorem 3.1 identifies `Br(X)` with `Ш` when there is a section.)
 
 **What is not proved here.** The Artin–Tate formula itself (a theorem for these surfaces, by the sources). The
 script does not compute a Brauer group; it computes the two sides of `4p − a² = n²·|disc End|`, and the formula
@@ -1013,4 +1028,70 @@ is the twin, exactly: pole of order `ρ` and leading coefficient `#Br·|disc NS|
 leading coefficient `#Ш·R·…`; over `𝔽_p(E)` they are one formula, and the rank is 2. Over `ℚ` the two sides are
 far apart: rank 2 has no construction (CS-R2). The eta quotient does not enter. Landscape: `E_i`, and the
 reductions of the level-11 curve.
+
+## Stage 6 (E2, E3): `(η(τ)/η(Nτ))^{r_N}` is a function on `X₀(N)`, with divisor `n_p((0) − (∞))` at a prime (26 Nov 2026)
+
+`tau-track/TauTrack/S51/EtaQuotientPrime.lean`, `[Lean]`, standard axioms only; `lake build` passes. Named inputs:
+none. Outline: `docs/PROOF-OUTLINES.md`, "S51 stage 6".
+
+**Search first.** TauCeti `NumberTheory/ModularForms/DedekindEta/` listed in full (`Basic`, `DedekindSum`,
+`Kronecker`, `Nebentypus`, `Power`, `Quotient`, `ScaledTransformation`, `Transformation`; 2851 lines). Used:
+`etaQuotient`, `etaQuotient_slash_eq_smul` (the criterion), `etaQuotientOrder`, `orderAtInfty_etaQuotient_slash`,
+`etaQuotient_ne_zero`, and `sq_intCast_kroneckerSym_eq_one` from its Kronecker symbol. Nothing to build: the
+stage is the specialisation to two divisors.
+
+**Objects.**
+- `Γ₀(N)`: the matrices of `SL(2, ℤ)` with lower left entry divisible by `N`. The quotient of the upper half-plane
+  by it, with its cusps added, is the modular curve `X₀(N)`. For a prime `p` it has two cusps, `∞` and `0`.
+- An **eta quotient**: `∏_{δ ∣ N} η(δτ)^{r_δ}`, for integers `r_δ`.
+- `u_N = (η(τ)/η(Nτ))^{r_N}`, the eta quotient with exponents `r_N` at `δ = 1` and `−r_N` at `δ = N`;
+  `r_N = 24/gcd(N − 1, 12)` and `n_N = (N − 1)/gcd(N − 1, 12)` (stage 1).
+- The **order** of a function at a cusp: the exponent of the leading term in the local parameter there. At `∞`
+  the parameter is `q = e(τ)`; at the cusp 0 of `Γ₀(N)`, of width `N`, it is `e(τ/N)` after moving 0 to `∞` by `S`.
+- The **divisor** of a function on a curve: its zeros minus its poles, with multiplicities.
+
+**Morphisms.**
+- `τ ↦ γτ` for `γ ∈ Γ₀(N)`: a function on `X₀(N)` is one unchanged by these.
+- `S : τ ↦ −1/τ`, which exchanges the cusps `∞` and 0.
+
+**Result** `[Lean]`.
+1. `etaQuotient_rootExponents_smul`: for even `r` with `24 ∣ r(N − 1)`, **`(η(τ)/η(Nτ))^r` is invariant under
+   `Γ₀(N)`**. In the criterion the weight is 0, the two congruences are `24 ∣ r(1 − N)` and `24 ∣ r(N − 1)`, and
+   the character is `(N/d)^{−r}`, which is 1 because `r` is even and `d` is prime to `N`.
+2. `etaRoot_smul`: **`u_N` is invariant under `Γ₀(N)`, for every `N > 1`**; `discriminantQuot_smul`: so is
+   `Δ(τ)/Δ(Nτ)` (`r = 24`).
+3. `etaQuotient_rootExponents_ne_zero`: no zero and no pole on the upper half-plane.
+4. `orderAtInfty_etaRoot`: **the order at `∞` is `−n_N`.** `orderAtInfty_etaRoot_S` with
+   `natCast_mul_etaQuotientOrder_etaRoot_one`: **at the cusp 0 the order is `n_N`** (it is `n_N/N` in `e(τ)`, and
+   the width is `N`).
+5. So at a prime `p`: **`u_p` is a function on `X₀(p)` with divisor `n_p·((0) − (∞))`**: 5, 11, 3, 97, 423 at
+   11, 23, 37, 389, 5077.
+6. `etaQuotient_rootExponents_eleven`, `etaQuot11_smul_of_criterion`: at `N = 11`, `r = 12` this is S48's `u`, and
+   S48's invariance is an instance.
+
+**What is not proved here.** That `N` times the order in `e(τ)` is the order in the local parameter at the cusp 0
+is stated as an interpretation (as in TauCeti; no statement about `e(τ/N)` is formalised). That `X₀(p)` has
+exactly the two cusps, and the word "divisor", are the classical reading of items 3 and 4. That the class of
+`(0) − (∞)` has order exactly `n_p` (Ogg) is not proved: only that `n_p` kills it.
+
+**Worked example: `p = 37` and `p = 23`.** `p = 37`: `r = 2`, and `24 ∣ 2·36 = 72`. `u = (η(τ)/η(37τ))²`. At `∞`:
+`2·(1 − 37)/24 = −3`. At 0: `2·36/(24·37) = 3/37` in `e(τ)`, times the width 37: 3. Divisor `3(0) − 3(∞)`.
+`p = 23`: `r = 12` (`gcd(22, 12) = 2`), `12·22/24 = 11`: divisor `11(0) − 11(∞)`. The exponent 2 would give
+`2·22/24`, not an integer; and `r = 1` at 37 gives order `−3/2`. A non-example: for odd `r` the character
+`(N/d)^{−r} = (N/d)` is not trivial, so an odd power is not a function on `X₀(N)` even when its order at `∞` is an integer (for example `N = 49`,
+`r = 1`: order `−2`, character `(49/d) = 1`… a square level, where the character happens to be trivial; at a
+prime `N ≡ 1 (mod 24)` such as 73 the order `−3` of `η(τ)/η(73τ)` is integral and the character `(73/d)` is
+not trivial). The evenness is used.
+
+**Physical analogy.** Modular invariance of a partition function. The two congruences `24 ∣ Σδr_δ` and
+`24 ∣ Σ(N/δ)r_δ` are invariance under `τ ↦ τ + 1` at the two cusps (level matching, stage 1), and the evenness
+of `r` removes a sign. An analogy, as in stage 1.
+
+**Ladder line.** The eta quotient at every rung of the point ladder: a function whose divisor is `n_p` times
+the difference of the two cusps, so the cusps differ by a torsion class in the Jacobian of `X₀(p)`. At 11 this
+torsion is the whole of `E(ℚ)` (order 5). At 37, 389, 5077 the ladder's curves have no torsion (stage 2), so the
+class of order dividing 3, 97, 423 lives elsewhere in the Jacobian (stage 7). Twin on the cycle ladder: a
+function with prescribed divisor is a rational equivalence between cycles of dimension 0; torsion in cycles
+modulo rational equivalence is the cycle-side name for what the eta quotient exhibits. Landscape: the level-11
+function `u` of S48, now one of a family.
 

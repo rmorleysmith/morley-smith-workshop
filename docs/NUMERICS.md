@@ -946,4 +946,6 @@ stage 5(d).
   primes for 11a1 (`|disc End| = 11, 19, 24, 36, 64, 76, 91`).
 - So `(4p − a²) = n²·|disc End|`, and the Artin–Tate formula gives `#Br(E × E) = n²`: `4, 4, 16, 4, 36` for `E_i`,
   `1` for 11a1 at those primes.
+- Added with stage 6 (block F): for `E_i × 11a1`, not isogenous at `p = 3, 5, 7, 13, 17`, the polynomial of the
+  four products `α_iβ_j` at `T = 1/p` is `(a − a′)²/p`, so `#Br = (a − a′)² = 1, 9, 4, 4, 16` (Milne's corollary).
 

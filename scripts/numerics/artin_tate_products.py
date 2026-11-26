@@ -36,6 +36,16 @@ D. The index n = [End : Z[pi]], by the torsion test; n^2 divides 4p - a^2 and (a
 E. For E_i : y^2 = x^3 - x and p = c^2 + d^2 (d even): End = Z[i], so n = |d| and |disc End| = 4.
    The table: #Br = n^2.
 
+F. Two curves that are not isogenous over F_p (a != a'): P_2(T) = (1 - pT)^2 Q(T), Q the polynomial of the four
+   products alpha_i beta_j, and Q(1/p) = (a - a')^2 / p. With NS = U of discriminant -1 the formula gives
+   #Br(E x E') = (a - a')^2 = (#E(F_p) - #E'(F_p))^2, which is Milne's corollary (1968). For E_i x 11a1 at
+   p = 3, 5, 7, 13, 17: the orders are listed.
+
+Sources (docs/S51-SOURCES.md, section 6): the formula is Tate's conjecture (C) of 1966; it is a theorem for
+products of two curves (Tate 1966; Milne 1968, 1975), and Milne's corollary gives #Br(E x E) =
+(End_k(E) : Z[F])^2 for E not supersingular and (n_1 - n_2)^2 for two curves that are not isogenous. The
+supersingular row below (11a1 at p = 19, over the prime field) is our reading of the same formula.
+
 Integers and rationals only.
 """
 
@@ -169,6 +179,23 @@ for name, p in CASES:
     rows.append((name, p, a, D, n, discO, n * n))
     print("%-5s p = %2d: a = %3d; leading coefficient (4p - a^2)/p = %s; [End : Z[pi]] = %d; |disc End| = %d;"
           " #Br(E x E) = %d" % (name, p, a, lead, n, discO, n * n), flush=True)
+
+# F
+pairs = []
+for p in (3, 5, 7, 13, 17):
+    c1 = tuple(v % p for v in CURVES["E_i"])
+    c2 = tuple(v % p for v in CURVES["11a1"])
+    a1 = p + 1 - (len(points(c1, p)) + 1)
+    a2 = p + 1 - (len(points(c2, p)) + 1)
+    assert a1 != a2
+    # Q(T) = prod (1 - alpha_i beta_j T) = 1 - a a' T + (a^2 p + a'^2 p - 2 p^2) T^2 - a a' p^2 T^3 + p^4 T^4
+    T = Fraction(1, p)
+    Q = 1 - a1 * a2 * T + (a1 * a1 * p + a2 * a2 * p - 2 * p * p) * T ** 2 - a1 * a2 * p * p * T ** 3 + p ** 4 * T ** 4
+    assert Q == Fraction((a1 - a2) ** 2, p)
+    n1, n2 = p + 1 - a1, p + 1 - a2
+    assert (n1 - n2) ** 2 == (a1 - a2) ** 2
+    pairs.append((p, a1, a2, (a1 - a2) ** 2))
+print("F. E_i x 11a1: (p, a, a', #Br = (a - a')^2) = %s" % pairs)
 
 assert [r[6] for r in rows if r[0] == "E_i"] == [4, 4, 16, 4, 36]
 print("E_i: #Br = 4, 4, 16, 4, 36 at p = 5, 13, 17, 29, 37 (n = |d| for p = c^2 + d^2)")

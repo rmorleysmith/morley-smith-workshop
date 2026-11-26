@@ -258,3 +258,39 @@ Every `[memory]` of the plan, with its new grade. The plan's text was corrected 
   see rank; Darmon–Rotger use one form of weight 2 and two of weight 1 (`[memory]` for the weights).
 - Over `ℚ`, `E_i × E_i` has `ρ = 3` and a simple pole; over `ℚ(i)`, `ρ = 4` and a double pole. The rung "ρ = 4" of the
   plan is a statement over `ℚ(i)`.
+
+## 6. The Artin–Tate formula (stage 5(d), 26 Nov 2026)
+
+- **The formula** `[P]` (Tate, "On the conjecture of Birch and Swinnerton-Dyer and a geometric analog", Séminaire
+  Bourbaki 1965/66, exp. 306, p. 426, conjecture (C), "Mike Artin and I conjecture"). For a smooth projective
+  surface `X` over `𝔽_q`: `Br(X)` is finite, and
+  `P₂(X, q^{−s}) ~ #Br(X)·|det(D_i·D_j)|/(q^{α(X)}·(#NS(X)_tors)²)·(1 − q^{1−s})^{ρ(X)}` as `s → 1`, with
+  `α(X) = χ(X, O_X) − 1 + dim PicVar(X)` ((4.2), p. 427). `NS(X)` is the image of `Pic(X)` in `NS(X̄)`, so
+  everything is over `𝔽_q`. For an abelian surface `α = 1`.
+- **Its equivalence with the formula for the generic fibre** `[P]`. In Tate's talk this is **conjecture (d)**
+  (p. 427), not a theorem: for `f : X → V` onto a curve with connected fibres and smooth generic fibre, (B) for the
+  Jacobian of the generic fibre is equivalent to (C) for `X`. Tate says it is checked when `f` is smooth with a
+  section, which covers `E × E → E`. Theorem 3.1 there: with a section, `0 → Br(V) → Br(X) → Ш(V, A) → 0`, and
+  `Br(V) = 0` for a complete curve. Proved in general by Liu–Lorenzini–Raynaud (Invent. Math. 159 (2005),
+  Theorem 2).
+- **From the Tate conjecture to the formula** `[P]` (Milne, Ann. of Math. 102 (1975), 517–533). Thm 4.1 and 6.1,
+  for odd characteristic: the Tate conjecture for divisors implies the formula. The restriction `p ≠ 2` was removed
+  by Milne himself (his notes on the paper; Amer. J. Math. 108 (1986), Thm 0.4(b)).
+- **Constant abelian varieties** `[P]` (Milne, Invent. Math. 6 (1968), 91–105, Theorem 3 and its Corollary). For a
+  constant abelian variety `B` over the function field `K` of a curve with Jacobian `A`: `Ш(B/K)` is finite,
+  `q^{gd}·∏_{a_i ≠ b_j}(1 − a_i/b_j) = #Ш(B/K)·|det⟨p_i, p′_j⟩|`; `Hom_k(A, B) → B(K)` is an isomorphism modulo
+  torsion; the height pairing is the trace form; `B(K)_tors = B(k)`; and the conjecture of Birch and
+  Swinnerton-Dyer for `B/K` "reduces to" that theorem. **Corollary (p. 102): `Br(E₁ × E₂)` has `(n₁ − n₂)²`
+  elements for two curves that are not isogenous (`n_i = #E_i(k)`), and `Br(E × E)` has `(End_k(E) : ℤ[F])²`
+  elements for `E` not supersingular.** These are the two formulas of `artin_tate_products.py`. The supersingular
+  case over a prime field (11a1 at `p = 19` in our table) is not in the Corollary as stated; it is our reading of
+  the formula (`[hand]`; the reader notes that Milne's remarks on his 1968a paper cover an irreducible Frobenius
+  polynomial, `[S]`).
+- **The Tate conjecture for these surfaces** `[P]` (Tate, Invent. Math. 2 (1966), Theorem 4): for a product of
+  curves and abelian varieties, the rank of `NS_k` is the order of the pole at `s = 1`. So the formula is a theorem
+  for `E × E′` over `𝔽_p`, every `p`.
+- **The order of `Br` is a square** `[P]` (Liu–Lorenzini–Raynaud 2005, Theorem 1; a step corrected in 2018, the
+  conclusion unchanged): for a smooth proper geometrically connected surface over a finite field, if the `ℓ`-part
+  of `Br(X)` is finite for some `ℓ`, then `#Br(X)` is a square.
+- Not read: Gordon 1979, Kato–Trihan, Illusie.
+
