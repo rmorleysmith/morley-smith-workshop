@@ -86,6 +86,17 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S48 stage 8(b): Heegner points on 37a1 (26 Nov 2026, `scripts/numerics/heegner_37a.py`)
+
+mpmath, 34 digits, 3 seconds, asserting. Record: `docs/S48-PROGRESS.md`, stage 8(b).
+- `ω₁ = 2.9934586462319596298`, `ω₂ = 2.4513893819867900609·i`; the periods of `f` along eight elements of `Γ₀(37)`
+  generate `ℤω₁ + ℤω₂`.
+- `b(d)` for the 38 values `d ≤ 150` (table in the record); points identified to `10⁻¹⁸`; `b(67) = 6`, `b(83) = −1`,
+  `b(148) = −3`; the Hecke relation for `p = 2, 3`, 15 cases.
+- `ĥ(P₀) = 0.05111140823996884023589`, `L′(E, 1) = 0.3059997738340523018205 = 2ω₁ĥ(P₀)` to `10⁻²⁰`.
+- `L′(E, 1)·L(E_{−d}, 1)·√d = 4ω₁|ω₂|·b(d)²·ĥ(P₀)` for the 20 fundamental `−d` prime to 37, to `10⁻¹⁵` relative;
+  `L(E_{−d}, 1) = 0` to `10⁻¹⁸` for `d = 95, 104, 107, 139`.
+
 ## S48 stage 8(a): Gross–Zagier on four Heegner points of 11a1 (26 Nov 2026, `scripts/numerics/gross_zagier_11a.py`)
 
 mpmath, 45 digits, 2 seconds, asserting. Record: `docs/S48-PROGRESS.md`, stage 8(a).
