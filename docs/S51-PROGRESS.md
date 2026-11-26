@@ -1077,11 +1077,10 @@ exactly the two cusps, and the word "divisor", are the classical reading of item
 **Worked example: `p = 37` and `p = 23`.** `p = 37`: `r = 2`, and `24 ∣ 2·36 = 72`. `u = (η(τ)/η(37τ))²`. At `∞`:
 `2·(1 − 37)/24 = −3`. At 0: `2·36/(24·37) = 3/37` in `e(τ)`, times the width 37: 3. Divisor `3(0) − 3(∞)`.
 `p = 23`: `r = 12` (`gcd(22, 12) = 2`), `12·22/24 = 11`: divisor `11(0) − 11(∞)`. The exponent 2 would give
-`2·22/24`, not an integer; and `r = 1` at 37 gives order `−3/2`. A non-example: for odd `r` the character
-`(N/d)^{−r} = (N/d)` is not trivial, so an odd power is not a function on `X₀(N)` even when its order at `∞` is an integer (for example `N = 49`,
-`r = 1`: order `−2`, character `(49/d) = 1`… a square level, where the character happens to be trivial; at a
-prime `N ≡ 1 (mod 24)` such as 73 the order `−3` of `η(τ)/η(73τ)` is integral and the character `(73/d)` is
-not trivial). The evenness is used.
+`2·22/24`, not an integer; and `r = 1` at 37 gives order `−3/2`. A non-example for the evenness: `N = 73`
+is prime and `≡ 1 (mod 24)`, so `η(τ)/η(73τ)` has the integral order `−3` at `∞`; but for odd `r` the character
+`(N/d)^{−r} = (N/d)` is not trivial, and this quotient is not a function on `X₀(73)`. Its square is
+(`r₇₃ = 2`).
 
 **Physical analogy.** Modular invariance of a partition function. The two congruences `24 ∣ Σδr_δ` and
 `24 ∣ Σ(N/δ)r_δ` are invariance under `τ ↦ τ + 1` at the two cusps (level matching, stage 1), and the evenness
