@@ -4461,3 +4461,14 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
    change of an equation over `ℤ₁₁` is that equation; TauCeti: where Tate's algorithm stops, the local index is the
    Tamagawa number; and the local index of this equation at `I₅` is 5 (TauCeti).
 6. **The product.** Stage 12(c): `∏c_v = c₁₁`.
+
+### S48 stage 13(a). The shape of Markman's theorem (`tau-track/TauTrack/S48/MarkmanShape.lean`, 26 Nov 2026)
+
+1. **Weights.** `e^{iwθ} = 1` for all `θ` forces `w = 0`: put `θ = π/w` to get `e^{iπ} = −1`. If `φ(h(θ)x) = e^{iwθ}φ(x)`
+   and `φ(x) ≠ 0` for some `x`, then `φ` is fixed iff `e^{iwθ} = 1` for all `θ`.
+2. **The Weil form.** S47: the circle of a member is the matrix `cos θ + sin θ·J`; a `K`-linear map pulls the
+   `K`-determinant back to its determinant times it; and `det(cos θ + sin θ·J) = e^{i(p−q)θ}` on every member.
+3. **Hodge on the family.** S47's `weilClasses_circle_iff`, split into its two classes.
+4. **The shape.** `SemiregularTransport` asks for "Hodge at every member"; 3 with `p = q = n` supplies it for both
+   classes.
+5. **Necessity.** If both classes were algebraic at a member and algebraic classes are Hodge there, 3 gives `p = q`.

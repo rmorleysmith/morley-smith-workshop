@@ -37,7 +37,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 10 | B3: `X₀(23)` inside its Jacobian, exactly. Script, integers only: the lattice `H¹(X₀(23), ℤ)` from Manin symbols, with unimodular pairing; the Hecke action, **`T₂² + T₂ − 1 = 0`** (real multiplication by `ℤ[φ]`); **the cusp class has order 11**; **`NS(J₀(23)) = ℤθ ⊕ ℤθ₂`, Gram `[[2, −1], [−1, −2]]`, spanned by the curve and its image under the automorphism `T₂`**; **Picard number exactly 2** (Frobenius at `p = 2, 5, 7`, with Tate's theorem); `#J(𝔽_p) = 11, 11, 44, 44`; an equation checked by point counts (`x0_23_exact.py`) | done 26 Nov 2026 | see git log |
 | 11 | Integral classes in Lean. (a): **`θ^c/c!` is a primitive vector of `Λ^{2c}(ℤ^{2g})`, for every `g` and `c ≤ g`**: the divided power `e_c` over any commutative ring; `θ^c = c!·e_c`; two contractions act as `∂/∂ν_k`; a linear functional with value 1 on `e_c`; so `e_c = m·x ⟹ m = ±1`, `n·x = m·e_c ⟹ n ∣ m`, and `θ^c = m·x ⟹ m ∣ c!`; **the ring map `Λ^*ℤ^{2g} → Λ^*ℝ^{2g}` carries `e_c` to S47's class, Hodge at every `Z ∈ ℍ_g`** (`S48/IntegralClasses.lean`). (b): **S43's gap 64 as an index**: for `E_i × E_{Ni}`, the map `x ↦ (x₁₂ + N·x₃₄, x₂₃ + N·x₁₄)` from `Λ²ℤ⁴` onto `(ℤ/2N)²` has kernel `NS ⊕ T`; so **`Λ²ℤ⁴/(NS ⊕ T) ≅ (ℤ/2N)²` and the index is `4N²`**, the determinant of the Gram matrix of `T`; 64 at `N = 4` (`S48/GlueIndex.lean`) | done 26 Nov 2026 | see git log |
 | 12 | BSD for 11a1, conditional, against TauCeti's statement. (a): **`WeierstrassCurve.BirchSwinnertonDyer` for 11a1 from six named inputs** (modularity, Manin constant 1, rank 0, `Ш` trivial, `∏c_p = 5`, `#tors = 5`): every continuation of `L(E, s)` agrees with Mathlib's entire `L(f, s)`; `L(f, 1) ≠ 0`; the quotient is `Ω·1·1·5/5² = L(f, 1)` (`S48/BSD11.lean`). (b): **`#E(ℚ)_tors = 5`**: `#E(𝔽₃) = 5`, reduction modulo 3 is injective on torsion, and `(5, 5)` has order 5 (`S48/Torsion11.lean`); the torsion input is removed, **five inputs remain**. (c): **`c_p = 1` at every prime other than 11, so `∏c_p = c₁₁`** (`S48/Tamagawa11.lean`); (d): **`c₁₁ = 5` over `ℚ₁₁`**: 11 is a uniformiser of the integers of `ℚ₁₁`, Tate's algorithm stops there at `I₅`, and TauCeti's local index is the Tamagawa number; so `∏c_p = 5`. **The conditional theorem now has exactly the four inputs of the brief**: modularity, Manin constant 1, rank 0, `Ш` trivial | done 26 Nov 2026 | see git log |
-| 13 | D4 and the `(p, p)` comparison | | |
+| 13 | D4 and the `(p, p)` comparison. (a): **the shape of Markman's theorem**: `SemiregularTransport` as the named input (a class that is Hodge at every member of the family is algebraic at every member); with it, and S47's theorem that the Weil classes are Hodge on the whole family, **the Weil classes are algebraic at every member** (signature `(n, n)`); for `p ≠ q` they are not both algebraic anywhere; the `K`-determinant has weight `p − q`, and a class of weight `w` is fixed by the circle iff `w = 0` (`S48/MarkmanShape.lean`). (b): the comparison of circle-invariants with type `(p, p)` on TauCeti's Hodge structures: open | (a) done 26 Nov 2026 | see git log |
 | 14 | The package | | |
 
 ## The queue (plan §5; one result at a time)
@@ -55,7 +55,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 9 | Gross–Zagier, Gross–Kohnen–Zagier numerically | Gross–Zagier on four points: `[script]`, 25 digits (stage 8(a)); the theorem `[memory]`. Gross–Kohnen–Zagier on 37a1: the multiples `b(d)`, the Hecke relation and the `L`-values `[script]` (stage 8(b)); Zagier's theorem `b(d) = c(d)` `[source, P, OCR]`; `g` not built | `[script]` | 8 | (a), (b) done |
 | 10 | BSD for 11a1, conditional | `[Lean]`, conditional on four named inputs (stages 12(a)–(d)): modularity, Manin constant 1, rank 0, `Ш` trivial; `#tors = 5`, `∏c_p = 5`, `L(f, 1) ≠ 0` and the regulator are `[Lean]` | `[Lean]`, conditional | 12 | done |
 | 11 | `X₀(23) ⊂ J₀(23)`, exact | `[script]`, numerical | `[script]`, exact | 10 | done |
-| 12 | Circle-invariants are the classes of type `(p, p)` | `[source, S]` | `[Lean]` | 13 | |
+| 12 | Circle-invariants are the classes of type `(p, p)` | degree 2: `[Lean]` (S47, `isRiemannType_iff_circle`); a class of weight `w` is fixed iff `w = 0`, and the Weil form has weight `p − q`: `[Lean]` (stage 13(a)); in general `[source, S]` | `[Lean]` | 13 | (a) done; (b) open |
 | 13 | Geodesic periods on `X₀(11)`: `P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)` (added 26 Nov 2026 on the owner's word) | `[script]` probe, 13 discriminants; the theorem behind it `[memory]` | `[script]` recorded; `[Lean]` for one period | 8(c) | done: `[script]` on 13 discriminants; `[Lean]` for `D = 5`, including the law |
 | 14 | The Weil classes of `X × X̂` are Hodge for every `Z`: `η` commutes with the complex structure (added 26 Nov 2026 on the owner's word) | `[Lean]` (stage 6(d)): `A`, `B`, `π` and both Weil classes Hodge at every `Z`; `η` commutes iff `J` preserves the form | `[Lean]` | 6(d) | done |
 
@@ -63,6 +63,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **The shape of Markman's theorem**: `e^{iwθ} = 1` for all `θ` iff `w = 0`; **a non-zero class of weight `w` is fixed by the circle iff `w = 0`**; the two Weil classes as real classes; Hodge at a member; **the two Weil classes are Hodge at a member iff `p = q`**; **the `K`-determinant has weight `p − q`**; **`SemiregularTransport`** (the named input); **for signature `(n, n)`, semiregular transport of the two Weil classes implies they are algebraic at every member**; **for `p ≠ q`, if algebraic classes are Hodge, the two Weil classes are not both algebraic at any member** | `exp_weight_eq_one_iff`, `fixed_iff_weight_eq_zero`, `WClass`, `weilRe`, `weilIm`, `IsHodgeAt`, `isHodgeAt_weil_iff`, `weilForm_weight`, `SemiregularTransport`, `weil_algebraic_of_semiregularTransport`, `not_weil_algebraic_of_ne` | `tau-track/TauTrack/S48/MarkmanShape.lean` | `[Lean]`, conditional: `SemiregularTransport` is a hypothesis, and `Alg` a parameter (uses S47's `weilClasses_circle_iff`, `det_circleMat_Jfam_eq_exp`) |
 | **The Tamagawa number of 11a1 at 11 is 5**: the valuation of 11 in `ℚ₁₁` is `exp(−1)`; **11 is a uniformiser of the integers of `ℚ₁₁`**; **Tate's algorithm stops at `I₅` over that ring** on the equation changed by `(1, 5, 0, 5)`; **`c₁₁ = 5`**; **`∏_v c_v = 5`** | `valued_eleven`, `irreducible_eleven_integer`, `isTateTerminal_curve11a2_integer`, `finiteQuotientInt` (a local instance), `tamagawaNumberAt_curve11a2_primeEleven`, `tamagawaProduct_curve11a2_eq_five` | `tau-track/TauTrack/S48/Tamagawa11.lean` | `[Lean]` (uses TauCeti's `tamagawaNumber_smul`, `tamagawaNumber_eq_tateLocalIndex`, `tateLocalIndex_curve11a2_11`, `isTateTerminal_map_iff`, `Nat.Prime.pow_dvd_intCast_iff`, `integralModel_eq_of_baseChange_eq`, `mem_maximalIdeal_integer_pow_iff`) |
 | **The Tamagawa product of 11a1 is its factor at 11**: an integer is integral in every completion `ℚ_v`; **`c_v = 1` at every prime `v` not containing 11** (the equation is integral over `ℤ_v` and `Δ = −11⁵` is a unit there: good reduction); the prime `(11)`, the only one containing 11; **`∏_v c_v = c₁₁`** | `algebraRatAdicCompletion` (a local instance), `exists_integer_adicCompletion`, `tamagawaNumberAt_curve11a2_of_notMem`, `primeEleven`, `primeEleven_asIdeal`, `eq_primeEleven_of_mem`, `tamagawaProduct_curve11a2` | `tau-track/TauTrack/S48/Tamagawa11.lean` | `[Lean]` (uses TauCeti's `tamagawaProduct_eq_prod`, `tamagawaNumberAt_eq_one_of_hasGoodReduction`, `hasGoodReduction_iff_isUnit_integralModel_Δ`, `isUnit_integer_adicCompletion_iff_valuation_eq_one`) |
 | **The rational torsion of 11a1 has order 5**: the curve is elliptic over `𝔽₃`; **`#E(𝔽₃) = 5`**; for every prime `p`, `p ∉ (3)^{p−1}`; **the torsion order divides 5** (reduction modulo 3 is injective on torsion); 5 divides it (`(5, 5)` has order 5); **`#E(ℚ)_tors = 5`** | `isElliptic_curve11a2_zmod_three`, `card_point_curve11a2_zmod_three`, `natCast_notMem_span_three_pow`, `card_torsion_dvd_five`, `five_dvd_card_torsion`, `card_torsion_curve11a2` | `tau-track/TauTrack/S48/Torsion11.lean` | `[Lean]` (uses TauCeti's `card_torsion_dvd_card_reduction`, `card_point_reduction_baseChange`, `pointCount_eq_card_point`; S35's `addOrderOf_P`) |
@@ -99,6 +100,18 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | **Heegner points on 11a1, probe**: periods of seven elements of `Γ₀(11)` in `ℤΩ + ℤω₂` (`Ω = 5L(f, 1)`); `z = Ω/5 ↦ (16, −61)`; `φ(τ_D)` for `D = −7, −8, −19` equals `((1 − √−7)/2, −2 − 2√−7)`, `(−3 + √−2, 3 + 3√−2)`, `(−7 + 2√−19, 37 + 2√−19)` to 60 digits; each on the curve exactly | asserts A–D | `scripts/numerics/heegner_points_11a.py` | `[script]` (mpmath; the on-curve check exact) |
 
 ## Open problems
+
+- **Stage 13(a): what the named input hides.** `SemiregularTransport` stands for three things, none in any library:
+  - the sheaf `E` on `X × X̂` whose characteristic class involves the Weil classes (stage 6(a): the spinor square,
+    `[script]`, `n ≤ 3`; Markman, `[source, P]`);
+  - that `E` is semiregular (Markman; his proof is special to genus 3 and uses an equivariant version, `[source, P]`);
+  - the semiregularity theorem of Buchweitz and Flenner (`[source, S]`; not read).
+  Also not formalised: the step from one algebraic class in the plane of Weil classes to both, by the action of `K`
+  (`[hand]`); the bridge between S47's coordinates (`ℂ^{2n}`, the `K`-determinant) and stage 6(d)'s (`M* ⊕ M`, the
+  classes `A`, `B`, `π`); and that the family used here (all conjugates of `J₀` by `K`-linear maps) contains the
+  family of Weil type proper (S47).
+  - **Stage 13(b), open**: circle-invariants against type `(p, p)` on TauCeti's Hodge structures, through its
+    Deligne torus action (`Geometry/Hodge/DeligneTorus.lean`).
 
 - **Stage 12: the inputs.** Six in stage 12(a); stage 12(b) proved the torsion order and stages 12(c), 12(d) the
   Tamagawa product. **Four remain, the four the brief names.** What stands behind each:
@@ -2345,3 +2358,77 @@ records the six of the day.
 - *Four curves, Heegner points, the split.* The twist points of the Heegner points also reduce to the node modulo
   11 (stage 1(a)).
 - *The landscape.* `Δ = −11⁵`; `a₁₁(f) = 1` for split multiplicative reduction.
+
+## Stage 13(a): the shape of Markman's theorem, with semiregularity as a named input (26 Nov 2026)
+
+**Search first.**
+- Ours: S47 `WeilFamily.lean` (`weilForm`, `Jfam`, `Jreal`, `weilClasses_circle_iff`, `det_circleMat_Jfam_eq_exp`);
+  S47 `Divisors.lean` (`isRiemannType_iff_circle`: circle-invariance in degree 2 is `E(Jx, Jy) = E(x, y)`); S43
+  `HodgeConjectureFor` (the algebraic classes as an input); stages 6(a), 6(d) (the Weil classes of `X × X̂`).
+- TauCeti, Mathlib: no semiregularity, no deformation theory of sheaves, no Atiyah class. TauCeti has
+  `Geometry/Hodge/DeligneTorus.lean` (the Deligne torus acting on an abstract Hodge structure, compatible with tensor
+  products), which is the tool for 13(b); it has no exterior powers of Hodge structures.
+
+**Objects.**
+- An abelian variety of **Weil type**: `K = ℚ(√−d)` acts on `A`, and `H₁(A, ℚ)` is a `K`-vector space of dimension `p + q`.
+  Over `ℝ` the space is `ℂ^{p+q}`.
+- The **signature** `(p, q)`: on the tangent space, `√−d` has the eigenvalue `+√−d` with multiplicity `p` and `−√−d` with
+  multiplicity `q`.
+- The **family**: the complex structures `J` that commute with `K`, of the given signature. It is connected, of
+  dimension `pq`.
+- The **Weil classes**: the real and imaginary parts of the `K`-determinant `ω`, classes of degree `p + q`.
+- A class is **Hodge at a member** when the Deligne circle of that member's `J` fixes it.
+- `Alg(J)`: the classes of algebraic cycles on the member `J`. A parameter: no library has a cycle class map.
+- A coherent sheaf `E` at one member is **semiregular** when the semiregularity map
+  `Ext²(E, E) → ⊕_q H^{q+2}(Ω^q)` is injective. `Ext²(E, E)` holds the obstructions to deforming `E`; the map sends
+  an obstruction to the obstruction for the class of `E` to stay of Hodge type. Injective means: the only
+  obstruction to moving `E` is its class leaving type `(p, p)` (`[source, S]`).
+- The **semiregularity theorem** (Bloch; Buchweitz and Flenner): a semiregular sheaf deforms along every direction
+  in which its class stays a Hodge class.
+
+**Maps.**
+- The Deligne circle `h(θ) = cos θ + sin θ·J` of each member.
+- The **weight** of a complex-valued class `φ`: the integer `w` with `φ(h(θ)v) = e^{iwθ}·φ(v)`. A class of type `(a, b)`
+  has weight `a − b`.
+
+**Result** `[Lean]`, `tau-track/TauTrack/S48/MarkmanShape.lean` (standard axioms, no `sorry`).
+- `isHodgeAt_weil_iff`: the two Weil classes are Hodge at a member iff `p = q` (S47, restated for classes).
+- `weilForm_weight`: **the `K`-determinant has weight `p − q` at every member.**
+- `fixed_iff_weight_eq_zero`: **a non-zero class of weight `w` is fixed by the circle iff `w = 0`.**
+- `SemiregularTransport Fam Alg φ`: **the named input.** If `φ` is Hodge at every member of `Fam`, then `φ` is algebraic
+  at every member of `Fam`.
+- `weil_algebraic_of_semiregularTransport`: **for signature `(n, n)`, semiregular transport of the two Weil classes
+  implies that they are algebraic at every member.** Lean discharges "Hodge at every member".
+- `not_weil_algebraic_of_ne`: for `p ≠ q`, if algebraic classes are Hodge classes, the two Weil classes are not both
+  algebraic at any member.
+
+**Worked example.**
+- `p = q = 1`, `J₀ = diag(i, −i)`: the circle multiplies the first coordinate by `e^{iθ}` and the second by `e^{−iθ}`.
+  `ω(v₁, v₂) = det` is multiplied by `e^{iθ}·e^{−iθ} = 1`. Weight 0: Hodge.
+- `p = 2`, `q = 0`, `J₀ = diag(i, i)`: `ω` is multiplied by `e^{2iθ}`. At `θ = π/2` it changes sign. Weight 2: not Hodge.
+- Markman's case is `p = q = 3` (sixfolds): the family has dimension 9, and the special members `X × X̂` form a
+  locus of dimension `3·4/2 = 6` (`[source, P]`).
+
+**What it means.**
+1. The two sides of Markman's argument are now separate in Lean. The Hodge side is a theorem on the whole family.
+   The algebraic side is one hypothesis per class.
+2. The hypothesis has to be about one class. For every class it would say "algebraic at one member and Hodge
+   everywhere implies algebraic everywhere", which is the variational Hodge conjecture.
+3. At the special member no sheaf is needed for algebraicity: on `X × X̂` the Weil classes are polynomials in three
+   divisor classes (stages 6(a), 6(d)). The sheaf is needed to move. A polynomial in divisors has nothing to carry.
+4. The signature condition is not technical. Off `(n, n)` the classes have non-zero weight, so they are not Hodge
+   and cannot be algebraic.
+
+**Physical reading (an analogy).** `docs/PHYSICS-LINKS.md`, A11. A sheaf is a brane and its class is its charge. The
+class staying of type `(p, p)` is the charge staying allowed as the background changes. Semiregularity says the
+brane has no other reason to fail: if the charge survives, so does the brane.
+
+**The tandem line.**
+- *Twin (BSD).* Stage 12: TauCeti's statement, four named inputs, a Lean assembly. Here: Markman's statement, one
+  named input, a Lean assembly. In both the input is the transport: modularity carries CM points to rational
+  points; semiregularity carries a sheaf across the family.
+- *Special point and transport.* The special member is `X × X̂`. The transport is the deformation of a semiregular
+  sheaf.
+- *Four curves, Heegner points, the split.* At `n = 1` the special member is `E × E` and the Weil classes are two of
+  the four curves' classes combined (stage 6(a)). The `K`-determinant mixes the blocks: it is a cross-term class.
+- *The landscape.* It does not enter.
