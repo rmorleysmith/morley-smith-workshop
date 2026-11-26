@@ -36,7 +36,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 9 | C2: the Tate parameter as an extension class. Lean: `q = e^{2πiζ}`; **extensions of `ℤ` by `ℤ(1)` are classified by `q`** (`Ext¹(ℤ, ℤ(1)) = ℂ^×`), in the period-map model and on TauCeti's `MixedHodgeStructure`; **the monodromy `1 + N` is the shear by `m`, an isomorphism `E_ζ → E_{ζ+m}` that leaves `q` unchanged**; **on graded pieces `N` is multiplication by `m`, with cokernel of order `|m|`**; at `p = 11` for 11a1: `Δ = −11⁵`, local index 5, cokernel of order 5 (`S48/TateExtension.lean`) | done 26 Nov 2026 | see git log |
 | 10 | B3: `X₀(23)` inside its Jacobian, exactly. Script, integers only: the lattice `H¹(X₀(23), ℤ)` from Manin symbols, with unimodular pairing; the Hecke action, **`T₂² + T₂ − 1 = 0`** (real multiplication by `ℤ[φ]`); **the cusp class has order 11**; **`NS(J₀(23)) = ℤθ ⊕ ℤθ₂`, Gram `[[2, −1], [−1, −2]]`, spanned by the curve and its image under the automorphism `T₂`**; **Picard number exactly 2** (Frobenius at `p = 2, 5, 7`, with Tate's theorem); `#J(𝔽_p) = 11, 11, 44, 44`; an equation checked by point counts (`x0_23_exact.py`) | done 26 Nov 2026 | see git log |
 | 11 | Integral classes in Lean. (a): **`θ^c/c!` is a primitive vector of `Λ^{2c}(ℤ^{2g})`, for every `g` and `c ≤ g`**: the divided power `e_c` over any commutative ring; `θ^c = c!·e_c`; two contractions act as `∂/∂ν_k`; a linear functional with value 1 on `e_c`; so `e_c = m·x ⟹ m = ±1`, `n·x = m·e_c ⟹ n ∣ m`, and `θ^c = m·x ⟹ m ∣ c!`; **the ring map `Λ^*ℤ^{2g} → Λ^*ℝ^{2g}` carries `e_c` to S47's class, Hodge at every `Z ∈ ℍ_g`** (`S48/IntegralClasses.lean`). (b): **S43's gap 64 as an index**: for `E_i × E_{Ni}`, the map `x ↦ (x₁₂ + N·x₃₄, x₂₃ + N·x₁₄)` from `Λ²ℤ⁴` onto `(ℤ/2N)²` has kernel `NS ⊕ T`; so **`Λ²ℤ⁴/(NS ⊕ T) ≅ (ℤ/2N)²` and the index is `4N²`**, the determinant of the Gram matrix of `T`; 64 at `N = 4` (`S48/GlueIndex.lean`) | done 26 Nov 2026 | see git log |
-| 12 | BSD for 11a1, conditional, against TauCeti's statement. (a): **`WeierstrassCurve.BirchSwinnertonDyer` for 11a1 from six named inputs** (modularity, Manin constant 1, rank 0, `Ш` trivial, `∏c_p = 5`, `#tors = 5`): every continuation of `L(E, s)` agrees with Mathlib's entire `L(f, s)`; `L(f, 1) ≠ 0`; the quotient is `Ω·1·1·5/5² = L(f, 1)` (`S48/BSD11.lean`). (b): **`#E(ℚ)_tors = 5`**: `#E(𝔽₃) = 5`, reduction modulo 3 is injective on torsion, and `(5, 5)` has order 5 (`S48/Torsion11.lean`); the torsion input is removed, **five inputs remain**. (c): **`c_p = 1` at every prime other than 11, so `∏c_p = c₁₁`** (`S48/Tamagawa11.lean`); the fifth input is now the local statement `c₁₁ = 5` over `ℚ₁₁`, not yet proved | (a), (b), (c) done 26 Nov 2026 | see git log |
+| 12 | BSD for 11a1, conditional, against TauCeti's statement. (a): **`WeierstrassCurve.BirchSwinnertonDyer` for 11a1 from six named inputs** (modularity, Manin constant 1, rank 0, `Ш` trivial, `∏c_p = 5`, `#tors = 5`): every continuation of `L(E, s)` agrees with Mathlib's entire `L(f, s)`; `L(f, 1) ≠ 0`; the quotient is `Ω·1·1·5/5² = L(f, 1)` (`S48/BSD11.lean`). (b): **`#E(ℚ)_tors = 5`**: `#E(𝔽₃) = 5`, reduction modulo 3 is injective on torsion, and `(5, 5)` has order 5 (`S48/Torsion11.lean`); the torsion input is removed, **five inputs remain**. (c): **`c_p = 1` at every prime other than 11, so `∏c_p = c₁₁`** (`S48/Tamagawa11.lean`); (d): **`c₁₁ = 5` over `ℚ₁₁`**: 11 is a uniformiser of the integers of `ℚ₁₁`, Tate's algorithm stops there at `I₅`, and TauCeti's local index is the Tamagawa number; so `∏c_p = 5`. **The conditional theorem now has exactly the four inputs of the brief**: modularity, Manin constant 1, rank 0, `Ш` trivial | done 26 Nov 2026 | see git log |
 | 13 | D4 and the `(p, p)` comparison | | |
 | 14 | The package | | |
 
@@ -53,7 +53,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 7 | The Clifford module; Markman at `n = 1` | the module and the first pure spinors: `[Lean]` (stage 3(b)); the spinor square at `n = 1, 2, 3`: `[script]`, exact (stage 6(a)); the annihilator of `exp(ω)`, the `K`-structure and `Ωⁿ = n!·Λ^{2n}W` for every `n`: `[Lean]` (stage 6(b)); `E_i⁴` against S43: `[script]`, exact (stage 6(c)) | `[Lean]` | 3(b), 6 | done; the spinor square stays `[script]`, `n ≤ 3` |
 | 8 | `θ^c/c!` primitive; S43's gap 64 | primitivity: `[Lean]`, every `g` and `c ≤ g` (stage 11(a)); the gap 64: the index `[Lean]`, with the quotient group `(ℤ/2N)²` (stage 11(b)) | `[Lean]` | 11 | done |
 | 9 | Gross–Zagier, Gross–Kohnen–Zagier numerically | Gross–Zagier on four points: `[script]`, 25 digits (stage 8(a)); the theorem `[memory]`. Gross–Kohnen–Zagier on 37a1: the multiples `b(d)`, the Hecke relation and the `L`-values `[script]` (stage 8(b)); Zagier's theorem `b(d) = c(d)` `[source, P, OCR]`; `g` not built | `[script]` | 8 | (a), (b) done |
-| 10 | BSD for 11a1, conditional | `[Lean]`, conditional on five named inputs (stages 12(a), 12(b)): modularity, Manin constant 1, rank 0, `Ш` trivial, and `c₁₁ = 5` over `ℚ₁₁` (a finite computation, not assembled); `#tors = 5` and `∏c_p = c₁₁` are `[Lean]` | `[Lean]`, conditional | 12 | (a), (b), (c) done |
+| 10 | BSD for 11a1, conditional | `[Lean]`, conditional on four named inputs (stages 12(a)–(d)): modularity, Manin constant 1, rank 0, `Ш` trivial; `#tors = 5`, `∏c_p = 5`, `L(f, 1) ≠ 0` and the regulator are `[Lean]` | `[Lean]`, conditional | 12 | done |
 | 11 | `X₀(23) ⊂ J₀(23)`, exact | `[script]`, numerical | `[script]`, exact | 10 | done |
 | 12 | Circle-invariants are the classes of type `(p, p)` | `[source, S]` | `[Lean]` | 13 | |
 | 13 | Geodesic periods on `X₀(11)`: `P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)` (added 26 Nov 2026 on the owner's word) | `[script]` probe, 13 discriminants; the theorem behind it `[memory]` | `[script]` recorded; `[Lean]` for one period | 8(c) | done: `[script]` on 13 discriminants; `[Lean]` for `D = 5`, including the law |
@@ -63,10 +63,11 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **The Tamagawa number of 11a1 at 11 is 5**: the valuation of 11 in `ℚ₁₁` is `exp(−1)`; **11 is a uniformiser of the integers of `ℚ₁₁`**; **Tate's algorithm stops at `I₅` over that ring** on the equation changed by `(1, 5, 0, 5)`; **`c₁₁ = 5`**; **`∏_v c_v = 5`** | `valued_eleven`, `irreducible_eleven_integer`, `isTateTerminal_curve11a2_integer`, `finiteQuotientInt` (a local instance), `tamagawaNumberAt_curve11a2_primeEleven`, `tamagawaProduct_curve11a2_eq_five` | `tau-track/TauTrack/S48/Tamagawa11.lean` | `[Lean]` (uses TauCeti's `tamagawaNumber_smul`, `tamagawaNumber_eq_tateLocalIndex`, `tateLocalIndex_curve11a2_11`, `isTateTerminal_map_iff`, `Nat.Prime.pow_dvd_intCast_iff`, `integralModel_eq_of_baseChange_eq`, `mem_maximalIdeal_integer_pow_iff`) |
 | **The Tamagawa product of 11a1 is its factor at 11**: an integer is integral in every completion `ℚ_v`; **`c_v = 1` at every prime `v` not containing 11** (the equation is integral over `ℤ_v` and `Δ = −11⁵` is a unit there: good reduction); the prime `(11)`, the only one containing 11; **`∏_v c_v = c₁₁`** | `algebraRatAdicCompletion` (a local instance), `exists_integer_adicCompletion`, `tamagawaNumberAt_curve11a2_of_notMem`, `primeEleven`, `primeEleven_asIdeal`, `eq_primeEleven_of_mem`, `tamagawaProduct_curve11a2` | `tau-track/TauTrack/S48/Tamagawa11.lean` | `[Lean]` (uses TauCeti's `tamagawaProduct_eq_prod`, `tamagawaNumberAt_eq_one_of_hasGoodReduction`, `hasGoodReduction_iff_isUnit_integralModel_Δ`, `isUnit_integer_adicCompletion_iff_valuation_eq_one`) |
 | **The rational torsion of 11a1 has order 5**: the curve is elliptic over `𝔽₃`; **`#E(𝔽₃) = 5`**; for every prime `p`, `p ∉ (3)^{p−1}`; **the torsion order divides 5** (reduction modulo 3 is injective on torsion); 5 divides it (`(5, 5)` has order 5); **`#E(ℚ)_tors = 5`** | `isElliptic_curve11a2_zmod_three`, `card_point_curve11a2_zmod_three`, `natCast_notMem_span_three_pow`, `card_torsion_dvd_five`, `five_dvd_card_torsion`, `card_torsion_curve11a2` | `tau-track/TauTrack/S48/Torsion11.lean` | `[Lean]` (uses TauCeti's `card_torsion_dvd_card_reduction`, `card_point_reduction_baseChange`, `pointCount_eq_card_point`; S35's `addOrderOf_P`) |
 | **The numbers of the torsion of 11a1**: `E(𝔽₃) = {O, (1, 0), (1, 2), (2, 0), (2, 2)}`, `a₃ = −1`; `O, (5, 5), (16, −61), (16, 60), (5, −6)` on the curve, `5P = O`, reducing bijectively modulo 3; `#E(𝔽_p) = 5, 5, 5, 10, 10, 20, 20, 25` for `p = 2, 3, 5, 7, 13, 17, 19, 23`, and `p + 1 − #E(𝔽_p) = a_p(f)` | asserts A–C | `scripts/numerics/torsion_11a_mod3.py` | `[script]`, exact |
-| **The Birch and Swinnerton-Dyer conjecture for 11a1 from named inputs**: a continuation of a Dirichlet series agrees on its domain with any entire function equal to the series on a right half-plane; 11a1 over `ℚ`; `L(f, s)` entire; **`L(f, 1) ≠ 0`**; `L(f, s) = Σ a_n(f)n^{−s}` for `Re s > 2`; the six inputs; under modularity **every continuation of `L(E, s)` equals `L(f, s)` on its domain**, so its value at 1 is `L(f, 1)`; under the other five **the quotient `Ω·Reg·#Ш·∏c_p/#tors²` is `L(f, 1)`**; **the inputs imply `WeierstrassCurve.BirchSwinnertonDyer`** | `eqOn_of_differentiable_of_eq_on_lt_re`, `E11Q`, `Lf`, `differentiable_Lf`, `Lf_one_ne_zero`, `LSeries_newform11`, `BSDInputs11`, `isContinuation_eqOn`, `isContinuation_apply_one`, `bsdQuotient_eq`, `birchSwinnertonDyer_11a1` | `tau-track/TauTrack/S48/BSD11.lean` | `[Lean]`, conditional: the fields of `BSDInputs11` are hypotheses (six in stage 12(a); five since 12(b) proved the torsion order) (uses TauCeti's statement, `bsdQuotient_def`, `regulator_eq_one_of_finrank_eq_zero`, `CuspForm.LSeries_qExpansion_coeff_eq`; ours `L_one_pos`, `newform11_spec`) |
+| **The Birch and Swinnerton-Dyer conjecture for 11a1 from named inputs**: a continuation of a Dirichlet series agrees on its domain with any entire function equal to the series on a right half-plane; 11a1 over `ℚ`; `L(f, s)` entire; **`L(f, 1) ≠ 0`**; `L(f, s) = Σ a_n(f)n^{−s}` for `Re s > 2`; the six inputs; under modularity **every continuation of `L(E, s)` equals `L(f, s)` on its domain**, so its value at 1 is `L(f, 1)`; under the other five **the quotient `Ω·Reg·#Ш·∏c_p/#tors²` is `L(f, 1)`**; **the inputs imply `WeierstrassCurve.BirchSwinnertonDyer`** | `eqOn_of_differentiable_of_eq_on_lt_re`, `E11Q`, `Lf`, `differentiable_Lf`, `Lf_one_ne_zero`, `LSeries_newform11`, `BSDInputs11`, `isContinuation_eqOn`, `isContinuation_apply_one`, `bsdQuotient_eq`, `birchSwinnertonDyer_11a1` | `tau-track/TauTrack/S48/BSD11.lean` | `[Lean]`, conditional: the fields of `BSDInputs11` are hypotheses (six in stage 12(a); four since 12(b) proved the torsion order and 12(c), 12(d) the Tamagawa product) (uses TauCeti's statement, `bsdQuotient_def`, `regulator_eq_one_of_finrank_eq_zero`, `CuspForm.LSeries_qExpansion_coeff_eq`; ours `L_one_pos`, `newform11_spec`) |
 | **The Weil classes of `X × X̂` are Hodge at every `Z`**: the parts `Re_m`, `Im_m` of `(R + tP)^m` by recursion, `Re₁ = R`, `Im₁ = P`, `Re₂ = R² − d·P²`, `Im₂ = RP + PR`; **`(R + t·P)^m = Re_m + t·Im_m`** (`d = −t²`), in any algebra; both parts in every subalgebra containing `R`, `P`; **a linear map commuting with the complex structures carries Hodge classes to Hodge classes**; the inclusions `M* → V`, `M → V`; `A`, `B`, `π` and their sums; `𝕁 = diag(−Jᵀ, J)`: `𝕁² = −1`, `𝕁` preserves the canonical symplectic form of `M* ⊕ M`, and the inclusions commute with it; **`π` is Hodge whenever `J² = −1`**; **`A`, `B` are Hodge when `J` preserves the symplectic form**; the algebra generated by `A, B, π` is Hodge; **both Weil classes are Hodge, for every `Z ∈ ℍ_n`, every `d`, every power**; `η² = −d`; **`η𝕁 = 𝕁η` iff `JᵀJ₀J = J₀`** | `weilPair`, `weilRe`, `weilIm`, `weilRe_zero`, `weilIm_zero`, `weilRe_succ`, `weilIm_succ`, `weilRe_one`, `weilIm_one`, `weilRe_two`, `weilIm_two`, `weil_pow_eq`, `weil_mem`, `map_mem_hodgeSubalgebra`, `inclDual`, `inclPrimal`, `inclDual_single`, `inclPrimal_single`, `classA`, `classB`, `classPi`, `classA_eq`, `classB_eq`, `classPi_eq`, `dualJ`, `transpose_mul_self_of_mul_self`, `dualJ_mul_self`, `dualJ_symplectic`, `dualJ_comp_inclPrimal`, `dualJ_comp_inclDual`, `classPi_mem`, `classA_mem`, `classB_mem`, `adjoin_le_hodge`, `weilClassRe`, `weilClassIm`, `weilClass_mem`, `siegelJ_mul_self`, `siegelJ_symplectic`, `weilClass_mem_siegel`, `etaMat`, `etaMat_mul_self`, `etaMat_commute_iff` | `tau-track/TauTrack/S48/WeilHodge.lean` | `[Lean]` (uses stage 2's `curveClass_mem_hodge`; S47's `hodgeSubalgebra`; `Siegel/ComplexStructure.lean`) |
 | **S43's gap 64 as an index**: `NS` and `T` of `E_i × E_{Ni}` as additive subgroups of `Λ²ℤ⁴ = ℤ⁶`; they are S43's Hodge classes and their orthogonal complement for the wedge pairing; `NS ∩ T = 0`; the glue map `x ↦ (x₁₂ + N·x₃₄, x₂₃ + N·x₁₄)` to `(ℤ/2N)²`, onto; **its kernel is `NS ⊕ T`**; **`Λ²ℤ⁴/(NS ⊕ T) ≅ (ℤ/2N)²`**; **the index is `4N²`**; it equals `det Gram(T)`; it is the index at `N = 1` times `N²`; **64 at `N = 4`**, 16 at `N = 2`, 4 at `N = 1` | `L6`, `nsLattice`, `trLattice`, `mem_nsLattice`, `mem_trLattice`, `mem_nsLattice_iff_hodge`, `mem_trLattice_iff_perp`, `nsLattice_inf_trLattice`, `glue`, `glue_apply`, `glue_surjective`, `ker_glue`, `glueEquiv`, `index_ns_sup_tr`, `index_eq_disc`, `index_eq_index_one_mul_sq`, `gap_sixty_four_index`, `index_two`, `index_one` | `tau-track/TauTrack/S48/GlueIndex.lean` | `[Lean]` (uses S43's `mem_hodgeClasses_N`, `perp_hodgeClasses_iff`, `wedgeZ_tN`; Mathlib's `AddSubgroup.index_ker`) |
 | **`θ^c/c!` is primitive in `Λ^*ℤ^{2g}`**: `e_m(ν)` of a list of classes in any ring, preserved by ring maps; `(x + s)^{m+1} = s^{m+1} + (m + 1)·x·s^m` for commuting `x, s`, `x² = 0`; **`(Σ ν_k)^m = m!·e_m(ν)`**; `δ ⌟ (x ∧ y ∧ z) = δ(x)·(y ∧ z) − δ(y)·(x ∧ z) + x ∧ y ∧ (δ ⌟ z)`; a functional killing the `a_j, b_j` of the list passes through `e_m` and kills it; **`β_k ⌟ (α_k ⌟ e_{m+1}(k :: l)) = e_m(l)`**; **a linear functional with value 1 on `e_c`, `c ≤ \|l\|`**; **`e_c = m·x ⟹ m` a unit**; **`n·x = m·e_c ⟹ n ∣ m`**; **`θ^c = m·x ⟹ m ∣ c!`**; over `ℤ` on `ℤ^{Fin g ⊕ Fin g}`: `θ^c = c!·e_c`, `m = ±1`, saturation, `m ∣ c!`; `esymmF` of a list's set is `e_m` of the list; S47's `esymmClass g c` is `e_c` of the axis classes; **the ring map `Λ^*ℤ^{2g} → Λ^*ℝ^{2g}` sends `e_c` to `esymmClass g c`**; **`e_c` is Hodge at every `Z ∈ ℍ_g`** | `divPowL`, `divPowL_zero`, `divPowL_nil_succ`, `divPowL_cons_succ`, `map_divPowL`, `add_pow_succ_of_mul_self_eq_zero`, `sum_pow_eq_factorial_smul_divPowL`, `pairClass`, `pairClass_mul_self`, `pairClass_commute`, `contractLeft_pair_mul`, `DualFrame`, `contractLeft_divPowL_mul`, `contractLeft_divPowL`, `lower_divPowL`, `exists_linearMap_divPowL_eq_one`, `exists_dual_divPowL_eq_one`, `isUnit_of_divPowL_eq_smul`, `dvd_of_smul_eq_smul_divPowL`, `dvd_factorial_of_sum_pow_eq_smul`, `stdA`, `stdB`, `dualFrame_std`, `latticeTheta`, `latticeDivPow`, `latticeTheta_eq`, `latticeTheta_pow`, `latticeDivPow_primitive`, `latticeDivPow_saturated`, `dvd_factorial_of_latticeTheta_pow`, `esymmF_toFinset_eq_divPowL`, `esymmClass_eq_divPowL`, `latticeToRealLin`, `latticeToReal`, `latticeToReal_ι`, `latticeToReal_pairClass`, `latticeToReal_divPow`, `latticeDivPow_hodge` | `tau-track/TauTrack/S48/IntegralClasses.lean` | `[Lean]`, the first part over any commutative ring (uses stage 6(b)'s `wedgePair_commute`, `wedgePair_mul_self`; S46's `esymmF`; S47's `esymmClass`; stage 2's `esymmClass_mem_siegel`) |
@@ -99,8 +100,8 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 ## Open problems
 
-- **Stage 12: the inputs.** Six in stage 12(a); stage 12(b) proved the torsion order, so five remain; stage 12(c)
-  reduced the Tamagawa input to the prime 11. What stands behind each:
+- **Stage 12: the inputs.** Six in stage 12(a); stage 12(b) proved the torsion order and stages 12(c), 12(d) the
+  Tamagawa product. **Four remain, the four the brief names.** What stands behind each:
   - **Modularity** (`a_n(E) = a_n(f)` for all `n`): a theorem (Eichler and Shimura for this curve; `[memory]`). Lean
     has the two sides separately: `E.LFunction` from point counts, `newform11` from the eta product.
   - **Manin constant 1** (`Ω(E) = 5·L(f, 1)`): `[memory]` for the constant. Lean has that `5·L(f, 1)` is `−2πi` times a
@@ -108,14 +109,10 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
     `[script]` (the Heegner points land on the curve to 60 digits, `heegner_points_11a.py`); it needs `ℂ/Λ ≅ E(ℂ)`.
   - **Rank 0** and **`Ш` trivial**: `[memory]` (descent; Kolyvagin, since `L(E, 1) ≠ 0`). TauCeti defines both
     objects; nothing is computed for this curve.
-  - **`c₁₁ = 5`** (the Tamagawa number at 11, over `ℚ₁₁`): since stage 12(c) the only local input; `c_p = 1`
-    elsewhere and `∏c_p = c₁₁` are `[Lean]`. TauCeti has, over any discrete valuation ring `R` in which 11 is a
-    uniformiser: Tate's algorithm stops at `I₅` after the change of variables `(1, 5, 0, 5)`, and the local index
-    there is 5 (`tateLocalIndex_curve11a2_11`); and `tamagawaNumber_eq_tateLocalIndex` over a Henselian valuation
-    ring. Missing: that 11 is a uniformiser of the integers of `ℚ₁₁` in TauCeti's form (`𝒪[v.adicCompletion ℚ]`), and
-    the identification of the integral model of the changed equation. A candidate for stage 12(d).
+  - **`∏c_p = 5`**: proved in stages 12(c), 12(d) (`tamagawaProduct_curve11a2_eq_five`); no longer an input.
     Lean note: for `K = ℚ` the generic algebra structure `ℚ → ℚ_v` of a field of characteristic zero competes with
-    the completion's own; `Tamagawa11.lean` prefers the latter by a local instance.
+    the completion's own, and the completions are local fields only once `Finite (ℤ ⧸ v)` is an instance;
+    `Tamagawa11.lean` supplies both locally.
   - **`#tors = 5`**: proved in stage 12(b) (`card_torsion_curve11a2`); no longer an input.
 
 - **Stage 11(b): what the index statement leaves out.**
@@ -2095,7 +2092,8 @@ index. The glue group is where that shows.
 
 ## Stage 12(a): the Birch and Swinnerton-Dyer conjecture for 11a1, from six named inputs (26 Nov 2026)
 
-Stage 12(b) later proved the torsion input. `BSDInputs11` now has five fields; this entry records the six of the day.
+Stages 12(b)–(d) later proved the torsion and Tamagawa inputs. `BSDInputs11` now has four fields; this entry
+records the six of the day.
 
 **Search first.**
 - TauCeti:
@@ -2150,7 +2148,7 @@ Stage 12(b) later proved the torsion input. `BSDInputs11` now has five fields; t
 | Manin constant 1 | `Ω(E) = 5·L(f, 1)` | `[memory]`; `5·L(f, 1)` is a period of `f` and no smaller multiple is, `[Lean]` (S35, S36) |
 | rank 0 | `finrank ℤ E(ℚ) = 0` | `[memory]` |
 | `Ш` trivial | `Nat.card Ш = 1` | `[memory]` |
-| `∏c_p = 5` | `tamagawaProduct = 5` | **reduced in stage 12(c)** to `c₁₁ = 5` (`tamagawaNumberAt primeEleven = 5`), still an input |
+| `∏c_p = 5` | `tamagawaProduct = 5` | **proved in stages 12(c), 12(d)**; no longer an input |
 | `#tors = 5` | `Nat.card torsion = 5` | **proved in stage 12(b)**; no longer an input |
 
 **Worked example** (the numbers; `[script]`, `geodesic_periods_11a.py`, `gross_zagier_11a.py`).
@@ -2288,3 +2286,62 @@ Stage 12(b) later proved the torsion input. `BSDInputs11` now has five fields; t
 - *Four curves, Heegner points, the split.* The twist points of the Heegner points reduce to the node modulo 11
   (stage 1(a)).
 - *The landscape.* `Δ = −11⁵`; `a₁₁(f) = 1`, the mark of split multiplicative reduction.
+
+## Stage 12(d): the Tamagawa number of 11a1 at 11 is 5; four inputs remain (26 Nov 2026)
+
+**Search first.** As stage 12(c), and:
+- TauCeti: `Tamagawa/Local.lean` (`tamagawaNumber_smul`: invariance under a change of variables;
+  `tamagawaNumber_eq_tateLocalIndex`: over a Henselian valuation ring, the local index of Tate's algorithm is the
+  Tamagawa number); `TateAlgorithm/Terminal.lean` (`isTateTerminal_map_iff`); `TateAlgorithm/WorkedExamples.lean`
+  (`tateLocalIndex_curve11a2_11`; the helper that carries a certificate from `ℤ` to a discrete valuation ring is
+  private, so its argument is repeated here); `Data/Nat/Prime/IntCast.lean` (`pow_dvd_intCast_iff`);
+  `IntegralModel.lean` (`integralModel_eq_of_baseChange_eq`); `AdicValuation/ValuativeRel.lean`
+  (`mem_maximalIdeal_integer_pow_iff`).
+- Mathlib: `intValuation_singleton`, `valuedAdicCompletion_eq_valuation'`, `IsDiscreteValuationRing.exists_irreducible`.
+
+**Objects.**
+- `ℤ₁₁ ⊂ ℚ₁₁`: the integers of the completion. It is a **discrete valuation ring**: every non-zero element is a unit
+  times a power of one element, a **uniformiser**.
+- **Tate's algorithm**: a finite list of divisibility tests on the coefficients of an integral equation, with
+  changes of variables between them. It stops at a **Kodaira symbol** (`I₀`, `I_n`, `II`, …), which names the
+  reduction, and it reports the local index.
+- The change of variables `(u, r, s, t) = (1, 5, 0, 5)`: `x = x′ + 5`, `y = y′ + 5`.
+
+**Maps.**
+- `ℤ → ℤ₁₁`. It reflects divisibility by powers of 11, so the tests of the algorithm can be read over `ℤ`.
+- The change of variables, which does not change the Tamagawa number.
+
+**Result** `[Lean]`, `tau-track/TauTrack/S48/Tamagawa11.lean` (standard axioms, no `sorry`).
+- `irreducible_eleven_integer`: **11 is a uniformiser of the integers of `ℚ₁₁`.**
+- `isTateTerminal_curve11a2_integer`: **over that ring Tate's algorithm stops at `I₅`** on the changed equation.
+- `tamagawaNumberAt_curve11a2_primeEleven`: **`c₁₁ = 5`.**
+- `tamagawaProduct_curve11a2_eq_five`: **`∏_p c_p = 5`.**
+- `BSDInputs11` has four fields, and `birchSwinnertonDyer_11a1 : BSDInputs11 → E.BirchSwinnertonDyer` stands with
+  **modularity, Manin constant 1, rank 0, `Ш` trivial**: the four inputs of the brief.
+
+**Worked example** (`[script]`, block E of `scripts/numerics/torsion_11a_mod3.py`).
+- After `x = x′ + 5`, `y = y′ + 5` the equation is `y² + 11y = x³ + 14x² + 55x`.
+- Modulo 11 it is `y² = x²(x + 3)`: a node at the origin, with tangents `y = ±5x` (`5² = 25 ≡ 3`). The tangents are
+  rational, so the node is split.
+- `v₁₁(Δ) = 5`, so the type is `I₅`, and the index of a split `I_n` is `n`: `c₁₁ = 5`.
+- The change of variables moves the torsion point `(5, 5)` to the origin: the point of order 5 reduces to the node.
+
+**What it means.**
+1. Stage 12 stands as the brief asked. Everything in the quotient `Ω·Reg·#Ш·∏c_p/#tors²` for 11a1 that is a finite
+   computation is `[Lean]`: the regulator in rank 0 (TauCeti), the torsion order, the Tamagawa product; and so are
+   `L(f, 1) ≠ 0` and the continuation argument. What is assumed is four theorems of the literature.
+2. The point of order 5 does not have nonsingular reduction at 11, so it is not in `E₀(ℚ₁₁)`; the quotient
+   `E(ℚ₁₁)/E₀(ℚ₁₁)` has order 5 (`[Lean]`) and this point generates it (`[hand]`). The 5 of the torsion and the 5 of
+   the Tamagawa number are one point seen twice.
+3. Stage 9's `level11_three_fives` had the local index as a number attached to an equation over any ring. It is now
+   TauCeti's Tamagawa number of the curve over `ℚ₁₁`.
+
+**The tandem line.**
+- *Twin (Hodge).* Stage 9: near the fibre at 11 the curve is the Tate curve `ℚ₁₁^×/q^ℤ` with `v₁₁(q) = 5`, the
+  monodromy is `N₅`, and its cokernel on graded pieces has order 5. That cokernel is this group of components
+  (`[source, S]`).
+- *Special point and transport.* The special point is the node of the fibre at 11, the reduction of `(5, 5)`, which
+  is the image of the cusp `0`. The transport is `ℤ → ℤ₁₁`.
+- *Four curves, Heegner points, the split.* The twist points of the Heegner points also reduce to the node modulo
+  11 (stage 1(a)).
+- *The landscape.* `Δ = −11⁵`; `a₁₁(f) = 1` for split multiplicative reduction.

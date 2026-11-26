@@ -97,6 +97,8 @@ is `[Lean]` (`Torsion11.lean`); the script records the numbers.
   coefficient `a_p` of `η(z)²η(11z)²`.
 - (Stage 12(c), block D.) `Δ = −11⁵ = −161051` and `c₄ = 496 = 2⁴·31` from the `b`-invariants; `Δ` is prime to
   `2, 3, 5, 7, 13, 17, 19, 23`; `c₄` is prime to 11; `5² ≡ 14 (mod 11)`.
+- (Stage 12(d), block E.) `x = x′ + 5`, `y = y′ + 5` gives `y² + 11y = x³ + 14x² + 55x` (checked as a polynomial
+  identity on a grid); `11 | 11, 55`, `a₆ = 0`, `b₂ = 56 ≡ 1 (mod 11)`; `5² ≡ 14 ≡ 3 (mod 11)`.
 
 ## S48 stage 10: `X₀(23)` inside its Jacobian (26 Nov 2026, `scripts/numerics/x0_23_exact.py`)
 
