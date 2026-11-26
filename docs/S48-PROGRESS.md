@@ -24,7 +24,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 0(a) | Library scan (Mathlib, TauCeti pin and upstream, AxiomMath, open Mathlib PRs); this file | done 26 Nov 2026 | see git log |
 | 0(b) | Sources graded in `docs/S48-SOURCES.md` (Markman's two papers; van Geemen, Schoen, Milne; Zagier, Gross–Kohnen–Zagier; LMFDB); the plan regraded (17 items; two corrections: the range of `d` in the secant sheaf, and Schoen's method) | done 26 Nov 2026 | see git log |
 | 1 | A1: Heegner points on 11a1 as theorems. (a): **four points, exactly** (`D = −7, −8, −19, −43`): on the curve; trace `(16, −61)` every time; minus parts as rational points `(36, 484)`, `(−28, 968)`, `(1065/4, 33517/8)`, `(769209/16, 675794317/64)` on the twists `W_D`; a two-prime certificate of infinite order for each; reduction to the node at 11 (`scripts/numerics/heegner_twists_11a.py`). (b): Lean: **the four points lie on `E`** over every commutative ring with the square root; `heegnerTwist D` is TauCeti's quadratic twist and equals `W_D`; **the twist map on points**; the minus parts on `E`; **the four rational points on the twists** (`S48/HeegnerPoints.lean`). (c): Lean: **the four rational points have infinite order** (two-prime certificates, checked in the kernel), and **the four twists have positive rank** (`S48/HeegnerInfiniteOrder.lean`); the links (HU) and `Q_D = P_D − c(P_D)` stay `[script]` | done 26 Nov 2026 | see git log |
-| 2 | B1: the Abel–Jacobi curve class `γ` is Hodge for every `Z ∈ ℍ_g` | | |
+| 2 | B1: **the Abel–Jacobi curve class `γ = Σ a_k ∧ b_k` is Hodge on `ℂ^g/(ℤ^g + Zℤ^g)` for every `Z ∈ ℍ_g`**, and so is every divided power `γ^d/d!`; `Λ(A)` sends the bivector of `S` to that of `ASAᵀ`; Poincaré's formula as a named input (`S48/AbelJacobiClass.lean`); off the product locus the single axis classes are not Hodge (`scripts/numerics/curve_class_hodge.py`) | done 26 Nov 2026 | see git log |
 | 3 | D2, D1: the secant count; `Λ*H¹` as a Clifford module | | |
 | 4 | A3: Hecke correspondences on `E_i × E_i` | | |
 | 5 | C1: points as extensions | | |
@@ -43,7 +43,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | # | Result | Grade now | Target | Stage | Status |
 |---|---|---|---|---|---|
 | 1 | Four Heegner points on 11a1: on the curve, of infinite order | `[Lean]`: on the curve, on the twists, infinite order of the twist points, positive rank of the twists. `[script]`: (HU), and the group-law link from `P_D` to the twist point | `[Lean]` | 1 | done as far as Lean reaches; the links are under Open problems |
-| 2 | `γ` is Hodge on every principally polarised torus | `[Lean]` on `E_i^g` | `[Lean]`, all `Z` | 2 | |
+| 2 | `γ` is Hodge on every principally polarised torus | `[Lean]`, all `Z` (stage 2) | `[Lean]`, all `Z` | 2 | done |
 | 3 | The secant sheaf count `m = d + 1`, `k = 1` | `[hand]` | `[script]` | 3(a) | |
 | 4 | Hecke correspondences on `E_i × E_i` | `[hand]` | `[Lean]` | 4 | |
 | 5 | `η(z)²η(11z)² ≡ Δ (mod 11)` | `[script]` | `[Lean]` | 7 | |
@@ -59,6 +59,8 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **The Abel–Jacobi curve class on every ppav**: the bivector `bivec S = Σ e_i ∧ Se_i`; **`Λ(A)(bivec S) = bivec(ASAᵀ)`**; `bivec J = 2γ`; if `M² = −1` and `MᵀJM = J` then `A = cos θ + sin θ·M` has `AJAᵀ = J`; **`γ` is fixed by the Deligne circle of every such `M`**; `siegelJ Z` (the complex structure of `ℂⁿ/(ℤⁿ + Zℤⁿ)`); **`γ ∈ Hodge` for every `Z ∈ ℍ_n`**; **every divided power `e_d(ν) = γ^d/d!` is Hodge for every `Z`**; `PoincareFormula` (named input) and the integral span of the `γ^d/d!` inside `Alg ∩ Hodge` | `bivec`, `mulVec_single_one_eq_sum`, `map_bivec`, `curveClass`, `J_mulVec_inl`, `J_mulVec_inr`, `bivec_J`, `circle_mul_J_mul_transpose`, `deligneCircle_mulVecLin`, `curveClass_mem_hodge`, `siegelJ`, `curveClass_mem_siegel`, `curveClass_eq_sum_axisClass`, `esymmClass_mem_siegel`, `PoincareFormula`, `poincare_span_le` | `tau-track/TauTrack/S48/AbelJacobiClass.lean` | `[Lean]` |
+| **The curve class off the product locus**: at `Z = [[i, 1/2], [1/2, i]]`, `J² = −1`, `J` symplectic; `J_*(a₁ ∧ b₁) = (a₁ ∧ b₂ − a₂ ∧ b₁)/2 ≠ 0`, `J_*(γ) = 0`; at `Z = diag(i, i)` each axis class is killed; `g = 1`: `det J = 1`, `tr J = 0` | `run` (asserts A–E) | `scripts/numerics/curve_class_hodge.py` | `[script]`, exact |
 | **Infinite order on the twists of 11a1**: the explicit model `twistModel D` (`= heegnerTwist D`), `Δ = −11⁵(4D)⁶`, elliptic for `D ≠ 0`; twists by `D` and `c²D` agree up to `(U, V) ↦ (c²U, c³V)`; **the two-prime certificate for an integral point of any integral model** (`p, q ∤ Δ`, reductions killed by `m, n`, `gcd(pm, qn) = 1` ⟹ infinite order); **`(36, 484)`, `(−28, 968)`, `(1065, 33517)`, `(769209, 675794317)` have infinite order** on the twists by `−7, −8, −76, −688`; **these twists have positive rank** | `twistModel`, `heegnerTwist_eq_twistModel`, `Δ_twistModel`, `isElliptic_twistModel`, `equation_heegnerTwist_sq_mul`, `twistPoint_scaled`, `not_isOfFinAddOrder_of_certificate`, `finrank_pos_of_not_isOfFinAddOrder`, `nonsingular_twistPoint_neg7`, `twistPoint_neg7`, `not_isOfFinAddOrder_twistPoint_neg7` (and `_neg8`, `_neg76`, `_neg688`), `finrank_heegnerTwist_pos` | `tau-track/TauTrack/S48/HeegnerInfiniteOrder.lean` | `[Lean]` (uses TauCeti's `not_isOfFinAddOrder_of_coprime` and Mordell–Weil) |
 | **Heegner points on 11a1, in Lean**: the four points on `E` over any commutative ring with the square root (`ω² = ω − 2` for `D = −7`), and in the orders `ℤ[ω]`, `ℤ[√−2]`, `ℤ[√−19]`, `ℤ[√−43]`; `heegnerTwist D := curve11a2.quadraticTwistOf 0 (−D)` equals `V² = U³ − 4DU² − 160D²U − 1264D³`; **the twist map `(x, y) ↦ (4Dx, 4Ds(2y + 1))` carries points of `E` to points of the twist** (`s² = D`); a point `(x, −1/2 + ts)` is on `E` when `Dt² = x³ − x² − 10x − 79/4`; the four minus parts on `E`; the twist map sends them to `(4Dx, 8D²t)`; **`(36, 484)`, `(−28, 968)`, `(1065/4, 33517/8)`, `(769209/16, 675794317/64)` lie on the twists** | `equation_heegner_neg7`, `…_neg8`, `…_neg19`, `…_neg43`, `heegnerTwist`, `heegnerTwist_eq`, `equation_heegnerTwist_iff`, `equation_heegnerTwist_of_equation`, `equation_minus`, `equation_minus_neg7`–`…_neg43`, `twistMap_minus`, `equation_twistPoint_neg7`–`…_neg43`, `twistPoint_eq`, `equation_heegner_neg7_order`–`…_neg43_order` | `tau-track/TauTrack/S48/HeegnerPoints.lean` | `[Lean]` |
 | **Four Heegner points on 11a1, exactly**: 11 splits for the Heegner numbers `2, 7, 19, 43` only; each `P_D` on `E` over `ℚ(√D)`; **trace `P + c(P) = (16, −61) = 2·(5, 5)`** for all four; minus part `Q = (x, −1/2 + t√D)`, `x, t ∈ ℚ`; **twist points `(U, V) = (4Dx, 8D²t)` on `W_D : V² = U³ − 4DU² − 160D²U − 1264D³`**: `(36, 484)`, `(−28, 968)`, `(1065/4, 33517/8)`, `(769209/16, 675794317/64)`; `nQ ≠ O` for `n ≤ 12`; **two-prime certificates** (twist: `(3, 5)`, `(3, 23)`, `(3, 5)`, `(3, 5)`; over `K` at split primes too); `11² ∣ V` and reduction to the node of `W_D` mod 11 | `run` (asserts A–H) | `scripts/numerics/heegner_twists_11a.py` | `[script]`, exact (standard library) |
@@ -76,6 +78,11 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
     `equation_heegnerTwist_sq_mul`).
   - So "`P_D` has infinite order in `E(K)`" is the Lean theorem about the twist point plus these `[script]` links, not
     one Lean theorem.
+
+- **Stage 2: Poincaré's formula and the curve itself.** That `γ` is the class of the Abel–Jacobi curve when `Z` is a
+  period matrix, and that `W_{g−d}` has class `γ^d/d!`, are inputs (`PoincareFormula`; still `[memory]`, no source read).
+  Lean has no curve of genus `g` with a map to its Jacobian torus. The equivalence "fixed by the circle ⟺ killed by
+  the derivation `J_*`" used in the script is `[hand]`.
 
 ## Construction sheets
 
@@ -381,3 +388,60 @@ a vanishing `L`-value; the `L`-value side is stage 8.
 - *The split.* The certificate lives entirely on the twist, the minus block of `E(K)`.
 - *The landscape.* The group orders `p + 1 − χ_D(p)a_p` come from the level-11 form (`[script]`, for
   `p = 3, 5, 7, 13`); `Δ = −11⁵(4D)⁶` carries the conductor 11.
+
+## Stage 2: the Abel–Jacobi curve class is Hodge on every principally polarised torus (26 Nov 2026)
+
+**Objects.**
+- The **Siegel upper half-space** `ℍ_g`: symmetric complex `g × g` matrices `Z = X + iY` with `Y` positive definite.
+- The **torus** `A_Z = ℂ^g/(ℤ^g + Zℤ^g)`. Its first homology is `H₁ = ℤ^{2g}`, with basis `a_k` (the `k`-th unit vector)
+  and `b_k` (the `k`-th column of `Z`). Every principally polarised abelian variety (ppav) is an `A_Z`.
+- The **complex structure** `J_Z` on `H₁ ⊗ ℝ = ℝ^{2g}`: multiplication by `i`, read in the real coordinates
+  `(a, b) ↦ a + Zb`. In Lean, `siegelJ Z` (the matrix `Siegel.complexStructure X Y`).
+- The **symplectic form** `ω` with `ω(a_k, b_l) = δ_{kl}`: the intersection form of a curve of genus `g`, and the
+  polarisation of `A_Z`. Its matrix is Mathlib's `J`.
+- The **curve class** `γ = Σ_k a_k ∧ b_k ∈ Λ²H₁`. When `Z` is the period matrix of a curve `C`, the Abel–Jacobi map
+  embeds `C` in `A_Z = Jac(C)`, and `γ` is the homology class of the image (the fundamental class of a surface of
+  genus `g` is `Σ a_k ∧ b_k`; `[memory]`).
+- A class is **Hodge** when every element `cos θ + sin θ·J_Z` of the Deligne circle fixes it (S47 stage 2).
+
+**Maps.**
+- A linear map `A` of `H₁ ⊗ ℝ` acts on `Λ²` by `Λ(A)(u ∧ v) = Au ∧ Av`.
+- `S ↦ bivec S = Σ_i e_i ∧ Se_i`: from matrices to `Λ²`. It sends the symplectic matrix `J` to `2γ`.
+
+**Result** `[Lean]`, `tau-track/TauTrack/S48/AbelJacobiClass.lean` (standard axioms, no `sorry`).
+- `map_bivec`: **`Λ(A)(bivec S) = bivec(A S Aᵀ)`.** So `Λ(A)` fixes `γ` exactly when `A J Aᵀ = J`: when `A` is
+  symplectic.
+- `circle_mul_J_mul_transpose`: if `M² = −1` and `M` preserves `ω`, every `cos θ + sin θ·M` is symplectic.
+- `curveClass_mem_hodge`, `curveClass_mem_siegel`: **`γ` is a Hodge class of `A_Z` for every `Z ∈ ℍ_g`.** S47 had this
+  at the single point `Z = i·1` (`sum_axisClass_mem`).
+- `esymmClass_mem_siegel`: **every divided power `γ^d/d!` is a Hodge class, for every `Z`.** These are S47's
+  `e_d(ν)`; in particular `γ^{g−1}/(g−1)!` is the class of the theta divisor.
+- `PoincareFormula` (a named input: on a Jacobian each `γ^d/d!` is the class of an algebraic cycle, `W_{g−d}`) and
+  `poincare_span_le`: under it, the integral span of the `γ^d/d!` consists of classes that are algebraic and Hodge.
+
+**Worked example** (`[script]`, `curve_class_hodge.py`, exact). `g = 2`, `Z = [[i, 1/2], [1/2, i]]`.
+- From `i(a + Zb) = a′ + Zb′`: `Ja₁ = b₁ − a₂/2`, `Jb₁ = −(5/4)a₁ + b₂/2`, and the same with 1 and 2 exchanged.
+- A class is Hodge iff the derivation `J_*(u ∧ v) = Ju ∧ v + u ∧ Jv` kills it (`[hand]`).
+- `J_*(a₁ ∧ b₁) = (b₁ − a₂/2) ∧ b₁ + a₁ ∧ (−(5/4)a₁ + b₂/2) = (a₁ ∧ b₂ − a₂ ∧ b₁)/2 ≠ 0`.
+- `J_*(a₂ ∧ b₂) = (a₂ ∧ b₁ − a₁ ∧ b₂)/2`, so `J_*(γ) = 0`.
+- At `Z = diag(i, i)` (the product `E_i × E_i`) each of `a₁ ∧ b₁`, `a₂ ∧ b₂` is killed separately.
+
+**What it means.**
+1. Off the product locus the single axis curves stop being Hodge classes: there are no axis curves. Their sum
+   survives, and on a Jacobian it is a single curve that is not a subtorus. This is wall W1's first non-linear cycle,
+   seen at the level of classes.
+2. The proof uses no property of `Z` beyond `J_Z² = −1` and `J_Z` symplectic. So `γ`, the theta divisor and every
+   `γ^d/d!` are Hodge on the whole 3-dimensional (for `g = 2`), 6-dimensional (for `g = 3`), … family at once. These
+   are the classes of S47's integral wall: the integral Hodge classes of a very general ppav.
+3. For Markman (plan §2): his secant sheaf is built from this curve in a genus-3 Jacobian, and `[C] = Θ²/2` there is
+   `e_1` in our notation.
+
+**The tandem line.**
+- *Twin (BSD).* The Heegner point: the image of a special point under an Abel–Jacobi map. Here the cycle is the image
+  of the whole curve under the same map.
+- *Special point and transport.* None is needed: the class is Hodge on the whole of `ℍ_g`. It is the polarisation in
+  dual form, which every member carries.
+- *Four curves and the split.* At `Z = diag(i, i)`, `γ = (E × 0) + (0 × E)`: the two block curves. Off the diagonal
+  the blocks are not classes of curves any more, but their sum is. The cross terms `a₁ ∧ b₂ − a₂ ∧ b₁` are exactly
+  what obstructs the single blocks.
+- *The landscape.* For `g = 1` the statement is `det(cos θ + sin θ·J) = 1`; the family is the `τ`-plane of the orbifold.

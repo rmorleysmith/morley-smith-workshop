@@ -86,6 +86,13 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S48 stage 2: the curve class off the product locus (26 Nov 2026, `scripts/numerics/curve_class_hodge.py`)
+
+Standard library, exact, instant, asserting. Record: `docs/S48-PROGRESS.md`, stage 2.
+- At `Z = [[i, 1/2], [1/2, i]]`: `J² = −1`, `JᵀΩJ = Ω`; `Ja₁ = b₁ − a₂/2`, `Jb₁ = −(5/4)a₁ + b₂/2`.
+- `J_*(a₁ ∧ b₁) = (a₁ ∧ b₂ − a₂ ∧ b₁)/2 ≠ 0`; `J_*(γ) = 0`. At `Z = diag(i, i)` each axis class is killed.
+- `g = 1`, `τ = 1/2 + i`: `J = [[−1/2, −5/4], [1, 1/2]]`, determinant 1, trace 0.
+
 ## S48 stage 1(a): Heegner points on 11a1, exactly (26 Nov 2026, `scripts/numerics/heegner_twists_11a.py`)
 
 Standard library, exact, 0.04 seconds, asserting. Record: `docs/S48-PROGRESS.md`, stage 1(a).

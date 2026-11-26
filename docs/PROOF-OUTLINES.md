@@ -4209,3 +4209,21 @@ point of any integral model.
 
 Not proved: the group isomorphism between the twists by `D` and `c²D` `[S48 stage 1, open problems]`; the group-law
 link from `P_D` to the twist point `[S48 stage 1, open problems]`; (HU) `[S48 stage 1, blocked: no uniformisation]`.
+
+### S48 stage 2. The Abel–Jacobi curve class is Hodge for every `Z` (`tau-track/TauTrack/S48/AbelJacobiClass.lean`, 26 Nov 2026)
+
+1. **Bivectors.** `bivec S = Σ_i e_i ∧ Se_i`. Expand `Ae_i = Σ_a A_{ai}e_a` (`mulVec_single_one_eq_sum`), swap the two
+   sums, and collect `Σ_i A_{ai}·(AS)e_i = (ASAᵀ)e_a`. This is `map_bivec : Λ(A)(bivec S) = bivec(ASAᵀ)`.
+2. **`bivec J = 2γ`.** Split the sum over `n ⊕ n`; `Je_{inl k} = e_{inr k}`, `Je_{inr k} = −e_{inl k}`; and
+   `−(y ∧ x) = x ∧ y` (`ι_add_mul_swap`).
+3. **The circle is symplectic.** From `MᵀJM = J`, Mathlib's `SymplecticGroup.mem_iff'` and `mem_iff` give `MJMᵀ = J`;
+   multiplying by `M` and using `M² = −1` gives `JMᵀ = −MJ`. Expanding
+   `(c + sM)J(c + sMᵀ) = c²J + cs(JMᵀ + MJ) + s²MJMᵀ = (c² + s²)J = J`.
+4. **`γ` is Hodge.** `deligneCircle M θ` is the matrix `cos θ + sin θ·M`; by 1 and 3 it fixes `bivec J = 2γ`; divide
+   by 2.
+5. **Every `Z`.** `siegelJ Z = complexStructure (Re Z) (Im Z)` satisfies both hypotheses (`complexStructure_mul_self`,
+   `transpose_mul_J_mul_complexStructure`, from the Siegel track).
+6. **Divided powers.** S47's `γ^d = d!·e_d(ν)` is an identity in the exterior algebra, independent of the complex
+   structure; the Hodge classes form a subalgebra over `ℝ`, so `e_d = γ^d/d!` is Hodge.
+
+Not proved: Poincaré's formula and that `γ` is the class of a curve `[S48 stage 2, named input]`.
