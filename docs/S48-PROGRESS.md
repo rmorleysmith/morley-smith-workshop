@@ -2429,6 +2429,6 @@ brane has no other reason to fail: if the charge survives, so does the brane.
   points; semiregularity carries a sheaf across the family.
 - *Special point and transport.* The special member is `X × X̂`. The transport is the deformation of a semiregular
   sheaf.
-- *Four curves, Heegner points, the split.* At `n = 1` the special member is `E × E` and the Weil classes are two of
-  the four curves' classes combined (stage 6(a)). The `K`-determinant mixes the blocks: it is a cross-term class.
+- *Four curves, Heegner points, the split.* At `n = 1` the special member is `E × E` and the Weil classes are
+  combinations of the classes of three of the four curves, `E × pt`, `pt × E` and `Δ` (stage 6(a)). The `K`-determinant mixes the blocks: it is a cross-term class.
 - *The landscape.* It does not enter.
