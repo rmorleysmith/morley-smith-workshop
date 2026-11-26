@@ -86,6 +86,26 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S48 stage 10: `X₀(23)` inside its Jacobian (26 Nov 2026, `scripts/numerics/x0_23_exact.py`)
+
+Standard library, integers only, 0.1 seconds, asserting (A–J). Record: `docs/S48-PROGRESS.md`, stage 10.
+- Manin symbols at level 23: `M*` of rank 5; `δ ∈ M*`, in the radical of `P`; `P/6` integral and unimodular on
+  `H¹ = M*/ℤδ` (rank 4).
+- Merel's `T_p` (`p = 2, 3, 5, 7`): preserve `M*`, `T_pδ = (p + 1)δ`, commute, self-adjoint for `P`.
+- `S₂(Γ₀(23)) = ⟨f₁, f₂⟩`, `f₁ = q² − 2q³ − q⁴ + 2q⁵ + ⋯`, `f₂ = q + q² − 3q³ − 2q⁴ + 2q⁵ + ⋯`, Hecke stable on 60
+  coefficients; `(t_p, n_p) = (−1, −1), (0, −5), (−2, −4), (2, −4)`; `T_p² − t_pT_p + n_p = 0` on `H¹`.
+- `(T₂² + T₂ − 1)v = n_vδ`: `n_v = 1, 0, 3, −1` on a basis of a complement of `δ`, and 11 on `δ`: the cusp class has
+  order 11.
+- Intersection numbers: `θ·θ = 2`, `θ·θ_p = t_p`, `θ_p·θ_p = 2n_p` (`p = 2, 3, 5`); Gram of `(θ, θ₂)`:
+  `[[2, −1], [−1, −2]]`, determinant `−5`; `θ(T₂·, T₂·) = θ − θ₂`; Gram of the curve and its image under `T₂`:
+  `[[2, 3], [3, 2]]`.
+- `x⁴ − t_px³ + (2p + n_p)x² − pt_px + p²` irreducible over `ℚ` for `p = 2, 3, 5, 7`.
+- `α^m + ᾱ^m ∉ ℚ` for `1 ≤ m ≤ 30` at `p = 2, 5, 7` (in `ℤ[a_p]`, exact); rational for every even `m` at `p = 3`.
+- `Nm(p + 1 − a_p) = P_p(1) = 11, 11, 44, 44`; gcd over `p = 3, 5, 7` is 11.
+- `τ(n) ≡ c(n) (mod 23)` for `n ≤ 400`, `η(z)η(23z) = Σ c(n)qⁿ = q − q² − q³ + ⋯`.
+- `y² = (x³ − x + 1)(x³ − 8x² + 3x − 7)`: `4, 8, 6, 18, 8, 12, 24, 36, 32, 36` points over `𝔽_p`,
+  `p = 3, 5, 7, 11, 13, 17, 19, 29, 31, 37`, equal to `p + 1 − t_p`.
+
 ## S48 stage 8(c): geodesic periods on `X₀(11)` (26 Nov 2026, `scripts/numerics/geodesic_periods_11a.py`)
 
 mpmath, 30 digits, 2 seconds, asserting. Written in a fork; recorded in stage 8(c)(i). Record:

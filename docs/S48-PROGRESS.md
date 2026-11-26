@@ -34,7 +34,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 8 | A2: Gross–Zagier and Gross–Kohnen–Zagier numerically. (a): **Gross–Zagier on the four Heegner points of 11a1**: `L(E, 1)·L′(E_D, 1)·√|D| = 4π²(f, f)·ĥ(R_D)` for `D = −7, −8, −19, −43`, to 25 digits; equivalently `L′(E/K, 1) = (8π²(f, f)/√|D|)·2ĥ(P_D)` and `L′(E_D, 1) = (5/2)·Ω_D·ĥ(R_D)`; canonical heights to 30 digits (`scripts/numerics/gross_zagier_11a.py`). (b): **Heegner points on 37a1 as multiples `b(d)·(0, 0)`**, for the 38 values `d ≤ 150`; Zagier's `b(67) = 6`, `b(83) = −1`, `b(148) = −3` recovered; **the Hecke relation of weight 3/2** in 15 cases; **`L′(E, 1)·L(E_{−d}, 1)·√d = 4·Area(ℂ/Λ_E)·b(d)²·ĥ(P₀)`** for the 20 fundamental `−d` prime to 37; `L′(E, 1) = 2ω₁ĥ(P₀)` (`scripts/numerics/heegner_37a.py`). The form `g` of weight 3/2 itself is not built (sheet CS4). (c), next | (a), (b) done 26 Nov 2026 | see git log |
 | 8(c) | **Added 26 Nov 2026 on the owner's word** ("Yes, add it. I think this will augment things"; asked in a fork: Ramanujan, secants and geodesics). **Geodesic periods on `X₀(11)`: the real-quadratic twin of stage 1.** For `D > 0` with 11 split, the closed geodesic of `Q = [11, b, c]`; its period `p(Q) = period of γ_Q ∈ Γ₀(11)`, an integer vector of `Λ_f`; the class sum `P_D`; **`P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)`**. A probe exists and passes for 13 discriminants (`scripts/numerics/geodesic_periods_11a.py`, untracked until this stage records it). To do: the entry (objects and maps first; tandem lines: Heegner point ↔ geodesic, `L′` ↔ `L`, extension ↔ period); grade the sources (Waldspurger, Popa 2006, Shintani, Kohnen; Duke–Imamoḡlu–Tóth 2011; Bruinier–Ono 2010; Lalín–Rodrigue–Rogers 2014, Berndt–Straub 2016: all `[memory]` now); `docs/NUMERICS.md`; then Lean: `period11 γ_Q` for `D = 5` (`γ = [[−2, −1], [11, 5]]`, period `Ω` by the probe) as an explicit lattice vector if S36's symbols reach it, else a construction sheet | (i) recorded 26 Nov 2026: the script is tracked, the law holds to `10⁻¹¹` on 13 discriminants, the sources are graded `[memory]` (entry "Stage 8(c)(i)"). (ii) done 26 Nov 2026: Lean: **the period of the geodesic of `D = 5` is `−5·I₀`** (in the normalisation `2πi∫`: `5L(f, 1) = Ω`); the four cusps `a/5`; **`g(χ)·L(f ⊗ χ, 1) = 25·L(f, 1)`** for the quadratic character mod 5; **the law `(2πi·period)² = L(f, 1)·g(χ)·L(f ⊗ χ, 1)`** (`S48/GeodesicFive.lean`) | see git log |
 | 9 | C2: the Tate parameter as an extension class. Lean: `q = e^{2πiζ}`; **extensions of `ℤ` by `ℤ(1)` are classified by `q`** (`Ext¹(ℤ, ℤ(1)) = ℂ^×`), in the period-map model and on TauCeti's `MixedHodgeStructure`; **the monodromy `1 + N` is the shear by `m`, an isomorphism `E_ζ → E_{ζ+m}` that leaves `q` unchanged**; **on graded pieces `N` is multiplication by `m`, with cokernel of order `|m|`**; at `p = 11` for 11a1: `Δ = −11⁵`, local index 5, cokernel of order 5 (`S48/TateExtension.lean`) | done 26 Nov 2026 | see git log |
-| 10 | B3: `X₀(23) ⊂ J₀(23)`, exact | | |
+| 10 | B3: `X₀(23)` inside its Jacobian, exactly. Script, integers only: the lattice `H¹(X₀(23), ℤ)` from Manin symbols, with unimodular pairing; the Hecke action, **`T₂² + T₂ − 1 = 0`** (real multiplication by `ℤ[φ]`); **the cusp class has order 11**; **`NS(J₀(23)) = ℤθ ⊕ ℤθ₂`, Gram `[[2, −1], [−1, −2]]`, spanned by the curve and its image under the automorphism `T₂`**; **Picard number exactly 2** (Frobenius at `p = 2, 5, 7`, with Tate's theorem); `#J(𝔽_p) = 11, 11, 44, 44`; an equation checked by point counts (`x0_23_exact.py`) | done 26 Nov 2026 | see git log |
 | 11 | Integral classes in Lean | | |
 | 12 | BSD for 11a1, conditional, against TauCeti's statement | | |
 | 13 | D4 and the `(p, p)` comparison | | |
@@ -54,7 +54,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 8 | `θ^c/c!` primitive; S43's gap 64 | `[script]` | `[Lean]` | 11 | |
 | 9 | Gross–Zagier, Gross–Kohnen–Zagier numerically | Gross–Zagier on four points: `[script]`, 25 digits (stage 8(a)); the theorem `[memory]`. Gross–Kohnen–Zagier on 37a1: the multiples `b(d)`, the Hecke relation and the `L`-values `[script]` (stage 8(b)); Zagier's theorem `b(d) = c(d)` `[source, P, OCR]`; `g` not built | `[script]` | 8 | (a), (b) done |
 | 10 | BSD for 11a1, conditional | pieces `[Lean]` | `[Lean]`, conditional | 12 | |
-| 11 | `X₀(23) ⊂ J₀(23)`, exact | `[script]`, numerical | `[script]`, exact | 10 | |
+| 11 | `X₀(23) ⊂ J₀(23)`, exact | `[script]`, numerical | `[script]`, exact | 10 | done |
 | 12 | Circle-invariants are the classes of type `(p, p)` | `[source, S]` | `[Lean]` | 13 | |
 | 13 | Geodesic periods on `X₀(11)`: `P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)` (added 26 Nov 2026 on the owner's word) | `[script]` probe, 13 discriminants; the theorem behind it `[memory]` | `[script]` recorded; `[Lean]` for one period | 8(c) | done: `[script]` on 13 discriminants; `[Lean]` for `D = 5`, including the law |
 | 14 | The Weil classes of `X × X̂` are Hodge for every `Z`: `η` commutes with the complex structure (added 26 Nov 2026 on the owner's word) | `[hand]` | `[Lean]` | 6(d) | |
@@ -63,6 +63,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **`X₀(23)` inside `J₀(23)`, exactly**: `M*` of rank 5, `δ ∈ M*` in the radical of `P`; **`P/6` integral and unimodular on `H¹ = M*/ℤδ`**; Merel's `T_p` preserve `M*`, `T_pδ = (p + 1)δ`, commute, self-adjoint (`p = 2, 3, 5, 7`); on `S₂ = ⟨η(z)²η(23z)², η(z)η(23z)θ_Q⟩`: `x² + x − 1`, `x² − 5`, `x² + 2x − 4`, `x² − 2x − 4`; **the same polynomials annihilate `T_p` on `H¹`**; **`(T₂² + T₂ − 1)v = n_vδ`, `n_δ = 11`, the others of gcd 1: the cusp class has order 11**; **`θ·θ = 2`, `θ·θ_p = t_p`, `θ_p·θ_p = 2n_p`; Gram of `(θ, θ₂)` is `[[2, −1], [−1, −2]]`, determinant `−5`**; **`θ(T₂·, T₂·) = θ − θ₂`; the curve and its image under `T₂`: `[[2, 3], [3, 2]]`**; the Frobenius quartics irreducible; **`s_m(a_p) ∉ ℚ` for `m ≤ 30`, `p = 2, 5, 7`** (Picard number 2, with Tate's theorem); `Nm(p + 1 − a_p) = P_p(1) = 11, 11, 44, 44`; `τ(n) ≡ c(n) (mod 23)`, `n ≤ 400`; `y² = (x³ − x + 1)(x³ − 8x² + 3x − 7)` has `p + 1 − t_p` points at ten primes | asserts A–J | `scripts/numerics/x0_23_exact.py` | `[script]`, exact (standard library, 0.1 s) |
 | **The Tate parameter as an extension class**: `tateParam ζ = e^{2πiζ} ≠ 0`; `q(ζ) = q(ζ′)` iff `ζ′ − ζ ∈ ℤ`; every `q ≠ 0` occurs; `q(ζ + m) = q(ζ)`; **`E_ζ ≅ E_{ζ′}` iff `q(ζ) = q(ζ′)`** (period map `k ↦ k` of `ℤ(1)`); `tateExtension ζ`, a mixed Hodge structure on `ℤ × ℤ` with weights `−2`, `0`; **an integral shear respects its Hodge filtrations iff the parameters agree**; `N_m(h, n) = (m·n, 0)`, `N² = 0`; **the shear by `m` is `1 + N_m`**; the shear by `μ` is an isomorphism `E_z → E_{z + p(μ)}`; **the monodromy is an isomorphism `E_ζ → E_{ζ+m}`**; `N_m` on graded pieces is multiplication by `m`, its range is `mℤ`, **of index `|m|`**; **11a1 at 11: `Δ = −11⁵`, local index 5, cokernel of order 5** | `tateParam`, `tateParam_ne_zero`, `tateParam_eq_iff`, `exists_tateParam_eq`, `tateParam_add_int`, `exists_isExtIso_tate_iff`, `mem_tateMHS_WC`, `tateExtension`, `tateExtension_shear_iff`, `monoN`, `monoN_apply`, `monoN_monoN`, `shear_eq_add_monoN`, `isExtIso_shear`, `monodromy_isExtIso`, `grN`, `monoN_eq_grN`, `range_grN`, `index_range_grN`, `level11_three_fives` | `tau-track/TauTrack/S48/TateExtension.lean` | `[Lean]` (uses stage 5's `exists_isExtIso_iff`, `extension`, `shearC_map_F_iff`; TauCeti's `Δ_curve11a2`, `tateLocalIndex_curve11a2_11`) |
 | **The closed geodesic of discriminant 5 on `X₀(11)`, in Lean**: `γ = (−2 −1; 11 5) ∈ Γ₀(11)`; it preserves `11x² + 7xy + y²`; its fixed points are the roots, `(22z + 7)² = 5`; `γ₀·γ₀⁻¹ = 1` with `γ₀⁻¹ = (2 −1; −11 6)`; **`period11 γ = −5·I₀`**, a vector of the period lattice; **`2πi·period11 γ = 5·L(f, 1)`**; `∫₀^{1/5} f = −5I₀`, `∫₀^{2/5} f = 10I₀ + w`, `∫₀^{3/5} f = 5I₀ − w`, `∫₀^{4/5} f = −5I₀`; a character mod 5 with `ψ(2) = −1` is non-trivial and primitive; **`Σ_a ψ(a)∫₀^{a/5} f = −25·I₀`**; **`g(ψ)·L(f ⊗ ψ⁻¹, 1) = 2πi·(−25I₀) = 25·L(f, 1)`**; **`(2πi·period11 γ)² = L(f, 1)·g(ψ)·L(f ⊗ ψ⁻¹, 1)`** | `geodesicFive`, `geodesicFive_mem`, `geodesicFive_form`, `geodesicFive_fixed`, `geodesicFive_roots`, `gamma0ElevenInv`, `gamma0Eleven_mul_inv`, `period11_geodesicFive`, `period11_geodesicFive_mem`, `two_pi_I_mul_period11_geodesicFive`, `cuspIntegral_zero_one_fifth`, `cuspIntegral_zero_one_half`, `cuspIntegral_zero_two_fifths`, `cuspIntegral_zero_three_fifths`, `cuspIntegral_zero_four_fifths`, `ne_one_of_apply_two`, `isPrimitive_five_of_ne_one`, `sum_cuspIntegral_five`, `gaussSum_mul_twistL_five`, `gaussSum_mul_twistL_five_eq_L`, `geodesicFive_law` | `tau-track/TauTrack/S48/GeodesicFive.lean` | `[Lean]` (uses S36: `period11`, `x_values`, `sym_eq_of_dvd_sub`, `gaussSum_mul_twistL_eq`, `five_mul_cuspIntegral`) |
 | **Geodesic periods on `X₀(11)`** (written in a fork, recorded in stage 8(c)(i)): for 13 fundamental `D > 0` with 11 split and class number 1: `p(Q) = mΩ + nω₂` with integers `m, n`; unit of norm `−1`: `p(Q)` real; norm `+1`: `p(Q′) = conj p(Q)`; **`P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)`**, that is `L(E_D, 1)√D/Ω = 5(P_D/Ω)²`; `P_D/Ω = 1, 1, 1, 2, −2, 3, 1, −1, 2, −2, 2, 2, 1` for `D = 5, 12, 37, 53, 56, 69, 92, 93, 133, 141, 152, 188, 213`; also `Σ sech(πn) = θ(e^{−π})² = √2ϖ/π`, and the secant Dirichlet series at `√2`, `√6` | asserts A–C | `scripts/numerics/geodesic_periods_11a.py` | `[script]` (mpmath, 30 digits; the law to `10⁻¹¹`; B to `10⁻⁴`) |
@@ -90,6 +91,20 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | **Heegner points on 11a1, probe**: periods of seven elements of `Γ₀(11)` in `ℤΩ + ℤω₂` (`Ω = 5L(f, 1)`); `z = Ω/5 ↦ (16, −61)`; `φ(τ_D)` for `D = −7, −8, −19` equals `((1 − √−7)/2, −2 − 2√−7)`, `(−3 + √−2, 3 + 3√−2)`, `(−7 + 2√−19, 37 + 2√−19)` to 60 digits; each on the curve exactly | asserts A–D | `scripts/numerics/heegner_points_11a.py` | `[script]` (mpmath; the on-curve check exact) |
 
 ## Open problems
+
+- **Stage 10: what the script takes on trust, and what it does not reach.**
+  - That `P/6` is the cup product of `H¹(X₀(23), ℤ)`. The script proves it integral and unimodular; S36 proves the
+    bilinear relation for it in Lean at level 11 only. If it were another unimodular class `θ_u` (`u` a totally
+    positive unit of `ℤ[φ]`), every statement would hold for the copy `ε⁻¹(X)` of the curve, `u = ε²` (`[hand]`).
+  - Merel's formula for `T_p` on Manin symbols (`[memory]`; assert C checks it against `q`-expansions at four primes).
+  - That the denominator 11 is the order of the divisor class `(0) − (∞)` in `J₀(23)`: Abel's theorem and the
+    Hecke-equivariant splitting of Manin and Drinfeld (`[hand]`); Ogg's value is `[memory]`.
+  - Rank exactly 2 uses three theorems, all `[memory]`, no source read: Eichler–Shimura (the Frobenius polynomial),
+    Tate (classes of divisors over finite fields), and that the Néron–Severi group injects under reduction.
+  - The equation of the curve is `[memory]`, checked by point counts at ten primes. The Abel–Jacobi embedding is not
+    given in coordinates, and the 3 points of `X ∩ T₂⁻¹(X)` are not located.
+  - `L(J, 1)/Ω_J` (expected `1/11`) is not computed. Heegner points on `X₀(23)` are not computed.
+  - Nothing here is in Lean: the libraries have no modular symbols at this level and no Néron–Severi group.
 
 - **Stage 1: the links that stay `[script]`.**
   - **(HU)** `P_D = φ(τ_D)`: needs the uniformisation `ℂ/Λ_f → E(ℂ)`, which no library has (60 digits,
@@ -1655,3 +1670,129 @@ for the same reason the extension class is: it depends on the class, not on `τ`
   survived.
 - *The landscape.* `q` is the variable of `Δ = q∏(1 − qⁿ)²⁴` and of the level-11 form; the 5 of 11a1 appears a third
   time, as `v₁₁(q)`.
+
+## Stage 10: `X₀(23)` inside its Jacobian, exactly (26 Nov 2026)
+
+**Search first.**
+- Ours: `scripts/numerics/level23_siegel.py` (S36(e)): the same symbols in floating point, the period matrix, the
+  pairing as `6 ×` a unimodular form. `TauTrack/Manin/` has Manin symbols and the bilinear relation in Lean at level 11
+  only. Stage 5(a): the cusp class at level 11, of order 5.
+- TauCeti: modular symbols at level one only (`LevelOne/PeriodPolynomial`, `TraceFormula/HeckeSymbol`); a remark in
+  `WeilDivisor/Degree/Image/Basic.lean` that no Néron–Severi construction is built. Mathlib: neither.
+- So the stage is a script, as planned: `scripts/numerics/x0_23_exact.py`, standard library, integers only, 0.1 s.
+
+**Objects.**
+- `X = X₀(23)`: the modular curve of level 23, a compact Riemann surface of genus 2 with two cusps, `0` and `∞`. Its
+  holomorphic differentials are `f(z)dz` for `f ∈ S₂(Γ₀(23))`, with basis `f₁ = η(z)²η(23z)² = q² − 2q³ − q⁴ + ⋯` and
+  `f₂ = η(z)η(23z)·θ_Q(z) = q + q² − 3q³ − ⋯`, `Q = x² + xy + 6y²`. An equation (`[memory]`, checked in assert J):
+  `y² = (x³ − x + 1)(x³ − 8x² + 3x − 7)`.
+- `H¹ = H¹(X, ℤ)`: a lattice of rank 4, with the cup product `θ`, alternating and unimodular.
+- `J = J₀(23)`, the **Jacobian** of `X`: the complex torus (differentials)\* / `H₁(X, ℤ)`, of dimension 2. `H₁(J) = H₁(X)`.
+- The **Abel–Jacobi map** `X → J`, `x ↦ ∫_∞^x`. It embeds the curve in its Jacobian. In genus 2 the image is a divisor,
+  the **theta divisor**, and its class is `θ` (Riemann; Poincaré's formula of stage 2; `[memory]`).
+- The **Néron–Severi group** `NS(J)`: curves on the surface `J` up to algebraic equivalence. By Lefschetz's theorem
+  it is the group of integral alternating forms on the lattice that are invariant under the complex structure: the
+  integral Hodge classes of degree 2. Its rank is the **Picard number**.
+- **Manin symbols** (S36): the 24 points `x = (c : d)` of `ℙ¹(𝔽₂₃)`; `x` stands for the path `{g·0, g·∞}`, `g` a matrix
+  with bottom row `(c, d)`.
+- `M*`: the integer functions `v` on the 24 symbols with `v(x) + v(xS) = 0` and `v(x) + v(xR) + v(xR²) = 0`. It is the
+  dual of the homology of `X` relative to the cusps.
+- `δ ∈ M*`, `δ(c : d) = [c = 0] − [d = 0]`: the boundary of a path, as the coefficient of the cusp `∞`.
+- `ℤ[φ]`, `φ = (1 + √5)/2`: the integers of `ℚ(√5)`. An abelian surface on which it acts has **real multiplication**.
+
+**Maps.**
+- `H¹ = M*/ℤδ`: functions modulo the boundary.
+- The pairing `P(u, v) = Σ_x u(xR)v(x) − u(x)v(xR)` on `M*` (S36's formula for the Riemann bilinear relation), and
+  `θ = P/6`.
+- The Hecke operators on `M*`: `(T_p v)(x) = Σ v(x·m)` over Merel's matrices `m = (a b; c d)`, `ad − bc = p`,
+  `a > b ≥ 0`, `d > c ≥ 0` (`[memory]`; checked against `q`-expansions in assert C).
+- `a ↦ θ_a = θ(a·, ·)`, from `ℤ[T₂]` to alternating forms on `H¹`.
+- The intersection number of two such forms: `(E · E′) = Pf(E + E′) − Pf(E) − Pf(E′)`, the Pfaffian normalised by
+  `Pf(θ) = 1`. So `(E · E) = 2·Pf(E)`.
+- Reduction modulo a prime `p ≠ 23`, and the Frobenius of `J` over `𝔽_p`, with characteristic polynomial
+  `P_p(x) = (x² − a_p x + p)(x² − a_p′x + p)`, where `a_p, a_p′` are the two eigenvalues of `T_p` (Eichler–Shimura,
+  `[memory]`). Write `t_p = a_p + a_p′`, `n_p = a_p a_p′`.
+
+**Result** `[script]`, exact (asserts A–J).
+1. **The lattice.** `M*` has rank 5. `δ ∈ M*`, and `δ` is in the radical of `P`. On `H¹` the form `P/6` is integral and
+   unimodular.
+2. **The Hecke action.** `T_p` preserves `M*`; `T_pδ = (p + 1)δ`; the `T_p` commute and are self-adjoint for `P`
+   (`p = 2, 3, 5, 7`). On `S₂` (60 exact coefficients) the characteristic polynomial of `T_p` is `x² + x − 1`, `x² − 5`,
+   `x² + 2x − 4`, `x² − 2x − 4`, and the same polynomial annihilates `T_p` on `H¹`.
+   **`T₂² + T₂ − 1 = 0`: `J` has real multiplication by `ℤ[φ]`.** Also `T₃ = −1 − 2T₂`.
+3. **The cusp class has order 11.** `(T₂² + T₂ − 1)v = n_v·δ` for every `v ∈ M*`. On `δ` it is `3² + 3 − 1 = 11`; on the
+   rest of a basis `n_v = 1, 0, 3, −1`. So the part of the path `{0, ∞}` in `H₁(X, ℚ)` has denominator exactly 11.
+4. **Two classes in `NS(J)`, carried by two curves.** `θ` and `θ_p = θ(T_p·, ·)` are integral alternating forms, with
+   `θ·θ = 2`, `θ·θ_p = t_p`, `θ_p·θ_p = 2n_p`. For `p = 2` the Gram matrix is `[[2, −1], [−1, −2]]`, of determinant `−5`.
+   `T₂` has norm `−1`, so it is an automorphism of `J`. `θ(T₂·, T₂·) = θ − θ₂`: this is the class of `T₂⁻¹(X)`, a
+   second copy of the curve inside `J`. The two copies have Gram matrix `[[2, 3], [3, 2]]`: each has self-intersection
+   `2 = 2g − 2`, and they meet in 3 points, counted with multiplicity.
+5. **No further classes.** For `p = 2, 5, 7`, with `α, β` roots of the two factors of `P_p`: `α^m + ᾱ^m ∉ ℚ` for
+   `1 ≤ m ≤ 30`, so neither `α/β` nor `α/β̄` is a root of unity (a root of unity in a field of degree at most 8 has
+   order at most 30). Exactly two of the six products of pairs of Frobenius eigenvalues are `p` times a root of unity.
+   By Tate's theorem `J` mod `p` has Picard number 2 over `𝔽̄_p`, and the Picard number does not drop under
+   reduction (both `[memory]`). So **`NS(J)` has rank 2, and `NS(J) = ℤθ ⊕ ℤθ₂`**: `−5` is squarefree, so this lattice
+   has no larger integral lattice of the same rank around it.
+6. **11 again.** `#J(𝔽_p) = P_p(1) = Nm(p + 1 − a_p) = 11, 11, 44, 44` for `p = 2, 3, 5, 7`; the gcd over `p = 3, 5, 7` is 11.
+7. **`τ(n) ≡ c(n) (mod 23)`** for `n ≤ 400`, where `η(z)η(23z) = Σ c(n)qⁿ` is the form of weight one inside `f₂`
+   (Wilton's congruence; the proof is the Frobenius argument of stage 7(a) with 23 for 11).
+8. The equation `y² = (x³ − x + 1)(x³ − 8x² + 3x − 7)` has `p + 1 − t_p` points over `𝔽_p` for
+   `p = 3, 5, 7, 11, 13, 17, 19, 29, 31, 37`: `4, 8, 6, 18, 8, 12, 24, 36, 32, 36`.
+
+**Worked example.** In the script's basis `b₁, …, b₄` of `H¹`:
+
+```
+θ  = [[0, 1, −1, −1], [−1, 0, 1, 1], [1, −1, 0, −1], [1, −1, 1, 0]]        Pf = 1·(−1) − (−1)·1 + (−1)·1 = −1
+T₂ = [[1, 2, 1, 1], [−1, −2, 0, −1], [1, 1, −1, 0], [0, −1, −1, 0]]       trace −2 = 2·t₂
+θ₂ = [[0, −1, 2, 0], [1, 0, −2, −1], [−2, 2, 0, 1], [0, 1, −1, 0]]         Pf = (−1)·1 − 2·(−1) + 0·(−2) = 1
+```
+
+- Normalised by `Pf(θ)`: `θ₂·θ₂ = 2·(1/(−1)) = −2 = 2·Nm(T₂)`.
+- The cusp: `(T₂² + T₂ − 1)b₃ = 3δ` and `(T₂² + T₂ − 1)δ = 11δ`, so `b₃ − (3/11)δ` is killed. The complement of `δ` that the
+  Hecke operators preserve needs the denominator 11.
+- `p = 2`: `P₂(x) = x⁴ + x³ + 3x² + 2x + 4`, `P₂(1) = 11`. Over `𝔽₂` the Jacobian has 11 points: the multiples of the
+  cusp class.
+- `p = 3`: `a₃ = ±√5`, `P₃(x) = x⁴ + x² + 9`, and the roots of the two factors are `α, ᾱ` and `−α, −ᾱ`. Then
+  `α·(−ᾱ) = −3`: two more classes appear, defined over `𝔽₉`. Over `𝔽₉` the Frobenius polynomial is `(x² + x + 9)²`: the
+  surface becomes isogenous to `E′ × E′` for a curve `E′` with 11 points over `𝔽₉`, and the Picard number is 4
+  (`[hand]`, with Tate's theorems).
+
+**What it means.**
+1. One matrix carries both sides. `T₂` satisfies `x² + x − 1` on `H¹`: this gives the second class and the second
+   curve. On `δ` it is `3`, and `3² + 3 − 1 = 11`: this gives the torsion.
+2. `NS(J) ≅ ℤ[φ]`, `a ↦ θ_a`, with `θ_a·θ_b = tr(a·b′)` (`b′` the conjugate) and `θ_a·θ_a = 2·Nm(a)`. The signature is
+   `(1, 1)`, as the Hodge index theorem requires. The classes of self-intersection 2 are the `θ_u` with `u` a totally
+   positive unit, `u = ε²`: the copies `ε⁻¹(X)` of the curve under the automorphisms of `J` (`[hand]`, from 4 and 5).
+3. Every Hodge class of degree 2 on `J₀(23)` is an integer combination of two curves that can be named: `X` and
+   `T₂⁻¹(X)`. That such classes are algebraic is Lefschetz's theorem; the script adds the two curves and that there
+   are no other classes.
+4. The order 11 is the numerator of `(23 − 1)/12` (Ogg, `[memory]`). At level 11 the order was 5, the numerator of
+   `10/12` (stage 5(a), `[Lean]`). Torsion injects into `J(𝔽_p)` for odd `p ≠ 23` (`[memory]`), so by 6 the rational
+   torsion of `J` is exactly this group of order 11 (`[hand]`).
+5. The Birch and Swinnerton-Dyer formula for `J₀(23)` would read `L(J, 1)/Ω_J = c₂₃·#Ш/#tors² = 11·1/11² = 1/11`
+   (`c₂₃ = 11`, rank 0, `Ш` trivial: `[memory]`; not computed here).
+6. Modulo 3 the surface has more cycles than in characteristic 0. Tate classes of a special fibre need not lift,
+   as Hodge classes of a special member of a family need not spread.
+
+**Physical reading (an analogy).** `T₂` is a linear automorphism of the 4-torus `J` with eigenvalues `0.618…` and
+`−1.618…`: it stretches one complex direction and shrinks the other. `T₂⁻² = T₂ + 2` satisfies `x² − 3x + 1`, the
+characteristic polynomial of Arnold's cat map `(2 1; 1 1)`, the standard model of a chaotic map of a torus; on the
+lattice `H¹ ≅ ℤ[φ]²` it is two copies of that map (`[hand]`). Quantised cat maps have Hecke operators of their own
+(Kurlberg–Rudnick, `[memory]`). Here the cat map is a Hecke operator, and it is holomorphic.
+`docs/PHYSICS-LINKS.md`, A15.
+
+**The tandem line.**
+- *Twin (BSD).* The Hodge side is `NS(J)`, of rank 2, with its two curves. The side of Birch and Swinnerton-Dyer is the
+  torsion class of order 11 and the counts `#J(𝔽_p) ≡ 0 (mod 11)`. Both come from `T₂`: its minimal polynomial, and the
+  value of that polynomial at the Eisenstein eigenvalue 3.
+- *Special point and transport.* The special points are the cusps: `∞` is the base of the Abel–Jacobi map and `0` is
+  the point of order 11. The transport is the unit `T₂`, which carries the curve to its second copy; and Frobenius at
+  `p = 2, 5, 7`, which bounds the classes from above.
+- *Four curves, Heegner points, the split.* On `E_i × E_i` four curves span `NS`, of rank 4. `J₀(23)` is simple, and
+  two curves span `NS`, of rank 2. Modulo 3 it becomes `E′ × E′` up to isogeny and the rank is 4 again: the four
+  curves return in the special fibre. In the split, `J` has no blocks; the cross term is the endomorphism `T₂`,
+  and `θ₂` is its class. Heegner points on `X₀(23)` were not computed (`D = −7` satisfies the Heegner condition:
+  `−7 ≡ 4² mod 23`).
+- *The landscape.* `f₁ = η(z)²η(23z)²` is the sibling of the level-11 form. `Δ ≡ η(z)η(23z) (mod 23)`, so `τ(p)` mod 23
+  is read from a form of weight one. The Eisenstein primes so far: 691 at level 1 and weight 12; 5 at level 11; 11 at
+  level 23.

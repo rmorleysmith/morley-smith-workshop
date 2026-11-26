@@ -222,6 +222,21 @@ The physics column is an analogy unless it says otherwise.
 - **Later.** Markman's sheaves live on `X` and are carried to `X × X̂`: a brane on one side and its transform on the
   other. Whether the secant condition (`ch` in the plane of `ℓ, ℓ̄`) is a known condition on branes is open to us.
 
+### A15. A Hecke operator that is a cat map (S48 stage 10)
+
+- **Mathematics.** On `J₀(23)` the Hecke operator `T₂` satisfies `T₂² + T₂ − 1 = 0` (`[script]`, `x0_23_exact.py`). It is
+  a unit of `ℤ[φ]`, so an automorphism of the 4-torus, with eigenvalues `0.618…` and `−1.618…`. `T₂⁻² = T₂ + 2`
+  satisfies `x² − 3x + 1`; on the lattice `H¹ ≅ ℤ[φ]²` it is two copies of `(2 1; 1 1)` (`[hand]`). It carries the
+  curve `X₀(23) ⊂ J₀(23)` to a second copy of itself in a different class, and the two copies span the
+  Néron–Severi group.
+- **Physics** (`[memory]`). `(2 1; 1 1)` is Arnold's cat map, the standard hyperbolic (chaotic) map of a torus. Its
+  quantisation (Hannay–Berry) is a model of quantum chaos, and the quantised map commutes with a family of
+  operators that Kurlberg and Rudnick called Hecke operators, built from the units of the same real quadratic
+  order.
+- **Later.** Here the map is holomorphic and preserves a polarisation up to a unit. Whether its periodic points
+  (the torsion points of `J`, among them the cusp class of order 11) have a reading in the quantised model is open
+  to us.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691
