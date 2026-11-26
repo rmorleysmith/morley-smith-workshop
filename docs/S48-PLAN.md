@@ -10,6 +10,9 @@ how they interact. Nothing here is agreed staging. Nothing here claims novelty o
 papers, `[P]` items were read in S47 stage 0(b) (`docs/S47-SOURCES.md`, item 2) or re-read on 26 Nov from the arXiv
 pages; "summary" marks a point taken from a machine summary of the later sections, to be re-read.
 
+**Regraded in S48 stage 0(b)** (`docs/S48-SOURCES.md`, §6): the grades below are the regraded ones, and two
+passages were corrected, §2.4 (the range of `d`) and CS1 (Schoen's method).
+
 ## 1. Why the two conjectures belong together
 
 Both say that an invariant computed by linear algebra and analysis is accounted for by algebraic cycles.
@@ -71,8 +74,9 @@ Both say that an invariant computed by linear algebra and analysis is accounted 
   `2n` hyperbolic planes `[P]`.
 - The spin group `Spin(V)` acts on `H*(X, ℤ)`. The even cohomology `S⁺` and the odd cohomology `S⁻` are its half-spin
   representations `[P]`. (The action is by wedging with classes of `H¹(X)` and contracting with classes of `H¹(X̂)`.)
-- A **pure spinor** is a point of the spinor variety in `ℙ(S⁺)` `[P]`; pure spinors correspond to maximal isotropic
-  subspaces of `V` (Chevalley, `[memory]`). Examples: `1 ∈ H⁰`, the point class, and `exp(B)` for any 2-form `B`.
+- A **pure spinor** is a spinor killed by a maximal isotropic subspace `W` of `V`; such spinors form a line `ℓ_W`,
+  and `W ↦ ℓ_W` embeds the isotropic Grassmannian in `ℙ(S^±)` `[P]`. Examples: `1 ∈ H⁰` (for `W = H¹(X̂)`), the point
+  class (for `W = H¹(X)`), and `exp(√−d·Θ)` `[P]`.
 - A **`K`-secant sheaf** is a coherent sheaf `F` on `X` whose Chern character lies in a plane `P ⊂ H^{ev}(X, ℚ)` spanned
   by Hodge classes, such that the line `ℙ(P)` meets the spinor variety in two complex-conjugate points defined over
   `K` `[P]`.
@@ -88,13 +92,14 @@ Both say that an invariant computed by linear algebra and analysis is accounted 
    `X` is the Jacobian of a genus-3 curve `C`, and `F` is built from the ideal sheaf of several translates of the
    Abel–Jacobi curve `C ⊂ X` `[P]`.
 3. **Transport.** `E = Φ(F₁ ⊠ F₂)` is an object on `X × X̂`. Its Chern character lies in the image of `P ⊗ P`, and that
-   image contains the Weil classes `[P]`. (Mechanism, `[memory]`: `ℓ ⊗ ℓ` maps to the top exterior power of the
-   isotropic subspace of `ℓ`, which is the `K`-determinant.)
+   image contains the Weil classes `[P]`. (Mechanism, `[P]`, Prop. 1.2.1: the image of `ℓ ⊗ τ(ℓ)` projects to the top
+   exterior power `∧^{2n}W` of the isotropic subspace of `ℓ`, which is the `K`-determinant. The class that stays
+   Hodge is `κ(E) = exp(−c₁(E)/r)·ch(E)`.)
 4. **Deformation.** If `E` deforms with `X × X̂` along the Weil-type family, its characteristic classes are algebraic
    on every member `[P]`. The tool is the **semiregularity theorem** (Buchweitz–Flenner): a semiregular sheaf deforms
    wherever its Chern character stays of Hodge type. This is a proved case of the variational Hodge conjecture.
-5. **The hard part** is proving semiregularity; it is specific to genus 3, and the sheaf actually used is a reflexive
-   sheaf on a quotient, with a twist (summary).
+5. **The hard part** is proving semiregularity: "the proof of their semiregularity is special to genus 3" `[P]`. An
+   equivariant version, with cyclic groups of order `d + 1`, is what is actually used `[P]`.
 
 ### 2.4 The secant sheaf, computed in our terms `[hand]`
 
@@ -104,10 +109,11 @@ Take `K = ℚ(√−d)`, `X` a principally polarised threefold with theta class 
 - For `m` disjoint translates twisted by `kΘ`:
   `ch(I(kΘ)) = 1 + kΘ + ((k² − m)/2)Θ² + (k³/6 − km/2 + m/3)Θ³`.
 - This lies in `P` exactly when `m = k² + d` and `(k − 1)(k² + d) = 0`: so **`k = 1` and `m = d + 1`**.
-- For `K = ℚ(i)`: **two translates of the curve inside its Jacobian**, twisted by `Θ`, with
-  `ch = 1 + Θ − Θ²/2 − Θ³/6 = cos Θ + sin Θ`.
+- **Confirmed by the source** `[P]`: Markman's sheaf is `F₁ = I_{∪C_i}(Θ)` with `d + 1` generic translates, on
+  `X = Pic²(C)`, `C` non-hyperelliptic of genus 3; his `q` in the survey is this `d`.
+- **Correction.** The arithmetic allows `d = 1` (two translates, `ch = cos Θ + sin Θ`), but his §1.4 requires
+  `d ≥ 3`. For `K = ℚ(i) = ℚ(√−4)` take `d = 4`: **five translates**, with `ch = cos 2Θ + ½ sin 2Θ`.
 
-The count has the form of the survey's "`q + 1` translates" `[P]`; that its `q` is our `d` is to be checked in D0.
 Making the computation an asserting script is stage D2.
 
 ### 2.5 Where it meets our walls, and what we take from it
@@ -225,13 +231,18 @@ Each line is a single result to move up one grade. The order is a suggestion.
   - `θ²` is a product of divisors everywhere. `ω` is a product of divisors only at special members such as `E_i⁴`, where
     the Néron–Severi rank jumps from 1 to 16 and the factors are graph classes (S43).
   - So a cycle for `ω` on the generic member is a surface that no divisor classes cut out.
-- **What cannot work** (`[hand]`, assuming that Lefschetz classes are closed under push-forward by homomorphisms,
-  Milne 1999, `[memory]`, to check in D0): any cycle made from curves in `A_J` by translation, addition and endomorphisms.
+- **What cannot work** (`[hand]`, from Milne's Prop. 5.4, `[P]`: direct images of Lefschetz classes under maps of
+  abelian varieties are Lefschetz): any cycle made from curves in `A_J` by translation, addition and endomorphisms.
   Its class is a Pontryagin product of curve classes, and curve classes are Lefschetz classes (hard Lefschetz), so the
   result stays in the divisor algebra. S44 saw this as "curve-built classes give `θ` only".
 - **What works nearby.**
-  - Schoen: the Weil class is pulled from a quotient of a product of curves whose Hodge numbers are small enough for
-    the conjecture to be known there (`[memory]`, to read).
+  - Schoen (`[P]`, van Geemen §7; **corrected**, our first description was wrong): explicit cycles on Prym
+    varieties. A genus-3 curve `C₃` with a subgroup of order 3 in its Jacobian has an unramified triple cover
+    `C₇ → C₃`; its Prym `P` is a fourfold of Weil type for `ℚ(√−3)`. The canonical plane `|K| ≅ ℙ² ⊂ S⁴C₃` is simply
+    connected, so it lifts to **three** copies in a triple cover; pushed to `P`, their classes span the Weil
+    classes. For `ℚ(i)`: Pryms of a tower of double covers from a subgroup of order 4.
+  - Why this escapes the obstruction above: the three copies together are a pull-back, but each copy alone is a
+    *component*, not something made from curves by addition (`[hand]`).
   - Markman: the second-order characteristic class of a sheaf that is not a sum of line bundles (§2).
 - **What is missing in our framework.** A source of sheaves or vector bundles on `A_J` that exist for every `J` of the
   family and are not built from line bundles. The spinor side of §2 says what their Chern characters must look like.
@@ -245,23 +256,25 @@ Each line is a single result to move up one grade. The order is a suggestion.
   `Discriminant.lean`).
 - **How they interact.** Markman's `X × X̂` is always split, because `H¹(X)` is a maximal isotropic subspace of `V`.
   The non-split `A` has no such subspace over `K`: 3 is not a norm from `ℚ(i)`.
-- **A sharper form of the wall** (`[hand]`, by analogy with Schoen's Prop. 10; to check).
+- **A sharper form of the wall** (`[hand]`, by analogy with Schoen's Prop. 10, which is `[P]` for sixfolds through
+  Markman's quotation; the eightfold analogue is ours).
   - Let `B` be an abelian surface with `K`-action of signature `(1, 1)` and `det h_B = −3`. Then `A × B` has dimension 8
     and `det = 9`, a norm: **`A × B` is a split Weil eightfold.**
   - Such a `B` has quaternionic multiplication by the algebra `(−1, 3)` over `ℚ`, which is ramified at 2 and 3. So `B`
     lies on the **Shimura curve of discriminant 6** (`[hand]`).
   - If the Weil classes of split eightfolds were algebraic, restricting to `A × B` would give the Weil classes of `A`,
     as fourfolds follow from sixfolds.
-  - So the open sixfold would follow from Markman's programme at `n = 4`: secant sheaves on abelian fourfolds. The
-    open step there is semiregularity (the survey leaves dimension `≥ 8` as future work, summary).
+  - So the open sixfold would follow from Markman's programme at `n = 4`: secant sheaves on abelian fourfolds. For
+    dimension `≥ 8` the survey only "express[es] the hope that a speculative stronger version of the
+    Semi-regularity theorem" would work `[P]`.
 - **What an idea would have to supply.** Either semiregularity for a secant sheaf on an abelian fourfold, or a
   construction that uses the quaternionic surface `B` directly.
 - The Hexagon items claiming the `[−3]` case (unrefereed, unread) remain claims.
 
 ### CS3. Rank two (the BSD wall)
 
-- **Objects.** A curve of rank 2, for instance 389a1, `y² + y = x³ + x² − 2x`, with two independent points
-  (`[memory]`); its form `f` of level 389; `L(E, 1) = L′(E, 1) = 0`.
+- **Objects.** A curve of rank 2, for instance 389a1, `y² + y = x³ + x² − 2x`, with independent points `(0, 0)`
+  and `(1, 0)` (LMFDB, `[S]`); its form `f` of level 389; `L(E, 1) = L′(E, 1) = 0`.
 - **How they interact.** The machine of §3 still runs, but its output is torsion: by Gross–Zagier the height of a
   Heegner point is a multiple of `L′(E/K, 1)`, which vanishes. One CM point gives one extension class; rank 2 needs a
   second, independent one.

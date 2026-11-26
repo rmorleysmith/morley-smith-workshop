@@ -22,7 +22,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | Stage | Content | Status | Commit |
 |---|---|---|---|
 | 0(a) | Library scan (Mathlib, TauCeti pin and upstream, AxiomMath, open Mathlib PRs); this file | done 26 Nov 2026 | see git log |
-| 0(b) | Sources graded in `docs/S48-SOURCES.md`; every `[memory]`, `[hand]`, "summary" item of the plan regraded | | |
+| 0(b) | Sources graded in `docs/S48-SOURCES.md` (Markman's two papers; van Geemen, Schoen, Milne; Zagier, Gross–Kohnen–Zagier; LMFDB); the plan regraded (17 items; two corrections: the range of `d` in the secant sheaf, and Schoen's method) | done 26 Nov 2026 | see git log |
 | 1 | A1: Heegner points on 11a1 as theorems (script with `D = −43`; on the curve; infinite order) | | |
 | 2 | B1: the Abel–Jacobi curve class `γ` is Hodge for every `Z ∈ ℍ_g` | | |
 | 3 | D2, D1: the secant count; `Λ*H¹` as a Clifford module | | |
@@ -67,11 +67,38 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 ## Construction sheets
 
-The three sheets of the plan (§6) stand as written there until stage 0(b) regrades them:
-- **CS1.** A cycle for the Weil class off the CM point (W2, W3).
+The three sheets of the plan (§6) were regraded in stage 0(b); the plan holds their full text.
+- **CS1.** A cycle for the Weil class off the CM point (W2, W3). **Changed by the sources**: see below.
 - **CS2.** The non-split Weil sixfold; the split eightfold `A × B` with `B` on the Shimura curve of discriminant 6
-  (`[hand]`).
-- **CS3.** Rank two.
+  (`[hand]`; the sixfold-to-fourfold step it imitates is `[P]`).
+- **CS3.** Rank two (389a1, generators `(0, 0)` and `(1, 0)`, `[S]`).
+
+### CS1, after the sources: Schoen's cycles are explicit
+
+- **Objects** (`[P]`, van Geemen §7; Schoen 1988, Thm 3.2).
+  - A curve `C₃` of genus 3, and a subgroup `G₃` of order 3 in its Jacobian. They define an unramified cyclic triple
+    cover `π : C₇ → C₃`, with `C₇` of genus 7 and a covering automorphism `α` of order 3.
+  - The **Prym variety** `P`: the connected kernel of the norm map `J(C₇) → J(C₃)`. It has dimension 4, and
+    `J(C₇)` is isogenous to `J(C₃) × P`. Through `α`, `ℚ(√−3)` acts on `P`, of Weil type `(2, 2)`, with `det H = 1`.
+  - The symmetric products `S⁴C₃` and `S⁴C₇` (unordered 4-tuples of points), and the canonical linear system
+    `|K| ≅ ℙ² ⊂ S⁴C₃`: the effective canonical divisors, which is the fibre of the Abel–Jacobi map `S⁴C₃ → Pic⁴(C₃)` over
+    the canonical class.
+- **Maps.** `S⁴C₇ → T → S⁴C₃`, with `T → S⁴C₃` an unramified cyclic triple cover; and
+  `φ : S⁴C₇ → J(C₇) → P` (Abel–Jacobi, then the projection to the Prym).
+- **How they interact.** `ℙ²` is simply connected, so its preimage in `T` is three disjoint copies `S₁, S₂, S₃`. Their
+  lifts to `S⁴C₇`, pushed forward by `φ`, are three surfaces in `P`. Linear combinations of their classes span the
+  Weil classes. The moduli of pairs `(C₃, G₃)` has dimension 6 and maps onto a dense part of the 4-dimensional Weil
+  family, so this covers the general member.
+- **Why it escapes the additive obstruction** (`[hand]`). The sum `S₁ + S₂ + S₃` is a pull-back and gives a Lefschetz
+  class. A single `S_i` is a component, picked out by the covering group; it is not built from curves by addition.
+  Milne's own remark is the same point: a push-forward from a general variety need not be Lefschetz (`[P]`).
+- **For `ℚ(i)`** (`[P]`, van Geemen 7.4): a cyclic subgroup of order 4 in `J(C_{h+1})` gives a tower of unramified double
+  covers `C_{4h+1} → C_{2h+1} → C_{h+1}`. The Prym of the top cover has dimension `2h` and is of Weil type for `ℚ(i)` with
+  `det H = 1`. For fourfolds, `h = 2`: `C₉ → C₅ → C₃`.
+- **What is missing in our framework.** The classes of the three surfaces as vectors of `Λ⁴H₁(P)` in coordinates. With
+  them, "this explicit vector is Schoen's cycle and it is a Weil class" would be a statement we could check exactly.
+  Computing them needs the homology of the cover, which S36's Manin-symbol methods do not reach.
+- **To read.** van Geemen §7 (three pages); Schoen 1988 §§2–3.
 
 New sheets are added here as the loop meets them: objects in our coordinates, how they interact, what cannot work
 and why, what works nearby, what is missing, what to read.
@@ -85,6 +112,11 @@ and why, what works nearby, what is missing, what to read.
   Gross–Zagier's normalisation, is the Legendre function `Q_{s−1}` (`[source, P]`, the docstring); Gross–Zagier use it
   for the archimedean height of Heegner points (`[memory]`). S45 worked with the same Laplacian (Epstein zeta,
   `det′Δ`), so stage 8's heights may connect to the systole work.
+
+- **The fibre over the canonical point** (stage 0(b)) `[speculation]`. Schoen's surface is the fibre of an Abel–Jacobi
+  map over one special point (the canonical class), split by a cover. Heegner points are images of special points
+  under an Abel–Jacobi map. Both are "special point plus Abel–Jacobi"; in Schoen's case the cycle is the fibre, in
+  Heegner's it is the image. Whether the parallel goes further is open to us.
 
 ## Stage 0(a): library scan (26 Nov 2026)
 
@@ -128,3 +160,21 @@ returned only `LegendreQ/Basic.lean`; on `AxiomMath`, only a TeX file; no open M
   two-step weight filtration.
 - **Stage 7.** The Frobenius identity for power series over `ZMod p` is probably a short new lemma on top of
   `PowerSeries.expand`; search by statement before writing it.
+
+## Stage 0(b): sources (26 Nov 2026)
+
+The record is `docs/S48-SOURCES.md`; its §6 is the regrading table. In short:
+- **Confirmed** `[P]`: pure spinors and maximal isotropic subspaces; `exp(√−d·Θ)` as the pure spinor of the
+  `K`-structure; `ℓ ⊗ τ(ℓ) ↦ ∧^{2n}W` (Markman, Prop. 1.2.1); the secant sheaf `I_{d+1 translates}(Θ)`, which is what
+  the plan's hand computation found; Buchweitz–Flenner as quoted; Milne's "direct images of Lefschetz classes are
+  Lefschetz" for abelian varieties; Zagier's `b(d) = c(d)` on 37a1 and Gross–Kohnen–Zagier's Theorem C; LMFDB data
+  (Manin constant 1 for 11a1; 389a1).
+- **Corrected.**
+  - The secant sheaf needs `d ≥ 3` in Markman's §1.4. For `ℚ(i)` the plan now takes `d = 4` (five translates).
+  - Schoen's method is an explicit construction on Prym varieties, not what the plan first said. CS1 is rewritten
+    above.
+- **Still `[memory]`**: Carlson's theorem, the Beilinson–Bloch statement, Poincaré's formula, the Gross–Zagier
+  constant, Bertolini–Darmon–Prasanna, Zhang. Each is needed only at its own stage (5, 2, 8, statements), and is to be
+  read there.
+- **Reading method.** Three fetch agents; five PDFs they could not read were converted locally with `pdftotext` and
+  searched (treated as data).
