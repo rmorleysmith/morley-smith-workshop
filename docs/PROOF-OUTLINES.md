@@ -3893,3 +3893,10 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
    `U = b'.toMatrix (Pi.basisFun)`, `V * U = 1`; column `l` of `V` is `u`.
 4. **Corner.** `(VᵀMV)_{ll} = ∑ᵢ V_{il}(MV)_{il} = uᵀ(Mu) = 0`.
 5. **Positive semidefinite, not definite ⇒ singular** (`posDef_iff_det_ne_zero`, `RingHom.map_det`); then stage 1(c).
+
+### S46 stage 2. Siegel's Φ on theta series in every degree (`tau-track/TauTrack/Siegel/SiegelPhiTheta.lean`, 26 Nov 2026)
+
+1. **Degree one at `it`.** `thetaTerm x (it) = e^{−πt‖x₀‖²}` (trace of a `1 × 1` product, `I² = −1`).
+2. **Limit 1.** `1 = ∑_x [x = 0]` (`tsum_ite_eq`); termwise limits `1` (`x = 0`) and `0` (`‖x₀‖ > 0`, `e^{−π max(t,1)‖x₀‖²} → 0`);
+   bound for `t ≥ 1` by the term at `t = 1` (`summable_norm_thetaTerm`); `tendsto_tsum_of_dominated_convergence`.
+3. **Φ.** `Θ(pinch Z t) = Θ(Z)·Θ(i·max(t, 1))` (`siegelTheta_fromBlocks`); `Tendsto.const_mul`; `phi_eq_of_tendsto`.

@@ -30,8 +30,8 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | 1(b) | Holomorphy of `ΦF`; `ΦF` as a `SiegelModularForm` (`Siegel/SiegelPhiNForm.lean`) | done 26 Nov 2026 | see git log |
 | 1(c) | Linear, multiplicative, `Φ(c) = c`; `a_{ΦF}(M) = a_F(diag(M, 0))`; cusp ⇒ `ΦF = 0`; `ΦF = 0` ⇒ cusp given `CornerCompletion` (`Siegel/SiegelPhiNHom.lean`) | done 26 Nov 2026 | see git log |
 | 1(c′) | `CornerCompletion` in every degree; **`ker Φ = cusp forms` unconditionally** (`Siegel/CornerCompletion.lean`) | done 26 Nov 2026 | see git log |
-| 1(d) | Agreement with the degree-two `siegelPhi`; worked example `Φ(thetaE8 2) = thetaE8 1` | | |
-| 2 | Φ on theta series; the cone (Lean) | | |
+| 1(d) | Agreement with the degree-two `siegelPhi` | deferred 26 Nov 2026: needs forms transported along `Fin 2 ≃ Fin 1 ⊕ Fin 1`, which the corpus lacks (see open problems); the worked example `ΦΘ⁽²⁾ = Θ⁽¹⁾` is stage 2's `phi_thetaModularForm` | |
+| 2 | **`ΦΘ_L^{(n+1)} = Θ_L^{(n)}` in every degree**; the cone (`Siegel/SiegelPhiTheta.lean`) | done 26 Nov 2026 | see git log |
 | 3 | The Schottky form as a cusp form (Lean, under S44's degree-3 hypothesis); genus of birth | | |
 | 4 | The Fourier dictionary of the split and the pinch; order of `J` in `Z₁₂` | | |
 | 5 | The minimal class and the four curves (Lean + statements); the ladder effective ⊂ algebraic ⊂ Hodge | | |
@@ -56,10 +56,15 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | **`a_{ΦF}(M) = a_F(diag(M, 0))`** | `coeff_phi` | same | `[Lean]` |
 | Cusp forms are killed by Φ; `ΦF = 0` kills every coefficient with zero corner; **`ker Φ = cusp forms` given `CornerCompletion`** | `phi_eq_zero_of_isCusp`, `coeff_eq_zero_of_phi_eq_zero`, `isCusp_of_phi_eq_zero`, `phi_eq_zero_iff_isCusp` | same | `[Lean]` (conditional on `CornerCompletion n`) |
 | An integral `M` with `det M = 0` kills a column of some unimodular `V`; **`CornerCompletion` in every degree; `ker Φ = cusp forms` with no hypothesis** | `exists_unimodular_col_mem_ker`, `transpose_mul_mul_apply_self`, `cornerCompletion`, `phi_eq_zero_iff_isCusp'` | `tau-track/TauTrack/Siegel/CornerCompletion.lean` | `[Lean]` |
+| `Θ_L(it) → 1`; **`ΦΘ_L^{(n+1)} = Θ_L^{(n)}` in every degree** | `thetaTerm_itPt`, `tendsto_siegelTheta_itPt`, `phi_thetaModularForm` | `tau-track/TauTrack/Siegel/SiegelPhiTheta.lean` | `[Lean]` |
 
 ## Open problems
 
 - (`CornerCompletion`, open at stage 1(c), was proved in stage 1(c′) through the Smith normal form.)
+- **Transport of forms along an index equivalence** `n ≃ m` (`SiegelModularForm.reindex`): not in the corpus. It blocks two
+  things: the agreement of the general Φ with the degree-two `siegelPhi` (stage 1(d)) and the ℕ-indexed inverse limit
+  `lim_g M_*^{(g)}` (stage 2 proves the cone along every tower `n, n ⊕ 1, (n ⊕ 1) ⊕ 1, …` instead). Estimated at about
+  150 lines (holomorphy, the reindexed symplectic group, the automorphy factor); deferred, low priority.
 
 ## Stage 0(a): library scan (26 Nov 2026)
 
@@ -270,3 +275,30 @@ has `det M = 0` (`PosSemidef.posDef_iff_det_ne_zero`). This replaces the degree-
 **Motif.** Boundary row: with stage 1 complete, the exact sequence `0 → S_k^{(n+1)} → M_k^{(n+1)} →Φ M_k^{(n)}` is Lean in
 every degree. Four curves: the vector `u` killed by `M` is a direction in which the Gram matrix of the lattice vectors
 degenerates; Φ is the pinch along it.
+
+## Stage 2: Φ on theta series in every degree, and the cone (26 Nov 2026)
+
+**Definitions.** The *theta series* of a lattice `L` in degree `g` is `Θ_L^{(g)}(Z) = ∑_{x ∈ L^g} e^{πi tr(G(x)Z)}`, `G(x)`
+the Gram matrix of the `g`-tuple `x` (`Siegel/Theta.lean`); for `L` even unimodular of rank `2k` it is a Siegel modular
+form of weight `k` (`thetaModularForm`). A *cone* over a tower of maps `⋯ → A₂ → A₁ → A₀` is a family of maps
+`X → A_g` compatible with the tower.
+
+**Result** `[Lean]`, `Siegel/SiegelPhiTheta.lean`:
+- `tendsto_siegelTheta_itPt`: **`Θ_L(it) → 1`** as `t → ∞`: the term of `v` is `e^{−πt‖v‖²}` (`thetaTerm_itPt`), which
+  tends to `1` for `v = 0` and to `0` otherwise (`L` is positive definite), dominated by its value at `t = 1`.
+- `phi_thetaModularForm`: **`ΦΘ_L^{(n+1)} = Θ_L^{(n)}` in every degree** `n`: by the split,
+  `Θ_L(diag(Z, it)) = Θ_L(Z)·Θ_L(it)` (`siegelTheta_fromBlocks`), and the limit above.
+- **The cone** (statement from the Lean pieces): for every index type `n`, `Φ ∘ Θ^{(n ⊕ 1)} = Θ^{(n)}` on even unimodular
+  lattices, each `Θ^{(n)}` turns orthogonal sums into products (`siegelTheta_orthSum`), and Φ is a homomorphism of
+  graded rings (`phi_mul`, `phi_const`). So the theta maps form a cone over the tower
+  `⋯ → M_*^{(n ⊕ 1 ⊕ 1)} →Φ M_*^{(n ⊕ 1)} →Φ M_*^{(n)}`. The ℕ-indexed inverse limit needs `reindex` (open problems).
+
+**Worked example.** `L = E₈`, degree 2 → 1: `Θ_{E₈}⁽²⁾(diag(τ, it)) = E₄(τ)·Θ_{E₈}(it)`, and
+`Θ_{E₈}(it) = 1 + 240e^{−2πt} + 2160e^{−4πt} + ⋯`, which is `1 + 8.4·10⁻⁴` at `t = 1.5`. So `ΦΘ_{E₈}⁽²⁾ = E₄`.
+
+*Physical reading (an analogy).* In the lattice part of a string amplitude, pinching a handle leaves the lattice
+partition function of the lower genus times the zero-winding sector of the pinched circle, which is `1`.
+
+**Motif.** Boundary row: the split and the pinch combine in one line (`Θ(diag(Z, it)) = Θ(Z)Θ(it)`, then `Θ(it) → 1`).
+"Up to 3 / at 4": with the cone, `J⁽ⁿ⁺¹⁾ = Θ_{E₈⊕E₈} − Θ_{D₁₆⁺}` maps to `J⁽ⁿ⁾` under Φ (stage 3). Four curves: on `E_i × E_i`,
+`Θ⁽²⁾(diag(i, it)) = Θ(i)Θ(it) → Θ(i)`: the pinched factor contributes only its zero-winding sector.
