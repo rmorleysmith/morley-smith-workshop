@@ -4356,3 +4356,22 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
 5. **Cokernel.** The range of multiplication by `m` on `ℤ` is `mℤ`, of index `|m|` (Mathlib).
 6. **Level 11.** TauCeti's `Δ_curve11a2` and `tateLocalIndex_curve11a2_11`, and 5 with `m = 5`.
 
+### S48 stage 11(a). `θ^c/c!` is primitive in `Λ^*ℤ^{2g}` (`tau-track/TauTrack/S48/IntegralClasses.lean`, 26 Nov 2026)
+
+1. **`e_m` by recursion on a list.** `e_0 = 1`, `e_{m+1}([]) = 0`, `e_{m+1}(k :: l) = e_{m+1}(l) + ν_k·e_m(l)`. No
+   commutativity is needed to state it, and ring maps preserve it by induction.
+2. **`(Σ ν_k)^m = m!·e_m`.** For commuting `x, s` with `x² = 0`, `(x + s)^{m+1} = s^{m+1} + (m + 1)·x·s^m` (induction on
+   `m`). Apply it with `x = ν_k`, `s` the sum over the tail; `(m + 1)·m! = (m + 1)!`.
+3. **Contraction of a pair.** `δ ⌟ (x ∧ y ∧ z) = δ(x)·(y ∧ z) − δ(y)·(x ∧ z) + x ∧ y ∧ (δ ⌟ z)`: Mathlib's rule
+   `δ ⌟ (v ∧ w) = δ(v)·w − v ∧ (δ ⌟ w)`, twice.
+4. **A functional that kills the list passes through.** If `δ(a_j) = δ(b_j) = 0` for `j ∈ l` then
+   `δ ⌟ (e_m(l)·z) = e_m(l)·(δ ⌟ z)`: induction on `l` with 3. With `z = 1`: `δ ⌟ e_m(l) = 0`.
+5. **Two contractions lower.** `α_k ⌟ e_{m+1}(k :: l) = α_k ⌟ (ν_k·e_m(l)) = b_k ∧ e_m(l)` by 3 and 4; then
+   `β_k ⌟ (b_k ∧ e_m(l)) = e_m(l)` by Mathlib's rule and 4.
+6. **The functional.** Induction on the list: for `c + 1 ≤ |k :: l|` compose the functional for `(l, c)` with
+   `β_k ⌟ (α_k ⌟ ·)`. Finish with `algebraMapInv`, the degree-zero part.
+7. **Primitive, saturated, `m ∣ c!`.** Apply `φ` to `e_c = m·x`, to `n·x = m·e_c`, and to `c!·e_c = m·x`.
+8. **To the real classes.** `ExteriorAlgebra.lift ℤ` of `v ↦ ι(v)` is a ring map `Λ^*ℤ^{2g} → Λ^*ℝ^{2g}` sending `ν_k`
+   to the axis class. S46's `esymmF` on the set of a list without repetition equals `e_m` of the list (induction,
+   `esymmF_insert`); so S47's `esymmClass g c` is `e_c` of the axis classes, and 1 gives the image. Stage 2 says
+   that image is Hodge at every `Z`.

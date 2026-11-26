@@ -35,7 +35,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 8(c) | **Added 26 Nov 2026 on the owner's word** ("Yes, add it. I think this will augment things"; asked in a fork: Ramanujan, secants and geodesics). **Geodesic periods on `X₀(11)`: the real-quadratic twin of stage 1.** For `D > 0` with 11 split, the closed geodesic of `Q = [11, b, c]`; its period `p(Q) = period of γ_Q ∈ Γ₀(11)`, an integer vector of `Λ_f`; the class sum `P_D`; **`P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)`**. A probe exists and passes for 13 discriminants (`scripts/numerics/geodesic_periods_11a.py`, untracked until this stage records it). To do: the entry (objects and maps first; tandem lines: Heegner point ↔ geodesic, `L′` ↔ `L`, extension ↔ period); grade the sources (Waldspurger, Popa 2006, Shintani, Kohnen; Duke–Imamoḡlu–Tóth 2011; Bruinier–Ono 2010; Lalín–Rodrigue–Rogers 2014, Berndt–Straub 2016: all `[memory]` now); `docs/NUMERICS.md`; then Lean: `period11 γ_Q` for `D = 5` (`γ = [[−2, −1], [11, 5]]`, period `Ω` by the probe) as an explicit lattice vector if S36's symbols reach it, else a construction sheet | (i) recorded 26 Nov 2026: the script is tracked, the law holds to `10⁻¹¹` on 13 discriminants, the sources are graded `[memory]` (entry "Stage 8(c)(i)"). (ii) done 26 Nov 2026: Lean: **the period of the geodesic of `D = 5` is `−5·I₀`** (in the normalisation `2πi∫`: `5L(f, 1) = Ω`); the four cusps `a/5`; **`g(χ)·L(f ⊗ χ, 1) = 25·L(f, 1)`** for the quadratic character mod 5; **the law `(2πi·period)² = L(f, 1)·g(χ)·L(f ⊗ χ, 1)`** (`S48/GeodesicFive.lean`) | see git log |
 | 9 | C2: the Tate parameter as an extension class. Lean: `q = e^{2πiζ}`; **extensions of `ℤ` by `ℤ(1)` are classified by `q`** (`Ext¹(ℤ, ℤ(1)) = ℂ^×`), in the period-map model and on TauCeti's `MixedHodgeStructure`; **the monodromy `1 + N` is the shear by `m`, an isomorphism `E_ζ → E_{ζ+m}` that leaves `q` unchanged**; **on graded pieces `N` is multiplication by `m`, with cokernel of order `|m|`**; at `p = 11` for 11a1: `Δ = −11⁵`, local index 5, cokernel of order 5 (`S48/TateExtension.lean`) | done 26 Nov 2026 | see git log |
 | 10 | B3: `X₀(23)` inside its Jacobian, exactly. Script, integers only: the lattice `H¹(X₀(23), ℤ)` from Manin symbols, with unimodular pairing; the Hecke action, **`T₂² + T₂ − 1 = 0`** (real multiplication by `ℤ[φ]`); **the cusp class has order 11**; **`NS(J₀(23)) = ℤθ ⊕ ℤθ₂`, Gram `[[2, −1], [−1, −2]]`, spanned by the curve and its image under the automorphism `T₂`**; **Picard number exactly 2** (Frobenius at `p = 2, 5, 7`, with Tate's theorem); `#J(𝔽_p) = 11, 11, 44, 44`; an equation checked by point counts (`x0_23_exact.py`) | done 26 Nov 2026 | see git log |
-| 11 | Integral classes in Lean | | |
+| 11 | Integral classes in Lean. (a): **`θ^c/c!` is a primitive vector of `Λ^{2c}(ℤ^{2g})`, for every `g` and `c ≤ g`**: the divided power `e_c` over any commutative ring; `θ^c = c!·e_c`; two contractions act as `∂/∂ν_k`; a linear functional with value 1 on `e_c`; so `e_c = m·x ⟹ m = ±1`, `n·x = m·e_c ⟹ n ∣ m`, and `θ^c = m·x ⟹ m ∣ c!`; **the ring map `Λ^*ℤ^{2g} → Λ^*ℝ^{2g}` carries `e_c` to S47's class, Hodge at every `Z ∈ ℍ_g`** (`S48/IntegralClasses.lean`). (b): S43's gap 64 as an index of lattices: open | (a) done 26 Nov 2026 | see git log |
 | 12 | BSD for 11a1, conditional, against TauCeti's statement | | |
 | 13 | D4 and the `(p, p)` comparison | | |
 | 14 | The package | | |
@@ -51,7 +51,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 5 | `η(z)²η(11z)² ≡ Δ (mod 11)` | `[Lean]` (stage 7(a)): the series identity over `𝔽₁₁` and `τ(n) ≡ a_n (mod 11)` | `[Lean]` | 7 | done |
 | 6 | Points as extensions | `[Lean]`: the period-map model with integral isomorphisms (5(a)); the mixed Hodge structure on TauCeti's `MixedHodgeStructure`, with the two classifications matched (5(b)). `[memory]`: Carlson's general theorem; not computed: the `Ext¹` group of the category | `[Lean]` | 5 | done |
 | 7 | The Clifford module; Markman at `n = 1` | the module and the first pure spinors: `[Lean]` (stage 3(b)); the spinor square at `n = 1, 2, 3`: `[script]`, exact (stage 6(a)); the annihilator of `exp(ω)`, the `K`-structure and `Ωⁿ = n!·Λ^{2n}W` for every `n`: `[Lean]` (stage 6(b)); `E_i⁴` against S43: `[script]`, exact (stage 6(c)) | `[Lean]` | 3(b), 6 | done; the spinor square stays `[script]`, `n ≤ 3` |
-| 8 | `θ^c/c!` primitive; S43's gap 64 | `[script]` | `[Lean]` | 11 | |
+| 8 | `θ^c/c!` primitive; S43's gap 64 | primitivity: `[Lean]`, every `g` and `c ≤ g` (stage 11(a)); the gap 64: the Gram matrices `[Lean]` (S43, S47), the index `[script]` | `[Lean]` | 11 | (a) done; (b) open |
 | 9 | Gross–Zagier, Gross–Kohnen–Zagier numerically | Gross–Zagier on four points: `[script]`, 25 digits (stage 8(a)); the theorem `[memory]`. Gross–Kohnen–Zagier on 37a1: the multiples `b(d)`, the Hecke relation and the `L`-values `[script]` (stage 8(b)); Zagier's theorem `b(d) = c(d)` `[source, P, OCR]`; `g` not built | `[script]` | 8 | (a), (b) done |
 | 10 | BSD for 11a1, conditional | pieces `[Lean]` | `[Lean]`, conditional | 12 | |
 | 11 | `X₀(23) ⊂ J₀(23)`, exact | `[script]`, numerical | `[script]`, exact | 10 | done |
@@ -63,6 +63,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **`θ^c/c!` is primitive in `Λ^*ℤ^{2g}`**: `e_m(ν)` of a list of classes in any ring, preserved by ring maps; `(x + s)^{m+1} = s^{m+1} + (m + 1)·x·s^m` for commuting `x, s`, `x² = 0`; **`(Σ ν_k)^m = m!·e_m(ν)`**; `δ ⌟ (x ∧ y ∧ z) = δ(x)·(y ∧ z) − δ(y)·(x ∧ z) + x ∧ y ∧ (δ ⌟ z)`; a functional killing the `a_j, b_j` of the list passes through `e_m` and kills it; **`β_k ⌟ (α_k ⌟ e_{m+1}(k :: l)) = e_m(l)`**; **a linear functional with value 1 on `e_c`, `c ≤ \|l\|`**; **`e_c = m·x ⟹ m` a unit**; **`n·x = m·e_c ⟹ n ∣ m`**; **`θ^c = m·x ⟹ m ∣ c!`**; over `ℤ` on `ℤ^{Fin g ⊕ Fin g}`: `θ^c = c!·e_c`, `m = ±1`, saturation, `m ∣ c!`; `esymmF` of a list's set is `e_m` of the list; S47's `esymmClass g c` is `e_c` of the axis classes; **the ring map `Λ^*ℤ^{2g} → Λ^*ℝ^{2g}` sends `e_c` to `esymmClass g c`**; **`e_c` is Hodge at every `Z ∈ ℍ_g`** | `divPowL`, `divPowL_zero`, `divPowL_nil_succ`, `divPowL_cons_succ`, `map_divPowL`, `add_pow_succ_of_mul_self_eq_zero`, `sum_pow_eq_factorial_smul_divPowL`, `pairClass`, `pairClass_mul_self`, `pairClass_commute`, `contractLeft_pair_mul`, `DualFrame`, `contractLeft_divPowL_mul`, `contractLeft_divPowL`, `lower_divPowL`, `exists_linearMap_divPowL_eq_one`, `exists_dual_divPowL_eq_one`, `isUnit_of_divPowL_eq_smul`, `dvd_of_smul_eq_smul_divPowL`, `dvd_factorial_of_sum_pow_eq_smul`, `stdA`, `stdB`, `dualFrame_std`, `latticeTheta`, `latticeDivPow`, `latticeTheta_eq`, `latticeTheta_pow`, `latticeDivPow_primitive`, `latticeDivPow_saturated`, `dvd_factorial_of_latticeTheta_pow`, `esymmF_toFinset_eq_divPowL`, `esymmClass_eq_divPowL`, `latticeToRealLin`, `latticeToReal`, `latticeToReal_ι`, `latticeToReal_pairClass`, `latticeToReal_divPow`, `latticeDivPow_hodge` | `tau-track/TauTrack/S48/IntegralClasses.lean` | `[Lean]`, the first part over any commutative ring (uses stage 6(b)'s `wedgePair_commute`, `wedgePair_mul_self`; S46's `esymmF`; S47's `esymmClass`; stage 2's `esymmClass_mem_siegel`) |
 | **`X₀(23)` inside `J₀(23)`, exactly**: `M*` of rank 5, `δ ∈ M*` in the radical of `P`; **`P/6` integral and unimodular on `H¹ = M*/ℤδ`**; Merel's `T_p` preserve `M*`, `T_pδ = (p + 1)δ`, commute, self-adjoint (`p = 2, 3, 5, 7`); on `S₂ = ⟨η(z)²η(23z)², η(z)η(23z)θ_Q⟩`: `x² + x − 1`, `x² − 5`, `x² + 2x − 4`, `x² − 2x − 4`; **the same polynomials annihilate `T_p` on `H¹`**; **`(T₂² + T₂ − 1)v = n_vδ`, `n_δ = 11`, the others of gcd 1: the cusp class has order 11**; **`θ·θ = 2`, `θ·θ_p = t_p`, `θ_p·θ_p = 2n_p`; Gram of `(θ, θ₂)` is `[[2, −1], [−1, −2]]`, determinant `−5`**; **`θ(T₂·, T₂·) = θ − θ₂`; the curve and its image under `T₂`: `[[2, 3], [3, 2]]`**; the Frobenius quartics irreducible; **`s_m(a_p) ∉ ℚ` for `m ≤ 30`, `p = 2, 5, 7`** (Picard number 2, with Tate's theorem); `Nm(p + 1 − a_p) = P_p(1) = 11, 11, 44, 44`; `τ(n) ≡ c(n) (mod 23)`, `n ≤ 400`; `y² = (x³ − x + 1)(x³ − 8x² + 3x − 7)` has `p + 1 − t_p` points at ten primes | asserts A–J | `scripts/numerics/x0_23_exact.py` | `[script]`, exact (standard library, 0.1 s) |
 | **The Tate parameter as an extension class**: `tateParam ζ = e^{2πiζ} ≠ 0`; `q(ζ) = q(ζ′)` iff `ζ′ − ζ ∈ ℤ`; every `q ≠ 0` occurs; `q(ζ + m) = q(ζ)`; **`E_ζ ≅ E_{ζ′}` iff `q(ζ) = q(ζ′)`** (period map `k ↦ k` of `ℤ(1)`); `tateExtension ζ`, a mixed Hodge structure on `ℤ × ℤ` with weights `−2`, `0`; **an integral shear respects its Hodge filtrations iff the parameters agree**; `N_m(h, n) = (m·n, 0)`, `N² = 0`; **the shear by `m` is `1 + N_m`**; the shear by `μ` is an isomorphism `E_z → E_{z + p(μ)}`; **the monodromy is an isomorphism `E_ζ → E_{ζ+m}`**; `N_m` on graded pieces is multiplication by `m`, its range is `mℤ`, **of index `|m|`**; **11a1 at 11: `Δ = −11⁵`, local index 5, cokernel of order 5** | `tateParam`, `tateParam_ne_zero`, `tateParam_eq_iff`, `exists_tateParam_eq`, `tateParam_add_int`, `exists_isExtIso_tate_iff`, `mem_tateMHS_WC`, `tateExtension`, `tateExtension_shear_iff`, `monoN`, `monoN_apply`, `monoN_monoN`, `shear_eq_add_monoN`, `isExtIso_shear`, `monodromy_isExtIso`, `grN`, `monoN_eq_grN`, `range_grN`, `index_range_grN`, `level11_three_fives` | `tau-track/TauTrack/S48/TateExtension.lean` | `[Lean]` (uses stage 5's `exists_isExtIso_iff`, `extension`, `shearC_map_F_iff`; TauCeti's `Δ_curve11a2`, `tateLocalIndex_curve11a2_11`) |
 | **The closed geodesic of discriminant 5 on `X₀(11)`, in Lean**: `γ = (−2 −1; 11 5) ∈ Γ₀(11)`; it preserves `11x² + 7xy + y²`; its fixed points are the roots, `(22z + 7)² = 5`; `γ₀·γ₀⁻¹ = 1` with `γ₀⁻¹ = (2 −1; −11 6)`; **`period11 γ = −5·I₀`**, a vector of the period lattice; **`2πi·period11 γ = 5·L(f, 1)`**; `∫₀^{1/5} f = −5I₀`, `∫₀^{2/5} f = 10I₀ + w`, `∫₀^{3/5} f = 5I₀ − w`, `∫₀^{4/5} f = −5I₀`; a character mod 5 with `ψ(2) = −1` is non-trivial and primitive; **`Σ_a ψ(a)∫₀^{a/5} f = −25·I₀`**; **`g(ψ)·L(f ⊗ ψ⁻¹, 1) = 2πi·(−25I₀) = 25·L(f, 1)`**; **`(2πi·period11 γ)² = L(f, 1)·g(ψ)·L(f ⊗ ψ⁻¹, 1)`** | `geodesicFive`, `geodesicFive_mem`, `geodesicFive_form`, `geodesicFive_fixed`, `geodesicFive_roots`, `gamma0ElevenInv`, `gamma0Eleven_mul_inv`, `period11_geodesicFive`, `period11_geodesicFive_mem`, `two_pi_I_mul_period11_geodesicFive`, `cuspIntegral_zero_one_fifth`, `cuspIntegral_zero_one_half`, `cuspIntegral_zero_two_fifths`, `cuspIntegral_zero_three_fifths`, `cuspIntegral_zero_four_fifths`, `ne_one_of_apply_two`, `isPrimitive_five_of_ne_one`, `sum_cuspIntegral_five`, `gaussSum_mul_twistL_five`, `gaussSum_mul_twistL_five_eq_L`, `geodesicFive_law` | `tau-track/TauTrack/S48/GeodesicFive.lean` | `[Lean]` (uses S36: `period11`, `x_values`, `sym_eq_of_dvd_sub`, `gaussSum_mul_twistL_eq`, `five_mul_cuspIntegral`) |
@@ -91,6 +92,20 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | **Heegner points on 11a1, probe**: periods of seven elements of `Γ₀(11)` in `ℤΩ + ℤω₂` (`Ω = 5L(f, 1)`); `z = Ω/5 ↦ (16, −61)`; `φ(τ_D)` for `D = −7, −8, −19` equals `((1 − √−7)/2, −2 − 2√−7)`, `(−3 + √−2, 3 + 3√−2)`, `(−7 + 2√−19, 37 + 2√−19)` to 60 digits; each on the curve exactly | asserts A–D | `scripts/numerics/heegner_points_11a.py` | `[script]` (mpmath; the on-curve check exact) |
 
 ## Open problems
+
+- **Stage 11(a): what the Lean statement leaves out.**
+  - It is stated in the whole exterior algebra. That `e_c` lies in the graded piece `Λ^{2c}` is not proved (primitive
+    in the algebra implies primitive in the piece, so nothing is lost for the result).
+  - That on a very general principally polarised abelian variety the rational Hodge classes are `ℚθ^c` (Mattuck,
+    `[memory]`; `[script]` in `integral_wall.py`). With it, `latticeDivPow_saturated` says the integral Hodge classes
+    are `ℤ·θ^c/c!`.
+  - Whether the primitive class is algebraic is wall W4, untouched: yes on Jacobians (Poincaré's formula, a named
+    input of stage 2); for a very general variety of dimension `≥ 4` and `2 ≤ c ≤ g − 1` it is claimed not
+    (Engel–de Gaay Fortman–Schreieder, unrefereed).
+  - `exp(θ) = Σ_c e_c` (the pure spinor of stage 6(b) is the sum of the divided powers) is `[hand]`.
+  - **Stage 11(b), open**: S43's gap 64 as the index of `NS ⊕ T` in `Λ²ℤ⁴`.
+- **Stage 6(d), open** (added in a fork on the owner's word; found unstarted on 26 Nov 2026 at stage 11): the Weil
+  classes of `X × X̂` are Hodge for every `Z`. To be done before the package.
 
 - **Stage 10: what the script takes on trust, and what it does not reach.**
   - That `P/6` is the cup product of `H¹(X₀(23), ℤ)`. The script proves it integral and unimodular; S36 proves the
@@ -1796,3 +1811,84 @@ lattice `H¹ ≅ ℤ[φ]²` it is two copies of that map (`[hand]`). Quantised c
 - *The landscape.* `f₁ = η(z)²η(23z)²` is the sibling of the level-11 form. `Δ ≡ η(z)η(23z) (mod 23)`, so `τ(p)` mod 23
   is read from a form of weight one. The Eisenstein primes so far: 691 at level 1 and weight 12; 5 at level 11; 11 at
   level 23.
+
+## Stage 11(a): `θ^c/c!` is a primitive vector of the lattice `Λ^{2c}(ℤ^{2g})` (26 Nov 2026)
+
+**Search first.**
+- Ours: S46 `esymmF`, `pow_sum_eq_factorial_mul_esymm` (commutative rings); S47 `esymmClass`, `esymmF_mul_esymmF`,
+  `curve_closure` (all in `Λ^*ℝ^{2g}`); stage 2 `esymmClass_mem_siegel`; stage 6(b) `wedgePair_commute`,
+  `wedgePair_mul_self`; S43 `ShiodaInose.lean` (an integral `Λ²ℤ⁴` as `ℤ⁶`, for stage 11(b)).
+- Mathlib: `CliffordAlgebra.contractLeft`, `contractLeft_ι_mul`, `ExteriorAlgebra.algebraMapInv`, `lift`;
+  `Module.Basis.exteriorPower` (a basis of `Λⁿ` indexed by subsets, needing an order on the index set; not used:
+  the contraction argument needs no ordering); `AddSubgroup.index_eq_natAbs_det` (for 11(b)).
+- TauCeti: nothing on primitive vectors of exterior powers.
+
+**Objects.**
+- The lattice `Λ = H₁(A, ℤ) = ℤ^{2g}` of a principally polarised abelian variety, with a symplectic basis
+  `a₁, b₁, …, a_g, b_g`.
+- The **integral exterior algebra** `Λ^*Λ` over `ℤ`. It is a free abelian group, and there is no division in it. S47
+  and stage 2 worked in `Λ^*ℝ^{2g}`, where every non-zero class is a multiple of every other on its line.
+  - Read on `H₁`, it is the homology ring `H_*(A, ℤ)` with the Pontryagin product; the class below is then the curve
+    class `γ` of stage 2, and `γ^c/c!` is the class of `W_c` on a Jacobian.
+  - Read on the dual lattice `H¹`, it is the cohomology ring with the cup product, and the class is the
+    polarisation `θ`. The algebra is the same; Poincaré duality exchanges degree `c` with `g − c`. The entry writes `θ`.
+- The pair classes `ν_k = a_k ∧ b_k`. They commute and have square zero. `θ = Σ ν_k`.
+- The **divided power** `e_c = Σ_{|S| = c} ∏_{k ∈ S} ν_k`. It satisfies `θ^c = c!·e_c`, so `e_c = θ^c/c!`, and it has
+  integer coefficients.
+- A vector `v` of a lattice is **primitive** if `v = m·x` with `x` in the lattice forces `m = ±1`.
+- The coordinate functionals `α_k, β_k` dual to `a_k, b_k`.
+- The **contraction** (interior product) `δ ⌟ ·` by a functional `δ`: the map of degree `−1` with
+  `δ ⌟ (v ∧ x) = δ(v)·x − v ∧ (δ ⌟ x)`.
+
+**Maps.**
+- `D_k = β_k ⌟ (α_k ⌟ ·)`, of degree `−2`.
+- `φ = (degree 0 part) ∘ D_{k_c} ∘ ⋯ ∘ D_{k_1}`: a linear functional on the exterior algebra. It reads the coefficient
+  of `ν_{k_1} ⋯ ν_{k_c}`.
+- `Λ^*ℤ^{2g} → Λ^*ℝ^{2g}`, the ring homomorphism that sends a lattice vector to itself.
+
+**Result** `[Lean]`, `tau-track/TauTrack/S48/IntegralClasses.lean` (standard axioms, no `sorry`). The first part holds
+over any commutative ring `R`, for vectors `a_k, b_k` with dual functionals (`DualFrame`).
+- `sum_pow_eq_factorial_smul_divPowL`: **`(Σ ν_k)^m = m!·e_m`**, for commuting classes of square zero in any ring.
+- `lower_divPowL`: **`D_k e_{m+1}(k :: l) = e_m(l)`**: `D_k` acts on these classes as `∂/∂ν_k`.
+- `exists_dual_divPowL_eq_one`: **for `c ≤ g` there is a linear functional `φ` with `φ(e_c) = 1`.**
+- `isUnit_of_divPowL_eq_smul`: **`e_c` is primitive.** Over `ℤ` (`latticeDivPow_primitive`): `e_c = m·x ⟹ m = ±1`.
+- `latticeDivPow_saturated`: if `n·x = m·e_c` with `x` integral then `n ∣ m`. The rational line through `θ^c` meets
+  the lattice in `ℤ·θ^c/c!`.
+- `dvd_factorial_of_latticeTheta_pow`: **if `θ^c = m·x` then `m ∣ c!`.** `θ^c` is divisible by `c!` and by nothing more.
+- `latticeToReal_divPow`: the ring map to `Λ^*ℝ^{2g}` sends `e_c` to S47's `esymmClass g c`.
+- `latticeDivPow_hodge`: so **`θ^c/c!` is an integral Hodge class at every `Z ∈ ℍ_g`** (stage 2), and it is primitive.
+
+**Worked example** (`g = 3`, `c = 2`).
+- `e₂ = ν₁ν₂ + ν₁ν₃ + ν₂ν₃` and `θ² = 2e₂`.
+- `D₁e₂ = ν₂ + ν₃` (the terms containing `ν₁`, with `ν₁` removed). `D₂(ν₂ + ν₃) = 1`. So `φ = D₂ ∘ D₁` has `φ(e₂) = 1`.
+- If `e₂ = m·x` then `1 = m·φ(x)`, so `m = ±1`. If `θ² = m·x` then `2 = m·φ(x)`, so `m ∣ 2`: `θ²` is divisible by 2 and
+  not by 4.
+- In the top degree, `e₃ = ν₁ν₂ν₃` is the class of a point, and `θ³ = 6e₃`: the degree of `θ³` is `3! = 6`.
+
+**What it means.**
+1. Wall W4 listed primitivity of `θ^c/c!` as `[script]`, because our classes lived over `ℝ`. It is now `[Lean]`, in
+   every dimension, with the lattice and the real classes joined by a ring map.
+2. With Mattuck's theorem (`[memory]`) the integral Hodge classes of a very general principally polarised abelian
+   variety are exactly `ℤ·θ^c/c!` in each degree. The integral Hodge question for such a variety is one question
+   per degree: is this primitive vector algebraic?
+3. S47's `curve_closure` produced `gcd(c!, m^k k!)·e_k` from a curve of class `m·γ`. That gcd is an index in the
+   lattice `ℤ·e_k`, and it now means what it says: the number of the smallest algebraic multiple found, of a vector
+   that cannot be divided.
+4. `Σ_c e_c = ∏(1 + ν_k) = exp(θ)`, the pure spinor of stage 6(b) (`[hand]`). Each component of that spinor is a
+   primitive integral class.
+
+**Physical reading (an analogy).** Integral classes are the allowed values of a quantised flux, and a primitive
+class is one flux quantum in its direction. For a line bundle with first Chern class `θ` the Chern character is
+`exp(θ)`, whose components `θ^c/c!` are the charges of a brane wrapping the whole torus (`[memory]`): the `1/c!` does
+not make them fractional, which is the statement `θ^c = c!·e_c`. `docs/PHYSICS-LINKS.md`, A11.
+
+**The tandem line.**
+- *Twin (BSD).* A primitive vector is the lattice form of a generator of `E(ℚ)`. On 37a1 the Heegner construction
+  gave `b(d)·P₀` with `P₀` the generator (stage 8(b)); here the construction `θ^c` gives `c!·e_c`. In both the
+  natural construction lands on a multiple, and the question is whether the generator itself is reached.
+- *Special point and transport.* No special point: these are the classes that are Hodge at every `Z`. The transport
+  is the Deligne circle of `Z` acting on `Λ^*ℝ^{2g}`, which fixes the image of `e_c`.
+- *Four curves, Heegner points, the split.* On `E_i × E_i`, `ν₁, ν₂` are the classes of `E × 0` and `0 × E`, `e₁ = θ`
+  is their sum and `e₂` is the class of a point. `θ` and its divided powers are sums over the blocks: they are on
+  the theta side of the split and contain no cross term.
+- *The landscape.* `exp(θ)` is the pure spinor behind Markman's sheaves (stage 6); the level-11 form does not enter.
