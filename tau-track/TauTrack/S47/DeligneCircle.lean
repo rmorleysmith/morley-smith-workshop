@@ -16,8 +16,10 @@ description of Hodge classes as the invariants of the circle, the Deligne torus 
 with the type decomposition is `[source, S]` and is not formalised here).
 
 * `hodgeSubalgebra J`: **the Hodge classes**, the elements of `ExteriorAlgebra ℝ V` fixed by `map (h(θ))` for every `θ`.
-  Each `map (h(θ))` is an algebra homomorphism, so the fixed points form a subalgebra: **the cup (wedge) product of
-  Hodge classes is a Hodge class** (`Subalgebra.mul_mem`), with no Leibniz rule to prove.
+  Each `map (h(θ))` is an algebra homomorphism, so the fixed points form a subalgebra: **the wedge product of Hodge
+  classes is a Hodge class** (`Subalgebra.mul_mem`), with no Leibniz rule to prove. On homology `Λ^*V` the wedge product
+  is the Pontryagin product (the class of the sum of two cycles under the group law); on cohomology `Λ^*V^*` it is the
+  cup product, and the same statements hold there with the transposed `J`.
 * `planeClass_mem`: **a complex line gives a Hodge class**: for `J² = −1`, `u ∧ Ju` is fixed, because
   `(cu + sJu) ∧ (cJu − su) = (c² + s²)·u ∧ Ju`.
 * `subtorusClass`, `subtorusClass_mem`: for `u₁, …, u_d`, the class `(u₁ ∧ Ju₁) ∧ ⋯ ∧ (u_d ∧ Ju_d)`, the homology class
@@ -57,7 +59,8 @@ theorem mem_hodgeSubalgebra {J : V →ₗ[ℝ] V} {x : ExteriorAlgebra ℝ V} :
     x ∈ hodgeSubalgebra J ↔ ∀ θ : ℝ, ExteriorAlgebra.map (deligneCircle J θ) x = x :=
   Iff.rfl
 
-/-- **The cup product of Hodge classes is a Hodge class.** -/
+/-- **The wedge product of Hodge classes is a Hodge class** (Pontryagin product on homology, cup product on
+cohomology). -/
 theorem mul_mem_hodgeSubalgebra {J : V →ₗ[ℝ] V} {x y : ExteriorAlgebra ℝ V} (hx : x ∈ hodgeSubalgebra J)
     (hy : y ∈ hodgeSubalgebra J) : x * y ∈ hodgeSubalgebra J :=
   Subalgebra.mul_mem _ hx hy

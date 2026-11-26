@@ -3986,3 +3986,13 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
 3. **A subtorus.** A list product of plane classes (`Subalgebra.list_prod_mem`).
 4. **Four curves.** `J = Matrix.J (Fin 2) ℝ` (`J_squared`); `Je₁ = e₃`, `Je₂ = e₄`, `Je₄ = −e₂` by evaluation; each curve is
    `u ∧ Ju` for `u = e₁, e₂, e₁ + e₂, e₁ + e₄`.
+
+### S47 stage 3(a). Classes of abelian subvarieties (`tau-track/TauTrack/S47/Subvarieties.lean`, 26 Nov 2026)
+
+1. **Images.** Induction on the list: `map f (ι u · ι J_Au · rest) = ι fu · ι f(J_Au) · map f rest`, and `f(J_Au) = J_B(fu)`.
+2. **Graphs.** `(J_A × J_B)(u, φu) = (J_Au, J_Bφu) = (J_Au, φJ_Au)`; `(J_A × J_B)² = −1` componentwise; then
+   `subtorusClass_mem`.
+3. **Sums.** `List.map_append`, `List.prod_append`.
+4. **`AbCycles ⊆ Hodge`.** `Algebra.adjoin_le` with `subtorusClass_mem` on the generators.
+5. **Axis curves.** `Matrix.J` sends `e_{inl k}` to `e_{inr k}` (evaluation); `ν_k ∧ ν_k = a b a b = a(ba)b = −a a b b = 0`
+   (`ι_add_mul_swap`, `ι_sq_zero`); `x y z = z x y` for three vectors (two anticommutations), so even products commute.
