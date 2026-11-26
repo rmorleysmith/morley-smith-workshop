@@ -39,7 +39,8 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 5(d) | `[script]` (`artin_tate_products.py`): for `E × E` over `𝔽_p` the pole at `s = 1` has order exactly 4 and leading coefficient `(4p − a²)/p`; `4p − a² = n²·|disc End|` with `n = [End_{𝔽_p}(E) : ℤ[π]]` computed by a torsion test; so the Artin–Tate formula reads **`#Br(E × E) = n²`**: `4, 4, 16, 4, 36` for `E_i` at `5, 13, 17, 29, 37`, and `1` for 11a1 at seven primes. The same surface is a **rank-2 rung of the point ladder over a function field**: `E` over `𝔽_p(E)` has the points `1` and `(π − m)/n`, and its `Ш` is this `Br`. Sources filed (`docs/S51-SOURCES.md` §6): the formula is Tate's (C), a theorem for these surfaces; `#Br(E × E) = (End : ℤ[F])²` and `(n₁ − n₂)²` for non-isogenous curves are **Milne's corollary (1968)**, `[source, P]` | done 26 Nov 2026 | see git log |
 | 6 | E2, E3 `[Lean]` (`TauTrack/S51/EtaQuotientPrime.lean`), from TauCeti's criterion: **`(η(τ)/η(Nτ))^r` is invariant under `Γ₀(N)` for even `r` with `24 ∣ r(N − 1)`**, so `(η(τ)/η(Nτ))^{r_N}` and `Δ(τ)/Δ(Nτ)` are, for every `N > 1`; no zero on the upper half-plane; orders at the cusps **`−n_N` at `∞` and `n_N` at `0`** (width `N`), so at a prime the divisor is `n_p((0) − (∞))`; S48's `etaQuot11_smul` is an instance. CS-E closed | done 26 Nov 2026 | see git log |
 | 7 | E4 `[script]` (`eisenstein_split.py`, exact, 13 s): Manin symbols at 11, 23, 37, 389 (genus 1, 2, 2, 32). **The Eisenstein vector of the symbols has denominator exactly `n_p` = 5, 11, 3, 97**, the order of `(0) − (∞)` in the Jacobian. `det(3 − T₂)` on the cusp forms is divisible by `n_p`; the curve's factor `3 − a₂` is 5 at 11a1 and 3 at 37b1 (the Eisenstein curves), and 5 at 37a1 and 389a1, a unit modulo 3 and 97: **the rungs of positive rank are off the Eisenstein part**. **`L(E, 1)/Ω` = 1/5, 0, 1/3, 0 for 11a1, 37a1, 37b1, 389a1, as rational numbers**; at 389 the zero is not forced by the sign. The Dedekind–Rademacher homomorphism `Φ_N` of the eta quotient by Dedekind sums (integral, additive, `∓n_N` at the two cusps, equal to the logarithm of the product). **Two Eisenstein classes modulo `n_p`**: `Φ_N` on the closed symbols (odd, `T_q = q + 1`) and the discrete logarithm (even, `T_q v = (q + 1)v + (q − 1)·log q·δ`); the Eisenstein curve carries both | done 26 Nov 2026 | see git log |
-| 8 | R2: `r ≤ rank` for 37a1, 389a1, 5077a1 | | |
+| 8(a) | R2 `[Lean]` (`TauTrack/S51/RankLower.lean`, `Rank389.lean`). General: **a relation among integral points of a curve over `ℤ` holds modulo every prime `p ∤ Δ`** (`sum_zsmul_some_zmod_eq_zero`); a parity functional from a point of order 2 (`even_sum_mul_of_sum_zsmul_eq_zero`); descent (`linearIndependent_of_forall_even`); torsion-free from two point counts (`torsion_eq_bot_of_coprime`). **389a1: `E(ℚ)` is torsion-free** (`#E(𝔽₂) = 5`, `#E(𝔽₇) = 13`), **`(0, 0)` and `(−1, 1)` are independent, and `2 ≤ rank E(ℚ)`** (`two_le_finrank_point_curve389a1`); certificates modulo 3 and 17 (`rank_lower_certificates.py`). Rank ≥ 1 for 37a1 is TauCeti's `finrank_point_curve37a1_pos` | done 26 Nov 2026 | see git log |
+| 8(b) | R2: `3 ≤ rank` for 5077a1 (certificates modulo 5, 11, 13 found); torsion-free for 37a1 and 5077a1 | | |
 | 9 | R3: exact ranks, or a construction sheet | | |
 | 10 | T2: codimension 2 on `Eⁿ` | | |
 | 11 | R4: `w = −1 ⇒ L(f, 1) = 0` at every level, from TauCeti's Fricke functional equation; the analytic half for 37a1 | | |
@@ -60,7 +61,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 5 | `ρ(E × E′) = 2 + rank Hom`; the ladder `ρ = 2, 3, 4` | T1 | `[Lean]` | 5 | 5(a) done: the rank formula, the integral statement, the ladder; 5(b) done: the intersection form and the Gram determinants; 5(c) done: `ρ = 4` iff `τ` quadratic, conjugation; 5(d) done: the leading coefficient over `𝔽_p` |
 | 6 | `Δ(z)/Δ(Nz)` on `Γ₀(N)`; the roots at 23, 37 | E2, E3 | `[Lean]` | 6 | done, at every `N > 1` |
 | 7 | The split of `S₂(Γ₀(p))`; exact `L(E, 1)/Ω` by modular symbols | E4 | `[script]` | 7 | done, at 11, 23, 37, 389; with the Dedekind–Rademacher homomorphism and the two Eisenstein classes modulo `n_p` |
-| 8 | `r ≤ rank` for 37a1, 389a1, 5077a1 | R2 | `[Lean]` | 8 | |
+| 8 | `r ≤ rank` for 37a1, 389a1, 5077a1 | R2 | `[Lean]` | 8 | 8(a) done: the general lemmas, and `2 ≤ rank` with trivial torsion for 389a1 (37a1 is TauCeti's); 8(b): 5077a1 |
 | 9 | Exact ranks by 2-descent | R3 | `[Lean]` | 9 | |
 | 10 | Codimension 2 on `Eⁿ` | T2 | `[script]`, `[Lean]` | 10 | |
 | 11 | The functional equation at level `N`; the analytic half for 37a1 | R4 | `[Lean]` | 11 | |
@@ -71,6 +72,13 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 ## Components (filled as they are proved)
 
+- **Rank lower bounds by reduction** (stage 8(a), `[Lean]`, `TauTrack/S51/RankLower.lean`):
+  `even_sum_mul_of_sum_zsmul_eq_zero`, `linearIndependent_of_forall_even`, `sum_zsmul_eq_zero_of_mapAlong`,
+  `sum_zsmul_some_zmod_eq_zero`, `torsion_eq_bot_of_coprime`, `two_nsmul_eq_zero_of_torsion_eq_bot`. In
+  `Rank389.lean`: `curve389a1`, `equation_curve389a1_iff`, `Δ_curve389a1`, `points389`,
+  `card_point_curve389a1_zmod_two`, `card_point_curve389a1_zmod_seven`, `torsion_curve389a1_eq_bot`,
+  `even_of_sum_zsmul_points389_eq_zero`, `linearIndependent_points389`, `two_le_finrank_point_curve389a1`. The
+  search for certificates: `scripts/numerics/rank_lower_certificates.py`. For stages 8(b), 9, 12.
 - **Modular symbols at a prime level** (stage 7, `[script]`, `eisenstein_split.py`): `level(N, curves)` (the Manin
   symbols on `P¹(𝔽_N)`, a `ℤ`-basis of `M*`, `δ`, `T₂`, `T₃`, `ι`, the Eisenstein functional, the eigenvectors
   `φ⁺`, `φ⁻` of a curve), `charpoly` (Faddeev–LeVerrier in integers), `polysqrt`; `ded` (Dedekind sums by
@@ -283,7 +291,7 @@ scope (with the reason). No row stays blank.
 | Stage 3: conjugation acts on the four curves by `Γ_i ↦ 2h + 2v − Γ_i` | `NS(E_i × E_i) = 1³ ⊕ χ_{−4}` as a Galois module, so `L(NS, s) = ζ(s)³·L(χ_{−4}, s)`: an Artin `L`-function of S42's kind counts the cycles field by field | pursued: `[script]` in stage 3, `[Lean]` in 5(c) (`conjClass_classGraphI`, `finrank_fixedHodge`, `fixedHodge_eq_span`) | stage 3; 5(c) |
 | Stage 3: the means converge like `1/√π(X)` | they are statistical shadows of the pole. An exact statement needs the `L`-function itself (S41's pole counts), not a mean | out of scope: S41 has the pole orders in Lean for `ζ` and Dirichlet factors; `L(E ⊗ E′, s)` for two modular curves is not in any library (scan 0(a)) | — |
 | Stage 3: the kernel of 11a3 → 11a1 is the rational 5-torsion `⟨(0, 0)⟩` | the fives of level 11 again (S48: three fives); on `X₁(11) → X₀(11)` the kernel should be cuspidal (`[memory]`) | pursued on `X₀(11)`: the class of `(0) − (∞)` has order exactly 5 (`eisenstein_split.py`, C) and `#E(ℚ)_tors = 5` (S48, `[Lean]`), so the rational torsion of 11a1 is the cuspidal group. On `X₁(11)` = 11a3, that `⟨(0, 0)⟩` is the group of rational cusps stays `[memory]`; `(0, 0)` has order 5 (F) | stage 7 |
-| Stage 2: each basis is saturated | with `rank E(ℚ) = r` it is a basis of `E(ℚ)`; the rank is the missing half (lower bound by independence, upper bound by descent) | later stage | 8, 9 |
+| Stage 2: each basis is saturated | with `rank E(ℚ) = r` it is a basis of `E(ℚ)`; the rank is the missing half (lower bound by independence, upper bound by descent) | lower bound: pursued for 389a1 (`linearIndependent_points389`, `[Lean]`, stage 8(a)), 37a1 is TauCeti's, 5077a1 in 8(b). The basis of stage 2 was `(−1, 1), (0, 0)`: the same two points. Upper bound: stage 9 | stage 8(a); 8(b), 9 |
 | Stage 2: for `|Δ| = N` prime the height is `h` plus a real series | explicit bounds `m/3 ≤ ĥ − h ≤ M/3` on each curve: a point with `h > −m/3` is not torsion. Compare with TauCeti's proof that `(0, 0)` on 37a1 has infinite order | later stage | 8 |
 | Stage 2: the least height of a non-zero point is `0.0511`, `0.3270`, `0.6682` | "no points of small height" is the ingredient that, with Gross–Zagier, forces `L′(E, 1) = 0` at 5077 (Buhler–Gross–Zagier); it is certified here, the Gross–Zagier half is a named input if used | later stage (record) | 11 |
 | Stage 2: the two sides agree to `10⁻³⁷` | the analytic order of `Ш` is 1 to that precision at every rung; at rank `≥ 2` this is consistency only (plan §5), and no theorem here takes `R` as an input | pursued (recorded); the package says so | stage 2, 16 |
@@ -310,6 +318,10 @@ scope (with the reason). No row stays blank.
 | Stage 7: `L(389a1, 1)/Ω = 0` exactly, with sign `+1` | the order of vanishing is even and at least 2; that it is exactly 2 is numerical (stage 2). At rank 2 the path from 0 to `i∞` pairs to zero with the curve and carries no information about it: CS-R2 asks what replaces it | construction sheet | CS-R2, 12 |
 | Stage 7: `Φ_N` modulo `r_N` is the multiplier of `η(τ)/η(Nτ)` on `Γ₀(N)` | TauCeti has the multiplier of `η` by Dedekind sums (`etaMultiplier_of_c_pos`), so `Φ_N` modulo `r_N` is within reach of Lean; the integer itself needs a continuous logarithm of `η` | out of scope for S51: no later stage uses it; recorded | Leads |
 | Stage 7: the Eisenstein prime 97 at 389 lies off the curve | which simple factor of `J₀(389)` carries it (dimensions 1, 2, 3, 6, 20, `[memory]`) needs the factorisation of a polynomial of degree 32 | out of scope for S51: the ladder needs only that it is not on 389a1, which is asserted; recorded | Leads |
+| Stage 8(a): relations among integral points reduce modulo every good prime (`sum_zsmul_some_zmod_eq_zero`) | the lemma is general (any curve over `ℤ`, any finite family of integral points): it gives 5077a1 with three functionals, and any further rung | later stage | 8(b) |
+| Stage 8(a): the parity functional is the map `E(𝔽_p) → E(𝔽_p)/2E(𝔽_p)` | this is the local condition of the 2-descent at a good odd prime, read from below: stage 8 shows the image of `E(ℚ)/2E(ℚ)` in `∏E(𝔽_p)/2` has dimension at least `r`; the descent bounds the Selmer group from above. The two meet when the Selmer group has dimension `r` (no 2-torsion, `Ш[2] = 0`) | later stage (the descent script for 37a1; CS-R1 for the missing local statement at 2) | 9 |
+| Stage 8(a) with stage 7: at 389 both sides of the rank statement are bounded below by 2 | `2 ≤ rank E(ℚ)` is `[Lean]`; `L(E, 1) = 0` exactly with sign `+1`, so order of vanishing `≥ 2`, is `[script]`. Neither equality is proved: rank `≤ 2` needs descent (stage 9), order `≤ 2` needs `L″(E, 1) ≠ 0`, which is numerical (stage 2) | recorded; the two upper bounds are stage 9 and stage 11 | 9, 11 |
+| Stage 8(a): `E(ℚ)` torsion-free for 389a1, by counts modulo 2 and 7 | with rank exactly 2 this is `E(ℚ) ≅ ℤ²`; and it is the Lean form of stage 7's statement that the cusp class of order 97 does not land on the curve | later stage (the isomorphism needs the upper bound) | 9 |
 
 ## Stage 0(a): library scan (26 Nov 2026)
 
@@ -1230,3 +1242,72 @@ ladder: both Eisenstein classes are torsion, a class of points of order `n_p` an
 torsion that a leading coefficient counts was `Br(E × E)` over `𝔽_p` there (stage 5(d)), and is `#T` and `c_p`
 here, in `L(E, 1)/Ω = c_p·#Ш/#T²`. Landscape: S48's `Ω = 5·L(f, 1)` at level 11, now with its reason and at four
 levels.
+
+## Stage 8(a) (R2): 389a1 has rank at least 2 and no torsion; relations reduce modulo good primes (26 Nov 2026)
+
+`tau-track/TauTrack/S51/RankLower.lean` (general) and `Rank389.lean`, `[Lean]`, standard axioms only; `lake build`
+passes. Certificates found by `scripts/numerics/rank_lower_certificates.py` (`[script]`, exact; `docs/NUMERICS.md`);
+the kernel checks each of them again. Named inputs: none. Outline: `docs/PROOF-OUTLINES.md`, "S51 stage 8(a)".
+
+**Search first.** TauCeti `EllipticCurve/MordellWeil/` listed in full, and `Affine/Point/`. Found and used:
+`Point.reductionHom` (reduction at a prime of good reduction, a homomorphism), `reductionHom_some_of_valuation_le_one`,
+`Point.not_isOfFinAddOrder_of_coprime` (the two-prime certificate), `map_integralModel_baseChange_eq_map`,
+`card_nsmul_reductionHom_baseChange_eq_zero`, `pointCount_eq_card_point`, `Point.mapAlong` with
+`mapAlong_injective`, `mapAlong_add`, `mapAlong_zsmul`, and the Mordell–Weil theorem (`Module.Finite`).
+**Already there: `finrank_point_curve37a1_pos`** (37a1 has positive rank, by reduction of `(0, 0)` modulo 2 and 3)
+and the torsion computation for `y² = x³ − x + 1`, whose pattern is followed. Not there: independence of two or
+more points; the curves 389a1 and 5077a1; a statement that relations reduce.
+
+**Objects.**
+- `E(ℚ)`: the rational points of `E : y² + y = x³ + x² − 2x` with the point at infinity, an abelian group
+  (Mordell–Weil group); finitely generated (Mordell's theorem, in TauCeti). Its **rank** is the number of
+  independent points of infinite order: `finrank ℤ E(ℚ)`.
+- The **torsion subgroup**: the points of finite order.
+- `E(𝔽_p)`: the points of the same equation modulo a prime `p`; a finite abelian group when `p ∤ Δ = 389`.
+- A **relation**: integers `a₁, a₂` with `a₁P₁ + a₂P₂ = 0`. The points are **independent** if the only relation is
+  `a₁ = a₂ = 0`.
+- A **parity functional** at `p`: a point `T ≠ 0` of `E(𝔽_p)` with `2T = 0`, a multiplier `m`, and bits `e_i` with
+  `m·P̄_i = e_i·T`.
+
+**Morphisms.**
+- **Reduction** `E(ℚ) → E(𝔽_p)`, `(x, y) ↦ (x mod p, y mod p)` on integral points: a group homomorphism for
+  `p ∤ Δ`. It is injective on torsion of order prime to `p`.
+- Multiplication by `m` on `E(𝔽_p)`, landing in `{0, T}` on the points in question.
+- Halving a relation: from `2x = 0 ⇒ x = 0`.
+
+**Result** `[Lean]`.
+1. `sum_zsmul_some_zmod_eq_zero`: **relations reduce.** For any Weierstrass curve over `ℤ`, any prime `p ∤ Δ` and
+   any finite family of integral points: `Σ a_i·(X_i, Y_i) = 0` in `E(ℚ)` implies the same relation among
+   `(X_i mod p, Y_i mod p)` in `E(𝔽_p)`.
+2. `even_sum_mul_of_sum_zsmul_eq_zero`: a parity functional makes `Σ a_i e_i` even in every relation.
+3. `linearIndependent_of_forall_even`: in a group without 2-torsion, if every relation has even coefficients, the
+   points are independent (descent on `Σ|a_i|`).
+4. `torsion_eq_bot_of_coprime`: for a curve over `ℤ` and two primes of good reduction with `p·#E(𝔽_p)` and
+   `q·#E(𝔽_q)` coprime, `E(ℚ)` is torsion-free.
+5. For 389a1: `card_point_curve389a1_zmod_two` (5), `card_point_curve389a1_zmod_seven` (13), and
+   `torsion_curve389a1_eq_bot`: **`E(ℚ)` is torsion-free.**
+6. `linearIndependent_points389`: **`(0, 0)` and `(−1, 1)` are linearly independent over `ℤ`.**
+7. `two_le_finrank_point_curve389a1`: **`2 ≤ rank E(ℚ)`.**
+
+**What is not proved here.** The upper bound: that the rank is exactly 2 (stage 9). Nothing about `L(E, s)`.
+5077a1 is stage 8(b); its certificates are found (modulo 5, 11, 13).
+
+**Worked example: the two certificates.** Modulo 3, `E(𝔽₃)` has 6 points. `(0, 0)` has order 3, and `(−1, 1)`
+becomes `(2, 1)`, of order 2. Take `m = 3`, `T = (2, 1)`: `3·(0, 0) = 0` and `3·(2, 1) = (2, 1)`, so
+`e = (0, 1)`, and a relation `a₁P₁ + a₂P₂ = 0` gives `a₂·T = 0`: `a₂` is even. Modulo 17, `E(𝔽₁₇)` has 24 points;
+with `m = 6`, `6·(0, 0) = 6·(−1, 1) = (5, 8)`, of order 2: `e = (1, 1)`, so `a₁ + a₂` is even. Hence `a₁` and `a₂`
+are both even, `2·(a₁/2·P₁ + a₂/2·P₂) = 0`, and with no 2-torsion the halved relation holds: descend to 0. Torsion:
+`#E(𝔽₂) = 5` and `#E(𝔽₇) = 13`; a prime dividing the order of a torsion point would divide `2·5` and `7·13`. A
+non-example: modulo 3 alone, the relation `2P₁ + 0·P₂` is not excluded (`e = (0, 1)` does not see `a₁`); and the
+primes 2 and 5 do not settle the torsion (`2·5` and `5·9` share 5).
+
+**Physical analogy.** A parity functional is a `ℤ/2` charge: `P̄ ↦ m·P̄ ∈ {0, T}`. A relation is a process with
+nothing left over, and it must conserve each charge; two independent charges forbid every relation with an odd
+coefficient. A selection rule; an analogy only.
+
+**Ladder line.** Rung 2 of the point ladder: the lower half of "rank = 2" in Lean, by a certificate that is
+checked by the kernel. Twin on the cycle ladder: `ρ ≥ k` was proved by exhibiting `k` classes with non-zero Gram
+determinant (stage 5(b)); the point-side Gram determinant is the regulator (0.1525 at 389, `[script]`, stage 2),
+and here independence is proved by parity instead, with no heights. The eta quotient enters by its absence: the
+cusp class of order 97 is torsion, and `E(ℚ)` has none (stage 7 by symbols, here by two point counts). Landscape:
+389 is the least conductor of a curve of rank 2 (Cremona's tables, `[memory]`).

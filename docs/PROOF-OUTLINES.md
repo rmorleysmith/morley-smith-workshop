@@ -4654,3 +4654,22 @@ A script, not a Lean proof; this is the argument that turns its integers into th
 7. **The Jordan block gives the denominator.** If `T_q v_log = (q + 1)v_log + t_q δ` with some `t_q ≢ 0`, the
    kernel of `T_q − q − 1` on the even Eisenstein part modulo `n` is spanned by `δ`. An even eigenvector `φ⁺`
    with `a_q ≡ q + 1` lies in it: `φ⁺ ≡ s·δ`, with `s = φ⁺(∞)`.
+
+### S51 stage 8(a). Rank at least 2 for 389a1 (`tau-track/TauTrack/S51/RankLower.lean`, `Rank389.lean`, 26 Nov 2026)
+
+1. **Relations reduce** (`sum_zsmul_some_zmod_eq_zero`). At `v = (p)` with `p ∤ Δ` the integral model is elliptic,
+   and TauCeti's `reductionHom` is a homomorphism `E(ℚ) → Ẽ(k_v)`. An integral point `(X, Y)` reduces to the
+   residues of its coordinates, which are the images of `X, Y mod p` under `ZMod p → k_v`; the reduced curve is the
+   image of `E mod p` under the same map. So the reduced relation is the image under `mapAlong` of the relation
+   over `ZMod p`, and `mapAlong` is injective and additive.
+2. **Parity** (`even_sum_mul_of_sum_zsmul_eq_zero`). `0 = m·Σa_iR_i = Σa_i(e_iT) = (Σa_ie_i)·T`; if the sum were
+   `2k + 1` this would be `T ≠ 0`.
+3. **Descent** (`linearIndependent_of_forall_even`). Strong induction on `Σ|a_i|`: write `a_i = 2a′_i`; then
+   `2·Σa′_iP_i = 0`, so `Σa′_iP_i = 0` (no 2-torsion), with a smaller sum unless `a = 0`.
+4. **Torsion** (`torsion_eq_bot_of_coprime`). TauCeti's `not_isOfFinAddOrder_of_coprime`: the reduction of any
+   point is killed by `#E(𝔽_p)`, so a prime dividing the order of a torsion point divides `p·#E(𝔽_p)` and
+   `q·#E(𝔽_q)`.
+5. **389a1.** Counts 5 (mod 2) and 13 (mod 7) by `decide`; `gcd(10, 91) = 1`. Certificates by `decide +kernel`:
+   mod 3, `3·(0, 0) = 0`, `3·(2, 1) = (2, 1)`, `2·(2, 1) = 0`; mod 17, `6·(0, 0) = 6·(16, 1) = (5, 8)`,
+   `2·(5, 8) = 0`. So `a₂` and `a₁ + a₂` are even.
+6. **The rank.** `LinearIndependent.fintype_card_le_finrank`, with Mordell–Weil for finite generation.

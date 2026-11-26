@@ -971,3 +971,15 @@ Record: `docs/S51-PROGRESS.md`, stage 7.
   `T_q v_Φ = (q + 1)v_Φ` and `T_q v_log = (q + 1)v_log + (q − 1)·log q·δ` for `q = 2, 3, 5, 7`; `Φ_N` modulo `n_N`
   is not a function of `±d` modulo `N`.
 - 11a1 modulo 5 and 37b1 modulo 3: `φ⁺ ≡ 2δ`; `(φ⁺ − 2δ)/n ≡ κ·v_log` (`κ = 3, 1`); `φ⁻ ≡ v_Φ`.
+
+## S51 stage 8: certificates of independence (26 Nov 2026, `scripts/numerics/rank_lower_certificates.py`)
+
+Standard library, integers only, under a second, asserting (A–D). Record: `docs/S51-PROGRESS.md`, stage 8(a). The
+Lean files check each number again in the kernel.
+- Discriminants 37, 389, 5077; the points `(0, 0)`; `(0, 0), (−1, 1)`; `(−2, 3), (−1, 3), (0, 2)` lie on the curves.
+- Torsion: `#E(𝔽_p)` = 5, 7 at `p = 2, 3` for 37a1; 5, 13 at `p = 2, 7` for 389a1; 5, 7 at `p = 2, 3` for 5077a1;
+  `p·#E(𝔽_p)` and `q·#E(𝔽_q)` coprime in each case.
+- Parity certificates `(p, m, T, e)` with `T` of order 2 and `m·P̄_i = e_i·T`: for 389a1, `(3, 3, (2, 1), (0, 1))`
+  and `(17, 6, (5, 8), (1, 1))`; for 5077a1, `(5, 5, (0, 2), (1, 0, 1))`, `(11, 9, (5, 5), (0, 0, 1))`,
+  `(13, 9, (4, 6), (1, 1, 0))`. The vectors `e` are independent modulo 2.
+- The search over good primes below 60 (least `m` for each `T` of order 2), printed.
