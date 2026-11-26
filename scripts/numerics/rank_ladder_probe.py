@@ -1,8 +1,8 @@
 """The rank ladder 11a1, 37a1, 389a1, 5077a1 (ranks 0, 1, 2, 3; prime conductors): the probe for S51.
 
 The original corpus (fugue `bsd.py`, audited in `Fugue/02-threads/number-theory.md` §4.8) built L(E, s) from point
-counts and detected the analytic ranks. This probe repeats that, and checks the leading coefficient against the
-other side of the Birch–Swinnerton-Dyer formula, which for these four curves is Omega * R * prod c_p * #Sha / #T^2
+counts and detected the analytic ranks; the Fugue audit printed the leading coefficients. June had no heights or
+regulators. This probe repeats the L-side, and checks the leading coefficient against the other side of the Birch–Swinnerton-Dyer formula, which for these four curves is Omega * R * prod c_p * #Sha / #T^2
 with prod c_p = 1, #Sha = 1, #T = 1 except 11a1 (c_11 = 5, #T = 5).
 
 Asserts:

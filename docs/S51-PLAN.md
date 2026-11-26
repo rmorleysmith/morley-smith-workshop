@@ -33,9 +33,13 @@ them; it governs the torsion side (the cuspidal group, the Eisenstein ideal), an
 
 ## 2. The probe (done 26 Nov 2026, `scripts/numerics/rank_ladder_probe.py`)
 
-The corpus method (fugue `bsd.py`, audited in `Fugue/02-threads/number-theory.md` §4.8): `a_n` from point counts, the
-rapidly converging series for `L^{(k)}(E, 1)`, the analytic rank from which derivatives vanish. The probe repeats it
-and checks the other side of the formula, `Ω·R·∏c_p·|Ш|/|T|²` with `Ω` from TauCeti's definition and `R` from
+What the June corpus had (fugue `bsd.py`, audited in `Fugue/02-threads/number-theory.md` §4.8): `a_n` from point
+counts and `L(E, 1)` with the sign `w`, hence the analytic ranks, including the zero at 389a1 that `w = +1` does not
+force (the audit confirmed it to 41 digits). The leading coefficients `L^{(r)}(1)/r!` were first printed by the Fugue
+audit (2026). Heights, regulators, `Ω` and the comparison of the two sides were not in June: a fork's scan of the June
+files (26 Nov 2026) found June's BSD and Hodge Lean to be cited propositions or true by construction (16 and 7
+`sorry`). So nothing in June needs vindicating, and the S48 machinery is new. The probe repeats the `L`-side and checks
+the other side of the formula, `Ω·R·∏c_p·|Ш|/|T|²` with `Ω` from TauCeti's definition and `R` from
 canonical heights of explicit points (`h(P) = lim h_x(2ⁿP)/4ⁿ`, nine doublings):
 
 | Curve | Rank | Zero not forced by the sign | `L^{(r)}(1)/r!` | `Ω·R·(rest)` | Agreement |
@@ -45,7 +49,7 @@ canonical heights of explicit points (`h(P) = lim h_x(2ⁿP)/4ⁿ`, nine doublin
 | 389a1 | 2 | `L(E, 1) = −2·10⁻²⁷` | `0.759316500288427` | `4.98042512171·0.15245938` | `5·10⁻⁶` |
 | 5077a1 | 3 | `L′(E, 1) = 9·10⁻²⁸` | `1.7318499001193` | `4.15168798309·0.41714303` | `1.3·10⁻⁶` |
 
-The corpus's leading coefficients are confirmed to all digits it printed. The remaining differences are the error of
+The audit's leading coefficients are confirmed to all digits it printed. The remaining differences are the error of
 nine doublings (order `4⁻⁹`); stage 2 replaces them by a convergent algorithm. One finding: the three points
 `(−3, 0), (−2, 3), (−1, 3)` of 5077a1 span a subgroup of **index 2** (their regulator is exactly 4 times that of the
 basis `(−3, 0), (−1, 3), (0, 2)`): the regulator detects saturation, and BSD would be off by a factor 4 without it.
@@ -126,7 +130,9 @@ basis `(−3, 0), (−1, 3), (0, 2)`): the regulator detects saturation, and BSD
   `ρ` by Frobenius at two primes (S48 stage 10's method) against explicit divisors.
 - **T1** `[Lean]`. `ρ(E × E′) = 2 + rank Hom(E, E′)` on complex tori: the Hodge classes of `H²(E × E′)` are the two
   diagonal classes and the graphs of the maps of lattices that intertwine the complex structures (the split; S47
-  `endoGraph`). The ladder `ρ = 2, 3, 4` as Gram determinants; the graph of a 5-isogeny (the fives again).
+  `endoGraph`). The ladder `ρ = 2, 3, 4` as Gram determinants; the graph of a 5-isogeny (the fives again). The top
+  rung is in hand over `ℤ`: S43's `integralHodgeConjectureFor_EiEi` (the four curves span the Hodge classes of
+  `E_i × E_i` over `ℤ`). T1 generalises it to `E × E′` and ties `θ = [E × 0] + [0 × E]` to S48's primitive `θ^c/c!`.
 - **T2** `[script]` exact, `[Lean]` for small `n`. Codimension 2: `dim Hdg⁴(Eⁿ) = n²(n² − 1)/12` for `E` without CM
   (skew Howe duality, `[memory]`), and products of divisors span it; for `E_i` the count is larger, and still spanned
   (products of elliptic curves, Murasaki, Imai, `[memory]`). The poles of `L(H⁴(Eⁿ), s)` at `s = 3` by Frobenius.
@@ -205,4 +211,8 @@ basis `(−3, 0), (−1, 3), (0, 2)`): the regulator detects saturation, and BSD
 | Probe: index 2 at 5077a1 | saturation must be checked at every rung | R0 |
 | Probe: genuine zeros at 389, 5077 | exact vanishing by modular symbols at 389 | E4 |
 | `τ ≡ a_n (mod 11)` (M₂₄ twining) | eta products of cycle shapes at other levels | E5, S50 |
+| June scan (fork, 26 Nov 2026) | June carried only `L`-values from point counts and `η(z)²η(11z)²`; S48's machinery is new | package (provenance) |
+| S43 `integralHodgeConjectureFor_EiEi` | the integral statement at every rung of T, not only over `ℚ` | T1 |
+| Proposal: rank 0 from `L(E, 1) ≠ 0` and Kolyvagin | out of scope: it hides modularity and the Heegner-point inputs behind one citation, for no gain over 2-descent | R1 (reason recorded) |
+| Proposal: prove `η(z)²η(11z)²` is the newform | already done (`LevelEleven.exists_newform`) | none |
 | S41, S48 stage 10 | poles count cycles at every rung of T | T0 |

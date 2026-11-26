@@ -14,8 +14,9 @@ first. For Hodge, I believe the goal is the same. So anything we can add here wh
 good. Include the Eta Quotient too please yes, since it's an ingredient which might add some support to the higher
 level structure of the space of cusp forms. Write the plan for the next batch, let's be optimistic and continue,
 making sure not to leave any implications un-pursued, since we need to do due diligence here." The numerical check
-came first: the corpus's leading coefficients at ranks 0–3 match `Ω·R·∏c_p·|Ш|/|T|²`
-(`scripts/numerics/rank_ladder_probe.py`; plan §2).
+came first: at ranks 0–3 the leading coefficients match `Ω·R·∏c_p·|Ш|/|T|²`
+(`scripts/numerics/rank_ladder_probe.py`; plan §2). June found the ranks from `L`-values; the coefficients come from the
+Fugue audit, and the `Ω·R` side is new (plan §2).
 
 ## Idea in one paragraph
 
@@ -62,7 +63,7 @@ torsion and the Eisenstein part of `S₂(Γ₀(p))`, and the rank lives off it.
 4. **R1, rank 0 for 11a1 by 2-descent.** Lean, on TauCeti's template; then BSD for 11a1 from three inputs (modularity,
    Manin constant 1, `Ш` trivial). If the field arithmetic is out of reach: CS-R1.
 5. **T1, `ρ(E × E′) = 2 + rank Hom(E, E′)`.** Lean, on complex tori; the ladder `ρ = 2, 3, 4` as Gram determinants;
-   the graph of a 5-isogeny.
+   the graph of a 5-isogeny; over `ℤ`, generalising S43's `integralHodgeConjectureFor_EiEi`.
 6. **E2 and E3, `Δ(z)/Δ(Nz)` and its roots.** Lean: `Δ(z)/Δ(Nz)` invariant under `Γ₀(N)`, no zero on `ℍ`, the
    order at `∞`; the root `(η(z)/η(pz))^{r_p}`, `r_p = 24/gcd(12, p − 1)`, by S48's `η²`-multiplier route (23 and 37
    first; divisor `cuspidalIndex p·((0) − (∞))`). Otherwise CS-E.

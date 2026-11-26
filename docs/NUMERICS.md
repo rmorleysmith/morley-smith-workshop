@@ -89,8 +89,8 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
 ## S51 probe: the rank ladder 11a1, 37a1, 389a1, 5077a1 (26 Nov 2026, `scripts/numerics/rank_ladder_probe.py`)
 
 mpmath, 30 digits for the `L`-series and periods; exact rationals and integers for the points; about 9 seconds;
-asserting (A–F). Record: `docs/S51-PLAN.md` §2. The corpus method (fugue `bsd.py`) repeated, with the other side of
-the Birch–Swinnerton-Dyer formula checked.
+asserting (A–F). Record: `docs/S51-PLAN.md` §2. June's `L`-values (fugue `bsd.py`) and the Fugue audit's leading
+coefficients repeated, with the other side of the Birch–Swinnerton-Dyer formula checked (new: June had no heights).
 - `a_n` from point counts (the singular point counted, so `a_p = p + 1 − #E(𝔽_p)` at the bad prime too); Hasse's
   bound at every good prime.
 - The analytic ranks, from `L^{(k)}(E, 1) = 2k!·Σ(a_n/n)G_k(2πn/√N)` (Cremona §2.13): `L(1) = −2·10⁻²⁷` for 389a1
