@@ -4598,3 +4598,18 @@ The classical descent, with every computation asserted by the script. Not Lean (
 6. **Determinants.** `det[[0, 1, d], [1, 0, 1], [d, 1, 0]] = 2d`; the `4 × 4` matrix of the four curves by expansion
    along the first row.
 
+### S51 stage 5(c). `ρ(E × E) = 4` iff `τ` is quadratic; conjugation (`tau-track/TauTrack/S51/ProductEndomorphisms.lean`, 26 Nov 2026)
+
+1. **The equation.** `(a, b, c, d) ∈ End(E)` iff `bτ² + (a − d)τ − c = 0`.
+2. **Not quadratic.** Then `b = 0`; `(a − d)τ = c` with `Im τ ≠ 0` gives `a = d` and `c = 0`. So `End = ℤ·(1, 0, 0, 1)`.
+3. **Quadratic.** `Aτ² + Bτ + C = 0` gives the element `(0, A, −C, −B)`; with the identity it spans rank 2 (their
+   `(a, b)` are `(1, 0)` and `(0, A)`, `A ≠ 0`), and the rank is at most 2 (5(a)).
+4. **The Picard number.** `ρ = 2 + rank End` (5(a)).
+5. **The determinant.** On `1` and `Aτ` the form `−B(·, ·)` has matrix `[[−2, B], [B, −2AC]]`, of determinant
+   `4AC − B²`; with the hyperbolic plane, `−(4AC − B²)`.
+6. **Conjugation.** Changing the signs of `x₁₂, x₃₄` preserves `x·y` (those coordinates enter only through
+   `x₁₂y₃₄ + x₃₄y₁₂`) and sends `D_{(a,b,c,d)} = (−b, a, d, c)` to `(b, a, d, −c) = D_{(a,−b,−c,d)}`. For `τ = ti`,
+   `τ′ = si` the conditions `c = −bst`, `at = ds` are invariant under `(b, c) ↦ (−b, −c)`.
+7. **Fixed classes on `E_i × E_i`.** Hodge: `x₁₂ = x₃₄`, `x₁₄ = x₂₃`. Fixed: `x₁₂ = x₃₄ = 0`. Together: free
+   coordinates `x₁₃, x₂₄, x₁₄`.
+

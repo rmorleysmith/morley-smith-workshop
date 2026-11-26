@@ -35,7 +35,8 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 4(c) | TauCeti's `sha` read: it is the classical group. **Scan corrected**: TauCeti has isogenies, Vélu quotients, rank invariance along a map, the sequence `0 → E/m → Sel_m → Ш[m] → 0` and the comparison of the two 2-Selmer groups; it has no local images at bad primes. Inputs regraded: `Ш(11a1)` trivial is `[source, P]` (Miller, Thm 1.2), which also gives the full formula for 11a1 and 37a1. Stage 4 closes with four inputs, the rank in Lean open (CS-R1) | done 26 Nov 2026 | see git log |
 | 5(a) | T1 `[Lean]` (`TauTrack/S51/ProductPicard.lean`): for every `τ, τ′` off the real line, the Hodge classes of `E_τ × E_τ′` are `ℤ[E × 0] ⊕ ℤ[0 × E′] ⊕ Hom(E, E′)`, so **`ρ = 2 + rank Hom(E, E′)`** and `2 ≤ ρ ≤ 4`; **the fibres and the graphs span the Hodge classes over `ℤ`** (`integralHodgeConjectureFor_prod`, generalising S43); the ladder `ρ = 2, 3, 4` on explicit pairs; a pair with `Hom = ℤ·α`, `deg α = 5` | done 26 Nov 2026 | see git log |
 | 5(b) | `[Lean]` (`TauTrack/S51/ProductIntersection.lean`): the intersection form on the Hodge classes of `E × E′` is **`U ⊕ (Hom, −2·deg)`** (`inter_decomp`); `Γ_α·Γ_β = deg(α − β)`; `deg α·Im τ′ = |α|²·Im τ`, so the form is negative definite on `Hom` (signature `(1, ρ − 1)`); the Gram determinants **`−1`, `2·deg α`, `−4`** (10 for the 5-isogeny; the four curves of S43) | done 26 Nov 2026 | see git log |
-| 5(c) | `ρ(E × E) = 4` iff `τ` is quadratic (with TauCeti's `ellipticHodgeEndomorphisms`); conjugation on the four curves in Lean; the Artin–Tate formula over `𝔽_p` by script, with a source | | |
+| 5(c) | `[Lean]` (`TauTrack/S51/ProductEndomorphisms.lean`): **`ρ(E × E) = 4` iff `τ` is quadratic**, otherwise 3; at `ρ = 4` the Gram determinant is `B² − 4AC`, the discriminant of the equation of `τ`; the lattice sits in TauCeti's `ellipticHodgeEndomorphisms`. Conjugation on the classes of `E_{ti} × E_{si}`: an isometry, `Γ_α ↦ Γ_ᾱ`; on `E_i × E_i` **the fixed Hodge classes have rank 3** (the fibres and the diagonal), and `Γ_i ↦ 2[E × 0] + 2[0 × E] − Γ_i` | done 26 Nov 2026 | see git log |
+| 5(d) | The Artin–Tate formula over `𝔽_p` for `E × E` by script, with a source: the leading coefficient at the pole, `Br` as the twin of `Ш` | | |
 | 6 | E2, E3: `Δ(z)/Δ(Nz)` and `(η(z)/η(pz))^{r_p}` on `Γ₀`, from TauCeti's eta-quotient criterion | | |
 | 7 | E4: the Eisenstein split of `S₂(Γ₀(p))`; exact `L(E, 1)/Ω` by modular symbols | | |
 | 8 | R2: `r ≤ rank` for 37a1, 389a1, 5077a1 | | |
@@ -56,7 +57,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 2 | The ladder, convergent: heights to 25 digits, roots, saturation | R0 | `[script]` | 2 | done |
 | 3 | Poles count cycles: Rankin–Selberg means; `ρ` by Frobenius | T0 | `[script]` | 3 | done |
 | 4 | Rank 0 for 11a1 by 2-descent; BSD for 11a1 from three inputs | R1 | `[Lean]` | 4 | rank 0: `[script]` (Selmer group trivial), Lean open with CS-R1; BSD for 11a1: `[Lean]` from four inputs, the Manin one in lattice form (4(b)); inputs graded (4(c)) |
-| 5 | `ρ(E × E′) = 2 + rank Hom`; the ladder `ρ = 2, 3, 4` | T1 | `[Lean]` | 5 | 5(a) done: the rank formula, the integral statement, the ladder; 5(b) done: the intersection form and the Gram determinants; 5(c) to do |
+| 5 | `ρ(E × E′) = 2 + rank Hom`; the ladder `ρ = 2, 3, 4` | T1 | `[Lean]` | 5 | 5(a) done: the rank formula, the integral statement, the ladder; 5(b) done: the intersection form and the Gram determinants; 5(c) done: `ρ = 4` iff `τ` quadratic, conjugation; 5(d) (Artin–Tate script) to do |
 | 6 | `Δ(z)/Δ(Nz)` on `Γ₀(N)`; the roots at 23, 37 | E2, E3 | `[Lean]` | 6 | |
 | 7 | The split of `S₂(Γ₀(p))`; exact `L(E, 1)/Ω` by modular symbols | E4 | `[script]` | 7 | |
 | 8 | `r ≤ rank` for 37a1, 389a1, 5077a1 | R2 | `[Lean]` | 8 | |
@@ -70,6 +71,11 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 ## Components (filled as they are proved)
 
+- **Endomorphisms and conjugation** (stage 5(c), `[Lean]`, `TauTrack/S51/ProductEndomorphisms.lean`):
+  `IsQuadratic`, `finrank_homLattice_self_eq_two_iff`, `finrank_hodgeClasses_self_eq_four_iff`,
+  `finrank_hodgeClasses_self`, `det_gram_quadratic`, `mem_ellipticHodgeEndomorphisms_of_mem_homLattice`;
+  `conjClass`, `conjHom`, `conjClass_graphClass`, `inter_conjClass`, `conjClass_mem_hodgeClasses`,
+  `fixedHodge`, `finrank_fixedHodge`, `fixedHodge_eq_span`. For 10, 13, 16.
 - **The intersection form on `E × E′`** (stage 5(b), `[Lean]`, `TauTrack/S51/ProductIntersection.lean`): `inter`
   (minus S43's `wedgeZ`), `polar`, `inter_decomp`, `inter_graphClass`, `degree_mul_im`, `degree_pos`, `gram`,
   `det_gram_fibres`, `det_gram_graph`, `det_gram_five`, `gram_fourCurves`, `det_gram_fourCurves`,
@@ -216,11 +222,15 @@ scope (with the reason). No row stays blank.
 | 0(c) F4: S43's `Alg` is abstract | wording in every summary: the cycle side is a script fact | later stage | 16 |
 | 0(c): missing witnesses (Künneth model, `NoCuspForms` in degree 1, `PoincareFormula g ⊥` false) | add the lemmas | later stage | 15 |
 | 0(c): TauCeti's `sha` must be the classical group | read its definition before using the `sha` input again | pursued: it is (stage 4(c)) | stage 4(c) |
+| Stage 5(c): `ρ(E × E) = 4` iff `τ` is quadratic | the top rung is a countable set of points of the upper half-plane (the CM points); the generic point has `ρ = 3`. On the point ladder nothing like it is known: no description of where the rank jumps | pursued (recorded; a contrast for the package) | stage 5(c); 16 |
+| Stage 5(c): the discriminant at `ρ = 4` is `B² − 4AC` | the cycle ladder's top "volume" is the discriminant of the CM order; class numbers of imaginary quadratic fields count the curves with a given lattice (S48's Heegner points are those curves' images) | out of scope: the Heegner side is S48's; nothing new here | — |
+| Stage 5(c): conjugation is `Γ_α ↦ Γ_ᾱ` | the classes fixed by conjugation are the fibres and `D_α` with `α` real (`b = 0`): on `E_i × E_i`, rank 3. The Lean statement is about the real structure; that the action of `Gal(ℚ(i)/ℚ)` on divisor classes is this involution is the classical fact (`[hand]`) | pursued (stated in the entry) | stage 5(c) |
+| Stage 5(c): the sign on `e₁₂, e₃₄` is minus the push-forward | conjugation reverses the orientation of complex curves, and the Tate twist restores it: the first place in S51 where the twist `ℤ(1)` is visible in coordinates | pursued (explained in the entry; `docs/DICTIONARY.md` §12 in stage 16) | stage 5(c); 16 |
 | Stage 5(b): `deg α·Im τ′ = |α|²·Im τ` | `(Hom(E, E′), deg)` is a positive definite lattice of rank `≤ 2` in `ℂ`; its theta series `Σ q^{deg α}` is the generating series of the graph classes (S48 stage 4 at `E_i`: `θ·[E × 0] + θ′·[0 × E]`) | out of scope: S48 has the series at `E_i`; the general statement adds nothing on the ladder | — |
 | Stage 5(b): signature `(1, ρ − 1)` | on the point side the height pairing is positive definite, so the regulator is positive; here the determinant has sign `(−1)^{ρ−1}`. The two "volumes" of the ladders have fixed signs for the same reason, positivity of a degree | pursued (stated in the entry and the ladder line) | stage 5(b) |
-| Stage 5(b): the determinant at `ρ = 3` is `2·deg α₀` | at `ρ = 4` it is minus the discriminant of the order `End`, `−4` for `ℤ[i]`; for a general pair with complex multiplication it is the discriminant of the norm form on `Hom` | later stage (with `ρ = 4` iff `τ` quadratic) | 5(c) |
+| Stage 5(b): the determinant at `ρ = 3` is `2·deg α₀` | at `ρ = 4` it is minus the discriminant of the order `End`, `−4` for `ℤ[i]`; for a general pair with complex multiplication it is the discriminant of the norm form on `Hom` | pursued for `E × E` (`det_gram_quadratic`: `B² − 4AC` on `ℤ·1 ⊕ ℤ·Aτ`, which is all of `End` when `gcd(A, B, C) = 1`, not proved) | stage 5(c) |
 | Stage 5(a): the Hodge classes are `ℤ² ⊕ Hom(E, E′)` over `ℤ`, by `α ↦ D_α` | the intersection form is `U ⊕ (Hom, −2·deg)`; the Gram determinants of the ladder | pursued (`inter_decomp`, `det_gram_fibres`, `det_gram_graph`, `det_gram_fourCurves`) | stage 5(b) |
-| Stage 5(a): `rank Hom ≤ 2` by `α ↦ (a, b)` | `Hom(E, E′)` is a lattice in `ℂ` (the numbers `α = a + bτ′`): `ρ = 4` iff the two curves are isogenous with complex multiplication. For `E = E′`, TauCeti's `ellipticHodgeEndomorphisms` says `End ⊗ ℚ` is `ℚ` unless `τ` is quadratic: so `ρ(E × E) = 4` iff `τ` is imaginary quadratic, for every `τ` | later stage | 5(b) |
+| Stage 5(a): `rank Hom ≤ 2` by `α ↦ (a, b)` | `Hom(E, E′)` is a lattice in `ℂ` (the numbers `α = a + bτ′`): `ρ = 4` iff the two curves are isogenous with complex multiplication. For `E = E′`, TauCeti's `ellipticHodgeEndomorphisms` says `End ⊗ ℚ` is `ℚ` unless `τ` is quadratic: so `ρ(E × E) = 4` iff `τ` is imaginary quadratic, for every `τ` | pursued (`finrank_hodgeClasses_self_eq_four_iff`; the bridge `mem_ellipticHodgeEndomorphisms_of_mem_homLattice`) | stage 5(c) |
 | Stage 5(a): the model is `Λ²ℤ⁴` with one `(2,0)`-line | the same structure for any abelian surface (S42's `k3HodgeStructure`), so `ρ ≤ 4` and the Hodge classes are `Ω^⊥ ∩ Λ²ℤ⁴`: for a simple abelian surface the count is by the endomorphism algebra, not by `Hom` of factors | out of scope: the ladder is products of elliptic curves; S48 stage 10 has `J₀(23)` (`ρ = 2`) by script | — |
 | Stage 5(a): `D_α` is linear in `α` and `Γ_α = [E × 0] + deg α·[0 × E′] + D_α` | the Hecke cycles `T_n = Σ_{deg α = n} Γ_α` of S48 stage 4 make sense on any `E × E′`; their classes are `r(n)·([E × 0] + n·[0 × E′])` whenever `α ↦ −α` preserves the set | out of scope: S48 has it at `E_i`; nothing on the ladder needs it | — |
 | Stage 5(a): the lattices are `ℤ + τℤ`, with `τ` explicit | the curves of the point ladder (11a1, 37a1) have no closed-form `τ`; the Lean ladder is on pairs with the same `Hom` ranks (`E_i`, `E_{√2 i}`, `t² = √2`), and stage 3's script has the ranks for the curves themselves | pursued (stated in the entry); the package says which pairs are which | stage 5(a); 16 |
@@ -240,7 +250,7 @@ scope (with the reason). No row stays blank.
 | Stage 4(a): the image of `E(ℚ₂)` is `{1, [5 − θ]}`, generated by a point of the kernel of reduction | the local image at a good prime above 2 comes from the formal group: `E₁(ℚ₂)/2E₁(ℚ₂)` has order 2; a proof for every curve with good reduction at 2 would settle the local statement once | lead, in CS-R1 ("what to read": Schaefer–Stoll §5; Silverman IV, VII) | CS-R1 |
 | Stage 3: `det Gram(h, v, Γ_f) = 2·deg f` | isogenous curves have the same `L`-function and different lattices (2 for 11a1 × 11a1, 10 for 11a3 × 11a1). The pole sees the rank; the lattice sees the degree. On the point side the same happens: `Ω`, `c_p`, `#T` change under isogeny and `L(E, 1)` does not | pursued (`det_gram_graph`: `2·deg α` for every graph; `det_gram_five = 10`) | stage 5(b) |
 | Stage 3: a leading coefficient at the pole | the twin of the Birch–Swinnerton-Dyer formula on the cycle side is the Artin–Tate formula: over `𝔽_p`, the leading coefficient of the zeta function of `E × E` at the pole is `#Br·|disc NS|/p`, and here `(4p − a_p²) = #Br·|disc End|`, so `#Br = [End : ℤ[π]]²` (`[hand]`; the formula's statement is `[memory]`). `Br` is the twin of `Ш`. Over `ℚ` the residue is a Petersson norm (S48 8(a)) | later stage (script over `𝔽_p`, with a source read) | 5 |
-| Stage 3: conjugation acts on the four curves by `Γ_i ↦ 2h + 2v − Γ_i` | `NS(E_i × E_i) = 1³ ⊕ χ_{−4}` as a Galois module, so `L(NS, s) = ζ(s)³·L(χ_{−4}, s)`: an Artin `L`-function of S42's kind counts the cycles field by field | pursued (asserted, `[script]`); the Lean statement with S43's four curves | stage 3; 5 |
+| Stage 3: conjugation acts on the four curves by `Γ_i ↦ 2h + 2v − Γ_i` | `NS(E_i × E_i) = 1³ ⊕ χ_{−4}` as a Galois module, so `L(NS, s) = ζ(s)³·L(χ_{−4}, s)`: an Artin `L`-function of S42's kind counts the cycles field by field | pursued: `[script]` in stage 3, `[Lean]` in 5(c) (`conjClass_classGraphI`, `finrank_fixedHodge`, `fixedHodge_eq_span`) | stage 3; 5(c) |
 | Stage 3: the means converge like `1/√π(X)` | they are statistical shadows of the pole. An exact statement needs the `L`-function itself (S41's pole counts), not a mean | out of scope: S41 has the pole orders in Lean for `ζ` and Dirichlet factors; `L(E ⊗ E′, s)` for two modular curves is not in any library (scan 0(a)) | — |
 | Stage 3: the kernel of 11a3 → 11a1 is the rational 5-torsion `⟨(0, 0)⟩` | the fives of level 11 again (S48: three fives); on `X₁(11) → X₀(11)` the kernel should be cuspidal (`[memory]`) | later stage (with the Eisenstein split) | 7 |
 | Stage 2: each basis is saturated | with `rank E(ℚ) = r` it is a basis of `E(ℚ)`; the rank is the missing half (lower bound by independence, upper bound by descent) | later stage | 8, 9 |
@@ -867,4 +877,65 @@ regulator `det⟨P_i, P_j⟩` of stage 2 is positive because the height is a pos
 determinant has sign `(−1)^{ρ−1}` because minus the degree is negative definite: both ladders carry a volume
 whose sign is forced by the positivity of a degree. The eta quotient: `10 = 2·5`, the 5 of the isogeny whose
 kernel is the cuspidal group at level 11. Landscape: the four curves of S43, now with their determinant in Lean.
+
+## Stage 5(c) (T1): `ρ(E × E) = 4` iff `τ` is quadratic; three classes are real (26 Nov 2026)
+
+`tau-track/TauTrack/S51/ProductEndomorphisms.lean`, `[Lean]`, standard axioms only; `lake build` passes. Named
+inputs: none. Outline: `docs/PROOF-OUTLINES.md`, "S51 stage 5(c)".
+
+**Search first.** TauCeti `Geometry/Hodge/WeightOne/EllipticEndomorphisms.lean`: `ellipticHodgeEndomorphisms τ`,
+the `ℚ`-algebra of the `α` that preserve `ℚ + ℚτ`; it is `ℚ` without a rational quadratic relation and `ℚ(τ)` with
+one. That is the rational statement, as a subalgebra of `ℂ`. Not there: the integral lattice `End(E)`, its rank,
+the Picard number, conjugation. So the rank statements are proved here on our lattice, with a bridge lemma to
+TauCeti's algebra.
+
+**Objects.**
+- `End(E) = Hom(E, E)`, for `E = ℂ/(ℤ + τℤ)`: the `(a, b, c, d)` with `bτ² + (a − d)τ − c = 0`.
+- `τ` is **quadratic** if `Aτ² + Bτ + C = 0` for integers with `A ≠ 0`. Then `E` has **complex multiplication**:
+  endomorphisms that are not integers.
+- **Complex conjugation** on `E_{ti}`: the lattice `ℤ + tiℤ` is stable under `z ↦ z̄`, so conjugation is a map of the
+  curve to itself (the curve is defined over `ℝ`). On `H₁` it sends `e₁ ↦ −e₁`, `e₃ ↦ e₃`.
+
+**Morphisms.**
+- `α ↦ ᾱ` on `Hom(E_{ti}, E_{si})`: `(a, b, c, d) ↦ (a, −b, −c, d)`.
+- `conjClass` on `Λ²ℤ⁴`: the signs of `e₁₂` and `e₃₄` change. This is **minus** the push-forward by conjugation.
+  Conjugation reverses the orientation of every complex curve, so the push-forward sends the class of a real
+  curve to its negative; classes of divisors live in `H²(1)`, and the twist `ℤ(1) = 2πi·ℤ` contributes the other
+  sign.
+
+**Result** `[Lean]`.
+1. `finrank_homLattice_self_of_not_isQuadratic`, `finrank_homLattice_self_of_isQuadratic`: **`End(E)` has rank 1
+   if `τ` is not quadratic, and rank 2 if it is.**
+2. `finrank_hodgeClasses_self_eq_four_iff`: **`ρ(E × E) = 4` iff `τ` is quadratic**;
+   `finrank_hodgeClasses_self`: `ρ(E × E)` is 3 or 4.
+3. `det_gram_quadratic`: for `Aτ² + Bτ + C = 0`, the two fibres with `D_1` and `D_{Aτ}` have Gram determinant
+   **`B² − 4AC`**, the discriminant of the equation.
+4. `mem_ellipticHodgeEndomorphisms_of_mem_homLattice`: our lattice lies in TauCeti's algebra.
+5. `conjClass`: an involution (`conjClass_conjClass`), an isometry (`inter_conjClass`), **`Γ_α ↦ Γ_ᾱ`**
+   (`conjClass_graphClass`), and it preserves the Hodge classes of `E_{ti} × E_{si}`
+   (`conjClass_mem_hodgeClasses`).
+6. On `E_i × E_i`: `conjClass_classGraphI`, **`Γ_i ↦ 2[E × 0] + 2[0 × E] − Γ_i`**; `finrank_fixedHodge`,
+   `fixedHodge_eq_span`: **the Hodge classes fixed by conjugation have rank 3, spanned by the two fibres and the
+   diagonal.**
+
+**What is not proved here.** That `ℤ·1 ⊕ ℤ·Aτ` is all of `End(E)` when `gcd(A, B, C) = 1`, so that `B² − 4AC` is the
+discriminant of the whole lattice (true, classical; at `τ = i` it is `−4`, and 5(a) has `End = ℤ[i]` exactly).
+That the action of the Galois group of `ℚ(i)/ℚ` on classes of divisors is this involution: the Lean statement is
+about the real structure of the torus. Stage 3 asserted the same numbers by script.
+
+**Worked example: `τ = i` and `τ = i√2`.** `τ = i`: `τ² + 1 = 0`, so `(A, B, C) = (1, 0, 1)`, the extra
+endomorphism is `Aτ = i`, the vector `(0, 1, −1, 0)`, and the determinant is `0 − 4 = −4`. `τ = i√2`: `τ² + 2 = 0`,
+`(A, B, C) = (1, 0, 2)`, the endomorphism is `i√2 = (0, 1, −2, 0)` of degree 2, and the determinant is `−8`: the
+discriminant of `ℤ[√−2]`. For conjugation on `E_i × E_i`: `Γ_i = e₁₃ + e₂₄ − e₁₂ − e₃₄` goes to
+`e₁₃ + e₂₄ + e₁₂ + e₃₄`, the graph of `−i`, and `Γ_i + Γ_{−i} = 2e₁₃ + 2e₂₄`.
+
+**Physical analogy.** A symmetry that appears only at special points of a parameter space: at a generic `τ` the
+torus has only the symmetry `z ↦ −z`, and at the quadratic `τ` it gains extra ones, each adding a conserved class.
+In the language of the physics links: enhanced symmetry at special points of a moduli space. An analogy only.
+
+**Ladder line.** Rungs 1 and 2 of the cycle ladder are separated exactly: `ρ = 3` off the quadratic points, `4` on
+them. Twin on the point ladder: nothing comparable is known there, no description of the curves where the rank
+jumps; the cycle ladder's top rung is a countable, explicit set. The field of definition (three classes over
+`ℝ`, the fourth after adjoining `i`) is the twin of the field of definition of points: the Heegner points of S48
+are defined over the same kind of field. The eta quotient does not enter. Landscape: the four curves of S43.
 
