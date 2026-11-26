@@ -241,6 +241,46 @@ The physics column is an analogy unless it says otherwise.
   (the torsion points of `J`, among them the cusp class of order 11) have a reading in the quantised model is open
   to us.
 
+### A16. The primon gas is the spinor module with one mode per prime (asked by the owner, 26 Nov 2026)
+
+- **Mathematics.**
+  - The fermionic primon Fock space is `Λ(⊕_p ℤe_p)`: the squarefree `n = p₁⋯p_k` is `e_{p₁} ∧ ⋯ ∧ e_{p_k}` and
+    `μ(n) = (−1)^k` is its parity (`[Lean]`, corpus: `Formal/Fugue/PrimonGas.lean`, `fockEquiv`, `moebius_fock`,
+    `witten_index`). It is the spinor module of S48 stage 3 with one mode per prime. `H*(X) = ΛH¹(X)` is the same
+    module with `2g` modes, and the parity splits both into the two half-spin modules (`[source, P]` Markman for
+    `H*(X)`; the reading of the primon space is `[hand]`). `Σ_{d | N} μ(d) = 0` for squarefree `N > 1` says the two
+    halves have the same rank.
+  - For an endomorphism `T` of `V`: `Σ_k (−1)^k tr(Λ^k T) = det(1 − T)` (`[hand]`, standard). One mode with
+    `T = p^{−s}` gives `1 − p^{−s}`; the product over the primes is the Witten index `1/ζ(s)`. Two modes `H¹(E)` with
+    `T = Frob_p · p^{−s}` give `1 − a_p p^{−s} + p^{1−2s}`; the product is `1/L(E, s)` (`[memory]` for the Euler
+    product in this form).
+  - So the Dirichlet inverse `μ_E` of `a_n` is the parity-weighted count on `⊗_p H*(E)`: multiplicative, with
+    `μ_E(p) = −a_p` (one fermion), `μ_E(p²) = p` (two fermions, the class of a point) and `μ_E(p^k) = 0` for `k ≥ 3`.
+    `μ` lives on squarefree `n` because one mode stops in degree 1; `μ_E` lives on cube-free `n` because `H*(E)` stops
+    in degree 2. At the bad prime of 11a1 one mode is left, the invariants of the monodromy of S48 stage 9:
+    `μ_E(11) = −1`, `μ_E(11^k) = 0` for `k ≥ 2`. Checked for 11a1, `n ≤ 400`, by a throwaway computation on
+    26 Nov 2026 (not a tracked script).
+  - At `s = 0` the factor is the fixed-point count of A7: `1 − a_p + p = #E(𝔽_p)`. For `E_i : y² = x³ − x` and
+    `p ≡ 1 (mod 4)`, Frobenius is the endomorphism `π = a + bi` with `π ≡ 1 (mod 2 + 2i)`, and
+    `#E_i(𝔽_p) = N(1 − π) = Δ · Γ_π` (the same throwaway computation, `p < 200`; `Δ · Γ_φ` is `[Lean]`, A7). At
+    `p = 5`: `π = −1 + 2i`, and `1 + 2 + 5 = 8`.
+  - The parity is `[−1]*`, the action of `−I ∈ Sp(2g, ℤ)`: `(−1)^k` on `H^k(X)`. Its supertrace is `2^{2g} = #X[2]`
+    (`[hand]`).
+- **Physics** (`[memory]`). Julia 1990 and Spector 1990: the primon gas, `μ = (−1)^F`, and
+  `ζ(s) · Σ μ(n) n^{−s} = 1` as a Witten index. Bosons (`Sym V`) and fermions with the sign (`ΛV`) on the same modes
+  have reciprocal partition functions, `det(1 − T)^{−1}` and `det(1 − T)`. This is the pair Weyl algebra and
+  Clifford algebra of ROADMAP row S49 in its smallest case. In the Weil zeta function
+  `Z(X, T) = ∏_k det(1 − FT | H^k)^{(−1)^{k+1}}` the even cohomology `S⁺` sits in the denominator as bosons and the
+  odd cohomology `S⁻` in the numerator as fermions.
+- **Later.**
+  - A worked example for S49 stage (a): Frobenius on `H*(E_i)` at `p = 5`, a normal operator for the inner
+    product, with eigenvalues `1`, `−1 ± 2i`, `5`.
+  - The Artin side (S40, S42): `n` modes per prime weighted by `ρ(Frob_p)`. A Dirichlet character is one mode with
+    a phase: `Σ μ(n) χ(n) n^{−s} = 1/L(s, χ)`.
+  - For a curve without complex multiplication Frobenius does not act on the lattice `H¹(E, ℤ)`; it acts on étale
+    cohomology. The single space that carries every prime's Frobenius is the Galois representation. `E_i` and `E_ρ`
+    are the cases where it is an endomorphism of the lattice.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691
@@ -288,6 +328,12 @@ The physics column is an analogy unless it says otherwise.
   - For `g` of prime order `N`, the non-fixed bosons come in `N`-cycles, and `(1 − x)^N ≡ 1 − x^N (mod N)`. So **the
     twined partition function is congruent to the untwined one mod `N`**: this is the stage-1 congruence.
   - It is the partition-function form of "`tr(g) ≡ dim (mod N)` for a permutation of prime order `N`".
+- **Since then (S48, 26 Nov 2026).** The level-11 case of the congruence is Lean: `ramanujanTau_modEq_newform11`
+  (`S48/EtaCongruence.lean`), by Frobenius on power series, the same `(1 − x)^N ≡ 1 − x^N` as the twining argument.
+  Owner (26 Nov 2026 evening): Mathieu moonshine is the next layer; the corpus's first aim was moonshine and a
+  Monster vertex-algebra theory. Proposal, not staged: the twined K3 elliptic genus for the class `11A` of `M₂₄`, and
+  the K3 surfaces whose symplectic symmetries contain an element of order 11 (none exist: Nikulin's orders are at most
+  8, `[memory]`), so at 11 the symmetry lives in the sigma model, not on the surface.
 - **Later.** Is there a single lattice reading (the Leech lattice, 24 dimensions) of "`τ`, the eta products and 11a"? The
   twining above uses only the 24 coordinates, not the lattice. In the Leech lattice, `Co₀` acts. Its elements of order
   11 and 23 are conjugate into `M₂₄`, by Sylow: 11 and 23 divide `|Co₀|` exactly once (`[memory]`).
