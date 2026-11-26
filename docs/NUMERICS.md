@@ -86,6 +86,15 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S48 stage 7(a): `τ(n) ≡ a_n (mod 11)` (26 Nov 2026, `scripts/numerics/eta_congruence_11.py`)
+
+Standard library, exact, 5 seconds, asserting. Record: `docs/S48-PROGRESS.md`, stage 7(a). The theorem is Lean
+(`ramanujanTau_modEq_newform11`); the script records the numbers.
+- `τ(1..12) = 1, −24, 252, −1472, 4830, −6048, −16744, 84480, −113643, −115920, 534612, −370944`;
+  `a_1..a_12 = 1, −2, −1, 2, 1, 2, −2, 0, −2, −2, 1, −2`.
+- `τ(n) ≡ a_n (mod 11)` for `n ≤ 3000`; `(τ(p) − a_p)/11 = −2, 23, 439, −1522, 48601` for `p = 2, 3, 5, 7, 11`.
+- `τ(2) − a_2 = −22`: not modulo 121.
+
 ## S48 stage 6(c): two actions of `ℚ(i)` on `E_i⁴` (26 Nov 2026, `scripts/numerics/markman_ei4.py`)
 
 Standard library (imports `weil_classes.py`, `shioda_inose.py`), exact, under a second, asserting. Record:

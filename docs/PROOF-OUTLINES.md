@@ -4307,3 +4307,16 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
 7. **`weil_top`.** `(p − ts) ∧ (q + tr) = p ∧ q + t(p ∧ r + q ∧ s) + t²(r ∧ s)` (two sign changes); sum over `i` and
    apply 6.
 
+### S48 stage 7(a). `τ(n) ≡ a_n (mod 11)` (`tau-track/TauTrack/S48/EtaCongruence.lean`, 26 Nov 2026)
+
+1. **The series.** `deltaSeries = X·P²⁴` in `ℤ⟦X⟧`, `P` Euler's pentagonal series. `Rep` is closed under products, so
+   `deltaSeries` represents `q·(∏(1 − qⁿ))²⁴` on the unit disc.
+2. **`Δ`.** Mathlib: `Δ(z) = q∏(1 − qⁿ)²⁴`; the product of the 24th powers is the 24th power of the product
+   (multipliable). A function with an absolutely convergent expansion in `q` has that expansion as its
+   `q`-expansion (uniqueness, applied to the cusp form `Δ`). So the `n`-th coefficient of `Δ` is that of `deltaSeries`.
+3. **`τ`.** `ramanujanTau n` was defined as the integer equal to that coefficient; integers embed in `ℂ`.
+4. **Modulo 11.** Reduction commutes with products, powers, `X` and `expand`; `P` reduces to `P`. Over `𝔽₁₁`,
+   `P¹¹ = expand 11 P` (Frobenius, `FiniteField.PowerSeries.expand_card`, with `#𝔽₁₁ = 11`). Then `ring`:
+   `X·P²⁴ = X·(P·P·(P¹¹·P¹¹))`.
+5. **Coefficients.** Equal reductions of two integers mean a congruence modulo 11.
+
