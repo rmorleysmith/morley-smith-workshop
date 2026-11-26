@@ -4422,3 +4422,15 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
 6. **The quotient.** Rank 0 gives rank 0 for the points modulo torsion (a quotient), so the regulator is 1
    (TauCeti). Then `Ω·1·1·5/5² = Ω/5`, and `Ω = 5·L(f, 1)`.
 7. **The leading coefficient.** With order 0 it is `F(1) = L(f, 1)`.
+
+### S48 stage 12(b). The torsion of 11a1 has order 5 (`tau-track/TauTrack/S48/Torsion11.lean`, 26 Nov 2026)
+
+1. **`#E(𝔽₃) = 5`.** TauCeti: on an elliptic model the point count is the number of solutions plus 1. The solutions of
+   `y² + y = x³ − x² − 10x − 20` in `𝔽₃ × 𝔽₃` are enumerated by `decide`: 4.
+2. **Ramification.** `p ∈ (3)^{p−1}` would mean `3^{p−1} | p`, but `p < 3^{p−1}` for every prime `p`
+   (`p − 1 < 2^{p−1} < 3^{p−1}`).
+3. **The bound.** `Δ = −11⁵ ∉ (3)`, so the integral model at 3 is elliptic. TauCeti: under 2, reduction is injective
+   on the whole torsion subgroup, so its order divides the number of points of the reduced curve, which is the
+   number over `ZMod 3` (TauCeti), which is 5.
+4. **The point.** `(5, 5)` has additive order 5 (S35), so it lies in the torsion subgroup and 5 divides its order.
+5. Two natural numbers that divide each other are equal.

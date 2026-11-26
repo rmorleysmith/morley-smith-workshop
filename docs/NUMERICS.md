@@ -86,6 +86,16 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S48 stage 12(b): the torsion of 11a1 modulo 3 (26 Nov 2026, `scripts/numerics/torsion_11a_mod3.py`)
+
+Standard library, exact, asserting (A–C). Record: `docs/S48-PROGRESS.md`, stage 12(b). The theorem `#E(ℚ)_tors = 5`
+is `[Lean]` (`Torsion11.lean`); the script records the numbers.
+- `E(𝔽₃) = {O, (1, 0), (1, 2), (2, 0), (2, 2)}`; `a₃ = −1`.
+- `O, (5, 5), (16, −61), (16, 60), (5, −6)`: on the curve, `5·(5, 5) = O` by the chord and tangent law in exact
+  rationals; reductions modulo 3: `(2, 2), (1, 2), (1, 0), (2, 0)`, a bijection onto `E(𝔽₃)`.
+- `#E(𝔽_p) = 5, 5, 5, 10, 10, 20, 20, 25` for `p = 2, 3, 5, 7, 13, 17, 19, 23`; `p + 1 − #E(𝔽_p)` equals the
+  coefficient `a_p` of `η(z)²η(11z)²`.
+
 ## S48 stage 10: `X₀(23)` inside its Jacobian (26 Nov 2026, `scripts/numerics/x0_23_exact.py`)
 
 Standard library, integers only, 0.1 seconds, asserting (A–J). Record: `docs/S48-PROGRESS.md`, stage 10.

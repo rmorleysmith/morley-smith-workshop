@@ -5,23 +5,25 @@ public import TauCeti.AlgebraicGeometry.EllipticCurve.WorkedExamples
 public import TauCeti.NumberTheory.ModularForms.LFunction.Basic
 public import TauTrack.ElevenFunctionalEquation.CentralValue
 public import TauTrack.LevelEleven.Basic
+public import TauTrack.S48.Torsion11
 import Mathlib.Tactic
 
 /-!
-# The Birch and Swinnerton-Dyer conjecture for 11a1, from named inputs
+# The Birch and Swinnerton-Dyer conjecture for 11a1, from five named inputs
 
 `E : y² + y = x³ − x² − 10x − 20` (Cremona 11a1; TauCeti's `curve11a2`, the LMFDB label), over `ℚ`, and
 `f = η(z)²η(11z)²` (`eta11Form`). TauCeti states the conjecture (`WeierstrassCurve.BirchSwinnertonDyer`) for every
 analytic continuation of the Dirichlet series of `E` to a connected open set containing `s = 1`. Here it is derived
-for this curve from six inputs, each a named field of `BSDInputs11`:
+for this curve from five inputs, each a named field of `BSDInputs11`:
 
 * `modularity`: the Dirichlet coefficients of `L(E, s)` are the coefficients of `f`;
 * `maninConstant`: the real period of the minimal model is `5·L(f, 1)`, the real period of the lattice of
   `2πi·f(z)dz` (the Manin constant is 1);
 * `rank`: `E(ℚ)` has rank 0;
 * `sha`: the Shafarevich–Tate group is trivial;
-* `tamagawa`: the product of the Tamagawa numbers is 5;
-* `torsion`: the torsion subgroup has order 5.
+* `tamagawa`: the product of the Tamagawa numbers is 5.
+
+The torsion subgroup has order 5 by `card_torsion_curve11a2` (stage 12(b)); it was a sixth input in stage 12(a).
 
 What Lean supplies:
 
@@ -31,11 +33,11 @@ What Lean supplies:
   `s = 1`**, where `L(f, s)` is Mathlib's entire `ModularForm.L` (through TauCeti's comparison of the Dirichlet series
   of a cusp form with `ModularForm.L`).
 * `Lf_one_ne_zero`: `L(f, 1) ≠ 0` (it is `2π∫₀^∞ f(iy)dy > 0`, `ElevenFunctionalEquation/CentralValue.lean`).
-* `bsdQuotient_eq`: under the other five inputs the Birch–Swinnerton-Dyer quotient is `Ω·1·1·5/5² = Ω/5 = L(f, 1)`
-  (the regulator is 1 in rank 0, TauCeti).
+* `bsdQuotient_eq`: under the other four inputs the Birch–Swinnerton-Dyer quotient is `Ω·1·1·5/5² = Ω/5 = L(f, 1)`
+  (the regulator is 1 in rank 0, TauCeti; the torsion order is 5, `Torsion11.lean`).
 * `birchSwinnertonDyer_11a1`: **the inputs imply `WeierstrassCurve.BirchSwinnertonDyer` for 11a1.**
 
-Nothing here proves any of the six inputs. S48 stage 12(a) (`docs/S48-PROGRESS.md`).
+Nothing here proves any of the five inputs. S48 stages 12(a), 12(b) (`docs/S48-PROGRESS.md`).
 -/
 
 @[expose] public section
@@ -119,8 +121,6 @@ structure BSDInputs11 : Prop where
   sha : Nat.card E11Q.sha = 1
   /-- **The product of the Tamagawa numbers is 5** (`c₁₁ = 5`, and `c_p = 1` elsewhere). -/
   tamagawa : E11Q.tamagawaProduct (R := ℤ) = 5
-  /-- **The torsion subgroup has order 5.** -/
-  torsion : Nat.card (AddCommGroup.torsion E11Q.toAffine.Point) = 5
 
 /-- Under modularity, **every continuation of `L(E, s)` agrees with `L(f, s)` on its domain.** -/
 theorem isContinuation_eqOn (h : BSDInputs11) {F : ℂ → ℂ} {U : Set ℂ}
@@ -145,12 +145,12 @@ theorem bsdQuotient_eq (h : BSDInputs11) [Finite E11Q.sha] : (E11Q.bsdQuotient :
     have hle := Submodule.finrank_quotient_le (Submodule.torsion ℤ E11Q.toAffine.Point)
     rw [h.rank] at hle
     exact Nat.le_zero.1 hle
-  rw [bsdQuotient_def, hreg, h.sha, h.tamagawa, h.torsion]
+  rw [bsdQuotient_def, hreg, h.sha, h.tamagawa, card_torsion_curve11a2]
   push_cast
   rw [h.maninConstant]
   ring
 
-/-- **The Birch and Swinnerton-Dyer conjecture for 11a1, from the six inputs**, in TauCeti's form: for every
+/-- **The Birch and Swinnerton-Dyer conjecture for 11a1, from the five inputs**, in TauCeti's form: for every
 continuation of `L(E, s)` to a connected open set containing `1`, the order of vanishing at `1` is the rank, and
 the leading coefficient is the Birch–Swinnerton-Dyer quotient. -/
 theorem birchSwinnertonDyer_11a1 (h : BSDInputs11) : E11Q.BirchSwinnertonDyer where

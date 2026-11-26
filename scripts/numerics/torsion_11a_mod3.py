@@ -1,0 +1,69 @@
+r"""The torsion of 11a1 and its reduction modulo 3 (S48 stage 12(b), 26 Nov 2026). Standard library, exact.
+
+E : y^2 + y = x^3 - x^2 - 10x - 20. The Lean theorem (tau-track/TauTrack/S48/Torsion11.lean) is #E(Q)_tors = 5:
+reduction modulo 3 is injective on torsion and #E(F_3) = 5; (5, 5) has order 5. This script records the numbers.
+
+Asserts:
+A. The affine points of E over F_3 are (1, 0), (1, 2), (2, 0), (2, 2): with the point at infinity, #E(F_3) = 5,
+   so a_3 = 3 + 1 - 5 = -1, the coefficient of q^3 in eta(z)^2 eta(11z)^2.
+B. The five rational torsion points O, P = (5, 5), 2P = (16, -61), 3P = (16, 60), 4P = (5, -6) lie on E
+   (chord and tangent in exact rationals; 5P = O), and reduce modulo 3 to the five points of E(F_3), bijectively.
+C. #E(F_p) is divisible by 5 for p = 2, 3, 5, 7, 13, 17, 19, 23 (the point of order 5 reduces injectively), and
+   p + 1 - #E(F_p) is the coefficient a_p of the eta product.
+"""
+from fractions import Fraction as Fr
+
+def on_curve(x, y, mod=None):
+    v = y * y + y - (x ** 3 - x * x - 10 * x - 20)
+    return v % mod == 0 if mod else v == 0
+
+# --- A
+pts3 = [(x, y) for x in range(3) for y in range(3) if on_curve(x, y, 3)]
+assert pts3 == [(1, 0), (1, 2), (2, 0), (2, 2)]
+assert len(pts3) + 1 == 5 and 3 + 1 - (len(pts3) + 1) == -1
+
+# --- the group law on y^2 + a3 y = x^3 + a2 x^2 + a4 x + a6 (a1 = 0)
+A2, A3, A4 = Fr(-1), Fr(1), Fr(-10)
+def neg(P):
+    return None if P is None else (P[0], -P[1] - A3)
+def add(P, Q):
+    if P is None: return Q
+    if Q is None: return P
+    (x1, y1), (x2, y2) = P, Q
+    if x1 == x2 and y1 + y2 + A3 == 0:
+        return None
+    lam = (3 * x1 * x1 + 2 * A2 * x1 + A4) / (2 * y1 + A3) if P == Q else (y2 - y1) / (x2 - x1)
+    x3 = lam * lam - A2 - x1 - x2
+    return (x3, -(lam * (x3 - x1) + y1) - A3)
+
+P = (Fr(5), Fr(5))
+mult = [None, P]
+for _ in range(4):
+    mult.append(add(mult[-1], P))
+assert mult[2] == (16, -61) and mult[3] == (16, 60) and mult[4] == (5, -6) and mult[5] is None
+assert all(on_curve(*Q) for Q in mult[1:5])
+red = [(int(Q[0]) % 3, int(Q[1]) % 3) for Q in mult[1:5]]
+assert red == [(2, 2), (1, 2), (1, 0), (2, 0)] and sorted(red) == pts3            # B: a bijection
+
+# --- C: the eta product
+N = 30
+c = [0] * (N + 1); c[0] = 1
+for m in range(1, N + 1):
+    for step in (m, 11 * m):
+        if step > N:
+            continue
+        for _ in range(2):
+            for i in range(N, step - 1, -1):
+                c[i] -= c[i - step]
+a = [0] + c[:N]
+assert a[1:8] == [1, -2, -1, 2, 1, 2, -2]
+counts = []
+for p in (2, 3, 5, 7, 13, 17, 19, 23):
+    n = 1 + sum(1 for x in range(p) for y in range(p) if on_curve(x, y, p))
+    assert n % 5 == 0 and p + 1 - n == a[p], (p, n)
+    counts.append(n)
+assert counts == [5, 5, 5, 10, 10, 20, 20, 25]
+print("A. E(F_3) = {O, (1,0), (1,2), (2,0), (2,2)}: 5 points, a_3 = -1")
+print("B. O, (5,5), (16,-61), (16,60), (5,-6) reduce mod 3 to the five points of E(F_3)")
+print("C. #E(F_p) = 5, 5, 5, 10, 10, 20, 20, 25 for p = 2, 3, 5, 7, 13, 17, 19, 23: divisible by 5; a_p matches")
+print("\nall assertions passed")
