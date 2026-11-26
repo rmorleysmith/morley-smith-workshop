@@ -25,7 +25,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 0(b) | Sources graded in `docs/S48-SOURCES.md` (Markman's two papers; van Geemen, Schoen, Milne; Zagier, Gross–Kohnen–Zagier; LMFDB); the plan regraded (17 items; two corrections: the range of `d` in the secant sheaf, and Schoen's method) | done 26 Nov 2026 | see git log |
 | 1 | A1: Heegner points on 11a1 as theorems. (a): **four points, exactly** (`D = −7, −8, −19, −43`): on the curve; trace `(16, −61)` every time; minus parts as rational points `(36, 484)`, `(−28, 968)`, `(1065/4, 33517/8)`, `(769209/16, 675794317/64)` on the twists `W_D`; a two-prime certificate of infinite order for each; reduction to the node at 11 (`scripts/numerics/heegner_twists_11a.py`). (b): Lean: **the four points lie on `E`** over every commutative ring with the square root; `heegnerTwist D` is TauCeti's quadratic twist and equals `W_D`; **the twist map on points**; the minus parts on `E`; **the four rational points on the twists** (`S48/HeegnerPoints.lean`). (c): Lean: **the four rational points have infinite order** (two-prime certificates, checked in the kernel), and **the four twists have positive rank** (`S48/HeegnerInfiniteOrder.lean`); the links (HU) and `Q_D = P_D − c(P_D)` stay `[script]` | done 26 Nov 2026 | see git log |
 | 2 | B1: **the Abel–Jacobi curve class `γ = Σ a_k ∧ b_k` is Hodge on `ℂ^g/(ℤ^g + Zℤ^g)` for every `Z ∈ ℍ_g`**, and so is every divided power `γ^d/d!`; `Λ(A)` sends the bivector of `S` to that of `ASAᵀ`; Poincaré's formula as a named input (`S48/AbelJacobiClass.lean`); off the product locus the single axis classes are not Hodge (`scripts/numerics/curve_class_hodge.py`) | done 26 Nov 2026 | see git log |
-| 3 | D2, D1: the secant count; `Λ*H¹` as a Clifford module | | |
+| 3 | D2, D1. (a): **the secant condition as arithmetic in `ℚ[Θ]`**: for `n = 3`, `ch(I(kΘ)) ∈ ⟨α, β⟩` iff `k = 1`, `m = d + 1` (Markman's sheaf); `ch = α + β`; the line through `ch(F^∨)` and `ch(F)` meets `t ↦ exp(tΘ)` only at `t² = −d`; for `n = 2`, the ideal sheaf of `d` points has `ch = α`; for genus `≥ 4` curve-ideal sheaves are never secant (`scripts/numerics/secant_sheaf.py`). (b): Lean, `Λ*H¹` as a Clifford module | 3(a) done 26 Nov 2026; (b) next | see git log |
 | 4 | A3: Hecke correspondences on `E_i × E_i` | | |
 | 5 | C1: points as extensions | | |
 | 6 | D3: Markman at `n = 1, 2` in our coordinates | | |
@@ -44,7 +44,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 |---|---|---|---|---|---|
 | 1 | Four Heegner points on 11a1: on the curve, of infinite order | `[Lean]`: on the curve, on the twists, infinite order of the twist points, positive rank of the twists. `[script]`: (HU), and the group-law link from `P_D` to the twist point | `[Lean]` | 1 | done as far as Lean reaches; the links are under Open problems |
 | 2 | `γ` is Hodge on every principally polarised torus | `[Lean]`, all `Z` (stage 2) | `[Lean]`, all `Z` | 2 | done |
-| 3 | The secant sheaf count `m = d + 1`, `k = 1` | `[hand]` | `[script]` | 3(a) | |
+| 3 | The secant sheaf count `m = d + 1`, `k = 1` | `[script]` (stage 3(a)); the Chern characters fed to it are `[hand]` | `[script]` | 3(a) | done |
 | 4 | Hecke correspondences on `E_i × E_i` | `[hand]` | `[Lean]` | 4 | |
 | 5 | `η(z)²η(11z)² ≡ Δ (mod 11)` | `[script]` | `[Lean]` | 7 | |
 | 6 | Points as extensions | `[memory]` | `[Lean]` | 5 | |
@@ -59,6 +59,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **Secant sheaves in `ℚ[Θ]`**: `n = 3`: `ch(I(kΘ)) = (1, k, (k² − m)/2, k³/6 − km/2 + m/3)`, `χ(I(Θ)) = 1 − m` two ways; **secant iff `k = 1`, `m = d + 1`** (`d ≤ 60`, `\|k\| ≤ 30`, `m ≤ 1200`); `d = 1`: `cos Θ + sin Θ`; `d = 4`: `cos 2Θ + ½ sin 2Θ`; `ch(F^∨) = α − β`; the secant line meets `t ↦ exp(tΘ)` only at `t² = −d`; **`n = 2`: `m` points twisted by `kΘ` are secant iff `m = k² + d`; the ideal sheaf of `d` points has `ch = α`**; `n = 1`: everything is secant; genus 4–8: never, for curve-ideal sheaves | `run` (asserts A–F) | `scripts/numerics/secant_sheaf.py` | `[script]`, exact (inputs `[hand]`) |
 | **The Abel–Jacobi curve class on every ppav**: the bivector `bivec S = Σ e_i ∧ Se_i`; **`Λ(A)(bivec S) = bivec(ASAᵀ)`**; `bivec J = 2γ`; if `M² = −1` and `MᵀJM = J` then `A = cos θ + sin θ·M` has `AJAᵀ = J`; **`γ` is fixed by the Deligne circle of every such `M`**; `siegelJ Z` (the complex structure of `ℂⁿ/(ℤⁿ + Zℤⁿ)`); **`γ ∈ Hodge` for every `Z ∈ ℍ_n`**; **every divided power `e_d(ν) = γ^d/d!` is Hodge for every `Z`**; `PoincareFormula` (named input) and the integral span of the `γ^d/d!` inside `Alg ∩ Hodge` | `bivec`, `mulVec_single_one_eq_sum`, `map_bivec`, `curveClass`, `J_mulVec_inl`, `J_mulVec_inr`, `bivec_J`, `circle_mul_J_mul_transpose`, `deligneCircle_mulVecLin`, `curveClass_mem_hodge`, `siegelJ`, `curveClass_mem_siegel`, `curveClass_eq_sum_axisClass`, `esymmClass_mem_siegel`, `PoincareFormula`, `poincare_span_le` | `tau-track/TauTrack/S48/AbelJacobiClass.lean` | `[Lean]` |
 | **The curve class off the product locus**: at `Z = [[i, 1/2], [1/2, i]]`, `J² = −1`, `J` symplectic; `J_*(a₁ ∧ b₁) = (a₁ ∧ b₂ − a₂ ∧ b₁)/2 ≠ 0`, `J_*(γ) = 0`; at `Z = diag(i, i)` each axis class is killed; `g = 1`: `det J = 1`, `tr J = 0` | `run` (asserts A–E) | `scripts/numerics/curve_class_hodge.py` | `[script]`, exact |
 | **Infinite order on the twists of 11a1**: the explicit model `twistModel D` (`= heegnerTwist D`), `Δ = −11⁵(4D)⁶`, elliptic for `D ≠ 0`; twists by `D` and `c²D` agree up to `(U, V) ↦ (c²U, c³V)`; **the two-prime certificate for an integral point of any integral model** (`p, q ∤ Δ`, reductions killed by `m, n`, `gcd(pm, qn) = 1` ⟹ infinite order); **`(36, 484)`, `(−28, 968)`, `(1065, 33517)`, `(769209, 675794317)` have infinite order** on the twists by `−7, −8, −76, −688`; **these twists have positive rank** | `twistModel`, `heegnerTwist_eq_twistModel`, `Δ_twistModel`, `isElliptic_twistModel`, `equation_heegnerTwist_sq_mul`, `twistPoint_scaled`, `not_isOfFinAddOrder_of_certificate`, `finrank_pos_of_not_isOfFinAddOrder`, `nonsingular_twistPoint_neg7`, `twistPoint_neg7`, `not_isOfFinAddOrder_twistPoint_neg7` (and `_neg8`, `_neg76`, `_neg688`), `finrank_heegnerTwist_pos` | `tau-track/TauTrack/S48/HeegnerInfiniteOrder.lean` | `[Lean]` (uses TauCeti's `not_isOfFinAddOrder_of_coprime` and Mordell–Weil) |
@@ -445,3 +446,60 @@ a vanishing `L`-value; the `L`-value side is stage 8.
   the blocks are not classes of curves any more, but their sum is. The cross terms `a₁ ∧ b₂ − a₂ ∧ b₁` are exactly
   what obstructs the single blocks.
 - *The landscape.* For `g = 1` the statement is `det(cos θ + sin θ·J) = 1`; the family is the `τ`-plane of the orbifold.
+
+## Stage 3(a): the secant sheaves, as arithmetic in `ℚ[Θ]` (26 Nov 2026)
+
+**Objects.**
+- `X`: a principally polarised abelian variety of dimension `n`, with theta class `Θ ∈ H²(X)`. `∫Θⁿ = n!`, so the class
+  of a point is `[pt] = Θⁿ/n!`.
+- A **coherent sheaf** on `X`: for us, a line bundle `𝒪(kΘ)`, the structure sheaf `𝒪_Z` of a subvariety `Z` (functions
+  on `Z`), or its **ideal sheaf** `I_Z` (functions on `X` vanishing on `Z`). They fit in `0 → I_Z → 𝒪_X → 𝒪_Z → 0`.
+- The **Chern character** `ch(F) ∈ H^{ev}(X, ℚ)`: a cohomology class attached to a sheaf, starting with its rank and
+  first Chern class. It is additive on exact sequences (`ch(I_Z) = 1 − ch(𝒪_Z)`), and tensoring with `𝒪(kΘ)` multiplies
+  it by `exp(kΘ)`. On an abelian variety `χ(F) = ∫ch(F)` (Riemann–Roch with trivial Todd class).
+- The even cohomology is the half-spin module `S⁺` (plan §2.2). Inside it, the **pure spinors**
+  `exp(±√−d·Θ) = α ± √−d·β`, with `α = Σ(−d)^jΘ^{2j}/(2j)!`, `β = Σ(−d)^jΘ^{2j+1}/(2j+1)!`, and the **secant plane**
+  `P = ⟨α, β⟩` (Markman, `[source, P]`).
+
+**Maps.**
+- `F ↦ ch(F)`, from sheaves to `S⁺`. A sheaf is **`K`-secant** when its image lies in `P`.
+- The dual `F ↦ F^∨` changes the sign of the odd-degree parts of `ch`.
+
+**Result** (`[script]`, `scripts/numerics/secant_sheaf.py`, exact, 4 s). The Chern characters fed in are `[hand]`
+(Grothendieck–Riemann–Roch; `ch(𝒪_C) = [C] + (1 − g)[pt]`, `[C] = Θ^{g−1}/(g−1)!` on a Jacobian).
+- **A.** `n = 3`, `m` translates of the Abel–Jacobi curve, twisted by `kΘ`:
+  `ch = 1 + kΘ + ((k² − m)/2)Θ² + (k³/6 − km/2 + m/3)Θ³`. Cross-check: `χ(I(Θ)) = 1 − m`, also obtained as
+  `χ(𝒪(Θ)) − m·χ(𝒪_C(Θ)) = 1 − m·1`.
+- **B. The secant condition** holds iff **`k = 1` and `m = d + 1`**: exactly Markman's `F₁ = I_{∪C_i}(Θ)` with `d + 1`
+  translates. Then `ch = α + β`. With `m = k² + d` from degree 2, the degree-3 condition is `−2(k − 1)(k² + d) = 0`.
+- **C.** `ch(F^∨) = α − β`. The line through `α − β` and `α + β` meets the curve of pure spinors `t ↦ exp(tΘ)` only where
+  `t² = −d`: at two conjugate points over `ℚ(√−d)`, never at a rational point. This is his Thm 1.4.1(1) in the
+  subring `ℚ[Θ]`.
+- **D. `n = 2`** (an abelian surface): `m` points twisted by `kΘ` are secant iff `m = k² + d`, for every `k`. For
+  `k = 0`: **the ideal sheaf of `d` points has `ch = 1 − d[pt] = α`.**
+- **E. `n = 1`**: `P` is all of `H^{ev}`; every sheaf is secant.
+- **F. Genus `≥ 4`**: ideal sheaves of translates of the Abel–Jacobi curve, twisted by `kΘ`, are never secant. The
+  `Θ²` coefficient would have to be `−d/2`, and it is `k²/2`. The curve has codimension 2 only in genus 3.
+
+**Worked example** (`n = 3`, `d = 4`, so `K = ℚ(√−4) = ℚ(i)`; five translates).
+- `ch(I) = 1 − 5(Θ²/2 − Θ³/3) = 1 − (5/2)Θ² + (5/3)Θ³`.
+- Times `exp(Θ) = 1 + Θ + Θ²/2 + Θ³/6`: degree 2 gives `1/2 − 5/2 = −2`; degree 3 gives `1/6 − 5/2 + 5/3 = −2/3`.
+- `ch(I(Θ)) = (1 − 2Θ²) + (Θ − (2/3)Θ³) = cos 2Θ + ½ sin 2Θ = α + β`, and `χ = 6·(−2/3) = −4 = 1 − 5`.
+
+**What it means.**
+1. Among twisted ideal sheaves of translates of the curve, the secant condition has one solution, and it is
+   Markman's. The count `d + 1` is forced by arithmetic in `ℚ[Θ]`.
+2. In dimension 2 the secant sheaves are ideal sheaves of **points**. For `ℚ(i)` with `d = 1`: one point on an
+   abelian surface. Our fourfold `E_i⁴` is `X × X̂` with `X = E_i × E_i`, so stage 6 can start from a point of
+   `E_i × E_i`.
+3. Genus 3 is special because the curve has codimension 2 there. In higher genus the natural candidate would be the
+   codimension-2 locus `W_{g−2}` (class `Θ²/2`); its Chern character is not known to us (`[speculation]`).
+
+**The tandem line.**
+- *Twin (BSD).* A point `P` of an elliptic curve is the line bundle `𝒪(P − O)`: a cycle packaged as a sheaf. Here a
+  union of curves (or, for `n = 2`, a set of points) is packaged as an ideal sheaf, so that it can be transported.
+- *Special point and transport.* The special point is a Jacobian inside the moduli of threefolds; the transport is
+  Orlov's equivalence and the deformation theorem (stages 6, 13).
+- *Four curves.* `n = 1` is the case of the four curves: nothing to select, every sheaf is secant.
+- *The landscape.* `cos Θ + sin Θ` at `d = 1` has the shape of the Deligne circle `cos θ + sin θ·J`; both are real and
+  imaginary parts of an exponential. A formal resemblance only.

@@ -86,6 +86,15 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S48 stage 3(a): secant sheaves in `ℚ[Θ]` (26 Nov 2026, `scripts/numerics/secant_sheaf.py`)
+
+Standard library, exact, 4 seconds, asserting. Record: `docs/S48-PROGRESS.md`, stage 3(a).
+- `n = 3`: `ch(I(kΘ)) = (1, k, (k² − m)/2, k³/6 − km/2 + m/3)`; secant iff `k = 1`, `m = d + 1` (`d ≤ 60`); `d = 4`:
+  `cos 2Θ + ½ sin 2Θ`; `χ(I(Θ)) = 1 − m`.
+- The secant line meets `t ↦ exp(tΘ)` only at `t² = −d`.
+- `n = 2`: `m` points twisted by `kΘ` are secant iff `m = k² + d`; the ideal sheaf of `d` points has `ch = α`.
+- Genus 4–8: curve-ideal sheaves are never secant.
+
 ## S48 stage 2: the curve class off the product locus (26 Nov 2026, `scripts/numerics/curve_class_hodge.py`)
 
 Standard library, exact, instant, asserting. Record: `docs/S48-PROGRESS.md`, stage 2.

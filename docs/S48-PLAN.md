@@ -114,7 +114,8 @@ Take `K = ℚ(√−d)`, `X` a principally polarised threefold with theta class 
 - **Correction.** The arithmetic allows `d = 1` (two translates, `ch = cos Θ + sin Θ`), but his §1.4 requires
   `d ≥ 3`. For `K = ℚ(i) = ℚ(√−4)` take `d = 4`: **five translates**, with `ch = cos 2Θ + ½ sin 2Θ`.
 
-Making the computation an asserting script is stage D2.
+Asserted in stage 3(a) (`scripts/numerics/secant_sheaf.py`), which also finds: for `n = 2` the ideal sheaf of `d`
+points has `ch = α`; in genus `≥ 4` curve-ideal sheaves are never secant.
 
 ### 2.5 Where it meets our walls, and what we take from it
 
