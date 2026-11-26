@@ -96,6 +96,7 @@ Standard library, exact, 0.04 seconds, asserting. Record: `docs/S48-PROGRESS.md`
 - Two-prime certificates of infinite order (orders of reductions): twist points `(3, 3; 5, 7)`, `(3, 5; 23, 23)`,
   `(3, 3; 5, 5)`, `(3, 3; 5, 7)`.
 - `11² ∣ V`, and each twist point reduces to the node mod 11.
+- Added in stage 1(c): `#W_D(𝔽_p) = p + 1 − χ_D(p)a_p` for `p = 3, 5, 7, 13`, `a_p` from `η(z)²η(11z)²`.
 
 ## S48 probe: Heegner points on 11a1 (26 Nov 2026, `scripts/numerics/heegner_points_11a.py`)
 

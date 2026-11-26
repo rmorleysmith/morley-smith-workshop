@@ -4187,3 +4187,25 @@ Script-level with a `[hand]` argument; the inputs are sources (Cohen 1975, Kohne
 
 Not proved: (HU) `P_D = φ(τ_D)` `[S48 stage 1, script]`; `Q_D = P_D − c(P_D)` in the group law
 `[S48 stage 1, script]`; infinite order `[S48 stage 1(c), next]`.
+
+### S48 stage 1(c). The twist points have infinite order (`tau-track/TauTrack/S48/HeegnerInfiniteOrder.lean`, 26 Nov 2026)
+
+Follows TauCeti's `MordellWeil/WorkedExamples/Curve37a1.lean`, generalised from the point `(0, 0)` to any integral
+point of any integral model.
+1. **The model.** `twistModel D = ⟨0, −4D, 0, −160D², −1264D³⟩` equals `heegnerTwist D`; `Δ = −11⁵(4D)⁶` by `ring`.
+2. **Reduction of an integral point.** At a prime `v ∋ p` of `ℤ`: the residue field has characteristic `p`; the
+   reduced integral model is `(W mod p)` base-changed along `ZMod p → k` (`map_integralModel_baseChange_eq_map`); an
+   integer `n` has valuation `≤ 1` and residue `(n : k)` (it is the image of `n` in the valuation subring). So
+   `reductionHom` sends `(a, b)` to `((a : k), (b : k))` (`reductionHom_some_of_valuation_le_one`).
+3. **Transport of the finite computation.** `m·(a, b) = O` over `ZMod p` maps along `ZMod p → k`
+   (`Point.mapAlong_zsmul`), giving `m·reductionHom(P) = O`.
+4. **The certificate.** Good reduction at `p`, `q` from `IsCoprime p Δ` (`isElliptic_integralModel_baseChange`); then
+   TauCeti's `not_isOfFinAddOrder_of_coprime`.
+5. **Coprimality to `Δ`.** `p` coprime to `2·11·|D|` gives `p` coprime to `−11⁵(4D)⁶` (`isCoprime_Δ`).
+6. **The four points.** Nonsingularity over `ℚ` by `norm_num`; over `ZMod p` and the multiples `m·P = O` by
+   `decide +kernel`.
+7. **Rank.** A point of infinite order with Mordell–Weil gives `finrank > 0`; `rw` along
+   `heegnerTwist D = twistModel D`.
+
+Not proved: the group isomorphism between the twists by `D` and `c²D` `[S48 stage 1, open problems]`; the group-law
+link from `P_D` to the twist point `[S48 stage 1, open problems]`; (HU) `[S48 stage 1, blocked: no uniformisation]`.

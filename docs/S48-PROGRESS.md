@@ -23,7 +23,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 |---|---|---|---|
 | 0(a) | Library scan (Mathlib, TauCeti pin and upstream, AxiomMath, open Mathlib PRs); this file | done 26 Nov 2026 | see git log |
 | 0(b) | Sources graded in `docs/S48-SOURCES.md` (Markman's two papers; van Geemen, Schoen, Milne; Zagier, Gross–Kohnen–Zagier; LMFDB); the plan regraded (17 items; two corrections: the range of `d` in the secant sheaf, and Schoen's method) | done 26 Nov 2026 | see git log |
-| 1 | A1: Heegner points on 11a1 as theorems. (a): **four points, exactly** (`D = −7, −8, −19, −43`): on the curve; trace `(16, −61)` every time; minus parts as rational points `(36, 484)`, `(−28, 968)`, `(1065/4, 33517/8)`, `(769209/16, 675794317/64)` on the twists `W_D`; a two-prime certificate of infinite order for each; reduction to the node at 11 (`scripts/numerics/heegner_twists_11a.py`). (b): Lean: **the four points lie on `E`** over every commutative ring with the square root; `heegnerTwist D` is TauCeti's quadratic twist and equals `W_D`; **the twist map on points**; the minus parts on `E`; **the four rational points on the twists** (`S48/HeegnerPoints.lean`). (c): Lean, infinite order | 1(a), 1(b) done 26 Nov 2026; (c) next | see git log |
+| 1 | A1: Heegner points on 11a1 as theorems. (a): **four points, exactly** (`D = −7, −8, −19, −43`): on the curve; trace `(16, −61)` every time; minus parts as rational points `(36, 484)`, `(−28, 968)`, `(1065/4, 33517/8)`, `(769209/16, 675794317/64)` on the twists `W_D`; a two-prime certificate of infinite order for each; reduction to the node at 11 (`scripts/numerics/heegner_twists_11a.py`). (b): Lean: **the four points lie on `E`** over every commutative ring with the square root; `heegnerTwist D` is TauCeti's quadratic twist and equals `W_D`; **the twist map on points**; the minus parts on `E`; **the four rational points on the twists** (`S48/HeegnerPoints.lean`). (c): Lean: **the four rational points have infinite order** (two-prime certificates, checked in the kernel), and **the four twists have positive rank** (`S48/HeegnerInfiniteOrder.lean`); the links (HU) and `Q_D = P_D − c(P_D)` stay `[script]` | done 26 Nov 2026 | see git log |
 | 2 | B1: the Abel–Jacobi curve class `γ` is Hodge for every `Z ∈ ℍ_g` | | |
 | 3 | D2, D1: the secant count; `Λ*H¹` as a Clifford module | | |
 | 4 | A3: Hecke correspondences on `E_i × E_i` | | |
@@ -42,7 +42,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | # | Result | Grade now | Target | Stage | Status |
 |---|---|---|---|---|---|
-| 1 | Four Heegner points on 11a1: on the curve, of infinite order | on the curve and on the twists: `[Lean]` (stage 1(b)); infinite order: `[script]` with certificates | `[Lean]` | 1 | 1(b) done; 1(c) next |
+| 1 | Four Heegner points on 11a1: on the curve, of infinite order | `[Lean]`: on the curve, on the twists, infinite order of the twist points, positive rank of the twists. `[script]`: (HU), and the group-law link from `P_D` to the twist point | `[Lean]` | 1 | done as far as Lean reaches; the links are under Open problems |
 | 2 | `γ` is Hodge on every principally polarised torus | `[Lean]` on `E_i^g` | `[Lean]`, all `Z` | 2 | |
 | 3 | The secant sheaf count `m = d + 1`, `k = 1` | `[hand]` | `[script]` | 3(a) | |
 | 4 | Hecke correspondences on `E_i × E_i` | `[hand]` | `[Lean]` | 4 | |
@@ -59,13 +59,23 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **Infinite order on the twists of 11a1**: the explicit model `twistModel D` (`= heegnerTwist D`), `Δ = −11⁵(4D)⁶`, elliptic for `D ≠ 0`; twists by `D` and `c²D` agree up to `(U, V) ↦ (c²U, c³V)`; **the two-prime certificate for an integral point of any integral model** (`p, q ∤ Δ`, reductions killed by `m, n`, `gcd(pm, qn) = 1` ⟹ infinite order); **`(36, 484)`, `(−28, 968)`, `(1065, 33517)`, `(769209, 675794317)` have infinite order** on the twists by `−7, −8, −76, −688`; **these twists have positive rank** | `twistModel`, `heegnerTwist_eq_twistModel`, `Δ_twistModel`, `isElliptic_twistModel`, `equation_heegnerTwist_sq_mul`, `twistPoint_scaled`, `not_isOfFinAddOrder_of_certificate`, `finrank_pos_of_not_isOfFinAddOrder`, `nonsingular_twistPoint_neg7`, `twistPoint_neg7`, `not_isOfFinAddOrder_twistPoint_neg7` (and `_neg8`, `_neg76`, `_neg688`), `finrank_heegnerTwist_pos` | `tau-track/TauTrack/S48/HeegnerInfiniteOrder.lean` | `[Lean]` (uses TauCeti's `not_isOfFinAddOrder_of_coprime` and Mordell–Weil) |
 | **Heegner points on 11a1, in Lean**: the four points on `E` over any commutative ring with the square root (`ω² = ω − 2` for `D = −7`), and in the orders `ℤ[ω]`, `ℤ[√−2]`, `ℤ[√−19]`, `ℤ[√−43]`; `heegnerTwist D := curve11a2.quadraticTwistOf 0 (−D)` equals `V² = U³ − 4DU² − 160D²U − 1264D³`; **the twist map `(x, y) ↦ (4Dx, 4Ds(2y + 1))` carries points of `E` to points of the twist** (`s² = D`); a point `(x, −1/2 + ts)` is on `E` when `Dt² = x³ − x² − 10x − 79/4`; the four minus parts on `E`; the twist map sends them to `(4Dx, 8D²t)`; **`(36, 484)`, `(−28, 968)`, `(1065/4, 33517/8)`, `(769209/16, 675794317/64)` lie on the twists** | `equation_heegner_neg7`, `…_neg8`, `…_neg19`, `…_neg43`, `heegnerTwist`, `heegnerTwist_eq`, `equation_heegnerTwist_iff`, `equation_heegnerTwist_of_equation`, `equation_minus`, `equation_minus_neg7`–`…_neg43`, `twistMap_minus`, `equation_twistPoint_neg7`–`…_neg43`, `twistPoint_eq`, `equation_heegner_neg7_order`–`…_neg43_order` | `tau-track/TauTrack/S48/HeegnerPoints.lean` | `[Lean]` |
 | **Four Heegner points on 11a1, exactly**: 11 splits for the Heegner numbers `2, 7, 19, 43` only; each `P_D` on `E` over `ℚ(√D)`; **trace `P + c(P) = (16, −61) = 2·(5, 5)`** for all four; minus part `Q = (x, −1/2 + t√D)`, `x, t ∈ ℚ`; **twist points `(U, V) = (4Dx, 8D²t)` on `W_D : V² = U³ − 4DU² − 160D²U − 1264D³`**: `(36, 484)`, `(−28, 968)`, `(1065/4, 33517/8)`, `(769209/16, 675794317/64)`; `nQ ≠ O` for `n ≤ 12`; **two-prime certificates** (twist: `(3, 5)`, `(3, 23)`, `(3, 5)`, `(3, 5)`; over `K` at split primes too); `11² ∣ V` and reduction to the node of `W_D` mod 11 | `run` (asserts A–H) | `scripts/numerics/heegner_twists_11a.py` | `[script]`, exact (standard library) |
 | **Heegner points on 11a1, probe**: periods of seven elements of `Γ₀(11)` in `ℤΩ + ℤω₂` (`Ω = 5L(f, 1)`); `z = Ω/5 ↦ (16, −61)`; `φ(τ_D)` for `D = −7, −8, −19` equals `((1 − √−7)/2, −2 − 2√−7)`, `(−3 + √−2, 3 + 3√−2)`, `(−7 + 2√−19, 37 + 2√−19)` to 60 digits; each on the curve exactly | asserts A–D | `scripts/numerics/heegner_points_11a.py` | `[script]` (mpmath; the on-curve check exact) |
 
 ## Open problems
 
-(none yet)
+- **Stage 1: the links that stay `[script]`.**
+  - **(HU)** `P_D = φ(τ_D)`: needs the uniformisation `ℂ/Λ_f → E(ℂ)`, which no library has (60 digits,
+    `heegner_points_11a.py`).
+  - `Q_D = P_D − c(P_D)` in the group law of `E(ℚ(√D))` (exact, `heegner_twists_11a.py`). Lean has the field
+    (`QuadraticAlgebra` over `ℚ`) and the group law; the computation was not formalised.
+  - The twist map as a group homomorphism `E(K)⁻ → W_D(ℚ)`, and the group isomorphism between the twists by `D` and
+    `c²D`: Lean has both only as maps of solutions of the equations (`equation_heegnerTwist_of_equation`,
+    `equation_heegnerTwist_sq_mul`).
+  - So "`P_D` has infinite order in `E(K)`" is the Lean theorem about the twist point plus these `[script]` links, not
+    one Lean theorem.
 
 ## Construction sheets
 
@@ -312,3 +322,62 @@ or the certificate at split primes of `K` (also computed: `(23, 25; 79, 9)`, `(3
 - *The split.* The twist map is the algebraic form of the split: it needs `√D`, so it mixes the two eigenspaces of
   conjugation, and it turns the minus part into rational data.
 - *The landscape.* `heegnerTwist` is built on `curve11a2`, the curve of S35.
+
+## Stage 1(c): the twist points have infinite order, in Lean (26 Nov 2026)
+
+**Objects.**
+- An **integral model** `W`: a Weierstrass curve with coefficients in `ℤ`, and an **integral point** `(a, b)` on it.
+- For a prime `p` not dividing the discriminant `Δ`, the **reduced curve** `W mod p` over `𝔽_p = ℤ/p`, again an
+  elliptic curve, with a finite group `W(𝔽_p)` of points.
+- A point has **finite order** (is a *torsion* point) if some multiple `N·P`, `N ≥ 1`, is the zero point `O`; otherwise
+  **infinite order**. The **rank** of `W(ℚ)` is the number of independent points of infinite order (`W(ℚ)` is finitely
+  generated: the Mordell–Weil theorem, `[Lean]` in TauCeti).
+
+**Maps.**
+- **Reduction** `W(ℚ) → W(𝔽_p)`: reduce the coordinates mod `p`. It is a group homomorphism, and it is **injective on
+  torsion points of order prime to `p`** (Silverman VII.3.1; `[Lean]` in TauCeti).
+- The change of model `(U, V) ↦ (c²U, c³V)` from the twist by `D` to the twist by `c²D`
+  (`equation_heegnerTwist_sq_mul`). It turns the fractional points for `D = −19, −43` into integral ones.
+
+**Result** `[Lean]`, `tau-track/TauTrack/S48/HeegnerInfiniteOrder.lean` (standard axioms, no `sorry`).
+- `not_isOfFinAddOrder_of_certificate`: **the certificate, for any integral model and integral point.** If `p`, `q` do
+  not divide `Δ`, the reductions are killed by `m`, `n`, and `gcd(p·m, q·n) = 1`, then the point has infinite order.
+  (TauCeti proves the general statement over a Dedekind domain; this specialises it to `ℤ` with integer coordinates,
+  following its proof for 37a1.)
+- `Δ_twistModel`: the twist has `Δ = −11⁵(4D)⁶`, so every prime not dividing `2·11·D` is good.
+- **The four points:**
+
+  | twist by | point | `(p, m)` | `(q, n)` | `gcd(pm, qn)` |
+  |---|---|---|---|---|
+  | `−7` | `(36, 484)` | `(3, 3)` | `(5, 7)` | `gcd(9, 35) = 1` |
+  | `−8` | `(−28, 968)` | `(5, 7)` | `(13, 9)` | `gcd(35, 117) = 1` |
+  | `−76 = 2²·(−19)` | `(1065, 33517)` | `(3, 3)` | `(5, 5)` | `gcd(9, 25) = 1` |
+  | `−688 = 4²·(−43)` | `(769209, 675794317)` | `(3, 3)` | `(5, 7)` | `gcd(9, 35) = 1` |
+
+  Each finite computation (`m·P = O` in `W(𝔽_p)`) is done in Lean's kernel.
+- `finrank_heegnerTwist_pos`: **the quadratic twists of 11a1 by `−7`, `−8`, `−19` and `−43` have positive rank**
+  (the last two in the models for `−76`, `−688`).
+
+**Worked example** (the twist by `−7`, point `(36, 484)`).
+- Mod 3 the curve is `V² = U³ + U² + 2U + 1` and the point is `(0, 1)`. The tangent there has slope 1, so
+  `2P = (0, 2) = −P` and `3P = O`: order 3.
+- Mod 5 the point is `(1, 4)`, of order 7.
+- Suppose the rational point had finite order `N > 1`, and let `ℓ` be a prime dividing `N`. Then a multiple of the
+  point has order exactly `ℓ`. If `ℓ ≠ 3`, that multiple survives reduction mod 3, so `ℓ` divides 3; so in any case
+  `ℓ ∣ 3·3`. In the same way `ℓ ∣ 5·7`. No prime divides both 9 and 35.
+- `[script]`: `#W(𝔽_3) = 3 = 3 + 1 − χ(3)a₃` and `#W(𝔽_5) = 7 = 5 + 1 − χ(5)a₅`, with `a₃ = −1`, `a₅ = 1` the coefficients
+  of `η(z)²η(11z)²` and `χ = χ_{−7}`. So the point generates both groups, and the certificate's numbers are read off
+  our level-11 form.
+
+**What it means.** The four Heegner points now end in Lean theorems: explicit rational points of infinite order on
+four curves, hence four curves of positive rank. For each twist this is the "rank ≥ 1" half of what BSD predicts from
+a vanishing `L`-value; the `L`-value side is stage 8.
+
+**The tandem line.**
+- *Twin (Hodge).* S47's `fourCurves_gram`: the four curves are independent because a `4 × 4` determinant is `−4 ≠ 0`.
+  Both are finite certificates that an explicit cycle is not trivial rationally.
+- *Special point and transport.* Reduction mod `p` is a second transport, from `ℚ` to a finite field, and the proof
+  uses two special fibres.
+- *The split.* The certificate lives entirely on the twist, the minus block of `E(K)`.
+- *The landscape.* The group orders `p + 1 − χ_D(p)a_p` come from the level-11 form (`[script]`, for
+  `p = 3, 5, 7, 13`); `Δ = −11⁵(4D)⁶` carries the conductor 11.

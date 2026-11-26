@@ -28,6 +28,9 @@ F. **Certificates of infinite order** for (U, V) on W_D over Q, in the form TauC
    on torsion prime to p.) So each (U, V), hence each Q and each P_D, has infinite order.
 G. The same certificate for P_D itself at primes p split in K (p != 2, 11), with sqrt(D) mapped to a root mod p.
 
+I. Point counts: #W_D(F_p) = p + 1 - chi_D(p) a_p for p = 3, 5, 7, 13 (where the model is good), with a_p = -1, 1, -2, 4
+   the coefficients of eta(z)^2 eta(11z)^2. So the orders in the certificates divide numbers read off the form: for
+   D = -7, #W(F_3) = 3 and #W(F_5) = 7, and the point generates both groups.
 H. At the bad prime 11: 11^2 divides the numerator of V, and (U, V) reduces to the singular point of W_D mod 11
    (V = 0 and U a double root of the cubic), for all four D.
 
@@ -245,6 +248,13 @@ def run():
             dataK.append((p, order(Pp, Ep, p + 2 + 2 * isqrt(p) + 2)))
         certK = next(((p, n, q, k) for i, (p, n) in enumerate(dataK) for (q, k) in dataK[i + 1:]
                       if gcd(p * n, q * k) == 1), None)
+        # I. point counts on the twist: #W_D(F_p) = p + 1 - chi_D(p) a_p(f), a_p from eta(z)^2 eta(11z)^2
+        for pp, ap in ((3, -1), (5, 1), (7, -2), (13, 4)):
+            if Delta % pp == 0:
+                continue
+            cnt = 1 + sum(1 for u in range(pp) for w in range(pp)
+                          if (w * w - (u ** 3 + a2 * u * u + a4 * u + a6)) % pp == 0)
+            assert cnt == pp + 1 - kron_disc(D, pp) * ap, (D, pp, cnt)
         # H. at the bad prime 11 the twist point reduces to the singular point (the node) of W_D mod 11
         U11 = Fp(U.numerator, 11) / Fp(U.denominator, 11)
         V11 = Fp(V.numerator, 11) / Fp(V.denominator, 11)
