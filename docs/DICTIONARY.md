@@ -411,3 +411,76 @@ Hessian scalar, `½s(s − 1)E*(ρ, s)·g`, a strict minimum `[script: systole_e
 sixth power of the determinant of its Laplacian (Osgood–Phillips–Sarnak 1988 `[source, S]`). *Example:* `det′Δ` is
 `0.3557527628` at ρ (its maximum) and `η(i)⁴ = 0.3483009824` at i (a saddle), and `y⁶|Δ| → 0` like `|q|` at the node
 `[script]`.
+
+## 8. The boundary of `A_g`: Φ, cusp forms, the minimal class and matroids (S46 stage 9, 26 Nov 2026)
+
+Tags as in `docs/S46-PROGRESS.md`. The Lean files are in `tau-track/TauTrack/Siegel/` (Φ) and `tau-track/TauTrack/S46/`.
+The account is `docs/S46-PACKAGE.md`.
+
+**Satake compactification** (old: "the Satake–Baily–Borel compactification"; "adding the cusps"). The compactification
+`A_g^* = A_g ⊔ A_{g−1} ⊔ ⋯ ⊔ A₀` of the moduli space of ppavs, in which a degenerating family lands on the stratum of its
+abelian part. Siegel's operator `Φ` is restriction of a modular form to the stratum `A_{g−1}` (van der Geer §5, §11;
+Ghitza–Mullane `[source, P]`). It forgets the toric part of a degeneration. *Example:* `A₁^* = A₁ ⊔ {∞}`, the `j`-line
+with its cusp; along every maximal degeneration `Z + itB`, `B > 0`, a form tends to `a(0)`, the value at the point
+`A₀` `[Lean: tendsto_degen]`.
+
+**Cusp form** (old: "Spitzenform"). A Siegel modular form in the kernel of `Φ`; equivalently its Fourier coefficients
+vanish at every index that is not positive definite. `0 → S_k^{(g)} → M_k^{(g)} →Φ M_k^{(g−1)}` is exact
+`[Lean: phi_eq_zero_iff_isCusp', ker_phiₗ]`. *Example:* `Δ` in degree 1; the Schottky form `J⁽⁴⁾` in degree 4
+`[Lean: isCusp_schottky_four, given J⁽³⁾ = 0]`; the difference of two theta series at their first degree of difference
+`[Lean: isCusp_thetaLimit_sub_succ]`.
+
+**Klingen Eisenstein series** (old: "Eisenstein series attached to a cusp form"). For a cusp form `f` of degree `r` and
+even weight `k > g + r + 1`, a form `E_{g,r,k}(f)` of degree `g` with `Φ^{g−r}E_{g,r,k}(f) = f` (Klingen; van der Geer
+Thm 5.4 `[source, P]`). For `r = 0`, `f = 1`, it is the Siegel Eisenstein series, with `ΦE_k^{(g)} = E_k^{(g−1)}`
+`[source, S]`. *Example:* `E₈^{(g)} = (286/691)Θ_{E₈⊕E₈} + (405/691)Θ_{D₁₆⁺}` for `g ≤ 6` (Siegel–Weil, `[source, S]`;
+weights `[script: siegel_weil_mass.py]`).
+
+**Ikeda lift** (old: "the Duke–Imamoḡlu conjecture"; Saito–Kurokawa in degree 2). For a normalised Hecke eigenform
+`f ∈ S_{2k}(SL(2, ℤ))` and `n ≡ k (mod 2)`, a Siegel cusp form of degree `2n` and weight `k + n` whose standard
+`L`-function is built from that of `f` (Ikeda 2001, `[memory]` for the `L`-function). *Example:* `Δ ∈ S₁₂` (`k = 6`)
+lifts to degree 4 and weight 8, and the lift is the Schottky form `J` (van der Geer, Ex. 21.2 `[source, P]`).
+
+**Minimal class** (old: "the class of the Abel–Jacobi curve"; "Poincaré's class"). On a ppav `(A, θ)` of dimension `g`, the
+integral curve class `γ_θ = θ^{g−1}/(g−1)!`, of degree `θ·γ_θ = g`; the Abel–Jacobi curve of a Jacobian has this class
+(Poincaré's formula `[source, S]`). *Example:* on `E₁ × ⋯ × E_g` it is the sum of the `g` axis curves `[Lean:
+pow_sum_eq_factorial_mul_esymm]`; on `E_i × E_i` it is `θ = [E × 0] + [0 × E]` `[Lean: thetaEiEi_eq]`.
+
+**Matsusaka–Ran criterion** (old: "Matsusaka's criterion"). A ppav contains an effective one-cycle of class `γ_θ` iff it
+is a Jacobian or a product of Jacobians (Matsusaka 1959; Ran 1981; Collino 1984 `[source, S]`). *Example:* in `A₄`, read
+with Igusa, `J(Z) = 0` iff the minimal class of `A_Z` is effective (`[hand]` assembly, S46 stage 5).
+
+**Integral Hodge conjecture** (old: "the Hodge conjecture with integer coefficients"). The question whether every integral
+Hodge class is the class of an integral algebraic cycle. It fails in general (Atiyah–Hirzebruch, `[memory]`); for
+one-cycles on a ppav it is equivalent to the algebraicity of `γ_θ` (Beckmann–de Gaay Fortman, Thm 1.1 `[source, P]`).
+*Example:* it holds on `E_i × E_i` in `H²`, given by the four curves `[Lean: integralHodgeConjectureFor_EiEi]`; claimed to
+fail on a very general ppav of dimension `≥ 4` (Engel–de Gaay Fortman–Schreieder, unrefereed `[source, P]`).
+
+**Regular and cographic matroid** (old: "unimodular matroid"; "bond matroid"). A matroid is *regular* if it is represented
+by a totally unimodular matrix, *graphic* if it is the cycle matroid `M(G)` of a graph, *cographic* if it is the dual
+`M*(G)`. A regular matroid is cographic iff it has no minor `M(K₅)` or `M(K₃,₃)` (Tutte `[source, S]`); a graphic `M(G)` is
+cographic iff `G` is planar (Whitney `[source, S]`). Degenerations of curves give the cographic matroids of their dual
+graphs (claimed paper, §1.3 `[source, P]`). *Example:* `M(K₅)`, the ten vectors `e_i − e_j` in `ℤ⁴`, is regular of rank 4
+and not cographic; every regular matroid of rank `≤ 3` is cographic (`[script: matroid_obstruction.py]` with Tutte; our
+inference).
+
+**Limiting mixed Hodge structure** (old: "the limit Hodge structure"; Schmid, Steenbrink). For a degeneration with
+unipotent monodromy `T = e^N`, the weight filtration `W(N)` (`W₀ = Im N ⊆ W₁ = ker N ⊆ W₂` on `H¹` of an abelian variety)
+together with the limit Hodge filtration; a mixed Hodge structure (Schmid 1973; Cattani–Kaplan–Schmid `[source, S]`).
+Invariant classes come from the total space (Deligne's fixed part, `[source, S]`). *Example:* pinching one factor of
+`E × E` (Φ) keeps the two block classes and drops the cross classes to weight 1 `[script: pinch_four_curves.py]`; a
+`ℚ(i)`-line pinch of S43's Weil family turns its Weil classes into a Tate class times S43's surface Weil classes
+`[script: weil_boundary.py]`.
+
+**Hodge locus** (old: "Noether–Lefschetz locus" for surfaces). In the base of a variation of Hodge structure, the locus where
+a given flat class is of Hodge type; its components are algebraic (Cattani–Deligne–Kaplan 1995 `[source, P]`).
+*Example:* the product locus `Z₁₂ = 0` in `ℍ₂`, where `[E × 0]` is a Hodge class (`[hand]`); it is the fixed set of
+`Z ↦ DZD`, and forms of odd weight vanish on it `[Lean: apply_eq_zero_of_odd]`; S43's Weil family, the locus where the Weil
+classes are Hodge.
+
+**Inverse limit and cone** (old: "projective limit"; "compatible family"). For an inverse system `⋯ → X_{m+1} → X_m → ⋯`,
+the inverse limit is the set of compatible sequences, with projections; a cone from `V` is a family of maps `V → X_m`
+compatible with the system, and the universal property identifies cones with maps into the limit. *Example:* Φ makes the
+spaces `M_k^{(m)}` an inverse system; its limit `towerLimit k` and the theta cone `thetaLimit` (one element per even
+unimodular lattice) `[Lean: Siegel/SiegelPhiTower.lean]`; with `Θ_{L⊕M} = Θ_LΘ_M`, the theta maps form a cone from the
+monoid of lattices.

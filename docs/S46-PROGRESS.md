@@ -40,7 +40,7 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | 7(a) | The obstruction at 4: `M(K₅)` regular of rank 4, not cographic; every regular matroid of rank `≤ 3` cographic (with Tutte); Φ does not see the matroid, `F(Z + itB) → a(0)` (`S46/Blindness.lean`); `E ∪ E` (`matroid_obstruction.py`) | done 26 Nov 2026 | see git log |
 | 7(b) | Weil classes at the boundary: invariant of weight 4 under every `K`-stable pinch; at a `K`-line cusp they become a Tate class times S43's surface Weil classes (the four curves); at a `K`-plane cusp purely Tate (`weil_boundary.py`); open: the degenerating family, the polarisation, Brosnan's statement | done 26 Nov 2026 (investigation; three items open) | see git log |
 | 8 | The categorical package: the inverse limit of Φ along `tower`, its universal property, the theta cone, `ker Φ = S_k` as an exact sequence, the genus of birth for any two lattices (`Siegel/SiegelPhiTower.lean`); mass `691/…`, Siegel–Weil weights `286/691`, `405/691` (`siegel_weil_mass.py`); the fork's entries not written (ask) | done 26 Nov 2026 | see git log |
-| 9 | The package `docs/S46-PACKAGE.md`, dictionary §8, outlines, ROADMAP | | |
+| 9 | The package `docs/S46-PACKAGE.md`, dictionary §8 (eleven terms), outlines (every Lean stage), ROADMAP row S46 done | done 26 Nov 2026 | see git log |
 
 ## Components (filled as they are proved)
 
@@ -845,3 +845,21 @@ the ensemble, and it is first seen at genus 4.
 `{0, 1, 2, 3}` of the tower and separate at 4, where the difference is the cuspidal part of the Siegel–Weil split.
 Boundary row: Φ is the map of the inverse system, its kernel the cusp forms. Four curves: the cone sees the block side
 (`Θ(diag(Z₁, Z₂)) = Θ(Z₁)Θ(Z₂)`, the split); the cross terms `Δ`, `Γ_i` are invisible to every theta series.
+
+## Stage 9: the package (26 Nov 2026)
+
+- `docs/S46-PACKAGE.md`: the self-contained account of S43–S46 around the boundary of `A_g`, every claim graded, theorem
+  and date first: the setting and the two key facts; the split and the pinch and their Fourier duality; genus 1 (the
+  cusp, the node, Kronecker's constant `−π log det′Δ`, the reflection lines, the Morse–Smale picture); Φ as an inverse
+  system and theta as a cone; `J` as the first cusp form of the tower, one Ikeda lift from `Δ`, with its Siegel–Weil
+  split; the minimal class and the ladder; the four curves under pinches and the split as a reflection locus; the
+  obstruction at 4 and the blindness of Φ; Weil classes at the boundary; the motif table; what is proved by whom; open
+  items; pointers to S41, S42.
+- `docs/DICTIONARY.md` §8: Satake compactification, cusp form, Klingen Eisenstein series, Ikeda lift, minimal class,
+  Matsusaka–Ran criterion, integral Hodge conjecture, regular and cographic matroid, limiting mixed Hodge structure,
+  Hodge locus, inverse limit and cone.
+- `docs/PROOF-OUTLINES.md`: outlines for every Lean stage (1(a), 1(b), 1(c), 1(c′), 2, 3, 4, 5, 6(b) twice, 7(a), 8).
+- `docs/ROADMAP.md` row S46: done, with the summary and pointers.
+- Verification at the close: `lake build` passes (only the Palomar `Challenge.lean` files carry `sorry`, by design); the
+  seven S46 scripts rerun and exit 0.
+- To ask the owner: the fork's categorical entries (not written); pushing the S46 commits.
