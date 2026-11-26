@@ -32,7 +32,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 3 | T0: `ρ = 2, 3, 3, 3, 4` for 11a1 × 37a1, 11a1 × 11a1, 11a3 × 11a1, `E_i × E_i` over `ℚ` and over `ℚ(i)`, each by explicit curves (Gram determinants `−1, 2, 10, 2, −4`) and by Frobenius at two primes; the 5-isogeny by Vélu; the means of `a_p a′_p/p` below `10⁵` are `−0.006, 0.991, 0.998, 2.001` against `0, 1, 1, 2` (`poles_count_cycles.py`) | done 26 Nov 2026 | see git log |
 | 4(a) | R1 by script: a complete 2-descent for 11a3 (`descent_11a.py`, exact). Classes unramified outside 2: 8 (TauCeti's bound: rank `≤ 2`); of square norm: 2 (rank `≤ 1`); in the image of `E(ℚ₂)`: 1. **The 2-Selmer group is trivial: rank 0 and `Ш[2] = 0`** for 11a3, and for 11a1 by the 5-isogeny. Decision: the Lean route needs the image of `E(ℚ₂)`, which no library has; **CS-R1 recorded as open**, with the one missing local statement | done 26 Nov 2026 | see git log |
 | 4(b) | **F2 fixed** `[Lean]` (`TauTrack/S51/ManinInput.lean`): the Manin input is `maninLattice`, "the real period of `E` is the real period of `2πi·Λ_f`"; the real period of `2πi·Λ_f` is `10πκ` and `L(f, 1) = 2πκ`, so **`Ω = 5·L(f, 1)` is a theorem**; `birchSwinnertonDyer_11a1_of_lattice` from `ManinBSDInputs11` | done 26 Nov 2026 | see git log |
-| 4(c) | Read TauCeti's `sha`; regrade inputs 8 and 9; BSD for 11a1 with its inputs restated (rank stays an input, F3) | | |
+| 4(c) | TauCeti's `sha` read: it is the classical group. **Scan corrected**: TauCeti has isogenies, Vélu quotients, rank invariance along a map, the sequence `0 → E/m → Sel_m → Ш[m] → 0` and the comparison of the two 2-Selmer groups; it has no local images at bad primes. Inputs regraded: `Ш(11a1)` trivial is `[source, P]` (Miller, Thm 1.2), which also gives the full formula for 11a1 and 37a1. Stage 4 closes with four inputs, the rank in Lean open (CS-R1) | done 26 Nov 2026 | see git log |
 | 5 | T1: `ρ(E × E′) = 2 + rank Hom(E, E′)`, over `ℤ`, from S43's `integralHodgeConjectureFor_EiEi` | | |
 | 6 | E2, E3: `Δ(z)/Δ(Nz)` and `(η(z)/η(pz))^{r_p}` on `Γ₀`, from TauCeti's eta-quotient criterion | | |
 | 7 | E4: the Eisenstein split of `S₂(Γ₀(p))`; exact `L(E, 1)/Ω` by modular symbols | | |
@@ -53,7 +53,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 1 | `logDeriv (η(z)/η(Nz))` for every `N`; `logDeriv u = πi·Ẽ₂` at 11 | E1 | `[Lean]` | 1 | done |
 | 2 | The ladder, convergent: heights to 25 digits, roots, saturation | R0 | `[script]` | 2 | done |
 | 3 | Poles count cycles: Rankin–Selberg means; `ρ` by Frobenius | T0 | `[script]` | 3 | done |
-| 4 | Rank 0 for 11a1 by 2-descent; BSD for 11a1 from three inputs | R1 | `[Lean]` | 4 | 4(a) done: `[script]`, Selmer group trivial; Lean open (CS-R1); 4(b), 4(c) to do |
+| 4 | Rank 0 for 11a1 by 2-descent; BSD for 11a1 from three inputs | R1 | `[Lean]` | 4 | rank 0: `[script]` (Selmer group trivial), Lean open with CS-R1; BSD for 11a1: `[Lean]` from four inputs, the Manin one in lattice form (4(b)); inputs graded (4(c)) |
 | 5 | `ρ(E × E′) = 2 + rank Hom`; the ladder `ρ = 2, 3, 4` | T1 | `[Lean]` | 5 | |
 | 6 | `Δ(z)/Δ(Nz)` on `Γ₀(N)`; the roots at 23, 37 | E2, E3 | `[Lean]` | 6 | |
 | 7 | The split of `S₂(Γ₀(p))`; exact `L(E, 1)/Ω` by modular symbols | E4 | `[script]` | 7 | |
@@ -133,7 +133,12 @@ None yet beyond the walls of plan §5.
     modulo `β⁷`), and the case analysis on `X` (`X ≡ 0 mod 4`, `X ≡ 5 mod 8`, `X = u/4^k`). Besides it: the count
     of `A(S, 2)` for `S ≠ ∅` (TauCeti has `card_selmerGroupFactor_empty` only), the cubic field of discriminant
     `−44` on the pattern of TauCeti's `Cubic23`, and, to pass from 11a3 to 11a1, the 5-isogeny as a homomorphism
-    of Mordell–Weil groups (Vélu's map; no library has it).
+    of Mordell–Weil groups. **Corrected in stage 4(c)**: TauCeti has this last piece in general form
+    (`veluIsogeny W Φ : W → W/Φ` for a finite subgroup `Φ`, of degree `#Φ` and kernel `Φ`;
+    `eq_veluCurve_of_equation` to identify the quotient; and `finrank ℤ (PointModTorsion W₁) =
+    finrank ℤ (PointModTorsion W₂)` along any non-zero map, `MordellWeil/PointModTorsion/Isogeny.lean`). What is
+    missing there is only the instance: that the quotient of 11a3 by `⟨(0, 0)⟩` is 11a1 (stage 3 has it by
+    script).
   - **Decision.** Recorded as open. The same local statement at 2 is what every rung needs (stage 9): the
     obstruction is one piece of 2-adic analysis, not the arithmetic of the cubic fields. `BSDInputs11.rank` stays
     an input (F3), now checked by an exact script.
@@ -200,7 +205,13 @@ scope (with the reason). No row stays blank.
 | 0(c) F1: `PoincareFormula` not tied to `Z` | tie to the Jacobian locus or restate; the integral minimal class off that locus is claimed non-algebraic (Engel–de Gaay Fortman–Schreieder, claimed) | later stage | 15 |
 | 0(c) F4: S43's `Alg` is abstract | wording in every summary: the cycle side is a script fact | later stage | 16 |
 | 0(c): missing witnesses (Künneth model, `NoCuspForms` in degree 1, `PoincareFormula g ⊥` false) | add the lemmas | later stage | 15 |
-| 0(c): TauCeti's `sha` must be the classical group | read its definition before using the `sha` input again | later stage | 4 |
+| 0(c): TauCeti's `sha` must be the classical group | read its definition before using the `sha` input again | pursued: it is (stage 4(c)) | stage 4(c) |
+| Stage 4(c): TauCeti has `0 → E/2 → Sel₂ → Ш[2] → 0` and the comparison with the explicit `Sel₂` | a Lean theorem "explicit `Sel₂` trivial ⇒ rank 0 and `Ш[2] = 0`" is a composition of TauCeti's results; the script's `Sel₂ = 1` would then become Lean given the one local statement at 2 | construction sheet (the last mile of the Lean route) | CS-R1, 9 |
+| Stage 4(c): TauCeti has Vélu's quotient and rank invariance along a map | `rank 11a1 = rank 11a3` in Lean needs only the instance "the quotient of 11a3 by `⟨(0, 0)⟩` is 11a1" (`eq_veluCurve_of_equation`) | later stage (attempt it with the exact ranks; useless without the local statement) | 9 |
+| Stage 4(c): TauCeti states the quotient `Ω·R·#Ш·∏c_p/#T²` along an isogeny | at level 11 the three curves 11a1, 11a2, 11a3 have different `Ω`, `c₁₁`, `#T` and the same quotient: the point-side twin of stage 3's "same `L`-function, different lattice" | later stage (script: the quotient on the isogeny class) | 7 |
+| Stage 4(c): Miller's theorem covers 37a1 and stops at rank 1 | at rung 1 the formula is a theorem of the literature; at rungs 2 and 3 not even the rationality of the analytic `Ш` is known. The package says so, and a `sha` input for 37a1 can cite Miller | later stage | 11, 16 |
+| Stage 4(c): Miller treats 11a at `p = 5` through Mazur's Eisenstein ideal | 5 is the prime where `E[p]` is reducible: the prime of the eta quotient is the one the general method cannot reach | later stage (with the Eisenstein split) | 7 |
+| Stage 4(c): the scan of 0(a) missed a whole directory | searching by name is not a scan; later stages list the directories of `EllipticCurve/`, `ModularForms/`, `Geometry/Hodge/` before any Lean | pursued (done here for `EllipticCurve/`); the others at stages 5 and 6 | stage 4(c); 5, 6 |
 | Stage 4(b): the 5 in `Ω = 5·L(f, 1)` is the index of the path `0 → i∞` among closed paths | at a prime level `p` and rank 0, `L(E, 1)/Ω` has denominator dividing `n_p` for the same reason (Manin–Drinfeld); the exact values by modular symbols | later stage | 7 |
 | Stage 4(b): the input compares one real number with a lattice | the full statement is an equality of lattices; it needs the period lattice of a Weierstrass curve | out of scope: no library has that lattice (TauCeti has `realPeriod` only), and at 11a1, with one real component, the real period is all the formula uses | — |
 | Stage 4(b): with two real components `Ω` is twice the least positive real period | the lattice form of the Manin input at 37a1, 389a1, 5077a1 (`Δ > 0`) needs the factor 2 (stage 2: `Ω = 2π/AGM` over both components) | later stage (if a Manin input is stated at 37) | 11 |
@@ -226,7 +237,7 @@ scope (with the reason). No row stays blank.
 | 0(b): the Gross–Kudla sign for `f = g = h` at prime level is the root number | the cycle case is the odd rungs (37, 5077) and its conjectured height is 0; the diagonal cycle with three equal forms does not see rank 2 | construction sheet | CS-R2, 12 |
 | 0(b): Cremona's series for `L^{(r)}(1)` assumes order `≥ r` | the series proves nothing about the lower derivatives: exact vanishing at 389 by modular symbols; at 5077, `L′(1) = 0` is Gross–Zagier with a torsion trace, a named input if used | later stage | 7, 11 |
 | 0(b): local images have sizes `#E(ℚ_ℓ)[2]`, `2·#E(ℚ₂)[2]`, `#E(ℝ)[2]/2` | the script of stage 4 can check its computed images against these sizes at 2, 11 and `∞` | later stage | 4 |
-| 0(b): rank = analytic rank and `Ш` finite at rank `≤ 1` needs three theorems | the `sha` input of S48 names one fact about one curve; its source for the exact order is still `[memory]` | later stage | 4 |
+| 0(b): rank = analytic rank and `Ш` finite at rank `≤ 1` needs three theorems | the `sha` input of S48 names one fact about one curve; its source for the exact order is still `[memory]` | pursued: `[source, P]`, Miller Thm 1.2 (stage 4(c)) | stage 4(c) |
 | 0(b): "exactly 3" at 5077a1 is numerical | the package says so wherever the analytic rank of 5077a1 is quoted | later stage | 16 |
 | 0(b): the CM count `C(n, k)²` and the value 2 of the mean over `ℚ(i)` are `[hand]` | assert both by script | the mean: pursued (2.001 over the split primes below `10⁵`, `[script]`); the count: later stage | stage 3; 10 |
 | Stage 1: the constant term of `θ log u_N` is `−n_N` at every `N` | it is the order of `u_p` at `∞` once `u_p` is a function on `X₀(p)`; the Fricke involution moves it to the cusp 0; the divisor is `n_p((0) − (∞))` | later stage | 6 |
@@ -264,6 +275,21 @@ Local: Mathlib and TauCeti at the pin `522d48f` (25 Nov 2026). Upstream: `gh sea
 | 13 | exterior powers of Hodge structures | **not found**; TauCeti `Geometry/Hodge/` has `Dual/`, `Prod.lean`, `InternalHom/`, `MumfordTate.lean`, `Polarization.lean`, `Mixed/` | |
 | 14 | eta quotients as a spanning set | TauCeti's criterion (above); AxiomMath has eta-quotient files in a supersingular-congruences project (`LevelTwoForms/EtaQuotient.lean`) and in ternary period polynomials | |
 | — | 389a1, 5077a1, local images at bad primes, `NeronSeveri`, `RankinSelberg` | **not found** on TauCeti `main` by code search | |
+
+**Scan corrected in stage 4(c)** (26 Nov 2026). The scan of 0(a) searched by name and missed TauCeti's isogeny
+library. Found by reading `AlgebraicGeometry/EllipticCurve/` directory by directory:
+
+| For | What exists | Where (TauCeti, pin `522d48f`) |
+|---|---|---|
+| 4, 9 | isogenies of Weierstrass curves as embeddings of function fields; degree, kernel, dual, separability; the map on points `pointMapHom`, with finite kernel and finite index | `Isogeny/` (`Basic`, `Degree`, `Kernel`, `Dual/`, `Hom/PointMap`, `Hom/Cokernel`) |
+| 4, 5 | **Vélu**: `veluIsogeny W Φ : W → W/Φ` for a finite subgroup `Φ ⊂ W(F)`, of degree `#Φ`, kernel `Φ`, with the universal property; the quotient is elliptic; `eq_veluCurve_of_equation` | `Isogeny/Velu/` |
+| 4, 9 | the rank is the same along a non-zero map: `finrank ℤ (PointModTorsion W₁) = finrank ℤ (PointModTorsion W₂)` | `MordellWeil/PointModTorsion/Isogeny.lean` |
+| 4, 9 | the Selmer group of `m` and of an isogeny in Galois cohomology; **`0 → E(K)/m → Sel_m → Ш[m] → 0`** (`exact_kummerSelmerMap_selmerShaMap`, `selmerShaMap_surjective`); `#Sel_φ = [E₂(K) : φE₁(K)]·#Ш(E₁)[φ]` | `GaloisCohomology/Selmer/Basic.lean`, `Selmer/Isogeny/` |
+| 4, 9 | the cohomological 2-Selmer group is the explicit one: `selmerGroupTwoMulEquivSelmerGroup₂` | `GaloisCohomology/Selmer/EtaleTwoDescent.lean` |
+| 4, 16 | `Ш` (`sha`): the classes of `H¹(G_K, E(Kˢ))` that vanish at every completion, finite and infinite; independent of the embeddings | `GaloisCohomology/Selmer/NumberField.lean` |
+| 4, 16 | the Birch–Swinnerton-Dyer quotient along an isogeny; Cassels' invariance as an identity of Selmer orders (stated as an equivalence, not proved) | `BirchSwinnertonDyer/Isogeny.lean`, `MordellWeil/Regulator/Isogeny.lean` |
+| 5 | `End` of an ordinary reduction has rank 2, with its field | `Isogeny/Frobenius/Ordinary.lean`, `EndomorphismField.lean` |
+| 4, 9 | local images of the descent map at a bad prime, or at 2 | **not found**, at the pin and on `main` (`gh search code`, 26 Nov 2026); AxiomMath has no Selmer groups (the search that was rate-limited in 0(a), repeated) |
 
 **Consequences for the stages.**
 - **Stage 1** is short: `logDeriv` of `z ↦ η(Nz)` by `logDeriv_comp`, then `logDeriv_eta_eq_E2` twice; the link to
@@ -632,4 +658,55 @@ modular symbols. Twin on the cycle ladder: stage 3's determinant `10 = 2·5` for
 eta quotient: the 5 is the order of the class of `(0) − (∞)`, the divisor `5(0) − 5(∞)` of stage 1's function; the
 path between the cusps is a fifth of a closed path because five times that divisor is the divisor of a function.
 Landscape: the level-11 form.
+
+## Stage 4(c): TauCeti's `Ш`, the corrected scan, and the grades of the four inputs (26 Nov 2026)
+
+No new Lean and no script: definitions read, the library re-scanned by directory, one source read. Named inputs:
+regraded in `docs/S51-INPUTS.md` (8, 9). `docs/S51-SOURCES.md` §2 (Miller).
+
+**Objects.**
+- `H¹(G_K, E(Kˢ))`: classes of twisted forms of `E` (principal homogeneous spaces, curves of genus 1 on which `E`
+  acts simply transitively), up to isomorphism. A class is trivial when the curve has a point over `K`.
+- `Ш(E/K)` (the Tate–Shafarevich group): the classes that are trivial over every completion of `K`. These are the
+  curves with points everywhere locally and none globally.
+- `Sel_m(E/K)`: the classes of `H¹(G_K, E[m])` whose image in `H¹(G_K, E)` lies in `Ш`.
+
+**Morphisms.**
+- The Kummer map `E(K)/m → Sel_m`, and `Sel_m → Ш[m]`: together the exact sequence
+  **`0 → E(K)/mE(K) → Sel_m → Ш[m] → 0`**, the reason a descent bounds the rank and measures `Ш` at once.
+- Restriction to a completion, `H¹(G_K, ·) → H¹(G_{K_v}, ·)`.
+
+**Result.**
+1. **TauCeti's `sha` is the classical group** `[Lean, TauCeti]` (definition read): the classes of
+   `H¹(G_K, E(Kˢ))`, continuous cohomology with discrete coefficients, whose restriction to the completion at every
+   place, finite and infinite, vanishes; it does not depend on the embeddings of separable closures
+   (`sha_eq_shafarevichTateGroup`). So the `sha` input is a statement about the group the literature means.
+2. **The scan, corrected** (table above, "Scan corrected in stage 4(c)"). TauCeti has the exact sequence, the
+   comparison of the cohomological and the explicit 2-Selmer groups, isogenies with Vélu's quotient, and rank
+   invariance along a map. It has no local image of a descent map at a bad prime or at 2. CS-R1 is corrected: of
+   its four missing pieces, the isogeny is there in general form; the local statement at 2 remains the obstacle.
+3. **`Ш(11a1/ℚ)` is trivial: `[source, P]`** (Miller, Thm 1.2). The same theorem gives the full formula for every
+   curve of rank `≤ 1` and conductor below 5000 outside 11 listed pairs, so for 11a1 and 37a1.
+4. **The four inputs of `ManinBSDInputs11`, graded**: modularity (checked at 78 primes; source not read);
+   the Manin lattice (to `2·10⁻³⁷`; source for the Manin constant not read); rank 0 (exact script; `[source, P]`);
+   `Ш` trivial (`[source, P]`).
+
+**What this means for the claim.** The formula for 11a1 is a theorem of the literature. What S48 and S51 have in
+Lean is the implication from four named inputs to TauCeti's statement, with torsion, the Tamagawa number, the
+value `L(f, 1) ≠ 0`, `L(f, 1) = 2πκ` and the real period of the lattice proved. No progress on the conjecture is
+claimed. The brief's "three inputs" was not reached: the rank is not proved in Lean.
+
+**Worked example: the sequence at `m = 2` for 11a3.** Stage 4(a) found `Sel₂ = 1`. The sequence
+`0 → E(ℚ)/2E(ℚ) → 1 → Ш[2] → 0` then forces both ends to vanish: `E(ℚ) = 2E(ℚ)`, so the rank is 0 (the group is
+`ℤ/5`, and `2` is invertible modulo 5), and `Ш` has no element of order 2. In Miller's proof the prime 2 is
+handled the same way, by descents.
+
+**Physical analogy.** As in stage 4(a): a field that is pure gauge on every patch and not globally. `Ш` counts
+those, and `Sel_m` is what a finite computation can see of them. An analogy only.
+
+**Ladder line.** Rungs 0 and 1 of the point ladder: the formula is a theorem there (in the literature), and at
+rungs 2 and 3 not even the rationality of the analytic order of `Ш` is known. Twin on the cycle ladder: `Ш` is to
+points what the Brauer group is to divisors (stage 3's lead on the Artin–Tate formula, for stage 5). The eta
+quotient: 5 is the one prime where Miller needs Mazur's Eisenstein ideal for 11a, because `E[5]` contains the
+rational point of order 5 that the eta quotient's divisor produces. Landscape: level 11.
 

@@ -93,6 +93,17 @@ are summarised, not copied.
   (Miller Thm 4.4): Kolyvagin; Gross–Zagier; and an auxiliary field `K`, from Waldspurger (1985) or
   Bump–Friedberg–Hoffstein (1990) or Murty–Murty (1991). Papers: Izv. 52:3 (1988), 522–540; Izv. 52:6 (1988),
   1154–1180; "Euler systems", Grothendieck Festschrift II (1990), 435–483.
+- **Miller** `[P]` (R. L. Miller, "Proving the Birch and Swinnerton-Dyer conjecture for specific elliptic curves
+  of analytic rank zero and one", arXiv:1010.2431v3; read for stage 4(c)). Theorem 1.2: for `E/ℚ` of analytic rank
+  at most 1 and conductor below 5000, the `p`-part of the formula holds at every `p`, except for 11 listed pairs of
+  a curve and a prime (Table 9). Neither 11a1 nor 37a1 is listed. So, with the analytic order 1 (LMFDB),
+  **`Ш(11a1/ℚ)` and `Ш(37a1/ℚ)` are trivial, and the full formula holds for both curves**. Ingredients: at 2, by
+  2-, 4- and 8-descents (Thm 7.1); at 3, by 3-descent (Thm 7.2); 11a at 5, Mazur's Eisenstein-ideal paper (§8); at
+  the other primes, Kato's bound, Heegner indices with Kolyvagin and Jetchev, and Stein–Wuthrich (Thm 7.5, 7.7).
+  The paper states that the proof assumes the software ran without errors. On rank `≥ 2`: the analytic order of `Ш`
+  is not known to be rational for any curve; there are 589 isogeny classes of rank 2 below 5000, all with analytic
+  `Ш` equal to 1, and the theorem excludes them (nothing is proved for 389a1). The predecessor of
+  Grigorov–Jorza–Patrikis–Stein–Tarniţă was not read.
 - **Ogg and Mazur** `[S]` (Mazur's text exceeded the fetch limit; by MR0488287, Merel's 2023 survey, and
   Armana–Ho–Papikian, arXiv:2410.05502, §1). Ogg (Proc. Sympos. Pure Math. XXIV, **1973**, 221–231): the class of
   `(0) − (∞)` on `X₀(N)`, `N` prime, has order `n = num((N − 1)/12)`. Mazur (Publ. Math. IHÉS 47 (1977), 33–186):
@@ -229,9 +240,10 @@ Every `[memory]` of the plan, with its new grade. The plan's text was corrected 
 | §5 | "Euler systems stop at analytic rank 1" | replaced | see §4, rank 2 over `ℚ`; and §2, Kolyvagin's three ingredients |
 
 **Still `[memory]` after this stage** (named, so that nothing is hidden):
-- that `Ш(11a1)` is trivial, as a theorem (input 9 of `docs/S51-INPUTS.md`): finiteness is Kolyvagin with
-  Gross–Zagier and an auxiliary field `[source, S]`, and LMFDB's analytic order is 1 `[source, P]`; the source for the
-  exact order was not read. To grade in stage 4.
+- that `Ш(11a1)` is trivial: **graded in stage 4(c)**, `[source, P]` (Miller, Thm 1.2; §2 above). No longer
+  `[memory]`.
+- the sources for modularity of 11a1 in the form used (Eichler–Shimura for `X₀(11)`) and for its Manin constant
+  being 1: not read.
 - the Dedekind–Rademacher homomorphism (stage 1 ledger), to grade in stage 7.
 - Bloch's papers; Ono's Thm 1.64; the Adv. Math. reference of Rouse–Webb; the originals of Rankin, Selberg,
   Silverman 1988, Mazur 1977, Tate 1965, Carlson 1980, Kolyvagin, Dummit–Kisilevsky–McKay and Mason (each reached
