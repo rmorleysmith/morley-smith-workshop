@@ -4389,3 +4389,20 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
 5. **The index.** The index of a kernel is the size of the image (Mathlib), and `|(ℤ/2N)²| = 4N²`. The first
    isomorphism theorem gives the quotient group.
 6. **The discriminant.** S43's Gram matrix `diag(−2N, −2N)` has determinant `4N²`.
+
+### S48 stage 6(d). The Weil classes of `X × X̂` are Hodge (`tau-track/TauTrack/S48/WeilHodge.lean`, 26 Nov 2026)
+
+1. **Two parts of a power.** `Re_0 = 1`, `Im_0 = 0`, `Re_{m+1} = R·Re_m − d·P·Im_m`, `Im_{m+1} = R·Im_m + P·Re_m`. Then
+   `(R + tP)^{m+1} = (R + tP)(Re_m + t·Im_m)`, expanded with `t² = −d`. Multiplying on the left, no commutativity is
+   used. Both parts lie in any subalgebra containing `R` and `P` (induction).
+2. **Functoriality.** If `f ∘ J_V = J_W ∘ f` then `h_W(θ) ∘ f = f ∘ h_V(θ)` for the circles `cos θ + sin θ·J`; so
+   `Λ(h_W(θ))Λ(f)x = Λ(f)Λ(h_V(θ))x = Λ(f)x`.
+3. **`𝕁 = diag(−Jᵀ, J)`.** Block multiplication: `𝕁² = diag((J²)ᵀ, J²) = −1`, and `𝕁ᵀ J₀' 𝕁 = J₀'` for the canonical
+   form `J₀' = (0 −1; 1 0)` of `M* ⊕ M`, using only `J² = −1`.
+4. **`π`.** `π = Σ_j ∂_j ∧ x_j` is stage 2's curve class of the index set `n ⊕ n`; stage 2's theorem with 3.
+5. **`A`, `B`.** The inclusions `M → V`, `M* → V` commute with `(J, 𝕁)` and `(−Jᵀ, 𝕁)`. Stage 2 gives the class on `M`
+   (for `J`) and on `M*` (for `−Jᵀ`: its square is `−1` and `(−Jᵀ)ᵀJ₀(−Jᵀ) = JJ₀Jᵀ = J₀`). Then 2.
+6. **The Weil classes.** `R = B − dA` and `π` lie in the Hodge subalgebra; then 1. For `Z ∈ ℍ_n`, `siegelJ Z` has
+   square `−1` and preserves the form (`Siegel/ComplexStructure.lean`).
+7. **`η`.** `η = (0 J₀; d·J₀ 0)`; `η² = d·J₀² = −d`. `η𝕁 = 𝕁η` reads `J₀J = −JᵀJ₀` and `−d·J₀Jᵀ = d·JJ₀`; with `J² = −1`
+   the first is `JᵀJ₀J = J₀`, and the second follows from `JJ₀Jᵀ = J₀`.

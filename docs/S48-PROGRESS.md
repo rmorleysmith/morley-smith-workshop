@@ -29,7 +29,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 4 | A3: **the isogeny cycles `T_n = Σ_{deg φ = n} Γ_φ` on `E_i × E_i`**: `D_φ` is linear in `φ`; `[T_n] = r₂(n)([E × 0] + n[0 × E])`; `Δ · T_n = (n + 1)r₂(n)`; `T_m · T_n = (m + n)r₂(m)r₂(n)`; each `T_n` Hodge (`S48/HeckeCycles.lean`); `r₂` as the coefficients of `θ²`, and the primary sum of `φ²` as `η(4z)⁶` (`scripts/numerics/isogeny_cycles.py`) | done 26 Nov 2026 | see git log |
 | 5 | C1: points as extensions. (a): **a point of a complex torus as an extension of `ℤ` by the lattice**: the extension `E_z` (the lattice `H × ℤ` with period map `(h, n) ↦ p(h) − n·z`); **`E_z ≅ E_{z′}` iff `z′ − z` is a period**, so the classes are the points of the torus `L/p(H)`; **an integral class in `F⁰` lifting 1 exists iff the class is zero**; the Baer sum is the sum of the points; **the cusp class at level 11 has order exactly 5** (`S48/PointExtension.lean`); the classes of the cusp and of the four Heegner points in coordinates `ℝ²/ℤ²` (`scripts/numerics/point_extensions_11a.py`). (b): **the same object as a mixed Hodge structure in TauCeti's sense**: the twist of a mixed Hodge structure by an automorphism acting trivially on the weight-graded pieces is a mixed Hodge structure; **the extension of `ℤ(m)` by `X` attached to `ζ ∈ W_{−2m−1}X_ℂ`**, with its Hodge filtration, the maps `X → E_ζ → ℤ(m)` as morphisms, and **shears between two of them respect `F` iff `ζ′ − ζ − μ ∈ F^{−m}`**, which for integral `μ` is the classification of (a); **torsion classes split over `ℚ`**; the example for every `Z ∈ ℍ_n` (`S48/MixedExtension.lean`) | done 26 Nov 2026 | see git log |
 | 6 | D3: Markman at `n = 1, 2` in our coordinates. (a): **the spinor square, exactly, for `n = 1, 2, 3`**: `ℓ = exp(√−d·Θ)` is killed by `W = ⟨∂_j − √−d·(∂_j ⌟ Θ)⟩`; the action of `K` on `X × X̂` is rational (`η² = −d`); **`Λ^{2n}W = Ωⁿ/n!` with `Ω = B − dA + √−d·π`**; **`T(ℓ, ℓ) = 4ⁿ·Ωⁿ/n!`, in degree `2n` only** (Markman's Prop. 1.2.1); so **the Weil classes of `X × X̂` are the real and imaginary parts of `(B − dA + √−d·π)ⁿ/n!`**, polynomials in three divisor classes, integral and primitive; the image of `P ⊗ P` in degree `2n` is these two and `(B + dA)ⁿ/n!`; at `n = 1` on `E × E`: `[E × pt] − d[pt × E]` and `[Δ] − [E × pt] − [pt × E]` (`scripts/numerics/markman_spinors.py`). (b): Lean, every `n`, any commutative ring: **`δ ⌟ exp(ω) = (δ ⌟ ω) ∧ exp(ω)`**, so **`exp(ω)` is killed by the isotropic graph `{(δ, −δ ⌟ ω)}`**; `exp(tΘ)` by `∂x_j − t·y_j`, `∂y_j + t·x_j`; the `K`-structure `η` (`η² = −d`, the pairing scales by `d`, `η = t` on the graph); **`(Σ a_i ∧ b_i)ⁿ = n!·(a₁ ∧ b₁ ∧ ⋯ ∧ a_n ∧ b_n)`** and **`Ωⁿ = n!·Λ^{2n}W`** (`S48/SecantSpinor.lean`). (c): **on `E_i⁴`, Markman's action of `ℚ(i)` (the swap `N`) against S43's (`M = (i, i, −i, −i)`)**: the isogeny `c` of degree 16 with `Nc = cM`; **`Λ⁴(c)w_M = 4w_N`**; **the image of `P ⊗ P` in degree 4 is the space of `SU(H_N)`-invariants `⟨θ², Re w_N, Im w_N⟩`**; **`w_N` is a polynomial in axis curves and diagonals (no complex multiplication), `w_M` is not** (`scripts/numerics/markman_ei4.py`) | done 26 Nov 2026 | see git log |
-| 6(d) | **Added 26 Nov 2026 on the owner's word** ("I think the extra lemma will be useful, let's include it"; asked in a fork: generalised complex geometry and the Siegel modular group). **The Weil classes of `X × X̂` are Hodge for every `Z ∈ ℍ_n`.** Lean, linear algebra. On `V = M* ⊕ M` the complex structure of `X × X̂` is `J` on `M` (`siegelJ Z`) and its inverse transpose on `M*`. Either form, or both: (i) `η` commutes with that complex structure exactly when `J` preserves `Θ` (the Riemann form condition, `isRiemannForm_siegelACS`; in matrices `MᵀJM = J`), so `η` is an endomorphism of the Hodge structure of `X × X̂`; (ii) `π = Σ ∂_j ∧ x_j` is fixed by `g` on `M` with its inverse transpose on `M*` for every invertible `g`, and `A`, `B` are fixed when `g` preserves `Θ`; so `A`, `B`, `π` lie in the Hodge subalgebra, and with them the real and imaginary parts of `(B − dA + √−d·π)ⁿ/n!`. It closes the item "of type `(n, n)`: not checked" of stage 6(a), and is the formal version of physics link A14 (that commuting is the generalised Kähler condition is `[memory]`). It may also be done as part of stage 13 | | |
+| 6(d) | **Added 26 Nov 2026 on the owner's word** ("I think the extra lemma will be useful, let's include it"; asked in a fork: generalised complex geometry and the Siegel modular group). **The Weil classes of `X × X̂` are Hodge for every `Z ∈ ℍ_n`.** Lean, linear algebra. On `V = M* ⊕ M` the complex structure of `X × X̂` is `J` on `M` (`siegelJ Z`) and its inverse transpose on `M*`. Either form, or both: (i) `η` commutes with that complex structure exactly when `J` preserves `Θ` (the Riemann form condition, `isRiemannForm_siegelACS`; in matrices `MᵀJM = J`), so `η` is an endomorphism of the Hodge structure of `X × X̂`; (ii) `π = Σ ∂_j ∧ x_j` is fixed by `g` on `M` with its inverse transpose on `M*` for every invertible `g`, and `A`, `B` are fixed when `g` preserves `Θ`; so `A`, `B`, `π` lie in the Hodge subalgebra, and with them the real and imaginary parts of `(B − dA + √−d·π)ⁿ/n!`. It closes the item "of type `(n, n)`: not checked" of stage 6(a), and is the formal version of physics link A14 (that commuting is the generalised Kähler condition is `[memory]`). It may also be done as part of stage 13. **Done** (`S48/WeilHodge.lean`): form (ii) in full (`A`, `B`, `π` and both Weil classes are Hodge at every `Z`), and form (i) as `etaMat_commute_iff` | done 26 Nov 2026 | see git log |
 | 7 | B2 and the eta congruence mod 11. (a): Lean: **the `q`-expansion of `Δ` is the integer series `q∏(1 − qⁿ)²⁴`**, so `τ(n)` is its `n`-th coefficient; **`q∏(1 − qⁿ)²⁴ = q∏(1 − qⁿ)²(1 − q¹¹ⁿ)²` in `𝔽₁₁⟦q⟧`**; **`τ(n) ≡ a_n (mod 11)` for every `n`** (`S48/EtaCongruence.lean`); the numbers (`scripts/numerics/eta_congruence_11.py`). (b): Lean: **the function `u = (η(z)/η(11z))¹²`**: invariant under `Γ₀(11)`; no zero on the upper half-plane; **`u·q⁵ = ∏((1 − qⁿ)/(1 − q¹¹ⁿ))¹² → 1`** at `∞`; **`u(−1/(11z))·u(z) = 11⁶`**; read together: `div u = 5(0) − 5(∞)` (`S48/EtaQuotient.lean`); the numbers (`scripts/numerics/eta_quotient_11.py`) | done 26 Nov 2026 | see git log |
 | 8 | A2: Gross–Zagier and Gross–Kohnen–Zagier numerically. (a): **Gross–Zagier on the four Heegner points of 11a1**: `L(E, 1)·L′(E_D, 1)·√|D| = 4π²(f, f)·ĥ(R_D)` for `D = −7, −8, −19, −43`, to 25 digits; equivalently `L′(E/K, 1) = (8π²(f, f)/√|D|)·2ĥ(P_D)` and `L′(E_D, 1) = (5/2)·Ω_D·ĥ(R_D)`; canonical heights to 30 digits (`scripts/numerics/gross_zagier_11a.py`). (b): **Heegner points on 37a1 as multiples `b(d)·(0, 0)`**, for the 38 values `d ≤ 150`; Zagier's `b(67) = 6`, `b(83) = −1`, `b(148) = −3` recovered; **the Hecke relation of weight 3/2** in 15 cases; **`L′(E, 1)·L(E_{−d}, 1)·√d = 4·Area(ℂ/Λ_E)·b(d)²·ĥ(P₀)`** for the 20 fundamental `−d` prime to 37; `L′(E, 1) = 2ω₁ĥ(P₀)` (`scripts/numerics/heegner_37a.py`). The form `g` of weight 3/2 itself is not built (sheet CS4). (c), next | (a), (b) done 26 Nov 2026 | see git log |
 | 8(c) | **Added 26 Nov 2026 on the owner's word** ("Yes, add it. I think this will augment things"; asked in a fork: Ramanujan, secants and geodesics). **Geodesic periods on `X₀(11)`: the real-quadratic twin of stage 1.** For `D > 0` with 11 split, the closed geodesic of `Q = [11, b, c]`; its period `p(Q) = period of γ_Q ∈ Γ₀(11)`, an integer vector of `Λ_f`; the class sum `P_D`; **`P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)`**. A probe exists and passes for 13 discriminants (`scripts/numerics/geodesic_periods_11a.py`, untracked until this stage records it). To do: the entry (objects and maps first; tandem lines: Heegner point ↔ geodesic, `L′` ↔ `L`, extension ↔ period); grade the sources (Waldspurger, Popa 2006, Shintani, Kohnen; Duke–Imamoḡlu–Tóth 2011; Bruinier–Ono 2010; Lalín–Rodrigue–Rogers 2014, Berndt–Straub 2016: all `[memory]` now); `docs/NUMERICS.md`; then Lean: `period11 γ_Q` for `D = 5` (`γ = [[−2, −1], [11, 5]]`, period `Ω` by the probe) as an explicit lattice vector if S36's symbols reach it, else a construction sheet | (i) recorded 26 Nov 2026: the script is tracked, the law holds to `10⁻¹¹` on 13 discriminants, the sources are graded `[memory]` (entry "Stage 8(c)(i)"). (ii) done 26 Nov 2026: Lean: **the period of the geodesic of `D = 5` is `−5·I₀`** (in the normalisation `2πi∫`: `5L(f, 1) = Ω`); the four cusps `a/5`; **`g(χ)·L(f ⊗ χ, 1) = 25·L(f, 1)`** for the quadratic character mod 5; **the law `(2πi·period)² = L(f, 1)·g(χ)·L(f ⊗ χ, 1)`** (`S48/GeodesicFive.lean`) | see git log |
@@ -57,12 +57,13 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 11 | `X₀(23) ⊂ J₀(23)`, exact | `[script]`, numerical | `[script]`, exact | 10 | done |
 | 12 | Circle-invariants are the classes of type `(p, p)` | `[source, S]` | `[Lean]` | 13 | |
 | 13 | Geodesic periods on `X₀(11)`: `P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)` (added 26 Nov 2026 on the owner's word) | `[script]` probe, 13 discriminants; the theorem behind it `[memory]` | `[script]` recorded; `[Lean]` for one period | 8(c) | done: `[script]` on 13 discriminants; `[Lean]` for `D = 5`, including the law |
-| 14 | The Weil classes of `X × X̂` are Hodge for every `Z`: `η` commutes with the complex structure (added 26 Nov 2026 on the owner's word) | `[hand]` | `[Lean]` | 6(d) | |
+| 14 | The Weil classes of `X × X̂` are Hodge for every `Z`: `η` commutes with the complex structure (added 26 Nov 2026 on the owner's word) | `[Lean]` (stage 6(d)): `A`, `B`, `π` and both Weil classes Hodge at every `Z`; `η` commutes iff `J` preserves the form | `[Lean]` | 6(d) | done |
 
 ## Components (filled as they are proved)
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **The Weil classes of `X × X̂` are Hodge at every `Z`**: the parts `Re_m`, `Im_m` of `(R + tP)^m` by recursion, `Re₁ = R`, `Im₁ = P`, `Re₂ = R² − d·P²`, `Im₂ = RP + PR`; **`(R + t·P)^m = Re_m + t·Im_m`** (`d = −t²`), in any algebra; both parts in every subalgebra containing `R`, `P`; **a linear map commuting with the complex structures carries Hodge classes to Hodge classes**; the inclusions `M* → V`, `M → V`; `A`, `B`, `π` and their sums; `𝕁 = diag(−Jᵀ, J)`: `𝕁² = −1`, `𝕁` preserves the canonical symplectic form of `M* ⊕ M`, and the inclusions commute with it; **`π` is Hodge whenever `J² = −1`**; **`A`, `B` are Hodge when `J` preserves the symplectic form**; the algebra generated by `A, B, π` is Hodge; **both Weil classes are Hodge, for every `Z ∈ ℍ_n`, every `d`, every power**; `η² = −d`; **`η𝕁 = 𝕁η` iff `JᵀJ₀J = J₀`** | `weilPair`, `weilRe`, `weilIm`, `weilRe_zero`, `weilIm_zero`, `weilRe_succ`, `weilIm_succ`, `weilRe_one`, `weilIm_one`, `weilRe_two`, `weilIm_two`, `weil_pow_eq`, `weil_mem`, `map_mem_hodgeSubalgebra`, `inclDual`, `inclPrimal`, `inclDual_single`, `inclPrimal_single`, `classA`, `classB`, `classPi`, `classA_eq`, `classB_eq`, `classPi_eq`, `dualJ`, `transpose_mul_self_of_mul_self`, `dualJ_mul_self`, `dualJ_symplectic`, `dualJ_comp_inclPrimal`, `dualJ_comp_inclDual`, `classPi_mem`, `classA_mem`, `classB_mem`, `adjoin_le_hodge`, `weilClassRe`, `weilClassIm`, `weilClass_mem`, `siegelJ_mul_self`, `siegelJ_symplectic`, `weilClass_mem_siegel`, `etaMat`, `etaMat_mul_self`, `etaMat_commute_iff` | `tau-track/TauTrack/S48/WeilHodge.lean` | `[Lean]` (uses stage 2's `curveClass_mem_hodge`; S47's `hodgeSubalgebra`; `Siegel/ComplexStructure.lean`) |
 | **S43's gap 64 as an index**: `NS` and `T` of `E_i × E_{Ni}` as additive subgroups of `Λ²ℤ⁴ = ℤ⁶`; they are S43's Hodge classes and their orthogonal complement for the wedge pairing; `NS ∩ T = 0`; the glue map `x ↦ (x₁₂ + N·x₃₄, x₂₃ + N·x₁₄)` to `(ℤ/2N)²`, onto; **its kernel is `NS ⊕ T`**; **`Λ²ℤ⁴/(NS ⊕ T) ≅ (ℤ/2N)²`**; **the index is `4N²`**; it equals `det Gram(T)`; it is the index at `N = 1` times `N²`; **64 at `N = 4`**, 16 at `N = 2`, 4 at `N = 1` | `L6`, `nsLattice`, `trLattice`, `mem_nsLattice`, `mem_trLattice`, `mem_nsLattice_iff_hodge`, `mem_trLattice_iff_perp`, `nsLattice_inf_trLattice`, `glue`, `glue_apply`, `glue_surjective`, `ker_glue`, `glueEquiv`, `index_ns_sup_tr`, `index_eq_disc`, `index_eq_index_one_mul_sq`, `gap_sixty_four_index`, `index_two`, `index_one` | `tau-track/TauTrack/S48/GlueIndex.lean` | `[Lean]` (uses S43's `mem_hodgeClasses_N`, `perp_hodgeClasses_iff`, `wedgeZ_tN`; Mathlib's `AddSubgroup.index_ker`) |
 | **`θ^c/c!` is primitive in `Λ^*ℤ^{2g}`**: `e_m(ν)` of a list of classes in any ring, preserved by ring maps; `(x + s)^{m+1} = s^{m+1} + (m + 1)·x·s^m` for commuting `x, s`, `x² = 0`; **`(Σ ν_k)^m = m!·e_m(ν)`**; `δ ⌟ (x ∧ y ∧ z) = δ(x)·(y ∧ z) − δ(y)·(x ∧ z) + x ∧ y ∧ (δ ⌟ z)`; a functional killing the `a_j, b_j` of the list passes through `e_m` and kills it; **`β_k ⌟ (α_k ⌟ e_{m+1}(k :: l)) = e_m(l)`**; **a linear functional with value 1 on `e_c`, `c ≤ \|l\|`**; **`e_c = m·x ⟹ m` a unit**; **`n·x = m·e_c ⟹ n ∣ m`**; **`θ^c = m·x ⟹ m ∣ c!`**; over `ℤ` on `ℤ^{Fin g ⊕ Fin g}`: `θ^c = c!·e_c`, `m = ±1`, saturation, `m ∣ c!`; `esymmF` of a list's set is `e_m` of the list; S47's `esymmClass g c` is `e_c` of the axis classes; **the ring map `Λ^*ℤ^{2g} → Λ^*ℝ^{2g}` sends `e_c` to `esymmClass g c`**; **`e_c` is Hodge at every `Z ∈ ℍ_g`** | `divPowL`, `divPowL_zero`, `divPowL_nil_succ`, `divPowL_cons_succ`, `map_divPowL`, `add_pow_succ_of_mul_self_eq_zero`, `sum_pow_eq_factorial_smul_divPowL`, `pairClass`, `pairClass_mul_self`, `pairClass_commute`, `contractLeft_pair_mul`, `DualFrame`, `contractLeft_divPowL_mul`, `contractLeft_divPowL`, `lower_divPowL`, `exists_linearMap_divPowL_eq_one`, `exists_dual_divPowL_eq_one`, `isUnit_of_divPowL_eq_smul`, `dvd_of_smul_eq_smul_divPowL`, `dvd_factorial_of_sum_pow_eq_smul`, `stdA`, `stdB`, `dualFrame_std`, `latticeTheta`, `latticeDivPow`, `latticeTheta_eq`, `latticeTheta_pow`, `latticeDivPow_primitive`, `latticeDivPow_saturated`, `dvd_factorial_of_latticeTheta_pow`, `esymmF_toFinset_eq_divPowL`, `esymmClass_eq_divPowL`, `latticeToRealLin`, `latticeToReal`, `latticeToReal_ι`, `latticeToReal_pairClass`, `latticeToReal_divPow`, `latticeDivPow_hodge` | `tau-track/TauTrack/S48/IntegralClasses.lean` | `[Lean]`, the first part over any commutative ring (uses stage 6(b)'s `wedgePair_commute`, `wedgePair_mul_self`; S46's `esymmF`; S47's `esymmClass`; stage 2's `esymmClass_mem_siegel`) |
 | **`X₀(23)` inside `J₀(23)`, exactly**: `M*` of rank 5, `δ ∈ M*` in the radical of `P`; **`P/6` integral and unimodular on `H¹ = M*/ℤδ`**; Merel's `T_p` preserve `M*`, `T_pδ = (p + 1)δ`, commute, self-adjoint (`p = 2, 3, 5, 7`); on `S₂ = ⟨η(z)²η(23z)², η(z)η(23z)θ_Q⟩`: `x² + x − 1`, `x² − 5`, `x² + 2x − 4`, `x² − 2x − 4`; **the same polynomials annihilate `T_p` on `H¹`**; **`(T₂² + T₂ − 1)v = n_vδ`, `n_δ = 11`, the others of gcd 1: the cusp class has order 11**; **`θ·θ = 2`, `θ·θ_p = t_p`, `θ_p·θ_p = 2n_p`; Gram of `(θ, θ₂)` is `[[2, −1], [−1, −2]]`, determinant `−5`**; **`θ(T₂·, T₂·) = θ − θ₂`; the curve and its image under `T₂`: `[[2, 3], [3, 2]]`**; the Frobenius quartics irreducible; **`s_m(a_p) ∉ ℚ` for `m ≤ 30`, `p = 2, 5, 7`** (Picard number 2, with Tate's theorem); `Nm(p + 1 − a_p) = P_p(1) = 11, 11, 44, 44`; `τ(n) ≡ c(n) (mod 23)`, `n ≤ 400`; `y² = (x³ − x + 1)(x³ − 8x² + 3x − 7)` has `p + 1 − t_p` points at ten primes | asserts A–J | `scripts/numerics/x0_23_exact.py` | `[script]`, exact (standard library, 0.1 s) |
@@ -113,8 +114,17 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
     input of stage 2); for a very general variety of dimension `≥ 4` and `2 ≤ c ≤ g − 1` it is claimed not
     (Engel–de Gaay Fortman–Schreieder, unrefereed).
   - `exp(θ) = Σ_c e_c` (the pure spinor of stage 6(b) is the sum of the divided powers) is `[hand]`.
-- **Stage 6(d), open** (added in a fork on the owner's word; found unstarted on 26 Nov 2026 at stage 11): the Weil
-  classes of `X × X̂` are Hodge for every `Z`. To be done before the package.
+- **Stage 6(d): what the Lean statement leaves out.**
+  - That `−Jᵀ` on `M*` is the complex structure of the dual torus `X̂` (`[memory]`: its tangent space is `H^{0,1}(X)`).
+    In Lean `dualJ` is a definition; what is proved about it is `𝕁² = −1` and that it preserves the pairing.
+  - The real classes `weilClassRe`, `weilClassIm` against stage 6(b)'s `weil_top`, which lives over a ring containing
+    `t`: `weil_pow_eq` is the formula in any such algebra, but the extension of scalars `ℝ → ℂ` of the classes is not
+    formalised. `etaMat` is stage 6(b)'s `etaMap` in coordinates (`[hand]`).
+  - That these two classes are the Weil classes (a generator of the top exterior power over `K`): stage 6(a),
+    `[script]`, `n ≤ 3`, and stage 6(b), `[Lean]`, `Ωⁿ = n!·Λ^{2n}W`.
+  - The division by `n!` and integrality: not here (the statement is over `ℝ`).
+  - The signature condition for Weil type (each eigenvalue of `η` occurs `n` times on `H^{1,0}`): `[source, P]`.
+  - The generalised Kähler reading: `η𝕁 = 𝕁η` is `[Lean]`; positivity of the metric `−𝕁η/√d` is not checked.
 
 - **Stage 10: what the script takes on trust, and what it does not reach.**
   - That `P/6` is the cup product of `H¹(X₀(23), ℤ)`. The script proves it integral and unimodular; S36 proves the
@@ -194,7 +204,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
   - `T` is Orlov's isomorphism `H*(X × X) → H*(X × X̂)` up to normalisation: the source says only that Orlov's map
     is the classical isomorphism of `Spin(V)`-representations (`[P]`); our `T`, with the pairing `β`, is our own
     normalisation of the classical map, and Markman's twist `τ` is taken to be the reversal in `β` (`[hand]`).
-  - That the Weil classes are of type `(n, n)`: not checked here; no complex structure enters the script.
+  - That the Weil classes are of type `(n, n)`: not in the script (no complex structure enters it); proved in stage 6(d), `[Lean]`, at every `Z`.
   - `Λ^{2n}W = Ωⁿ/n!`, the annihilator of `exp(tΘ)` and the properties of `η` are now `[Lean]` for every `n` (stage
     6(b)). **`T(ℓ, ℓ) = 4ⁿΩⁿ/n!` is `[script]` for `n ≤ 3` only.** In Lean it needs the pairing `β` (the top coefficient
     of a product in `ΛM`) and the map `T`; neither is defined there.
@@ -1219,6 +1229,93 @@ the bare vacuum `1`. An analogy.
 - *Four curves, Heegner points, the split.* `w_N` uses the axis curves and the diagonals: three of the four kinds of
   curve. `w_M` uses the fourth, `Γ_i`. `B` and `A` are block terms; `π = D₁₃ + D₂₄` is the cross term.
 - *The landscape.* The field is `ℚ(i)`, the first of the class-number-one fields.
+
+## Stage 6(d): the Weil classes of `X × X̂` are Hodge classes, for every `Z ∈ ℍ_n` (26 Nov 2026)
+
+Added to the stage table in a fork, on the owner's word; found unstarted at stage 11 and carried out here.
+
+**Search first.**
+- Ours: stage 2 (`bivec`, `map_bivec`, `curveClass_mem_hodge`, `siegelJ`); S47 (`hodgeSubalgebra`, `deligneCircle`);
+  stage 6(b) (`etaMap`, `weil_top`, over a commutative ring containing `t`); `Siegel/ComplexStructure.lean`
+  (`complexStructure_mul_self`, `transpose_mul_J_mul_complexStructure`).
+- Mathlib: `Matrix.fromBlocks_multiply`, `fromBlocks_mulVec`, `fromBlocks_inj`, `SymplecticGroup.mem_iff`,
+  `ExteriorAlgebra.map_comp_map`.
+- TauCeti: nothing on Weil classes or on the dual of a complex torus as a Hodge structure.
+
+**Objects.**
+- `X = ℂⁿ/(ℤⁿ + Zℤⁿ)`. `M = ℝ^{2n}`: its first homology with real coefficients, with the symplectic basis
+  `a_k, b_k`. The **complex structure** `J` on `M` is the matrix of multiplication by `i` (`siegelJ Z`). It satisfies
+  `J² = −1` and it preserves the symplectic form: `JᵀJ₀J = J₀` (the Riemann condition).
+- `X̂`: the dual torus. Its first homology is the dual space `M*`, with the complex structure `−Jᵀ` (the inverse
+  transpose of `J`): the one for which the pairing `M* × M → ℝ` is unchanged when the circle acts on both.
+- `V = M* ⊕ M`: the first homology of `X × X̂`, of real dimension `4n`, with the complex structure
+  `𝕁 = diag(−Jᵀ, J)` (`dualJ`).
+- The **Deligne circle** of a complex structure: `h(θ) = cos θ + sin θ·𝕁`. A class in `Λ^*V` is a **Hodge class** when
+  every `Λ(h(θ))` fixes it (S47's definition).
+- The three classes of stage 6(a): `A = Σ_k x_{a_k} ∧ x_{b_k} ∈ Λ²M` (the polarisation of `X`),
+  `B = Σ_k ∂_{a_k} ∧ ∂_{b_k} ∈ Λ²M*` (the dual polarisation), `π = Σ_j ∂_j ∧ x_j ∈ M* ⊗ M` (the class of the Poincaré
+  bundle).
+- `K = ℚ(√−d)`, and `η`, its action on `V`: `η(∂) = d·(∂ ⌟ Θ)`, `η(∂ ⌟ Θ) = −∂`.
+- The **Weil classes**: the two parts `Re_m`, `Im_m` of `(B − dA + √−d·π)^m`. Stage 6(a) uses `m = n`, divided by `n!`.
+
+**Maps.**
+- The inclusions `M → V` and `M* → V`. Each commutes with the complex structures.
+- `Λ(f)`, the map of exterior algebras induced by a linear map `f`.
+- The recursion `Re_{m+1} = R·Re_m − d·π·Im_m`, `Im_{m+1} = R·Im_m + π·Re_m`, with `R = B − dA`.
+
+**Result** `[Lean]`, `tau-track/TauTrack/S48/WeilHodge.lean` (standard axioms, no `sorry`).
+- `map_mem_hodgeSubalgebra`: **a linear map that commutes with the complex structures carries Hodge classes to Hodge
+  classes.**
+- `classPi_mem`: **`π` is a Hodge class of `X × X̂` whenever `J² = −1`.** No condition on the polarisation: `π` is stage
+  2's curve class of the doubled space `M* ⊕ M`, and `𝕁` always preserves the canonical symplectic form of that
+  space (`dualJ_symplectic`).
+- `classA_mem`, `classB_mem`: **`A` and `B` are Hodge classes when `J` preserves the symplectic form.** They are the
+  images of stage 2's class under the two inclusions.
+- `weil_pow_eq`: `(R + t·P)^m = Re_m + t·Im_m` in any algebra over a ring containing `t`, with `d = −t²`.
+- `weilClass_mem_siegel`: **both Weil classes are Hodge classes of `X × X̂`, for every `Z ∈ ℍ_n`, every `d` and every
+  power `m`.**
+- `etaMat_mul_self`: `η² = −d`. `etaMat_commute_iff`: **`η𝕁 = 𝕁η` iff `J` preserves the symplectic form.**
+
+**Worked example** (`n = 1`, `E = E_i`, `J = (0 −1; 1 0)`).
+- `−Jᵀ = J`, so the circle rotates the plane `⟨∂₁, ∂₂⟩` and the plane `⟨x₁, x₂⟩` by the same angle. With
+  `c = cos θ`, `s = sin θ`:
+  `π = ∂₁ ∧ x₁ + ∂₂ ∧ x₂ ↦ (c∂₁ + s∂₂) ∧ (cx₁ + sx₂) + (−s∂₁ + c∂₂) ∧ (−sx₁ + cx₂) = (c² + s²)·π = π`.
+- `A = x₁ ∧ x₂ ↦ (c² + s²)·x₁ ∧ x₂ = A`, a rotation having determinant 1.
+- `m = 1`: `Re₁ = B − dA` and `Im₁ = π`. On `E × E` these are `[E × pt] − d·[pt × E]` and `[Δ] − [E × pt] − [pt × E]`
+  (stage 6(a), item 7).
+- `m = 2`: `Re₂ = R² − d·π²` and `Im₂ = Rπ + πR = 2Rπ` (`weilRe_two`, `weilIm_two`): twice the entries of stage 6(a)'s
+  table, which are divided by `2!`.
+
+**What it means.**
+1. It closes the item of stage 6(a): the script had no complex structure in it, so "of type `(n, n)`" was open.
+2. Three classes, two reasons. `π` is Hodge for every complex structure on `M`: the pairing between a space and
+   its dual does not depend on any choice. `A` and `B` are Hodge because `Θ` is a polarisation.
+3. `etaMat_commute_iff` says the same about `K`: `ℚ(√−d)` acts on `X × X̂` by endomorphisms of its Hodge structure
+   exactly because `Θ` is a polarisation. With the signature condition (the eigenvalues `√−d` and `−√−d` each
+   occur `n` times on `H^{1,0}`; Markman, `[source, P]`, not in Lean) every `X × X̂` is of Weil type for every
+   imaginary quadratic field.
+4. On this locus the Weil classes are polynomials in three Hodge classes of degree 2, hence Lefschetz classes
+   (stage 6(a)). Off it, "Hodge" is S47's `weilClasses_circle_iff` and "algebraic" is Markman's theorem (stage 13).
+5. `map_mem_hodgeSubalgebra` is the general form of a transport already used case by case: inclusions here,
+   isogenies in S47 stage 7(c).
+
+**Physical reading (an analogy).** `docs/PHYSICS-LINKS.md`, A14. On `T ⊕ T*` a complex structure `J` gives the
+generalised complex structure `diag(J, −Jᵀ)`, and a symplectic form gives one that exchanges `T` and `T*`; here they
+are `𝕁` and `η/√d`. A pair of commuting generalised complex structures with a positive product is a generalised
+Kähler structure (Gualtieri, `[memory]`). `etaMat_commute_iff` is the commuting half, in Lean; positivity is not
+checked.
+
+**The tandem line.**
+- *Twin (BSD).* Stage 1: at a CM point the curve has an extra endomorphism `√D`, and the Heegner point is what that
+  endomorphism produces. Here `X × X̂` has the extra endomorphism `η = √−d` for every `d`, and the Weil classes are
+  what it produces. In both, the special object is the one with more endomorphisms.
+- *Special point and transport.* The special locus is `{X × X̂}`, of dimension `n(n + 1)/2` inside the Weil-type
+  family of dimension `n²`. The transport inside this stage is `Λ(f)` for a complex-linear `f`; leaving the locus
+  is stage 13.
+- *Four curves, Heegner points, the split.* At `n = 1`, `A` and `B` are the two axis curves and `π` is the diagonal
+  minus the axes. In the split, `A` and `B` are the diagonal blocks (`Λ²M`, `Λ²M*`) and `π` is the cross term
+  (`M* ⊗ M`, the identity map of `M`). The cross term is Hodge with no condition; the blocks need the polarisation.
+- *The landscape.* It does not enter.
 
 ## Stage 7(a): `η(z)²η(11z)² ≡ Δ(z) (mod 11)`, so `τ(n) ≡ a_n (mod 11)` (26 Nov 2026)
 

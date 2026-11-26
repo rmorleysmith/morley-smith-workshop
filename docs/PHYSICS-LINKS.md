@@ -219,6 +219,10 @@ The physics column is an analogy unless it says otherwise.
   spinor `exp(iω)` with annihilator `{v − i(v ⌟ ω)}` in `(T ⊕ T*) ⊗ ℂ`; a complex structure is the pure spinor given
   by its holomorphic volume form. The pairing of spinors is the Mukai pairing. T-duality on a torus exchanges the
   two types (mirror symmetry for tori), and acts on spinors as the Fourier–Mukai transform (link A3).
+- **In Lean** (S48 stage 6(d), `WeilHodge.lean`). The structure of complex type is `𝕁 = diag(−Jᵀ, J)` and the one of
+  symplectic type is `η = (0 J₀; d·J₀ 0)`, `η² = −d`. **They commute iff `J` preserves the symplectic form**
+  (`etaMat_commute_iff`): the commuting half of the generalised Kähler condition (`[memory]` for the name). The
+  positivity half is not checked.
 - **Later.** Markman's sheaves live on `X` and are carried to `X × X̂`: a brane on one side and its transform on the
   other. Whether the secant condition (`ch` in the plane of `ℓ, ℓ̄`) is a known condition on branes is open to us.
 
