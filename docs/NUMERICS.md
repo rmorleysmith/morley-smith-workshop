@@ -86,6 +86,14 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S48 stage 4: isogeny cycles on `E_i × E_i` (26 Nov 2026, `scripts/numerics/isogeny_cycles.py`)
+
+Standard library, exact, under a second, asserting. Record: `docs/S48-PROGRESS.md`, stage 4.
+- `r₂(n)` = coefficient of `θ²` = `4(d₁(n) − d₃(n))`, `n ≤ 200`.
+- `Σ_{N(φ) = n} N(1 − φ) = (n + 1)r₂(n)`; `Σ N(φ − ψ) = (m + n)r₂(m)r₂(n)` for `m, n ≤ 40`.
+- `Σ φ = 0`, `Σ a² = n·r₂(n)/2`, `Σ ab = 0`.
+- The sum of `φ²` over primary `φ` of norm `n` is the coefficient of `η(4z)⁶ = q − 6q⁵ + 9q⁹ + 10q¹³ − 30q¹⁷ − ⋯`.
+
 ## S48 stage 3(a): secant sheaves in `ℚ[Θ]` (26 Nov 2026, `scripts/numerics/secant_sheaf.py`)
 
 Standard library, exact, 4 seconds, asserting. Record: `docs/S48-PROGRESS.md`, stage 3(a).

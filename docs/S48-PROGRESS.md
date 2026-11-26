@@ -26,7 +26,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 1 | A1: Heegner points on 11a1 as theorems. (a): **four points, exactly** (`D = −7, −8, −19, −43`): on the curve; trace `(16, −61)` every time; minus parts as rational points `(36, 484)`, `(−28, 968)`, `(1065/4, 33517/8)`, `(769209/16, 675794317/64)` on the twists `W_D`; a two-prime certificate of infinite order for each; reduction to the node at 11 (`scripts/numerics/heegner_twists_11a.py`). (b): Lean: **the four points lie on `E`** over every commutative ring with the square root; `heegnerTwist D` is TauCeti's quadratic twist and equals `W_D`; **the twist map on points**; the minus parts on `E`; **the four rational points on the twists** (`S48/HeegnerPoints.lean`). (c): Lean: **the four rational points have infinite order** (two-prime certificates, checked in the kernel), and **the four twists have positive rank** (`S48/HeegnerInfiniteOrder.lean`); the links (HU) and `Q_D = P_D − c(P_D)` stay `[script]` | done 26 Nov 2026 | see git log |
 | 2 | B1: **the Abel–Jacobi curve class `γ = Σ a_k ∧ b_k` is Hodge on `ℂ^g/(ℤ^g + Zℤ^g)` for every `Z ∈ ℍ_g`**, and so is every divided power `γ^d/d!`; `Λ(A)` sends the bivector of `S` to that of `ASAᵀ`; Poincaré's formula as a named input (`S48/AbelJacobiClass.lean`); off the product locus the single axis classes are not Hodge (`scripts/numerics/curve_class_hodge.py`) | done 26 Nov 2026 | see git log |
 | 3 | D2, D1. (a): **the secant condition as arithmetic in `ℚ[Θ]`**: for `n = 3`, `ch(I(kΘ)) ∈ ⟨α, β⟩` iff `k = 1`, `m = d + 1` (Markman's sheaf); `ch = α + β`; the line through `ch(F^∨)` and `ch(F)` meets `t ↦ exp(tΘ)` only at `t² = −d`; for `n = 2`, the ideal sheaf of `d` points has `ch = α`; for genus `≥ 4` curve-ideal sheaves are never secant (`scripts/numerics/secant_sheaf.py`). (b): Lean: **`ΛM` as a module over the Clifford algebra of `M* × M`** (wedge and contraction), written directly on `ExteriorAlgebra R M` (TauCeti has the general theory, `spinAction`); the anticommutator is Markman's pairing; **annihilators of spinors are isotropic**; **the spinor `1` is annihilated exactly by `M* × 0`, and `1 + a ∧ b` by the graph `{(d, d(b)a − d(a)b)}`** (`S48/SpinorModule.lean`) | done 26 Nov 2026 | see git log |
-| 4 | A3: Hecke correspondences on `E_i × E_i` | | |
+| 4 | A3: **the isogeny cycles `T_n = Σ_{deg φ = n} Γ_φ` on `E_i × E_i`**: `D_φ` is linear in `φ`; `[T_n] = r₂(n)([E × 0] + n[0 × E])`; `Δ · T_n = (n + 1)r₂(n)`; `T_m · T_n = (m + n)r₂(m)r₂(n)`; each `T_n` Hodge (`S48/HeckeCycles.lean`); `r₂` as the coefficients of `θ²`, and the primary sum of `φ²` as `η(4z)⁶` (`scripts/numerics/isogeny_cycles.py`) | done 26 Nov 2026 | see git log |
 | 5 | C1: points as extensions | | |
 | 6 | D3: Markman at `n = 1, 2` in our coordinates | | |
 | 7 | B2 and the eta congruence mod 11 | | |
@@ -45,7 +45,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 1 | Four Heegner points on 11a1: on the curve, of infinite order | `[Lean]`: on the curve, on the twists, infinite order of the twist points, positive rank of the twists. `[script]`: (HU), and the group-law link from `P_D` to the twist point | `[Lean]` | 1 | done as far as Lean reaches; the links are under Open problems |
 | 2 | `γ` is Hodge on every principally polarised torus | `[Lean]`, all `Z` (stage 2) | `[Lean]`, all `Z` | 2 | done |
 | 3 | The secant sheaf count `m = d + 1`, `k = 1` | `[script]` (stage 3(a)); the Chern characters fed to it are `[hand]` | `[script]` | 3(a) | done |
-| 4 | Hecke correspondences on `E_i × E_i` | `[hand]` | `[Lean]` | 4 | |
+| 4 | Hecke correspondences on `E_i × E_i` (the isogeny cycles `T_n`) | `[Lean]` (stage 4) | `[Lean]` | 4 | done |
 | 5 | `η(z)²η(11z)² ≡ Δ (mod 11)` | `[script]` | `[Lean]` | 7 | |
 | 6 | Points as extensions | `[memory]` | `[Lean]` | 5 | |
 | 7 | The Clifford module; Markman at `n = 1` | the module and the first pure spinors: `[Lean]` (stage 3(b)); Markman at `n = 1`: `[hand]` | `[Lean]` | 3(b), 6 | 3(b) done; stage 6 next for the rest |
@@ -59,6 +59,8 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **The isogeny cycles on `E_i × E_i`**: **`D_φ = a·D₁ + b·D_i`** (the reduced class is linear in `φ = a + bi`); the Gaussian integers of norm `n` as a finite set, `r₂(n)` its size, stable under `φ ↦ −φ`, coordinates summing to 0; `T_n = Σ Γ_φ`, a Hodge class; **`[T_n] = r₂(n)·[E × 0] + n·r₂(n)·[0 × E]`**; **`Δ · T_n = (n + 1)·r₂(n)`**; **`T_m · T_n = (m + n)·r₂(m)·r₂(n)`**; `r₂(0..5) = 1, 4, 4, 0, 4, 8` | `reducedClass_eq`, `gaussNorm`, `mem_gaussNorm`, `r₂`, `neg_mem_gaussNorm`, `sum_fst_gaussNorm`, `sum_snd_gaussNorm`, `heckeCycle`, `heckeCycle_mem`, `heckeCycle_eq`, `diag_mul_heckeCycle`, `heckeCycle_mul_heckeCycle`, `r₂_values` | `tau-track/TauTrack/S48/HeckeCycles.lean` | `[Lean]` |
+| **Isogeny cycles, by enumeration**: `r₂(n)` = coefficient of `θ²` = `4(d₁ − d₃)`; `Δ · T_n` and `T_m · T_n`; `Σφ = 0`, `Σa² = n·r₂(n)/2`, `Σab = 0`; **the sum of `φ²` over primary `φ` of norm `n` is the coefficient of `η(4z)⁶`** | `run` (asserts A–D) | `scripts/numerics/isogeny_cycles.py` | `[script]`, `n ≤ 200` |
 | **The spinor module on `ΛM`**: `c(d, v)x = v ∧ x + d ⌟ x`; **`c(p)² = d(v)`** (the hyperbolic form `dualProd`); the algebra map `CliffordAlgebra(dualProd R M) → End(ΛM)`; **`c(p)c(q) + c(q)c(p) = p₁(q₂) + q₁(p₂)`**; if `c(p)s = 0` then `Q(p)·s = 0`; **if `c(p)s = c(q)s = 0` then the pairing of `p, q` kills `s`** (annihilators are isotropic); `c(p)1 = p₂`, so **`1` is annihilated exactly by `M* × 0`**; the graph `{(d, d(b)a − d(a)b)}` is isotropic and **annihilates `1 + a ∧ b`** | `spinorGen`, `spinorGen_apply`, `spinorGen_sq`, `spinorRep`, `spinorRep_ι`, `spinorGen_anticomm`, `smul_eq_zero_of_spinorGen_eq_zero`, `polar_smul_eq_zero_of_spinorGen_eq_zero`, `spinorGen_one`, `spinorGen_one_eq_zero_iff`, `dualProd_graph_wedge`, `spinorGen_one_add_wedge` | `tau-track/TauTrack/S48/SpinorModule.lean` | `[Lean]`, over any commutative ring |
 | **Secant sheaves in `ℚ[Θ]`**: `n = 3`: `ch(I(kΘ)) = (1, k, (k² − m)/2, k³/6 − km/2 + m/3)`, `χ(I(Θ)) = 1 − m` two ways; **secant iff `k = 1`, `m = d + 1`** (`d ≤ 60`, `\|k\| ≤ 30`, `m ≤ 1200`); `d = 1`: `cos Θ + sin Θ`; `d = 4`: `cos 2Θ + ½ sin 2Θ`; `ch(F^∨) = α − β`; the secant line meets `t ↦ exp(tΘ)` only at `t² = −d`; **`n = 2`: `m` points twisted by `kΘ` are secant iff `m = k² + d`; the ideal sheaf of `d` points has `ch = α`**; `n = 1`: everything is secant; genus 4–8: never, for curve-ideal sheaves | `run` (asserts A–F) | `scripts/numerics/secant_sheaf.py` | `[script]`, exact (inputs `[hand]`) |
 | **The Abel–Jacobi curve class on every ppav**: the bivector `bivec S = Σ e_i ∧ Se_i`; **`Λ(A)(bivec S) = bivec(ASAᵀ)`**; `bivec J = 2γ`; if `M² = −1` and `MᵀJM = J` then `A = cos θ + sin θ·M` has `AJAᵀ = J`; **`γ` is fixed by the Deligne circle of every such `M`**; `siegelJ Z` (the complex structure of `ℂⁿ/(ℤⁿ + Zℤⁿ)`); **`γ ∈ Hodge` for every `Z ∈ ℍ_n`**; **every divided power `e_d(ν) = γ^d/d!` is Hodge for every `Z`**; `PoincareFormula` (named input) and the integral span of the `γ^d/d!` inside `Alg ∩ Hodge` | `bivec`, `mulVec_single_one_eq_sum`, `map_bivec`, `curveClass`, `J_mulVec_inl`, `J_mulVec_inr`, `bivec_J`, `circle_mul_J_mul_transpose`, `deligneCircle_mulVecLin`, `curveClass_mem_hodge`, `siegelJ`, `curveClass_mem_siegel`, `curveClass_eq_sum_axisClass`, `esymmClass_mem_siegel`, `PoincareFormula`, `poincare_span_le` | `tau-track/TauTrack/S48/AbelJacobiClass.lean` | `[Lean]` |
@@ -146,6 +148,15 @@ and why, what works nearby, what is missing, what to read.
     pure spinor, and Markman's `exp(±√−d·Θ)` are the same object with a parameter: `exp(tγ) = Σ t^d e_d`.
   - His secant plane is then `⟨Σ(−d)^j e_{2j}, Σ(−d)^j e_{2j+1}⟩` in our notation. Stage 6 should prove the
     annihilator of `exp(tγ)` and use it.
+
+- **Cycle-valued theta series with harmonic weights** (stage 4) `[speculation]`, the numbers `[script]`.
+  - `Σ_φ [Γ_φ] q^{deg φ} = θ²·[E × 0] + (q d/dq θ²)·[0 × E]`: the cross terms cancel. Weighting by a harmonic polynomial
+    in `φ` brings them back: `Σ Re(φ)·D_φ q^{deg φ} = ½(q d/dq θ²)·D₁`, and the primary sum of `φ²` is `η(4z)⁶`, the
+    weight-3 form with complex multiplication whose Hecke character `ψ` the dictionary uses.
+  - Kudla's programme says generating series of special cycles are modular forms (`[memory]`). On `E_i × E_i` the
+    special cycles are the graphs, and the modular forms are theta series of `ℤ[i]` with harmonic weights.
+  - Question: for the higher weights `φ^{2k}`, is the series a cycle-valued form on a power `E_i^{2k}`, with the
+    generalised Heegner cycles of plan A4 as its coefficients? Not checked.
 
 ## Stage 0(a): library scan (26 Nov 2026)
 
@@ -575,3 +586,60 @@ different choice of "particles" (a Bogoliubov vacuum). `exp(a ∧ b)·1` is the 
 - *The split.* `V = M* ⊕ M` is a splitting into two isotropic halves (a polarisation); choosing one half is choosing
   which operators create and which annihilate.
 - *The landscape.* The integral classes `γ^d/d!` of stage 2 are the pieces of the pure spinor `exp(γ)` (lead above).
+
+## Stage 4: the isogeny cycles `T_n` on `E_i × E_i` (26 Nov 2026)
+
+**A note on the name.** The brief calls these "Hecke correspondences". The Hecke correspondence `T_n` is a curve in the
+product of two copies of the modular curve: the pairs of elliptic curves joined by an isogeny of degree `n`. What we
+build is its trace at the CM point `(E_i, E_i)`: the isogenies `E_i → E_i` of degree `n`, drawn as their graphs inside
+the surface `E_i × E_i`. We call it the **isogeny cycle** `T_n`.
+
+**Objects.**
+- `E = E_i = ℂ/ℤ[i]`. Its **endomorphisms** are the multiplications by Gaussian integers `φ = a + bi`. The **degree** of
+  `φ` is the number of points in its kernel, `deg φ = a² + b²` (for `φ ≠ 0`).
+- The **graph** `Γ_φ = {(z, φz)} ⊂ E × E`: a curve, with class `endoGraph a b ∈ Λ²H₁` (S47). `Γ₀ = E × 0`, `Γ₁ = Δ`.
+- `r₂(n)`: the number of Gaussian integers of norm `n`. `θ(q)² = Σ r₂(n)qⁿ` with `θ = Σ q^{k²}`, the theta series of the
+  lattice `ℤ[i]`.
+- `T_n = Σ_{deg φ = n} Γ_φ`, a sum of `r₂(n)` curves.
+- `D_φ = Γ_φ − (E × 0) − deg φ·(0 × E)`: the part of `Γ_φ` orthogonal to both factors (`reducedClass`, S47).
+
+**Maps.**
+- `φ ↦ Γ_φ` from `End(E)` to curves on `E × E`; `φ ↦ D_φ` from `End(E)` to `Λ²H₁`.
+- The intersection pairing `Λ² × Λ² → Λ⁴ = ℝ·ω`, with `Γ_φ · Γ_ψ = deg(φ − ψ)` (S47).
+
+**Result** `[Lean]`, `tau-track/TauTrack/S48/HeckeCycles.lean` (standard axioms, no `sorry`).
+- `reducedClass_eq`: **`D_φ = a·D₁ + b·D_i`.** The map `φ ↦ D_φ` is linear.
+- `heckeCycle_eq`: **`[T_n] = r₂(n)·[E × 0] + n·r₂(n)·[0 × E]`.** The `D_φ` cancel in pairs `±φ`.
+- `diag_mul_heckeCycle`: **`Δ · T_n = (n + 1)·r₂(n)`**: the total number of fixed points of the endomorphisms of
+  degree `n`.
+- `heckeCycle_mul_heckeCycle`: **`T_m · T_n = (m + n)·r₂(m)·r₂(n)`.**
+- `heckeCycle_mem`: each `T_n` is a Hodge class. `r₂_values`: `r₂(0..5) = 1, 4, 4, 0, 4, 8`.
+
+**The generating series** (`[Lean]` coefficient by coefficient; `[script]` for `θ²`, `isogeny_cycles.py`).
+- `Σ_n [T_n]qⁿ = θ²·[E × 0] + (q d/dq θ²)·[0 × E]`, and `Σ_n (Δ · T_n)qⁿ = θ² + q d/dq θ²`.
+- `θ²` is a modular form of weight 1 and level 4 (`[memory]`); its derivative is quasi-modular.
+
+**Worked example** (`n = 5`).
+- The eight `φ` of norm 5: `±1 ± 2i`, `±2 ± i`. So `r₂(5) = 8`.
+- `[T₅] = 8·[E × 0] + 40·[0 × E]`.
+- Fixed points: `deg(1 − φ) = (1 − a)² + b²` takes the values `4, 4, 8, 8` (for `a = 1, 1, −1, −1`, `b = ±2`) and
+  `2, 2, 10, 10` (for `a = 2, 2, −2, −2`, `b = ±1`). The total is `48 = (5 + 1)·8`.
+- `T₅ · T₅ = (5 + 5)·8·8 = 640`.
+
+**What it means.**
+1. These are sums of explicit algebraic curves whose classes and intersection numbers are computed in Lean. The
+   counting function is the theta series of the endomorphism lattice.
+2. The class of `T_n` lies in the plane of the two factors: summing over all `φ` of a given degree loses the
+   interesting part `D_φ`. It comes back with a harmonic weight (lead above), and that is where the CM form `η(4z)⁶`
+   appears.
+
+**The tandem line.**
+- *Twin (BSD).* The Heegner points for varying `D`. By Gross–Kohnen–Zagier their generating series is a modular form
+  of weight 3/2 with values in the Mordell–Weil group (`[source, P, OCR]`); here the generating series of the graphs
+  is a theta series with values in `Λ²H₁`. Both say: cycles indexed by a quadratic form assemble into a modular form.
+- *Special point and transport.* The special point is `E_i` itself; no transport is needed on the fixed surface.
+- *Four curves and the split.* `T₀ = E × 0` and `T₁ = Δ + Γ_i + Γ_{−1} + Γ_{−i}` contain three of the four curves. The
+  split is the statement of `heckeCycle_eq`: the block part `r₂(n)([E × 0] + n[0 × E])` survives the sum, the cross
+  part `D_φ` does not.
+- *The landscape.* `r₂(n) = 4(d₁(n) − d₃(n))` (`[script]`): a divisor sum, like `σ` in stage 1 of S47; `η(4z)⁶` is an eta
+  product.

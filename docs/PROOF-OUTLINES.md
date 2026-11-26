@@ -4246,3 +4246,14 @@ written on `ExteriorAlgebra R M` itself.
 
 Not proved: maximality of the annihilators, the general `exp(B)`, the half-spin splitting on this model, the
 comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on the roadmap]`.
+
+### S48 stage 4. The isogeny cycles on `E_i × E_i` (`tau-track/TauTrack/S48/HeckeCycles.lean`, 26 Nov 2026)
+
+1. **`D_φ` is linear.** Write `Γ_φ = (e₁ + ae₂ + be₄) ∧ (e₃ − be₂ + ae₄)` and expand. The terms of degree 0 and 2 in
+   `(a, b)` are `e₁ ∧ e₃` and `(a² + b²)e₂ ∧ e₄` (using `e₂ ∧ e₂ = e₄ ∧ e₄ = 0`, `e₄ ∧ e₂ = −e₂ ∧ e₄`), which `D_φ`
+   removes. What is left is linear in `(a, b)`; `module` checks it.
+2. **Norm `n`.** `gaussNorm n` filters a box `[−n, n]²`; membership is `a² + b² = n` because `|a| ≤ a²` for integers.
+   The set is stable under negation, so the sums of `a` and of `b` are their own negatives.
+3. **`[T_n]`.** `Γ_φ = Γ₀ + n·V + (aD₁ + bD_i)` on the set; sum and use 2.
+4. **Intersections.** From 3 and S47's table: `Γ₁ · Γ₀ = 1`, `Γ₁ · V = 1`, `Γ₀ · Γ₀ = V · V = 0`, `Γ₀ · V = 1`.
+5. **`r₂`.** Kernel evaluation of the finite sets.
