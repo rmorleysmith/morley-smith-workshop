@@ -86,6 +86,22 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S47 stage 5(a): the Lefschetz group against the Hodge group (26 Nov 2026, `scripts/numerics/lefschetz_hodge.py`)
+
+Standard library, exact over `ℚ`, 0.4 seconds, asserting. Record: `docs/S47-PROGRESS.md`, stage 5(a).
+- A: `dim 𝔥 = 1, 1, 6, 3, 2, 2, 15, 16, 35`, `dim 𝔩 = 1, 1, 6, 3, 2, 2, 16, 16, 36` (`𝔩` computed as the centraliser of `End⁰` in
+  `sp(E)`), `𝔥 ⊆ 𝔩`, for `E_i × E_i`, `E_i⁴`, `E × E′`, `E × E`, `E_i × E_ρ`, the `ℚ(ζ₅)` surface, Weil `(2,2)`, Weil-type `(3,1)`,
+  Weil `(3,3)`.
+- B: on every test-bed and in every even degree, the divisor algebra **equals** the `𝔩`-invariants as a subspace (Murty–Milne
+  `D^* = H^{*L}`), inside the `𝔥`-invariants.
+- C: Hodge dimensions `(1,4,1)`, `(1,16,36,16,1)`, `(1,2,1)`, `(1,3,1)`, `(1,2,1)`, `(1,2,1)`, `(1,1,3,1,1)`, `(1,1,1,1,1)`,
+  `(1,1,1,3,1,1,1)`; Lefschetz = divisor equal to Hodge except Weil `(2,2)` (`(1,1,1,1,1)`: 2 exceptional in `H⁴`) and Weil
+  `(3,3)` (all 1: 2 exceptional in `H⁶`).
+- D: `Re w`, `Im w` are `su(H)`-invariant for every signature; the centre `M` acts on `w` by `n i`; `J ∈ su(H)` iff `p = q`
+  (`tr(MJ) = −2(p − q)`); for `p = q`, Hodge in `H^n` `= ⟨γ^{n/2}, Re w, Im w⟩`.
+- E: on `E_i⁴` the `(2,2)` Weil classes lie in the 36-dimensional span of products of the 16 divisor classes.
+- F: the torus route equals the direct route (all of `Λ^k`) for `𝔥` and `𝔩` in every degree.
+
 ## S46 stage 8: the mass and the Siegel–Weil split (26 Nov 2026, `scripts/numerics/siegel_weil_mass.py`)
 
 Standard library, exact, 2 seconds, asserting (imports `schottky_birth.py`). Record: `docs/S46-PROGRESS.md`, stage 8.
