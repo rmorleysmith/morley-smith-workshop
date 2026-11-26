@@ -26,7 +26,9 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 |---|---|---|---|
 | 0(a) | Library scan (corpus `Siegel/`, Mathlib, TauCeti) | done 26 Nov 2026 | see git log |
 | 0(b) | Sources: the pre-loop check (`S46-PHI-NOTES.md`) plus the gaps the brief lists | pre-loop check in; gaps being checked by a source agent (26 Nov) | |
-| 1 | Φ in every degree (Lean): limit formula, modularity, ring map, kernel = cusp forms, agreement with degree two | | |
+| 1(a) | Φ in every degree (Lean): the limit formula, boundedness, the transformation law (`Siegel/SiegelPhiN.lean`) | done 26 Nov 2026 | see git log |
+| 1(b) | Holomorphy of `ΦF`; `ΦF` as a `SiegelModularForm` | | |
+| 1(c) | Linear, multiplicative, `Φ(c) = c`, kernel = cusp forms; agreement with degree two | | |
 | 2 | Φ on theta series; the cone (Lean) | | |
 | 3 | The Schottky form as a cusp form (Lean, under S44's degree-3 hypothesis); genus of birth | | |
 | 4 | The Fourier dictionary of the split and the pinch; order of `J` in `Z₁₂` | | |
@@ -42,6 +44,10 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| The pinch `diag(Z, i·max(t, 1))`; `⟨M, diag(Z, W)⟩ = ⟨M₁₁, Z⟩ + ⟨M₂₂, W⟩` | `pinch`, `fpair_fromBlocks`, `term_pinch` | `tau-track/TauTrack/Siegel/SiegelPhiN.lean` | `[Lean]` |
+| A non-zero coefficient with zero corner sits on `diag(M₁₁, 0)`; corners of non-zero coefficients are `≥ 0` | `eq_padZero_of_coeff_ne_zero`, `corner_nonneg_of_coeff_ne_zero` | same | `[Lean]` |
+| **The limit formula in every degree**: `F(diag(Z, it)) → ∑_M a(diag(M, 0)) e^{πi⟨M, Z⟩}` | `phiSum`, `tendsto_phiSum` | same | `[Lean]` |
+| `ΦF` bounded on `Im Z ≥ c·1`; `ΦF(γZ) = det(CZ + D)^k ΦF(Z)` | `norm_phiSum_le`, `phiSum_smul` | same | `[Lean]` |
 
 ## Open problems
 
@@ -109,3 +115,41 @@ grades and five corrections); it is part of this record. Gaps closed in stage 0:
 (being checked by a source agent, 26 Nov 2026: Engel–de Gaay Fortman–Schreieder's exact statement and why `g ≥ 4`;
 a source for `ΦE_k^{(g)} = E_k^{(g−1)}`; Poincaré's formula; the discriminant conventions for `K = ℚ(i)`; the boundary
 components of `U(n, n)` loci. Stage 1 does not depend on them.)
+
+## Stage 1(a): the limit formula for Φ in every degree (26 Nov 2026)
+
+**Definitions.** A *Siegel modular form* `F` of degree `g` and weight `k` (S2, `Siegel/Form.lean`) has a *Fourier
+expansion* `F(Z) = ∑_M a(M) e^{πi⟨M, Z⟩}`, `⟨M, Z⟩ = ∑_{i,j} M_ij Z_ij`, summed over integral `g × g` matrices `M`, with
+`a(M) = 0` unless `M` is symmetric, even on the diagonal and positive semidefinite (`Siegel/FourierExpansion.lean`). Write
+degree `g = n + 1` with index type `n ⊕ Fin 1`, so that the last row and column are the new elliptic factor, and call
+`M_{∗∗}` the *corner* entry. The **pinch** is the point `diag(Z, it)` (`Z ∈ ℍ_n`, `t → ∞`): the abelian variety
+`A_Z × E_{it}` with the elliptic curve going to the nodal cubic. **Siegel's operator** is
+`(ΦF)(Z) = lim_{t→∞} F(diag(Z, it))` (old: "the restriction of `F` to the boundary").
+
+**Result** `[Lean]`, `Siegel/SiegelPhiN.lean`:
+- `tendsto_phiSum`: `F(diag(Z, it)) → ∑_M a(diag(M, 0)) e^{πi⟨M, Z⟩}` as `t → ∞`, for every degree.
+- `eq_padZero_of_coeff_ne_zero`: if `a(M) ≠ 0` and `M_{∗∗} = 0`, then `M = diag(M₁₁, 0)`. Proof: `M` is positive
+  semidefinite, `eᵀMe = M_{∗∗} = 0` for the last basis vector `e`, so `Me = 0` (Mathlib's
+  `PosSemidef.dotProduct_mulVec_zero_iff`): the last column is 0, and by symmetry the last row.
+- `norm_phiSum_le`, `phiSum_smul`: `ΦF` is bounded on `Im Z ≥ c·1` and satisfies the transformation law of weight `k`
+  (pass to the limit in `restrict_smul`, which is the split's transformation law).
+
+**Proof in one line.** At the pinch the term of index `M` is `a(M) e^{πi⟨M₁₁, Z⟩} e^{−π M_{∗∗} t}`; terms with
+`M_{∗∗} ≥ 2` tend to 0, terms with `M_{∗∗} = 0` do not move and sit on `diag(M₁₁, 0)`, and for `t ≥ 1` each term is at most
+its value at `t = 1`, which is summable (dominated convergence for series).
+
+**Worked example.** `F = Θ_{E₈}⁽²⁾`, the theta series of the `E₈` lattice in degree 2. Its coefficient `a(M)` counts
+pairs of lattice vectors `(u, v)` with Gram matrix `M`. The corner is `‖v‖²`. Terms with `v ≠ 0` have `‖v‖² ≥ 2` and are
+damped by `e^{−2πt}`: at `t = 2` by `e^{−4π} = 3.5·10⁻⁶`. The surviving terms have `v = 0`, Gram matrix `diag(‖u‖², 0)`,
+and give `∑_u e^{πi‖u‖²τ} = Θ_{E₈}(τ) = E₄(τ) = 1 + 240q + ⋯` (240 roots of norm 2). This is `ΦΘ⁽²⁾ = Θ⁽¹⁾`, which
+stage 2 proves in every degree.
+
+*Physical reading (an analogy).* Pinching a handle of a genus-`g` worldsheet to a node: the string amplitude
+factorises onto genus `g − 1`, and only the states that do not wind the pinched cycle survive.
+
+**Motif.** Boundary row: this is the pinch (the non-separating degeneration) in every degree. Four curves: on
+`E_i × E_i = diag(i, i)`, the pinch of the second factor is `diag(i, it)`, `t → ∞`.
+
+**Search recorded.** The degree-two route (Fourier–Jacobi, `FourierJacobi.lean`) does not exist in degree `n`; the
+proof uses `hasSum_fourier`, `summable_norm_fourier`, `exists_bound_of_pos`, `restrict_smul` and Mathlib's
+`tendsto_tsum_of_dominated_convergence`.

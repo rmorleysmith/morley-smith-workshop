@@ -3840,3 +3840,20 @@ Statement. `E*(τ, s) = ∑_{p ∈ ℤ²} ℓ_p(τ)^{−s}`; `E*(τ, s)^{−1/s}
 7. **At i and ρ.** `m(w) = −w⁻¹` (`S`, `modular_S_smul`), derivative `(i²)⁻¹ = −1`; `m(w) = −(w + 1)⁻¹` (`ST`,
    `mul_smul`, `modular_T_smul`, `coe_vadd`), derivative `((ρ + 1)²)⁻¹`, and `Re (ρ + 1)² = 1/4 − 3/4 ≠ 1`. The
    fixed point `−(ρ + 1)⁻¹ = ρ` from `(ρ + 1)ρ = −1`. Invariance: `realEisenstein_smul`.
+
+### S46 stage 1(a). Siegel's Φ in every degree: the limit formula (`tau-track/TauTrack/Siegel/SiegelPhiN.lean`, 26 Nov 2026)
+
+Statement. For `F` of degree `n + 1` and `Z ∈ ℍ_n`, `F(diag(Z, i·max(t, 1))) → ∑_M a(diag(M, 0)) e^{πi⟨M, Z⟩}` as `t → ∞`; the
+limit is bounded on `Im Z ≥ c·1` and has the transformation law of weight `k`.
+
+1. **Blocks.** `⟨M, diag(Z, W)⟩ = ⟨M₁₁, Z⟩ + ⟨M₂₂, W⟩` (`Fintype.sum_sum_type`); with `W = it`, `⟨M₂₂, W⟩ = M_{∗∗}·it`, so the
+   term is `a(M) e^{πi⟨M₁₁, Z⟩} e^{−π M_{∗∗} t}` (`term_pinch`).
+2. **Zero corner.** `a(M) ≠ 0` gives `M` symmetric and positive semidefinite; `eᵀMe = 0` gives `Me = 0`
+   (`dotProduct_mulVec_zero_iff`); symmetry gives the row; so `M = diag(M₁₁, 0)` (`eq_padZero_of_coeff_ne_zero`).
+3. **Dominated convergence.** Pointwise limit: the term if `M_{∗∗} = 0`, else `0` (`M_{∗∗} ≥ 1`, `e^{−πM_{∗∗}t} → 0`); bound
+   for `t ≥ 1`: the term at `t = 1` (`summable_norm_fourier`). `tendsto_tsum_of_dominated_convergence`.
+4. **Reindex.** The limit sum is supported on the image of the injective `M ↦ diag(M, 0)` (step 2):
+   `Function.Injective.tsum_eq`.
+5. **Bound and transformation law.** `‖F‖ ≤ B` on `Im ≥ c·1` (`exists_bound_of_pos`) passes to the limit
+   (`le_of_tendsto`); `F(diag(γZ, it)) = det(CZ + D)^k F(diag(Z, it))` (`restrict_smul`) passes to the limit
+   (`tendsto_nhds_unique`).
