@@ -12,12 +12,15 @@ batch is S51. Brief: `docs/RALPH-S51.md`; state: `docs/S51-PROGRESS.md` (created
 
 ## 1. The idea
 
-Deligne's cycle-class diagram (Carlson 1980; Bloch 1984; Beilinson 1985; `[memory]`, to be read in stage 0) has two
+Deligne's cycle-class diagram (the sequence `0 → J^p → H^{2p}_D(ℤ(p)) → Hg^p → 0` and its compatibility with the
+Abel–Jacobi map: Esnault–Viehweg §7, `[source, P]`, crediting El Zein–Zucker 1984 and Beilinson 1985; `Ext¹` in mixed
+Hodge structures: Carlson 1980, `[source, S]`; `docs/S51-SOURCES.md` §3) has two
 columns. On the left, null-homologous cycles map to extension classes (`Ext¹`); for a curve and `k = 1` these are the
 points of the Jacobian, and the conjecture of Birch and Swinnerton-Dyer says that **the rank of `E(ℚ)` is the order
 of the zero of `L(E, s)` at the centre `s = 1`**. On the right, cycles modulo homology map to Hodge classes (`Hom`);
-Tate's form of the conjecture says that **the rank of the algebraic classes in `H^{2k}` is the order of the pole of
-`L(H^{2k}, s)` at the edge `s = k + 1`** (S41: poles count cycles; S48: zeros count points). Both are statements
+Tate's form of the conjecture says that **the rank of the algebraic classes in `H^{2k}` defined over the base field
+is the order of the pole of `L(H^{2k}, s)` at the edge `s = k + 1`** (over a number field; `[source, S]`, Milne's
+account of Tate's Conjecture 2) (S41: poles count cycles; S48: zeros count points). Both are statements
 "rank = order of an L-function". S48 built the objects at both corners at the bottom rung. S51 climbs both ladders.
 
 | Rung | BSD: points, zeros at the centre | Tate and Hodge: cycles, poles at the edge |
@@ -83,24 +86,31 @@ basis `(−3, 0), (−1, 3), (0, 2)`): the regulator detects saturation, and BSD
   `γ′ ∈ SL(2, ℤ)`), has no zero or pole on `ℍ`, and `q^{N−1}·Δ(z)/Δ(Nz) → 1`. For prime `p` its divisor is
   `(p − 1)((0) − (∞))`.
 - **E3** `[Lean]` where reachable. The root `(η(z)/η(pz))^{r_p}`, `r_p = 24/gcd(12, p − 1)` (even, so that
-  `p^{−r_p}` is a square: Ligozat's criterion, `[memory]`), with divisor `n_p((0) − (∞))`,
+  the character `(p^{−r_p}/d)` is trivial: the criterion of Newman and Gordon–Hughes, `[source, S]`, in TauCeti as
+  `etaQuotient_slash_eq_smul`; Ligozat's Prop. 3.1.1 is the weight-2 case, `[source, P]`), with divisor `n_p((0) − (∞))`,
   `n_p = r_p(p − 1)/24 = (p − 1)/gcd(12, p − 1) = cuspidalIndex p` `[hand]`: `n_p = 5, 11, 3, 97, 423` at
   `p = 11, 23, 37, 389, 5077` (`r_p = 12, 12, 2, 6, 2`). S48 proved invariance at 11 through the multiplier of `η²`
   (`etaSq_smul`, `etaSqExp_conjScale`: the two multipliers differ by a 6th root of 1); the same route at every prime
   needs the ratio to be a root of 1 of order dividing `r_p/2`. Otherwise construction sheet CS-E.
 - **E4** `[script]`. The split of `S₂(Γ₀(p))` at `p = 11, 23, 37, 389` (Manin symbols; Hecke matrices): the
-  Eisenstein-congruent part modulo `n_p` (where the cuspidal torsion lives; rank 0 by Mazur, `[memory]`) and the part
+  Eisenstein-congruent part modulo `n_p` (where the cuspidal torsion lives: the class of `(0) − (∞)` has order `n_p`, Ogg 1973; it generates the rational
+  torsion, and the Eisenstein quotient has rank 0, Mazur 1977; `[source, S]`) and the part
   of the rank-`r` curve, which is not Eisenstein-congruent (at 37: `a₂(37a) = −2 ≢ 1 + 2 (mod 3)`; at 389 modulo 97).
   Exact `L(E, 1)/Ω` from modular symbols: `1/5` at 11, `0` at 37 (forced), **`0` at 389 exactly** (the genuine zero,
   as a rational number).
-- **E5** `[source]`, then `[script]`. Eta quotients spanning spaces of cusp forms (Rouse and Webb 2015, `[memory]`):
-  which `S₂(Γ₀(N))` on the ladder are spanned by eta quotients; the eta products of `M₂₄` cycle shapes are the bridge
-  to S50.
+- **E5** `[source]`, then `[script]`. Eta quotients spanning spaces of cusp forms (Rouse and Webb,
+  arXiv:1311.1460, `[source, P]`): which `S₂(Γ₀(N))` on the ladder are spanned by eta quotients. **The sources answer
+  it**: no prime level has `M₂` spanned by eta quotients; `η(z)²η(pz)²` exists for `p ≡ 11 (mod 12)` (11 and 23); at
+  37 and 5077 (`≡ 1 mod 12`) eta quotients exist only in weights divisible by 12, and at 389 only in weights divisible
+  by 4 (`[hand]` from their Lemma 12). So on the ladder only `S₂(Γ₀(11))` is spanned, and at the rungs of rank `≥ 1`
+  the newform is not an eta quotient at all. The script of stage 14 asserts this by enumeration. The eta products of
+  `M₂₄` cycle shapes (Dummit–Kisilevsky–McKay; Mason; `[source, S]`) are the bridge to S50.
 
 ### R. The BSD ladder (points)
 
 - **R0** `[script]`. The probe, made exact where possible and convergent elsewhere: canonical heights by Silverman's
-  algorithm (1988, `[memory]`) or by local heights, to 25 digits; the root numbers checked by the functional equation;
+  algorithm (1988; `[source, S]` through Cremona §3.4, whose normalisation `ĥ = lim 4^{−n}·h(2ⁿP)`,
+  `h = log max{|a|, c²}`, is the one for BSD and twice Silverman's, `[source, P]`) or by local heights, to 25 digits; the root numbers checked by the functional equation;
   `Ω` on both components; saturation of the bases (index 1) by the height pairing.
 - **R1** `[Lean]`. **Rank 0 for 11a1 by 2-descent**, on TauCeti's template (`X3SubXAddOne/Rank.lean`): the cubic
   `X³ − 4X² − 160X − 1264` (from `(2y + 1)² = 4x³ − 4x² − 40x − 79`, `X = 4x`), its field, the 2-Selmer group. Then
@@ -115,18 +125,35 @@ basis `(−3, 0), (−1, 3), (0, 2)`): the regulator detects saturation, and BSD
   level, generalising `ElevenFunctionalEquation`). Then the order-of-vanishing half of TauCeti's statement for 37a1
   from modularity and `L′(1) ≠ 0` as inputs, or `L′(1) > 0` proved by a tail bound. **Not done**: a leading-term
   theorem at rank `≥ 1` with the regulator as an input (that input would be the conclusion).
-- **R5** `[script]`, construction sheet CS-R2. Rank two by special cycles: the Heegner points of 389a1 are torsion
-  for every `K` (`L′(E/K, 1) = L′(E, 1)L(E_D, 1) = 0`), checked numerically; what a pair of points would need (CS3 of
-  S48: a zero-cycle on `E × E`); the diagonal cycle of Gross–Kudla–Schoen on `X³` and its height
-  (Gross and Kudla 1992, Yuan–Zhang–Zhang 2013, `[memory]`); the function-field theorem of Yun and Zhang (2017,
-  higher derivatives as self-intersections, `[memory]`); Darmon's points and S48 8(c)'s geodesic periods. Graded,
-  with no claim beyond the sources.
+- **R5** `[script]`, construction sheet CS-R2. Rank two by special cycles. Graded, with no claim beyond the
+  sources (`docs/S51-SOURCES.md` §§2, 4).
+  - The trace `P_K` of the Heegner points of 389a1 is torsion for every `K`: `L(E/K, s) = L(E, s)·L(E_D, s)`
+    vanishes to order `≥ 2` at 1, so `L′(E/K, 1) = 0`, and Gross–Zagier (Ch. V Thm 2.1, `[source, P]`) gives height
+    0 (`[hand]` from the theorem); checked numerically.
+  - What a pair of points would need (CS3 of S48: a zero-cycle on `E × E`).
+  - The modified diagonal cycle of Gross–Schoen and the conjecture of Gross–Kudla (1992, Conj. 13.2, `[source, P]`):
+    `N` squarefree, three newforms of the same level, and in general on the cube of a **Shimura curve** (it is
+    `X₀(N)³` only when every local sign is `+1`). For one form `f = g = h` of prime level the sign of the triple
+    product is `a_N(f)`, the root number of `f` (`[hand]`): the cycle case is the rungs of odd rank (37, 5077), on
+    `X₀(N)³`, not 389; and there `L(f ⊗ f ⊗ f, s) = L(Sym³f, s)·L(f, s − 1)²` already vanishes to order `≥ 2`, so the
+    conjectured height is 0. To be worked out in CS-R2.
+  - Status of the conjecture: Yuan–Zhang–Zhang (preprint, 2012 and 2023 versions, unpublished; `[source, P]`) prove
+    a totally real generalisation in the everywhere unramified case, and in general up to algebraic multiples of
+    `log p` at the ramified primes. A newform of level `N` over `ℚ` is ramified at `N`.
+  - Yun and Zhang (2017, `[source, P]`): over function fields of characteristic `> 2`, for everywhere unramified
+    `π` and an étale double cover, every even derivative `𝓛^{(r)}(π, 1/2)` is a self-intersection of a
+    Heegner–Drinfeld cycle on shtukas with `r` legs.
+  - Rank 2 over `ℚ` by `p`-adic classes: Darmon–Rotger's generalised Kato classes (conjectural link to points);
+    Darmon's points over real quadratic fields (conjectural; global over genus fields by Bertolini–Darmon 2009) and
+    S48 8(c)'s geodesic periods.
 
 ### T. The Tate and Hodge ladder (cycles)
 
 - **T0** `[script]`. Poles count cycles. For pairs on the ladder (11a1 × 37a1, 11a1 × 11a1, 11a1 × 11a3 (5-isogenous),
-  `E_i × E_i`), the mean of `a_p(E)a_p(E′)/p` over primes is the pole order of `L(E ⊗ E′, s)` at `s = 2` (Rankin;
-  Selberg; prime number theorem for Rankin–Selberg, `[memory]`): 0, 1, 1, and 2 over the primes split in `ℚ(i)`. And
+  `E_i × E_i`), the mean of `a_p(E)a_p(E′)/p` over primes is the pole order of `L(E ⊗ E′, s)` at `s = 2` (the
+  pole and its residue `⟨f, g⟩`: Rankin, `[source, S]`; the prime number theorem for Rankin–Selberg: Liu–Ye 2007,
+  `[source, S]`; the value is 1 exactly when the curves are isogenous over `ℚ`; the value 2 over the split primes
+  in the CM case is `[hand]`): 0, 1, 1, and 2 over the primes split in `ℚ(i)`. And
   `ρ` by Frobenius at two primes (S48 stage 10's method) against explicit divisors.
 - **T1** `[Lean]`. `ρ(E × E′) = 2 + rank Hom(E, E′)` on complex tori: the Hodge classes of `H²(E × E′)` are the two
   diagonal classes and the graphs of the maps of lattices that intertwine the complex structures (the split; S47
@@ -134,8 +161,10 @@ basis `(−3, 0), (−1, 3), (0, 2)`): the regulator detects saturation, and BSD
   rung is in hand over `ℤ`: S43's `integralHodgeConjectureFor_EiEi` (the four curves span the Hodge classes of
   `E_i × E_i` over `ℤ`). T1 generalises it to `E × E′` and ties `θ = [E × 0] + [0 × E]` to S48's primitive `θ^c/c!`.
 - **T2** `[script]` exact, `[Lean]` for small `n`. Codimension 2: `dim Hdg⁴(Eⁿ) = n²(n² − 1)/12` for `E` without CM
-  (skew Howe duality, `[memory]`), and products of divisors span it; for `E_i` the count is larger, and still spanned
-  (products of elliptic curves, Murasaki, Imai, `[memory]`). The poles of `L(H⁴(Eⁿ), s)` at `s = 3` by Frobenius.
+  (Tate's count `C(n, 2)² − C(n, 1)·C(n, 3)`, `[source, S]` through Milne), and products of divisors span it; for
+  `E_i` the count is `C(n, 2)²` (`[hand]`: the invariants of the CM torus), larger, and still spanned (Murasaki 1969
+  for `Eⁿ`, Murty 1990 for every product of elliptic curves, `[source, S]` through Gordon's survey
+  arXiv:alg-geom/9709030, `[source, P]`). The poles of `L(H⁴(Eⁿ), s)` at `s = 3` by Frobenius.
 - **T3** `[Lean]`, construction sheets. Beyond products of divisors: the Weil classes (S47, S48), Schoen's surfaces in
   coordinates (CS1, proposal K), the sixfold wall (CS2); the bridge from S47's coordinates to `X × X̂` (the seed
   `P₀` of `SemiregularTransport` as a member of the family).
@@ -150,21 +179,28 @@ basis `(−3, 0), (−1, 3), (0, 2)`): the regulator detects saturation, and BSD
 - **D2. Implications ledger.** `docs/S51-PROGRESS.md` keeps a table: each result, what it implies or suggests, and the
   status of each implication (pursued here, a later stage, a construction sheet, out of scope with the reason). At the
   end no row is blank.
-- **D3. Sources.** Read and graded in `docs/S51-SOURCES.md`: Carlson 1980; Beilinson 1985; Bloch 1984; Mazur 1977
-  (Eisenstein ideal); Ogg 1974/75; Tate 1966; Faltings 1983; Rankin 1939; Buhler–Gross–Zagier 1985 (5077a1);
-  Gross–Zagier 1986; Kolyvagin 1988–89; Silverman 1988 (heights); Cremona 1997 (algorithms; generators); Gross–Kudla
-  1992; Yuan–Zhang–Zhang 2013; Yun–Zhang 2017; Rouse–Webb 2015; Ligozat 1975; Murasaki 1969, Imai 1976; TauCeti's
-  `X3SubXAddOne/Rank.lean`. Every `[memory]` above is regraded.
+- **D3. Sources.** Read and graded in `docs/S51-SOURCES.md`: Carlson 1980 (through Carlson–Hain); Esnault–Viehweg
+  (for the sequence; Bloch not checked); Mazur 1977 (Eisenstein ideal); Ogg 1973, 1975; Tate 1965, 1966; Faltings
+  1983; Rankin (through later sources); Liu–Ye 2007; Buhler–Gross–Zagier 1985 (5077a1); Gross–Zagier 1986; Kolyvagin
+  1988–90 (through Gross 1991); Silverman 1988 (through Cremona); Cremona 1997 (algorithms; heights; the series for
+  `L^{(r)}`); Schaefer–Stoll 2004 (local images); Gross–Kudla 1992; Gross–Schoen 1995; Yuan–Zhang–Zhang (preprint);
+  Yun–Zhang 2017; Darmon 2001, Bertolini–Darmon 2009, Darmon–Rotger; Rouse–Webb; Ligozat 1975, Newman,
+  Gordon–Hughes; Murasaki 1969, Imai 1976, Murty 1990, Gordon's survey; TauCeti's `X3SubXAddOne/Rank.lean`. Every
+  `[memory]` above was regraded in stage 0(b) (`docs/S51-SOURCES.md` §5).
 - **D4. Cold review.** Before the package: fresh reviewers, given the Lean statements and the package text but not
   this plan's conclusions, look for inputs that contain their conclusions, false inputs, statements weaker than their
   names, and overclaims. Findings fixed and listed.
 
 ## 5. The walls (what stays open, stated plainly)
 
-- BSD is not known for any curve of rank `≥ 2`; no construction of independent points from special points is known in
-  rank `≥ 2` over `ℚ` (Euler systems stop at analytic rank 1). The leading term at rank `≥ 1` involves the regulator,
+- BSD is not known for any curve of rank `≥ 2`; no construction of two independent rational points from
+  special points or cycles is known in rank 2 over `ℚ`: Heegner points are torsion there, and the rank-2 analogues
+  (generalised Kato classes, Darmon–Rotger) are `p`-adic Selmer classes whose link to points is conjectural
+  (`[source, P]` for the pieces). No curve over `ℚ` of rank `≥ 2` is known to have finite `Ш`. At rank `≤ 1` the
+  theorem "analytic rank = rank, `Ш` finite" needs Kolyvagin, Gross–Zagier and an auxiliary quadratic field
+  (Waldspurger; Bump–Friedberg–Hoffstein; Murty–Murty) together. For 5077a1, Gross–Zagier rules out order 1; that
+  the order is exactly 3 rests on the numerical non-vanishing of the third derivative (Buhler–Gross–Zagier). The leading term at rank `≥ 1` involves the regulator,
   which no finite computation gives exactly.
-- The finiteness of `Ш` is not known in rank `≥ 2`.
 - The Tate conjecture for divisors on abelian varieties over number fields is a theorem (Faltings); in codimension
   `≥ 2` it is open, as is the Hodge conjecture for abelian varieties in general.
 
@@ -194,7 +230,8 @@ basis `(−3, 0), (−1, 3), (0, 2)`): the regulator detects saturation, and BSD
   what TauCeti's template assumes (class number, the shape of `f`).
 - **CS-R2.** Rank two: the objects (a pair of points; a zero-cycle on `E × E`; the Gross–Kudla–Schoen cycle), what
   height or `L`-value each would match, and where each construction fails over `ℚ`.
-- **CS-E.** The eta multiplier at prime level: what Mathlib has for `η(γz)`, Dedekind sums, Ligozat's criterion.
+- **CS-E.** The eta multiplier at prime level: what Mathlib has for `η(γz)`, Dedekind sums, the criterion of Newman and
+  Gordon–Hughes. (Stage 0(a): TauCeti has all three; the sheet is largely closed.)
 - **CS-L37.** The newform of level 37 in Lean (not an eta product): theta series of ternary or quaternary forms
   (linked to S48's CS4, the weight-3/2 form at 37), or modular symbols with Eichler–Shimura.
 - Carried from S48: CS1 (Schoen), CS2 (the sixfold), CS3 (rank two, now CS-R2), CS4 (weight 3/2), CS5 (exterior

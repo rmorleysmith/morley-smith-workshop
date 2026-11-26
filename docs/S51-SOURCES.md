@@ -211,4 +211,38 @@ are summarised, not copied.
 
 ## 5. Regrading of the plan (`docs/S51-PLAN.md`)
 
-(Filled last.)
+Every `[memory]` of the plan, with its new grade. The plan's text was corrected in the same commit.
+
+| Plan | Claim | New grade | Correction |
+|---|---|---|---|
+| §1 | The cycle-class diagram: `0 → J^p → H^{2p}_D → Hg^p → 0`, Abel–Jacobi on the left | `[source, P]` (Esnault–Viehweg §7); Carlson's `Ext¹` `[source, S]` | the citation "Bloch 1984" is dropped (not checked) |
+| §1 | Tate: rank of algebraic classes = order of the pole at `s = k + 1` | `[source, S]` (Milne) | **classes defined over the base field**; over a finite field the point is `s = k` |
+| E3 | `r_p` even makes the character trivial ("Ligozat's criterion") | `[Lean, TauCeti]`; `[source, S]` for the attribution | the weight-`k` criterion is Newman's and Gordon–Hughes's; Ligozat's Prop. 3.1.1 is weight 2 |
+| E4 | the cuspidal class has order `n_p`; rank 0 on the Eisenstein side | `[source, S]` | the order is Ogg's (1973, not 1974); Mazur: it generates the rational torsion, and the Eisenstein quotient is finite |
+| E5 | Rouse–Webb on eta quotients spanning | `[source, P]` | **it answers E5**: no prime level has `M₂` spanned; on the ladder only `S₂(Γ₀(11))` is; no weight-2 eta quotient exists at 37, 389, 5077 (`[hand]` from Lemma 12, to assert in stage 14) |
+| R0 | Silverman's height algorithm | `[source, S]` (Cremona §3.4); the normalisation `[source, P]` | Cremona's height is twice Silverman's and is the one for BSD |
+| R5 | Gross–Kudla; Yuan–Zhang–Zhang | `[source, P]` | Shimura curve in general; squarefree `N`, one level; Yuan–Zhang–Zhang is an unpublished preprint, complete only where unramified; the book of 2013 is a different theorem |
+| R5 | Yun–Zhang | `[source, P]` | function fields, characteristic `> 2`, unramified, even `r`, shtukas |
+| T0 | Rankin–Selberg pole; prime number theorem | `[source, S]` | Liu–Ye 2007, not Liu–Wang–Ye 2005; the mean is 1 for curves isogenous over `ℚ`; "2 over `ℚ(i)`" is `[hand]` |
+| T2 | `dim Hdg⁴(Eⁿ) = n²(n² − 1)/12` without CM | `[source, S]` (Tate's count, through Milne) | "skew Howe duality" replaced by the source's formula `C(n, 2)² − C(n, 1)·C(n, 3)` |
+| T2 | products of elliptic curves: Hodge classes spanned by divisors | `[source, S]` (Murasaki, Murty, through Gordon `[P]`) | the CM count `C(n, 2)²` is `[hand]`; Gordon is arXiv:alg-geom/9709030 |
+| §5 | "Euler systems stop at analytic rank 1" | replaced | see §4, rank 2 over `ℚ`; and §2, Kolyvagin's three ingredients |
+
+**Still `[memory]` after this stage** (named, so that nothing is hidden):
+- that `Ш(11a1)` is trivial, as a theorem (input 9 of `docs/S51-INPUTS.md`): finiteness is Kolyvagin with
+  Gross–Zagier and an auxiliary field `[source, S]`, and LMFDB's analytic order is 1 `[source, P]`; the source for the
+  exact order was not read. To grade in stage 4.
+- the Dedekind–Rademacher homomorphism (stage 1 ledger), to grade in stage 7.
+- Bloch's papers; Ono's Thm 1.64; the Adv. Math. reference of Rouse–Webb; the originals of Rankin, Selberg,
+  Silverman 1988, Mazur 1977, Tate 1965, Carlson 1980, Kolyvagin, Dummit–Kisilevsky–McKay and Mason (each reached
+  only through a later source, graded `[S]` above).
+
+**Found by hand while regrading** (`[hand]`; each is assigned in the ledger):
+- For one newform `f = g = h` of prime level `N`, the Gross–Kudla sign is `ε = −ε_N = a_N(f)³ = a_N(f)`, and
+  `a_N(f)` is the root number of `f`: `+1, −1, +1, −1` at 11a1, 37a1, 389a1, 5077a1 (checked here by counting points
+  on the reduction at `N`; to be asserted in stage 2). So the cycle case `ε = −1` is the rungs of odd rank, on
+  `X₀(N)³`, and not 389. There `L(f ⊗ f ⊗ f, s) = L(Sym³f, s)·L(f, s − 1)²` vanishes to order `≥ 2` at the centre, so
+  the derivative that the conjecture equates to a height is 0. The diagonal cycle with three equal forms does not
+  see rank; Darmon–Rotger use one form of weight 2 and two of weight 1 (`[memory]` for the weights).
+- Over `ℚ`, `E_i × E_i` has `ρ = 3` and a simple pole; over `ℚ(i)`, `ρ = 4` and a double pole. The rung "ρ = 4" of the
+  plan is a statement over `ℚ(i)`.

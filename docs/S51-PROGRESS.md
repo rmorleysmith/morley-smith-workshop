@@ -25,7 +25,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | Stage | Content | Status | Commit |
 |---|---|---|---|
 | 0(a) | Library scan (Mathlib and TauCeti at the pin, TauCeti `main` and AxiomMath by code search); this file | done 26 Nov 2026 | see git log |
-| 0(b) | Sources graded in `docs/S51-SOURCES.md`; every `[memory]` of the plan regraded | in progress: §1 (TauCeti's Lean statements), §2 (BSD ladder), §3 (Tate and Hodge) and §4 (special cycles, eta, M₂₄) written from the three readers' reports; **left: §5, the regrading of the plan's eleven `[memory]` items**, with the corrections of §§2–4 (Buhler–Gross–Zagier's "exactly 3"; Kolyvagin's three ingredients; Ogg 1973; Gross–Kudla's setting, Yuan–Zhang–Zhang's status, the rank-2 sentence, Liu–Ye, Gordon's arXiv number, Tankeev, Newman and Gordon–Hughes for the weight-`k` criterion) | |
+| 0(b) | Sources graded in `docs/S51-SOURCES.md` (§1 TauCeti's Lean statements; §2 the BSD ladder; §3 Tate and Hodge; §4 special cycles, eta, M₂₄; §5 the regrading). **Every `[memory]` of the plan regraded**, and the plan corrected: Tate counts classes over the base field; the eta criterion is Newman's and Gordon–Hughes's; Ogg 1973; Rouse–Webb answers E5 (only `S₂(Γ₀(11))` on the ladder is spanned by eta quotients); Gross–Kudla's setting; Yuan–Zhang–Zhang's status; the rank-2 wall reworded; Kolyvagin's three ingredients; "exactly 3" at 5077 is numerical. What stays `[memory]` is listed in §5 | done 26 Nov 2026 | see git log |
 | 0(c) | `docs/S51-INPUTS.md`: **ten named inputs** of S42–S48 (S41 has none), three checks each. Findings: **F2**, the input `maninConstant` (`Ω = 5·L(f, 1)`) is the leading-coefficient half of BSD for 11a1 restated, not Manin's statement (fix in stage 4, from S36's `Λ_f`); **F1**, `PoincareFormula` is not tied to the Jacobian locus (stage 15); F3 (rank is the order half, acceptable, stage 4); F4 (S43's `Alg` is abstract; wording); three missing witnesses (stage 15). Correction recorded in `docs/S48-PACKAGE.md` §10 | done 26 Nov 2026 | see git log |
 | 1 | E1: `logDeriv (η(z)/η(Nz)) = (πi/12)(E₂(z) − N·E₂(Nz))` for every `N ≥ 1` `[Lean]`; `θ log (η(z)/η(Nz))^{r_N} = −n_N − r_N·Σσ*_N(n)qⁿ` with `r_N = 24/gcd(N − 1, 12)` and `n_N` TauCeti's `cuspidalIndex N` `[Lean]`; at 11, `logDeriv u = πi·correctedE2 11` and `eta_arrow_eleven` (`TauTrack/S51/EtaLogDeriv.lean`) | done 26 Nov 2026 | see git log |
 | 2 | R0: heights to 25 digits, root numbers, `Ω`, saturation | | |
@@ -93,14 +93,15 @@ None yet beyond the walls of plan §5.
   `X³ − 16X + 16`, `X³ + 4X² − 32X + 16` and `X³ − 112X + 400`.
 - **What works nearby.** `two_mul_card_selmerGroup₂_le_card_selmerGroupA` with `S = {2, 11}`:
   `2·#Sel₂ ≤ #A(S, 2)`, the `S`-unramified square classes. That group is too large to give rank 0 alone.
-- **What is missing.** The local images `μ(W(ℚ₂))` and `μ(W(ℚ₁₁))` (sizes `2·#W(ℚ₂)[2]` and `#W(ℚ₁₁)[2]`
-  `[memory]`, Silverman X.1 / Cremona §3.6), and the cubic field `ℚ[X]/(f)` (its discriminant, class group, units),
+- **What is missing.** The local images `μ(W(ℚ₂))` and `μ(W(ℚ₁₁))` (sizes `2·#W(ℚ₂)[2]` and `#W(ℚ₁₁)[2]`,
+  `[source, P]`: Schaefer–Stoll 2004, Lemma 4.4 and §5; at the real place `#W(ℝ)[2]/2`, `[hand]` from Cremona §3.6), and the cubic field `ℚ[X]/(f)` (its discriminant, class group, units),
   in TauCeti's `LocalCondition.lean` language. TauCeti defines the local condition and base change, and proves
   unramifiedness where `v(disc f) ≤ 1` (`SquarefreeDiscriminant.lean`); it does not compute images at other
   primes.
 - **What to read.** TauCeti `MordellWeil/LocalCondition.lean`, `SelmerGroupA.lean`, `SemilocalComparison.lean`;
-  Cremona, *Algorithms*, §3.6; Silverman X.1 and X.4 (the example of 11a1 by descent via the 5-isogeny is
-  classical, `[memory]`).
+  Cremona, *Algorithms*, §3.6; Schaefer–Stoll, "How to do a `p`-descent on an elliptic curve". A classical
+  proof of rank 0 for 11a1 was not located in the textbooks tried; Billing–Mahler 1940 treat 11a3 (`[source, S]`),
+  and Mazur 1977 gives `J₀(11)(ℚ) = ℤ/5` (`[source, S]`): `docs/S51-SOURCES.md` §2.
 - **Decision for stage 4.** Compute the cubic field and the two local images by script first. Then decide between
   the local-image route in Lean and a recorded sheet.
 
@@ -116,7 +117,14 @@ Open; to be filled in stage 11.
 
 ### CS-R2, from the plan: rank two
 
-Open; to be filled in stage 12.
+Open; to be filled in stage 12. From stage 0(b) (`docs/S51-SOURCES.md` §§4–5), to start from:
+- The Gross–Kudla cycle with three equal forms of prime level has sign `a_N(f)`, the root number: the cycle case is
+  37 and 5077, not 389, and there the conjectured height is 0 because `L(f, s − 1)²` divides the triple product
+  `[hand]`. So "the diagonal cycle on `X₀(389)³`" is not the object for rank 2.
+- The objects that are proposed for rank 2 over `ℚ`: generalised Kato classes (Darmon–Rotger; `p`-adic, one form
+  of weight 2 and two of weight 1, `[memory]` for the weights; conjectural), and over function fields the Heegner–Drinfeld cycles of Yun–Zhang
+  (a theorem, for even `r`).
+- The trace of the Heegner points is torsion at 389 for every `K` (`[hand]` from Gross–Zagier).
 
 Carried from S48 (text in `docs/S48-PROGRESS.md` and `docs/S48-PACKAGE.md` §8): CS1 (Schoen), CS2 (the sixfold),
 CS3 (rank two, now CS-R2), CS4 (weight 3/2), CS5 (exterior powers of Hodge structures; stage 0(a) confirms that
@@ -155,6 +163,14 @@ scope (with the reason). No row stays blank.
 | 0(c) F4: S43's `Alg` is abstract | wording in every summary: the cycle side is a script fact | later stage | 16 |
 | 0(c): missing witnesses (Künneth model, `NoCuspForms` in degree 1, `PoincareFormula g ⊥` false) | add the lemmas | later stage | 15 |
 | 0(c): TauCeti's `sha` must be the classical group | read its definition before using the `sha` input again | later stage | 4 |
+| 0(b): Tate's conjecture counts classes over the base field | every rung of T names its field: `E_i × E_i` has `ρ = 3` and a simple pole over `ℚ`, `ρ = 4` and a double pole over `ℚ(i)` | later stage | 3, 5 |
+| 0(b): Rouse–Webb: no prime level has `M₂` spanned by eta quotients | E5 is answered by the source: only `S₂(Γ₀(11))` on the ladder; at 37, 389, 5077 no weight-2 eta quotient exists. The rank-`≥ 1` newforms are not eta quotients, which is why CS-L37 needs theta series or modular symbols | later stage (assert by enumeration) | 14; CS-L37, 11 |
+| 0(b): the Gross–Kudla sign for `f = g = h` at prime level is the root number | the cycle case is the odd rungs (37, 5077) and its conjectured height is 0; the diagonal cycle with three equal forms does not see rank 2 | construction sheet | CS-R2, 12 |
+| 0(b): Cremona's series for `L^{(r)}(1)` assumes order `≥ r` | the series proves nothing about the lower derivatives: exact vanishing at 389 by modular symbols; at 5077, `L′(1) = 0` is Gross–Zagier with a torsion trace, a named input if used | later stage | 7, 11 |
+| 0(b): local images have sizes `#E(ℚ_ℓ)[2]`, `2·#E(ℚ₂)[2]`, `#E(ℝ)[2]/2` | the script of stage 4 can check its computed images against these sizes at 2, 11 and `∞` | later stage | 4 |
+| 0(b): rank = analytic rank and `Ш` finite at rank `≤ 1` needs three theorems | the `sha` input of S48 names one fact about one curve; its source for the exact order is still `[memory]` | later stage | 4 |
+| 0(b): "exactly 3" at 5077a1 is numerical | the package says so wherever the analytic rank of 5077a1 is quoted | later stage | 16 |
+| 0(b): the CM count `C(n, k)²` and the value 2 of the mean over `ℚ(i)` are `[hand]` | assert both by script | later stage | 3, 10 |
 | Stage 1: the constant term of `θ log u_N` is `−n_N` at every `N` | it is the order of `u_p` at `∞` once `u_p` is a function on `X₀(p)`; the Fricke involution moves it to the cusp 0; the divisor is `n_p((0) − (∞))` | later stage | 6 |
 | Stage 1: `dlog u_N` has integer residues | its periods over `Γ₀(N)` lie in `2πi·ℤ`: `γ ↦ (r_N/24)·∫_z^{γz} Ẽ_N dz` is a homomorphism `Γ₀(N) → ℤ` (Dedekind–Rademacher, `[memory]`); modulo `n_p` it is the Eisenstein class | later stage (script on generators at 11, 23, 37) | 7 |
 | Stage 1: the coefficients of `θ log u_p` are `−r_p·σ*_p(n)` | the Eisenstein congruence at every rung: a newform of level `p` congruent to `σ*_p` modulo a prime over `n_p` (Mazur, `[memory]`); S35 proved it at 11, where `dim S₂ = 1` | later stage (exact, by modular symbols) | 7 |
