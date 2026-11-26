@@ -9,12 +9,14 @@ A. The periods phi(g tau0) - phi(tau0) of seven elements g of Gamma_0(11) lie in
    Omega = 5 L(f, 1) = 1.26920930427955... (S35(f, g)) and omega2 = Omega/2 + 1.45881661693850... i.
 B. Uniformisation check: with x = wp(z) + 1/3, y = (wp'(z) - 1)/2 (b_2 = -4, a_3 = 1), z = Omega/5 gives the torsion
    point (16, -61) = 2 (5, 5) of S35(b). (Manin constant 1 is used: Lambda_E = Lambda_f, [source, S].)
-C. Heegner points for D = -7, -8, -19 (class number 1; 11 splits in each field): the values are, to 60 digits,
+C. Heegner points for D = -7, -8, -19, -43 (class number 1; 11 splits in each field; -43 added in S48 stage 1(a)):
+   the values are, to 60 digits,
        D = -7:  ((1 - sqrt(-7))/2, -2 - 2 sqrt(-7)),
        D = -8:  (-3 + sqrt(-2), 3 + 3 sqrt(-2)),
-       D = -19: (-7 + 2 sqrt(-19), 37 + 2 sqrt(-19)).
+       D = -19: (-7 + 2 sqrt(-19), 37 + 2 sqrt(-19)),
+       D = -43: (53 + 4 sqrt(-43), -347 - 44 sqrt(-43)).
    2 Re z is a multiple of Omega/5 (the trace to Q is torsion), and Im z / Im omega2 is printed (not a small rational).
-D. **Exact**: each of the three points satisfies the equation of E in Z[sqrt(D)] (integer arithmetic on pairs).
+D. **Exact**: each of the four points satisfies the equation of E in Z[sqrt(D)] (integer arithmetic on pairs).
 
 Not asserted: that the points have infinite order (expected: L(E, 1) != 0 and the sign of E over K is -1), and
 heights (Gross-Zagier). Record: docs/S48-PLAN.md section 3; docs/NUMERICS.md.
@@ -77,8 +79,9 @@ assert abs(x5 - 16) < mpf(10)**-60 and abs(y5 + 61) < mpf(10)**-60
 print("B. z = Omega/5 gives (16, -61) = 2(5, 5)")
 EXPECT = {-7: ((Fr(1, 2), Fr(-1, 2)), (Fr(-2), Fr(-2)), 7),      # (re, coefficient of sqrt(-m)), m
           -8: ((Fr(-3), Fr(1)), (Fr(3), Fr(3)), 2),
-          -19: ((Fr(-7), Fr(2)), (Fr(37), Fr(2)), 19)}
-for (D, bb, aa) in [(-7, 9, 11), (-8, 6, 11), (-19, 5, 11)]:
+          -19: ((Fr(-7), Fr(2)), (Fr(37), Fr(2)), 19),
+          -43: ((Fr(53), Fr(4)), (Fr(-347), Fr(-44)), 43)}
+for (D, bb, aa) in [(-7, 9, 11), (-8, 6, 11), (-19, 5, 11), (-43, 1, 11)]:
     assert (bb*bb - D) % (4*aa) == 0
     tau = mpc(-bb, sqrt(-D))/(2*aa)
     z = phi(tau)
@@ -99,5 +102,5 @@ for (D, bb, aa) in [(-7, 9, 11), (-8, 6, 11), (-19, 5, 11)]:
     lhs = (Y2[0] + Y[0], Y2[1] + Y[1])
     rhs = (X3[0] - X2[0] - 10*X[0] - 20, X3[1] - X2[1] - 10*X[1])
     assert lhs == rhs, (D, lhs, rhs)
-print("D. all three points satisfy y^2 + y = x^3 - x^2 - 10x - 20 exactly")
+print("D. all four points satisfy y^2 + y = x^3 - x^2 - 10x - 20 exactly")
 print("\nall assertions passed")

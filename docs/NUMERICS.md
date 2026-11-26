@@ -86,6 +86,17 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S48 stage 1(a): Heegner points on 11a1, exactly (26 Nov 2026, `scripts/numerics/heegner_twists_11a.py`)
+
+Standard library, exact, 0.04 seconds, asserting. Record: `docs/S48-PROGRESS.md`, stage 1(a).
+- 11 splits for the Heegner numbers `2, 7, 19, 43` only. The fourth point: `P_{−43} = (53 + 4√−43, −347 − 44√−43)`
+  (identified to 60 digits by `heegner_points_11a.py`, which now covers all four).
+- Trace `(16, −61) = 2·(5, 5)` for all four; minus parts as rational points on the twists
+  `V² = U³ − 4DU² − 160D²U − 1264D³`: `(36, 484)`, `(−28, 968)`, `(1065/4, 33517/8)`, `(769209/16, 675794317/64)`.
+- Two-prime certificates of infinite order (orders of reductions): twist points `(3, 3; 5, 7)`, `(3, 5; 23, 23)`,
+  `(3, 3; 5, 5)`, `(3, 3; 5, 7)`.
+- `11² ∣ V`, and each twist point reduces to the node mod 11.
+
 ## S48 probe: Heegner points on 11a1 (26 Nov 2026, `scripts/numerics/heegner_points_11a.py`)
 
 Needs mpmath (70 digits; run with `~/Math/Fugue/04-verify/.venv/bin/python`), 20 seconds, asserting; the last check is
