@@ -4103,3 +4103,18 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
 6. **`T(A)` from `T(B)`.** Take `c` with `t(A)² = cω` (step 2); push forward: `(N t(B))² = N c ω` (step 3,
    `map_isogN_transOne`), i.e. `N² · 2 = N c` (`smul_omegaC_injective`), so `c = 2N` for `N ≠ 0`
    (`mul_left_cancel₀`).
+
+### S47 stage 8(a). The discriminant of a Weil sixfold (`tau-track/TauTrack/S47/Discriminant.lean`, 26 Nov 2026)
+
+1. **Clearing denominators.** `x = num/den`: `Rat.mul_den_eq_num`; set `a = x.num·y.den`, `b = y.num·x.den`,
+   `c = x.den·y.den`; `push_cast`, rewrite, `linear_combination (x.den·y.den)² · h`.
+2. **Descent for `p ≡ 3 mod 4`.** Strong induction on `|c|`. Cast `a² + b² = pc²` to `ZMod p` (`ZMod.natCast_self`):
+   `a² = −b²`. If `b ≠ 0` this contradicts `ZMod.mod_four_ne_three_of_sq_eq_neg_sq'`; so `b = 0`, then `a = 0`
+   (`ZMod.intCast_zmod_eq_zero_iff_dvd`). Write `a = pa'`, `b = pb'`; cancel `p` (`mul_left_cancel₀`):
+   `c² = p(a'² + b'²)`, so `p ∣ c` (`Prime.dvd_of_dvd_pow`); `c = pc'`, cancel `p²`: `a'² + b'² = pc'²`, and
+   `|c'| < |c|` (`Int.natAbs_mul`, `nlinarith`).
+3. **Split / non-split.** `IsSplitSixfold d := ∃ x y, −d = x² + y²`; witnesses `(1, 0)`, `(1, 1)`; `−3` from step 2 with
+   `p = 3`. Determinants of the diagonal forms by `det_diagonal`, `Fin.prod_univ_succ`.
+4. **`ℚ(√−3)`, `[−2]`.** Same descent mod 3: `a² ≡ 2c²` forces `a ≡ c ≡ 0` (`decide` on `ZMod 3`), then `3 ∣ b`, then
+   divide by 9.
+5. **Invariance.** `det_mul` twice, `det_conjTranspose`, `ring`.

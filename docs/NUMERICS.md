@@ -86,6 +86,24 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S47 stage 8(a): the frontier atlas and the first open case (26 Nov 2026, `scripts/numerics/frontier_atlas.py`)
+
+Standard library, exact over `ℚ` and `ℚ(i)`, built on `lefschetz_hodge.py`, 0.5 seconds, asserting.
+Record: `docs/S47-PROGRESS.md`, stage 8(a).
+- The atlas by dimension (printed, graded from `docs/S47-SOURCES.md`).
+- Three Weil sixfolds in stage 5(a)'s coordinates, polarisation weights `w = (1,…,1)`, `(2,1,…,1)`, `(1,1,3,1,1,1)`
+  (`det h = −1, −2, −3`):
+  - `dim u(h) = 36`, `dim su(h) = 35`; `E_i⁶` (`J = M_ε`) lies on all three families; each family has complex
+    dimension 9;
+  - **identical** Hodge `(1,1,1,3,1,1,1)` and Lefschetz = divisor `(1,…,1)` dimensions; the same Weil plane; only `γ`
+    differs.
+- `det(P* h P) = N(det P) det h` for random Gaussian-integer `P`.
+- Witt indices 3, 3, 2, by gluing slot pairs with graphs of `φ = 1`, `1 + i`; for the third pair of the non-split form
+  `|φ|² = 3` has no rational solution (`(3, −1)₃ = −1`; none with `z ≤ 300`).
+- Discriminant classes of signature `(3, 3)` for `ℚ(i)` and `ℚ(√−3)`, squarefree `d ≤ 30`: Hilbert symbols, box
+  search and integral norms agree; first non-split `[−3]` and `[−2]`.
+- At `E_i⁶`: `w = −(w₀∧w₃)(w₁∧w₄)(w₂∧w₅)`, each factor's real and imaginary parts `J`-invariant cross terms.
+
 ## S47 stage 7(c): isogenies on cycle classes (26 Nov 2026, `scripts/numerics/isogeny_classes.py`)
 
 Standard library, exact integer lattices (unimodular column reduction for integer kernels), 0.05 seconds, asserting.

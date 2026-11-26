@@ -34,7 +34,7 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 | 5(b) | Lean: **a `K`-linear map of `K`-trace zero kills the `K`-determinant**; every member of the family has `K`-trace `i(p − q)`; **the Weil classes are fixed by stage 2's Deligne circle on every member iff the signature is `(p, p)`** (`S47/WeilFamily.lean`) | done 26 Nov 2026 | see git log |
 | 6 | Degenerations of cycles: **the monodromy `1 + N` (`N² = 0`) fixes the class of a subtorus `W` iff `N(W) ⊆ W`**, in every dimension; `W₀ ⊆ W₁`, `N : Gr₂ ≅ Gr₀`; S46 6(a)'s two pinches as theorems (blocks survive both, `Δ` survives the simultaneous pinch only, `Γ_i` neither, `θ` both) (`S47/Degenerations.lean`); ledger L4 | done 26 Nov 2026 | see git log |
 | 7 | Torsion, isogenies and Tamagawa numbers. (a, b, d, e): 11a1's 5-torsion seen three ways (the point `(5, 5)`, `a_p ≡ 1 + p mod 5` with `E[5] ≅ ℤ/5 ⊕ μ_5`, the node at 11 carrying `Φ₁₁ = ℤ/5`, `c₁₁ = 5`), the Tate monodromy on `(ℤ/n)²`, Ogg's eta quotient (`scripts/numerics/torsion_tamagawa.py`); Lean: **`Γ_φ · Γ_ψ = deg(φ − ψ)`** on `E × E`, `Δ · Γ_φ = deg(1 − φ)`, the four curves' Gram, **the Hodge index theorem on the graphs** (`S47/Intersections.lean`); ledger L5. (c): **the projection formula** `f_*x · f_*y = deg f · (x · y)`, and **`T(E_i × E_{Ni}) = T(E_i × E_i)(N)` read through the degree-`N` isogeny**, so S43's gap is `64 = 4 · 4²` (`S47/Isogenies.lean`, `scripts/numerics/isogeny_classes.py`) | done 26 Nov 2026 | see git log |
-| 8 | The frontier atlas | | |
+| 8 | The frontier atlas. (a): exceptional classes by dimension and who made them algebraic (Moonen–Zarhin, Markman, Mostaed; the Hexagon claims flagged as claims); **the first open case is stage 5(a)'s Weil sixfold with one polarisation weight changed from 1 to 3**: same Hodge numbers, same Weil plane, same CM point `E_i⁶`, but `det h = −3` is non-split and the Witt index drops from 3 to 2 (`scripts/numerics/frontier_atlas.py`); Lean: **a prime `p ≡ 3 mod 4` is not a sum of two rational squares**, so `[−p]` is non-split for `ℚ(i)`; `[−2]` is non-split for `ℚ(√−3)`; the discriminant is a class mod norms (`S47/Discriminant.lean`); ledger L6 | 8(a) done 26 Nov 2026; (b), (c) next | see git log |
 | 9 | The Schottky and `τ` thread | | |
 | 10 | The limits ledger and the package | | |
 
@@ -42,6 +42,8 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **The discriminant of a Weil sixfold**: rational solutions clear to integral ones; **a prime `p ≡ 3 mod 4` is not a sum of two rational squares** (descent through `ZMod p`); split for `ℚ(i)` ⇔ `−det h` is a sum of two rational squares; **stage 5(a)'s sixfold (`det −1`) and `w = (2,1,…,1)` (`det −2`) are split, `w = (1,1,3,1,1,1)` (`det −3`) is not**; **`2` is not a norm from `ℚ(√−3)`**; `det(P* H P) = N(det P) · det H` | `exists_int_of_rat`, `int_sum_two_sq_eq_prime_mul_sq`, `not_sum_two_rat_sq_of_prime`, `IsSplitSixfold`, `isSplitSixfold_one`, `isSplitSixfold_two`, `not_isSplitSixfold_of_prime`, `not_isSplitSixfold_three`, `det_weilOne`, `det_weilTwo`, `det_weilThree`, `weilSixfold_split_nonsplit`, `int_sq_add_three_sq_eq_two_mul_sq`, `not_norm_sqrtNegThree_two`, `det_conjTranspose_mul_mul` | `tau-track/TauTrack/S47/Discriminant.lean` | `[Lean]` |
+| **The frontier atlas and the first open case**: the atlas by dimension (printed, graded); three Weil sixfolds in stage 5(a)'s coordinates (`w = (1,…,1)`, `(2,1,…,1)`, `(1,1,3,1,1,1)`): `dim u(h) = 36`, `su(h) = 35`, `E_i⁶` on all three, family of complex dimension 9, **identical Hodge `(1,1,1,3,1,1,1)` and Lefschetz `(1,…,1)` dimensions and the same Weil plane**; discriminant invariance; **Witt index 3, 3, 2** by gluing slot pairs with graphs of `φ ∈ ℚ(i)`; discriminant classes for `ℚ(i)`, `ℚ(√−3)`, `d ≤ 30` (Hilbert symbols = box search = integral norms), first non-split `[−3]`, `[−2]`; at `E_i⁶`, `w = −(w₀∧w₃)(w₁∧w₄)(w₂∧w₅)`, cross-term divisors | `run` (asserts B–G) | `scripts/numerics/frontier_atlas.py` | `[script]` |
 | **The projection formula and the isogeny `E_i × E_{Ni} → E_i × E_i`**: `Λ(g)ω = det g · ω`; `Λ⁴ℝ⁴ = ℝω`, so two degree-2 classes have an intersection number; **`f_*x · f_*y = deg f · (x · y)`**; `deg = N`; `f_*[E × 0] = [E × 0]`, `f_*[0 × E_{Ni}] = N[0 × E_i]`; `f_*t_k(A) = N t_k(B)`; **`T(A)` has Gram `diag(2N, 2N)`, derived from `diag(2, 2)` and the degree** | `map_omegaC`, `exteriorPower_four_le`, `exists_mul_eq_smul_omegaC`, `map_mul_map_of_mul_eq`, `ι_mul_ι_mem`, `isogN`, `isogN_apply`, `det_isogN`, `isogN_e4`, `isogN_e₁`–`isogN_e₄`, `map_isogN_blockClass`, `map_isogN_vertClass`, `transOne`, `transTwo`, `transOne_mem`, `transTwo_mem`, `map_isogN_transOne`, `map_isogN_transTwo`, `e₃₄_mul_e₁₂`, `e₁₂_mul_e₃₄`, `e₁₄_mul_e₂₃`, `e₂₃_mul_e₁₄`, `ι_mul_ι_mul_ι_mul_ι_eq_zero`, `transOne_one_sq`, `transTwo_one_sq`, `transOne_one_mul_transTwo_one`, `pairing_of_isogN`, `transOne_sq`, `transTwo_sq`, `transOne_mul_transTwo`, `gap_sixty_four` | `tau-track/TauTrack/S47/Isogenies.lean` | `[Lean]` |
 | **Isogenies on integral classes**, `N = 1..8`: `NS(A) ≅ U ⊕ ⟨−2N⟩²`, `T(A) ≅ diag(2N, 2N)`, `[Λ² : NS ⊕ T] = 4N²` (S43 recomputed); `f_*f^* = f^*f_* = N`; **`f^*T(B) = T(A)`**, `f_*T(A) = N·T(B)`, `[NS(A) : f^*NS(B)] = N`, `[NS(B) : f_*NS(A)] = N³`; ten curves: `deg(f|C) ∣ N`, `f_*[C_A] = deg·[C_B]`, `f^*[C_B] = (N/deg)·[C_A]`; contrasts `[1+i] × 1`, `[2]` (index 2, 16); Hodge classes of `T ⊗ T` of index `n² = |A_T|` | asserts 1–6 | `scripts/numerics/isogeny_classes.py` | `[script]` |
 | **Intersection numbers as wedges on `E × E`**: `f v = det_b(v) · f(b)` for top-degree alternating maps with values anywhere; `Λ⁴ℝ⁴ = ℝω` with `ω = e₁ ∧ e₃ ∧ e₂ ∧ e₄ ≠ 0`; the graphs `Γ_{a+bi}` are Hodge; **`Γ_φ · Γ_ψ = |φ − ψ|²`**, `(0 × E) · Γ_φ = 1`, `(E × 0) · Γ_φ = deg φ`, **`Δ · Γ_φ = 1 − tr φ + deg φ = deg(1 − φ)`**, `Δ · Γ_i = 2`; the four curves' Gram `[[0,1,1,1],[1,0,1,1],[1,1,0,2],[1,1,2,0]]`; **`D_φ = Γ_φ − (E × 0) − deg φ · (0 × E)` is orthogonal to both factors, `D_φ · D_ψ = −2 Re(φψ̄)`, `D_φ² ≤ 0`** (the Hodge index theorem on the graphs) | `alternatingMap_eq_basis_det_smul`, `complexOrder`, `basisC`, `basisC_apply`, `basisC_repr`, `omegaC`, `omegaC_eq`, `omegaC_ne_zero`, `smul_omegaC_injective`, `ιMulti_four_eq_det_smul`, `ιMulti_two_mul`, `basisC_det_apply`, `endoGraph`, `vertClass`, `endoGraph_zero`, `endoGraph_one`, `endoGraph_i`, `vertClass_eq`, `endoGraph_mem`, `endoGraph_mul_endoGraph`, `vertClass_mul_endoGraph`, `endoGraph_mul_vertClass`, `vertClass_mul_self`, `endoGraph_mul_self`, `blockClass_mul_endoGraph`, `diag_mul_endoGraph`, `diag_mul_graph_i`, `fourCurves_gram`, `reducedClass`, `blockClass_mul_reduced`, `vertClass_mul_reduced`, `reduced_mul_reduced`, `reduced_mul_self` | `tau-track/TauTrack/S47/Intersections.lean` | `[Lean]` |
@@ -184,6 +186,29 @@ have to supply.
       formalised. Nothing connects it to `H₁` lattices.
     - So a Lean `deg f = [Λ_B : Λ_A] = det f = |ker f|` needs the analytic uniformisation `A = ℂ^g/Λ` linked to the
       algebraic `AbelianVariety`, which no library has.
+- **L6. The discriminant: rational arithmetic that the real Hodge theory cannot see** (stage 8(a)).
+  - *What we express.*
+    - The Hodge side, for every discriminant: the Weil classes are Hodge on the whole family iff the signature is
+      `(n, n)` (stage 5(b), `weilClasses_circle_iff`, which sees only the signature).
+    - The discriminant itself (`Discriminant.lean`): `[−p]` is non-split for `ℚ(i)` when `p ≡ 3 mod 4`, `[−2]` is
+      non-split for `ℚ(√−3)`, and `det h` is a class modulo norms.
+    - Script: the three sixfolds have identical invariant dimensions and the same Weil plane. Their Witt indices are
+      3, 3, 2. The discriminant classes up to 30 come from Hilbert symbols (`frontier_atlas.py`).
+  - *Where it stops.*
+    - **Over `ℝ` the split and non-split families coincide.** All signature-`(3, 3)` forms are isometric over `ℝ`, so
+      every computation in stages 2–5 gives the same answer for both.
+    - Mathlib (Nov 2026) has sesquilinear forms (`LinearAlgebra/SesquilinearForm`). It has no Hilbert symbol, no Witt
+      index and no classification of hermitian forms over number fields (Landherr). TauCeti has no abelian varieties
+      of Weil type. So "split ⇔ Witt index `n` ⇔ `h ≅ Hⁿ`" is `[hand]` one way and `[memory]` (Landherr) the other.
+    - The step from a split discriminant to algebraic Weil classes is Markman's theorem, an input
+      (`[source, P]`). His construction produces discriminant `(−1)ⁿ` (his Lemma 3.1.3).
+    - For the non-split classes there is no construction in the refereed literature. Hexagon's claims are unrefereed
+      and unread.
+    - Beyond Weil type, sixfolds were not surveyed, and neither were Mumford's `X²` in dimension 8. Our `End`-based
+      test-beds cannot see non-Weil exceptional classes (L3).
+  - *What a new construction must supply.* An algebraic cycle on a family whose hermitian form has Witt index
+    `n − 1` only. That means a construction that does not need a Lagrangian `K`-subspace. In our coordinates, it must
+    glue the third pair of slots without an element of `ℚ(i)` of norm 3.
 
 ## Leads
 
@@ -205,6 +230,17 @@ Possible novel constructions or links noticed along the way, `[speculation]`, wi
     Cunningham chain (`p ↦ 2p + 1`) passing through four of the six eta-product levels; it stops at `47`
     (`95 = 5 · 19`). Whether the two congruences (weight 12 mod `ℓ` at level `ℓ`; weight 2 mod `ℓ` at level
     `2ℓ + 1`) are linked by any map is open; we know of none.
+- **The open sixfolds are missing norms** (stage 8(a)) `[speculation]`.
+  - In our coordinates, a Weil sixfold is split exactly when its three slot pairs can be glued by graphs of
+    `φ ∈ K` with `|φ|²` equal to the weight ratios. Globally, this holds iff `w₀⋯w₅` is a norm from `K`.
+  - So the first non-split class for `K` of class number one is the smallest inert prime: 3 for `ℤ[i]` and 2 for
+    `ℤ[ρ]` (`[script]` for `d ≤ 30`). These are the two classes Hexagon claims (2610.00477, 2610.00246; claims only).
+  - Over `K(√3)` (respectively `K(√2)`) the obstruction disappears. `P = diag(1, 1, √3, 1, 1, 1)` carries each
+    non-split member to a split one, and it multiplies `w` by `√3`. `P` is a Hodge isomorphism with
+    `ℚ(√3)`-coefficients, but no rational isogeny exists (stage 8(a), "What it means" 3).
+  - Question: can a cycle be built on the split family over the quadratic extension and descended, with the `√3`
+    absorbed by its Galois conjugate? We have no mechanism. Recorded because the obstruction is this concrete in our
+    coordinates.
 
 ## Stage 0(a): library scan (26 Nov 2026)
 
@@ -669,6 +705,151 @@ discriminant group, S43's "torsion flux" group, is where it shows.
 - **In the split:** the blocks (`U`) pass through the isogeny unimodular, and the cross terms (`Hom`, the `⟨−2N⟩²`)
   absorb the degree. The integral gap lives in the cross terms.
 - "Up to 3 / at 4" does not enter.
+
+## Stage 8(a): the frontier atlas, and the first open case in our coordinates (26 Nov 2026)
+
+**Definitions.**
+- An abelian variety `A` of dimension `2n` is **of Weil type** for an imaginary quadratic field `K` if `K ⊆ End⁰(A)`
+  and `K` acts on the tangent space with multiplicities `(n, n)`.
+  - Then `V = H₁(A, ℚ)` is a `K`-vector space of dimension `2n`.
+  - A `K`-compatible polarisation is `E = −Im h` for a `K`-hermitian form `h` of signature `(n, n)` (`[source, S]`,
+    van Geemen's notes; stage 5).
+- The **Weil classes** are `Λ^{2n}_K V`, a `K`-line, so a `ℚ`-plane in `Λ^{2n}_ℚ V`: the real and imaginary parts of
+  the `K`-determinant `w`. **They depend on the `K`-action only, not on `h`.**
+- The **discriminant** (Markman's convention, S47-SOURCES item 2) is `det h ∈ ℚ^×/Nm K^×`.
+  - `h` is **split** if the discriminant is the class of `(−1)ⁿ`.
+  - For `K = ℚ(i)` the norms are the non-zero sums of two rational squares, so in dimension 6, `h` is split iff
+    `−det h` is a sum of two rational squares (`IsSplitSixfold`).
+- The **Witt index** of `h` is the largest dimension of a `K`-subspace on which `h` vanishes. A **hyperbolic plane**
+  `H` has a basis `w, w′` with `h(w, w) = h(w′, w′) = 0` and `h(w, w′) = 1`; its determinant is `−1`.
+- **Our coordinates** (stage 5(a)):
+  - `V = ℚ¹²`, with slot `k = span(e_k, e_{6+k})`;
+  - `K` acts by `M_ε` with `ε = (+, +, +, −, −, −)`;
+  - the polarisation with weights `w = (w₀, …, w₅)` is `E_w = Σ_k w_k e_k^* ∧ e_{6+k}^*`;
+  - this is the hermitian form `h = diag(ε_k w_k)`, so `det h = −w₀⋯w₅`.
+- An **exceptional class** is a Hodge class outside the divisor algebra (stage 5(a)).
+
+**Result 1: the atlas** (`[source, P]`, S47-SOURCES items 1–2; printed by `frontier_atlas.py` A).
+
+| dim | exceptional classes | algebraic? | source |
+|---|---|---|---|
+| 1, 2 | none | — | classical |
+| 3 | none, on `X` and on every power (`Hg = Sp_D`) | — | MZ 1999 §5.2 |
+| 4 | Weil classes: MZ cases (a), (b), and (c) (type III, every `k ⊂ D`) | yes, every `K` and every discriminant (Markman Cor. 1.6.1) | Markman 2502.03415 |
+| 4 | Mumford type (d): none on `X`, non-Weil classes on `X²` | `X²` has dimension 8, outside the next row's theorem | MZ 1999 Thm 0.1(iii) |
+| 5 | (e), (f): pull-backs of Weil classes from quotient fourfolds; (g): none on `X`, `Hg ≠ Sp_D`; simple: none (Tankeev) | **the Hodge conjecture holds in dimension `≤ 5`** | MZ 1999 Thm 0.2; Markman ICM Cor. 1.3 |
+| 6 | Weil `(3, 3)`, every `K`, discriminant `−1` (split) | yes (Markman Thm 1.5.1) | Markman 2502.03415 |
+| 6 | Weil `(3, 3)`, discriminant `≠ −1` | **open** | Mostaed 2603.20268 |
+| 6 | the classes `ℚ(i)`, `[−3]` and `ℚ(√−3)`, `[−2]` | claimed: unrefereed, primarily AI-generated | Hexagon 2610.00477, 2610.00246 (listing only) |
+
+Sixfolds not of Weil type, and Mumford's `X²`, are not surveyed further (ledger L6).
+
+**Result 2: the first open case in our coordinates** (`[script]`, `scripts/numerics/frontier_atlas.py`, exact over
+`ℚ`, 0.5 s, built on `lefschetz_hodge.py`).
+- **B. Three data.** The weights are `w = (1,1,1,1,1,1)`, `(2,1,1,1,1,1)` and `(1,1,3,1,1,1)`, so
+  `det h = −1, −2, −3`.
+  - The flip `e_{6+k} ↦ ε_k e_{6+k}` carries `(M_ε, E_w)` to `(M, E_h)`, with `M = i` on every slot.
+  - In each case `dim u(h) = 36` and `dim su(h) = 35`.
+  - The base point `J = M_ε` lies in `su(h)`, and `E_w(x, Jx)` is positive definite. So **`(ℝ¹²/ℤ¹², J) = E_i⁶` lies
+    on all three families**, each time with a different polarisation.
+  - The centraliser of `J` in `su(h)` has dimension 17, so each family has real dimension 18 = complex dimension
+    `9 = 3 · 3`.
+- **C. The Hodge computation cannot see the discriminant.** For all three data:
+  - the Hodge dimensions in degrees 0, 2, …, 12 are `(1,1,1,3,1,1,1)`;
+  - the Lefschetz dimensions, which equal the divisor-algebra dimensions, are `(1,…,1)`;
+  - `su(h)` kills `Re w` and `Im w`, and `D_M w = 6i·w`;
+  - Hodge in `H⁶` is `⟨γ³, Re w, Im w⟩`, and the Weil classes are not Lefschetz;
+  - the Weil plane is the same subspace of `Λ⁶ℚ¹²` for all three; only the polarisation class `γ` changes.
+- **D.** `det(P* h P) = N(det P) · det h` for random Gaussian-integer `P`.
+- **E. Witt index, by gluing.** Pair slot `k` with slot `3 + k`.
+  - The binary form `⟨w_k, −w_{3+k}⟩` has an isotropic `K`-line iff `w_k/w_{3+k} = |φ|²` for some `φ ∈ ℚ(i)`.
+  - That line is then the graph of `φ`, of degree `|φ|²` (stage 7(a)).
+  - `w = (1,…,1)`: `φ = 1` three times, so the Witt index is 3.
+  - `w = (2,1,…,1)`: `φ = 1 + i` on the first pair (stage 7(c)'s `[1+i]`, degree 2), so the Witt index is 3.
+  - `w = (1,1,3,1,1,1)`: two pairs glue, and the third needs `|φ|² = 3`. No such `φ` exists:
+    - squares mod 3 are 0 and 1, so `x² + y² ≡ 0 (mod 3)` forces `3 ∣ x, y`, and then `3 ∣ z` (descent);
+    - equivalently, the Hilbert symbol `(3, −1)₃ = −1`;
+    - a box search finds nothing for `z ≤ 300`.
+  - **Witt index exactly 2: `h = H ⊥ H ⊥ ⟨3, −1⟩`, with an anisotropic residue.**
+- **F. Discriminant classes of signature `(3, 3)`**, squarefree `d ≤ 30`, `det h = −d`.
+  - `d` is split iff every Hilbert symbol `(d, −D)_p` is 1 (Hasse's norm theorem).
+  - This agrees with a box search for `x² + D y² = d z²`, and with integral norms (class number one).
+  - `ℚ(i)`: split for `1, 2, 5, 10, 13, 17, 26, 29`; non-split for `3, 6, 7, 11, 14, 15, 19, 21, 22, 23, 30`.
+  - `ℚ(√−3)`: split for `1, 3, 7, 13, 19, 21`; non-split for the others.
+  - **The first non-split class is `[−3]` for `ℚ(i)` and `[−2]` for `ℚ(√−3)`**: in each case the smallest inert prime.
+- **G. At the CM point the Weil classes are cubic in cross-term divisors.**
+  - At `J`, `w = −(w₀ ∧ w₃) ∧ (w₁ ∧ w₄) ∧ (w₂ ∧ w₅)`.
+  - Each `w_k ∧ w_{3+k}` has `J`-weight `i + (−i) = 0`. Its real and imaginary parts are rational `J`-invariant
+    classes of degree 2, supported on the cross terms of slots `k` and `3 + k` only.
+  - So `Re w` and `Im w` are Lefschetz at `E_i⁶`, on the split and the non-split family alike.
+
+**Result 3** (`[Lean]`, `tau-track/TauTrack/S47/Discriminant.lean`).
+- `exists_int_of_rat`: a rational solution of `x² + D y² = d` clears to `a² + D b² = d c²` with `c ≠ 0`.
+- `int_sum_two_sq_eq_prime_mul_sq`, `not_sum_two_rat_sq_of_prime`: **a prime `p ≡ 3 mod 4` is not a sum of two rational
+  squares.**
+  - The proof is a descent through `ZMod p`, using Mathlib's `mod_four_ne_three_of_sq_eq_neg_sq'` (`−1` is not a
+    square mod `p`).
+- `IsSplitSixfold`, `not_isSplitSixfold_of_prime`, `not_isSplitSixfold_three`, `isSplitSixfold_one`,
+  `isSplitSixfold_two`, `det_weilOne`–`det_weilThree`, **`weilSixfold_split_nonsplit`**:
+  - stage 5(a)'s sixfold is split, and so is `w = (2,1,…,1)`;
+  - `w = (1,1,3,1,1,1)` is not.
+- `int_sq_add_three_sq_eq_two_mul_sq`, `not_norm_sqrtNegThree_two`: `x² + 3y² = 2` has no rational solution (descent
+  mod 3), so `[−2]` is non-split for `ℚ(√−3)`.
+- `det_conjTranspose_mul_mul`: `det(P^*HP) = (star(det P) · det P) · det H` over any commutative `*`-ring.
+- Axioms: `propext`, `Classical.choice`, `Quot.sound` only.
+
+**What it means** (`[hand]` unless marked).
+1. **Split and non-split are the same over `ℝ`.**
+   - All signature-`(3, 3)` hermitian forms are isometric over `ℝ`. So the period domains, the real Hodge groups and
+     every invariant dimension coincide (C), and stage 5(b)'s theorem covers both.
+   - The discriminant lives in `ℚ_{>0}/Nm K^×`. For `ℚ(i)` that group is `⊕_{p ≡ 3 (4)} ℤ/2`: one bit for each inert
+     prime. It is purely arithmetic.
+2. **Split ⇔ Witt index 3 ⇔ `h ≅ H³`.**
+   - (⇐) `H³` has determinant `(−1)³`.
+   - (⇒) Landherr: rank, signature and discriminant classify hermitian forms over `K/ℚ` (`[memory]`).
+   - The open form is `H ⊥ H ⊥ ⟨3, −1⟩`.
+   - In our coordinates, Markman's case is the one where all three slot pairs glue rationally. The open one has two
+     glued pairs and one that would need an element of `ℚ(i)` of norm 3.
+3. **A generic non-split member is never isogenous to a generic split one.**
+   - A generic member has `End⁰ = K` and Néron–Severi rank 1: the Rosati-symmetric elements of `K` are `ℚ`
+     (`[source, S]`).
+   - So a `K`-linear isogeny `f : X → Y` has `f^*h_Y = λh_X`. Taking determinants, `N(det f) · det h_Y = λ⁶ det h_X`,
+     so the two classes agree. A `K`-antilinear `f` gives the same, because `det h` is rational.
+4. **Over `ℚ(√3)` they meet.**
+   - `P = diag(1, 1, √3, 1, 1, 1)` is `K`-linear with `P^*h_split = h_non-split`.
+   - `J ↦ PJP⁻¹` carries the non-split family onto the split one, and `Λ⁶_K P` multiplies `w` by `√3`.
+   - So each non-split member is isomorphic to a split member as a real Hodge structure with `ℚ(√3)`-structure, but
+     not rationally (3). There is no contradiction: Hodge classes with coefficients in a real field `F` are not
+     `F ⊗` (rational Hodge classes), because `J` is not rational.
+5. **The atlas in one sentence.** Exceptional classes are born at 4. They are algebraic through dimension 5, and in
+   dimension 6 for split Weil forms. The first open case known to us is a sixfold whose rational hermitian form is one
+   hyperbolic plane short.
+
+**Worked example.** `K = ℚ(i)`, `h = diag(1, 1, 3, −1, −1, −1)`, `det h = −3`.
+- `e₀ + e₃` and `e₁ + e₄` (in `K`-coordinates) are isotropic and orthogonal: `1 − 1 = 0`.
+- On slots 2, 5 the form is `3|x|² − |y|²`. It is isotropic iff `|y/x|² = 3`.
+  - Mod 3, the sums `x² + y²` over residues `(x, y) = (0,0), (0,1), …, (2,2)` are `0, 1, 1, 1, 2, 2, 1, 2, 2`, and
+    only `(0, 0)` gives 0. So
+    `x² + y² = 3z²` descends to `z = 0`.
+  - The Hilbert symbols are `(3, −1)₂ = −1`, `(3, −1)₃ = −1`, `(3, −1)_∞ = 1`, with product 1.
+- Against the split control `w = (2,1,1,1,1,1)`: `v = e₀ + (1 + i)e₃` has `h(v, v) = 2 − |1 + i|² = 0`.
+- At `E_i⁶`, `w₀ ∧ w₃ = (e₀ − ie₆) ∧ (e₃ − ie₉) = (e₀∧e₃ − e₆∧e₉) − i(e₀∧e₉ + e₆∧e₃)`. Both parts are `J`-invariant
+  cross terms between slots 0 and 3.
+
+**Physical reading** (analogy; `docs/PHYSICS-LINKS.md` A9).
+- The discriminant behaves like a discrete theta angle, or discrete torsion: one `ℤ/2` label for each inert prime.
+- It is invisible to the classical moduli space (everything over `ℝ` agrees) and is seen only by the rational
+  structure, the "charge lattice" of A8.
+- The open sixfold is stage 5(a)'s with one flux quantum changed from 1 to 3.
+- The `ℚ(√3)`-isometry is a duality that exists only after the charge lattice is extended by `√3`.
+
+**Motif, four curves, the split.**
+- *Motif.* "At 4" exceptional classes are born, and they are now algebraic there. The frontier sits at 6, where the
+  form needs three hyperbolic planes and the non-split one has two.
+- *Four curves.* Each slot pair is glued by a graph `Γ_φ`, as `Δ = Γ₁` and `Γ_i` glue `E_i × E_i`. By stage 7(a),
+  `Γ_φ · Γ_ψ = |φ − ψ|²`, so the available degrees are the norms of `ℚ(i)`, and 3 is not one of them.
+- *The split.* At `E_i⁶` the Weil classes are cubic in cross-term divisors, `Hom(slot k, slot 3 + k)`, and never use
+  the blocks. Being non-split means one cross term cannot be glued rationally.
 
 ## Stage 2: Hodge classes on a complex torus in every dimension (26 Nov 2026)
 

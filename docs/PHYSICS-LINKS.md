@@ -140,6 +140,23 @@ The physics column is an analogy unless it says otherwise.
 - **Later.** S43 read the discriminant group as a group of torsion fluxes (A4's fluxes, made discrete). Is `T ↦ T(N)`
   the flux quantum changing under the orbifold?
 
+### A9. The hermitian discriminant is a discrete theta angle
+
+- **Mathematics.**
+  - A Weil sixfold carries a hermitian form `h` of signature `(3, 3)` over `K`. Its discriminant `det h ∈ ℚ^×/Nm K^×`
+    is one bit per inert prime (for `ℚ(i)`, per `p ≡ 3 mod 4`).
+  - Over `ℝ` every such form is the same. So the period domain, the Hodge group over `ℝ`, and the Hodge and Lefschetz
+    dimensions agree for every discriminant (`[script]`, S47 stage 8(a)).
+  - The split class is Markman's theorem (`[source, P]`). The others are open.
+  - In stage 5(a)'s coordinates the first open case is one polarisation weight changed from 1 to 3 (`[Lean]` for the
+    arithmetic).
+- **Physics** (`[memory]`, standard, as analogy). Discrete theta angles and discrete torsion are `ℤ/n`-valued labels
+  of a theory that the classical field space cannot see. They change which charges and fluxes are allowed, not the
+  local dynamics.
+- **Later.** Is there a sense in which the non-split sixfold is the split one "with a discrete flux turned on", given
+  that over `ℚ(√3)` the two are isometric? If so, the missing algebraic cycle would be a sector that exists only after
+  the charge lattice is extended.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691
