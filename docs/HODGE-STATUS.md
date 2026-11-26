@@ -1,6 +1,6 @@
-# Status: the Hodge thread (26 November 2026, after S47)
+# Status: the Hodge thread (26 November 2026, after S48)
 
-Where the workshop stands on the Hodge conjecture after rows S41–S47, what our own machinery can and cannot express,
+Where the workshop stands on the Hodge conjecture after rows S41–S48, what our own machinery can and cannot express,
 and the next batch. Grades as in the progress files: `[Lean]`, `[script]`, `[source, P]`, `[source, S]`, `[memory]`,
 `[hand]`. Claims by others that are unrefereed are marked *claimed*. Nothing here is a claim of progress on the
 conjecture; the workshop builds machinery and maps the ground.
@@ -24,6 +24,16 @@ not hit a wall because we have not yet walked into the open region. The walls ar
 walked the linear side of the machinery up to them and mapped them in our coordinates (`docs/S47-LIMITS.md`). The largest gap
 *in our own machinery* is that algebraic classes are an input to our Lean statements, not an output: we have no cycle
 class map (§4.1).
+
+**After S48** (`docs/S48-PACKAGE.md`). S48 ran the Hodge thread in tandem with the conjecture of Birch and
+Swinnerton-Dyer, building cycles explicitly on both sides. On the Hodge side it added:
+- the Abel–Jacobi curve class and its divided powers as Hodge classes on every principally polarised torus;
+- integral statements in Lean (`θ^c/c!` primitive; S43's gap 64 as an index);
+- the linear algebra of Markman's construction, and the Weil classes of `X × X̂` as Hodge classes at every `Z`;
+- the shape of Markman's theorem with semiregularity as a named input;
+- the comparison of our definition of Hodge class (fixed by the circle) with type `(k, k)`, on TauCeti's Hodge
+  structures.
+No wall of §5 moved. Algebraic classes are still an input to our Lean statements.
 
 ## 2. The conjecture in November 2026 (sources as checked in S43 and S46)
 
@@ -69,6 +79,13 @@ class map (§4.1).
 | **Intersections, isogenies, torsion (S47)** | `Γ_φ · Γ_ψ = deg(φ − ψ)`, `Δ · Γ_φ = deg(1 − φ)`, the Hodge index theorem on the graphs; the projection formula; S43's gap `64 = 4·4²` through the degree-4 isogeny; 11a1's torsion and `c₁₁ = 5` | S47 `Intersections`, `Isogenies` `[Lean]`; `torsion_tamagawa.py`, `isogeny_classes.py` `[script]` |
 | **The open region, mapped (S47)** | the non-split Weil sixfold `det h = −3` (Witt index 2); the 20 open characters of `X^6_{44}`; the integral wall (index 1 for `g ≤ 3`, 2 for `g = 4, 5` with the claimed lower bound) | S47 `Discriminant`, `FermatSixfold`, `IntegralWall` `[Lean]`; `frontier_atlas.py`, `fermat_sixfold_44.py`, `integral_wall.py` `[script]` |
 | **The Schottky and `τ` thread (S47)** | `S₈ = 0` in degrees `2, …, g` ⟹ `J⁽ᵍ⁾ = 0`; `J`'s coefficients from `Δ` through Kohnen's lift; `691E₈^{(4)} ≡ −405J` as Ramanujan's congruence lifted; every even unimodular lattice of rank 24 forces `τ ≡ σ₁₁ (mod 691)` | S47 `SchottkyCusp`, `LatticeCongruence` `[Lean]`; `ikeda_ratios.py`, `eisenstein_691.py` `[script]` |
+| **The curve class everywhere (S48)** | `γ = Σ a_k ∧ b_k` and every `γ^d/d!` are Hodge at every `Z ∈ ℍ_g`; `Λ(A)` on bivectors; Poincaré's formula as a named input | S48 `AbelJacobiClass` `[Lean]` |
+| **Integral classes (S48)** | `θ^c/c!` over `ℤ`, primitive, saturated, `θ^c` divisible by exactly `c!`; the ring map `Λ^*ℤ^{2g} → Λ^*ℝ^{2g}`; **`Λ²ℤ⁴/(NS ⊕ T) ≅ (ℤ/2N)²`**, index 64 at `N = 4` | S48 `IntegralClasses`, `GlueIndex` `[Lean]` |
+| **Markman's linear algebra (S48)** | `ΛM` as the spinor module of `M* ⊕ M`; the pure spinor `exp(tΘ)`, its annihilator, `η² = −d`, `Ωⁿ = n!·Λ^{2n}W`; the spinor square `4ⁿΩⁿ/n!` (`n ≤ 3`); **the Weil classes of `X × X̂` are Hodge at every `Z`**; `η` commutes with the complex structure iff `J` preserves the form | S48 `SpinorModule`, `SecantSpinor`, `WeilHodge` `[Lean]`; `markman_spinors.py`, `markman_ei4.py`, `secant_sheaf.py` `[script]` |
+| **The shape of Markman's theorem (S48)** | for signature `(n, n)`, semiregular transport (a named input) implies the Weil classes are algebraic at every member; for `p ≠ q` they are not Hodge; weights | S48 `MarkmanShape` `[Lean]`, conditional |
+| **The definition of Hodge class (S48)** | on a pure Hodge structure of weight `2k`: type `(k, k)` iff fixed by the circle of the Deligne torus; a functorial lemma (complex-linear maps carry Hodge classes to Hodge classes) | S48 `CircleType`, `WeilHodge` `[Lean]` |
+| **Extensions (S48)** | a point of a torus as an extension class; extensions on TauCeti's `MixedHodgeStructure`; the Tate parameter as the class in `Ext¹(ℤ, ℤ(1))`, monodromy, cokernel of `N` | S48 `PointExtension`, `MixedExtension`, `TateExtension` `[Lean]` |
+| **Correspondences and genus 2 (S48)** | the isogeny cycles `T_n` on `E_i × E_i`; `X₀(23) ⊂ J₀(23)`: `NS = ℤθ ⊕ ℤθ₂`, rank exactly 2, the curve and its image under the Hecke unit | S48 `HeckeCycles` `[Lean]`; `x0_23_exact.py` `[script]` |
 
 Outside our build, but in Lean elsewhere (S43 stage 0(a)):
 - Paul-Lez/HodgeConjecture states the conjecture with a real cycle class map;
@@ -77,7 +94,7 @@ Outside our build, but in Lean elsewhere (S43 stage 0(a)):
 
 None of these is connected to our lattice Hodge structures, and the first two are on older Lean versions.
 
-## 4. The gaps in our machinery (after S47)
+## 4. The gaps in our machinery (after S48)
 
 1. **No cycle class map from Chow groups** (narrowed by S47).
    - Linear cycles are now an output: `abCycles` is built from subtori and is Hodge by a theorem
@@ -87,10 +104,15 @@ None of these is connected to our lattice Hodge structures, and the first two ar
      (`docs/S47-LIMITS.md`, W6).
 2. **Exterior powers** (narrowed). S47 works with Mathlib's functorial `exteriorPower.map` on `ℝ^{2g}` in every
    dimension. Open: the comparison of circle-invariance with TauCeti's type decomposition; Künneth as a functor.
+   S48: on any TauCeti Hodge structure of weight `2k`, fixed by the circle is type `(k, k)`
+   (`mem_piece_iff_circle_fixed`). What remains is one object, the Hodge structure on `Λ^k` of a torus
+   (`docs/S48-PROGRESS.md`, CS5).
 3. **Hodge ring against Lefschetz ring** (narrowed). The comparison is exact on nine test-beds (`[script]`); the Hodge
    side on the Weil family is Lean. The theorem "divisor algebra = Lefschetz invariants" in general is `[source, S]`.
 4. **Families** (Hodge side closed). That the Weil classes are Hodge along the whole family is now a theorem
    (`weilClasses_circle_iff`). The algebraic side is the variational conjecture, a wall (§5).
+   S48: the algebraic side as a named input (`SemiregularTransport`), and the conditional theorem
+   (`weil_algebraic_of_semiregularTransport`).
 5. **Degenerations** (narrowed). Monodromy invariance of subtorus classes is Lean; the limiting mixed Hodge structure
    and the theorem of the fixed part are not (`S47-LIMITS.md`, W3).
 6. **The Schottky thread** (two of three closed).
@@ -99,8 +121,9 @@ None of these is connected to our lattice Hodge structures, and the first two ar
    - Still open: agreement of the general Φ with the old degree-two `siegelPhi`.
 7. **Beyond dimension 4** (mapped, not built). The first open cases are written in our coordinates (the `det −3`
    sixfold; `ξ₄₄ ⊔ (22)` on `X^6_{44}`); no construction reaches them.
-8. **Integral classes in Lean** (new). Our classes live in `Λ^*V` over `ℝ`. Primitivity of `θ^c/c!`, indices,
-   discriminant groups and torsion are `[script]` (`S47-LIMITS.md`, W4).
+8. **Integral classes in Lean** (narrowed by S48). Primitivity of `θ^c/c!` in every dimension, and the index and
+   quotient group of `NS ⊕ T` in `Λ²ℤ⁴` for `E_i × E_{Ni}`, are `[Lean]`. Still `[script]` or absent: discriminant groups
+   in general, the integral wall's lower bound, torsion in cohomology (`S47-LIMITS.md`, W4).
 
 ## 5. The walls (mathematical, not ours), and where each shows on our objects
 
@@ -116,16 +139,21 @@ The full ledger, with Lean names and what a new construction would need, is `doc
 | **The discriminant** | Markman's construction gives discriminant `(−1)ⁿ` only | the `det −3` Weil sixfold, identical to the split one over `ℝ`, Witt index 2 (S47 W5) |
 | **Reaching the open region** | dimension `≥ 6` abelian; `X^6_{44}` | mapped in our coordinates (S47 stage 8): the non-split sixfold; the 20 conjugates of `ξ₄₄ ⊔ (22)`, a CM-abelian case by Shioda–Katsura |
 
-## 6. The next batch (proposals after S47; the owner decides)
+## 6. The next batch (proposals after S48; the owner decides)
 
-S47 carried out option A, with parts of B, C and D. Proposals:
-- **S48. The Birch–Swinnerton-Dyer conjecture** (already on the roadmap, proposed). TauCeti states it; S47 stage 7
-  supplies 11a1's torsion and `c₁₁ = 5`.
-- **E. Integral classes in Lean.** The exterior algebra `Λ^*Λ` over `ℤ`: primitivity of `θ^c/c!`, the integral wall's
-  index and S43's gap 64 as Lean statements. The smallest step that moves a wall (W4) inside Lean.
-- **F. Analytic uniformisation and a cycle class map.** `A(ℂ) = V/Λ` for TauCeti's abelian varieties, then Plücker
-  vectors as cycle classes of abelian subvarieties. Library-sized (W6); possibly a TauCeti contribution.
+S47 carried out option A, with parts of B, C and D. S48 carried out the row on the conjecture of Birch and
+Swinnerton-Dyer in tandem with this thread, and proposal E (integral classes in Lean). Proposals:
+- **F. Analytic uniformisation.** `ℂ/Λ ≅ E(ℂ)` for an elliptic curve, in Lean. It would turn two `[script]` links of S48
+  into theorems: that the Heegner points are the images of the CM points, and that the lattice of `f` is the
+  lattice of 11a1 (the Manin input). Library-sized; possibly a TauCeti contribution. For abelian varieties in
+  general it is the old proposal F (W6).
 - **G. Limits in Lean.** The monodromy weight filtration on `Λ^k` and the limit Hodge filtration as a TauCeti
-  `MixedHodgeStructure`; the fixed-part theorem as a named input (W3).
-- **H. The leads** (`S47-LIMITS.md` §3, `[speculation]`): the `√3` descent for the non-split sixfold; the weight-13/2
-  preimage `−11520·E₆(4z)θ` of `θ_{E₈⊕E₈}`; "at 4" three times.
+  `MixedHodgeStructure`; the fixed-part theorem as a named input (W3). S48's `tateExtension` is the first case.
+- **I. Exterior powers of Hodge structures** (`docs/S48-PROGRESS.md`, CS5). The one object needed to apply
+  `mem_piece_iff_circle_fixed` to our classes.
+- **J. The form of weight 3/2** (CS4): the two ternary forms for level 37, then `c(d) = b(d)` coefficient by
+  coefficient.
+- **K. Schoen's surfaces in coordinates** (CS1): the classes of the three lifts of the canonical `ℙ²` as vectors of
+  `Λ⁴H₁` of a Prym fourfold.
+- **H. The leads** (`S47-LIMITS.md` §3 and `docs/S48-PROGRESS.md`, "Leads", `[speculation]`).
+- **S49** (on the roadmap, proposed): spinors and Hilbert spaces.
