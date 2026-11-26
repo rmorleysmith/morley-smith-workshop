@@ -4568,3 +4568,20 @@ The classical descent, with every computation asserted by the script. Not Lean (
 4. **The central value.** S36: `I₀ = L(f, 1)/(−2πi)`; with `I₀ = iκ` this is `L(f, 1) = 2πκ`.
 5. **Together.** A real period `Ω` of `2πi·Λ_f` is `10πκ = 5·(2πκ) = 5·L(f, 1)`.
 
+### S51 stage 5(a). `ρ(E × E′) = 2 + rank Hom(E, E′)` (`tau-track/TauTrack/S51/ProductPicard.lean`, 26 Nov 2026)
+
+1. **The `(2,0)`-line.** `Ω = (e₁ + τ̄e₃) ∧ (e₂ + τ̄′e₄)` has `Ω ∧ Ω = 0` (it is decomposable) and
+   `Ω ∧ Ω̄ = −4·Im τ·Im τ′ ≠ 0`. S42: this defines a Hodge structure of weight 2 on `Λ²ℤ⁴` whose Hodge classes are
+   the integral `x` with `x ∧ Ω = 0`.
+2. **The equation.** `x ∧ Ω = τ̄τ̄′x₁₂ − τ̄x₁₄ + τ̄′x₂₃ + x₃₄`; `x` is integral, so this vanishes iff its conjugate
+   `ττ′x₁₂ − τx₁₄ + τ′x₂₃ + x₃₄` does. `x₁₃` and `x₂₄` do not appear.
+3. **Homomorphisms.** With `(x₁₂, x₁₄, x₂₃, x₃₄) = (−b, a, d, c)` the equation is `−((a + bτ′)τ − (c + dτ′)) = 0`.
+4. **The isomorphism.** `x ↦ ((x₁₃, x₂₄), (x₁₄, −x₁₂, x₃₄, x₂₃))` and its inverse; both land where they should by 3.
+5. **The rank.** `finrank` of a product; `rank Hom ≤ 2` because `(a, b)` determines `(c, d)`: if `c + dτ′ = 0` with
+   `Im τ′ ≠ 0` then `d = 0` and `c = 0`.
+6. **Over `ℤ`.** A Hodge class is `x₁₃[E × 0] + x₂₄[0 × E′] + D_α`, and
+   `D_α = Γ_α − [E × 0] − deg α·[0 × E′]`.
+7. **The ladder.** For `τ = ti`, `τ′ = si`: `c = −b·st` and `at = ds`. Then `√2` irrational kills the cross terms:
+   `(s, t) = (√2, 1)` gives 0; `s = t`, `t² = √2` gives `a = d`, `b = c = 0`; `s = 5t` gives `a = 5d`; `s = t = 1`
+   gives `c = −b`, `a = d`.
+

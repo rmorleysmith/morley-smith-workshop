@@ -33,7 +33,9 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 4(a) | R1 by script: a complete 2-descent for 11a3 (`descent_11a.py`, exact). Classes unramified outside 2: 8 (TauCeti's bound: rank `≤ 2`); of square norm: 2 (rank `≤ 1`); in the image of `E(ℚ₂)`: 1. **The 2-Selmer group is trivial: rank 0 and `Ш[2] = 0`** for 11a3, and for 11a1 by the 5-isogeny. Decision: the Lean route needs the image of `E(ℚ₂)`, which no library has; **CS-R1 recorded as open**, with the one missing local statement | done 26 Nov 2026 | see git log |
 | 4(b) | **F2 fixed** `[Lean]` (`TauTrack/S51/ManinInput.lean`): the Manin input is `maninLattice`, "the real period of `E` is the real period of `2πi·Λ_f`"; the real period of `2πi·Λ_f` is `10πκ` and `L(f, 1) = 2πκ`, so **`Ω = 5·L(f, 1)` is a theorem**; `birchSwinnertonDyer_11a1_of_lattice` from `ManinBSDInputs11` | done 26 Nov 2026 | see git log |
 | 4(c) | TauCeti's `sha` read: it is the classical group. **Scan corrected**: TauCeti has isogenies, Vélu quotients, rank invariance along a map, the sequence `0 → E/m → Sel_m → Ш[m] → 0` and the comparison of the two 2-Selmer groups; it has no local images at bad primes. Inputs regraded: `Ш(11a1)` trivial is `[source, P]` (Miller, Thm 1.2), which also gives the full formula for 11a1 and 37a1. Stage 4 closes with four inputs, the rank in Lean open (CS-R1) | done 26 Nov 2026 | see git log |
-| 5 | T1: `ρ(E × E′) = 2 + rank Hom(E, E′)`, over `ℤ`, from S43's `integralHodgeConjectureFor_EiEi` | | |
+| 5(a) | T1 `[Lean]` (`TauTrack/S51/ProductPicard.lean`): for every `τ, τ′` off the real line, the Hodge classes of `E_τ × E_τ′` are `ℤ[E × 0] ⊕ ℤ[0 × E′] ⊕ Hom(E, E′)`, so **`ρ = 2 + rank Hom(E, E′)`** and `2 ≤ ρ ≤ 4`; **the fibres and the graphs span the Hodge classes over `ℤ`** (`integralHodgeConjectureFor_prod`, generalising S43); the ladder `ρ = 2, 3, 4` on explicit pairs; a pair with `Hom = ℤ·α`, `deg α = 5` | done 26 Nov 2026 | see git log |
+| 5(b) | The intersection form on these classes: `U ⊕ (Hom, −2·deg)`; the Gram determinants `−1, 2·deg, −4` in Lean; `ρ(E × E) = 4` iff `τ` is quadratic (with TauCeti's `ellipticHodgeEndomorphisms`) | | |
+| 5(c) | Conjugation on the four curves in Lean; the Artin–Tate formula over `𝔽_p` by script, with a source | | |
 | 6 | E2, E3: `Δ(z)/Δ(Nz)` and `(η(z)/η(pz))^{r_p}` on `Γ₀`, from TauCeti's eta-quotient criterion | | |
 | 7 | E4: the Eisenstein split of `S₂(Γ₀(p))`; exact `L(E, 1)/Ω` by modular symbols | | |
 | 8 | R2: `r ≤ rank` for 37a1, 389a1, 5077a1 | | |
@@ -54,7 +56,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 2 | The ladder, convergent: heights to 25 digits, roots, saturation | R0 | `[script]` | 2 | done |
 | 3 | Poles count cycles: Rankin–Selberg means; `ρ` by Frobenius | T0 | `[script]` | 3 | done |
 | 4 | Rank 0 for 11a1 by 2-descent; BSD for 11a1 from three inputs | R1 | `[Lean]` | 4 | rank 0: `[script]` (Selmer group trivial), Lean open with CS-R1; BSD for 11a1: `[Lean]` from four inputs, the Manin one in lattice form (4(b)); inputs graded (4(c)) |
-| 5 | `ρ(E × E′) = 2 + rank Hom`; the ladder `ρ = 2, 3, 4` | T1 | `[Lean]` | 5 | |
+| 5 | `ρ(E × E′) = 2 + rank Hom`; the ladder `ρ = 2, 3, 4` | T1 | `[Lean]` | 5 | 5(a) done: the rank formula, the integral statement, the ladder; 5(b) (Gram determinants), 5(c) to do |
 | 6 | `Δ(z)/Δ(Nz)` on `Γ₀(N)`; the roots at 23, 37 | E2, E3 | `[Lean]` | 6 | |
 | 7 | The split of `S₂(Γ₀(p))`; exact `L(E, 1)/Ω` by modular symbols | E4 | `[script]` | 7 | |
 | 8 | `r ≤ rank` for 37a1, 389a1, 5077a1 | R2 | `[Lean]` | 8 | |
@@ -68,6 +70,10 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 ## Components (filled as they are proved)
 
+- **Hodge classes of `E × E′`** (stage 5(a), `[Lean]`, `TauTrack/S51/ProductPicard.lean`): `omegaProd`,
+  `hodgeProd` (a TauCeti `HodgeStructure` on `Λ²ℤ⁴`), `mem_hodgeClasses_prod`, `homLattice`, `reducedGraph`,
+  `degree`, `graphClass` (`graphClass_eq_pluckerZ`), `hodgeClassesProdEquiv`, `finrank_hodgeClasses_prod`,
+  `integralHodgeConjectureFor_prod`, `mem_homLattice_mul_I`, the four instances. For 5(b), 5(c), 10, 13.
 - **The Manin input in lattice form** (stage 4(b), `[Lean]`, `TauTrack/S51/ManinInput.lean`): `omegaLattice11`,
   `IsRealPeriod` (with `unique`), `isRealPeriod_omegaLattice11` (`10πκ`), `Lf_one_eq` (`L(f, 1) = 2πκ`),
   `realPeriod_eq_five_mul_Lf_one`, `ManinBSDInputs11`, `birchSwinnertonDyer_11a1_of_lattice`. For stage 4(c), 7, 16.
@@ -193,7 +199,7 @@ scope (with the reason). No row stays blank.
 | `τ ≡ a_n (mod 11)` (M₂₄ twining) | eta products of cycle shapes at other levels | later stage, record only | 14, S50 |
 | S41, S48 stage 10 | poles count cycles at every rung of T | pursued (`ρ = 2, 3, 4` against the means `0, 1, 2`, `[script]`) | stage 3 |
 | June scan (fork, 26 Nov 2026) | June carried only `L`-values from point counts and `η(z)²η(11z)²`; S48's machinery is new | later stage (provenance in the package) | 16 |
-| S43 `integralHodgeConjectureFor_EiEi` | the integral statement at every rung of T, not only over `ℚ` | later stage | 5 |
+| S43 `integralHodgeConjectureFor_EiEi` | the integral statement at every rung of T, not only over `ℚ` | pursued: `integralHodgeConjectureFor_prod`, for every product of two elliptic curves | stage 5(a) |
 | Proposal: rank 0 from `L(E, 1) ≠ 0` and Kolyvagin | out of scope: it hides modularity and the Heegner-point inputs behind one citation, for no gain over 2-descent | out of scope (reason given) | — |
 | Proposal: prove `η(z)²η(11z)²` is the newform | already done (`LevelEleven.exists_newform`) | done earlier | — |
 | Scan: TauCeti's eta-quotient criterion | S48's hand proof of `etaQuot11_smul` is an instance; the invariance at every prime level is a corollary | later stage | 6 |
@@ -206,6 +212,11 @@ scope (with the reason). No row stays blank.
 | 0(c) F4: S43's `Alg` is abstract | wording in every summary: the cycle side is a script fact | later stage | 16 |
 | 0(c): missing witnesses (Künneth model, `NoCuspForms` in degree 1, `PoincareFormula g ⊥` false) | add the lemmas | later stage | 15 |
 | 0(c): TauCeti's `sha` must be the classical group | read its definition before using the `sha` input again | pursued: it is (stage 4(c)) | stage 4(c) |
+| Stage 5(a): the Hodge classes are `ℤ² ⊕ Hom(E, E′)` over `ℤ`, by `α ↦ D_α` | the intersection form is `U ⊕ (Hom, −2·deg)`; the Gram determinants of the ladder | later stage | 5(b) |
+| Stage 5(a): `rank Hom ≤ 2` by `α ↦ (a, b)` | `Hom(E, E′)` is a lattice in `ℂ` (the numbers `α = a + bτ′`): `ρ = 4` iff the two curves are isogenous with complex multiplication. For `E = E′`, TauCeti's `ellipticHodgeEndomorphisms` says `End ⊗ ℚ` is `ℚ` unless `τ` is quadratic: so `ρ(E × E) = 4` iff `τ` is imaginary quadratic, for every `τ` | later stage | 5(b) |
+| Stage 5(a): the model is `Λ²ℤ⁴` with one `(2,0)`-line | the same structure for any abelian surface (S42's `k3HodgeStructure`), so `ρ ≤ 4` and the Hodge classes are `Ω^⊥ ∩ Λ²ℤ⁴`: for a simple abelian surface the count is by the endomorphism algebra, not by `Hom` of factors | out of scope: the ladder is products of elliptic curves; S48 stage 10 has `J₀(23)` (`ρ = 2`) by script | — |
+| Stage 5(a): `D_α` is linear in `α` and `Γ_α = [E × 0] + deg α·[0 × E′] + D_α` | the Hecke cycles `T_n = Σ_{deg α = n} Γ_α` of S48 stage 4 make sense on any `E × E′`; their classes are `r(n)·([E × 0] + n·[0 × E′])` whenever `α ↦ −α` preserves the set | out of scope: S48 has it at `E_i`; nothing on the ladder needs it | — |
+| Stage 5(a): the lattices are `ℤ + τℤ`, with `τ` explicit | the curves of the point ladder (11a1, 37a1) have no closed-form `τ`; the Lean ladder is on pairs with the same `Hom` ranks (`E_i`, `E_{√2 i}`, `t² = √2`), and stage 3's script has the ranks for the curves themselves | pursued (stated in the entry); the package says which pairs are which | stage 5(a); 16 |
 | Stage 4(c): TauCeti has `0 → E/2 → Sel₂ → Ш[2] → 0` and the comparison with the explicit `Sel₂` | a Lean theorem "explicit `Sel₂` trivial ⇒ rank 0 and `Ш[2] = 0`" is a composition of TauCeti's results; the script's `Sel₂ = 1` would then become Lean given the one local statement at 2 | construction sheet (the last mile of the Lean route) | CS-R1, 9 |
 | Stage 4(c): TauCeti has Vélu's quotient and rank invariance along a map | `rank 11a1 = rank 11a3` in Lean needs only the instance "the quotient of 11a3 by `⟨(0, 0)⟩` is 11a1" (`eq_veluCurve_of_equation`) | later stage (attempt it with the exact ranks; useless without the local statement) | 9 |
 | Stage 4(c): TauCeti states the quotient `Ω·R·#Ш·∏c_p/#T²` along an isogeny | at level 11 the three curves 11a1, 11a2, 11a3 have different `Ω`, `c₁₁`, `#T` and the same quotient: the point-side twin of stage 3's "same `L`-function, different lattice" | later stage (script: the quotient on the isogeny class) | 7 |
@@ -709,4 +720,79 @@ rungs 2 and 3 not even the rationality of the analytic order of `Ш` is known. T
 points what the Brauer group is to divisors (stage 3's lead on the Artin–Tate formula, for stage 5). The eta
 quotient: 5 is the one prime where Miller needs Mazur's Eisenstein ideal for 11a, because `E[5]` contains the
 rational point of order 5 that the eta quotient's divisor produces. Landscape: level 11.
+
+## Stage 5(a) (T1): the Hodge classes of `E × E′` are `ℤ² ⊕ Hom(E, E′)` (26 Nov 2026)
+
+`tau-track/TauTrack/S51/ProductPicard.lean`, `[Lean]`, standard axioms only; `lake build` passes. Named inputs:
+none. Outline: `docs/PROOF-OUTLINES.md`, "S51 stage 5(a)".
+
+**Search first.** Directories listed before writing: TauCeti `Geometry/Hodge/` (all of it), ours `S42/`, `S43/`,
+`S47/`, `S48/`. Found and used: S42's `k3HodgeStructure Ω` (a TauCeti `HodgeStructure` of weight 2 on `Λ²ℤ⁴` for
+any `Ω` with `Ω ∧ Ω = 0`, `Ω ∧ Ω̄ ≠ 0`) and `mem_hodgeClasses_k3` (its Hodge classes are `Ω^⊥`); S43's `pluckerZ`
+and the classes of the fibres. Found and not used: TauCeti `WeightOne/EllipticEndomorphisms.lean` (the rational
+endomorphisms of `E_τ`: `ℚ`, or `ℚ(τ)` when `τ` is quadratic), for 5(b); `InternalHom/` (morphisms of Hodge
+structures are the `(0,0)`-classes of the internal Hom). No library has `Λ²` of a Hodge structure, a Néron–Severi
+group or a Picard number (0(a), unchanged).
+
+**Objects.**
+- `E = ℂ/(ℤ + τℤ)`, `E′ = ℂ/(ℤ + τ′ℤ)`, for any `τ, τ′` off the real line.
+- `H₁(E × E′, ℤ) = ℤ⁴`, basis `e₁, e₃` for `E` (`e₁ ↔ −τ`, `e₃ ↔ 1`) and `e₂, e₄` for `E′`. At `τ = τ′ = i` these are
+  S43's coordinates.
+- `H₂ = Λ²ℤ⁴ = ℤ⁶`: classes of real 2-tori, with Plücker coordinates `x₁₂, x₁₃, x₁₄, x₃₄, x₂₄, x₂₃`. A plane
+  spanned by `u, v` has class `u ∧ v`.
+- The Hodge structure on `H₂`: its `(2,0)`-line is spanned by `Ω = (e₁ + τ̄e₃) ∧ (e₂ + τ̄′e₄)`, the wedge of the
+  two eigenvectors of the complex structure. A **Hodge class** is an integral class orthogonal to `Ω` for the
+  wedge pairing (type `(1,1)`). By Lefschetz these are the classes of divisors; their rank is the Picard number
+  `ρ`.
+- `Hom(E, E′)`: the complex numbers `α` with `α·(ℤ + τℤ) ⊂ ℤ + τ′ℤ`, as integers `(a, b, c, d)` with
+  `α = a + bτ′` and `ατ = c + dτ′`. Its degree is `ad − bc`.
+
+**Morphisms.**
+- `α ↦ Γ_α`, the graph `{(z, αz)}`: the plane spanned by `e₁ + de₂ − ce₄` and `e₃ − be₂ + ae₄`.
+- `α ↦ D_α = Γ_α − [E × 0] − deg α·[0 × E′]`, which is **linear** in `α`.
+- `x ↦ (x₁₃, x₂₄, α)`, from Hodge classes to `ℤ × ℤ × Hom(E, E′)`: the isomorphism of the theorem.
+
+**Result** `[Lean]`.
+1. `mem_hodgeClasses_prod`: `x` is a Hodge class iff **`ττ′x₁₂ − τx₁₄ + τ′x₂₃ + x₃₄ = 0`**. The coordinates `x₁₃`,
+   `x₂₄` (the two fibres) are free.
+2. `reducedGraph_mem_iff`: **`D_α` is a Hodge class exactly when `α` is a homomorphism**: the equation of 1 is the
+   equation `(a + bτ′)τ = c + dτ′`.
+3. `hodgeClassesProdEquiv`: the Hodge classes are **`ℤ[E × 0] ⊕ ℤ[0 × E′] ⊕ Hom(E, E′)`**.
+4. `finrank_hodgeClasses_prod`: **`ρ(E × E′) = 2 + rank Hom(E, E′)`**; `finrank_hodgeClasses_prod_le`:
+   `2 ≤ ρ ≤ 4`.
+5. `integralHodgeConjectureFor_prod`: **the classes of `E × 0`, `0 × E′` and the graphs span the Hodge classes
+   over `ℤ`**, for every `τ, τ′`. S43's `integralHodgeConjectureFor_EiEi` is the case `τ = τ′ = i`
+   (`omegaProd_I`: the same `Ω`).
+6. The ladder, with `τ = ti`, `τ′ = si`:
+
+   | Pair | `Hom` | `ρ` | Lean |
+   |---|---|---|---|
+   | `E_i × E_{√2 i}` | 0 | 2 | `finrank_hodgeClasses_two` |
+   | `E × E`, `E = E_{ti}`, `t² = √2` | `ℤ` | 3 | `finrank_hodgeClasses_three` |
+   | `E × E′`, `E′ = E_{5ti}` | `ℤ·5`, of degree 5 | 3 | `homLattice_five`, `degree_five`, `finrank_hodgeClasses_five` |
+   | `E_i × E_i` | `ℤ[i]` | 4 | `finrank_hodgeClasses_four` |
+
+**What is not proved here.** As in S43, "the class of the graph" is the Plücker vector of a plane in `ℤ⁴`
+(`graphClass_eq_pluckerZ`); that such planes are the complex subtori, and that Hodge classes of degree 2 are
+classes of divisors, is the classical theory (Appell–Humbert, Lefschetz), not in any library. The curves of the
+point ladder have no explicit `τ`, so the Lean ladder is on pairs with the same `Hom` ranks; stage 3's script has
+the ranks for 11a1 × 37a1, 11a1 × 11a1 and 11a3 × 11a1 themselves. The intersection form and the Gram
+determinants are 5(b).
+
+**Worked example: the graph of `i` on `E_i × E_i`.** `α = i`: `α·1 = i = 0 + 1·τ′`, so `(a, b) = (0, 1)`;
+`α·τ = −1 = −1 + 0·τ′`, so `(c, d) = (−1, 0)`. The condition `(a + bτ′)τ = c + dτ′` reads `i·i = −1`. The degree
+is `ad − bc = 0 − (1)(−1) = 1`. `D_i = −b e₁₂ + a e₁₄ + d e₂₃ + c e₃₄ = −e₁₂ − e₃₄`, and
+`Γ_i = e₁₃ + e₂₄ − e₁₂ − e₃₄`, which is S43's `classGraphI`. For the 5-isogeny: `α = 5` takes `1` to `5` and
+`τ = ti` to `5ti = τ′`, so `(a, b, c, d) = (5, 0, 0, 1)`, of degree 5; the number `α = 1` is not a map, because
+`τ = τ′/5` is not in the lattice `ℤ + τ′ℤ`.
+
+**Physical analogy.** The split (the key fact of 25 Nov 2026): the diagonal blocks of `Λ²(H₁(E) ⊕ H₁(E′))` are
+the two fibres, always there; the cross block `H₁(E) ⊗ H₁(E′)` is where the Hodge classes beyond them live, and
+they are the maps between the two curves. Two systems that do not talk have only their own conserved classes;
+each symmetry relating them adds one. An analogy for the bookkeeping; the statement is the theorem.
+
+**Ladder line.** Rungs 0, 1, 2 of the cycle ladder in Lean: `ρ = 2, 3, 4` is `rank Hom = 0, 1, 2`. Twin on the
+point ladder: `rank E(ℚ)` is the rank of `Ext¹`, here the rank of `Hom`; both are lattices of maps, and stage
+2's saturation is the twin of the integral statement 5. The eta quotient: the 5-isogeny row is the shape of
+11a3 → 11a1 (stage 3: determinant `10 = 2·5`, for 5(b)). Landscape: the four curves of S43 are the top rung.
 
