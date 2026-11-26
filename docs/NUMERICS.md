@@ -933,3 +933,17 @@ stage 4(a).
 - `1 − β` is not a square in `ℚ₂(β)` and not in the class of `5 − θ`.
 - The cubic of 11a1, `X³ − 4X² − 160X − 1264`, has the root `−14β + 8β²`.
 
+## S51 stage 5(d): the leading coefficient at the pole for `E × E` over `𝔽_p` (26 Nov 2026, `scripts/numerics/artin_tate_products.py`)
+
+Standard library, integers and rationals only, under a second, asserting (A–E). Record: `docs/S51-PROGRESS.md`,
+stage 5(d).
+- `a_p` by point counts for `E_i : y² = x³ − x` (`p = 5, 13, 17, 29, 37`) and 11a1 (`p = 3, 5, 7, 13, 17, 19, 23`);
+  `#E(𝔽_{p²}) = p² + 1 − (a² − 2p)` by a direct count over `𝔽_{p²}` for `p ≤ 13`.
+- The trace formula for `E × E` at `k = 1, …, 4`, with the eigenvalues `p, p, p, p, α², ᾱ²` on `H²`.
+- `P₂(T)/(1 − pT)⁴` at `T = 1/p` is `(4p − a²)/p`, not zero: a pole of order exactly 4.
+- The index `n = [End_{𝔽_p}(E) : ℤ[π]]` by the torsion test (`E[n] ⊂ E(𝔽_p)` when `π ≡ 1`, the same for the twist
+  when `π ≡ −1`): `2, 2, 4, 2, 6` for `E_i` (`n = |d|` for `p = c² + d²`, `|disc End| = 4`), and `1` at all seven
+  primes for 11a1 (`|disc End| = 11, 19, 24, 36, 64, 76, 91`).
+- So `(4p − a²) = n²·|disc End|`, and the Artin–Tate formula gives `#Br(E × E) = n²`: `4, 4, 16, 4, 36` for `E_i`,
+  `1` for 11a1 at those primes.
+

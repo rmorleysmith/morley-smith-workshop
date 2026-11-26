@@ -36,7 +36,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 5(a) | T1 `[Lean]` (`TauTrack/S51/ProductPicard.lean`): for every `τ, τ′` off the real line, the Hodge classes of `E_τ × E_τ′` are `ℤ[E × 0] ⊕ ℤ[0 × E′] ⊕ Hom(E, E′)`, so **`ρ = 2 + rank Hom(E, E′)`** and `2 ≤ ρ ≤ 4`; **the fibres and the graphs span the Hodge classes over `ℤ`** (`integralHodgeConjectureFor_prod`, generalising S43); the ladder `ρ = 2, 3, 4` on explicit pairs; a pair with `Hom = ℤ·α`, `deg α = 5` | done 26 Nov 2026 | see git log |
 | 5(b) | `[Lean]` (`TauTrack/S51/ProductIntersection.lean`): the intersection form on the Hodge classes of `E × E′` is **`U ⊕ (Hom, −2·deg)`** (`inter_decomp`); `Γ_α·Γ_β = deg(α − β)`; `deg α·Im τ′ = |α|²·Im τ`, so the form is negative definite on `Hom` (signature `(1, ρ − 1)`); the Gram determinants **`−1`, `2·deg α`, `−4`** (10 for the 5-isogeny; the four curves of S43) | done 26 Nov 2026 | see git log |
 | 5(c) | `[Lean]` (`TauTrack/S51/ProductEndomorphisms.lean`): **`ρ(E × E) = 4` iff `τ` is quadratic**, otherwise 3; at `ρ = 4` the Gram determinant is `B² − 4AC`, the discriminant of the equation of `τ`; the lattice sits in TauCeti's `ellipticHodgeEndomorphisms`. Conjugation on the classes of `E_{ti} × E_{si}`: an isometry, `Γ_α ↦ Γ_ᾱ`; on `E_i × E_i` **the fixed Hodge classes have rank 3** (the fibres and the diagonal), and `Γ_i ↦ 2[E × 0] + 2[0 × E] − Γ_i` | done 26 Nov 2026 | see git log |
-| 5(d) | The Artin–Tate formula over `𝔽_p` for `E × E` by script, with a source: the leading coefficient at the pole, `Br` as the twin of `Ш` | | |
+| 5(d) | `[script]` (`artin_tate_products.py`): for `E × E` over `𝔽_p` the pole at `s = 1` has order exactly 4 and leading coefficient `(4p − a²)/p`; `4p − a² = n²·|disc End|` with `n = [End_{𝔽_p}(E) : ℤ[π]]` computed by a torsion test; so the Artin–Tate formula reads **`#Br(E × E) = n²`**: `4, 4, 16, 4, 36` for `E_i` at `5, 13, 17, 29, 37`, and `1` for 11a1 at seven primes. The same surface is a **rank-2 rung of the point ladder over a function field**: `E` over `𝔽_p(E)` has the points `1` and `(π − m)/n`, and its `Ш` is this `Br`. Sources: a reader is out; the statement of the formula is `[memory]` until its report is filed | done 26 Nov 2026 (sources pending) | see git log |
 | 6 | E2, E3: `Δ(z)/Δ(Nz)` and `(η(z)/η(pz))^{r_p}` on `Γ₀`, from TauCeti's eta-quotient criterion | | |
 | 7 | E4: the Eisenstein split of `S₂(Γ₀(p))`; exact `L(E, 1)/Ω` by modular symbols | | |
 | 8 | R2: `r ≤ rank` for 37a1, 389a1, 5077a1 | | |
@@ -57,7 +57,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 2 | The ladder, convergent: heights to 25 digits, roots, saturation | R0 | `[script]` | 2 | done |
 | 3 | Poles count cycles: Rankin–Selberg means; `ρ` by Frobenius | T0 | `[script]` | 3 | done |
 | 4 | Rank 0 for 11a1 by 2-descent; BSD for 11a1 from three inputs | R1 | `[Lean]` | 4 | rank 0: `[script]` (Selmer group trivial), Lean open with CS-R1; BSD for 11a1: `[Lean]` from four inputs, the Manin one in lattice form (4(b)); inputs graded (4(c)) |
-| 5 | `ρ(E × E′) = 2 + rank Hom`; the ladder `ρ = 2, 3, 4` | T1 | `[Lean]` | 5 | 5(a) done: the rank formula, the integral statement, the ladder; 5(b) done: the intersection form and the Gram determinants; 5(c) done: `ρ = 4` iff `τ` quadratic, conjugation; 5(d) (Artin–Tate script) to do |
+| 5 | `ρ(E × E′) = 2 + rank Hom`; the ladder `ρ = 2, 3, 4` | T1 | `[Lean]` | 5 | 5(a) done: the rank formula, the integral statement, the ladder; 5(b) done: the intersection form and the Gram determinants; 5(c) done: `ρ = 4` iff `τ` quadratic, conjugation; 5(d) done: the leading coefficient over `𝔽_p` (sources pending) |
 | 6 | `Δ(z)/Δ(Nz)` on `Γ₀(N)`; the roots at 23, 37 | E2, E3 | `[Lean]` | 6 | |
 | 7 | The split of `S₂(Γ₀(p))`; exact `L(E, 1)/Ω` by modular symbols | E4 | `[script]` | 7 | |
 | 8 | `r ≤ rank` for 37a1, 389a1, 5077a1 | R2 | `[Lean]` | 8 | |
@@ -71,6 +71,8 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 ## Components (filled as they are proved)
 
+- **The pole over `𝔽_p`** (stage 5(d), `[script]`, `artin_tate_products.py`): `end_index` (the index of `ℤ[π]`
+  in `End` by the torsion test on the curve and its twist), `count_Fp2`, the table of `#Br`. For stage 12.
 - **Endomorphisms and conjugation** (stage 5(c), `[Lean]`, `TauTrack/S51/ProductEndomorphisms.lean`):
   `IsQuadratic`, `finrank_homLattice_self_eq_two_iff`, `finrank_hodgeClasses_self_eq_four_iff`,
   `finrank_hodgeClasses_self`, `det_gram_quadratic`, `mem_ellipticHodgeEndomorphisms_of_mem_homLattice`;
@@ -222,6 +224,9 @@ scope (with the reason). No row stays blank.
 | 0(c) F4: S43's `Alg` is abstract | wording in every summary: the cycle side is a script fact | later stage | 16 |
 | 0(c): missing witnesses (Künneth model, `NoCuspForms` in degree 1, `PoincareFormula g ⊥` false) | add the lemmas | later stage | 15 |
 | 0(c): TauCeti's `sha` must be the classical group | read its definition before using the `sha` input again | pursued: it is (stage 4(c)) | stage 4(c) |
+| Stage 5(d): `E` over `K = 𝔽_p(E)` has rank 2, with the points `1` and `(π − m)/n` | over a function field the rank-2 rung of the point ladder is a theorem with explicit independent points, and they are cycles (graphs) on `E × E`: the two ladders are one ladder there. Yun–Zhang's higher derivatives live in the same world | later stage (CS-R2: what the function-field case has that `ℚ` lacks, namely Frobenius as an extra endomorphism) | 12 |
+| Stage 5(d): `#Br = [End : ℤ[π]]²` | the twin of `Ш` is computable here and is a square for a visible reason; over `ℚ` no such description of `Ш` exists. At 11a1 the index is 1 at the seven primes tried: the reduction has the smallest endomorphism ring | out of scope: a statement about reductions of 11a1, not about the ladder; recorded | — |
+| Stage 5(d): the leading coefficient is `(4p − a²)/p = #Br·|disc NS|/p` | the regulator of the constant curve over `𝔽_p(E)` is `|disc End|` up to powers of `log p`: on this rung the regulator of points is the discriminant of cycles, literally | pursued (stated in the entry); the source's exact normalisation when the reader reports | stage 5(d) |
 | Stage 5(c): `ρ(E × E) = 4` iff `τ` is quadratic | the top rung is a countable set of points of the upper half-plane (the CM points); the generic point has `ρ = 3`. On the point ladder nothing like it is known: no description of where the rank jumps | pursued (recorded; a contrast for the package) | stage 5(c); 16 |
 | Stage 5(c): the discriminant at `ρ = 4` is `B² − 4AC` | the cycle ladder's top "volume" is the discriminant of the CM order; class numbers of imaginary quadratic fields count the curves with a given lattice (S48's Heegner points are those curves' images) | out of scope: the Heegner side is S48's; nothing new here | — |
 | Stage 5(c): conjugation is `Γ_α ↦ Γ_ᾱ` | the classes fixed by conjugation are the fibres and `D_α` with `α` real (`b = 0`): on `E_i × E_i`, rank 3. The Lean statement is about the real structure; that the action of `Gal(ℚ(i)/ℚ)` on divisor classes is this involution is the classical fact (`[hand]`) | pursued (stated in the entry) | stage 5(c) |
@@ -249,7 +254,7 @@ scope (with the reason). No row stays blank.
 | Stage 4(a): the local statement at 2 is the one missing piece | the same for 37a1, 389a1, 5077a1 (all have good reduction at 2, so `2 ∈ S`); for the totally real cubic fields (37a1: discriminant 148) the real places help as well | later stage (script for 37a1 on the same pattern; then the sheet for stage 9) | 9 |
 | Stage 4(a): the image of `E(ℚ₂)` is `{1, [5 − θ]}`, generated by a point of the kernel of reduction | the local image at a good prime above 2 comes from the formal group: `E₁(ℚ₂)/2E₁(ℚ₂)` has order 2; a proof for every curve with good reduction at 2 would settle the local statement once | lead, in CS-R1 ("what to read": Schaefer–Stoll §5; Silverman IV, VII) | CS-R1 |
 | Stage 3: `det Gram(h, v, Γ_f) = 2·deg f` | isogenous curves have the same `L`-function and different lattices (2 for 11a1 × 11a1, 10 for 11a3 × 11a1). The pole sees the rank; the lattice sees the degree. On the point side the same happens: `Ω`, `c_p`, `#T` change under isogeny and `L(E, 1)` does not | pursued (`det_gram_graph`: `2·deg α` for every graph; `det_gram_five = 10`) | stage 5(b) |
-| Stage 3: a leading coefficient at the pole | the twin of the Birch–Swinnerton-Dyer formula on the cycle side is the Artin–Tate formula: over `𝔽_p`, the leading coefficient of the zeta function of `E × E` at the pole is `#Br·|disc NS|/p`, and here `(4p − a_p²) = #Br·|disc End|`, so `#Br = [End : ℤ[π]]²` (`[hand]`; the formula's statement is `[memory]`). `Br` is the twin of `Ш`. Over `ℚ` the residue is a Petersson norm (S48 8(a)) | later stage (script over `𝔽_p`, with a source read) | 5 |
+| Stage 3: a leading coefficient at the pole | the twin of the Birch–Swinnerton-Dyer formula on the cycle side is the Artin–Tate formula: over `𝔽_p`, the leading coefficient of the zeta function of `E × E` at the pole is `#Br·|disc NS|/p`, and here `(4p − a_p²) = #Br·|disc End|`, so `#Br = [End : ℤ[π]]²` (`[hand]`; the formula's statement is `[memory]`). `Br` is the twin of `Ш`. Over `ℚ` the residue is a Petersson norm (S48 8(a)) | pursued over `𝔽_p` (`artin_tate_products.py`, stage 5(d)); over `ℚ` the residue as a Petersson norm is not pursued (out of scope: S48 8(a) has `(f, f)` to 25 digits, and no leading-coefficient formula at the pole over `ℚ` is on the ladder) | stage 5(d) |
 | Stage 3: conjugation acts on the four curves by `Γ_i ↦ 2h + 2v − Γ_i` | `NS(E_i × E_i) = 1³ ⊕ χ_{−4}` as a Galois module, so `L(NS, s) = ζ(s)³·L(χ_{−4}, s)`: an Artin `L`-function of S42's kind counts the cycles field by field | pursued: `[script]` in stage 3, `[Lean]` in 5(c) (`conjClass_classGraphI`, `finrank_fixedHodge`, `fixedHodge_eq_span`) | stage 3; 5(c) |
 | Stage 3: the means converge like `1/√π(X)` | they are statistical shadows of the pole. An exact statement needs the `L`-function itself (S41's pole counts), not a mean | out of scope: S41 has the pole orders in Lean for `ζ` and Dirichlet factors; `L(E ⊗ E′, s)` for two modular curves is not in any library (scan 0(a)) | — |
 | Stage 3: the kernel of 11a3 → 11a1 is the rational 5-torsion `⟨(0, 0)⟩` | the fives of level 11 again (S48: three fives); on `X₁(11) → X₀(11)` the kernel should be cuspidal (`[memory]`) | later stage (with the Eisenstein split) | 7 |
@@ -938,4 +943,74 @@ them. Twin on the point ladder: nothing comparable is known there, no descriptio
 jumps; the cycle ladder's top rung is a countable, explicit set. The field of definition (three classes over
 `ℝ`, the fourth after adjoining `i`) is the twin of the field of definition of points: the Heegner points of S48
 are defined over the same kind of field. The eta quotient does not enter. Landscape: the four curves of S43.
+
+## Stage 5(d) (T1): the leading coefficient at the pole, for `E × E` over `𝔽_p` (26 Nov 2026)
+
+`scripts/numerics/artin_tate_products.py`, `[script]`, integers and rationals, under a second, asserting (A–E);
+`docs/NUMERICS.md`. Named inputs: none. No Lean. Sources: `docs/S51-SOURCES.md` §6 (a reader is out; until its
+report is filed the statement of the formula is `[memory]`).
+
+**Objects.**
+- `E` over `𝔽_p`, with `a = a_p(E)` and Frobenius `π` (`π² − aπ + p = 0`); `X = E × E`, a surface over `𝔽_p`.
+- The **zeta function** of `X`, built from the numbers of points of `X` over the fields `𝔽_{p^k}`; `P₂(X, T)`, its
+  factor from `H²`: the polynomial whose roots are the inverses of the eigenvalues of Frobenius on `H²`.
+- `NS(X)`: the divisor classes defined over `𝔽_p`, with the intersection form; `ρ(X)` its rank.
+- The **Brauer group** `Br(X)`: a finite group (here) attached to the surface, the obstruction classes that no
+  divisor explains. It is to divisors what `Ш` is to points.
+- `End_{𝔽_p}(E)`: the endomorphisms defined over `𝔽_p`, an order in the quadratic field `ℚ(π)` that contains
+  `ℤ[π]`; `n` is its index over `ℤ[π]`.
+
+**Morphisms.**
+- Frobenius `π`, an endomorphism that every curve over a finite field has: over `𝔽_p` every `E × E` is on the top
+  rung, `ρ = 4`.
+- The descent from surfaces to curves over function fields: `X = E × E → E` (the first projection) has generic
+  fibre the constant curve `E` over `K = 𝔽_p(E)`, whose points are the maps `E → E`.
+
+**Result** `[script]`.
+1. `P₂(X, T) = (1 − pT)⁴·(1 − (a² − 2p)T + p²T²)`, checked through the trace formula for `k ≤ 4` and a direct count
+   over `𝔽_{p²}`.
+2. **The pole has order exactly 4, and the leading coefficient is `(4p − a²)/p`.**
+3. The index `n = [End : ℤ[π]]` by the torsion test, and `4p − a² = n²·|disc End|`:
+
+   | Curve | `p` | `a` | `4p − a²` | `n` | `\|disc End\|` | `#Br = n²` |
+   |---|---|---|---|---|---|---|
+   | `E_i` | 5 | `−2` | 16 | 2 | 4 | 4 |
+   | `E_i` | 13 | 6 | 16 | 2 | 4 | 4 |
+   | `E_i` | 17 | 2 | 64 | 4 | 4 | 16 |
+   | `E_i` | 29 | `−10` | 16 | 2 | 4 | 4 |
+   | `E_i` | 37 | `−2` | 144 | 6 | 4 | 36 |
+   | 11a1 | 3 | `−1` | 11 | 1 | 11 | 1 |
+   | 11a1 | 13 | 4 | 36 | 1 | 36 | 1 |
+   | 11a1 | 17 | `−2` | 64 | 1 | 64 | 1 |
+   | 11a1 | 19 | 0 | 76 | 1 | 76 | 1 |
+
+   (also 11a1 at 5, 7, 23: `n = 1`.)
+4. With stage 5's lattice (`NS = U ⊕ (End, −2·deg)`, of discriminant `−|disc End|`) the Artin–Tate formula
+   `leading coefficient = #Br·|disc NS|/p` reads **`#Br(E × E) = [End_{𝔽_p}(E) : ℤ[π]]²`**.
+
+**The same statement on the point ladder.** The curve `E` over the function field `K = 𝔽_p(E)` has
+`E(K) = E(𝔽_p) ⊕ End(E)`: **rank 2**, with the independent points `1` and `(π − m)/n`. Its `L`-function vanishes to
+order 2 at the centre (the factor `(1 − p^{1−s})²` that the two fibres do not account for), its regulator is the
+discriminant of the degree form on `End`, and its `Ш` is `Br(E × E)`. So over a function field the rank-2 rung is
+a theorem, the two points are explicit, and they are cycles. (`[memory]` for the dictionary between the two
+formulas, until the reader's report.)
+
+**What is not proved here.** The Artin–Tate formula itself (a theorem for these surfaces, by the sources). The
+script does not compute a Brauer group; it computes the two sides of `4p − a² = n²·|disc End|`, and the formula
+turns that into the order of `Br`. The identification of `NS(X)` over `𝔽_p` with `U ⊕ End` is stage 5's lattice
+statement with `End` taken over `𝔽_p`.
+
+**Worked example: `E_i` at `p = 17`.** `#E(𝔽₁₇) = 16`, so `a = 2`; `π = 1 + 4i`. The leading coefficient is
+`(68 − 4)/17 = 64/17`. All 16 points of order dividing 4 are rational (`E(𝔽₁₇) ≅ (ℤ/4)²`), so `(π − 1)/4 = i` is
+an endomorphism and `n = 4`: `ℤ[π] = ℤ[4i]` has index 4 in `ℤ[i]`. Then `64 = 4²·4` and `#Br = 16`. At `p = 5`:
+`π = −1 + 2i`, `n = 2`, `16 = 2²·4`, `#Br = 4`.
+
+**Physical analogy.** None beyond stage 4's: `Br`, like `Ш`, counts what is trivial everywhere locally and not
+globally.
+
+**Ladder line.** The top rung of the cycle ladder, with its leading coefficient. Twin on the point ladder: this
+is the twin, exactly: pole of order `ρ` and leading coefficient `#Br·|disc NS|/p` against zero of order `r` and
+leading coefficient `#Ш·R·…`; over `𝔽_p(E)` they are one formula, and the rank is 2. Over `ℚ` the two sides are
+far apart: rank 2 has no construction (CS-R2). The eta quotient does not enter. Landscape: `E_i`, and the
+reductions of the level-11 curve.
 
