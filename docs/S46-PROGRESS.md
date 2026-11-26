@@ -25,9 +25,9 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | Stage | Content | Status | Commit |
 |---|---|---|---|
 | 0(a) | Library scan (corpus `Siegel/`, Mathlib, TauCeti) | done 26 Nov 2026 | see git log |
-| 0(b) | Sources: the pre-loop check (`S46-PHI-NOTES.md`) plus the gaps the brief lists | pre-loop check in; gaps being checked by a source agent (26 Nov) | |
+| 0(b) | Sources: the pre-loop check (`S46-PHI-NOTES.md`) plus the gaps the brief lists | done 26 Nov 2026 | see git log |
 | 1(a) | Φ in every degree (Lean): the limit formula, boundedness, the transformation law (`Siegel/SiegelPhiN.lean`) | done 26 Nov 2026 | see git log |
-| 1(b) | Holomorphy of `ΦF`; `ΦF` as a `SiegelModularForm` | | |
+| 1(b) | Holomorphy of `ΦF`; `ΦF` as a `SiegelModularForm` (`Siegel/SiegelPhiNForm.lean`) | done 26 Nov 2026 | see git log |
 | 1(c) | Linear, multiplicative, `Φ(c) = c`, kernel = cusp forms; agreement with degree two | | |
 | 2 | Φ on theta series; the cone (Lean) | | |
 | 3 | The Schottky form as a cusp form (Lean, under S44's degree-3 hypothesis); genus of birth | | |
@@ -48,6 +48,8 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | A non-zero coefficient with zero corner sits on `diag(M₁₁, 0)`; corners of non-zero coefficients are `≥ 0` | `eq_padZero_of_coeff_ne_zero`, `corner_nonneg_of_coeff_ne_zero` | same | `[Lean]` |
 | **The limit formula in every degree**: `F(diag(Z, it)) → ∑_M a(diag(M, 0)) e^{πi⟨M, Z⟩}` | `phiSum`, `tendsto_phiSum` | same | `[Lean]` |
 | `ΦF` bounded on `Im Z ≥ c·1`; `ΦF(γZ) = det(CZ + D)^k ΦF(Z)` | `norm_phiSum_le`, `phiSum_smul` | same | `[Lean]` |
+| `2|A_ij| ≤ A_ii + A_jj`, `∑|A_ij| ≤ |n| tr A` for positive semidefinite `A`; `⟨M, Y⟩ ≥ c·tr M` | `two_mul_abs_le_of_posSemidef`, `sum_abs_le_of_posSemidef`, `le_rpair_of_posSemidef` | `tau-track/TauTrack/Siegel/SiegelPhiNForm.lean` | `[Lean]` |
+| **`ΦF` is holomorphic; Siegel's Φ in every degree**, `SiegelModularForm (n ⊕ Fin 1) k → SiegelModularForm n k`, with the limit formula | `isHolomorphic_phiSum`, `SiegelModularForm.phi`, `phi_apply`, `tendsto_phi` | same | `[Lean]` |
 
 ## Open problems
 
@@ -112,9 +114,43 @@ by script.
 
 The pre-loop check of 26 Nov 2026 is in `docs/S46-PHI-NOTES.md`, "Sources checked 26 Nov 2026" (nine items, with
 grades and five corrections); it is part of this record. Gaps closed in stage 0:
-(being checked by a source agent, 26 Nov 2026: Engel–de Gaay Fortman–Schreieder's exact statement and why `g ≥ 4`;
-a source for `ΦE_k^{(g)} = E_k^{(g−1)}`; Poincaré's formula; the discriminant conventions for `K = ℚ(i)`; the boundary
-components of `U(n, n)` loci. Stage 1 does not depend on them.)
+(closed by a source agent, 26 Nov 2026; `[source, P]` = the paper itself, `[source, S]` = a secondary account.)
+
+1. **Engel–de Gaay Fortman–Schreieder**, arXiv:2507.15704 (v3, 27 Mar 2026), full text read `[source, P]`, not
+   published as far as found (cite as "claimed"):
+   - **Thm 1.1.** For a very general ppav `(X, Θ)` of dimension `g ≥ 4` and `Z ∈ CH^c(X)`, `2 ≤ c ≤ g − 1`:
+     `[Z] = m·[Θ]^c/c!` with `m` even. (`[Θ]^c/c!` is the primitive generator of the integral Hodge classes, the
+     Mumford–Tate group being maximal.) For a curve, `C·Θ` is divisible by `2g`.
+   - **Cor 1.2.** For `g ∈ {4, 5}` the image of the cycle class map in codimension `2 ≤ c ≤ g − 1` is exactly
+     `2ℤ[Θ]^c/c!`. So in dimension 4 the minimal algebraic multiple of the minimal class is 2 at a very general point
+     (this confirms the brief's `[hand]` reading).
+   - **Thm 1.6 and the matroid.** For a regular matroid of rank `g` that is not cographic, `m` is even. **`g = 4` uses
+     the graphic matroid `M(K₅)`** (10 elements, rank 4, not cographic since `K₅` is not planar; §1.3, §8.3); `R₁₀` is
+     used only for the cubic threefold; `g ≥ 5` follows by specialising to `Y × E`. They cite Tutte (cographic iff no
+     `M(K₅)` or `M(K₃,₃)` minor) and give ranks 4 and 5. They do **not** state that regular matroids of rank `≤ 3` are
+     cographic: that is our inference (stage 7(a)), to be marked as ours.
+   - **Jacobians are cographic** (§1.3): "Cographic matroids are precisely those that appear as the vanishing cycles
+     of a degeneration of curves"; `gr₀^W H₁(C_t, ℤ) ≅ H₁(Γ(C₀), ℤ)`, `Γ` the dual graph, with monodromy form `∑_e x_e²`.
+2. **`ΦE_k^{(g)} = E_k^{(g−1)}`** `[source, S]`: Amersi–Beyerl–Brown–Proffer–Rolen, arXiv:1009.0308, §2, property (2)
+   (Klingen's Eisenstein series, `r = 0`, `f = 1`), citing Klingen, *Introductory Lectures on Siegel Modular Forms*
+   (CUP 1990); Pitale's notes, Thm 2.3 (Klingen §5; Maass LNM 216, pp. 199–200); van der Geer Thm 5.4 `[source, P]`.
+3. **Poincaré's formula** `[source, S]`: `[W_d] = θ^{g−d}/(g−d)!`, in particular the Abel–Jacobi curve has class
+   `θ^{g−1}/(g−1)!` (Gross–Shokrieh, arXiv:1910.07165, §1, citing Arbarello–Cornalba–Griffiths–Harris I, Ch. I §5,
+   and Birkenhake–Lange, 2nd ed., 11.2.1).
+4. **Discriminants; S43's open item resolved.** The convention is the plain one, `disc = det H ∈ ℚ^×/Nm K^×`
+   (Markman 2025 §1.1 and JEMS 2023 Def. 12.10; van Geemen, SIGMA 18 (2022) §7.1; Brosnan §4; all `[source, P]`).
+   Signature `(n, n)` forces the sign `(−1)^n`; `disc = (−1)^n` iff the hermitian space is split (Brosnan, Lemma 9).
+   **S43's family (`K = ℚ(i)`, signature `(2, 2)`, `det H = 1`) has discriminant 1, the split case: the case of
+   Schoen and van Geemen 1996** (Gordon, alg-geom/9709030, Thm 4.12; Markman JEMS §1.3; Floccari–Fu, arXiv:2504.13607
+   §1). Markman 2025 §1.1 labels Schoen's `ℚ(i)` case "discriminant −1", impossible under his own definition for
+   fourfolds; his JEMS paper says 1: a slip. Koike (CMB 47, 2004) normalises the split form to `δ = 1`. Schoen 1988
+   itself (Thm 3.2) treats `K = ℚ(μ₃)` and sets no discriminant convention.
+5. **Unitary boundary components** `[source, S]`: Horinaga–Maeda, arXiv:2609.18146, §6.1 (citing Kasparian–Sankaran
+   2021 and Ash–Mumford–Rapoport–Tai): rational boundary components are indexed by totally isotropic `K`-subspaces of
+   dimension `s`, with boundary component of type `U(p − s, q − s)`. The image in `A_g` is the agent's derivation, not a
+   source (`[hand]`): `K`-isotropy is `E`-isotropy, so `K`-dimension `r` is `ℚ`-dimension `2r` and the stratum lands in
+   `A_{g−2r}`; for S43's split family (`V ≅ H²`) the strata are `U(1, 1)` in `A₂` and points in `A₀`, and `A₃`, `A₁` are
+   never met; for discriminant `≠ 1` only `r = 1` occurs.
 
 ## Stage 1(a): the limit formula for Φ in every degree (26 Nov 2026)
 
@@ -153,3 +189,26 @@ factorises onto genus `g − 1`, and only the states that do not wind the pinche
 **Search recorded.** The degree-two route (Fourier–Jacobi, `FourierJacobi.lean`) does not exist in degree `n`; the
 proof uses `hasSum_fourier`, `summable_norm_fourier`, `exists_bound_of_pos`, `restrict_smul` and Mathlib's
 `tendsto_tsum_of_dominated_convergence`.
+
+## Stage 1(b): `ΦF` is holomorphic, and Siegel's Φ in every degree (26 Nov 2026)
+
+**Definitions.** A function on `ℍ_n` is *holomorphic* (`IsHolomorphic`, `Siegel/Form.lean`) when its extension
+`X ↦ F((X + Xᵀ)/2)` is complex differentiable on the open set of square matrices whose symmetric part lies in `ℍ_n`. A
+matrix `A` is *positive semidefinite* when `vᵀAv ≥ 0` for every `v`.
+
+**Result** `[Lean]`, `Siegel/SiegelPhiNForm.lean`: **`SiegelModularForm.phi : SiegelModularForm (n ⊕ Fin 1) k →
+SiegelModularForm n k`**, Siegel's operator in every degree, with `phi_apply` (the Fourier series) and `tendsto_phi`
+(the limit formula). Holomorphy is the new point (`isHolomorphic_phiSum`): the series is differentiated term by term
+(Mathlib's `hasFDerivAt_tsum_of_isPreconnected`), with three facts about a positive semidefinite index `M`:
+- `2|M_ij| ≤ M_ii + M_jj` (`two_mul_abs_le_of_posSemidef`: the `2 × 2` principal minor at `v = (1, ±1)`), so
+  `∑|M_ij| ≤ |n|·tr M`;
+- `⟨M, Im X⟩ ≥ c·tr M` when `Im X − c·1` is positive semidefinite (`le_rpair_of_posSemidef`);
+- `t e^{−πct} ≤ (πc/2)⁻¹ e^{−πct/2}` (`mul_exp_neg_le`, from the theta file).
+So the derivative of the term of index `M` is at most a constant times `|a(diag(M, 0))| e^{−π(c/2) tr M}`, which is the
+size of the Fourier term of `F` at the point `i(c/2)·1`, summable (`summable_norm_fourier`).
+
+**Worked example.** For `M = (2 1; 1 2)` (the Gram matrix of two roots of `A₂` at angle `60°`), `2|M₁₂| = 2 ≤ 4 =
+M₁₁ + M₂₂`, and `∑|M_ij| = 6 ≤ 2·tr M = 8`. At `Im X = 1` (`c = 1`) the term's derivative carries `π·6·e^{−4π} ≈ 6.6·10⁻⁵`.
+
+**Motif.** Boundary row: Φ is now a map of Siegel modular forms in every degree, the precondition for `ΦJ⁽⁴⁾ = J⁽³⁾`
+(stage 3). Four curves: `Φ(F)` at `E_i = i` is `lim F(diag(i, it))`, the pinch of the second factor of `E_i × E_i`.

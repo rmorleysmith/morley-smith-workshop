@@ -3857,3 +3857,18 @@ limit is bounded on `Im Z ≥ c·1` and has the transformation law of weight `k`
 5. **Bound and transformation law.** `‖F‖ ≤ B` on `Im ≥ c·1` (`exists_bound_of_pos`) passes to the limit
    (`le_of_tendsto`); `F(diag(γZ, it)) = det(CZ + D)^k F(diag(Z, it))` (`restrict_smul`) passes to the limit
    (`tendsto_nhds_unique`).
+
+### S46 stage 1(b). Siegel's Φ in every degree is a Siegel modular form (`tau-track/TauTrack/Siegel/SiegelPhiNForm.lean`, 26 Nov 2026)
+
+Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) e^{πi⟨M, Z⟩}` is a Siegel modular form of degree
+`n` and weight `k` (`SiegelModularForm.phi`).
+
+1. **Entries of a positive semidefinite matrix.** The `2 × 2` principal submatrix at `(i, j)` (`PosSemidef.submatrix`)
+   evaluated at `(1, s)` gives `0 ≤ A_ii + 2sA_ij + s²A_jj`; `s = ±1` gives `2|A_ij| ≤ A_ii + A_jj`; sum over `i, j`.
+2. **Pairing.** `⟨M, Y⟩ = ⟨M, Y − c·1⟩ + c·tr M` and `⟨M, Y − c·1⟩ = tr(Mᵀ(Y − c·1)) ≥ 0` (`trace_mul_nonneg_of_posSemidef`).
+3. **Symmetric part.** For symmetric `M`, `⟨M, Xᵀ⟩ = ⟨M, X⟩` (`Finset.sum_comm`), so `⟨M, (X + Xᵀ)/2⟩ = ⟨M, X⟩`; non-symmetric
+   `M` have `a = 0`.
+4. **Majorant.** On the open set `Im(symPart X) > c·1`: `‖D(term_M)‖ ≤ π|n|(πc/2)⁻¹ ‖a(diag(M, 0)) e^{πi⟨diag(M, 0), i(c/2)·1⟩}‖`
+   (steps 1, 2, `mul_exp_neg_le`), summable by `summable_norm_fourier` composed with the injective `M ↦ diag(M, 0)`.
+5. **Holomorphy.** `hasFDerivAt_tsum_of_isPreconnected` on a ball, as for theta series; then `extend_apply` and step 3.
+6. **The form.** Transformation law and boundedness from stage 1(a); the slash identity as in `restrictLeft`.
