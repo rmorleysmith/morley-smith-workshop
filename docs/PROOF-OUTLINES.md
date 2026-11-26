@@ -4406,3 +4406,19 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
    square `−1` and preserves the form (`Siegel/ComplexStructure.lean`).
 7. **`η`.** `η = (0 J₀; d·J₀ 0)`; `η² = d·J₀² = −d`. `η𝕁 = 𝕁η` reads `J₀J = −JᵀJ₀` and `−d·J₀Jᵀ = d·JJ₀`; with `J² = −1`
    the first is `JᵀJ₀J = J₀`, and the second follows from `JJ₀Jᵀ = J₀`.
+
+### S48 stage 12(a). BSD for 11a1 from named inputs (`tau-track/TauTrack/S48/BSD11.lean`, 26 Nov 2026)
+
+1. **Continuations against an entire function.** Let `F` continue `Σ a_n n^{−s}` to `U`, and let `G` be entire with
+   `G = Σ a_n n^{−s}` on `Re s > c`. TauCeti: `a` then has an entire extension `G₀`, equal to the series on its whole
+   half-plane of absolute convergence. `G₀` and `G` are entire and agree on a right half-plane, so `G₀ = G` (identity
+   theorem). `G₀` is a continuation to `ℂ`, and continuations agree on the smaller domain: `F = G` on `U`.
+2. **`L(f, s)` and its series.** TauCeti: for a cusp form of weight `k`, `Σ a_n(f)n^{−s} = w^{−s}·L(f, s)` on
+   `Re s > k/2 + 1`, `w` the width of the cusp; for `Γ₀(11)`, `w = 1`. The coefficients are `newform11`.
+3. **Under modularity.** The coefficient sequences are equal, so by 1 and 2 every continuation of `L(E, s)` equals
+   `L(f, s)` on its domain; in particular at `s = 1`.
+4. **`L(f, 1) ≠ 0`.** `L(f, 1) = 2π∫₀^∞ f(iy)dy > 0` (ours).
+5. **Order of vanishing.** An analytic function has order 0 at a point iff it does not vanish there; the rank is 0.
+6. **The quotient.** Rank 0 gives rank 0 for the points modulo torsion (a quotient), so the regulator is 1
+   (TauCeti). Then `Ω·1·1·5/5² = Ω/5`, and `Ω = 5·L(f, 1)`.
+7. **The leading coefficient.** With order 0 it is `F(1) = L(f, 1)`.
