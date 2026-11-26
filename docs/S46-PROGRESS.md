@@ -28,7 +28,9 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | 0(b) | Sources: the pre-loop check (`S46-PHI-NOTES.md`) plus the gaps the brief lists | done 26 Nov 2026 | see git log |
 | 1(a) | Φ in every degree (Lean): the limit formula, boundedness, the transformation law (`Siegel/SiegelPhiN.lean`) | done 26 Nov 2026 | see git log |
 | 1(b) | Holomorphy of `ΦF`; `ΦF` as a `SiegelModularForm` (`Siegel/SiegelPhiNForm.lean`) | done 26 Nov 2026 | see git log |
-| 1(c) | Linear, multiplicative, `Φ(c) = c`, kernel = cusp forms; agreement with degree two | | |
+| 1(c) | Linear, multiplicative, `Φ(c) = c`; `a_{ΦF}(M) = a_F(diag(M, 0))`; cusp ⇒ `ΦF = 0`; `ΦF = 0` ⇒ cusp given `CornerCompletion` (`Siegel/SiegelPhiNHom.lean`) | done 26 Nov 2026 | see git log |
+| 1(c′) | `CornerCompletion` in every degree (primitive vectors complete to unimodular matrices) | | |
+| 1(d) | Agreement with the degree-two `siegelPhi`; worked example `Φ(thetaE8 2) = thetaE8 1` | | |
 | 2 | Φ on theta series; the cone (Lean) | | |
 | 3 | The Schottky form as a cusp form (Lean, under S44's degree-3 hypothesis); genus of birth | | |
 | 4 | The Fourier dictionary of the split and the pinch; order of `J` in `Z₁₂` | | |
@@ -50,10 +52,14 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | `ΦF` bounded on `Im Z ≥ c·1`; `ΦF(γZ) = det(CZ + D)^k ΦF(Z)` | `norm_phiSum_le`, `phiSum_smul` | same | `[Lean]` |
 | `2|A_ij| ≤ A_ii + A_jj`, `∑|A_ij| ≤ |n| tr A` for positive semidefinite `A`; `⟨M, Y⟩ ≥ c·tr M` | `two_mul_abs_le_of_posSemidef`, `sum_abs_le_of_posSemidef`, `le_rpair_of_posSemidef` | `tau-track/TauTrack/Siegel/SiegelPhiNForm.lean` | `[Lean]` |
 | **`ΦF` is holomorphic; Siegel's Φ in every degree**, `SiegelModularForm (n ⊕ Fin 1) k → SiegelModularForm n k`, with the limit formula | `isHolomorphic_phiSum`, `SiegelModularForm.phi`, `phi_apply`, `tendsto_phi` | same | `[Lean]` |
+| `Φ` linear (`phiₗ`), multiplicative, `Φ(c) = c` | `phi_add`, `phi_smul`, `phi_zero`, `phiₗ`, `phi_mul`, `phi_const` | `tau-track/TauTrack/Siegel/SiegelPhiNHom.lean` | `[Lean]` |
+| **`a_{ΦF}(M) = a_F(diag(M, 0))`** | `coeff_phi` | same | `[Lean]` |
+| Cusp forms are killed by Φ; `ΦF = 0` kills every coefficient with zero corner; **`ker Φ = cusp forms` given `CornerCompletion`** | `phi_eq_zero_of_isCusp`, `coeff_eq_zero_of_phi_eq_zero`, `isCusp_of_phi_eq_zero`, `phi_eq_zero_iff_isCusp` | same | `[Lean]` (conditional on `CornerCompletion n`) |
 
 ## Open problems
 
-- (to be filled as the stages reach them)
+- `CornerCompletion n` (stage 1(c′)): a primitive integral vector is the last column of a unimodular matrix; Mathlib has no such
+  lemma (searched: `LinearAlgebra/FreeModule/`, `PID.lean`; Smith normal form exists). Degree two did it by Bézout.
 
 ## Stage 0(a): library scan (26 Nov 2026)
 
@@ -212,3 +218,30 @@ M₁₁ + M₂₂`, and `∑|M_ij| = 6 ≤ 2·tr M = 8`. At `Im X = 1` (`c = 1`)
 
 **Motif.** Boundary row: Φ is now a map of Siegel modular forms in every degree, the precondition for `ΦJ⁽⁴⁾ = J⁽³⁾`
 (stage 3). Four curves: `Φ(F)` at `E_i = i` is `lim F(diag(i, it))`, the pinch of the second factor of `E_i × E_i`.
+
+## Stage 1(c): Φ is a ring homomorphism; its coefficients; its kernel (26 Nov 2026)
+
+**Definitions.** A *cusp form* (`IsCusp`, `Siegel/CuspForm.lean`) is a form whose Fourier coefficients `a(M)` vanish
+unless `M` is positive definite. A *ring homomorphism of graded rings* sends sums to sums, products to products, `1`
+to `1`, and weight `k` to weight `k`.
+
+**Result** `[Lean]`, `Siegel/SiegelPhiNHom.lean`:
+- `phi_add`, `phi_smul`, `phi_mul`, `phi_const`, `phiₗ`: **Φ is linear and multiplicative, `Φ(c) = c`**. Each proof is
+  one line about limits (`tendsto_phi`): limits of sums and products are sums and products of limits.
+- `coeff_phi`: **`a_{ΦF}(M) = a_F(diag(M, 0))`**, by uniqueness of the Fourier expansion (`coeff_eq_of_hasSum`), the
+  summability coming from `F`'s expansion at the pinch `diag(Z, i)`.
+- `phi_eq_zero_of_isCusp`: cusp forms are killed: `diag(M, 0)` is never positive definite (`eᵀ diag(M, 0) e = 0` for the
+  last basis vector).
+- `isCusp_of_phi_eq_zero`, `phi_eq_zero_iff_isCusp`: **`ker Φ = cusp forms`**, under `CornerCompletion n`: every
+  positive semidefinite, non-definite `M` is carried by some `V ∈ GL(n + 1, ℤ)` to `VᵀMV` with zero corner. Then
+  `a(VᵀMV) = 0` (zero corner, `ΦF = 0`) and `a(VᵀMV) = det(V)^k a(M)` (`coeff_conj`), so `a(M) = 0`.
+  `CornerCompletion` is the statement that a primitive integral vector in the kernel of `M` is the last column of a
+  unimodular matrix; it is proved in degree two by Bézout (`SiegelPhiCusp.lean`) and is stage 1(c′) in general.
+
+**Worked example.** `M = (2 2; 2 2)` (two equal roots `u = v` of `A₁`): positive semidefinite, singular, with kernel
+vector `(1, −1)`. `V = (1 1; 0 −1)` has last column `(1, −1)`, `det V = −1`, and `VᵀMV = (2 0; 0 0)`: zero corner. So for a
+form with `ΦF = 0`, `a(2 2; 2 2) = ±a(2 0; 0 0) = 0`.
+
+**Motif.** Boundary row: the exact sequence `0 → S_k → M_k →Φ M_k` of stage 8 is now Lean in every degree, conditional on
+`CornerCompletion`. Four curves: the coefficients `a(diag(M, 0))` that Φ keeps are those of pairs `(u, 0)`; the cross
+inner products, which carry `Hom`, are exactly what a zero last row forbids.

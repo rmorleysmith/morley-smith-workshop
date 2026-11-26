@@ -3872,3 +3872,14 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
    (steps 1, 2, `mul_exp_neg_le`), summable by `summable_norm_fourier` composed with the injective `M ↦ diag(M, 0)`.
 5. **Holomorphy.** `hasFDerivAt_tsum_of_isPreconnected` on a ball, as for theta series; then `extend_apply` and step 3.
 6. **The form.** Transformation law and boundedness from stage 1(a); the slash identity as in `restrictLeft`.
+
+### S46 stage 1(c). Φ is a ring homomorphism; `a_{ΦF}(M) = a_F(diag(M, 0))`; its kernel (`tau-track/TauTrack/Siegel/SiegelPhiNHom.lean`, 26 Nov 2026)
+
+1. **Algebra.** `(F + G)(pinch) = F(pinch) + G(pinch)` etc. (`coe_add`, `coe_smul`, `coe_mul`, `coe_const`); `Tendsto.add`,
+   `.const_mul`, `.mul`; `tendsto_nhds_unique` with `tendsto_phi`.
+2. **Coefficients.** `coeff_eq_of_hasSum` for `ΦF` with `b(M) = a_F(diag(M, 0))`: non-symmetric `M` give non-symmetric
+   `diag(M, 0)` (`isSymm_of_padZero`); summability at every `W` from `F`'s expansion at `diag(W, i)`, the terms being equal
+   (`term_pinch` with corner 0); the slice at `Z + symOf x` is a value of `ΦF` (`slice_eq`).
+3. **Cusp ⇒ 0.** `diag(M, 0)` is not positive definite (`dotProduct_mulVec_pos` fails at `e_last`).
+4. **0 ⇒ zero-corner coefficients vanish.** Step 2 and `eq_padZero_of_coeff_ne_zero`.
+5. **0 ⇒ cusp, given `CornerCompletion`.** `a(VᵀMV) = det(V)^k a(M)` (`coeff_conj`), `det V = ±1`, step 4.
