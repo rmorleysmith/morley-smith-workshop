@@ -382,7 +382,7 @@ formula with `Ш` of order 1; it is not a proof of it, and at rank `≥ 2` nothi
 squares: `25 = 5²`, `4225 = 65²`). `h(P) = log 1 = 0`. The terms: `φ(0) = log 1 = 0`; `φ(1) = log 2`;
 `φ(2) = log(25/16)`; `φ(21/25) = log(480106/390625)`. So
 `ĥ(P) = 0 + 0/4 + 0.6931/16 + 0.4463/64 + 0.2063/256 + … = 0.04332 + 0.00697 + 0.00081 + … = 0.05111…`.
-Three terms give four digits; seventy give forty.
+Three non-zero terms give four decimal places (`0.05110`); seventy terms give forty.
 
 **Physical analogy.** Doubling on the circle `E(ℝ)⁰` is the Bernoulli shift, the standard chaotic map: it reads off
 the binary digits of the angle. The canonical height is the naive height plus a discounted sum of the observable
