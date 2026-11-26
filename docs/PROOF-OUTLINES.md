@@ -3996,3 +3996,13 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
 4. **`AbCycles ⊆ Hodge`.** `Algebra.adjoin_le` with `subtorusClass_mem` on the generators.
 5. **Axis curves.** `Matrix.J` sends `e_{inl k}` to `e_{inr k}` (evaluation); `ν_k ∧ ν_k = a b a b = a(ba)b = −a a b b = 0`
    (`ι_add_mul_swap`, `ι_sq_zero`); `x y z = z x y` for three vectors (two anticommutations), so even products commute.
+
+### S47 stage 3(b). The minimal class in homology on `E_i^g` (`tau-track/TauTrack/S47/MinimalClassHomology.lean`, 26 Nov 2026)
+
+1. **A commutative subalgebra.** The axis classes commute pairwise (stage 3(a)), so `Algebra.adjoin` of them is
+   `IsMulCommutative` (`Algebra.isMulCommutative_adjoin`); `open scoped IsMulCommutative` makes it a `CommRing`.
+2. **The identity inside.** S46's `pow_sum_eq_factorial_mul_esymm` and `pow_sum_eq_factorial_mul_prod` apply to the
+   axis classes viewed in the subalgebra, which square to zero (`axisClass_mul_self`).
+3. **Back to the exterior algebra.** Apply the algebra homomorphism `(axisAlg g).val` (`map_pow`, `map_sum`, `map_mul`,
+   `map_natCast`).
+4. **Hodge.** `axisAlg ≤ AbCycles ≤ Hodge` (`Algebra.adjoin_mono`, `axisClass_eq_subtorusClass`, `abCycles_le_hodge`).

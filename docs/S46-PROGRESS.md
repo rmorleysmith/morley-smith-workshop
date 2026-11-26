@@ -422,7 +422,8 @@ conjecture for one-cycles** on `A` asks that every integral Hodge class of curve
 - `pow_sum_eq_factorial_mul_esymm`: **for commuting `x_i` with `x_i² = 0`, `(∑ x_i)^m = m!·e_m(x)`** (induction: adding a
   square-zero `y`, `(S + y)^{m+1} = S^{m+1} + (m + 1)S^m y`, and `e_{m+1}(s ∪ {a}) = e_{m+1}(s) + x_a e_m(s)`).
 - `pow_sum_eq_factorial_mul_prod`: `(∑ x_i)^g = g!·∏ x_i`.
-- On `E₁ × ⋯ × E_g` with the product polarisation, `θ = ∑ ω_i`, `ω_i = pr_i^*[pt]`, `ω_i² = 0` `[hand]`, so
+- On `E₁ × ⋯ × E_g` with the product polarisation, `θ = ∑ ω_i`, `ω_i = pr_i^*[pt]`, `ω_i² = 0` `[hand]` (in homology form
+  `[Lean]` since S47 stage 3(b): `sum_axisClass_pow_pred`, with the axis curves as explicit subtorus classes), so
   **`γ_θ = e_{g−1}(ω) = ∑_i ∏_{j≠i} ω_j`, the sum of the `g` axis curves `0 × ⋯ × E_i × ⋯ × 0`**: effective.
 - In S43's coordinates on `E_i × E_i` (`H₂ = Λ²ℤ⁴`, `e₁, e₃` in the first factor, `e₂, e₄` in the second): **`θ = [E × 0] +
   [0 × E]`** (`thetaEiEi_eq`), so for `g = 2` the minimal class is the sum of the two block curves; **`[Δ] = θ + (e₁₄ + e₂₃)`**
