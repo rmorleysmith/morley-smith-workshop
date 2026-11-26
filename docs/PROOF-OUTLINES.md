@@ -3975,3 +3975,14 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
 5. **Birth.** `Φ(Θ_A − Θ_B) = ΦΘ_A − ΦΘ_B` (`map_sub` of `phiₗ`) `= Θ_A − Θ_B` one degree down; cusp iff `Φ = 0` iff equal
    (`sub_eq_zero`). Agreement in degree `m + 1` gives agreement in `m` (`congrArg phi`); induction on `m ≤ m'`
    (`Nat.le.rec`).
+
+### S47 stage 2. Hodge classes on a complex torus as fixed points of the Deligne circle (`tau-track/TauTrack/S47/DeligneCircle.lean`, 26 Nov 2026)
+
+1. **Subalgebra.** `{x | ∀θ, map(h θ) x = x}`: closed under `+`, `·` and scalars because each `ExteriorAlgebra.map` is an
+   algebra homomorphism (`map_add`, `map_mul`, `AlgHom.commutes`).
+2. **A complex line.** `map(h θ)(ι u · ι Ju) = ι(cu + sJu) · ι(cJu − su)` (`map_apply_ι`, `J² = −1`); expand
+   (`add_mul`, `mul_sub`, `smul_mul_smul_comm`), use `ι u · ι u = 0`, `ι Ju · ι Ju = 0` (`ι_sq_zero`) and
+   `ι Ju · ι u = −ι u · ι Ju` (`ι_add_mul_swap`), and `c² + s² = 1`.
+3. **A subtorus.** A list product of plane classes (`Subalgebra.list_prod_mem`).
+4. **Four curves.** `J = Matrix.J (Fin 2) ℝ` (`J_squared`); `Je₁ = e₃`, `Je₂ = e₄`, `Je₄ = −e₂` by evaluation; each curve is
+   `u ∧ Ju` for `u = e₁, e₂, e₁ + e₂, e₁ + e₄`.
