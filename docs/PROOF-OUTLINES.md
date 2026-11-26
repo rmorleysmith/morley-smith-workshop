@@ -4015,3 +4015,25 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
 3. **Divisor algebra.** `Algebra.adjoin_le` on generators already in the Hodge subalgebra.
 4. **The product polarisation.** `J e_{inl k} = −x_{inr k}`, `J e_{inr k} = x_{inl k}` by evaluating `Matrix.J`; termwise
    `ring` for both identities.
+
+### S47 stage 5(b). The Weil classes are Hodge on their whole family (`tau-track/TauTrack/S47/WeilFamily.lean`, 26 Nov 2026)
+
+1. **Trace kills the determinant.**
+   - `det((1 + tR)A) = det(1 + tR)·det A`.
+   - `det(1 + tR)` is the polynomial `det(1 + X·R)` at `t` (`RingHom.map_det` with `evalRingHom`).
+   - Mathlib's `derivative_det_one_add_X_smul` gives its derivative at `0` as `tr R`; then `Polynomial.hasDerivAt`.
+2. **The trace of a member.**
+   - `J₀ = diag(i^p, (−i)^q)` squares to `−1` (`diagonal_mul_diagonal`).
+   - `tr(PJ₀P⁻¹) = tr(P⁻¹PJ₀) = tr J₀ = i(p − q)` (`trace_mul_comm`, `nonsing_inv_mul`).
+   - This is zero iff `p = q`, since `i ≠ 0`.
+3. **The circle's determinant.**
+   - `P(c + sJ₀)P⁻¹ = c + s·PJ₀P⁻¹` (`mul_nonsing_inv`), so `det_conj` reduces to `J₀`.
+   - There `c + sJ₀` is diagonal with entries `c ± is = e^{±iθ}` (`exp_mul_I`, `ofReal_cos`, `ofReal_sin`).
+   - So the determinant is `(e^{iθ})^p(e^{−iθ})^q = e^{i(p−q)θ}` (`exp_natCast_mul`, `exp_add`).
+4. **Determinant one for all `θ` iff `p = q`.** If `p ≠ q`, take `θ = π/(p − q)`: the determinant is `e^{iπ} = −1`
+   (`field_simp`, `exp_pi_mul_I`).
+5. **The Weil form.**
+   - `ω(gv) = det g · ω(v)` (`Basis.det_comp`, `det_toLin'`).
+   - Stage 2's `deligneCircle` of the underlying real map is the matrix `cos θ + sin θ·J` (`Complex.real_smul`).
+   - So `ω` is fixed iff `det h(θ) = 1`: evaluate at the standard basis for ⇒ (`Basis.det_self`).
+   - The real and imaginary parts follow by `Complex.ext_iff`.

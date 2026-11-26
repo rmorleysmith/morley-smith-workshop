@@ -31,7 +31,7 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 | 3(b) | The minimal class in homology: **`γ^{g−1} = (g−1)!·[Θ]`** for the axis-curve sum `γ`, `γ^g = g!·[E^g]`, all `e_m(ν)` Hodge (`S47/MinimalClassHomology.lean`); closes S46's `[hand]` identification | done 26 Nov 2026 | see git log |
 | 4 | Divisors: in degree 2 circle-invariance = the Riemann condition `E(Jx, Jy) = E(x, y)`; the divisor (Lefschetz) algebra; the product polarisation of `E_i^g` (`S47/Divisors.lean`); ledger entries L1, L2 | done 26 Nov 2026 | see git log |
 | 5(a) | Lefschetz group against Hodge group on nine test-beds, exact (`scripts/numerics/lefschetz_hodge.py`): divisor algebra = Lefschetz invariants everywhere; **on these test-beds the exceptional classes are the Weil classes**, 2 in `H⁴` of the Weil fourfold and 2 in `H⁶` of the Weil sixfold; ledger L3 | done 26 Nov 2026 | see git log |
-| 5(b) | Lean: the Weil classes are Hodge on their whole family | | |
+| 5(b) | Lean: **a `K`-linear map of `K`-trace zero kills the `K`-determinant**; every member of the family has `K`-trace `i(p − q)`; **the Weil classes are fixed by stage 2's Deligne circle on every member iff the signature is `(p, p)`** (`S47/WeilFamily.lean`) | done 26 Nov 2026 | see git log |
 | 6 | Degenerations of cycles | | |
 | 7 | Torsion, isogenies and Tamagawa numbers | | |
 | 8 | The frontier atlas | | |
@@ -42,6 +42,7 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **A `K`-linear map of `K`-trace zero kills the `K`-determinant** (`d/dt det((1 + tR)A)|₀ = tr R·det A`); the family `PJ₀P⁻¹` of signature `(p, q)`: complex structures, `K`-trace `i(p − q)`, in `su(H)` iff `p = q`; `det_K(cos θ + sin θ·J) = e^{iθ(p−q)}`; **the Weil classes `Re ω`, `Im ω` are fixed by the Deligne circle of every member iff `p = q`** | `det_one_add_smul_eq_eval`, `hasDerivAt_det_one_add_smul_mul`, `hasDerivAt_det_of_trace_eq_zero`, `sigEigen`, `J0`, `J0_mul_J0`, `trace_J0`, `Jfam`, `Jfam_mul_Jfam`, `trace_Jfam`, `trace_Jfam_eq_zero_iff`, `circleMat`, `exp_mul_I_ofReal`, `exp_neg_mul_I_ofReal`, `det_circleMat_J0`, `det_circleMat_Jfam`, `det_circleMat_Jfam_eq_exp`, `det_circle_eq_one_iff`, `weilForm`, `weilForm_mulVec`, `Jreal`, `Jreal_Jreal`, `deligneCircle_Jreal`, `weilForm_circle_iff`, `weilClasses_circle_iff` | `tau-track/TauTrack/S47/WeilFamily.lean` | `[Lean]` |
 | **Hodge against Lefschetz, nine test-beds**: divisor algebra = `𝔩`-invariants in every degree; exceptional classes only on the Weil fourfold `(2,2)` (`H⁴`) and sixfold `(3,3)` (`H⁶`), spanned with `γ^{n/2}` by `Re w`, `Im w`; `J ∈ su(H)` iff `p = q` | `run` (asserts A–F) | `scripts/numerics/lefschetz_hodge.py` | `[script]` |
 | **In degree 2, circle-invariance ⇔ `E(Jx, Jy) = E(x, y)`** (the Riemann condition); the divisor (Lefschetz) algebra `⊆` Hodge; the product polarisation of `E_i^g` is of Riemann type, positive, circle-invariant | `IsRiemannType`, `isRiemannType_iff_circle`, `degTwo`, `divisorAlg`, `divisorAlg_le_hodge`, `stdForm`, `Jg_apply_inl`, `Jg_apply_inr`, `isRiemannType_stdForm`, `stdForm_self_J`, `stdForm_circle` | `tau-track/TauTrack/S47/Divisors.lean` | `[Lean]` |
 | The axis classes generate a commutative subalgebra; **`γ^m = m!·e_m(ν)`**, **`γ^{g−1} = (g−1)!·[Θ]`** (the theta divisor of `E_i^g` as the divided Pontryagin power of the curve class), `γ^g = g!·ν₀⋯ν_{g−1}`; every `e_m(ν)` is Hodge | `axisAlg`, `axisAlg_isMulCommutative`, `axisClass'`, `axisClass'_sq`, `esymmClass`, `sum_axisClass_pow`, `sum_axisClass_pow_pred`, `sum_axisClass_pow_top`, `axisAlg_le_hodge`, `esymmClass_mem` | `tau-track/TauTrack/S47/MinimalClassHomology.lean` | `[Lean]` |
@@ -115,9 +116,10 @@ have to supply.
     - The non-split sixfold `H = diag(1, 1, 3, −1, −1, −1)` (`det −3`, not a norm class) is open in the refereed
       literature (Mostaed, arXiv:2603.20268), and claimed in an unrefereed, primarily AI-generated Hexagon item
       (2610.00477). See `docs/S47-SOURCES.md`, item 2.
-    - Or a way to spread the CM-point expression across the family. That needs the Hodge side as a theorem (stage
-      5(b), the Weil classes Hodge on every member) and an algebraic side the framework does not have (a relative cycle,
-      the variational Hodge conjecture for this family).
+    - Or a way to spread the CM-point expression across the family. The Hodge side is now a theorem: the Weil classes
+      are fixed by the circle of every member iff `p = q` (stage 5(b), `weilClasses_circle_iff`). The algebraic side is
+      what the framework does not have: a relative cycle over the family, i.e. the variational Hodge conjecture for
+      this family.
 
 ## Leads
 
@@ -457,6 +459,51 @@ and prove more in §5.2: for `g ≤ 3`, `Hdg = L` and every power has its Hodge 
 **Motif and four curves.** At the CM point the four curves give everything: the exceptional classes become products of
 four-curve classes. Along the family they cannot stay products of divisors. The one-dimensional centre of `U(H)` is the
 whole difference. Ledger L3 records the wall.
+
+## Stage 5(b): the Weil classes are Hodge on their whole family (26 Nov 2026)
+
+**Definitions.**
+- `K ⊗ ℝ = ℂ`, so `V = H₁(A, ℝ)` of a variety of Weil type is `ℂ^n` through the `K`-action, and every complex structure
+  of the family is `ℂ`-linear (it commutes with `M`).
+- In a `K`-basis the base complex structure of signature `(p, q)` is `J₀ = diag(i, …, i, −i, …, −i)`. The family is the
+  set of conjugates `PJ₀P⁻¹`, `P` invertible and `K`-linear.
+  - This conjugacy class contains the Weil family proper (members that also preserve the polarisation and are positive).
+  - Everything below holds on the whole class.
+- The **Weil form** is the `K`-determinant `ω = det_K`, complex-valued. Its real and imaginary parts are the two Weil
+  classes, real alternating `n`-forms on `V`.
+- *Hodge* is stage 2's definition: fixed by the Deligne circle `h(θ) = cos θ + sin θ·J` for every `θ` (on forms, as for
+  the Riemann forms of stage 4).
+
+**Result** `[Lean]`, `tau-track/TauTrack/S47/WeilFamily.lean`:
+- `hasDerivAt_det_one_add_smul_mul`: **`d/dt det((1 + tR)A)|_{t=0} = tr R · det A`**. So `hasDerivAt_det_of_trace_eq_zero`:
+  **a `K`-linear map of `K`-trace zero kills the `K`-determinant.**
+  - `su(H)` kills `ω`.
+  - The centre, `R = i·1` with trace `ni`, moves it at rate `ni`: stage 5(a)'s `D_M w = n i w`.
+- `trace_Jfam`, `trace_Jfam_eq_zero_iff`: **every member has `K`-trace `i(p − q)`, so the family lies in `su(H)` iff
+  `p = q`.** The real `tr(MJ) = −2(p − q)` of S43 and 5(a) is the same number.
+- `det_circleMat_Jfam_eq_exp`: **`det_K(cos θ + sin θ·J) = e^{iθ(p−q)}` on every member.**
+- `weilForm_circle_iff`, `weilClasses_circle_iff`: **the Weil classes are fixed by the Deligne circle of every member
+  iff `p = q`.**
+  - The statement uses stage 2's `deligneCircle` on the underlying real map (`deligneCircle_Jreal`).
+  - `Jreal_Jreal` gives stage 2's hypothesis `J² = −1`.
+- Axioms: `propext`, `Classical.choice`, `Quot.sound` only.
+
+**What it means.**
+- The Hodge side of the variational picture for this family is a theorem: the Weil classes are Hodge at every point, not
+  just at the CM point `E_i^n`.
+- The same computation shows why the signature matters. The circle's determinant is `e^{iθ(p−q)}`: the "baryon number"
+  of `PHYSICS-LINKS.md` A1 is `p − q`, and it vanishes exactly in signature `(p, p)`.
+- What remains for the Hodge conjecture on this family is the algebraic side (ledger L3).
+
+**Worked example.**
+- `(p, q) = (2, 2)`, `P = 1`: `J₀ = diag(i, i, −i, −i)`, `h(θ) = diag(e^{iθ}, e^{iθ}, e^{−iθ}, e^{−iθ})`, determinant
+  `e^{2iθ}e^{−2iθ} = 1`.
+- So `ω(h(θ)v) = ω(v)`, and `Re ω`, `Im ω` are fixed: S43's Weil classes at `E_i⁴`.
+- `(p, q) = (3, 1)`: the determinant is `e^{2iθ}`. At `θ = π/2` it is `−1`, and `ω` changes sign: not Hodge (the
+  Weil-type fourfold of 5(a)).
+
+**Motif and four curves.** At `P = 1` (the CM point) S43 wrote the Weil class out in four-curve classes. Here the
+circle-invariance is carried along the whole conjugacy class by `det_conj`: the determinant does not see `P`.
 
 ## Stage 0(b): sources (26 Nov 2026)
 

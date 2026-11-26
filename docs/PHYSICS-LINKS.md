@@ -33,6 +33,10 @@ The physics column is an analogy unless it says otherwise.
     - the centre of the Lefschetz group is baryon number;
     - the signature condition `p = q` (equivalently `J ∈ su(H)`, `tr(MJ) = −2(p − q) = 0`) says the Hodge circle carries
       no baryon number.
+- **In Lean** (S47 stage 5(b), `WeilFamily.lean`):
+  - the Deligne circle of every member has `K`-determinant `e^{iθ(p−q)}`, so the circle's "baryon number" is `p − q`;
+  - a map of `K`-trace zero kills the determinant (`hasDerivAt_det_of_trace_eq_zero`);
+  - the Weil classes are fixed iff `p = q` (`weilClasses_circle_iff`).
 - **Caveat on the match.** The match is at the level of complexified invariant theory. The real forms differ: `SU(p, q)`
   is non-compact, and colour `SU(3)` is compact.
 - **Later.**
