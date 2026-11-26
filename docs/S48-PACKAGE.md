@@ -230,6 +230,11 @@ Full text: CS1–CS3 in `docs/S48-PLAN.md` §6 (CS1 revised in `docs/S48-PROGRES
   the input "`Ω` is the real period of `Λ_f`" and proves `Ω = 5·L(f, 1)` in Lean. (b) The input `rank` is the
   order-of-vanishing half, which is acceptable for an input about `E(ℚ)`; S51 stage 4 aims to prove it. (c)
   `PoincareFormula` is not tied to the point `Z`; `poincare_span_le` should be read only at Jacobians (S51 stage 15).
+- **Fixed in S51 stage 4(b), 26 Nov 2026.** `TauTrack/S51/ManinInput.lean`: the Manin input is now
+  `maninLattice`, "the real period of `E` is the real period of the lattice `2πi·Λ_f`", and `Ω = 5·L(f, 1)` is a
+  theorem (`realPeriod_eq_five_mul_Lf_one`: the real period of `2πi·Λ_f` is `10πκ`, and `L(f, 1) = 2πκ`). Cite
+  `birchSwinnertonDyer_11a1_of_lattice` (inputs `ManinBSDInputs11`) in place of `birchSwinnertonDyer_11a1`. The
+  rank stays an input; an exact 2-descent checks it (`scripts/numerics/descent_11a.py`, S51 stage 4(a)).
 
 ## 11. Verification
 

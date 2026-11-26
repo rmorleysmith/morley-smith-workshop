@@ -31,7 +31,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 2 | R0: canonical heights, regulators, `Ω` and `L^{(r)}(1)/r!` to 25 digits and more; the two sides of the formula agree to `10⁻³⁷` at all four rungs; root numbers from the functional equation, `w = a_N = (−1)^r`; each basis saturated, with the least height of a non-zero point (`rank_ladder_heights.py`) | done 26 Nov 2026 | see git log |
 | 3 | T0: `ρ = 2, 3, 3, 3, 4` for 11a1 × 37a1, 11a1 × 11a1, 11a3 × 11a1, `E_i × E_i` over `ℚ` and over `ℚ(i)`, each by explicit curves (Gram determinants `−1, 2, 10, 2, −4`) and by Frobenius at two primes; the 5-isogeny by Vélu; the means of `a_p a′_p/p` below `10⁵` are `−0.006, 0.991, 0.998, 2.001` against `0, 1, 1, 2` (`poles_count_cycles.py`) | done 26 Nov 2026 | see git log |
 | 4(a) | R1 by script: a complete 2-descent for 11a3 (`descent_11a.py`, exact). Classes unramified outside 2: 8 (TauCeti's bound: rank `≤ 2`); of square norm: 2 (rank `≤ 1`); in the image of `E(ℚ₂)`: 1. **The 2-Selmer group is trivial: rank 0 and `Ш[2] = 0`** for 11a3, and for 11a1 by the 5-isogeny. Decision: the Lean route needs the image of `E(ℚ₂)`, which no library has; **CS-R1 recorded as open**, with the one missing local statement | done 26 Nov 2026 | see git log |
-| 4(b) | **F2** (`docs/S51-INPUTS.md`): restate `BSDInputs11.maninConstant` as Manin's statement about `Λ_f`, and prove `Ω = 5·L(f, 1)` in Lean from S36 | | |
+| 4(b) | **F2 fixed** `[Lean]` (`TauTrack/S51/ManinInput.lean`): the Manin input is `maninLattice`, "the real period of `E` is the real period of `2πi·Λ_f`"; the real period of `2πi·Λ_f` is `10πκ` and `L(f, 1) = 2πκ`, so **`Ω = 5·L(f, 1)` is a theorem**; `birchSwinnertonDyer_11a1_of_lattice` from `ManinBSDInputs11` | done 26 Nov 2026 | see git log |
 | 4(c) | Read TauCeti's `sha`; regrade inputs 8 and 9; BSD for 11a1 with its inputs restated (rank stays an input, F3) | | |
 | 5 | T1: `ρ(E × E′) = 2 + rank Hom(E, E′)`, over `ℤ`, from S43's `integralHodgeConjectureFor_EiEi` | | |
 | 6 | E2, E3: `Δ(z)/Δ(Nz)` and `(η(z)/η(pz))^{r_p}` on `Γ₀`, from TauCeti's eta-quotient criterion | | |
@@ -68,6 +68,9 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 ## Components (filled as they are proved)
 
+- **The Manin input in lattice form** (stage 4(b), `[Lean]`, `TauTrack/S51/ManinInput.lean`): `omegaLattice11`,
+  `IsRealPeriod` (with `unique`), `isRealPeriod_omegaLattice11` (`10πκ`), `Lf_one_eq` (`L(f, 1) = 2πκ`),
+  `realPeriod_eq_five_mul_Lf_one`, `ManinBSDInputs11`, `birchSwinnertonDyer_11a1_of_lattice`. For stage 4(c), 7, 16.
 - **2-descent, exactly** (stage 4(a), `[script]`, `descent_11a.py`): arithmetic in `ℤ[β]`; quadratic characters at
   primes of degree 1; squares in `ℚ₂(β)` modulo `β⁷`; the image of `E(ℚ₂)`. For stage 9 (37a1 on the same pattern).
 - **Cycles on products** (stage 3, `[script]`, `poles_count_cycles.py`): `velu` (quotient by a cyclic subgroup of
@@ -192,12 +195,16 @@ scope (with the reason). No row stays blank.
 | Scan: TauCeti's Fricke functional equation at level `N` | `w = −1 ⇒ L(f, 1) = 0` is a corollary at every level; S36's `ElevenFunctionalEquation` is an instance | later stage | 11 |
 | Scan: the descent bound needs `v(disc f) ≤ 1` | it fails at 11 for 11a1, and at 2 for every curve with good reduction at 2 (all four rungs); local images at bad primes are needed | construction sheet | CS-R1, 4, 9 |
 | Scan: no Néron–Severi group or Picard number in any library | T0–T2 rest on our own classes (S43, S47 `endoGraph`, S48 stage 10) | later stage | 3, 5 |
-| 0(c) F2: `maninConstant` is the leading half of the conclusion | restate as Manin's statement on `Λ_f`; prove `Ω = 5·L(f, 1)` from S36; the S48 account of "four inputs" is corrected | later stage | 4 |
+| 0(c) F2: `maninConstant` is the leading half of the conclusion | restate as Manin's statement on `Λ_f`; prove `Ω = 5·L(f, 1)` from S36; the S48 account of "four inputs" is corrected | pursued: fixed (`ManinInput.lean`; `docs/S48-PACKAGE.md` §10) | stage 4(b) |
 | 0(c) F3: `rank` is the order half | acceptable for an input about `E(ℚ)`; removed if the descent goes through | later stage | 4 |
 | 0(c) F1: `PoincareFormula` not tied to `Z` | tie to the Jacobian locus or restate; the integral minimal class off that locus is claimed non-algebraic (Engel–de Gaay Fortman–Schreieder, claimed) | later stage | 15 |
 | 0(c) F4: S43's `Alg` is abstract | wording in every summary: the cycle side is a script fact | later stage | 16 |
 | 0(c): missing witnesses (Künneth model, `NoCuspForms` in degree 1, `PoincareFormula g ⊥` false) | add the lemmas | later stage | 15 |
 | 0(c): TauCeti's `sha` must be the classical group | read its definition before using the `sha` input again | later stage | 4 |
+| Stage 4(b): the 5 in `Ω = 5·L(f, 1)` is the index of the path `0 → i∞` among closed paths | at a prime level `p` and rank 0, `L(E, 1)/Ω` has denominator dividing `n_p` for the same reason (Manin–Drinfeld); the exact values by modular symbols | later stage | 7 |
+| Stage 4(b): the input compares one real number with a lattice | the full statement is an equality of lattices; it needs the period lattice of a Weierstrass curve | out of scope: no library has that lattice (TauCeti has `realPeriod` only), and at 11a1, with one real component, the real period is all the formula uses | — |
+| Stage 4(b): with two real components `Ω` is twice the least positive real period | the lattice form of the Manin input at 37a1, 389a1, 5077a1 (`Δ > 0`) needs the factor 2 (stage 2: `Ω = 2π/AGM` over both components) | later stage (if a Manin input is stated at 37) | 11 |
+| Stage 4(b): the new input is equivalent, given the proved lemmas, to the old equation | any true sufficient input about one real number is; the cold review should judge whether the statement is now Manin's | later stage | 15 |
 | Stage 4(a): `Sel₂ = 1` for 11a3 | `Ш[2] = 0` for 11a3 and, the isogeny having odd degree, for 11a1: the 2-part of the `sha` input of S48 is checked by an exact script | pursued (recorded in `docs/S51-INPUTS.md`, input 9) | stage 4(a); 4(c) |
 | Stage 4(a): the three levels 8, 2, 1 | TauCeti's bound uses the first level only; the norm condition is in its definition of `Sel₂` but not in its count. A count of the norm kernel of `A(S, 2)` would give rank `≤ 1` in Lean for 11a3 with no local analysis | out of scope: rank `≤ 1` does not remove the `rank` input, and it needs the `S ≠ ∅` count and the field of discriminant `−44` for no gain here; recorded in CS-R1 as the first half of the Lean route | CS-R1 |
 | Stage 4(a): the local statement at 2 is the one missing piece | the same for 37a1, 389a1, 5077a1 (all have good reduction at 2, so `2 ∈ S`); for the totally real cubic fields (37a1: discriminant 148) the real places help as well | later stage (script for 37a1 on the same pattern; then the sheet for stage 9) | 9 |
@@ -574,4 +581,55 @@ independently of `L(E, 1) ≠ 0`. Twin on the cycle ladder: stage 3's upper boun
 information at two primes cut the rank of `Hom`; here local information at one prime cuts the rank of `Ext¹`. The
 eta quotient: 11a3 is `X₁(11)`, the curve whose rational 5-torsion is the kernel of stage 3's isogeny; its points
 of order 5 have trivial class, so the cuspidal group is invisible to the 2-descent. Landscape: level 11.
+
+## Stage 4(b) (F2): the Manin input as a statement about the period lattice (26 Nov 2026)
+
+`tau-track/TauTrack/S51/ManinInput.lean`, `[Lean]`, standard axioms only; `lake build` passes. Named inputs: one,
+restated (`docs/S51-INPUTS.md`, 7′). Outline: `docs/PROOF-OUTLINES.md`, "S51 stage 4(b)".
+
+**Objects.**
+- The modular curve `X₀(11)` and on it the differential `f(z)dz`, `f = η(z)²η(11z)²`.
+- `Λ_f`, the **period lattice** of `f(z)dz`: its integrals over closed paths on `X₀(11)` (S36's `periodLattice11`,
+  equal to `ℤ·5I₀ ⊕ ℤ·w`).
+- `I₀ = ∫₀^{i∞} f(z)dz = iκ`, `κ > 0`: the integral along the path between the two cusps. That path is not closed.
+- `E` (11a1) with its Néron differential `ω`, and `Ω`, the real period: the integral of `|ω|` over `E(ℝ)`.
+- The **real period of a lattice** `Λ ⊂ ℂ` (`IsRealPeriod`): the positive number `t ∈ Λ` such that every real point
+  of `Λ` is an integer multiple of `t`.
+
+**Morphisms.**
+- The modular parametrisation `φ : X₀(11) → E` (here an isomorphism). The **Manin constant** `c` is defined by
+  `φ*ω = c·2πi·f(z)dz`; "Manin constant 1" says `c = ±1`, so the period lattice of `E` is `2πi·Λ_f`.
+- Multiplication by `2πi`, from `Λ_f` to the lattice `2πi·Λ_f` (`omegaLattice11`): it exchanges the real and the
+  imaginary axis.
+
+**Result** `[Lean]`.
+1. `isRealPeriod_omegaLattice11`: **the real period of `2πi·Λ_f` is `10πκ`.** The real points of `2πi·Λ_f` are
+   `2πi` times the imaginary points of `Λ_f`, which are `ℤ·5I₀` (S36).
+2. `Lf_one_eq`: **`L(f, 1) = 2πκ`**.
+3. `realPeriod_eq_five_mul_Lf_one`: if `Ω` is the real period of `2πi·Λ_f`, then **`Ω = 5·L(f, 1)`**.
+4. `ManinBSDInputs11`: the four inputs with `maninLattice : IsRealPeriod omegaLattice11 Ω_E` in place of the
+   equation; `ManinBSDInputs11.toBSDInputs11`; **`birchSwinnertonDyer_11a1_of_lattice`**.
+5. `isRealPeriod_omegaLattice11_iff`: the input holds for `t` exactly when `t = 10πκ`.
+
+**What changed, and what did not.** Before, the input was `Ω = 5·L(f, 1)`: the leading-coefficient clause of the
+conclusion, under another name. Now the input compares the period of the curve with a period of the modular form,
+and the `L`-value and the 5 are proved. Given those proofs the two inputs are equivalent, as they must be: each is
+one true equation about `Ω`. The input is weaker than the equality of the two lattices, which no library can
+state. The rank is still an input (F3), checked by the descent of stage 4(a). Nothing here proves an input.
+
+**Worked example: the numbers.** `L(f, 1) = 0.2538418609` (stage 2), so `κ = L(f, 1)/2π = 0.0404002` and
+`10πκ = 1.2692093`, which is `Ω` of 11a1 (stage 2, to `2·10⁻³⁷`). The lattice `2πi·Λ_f` is generated by `10πκ` and
+`5πκ + 2πi·Re w`: one real generator `Ω` and one generator over the midpoint `Ω/2`, the shape of the period
+lattice of a curve whose real points form one circle (`Δ < 0`). The path from `0` to `i∞` gives `2πi·I₀ = −2πκ`,
+one fifth of `−Ω`: five trips from `0` to `i∞` close up.
+
+**Physical analogy.** A winding number. The path from one cusp to the other closes only after five trips, and
+`L(f, 1)` is the period of one trip: the value at the centre is a fifth of a full period. An analogy for the
+mechanism; the statement is the theorem.
+
+**Ladder line.** Rung 0 of the point ladder: the leading coefficient `1/5`, now with the 5 proved from the
+modular symbols. Twin on the cycle ladder: stage 3's determinant `10 = 2·5` for the graph of the 5-isogeny. The
+eta quotient: the 5 is the order of the class of `(0) − (∞)`, the divisor `5(0) − 5(∞)` of stage 1's function; the
+path between the cusps is a fifth of a closed path because five times that divisor is the divisor of a function.
+Landscape: the level-11 form.
 

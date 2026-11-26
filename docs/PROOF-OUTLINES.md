@@ -4559,3 +4559,12 @@ The classical descent, with every computation asserted by the script. Not Lean (
 6. **11a1.** An isogeny of degree 5 with its dual gives maps both ways whose composites are multiplication by 5:
    equal ranks, and isomorphic 2-parts of `Ш`.
 
+### S51 stage 4(b). `Ω = 5·L(f, 1)` from the lattice form of the Manin input (`tau-track/TauTrack/S51/ManinInput.lean`, 26 Nov 2026)
+
+1. **Real points.** `2πi·l` is real iff `l` is imaginary (`Im(2πi·l) = 2π·Re l`).
+2. **The imaginary points of `Λ_f`** are `ℤ·5I₀` (S36, `exists_eq_of_mem_of_re_eq_zero`), and `I₀ = iκ` with
+   `κ > 0`. So the real points of `2πi·Λ_f` are `ℤ·(2πi·5iκ) = ℤ·10πκ`, and `10πκ = 2πi·(−5I₀)` is one of them.
+3. **Uniqueness.** Two real periods `s, t` of one lattice are positive integer multiples of each other, so equal.
+4. **The central value.** S36: `I₀ = L(f, 1)/(−2πi)`; with `I₀ = iκ` this is `L(f, 1) = 2πκ`.
+5. **Together.** A real period `Ω` of `2πi·Λ_f` is `10πκ = 5·(2πκ) = 5·L(f, 1)`.
+
