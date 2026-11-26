@@ -82,14 +82,15 @@ the `a(M′ ⊕ 0)`: the terms with `M_{gg} > 0` carry `e^{−π M_{gg} t} → 0
 degenerates to the nodal cubic (the Tate curve at `q = 0`, S45 stage 5(a)) and `A′ × E` to a semi-abelian variety
 (`A′` extended by the multiplicative group `𝔾_m`) `[memory]`. The Satake compactification
 `A_g^* = A_g ⊔ A_{g−1} ⊔ ⋯ ⊔ A₀` remembers only `A′` at that boundary point, and Φ is the restriction of a modular form
-to the boundary stratum `A_{g−1}` `[memory]`. For curves: a non-separating node pinches a handle, the Jacobian
+to the boundary stratum `A_{g−1}` `[source, P]` (van der Geer, §11; Ghitza–Mullane, arXiv:1403.2451). For curves: a non-separating node pinches a handle, the Jacobian
 degenerates to an extension of the Jacobian of the normalisation (genus `g − 1`) by `𝔾_m`, and Φ sees the
 normalisation's Jacobian `[memory]`.
 
 **Properties.** Linear and multiplicative (a homomorphism of graded rings), `Φ(1) = 1` `[Lean, degree two]`; kernel
 = cusp forms (forms vanishing on the whole boundary) `[Lean, degree two]`; `ΦΘ_L^{(g)} = Θ_L^{(g−1)}`: the tuples
-whose last vector is non-zero die `[Lean, degree two]`; `ΦE_k^{(g)} = E_k^{(g−1)}` for Siegel Eisenstein series;
-surjective in large even weight, where Klingen's Eisenstein series lift cusp forms back up `[memory]`; with Hecke
+whose last vector is non-zero die `[Lean, degree two]`; `ΦE_k^{(g)} = E_k^{(g−1)}` for Siegel Eisenstein series `[memory]`;
+surjective for even `k ≥ g + 2` (Weissauer 1986; van der Geer proves `k > 2g`), where Klingen's Eisenstein series lift
+cusp forms back up `[source, P]`; with Hecke
 operators, `Φ(T(p)F) = (1 + p^{k−2})T_p(ΦF)` `[Lean, degree two: HeckePhi.lean]`.
 
 **How it is used.** To define cusp forms; for induction on the degree (dimension formulas; Igusa's structure of
@@ -115,3 +116,61 @@ same division: `Θ⁽²⁾(diag(τ, τ′)) = Θ(τ)Θ(τ′)` sees the blocks, 
 (`ThetaCoupled.lean`), and Φ keeps the pairs with `v = 0`. In degree 4, `E_i⁴ = i·1₄` lies where `J = 0`
 (`ProductPrinciple.lean`), and its minimal class `θ³/3!` is the sum of the four axis curves, effective, as the
 Matsusaka–Ran criterion requires of a product of Jacobians.
+
+## Sources checked 26 Nov 2026 (before the loop; S46 stage 0 starts here)
+
+A source-check agent read these; `[source, P]` = the paper itself (abstract, introduction or theorem), `[source, S]`
+= a secondary account. Five corrections to the first draft of the brief are marked **Correction**.
+
+1. **Φ.** van der Geer, *Siegel modular forms and their applications*, in *The 1-2-3 of Modular Forms* (2008),
+   arXiv:math/0605346 `[source, P]`: Def. 5.1 (Φ), Def. 5.2 (cusp forms = `ker Φ`); Thm 5.4 (Klingen's `E_{g,r,k}(f)`
+   converges for even `k > g + r + 1`, and `Φ^{g−r}E_{g,r,k}(f) = f`; Braun 1938 for `r = 0`); Cor. 5.5 (Φ surjective for
+   even `k > 2g`); §11 (`A_g^* = ⊔_{i ≤ g} A_i`; Baily–Borel). **Correction:** the best surjectivity bound is Weissauer,
+   *Stabile Modulformen und Eisensteinreihen*, LNM 1219 (1986), p. 87: even `k ≥ g + 2` `[source, S]` (quoted in
+   Ghitza–Mullane, arXiv:1403.2451, who also identify Φ with restriction of sections of `ω^k` to `A_{g−1}`,
+   `[source, P]`); for odd `k`, Φ can fail to be onto. `ΦE_k^{(g)} = E_k^{(g−1)}` was not found stated `[memory]`.
+   Textbook: Freitag, *Siegelsche Modulfunktionen*, Grundlehren 254 (1983).
+2. **The Schottky form.** van der Geer §15 `[source, P]`: `θ_{E₈⊕E₈} − θ_{D₁₆⁺}` is a weight-8 cusp form whose zero
+   divisor is the closure of the Jacobian locus; Igusa, *Schottky's invariant and quadratic forms*, Christoffel
+   Symposium (Birkhäuser 1981), 352–362, and Igusa, *On the irreducibility of Schottky's divisor*, J. Fac. Sci.
+   Univ. Tokyo 28 (1981/82), 531–545 `[source, S]`; a proof in Poor, Proc. AMS 124 (1996). `dim S₈(Γ₄) = 1`:
+   Poor–Yuen, Bull. Austral. Math. Soc. 54 (1996) `[source, S]`. **`J` is the Ikeda lift of `Δ`** (van der Geer,
+   Ex. 21.2, `[source, P]`). Equality of the two theta series: Witt (1941) for `g = 2`, Igusa and Kneser (1967) for
+   `g = 3` `[source, S]`; they differ at `g = 4`.
+3. **Matsusaka–Ran.** Matsusaka, Mem. Coll. Sci. Kyoto A 32 (1959) (an irreducible curve of class `θ^{g−1}/(g−1)!`
+   forces `(A, θ) ≅ (J(C), θ_C)`); Ran, Invent. Math. 62 (1981) (an effective 1-cycle `∑ C_i` generating `A` with
+   `C·θ = g` forces `A ≅ ∏ J(C_i)`); Collino, Proc. AMS 92 (1984), a characteristic-free proof `[source, S]`.
+4. **The integral Hodge conjecture for one-cycles.** Beckmann–de Gaay Fortman, Compositio 159 (2023), 1188–1213,
+   arXiv:2202.05230 `[source, P]`: Thm 1.1, for a ppav the minimal class `γ_θ` is algebraic iff the integral Hodge
+   conjecture holds for one-cycles (on `A × Â`, hence on `A`); Thm 1.2, true for products of Jacobians; for Pryms
+   `2γ_θ` is algebraic. Grabowski, thesis (Duke 2004): abelian threefolds `[source, S]`. **Correction (the very
+   general case is no longer open):** Engel–de Gaay Fortman–Schreieder, *Matroids and the integral Hodge conjecture
+   for abelian varieties*, arXiv:2507.15704 (v3 Mar 2026), unrefereed as far as checked `[source, P]`: on a very
+   general ppav of dimension `g ≥ 4` every class of codimension `2 ≤ c ≤ g − 1` that is algebraic is `m θ^c/c!` with
+   `m` even, so `γ_θ` is not algebraic; the same for the intermediate Jacobian of a very general cubic threefold,
+   which is therefore not stably rational. Method: multivariable Mumford degenerations to the boundary, monodromy,
+   non-cographic regular matroids. Voisin, JEMS 19 (2017), Cor. 4.4 `[source, S]`: a cubic threefold has a Chow
+   decomposition of the diagonal iff `θ⁴/4!` on its intermediate Jacobian is algebraic.
+5. **Weil classes.** **Correction (title and method):** Markman, arXiv:2502.03415 is *Cycles on abelian 2n-folds of
+   Weil type from secant sheaves on abelian n-folds* `[source, P]`: Thm 1.5.1, Weil classes are algebraic on abelian
+   sixfolds of Weil type with discriminant `−1`, every `K`; Cor. 1.6.1, the Hodge conjecture for abelian fourfolds
+   (specialising sixfolds to products of a Weil fourfold and a Weil surface, Schoen 1998 Prop. 10, with
+   Moonen–Zarhin and Ramón Marí). **The degeneration stays inside the Weil locus of `A₆`; nothing goes to the
+   boundary.** His ICM survey, arXiv:2509.23403 `[source, P]`: the Hodge conjecture for all abelian varieties of
+   dimension `≤ 5`. Schoen, Compositio 65 (1988) (`K = ℚ(i)`, `ℚ(√−3)` fourfolds) and Addendum, Compositio 114
+   (1998). van Geemen, Math. Z. 221 (1996), 617–631: a second proof of the principally polarised `ℚ(i)` fourfold
+   case by theta functions (a projection of the Kummer map onto a quadric in `ℙ⁵`; cycles from its rulings)
+   `[source, S]`. **Correction (conventions):** Markman and Koike label the `ℚ(i)` discriminants differently.
+6. **The boundary of Weil loci.** Brosnan, arXiv:2609.14169 (Sep 2026) `[source, P]`: with `disc = det ∈ ℚ^×/Nm K^×`,
+   signature `(n, n)` has an isotropic `K`-subspace of dimension `n` iff `disc = (−1)^n`; Weil fourfold families
+   always meet the boundary. Hermitian Φ lowers the degree by one: Nagaoka, arXiv:2312.06318 `[source, P]`. The
+   boundary components `U(n − r, n − r)` were not found stated `[memory]`.
+7. **Hodge loci and degenerations.** Cattani–Deligne–Kaplan, J. AMS 8 (1995) `[source, P]` (abstract); Deligne,
+   *Théorie de Hodge II*, Publ. IHÉS 40 (1971), Thm 4.1.1 (the fixed part) `[source, S]`; Schmid (1973), Steenbrink
+   (1976), Clemens (1977) `[memory]`.
+8. **Products of elliptic curves.** Imai, Kodai Math. Sem. Rep. 27 (1976): the Hodge ring of any product of
+   elliptic curves (CM or not) is generated by divisors `[source, S]`; `Eⁿ`: Tate (1965), Murasaki (1969)
+   `[source, S]`. **Correction:** no CM hypothesis is needed.
+9. **Siegel–Weil.** `E_k^{(g)}` converges for even `k > g + 1` `[source, P]`; for `k = 8`, `g ≤ 6`, the mass formula for
+   the genus of `E₈ ⊕ E₈` and `D₁₆⁺` is Siegel's Hauptsatz (Ann. of Math. 36, 1935); `dim M₈(Γ_g) = 2` for
+   `4 ≤ g ≤ 8` `[source, S]`.
