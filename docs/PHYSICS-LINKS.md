@@ -349,6 +349,16 @@ The physics column is an analogy unless it says otherwise.
   function is `j − 744`. Its absence of roots is what 691 protects here.
 - **Later.** The degree-4 analogue B1 suggests asking what the Leech lattice's Siegel theta series does at each genus.
 
+### B4. The order at the cusp as a vacuum energy (S51 stage 1)
+
+- **Mathematics** (`[Lean]`, `TauTrack/S51/EtaLogDeriv.lean`). `θ log (η(z)/η(Nz))^r = (r/24)·(E₂(z) − N·E₂(Nz))`,
+  with constant term `r·(1 − N)/24`; for `r = r_N = 24/gcd(N − 1, 12)` it is `−n_N`, the cuspidal index.
+- **Physics** (`[memory]`). `1/η` is the oscillator partition function of one free boson; `θ log Z` is the mean
+  energy; `−1/24` is the vacuum energy. The order of the eta quotient at the cusp is a difference of vacuum
+  energies, and it is an integer exactly when the quotient is invariant under `z ↦ z + 1` (level matching).
+- **Later.** The same count for the eta products of `M₂₄` cycle shapes (B2): each has integer order at `∞` because
+  the cycle shape is a partition of 24.
+
 ## Where these go
 
 Nothing here is public. When the owner chooses, the L-function entries (B) fit the public `l-functions-and-physics`

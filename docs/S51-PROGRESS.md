@@ -25,9 +25,9 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | Stage | Content | Status | Commit |
 |---|---|---|---|
 | 0(a) | Library scan (Mathlib and TauCeti at the pin, TauCeti `main` and AxiomMath by code search); this file | done 26 Nov 2026 | see git log |
-| 0(b) | Sources graded in `docs/S51-SOURCES.md`; every `[memory]` of the plan regraded | in progress: §1 (TauCeti's Lean statements) written; three readers out for §§2–4 (BSD ladder; Tate and Hodge; special cycles, eta, M₂₄), launched 26 Nov 2026 evening; finish when they report | |
+| 0(b) | Sources graded in `docs/S51-SOURCES.md`; every `[memory]` of the plan regraded | in progress: §1 (TauCeti's Lean statements), §3 (Tate and Hodge) and §4 (special cycles, eta, M₂₄) written; the reader for §2 (BSD ladder) is still out; then §5, the regrading of the plan, with the corrections of §§3–4 (Gross–Kudla's setting, Yuan–Zhang–Zhang's status, the rank-2 sentence, Liu–Ye, Gordon's arXiv number, Tankeev, Newman and Gordon–Hughes for the weight-`k` criterion) | |
 | 0(c) | `docs/S51-INPUTS.md`: **ten named inputs** of S42–S48 (S41 has none), three checks each. Findings: **F2**, the input `maninConstant` (`Ω = 5·L(f, 1)`) is the leading-coefficient half of BSD for 11a1 restated, not Manin's statement (fix in stage 4, from S36's `Λ_f`); **F1**, `PoincareFormula` is not tied to the Jacobian locus (stage 15); F3 (rank is the order half, acceptable, stage 4); F4 (S43's `Alg` is abstract; wording); three missing witnesses (stage 15). Correction recorded in `docs/S48-PACKAGE.md` §10 | done 26 Nov 2026 | see git log |
-| 1 | E1: `logDeriv (η(z)/η(Nz)) = (πi/12)(E₂(z) − N·E₂(Nz))`; at 11, `logDeriv u = πi·correctedE2 11` | | |
+| 1 | E1: `logDeriv (η(z)/η(Nz)) = (πi/12)(E₂(z) − N·E₂(Nz))` for every `N ≥ 1` `[Lean]`; `θ log (η(z)/η(Nz))^{r_N} = −n_N − r_N·Σσ*_N(n)qⁿ` with `r_N = 24/gcd(N − 1, 12)` and `n_N` TauCeti's `cuspidalIndex N` `[Lean]`; at 11, `logDeriv u = πi·correctedE2 11` and `eta_arrow_eleven` (`TauTrack/S51/EtaLogDeriv.lean`) | done 26 Nov 2026 | see git log |
 | 2 | R0: heights to 25 digits, root numbers, `Ω`, saturation | | |
 | 3 | T0: Rankin–Selberg means; `ρ` by Frobenius | | |
 | 4 | R1: rank 0 for 11a1 by 2-descent, or CS-R1 (see the scan: the template does not apply as it stands). **Also F2** (`docs/S51-INPUTS.md`): restate `BSDInputs11.maninConstant` as Manin's statement about `Λ_f`, and prove `Ω = 5·L(f, 1)` from S36 | | |
@@ -48,7 +48,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | # | Result | Track | Target | Stage | Status |
 |---|---|---|---|---|---|
-| 1 | `logDeriv (η(z)/η(Nz))` for every `N`; `logDeriv u = πi·Ẽ₂` at 11 | E1 | `[Lean]` | 1 | |
+| 1 | `logDeriv (η(z)/η(Nz))` for every `N`; `logDeriv u = πi·Ẽ₂` at 11 | E1 | `[Lean]` | 1 | done |
 | 2 | The ladder, convergent: heights to 25 digits, roots, saturation | R0 | `[script]` | 2 | |
 | 3 | Poles count cycles: Rankin–Selberg means; `ρ` by Frobenius | T0 | `[script]` | 3 | |
 | 4 | Rank 0 for 11a1 by 2-descent; BSD for 11a1 from three inputs | R1 | `[Lean]` | 4 | |
@@ -66,7 +66,11 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 ## Components (filled as they are proved)
 
-None yet.
+- **`dlog` of the eta quotient** (stage 1, `[Lean]`): `logDeriv_eta_div_eta_mul`, `logDeriv_eta_div_eta_mul_pow`
+  (every `N ≥ 1`, every power `r`); `etaRootExponent` (`r_N`), with `etaRootExponent_mul`
+  (`r_N·(N − 1) = 24·cuspidalIndex N`), `even_etaRootExponent`, `etaRootExponent_eq_two_mul_den`; the expansion
+  `etaRootExponent_div_mul_coeff_zero`, `div_mul_coeff_correctedE2`; at 11, `etaQuot11_eq`, `logDeriv_etaQuot11`,
+  `eta_arrow_eleven`. For stage 6 (the divisor at every prime) and stage 7 (the Eisenstein split).
 
 ## Open problems
 
@@ -131,7 +135,7 @@ scope (with the reason). No row stays blank.
 |---|---|---|---|
 | S48 `SemiregularTransport` fix | the seed `P₀ = X × X̂` must be a member of S47's family | later stage | 13 |
 | S48 `BSDInputs11` | rank 0 is provable by descent; `Ш[2]` from the same Selmer group | construction sheet, then stage | CS-R1, 4 |
-| S48 Eisenstein congruence mod 5 | the eta quotient's log-derivative is the Eisenstein series | later stage | 1 |
+| S48 Eisenstein congruence mod 5 | the eta quotient's log-derivative is the Eisenstein series | pursued (`eta_arrow_eleven`) | stage 1 |
 | S48 cusp class of order 11 at 23 | the root `(η(z)/η(pz))^{r_p}` at every prime, divisor `cuspidalIndex p` | later stage | 6 |
 | Probe: index 2 at 5077a1 | saturation must be checked at every rung | later stage | 2 |
 | Probe: genuine zeros at 389, 5077 | exact vanishing by modular symbols at 389 | later stage | 7 |
@@ -151,6 +155,12 @@ scope (with the reason). No row stays blank.
 | 0(c) F4: S43's `Alg` is abstract | wording in every summary: the cycle side is a script fact | later stage | 16 |
 | 0(c): missing witnesses (Künneth model, `NoCuspForms` in degree 1, `PoincareFormula g ⊥` false) | add the lemmas | later stage | 15 |
 | 0(c): TauCeti's `sha` must be the classical group | read its definition before using the `sha` input again | later stage | 4 |
+| Stage 1: the constant term of `θ log u_N` is `−n_N` at every `N` | it is the order of `u_p` at `∞` once `u_p` is a function on `X₀(p)`; the Fricke involution moves it to the cusp 0; the divisor is `n_p((0) − (∞))` | later stage | 6 |
+| Stage 1: `dlog u_N` has integer residues | its periods over `Γ₀(N)` lie in `2πi·ℤ`: `γ ↦ (r_N/24)·∫_z^{γz} Ẽ_N dz` is a homomorphism `Γ₀(N) → ℤ` (Dedekind–Rademacher, `[memory]`); modulo `n_p` it is the Eisenstein class | later stage (script on generators at 11, 23, 37) | 7 |
+| Stage 1: the coefficients of `θ log u_p` are `−r_p·σ*_p(n)` | the Eisenstein congruence at every rung: a newform of level `p` congruent to `σ*_p` modulo a prime over `n_p` (Mazur, `[memory]`); S35 proved it at 11, where `dim S₂ = 1` | later stage (exact, by modular symbols) | 7 |
+| Stage 1 with TauCeti's `isCompl_span_correctedE2_cuspFormSubmodule` | at every prime level, `M₂(Γ₀(p)) = ℂ·dlog u_p ⊕ S₂(Γ₀(p))`: the one form that is not a cusp form is the `dlog` of the eta quotient | pursued (stated in the stage 1 entry; both halves `[Lean]`) | stage 1 |
+| Stage 1 holds at every `N`, not only primes | composite levels have more cusps and more units; the orders are TauCeti's `etaQuotientOrder` | out of scope: every curve on the ladder has prime conductor | — |
+| Stage 1: `r_N` is twice the denominator of `(N − 1)/12`, `n_N` its numerator | as 691 is the numerator of `B₁₂/24`, `n_N` is the numerator of the constant term of the Eisenstein series normalised to integer higher coefficients: the modulus of the congruence is read off the constant term | pursued at 11 (`eta_arrow_eleven`, with S35); at the other rungs it is the congruence row above | stage 1, 7 |
 
 ## Stage 0(a): library scan (26 Nov 2026)
 
@@ -194,3 +204,77 @@ Local: Mathlib and TauCeti at the pin `522d48f` (25 Nov 2026). Upstream: `gh sea
 - **Stage 11**: `w = −1 ⇒ L(f, 1) = 0` should follow from `frickeCompletedL_functional_equation` at `k = 2`,
   `s = 1`, with `g = w·f`. The analytic half for 37a1 still needs the level-37 newform (CS-L37).
 - **Stages 3, 5, 10, 13**: everything on the cycle side is ours; nothing upstream to reuse beyond Hodge structures.
+
+## Stage 1 (E1): the log-derivative of the eta quotient is the Eisenstein series (26 Nov 2026)
+
+`tau-track/TauTrack/S51/EtaLogDeriv.lean`, `[Lean]`, standard axioms only. Named inputs: none. Outline:
+`docs/PROOF-OUTLINES.md`, "S51 stage 1".
+
+**Objects.**
+- `u_N = (η(z)/η(Nz))^r`, a function on the upper half-plane with no zero and no pole (`N ≥ 1`, `r ≥ 0`).
+- `Ẽ_N = E₂(z) − N·E₂(Nz)`, TauCeti's `correctedE2 N`: a modular form of weight 2 on `Γ₀(N)`. As a differential
+  `Ẽ_N dz` it lives on the modular curve, with poles only at the cusps.
+- `θ = q·d/dq = (2πi)⁻¹·d/dz`.
+
+**Morphisms.**
+- `dlog : u ↦ du/u`, a group homomorphism from functions without zeros (under multiplication) to differentials
+  (under addition). It turns the divisor of `u` into residues: the order of `u` at a cusp is the constant term of
+  `θ log u` there.
+- Pullback by `z ↦ Nz` (TauCeti's `scaleGL N`): `dlog (η(Nz)) = N·(dlog η)(Nz)`.
+
+**Result** `[Lean]`.
+1. `logDeriv_eta_div_eta_mul`: for every `N ≥ 1` and `z` in the upper half-plane,
+   **`logDeriv (η(w)/η(Nw))(z) = (πi/12)·Ẽ_N(z)`**.
+2. `logDeriv_eta_div_eta_mul_pow`: `logDeriv u_N = 2πi·(r/24)·Ẽ_N`, that is, **`θ log u_N = (r/24)·Ẽ_N`**.
+3. The exponent. `r_N = 24/gcd(N − 1, 12)` (`etaRootExponent`) is twice the denominator of `(N − 1)/12`
+   (`etaRootExponent_eq_two_mul_den`), so it is even; and `r_N·(N − 1) = 24·n_N` (`etaRootExponent_mul`), where
+   `n_N` is TauCeti's `cuspidalIndex N`, the numerator of `(N − 1)/12`.
+4. The expansion (`etaRootExponent_div_mul_coeff_zero`, `div_mul_coeff_correctedE2`, on TauCeti's
+   `qExpansion_coeff_correctedE2`): **`θ log (η(z)/η(Nz))^{r_N} = −n_N − r_N·Σ_{n ≥ 1} σ*_N(n)·qⁿ`**, with
+   `σ*_N(n) = σ(n) − N·σ(n/N)`.
+5. Level 11. S48's `u` is `(η(z)/η(11z))¹²` (`etaQuot11_eq`); `logDeriv u = πi·Ẽ₁₁` (`logDeriv_etaQuot11`).
+   `eta_arrow_eleven` sets four statements side by side: `θ log u = Ẽ₁₁/2`; its constant term is `−5`; its
+   coefficient of `qⁿ` is `−12·σ*(n)`; and `a(n) ≡ σ*(n) (mod 5)` for the newform (S35). The first is new; the
+   second and third are TauCeti's expansion; the fourth is S35's theorem.
+6. With TauCeti's `isCompl_span_correctedE2_cuspFormSubmodule`: at every prime `p`,
+   **`M₂(Γ₀(p)) = ℂ·Ẽ_p ⊕ S₂(Γ₀(p))`, and `Ẽ_p` is `dlog` of the eta quotient** (up to the constant `πi·r/12`).
+   The space of forms at prime level is the cusp forms and one more line, and that line comes from a function
+   whose divisor is supported on the two cusps.
+
+**What is not proved here.** Items 1–4 are identities of functions on the upper half-plane and of the expansion of
+the Eisenstein series. That `u_p` is a function on `X₀(p)`, and that the constant term `−n_p` is its order at the
+cusp `∞` on that curve, is proved at `p = 11` (S48: `etaQuot11_smul`, `tendsto_etaQuot11_mul_qParam`) and is
+stage 6 at the other primes.
+
+**The rungs** `[Lean]` (`etaRootExponent_values`, `cuspidalIndex_values`).
+
+| `p` | `(p − 1)/12` | `r_p` | `n_p` | `θ log u_p` |
+|---|---|---|---|---|
+| 11 | 5/6 | 12 | 5 | `−5 − 12·Σσ*(n)qⁿ` |
+| 23 | 11/6 | 12 | 11 | `−11 − 12·Σσ*(n)qⁿ` |
+| 37 | 3 | 2 | 3 | `−3 − 2·Σσ*(n)qⁿ` |
+| 389 | 97/3 | 6 | 97 | `−97 − 6·Σσ*(n)qⁿ` |
+| 5077 | 423 | 2 | 423 | `−423 − 2·Σσ*(n)qⁿ` |
+
+**Worked example: `p = 37`.** `gcd(36, 12) = 12`, so `r = 2` and `n = 3`:
+`u = (η(z)/η(37z))² = q⁻³·∏((1 − qⁿ)/(1 − q³⁷ⁿ))²`. On the product side `[hand]`,
+`θ log (1 − qⁿ) = −n·qⁿ/(1 − qⁿ)`, and summing over `n` gives `−Σσ(n)qⁿ`; so
+`θ log u = −3 − 2(q + 3q² + 4q³ + 7q⁴ + …) + 74(q³⁷ + …)`. The first coefficient where 37 enters is
+`σ*(37) = 38 − 37 = 1`. The Eisenstein side `[Lean]` gives the same series. The exponent `q⁻³` and the constant
+term `−3` are one number read twice.
+
+**Physical analogy.** `1/η(z) = q^{−1/24}·∏(1 − qⁿ)⁻¹` is the partition function of the oscillators of one free
+boson, and `θ log` of a partition function is its mean energy. The exponent `−1/24` is the vacuum energy
+(`ζ(−1)/2`). So the order of `u_N` at the cusp, `r·(N − 1)/24`, is a difference of vacuum energies between `r`
+bosons at `q^N` and `r` bosons at `q`; `r_N` is the least even number of them for which that difference is an
+integer, which is the condition for invariance under `z ↦ z + 1` (level matching). Recorded in
+`docs/PHYSICS-LINKS.md` B4. An analogy, not a result.
+
+**Ladder line.** The BSD ladder starts from torsion. The eta quotient gives the class of `(0) − (∞)` in the
+Jacobian of `X₀(p)`, killed by `n_p`. At 11 its order is exactly 5 `[Lean]` (S48 stage 5(a)) and
+`#E(ℚ)_tors = 5` `[Lean]` (S48 stage 12(b)): the rank-0 rung, where torsion is all there is (rank 0 itself is a
+named input, F3). At 37, 389 and 5077 the class has order 3, 97 and 423 and lives in the part of the Jacobian with
+rank 0, while the curve of rank `r` lies in the complement (Ogg, Mazur, `[memory]`; to be made exact by modular
+symbols in stage 7). The Eisenstein series `Ẽ_p` has the same shape at every rung; what changes with the rank is
+the cusp form beside it.
+

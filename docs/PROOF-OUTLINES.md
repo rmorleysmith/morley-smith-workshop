@@ -4484,3 +4484,19 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
    action into the scalar `z^m` (TauCeti's `proj_pieceSMul`), so `−x_q = x_q`, and `x_q = 0`.
 4. A vector whose projections to every piece other than `H^{k,k}` vanish lies in `H^{k,k}` (TauCeti's
    `mem_of_proj_mem`).
+
+### S51 stage 1. The log-derivative of `η(z)/η(Nz)` (`tau-track/TauTrack/S51/EtaLogDeriv.lean`, 26 Nov 2026)
+
+1. **One eta.** Mathlib: `logDeriv η(z) = (πi/12)·E₂(z)` on the upper half-plane (`q^{1/24}` gives `2πi/24`, and
+   each factor `1 − qⁿ` gives `−2πi·n·qⁿ/(1 − qⁿ)`).
+2. **The chain rule.** `logDeriv (η(N·))(z) = N·(logDeriv η)(Nz)`, and `Nz` is the point `scaleGL N • z` of the upper
+   half-plane, so 1 applies there.
+3. **The quotient.** `logDeriv (f/g) = logDeriv f − logDeriv g` where neither vanishes; `η` has no zero on the upper
+   half-plane. This gives `(πi/12)·(E₂(z) − N·E₂(Nz))`, which is TauCeti's `correctedE2 N` at `z`.
+4. **Powers.** `logDeriv (f^r) = r·logDeriv f`.
+5. **The exponent.** `g = gcd(N − 1, 12)` divides 24 and `N − 1`, so `(24/g)·(N − 1) = 24·((N − 1)/g)`; and
+   `24/g = 2·(12/g)`, with `12/g` the denominator of `(N − 1)/12` (TauCeti).
+6. **The expansion.** TauCeti: the coefficients of `correctedE2 N` are `1 − N` and `−24·σ*_N(n)`. Multiply by
+   `r_N/24` and use 5.
+7. **Level 11.** `(η²(z)/η²(11z))⁶ = (η(z)/η(11z))¹²`; 4 with `r = 12`; S35's congruence for the last clause.
+
