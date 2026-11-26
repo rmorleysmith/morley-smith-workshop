@@ -38,7 +38,7 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | 6(a) | What a pinch does to the four curves: Φ keeps the blocks and erases the cross terms; a simultaneous pinch keeps one graph (`pinch_four_curves.py`) | done 26 Nov 2026 | see git log |
 | 6(b) | From the cusp: the reflection lines are gradient lines of `E*` (`S46/Reflections.lean`); the Morse–Smale picture of `det′Δ` and `E*(·, 2)` (`cusp_flow.py`); the product locus as a reflection locus, odd-weight forms vanish on `H₁ ∪ H₄` (`S46/SplitReflection.lean`) | done 26 Nov 2026 | see git log |
 | 7(a) | The obstruction at 4: `M(K₅)` regular of rank 4, not cographic; every regular matroid of rank `≤ 3` cographic (with Tutte); Φ does not see the matroid, `F(Z + itB) → a(0)` (`S46/Blindness.lean`); `E ∪ E` (`matroid_obstruction.py`) | done 26 Nov 2026 | see git log |
-| 7(b) | Weil classes at the boundary (investigation) | | |
+| 7(b) | Weil classes at the boundary: invariant of weight 4 under every `K`-stable pinch; at a `K`-line cusp they become a Tate class times S43's surface Weil classes (the four curves); at a `K`-plane cusp purely Tate (`weil_boundary.py`); open: the degenerating family, the polarisation, Brosnan's statement | done 26 Nov 2026 (investigation; three items open) | see git log |
 | 8 | The categorical package | | |
 | 9 | The package `docs/S46-PACKAGE.md`, dictionary §8, outlines, ROADMAP | | |
 
@@ -67,12 +67,16 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | Flow lines of `det′Δ` and `E*(·, 2)`: all end at ρ or the cusp; separatrices `x = 0` and the arc; Hessians at i, ρ; Morse counts `2 = χ(S²)`, `5/6 = χ^{orb} + 1`; genus-2 coupling derivative and `diag(i, i)` | `cusp_flow.py` | `scripts/numerics/` | `[script]` |
 | `⟨M, B⟩ > 0` for `M ≥ 0`, `M ≠ 0`, `B > 0`; **along every maximal degeneration `Z + itB`, `F → a(0)`** (Φ does not see the matroid) | `fpair_cx`, `isSiegel_add_I_smul_cx`, `degen`, `term_degen`, `rpair_one_pos`, `rpair_pos`, `tendsto_degen` | `tau-track/TauTrack/S46/Blindness.lean` | `[Lean]` |
 | `M(K₅)` regular, rank 4, circuits = cycles, 125 bases, monodromy form `5·Gram(A₄^*)`; Euler bounds for `K₅`, `K₃,₃`; ranks 4, 5; `E ∪ E` dual graph and its survivors | `matroid_obstruction.py` | `scripts/numerics/` | `[script]` (exact) |
+| Weil classes of S43's fourfold family under `K`-stable pinches: invariant, weight 4; `Gr₁ = H₁(E_i × E_i)` with `(i, −i)`; factorisation through S43's surface Weil classes; `K`-plane pinch purely Tate; a non-`K`-linear pinch moves them | `weil_boundary.py` | `scripts/numerics/` | `[script]` (exact) |
 | Limiting mixed Hodge structures of `H₂(E_i × E_i)` under four pinches: which of the four curves (and θ) are invariant and of weight 2 | `pinch_four_curves.py` | `scripts/numerics/` | `[script]` (exact) |
 | `E₈` pairs by norms and inner product: summing out the inner product gives the product (split), `v = 0` gives Φ; the order of `J` in the coupling: 4 (3 + 1), 4 (2 + 2, coefficient `κ(det C₁₂)²`), 6 (2 + 1 + 1), 8 (1 + 1 + 1 + 1, also at `E_i⁴`) | `split_dictionary.py` | `scripts/numerics/` | `[script]` |
 
 ## Open problems
 
 - (`CornerCompletion`, open at stage 1(c), was proved in stage 1(c′) through the Smith normal form.)
+- **Stage 7(b)** (Weil classes at the boundary): the existence of a Mumford degeneration of S43's family with the
+  computed monodromy; the polarisation of the limit mixed Hodge structure; Brosnan's statement that Weil fourfold families
+  meet the boundary (not re-read). Recorded, not pursued.
 - **Transport of forms along an index equivalence** `n ≃ m` (`SiegelModularForm.reindex`): not in the corpus. It blocks two
   things: the agreement of the general Φ with the degree-two `siegelPhi` (stage 1(d)) and the ℕ-indexed inverse limit
   `lim_g M_*^{(g)}` (stage 2 proves the cone along every tower `n, n ⊕ 1, (n ⊕ 1) ⊕ 1, …` instead). Estimated at about
@@ -695,3 +699,75 @@ monodromy in loop currents; `K₅` is a network whose node form is no network's 
 Tutte, `[source, S]`). Boundary row: Φ (Satake) sees the toric rank only (`tendsto_degen`); the matroid lives in the
 toroidal boundary. Four curves: the minimal-class curve `E ∪ E` degenerates with a cographic matroid, and its two
 components are the survivors.
+
+## Stage 7(b): Weil classes at the boundary (26 Nov 2026)
+
+**Definitions.**
+- An abelian fourfold `A` is *of Weil type* for `K = ℚ(i)` if `K` acts on `H₁(A, ℚ) = V ≅ ℚ⁸` (by `M`, `M² = −1`) through
+  endomorphisms preserving the polarisation `E`, with signature `(2, 2)`: `M` has eigenvalue `i` on two dimensions of
+  `H^{1,0}` and `−i` on the other two. Then `H(x, y) = E(x, My) + iE(x, y)` is a hermitian form on the `K`-space `V`
+  (`K`-dimension 4) of signature `(2, 2)`, and its *discriminant* is `det H ∈ ℚ^×/Nm K^×` (stage 0(b), item 4). The
+  *Weil classes* are the rational classes in `Λ⁴_K V ⊂ H⁴(A, ℚ)`: the real and imaginary parts of the `K`-determinant
+  `w = w₁ ∧ w₂ ∧ w₃ ∧ w₄` of the `i`-eigenspace of `M` (S43 stage 6, `weil_classes.py`). They are Hodge classes on every
+  member of the family and, for a general member, not products of divisor classes (S43, `[script]`).
+- A degeneration is *`K`-stable* if its monodromy commutes with `M`, so that the degenerating family stays inside the
+  Weil family. Its logarithm `N` is then `K`-linear and skew for `H`, and `Im N` is a totally `H`-isotropic
+  `K`-subspace (here `N x = ∑_j a_j H(v_j, x) v_j` with the `v_j` spanning it and `a_j ∈ iℚ`). An isotropic `K`-line is
+  a `ℚ`-plane, so such a pinch drops the dimension by 2: the Satake boundary stratum is `A₂` for a `K`-line, `A₀` for a
+  `K`-plane; for the unitary group the boundary component is of type `U(1, 1)` for a line and a point for a plane
+  (Horinaga–Maeda, `[source, S]`, stage 0(b) item 5).
+- *Limiting mixed Hodge structure* of a nilpotent orbit `exp(zN)F`: the pair `(W(N), F)`, a mixed Hodge structure
+  (Schmid; Cattani–Kaplan–Schmid, `[source, S]`), as in stage 6(a). A class of weight 4 in `H⁴` whose image in `Gr₄` is
+  built from `Gr₀` and `Gr₂` only is of *Tate type* (Hodge type `(p, p)` and no continuous moduli).
+
+**Result** `[script]`, `scripts/numerics/weil_boundary.py` (exact over `ℚ(i)`, 10 s, exit 0), for S43's family
+(`H = diag(1, 1, −1, −1)`, signature `(2, 2)`, discriminant 1, the split case of Schoen and van Geemen):
+1. **The `K`-line pinch** (`v = e₁ + e₃`, `H(v, v) = 0`; `N x = −i·H(v, x)v`): `N` is `K`-linear, lies in `su(H)`, `N² = 0`,
+   rank 2, `E(N·, ·) ≥ 0`. **The Weil classes are monodromy invariant and of weight exactly 4.** (Invariance is
+   forced, `[hand]`: `T = 1 + N` is `K`-linear and unipotent, so it acts on the `K`-determinant by `det_K T = 1`.)
+   `Gr₁ = ker N / Im N` is the `K`-plane `⟨e₂, e₄⟩` with `H = diag(1, −1)`: signature `(1, 1)`, determinant `−1`, the
+   split form of a `U(1, 1)` boundary component. The nilpotent orbit from the base point (`E_i⁴`, `Z = i·1₄`) stays in the
+   Weil domain (`N` commutes with `M`), and its limit `(W, F_J)` passes the mixed-Hodge dimension checks, with
+   **`Gr₁ = H₁(E_i × E_i)` and `K` acting by `(i, −i)`: exactly S43's surface of `WeilClasses.lean`.** In the adapted
+   `K`-basis `(v, e₂, e₄, e₁)` the Weil class factors as `w = v⁺ ∧ (e₂⁺ ∧ e₄⁺) ∧ e₁⁺` (`x⁺ = x − iMx`; weights 0, 1, 1, 2),
+   and the middle factor is the surface Weil class `(e₂ − ie₆) ∧ (e₄ + ie₈) = (e₂₄ + e₆₈) + i(e₂₈ + e₄₆)`, S43's
+   `weilRe + i·weilIm` (`plucker_weil`). S43 proves (`weilRe_eq`, `weilIm_eq`, `[Lean]`):
+   **`weilRe = [E × 0] + [0 × E] − [Γ_i]` and `weilIm = [Δ] − [E × 0] − [0 × E]`**. So at this boundary point the limit
+   of the fourfold's Weil classes is a Tate class (`v⁺ ∧ e₁⁺`, from `Gr₀` and `Gr₂`) times the four curves' Weil classes
+   on the boundary surface.
+2. **The `K`-plane pinch** (`v₁ = e₁ + e₃`, `v₂ = e₂ + e₄`, totally isotropic; maximal): `Im N = ker N`, `Gr₁ = 0`
+   (stratum `A₀`); the Weil classes are invariant of weight 4, and `Gr₄ = Λ²Gr₀ ⊗ Λ²Gr₂` is purely of Tate type.
+3. **Control:** the Siegel pinch of the last factor (`N e₈ = e₄`, the degeneration behind Φ for a general ppav) is not
+   `K`-linear and moves the Weil classes. θ survives all three.
+
+Away from the base point (`[hand]`, `[source, S]`): at any `K`-line boundary point the limit is a Tate class times a Weil
+class of a Weil-type abelian surface; on a surface the Weil classes are of type `(1, 1)` and hence divisor classes
+(Lefschetz (1, 1)). So on the boundary the Weil classes become algebraic "for free", by Lefschetz in dimension 2.
+
+**What this does not do; what is open.**
+- **It proves nothing about the interior.** Algebraic classes specialise to the boundary; boundary algebraicity does not
+  lift. The Hodge conjecture for abelian fourfolds, the Weil classes of this family included, is **Markman's theorem**
+  (arXiv:2502.03415, Cor. 1.6.1, `[source, P]`, stage 0(b)), by secant sheaves on abelian surfaces and a degeneration
+  that stays inside the Weil locus of `A₆` (`[source, P]`, pre-loop check), not the boundary. For this discriminant-1
+  family it was known earlier: Schoen (1988, `K = ℚ(μ₃)`; 1998) and van Geemen (1996, theta functions, `K = ℚ(i)`)
+  (`[source, S]`, stage 0(b) item 4). This stage only places the classes on the boundary picture.
+- **Open (not checked here):** (i) that a Mumford degeneration of S43's family with exactly this monodromy exists (we
+  work with nilpotent orbits, which model the limit; the degenerating family itself is not constructed);
+  (ii) the polarisation of the limit MHS (only the mixed-Hodge dimension conditions are checked);
+  (iii) Brosnan's statement that families of Weil fourfolds always meet the boundary (arXiv:2609.14169; carried from
+  the brief, `[memory]`, not re-read).
+
+**Worked example.** `N` sends `e_j` to `−i·H(v, e_j)·v`. With `H(v, e₁) = H(e₁, e₁) = 1` and `H(v, e₃) = −1`:
+`N e₁ = −iv = −M(e₁ + e₃) = −(e₅ − e₇)` and `N e₃ = iv = e₅ − e₇`. `N` kills `e₂, e₄` and their `M`-images. On `Λ⁴` the
+weights run 2 to 6 with dimensions `6, 16, 26, 16, 6`. The Weil class sits in `Gr₄` as
+`v⁺ ∧ (e₂⁺ ∧ e₄⁺) ∧ e₁⁺`: one vanishing cycle `v`, one dual cycle `e₁`, and the surface `⟨e₂, e₄⟩` in between.
+
+*Physical reading (an analogy).* The Weil class is a `K`-determinant, a charge of the `U(1)` that `K^×` generates:
+`K`-stable degenerations conserve it, as a symmetry-preserving deformation conserves a charge. At a `K`-line cusp the
+charge is carried by the surviving surface, and at the deepest cusp by the torus alone.
+
+**Motif.** Boundary row: the Weil classes survive exactly the `K`-stable pinches, landing on `A₂` (a `U(1, 1)` locus),
+where they become the four curves' Weil classes times a Tate class, and on `A₀`, where they are purely Tate.
+"Up to 3 / at 4": the Weil classes live in dimension 4 (signature `(2, 2)`), and their boundary shadow lives in
+dimension 2, on the four curves. Four curves: `[E × 0] + [0 × E] − [Γ_i]` and `[Δ] − [E × 0] − [0 × E]`, the S43 Weil
+classes, are what a fourfold Weil class becomes at the boundary.

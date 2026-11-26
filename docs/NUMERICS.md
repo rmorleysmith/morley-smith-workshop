@@ -86,6 +86,19 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S46 stage 7(b): Weil classes at the boundary (26 Nov 2026, `scripts/numerics/weil_boundary.py`)
+
+Standard library, exact over `ℚ` and `ℚ(i)`, 10 seconds, asserting (imports `weil_classes.py`, `shioda_inose.py`). Record:
+`docs/S46-PROGRESS.md`, stage 7(b).
+- A: the `ℚ(i)`-line pinch `N x = −i·H(v, x)v`, `v = e₁ + e₃`: `ℚ(i)`-linear, in `su(H)`, `N² = 0`, rank 2, `E(N·, ·) ≥ 0`; on `Λ⁴` the
+  induced filtration has `Gr` dimensions `0, 0, 6, 16, 26, 16, 6, 0, 0` with `N^j : Gr_{4+j} ≅ Gr_{4−j}`; `Re w`, `Im w` invariant
+  and of weight 4; `Gr₁ = ⟨e₂, e₄⟩_{ℚ(i)}`, `H = diag(1, −1)`; `(W, F_J)` passes the mixed-Hodge dimension checks with
+  `Gr₁ = H₁(E_i × E_i)`, `ℚ(i)` by `(i, −i)`; `w = v⁺ ∧ (e₂⁺ ∧ e₄⁺) ∧ e₁⁺` (`det P = 1`), middle factor
+  `(e₂₄ + e₆₈) + i(e₂₈ + e₄₆)`.
+- B: the `ℚ(i)`-plane pinch (`v₁ = e₁ + e₃`, `v₂ = e₂ + e₄`): `Im N = ker N`; `Gr` dimensions `1, 0, 16, 0, 36, 0, 16, 0, 1`; `Re w`,
+  `Im w` invariant of weight 4.
+- C: control, `N e₈ = e₄` (not `ℚ(i)`-linear) moves the Weil classes; θ is invariant under all three.
+
 ## S46 stage 7(a): the obstruction at 4 and its matroids (26 Nov 2026, `scripts/numerics/matroid_obstruction.py`)
 
 Standard library, exact over `ℚ`, 0.05 seconds, asserting (imports `pinch_four_curves.py`). Record: `docs/S46-PROGRESS.md`,
