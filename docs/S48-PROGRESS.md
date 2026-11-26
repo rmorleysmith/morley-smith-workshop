@@ -32,7 +32,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 6(d) | **Added 26 Nov 2026 on the owner's word** ("I think the extra lemma will be useful, let's include it"; asked in a fork: generalised complex geometry and the Siegel modular group). **The Weil classes of `X × X̂` are Hodge for every `Z ∈ ℍ_n`.** Lean, linear algebra. On `V = M* ⊕ M` the complex structure of `X × X̂` is `J` on `M` (`siegelJ Z`) and its inverse transpose on `M*`. Either form, or both: (i) `η` commutes with that complex structure exactly when `J` preserves `Θ` (the Riemann form condition, `isRiemannForm_siegelACS`; in matrices `MᵀJM = J`), so `η` is an endomorphism of the Hodge structure of `X × X̂`; (ii) `π = Σ ∂_j ∧ x_j` is fixed by `g` on `M` with its inverse transpose on `M*` for every invertible `g`, and `A`, `B` are fixed when `g` preserves `Θ`; so `A`, `B`, `π` lie in the Hodge subalgebra, and with them the real and imaginary parts of `(B − dA + √−d·π)ⁿ/n!`. It closes the item "of type `(n, n)`: not checked" of stage 6(a), and is the formal version of physics link A14 (that commuting is the generalised Kähler condition is `[memory]`). It may also be done as part of stage 13 | | |
 | 7 | B2 and the eta congruence mod 11. (a): Lean: **the `q`-expansion of `Δ` is the integer series `q∏(1 − qⁿ)²⁴`**, so `τ(n)` is its `n`-th coefficient; **`q∏(1 − qⁿ)²⁴ = q∏(1 − qⁿ)²(1 − q¹¹ⁿ)²` in `𝔽₁₁⟦q⟧`**; **`τ(n) ≡ a_n (mod 11)` for every `n`** (`S48/EtaCongruence.lean`); the numbers (`scripts/numerics/eta_congruence_11.py`). (b): Lean: **the function `u = (η(z)/η(11z))¹²`**: invariant under `Γ₀(11)`; no zero on the upper half-plane; **`u·q⁵ = ∏((1 − qⁿ)/(1 − q¹¹ⁿ))¹² → 1`** at `∞`; **`u(−1/(11z))·u(z) = 11⁶`**; read together: `div u = 5(0) − 5(∞)` (`S48/EtaQuotient.lean`); the numbers (`scripts/numerics/eta_quotient_11.py`) | done 26 Nov 2026 | see git log |
 | 8 | A2: Gross–Zagier and Gross–Kohnen–Zagier numerically. (a): **Gross–Zagier on the four Heegner points of 11a1**: `L(E, 1)·L′(E_D, 1)·√|D| = 4π²(f, f)·ĥ(R_D)` for `D = −7, −8, −19, −43`, to 25 digits; equivalently `L′(E/K, 1) = (8π²(f, f)/√|D|)·2ĥ(P_D)` and `L′(E_D, 1) = (5/2)·Ω_D·ĥ(R_D)`; canonical heights to 30 digits (`scripts/numerics/gross_zagier_11a.py`). (b): **Heegner points on 37a1 as multiples `b(d)·(0, 0)`**, for the 38 values `d ≤ 150`; Zagier's `b(67) = 6`, `b(83) = −1`, `b(148) = −3` recovered; **the Hecke relation of weight 3/2** in 15 cases; **`L′(E, 1)·L(E_{−d}, 1)·√d = 4·Area(ℂ/Λ_E)·b(d)²·ĥ(P₀)`** for the 20 fundamental `−d` prime to 37; `L′(E, 1) = 2ω₁ĥ(P₀)` (`scripts/numerics/heegner_37a.py`). The form `g` of weight 3/2 itself is not built (sheet CS4). (c), next | (a), (b) done 26 Nov 2026 | see git log |
-| 8(c) | **Added 26 Nov 2026 on the owner's word** ("Yes, add it. I think this will augment things"; asked in a fork: Ramanujan, secants and geodesics). **Geodesic periods on `X₀(11)`: the real-quadratic twin of stage 1.** For `D > 0` with 11 split, the closed geodesic of `Q = [11, b, c]`; its period `p(Q) = period of γ_Q ∈ Γ₀(11)`, an integer vector of `Λ_f`; the class sum `P_D`; **`P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)`**. A probe exists and passes for 13 discriminants (`scripts/numerics/geodesic_periods_11a.py`, untracked until this stage records it). To do: the entry (objects and maps first; tandem lines: Heegner point ↔ geodesic, `L′` ↔ `L`, extension ↔ period); grade the sources (Waldspurger, Popa 2006, Shintani, Kohnen; Duke–Imamoḡlu–Tóth 2011; Bruinier–Ono 2010; Lalín–Rodrigue–Rogers 2014, Berndt–Straub 2016: all `[memory]` now); `docs/NUMERICS.md`; then Lean: `period11 γ_Q` for `D = 5` (`γ = [[−2, −1], [11, 5]]`, period `Ω` by the probe) as an explicit lattice vector if S36's symbols reach it, else a construction sheet | | |
+| 8(c) | **Added 26 Nov 2026 on the owner's word** ("Yes, add it. I think this will augment things"; asked in a fork: Ramanujan, secants and geodesics). **Geodesic periods on `X₀(11)`: the real-quadratic twin of stage 1.** For `D > 0` with 11 split, the closed geodesic of `Q = [11, b, c]`; its period `p(Q) = period of γ_Q ∈ Γ₀(11)`, an integer vector of `Λ_f`; the class sum `P_D`; **`P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)`**. A probe exists and passes for 13 discriminants (`scripts/numerics/geodesic_periods_11a.py`, untracked until this stage records it). To do: the entry (objects and maps first; tandem lines: Heegner point ↔ geodesic, `L′` ↔ `L`, extension ↔ period); grade the sources (Waldspurger, Popa 2006, Shintani, Kohnen; Duke–Imamoḡlu–Tóth 2011; Bruinier–Ono 2010; Lalín–Rodrigue–Rogers 2014, Berndt–Straub 2016: all `[memory]` now); `docs/NUMERICS.md`; then Lean: `period11 γ_Q` for `D = 5` (`γ = [[−2, −1], [11, 5]]`, period `Ω` by the probe) as an explicit lattice vector if S36's symbols reach it, else a construction sheet | (i) recorded 26 Nov 2026: the script is tracked, the law holds to `10⁻¹¹` on 13 discriminants, the sources are graded `[memory]` (entry "Stage 8(c)(i)"). (ii), next: one period in Lean | see git log |
 | 9 | C2: the Tate parameter as an extension class | | |
 | 10 | B3: `X₀(23) ⊂ J₀(23)`, exact | | |
 | 11 | Integral classes in Lean | | |
@@ -56,13 +56,14 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 10 | BSD for 11a1, conditional | pieces `[Lean]` | `[Lean]`, conditional | 12 | |
 | 11 | `X₀(23) ⊂ J₀(23)`, exact | `[script]`, numerical | `[script]`, exact | 10 | |
 | 12 | Circle-invariants are the classes of type `(p, p)` | `[source, S]` | `[Lean]` | 13 | |
-| 13 | Geodesic periods on `X₀(11)`: `P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)` (added 26 Nov 2026 on the owner's word) | `[script]` probe, 13 discriminants; the theorem behind it `[memory]` | `[script]` recorded; `[Lean]` for one period | 8(c) | |
+| 13 | Geodesic periods on `X₀(11)`: `P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)` (added 26 Nov 2026 on the owner's word) | `[script]` probe, 13 discriminants; the theorem behind it `[memory]` | `[script]` recorded; `[Lean]` for one period | 8(c) | (i) recorded; (ii) next |
 | 14 | The Weil classes of `X × X̂` are Hodge for every `Z`: `η` commutes with the complex structure (added 26 Nov 2026 on the owner's word) | `[hand]` | `[Lean]` | 6(d) | |
 
 ## Components (filled as they are proved)
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **Geodesic periods on `X₀(11)`** (written in a fork, recorded in stage 8(c)(i)): for 13 fundamental `D > 0` with 11 split and class number 1: `p(Q) = mΩ + nω₂` with integers `m, n`; unit of norm `−1`: `p(Q)` real; norm `+1`: `p(Q′) = conj p(Q)`; **`P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)`**, that is `L(E_D, 1)√D/Ω = 5(P_D/Ω)²`; `P_D/Ω = 1, 1, 1, 2, −2, 3, 1, −1, 2, −2, 2, 2, 1` for `D = 5, 12, 37, 53, 56, 69, 92, 93, 133, 141, 152, 188, 213`; also `Σ sech(πn) = θ(e^{−π})² = √2ϖ/π`, and the secant Dirichlet series at `√2`, `√6` | asserts A–C | `scripts/numerics/geodesic_periods_11a.py` | `[script]` (mpmath, 30 digits; the law to `10⁻¹¹`; B to `10⁻⁴`) |
 | **Heegner points on 37a1**: `a_n` from point counts; `Λ_E = ℤω₁ + ℤω₂` by the AGM, and the periods of `f` generate it; for `d ≤ 150` (38 values): `Σ_j φ(τ_j) = u·b_prim(d)·P₀`, the same for `±β`; **`b(d) = Σ_{c² | d} b_prim(d/c²)`, halved when `37 | d`**; `b(67) = 6`, `b(83) = −1`, `b(148) = −3`; **`b(p²n) = (a_p − χ_{−n}(p))b(n) − p·b(n/p²)`** (`p = 2, 3`, 15 cases); `ĥ(P₀) = 0.0511114082399688…`; **`L′(E, 1) = 2ω₁ĥ(P₀)`**; **`L′(E, 1)L(E_{−d}, 1)√d = 4ω₁|ω₂|b(d)²ĥ(P₀)`** for 20 fundamental `−d` (and `L(E_{−d}, 1) = 0` when `b(d) = 0`: `d = 95, 104, 107, 139`) | asserts A–F | `scripts/numerics/heegner_37a.py` | `[script]` (mpmath, 34 digits; points to `10⁻¹⁸`, `L`-identities to `10⁻¹⁵`) |
 | **Gross–Zagier on 11a1, four points**: `(f, f) = Ω·Im ω₂/(4π²) = 0.0469001478734951878…`; `L(f, 1) = Ω/5`; `L′(f_D, 1)` by the series with `E₁`; **canonical heights** `ĥ(R_D) = 0.44454458856795…, 0.73207637260037…, 4.49027006690892…, 10.6815146375672…` (checked: `ĥ(2R) = 4ĥ(R)` to `10⁻²⁸`; against exact doubling); **`L(f, 1)·L′(f_D, 1)·√|D| = 4π²(f, f)·ĥ(R_D)`** and **`L′(f_D, 1) = (5/2)·Ω_D·ĥ(R_D)`** for the four `D` | asserts A–D | `scripts/numerics/gross_zagier_11a.py` | `[script]` (mpmath, 45 digits; identities to `10⁻²⁵` relative) |
 | **The function `(η(z)/η(11z))¹²` on `X₀(11)`**: `u = (η²(z)/η²(11z))⁶`; `η² ≠ 0`, `u ≠ 0` on `ℍ`; **`u(γz) = u(z)` for `γ ∈ Γ₀(11)`**; **`u(z)·q⁵ = (∏(1 − qⁿ)/∏(1 − q¹¹ⁿ))¹²`**; **`u·q⁵ → 1` as `Im z → ∞`**; **`u(−1/w)·u(w/11) = 11⁶`** | `etaQuot11`, `etaSq_ne_zero`, `etaQuot11_ne_zero`, `etaQuot11_smul`, `etaQuot11_mul_qParam`, `tendsto_etaQuot11_mul_qParam`, `etaQuot11_S_smul` | `tau-track/TauTrack/S48/EtaQuotient.lean` | `[Lean]` (uses S35's `etaSq_smul`, `etaSqExp_conjScale`, `etaSq_S_smul`) |
@@ -103,6 +104,11 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
   period matrix, and that `W_{g−d}` has class `γ^d/d!`, are inputs (`PoincareFormula`; still `[memory]`, no source read).
   Lean has no curve of genus `g` with a map to its Jacobian torus. The equivalence "fixed by the circle ⟺ killed by
   the derivation `J_*`" used in the script is `[hand]`.
+
+- **Stage 8(c)(i): what is behind the law.** `P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)` is `[script]` on 13 discriminants. The
+  theorem (Waldspurger; Popa for real quadratic fields) is `[memory]`; no source was read. The reading of
+  `5(P_D/Ω)²` through the Birch and Swinnerton-Dyer formula of the twist is not checked. Only class number 1 was
+  tested, where the class sum has one or two terms.
 
 - **Stage 8(b): conventions found by experiment.** Zagier's `P_d` is matched by summing over all forms of
   discriminant `−d` (primitive or not) and halving when `37 | d`. This was found from the numbers (his three values
@@ -1424,3 +1430,72 @@ complex torus.
   the twist carries the `L`-value.
 - *The landscape.* S47 stage 9(c) compared Cohen's `H(r, N)`, coefficients of a form of half-integral weight, with
   `L`-values. This is the same comparison one weight lower, with points in place of numbers.
+
+## Stage 8(c)(i): geodesic periods on `X₀(11)`, the real-quadratic twin (26 Nov 2026)
+
+The script was written in a fork of this session, on the owner's question about Ramanujan, secants and geodesics, and
+the owner asked for it to be added (stage row 8(c)). This entry records it. The lead "The geodesic twin" above has
+the fork's own notes.
+
+**Objects.**
+- `f = η(z)²η(11z)²` and its period lattice `Λ = ℤΩ + ℤω₂` (`Ω = 5L(f, 1)`, `ω₂ = Ω/2 + 1.4588…i`).
+- `D > 0`, a fundamental discriminant in which 11 splits, and `K = ℚ(√D)`, a **real** quadratic field.
+- An indefinite form `Q = [11, b, c]` with `b² − 44c = D`. It has two real roots. The semicircle in the upper
+  half-plane that joins them is a **geodesic** (a straight line of hyperbolic geometry).
+- The **automorph** `γ_Q ∈ Γ₀(11)`: the matrix built from the least solution `(t, u)` of Pell's equation
+  `t² − Du² = 4`. It maps the semicircle to itself, sliding every point along it by the same distance. So the image
+  of the semicircle in `X₀(11)` closes up: a **closed geodesic**.
+- **Narrow classes.** For these `D` the class number is 1. If the fundamental unit has norm `−1` there is one closed
+  geodesic; if it has norm `+1` there are two, from `Q` and `Q′ = [−11, b, −c]`.
+- The twist `E_D` of 11a1, with `L(E_D, s) = L(f ⊗ χ_D, s)`. Its sign is `+1`, so `L(E_D, 1)` can be non-zero.
+
+**Maps.**
+- The **period map** `Γ₀(11) → Λ`, `γ ↦ φ(γτ) − φ(τ) = 2πi∫_τ^{γτ} f dz`. It does not depend on `τ` and is a homomorphism
+  (`[Lean]`: `period11`, `period11_mul`). It is the map `p : H → L` of stage 5(a), with `H = H₁(X₀(11), ℤ)`.
+- `Q ↦ p(Q) = p(γ_Q)`: the integral of `f` once round the closed geodesic. It pairs the homology class of the geodesic
+  with `f`.
+- The class sum `P_D`: `p(Q)`, or `p(Q) + p(Q′)`.
+
+**Result** `[script]`, `scripts/numerics/geodesic_periods_11a.py` (mpmath, 30 digits), for
+`D = 5, 12, 37, 53, 56, 69, 92, 93, 133, 141, 152, 188, 213`:
+- `p(Q) = mΩ + nω₂` with integers `m, n`.
+- Unit of norm `−1`: `p(Q)` is real. Norm `+1`: `p(Q′)` is the complex conjugate of `p(Q)`.
+- `P_D` is an integer multiple of `Ω`, and **`P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)`**. With `L(f, 1) = Ω/5`:
+  **`L(E_D, 1)·√D/Ω = 5·(P_D/Ω)²`**, to `10⁻¹¹` (the errors found are below `1.1 × 10⁻¹²`).
+
+Also in the script, from the fork's question: `Σ_n sech(πn) = θ(e^{−π})² = √2·ϖ/π = 1.18034059901609…` (25 digits), and
+the secant Dirichlet series `Σ sec(πn√r)/n²` at `r = 2, 6` against `−π²/3`, `2π²/3` (to `10⁻⁴`; `[memory]` for the
+values).
+
+**Worked example.**
+
+| `D` | 5 | 12 | 37 | 53 | 56 | 69 | 92 | 93 | 133 | 141 | 152 | 188 | 213 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| `P_D/Ω` | 1 | 1 | 1 | 2 | −2 | 3 | 1 | −1 | 2 | −2 | 2 | 2 | 1 |
+| `L(E_D, 1)√D/Ω` | 5 | 5 | 5 | 20 | 20 | 45 | 5 | 5 | 20 | 20 | 20 | 20 | 5 |
+
+- `D = 5`: `Q = [11, 7, 1]`, with roots `(−7 ± √5)/22`. Pell: `3² − 5·1² = 4`. `γ_Q = [[−2, −1], [11, 5]]`, of trace 3.
+  `p(Q) = Ω`: the closed geodesic is the real cycle of the torus `ℂ/Λ`.
+- `D = 69`: `p(Q) = 2Ω − ω₂`, `p(Q′) = 2Ω − ω̄₂`, and `P_D = 4Ω − 2·Re ω₂ = 3Ω`.
+
+**What it means.**
+1. For `D > 0` the explicit cycle is a closed curve on `X₀(11)`, not a point. Its period is a vector of the lattice,
+   with integer coordinates. It is an explicit element of `H₁`, the lattice of stage 5.
+2. The square of that integer is a central `L`-value. For `D < 0` (stage 8(a)) the height of a point was a derivative
+   `L′`; for `D > 0` the square of a period is a value `L`.
+3. The same 5 appears: `L(E_D, 1)·√D/Ω = 5·(integer)²`.
+4. The theorem behind the law (Waldspurger; Popa) is `[memory]`.
+
+**Physical reading (an analogy).** Closed geodesics on a hyperbolic surface are the periodic orbits of a free
+particle on it, and Selberg's trace formula relates their lengths to the spectrum of the Laplacian (`[memory]`). The
+length of the geodesic of `Q` is `2·log((t + u√D)/2)`. S45 worked with the shortest closed geodesic (the systole) and
+the same Laplacian.
+
+**The tandem line.**
+- *Twin.* The Heegner point of stages 1 and 8(a): `D < 0`, a CM point, a point of `E(K)`, `L′`, an extension class.
+  Here: `D > 0`, a closed geodesic, a period in `Λ`, `L`, a class in `H₁`. On the Hodge side the twin of a period is the
+  pairing of a homology class with a differential form: the definition of the Hodge structure itself.
+- *Special point and transport.* The real quadratic irrationals, roots of `Q`; the same map `φ`.
+- *Four curves, Heegner points, the split.* For a unit of norm `+1` the two geodesics have conjugate periods. Their
+  sum is real, as the trace of a Heegner point was rational; their difference is a multiple of `Im ω₂`.
+- *The landscape.* `θ²`, the generating series of `r₂` in stage 4, is `Σ sech`: Ramanujan's side of the fork's question.

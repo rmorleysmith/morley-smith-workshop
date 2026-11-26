@@ -86,6 +86,17 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S48 stage 8(c): geodesic periods on `X₀(11)` (26 Nov 2026, `scripts/numerics/geodesic_periods_11a.py`)
+
+mpmath, 30 digits, 2 seconds, asserting. Written in a fork; recorded in stage 8(c)(i). Record:
+`docs/S48-PROGRESS.md`, stage 8(c)(i).
+- `Σ_n sech(πn) = θ(e^{−π})² = √2ϖ/π = 1.180340599016096226` (to `10⁻²⁵`; also at `t = 7/5`).
+- `Σ sec(πn√r)/n²`, partial sums to 200000: `−3.289881` (`r = 2`; `−π²/3 = −3.289868`), `6.579732` (`r = 6`;
+  `2π²/3 = 6.579736`); margin `10⁻⁴`.
+- For `D = 5, 12, 37, 53, 56, 69, 92, 93, 133, 141, 152, 188, 213`: `p(Q) ∈ ℤΩ + ℤω₂` (to `10⁻¹⁰`);
+  `P_D/Ω = 1, 1, 1, 2, −2, 3, 1, −1, 2, −2, 2, 2, 1`; `L(f ⊗ χ_D, 1)√D/Ω = 5(P_D/Ω)²` to `10⁻¹¹` (observed errors
+  below `1.1 × 10⁻¹²`, below `10⁻²⁸` for `D ≤ 93`).
+
 ## S48 stage 8(b): Heegner points on 37a1 (26 Nov 2026, `scripts/numerics/heegner_37a.py`)
 
 mpmath, 34 digits, 3 seconds, asserting. Record: `docs/S48-PROGRESS.md`, stage 8(b).

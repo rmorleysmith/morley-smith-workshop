@@ -117,6 +117,16 @@ Bertolini–Darmon–Prasanna (link dead); Zhang 1997 (paywall).
 - `[not found]`, so still `[memory]`: Carlson's theorem on extensions (an nLab page cites Peters–Steenbrink §7.1.2;
   not read; a second search at stage 5(a) found no readable statement, and the stage proves its case directly); the Beilinson–Bloch conjecture; Poincaré's formula `[W_d] = θ^{g−d}/(g−d)!`.
 
+## 5b. Geodesic periods (stage 8(c)); all `[memory]`, none read
+
+- Waldspurger (1985): central values of `L`-functions as squares of toric periods.
+- Popa (2006): the case of real quadratic fields, with closed geodesics; the law `P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)`
+  is tested in `geodesic_periods_11a.py` in this normalisation, which was found from the numbers.
+- Shintani (1975), Kohnen (1985), Kohnen–Zagier: cycle integrals as coefficients of forms of half-integral weight.
+- Duke–Imamoḡlu–Tóth (2011): cycle integrals of `j` and mock modular forms. Bruinier–Ono (2010): Heegner divisors,
+  `L(E_D, 1)` and `L′(E_D, 1)` through harmonic Maass forms.
+- Lalín–Rodrigue–Rogers (2014), Berndt–Straub (2016): the secant Dirichlet series at quadratic irrationals.
+
 ## 6. Regrading of the plan (`docs/S48-PLAN.md`)
 
 | Plan item | Was | Now | Note |
