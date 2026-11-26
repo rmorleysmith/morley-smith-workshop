@@ -4469,8 +4469,9 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
 2. **The Weil form.** S47: the circle of a member is the matrix `cos θ + sin θ·J`; a `K`-linear map pulls the
    `K`-determinant back to its determinant times it; and `det(cos θ + sin θ·J) = e^{i(p−q)θ}` on every member.
 3. **Hodge on the family.** S47's `weilClasses_circle_iff`, split into its two classes.
-4. **The shape.** `SemiregularTransport` asks for "Hodge at every member"; 3 with `p = q = n` supplies it for both
-   classes.
+4. **The shape.** `SemiregularTransport` asks for a connected family, a seed (algebraic at one member) and "Hodge at
+   every member"; the first two are hypotheses of the theorem, and 3 with `p = q = n` supplies the third for both
+   classes. Without the seed the input is empty: with no algebraic classes at all it holds (`semiregularTransport_empty`).
 5. **Necessity.** If both classes were algebraic at a member and algebraic classes are Hodge there, 3 gives `p = q`.
 
 ### S48 stage 13(b). Fixed by the circle is type `(k, k)` (`tau-track/TauTrack/S48/CircleType.lean`, 26 Nov 2026)

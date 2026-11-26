@@ -1,6 +1,7 @@
 module
 
 public import TauTrack.S47.WeilFamily
+public import Mathlib.Topology.Instances.Matrix
 import Mathlib.Tactic
 
 /-!
@@ -24,10 +25,13 @@ In S47's coordinates: `K ⊗ ℝ = ℂ`, the space is `ℂ^{p+q}`, the members o
 * `fixed_iff_weight_eq_zero`: a non-zero complex-valued class on which the circle acts through `e^{iwθ}` (weight
   `w = a − b` for a class of type `(a, b)`) is fixed by the circle iff `w = 0`.
 * `weilForm_weight`: the `K`-determinant has weight `p − q` at every member.
-* `SemiregularTransport Fam Alg φ`: **the named input**: if `φ` is Hodge at every member of `Fam`, it is algebraic at
-  every member of `Fam`.
-* `weil_algebraic_of_semiregularTransport`: **the shape of Markman's theorem**: for signature `(n, n)`, semiregular
-  transport of the two Weil classes implies that they are algebraic at every member of the family.
+* `SemiregularTransport Fam Alg φ`: **the named input**: on a connected family, if `φ` is algebraic at one member (the
+  seed) and Hodge at every member, it is algebraic at every member.
+* `semiregularTransport_hodge`, `semiregularTransport_empty`: the input can hold, and it holds with no algebraic
+  classes at all, so it does not make any class algebraic without the seed.
+* `weil_algebraic_of_semiregularTransport`: **the shape of Markman's theorem**: for signature `(n, n)`, if the two Weil
+  classes are algebraic at one member and have semiregular transport along a connected family, they are algebraic at
+  every member.
 * `not_weil_algebraic_of_ne`: for signature `(p, q)` with `p ≠ q`, if algebraic classes are Hodge classes then the
   two Weil classes are not both algebraic at any member.
 
@@ -117,26 +121,46 @@ theorem weilForm_weight {P : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ} (hP
   rfl
 
 /-- **Semiregular transport**, the named input. `Fam` is a set of members, `Alg P` the algebraic classes at `P`. The
-statement: if `φ` is a Hodge class at every member of `Fam`, then it is algebraic at every member of `Fam`.
+statement: if `Fam` is connected, `φ` is algebraic at one member `P₀` of `Fam` (the seed), and `φ` is a Hodge class at
+every member of `Fam`, then `φ` is algebraic at every member of `Fam`.
 
-For the Weil classes on the family of Weil type through `X × X̂` this is Markman's theorem that his sheaf is
-semiregular, with the semiregularity theorem of Buchweitz and Flenner. It is a statement about one class: for every
-class it would be the variational Hodge conjecture. -/
+This is the variational Hodge conjecture (Grothendieck) for the one class `φ` along `Fam`. For the Weil classes on
+the family of Weil type through `X × X̂`, Markman obtains it from a sheaf at `P₀ = X × X̂` that is semiregular, with
+the semiregularity theorem of Buchweitz and Flenner. Their theorem needs the seed to be the class of a semiregular
+sheaf; the antecedent here asks only that it be algebraic, so for a general class this input says more than their
+theorem. The seed itself is a separate hypothesis of `weil_algebraic_of_semiregularTransport`, and
+`semiregularTransport_empty` shows that the transport alone makes no class algebraic. -/
 def SemiregularTransport (Fam : Set (Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ))
     (Alg : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ → Set (WClass p q)) (φ : WClass p q) : Prop :=
-  (∀ P ∈ Fam, IsHodgeAt P φ) → ∀ P ∈ Fam, φ ∈ Alg P
+  IsPreconnected Fam → (∃ P₀ ∈ Fam, φ ∈ Alg P₀) → (∀ P ∈ Fam, IsHodgeAt P φ) → ∀ P ∈ Fam, φ ∈ Alg P
 
-/-- **The shape of Markman's theorem.** For signature `(n, n)`: if the two Weil classes have semiregular transport
-along a family of members, they are algebraic at every member. The hypothesis "Hodge at every member" of the
-transport is discharged by S47's theorem. -/
+/-- The named input can hold: it does when the algebraic classes at each member are its Hodge classes. -/
+theorem semiregularTransport_hodge (Fam : Set (Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ)) (φ : WClass p q) :
+    SemiregularTransport Fam (fun P => {ψ | IsHodgeAt P ψ}) φ :=
+  fun _ _ h => h
+
+/-- **The seed cannot be dropped.** With no algebraic classes at any member, the transport holds (its seed is
+missing), and `φ` is algebraic nowhere. So the transport by itself makes no class algebraic; algebraicity at every
+member needs the seed as well. -/
+theorem semiregularTransport_empty (Fam : Set (Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ)) (φ : WClass p q) :
+    SemiregularTransport Fam (fun _ => ∅) φ :=
+  fun _ ⟨_, _, h⟩ _ => h.elim
+
+/-- **The shape of Markman's theorem.** For signature `(n, n)`, on a connected family of members: if the two Weil
+classes are algebraic at one member `P₀` (the seed; for Markman, `X × X̂`, from his sheaf) and have semiregular
+transport along the family, they are algebraic at every member. The remaining hypothesis of the transport, "Hodge at
+every member", is S47's theorem. -/
 theorem weil_algebraic_of_semiregularTransport {n : ℕ}
     {Fam : Set (Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ)} (hFam : ∀ P ∈ Fam, IsUnit P.det)
+    (hconn : IsPreconnected Fam)
     {Alg : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ → Set (WClass n n)}
+    {P₀ : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ} (hP₀ : P₀ ∈ Fam)
+    (hseed : weilRe n n ∈ Alg P₀ ∧ weilIm n n ∈ Alg P₀)
     (hRe : SemiregularTransport Fam Alg (weilRe n n))
     (hIm : SemiregularTransport Fam Alg (weilIm n n)) :
     ∀ P ∈ Fam, weilRe n n ∈ Alg P ∧ weilIm n n ∈ Alg P := fun P hP =>
-  ⟨hRe (fun Q hQ => ((isHodgeAt_weil_iff (hFam Q hQ)).2 rfl).1) P hP,
-    hIm (fun Q hQ => ((isHodgeAt_weil_iff (hFam Q hQ)).2 rfl).2) P hP⟩
+  ⟨hRe hconn ⟨P₀, hP₀, hseed.1⟩ (fun Q hQ => ((isHodgeAt_weil_iff (hFam Q hQ)).2 rfl).1) P hP,
+    hIm hconn ⟨P₀, hP₀, hseed.2⟩ (fun Q hQ => ((isHodgeAt_weil_iff (hFam Q hQ)).2 rfl).2) P hP⟩
 
 /-- **The signature condition is necessary.** If `p ≠ q` and the algebraic classes at a member are Hodge classes
 there, the two Weil classes are not both algebraic at that member. -/

@@ -33,7 +33,7 @@ the Hodge side the square `E_i × E_i` with its four curves, the Weil classes, a
 | **It is not trivial** | `θ^c/c!` is a primitive vector of `Λ^{2c}(ℤ^{2g})`: `latticeDivPow_primitive` `[Lean]` | the twist points have infinite order, and the twists positive rank: `not_isOfFinAddOrder_twistPoint_neg7` (and three more), `finrank_heegnerTwist_pos` `[Lean]` |
 | **How a cycle is detected** | fixed by the Deligne circle; on any Hodge structure of weight `2k` this is type `(k, k)`: `mem_piece_iff_circle_fixed` `[Lean]` | its class in `ℂ/Λ`, an extension of `ℤ` by the lattice: `exists_isExtIso_iff`, `extClass_eq_iff`; on TauCeti's mixed Hodge structures: `extension`, `exists_shear_iff_isExtIso` `[Lean]` |
 | **The special point** | `X × X̂`, where the Weil classes are polynomials in three divisor classes: `weilClass_mem_siegel` `[Lean]`, `markman_spinors.py` `[script]` | the cusp `0` of `X₀(11)`, whose class has order exactly 5: `addOrderOf_extClass_cusp` `[Lean]`; the CM points `τ_D` `[script]` |
-| **The transport** | semiregular deformation, a named input: `SemiregularTransport`, `weil_algebraic_of_semiregularTransport` `[Lean]`, conditional | the modular parametrisation, a named input (modularity): `BSDInputs11`, `birchSwinnertonDyer_11a1` `[Lean]`, conditional |
+| **The transport** | semiregular deformation, a named input, with the seed (algebraic at one member) a second hypothesis: `SemiregularTransport`, `weil_algebraic_of_semiregularTransport` `[Lean]`, conditional | the modular parametrisation, a named input (modularity): `BSDInputs11`, `birchSwinnertonDyer_11a1` `[Lean]`, conditional |
 | **A bound from a special fibre, a bound from an object** | `NS(J₀(23))` has rank at most 2 by Frobenius at `p = 2, 5, 7`, at least 2 by two curves: `x0_23_exact.py` `[script]` | the torsion of 11a1 has order at most 5 by reduction at 3, at least 5 by the point `(5, 5)`: `card_torsion_curve11a2` `[Lean]` |
 | **The finite groups** | the glue `Λ²ℤ⁴/(NS ⊕ T) ≅ (ℤ/2N)²`, of order 64 at `N = 4`: `glueEquiv`, `gap_sixty_four_index` `[Lean]` | torsion `ℤ/5`, Tamagawa number 5 at 11: `card_torsion_curve11a2`, `tamagawaNumberAt_curve11a2_primeEleven` `[Lean]` |
 | **Degeneration** | the Tate parameter `q` as an extension class, monodromy `1 + N`, cokernel of order `|m|`: `exists_isExtIso_tate_iff`, `monodromy_isExtIso`, `index_range_grN` `[Lean]` | the same object: `c₁₁ = v₁₁(q) = 5`, `level11_three_fives` `[Lean]` |
@@ -115,10 +115,11 @@ curve and its image `T₂⁻¹(X)`; the rank is exactly 2 by Frobenius at `p = 2
 the cusp class has order 11 (`x0_23_exact.py`, `[script]`). Modulo 3 the surface becomes `E′ × E′` and the rank is 4:
 the four curves return in the special fibre (`[hand]`).
 
-**The shape of Markman's theorem (stage 13).** For signature `(n, n)`: if the two Weil classes have semiregular
-transport along the family, they are algebraic at every member (`weil_algebraic_of_semiregularTransport`). Lean
-supplies "Hodge at every member" (S47). The input stands for Markman's sheaf, its semiregularity, and the theorem of
-Buchweitz and Flenner. For `p ≠ q` the classes have weight `p − q ≠ 0` and are not Hodge. And the definition of Hodge
+**The shape of Markman's theorem (stage 13).** For signature `(n, n)`, on a connected family: if the two Weil classes
+are algebraic at one member (the seed) and have semiregular transport along the family, they are algebraic at every
+member (`weil_algebraic_of_semiregularTransport`). Lean supplies "Hodge at every member" (S47). The seed stands for
+Markman's sheaf at `X × X̂`; the transport, for its semiregularity and the theorem of Buchweitz and Flenner. The
+transport alone makes no class algebraic (`semiregularTransport_empty`). For `p ≠ q` the classes have weight `p − q ≠ 0` and are not Hodge. And the definition of Hodge
 class used throughout (fixed by the circle) is the classical one (type `(k, k)`) on TauCeti's Hodge structures
 (`mem_piece_iff_circle_fixed`).
 
@@ -144,7 +145,7 @@ are one point (the generation is `[hand]`). The formula then reads `L(f, 1) = Ω
 | | Stage 12 | Stage 13 |
 |---|---|---|
 | Statement | TauCeti's `BirchSwinnertonDyer` for 11a1 | the Weil classes are algebraic on the family of signature `(n, n)` |
-| Named input | modularity, Manin constant 1, rank 0, `Ш` trivial | `SemiregularTransport` for the two Weil classes |
+| Named input | modularity, Manin constant 1, rank 0, `Ш` trivial | the seed (both Weil classes algebraic at one member) and `SemiregularTransport` for each |
 | What Lean supplies | the continuation argument; `L(f, 1) ≠ 0`; torsion; Tamagawa product; regulator | the Weil classes are Hodge at every member; weights |
 | What the input is | the transport from CM points to rational points, and the finiteness theorems | the transport of a sheaf across the family |
 
@@ -218,6 +219,10 @@ Full text: CS1–CS3 in `docs/S48-PLAN.md` §6 (CS1 revised in `docs/S48-PROGRES
 - Stage 6(d), added in a fork on the owner's word, was overlooked until stage 11 and then carried out.
 - Stage 12 began with six inputs; the torsion order and the Tamagawa product were then proved, leaving the four of
   the brief.
+- `SemiregularTransport` was first stated as "Hodge at every member implies algebraic at every member", with no seed;
+  that is the Hodge conjecture for the class along the family, more than the transport supplies. After a review (26
+  Nov 2026) the seed (algebraic at one member) and connectedness are antecedents, the seed is a separate hypothesis
+  of the theorem, and `semiregularTransport_empty` shows the transport alone gives nothing.
 
 ## 11. Verification
 

@@ -703,8 +703,9 @@ categories given by a kernel; Orlov's `D^b(X × X) → D^b(X × X̂)` acts on co
 
 **Semiregularity** (Bloch; Buchweitz and Flenner). A sheaf `E` is semiregular when the map
 `Ext²(E, E) → ⊕ H^{q+2}(Ω^q)` is injective; then `E` deforms wherever its class stays a Hodge class (`[source, S]`).
-*Example:* as a named input, `SemiregularTransport`; with it the Weil classes are algebraic on the whole family of
-signature `(n, n)` `[Lean: weil_algebraic_of_semiregularTransport]`, conditional.
+*Example:* as a named input, `SemiregularTransport`; with it and a seed (the Weil classes algebraic at one member) they
+are algebraic on the whole connected family of signature `(n, n)` `[Lean: weil_algebraic_of_semiregularTransport]`,
+conditional.
 
 **Extension of mixed Hodge structures** (old: "a point as an extension"; Carlson). A mixed Hodge structure `E`
 with a substructure `A` and quotient `B`; the classes form a group `Ext¹(B, A)`. For `B = ℤ`, `A = H₁` of a torus

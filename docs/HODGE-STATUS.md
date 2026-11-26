@@ -111,8 +111,8 @@ None of these is connected to our lattice Hodge structures, and the first two ar
    side on the Weil family is Lean. The theorem "divisor algebra = Lefschetz invariants" in general is `[source, S]`.
 4. **Families** (Hodge side closed). That the Weil classes are Hodge along the whole family is now a theorem
    (`weilClasses_circle_iff`). The algebraic side is the variational conjecture, a wall (§5).
-   S48: the algebraic side as a named input (`SemiregularTransport`), and the conditional theorem
-   (`weil_algebraic_of_semiregularTransport`).
+   S48: the algebraic side as two named inputs (a seed at one member, and `SemiregularTransport` along a connected
+   family), and the conditional theorem (`weil_algebraic_of_semiregularTransport`).
 5. **Degenerations** (narrowed). Monodromy invariance of subtorus classes is Lean; the limiting mixed Hodge structure
    and the theorem of the fixed part are not (`S47-LIMITS.md`, W3).
 6. **The Schottky thread** (two of three closed).
