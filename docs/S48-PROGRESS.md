@@ -27,7 +27,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 2 | B1: **the Abel–Jacobi curve class `γ = Σ a_k ∧ b_k` is Hodge on `ℂ^g/(ℤ^g + Zℤ^g)` for every `Z ∈ ℍ_g`**, and so is every divided power `γ^d/d!`; `Λ(A)` sends the bivector of `S` to that of `ASAᵀ`; Poincaré's formula as a named input (`S48/AbelJacobiClass.lean`); off the product locus the single axis classes are not Hodge (`scripts/numerics/curve_class_hodge.py`) | done 26 Nov 2026 | see git log |
 | 3 | D2, D1. (a): **the secant condition as arithmetic in `ℚ[Θ]`**: for `n = 3`, `ch(I(kΘ)) ∈ ⟨α, β⟩` iff `k = 1`, `m = d + 1` (Markman's sheaf); `ch = α + β`; the line through `ch(F^∨)` and `ch(F)` meets `t ↦ exp(tΘ)` only at `t² = −d`; for `n = 2`, the ideal sheaf of `d` points has `ch = α`; for genus `≥ 4` curve-ideal sheaves are never secant (`scripts/numerics/secant_sheaf.py`). (b): Lean: **`ΛM` as a module over the Clifford algebra of `M* × M`** (wedge and contraction), written directly on `ExteriorAlgebra R M` (TauCeti has the general theory, `spinAction`); the anticommutator is Markman's pairing; **annihilators of spinors are isotropic**; **the spinor `1` is annihilated exactly by `M* × 0`, and `1 + a ∧ b` by the graph `{(d, d(b)a − d(a)b)}`** (`S48/SpinorModule.lean`) | done 26 Nov 2026 | see git log |
 | 4 | A3: **the isogeny cycles `T_n = Σ_{deg φ = n} Γ_φ` on `E_i × E_i`**: `D_φ` is linear in `φ`; `[T_n] = r₂(n)([E × 0] + n[0 × E])`; `Δ · T_n = (n + 1)r₂(n)`; `T_m · T_n = (m + n)r₂(m)r₂(n)`; each `T_n` Hodge (`S48/HeckeCycles.lean`); `r₂` as the coefficients of `θ²`, and the primary sum of `φ²` as `η(4z)⁶` (`scripts/numerics/isogeny_cycles.py`) | done 26 Nov 2026 | see git log |
-| 5 | C1: points as extensions | | |
+| 5 | C1: points as extensions. (a): **a point of a complex torus as an extension of `ℤ` by the lattice**: the extension `E_z` (the lattice `H × ℤ` with period map `(h, n) ↦ p(h) − n·z`); **`E_z ≅ E_{z′}` iff `z′ − z` is a period**, so the classes are the points of the torus `L/p(H)`; **an integral class in `F⁰` lifting 1 exists iff the class is zero**; the Baer sum is the sum of the points; **the cusp class at level 11 has order exactly 5** (`S48/PointExtension.lean`); the classes of the cusp and of the four Heegner points in coordinates `ℝ²/ℤ²` (`scripts/numerics/point_extensions_11a.py`). (b), next: the same object as an instance of TauCeti's `MixedHodgeStructure`, or a construction sheet | (a) done 26 Nov 2026 | see git log |
 | 6 | D3: Markman at `n = 1, 2` in our coordinates | | |
 | 7 | B2 and the eta congruence mod 11 | | |
 | 8 | A2: Gross–Zagier and Gross–Kohnen–Zagier numerically | | |
@@ -47,7 +47,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 3 | The secant sheaf count `m = d + 1`, `k = 1` | `[script]` (stage 3(a)); the Chern characters fed to it are `[hand]` | `[script]` | 3(a) | done |
 | 4 | Hecke correspondences on `E_i × E_i` (the isogeny cycles `T_n`) | `[Lean]` (stage 4) | `[Lean]` | 4 | done |
 | 5 | `η(z)²η(11z)² ≡ Δ (mod 11)` | `[script]` | `[Lean]` | 7 | |
-| 6 | Points as extensions | `[memory]` | `[Lean]` | 5 | |
+| 6 | Points as extensions | `[Lean]` in the period-map model, with integral isomorphisms (stage 5(a)); the general theorem (Carlson) `[memory]`; the instance on TauCeti's `MixedHodgeStructure` not yet built | `[Lean]` | 5 | (a) done; (b) next |
 | 7 | The Clifford module; Markman at `n = 1` | the module and the first pure spinors: `[Lean]` (stage 3(b)); Markman at `n = 1`: `[hand]` | `[Lean]` | 3(b), 6 | 3(b) done; stage 6 next for the rest |
 | 8 | `θ^c/c!` primitive; S43's gap 64 | `[script]` | `[Lean]` | 11 | |
 | 9 | Gross–Zagier, Gross–Kohnen–Zagier numerically | new | `[script]` | 8 | |
@@ -59,6 +59,8 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **A point of a torus as an extension**: the period map `p_z(h, n) = p(h) − n·z` of `E_z` on `H × ℤ`; isomorphisms of extensions (identity on `H` and on `ℤ`, compatible with the period maps); the shear `(h, n) ↦ (h + nμ, n)`; **`E_z ≅ E_{z′}` iff `z′ − z ∈ p(H)`**; split iff `z ∈ p(H)`; **an integral lift of 1 killed by the period map exists iff `z ∈ p(H)`**; the class map `L → L/p(H)`, onto, with **equal classes iff isomorphic**; **Baer sum: `p_z(h, n) + p_{z′}(h′, n) = p_{z+z′}(h + h′, n)`**; a map that is the identity on `H_ℂ` carries `ker P` into `ker P′` iff `P′ ∘ φ = P`; **level 11: the extension of `k·((0) − (∞))` splits iff `5 ∣ k`; the class has order exactly 5** | `perExt`, `perExt_apply`, `IsExtIso`, `shear`, `exists_isExtIso_iff`, `exists_isExtIso_zero_iff`, `exists_lift_iff`, `extClass`, `extClass_surjective`, `extClass_eq_iff`, `extClass_eq_zero_iff`, `perExt_add`, `comp_eq_iff_ker`, `cusp_extension_split_iff`, `addOrderOf_extClass_cusp` | `tau-track/TauTrack/S48/PointExtension.lean` | `[Lean]` (any abelian groups `H`, `L`; the level-11 part uses S35(g)) |
+| **Extension classes on 11a1 in coordinates**: `z = aΩ + bω₂`, class `(a, b) ∈ ℝ²/ℤ²`; the cusp: `φ(0) = L(f, 1) = Ω/5`, class `(1/5, 0)`, `n·z` a period iff `5 ∣ n` (`n ≤ 25`); the four Heegner classes: `5(2a + b) ∈ ℤ` (the trace is 5-torsion), no multiple `n ≤ 2000` is a period; **the point of `z₋₇ + z₋₈` is the chord sum `P₋₇ + P₋₈`**, and of `2z₋₇` the tangent double | asserts A–C | `scripts/numerics/point_extensions_11a.py` | `[script]` (mpmath, 50 digits) |
 | **The isogeny cycles on `E_i × E_i`**: **`D_φ = a·D₁ + b·D_i`** (the reduced class is linear in `φ = a + bi`); the Gaussian integers of norm `n` as a finite set, `r₂(n)` its size, stable under `φ ↦ −φ`, coordinates summing to 0; `T_n = Σ Γ_φ`, a Hodge class; **`[T_n] = r₂(n)·[E × 0] + n·r₂(n)·[0 × E]`**; **`Δ · T_n = (n + 1)·r₂(n)`**; **`T_m · T_n = (m + n)·r₂(m)·r₂(n)`**; `r₂(0..5) = 1, 4, 4, 0, 4, 8` | `reducedClass_eq`, `gaussNorm`, `mem_gaussNorm`, `r₂`, `neg_mem_gaussNorm`, `sum_fst_gaussNorm`, `sum_snd_gaussNorm`, `heckeCycle`, `heckeCycle_mem`, `heckeCycle_eq`, `diag_mul_heckeCycle`, `heckeCycle_mul_heckeCycle`, `r₂_values` | `tau-track/TauTrack/S48/HeckeCycles.lean` | `[Lean]` |
 | **Isogeny cycles, by enumeration**: `r₂(n)` = coefficient of `θ²` = `4(d₁ − d₃)`; `Δ · T_n` and `T_m · T_n`; `Σφ = 0`, `Σa² = n·r₂(n)/2`, `Σab = 0`; **the sum of `φ²` over primary `φ` of norm `n` is the coefficient of `η(4z)⁶`** | `run` (asserts A–D) | `scripts/numerics/isogeny_cycles.py` | `[script]`, `n ≤ 200` |
 | **The spinor module on `ΛM`**: `c(d, v)x = v ∧ x + d ⌟ x`; **`c(p)² = d(v)`** (the hyperbolic form `dualProd`); the algebra map `CliffordAlgebra(dualProd R M) → End(ΛM)`; **`c(p)c(q) + c(q)c(p) = p₁(q₂) + q₁(p₂)`**; if `c(p)s = 0` then `Q(p)·s = 0`; **if `c(p)s = c(q)s = 0` then the pairing of `p, q` kills `s`** (annihilators are isotropic); `c(p)1 = p₂`, so **`1` is annihilated exactly by `M* × 0`**; the graph `{(d, d(b)a − d(a)b)}` is isotropic and **annihilates `1 + a ∧ b`** | `spinorGen`, `spinorGen_apply`, `spinorGen_sq`, `spinorRep`, `spinorRep_ι`, `spinorGen_anticomm`, `smul_eq_zero_of_spinorGen_eq_zero`, `polar_smul_eq_zero_of_spinorGen_eq_zero`, `spinorGen_one`, `spinorGen_one_eq_zero_iff`, `dualProd_graph_wedge`, `spinorGen_one_add_wedge` | `tau-track/TauTrack/S48/SpinorModule.lean` | `[Lean]`, over any commutative ring |
@@ -87,6 +89,14 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
   period matrix, and that `W_{g−d}` has class `γ^d/d!`, are inputs (`PoincareFormula`; still `[memory]`, no source read).
   Lean has no curve of genus `g` with a map to its Jacobian torus. The equivalence "fixed by the circle ⟺ killed by
   the derivation `J_*`" used in the script is `[hand]`.
+
+- **Stage 5(a): what the Lean statement does not contain.**
+  - That `(H × ℤ, W, F)` is a mixed Hodge structure in TauCeti's sense (`MixedHodgeStructure`): stage 5(b).
+  - That every extension of `ℤ` by `H` is some `E_z` (`[hand]`: the lattice sequence splits because `ℤ` is free; and
+    `M_ℂ/F⁰M_ℂ ≅ H_ℂ/F⁰H_ℂ = L` because `F⁰` meets `H_ℂ` in `F⁰H_ℂ` and maps onto the quotient `ℂ`).
+  - That `E_z` is the relative homology `H₁(E, {O, P}; ℤ)` (`[memory]`).
+  - The classes of the Heegner points: their `z`-values exist only in the script ((HU) again).
+  - Carlson's general theorem, `Ext¹(A, B) = W₀Hom(A, B)_ℂ/(F⁰ + Hom_ℤ)`, is `[memory]`; not used.
 
 ## Construction sheets
 
@@ -643,3 +653,107 @@ the surface `E_i × E_i`. We call it the **isogeny cycle** `T_n`.
   part `D_φ` does not.
 - *The landscape.* `r₂(n) = 4(d₁(n) − d₃(n))` (`[script]`): a divisor sum, like `σ` in stage 1 of S47; `η(4z)⁶` is an eta
   product.
+
+## Stage 5(a): a point of a complex torus as an extension (26 Nov 2026)
+
+**Search first.**
+- Mathlib: extensions of groups (`GroupTheory/GroupExtension/`) and `Ext` in abelian categories; nothing with
+  filtrations.
+- TauCeti: `Geometry/Hodge/Mixed/` has `MixedHodgeStructure`, the category `MixedHodgeStructureCat`, and a proof that
+  it is abelian. `CategoryTheory/Exact/YonedaExt/` has the Yoneda `Ext¹` of an exact category, with the Baer sum. No
+  `Ext¹` of Hodge structures is computed. "Carlson" occurs only in a book reference (`PeriodDomain.lean`).
+- **A fact that shapes 5(b).** The morphisms of `MixedHodgeStructureCat` are rational maps (its docstring: "A morphism
+  is still a single rational map"). An `Ext¹` taken in that category is `L/p(H ⊗ ℚ)`: points up to torsion. The cusp
+  class below is zero there. The integral statement needs integral isomorphisms, and this stage uses them.
+- Source: Carlson's theorem stays `[memory]` (a second search found no readable statement). This stage proves the
+  case it needs from the definitions.
+
+**Objects.**
+- A **lattice** `H`: a free abelian group of finite rank. For a complex torus `A` it is `H₁(A, ℤ)`. For `E = ℂ/Λ` it is
+  `Λ`. (In Lean `H` is any abelian group.)
+- A complex vector space `L` and the **period map** `p : H → L`, a homomorphism of groups. The torus is `A = L/p(H)`.
+  For `E`: `L = ℂ` and `p` is the inclusion `Λ ⊂ ℂ`.
+  - In Hodge terms `H` is a Hodge structure of weight `−1`: `H_ℂ = H^{−1,0} ⊕ H^{0,−1}`, `F⁰H_ℂ = H^{0,−1}`, `L = H_ℂ/F⁰`,
+    and `p` is `H → H_ℂ → H_ℂ/F⁰`.
+- `ℤ`, with the trivial Hodge structure of weight 0 (type `(0, 0)`), written `ℤ(0)`.
+- A **mixed Hodge structure** (Deligne): a lattice `M` with an increasing **weight filtration** `W` (defined over `ℚ`)
+  and a decreasing **Hodge filtration** `F` (defined over `ℂ`), such that each quotient `W_k/W_{k−1}` is a Hodge
+  structure of weight `k`.
+- The **extension `E_z`**, for `z ∈ L`:
+  - the lattice `M = H × ℤ`;
+  - weights: `W₋₁ = H × 0`, `W₀ = M`, with quotients `H` (weight `−1`) and `ℤ` (weight `0`);
+  - the period map `p_z : M → L`, `p_z(h, n) = p(h) − n·z`;
+  - the Hodge filtration `F⁰M_ℂ`: the kernel of `p_z` after tensoring with `ℂ`.
+- For a point `P = z mod Λ` of `E`, `E_z` is the relative homology `H₁(E, {O, P}; ℤ)` (`[memory]`): `H₁(E) = Λ` together
+  with one path from `P` to `O`, which is the element `(0, 1)`. The integral of `dz` along it is `−z`. Another path
+  changes `z` by a period.
+
+**Maps.**
+- The sequence `0 → H → E_z → ℤ → 0`: `i(h) = (h, 0)`, `π(h, n) = n`.
+- An **isomorphism of extensions** `φ : E_z → E_{z′}` (`IsExtIso`): a group isomorphism of `H × ℤ` with `φ ∘ i = i`,
+  `π ∘ φ = π`, and `p_{z′} ∘ φ = p_z`.
+  - The last condition is "`φ` carries `F⁰` into `F⁰`" (`comp_eq_iff_ker`, linear algebra).
+- The **shear** by `μ ∈ H`: `(h, n) ↦ (h + nμ, n)`. It replaces the chosen path by another one.
+- The **class map** `extClass p : L → L/p(H)`, `z ↦ z mod p(H)`.
+
+**Result** `[Lean]`, `tau-track/TauTrack/S48/PointExtension.lean` (standard axioms, no `sorry`).
+- `exists_isExtIso_iff`: **`E_z ≅ E_{z′}` iff `z′ − z ∈ p(H)`.**
+- `extClass_eq_iff`, `extClass_surjective`: so the isomorphism classes of these extensions are the points of
+  `L/p(H) = A`. For an elliptic curve: `Ext¹(ℤ, H₁(E)) = E(ℂ)`, in this model.
+- `exists_lift_iff`: **there is an integral element of `F⁰` lifting `1 ∈ ℤ` iff `z ∈ p(H)`**, that is, iff the class is
+  zero.
+- `perExt_add`: **the Baer sum (the group law on extensions) is the sum of the points**:
+  `p_z(h, n) + p_{z′}(h′, n) = p_{z+z′}(h + h′, n)`.
+- `cusp_extension_split_iff`, `addOrderOf_extClass_cusp`: **at level 11 the extension of `k·((0) − (∞))` splits iff
+  `5 ∣ k`; its class has order exactly 5.** Here `H` is the group of periods of `f = η(z)²η(11z)²` and `z = ∫₀^∞ f`
+  (S35(g), `int_mul_mem_periodLattice11_iff`). Lean's periods are `∫ f dz`, the script's divided by `2πi`.
+
+**Proof in two lines.** An isomorphism sends `(0, 1)` to `(μ, 1)` for some `μ ∈ H`. Comparing period maps at `(0, 1)`:
+`p(μ) − z′ = −z`. Conversely the shear by `μ` is an isomorphism.
+
+**Worked example** `[script]`, `scripts/numerics/point_extensions_11a.py` (50 digits). `E` is 11a1, `Λ = ℤΩ + ℤω₂`,
+`Ω = 1.26920930427955`, `ω₂ = Ω/2 + 1.45881661693850·i`. Write `z = aΩ + bω₂`; the class is `(a, b) ∈ ℝ²/ℤ²`.
+
+| Point | `z` | `(a, b)` mod 1 | Order of the class |
+|---|---|---|---|
+| cusp `(0)`, the point `(16, −61)` | `Ω/5 = L(f, 1)` | `(1/5, 0)` | 5 (`[Lean]`) |
+| `P₋₇` | `−0.507683721712 − 0.405629044516i` | `(0.739026742569, 0.721946514863)` | infinite |
+| `P₋₈` | `0.126920930428 − 0.536079610339i` | `(0.283737833842, 0.632524332316)` | infinite |
+| `P₋₁₉` | `0.126920930428 − 0.267524433216i` | `(0.191692276503, 0.816615446993)` | infinite |
+| `P₋₄₃` | `0.126920930428 − 0.0298895192862i` | `(0.110244440233, 0.979511119534)` | infinite |
+
+- In every Heegner row `2a + b ≡ 1/5 (mod 1)`: `z + z̄ = (2a + b)Ω`, and complex conjugation is `z ↦ z̄`, so the trace
+  `P + c(P)` is the cusp class `Ω/5`, the point `(16, −61)` of stage 1(a).
+- "Infinite" is: no multiple `n ≤ 2000` is a period (`[script]`; the smallest distance met is `0.0011`); for all `n`
+  it is the Lean theorem of stage 1(c) with the link (HU).
+- The Baer sum: the point of `z₋₇ + z₋₈` equals the chord sum `P₋₇ + P₋₈` on the curve, and the point of `2z₋₇` equals
+  the tangent double, to 40 digits.
+
+**What it means.**
+1. A point of the curve and an extension of `ℤ` by `H₁` are the same datum. A Hodge class (stages 2 and 4) is a map
+   from `ℤ` into a Hodge structure; a point is an extension of `ℤ` by one. `exists_lift_iff` joins them: the extension
+   carries a Hodge class lifting 1 exactly when it is trivial.
+2. Torsion points are extensions of finite order. The 5 in `#E(ℚ)_tors = 5` for 11a1 is the order of an extension class
+   (`[Lean]`), and that class is the number `L(f, 1)` read modulo periods: `L(f, 1)/Ω = 1/5` is the coordinate `a`.
+3. With rational morphisms the torsion disappears. So the rank of `E(ℚ)` is a statement about extensions of rational
+   mixed Hodge structures, and the torsion subgroup needs the integral lattice. The two terms of the Birch and
+   Swinnerton-Dyer formula sit in different categories.
+
+**Physical reading (an analogy).** A class `(a, b) ∈ ℝ²/ℤ²` is a pair of phases `(e^{2πia}, e^{2πib})`. A flat `U(1)`
+connection on a torus is fixed by its two holonomies (the Aharonov–Bohm phases around the two cycles), and the
+points of `E` are the degree-zero line bundles on `E`, which are such connections (`[memory]`). In this reading a
+split extension has no flux, a torsion point has phases that are roots of unity (the cusp: a fifth root of unity
+around one cycle), and a point of infinite order has a phase that never returns to 1. `docs/PHYSICS-LINKS.md` A13.
+
+**The tandem line.**
+- *Twin (Hodge).* A Hodge class is a morphism `ℤ(−p) → H^{2p}`: the group `Hom`. A point is a class in `Ext¹` of the same
+  kind of pair. For cycles of higher codimension that are homologous to zero, Griffiths' Abel–Jacobi map produces
+  an extension in the same way (`[memory]`); that is where plan C3 and A4 go.
+- *Special point and transport.* The classes above are `z = φ(τ)` for a cusp or a CM point `τ`: the extension is carried
+  from the modular curve by the parametrisation `φ` (`[script]`, (HU)).
+- *Four curves, Heegner points, the split.* The four curves span the Hodge classes of `E_i × E_i`, which are
+  `Hom(H₁E, H₁E)` respecting the Hodge structure: the cross terms of the split. A point is the next group, `Ext¹(ℤ, H₁E)`.
+  Both are read from one pair (lattice, period map). The Heegner classes have infinite order; their traces are the
+  cusp class.
+- *The landscape.* The level-11 form supplies everything: its periods are `p`, its integrals to cusps and CM points
+  are the `z`, and `L(f, 1)` is the cusp class.

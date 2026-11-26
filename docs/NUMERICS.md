@@ -86,6 +86,16 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S48 stage 5(a): extension classes on 11a1 (26 Nov 2026, `scripts/numerics/point_extensions_11a.py`)
+
+mpmath, 50 digits, under a second, asserting. Record: `docs/S48-PROGRESS.md`, stage 5(a).
+- `φ(0) = 2φ(i/√11) = L(f, 1) = Ω/5`; in coordinates `z = aΩ + bω₂` the cusp class is `(1/5, 0)`; `n·z` is a period iff
+  `5 ∣ n`, `n ≤ 25`.
+- Heegner classes `(a, b)` mod 1: `D = −7`: `(0.739026742568681, 0.721946514862638)`; `−8`:
+  `(0.283737833842228, 0.632524332315545)`; `−19`: `(0.191692276503389, 0.816615446993222)`; `−43`:
+  `(0.110244440232974, 0.979511119534051)`. `5(2a + b) ∈ ℤ` in each; no multiple `n ≤ 2000` is a period.
+- `point(z₋₇ + z₋₈) = P₋₇ + P₋₈` (chord) and `point(2z₋₇) = 2P₋₇` (tangent), to `10⁻⁴⁰`.
+
 ## S48 stage 4: isogeny cycles on `E_i × E_i` (26 Nov 2026, `scripts/numerics/isogeny_cycles.py`)
 
 Standard library, exact, under a second, asserting. Record: `docs/S48-PROGRESS.md`, stage 4.

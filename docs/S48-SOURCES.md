@@ -113,7 +113,7 @@ Bertolini–Darmon–Prasanna (link dead); Zhang 1997 (paywall).
 - Buchweitz–Flenner, arXiv:math/9912245, abstract `[P]`: a semiregularity map "for perfect complexes on arbitrary
   complex spaces", with "consequences … for the variational Hodge conjecture".
 - `[not found]`, so still `[memory]`: Carlson's theorem on extensions (an nLab page cites Peters–Steenbrink §7.1.2;
-  not read); the Beilinson–Bloch conjecture; Poincaré's formula `[W_d] = θ^{g−d}/(g−d)!`.
+  not read; a second search at stage 5(a) found no readable statement, and the stage proves its case directly); the Beilinson–Bloch conjecture; Poincaré's formula `[W_d] = θ^{g−d}/(g−d)!`.
 
 ## 6. Regrading of the plan (`docs/S48-PLAN.md`)
 

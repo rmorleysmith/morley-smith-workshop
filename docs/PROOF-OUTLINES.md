@@ -4257,3 +4257,18 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
 3. **`[T_n]`.** `Γ_φ = Γ₀ + n·V + (aD₁ + bD_i)` on the set; sum and use 2.
 4. **Intersections.** From 3 and S47's table: `Γ₁ · Γ₀ = 1`, `Γ₁ · V = 1`, `Γ₀ · Γ₀ = V · V = 0`, `Γ₀ · V = 1`.
 5. **`r₂`.** Kernel evaluation of the finite sets.
+
+### S48 stage 5(a). A point of a torus as an extension (`tau-track/TauTrack/S48/PointExtension.lean`, 26 Nov 2026)
+
+1. **The model.** `E_z` is `H × ℤ` with period map `p_z(h, n) = p(h) − n·z`. An isomorphism of extensions fixes `H`,
+   induces the identity on `ℤ`, and satisfies `p_{z′} ∘ φ = p_z`.
+2. **Classification.** (⇒) `φ(0, 1) = (μ, 1)`; the period maps at `(0, 1)` give `p(μ) − z′ = −z`. (⇐) The shear
+   `(h, n) ↦ (h + nμ, n)` with `p(μ) = z′ − z`; `abel` checks the period maps.
+3. **Hodge class iff trivial.** `p_z(h, 1) = 0` is `p(h) = z`.
+4. **Classes.** `extClass` is the quotient map `L → L/p(H)`; equality in a quotient is membership of the difference.
+5. **Baer sum.** `p(h) − nz + p(h′) − nz′ = p(h + h′) − n(z + z′)`.
+6. **Filtration.** If `φ = id` on `H_ℂ`, `P′ = P` on `H_ℂ` and `P` maps `H_ℂ` onto `L`: given `x`, pick `h ∈ H_ℂ` with
+   `P h = P x`; then `x − h ∈ ker P`, so `P′φ(x) = P′φ(h) = P h = P x`.
+7. **Level 11.** `p` is the inclusion of the period group, whose range is the group itself; S35(g) says `k·I₀` is a
+   period iff `5 ∣ k`. Order exactly 5: `5·[I₀] = 0` and `[I₀] ≠ 0`, with 5 prime.
+

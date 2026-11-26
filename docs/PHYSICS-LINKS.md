@@ -198,6 +198,18 @@ The physics column is an analogy unless it says otherwise.
 - **Later.** Markman's Weil classes come from `ℓ ⊗ ℓ` for a pure spinor `ℓ` (`[source, P]`). In Fock-space terms that is
   a two-copy overlap of a Gaussian state. Whether that reading says anything about the classes is open to us.
 
+### A13. A point as a pair of Aharonov–Bohm phases (S48 stage 5(a))
+
+- **Mathematics.** A point `z mod Λ` of `E = ℂ/Λ` is the class of an extension of `ℤ` by `Λ`, and the classes form
+  `ℂ/Λ ≅ ℝ²/ℤ²` (`[Lean]`, `S48/PointExtension.lean`). The cusp class at level 11 is `(1/5, 0)`, of order 5 (`[Lean]`);
+  the Heegner classes have irrational coordinates (`[script]`).
+- **Physics** (`[memory]`). A flat `U(1)` connection on a torus is fixed by its two holonomies, the Aharonov–Bohm
+  phases around the two cycles. The points of `E` are the degree-zero line bundles on `E`, which are these
+  connections. A torsion point has phases that are roots of unity; a point of infinite order has a phase that
+  never returns to 1.
+- **Later.** Wilson lines on a torus are the moduli that T-duality exchanges with positions (link A3).
+  Whether the rational points, as a finitely generated subgroup of the phases, have a reading there is open to us.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691
