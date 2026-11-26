@@ -3925,3 +3925,27 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
 4. **Top degree.** `powersetCard s.card s = {s}`.
 5. **Four curves.** Each identity is a coordinate check in `Λ²ℤ⁴` (`funext`, `fin_cases`, `rfl`); independence from two
    coordinates.
+
+### S46 stage 6(b). The reflection lines are gradient lines (`tau-track/TauTrack/S46/Reflections.lean`, 26 Nov 2026)
+
+1. **Chain rule at a fixed point.** `F ∘ m = F` near `z₀`, `m z₀ = z₀`: `DF(z₀) ∘ Dm(z₀)` and `DF(z₀)` are both derivatives of
+   `F ∘ m` at `z₀` (`HasFDerivAt.comp`, `congr_of_eventuallyEq`), so they agree (`HasFDerivAt.unique`).
+2. **Eigenvectors of `−1`.** `L(Rv) = L v` and `Rv = −v` give `L v = −L v`, so `2 L v = 0` and `L v = 0` (`smul_eq_zero`).
+3. **`E*(−τ̄) = E*(τ)`.** `|c(−τ̄) + d| = |conj(−cτ + d)|` (`norm_conj`), `Im(−τ̄) = Im τ`; reindex the sum by `(c, d) ↦ (−c, d)`
+   (`Equiv.tsum_eq`).
+4. **The other two.** `−1 − τ̄ = T⁻¹(−τ̄)` (`modular_T_zpow_smul`), `1/τ̄ = S(−τ̄)` (`modular_S_smul`), and `realEisenstein_smul`.
+5. **The lines.** `m(w) = −w̄` and `−1 − w̄` have derivative `−conj`, which sends `1` to `−1`; on `x = 0` and `x = −1/2` they fix
+   `τ`. `m(w) = (w̄)⁻¹` has derivative `v ↦ v̄·(−τ̄⁻²)`; on `|τ| = 1`, `τ̄ = τ⁻¹`, so it sends `τ` to `−τ̄⁻¹ = −τ`. Steps 1–2 with
+   `exists_hasFDerivAt_realEisenstein` (S45).
+
+### S46 stage 6(b). The product locus as a reflection locus (`tau-track/TauTrack/S46/SplitReflection.lean`, 26 Nov 2026)
+
+1. **The reflection.** `D = diag(1, −1)`, `D² = 1`, `det D = (−1)^{|m|}` (`det_fromBlocks_zero₂₁`); `gU D D` acts by
+   `Z ↦ DZD` (`smul_gU_val`), which negates the off-diagonal blocks (`fromBlocks_multiply`); fixed iff they vanish
+   (`fromBlocks_inj`, `−X = X ↔ X = 0`).
+2. **The law.** `F(DZD) = det(D)^k F(Z)` (`map_gU`). At a fixed point with `det(D)^k = −1`: `F = −F`, so `F = 0`; the same for any
+   involutive `U` with `det U = −1` (the swap gives `Z₁₁ = Z₂₂` in genus 2).
+3. **Coupling derivative.** If `det(D)^k = 1`, `extend F (DXD) = extend F X` for every square `X`: `symPart(DXD) = D symPart(X) D`,
+   `IsSiegel` is preserved both ways (`D(DXD)D = X`), and step 2. `X ↦ DXD` is a continuous linear map (`Matrix.ofLinearEquiv`,
+   `LinearMap.mulLeft`, `mulRight`); steps 1–2 of the previous outline at `diag(Z₁, Z₂)` in the direction `(0 B; C 0)`, which
+   `D·D` negates.

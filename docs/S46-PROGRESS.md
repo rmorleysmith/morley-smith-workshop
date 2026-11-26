@@ -36,7 +36,7 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | 4 | The Fourier dictionary of the split and the pinch (`S46/Dictionary.lean`); **`J` switches on at order `2r` in the coupling at a product of `r` blocks**, `κ(det C₁₂)²ε⁴` at 2 + 2 (`split_dictionary.py`) | done 26 Nov 2026 | see git log |
 | 5 | The minimal class `θ^{g−1}/(g−1)! = ∑` axis curves on a product of elliptic curves; the four curves split as block + cross (`S46/MinimalClass.lean`); the ladder effective ⊂ algebraic ⊂ Hodge; `J = 0` iff effective in `A₄` | done 26 Nov 2026 | see git log |
 | 6(a) | What a pinch does to the four curves: Φ keeps the blocks and erases the cross terms; a simultaneous pinch keeps one graph (`pinch_four_curves.py`) | done 26 Nov 2026 | see git log |
-| 6(b) | From the cusp: reflection lines as flow lines (Lean), the Morse–Smale complex (script), what the cusp determines | | |
+| 6(b) | From the cusp: the reflection lines are gradient lines of `E*` (`S46/Reflections.lean`); the Morse–Smale picture of `det′Δ` and `E*(·, 2)` (`cusp_flow.py`); the product locus as a reflection locus, odd-weight forms vanish on `H₁ ∪ H₄` (`S46/SplitReflection.lean`) | done 26 Nov 2026 | see git log |
 | 7(a) | What the boundary proves: the obstruction at 4 and its matroids | | |
 | 7(b) | Weil classes at the boundary (investigation) | | |
 | 8 | The categorical package | | |
@@ -62,6 +62,9 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | The split in Fourier coefficients: at `diag(Z₁, Z₂)` the exponent is `⟨M₁₁, Z₁⟩ + ⟨M₂₂, Z₂⟩` (the coupling index is invisible); the pinch keeps `a(diag(M, 0))` | `fpair_fromBlocks_diag`, `hasSum_fromBlocks`, `cexp_fromBlocks_eq`, `coeff_phi_eq` | `tau-track/TauTrack/S46/Dictionary.lean` | `[Lean]` |
 | `(∑ x_i)^m = m!·e_m(x)` for commuting `x_i` with `x_i² = 0`; `(∑ x_i)^g = g!∏ x_i`: the minimal class on a product of elliptic curves is `e_{g−1}(ω)`, the sum of the axis curves | `esymmF`, `esymmF_insert`, `add_pow_succ_of_sq_eq_zero`, `pow_sum_eq_factorial_mul_esymm`, `pow_sum_eq_factorial_mul_prod` | `tau-track/TauTrack/S46/MinimalClass.lean` | `[Lean]` (the identification `ω_i = pr_i^*[pt]` is `[hand]`) |
 | On `E_i × E_i` (S43's coordinates): `θ = [E × 0] + [0 × E]`; `[Δ] = θ + δ_Δ`, `[Γ_i] = θ + δ_Γ` with independent cross parts; block parts and cross parts of the four curves | `thetaEiEi_eq`, `thetaEiEi_mem`, `classDiag_eq`, `classGraphI_eq'`, `blockPart_four_curves`, `crossPart_four_curves`, `cross_independent` | same | `[Lean]` |
+| The chain rule at a fixed point; derivatives kill the `(−1)`-eigenvectors; **`E*(−τ̄) = E*(τ)`** and the two other reflections; **the normal derivative of `E*(·, s)` vanishes on `x = 0`, `x = −1/2`, `|τ| = 1`** | `comp_fderiv_eq_of_eventuallyEq`, `apply_eq_zero_of_comp_eq_of_neg`, `reflect`, `realEisenstein_reflect`, `realEisenstein_reflectHalf`, `realEisenstein_reflectArc`, `fderiv_realEisenstein_re_zero`, `fderiv_realEisenstein_re_neg_half`, `fderiv_realEisenstein_arc` | `tau-track/TauTrack/S46/Reflections.lean` | `[Lean]` |
+| `Z ↦ DZD` negates the coupling, fixes exactly the product locus; `F(DZD) = (−1)^{k|m|}F(Z)`; **odd weight ⇒ `F = 0` on the product locus, and in genus 2 on `Z₁₁ = Z₂₂`**; **even case: the coupling derivative vanishes on the product locus** | `flipD`, `flip_fromBlocks`, `flip_eq_self_iff`, `apply_flip`, `apply_eq_zero_of_odd`, `apply_eq_zero_of_odd_of_fixed`, `apply_eq_zero_of_odd_of_diag_eq`, `extend_flipL`, `fderiv_extend_flip`, `fderiv_extend_coupling` | `tau-track/TauTrack/S46/SplitReflection.lean` | `[Lean]` |
+| Flow lines of `det′Δ` and `E*(·, 2)`: all end at ρ or the cusp; separatrices `x = 0` and the arc; Hessians at i, ρ; Morse counts `2 = χ(S²)`, `5/6 = χ^{orb} + 1`; genus-2 coupling derivative and `diag(i, i)` | `cusp_flow.py` | `scripts/numerics/` | `[script]` |
 | Limiting mixed Hodge structures of `H₂(E_i × E_i)` under four pinches: which of the four curves (and θ) are invariant and of weight 2 | `pinch_four_curves.py` | `scripts/numerics/` | `[script]` (exact) |
 | `E₈` pairs by norms and inner product: summing out the inner product gives the product (split), `v = 0` gives Φ; the order of `J` in the coupling: 4 (3 + 1), 4 (2 + 2, coefficient `κ(det C₁₂)²`), 6 (2 + 1 + 1), 8 (1 + 1 + 1 + 1, also at `E_i⁴`) | `split_dictionary.py` | `scripts/numerics/` | `[script]` |
 
@@ -489,3 +492,123 @@ circle stops being a light state.
 **Motif.** Boundary row: the pinch acts on the four curves exactly as Φ acts on theta (it keeps the blocks), and the split's
 cross terms are what it erases. Four curves: they split two (blocks, surviving every single pinch) and two (graphs, of which
 at most one survives any pinch).
+
+## Stage 6(b): from the cusp, critical points at the boundary and the flow lines to the others (26 Nov 2026)
+
+The owner's approach (26 Nov 2026): "analysing the cusps should be sufficient … any critical point on the cusp, we can
+calculate the geodesics to other points". This entry makes the first half precise for the forms and the second half
+precise for flow lines, and says where it stops.
+
+**Definitions.**
+- *Gradient flow line* of a smooth function `f` on a Riemannian manifold: a curve `γ` with `γ′ = ∇f(γ)` (ascending) or
+  `−∇f` (descending). On the upper half-plane with `ds² = (dx² + dy²)/y²` the gradient is `y²(∂_x f, ∂_y f)`, a positive
+  multiple of the Euclidean one, so the flow lines are the same curves for both metrics.
+- A critical point `p` is *non-degenerate* if the Hessian there is invertible; its *index* is the number of negative
+  eigenvalues (0 a minimum, 1 a saddle, 2 a maximum, on a surface). Its *stable manifold* is the set of points whose
+  ascending flow line ends at `p`, its *unstable manifold* the set whose descending line ends at `p` (equivalently, the
+  points reached from `p` by ascending). A *separatrix* is a flow line in the stable or unstable manifold of a saddle.
+- The *Morse–Smale complex* (Morse complex): a chain complex with one generator per critical point, in degree its index,
+  and differential `∂p = ∑ n(p, q) q` over the critical points `q` of index one lower, `n(p, q)` the signed count of flow
+  lines from `q` up to `p` (when stable and unstable manifolds meet transversally). Its homology is the homology of the
+  manifold. *Witten's complex* (E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. 17 (1982) 661–692,
+  `[source, S]`): the same complex obtained from the deformed Laplacian `Δ_t` of `d_t = e^{−tf} d e^{tf}`; as `t → ∞` its
+  low eigenforms concentrate at the critical points, and tunnelling between them along flow lines gives `n(p, q)`. In the
+  physics this is supersymmetric quantum mechanics with superpotential `f`: the ground states are the cohomology. This is
+  the precise sense in which supersymmetry enters (the owner's word in launching the loop): through Morse theory, not
+  through the cusp.
+- *Reflection*: an orientation-reversing isometry of the upper half-plane of order 2. The three relevant here are
+  `τ ↦ −τ̄`, `τ ↦ −1 − τ̄` and `τ ↦ 1/τ̄`; they normalise `SL(2, ℤ)` (with it they generate `PGL(2, ℤ)`). Their fixed lines
+  are the three sides of the standard fundamental domain, each a hyperbolic geodesic.
+
+**Result 1: the reflection lines are gradient lines** `[Lean]`, `tau-track/TauTrack/S46/Reflections.lean`.
+`comp_fderiv_eq_of_eventuallyEq` (the chain rule at a fixed point, in any normed space: `DF ∘ Dm = DF` when `F ∘ m = F`
+and `m z₀ = z₀`) generalises S45's `fderiv_eq_zero_of_comp_eq` from a complex multiplier to any linear derivative, and
+`apply_eq_zero_of_comp_eq_of_neg` reads off `DF(v) = 0` for `Dm(v) = −v`. With `realEisenstein_reflect`
+(**`E*(−τ̄, s) = E*(τ, s)`**: the term of `(c, d)` goes to the term of `(−c, d)`) and `realEisenstein_smul`:
+- `fderiv_realEisenstein_re_zero`: **`∂E*/∂x = 0` on `x = 0`** (the side from `i` to the cusp);
+- `fderiv_realEisenstein_re_neg_half`: **`∂E*/∂x = 0` on `x = −1/2`** (the side from `ρ` to the cusp);
+- `fderiv_realEisenstein_arc`: **the radial derivative vanishes on `|τ| = 1`** (the side from `i` to `ρ`);
+for every `s > 1`. So the gradient of `E*(·, s)` is tangent to each side, and each side is a union of flow lines. The same
+holds for every smooth `PGL(2, ℤ)`-invariant function, in particular `det′Δ = (y⁶|Δ|²)^{1/12}` (`Δ(−τ̄) = conj Δ(τ)` since
+its `q`-coefficients are real; `[hand]`) and the systole (invariant but only piecewise smooth: on the open sides where it is
+smooth; `[hand]`).
+
+**Result 2: the Morse–Smale picture** `[script]`, `scripts/numerics/cusp_flow.py` (1.6 s, exit 0). For `u = log(y⁶|Δ|)` (a
+monotone function of `det′Δ`) and `E*(·, 2)`:
+
+| critical point | `u` | `E*(·, 2)` | stabiliser in `PSL(2, ℤ)` |
+|---|---|---|---|
+| ρ | maximum, `Hess = −4·1` | minimum, `Hess = 7.711·1` | order 3 |
+| i | saddle, `(−7.789, 1.789)` | saddle, `(−3.427, 15.480)` | order 2 |
+| the cusp | `u → −∞` (minimum on `M̄₁`) | `E* → +∞` (maximum on `M̄₁`) | — |
+
+(Euclidean Hessians; `Hess u` has trace `−6/y²` exactly, since `log|Δ|` is harmonic and `Δ_hyp log y⁶ = −6`.) From 200
+random starts every ascending line of `u` ends at ρ and every descending one reaches the cusp; for `E*` the other way
+round. The separatrices are `x = 0` above i (the stable manifold of the saddle) and the arc from i to ρ (its unstable
+manifold); a start `10⁻⁶` off `x = 0` passes within `1.6·10⁻³` of i and then follows the arc. **Correction to the brief**,
+which expected "the separatrices are the three reflection lines": `x = −1/2` is a flow line from the cusp to ρ, forced by
+symmetry, but not a separatrix (a start `10⁻⁶` off it stays 0.50 from i and ends at ρ like its neighbours).
+
+**Morse counts** `[script]` (exact). On the compactified coarse curve `M̄₁ ≅ ℙ¹` the critical points of `u` are ρ (maximum)
+and the cusp (minimum), and i is regular there: upstairs `u = u(i) + a·Re(v²) + …` in a coordinate `v` at i on which the
+stabiliser acts by `−1`, and `w = v²` is the coarse coordinate, in which `u` is linear (`[hand]`). So `1 + 1 = 2 = χ(S²)`, and
+the Morse complex is `ℤ` in degrees 0 and 2 with zero differential (no index difference 1): the homology of the sphere. On
+the orbifold, weighting each critical point by `1/|Stab|`: `1/3 − 1/2 + 1 = 5/6`, which is `χ^{orb}(PSL(2, ℤ)\ℍ) + 1` with
+`χ^{orb} = −area/(2π) = −(π/3)/(2π) = −1/6` (Gauss–Bonnet, curvature `−1`) and `+1` for the cusp.
+
+**What the cusp determines** (graded).
+- *Forms: everything.* A Siegel modular form is determined by its Fourier coefficients at the cusp (the uniqueness
+  theorem `coeff_eq_of_hasSum`, `Siegel/FourierUnique.lean`, `[Lean]`; the q-expansion principle). In degree 1, Φ is the
+  value at the cusp, `ΦF = a(0)`; in degree `g`, Φ is the first layer of the expansion (stage 1, `[Lean]`).
+- *Hodge structures: the nilpotent orbit.* Near a cusp the period map is approximated by `z ↦ exp(zN)·F_∞`, with `N` the
+  log of the monodromy and `F_∞` the limit Hodge filtration, up to an error `O(e^{−2π Im z})` (Schmid's nilpotent orbit
+  theorem, Invent. Math. 22 (1973), `[source, S]`). In genus 1 the approximation is exact (`[hand]`): with `N e₂ = e₁`,
+  `exp(τN) e₂ = e₂ + τ e₁`, and the line `ℂ(e₂ + τe₁)` is the Hodge line `F¹` of `ℂ/(ℤ + ℤτ)`. Stage 6(a) is the weight
+  filtration of `N` for the four curves.
+- *Critical points: those joined to the cusp by flow lines.* In genus 1 every interior critical point is: ρ by a 2-cell of
+  flow lines (among them the geodesic `x = −1/2`), i by exactly one (the geodesic `x = 0`). These two, and the arc from i
+  to ρ, are geodesics because they are reflection lines (Result 1); a generic flow line is not one (from `0.2 + 3i` to
+  `ρ + 1` it leaves the geodesic through its ends by 0.27, `[script]`). So "the geodesics from the cusp to the critical
+  points" exist here because of the reflections, not because flow lines are geodesics in general.
+- *Cycles: not by themselves.* The cusp sees the limiting mixed Hodge structure and can show an obstruction (stage 7(a)),
+  but an algebraic cycle is not determined by boundary data: the Hodge conjecture asks exactly whether Hodge classes,
+  which the limit does see, come from cycles.
+
+**Result 3: genus 2, the product locus as a reflection locus** `[Lean]`, `tau-track/TauTrack/S46/SplitReflection.lean`.
+For `D = diag(1_n, −1_m)` the symplectic matrix `(D 0; 0 D)` acts by `Z ↦ DZD`, which negates the coupling
+(`flip_fromBlocks`); its fixed set is exactly the product locus `Z₁₂ = 0` (`flip_eq_self_iff`), the split.
+- `apply_flip`: `F(DZD) = (−1)^{k|m|}F(Z)`;
+- `apply_eq_zero_of_odd`: **for `k` and `|m|` odd, `F` vanishes on the product locus**; in genus 2, every form of odd weight
+  vanishes on `ℍ₁ × ℍ₁`. `apply_eq_zero_of_odd_of_fixed` (any involutive `U`, `det U = −1`) and
+  `apply_eq_zero_of_odd_of_diag_eq` (the swap): **and on `Z₁₁ = Z₂₂`**. These are the Humbert surfaces `H₁` and `H₄`; the
+  divisor of Igusa's cusp form `χ₃₅` is `H₁ + H₄` (`[memory]`, van der Geer's survey, not re-read): both components are
+  forced by a reflection.
+- `fderiv_extend_coupling`: **for `k|m|` even, the derivative of `F` at `diag(Z₁, Z₂)` vanishes in every coupling direction
+  `(0 B; C 0)`.** So the product locus is critical in its normal directions for every such form, and (`[hand]`, the same
+  argument applied to `Im Z`, which `Z ↦ DZD` preserves) for every `Sp(2g, ℤ)`-invariant function such as
+  `det(Y)^k|F|²`.
+`[script]`, `cusp_flow.py` G: for `f = det(Y)⁴|Θ_{E₈}|²` the coupling derivative at `diag(0.17 + 1.1i, −0.29 + 0.93i)` is
+`3·10⁻¹³ f` while the diagonal ones are `7.6 f`; at the four-curve point `diag(i, i)` all six real derivatives vanish
+(`< 1.2·10⁻¹⁰ f`): its stabiliser (`S × 1`, `1 × S`, the swap, `D`) fixes no tangent vector, so it is a forced critical
+point of every invariant function, as i and ρ are in genus 1 (S45 stage 8).
+
+*Higher genus* (`[source, S]`, S45 stage 0(b)). Chen's smoothed systole `sys_T` on `M̄_{g,n}` has its critical points on a
+boundary stratum `∏ M_i` exactly where each factor is critical, with the indices adding, and its gradient flow keeps to
+the strata. The product locus of Result 3 is the image in `A_g` of such a stratum (separating nodes give products of
+Jacobians), and Φ's stratum `A_{g−1}` is the image of a non-separating node; on both the critical points are read off
+from the lower-genus pieces.
+
+**Worked example** (`cusp_flow.py` functions, double precision). On the imaginary axis `q = e^{−2πy}` is real, so `E₂` is
+real and `∂_x u = Re(2πi Ê₂) = 0` exactly. At `τ = 2i`, `q = e^{−4π} = 3.49·10⁻⁶` and
+`∂_y u = 6/y − 2πE₂(2i) = 3 − 2π(1 − 24q − …) = −3.28266`: the gradient points straight down the line, so the ascending flow
+runs down `x = 0` into i, where `∂_y u = 6 − 2πE₂(i) = 0` (`E₂(i) = 3/π`). Off the line, at `0.2 + 2i`,
+`∂_x u = −2π Im E₂ = 48π e^{−4π} sin(0.4π) = 5.00·10⁻⁴ > 0`: the flow drifts towards `x = 1/2` and ends at `ρ + 1 = T(ρ)`.
+
+*Physical reading (an analogy).* `u` as a superpotential on the moduli of a torus: Witten's ground states sit at ρ (the
+hexagonal torus) and at the cusp (the infinitely long torus), one each, the cohomology of the sphere; the square torus is
+an instanton's turning point, invisible on the coarse curve because its symmetry folds the saddle flat.
+
+**Motif.** Boundary row: the cusp is a critical point of every invariant function on `M̄₁` and is joined to every interior
+critical point by flow lines; in genus 2 the split (the product locus) is itself a reflection locus, critical in the
+coupling directions, and the four-curve point `diag(i, i)` is forced critical. Four curves: the cross terms `Δ`, `Γ_i` live
+in the coupling `Z₁₂`, which is exactly the direction the reflection reverses.

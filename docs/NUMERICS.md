@@ -86,6 +86,28 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S46 stage 6(b): from the cusp, gradient flows and reflection lines (26 Nov 2026, `scripts/numerics/cusp_flow.py`)
+
+Standard library, double precision, 1.6 seconds, asserting (imports `systole_epstein.py` and `schottky_theta.py`). Record:
+`docs/S46-PROGRESS.md`, stage 6(b).
+- A: `E*(·, 2)` in closed form (`K_{3/2}` elementary) against the general Fourier expansion (`1e-12`) and the lattice sum, box 400
+  (`1e-4`, the tail); gradients of `u = log(y⁶|Δ|)` (through `2πi Ê₂`) and of `E*(·, 2)` against central differences (`1e-7`).
+- B: the normal derivative vanishes on `x = 0`, `x = −1/2`, `|τ| = 1` (worst `2.4·10⁻¹⁴` of `|∇f|`, 72 points); off the lines it
+  does not.
+- C: `∇ = 0` at i and ρ; `Hess u(ρ) = −4·1` (maximum; `Δ_hyp u = −6` exactly), `Hess u(i) = (−7.789, 1.789)` (saddle);
+  `Hess E*(ρ) = 7.711·1` (minimum), `Hess E*(i) = (−3.427, 15.480)` (saddle).
+- D: 200 random starts, RK4 at unit hyperbolic speed (step 0.01): ascending `u` → ρ (200), descending `u` → cusp (200);
+  descending `E*` → ρ (200), ascending `E*` → cusp (200).
+- E: separatrices `x = 0` (into the saddle i) and the arc (from i to ρ; off the circle `4·10⁻⁷` outside the 0.01-disc about ρ);
+  `x = −1/2` is a flow line from the cusp to ρ but not a separatrix (a start `10⁻⁶` off it stays 0.50 from i). A generic flow
+  line is not a geodesic: from `0.2 + 3i` to `ρ + 1` it leaves the geodesic through its ends by 0.27.
+- F: `2 = χ(S²)` on the coarse sphere; `1/3 − 1/2 + 1 = 5/6 = −(π/3)/(2π) + 1` on the orbifold (exact).
+- G: genus 2, `f = det(Y)⁴|Θ_{E₈}|²`: the coupling derivative at `diag(τ₁, τ₂)` is `3·10⁻¹³` of `f` (diagonal ones `7.6 f`); at
+  `diag(i, i)` all six real derivatives are below `1.2·10⁻¹⁰ f` (fourth-order differences, `h = 10⁻³`).
+- Failures recorded: the arc and the line `x = −1/2` were first asserted exactly to the end point; within `10⁻²` of ρ the unit-speed
+  field is singular and the integrator dithers (`10⁻⁴`), so the checks exclude that disc. A second-order difference at `diag(i, i)`
+  left `3·10⁻⁷` (truncation); replaced by fourth order.
+
 ## S46 stage 6(a): what a pinch does to the four curves (26 Nov 2026, `scripts/numerics/pinch_four_curves.py`)
 
 Standard library, exact over `ℚ`, 0.2 seconds, asserting. Record: `docs/S46-PROGRESS.md`, stage 6(a).
