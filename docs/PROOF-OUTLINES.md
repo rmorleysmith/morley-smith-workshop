@@ -3949,3 +3949,15 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
    `IsSiegel` is preserved both ways (`D(DXD)D = X`), and step 2. `X ↦ DXD` is a continuous linear map (`Matrix.ofLinearEquiv`,
    `LinearMap.mulLeft`, `mulRight`); steps 1–2 of the previous outline at `diag(Z₁, Z₂)` in the direction `(0 B; C 0)`, which
    `D·D` negates.
+
+### S46 stage 7(a). Φ does not see the matroid (`tau-track/TauTrack/S46/Blindness.lean`, 26 Nov 2026)
+
+1. **The point.** `Z + i·s·B` is in `ℍ_n` for `s ≥ 0`, `B > 0`: symmetric (`transpose_map`), imaginary part `Y + sB > 0`
+   (`map_add`, `PosDef.add_posSemidef`).
+2. **The term.** `⟨M, Z + isB⟩ = ⟨M, Z⟩ + i s ⟨M, B⟩` (`fpair_add`, `fpair_smul`, `fpair M (cx Y) = rpair M Y`), so the term is
+   `a(M) e^{πi⟨M, Z⟩} e^{−πs⟨M, B⟩}`.
+3. **Positivity.** For `M ≥ 0` symmetric, `|M_ij| ≤ tr M` (`abs_le_trace_of_posSemidef`), so `tr M = 0` forces `M = 0`;
+   `B ≥ c·1` (`exists_pos_posSemidef_sub`) gives `⟨M, B⟩ ≥ c·tr M > 0` for `M ≠ 0` (`le_rpair`).
+4. **Limit.** Each term tends to `a(0)` at `M = 0` and to `0` otherwise (step 3, `exp(−πs r) → 0`); the terms at `t ≥ 0` are
+   bounded by those at `t = 0` (`rpair_nonneg`), summable (`summable_norm_fourier`); `tendsto_tsum_of_dominated_convergence`,
+   and `∑ (if M = 0 then … else 0) = a(0)` (`tsum_ite_eq`).

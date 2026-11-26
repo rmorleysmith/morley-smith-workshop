@@ -86,6 +86,17 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S46 stage 7(a): the obstruction at 4 and its matroids (26 Nov 2026, `scripts/numerics/matroid_obstruction.py`)
+
+Standard library, exact over `ℚ`, 0.05 seconds, asserting (imports `pinch_four_curves.py`). Record: `docs/S46-PROGRESS.md`,
+stage 7(a).
+- A: `M(K₅)` as the ten vectors `e_i − e_j` in `ℤ⁴`: rank 4; all 1000 square minors in `{−1, 0, 1}`; circuits = the 37 cycles of
+  `K₅` (10 + 15 + 12); 125 bases; `det ∑ x xᵀ = 125`; `∑ x xᵀ` (the reduced Laplacian) `= 5·Gram(A₄^*)` (`C_{A₄}·UᵀLU = 5·1`).
+- B: `K₅`: `10 > 3·5 − 6`; `K₃,₃`: `9 > 2·6 − 4`; `r(M(K₅)) = 4`, `r(M(K₃,₃)) = 5`, `r(M*(K₃,₃)) = 4`.
+- C: each contraction `M(K₅)/e` has rank 3 (a check of the minor operations).
+- D: `E ∪ E` pinched: dual graph two loops and a bridge; cographic matroid with unique basis `{l₁, l₂}`, the bridge a loop, rank 2;
+  monodromy form `diag(t₁, t₂)`; under both monodromies the survivors are `[E × 0]`, `[0 × E]`, θ.
+
 ## S46 stage 6(b): from the cusp, gradient flows and reflection lines (26 Nov 2026, `scripts/numerics/cusp_flow.py`)
 
 Standard library, double precision, 1.6 seconds, asserting (imports `systole_epstein.py` and `schottky_theta.py`). Record:

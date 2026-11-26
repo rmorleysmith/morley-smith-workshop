@@ -37,7 +37,7 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | 5 | The minimal class `θ^{g−1}/(g−1)! = ∑` axis curves on a product of elliptic curves; the four curves split as block + cross (`S46/MinimalClass.lean`); the ladder effective ⊂ algebraic ⊂ Hodge; `J = 0` iff effective in `A₄` | done 26 Nov 2026 | see git log |
 | 6(a) | What a pinch does to the four curves: Φ keeps the blocks and erases the cross terms; a simultaneous pinch keeps one graph (`pinch_four_curves.py`) | done 26 Nov 2026 | see git log |
 | 6(b) | From the cusp: the reflection lines are gradient lines of `E*` (`S46/Reflections.lean`); the Morse–Smale picture of `det′Δ` and `E*(·, 2)` (`cusp_flow.py`); the product locus as a reflection locus, odd-weight forms vanish on `H₁ ∪ H₄` (`S46/SplitReflection.lean`) | done 26 Nov 2026 | see git log |
-| 7(a) | What the boundary proves: the obstruction at 4 and its matroids | | |
+| 7(a) | The obstruction at 4: `M(K₅)` regular of rank 4, not cographic; every regular matroid of rank `≤ 3` cographic (with Tutte); Φ does not see the matroid, `F(Z + itB) → a(0)` (`S46/Blindness.lean`); `E ∪ E` (`matroid_obstruction.py`) | done 26 Nov 2026 | see git log |
 | 7(b) | Weil classes at the boundary (investigation) | | |
 | 8 | The categorical package | | |
 | 9 | The package `docs/S46-PACKAGE.md`, dictionary §8, outlines, ROADMAP | | |
@@ -65,6 +65,8 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | The chain rule at a fixed point; derivatives kill the `(−1)`-eigenvectors; **`E*(−τ̄) = E*(τ)`** and the two other reflections; **the normal derivative of `E*(·, s)` vanishes on `x = 0`, `x = −1/2`, `|τ| = 1`** | `comp_fderiv_eq_of_eventuallyEq`, `apply_eq_zero_of_comp_eq_of_neg`, `reflect`, `realEisenstein_reflect`, `realEisenstein_reflectHalf`, `realEisenstein_reflectArc`, `fderiv_realEisenstein_re_zero`, `fderiv_realEisenstein_re_neg_half`, `fderiv_realEisenstein_arc` | `tau-track/TauTrack/S46/Reflections.lean` | `[Lean]` |
 | `Z ↦ DZD` negates the coupling, fixes exactly the product locus; `F(DZD) = (−1)^{k|m|}F(Z)`; **odd weight ⇒ `F = 0` on the product locus, and in genus 2 on `Z₁₁ = Z₂₂`**; **even case: the coupling derivative vanishes on the product locus** | `flipD`, `flip_fromBlocks`, `flip_eq_self_iff`, `apply_flip`, `apply_eq_zero_of_odd`, `apply_eq_zero_of_odd_of_fixed`, `apply_eq_zero_of_odd_of_diag_eq`, `extend_flipL`, `fderiv_extend_flip`, `fderiv_extend_coupling` | `tau-track/TauTrack/S46/SplitReflection.lean` | `[Lean]` |
 | Flow lines of `det′Δ` and `E*(·, 2)`: all end at ρ or the cusp; separatrices `x = 0` and the arc; Hessians at i, ρ; Morse counts `2 = χ(S²)`, `5/6 = χ^{orb} + 1`; genus-2 coupling derivative and `diag(i, i)` | `cusp_flow.py` | `scripts/numerics/` | `[script]` |
+| `⟨M, B⟩ > 0` for `M ≥ 0`, `M ≠ 0`, `B > 0`; **along every maximal degeneration `Z + itB`, `F → a(0)`** (Φ does not see the matroid) | `fpair_cx`, `isSiegel_add_I_smul_cx`, `degen`, `term_degen`, `rpair_one_pos`, `rpair_pos`, `tendsto_degen` | `tau-track/TauTrack/S46/Blindness.lean` | `[Lean]` |
+| `M(K₅)` regular, rank 4, circuits = cycles, 125 bases, monodromy form `5·Gram(A₄^*)`; Euler bounds for `K₅`, `K₃,₃`; ranks 4, 5; `E ∪ E` dual graph and its survivors | `matroid_obstruction.py` | `scripts/numerics/` | `[script]` (exact) |
 | Limiting mixed Hodge structures of `H₂(E_i × E_i)` under four pinches: which of the four curves (and θ) are invariant and of weight 2 | `pinch_four_curves.py` | `scripts/numerics/` | `[script]` (exact) |
 | `E₈` pairs by norms and inner product: summing out the inner product gives the product (split), `v = 0` gives Φ; the order of `J` in the coupling: 4 (3 + 1), 4 (2 + 2, coefficient `κ(det C₁₂)²`), 6 (2 + 1 + 1), 8 (1 + 1 + 1 + 1, also at `E_i⁴`) | `split_dictionary.py` | `scripts/numerics/` | `[script]` |
 
@@ -612,3 +614,84 @@ an instanton's turning point, invisible on the coarse curve because its symmetry
 critical point by flow lines; in genus 2 the split (the product locus) is itself a reflection locus, critical in the
 coupling directions, and the four-curve point `diag(i, i)` is forced critical. Four curves: the cross terms `Δ`, `Γ_i` live
 in the coupling `Z₁₂`, which is exactly the direction the reflection reverses.
+
+## Stage 7(a): what the boundary proves, the obstruction at 4 and its matroids (26 Nov 2026)
+
+**Definitions.**
+- A *matroid* on a finite set `E` is a non-empty family of *independent* subsets, closed under taking subsets, with the
+  exchange property (if `|I| < |J|` are independent, some `j ∈ J ∖ I` makes `I ∪ {j}` independent). The model: vectors
+  `x_e` in a vector space, a set independent when its vectors are linearly independent (a *represented* matroid). *Bases*
+  are maximal independent sets, all of one size, the *rank*; *circuits* are minimal dependent sets. The *dual* `M*` has as
+  bases the complements of the bases of `M`. A *minor* is obtained by *deleting* elements (forgetting vectors) and
+  *contracting* them (projecting the others along them); a minor never has larger rank.
+- *Graphic* `M(G)`: elements the edges of a graph `G`, represented by the signed incidence vectors `e_i − e_j`; circuits
+  are the cycles of `G`, bases the spanning trees (forests). *Cographic* `M*(G)`: its dual, represented by the coordinates
+  of the edges on the cycle space `H₁(G)`. *Regular*: represented by a totally unimodular matrix (every square minor in
+  `{−1, 0, 1}`); equivalently representable over every field (Tutte, `[source, S]`). Graphic and cographic matroids are
+  regular.
+- A *Mumford degeneration* (multivariable): a family of ppavs over a punctured polydisc whose period matrices are
+  `Z + ∑_e τ_e x_e x_eᵀ` near the boundary, `Im τ_e → ∞`, for integral vectors `x_e ∈ ℤ^g`; the monodromy around
+  `τ_e ↦ τ_e + 1` is the transvection by `x_e x_eᵀ`, and the *monodromy form* is `B = ∑_e t_e x_e x_eᵀ`. Its *matroid* is
+  the matroid of the vectors `x_e`. For a degeneration of curves, the `x_e` are the vanishing cycles at the nodes, and
+  the matroid is the cographic matroid of the dual graph (Engel–de Gaay Fortman–Schreieder, claimed, §1.3, `[source, P]`:
+  "cographic matroids are precisely those that appear as the vanishing cycles of a degeneration of curves").
+
+**What is claimed, and where Φ stands** (stage 0(b), item 1, `[source, P]`, unrefereed). Engel–de Gaay Fortman–Schreieder
+claim (Thm 1.1) that on a very general ppav of dimension `g ≥ 4` every algebraic cycle of codimension `2 ≤ c ≤ g − 1` has
+class `m·θ^c/c!` with `m` even, so the minimal class `θ^{g−1}/(g−1)!` is not algebraic; the proof degenerates to the
+boundary along a Mumford degeneration whose matroid is regular but not cographic (Thm 1.6), and for `g = 4` the matroid is
+`M(K₅)`. Φ cannot see this, and now in Lean:
+
+- `tendsto_degen` `[Lean]`, `tau-track/TauTrack/S46/Blindness.lean`: **for every positive definite `B`,
+  `F(Z + itB) → a(0)` as `t → ∞`**, the constant term (the iterated `Φ^g F`), for every Siegel modular form `F`. The
+  terms with `M ≠ 0` carry `e^{−πt⟨M, B⟩}` and `⟨M, B⟩ > 0` (`rpair_pos`: a non-zero positive semidefinite integral `M` has
+  positive trace, and `B ≥ c·1`); dominated convergence. So along a maximal degeneration every form has the same limit
+  whatever the cone of `B`, whatever the matroid: the Satake boundary (where Φ lives) keeps only the toric rank, and the
+  obstruction lives in the toroidal boundary, which keeps the cone. The proof of the claimed theorem uses the toroidal
+  boundary, not Φ.
+
+**Results** `[script]`, `scripts/numerics/matroid_obstruction.py` (exact, 0.05 s, exit 0), with `[source, S]` theorems:
+1. **`M(K₅)` is regular of rank 4.** Its ten vectors `e_i − e_j` (`0 ≤ i < j ≤ 4`, `e₀ = 0`) span `ℚ⁴`; all 1000 square
+   minors lie in `{−1, 0, 1}`; its circuits are exactly the 37 cycles of `K₅`; it has `125 = 5³` bases (Cayley's count of
+   spanning trees).
+2. **`M(K₅)` is not cographic.** `K₅` has `10 > 3·5 − 6` edges, so it is not planar (Euler's bound for simple planar graphs,
+   `[source, S]`), and `M(G)` is cographic iff `G` is planar (Whitney, `[source, S]`). Likewise `K₃,₃` (`9 > 2·6 − 4`).
+3. **Every regular matroid of rank `≤ 3` is cographic** (`[hand]` from Tutte's theorem, `[source, S]`: a regular matroid is
+   cographic iff it has no minor `M(K₅)` or `M(K₃,₃)`; their ranks are 4 and 5, `[script]`; minors do not raise the rank).
+   This inference is ours: the paper does not state it. In rank 4 a regular matroid is non-cographic exactly when `M(K₅)`
+   sits in it as a restriction (a rank-4 minor of a rank-4 matroid deletes elements and contracts only loops; `[hand]`).
+   **So the first non-cographic regular matroid has rank 4: the motif in its third form.** Read with the claimed
+   theorem: in dimension `≤ 3` every matroid a degeneration can carry is cographic, the matroid of some curve's dual
+   graph, matching the fact that every ppav of dimension `≤ 3` is a Jacobian or a product of Jacobians `[source, S]`; in
+   dimension 4 `M(K₅)` is the first matroid that no curve produces, and it is where the claimed obstruction is found (a
+   parallel we record, `[hand]`; the paper's argument is its Thm 1.6, not this count).
+4. **The monodromy form of `M(K₅)`** (`B = ∑ x_e x_eᵀ`, all `t_e = 1`) is the reduced Laplacian of `K₅` (4 on the diagonal,
+   −1 off it), with `det B = 125`, the number of bases (Cauchy–Binet with total unimodularity, `[hand]`; Kirchhoff's
+   matrix-tree theorem). In the basis `f_k = e₁ + ⋯ + e_k` it is `min(i, j)(5 − max(i, j)) = 5·C_{A₄}^{−1}`: **five times the
+   Gram matrix of the dual root lattice `A₄^*`** `[script]`. A juxtaposition we record without claiming a connection: among the
+   Gram matrices of four roots at which `J⁽⁴⁾` has a non-zero coefficient (stage 3's table) is `C_{A₄}` itself (the
+   coefficient `−5160960`), the other side of the same root system.
+
+**The four curves** `[script]`. The minimal-class curve of `E × E` is `E ∪ E` (two elliptic curves meeting in a point,
+stage 5). Pinching both components gives a stable curve whose dual graph is two loops `l₁, l₂` joined by a bridge `b`.
+Its cographic matroid has the single basis `{l₁, l₂}` (the complement of the only spanning tree `{b}`); the bridge is a loop
+of the matroid (a separating node does not degenerate the Jacobian: `J(E ∪ E) = E × E`); rank 2 = `g`. It is cographic by
+construction and also graphic. The monodromy form is `diag(t₁, t₂)`: the cone of stage 6(a)'s pinches (a) and (b). Under
+the two monodromies together (weight filtration of `N₁ + N₂`, Cattani–Kaplan `[source, S]`) the surviving classes are
+`[E × 0]`, `[0 × E]` and θ: the components of the minimal-class curve survive its own degeneration, and the cross terms
+`Δ`, `Γ_i` do not.
+
+**Worked example.** The ten vectors of `M(K₅)` in `ℤ⁴` are `e₁, e₂, e₃, e₄` (the edges `0j`) and `e_i − e_j`, `1 ≤ i < j ≤ 4`.
+The triangle `{01, 02, 12}` is a circuit: `e₁ − e₂ − (e₁ − e₂) = 0`. The sum of their squares is
+`B = (4 −1 −1 −1; −1 4 −1 −1; −1 −1 4 −1; −1 −1 −1 4)`, `det B = 125`, and `F(Z + itB) → a(0)`: for `F = Θ_{E₈}^{(4)}`, the
+limit is 1, the term of the zero vector.
+
+*Physical reading (an analogy).* `B = ∑ t_e x_e x_eᵀ` is Kirchhoff's form of an electrical network with conductances
+`t_e`: for a graphic matroid it is written in node potentials, for a cographic one in loop currents. Planar duality swaps
+the two (a planar network's node form is its dual network's loop form). A degenerating curve always presents its
+monodromy in loop currents; `K₅` is a network whose node form is no network's loop form, because it has no planar dual.
+
+**Motif.** "Up to 3 / at 4" in its third form, checked: the first non-cographic regular matroid has rank 4 (`[script]` with
+Tutte, `[source, S]`). Boundary row: Φ (Satake) sees the toric rank only (`tendsto_degen`); the matroid lives in the
+toroidal boundary. Four curves: the minimal-class curve `E ∪ E` degenerates with a cographic matroid, and its two
+components are the survivors.
