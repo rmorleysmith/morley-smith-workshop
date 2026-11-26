@@ -4683,3 +4683,20 @@ A script, not a Lean proof; this is the argument that turns its integers into th
 3. **Parity.** Stage 8(a)'s `sum_zsmul_some_zmod_eq_zero` and `even_sum_mul_of_sum_zsmul_eq_zero` give
    `a₁ + a₃`, `a₃`, `a₁ + a₂` even; so all three are even.
 4. **Descent and rank.** `linearIndependent_of_forall_even`, then `LinearIndependent.fintype_card_le_finrank`.
+
+### S51 stage 9(a). The 2-Selmer group of 37a1 has order 2 (`scripts/numerics/descent_37a.py`, 26 Nov 2026)
+
+The classical descent, with every computation asserted by the script, arranged so that the condition at 2 is never
+used. Not Lean yet (9(b), 9(c)).
+
+1. **Where `Sel₂` lives.** `Sel₂ ⊂ A({2}, 2)` (TauCeti, for `y′² = x³ − x + 1/4`: at odd primes the coefficients
+   are integral and `v(37/16) ≤ 1`).
+2. **The norm removes 2.** `(θ)` is the only prime above 2 (`θ³ = 2(2θ − 1)`), of norm 2, so
+   `v₂(N α) = v_{(θ)}(α)` (the norm of the ideal `(α)` is the product of the norms of its prime factors, and only
+   `(θ)` contributes a power of 2). A class of square norm is therefore even at `(θ)`: `Sel₂ ⊂ A(∅, 2)`.
+3. **`A(∅, 2)`.** Class number 1, so it is `U/U²`, of order `2^(2+1) = 8` (Dirichlet, `μ_K = ±1`).
+4. **Two cuts.** The class of `−1` has norm class `−1`. The class of `θ − 1` has norm 1 and is negative at the
+   smallest root `θ₁`, so it fails TauCeti's real condition. Their images under `(norm class, sign at θ₁)` are
+   independent, so the kernel, which contains `Sel₂`, has order `8/4 = 2`.
+5. **Equality.** `μ(0, 0) = [θ² − 3] ≠ 1` (`(−2θ)(θ² − 3) = (θ² − 2)²`, and `θ² − 3` is not a square), so
+   `Sel₂ = μ(E(ℚ))` has order 2: `E(ℚ)/2E(ℚ) ≅ ℤ/2` with `E(ℚ)[2] = 0`, rank 1, and `Ш[2] = 0`.

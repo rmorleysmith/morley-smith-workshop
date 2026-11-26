@@ -987,3 +987,21 @@ Lean files check each number again in the kernel.
   2-part, the functional `R ↦ (#E/2)·R` gives vectors of rank 3 modulo 2 for `(−2, 3), (−1, 3), (0, 2)` and of
   rank 2 for `(−3, 0), (−2, 3), (−1, 3)`, all killing `(1, 1, 0)`; `(−3, 0) + (−2, 3) = 2·(1, −1)` over `ℚ`; and
   `(−2, 3) = (−3, 0) − 2(−1, 3) − 2(0, 2)`, so the Lean triple and stage 2's basis generate the same group.
+
+## S51 stage 9(a): a complete 2-descent for 37a1 (26 Nov 2026, `scripts/numerics/descent_37a.py`)
+
+Run with `~/Math/Fugue/04-verify/.venv/bin/python` (mpmath at 60 digits for the real roots and to propose square
+roots; every square root is checked by exact multiplication in `ℤ[θ]`). Under a second, asserting (A–J). Record:
+`docs/S51-PROGRESS.md`, stage 9(a).
+- Models: `Δ = 37`; `y′² = x³ − x + 1/4` (disc `37/16`); `θ = 2x` satisfies `θ³ − 4θ + 2` (disc 148);
+  `Y² = X³ − 16X + 16` (disc `2⁸·37`).
+- The field: `𝓞_K = ℤ[θ]`, three real roots `−2.2143, 0.5392, 1.6751`; Minkowski's bound `2.7035 < 3`;
+  `N(θ) = −2`, `2 = ηθ³` with `η = 15 − 2θ − 4θ²` of norm `−1`.
+- `v_𝔭(α) = v₂(N α)` for all 2196 nonzero `α` in `[−6, 6]³`.
+- Units `θ − 1`, `θ² − 3` of norm 1; signs of `−1, θ − 1, θ² − 3`: `(−,−,−), (−,−,+), (+,−,−)`, independent over
+  `𝔽₂`; regulator of `⟨θ − 1, θ² − 3⟩` is `1.66233652077`.
+- Levels 16, 8, 4, 2 (unramified outside 2; even at `𝔭`; square norm; positive at the smallest root); the 16
+  representatives are distinct square classes.
+- `E(ℝ)`: signs `(+, −, −)` on the bounded component, `(+, +, +)` on the other.
+- `μ(nP)`, `P = (0, 0)`, `n = 1..8`: `[θ² − 3]` for odd `n`, trivial for even `n`; `(−2θ)(θ² − 3) = (θ² − 2)²`.
+- Modulo `θ⁷ = (8, 4θ, 4θ²)`: 64 units, 4 square residues, 16 classes; `θ² − 3` is not a 2-adic square.
