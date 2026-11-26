@@ -86,6 +86,21 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S48 stage 12, the inputs: are they true as stated? (26 Nov 2026, `scripts/numerics/bsd_inputs_11a.py`)
+
+mpmath, 60 digits, 0.2 seconds, asserting (A–E). Record: `docs/S48-PROGRESS.md`, stage 12. A false input would make
+`birchSwinnertonDyer_11a1` empty; this checks the two inputs that a computation can reach, in the form Lean states.
+- `modularity`, at primes: Mathlib's `LFunction` coefficient (`p + 1 − #E(𝔽_p)` at good `p`; `1` at `p = 11`) equals
+  the coefficient of `η(z)²η(11z)²` for all 78 primes `p < 400`; `a₀ = 0` on both sides.
+- The reduction at 11: one singular point, `(5, 5)`, a node with tangent slopes `±5` in `𝔽₁₁` (`3·5 − 1 = 14 ≡ 5²`):
+  split multiplicative, so Mathlib's local factor is `1 − T`.
+- `maninConstant`: `Ω` from TauCeti's definition, `2∫_{Ψ₂² > 0} dx/√Ψ₂²` with `Ψ₂² = 4x³ − 4x² − 40x − 79`, is
+  `1.269209304279553421688795…`, and `5·L(f, 1) = 5 × 0.2538418608559106843377589…` agrees to `10⁻⁴⁰`. (In
+  `gross_zagier_11a.py`, `Ω` is defined as `5·L(f, 1)`; this is the independent check.)
+- The Eisenstein congruence `a_p ≡ 1 + p (mod 5)`, equivalently `5 | #E(𝔽_p)`, for every prime `p < 400`, `p ≠ 11`.
+- `τ(n) ≡ a_n (mod 11)` for `n < 400`.
+The other two inputs, rank 0 and `Ш` trivial, are not computations of this kind.
+
 ## S48 stage 12(b): the torsion of 11a1 modulo 3 (26 Nov 2026, `scripts/numerics/torsion_11a_mod3.py`)
 
 Standard library, exact, asserting (A–C). Record: `docs/S48-PROGRESS.md`, stage 12(b). The theorem `#E(ℚ)_tors = 5`
