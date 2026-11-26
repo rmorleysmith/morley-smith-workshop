@@ -202,6 +202,12 @@ The physics column is an analogy unless it says otherwise.
     mod 691 the average *is* the difference.
 - **Later.** Stage 9 compares this with Katsurada–Mizumoto's Remark 4.9. A physical meaning of "the average is congruent
   to the difference" would be new to us.
+- **Stage 9(c) adds** (`[script]`, `eisenstein_691.py`).
+  - Through Kohnen's lift, the average splits as `E₈^{(4)} = θ_{E₈⊕E₈} − (405/691)J`. The 691-free part is exactly
+    one member's partition function, `E₈ ⊕ E₈`, whose weight-13/2 preimage is `−11520·E₆(4z)θ`.
+  - The congruence is Ramanujan's `Δ ≡ E₁₂ (mod 691)`, carried to genus 4: genus-1 data of the bosonic string's `Δ`
+    controls how far the genus-4 ensemble average sits from a single heterotic lattice.
+  - The ensemble probability `405/691` is computed twice: from automorphism groups, and from weight-13/2 forms.
 
 ### B2. Eta products, `M₂₄` and K3
 

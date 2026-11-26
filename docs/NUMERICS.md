@@ -86,6 +86,17 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S47 stage 9(c): the 691 congruence in degree 4 (26 Nov 2026, `scripts/numerics/eisenstein_691.py`)
+
+Standard library, exact, 2.7 seconds (the root counts of S46), asserting. Record: `docs/S47-PROGRESS.md`, stage 9(c).
+- Cohen's `H(6, N)` from generalised Bernoulli numbers: `H(6, 0) = ζ(−11) = 691/32760`, `H(6, 1) = −1/252`,
+  `H(6, 4) = −2017/252`, `H(6, 5) = −134/5`; 84 Hecke relations with eigenvalue `1 + p¹¹`.
+- `H_{13/2} = (691/32760)·E₆(4z)θ − (3/65)·g` coefficientwise to `q⁴⁰⁰`.
+- Kohnen's Thm 21 checked in degree 2 (`E₄^{(2)} = θ_{E₈}`: 13440, 30240; `E₈^{(2)}`: 26880, 175680) and in degree 4
+  (all six of S46's `a_E`, e.g. `2924812800/691` at `D₄`). The factor is `2ⁿ`.
+- Mod 691: `H(6, N) ≡ −c(N)/252` to `q⁴⁰⁰`; `τ(p) ≡ 1 + p¹¹` for the 78 primes below 400.
+- **`θ_{E₈⊕E₈}(T) = −11520·L_e(T)`** at all six `T`, and `E₈^{(4)} = θ_{E₈⊕E₈} − (405/691)J` from the lift side.
+
 ## S47 stage 9(b): `J`'s Fourier coefficients from `Δ` (26 Nov 2026, `scripts/numerics/ikeda_ratios.py`)
 
 Standard library, exact, 0.1 seconds, asserting. Record: `docs/S47-PROGRESS.md`, stage 9(b).

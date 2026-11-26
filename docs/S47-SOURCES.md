@@ -285,8 +285,11 @@ All of these were also checked numerically for n ≤ 3000 (primes p < 3000 for t
     - φ(a; T) = √a Σ_{d² | a} Σ_{G ∈ D(T), |det G| = d} ρ_{T[G⁻¹]}(a/d²), D(T) = GL_{2n}(ℤ)\{G : T[G⁻¹] half-integral};
       φ(a; T) ∈ ℤ.
     - Thm 21 (Kohnen 2001): the Siegel Eisenstein series of degree 2n has coefficients
-      2^{2n}/(ζ(1 − k)∏_{j=1}^{n} ζ(1 − 2k + 2j)) · Σ_{a | f_T} a^{k−n−1} φ(a; T) H(k − n, |D_{T,0}|(f_T/a)²), H Cohen's
-      function (for stage 9(c)). Thm 22 (Choie–Kohnen 2006) expresses F̃_p through φ.
+      2ⁿ/(ζ(1 − k)∏_{j=1}^{n} ζ(1 − 2k + 2j)) · Σ_{a | f_T} a^{k−n−1} φ(a; T) H(k − n, |D_{T,0}|(f_T/a)²), H Cohen's
+      function. Thm 22 (Choie–Kohnen 2006) expresses F̃_p through φ.
+    - **Correction (stage 9(c)).** The factor was first transcribed as 2^{2n}; the extracted text prints "2n" on the line
+      above the fraction, which reads either way. It is 2ⁿ: with 2ⁿ the formula reproduces θ_{E₈}^{(2)}, E₈^{(2)} and S46's six degree-4
+      Eisenstein coefficients exactly, and 2^{2n} misses each by a factor 2ⁿ (`eisenstein_691.py`, C–D). `[computed]`
     - For p = 2 "radical" is read as the singular vectors of the radical of the bilinear form `[hand]`; the other
       reading fails the check against J's coefficient 40 (`ikeda_ratios.py`, F).
 - **Is J the Ikeda lift of Δ?** Yes, up to a non-zero scalar.
@@ -326,6 +329,11 @@ All of these were also checked numerically for n ≤ 3000 (primes p < 3000 for t
   - With n = 4, k = 8: ζ(1 + 4 − 16) = ζ(−11) = 691/32760, and M_{2k−n} = M₁₂, where Δ ≡ E₁₂ mod 691. So the remark, specialised (my specialisation), predicts J ≡ E₈^{(4)} mod 691 at the level of Hecke eigenvalues.
   - Supporting check (mine): E₈^{(4)} has standard L-function ζ(s) ∏_{j=1}^{4} ζ(s + 8 − j) ζ(s − 3 − j) = ζ(s) ∏_j L(E₁₂, s + 8 − j). So it is formally the Ikeda lift of E₁₂.
 - **Not found:** a source that states the 691 congruence for J explicitly. I did not check whether Remark 4.9 survives in the published version. `[not found]`
+- **Stage 9(c) update (26 Nov 2026).** Remark 4.9's case worked out at the level of Fourier coefficients
+  (`eisenstein_691.py`). Kohnen's Thm 21 (Eisenstein, with Cohen's H(6, ·)) and his linear lift of g (Ikeda, stage 9(b))
+  use the same φ. The Cohen–Eisenstein series is H_{13/2} = ζ(−11)·E₆(4z)θ − (3/65)g, so H ≡ −g/252 mod 691, and the
+  lift gives E₈^{(4)} = θ_{E₈⊕E₈} − (405/691)J: the Siegel–Weil split, with S46's weight w₂ = 405/691. `[computed]`,
+  the inputs `[S]` (Cohen 1975, Kohnen 1980 for dim M⁺_{13/2} = 2) and `[P]` (Thm 21).
 - **Examples in KM §5.** Explicit 691 examples occur in degree 3: λ(T, F₁₄) ≡ λ(T, [χ̃₁₄]³₂) mod 691, with F₁₄ Miyawaki's weight-14 form. `[P, preprint]`
 
 ---

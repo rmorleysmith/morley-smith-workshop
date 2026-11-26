@@ -4154,3 +4154,17 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
    `J⁽³⁾ = 0`.
 4. **Birth.** If `J(Deg m) = 0` and `J(Deg (m+1)) ≠ 0`, a hypothesis `NoCuspForms (Deg (m+1)) 8` would kill the cusp
    form `J(Deg (m+1))`: contradiction.
+
+### S47 stage 9(c). The 691 congruence in degree 4, through Kohnen's lift (`scripts/numerics/eisenstein_691.py`, 26 Nov 2026)
+
+Script-level with a `[hand]` argument; the inputs are sources (Cohen 1975, Kohnen 1980 and 2001, Siegel–Weil).
+1. **Weight 13/2.** `M⁺_{13/2}` has dimension 2 (`= dim M₁₂`). `e = E₆(4z)θ(z)` lies in it (its exponents `4m + n²` are
+   `0, 1 mod 4`), and so do `g` (`Δ`'s partner) and Cohen's `H_{13/2}`. Matching `q⁰, q¹`:
+   `H_{13/2} = ζ(−11)·e − (3/65)·g`, since `H(6, 0) = ζ(−11) = 691/32760` and `H(6, 1) = ζ(−5) = −1/252 = 2ζ(−11) + β`.
+2. **Mod 691.** `ζ(−11) ≡ 0` and `−3/65 ≡ −1/252` (`3·252 = 65 + 691`), so `H(6, N) ≡ −c(N)/252` for all `N`.
+3. **Linearity of the lift.** Kohnen's formula `f ↦ L_f(T) = Σ_{a ∣ f_T} a⁵ φ(a; T) f(D_{T,0}(f_T/a)²)` is linear in `f`.
+   Thm 21: `E₈^{(4)} = P·L_H` with `P = 4/(ζ(−7)ζ(−13)ζ(−11)) = −377395200/691`. Stage 9(b): `J = −43008·L_g`.
+4. **The split of `P·L_H`.** `P·ζ(−11) = 4/(ζ(−7)ζ(−13)) = −11520` (no 691), and `P·(−3/65)·L_g = −(405/691)J` because
+   `377395200·3/65 = 405·43008`. So `E₈^{(4)} = −11520·L_e − (405/691)J` and `691E₈^{(4)} ≡ −405J (mod 691)`.
+5. **Agreement with Siegel–Weil.** S46: `E₈^{(4)} = θ_{E₈⊕E₈} − w₂J`, `w₂ = 405/691`. Comparing with 4,
+   `θ_{E₈⊕E₈} = −11520·L_e` on positive `T`; checked exactly at the six root Gram matrices.

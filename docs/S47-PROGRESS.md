@@ -35,13 +35,14 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 | 6 | Degenerations of cycles: **the monodromy `1 + N` (`N² = 0`) fixes the class of a subtorus `W` iff `N(W) ⊆ W`**, in every dimension; `W₀ ⊆ W₁`, `N : Gr₂ ≅ Gr₀`; S46 6(a)'s two pinches as theorems (blocks survive both, `Δ` survives the simultaneous pinch only, `Γ_i` neither, `θ` both) (`S47/Degenerations.lean`); ledger L4 | done 26 Nov 2026 | see git log |
 | 7 | Torsion, isogenies and Tamagawa numbers. (a, b, d, e): 11a1's 5-torsion seen three ways (the point `(5, 5)`, `a_p ≡ 1 + p mod 5` with `E[5] ≅ ℤ/5 ⊕ μ_5`, the node at 11 carrying `Φ₁₁ = ℤ/5`, `c₁₁ = 5`), the Tate monodromy on `(ℤ/n)²`, Ogg's eta quotient (`scripts/numerics/torsion_tamagawa.py`); Lean: **`Γ_φ · Γ_ψ = deg(φ − ψ)`** on `E × E`, `Δ · Γ_φ = deg(1 − φ)`, the four curves' Gram, **the Hodge index theorem on the graphs** (`S47/Intersections.lean`); ledger L5. (c): **the projection formula** `f_*x · f_*y = deg f · (x · y)`, and **`T(E_i × E_{Ni}) = T(E_i × E_i)(N)` read through the degree-`N` isogeny**, so S43's gap is `64 = 4 · 4²` (`S47/Isogenies.lean`, `scripts/numerics/isogeny_classes.py`) | done 26 Nov 2026 | see git log |
 | 8 | The frontier atlas. (a): exceptional classes by dimension and who made them algebraic (Moonen–Zarhin, Markman, Mostaed; the Hexagon claims flagged as claims); **the first open case is stage 5(a)'s Weil sixfold with one polarisation weight changed from 1 to 3**: same Hodge numbers, same Weil plane, same CM point `E_i⁶`, but `det h = −3` is non-split and the Witt index drops from 3 to 2 (`scripts/numerics/frontier_atlas.py`); Lean: **a prime `p ≡ 3 mod 4` is not a sum of two rational squares**, so `[−p]` is non-split for `ℚ(i)`; `[−2]` is non-split for `ℚ(√−3)`; the discriminant is a class mod norms (`S47/Discriminant.lean`); ledger L6. (b): **the Fermat sixfold `X^6_{44}`, exhaustively**: of its 822,935,947 Hodge characters, the ones no known construction reaches are exactly the 20 Galois conjugates of `ξ₄₄ ⊔ (22)`, i.e. `20 · 8! = 806400` characters; the surface and fourfold of degree 44 are fully reached (`scripts/numerics/fermat_sixfold_44.py`); Lean: that character is Hodge under all 20 units, its only Hodge sub-tuples are `ξ₄₄` and `(22)`, its orbit has 20 members (`S47/FermatSixfold.lean`); ledger L7. (c): **the integral wall**: on `E_i⁴` the 16 curves and their Pontryagin products span the integral Hodge lattice in every degree (ranks 16, 36, 16, 1, elementary divisors 1); on a very general ppav the integral Hodge lattice is `ℤθ^c/c!` and `θ` with the subtori reaches index `c!`; the closure from the curve class reaches everything iff `g ≤ 3`, from twice it (Pryms) index 2 iff `g ≤ 5`; with the claimed lower bound, **the index is exactly 2 for `g = 4, 5`** (`scripts/numerics/integral_wall.py`); Lean: **divided powers `e_a e_b = C(a+b, a) e_{a+b}`**, the closure `gcd(c!, m^k k!)` (`S47/IntegralWall.lean`); ledger L2 extended | 8(a), 8(b), 8(c) done 26 Nov 2026 | see git log |
-| 9 | The Schottky and `τ` thread. (a): **"up to 3" as "no cusp forms of weight 8"**: if `S₈ = 0` in degrees `2, …, g` then `J⁽ᵍ⁾ = 0`, by induction on the degree through `isCusp_schottky_iff`; with the named dimension facts `S₈(Γ₂) = S₈(Γ₃) = 0` (Igusa), `J⁽²⁾ = J⁽³⁾ = 0` and `J⁽⁴⁾` is a cusp form; where `J` is born there is a non-zero cusp form of weight 8 (`S47/SchottkyCusp.lean`); ledger L8. (b): **all six of `J`'s coefficient ratios `1, −1, 2, 6, −12, 40` from `Δ`**: Kohnen's formula `a(T) = Σ_{a∣f_T} a⁵ φ(a; T) c(D_T/a²)` with the weight-13/2 plus-space form `g = q − 56q⁴ + 120q⁵ − ⋯` (Shimura relations with `τ` checked) and `φ` computed from its definition gives `−120 × (1, −1, 2, 6, −12, 40)`; e.g. `a(D₄) = τ(2) − 3·2⁵` (`scripts/numerics/ikeda_ratios.py`) | 9(a), 9(b) done 26 Nov 2026; (c) next | see git log |
+| 9 | The Schottky and `τ` thread. (a): **"up to 3" as "no cusp forms of weight 8"**: if `S₈ = 0` in degrees `2, …, g` then `J⁽ᵍ⁾ = 0`, by induction on the degree through `isCusp_schottky_iff`; with the named dimension facts `S₈(Γ₂) = S₈(Γ₃) = 0` (Igusa), `J⁽²⁾ = J⁽³⁾ = 0` and `J⁽⁴⁾` is a cusp form; where `J` is born there is a non-zero cusp form of weight 8 (`S47/SchottkyCusp.lean`); ledger L8. (b): **all six of `J`'s coefficient ratios `1, −1, 2, 6, −12, 40` from `Δ`**: Kohnen's formula `a(T) = Σ_{a∣f_T} a⁵ φ(a; T) c(D_T/a²)` with the weight-13/2 plus-space form `g = q − 56q⁴ + 120q⁵ − ⋯` (Shimura relations with `τ` checked) and `φ` computed from its definition gives `−120 × (1, −1, 2, 6, −12, 40)`; e.g. `a(D₄) = τ(2) − 3·2⁵` (`scripts/numerics/ikeda_ratios.py`). (c): **the 691 congruence `691E₈^{(4)} ≡ −405J` is Ramanujan's, lifted**: Kohnen's Thm 21 with the same `φ` and Cohen's `H(6, ·)` reproduces S46's six Eisenstein coefficients; `H_{13/2} = ζ(−11)·E₆(4z)θ − (3/65)g`, so `H(6, N) ≡ −c(N)/252 mod 691`; the lift splits `E₈^{(4)} = θ_{E₈⊕E₈} − (405/691)J`, the same `405/691` as S46's mass weight (`scripts/numerics/eisenstein_691.py`) | 9(a), 9(b), 9(c) done 26 Nov 2026 | see git log |
 | 10 | The limits ledger and the package | | |
 
 ## Components (filled as they are proved)
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **The 691 congruence in degree 4 from Ramanujan's**: Cohen's `H(6, N)` from generalised Bernoulli numbers (`H(6, 0) = ζ(−11) = 691/32760`, Hecke eigenvalues `1 + p¹¹`); **`H_{13/2} = (691/32760)·E₆(4z)θ − (3/65)·g`** to `q⁴⁰⁰`; Kohnen's Thm 21 checked in degree 2 (`θ_{E₈}`, `θ_{E₈⊕E₈}`) and degree 4 (S46's six `a_E`), factor `2ⁿ`; `H(6, N) ≡ −c(N)/252 mod 691`; **`θ_{E₈⊕E₈}(T) = −11520·L_e(T)`** and **`E₈^{(4)} = θ_{E₈⊕E₈} − (405/691)J`** from the lift side | `run` (asserts A–F) | `scripts/numerics/eisenstein_691.py` | `[script]` (Thm 21, Cohen, dimensions `[source]`) |
 | **`J`'s Fourier coefficients from `Δ` (Ikeda, Kohnen)**: the plus-space form `g = [E₄(4z), θ]₁` of weight 13/2 (`q − 56q⁴ + 120q⁵ − 240q⁸ + 9q⁹ + 1440q¹² − ⋯`), plus space and Shimura relations with `τ(p)`, `p ≤ 7`; `det G = 4, 5, 8, 9, 12, 16`; Kohnen's `φ(a; T)` from its definition (`s_p`, `λ_p`, `ρ_T`, overlattices); **`a(T) = −120 × (1, −1, 2, 6, −12, 40)` at `D₄, A₄, A₃+A₁, 2A₂, A₂+2A₁, 4A₁`** | `run` (asserts A–F) | `scripts/numerics/ikeda_ratios.py` | `[script]` (formula `[source, P]`) |
 | **"Up to 3" as "no cusp forms of weight 8"**: the degree types `Deg m` (degree `m + 1`); `NoCuspForms n k` (`S_k(Γ_n) = 0`); **`S₈ = 0` in degrees `2, …, g` ⟹ `J⁽ᵍ⁾ = 0`**; `J⁽²⁾ = 0`, `J⁽³⁾ = 0` from the dimension facts; **`J⁽⁴⁾` is a cusp form** from them (replacing S44's degree-3 theta identity); **where `J` is born, `S₈ ≠ 0`** | `Deg`, `instFintypeDeg`, `instDecidableEqDeg`, `NoCuspForms`, `schottky_deg_eq_zero`, `schottky_two_eq_zero`, `schottky_three_eq_zero`, `isCusp_schottky_four_of_noCusp`, `isCusp_schottky_birth`, `not_noCuspForms_of_birth`, `not_noCuspForms_four` | `tau-track/TauTrack/S47/SchottkyCusp.lean` | `[Lean]` (dimension facts named, `[source, S]`) |
 | **Divided powers of the curve class**: for commuting square-zero `x_i` over any commutative ring, **`e_a(x)·e_b(x) = C(a+b, a)·e_{a+b}(x)`**; the same for the axis classes of `E_i^g`; `(m·γ)^k = m^k k!·e_k`; Bézout in a subgroup; **`curve_closure`: `m·γ, c!·e_k ∈ S` (`S` closed under the Pontryagin product) `⟹ gcd(c!, m^k k!)·e_k ∈ S`**; the gcd is 1 for `m = 1`, `g ≤ 3`, and 2 for `m = 2`, `g = 4, 5`; it is 2 at `g = 4`, `m = 1`, `k = 2` and 6 at `g = 6`, `m = 2`, `k = 3` | `esymmF_mul_esymmF`, `esymmClass_mul`, `natCast_mul_sum_pow`, `gcd_mul_mem`, `pow_succ_mem`, `curve_closure`, `gcd_jacobian`, `gcd_jacobian_four`, `gcd_prym`, `gcd_prym_six` | `tau-track/TauTrack/S47/IntegralWall.lean` | `[Lean]` |
@@ -264,6 +265,11 @@ have to supply.
     coefficients are reproduced from `Δ`'s plus-space form. Not in Lean: half-integral weight forms, the Shimura
     correspondence, local singular series. For `p = 2`, "radical" in Kohnen's definition is our reading (`[hand]`),
     supported by the fit at `1₄`.
+  - *Stage 9(c) adds.* Kohnen's Eisenstein formula (Thm 21), Cohen's `H(r, N)`, `dim M⁺_{13/2} = 2` and Siegel–Weil
+    are sources; the congruence and the split `E₈^{(4)} = θ_{E₈⊕E₈} − (405/691)J` are `[script]` at six `T` and
+    `[hand]` for all `T`. Lean has none of: Siegel Eisenstein series in degree `> 1` with their coefficients, Cohen's
+    function, the plus space. The congruence itself is at the level of Fourier coefficients; Katsurada–Mizumoto's
+    Hecke-eigenvalue form would need Hecke operators in degree 4.
 
 ## Leads
 
@@ -310,6 +316,12 @@ Possible novel constructions or links noticed along the way, `[speculation]`, wi
     `g ≤ 5` (`[script]`).
   - The first is the arithmetic of factorials (`min(c, g − c) ≤ m`); the second is a dimension count. We know of no
     reason for them to agree twice, and two cases are too few to call it a pattern.
+- **`E₈ ⊕ E₈` comes from `E₆(4z)θ`** (stage 9(c)) `[speculation]`.
+  - Under Kohnen's linear map from `M⁺_{13/2}` to degree 4, the preimage of `θ_{E₈⊕E₈}` is `−11520·E₆(4z)θ(z)`
+    (`[script]` at six `T`, `[hand]` for all `T`): a lifted level-one Eisenstein series times `θ`, with integer
+    coefficients and no 691. `D₁₆⁺` has preimage `−11520·E₆(4z)θ + 43008·g`, so the glued lattice needs `Δ`'s form.
+  - Why the block lattice should have so simple a preimage we do not know. A seesaw or doubling identity
+    (`E₈ ⊕ E₈ = E₈ ⊗ ℤ²`, `θ_{E₈} = E₄`) is the obvious place to look; we have not looked.
 
 ## Stage 0(a): library scan (26 Nov 2026)
 
@@ -1249,6 +1261,111 @@ discrepancy between the two heterotic strings is controlled by genus-1 data of `
 - *Four curves.* `1₄ = A₁⁴` is the four-block case, four orthogonal roots, like the four axis curves.
 - *The split.* For `1₄` the formula needs an overlattice, `ℤ⁴ + ½(1,1,1,1)`, which glues the four blocks. The
   diagonal case gets its coefficient from a cross term, as the split predicts.
+
+## Stage 9(c): the 691 congruence in degree 4 is Ramanujan's, lifted (26 Nov 2026)
+
+**Definitions.**
+- The **Siegel Eisenstein series** `E_k^{(m)}` of weight `k` and degree `m` is the sum of `det(CZ + D)^{−k}` over the
+  cosets of `Γ_m` modulo the subgroup with `C = 0` (Siegel 1939, `[source, S]`). It converges for `k > m + 1`, and
+  `Φ E^{(m)} = E^{(m−1)}`. In degree 4 and weight 8 it spans `M₈(Γ₄)` together with `J` (S46 stage 8).
+- **Siegel–Weil** (Siegel's Hauptsatz, `[source, S]`): `E₈^{(m)} = w₁θ_{E₈⊕E₈} + w₂θ_{D₁₆⁺}`, with `w_i` the share of
+  `1/|Aut L_i|` in the mass. Here `w₁ = 286/691` and `w₂ = 405/691` (S46 stage 8, `[script]`). So
+  `691E₈^{(4)} = 691θ_{E₈⊕E₈} − 405J`.
+- **Cohen's function** `H(r, N)` (Cohen 1975, `[source, S]`; for `r = 1` it is Hurwitz's class number).
+  - `H(r, 0) = ζ(1 − 2r)`.
+  - For `N > 0` write `(−1)^r N = D f²` with `D` a fundamental discriminant (1 allowed). Then
+    `H(r, N) = L(1 − r, χ_D) Σ_{d ∣ f} μ(d) χ_D(d) d^{r−1} σ_{2r−1}(f/d)`, and `H(r, N) = 0` if `(−1)^r N ≡ 2, 3 mod 4`.
+  - The values `L(1 − r, χ_D) = −B_{r,χ_D}/r` come from the **generalised Bernoulli numbers**
+    `B_{r,χ} = F^{r−1} Σ_{a=1}^{F} χ(a) B_r(a/F)`, `F = |D|`.
+  - The generating function `H_{r+1/2} = Σ H(r, N)qᴺ` is the **Cohen–Eisenstein series**. It lies in Kohnen's plus space
+    of weight `r + 1/2`, and under Shimura's correspondence it matches `E_{2r}`: its `T(p²)` eigenvalue is
+    `σ_{2r−1}(p) = 1 + p^{2r−1}`.
+- **Kohnen's Thm 21** (2001, his notes, `[source, P]`). For `k` even, `k > 2n + 1`, and `T > 0`, the coefficients of
+  `E_k^{(2n)}` are
+  `a(T) = 2ⁿ / (ζ(1 − k) ∏_{j=1}^{n} ζ(1 − 2k + 2j)) · Σ_{a ∣ f_T} a^{k−n−1} φ(a; T) H(k − n, D_{T,0}(f_T/a)²)`.
+  This is stage 9(b)'s formula with the same `φ`, but with Cohen's `H(k − n, ·)` in place of `Δ`'s form `g`. For
+  `k = 8`, `n = 2` the factor is `4/(ζ(−7)ζ(−13)ζ(−11))`, and `ζ(−11) = −B₁₂/12 = 691/32760` is the 691.
+- For a form `f = Σ f(N)qᴺ` of weight 13/2, write `L_f(T) = Σ_{a ∣ f_T} a⁵ φ(a; T) f(D_{T,0}(f_T/a)²)` (Kohnen's
+  linear map in degree 4, weight 8).
+
+**Result** (`[script]`, `scripts/numerics/eisenstein_691.py`, exact, 2.7 s).
+- **A.** Cohen's `H(6, ·)` from generalised Bernoulli numbers:
+  - values: `H(6, 0) = 691/32760`, `H(6, 1) = ζ(−5) = −1/252`, `H(6, 4) = −2017/252`, `H(6, 5) = L(−5, χ₅) = −134/5`;
+  - the 84 Hecke relations `H(p²m) + (m/p)p⁵H(m) + p¹¹H(m/p²) = (1 + p¹¹)H(m)` hold for `p = 2, 3, 5, 7`.
+- **B.** **`H_{13/2} = (691/32760)·E₆(4z)θ(z) − (3/65)·g`**, checked coefficientwise to `q⁴⁰⁰`.
+  - `e = E₆(4z)θ(z) = 1 + 2q − 502q⁴ − 1008q⁵ + ⋯` lies in the plus space: its exponents are `4m + n² ≡ 0, 1 mod 4`.
+  - `dim M⁺_{13/2} = dim M₁₂ = 2` (Kohnen 1980, `[source, S]`), with basis `e`, `g`. So the coefficients at `q⁰` and
+    `q¹` already force the identity; the check to `q⁴⁰⁰` tests our `H`.
+- **C. Thm 21 in degree 2** (`n = 1`; Kohnen's remark gives `φ(a; T) = a` if `a` divides the content of `T`).
+  - Weight 4: `E₄^{(2)} = θ_{E₈}^{(2)}` at `A₂` and `A₁ + A₁`: `13440 = 240·56` and `30240 = 240·126`.
+  - Weight 8: `E₈^{(2)}` equals the common count in `E₈ ⊕ E₈` and `D₁₆⁺`: `26880` and `175680`. Along the way,
+    `H(7, 4) = L(−6, χ₋₄) = E₆/2 = −61/2`, with `E₆` the Euler number.
+  - **The factor is `2ⁿ`.** Our earlier transcription, `2^{2n}`, doubles every value here. `S47-SOURCES.md` item 8 is
+    corrected.
+- **D. Degree 4.** Thm 21, with stage 9(b)'s `φ`, gives S46's six Eisenstein coefficients exactly:
+  - `D₄`: `2924812800/691`; `A₄`: `10114191360/691`; `A₃+A₁`: `136239667200/691`;
+  - `2A₂`: `263841177600/691`; `A₂+2A₁`: `1268802662400/691`; `4A₁`: `6180129446400/691`.
+- **E. Modulo 691.** `H(6, N) ≡ −c(N)/252 (mod 691)` for `N ≤ 400`.
+  - The reason: `691 ∣ H(6, 0)`, and `−3/65 ≡ −1/252` because `3·252 = 65 + 691`.
+  - At `m = 1`, the Hecke relations of A and of `g` turn this into `τ(p) ≡ 1 + p¹¹`. The script checks this for
+    `p ≤ 19`, and Ramanujan's congruence directly for the 78 primes below 400.
+- **F. The mechanism.** Kohnen's map is linear, and B splits `H_{13/2}` into an `e`-part and a `g`-part.
+  - The `e`-part carries `P·ζ(−11) = 4/(ζ(−7)ζ(−13)) = −11520`, which is free of 691. At all six `T`,
+    **`−11520·L_e(T) = θ_{E₈⊕E₈}(T)`**.
+  - The `g`-part carries `P·(−3/65) = 17418240/691`. Since `J = −43008·L_g` (stage 9(b): `L_g = −120 ×` the ratios,
+    `5160960 = 120·43008`), the `g`-part is `−(405/691)J`, with **`405 = 17418240/43008`**.
+  - So the lift gives **`E₈^{(4)} = θ_{E₈⊕E₈} − (405/691)J`**: the same split as Siegel–Weil, with the same `405/691`.
+    Given the sources, it holds at every `T > 0` (`[hand]`, `docs/PROOF-OUTLINES.md`).
+
+**What it means.**
+1. **The degree-4 congruence is Ramanujan's, lifted.** Both basis vectors of `M₈(Γ₄)` are Kohnen lifts from the
+   two-dimensional `M⁺_{13/2}`, which corresponds to `M₁₂`:
+   - `E₈^{(4)}` is the lift of `H_{13/2}`, which matches `E₁₂`;
+   - `J` is the lift of `g`, which matches `Δ`.
+
+   Ramanujan's `Δ ≡ E₁₂` becomes `H_{13/2} ≡ −g/252` in weight 13/2, and the lift (the same `φ` for both) carries it to
+   degree 4. This is Katsurada–Mizumoto's Remark 4.9 ("easily obtained by applying the Ikeda lift"), worked out here
+   for `n = 4`, `k = 8` at the level of Fourier coefficients. They point to it; we claim nothing new.
+2. **Two roads to `405/691`.**
+   - The lattice side: the mass of rank-16 even unimodular lattices has numerator 691, from `B₁₂` (S46).
+   - The lift side: the constant term of the Cohen–Eisenstein series is `ζ(−11) = −B₁₂/12`.
+
+   It is the same 691. The 405 also agrees: it is `691·|Aut(E₈ ⊕ E₈)|/(|Aut E₈ ⊕ E₈| + |Aut D₁₆⁺|)` on one side
+   and `(3/65)·(377395200/43008)` on the other.
+3. **Rank 24 in degree 1, rank 16 in degree 4.** The argument has the same shape in both cases.
+   - Stage 1 (`[Lean]`): an even unimodular lattice of rank 24 has `θ = E₁₂ + cΔ` with integer coefficients, which
+     forces `τ ≡ σ₁₁ (mod 691)`.
+   - Here: `θ_{E₈⊕E₈} = E₈^{(4)} + (405/691)J`, again with integer coefficients (they count tuples), which forces
+     `691E₈^{(4)} ≡ −405J`.
+   - In both, the Eisenstein part has 691 in the denominator, and the cusp part must cancel it.
+4. **Where the 691 enters.** In Thm 21 the product `∏_{j=1}^{n} ζ(1 − 2k + 2j)` at `k = 8` is `ζ(−13)` in degree 2 and
+   `ζ(−13)ζ(−11)` in degree 4. So the 691 appears in the Eisenstein series exactly at degree 4. In degrees `≤ 3`,
+   `E₈^{(m)} = θ_{E₈⊕E₈} = θ_{D₁₆⁺}` has integer coefficients (S46, `[script]`).
+
+**Worked example** (`T = D₄`, `D_T = 4 = 1·2²`, `f_T = 2`, `φ(2; D₄) = −2` from stage 9(b)).
+- Cohen: `H(6, 1) = ζ(−5) = −1/252`; `H(6, 4) = ζ(−5)(σ₁₁(2) − 2⁵) = −(2049 − 32)/252 = −2017/252`.
+- The sum: `H(6, 4) + 2⁵·(−2)·H(6, 1) = (−2017 + 64)/252 = −1953/252 = −31/4`.
+- The factor: `4/((1/240)(−1/12)(691/32760)) = −377395200/691`. So `a_E(D₄) = (−377395200/691)(−31/4) =
+  2924812800/691`, which is S46's value.
+- The split:
+  - `e(4) = −502`, `e(1) = 2`, so `L_e = −502 − 128 = −630` and `−11520·(−630) = 7257600`. That is the number of
+    `D₄`-quadruples of roots in `E₈ ⊕ E₈`.
+  - `c(4) = −56`, `c(1) = 1`, so `L_g = −56 − 64 = −120` and `J(D₄) = −43008·(−120) = 5160960`.
+- Check: `691·7257600 − 405·5160960 = 5015001600 − 2090188800 = 2924812800 = 691·a_E(D₄)`.
+
+**Physical reading** (analogy; `docs/PHYSICS-LINKS.md` B1, physics `[memory]`). In averaged holography the Siegel–Weil
+average over the genus is the ensemble partition function. At genus 4 that average splits into one member's partition
+function (`E₈ ⊕ E₈`) minus `405/691` times the difference of the two heterotic lattices. The weight `405/691` is
+an ensemble probability on the lattice side. On the other side it is read off from the weight-13/2 forms attached to
+`E₁₂` and `Δ`.
+
+**Motif, four curves, the split.**
+- *Motif.* "Up to 3 / at 4": the Eisenstein series is a theta series with integer coefficients up to degree 3. At
+  degree 4 it acquires the 691, and `J` is born to balance it.
+- *Four curves.* At the four-block `T = 1₄`, stage 9(b)'s gluing overlattice enters `E₈^{(4)}` through the same `φ`.
+- *The split.* `E₈ ⊕ E₈` is the block lattice, and its theta series is exactly the 691-free part. The glued lattice
+  `D₁₆⁺` differs from it only by `J`: `θ_{D₁₆⁺} = −11520·L_e + 43008·L_g`. The blocks are Eisenstein; the gluing is
+  `Δ`.
 
 ## Stage 2: Hodge classes on a complex torus in every dimension (26 Nov 2026)
 
