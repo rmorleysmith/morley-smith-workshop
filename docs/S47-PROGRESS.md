@@ -35,13 +35,14 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 | 6 | Degenerations of cycles: **the monodromy `1 + N` (`N² = 0`) fixes the class of a subtorus `W` iff `N(W) ⊆ W`**, in every dimension; `W₀ ⊆ W₁`, `N : Gr₂ ≅ Gr₀`; S46 6(a)'s two pinches as theorems (blocks survive both, `Δ` survives the simultaneous pinch only, `Γ_i` neither, `θ` both) (`S47/Degenerations.lean`); ledger L4 | done 26 Nov 2026 | see git log |
 | 7 | Torsion, isogenies and Tamagawa numbers. (a, b, d, e): 11a1's 5-torsion seen three ways (the point `(5, 5)`, `a_p ≡ 1 + p mod 5` with `E[5] ≅ ℤ/5 ⊕ μ_5`, the node at 11 carrying `Φ₁₁ = ℤ/5`, `c₁₁ = 5`), the Tate monodromy on `(ℤ/n)²`, Ogg's eta quotient (`scripts/numerics/torsion_tamagawa.py`); Lean: **`Γ_φ · Γ_ψ = deg(φ − ψ)`** on `E × E`, `Δ · Γ_φ = deg(1 − φ)`, the four curves' Gram, **the Hodge index theorem on the graphs** (`S47/Intersections.lean`); ledger L5. (c): **the projection formula** `f_*x · f_*y = deg f · (x · y)`, and **`T(E_i × E_{Ni}) = T(E_i × E_i)(N)` read through the degree-`N` isogeny**, so S43's gap is `64 = 4 · 4²` (`S47/Isogenies.lean`, `scripts/numerics/isogeny_classes.py`) | done 26 Nov 2026 | see git log |
 | 8 | The frontier atlas. (a): exceptional classes by dimension and who made them algebraic (Moonen–Zarhin, Markman, Mostaed; the Hexagon claims flagged as claims); **the first open case is stage 5(a)'s Weil sixfold with one polarisation weight changed from 1 to 3**: same Hodge numbers, same Weil plane, same CM point `E_i⁶`, but `det h = −3` is non-split and the Witt index drops from 3 to 2 (`scripts/numerics/frontier_atlas.py`); Lean: **a prime `p ≡ 3 mod 4` is not a sum of two rational squares**, so `[−p]` is non-split for `ℚ(i)`; `[−2]` is non-split for `ℚ(√−3)`; the discriminant is a class mod norms (`S47/Discriminant.lean`); ledger L6. (b): **the Fermat sixfold `X^6_{44}`, exhaustively**: of its 822,935,947 Hodge characters, the ones no known construction reaches are exactly the 20 Galois conjugates of `ξ₄₄ ⊔ (22)`, i.e. `20 · 8! = 806400` characters; the surface and fourfold of degree 44 are fully reached (`scripts/numerics/fermat_sixfold_44.py`); Lean: that character is Hodge under all 20 units, its only Hodge sub-tuples are `ξ₄₄` and `(22)`, its orbit has 20 members (`S47/FermatSixfold.lean`); ledger L7. (c): **the integral wall**: on `E_i⁴` the 16 curves and their Pontryagin products span the integral Hodge lattice in every degree (ranks 16, 36, 16, 1, elementary divisors 1); on a very general ppav the integral Hodge lattice is `ℤθ^c/c!` and `θ` with the subtori reaches index `c!`; the closure from the curve class reaches everything iff `g ≤ 3`, from twice it (Pryms) index 2 iff `g ≤ 5`; with the claimed lower bound, **the index is exactly 2 for `g = 4, 5`** (`scripts/numerics/integral_wall.py`); Lean: **divided powers `e_a e_b = C(a+b, a) e_{a+b}`**, the closure `gcd(c!, m^k k!)` (`S47/IntegralWall.lean`); ledger L2 extended | 8(a), 8(b), 8(c) done 26 Nov 2026 | see git log |
-| 9 | The Schottky and `τ` thread. (a): **"up to 3" as "no cusp forms of weight 8"**: if `S₈ = 0` in degrees `2, …, g` then `J⁽ᵍ⁾ = 0`, by induction on the degree through `isCusp_schottky_iff`; with the named dimension facts `S₈(Γ₂) = S₈(Γ₃) = 0` (Igusa), `J⁽²⁾ = J⁽³⁾ = 0` and `J⁽⁴⁾` is a cusp form; where `J` is born there is a non-zero cusp form of weight 8 (`S47/SchottkyCusp.lean`); ledger L8 | 9(a) done 26 Nov 2026; (b), (c) next | see git log |
+| 9 | The Schottky and `τ` thread. (a): **"up to 3" as "no cusp forms of weight 8"**: if `S₈ = 0` in degrees `2, …, g` then `J⁽ᵍ⁾ = 0`, by induction on the degree through `isCusp_schottky_iff`; with the named dimension facts `S₈(Γ₂) = S₈(Γ₃) = 0` (Igusa), `J⁽²⁾ = J⁽³⁾ = 0` and `J⁽⁴⁾` is a cusp form; where `J` is born there is a non-zero cusp form of weight 8 (`S47/SchottkyCusp.lean`); ledger L8. (b): **all six of `J`'s coefficient ratios `1, −1, 2, 6, −12, 40` from `Δ`**: Kohnen's formula `a(T) = Σ_{a∣f_T} a⁵ φ(a; T) c(D_T/a²)` with the weight-13/2 plus-space form `g = q − 56q⁴ + 120q⁵ − ⋯` (Shimura relations with `τ` checked) and `φ` computed from its definition gives `−120 × (1, −1, 2, 6, −12, 40)`; e.g. `a(D₄) = τ(2) − 3·2⁵` (`scripts/numerics/ikeda_ratios.py`) | 9(a), 9(b) done 26 Nov 2026; (c) next | see git log |
 | 10 | The limits ledger and the package | | |
 
 ## Components (filled as they are proved)
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **`J`'s Fourier coefficients from `Δ` (Ikeda, Kohnen)**: the plus-space form `g = [E₄(4z), θ]₁` of weight 13/2 (`q − 56q⁴ + 120q⁵ − 240q⁸ + 9q⁹ + 1440q¹² − ⋯`), plus space and Shimura relations with `τ(p)`, `p ≤ 7`; `det G = 4, 5, 8, 9, 12, 16`; Kohnen's `φ(a; T)` from its definition (`s_p`, `λ_p`, `ρ_T`, overlattices); **`a(T) = −120 × (1, −1, 2, 6, −12, 40)` at `D₄, A₄, A₃+A₁, 2A₂, A₂+2A₁, 4A₁`** | `run` (asserts A–F) | `scripts/numerics/ikeda_ratios.py` | `[script]` (formula `[source, P]`) |
 | **"Up to 3" as "no cusp forms of weight 8"**: the degree types `Deg m` (degree `m + 1`); `NoCuspForms n k` (`S_k(Γ_n) = 0`); **`S₈ = 0` in degrees `2, …, g` ⟹ `J⁽ᵍ⁾ = 0`**; `J⁽²⁾ = 0`, `J⁽³⁾ = 0` from the dimension facts; **`J⁽⁴⁾` is a cusp form** from them (replacing S44's degree-3 theta identity); **where `J` is born, `S₈ ≠ 0`** | `Deg`, `instFintypeDeg`, `instDecidableEqDeg`, `NoCuspForms`, `schottky_deg_eq_zero`, `schottky_two_eq_zero`, `schottky_three_eq_zero`, `isCusp_schottky_four_of_noCusp`, `isCusp_schottky_birth`, `not_noCuspForms_of_birth`, `not_noCuspForms_four` | `tau-track/TauTrack/S47/SchottkyCusp.lean` | `[Lean]` (dimension facts named, `[source, S]`) |
 | **Divided powers of the curve class**: for commuting square-zero `x_i` over any commutative ring, **`e_a(x)·e_b(x) = C(a+b, a)·e_{a+b}(x)`**; the same for the axis classes of `E_i^g`; `(m·γ)^k = m^k k!·e_k`; Bézout in a subgroup; **`curve_closure`: `m·γ, c!·e_k ∈ S` (`S` closed under the Pontryagin product) `⟹ gcd(c!, m^k k!)·e_k ∈ S`**; the gcd is 1 for `m = 1`, `g ≤ 3`, and 2 for `m = 2`, `g = 4, 5`; it is 2 at `g = 4`, `m = 1`, `k = 2` and 6 at `g = 6`, `m = 2`, `k = 3` | `esymmF_mul_esymmF`, `esymmClass_mul`, `natCast_mul_sum_pow`, `gcd_mul_mem`, `pow_succ_mem`, `curve_closure`, `gcd_jacobian`, `gcd_jacobian_four`, `gcd_prym`, `gcd_prym_six` | `tau-track/TauTrack/S47/IntegralWall.lean` | `[Lean]` |
 | **The integral wall**: on `E_i⁴` the 16 curves and their products span the integral Hodge lattice in every degree (ranks 16, 36, 16, 1; elementary divisors 1); a generic product of four elliptic curves: coordinate subtori, saturated; very general ppav: `sp_{2g}`-invariants `ℚγ^d` (`g ≤ 4`), coefficients of `γ^d` all `±d!` (`g ≤ 8`), so the integral Hodge lattice is `ℤγ^d/d!`; the closure under both products from `θ` (index `c!`), from `γ` (all 1 iff `g ≤ 3`), from `2γ` (all `≤ 2` iff `g ≤ 5`); dimension counts of `M_g`, `R_{g+1}`, `A_g`; the wall-height table | `run` (asserts A–F) | `scripts/numerics/integral_wall.py` | `[script]` |
@@ -259,6 +260,10 @@ have to supply.
   - *What would be needed.* Either Igusa's generators and Φ's image in degree 2 and 3 (heavy), or a direct proof of
     `Θ⁽³⁾_{E₈⊕E₈} = Θ⁽³⁾_{D₁₆⁺}` (Kneser's neighbour method; S44's named `SchottkyVanishes … (Fin 3)`), plus a
     Lean evaluation of one Fourier coefficient of `J⁽⁴⁾` (a finite count of root quadruples).
+  - *Stage 9(b) adds.* Ikeda's lift and Kohnen's coefficient formula are sources, used in a script: `J`'s six root
+    coefficients are reproduced from `Δ`'s plus-space form. Not in Lean: half-integral weight forms, the Shimura
+    correspondence, local singular series. For `p = 2`, "radical" in Kohnen's definition is our reading (`[hand]`),
+    supported by the fit at `1₄`.
 
 ## Leads
 
@@ -1177,6 +1182,73 @@ which vanishes at every degeneration of the surface (a cusp form is killed by Φ
   `schottkyForm_E8_D16_diag4`), in particular at `E_i⁴`: the four axis curves see nothing.
 - *The split.* `J` vanishes on the diagonal blocks (products of lower-degree period matrices, S44's product principle)
   and lives on the cross terms: a cusp form is the part of a modular form that the block degenerations do not see.
+
+## Stage 9(b): `J`'s Fourier coefficients from `Δ`, through Ikeda's lift (26 Nov 2026)
+
+**Definitions.**
+- **Fourier coefficients in degree 4.** A Siegel form `F` of degree 4 has `F(Z) = Σ_T a(T) e^{2πi tr(TZ)}` over
+  half-integral `T ≥ 0` (integer diagonal, half-integer off-diagonal). For a theta series `a(T)` counts 4-tuples of
+  lattice vectors with Gram matrix `G = 2T`. S46 stage 3 computed `J` at six root Gram matrices:
+  `J/5160960 = 1, −1, 2, 6, −12, 40` at `D₄, A₄, A₃+A₁, A₂+A₂, A₂+A₁+A₁, A₁⁴`.
+- The **discriminant** of `T` is `D_T = (−1)ⁿ det(2T)` (here `n = 2`, so `D_T = det G`), written `D_T = D_{T,0} f_T²`
+  with `D_{T,0}` a fundamental discriminant (1 allowed) and `f_T ≥ 1`.
+- A **modular form of half-integral weight** `k + 1/2` on `Γ₀(4)` (the classical example is `θ(z) = Σ q^{n²}`, weight
+  1/2). **Kohnen's plus space** `S⁺_{k+1/2}`: those whose coefficients `c(m)` vanish unless `(−1)^k m ≡ 0, 1 (mod 4)`.
+  **Shimura's correspondence** matches Hecke eigenforms there with eigenforms of weight `2k` on `SL₂(ℤ)`: the Hecke
+  operator `T(p²)` acts on `g` by the same eigenvalue `τ(p)`. For `Δ` (`2k = 12`, `k = 6`) the partner is
+  `g ∈ S⁺_{13/2}`.
+- The **Ikeda lift** (Ikeda 2001; Kohnen's notes Thm 18, `[source, P]`): for `n ≡ k (mod 2)` it sends `f ∈ S_{2k}` to
+  `F ∈ S_{k+n}(Γ_{2n})`. For `Δ` with `n = 2` it gives weight 8, degree 4: `J`, up to a scalar (Cléry–van der Geer,
+  `[source, P]`).
+- **Kohnen's linear form** (Thm 19, `[source, P]`): `a(T) = Σ_{a ∣ f_T} a^{k−1} φ(a; T) c(|D_T|/a²)`. Here `φ(a; T)`
+  is an integer built from `T` modulo primes `p ∣ f_T`: the radical dimension `s_p`, the sign `λ_p` (is the rest
+  hyperbolic?), a polynomial `H_{n,p}`, and the overlattices of index `d` (`d² ∣ a`) on which the form stays integral
+  (the full definition is in `S47-SOURCES.md` item 8 and the script's docstring).
+
+**Result** (`[script]`, `scripts/numerics/ikeda_ratios.py`, exact, 0.1 s).
+- **A, B.** `g = [E₄(4z), θ]₁` (the first Rankin–Cohen bracket, `4·E₄(4z)·Dθ − ½·D(E₄(4z))·θ`, `D = q d/dq`),
+  normalised: `g = q − 56q⁴ + 120q⁵ − 240q⁸ + 9q⁹ + 1440q¹² − ⋯`, integral, in the plus space to `q⁴⁰⁰`. It is `Δ`'s
+  partner: the 84 Shimura relations `c(p²m) + (m/p)p⁵c(m) + p¹¹c(m/p²) = τ(p)c(m)` hold for `p = 2, 3, 5, 7`; in
+  particular `c(p²) = τ(p) − p⁵`.
+- **C.** `det G = 4, 5, 8, 9, 12, 16`: `(D_{T,0}, f_T) = (1, 2), (5, 1), (8, 1), (1, 3), (12, 1), (1, 4)`.
+- **D.** Where `f_T = 1`, `a(T) = c(D_T)`: `c(5), c(8), c(12) = 120, −240, 1440`, which is `−120 × (−1, 2, −12)`.
+  The scalar is `−120`.
+- **E.** `φ(a; T)` from its definition: at `D₄` (`p = 2`) and `A₂+A₂` (`p = 3`), `(s_p, λ_p) = (2, −1)` and
+  `φ(p; T) = −p`; at `A₁⁴` (`T = 1₄`, `p = 2`), `s₂ = 3`, `ρ(2) = 0`, `ρ(4) = −3`, one overlattice `ℤ⁴ + ½(1,1,1,1)`, so
+  `φ(2) = 0`, `φ(4) = −4`.
+- **F. All six ratios.** `a(T) = −120 × (1, −1, 2, 6, −12, 40)`. Reading "radical" at `p = 2` as the whole radical of
+  the bilinear form would give `a(1₄) = −11968`, which does not fit; so the check also fixes that convention
+  (`[hand]`).
+
+**What it means.**
+1. **The genus-4 Schottky form is made of `τ`.** Every coefficient computed is a value of Shimura's partner of `Δ`,
+   combined with local factors at the primes dividing `f_T`. For example `a(D₄) = τ(2) − 3·2⁵ = −120` and
+   `a(A₂+A₂) = τ(3) − 4·3⁵ = −720`. Stage 1's `τ` reappears as the content of `J`.
+2. **The ratios `1, −1, 2, 6, −12, 40` of S46 stage 3 are explained.** S46 recorded them as an observation; now each is
+   a formula.
+3. **Why degree 4.** The lift of `Δ` needs `n ≡ k = 6 (mod 2)`, so `n` even: `n = 1` (degree 2, Saito–Kurokawa) is
+   excluded, and `n = 2` (degree 4) is the first. With stage 9(a): the first weight-8 cusp form appears in degree 4,
+   and it is the first lift of `Δ`.
+
+**Worked example** (`T = 1₄`, Gram `2I₄`, four orthogonal roots).
+- `D_T = det(2I₄) = 16 = 1 · 4²`, so `f_T = 4` and `a(1₄) = c(16) + 2⁵φ(2)c(4) + 4⁵φ(4)c(1)`.
+- `c(16) = τ(2)c(4) − 2¹¹ = (−24)(−56) − 2048 = −704`, `c(4) = −56`, `c(1) = 1`.
+- Mod 2 the form `q(x) = x₁² + ⋯ + x₄² = (x₁ + ⋯ + x₄)²` has bilinear form 0; its singular vectors are the hyperplane
+  `Σxᵢ = 0`, so `s₂ = 3`; `H = 1 − 2X²`, `(1 − X²)H = 1 − 3X² + 2X⁴`: `ρ(2) = 0`, `ρ(4) = −3`.
+- Index-2 overlattices with `q` integral: `ℤ⁴ + ½v` needs `|v|² ≡ 0 (mod 4)`, only `v = (1,1,1,1)` (the `D₄*`-type
+  glue): one. So `φ(4) = √4 · (ρ(4) + 1) = −4`, `φ(2) = √2 · ρ(2) = 0`.
+- `a(1₄) = −704 + 0 + 1024 · (−4) = −4800 = −120 · 40`.
+
+**Physical reading** (analogy; S44, `docs/PHYSICS-LINKS.md` B). `J` is the difference of the two heterotic lattice
+partition functions at genus 4 (stage 9(a)). Its coefficients are values of a weight-13/2 form attached to
+`Δ = η²⁴`, the inverse of the bosonic string's oscillator partition function at genus 1 (`[memory]`). So the genus-4
+discrepancy between the two heterotic strings is controlled by genus-1 data of `Δ`.
+
+**Motif, four curves, the split.**
+- *Motif.* "At 4" twice: degree 4 is the first degree with a weight-8 cusp form (9(a)) and the first to which `Δ` lifts.
+- *Four curves.* `1₄ = A₁⁴` is the four-block case, four orthogonal roots, like the four axis curves.
+- *The split.* For `1₄` the formula needs an overlattice, `ℤ⁴ + ½(1,1,1,1)`, which glues the four blocks. The
+  diagonal case gets its coefficient from a cross term, as the split predicts.
 
 ## Stage 2: Hodge classes on a complex torus in every dimension (26 Nov 2026)
 

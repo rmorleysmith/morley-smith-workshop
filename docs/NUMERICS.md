@@ -86,6 +86,15 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S47 stage 9(b): `J`'s Fourier coefficients from `Δ` (26 Nov 2026, `scripts/numerics/ikeda_ratios.py`)
+
+Standard library, exact, 0.1 seconds, asserting. Record: `docs/S47-PROGRESS.md`, stage 9(b).
+- `g = [E₄(4z), θ]₁` normalised: `q − 56q⁴ + 120q⁵ − 240q⁸ + 9q⁹ + 1440q¹² − ⋯`, integral, plus space to `q⁴⁰⁰`; 84
+  Shimura relations with `τ(p)`, `p = 2, 3, 5, 7`.
+- `det G = 4, 5, 8, 9, 12, 16` at `D₄, A₄, A₃+A₁, 2A₂, A₂+2A₁, 4A₁`; Kohnen's `φ(a; T)` from its definition:
+  `φ(2; D₄) = −2`, `φ(3; 2A₂) = −3`, `φ(2; 1₄) = 0`, `φ(4; 1₄) = −4`.
+- Kohnen's formula gives `−120 × (1, −1, 2, 6, −12, 40)`: J's six ratios (S46 stage 3).
+
 ## S47 stage 8(c): the integral wall (26 Nov 2026, `scripts/numerics/integral_wall.py`)
 
 Standard library, exact, built on S43's `shioda_inose.py` and stage 5(a)'s `lefschetz_hodge.py`, 0.3 seconds,

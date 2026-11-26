@@ -275,6 +275,20 @@ All of these were also checked numerically for n ≤ 3000 (primes p < 3000 for t
   - φ(a; T) is an explicit integer built from local quadratic-space data (H_{n,p}, ρ_T) and a sum over the finite set D(T).
   - The map g ↦ (this series) is linear S^+_{k+1/2} → S_{k+n}(Γ_{2n}) and agrees with Ikeda's lift on eigenforms.
   - `[Kohnen via own lecture notes, S]`
+  - **Stage 9(b) update (26 Nov 2026): the notes read** (the author's PDF, `mathi.uni-heidelberg.de/~kohnen/siegel2.pdf`,
+    text extracted locally) `[P]`. Section 5, "Notation" i)–iii) before Thm 19, defines everything in φ(a; T):
+    - for p | f_T, V = the quadratic space over 𝔽_p from T mod p, R(V) its radical, s_p = dim R(V), V = R(V) ⊥ W,
+      λ_p(T) = 1 if W is hyperbolic, −1 otherwise;
+    - H_{n,p}(T, X) = 1 if s_p = 0; ∏_{j=1}^{[(s_p−1)/2]}(1 − p^{2j−1}X²) if s_p is odd; the same product times
+      (1 + λ_p(T) p^{(s_p−1)/2} X) if s_p > 0 is even;
+    - Σ_μ ρ_T(p^μ)X^μ = (1 − X²)H_{n,p}(T, X) if p | f_T, else 1; ρ_T multiplicative;
+    - φ(a; T) = √a Σ_{d² | a} Σ_{G ∈ D(T), |det G| = d} ρ_{T[G⁻¹]}(a/d²), D(T) = GL_{2n}(ℤ)\{G : T[G⁻¹] half-integral};
+      φ(a; T) ∈ ℤ.
+    - Thm 21 (Kohnen 2001): the Siegel Eisenstein series of degree 2n has coefficients
+      2^{2n}/(ζ(1 − k)∏_{j=1}^{n} ζ(1 − 2k + 2j)) · Σ_{a | f_T} a^{k−n−1} φ(a; T) H(k − n, |D_{T,0}|(f_T/a)²), H Cohen's
+      function (for stage 9(c)). Thm 22 (Choie–Kohnen 2006) expresses F̃_p through φ.
+    - For p = 2 "radical" is read as the singular vectors of the radical of the bilinear form `[hand]`; the other
+      reading fails the check against J's coefficient 40 (`ikeda_ratios.py`, F).
 - **Is J the Ikeda lift of Δ?** Yes, up to a non-zero scalar.
   - Here k = 6 and n = 2, so n ≡ k mod 2 and the weight is k + n = 8, in degree 4. dim S₈(Γ₄) = 1 (item 10), and the lift is non-zero.
   - F. Cléry, G. van der Geer, "Constructing vector-valued Siegel modular forms from scalar-valued Siegel modular forms", arXiv:1409.7176v4 (2015), §3, describe J₈ as the difference of the theta series of E₈ ⊕ E₈ and D₁₆⁺, "but also as the Ikeda lift of ∆ ∈ S12(Γ1)". `[P]`
