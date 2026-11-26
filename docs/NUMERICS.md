@@ -86,6 +86,17 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S48 stage 6(a): Markman's spinor square (26 Nov 2026, `scripts/numerics/markman_spinors.py`)
+
+Standard library, exact, 2 seconds, asserting. Record: `docs/S48-PROGRESS.md`, stage 6(a). `n = 1, 2, 3`;
+`d = 1, 2, 3, 4, 7`; `t² = −d`.
+- `ℓ = exp(tΘ)` is killed by `w_j = ∂_j − t(∂_j ⌟ Θ)`; `W` isotropic; `η² = −d`, `(ηu, ηv) = d(u, v)`, `ηw_j = tw_j`.
+- `Ω = B − dA + tπ = Σ w_{2i−1} ∧ w_{2i}`; `Λ^{2n}W = Ωⁿ/n!`.
+- `T_k(ℓ, ℓ) = 0` for `k ≠ 2n`; `T_{2n}(ℓ, ℓ) = 4ⁿΩⁿ/n!`. The Weil classes `Re, Im Ωⁿ/n!` are integral and primitive;
+  `η*` multiplies them by `(−d)ⁿ`.
+- `Re T_{2n}(ℓ, ℓ̄) = 4ⁿ(B + dA)ⁿ/n!`; `η*(B + dA) = d(B + dA)`; the image of `P ⊗ P` in degree `2n` has dimension 3.
+- `n = 1` on `E × E`: `[Δ] = [pt × E] + [E × pt] + (x₂ ∧ y₁ − x₁ ∧ y₂)`; `π = [Δ] − [E × pt] − [pt × E]`; `B = [E × pt]`.
+
 ## S48 stage 5(a): extension classes on 11a1 (26 Nov 2026, `scripts/numerics/point_extensions_11a.py`)
 
 mpmath, 50 digits, under a second, asserting. Record: `docs/S48-PROGRESS.md`, stage 5(a).

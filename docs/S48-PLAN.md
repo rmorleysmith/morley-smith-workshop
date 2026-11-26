@@ -131,6 +131,9 @@ points has `ch = α`; in genus `≥ 4` curve-ideal sheaves are never secant.
   should be cited, not reproved.
 - At `n = 1` (`X = E_i`, `X × X̂ = E_i × E_i`) the machine should return our four curves: Orlov's kernel is the Poincaré
   bundle, whose class is `[Δ] − [E × 0] − [0 × E]`, S47's `reducedClass` at `φ = 1` (`[hand]`, stage D3).
+  - **After stage 6(a)** (`[script]`): it returns three of them. The Weil classes are `[E × pt] − d[pt × E]` and
+    `[Δ] − [E × pt] − [pt × E]`; `Γ_i` is not a Weil class of this action. In general they are the real and imaginary
+    parts of `(B − dA + √−d·π)ⁿ/n!`.
 
 ## 3. A first explicit cycle, already in hand
 

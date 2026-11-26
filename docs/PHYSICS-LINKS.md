@@ -210,6 +210,18 @@ The physics column is an analogy unless it says otherwise.
 - **Later.** Wilson lines on a torus are the moduli that T-duality exchanges with positions (link A3).
   Whether the rational points, as a finitely generated subgroup of the phases, have a reading there is open to us.
 
+### A14. The `K`-structure as a generalised complex structure of symplectic type (S48 stage 6(a))
+
+- **Mathematics.** On `V = H¹(X̂) ⊕ H¹(X)` the pure spinor `ℓ = exp(√−d·Θ)` is killed by the graph
+  `W = ⟨∂_j − √−d·(∂_j ⌟ Θ)⟩`, and `η = ±√−d` on `W, W̄` is the action of `K` on `X × X̂` (`[script]`,
+  `markman_spinors.py`). Its square under `spinors ⊗ spinors → forms` is `4ⁿ(B − dA + √−d·π)ⁿ/n!`, the Weil classes.
+- **Physics** (`[memory]`). In generalised complex geometry (Hitchin, Gualtieri) a symplectic form `ω` is the pure
+  spinor `exp(iω)` with annihilator `{v − i(v ⌟ ω)}` in `(T ⊕ T*) ⊗ ℂ`; a complex structure is the pure spinor given
+  by its holomorphic volume form. The pairing of spinors is the Mukai pairing. T-duality on a torus exchanges the
+  two types (mirror symmetry for tori), and acts on spinors as the Fourier–Mukai transform (link A3).
+- **Later.** Markman's sheaves live on `X` and are carried to `X × X̂`: a brane on one side and its transform on the
+  other. Whether the secant condition (`ch` in the plane of `ℓ, ℓ̄`) is a known condition on branes is open to us.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691

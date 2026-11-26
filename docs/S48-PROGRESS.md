@@ -28,7 +28,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 3 | D2, D1. (a): **the secant condition as arithmetic in `ℚ[Θ]`**: for `n = 3`, `ch(I(kΘ)) ∈ ⟨α, β⟩` iff `k = 1`, `m = d + 1` (Markman's sheaf); `ch = α + β`; the line through `ch(F^∨)` and `ch(F)` meets `t ↦ exp(tΘ)` only at `t² = −d`; for `n = 2`, the ideal sheaf of `d` points has `ch = α`; for genus `≥ 4` curve-ideal sheaves are never secant (`scripts/numerics/secant_sheaf.py`). (b): Lean: **`ΛM` as a module over the Clifford algebra of `M* × M`** (wedge and contraction), written directly on `ExteriorAlgebra R M` (TauCeti has the general theory, `spinAction`); the anticommutator is Markman's pairing; **annihilators of spinors are isotropic**; **the spinor `1` is annihilated exactly by `M* × 0`, and `1 + a ∧ b` by the graph `{(d, d(b)a − d(a)b)}`** (`S48/SpinorModule.lean`) | done 26 Nov 2026 | see git log |
 | 4 | A3: **the isogeny cycles `T_n = Σ_{deg φ = n} Γ_φ` on `E_i × E_i`**: `D_φ` is linear in `φ`; `[T_n] = r₂(n)([E × 0] + n[0 × E])`; `Δ · T_n = (n + 1)r₂(n)`; `T_m · T_n = (m + n)r₂(m)r₂(n)`; each `T_n` Hodge (`S48/HeckeCycles.lean`); `r₂` as the coefficients of `θ²`, and the primary sum of `φ²` as `η(4z)⁶` (`scripts/numerics/isogeny_cycles.py`) | done 26 Nov 2026 | see git log |
 | 5 | C1: points as extensions. (a): **a point of a complex torus as an extension of `ℤ` by the lattice**: the extension `E_z` (the lattice `H × ℤ` with period map `(h, n) ↦ p(h) − n·z`); **`E_z ≅ E_{z′}` iff `z′ − z` is a period**, so the classes are the points of the torus `L/p(H)`; **an integral class in `F⁰` lifting 1 exists iff the class is zero**; the Baer sum is the sum of the points; **the cusp class at level 11 has order exactly 5** (`S48/PointExtension.lean`); the classes of the cusp and of the four Heegner points in coordinates `ℝ²/ℤ²` (`scripts/numerics/point_extensions_11a.py`). (b): **the same object as a mixed Hodge structure in TauCeti's sense**: the twist of a mixed Hodge structure by an automorphism acting trivially on the weight-graded pieces is a mixed Hodge structure; **the extension of `ℤ(m)` by `X` attached to `ζ ∈ W_{−2m−1}X_ℂ`**, with its Hodge filtration, the maps `X → E_ζ → ℤ(m)` as morphisms, and **shears between two of them respect `F` iff `ζ′ − ζ − μ ∈ F^{−m}`**, which for integral `μ` is the classification of (a); **torsion classes split over `ℚ`**; the example for every `Z ∈ ℍ_n` (`S48/MixedExtension.lean`) | done 26 Nov 2026 | see git log |
-| 6 | D3: Markman at `n = 1, 2` in our coordinates | | |
+| 6 | D3: Markman at `n = 1, 2` in our coordinates. (a): **the spinor square, exactly, for `n = 1, 2, 3`**: `ℓ = exp(√−d·Θ)` is killed by `W = ⟨∂_j − √−d·(∂_j ⌟ Θ)⟩`; the action of `K` on `X × X̂` is rational (`η² = −d`); **`Λ^{2n}W = Ωⁿ/n!` with `Ω = B − dA + √−d·π`**; **`T(ℓ, ℓ) = 4ⁿ·Ωⁿ/n!`, in degree `2n` only** (Markman's Prop. 1.2.1); so **the Weil classes of `X × X̂` are the real and imaginary parts of `(B − dA + √−d·π)ⁿ/n!`**, polynomials in three divisor classes, integral and primitive; the image of `P ⊗ P` in degree `2n` is these two and `(B + dA)ⁿ/n!`; at `n = 1` on `E × E`: `[E × pt] − d[pt × E]` and `[Δ] − [E × pt] − [pt × E]` (`scripts/numerics/markman_spinors.py`). (b), next: Lean for the linear algebra; then `E_i⁴` against S43's Weil classes | (a) done 26 Nov 2026 | see git log |
 | 7 | B2 and the eta congruence mod 11 | | |
 | 8 | A2: Gross–Zagier and Gross–Kohnen–Zagier numerically | | |
 | 9 | C2: the Tate parameter as an extension class | | |
@@ -48,7 +48,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 4 | Hecke correspondences on `E_i × E_i` (the isogeny cycles `T_n`) | `[Lean]` (stage 4) | `[Lean]` | 4 | done |
 | 5 | `η(z)²η(11z)² ≡ Δ (mod 11)` | `[script]` | `[Lean]` | 7 | |
 | 6 | Points as extensions | `[Lean]`: the period-map model with integral isomorphisms (5(a)); the mixed Hodge structure on TauCeti's `MixedHodgeStructure`, with the two classifications matched (5(b)). `[memory]`: Carlson's general theorem; not computed: the `Ext¹` group of the category | `[Lean]` | 5 | done |
-| 7 | The Clifford module; Markman at `n = 1` | the module and the first pure spinors: `[Lean]` (stage 3(b)); Markman at `n = 1`: `[hand]` | `[Lean]` | 3(b), 6 | 3(b) done; stage 6 next for the rest |
+| 7 | The Clifford module; Markman at `n = 1` | the module and the first pure spinors: `[Lean]` (stage 3(b)); the spinor square and the Weil classes at `n = 1, 2, 3`: `[script]`, exact (stage 6(a)) | `[Lean]` | 3(b), 6 | 3(b), 6(a) done; 6(b) next |
 | 8 | `θ^c/c!` primitive; S43's gap 64 | `[script]` | `[Lean]` | 11 | |
 | 9 | Gross–Zagier, Gross–Kohnen–Zagier numerically | new | `[script]` | 8 | |
 | 10 | BSD for 11a1, conditional | pieces `[Lean]` | `[Lean]`, conditional | 12 | |
@@ -59,6 +59,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **Markman's linear algebra, `n = 1, 2, 3`, `d = 1, 2, 3, 4, 7`**: the Clifford relations on `ΛM`; `ℓ = exp(tΘ) = α + tβ` killed by `w_j = ∂_j − t(∂_j ⌟ Θ)`; `W` isotropic, `W ⊕ W̄ = V_K`; `η∂_j = d(∂_j ⌟ Θ)`, `η(∂_j ⌟ Θ) = −∂_j`, `η² = −d`, `(ηu, ηv) = d(u, v)`, `ηw_j = t·w_j`; `Ω = B − dA + tπ = Σ w_{2i−1} ∧ w_{2i}`; **`Λ^{2n}W = Ωⁿ/n!`**; **`T_k(ℓ, ℓ) = 0` for `k ≠ 2n` and `T_{2n}(ℓ, ℓ) = 4ⁿΩⁿ/n!`**; the Weil classes `Re, Im Ωⁿ/n!` integral, primitive, `η* = (−d)ⁿ`; `T_{2n}(α, β) = T_{2n}(β, α)`; **`Re T_{2n}(ℓ, ℓ̄) = 4ⁿ(B + dA)ⁿ/n!`**, `η*(B + dA) = d(B + dA)`; the image of `P ⊗ P` in degree `2n` has dimension 3; `n = 1` on `E × E`: the diagonal's class from its defining integrals, `π = [Δ] − [E × pt] − [pt × E]`, `B = [E × pt]` | `run` (asserts A–F), block G | `scripts/numerics/markman_spinors.py` | `[script]`, exact (standard library) |
 | **Extensions on TauCeti's `MixedHodgeStructure`**: `g` acts trivially on the weight-graded pieces (`(g − 1)W_k ⊂ W_{k−1}`) ⟹ `g(W_k) = W_k`, and Deligne's bigrading moved by `g` is a Hodge bigrading for `(W, g·F)`; **the twist `(W, g·F)` is a mixed Hodge structure**; the shear `(x, c) ↦ (x + c·ζ, c)`; `ℤ(m)` through `ofPure`; `W_k(X × Y)_ℂ` is the product; the shear acts trivially on the graded pieces of `X × ℤ(m)` when `ζ ∈ W_{−2m−1}`; **`extension X m ζ`**; its `W` is the product's; **`(x, c) ∈ F^p` iff `x − c·ζ ∈ F^pX` and (`c = 0` for `p > −m`)**; `(ζ, 1) ∈ F^{−m}`; **the morphisms `X → extension → ℤ(m)`**, composite zero; **the shear by `μ` maps `F_ζ` into `F_{ζ′}` iff `ζ′ − ζ − μ ∈ F^{−m}X`**; **for integral `μ` this is `E_z ≅ E_{z′}` of stage 5(a)**, with the period map `X_ℤ → X_ℂ/F^{−m}`; **if `n·ζ` is integral mod `F^{−m}`, the rational shear by `−l/n` splits the extension**; `siegelExtension Z ζ` for every `Z ∈ ℍ_n`, with its `F¹` | `ActsTriviallyOnGraded`, `.map_WC_le`, `.le_map_WC`, `.map_WC_eq`, `.isHodgeBigrading`, `twist`, `twist_WQ`, `twist_F`, `shearC`, `shearC_apply`, `shearC_symm_apply`, `tateMHS`, `prod_WC`, `actsTriviallyOnGraded_shearC`, `extension`, `extension_WQ`, `mem_extension_F`, `mem_extension_F_neg`, `lift_mem_extension_F`, `shearC_map_F_iff`, `extensionInl`, `extensionSnd`, `extensionSnd_comp_extensionInl`, `shearC_rational_split`, `periodMap`, `exists_shear_iff_isExtIso`, `siegelMHS`, `siegelExtension`, `mem_siegelExtension_F_one` | `tau-track/TauTrack/S48/MixedExtension.lean` | `[Lean]` (uses TauCeti's `ofIsHodgeBigrading`, Deligne's bigrading, `prod`, `tate`) |
 | **A point of a torus as an extension**: the period map `p_z(h, n) = p(h) − n·z` of `E_z` on `H × ℤ`; isomorphisms of extensions (identity on `H` and on `ℤ`, compatible with the period maps); the shear `(h, n) ↦ (h + nμ, n)`; **`E_z ≅ E_{z′}` iff `z′ − z ∈ p(H)`**; split iff `z ∈ p(H)`; **an integral lift of 1 killed by the period map exists iff `z ∈ p(H)`**; the class map `L → L/p(H)`, onto, with **equal classes iff isomorphic**; **Baer sum: `p_z(h, n) + p_{z′}(h′, n) = p_{z+z′}(h + h′, n)`**; a map that is the identity on `H_ℂ` carries `ker P` into `ker P′` iff `P′ ∘ φ = P`; **level 11: the extension of `k·((0) − (∞))` splits iff `5 ∣ k`; the class has order exactly 5** | `perExt`, `perExt_apply`, `IsExtIso`, `shear`, `exists_isExtIso_iff`, `exists_isExtIso_zero_iff`, `exists_lift_iff`, `extClass`, `extClass_surjective`, `extClass_eq_iff`, `extClass_eq_zero_iff`, `perExt_add`, `comp_eq_iff_ker`, `cusp_extension_split_iff`, `addOrderOf_extClass_cusp` | `tau-track/TauTrack/S48/PointExtension.lean` | `[Lean]` (any abelian groups `H`, `L`; the level-11 part uses S35(g)) |
 | **Extension classes on 11a1 in coordinates**: `z = aΩ + bω₂`, class `(a, b) ∈ ℝ²/ℤ²`; the cusp: `φ(0) = L(f, 1) = Ω/5`, class `(1/5, 0)`, `n·z` a period iff `5 ∣ n` (`n ≤ 25`); the four Heegner classes: `5(2a + b) ∈ ℤ` (the trace is 5-torsion), no multiple `n ≤ 2000` is a period; **the point of `z₋₇ + z₋₈` is the chord sum `P₋₇ + P₋₈`**, and of `2z₋₇` the tangent double | asserts A–C | `scripts/numerics/point_extensions_11a.py` | `[script]` (mpmath, 50 digits) |
@@ -90,6 +91,17 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
   period matrix, and that `W_{g−d}` has class `γ^d/d!`, are inputs (`PoincareFormula`; still `[memory]`, no source read).
   Lean has no curve of genus `g` with a map to its Jacobian torus. The equivalence "fixed by the circle ⟺ killed by
   the derivation `J_*`" used in the script is `[hand]`.
+
+- **Stage 6(a): what the script takes as given.**
+  - `π = Σ ∂_j ∧ x_j` is the first Chern class of the Poincaré bundle up to sign, and `A`, `B` are the classes of the
+    polarisation of `X` and of the dual polarisation of `X̂` (`[memory]`).
+  - `T` is Orlov's isomorphism `H*(X × X) → H*(X × X̂)` up to normalisation: the source says only that Orlov's map
+    is the classical isomorphism of `Spin(V)`-representations (`[P]`); our `T`, with the pairing `β`, is our own
+    normalisation of the classical map, and Markman's twist `τ` is taken to be the reversal in `β` (`[hand]`).
+  - That the Weil classes are of type `(n, n)`: not checked here; no complex structure enters the script.
+  - Proved for `n ≤ 3` by computation; the identity `Λ^{2n}W = Ωⁿ/n!` has a proof for every `n` (`[hand]`: `Ω` is the
+    sum of the `n` commuting squares-zero terms `w_{2i−1} ∧ w_{2i}`, as in stage 2); `T(ℓ, ℓ) = 4ⁿΩⁿ/n!` for every `n`
+    is not proved.
 
 - **Stage 5: what the Lean statements do not contain.**
   - (Done in 5(b): `(X_ℤ × ℤ, W, F)` is a mixed Hodge structure in TauCeti's sense.)
@@ -854,3 +866,90 @@ with period map `P(x₁, x₂) = x₁ + τx₂`, so `F⁰X = ℂ·(τ, −1)`. T
   the diagonal blocks of `g` are the graded pieces `X` and `ℤ(m)`; the extension is the off-diagonal block
   `ζ ∈ Hom(ℤ(m), X)_ℂ`.
 - *The landscape.* At level 11, `L(f, 1)/Ω = 1/5` is rational, and that rationality is the splitting over `ℚ`.
+
+## Stage 6(a): Markman's spinor square, exactly, at `n = 1, 2, 3` (26 Nov 2026)
+
+**Objects.**
+- `X`: a principally polarised abelian variety of dimension `n`. `M = H¹(X, ℤ)`, with a basis `x₁, …, x_{2n}` in which the
+  polarisation class is `Θ = Σ_i x_{2i−1} ∧ x_{2i}`.
+- `X̂`: the dual abelian variety. `M* = H¹(X̂, ℤ)`, with the dual basis `∂₁, …, ∂_{2n}`.
+- `V = M* ⊕ M = H¹(X × X̂)`, with the pairing `(δ, v) ↦ δ(v)`; `ΛV = H*(X × X̂)`.
+- `S = ΛM = H*(X)`: the spinor module of stage 3(b). `(δ, v)` acts by `c(δ, v)s = v ∧ s + δ ⌟ s`.
+- `K = ℚ(t)`, `t² = −d` (so `t = √−d`).
+- The **pure spinor of the `K`-structure**: `ℓ = exp(tΘ) = α + tβ`, with `α`, `β` rational. Its conjugate is
+  `ℓ̄ = α − tβ`. The **secant plane** is `P = ⟨α, β⟩ ⊂ H^{ev}(X, ℚ)`.
+- `W ⊂ V_K`: the vectors whose action kills `ℓ`.
+- Three classes of degree 2 on `X × X̂`:
+  - `A = Θ ∈ Λ²M` (the polarisation of `X`, pulled back);
+  - `B = Σ_i ∂_{2i−1} ∧ ∂_{2i} ∈ Λ²M*` (the dual polarisation of `X̂`, pulled back);
+  - `π = Σ_j ∂_j ∧ x_j ∈ M* ⊗ M` (the canonical element; the class of the Poincaré bundle).
+- `Ω = B − dA + tπ ∈ Λ²V_K` and `h = B + dA`.
+- The **Weil classes**. When `K` acts on an abelian variety of dimension `2n` so that `H¹` is a `K`-vector space of
+  dimension `2n`, its top exterior power over `K` is a line in `H^{2n}` with coefficients in `K`. The real and
+  imaginary parts of a generator are the two Weil classes. Here that line is `Λ^{2n}W`.
+
+**Maps.**
+- The **pairing of spinors** `β(s, s′) = ∫_X rev(s) ∧ s′`, where `rev` reverses the order of the factors (the sign
+  `(−1)^{k(k−1)/2}` in degree `k`). On even classes it is the Mukai pairing (`[memory]`).
+- The **spinor square** `T : S ⊗ S → ΛV`, defined by
+  `⟨T_k(s, s′), v₁ ∧ ⋯ ∧ v_k⟩ = β(s, c(v₁)⋯c(v_k)s′)` for orthogonal `v_i`. It is the classical isomorphism
+  "spinors ⊗ spinors = forms". On cohomology, Orlov's equivalence `D^b(X × X) → D^b(X × X̂)` is this isomorphism
+  (`[P]`, up to normalisation).
+- `η : V_ℚ → V_ℚ`, the action of `t`: `η = t` on `W` and `−t` on `W̄`.
+
+**Result** `[script]`, `scripts/numerics/markman_spinors.py` (exact; `n = 1, 2, 3`; `d = 1, 2, 3, 4, 7`).
+1. `ℓ` is killed by `w_j = ∂_j − t·(∂_j ⌟ Θ)`, `j = 1, …, 2n`. They span `W`, which is isotropic, and `V_K = W ⊕ W̄`.
+2. `η` is rational: `η(∂_j) = d·(∂_j ⌟ Θ)` and `η(∂_j ⌟ Θ) = −∂_j`. `η² = −d`, and `(ηu, ηv) = d·(u, v)`. It exchanges
+   `H¹(X)` and `H¹(X̂)`: with `X̂ ≅ X` this is `X ⊗ ℤ[√−d]`.
+3. `Ω = Σ_i w_{2i−1} ∧ w_{2i}`, and **`Λ^{2n}W = Ωⁿ/n!`**.
+4. **`T(ℓ, ℓ)` lies in degree `2n` only, and `T_{2n}(ℓ, ℓ) = 4ⁿ·Ωⁿ/n!`.** This is Markman's Prop. 1.2.1 at these `n`.
+5. So **the Weil classes of `X × X̂` are the real and imaginary parts of `(B − dA + √−d·π)ⁿ/n!`.** They are integral
+   and primitive, and `η*` multiplies them by `(−d)ⁿ`.
+6. The image of `P ⊗ P` in degree `2n` has dimension 3: the two Weil classes and
+   **`Re T_{2n}(ℓ, ℓ̄) = 4ⁿ·hⁿ/n!`**, with `η*h = d·h`.
+7. `n = 1`, on `E × E` (`X̂ = X` through `Θ`): `A = [pt × E]`, `B = [E × pt]`, `π = [Δ] − [E × pt] − [pt × E]`. The class of
+   the diagonal is found from its defining integrals `∫[Δ] ∧ a(x) ∧ b(y) = ∫_E a ∧ b`.
+
+**Worked example.** Write `R = B − dA`, so `Ω = R + tπ`.
+
+| `n` | Weil class (real part) | Weil class (imaginary part) | third class |
+|---|---|---|---|
+| 1 | `R = [E × pt] − d·[pt × E]` | `π = [Δ] − [E × pt] − [pt × E]` | `h = [E × pt] + d·[pt × E]` |
+| 2 | `(R² − dπ²)/2` | `Rπ` | `h²/2` |
+| 3 | `(R³ − 3dRπ²)/6` | `R²π/2 − dπ³/6` | `h³/6` |
+
+For `ℚ(i)` on a sixfold with Markman's `d = 4`: `Re = ((B − 4A)³ − 12(B − 4A)π²)/6`, `Im = (B − 4A)²π/2 − (2/3)π³`.
+
+**What it means.**
+1. Markman's mechanism becomes a formula: the square of the pure spinor `exp(√−d·Θ)` is the `n`-th divided power of
+   one 2-form with coefficients in `K`.
+2. **On `X × X̂` the Weil classes are polynomials in three divisor classes.** So they are Lefschetz classes, and
+   algebraic for every `X`, by intersecting divisors (`[hand]`, given the readings of `A`, `B`, `π`). This is the
+   special locus of Markman's method.
+   - It has dimension `n(n + 1)/2` (the moduli of `X`), inside the family of Weil type of dimension `n²` (`[P]`): the
+     codimension is `0, 1, 3` for `n = 1, 2, 3`.
+   - Off the locus the Weil classes are no longer polynomials in divisors: on the general member the only divisor
+     class is the polarisation (`[memory]`, Weil). A polynomial in divisors is algebraic where it stands but gives
+     nothing to carry along. Markman replaces it by a characteristic class of a sheaf that deforms (stage 13).
+3. Divided powers again: `Ωⁿ/n!` here, `γ^d/d!` in stage 2 and on S47's integral wall. In each case the 2-form is a
+   sum of commuting terms of square zero.
+4. At `n = 1` nothing needs to be carried: the locus is the whole family. The plan (§2.5) said the machine "should
+   return our four curves"; it returns three (`E × pt`, `pt × E`, `Δ`). The fourth, `Γ_i`, needs complex
+   multiplication and is not a Weil class of this action.
+
+**Physical reading (an analogy).** In generalised complex geometry (Hitchin, Gualtieri; `[memory]`) a symplectic form
+`ω` on a manifold is encoded by the pure spinor `exp(iω)`, and its annihilator in `(T ⊕ T*) ⊗ ℂ` is the graph
+`{v − i·(v ⌟ ω)}`. Our `ℓ = exp(√−d·Θ)` and `W = ⟨∂_j − √−d·(∂_j ⌟ Θ)⟩` are the same formulas on the torus, with
+`ω = √d·Θ`. So the `K`-structure `η` on `X × X̂` is the generalised complex structure of symplectic type, and the
+pairing `β` is the Mukai pairing of that theory. T-duality, which Orlov's equivalence realises (link A3), exchanges
+structures of symplectic and of complex type. `docs/PHYSICS-LINKS.md` A14.
+
+**The tandem line.**
+- *Twin (BSD).* An object defined over `K` and split by the conjugation of `K`. The line `Λ^{2n}W` gives two rational
+  classes, its real and imaginary parts. A Heegner point of stage 1 lies in `E(K)` and gives two rational objects: its
+  trace (the torsion point) and its minus part (the point on the twist).
+- *Special point and transport.* The special locus is `{X × X̂}`, where the classes are explicit. The transport is
+  Markman's deformation of a secant sheaf, a named input (stage 13).
+- *Four curves, Heegner points, the split.* At `n = 1`: three of the four curves. `A` and `B` are block classes, `π`
+  is the cross class, and `Ω = (block) + √−d·(cross)`: the imaginary part of the Weil class is the cross term.
+- *The landscape.* The fields used are `ℚ(√−d)` for `d = 1, 2, 3, 7` (class number one) and `d = 4` (Markman's `ℚ(i)`).
