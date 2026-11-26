@@ -25,7 +25,7 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 |---|---|---|---|
 | 0(a) | Library scan (Mathlib, TauCeti, corpus) | done 26 Nov 2026 | see git log |
 | 0(b) | Sources (eleven items, from Lefschetz/Hodge groups to Katsurada–Mizumoto), graded in `docs/S47-SOURCES.md`; six corrections recorded | done 26 Nov 2026 | see git log |
-| 1 | The landscape: `τ`, `σ`, `Δ`, `φ`, `η` and 691 | | |
+| 1 | The landscape: `τ`, `σ`, `Δ`, `φ`, `η` and 691 (`scripts/numerics/landscape_tau.py`, all fifteen congruences of the sources table to `n ≤ 600`); Lean: **every even unimodular lattice of rank 24 forces `τ ≡ σ₁₁ mod 691`**, every non-zero Leech shell is divisible by `65520`, `τ(n) ≤ σ₁₁(n)` (`S47/LatticeCongruence.lean`); **`η(z)^a η(Nz)^a ≡ Δ mod N`** for `(N + 1) ∣ 24`, so `τ(p) ≡ a_p(11a) mod 11` | done 26 Nov 2026 | see git log |
 | 2 | Hodge classes of a complex torus in every dimension, as the fixed points of the Deligne circle; cup products; complex lines and subtori are Hodge; the four curves as instances (`S47/DeligneCircle.lean`) | done 26 Nov 2026 | see git log |
 | 3(a) | Classes of abelian subvarieties: images, graphs, Pontryagin products; **`AbCycles ⊆ Hodge`**; the axis curves of `E_i^g` (`S47/Subvarieties.lean`) | done 26 Nov 2026 | see git log |
 | 3(b) | The minimal class in homology: **`γ^{g−1} = (g−1)!·[Θ]`** for the axis-curve sum `γ`, `γ^g = g!·[E^g]`, all `e_m(ν)` Hodge (`S47/MinimalClassHomology.lean`); closes S46's `[hand]` identification | done 26 Nov 2026 | see git log |
@@ -42,6 +42,8 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **An even unimodular lattice of rank 24 forces `τ(n) ≡ σ₁₁(n) (mod 691)`**, whatever its number of roots; `r_L(2n) ≡ r_L(2)·τ(n) (mod 65520)`; the Leech instance; **every non-zero Leech shell has size divisible by `65520`**; `τ(n) ≤ σ₁₁(n)` | `int_identity`, `modEq_691_of_eq`, `modEq_65520_of_eq`, `representationNumber_eq_of_lattice`, `ramanujanTau_modEq_of_lattice`, `representationNumber_modEq_of_lattice`, `leech_shell_mul_691`, `ramanujanTau_modEq_of_leech`, `dvd_representationNumber_leech`, `ramanujanTau_le_sigma` | `tau-track/TauTrack/S47/LatticeCongruence.lean` | `[Lean]` |
+| **The landscape**: `η` as the exponential of the `σ₁` series; `E₄² = E₈`, `E₄³ − E₆² = 1728Δ`, Ramanujan's convolution formula; the fifteen congruences of `S47-SOURCES.md` item 7 and Wilton's mod-23 rule; partitions; Eisenstein shapes; the Dirichlet ring; `B₁₂` and C2's six moduli; 11a1 (`a_p ≡ 1 + p mod 5`, point counts); rank-24 thetas; **`η(z)^a η(Nz)^a ≡ Δ mod N`** for `N = 2, 3, 5, 7, 11, 23` | asserts (a1)–(d) | `scripts/numerics/landscape_tau.py` | `[script]`, `n ≤ 600` |
 | **A `K`-linear map of `K`-trace zero kills the `K`-determinant** (`d/dt det((1 + tR)A)|₀ = tr R·det A`); the family `PJ₀P⁻¹` of signature `(p, q)`: complex structures, `K`-trace `i(p − q)`, in `su(H)` iff `p = q`; `det_K(cos θ + sin θ·J) = e^{iθ(p−q)}`; **the Weil classes `Re ω`, `Im ω` are fixed by the Deligne circle of every member iff `p = q`** | `det_one_add_smul_eq_eval`, `hasDerivAt_det_one_add_smul_mul`, `hasDerivAt_det_of_trace_eq_zero`, `sigEigen`, `J0`, `J0_mul_J0`, `trace_J0`, `Jfam`, `Jfam_mul_Jfam`, `trace_Jfam`, `trace_Jfam_eq_zero_iff`, `circleMat`, `exp_mul_I_ofReal`, `exp_neg_mul_I_ofReal`, `det_circleMat_J0`, `det_circleMat_Jfam`, `det_circleMat_Jfam_eq_exp`, `det_circle_eq_one_iff`, `weilForm`, `weilForm_mulVec`, `Jreal`, `Jreal_Jreal`, `deligneCircle_Jreal`, `weilForm_circle_iff`, `weilClasses_circle_iff` | `tau-track/TauTrack/S47/WeilFamily.lean` | `[Lean]` |
 | **Hodge against Lefschetz, nine test-beds**: divisor algebra = `𝔩`-invariants in every degree; exceptional classes only on the Weil fourfold `(2,2)` (`H⁴`) and sixfold `(3,3)` (`H⁶`), spanned with `γ^{n/2}` by `Re w`, `Im w`; `J ∈ su(H)` iff `p = q` | `run` (asserts A–F) | `scripts/numerics/lefschetz_hodge.py` | `[script]` |
 | **In degree 2, circle-invariance ⇔ `E(Jx, Jy) = E(x, y)`** (the Riemann condition); the divisor (Lefschetz) algebra `⊆` Hodge; the product polarisation of `E_i^g` is of Riemann type, positive, circle-invariant | `IsRiemannType`, `isRiemannType_iff_circle`, `degTwo`, `divisorAlg`, `divisorAlg_le_hodge`, `stdForm`, `Jg_apply_inl`, `Jg_apply_inr`, `isRiemannType_stdForm`, `stdForm_self_J`, `stdForm_circle` | `tau-track/TauTrack/S47/Divisors.lean` | `[Lean]` |
@@ -51,6 +53,13 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 
 ## Open problems
 
+- **Stage 1: the strict inequality.** `τ(n) < σ₁₁(n)` for `n ≥ 2` is `[script]` (`n ≤ 600`). In Lean it needs a
+  non-empty Leech shell of every norm `2n ≥ 4`, which neither TauCeti nor the corpus has; Lean has `τ(n) ≤ σ₁₁(n)`.
+- **Stage 1: the eta-product congruence in Lean.** `η(z)^a η(Nz)^a ≡ Δ mod N` is `[script]` with a `[hand]` proof
+  (Frobenius on `∏(1 − qⁿ)`). The series are in place: `eta11Series : ℤ⟦X⟧` (`LevelEleven/Integral.lean`, through
+  `pentagonalSeries`) and C2's `DeltaZ`. Missing is Frobenius for power series over `ZMod N`, `f(X)^N = f(X^N)`: Mathlib
+  has it for polynomials (`Polynomial.expand_char`), and we have not found it for power series. With it, `N = 11` gives
+  `τ(n) ≡ a_n(11a) (mod 11)` in Lean.
 - **Stage 2: the comparison with the type decomposition.** That the fixed points of the Deligne circle in `Λ^{2p}V` are
   exactly the real classes of type `(p, p)` is classical (`[source, S]`, the Hodge classes as invariants of the Deligne
   torus) but not formalised; we use the fixed points as the definition. Also not done: the comparison with S42's `hodgeI`
@@ -175,6 +184,124 @@ special to `g = 2`. For every `g` the cleanest criterion is invariance under the
 
 This matches TauCeti's description of Hodge classes as invariants (`MumfordTate.lean`). Comparison with S42's
 `hodgeI` for `g = 2` as a check.
+
+## Stage 1: the landscape: `τ`, `σ`, `Δ`, `φ`, `η` and 691 (26 Nov 2026)
+
+**Definitions.**
+- `σ_k(n) = ∑_{d∣n} d^k`. `Δ = q∏(1 − qⁿ)²⁴ = ∑ τ(n)qⁿ`. `η = q^{1/24}∏(1 − qⁿ)`, so `Δ = η²⁴`. `φ` is Euler's totient.
+- `E_k = 1 − (2k/B_k)∑σ_{k−1}(n)qⁿ`, the normalised Eisenstein series. At `k = 12`, `2k/B_k = −65520/691`.
+- An **Eisenstein congruence** mod `ℓ` is `τ(p) ≡ p^a + p^{11−a}` for all primes `p ≠ ℓ`. By Chebotarev and Brauer–Nesbitt
+  (`[source, S]`), it says Deligne's mod-`ℓ` representation of `Δ` has semisimplification `χ^a ⊕ χ^{11−a}`, where `χ` is
+  the mod-`ℓ` cyclotomic character.
+- For a lattice `L`, `r_L(2m)` is the number of vectors of squared norm `2m`.
+
+**Results.**
+
+*(a) Where `τ` comes from* (`[script]`, `landscape_tau.py`, to `q^600`):
+- **`η` is the exponential of the `σ₁` series**: `∏(1 − qⁿ) = exp(−∑σ₁(n)qⁿ/n)`, by the recursion
+  `n g_n = −∑σ₁(k)g_{n−k}`. Proof `[hand]`: `q d/dq log ∏(1 − qⁿ) = −∑σ₁(n)qⁿ`.
+- `E₄² = E₈`, i.e. `σ₇ = σ₃ + 120∑σ₃σ₃` (S16(e)), and `E₄³ − E₆² = 1728Δ`.
+- **Ramanujan's convolution formula** `τ = (65σ₁₁ + 691σ₅)/756 − (691/3)∑σ₅(m)σ₅(n − m)`. This is how `τ` first meets
+  divisor sums; the formula's place in the 1916 paper is `[memory]`.
+- Multiplicativity, `τ(p^{r+1}) = τ(p)τ(p^r) − p¹¹τ(p^{r−1})` and `τ(p)² ≤ 4p¹¹`. The first two are `[Lean]` in
+  `RamanujanTau` (Mordell 1917); Deligne's bound is checked numerically only.
+
+*(b) The congruences* (`[script]`, `1 ≤ n ≤ 600`). All fifteen rows of `S47-SOURCES.md` item 7 hold, with their exact
+`n`-ranges:
+- mod 691, 7, 5, 25, 27 for all `n`;
+- mod 49 for `n ≡ 3, 5, 6 (7)`; mod 125 and 81 for `5 ∤ n`, `3 ∤ n`;
+- mod `3⁶`/`3⁷` for `n ≡ 1`/`2 (3)`;
+- mod `2⁸` for odd `n`; mod `2¹¹`, `2¹²`, `2¹³`, `2¹⁴` for `n ≡ 1, 5, 3, 7 (8)`.
+
+The rows graded `S` there (81, `3⁶`/`3⁷`, `2¹¹`–`2¹⁴`) are now also `[script]` to 600; their source grades are
+unchanged.
+- **Wilton mod 23** (`p < 600`, `p ≠ 23`): `τ(p) ≡ 0, 2, −1` as `x³ − x − 1` has 1, 3, 0 roots mod `p`.
+  - The weight-one form `η(z)η(23z)` has `a_p` **equal** to `0, 2, −1`: the character of `S₃`'s 2-dimensional
+    representation.
+  - One root iff `(−23/p) = −1`; three roots iff `p = u² + 23v²`. At those primes, `τ(p) ≡ σ₁₁(p) mod 23²`.
+- Partitions: `p(5n+4) ≡ 0 (5)`, `p(7n+5) ≡ 0 (7)`, `p(11n+6) ≡ 0 (11)`, where `24δ ≡ 1 mod ℓ`.
+- In Lean, the 691 congruence was already proved twice: `congr_12` in C2 and `ramanujanTau_congr` in `RamanujanTau`. (d)
+  adds a third proof.
+
+*(c) What they mean.*
+- **Eisenstein shape** `[script]`: `τ(p) ≡ p^a + p^{11−a} mod ℓ` for `(ℓ, a) = (2, 0), (3, 2), (5, 1), (7, 1), (691, 0)`.
+  - These are the reducible exceptional primes.
+  - At 23 the representation is irreducible with projective image `S₃` (Serre 1972, `[source, P]`): small image, not
+    Eisenstein.
+- `τ(p)` is the trace of Frobenius on `Δ`'s 2-dimensional `ℓ`-adic representation (Deligne; S31; `[source, S]`).
+  - At 691 the congruence is forced by `691 ∣` the numerator of `B₁₂ = −691/2730` (`[script]`).
+  - The numerators of `B_k/2k` for `k = 12, 16, 18, 20, 22, 26` are exactly C2's six moduli (`[script]`).
+- **Ribet (1976)** `[source, S]` used the 691 congruence to build an unramified extension of `ℚ(ζ₆₉₁)`.
+  - `[ℚ(ζ₆₉₁) : ℚ] = φ(691) = 690` (`[script]`).
+  - The congruence constructs an arithmetic object.
+- **The Dirichlet ring** `[script]`, `n ≤ 600`: `φ = id ∗ μ`, `σ_k = id_k ∗ 1`, `σ = φ ∗ d`.
+- **The level-11 cousin** `[script]`:
+  - for 11a1 (`y² + y = x³ − x² − 10x − 20`), `a_p = p + 1 − #E(F_p)` for `p < 200`;
+  - `a_p ≡ 1 + p mod 5` for `p < 600`, `p ≠ 11`;
+  - so `5 ∣ #E(F_p)`, matching the rational 5-torsion. The mod-5 representation is `1 ⊕ χ₅` (`[source, S]`, Mazur).
+- **Periods**: `delta_691.py` (the 691 in `Δ`'s period polynomial: `σ₁₁(2) + 24 = 2073 = 3·691` appears there too);
+  S45's Kronecker constant.
+
+*(d) Where 691 appears in our framework.*
+- `[Lean]`, `S47/LatticeCongruence.lean`, from TauCeti's rank-24 theta identity
+  `r_L(2m) = (65520/691)σ₁₁(m) + (r_L(2) − 65520/691)τ(m)`:
+  - `ramanujanTau_modEq_of_lattice`: **every even unimodular lattice of rank 24 forces `τ(n) ≡ σ₁₁(n) (mod 691)`**,
+    whatever its number of roots.
+  - `representationNumber_modEq_of_lattice`: `r_L(2n) ≡ r_L(2)τ(n) (mod 65520)`.
+  - `ramanujanTau_modEq_of_leech`: the Leech instance, unconditional.
+  - `leech_shell_mul_691`, `dvd_representationNumber_leech`: `691 r_Λ(2n) = 65520(σ₁₁(n) − τ(n))`, so **every non-zero
+    shell of the Leech lattice has size divisible by `65520`**.
+  - `ramanujanTau_le_sigma`: `τ(n) ≤ σ₁₁(n)`, because a count is non-negative.
+  - Axioms: `propext`, `Classical.choice`, `Quot.sound` only.
+  - Since `E₄ = Θ_{E₈}`, `E₄³` is the theta series of `E₈³`, a Niemeier lattice with 720 roots. **The `E₄³` proof of
+    `RamanujanTau` is the case `r_L(2) = 720` of this one.**
+- `[script]`:
+  - `Θ_Leech = E₁₂ − (65520/691)Δ = E₄³ − 720Δ = 1 + 196560q² + 16773120q³ + 398034000q⁴ + …` (`q^m` counts norm `2m`);
+    `65520 ∣ r(m)` for `1 ≤ m ≤ 600`.
+  - `τ(m) < σ₁₁(m)` for `2 ≤ m ≤ 600` (strict).
+  - `E₁₂ + (r₁ − 65520/691)Δ` is integral, with `r(2) + 24r(1) = 196560`, for every `r₁ ∈ 24ℤ ∩ [0, 2000)`.
+- **Eta products** `[script]`, `n ≤ 600`:
+  - The `N ≤ 24` with `(N + 1) ∣ 24` are `1, 2, 3, 5, 7, 11, 23`, all prime except 1.
+  - With `a = 24/(N + 1)`, **`η(z)^a η(Nz)^a ≡ Δ mod N`** coefficientwise.
+  - The eigenform checks pass: multiplicativity, and `a(p²) = a(p)² − χ(p)p^{a−1}` with `χ = (−N/·)` for the odd weights
+    3 and 1.
+  - Proof `[hand]`: for prime `N`, `(1 − x)^N ≡ 1 − x^N (mod N)`, so `∏(1 − qⁿ)^a(1 − q^{Nn})^a ≡ ∏(1 − qⁿ)^{a(N+1)}`.
+    The powers of `q` agree, since `a(N + 1)/24 = 1`.
+  - The same argument works for any shape `1^a N^b` with `a + Nb = 24`; the balanced shapes are the ones that give the
+    newforms (`[source, P]` via LMFDB, `S47-SOURCES.md` item 6).
+  - Consequences:
+    - `τ(p) ≡ a_p(11a) (mod 11)`;
+    - Wilton's rule is the weight-one form at `N = 23`;
+    - `Δ ≡ η⁸(z)η⁸(2z) (mod 2)`, and so on.
+  - No novelty is claimed: it is a one-line Frobenius argument, and the mod-11 congruence between `Δ` and 11a is classical
+    (`[memory]`).
+- **A chain of two congruences** `[script]`: level 1 →(mod 11)→ level 11 →(mod 5)→ Eisenstein. `Δ` is congruent mod 11
+  to the form of 11a, and that form is Eisenstein mod 5.
+
+*(e) Why this sits next to cycles* (`[memory]`, a parallel).
+- An Eisenstein congruence is a non-split extension mod `ℓ` (Ribet's lattice argument).
+- Bloch–Kato and Beilinson relate `L`-values to extensions and to cycles; S41's poles are the Tate side of the same
+  question.
+
+**Terminology** (for the owner).
+- "Twists in the orbifold" are the **torsion elements** of `SL₂(ℤ)`: `S` (order 4, fixing `i`) and `ST` (order 6, fixing
+  `ρ`); in `PSL₂(ℤ)` they have orders 2 and 3. They are the curves with extra automorphisms, `E_i` and `E_ρ`.
+- A **twist** in the technical sense is a quadratic twist, `E ⊗ χ_D`.
+- The "invariant field" is `ℂ(j)`. The level-`N` torsion points generate the function fields above it, with `SL₂(ℤ/N)`
+  acting (S31(f)).
+
+**Worked example.** `n = 2`:
+- `τ(2) = −24`, `σ₁₁(2) = 2049`, so `σ₁₁(2) − τ(2) = 2073 = 3·691`.
+- So the Leech lattice has `r(4) = 65520·3 = 196560` minimal vectors: `leech_shell_mul_691` at `n = 2`.
+- Mod 11: `τ(2) = −24 ≡ −2 = a_2(11a)`. Mod 5: `a_2 = −2 ≡ 3 = 1 + 2`. The chain, at `p = 2`.
+
+**Motif and four curves.**
+- Mod 691 the motive of `Δ` has the Jordan–Hölder pieces of `E₁₂`'s, `ℤ/691(0)` and `ℤ/691(−11)` (`[source, S]`, via
+  Ribet).
+- At the four-curve point `diag(i, i)` (S43), the genus-2 theta of any lattice splits as `θ_L(i)²` (the split, S44–S46).
+  So the four curves see only the genus-1 identity behind 691. The difference of two lattices first appears at genus 4,
+  as `J`.
+- `Δ`'s zero at the node is S45's.
 
 ## Stage 2: Hodge classes on a complex torus in every dimension (26 Nov 2026)
 

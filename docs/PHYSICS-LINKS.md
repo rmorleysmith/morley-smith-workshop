@@ -142,13 +142,29 @@ The physics column is an analogy unless it says otherwise.
 - **Physics** (`[memory]`).
   - `1/Δ = 1/η²⁴` is the oscillator partition function of the bosonic string's 24 transverse directions.
   - Mathieu moonshine (Eguchi–Ooguri–Tachikawa, 2011) finds `M₂₄` in the elliptic genus of K3.
-- **Later.** Stage 1 asserts the eta-product facts. Is there a single lattice reading (the Leech lattice, 24 dimensions)
-  of "`τ`, the eta products and 11a"?
+- **Stage 1 adds** (`[script]`, `landscape_tau.py`; proof `[hand]`).
+  - `η(z)^a η(Nz)^a ≡ Δ (mod N)` for every level. So `τ(p) ≡ a_p(11a) (mod 11)`, and Wilton's mod-23 rule is the weight-one
+    form `η(z)η(23z)`.
+  - The levels `2, 3, 5, 7, 11, 23` are exactly the primes dividing `|M₂₄| = 2¹⁰·3³·5·7·11·23` (the order `[memory]`,
+    the factorisation checked).
+- **Physics reading** `[speculation]`, with the mathematics `[hand]`.
+  - `1/Δ` is the partition function of 24 free bosons.
+  - A permutation `g` of the bosons with cycle shape `∏k^{a_k}` twists it to `1/∏η(kz)^{a_k}`, the twined partition
+    function.
+  - For `g` of prime order `N`, the non-fixed bosons come in `N`-cycles, and `(1 − x)^N ≡ 1 − x^N (mod N)`. So **the
+    twined partition function is congruent to the untwined one mod `N`**: this is the stage-1 congruence.
+  - It is the partition-function form of "`tr(g) ≡ dim (mod N)` for a permutation of prime order `N`".
+- **Later.** Is there a single lattice reading (the Leech lattice, 24 dimensions) of "`τ`, the eta products and 11a"? The
+  twining above uses only the 24 coordinates, not the lattice. In the Leech lattice, `Co₀` acts. Its elements of order
+  11 and 23 are conjugate into `M₂₄`, by Sylow: 11 and 23 divide `|Co₀|` exactly once (`[memory]`).
 
 ### B3. The Leech lattice and 691
 
 - **Mathematics.** `θ_Leech = E₁₂ − (65520/691)Δ`, with integer coefficients exactly by `τ ≡ σ₁₁ mod 691` (`[script]`,
-  S47 planning; stage 1 asserts it).
+  stage 1).
+  - In Lean (S47 stage 1, `LatticeCongruence.lean`), **every** even unimodular lattice of rank 24 forces the 691
+    congruence, whatever its roots.
+  - Every non-zero Leech shell has size divisible by `65520 = −24/B₁₂ · 691`, and `τ(n) ≤ σ₁₁(n)` (`[Lean]`).
 - **Physics** (`[memory]`). The Leech lattice builds the Monster module `V♮` (Frenkel–Lepowsky–Meurman), whose partition
   function is `j − 744`. Its absence of roots is what 691 protects here.
 - **Later.** The degree-4 analogue B1 suggests asking what the Leech lattice's Siegel theta series does at each genus.

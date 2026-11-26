@@ -4037,3 +4037,17 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
    - Stage 2's `deligneCircle` of the underlying real map is the matrix `cos θ + sin θ·J` (`Complex.real_smul`).
    - So `ω` is fixed iff `det h(θ) = 1`: evaluate at the standard basis for ⇒ (`Basis.det_self`).
    - The real and imaginary parts follow by `Complex.ext_iff`.
+
+### S47 stage 1(d). Every even unimodular lattice of rank 24 forces 691 (`tau-track/TauTrack/S47/LatticeCongruence.lean`, 26 Nov 2026)
+
+1. **TauCeti's identity.** `Θ_L = E₁₂ + (r_L(2) − 65520/691)Δ` for `L` even, unimodular, of rank 24 (Sturm bound in
+   weight 12), read at `qᵐ`: `r_L(2m) = (65520/691)σ₁₁(m) + (r_L(2) − 65520/691)τ(m)`
+   (`representationNumber_two_mul_of_finrank_eq_twenty_four`). Replace the complex coefficient of `Δ` by the integer
+   `ramanujanTau m` (`ramanujanTau_spec`).
+2. **Clear the denominator.** Multiply by 691 in `ℂ` (`push_cast`, `ring`) and cast back:
+   `691(r − r₂t) = 65520(s − t)` in `ℤ` (`int_identity`).
+3. **Read it twice.** `gcd(691, 65520) = 1` (`Int.isCoprime_iff_gcd_eq_one`, `norm_num`), so
+   - mod 691: `691 ∣ 65520(s − t)` gives `691 ∣ s − t` (`IsCoprime.dvd_of_dvd_mul_left`);
+   - mod 65520: `65520 ∣ (r − r₂t)·691` gives `65520 ∣ r − r₂t` (`IsCoprime.dvd_of_dvd_mul_right`).
+4. **Leech.** TauCeti's `representationNumber_leechLattice_two_mul` is the case `r₂ = 0`. Then `65520 ∣ r_Λ(2n)` by step 3,
+   and `τ ≤ σ₁₁` by `omega` from `691·r = 65520(s − t)` with `r ≥ 0`.

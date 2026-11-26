@@ -86,6 +86,34 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S47 stage 1: the landscape of `τ`, `σ`, `Δ`, `φ`, `η` and 691 (26 Nov 2026, `scripts/numerics/landscape_tau.py`)
+
+Standard library, exact over `ℤ` and `ℚ`, `q`-expansions to `q^600`, 0.4 seconds, asserting. Record: `docs/S47-PROGRESS.md`,
+stage 1.
+- (a):
+  - `∏(1 − qⁿ) = exp(−∑σ₁(n)qⁿ/n)`;
+  - `E₄² = E₈`, `E₄³ − E₆² = 1728Δ`;
+  - `τ = (65σ₁₁ + 691σ₅)/756 − (691/3)∑σ₅σ₅`;
+  - multiplicativity, the Hecke recursion, `τ(p)² ≤ 4p¹¹`.
+- (b):
+  - the fifteen congruences of `S47-SOURCES.md` item 7 with their `n`-ranges (691, 7, 49, 5, 25, 125, 27, 81, `3⁶`, `3⁷`,
+    `2⁸`, `2¹¹`–`2¹⁴`);
+  - Wilton mod 23: `a_p(η(z)η(23z)) = 0, 2, −1` exactly, as `x³ − x − 1` has 1, 3, 0 roots, with `τ(p) ≡ a_p (23)` and
+    `≡ σ₁₁(p) (23²)` at `p = u² + 23v²`;
+  - the partition congruences mod 5, 7, 11.
+- (c):
+  - Eisenstein shapes `τ(p) ≡ p^a + p^{11−a}` for `(ℓ, a) = (2,0), (3,2), (5,1), (7,1), (691,0)`;
+  - `φ = id ∗ μ`, `σ_k = id_k ∗ 1`, `σ = φ ∗ d`;
+  - `B₁₂ = −691/2730`, and the numerators of `B_k/2k` (`k = 12, …, 26`) are C2's six moduli;
+  - 11a1: `a_p = p + 1 − #E(F_p)` (`p < 200`), `a_p ≡ 1 + p (5)`.
+- (d):
+  - `Θ_Leech = E₁₂ − (65520/691)Δ = E₄³ − 720Δ`, coefficients `1, 0, 196560, 16773120, 398034000`, all non-zero ones
+    divisible by 65520;
+  - `τ(m) < σ₁₁(m)` for `2 ≤ m ≤ 600`;
+  - `E₁₂ + (r₁ − 65520/691)Δ` is integral for `r₁ ∈ 24ℤ`;
+  - `(N + 1) ∣ 24` ⇔ `N ∈ {1, 2, 3, 5, 7, 11, 23}`, and `η(z)^a η(Nz)^a ≡ Δ (mod N)` for all `n ≤ 600`, with eigenform
+    checks.
+
 ## S47 stage 5(a): the Lefschetz group against the Hodge group (26 Nov 2026, `scripts/numerics/lefschetz_hodge.py`)
 
 Standard library, exact over `ℚ`, 0.4 seconds, asserting. Record: `docs/S47-PROGRESS.md`, stage 5(a).
