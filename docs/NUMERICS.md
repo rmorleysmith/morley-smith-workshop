@@ -86,6 +86,18 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S48 stage 8(a): Gross–Zagier on four Heegner points of 11a1 (26 Nov 2026, `scripts/numerics/gross_zagier_11a.py`)
+
+mpmath, 45 digits, 2 seconds, asserting. Record: `docs/S48-PROGRESS.md`, stage 8(a).
+- `L(f, 1) = 0.2538418608559106843377589`, `Ω = 1.269209304279553421688795`, `Im ω₂ = 1.45881661693849522933089`,
+  `(f, f) = Ω·Im ω₂/(4π²) = 0.04690014787349518782296863`.
+- `ĥ(R_D)` for `D = −7, −8, −19, −43`: `0.4445445885679520786569729`, `0.7320763726003724277793794`,
+  `4.490270066908921008771512`, `10.68151463756728330151698`. `ĥ(2R) = 4ĥ(R)` to `10⁻²⁸`; agreement with exact
+  doubling (`n = 6`) within `12·4⁻⁶`.
+- `L′(f_D, 1)`: `1.22556687406888163007198`, `1.8879135472039337751259`, `7.513916556674513813392144`,
+  `11.88144653556898546282931`.
+- `L(f, 1)·L′(f_D, 1)·√|D| = 4π²(f, f)·ĥ(R_D)` and `L′(f_D, 1) = (5/2)·(2 Im ω₂/√|D|)·ĥ(R_D)`, to `10⁻²⁵` relative.
+
 ## S48 stage 7(b): the function `(η(z)/η(11z))¹²` (26 Nov 2026, `scripts/numerics/eta_quotient_11.py`)
 
 Standard library, instant, asserting. Record: `docs/S48-PROGRESS.md`, stage 7(b). The theorems are Lean

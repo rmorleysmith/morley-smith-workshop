@@ -31,7 +31,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 6 | D3: Markman at `n = 1, 2` in our coordinates. (a): **the spinor square, exactly, for `n = 1, 2, 3`**: `ℓ = exp(√−d·Θ)` is killed by `W = ⟨∂_j − √−d·(∂_j ⌟ Θ)⟩`; the action of `K` on `X × X̂` is rational (`η² = −d`); **`Λ^{2n}W = Ωⁿ/n!` with `Ω = B − dA + √−d·π`**; **`T(ℓ, ℓ) = 4ⁿ·Ωⁿ/n!`, in degree `2n` only** (Markman's Prop. 1.2.1); so **the Weil classes of `X × X̂` are the real and imaginary parts of `(B − dA + √−d·π)ⁿ/n!`**, polynomials in three divisor classes, integral and primitive; the image of `P ⊗ P` in degree `2n` is these two and `(B + dA)ⁿ/n!`; at `n = 1` on `E × E`: `[E × pt] − d[pt × E]` and `[Δ] − [E × pt] − [pt × E]` (`scripts/numerics/markman_spinors.py`). (b): Lean, every `n`, any commutative ring: **`δ ⌟ exp(ω) = (δ ⌟ ω) ∧ exp(ω)`**, so **`exp(ω)` is killed by the isotropic graph `{(δ, −δ ⌟ ω)}`**; `exp(tΘ)` by `∂x_j − t·y_j`, `∂y_j + t·x_j`; the `K`-structure `η` (`η² = −d`, the pairing scales by `d`, `η = t` on the graph); **`(Σ a_i ∧ b_i)ⁿ = n!·(a₁ ∧ b₁ ∧ ⋯ ∧ a_n ∧ b_n)`** and **`Ωⁿ = n!·Λ^{2n}W`** (`S48/SecantSpinor.lean`). (c): **on `E_i⁴`, Markman's action of `ℚ(i)` (the swap `N`) against S43's (`M = (i, i, −i, −i)`)**: the isogeny `c` of degree 16 with `Nc = cM`; **`Λ⁴(c)w_M = 4w_N`**; **the image of `P ⊗ P` in degree 4 is the space of `SU(H_N)`-invariants `⟨θ², Re w_N, Im w_N⟩`**; **`w_N` is a polynomial in axis curves and diagonals (no complex multiplication), `w_M` is not** (`scripts/numerics/markman_ei4.py`) | done 26 Nov 2026 | see git log |
 | 6(d) | **Added 26 Nov 2026 on the owner's word** ("I think the extra lemma will be useful, let's include it"; asked in a fork: generalised complex geometry and the Siegel modular group). **The Weil classes of `X × X̂` are Hodge for every `Z ∈ ℍ_n`.** Lean, linear algebra. On `V = M* ⊕ M` the complex structure of `X × X̂` is `J` on `M` (`siegelJ Z`) and its inverse transpose on `M*`. Either form, or both: (i) `η` commutes with that complex structure exactly when `J` preserves `Θ` (the Riemann form condition, `isRiemannForm_siegelACS`; in matrices `MᵀJM = J`), so `η` is an endomorphism of the Hodge structure of `X × X̂`; (ii) `π = Σ ∂_j ∧ x_j` is fixed by `g` on `M` with its inverse transpose on `M*` for every invertible `g`, and `A`, `B` are fixed when `g` preserves `Θ`; so `A`, `B`, `π` lie in the Hodge subalgebra, and with them the real and imaginary parts of `(B − dA + √−d·π)ⁿ/n!`. It closes the item "of type `(n, n)`: not checked" of stage 6(a), and is the formal version of physics link A14 (that commuting is the generalised Kähler condition is `[memory]`). It may also be done as part of stage 13 | | |
 | 7 | B2 and the eta congruence mod 11. (a): Lean: **the `q`-expansion of `Δ` is the integer series `q∏(1 − qⁿ)²⁴`**, so `τ(n)` is its `n`-th coefficient; **`q∏(1 − qⁿ)²⁴ = q∏(1 − qⁿ)²(1 − q¹¹ⁿ)²` in `𝔽₁₁⟦q⟧`**; **`τ(n) ≡ a_n (mod 11)` for every `n`** (`S48/EtaCongruence.lean`); the numbers (`scripts/numerics/eta_congruence_11.py`). (b): Lean: **the function `u = (η(z)/η(11z))¹²`**: invariant under `Γ₀(11)`; no zero on the upper half-plane; **`u·q⁵ = ∏((1 − qⁿ)/(1 − q¹¹ⁿ))¹² → 1`** at `∞`; **`u(−1/(11z))·u(z) = 11⁶`**; read together: `div u = 5(0) − 5(∞)` (`S48/EtaQuotient.lean`); the numbers (`scripts/numerics/eta_quotient_11.py`) | done 26 Nov 2026 | see git log |
-| 8 | A2: Gross–Zagier and Gross–Kohnen–Zagier numerically | | |
+| 8 | A2: Gross–Zagier and Gross–Kohnen–Zagier numerically. (a): **Gross–Zagier on the four Heegner points of 11a1**: `L(E, 1)·L′(E_D, 1)·√|D| = 4π²(f, f)·ĥ(R_D)` for `D = −7, −8, −19, −43`, to 25 digits; equivalently `L′(E/K, 1) = (8π²(f, f)/√|D|)·2ĥ(P_D)` and `L′(E_D, 1) = (5/2)·Ω_D·ĥ(R_D)`; canonical heights to 30 digits (`scripts/numerics/gross_zagier_11a.py`). (b), next: Heegner points on 37a1 against the weight-3/2 coefficients; then (c) | (a) done 26 Nov 2026 | see git log |
 | 8(c) | **Added 26 Nov 2026 on the owner's word** ("Yes, add it. I think this will augment things"; asked in a fork: Ramanujan, secants and geodesics). **Geodesic periods on `X₀(11)`: the real-quadratic twin of stage 1.** For `D > 0` with 11 split, the closed geodesic of `Q = [11, b, c]`; its period `p(Q) = period of γ_Q ∈ Γ₀(11)`, an integer vector of `Λ_f`; the class sum `P_D`; **`P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)`**. A probe exists and passes for 13 discriminants (`scripts/numerics/geodesic_periods_11a.py`, untracked until this stage records it). To do: the entry (objects and maps first; tandem lines: Heegner point ↔ geodesic, `L′` ↔ `L`, extension ↔ period); grade the sources (Waldspurger, Popa 2006, Shintani, Kohnen; Duke–Imamoḡlu–Tóth 2011; Bruinier–Ono 2010; Lalín–Rodrigue–Rogers 2014, Berndt–Straub 2016: all `[memory]` now); `docs/NUMERICS.md`; then Lean: `period11 γ_Q` for `D = 5` (`γ = [[−2, −1], [11, 5]]`, period `Ω` by the probe) as an explicit lattice vector if S36's symbols reach it, else a construction sheet | | |
 | 9 | C2: the Tate parameter as an extension class | | |
 | 10 | B3: `X₀(23) ⊂ J₀(23)`, exact | | |
@@ -52,7 +52,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 6 | Points as extensions | `[Lean]`: the period-map model with integral isomorphisms (5(a)); the mixed Hodge structure on TauCeti's `MixedHodgeStructure`, with the two classifications matched (5(b)). `[memory]`: Carlson's general theorem; not computed: the `Ext¹` group of the category | `[Lean]` | 5 | done |
 | 7 | The Clifford module; Markman at `n = 1` | the module and the first pure spinors: `[Lean]` (stage 3(b)); the spinor square at `n = 1, 2, 3`: `[script]`, exact (stage 6(a)); the annihilator of `exp(ω)`, the `K`-structure and `Ωⁿ = n!·Λ^{2n}W` for every `n`: `[Lean]` (stage 6(b)); `E_i⁴` against S43: `[script]`, exact (stage 6(c)) | `[Lean]` | 3(b), 6 | done; the spinor square stays `[script]`, `n ≤ 3` |
 | 8 | `θ^c/c!` primitive; S43's gap 64 | `[script]` | `[Lean]` | 11 | |
-| 9 | Gross–Zagier, Gross–Kohnen–Zagier numerically | new | `[script]` | 8 | |
+| 9 | Gross–Zagier, Gross–Kohnen–Zagier numerically | Gross–Zagier on four points: `[script]`, 25 digits (stage 8(a)); the theorem `[memory]`. Gross–Kohnen–Zagier: not yet | `[script]` | 8 | (a) done; (b) next |
 | 10 | BSD for 11a1, conditional | pieces `[Lean]` | `[Lean]`, conditional | 12 | |
 | 11 | `X₀(23) ⊂ J₀(23)`, exact | `[script]`, numerical | `[script]`, exact | 10 | |
 | 12 | Circle-invariants are the classes of type `(p, p)` | `[source, S]` | `[Lean]` | 13 | |
@@ -63,6 +63,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **Gross–Zagier on 11a1, four points**: `(f, f) = Ω·Im ω₂/(4π²) = 0.0469001478734951878…`; `L(f, 1) = Ω/5`; `L′(f_D, 1)` by the series with `E₁`; **canonical heights** `ĥ(R_D) = 0.44454458856795…, 0.73207637260037…, 4.49027006690892…, 10.6815146375672…` (checked: `ĥ(2R) = 4ĥ(R)` to `10⁻²⁸`; against exact doubling); **`L(f, 1)·L′(f_D, 1)·√|D| = 4π²(f, f)·ĥ(R_D)`** and **`L′(f_D, 1) = (5/2)·Ω_D·ĥ(R_D)`** for the four `D` | asserts A–D | `scripts/numerics/gross_zagier_11a.py` | `[script]` (mpmath, 45 digits; identities to `10⁻²⁵` relative) |
 | **The function `(η(z)/η(11z))¹²` on `X₀(11)`**: `u = (η²(z)/η²(11z))⁶`; `η² ≠ 0`, `u ≠ 0` on `ℍ`; **`u(γz) = u(z)` for `γ ∈ Γ₀(11)`**; **`u(z)·q⁵ = (∏(1 − qⁿ)/∏(1 − q¹¹ⁿ))¹²`**; **`u·q⁵ → 1` as `Im z → ∞`**; **`u(−1/w)·u(w/11) = 11⁶`** | `etaQuot11`, `etaSq_ne_zero`, `etaQuot11_ne_zero`, `etaQuot11_smul`, `etaQuot11_mul_qParam`, `tendsto_etaQuot11_mul_qParam`, `etaQuot11_S_smul` | `tau-track/TauTrack/S48/EtaQuotient.lean` | `[Lean]` (uses S35's `etaSq_smul`, `etaSqExp_conjScale`, `etaSq_S_smul`) |
 | **The numbers of `u`**: `q⁵u = 1 − 12q + 54q² − 88q³ − 99q⁴ + 540q⁵ − 418q⁶ − 648q⁷ + 594q⁸ + 836q⁹ + 1056q¹⁰ − 4092q¹¹ + ⋯` (it leaves `∏(1 − qⁿ)¹²` at `q¹¹`); invariance under four elements of `Γ₀(11)` at three points; `u(−1/(11z))u(z) = 1771561`; `u(i/√11) = 1331` | asserts A–C | `scripts/numerics/eta_quotient_11.py` | `[script]` (A exact; B, C double precision, relative error below `10⁻⁹`) |
 | **`τ(n) ≡ a_n (mod 11)`**: powers of a represented series; `deltaSeries = q·P²⁴` over `ℤ`; it represents `q∏(1 − qⁿ)²⁴` on the unit disc; **the `q`-expansion of `Δ` is `deltaSeries`**; **`τ(n)` is its `n`-th coefficient**; `P` reduces to `P` over any ring; **`q·P²⁴ = q·P²·P(q¹¹)²` in `𝔽₁₁⟦q⟧`**; **`τ(n) ≡ a_n (mod 11)`** | `Rep.pow_add_one`, `Rep.pow`, `deltaSeries`, `rep_deltaSeries`, `discriminant_coeff`, `ramanujanTau_eq_coeff`, `map_pentagonalSeries`, `map_deltaSeries`, `ramanujanTau_modEq_newform11` | `tau-track/TauTrack/S48/EtaCongruence.lean` | `[Lean]` (uses Mathlib's `discriminant_eq_q_prod`, `pentagonalSeries`, `FiniteField.PowerSeries.expand_card`; ours `Rep`, `eta11Series`) |
@@ -101,6 +102,12 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
   period matrix, and that `W_{g−d}` has class `γ^d/d!`, are inputs (`PoincareFormula`; still `[memory]`, no source read).
   Lean has no curve of genus `g` with a map to its Jacobian torus. The equivalence "fixed by the circle ⟺ killed by
   the derivation `J_*`" used in the script is `[hand]`.
+
+- **Stage 8(a): what is numerical and what is remembered.** The identity is `[script]` for four points. The theorem
+  of Gross and Zagier and the normalisation of its height are `[memory]`: no clean source for the constant was
+  obtained (`S48-SOURCES.md`). The relation `ĥ(P_D) = ĥ(R_D)/4` uses stage 1's links (`Q_D = P_D − c(P_D)` goes to `R_D`
+  under the twist), which are `[script]`. That `f_D` is a newform of level `11D²` with root number `−1` is `[memory]`
+  (the series used assumes it; the agreement to 25 digits is evidence for it).
 
 - **Stage 7(b): the sentence about divisors is a reading.** Lean has no compact modular curve with divisors. The
   statement `div u = 5(0) − 5(∞)` is the four theorems read together (`[hand]`): `u` descends to `X₀(11)`; it has no
@@ -1259,3 +1266,70 @@ S35 proved `χχ′ = 1`. So the quotient picks up `χ/χ′ = χ²`, and its 6t
   (`(16, −61) = 2·(5, 5)`; in stage 5(a), `2a + b ≡ 1/5`).
 - *The landscape.* The 5 is the 5 of S35's congruence `a_n ≡ σ*(n) (mod 5)`, the numerator of `(11 − 1)/12`
   (`[memory]`, Ogg, Mazur); the 11 is the level; `u²` is a quotient of two copies of `Δ`.
+
+## Stage 8(a): Gross–Zagier on the four Heegner points of 11a1, numerically (26 Nov 2026)
+
+**Objects.**
+- `E` = 11a1, with its form `f = η(z)²η(11z)² = Σ a_n qⁿ`; `L(E, s) = Σ a_n n^{−s}`.
+- `D ∈ {−7, −8, −19, −43}`, `K = ℚ(√D)`, and the Heegner point `P_D ∈ E(K)` of stage 1.
+- The **quadratic twist** `E_D`: the curve `W_D : V² = U³ − 4DU² − 160D²U − 1264D³`. It becomes isomorphic to `E` over `K`.
+  Its `L`-function is `L(E_D, s) = Σ a_n χ_D(n) n^{−s}`, with `χ_D` the quadratic character of `K`.
+- `R_D ∈ E_D(ℚ)`: the rational point of stage 1, the image of `Q_D = P_D − c(P_D)`.
+- `L(E/K, s) = L(E, s)·L(E_D, s)`. Here `L(E, 1) ≠ 0` and `L(E_D, 1) = 0` (the sign of `E_D` is `−1`), so
+  `L′(E/K, 1) = L(E, 1)·L′(E_D, 1)`.
+- The **canonical height** (Néron–Tate height) `ĥ`: `ĥ(P) = lim h(x(2ⁿP))/4ⁿ`, with `h(a/b) = log max(|a|, |b|)` for a
+  fraction in lowest terms. It is a quadratic form: `ĥ(nP) = n²ĥ(P)`, and `ĥ(P) = 0` exactly for torsion points.
+- The **Petersson norm** `(f, f) = ∫|f|² dx dy` over a fundamental domain of `Γ₀(11)`. By S36 (`[Lean]`,
+  `peterssonInnerCosets_eta11Form`) it is the area of the period lattice: `(f, f) = Ω·Im ω₂/(4π²)`.
+
+**Maps.**
+- The twist isomorphism `E → E_D` over `K`. It preserves heights.
+- The duplication `x(P) ↦ x(2P) = φ(x)/ψ(x)`, two polynomials of degrees 4 and 3.
+
+**Result** `[script]`, `scripts/numerics/gross_zagier_11a.py` (mpmath, 45 digits).
+
+**`L(E, 1)·L′(E_D, 1)·√|D| = 4π²·(f, f)·ĥ(R_D)`** for the four `D`, to 25 digits. Two other ways to write it:
+- `L′(E/K, 1) = (8π²(f, f)/√|D|)·2ĥ(P_D)`, since `ĥ(P_D) = ĥ(Q_D)/4 = ĥ(R_D)/4`. This is the formula of Gross and Zagier
+  with class number 1 (`[memory]` for the theorem; `2ĥ` is the height over `K`).
+- **`L′(E_D, 1) = (5/2)·Ω_D·ĥ(R_D)`** with `Ω_D = 2·Im ω₂/√|D|`, using `L(E, 1) = Ω/5`.
+
+**Worked example.** `(f, f) = 0.04690014787349518782…`, `L(E, 1) = 0.25384186085591068433…`.
+
+| `D` | `R_D` | `ĥ(R_D)` | `L′(E_D, 1)` |
+|---|---|---|---|
+| −7 | `(36, 484)` | 0.44454458856795207865 | 1.22556687406888163007 |
+| −8 | `(−28, 968)` | 0.73207637260037242777 | 1.88791354720393377512 |
+| −19 | `(1065/4, 33517/8)` | 4.49027006690892100877 | 7.51391655667451381339 |
+| −43 | `(769209/16, 675794317/64)` | 10.68151463756728330151 | 11.88144653556898546282 |
+
+For `D = −7`: `0.253842 × 1.225567 × √7 = 0.823090`, and `4π² × 0.0469001 × 0.444545 = 0.823090`.
+
+**How the height is computed.** `ĥ(R) = h(x(R)) + Σ_k 4^{−(k+1)}·(μ_∞(x(2^kR)) − log g_k)`.
+- `μ_∞(x) = log max(|φ(x)|, |ψ(x)|) − 4·log max(|x|, 1)`: the real part, by iterating the duplication in floating point.
+- `g_k`: the common factor cancelled in `φ/ψ`, a product of powers of the primes dividing `2Δ`. It is found by iterating
+  modulo high powers of those primes.
+- Checks: `ĥ(2R) = 4ĥ(R)` to `10⁻²⁸` with `2R` computed exactly; agreement with exact doubling six times.
+
+**What it means.**
+1. The height of an explicit cycle, a point built from a CM point, equals the derivative of an `L`-function times
+   the Petersson norm. Each ingredient is ours: the points (stage 1), `(f, f)` as an area (S36, `[Lean]`), the
+   `L`-values (script).
+2. `L′(E_D, 1) ≠ 0` and the point has infinite order: the analytic and the arithmetic statement, side by side. The
+   second is `[Lean]` (stage 1(c)).
+3. The 5 again: `L′(E_D, 1) = (5/2)·Ω_D·ĥ(R_D)`, and 5 is `Ω/L(E, 1)`, the order of the torsion point.
+4. In the Birch and Swinnerton-Dyer formula for `E_D` the same quantity is `Ω·Reg·#Ш·∏c_p/#tors²`. So `5/2` is that
+   product of integers divided by the square of the index of `R_D` in `E_D(ℚ)` (`[hand]`; not computed here).
+
+**Physical reading (an analogy).** The local parts of a canonical height are Green's functions on the curve: the
+height of a point is the energy of a configuration of charges, one at the point and one at the origin (`[memory]`,
+Néron, Arakelov). The archimedean part `μ_∞` is the term a physicist would call the electrostatic energy on the
+complex torus.
+
+**The tandem line.**
+- *Twin (Hodge).* An intersection number of two algebraic cycles (stage 4: `Δ · T_n`) pairs cycles through their
+  classes. A height pairs cycles whose classes are zero. Beilinson and Bloch conjecture that heights of such cycles
+  give derivatives of `L`-functions in every dimension (`[memory]`); Gross–Zagier is the case of points on a curve.
+- *Special point and transport.* The CM point `τ_D`, carried to `E` by the modular parametrisation.
+- *Four curves, Heegner points, the split.* `P_D` splits into its trace, a torsion point that the height does not
+  see, and its minus part `R_D`, which carries all of the height.
+- *The landscape.* `(f, f)` is the Petersson norm of the level-11 form; `L(f, 1) = Ω/5` is the cusp class of stage 5.

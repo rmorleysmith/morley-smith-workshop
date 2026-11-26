@@ -99,7 +99,9 @@ self-product of a genus seven curve with a fixed point free, order three, automo
 `(D, 2N) = 1` span a space of dimension 1 if `L′(f, 1) ≠ 0` and 0 otherwise; they are `c(n, r)·y_f` with `c(n, r)` the
 coefficients of a Jacobi form of weight 2 and index `N`.
 
-**Not obtained** `[not found]`: the Gross–Zagier constant from a clean source (Wikipedia has no formula);
+**Not obtained** `[not found]`: the Gross–Zagier constant from a clean source (Wikipedia has no formula; at stage
+8(a) the identity `L(E, 1)·L′(E_D, 1)·√|D| = 4π²(f, f)·ĥ(R_D)` was checked to 25 digits on four points of 11a1, which
+fits `L′(E/K, 1) = 8π²(f, f)·ĥ_K(P_K)/(u²√|D|)` with `ĥ_K = 2ĥ`, as remembered);
 Bertolini–Darmon–Prasanna (link dead); Zhang 1997 (paywall).
 
 ## 5. Data and standard statements
