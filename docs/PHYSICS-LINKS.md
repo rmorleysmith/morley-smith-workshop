@@ -281,6 +281,17 @@ The physics column is an analogy unless it says otherwise.
     cohomology. The single space that carries every prime's Frobenius is the Galois representation. `E_i` and `E_ρ`
     are the cases where it is an endomorphism of the lattice.
 
+### A17. The Néron–Severi lattice of `E × E′` is Lorentzian; curves of genus 1 are null (S51 stage 5(b))
+
+- **Mathematics** (`[Lean]`, `TauTrack/S51/ProductIntersection.lean`). The Hodge classes of `E × E′` are
+  `U ⊕ (Hom(E, E′), −2·deg)`, of signature `(1, ρ − 1)`; every fibre and every graph has square 0, and
+  `Γ_α·Γ_β = deg(α − β)`.
+- **Physics** (`[memory]`). Even Lorentzian lattices `U ⊕ L(−1)` are the momentum lattices of toroidal
+  compactifications (Narain); null vectors are massless states, and the hyperbolic plane `U` is the pair
+  momentum and winding that T-duality exchanges. Here exchanging the two fibres is the swap of the factors.
+- **Later.** The reflection group of the lattice at `ρ = 4` (`U ⊕ ⟨−2⟩²`) and its link to the automorphisms of
+  `E_i × E_i`.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691

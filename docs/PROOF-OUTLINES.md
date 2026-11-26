@@ -4585,3 +4585,16 @@ The classical descent, with every computation asserted by the script. Not Lean (
    `(s, t) = (√2, 1)` gives 0; `s = t`, `t² = √2` gives `a = d`, `b = c = 0`; `s = 5t` gives `a = 5d`; `s = t = 1`
    gives `c = −b`, `a = d`.
 
+### S51 stage 5(b). The intersection form `U ⊕ (Hom, −2·deg)` (`tau-track/TauTrack/S51/ProductIntersection.lean`, 26 Nov 2026)
+
+1. **Coordinates.** `x·y = x₁₃y₂₄ + x₂₄y₁₃ − x₁₂y₃₄ − x₃₄y₁₂ − x₁₄y₂₃ − x₂₃y₁₄`. The fibres are `e₁₃` and `e₂₄`;
+   `D_α = −be₁₂ + ae₁₄ + de₂₃ + ce₃₄`.
+2. **Orthogonality.** The fibres pair to 1 with each other, to 0 with themselves and with every `D_α`.
+3. **On `Hom`.** `D_α·D_β = −(ad′ + a′d − bc′ − b′c) = −B(α, β)`, and `B(α, α) = 2(ad − bc)`.
+4. **Graphs.** `Γ_α = e₁₃ + deg α·e₂₄ + D_α`, so `Γ_α·Γ_β = deg α + deg β − B(α, β) = deg(α − β)`.
+5. **Positivity.** `ᾱ·(ατ) = |α|²·τ`, and `ατ = c + dτ′` with `α = a + bτ′`: the imaginary part of
+   `(a + bτ̄′)(c + dτ′)` is `(ad − bc)·Im τ′`. So `deg α·Im τ′ = |α|²·Im τ`, positive unless `α = 0`; and `α = 0`
+   forces `(a, b) = 0`, then `(c, d) = 0`.
+6. **Determinants.** `det[[0, 1, d], [1, 0, 1], [d, 1, 0]] = 2d`; the `4 × 4` matrix of the four curves by expansion
+   along the first row.
+
