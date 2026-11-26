@@ -294,7 +294,7 @@ form of weight `k` (`thetaModularForm`). A *cone* over a tower of maps `⋯ → 
   `⋯ → M_*^{(n ⊕ 1 ⊕ 1)} →Φ M_*^{(n ⊕ 1)} →Φ M_*^{(n)}`. The ℕ-indexed inverse limit needs `reindex` (open problems).
 
 **Worked example.** `L = E₈`, degree 2 → 1: `Θ_{E₈}⁽²⁾(diag(τ, it)) = E₄(τ)·Θ_{E₈}(it)`, and
-`Θ_{E₈}(it) = 1 + 240e^{−2πt} + 2160e^{−4πt} + ⋯`, which is `1 + 8.4·10⁻⁴` at `t = 1.5`. So `ΦΘ_{E₈}⁽²⁾ = E₄`.
+`Θ_{E₈}(it) = 1 + 240e^{−2πt} + 2160e^{−4πt} + ⋯`, which is `1 + 8.4·10⁻⁴` at `t = 2` (and `1 + 1.9·10⁻²` at `t = 1.5`). So `ΦΘ_{E₈}⁽²⁾ = E₄`.
 
 *Physical reading (an analogy).* In the lattice part of a string amplitude, pinching a handle leaves the lattice
 partition function of the lower genus times the zero-winding sector of the pinched circle, which is `1`.
