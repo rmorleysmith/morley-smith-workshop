@@ -4006,3 +4006,12 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
 3. **Back to the exterior algebra.** Apply the algebra homomorphism `(axisAlg g).val` (`map_pow`, `map_sum`, `map_mul`,
    `map_natCast`).
 4. **Hodge.** `axisAlg ≤ AbCycles ≤ Hodge` (`Algebra.adjoin_mono`, `axisClass_eq_subtorusClass`, `abCycles_le_hodge`).
+
+### S47 stage 4. Divisors: the Riemann condition as circle-invariance (`tau-track/TauTrack/S47/Divisors.lean`, 26 Nov 2026)
+
+1. **⇒.** At `θ = π/2` the circle is `J` (`cos(π/2) = 0`, `sin(π/2) = 1`).
+2. **⇐.** `E(x, Jy) = E(Jx, J²y) = −E(Jx, y)` (Riemann type at `(x, Jy)`, `J² = −1`). Expand `E(cx + sJx, cy + sJy)` by
+   bilinearity; the cross terms cancel and `c² + s² = 1` (`linear_combination`).
+3. **Divisor algebra.** `Algebra.adjoin_le` on generators already in the Hodge subalgebra.
+4. **The product polarisation.** `J e_{inl k} = −x_{inr k}`, `J e_{inr k} = x_{inl k}` by evaluating `Matrix.J`; termwise
+   `ring` for both identities.
