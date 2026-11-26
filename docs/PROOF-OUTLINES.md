@@ -4127,3 +4127,18 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
    `S : Finset (Fin 8)` (with `maxRecDepth`), giving `S = {7}` or `S = univ.erase 7`.
 4. **Stabiliser.** For each unit `t ≠ 1` some entry of `tξ₄₄` is not an entry of `ξ₄₄`: `decide`.
 5. Sanity: a false variant (`S = {7}` only) is rejected by `decide`.
+
+### S47 stage 8(c). The integral wall (`tau-track/TauTrack/S47/IntegralWall.lean`, 26 Nov 2026)
+
+1. **Divided powers.** Induction on the index set (`Finset.induction_on`, generalising `a`, `b`). Empty set:
+   `e₀ = 1`, `e_{m+1}(∅) = 0`. Insert `c ∉ s`: the cases `a = 0` or `b = 0` are `simp`; otherwise expand
+   `e_{a+1}(s ∪ c) = e_{a+1}(s) + x_c e_a(s)` (`esymmF_insert`) three times, apply the hypothesis to `(a+1, b+1)`,
+   `(a, b+1)`, `(a+1, b)`, use `x_c² = 0` and Pascal `C(n+2, a+1) = C(n+1, a) + C(n+1, a+1)` (`Nat.choose_succ_succ`);
+   `linear_combination`.
+2. **On `E_i^g`.** Apply 1 in the commutative subalgebra `axisAlg g` (stage 3(b)) and map down by `Subalgebra.val`.
+3. **`(mγ)^k`.** `mul_pow`, then `pow_sum_eq_factorial_mul_esymm` (S46).
+4. **Bézout.** `Nat.gcd_eq_gcd_ab` writes `gcd(a, b) = a·A + b·B` in `ℤ`; cast to `R` (`Int.cast_natCast`); the element
+   is `A • (a y) + B • (b y)`, in `S` by `zsmul_mem`, `add_mem`.
+5. **Closure.** `(mγ)^{k}` lies in `S` for `k ≥ 1` by induction (`pow_succ`, closure under products); by 3 it is
+   `m^k k!·e_k`; with `c!·e_k ∈ S`, apply 4.
+6. **The gcds.** `decide` (the kernel evaluates `Nat.gcd` and small factorials).

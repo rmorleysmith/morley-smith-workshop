@@ -170,6 +170,21 @@ The physics column is an analogy unless it says otherwise.
   seven-field state neutral in all of them that does not split into neutral pieces. Is there a physical selection rule
   (spectral flow, a discrete symmetry) that singles out such states?
 
+### A11. Integral Hodge classes against algebraic ones: allowed flux against brane charge
+
+- **Mathematics.** On a very general ppav the integral Hodge classes in codimension `c` are `ℤθ^c/c!` (`[script]`,
+  S47 stage 8(c)). For `g = 4, 5` the algebraic ones are exactly `2ℤθ^c/c!` for `2 ≤ c ≤ g − 1`: the inclusion from
+  Pryms and the closure (`[script]`, `[Lean]` for the arithmetic), the equality claimed by Engel–de Gaay
+  Fortman–Schreieder (unrefereed).
+- **Physics** (`[memory]`, standard, as analogy). Dirac quantisation allows every integral class as a flux, but D-brane
+  charges live in K-theory and not every integral class is the charge of a brane (Minasian–Moore; Witten;
+  Diaconescu–Moore–Witten). Witten's flux quantisation in M-theory shifts the allowed lattice by a half-integral class.
+  Atiyah–Hirzebruch's counterexamples to the integral Hodge conjecture use the same K-theoretic obstruction (odd Steenrod
+  operations); on abelian varieties that obstruction vanishes (`[hand]`: a complex torus is a product of circles, so
+  complex cobordism maps onto its cohomology), and the new one is a degeneration argument.
+- **Later.** Is the index-2 sublattice the image of some "charge" map (K-theory of `A`, or a derived category of
+  sheaves) on the very general ppav, as brane charges are the image of K-theory?
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691

@@ -34,7 +34,7 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 | 5(b) | Lean: **a `K`-linear map of `K`-trace zero kills the `K`-determinant**; every member of the family has `K`-trace `i(p − q)`; **the Weil classes are fixed by stage 2's Deligne circle on every member iff the signature is `(p, p)`** (`S47/WeilFamily.lean`) | done 26 Nov 2026 | see git log |
 | 6 | Degenerations of cycles: **the monodromy `1 + N` (`N² = 0`) fixes the class of a subtorus `W` iff `N(W) ⊆ W`**, in every dimension; `W₀ ⊆ W₁`, `N : Gr₂ ≅ Gr₀`; S46 6(a)'s two pinches as theorems (blocks survive both, `Δ` survives the simultaneous pinch only, `Γ_i` neither, `θ` both) (`S47/Degenerations.lean`); ledger L4 | done 26 Nov 2026 | see git log |
 | 7 | Torsion, isogenies and Tamagawa numbers. (a, b, d, e): 11a1's 5-torsion seen three ways (the point `(5, 5)`, `a_p ≡ 1 + p mod 5` with `E[5] ≅ ℤ/5 ⊕ μ_5`, the node at 11 carrying `Φ₁₁ = ℤ/5`, `c₁₁ = 5`), the Tate monodromy on `(ℤ/n)²`, Ogg's eta quotient (`scripts/numerics/torsion_tamagawa.py`); Lean: **`Γ_φ · Γ_ψ = deg(φ − ψ)`** on `E × E`, `Δ · Γ_φ = deg(1 − φ)`, the four curves' Gram, **the Hodge index theorem on the graphs** (`S47/Intersections.lean`); ledger L5. (c): **the projection formula** `f_*x · f_*y = deg f · (x · y)`, and **`T(E_i × E_{Ni}) = T(E_i × E_i)(N)` read through the degree-`N` isogeny**, so S43's gap is `64 = 4 · 4²` (`S47/Isogenies.lean`, `scripts/numerics/isogeny_classes.py`) | done 26 Nov 2026 | see git log |
-| 8 | The frontier atlas. (a): exceptional classes by dimension and who made them algebraic (Moonen–Zarhin, Markman, Mostaed; the Hexagon claims flagged as claims); **the first open case is stage 5(a)'s Weil sixfold with one polarisation weight changed from 1 to 3**: same Hodge numbers, same Weil plane, same CM point `E_i⁶`, but `det h = −3` is non-split and the Witt index drops from 3 to 2 (`scripts/numerics/frontier_atlas.py`); Lean: **a prime `p ≡ 3 mod 4` is not a sum of two rational squares**, so `[−p]` is non-split for `ℚ(i)`; `[−2]` is non-split for `ℚ(√−3)`; the discriminant is a class mod norms (`S47/Discriminant.lean`); ledger L6. (b): **the Fermat sixfold `X^6_{44}`, exhaustively**: of its 822,935,947 Hodge characters, the ones no known construction reaches are exactly the 20 Galois conjugates of `ξ₄₄ ⊔ (22)`, i.e. `20 · 8! = 806400` characters; the surface and fourfold of degree 44 are fully reached (`scripts/numerics/fermat_sixfold_44.py`); Lean: that character is Hodge under all 20 units, its only Hodge sub-tuples are `ξ₄₄` and `(22)`, its orbit has 20 members (`S47/FermatSixfold.lean`); ledger L7 | 8(a), 8(b) done 26 Nov 2026; (c) next | see git log |
+| 8 | The frontier atlas. (a): exceptional classes by dimension and who made them algebraic (Moonen–Zarhin, Markman, Mostaed; the Hexagon claims flagged as claims); **the first open case is stage 5(a)'s Weil sixfold with one polarisation weight changed from 1 to 3**: same Hodge numbers, same Weil plane, same CM point `E_i⁶`, but `det h = −3` is non-split and the Witt index drops from 3 to 2 (`scripts/numerics/frontier_atlas.py`); Lean: **a prime `p ≡ 3 mod 4` is not a sum of two rational squares**, so `[−p]` is non-split for `ℚ(i)`; `[−2]` is non-split for `ℚ(√−3)`; the discriminant is a class mod norms (`S47/Discriminant.lean`); ledger L6. (b): **the Fermat sixfold `X^6_{44}`, exhaustively**: of its 822,935,947 Hodge characters, the ones no known construction reaches are exactly the 20 Galois conjugates of `ξ₄₄ ⊔ (22)`, i.e. `20 · 8! = 806400` characters; the surface and fourfold of degree 44 are fully reached (`scripts/numerics/fermat_sixfold_44.py`); Lean: that character is Hodge under all 20 units, its only Hodge sub-tuples are `ξ₄₄` and `(22)`, its orbit has 20 members (`S47/FermatSixfold.lean`); ledger L7. (c): **the integral wall**: on `E_i⁴` the 16 curves and their Pontryagin products span the integral Hodge lattice in every degree (ranks 16, 36, 16, 1, elementary divisors 1); on a very general ppav the integral Hodge lattice is `ℤθ^c/c!` and `θ` with the subtori reaches index `c!`; the closure from the curve class reaches everything iff `g ≤ 3`, from twice it (Pryms) index 2 iff `g ≤ 5`; with the claimed lower bound, **the index is exactly 2 for `g = 4, 5`** (`scripts/numerics/integral_wall.py`); Lean: **divided powers `e_a e_b = C(a+b, a) e_{a+b}`**, the closure `gcd(c!, m^k k!)` (`S47/IntegralWall.lean`); ledger L2 extended | 8(a), 8(b), 8(c) done 26 Nov 2026 | see git log |
 | 9 | The Schottky and `τ` thread | | |
 | 10 | The limits ledger and the package | | |
 
@@ -42,6 +42,8 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **Divided powers of the curve class**: for commuting square-zero `x_i` over any commutative ring, **`e_a(x)·e_b(x) = C(a+b, a)·e_{a+b}(x)`**; the same for the axis classes of `E_i^g`; `(m·γ)^k = m^k k!·e_k`; Bézout in a subgroup; **`curve_closure`: `m·γ, c!·e_k ∈ S` (`S` closed under the Pontryagin product) `⟹ gcd(c!, m^k k!)·e_k ∈ S`**; the gcd is 1 for `m = 1`, `g ≤ 3`, and 2 for `m = 2`, `g = 4, 5`; it is 2 at `g = 4`, `m = 1`, `k = 2` and 6 at `g = 6`, `m = 2`, `k = 3` | `esymmF_mul_esymmF`, `esymmClass_mul`, `natCast_mul_sum_pow`, `gcd_mul_mem`, `pow_succ_mem`, `curve_closure`, `gcd_jacobian`, `gcd_jacobian_four`, `gcd_prym`, `gcd_prym_six` | `tau-track/TauTrack/S47/IntegralWall.lean` | `[Lean]` |
+| **The integral wall**: on `E_i⁴` the 16 curves and their products span the integral Hodge lattice in every degree (ranks 16, 36, 16, 1; elementary divisors 1); a generic product of four elliptic curves: coordinate subtori, saturated; very general ppav: `sp_{2g}`-invariants `ℚγ^d` (`g ≤ 4`), coefficients of `γ^d` all `±d!` (`g ≤ 8`), so the integral Hodge lattice is `ℤγ^d/d!`; the closure under both products from `θ` (index `c!`), from `γ` (all 1 iff `g ≤ 3`), from `2γ` (all `≤ 2` iff `g ≤ 5`); dimension counts of `M_g`, `R_{g+1}`, `A_g`; the wall-height table | `run` (asserts A–F) | `scripts/numerics/integral_wall.py` | `[script]` |
 | **The open character of `X^6_{44}`**: `χ = (8, 11, 15, 19, 27, 31, 43, 22)` is a character; **Shioda's criterion: level 4 under every unit of `ℤ/44`**; **its only proper Hodge sub-tuples are `ξ₄₄` and `ε = (22)`** (the class is the join `ξ₄₄ ∗ ε`); no unit `t ≠ 1` stabilises `ξ₄₄`, so its Galois orbit has 20 members | `chi44`, `chi44_mem`, `chi44_hodge`, `IsHodgeSub44`, `chi44_hodge_subtuples`, `xi44_stabiliser` | `tau-track/TauTrack/S47/FermatSixfold.lean` | `[Lean]` (`decide`) |
 | **The Fermat sixfold `X^6_{44}`, exhaustively**: Hodge tuples of degree 44 by length 1–8 (`1, 22, 42, 293, 743, 3164, 8814, 29610`); atoms (`1, 21, 20, 20, 30, 50, 100, 220`); the atoms that are not quasi-decomposable: the 20 standard `(i, i + 22, −2i)` and the 20 conjugates of `ξ₄₄`; **unreached characters of `X^6_{44}` = the 20 multisets `tξ₄₄ ⊔ (22)`**, 806400 of 822,935,947 Hodge characters; lengths 4 and 6 all reached; `dim H⁶_prim = 265640915401`; MMRV's set `Q` | `run` (asserts A–G) | `scripts/numerics/fermat_sixfold_44.py` | `[script]` |
 | **The discriminant of a Weil sixfold**: rational solutions clear to integral ones; **a prime `p ≡ 3 mod 4` is not a sum of two rational squares** (descent through `ZMod p`); split for `ℚ(i)` ⇔ `−det h` is a sum of two rational squares; **stage 5(a)'s sixfold (`det −1`) and `w = (2,1,…,1)` (`det −2`) are split, `w = (1,1,3,1,1,1)` (`det −3`) is not**; **`2` is not a norm from `ℚ(√−3)`**; `det(P* H P) = N(det P) · det H` | `exists_int_of_rat`, `int_sum_two_sq_eq_prime_mul_sq`, `not_sum_two_rat_sq_of_prime`, `IsSplitSixfold`, `isSplitSixfold_one`, `isSplitSixfold_two`, `not_isSplitSixfold_of_prime`, `not_isSplitSixfold_three`, `det_weilOne`, `det_weilTwo`, `det_weilThree`, `weilSixfold_split_nonsplit`, `int_sq_add_three_sq_eq_two_mul_sq`, `not_norm_sqrtNegThree_two`, `det_conjTranspose_mul_mul` | `tau-track/TauTrack/S47/Discriminant.lean` | `[Lean]` |
@@ -105,6 +107,16 @@ have to supply.
     - An integral cycle class map: `Λ^*Λ` over `ℤ`, with the classes of curves as lattice vectors.
     - A source of curves.
     - The obstruction itself lives at the boundary (S46 stage 7(a), `M(K₅)`).
+  - *Stage 8(c) adds.*
+    - Lean (`IntegralWall.lean`): divided powers `e_a e_b = C(a+b, a) e_{a+b}` over any commutative ring, so over `ℤ`;
+      `curve_closure`: an additive subgroup closed under the Pontryagin product that contains `m·γ` and `c!·e_k`
+      contains `gcd(c!, m^k k!)·e_k`; the gcds for Jacobians (`g ≤ 3`) and Pryms (`g = 4, 5`).
+    - Script (`integral_wall.py`): the integral Hodge lattice of a very general ppav is `ℤθ^c/c!`; our ring
+      (`θ`, the subtori `0` and `A`, both products) reaches exactly `c!·ℤθ^c/c!`; on `E_i⁴` the 16 curves reach every
+      integral Hodge class in every degree. With the sources: the index is 1 for `g ≤ 3`, exactly 2 for `g = 4, 5` and
+      for `c = 2` in every `g ≥ 4` (the lower bound claimed).
+    - Still not reached: primitivity of `θ^c/c!` in Lean (it needs a basis of `Λ^{2c}ℤ^{2g}`); the lower bound (a
+      degeneration argument we cannot express); for `g ≥ 6` no upper bound below `c!` in our sources.
 - **L3. The exceptional classes** (stage 5(a)).
   - *What we express.*
     - Lean: subtorus classes (`abCycles`) and the divisor algebra (`divisorAlg`), both inside the Hodge classes.
@@ -272,6 +284,13 @@ Possible novel constructions or links noticed along the way, `[speculation]`, wi
   - Question: can a cycle be built on the split family over the quadratic extension and descended, with the `√3`
     absorbed by its Galois conjugate? We have no mechanism. Recorded because the obstruction is this concrete in our
     coordinates.
+- **Two thresholds** (stage 8(c)) `[speculation]`.
+  - The closure of `θ` and `m·γ` under both products reaches index `m` in every codimension iff `g ≤ 2m + 1`
+    (`[script]`, `[Lean]` for the gcds): `g ≤ 3` for Jacobians (`m = 1`), `g ≤ 5` for Pryms (`m = 2`).
+  - The families fill `A_g` at the same thresholds: `3g − 3 ≥ g(g + 1)/2` iff `g ∈ {2, 3}`, and `3g ≥ g(g + 1)/2` iff
+    `g ≤ 5` (`[script]`).
+  - The first is the arithmetic of factorials (`min(c, g − c) ≤ m`); the second is a dimension count. We know of no
+    reason for them to agree twice, and two cases are too few to call it a pattern.
 
 ## Stage 0(a): library scan (26 Nov 2026)
 
@@ -983,6 +1002,113 @@ Sixfolds not of Weil type, and Mumford's `X²`, are not surveyed further (ledger
   the Hodge characters.
 - *The split.* The open character is a join `ε ∗ ξ₄₄`. The `ε` factor is the trivially reached block; the wall is
   entirely in the indecomposable factor.
+
+## Stage 8(c): the integral wall (26 Nov 2026)
+
+**Definitions.**
+- Work in homology: `H_{2d}(A, ℤ) = Λ^{2d}H₁` with `H₁ = ℤ^{2g}`, basis `e₁, …, e_g, f₁, …, f_g`. The **Pontryagin
+  product** (push-forward along the group law `A × A → A`) is the wedge product of `Λ^*H₁`. A `k`-dimensional subtorus
+  spanned by lattice vectors `u₁, …, u_{2k}` has class `u₁ ∧ ⋯ ∧ u_{2k}` (stage 3(a)).
+- `ν_k = e_k ∧ f_k`, and `γ = ∑_k ν_k`, the **minimal class**: Poincaré dual to `θ^{g−1}/(g−1)!`. The classes `ν_k`
+  commute and square to zero, so `γ^d = d!·e_d(ν)` (stage 3(b)). `e_d(ν)` is the **divided power** `γ^{[d]} = γ^d/d!`,
+  Poincaré dual to `θ^{g−d}/(g−d)!`.
+- An **integral Hodge class** is a lattice vector of `Λ^{2d}H₁` that is a Hodge class. The **integral Hodge
+  conjecture** asks that every one be the class of an algebraic cycle with `ℤ`-coefficients.
+- For a very general ppav, write the algebraic classes of codimension `c` as `n_c·ℤθ^c/c!` (they lie in the rank-1
+  lattice of result A3). The **index** `n_c` measures the wall: `n_c = 1` is the integral Hodge conjecture in
+  codimension `c`.
+- The **closure** of a set of algebraic classes: the subgroup they generate under both products. Intersection:
+  `θ^a/a! · θ^b/b! = C(a+b, a)·θ^{a+b}/(a+b)!`. Pontryagin: codimensions `a, b ↦ a + b − g`, with coefficient
+  `C(2g − a − b, g − a)` (the dimensions add, result B1). Both products of algebraic cycles are algebraic.
+
+**Result A** (`[script]`, `scripts/numerics/integral_wall.py`, exact, standard library, 0.3 s).
+1. **`E_i⁴`: everything, in every degree** (S43 stage 5 extended from `H₂, H₄` to `H₆, H₈`). The 16 curves (the four
+   curves of `E_i × E_i` on each pair of factors: 4 axes, 6 diagonals, 6 graphs of `i`) and their Pontryagin products
+   span the integral Hodge lattice of `Λ^{2d}ℤ⁸` for `d = 1, 2, 3, 4`. The ranks are 16, 36, 16, 1 (the rational
+   Hodge dimensions), and every elementary divisor is 1.
+2. **A generic product** `E₁ × E₂ × E₃ × E₄` (no CM, pairwise non-isogenous; Hodge group `SL₂⁴`, Imai 1976,
+   `[source, S]`). The `sl₂⁴`-invariants of `Λ^{2d}ℚ⁸` have dimension `C(4, d)` and are spanned by the coordinate
+   subtori `∏_{k∈T} ν_k`. These are distinct basis monomials with coefficient `±1`, so their span is saturated.
+3. **The very general ppav** (Hodge group `Sp_{2g}`, `[memory]`).
+   - For `g = 2, 3, 4` the `sp_{2g}`-invariants of `Λ^{2d}ℚ^{2g}` are `ℚγ^d` in every degree.
+   - For `g ≤ 8` every coefficient of `γ^d` is `±d!` on `C(g, d)` monomials. So `γ^d/d!` is a primitive lattice vector,
+     and **the integral Hodge lattice in each degree is `ℤγ^d/d!`**: the divided power.
+   - A simple `A` has no subtori but `0` and `A`.
+4. **The closure**, iterated to a fixed point from three inputs:
+   - from `θ` and the subtori `0`, `A`: **`n_c = c!` exactly**, for `g = 2, …, 9`; the products add nothing;
+   - adding the curve class `γ` (a Jacobian: the Abel–Jacobi curve `W₁`): **every `n_c = 1` iff `g ≤ 3`**; at `g = 4`
+     the closure stops at `n₂ = 2`;
+   - adding `2γ` (a Prym, below): **every `n_c ≤ 2` iff `g ≤ 5`**; at `g = 6` it stops at `(n₂, …, n₅) = (2, 6, 8, 2)`.
+   - Both thresholds are arithmetic, checked to `g = 12`: the closure from `m·γ` (`m = 1, 2`) reaches `n_c ∣ m` for all
+     `c` iff `min(c, g − c) ≤ m` for all `c`, i.e. iff `g ≤ 2m + 1`.
+5. **Dimension counts.** `dim M_g = 3g − 3` (`g ≥ 2`), `dim R_{g+1} = 3g` (double covers of curves of genus `g + 1`,
+   whose Pryms have dimension `g`), `dim A_g = g(g + 1)/2`. Jacobians can fill `A_g` only for `g ≤ 3`, Pryms only for
+   `g ≤ 5`. At `g = 4` the Jacobian locus is a divisor, the zero locus of Schottky's `J` (stage 9).
+6. **The wall height on a very general ppav**, `2 ≤ c ≤ g − 1`.
+   - Upper bound: 1 for `g ≤ 3` (every ppav is a Jacobian or a product of Jacobians, `[memory]`; Poincaré's formula
+     `[source, S]`); 2 for `g = 4, 5`: the very general ppav is a Prym (the Prym map is dominant, `[memory]`), on Pryms
+     `2γ_θ` is algebraic (Beckmann–de Gaay Fortman, Thm 1.2, `[source, P]`), then 4 above; `c!` for `g ≥ 6` (our
+     sources give nothing better).
+   - Lower bound: **claimed** even for `g ≥ 4` (Engel–de Gaay Fortman–Schreieder, arXiv:2507.15704, Thm 1.1,
+     unrefereed).
+   - Settled with the claim: **`n_c = 2` for `g = 4, 5`, every `2 ≤ c ≤ g − 1`**; `n₂ = 2` for every `g ≥ 4`
+     (`θ² = 2·θ²/2!`); `n₃ ∈ {2, 6}` for `g ≥ 6`.
+
+**Result B** (`[Lean]`, `tau-track/TauTrack/S47/IntegralWall.lean`; axioms `propext`, `Classical.choice`,
+`Quot.sound`).
+1. `esymmF_mul_esymmF`: **divided powers.** For commuting `x_i` with `x_i² = 0` in any commutative ring,
+   `e_a(x)·e_b(x) = C(a+b, a)·e_{a+b}(x)`. It holds over `ℤ`, so `γ^{[a]}γ^{[b]} = C(a+b, a)γ^{[a+b]}` integrally, and
+   `γ^{[d]}` is an honest integral class, not a fraction. Induction on the index set with Pascal's rule.
+   `esymmClass_mul` is the same identity for the axis classes of `E_i^g` (stage 3(b)).
+2. `natCast_mul_sum_pow`: `(m·γ)^k = m^k k!·e_k`.
+3. `gcd_mul_mem` (Bézout in an additive subgroup) and `curve_closure`: **if `S` is an additive subgroup closed under
+   the Pontryagin product with `m·γ ∈ S` and `c!·e_k ∈ S` (the dual of `θ^c`, `c = g − k`), then
+   `gcd(c!, m^k k!)·e_k ∈ S`.**
+4. The arithmetic, by `decide`: `gcd_jacobian` (`m = 1`, `g ≤ 3`: the gcd is 1 for every `k`); `gcd_jacobian_four`
+   (`g = 4`, `k = 2`: 2); `gcd_prym` (`m = 2`, `g = 4, 5`, `1 ≤ k ≤ g − 2`: 2); `gcd_prym_six` (`g = 6`, `k = 3`: 6).
+
+**What it means.**
+1. **Where the cross terms are, everything is integral.** On `E_i⁴` our cycle algebra (subtori and products) gives
+   every integral Hodge class in every degree. On a generic product of elliptic curves the coordinate subtori do.
+2. **On a very general ppav the wall is purely integral.** Rationally `θ` gives every Hodge class (L1). Integrally
+   the Hodge lattice is `ℤθ^c/c!`, and the question is the index `n_c`. Our ring reaches `c!`; the divided power
+   `θ^c/c!` is what products cannot produce.
+3. **Jacobians and Pryms are how the index comes down.** The curve `W₁` of a Jacobian brings it to 1 by products alone
+   only for `g ≤ 3`; `2γ` on a Prym brings it to 2 for `g ≤ 5`. Both thresholds are where the family fills `A_g`
+   (lead "Two thresholds").
+4. **The upper half of a claimed theorem, from published inputs.** For `g = 4, 5` Engel–de Gaay Fortman–Schreieder
+   claim the algebraic classes in codimension `2 ≤ c ≤ g − 1` are exactly `2ℤθ^c/c!` (Cor. 1.2, unrefereed). The
+   closure derives the inclusion `2ℤθ^c/c! ⊆ algebraic` from Beckmann–de Gaay Fortman Thm 1.2 and the dominance of the
+   Prym map. This is a reading of their result in our terms, not a new one.
+5. **At `g = 6` the arithmetic stops at the prime 3.** Even granting `2γ`, the closure leaves `n₃ ∣ 6` and `n₄ ∣ 8`:
+   `gcd(3!, 2³·3!) = 6`. A cycle of dimension 3 or codimension 3 not built from `θ` and curves would be needed.
+
+**Worked example** (`g = 5`, a very general ppav, so a Prym).
+- `2γ` is algebraic (Beckmann–de Gaay Fortman). Its Pontryagin square is `(2γ)² = 4γ² = 4·2!·e₂ = 8e₂`.
+- `θ³` is algebraic (three translates of `Θ` meet). Its dual is `3!·e₂ = 6e₂`.
+- `8e₂ − 6e₂ = 2e₂`: **twice the surface class `e₂ = θ³/3!` is algebraic.** In coordinates, `e₂` has `C(5, 2) = 10`
+  monomials, each with coefficient `±1`; `γ²` has the same 10 with coefficient `±2`.
+- The claim is that `e₂` itself is not algebraic, so `n₃ = 2` exactly.
+- On `E_i⁴`, by contrast, `γ = ν₁ + ν₂ + ν₃ + ν₄` and `γ³/3! = e₃(ν)` is the sum of the four coordinate threefolds,
+  the theta divisor: effective.
+
+**Physical reading** (analogy; `docs/PHYSICS-LINKS.md` A11).
+- Integral Hodge classes are like the fluxes allowed by Dirac quantisation; algebraic classes are like the charges
+  actually carried by branes. In string theory the two lattices differ: brane charges live in K-theory, and not every
+  integral cohomology class lifts (Minasian–Moore, Witten, Diaconescu–Moore–Witten, `[memory]`). Witten's M-theory flux
+  quantisation shifts the allowed lattice by a half-integral class (`[memory]`).
+- On a very general ppav of dimension 4 or 5 the realised sublattice has index exactly 2 (claimed): a `ℤ/2`
+  discrepancy between allowed and realised charge, as in those examples.
+
+**Motif, four curves, the split.**
+- *Motif.* "Up to 3 / at 4" exactly: every ppav of dimension `≤ 3` has `n_c = 1`; at 4 the index is claimed to become
+  2. The curve `W₁` alone generates everything iff `g ≤ 3`; the Jacobian locus fills `A_g` iff `g ≤ 3` and is the
+  divisor `J = 0` at `g = 4`.
+- *Four curves.* On `E_i⁴` the four curves, placed on each pair of factors, and their products reach every integral
+  Hodge class in every degree.
+- *The split.* The divided power `θ^c/c!` is effective when `θ` splits into blocks: on a product, `θ^c/c! = e_c(ν)` is
+  a sum of products of block classes. On a very general ppav `θ` has no blocks and no cross terms (`End = ℤ`), and the
+  claimed wall appears.
 
 ## Stage 2: Hodge classes on a complex torus in every dimension (26 Nov 2026)
 

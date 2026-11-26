@@ -86,6 +86,19 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S47 stage 8(c): the integral wall (26 Nov 2026, `scripts/numerics/integral_wall.py`)
+
+Standard library, exact, built on S43's `shioda_inose.py` and stage 5(a)'s `lefschetz_hodge.py`, 0.3 seconds,
+asserting. Record: `docs/S47-PROGRESS.md`, stage 8(c).
+- `E_i⁴`: the 16 curves and their Pontryagin products span the integral Hodge lattice of `Λ^{2d}ℤ⁸`, `d = 1..4`:
+  ranks 16, 36, 16, 1, all elementary divisors 1.
+- Generic `E₁ × ⋯ × E₄`: `sl₂⁴`-invariants of dimension `C(4, d)`, spanned by coordinate subtori, saturated.
+- Very general ppav: `sp_{2g}`-invariants `ℚγ^d` (`g ≤ 4`); coefficients of `γ^d` all `±d!` (`g ≤ 8`), so the integral
+  Hodge lattice is `ℤγ^d/d!`.
+- Closure under both products: from `θ`, index `c!` (`g ≤ 9`); from `γ`, all 1 iff `g ≤ 3`; from `2γ`, all `≤ 2` iff
+  `g ≤ 5`, and `(2, 6, 8, 2)` at `g = 6`; thresholds `g ≤ 2m + 1` checked to `g = 12`.
+- Dimension counts `3g − 3`, `3g`, `g(g + 1)/2`; the wall-height table for `g ≤ 8` (lower bound claimed).
+
 ## S47 stage 8(b): the Fermat sixfold `X^6_{44}` (26 Nov 2026, `scripts/numerics/fermat_sixfold_44.py`)
 
 Standard library, exact integers, built on S43's `fermat_hodge_characters.py`, 10 seconds, asserting.
