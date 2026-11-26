@@ -23,7 +23,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 |---|---|---|---|
 | 0(a) | Library scan (Mathlib, TauCeti pin and upstream, AxiomMath, open Mathlib PRs); this file | done 26 Nov 2026 | see git log |
 | 0(b) | Sources graded in `docs/S48-SOURCES.md` (Markman's two papers; van Geemen, Schoen, Milne; Zagier, Gross–Kohnen–Zagier; LMFDB); the plan regraded (17 items; two corrections: the range of `d` in the secant sheaf, and Schoen's method) | done 26 Nov 2026 | see git log |
-| 1 | A1: Heegner points on 11a1 as theorems. (a): **four points, exactly** (`D = −7, −8, −19, −43`): on the curve; trace `(16, −61)` every time; minus parts as rational points `(36, 484)`, `(−28, 968)`, `(1065/4, 33517/8)`, `(769209/16, 675794317/64)` on the twists `W_D`; a two-prime certificate of infinite order for each; reduction to the node at 11 (`scripts/numerics/heegner_twists_11a.py`). (b): Lean, on the curve. (c): Lean, infinite order | 1(a) done 26 Nov 2026; (b) next | see git log |
+| 1 | A1: Heegner points on 11a1 as theorems. (a): **four points, exactly** (`D = −7, −8, −19, −43`): on the curve; trace `(16, −61)` every time; minus parts as rational points `(36, 484)`, `(−28, 968)`, `(1065/4, 33517/8)`, `(769209/16, 675794317/64)` on the twists `W_D`; a two-prime certificate of infinite order for each; reduction to the node at 11 (`scripts/numerics/heegner_twists_11a.py`). (b): Lean: **the four points lie on `E`** over every commutative ring with the square root; `heegnerTwist D` is TauCeti's quadratic twist and equals `W_D`; **the twist map on points**; the minus parts on `E`; **the four rational points on the twists** (`S48/HeegnerPoints.lean`). (c): Lean, infinite order | 1(a), 1(b) done 26 Nov 2026; (c) next | see git log |
 | 2 | B1: the Abel–Jacobi curve class `γ` is Hodge for every `Z ∈ ℍ_g` | | |
 | 3 | D2, D1: the secant count; `Λ*H¹` as a Clifford module | | |
 | 4 | A3: Hecke correspondences on `E_i × E_i` | | |
@@ -42,7 +42,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | # | Result | Grade now | Target | Stage | Status |
 |---|---|---|---|---|---|
-| 1 | Four Heegner points on 11a1: on the curve, of infinite order | `[script]`, exact, with certificates (stage 1(a)) | `[Lean]` | 1 | 1(a) done; Lean next |
+| 1 | Four Heegner points on 11a1: on the curve, of infinite order | on the curve and on the twists: `[Lean]` (stage 1(b)); infinite order: `[script]` with certificates | `[Lean]` | 1 | 1(b) done; 1(c) next |
 | 2 | `γ` is Hodge on every principally polarised torus | `[Lean]` on `E_i^g` | `[Lean]`, all `Z` | 2 | |
 | 3 | The secant sheaf count `m = d + 1`, `k = 1` | `[hand]` | `[script]` | 3(a) | |
 | 4 | Hecke correspondences on `E_i × E_i` | `[hand]` | `[Lean]` | 4 | |
@@ -59,6 +59,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **Heegner points on 11a1, in Lean**: the four points on `E` over any commutative ring with the square root (`ω² = ω − 2` for `D = −7`), and in the orders `ℤ[ω]`, `ℤ[√−2]`, `ℤ[√−19]`, `ℤ[√−43]`; `heegnerTwist D := curve11a2.quadraticTwistOf 0 (−D)` equals `V² = U³ − 4DU² − 160D²U − 1264D³`; **the twist map `(x, y) ↦ (4Dx, 4Ds(2y + 1))` carries points of `E` to points of the twist** (`s² = D`); a point `(x, −1/2 + ts)` is on `E` when `Dt² = x³ − x² − 10x − 79/4`; the four minus parts on `E`; the twist map sends them to `(4Dx, 8D²t)`; **`(36, 484)`, `(−28, 968)`, `(1065/4, 33517/8)`, `(769209/16, 675794317/64)` lie on the twists** | `equation_heegner_neg7`, `…_neg8`, `…_neg19`, `…_neg43`, `heegnerTwist`, `heegnerTwist_eq`, `equation_heegnerTwist_iff`, `equation_heegnerTwist_of_equation`, `equation_minus`, `equation_minus_neg7`–`…_neg43`, `twistMap_minus`, `equation_twistPoint_neg7`–`…_neg43`, `twistPoint_eq`, `equation_heegner_neg7_order`–`…_neg43_order` | `tau-track/TauTrack/S48/HeegnerPoints.lean` | `[Lean]` |
 | **Four Heegner points on 11a1, exactly**: 11 splits for the Heegner numbers `2, 7, 19, 43` only; each `P_D` on `E` over `ℚ(√D)`; **trace `P + c(P) = (16, −61) = 2·(5, 5)`** for all four; minus part `Q = (x, −1/2 + t√D)`, `x, t ∈ ℚ`; **twist points `(U, V) = (4Dx, 8D²t)` on `W_D : V² = U³ − 4DU² − 160D²U − 1264D³`**: `(36, 484)`, `(−28, 968)`, `(1065/4, 33517/8)`, `(769209/16, 675794317/64)`; `nQ ≠ O` for `n ≤ 12`; **two-prime certificates** (twist: `(3, 5)`, `(3, 23)`, `(3, 5)`, `(3, 5)`; over `K` at split primes too); `11² ∣ V` and reduction to the node of `W_D` mod 11 | `run` (asserts A–H) | `scripts/numerics/heegner_twists_11a.py` | `[script]`, exact (standard library) |
 | **Heegner points on 11a1, probe**: periods of seven elements of `Γ₀(11)` in `ℤΩ + ℤω₂` (`Ω = 5L(f, 1)`); `z = Ω/5 ↦ (16, −61)`; `φ(τ_D)` for `D = −7, −8, −19` equals `((1 − √−7)/2, −2 − 2√−7)`, `(−3 + √−2, 3 + 3√−2)`, `(−7 + 2√−19, 37 + 2√−19)` to 60 digits; each on the curve exactly | asserts A–D | `scripts/numerics/heegner_points_11a.py` | `[script]` (mpmath; the on-curve check exact) |
 
@@ -258,3 +259,56 @@ The record is `docs/S48-SOURCES.md`; its §6 is the regrading table. In short:
 above are all the data Lean needs. The statement about `P_D` over `K` then needs the isomorphism `E ≅ W_D` over `K`,
 or the certificate at split primes of `K` (also computed: `(23, 25; 79, 9)`, `(3, 5; 59, 11)`, `(5, 5; 157, 11)`,
 `(13, 10; 97, 7)`).
+
+## Stage 1(b): the Heegner points and the twist points, in Lean (26 Nov 2026)
+
+**Objects.**
+- A **commutative ring** `R` containing a chosen square root: an element `s` with `s² = D`. For `D = −7` we use
+  instead `ω` with `ω² = ω − 2`, which is `(1 − √−7)/2`; this avoids dividing by 2, and `ℤ[ω]` is the full ring of
+  integers of `ℚ(√−7)`.
+- The **base change** `E_R` of `E` to `R`: the same equation, read in `R`. A pair `(x, y)` of elements of `R` *lies on*
+  `E_R` when it satisfies the equation (`Affine.Equation`).
+- The **quadratic orders** `QuadraticAlgebra ℤ a b` of Mathlib: the ring `ℤ[ω]` with `ω² = a + bω`.
+- `heegnerTwist D`: TauCeti's quadratic twist `curve11a2.quadraticTwistOf 0 (−D)`. Its parameters are the trace and
+  norm of a generator `θ` of the quadratic extension; here `θ = √D`, of trace 0 and norm `−D`.
+
+**Maps.**
+- A ring homomorphism `R → R′` carries points of `E_R` to points of `E_{R′}`. So one statement over an arbitrary ring
+  gives the point over `ℤ[ω]`, over `ℚ(√D)`, over `ℂ`, and modulo any prime where the square root exists.
+- **The twist map** `E_R → (W_D)_R`, `(x, y) ↦ (4Dx, 4Ds(2y + 1))`, defined when `s² = D`. Over `ℚ(√D)` it is the
+  isomorphism of the curve with its twist; over `ℚ` it does not exist, because `s` is not rational.
+
+**Result** `[Lean]`, `tau-track/TauTrack/S48/HeegnerPoints.lean` (standard axioms, no `sorry`).
+- `equation_heegner_neg7`, `…_neg8`, `…_neg19`, `…_neg43`: **the four Heegner points lie on `E`**, over every
+  commutative ring with the square root. Each proof is one identity: the equation's two sides differ by a multiple of
+  `s² − D`.
+- `equation_heegner_neg7_order`, …: the same points with coordinates in `ℤ[ω]`, `ℤ[√−2]`, `ℤ[√−19]`, `ℤ[√−43]`.
+- `heegnerTwist_eq`, `equation_heegnerTwist_iff`: **TauCeti's twist is our `W_D`**,
+  `V² = U³ − 4DU² − 160D²U − 1264D³`.
+- `equation_heegnerTwist_of_equation`: **the twist map carries points to points.**
+- `equation_minus`, `equation_minus_neg7`, …: the four minus parts lie on `E` (over any field of characteristic 0
+  with the square root); `twistMap_minus`: the twist map sends `(x, −1/2 + ts)` to the rational pair `(4Dx, 8D²t)`.
+- `equation_twistPoint_neg7`, …, `twistPoint_eq`: **`(36, 484)`, `(−28, 968)`, `(1065/4, 33517/8)`,
+  `(769209/16, 675794317/64)` lie on the twists**, and are those images.
+
+**Still `[script]`.**
+- **(HU) the Heegner uniformisation**: `P_D = φ(τ_D)`. Lean has no map from `ℂ/Λ_f` to `E(ℂ)`
+  (`heegner_points_11a.py`, 60 digits).
+- That the minus part is `P_D − c(P_D)` in the group law (`heegner_twists_11a.py`, exact). In Lean this needs the
+  group law over the field `ℚ(√D)`; the equations above do not use it.
+
+**Worked example** (`D = −8`, `s² = −2`). The point is `(x, y) = (−3 + s, 3 + 3s)`.
+- `y² + y = 9 + 18s + 9s² + 3 + 3s = 12 + 21s + 9s²`.
+- `x² = 9 − 6s + s²`, `x³ = −27 + 27s − 9s² + s³`, so
+  `x³ − x² − 10x − 20 = −26 + 23s − 10s² + s³`.
+- The difference is `38 − 2s + 19s² − s³ = (19 − s)(s² + 2)`, which is `0` because `s² = −2`. Lean's proof is the
+  line `linear_combination (19 − s) * hs`.
+
+**The tandem line.**
+- *Twin (Hodge).* S47's `subtorusClass_mem`: a class given by explicit coordinates, proved to lie where it should by
+  an identity. There the object was a Plücker vector and the condition was "Hodge"; here it is a point and the
+  condition is the curve's equation.
+- *Special point and transport.* Unchanged from 1(a); the transport itself (HU) is the part Lean cannot yet state.
+- *The split.* The twist map is the algebraic form of the split: it needs `√D`, so it mixes the two eigenspaces of
+  conjugation, and it turns the minus part into rational data.
+- *The landscape.* `heegnerTwist` is built on `curve11a2`, the curve of S35.

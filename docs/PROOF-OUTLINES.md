@@ -4168,3 +4168,22 @@ Script-level with a `[hand]` argument; the inputs are sources (Cohen 1975, Kohne
    `377395200·3/65 = 405·43008`. So `E₈^{(4)} = −11520·L_e − (405/691)J` and `691E₈^{(4)} ≡ −405J (mod 691)`.
 5. **Agreement with Siegel–Weil.** S46: `E₈^{(4)} = θ_{E₈⊕E₈} − w₂J`, `w₂ = 405/691`. Comparing with 4,
    `θ_{E₈⊕E₈} = −11520·L_e` on positive `T`; checked exactly at the six root Gram matrices.
+
+### S48 stage 1(b). Heegner points on 11a1 and the rational points on its twists (`tau-track/TauTrack/S48/HeegnerPoints.lean`, 26 Nov 2026)
+
+1. **On the curve.** TauCeti's `equation_curve11a2_iff` turns "lies on `E_R`" into `y² + y = x³ − x² − 10x − 20` in
+   any commutative ring `R`. For each point the difference of the two sides is an explicit multiple of the relation:
+   `(16 − ω)(ω² − ω + 2)`, `(19 − s)(s² + 2)`, `(92 − 8s)(s² + 19)`, `(−592 − 64s)(s² + 43)`. One
+   `linear_combination` each.
+2. **The orders.** In `QuadraticAlgebra ℤ a b`, `ω·ω = ⟨a, b⟩` (`omega_mul_omega_eq_mk`); `ext` and `simp` give the
+   relation, and 1 applies.
+3. **The twist.** `heegnerTwist D := curve11a2.quadraticTwistOf 0 (−D)`; TauCeti's coefficient lemmas give
+   `⟨0, −4D, 0, −160D², −1264D³⟩` (`1264 = 20·64 − 16`). The equation lemma follows as for `E`.
+4. **The twist map.** With `U = 4Dx`, `V = 4Ds(2y + 1)`:
+   `V² − (U³ − 4DU² − 160D²U − 1264D³) = 64D³·(E's equation) + 16D²(2y + 1)²·(s² − D)`.
+5. **Minus parts.** For `y = −1/2 + ts`: `y² + y − (x³ − x² − 10x − 20) = t²(s² − D) + (Dt² − (x³ − x² − 10x − 79/4))`,
+   and the last bracket is a rational identity checked by `norm_num`. The twist map gives `V = 8Dt·s² = 8D²t`.
+6. **Twist points.** Four rational identities, by `norm_num`.
+
+Not proved: (HU) `P_D = φ(τ_D)` `[S48 stage 1, script]`; `Q_D = P_D − c(P_D)` in the group law
+`[S48 stage 1, script]`; infinite order `[S48 stage 1(c), next]`.
