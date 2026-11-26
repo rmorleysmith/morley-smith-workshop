@@ -32,7 +32,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 6(d) | **Added 26 Nov 2026 on the owner's word** ("I think the extra lemma will be useful, let's include it"; asked in a fork: generalised complex geometry and the Siegel modular group). **The Weil classes of `X × X̂` are Hodge for every `Z ∈ ℍ_n`.** Lean, linear algebra. On `V = M* ⊕ M` the complex structure of `X × X̂` is `J` on `M` (`siegelJ Z`) and its inverse transpose on `M*`. Either form, or both: (i) `η` commutes with that complex structure exactly when `J` preserves `Θ` (the Riemann form condition, `isRiemannForm_siegelACS`; in matrices `MᵀJM = J`), so `η` is an endomorphism of the Hodge structure of `X × X̂`; (ii) `π = Σ ∂_j ∧ x_j` is fixed by `g` on `M` with its inverse transpose on `M*` for every invertible `g`, and `A`, `B` are fixed when `g` preserves `Θ`; so `A`, `B`, `π` lie in the Hodge subalgebra, and with them the real and imaginary parts of `(B − dA + √−d·π)ⁿ/n!`. It closes the item "of type `(n, n)`: not checked" of stage 6(a), and is the formal version of physics link A14 (that commuting is the generalised Kähler condition is `[memory]`). It may also be done as part of stage 13 | | |
 | 7 | B2 and the eta congruence mod 11. (a): Lean: **the `q`-expansion of `Δ` is the integer series `q∏(1 − qⁿ)²⁴`**, so `τ(n)` is its `n`-th coefficient; **`q∏(1 − qⁿ)²⁴ = q∏(1 − qⁿ)²(1 − q¹¹ⁿ)²` in `𝔽₁₁⟦q⟧`**; **`τ(n) ≡ a_n (mod 11)` for every `n`** (`S48/EtaCongruence.lean`); the numbers (`scripts/numerics/eta_congruence_11.py`). (b): Lean: **the function `u = (η(z)/η(11z))¹²`**: invariant under `Γ₀(11)`; no zero on the upper half-plane; **`u·q⁵ = ∏((1 − qⁿ)/(1 − q¹¹ⁿ))¹² → 1`** at `∞`; **`u(−1/(11z))·u(z) = 11⁶`**; read together: `div u = 5(0) − 5(∞)` (`S48/EtaQuotient.lean`); the numbers (`scripts/numerics/eta_quotient_11.py`) | done 26 Nov 2026 | see git log |
 | 8 | A2: Gross–Zagier and Gross–Kohnen–Zagier numerically. (a): **Gross–Zagier on the four Heegner points of 11a1**: `L(E, 1)·L′(E_D, 1)·√|D| = 4π²(f, f)·ĥ(R_D)` for `D = −7, −8, −19, −43`, to 25 digits; equivalently `L′(E/K, 1) = (8π²(f, f)/√|D|)·2ĥ(P_D)` and `L′(E_D, 1) = (5/2)·Ω_D·ĥ(R_D)`; canonical heights to 30 digits (`scripts/numerics/gross_zagier_11a.py`). (b): **Heegner points on 37a1 as multiples `b(d)·(0, 0)`**, for the 38 values `d ≤ 150`; Zagier's `b(67) = 6`, `b(83) = −1`, `b(148) = −3` recovered; **the Hecke relation of weight 3/2** in 15 cases; **`L′(E, 1)·L(E_{−d}, 1)·√d = 4·Area(ℂ/Λ_E)·b(d)²·ĥ(P₀)`** for the 20 fundamental `−d` prime to 37; `L′(E, 1) = 2ω₁ĥ(P₀)` (`scripts/numerics/heegner_37a.py`). The form `g` of weight 3/2 itself is not built (sheet CS4). (c), next | (a), (b) done 26 Nov 2026 | see git log |
-| 8(c) | **Added 26 Nov 2026 on the owner's word** ("Yes, add it. I think this will augment things"; asked in a fork: Ramanujan, secants and geodesics). **Geodesic periods on `X₀(11)`: the real-quadratic twin of stage 1.** For `D > 0` with 11 split, the closed geodesic of `Q = [11, b, c]`; its period `p(Q) = period of γ_Q ∈ Γ₀(11)`, an integer vector of `Λ_f`; the class sum `P_D`; **`P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)`**. A probe exists and passes for 13 discriminants (`scripts/numerics/geodesic_periods_11a.py`, untracked until this stage records it). To do: the entry (objects and maps first; tandem lines: Heegner point ↔ geodesic, `L′` ↔ `L`, extension ↔ period); grade the sources (Waldspurger, Popa 2006, Shintani, Kohnen; Duke–Imamoḡlu–Tóth 2011; Bruinier–Ono 2010; Lalín–Rodrigue–Rogers 2014, Berndt–Straub 2016: all `[memory]` now); `docs/NUMERICS.md`; then Lean: `period11 γ_Q` for `D = 5` (`γ = [[−2, −1], [11, 5]]`, period `Ω` by the probe) as an explicit lattice vector if S36's symbols reach it, else a construction sheet | (i) recorded 26 Nov 2026: the script is tracked, the law holds to `10⁻¹¹` on 13 discriminants, the sources are graded `[memory]` (entry "Stage 8(c)(i)"). (ii), next: one period in Lean | see git log |
+| 8(c) | **Added 26 Nov 2026 on the owner's word** ("Yes, add it. I think this will augment things"; asked in a fork: Ramanujan, secants and geodesics). **Geodesic periods on `X₀(11)`: the real-quadratic twin of stage 1.** For `D > 0` with 11 split, the closed geodesic of `Q = [11, b, c]`; its period `p(Q) = period of γ_Q ∈ Γ₀(11)`, an integer vector of `Λ_f`; the class sum `P_D`; **`P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)`**. A probe exists and passes for 13 discriminants (`scripts/numerics/geodesic_periods_11a.py`, untracked until this stage records it). To do: the entry (objects and maps first; tandem lines: Heegner point ↔ geodesic, `L′` ↔ `L`, extension ↔ period); grade the sources (Waldspurger, Popa 2006, Shintani, Kohnen; Duke–Imamoḡlu–Tóth 2011; Bruinier–Ono 2010; Lalín–Rodrigue–Rogers 2014, Berndt–Straub 2016: all `[memory]` now); `docs/NUMERICS.md`; then Lean: `period11 γ_Q` for `D = 5` (`γ = [[−2, −1], [11, 5]]`, period `Ω` by the probe) as an explicit lattice vector if S36's symbols reach it, else a construction sheet | (i) recorded 26 Nov 2026: the script is tracked, the law holds to `10⁻¹¹` on 13 discriminants, the sources are graded `[memory]` (entry "Stage 8(c)(i)"). (ii) done 26 Nov 2026: Lean: **the period of the geodesic of `D = 5` is `−5·I₀`** (in the normalisation `2πi∫`: `5L(f, 1) = Ω`); the four cusps `a/5`; **`g(χ)·L(f ⊗ χ, 1) = 25·L(f, 1)`** for the quadratic character mod 5; **the law `(2πi·period)² = L(f, 1)·g(χ)·L(f ⊗ χ, 1)`** (`S48/GeodesicFive.lean`) | see git log |
 | 9 | C2: the Tate parameter as an extension class | | |
 | 10 | B3: `X₀(23) ⊂ J₀(23)`, exact | | |
 | 11 | Integral classes in Lean | | |
@@ -56,13 +56,14 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 10 | BSD for 11a1, conditional | pieces `[Lean]` | `[Lean]`, conditional | 12 | |
 | 11 | `X₀(23) ⊂ J₀(23)`, exact | `[script]`, numerical | `[script]`, exact | 10 | |
 | 12 | Circle-invariants are the classes of type `(p, p)` | `[source, S]` | `[Lean]` | 13 | |
-| 13 | Geodesic periods on `X₀(11)`: `P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)` (added 26 Nov 2026 on the owner's word) | `[script]` probe, 13 discriminants; the theorem behind it `[memory]` | `[script]` recorded; `[Lean]` for one period | 8(c) | (i) recorded; (ii) next |
+| 13 | Geodesic periods on `X₀(11)`: `P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)` (added 26 Nov 2026 on the owner's word) | `[script]` probe, 13 discriminants; the theorem behind it `[memory]` | `[script]` recorded; `[Lean]` for one period | 8(c) | done: `[script]` on 13 discriminants; `[Lean]` for `D = 5`, including the law |
 | 14 | The Weil classes of `X × X̂` are Hodge for every `Z`: `η` commutes with the complex structure (added 26 Nov 2026 on the owner's word) | `[hand]` | `[Lean]` | 6(d) | |
 
 ## Components (filled as they are proved)
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **The closed geodesic of discriminant 5 on `X₀(11)`, in Lean**: `γ = (−2 −1; 11 5) ∈ Γ₀(11)`; it preserves `11x² + 7xy + y²`; its fixed points are the roots, `(22z + 7)² = 5`; `γ₀·γ₀⁻¹ = 1` with `γ₀⁻¹ = (2 −1; −11 6)`; **`period11 γ = −5·I₀`**, a vector of the period lattice; **`2πi·period11 γ = 5·L(f, 1)`**; `∫₀^{1/5} f = −5I₀`, `∫₀^{2/5} f = 10I₀ + w`, `∫₀^{3/5} f = 5I₀ − w`, `∫₀^{4/5} f = −5I₀`; a character mod 5 with `ψ(2) = −1` is non-trivial and primitive; **`Σ_a ψ(a)∫₀^{a/5} f = −25·I₀`**; **`g(ψ)·L(f ⊗ ψ⁻¹, 1) = 2πi·(−25I₀) = 25·L(f, 1)`**; **`(2πi·period11 γ)² = L(f, 1)·g(ψ)·L(f ⊗ ψ⁻¹, 1)`** | `geodesicFive`, `geodesicFive_mem`, `geodesicFive_form`, `geodesicFive_fixed`, `geodesicFive_roots`, `gamma0ElevenInv`, `gamma0Eleven_mul_inv`, `period11_geodesicFive`, `period11_geodesicFive_mem`, `two_pi_I_mul_period11_geodesicFive`, `cuspIntegral_zero_one_fifth`, `cuspIntegral_zero_one_half`, `cuspIntegral_zero_two_fifths`, `cuspIntegral_zero_three_fifths`, `cuspIntegral_zero_four_fifths`, `ne_one_of_apply_two`, `isPrimitive_five_of_ne_one`, `sum_cuspIntegral_five`, `gaussSum_mul_twistL_five`, `gaussSum_mul_twistL_five_eq_L`, `geodesicFive_law` | `tau-track/TauTrack/S48/GeodesicFive.lean` | `[Lean]` (uses S36: `period11`, `x_values`, `sym_eq_of_dvd_sub`, `gaussSum_mul_twistL_eq`, `five_mul_cuspIntegral`) |
 | **Geodesic periods on `X₀(11)`** (written in a fork, recorded in stage 8(c)(i)): for 13 fundamental `D > 0` with 11 split and class number 1: `p(Q) = mΩ + nω₂` with integers `m, n`; unit of norm `−1`: `p(Q)` real; norm `+1`: `p(Q′) = conj p(Q)`; **`P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)`**, that is `L(E_D, 1)√D/Ω = 5(P_D/Ω)²`; `P_D/Ω = 1, 1, 1, 2, −2, 3, 1, −1, 2, −2, 2, 2, 1` for `D = 5, 12, 37, 53, 56, 69, 92, 93, 133, 141, 152, 188, 213`; also `Σ sech(πn) = θ(e^{−π})² = √2ϖ/π`, and the secant Dirichlet series at `√2`, `√6` | asserts A–C | `scripts/numerics/geodesic_periods_11a.py` | `[script]` (mpmath, 30 digits; the law to `10⁻¹¹`; B to `10⁻⁴`) |
 | **Heegner points on 37a1**: `a_n` from point counts; `Λ_E = ℤω₁ + ℤω₂` by the AGM, and the periods of `f` generate it; for `d ≤ 150` (38 values): `Σ_j φ(τ_j) = u·b_prim(d)·P₀`, the same for `±β`; **`b(d) = Σ_{c² | d} b_prim(d/c²)`, halved when `37 | d`**; `b(67) = 6`, `b(83) = −1`, `b(148) = −3`; **`b(p²n) = (a_p − χ_{−n}(p))b(n) − p·b(n/p²)`** (`p = 2, 3`, 15 cases); `ĥ(P₀) = 0.0511114082399688…`; **`L′(E, 1) = 2ω₁ĥ(P₀)`**; **`L′(E, 1)L(E_{−d}, 1)√d = 4ω₁|ω₂|b(d)²ĥ(P₀)`** for 20 fundamental `−d` (and `L(E_{−d}, 1) = 0` when `b(d) = 0`: `d = 95, 104, 107, 139`) | asserts A–F | `scripts/numerics/heegner_37a.py` | `[script]` (mpmath, 34 digits; points to `10⁻¹⁸`, `L`-identities to `10⁻¹⁵`) |
 | **Gross–Zagier on 11a1, four points**: `(f, f) = Ω·Im ω₂/(4π²) = 0.0469001478734951878…`; `L(f, 1) = Ω/5`; `L′(f_D, 1)` by the series with `E₁`; **canonical heights** `ĥ(R_D) = 0.44454458856795…, 0.73207637260037…, 4.49027006690892…, 10.6815146375672…` (checked: `ĥ(2R) = 4ĥ(R)` to `10⁻²⁸`; against exact doubling); **`L(f, 1)·L′(f_D, 1)·√|D| = 4π²(f, f)·ĥ(R_D)`** and **`L′(f_D, 1) = (5/2)·Ω_D·ĥ(R_D)`** for the four `D` | asserts A–D | `scripts/numerics/gross_zagier_11a.py` | `[script]` (mpmath, 45 digits; identities to `10⁻²⁵` relative) |
@@ -104,6 +105,13 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
   period matrix, and that `W_{g−d}` has class `γ^d/d!`, are inputs (`PoincareFormula`; still `[memory]`, no source read).
   Lean has no curve of genus `g` with a map to its Jacobian torus. The equivalence "fixed by the circle ⟺ killed by
   the derivation `J_*`" used in the script is `[hand]`.
+
+- **Stage 8(c)(ii): what the Lean statement leaves out.**
+  - The value `g(χ) = √5`. Mathlib has `|g(χ)| = √5`; the sign (Gauss) is not used, so the law is stated with `g(χ)`.
+  - That `ψ⁻¹ = ψ` for the quadratic character; the statement keeps `ψ⁻¹`.
+  - The geometry: that the semicircle between the roots of `Q` closes up to a geodesic of length
+    `2·log((3 + √5)/2)` on `X₀(11)`. Lean has the matrix, its fixed points and its period.
+  - The other twelve discriminants, and the theorem for all `D` (Waldspurger, Popa): `[script]` and `[memory]`.
 
 - **Stage 8(c)(i): what is behind the law.** `P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)` is `[script]` on 13 discriminants. The
   theorem (Waldspurger; Popa for real quadratic fields) is `[memory]`; no source was read. The reading of
@@ -1499,3 +1507,70 @@ the same Laplacian.
 - *Four curves, Heegner points, the split.* For a unit of norm `+1` the two geodesics have conjugate periods. Their
   sum is real, as the trace of a Heegner point was rational; their difference is a multiple of `Im ω₂`.
 - *The landscape.* `θ²`, the generating series of `r₂` in stage 4, is `Σ sech`: Ramanujan's side of the fork's question.
+
+## Stage 8(c)(ii): the geodesic of discriminant 5 in Lean, with the law (26 Nov 2026)
+
+**Search first.** Everything is in S36 (`TauTrack/Manin/`):
+- `Level11.lean`: `period11 γ = ∫_{i∞}^{γ(i∞)} f`, a homomorphism on `Γ₀(11)` (`period11_mul`); `γ₀ = (6 1; 11 2)` with
+  `period11 γ₀ = 5·I₀` (`five_mul_cuspIntegral`); `I₀ = L(f, 1)/(−2πi)` (`cuspIntegral_zero_infty_eq_L`).
+- `Level11Order.lean`: the Manin symbols `x j` and their table `x_values`; `sym_eq_of_dvd_sub` (the symbol of a matrix
+  from its bottom row).
+- `Level11Twist.lean`: the Birch–Manin formula `gaussSum_mul_twistL_eq`; `Level11TwistThree.lean`: the twist by the
+  character mod 3, the template followed here.
+- Not in Mathlib or TauCeti: closed geodesics on modular curves, cycle integrals.
+
+**Objects.**
+- `f = η(z)²η(11z)²`, and `I₀ = ∫₀^{i∞} f(z) dz`. `L(f, 1) = −2πi·I₀`. `w = x 3`, the second generator of the period lattice.
+- `Q = [11, 7, 1]`, the form `11x² + 7xy + y²` of discriminant 5, and its automorph `γ = (−2 −1; 11 5) ∈ Γ₀(11)`.
+- The cusps `a/5`, `a = 1, …, 4`.
+- `χ`: the quadratic character modulo 5 (`χ(1) = χ(4) = 1`, `χ(2) = χ(3) = −1`); in Lean, any character `ψ` mod 5 with
+  `ψ(2) = −1`. Its **Gauss sum** `g(χ) = Σ_a χ(a)e^{2πia/5}`; `|g(χ)| = √5`.
+- The twist `f ⊗ χ = Σ χ(n)a_n qⁿ` and `L(f ⊗ χ, 1)` (`twistL`; it is the `L`-function of the curve `E₅`).
+
+**Maps.**
+- `period11 : Γ₀(11) → ℂ`, the period map of stage 5(a), in the normalisation without `2πi`.
+- A **Manin symbol**: the integral of `f` along the geodesic from `M·0` to `M·∞` for `M ∈ SL(2, ℤ)`. It depends only on
+  the bottom row of `M` modulo 11, and there are twelve values `x 0, …, x 10, x ∞`.
+- Birch–Manin: `g(χ)·L(f ⊗ χ, 1) = 2πi·Σ_a χ(a)·∫₀^{a/5} f`.
+
+**Result** `[Lean]`, `tau-track/TauTrack/S48/GeodesicFive.lean` (standard axioms, no `sorry`).
+- `geodesicFive_form`, `geodesicFive_fixed`, `geodesicFive_roots`: `γ` preserves `Q`; its fixed points are the roots of
+  `Q`, the numbers with `(22z + 7)² = 5`.
+- `period11_geodesicFive`: **the period of `f` along `γ` is `−5·I₀`.**
+- `two_pi_I_mul_period11_geodesicFive`: **`2πi·period = 5·L(f, 1)`**, which is the real period `Ω`.
+- `cuspIntegral_zero_one_fifth` and three more: `∫₀^{a/5} f = −5I₀, 10I₀ + w, 5I₀ − w, −5I₀` for `a = 1, 2, 3, 4`.
+- `gaussSum_mul_twistL_five_eq_L`: **`g(χ)·L(f ⊗ χ, 1) = 25·L(f, 1)`.**
+- `geodesicFive_law`: **`(2πi·period)² = L(f, 1)·g(χ)·L(f ⊗ χ, 1)`.** With `g(χ) = √5` this is the law
+  `P₅² = √5·L(f, 1)·L(f ⊗ χ₅, 1)` that the script tests.
+
+**Proof.**
+- The period. `γ(∞) = −2/11`, and `γ₀⁻¹ = (2 −1; −11 6)` has the same cusp. So `period11 γ = period11 γ₀⁻¹ = −period11 γ₀
+  = −5I₀`.
+- The four cusps, by paths through cusps joined by matrices of `SL(2, ℤ)`:
+  `0 → 1/5`; `0 → 1/2 → 2/5`; `0 → 1/2 → 3/5`; `0 → 1 → 4/5`. Each step is a Manin symbol, read from `x_values`.
+- The sum: `(−5I₀) − (10I₀ + w) − (5I₀ − w) + (−5I₀) = −25I₀`. The complex period `w` cancels.
+- The law: `(5L)² = L·25L`.
+
+**Worked example** (numbers `[script]`, `geodesic_periods_11a.py`, `gross_zagier_11a.py`). `L(f, 1) = 0.25384186…`,
+`Ω = 5L(f, 1) = 1.26920930…`. The period of the geodesic is `Ω`. `g(χ)·L(f ⊗ χ, 1) = 25·L(f, 1) = 6.34604652…`, so
+`L(E₅, 1) = 6.34604652…/√5 = 2.83803828…`, and `L(E₅, 1)·√5/Ω = 5`, the first column of the table of stage 8(c)(i).
+
+**What it means.**
+1. One case of the law of stage 8(c)(i) is a theorem in Lean, with no numerical input.
+2. The proof shows why the square appears at `D = 5`: the geodesic's period is `5L(f, 1)`, and the twisted value is
+   `25L(f, 1)/g(χ)`. Both come from the same lattice vector `5I₀`.
+3. The method is finite for each `D`: a matrix, a few Manin symbols, one sum. It does not give the law for all `D`.
+
+**Physical reading.** As in stage 8(c)(i).
+
+**The tandem line.**
+- *Twin.* Stage 1(b, c) put the Heegner points of four imaginary fields into Lean. This puts the geodesic of one
+  real field there, with its `L`-value. On the Hodge side the twin is stage 2: a class given explicitly and its
+  pairing computed.
+- *Special point and transport.* The cusp `−2/11`, shared by `γ` and `γ₀⁻¹`: the period of a closed geodesic is a sum
+  of integrals between cusps (a modular symbol).
+- *Four curves, Heegner points, the split.* The real loop `5I₀` carries everything here; the complex period `w`
+  cancels in the sum over `a`. An even character sees the real part of the lattice (S35(i) said the same for odd
+  characters and the other part).
+- *The landscape.* The 5 of the level-11 form again: `period11 γ₀ = 5I₀` was Manin's relation at `p = 2`,
+  `1 + 2 − a₂ = 5`.

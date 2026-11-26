@@ -26,6 +26,9 @@ C. For D = 5, 12, 37, 53, 56, 69, 92, 93, 133, 141, 152, 188, 213:
      with L(f x chi_D, 1) = 2 sum a_n chi_D(n)/n exp(-2 pi n / (D sqrt 11)) (root number +1).
    P_D / Omega = 1, 1, 1, 2, -2, 3, 1, -1, 2, -2, 2, 2, 1.
 
+D. For D = 5: L(f x chi_5, 1) = 2.838038282044296 and sqrt(5) L(f x chi_5, 1) = 25 L(f, 1) = 6.346046521397767
+   (to 1e-25); this case is a theorem in Lean (TauTrack/S48/GeodesicFive.lean: geodesicFive_law).
+
 Not asserted: the theorem behind C (Waldspurger; Popa 2006, [memory]); the reading of 5 (P_D/Omega)^2 through the
 Birch and Swinnerton-Dyer formula for the twist of 11a1 by D. Record: docs/S48-PROGRESS.md, stage 8(c).
 """
@@ -132,4 +135,9 @@ for D, (t, u), unit_norm in CASES:
     print("C. D = %3d, Q = [11, %d, %d]: p(Q) = %d Omega + %d omega2; P_D = %d Omega; "
           "L(f x chi_D, 1) sqrt(D) / Omega = %s = 5 * (%d)^2" % (D, b, c, m, n, Ptot, nstr(S, 10), Ptot))
 assert found == EXPECT
+# D = 5, the case proved in Lean (TauTrack/S48/GeodesicFive.lean): sqrt(5) L(f x chi_5, 1) = 25 L(f, 1)
+L5 = Ltw(5)
+assert abs(L5 - mpf("2.838038282044296")) < mpf(10) ** -14 and abs(5 * Om - mpf("6.346046521397767")) < mpf(10) ** -14
+assert abs(sqrt(5) * L5 - 25 * (Om / 5)) < mpf(10) ** -25
+print("D = 5: L(f x chi_5, 1) = %s; sqrt(5) L(f x chi_5, 1) = 25 L(f, 1) = %s" % (nstr(L5, 16), nstr(5 * Om, 16)))
 print("\nall assertions passed")

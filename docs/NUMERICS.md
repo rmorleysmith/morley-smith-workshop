@@ -96,6 +96,8 @@ mpmath, 30 digits, 2 seconds, asserting. Written in a fork; recorded in stage 8(
 - For `D = 5, 12, 37, 53, 56, 69, 92, 93, 133, 141, 152, 188, 213`: `p(Q) ∈ ℤΩ + ℤω₂` (to `10⁻¹⁰`);
   `P_D/Ω = 1, 1, 1, 2, −2, 3, 1, −1, 2, −2, 2, 2, 1`; `L(f ⊗ χ_D, 1)√D/Ω = 5(P_D/Ω)²` to `10⁻¹¹` (observed errors
   below `1.1 × 10⁻¹²`, below `10⁻²⁸` for `D ≤ 93`).
+- `D = 5`: `L(f ⊗ χ₅, 1) = 2.838038282044296`; `√5·L(f ⊗ χ₅, 1) = 25·L(f, 1) = 6.346046521397767` (to `10⁻²⁵`); proved in
+  Lean (`geodesicFive_law`).
 
 ## S48 stage 8(b): Heegner points on 37a1 (26 Nov 2026, `scripts/numerics/heegner_37a.py`)
 

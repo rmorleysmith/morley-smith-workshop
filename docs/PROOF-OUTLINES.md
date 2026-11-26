@@ -4331,3 +4331,17 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
 4. **Fricke.** `η²(−1/w) = −iw·η²(w)` (`etaSq_S_smul`), applied at `w` and at `w/11`; `11·(−1/w) = −1/(w/11)`. The
    factors `−iw` and `−iw/11` leave `11`, to the 6th power.
 
+### S48 stage 8(c)(ii). The geodesic of discriminant 5 and the law (`tau-track/TauTrack/S48/GeodesicFive.lean`, 26 Nov 2026)
+
+1. **Algebra of `γ = (−2 −1; 11 5)`.** `ring` for the form; the fixed-point equation is `−2z − 1 = z(11z + 5)`; and
+   `(22z + 7)² − 5 = 44(11z² + 7z + 1)`.
+2. **The period.** `period11 γ` is by definition the integral from `∞` to `γ∞ = −2/11`. `γ₀⁻¹ = (2 −1; −11 6)` has the
+   same cusp (`γ₀γ₀⁻¹ = 1` by `decide`). `period11` is additive on `Γ₀(11)`, so `period11 γ₀⁻¹ = −period11 γ₀ = −5I₀`
+   (`five_mul_cuspIntegral`).
+3. **`L(f, 1)`.** `I₀ = L(f, 1)/(−2πi)`, so `2πi·(−5I₀) = 5L(f, 1)`.
+4. **Cusps `a/5`.** `sym M = ∫_{M0}^{M∞} f = x j` when `c·j ≡ d (mod 11)` for the bottom row `(c, d)` of `M`:
+   `(1 0; 5 1) ↦ x 9`; `(1 0; 2 1) ↦ x 6`, `(−2 1; −5 2) ↦ x 4`; `(3 1; 5 2) ↦ x 7`; `(1 0; 1 1) ↦ x 1`,
+   `(−4 1; −5 1) ↦ x 2`. Adjacent integrals add; `x_values` gives each `x j` in terms of `I₀` and `w = x 3`.
+5. **The character.** `ψ(2) = −1` gives `ψ(4) = 1`, `ψ(3) = −1`, `ψ(0) = 0`; `ψ ≠ 1`, so it is primitive (5 is prime).
+6. **Birch–Manin** (`gaussSum_mul_twistL_eq`) with the sum of 4, then 3; then `ring`.
+
