@@ -334,9 +334,11 @@ lattice vectors with Gram matrix `G`.
 | A₂ + A₁² | 1799884800 | 1861816320 | −61931520 | −12 |
 | A₁⁴ | 9064742400 | 8858304000 | 206438400 | 40 |
 
-So `J⁽⁴⁾ ≠ 0` (its coefficient at D₄ is `5160960`): the pair is **born in degree 4**, as a cusp form. Every difference is an
-integer multiple of the D₄ difference, as it must be if `J⁽⁴⁾` spans a one-dimensional space of cusp forms
-(`dim S₈(Γ₄) = 1`, Poor–Yuen `[source, S]`): the coefficients of `J` are those of one fixed form. (Computed with the first
+So `J⁽⁴⁾ ≠ 0` (its coefficient at D₄ is `5160960`): the pair is **born in degree 4**, as a cusp form. The differences are
+the Fourier coefficients of `J⁽⁴⁾` at these six matrices, and they are integer multiples of the D₄ one (`1, −1, 2, 6, −12,
+40`): an observation `[script]`, not a consequence of `dim S₈(Γ₄) = 1` (which concerns multiples of `J`, not ratios of its
+coefficients); a formula for the coefficients of the Ikeda lift in terms of those of `Δ` would explain it `[memory]`, not
+checked. (Computed with the first
 root fixed: the Weyl groups act transitively on the 480 roots. A first version without that symmetry did not finish in
 ten minutes; it was stopped and rewritten.)
 
