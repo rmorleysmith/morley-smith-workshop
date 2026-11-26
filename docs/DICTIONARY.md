@@ -650,3 +650,91 @@ rational components of the special fibre of the Néron model at `p`. At split mu
 `[script: eisenstein_691.py]`; `J`'s coefficient at `A₄` is `c(5) = 120` `[script: ikeda_ratios.py]`, whose square
 measures the central value of the twist `Δ ⊗ χ₅` (Kohnen–Zagier, `[source, S]`). The owner's "twists in the orbifold"
 are different: the torsion elements `S` (order 4) and `ST` (order 6) of `SL₂(ℤ)` (S47 stage 1).
+
+## 11. Explicit cycles on both sides: Hodge and Birch–Swinnerton-Dyer (S48 stage 14, 26 Nov 2026)
+
+Tags as in `docs/S48-PROGRESS.md`. The Lean files are in `tau-track/TauTrack/S48/`; the account is
+`docs/S48-PACKAGE.md`. Every number in the examples is asserted by the script named, or proved in the Lean named.
+
+**Heegner point** (old: "the CM point carried to the curve"; the owner's "Heegner numbers" are the discriminants).
+The image on an elliptic curve `E` of a point `τ_D` of the upper half-plane with complex multiplication by an order
+of discriminant `D`, under the modular parametrisation; it is defined over the class field of `ℚ(√D)`.
+*Example:* for `D = −7, −8, −19, −43` (class number 1, 11 split) the points lie on 11a1 over `ℚ(√D)`
+`[Lean: equation_heegner_neg7]`, their trace is `(16, −61)`, and their minus parts are rational points of
+infinite order on the twists `[Lean: not_isOfFinAddOrder_twistPoint_neg7]`.
+
+**Modular parametrisation** (old: "the Weil curve"; "uniformisation by `X₀(N)`"). The map `φ : X₀(N) → E`,
+`τ ↦ 2πi∫_{i∞}^{τ} f(z)dz = Σ (a_n/n)qⁿ` modulo the lattice of periods of `f`, for the form `f` of `E`.
+*Example:* at level 11 the map has degree 1; `φ(0) = L(f, 1) = Ω/5`, the point `(16, −61)` `[script:
+heegner_points_11a.py]`. As a map to the curve it needs `ℂ/Λ ≅ E(ℂ)`, which no library has.
+
+**Abel–Jacobi map** (old: "the integral, up to periods"). For a curve `X` with base point: `X → J(X)`,
+`x ↦ ∫_{x₀}^{x}` on the differentials, modulo `H₁(X, ℤ)`. Its image is a copy of the curve in the Jacobian, of
+class `γ = Σ a_k ∧ b_k`. *Example:* `γ` and every `γ^d/d!` are Hodge at every `Z ∈ ℍ_g`
+`[Lean: curveClass_mem_siegel, esymmClass_mem_siegel]`; `X₀(23)` in `J₀(23)` has `θ·θ = 2` `[script: x0_23_exact.py]`.
+
+**Canonical height** (old: "Néron–Tate height"). `ĥ(P) = lim h(x(2ⁿP))/4ⁿ`, with `h(a/b) = log max(|a|, |b|)`: a
+quadratic form on `E(ℚ)`, zero exactly on torsion. *Example:* `ĥ(R₋₇) = 0.44454458856795…` on the twist of 11a1,
+and `ĥ(P₀) = 0.0511114082399688…` on 37a1 `[script: gross_zagier_11a.py, heegner_37a.py]`.
+
+**Hecke correspondence** (old: "the correspondence `T_n`"; our "isogeny cycles"). The cycle of pairs joined by an
+isogeny of degree `n`; on `E × E` it is `T_n = Σ_{deg φ = n} Γ_φ`. *Example:* on `E_i × E_i`,
+`[T_n] = r₂(n)([E × 0] + n[0 × E])` and `Δ · T_n = (n + 1)r₂(n)` `[Lean: heckeCycle_eq, diag_mul_heckeCycle]`; on
+`J₀(23)`, `T₂² + T₂ − 1 = 0` `[script: x0_23_exact.py]`.
+
+**Clifford module** (old: "spinor module"; "wedge and contraction"). A module over the Clifford algebra of a
+quadratic space. For `V = M* ⊕ M` with the pairing, `ΛM` is one: `(δ, v)` acts by `v ∧ · + δ ⌟ ·`.
+*Example:* `c(p)² = δ(v)` `[Lean: spinorGen_sq, spinorRep]`.
+
+**Pure spinor** (old: "simple spinor", Cartan). A spinor whose annihilator in `V` is a maximal isotropic subspace.
+*Example:* `1` (annihilator `M*`) and `exp(tΘ)` (annihilator the graph of `−t·Θ`) `[Lean: spinorGen_one_eq_zero_iff,
+spinorGen_expTheta]`; with `t² = −d` the two conjugate spinors give the action `η` of `ℚ(√−d)`, `η² = −d`
+`[Lean: etaMap_etaMap]`.
+
+**Secant sheaf** (Markman's "`K`-secant sheaf"). A coherent sheaf on `X` whose Chern character lies on the line
+through two conjugate pure spinors `ℓ, ℓ̄` defined over `K`. *Example:* on a Jacobian of genus 3, the ideal sheaf of
+`m` translates of the curve twisted by `kΘ` is secant iff `k = 1`, `m = d + 1` `[script: secant_sheaf.py]`
+(Markman, `[source, P]`).
+
+**Fourier–Mukai transform** (old: "Mukai's transform"; here Orlov's equivalence). An equivalence of derived
+categories given by a kernel; Orlov's `D^b(X × X) → D^b(X × X̂)` acts on cohomology as the isomorphism
+"spinors ⊗ spinors = forms" (`[source, P]`). *Example:* the square of `ℓ = exp(√−d·Θ)` is `4ⁿΩⁿ/n!`,
+`Ω = B − dA + √−d·π`, for `n ≤ 3` `[script: markman_spinors.py]`; `Ωⁿ = n!·Λ^{2n}W` for every `n` `[Lean: weil_top]`.
+
+**Semiregularity** (Bloch; Buchweitz and Flenner). A sheaf `E` is semiregular when the map
+`Ext²(E, E) → ⊕ H^{q+2}(Ω^q)` is injective; then `E` deforms wherever its class stays a Hodge class (`[source, S]`).
+*Example:* as a named input, `SemiregularTransport`; with it the Weil classes are algebraic on the whole family of
+signature `(n, n)` `[Lean: weil_algebraic_of_semiregularTransport]`, conditional.
+
+**Extension of mixed Hodge structures** (old: "a point as an extension"; Carlson). A mixed Hodge structure `E`
+with a substructure `A` and quotient `B`; the classes form a group `Ext¹(B, A)`. For `B = ℤ`, `A = H₁` of a torus
+they are the points of the torus. *Example:* `E_z ≅ E_{z′}` iff `z′ − z` is a period `[Lean: exists_isExtIso_iff]`;
+the cusp class at level 11 has order 5 `[Lean: addOrderOf_extClass_cusp]`; `Ext¹(ℤ, ℤ(1)) = ℂ^×`, the class being
+the Tate parameter `q` `[Lean: exists_isExtIso_tate_iff]`.
+
+**Selmer group** (old: "the group of locally soluble coverings"). For an isogeny or for multiplication by `n`: the
+classes in `H¹(G_ℚ, E[n])` that come from points over `ℝ` and over every `ℚ_p`. It contains `E(ℚ)/nE(ℚ)`, and the
+quotient is `Ш[n]`. *Example:* defined in TauCeti (`GaloisCohomology/Selmer/`); nothing is computed for 11a1 here.
+
+**Shafarevich–Tate group `Ш`** (old: "the curves of genus 1 with points everywhere locally and none globally").
+The classes in `H¹(G_ℚ, E)` that vanish over `ℝ` and over every `ℚ_p`. Conjecturally finite.
+*Example:* for 11a1 it is trivial (`[memory]`); here it is the input `Nat.card Ш = 1` of `BSDInputs11`.
+
+**Regulator** (old: "the determinant of the heights"). The absolute determinant of the height pairing on a basis of
+`E(ℚ)` modulo torsion; 1 in rank 0. *Example:* 1 for 11a1 under the rank input
+`[Lean: bsdQuotient_eq, with TauCeti's regulator_eq_one_of_finrank_eq_zero]`; on 37a1 it is `ĥ(P₀)`, and
+`L′(E, 1) = 2ω₁ĥ(P₀)` `[script: heegner_37a.py]`.
+
+**Real period** (old: "`Ω`"; "the real half-period, doubled"). `Ω = ∫_{E(ℝ)} |ω|` for the invariant differential of
+the minimal equation. *Example:* for 11a1, `Ω = 1.26920930427955… = 5·L(f, 1)` `[script: geodesic_periods_11a.py]`;
+that `5·L(f, 1)` is `−2πi` times a period of `f` is `[Lean: five_mul_L_eq]`.
+
+**Manin constant** (old: "the constant `c` in `φ*ω = c·2πi f dz`"). The rational number comparing the invariant
+differential of `E`, pulled back by the modular parametrisation, with the differential of the form. Conjecturally
+`±1` for the optimal curve. *Example:* for 11a1 it is 1 (`[memory]`); here it is the input `Ω(E) = 5·L(f, 1)` of
+`BSDInputs11`.
+
+**Shimura curve** (old: "the modular curve of a quaternion algebra"). The quotient of the upper half-plane by the
+units of norm 1 of a maximal order in an indefinite quaternion algebra over `ℚ`; it parametrises abelian surfaces
+with multiplication by that order. *Example:* the surface `B` of construction sheet CS2, with multiplication by
+the algebra `(−1, 3)`, lies on the Shimura curve of discriminant 6 (`[hand]`); nothing is computed on it here.
