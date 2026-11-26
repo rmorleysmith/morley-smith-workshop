@@ -86,6 +86,22 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S51 probe: the rank ladder 11a1, 37a1, 389a1, 5077a1 (26 Nov 2026, `scripts/numerics/rank_ladder_probe.py`)
+
+mpmath, 30 digits for the `L`-series and periods; exact rationals and integers for the points; about 9 seconds;
+asserting (A–F). Record: `docs/S51-PLAN.md` §2. The corpus method (fugue `bsd.py`) repeated, with the other side of
+the Birch–Swinnerton-Dyer formula checked.
+- `a_n` from point counts (the singular point counted, so `a_p = p + 1 − #E(𝔽_p)` at the bad prime too); Hasse's
+  bound at every good prime.
+- The analytic ranks, from `L^{(k)}(E, 1) = 2k!·Σ(a_n/n)G_k(2πn/√N)` (Cremona §2.13): `L(1) = −2·10⁻²⁷` for 389a1
+  and `L′(1) = 9·10⁻²⁸` for 5077a1, the zeros that the sign does not force; the next derivative is not small.
+- `Ω` from TauCeti's definition over both real components when `Δ > 0`; canonical heights `lim h_x(2ⁿP)/4ⁿ` at
+  `n = 9`, by integer doubling (common factors are powers of `N`, since the resultant is `Δ² = N²`).
+- `L^{(r)}(1)/r! = Ω·R·∏c_p·|Ш|/|T|²` to relative `2·10⁻³¹` (11a1), `1.7·10⁻⁹` (37a1), `5·10⁻⁶` (389a1),
+  `1.3·10⁻⁶` (5077a1); the last two are limited by the `4⁻⁹` error of the heights.
+- The points `(−3, 0), (−2, 3), (−1, 3)` of 5077a1 have regulator `4.0000032` times that of the basis
+  `(−3, 0), (−1, 3), (0, 2)`: they span a subgroup of index 2.
+
 ## S48 stage 12, the inputs: are they true as stated? (26 Nov 2026, `scripts/numerics/bsd_inputs_11a.py`)
 
 mpmath, 60 digits, 0.2 seconds, asserting (A–E). Record: `docs/S48-PROGRESS.md`, stage 12. A false input would make
