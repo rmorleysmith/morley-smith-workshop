@@ -239,8 +239,8 @@ Every `[memory]` of the plan, with its new grade. The plan's text was corrected 
 
 **Found by hand while regrading** (`[hand]`; each is assigned in the ledger):
 - For one newform `f = g = h` of prime level `N`, the Gross–Kudla sign is `ε = −ε_N = a_N(f)³ = a_N(f)`, and
-  `a_N(f)` is the root number of `f`: `+1, −1, +1, −1` at 11a1, 37a1, 389a1, 5077a1 (checked here by counting points
-  on the reduction at `N`; to be asserted in stage 2). So the cycle case `ε = −1` is the rungs of odd rank, on
+  `a_N(f)` is the root number of `f`: `+1, −1, +1, −1` at 11a1, 37a1, 389a1, 5077a1 (`[script]` since stage 2:
+  `rank_ladder_heights.py`, block C). So the cycle case `ε = −1` is the rungs of odd rank, on
   `X₀(N)³`, and not 389. There `L(f ⊗ f ⊗ f, s) = L(Sym³f, s)·L(f, s − 1)²` vanishes to order `≥ 2` at the centre, so
   the derivative that the conjecture equates to a height is 0. The diagonal cycle with three equal forms does not
   see rank; Darmon–Rotger use one form of weight 2 and two of weight 1 (`[memory]` for the weights).

@@ -4500,3 +4500,21 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
    `r_N/24` and use 5.
 7. **Level 11.** `(η²(z)/η²(11z))⁶ = (η(z)/η(11z))¹²`; 4 with `r = 12`; S35's congruence for the last clause.
 
+### S51 stage 2. The height as a real series, and saturation (`scripts/numerics/rank_ladder_heights.py`, 26 Nov 2026)
+
+Arguments by hand, with every numerical step asserted by the script. Not Lean.
+
+1. **Telescoping.** `ĥ(P) = h(P) + Σ_{n ≥ 0} 4^{−(n+1)}·(h(2^{n+1}P) − 4h(2ⁿP))`.
+2. **One step.** For `x(Q) = A/B` in lowest terms, `x(2Q) = F(A, B)/G(A, B)`, so
+   `h(2Q) − 4h(Q) = log(max(|F|, |G|)/max(|A|, |B|)⁴) − log gcd(F(A, B), G(A, B))`.
+3. **The gcd divides `Δ²`** (the resultant of the two forms, computed exactly), so for `|Δ| = N` it is a power of `N`.
+4. **`N` does not divide it.** If it did, `x(Q)` would reduce to a common root of `F` and `G` modulo `N`, which is
+   the `x`-coordinate of the node, and `Q` would reduce to the node. Move the node to the origin: then
+   `v(a₃), v(a₄), v(a₆) ≥ 1`, and a point with `v(x), v(y) ≥ 1` on the curve forces `v(a₆) ≥ 2`; so
+   `v(b₄) ≥ 1`, `v(b₆), v(b₈) ≥ 2`, and `v(Δ) ≥ 2`. But `v_N(Δ) = 1`.
+5. **So** `ĥ(P) = h(P) + Σ 4^{−(n+1)}φ(x(2ⁿP))`, with `φ` a continuous function on the real projective line, and
+   `m/3 ≤ ĥ − h ≤ M/3` for bounds `m ≤ φ ≤ M` on the real points.
+6. **Saturation.** If `L = ⟨P_i⟩` is not saturated, some `Q ∉ L` has `pQ ∈ L` for a prime `p`. Subtract a point of
+   `L` so that `pQ = Σc_iP_i` with `|c_i| ≤ p/2`. As `√ĥ` is a norm, `√ĥ(pQ) ≤ (p/2)·Σ√ĥ(P_i)`, so
+   `ĥ(Q) ≤ B = (Σ√ĥ(P_i))²/4`. By 5, `h(Q) ≤ B − m/3`: a finite search. Every point it finds with `ĥ ≤ B` is in `L`.
+

@@ -882,3 +882,24 @@ Standard library, about 6 seconds, asserting. The full record is `docs/S42-EVIDE
   definite, row sums 240; Galois character `(142, 0, 42, 0)`; 46 / 92 / 142 classes over ℚ / ℚ(i) /
   ℚ(ζ₈); `#Y(𝔽_p) = 1 + p + p² + p³ + p⁴ + p²(t(p) − 1) + s(p)·p·a_p(η(4z)⁶)` with `s = 21, 0, 9, 0`
   for `p ≡ 1, 3, 5, 7 mod 8`, exact at the 45 odd primes below 200.
+
+## S51 stage 2: the rank ladder to 25 digits; root numbers; saturation (26 Nov 2026, `scripts/numerics/rank_ladder_heights.py`)
+
+mpmath at 50 digits (heights at 90, with a rerun at 130); exact rationals for the points, the resultants, the bound
+on `φ` and the search; about 7 seconds; asserting (A–I). Record: `docs/S51-PROGRESS.md`, stage 2.
+- Exact: `Δ = −11⁵, 37, 389, 5077`; the resultant of the doubling forms is `Δ²`; the gcd of `#E(𝔽_p)` over odd good
+  `p < 60` is `5, 1, 1, 1`.
+- Root numbers: `F(1/(t√N)) = w·t²·F(t/√N)` at `t = 5/4` to `6·10⁻⁴⁵`, `2·10⁻³⁷`, `9·10⁻³³`, `2·10⁻³⁰` with
+  `w = (−1)^r`; the other sign fails; `w = a_N`.
+- `G_r` by its series (from the Mellin transform `Γ(s)/s^r`), against the integral to `10⁻³⁰` (`r = 1, 2, 3`) and
+  against `E₁` to `10⁻⁴⁰`. The series at `k < r` of the right parity: `−5·10⁻³⁷` (389a1), `−1·10⁻³⁸` (5077a1).
+- `Ω` by quadrature on each real component; equal periods on the two components and `Ω = 2π/AGM` for `Δ > 0`, to
+  `10⁻³⁵`.
+- Heights by `ĥ = h + Σ 4^{−(n+1)}φ(x(2ⁿP))` (70 terms; stable to `10⁻⁴⁰` at 90 terms and 130 digits); coprimality of
+  the doubling forms for eight exact doublings; the first eight terms equal `h(2⁸P)/4⁸` to `10⁻⁴⁵`.
+- `L^{(r)}(1)/r! = Ω·R·∏c_p/#T²` to relative `2·10⁻³⁷`, `3·10⁻³⁸`, `9·10⁻⁴¹`, `4·10⁻⁴³`; LMFDB to `10⁻¹⁵`;
+  Buhler–Gross–Zagier (5077a1) to `10⁻²⁵`.
+- Saturation: bounds on `φ` over the real points on 20000 intervals per chart, exact; search to `H = 2, 2, 16`;
+  every point with `ĥ ≤ B` in the span; least heights `0.0511`, `0.3270`, `0.6682`.
+- `R((−3, 0), (−2, 3), (−1, 3)) = 4R` on 5077a1 to `10⁻²⁴`.
+

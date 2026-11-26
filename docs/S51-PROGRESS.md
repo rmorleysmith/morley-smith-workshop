@@ -28,7 +28,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 0(b) | Sources graded in `docs/S51-SOURCES.md` (§1 TauCeti's Lean statements; §2 the BSD ladder; §3 Tate and Hodge; §4 special cycles, eta, M₂₄; §5 the regrading). **Every `[memory]` of the plan regraded**, and the plan corrected: Tate counts classes over the base field; the eta criterion is Newman's and Gordon–Hughes's; Ogg 1973; Rouse–Webb answers E5 (only `S₂(Γ₀(11))` on the ladder is spanned by eta quotients); Gross–Kudla's setting; Yuan–Zhang–Zhang's status; the rank-2 wall reworded; Kolyvagin's three ingredients; "exactly 3" at 5077 is numerical. What stays `[memory]` is listed in §5 | done 26 Nov 2026 | see git log |
 | 0(c) | `docs/S51-INPUTS.md`: **ten named inputs** of S42–S48 (S41 has none), three checks each. Findings: **F2**, the input `maninConstant` (`Ω = 5·L(f, 1)`) is the leading-coefficient half of BSD for 11a1 restated, not Manin's statement (fix in stage 4, from S36's `Λ_f`); **F1**, `PoincareFormula` is not tied to the Jacobian locus (stage 15); F3 (rank is the order half, acceptable, stage 4); F4 (S43's `Alg` is abstract; wording); three missing witnesses (stage 15). Correction recorded in `docs/S48-PACKAGE.md` §10 | done 26 Nov 2026 | see git log |
 | 1 | E1: `logDeriv (η(z)/η(Nz)) = (πi/12)(E₂(z) − N·E₂(Nz))` for every `N ≥ 1` `[Lean]`; `θ log (η(z)/η(Nz))^{r_N} = −n_N − r_N·Σσ*_N(n)qⁿ` with `r_N = 24/gcd(N − 1, 12)` and `n_N` TauCeti's `cuspidalIndex N` `[Lean]`; at 11, `logDeriv u = πi·correctedE2 11` and `eta_arrow_eleven` (`TauTrack/S51/EtaLogDeriv.lean`) | done 26 Nov 2026 | see git log |
-| 2 | R0: heights to 25 digits, root numbers, `Ω`, saturation | | |
+| 2 | R0: canonical heights, regulators, `Ω` and `L^{(r)}(1)/r!` to 25 digits and more; the two sides of the formula agree to `10⁻³⁷` at all four rungs; root numbers from the functional equation, `w = a_N = (−1)^r`; each basis saturated, with the least height of a non-zero point (`rank_ladder_heights.py`) | done 26 Nov 2026 | see git log |
 | 3 | T0: Rankin–Selberg means; `ρ` by Frobenius | | |
 | 4 | R1: rank 0 for 11a1 by 2-descent, or CS-R1 (see the scan: the template does not apply as it stands). **Also F2** (`docs/S51-INPUTS.md`): restate `BSDInputs11.maninConstant` as Manin's statement about `Λ_f`, and prove `Ω = 5·L(f, 1)` from S36 | | |
 | 5 | T1: `ρ(E × E′) = 2 + rank Hom(E, E′)`, over `ℤ`, from S43's `integralHodgeConjectureFor_EiEi` | | |
@@ -49,7 +49,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | # | Result | Track | Target | Stage | Status |
 |---|---|---|---|---|---|
 | 1 | `logDeriv (η(z)/η(Nz))` for every `N`; `logDeriv u = πi·Ẽ₂` at 11 | E1 | `[Lean]` | 1 | done |
-| 2 | The ladder, convergent: heights to 25 digits, roots, saturation | R0 | `[script]` | 2 | |
+| 2 | The ladder, convergent: heights to 25 digits, roots, saturation | R0 | `[script]` | 2 | done |
 | 3 | Poles count cycles: Rankin–Selberg means; `ρ` by Frobenius | T0 | `[script]` | 3 | |
 | 4 | Rank 0 for 11a1 by 2-descent; BSD for 11a1 from three inputs | R1 | `[Lean]` | 4 | |
 | 5 | `ρ(E × E′) = 2 + rank Hom`; the ladder `ρ = 2, 3, 4` | T1 | `[Lean]` | 5 | |
@@ -66,6 +66,9 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 ## Components (filled as they are proved)
 
+- **The ladder's numbers** (stage 2, `[script]`, `rank_ladder_heights.py`): `Ω`, `R`, `L^{(r)}(1)/r!`, the Gram
+  matrices, the bounds on `ĥ − h`, the least heights; the functions `hhat` (the real series), `phi_bounds` (exact),
+  `search`, `G` (Cremona's `G_r` by its series). For stages 7–9, 11, 12.
 - **`dlog` of the eta quotient** (stage 1, `[Lean]`): `logDeriv_eta_div_eta_mul`, `logDeriv_eta_div_eta_mul_pow`
   (every `N ≥ 1`, every power `r`); `etaRootExponent` (`r_N`), with `etaRootExponent_mul`
   (`r_N·(N − 1) = 24·cuspidalIndex N`), `even_etaRootExponent`, `etaRootExponent_eq_two_mul_den`; the expansion
@@ -118,7 +121,8 @@ Open; to be filled in stage 11.
 ### CS-R2, from the plan: rank two
 
 Open; to be filled in stage 12. From stage 0(b) (`docs/S51-SOURCES.md` §§4–5), to start from:
-- The Gross–Kudla cycle with three equal forms of prime level has sign `a_N(f)`, the root number: the cycle case is
+- The Gross–Kudla cycle with three equal forms of prime level has sign `a_N(f)`, the root number (`w = a_N` is
+  `[script]` since stage 2): the cycle case is
   37 and 5077, not 389, and there the conjectured height is 0 because `L(f, s − 1)²` divides the triple product
   `[hand]`. So "the diagonal cycle on `X₀(389)³`" is not the object for rank 2.
 - The objects that are proposed for rank 2 over `ℚ`: generalised Kato classes (Darmon–Rotger; `p`-adic, one form
@@ -132,7 +136,11 @@ TauCeti's `Geometry/Hodge/` has duals, products and internal Hom, but no exterio
 
 ## Leads
 
-None yet.
+- `[speculation]` (stage 2). For `Δ > 0` the real period is `2π/AGM(√(e₁ − e₃), √(e₁ − e₂))` `[script]`, and by Gauss
+  the AGM is a quotient of theta constants. So `Ω`, the one transcendental on the right side of the formula besides
+  the regulator, is a value of the theta functions that the corpus started from. Whether the regulator has a
+  reading of the same kind (it is a determinant of values of a Green's function on `E(ℝ)` plus logarithms) is the
+  natural question; nothing is claimed.
 
 ## Implications ledger
 
@@ -145,7 +153,7 @@ scope (with the reason). No row stays blank.
 | S48 `BSDInputs11` | rank 0 is provable by descent; `Ш[2]` from the same Selmer group | construction sheet, then stage | CS-R1, 4 |
 | S48 Eisenstein congruence mod 5 | the eta quotient's log-derivative is the Eisenstein series | pursued (`eta_arrow_eleven`) | stage 1 |
 | S48 cusp class of order 11 at 23 | the root `(η(z)/η(pz))^{r_p}` at every prime, divisor `cuspidalIndex p` | later stage | 6 |
-| Probe: index 2 at 5077a1 | saturation must be checked at every rung | later stage | 2 |
+| Probe: index 2 at 5077a1 | saturation must be checked at every rung | pursued (each basis saturated, `[script]`) | stage 2 |
 | Probe: genuine zeros at 389, 5077 | exact vanishing by modular symbols at 389 | later stage | 7 |
 | `τ ≡ a_n (mod 11)` (M₂₄ twining) | eta products of cycle shapes at other levels | later stage, record only | 14, S50 |
 | S41, S48 stage 10 | poles count cycles at every rung of T | later stage | 3 |
@@ -163,6 +171,13 @@ scope (with the reason). No row stays blank.
 | 0(c) F4: S43's `Alg` is abstract | wording in every summary: the cycle side is a script fact | later stage | 16 |
 | 0(c): missing witnesses (Künneth model, `NoCuspForms` in degree 1, `PoincareFormula g ⊥` false) | add the lemmas | later stage | 15 |
 | 0(c): TauCeti's `sha` must be the classical group | read its definition before using the `sha` input again | later stage | 4 |
+| Stage 2: each basis is saturated | with `rank E(ℚ) = r` it is a basis of `E(ℚ)`; the rank is the missing half (lower bound by independence, upper bound by descent) | later stage | 8, 9 |
+| Stage 2: for `|Δ| = N` prime the height is `h` plus a real series | explicit bounds `m/3 ≤ ĥ − h ≤ M/3` on each curve: a point with `h > −m/3` is not torsion. Compare with TauCeti's proof that `(0, 0)` on 37a1 has infinite order | later stage | 8 |
+| Stage 2: the least height of a non-zero point is `0.0511`, `0.3270`, `0.6682` | "no points of small height" is the ingredient that, with Gross–Zagier, forces `L′(E, 1) = 0` at 5077 (Buhler–Gross–Zagier); it is certified here, the Gross–Zagier half is a named input if used | later stage (record) | 11 |
+| Stage 2: the two sides agree to `10⁻³⁷` | the analytic order of `Ш` is 1 to that precision at every rung; at rank `≥ 2` this is consistency only (plan §5), and no theorem here takes `R` as an input | pursued (recorded); the package says so | stage 2, 16 |
+| Stage 2: `w = a_N` at prime level | the sign statement of CS-R2 (Gross–Kudla for three equal forms) rests on it; now `[script]` | construction sheet | CS-R2, 12 |
+| Stage 2: at 11a1 the height has a term at 11 (`Δ = −11⁵`, `c₁₁ = 5`) | the series of stage 2 does not apply; the term at 11 is the Tate-parameter height of S48 stage 9 | out of scope: rank 0, no height enters the formula at 11a1; the twists of S48 8(a) used Gross–Zagier's own heights | — |
+| Stage 2: `Ω = 2π/AGM(√(e₁ − e₃), √(e₁ − e₂))` when `Δ > 0` | the real period is a theta constant (Gauss); a bridge to the theta side of the corpus | lead, recorded under Leads | Leads |
 | 0(b): Tate's conjecture counts classes over the base field | every rung of T names its field: `E_i × E_i` has `ρ = 3` and a simple pole over `ℚ`, `ρ = 4` and a double pole over `ℚ(i)` | later stage | 3, 5 |
 | 0(b): Rouse–Webb: no prime level has `M₂` spanned by eta quotients | E5 is answered by the source: only `S₂(Γ₀(11))` on the ladder; at 37, 389, 5077 no weight-2 eta quotient exists. The rank-`≥ 1` newforms are not eta quotients, which is why CS-L37 needs theta series or modular symbols | later stage (assert by enumeration) | 14; CS-L37, 11 |
 | 0(b): the Gross–Kudla sign for `f = g = h` at prime level is the root number | the cycle case is the odd rungs (37, 5077) and its conjectured height is 0; the diagonal cycle with three equal forms does not see rank 2 | construction sheet | CS-R2, 12 |
@@ -294,4 +309,91 @@ rank 0, while the curve of rank `r` lies in the complement (the order is Ogg's, 
 the rational torsion and that the Eisenstein quotient has rank 0 are Mazur's, 1977; `[source, S]`,
 `docs/S51-SOURCES.md` §2; to be made exact by modular symbols in stage 7). The Eisenstein series `Ẽ_p` has the same shape at every rung; what changes with the rank is
 the cusp form beside it.
+
+## Stage 2 (R0): the ladder to 25 digits, root numbers, saturation (26 Nov 2026)
+
+`scripts/numerics/rank_ladder_heights.py`, `[script]`, 7 seconds, asserting (A–I); `docs/NUMERICS.md`. Named inputs:
+none. No Lean. Outline of the two arguments: `docs/PROOF-OUTLINES.md`, "S51 stage 2".
+
+**Objects.**
+- `E`, one of the four curves, by its minimal equation; `E(ℚ)`, its group of rational points (the Mordell–Weil
+  group).
+- The **naive height** `h(P) = log max(|a|, |b|)` for `x(P) = a/b` in lowest terms: the number of digits of the point.
+- The **canonical height** (Néron–Tate height) `ĥ(P) = lim h(2ⁿP)/4ⁿ`: a positive definite quadratic form on
+  `E(ℚ)` modulo torsion. Its pairing is `⟨P, Q⟩ = (ĥ(P + Q) − ĥ(P) − ĥ(Q))/2`, and the **regulator** `R` of points
+  `P₁, …, P_r` is `det ⟨P_i, P_j⟩`: the squared volume of the cell they span.
+- `Ω`, the real period `∫_{E(ℝ)} |dx/(2y + a₁x + a₃)|`; the **root number** `w = ±1`, the sign in the functional
+  equation `Λ(2 − s) = w·Λ(s)`.
+- A subgroup `L ⊂ E(ℚ)` is **saturated** if `nQ ∈ L` implies `Q ∈ L`: no point of `E(ℚ)` is a proper fraction of a
+  point of `L`.
+
+**Morphisms.**
+- Doubling `P ↦ 2P`. On `x`-coordinates it is the map `x ↦ F(x)/G(x)` of degree 4, with
+  `F = x⁴ − b₄x² − 2b₆x − b₈` and `G = 4x³ + b₂x² + 2b₄x + b₆` (the doubling forms). On the real points, a circle or
+  two, it is the angle-doubling map.
+- The Fricke involution `z ↦ −1/(Nz)` of the upper half-plane, under which the newform goes to `−w` times itself.
+- Reduction modulo `N`, from `E(ℚ)` to the points of the cubic over `𝔽_N`, which has a node.
+
+**Result.**
+1. **The height is the naive height plus a real series** (`[hand]` for the argument, `[script]` for its checks).
+   For `|Δ| = N` prime (37a1, 389a1, 5077a1) and every `P ∈ E(ℚ)`,
+   **`ĥ(P) = h(P) + Σ_{n ≥ 0} 4^{−(n+1)}·φ(x(2ⁿP))`**, `φ(x) = log(max(|F|, |G|)/max(|A|, |B|)⁴)` for `x = A/B`.
+   Only the real place contributes: the resultant of `F` and `G` is `Δ²` (asserted exactly), and no point of
+   `E(ℚ_N)` reduces to the node when `v_N(Δ) = 1`, so `F(A, B)` and `G(A, B)` stay coprime (asserted for eight
+   doublings; the first eight terms of the series equal `h(2⁸P)/4⁸` to `10⁻⁴⁵`).
+2. **The numbers** (stable to `10⁻⁴⁰` under more terms and digits).
+
+   | | 11a1 | 37a1 | 389a1 | 5077a1 |
+   |---|---|---|---|---|
+   | `Ω` | 1.269209304279553421688794617 | 5.986917292463919259664019959 | 4.980425121710110150642715584 | 4.151687983086933049884175684 |
+   | `R` | 1 | 0.05111140823996884023588610 | 0.1524601779431437516243248 | 0.4171435587583839698171195 |
+   | `L^{(r)}(1)/r!` | 0.2538418608559106843377589234 | 0.3059997738340523018204836833 | 0.7593165002884267702301926079 | 1.731849900119300689791975085 |
+   | `Ω·R·∏c_p/#T²` against it | `2·10⁻³⁷` | `3·10⁻³⁸` | `9·10⁻⁴¹` | `4·10⁻⁴³` |
+
+   Heights of the points used: 37a1, `ĥ(0, 0) = 0.0511114082…`; 389a1, `ĥ(−1, 1) = 0.6866670833…`,
+   `ĥ(0, 0) = 0.3270007737…`; 5077a1, `ĥ(−3, 0) = 1.5019245366…`, `ĥ(−1, 3) = 1.2050811042…`,
+   `ĥ(0, 2) = 0.9909063332…`. LMFDB's values agree to `10⁻¹⁵`, and Buhler–Gross–Zagier's `Ω`, `R` and
+   `L‴(1)/3!` for 5077a1 to `10⁻²⁵`.
+3. **Root numbers.** `F(1/(t√N)) = w·t²·F(t/√N)` for `F(y) = Σ a_n e^{−2πny}` holds at `t = 5/4` to `10⁻³⁰` with
+   `w = (−1)^r = +1, −1, +1, −1`, and fails with the other sign; and `w = a_N` at each rung.
+4. **The zeros not forced by the sign.** Cremona's series at `k = 0` for 389a1 is `−5·10⁻³⁷`, and at `k = 1` for
+   5077a1 it is `−1·10⁻³⁸`. Numerical vanishing; the exact statement at 389 is stage 7.
+5. **`Ω` on both components.** For `Δ > 0` (37a1, 389a1, 5077a1) the bounded and the unbounded real component have
+   equal periods, and `Ω = 2π/AGM(√(e₁ − e₃), √(e₁ − e₂))`, to `10⁻³⁵`.
+6. **Saturation.** With `m ≤ φ ≤ M` on the real points (exact rational arithmetic), `m/3 ≤ ĥ − h ≤ M/3`:
+
+   | | `ĥ − h` between | `B` | search to | points with `ĥ ≤ B` | least height of a non-zero point |
+   |---|---|---|---|---|---|
+   | 37a1 | `−0.1644`, `0.5973` | 0.0128 | `H = 2` | none | 0.05111140824 |
+   | 389a1 | `−0.0004`, `0.7675` | 0.4903 | `H = 2` | 2 values of `x`, in the span | 0.32700077365 |
+   | 5077a1 | `−0.0063`, `1.5787` | 2.7535 | `H = 16` | 14 values of `x`, in the span | 0.66820516565 |
+
+   Here `B = (Σ√ĥ(P_i))²/4`. If the span were not saturated there would be a point outside it of height at most
+   `B`; every point of height at most `B` has `max(|a|, |b|) ≤ H`, the search finds them all, and each is an integer
+   combination of the given points (computed exactly). **Each of the three sets of points is saturated.**
+7. **Index 2.** The points `(−3, 0), (−2, 3), (−1, 3)` of 5077a1 have regulator `4R` to `10⁻²⁴`.
+
+**What is not proved here.** That `rank E(ℚ) = r`. With it (LMFDB, `[source, P]`; stages 8 and 9 for Lean) a
+saturated set of `r` independent points is a basis of `E(ℚ)`. The agreement of the two sides is a check of the
+formula with `Ш` of order 1; it is not a proof of it, and at rank `≥ 2` nothing more is known (plan §5).
+
+**Worked example: 37a1, `P = (0, 0)`.** `b₄ = −2`, `b₆ = 1`, `b₈ = −1`, so `F = x⁴ + 2x² − 2x + 1` and
+`G = 4x³ − 4x + 1`. The orbit of `x` under doubling: `0 → 1 → 2 → 21/25 → 480106/4225 → …` (the denominators are
+squares: `25 = 5²`, `4225 = 65²`). `h(P) = log 1 = 0`. The terms: `φ(0) = log 1 = 0`; `φ(1) = log 2`;
+`φ(2) = log(25/16)`; `φ(21/25) = log(480106/390625)`. So
+`ĥ(P) = 0 + 0/4 + 0.6931/16 + 0.4463/64 + 0.2063/256 + … = 0.04332 + 0.00697 + 0.00081 + … = 0.05111…`.
+Three terms give four digits; seventy give forty.
+
+**Physical analogy.** Doubling on the circle `E(ℝ)⁰` is the Bernoulli shift, the standard chaotic map: it reads off
+the binary digits of the angle. The canonical height is the naive height plus a discounted sum of the observable
+`φ` along the orbit, with discount `1/4` per step. The regulator is the volume of the unit cell of the lattice
+`E(ℚ)` when `ĥ` is its energy, and saturation says the cell cannot be made smaller. An analogy, not a result.
+
+**Ladder line.** Rung: all four, the right-hand side of the formula. Twin on the cycle ladder: the regulator is
+the Gram determinant of the lattice of points, and its twin is the Gram determinant of the lattice of cycles (the
+discriminant of the Néron–Severi group, stage 5); saturation of points is the twin of primitivity of cycles (S48
+stage 11: `θ^c/c!` is primitive, and the glue index `4N²`). The eta quotient enters only at the bottom rung,
+through the factor `∏c_p/#T² = 5/25`: at 37, 389 and 5077 the torsion is trivial and `c_N = 1`, so the cuspidal
+class of order 3, 97, 423 does not reach these curves (stage 1; exact in stage 7). Landscape: at 11,
+`L(E, 1)/Ω = 1/5` (S48).
 
