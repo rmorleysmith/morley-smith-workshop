@@ -33,7 +33,7 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 | 5(a) | Lefschetz group against Hodge group on nine test-beds, exact (`scripts/numerics/lefschetz_hodge.py`): divisor algebra = Lefschetz invariants everywhere; **on these test-beds the exceptional classes are the Weil classes**, 2 in `H⁴` of the Weil fourfold and 2 in `H⁶` of the Weil sixfold; ledger L3 | done 26 Nov 2026 | see git log |
 | 5(b) | Lean: **a `K`-linear map of `K`-trace zero kills the `K`-determinant**; every member of the family has `K`-trace `i(p − q)`; **the Weil classes are fixed by stage 2's Deligne circle on every member iff the signature is `(p, p)`** (`S47/WeilFamily.lean`) | done 26 Nov 2026 | see git log |
 | 6 | Degenerations of cycles: **the monodromy `1 + N` (`N² = 0`) fixes the class of a subtorus `W` iff `N(W) ⊆ W`**, in every dimension; `W₀ ⊆ W₁`, `N : Gr₂ ≅ Gr₀`; S46 6(a)'s two pinches as theorems (blocks survive both, `Δ` survives the simultaneous pinch only, `Γ_i` neither, `θ` both) (`S47/Degenerations.lean`); ledger L4 | done 26 Nov 2026 | see git log |
-| 7 | Torsion, isogenies and Tamagawa numbers | | |
+| 7 | Torsion, isogenies and Tamagawa numbers. (a, b, d, e): 11a1's 5-torsion seen three ways (the point `(5, 5)`, `a_p ≡ 1 + p mod 5` with `E[5] ≅ ℤ/5 ⊕ μ_5`, the node at 11 carrying `Φ₁₁ = ℤ/5`, `c₁₁ = 5`), the Tate monodromy on `(ℤ/n)²`, Ogg's eta quotient (`scripts/numerics/torsion_tamagawa.py`); Lean: **`Γ_φ · Γ_ψ = deg(φ − ψ)`** on `E × E`, `Δ · Γ_φ = deg(1 − φ)`, the four curves' Gram, **the Hodge index theorem on the graphs** (`S47/Intersections.lean`); ledger L5. (c), isogenies and S43's gap 64: next | (a, b, d, e) done 26 Nov 2026 | see git log |
 | 8 | The frontier atlas | | |
 | 9 | The Schottky and `τ` thread | | |
 | 10 | The limits ledger and the package | | |
@@ -42,6 +42,8 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **Intersection numbers as wedges on `E × E`**: `f v = det_b(v) · f(b)` for top-degree alternating maps with values anywhere; `Λ⁴ℝ⁴ = ℝω` with `ω = e₁ ∧ e₃ ∧ e₂ ∧ e₄ ≠ 0`; the graphs `Γ_{a+bi}` are Hodge; **`Γ_φ · Γ_ψ = |φ − ψ|²`**, `(0 × E) · Γ_φ = 1`, `(E × 0) · Γ_φ = deg φ`, **`Δ · Γ_φ = 1 − tr φ + deg φ = deg(1 − φ)`**, `Δ · Γ_i = 2`; the four curves' Gram `[[0,1,1,1],[1,0,1,1],[1,1,0,2],[1,1,2,0]]`; **`D_φ = Γ_φ − (E × 0) − deg φ · (0 × E)` is orthogonal to both factors, `D_φ · D_ψ = −2 Re(φψ̄)`, `D_φ² ≤ 0`** (the Hodge index theorem on the graphs) | `alternatingMap_eq_basis_det_smul`, `complexOrder`, `basisC`, `basisC_apply`, `basisC_repr`, `omegaC`, `omegaC_eq`, `omegaC_ne_zero`, `smul_omegaC_injective`, `ιMulti_four_eq_det_smul`, `ιMulti_two_mul`, `basisC_det_apply`, `endoGraph`, `vertClass`, `endoGraph_zero`, `endoGraph_one`, `endoGraph_i`, `vertClass_eq`, `endoGraph_mem`, `endoGraph_mul_endoGraph`, `vertClass_mul_endoGraph`, `endoGraph_mul_vertClass`, `vertClass_mul_self`, `endoGraph_mul_self`, `blockClass_mul_endoGraph`, `diag_mul_endoGraph`, `diag_mul_graph_i`, `fourCurves_gram`, `reducedClass`, `blockClass_mul_reduced`, `vertClass_mul_reduced`, `reduced_mul_reduced`, `reduced_mul_self` | `tau-track/TauTrack/S47/Intersections.lean` | `[Lean]` |
+| **Torsion, the Tate curve, Tamagawa numbers**: 11a1's invariants, `P = (5, 5)` of order 5 (exact over `ℚ`); `a_p` = coefficients of `η(z)²η(11z)²`; `5 ∣ #E(𝔽_p)`, gcd 5; injective reduction of torsion; `E(𝔽_p)[5]` of order 25 iff `p ≡ 1 mod 5`; Tate monodromy on `(ℤ/n)²` (fixed `μ_n`); Mazur's `num((N − 1)/12)` = Ogg's eta-quotient order; `Γ_φ · Γ_ψ = |φ − ψ|²`, Gram det `−4` and `U ⊕ ⟨−2⟩ ⊕ ⟨−2⟩`; `#E_i(𝔽_p) = Δ · Γ_π`; Hasse as Hodge index (`a_p² − 4p < 0`); at 11: the node `(5, 5)`, split, all torsion on the node, `c₁₁ = 5` | asserts (a), (b), (d), (e) | `scripts/numerics/torsion_tamagawa.py` | `[script]`, `p < 500` (also `1500`) |
 | The weight filtration of `N` with `N² = 0` (`W₀ = Im N ⊆ W₁ = ker N`, `N : Gr₂ ≅ Gr₀`, `T = 1 + N` invertible); wedges of independent vectors are non-zero; `v ∧ ω = 0 ⇒ v ∈ span`; **`f(g ∘ v) = det g · f(v)`** for top-degree alternating maps with values anywhere; `det(1 + M) = 1` for `M² = 0`; **the monodromy fixes `w₁ ∧ ⋯ ∧ w_k` (independent `w`) iff `N(span w) ⊆ span w`**; the pinches `pinchA` (`N e₄ = e₂`), `pinchB` (`N e₃ = e₁`, `N e₄ = e₂`) on `E_i × E_i`: blocks fixed by both, `Δ` by `pinchB` only, `Γ_i` by neither, `θ` by both | `range_le_ker`, `grEquiv`, `one_add_mul_one_sub`, `ιMulti_ne_zero_of_linearIndependent`, `mem_span_of_ι_mul_ιMulti_eq_zero`, `ι_mul_ιMulti_self`, `alternatingMap_comp_eq_det_smul`, `det_one_add_of_sq_eq_zero`, `map_ιMulti_of_mapsTo`, `mapsTo_of_map_ιMulti`, `map_ιMulti_eq_iff`, `pinchA`, `pinchB`, `pinchA_sq`, `pinchB_sq`, `ιMulti_two`, `linearIndependent_pair_of_coords`, `not_mem_span_pair_of_coords`, `e₂_not_mem_span_graph`, `pinchA_blocks`, `pinchA_graphs`, `pinchB_blocks_diag`, `pinchB_graph`, `theta_fixed` | `tau-track/TauTrack/S47/Degenerations.lean` | `[Lean]` |
 | **An even unimodular lattice of rank 24 forces `τ(n) ≡ σ₁₁(n) (mod 691)`**, whatever its number of roots; `r_L(2n) ≡ r_L(2)·τ(n) (mod 65520)`; the Leech instance; **every non-zero Leech shell has size divisible by `65520`**; `τ(n) ≤ σ₁₁(n)` | `int_identity`, `modEq_691_of_eq`, `modEq_65520_of_eq`, `representationNumber_eq_of_lattice`, `ramanujanTau_modEq_of_lattice`, `representationNumber_modEq_of_lattice`, `leech_shell_mul_691`, `ramanujanTau_modEq_of_leech`, `dvd_representationNumber_leech`, `ramanujanTau_le_sigma` | `tau-track/TauTrack/S47/LatticeCongruence.lean` | `[Lean]` |
 | **The landscape**: `η` as the exponential of the `σ₁` series; `E₄² = E₈`, `E₄³ − E₆² = 1728Δ`, Ramanujan's convolution formula; the fifteen congruences of `S47-SOURCES.md` item 7 and Wilton's mod-23 rule; partitions; Eisenstein shapes; the Dirichlet ring; `B₁₂` and C2's six moduli; 11a1 (`a_p ≡ 1 + p mod 5`, point counts); rank-24 thetas; **`η(z)^a η(Nz)^a ≡ Δ mod N`** for `N = 2, 3, 5, 7, 11, 23` | asserts (a1)–(d) | `scripts/numerics/landscape_tau.py` | `[script]`, `n ≤ 600` |
@@ -150,6 +152,26 @@ have to supply.
     - The monodromy weight filtration of `N` on `Λ^k V`, built from the `W` above (`W_k = ∑_{i+j≤k} W_i ∧ W_j`).
     - The limit `F_∞ = lim exp(−τN)F_τ` as an element of TauCeti's `MixedHodgeStructure`.
     - A Lean statement of the fixed-part theorem as a named input, as was done for Appell–Humbert in stage 4.
+- **L5. Torsion and Tamagawa numbers: arithmetic beyond the real torus** (stage 7).
+  - *What we express.* Intersection numbers on `E × E` as wedges in `Λ⁴ = ℝω` (`Intersections.lean`):
+    `Γ_φ · Γ_ψ = deg(φ − ψ)`, the Lefschetz count `Δ · Γ_φ = deg(1 − φ)`, and the Hodge index theorem on the graphs
+    (`reduced_mul_self`), for every real-linear `φ = a + bi` commuting with `J`. Stage 6's monodromy, over a field.
+  - *Where it stops.*
+    - Frobenius is not a map of a complex torus; it lives on `E` over `𝔽_p`. So `#E(𝔽_p) = Δ · Γ_π` and "Hasse is
+      Hodge index" are `[script]` and `[source, S]` (Weil). For `E_i` the formula has the right shape (`π = a + bi`,
+      `diag_mul_endoGraph`), but identifying Frobenius with that element is outside Lean.
+    - Mathlib (Nov 2026) has Weierstrass curves, the group law, division polynomials, integral models, reduction types
+      and `WeierstrassCurve.localPolynomial` (`1 − T` at split multiplicative primes). It has no Hasse bound, no
+      isogenies with `deg = #ker`, no Tate curve, no Néron model or component group, no Tamagawa number. TauCeti has
+      function fields of elliptic curves, none of these.
+    - Torsion, component groups and indices are integral. Our `Λ^*V` over `ℝ` forgets the lattice (L2 again).
+  - *What would be needed.*
+    - Isogenies with degree, and `deg` as a positive definite quadratic form on `End(E)`. That alone gives
+      `a_p² ≤ 4p` (Weil's argument without surfaces); with the intersection pairing on `NS(E × E)` over any field it is
+      the Hodge index theorem proved here, in characteristic `p`.
+    - The Tate curve and Grothendieck's monodromy pairing, `Φ_p = coker(N)` integrally (SGA 7 IX, `[source, S]`), to
+      make `c_p` a theorem. Stage 6's `N : Gr₂ ≅ Gr₀` is its rational shadow.
+    - `H₁(E, ℤ)` inside our exterior algebra over `ℤ` (L2's need).
 
 ## Leads
 
@@ -162,6 +184,15 @@ Possible novel constructions or links noticed along the way, `[speculation]`, wi
   - The Schottky form `J` is born at genus 4 (S46).
   - Both are "first dimension where quadratic data stop sufficing". Whether there is more than the shared number here is
     open; no mechanism linking them is known to us.
+- **The chain 2, 5, 11, 23, 47** (stage 7) `[speculation]`.
+  - Stage 1: `Δ ≡ η(z)^a η(ℓz)^a (mod ℓ)` at the eta-product levels `ℓ = 2, 3, 5, 7, 11, 23` (`(ℓ + 1) ∣ 24`).
+  - Stage 7: Mazur's Eisenstein prime at level `N` is `num((N − 1)/12)`: `5` at `N = 11`, `11` at `N = 23`, `23` at
+    `N = 47` (`[script]`, `[source, S]`). So for `ℓ = 5, 11, 23`, the modulus that ties `Δ` to level `ℓ` is also the
+    Eisenstein prime at level `2ℓ + 1`.
+  - The arithmetic is elementary: `num(ℓ/6) = ℓ` for `ℓ ≥ 5`. What is not elementary is that `2, 5, 11, 23, 47` is a
+    Cunningham chain (`p ↦ 2p + 1`) passing through four of the six eta-product levels; it stops at `47`
+    (`95 = 5 · 19`). Whether the two congruences (weight 12 mod `ℓ` at level `ℓ`; weight 2 mod `ℓ` at level
+    `2ℓ + 1`) are linked by any map is open; we know of none.
 
 ## Stage 0(a): library scan (26 Nov 2026)
 
@@ -386,6 +417,145 @@ survive only a pinch adapted to them (S46's transported pinch, not formalised he
 pinch keeps the diagonal blocks and moves the cross terms. "Up to 3 / at 4" does not enter: the theorem holds in every
 dimension. The landscape (stage 1) enters through S45: `Δ`'s simple zero at the node is the same degeneration seen on
 the modular side, and stage 7(b) reads it on torsion.
+
+## Stage 7 (a, b, d, e): torsion, the Tate curve and Tamagawa numbers (26 Nov 2026)
+
+**Definitions.**
+- `E(ℚ)_tors` is the group of points of finite order. At a good prime `p ≥ 3`, reduction `E(ℚ)_tors → E(𝔽_p)` is
+  injective (`[source, S]`, Silverman VII.3.1).
+- An **Eisenstein congruence** mod `ℓ` is a congruence between a cusp form and an Eisenstein series: `a_p ≡ 1 + p`
+  (weight 2), `τ(p) ≡ 1 + p¹¹` (weight 12, `ℓ = 691`). On the Galois side the mod-`ℓ` representation has
+  semisimplification `1 ⊕ χ^{k−1}`, `χ` the mod-`ℓ` cyclotomic character.
+- The **Tate curve**. At a prime of split multiplicative reduction, `E(ℚ̄_p) ≅ ℚ̄_p^×/q^ℤ` with
+  `v_p(q) = v_p(Δ_min) = v` (Tate, `[source, S]`). `E[n]` is generated by `ζ_n` and `q^{1/n}`. A generator of tame
+  inertia fixes `ζ_n` and sends `q^{1/n} ↦ ζ_n^v q^{1/n}`: on `(ℤ/n)²` it is `M_v = [[1, v], [0, 1]]`.
+- The **component group** `Φ_p = E(ℚ_p)/E⁰(ℚ_p)`, where `E⁰` is the points reducing to non-singular points. The
+  **Tamagawa number** is `c_p = |Φ_p(𝔽_p)|`. At a split multiplicative prime `Φ_p ≅ ℤ/v` and `c_p = v`
+  (`[source, S]`, Silverman, *Advanced Topics* IV.9).
+- The **intersection number** of two curves on `E × E` is the coefficient of `ω = e₁ ∧ e₃ ∧ e₂ ∧ e₄` (the complex
+  orientation) in the wedge of their classes. `Γ_φ` is the graph of `φ = a + bi`, spanned by `(1, φ) = e₁ + a e₂ + b e₄`
+  and `(i, φi) = e₃ − b e₂ + a e₄`. So `E × 0 = Γ_0` and `Δ = Γ_1`; `0 × E = e₂ ∧ e₄`.
+
+**Result (d)** `[Lean]`, `tau-track/TauTrack/S47/Intersections.lean`:
+- The determinant and the orientation:
+  - `alternatingMap_eq_basis_det_smul`: `f(v) = det_b(v) · f(b)` for a top-degree alternating map with values in any
+    vector space. This is stage 6's lemma in basis form, proved the same way, against linear functionals.
+  - `ιMulti_four_eq_det_smul`, `omegaC_ne_zero`, `smul_omegaC_injective`: every 4-fold wedge is `det · ω`, and
+    `ω ≠ 0`, so the intersection number is well defined.
+- `endoGraph_mem`: every `Γ_φ` is Hodge (`Γ_φ = v ∧ Jv`, `planeClass_mem`).
+- `endoGraph_mul_endoGraph`: **`Γ_φ · Γ_ψ = |φ − ψ|² = deg(φ − ψ)`**.
+  - `vertClass_mul_endoGraph`, `endoGraph_mul_vertClass`: `(0 × E) · Γ_φ = 1`.
+  - `vertClass_mul_self`, `endoGraph_mul_self`: all self-intersections are 0.
+- Torsion counts:
+  - `blockClass_mul_endoGraph`: `(E × 0) · Γ_φ = deg φ = #ker φ`.
+  - `diag_mul_endoGraph`: **`Δ · Γ_φ = 1 − tr φ + deg φ = deg(1 − φ)`**, the Lefschetz number of `φ`.
+  - `diag_mul_graph_i`: `Δ · Γ_i = 2`.
+- `fourCurves_gram`: S43's four curves pair as `[[0,1,1,1],[1,0,1,1],[1,1,0,2],[1,1,2,0]]`.
+- `reducedClass`, `blockClass_mul_reduced`, `vertClass_mul_reduced`, `reduced_mul_reduced`, `reduced_mul_self`:
+  - `D_φ = Γ_φ − (E × 0) − deg φ · (0 × E)` is orthogonal to both factors;
+  - `D_φ · D_ψ = −2 Re(φψ̄)`, so `D_φ² = −2 deg φ ≤ 0`: **the Hodge index theorem on the graphs**.
+- Axioms: `propext`, `Classical.choice`, `Quot.sound` only.
+- All eight S47 modules import together. Stage 3(a) already has a general `graphClass` in the same namespace, so the
+  new one is `endoGraph`.
+
+**Results (a), (b), (d), (e)** `[script]`, `scripts/numerics/torsion_tamagawa.py` (exact, 0.3 s at `N = 500`, also
+run at `N = 1500`):
+- **(a) 11a1.**
+  - `(b₂, b₄, b₆, b₈) = (−4, −20, −79, −21)`, `Δ = −11⁵`, `c₄ = 496`, `1728Δ = c₄³ − c₆²`.
+  - `P = (5, 5)` has order 5 over `ℚ`: `2P = (16, −61)`, `3P = (16, 60)`, `4P = (5, −6) = −P`.
+  - At all 94 good `p < 500`: `a_p` from point counts equals the `q^p` coefficient of `η(z)²η(11z)²`, and
+    `5 ∣ #E(𝔽_p)`.
+  - The gcd of the `#E(𝔽_p)` is 5. With injectivity, `E(ℚ)_tors = ℤ/5` exactly. The torsion reduces injectively at
+    every good `p`.
+  - `E(𝔽_p)[5]` has 25 points when `p ≡ 1 (mod 5)` and 5 points otherwise (`p < 160`). This fits
+    `E[5] ≅ ℤ/5 ⊕ μ_5`, with Frobenius acting as `diag(1, p)`. The splitting is `[source, P]`: 11a1 is 5-isogenous to
+    both other curves of its isogeny class, so it has two rational 5-subgroups (from memory of LMFDB 11.a, not
+    fetched).
+- **(b) The Tate monodromy**, `M_v` on `(ℤ/n)²` for `n ≤ 30`, `v ∈ {1, 2, 3, 5, 6}`.
+  - The fixed subgroup has order `n · gcd(n, v)`, and `M_v` has order `n/gcd(n, v)`.
+  - For `v = 1` the fixed subgroup is exactly `⟨ζ_n⟩ = μ_n`, the toric part.
+  - For 11a1, `v = 5`, so `M_5 = 1` on `E[5]`: `E[5]` is unramified at 11.
+- **(b′) Mazur and Ogg.**
+  - The rational torsion of `J₀(N)`, `N` prime, has order `num((N − 1)/12)` (Mazur, `[source, S]`): 1 for the genus-0
+    levels, 5 at 11, 4 at 17, 3 at 19, 11 at 23.
+  - Ogg: `(0) − (∞)` is the divisor of the eta quotient `(η(z)/η(Nz))^r` for the least `r` satisfying Ligozat's
+    conditions. Its order is `r(N − 1)/24`, which equals Mazur's number at every prime `N < 60`.
+  - At level 11, `r = 12`: `(η(z)/η(11z))¹²` has divisor `5(0) − 5(∞)`.
+- **(d) Intersections.**
+  - `Γ_φ · Γ_ψ = |φ − ψ|²` on a grid of `(φ, ψ)`.
+  - The four-curve Gram has determinant `−4`. The basis change `D_φ = Γ_φ − f₁ − deg φ · f₂` brings it to
+    `U ⊕ ⟨−2⟩ ⊕ ⟨−2⟩`. With `NS(E × E) = U ⊕ End(E)(−2)` (`[source, S]`), the four curves are a `ℤ`-basis of
+    `NS(E_i × E_i)`.
+  - `E_i` (`y² = x³ − x`):
+    - `#E(𝔽_p) = Δ · Γ_π = |1 − π|²` for some `π ∈ ℤ[i]` with `ππ̄ = p`, at all 44 primes `p ≡ 1 (mod 4)` below 500;
+    - `8 ∣ #E(𝔽_p)` at those primes, and `a_p = 0` for `p ≡ 3 (mod 4)`;
+    - the automorphism `[i]` has exactly 2 fixed points over `𝔽_p`, which is `Δ · Γ_i`.
+  - **Hasse as Hodge index.** The Gram of `(E × 0, 0 × E, Δ, Γ_π)` has determinant `a_p² − 4p < 0` at every good `p`,
+    for 11a1 and for `E_i`.
+- **(e) The prime 11.**
+  - Mod 11 there are 10 affine points, including the node `(5, 5)`, so `#Ẽ(𝔽₁₁) = 11` and `a₁₁ = 1`, the eta
+    product's coefficient.
+  - The tangent cone at the node is `v² − 3u²`, and `3 = 5²` mod 11; also `−c₆` is a square mod 11. So the reduction is
+    split, and `Ẽ_ns(𝔽₁₁) ≅ 𝔾_m(𝔽₁₁)` has 10 points.
+  - **All four non-zero torsion points reduce to the node.**
+  - `v₁₁(Δ) = 5 = c₁₁` (`[source, S]`, Tate).
+  - The torsion meets `E⁰(ℚ₁₁)` only in `O`, so `E(ℚ)_tors ≅ Φ₁₁ = ℤ/5`.
+  - `c₁₁/|tors|² = 5/25 = 1/5 = L(E, 1)/Ω`, the BSD quotient checked in the side session (S48).
+
+**What it means.**
+- **One torsion group, seen four ways.** 11a1's `ℤ/5` is:
+  - the rational point `(5, 5)`;
+  - the `1` in `E[5] ≅ 1 ⊕ χ`, i.e. the Eisenstein congruence `a_p ≡ 1 + p`. The `χ = μ_5` is its Weil-pairing
+    partner;
+  - the component group at 11, since every torsion point lands on the node;
+  - the cusp difference `(0) − (∞)` on `X₀(11) = 11a1`.
+- **η twice at level 11.** `η(z)²η(11z)²` is the cusp form (it gives the `a_p`); `(η(z)/η(11z))¹²` is the function
+  whose divisor makes the torsion. Stage 1's eta product and stage 7's torsion are two uses of the same `η`.
+- **The bad prime hides from `E[5]`.**
+  - `v₁₁(q) = 5` makes inertia act trivially on `E[5]`, so `E[5]` is unramified at 11.
+  - This is the level-lowering condition (`ℓ ∣ v_p(Δ)`, Ribet, `[source, S]`). At level 1 there is no weight-2 cusp
+    form, so the mod-5 representation must be Eisenstein.
+  - Stage 1's chain `level 11 → (mod 5) → Eisenstein` is the same fact, read from the bad prime.
+- **The integral shadow of the degeneration.** Over a field, stage 6 has `N : Gr₂ ≅ Gr₀`. Over `ℤ`, for the Tate
+  curve, `N` is multiplication by `v`, and its cokernel `ℤ/v` is the component group (Grothendieck's monodromy pairing,
+  `[source, S]`). The Tamagawa number is what the isomorphism loses integrally.
+- **Intersection numbers count torsion.**
+  - `Δ · Γ_φ = #ker(1 − φ)` is the number of fixed points of `φ` (Lefschetz); for Frobenius it is `#E(𝔽_p)`.
+  - Positivity of `deg` (`D_φ² ≤ 0` off the hyperbolic plane) gives `|a_p| ≤ 2√p`. This is Weil's proof of the
+    Riemann hypothesis for elliptic curves, here in the four curves' coordinates.
+
+**Worked example.** `Δ · Γ_i`:
+- In the complex order `(e₁, e₃, e₂, e₄)` the vectors are `(1,0,1,0)`, `(0,1,0,1)`, `(1,0,0,1)`, `(0,1,−1,0)`.
+- Subtracting the first two rows from the last two leaves the block `[[−1, 1], [−1, −1]]`, of determinant `2`.
+- The fixed points of `z ↦ iz` on `ℂ/ℤ[i]`: `(1 − i)z ∈ ℤ[i]`, so `z ∈ (1 − i)⁻¹ℤ[i]/ℤ[i]`, which has
+  `|1 − i|² = 2` elements, `0` and `(1 + i)/2`. Over `𝔽_p` they are `O` and `(0, 0)`.
+
+At `p = 13` for `E_i`: `13 = 3² + 2²`, `π = 3 ± 2i`, and `|1 − π|² = 4 + 4 = 8 = #E_i(𝔽₁₃)`, so `a₁₃ = 6 = 2 · 3`.
+
+At `p = 31` for 11a1: `#E(𝔽₃₁) = 25`, so `a₃₁ = 7`. The Gram determinant is `49 − 124 = −75 < 0`, and all of `E[5]` is
+rational over `𝔽₃₁`.
+
+**Physical reading** (`docs/PHYSICS-LINKS.md` A7).
+- `1 − tr φ + deg φ` is a supertrace over `H⁰, H¹, H²` that counts fixed points: the shape of a Witten index localised
+  on the fixed points of a symmetry.
+- The Tate curve is a torus degenerating to a long thin cylinder glued with a twist. The vanishing circle winds
+  `v = 5` times, and `c₁₁` counts those windings.
+
+**Motif and four curves.**
+- The four curves now have their intersection numbers in Lean: `E × 0 = Γ_0`, `0 × E`, `Δ = Γ_1`, `Γ_i`. By the script
+  and `[source, S]` they are a `ℤ`-basis of `NS`, of discriminant `−4`.
+- **The split, once more.**
+  - The blocks `E × 0`, `0 × E` span the hyperbolic plane `U`, the diagonal side that `θ` sees.
+  - The reduced graphs `D_φ`, the cross terms (`Hom`), carry `−2 · deg`, the norm form of `End(E)`.
+  - The negativity of the cross terms is the Hasse bound. Replacing `Γ_i` by the graph of Frobenius turns the fourth
+    curve into the point count.
+- **The landscape.**
+  - `a_p ≡ 1 + p (mod 5)` is the weight-2 sibling of `τ(p) ≡ 1 + p¹¹ (mod 691)`; both are `1 ⊕ χ^{k−1}`.
+  - Both moduli are numerators of Eisenstein data: `691 ∣ num ζ(−11)` (`ζ(−11) = 691/32760`), and
+    `5 = num((11 − 1)/12)` (Mazur's Eisenstein ideal, `[source, S]`).
+- "Up to 3 / at 4" does not enter.
+
+**Not done here.** (c), isogenies on cycle classes and S43's integral gap `64 = |A_T|`, is the next iteration.
 
 ## Stage 2: Hodge classes on a complex torus in every dimension (26 Nov 2026)
 

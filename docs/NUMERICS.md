@@ -86,6 +86,30 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S47 stage 7: torsion, the Tate curve and Tamagawa numbers (26 Nov 2026, `scripts/numerics/torsion_tamagawa.py`)
+
+Standard library, exact (fractions, integers mod `p`), primes below `N = 500` by default (also run at 1500), 0.3 seconds,
+asserting. Record: `docs/S47-PROGRESS.md`, stage 7.
+- (a) 11a1:
+  - `(b₂, b₄, b₆, b₈) = (−4, −20, −79, −21)`, `Δ = −11⁵`, `c₄ = 496`, `1728Δ = c₄³ − c₆²`;
+  - `P = (5, 5)` of order 5 over `ℚ`, multiples `(16, −61)`, `(16, 60)`, `(5, −6)`;
+  - `a_p` from point counts = the coefficients of `η(z)²η(11z)²` at 94 good primes; `5 ∣ #E(𝔽_p)`, gcd 5; torsion
+    reduces injectively;
+  - `|E(𝔽_p)[5]| = 25` iff `p ≡ 1 (mod 5)`, else 5 (`p < 160`).
+- (b):
+  - the Tate monodromy `[[1, v], [0, 1]]` on `(ℤ/n)²`, `n ≤ 30`: fixed group of order `n·gcd(n, v)` (`μ_n` for `v = 1`),
+    order `n/gcd(n, v)`; trivial on `E[5]` for 11a1 (`v = 5`);
+  - Mazur's `num((N − 1)/12)` for primes `N < 60`, equal to Ogg's eta-quotient order `r(N − 1)/24` (level 11: `r = 12`,
+    order 5).
+- (d):
+  - `Γ_φ · Γ_ψ = |φ − ψ|²` as 4×4 determinants in the complex orientation; the four-curve Gram, det `−4`, and
+    `U ⊕ ⟨−2⟩ ⊕ ⟨−2⟩`;
+  - `E_i`: `#E(𝔽_p) = |1 − π|²` (44 primes `p ≡ 1 mod 4`), `8 ∣ #E(𝔽_p)`, `a_p = 0` for `p ≡ 3 mod 4`, `[i]` has 2
+    fixed points;
+  - Hasse as Hodge index: Gram of `(E × 0, 0 × E, Δ, Γ_π)` has det `a_p² − 4p < 0` (11a1 and `E_i`, every good `p`).
+- (e) at 11: 10 affine points including the node `(5, 5)`, `a₁₁ = 1`, tangent cone `v² − 3u²` (split), `−c₆` a square,
+  `|Ẽ_ns(𝔽₁₁)| = 10`, all non-zero torsion on the node, `c₁₁ = v₁₁(Δ) = 5`, `c₁₁/|tors|² = 1/5`.
+
 ## S47 stage 1: the landscape of `τ`, `σ`, `Δ`, `φ`, `η` and 691 (26 Nov 2026, `scripts/numerics/landscape_tau.py`)
 
 Standard library, exact over `ℤ` and `ℚ`, `q`-expansions to `q^600`, 0.4 seconds, asserting. Record: `docs/S47-PROGRESS.md`,

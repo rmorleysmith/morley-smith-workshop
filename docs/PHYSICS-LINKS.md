@@ -113,6 +113,21 @@ The physics column is an analogy unless it says otherwise.
   S43 stage 5). Torus sigma models are rational exactly at complex-multiplication points.
 - **Later.** Is "rational" (a larger chiral algebra) the CFT name for "more Hodge classes"?
 
+### A7. Lefschetz numbers are Witten indices; Tamagawa numbers count windings
+
+- **Mathematics.**
+  - On `E × E`, `Δ · Γ_φ = 1 − tr φ + deg φ = Σ_k (−1)^k tr(φ* | H^k(E))`, the number of fixed points of `φ`
+    (`[Lean]` for `φ = a + bi`, S47 stage 7(d)). For Frobenius it is `#E(𝔽_p)` (`[script]`).
+  - At a split multiplicative prime the Tate curve `ℚ_p^×/q^ℤ` has component group `ℤ/v_p(q)`, the cokernel of the
+    integral monodromy `ℤ → ℤ`, `x ↦ v x` (`[script]` for 11a1, `[source, S]` in general).
+- **Physics** (`[memory]`, standard).
+  - A supertrace over cohomology that counts fixed points is the shape of the Witten index `tr (−1)^F e^{−βH}`
+    localised on the fixed points of a symmetry (Atiyah–Bott, Lefschetz).
+  - The Tate curve is a torus with nome `q → 0`: a long thin cylinder glued with a twist. `v_p(q)` counts the windings
+    of the vanishing circle.
+- **Later.** Is `c_p` the number of sectors labelled by a discrete `ℤ/v` charge of the degenerate torus? S48 needs
+  `c_p` in BSD, so a physical reading of the Tamagawa factor would be useful there.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691

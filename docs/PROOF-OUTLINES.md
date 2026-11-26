@@ -4070,3 +4070,19 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
    hypothesis), expand `Tw_j = w_j + Nw_j`, and conclude by step 4.
 6. **Instances.** Membership through `Fin.forall_fin_two` and `subset_span`. Non-membership through
    `mem_span_range_iff_exists_fun`: two coordinates force both coefficients to 0, and a third gives `1 = 0`.
+
+### S47 stage 7(d). Intersection numbers on `E × E` as wedges (`tau-track/TauTrack/S47/Intersections.lean`, 26 Nov 2026)
+
+1. **Alternating maps are determinants.** For `f : W [⋀^Fin k]→ₗ P` and a basis `b` of `W`, `f(v) = det_b(v) · f(b)`:
+   test against every functional `φ`; `φ ∘ f = (φ ∘ f)(b) · det_b` (`AlternatingMap.eq_smul_basis_det`).
+2. **The orientation.** `basisC` is the standard basis reindexed by `complexOrder = (e₁, e₃, e₂, e₄)`
+   (`Basis.reindex`); `ω = ιMulti basisC`. So every 4-fold wedge is `det_{basisC}(v) · ω`, and `ω ≠ 0` by stage 6's
+   `ιMulti_ne_zero_of_linearIndependent`.
+3. **Products.** `ιMulti 2 u * ιMulti 2 w = ιMulti 4 (u ++ w)` (`ιMulti_apply`, associativity).
+   `det_{basisC}(v)` is the matrix `v j (complexOrder i)` (`Basis.det_apply`, definitional).
+4. **The determinant.** `Matrix.det_succ_row_zero` twice with `Fin.sum_univ_succ` and `Pi.single_apply`; `ring` gives
+   `(a − c)² + (b − d)²`, and `1` for `0 × E` against a graph.
+5. **Hodge.** `J(e₁ + a e₂ + b e₄) = e₃ − b e₂ + a e₄` (`J4_e₁`, `J4_e₂`, `J4_e₄`, `module`), so `Γ_φ = v ∧ Jv` and
+   `planeClass_mem` applies.
+6. **Hodge index.** Expand `D_φ · D_ψ` bilinearly (`mul_sub`, `sub_mul`, `smul_mul_assoc`, `mul_smul_comm`), rewrite
+   each product by step 4, and close with `module`: `−2(ac + bd)`.
