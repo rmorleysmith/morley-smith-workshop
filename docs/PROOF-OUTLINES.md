@@ -4272,3 +4272,22 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
 7. **Level 11.** `p` is the inclusion of the period group, whose range is the group itself; S35(g) says `k·I₀` is a
    period iff `5 ∣ k`. Order exactly 5: `5·[I₀] = 0` and `[I₀] ≠ 0`, with 5 prime.
 
+### S48 stage 5(b). Extensions on TauCeti's `MixedHodgeStructure` (`tau-track/TauTrack/S48/MixedExtension.lean`, 26 Nov 2026)
+
+1. **`g(W_k) = W_k`.** `g x = (g x − x) + x` gives `⊂`. For `⊃`: `W_m = 0` for some `m`; induct upwards. Given
+   `x ∈ W_{n+1}`, `w = g x − x ∈ W_n = g(W_n)`, so `w = g w′`, and `g(x − w′) = x`.
+2. **The bigrading moves.** Independence passes through the order isomorphism `U ↦ g(U)`; the formulas for `W_k`
+   and `F^p` are images of sums; the conjugation condition is the computation
+   `conj(gx) = gy + (w + conj(gx − x) − (gy − y))`.
+3. **`twist`.** `ofIsHodgeBigrading` with the bounds of `X` (`g` is onto, and `g(0) = 0`).
+4. **The shear.** `(s_ζ − 1)(x, c) = (cζ, 0)`. In `W_k(X × ℤ(m)) = W_kX × W_kℤ(m)`: for `k < −2m` the second factor is
+   0, so `c = 0`; for `k ≥ −2m`, `ζ ∈ W_{−2m−1} ⊂ W_{k−1}`.
+5. **`F` of the extension.** `x ∈ s_ζ(S)` iff `s_ζ⁻¹x ∈ S`, and `s_ζ⁻¹(x, c) = (x − cζ, c)`; `F^pℤ(m)` is everything
+   for `p ≤ −m` and 0 above.
+6. **Shears.** (⇒) apply to the lift `(ζ, 1) ∈ F^{−m}`. (⇐) `(x + cμ) − cζ′ = (x − cζ) − c(ζ′ − ζ − μ)`, and
+   `F^{−m} ⊂ F^p` for `p ≤ −m`; for `p > −m`, `c = 0`.
+7. **The link.** `ζ′ − ζ − ι(μ) ∈ F^{−m}` is `[ζ′] − [ζ] = p(μ)` in the quotient; then `exists_isExtIso_iff`.
+8. **Morphisms.** The complex extensions of `inl`, `snd` are TauCeti's `inl_toLinearMap`, `snd_toLinearMap`; then 5.
+9. **Rational splitting.** `0 − ζ + l/n = −(1/n)(nζ − l)`.
+10. **Siegel.** `siegelHodgeStructure Z` has weight `1 = −2·(−1) − 1`, and `W₁ = ⊤` for a pure structure.
+

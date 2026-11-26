@@ -27,7 +27,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 2 | B1: **the Abel–Jacobi curve class `γ = Σ a_k ∧ b_k` is Hodge on `ℂ^g/(ℤ^g + Zℤ^g)` for every `Z ∈ ℍ_g`**, and so is every divided power `γ^d/d!`; `Λ(A)` sends the bivector of `S` to that of `ASAᵀ`; Poincaré's formula as a named input (`S48/AbelJacobiClass.lean`); off the product locus the single axis classes are not Hodge (`scripts/numerics/curve_class_hodge.py`) | done 26 Nov 2026 | see git log |
 | 3 | D2, D1. (a): **the secant condition as arithmetic in `ℚ[Θ]`**: for `n = 3`, `ch(I(kΘ)) ∈ ⟨α, β⟩` iff `k = 1`, `m = d + 1` (Markman's sheaf); `ch = α + β`; the line through `ch(F^∨)` and `ch(F)` meets `t ↦ exp(tΘ)` only at `t² = −d`; for `n = 2`, the ideal sheaf of `d` points has `ch = α`; for genus `≥ 4` curve-ideal sheaves are never secant (`scripts/numerics/secant_sheaf.py`). (b): Lean: **`ΛM` as a module over the Clifford algebra of `M* × M`** (wedge and contraction), written directly on `ExteriorAlgebra R M` (TauCeti has the general theory, `spinAction`); the anticommutator is Markman's pairing; **annihilators of spinors are isotropic**; **the spinor `1` is annihilated exactly by `M* × 0`, and `1 + a ∧ b` by the graph `{(d, d(b)a − d(a)b)}`** (`S48/SpinorModule.lean`) | done 26 Nov 2026 | see git log |
 | 4 | A3: **the isogeny cycles `T_n = Σ_{deg φ = n} Γ_φ` on `E_i × E_i`**: `D_φ` is linear in `φ`; `[T_n] = r₂(n)([E × 0] + n[0 × E])`; `Δ · T_n = (n + 1)r₂(n)`; `T_m · T_n = (m + n)r₂(m)r₂(n)`; each `T_n` Hodge (`S48/HeckeCycles.lean`); `r₂` as the coefficients of `θ²`, and the primary sum of `φ²` as `η(4z)⁶` (`scripts/numerics/isogeny_cycles.py`) | done 26 Nov 2026 | see git log |
-| 5 | C1: points as extensions. (a): **a point of a complex torus as an extension of `ℤ` by the lattice**: the extension `E_z` (the lattice `H × ℤ` with period map `(h, n) ↦ p(h) − n·z`); **`E_z ≅ E_{z′}` iff `z′ − z` is a period**, so the classes are the points of the torus `L/p(H)`; **an integral class in `F⁰` lifting 1 exists iff the class is zero**; the Baer sum is the sum of the points; **the cusp class at level 11 has order exactly 5** (`S48/PointExtension.lean`); the classes of the cusp and of the four Heegner points in coordinates `ℝ²/ℤ²` (`scripts/numerics/point_extensions_11a.py`). (b), next: the same object as an instance of TauCeti's `MixedHodgeStructure`, or a construction sheet | (a) done 26 Nov 2026 | see git log |
+| 5 | C1: points as extensions. (a): **a point of a complex torus as an extension of `ℤ` by the lattice**: the extension `E_z` (the lattice `H × ℤ` with period map `(h, n) ↦ p(h) − n·z`); **`E_z ≅ E_{z′}` iff `z′ − z` is a period**, so the classes are the points of the torus `L/p(H)`; **an integral class in `F⁰` lifting 1 exists iff the class is zero**; the Baer sum is the sum of the points; **the cusp class at level 11 has order exactly 5** (`S48/PointExtension.lean`); the classes of the cusp and of the four Heegner points in coordinates `ℝ²/ℤ²` (`scripts/numerics/point_extensions_11a.py`). (b): **the same object as a mixed Hodge structure in TauCeti's sense**: the twist of a mixed Hodge structure by an automorphism acting trivially on the weight-graded pieces is a mixed Hodge structure; **the extension of `ℤ(m)` by `X` attached to `ζ ∈ W_{−2m−1}X_ℂ`**, with its Hodge filtration, the maps `X → E_ζ → ℤ(m)` as morphisms, and **shears between two of them respect `F` iff `ζ′ − ζ − μ ∈ F^{−m}`**, which for integral `μ` is the classification of (a); **torsion classes split over `ℚ`**; the example for every `Z ∈ ℍ_n` (`S48/MixedExtension.lean`) | done 26 Nov 2026 | see git log |
 | 6 | D3: Markman at `n = 1, 2` in our coordinates | | |
 | 7 | B2 and the eta congruence mod 11 | | |
 | 8 | A2: Gross–Zagier and Gross–Kohnen–Zagier numerically | | |
@@ -47,7 +47,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 3 | The secant sheaf count `m = d + 1`, `k = 1` | `[script]` (stage 3(a)); the Chern characters fed to it are `[hand]` | `[script]` | 3(a) | done |
 | 4 | Hecke correspondences on `E_i × E_i` (the isogeny cycles `T_n`) | `[Lean]` (stage 4) | `[Lean]` | 4 | done |
 | 5 | `η(z)²η(11z)² ≡ Δ (mod 11)` | `[script]` | `[Lean]` | 7 | |
-| 6 | Points as extensions | `[Lean]` in the period-map model, with integral isomorphisms (stage 5(a)); the general theorem (Carlson) `[memory]`; the instance on TauCeti's `MixedHodgeStructure` not yet built | `[Lean]` | 5 | (a) done; (b) next |
+| 6 | Points as extensions | `[Lean]`: the period-map model with integral isomorphisms (5(a)); the mixed Hodge structure on TauCeti's `MixedHodgeStructure`, with the two classifications matched (5(b)). `[memory]`: Carlson's general theorem; not computed: the `Ext¹` group of the category | `[Lean]` | 5 | done |
 | 7 | The Clifford module; Markman at `n = 1` | the module and the first pure spinors: `[Lean]` (stage 3(b)); Markman at `n = 1`: `[hand]` | `[Lean]` | 3(b), 6 | 3(b) done; stage 6 next for the rest |
 | 8 | `θ^c/c!` primitive; S43's gap 64 | `[script]` | `[Lean]` | 11 | |
 | 9 | Gross–Zagier, Gross–Kohnen–Zagier numerically | new | `[script]` | 8 | |
@@ -59,6 +59,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **Extensions on TauCeti's `MixedHodgeStructure`**: `g` acts trivially on the weight-graded pieces (`(g − 1)W_k ⊂ W_{k−1}`) ⟹ `g(W_k) = W_k`, and Deligne's bigrading moved by `g` is a Hodge bigrading for `(W, g·F)`; **the twist `(W, g·F)` is a mixed Hodge structure**; the shear `(x, c) ↦ (x + c·ζ, c)`; `ℤ(m)` through `ofPure`; `W_k(X × Y)_ℂ` is the product; the shear acts trivially on the graded pieces of `X × ℤ(m)` when `ζ ∈ W_{−2m−1}`; **`extension X m ζ`**; its `W` is the product's; **`(x, c) ∈ F^p` iff `x − c·ζ ∈ F^pX` and (`c = 0` for `p > −m`)**; `(ζ, 1) ∈ F^{−m}`; **the morphisms `X → extension → ℤ(m)`**, composite zero; **the shear by `μ` maps `F_ζ` into `F_{ζ′}` iff `ζ′ − ζ − μ ∈ F^{−m}X`**; **for integral `μ` this is `E_z ≅ E_{z′}` of stage 5(a)**, with the period map `X_ℤ → X_ℂ/F^{−m}`; **if `n·ζ` is integral mod `F^{−m}`, the rational shear by `−l/n` splits the extension**; `siegelExtension Z ζ` for every `Z ∈ ℍ_n`, with its `F¹` | `ActsTriviallyOnGraded`, `.map_WC_le`, `.le_map_WC`, `.map_WC_eq`, `.isHodgeBigrading`, `twist`, `twist_WQ`, `twist_F`, `shearC`, `shearC_apply`, `shearC_symm_apply`, `tateMHS`, `prod_WC`, `actsTriviallyOnGraded_shearC`, `extension`, `extension_WQ`, `mem_extension_F`, `mem_extension_F_neg`, `lift_mem_extension_F`, `shearC_map_F_iff`, `extensionInl`, `extensionSnd`, `extensionSnd_comp_extensionInl`, `shearC_rational_split`, `periodMap`, `exists_shear_iff_isExtIso`, `siegelMHS`, `siegelExtension`, `mem_siegelExtension_F_one` | `tau-track/TauTrack/S48/MixedExtension.lean` | `[Lean]` (uses TauCeti's `ofIsHodgeBigrading`, Deligne's bigrading, `prod`, `tate`) |
 | **A point of a torus as an extension**: the period map `p_z(h, n) = p(h) − n·z` of `E_z` on `H × ℤ`; isomorphisms of extensions (identity on `H` and on `ℤ`, compatible with the period maps); the shear `(h, n) ↦ (h + nμ, n)`; **`E_z ≅ E_{z′}` iff `z′ − z ∈ p(H)`**; split iff `z ∈ p(H)`; **an integral lift of 1 killed by the period map exists iff `z ∈ p(H)`**; the class map `L → L/p(H)`, onto, with **equal classes iff isomorphic**; **Baer sum: `p_z(h, n) + p_{z′}(h′, n) = p_{z+z′}(h + h′, n)`**; a map that is the identity on `H_ℂ` carries `ker P` into `ker P′` iff `P′ ∘ φ = P`; **level 11: the extension of `k·((0) − (∞))` splits iff `5 ∣ k`; the class has order exactly 5** | `perExt`, `perExt_apply`, `IsExtIso`, `shear`, `exists_isExtIso_iff`, `exists_isExtIso_zero_iff`, `exists_lift_iff`, `extClass`, `extClass_surjective`, `extClass_eq_iff`, `extClass_eq_zero_iff`, `perExt_add`, `comp_eq_iff_ker`, `cusp_extension_split_iff`, `addOrderOf_extClass_cusp` | `tau-track/TauTrack/S48/PointExtension.lean` | `[Lean]` (any abelian groups `H`, `L`; the level-11 part uses S35(g)) |
 | **Extension classes on 11a1 in coordinates**: `z = aΩ + bω₂`, class `(a, b) ∈ ℝ²/ℤ²`; the cusp: `φ(0) = L(f, 1) = Ω/5`, class `(1/5, 0)`, `n·z` a period iff `5 ∣ n` (`n ≤ 25`); the four Heegner classes: `5(2a + b) ∈ ℤ` (the trace is 5-torsion), no multiple `n ≤ 2000` is a period; **the point of `z₋₇ + z₋₈` is the chord sum `P₋₇ + P₋₈`**, and of `2z₋₇` the tangent double | asserts A–C | `scripts/numerics/point_extensions_11a.py` | `[script]` (mpmath, 50 digits) |
 | **The isogeny cycles on `E_i × E_i`**: **`D_φ = a·D₁ + b·D_i`** (the reduced class is linear in `φ = a + bi`); the Gaussian integers of norm `n` as a finite set, `r₂(n)` its size, stable under `φ ↦ −φ`, coordinates summing to 0; `T_n = Σ Γ_φ`, a Hodge class; **`[T_n] = r₂(n)·[E × 0] + n·r₂(n)·[0 × E]`**; **`Δ · T_n = (n + 1)·r₂(n)`**; **`T_m · T_n = (m + n)·r₂(m)·r₂(n)`**; `r₂(0..5) = 1, 4, 4, 0, 4, 8` | `reducedClass_eq`, `gaussNorm`, `mem_gaussNorm`, `r₂`, `neg_mem_gaussNorm`, `sum_fst_gaussNorm`, `sum_snd_gaussNorm`, `heckeCycle`, `heckeCycle_mem`, `heckeCycle_eq`, `diag_mul_heckeCycle`, `heckeCycle_mul_heckeCycle`, `r₂_values` | `tau-track/TauTrack/S48/HeckeCycles.lean` | `[Lean]` |
@@ -90,8 +91,15 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
   Lean has no curve of genus `g` with a map to its Jacobian torus. The equivalence "fixed by the circle ⟺ killed by
   the derivation `J_*`" used in the script is `[hand]`.
 
-- **Stage 5(a): what the Lean statement does not contain.**
-  - That `(H × ℤ, W, F)` is a mixed Hodge structure in TauCeti's sense (`MixedHodgeStructure`): stage 5(b).
+- **Stage 5: what the Lean statements do not contain.**
+  - (Done in 5(b): `(X_ℤ × ℤ, W, F)` is a mixed Hodge structure in TauCeti's sense.)
+  - Exactness of `X → E_ζ → ℤ(m)` in the abelian category (kernel and cokernel); Lean has the two morphisms and
+    that the composite is zero.
+  - The group `Ext¹` of TauCeti's category (`ExactStructure.Ext1`, Yoneda, with Baer sum) for the pair
+    `(ℤ(m), X)`, and its identification with `X_ℂ/(F^{−m} + X_ℚ)`. Lean has the family `ζ ↦ E_ζ` and the shears between
+    its members, not the statement that these are all extensions and all isomorphisms.
+  - The rational shear of `shearC_rational_split` as a `Hom` of the category (its rational map and the
+    compatibility with `W` are not written; the statement is about `F`).
   - That every extension of `ℤ` by `H` is some `E_z` (`[hand]`: the lattice sequence splits because `ℤ` is free; and
     `M_ℂ/F⁰M_ℂ ≅ H_ℂ/F⁰H_ℂ = L` because `F⁰` meets `H_ℂ` in `F⁰H_ℂ` and maps onto the quotient `ℂ`).
   - That `E_z` is the relative homology `H₁(E, {O, P}; ℤ)` (`[memory]`).
@@ -158,6 +166,12 @@ and why, what works nearby, what is missing, what to read.
     pure spinor, and Markman's `exp(±√−d·Θ)` are the same object with a parameter: `exp(tγ) = Σ t^d e_d`.
   - His secant plane is then `⟨Σ(−d)^j e_{2j}, Σ(−d)^j e_{2j+1}⟩` in our notation. Stage 6 should prove the
     annihilator of `exp(tγ)` and use it.
+
+- **Stage 9 from `extension`** (stage 5(b)) `[speculation]`, the mechanism `[Lean]`. `extension (tateMHS 1) 0 ζ` is an
+  extension of `ℤ(0)` by `ℤ(1)` (weight `−2`, so every `ζ ∈ ℂ` is allowed). `F⁰ℤ(1) = 0`, so by `shearC_map_F_iff` two of
+  them are joined by an integral shear iff `ζ′ − ζ ∈ ℤ`: the classes are `ℂ/ℤ`, which `exp(2πi·)` identifies with `ℂ^×`.
+  The Tate parameter `q` of a curve with multiplicative reduction should be such a class (`[memory]`). Stage 9 can
+  start from this definition.
 
 - **Cycle-valued theta series with harmonic weights** (stage 4) `[speculation]`, the numbers `[script]`.
   - `Σ_φ [Γ_φ] q^{deg φ} = θ²·[E × 0] + (q d/dq θ²)·[0 × E]`: the cross terms cancel. Weighting by a harmonic polynomial
@@ -757,3 +771,86 @@ around one cycle), and a point of infinite order has a phase that never returns 
   cusp class.
 - *The landscape.* The level-11 form supplies everything: its periods are `p`, its integrals to cusps and CM points
   are the `z`, and `L(f, 1)` is the cusp class.
+
+## Stage 5(b): the extension as a mixed Hodge structure in TauCeti's sense (26 Nov 2026)
+
+**Search first.**
+- TauCeti `Geometry/Hodge/Mixed/Bigrading.lean`: `IsHodgeBigrading` and `ofIsHodgeBigrading` (a pair of filtrations with
+  a bigrading is a mixed Hodge structure), `isHodgeBigrading_deligneSplittingFamily` (every mixed Hodge structure has
+  one), `IsHodgeBigrading.prod`. `Mixed/Prod.lean`: the product, with `inl`, `inr`, `fst`, `snd` as morphisms.
+  `Tate/Basic.lean`: `tate m`. `Mixed/Basic.lean`: `ofPure`, `tateMixed` (body not exposed, so we use `ofPure` directly).
+- Not found: twists by unipotent automorphisms; extensions that are not products.
+- Ours: `Siegel/Hodge.lean`, `siegelHodgeStructure Z` (weight 1, for every `Z ∈ ℍ_n`).
+
+**Objects.**
+- A **mixed Hodge structure** `X` in TauCeti's form: a lattice `X_ℤ` with its rational and complex versions `X_ℚ`, `X_ℂ`;
+  the weight filtration `W_k ⊂ X_ℚ` (increasing); the Hodge filtration `F^p ⊂ X_ℂ` (decreasing); every quotient
+  `W_k/W_{k−1}` a Hodge structure of weight `k`. `W_kX_ℂ` is the weight step tensored with `ℂ`.
+- **Deligne's bigrading** `I^{p,q} ⊂ X_ℂ`: a direct-sum decomposition `X_ℂ = ⊕ I^{p,q}` with
+  `W_k = ⊕_{p+q ≤ k} I^{p,q}` and `F^p = ⊕_{p′ ≥ p} I^{p′,q}`, and with the conjugate of `I^{p,q}` equal to `I^{q,p}` modulo
+  `W_{p+q−1}`. It replaces the Hodge decomposition of a pure structure.
+- The **Tate structure** `ℤ(m)`: the lattice `ℤ`, of weight `−2m` and type `(−m, −m)`. `ℤ(0)` is the `ℤ` of stage 5(a).
+- The **product** `X × ℤ(m)`: the split extension.
+- A vector `ζ ∈ W_{−2m−1}X_ℂ`. (If `X` is pure of weight `−2m − 1`, every `ζ ∈ X_ℂ`.)
+
+**Maps.**
+- A complex-linear automorphism `g` of `X_ℂ` that **acts trivially on the weight-graded pieces**:
+  `(g − 1)W_k ⊂ W_{k−1}` for every `k`. In a basis adapted to `W` it is block upper triangular with identity blocks
+  on the diagonal (a **unipotent** matrix).
+- The **shear** `s_ζ(x, c) = (x + c·ζ, c)` on `X_ℂ × ℂ`.
+- A **morphism** of mixed Hodge structures (TauCeti): a `ℚ`-linear map that preserves `W` and whose complex
+  extension preserves `F`.
+- The **period map** `X_ℤ → X_ℂ/F^{−m}`.
+
+**Result** `[Lean]`, `tau-track/TauTrack/S48/MixedExtension.lean` (standard axioms, no `sorry`).
+- `twist`: **if `g` acts trivially on the weight-graded pieces of `X`, then `(W, g·F)` is a mixed Hodge structure.**
+- `extension X m ζ`: **the mixed Hodge structure on `X_ℤ × ℤ` with `W` that of `X × ℤ(m)` and `F = s_ζ(F_X × F_{ℤ(m)})`.**
+  - `mem_extension_F`: `(x, c) ∈ F^p` iff `x − c·ζ ∈ F^pX`, and `c = 0` when `p > −m`.
+  - For `m = 0`, `p = 0`: `F⁰` is the kernel of `(x, c) ↦ [x] − c·[ζ]` in `X_ℂ/F⁰`: the period map `p_z` of stage 5(a),
+    with `z = [ζ]`.
+- `extensionInl`, `extensionSnd`: `X → extension X m ζ → ℤ(m)` are morphisms, with composite zero.
+- `shearC_map_F_iff`: **`s_μ` carries `F` of `extension X m ζ` into `F` of `extension X m ζ′` iff
+  `ζ′ − ζ − μ ∈ F^{−m}X`.**
+- `exists_shear_iff_isExtIso`: **for integral `μ` this is the classification of stage 5(a)**: such a shear exists iff
+  `E_z ≅ E_{z′}` there, for the period map `X_ℤ → X_ℂ/F^{−m}`.
+- `shearC_rational_split`: **a torsion class splits over `ℚ`.** If `n·ζ − l ∈ F^{−m}` with `l` integral and `n ≠ 0`, the
+  shear by `−l/n` carries `F_ζ` into `F₀`.
+- `siegelExtension Z ζ`: for every `Z ∈ ℍ_n` and `ζ ∈ ℂ^{2n}`, the extension of `ℤ(−1)` by `H¹` of the torus
+  `ℂⁿ/(ℤⁿ + Zℤⁿ)` (weights 1 and 2; `m = −1`).
+
+**Proof of the twist** (the idea). Take Deligne's bigrading `I` of `X` and put `I′ = g(I)`.
+- `g(W_k) = W_k`: one inclusion is the hypothesis; the other by induction up the filtration, which starts at 0.
+- So `W_k = ⊕_{p+q ≤ k} g(I^{p,q})` and `g·F^p = ⊕_{p′ ≥ p} g(I^{p′,q})`; independence is kept by an isomorphism.
+- Conjugation: for `x ∈ I^{p,q}`, `conj(gx) = conj(x) + conj((g − 1)x)`. The last term is in `W_{p+q−1}`. And
+  `conj(x) = y + w` with `y ∈ I^{q,p}`, `w ∈ W_{p+q−1}`, and `y = gy − (g − 1)y`.
+- TauCeti's `ofIsHodgeBigrading` then gives purity of every graded piece.
+
+**Worked example** (`[hand]`, symbolic; the Lean statements above with `m = 0`). `E = ℂ/(ℤ + ℤτ)`, `X = H₁(E)`, `X_ℂ = ℂ²`
+with period map `P(x₁, x₂) = x₁ + τx₂`, so `F⁰X = ℂ·(τ, −1)`. Take `ζ = (z, 0)`, so `P(ζ) = z`.
+- On `ℂ³`: `F⁰ = ⟨(τ, −1, 0), (z, 0, 1)⟩`, `W₋₁ = {x₃ = 0}`.
+- The bigrading: `I^{0,−1} = ℂ·(τ, −1, 0)`, `I^{−1,0} = ℂ·(τ̄, −1, 0)`, `I^{0,0} = ℂ·(z, 0, 1)`. The conjugate of `(z, 0, 1)` is
+  `(z̄, 0, 1) = (z, 0, 1) + (z̄ − z, 0, 0)`, in `I^{0,0} + W₋₁`. The three lines are independent because `τ ≠ τ̄`.
+- The cusp class of 11a1 in units of `Ω`: `z = 1/5`. The rational shear by `μ = (−1/5, 0)` sends `(1/5, 0, 1)` to
+  `(0, 0, 1)`: the extension splits over `ℚ`. No integral `μ` does (`1/5 ∉ ℤ + ℤτ`): order 5 over `ℤ` (stage 5(a)).
+
+**What it means.**
+1. The object of stage 5(a) is a mixed Hodge structure in the library's sense, and the two classifications agree.
+2. The mixed Hodge structures with given graded pieces are moved around by the automorphisms that act trivially on
+   those pieces. For two pieces `X` and `ℤ(m)` such an automorphism is a shear by `ζ ∈ Hom(ℤ(m), X)_ℂ`, and
+   `shearC_map_F_iff` says which `ζ` give the same extension: those differing by `F^{−m}` plus a lattice vector.
+   This is the shape of Carlson's formula `X_ℂ/(F^{−m} + X_ℤ)`, proved for this family; the general theorem is `[memory]`.
+3. Integral against rational, as theorems: the cusp class has order 5 with integral isomorphisms (5(a)) and is
+   trivial with rational ones (`shearC_rational_split`). TauCeti's category has rational morphisms.
+
+**Physical reading.** None beyond stage 5(a) (link A13).
+
+**The tandem line.**
+- *Twin (BSD).* The points of stage 5(a) and stage 1: each is now an object of the category in which Hodge classes
+  are morphisms. A Hodge class of `E_ζ` lifting the generator is a rational vector `(ζ + f, 1)` with `f ∈ F^{−m}`; it
+  exists iff the class is torsion (`[hand]`).
+- *Special point and transport.* None used. The family `ζ ↦ E_ζ` over the torus is the object that a transport
+  mechanism would move (`[hand]`).
+- *Four curves, Heegner points, the split.* `siegelExtension` at `n = 1`, `Z = i` is the curve `E_i`. The split again:
+  the diagonal blocks of `g` are the graded pieces `X` and `ℤ(m)`; the extension is the off-diagonal block
+  `ζ ∈ Hom(ℤ(m), X)_ℂ`.
+- *The landscape.* At level 11, `L(f, 1)/Ω = 1/5` is rational, and that rationality is the splitting over `ℚ`.
