@@ -827,8 +827,9 @@ mass formula and Siegel–Weil as `[source, S]`:
   `Δ`, of the shape of Ramanujan's `τ(n) ≡ σ₁₁(n) (mod 691)` (`[hand]` from the identity; congruences of this kind for
   Ikeda lifts are studied by Katsurada and Mizumoto, `[memory]`, not checked).
 
-**Not written: the fork's categorical entries.** The brief allows the categorical entries proposed in a fork session
-only where the owner agrees; they are not in this repository and were not written. The final message of the loop asks.
+**The fork's categorical entries** (proposed in a fork session on 26 Nov 2026, held back by the brief until the
+owner agreed): written on the owner's word (26 Nov 2026, after the loop) as `docs/DICTIONARY.md` §9, six entries, with one
+precision added: Mellin is a linear bridge between the Cauchy and Dirichlet rings, not a ring map.
 
 **Worked example.** For `(E₈ ⊕ E₈, D₁₆⁺)`: `thetaLimit_eq_of_le` turns `Θ⁽³⁾_{E₈⊕E₈} = Θ⁽³⁾_{D₁₆⁺}` (Witt, Igusa, Kneser) into
 agreement in degrees 0, 1, 2, 3; `isCusp_thetaLimit_sub_succ` makes the degree-4 difference `J⁽⁴⁾` a cusp form; its

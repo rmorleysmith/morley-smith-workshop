@@ -4,7 +4,7 @@
 `A_g` of principally polarised abelian varieties. Rows S41 (flux quanta and poles on the Fermat quartic) and S42 (from
 Dirichlet to Hecke, Artin and Deligne) are background; pointers are in §12. Records: `docs/S43-PROGRESS.md`,
 `docs/S44-PROGRESS.md`, `docs/S45-PROGRESS.md`, `docs/S46-PROGRESS.md`; numerics: `docs/NUMERICS.md`; proof outlines:
-`docs/PROOF-OUTLINES.md`; terms: `docs/DICTIONARY.md` §5–§8.
+`docs/PROOF-OUTLINES.md`; terms: `docs/DICTIONARY.md` §5–§9 (§9: the categorical dictionary).
 
 **Grades.** `[Lean]` proved in Lean in `tau-track/` with no `sorry`; `[script]` asserted by a script in `scripts/numerics/`
 that has been run and exits 0; `[source, P]` read in the source itself; `[source, S]` stated in a secondary account;
@@ -279,7 +279,7 @@ monodromy; the polarisation of the limit; Brosnan's statement that Weil fourfold
 - A formula for the coefficients of `J` from those of `Δ`.
 - Three items of stage 7(b).
 - The polarisation of the limit mixed Hodge structures.
-- The fork's proposed categorical entries, which wait for the owner.
+- (The fork's categorical entries were written on the owner's word as `docs/DICTIONARY.md` §9.)
 
 ## 12. Pointers
 

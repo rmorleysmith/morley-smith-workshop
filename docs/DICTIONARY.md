@@ -484,3 +484,76 @@ compatible with the system, and the universal property identifies cones with map
 spaces `M_k^{(m)}` an inverse system; its limit `towerLimit k` and the theta cone `thetaLimit` (one element per even
 unimodular lattice) `[Lean: Siegel/SiegelPhiTower.lean]`; with `Θ_{L⊕M} = Θ_LΘ_M`, the theta maps form a cone from the
 monoid of lattices.
+
+## 9. A categorical dictionary (proposed in a fork session, 26 Nov 2026; written on the owner's word, 26 Nov 2026)
+
+Six entries that restate the corpus's constructions in categorical language. Each one names what is in a library and
+what is only a reading. Tags as in §8. Attributions marked `[memory]` were not re-read for this section.
+
+**Groupoid cardinality = orbifold Euler characteristic** (old: "the mass"; "counting with weights `1/|Aut|`"). The
+*cardinality* (*mass*) of a groupoid with finitely many isomorphism classes of objects, each with finite automorphism group,
+is `∑_{[x]} 1/|Aut x|` (Baez–Dolan 2001). In Lean: `TauCeti.groupoidMass`, which is multiplicative on products,
+additive on finite disjoint unions, and gives `#Y/#G` for the action groupoid of a finite group
+`[Lean: TauCeti/CategoryTheory/Groupoid/Mass.lean]`. For a quotient orbifold `[X/G]` with `G` finite, the orbifold Euler
+characteristic `χ(X)/|G|` is the same kind of weighted count, and for a point it is the mass `[hand]`.
+*Examples:*
+- the groupoid of rank-16 even unimodular lattices and their isometries has mass `691/277667181515243520000`, which is
+  Siegel's mass formula `[script: siegel_weil_mass.py]`;
+- the Morse count on the modular curve weights each critical point by `1/|Stab|`:
+  `1/3 − 1/2 + 1 = 5/6 = χ^{orb}(PSL(2, ℤ)\ℍ) + 1` `[script: cusp_flow.py]`;
+- `χ^{orb}(M_{1,1}) = ζ(−1) = −1/12` (Harer–Zagier, `[memory]`), with `SL(2, ℤ)` acting through `−1` as well.
+
+**Theta as a monoidal functor; Hodge in `Hom`** (old: "the theta map is multiplicative"). Even unimodular lattices and
+their isometries form a symmetric monoidal groupoid under `⊕`. For each degree `g`, `L ↦ Θ_L^{(g)}` is a monoidal functor
+from it to the commutative ring of Siegel modular forms, viewed as a discrete monoidal category: isometric lattices have
+the same theta series, and `Θ_{L⊕M} = Θ_LΘ_M` `[Lean: siegelTheta_orthSum]`. By `ΦΘ = Θ` these functors form a cone over
+the inverse system of Φ `[Lean: thetaLimit]`. The Hodge classes of a product are the other half of the split:
+`H²(A × B) = H²(A) ⊕ H²(B) ⊕ (H¹(A) ⊗ H¹(B))`, and the Hodge classes in the cross term are `Hom(A, B^∨) ⊗ ℚ`, the
+morphisms of the category of abelian varieties (`[source, S]`, standard). In short, theta sees the monoidal structure
+(objects and `⊕`), and Hodge sees the morphisms (`Hom`).
+*Example:* on `E_i × E_i` the cross parts of `Δ` and `Γ_i` span `Hom(E_i, E_i) = ℤ[i]` `[Lean: crossPart_four_curves,
+cross_independent]`, and the theta series at `diag(i, i)` is `Θ(i)²`, which does not see them.
+
+**The Cauchy and Dirichlet rings as two Day convolutions; Mellin between them** (old: "power series and Dirichlet series").
+For a monoidal category `C`, the *Day convolution* of functors `F, G : C → V` is
+`(F ⊛ G)(c) = ∫^{a,b} C(a ⊗ b, c) × F(a) × G(b)` (Day 1970, `[memory]`; in Lean, `CategoryTheory.Monoidal.DayConvolution`,
+`[Lean: Mathlib]`). On the discrete category `(ℕ, +)` it is the Cauchy product, `(F ⊛ G)(n) = ⊔_{a+b=n} F(a) × G(b)`,
+which on cardinalities is the product of power series. On `(ℕ_{>0}, ×)` it is the Dirichlet product,
+`⊔_{ab=n} F(a) × G(b)`, the product of Dirichlet series. (These are ordinary and Dirichlet species, Joyal and
+Baez–Dolan, `[memory]`.) **Precision:** the Mellin transform carries the additive generating function of a sequence to
+its multiplicative one with the same coefficients, `∑ aₙe^{−2πnt} ↦ (2π)^{−s}Γ(s)∑ aₙn^{−s}`. It is a linear bridge
+between the two, not a ring map: it does not carry Cauchy products to Dirichlet products. (S45 recorded the same caution:
+Mellin is an integral transform, not a Möbius map.) What Mellin does multiply is convolution on the multiplicative group
+`ℝ_{>0}`.
+*Example:* the Mellin transform of Jacobi's theta, split at `t = 1` (Riemann), gives
+`ξ(s) = π^{−s/2}Γ(s/2)ζ(s)` and its functional equation `[script: systole_epstein.py, Riemann's split]`.
+
+**`M̄_{g,n}` as a modular operad: the two nodes are the split and Φ** (old: "gluing curves at marked points"). The spaces
+`M̄_{g,n}` with the gluing maps form a *modular operad* (Getzler–Kapranov 1998, `[memory]`):
+- *composition* `M̄_{g₁,n₁+1} × M̄_{g₂,n₂+1} → M̄_{g₁+g₂,n₁+n₂}` glues points on two curves, creating a separating node;
+- *contraction* `M̄_{g,n+2} → M̄_{g+1,n}` glues two points on one curve, creating a non-separating node.
+
+Under the Torelli map to the Satake compactification (`[memory]` for its extension to the boundary), a separating node
+gives the product of the Jacobians of the two sides, a point of the product locus (the split, an interior point of
+`A_g`). A non-separating node drops the toric rank by one and lands on `A_{g−1}`, where Φ restricts (the pinch). So the
+operad's two operations are the corpus's two boundary operations `[hand]`.
+*Example:* the stable curve `E ∪ E` with both components pinched has one separating node (a composition: the bridge,
+invisible to the Jacobian) and two non-separating nodes (contractions: the loops, the two vanishing cycles)
+`[script: matroid_obstruction.py]`.
+
+**The node `uv = h` as the versal deformation** (old: "the local equation of a node"; "the `A₁` singularity"). Every
+deformation of the node `uv = 0` is pulled back, étale-locally, from the family `uv = h` over the line with parameter `h`
+(*versal*: everything is induced from it). Over a discrete valuation ring the local model is `uv = πⁿ`. In Lean: a
+critical point with non-degenerate Hessian is étale-locally `uv = h`, and over a DVR `uv` or `uv − πⁿ`
+`[Lean: TauCeti RingTheory/Node/, exists_etale_nodeAlgebra_hom_of_critical,
+exists_etale_nodeAlgebra_hom_of_isDiscreteValuationRing]`.
+*Example:* the Tate curve near the cusp, `y² + xy = x³ + ⋯` with `h = q`; the discriminant is `Δ(q)`, with a simple zero
+at the node `[script: systole_squeeze.py]`.
+
+**Picard–Lefschetz as the action of the fundamental groupoid** (old: "monodromy around a singular fibre"). A family of
+curves or abelian varieties over a base `B` with discriminant `D` gives a local system: a functor from the fundamental
+groupoid `Π₁(B ∖ D)` to lattices, sending a path to transport of `H₁` along it. A small loop around a point of `D` where
+a cycle `δ` vanishes acts by the transvection `x ↦ x + ⟨x, δ⟩δ` (Picard–Lefschetz, `[source, S]`). Using the groupoid
+rather than a group means no base point is chosen.
+*Example:* the monodromy `N_B` of a degeneration `Z + τB` (`b ↦ b + Ba`) and the weight filtrations of the four curves
+`[script: pinch_four_curves.py]`; the Tate curve's monodromy, the transvection about the pinched cycle `[script]`.
