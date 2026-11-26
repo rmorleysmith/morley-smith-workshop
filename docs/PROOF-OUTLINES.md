@@ -4345,3 +4345,14 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
 5. **The character.** `ψ(2) = −1` gives `ψ(4) = 1`, `ψ(3) = −1`, `ψ(0) = 0`; `ψ ≠ 1`, so it is primitive (5 is prime).
 6. **Birch–Manin** (`gaussSum_mul_twistL_eq`) with the sum of 4, then 3; then `ring`.
 
+### S48 stage 9. The Tate parameter as an extension class (`tau-track/TauTrack/S48/TateExtension.lean`, 26 Nov 2026)
+
+1. **`q(ζ) = q(ζ′)` iff `ζ′ − ζ ∈ ℤ`.** `exp x = exp y` iff `x = y + n·2πi`; divide by `2πi`.
+2. **Classification.** Stage 5(a) with `H = ℤ`, `p(k) = k`: `E_ζ ≅ E_{ζ′}` iff `ζ′ − ζ ∈ p(ℤ) = ℤ`; then 1.
+3. **On TauCeti's structure.** `tateExtension ζ = extension (ℤ(1)) 0 ζ`; `ℤ(1)` has weight `−2`, so `W₋₁ = ⊤` and every
+   `ζ` is allowed. `F⁰ℤ(1) = 0`, so stage 5(b)'s criterion `ζ′ − ζ − k ∈ F⁰` is `ζ′ − ζ = k`.
+4. **Monodromy.** `shear m (h, n) = (h + n·m, n) = (h, n) + (m·n, 0)`. The shear by `μ` is an isomorphism
+   `E_z → E_{z + p(μ)}` (the computation of stage 5(a)); here `p(m) = m`.
+5. **Cokernel.** The range of multiplication by `m` on `ℤ` is `mℤ`, of index `|m|` (Mathlib).
+6. **Level 11.** TauCeti's `Δ_curve11a2` and `tateLocalIndex_curve11a2_11`, and 5 with `m = 5`.
+

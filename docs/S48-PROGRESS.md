@@ -33,7 +33,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 7 | B2 and the eta congruence mod 11. (a): Lean: **the `q`-expansion of `Δ` is the integer series `q∏(1 − qⁿ)²⁴`**, so `τ(n)` is its `n`-th coefficient; **`q∏(1 − qⁿ)²⁴ = q∏(1 − qⁿ)²(1 − q¹¹ⁿ)²` in `𝔽₁₁⟦q⟧`**; **`τ(n) ≡ a_n (mod 11)` for every `n`** (`S48/EtaCongruence.lean`); the numbers (`scripts/numerics/eta_congruence_11.py`). (b): Lean: **the function `u = (η(z)/η(11z))¹²`**: invariant under `Γ₀(11)`; no zero on the upper half-plane; **`u·q⁵ = ∏((1 − qⁿ)/(1 − q¹¹ⁿ))¹² → 1`** at `∞`; **`u(−1/(11z))·u(z) = 11⁶`**; read together: `div u = 5(0) − 5(∞)` (`S48/EtaQuotient.lean`); the numbers (`scripts/numerics/eta_quotient_11.py`) | done 26 Nov 2026 | see git log |
 | 8 | A2: Gross–Zagier and Gross–Kohnen–Zagier numerically. (a): **Gross–Zagier on the four Heegner points of 11a1**: `L(E, 1)·L′(E_D, 1)·√|D| = 4π²(f, f)·ĥ(R_D)` for `D = −7, −8, −19, −43`, to 25 digits; equivalently `L′(E/K, 1) = (8π²(f, f)/√|D|)·2ĥ(P_D)` and `L′(E_D, 1) = (5/2)·Ω_D·ĥ(R_D)`; canonical heights to 30 digits (`scripts/numerics/gross_zagier_11a.py`). (b): **Heegner points on 37a1 as multiples `b(d)·(0, 0)`**, for the 38 values `d ≤ 150`; Zagier's `b(67) = 6`, `b(83) = −1`, `b(148) = −3` recovered; **the Hecke relation of weight 3/2** in 15 cases; **`L′(E, 1)·L(E_{−d}, 1)·√d = 4·Area(ℂ/Λ_E)·b(d)²·ĥ(P₀)`** for the 20 fundamental `−d` prime to 37; `L′(E, 1) = 2ω₁ĥ(P₀)` (`scripts/numerics/heegner_37a.py`). The form `g` of weight 3/2 itself is not built (sheet CS4). (c), next | (a), (b) done 26 Nov 2026 | see git log |
 | 8(c) | **Added 26 Nov 2026 on the owner's word** ("Yes, add it. I think this will augment things"; asked in a fork: Ramanujan, secants and geodesics). **Geodesic periods on `X₀(11)`: the real-quadratic twin of stage 1.** For `D > 0` with 11 split, the closed geodesic of `Q = [11, b, c]`; its period `p(Q) = period of γ_Q ∈ Γ₀(11)`, an integer vector of `Λ_f`; the class sum `P_D`; **`P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)`**. A probe exists and passes for 13 discriminants (`scripts/numerics/geodesic_periods_11a.py`, untracked until this stage records it). To do: the entry (objects and maps first; tandem lines: Heegner point ↔ geodesic, `L′` ↔ `L`, extension ↔ period); grade the sources (Waldspurger, Popa 2006, Shintani, Kohnen; Duke–Imamoḡlu–Tóth 2011; Bruinier–Ono 2010; Lalín–Rodrigue–Rogers 2014, Berndt–Straub 2016: all `[memory]` now); `docs/NUMERICS.md`; then Lean: `period11 γ_Q` for `D = 5` (`γ = [[−2, −1], [11, 5]]`, period `Ω` by the probe) as an explicit lattice vector if S36's symbols reach it, else a construction sheet | (i) recorded 26 Nov 2026: the script is tracked, the law holds to `10⁻¹¹` on 13 discriminants, the sources are graded `[memory]` (entry "Stage 8(c)(i)"). (ii) done 26 Nov 2026: Lean: **the period of the geodesic of `D = 5` is `−5·I₀`** (in the normalisation `2πi∫`: `5L(f, 1) = Ω`); the four cusps `a/5`; **`g(χ)·L(f ⊗ χ, 1) = 25·L(f, 1)`** for the quadratic character mod 5; **the law `(2πi·period)² = L(f, 1)·g(χ)·L(f ⊗ χ, 1)`** (`S48/GeodesicFive.lean`) | see git log |
-| 9 | C2: the Tate parameter as an extension class | | |
+| 9 | C2: the Tate parameter as an extension class. Lean: `q = e^{2πiζ}`; **extensions of `ℤ` by `ℤ(1)` are classified by `q`** (`Ext¹(ℤ, ℤ(1)) = ℂ^×`), in the period-map model and on TauCeti's `MixedHodgeStructure`; **the monodromy `1 + N` is the shear by `m`, an isomorphism `E_ζ → E_{ζ+m}` that leaves `q` unchanged**; **on graded pieces `N` is multiplication by `m`, with cokernel of order `|m|`**; at `p = 11` for 11a1: `Δ = −11⁵`, local index 5, cokernel of order 5 (`S48/TateExtension.lean`) | done 26 Nov 2026 | see git log |
 | 10 | B3: `X₀(23) ⊂ J₀(23)`, exact | | |
 | 11 | Integral classes in Lean | | |
 | 12 | BSD for 11a1, conditional, against TauCeti's statement | | |
@@ -63,6 +63,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **The Tate parameter as an extension class**: `tateParam ζ = e^{2πiζ} ≠ 0`; `q(ζ) = q(ζ′)` iff `ζ′ − ζ ∈ ℤ`; every `q ≠ 0` occurs; `q(ζ + m) = q(ζ)`; **`E_ζ ≅ E_{ζ′}` iff `q(ζ) = q(ζ′)`** (period map `k ↦ k` of `ℤ(1)`); `tateExtension ζ`, a mixed Hodge structure on `ℤ × ℤ` with weights `−2`, `0`; **an integral shear respects its Hodge filtrations iff the parameters agree**; `N_m(h, n) = (m·n, 0)`, `N² = 0`; **the shear by `m` is `1 + N_m`**; the shear by `μ` is an isomorphism `E_z → E_{z + p(μ)}`; **the monodromy is an isomorphism `E_ζ → E_{ζ+m}`**; `N_m` on graded pieces is multiplication by `m`, its range is `mℤ`, **of index `|m|`**; **11a1 at 11: `Δ = −11⁵`, local index 5, cokernel of order 5** | `tateParam`, `tateParam_ne_zero`, `tateParam_eq_iff`, `exists_tateParam_eq`, `tateParam_add_int`, `exists_isExtIso_tate_iff`, `mem_tateMHS_WC`, `tateExtension`, `tateExtension_shear_iff`, `monoN`, `monoN_apply`, `monoN_monoN`, `shear_eq_add_monoN`, `isExtIso_shear`, `monodromy_isExtIso`, `grN`, `monoN_eq_grN`, `range_grN`, `index_range_grN`, `level11_three_fives` | `tau-track/TauTrack/S48/TateExtension.lean` | `[Lean]` (uses stage 5's `exists_isExtIso_iff`, `extension`, `shearC_map_F_iff`; TauCeti's `Δ_curve11a2`, `tateLocalIndex_curve11a2_11`) |
 | **The closed geodesic of discriminant 5 on `X₀(11)`, in Lean**: `γ = (−2 −1; 11 5) ∈ Γ₀(11)`; it preserves `11x² + 7xy + y²`; its fixed points are the roots, `(22z + 7)² = 5`; `γ₀·γ₀⁻¹ = 1` with `γ₀⁻¹ = (2 −1; −11 6)`; **`period11 γ = −5·I₀`**, a vector of the period lattice; **`2πi·period11 γ = 5·L(f, 1)`**; `∫₀^{1/5} f = −5I₀`, `∫₀^{2/5} f = 10I₀ + w`, `∫₀^{3/5} f = 5I₀ − w`, `∫₀^{4/5} f = −5I₀`; a character mod 5 with `ψ(2) = −1` is non-trivial and primitive; **`Σ_a ψ(a)∫₀^{a/5} f = −25·I₀`**; **`g(ψ)·L(f ⊗ ψ⁻¹, 1) = 2πi·(−25I₀) = 25·L(f, 1)`**; **`(2πi·period11 γ)² = L(f, 1)·g(ψ)·L(f ⊗ ψ⁻¹, 1)`** | `geodesicFive`, `geodesicFive_mem`, `geodesicFive_form`, `geodesicFive_fixed`, `geodesicFive_roots`, `gamma0ElevenInv`, `gamma0Eleven_mul_inv`, `period11_geodesicFive`, `period11_geodesicFive_mem`, `two_pi_I_mul_period11_geodesicFive`, `cuspIntegral_zero_one_fifth`, `cuspIntegral_zero_one_half`, `cuspIntegral_zero_two_fifths`, `cuspIntegral_zero_three_fifths`, `cuspIntegral_zero_four_fifths`, `ne_one_of_apply_two`, `isPrimitive_five_of_ne_one`, `sum_cuspIntegral_five`, `gaussSum_mul_twistL_five`, `gaussSum_mul_twistL_five_eq_L`, `geodesicFive_law` | `tau-track/TauTrack/S48/GeodesicFive.lean` | `[Lean]` (uses S36: `period11`, `x_values`, `sym_eq_of_dvd_sub`, `gaussSum_mul_twistL_eq`, `five_mul_cuspIntegral`) |
 | **Geodesic periods on `X₀(11)`** (written in a fork, recorded in stage 8(c)(i)): for 13 fundamental `D > 0` with 11 split and class number 1: `p(Q) = mΩ + nω₂` with integers `m, n`; unit of norm `−1`: `p(Q)` real; norm `+1`: `p(Q′) = conj p(Q)`; **`P_D² = √D·L(f, 1)·L(f ⊗ χ_D, 1)`**, that is `L(E_D, 1)√D/Ω = 5(P_D/Ω)²`; `P_D/Ω = 1, 1, 1, 2, −2, 3, 1, −1, 2, −2, 2, 2, 1` for `D = 5, 12, 37, 53, 56, 69, 92, 93, 133, 141, 152, 188, 213`; also `Σ sech(πn) = θ(e^{−π})² = √2ϖ/π`, and the secant Dirichlet series at `√2`, `√6` | asserts A–C | `scripts/numerics/geodesic_periods_11a.py` | `[script]` (mpmath, 30 digits; the law to `10⁻¹¹`; B to `10⁻⁴`) |
 | **Heegner points on 37a1**: `a_n` from point counts; `Λ_E = ℤω₁ + ℤω₂` by the AGM, and the periods of `f` generate it; for `d ≤ 150` (38 values): `Σ_j φ(τ_j) = u·b_prim(d)·P₀`, the same for `±β`; **`b(d) = Σ_{c² | d} b_prim(d/c²)`, halved when `37 | d`**; `b(67) = 6`, `b(83) = −1`, `b(148) = −3`; **`b(p²n) = (a_p − χ_{−n}(p))b(n) − p·b(n/p²)`** (`p = 2, 3`, 15 cases); `ĥ(P₀) = 0.0511114082399688…`; **`L′(E, 1) = 2ω₁ĥ(P₀)`**; **`L′(E, 1)L(E_{−d}, 1)√d = 4ω₁|ω₂|b(d)²ĥ(P₀)`** for 20 fundamental `−d` (and `L(E_{−d}, 1) = 0` when `b(d) = 0`: `d = 95, 104, 107, 139`) | asserts A–F | `scripts/numerics/heegner_37a.py` | `[script]` (mpmath, 34 digits; points to `10⁻¹⁸`, `L`-identities to `10⁻¹⁵`) |
@@ -105,6 +106,14 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
   period matrix, and that `W_{g−d}` has class `γ^d/d!`, are inputs (`PoincareFormula`; still `[memory]`, no source read).
   Lean has no curve of genus `g` with a map to its Jacobian torus. The equivalence "fixed by the circle ⟺ killed by
   the derivation `J_*`" used in the script is `[hand]`.
+
+- **Stage 9: what joins the three fives is not in Lean.**
+  - That the group of components of the Néron model is the cokernel of `N` on graded pieces, with `m = v_p(q)`
+    (Grothendieck, SGA 7 IX; `[source, S]` from S47's notes). Lean has the three numbers separately.
+  - That a curve over `ℚ_p` with split multiplicative reduction is `ℚ_p^×/q^ℤ` with `v_p(q) = v_p(Δ)`. TauCeti has the
+    formal Tate curve over `ℤ⟦q⟧` with `Δ = q·(unit)` and a uniformisation file; the link to `curve11a2` is not made.
+  - That `tateExtension ζ` is the limit of the Hodge structures of the curves `ℂ/(ℤ + τℤ)` as `Im τ → ∞` (the
+    nilpotent orbit; `[memory]`, Schmid). Lean has the object and its monodromy, not the limit.
 
 - **Stage 8(c)(ii): what the Lean statement leaves out.**
   - The value `g(χ) = √5`. Mathlib has `|g(χ)| = √5`; the sign (Gauss) is not used, so the law is stated with `g(χ)`.
@@ -243,7 +252,8 @@ and why, what works nearby, what is missing, what to read.
   - His secant plane is then `⟨Σ(−d)^j e_{2j}, Σ(−d)^j e_{2j+1}⟩` in our notation. Stage 6 should prove the
     annihilator of `exp(tγ)` and use it.
 
-- **Stage 9 from `extension`** (stage 5(b)) `[speculation]`, the mechanism `[Lean]`. `extension (tateMHS 1) 0 ζ` is an
+- **Stage 9 from `extension`** (stage 5(b)) `[speculation]`, the mechanism `[Lean]`; **done in stage 9**
+  (`TateExtension.lean`). `extension (tateMHS 1) 0 ζ` is an
   extension of `ℤ(0)` by `ℤ(1)` (weight `−2`, so every `ζ ∈ ℂ` is allowed). `F⁰ℤ(1) = 0`, so by `shearC_map_F_iff` two of
   them are joined by an integral shear iff `ζ′ − ζ ∈ ℤ`: the classes are `ℂ/ℤ`, which `exp(2πi·)` identifies with `ℂ^×`.
   The Tate parameter `q` of a curve with multiplicative reduction should be such a class (`[memory]`). Stage 9 can
@@ -1574,3 +1584,74 @@ the same Laplacian.
   characters and the other part).
 - *The landscape.* The 5 of the level-11 form again: `period11 γ₀ = 5I₀` was Manin's relation at `p = 2`,
   `1 + 2 − a₂ = 5`.
+
+## Stage 9: the Tate parameter as an extension class (26 Nov 2026)
+
+**Search first.**
+- Ours: stage 5 (`PointExtension.lean`: `exists_isExtIso_iff`, `shear`; `MixedExtension.lean`: `extension`,
+  `shearC_map_F_iff`, `tateMHS`); S47 `Degenerations.lean` (`N² = 0`, `N : Gr₂ ≅ Gr₀` over a field).
+- TauCeti: `EllipticCurve/TateCurve/` (the Tate curve over `ℤ⟦q⟧`, `Δ = q·(unit)`, `j = 1/q + 744 + ⋯`, a
+  uniformisation); `TateAlgorithm/WorkedExamples.lean` (`tateLocalIndex_curve11a2_11`: local index 5, type `I₅`);
+  `WorkedExamples.lean` (`Δ_curve11a2 : Δ = −11⁵`). No extension classes; no monodromy of the Tate curve.
+- Mathlib: `Complex.exp_eq_exp_iff_exists_int`, `Int.index_zmultiples`.
+
+**Objects.**
+- **Tate's form of an elliptic curve**: `ℂ^×/q^ℤ` for `0 < |q| < 1`. With `q = e^{2πiτ}` it is the curve `ℂ/(ℤ + τℤ)`: the map
+  `z ↦ e^{2πiz}` identifies them. `q` is the **Tate parameter** (the nome of the classical theory).
+- Its `H₁`: the loop `a` round `0` in `ℂ^×` (the **vanishing cycle**: it shrinks as `q → 0`) and a path `b` from `1` to `q`.
+- `ℤ(1)`: the Tate structure of weight `−2`. Here it is the lattice `ℤ·a`.
+- `ℤ(0)`: weight 0. Here `ℤ·b`.
+- The extension `E_ζ` of `ℤ(0)` by `ℤ(1)` (stage 5): the lattice `ℤ × ℤ` with period map `(k, n) ↦ k − n·ζ`, where
+  `ζ = log q/(2πi)`. It has the same lattice and period map as `H₁` of the curve with `τ = ζ`; what differs is the
+  weight filtration, which puts the vanishing cycle in weight `−2`.
+- The **monodromy**: going once round `q = 0` changes `log q` by `2πi`, so `ζ ↦ ζ + 1`. If the family is parametrised
+  by `t` with `q = tᵐ`, going once round `t = 0` gives `ζ ↦ ζ + m`.
+- The **group of components** `Φ_p` of a curve over `ℚ_p` with bad reduction, and its order, the **Tamagawa number**
+  `c_p`, a factor in the Birch and Swinnerton-Dyer formula.
+
+**Maps.**
+- `ζ ↦ q = e^{2πiζ}`, from `ℂ/ℤ` onto `ℂ^×`.
+- The monodromy on the lattice: `T(h, n) = (h + m·n, n)`, the shear by `m` of stage 5. `N = T − 1`, `N(h, n) = (m·n, 0)`.
+- `N` on graded pieces: `Gr₀ = ℤ → ℤ(1) = ℤ`, multiplication by `m`.
+
+**Result** `[Lean]`, `tau-track/TauTrack/S48/TateExtension.lean` (standard axioms, no `sorry`).
+- `exists_isExtIso_tate_iff`: **`E_ζ ≅ E_{ζ′}` iff `e^{2πiζ} = e^{2πiζ′}`.** With `exists_tateParam_eq` (every `q ≠ 0` occurs):
+  `Ext¹(ℤ, ℤ(1)) = ℂ/ℤ = ℂ^×`, and the class is the Tate parameter.
+- `tateExtension ζ`, `tateExtension_shear_iff`: the same on TauCeti's `MixedHodgeStructure` (weights `−2` and `0`): an
+  integral shear respects the Hodge filtrations iff the parameters agree.
+- `shear_eq_add_monoN`, `monoN_monoN`: **the monodromy is `1 + N` with `N² = 0`**, and it is the shear by `m`.
+- `monodromy_isExtIso`, `tateParam_add_int`: **the monodromy is an isomorphism of extensions `E_ζ → E_{ζ+m}`, and `q` is
+  unchanged.** `ζ = log q/(2πi)` is many-valued; the class `q` is not.
+- `index_range_grN`: **on graded pieces `N` is multiplication by `m`; its cokernel has order `|m|`.**
+- `level11_three_fives`: for 11a1 at the prime 11: `Δ = −11⁵`; the local index (type `I₅`) is 5; the cokernel of `N₅`
+  has order 5.
+
+**Worked example.**
+- `E_i = ℂ/(ℤ + iℤ)`: `ζ = i`, `q = e^{−2π}`. The curve `ℂ/(ℤ + (i + 1)ℤ)` is the same curve, and `q` is the same number.
+- 11a1 at `p = 11`: `c₄ = 496` and `Δ = −11⁵` (`[Lean]`, TauCeti), so `j = 496³/(−11⁵)` has `v₁₁(j) = −5`. For a Tate
+  curve `j = 1/q + 744 + ⋯`, so `v₁₁(q) = 5` (`[hand]`). The monodromy is `N₅`, with cokernel `ℤ/5`; and `c₁₁ = 5`.
+
+**What it means.**
+1. The `q` of every `q`-expansion in the corpus is an extension class: the class of `ℤ(0)` by `ℤ(1)` at the cusp.
+2. S47 stage 6 had `N : Gr₂ ≅ Gr₀` over a field. Over `ℤ` it is not an isomorphism: it is multiplication by `m`, and
+   its cokernel is a finite group of order `m`. That finite group is what the integers add to the rational picture.
+3. The link with `c_p = v_p(q)`: for a curve with split multiplicative reduction, `m = v_p(q)` and the cokernel is the
+   group of components (`[source, S]`). At 11 for 11a1 the three numbers are 5, each `[Lean]`; the theorem that joins
+   them is not.
+4. The Birch and Swinnerton-Dyer formula for 11a1 reads `L(E, 1)/Ω = c₁₁·#Ш/#tors² = 5·1/25 = 1/5`. Two of the fives
+   are now objects of this file and of stage 5(a): a cokernel of `N` and the order of an extension class. Stage 12
+   states the formula.
+
+**Physical reading (an analogy).** `ζ ↦ ζ + 1` is the transformation `T : τ ↦ τ + 1` of the modular group, a Dehn twist of
+the torus along the vanishing cycle (`[memory]`). A partition function written in `q = e^{2πiτ}` is invariant under it
+for the same reason the extension class is: it depends on the class, not on `τ`.
+
+**The tandem line.**
+- *Twin (Hodge).* S47 stage 6: which cycle classes survive a degeneration (those fixed by `1 + N`). Here the
+  degenerating structure itself is classified, by `q`, and `N` is its monodromy.
+- *Special point and transport.* The special point is the cusp `q = 0`. The transport is the monodromy round it.
+- *Four curves, Heegner points, the split.* `N` is an off-diagonal block, from `Gr₀` to `ℤ(1)`: the extension lives in
+  the cross term, as in stage 5(b). In S47's pinch of `E_i × E_i` the vanishing cycle was `e₂`, and the block curves
+  survived.
+- *The landscape.* `q` is the variable of `Δ = q∏(1 − qⁿ)²⁴` and of the level-11 form; the 5 of 11a1 appears a third
+  time, as `v₁₁(q)`.
