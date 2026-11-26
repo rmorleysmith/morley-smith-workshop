@@ -3915,3 +3915,13 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
 1. `⟨M, diag(Z₁, Z₂)⟩ = ⟨M₁₁, Z₁⟩ + ⟨M₂₂, Z₂⟩` (`Fintype.sum_sum_type`; the off-diagonal blocks of `diag(Z₁, Z₂)` are 0).
 2. `hasSum_fourier` at `diag(Z₁, Z₂)`, rewritten by step 1: the expansion on the product locus.
 3. Two indices with the same diagonal blocks give the same exponential (step 1).
+
+### S46 stage 5. The minimal class on a product of elliptic curves; the four curves split (`tau-track/TauTrack/S46/MinimalClass.lean`, 26 Nov 2026)
+
+1. **Square-zero binomial.** `(S + y)^{m+1} = S^{m+1} + (m + 1)S^m y` if `y² = 0` (induction on `m`, `linear_combination`).
+2. **Elementary symmetric recursion.** `powersetCard (m+1) (insert a s) = powersetCard (m+1) s ∪ (powersetCard m s).image (insert a)`
+   (`powersetCard_succ_insert`), disjoint, `insert a` injective on subsets of `s` (`erase_insert`); `prod_insert`.
+3. **Main identity.** Induction on `s`: `(∑_{insert a s} x)^{m+1} = (S + x_a)^{m+1}`, steps 1–2, `(m+1)! = (m+1)·m!`.
+4. **Top degree.** `powersetCard s.card s = {s}`.
+5. **Four curves.** Each identity is a coordinate check in `Λ²ℤ⁴` (`funext`, `fin_cases`, `rfl`); independence from two
+   coordinates.

@@ -34,7 +34,7 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | 2 | **`ΦΘ_L^{(n+1)} = Θ_L^{(n)}` in every degree**; the cone (`Siegel/SiegelPhiTheta.lean`) | done 26 Nov 2026 | see git log |
 | 3 | The Schottky form as a cusp form: `J⁽ⁿ⁺¹⁾` cusp iff `J⁽ⁿ⁾ = 0`; `J⁽²⁾` cusp; `J⁽⁴⁾` cusp under the degree-3 hypothesis (`S46/Schottky.lean`); genus of birth 4 (`schottky_birth.py`) | done 26 Nov 2026 | see git log |
 | 4 | The Fourier dictionary of the split and the pinch (`S46/Dictionary.lean`); **`J` switches on at order `2r` in the coupling at a product of `r` blocks**, `κ(det C₁₂)²ε⁴` at 2 + 2 (`split_dictionary.py`) | done 26 Nov 2026 | see git log |
-| 5 | The minimal class and the four curves (Lean + statements); the ladder effective ⊂ algebraic ⊂ Hodge | | |
+| 5 | The minimal class `θ^{g−1}/(g−1)! = ∑` axis curves on a product of elliptic curves; the four curves split as block + cross (`S46/MinimalClass.lean`); the ladder effective ⊂ algebraic ⊂ Hodge; `J = 0` iff effective in `A₄` | done 26 Nov 2026 | see git log |
 | 6(a) | What a pinch does to the four curves (limiting mixed Hodge structures, script) | | |
 | 6(b) | From the cusp: reflection lines as flow lines (Lean), the Morse–Smale complex (script), what the cusp determines | | |
 | 7(a) | What the boundary proves: the obstruction at 4 and its matroids | | |
@@ -60,6 +60,8 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | The Schottky form as a Siegel form `J⁽ⁿ⁾ = Θ_{E₈}² − Θ_{D₁₆⁺}`; `ΦJ⁽ⁿ⁺¹⁾ = J⁽ⁿ⁾`; `J⁽¹⁾ = 0`; **`J⁽ⁿ⁺¹⁾` is a cusp form iff `J⁽ⁿ⁾ = 0`**; `J⁽²⁾` cusp; **`J⁽⁴⁾` cusp** given `J⁽³⁾ = 0` | `thetaD16`, `schottky`, `schottky_apply`, `phi_schottky`, `schottky_one`, `schottky_eq_zero_iff`, `isCusp_schottky_iff`, `isCusp_schottky_two`, `isCusp_schottky_four` | `tau-track/TauTrack/S46/Schottky.lean` | `[Lean]` (degree 4 conditional on S44's named hypothesis) |
 | Representation numbers agree for `E₈ ⊕ E₈` and `D₁₆⁺` at all root Gram matrices of degree `≤ 3`, differ in degree 4 (at D₄ by `5160960`) | `schottky_birth.py` | `scripts/numerics/` | `[script]` |
 | The split in Fourier coefficients: at `diag(Z₁, Z₂)` the exponent is `⟨M₁₁, Z₁⟩ + ⟨M₂₂, Z₂⟩` (the coupling index is invisible); the pinch keeps `a(diag(M, 0))` | `fpair_fromBlocks_diag`, `hasSum_fromBlocks`, `cexp_fromBlocks_eq`, `coeff_phi_eq` | `tau-track/TauTrack/S46/Dictionary.lean` | `[Lean]` |
+| `(∑ x_i)^m = m!·e_m(x)` for commuting `x_i` with `x_i² = 0`; `(∑ x_i)^g = g!∏ x_i`: the minimal class on a product of elliptic curves is `e_{g−1}(ω)`, the sum of the axis curves | `esymmF`, `esymmF_insert`, `add_pow_succ_of_sq_eq_zero`, `pow_sum_eq_factorial_mul_esymm`, `pow_sum_eq_factorial_mul_prod` | `tau-track/TauTrack/S46/MinimalClass.lean` | `[Lean]` (the identification `ω_i = pr_i^*[pt]` is `[hand]`) |
+| On `E_i × E_i` (S43's coordinates): `θ = [E × 0] + [0 × E]`; `[Δ] = θ + δ_Δ`, `[Γ_i] = θ + δ_Γ` with independent cross parts; block parts and cross parts of the four curves | `thetaEiEi_eq`, `thetaEiEi_mem`, `classDiag_eq`, `classGraphI_eq'`, `blockPart_four_curves`, `crossPart_four_curves`, `cross_independent` | same | `[Lean]` |
 | `E₈` pairs by norms and inner product: summing out the inner product gives the product (split), `v = 0` gives Φ; the order of `J` in the coupling: 4 (3 + 1), 4 (2 + 2, coefficient `κ(det C₁₂)²`), 6 (2 + 1 + 1), 8 (1 + 1 + 1 + 1, also at `E_i⁴`) | `split_dictionary.py` | `scripts/numerics/` | `[script]` |
 
 ## Open problems
@@ -394,3 +396,53 @@ statistics agree (both root systems have inner-product distribution `1, 56, 366,
 **Motif.** S44's open string, "the order to which `J` switches on in `Z₁₂` at a product point", is answered numerically: order
 `2r`. "Up to 3 / at 4" reappears as "four vectors jointly". Four curves: at `E_i⁴`, the product of four copies of the four-curve
 surface's factor, `J` switches on only at order 8, the slowest of all products of four blocks.
+
+## Stage 5: the minimal class and the four curves (26 Nov 2026)
+
+**Definitions.** For a principally polarised abelian variety `(A, θ)` of dimension `g`, the **minimal class** is
+`γ_θ = θ^{g−1}/(g−1)!`, an integral Hodge class of codimension `g − 1` (a curve class), with `θ·γ_θ = θ^g/(g−1)! = g`. A class
+is *effective* if it is the class of an actual curve (a non-negative combination of irreducible curves), *algebraic* if it
+is an integer combination of classes of curves, and *Hodge* if it is integral of type `(g−1, g−1)`. The **integral Hodge
+conjecture for one-cycles** on `A` asks that every integral Hodge class of curve type be algebraic.
+
+**Result** `[Lean]`, `S46/MinimalClass.lean`:
+- `pow_sum_eq_factorial_mul_esymm`: **for commuting `x_i` with `x_i² = 0`, `(∑ x_i)^m = m!·e_m(x)`** (induction: adding a
+  square-zero `y`, `(S + y)^{m+1} = S^{m+1} + (m + 1)S^m y`, and `e_{m+1}(s ∪ {a}) = e_{m+1}(s) + x_a e_m(s)`).
+- `pow_sum_eq_factorial_mul_prod`: `(∑ x_i)^g = g!·∏ x_i`.
+- On `E₁ × ⋯ × E_g` with the product polarisation, `θ = ∑ ω_i`, `ω_i = pr_i^*[pt]`, `ω_i² = 0` `[hand]`, so
+  **`γ_θ = e_{g−1}(ω) = ∑_i ∏_{j≠i} ω_j`, the sum of the `g` axis curves `0 × ⋯ × E_i × ⋯ × 0`**: effective.
+- In S43's coordinates on `E_i × E_i` (`H₂ = Λ²ℤ⁴`, `e₁, e₃` in the first factor, `e₂, e₄` in the second): **`θ = [E × 0] +
+  [0 × E]`** (`thetaEiEi_eq`), so for `g = 2` the minimal class is the sum of the two block curves; **`[Δ] = θ + (e₁₄ + e₂₃)`**
+  and **`[Γ_i] = θ − (e₁₂ + e₃₄)`** (`classDiag_eq`, `classGraphI_eq'`); the block parts of all four curves are `θ` or a block
+  curve, and the cross parts of `Δ` and `Γ_i` are independent (`crossPart_four_curves`, `cross_independent`). **The four
+  curves split two and two**: theta's side (the blocks, carrying `θ`) and Hodge's side (the cross terms, carrying `Hom`).
+
+**Statements, graded.**
+1. Poincaré's formula: for a curve `C` of genus `g`, the Abel–Jacobi curve in `J(C)` has class `γ_θ` `[source, S]`
+   (Arbarello–Cornalba–Griffiths–Harris I, Ch. I §5; Birkenhake–Lange 11.2.1).
+2. Matsusaka–Ran: `(A, θ)` contains an effective one-cycle of class `γ_θ` iff `(A, θ)` is a Jacobian or a product of
+   Jacobians (Matsusaka 1959; Ran 1981; Collino 1984) `[source, S]`.
+3. Igusa: in `A₄`, `J = 0` exactly on the closure of the Jacobian locus `[source, P]` (van der Geer §15; Igusa 1981), and
+   that closure consists of the Jacobians of stable curves of compact type, i.e. Jacobians and products of Jacobians
+   `[memory]`.
+4. **Assembly** `[hand]` from 1–3: **in `A₄`, `J(Z) = 0` iff the minimal class of `A_Z` is effective.** (Read carefully: the
+   closure statement in 3 is the input that turns "closure of the Jacobian locus" into "Jacobian or product of Jacobians".)
+5. Every ppav of dimension `≤ 3` is a Jacobian or a product of Jacobians `[memory]` (the classical dimension count
+   `3g − 3 = g(g + 1)/2` for `g ≤ 3` and Torelli), so the minimal class is effective there; this is the geometric face of
+   `ΦJ⁽⁴⁾ = J⁽³⁾ = 0` (stage 3) `[hand]`.
+6. **The ladder** effective ⊂ algebraic ⊂ Hodge for `γ_θ`: algebraicity of `γ_θ` is equivalent to the integral Hodge
+   conjecture for one-cycles on `A × Â` (Beckmann–de Gaay Fortman, Thm 1.1 `[source, P]`); it holds for products of
+   Jacobians (Thm 1.2); on Pryms `2γ_θ` is algebraic. Claimed (Engel–de Gaay Fortman–Schreieder, unrefereed, Thm 1.1 and
+   Cor. 1.2 `[source, P]`): on a very general ppav of dimension `g ≥ 4` no odd multiple of `γ_θ` is algebraic, and for
+   `g ∈ {4, 5}` the algebraic classes in codimension `2 ≤ c ≤ g − 1` are exactly `2ℤ[Θ]^c/c!`.
+7. **So in dimension 4**: on the zero set of `J` the minimal class is effective (multiple 1); at a very general point it is
+   not algebraic and its double is (claimed); in between (Pryms that are not Jacobians, special loci) the answer depends on
+   the point. "Up to 3 / at 4" for the minimal class: always effective in dimension `≤ 3`; in dimension 4, `J` switches on
+   exactly where effectivity fails, and generically algebraicity fails too.
+
+**Worked example.** `E_i⁴ = i·1₄` (the four-curve point in dimension 4): `γ_θ = θ³/3! = ∑_{i=1}^4 ∏_{j≠i} ω_j`, the four axis
+curves, of total degree `θ·γ_θ = 4!/3! = 4`. It lies on the zero set of `J` (S44 `schottkyForm_E8_D16_Ei4`), consistent with 4.
+
+**Motif.** "Up to 3 / at 4" in its Hodge form (items 5–7). Boundary row: Matsusaka–Ran's "products of Jacobians" are the
+separating-pinch boundary of the Jacobian locus, where `J`'s zero set and the product locus meet. Four curves: they are the
+`g = 2` case, `θ = [E × 0] + [0 × E]` on theta's side and `Δ`, `Γ_i` on Hodge's side.
