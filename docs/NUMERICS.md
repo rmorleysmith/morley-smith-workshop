@@ -86,6 +86,14 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S46 stage 6(a): what a pinch does to the four curves (26 Nov 2026, `scripts/numerics/pinch_four_curves.py`)
+
+Standard library, exact over `ℚ`, 0.2 seconds, asserting. Record: `docs/S46-PROGRESS.md`, stage 6(a).
+- Monodromy `N_B` for `B = diag(0, 1)`, `1`, `(1 1; 1 1)`, `(1 1; 1 2)`; weight filtrations on `H₁` and `Λ²H₁`, with `N W_k ⊆ W_{k−2}` and
+  `N^j: Gr_{w+j} ≅ Gr_{w−j}` checked; survivors (invariant, weight 2): `{blocks, θ}`, `{blocks, Δ, θ}`, `{Δ, θ}`, `{θ}`.
+- `Γ_i` is `N_B`-invariant for no `B ≠ 0` (rank 3); `(1 × [i])Δ = Γ_i`, and `Γ_i` survives the transported simultaneous pinch.
+- Failure recorded: a printed line first said "Γ_i never survives"; checked against the transported pinch and corrected.
+
 ## S46 stage 4: the Fourier dictionary and the order of `J` in the coupling (26 Nov 2026, `scripts/numerics/split_dictionary.py`)
 
 Standard library, 34 seconds, asserting; A exact, B double precision (S44's `schottky_theta.py`). Record: `docs/S46-PROGRESS.md`,

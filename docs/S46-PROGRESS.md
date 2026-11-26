@@ -35,7 +35,7 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | 3 | The Schottky form as a cusp form: `J⁽ⁿ⁺¹⁾` cusp iff `J⁽ⁿ⁾ = 0`; `J⁽²⁾` cusp; `J⁽⁴⁾` cusp under the degree-3 hypothesis (`S46/Schottky.lean`); genus of birth 4 (`schottky_birth.py`) | done 26 Nov 2026 | see git log |
 | 4 | The Fourier dictionary of the split and the pinch (`S46/Dictionary.lean`); **`J` switches on at order `2r` in the coupling at a product of `r` blocks**, `κ(det C₁₂)²ε⁴` at 2 + 2 (`split_dictionary.py`) | done 26 Nov 2026 | see git log |
 | 5 | The minimal class `θ^{g−1}/(g−1)! = ∑` axis curves on a product of elliptic curves; the four curves split as block + cross (`S46/MinimalClass.lean`); the ladder effective ⊂ algebraic ⊂ Hodge; `J = 0` iff effective in `A₄` | done 26 Nov 2026 | see git log |
-| 6(a) | What a pinch does to the four curves (limiting mixed Hodge structures, script) | | |
+| 6(a) | What a pinch does to the four curves: Φ keeps the blocks and erases the cross terms; a simultaneous pinch keeps one graph (`pinch_four_curves.py`) | done 26 Nov 2026 | see git log |
 | 6(b) | From the cusp: reflection lines as flow lines (Lean), the Morse–Smale complex (script), what the cusp determines | | |
 | 7(a) | What the boundary proves: the obstruction at 4 and its matroids | | |
 | 7(b) | Weil classes at the boundary (investigation) | | |
@@ -62,6 +62,7 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | The split in Fourier coefficients: at `diag(Z₁, Z₂)` the exponent is `⟨M₁₁, Z₁⟩ + ⟨M₂₂, Z₂⟩` (the coupling index is invisible); the pinch keeps `a(diag(M, 0))` | `fpair_fromBlocks_diag`, `hasSum_fromBlocks`, `cexp_fromBlocks_eq`, `coeff_phi_eq` | `tau-track/TauTrack/S46/Dictionary.lean` | `[Lean]` |
 | `(∑ x_i)^m = m!·e_m(x)` for commuting `x_i` with `x_i² = 0`; `(∑ x_i)^g = g!∏ x_i`: the minimal class on a product of elliptic curves is `e_{g−1}(ω)`, the sum of the axis curves | `esymmF`, `esymmF_insert`, `add_pow_succ_of_sq_eq_zero`, `pow_sum_eq_factorial_mul_esymm`, `pow_sum_eq_factorial_mul_prod` | `tau-track/TauTrack/S46/MinimalClass.lean` | `[Lean]` (the identification `ω_i = pr_i^*[pt]` is `[hand]`) |
 | On `E_i × E_i` (S43's coordinates): `θ = [E × 0] + [0 × E]`; `[Δ] = θ + δ_Δ`, `[Γ_i] = θ + δ_Γ` with independent cross parts; block parts and cross parts of the four curves | `thetaEiEi_eq`, `thetaEiEi_mem`, `classDiag_eq`, `classGraphI_eq'`, `blockPart_four_curves`, `crossPart_four_curves`, `cross_independent` | same | `[Lean]` |
+| Limiting mixed Hodge structures of `H₂(E_i × E_i)` under four pinches: which of the four curves (and θ) are invariant and of weight 2 | `pinch_four_curves.py` | `scripts/numerics/` | `[script]` (exact) |
 | `E₈` pairs by norms and inner product: summing out the inner product gives the product (split), `v = 0` gives Φ; the order of `J` in the coupling: 4 (3 + 1), 4 (2 + 2, coefficient `κ(det C₁₂)²`), 6 (2 + 1 + 1), 8 (1 + 1 + 1 + 1, also at `E_i⁴`) | `split_dictionary.py` | `scripts/numerics/` | `[script]` |
 
 ## Open problems
@@ -446,3 +447,45 @@ curves, of total degree `θ·γ_θ = 4!/3! = 4`. It lies on the zero set of `J` 
 **Motif.** "Up to 3 / at 4" in its Hodge form (items 5–7). Boundary row: Matsusaka–Ran's "products of Jacobians" are the
 separating-pinch boundary of the Jacobian locus, where `J`'s zero set and the product locus meet. Four curves: they are the
 `g = 2` case, `θ = [E × 0] + [0 × E]` on theta's side and `Δ`, `Γ_i` on Hodge's side.
+
+## Stage 6(a): what a pinch does to the four curves (26 Nov 2026)
+
+**Definitions.** A *degeneration* to the cusp is a family `Z + τB`, `B` symmetric integral, `Im τ → ∞`. Going once round
+`τ ↦ τ + 1` acts on `H₁` by the *monodromy* `T`: `aⱼ ↦ aⱼ`, `bⱼ ↦ bⱼ + ∑ₖ Bⱼₖaₖ` (the Picard–Lefschetz transvections), and
+`N = T − 1` has `N² = 0`. The *monodromy weight filtration* on `H₁` (weight 1) is `W₀ = Im N ⊆ W₁ = ker N ⊆ W₂ = H₁`, and on
+`H₂ = Λ²H₁` (weight 2) the induced one, `W_k = ∑_{i+j≤k} Wᵢ ∧ Wⱼ`. The *limiting mixed Hodge structure* is `H` with this weight
+filtration and the limit of the Hodge filtrations (Schmid 1973 `[source, S]`). A class of the nearby fibres *survives* as a
+Hodge class of the limit when it is monodromy invariant (the theorem of the fixed part, Deligne, *Théorie de Hodge II*,
+4.1.1, `[source, S]`: invariant classes come from the total space) and has weight 2.
+
+**Result** `[script]`, `scripts/numerics/pinch_four_curves.py` (exact over `ℚ`, 0.2 s; checks `N W_k ⊆ W_{k−2}` and
+`N^j : Gr_{w+j} ≅ Gr_{w−j}`, the defining property of the weight filtration):
+
+| degeneration | `dim Gr^W H₁` | survive (invariant, weight 2) | do not survive |
+|---|---|---|---|
+| (a) `B = diag(0, 1)`: the second factor pinched (Φ) | `1, 2, 1` | `[E × 0]`, `[0 × E]`, θ | `Δ`, `Γ_i` (not invariant) |
+| (b) `B = 1`: both factors pinched together | `2, 0, 2` (maximal) | `[E × 0]`, `[0 × E]`, `Δ`, θ | `Γ_i` |
+| (c) `B = (1 1; 1 1)`: the diagonal cycle `a₁ + a₂` pinched | `1, 2, 1` | `Δ`, θ | the two block classes separately, `Γ_i` |
+| (d) `B = (1 1; 1 2)`: a rank-2 coupled degeneration | `2, 0, 2` | θ | all four curves |
+
+In (a) the invariant cross classes `e₁ ∧ e₂`, `e₃ ∧ e₂` have weight 1 (a class of `H¹(E)` times the vanishing cycle, `Gr₀`), so
+no cross class survives: **Φ keeps exactly the blocks and erases the cross terms**, the algebraic face of `Hom(E, 𝔾_m) = 0`.
+θ survives every pinch (the polarisation is always monodromy invariant).
+
+**`Γ_i` and the transported pinch.** In S43's basis `Γ_i` is invariant under `N_B` for no `B ≠ 0` (the images of the three
+basis matrices are independent: exact). But the automorphism `g = 1 × [i]` of `E_i × E_i` (`e₂ ↦ e₄`, `e₄ ↦ −e₂`) carries `Δ`
+to `Γ_i`, and under the pinch (b) transported by `g` (monodromy `gNg⁻¹`), `Γ_i` survives and `Δ` does not. So a simultaneous
+pinch keeps one graph, and which one depends on which cycles are pinched. **Correction to the brief's opening paragraph**,
+which says `Γ_i` "lives only at the CM point, which no pinch reaches": the graph of `i` survives a suitably chosen pinch; what
+no pinch keeps is both graphs at once.
+
+**Worked example.** (a): `Δ = (e₁ + e₂) ∧ (e₃ + e₄)` goes to `(e₁ + e₂) ∧ (e₃ + e₄ + e₂) = Δ + e₁ ∧ e₂` under one turn, not
+invariant; `[0 × E] = e₂ ∧ e₄` goes to `e₂ ∧ (e₄ + e₂) = e₂ ∧ e₄`, invariant, with `e₂ ∈ W₀` and `e₄ ∈ W₂`, weight 2.
+
+*Physical reading (an analogy).* In the pinch the vanishing cycle `e₂` becomes a circle of zero length; a class that winds
+once along it and once along the other factor (a cross class) loses a dimension of weight, as a winding mode on a shrinking
+circle stops being a light state.
+
+**Motif.** Boundary row: the pinch acts on the four curves exactly as Φ acts on theta (it keeps the blocks), and the split's
+cross terms are what it erases. Four curves: they split two (blocks, surviving every single pinch) and two (graphs, of which
+at most one survives any pinch).
