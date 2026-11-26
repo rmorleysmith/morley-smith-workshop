@@ -3900,3 +3900,12 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
 2. **Limit 1.** `1 = ∑_x [x = 0]` (`tsum_ite_eq`); termwise limits `1` (`x = 0`) and `0` (`‖x₀‖ > 0`, `e^{−π max(t,1)‖x₀‖²} → 0`);
    bound for `t ≥ 1` by the term at `t = 1` (`summable_norm_thetaTerm`); `tendsto_tsum_of_dominated_convergence`.
 3. **Φ.** `Θ(pinch Z t) = Θ(Z)·Θ(i·max(t, 1))` (`siegelTheta_fromBlocks`); `Tendsto.const_mul`; `phi_eq_of_tendsto`.
+
+### S46 stage 3. The Schottky form as a cusp form (`tau-track/TauTrack/S46/Schottky.lean`, 26 Nov 2026)
+
+1. **The form.** `J⁽ⁿ⁾ = mcast (Θ_{E₈}·Θ_{E₈}) − Θ_{D₁₆⁺}` (TauCeti's `checkerboardPlusLattice 16`, even, unimodular, rank 16 via
+   `isEven_realModel_iff`, `isUnimodular_realModel_iff`); values `schottkyForm` (`coe_sub`, `coe_mul`, `mcast_apply`).
+2. **`ΦJ = J`.** `tendsto_phi` for `Θ_{E₈}` and `Θ_{D₁₆⁺}`, rewritten by `phi_thetaModularForm`; `Tendsto.mul`, `.sub`.
+3. **`J⁽¹⁾ = 0`.** S44's `schottkyVanishes_E8_D16_one`.
+4. **Cusp iff vanishing below.** `phi_eq_zero_iff_isCusp'` and step 2; degree 2 from step 3; degree 4 from the named
+   degree-3 hypothesis.

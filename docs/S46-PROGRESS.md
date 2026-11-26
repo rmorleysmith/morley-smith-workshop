@@ -32,7 +32,7 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | 1(c′) | `CornerCompletion` in every degree; **`ker Φ = cusp forms` unconditionally** (`Siegel/CornerCompletion.lean`) | done 26 Nov 2026 | see git log |
 | 1(d) | Agreement with the degree-two `siegelPhi` | deferred 26 Nov 2026: needs forms transported along `Fin 2 ≃ Fin 1 ⊕ Fin 1`, which the corpus lacks (see open problems); the worked example `ΦΘ⁽²⁾ = Θ⁽¹⁾` is stage 2's `phi_thetaModularForm` | |
 | 2 | **`ΦΘ_L^{(n+1)} = Θ_L^{(n)}` in every degree**; the cone (`Siegel/SiegelPhiTheta.lean`) | done 26 Nov 2026 | see git log |
-| 3 | The Schottky form as a cusp form (Lean, under S44's degree-3 hypothesis); genus of birth | | |
+| 3 | The Schottky form as a cusp form: `J⁽ⁿ⁺¹⁾` cusp iff `J⁽ⁿ⁾ = 0`; `J⁽²⁾` cusp; `J⁽⁴⁾` cusp under the degree-3 hypothesis (`S46/Schottky.lean`); genus of birth 4 (`schottky_birth.py`) | done 26 Nov 2026 | see git log |
 | 4 | The Fourier dictionary of the split and the pinch; order of `J` in `Z₁₂` | | |
 | 5 | The minimal class and the four curves (Lean + statements); the ladder effective ⊂ algebraic ⊂ Hodge | | |
 | 6(a) | What a pinch does to the four curves (limiting mixed Hodge structures, script) | | |
@@ -57,6 +57,8 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | Cusp forms are killed by Φ; `ΦF = 0` kills every coefficient with zero corner; **`ker Φ = cusp forms` given `CornerCompletion`** | `phi_eq_zero_of_isCusp`, `coeff_eq_zero_of_phi_eq_zero`, `isCusp_of_phi_eq_zero`, `phi_eq_zero_iff_isCusp` | same | `[Lean]` (conditional on `CornerCompletion n`) |
 | An integral `M` with `det M = 0` kills a column of some unimodular `V`; **`CornerCompletion` in every degree; `ker Φ = cusp forms` with no hypothesis** | `exists_unimodular_col_mem_ker`, `transpose_mul_mul_apply_self`, `cornerCompletion`, `phi_eq_zero_iff_isCusp'` | `tau-track/TauTrack/Siegel/CornerCompletion.lean` | `[Lean]` |
 | `Θ_L(it) → 1`; **`ΦΘ_L^{(n+1)} = Θ_L^{(n)}` in every degree** | `thetaTerm_itPt`, `tendsto_siegelTheta_itPt`, `phi_thetaModularForm` | `tau-track/TauTrack/Siegel/SiegelPhiTheta.lean` | `[Lean]` |
+| The Schottky form as a Siegel form `J⁽ⁿ⁾ = Θ_{E₈}² − Θ_{D₁₆⁺}`; `ΦJ⁽ⁿ⁺¹⁾ = J⁽ⁿ⁾`; `J⁽¹⁾ = 0`; **`J⁽ⁿ⁺¹⁾` is a cusp form iff `J⁽ⁿ⁾ = 0`**; `J⁽²⁾` cusp; **`J⁽⁴⁾` cusp** given `J⁽³⁾ = 0` | `thetaD16`, `schottky`, `schottky_apply`, `phi_schottky`, `schottky_one`, `schottky_eq_zero_iff`, `isCusp_schottky_iff`, `isCusp_schottky_two`, `isCusp_schottky_four` | `tau-track/TauTrack/S46/Schottky.lean` | `[Lean]` (degree 4 conditional on S44's named hypothesis) |
+| Representation numbers agree for `E₈ ⊕ E₈` and `D₁₆⁺` at all root Gram matrices of degree `≤ 3`, differ in degree 4 (at D₄ by `5160960`) | `schottky_birth.py` | `scripts/numerics/` | `[script]` |
 
 ## Open problems
 
@@ -302,3 +304,46 @@ partition function of the lower genus times the zero-winding sector of the pinch
 **Motif.** Boundary row: the split and the pinch combine in one line (`Θ(diag(Z, it)) = Θ(Z)Θ(it)`, then `Θ(it) → 1`).
 "Up to 3 / at 4": with the cone, `J⁽ⁿ⁺¹⁾ = Θ_{E₈⊕E₈} − Θ_{D₁₆⁺}` maps to `J⁽ⁿ⁾` under Φ (stage 3). Four curves: on `E_i × E_i`,
 `Θ⁽²⁾(diag(i, it)) = Θ(i)Θ(it) → Θ(i)`: the pinched factor contributes only its zero-winding sector.
+
+## Stage 3: the Schottky form as a cusp form, and its genus of birth (26 Nov 2026)
+
+**Definitions.** The *Schottky form* (old: "Schottky's invariant") is `J⁽ⁿ⁾ = Θ_{E₈⊕E₈}^{(n)} − Θ_{D₁₆⁺}^{(n)}`, the
+difference of the theta series of the two even unimodular lattices of rank 16; it has weight 8 in every degree `n`.
+The *genus of birth* of a pair of lattices `(A, B)` is the least degree `g` with `Θ_A^{(g)} ≠ Θ_B^{(g)}`. The Fourier
+coefficient of `Θ_L^{(g)}` at a Gram matrix `G` is the *representation number* `r_L(G)`, the number of `g`-tuples of
+lattice vectors with Gram matrix `G`.
+
+**Result** `[Lean]`, `S46/Schottky.lean`:
+- `schottky n : SiegelModularForm n 8`, with S44's `schottkyForm` as its values (`schottky_apply`).
+- `phi_schottky`: **`ΦJ⁽ⁿ⁺¹⁾ = J⁽ⁿ⁾`** (stage 2).
+- `schottky_one`: **`J⁽¹⁾ = 0`** (TauCeti: both theta series are `E₄²`).
+- `isCusp_schottky_iff`: **`J⁽ⁿ⁺¹⁾` is a cusp form if and only if `J⁽ⁿ⁾ = 0`** (stage 1(c′)).
+- `isCusp_schottky_two`: `J⁽²⁾` is a cusp form, unconditionally. `isCusp_schottky_four`: **`J⁽⁴⁾` is a cusp form**,
+  given S44's named degree-3 hypothesis `SchottkyVanishes ΛE₈ ΛD₁₆ (Fin 3)` (Igusa, Kneser 1967, `[source, S]`).
+
+**Result** `[script]`, `scripts/numerics/schottky_birth.py` (2 seconds, exact counts): the representation numbers of
+`E₈ ⊕ E₈` and `D₁₆⁺` agree at every Gram matrix of a root lattice of rank `≤ 3` (`A₁`: 480; `A₂`: 26880; `A₁²`: 175680; `A₃`:
+725760; `A₂ + A₁`: 8386560; `A₁³`: 47174400), and differ in degree 4:
+
+| `G` | `r_{E₈⊕E₈}(G)` | `r_{D₁₆⁺}(G)` | difference | ÷ 5160960 |
+|---|---|---|---|---|
+| D₄ | 7257600 | 2096640 | 5160960 | 1 |
+| A₄ | 11612160 | 16773120 | −5160960 | −1 |
+| A₃ + A₁ | 203212800 | 192890880 | 10321920 | 2 |
+| A₂ + A₂ | 399974400 | 369008640 | 30965760 | 6 |
+| A₂ + A₁² | 1799884800 | 1861816320 | −61931520 | −12 |
+| A₁⁴ | 9064742400 | 8858304000 | 206438400 | 40 |
+
+So `J⁽⁴⁾ ≠ 0` (its coefficient at D₄ is `5160960`): the pair is **born in degree 4**, as a cusp form. Every difference is an
+integer multiple of the D₄ difference, as it must be if `J⁽⁴⁾` spans a one-dimensional space of cusp forms
+(`dim S₈(Γ₄) = 1`, Poor–Yuen `[source, S]`): the coefficients of `J` are those of one fixed form. (Computed with the first
+root fixed: the Weyl groups act transitively on the 480 roots. A first version without that symmetry did not finish in
+ten minutes; it was stopped and rewritten.)
+
+**Worked example.** D₄ needs a root `v₂` with three neighbours `v₁, v₃, v₄` (inner product `−1`) that are mutually
+orthogonal. In `E₈` there are `3628800 = 10!` such ordered quadruples, so `7257600` in `E₈ ⊕ E₈`; in `D₁₆` there are `2096640`.
+
+**Motif.** "Up to 3 / at 4", now as a theorem shape: `J` vanishes up to degree 3 (degree 1 in Lean, 2 and 3 by the
+counts above and the sources), and the Lean equivalence `J⁽ⁿ⁺¹⁾ cusp ⟺ J⁽ⁿ⁾ = 0` turns that into "born in `ker Φ` in
+degree 4". Four curves: `J` vanishes at `E_i⁴` (S44 `ProductPrinciple.lean`), a product point where the minimal class
+is the sum of the four axis curves (stage 5).

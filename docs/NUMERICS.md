@@ -86,6 +86,16 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S46 stage 3: the genus of birth of the Schottky form (26 Nov 2026, `scripts/numerics/schottky_birth.py`)
+
+Standard library, 2 seconds, exact integer counts, asserting. Record: `docs/S46-PROGRESS.md`, stage 3.
+- `E₈ ⊕ E₈` and `D₁₆⁺` have 480 roots each; their representation numbers agree at `A₁`, `A₂`, `A₁²`, `A₃`, `A₂ + A₁`, `A₁³`
+  (480, 26880, 175680, 725760, 8386560, 47174400).
+- Degree 4: they differ at D₄ (7257600 vs 2096640, difference 5160960), A₄, A₃ + A₁, A₂ + A₂, A₂ + A₁², A₁⁴; the differences are
+  `1, −1, 2, 6, −12, 40` times 5160960.
+- Failure recorded: the first version (no symmetry reduction) did not finish in ten minutes; rewritten with the first
+  root fixed (transitive Weyl group) and the last vector counted by an intersection.
+
 ## S45 stage 8: the Epstein zeta function as the smooth systole (25 Nov 2026, `scripts/numerics/systole_epstein.py`)
 
 Standard library, under a second, asserting. Laplacian `Δ = y²(∂ₓ² + ∂ᵧ²)`. Record: `docs/S45-PROGRESS.md`, stage 8.
