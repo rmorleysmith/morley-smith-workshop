@@ -25,12 +25,12 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | Stage | Content | Status | Commit |
 |---|---|---|---|
 | 0(a) | Library scan (Mathlib and TauCeti at the pin, TauCeti `main` and AxiomMath by code search); this file | done 26 Nov 2026 | see git log |
-| 0(b) | Sources graded in `docs/S51-SOURCES.md`; every `[memory]` of the plan regraded | next | |
-| 0(c) | `docs/S51-INPUTS.md`: every named input of S41–S48, three checks each | | |
+| 0(b) | Sources graded in `docs/S51-SOURCES.md`; every `[memory]` of the plan regraded | in progress: §1 (TauCeti's Lean statements) written; three readers out for §§2–4 (BSD ladder; Tate and Hodge; special cycles, eta, M₂₄), launched 26 Nov 2026 evening; finish when they report | |
+| 0(c) | `docs/S51-INPUTS.md`: **ten named inputs** of S42–S48 (S41 has none), three checks each. Findings: **F2**, the input `maninConstant` (`Ω = 5·L(f, 1)`) is the leading-coefficient half of BSD for 11a1 restated, not Manin's statement (fix in stage 4, from S36's `Λ_f`); **F1**, `PoincareFormula` is not tied to the Jacobian locus (stage 15); F3 (rank is the order half, acceptable, stage 4); F4 (S43's `Alg` is abstract; wording); three missing witnesses (stage 15). Correction recorded in `docs/S48-PACKAGE.md` §10 | done 26 Nov 2026 | see git log |
 | 1 | E1: `logDeriv (η(z)/η(Nz)) = (πi/12)(E₂(z) − N·E₂(Nz))`; at 11, `logDeriv u = πi·correctedE2 11` | | |
 | 2 | R0: heights to 25 digits, root numbers, `Ω`, saturation | | |
 | 3 | T0: Rankin–Selberg means; `ρ` by Frobenius | | |
-| 4 | R1: rank 0 for 11a1 by 2-descent, or CS-R1 (see the scan: the template does not apply as it stands) | | |
+| 4 | R1: rank 0 for 11a1 by 2-descent, or CS-R1 (see the scan: the template does not apply as it stands). **Also F2** (`docs/S51-INPUTS.md`): restate `BSDInputs11.maninConstant` as Manin's statement about `Λ_f`, and prove `Ω = 5·L(f, 1)` from S36 | | |
 | 5 | T1: `ρ(E × E′) = 2 + rank Hom(E, E′)`, over `ℤ`, from S43's `integralHodgeConjectureFor_EiEi` | | |
 | 6 | E2, E3: `Δ(z)/Δ(Nz)` and `(η(z)/η(pz))^{r_p}` on `Γ₀`, from TauCeti's eta-quotient criterion | | |
 | 7 | E4: the Eisenstein split of `S₂(Γ₀(p))`; exact `L(E, 1)/Ω` by modular symbols | | |
@@ -145,6 +145,12 @@ scope (with the reason). No row stays blank.
 | Scan: TauCeti's Fricke functional equation at level `N` | `w = −1 ⇒ L(f, 1) = 0` is a corollary at every level; S36's `ElevenFunctionalEquation` is an instance | later stage | 11 |
 | Scan: the descent bound needs `v(disc f) ≤ 1` | it fails at 11 for 11a1, and at 2 for every curve with good reduction at 2 (all four rungs); local images at bad primes are needed | construction sheet | CS-R1, 4, 9 |
 | Scan: no Néron–Severi group or Picard number in any library | T0–T2 rest on our own classes (S43, S47 `endoGraph`, S48 stage 10) | later stage | 3, 5 |
+| 0(c) F2: `maninConstant` is the leading half of the conclusion | restate as Manin's statement on `Λ_f`; prove `Ω = 5·L(f, 1)` from S36; the S48 account of "four inputs" is corrected | later stage | 4 |
+| 0(c) F3: `rank` is the order half | acceptable for an input about `E(ℚ)`; removed if the descent goes through | later stage | 4 |
+| 0(c) F1: `PoincareFormula` not tied to `Z` | tie to the Jacobian locus or restate; the integral minimal class off that locus is claimed non-algebraic (Engel–de Gaay Fortman–Schreieder, claimed) | later stage | 15 |
+| 0(c) F4: S43's `Alg` is abstract | wording in every summary: the cycle side is a script fact | later stage | 16 |
+| 0(c): missing witnesses (Künneth model, `NoCuspForms` in degree 1, `PoincareFormula g ⊥` false) | add the lemmas | later stage | 15 |
+| 0(c): TauCeti's `sha` must be the classical group | read its definition before using the `sha` input again | later stage | 4 |
 
 ## Stage 0(a): library scan (26 Nov 2026)
 

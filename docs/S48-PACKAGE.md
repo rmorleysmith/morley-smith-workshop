@@ -223,6 +223,13 @@ Full text: CS1–CS3 in `docs/S48-PLAN.md` §6 (CS1 revised in `docs/S48-PROGRES
   that is the Hodge conjecture for the class along the family, more than the transport supplies. After a review (26
   Nov 2026) the seed (algebraic at one member) and connectedness are antecedents, the seed is a separate hypothesis
   of the theorem, and `semiregularTransport_empty` shows the transport alone gives nothing.
+- **Found in S51 stage 0(c), 26 Nov 2026 (`docs/S51-INPUTS.md`).** (a) The input `maninConstant`, as stated
+  (`Ω = 5·L(f, 1)`), is the leading-coefficient half of BSD for 11a1 itself, given the proved torsion and Tamagawa
+  product: it is true (to `10⁻⁴⁰`), but it is not Manin's statement. That statement is about the period lattice
+  `Λ_f`, and the step to `Ω = 5·L(f, 1)` is a computation in S36's terms. The fix, scheduled for S51 stage 4, makes
+  the input "`Ω` is the real period of `Λ_f`" and proves `Ω = 5·L(f, 1)` in Lean. (b) The input `rank` is the
+  order-of-vanishing half, which is acceptable for an input about `E(ℚ)`; S51 stage 4 aims to prove it. (c)
+  `PoincareFormula` is not tied to the point `Z`; `poincare_span_le` should be read only at Jacobians (S51 stage 15).
 
 ## 11. Verification
 
