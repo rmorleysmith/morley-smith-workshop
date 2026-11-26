@@ -4118,3 +4118,12 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
 4. **`ℚ(√−3)`, `[−2]`.** Same descent mod 3: `a² ≡ 2c²` forces `a ≡ c ≡ 0` (`decide` on `ZMod 3`), then `3 ∣ b`, then
    divide by 9.
 5. **Invariance.** `det_mul` twice, `det_conjTranspose`, `ring`.
+
+### S47 stage 8(b). The open character of `X^6_{44}` (`tau-track/TauTrack/S47/FermatSixfold.lean`, 26 Nov 2026)
+
+1. **Character.** `mem_fermatChars` (S42), then `decide` on the eight entries and the sum in `ZMod 44`.
+2. **Shioda's criterion.** `∀ t : ZMod 44, Coprime t.val 44 → charLevel (t • χ) = 4`: `decide` over the 44 residues.
+3. **Sub-tuples.** `IsHodgeSub44 a S := ∀ t unit, ∑_{i∈S} (t aᵢ).val = 22·#S`, decidable; `decide` over all
+   `S : Finset (Fin 8)` (with `maxRecDepth`), giving `S = {7}` or `S = univ.erase 7`.
+4. **Stabiliser.** For each unit `t ≠ 1` some entry of `tξ₄₄` is not an entry of `ξ₄₄`: `decide`.
+5. Sanity: a false variant (`S = {7}` only) is rejected by `decide`.

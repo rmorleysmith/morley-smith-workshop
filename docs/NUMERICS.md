@@ -86,6 +86,18 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S47 stage 8(b): the Fermat sixfold `X^6_{44}` (26 Nov 2026, `scripts/numerics/fermat_sixfold_44.py`)
+
+Standard library, exact integers, built on S43's `fermat_hodge_characters.py`, 10 seconds, asserting.
+Record: `docs/S47-PROGRESS.md`, stage 8(b).
+- Hodge tuples of degree 44, lengths 1–8: `1, 22, 42, 293, 743, 3164, 8814, 29610` multisets (pruned by the exact
+  `t = 1` sum; agrees with S43's enumeration at `l = 2, 4`).
+- Atoms: `1, 21, 20, 20, 30, 50, 100, 220`; linear only in lengths 1, 2.
+- Not quasi-decomposable: the 20 standard `(i, i + 22, −2i)` and the 20 conjugates `tξ₄₄`; none in lengths 4, 5, 6, 8.
+- **Unreached characters of `X^6_{44}`: exactly the 20 multisets `tξ₄₄ ⊔ (22)`** (only decomposition `ξ ∗ ε`),
+  `20 · 8! = 806400` of 822,935,947 Hodge characters (311,839,627 linear); lengths 4 and 6 all reached.
+- `dim H⁶_prim = (43⁸ + 43)/44 = 265640915401`; level 4 under all units; MMRV's set `Q` up to 70.
+
 ## S47 stage 8(a): the frontier atlas and the first open case (26 Nov 2026, `scripts/numerics/frontier_atlas.py`)
 
 Standard library, exact over `ℚ` and `ℚ(i)`, built on `lefschetz_hodge.py`, 0.5 seconds, asserting.

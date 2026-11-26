@@ -157,6 +157,19 @@ The physics column is an analogy unless it says otherwise.
   that over `ℚ(√3)` the two are isometric? If so, the missing algebraic cycle would be a sector that exists only after
   the charge lattice is extended.
 
+### A10. Fermat characters are Landau–Ginzburg charges
+
+- **Mathematics.** A character `a` of `X^n_d` is a tuple of residues mod `d`. It carries rational Hodge classes iff
+  `∑ ⟨t aᵢ⟩ = d(n + 2)/2` for every unit `t` (Shioda). On `X^6_{44}` the only characters no known construction reaches
+  are the 20 conjugates of `ξ₄₄ ⊔ (22)` (`[script]`, S47 stage 8(b)). Their only Hodge sub-tuples are `ξ₄₄` and `(22)`
+  (`[Lean]`).
+- **Physics** (`[memory]`, standard, as analogy). The Fermat hypersurface is the geometric phase of the
+  Landau–Ginzburg orbifold `W = ∑ xᵢ^d` (Greene–Vafa–Warner, Gepner). States carry `U(1)` charges `aᵢ/d`, and joins of
+  Fermat varieties are sums `W₁ + W₂` of decoupled LG models.
+- **Later.** Shioda's criterion asks for the same total charge in every Galois-twisted sector, so `ξ₄₄` is a
+  seven-field state neutral in all of them that does not split into neutral pieces. Is there a physical selection rule
+  (spectral flow, a discrete symmetry) that singles out such states?
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691

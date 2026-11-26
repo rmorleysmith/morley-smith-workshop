@@ -34,7 +34,7 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 | 5(b) | Lean: **a `K`-linear map of `K`-trace zero kills the `K`-determinant**; every member of the family has `K`-trace `i(p − q)`; **the Weil classes are fixed by stage 2's Deligne circle on every member iff the signature is `(p, p)`** (`S47/WeilFamily.lean`) | done 26 Nov 2026 | see git log |
 | 6 | Degenerations of cycles: **the monodromy `1 + N` (`N² = 0`) fixes the class of a subtorus `W` iff `N(W) ⊆ W`**, in every dimension; `W₀ ⊆ W₁`, `N : Gr₂ ≅ Gr₀`; S46 6(a)'s two pinches as theorems (blocks survive both, `Δ` survives the simultaneous pinch only, `Γ_i` neither, `θ` both) (`S47/Degenerations.lean`); ledger L4 | done 26 Nov 2026 | see git log |
 | 7 | Torsion, isogenies and Tamagawa numbers. (a, b, d, e): 11a1's 5-torsion seen three ways (the point `(5, 5)`, `a_p ≡ 1 + p mod 5` with `E[5] ≅ ℤ/5 ⊕ μ_5`, the node at 11 carrying `Φ₁₁ = ℤ/5`, `c₁₁ = 5`), the Tate monodromy on `(ℤ/n)²`, Ogg's eta quotient (`scripts/numerics/torsion_tamagawa.py`); Lean: **`Γ_φ · Γ_ψ = deg(φ − ψ)`** on `E × E`, `Δ · Γ_φ = deg(1 − φ)`, the four curves' Gram, **the Hodge index theorem on the graphs** (`S47/Intersections.lean`); ledger L5. (c): **the projection formula** `f_*x · f_*y = deg f · (x · y)`, and **`T(E_i × E_{Ni}) = T(E_i × E_i)(N)` read through the degree-`N` isogeny**, so S43's gap is `64 = 4 · 4²` (`S47/Isogenies.lean`, `scripts/numerics/isogeny_classes.py`) | done 26 Nov 2026 | see git log |
-| 8 | The frontier atlas. (a): exceptional classes by dimension and who made them algebraic (Moonen–Zarhin, Markman, Mostaed; the Hexagon claims flagged as claims); **the first open case is stage 5(a)'s Weil sixfold with one polarisation weight changed from 1 to 3**: same Hodge numbers, same Weil plane, same CM point `E_i⁶`, but `det h = −3` is non-split and the Witt index drops from 3 to 2 (`scripts/numerics/frontier_atlas.py`); Lean: **a prime `p ≡ 3 mod 4` is not a sum of two rational squares**, so `[−p]` is non-split for `ℚ(i)`; `[−2]` is non-split for `ℚ(√−3)`; the discriminant is a class mod norms (`S47/Discriminant.lean`); ledger L6 | 8(a) done 26 Nov 2026; (b), (c) next | see git log |
+| 8 | The frontier atlas. (a): exceptional classes by dimension and who made them algebraic (Moonen–Zarhin, Markman, Mostaed; the Hexagon claims flagged as claims); **the first open case is stage 5(a)'s Weil sixfold with one polarisation weight changed from 1 to 3**: same Hodge numbers, same Weil plane, same CM point `E_i⁶`, but `det h = −3` is non-split and the Witt index drops from 3 to 2 (`scripts/numerics/frontier_atlas.py`); Lean: **a prime `p ≡ 3 mod 4` is not a sum of two rational squares**, so `[−p]` is non-split for `ℚ(i)`; `[−2]` is non-split for `ℚ(√−3)`; the discriminant is a class mod norms (`S47/Discriminant.lean`); ledger L6. (b): **the Fermat sixfold `X^6_{44}`, exhaustively**: of its 822,935,947 Hodge characters, the ones no known construction reaches are exactly the 20 Galois conjugates of `ξ₄₄ ⊔ (22)`, i.e. `20 · 8! = 806400` characters; the surface and fourfold of degree 44 are fully reached (`scripts/numerics/fermat_sixfold_44.py`); Lean: that character is Hodge under all 20 units, its only Hodge sub-tuples are `ξ₄₄` and `(22)`, its orbit has 20 members (`S47/FermatSixfold.lean`); ledger L7 | 8(a), 8(b) done 26 Nov 2026; (c) next | see git log |
 | 9 | The Schottky and `τ` thread | | |
 | 10 | The limits ledger and the package | | |
 
@@ -42,6 +42,8 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **The open character of `X^6_{44}`**: `χ = (8, 11, 15, 19, 27, 31, 43, 22)` is a character; **Shioda's criterion: level 4 under every unit of `ℤ/44`**; **its only proper Hodge sub-tuples are `ξ₄₄` and `ε = (22)`** (the class is the join `ξ₄₄ ∗ ε`); no unit `t ≠ 1` stabilises `ξ₄₄`, so its Galois orbit has 20 members | `chi44`, `chi44_mem`, `chi44_hodge`, `IsHodgeSub44`, `chi44_hodge_subtuples`, `xi44_stabiliser` | `tau-track/TauTrack/S47/FermatSixfold.lean` | `[Lean]` (`decide`) |
+| **The Fermat sixfold `X^6_{44}`, exhaustively**: Hodge tuples of degree 44 by length 1–8 (`1, 22, 42, 293, 743, 3164, 8814, 29610`); atoms (`1, 21, 20, 20, 30, 50, 100, 220`); the atoms that are not quasi-decomposable: the 20 standard `(i, i + 22, −2i)` and the 20 conjugates of `ξ₄₄`; **unreached characters of `X^6_{44}` = the 20 multisets `tξ₄₄ ⊔ (22)`**, 806400 of 822,935,947 Hodge characters; lengths 4 and 6 all reached; `dim H⁶_prim = 265640915401`; MMRV's set `Q` | `run` (asserts A–G) | `scripts/numerics/fermat_sixfold_44.py` | `[script]` |
 | **The discriminant of a Weil sixfold**: rational solutions clear to integral ones; **a prime `p ≡ 3 mod 4` is not a sum of two rational squares** (descent through `ZMod p`); split for `ℚ(i)` ⇔ `−det h` is a sum of two rational squares; **stage 5(a)'s sixfold (`det −1`) and `w = (2,1,…,1)` (`det −2`) are split, `w = (1,1,3,1,1,1)` (`det −3`) is not**; **`2` is not a norm from `ℚ(√−3)`**; `det(P* H P) = N(det P) · det H` | `exists_int_of_rat`, `int_sum_two_sq_eq_prime_mul_sq`, `not_sum_two_rat_sq_of_prime`, `IsSplitSixfold`, `isSplitSixfold_one`, `isSplitSixfold_two`, `not_isSplitSixfold_of_prime`, `not_isSplitSixfold_three`, `det_weilOne`, `det_weilTwo`, `det_weilThree`, `weilSixfold_split_nonsplit`, `int_sq_add_three_sq_eq_two_mul_sq`, `not_norm_sqrtNegThree_two`, `det_conjTranspose_mul_mul` | `tau-track/TauTrack/S47/Discriminant.lean` | `[Lean]` |
 | **The frontier atlas and the first open case**: the atlas by dimension (printed, graded); three Weil sixfolds in stage 5(a)'s coordinates (`w = (1,…,1)`, `(2,1,…,1)`, `(1,1,3,1,1,1)`): `dim u(h) = 36`, `su(h) = 35`, `E_i⁶` on all three, family of complex dimension 9, **identical Hodge `(1,1,1,3,1,1,1)` and Lefschetz `(1,…,1)` dimensions and the same Weil plane**; discriminant invariance; **Witt index 3, 3, 2** by gluing slot pairs with graphs of `φ ∈ ℚ(i)`; discriminant classes for `ℚ(i)`, `ℚ(√−3)`, `d ≤ 30` (Hilbert symbols = box search = integral norms), first non-split `[−3]`, `[−2]`; at `E_i⁶`, `w = −(w₀∧w₃)(w₁∧w₄)(w₂∧w₅)`, cross-term divisors | `run` (asserts B–G) | `scripts/numerics/frontier_atlas.py` | `[script]` |
 | **The projection formula and the isogeny `E_i × E_{Ni} → E_i × E_i`**: `Λ(g)ω = det g · ω`; `Λ⁴ℝ⁴ = ℝω`, so two degree-2 classes have an intersection number; **`f_*x · f_*y = deg f · (x · y)`**; `deg = N`; `f_*[E × 0] = [E × 0]`, `f_*[0 × E_{Ni}] = N[0 × E_i]`; `f_*t_k(A) = N t_k(B)`; **`T(A)` has Gram `diag(2N, 2N)`, derived from `diag(2, 2)` and the degree** | `map_omegaC`, `exteriorPower_four_le`, `exists_mul_eq_smul_omegaC`, `map_mul_map_of_mul_eq`, `ι_mul_ι_mem`, `isogN`, `isogN_apply`, `det_isogN`, `isogN_e4`, `isogN_e₁`–`isogN_e₄`, `map_isogN_blockClass`, `map_isogN_vertClass`, `transOne`, `transTwo`, `transOne_mem`, `transTwo_mem`, `map_isogN_transOne`, `map_isogN_transTwo`, `e₃₄_mul_e₁₂`, `e₁₂_mul_e₃₄`, `e₁₄_mul_e₂₃`, `e₂₃_mul_e₁₄`, `ι_mul_ι_mul_ι_mul_ι_eq_zero`, `transOne_one_sq`, `transTwo_one_sq`, `transOne_one_mul_transTwo_one`, `pairing_of_isogN`, `transOne_sq`, `transTwo_sq`, `transOne_mul_transTwo`, `gap_sixty_four` | `tau-track/TauTrack/S47/Isogenies.lean` | `[Lean]` |
@@ -209,6 +211,28 @@ have to supply.
   - *What a new construction must supply.* An algebraic cycle on a family whose hermitian form has Witt index
     `n − 1` only. That means a construction that does not need a Lagrangian `K`-subspace. In our coordinates, it must
     glue the third pair of slots without an element of `ℚ(i)` of norm 3.
+- **L7. The Fermat frontier: characters, not cycles** (stage 8(b)).
+  - *What we express.*
+    - Lean (`FermatSixfold.lean`, `decide`): the open character `ξ₄₄ ⊔ (22)` of `X^6_{44}` is Hodge under every unit,
+      its only Hodge sub-tuples are `ξ₄₄` and `(22)`, and its Galois orbit has 20 members. S43's
+      `FermatHodgeChars.lean` covers the sextic surface.
+    - Script (`fermat_sixfold_44.py`): every Hodge tuple of degree 44 up to length 8 is classified. The unreached
+      characters of `X^6_{44}` are exactly the 20 conjugates of `ξ₄₄ ⊔ (22)`, which is MMRV's statement reproduced
+      under our reading.
+  - *Where it stops.*
+    - "Reached" is a predicate on characters that mirrors the theorems of Shioda, Aoki and MMRV (`[source, P]`):
+      linear, quasi-decomposable, standard, joins. The cycles themselves (linear subspaces, Aoki's cycles,
+      Shioda–Katsura's inductive structure `X^r × X^s ⇢ X^{r+s}`) are constructed neither in Lean nor in a script.
+    - Our reading of quasi-decomposability is S43's restatement. It was checked against Shioda's theorem only for
+      fourfolds with `d ≤ 24` (S43 stage 3, C).
+    - No library has the cohomology of a Fermat variety as a Hodge structure. S42's characters are combinatorial,
+      and Shioda's criterion is a definition here, not a theorem.
+  - *What a new construction must supply.* An algebraic cycle on `X^6_{44}` (or on any variety dominating it) with a
+    character in the orbit of `ξ₄₄ ⊔ (22)`.
+    - By Shioda–Katsura, `X^n_d` is, after blowing up, a quotient of a product of `n` Fermat curves `F_d` by a finite
+      group (`[source, S]`). So the class pulls back to a Hodge class on a power of the CM Jacobian `J(F₄₄)`: the open
+      Fermat case is a CM-abelian case.
+    - The unrefereed OpenAI CM-abelian claim exists (claimed only). We have not checked whether it bears on this.
 
 ## Leads
 
@@ -221,6 +245,13 @@ Possible novel constructions or links noticed along the way, `[speculation]`, wi
   - The Schottky form `J` is born at genus 4 (S46).
   - Both are "first dimension where quadratic data stop sufficing". Whether there is more than the shared number here is
     open; no mechanism linking them is known to us.
+  - A third appearance (stage 8(b)). MMRV's set `Q` of degrees carrying exceptional tuples is the set of products of
+    an even number of distinct elements of `{4} ∪ {odd primes}` (`[source, P]`), so 4 is treated as a prime.
+    - Plausibly this is because `(ℤ/4)^×` is cyclic of order 2, the 2-primary case with a non-trivial cyclic unit
+      group (`[hand]` guess, not checked against their proof).
+    - Degree 4 is S43's base case: on the quartic every Hodge class is linear, and the four curves come from it.
+    - The first open Fermat degree is `4 · 11`.
+    - Numerology until a mechanism is found.
 - **The chain 2, 5, 11, 23, 47** (stage 7) `[speculation]`.
   - Stage 1: `Δ ≡ η(z)^a η(ℓz)^a (mod ℓ)` at the eta-product levels `ℓ = 2, 3, 5, 7, 11, 23` (`(ℓ + 1) ∣ 24`).
   - Stage 7: Mazur's Eisenstein prime at level `N` is `num((N − 1)/12)`: `5` at `N = 11`, `11` at `N = 23`, `23` at
@@ -850,6 +881,108 @@ Sixfolds not of Weil type, and Mumford's `X²`, are not surveyed further (ledger
   `Γ_φ · Γ_ψ = |φ − ψ|²`, so the available degrees are the norms of `ℚ(i)`, and 3 is not one of them.
 - *The split.* At `E_i⁶` the Weil classes are cubic in cross-term divisors, `Hom(slot k, slot 3 + k)`, and never use
   the blocks. Being non-split means one cross term cannot be glued rationally.
+
+## Stage 8(b): the Fermat sixfold `X^6_{44}`, and the characters no construction reaches (26 Nov 2026)
+
+**Definitions.**
+- The **Fermat variety** `X^n_d` is `x₀^d + ⋯ + x_{n+1}^d = 0` in `ℙ^{n+1}`. Here `n = 6` and `d = 44`.
+- The group `μ_d^{n+2}/μ_d` (multiply each coordinate by a `d`-th root of unity) acts on `X^n_d`. Its characters
+  split the primitive middle cohomology into lines.
+  - A **character** is a tuple `a = (a₀, …, a_{n+1})` with `aᵢ ∈ {1, …, d − 1}` and `∑ aᵢ ≡ 0 (mod d)` (S42
+    `fermatChars`).
+  - Each character indexes one line of `H^n_prim`.
+- **Level and Shioda's criterion** (S43 stage 3).
+  - Write `⟨x⟩` for the representative of `x mod d` in `{1, …, d − 1}`. The **level** of `a` is
+    `∑ ⟨aᵢ⟩ / d`; the line lies in `H^{p,q}` with `q = level − 1`.
+  - The rational Hodge classes are spanned (after Galois descent, `t ∈ (ℤ/d)^×` acting by `a ↦ ta`) by the characters
+    whose level is `(n + 2)/2` under **every** unit `t`.
+- **Tuples** of any length `l`, following MMRV: a tuple is **Hodge** if `∑ ⟨t aᵢ⟩ = d l/2` for every unit `t`.
+  Odd lengths occur for even `d`, e.g. `ε = (d/2)`.
+- **Ways to reach a Hodge tuple** (MMRV §3–4 restating Shioda and Aoki, `[source, P]`; our reading, S43 stage 3):
+  - **linear**: the entries pair off as `a + b ≡ 0`, plus singletons `ε`. These are the classes of linear subspaces.
+  - **join**: the tuple contains a proper Hodge sub-tuple (then the rest is Hodge too). The class lives on Shioda–Katsura's
+    inductive structure, built from two smaller Fermat varieties.
+  - an **atom** (indecomposable Hodge tuple) that is **quasi-decomposable**: adding a pair `(b, d − b)` lets it split
+    into non-linear Hodge tuples (Shioda).
+  - an atom that is **standard**: `(i, i + d/p, …, i + (p − 1)d/p, −pi)` for a prime `p ∣ d` (Aoki). For `d = 44` and
+    `p = 2` this is `(i, i + 22, −2i)`.
+  - A tuple is **reached** if it is linear, a quasi-decomposable or standard atom, or a join of reached tuples.
+- MMRV's **exceptional tuples** `ξ_q` are what remains after Aoki's theorem. **`ξ₄₄ = (8, 11, 15, 19, 27, 31, 43)`** is
+  from their Table 2.
+
+**Result 1** (`[script]`, `scripts/numerics/fermat_sixfold_44.py`, exact, 10 s, built on S43's
+`fermat_hodge_characters.py`).
+- **A.** Hodge tuples of degree 44 by length 1, …, 8 (multisets): `1, 22, 42, 293, 743, 3164, 8814, 29610`.
+  - The enumeration uses the exact `t = 1` sum `22l` as a pruning bound.
+  - It agrees with S43's enumeration of characters for `l = 2, 4`.
+- **B.** Atoms by length: `1, 21, 20, 20, 30, 50, 100, 220`. The linear atoms are exactly `(22)` and the 21 pairs
+  `(a, 44 − a)`.
+- **C. The atoms that are not quasi-decomposable:**
+  - length 3: exactly the 20 standard tuples `(i, i + 22, −2i)`;
+  - length 7: exactly the 20 tuples `tξ₄₄`, `t ∈ (ℤ/44)^×`, the Galois orbit of `ξ₄₄` (trivial stabiliser);
+  - lengths 4, 5, 6 and 8: none.
+- **D. On `X^6_{44}` (length 8) the unreached Hodge characters are exactly the 20 multisets `tξ₄₄ ⊔ (22)`.**
+  - Each has exactly two proper Hodge sub-tuples, `tξ₄₄` and `(22)`, so the join `ξ₄₄ ∗ ε` is its only decomposition.
+  - As ordered characters this is `20 · 8! = 806400` lines. The set is Galois-stable, so they span a `ℚ`-subspace of
+    dimension 806400 of the Hodge classes in `H^{3,3}`.
+  - The surface (`l = 4`) and the fourfold (`l = 6`) of degree 44 are entirely reached: the obstruction first
+    appears in dimension 6.
+- **E. Totals.**
+  - `dim H⁶_prim(X^6_{44}) = (43⁸ + 43)/44 = 265,640,915,401`.
+  - The Hodge characters number 822,935,947, of which 311,839,627 are linear.
+  - The unreached ones are 806,400, which is 0.098% of the Hodge classes.
+- **F.** Every unreached character has level 4 under all 20 units: type `(3, 3)` in every Galois conjugate.
+- **G.** MMRV's set `Q` up to 70 is `12, 15, 20, 21, 28, 33, 35, 39, 44, 51, 52, 55, 57, 65, 68, 69`. The open
+  degrees `44 = 4·11`, `51 = 3·17`, `52 = 4·13` and `68 = 4·17` lie in it.
+
+**Result 2** (`[Lean]`, `tau-track/TauTrack/S47/FermatSixfold.lean`, all by `decide`).
+- `chi44`, `chi44_mem`: `χ = (8, 11, 15, 19, 27, 31, 43, 22)` is a character of `X^6_{44}`.
+- `chi44_hodge`: **level 4 under every unit of `ℤ/44`**.
+- `IsHodgeSub44`, `chi44_hodge_subtuples`: **the only proper Hodge sub-tuples are `ξ₄₄` and `(22)`.** All 254 proper
+  subsets are checked against all 20 units.
+- `xi44_stabiliser`: no unit `t ≠ 1` maps the entries of `ξ₄₄` into themselves, so the orbit has `φ(44) = 20` members.
+- Axioms: `propext`, `Classical.choice`, `Quot.sound` only.
+- A sanity run confirmed that `decide` evaluates: it proves the true sub-cases and rejects a false variant.
+
+**What it means.**
+1. **MMRV's frontier, reproduced exhaustively in our framework** (`[script]`, under our reading of their criteria).
+   - MMRV state that the open classes of `X^6_{44}` are those whose characters involve `ξ₄₄` (`[source, P]`).
+   - The classification finds exactly that set, 20 multisets, and nothing else. In particular there is no further
+     exceptional atom of length `≤ 8` in degree 44.
+2. **The wall is one indecomposable piece.** Every open character is the join of the linear `ε = (22)` with an
+   exceptional tuple of length 7. The `ε` factor is reached by everything; the obstruction is entirely in `ξ₄₄`.
+3. **The frontier is thin but not small.** 806,400 of 822,935,947 Hodge lines (about 1 in 1000) are open. The other
+   99.9% are linear, joins, quasi-decomposable or standard.
+4. **The Fermat frontier is a CM-abelian frontier** (`[source, S]`, Shioda–Katsura).
+   - `X^6_{44}` is, after blowing up, a quotient of a product of six Fermat curves `F₄₄` by a finite group.
+   - So the open classes pull back to Hodge classes on a power of the CM Jacobian `J(F₄₄)`, with CM by subfields of
+     `ℚ(ζ₄₄)`. Their algebraicity there would give it on `X^6_{44}`.
+   - Stage 8(a)'s open case also passes through a CM point, `E_i⁶`.
+
+**Worked example.**
+- `χ = (8, 11, 15, 19, 27, 31, 43, 22)`, with `∑ = 176 = 4 · 44`, so the level is 4.
+- `t = 3`: `3χ ≡ (24, 33, 1, 13, 37, 5, 41, 22)`, with `∑ = 176`, so the level is again 4.
+  - The first seven entries sum to `154 = 22 · 7`, and `(22)` gives `22 · 1`: both pieces are Hodge tuples.
+  - Sorted, the seven are `(1, 5, 13, 24, 33, 37, 41)`, the first entry of the script's non-quasi-decomposable list.
+- A pair such as `(8, 43)` sums to 51, not 44, so it is not linear. Of the 254 proper sub-tuples only `ξ₄₄` and `(22)`
+  pass all 20 units.
+- Against the standard atoms: `(1, 23, 42)` has `⟨t·⟩` sums `66 = 44 · 3/2` for every `t`; it is reached (Aoki).
+
+**Physical reading** (analogy; `docs/PHYSICS-LINKS.md` A10).
+- The Fermat hypersurface is the geometric phase of the Landau–Ginzburg model `W = ∑ xᵢ^d` (Greene–Vafa–Warner,
+  Gepner, `[memory]`). A character is a state whose fields carry charges `aᵢ/d`.
+- Shioda's criterion asks that the total charge be the same in every Galois-twisted sector `t`.
+- A join is a product of decoupled sectors (`W = W₁ + W₂`). `ξ₄₄` is a seven-field state that is neutral in every
+  twisted sector and cannot be split into neutral pieces.
+
+**Motif, four curves, the split.**
+- *Motif.* MMRV's set `Q` treats 4 as a prime. Degree 4 is the base case where everything is linear (the quartic; S43's
+  four curves through Shioda–Inose). The first open degree is `4 · 11`, in dimension 6 (lead "At 4").
+- *Four curves.* The linear characters, pairs `(a, −a)` and `ε`, are the classes of linear subspaces, the higher
+  analogue of the lines on the Fermat quartic that give S43's four-curve lattice. At `d = 44` they are 311,839,627 of
+  the Hodge characters.
+- *The split.* The open character is a join `ε ∗ ξ₄₄`. The `ε` factor is the trivially reached block; the wall is
+  entirely in the indecomposable factor.
 
 ## Stage 2: Hodge classes on a complex torus in every dimension (26 Nov 2026)
 
