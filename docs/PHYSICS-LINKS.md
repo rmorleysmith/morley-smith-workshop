@@ -292,6 +292,19 @@ The physics column is an analogy unless it says otherwise.
 - **Later.** The reflection group of the lattice at `ρ = 4` (`U ⊕ ⟨−2⟩²`) and its link to the automorphisms of
   `E_i × E_i`.
 
+### A18. The Dedekind–Rademacher homomorphism is a winding number; the phase of `η` is a framing correction (S51 stage 7)
+
+- **Mathematics** (`[script]`, `scripts/numerics/eisenstein_split.py`, G and H). For the eta quotient
+  `u_N = (η(τ)/η(Nτ))^{r_N}` on `X₀(N)`, `log u_N(γτ) − log u_N(τ) = 2πi·Φ_N(γ)` with `Φ_N : Γ₀(N) → ℤ` a
+  homomorphism given by Dedekind sums; `∓n_N` round the two cusps. Modulo `n_N` it is a Hecke eigenclass with
+  eigenvalues `q + 1`.
+- **Physics** (`[memory]`). The phase of `η` under `SL(2, ℤ)` is the same Dedekind sum that appears as the
+  framing correction of Chern–Simons theory on a mapping torus, and as a signature defect and an eta invariant
+  (Atiyah, "The logarithm of the Dedekind η-function", 1987). For a partition function built from `η`, `Φ` is the
+  total phase picked up along a closed loop of the modular parameter: an anomaly that is an integer.
+- **Later.** Whether the second Eisenstein class (the discrete logarithm, the Shimura covering) has a reading of
+  the same kind; and the pairing of the two (stage 7 lead).
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691

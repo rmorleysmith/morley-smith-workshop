@@ -4625,3 +4625,32 @@ The classical descent, with every computation asserted by the script. Not Lean (
    `∞`): `r/24 − Nr/24 = r(1 − N)/24 = −n_N`. At `c = 1` (the cusp 0): `r/24 − r/(24N) = r(N − 1)/(24N) = n_N/N`.
 6. **Level 11.** `η(τ)^{12}·η(11τ)^{−12} = (η(τ)/η(11τ))^{12}`, S48's `u`.
 
+### S51 stage 7. The Eisenstein split by modular symbols (`scripts/numerics/eisenstein_split.py`, 26 Nov 2026)
+
+A script, not a Lean proof; this is the argument that turns its integers into the statements of the stage.
+
+1. **The lattice.** `M*` is the integer kernel of the Manin relations on functions on `P¹(𝔽_N)` (column
+   reduction, so the basis is saturated). `δ` is the boundary and `M*/ℤδ = H¹(X₀(N), ℤ)`, because the two cusps
+   give a boundary map onto `ℤ`.
+2. **The Eisenstein vector.** `T₂ − 3` is invertible on the cuspidal part (`|a₂| ≤ 2√2 < 3`), so `M* ⊗ ℚ` is
+   `ℚδ` plus the image of `T₂ − 3`, and the projection `c` onto `ℚδ` is the unique functional with `c∘T₂ = 3c`,
+   `c(δ) = 1`. A functional on `M*` is a relative cycle: `c` is the Eisenstein vector `e`.
+3. **The order of the cusp class.** `{0, ∞} − e` has boundary 0 and is the Hecke-equivariant projection of the
+   path to `H₁(X₀(N), ℚ)`. Integration against cusp forms kills `e` (the eigenvalue `q + 1` does not occur on
+   cusp forms), so this projection is the image of the path under Abel–Jacobi. Its order in
+   `H₁(ℚ)/H₁(ℤ)` is the least `n` with `n·e` integral: the denominator of `c` on the basis of `M*`.
+4. **`L(E, 1)/Ω`.** `φ⁺` is proportional to the real part of the period map of `E`. Its values on closed symbols
+   generate the real parts of the periods, `ℤ·Ω/2` (for `Δ < 0` the lattice is `ℤΩ + ℤ(Ω/2 + iy)`; for `Δ > 0` it
+   is rectangular with real side `Ω/2`). Its value on the symbol `∞` is `L(E, 1)` in the same unit. Hence
+   `|φ⁺(∞)|/(2g)`. The curves must be the optimal ones with Manin constant 1; the numerical check (F) covers
+   11a1 and 37b1.
+5. **`Φ_N`.** Dedekind's formula for `log η(γτ)` and the same for `η(Nτ)` with `γ′ = (a, Nb; c/N, d)`; the terms
+   `½·log((cτ + d)/i)` cancel; multiply by `r_N` and divide by `2πi`. Integrality follows from the invariance of
+   `u_N` (stage 6); the script asserts it.
+6. **From `Φ_N` to symbols.** For a closed symbol `x` with `g = (1, x − 1; 1, x)`: `γ_x = g·σ·p·g⁻¹`,
+   `σ = (0 −1; 1 0)`, `p = (1 0; t 1)` with `t ≡ (1 + x²)/x`; it lies in `Γ₀(N)`, carries `g·0` to `g·∞`, and has
+   lower right entry `≡ −1/x`. Another choice of `t` changes `γ_x` by a parabolic element, on which `Φ_N ≡ 0`
+   modulo `n_N`.
+7. **The Jordan block gives the denominator.** If `T_q v_log = (q + 1)v_log + t_q δ` with some `t_q ≢ 0`, the
+   kernel of `T_q − q − 1` on the even Eisenstein part modulo `n` is spanned by `δ`. An even eigenvector `φ⁺`
+   with `a_q ≡ q + 1` lies in it: `φ⁺ ≡ s·δ`, with `s = φ⁺(∞)`.

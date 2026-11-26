@@ -38,7 +38,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 5(c) | `[Lean]` (`TauTrack/S51/ProductEndomorphisms.lean`): **`ρ(E × E) = 4` iff `τ` is quadratic**, otherwise 3; at `ρ = 4` the Gram determinant is `B² − 4AC`, the discriminant of the equation of `τ`; the lattice sits in TauCeti's `ellipticHodgeEndomorphisms`. Conjugation on the classes of `E_{ti} × E_{si}`: an isometry, `Γ_α ↦ Γ_ᾱ`; on `E_i × E_i` **the fixed Hodge classes have rank 3** (the fibres and the diagonal), and `Γ_i ↦ 2[E × 0] + 2[0 × E] − Γ_i` | done 26 Nov 2026 | see git log |
 | 5(d) | `[script]` (`artin_tate_products.py`): for `E × E` over `𝔽_p` the pole at `s = 1` has order exactly 4 and leading coefficient `(4p − a²)/p`; `4p − a² = n²·|disc End|` with `n = [End_{𝔽_p}(E) : ℤ[π]]` computed by a torsion test; so the Artin–Tate formula reads **`#Br(E × E) = n²`**: `4, 4, 16, 4, 36` for `E_i` at `5, 13, 17, 29, 37`, and `1` for 11a1 at seven primes. The same surface is a **rank-2 rung of the point ladder over a function field**: `E` over `𝔽_p(E)` has the points `1` and `(π − m)/n`, and its `Ш` is this `Br`. Sources filed (`docs/S51-SOURCES.md` §6): the formula is Tate's (C), a theorem for these surfaces; `#Br(E × E) = (End : ℤ[F])²` and `(n₁ − n₂)²` for non-isogenous curves are **Milne's corollary (1968)**, `[source, P]` | done 26 Nov 2026 | see git log |
 | 6 | E2, E3 `[Lean]` (`TauTrack/S51/EtaQuotientPrime.lean`), from TauCeti's criterion: **`(η(τ)/η(Nτ))^r` is invariant under `Γ₀(N)` for even `r` with `24 ∣ r(N − 1)`**, so `(η(τ)/η(Nτ))^{r_N}` and `Δ(τ)/Δ(Nτ)` are, for every `N > 1`; no zero on the upper half-plane; orders at the cusps **`−n_N` at `∞` and `n_N` at `0`** (width `N`), so at a prime the divisor is `n_p((0) − (∞))`; S48's `etaQuot11_smul` is an instance. CS-E closed | done 26 Nov 2026 | see git log |
-| 7 | E4: the Eisenstein split of `S₂(Γ₀(p))`; exact `L(E, 1)/Ω` by modular symbols | | |
+| 7 | E4 `[script]` (`eisenstein_split.py`, exact, 13 s): Manin symbols at 11, 23, 37, 389 (genus 1, 2, 2, 32). **The Eisenstein vector of the symbols has denominator exactly `n_p` = 5, 11, 3, 97**, the order of `(0) − (∞)` in the Jacobian. `det(3 − T₂)` on the cusp forms is divisible by `n_p`; the curve's factor `3 − a₂` is 5 at 11a1 and 3 at 37b1 (the Eisenstein curves), and 5 at 37a1 and 389a1, a unit modulo 3 and 97: **the rungs of positive rank are off the Eisenstein part**. **`L(E, 1)/Ω` = 1/5, 0, 1/3, 0 for 11a1, 37a1, 37b1, 389a1, as rational numbers**; at 389 the zero is not forced by the sign. The Dedekind–Rademacher homomorphism `Φ_N` of the eta quotient by Dedekind sums (integral, additive, `∓n_N` at the two cusps, equal to the logarithm of the product). **Two Eisenstein classes modulo `n_p`**: `Φ_N` on the closed symbols (odd, `T_q = q + 1`) and the discrete logarithm (even, `T_q v = (q + 1)v + (q − 1)·log q·δ`); the Eisenstein curve carries both | done 26 Nov 2026 | see git log |
 | 8 | R2: `r ≤ rank` for 37a1, 389a1, 5077a1 | | |
 | 9 | R3: exact ranks, or a construction sheet | | |
 | 10 | T2: codimension 2 on `Eⁿ` | | |
@@ -59,7 +59,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 4 | Rank 0 for 11a1 by 2-descent; BSD for 11a1 from three inputs | R1 | `[Lean]` | 4 | rank 0: `[script]` (Selmer group trivial), Lean open with CS-R1; BSD for 11a1: `[Lean]` from four inputs, the Manin one in lattice form (4(b)); inputs graded (4(c)) |
 | 5 | `ρ(E × E′) = 2 + rank Hom`; the ladder `ρ = 2, 3, 4` | T1 | `[Lean]` | 5 | 5(a) done: the rank formula, the integral statement, the ladder; 5(b) done: the intersection form and the Gram determinants; 5(c) done: `ρ = 4` iff `τ` quadratic, conjugation; 5(d) done: the leading coefficient over `𝔽_p` |
 | 6 | `Δ(z)/Δ(Nz)` on `Γ₀(N)`; the roots at 23, 37 | E2, E3 | `[Lean]` | 6 | done, at every `N > 1` |
-| 7 | The split of `S₂(Γ₀(p))`; exact `L(E, 1)/Ω` by modular symbols | E4 | `[script]` | 7 | |
+| 7 | The split of `S₂(Γ₀(p))`; exact `L(E, 1)/Ω` by modular symbols | E4 | `[script]` | 7 | done, at 11, 23, 37, 389; with the Dedekind–Rademacher homomorphism and the two Eisenstein classes modulo `n_p` |
 | 8 | `r ≤ rank` for 37a1, 389a1, 5077a1 | R2 | `[Lean]` | 8 | |
 | 9 | Exact ranks by 2-descent | R3 | `[Lean]` | 9 | |
 | 10 | Codimension 2 on `Eⁿ` | T2 | `[script]`, `[Lean]` | 10 | |
@@ -71,6 +71,11 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 ## Components (filled as they are proved)
 
+- **Modular symbols at a prime level** (stage 7, `[script]`, `eisenstein_split.py`): `level(N, curves)` (the Manin
+  symbols on `P¹(𝔽_N)`, a `ℤ`-basis of `M*`, `δ`, `T₂`, `T₃`, `ι`, the Eisenstein functional, the eigenvectors
+  `φ⁺`, `φ⁻` of a curve), `charpoly` (Faddeev–LeVerrier in integers), `polysqrt`; `ded` (Dedekind sums by
+  reciprocity), `Phi` (`Φ_N`), `gamma_x` (the element of `Γ₀(N)` of a closed symbol), `log_eta`. For stages 11,
+  12, 14.
 - **The eta quotient on `X₀(N)`** (stage 6, `[Lean]`, `TauTrack/S51/EtaQuotientPrime.lean`): `rootExponents`,
   `etaQuotient_rootExponents`, `etaQuotient_rootExponents_smul`, `etaRoot_smul`, `discriminantQuot_smul`,
   `etaQuotientOrder_etaRoot_zero`, `natCast_mul_etaQuotientOrder_etaRoot_one`, `orderAtInfty_etaRoot`,
@@ -195,6 +200,15 @@ TauCeti's `Geometry/Hodge/` has duals, products and internal Hom, but no exterio
 
 ## Leads
 
+- (stage 7) **The pairing of the two Eisenstein classes.** The cuspidal class `v_Φ` and the Shimura class
+  `v_log` modulo `n_p` should pair by the Weil pairing of the two subgroups (Merel 1996, `[memory]`). On symbols:
+  the cup product `P/6` of `x0_23_exact.py`, which needs integral lifts when `3 ∣ n_p` (37).
+- (stage 7) **`Φ_N` modulo `r_N` in Lean.** It is the multiplier of `η(τ)/η(Nτ)` on `Γ₀(N)`; TauCeti has
+  `etaMultiplier_of_c_pos`. The statement would be: the multiplier is `e(Φ_N(γ)/r_N)` with `Φ_N` the Dedekind-sum
+  expression, and it is trivial exactly on the kernel of `Φ_N` modulo `r_N`.
+- (stage 7) **Where 97 lives at 389.** Factor the characteristic polynomial of `T₂` (degree 32) and find the
+  factor `f` with `97 ∣ f(3)`; no factoring routine in the scripts' environment.
+
 - `[speculation]` (stage 2). For `Δ > 0` the real period is `2π/AGM(√(e₁ − e₃), √(e₁ − e₂))` `[script]`, and by Gauss
   the AGM is a quotient of theta constants. So `Ω`, the one transcendental on the right side of the formula besides
   the regulator, is a value of the theta functions that the corpus started from. Whether the regulator has a
@@ -213,7 +227,7 @@ scope (with the reason). No row stays blank.
 | S48 Eisenstein congruence mod 5 | the eta quotient's log-derivative is the Eisenstein series | pursued (`eta_arrow_eleven`) | stage 1 |
 | S48 cusp class of order 11 at 23 | the root `(η(z)/η(pz))^{r_p}` at every prime, divisor `cuspidalIndex p` | pursued (`etaRoot_smul`, `orderAtInfty_etaRoot`, `natCast_mul_etaQuotientOrder_etaRoot_one`) | stage 6 |
 | Probe: index 2 at 5077a1 | saturation must be checked at every rung | pursued (each basis saturated, `[script]`) | stage 2 |
-| Probe: genuine zeros at 389, 5077 | exact vanishing by modular symbols at 389 | later stage | 7 |
+| Probe: genuine zeros at 389, 5077 | exact vanishing by modular symbols at 389 | pursued: the eigenvector of 389a1 vanishes on the path from 0 to `i∞`, so `L(E, 1)/Ω = 0` as a rational number, with sign `+1` (`eisenstein_split.py`, E). At 5077 the zero of `L` is forced by the sign; the zero of `L′` is a statement about a Heegner point (Gross–Zagier), not about this path | stage 7; 12 |
 | `τ ≡ a_n (mod 11)` (M₂₄ twining) | eta products of cycle shapes at other levels | later stage, record only | 14, S50 |
 | S41, S48 stage 10 | poles count cycles at every rung of T | pursued (`ρ = 2, 3, 4` against the means `0, 1, 2`, `[script]`) | stage 3 |
 | June scan (fork, 26 Nov 2026) | June carried only `L`-values from point counts and `η(z)²η(11z)²`; S48's machinery is new | later stage (provenance in the package) | 16 |
@@ -230,8 +244,8 @@ scope (with the reason). No row stays blank.
 | 0(c) F4: S43's `Alg` is abstract | wording in every summary: the cycle side is a script fact | later stage | 16 |
 | 0(c): missing witnesses (Künneth model, `NoCuspForms` in degree 1, `PoincareFormula g ⊥` false) | add the lemmas | later stage | 15 |
 | 0(c): TauCeti's `sha` must be the classical group | read its definition before using the `sha` input again | pursued: it is (stage 4(c)) | stage 4(c) |
-| Stage 6: `u_p` is a function on `X₀(p)` with divisor `n_p((0) − (∞))` | the class of `(0) − (∞)` in the Jacobian is killed by `n_p` at every prime. That its order is exactly `n_p` (Ogg) needs that no smaller power of `η(τ)/η(pτ)` is a function with trivial character; S48 has "exactly 5" at 11 through periods | later stage (modular symbols at 23, 37) | 7 |
-| Stage 6 with stage 1: `u_N` is invariant and `dlog u_N = 2πi·(r_N/24)·Ẽ_N dτ` | the integral of `(r_N/24)·Ẽ_N` from `τ` to `γτ` is an integer for `γ ∈ Γ₀(N)`: the homomorphism of the stage 1 row now has its hypothesis in Lean | later stage (script on generators) | 7 |
+| Stage 6: `u_p` is a function on `X₀(p)` with divisor `n_p((0) − (∞))` | the class of `(0) − (∞)` in the Jacobian is killed by `n_p` at every prime. That its order is exactly `n_p` (Ogg) needs that no smaller power of `η(τ)/η(pτ)` is a function with trivial character; S48 has "exactly 5" at 11 through periods | pursued: the Eisenstein vector of the modular symbols has denominator exactly `n_p` at 11, 23, 37, 389 (`eisenstein_split.py`, C); that this denominator is the order of the class is the reading through Abel–Jacobi and Manin–Drinfeld (`[hand]`), and it agrees with Ogg | stage 7 |
+| Stage 6 with stage 1: `u_N` is invariant and `dlog u_N = 2πi·(r_N/24)·Ẽ_N dτ` | the integral of `(r_N/24)·Ẽ_N` from `τ` to `γτ` is an integer for `γ ∈ Γ₀(N)`: the homomorphism of the stage 1 row now has its hypothesis in Lean | pursued: `Φ_N` by Dedekind's formula is an integer on 60 elements of `Γ₀(N)` at each of the four levels, additive, `−n_N` on `T` and `+n_N` round the cusp 0, onto `ℤ`, and equal to `r_N(log η(τ) − log η(Nτ))` along three elements at each level (`eisenstein_split.py`, G) | stage 7 |
 | Stage 6: the invariance needs `r` even | for odd `r` with `24 ∣ r(N − 1)` the quotient transforms by the quadratic character `(N/d)`: at `N ≡ 1 (mod 24)` the function `η(τ)/η(Nτ)` lives on a double cover of `X₀(N)` | out of scope: no curve of the ladder has `N ≡ 1 (mod 24)` (11, 37, 389, 5077 are `11, 13, 5, 13 mod 24`); recorded | — |
 | Stage 6: the statement holds at every `N > 1` | at composite `N` there are more cusps, with orders from TauCeti's `etaQuotientOrder` at each divisor of `N` | out of scope: the ladder has prime conductors | — |
 | Stage 6: `Δ(τ)/Δ(Nτ) = u_N^{gcd(N − 1, 12)}` | the root is extracted exactly as far as the cuspidal index allows: `gcd(N − 1, 12)` is the denominator of `(N − 1)/12`'s complement, the same arithmetic as stage 1 | pursued (both functions are in the file; `etaRootExponent_eq_two_mul_den`) | stage 6 |
@@ -252,11 +266,11 @@ scope (with the reason). No row stays blank.
 | Stage 5(a): the lattices are `ℤ + τℤ`, with `τ` explicit | the curves of the point ladder (11a1, 37a1) have no closed-form `τ`; the Lean ladder is on pairs with the same `Hom` ranks (`E_i`, `E_{√2 i}`, `t² = √2`), and stage 3's script has the ranks for the curves themselves | pursued (stated in the entry); the package says which pairs are which | stage 5(a); 16 |
 | Stage 4(c): TauCeti has `0 → E/2 → Sel₂ → Ш[2] → 0` and the comparison with the explicit `Sel₂` | a Lean theorem "explicit `Sel₂` trivial ⇒ rank 0 and `Ш[2] = 0`" is a composition of TauCeti's results; the script's `Sel₂ = 1` would then become Lean given the one local statement at 2 | construction sheet (the last mile of the Lean route) | CS-R1, 9 |
 | Stage 4(c): TauCeti has Vélu's quotient and rank invariance along a map | `rank 11a1 = rank 11a3` in Lean needs only the instance "the quotient of 11a3 by `⟨(0, 0)⟩` is 11a1" (`eq_veluCurve_of_equation`) | later stage (attempt it with the exact ranks; useless without the local statement) | 9 |
-| Stage 4(c): TauCeti states the quotient `Ω·R·#Ш·∏c_p/#T²` along an isogeny | at level 11 the three curves 11a1, 11a2, 11a3 have different `Ω`, `c₁₁`, `#T` and the same quotient: the point-side twin of stage 3's "same `L`-function, different lattice" | later stage (script: the quotient on the isogeny class) | 7 |
+| Stage 4(c): TauCeti states the quotient `Ω·R·#Ш·∏c_p/#T²` along an isogeny | at level 11 the three curves 11a1, 11a2, 11a3 have different `Ω`, `c₁₁`, `#T` and the same quotient: the point-side twin of stage 3's "same `L`-function, different lattice" | pursued: `Ω(11a3) = 5·Ω(11a1) = 25·Ω(11a2)` to `10⁻²⁵`; `Δ = −11⁵, −11, −11` with split reduction, so `c₁₁ = 5, 1, 1`; points of order 5 on 11a1 and 11a3. `Ω·c₁₁/#T² = 0.25384…` three times, equal to `L(E, 1)` (`eisenstein_split.py`, F). That 11a2 has no point of order 5 is LMFDB's value (`[memory]`) | stage 7 |
 | Stage 4(c): Miller's theorem covers 37a1 and stops at rank 1 | at rung 1 the formula is a theorem of the literature; at rungs 2 and 3 not even the rationality of the analytic `Ш` is known. The package says so, and a `sha` input for 37a1 can cite Miller | later stage | 11, 16 |
-| Stage 4(c): Miller treats 11a at `p = 5` through Mazur's Eisenstein ideal | 5 is the prime where `E[p]` is reducible: the prime of the eta quotient is the one the general method cannot reach | later stage (with the Eisenstein split) | 7 |
+| Stage 4(c): Miller treats 11a at `p = 5` through Mazur's Eisenstein ideal | 5 is the prime where `E[p]` is reducible: the prime of the eta quotient is the one the general method cannot reach | pursued: modulo 5 the eigenvectors of 11a1 are the boundary and the two Eisenstein classes (`φ⁺ ≡ 2δ`, `(φ⁺ − 2δ)/5 ≡ 3·log`, `φ⁻ ≡ Φ₁₁`; `eisenstein_split.py`, I). `H¹(X₀(11), ℤ/5)`, which is `E[5]` up to duality (`[hand]`), is spanned by the cuspidal and the Shimura class: reducible, with both pieces explicit | stage 7 |
 | Stage 4(c): the scan of 0(a) missed a whole directory | searching by name is not a scan; later stages list the directories of `EllipticCurve/`, `ModularForms/`, `Geometry/Hodge/` before any Lean | pursued (done here for `EllipticCurve/`); the others at stages 5 and 6 | stage 4(c); 5, 6 |
-| Stage 4(b): the 5 in `Ω = 5·L(f, 1)` is the index of the path `0 → i∞` among closed paths | at a prime level `p` and rank 0, `L(E, 1)/Ω` has denominator dividing `n_p` for the same reason (Manin–Drinfeld); the exact values by modular symbols | later stage | 7 |
+| Stage 4(b): the 5 in `Ω = 5·L(f, 1)` is the index of the path `0 → i∞` among closed paths | at a prime level `p` and rank 0, `L(E, 1)/Ω` has denominator dividing `n_p` for the same reason (Manin–Drinfeld); the exact values by modular symbols | pursued: `L(E, 1)/Ω = 1/5` at 11a1 and `1/3` at 37b1, denominators `n_p`; 0 at 37a1 and 389a1 (`eisenstein_split.py`, E, with the numerical check F). The mechanism: on the Eisenstein curve `φ⁺ ≡ φ⁺(∞)·δ (mod n_p)`, so `n_p` divides every closed real period and not the path from 0 to `i∞` (I) | stage 7 |
 | Stage 4(b): the input compares one real number with a lattice | the full statement is an equality of lattices; it needs the period lattice of a Weierstrass curve | out of scope: no library has that lattice (TauCeti has `realPeriod` only), and at 11a1, with one real component, the real period is all the formula uses | — |
 | Stage 4(b): with two real components `Ω` is twice the least positive real period | the lattice form of the Manin input at 37a1, 389a1, 5077a1 (`Δ > 0`) needs the factor 2 (stage 2: `Ω = 2π/AGM` over both components) | later stage (if a Manin input is stated at 37) | 11 |
 | Stage 4(b): the new input is equivalent, given the proved lemmas, to the old equation | any true sufficient input about one real number is; the cold review should judge whether the statement is now Manin's | later stage | 15 |
@@ -268,7 +282,7 @@ scope (with the reason). No row stays blank.
 | Stage 3: a leading coefficient at the pole | the twin of the Birch–Swinnerton-Dyer formula on the cycle side is the Artin–Tate formula: over `𝔽_p`, the leading coefficient of the zeta function of `E × E` at the pole is `#Br·|disc NS|/p`, and here `(4p − a_p²) = #Br·|disc End|`, so `#Br = [End : ℤ[π]]²` (`[hand]`; the formula's statement is `[memory]`). `Br` is the twin of `Ш`. Over `ℚ` the residue is a Petersson norm (S48 8(a)) | pursued over `𝔽_p` (`artin_tate_products.py`, stage 5(d)); over `ℚ` the residue as a Petersson norm is not pursued (out of scope: S48 8(a) has `(f, f)` to 25 digits, and no leading-coefficient formula at the pole over `ℚ` is on the ladder) | stage 5(d) |
 | Stage 3: conjugation acts on the four curves by `Γ_i ↦ 2h + 2v − Γ_i` | `NS(E_i × E_i) = 1³ ⊕ χ_{−4}` as a Galois module, so `L(NS, s) = ζ(s)³·L(χ_{−4}, s)`: an Artin `L`-function of S42's kind counts the cycles field by field | pursued: `[script]` in stage 3, `[Lean]` in 5(c) (`conjClass_classGraphI`, `finrank_fixedHodge`, `fixedHodge_eq_span`) | stage 3; 5(c) |
 | Stage 3: the means converge like `1/√π(X)` | they are statistical shadows of the pole. An exact statement needs the `L`-function itself (S41's pole counts), not a mean | out of scope: S41 has the pole orders in Lean for `ζ` and Dirichlet factors; `L(E ⊗ E′, s)` for two modular curves is not in any library (scan 0(a)) | — |
-| Stage 3: the kernel of 11a3 → 11a1 is the rational 5-torsion `⟨(0, 0)⟩` | the fives of level 11 again (S48: three fives); on `X₁(11) → X₀(11)` the kernel should be cuspidal (`[memory]`) | later stage (with the Eisenstein split) | 7 |
+| Stage 3: the kernel of 11a3 → 11a1 is the rational 5-torsion `⟨(0, 0)⟩` | the fives of level 11 again (S48: three fives); on `X₁(11) → X₀(11)` the kernel should be cuspidal (`[memory]`) | pursued on `X₀(11)`: the class of `(0) − (∞)` has order exactly 5 (`eisenstein_split.py`, C) and `#E(ℚ)_tors = 5` (S48, `[Lean]`), so the rational torsion of 11a1 is the cuspidal group. On `X₁(11)` = 11a3, that `⟨(0, 0)⟩` is the group of rational cusps stays `[memory]`; `(0, 0)` has order 5 (F) | stage 7 |
 | Stage 2: each basis is saturated | with `rank E(ℚ) = r` it is a basis of `E(ℚ)`; the rank is the missing half (lower bound by independence, upper bound by descent) | later stage | 8, 9 |
 | Stage 2: for `|Δ| = N` prime the height is `h` plus a real series | explicit bounds `m/3 ≤ ĥ − h ≤ M/3` on each curve: a point with `h > −m/3` is not torsion. Compare with TauCeti's proof that `(0, 0)` on 37a1 has infinite order | later stage | 8 |
 | Stage 2: the least height of a non-zero point is `0.0511`, `0.3270`, `0.6682` | "no points of small height" is the ingredient that, with Gross–Zagier, forces `L′(E, 1) = 0` at 5077 (Buhler–Gross–Zagier); it is certified here, the Gross–Zagier half is a named input if used | later stage (record) | 11 |
@@ -285,11 +299,17 @@ scope (with the reason). No row stays blank.
 | 0(b): "exactly 3" at 5077a1 is numerical | the package says so wherever the analytic rank of 5077a1 is quoted | later stage | 16 |
 | 0(b): the CM count `C(n, k)²` and the value 2 of the mean over `ℚ(i)` are `[hand]` | assert both by script | the mean: pursued (2.001 over the split primes below `10⁵`, `[script]`); the count: later stage | stage 3; 10 |
 | Stage 1: the constant term of `θ log u_N` is `−n_N` at every `N` | it is the order of `u_p` at `∞` once `u_p` is a function on `X₀(p)`; the Fricke involution moves it to the cusp 0; the divisor is `n_p((0) − (∞))` | pursued: the order at `∞` is `−n_N` by the criterion too (`orderAtInfty_etaRoot`), and `n_N` at the cusp 0 | stage 6 |
-| Stage 1: `dlog u_N` has integer residues | its periods over `Γ₀(N)` lie in `2πi·ℤ`: `γ ↦ (r_N/24)·∫_z^{γz} Ẽ_N dz` is a homomorphism `Γ₀(N) → ℤ` (Dedekind–Rademacher, `[memory]`); modulo `n_p` it is the Eisenstein class | later stage (script on generators at 11, 23, 37) | 7 |
-| Stage 1: the coefficients of `θ log u_p` are `−r_p·σ*_p(n)` | the Eisenstein congruence at every rung: a newform of level `p` congruent to `σ*_p` modulo a prime over `n_p` (Mazur, `[memory]`); S35 proved it at 11, where `dim S₂ = 1` | later stage (exact, by modular symbols) | 7 |
+| Stage 1: `dlog u_N` has integer residues | its periods over `Γ₀(N)` lie in `2πi·ℤ`: `γ ↦ (r_N/24)·∫_z^{γz} Ẽ_N dz` is a homomorphism `Γ₀(N) → ℤ` (Dedekind–Rademacher, `[memory]`); modulo `n_p` it is the Eisenstein class | pursued: the homomorphism (G); modulo `n_p`, on the closed Manin symbols, it satisfies the Manin relations, is odd, and `T_q = q + 1` for `q = 2, 3, 5, 7` at 11, 23, 37, 389 (`eisenstein_split.py`, H). It is one of two Eisenstein classes; the other is the discrete logarithm | stage 7 |
+| Stage 1: the coefficients of `θ log u_p` are `−r_p·σ*_p(n)` | the Eisenstein congruence at every rung: a newform of level `p` congruent to `σ*_p` modulo a prime over `n_p` (Mazur, `[memory]`); S35 proved it at 11, where `dim S₂ = 1` | pursued: `det(3 − T₂)` on `S₂(Γ₀(p))` is 5, 11, 15, 1135540588000 at 11, 23, 37, 389, each divisible by `n_p` (`eisenstein_split.py`, D). The congruent form is 11a1 at 11; a form over `ℚ(√5)` at 23; 37b1 at 37 (`a₂ = 0 ≡ 3`); at 389 a form off the curve (`3 − a₂(389a1) = 5`, and 97 divides the cofactor) | stage 7 |
 | Stage 1 with TauCeti's `isCompl_span_correctedE2_cuspFormSubmodule` | at every prime level, `M₂(Γ₀(p)) = ℂ·dlog u_p ⊕ S₂(Γ₀(p))`: the one form that is not a cusp form is the `dlog` of the eta quotient | pursued (stated in the stage 1 entry; both halves `[Lean]`) | stage 1 |
 | Stage 1 holds at every `N`, not only primes | composite levels have more cusps and more units; the orders are TauCeti's `etaQuotientOrder` | out of scope: every curve on the ladder has prime conductor | — |
 | Stage 1: `r_N` is twice the denominator of `(N − 1)/12`, `n_N` its numerator | as 691 is the numerator of `B₁₂/24`, `n_N` is the numerator of the constant term of the Eisenstein series normalised to integer higher coefficients: the modulus of the congruence is read off the constant term | pursued at 11 (`eta_arrow_eleven`, with S35); at the other rungs it is the congruence row above | stage 1, 7 |
+| Stage 7: `T_q v_log = (q + 1)·v_log + (q − 1)·log q·δ (mod n_p)` | on the even symbols modulo `n_p` the Eisenstein eigenvalue has a Jordan block, so an even eigenvector congruent to Eisenstein is congruent to the boundary: the reason for the `n_p` in the denominator of `L(E, 1)/Ω` on the Eisenstein curve. `(q − 1)·log q` is Mazur's invariant of `T_q − q − 1` in the Eisenstein ideal modulo its square, and `q` is a good prime when it is not zero (`[memory]`; `t₇ = 0` at 37) | pursued: asserted at `q = 2, 3, 5, 7` and four levels; the general statement is Mazur's and is not proved here | stage 7 |
+| Stage 7: two Eisenstein classes modulo `n_p`, the cuspidal one (odd) and the Shimura one (even) | they pair: the Weil pairing of the cuspidal and the Shimura subgroups of `J₀(p)` (Merel 1996, `[memory]`); on the symbols it is the cup product modulo `n_p` | out of scope for S51: S48's cup product on symbols carries a factor 6, not a unit at `n₃₇ = 3`, and no later stage uses the pairing; recorded | Leads |
+| Stage 7: at 37 the Eisenstein curve is 37b1, with `L(E, 1)/Ω = 1/3` | the class of order 3 that stage 6 placed elsewhere in the Jacobian is on 37b1; the rung 37a1 is the factor of `J₀(37)` without the cusp. For 37b1 the formula reads `1/3 = c₃₇·#Ш/#T²` with `#T = c₃₇ = 3` (`[memory]`, LMFDB) | pursued: `[script]` for `L/Ω` and the two congruences (I); the torsion and Tamagawa number of 37b1 are not computed here | stage 7 |
+| Stage 7: `L(389a1, 1)/Ω = 0` exactly, with sign `+1` | the order of vanishing is even and at least 2; that it is exactly 2 is numerical (stage 2). At rank 2 the path from 0 to `i∞` pairs to zero with the curve and carries no information about it: CS-R2 asks what replaces it | construction sheet | CS-R2, 12 |
+| Stage 7: `Φ_N` modulo `r_N` is the multiplier of `η(τ)/η(Nτ)` on `Γ₀(N)` | TauCeti has the multiplier of `η` by Dedekind sums (`etaMultiplier_of_c_pos`), so `Φ_N` modulo `r_N` is within reach of Lean; the integer itself needs a continuous logarithm of `η` | out of scope for S51: no later stage uses it; recorded | Leads |
+| Stage 7: the Eisenstein prime 97 at 389 lies off the curve | which simple factor of `J₀(389)` carries it (dimensions 1, 2, 3, 6, 20, `[memory]`) needs the factorisation of a polynomial of degree 32 | out of scope for S51: the ladder needs only that it is not on 389a1, which is asserted; recorded | Leads |
 
 ## Stage 0(a): library scan (26 Nov 2026)
 
@@ -1094,3 +1114,119 @@ function with prescribed divisor is a rational equivalence between cycles of dim
 modulo rational equivalence is the cycle-side name for what the eta quotient exhibits. Landscape: the level-11
 function `u` of S48, now one of a family.
 
+## Stage 7 (E4): the Eisenstein split at 11, 23, 37, 389, and `L(E, 1)/Ω` as a rational number (26 Nov 2026)
+
+`scripts/numerics/eisenstein_split.py`, `[script]`, exact (integers and rationals; mpmath only for the cross-checks
+F and G), 13 seconds, asserting (A–I); `docs/NUMERICS.md`. Named inputs: none. Outline: `docs/PROOF-OUTLINES.md`,
+"S51 stage 7". Sources: `docs/S51-SOURCES.md` §7 (all `[memory]`; nothing was read in this stage).
+
+**Search first.** `scripts/numerics/` listed. S48's `x0_23_exact.py` has Manin symbols at the fixed level 23 (the
+relations, `int_kernel`, Merel's matrices, the boundary), and `level11_manin.py`, `level11_symbols.py` at 11; this
+script takes the level as a parameter and uses the same method. The Lean side is TauCeti
+`ModularForms/ModularSymbols/` and our `Manin/LevelN.lean` (stage 0(a)); nothing new in Lean in this stage.
+TauCeti's `DedekindEta/DedekindSum` and `etaMultiplier_of_c_pos` have the multiplier of `η` by Dedekind sums.
+
+**Objects.**
+- A **Manin symbol** of level `N`: a point `x = (c : d)` of `P¹(𝔽_N)`; there are `N + 1`. It stands for the path
+  `{g·0, g·∞}` in the upper half-plane, `g ∈ SL(2, ℤ)` any matrix with bottom row `(c, d)` modulo `N`; on `X₀(N)`
+  the path depends only on `x`. The symbol `∞ = (0 : 1)` is the path from 0 to `i∞`, the symbol `0 = (1 : 0)` its
+  reverse; the other `N − 1` symbols are **closed** paths on `X₀(N)` (both ends at the cusp 0).
+- `M*`: the integer functions `v` on the symbols with `v(x) + v(xS) = 0` and `v(x) + v(xR) + v(xR²) = 0` (`S`, `R`
+  of order 2 and 3). By Manin's theorem it is the dual of the homology of `X₀(N)` relative to the cusps. Its rank
+  is `2g + 1`.
+- `δ ∈ M*`, the **boundary**: `δ(∞) = 1`, `δ(0) = −1`, and 0 on the closed symbols. `M*/ℤδ = H¹(X₀(N), ℤ)`.
+- The **Eisenstein functional** `c`: the projection of `M* ⊗ ℚ` onto `ℚδ` that commutes with the Hecke operators.
+  Read in homology it is the Eisenstein vector `e`: `T_q e = (q + 1)e`, with boundary 1.
+- For an elliptic curve `E` of conductor `N`: `φ⁺`, `φ⁻`, the primitive vectors of `M*` with `T₂φ = a₂(E)φ` and
+  `ιφ = ±φ`. `φ⁺(x)` is the real part of the period of `E` along the path `x`, in a unit; `φ⁻(x)` the imaginary
+  part.
+- `Φ_N : Γ₀(N) → ℤ`, the **Dedekind–Rademacher homomorphism** of the eta quotient `u_N` of stage 6:
+  `log u_N(γτ) − log u_N(τ) = 2πi·Φ_N(γ)`, for the continuous logarithm on the upper half-plane.
+- The **discrete logarithm** `log : 𝔽_N^× → ℤ/n_N`, for a fixed generator.
+
+**Morphisms.**
+- The Hecke operators on `M*` by Merel's matrices, `(T_q v)(x) = Σ_m v(x·m)`; and `(ιv)(x) = v(−x)`, the
+  reflection `τ ↦ −τ̄`. They commute, and `T_q δ = (q + 1)δ`.
+- From a homomorphism `ψ : Γ₀(N) → ℤ/n` that kills the parabolic elements to a function on the closed symbols:
+  `v(x) = ψ(γ_x)`, where `γ_x ∈ Γ₀(N)` carries the start of the path `x` to its end.
+- Reduction modulo `n_N`.
+
+**Result** `[script]`.
+1. (A, B) The rank of `M*` is `3, 5, 5, 65`. The characteristic polynomial of `T₂` on `H¹` is `P²`, with
+   `P = x + 2` at 11; `x² + x − 1` at 23; `x(x + 2)` at 37 (the curves 37b1 and 37a1); of degree 32 at 389, where
+   `x + 2` (the curve 389a1) divides it exactly once.
+2. (C) **The Eisenstein functional has denominator exactly `n_N`: 5, 11, 3, 97.** Also `c∘T₃ = 4c`. The projection
+   of the path from 0 to `i∞` to the homology of the closed curve is `{0, ∞} − e`, so `n_N` is the least multiple
+   of it that is an integral cycle: the order of the class of `(0) − (∞)` in the Jacobian. (This reading is
+   `[hand]`; the number is Ogg's.)
+3. (D) **The Eisenstein congruence at every rung.** `P(3) = det(3 − T₂)` on `S₂(Γ₀(N))` is
+   `5, 11, 15, 1135540588000`, divisible by `n_N`. The factor of a curve is `3 − a₂(E)`: 5 at 11a1 and 3 at 37b1,
+   divisible by `n_N` (the Eisenstein curves); 5 at 37a1 and at 389a1, prime to 3 and to 97. At 389,
+   `P(3) = 5·227108117600`, and 97 divides the second factor. **The rungs of positive rank are off the Eisenstein
+   part**, as Mazur's theorem requires (the Eisenstein quotient has finite Mordell–Weil group,
+   `docs/S51-SOURCES.md` §2).
+4. (E) **`L(E, 1)/Ω`, exactly**: it is `|φ⁺(∞)|/(2g)`, `g` the gcd of `φ⁺` on the closed symbols.
+
+   | curve | `φ⁺(∞)` | gcd on closed symbols | `L(E, 1)/Ω` | sign |
+   |---|---|---|---|---|
+   | 11a1 | 2 | 5 | **1/5** | `+1` |
+   | 37a1 | 0 | 1 | **0** | `−1` |
+   | 37b1 | 2 | 3 | **1/3** | `+1` |
+   | 389a1 | 0 | 1 | **0** | `+1` |
+
+   At 37a1 the sign forces the zero. **At 389a1 nothing forces it: the eigenvector of the curve, 390 integers,
+   vanishes on the path from 0 to `i∞`.** (F) Numerically `L/Ω = 0.2` and `0.3333…` to `10⁻²⁵` for 11a1 and 37b1,
+   which fixes the factor 2 (the real parts of the periods are the multiples of `Ω/2` for either sign of `Δ`,
+   `[hand]`).
+5. (F) On the isogeny class of 11a: `Ω(11a3) = 5·Ω(11a1) = 25·Ω(11a2)`; `Δ = −11⁵, −11, −11` with split reduction,
+   so `c₁₁ = 5, 1, 1`; points of order 5 on 11a1 and 11a3. **`Ω·c₁₁/#T²` is `0.2538418608559…` for the three
+   curves**, with `#T = 5, 1, 5` (`#T(11a2) = 1` is `[memory]`), and it is `L(E, 1)`.
+6. (G) **`Φ_N` by Dedekind sums.** For `c > 0`,
+   `Φ_N(a b; c d) = (r_N/2)·[(a + d)(1 − N)/(12c) − s(d, c) + s(d, c/N)]`. It is an integer on 60 elements of
+   `Γ₀(N)` at each level, additive on 30 products, odd under `ι`, onto `ℤ`; `Φ_N(T) = −n_N`, and round the cusp 0
+   it is `+n_N` (the divisor `n_N((0) − (∞))` of stage 6, as winding numbers); and it agrees to `10⁻²⁰` with
+   `r_N(log η(τ) − log η(Nτ))` computed from the product.
+7. (H) **Two Eisenstein classes modulo `n_N`** (`n_N` is prime at the four levels). Each satisfies the Manin
+   relations modulo `n_N`, vanishes on the two open symbols, and is not zero.
+   - `v_Φ(x) = Φ_N(γ_x)`: odd, and **`T_q v_Φ = (q + 1)·v_Φ`** for `q = 2, 3, 5, 7`. It is the class of the
+     `n_N`-th root of the eta quotient (the cuspidal class).
+   - `v_log(x) = log x`: even, and **`T_q v_log = (q + 1)·v_log + (q − 1)·log q·δ`** for `q = 2, 3, 5, 7`. It is
+     the class of the Shimura covering (`[memory]` for the name).
+
+   `Φ_N` modulo `n_N` is not a function of `d` modulo `N`: the two classes are different.
+8. (I) **The Eisenstein curve carries both.** For 11a1 (`n = 5`) and 37b1 (`n = 3`), modulo `n`:
+   `φ⁺ ≡ φ⁺(∞)·δ`; `(φ⁺ − φ⁺(∞)·δ)/n ≡ κ·v_log`; `φ⁻ ≡ κ′·v_Φ`, with `(κ, κ′) = (3, 1)` and `(1, 1)`.
+
+**Why the denominator** (`[hand]`, from items 7 and 8). The second formula of item 7 says that modulo `n_N` the
+Eisenstein eigenvalue has a Jordan block on the even symbols: `δ` is an eigenvector and `v_log` is not. An even
+eigenvector of every `T_q` whose eigenvalues are `≡ q + 1` is therefore `≡ s·δ`: divisible by `n_N` on every
+closed path, and for `s ≢ 0` not on the path from 0 to `i∞`. That is the `1/5` and the `1/3`.
+
+**What is not proved here.** Manin's theorem and Merel's matrices are used, `[memory]`. The reading of item 2
+through Abel–Jacobi, the factor 2 of item 4 and the names "cuspidal" and "Shimura" are `[hand]` and `[memory]`.
+`T_q` is checked for `q ≤ 7` only. 5077 is not done (genus 422; the method is the same). The general statements
+behind items 3, 7, 8 are Mazur's (1977) and are not proved.
+
+**Worked example: level 11.** `P¹(𝔽₁₁)` has 12 points and `M*` has rank 3: `δ`, `φ⁺`, `φ⁻`, with `T₂ = −2` on the
+last two (11a1 has 5 points modulo 2). `φ⁺(∞) = 2` and `φ⁺` is divisible by 5 on the ten closed symbols, so
+`L(E, 1)/Ω = 2/(2·5) = 1/5`: the statement `Ω = 5·L(f, 1)` of S48 and stage 4(b), there by periods, here by
+integers. The eta quotient is `u = (η(τ)/η(11τ))¹²`. `Φ₁₁(γ_x)` for `x = 1, …, 10` is
+`−5, −5, −4, −4, 0, −5, −1, −1, 0, 0`; modulo 5 that is `0, 0, 1, 1, 0, 0, 4, 4, 0, 0`, which is `φ⁻` modulo 5.
+One value by hand: `γ = (1 0; 11 1)`, `s(1, 11) = 15/22`, `s(1, 1) = 0`, so
+`Φ₁₁(γ) = 6·[2·(−10)/132 − 15/22] = 6·(−55/66) = −5`: once round the cusp 0, clockwise. With the generator 2 of
+`𝔽₁₁^×`: `(φ⁺ − 2δ)/5 ≡ 3·log₂ x (mod 5)`, and `(q − 1)·log₂ q = 1, 1, 1, 2` at `q = 2, 3, 5, 7`. A non-example:
+at 37, `(7 − 1)·log 7 ≡ 0 (mod 3)`, so `T₇ − 8` kills `v_log` and does not see the Jordan block (7 is not a good
+prime for 37 in Mazur's sense, `[memory]`).
+
+**Physical analogy.** `Φ_N(γ)` is a winding number: the phase of `(η(τ)/η(Nτ))^{r_N}` followed round a closed loop
+on the modular curve. The phase of `η` itself under `SL(2, ℤ)`, a Dedekind sum, is the framing correction of
+Chern–Simons theory on a mapping torus (Atiyah 1987, `[memory]`). An analogy; `docs/PHYSICS-LINKS.md` A18.
+
+**Ladder line.** Rungs 0, 1, 2 of the point ladder, exactly: `L(E, 1)/Ω` is `1/5`, 0 (forced by the sign), 0 (not
+forced). The eta quotient enters as the Eisenstein part: at 11 it is the curve (torsion of order 5,
+`L/Ω = 1/5`); at 37 it is the other curve 37b1, and the rung 37a1 is the factor without the cusp; at 389 it is in
+the complement of the rung. The cusp class of stage 6 never meets a rung of positive rank. Twin on the cycle
+ladder: both Eisenstein classes are torsion, a class of points of order `n_p` and a covering of degree `n_p`; the
+torsion that a leading coefficient counts was `Br(E × E)` over `𝔽_p` there (stage 5(d)), and is `#T` and `c_p`
+here, in `L(E, 1)/Ω = c_p·#Ш/#T²`. Landscape: S48's `Ω = 5·L(f, 1)` at level 11, now with its reason and at four
+levels.

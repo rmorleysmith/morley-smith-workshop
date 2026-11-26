@@ -244,7 +244,9 @@ Every `[memory]` of the plan, with its new grade. The plan's text was corrected 
   `[memory]`.
 - the sources for modularity of 11a1 in the form used (Eichler–Shimura for `X₀(11)`) and for its Manin constant
   being 1: not read.
-- the Dedekind–Rademacher homomorphism (stage 1 ledger), to grade in stage 7.
+- the Dedekind–Rademacher homomorphism (stage 1 ledger): **treated in stage 7**. Its formula is derived from
+  Dedekind's formula for `log η` and checked by script against the product (`eisenstein_split.py`, G); the name,
+  and Mazur's use of it, stay `[memory]` (§7).
 - Bloch's papers; Ono's Thm 1.64; the Adv. Math. reference of Rouse–Webb; the originals of Rankin, Selberg,
   Silverman 1988, Mazur 1977, Tate 1965, Carlson 1980, Kolyvagin, Dummit–Kisilevsky–McKay and Mason (each reached
   only through a later source, graded `[S]` above).
@@ -294,3 +296,36 @@ Every `[memory]` of the plan, with its new grade. The plan's text was corrected 
   of `Br(X)` is finite for some `ℓ`, then `#Br(X)` is a square.
 - Not read: Gordon 1979, Kato–Trihan, Illusie.
 
+## 7. Modular symbols and the two Eisenstein classes (stage 7, 26 Nov 2026)
+
+Nothing in this section was read in stage 7: every item is `[memory]`, and what the stage asserts by script is
+marked beside it. To be read before the package quotes any of them (stage 15).
+
+- **Manin symbols** `[memory]` (Manin, "Parabolic points and zeta functions of modular curves", Izv. Akad. Nauk
+  SSSR 36 (1972)): the symbols `(c : d) ∈ P¹(ℤ/N)` generate `H₁(X₀(N), cusps; ℤ)`, with the relations
+  `x + xS = 0` and `x + xR + xR² = 0`. Used as the definition of `M*` in `eisenstein_split.py`, as in S48's
+  `x0_23_exact.py`.
+- **Hecke operators on Manin symbols** `[memory]` (Merel, "Universal Fourier expansions of modular forms", 1994):
+  `T_q` by the matrices `(a b; c d)` with `a > b ≥ 0`, `d > c ≥ 0`, `ad − bc = q`. `[script]`: they commute with
+  each other and with `ι`, `T_q δ = (q + 1)δ`, and `a₂` of each curve occurs as an eigenvalue.
+- **Manin–Drinfeld** `[memory]`: the difference of two cusps is torsion in the Jacobian, so the path `{0, ∞}` has a
+  rational projection to `H₁(X₀(N), ℚ)`. `[script]`: the projection and its denominator at four levels.
+- **Dedekind's formula** `[memory]` (Apostol, *Modular Functions and Dirichlet Series in Number Theory*, Thm 3.4):
+  for `c > 0`, `log η(γτ) = log η(τ) + ½·log((cτ + d)/i) + πi·((a + d)/(12c) − s(d, c))`; the reciprocity law
+  `s(h, k) + s(k, h) = −1/4 + (h/k + k/h + 1/(hk))/12`. `[script]`: reciprocity against the defining sum, and the
+  resulting `Φ_N` against the product for `η`. TauCeti has the multiplier in this form (§1).
+- **Mazur 1977** (§2 for what was reached through later sources). `[memory]` for: the Shimura subgroup `Σ` (the
+  kernel of `J₀(N) → J₁(N)`, of order `n`, dual to the covering `X₂(N) → X₀(N)` whose group is the quotient of
+  `(ℤ/N)^×` of order `n`); `C ∩ Σ = 0` for `n` odd; both are killed by the Eisenstein ideal `I`; the description
+  of `I/I²` by `T_q − q − 1 ↦ (q − 1)·log q`; the good primes. `[script]`: the identity
+  `T_q v_log = (q + 1)·v_log + (q − 1)·log q·δ (mod n)` at `q ≤ 7` and four levels. No section numbers are given:
+  none was checked.
+- **Merel's pairing** `[memory]` (Merel, "L'accouplement de Weil entre le sous-groupe de Shimura et le
+  sous-groupe cuspidal de `J₀(p)`", J. reine angew. Math. 477 (1996)): a formula for the Weil pairing of `C` and
+  `Σ`. Not used; a lead.
+- **Atiyah** `[memory]` ("The logarithm of the Dedekind η-function", Math. Ann. 278 (1987)): the
+  Dedekind–Rademacher function as a signature defect, an eta invariant and a framing correction. For
+  `docs/PHYSICS-LINKS.md` A18 only.
+- **Tate's algorithm** `[memory]`: for split multiplicative reduction `c_p = v_p(Δ)`. Used for `c₁₁ = 5, 1, 1` on
+  11a1, 11a2, 11a3 (for 11a1 this is `[Lean]`, S48 stage 12(d)).
+- **LMFDB** `[memory]`: `#T(11a2) = 1`; for 37b1, `#T = 3` and `c₃₇ = 3`.

@@ -949,3 +949,25 @@ stage 5(d).
 - Added with stage 6 (block F): for `E_i × 11a1`, not isogenous at `p = 3, 5, 7, 13, 17`, the polynomial of the
   four products `α_iβ_j` at `T = 1/p` is `(a − a′)²/p`, so `#Br = (a − a′)² = 1, 9, 4, 4, 16` (Milne's corollary).
 
+## S51 stage 7: the Eisenstein split by modular symbols (26 Nov 2026, `scripts/numerics/eisenstein_split.py`)
+
+Integers and rationals; mpmath (30 digits) for the cross-checks F and G only. 13 seconds, asserting (A–I).
+Record: `docs/S51-PROGRESS.md`, stage 7.
+- Manin symbols on `P¹(𝔽_N)` at `N = 11, 23, 37, 389`: rank `M* = 2g + 1 = 3, 5, 5, 65`; `T_q δ = (q + 1)δ`;
+  `T₂`, `T₃`, `ι` commute. The characteristic polynomial of `T₂` on `H¹` is `P²`: `x + 2`; `x² + x − 1`; `x(x + 2)`;
+  degree 32 with `x + 2` a simple factor.
+- The Eisenstein functional (the Hecke-equivariant projection onto `ℚδ`) has denominator exactly
+  `n_N = 5, 11, 3, 97`; `P(3) = 5, 11, 15, 1135540588000` is divisible by `n_N`; at 389, `P(3) = 5·227108117600`
+  and 97 divides the second factor.
+- `L(E, 1)/Ω = |φ⁺(∞)|/(2·gcd on closed symbols)`: `1/5` (11a1), `0` (37a1), `1/3` (37b1), `0` (389a1), exactly;
+  `0.2` and `0.3333…` numerically to `10⁻²⁵`.
+- The isogeny class 11a: `Ω(11a3) = 5·Ω(11a1) = 25·Ω(11a2)` to `10⁻²⁵`; `Δ = −11⁵, −11, −11`, `a₁₁ = 1`;
+  `#E(𝔽₃) = 5`; `(5, 5)` on 11a1 and `(0, 0)` on 11a3 have order 5; `Ω·c₁₁/#T² = 0.25384186085591068434` for the
+  three.
+- `Φ_N` (Dedekind–Rademacher, by Dedekind sums through the reciprocity law): integral on 60 elements, additive on
+  30 products, odd, onto `ℤ`, `Φ_N(T) = −n_N`, `Φ_N(1 0; −N 1) = n_N`; equal to
+  `r_N(log η(γτ) − log η(Nγτ) − log η(τ) + log η(Nτ))/(2πi)` to `10⁻²⁰` on three elements per level.
+- Modulo `n_N`, on Manin symbols: `v_Φ` (odd) and `v_log` (even) satisfy the relations;
+  `T_q v_Φ = (q + 1)v_Φ` and `T_q v_log = (q + 1)v_log + (q − 1)·log q·δ` for `q = 2, 3, 5, 7`; `Φ_N` modulo `n_N`
+  is not a function of `±d` modulo `N`.
+- 11a1 modulo 5 and 37b1 modulo 3: `φ⁺ ≡ 2δ`; `(φ⁺ − 2δ)/n ≡ κ·v_log` (`κ = 3, 1`); `φ⁻ ≡ v_Φ`.
