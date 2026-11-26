@@ -39,7 +39,7 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | 6(b) | From the cusp: the reflection lines are gradient lines of `E*` (`S46/Reflections.lean`); the Morse–Smale picture of `det′Δ` and `E*(·, 2)` (`cusp_flow.py`); the product locus as a reflection locus, odd-weight forms vanish on `H₁ ∪ H₄` (`S46/SplitReflection.lean`) | done 26 Nov 2026 | see git log |
 | 7(a) | The obstruction at 4: `M(K₅)` regular of rank 4, not cographic; every regular matroid of rank `≤ 3` cographic (with Tutte); Φ does not see the matroid, `F(Z + itB) → a(0)` (`S46/Blindness.lean`); `E ∪ E` (`matroid_obstruction.py`) | done 26 Nov 2026 | see git log |
 | 7(b) | Weil classes at the boundary: invariant of weight 4 under every `K`-stable pinch; at a `K`-line cusp they become a Tate class times S43's surface Weil classes (the four curves); at a `K`-plane cusp purely Tate (`weil_boundary.py`); open: the degenerating family, the polarisation, Brosnan's statement | done 26 Nov 2026 (investigation; three items open) | see git log |
-| 8 | The categorical package | | |
+| 8 | The categorical package: the inverse limit of Φ along `tower`, its universal property, the theta cone, `ker Φ = S_k` as an exact sequence, the genus of birth for any two lattices (`Siegel/SiegelPhiTower.lean`); mass `691/…`, Siegel–Weil weights `286/691`, `405/691` (`siegel_weil_mass.py`); the fork's entries not written (ask) | done 26 Nov 2026 | see git log |
 | 9 | The package `docs/S46-PACKAGE.md`, dictionary §8, outlines, ROADMAP | | |
 
 ## Components (filled as they are proved)
@@ -68,6 +68,8 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 | `⟨M, B⟩ > 0` for `M ≥ 0`, `M ≠ 0`, `B > 0`; **along every maximal degeneration `Z + itB`, `F → a(0)`** (Φ does not see the matroid) | `fpair_cx`, `isSiegel_add_I_smul_cx`, `degen`, `term_degen`, `rpair_one_pos`, `rpair_pos`, `tendsto_degen` | `tau-track/TauTrack/S46/Blindness.lean` | `[Lean]` |
 | `M(K₅)` regular, rank 4, circuits = cycles, 125 bases, monodromy form `5·Gram(A₄^*)`; Euler bounds for `K₅`, `K₃,₃`; ranks 4, 5; `E ∪ E` dual graph and its survivors | `matroid_obstruction.py` | `scripts/numerics/` | `[script]` (exact) |
 | Weil classes of S43's fourfold family under `K`-stable pinches: invariant, weight 4; `Gr₁ = H₁(E_i × E_i)` with `(i, −i)`; factorisation through S43's surface Weil classes; `K`-plane pinch purely Tate; a non-`K`-linear pinch moves them | `weil_boundary.py` | `scripts/numerics/` | `[script]` (exact) |
+| **The inverse limit `lim_m M_k^{(m)}` of Φ** and its universal property; **the theta cone**; `0 → S → M →Φ M` exact; **the genus of birth for any two lattices** (difference cusp iff agreement one degree down; agreement on an initial segment) | `tower`, `towerLimit`, `towerLimit.proj`, `towerLimit.lift`, `towerLimit.proj_lift`, `towerLimit.lift_unique`, `thetaLimit`, `ker_phiₗ`, `phi_thetaDiff`, `isCusp_thetaDiff_iff`, `theta_eq_of_theta_eq_succ`, `thetaLimit_eq_of_le`, `isCusp_thetaLimit_sub_succ` | `tau-track/TauTrack/Siegel/SiegelPhiTower.lean` | `[Lean]` |
+| Mass of the rank-16 genus `691/277667181515243520000`; Siegel–Weil weights `286/691`, `405/691`; Eisenstein coefficients with denominator 691 | `siegel_weil_mass.py` | `scripts/numerics/` | `[script]` (exact; mass formula and Siegel–Weil `[source, S]`) |
 | Limiting mixed Hodge structures of `H₂(E_i × E_i)` under four pinches: which of the four curves (and θ) are invariant and of weight 2 | `pinch_four_curves.py` | `scripts/numerics/` | `[script]` (exact) |
 | `E₈` pairs by norms and inner product: summing out the inner product gives the product (split), `v = 0` gives Φ; the order of `J` in the coupling: 4 (3 + 1), 4 (2 + 2, coefficient `κ(det C₁₂)²`), 6 (2 + 1 + 1), 8 (1 + 1 + 1 + 1, also at `E_i⁴`) | `split_dictionary.py` | `scripts/numerics/` | `[script]` |
 
@@ -77,9 +79,10 @@ Fortman–Schreieder); the first non-cographic regular matroid has rank 4 (`[han
 - **Stage 7(b)** (Weil classes at the boundary): the existence of a Mumford degeneration of S43's family with the
   computed monodromy; the polarisation of the limit mixed Hodge structure; Brosnan's statement that Weil fourfold families
   meet the boundary (not re-read). Recorded, not pursued.
-- **Transport of forms along an index equivalence** `n ≃ m` (`SiegelModularForm.reindex`): not in the corpus. It blocks two
-  things: the agreement of the general Φ with the degree-two `siegelPhi` (stage 1(d)) and the ℕ-indexed inverse limit
-  `lim_g M_*^{(g)}` (stage 2 proves the cone along every tower `n, n ⊕ 1, (n ⊕ 1) ⊕ 1, …` instead). Estimated at about
+- **Transport of forms along an index equivalence** `n ≃ m` (`SiegelModularForm.reindex`): not in the corpus. It blocks the
+  agreement of the general Φ with the degree-two `siegelPhi` (stage 1(d)) and the identification of `tower m` with
+  `Fin m`. (The ℕ-indexed inverse limit, which it was also thought to block, is built in stage 8 along `tower`,
+  `Siegel/SiegelPhiTower.lean`.) Estimated at about
   150 lines (holomorphy, the reindexed symplectic group, the automorphy factor); deferred, low priority.
 
 ## Stage 0(a): library scan (26 Nov 2026)
@@ -771,3 +774,74 @@ where they become the four curves' Weil classes times a Tate class, and on `A₀
 "Up to 3 / at 4": the Weil classes live in dimension 4 (signature `(2, 2)`), and their boundary shadow lives in
 dimension 2, on the four curves. Four curves: `[E × 0] + [0 × E] − [Γ_i]` and `[Δ] − [E × 0] − [0 × E]`, the S43 Weil
 classes, are what a fourfold Weil class becomes at the boundary.
+
+## Stage 8: the categorical package (26 Nov 2026)
+
+**Definitions.**
+- A *monoid* is a set with an associative operation and a unit; a *monoid morphism* preserves both. Even unimodular
+  lattices up to isometry form a commutative monoid under the orthogonal sum `⊕` (unit: the zero lattice).
+- An *inverse system* is a sequence of objects with maps going down, `⋯ → X_{m+1} → X_m → ⋯ → X_0`. Its *inverse
+  limit* `lim X_m` is the set of compatible sequences `(x_m)` (each `x_{m+1}` maps to `x_m`), with projections to each
+  `X_m`. A *cone* over the system from an object `V` is a family of maps `V → X_m` compatible with the maps down; the
+  *universal property* says a cone is the same thing as one map `V → lim X_m`.
+- An *exact sequence* `0 → A → B → C` says `A → B` is injective with image the kernel of `B → C`.
+- The *Siegel Eisenstein series* `E_k^{(g)}` (weight `k`, degree `g`, level 1; convergent for `k > g + 1`) has constant
+  term 1 and satisfies `ΦE_k^{(g)} = E_k^{(g−1)}` (stage 0(b) item 2, `[source, S]`). The *mass* of a genus of lattices
+  is `∑ 1/|Aut L|` over its classes. *Siegel–Weil* (Siegel's Hauptsatz, `[source, S]`): for `k > g + 1` the mass-weighted
+  average of the theta series of a genus is the Eisenstein series.
+
+**Result 1: the inverse limit and the theta cone** `[Lean]`, `tau-track/TauTrack/Siegel/SiegelPhiTower.lean`.
+- `tower`: degree `m` realised by a type family with `tower (m + 1) = tower m ⊕ Fin 1` *by definition*, so Φ applies to
+  degree `m + 1` directly. This removes the obstacle recorded in stage 2 (no transport along `Fin (m + 1) ≃ Fin m ⊕ Fin 1`
+  is needed for the limit).
+- `towerLimit k`: **the inverse limit `lim_m M_k^{(m)}` of Φ**, as the submodule of families `(F_m)` with
+  `ΦF_{m+1} = F_m`; `towerLimit.proj`, `towerLimit.lift`, `towerLimit.proj_lift`, `towerLimit.lift_unique`: **its
+  universal property** (a compatible family of linear maps `V → M_k^{(m)}` is exactly one linear map
+  `V → lim M_k^{(m)}`).
+- `thetaLimit`: **the theta cone**. An even unimodular lattice of rank `2w` gives one element `(Θ_L^{(m)})_m` of
+  `towerLimit w`. Together with `siegelTheta_orthSum` (`Θ_{L⊕M} = Θ_L Θ_M` in every degree, `[Lean]`) this is the
+  categorical statement: **the theta maps form a cone from the monoid of lattices to the inverse system of graded rings
+  of Siegel modular forms**, equivalently one multiplicative map into the inverse limit, degree by degree.
+- `ker_phiₗ`: **`0 → S_k^{(n+1)} → M_k^{(n+1)} →Φ M_k^{(n)}` is exact.**
+- **The genus of birth, for any two lattices of the same rank**: `phi_thetaDiff`; `isCusp_thetaDiff_iff` (the
+  difference in degree `n + 1` is a cusp form iff the theta series agree in degree `n`); `theta_eq_of_theta_eq_succ`
+  and `thetaLimit_eq_of_le` (agreement passes down the tower, so the degrees of agreement are an initial segment
+  `{0, …, g − 1}`); `isCusp_thetaLimit_sub_succ` (at the first degree of difference the difference is a non-zero cusp
+  form). Stage 3's theorems for `J` are the instance `(E₈ ⊕ E₈, D₁₆⁺)`, with genus of birth 4 (`[script]`, stage 3).
+
+**Result 2: the Siegel–Weil split** `[script]`, `scripts/numerics/siegel_weil_mass.py` (exact, 2 s, exit 0), with the
+mass formula and Siegel–Weil as `[source, S]`:
+- The genus of rank-16 even unimodular lattices has two classes, `E₈ ⊕ E₈` (`|Aut| = 2|W(E₈)|²`) and `D₁₆⁺`
+  (`|Aut| = 2¹⁵·16!`), and its mass is **`691/277667181515243520000`**: the mass formula's product of Bernoulli numbers
+  equals the sum of the two reciprocals exactly, and the numerator is Ramanujan's prime, from `B₁₂ = −691/2730`.
+- The Siegel–Weil weights are **`w₁ = 286/691`** (for `E₈ ⊕ E₈`) and **`w₂ = 405/691`** (for `D₁₆⁺`). For `g ≤ 6` (weight
+  `8 > g + 1`), `E₈^{(g)} = w₁Θ_{E₈⊕E₈} + w₂Θ_{D₁₆⁺}`, so
+  **`Θ_{E₈⊕E₈} = E₈^{(g)} + (405/691)·J`, `Θ_{D₁₆⁺} = E₈^{(g)} − (286/691)·J`**: each theta series is its Eisenstein part
+  plus a multiple of the Schottky form, its cuspidal part. In degrees `≤ 3`, `J = 0` and both theta series *are* the
+  Eisenstein series; in degree 4 the cuspidal part is born. The split is compatible with Φ (`ΦE = E` `[source, S]`,
+  `ΦΘ = Θ` `[Lean]`, `ΦJ = J` one degree down `[Lean]`), so it is a split of cones: an Eisenstein cone and a cusp
+  form born at 4.
+- At the six degree-4 root Gram matrices of stage 3 the Eisenstein coefficients have **denominator exactly 691**, for
+  example `a_E(D₄) = 2924812800/691`, while the theta coefficients are integers and `a_J ∈ 5160960ℤ`, `5160960 = 2¹⁰·7!`.
+  So `691·E₈^{(4)} ≡ −405·J (mod 691)` coefficientwise: a congruence between an Eisenstein series and the Ikeda lift of
+  `Δ`, of the shape of Ramanujan's `τ(n) ≡ σ₁₁(n) (mod 691)` (`[hand]` from the identity; congruences of this kind for
+  Ikeda lifts are studied by Katsurada and Mizumoto, `[memory]`, not checked).
+
+**Not written: the fork's categorical entries.** The brief allows the categorical entries proposed in a fork session
+only where the owner agrees; they are not in this repository and were not written. The final message of the loop asks.
+
+**Worked example.** For `(E₈ ⊕ E₈, D₁₆⁺)`: `thetaLimit_eq_of_le` turns `Θ⁽³⁾_{E₈⊕E₈} = Θ⁽³⁾_{D₁₆⁺}` (Witt, Igusa, Kneser) into
+agreement in degrees 0, 1, 2, 3; `isCusp_thetaLimit_sub_succ` makes the degree-4 difference `J⁽⁴⁾` a cusp form; its
+coefficient at the `D₄` Gram matrix is `5160960`. Siegel–Weil: `a_E(D₄) = (286·7257600 + 405·2096640)/691 =
+2924812800/691`, and `a_E + (405/691)·5160960 = 5015001600/691 = 7257600`, the count for `E₈ ⊕ E₈`.
+
+*Physical reading (an analogy).* The theta series of a lattice is the partition function of a free boson compactified on
+the torus `ℝ¹⁶/L` (S44). Siegel–Weil is an ensemble average: averaging the two partition functions with weights
+`1/|Aut|` gives the Eisenstein series, the "universal" part. This is the reading used in averaged holography (Maloney–
+Witten; Afkhami-Jeddi–Cohn–Hartman–Tajdini, 2020, `[memory]`). The Schottky form is what distinguishes the two members of
+the ensemble, and it is first seen at genus 4.
+
+**Motif.** "Up to 3 / at 4" in the categorical form: the theta cones of `E₈ ⊕ E₈` and `D₁₆⁺` agree on the initial segment
+`{0, 1, 2, 3}` of the tower and separate at 4, where the difference is the cuspidal part of the Siegel–Weil split.
+Boundary row: Φ is the map of the inverse system, its kernel the cusp forms. Four curves: the cone sees the block side
+(`Θ(diag(Z₁, Z₂)) = Θ(Z₁)Θ(Z₂)`, the split); the cross terms `Δ`, `Γ_i` are invisible to every theta series.

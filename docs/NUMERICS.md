@@ -86,6 +86,16 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S46 stage 8: the mass and the Siegel–Weil split (26 Nov 2026, `scripts/numerics/siegel_weil_mass.py`)
+
+Standard library, exact, 2 seconds, asserting (imports `schottky_birth.py`). Record: `docs/S46-PROGRESS.md`, stage 8.
+- A: Bernoulli numbers; `mass(8) = 1/696729600 = 1/|W(E₈)|`; `mass(16) = 691/277667181515243520000 = 1/(2|W(E₈)|²) + 1/(2¹⁵·16!)`,
+  numerator 691 (`B₁₂ = −691/2730`).
+- B: degree 1: `r(2) = 480`, `r(4) = 61920` for both lattices, `= 480σ₇(1), 480σ₇(2)`.
+- C: weights `w₁ = 286/691`, `w₂ = 405/691`; at the six degree-4 root Gram matrices `a_E = w₁r₁ + w₂r₂` has denominator exactly 691
+  (e.g. `a_E(D₄) = 2924812800/691`), `r₁ = a_E + w₂a_J`, `r₂ = a_E − w₁a_J`; `a_J ∈ 5160960ℤ`, `5160960 = 2¹⁰·7!`; degrees 1–3:
+  `a_E = r₁ = r₂`.
+
 ## S46 stage 7(b): Weil classes at the boundary (26 Nov 2026, `scripts/numerics/weil_boundary.py`)
 
 Standard library, exact over `ℚ` and `ℚ(i)`, 10 seconds, asserting (imports `weil_classes.py`, `shioda_inose.py`). Record:

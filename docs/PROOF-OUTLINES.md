@@ -3961,3 +3961,17 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
 4. **Limit.** Each term tends to `a(0)` at `M = 0` and to `0` otherwise (step 3, `exp(−πs r) → 0`); the terms at `t ≥ 0` are
    bounded by those at `t = 0` (`rpair_nonneg`), summable (`summable_norm_fourier`); `tendsto_tsum_of_dominated_convergence`,
    and `∑ (if M = 0 then … else 0) = a(0)` (`tsum_ite_eq`).
+
+### S46 stage 8. The inverse limit of Φ, the theta cone, the genus of birth (`tau-track/TauTrack/Siegel/SiegelPhiTower.lean`, 26 Nov 2026)
+
+1. **The tower.** `tower 0 = Fin 0`, `tower (m + 1) = tower m ⊕ Fin 1` (an `abbrev` by recursion), with `Fintype` and
+   `DecidableEq` instances by the same recursion; so `SiegelModularForm (tower (m + 1)) k` is literally a form on
+   `tower m ⊕ Fin 1` and `phi` applies.
+2. **The limit.** The submodule of `∀ m, M_k^{(tower m)}` cut out by `ΦF_{m+1} = F_m`; closed under `0`, `+`, `•` by `phi_zero`,
+   `phi_add`, `phi_smul`. `lift g` sends `v` to `(g_m v)_m`; `proj ∘ lift = g` by `rfl`; uniqueness by `LinearMap.ext`,
+   `Subtype.ext`, `funext`.
+3. **The cone.** `(Θ_L^{(tower m)})_m` is compatible by `phi_thetaModularForm` at `n = tower m`.
+4. **Exactness.** `ker phiₗ = cuspSubmodule` by `phi_eq_zero_iff_isCusp'`.
+5. **Birth.** `Φ(Θ_A − Θ_B) = ΦΘ_A − ΦΘ_B` (`map_sub` of `phiₗ`) `= Θ_A − Θ_B` one degree down; cusp iff `Φ = 0` iff equal
+   (`sub_eq_zero`). Agreement in degree `m + 1` gives agreement in `m` (`congrArg phi`); induction on `m ≤ m'`
+   (`Nat.le.rec`).
