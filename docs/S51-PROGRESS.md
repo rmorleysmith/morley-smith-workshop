@@ -25,7 +25,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | Stage | Content | Status | Commit |
 |---|---|---|---|
 | 0(a) | Library scan (Mathlib and TauCeti at the pin, TauCeti `main` and AxiomMath by code search); this file | done 26 Nov 2026 | see git log |
-| 0(b) | Sources graded in `docs/S51-SOURCES.md`; every `[memory]` of the plan regraded | in progress: §1 (TauCeti's Lean statements), §3 (Tate and Hodge) and §4 (special cycles, eta, M₂₄) written; the reader for §2 (BSD ladder) is still out; then §5, the regrading of the plan, with the corrections of §§3–4 (Gross–Kudla's setting, Yuan–Zhang–Zhang's status, the rank-2 sentence, Liu–Ye, Gordon's arXiv number, Tankeev, Newman and Gordon–Hughes for the weight-`k` criterion) | |
+| 0(b) | Sources graded in `docs/S51-SOURCES.md`; every `[memory]` of the plan regraded | in progress: §1 (TauCeti's Lean statements), §2 (BSD ladder), §3 (Tate and Hodge) and §4 (special cycles, eta, M₂₄) written from the three readers' reports; **left: §5, the regrading of the plan's eleven `[memory]` items**, with the corrections of §§2–4 (Buhler–Gross–Zagier's "exactly 3"; Kolyvagin's three ingredients; Ogg 1973; Gross–Kudla's setting, Yuan–Zhang–Zhang's status, the rank-2 sentence, Liu–Ye, Gordon's arXiv number, Tankeev, Newman and Gordon–Hughes for the weight-`k` criterion) | |
 | 0(c) | `docs/S51-INPUTS.md`: **ten named inputs** of S42–S48 (S41 has none), three checks each. Findings: **F2**, the input `maninConstant` (`Ω = 5·L(f, 1)`) is the leading-coefficient half of BSD for 11a1 restated, not Manin's statement (fix in stage 4, from S36's `Λ_f`); **F1**, `PoincareFormula` is not tied to the Jacobian locus (stage 15); F3 (rank is the order half, acceptable, stage 4); F4 (S43's `Alg` is abstract; wording); three missing witnesses (stage 15). Correction recorded in `docs/S48-PACKAGE.md` §10 | done 26 Nov 2026 | see git log |
 | 1 | E1: `logDeriv (η(z)/η(Nz)) = (πi/12)(E₂(z) − N·E₂(Nz))` for every `N ≥ 1` `[Lean]`; `θ log (η(z)/η(Nz))^{r_N} = −n_N − r_N·Σσ*_N(n)qⁿ` with `r_N = 24/gcd(N − 1, 12)` and `n_N` TauCeti's `cuspidalIndex N` `[Lean]`; at 11, `logDeriv u = πi·correctedE2 11` and `eta_arrow_eleven` (`TauTrack/S51/EtaLogDeriv.lean`) | done 26 Nov 2026 | see git log |
 | 2 | R0: heights to 25 digits, root numbers, `Ω`, saturation | | |
@@ -274,7 +274,8 @@ integer, which is the condition for invariance under `z ↦ z + 1` (level matchi
 Jacobian of `X₀(p)`, killed by `n_p`. At 11 its order is exactly 5 `[Lean]` (S48 stage 5(a)) and
 `#E(ℚ)_tors = 5` `[Lean]` (S48 stage 12(b)): the rank-0 rung, where torsion is all there is (rank 0 itself is a
 named input, F3). At 37, 389 and 5077 the class has order 3, 97 and 423 and lives in the part of the Jacobian with
-rank 0, while the curve of rank `r` lies in the complement (Ogg, Mazur, `[memory]`; to be made exact by modular
-symbols in stage 7). The Eisenstein series `Ẽ_p` has the same shape at every rung; what changes with the rank is
+rank 0, while the curve of rank `r` lies in the complement (the order is Ogg's, 1973; that the class generates
+the rational torsion and that the Eisenstein quotient has rank 0 are Mazur's, 1977; `[source, S]`,
+`docs/S51-SOURCES.md` §2; to be made exact by modular symbols in stage 7). The Eisenstein series `Ẽ_p` has the same shape at every rung; what changes with the rank is
 the cusp form beside it.
 

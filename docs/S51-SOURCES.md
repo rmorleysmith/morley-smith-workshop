@@ -36,7 +36,73 @@ are summarised, not copied.
 
 ## 2. The BSD ladder
 
-(Filled from the first reader's report.)
+- **The series for `L^{(r)}(E, 1)`** `[P]` (Cremona, *Algorithms for Modular Elliptic Curves*, 2nd ed., §2.13,
+  Prop. 2.13.1, (2.13.2); the online text). If the `W_N`-eigenvalue is `ε = (−1)^{r−1}` and the order of vanishing
+  is at least `r`, then `L^{(r)}(f, 1) = 2·r!·Σ (a_n/n)·G_r(2πn/√N)`, with
+  `G_r(x) = (1/(r − 1)!)·∫_1^∞ e^{−xy}(log y)^{r−1} dy/y`, `G_0 = e^{−x}`, `G_r′ = −G_{r−1}/x`. The sign of the
+  functional equation is `−ε`, so `ε = (−1)^{r−1}` is `w = (−1)^r`. Buhler–Gross–Zagier (12) is the same formula.
+  The hypothesis is "order at least `r`": the series computes `L^{(r)}(1)` only once the lower derivatives are
+  known to vanish.
+- **Local images in a 2-descent** `[P]` (Schaefer–Stoll, Trans. AMS 356 (2004), 1209–1231, preprint; Silverman's
+  book was not reached). Lemma 4.4: for `v ∤ p`, `#E′(K_v)/θE(K_v) = #E(K_v)[θ]·c_{E′,v}/c_{E,v}`; for `θ = [p]` this
+  is `#E(K_v)[p]`. §5: for `v ∣ p`, `#E(K_v)/pE(K_v) = p^{[K_v:ℚ_p]}·#E(K_v)[p]`. With `p = 2`:
+  **`#E(ℚ_ℓ)/2E(ℚ_ℓ) = #E(ℚ_ℓ)[2]` for odd `ℓ`, and `2·#E(ℚ₂)[2]` at `ℓ = 2`**. At the real place (Cremona §3.6;
+  the last step `[hand]`): `#E(ℝ)/2E(ℝ) = #E(ℝ)[2]/2`.
+- **LMFDB** `[P]` (the curve pages, read 26 Nov 2026).
+
+  | | 11.a2 (11a1) | 37.a1 | 389.a1 | 5077.a1 |
+  |---|---|---|---|---|
+  | rank = analytic rank | 0 | 1 | 2 | 3 |
+  | generators | torsion `(5, 5)` | `(0, 0)` | `(0, 0)`, `(1, 0)` | `(1, 0)`, `(2, 0)`, `(0, 2)` |
+  | regulator | 1 | 0.051111408239968840 | 0.15246017794314375 | 0.41714355875838397 |
+  | `Ω` | 1.2692093042795534 | 5.9869172924639193 | 4.9804251217101102 | 4.1516879830869330 |
+  | `L^{(r)}(1)/r!` | 0.25384186085591068 | 0.30599977383405230 | 0.75931650028842677 | 1.7318499001193007 |
+  | torsion | 5 | 1 | 1 | 1 |
+  | `∏c_p` | 5 (`c₁₁ = 5`, split `I₅`) | 1 | 1 | 1 |
+  | analytic `Ш` | 1 | 1 | 1 | 1 |
+
+  The probe's numbers (`rank_ladder_probe.py`) agree with these. `Ω` is the full real period (at 5077 it equals
+  Buhler–Gross–Zagier's `∫_{E(ℝ)}|ω|`). The global root numbers `+1, −1, +1, −1` are `[hand]` from the local ones
+  (only the page of 11.a showed `ε = 1`; the others did not load). Our generators span LMFDB's lattices: at 389,
+  `(−1, 1) = (1, 0) − (0, 0)`; at 5077, by Buhler–Gross–Zagier's Table 1, the change of basis has determinant 1
+  from `(0, 2), (1, 0), (2, 0)` to theirs, so **the index-2 triple `(−3, 0), (−2, 3), (−1, 3)` of the probe is
+  ours alone**, not a published basis.
+- **The height** `[P]` (Cremona §3.4): `h(P) = log max{|a|, c²}` for `x = a/c²`, and `ĥ = lim 4^{−n}·h(2ⁿP)`. Of
+  the two normalisations in use this is the one appropriate for BSD; Silverman's 1988 paper uses half of it.
+  Silverman's algorithm `[S]` (through Cremona; the paper was not reached): `ĥ = ĥ_∞ + 2·log c + Σ_{p∣Δ, p∤c} ĥ_p`,
+  with closed forms at the finite primes and Tate's series, made convergent by switching between `x` and `x + 1`,
+  at the real place.
+- **Buhler–Gross–Zagier** `[P]` (Math. Comp. 44 (1985), 473–481). `y² + y = x³ − 7x + 6`, conductor 5077; `E(ℚ)`
+  torsion-free with generators `(0, 2), (1, 0), (2, 0)`; (8) `R = 0.41714355875838396981…`; (9)
+  `Ω = 4.15168798308693304988…`; (14) `lim L(E, s)/(s − 1)³ = 1.73184990011930068979…`. `L′(1) ≈ 0` to 13
+  decimals, and Gross–Zagier (with no points of small height) forces `L′(1) = 0`, so the order is at least 3.
+  **Wording corrected**: Gross–Zagier rules out order 1; that the order is exactly 3 rests on the numerical
+  non-vanishing of (14). The paper assumes modularity (verified by Serre and Mestre, note added in proof), and a
+  2-descent shows `Ш[2]` trivial.
+- **Gross–Zagier** `[P]` (Invent. Math. 84 (1986), 225–320). Ch. I Thm (6.3):
+  `L′(f, χ, 1) = 8π²(f, f)·ĥ(c_{χ,f})/(h·u²·|D|^{1/2})`. Ch. V Thm 2.1:
+  `L′(E/K, 1) = ‖ω‖²·ĥ(P_K)/(c²·u_K²·|D|^{1/2})`. Ch. I Thm 7.3: if `L(E, 1) = 0` then `L′(E, 1) = α·Ω·⟨P, P⟩` with
+  `α ∈ ℚ^×`; the remark after it: sign `−1` and `P` torsion give order at least 3. **Corrections**: the point is
+  the trace `P_K ∈ E(K)`, not the Heegner points over the class field; Gross–Zagier assume `D` odd (S. Zhang removed
+  this, `[S]` through Miller, arXiv:1010.2431). "Order `≥ 2` makes the Heegner point torsion" is `[hand]` from
+  `L(E/K, s) = L(E, s)·L(E^D, s)` and the theorem.
+- **Kolyvagin** `[S]` (Gross, "Kolyvagin's work on modular elliptic curves", 1991, Thm 1.3; Miller Thm 4.2; the
+  originals: abstracts only). If `P_K` has infinite order then `E(K)` has rank 1 and `Ш(E/K)` is finite.
+  **Correction**: "analytic rank `≤ 1` gives rank = analytic rank and `Ш` finite" needs three ingredients
+  (Miller Thm 4.4): Kolyvagin; Gross–Zagier; and an auxiliary field `K`, from Waldspurger (1985) or
+  Bump–Friedberg–Hoffstein (1990) or Murty–Murty (1991). Papers: Izv. 52:3 (1988), 522–540; Izv. 52:6 (1988),
+  1154–1180; "Euler systems", Grothendieck Festschrift II (1990), 435–483.
+- **Ogg and Mazur** `[S]` (Mazur's text exceeded the fetch limit; by MR0488287, Merel's 2023 survey, and
+  Armana–Ho–Papikian, arXiv:2410.05502, §1). Ogg (Proc. Sympos. Pure Math. XXIV, **1973**, 221–231): the class of
+  `(0) − (∞)` on `X₀(N)`, `N` prime, has order `n = num((N − 1)/12)`. Mazur (Publ. Math. IHÉS 47 (1977), 33–186):
+  `J₀(N)(ℚ)_tors` is cyclic of order `n`, generated by that class; the Eisenstein quotient has finite Mordell–Weil
+  group (Ch. III, Thm 3.1, by Mazur's own later citation), and the torsion maps isomorphically onto it.
+  **Corrections**: Ogg's paper is of 1973; the order of the cuspidal class is Ogg's, and Mazur's theorem is that it
+  is all of the rational torsion.
+- **Rank 0 for 11a1, classically** `[S]`, partly `[not found]`. Not located in the textbooks tried. Billing–Mahler
+  (J. LMS 15 (1940), 32–43, Lemma 2): `X₁(11)` (the curve 11a3) has exactly 5 rational points (through Lorenzini's
+  2024 preprint; their method not seen); rank 0 passes to 11a1 by isogeny. Mazur 1977 at `N = 11`: `n = 5` and the
+  Eisenstein quotient is all of `J₀(11)`, so `J₀(11)(ℚ)` is finite, cyclic of order 5.
 
 ## 3. Tate and Hodge
 
