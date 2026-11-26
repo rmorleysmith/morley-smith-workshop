@@ -32,7 +32,7 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 | 4 | Divisors: in degree 2 circle-invariance = the Riemann condition `E(Jx, Jy) = E(x, y)`; the divisor (Lefschetz) algebra; the product polarisation of `E_i^g` (`S47/Divisors.lean`); ledger entries L1, L2 | done 26 Nov 2026 | see git log |
 | 5(a) | Lefschetz group against Hodge group on nine test-beds, exact (`scripts/numerics/lefschetz_hodge.py`): divisor algebra = Lefschetz invariants everywhere; **on these test-beds the exceptional classes are the Weil classes**, 2 in `H⁴` of the Weil fourfold and 2 in `H⁶` of the Weil sixfold; ledger L3 | done 26 Nov 2026 | see git log |
 | 5(b) | Lean: **a `K`-linear map of `K`-trace zero kills the `K`-determinant**; every member of the family has `K`-trace `i(p − q)`; **the Weil classes are fixed by stage 2's Deligne circle on every member iff the signature is `(p, p)`** (`S47/WeilFamily.lean`) | done 26 Nov 2026 | see git log |
-| 6 | Degenerations of cycles | | |
+| 6 | Degenerations of cycles: **the monodromy `1 + N` (`N² = 0`) fixes the class of a subtorus `W` iff `N(W) ⊆ W`**, in every dimension; `W₀ ⊆ W₁`, `N : Gr₂ ≅ Gr₀`; S46 6(a)'s two pinches as theorems (blocks survive both, `Δ` survives the simultaneous pinch only, `Γ_i` neither, `θ` both) (`S47/Degenerations.lean`); ledger L4 | done 26 Nov 2026 | see git log |
 | 7 | Torsion, isogenies and Tamagawa numbers | | |
 | 8 | The frontier atlas | | |
 | 9 | The Schottky and `τ` thread | | |
@@ -42,6 +42,7 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| The weight filtration of `N` with `N² = 0` (`W₀ = Im N ⊆ W₁ = ker N`, `N : Gr₂ ≅ Gr₀`, `T = 1 + N` invertible); wedges of independent vectors are non-zero; `v ∧ ω = 0 ⇒ v ∈ span`; **`f(g ∘ v) = det g · f(v)`** for top-degree alternating maps with values anywhere; `det(1 + M) = 1` for `M² = 0`; **the monodromy fixes `w₁ ∧ ⋯ ∧ w_k` (independent `w`) iff `N(span w) ⊆ span w`**; the pinches `pinchA` (`N e₄ = e₂`), `pinchB` (`N e₃ = e₁`, `N e₄ = e₂`) on `E_i × E_i`: blocks fixed by both, `Δ` by `pinchB` only, `Γ_i` by neither, `θ` by both | `range_le_ker`, `grEquiv`, `one_add_mul_one_sub`, `ιMulti_ne_zero_of_linearIndependent`, `mem_span_of_ι_mul_ιMulti_eq_zero`, `ι_mul_ιMulti_self`, `alternatingMap_comp_eq_det_smul`, `det_one_add_of_sq_eq_zero`, `map_ιMulti_of_mapsTo`, `mapsTo_of_map_ιMulti`, `map_ιMulti_eq_iff`, `pinchA`, `pinchB`, `pinchA_sq`, `pinchB_sq`, `ιMulti_two`, `linearIndependent_pair_of_coords`, `not_mem_span_pair_of_coords`, `e₂_not_mem_span_graph`, `pinchA_blocks`, `pinchA_graphs`, `pinchB_blocks_diag`, `pinchB_graph`, `theta_fixed` | `tau-track/TauTrack/S47/Degenerations.lean` | `[Lean]` |
 | **An even unimodular lattice of rank 24 forces `τ(n) ≡ σ₁₁(n) (mod 691)`**, whatever its number of roots; `r_L(2n) ≡ r_L(2)·τ(n) (mod 65520)`; the Leech instance; **every non-zero Leech shell has size divisible by `65520`**; `τ(n) ≤ σ₁₁(n)` | `int_identity`, `modEq_691_of_eq`, `modEq_65520_of_eq`, `representationNumber_eq_of_lattice`, `ramanujanTau_modEq_of_lattice`, `representationNumber_modEq_of_lattice`, `leech_shell_mul_691`, `ramanujanTau_modEq_of_leech`, `dvd_representationNumber_leech`, `ramanujanTau_le_sigma` | `tau-track/TauTrack/S47/LatticeCongruence.lean` | `[Lean]` |
 | **The landscape**: `η` as the exponential of the `σ₁` series; `E₄² = E₈`, `E₄³ − E₆² = 1728Δ`, Ramanujan's convolution formula; the fifteen congruences of `S47-SOURCES.md` item 7 and Wilton's mod-23 rule; partitions; Eisenstein shapes; the Dirichlet ring; `B₁₂` and C2's six moduli; 11a1 (`a_p ≡ 1 + p mod 5`, point counts); rank-24 thetas; **`η(z)^a η(Nz)^a ≡ Δ mod N`** for `N = 2, 3, 5, 7, 11, 23` | asserts (a1)–(d) | `scripts/numerics/landscape_tau.py` | `[script]`, `n ≤ 600` |
 | **A `K`-linear map of `K`-trace zero kills the `K`-determinant** (`d/dt det((1 + tR)A)|₀ = tr R·det A`); the family `PJ₀P⁻¹` of signature `(p, q)`: complex structures, `K`-trace `i(p − q)`, in `su(H)` iff `p = q`; `det_K(cos θ + sin θ·J) = e^{iθ(p−q)}`; **the Weil classes `Re ω`, `Im ω` are fixed by the Deligne circle of every member iff `p = q`** | `det_one_add_smul_eq_eval`, `hasDerivAt_det_one_add_smul_mul`, `hasDerivAt_det_of_trace_eq_zero`, `sigEigen`, `J0`, `J0_mul_J0`, `trace_J0`, `Jfam`, `Jfam_mul_Jfam`, `trace_Jfam`, `trace_Jfam_eq_zero_iff`, `circleMat`, `exp_mul_I_ofReal`, `exp_neg_mul_I_ofReal`, `det_circleMat_J0`, `det_circleMat_Jfam`, `det_circleMat_Jfam_eq_exp`, `det_circle_eq_one_iff`, `weilForm`, `weilForm_mulVec`, `Jreal`, `Jreal_Jreal`, `deligneCircle_Jreal`, `weilForm_circle_iff`, `weilClasses_circle_iff` | `tau-track/TauTrack/S47/WeilFamily.lean` | `[Lean]` |
@@ -129,6 +130,26 @@ have to supply.
       are fixed by the circle of every member iff `p = q` (stage 5(b), `weilClasses_circle_iff`). The algebraic side is
       what the framework does not have: a relative cycle over the family, i.e. the variational Hodge conjecture for
       this family.
+
+- **L4. Degenerations: invariance, not yet the limit** (stage 6).
+  - *What we express.* For any nilpotent `N` with `N² = 0` (the monodromy logarithm of a one-parameter degeneration),
+    the class of a subtorus is fixed by `T = 1 + N` iff `N` preserves it (`map_ιMulti_eq_iff`), in every dimension.
+    Also the weight filtration `W₀ ⊆ W₁` with `N : Gr₂ ≅ Gr₀` (`range_le_ker`, `grEquiv`), and S46 6(a)'s pinches as
+    theorems.
+  - *Where it stops.*
+    - *Survival* into the limit needs two more things:
+      - the **limiting mixed Hodge structure** (Schmid's nilpotent orbit theorem `[source, S]`), with the monodromy
+        weight filtration on every `Λ^k` and the limit Hodge filtration;
+      - **Deligne's theorem of the fixed part** (invariant classes come from the total space, `[source, S]`).
+    - Neither is formalised. TauCeti has the target object, `MixedHodgeStructure` with its Deligne splitting
+      (`Geometry/Hodge/Mixed/`), but no monodromy weight filtration and no limit.
+    - So "weight 2", the second half of survival, is `[script]` only (`pinch_four_curves.py`).
+    - Only linear cycles are tracked. A non-linear cycle (a curve that is not a subtorus) has no Plücker class here, so
+      its specialisation is invisible (L1).
+  - *What a new construction must supply.*
+    - The monodromy weight filtration of `N` on `Λ^k V`, built from the `W` above (`W_k = ∑_{i+j≤k} W_i ∧ W_j`).
+    - The limit `F_∞ = lim exp(−τN)F_τ` as an element of TauCeti's `MixedHodgeStructure`.
+    - A Lean statement of the fixed-part theorem as a named input, as was done for Appell–Humbert in stage 4.
 
 ## Leads
 
@@ -302,6 +323,69 @@ unchanged.
   So the four curves see only the genus-1 identity behind 691. The difference of two lattices first appears at genus 4,
   as `J`.
 - `Δ`'s zero at the node is S45's.
+
+## Stage 6: degenerations of cycles (26 Nov 2026)
+
+**Definitions.**
+- A **degeneration to the cusp** is a family of period matrices `Z + τB`, `B` symmetric and integral, with `Im τ → ∞` (S46
+  stage 6(a)).
+- Going once round (`τ ↦ τ + 1`) acts on `H₁` by the **monodromy** `T` (Picard–Lefschetz): `aⱼ ↦ aⱼ`,
+  `bⱼ ↦ bⱼ + ∑ₖ Bⱼₖaₖ`. Here `T = 1 + N` with `N² = 0`; `N` is the **monodromy logarithm**.
+- The **monodromy weight filtration** on weight one is `W₀ = Im N ⊆ W₁ = ker N ⊆ W₂ = H₁`. `N` maps `Gr₂ = H₁/W₁`
+  isomorphically onto `Gr₀ = W₀`.
+- `T` acts on classes through the exterior algebra, `Λ(T)(w₁ ∧ ⋯ ∧ w_k) = Tw₁ ∧ ⋯ ∧ Tw_k` (`ExteriorAlgebra.map`).
+- A class **survives** the degeneration (as a Hodge class of the limiting mixed Hodge structure) when it is
+  - monodromy invariant (Deligne's theorem of the fixed part, `[source, S]`), and
+  - of weight 2.
+
+  Stage 6 proves the first condition in Lean; the second stays `[script]`.
+
+**Result** `[Lean]`, `tau-track/TauTrack/S47/Degenerations.lean`:
+- `map_ιMulti_eq_iff`: **for independent `w₁, …, w_k` spanning `W`, the monodromy fixes `w₁ ∧ ⋯ ∧ w_k` iff
+  `N(W) ⊆ W`.** This holds in every dimension and for every `k`.
+  - `⇐` (`map_ιMulti_of_mapsTo`):
+    - `T` restricts to `W`, so `Λ(T)` multiplies the top class of `W` by `det(T|_W)`
+      (`alternatingMap_comp_eq_det_smul`);
+    - `det(1 + M) = 1` for `M² = 0` (`det_one_add_of_sq_eq_zero`: the characteristic polynomial of a nilpotent map is
+      `Xⁿ`).
+  - `⇒` (`mapsTo_of_map_ιMulti`), for any linear `N`:
+    - `Tw_j ∧ ω = Λ(T)(w_j ∧ ω) = 0`, so `Nw_j ∧ ω = 0`;
+    - a vector whose wedge with `ω` vanishes lies in `W` (`mem_span_of_ι_mul_ιMulti_eq_zero`). This uses Mathlib's
+      linear independence of wedges of independent vectors (`ιMulti_ne_zero_of_linearIndependent`).
+- `range_le_ker`, `grEquiv`, `one_add_mul_one_sub`: `W₀ ⊆ W₁`, `N : Gr₂ ≅ Gr₀`, and `T⁻¹ = 1 − N`.
+- **S46 stage 6(a) as theorems**, on `E_i × E_i` in S43's coordinates (`e₂` the vanishing cycle):
+  - `pinchA_blocks`, `pinchA_graphs`: under the pinch of the second factor (`N e₄ = e₂`), `E × 0 = e₁ ∧ e₃` and
+    `0 × E = e₂ ∧ e₄` are fixed; `Δ = (e₁ + e₂) ∧ (e₃ + e₄)` and `Γ_i = (e₁ + e₄) ∧ (e₃ − e₂)` are not.
+  - `pinchB_blocks_diag`, `pinchB_graph`: under the simultaneous pinch (`N e₃ = e₁`, `N e₄ = e₂`), the blocks and `Δ`
+    are fixed; `Γ_i` is not.
+  - `theta_fixed`: `θ = [E × 0] + [0 × E]` is fixed by both.
+- Axioms: `propext`, `Classical.choice`, `Quot.sound` only.
+
+**What it means.**
+- For linear cycles, "monodromy invariant" is a statement about subspaces: the subtorus must be carried into itself by
+  the vanishing-cycle map `N`.
+- The determinant does the rest. A unipotent map has determinant 1, so an `N`-stable subtorus is fixed on the nose, not
+  just up to scale.
+- This is the cycle-level form of S46's "Φ keeps the blocks and erases the cross terms".
+  - Each block is a subtorus that `N` preserves.
+  - A graph mixes the two factors. `N` sends it partly into the vanishing direction `e₂`, which is outside the graph.
+
+**Worked example.** Pinch A, `Δ`:
+- `W = span(e₁ + e₂, e₃ + e₄)`, and `N(e₃ + e₄) = e₂`.
+- If `e₂ = s(e₁ + e₂) + t(e₃ + e₄)`, then coordinate `e₁` gives `s = 0` and coordinate `e₃` gives `t = 0`. Coordinate
+  `e₂` then gives `1 = 0`. So `e₂ ∉ W`, and `Δ` is not fixed.
+- Concretely, `Λ(T)Δ = (e₁ + e₂) ∧ (e₃ + e₄ + e₂) = Δ + e₁ ∧ e₂` (S46's computation).
+- `0 × E`: `N e₂ = 0` and `N e₄ = e₂ ∈ W`, so the class is fixed. Indeed `e₂ ∧ (e₄ + e₂) = e₂ ∧ e₄`.
+
+**Physical reading** (an analogy, as in S46 6(a)). The vanishing cycle is a circle shrinking to zero length. A cycle
+that the shrinking direction maps into itself (a block) is unaffected. A cycle that winds partly along it (a graph)
+is sheared by going round, and does not come back to itself.
+
+**Motif and four curves.** The four curves split as two and two: the blocks survive every single pinch, and the graphs
+survive only a pinch adapted to them (S46's transported pinch, not formalised here). In the split's language, the
+pinch keeps the diagonal blocks and moves the cross terms. "Up to 3 / at 4" does not enter: the theorem holds in every
+dimension. The landscape (stage 1) enters through S45: `Δ`'s simple zero at the node is the same degeneration seen on
+the modular side, and stage 7(b) reads it on torsion.
 
 ## Stage 2: Hodge classes on a complex torus in every dimension (26 Nov 2026)
 

@@ -4051,3 +4051,22 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
    - mod 65520: `65520 ∣ (r − r₂t)·691` gives `65520 ∣ r − r₂t` (`IsCoprime.dvd_of_dvd_mul_right`).
 4. **Leech.** TauCeti's `representationNumber_leechLattice_two_mul` is the case `r₂ = 0`. Then `65520 ∣ r_Λ(2n)` by step 3,
    and `τ ≤ σ₁₁` by `omega` from `691·r = 65520(s − t)` with `r ≥ 0`.
+
+### S47 stage 6. The monodromy fixes a subtorus class iff `N` preserves the subtorus (`tau-track/TauTrack/S47/Degenerations.lean`, 26 Nov 2026)
+
+1. **Top-degree alternating maps scale by the determinant.** For `f : W [⋀^Fin k]→ₗ P`, `dim W = k`, test against every
+   linear functional `φ` (`Module.forall_dual_apply_eq_zero_iff`). `φ ∘ f` is scalar, so it equals `c·det_b`
+   (`AlternatingMap.eq_smul_basis_det`), and `det_b(g ∘ v) = det g · det_b v` (`Basis.det_comp`).
+2. **Unipotent determinant.** If `M² = 0` then `−M` is nilpotent, its characteristic polynomial is `Xⁿ`
+   (`IsNilpotent.charpoly_eq_X_pow_finrank`), and evaluating at 1 gives `det(1 + M) = 1` (`LinearMap.eval_charpoly`).
+3. **`⇐`.** If `w` is dependent, both sides are 0 (`AlternatingMap.map_linearDependent`). Otherwise, with
+   `b = Basis.span hw`, restrict `T = 1 + N` and `N` to `W` (`LinearMap.restrict`). Write `ιMulti ∘ T ∘ w` as
+   `f(T|_W ∘ b)` with `f = ιMulti ∘ W.subtype`, and apply steps 1 and 2.
+4. **Non-vanishing.** Mathlib's `ιMulti_family_linearIndependent_field` at the family member indexed by the identity
+   embedding (`ofFinEmbEquiv`, `Equiv.symm_apply_apply`) gives `ιMulti w ≠ 0` for independent `w`. Then
+   `v ∧ ιMulti w = 0` forces `v ∈ span w`: otherwise `Fin.cons v w` is independent (`LinearIndependent.finCons`), and
+   `ιMulti_succ_apply` gives a contradiction.
+5. **`⇒`.** `w_j ∧ ιMulti w = 0` (a repeated vector, `map_eq_zero_of_eq`). Apply `Λ(T)` (`map_mul`, `map_apply_ι`, the
+   hypothesis), expand `Tw_j = w_j + Nw_j`, and conclude by step 4.
+6. **Instances.** Membership through `Fin.forall_fin_two` and `subset_span`. Non-membership through
+   `mem_span_range_iff_exists_fun`: two coordinates force both coefficients to 0, and a third gives `1 = 0`.
