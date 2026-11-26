@@ -86,6 +86,17 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S48 stage 6(c): two actions of `ℚ(i)` on `E_i⁴` (26 Nov 2026, `scripts/numerics/markman_ei4.py`)
+
+Standard library (imports `weil_classes.py`, `shioda_inose.py`), exact, under a second, asserting. Record:
+`docs/S48-PROGRESS.md`, stage 6(c).
+- `M = (i, i, −i, −i)` and the swap `N`: squares `−1`, commute with `J`, preserve the form; `Nc = cM`, `c*E = 2E`,
+  `det c = 16`.
+- `w_N = Ω²/2`, `Ω = B − A + iπ`; `Λ⁴(c)w_M = 4w_N`; `Λ²(c)θ = 2θ`.
+- `⟨θ², Re w_N, Im w_N⟩` = the `SU(H_N)`-invariants in `Λ⁴` (dimension 3) = `Λ⁴(c)⟨θ², Re w_M, Im w_M⟩`.
+- Products of axis curves and diagonals span 20 dimensions; they contain `Re w_N`, `Im w_N`; with `Re w_M`,
+  `Im w_M` the rank is 22.
+
 ## S48 stage 6(a): Markman's spinor square (26 Nov 2026, `scripts/numerics/markman_spinors.py`)
 
 Standard library, exact, 2 seconds, asserting. Record: `docs/S48-PROGRESS.md`, stage 6(a). `n = 1, 2, 3`;
