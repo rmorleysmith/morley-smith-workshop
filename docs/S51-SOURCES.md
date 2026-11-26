@@ -64,9 +64,10 @@ are summarised, not copied.
   The probe's numbers (`rank_ladder_probe.py`) agree with these. `Ω` is the full real period (at 5077 it equals
   Buhler–Gross–Zagier's `∫_{E(ℝ)}|ω|`). The global root numbers `+1, −1, +1, −1` are `[hand]` from the local ones
   (only the page of 11.a showed `ε = 1`; the others did not load). Our generators span LMFDB's lattices: at 389,
-  `(−1, 1) = (1, 0) − (0, 0)`; at 5077, by Buhler–Gross–Zagier's Table 1, the change of basis has determinant 1
-  from `(0, 2), (1, 0), (2, 0)` to theirs, so **the index-2 triple `(−3, 0), (−2, 3), (−1, 3)` of the probe is
-  ours alone**, not a published basis.
+  `(−1, 1) = (1, 0) − (0, 0)` `[hand]`; at 5077, with `P₀ = (0, 2)`, `P₁ = (1, 0)`, `P₂ = (2, 0)`, Buhler–Gross–Zagier's
+  Table 1 gives `(−3, 0) = −P₁ − P₂`, `(−1, 3) = −P₀ − P₂` and `(0, 2) = P₀`, a change of basis of determinant 1.
+  So the probe's basis `(−3, 0), (−1, 3), (0, 2)` has index 1 by the published table, as the probe's regulator
+  says.
 - **The height** `[P]` (Cremona §3.4): `h(P) = log max{|a|, c²}` for `x = a/c²`, and `ĥ = lim 4^{−n}·h(2ⁿP)`. Of
   the two normalisations in use this is the one appropriate for BSD; Silverman's 1988 paper uses half of it.
   Silverman's algorithm `[S]` (through Cremona; the paper was not reached): `ĥ = ĥ_∞ + 2·log c + Σ_{p∣Δ, p∤c} ĥ_p`,
