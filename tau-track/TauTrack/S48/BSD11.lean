@@ -6,6 +6,7 @@ public import TauCeti.NumberTheory.ModularForms.LFunction.Basic
 public import TauTrack.ElevenFunctionalEquation.CentralValue
 public import TauTrack.LevelEleven.Basic
 public import TauTrack.S48.Torsion11
+public import TauTrack.S48.Tamagawa11
 import Mathlib.Tactic
 
 /-!
@@ -21,7 +22,7 @@ for this curve from five inputs, each a named field of `BSDInputs11`:
   `2πi·f(z)dz` (the Manin constant is 1);
 * `rank`: `E(ℚ)` has rank 0;
 * `sha`: the Shafarevich–Tate group is trivial;
-* `tamagawa`: the product of the Tamagawa numbers is 5.
+* `tamagawaAtEleven`: the Tamagawa number at 11 is 5 (the others are 1: `tamagawaProduct_curve11a2`, stage 12(c)).
 
 The torsion subgroup has order 5 by `card_torsion_curve11a2` (stage 12(b)); it was a sixth input in stage 12(a).
 
@@ -119,8 +120,8 @@ structure BSDInputs11 : Prop where
   rank : Module.finrank ℤ E11Q.toAffine.Point = 0
   /-- **The Shafarevich–Tate group is trivial.** -/
   sha : Nat.card E11Q.sha = 1
-  /-- **The product of the Tamagawa numbers is 5** (`c₁₁ = 5`, and `c_p = 1` elsewhere). -/
-  tamagawa : E11Q.tamagawaProduct (R := ℤ) = 5
+  /-- **The Tamagawa number at 11 is 5.** The others are 1 (`tamagawaProduct_curve11a2`). -/
+  tamagawaAtEleven : E11Q.tamagawaNumberAt primeEleven = 5
 
 /-- Under modularity, **every continuation of `L(E, s)` agrees with `L(f, s)` on its domain.** -/
 theorem isContinuation_eqOn (h : BSDInputs11) {F : ℂ → ℂ} {U : Set ℂ}
@@ -145,7 +146,7 @@ theorem bsdQuotient_eq (h : BSDInputs11) [Finite E11Q.sha] : (E11Q.bsdQuotient :
     have hle := Submodule.finrank_quotient_le (Submodule.torsion ℤ E11Q.toAffine.Point)
     rw [h.rank] at hle
     exact Nat.le_zero.1 hle
-  rw [bsdQuotient_def, hreg, h.sha, h.tamagawa, card_torsion_curve11a2]
+  rw [bsdQuotient_def, hreg, h.sha, tamagawaProduct_curve11a2, h.tamagawaAtEleven, card_torsion_curve11a2]
   push_cast
   rw [h.maninConstant]
   ring

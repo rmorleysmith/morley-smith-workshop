@@ -10,6 +10,8 @@ B. The five rational torsion points O, P = (5, 5), 2P = (16, -61), 3P = (16, 60)
    (chord and tangent in exact rationals; 5P = O), and reduce modulo 3 to the five points of E(F_3), bijectively.
 C. #E(F_p) is divisible by 5 for p = 2, 3, 5, 7, 13, 17, 19, 23 (the point of order 5 reduces injectively), and
    p + 1 - #E(F_p) is the coefficient a_p of the eta product.
+D. (stage 12(c)) Delta = -11^5 and c4 = 496 from the b-invariants; Delta is a unit at p = 2, ..., 23 other than 11,
+   c4 is a unit at 11, and 5^2 = 14 (mod 11): the numbers behind c_p = 1 for p != 11 and the split type I_5 at 11.
 """
 from fractions import Fraction as Fr
 
@@ -63,7 +65,17 @@ for p in (2, 3, 5, 7, 13, 17, 19, 23):
     assert n % 5 == 0 and p + 1 - n == a[p], (p, n)
     counts.append(n)
 assert counts == [5, 5, 5, 10, 10, 20, 20, 25]
+# --- D: the invariants behind the Tamagawa numbers (stage 12(c))
+a1, a2, a3, a4, a6 = 0, -1, 1, -10, -20
+b2, b4, b6 = a1 * a1 + 4 * a2, 2 * a4 + a1 * a3, a3 * a3 + 4 * a6
+b8 = a1 * a1 * a6 + 4 * a2 * a6 - a1 * a3 * a4 + a2 * a3 * a3 - a4 * a4
+disc = -b2 * b2 * b8 - 8 * b4 ** 3 - 27 * b6 * b6 + 9 * b2 * b4 * b6
+c4 = b2 * b2 - 24 * b4
+assert disc == -11 ** 5 == -161051 and c4 == 496 == 2 ** 4 * 31
+assert all(disc % p != 0 for p in (2, 3, 5, 7, 13, 17, 19, 23)) and c4 % 11 != 0
+assert (5 * 5 - 14) % 11 == 0                                   # the tangent quadratic T^2 - 14 splits modulo 11
 print("A. E(F_3) = {O, (1,0), (1,2), (2,0), (2,2)}: 5 points, a_3 = -1")
 print("B. O, (5,5), (16,-61), (16,60), (5,-6) reduce mod 3 to the five points of E(F_3)")
 print("C. #E(F_p) = 5, 5, 5, 10, 10, 20, 20, 25 for p = 2, 3, 5, 7, 13, 17, 19, 23: divisible by 5; a_p matches")
+print("D. Delta = -11^5, c4 = 496 (a unit at 11), 5^2 = 14 mod 11: good reduction away from 11, split I_5 at 11")
 print("\nall assertions passed")

@@ -95,6 +95,8 @@ is `[Lean]` (`Torsion11.lean`); the script records the numbers.
   rationals; reductions modulo 3: `(2, 2), (1, 2), (1, 0), (2, 0)`, a bijection onto `E(𝔽₃)`.
 - `#E(𝔽_p) = 5, 5, 5, 10, 10, 20, 20, 25` for `p = 2, 3, 5, 7, 13, 17, 19, 23`; `p + 1 − #E(𝔽_p)` equals the
   coefficient `a_p` of `η(z)²η(11z)²`.
+- (Stage 12(c), block D.) `Δ = −11⁵ = −161051` and `c₄ = 496 = 2⁴·31` from the `b`-invariants; `Δ` is prime to
+  `2, 3, 5, 7, 13, 17, 19, 23`; `c₄` is prime to 11; `5² ≡ 14 (mod 11)`.
 
 ## S48 stage 10: `X₀(23)` inside its Jacobian (26 Nov 2026, `scripts/numerics/x0_23_exact.py`)
 

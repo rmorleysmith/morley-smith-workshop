@@ -4434,3 +4434,14 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
    number over `ZMod 3` (TauCeti), which is 5.
 4. **The point.** `(5, 5)` has additive order 5 (S35), so it lies in the torsion subgroup and 5 divides its order.
 5. Two natural numbers that divide each other are equal.
+
+### S48 stage 12(c). The Tamagawa product of 11a1 is `c₁₁` (`tau-track/TauTrack/S48/Tamagawa11.lean`, 26 Nov 2026)
+
+1. **Integrality.** An integer `n` maps into the integers of `ℚ_v` (Mathlib's `coe_mem_adicCompletionIntegers`); the
+   five coefficients `0, −1, 1, −10, −20` are integers, so the equation over `ℚ_v` is integral
+   (`isIntegral_of_exists_lift`).
+2. **The discriminant.** `Δ = −11⁵`. Its `v`-adic valuation is 1 iff `−11⁵ ∉ v`, and `v` is prime, so iff `11 ∉ v`.
+3. **Good reduction.** TauCeti: an element of the integers of `ℚ_v` coming from `x ∈ ℚ` is a unit iff `v(x) = 1`; so
+   the discriminant of the integral model is a unit, the reduction is good, and `c_v = 1`.
+4. **The prime.** If `11 ∈ v` then `(11) ⊆ v`; `(11)` is maximal, so `v = (11)`.
+5. **The product.** TauCeti: a finite set containing every `v` with `c_v ≠ 1` computes the product; take `{(11)}`.
