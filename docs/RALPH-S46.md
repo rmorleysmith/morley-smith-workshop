@@ -11,7 +11,10 @@ stages 5 and 8, `docs/DICTIONARY.md` §5 and §7, ROADMAP rows S5, S6, S18, S43�
 Status: **on the roadmap as S46** (owner's request of 25 Nov 2026, late: Φ as a cone over the tower of degrees,
 towards a categorical description; widened 26 Nov 2026: "this should be the one which ties everything together in a
 nice package … I'm certain the siegel phi operator is key. Let's continue heading in the direction of Hodge's
-conjecture, can we weave in the siegel phi operator here?").
+conjecture, can we weave in the siegel phi operator here?"). Launched 26 Nov 2026: "Start the loop, proceed
+ambitiously". So attempt the Lean wherever it is reachable rather than stopping at statements (the general Φ, the
+cusp-form theorem for `J`, the reflection lines, the minimal class), and still park a lemma that resists two
+iterations.
 
 ## Idea in one paragraph
 A principally polarised abelian variety of dimension `g` is a point `Z` of the Siegel upper half-space `ℍ_g`
@@ -111,7 +114,9 @@ Lean, places the minimal class and the four curves on that picture, and writes t
    (`[hand]` from the sources; check). "Up to 3 / at 4" again: every ppav of dimension `≤ 3` is a Jacobian or a
    product `[source]`, so `γ_θ` is effective there, matching `ΦJ⁽⁴⁾ = J⁽³⁾ = 0`; at 4, `J` switches on and `γ_θ`
    can stop being algebraic.
-6. **What a pinch does to the four curves** (script, exact linear algebra; statements). Limiting mixed Hodge
+6. **The cusp.** Two sub-stages.
+
+   6(a) **What a pinch does to the four curves** (script, exact linear algebra; statements). Limiting mixed Hodge
    structures on `H²(E × E′)` for three degenerations: (a) one factor pinched, `diag(τ, it)` (Φ); (b) both pinched
    together, `diag(it, it)`; (c) the coupled family `(it z; z it)`. Compute the monodromy (Picard–Lefschetz
    transvections), the weight filtration of `N = log T`, and which of `[E×0]`, `[0×E]`, `[Δ]`, `[Γ]` are invariant
@@ -119,6 +124,37 @@ Lean, places the minimal class and the four curves on that picture, and writes t
    weights 1 and 3, since `Hom(A, 𝔾_m) = 0`); in (b) `Δ` survives (`Hom(𝔾_m, 𝔾_m) = ℤ`). State the theorem of the
    fixed part and Cattani–Deligne–Kaplan as the general setting `[source]`. Relate to the split: Φ erases exactly
    the cross terms that theta does not see.
+
+   6(b) **From the cusp: critical points at the boundary and the geodesics to the others** (the owner's approach,
+   26 Nov 2026: "analysing the cusps should be sufficient … any critical point on the cusp, we can calculate the
+   geodesics to other points"; Lean + script). Definitions first: gradient flow line, Morse–Smale complex,
+   Witten's complex (Witten, *Supersymmetry and Morse theory*, 1982: critical points and the flow lines between them
+   compute the cohomology; this is where supersymmetry enters, `[source]`).
+   - **The reflection lines are flow lines of every invariant function** (`[hand]`, then Lean). The sides of the
+     fundamental domain, `x = 0` (from i to the cusp), `x = −1/2` (from ρ to the cusp) and the arc `|τ| = 1` (from i to ρ),
+     are the fixed sets of the reflections `τ ↦ −τ̄`, `τ ↦ −1 − τ̄`, `τ ↦ 1/τ̄`, which normalise `SL(2, ℤ)`. If `F` is
+     invariant under a reflection `R`, the derivative of `F` at a fixed point of `R` vanishes on the `(−1)`-eigenvector
+     of `dR`, so the gradient is tangent to the fixed line; the fixed lines are geodesics. Lean: generalise
+     `fderiv_eq_zero_of_comp_eq` (`Systole/Epstein.lean`) to a real-linear derivative (`L ∘ dR = L` kills the image of
+     `dR − 1`), prove `E*(−τ̄, s) = E*(τ, s)` and the two other reflections, and conclude that the normal derivative of
+     `E*(·, s)` vanishes on the three lines. So the geodesics from the cusp to i and ρ, and from i to ρ, are gradient
+     lines of the systole, of `E*` for every `s > 1`, and of `det′Δ` at once.
+   - **The cusp as a critical point** (statements + script). On `M̄₁` the systole extends by 0 at the cusp
+     (`sys = 2π/log(1/|q|)`, S45 `[Lean]`), its minimum; `det′Δ = (y⁶|Δ|)^{1/6} → 0` there; the coarse count
+     (maximum ρ, minimum the cusp) is `χ(ℙ¹) = 2`, and i, a saddle upstairs, is regular on the coarse curve (S45 stage 4).
+     Script: integrate the gradient flow of `det′Δ` and of `E*(·, 2)` from random starts; every flow line ends at ρ or
+     the cusp; the separatrices are the three reflection lines; record the Morse–Smale complex.
+   - **What the cusp determines** (statements, graded). Forms: everything (the q-expansion principle,
+     `Siegel/FourierUnique.lean`, `[Lean]`). Hodge structures near the cusp: the nilpotent orbit of the limiting mixed
+     Hodge structure, up to exponentially small error (Schmid 1973, `[source]`); in genus 1 the period map is its own
+     nilpotent orbit. Cycles: not by themselves; the cusp can show an obstruction (stage 7(a)) but not algebraicity.
+   - **Genus 2 and the split as a reflection locus** (`[hand]`, script; Lean if reachable). `Z ↦ DZD`,
+     `D = diag(1, −1)`, is in `Sp(4, ℤ)` (as `(D, 0; 0, D)`) and fixes exactly the block-diagonal matrices: the product
+     locus is the fixed set of `Z₁₂ ↦ −Z₁₂`, totally geodesic, so the gradient of every `Sp(4, ℤ)`-invariant function is
+     tangent to it. The four-curve point `diag(i, i)` is fixed by more (the stabiliser of `E_i × E_i`), so it is a forced
+     critical point of every invariant function in the sense of S45 stage 8. Higher genus: Chen's smoothed systole has
+     its critical points on boundary strata by the product rule (S45 stage 0(b), `[source, S]`); place Φ's stratum
+     among them.
 7. **What the boundary proves** (statements + scripts; 7(b) is an investigation and may end open).
    - 7(a) **The obstruction at 4.** Engel–de Gaay Fortman–Schreieder find the failure of the integral Hodge
      conjecture by degenerating a very general ppav to the boundary of `A_g` (multivariable Mumford degenerations),
@@ -199,7 +235,7 @@ in one line how it relates to the four curves (`[E×0] + [0×E]` the minimal cla
   read statements, copy no code.
 
 ## Done
-When stages 0–6 are verified, stage 7 is done or recorded as open, and stages 8–9 are done, update row S46 in
+When stages 0–6 (6(a) and 6(b)) are verified, stage 7 is done or recorded as open, and stages 8–9 are done, update row S46 in
 `docs/ROADMAP.md` (summary and a pointer to `docs/S46-PROGRESS.md` and `docs/S46-PACKAGE.md`; replace "proposed"),
 commit, and begin your final message with exactly:
 <promise>S46 PACKAGE COMPLETE</promise>
