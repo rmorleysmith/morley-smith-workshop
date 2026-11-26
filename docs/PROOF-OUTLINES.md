@@ -4227,3 +4227,22 @@ link from `P_D` to the twist point `[S48 stage 1, open problems]`; (HU) `[S48 st
    structure; the Hodge classes form a subalgebra over `ℝ`, so `e_d = γ^d/d!` is Hodge.
 
 Not proved: Poincaré's formula and that `γ` is the class of a curve `[S48 stage 2, named input]`.
+
+### S48 stage 3(b). The exterior algebra as a spinor module (`tau-track/TauTrack/S48/SpinorModule.lean`, 26 Nov 2026)
+
+TauCeti's `spinAction` (`RepresentationTheory/Spin/Polarization/`) is the general theory; this is the split case
+written on `ExteriorAlgebra R M` itself.
+1. **Generators.** `c(d, v) = (v ∧ ·) + (d ⌟ ·)`, linear in `(d, v)`; the contraction is Mathlib's
+   `CliffordAlgebra.contractLeft` for the zero form.
+2. **The Clifford relation.** `c(p)(c(p)x) = v ∧ v ∧ x + v ∧ (d ⌟ x) + d ⌟ (v ∧ x) + d ⌟ d ⌟ x`. The first and last
+   terms vanish (`ι_sq_zero`, `contractLeft_contractLeft`), and `d ⌟ (v ∧ x) = d(v)x − v ∧ (d ⌟ x)`
+   (`contractLeft_ι_mul`). What is left is `d(v)x`.
+3. **The module.** `CliffordAlgebra.lift` on 1 and 2.
+4. **The anticommutator.** Polarise 2 at `p + q`.
+5. **Annihilators.** Apply 2 and 4 to a spinor killed by `c(p)` (and `c(q)`).
+6. **The vacuum.** `c(d, v)1 = v` (`contractLeft_one`), and `ι` is injective.
+7. **`1 + a ∧ b`.** With `v = d(b)a − d(a)b`: `v ∧ (1 + a ∧ b) = v` (as `a ∧ a ∧ b = b ∧ a ∧ b = 0`), and
+   `d ⌟ (a ∧ b) = d(a)b − d(b)a = −v`.
+
+Not proved: maximality of the annihilators, the general `exp(B)`, the half-spin splitting on this model, the
+comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on the roadmap]`.

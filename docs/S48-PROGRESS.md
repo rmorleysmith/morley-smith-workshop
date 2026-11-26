@@ -25,7 +25,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 0(b) | Sources graded in `docs/S48-SOURCES.md` (Markman's two papers; van Geemen, Schoen, Milne; Zagier, Gross–Kohnen–Zagier; LMFDB); the plan regraded (17 items; two corrections: the range of `d` in the secant sheaf, and Schoen's method) | done 26 Nov 2026 | see git log |
 | 1 | A1: Heegner points on 11a1 as theorems. (a): **four points, exactly** (`D = −7, −8, −19, −43`): on the curve; trace `(16, −61)` every time; minus parts as rational points `(36, 484)`, `(−28, 968)`, `(1065/4, 33517/8)`, `(769209/16, 675794317/64)` on the twists `W_D`; a two-prime certificate of infinite order for each; reduction to the node at 11 (`scripts/numerics/heegner_twists_11a.py`). (b): Lean: **the four points lie on `E`** over every commutative ring with the square root; `heegnerTwist D` is TauCeti's quadratic twist and equals `W_D`; **the twist map on points**; the minus parts on `E`; **the four rational points on the twists** (`S48/HeegnerPoints.lean`). (c): Lean: **the four rational points have infinite order** (two-prime certificates, checked in the kernel), and **the four twists have positive rank** (`S48/HeegnerInfiniteOrder.lean`); the links (HU) and `Q_D = P_D − c(P_D)` stay `[script]` | done 26 Nov 2026 | see git log |
 | 2 | B1: **the Abel–Jacobi curve class `γ = Σ a_k ∧ b_k` is Hodge on `ℂ^g/(ℤ^g + Zℤ^g)` for every `Z ∈ ℍ_g`**, and so is every divided power `γ^d/d!`; `Λ(A)` sends the bivector of `S` to that of `ASAᵀ`; Poincaré's formula as a named input (`S48/AbelJacobiClass.lean`); off the product locus the single axis classes are not Hodge (`scripts/numerics/curve_class_hodge.py`) | done 26 Nov 2026 | see git log |
-| 3 | D2, D1. (a): **the secant condition as arithmetic in `ℚ[Θ]`**: for `n = 3`, `ch(I(kΘ)) ∈ ⟨α, β⟩` iff `k = 1`, `m = d + 1` (Markman's sheaf); `ch = α + β`; the line through `ch(F^∨)` and `ch(F)` meets `t ↦ exp(tΘ)` only at `t² = −d`; for `n = 2`, the ideal sheaf of `d` points has `ch = α`; for genus `≥ 4` curve-ideal sheaves are never secant (`scripts/numerics/secant_sheaf.py`). (b): Lean, `Λ*H¹` as a Clifford module | 3(a) done 26 Nov 2026; (b) next | see git log |
+| 3 | D2, D1. (a): **the secant condition as arithmetic in `ℚ[Θ]`**: for `n = 3`, `ch(I(kΘ)) ∈ ⟨α, β⟩` iff `k = 1`, `m = d + 1` (Markman's sheaf); `ch = α + β`; the line through `ch(F^∨)` and `ch(F)` meets `t ↦ exp(tΘ)` only at `t² = −d`; for `n = 2`, the ideal sheaf of `d` points has `ch = α`; for genus `≥ 4` curve-ideal sheaves are never secant (`scripts/numerics/secant_sheaf.py`). (b): Lean: **`ΛM` as a module over the Clifford algebra of `M* × M`** (wedge and contraction), written directly on `ExteriorAlgebra R M` (TauCeti has the general theory, `spinAction`); the anticommutator is Markman's pairing; **annihilators of spinors are isotropic**; **the spinor `1` is annihilated exactly by `M* × 0`, and `1 + a ∧ b` by the graph `{(d, d(b)a − d(a)b)}`** (`S48/SpinorModule.lean`) | done 26 Nov 2026 | see git log |
 | 4 | A3: Hecke correspondences on `E_i × E_i` | | |
 | 5 | C1: points as extensions | | |
 | 6 | D3: Markman at `n = 1, 2` in our coordinates | | |
@@ -48,7 +48,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 4 | Hecke correspondences on `E_i × E_i` | `[hand]` | `[Lean]` | 4 | |
 | 5 | `η(z)²η(11z)² ≡ Δ (mod 11)` | `[script]` | `[Lean]` | 7 | |
 | 6 | Points as extensions | `[memory]` | `[Lean]` | 5 | |
-| 7 | The Clifford module; Markman at `n = 1` | `[memory]` | `[Lean]` | 3(b), 6 | |
+| 7 | The Clifford module; Markman at `n = 1` | the module and the first pure spinors: `[Lean]` (stage 3(b)); Markman at `n = 1`: `[hand]` | `[Lean]` | 3(b), 6 | 3(b) done; stage 6 next for the rest |
 | 8 | `θ^c/c!` primitive; S43's gap 64 | `[script]` | `[Lean]` | 11 | |
 | 9 | Gross–Zagier, Gross–Kohnen–Zagier numerically | new | `[script]` | 8 | |
 | 10 | BSD for 11a1, conditional | pieces `[Lean]` | `[Lean]`, conditional | 12 | |
@@ -59,6 +59,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **The spinor module on `ΛM`**: `c(d, v)x = v ∧ x + d ⌟ x`; **`c(p)² = d(v)`** (the hyperbolic form `dualProd`); the algebra map `CliffordAlgebra(dualProd R M) → End(ΛM)`; **`c(p)c(q) + c(q)c(p) = p₁(q₂) + q₁(p₂)`**; if `c(p)s = 0` then `Q(p)·s = 0`; **if `c(p)s = c(q)s = 0` then the pairing of `p, q` kills `s`** (annihilators are isotropic); `c(p)1 = p₂`, so **`1` is annihilated exactly by `M* × 0`**; the graph `{(d, d(b)a − d(a)b)}` is isotropic and **annihilates `1 + a ∧ b`** | `spinorGen`, `spinorGen_apply`, `spinorGen_sq`, `spinorRep`, `spinorRep_ι`, `spinorGen_anticomm`, `smul_eq_zero_of_spinorGen_eq_zero`, `polar_smul_eq_zero_of_spinorGen_eq_zero`, `spinorGen_one`, `spinorGen_one_eq_zero_iff`, `dualProd_graph_wedge`, `spinorGen_one_add_wedge` | `tau-track/TauTrack/S48/SpinorModule.lean` | `[Lean]`, over any commutative ring |
 | **Secant sheaves in `ℚ[Θ]`**: `n = 3`: `ch(I(kΘ)) = (1, k, (k² − m)/2, k³/6 − km/2 + m/3)`, `χ(I(Θ)) = 1 − m` two ways; **secant iff `k = 1`, `m = d + 1`** (`d ≤ 60`, `\|k\| ≤ 30`, `m ≤ 1200`); `d = 1`: `cos Θ + sin Θ`; `d = 4`: `cos 2Θ + ½ sin 2Θ`; `ch(F^∨) = α − β`; the secant line meets `t ↦ exp(tΘ)` only at `t² = −d`; **`n = 2`: `m` points twisted by `kΘ` are secant iff `m = k² + d`; the ideal sheaf of `d` points has `ch = α`**; `n = 1`: everything is secant; genus 4–8: never, for curve-ideal sheaves | `run` (asserts A–F) | `scripts/numerics/secant_sheaf.py` | `[script]`, exact (inputs `[hand]`) |
 | **The Abel–Jacobi curve class on every ppav**: the bivector `bivec S = Σ e_i ∧ Se_i`; **`Λ(A)(bivec S) = bivec(ASAᵀ)`**; `bivec J = 2γ`; if `M² = −1` and `MᵀJM = J` then `A = cos θ + sin θ·M` has `AJAᵀ = J`; **`γ` is fixed by the Deligne circle of every such `M`**; `siegelJ Z` (the complex structure of `ℂⁿ/(ℤⁿ + Zℤⁿ)`); **`γ ∈ Hodge` for every `Z ∈ ℍ_n`**; **every divided power `e_d(ν) = γ^d/d!` is Hodge for every `Z`**; `PoincareFormula` (named input) and the integral span of the `γ^d/d!` inside `Alg ∩ Hodge` | `bivec`, `mulVec_single_one_eq_sum`, `map_bivec`, `curveClass`, `J_mulVec_inl`, `J_mulVec_inr`, `bivec_J`, `circle_mul_J_mul_transpose`, `deligneCircle_mulVecLin`, `curveClass_mem_hodge`, `siegelJ`, `curveClass_mem_siegel`, `curveClass_eq_sum_axisClass`, `esymmClass_mem_siegel`, `PoincareFormula`, `poincare_span_le` | `tau-track/TauTrack/S48/AbelJacobiClass.lean` | `[Lean]` |
 | **The curve class off the product locus**: at `Z = [[i, 1/2], [1/2, i]]`, `J² = −1`, `J` symplectic; `J_*(a₁ ∧ b₁) = (a₁ ∧ b₂ − a₂ ∧ b₁)/2 ≠ 0`, `J_*(γ) = 0`; at `Z = diag(i, i)` each axis class is killed; `g = 1`: `det J = 1`, `tr J = 0` | `run` (asserts A–E) | `scripts/numerics/curve_class_hodge.py` | `[script]`, exact |
@@ -137,6 +138,14 @@ and why, what works nearby, what is missing, what to read.
   map over one special point (the canonical class), split by a cover. Heegner points are images of special points
   under an Abel–Jacobi map. Both are "special point plus Abel–Jacobi"; in Schoen's case the cycle is the fibre, in
   Heegner's it is the image. Whether the parallel goes further is open to us.
+
+- **`exp(γ)` is a pure spinor whose pieces are the divided powers** (stage 3(b)) `[speculation]`, the algebra `[hand]`.
+  - In homology, `exp(γ) = ∏_k (1 + ν_k) = Σ_d e_d(ν) = Σ_d γ^d/d!`, since the `ν_k` commute and square to zero. Each
+    factor `1 + ν_k = 1 + a_k ∧ b_k` is a pure spinor (`spinorGen_one_add_wedge`).
+  - So the classes of S47's integral wall and of stage 2 (`γ^d/d!`, Hodge for every `Z`) are the graded pieces of one
+    pure spinor, and Markman's `exp(±√−d·Θ)` are the same object with a parameter: `exp(tγ) = Σ t^d e_d`.
+  - His secant plane is then `⟨Σ(−d)^j e_{2j}, Σ(−d)^j e_{2j+1}⟩` in our notation. Stage 6 should prove the
+    annihilator of `exp(tγ)` and use it.
 
 ## Stage 0(a): library scan (26 Nov 2026)
 
@@ -503,3 +512,66 @@ a vanishing `L`-value; the `L`-value side is stage 8.
 - *Four curves.* `n = 1` is the case of the four curves: nothing to select, every sheaf is secant.
 - *The landscape.* `cos Θ + sin Θ` at `d = 1` has the shape of the Deligne circle `cos θ + sin θ·J`; both are real and
   imaginary parts of an exponential. A formal resemblance only.
+
+## Stage 3(b): the exterior algebra as a spinor module (26 Nov 2026)
+
+**Search first.** TauCeti already has the general theory, found by the scan for this stage:
+`RepresentationTheory/Spin/Polarization/CliffordAction.lean` (`spinAction`: the exterior algebra of one isotropic
+summand of any polarised quadratic space is a module over the Clifford algebra; wedge, contraction, parity),
+`Polarization/Hyperbolic.lean` (the split case `M* × M` with Mathlib's `QuadraticForm.dualProd`),
+`HalfSpin/Basic.lean`, `Representation.lean` (surjectivity onto `End`), `Irreducible.lean`. Its spinor module is the
+exterior algebra of a submodule copy of `M`. Not found there or in Mathlib: pure spinors, annihilators of spinors, the
+spinor variety. So this stage does not rebuild the theory; it writes the same action directly on
+`ExteriorAlgebra R M` (which explicit spinors need) and adds the annihilator facts.
+
+**Objects.**
+- A module `M` over a commutative ring `R`, its dual `M* = Hom(M, R)`, and `V = M* × M` with the **hyperbolic
+  quadratic form** `Q(d, v) = d(v)`. Its bilinear form is `((d, v), (d′, v′)) ↦ d(v′) + d′(v)`.
+- The **Clifford algebra** `Cl(V, Q)`: the algebra generated by `V` with the one relation `p·p = Q(p)`.
+- The **exterior algebra** `ΛM`, with the wedge product; here it plays the part of the **spinor module** `S`. Its
+  elements are *spinors*. Even and odd degrees give the two half-spin modules `S⁺`, `S⁻`.
+- In Markman's setting: `M = H¹(X)`, `M* = H¹(X̂)`, `ΛM = H*(X)`, and `V` with the pairing above is his lattice
+  (plan §2.2).
+- A **pure spinor** is a spinor whose annihilator in `V` is a maximal isotropic subspace (a subspace on which `Q`
+  vanishes, of half the dimension).
+
+**Maps.**
+- **Creation**: `v ∈ M` acts on `ΛM` by `x ↦ v ∧ x`. **Annihilation**: `d ∈ M*` acts by contraction `x ↦ d ⌟ x`, the
+  derivation with `d ⌟ v = d(v)`.
+- `c : V → End(ΛM)`, `c(d, v) = (v ∧ ·) + (d ⌟ ·)`, and its extension `spinorRep : Cl(V, Q) → End(ΛM)`.
+- The **annihilator** of a spinor `s`: `{p ∈ V : c(p)s = 0}`.
+
+**Result** `[Lean]`, `tau-track/TauTrack/S48/SpinorModule.lean` (standard axioms, no `sorry`; any commutative ring).
+- `spinorGen_sq`: **`c(d, v)² = d(v)`**, so `ΛM` is a module over the Clifford algebra (`spinorRep`).
+- `spinorGen_anticomm`: **`c(p)c(q) + c(q)c(p) = p₁(q₂) + q₁(p₂)`**: Markman's pairing.
+- `polar_smul_eq_zero_of_spinorGen_eq_zero`: **the annihilator of a spinor is isotropic.** If `c(p)s = c(q)s = 0`,
+  the pairing of `p` and `q` kills `s`; over a field, with `s ≠ 0`, it is zero.
+- `spinorGen_one_eq_zero_iff`: **the spinor `1` is annihilated exactly by `M* × 0`.** This is Markman's
+  `ℓ_{H¹(X̂)} = H⁰(X)` (`[source, P]`).
+- `spinorGen_one_add_wedge`, `dualProd_graph_wedge`: **`1 + a ∧ b` is annihilated by the isotropic graph
+  `{(d, d(b)a − d(a)b)}`.** Since `(a ∧ b)² = 0`, this spinor is `exp(a ∧ b)`: the first case of his `exp(B)`.
+
+**Worked example** (`M = ℝ²` with basis `a, b` and dual basis `a*, b*`; the case of an elliptic curve, `M = H¹(E)`).
+- `ΛM` has basis `1, a, b, a ∧ b`: dimension `4 = 2²`. `S⁺ = ⟨1, a ∧ b⟩ = H⁰ ⊕ H²` and `S⁻ = ⟨a, b⟩ = H¹`.
+- `c(a)`: `1 ↦ a`, `b ↦ a ∧ b`, `a ↦ 0`, `a ∧ b ↦ 0`. `c(a*)`: `a ↦ 1`, `a ∧ b ↦ b`, `1 ↦ 0`, `b ↦ 0`.
+- `c(a)c(a*) + c(a*)c(a) = 1`: on `1`, the first term is `0` and the second is `c(a*)a = 1`; on `a`, the first is
+  `c(a)1 = a` and the second is `0`.
+- Annihilators: of `1`, the plane `⟨a*, b*⟩`; of `a ∧ b`, the plane `⟨a, b⟩`; of `1 + t·a ∧ b`, the plane
+  `{(d, t(d(b)a − d(a)b))}`. All three are isotropic of half the dimension: pure spinors.
+- On the elliptic curve, a sheaf of rank `r` and degree `e` has `ch = r + e·[pt]`, with `[pt] = a ∧ b`. A line bundle
+  of degree `t` has `ch = 1 + t[pt] = exp(t[pt])`: **the Chern character of every line bundle is a pure spinor.**
+
+**Physical reading** (analogy; `docs/PHYSICS-LINKS.md` A12). `ΛM` is the Fock space of fermions with one-particle
+space `M`: `1` is the vacuum, wedging creates a particle, contracting removes one, and the Clifford relation is the
+canonical anticommutation relation. A pure spinor is a state killed by half of the operators: a vacuum for a
+different choice of "particles" (a Bogoliubov vacuum). `exp(a ∧ b)·1` is the vacuum dressed with pairs.
+
+**The tandem line.**
+- *Twin (BSD).* On an elliptic curve the point `P` gives the line bundle `𝒪(P)`, with `ch = 1 + [pt]`, a pure spinor.
+  But `ch` is the same for every point: the spinor sees the Hodge class and not the point. The point itself is the
+  extension class of stage 5. This is "Hom against Ext" inside one small example.
+- *Special point and transport.* The Clifford algebra supplies the transport group: derived equivalences of `X` act
+  on `H*(X)` through `Spin(V)` (`[source, P]`), and Orlov's equivalence is the isomorphism `S ⊗ S ≅ Λ*V` (stage 6).
+- *The split.* `V = M* ⊕ M` is a splitting into two isotropic halves (a polarisation); choosing one half is choosing
+  which operators create and which annihilate.
+- *The landscape.* The integral classes `γ^d/d!` of stage 2 are the pieces of the pure spinor `exp(γ)` (lead above).

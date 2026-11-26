@@ -185,6 +185,19 @@ The physics column is an analogy unless it says otherwise.
 - **Later.** Is the index-2 sublattice the image of some "charge" map (K-theory of `A`, or a derived category of
   sheaves) on the very general ppav, as brane charges are the image of K-theory?
 
+### A12. Pure spinors as vacua (S48 stage 3(b))
+
+- **Mathematics.** `ΛM` is a module over the Clifford algebra of `M* × M`: wedge and contraction, with
+  `c(p)c(q) + c(q)c(p) =` the pairing (`[Lean]`, `S48/SpinorModule.lean`). A pure spinor is killed by a maximal
+  isotropic subspace; `1` is killed by `M* × 0`, and `exp(a ∧ b)` by a graph (`[Lean]`). In Markman's construction
+  `ΛM = H*(X)`, and the pure spinors `exp(±√−d·Θ)` define the complex multiplication (`[source, P]`).
+- **Physics** (`[memory]`). `ΛM` is the fermionic Fock space of the one-particle space `M`; the Clifford relation is
+  the canonical anticommutation relation; a pure spinor is the vacuum of a Bogoliubov-transformed set of creation
+  and annihilation operators (a quasi-free, or Gaussian, fermionic state). `exp(B)·1` is a vacuum dressed with pairs,
+  the form of a BCS state.
+- **Later.** Markman's Weil classes come from `ℓ ⊗ ℓ` for a pure spinor `ℓ` (`[source, P]`). In Fock-space terms that is
+  a two-copy overlap of a Gaussian state. Whether that reading says anything about the classes is open to us.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691
