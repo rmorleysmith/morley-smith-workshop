@@ -4518,3 +4518,22 @@ Arguments by hand, with every numerical step asserted by the script. Not Lean.
    `L` so that `pQ = Σc_iP_i` with `|c_i| ≤ p/2`. As `√ĥ` is a norm, `√ĥ(pQ) ≤ (p/2)·Σ√ĥ(P_i)`, so
    `ĥ(Q) ≤ B = (Σ√ĥ(P_i))²/4`. By 5, `h(Q) ≤ B − m/3`: a finite search. Every point it finds with `ĥ ≤ B` is in `L`.
 
+### S51 stage 3. `ρ` of a product of two elliptic curves, from both sides (`scripts/numerics/poles_count_cycles.py`, 26 Nov 2026)
+
+Arguments by hand on classical facts, with the arithmetic asserted by the script. Not Lean (stage 5 is).
+
+1. **The lattice.** `NS(E × E′) = ℤh ⊕ ℤv ⊕ Hom(E, E′)` (Tate 1966), so `ρ = 2 + rank Hom(E, E′)`.
+2. **Below.** `h, v` and one graph `Γ_f` have Gram determinant `2·deg f ≠ 0`, so they are independent. With
+   `D_f = Γ_f − h − (deg f)·v`: `D_f·h = D_f·v = 0` and `D_f² = −2·deg f`, so the lattice is a hyperbolic plane plus
+   `Hom` with the form `−2·deg`.
+3. **Above, the rank.** `Hom_k(E, E′) ⊗ ℚ` embeds in `Hom_{𝔽_q}(Ē, Ē′) ⊗ ℚ`, which by Tate's theorem is the part of
+   `H¹ ⊗ H¹` where Frobenius acts by `q`. If no `α_iβ_j/p` is a root of unity, that part is 0 over every finite
+   extension: `Hom = 0`.
+4. **Above, for `E = E′`.** If `α/ᾱ` is not a root of unity, `End ⊗ ℚ` of the reduction is the field
+   `ℚ(π) = ℚ(√(a_p² − 4p))` over every finite extension. `End(E) ⊗ ℚ` embeds in it at every such `p`. Two primes
+   with different fields leave only rank 1.
+5. **The field of definition.** For `E_i` over `ℚ`, the reductions at 3 and 5 are taken over the prime fields,
+   where `ℚ(π)` is `ℚ(√−3)` and `ℚ(i)`: rank 1 over `ℚ`. Over `ℚ(i)`, `[i]` gives rank 2.
+6. **Conjugation.** `Γ_{−i}` has intersection numbers `1, 1, 2, 4` with `h, v, Δ, Γ_i`, which are those of
+   `2h + 2v − Γ_i`; the lattice is non-degenerate, so the classes are equal.
+

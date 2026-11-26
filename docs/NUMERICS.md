@@ -903,3 +903,18 @@ on `φ` and the search; about 7 seconds; asserting (A–I). Record: `docs/S51-PR
   every point with `ĥ ≤ B` in the span; least heights `0.0511`, `0.3270`, `0.6682`.
 - `R((−3, 0), (−2, 3), (−1, 3)) = 4R` on 5077a1 to `10⁻²⁴`.
 
+## S51 stage 3: poles count cycles on products of two elliptic curves (26 Nov 2026, `scripts/numerics/poles_count_cycles.py`)
+
+Integers and rationals for A–D; numpy point counts for E; 27 seconds; asserting (A–E). Record:
+`docs/S51-PROGRESS.md`, stage 3.
+- `a_p(11a1) = a_p(11a3)` for `p < 200`, `p ≠ 11`; the vectorised count agrees with the direct count below 200.
+- Vélu: `11a3/⟨(0, 0)⟩ = [0, −1, 1, −10, −20]`, kernel of order 5.
+- Frobenius: at `p = 3` the polynomial of `α_iβ_j/p` for 11a1 × 37a1 has no cyclotomic factor; for 11a1 the fields
+  are `ℚ(√−11)` (`p = 3`) and `ℚ(√−19)` (`p = 5`), and at every ordinary `p < 30` the only cyclotomic factor for
+  `E × E` is `(T − 1)²`; for `E_i`, `ℚ(√−3)` at 3 and `ℚ(i)` at every split `p < 200`, `a_p = 0` at every inert one.
+- Gram determinants `−1`, `2·deg f` (checked for degrees below 30), `−4`; `Δ·Γ_i = 2` by counting fixed points
+  over `𝔽₅, 𝔽₁₃, 𝔽₁₇`; conjugation `Γ_i ↦ 2h + 2v − Γ_i` is an isometry with invariants of rank 3.
+- Means of `a_p a′_p/p` over the primes below `10⁵`: `−0.0062` (11a1 × 37a1), `0.9914` (11a1 × 11a1), `0.9982`
+  (`E_i × E_i`), `2.0013` (`E_i × E_i`, `p ≡ 1 mod 4`); tolerances `0.051, 0.051, 0.072, 0.102` (five standard
+  errors). Statistical.
+

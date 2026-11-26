@@ -29,7 +29,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 0(c) | `docs/S51-INPUTS.md`: **ten named inputs** of S42–S48 (S41 has none), three checks each. Findings: **F2**, the input `maninConstant` (`Ω = 5·L(f, 1)`) is the leading-coefficient half of BSD for 11a1 restated, not Manin's statement (fix in stage 4, from S36's `Λ_f`); **F1**, `PoincareFormula` is not tied to the Jacobian locus (stage 15); F3 (rank is the order half, acceptable, stage 4); F4 (S43's `Alg` is abstract; wording); three missing witnesses (stage 15). Correction recorded in `docs/S48-PACKAGE.md` §10 | done 26 Nov 2026 | see git log |
 | 1 | E1: `logDeriv (η(z)/η(Nz)) = (πi/12)(E₂(z) − N·E₂(Nz))` for every `N ≥ 1` `[Lean]`; `θ log (η(z)/η(Nz))^{r_N} = −n_N − r_N·Σσ*_N(n)qⁿ` with `r_N = 24/gcd(N − 1, 12)` and `n_N` TauCeti's `cuspidalIndex N` `[Lean]`; at 11, `logDeriv u = πi·correctedE2 11` and `eta_arrow_eleven` (`TauTrack/S51/EtaLogDeriv.lean`) | done 26 Nov 2026 | see git log |
 | 2 | R0: canonical heights, regulators, `Ω` and `L^{(r)}(1)/r!` to 25 digits and more; the two sides of the formula agree to `10⁻³⁷` at all four rungs; root numbers from the functional equation, `w = a_N = (−1)^r`; each basis saturated, with the least height of a non-zero point (`rank_ladder_heights.py`) | done 26 Nov 2026 | see git log |
-| 3 | T0: Rankin–Selberg means; `ρ` by Frobenius | | |
+| 3 | T0: `ρ = 2, 3, 3, 3, 4` for 11a1 × 37a1, 11a1 × 11a1, 11a3 × 11a1, `E_i × E_i` over `ℚ` and over `ℚ(i)`, each by explicit curves (Gram determinants `−1, 2, 10, 2, −4`) and by Frobenius at two primes; the 5-isogeny by Vélu; the means of `a_p a′_p/p` below `10⁵` are `−0.006, 0.991, 0.998, 2.001` against `0, 1, 1, 2` (`poles_count_cycles.py`) | done 26 Nov 2026 | see git log |
 | 4 | R1: rank 0 for 11a1 by 2-descent, or CS-R1 (see the scan: the template does not apply as it stands). **Also F2** (`docs/S51-INPUTS.md`): restate `BSDInputs11.maninConstant` as Manin's statement about `Λ_f`, and prove `Ω = 5·L(f, 1)` from S36 | | |
 | 5 | T1: `ρ(E × E′) = 2 + rank Hom(E, E′)`, over `ℤ`, from S43's `integralHodgeConjectureFor_EiEi` | | |
 | 6 | E2, E3: `Δ(z)/Δ(Nz)` and `(η(z)/η(pz))^{r_p}` on `Γ₀`, from TauCeti's eta-quotient criterion | | |
@@ -50,7 +50,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 |---|---|---|---|---|---|
 | 1 | `logDeriv (η(z)/η(Nz))` for every `N`; `logDeriv u = πi·Ẽ₂` at 11 | E1 | `[Lean]` | 1 | done |
 | 2 | The ladder, convergent: heights to 25 digits, roots, saturation | R0 | `[script]` | 2 | done |
-| 3 | Poles count cycles: Rankin–Selberg means; `ρ` by Frobenius | T0 | `[script]` | 3 | |
+| 3 | Poles count cycles: Rankin–Selberg means; `ρ` by Frobenius | T0 | `[script]` | 3 | done |
 | 4 | Rank 0 for 11a1 by 2-descent; BSD for 11a1 from three inputs | R1 | `[Lean]` | 4 | |
 | 5 | `ρ(E × E′) = 2 + rank Hom`; the ladder `ρ = 2, 3, 4` | T1 | `[Lean]` | 5 | |
 | 6 | `Δ(z)/Δ(Nz)` on `Γ₀(N)`; the roots at 23, 37 | E2, E3 | `[Lean]` | 6 | |
@@ -66,6 +66,9 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 
 ## Components (filled as they are proved)
 
+- **Cycles on products** (stage 3, `[script]`, `poles_count_cycles.py`): `velu` (quotient by a cyclic subgroup of
+  odd order), `cyclotomic_factors` (which powers of Frobenius have eigenvalue `pⁿ` on `H¹ ⊗ H¹`), the Gram
+  matrices of `(h, v, Γ_f)` and of the four curves, conjugation on the four curves. For stages 5 and 10.
 - **The ladder's numbers** (stage 2, `[script]`, `rank_ladder_heights.py`): `Ω`, `R`, `L^{(r)}(1)/r!`, the Gram
   matrices, the bounds on `ĥ − h`, the least heights; the functions `hhat` (the real series), `phi_bounds` (exact),
   `search`, `G` (Cremona's `G_r` by its series). For stages 7–9, 11, 12.
@@ -156,7 +159,7 @@ scope (with the reason). No row stays blank.
 | Probe: index 2 at 5077a1 | saturation must be checked at every rung | pursued (each basis saturated, `[script]`) | stage 2 |
 | Probe: genuine zeros at 389, 5077 | exact vanishing by modular symbols at 389 | later stage | 7 |
 | `τ ≡ a_n (mod 11)` (M₂₄ twining) | eta products of cycle shapes at other levels | later stage, record only | 14, S50 |
-| S41, S48 stage 10 | poles count cycles at every rung of T | later stage | 3 |
+| S41, S48 stage 10 | poles count cycles at every rung of T | pursued (`ρ = 2, 3, 4` against the means `0, 1, 2`, `[script]`) | stage 3 |
 | June scan (fork, 26 Nov 2026) | June carried only `L`-values from point counts and `η(z)²η(11z)²`; S48's machinery is new | later stage (provenance in the package) | 16 |
 | S43 `integralHodgeConjectureFor_EiEi` | the integral statement at every rung of T, not only over `ℚ` | later stage | 5 |
 | Proposal: rank 0 from `L(E, 1) ≠ 0` and Kolyvagin | out of scope: it hides modularity and the Heegner-point inputs behind one citation, for no gain over 2-descent | out of scope (reason given) | — |
@@ -171,6 +174,11 @@ scope (with the reason). No row stays blank.
 | 0(c) F4: S43's `Alg` is abstract | wording in every summary: the cycle side is a script fact | later stage | 16 |
 | 0(c): missing witnesses (Künneth model, `NoCuspForms` in degree 1, `PoincareFormula g ⊥` false) | add the lemmas | later stage | 15 |
 | 0(c): TauCeti's `sha` must be the classical group | read its definition before using the `sha` input again | later stage | 4 |
+| Stage 3: `det Gram(h, v, Γ_f) = 2·deg f` | isogenous curves have the same `L`-function and different lattices (2 for 11a1 × 11a1, 10 for 11a3 × 11a1). The pole sees the rank; the lattice sees the degree. On the point side the same happens: `Ω`, `c_p`, `#T` change under isogeny and `L(E, 1)` does not | later stage (the Gram determinants in Lean) | 5 |
+| Stage 3: a leading coefficient at the pole | the twin of the Birch–Swinnerton-Dyer formula on the cycle side is the Artin–Tate formula: over `𝔽_p`, the leading coefficient of the zeta function of `E × E` at the pole is `#Br·|disc NS|/p`, and here `(4p − a_p²) = #Br·|disc End|`, so `#Br = [End : ℤ[π]]²` (`[hand]`; the formula's statement is `[memory]`). `Br` is the twin of `Ш`. Over `ℚ` the residue is a Petersson norm (S48 8(a)) | later stage (script over `𝔽_p`, with a source read) | 5 |
+| Stage 3: conjugation acts on the four curves by `Γ_i ↦ 2h + 2v − Γ_i` | `NS(E_i × E_i) = 1³ ⊕ χ_{−4}` as a Galois module, so `L(NS, s) = ζ(s)³·L(χ_{−4}, s)`: an Artin `L`-function of S42's kind counts the cycles field by field | pursued (asserted, `[script]`); the Lean statement with S43's four curves | stage 3; 5 |
+| Stage 3: the means converge like `1/√π(X)` | they are statistical shadows of the pole. An exact statement needs the `L`-function itself (S41's pole counts), not a mean | out of scope: S41 has the pole orders in Lean for `ζ` and Dirichlet factors; `L(E ⊗ E′, s)` for two modular curves is not in any library (scan 0(a)) | — |
+| Stage 3: the kernel of 11a3 → 11a1 is the rational 5-torsion `⟨(0, 0)⟩` | the fives of level 11 again (S48: three fives); on `X₁(11) → X₀(11)` the kernel should be cuspidal (`[memory]`) | later stage (with the Eisenstein split) | 7 |
 | Stage 2: each basis is saturated | with `rank E(ℚ) = r` it is a basis of `E(ℚ)`; the rank is the missing half (lower bound by independence, upper bound by descent) | later stage | 8, 9 |
 | Stage 2: for `|Δ| = N` prime the height is `h` plus a real series | explicit bounds `m/3 ≤ ĥ − h ≤ M/3` on each curve: a point with `h > −m/3` is not torsion. Compare with TauCeti's proof that `(0, 0)` on 37a1 has infinite order | later stage | 8 |
 | Stage 2: the least height of a non-zero point is `0.0511`, `0.3270`, `0.6682` | "no points of small height" is the ingredient that, with Gross–Zagier, forces `L′(E, 1) = 0` at 5077 (Buhler–Gross–Zagier); it is certified here, the Gross–Zagier half is a named input if used | later stage (record) | 11 |
@@ -178,14 +186,14 @@ scope (with the reason). No row stays blank.
 | Stage 2: `w = a_N` at prime level | the sign statement of CS-R2 (Gross–Kudla for three equal forms) rests on it; now `[script]` | construction sheet | CS-R2, 12 |
 | Stage 2: at 11a1 the height has a term at 11 (`Δ = −11⁵`, `c₁₁ = 5`) | the series of stage 2 does not apply; the term at 11 is the Tate-parameter height of S48 stage 9 | out of scope: rank 0, no height enters the formula at 11a1; the twists of S48 8(a) used Gross–Zagier's own heights | — |
 | Stage 2: `Ω = 2π/AGM(√(e₁ − e₃), √(e₁ − e₂))` when `Δ > 0` | the real period is a theta constant (Gauss); a bridge to the theta side of the corpus | lead, recorded under Leads | Leads |
-| 0(b): Tate's conjecture counts classes over the base field | every rung of T names its field: `E_i × E_i` has `ρ = 3` and a simple pole over `ℚ`, `ρ = 4` and a double pole over `ℚ(i)` | later stage | 3, 5 |
+| 0(b): Tate's conjecture counts classes over the base field | every rung of T names its field: `E_i × E_i` has `ρ = 3` and a simple pole over `ℚ`, `ρ = 4` and a double pole over `ℚ(i)` | pursued in stage 3 (`[script]`: 3 over `ℚ`, 4 over `ℚ(i)`, with the Galois action on the four curves); Lean in stage 5 | stage 3; 5 |
 | 0(b): Rouse–Webb: no prime level has `M₂` spanned by eta quotients | E5 is answered by the source: only `S₂(Γ₀(11))` on the ladder; at 37, 389, 5077 no weight-2 eta quotient exists. The rank-`≥ 1` newforms are not eta quotients, which is why CS-L37 needs theta series or modular symbols | later stage (assert by enumeration) | 14; CS-L37, 11 |
 | 0(b): the Gross–Kudla sign for `f = g = h` at prime level is the root number | the cycle case is the odd rungs (37, 5077) and its conjectured height is 0; the diagonal cycle with three equal forms does not see rank 2 | construction sheet | CS-R2, 12 |
 | 0(b): Cremona's series for `L^{(r)}(1)` assumes order `≥ r` | the series proves nothing about the lower derivatives: exact vanishing at 389 by modular symbols; at 5077, `L′(1) = 0` is Gross–Zagier with a torsion trace, a named input if used | later stage | 7, 11 |
 | 0(b): local images have sizes `#E(ℚ_ℓ)[2]`, `2·#E(ℚ₂)[2]`, `#E(ℝ)[2]/2` | the script of stage 4 can check its computed images against these sizes at 2, 11 and `∞` | later stage | 4 |
 | 0(b): rank = analytic rank and `Ш` finite at rank `≤ 1` needs three theorems | the `sha` input of S48 names one fact about one curve; its source for the exact order is still `[memory]` | later stage | 4 |
 | 0(b): "exactly 3" at 5077a1 is numerical | the package says so wherever the analytic rank of 5077a1 is quoted | later stage | 16 |
-| 0(b): the CM count `C(n, k)²` and the value 2 of the mean over `ℚ(i)` are `[hand]` | assert both by script | later stage | 3, 10 |
+| 0(b): the CM count `C(n, k)²` and the value 2 of the mean over `ℚ(i)` are `[hand]` | assert both by script | the mean: pursued (2.001 over the split primes below `10⁵`, `[script]`); the count: later stage | stage 3; 10 |
 | Stage 1: the constant term of `θ log u_N` is `−n_N` at every `N` | it is the order of `u_p` at `∞` once `u_p` is a function on `X₀(p)`; the Fricke involution moves it to the cusp 0; the divisor is `n_p((0) − (∞))` | later stage | 6 |
 | Stage 1: `dlog u_N` has integer residues | its periods over `Γ₀(N)` lie in `2πi·ℤ`: `γ ↦ (r_N/24)·∫_z^{γz} Ẽ_N dz` is a homomorphism `Γ₀(N) → ℤ` (Dedekind–Rademacher, `[memory]`); modulo `n_p` it is the Eisenstein class | later stage (script on generators at 11, 23, 37) | 7 |
 | Stage 1: the coefficients of `θ log u_p` are `−r_p·σ*_p(n)` | the Eisenstein congruence at every rung: a newform of level `p` congruent to `σ*_p` modulo a prime over `n_p` (Mazur, `[memory]`); S35 proved it at 11, where `dim S₂ = 1` | later stage (exact, by modular symbols) | 7 |
@@ -396,4 +404,86 @@ stage 11: `θ^c/c!` is primitive, and the glue index `4N²`). The eta quotient e
 through the factor `∏c_p/#T² = 5/25`: at 37, 389 and 5077 the torsion is trivial and `c_N = 1`, so the cuspidal
 class of order 3, 97, 423 does not reach these curves (stage 1; exact in stage 7). Landscape: at 11,
 `L(E, 1)/Ω = 1/5` (S48).
+
+## Stage 3 (T0): poles count cycles on products of two elliptic curves (26 Nov 2026)
+
+`scripts/numerics/poles_count_cycles.py`, `[script]`, 27 seconds, asserting (A–E); `docs/NUMERICS.md`. Named
+inputs: none. No Lean. Outline: `docs/PROOF-OUTLINES.md`, "S51 stage 3".
+
+**Objects.**
+- `E`, `E′` elliptic curves over a field `k`, and the surface `E × E′`.
+- A **divisor** on the surface is an integer combination of curves on it. Two curves have an **intersection
+  number**. The **Néron–Severi group** `NS` is the divisors up to those that meet every curve in 0 points (up to
+  torsion): a lattice with the intersection pairing. Its rank `ρ` is the **Picard number**. By Lefschetz, `NS` is
+  the lattice of integral Hodge classes of type `(1, 1)` in `H²`: for divisors the Hodge conjecture is a theorem,
+  and `ρ` is what it counts.
+- The curves used: `h = E × {point}`, `v = {point} × E′`, the **graph** `Γ_f = {(x, f(x))}` of a map `f : E → E′`,
+  and the diagonal `Δ = Γ_id`.
+- At a good prime `p`, the Frobenius numbers `α, ᾱ` of `E` (`α + ᾱ = a_p`, `αᾱ = p`) and `β, β̄` of `E′`. The
+  **Rankin–Selberg `L`-function** `L(E ⊗ E′, s)` has the four numbers `α_iβ_j` in its Euler factor at `p`:
+  `L(H²(E × E′), s) = ζ(s − 1)²·L(E ⊗ E′, s)`.
+
+**Morphisms.**
+- `f ↦ Γ_f`, from `Hom(E, E′)` to `NS(E × E′)`; with `h` and `v` it gives `NS = ℤh ⊕ ℤv ⊕ Hom(E, E′)` (Tate 1966,
+  `[source, P]`).
+- Reduction modulo `p`: `Hom_k(E, E′) → Hom_{𝔽_p}(Ē, Ē′)` is injective. So Frobenius bounds `Hom` from above.
+- The isogeny `φ : 11a3 → 11a1` of degree 5, the quotient by the subgroup generated by `(0, 0)`.
+- `[i] : (x, y) ↦ (−x, iy)` on `E_i : y² = x³ − x`, defined over `ℚ(i)`.
+
+**Result** `[script]`.
+
+| Pair | Field | `ρ` | Curves | Gram determinant | Pole of `L(E ⊗ E′, s)` at 2 | Mean of `a_p a′_p/p`, `p < 10⁵` |
+|---|---|---|---|---|---|---|
+| 11a1 × 37a1 | `ℚ` (and `ℚ̄`) | 2 | `h, v` | `−1` | none | `−0.006` |
+| 11a1 × 11a1 | `ℚ` (and `ℚ̄`) | 3 | `h, v, Δ` | 2 | simple | `0.991` |
+| 11a3 × 11a1 | `ℚ` (and `ℚ̄`) | 3 | `h, v, Γ_φ` | 10 | simple | the same `a_p` |
+| `E_i × E_i` | `ℚ` | 3 | `h, v, Δ` | 2 | simple | `0.998` |
+| `E_i × E_i` | `ℚ(i)` | 4 | `h, v, Δ, Γ_i` | `−4` | double | `2.001` (split primes) |
+
+1. **Lower bounds: explicit curves.** `h·v = 1`, `h² = v² = 0`; `Γ_f·h = deg f`, `Γ_f·v = 1`, `Γ_f² = 0`;
+   `Γ_f·Γ_g = deg(f − g)` (`[hand]`, classical). So **`det Gram(h, v, Γ_f) = 2·deg f`**: 2 for the diagonal, 10 for
+   the 5-isogeny. On `E_i × E_i`, `Δ·Γ_i = deg(1 − i) = 2`: the two fixed points `O` and `(0, 0)` of `[i]` (counted).
+   The signs are `(−1)^{ρ−1}`: signature `(1, ρ − 1)`, the Hodge index theorem.
+2. **The 5-isogeny, exactly.** By Vélu's formulas the quotient of 11a3 by `⟨(0, 0)⟩` is the equation
+   `[0, −1, 1, −10, −20]` of 11a1, with no change of variables.
+3. **Upper bounds: Frobenius at two primes.**
+   - 11a1 × 37a1 at `p = 3` (`a₃ = −1, −3`): the polynomial of the four numbers `α_iβ_j/p` has no cyclotomic
+     factor, so no power of Frobenius has eigenvalue `pⁿ` on `H¹ ⊗ H¹`. `Hom = 0`, even over `ℚ̄`.
+   - 11a1: the Frobenius fields are `ℚ(√−11)` at 3 and `ℚ(√−19)` at 5. If `End` had rank 2 it would be both
+     fields. So `End = ℤ` over `ℚ̄`.
+   - `E_i` over `ℚ`: `ℚ(√−3)` at 3 and `ℚ(i)` at 5, so `End = ℤ` over `ℚ`. Over `ℚ(i)`: `[i]` is there, and the
+     field is `ℚ(i)` at every split prime below 200.
+4. **The Galois action on the four curves.** Complex conjugation takes `Γ_i` to `Γ_{−i} = 2h + 2v − Γ_i`. It is
+   an isometry of the lattice; it fixes `h, v, Δ` and negates `Γ_i − h − v` (of square `−2`). So
+   `NS(E_i × E_i) = 1 ⊕ 1 ⊕ 1 ⊕ χ_{−4}` as a Galois module: **three classes over `ℚ`, the fourth over `ℚ(i)`**.
+5. **The means.** Over the primes below `10⁵`: `−0.006`, `0.991`, `0.998` and, over the primes `p ≡ 1 (mod 4)`,
+   `2.001`, within five standard errors of `0, 1, 1, 2`. For `E_i`, `a_p = 0` at every `p ≡ 3 (mod 4)`.
+
+**What is not proved here.** That the order of the pole is `ρ` is a theorem for these surfaces (Faltings for the
+cycles, Rankin and Selberg for the pole; `docs/S51-SOURCES.md` §3). The script checks the two sides separately:
+`ρ` exactly, and the pole through its statistical shadow, the mean. The means are not proofs.
+
+**Worked example: `E_i × E_i`.** In the basis `h, v, Δ, Γ_i` the Gram matrix is
+
+`[[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 2], [1, 1, 2, 0]]`, determinant `−4`.
+
+The entry 2 is `Δ·Γ_i`: the points with `P = [i]P`, which are `O` and `(0, 0)`. Change basis to
+`h, v, Δ − h − v, Γ_i − h − v`: the matrix becomes `[[0, 1], [1, 0]] ⊕ [[−2, 0], [0, −2]]`. The second block is
+`−2` times the norm form `x² + y²` of `ℤ[i]`: the endomorphisms `1` and `i`, with their degrees. Conjugation
+negates the last vector. On the other side: `a₅ = ±2`, `a₁₃ = ±6`, `a₁₇ = ±2`, `a₂₉ = ±10`, so `a_p²/p` is
+`0.80, 2.77, 0.24, 3.45`: values of `4cos²θ` with `θ` equidistributed, of mean 2; and `a_p = 0` at 3, 7, 11, 19.
+Over all primes the mean is `(2 + 0)/2 = 1`.
+
+**Physical analogy.** This is a selection rule. The mean of a product of two characters over a group counts the
+pieces the two representations share (Schur orthogonality). `a_p/√p` is the character of the Frobenius class, in
+`SU(2)` for a curve without complex multiplication and in a circle group for `E_i` over `ℚ(i)`; the mean of
+`a_p a′_p/p` is the number of maps between the two curves' `H¹`. Two unrelated curves do not interfere (0); a curve
+with itself gives 1; a curve with a symmetry gives 2. An analogy for the mechanism; the count itself is the theorem.
+
+**Ladder line.** Rungs 0, 1, 2 of the cycle ladder, with the field named at each. Twin on the point ladder: both
+ranks are the multiplicity of the trivial representation, in `Hom` here and in `Ext¹` there; the Gram determinant
+`2·deg f` is the twin of the regulator (stage 2), and it changes under isogeny while the `L`-function does not,
+as `Ω` and `c_p` do on the point side. The eta quotient: 11a3 and 11a1 are `X₁(11)` and `X₀(11)`, and the
+determinant `10 = 2·5` carries the 5 of the cuspidal class (stage 1; `[memory]` that the kernel `⟨(0, 0)⟩` is
+cuspidal). Landscape: level 11, and the four curves of S43.
 
