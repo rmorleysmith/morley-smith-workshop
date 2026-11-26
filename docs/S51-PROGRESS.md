@@ -44,7 +44,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 9 | R3: exact ranks, or a construction sheet | | |
 | 10 | T2: codimension 2 on `Eⁿ` | | |
 | 11 | R4: `w = −1 ⇒ L(f, 1) = 0` at every level, from TauCeti's Fricke functional equation; the analytic half for 37a1 | | |
-| 12 | R5: rank two by special cycles, CS-R2 | | |
+| 12 | R5: rank two by special cycles. **An attempt, on the owner's direction (see CS-R2): targets (A)–(F), one sub-stage each;** the sheet CS-R2 after the attempt | | |
 | 13 | T3, T4: the seed `P₀`; Schoen, the sixfold; exterior powers (CS5) | | |
 | 14 | E5: eta quotients spanning cusp forms; the bridge to S50 (record only) | | |
 | 15 | D4: cold review; `docs/S51-INPUTS.md` completed | | |
@@ -65,7 +65,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 9 | Exact ranks by 2-descent | R3 | `[Lean]` | 9 | |
 | 10 | Codimension 2 on `Eⁿ` | T2 | `[script]`, `[Lean]` | 10 | |
 | 11 | The functional equation at level `N`; the analytic half for 37a1 | R4 | `[Lean]` | 11 | |
-| 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | |
+| 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | to be attempted through targets (A)–(F) of CS-R2 |
 | 13 | Beyond products of divisors; the seed `P₀` | T3 | `[Lean]`, CS | 13 | |
 | 14 | Exterior powers of Hodge structures | T4 | `[Lean]` or CS5 | 13 | |
 | 15 | Eta quotients spanning cusp forms | E5 | `[source]`, `[script]` | 14 | |
@@ -201,6 +201,22 @@ Open; to be filled in stage 12. From stage 0(b) (`docs/S51-SOURCES.md` §§4–5
   of weight 2 and two of weight 1, `[memory]` for the weights; conjectural), and over function fields the Heegner–Drinfeld cycles of Yun–Zhang
   (a theorem, for even `r`).
 - The trace of the Heegner points is torsion at 389 for every `K` (`[hand]` from Gross–Zagier).
+
+**The owner's direction for stage 12** (26 Nov 2026, after the update on stages 0–7; given in a fork of this
+session and recorded in the memory note `attempt-the-walls`): "the wall is there to attempt in our framework, make
+sure that we're moving towards that goal rather than shying away from it." So stage 12 is an attempt, and this
+sheet is written after it, naming the exact point where it stopped. The targets, each to be made a checkable
+statement from what the corpus has (one sub-stage each):
+- (A) The Heegner wall, seen exactly at 389: the Heegner points and their trace, torsion (hence 0, since stage
+  8(a) proves `E(ℚ)` torsion-free).
+- (B) Mazur–Tate: the theta element `θ_ℓ` of 389a1 lies in `I²` (the square of the augmentation ideal), from
+  stage 7's modular symbols and discrete logarithm.
+- (C) `p`-adic BSD at rank 2.
+- (D) `E` over `𝔽_p(E)` as a full rank-2 identity, where the two ladders coincide (stage 5(d)).
+- (E) Kolyvagin's derived classes at 389a1.
+- (F) Stark–Heegner and generalised Kato classes: recorded, graded.
+
+The grading rules are unchanged: no claim of progress on the conjecture beyond what is proved.
 
 Carried from S48 (text in `docs/S48-PROGRESS.md` and `docs/S48-PACKAGE.md` §8): CS1 (Schoen), CS2 (the sixfold),
 CS3 (rank two, now CS-R2), CS4 (weight 3/2), CS5 (exterior powers of Hodge structures; stage 0(a) confirms that
