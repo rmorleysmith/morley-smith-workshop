@@ -128,6 +128,18 @@ The physics column is an analogy unless it says otherwise.
 - **Later.** Is `c_p` the number of sectors labelled by a discrete `ℤ/v` charge of the degenerate torus? S48 needs
   `c_p` in BSD, so a physical reading of the Tamagawa factor would be useful there.
 
+### A8. Isogenies are free orbifolds
+
+- **Mathematics.** An isogeny `A → A/G` (`G` finite) is an inclusion of lattices of index `|G|` on `H₁`.
+  - Intersection numbers scale by the degree (the projection formula, `[Lean]`, S47 stage 7(c)).
+  - For the cyclic `E_i × E_{Ni} → E_i × E_i` the transcendental lattice scales: `T ↦ T(N)`, and the discriminant
+    group grows by `N²` (`[script]`).
+- **Physics** (`[memory]`, standard). A quotient of a torus by a finite group of translations is a free (shift)
+  orbifold. It changes the lattice of charges (momenta and windings) by finite index, and leaves the local physics
+  (all rational data) unchanged.
+- **Later.** S43 read the discriminant group as a group of torsion fluxes (A4's fluxes, made discrete). Is `T ↦ T(N)`
+  the flux quantum changing under the orbifold?
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691

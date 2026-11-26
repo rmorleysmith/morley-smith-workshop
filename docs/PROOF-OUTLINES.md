@@ -4086,3 +4086,20 @@ Statement. For `F` of degree `n + 1` and weight `k`, `Z ↦ ∑_M a(diag(M, 0)) 
    `planeClass_mem` applies.
 6. **Hodge index.** Expand `D_φ · D_ψ` bilinearly (`mul_sub`, `sub_mul`, `smul_mul_assoc`, `mul_smul_comm`), rewrite
    each product by step 4, and close with `module`: `−2(ac + bd)`.
+
+### S47 stage 7(c). The projection formula and `T(E_i × E_{Ni}) = T(E_i × E_i)(N)` (`tau-track/TauTrack/S47/Isogenies.lean`, 26 Nov 2026)
+
+1. **Top degree.** `map g ω = ιMulti (g ∘ basisC) = det g · ω` (`map_apply_ιMulti`, stage 6's
+   `alternatingMap_comp_eq_det_smul`).
+2. **`Λ⁴ = ℝω`.** `⋀⁴ = span(range ιMulti 4)` (`ιMulti_span_fixedDegree`), and each `ιMulti 4 v = det · ω`
+   (`Submodule.span_le`, `mem_span_singleton`). A product of two elements of `⋀²` lies in `⋀² · ⋀² = ⋀⁴`
+   (`Submodule.mul_mem_mul`; `pow_add` on `(range ι)^n`, definitional).
+3. **Projection formula.** `map g x · map g y = map g (x y) = map g (c ω) = c det g · ω` (`map_mul`, `map_smul`, step 1).
+4. **The isogeny.** `isogN N = toLin' (diagonal (update 1 (inr 1) N))`; `det = N` (`det_toLin'`, `det_diagonal`); on
+   basis vectors `diagonal_mulVec_single`, `Pi.single_smul`, `update_self` / `update_of_ne`.
+5. **`T(B)`.** Expand `(e₃₄ − e₁₂)²` (`sub_mul`, `mul_sub`); two-planes sharing a vector multiply to 0
+   (`map_eq_zero_of_eq` on `ιMulti 4`); `e₃₄ e₁₂ = e₁₂ e₃₄ = −ω` by the 4×4 determinant (`det_succ_row_zero`);
+   `module` gives `2ω`.
+6. **`T(A)` from `T(B)`.** Take `c` with `t(A)² = cω` (step 2); push forward: `(N t(B))² = N c ω` (step 3,
+   `map_isogN_transOne`), i.e. `N² · 2 = N c` (`smul_omegaC_injective`), so `c = 2N` for `N ≠ 0`
+   (`mul_left_cancel₀`).

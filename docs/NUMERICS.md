@@ -86,6 +86,22 @@ Computed, not proved. 30 digits, `q`-series to 60 terms.
   `⟨ρ_Δ ∣ (T − T⁻¹), ρ̄_Δ⟩` (Paşol–Popa's pairing) to all digits shown.
 - The one-cusp derivation: `−∫_ρ^i ρ_Δ(τ̄) Δ̄(τ) dτ̄ = C₁₂ (Δ, Δ)` to all digits shown.
 
+## S47 stage 7(c): isogenies on cycle classes (26 Nov 2026, `scripts/numerics/isogeny_classes.py`)
+
+Standard library, exact integer lattices (unimodular column reduction for integer kernels), 0.05 seconds, asserting.
+Record: `docs/S47-PROGRESS.md`, stage 7(c).
+- `B = E_i × E_i` and `A = E_i × E_{Ni}`, `N = 1..8`:
+  - `NS`, `T` recomputed: `U ⊕ ⟨−2N⟩²`, `diag(2N, 2N)`, `[Λ² : NS ⊕ T] = 4N²`.
+- The isogeny `f : A → B` of degree `N`:
+  - `f_*f^* = f^*f_* = N`, and the projection formula;
+  - **`f^*T(B) = T(A)`**, `f_*T(A) = N·T(B)`, `[NS(A) : f^*NS(B)] = N`, `[NS(B) : f_*NS(A)] = N³`;
+  - ten curves with `deg(f|C) ∣ N`, `f_*[C] = deg·[C′]`, `f^*[C′] = (N/deg)·[C]`.
+- The gap: `|A_T| = 4N²`, so 64 at `N = 4`, and `16 · 2² = 64` by the Kummer route.
+- Contrasts:
+  - `[1+i] × 1`, `[2]`, `1 × (E_{4i} → E_i)`: `(deg, [T : f^*T]) = (2, 2), (16, 16), (4, 1)`;
+  - `[T(A) : f^*T(B)]² · disc T(A) = deg² · disc T(B)` in each case.
+- `Hom(T^∨, T) ∩ ℤ[ι] = nℤ[ι]`, of index `n²`, for `n = 2, 4, 8`.
+
 ## S47 stage 7: torsion, the Tate curve and Tamagawa numbers (26 Nov 2026, `scripts/numerics/torsion_tamagawa.py`)
 
 Standard library, exact (fractions, integers mod `p`), primes below `N = 500` by default (also run at 1500), 0.3 seconds,

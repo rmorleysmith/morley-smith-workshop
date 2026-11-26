@@ -33,7 +33,7 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 | 5(a) | Lefschetz group against Hodge group on nine test-beds, exact (`scripts/numerics/lefschetz_hodge.py`): divisor algebra = Lefschetz invariants everywhere; **on these test-beds the exceptional classes are the Weil classes**, 2 in `H⁴` of the Weil fourfold and 2 in `H⁶` of the Weil sixfold; ledger L3 | done 26 Nov 2026 | see git log |
 | 5(b) | Lean: **a `K`-linear map of `K`-trace zero kills the `K`-determinant**; every member of the family has `K`-trace `i(p − q)`; **the Weil classes are fixed by stage 2's Deligne circle on every member iff the signature is `(p, p)`** (`S47/WeilFamily.lean`) | done 26 Nov 2026 | see git log |
 | 6 | Degenerations of cycles: **the monodromy `1 + N` (`N² = 0`) fixes the class of a subtorus `W` iff `N(W) ⊆ W`**, in every dimension; `W₀ ⊆ W₁`, `N : Gr₂ ≅ Gr₀`; S46 6(a)'s two pinches as theorems (blocks survive both, `Δ` survives the simultaneous pinch only, `Γ_i` neither, `θ` both) (`S47/Degenerations.lean`); ledger L4 | done 26 Nov 2026 | see git log |
-| 7 | Torsion, isogenies and Tamagawa numbers. (a, b, d, e): 11a1's 5-torsion seen three ways (the point `(5, 5)`, `a_p ≡ 1 + p mod 5` with `E[5] ≅ ℤ/5 ⊕ μ_5`, the node at 11 carrying `Φ₁₁ = ℤ/5`, `c₁₁ = 5`), the Tate monodromy on `(ℤ/n)²`, Ogg's eta quotient (`scripts/numerics/torsion_tamagawa.py`); Lean: **`Γ_φ · Γ_ψ = deg(φ − ψ)`** on `E × E`, `Δ · Γ_φ = deg(1 − φ)`, the four curves' Gram, **the Hodge index theorem on the graphs** (`S47/Intersections.lean`); ledger L5. (c), isogenies and S43's gap 64: next | (a, b, d, e) done 26 Nov 2026 | see git log |
+| 7 | Torsion, isogenies and Tamagawa numbers. (a, b, d, e): 11a1's 5-torsion seen three ways (the point `(5, 5)`, `a_p ≡ 1 + p mod 5` with `E[5] ≅ ℤ/5 ⊕ μ_5`, the node at 11 carrying `Φ₁₁ = ℤ/5`, `c₁₁ = 5`), the Tate monodromy on `(ℤ/n)²`, Ogg's eta quotient (`scripts/numerics/torsion_tamagawa.py`); Lean: **`Γ_φ · Γ_ψ = deg(φ − ψ)`** on `E × E`, `Δ · Γ_φ = deg(1 − φ)`, the four curves' Gram, **the Hodge index theorem on the graphs** (`S47/Intersections.lean`); ledger L5. (c): **the projection formula** `f_*x · f_*y = deg f · (x · y)`, and **`T(E_i × E_{Ni}) = T(E_i × E_i)(N)` read through the degree-`N` isogeny**, so S43's gap is `64 = 4 · 4²` (`S47/Isogenies.lean`, `scripts/numerics/isogeny_classes.py`) | done 26 Nov 2026 | see git log |
 | 8 | The frontier atlas | | |
 | 9 | The Schottky and `τ` thread | | |
 | 10 | The limits ledger and the package | | |
@@ -42,6 +42,8 @@ No statement here claims novelty or progress on the Hodge conjecture or BSD. Unr
 
 | Component | Declaration | File | Grade |
 |---|---|---|---|
+| **The projection formula and the isogeny `E_i × E_{Ni} → E_i × E_i`**: `Λ(g)ω = det g · ω`; `Λ⁴ℝ⁴ = ℝω`, so two degree-2 classes have an intersection number; **`f_*x · f_*y = deg f · (x · y)`**; `deg = N`; `f_*[E × 0] = [E × 0]`, `f_*[0 × E_{Ni}] = N[0 × E_i]`; `f_*t_k(A) = N t_k(B)`; **`T(A)` has Gram `diag(2N, 2N)`, derived from `diag(2, 2)` and the degree** | `map_omegaC`, `exteriorPower_four_le`, `exists_mul_eq_smul_omegaC`, `map_mul_map_of_mul_eq`, `ι_mul_ι_mem`, `isogN`, `isogN_apply`, `det_isogN`, `isogN_e4`, `isogN_e₁`–`isogN_e₄`, `map_isogN_blockClass`, `map_isogN_vertClass`, `transOne`, `transTwo`, `transOne_mem`, `transTwo_mem`, `map_isogN_transOne`, `map_isogN_transTwo`, `e₃₄_mul_e₁₂`, `e₁₂_mul_e₃₄`, `e₁₄_mul_e₂₃`, `e₂₃_mul_e₁₄`, `ι_mul_ι_mul_ι_mul_ι_eq_zero`, `transOne_one_sq`, `transTwo_one_sq`, `transOne_one_mul_transTwo_one`, `pairing_of_isogN`, `transOne_sq`, `transTwo_sq`, `transOne_mul_transTwo`, `gap_sixty_four` | `tau-track/TauTrack/S47/Isogenies.lean` | `[Lean]` |
+| **Isogenies on integral classes**, `N = 1..8`: `NS(A) ≅ U ⊕ ⟨−2N⟩²`, `T(A) ≅ diag(2N, 2N)`, `[Λ² : NS ⊕ T] = 4N²` (S43 recomputed); `f_*f^* = f^*f_* = N`; **`f^*T(B) = T(A)`**, `f_*T(A) = N·T(B)`, `[NS(A) : f^*NS(B)] = N`, `[NS(B) : f_*NS(A)] = N³`; ten curves: `deg(f|C) ∣ N`, `f_*[C_A] = deg·[C_B]`, `f^*[C_B] = (N/deg)·[C_A]`; contrasts `[1+i] × 1`, `[2]` (index 2, 16); Hodge classes of `T ⊗ T` of index `n² = |A_T|` | asserts 1–6 | `scripts/numerics/isogeny_classes.py` | `[script]` |
 | **Intersection numbers as wedges on `E × E`**: `f v = det_b(v) · f(b)` for top-degree alternating maps with values anywhere; `Λ⁴ℝ⁴ = ℝω` with `ω = e₁ ∧ e₃ ∧ e₂ ∧ e₄ ≠ 0`; the graphs `Γ_{a+bi}` are Hodge; **`Γ_φ · Γ_ψ = |φ − ψ|²`**, `(0 × E) · Γ_φ = 1`, `(E × 0) · Γ_φ = deg φ`, **`Δ · Γ_φ = 1 − tr φ + deg φ = deg(1 − φ)`**, `Δ · Γ_i = 2`; the four curves' Gram `[[0,1,1,1],[1,0,1,1],[1,1,0,2],[1,1,2,0]]`; **`D_φ = Γ_φ − (E × 0) − deg φ · (0 × E)` is orthogonal to both factors, `D_φ · D_ψ = −2 Re(φψ̄)`, `D_φ² ≤ 0`** (the Hodge index theorem on the graphs) | `alternatingMap_eq_basis_det_smul`, `complexOrder`, `basisC`, `basisC_apply`, `basisC_repr`, `omegaC`, `omegaC_eq`, `omegaC_ne_zero`, `smul_omegaC_injective`, `ιMulti_four_eq_det_smul`, `ιMulti_two_mul`, `basisC_det_apply`, `endoGraph`, `vertClass`, `endoGraph_zero`, `endoGraph_one`, `endoGraph_i`, `vertClass_eq`, `endoGraph_mem`, `endoGraph_mul_endoGraph`, `vertClass_mul_endoGraph`, `endoGraph_mul_vertClass`, `vertClass_mul_self`, `endoGraph_mul_self`, `blockClass_mul_endoGraph`, `diag_mul_endoGraph`, `diag_mul_graph_i`, `fourCurves_gram`, `reducedClass`, `blockClass_mul_reduced`, `vertClass_mul_reduced`, `reduced_mul_reduced`, `reduced_mul_self` | `tau-track/TauTrack/S47/Intersections.lean` | `[Lean]` |
 | **Torsion, the Tate curve, Tamagawa numbers**: 11a1's invariants, `P = (5, 5)` of order 5 (exact over `ℚ`); `a_p` = coefficients of `η(z)²η(11z)²`; `5 ∣ #E(𝔽_p)`, gcd 5; injective reduction of torsion; `E(𝔽_p)[5]` of order 25 iff `p ≡ 1 mod 5`; Tate monodromy on `(ℤ/n)²` (fixed `μ_n`); Mazur's `num((N − 1)/12)` = Ogg's eta-quotient order; `Γ_φ · Γ_ψ = |φ − ψ|²`, Gram det `−4` and `U ⊕ ⟨−2⟩ ⊕ ⟨−2⟩`; `#E_i(𝔽_p) = Δ · Γ_π`; Hasse as Hodge index (`a_p² − 4p < 0`); at 11: the node `(5, 5)`, split, all torsion on the node, `c₁₁ = 5` | asserts (a), (b), (d), (e) | `scripts/numerics/torsion_tamagawa.py` | `[script]`, `p < 500` (also `1500`) |
 | The weight filtration of `N` with `N² = 0` (`W₀ = Im N ⊆ W₁ = ker N`, `N : Gr₂ ≅ Gr₀`, `T = 1 + N` invertible); wedges of independent vectors are non-zero; `v ∧ ω = 0 ⇒ v ∈ span`; **`f(g ∘ v) = det g · f(v)`** for top-degree alternating maps with values anywhere; `det(1 + M) = 1` for `M² = 0`; **the monodromy fixes `w₁ ∧ ⋯ ∧ w_k` (independent `w`) iff `N(span w) ⊆ span w`**; the pinches `pinchA` (`N e₄ = e₂`), `pinchB` (`N e₃ = e₁`, `N e₄ = e₂`) on `E_i × E_i`: blocks fixed by both, `Δ` by `pinchB` only, `Γ_i` by neither, `θ` by both | `range_le_ker`, `grEquiv`, `one_add_mul_one_sub`, `ιMulti_ne_zero_of_linearIndependent`, `mem_span_of_ι_mul_ιMulti_eq_zero`, `ι_mul_ιMulti_self`, `alternatingMap_comp_eq_det_smul`, `det_one_add_of_sq_eq_zero`, `map_ιMulti_of_mapsTo`, `mapsTo_of_map_ιMulti`, `map_ιMulti_eq_iff`, `pinchA`, `pinchB`, `pinchA_sq`, `pinchB_sq`, `ιMulti_two`, `linearIndependent_pair_of_coords`, `not_mem_span_pair_of_coords`, `e₂_not_mem_span_graph`, `pinchA_blocks`, `pinchA_graphs`, `pinchB_blocks_diag`, `pinchB_graph`, `theta_fixed` | `tau-track/TauTrack/S47/Degenerations.lean` | `[Lean]` |
@@ -172,6 +174,16 @@ have to supply.
     - The Tate curve and Grothendieck's monodromy pairing, `Φ_p = coker(N)` integrally (SGA 7 IX, `[source, S]`), to
       make `c_p` a theorem. Stage 6's `N : Gr₂ ≅ Gr₀` is its rational shadow.
     - `H₁(E, ℤ)` inside our exterior algebra over `ℤ` (L2's need).
+  - *Stage 7(c) adds.*
+    - In Lean: the projection formula for any linear map, and the degree-`N` isogeny `E_i × E_{Ni} → E_i × E_i` with
+      `T(A)`'s Gram derived from `T(B)`'s (`Isogenies.lean`).
+    - Lattice statements are `[script]`: `f^*T(B) = T(A)` as lattices, indices, discriminant groups, the curves'
+      degrees (`isogeny_classes.py`). The reason is the same: our classes live in `Λ^*` over `ℝ`.
+    - TauCeti's `AbelianVariety.IsIsogeny` (finite surjective homomorphisms, any field) has composition, base change
+      and `[−1]`. It has no degree, and its own docstring says `[n]` being an isogeny needs torsion theory not yet
+      formalised. Nothing connects it to `H₁` lattices.
+    - So a Lean `deg f = [Λ_B : Λ_A] = det f = |ker f|` needs the analytic uniformisation `A = ℂ^g/Λ` linked to the
+      algebraic `AbelianVariety`, which no library has.
 
 ## Leads
 
@@ -555,7 +567,108 @@ rational over `𝔽₃₁`.
     `5 = num((11 − 1)/12)` (Mazur's Eisenstein ideal, `[source, S]`).
 - "Up to 3 / at 4" does not enter.
 
-**Not done here.** (c), isogenies on cycle classes and S43's integral gap `64 = |A_T|`, is the next iteration.
+## Stage 7(c): isogenies on cycle classes, and S43's gap 64 (26 Nov 2026)
+
+**Definitions.**
+- An **isogeny** `f : A → B` of complex tori is a surjective homomorphism with finite kernel; its **degree** is
+  `|ker f|`. Write `A = ℂ^g/Λ_A`, `B = ℂ^g/Λ_B`, with `f` induced by a linear map. Then `f(Λ_A) ⊆ Λ_B` has index
+  `deg f = |det f|`, the determinant of `f` on `H₁` in lattice coordinates.
+- The example is `f : A = E_i × E_{Ni} → B = E_i × E_i`, `(z, w) ↦ (z, w)`.
+  - It is well defined because `ℤ + Niℤ ⊆ ℤ[i]`.
+  - `ker f = 0 × (ℤ[i]/(ℤ + Niℤ)) ≅ ℤ/N`, generated by `(0, i)`. So the degree is `N`.
+  - In lattice coordinates (`e₄ = (0, Ni)` on `A`, `e₄ = (0, i)` on `B`) it is `e₄ ↦ N e₄`.
+  - It is a cyclic `N`-isogeny, so `(E_{Ni} → E_i)` is a point of `X₀(N)` (`[source, S]`), the curve of stage 7(b′).
+- On `H₂ = Λ²H₁`:
+  - **pushforward** `f_* = Λ²f` sends a curve's class to (the degree of `f` on the curve) × the image curve;
+  - **pullback** `f^*` is the adjoint for the two intersection pairings, and gives the class of the preimage;
+  - `f_*f^* = f^*f_* = deg f`.
+- The **transcendental lattice** is `T = NS^⊥` in `H₂`.
+  - For a lattice `L`, the **discriminant group** is `A_L = L^∨/L`, of order `|disc L|`.
+  - For `NS` and `T` inside the unimodular `H₂`, `A_NS ≅ A_T` and `[H₂ : NS ⊕ T] = |A_T|` (the glue).
+  - `L(n)` is `L` with its form multiplied by `n`.
+
+**Result** `[Lean]`, `tau-track/TauTrack/S47/Isogenies.lean`:
+- `map_omegaC`, `exteriorPower_four_le`, `exists_mul_eq_smul_omegaC`:
+  - `Λ(g)` multiplies `ω` by `det g`;
+  - `Λ⁴ℝ⁴ = ℝω`, so any two classes of degree 2 have an intersection number.
+- `map_mul_map_of_mul_eq`: **the projection formula `f_*x · f_*y = deg f · (x · y)`**. `Λ(g)` is an algebra map, and
+  the top degree scales by `det g`.
+- `det_isogN`, `map_isogN_blockClass`, `map_isogN_vertClass`:
+  - `deg f = N`;
+  - `f_*[E × 0] = [E × 0]`;
+  - `f_*[0 × E_{Ni}] = N · [0 × E_i]`.
+- `map_isogN_transOne`, `map_isogN_transTwo`: `f_* t_k(A) = N · t_k(B)` for S43's `t₁ = e₃₄ − N e₁₂`,
+  `t₂ = e₁₄ − N e₂₃`.
+- `transOne_one_sq`, `transTwo_one_sq`, `transOne_one_mul_transTwo_one`: `T(B)` has Gram `diag(2, 2)`, computed
+  directly.
+- `pairing_of_isogN`, `transOne_sq`, `transTwo_sq`, `transOne_mul_transTwo`: **`T(A)`'s Gram `diag(2N, 2N)` follows from
+  `T(B)`'s and the degree**: `N² · 2 = N · t_k(A)²`, by the projection formula and `ω ≠ 0`. S43's `wedgeZ_tN` computed
+  it directly; here it is derived.
+- `gap_sixty_four`: `8 · 8 = (2 · 2) · 4² = 64`.
+- Axioms: `propext`, `Classical.choice`, `Quot.sound` only. All nine S47 modules import together.
+
+**Results** `[script]`, `scripts/numerics/isogeny_classes.py` (exact integer lattices, 0.05 s). `NS` and `T` are
+recomputed from scratch as integer kernels, and `f^*` is the adjoint of `Λ²f`. For `N = 1, …, 8`:
+- `NS(A) ≅ U ⊕ ⟨−2N⟩ ⊕ ⟨−2N⟩`, `T(A) ≅ diag(2N, 2N)` and `[Λ² : NS ⊕ T] = 4N²`, as S43 found.
+- The projection formula holds on all of `NS ⊕ T`, and `f_*f^* = f^*f_* = N`.
+- **`f^*T(B) = T(A)`** (index 1) and `f_*T(A) = N · T(B)` (index `N²`). `[NS(A) : f^*NS(B)] = N` and
+  `[NS(B) : f_*NS(A)] = N³`.
+- Ten curves (`z₂ = αz₁` for several `α ∈ ℚ(i)`, and `0 × E`) are Hodge. Each has `deg(f|C) = [Λ_B ∩ L : Λ_A ∩ L]`
+  dividing `N`, `f_*[C_A] = deg(f|C)·[C_B]` and `f^*[C_B] = (N/deg(f|C))·[C_A]`.
+- Contrasts:
+  - endomorphisms of `B`: `[1+i] × 1` (degree 2) and `[2]` (degree 16) give `f^*T(B)` of index 2 and 16 in `T(B)`;
+  - in every case `[T(A) : f^*T(B)]² · disc T(A) = deg² · disc T(B)`.
+- For `T = diag(n, n)`, `Hom(T^∨, T) ∩ ℤ[ι] = nℤ[ι]`, of index `n² = |A_T|`.
+
+**The gap 64, read through the isogeny** (`[hand]`, with the results above).
+1. `f^*` multiplies the pairing by `N`, so `f^*T(B)` is a copy of `T(B)(N)` inside `T(A)`.
+2. Both have discriminant `4N²`, so the inclusion has index 1: **`f^*T(B) = T(A)`, i.e. `T(A) ≅ T(B)(N)`**
+   (`[script]`, `N ≤ 8`; the Gram is `[Lean]`).
+3. On a rank-2 lattice, multiplying the form by `N` multiplies the discriminant by `N²`. So
+   `|A_{T(A)}| = |A_{T(B)}| · N²`, and at `N = 4`, **`64 = 4 · 4²`**.
+4. The 4 belongs to `E_i × E_i` itself: `T(B) = diag(2, 2)` is `ℤ[i]` with twice its norm form, and
+   `A_T = (ℤ/2)²`. The 16 is `deg(f)²`.
+5. S43's example: `T(X)` of the Fermat quartic is `T(E_i × E_{4i}) = diag(8, 8)` (Shioda–Inose, `[source, S]` in
+   S43).
+   - The integral Hodge classes in `T ⊗ T` correspond to `Hom(T^∨, T) ∩ ℤ[ι] = 8ℤ[ι]`, of index `8² = 64 = |A_T|` in
+     the rational Hodge endomorphisms `ℤ[ι]`.
+   - Through the isogeny, `8 = 2 · 4`: the 2 of `ℤ[i]`'s doubled norm form, times the degree 4.
+6. The Kummer route gives the same number.
+   - `E_i × E_{2i} → E_i × E_i` has degree 2, so `T = diag(4, 4)` and `|A_T| = 4 · 2² = 16`.
+   - The Kummer surface doubles `T` (`T(Km A) = T(A)(2)`, Morrison, `[source, S]`), which multiplies by another `2²`.
+7. **Saturation matters.** For endomorphisms (`[1+i] × 1`, `[2]`), `f^*T(B)` is a proper sublattice of `T(B)`.
+   "`T` scales by the degree" is the saturated case, which the cyclic isogeny `E_{Ni} → E_i` gives.
+8. **Curves.** Pushforward and pullback multiply subtorus classes by divisors of the degree: `deg(f|C)` and
+   `N/deg(f|C)`.
+
+**What it means.**
+- `64 = |A_T|` is the glue between the algebraic and transcendental parts of `H₂`: `[H₂ : NS ⊕ T] = |A_T|`.
+- An isogeny of degree `d` multiplies the transcendental form by `d` (when `f^*T` is saturated), so the glue grows by
+  `d²`.
+- Isogenous varieties have the same rational Hodge theory and differ exactly in such finite groups. This is the
+  integral side of the cycle story (stage 8(c), L2).
+- On abelian surfaces the integral Hodge conjecture holds in degree 2 (Lefschetz `(1, 1)`, `[source, S]`), so the gap
+  is not a failure. It measures how far `NS ⊕ T` is from `H₂`, and how far `Hom(T^∨, T)` is from `End(T)`.
+
+**Worked example** (`N = 4`).
+- `t₁(A) = e₃₄ − 4e₁₂` in `A`'s coordinates, and `f_* t₁(A) = e₃ ∧ 4e₄ − 4e₁₂ = 4(e₃₄ − e₁₂) = 4 t₁(B)`.
+- `(f_* t₁)² = 16 · 2 = 32`, which is `4 · t₁(A)²`, so `t₁(A)² = 8 = 2N`. Discriminant: `8 · 8 = 64 = 4 · 16`.
+- `0 × E_{4i}`: `H₁ = ⟨(0, 1), (0, 4i)⟩` sits in `⟨(0, 1), (0, i)⟩` with index 4. So
+  `f_*[0 × E_{4i}] = 4[0 × E_i]`, and `f^*[0 × E_i] = [0 × E_{4i}]` (the preimage is connected).
+- `E × 0`: `f` has degree 1 on it, so `f_*[E × 0] = [E × 0]`. The preimage of `E_i × 0` is `E_i × ker f`, four
+  translates, so `f^*[E_i × 0] = 4[E_i × 0]`.
+
+**Physical reading** (`docs/PHYSICS-LINKS.md` A8). An isogeny with kernel `G` is a quotient by a finite group of
+translations: a free orbifold. It changes the charge lattice by a finite index and leaves all rational data alone. The
+discriminant group, S43's "torsion flux" group, is where it shows.
+
+**Motif and four curves.**
+- The four curves of `E_i × E_{4i}` are not those of `E_i × E_i`.
+  - `Hom(E_i, E_{4i}) = 4ℤ[i]`, of minimal degree 4, so `Δ` and `Γ_i` are not graphs there.
+  - The graph lattice is `⟨−8⟩²` instead of `⟨−2⟩²`.
+- **In the split:** the blocks (`U`) pass through the isogeny unimodular, and the cross terms (`Hom`, the `⟨−2N⟩²`)
+  absorb the degree. The integral gap lives in the cross terms.
+- "Up to 3 / at 4" does not enter.
 
 ## Stage 2: Hodge classes on a complex torus in every dimension (26 Nov 2026)
 
