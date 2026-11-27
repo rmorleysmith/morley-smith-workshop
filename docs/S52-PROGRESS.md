@@ -55,7 +55,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 | Step | What | Status | Where |
 |---|---|---|---|
 | 1 | CS-R1, the bottom rung: rank 0 on the level-11 curves | **done** (27 Nov 2026): for 11a3 the descent image is trivial, rank 0, `#E(ℚ) = 5`; for 11a1 rank 0 by the 5-isogeny (1(b)); BSD for 11a1 from three inputs. `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` (1(c)); the parity route replaces the real cut on 37a1 (1(d)). Step 1 complete | `TauTrack/S52/Cubic44.lean`, `ParityObstruction.lean`, `Rank11.lean`, `Isogeny11.lean`, `BSD11Three.lean`, `Selmer11.lean`, `CubicCoords.lean`, `Parity37.lean` |
-| 2 | Stage 7's modular symbols in Lean. At 11 the value `1/5` is S36's (`Manin/Level11*.lean`); the target is levels 37 and 389: `T₂` on Manin symbols, then `∫₀^{i∞} f = 0` for the rank-2 form from a certificate | **in progress**: 2(a) done (the Hecke relation on every path; symbols as functions of the bottom row); 2(b) done (`T₂` on symbols, `hecke_two_rowSym`); 2(c) done (the certificate theorem; at level 37, `∫₀^{i∞} f = 0` for `a₂ = −2`). Next 2(d) level 389 | `TauTrack/S52/ManinHecke.lean`, `ManinT2.lean`, `ManinSystem.lean`, `Level37.lean` |
+| 2 | Stage 7's modular symbols in Lean. At 11 the value `1/5` is S36's (`Manin/Level11*.lean`); the target is levels 37 and 389: `T₂` on Manin symbols, then `∫₀^{i∞} f = 0` for the rank-2 form from a certificate | **in progress**: 2(a) done (the Hecke relation on every path; symbols as functions of the bottom row); 2(b) done (`T₂` on symbols, `hecke_two_rowSym`); 2(c) done (the certificate theorem; at level 37, `∫₀^{i∞} f = 0` for `a₂ = −2`); 2(d) done (**level 389: `∫₀^{i∞} f = 0` for `a₂ = −2`**). Next 2(e): the order of vanishing at least 2 under a modularity input | `TauTrack/S52/ManinHecke.lean`, `ManinT2.lean`, `ManinSystem.lean`, `Level37.lean`, `Level389.lean` |
 | 3 | CS-L37: the level-37 newform from eta quotients at level `37m` | not started | — |
 | 4 | Codimension 2 on `E⁴` in Lean | not started | — |
 | 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | not started | — |
@@ -542,14 +542,16 @@ functional equation is `−1`). Level 389 is next: there the sign is `+1` and no
 - `cuspIntegral_eq_zero_of_certificate`: **if every line is correct and the lines add up to `D·Y_N` with `D ≠ 0`,
   then `∫₀^{i∞} f = 0`**, for every weight-2 cusp form `f` on `Γ₀(N)` with `T₂ f = e f`, `N` an odd prime.
 - `cuspIntegral_eq_zero_level37`: **at level 37, `∫₀^{i∞} f = 0` for every `f` with `T₂ f = −2f`.** The
-  certificate `cert37` has 28 lines and `D = 60`.
+  certificate `cert37` has 16 lines and `D = 60` (28 lines with the first search; the search of step 2(d) is
+  shorter).
 
-**Worked example.** Three of the 28 lines, at the point `(1 : 0)`:
-- `S 0 84 37 0`: the relation `R(0 : −1) + R(1 : 0) = 0`, that is `Y₃₇ + Y₀ = 0`, with multiplier 84.
-- `T 0 (−24) 0 37 36`: `R(1 : 0) + R(0 : 1) + R(1 : −1) = 0`, that is `Y₀ + Y₃₇ + Y₃₆ = 0`, with multiplier `−24`.
+**Worked example.** Three of the 16 lines, at the point `(1 : 0)`:
+- `S 0 78 37 0`: the relation `R(0 : −1) + R(1 : 0) = 0`, that is `Y₃₇ + Y₀ = 0`, with multiplier 78.
+- `T 0 (−18) 0 37 36`: `R(1 : 0) + R(0 : 1) + R(1 : −1) = 0`, that is `Y₀ + Y₃₇ + Y₃₆ = 0`, with multiplier `−18`.
 - `H 0 (−12) 0 0 19 0 0`: `R(1 : 0) + R(2 : 0) + R(2 : 1) + R(1 : 0) + 2R(1 : 0) = 0`, that is
   `4Y₀ + Y₁₉ + Y₀ = 0` (`2·19 = 38 ≡ 1`), with multiplier `−12`.
-Adding all 28 with their multipliers, every unknown cancels except `Y₃₇`, which is left with coefficient 60.
+Adding all 16 with their multipliers, every unknown cancels except `Y₃₇`, which is left with coefficient 60
+(`78 − 18 = 60` from the two lines above; the other lines cancel `Y₀`, `Y₃₆`, `Y₁₉` and the rest).
 
 **The picture.** The 38 symbols are the edges of the tessellation, folded up by `Γ₀(37)`: 38 edges on the surface
 `X₀(37)`. The S relations say an edge reversed is its negative; the T relations say the three sides of a triangle
@@ -583,6 +585,79 @@ contained a form with `L(f, 1) ≠ 0`.
 | Step 2(c): `∫₀^{i∞} f = 0` | the order of vanishing is at least 1; order at least 2 at 389 needs the sign `+1` as well (S51 stage 11's parity) | later step | 2(d) |
 | Step 2(c): the same checker with target `Y_N − q·(a closed-path combination)` | exact non-zero values such as `1/3` for 37b1 (`e = 0`) | recorded: needs the real period as a symbol combination; S36 did it at 11 | — |
 | Step 2(c): the plain search does not finish at 389 in two minutes | a faster search: eliminate with S and T first, or solve modulo a prime and lift | later step | 2(d) |
+
+## Step 2(d): level 389, the central value of the rank-2 form vanishes (27 Nov 2026)
+
+`tau-track/TauTrack/S52/Level389.lean`: `[Lean]`, standard axioms, no `sorry`; the certificate is checked by the
+kernel in 36 seconds; `lake build` passes (24643 jobs). Named inputs: none. Outline: `docs/PROOF-OUTLINES.md`,
+"S52 step 2(d)". Certificate search: `scripts/numerics/manin_certificate.py 389 -2 cert389`, 0.45 seconds
+(`docs/NUMERICS.md`).
+
+**Where we came from, where we are going.** The June corpus found, from values of `L`-functions, that 389a1 looks
+like a curve of rank 2. The Fugue audit and S51 made the two sides precise: S51 proved in Lean that `E(ℚ) ≅ ℤ²`
+(stage 9(d)(ii)), and checked by script that `L(E, 1)/Ω = 0` exactly (stage 7) and that the leading coefficient
+matches (stage 2). What was missing in Lean was any statement on the analytic side at rank 2. For 37a1 the zero of
+`L` is forced by the sign `−1`. For 389a1 the sign is `+1` and no symmetry forces anything: the zero is a fact
+about the periods. This step proves that fact from the relations among the Manin symbols, by the certificate
+theorem of step 2(c). Next (2(e)): combine it with the even sign to get order at least 2 for a newform with the
+coefficients of the curve.
+
+**Objects and morphisms.** As in step 2(c), at `N = 389`: 390 unknowns `Y₀, …, Y₃₈₉`, with `Y₃₈₉ = ∫₀^{i∞} f`;
+1170 relations (390 each of S, T, H with `e = −2`); a certificate is a list of relations with integer multipliers.
+
+**Result** `[Lean]`.
+- `cert389_ok`, `cert389_idx`, `cert389_sum`: the certificate `cert389` (370 lines, multipliers of at most three
+  digits) has correct indices and adds up to `290·Y₃₈₉`.
+- `cuspIntegral_eq_zero_level389`: **for every weight-2 cusp form `f` on `Γ₀(389)` with `T₂ f = −2f`,
+  `∫₀^{i∞} f(z) dz = 0`.**
+
+**Worked example.** The first three lines, at the point `(1 : 0)`: `S 0 320 389 0` (`Y₃₈₉ + Y₀ = 0`, multiplier
+320), `T 0 (−30) 0 389 388` (`Y₀ + Y₃₈₉ + Y₃₈₈ = 0`, multiplier `−30`), `H 0 (−58) 0 0 195 0 0`
+(`5Y₀ + Y₁₉₅ = 0`, since `2·195 = 390 ≡ 1`, multiplier `−58`). The coefficient of `Y₃₈₉` is `320 − 30 = 290`, and
+no other line contains `Y₃₈₉`.
+
+**The search, and why it is fast.** The first search eliminated all 1170 relations at once with exact fractions and
+did not finish in two minutes. The second does it in two stages, as one would by hand: first the S and T relations,
+which only say "reverse an edge" and "go round a triangle" and have coefficients 1, 2, 3; they leave 65 free
+unknowns (`2g + 1` with `g = 32`, the rank of the homology of `X₀(389)` relative to its two cusps). Then the `T₂`
+relations are read on those 65. Half a second.
+
+**Witnesses that the theorem is not empty** (calibration, the same script): no certificate exists at level 11 with
+`e = −2` (there `L(f, 1) ≠ 0`; S36 has `5·∫₀^{i∞} f` in the period lattice), at level 37 with `e = 0` (the form of
+37b1, `L(f, 1) ≠ 0`), or at level 389 with `e = 3` (the Eisenstein eigenvalue). In each case the script reports
+that `Y_N` is not in the span of the relations.
+
+**The picture.** On the surface `X₀(389)`, of genus 32, the edge from `0` to `∞` is a path between the two cusps.
+The form of the rank-2 curve gives every path a complex number. That this path gets `0` means: on the elliptic
+curve, the image of the path from one cusp to the other closes up to a period that is zero, where for 11a1 it was
+one fifth of a period. In BSD's dictionary a zero value at the centre is what makes room for points of infinite
+order; S51 found two of them.
+
+**Analogy** (analogy only). A resonance that is not required by any symmetry: an accidental degeneracy in a
+spectrum is the sign that a hidden conserved quantity exists. Here the hidden quantity is the rank.
+
+**What the theorem does not say.** It does not mention the curve: it is about cusp forms with `T₂ f = −2f`. That
+the form of 389a1 is such a form needs modularity as an input (step 2(e)). It gives `L(f, 1) = 0`, not the order
+of vanishing; and it is not a statement about BSD.
+
+**Ladder line.**
+- **Rung.** Rung 2, the analytic side: the central value vanishes with even sign. Beside S51's `E(ℚ) ≅ ℤ²`.
+- **Twin.** On the cycle side a pole of order `ρ − 2` at the edge counted extra divisor classes; here a zero of
+  order (at least) 2 at the centre goes with two independent points.
+- **The eta quotient.** `n₃₈₉ = 97`, and 97 does not divide `3 − a₂ = 5`: the curve's form is not congruent to the
+  Eisenstein series modulo 97 (S51 stage 7), so the vanishing owes nothing to the cuspidal group.
+- **Landscape.** Level 11: `5Y_N` is a period. Level 37 (`a₂ = −2`) and 389: `Y_N = 0`. The same five,
+  `1 + 2 − a₂`, multiplies `Y_N` in S36's relation at all three levels.
+
+**Ledger rows** (S52, step 2(d)).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| Step 2(d): `∫₀^{i∞} f = 0` at level 389 for `T₂ f = −2f` | for a newform with the coefficients of 389a1: `L(f, 1) = 0`, and with the even sign the order of vanishing is at least 2 | later step | 2(e) |
+| Step 2(d): order at least 2, and S51's rank 2 | "rank ≤ analytic order" for 389a1 would need the order to be exactly 2: `L″(E, 1) ≠ 0`, a non-vanishing statement (a numerical lower bound for a second derivative) | open; no route in sight without analysis of `L″` | Leads |
+| Step 2(d): the two-stage search | the same at 5077 (rank 3, `N + 1 = 5078` unknowns) did not finish in 100 seconds; the sign there is `−1`, so `L(f, 1) = 0` is forced anyway, and the question at rank 3 is `L′(E, 1) = 0` (Gross–Zagier) | out of scope for S52 | — |
+| Step 2(d): no certificate where the value is not zero | exact non-zero values (`1/5`, `1/3`) need a second unknown, the real period, as a symbol combination | recorded (S36 has `1/5`) | — |
+| Step 2(d): the certificate has small multipliers (at most three digits, `D = 290 = 2·5·29`) | `5 = 1 + 2 − a₂`; the factors 2 and 29 are unexplained | lead | Leads |
 
 ### CS-R1b: from 11a3 to 11a1 (the curve of `BSDInputs11`)
 
@@ -638,6 +713,13 @@ contained a form with `L(f, 1) ≠ 0`.
   the family, with the forms as functions of `a₂, a₄, a₆`, would make the Selmer group of every such curve a finite
   check. `[speculation]` as a general theorem; the forms are a routine computation.
 
+- (step 2(d)) **The denominator 290.** The level-389 certificate adds up to `290·Y_N`, `290 = 2·5·29`. The 5 is
+  `1 + 2 − a₂` (S36's relation). Whether 2 and 29 are artefacts of the search or carry meaning (for instance the
+  order of a cuspidal or Eisenstein quotient for `T₂ + 2`) is not known. `[speculation]`
+- (step 2(d)) **Order exactly 2.** With 2(e), the analytic order of 389a1 is at least 2 under modularity, and S51
+  has rank 2. Equality of the two needs `L″(E, 1) ≠ 0`. S51 stage 2 has the number to 37 digits by script; a
+  proof needs an error-bounded evaluation of `L″` in Lean. `[speculation]` as a route.
+
 ## Queue
 
 | Order | Result | Step | Status |
@@ -649,6 +731,7 @@ contained a form with `L(f, 1) ≠ 0`.
 | 5 | Step 2(a): the Hecke relation on every path between cusps; symbols depend on the bottom row | 2(a) | done |
 | 5b | Step 2(b): `T₂` on Manin symbols (the four terms `(c : 2d)`, `(2c : d)`, `(2c : c + d)`, `(c + d : 2d)`), the symbols as a function on the projective line over `ℤ/N` | 2(b) | done |
 | 5c | Step 2(c): a checked linear certificate; at level 37, `∫₀^{i∞} f = 0` for the form with `a₂ = −2` | 2(c) | done |
-| 5d | Step 2(d): at level 389, `∫₀^{i∞} f = 0` for the form with `a₂ = −2`: the central value of the rank-2 curve vanishes, with even sign | 2(d) | next (needs a faster certificate search) |
+| 5d | Step 2(d): at level 389, `∫₀^{i∞} f = 0` for the form with `a₂ = −2`: the central value of the rank-2 curve vanishes, with even sign | 2(d) | done |
+| 5d′ | Step 2(e): for a newform of level 389 with the coefficients of 389a1 (a modularity input, as `Modularity37`), the analytic order at `s = 1` is at least 2: `L(f, 1) = 0` from 2(d), and the order is even (S51 stage 11, `a₃₈₉ = +1`) | 2(e) | next |
 | 5e | Steps 3–7 of the table above | 3–7 | not started |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |

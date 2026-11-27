@@ -28,44 +28,89 @@ for p in range(N + 1):
     rels.append(("H", p, [idx(c, 2 * d), idx(2 * c, d), idx(2 * c, c + d), idx(c + d, 2 * d), idx(c, d)],
                  [1, 1, 1, 1, -e]))
 
-# sparse elimination on rows (vector over unknowns, combination over relations); S and T rows first
-rows = []
-for r, (kind, p, js, cs) in enumerate(rels):
+# Elimination in two stages. Stage 1: the S and T relations (coefficients 0, 1, 2, 3), which cut the N + 1
+# unknowns down to the free ones (2g + 1 of them). Stage 2: the T_2 relations, read on the free unknowns.
+def vec_of(r):
+    _, _, js, cs = rels[r]
     vec = {}
     for j, cf in zip(js, cs):
         vec[j] = vec.get(j, 0) + Fr(cf)
-    vec = {j: x for j, x in vec.items() if x}
-    rows.append((vec, {r: Fr(1)}))
-order = sorted(range(len(rows)), key=lambda r: "STH".index(rels[r][0]))
-pivots = {}                                 # column -> (vec, comb) with vec[col] = 1
-def reduce(vec, comb):
-    vec = dict(vec); comb = dict(comb)
-    while True:
-        hit = [j for j in vec if j in pivots]
-        if not hit:
-            return vec, comb
-        j = hit[0]
+    return {j: x for j, x in vec.items() if x}
+
+def axpy(target, f, src):
+    for k, x in src.items():
+        y = target.get(k, 0) + f * x
+        if y: target[k] = y
+        else: target.pop(k, None)
+
+def eliminate(rows, avoid=None):
+    """rows: list of (label, vec). Returns pivots {col: (vec with vec[col] = 1, comb over labels)}."""
+    pivots = {}
+    for lab, vec in rows:
+        vec = dict(vec); comb = {lab: Fr(1)}
+        while True:
+            hit = next((j for j in vec if j in pivots), None)
+            if hit is None:
+                break
+            f = vec[hit]
+            axpy(vec, -f, pivots[hit][0]); axpy(comb, -f, pivots[hit][1])
+        if vec:
+            cols = [k for k in vec if k != avoid] or list(vec)
+            j = min(cols)
+            f = vec[j]
+            pv = {k: x / f for k, x in vec.items()}; pc = {k: x / f for k, x in comb.items()}
+            for k, (qv, qc) in pivots.items():          # keep the echelon form reduced
+                if j in qv:
+                    g_ = qv[j]
+                    axpy(qv, -g_, pv); axpy(qc, -g_, pc)
+            pivots[j] = (pv, pc)
+    return pivots
+
+ST = [r for r in range(len(rels)) if rels[r][0] in "ST"]
+HH = [r for r in range(len(rels)) if rels[r][0] == "H"]
+piv1 = eliminate([(r, vec_of(r)) for r in ST], avoid=N)
+
+def reduce1(vec):
+    """vec = free part + sum comb[r] * relation_r over S, T relations."""
+    vec = dict(vec); comb = {}
+    for j in [j for j in vec if j in piv1]:
         f = vec[j]
-        pv, pc = pivots[j]
-        for k, x in pv.items():
-            y = vec.get(k, 0) - f * x
-            if y: vec[k] = y
-            else: vec.pop(k, None)
-        for k, x in pc.items():
-            y = comb.get(k, 0) - f * x
-            if y: comb[k] = y
-            else: comb.pop(k, None)
-for r in order:
-    vec, comb = reduce(*rows[r])
-    if vec:
-        j = min(vec)                        # leave the target column N for last
-        if j == N and len(vec) > 1:
-            j = min(k for k in vec if k != N)
+        axpy(vec, -f, piv1[j][0]); axpy(comb, f, piv1[j][1])
+    return vec, comb
+
+red = {r: reduce1(vec_of(r)) for r in HH}
+tvec, tcomb = reduce1({N: Fr(1)})
+piv2 = {}
+lam = None
+def reduce2(vec):
+    vec = dict(vec); comb = {}
+    for j in [j for j in vec if j in piv2]:
         f = vec[j]
-        pivots[j] = ({k: x / f for k, x in vec.items()}, {k: x / f for k, x in comb.items()})
-vec, comb = reduce({N: Fr(1)}, {})
-assert not vec, "the unknown (0 : 1) is not in the span of the relations: no certificate"
-comb = {r: -x for r, x in comb.items()}     # sum_r comb[r] * relation_r = e_N
+        axpy(vec, -f, piv2[j][0]); axpy(comb, f, piv2[j][1])
+    return vec, comb
+for r in HH:
+    vec, comb = reduce2(red[r][0])
+    comb = {k: -x for k, x in comb.items()}; comb[r] = comb.get(r, 0) + Fr(1)   # vec = sum comb[h] * red[h]
+    if not vec:
+        continue
+    j = min(vec); f = vec[j]
+    pv = {k: x / f for k, x in vec.items()}; pc = {k: x / f for k, x in comb.items()}
+    for k, (qv, qc) in piv2.items():
+        if j in qv:
+            g_ = qv[j]
+            axpy(qv, -g_, pv); axpy(qc, -g_, pc)
+    piv2[j] = (pv, pc)
+    rest, lam_try = reduce2(tvec)
+    if not rest:
+        lam = lam_try
+        break
+assert lam is not None, "the unknown (0 : 1) is not in the span of the relations: no certificate"
+# e_N = tvec + sum tcomb[k] ST_k ;  tvec = sum lam[h] * red[h].vec ;  red[h].vec = H_h - sum red[h].comb[k] ST_k
+comb = dict(tcomb)
+for h, x in lam.items():
+    comb[h] = comb.get(h, 0) + x
+    axpy(comb, -x, red[h][1])
+comb = {r: x for r, x in comb.items() if x}
 den = 1
 for x in comb.values():
     den = den * x.denominator // gcd(den, x.denominator)

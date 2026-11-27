@@ -5188,6 +5188,15 @@ for 5.
 4. **Forms.** A linear form is a list of (index, coefficient); its value is the sum of the coefficients of each
    index against the unknowns (induction on the list).
 5. **Certificate.** The value of the concatenated forms is 0 by 3 and `D·Y_N` by 4, so `Y_N = 0`.
-6. **Level 37.** Three decidable checks on `cert37` (28 lines, `D = 60`): indices correct, indices at most 37,
+6. **Level 37.** Three decidable checks on `cert37` (16 lines, `D = 60`): indices correct, indices at most 37,
    coefficients equal to `60` at 37 and `0` elsewhere.
+
+### S52 step 2(d). Level 389: `∫₀^{i∞} f = 0` for `T₂ f = −2f` (`tau-track/TauTrack/S52/Level389.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; the certificate is checked by the kernel.
+1. **The theorem of step 2(c)** at `N = 389`, `e = −2`.
+2. **The certificate** `cert389`: 370 lines, found in two stages (S and T relations first, leaving 65 free
+   unknowns; then the `T₂` relations on those).
+3. **Three decidable checks**: every claimed index is correct (`u·j ≡ v` modulo 389); every index is at most 389;
+   the coefficient of each of the 390 unknowns in the sum is `290` at 389 and `0` elsewhere.
 

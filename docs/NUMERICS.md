@@ -1173,6 +1173,10 @@ asserting. Record: `docs/S51-PROGRESS.md`, stage 14.
 numerical claim: it searches for integer multipliers of the 2-term, 3-term and `T₂` relations among the `N + 1`
 standard Manin symbols that add up to `D` times the symbol of `(0 : 1)`, asserts the sum, and prints the result as
 Lean `Line`s. The Lean kernel checks the certificate (`TauTrack/S52/Level37.lean`). At level 37 with eigenvalue
-`−2`: 28 lines, `D = 60`. Record: `docs/S52-PROGRESS.md`, step 2(c). At level 389 this plain elimination does not
-finish in two minutes; a faster search is step 2(d).
+`−2`: 16 lines, `D = 60`. Record: `docs/S52-PROGRESS.md`, step 2(c).
+
+Step 2(d) (the same script, searching in two stages: S and T relations first, then `T₂` on the free unknowns):
+`python3 scripts/numerics/manin_certificate.py 389 -2 cert389`, 0.45 seconds: 370 lines, `D = 290`, multipliers of
+at most three digits; checked by the Lean kernel in `TauTrack/S52/Level389.lean`. Calibration: the script reports
+"no certificate" for `(N, e) = (11, −2)`, `(37, 0)`, `(389, 3)`, where the central value is not zero.
 
