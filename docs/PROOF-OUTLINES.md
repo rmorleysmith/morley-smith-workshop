@@ -4873,6 +4873,19 @@ Arguments by hand on cited facts, with the linear algebra and the arithmetic ass
    in the kernel (`decide`), so the kernel is their span, of dimension `r` (`finrank_range_of_inj`).
 6. **The instances.** Each identity is a finite computation on integer matrices, checked by `decide +kernel`.
 
+### S51 stage 10(c). Codimension 3 on `E⁶`, and the integral index in codimension 2 (`scripts/numerics/codim3_index.py`, 27 Nov 2026)
+
+`[script]` for the numbers, `[hand]` for the reductions.
+1. **Set-up** (as 10(a)). `Hᵏ(Eⁿ, ℤ) = Λᵏℤ^{2n}`; the Hodge classes are the common kernel of the Lie algebra of the
+   Hodge group (`e`, `f` of `SL₂` without CM; `J` for `E_i`), acting by derivations.
+2. **Over `ℚ`.** `rank_p(products) ≤ rank_ℚ(products) ≤ dim_ℚ(kernel) ≤ dim_p(kernel)`, `p = 2³¹ − 1`. Equality of the two
+   ends forces equality throughout: products of `k` divisor classes span. At `(n, k) = (6, 3)` the dimension is the
+   Narayana number `N(7, 4) = 175` (no CM) and `C(6, 3)² = 400` (`E_i`).
+3. **Over `ℤ`.** `Hdg⁴_ℤ` is the kernel inside `Λ⁴ℤ^{2n}`, a saturated lattice. The products have full rank, so their
+   saturation is `Hdg⁴_ℤ`, and the index of their `ℤ`-span is the product of the elementary divisors of the generator
+   matrix (Smith normal form). It is 1 for `n = 2, 3, 4`, with and without CM.
+4. **The divided squares.** `D ∧ D = 2Σ_{i<j} d_i ∧ d_j`, so `D²/2` is integral; adding these changes nothing.
+
 ### S51 stage 11. Odd analytic rank for 37a1 (`tau-track/TauTrack/S51/AnalyticHalf37.lean`, 27 Nov 2026)
 
 1. **`a_p = −ε_p`.** TauCeti `qExpansion_coeff_prime_eq_neg_atkinLehnerSign_mul` at `p ∥ p` (`¬ p² ∣ p`), weight 2.
@@ -4901,6 +4914,29 @@ Arguments by hand on cited facts, with the linear algebra and the arithmetic ass
    match each target factor to a `fourFactor` atom and `ring`.
 6. **Edge.** `(s − 1)ζ(s) → 1` (Mathlib's `riemannZeta_residue_one`), so `(s − 1)^d ζ(s)^d G(s + 2) → G(3)`; shift by 2
    (S41's `HasPoleOfOrder.comp_sub`).
+
+### S51 stage 12(A). The Heegner points of 389a1 vanish (`scripts/numerics/heegner_389a.py`, 27 Nov 2026)
+
+`[script]` for 1–2, `[source, P]` Gross–Zagier and `[hand]` for 3.
+1. **The lattice.** `Λ_E` from the curve by the AGM. The periods of `f` along ten elements of `Γ₀(389)` lie in `Λ_E`
+   with integer coordinates and generate it.
+2. **The point.** For each fundamental discriminant `−d ≥ −120` with 389 split, `y_K` is the sum over the class group
+   of `∫_{τ_Q}^{i∞} 2πi f(z) dz` modulo `Λ_E`. Both coordinates are integers to `10⁻²⁰`: `y_K = 0`.
+3. **Why.** `ĥ(y_K) = c·L′(E/K, 1)` with `c ≠ 0`, and `L(E/K, s) = L(E, s)·L(E_{−d}, s)`. The root number of `E` is
+   `+1` and `L(E, 1) = 0` (stage 7), so `ord L(E, s) ≥ 2`; the sign over `K` is `−1`, so `ord L(E/K, s)` is odd and at
+   least 3. So `L′(E/K, 1) = 0`, `y_K` is torsion, and `E(K)_tors = 0` here.
+
+### S51 stage 12(B). The Mazur–Tate elements lie in `I^r` (`scripts/numerics/mazur_tate.py`, 27 Nov 2026)
+
+`[script]`, with Mazur–Tate's conjecture `[source, P]` and `[hand]` for 2–3.
+1. **The symbols.** `[r] = φ⁺({∞, r})`, with `φ⁺` stage 7's integer plus-eigenvector on Manin symbols, evaluated by
+   Manin's trick: the continued fraction of `r` cuts `{∞, r}` into unimodular paths.
+2. **The element.** `θ_ℓ = Σ_{a ∈ G}[a/ℓ]σ_a ∈ ℤ[G]`, `G = (ℤ/ℓ)^×`. With a generator `g`, `ℤ[G] ≅ ℤ[T]/((1 + T)^{ℓ−1} − 1)`
+   and `I = (T)`, so membership in `I^k ⊗ ℤ_(p)` is a finite linear test on the coefficients.
+3. **The degree.** The augmentation of `θ_ℓ` is `Σ[a/ℓ] = (a_ℓ − 2)[0]` (the Hecke relation). At ranks 1 and 2,
+   `[0] = 0` (stage 7), so `θ_ℓ ∈ I`.
+4. **The order.** At 37a1 `θ_ℓ ∉ I² ⊗ ℤ_(p)` at 96 of 108 pairs; at 389a1 `θ_ℓ ∈ I² ⊗ ℤ_(p)` at all 108 pairs, and
+   `∉ I³ ⊗ ℤ_(p)` at 96. The tests are local at odd `p` because the normalisation of `φ⁺` can rescale by a power of 2.
 
 ### S51 stage 12(C)(i). `Ш(389a1)[p^∞]` is finite at `p = 3, 5, 7, 11, 13` (`scripts/numerics/padic_L.py`, 27 Nov 2026)
 
@@ -4934,6 +4970,19 @@ for 5.
    `char(X)^* = (1 − 1/α)²·Reg_γ·#Ш[p^∞]·∏c_v/#E(ℚ)_tors²` up to a `p`-adic unit.
 6. **Conclusion.** `v_p(#Ш[p^∞]) ≤ v_p(L_p^*) − v_p((1 − 1/α)²Reg_γ) = 0` by step 1, so `Ш[p^∞] = 0`.
 
+### S51 stage 12(D). BSD at rank 2 over `𝔽_q(E)`, from the Euler product (`scripts/numerics/function_field_bsd.py`, 27 Nov 2026)
+
+`[script]`, with Milne 1968, Theorem 3 `[source, P]`, and `[hand]` for 1–2.
+1. **The points.** For the constant curve `E` over `K = 𝔽_q(C)`, `C = E`: `E(K) = Mor(C, E) = E(𝔽_q) ⊕ Hom(C, E)`
+   (a morphism is a translate of a homomorphism). So `E(K)_tors = E(𝔽_q)` and the free part is `End_{𝔽_q}(E)`, of rank 2
+   for ordinary `E`.
+2. **The heights.** The canonical height is `deg` times `log q`, so the Gram matrix of `ℤ[π]` is `[[2, a], [a, 2q]]`, of
+   determinant `4q − a²`. `End(E) ⊇ ℤ[π]` with index `n`, so `Reg = (4q − a²)/n²`.
+3. **The `L`-function.** The Euler product over the places of `C`, to degree 12, times `D(T)` equals
+   `(1 − qT)²(1 − (a² − 2q)T + q²T²)`: a zero of order 2 at `T = 1/q`, with leading coefficient `(4q − a²)/#E(𝔽_q)²`.
+4. **The match.** `L* = #Ш·Reg/#E(K)_tors²` with `#Ш = n²`, Milne's corollary. Over `𝔽_{p²}` with `a_p = 0`, Frobenius
+   is the scalar `−p` and the order is 4.
+
 ### S51 stage 12(E). Kolyvagin's class `κ₅` of 389a1 is non-zero (`scripts/numerics/kolyvagin_389a.py`, 27 Nov 2026)
 
 `[script]` for steps 1–4, `[memory]` for the construction of `κ₅` (Gross 1991; Kolyvagin).
@@ -4948,6 +4997,18 @@ for 5.
    `3E(K₅)` into `3E(𝔽_q)`, so `P₅ ∉ 3E(K₅)`.
 5. **The class.** `E(K₅)` is torsion-free (reduction at 179 and 191), so the Kummer map `E(K₅)/3 → H¹(K₅, E[3])` is
    injective and restriction from `K` is injective: `κ₅ ≠ 0`.
+
+### S51 stage 12(F). Geodesic periods vanish at ranks 1 and 2 (`scripts/numerics/geodesic_wall.py`, 27 Nov 2026)
+
+`[script]` for 1–3, `[source, P]` and `[hand]` for 4.
+1. **The cycle.** For `D > 0` and a form `Q = [a, b, c]` of discriminant `D` with `N ∣ a`, the automorph `γ_Q` (from the
+   fundamental unit) fixes the roots of `Q`; the closed geodesic is the image of `{r, γ_Q r}`, a modular symbol.
+2. **The period.** `p(Q) = φ⁺({r, γ_Q r})`, exact by Manin's trick; `P_D = Σ_Q p(Q)` over the narrow class group.
+3. **The law.** `(2πi·period)² = L(f, 1)·g(χ)·L(f ⊗ χ, 1)` (S48 stage 8(c)(ii), Lean at `D = 5`), so `P_D = 0` whenever
+   `L(f, 1) = 0`: at 37a1 and 389a1 for every tested `D`. Genus characters give `p` and `−p`, so the twisted sum `2p`
+   is not zero.
+4. **The other side.** For real `K` with `p` inert the sign is `−1` and Darmon's points carry `L′(E/K, 1) =
+   L′(E, 1)L(E_D, 1) + L(E, 1)L′(E_D, 1)`, which is 0 at 389: their trace is torsion, the same wall as 12(A).
 
 ### S51 stage 13. The seed `X × X̂` is S47's member `seedP Z`; `Sp(M)` fixes its Weil classes (`TauTrack/S51/Seed*.lean`, 27 Nov 2026)
 

@@ -739,3 +739,114 @@ differential of `E`, pulled back by the modular parametrisation, with the differ
 units of norm 1 of a maximal order in an indefinite quaternion algebra over `ℚ`; it parametrises abelian surfaces
 with multiplication by that order. *Example:* the surface `B` of construction sheet CS2, with multiplication by
 the algebra `(−1, 3)`, lies on the Shimura curve of discriminant 6 (`[hand]`); nothing is computed on it here.
+
+## 12. Two rank ladders: points and cycles, with the eta quotient (S51 stage 16, 27 Nov 2026)
+
+Tags as in `docs/S51-PROGRESS.md`. The Lean files are in `tau-track/TauTrack/S51/`; the account is
+`docs/S51-PACKAGE.md`. Every number in the examples is asserted by the script named, or proved in the Lean named.
+
+**Mordell–Weil group** (old: "the group of rational points"; "Mordell's theorem"). The group `E(K)` of points of an
+elliptic curve over a number field `K`, under the chord-and-tangent law; it is finitely generated (Mordell 1922, Weil
+1928), so `E(K) ≅ ℤ^r ⊕ T` with `T` finite. *Example:* `E(ℚ) ≅ ℤ³` for 5077a1
+`[Lean: nonempty_addEquiv_point_curve5077a1]`; finite generation is TauCeti's `fg_point_of_numberField`.
+
+**Rank** (old: "the number of independent generators"). The `r` in `E(K) ≅ ℤ^r ⊕ T`: `Module.finrank ℤ E(K)`.
+*Example:* ranks 1, 2, 3 for 37a1, 389a1, 5077a1 `[Lean: finrank_point_curve37a1, finrank_point_curve389a1,
+finrank_point_curve5077a1]`; rank 0 for 11a1 `[script: descent_11a.py]`, an input in Lean.
+
+**2-descent** (old: "descent by bisection"; Fermat's infinite descent, made exact). For `E : y² = f(x)` with `f` cubic,
+the injective homomorphism `E(ℚ)/2E(ℚ) → A^×/(A^×)²`, `P ↦ x(P) − T`, with `A = ℚ[T]/(f)`. A class that comes from
+a point must be unramified away from the bad primes and of square norm, and must come from a local point at every
+place. *Example:* for 37a1, `θ = 2x` gives `θ³ − 4θ + 2 = 0` and `A = ℚ(θ)`, of polynomial discriminant 148. The norm
+makes the valuation at the one prime above 2 even `[Lean: two_dvd_toAdd_valuationOfNeZero_of_isSquare]`, so every
+Selmer class is unramified: 8 classes. The norm class and the sign at the smallest real root cut them to 2, the image of
+`⟨(0, 0)⟩` `[Lean: card_selmerGroup₂_curve37Model_eq_two]`.
+
+**Selmer group** (old: "the group of everywhere locally soluble descent classes"). `Sel₂(E/K)`: the classes in
+`A^×/(A^×)²` that lie in the image of `E(K_v)` at every place `v`. It contains `E(K)/2E(K)` and is finite and
+computable. *Example:* `#Sel₂ = 2, 4, 8` for 37a1, 389a1, 5077a1 `[Lean: card_selmerGroup₂_curve37Model_eq_two,
+card_selmerGroup₂_curve389Model_eq_four, card_selmerGroup₂_curve5077Model_eq_eight]`, equal to `2^r·#E[2]`.
+
+**Shafarevich–Tate group** (old: "Tate–Shafarevich group"; "the obstruction to the local–global principle").
+`Ш(E/K)`: the classes of `H¹(K, E)` that are trivial at every place, the curves of genus one that have a point
+everywhere locally but not over `K`. Its 2-torsion is `Sel₂/(E(K)/2E(K))`: `#Sel₂ = 2^r·#E(K)[2]·#Ш[2]`
+`[Lean: card_selmerGroup₂_eq]`. *Example:* `Ш[2] = 0` for the short models of 37a1, 389a1, 5077a1
+`[Lean: sha_torsionBy_two_curve37Model, …389Model, …5077Model]`; `Ш(11a1)` is trivial `[source, P]` (Miller).
+
+**Brauer group** (old: "Grothendieck's Brauer group of the surface"). For a surface `X` over a finite field, the
+function-field twin of `Ш`: for `X = E × E` over `𝔽_p`, `Br(X)` is the `Ш` of `E` over `𝔽_p(E)` (Tate,
+`[source, P]`). The Kummer sequence `0 → NS(X)/2 → H²(X, μ₂) → Br(X)[2] → 0` is the twin of
+`0 → E/2E → Sel₂ → Ш[2] → 0`. *Example:* `#Br(E_i × E_i) = 4, 4, 16, 4, 36` over `𝔽_p`, `p = 5, 13, 17, 29, 37`,
+from the leading coefficient of the pole (Artin–Tate) `[script: artin_tate_products.py]`.
+
+**Saturation** (old: "checking that the points generate"). A subgroup of `E(ℚ)` is saturated if it has no finite
+index greater than 1 in a larger subgroup; for the span of `r` independent points this says they generate
+`E(ℚ)` modulo torsion. A height bound reduces it to a finite search. *Example:* each basis on the ladder is saturated,
+and the points `(−3, 0)`, `(−2, 3)`, `(−1, 3)` of 5077a1 span a subgroup of index 2: regulator `4R` to `10⁻²⁴`
+`[script: rank_ladder_heights.py]`.
+
+**Regulator** (old: "the height determinant"). `R = det(⟨P_i, P_j⟩)` for a basis of `E(ℚ)` modulo torsion, with
+`⟨P, Q⟩ = (ĥ(P + Q) − ĥ(P) − ĥ(Q))/2` the canonical height pairing: the volume of the unit cell of the lattice
+`E(ℚ)/T` in the metric `ĥ`. *Example:* `R = 0.0511114082…, 0.1524601779…, 0.4171435587…` for 37a1, 389a1, 5077a1
+`[script: rank_ladder_heights.py]`.
+
+**Root number** (old: "the sign of the functional equation"; `w` or `ε`). The sign `w = ±1` in
+`Λ(s) = w·Λ(2 − s)`, for `Λ(s) = N^{s/2}(2π)^{−s}Γ(s)L(E, s)`; it fixes the parity of the analytic rank,
+`(−1)^r = w`. For prime level `p` and weight 2, `w = a_p`. *Example:* `a₃₇ = −1` (non-split multiplicative reduction)
+`[script: a37_nonsplit.py]`, so `w = −1` and the order at 37 is odd `[Lean: coeff_prime_mul_neg_one_pow_analyticRank,
+odd_analyticRank_of_coeff_prime_eq_neg_one]`.
+
+**Analytic rank** (old: "the order of vanishing at the centre"). `ord_{s=1} L(E, s)`, the order of the zero at the
+centre of the functional equation. *Example:* 0, 1, 2, 3 for the four rungs, with `L^{(r)}(1)/r!` matching
+`Ω·R·∏c_p·#Ш/#T²` to `10⁻³⁵` `[script: rank_ladder_heights.py]`; odd for 37a1 under modularity, and at least the
+rank `[Lean: finrank_le_analyticOrder_37a1]`.
+
+**Rankin–Selberg `L`-function** (old: "the convolution of two `L`-series"; `Σ a_n b_n n^{−s}`). `L(f ⊗ g, s)`, the
+`L`-function whose Euler factor at `p` is built from all products `α_iβ_j` of the Satake roots of `f` and `g`. For
+`E × E′` its order of pole at the edge is the rank of `Hom(E, E′)`, the part of the Néron–Severi group beyond the
+fibres. *Example:* the means of `a_p(E)a_p(E′)/p` for `p < 10⁵` are `−0.006, 0.991, 0.998, 2.001` for
+11a1 × 37a1, 11a1 × 11a1, 11a3 × 11a1, `E_i × E_i`, against `0, 1, 1, 2` `[script: poles_count_cycles.py]`.
+
+**Néron–Severi group** (old: "the group of divisors modulo algebraic equivalence"; "the Picard lattice"). `NS(X)`:
+the classes of divisors in `H²(X, ℤ)`; by Lefschetz `(1,1)` it is `H²(X, ℤ) ∩ H^{1,1}`, with the intersection form.
+*Example:* `NS(E × E′) = ℤ[E × 0] ⊕ ℤ[0 × E′] ⊕ Hom(E, E′)` `[Lean: hodgeClassesProdEquiv]`, with form
+`U ⊕ (Hom, −2·deg)` `[Lean: inter_decomp]`.
+
+**Picard number** (old: "`ρ`, the number of independent curves"). `ρ(X) = rank NS(X)`. *Example:*
+`ρ(E × E′) = 2 + rank Hom(E, E′)` `[Lean: finrank_hodgeClasses_prod]`, and the ladder `ρ = 2, 3, 4`
+`[Lean: finrank_hodgeClasses_two, finrank_hodgeClasses_three, finrank_hodgeClasses_four]`; `ρ(E × E) = 4` iff `τ` is
+quadratic `[Lean: finrank_hodgeClasses_self_eq_four_iff]`.
+
+**Tate conjecture** (old: "Tate's conjecture on algebraic cycles", 1963). Over a finitely generated field, the
+algebraic classes of codimension `k` span the Galois-invariant part of `H^{2k}(X, ℚ_ℓ(k))`, and their rank is the
+order of the pole of `L(H^{2k}(X), s)` at `s = k + 1`. For divisors on `E × E′` over a number field it follows from
+Faltings' isogeny theorem (1983, `[source, P]`). *Example:* over `𝔽_p`, `E × E` has a pole of order exactly 4 at
+`s = 1`, its `ρ` `[script: artin_tate_products.py]`.
+
+**Eta quotient** (old: "eta product"; "Dedekind eta quotient"). `Π_{δ ∣ N} η(δz)^{r_δ}`, with
+`η(z) = q^{1/24}Π(1 − qⁿ)`. *Example:* `(η(z)/η(11z))¹²` is a function on `X₀(11)` with divisor `5(0) − 5(∞)`
+`[Lean: etaQuotient_rootExponents_eleven, etaQuot11_smul_of_criterion]`; its log-derivative is
+`(πi/12)·12·(E₂(z) − 11E₂(11z))` `[Lean: logDeriv_eta_div_eta_mul]`.
+
+**Cuspidal group** (old: "the group generated by the cusps", Ogg). The subgroup of the Jacobian `J₀(N)` generated by
+differences of cusps. At a prime `p` it is cyclic, generated by `(0) − (∞)`, of order `n_p = numerator((p − 1)/12)`
+(Ogg 1973, `[source, S]`; TauCeti's `cuspidalIndex`). *Example:* `n_p = 5, 11, 3, 97, 423` at 11, 23, 37, 389, 5077;
+the divisor of `(η(z)/η(pz))^{r_p}` is `n_p((0) − (∞))` `[Lean: etaQuotientOrder_etaRoot_zero,
+natCast_mul_etaQuotientOrder_etaRoot_one]`.
+
+**Eisenstein ideal** (old: "Mazur's ideal"). In the Hecke algebra `T` of `S₂(Γ₀(p))`, the ideal generated by
+`T_ℓ − (1 + ℓ)` for `ℓ ≠ p` and `1 + w_p`; `T/I ≅ ℤ/n_p` (Mazur 1977, `[source, S]`). Forms congruent to the Eisenstein
+series modulo `n_p` sit over it. *Example:* `det(3 − T₂)` on the cusp forms is divisible by `n_p`; the curve's factor
+`3 − a₂` is 5 at 11a1 and 3 at 37b1 (the Eisenstein curves), and a unit modulo 3 and 97 at 37a1 and 389a1
+`[script: eisenstein_split.py]`.
+
+**Modular symbol** (old: "the period `{α, β}`"; Birch, Manin). The class of the path from `α` to `β` in
+`H₁(X₀(N), cusps, ℤ)`. Integrating `f(z)dz` along it gives the periods of `f`, and `{0, i∞}` gives `L(f, 1)`; Manin's
+trick reduces every symbol to finitely many. *Example:* `L(E, 1)/Ω = 1/5, 0, 1/3, 0` for 11a1, 37a1, 37b1, 389a1, as
+rational numbers `[script: eisenstein_split.py]`.
+
+**Gross–Kudla–Schoen cycle** (old: "the modified diagonal"). On a triple product `X³` with base point `e`, the
+codimension-2 cycle `Δ₁₂₃ − Δ₁₂ − Δ₁₃ − Δ₂₃ + Δ₁ + Δ₂ + Δ₃`, null-homologous (Gross–Schoen 1995, `[source, P]`). Its
+height is the derivative of the triple-product `L`-function at the centre (Gross–Kudla 1992, `[source, P]`, on Shimura
+curves of squarefree level). *Example:* the local factor of `f ⊗ f ⊗ f` at a good prime is `Sym³` times the square of
+the factor of `f` at `s − 1` `[Lean: tripleProduct_local]`; the cycle itself is construction sheet CS-R2.

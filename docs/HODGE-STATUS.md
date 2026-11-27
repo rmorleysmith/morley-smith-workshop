@@ -1,6 +1,6 @@
-# Status: the Hodge thread (26 November 2026, after S48)
+# Status: the Hodge thread (27 November 2026, after S51)
 
-Where the workshop stands on the Hodge conjecture after rows S41–S48, what our own machinery can and cannot express,
+Where the workshop stands on the Hodge conjecture after rows S41–S48 and S51, what our own machinery can and cannot express,
 and the next batch. Grades as in the progress files: `[Lean]`, `[script]`, `[source, P]`, `[source, S]`, `[memory]`,
 `[hand]`. Claims by others that are unrefereed are marked *claimed*. Nothing here is a claim of progress on the
 conjecture; the workshop builds machinery and maps the ground.
@@ -113,6 +113,9 @@ None of these is connected to our lattice Hodge structures, and the first two ar
    (`weilClasses_circle_iff`). The algebraic side is the variational conjecture, a wall (§5).
    S48: the algebraic side as two named inputs (a seed at one member, and `SemiregularTransport` along a connected
    family), and the conditional theorem (`weil_algebraic_of_semiregularTransport`).
+   S51: the seed is placed, since `X × X̂` is S47's member `seedP Z` (`seed_member`, `[Lean]`). The transport now asks
+   for one `K`-rational polarisation of every member (`IsKRational`, `IsPolarisedBy`). Without it the input was false:
+   S47's family contains non-algebraic tori (stage 15(b), finding F5).
 5. **Degenerations** (narrowed). Monodromy invariance of subtorus classes is Lean; the limiting mixed Hodge structure
    and the theorem of the fixed part are not (`S47-LIMITS.md`, W3).
 6. **The Schottky thread** (two of three closed).
@@ -121,7 +124,8 @@ None of these is connected to our lattice Hodge structures, and the first two ar
    - Still open: agreement of the general Φ with the old degree-two `siegelPhi`.
 7. **Beyond dimension 4** (mapped, not built). The first open cases are written in our coordinates (the `det −3`
    sixfold; `ξ₄₄ ⊔ (22)` on `X^6_{44}`); no construction reaches them.
-8. **Integral classes in Lean** (narrowed by S48). Primitivity of `θ^c/c!` in every dimension, and the index and
+8. **Integral classes in Lean** (narrowed by S48 and S51; S51: the fibres and graphs span the Hodge classes of every
+   `E × E′` over `ℤ`, `integralHodgeConjectureFor_prod`, `[Lean]`). Primitivity of `θ^c/c!` in every dimension, and the index and
    quotient group of `NS ⊕ T` in `Λ²ℤ⁴` for `E_i × E_{Ni}`, are `[Lean]`. Still `[script]` or absent: discriminant groups
    in general, the integral wall's lower bound, torsion in cohomology (`S47-LIMITS.md`, W4).
 
@@ -139,7 +143,7 @@ The full ledger, with Lean names and what a new construction would need, is `doc
 | **The discriminant** | Markman's construction gives discriminant `(−1)ⁿ` only | the `det −3` Weil sixfold, identical to the split one over `ℝ`, Witt index 2 (S47 W5) |
 | **Reaching the open region** | dimension `≥ 6` abelian; `X^6_{44}` | mapped in our coordinates (S47 stage 8): the non-split sixfold; the 20 conjugates of `ξ₄₄ ⊔ (22)`, a CM-abelian case by Shioda–Katsura |
 
-## 6. The next batch (proposals after S48; the owner decides)
+## 6. The next batch (proposals after S48; the owner decides; S51's candidates are in §7)
 
 S47 carried out option A, with parts of B, C and D. S48 carried out the row on the conjecture of Birch and
 Swinnerton-Dyer in tandem with this thread, and proposal E (integral classes in Lean). Proposals:
@@ -157,3 +161,23 @@ Swinnerton-Dyer in tandem with this thread, and proposal E (integral classes in 
   `Λ⁴H₁` of a Prym fourfold.
 - **H. The leads** (`S47-LIMITS.md` §3 and `docs/S48-PROGRESS.md`, "Leads", `[speculation]`).
 - **S49** (on the roadmap, proposed): spinors and Hilbert spaces.
+
+## 7. Two rank ladders (S51, 27 November 2026)
+
+The account is `docs/S51-PACKAGE.md`; terms are in `docs/DICTIONARY.md` §12. Tate's form of the conjecture, the
+pole at the edge, is the cycle ladder's twin of the order of zero at the centre in Birch–Swinnerton-Dyer.
+
+- **`ρ = 2, 3, 4` on products of two elliptic curves** `[Lean]`. The Hodge classes are `ℤ² ⊕ Hom(E, E′)`, spanned over
+  `ℤ` by fibres and graphs (Lefschetz `(1,1)`, classical). The intersection form is `U ⊕ (Hom, −2·deg)`. `ρ = 4` iff
+  `τ` is quadratic. Over `𝔽_p` `[script]`: the pole of order 4 and `#Br(E × E) = n²` (Artin–Tate, Milne 1968).
+- **Codimension 2 and 3 on `Eⁿ`.** Products of divisors span `Hdg⁴` for `n = 2, 3` `[Lean]` and `n ≤ 6` `[script]`;
+  `Hdg⁶(E⁶)` of dimension 175 and 400 `[script]`; integral index 1 for `n ≤ 4` `[script]`. Classical (Murasaki,
+  Tankeev, Murty); the Lean is a coordinate check.
+- **The Weil classes.** The seed `X × X̂` is S47's member `seedP Z` `[Lean]`. Its Weil classes are Lefschetz classes:
+  `[hand]` from `lefAct_kLinear_det_one` `[Lean]`, with Milne 1999 `[memory]`. The polarised transport is S48's input,
+  corrected in S51 15(b). Products of divisors stop at the seed: off it the Lefschetz group is `U(H)` and the Weil
+  classes are exceptional (S47 5(a)).
+- **What did not move.** The walls of §5. No cycle class map. Exterior powers of Hodge structures (CS5).
+- **S51's candidates for the next batch** (Hodge side; the owner decides): `IsPolarisedBy H (seedP Z)` for the
+  Weil-type form of `X × X̂`; a rename of one of S48's two `weilRe`, so that `hseed` follows from `weil_mem` in Lean;
+  CS5; Schoen's surfaces (CS1, the target `Jfam 2 2 Q`).
