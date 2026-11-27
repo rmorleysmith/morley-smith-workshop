@@ -134,6 +134,16 @@ in S54 and S55 against Mathlib, TauCeti at our pin `522d48f`, the file tree of T
   `Complex.tendsto_euler_sin_prod`.
 - The cuspidal orders 5 at 11 and 11 at 23 (script): TauCeti `cuspidalIndex` (`EisensteinIdeal/CuspidalIndex.lean`).
 
+**S52, checked by a subagent and each citation confirmed by me in the source.** False, now corrected in place:
+the Hecke operator on the integral symbols ("neither has it": TauCeti `periodMap_heckeTCuspNat`); `ℚ(∛2)` ("no file":
+`CubeRootTwo.lean`, `GaloisGroups/Cubic.lean`); a correction of 27 Nov that said invariant theory had no symplectic
+counterpart (`range_brauerActionSymp_two_eq_centralizer`) and called the orthogonal two-strand case a first
+fundamental theorem; highest-weight theory for `sp₄` (`Algebra/Lie/HighestWeight/`); a stale pointer to a
+`ℚ₅(∛5)` file as being about `ℚ(∛2)`. Standing: no squeeze lemma or index-1 selection in the corpus; no Hodge
+structure on `⋀ᵏ` and no Hodge-class predicate; `dim S₂(Γ₀(37)) = 2` not in Lean (TauCeti has
+`finrank_weight_two_Gamma0_prime` and, on `main`, the genus of `X₀(N)`, but not dim `S₂` = genus); no worked Vélu
+identification; no Siegel distribution relation beyond the level-2 product; no skew Howe duality.
+
 **Claims that stand** (checked in file contents at the pin, and by file name on `main`): no Jacobian or divisor class group of a modular curve; Hecke's
 twisted theta series only on the imaginary axis (`Grossencharacter/Theta.lean`); no Hodge structure on an exterior
 power; no Borwein cubic theta functions or quintuple product.

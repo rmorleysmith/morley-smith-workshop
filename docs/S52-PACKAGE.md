@@ -234,7 +234,9 @@ how we reached our conclusions and what concepts took us there."
   among three pairings as a Bianchi identity, is now `bianchi`.
 - **The AI's errors, as recorded.** Search records four times said a piece was missing from TauCeti when it was
   there (the norm relation, Kolyvagin's derivative, the Lie action on exterior powers, the type submodule); each
-  is corrected in place with its date. A worked example quoted shell counts from memory and got one wrong; it was
+  is corrected in place with its date. The audit of 27 Nov 2026 (`docs/S55-PROGRESS.md`) found four more: the Hecke
+  operator on modular symbols through the period map (`periodMap_heckeTCuspNat`), the field `ℚ(∛2)`, the symplectic
+  two-strand invariant theory (a correction that was itself wrong), and highest-weight theory for `sp`. A worked example quoted shell counts from memory and got one wrong; it was
   checked against the Lean tables and fixed. The BSD input slip is §5.
 - **Mechanics.** The work ran as a loop: read the state, do one step, build, commit, record, stop. Each step's
   entry has the same shape (objects and maps; result with Lean names; a worked example with numbers; a picture; an

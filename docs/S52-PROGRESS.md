@@ -500,6 +500,11 @@ none. Outline: `docs/PROOF-OUTLINES.md`, "S52 step 2(a)". Search first: TauCeti 
 Hecke operators (`ModularSymbols/Hecke/`) and period maps; our S36 files (`Manin/LevelN.lean`) have the integrals
 `∫_a^b f` of a cusp form, Manin's relation along the path `0 → i∞`, and the symbols with their two relations. Neither
 has the Hecke operator acting on the integral symbols.
+*Correction, 27 Nov 2026 (audit, `docs/S55-PROGRESS.md`).* Wrong for TauCeti. `ModularSymbols/Period/Hecke.lean` has
+`TauCeti.ModularSymbols.periodMap_heckeTCuspNat`: at level `Γ₁(N)` the period map intertwines `T_n` on cusp forms with
+the transpose of `T_n` on symbols (the double-coset form is `periodMap_heckeSlashCuspFormEnd`). With `periodMap_symbol`
+and `heckeSymbol_symbol_eq_sum_of_rightCosets` (any coset representatives), in weight 2 this is the Hecke relation
+on every path between cusps. Our `ManinHecke.lean` is the case with explicit representatives on S36's integrals.
 
 **Where we came from, where we are going.** S35–S36 found the 5 of level 11 as a statement about paths: five times
 the path from `0` to `i∞` is a closed path on `X₀(11)`, because `1 + 2 − a₂ = 5`. That used the Hecke operator `T₂`
@@ -558,7 +563,7 @@ is a stationary weighing up to the factor `λ`.
 | Step 2(a): `hecke_cuspIntegral` at `p = 2` on the path `{g0, g∞}` | the three images are one or two unimodular paths each, four in all: `T₂` on symbols | later step | 2(b) |
 | Step 2(a): symbols depend on `(c : d)` | at a prime level the symbols are `N + 1` complex numbers with the 2-term and 3-term relations and the `T₂` relation: a finite linear system | later step | 2(b), 2(c) |
 | Step 2(a): the relation holds for every prime `p ∤ N` | `T₃` on symbols, to separate eigenforms where `T₂` does not | recorded: not needed at 37 and 389, where `a₂ = −2` is a simple root (S51 stage 7, by script) | — |
-| Step 2(a): the statement is for integrals of one form | the same for TauCeti's abstract modular symbols and their period pairing | out of scope for S52: S36's integrals are enough for the values | — |
+| Step 2(a): the statement is for integrals of one form | the same for TauCeti's abstract modular symbols and their period pairing | in TauCeti already (`periodMap_heckeTCuspNat`; corrected 27 Nov 2026, audit) | — |
 
 ## Step 2(b): `T₂` on Manin symbols (27 Nov 2026)
 
@@ -1502,6 +1507,13 @@ powers and no invariant theory (no first fundamental theorem for any classical g
 powers (`exteriorPower.lieMap`, `ExteriorAlgebra.derivationOfEnd`), and it has invariant tensors of the
 orthogonal group (`RepresentationTheory/ClassicalGroups/BrauerGenerators/Orthogonal/`, a first fundamental
 theorem). No symplectic counterpart was found.
+*Correction, 27 Nov 2026 (audit, `docs/S55-PROGRESS.md`).* This correction was itself wrong twice. The symplectic counterpart is there:
+`TauCeti.range_brauerActionSymp_two_eq_centralizer` (`BrauerGenerators/Symplectic/TwoStrands.lean`) and
+`TauCeti.invariantForms_stdSymplecticRep_eq_span_stdSymplecticBilinForm` (`ClassicalGroups/Symplectic.lean`). And
+for the orthogonal group TauCeti has the two-strand case (`range_brauerActionOrth_two_eq_centralizer`,
+`invariants_eq_span_matchingTensor_two`) and the reduction `range_brauerActionOrth_eq_centralizer_iff`, not a first
+fundamental theorem for every number of strands; for `O` and `Sp` alike that is absent at the pin and on `main`. For
+`GL`, Schur–Weyl duality is there (`centralizer_span_range_map_const_eq_range_permTensorActionAlgHom`).
 
 **Ladder line.**
 - **Rung.** The Weil rung at its seed: for fourfolds, "invariant ⇒ product of divisors" is in Lean in the degree
@@ -1535,7 +1547,8 @@ Euler-system or Kolyvagin code in Mathlib or TauCeti". The search this step made
 incomplete: at our pin (`522d48f`, 25 Nov 2026) TauCeti has both pieces, more generally than the lead asked. So
 this step proves nothing new for (a) and (b); it states them in the lead's form, and adds the one statement the
 library does not have, the value of the derivative on a character. Next: 7(c), the distribution relation of
-Siegel functions, which TauCeti does not have.
+Siegel functions, which TauCeti does not have. (Checked again 27 Nov 2026: TauCeti has only the level-2 product
+`siegelFunction_zero_half_mul_half_zero_mul_half_half`, `g₀g₁g₂ = 2ζ₈`, not the general relation.)
 
 **Objects and morphisms.**
 - `μ_m`: the `m`-th roots of unity; `ℚ(μ_m)`, the cyclotomic field. For a prime `ℓ ∤ m`, `ℚ(μ_m) ⊂ ℚ(μ_{mℓ})` has
@@ -2023,7 +2036,10 @@ first number with two representations is smaller (`91 = 3³ + 4³ = 6³ − 5³`
 **Search record.** Mathlib: `Mathlib/NumberTheory/FLT/Three.lean` (`fermatLastTheoremThree`,
 `cube_of_castHom_ne_zero`: cubes modulo 9 for its case 1), `FLT/Basic.lean` (`fermatLastTheoremFor_iff_rat`);
 no statement on 1729, taxicab numbers, or sums of three cubes. TauCeti: nothing on sums of cubes, and no file
-on the field `ℚ(∛2)` (corrected in row 6b: the two files first named here,
+on the field `ℚ(∛2)` (wrong, corrected 27 Nov 2026 in the audit: TauCeti has `ℚ(∛2)` in
+`NumberField/Global/Orders/CubeRootTwo.lean`, `cubeRootTwoOrder`, and `FieldTheory/GaloisGroups/Cubic.lean`,
+`discr_X_pow_three_sub_two`, `irreducible_X_pow_three_sub_two`, `natCard_gal_X_pow_three_sub_two`; neither gives the
+class number or the units, which `Cubic108` proves) (corrected in row 6b: the two files first named here,
 `LocalField/WorkedExamples/NonGaloisCubic.lean` and `SiegelFunction/ClassNumberOne.lean`, are about `∛5` over
 `ℚ₅` and about Siegel functions). Ours: `ParityObstruction.lean`
 (`exists_common_denominator`, reused), `Rank11.lean` (the template).
@@ -2196,7 +2212,8 @@ proof of the case `n = 3` is new: that the case follows from the rank of a curve
 the import closure of `CubeFermat.lean`, and a traversal of the 84325 constants the theorem depends on does not
 meet it. `Cubes.lean` (row 6) does import Mathlib's proof, for `rat_sum_two_cubes_ne_cube`; the same statement at
 1728 is now also `rat_sum_two_cubes_ne_1728_of_descent`, without it. The slip in row 6's search record is
-corrected there: TauCeti has no file on `ℚ(∛2)`.
+corrected there: TauCeti has no file on `ℚ(∛2)`. (Wrong too: see the correction at row 6, 27 Nov 2026. TauCeti has
+`CubeRootTwo.lean` and `GaloisGroups/Cubic.lean`; not the class number or the units.)
 
 **Search record.** TauCeti: `RingTheory/Norm/Basic.lean` (`PowerBasis.norm_algebraMap_sub_gen`, used for
 `N(1 − θ)`), `NumberField/Index/Discriminant.lean`, `EllipticCurve/DivisionPolynomial/NagellLutz.lean`
@@ -3011,7 +3028,9 @@ the coordinates on `A`.
 
 **What to read.** Cassels, *Lectures on Elliptic Curves*, the chapters on 2-descent; for the 3-isogeny between
 27a1 and 27a3, Silverman, *The Arithmetic of Elliptic Curves*, X.4 (descent by isogeny); TauCeti's
-`LocalField/WorkedExamples/NonGaloisCubic.lean` for what it already proves about `ℚ(∛2)`.
+`FieldTheory/GaloisGroups/Cubic.lean` and `NumberField/Global/Orders/CubeRootTwo.lean` for what it already proves
+about `ℚ(∛2)`. (First written as `LocalField/WorkedExamples/NonGaloisCubic.lean`, which is about `ℚ₅(∛5)`; a stale
+line left after row 6b, corrected 27 Nov 2026.)
 
 ### CS-Lef: the Lefschetz step at the seed for every `k` (sheet written after step 6, 27 Nov 2026)
 
@@ -3041,7 +3060,14 @@ step 4's lemmas. The obstacle is the quantifier over `k`: no finite check gives 
 **What is missing** (corrected 27 Nov 2026: the action of a Lie algebra on an exterior algebra by derivations is
 in TauCeti, `ExteriorAlgebra.derivationOfEnd` and `ExteriorAlgebra.LieAction`; and the orthogonal group has a
 first fundamental theorem there, the symplectic group does not). In Mathlib and TauCeti: highest-weight theory for `sp₄` beyond what Mathlib's `sl₂` triples
-give, and any fundamental theorem of invariant theory. In our own files: the bridge from the bitmask model to
+give, and any fundamental theorem of invariant theory.
+*Correction, 27 Nov 2026 (audit, `docs/S55-PROGRESS.md`).* Two parts of this were wrong. Highest-weight theory is in TauCeti
+(`Algebra/Lie/HighestWeight/`: `exists_isHighestWeightVector`,
+`existsUnique_isDominantIntegral_highestWeight_of_finiteDimensional_irreducible`, Verma, Weyl and Freudenthal files;
+it applies to `sp` through the instance `TauCeti.hasTrivialRadical_sp`, `Algebra/Lie/Symplectic/Killing.lean`; the
+existence theorem assumes an algebraically closed field). Invariant theory: both `O` and `Sp` have the two-strand
+case and `GL` has Schur–Weyl duality (see the correction at the step-4 search record); the theorem for every number
+of strands is absent for both. Skew Howe duality is in neither library: that part stands. In our own files: the bridge from the bitmask model to
 `ExteriorAlgebra` (CS5) — **done for `k = 2`**, queue row 8 (`LefschetzExteriorPower.lean`).
 
 **What to read.** H. Weyl, *The Classical Groups*, ch. VI; R. Howe, *Remarks on classical invariant theory*
