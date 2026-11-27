@@ -2680,8 +2680,8 @@ ten generators of `sp₄` (step 6); the kernels of `J`, and of `e` and `f`, on `
    position where the other nine have 0 (`spE_spPos`).
 
 **Worked example 1: a finite count becomes an infinite statement.** The shells: `r_A(2) = 2`, `r_B(2) = 0`,
-`r_C(2) = 2`, `r_D(2) = 0`: `2 + 0 = 2 + 0`. At `m = 2`: `2 + 4 = 4 + 2`. Step 3(b) checked 13 such
-equalities. A modular form of weight 2 on `Γ₀(37)` has at most `2·38/12 = 6` zeros at the cusp `∞` unless it
+`r_C(2) = 2`, `r_D(2) = 0`: `2 + 0 = 2 + 0`. At norm 4: `2 + 2 = 0 + 4`. At norm 24: `16 + 20 = 12 + 24`
+(`shellsA`, …, `shellsD` in `Shells37.lean`). Step 3(b) checked 13 such equalities. A modular form of weight 2 on `Γ₀(37)` has at most `2·38/12 = 6` zeros at the cusp `∞` unless it
 is zero; a form whose expansion begins at `q⁷` has 7. So the thirteen equalities force all of them: for every
 norm, the lattices `A` and `B` together represent it as often as `C` and `D` together.
 
