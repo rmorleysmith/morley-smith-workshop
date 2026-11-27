@@ -93,7 +93,7 @@ Epstein zeta `E*(z, s) = Σ_c Σ_d y^s/|cz + d|^{2s}`. Dedekind's `η(z) = q^{1/
 7. Assemble: `π²y/3 + (2πγ − π log y − 2π log 2) + 2·2π(−log|η| − πy/12)
    = 2π(γ − log 2 − log(√y|η|²))`.
 
-**What is missing.** Steps 1–4 and 7. The unimodal sum–integral bound (step 2) is the only estimate not in a
+**What is missing.** Steps 1–4 and 7 (steps 5 and 6 are done). The unimodal sum–integral bound (step 2) is the only estimate not in a
 library. Mathlib has `AntitoneOn.integral_le_sum` and `AntitoneOn.sum_le_integral` on the two half-lines.
 
 **Done** `[Lean]`, standard axioms:
@@ -104,6 +104,9 @@ library. Mathlib has `AntitoneOn.integral_le_sum` and `AntitoneOn.sum_le_integra
   One factor `1 − qⁿ` for each `n` becomes one row `c` of the lattice for each `c`, by `−log(1 − w) = Σ w^c/c` and
   a swap of the double sum.
 
-On the tori: the two theorems say that **at `s = 1`, the row `c` of the torus `ℂ/(ℤ + ℤz)` contributes, beyond
+- `TauTrack/S54/KroneckerRows.lean`, `tsum_row_excess`: **`Σ_{c ≥ 1}(y·Σ_d 1/|cz + d|² − π/c) = −2π log|η(z)| − π²y/6`**,
+  steps 5 and 6 assembled. The row `c` of the torus at `s = 1` is computed by `hasSum_row` at the point `cz`.
+
+On the tori: the theorems say that **at `s = 1`, the row `c` of the torus `ℂ/(ℤ + ℤz)` contributes, beyond
 its smooth average `π/c`, exactly the `c`-th term of `−2π log|q^{−1/24}η(z)|`**. Dedekind's product over `n` and
 the sum over the rows of the lattice are the same double sum, read in the two orders.
