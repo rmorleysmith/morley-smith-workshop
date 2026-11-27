@@ -169,3 +169,33 @@ and it can come from the lattice `ℤ[ω]` (as `S42/GaussPsiL.lean` does at `ℤ
 What it says for the eta quotient: stage 4 (the wall) is now a statement about `η(3z)²η(9z)²` alone. Its coefficient
 `c(p)` equals `a_p` for every prime `p ≡ 1 (mod 3)` if and only if `c(p) ≡ 2 (mod 3)` and `4p − c(p)²` is `27` times
 a square.
+
+## Strand C, stages 3 and 6 at level 32: `y² = x³ − x`, and Frobenius on `H²(E_i × E_i)` (27 Nov 2026)
+
+`[Lean]` `TauTrack/S54/QuarticCount.lean`, `TauTrack/S54/Gauss32.lean`. Standard axioms. No modular form is used.
+
+- `card_quartic32`: with a character `χ` of order 4, **`#{(x, y) : y² = x³ − x} = q + J(χ, χ²) + conj J(χ, χ²)`**. The
+  number of square roots of `c` is `1 + χ²(c)` and `χ²(x) = χ(x²)`, so the count is a sum over `t = x²`.
+- `jacobiSum_sq_eq`: **`J(χ, χ²) = χ(−1)·J(χ, χ)`**, by the substitution `t = (1 + u)/2` and `−4 = (1 + j)⁴`.
+- `gauss32`: **`a_q = −2m` with `q = m² + 4k²` and `m ≡ 2k − 1 (mod 4)`** for `q ≡ 1 (mod 4)`. The Jacobi sum
+  `χ(−1)J(χ, χ) = m + 2ki` has norm `q` (Mathlib) and is `≡ −1 (mod (1 + i)³)` (TauCeti).
+- `gauss32_unique`, `frobeniusTrace_curve32_eq`: at a prime `p ≡ 1 (mod 4)` these conditions determine `a_p`. Worked:
+  `a₅ = −2`, `a₁₃ = 6`, `a₁₇ = 2` (they agree with stage 0(a) and LMFDB 32.a). For `q ≡ 3 (mod 4)`, `a_q = 0` is
+  TauCeti's.
+
+**The Hodge rung (stage 6)**, `trace_H2_split` and `trace_H2_inert`. The trace of Frobenius on `H²(E_i × E_i)` is
+`2q + a_q²` by Künneth `[hand]`. In Lean:
+- `q ≡ 1 (mod 4)`: `2q + a_q² = 4q + (π² + π̄²)`, with `π = −(m + 2ki)`. Four eigenvalues `q`.
+- `q ≡ 3 (mod 4)`: `2q + a_q² = 3q − q`. Three eigenvalues `q` and one `−q`.
+
+On S43's four curves (`E × 0`, `0 × E`, `Δ`, `Γ_i`, the base case of the Hodge work): the first three are defined over
+`ℚ`, so Frobenius fixes their classes at every prime: the `3q`. The graph `Γ_i` of the complex multiplication is
+defined over `ℚ(i)`. At a split prime Frobenius fixes it: the fourth `q`. At an inert prime Frobenius exchanges
+`Γ_i` and `Γ_{−i}`, and since `[Γ_i] + [Γ_{−i}]` is a combination of the first three, the remaining direction has
+eigenvalue `−q`. So the fourth Hodge class is counted by `χ₋₄(p)·q`, the local factor of
+`L(χ₋₄, s − 1) = ζ_{ℚ(i)}(s − 1)/ζ(s − 1)`. This is Tate's conjecture for `E_i × E_i` seen prime by prime: the
+order of the pole of `L(H², s)` at `s = 2` is 3 over `ℚ` and 4 over `ℚ(i)`, the ranks of the two Néron–Severi groups
+(stage 0(a) measured 2.95 and 3.93). The remaining factor `π² + π̄²` is the transcendental part `T(E_i × E_i)`, of
+rank 2 and Hodge type `(2, 0) + (0, 2)`: the Hecke character `ψ²`.
+
+The same algebra holds at level 27: `a = −(J + J̄)` and `JJ̄ = q` give `2q + a² = 4q + J² + J̄²` at split primes.
