@@ -554,8 +554,9 @@ tori:
 | `ℂ/ℤ[ω]` | `η(3z)²η(9z)²` | `Θ_hex(3z)`, over `ℤ[ω]` | `η(3z)²η(9z)²·Θ_hex(3z)` |
 
 **The transcendental lattice of `E × E` is the form of the curve multiplied by the theta series of the lattice of
-the curve.** In lattice points: the curve is `Σ α·q^{N(α)}`, the surface is `Σ α²·q^{N(α)}`, and the theta series is
-`Σ q^{N(α)}`; the weights `1, α, α²` are the harmonic polynomials of degree 0, 1, 2 on the plane. This is the split
+the curve.** In lattice points, at `ρ`: the curve is `Σ α·q^{N(α)}` and the surface is `Σ α²·q^{N(α)}`, both over
+`α ∈ 1 + 3ℤ[ω]`, and the factor between them is `Θ_hex(3z) = Σ q^{N(γ)}` over `γ ∈ √−3·ℤ[ω]`. The weights `1, α, α²`
+are the harmonic polynomials of degree 0, 1, 2 on the plane. This is the split
 of 25 Nov on the form side: the Hodge classes are the terms `3p + χ(p)·p` (Eisenstein, poles), and what is not
 algebraic is the theta series with the weight `α²`.
 
