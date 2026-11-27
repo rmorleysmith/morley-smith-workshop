@@ -16,6 +16,35 @@ Plan: `docs/S54-PLAN.md`. Key fact behind it: `docs/S52-PROGRESS.md`, "Key fact:
   or the tau function as they're constructs which are helping us progress the most with fleshing out the details on a
   more fundamental level."
 
+- **28 Nov 2026, in a fork** (relayed to this session on his instruction), three messages:
+  1. "I read you mentioned Catalan numbers earlier, can you tell me where that comes in? I have some other questions
+     as well: You mentioned at level 32 the eta quotient factors into two one-variable theta series, each a triple
+     product. Could you elaborate on that for me please? I'm thinking about the original corpus, and the
+     visualization of the siegel modular form on the poincare disk, I think a cayley construction? It reveals a
+     constantly splitting pattern, which we identified like "knots" or the "roots", and they are the points on the
+     lattice. Following the above, can you detail the factoring and the splitting thus far in the process, in simple
+     language. Do we have the links between the siegel work  and the eta function appropriately filled out?"
+  2. "Ok, we should do that. We want to be bringing the eta machinery up to speed now with the siegel machinery,
+     since we can reason about the objects we are passing in to the siegel modular form in more detail, right? And of
+     course, the space of cusp forms. How does the eta quotient behave in tandem with the eisenstein integers? Or our
+     other 4 curves? I also just remembered something I wanted to mention, could you state the wallis product formula
+     for pi for me please? I'm speculating on how it could tell us more, since by definition of the "nome", we're
+     including it and it's a transcendental number. What can we deduce between that formula and it's relation to the
+     basel problem, and our observations on how square reciprocals behave our space."
+  3. "The nome is a variable yes but I was talking about pi itself, I missed a word, sometimes the thoughts come
+     faster than I can type. This all sounds like really good news, and I think this is what I wanted to get at
+     before, but we didn't have the understanding and architecture behind it yet. Please notify the main thread of
+     how we can continue, since I think the idea is to zoom out another level, but I could be wrong about that. We're
+     looking for a higher level pattern I believe. Make sure to remind the main session to keep referring back to our
+     Hodge and BSD work, and all the adjacent work we have, so we don't miss some obvious connections or ways through"
+
+  Corrections given in the fork: the map to the disc is the Cayley *transform*; Gauss's and Jacobi's series are two
+  special cases of the one triple product, not each a triple product. Ideas log checked: Catalan's constant
+  `L(2, χ₋₄)` was given on 16 Nov 2026; knots on 17 and 19 Nov; the Cayley transform is in the June caption of
+  figure `02_e4_disk.png` (`Fugue/01-atlas/figure-atlas.md`); the "higher view" on 27 Nov. New here: the Wallis
+  product, the question of how the eta quotient sits beside the Siegel machinery and the four curves, and the
+  request to zoom out one level.
+
 Ideas log checked (`~/Math/private/ideas/IDEAS-LOG.md`). Dedekind zeta was given on 10, 11 and 16 Nov 2026. Dedekind
 cuts, eta and sums appear as "three different things by the same person" in the entry of 16 Nov. New here:
 Dedekind's work as a whole, read on the tori.
@@ -350,3 +379,82 @@ script (stage 0(a): 429 primes).
 | C1, C2(b), C2(c), C2(a) at 27 | not started (small) |
 | T1, T2 (three tori at `−23`), K2, K3, R3 | not started |
 | package (S54-PACKAGE, DICTIONARY §14, ROADMAP row) | not written |
+
+## The Siegel–eta sheet, and one level up (28 Nov 2026, on the owner's direction)
+
+### Proved today `[Lean]`, standard axioms
+
+- `S54/GaussSeries.lean`, **`pent_sq_eq`: `P(x)² = P(x²)·Σ_{m ∈ ℤ}(−1)^m x^{m²}`** as an identity of power series (the
+  limit of `gauss_finite`). In eta terms: `η(τ)²/η(2τ)` is the theta series of the lattice `ℤ` with the sign
+  `(−1)^m`, i.e. the theta series of `ℤ` at `τ + 1`.
+- `eta32Series_eq_theta`: **`η(4z)²η(8z)² = η(8z)³·θ(4z)`**, the product of the theta series of `ℤ` with a linear
+  weight (Jacobi) and the signed theta series of `ℤ` (Gauss). So the form of the curve `E_i` is a weighted theta
+  series of `ℤ ⊕ ℤ`, the Gaussian integers, and it is a product because the lattice is an orthogonal sum. That is the
+  product rule `Θ_{L ⊕ M} = Θ_L·Θ_M` of `Siegel/Theta.lean` (`siegelTheta_orthSum`), with a weight on one summand.
+- `S54/KroneckerCM.lean`, Kronecker's limit formula at the CM point `i`, where the corpus has
+  `E*(i, s) = 4ζ(s)L(s, χ₋₄)` (`Zeros/TwoSquares.lean`):
+  - **`LFunction_chiFour_one`: `L(1, χ₋₄) = π/4`.** The pole of the Epstein zeta of a torus has residue `π` for every
+    torus; for the square torus it is `4L(1, χ₋₄)`. This is the class number formula of `ℚ(i)`, read off the torus.
+  - **`kronecker_at_I`: `2π(γ − log 2 − log|η(i)|²) = πγ + 4L′(1, χ₋₄)`.** The value of eta at the point `i` is the
+    derivative of the Dirichlet `L`-function at `1` (K3 of the plan, at `i`, now in Lean and not only by script).
+  - `laurent_of_mul_zeta`: the general step (`F = A·ζ`, limit `K` ⟹ `A(1) = π`, `K = γA(1) + A′(1)`), ready for `ρ`,
+    where `E*(ρ, s) = 6(√3/2)^s ζ(s)L(s, χ₋₃)` is in `Zeros/EisensteinLattice.lean`.
+
+### The sheet (objects, what joins them, what is missing)
+
+**The knots.** The June figures 01 and 02 show `E₄ = Θ_{E₈}` on the half-plane and, under the Cayley transform, on
+the disc; the caption marks its one zero at `ρ` `[June caption, checked]`. The images of `ρ` under the modular group
+are the "knots". `ρ` is the torus `ℂ/ℤ[ρ]`, the curve `y² + y = x³` of level 27. The other form of level 1, `E₆`,
+has its zero at `i` `[memory]`, the torus `ℂ/ℤ[i]`, the curve `E_i` of level 32. So the two knots of the level-1
+picture are the two curves of the CM triangle.
+
+**Interior and boundary.** An eta quotient has no zero in the half-plane (`etaQuotient_ne_zero`, TauCeti; used in
+S52): all its zeros are at the cusps, the boundary circle of the disc. `E₄` and `E₆` have their zeros inside, at the
+knots. The bridge is `Δ = η²⁴ = (E₄³ − E₆²)/1728` `[memory; to be located in Mathlib]`: the interior zeros cancel.
+
+**What is fed to the Siegel form.** `Siegel/Theta.lean` has `Θ_{L ⊕ M} = Θ_L·Θ_M` and the block formula. S52 has
+the cusp forms of degree 2 on the diagonal (zero below weight 12, a multiple of `Δ ⊗ Δ` at 12). With `pent_sq_eq`
+the theta series of `ℤ` is an eta quotient, so for a lattice built from copies of `ℤ` the input of the Siegel theta
+series is a product of eta quotients.
+
+**Missing** (each a definite next step):
+1. `pent_sq_eq` as an identity of functions on the half-plane: `siegelTheta` of the lattice `ℤ` in degree 1 at
+   `2τ + 1` equals `η(τ)²/η(2τ)` (the series is done; the `Rep` step and the lattice `ℤ` as a `Submodule` are not).
+2. The unsigned theta `Σ q^{m²} = η(2τ)⁵/(η(τ)²η(4τ)²)` `[memory]`.
+3. Jacobi's identity as a series identity (`P³`), the limit of `jacobi_finite`. At present it is used through
+   congruences only.
+4. A route for `E₈`: its theta series `E₄` is not an eta quotient (it has an interior zero). It must go through `Δ`.
+5. `eta32Form` and `η(4z)⁶` against the degree-2 diagonal theorem.
+
+### One level up: Eisenstein part and cusp part (a proposal for the map; the owner decides)
+
+Every object of the last weeks splits in the same two parts.
+
+| object | Eisenstein part (zeros inside, at CM knots; `ζ` and Dirichlet `L`) | cusp part (zeros only at cusps; eta quotients) | status |
+|---|---|---|---|
+| level 1 | `E₄` (zero at `ρ`), `E₆` (zero at `i`) | `Δ = η²⁴`, `τ(n)` | `[June]`, `[memory]` |
+| `H²(E_i × E_i)`, Frobenius | `3p + χ₋₄(p)·p`: the four curves (S43) | `c_p(η(4z)⁶)`: the transcendental lattice | `[Lean]` `trace_H2_eq_eta` |
+| the curve `E_i`, `H¹` | none (`H¹` has no algebraic classes) | `η(4z)²η(8z)²`, `a_p` | `[Lean]` `modularity_curve32` |
+| Epstein zeta of a torus | the pole, residue `π`; at `i`: `4L(1, χ₋₄)` | the constant term: `log(√y·\|η\|²)` | `[Lean]` K1, `LFunction_chiFour_one` |
+| at a knot | `L′(1, χ)` | `\|η(knot)\|` | `[Lean]` at `i`: `kronecker_at_I` |
+| Siegel degree 2, on the diagonal | (Eisenstein series restrict to products) | zero below weight 12; `Δ ⊗ Δ` at 12 | `[Lean]` S52 |
+| theta of `ℤ` | (the constant term 1) | `η(τ)²/η(2τ)` | `[Lean]` `pent_sq_eq` |
+
+Reading for the two targets:
+- **Hodge.** The algebraic classes are the Eisenstein part of `H²`: they show as `ζ` and Dirichlet factors, with
+  poles. What is not algebraic is a cusp form. "The split" of 25 Nov (theta sees the diagonal blocks, Hodge lives in
+  the cross terms) is this split.
+- **BSD.** The rank is a statement about the cusp part at its centre (`L(E, 1)`), and the regulators and periods
+  are on the Eisenstein side. Kronecker's formula is the one place where the two parts are tied by an exact
+  identity at a knot: `|η(i)|` on the cusp side equals `L′(1, χ₋₄)` on the Eisenstein side.
+- **Level 27** (the wall CS-C4-27) is the knot `ρ` itself. The same comparison at `ρ` is ready on the Eisenstein
+  side (`laurent_of_mul_zeta` with `E*(ρ, s)`); the cusp side needs the hexagonal theta series.
+
+### Wallis, Basel and the `1/24` (answer to the owner's question; `[memory]` unless marked)
+
+Wallis: `π/2 = ∏ 4n²/(4n² − 1)`. Basel: `ζ(2) = π²/6`. Both are Euler's product `sin(πx) = πx·∏(1 − x²/n²)`: Wallis
+is its value at `x = 1/2`, Basel is its `x²` coefficient. Jacobi's triple product is the `q`-version of the same
+product. In our proof of Kronecker's formula `[Lean]`: the row `c = 0` of the torus contributes `2y·ζ(2) = π²y/3`,
+which is exactly `−4π log|q^{1/24}|`, the leading factor of eta; the rows `c ≥ 1` were summed by the cotangent
+series, the logarithmic derivative of the sine product. So Basel's `π²/6` is the `1/24` of eta, and the sine product
+is what turns each row of the torus into a factor `(1 − qⁿ)`.
