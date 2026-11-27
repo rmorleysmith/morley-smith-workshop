@@ -450,7 +450,9 @@ TauCeti's `Geometry/Hodge/` has duals, products and internal Hom, but no exterio
   natural question; nothing is claimed.
 
 - (owner's direction, 27 Nov 2026, relayed from a side session) **Euler systems, and where we came from.** No
-  Euler-system or Kolyvagin code in Mathlib or TauCeti (the side session's search); TauCeti has the Siegel units on
+  Euler-system or Kolyvagin code in Mathlib or TauCeti (the side session's search; *corrected in S52 step 7(a), 7(b)*:
+  TauCeti has the cyclotomic norm relations, `NumberTheory/Cyclotomic/NormRelation.lean`, and Kolyvagin's
+  derivative, `Algebra/MonoidAlgebra/KolyvaginDerivative.lean`); TauCeti has the Siegel units on
   `X(N)` (`siegelMeromorphicFunction`, under Kubert–Lang's conditions) but no distribution relation. Ledger rows
   "Euler-system direction"; physical readings `docs/PHYSICS-LINKS.md` A20–A22; the Lean pieces are step 7 of the
   proposed staging (`docs/S51-PACKAGE.md` §10).

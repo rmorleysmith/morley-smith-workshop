@@ -5329,3 +5329,13 @@ for 5.
    kernel has dimension 6.
 7. **The Weil combinations.** Members of a span.
 
+### S52 steps 7(a), 7(b). The cyclotomic norm relation; Kolyvagin's derivative on a character (`tau-track/TauTrack/S52/EulerPieces.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms. (a) and the identity of (b) are TauCeti's theorems, specialised.
+1. **(a)** TauCeti: the minimal polynomial of `ζ_{mℓ}` over `F(μ_m)` times `X − η^{ℓ'}` is `X^ℓ − η`; evaluate at
+   1. Over `ℚ` the cyclotomic polynomial is irreducible (Mathlib), which is the hypothesis.
+2. **(b)** TauCeti: `(σ − 1)·Σ i·σ^i` telescopes to `m·σ^m − Σ σ^{i+1}`.
+3. **On a character.** Apply the ring homomorphism `ℤ[R] → R` that is the identity on the monoid `R` to (b) at
+   `σ = ω`: `(ω − 1)·Σ i·ω^i = m − Σ ω^{i+1}`.
+4. **The norm vanishes.** `(ω − 1)·Σ_{i<m} ω^{i+1} = ω·(ω^m − 1) = 0`, and `ω ≠ 1` in a domain.
+
