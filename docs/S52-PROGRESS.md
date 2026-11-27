@@ -146,6 +146,16 @@ valuable to show how we reached our conclusions and what concepts took us there.
   `η(z)`, which is a product over `n` of `(1 − qⁿ)` (a `q`-product, not an Euler product over primes). The synthesis
   is recorded below under "Key fact: one ladder". The plan it asked for is `docs/S54-PLAN.md`, proposed and not
   agreed.
+- **27 Nov 2026, in a fork** (asking about the lead "Sums of two cubes, one curve for each `n`"; relayed to this
+  session on his instruction): "Does this lead have any use for us?
+
+  Not proved: anything about x³ + y³ = n for n ≠ 1. The substitution turns that into one curve Y² + nY = X³ for each
+  n; it is recorded as a lead, nothing done."
+  (The second paragraph is his quotation of the loop's own report.) After the fork's answer and its offer to pass it
+  on: "Please do".
+  Ideas log checked: on 16 Nov 2026 he gave taxicab numbers and sums of cubes, and the log's reading of that entry
+  has `x³ + y³ = (x + y)(x + ρy)(x + ρ²y)` (item 6). New here: the question of what the family `x³ + y³ = n` is
+  for. The fork's answer is recorded under the lead (Leads, "Sums of two cubes, one curve for each `n`").
 
 ## The steps
 
@@ -3254,6 +3264,29 @@ and not agreed.
   `ℚ(∛(2n²))`. For `n = 1` this is row 6b. For `n = 13` (`(7/3)³ + (2/3)³`) and `n = 1729` there are points, so
   the descent can only bound the rank. The first `n` to try are those with `n ≡ ±4 (mod 9)` small and no
   representation known. `[hand]`; nothing done.
+  **What it is for** (a fork's answer to the owner, 27 Nov 2026; statements about others' results are `[memory]`,
+  not yet checked against sources):
+  1. *A rank ladder where modularity is not an input.* Every curve of the family has `j = 0` and CM by `ℤ[ρ]`. Its
+     `L`-function is a Hecke `L`-function of `ℚ(ρ)`, and `a_p` is a Jacobi sum: `0` for `p ≡ 2 (mod 3)`, read from a
+     cubic residue symbol for `p ≡ 1 (mod 3)` `[memory: Deuring; the Jacobi-sum count]`. At 11a1 and 37a1
+     modularity is the named input we cannot remove. Here the corresponding statement is built from pieces we have
+     (S42's Hecke characters, Mathlib's Gauss and Jacobi sums). For `y² + y = x³`, where rank 0 and `#E(ℚ) = 3` are
+     ours (`Rank27.lean`, `CubeFermat.lean`), a BSD statement could rest on fewer inputs than at 11a1. This is the
+     CM triangle of S54 strand C at level 27 (`docs/S54-PLAN.md`; stage 0(a) checked `a_p = π + π̄` there by script).
+  2. *A second ladder of ranks 0, 1, 2 in one family* `[memory, to check]`: rank 0 at `n = 1` (ours), 3, 4, 5;
+     rank 1 at `n = 6 = (17/21)³ + (37/21)³`, 7, 9, 13; rank 2 at `n = 19 = 3³ − 2³ = (5/2)³ + (3/2)³`. It is the twin
+     of S51's 11a1 / 37a1 / 389a1, with the `L`-function explicit at every rung.
+  3. *The owner's numbers.* The standard form is `Y² = X³ − 432n²` `[memory]`. At `n = 2` this is
+     `Y² = X³ − 1728`, isogenous to `y² = x³ + 1`, whose form is `η(6z)⁴` `[memory]`; it sits next to `η(3z)²η(9z)²`
+     on queue row 14's list.
+  Also `[memory]`: Sylvester, Pépin and Lucas: a prime `p ≡ 2, 5 (mod 9)` is never a sum of two rational cubes, by
+  descent, one argument for infinitely many `n`. Alpöge–Bhargava–Shnidman (2022): positive proportions of integers
+  are, and are not, sums of two rational cubes, by averaging 2-Selmer groups over this family.
+  *The limit.* Our 2-descent does not scale across the family: its field `ℚ(∛(2n²))` changes with `n`, so each `n`
+  needs its own class number and units, as `Cubic108.lean` did at `n = 1`. The uniform tool is the 3-isogeny descent
+  over the fixed field `ℚ(ρ)`, which we have not built; Mathlib's proof of Fermat for cubes is that descent at
+  `n = 1`. Candidate targets: (a) the Jacobi-sum formula for `a_p` on `y² + y = x³`, modularity of a CM curve as a
+  theorem; (b) the 3-isogeny descent over `ℚ(ρ)`, aimed at Sylvester's primes. Listed in `docs/S52-PACKAGE.md` §8.
 
 - **Three motifs from the anchors** (a side session's reading of the owner's question of 27 Nov 2026 on `τ`, eta
   quotients, eigenforms and cusp forms; received after the loop closed).

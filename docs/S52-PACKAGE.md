@@ -258,6 +258,11 @@ on how we get on."
   theorem `finrank_cuspForm_etaPair` reduces to one coefficient; and the CM levels 27 and 32, where the eta
   quotient, a theta series of `ℤ[ρ]` or `ℤ[i]` with a Hecke character, the `L`-function and the curve could be one
   object with no modularity input (`docs/S52-PROGRESS.md`, Leads, "Three motifs from the anchors").
+- **Sums of two cubes, `x³ + y³ = n`** (the owner asked what the lead is for, 27 Nov 2026; a fork's answer, in
+  `docs/S52-PROGRESS.md`, Leads). One curve `Y² + nY = X³` with CM by `ℤ[ρ]` for each `n`, with ranks 0, 1, 2 at
+  `n = 1, 6, 19` `[memory]`. Two targets: (a) `a_p` of `y² + y = x³` as a Jacobi sum, which would remove the
+  modularity input from a BSD statement at level 27 (it overlaps S54 strand C); (b) the 3-isogeny descent over
+  `ℚ(ρ)`, which works uniformly in `n` and is aimed at Sylvester's primes `p ≡ 2, 5 (mod 9)`.
 - **A Hodge structure on `⋀ᵏ` of a weight-one structure** in TauCeti's framework, which would let §3's theorems
   be statements about `HodgeStructureOn`.
 
