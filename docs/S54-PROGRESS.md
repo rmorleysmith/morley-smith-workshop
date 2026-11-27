@@ -200,7 +200,7 @@ rank 2 and Hodge type `(2, 0) + (0, 2)`: the Hecke character `ψ²`.
 
 The same algebra holds at level 27: `a = −(J + J̄)` and `JJ̄ = q` give `2q + a² = 4q + J² + J̄²` at split primes.
 
-## Stage 4 at level 32: an elementary route to the closing edge (found 27 Nov 2026; in progress)
+## Stage 4 at level 32: an elementary route to the closing edge (found and closed 27 Nov 2026)
 
 **CS-C4-32 (construction sheet).** Objects: `f = η(4z)²η(8z)² = q∏(1 − q^{4n})²(1 − q^{8n})²`; the curve
 `E_i : y² = x³ − x` with `a_p` known from `gauss32`. With `P(x) = ∏(1 − xⁿ)` (Mathlib's `pentagonalSeries`):
@@ -227,3 +227,36 @@ What is missing: (G) and (J). Both follow from Jacobi's triple product, which is
 The level 27 edge does not fall to this: `η(3z)²η(9z)²` has no factorisation into one-variable theta products
 (no eta quotient `η(z)^a η(3z)^b` of weight `1/2` is holomorphic at both cusps). It needs the two-variable cubic theta
 functions (the Borweins' `b`, `c`) or Hecke's theta series on all of `ℍ`.
+
+### Closed (27 Nov 2026): `a_p(E_i) = c_p(η(4z)²η(8z)²)` at every prime, with no input
+
+`[Lean]`, standard axioms, no `sorry`, `axiom` or `native_decide`. Five files:
+
+- `S54/TripleFinite.lean`: **Jacobi's triple product in finite form.** For `Q_M(z) = ∏_{k<M}(1 + x^{2k+1}z)(z + x^{2k+1})`
+  over any commutative ring: the functional equation `Q_comp`, the recursion `coeff_rec`, and in a domain the closed
+  form `coeff_closed`: `b_j·∏_{k<i}(1 − x^{2(k+1)}) = x^{(j−M−1)²}·∏_{k<i}(1 − x^{2(j+1+k)})`. Neither Mathlib nor TauCeti
+  had the triple product.
+- `S54/TripleSpecial.lean`: `gauss_finite` (the value at `z = −1`) and `jacobi_finite` (the derivative at the root
+  `z = −x`), exact identities at every `M`.
+- `S54/Eta32Series.lean`: `eta32Series = q·P(q⁴)²·P(q⁸)²` with Mathlib's `pentagonalSeries`, and
+  `coeff_eta32Series`: **`c(n) = Σ_{4m² + (2m′+1)² = n} (−1)^{m+m′}·m′`**. The eta quotient is a theta series of `ℤ[i]`
+  with the weight `m′`: Hecke's theta series, obtained here from products and not from Poisson summation.
+- `S54/Modularity32.lean`: `two_squares_unique` (a prime is `A² + 4B²` in one way up to signs),
+  `coeff_eta32Series_prime` (`c(p) = −2m₀`), and
+
+  **`frobeniusTrace_curve32_eq_coeff : (curve32 (ZMod p)).frobeniusTrace = coeff p eta32Series`** for every prime `p`.
+
+  At `p = 2` and `p ≡ 3 (mod 4)` both sides are `0`.
+
+The three corners of the triangle at level 32 are now joined in Lean: the curve `y² = x³ − x` (point counts), the
+Hecke character of `ℚ(i)` (the Jacobi sum `m₀ + 2ki`, primary), and the eta quotient `η(4z)²η(8z)²` (its
+coefficients). The meeting point is the representation `p = m₀² + 4k²` and its uniqueness.
+
+What it gives for BSD: for `E_i` (32a2) the equality of `a_p` with the coefficients of a modular form is a theorem of
+the corpus, not a named input. What it does not yet give: `eta32Series` as the `q`-expansion of TauCeti's
+`etaQuotientCuspForm` on `Γ₀(32)` (stage 2(a), the pattern of `S52/EtaPairForm.lean`), the coefficients at composite
+`n` (multiplicativity), and the value `L(E_i, 1)`.
+
+By-products, reusable: Jacobi's `∏(1 − xⁿ)³ = Σ(−1)^m(2m + 1)x^{m(m+1)/2}` in finite form is the identity behind
+Ramanujan's proofs of the partition congruences and it writes `Δ = (η³)⁸` as an eight-fold sum; Gauss's
+`∏(1 − xⁿ)²/(1 − x^{2n}) = Σ(−1)^m x^{m²}` is the theta function of the lattice `ℤ`.
