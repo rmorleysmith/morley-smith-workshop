@@ -397,8 +397,15 @@ script (stage 0(a): 429 primes).
     torus; for the square torus it is `4L(1, χ₋₄)`. This is the class number formula of `ℚ(i)`, read off the torus.
   - **`kronecker_at_I`: `2π(γ − log 2 − log|η(i)|²) = πγ + 4L′(1, χ₋₄)`.** The value of eta at the point `i` is the
     derivative of the Dirichlet `L`-function at `1` (K3 of the plan, at `i`, now in Lean and not only by script).
-  - `laurent_of_mul_zeta`: the general step (`F = A·ζ`, limit `K` ⟹ `A(1) = π`, `K = γA(1) + A′(1)`), ready for `ρ`,
-    where `E*(ρ, s) = 6(√3/2)^s ζ(s)L(s, χ₋₃)` is in `Zeros/EisensteinLattice.lean`.
+  - `laurent_of_mul_zeta`: the general step (`F = A·ζ`, limit `K` ⟹ `A(1) = π`, `K = γA(1) + A′(1)`).
+- `S54/KroneckerRho.lean`, the same at `ρ`, the knot of the June figures, with the corpus's
+  `E*(ρ, s) = 6(√3/2)^s ζ(s)L(s, χ₋₃)` (`Zeros/EisensteinLattice.lean`):
+  - **`LFunction_chiThree_one`: `3√3·L(1, χ₋₃) = π`**, the class number formula of `ℚ(ρ)`.
+  - **`kronecker_at_rho`: `2π(γ − log 2 − log(√(√3/2)·|η(ρ)|²)) = πγ + π log(√3/2) + 3√3·L′(1, χ₋₃)`.**
+  So at both knots, `i` and `ρ`, the value of eta is the derivative of the Dirichlet `L`-function of the torus's
+  field. For the owner's question on the Eisenstein integers: on the torus `ℂ/ℤ[ρ]` eta is tied to `L(s, χ₋₃)`
+  exactly as on `ℂ/ℤ[i]` it is tied to `L(s, χ₋₄)`; what is still missing at `ρ` is the eta quotient of the curve
+  (CS-C4-27).
 
 ### The sheet (objects, what joins them, what is missing)
 
@@ -436,7 +443,7 @@ Every object of the last weeks splits in the same two parts.
 | `H²(E_i × E_i)`, Frobenius | `3p + χ₋₄(p)·p`: the four curves (S43) | `c_p(η(4z)⁶)`: the transcendental lattice | `[Lean]` `trace_H2_eq_eta` |
 | the curve `E_i`, `H¹` | none (`H¹` has no algebraic classes) | `η(4z)²η(8z)²`, `a_p` | `[Lean]` `modularity_curve32` |
 | Epstein zeta of a torus | the pole, residue `π`; at `i`: `4L(1, χ₋₄)` | the constant term: `log(√y·\|η\|²)` | `[Lean]` K1, `LFunction_chiFour_one` |
-| at a knot | `L′(1, χ)` | `\|η(knot)\|` | `[Lean]` at `i`: `kronecker_at_I` |
+| at a knot | `L′(1, χ)` | `\|η(knot)\|` | `[Lean]` `kronecker_at_I`, `kronecker_at_rho` |
 | Siegel degree 2, on the diagonal | (Eisenstein series restrict to products) | zero below weight 12; `Δ ⊗ Δ` at 12 | `[Lean]` S52 |
 | theta of `ℤ` | (the constant term 1) | `η(τ)²/η(2τ)` | `[Lean]` `pent_sq_eq` |
 
@@ -447,8 +454,8 @@ Reading for the two targets:
 - **BSD.** The rank is a statement about the cusp part at its centre (`L(E, 1)`), and the regulators and periods
   are on the Eisenstein side. Kronecker's formula is the one place where the two parts are tied by an exact
   identity at a knot: `|η(i)|` on the cusp side equals `L′(1, χ₋₄)` on the Eisenstein side.
-- **Level 27** (the wall CS-C4-27) is the knot `ρ` itself. The same comparison at `ρ` is ready on the Eisenstein
-  side (`laurent_of_mul_zeta` with `E*(ρ, s)`); the cusp side needs the hexagonal theta series.
+- **Level 27** (the wall CS-C4-27) is the knot `ρ` itself. The comparison at `ρ` is done on the Eisenstein side
+  (`kronecker_at_rho`); the cusp side, the eta quotient of the curve, needs the hexagonal theta series.
 
 ### Wallis, Basel and the `1/24` (answer to the owner's question; `[memory]` unless marked)
 
