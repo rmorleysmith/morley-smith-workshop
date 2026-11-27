@@ -4836,3 +4836,29 @@ Lean yet (9(d)(ii)).
    (`f(1/4) = 1/64`, `f(3/8) = −37/512`). There `0 − e < 0` is not a square, so `μ(0, 1/2) ≠ 1`. Since `μ(2Q) = 1`,
    `(0, 1/2) ≠ 2Q`.
 5. **`E/2E = {0, [P]}`.** `#E/2E = 2^1·1 = 2`, and `[P] ≠ 0` by 4. A group of order 2 is `{0, [P]}`.
+
+### S51 stage 10(a). Codimension 2 on `Eⁿ`: the counts, the span, the pole (`scripts/numerics/codim2_powers.py`, 27 Nov 2026)
+
+Arguments by hand on cited facts, with the linear algebra and the arithmetic asserted by the script. Not Lean
+(10(b)).
+
+1. **Hodge classes are invariants.** `H^*(Eⁿ) = Λ(V ⊗ ℚⁿ)`, and the Hodge classes are the invariants of
+   `Hg(Eⁿ) = Hg(E)`, which acts on `V` alone (`[source, S]`). The group is connected, so its invariants are the
+   common kernel of its Lie algebra acting by derivations: `e, f` for `SL(V)`, and `J` for `U(1)`.
+2. **The count.** `e, f, h` span `sl₂`, with `h` acting on `Λ^k` with the weights `a − b`. A finite-dimensional
+   `sl₂`-module has `m₀ − m₂` invariants: `m₀` counts the summands of odd dimension, and `m₂` those of odd
+   dimension at least 3. `J` is diagonalisable over `ℂ`, with eigenvalues `±i` on `V`. On `Λ^k` its eigenvalue
+   `i(a − b)` has the same multiplicity `m_{a−b}`, so its kernel has dimension `m₀`. In degree 4: `m₀ = C(n, 2)²` and `m₂ = C(n, 3)·C(n, 1)`.
+3. **The squeeze.** The derivation matrices `D` and the products `P` have integer entries. For an integer matrix
+   the rank over `𝔽_p` is at most the rank over `ℚ` (a nonzero minor modulo `p` is a nonzero minor). If `DP = 0`,
+   then `rank_p P ≤ rank_ℚ P ≤ dim_ℚ ker D = N − rank_ℚ D ≤ N − rank_p D`. When the two ends agree, every
+   inequality is an equality.
+4. **The trace.** If Frobenius on `H¹` has eigenvalues `α, ᾱ`, then on `Λ⁴(V ⊗ ℚⁿ)` its eigenvalues are the
+   products over 4-subsets, and the trace is `e₄` of the multiset `{α, ᾱ}ⁿ`, that is `[u⁴](1 + a_pu + pu²)ⁿ`.
+   Grouping by weight, the trace is `Σ_w m_w·α^{(4+w)/2}ᾱ^{(4−w)/2}`. Written in characters of `Sym^0`, `Sym²` and
+   `Sym⁴` of `H¹`, twisted to weight 4, this is `d₀p² + d₂p·χ₂ + d₄·χ₄`, with `χ₂ = a² − p` and
+   `χ₄ = a⁴ − 3a²p + p²`.
+5. **The pole.** `ζ(s − 2)^{d₀}` has a pole of order `d₀` at `s = 3`. The other factors are finite and nonzero
+   there (cited). For `E_i` over `ℚ`, `Sym⁴` contributes one more `ζ(s − 2)` (its middle character is trivial:
+   Frobenius at an inert prime acts on it by `+p²`), so the order is `d₀ + d₄`. The identity
+   `C² − nC(n, 3) + C(n, 4) = C(C + 1)/2` with `C = C(n, 2)` is asserted.

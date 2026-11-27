@@ -305,6 +305,22 @@ The physics column is an analogy unless it says otherwise.
 - **Later.** Whether the second Eisenstein class (the discrete logarithm, the Shimura covering) has a reading of
   the same kind; and the pairing of the two (stage 7 lead).
 
+### A19. Hodge classes on `Eⁿ` are spin singlets of fermions on `n` orbitals (S51 stage 10(a))
+
+- **Mathematics** (`[script]`, `scripts/numerics/codim2_powers.py`, A and B). `H^*(Eⁿ) = Λ(V ⊗ ℚⁿ)` with
+  `V = H¹(E)` of dimension 2. For `E` without CM the Hodge group is `SL(V)`, and the Hodge classes in `H^{2k}`
+  number `N(n + 1, k + 1) = C(n + 1, k)·C(n + 1, k + 1)/(n + 1)` (Narayana), in all `C_{n+1}` (Catalan). In
+  codimension 2 this is `n²(n² − 1)/12`. For `E_i` the Hodge group is `U(1)`, and the count is `C(n, k)²`, in all
+  `C(2n, n)`. Products of divisors span `H⁴` in both cases (checked for `n ≤ 6`).
+- **Physics** (`[memory]`). `Λ^{2k}(V ⊗ ℚⁿ)` is the space of `2k` spin-½ fermions on `n` orbitals, with `V` the
+  spin doublet. `SL(V)`-invariants are the total-spin singlets. The number of singlet configuration state
+  functions in quantum chemistry is the Weyl–Paldus formula at `S = 0`, which is the Narayana number above. The
+  divisor classes are the singlet pair creators `Σ_σ c†_{jσ}c†_{kσ′}ε_{σσ′}`, and "products of divisors span" is
+  the statement that every four-fermion singlet is a sum of products of two singlet pairs. CM breaks `SU(2)` to the
+  `U(1)` of `S_z`: the Hodge classes are then the `S_z = 0` states, `C(n, k)²` of them (`k` up, `k` down).
+- **Later.** Codimension 3 on `E⁶` (stage 10(c)): six-fermion singlets as products of three pairs. And a Weil-type
+  fourfold, where products of divisors do not span (stage 13): a singlet that is not built from pairs.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691

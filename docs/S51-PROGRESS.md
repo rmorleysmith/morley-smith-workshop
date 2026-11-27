@@ -49,7 +49,8 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 9(d)(iii) | R3 `[Lean]` for 5077a1 (`Cubic20308.lean`, `Rank5077Exact.lean`). **`rank 5077a1 = 3`, `E(ℚ) ≅ ℤ³`, `#Sel₂ = 8`, and `h(K₂₀₃₀₈) = 2`.** The field of discriminant 20308 has at most two ideal classes: every class has an ideal of norm `≤ 31`, which factors into primes, and each prime of norm `≤ 31` has class `1` or `[Q]` (`Q` the unique prime of norm 5, `Q² ~ 1` from `(θ) = (θ − 2)Q²`). Only linear elements `a + bθ` are used (`N = a³ − 28ab² − 50b³`). Dedekind's cofactor `(a + bθ) = P·J` has `N(J) ∈ {1, 5, 7, 11}`, and norm 25 is handled by `(5) = P·J`, so no degree-2 residue field is needed. Then `#A(∅, 2) ≤ 16` and `#Sel₂ ≤ 8`. With stage 8(b), the rank is 3, and `16 = 2·#Sel₂ ≤ 8·#Cl[2]` gives `h = 2` exactly, read off from the descent. Standard axioms | done 27 Nov 2026 | see git log |
 | 9(e)(i) | R3 `[Lean]` (`TauTrack/S51/ShaTwo.lean`). **The 2-descent identity `#Sel₂ = 2^r·#E(K)[2]·#Ш(E/K)[2]` for TauCeti's `Ш`, over any number field, and `Ш[2] = 0` for 389a1 and 5077a1.** TauCeti's cohomological `Sel₂` at all places is the intersection of the ones at the finite and the infinite places (`selmerGroup_place_eq_inf`), so by TauCeti's comparison it has the order of the explicit `Sel₂` at the infinite completions. TauCeti's exact sequence and Lagrange give the identity (`card_selmerGroup₂_eq`). An explicit count `#Sel₂ ≤ 2^r·#E[2]` then gives `Ш[2] = 0` (`sha_torsionBy_two_eq_bot`). The counts of 9(d) hold for every family of auxiliary local conditions, so they apply. Standard axioms | done 27 Nov 2026 | see git log |
 | 9(e)(ii) | R3 `[Lean]` (`ShaTwo.lean`). **`Ш(37a1)[2] = 0`, and the class of `(0, 1/2)` generates `E(ℚ)/2E(ℚ)`.** The count of 9(c) is made at `ℝ`, with the real cut. Restriction is transitive in the tower `ℚ → ℚ_∞ → ℝ` (TauCeti's `pointRes_pointRes_eq_zero_iff`, with `ℚ_∞ → ℝ` Mathlib's `extensionEmbeddingOfIsReal`), so Selmer at `ℚ_∞` implies Selmer at `ℝ` (`selmerGroup_le_of_tower`). Hence `#Sel₂` at TauCeti's completion is at most `#Sel₂` at `ℝ`, which is at most 2 (`card_selmerGroup₂_le_of_tower`). No explicit local condition is transported. `μ(0, 1/2) = [0 − T]` is negative at the middle real root `e ∈ [1/4, 3/8]`, so `(0, 1/2) ∉ 2E(ℚ)` (`two_nsmul_ne_point37`) and `E(ℚ)/2E(ℚ) = {0, [(0, 1/2)]}` (`eq_zero_or_eq_point37`). Standard axioms | done 27 Nov 2026 | see git log |
-| 10 | T2: codimension 2 on `Eⁿ` | | |
+| 10(a) | T2 `[script]` (`scripts/numerics/codim2_powers.py`). **Codimension 2 on `Eⁿ`: the counts, the span by products of divisors, and the pole at `s = 3`.** `dim Hdg⁴(Eⁿ) = n²(n² − 1)/12` without CM and `C(n, 2)²` for `E_i`, exactly from weights (`n ≤ 12`); in every even degree the counts are Narayana numbers and `C(n, k)²`. For `n ≤ 6` products of divisors span `Hdg⁴`, by a squeeze between ranks over `𝔽_p` and over `ℚ`. `tr(Frob_p ∣ H⁴(Eⁿ)) = d₀p² + d₂p(a_p² − p) + d₄(a_p⁴ − 3a_p²p + p²)` exactly at every good `p < 10⁵`. The means of `tr/p²` give `d₀` for 11a1, `C(n, 2)²` for `E_i` at split primes, and `(C(n, 2)² + C(n, 2))/2` over all primes, within five standard errors | done 27 Nov 2026 | see git log |
+| 10(b) | T2 `[Lean]` for small `n` | | |
 | 11 | R4: `w = −1 ⇒ L(f, 1) = 0` at every level, from TauCeti's Fricke functional equation; the analytic half for 37a1 | | |
 | 12 | R5: rank two by special cycles. **An attempt, on the owner's direction (see CS-R2): targets (A)–(F), one sub-stage each;** the sheet CS-R2 after the attempt | | |
 | 13 | T3, T4: the seed `P₀`; Schoen, the sixfold; exterior powers (CS5) | | |
@@ -70,7 +71,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 7 | The split of `S₂(Γ₀(p))`; exact `L(E, 1)/Ω` by modular symbols | E4 | `[script]` | 7 | done, at 11, 23, 37, 389; with the Dedekind–Rademacher homomorphism and the two Eisenstein classes modulo `n_p` |
 | 8 | `r ≤ rank` for 37a1, 389a1, 5077a1 | R2 | `[Lean]` | 8 | done: `1 ≤ rank` (TauCeti), `2 ≤ rank`, `3 ≤ rank` for 37a1, 389a1, 5077a1, each curve torsion-free |
 | 9 | Exact ranks by 2-descent | R3 | `[Lean]` | 9 | 9(a) done: `#Sel₂(37a1) = 2` by script, and a Lean route that needs no image at 2; 9(b) done: the parity at 2 in Lean, general and for the field of 148; 9(c) done: `rank 37a1 = 1`, `E(ℚ) ≅ ℤ`, `#Sel₂ = 2` in Lean; 9(d)(i) done: rank 389a1 = 2 and rank 5077a1 = 3 by script, through `h = 1, 2` of the cubic fields; 9(d)(ii) done: `rank 389a1 = 2`, `E(ℚ) ≅ ℤ²`, `#Sel₂ = 4` in Lean, with class number 1 for the field of 1556; 9(d)(iii) done: `rank 5077a1 = 3`, `E(ℚ) ≅ ℤ³`, `#Sel₂ = 8` in Lean, with class number 2 for the field of 20308; 9(e)(i) done: `#Sel₂ = 2^r·#E[2]·#Ш[2]` for TauCeti's `Ш`, and `Ш[2] = 0` for 389a1 and 5077a1, in Lean; 9(e)(ii) done: `Ш(37a1)[2] = 0` and the generator class of `E(ℚ)/2E(ℚ)` in Lean. **Stage 9 complete** |
-| 10 | Codimension 2 on `Eⁿ` | T2 | `[script]`, `[Lean]` | 10 | |
+| 10 | Codimension 2 on `Eⁿ` | T2 | `[script]`, `[Lean]` | 10 | 10(a) done: the counts `n²(n² − 1)/12` and `C(n, 2)²`, the span by products of divisors (`n ≤ 6`), and the pole at `s = 3` (Frobenius exact, means) by script; 10(b) Lean for small `n` next |
 | 11 | The functional equation at level `N`; the analytic half for 37a1 | R4 | `[Lean]` | 11 | |
 | 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | to be attempted through targets (A)–(F) of CS-R2 |
 | 13 | Beyond products of divisors; the seed `P₀` | T3 | `[Lean]`, CS | 13 | |
@@ -468,6 +469,12 @@ scope (with the reason). No row stays blank.
 | Stage 9(e)(ii): `selmerGroup_le_of_tower`, `card_selmerGroup₂_le_of_tower` | an explicit count made at `ℝ`, or at any field over a completion, bounds the count that TauCeti's `Ш` sees. No explicit local condition has to be transported, and the cohomology does the transport. The same holds at the finite places: a count made over an extension of `ℚ_p` bounds the count at `ℚ_p` | pursued: used for 37a1 (9(e)(ii)). At 11a1 it lets CS-R1 make its real cut at `ℝ` | 9(e)(ii); CS-R1 |
 | Stage 9(e)(ii): `Ш(37a1)[2] = 0` and `E(ℚ)/2E(ℚ) = {0, [(0, 1/2)]}` in Lean | with `#Sel₂ = 2` and the Kummer map bijective, `Sel₂(37a1) = {1, μ(0, 1/2)} = μ(⟨(0, 0)⟩)`, the conclusion of the script 9(a), is a corollary in Lean. The index of `⟨(0, 0)⟩` in `E(ℚ) ≅ ℤ` is odd. That it is 1 is saturation at odd primes, which needs heights | pursued: the corollary is the composition of `eq_zero_or_eq_point37` with the bijection of 9(e)(i), recorded with no new Lean. Saturation is a later stage: 12, with 9(d)(ii)'s row (canonical heights, TauCeti's `CanonicalHeight/`) | 9(a); 12 |
 | Stage 9(e)(i), twin: the Kummer sequence `0 → Pic(X)/2 → H²(X, μ₂) → Br(X)[2] → 0` on a variety has the shape of `0 → E/2E → Sel₂ → Ш[2] → 0` | on the cycle ladder, `Br` plays the part of `Ш`. For a surface over `𝔽_q`, the Tate conjecture holds iff `Br` is finite, and then `#Br` enters the leading term at the pole, as `#Ш` enters BSD (Artin–Tate, `[memory]`). Stage 5(d) computed that leading coefficient for `E × E` over `𝔽_p` without `Br` | later stage: 16 (a row of DICTIONARY §12, `Ш` and `Br`); the `Br` term at stage 5(d)'s examples is recorded for stage 15's review | 5(d); 15; 16 |
+| Stage 10(a): products of divisors span `Hdg⁴(Eⁿ)` for `n ≤ 6`, without CM and for `E_i` (squeeze over `𝔽_p` and `ℚ`) | the Hodge conjecture in codimension 2 for these varieties, checked at `n ≤ 6`. For all `n` it is a theorem (Tankeev; Murasaki 1969; Murty 1990; `[source, S]` through Gordon's survey). In Lean the statement is finite-dimensional linear algebra over `ℤ` for each fixed `n`: the kernel of `e, f` (or of `J`) on `Λ⁴ℤ^{2n}` is spanned rationally by wedge products of kernel vectors on `Λ²` | later stage: 10(b) (Lean for `n = 2, 3`; S47's `divisorAlg_le_hodge` already gives products of divisors `⊆` Hodge, so only the dimension is needed) | 10(b) |
+| Stage 10(a): the counts in every even degree are Narayana numbers, `N(n + 1, k + 1)`, with total the Catalan number `C_{n+1}` (no CM), and `C(n, k)²` with total `C(2n, n)` (`E_i`) | above the middle degree every count mirrors one below it (the symmetry `k ↦ n − k`, asserted; hard Lefschetz). The first degree not reached from codimension 2 or its dual is codimension 3 on `E⁶`: `dim Hdg⁶(E⁶) = 175` without CM, `400` for `E_i`. Whether triple products of divisors span there is the next rung of the same question | later stage: 10(c), by script (the same squeeze; a random projection over `𝔽_p` keeps the lower bound rigorous, since `rank_p(RM) ≤ rank_p(M) ≤ rank_ℚ(M)`) | 10(c) |
+| Stage 10(a): `L(H⁴(Eⁿ), s) = ζ(s − 2)^{d₀}·L(Sym²E, s − 1)^{d₂}·L(Sym⁴E, s)^{d₄}` up to finitely many factors, with `(d₀, d₂, d₄) = (m₀ − m₂, m₂ − m₄, m₄)` | the order of the pole at `s = 3` is `d₀` exactly when `L(Sym²E, 2)` and `L(Sym⁴E, 3)` are finite and nonzero: the edge of the critical strip, by Gelbart–Jacquet and Kim–Shahidi (`[source, S]`). `Sym⁴` first enters at `n = 4` (`d₄ = 1`), so `E⁴` is the first power whose Tate count uses the automorphy of `Sym⁴` | pursued: the trace identity is asserted exactly in 10(a), block C; the non-vanishing is cited, not checked | 10(a) |
+| Stage 10(a): for `E_i` over `ℚ` the mean over all primes is `(C(n, 2)² + C(n, 2))/2`: at inert primes `a_p = 0` and `tr/p² = C(n, 2)` | complex conjugation acts on the `C(n, 2)²` Hodge classes with trace `C(n, 2)`. So over `ℚ` they are `1^{(C² + C)/2} ⊕ χ₋₄^{(C² − C)/2}` as a Galois module (`C = C(n, 2)`; `[hand]`). At `n = 2` in degree 2 the same count gives stage 3's three classes over `ℚ` and four over `ℚ(i)` | pursued: the means in 10(a), block D; the Galois module is `[hand]` here, the same mechanism as stage 5(c)'s conjugation in Lean | 10(a); 5(c) |
+| Stage 10(a): the squeeze `rank_p ≤ rank_ℚ ≤ dim_ℚ ker ≤ dim_p ker` | a computation over `𝔽_p` proves a dimension over `ℚ` when the two ends meet. When they do not meet, as for products of divisors on a Weil-type fourfold, it gives only bounds, and the defect has to be computed over `ℚ` | later stage: 13 (beyond products of divisors), where the defect is the point | 13 |
+| Stage 10(a), twin: the Hodge classes of `Eⁿ` are the spin singlets of `2k` fermions on `n` orbitals (Weyl–Paldus at `S = 0`), and CM breaks `SU(2)` to `U(1)` | a physical reading of the counts and of the span by products of divisors (singlet pairs) | pursued: `docs/PHYSICS-LINKS.md` A19 | — |
 
 ## Stage 0(a): library scan (26 Nov 2026)
 
@@ -2198,3 +2205,121 @@ have. One reading at one site separates the point from every doubled point. This
   group (stage 6), which is disjoint from `E(ℚ) ≅ ℤ`: 37a1 has no torsion.
 - **Landscape.** Rank 1 is where Gross–Zagier and Kolyvagin reach. `Ш(37a1)` is trivial by their theorems
   (`[source, P]`), and Lean has its 2-part by descent alone.
+
+## Stage 10(a) (T2, by script): codimension 2 on `Eⁿ`: the counts, the span by products of divisors, and the pole at `s = 3` (27 Nov 2026)
+
+`scripts/numerics/codim2_powers.py`, `[script]`, 10 seconds, asserting (A–D); `docs/NUMERICS.md`. Named inputs:
+none. No Lean (10(b)). Outline: `docs/PROOF-OUTLINES.md`, "S51 stage 10(a)". Physics: `docs/PHYSICS-LINKS.md`, A19.
+
+**Search first.** TauCeti (pin `522d48f`; upstream `main` `ac8801f`, unchanged) has Hodge structures, mixed Hodge
+structures and the Deligne torus (`Geometry/Hodge/`, `Algebra/AlgebraicGroup/DeligneTorus/`). It has no Hodge group
+of an abelian variety and no count of Hodge classes on a product. Exterior powers of Hodge structures are stage 13's
+CS5. Mathlib has the exterior algebra and no Hodge classes. Ours: S43 `HodgeConjectureFor` and
+`hodgeConjectureFor_iff_finrank` (the statement and its dimension form); S47 `divisorAlg_le_hodge` (products of
+divisors are Hodge, for any complex structure); S48 stage 11(a) (`θ^c/c!` primitive); S43's four curves on
+`E_i × E_i` (the case `n = 2` in degree 2). Sources: `docs/S51-SOURCES.md`, rows T2.
+
+**Objects.**
+- `E` an elliptic curve over `ℚ`, and `V = H¹(E, ℚ) = ℚx ⊕ ℚy`. By Künneth `H^k(Eⁿ, ℚ) = Λ^k(V ⊗ ℚⁿ)`, with
+  `x_j, y_j` the classes of the `j`-th factor.
+- The **Hodge group** `Hg(E)`: the smallest algebraic group over `ℚ` whose real points contain the circle of the
+  complex structure. It is `SL(V)` for `E` without CM, and the norm-one torus `U(1)` of `ℚ(i)` for `E_i`. It acts
+  diagonally on `V ⊗ ℚⁿ`, and `Hg(Eⁿ) = Hg(E)` (`[source, S]`, Gordon's survey). The Hodge classes in `H^{2k}` are
+  its invariants.
+- **Divisor classes** (Hodge classes in `H²`). Without CM: `ω_{jk} = x_j∧y_k + x_k∧y_j` (`j ≤ k`), `n(n + 1)/2` of
+  them. `ω_{jj}/2` is the class of the divisor `{point}` in the `j`-th factor, and `ω_{jk}` comes from the diagonal
+  of factors `j` and `k`. For `E_i`, also `x_j∧x_k + y_j∧y_k` (`j < k`), from the graph of `[i]`: `n²` in all. At
+  `n = 2` these are S43's four curves.
+- At a good prime `p`, `a_p`, and the trace of `Frob_p` on `H⁴(Eⁿ)`.
+
+**Morphisms.**
+- The Lie algebra of `Hg` acting by derivations: `e : y ↦ x` and `f : x ↦ y` without CM; `J : x ↦ y, y ↦ −x` for
+  `E_i`. A connected group in characteristic 0 has the common kernel of its Lie algebra as its invariants.
+- The cup product `Λ² ⊗ Λ² → Λ⁴`: products of divisors.
+- Reduction of an integer matrix modulo `p = 2³¹ − 1`, which can only lower its rank.
+
+**Result** `[script]`.
+
+| `n` | divisors, no CM | `Hdg⁴`, no CM `= n²(n² − 1)/12` | divisors, `E_i` | `Hdg⁴`, `E_i` `= C(n, 2)²` | `(d₀, d₂, d₄)` | `dim H⁴` |
+|---|---|---|---|---|---|---|
+| 2 | 3 | 1 | 4 | 1 | `(1, 0, 0)` | 1 |
+| 3 | 6 | 6 | 9 | 9 | `(6, 3, 0)` | 15 |
+| 4 | 10 | 20 | 16 | 36 | `(20, 15, 1)` | 70 |
+| 5 | 15 | 50 | 25 | 100 | `(50, 45, 5)` | 210 |
+| 6 | 21 | 105 | 36 | 225 | `(105, 105, 15)` | 495 |
+
+1. **The counts (A).** In `Λ^k` the weight `a − b` (`a` classes `x`, `b` classes `y`) has multiplicity
+   `m_{a−b} = Σ C(n, a)·C(n, b)`. The `SL₂`-invariants number `m₀ − m₂`, and the `U(1)`-invariants `m₀`. In degree 4
+   these are **`C(n, 2)² − n·C(n, 3) = n²(n² − 1)/12`** (Tate's count) and **`C(n, 2)²`**, for `n ≤ 12`. In degree
+   `2k` they are the Narayana number `C(n + 1, k)·C(n + 1, k + 1)/(n + 1)` and `C(n, k)²`. The totals are the
+   Catalan number `C_{n+1}` and `C(2n, n)`. Odd degrees carry none.
+2. **The span (B).** For `n ≤ 6`, in both cases, the products `ω ∧ ω′` of a basis of divisor classes are killed
+   by the derivations, exactly over `ℤ`. Their rank over `𝔽_p` equals the dimension over `𝔽_p` of the kernel, and
+   both equal the count. Since `rank_p ≤ rank_ℚ` for an integer matrix,
+   `count = rank_p(products) ≤ rank_ℚ(products) ≤ dim_ℚ(kernel) ≤ dim_p(kernel) = count`. So **over `ℚ` the products
+   of divisors span the Hodge classes of `H⁴(Eⁿ)`**, of the dimension of 1.
+3. **Frobenius, exactly (C).** On `H¹(E)` Frobenius has characteristic polynomial `T² − a_pT + p`, so on `H⁴(Eⁿ)`
+   its trace is `[u⁴](1 + a_pu + pu²)ⁿ`. At every good `p < 10⁵`, for 11a1 and `E_i` and `n ≤ 6`, this equals
+   **`d₀p² + d₂p(a_p² − p) + d₄(a_p⁴ − 3a_p²p + p²)`**, with `(d₀, d₂, d₄) = (m₀ − m₂, m₂ − m₄, m₄)`. So
+   `L(H⁴(Eⁿ), s) = ζ(s − 2)^{d₀}·L(Sym²E, s − 1)^{d₂}·L(Sym⁴E, s)^{d₄}`, up to finitely many factors (`[hand]`: the
+   `SL₂`-decomposition of `Λ⁴(V ⊗ ℚⁿ)`). For 11a1 the pole at `s = 3` has order `d₀`, given that `L(Sym²E, 2)` and
+   `L(Sym⁴E, 3)` are finite and nonzero (the edge of the critical strip; Gelbart–Jacquet, Kim–Shahidi,
+   `[source, S]`). For `E_i` the symmetric powers split (`[hand]`):
+   - `Sym²V = Ind(ψ²) ⊕ χ₋₄(−1)`;
+   - `Sym⁴V = Ind(ψ⁴) ⊕ Ind(ψ²)(−1) ⊕ ℚ(−2)`.
+
+   So over `ℚ` the order of the pole is `d₀ + d₄ = (C(n, 2)² + C(n, 2))/2`. Over `ℚ(i)` it is `C(n, 2)²`.
+4. **The means (D)** of `tr_p/p²` over the primes `2 < p < 10⁵`, against five standard errors:
+
+   | `n` | 11a1 (expected `d₀`) | `E_i`, `p ≡ 1 (mod 4)` (expected `C(n, 2)²`) | `E_i`, all `p` (expected `d₀ + d₄`) |
+   |---|---|---|---|
+   | 3 | `5.974` (6, tol `0.153`) | `9.004` (9, tol `0.307`) | `5.994` (6, tol `0.217`) |
+   | 4 | `19.863` (20, tol `0.768`) | `36.014` (36, tol `1.639`) | `20.968` (21, tol `1.121`) |
+   | 5 | `49.576` (50, tol `2.312`) | `100.032` (100, tol `5.138`) | `54.899` (55, tol `3.444`) |
+
+**What is not proved here.**
+- The span for `n ≥ 7`, and the Hodge conjecture for `Eⁿ` in other codimensions. Both are theorems (Tankeev;
+  Murasaki 1969; Murty 1990; `[source, S]` through Gordon's survey), and the script checks only codimension 2 for
+  `n ≤ 6`.
+- `Hg(Eⁿ) = Hg(E)`: cited, not checked.
+- The `L`-function identity is checked on traces at `p`, not on whole Euler factors. Non-vanishing at the edge is
+  cited.
+- The means are statistics, not proofs. Sato–Tate for 11a1 is a theorem (Barnet-Lamb, Geraghty, Harris, Taylor,
+  2011, `[source, S]`), and for `E_i` it is Hecke's equidistribution.
+
+**Worked example: `n = 3`.**
+- **Weights.** `Λ⁴(V ⊗ ℚ³)` has dimension 15, with weights `−2` (3 times), `0` (9 times) and `+2` (3 times).
+- **Without CM.** `9 − 3 = 6` invariants, `= 9·8/12`. The six divisor classes `ω_{jk}` give 21 products, and these
+  span exactly a 6-dimensional space.
+- **`E_i`.** All 9 weight-zero vectors are invariant, and the 45 products of the nine divisor classes span them.
+- **Frobenius for 11a1 at 3** (`a₃ = −1`). `[u⁴](1 − u + 3u²)³ = 36 = 6·9 + 3·3·((−1)² − 3)`. So
+  `L(H⁴(E³), s) = ζ(s − 2)⁶·L(Sym²E, s − 1)³`, with no `Sym⁴` until `n = 4`.
+- **Frobenius for `E_i`.**
+  - At 5 (`a₅ = −2`): `[u⁴](1 − 2u + 5u²)³ = 135 = 6·25 + 3·5·(4 − 5)`.
+  - At 3 (inert, `a₃ = 0`): `[u⁴](1 + 3u²)³ = 27`, so `tr/p² = 3 = C(3, 2)`. This is the trace of complex
+    conjugation on the nine classes, so six of them are defined over `ℚ`. The means: `9.004` at the split primes,
+    and `5.994 ≈ (9 + 3)/2` over all.
+
+**Physical analogy** (`docs/PHYSICS-LINKS.md`, A19; an analogy only). `Λ^{2k}(V ⊗ ℚⁿ)` is the space of `2k`
+spin-½ fermions on `n` orbitals, with `V` the spin doublet. The Hodge classes without CM are the total-spin
+singlets. Their number is the Weyl–Paldus count of singlet configuration state functions, which is the Narayana
+number. The divisor classes are the singlet pair creators, and "products of divisors span" says that every
+four-fermion singlet is a sum of products of two singlet pairs. Complex multiplication breaks `SU(2)` to the
+`U(1)` of `S_z`, and the Hodge classes become all the `S_z = 0` states: `C(n, k)²` of them, `k` up and `k` down.
+
+**Ladder line.**
+- **Rung.** The cycle ladder goes from codimension 1 (`ρ = 2, 3, 4` on `E × E′`, stages 3 and 5) to codimension 2
+  on `Eⁿ`. The counts are `1, 6, 20, 50, 105` without CM and `1, 9, 36, 100, 225` for `E_i`, and each is
+  spanned by products of rung-1 classes.
+- **Twin.** On the point ladder the rank is the order of the zero of `L(E, s)` at the centre: the multiplicity of
+  the trivial representation in `Ext¹`. Here `d₀` is the order of the pole of `L(H⁴, s)` at the edge: the
+  multiplicity of `ℚ(−2)` in `H⁴`. At `n = 4` the first `Sym⁴` factor enters, and with it the automorphy of
+  `Sym⁴` (Kim–Shahidi) as an input to the count. On the point side the twin input is the modularity of `E`.
+- **The eta quotient.** 11a1 is `X₀(11)`. The `Sym²` factor at `s − 1 = 2` is, up to `π`-powers and the level,
+  the Petersson norm `(f, f)` of `f = η(z)²η(11z)²` (Shimura, Sturm, `[memory]`): the same `(f, f)` as in S48
+  stage 8(a)'s Gross–Zagier formula. So the edge value that makes the pole exactly `d₀` is a norm of the
+  eta-product form.
+- **Landscape.** For products of elliptic curves the Hodge conjecture is a theorem, by divisors. This rung is a
+  check of a known theorem, not progress on the conjecture. The standard place where products of divisors fail to
+  span is a Weil-type abelian fourfold (Weil 1977). Stage 13 goes there, with Markman's theorem (S48) as the known
+  case.

@@ -1043,3 +1043,19 @@ non-residue. Under a second, asserting (A–I). Record: `docs/S51-PROGRESS.md`, 
   `|N(a + bθ)| = p·N(J)`. The norm is `N(a, b) = a³ − 28ab² − 50b³`, checked against `g` at `b = −1`, and each
   `N(J) ∈ {1, 5, 7, 11}`. Also asserted: 3 and 19 are inert; `N(5 − θ) = 35` is not divisible by 25;
   `N(θ) = −50` and `N(θ − 2) = −2`; Minkowski `< 32`.
+
+## S51 stage 10(a): codimension 2 on `Eⁿ` (27 Nov 2026, `scripts/numerics/codim2_powers.py`)
+
+Integers for A–C (linear algebra over `ℤ`, `ℚ` and `𝔽_p` with `p = 2³¹ − 1`, numpy `int64` without overflow); numpy
+point counts for C and D; 10 seconds; asserting (A–D). Record: `docs/S51-PROGRESS.md`, stage 10(a).
+- Counts from weights, `n ≤ 12`: `dim Hdg⁴(Eⁿ) = C(n, 2)² − n·C(n, 3) = n²(n² − 1)/12` without CM, `C(n, 2)²` for
+  `E_i`. Divisors: `n(n + 1)/2` and `n²`. In degree `2k`: Narayana `C(n + 1, k)·C(n + 1, k + 1)/(n + 1)` and
+  `C(n, k)²`, with totals Catalan `C_{n+1}` and `C(2n, n)`; odd degrees 0; the symmetry `k ↦ n − k`.
+- Span, `n ≤ 6`, both cases: the divisor classes (an exact kernel basis over `ℚ`, scaled to `ℤ`) have the expected
+  dimension; their products are killed by the derivations exactly; `rank_p(products) = dim_p(kernel)` = the count.
+  Hence the span over `ℚ`, by `rank_p ≤ rank_ℚ`.
+- Frobenius: `[u⁴](1 + a_pu + pu²)ⁿ = d₀p² + d₂p(a_p² − p) + d₄(a_p⁴ − 3a_p²p + p²)` exactly at every good
+  `p < 10⁵`, for 11a1 and `E_i`, `n ≤ 6`; Hasse at every `p`; `a_p(E_i) = 0` at every `p ≡ 3 (mod 4)`.
+- Means of `tr_p/p²` over `2 < p < 10⁵`, `n = 3, 4, 5`: 11a1 `5.974, 19.863, 49.576` (expected `6, 20, 50`); `E_i`
+  at `p ≡ 1 (mod 4)` `9.004, 36.014, 100.032` (`9, 36, 100`); `E_i` at all `p` `5.994, 20.968, 54.899`
+  (`6, 21, 55`). Tolerances: five standard errors from the limiting distributions (`0.153`–`5.138`). Statistical.
