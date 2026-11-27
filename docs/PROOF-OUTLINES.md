@@ -5297,3 +5297,20 @@ for 5.
 6. **Conclusion.** S51's `eq_span_sel_of_cert`: the kernel is the span of the selected vectors, of dimension the
    number of columns: 10, 16 in degree 2; 20, 36 in degree 4.
 
+### S52 step 5. The family of Weil type through the seeds (`tau-track/TauTrack/S52/SeedFamily.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms. The last theorem has S48's `SemiregularTransport` and the seed as hypotheses.
+1. **The form.** `H = −i√d·Ω` is hermitian (`Ωᵀ = −Ω`), with entries `0, ±√−d`.
+2. **Eigen-coordinates.** For invertible `P` and `J = PJ₀P⁻¹`, put `K = PᴴHP`. Then
+   `JᴴHJ = (P⁻¹)ᴴ(J₀ᴴKJ₀)P⁻¹` and `−i·HJ = (P⁻¹)ᴴ(−i·KJ₀)P⁻¹`; so `J₀ᴴKJ₀ = K` gives `JᴴHJ = H`, and positivity
+   of `−i·KJ₀` gives positivity of `−i·HJ` (congruence by an invertible matrix).
+3. **The member.** For `P = [[−Wᴴ, −W], [1, 1]]`: `PᴴΩP = diag(W − Wᴴ, Wᴴ − W)` by block multiplication, and
+   `det P = det(W − Wᴴ)`.
+4. **Polarised.** `K = −i√d·diag(D, −D)`, `D = W − Wᴴ`. `J₀ = diag(i, −i)` commutes with a block-diagonal
+   matrix, so `J₀ᴴKJ₀ = K`. `−i·KJ₀ = diag(√d·E, √d·E)` with `E = −i(W − Wᴴ)`, positive definite by hypothesis; a
+   block-diagonal matrix with positive blocks is positive.
+5. **Connected.** `−i(W − Wᴴ)` is real-linear in `W`, so the parameter space is convex; the family is its image
+   under a continuous map.
+6. **The seeds.** For `Z` symmetric, `Zᴴ = Z̄`, so `weilP Z = seedP Z`, and `−i(Z − Z̄) = 2·Im Z` is positive.
+7. **Transport.** S51's `weil_algebraic_of_seed` with the family and 1–6.
+

@@ -58,7 +58,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 | 2 | Stage 7's modular symbols in Lean. At 11 the value `1/5` is S36's (`Manin/Level11*.lean`); the target is levels 37 and 389: `T₂` on Manin symbols, then `∫₀^{i∞} f = 0` for the rank-2 form from a certificate | **in progress**: 2(a) done (the Hecke relation on every path; symbols as functions of the bottom row); 2(b) done (`T₂` on symbols, `hecke_two_rowSym`); 2(c) done (the certificate theorem; at level 37, `∫₀^{i∞} f = 0` for `a₂ = −2`); 2(d) done (**level 389: `∫₀^{i∞} f = 0` for `a₂ = −2`**); 2(e) done (**under `Modularity389`, order of vanishing at least 2, and `rank ≤ order` for 389a1**). Step 2 complete | `TauTrack/S52/ManinHecke.lean`, `ManinT2.lean`, `ManinSystem.lean`, `Level37.lean`, `Level389.lean`, `Analytic389.lean` |
 | 3 | CS-L37: the level-37 newform (planned from eta quotients at level `37m`; done instead from theta series of quaternion lattices at level 37) | **done as far as we reach** (27 Nov 2026): 3(a) four lattices of level 37 and their theta series; 3(b) the shells counted in Lean, coefficients to `q¹²`; 3(c) `cusp37a` is a cusp form; 3(d) `T₂ cusp37a = −2·cusp37a`; 3(e) **`∫₀^{i∞} cusp37a = 0` and `L(cusp37a, 1) = 0` with no named input**. Open, on the sheet: a `Newform` structure and the identification with the curve (`Modularity37` stays an input) | `S52/Theta37.lean`, `Shells37.lean`, `Cusp37.lean`, `Hecke37.lean`; `genus37.py`; sheet CS-L37 |
 | 4 | Codimension 2 on `E⁴` in Lean | **done** (27 Nov 2026): `hodgeNoCM_four_four` (dimension 20) and `hodgeCM_four_four` (dimension 36): the Hodge classes of degree 4 are spanned by products of divisor classes; degree 2 as well (10, 16). S51's definitions, sparse certificates | `S52/CodimTwoFour.lean`, `CodimTwoFourData.lean`; `codim2_sparse_certs.py` |
-| 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | not started | — |
+| 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | **done** (27 Nov 2026): `weilFamily k`, the members `[[−Wᴴ, −W], [1, 1]]` with `−i(W − Wᴴ) > 0`: connected, invertible, containing every seed, and polarised by the one form `−i√d·Ω` with entries in `ℚ(√−d)`; `weil_algebraic_on_weilFamily` fires S48's transport theorem on it | `S52/SeedFamily.lean` |
 | 6 | Stage 13's Lefschetz step in Lean | not started | — |
 | 7 | Euler-system pieces (cyclotomic norm relation; `(σ − 1)D = m − N`; Siegel distribution relation; `Δ ≡ η^aη_p^a (mod p)`; block-diagonal restriction) | not started | — |
 | 8 | The shareable package | after the others are blocked or done | — |
@@ -1212,6 +1212,109 @@ lemma (two Mathlib files mention sparse matrices in prose only), so `toMatR`, `m
 | Step 4: sparse rows and `toMatR_mul` | the same lemmas would take `n = 5, 6` (`C(10, 4) = 210` and `C(12, 4) = 495` coordinates in degree 4) and codimension 3 on `E⁶` (S51 10(c)), at the cost of longer lists | not attempted | — |
 | Step 4: the bridge to `ExteriorAlgebra` | unchanged from S51 (CS5): the statements are about the coordinate model | open, S51's sheet | S51-PROGRESS |
 
+## Step 5: a connected family of Weil type through the seeds, polarised by one form (27 Nov 2026)
+
+`tau-track/TauTrack/S52/SeedFamily.lean`: `[Lean]`, standard axioms, no `sorry`; `lake build` passes (24675 jobs).
+No script. Named input of the final theorem: `SemiregularTransport` (S48; `docs/S51-INPUTS.md` row 10), and the
+seed. Outline: `docs/PROOF-OUTLINES.md`, "S52 step 5".
+
+**Where we came from, where we are going.** S47 built the family of complex structures `J = P·J₀·P⁻¹` of
+signature `(k, k)` and proved the Weil classes are Hodge classes on all of it. S48 13(a) wrote the shape of
+Markman's theorem: on a connected family polarised by one hermitian form with entries in `K = ℚ(√−d)`, if the Weil
+classes are algebraic at one member and transport, they are algebraic everywhere. S51 13 found the seed in S47's
+coordinates, `seedP Z = [[−Z̄, −Z], [1, 1]]`, the member `X × X̂`. But the theorem was stated for a family `Fam`
+with four properties, and no family with these properties was in Lean: its hypotheses had no witness. S51 15(b)
+had made the polarisation a hypothesis after finding that without it the input was false. This step builds the
+family and proves the four properties. Next: step 6 (the Lefschetz step at the seed).
+
+**Objects and morphisms.**
+- The space `ℂ^{2k} = ℂ^k ⊕ ℂ^k`, on which `K ⊗ ℝ = ℂ` acts by scalars. A **member** is a complex structure
+  `J = Jfam k k P = P·J₀·P⁻¹` commuting with that action, with `J₀ = diag(i, …, i, −i, …, −i)`: the first `k`
+  columns of `P` span the `+i` eigenspace of `J`, the last `k` the `−i` eigenspace.
+- A **polarisation** by a hermitian matrix `H` (`IsPolarisedBy H P`, S48): `JᴴHJ = H` and `−i·H·J` positive
+  definite. For `E = Im H` these are Riemann's two relations, `E(Jx, Jy) = E(x, y)` and `E(x, Jx) > 0`: the
+  conditions for the torus to be an abelian variety. `H` is **`K`-rational** when its entries lie in `ℚ(√−d)`.
+- `Ω = [[0, −1], [1, 0]]`, the standard alternating matrix, and **the form** `seedForm d k = −i√d·Ω`.
+- **The parameter space** `WeilHalfSpace k`: the `k × k` complex matrices `W` with `−i(W − Wᴴ)` positive definite
+  (the hermitian imaginary part `(W − Wᴴ)/2i` is positive). It is convex, of complex dimension `k²`. Its symmetric
+  matrices are the Siegel upper half-space `ℍ_k` (old: "the generalised upper half-plane").
+- **The member** `weilP W = [[−Wᴴ, −W], [1, 1]]`. For `W = Z` symmetric, `Wᴴ = Z̄` and `weilP Z = seedP Z`.
+
+**Result** `[Lean]`.
+- `isKRational_seedForm`: the entries of `−i√d·Ω` are `0` and `±√−d`.
+- `seedP_eq_weilP`, `seedFamily_subset_weilFamily`: the seeds are the members with symmetric parameter.
+- `isUnit_det_weilP`: `det (weilP W) = det(W − Wᴴ) ≠ 0`.
+- `isPolarisedBy_of_eigen`: **a polarisation read in eigen-coordinates.** With `K = PᴴHP`, the member `P` is
+  polarised by `H` when `J₀ᴴKJ₀ = K` and `−i·K·J₀` is positive definite.
+- `conjTranspose_mul_J_mul_weilP`: `PᴴΩP = diag(W − Wᴴ, Wᴴ − W)` for `P = weilP W`.
+- `isPolarisedBy_weilP`: **every member `weilP W` is polarised by `−i√d·Ω`**, for every `d > 0`.
+- `isPreconnected_weilFamily`: **the family is connected.**
+- `weil_algebraic_on_weilFamily`: **on this family the transport theorem has no structural hypothesis left**: if
+  the two Weil classes are algebraic at one seed `seedP Z₀` and have semiregular transport along the family, they
+  are algebraic at every member.
+- Also, by a second route: `isPolarisedBy_seedForm` (each seed is polarised, from the Riemann relations of
+  `ℂ^k/(ℤ^k + Zℤ^k)` proved in `Siegel/ComplexStructure.lean`), `isPreconnected_seedFamily`,
+  `weil_algebraic_on_seedFamily`, `transport_antecedents`.
+
+**Worked example: `k = 1`.** `W = τ` is one complex number and the condition `−i(τ − τ̄) = 2·Im τ > 0` is the upper
+half-plane. `P = [[−τ̄, −τ], [1, 1]]`, `det P = τ − τ̄ = 2i·Im τ`. In the eigen-basis, `PᴴΩP = diag(τ − τ̄, τ̄ − τ)`,
+so `K = −i√d·diag(2i·Im τ, −2i·Im τ) = diag(2√d·Im τ, −2√d·Im τ)`: positive on the `+i` line and negative on the
+`−i` line, signature `(1, 1)`. Then `−i·K·J₀ = diag(2√d·Im τ, 2√d·Im τ)`, positive. For `k = 1` every `W` is
+symmetric, so the family is the family of seeds, `E_τ × E_τ` with `K` acting. For `k = 2` the seeds are the
+3-dimensional `ℍ₂` inside the 4-dimensional parameter space: the fourfolds `X × X̂` inside all fourfolds of Weil
+type with this polarisation.
+
+**The picture.** A member is a way of splitting `ℂ^{2k}` into two `k`-planes, the `+i` and `−i` eigenspaces of
+`J`. The form `H` has signature `(k, k)`. The member is polarised when the two planes are perpendicular for `H`,
+`H` is positive on the first and negative on the second. So a polarised member is a choice of a **positive
+`k`-plane**, and the second plane is its perpendicular. The positive `k`-planes are the graphs
+`{(−Wᴴw, w)}`, and positivity of the plane is positivity of `−i(W − Wᴴ)`: an open convex set, hence connected. The
+seeds are the planes whose `W` is symmetric. Moving `W` off the symmetric matrices leaves the products `X × X̂`
+while keeping the `K`-action and the polarisation: this is the direction in which Markman's theorem says
+something.
+
+**Analogy** (analogy only). In special relativity a time-like line in a space of signature `(1, 3)` is a choice of
+observer; the set of observers (the mass shell) is connected and every observer sees the same metric. Here the
+signature is `(k, k)`, an "observer" is a positive `k`-plane, and the family of observers is the parameter space.
+
+**What is not proved.** The seed hypothesis and the transport are still assumed: `Alg` is abstract, and nothing
+here makes a class algebraic. That every member polarised by `−i√d·Ω` is `weilP W` up to a change of basis inside
+the two eigenspaces is `[hand]` (the planes are graphs), not Lean. That the family is the family of abelian
+varieties of Weil type with a fixed discriminant, and which discriminant, is not stated: `det H = (−d)^k`
+`[hand]`. No claim on the Hodge conjecture.
+
+**Due diligence.** The antecedents of `SemiregularTransport d (seedForm d k) (weilFamily k) Alg φ` other than the
+seed are now theorems for the two Weil classes (`isKRational_seedForm`, `isPreconnected_weilFamily`,
+`isPolarisedBy_weilP`, and S47's Hodge statement), so the input is used non-vacuously. S48's
+`semiregularTransport_empty` still shows that it gives nothing without the seed.
+
+**Search record.** TauTrack: `Siegel/ComplexStructure.lean` (`transpose_mul_J_mul_complexStructure`,
+`metricMatrix_mul_complexStructure`, `posDef_metricMatrix`), `Siegel/Basic.lean` (`posDef_cx_iff`),
+`S51/SeedMember.lean` (`jfam_seedP`, `J0_eq_fromBlocks`, `isUnit_det_seedP`). Mathlib:
+`PosDef.conjTranspose_mul_mul_same`, `PosDef.of_dotProduct_mulVec_pos`, `det_fromBlocks_one₂₂`,
+`Convex.isPreconnected`, `Continuous.matrix_fromBlocks`. Mathlib has `PosSemidef.fromBlocks₁₁` (Schur complement)
+but no block-diagonal `PosDef` lemma; `posDef_fromBlocks_diag` is proved here.
+
+**Ladder line.**
+- **Rung.** The Weil-class rung: the transport statement of S48 now has a family in Lean satisfying its
+  structural hypotheses, of the right dimension `k²`.
+- **Twin.** On the point ladder, `Modularity37` is the named input and `cusp37a` the explicit object it would
+  apply to (step 3). Here `SemiregularTransport` is the named input and `weilFamily` the explicit family.
+- **The eta quotient.** Not used.
+- **Landscape.** For `k = 2` this is the family of Markman's theorem `[memory]`; for `k ≥ 4` the transport is
+  open, and the family is the same construction.
+
+**Ledger rows** (S52, step 5).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| Step 5: `weil_algebraic_on_weilFamily` | S48's shape of Markman's theorem is conditional on exactly two things: the seed (the Weil classes are algebraic at `X × X̂`) and the transport | done; the seed is step 6's subject | step 6 |
+| Step 5: the seed hypothesis `hseed` | at `X × X̂` the Weil classes are polynomials in divisor classes (S48 `weil_mem`, with the identification `[script]`); with an `Alg` that contains products of divisor classes, `hseed` would be a theorem | open: needs `Alg` instantiated and the two declarations of `weilRe` reconciled (S51 13's note) | step 6; CS5 |
+| Step 5: every polarised member is some `weilP W` up to the centraliser `GL_k × GL_k` of `J₀` `[hand]` | the full set `{P : IsPolarisedBy (seedForm d k) P}` is the family times that centraliser, also connected | open, not needed: the transport is stated for a `Fam`, and `weilFamily` meets every isomorphism class | — |
+| Step 5: `det (seedForm d k) = (−d)^k` `[hand]` | the discriminant of the Weil-type structure is fixed along the family; for `k = 2` it is trivial, the case of `X × X̂` | recorded, not in Lean | — |
+| Step 5: `WeilHalfSpace k` | it is the unbounded realisation of the hermitian symmetric domain of `U(k, k)`, on which `U(k, k)` acts by `W ↦ (AW + B)(CW + D)⁻¹`; the Siegel space is the fixed locus of `W ↦ Wᵀ` | recorded `[memory]`; the action is not in Lean | — |
+| Step 5: `isPolarisedBy_of_eigen` | any explicit family given by eigenvectors can be checked the same way (for instance the Prym or Schoen families of S43) | recorded; not attempted | — |
+
 ### CS-L37: the form of level 37 in Lean (sheet written after step 3(a), 27 Nov 2026)
 
 **Target.** A cusp form `f` of weight 2 on `Γ₀(37)` in Lean with `a₁ = 1` and `T₂ f = −2f`, built from our
@@ -1336,5 +1439,6 @@ which newforms theta series reach.
 | 5g | Step 3(c): `form37a` is a cusp form (the cusp 0 by theta inversion) | 3(c) | done (`cusp37a`, `cusp37b`) |
 | 5h | Step 3(d), 3(e): `T₂ form37a = −2 form37a` by the Sturm bound; then `∫₀^{i∞} form37a = 0` from step 2(c), no input | 3(d), 3(e) | done (`heckeT_two_cusp37a`, `L_cusp37a_one`); the `Newform` and the identification with 37a1 are open on the sheet CS-L37 |
 | 5i | Step 4: codimension 2 on `E⁴` in Lean | 4 | done |
-| 5j | Steps 5–7 of the table above | 5–7 | next: step 5 |
+| 5j | Step 5: a connected family of Weil type through the seeds, polarised by one `K`-rational form | 5 | done |
+| 5k | Steps 6–7 of the table above | 6–7 | next: step 6 |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |
