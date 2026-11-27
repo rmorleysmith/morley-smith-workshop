@@ -5339,3 +5339,16 @@ for 5.
    `σ = ω`: `(ω − 1)·Σ i·ω^i = m − Σ ω^{i+1}`.
 4. **The norm vanishes.** `(ω − 1)·Σ_{i<m} ω^{i+1} = ω·(ω^m − 1) = 0`, and `ω ≠ 1` in a domain.
 
+### S52 step 7(c)(i). The vertical distribution relation of Siegel functions (`tau-track/TauTrack/S52/SiegelDistribution.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input.
+1. **Roots of unity.** `X^N − y^N = ∏_{b<N}(X − ζᵇy)` (Mathlib); at `X = 1`: `∏_{b<N}(1 − ζᵇy) = 1 − y^N`.
+2. **Inside the infinite product.** A finite product of convergent products is the product of the finite
+   products; apply 1 with `y = qⁿv` to each factor: `∏_b ∏_n (1 − qⁿζᵇv) = ∏_n (1 − q^{Nn}v^N)`.
+3. **The members.** For the point `(r₁, (r₂ + b)/N)`: `w = ζᵇ·w₀` and `w⁻¹ = ζ⁻ᵇ·w₀⁻¹`, with
+   `w₀ = e^{2πi(r₁τ + r₂/N)}`; `ζ⁻¹` is also a primitive root.
+4. **At `Nτ`.** `q^N`, `w₀^N` and `w₀^{−N}` are the `q`, `w`, `w⁻¹` of `g_{(r₁, r₂)}(Nτ)`.
+5. **The elementary factors.** `∏_b(−e^{πiB₂τ}) = (−1)^N e^{πiB₂·Nτ}`; `Σ_b (r₂ + b)/N = r₂ + (N − 1)/2`, which
+   gives the constant.
+6. **Assemble.** Split the product over `b` factor by factor, apply 1 once and 2 twice, compare.
+
