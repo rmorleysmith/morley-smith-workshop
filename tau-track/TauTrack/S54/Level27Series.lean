@@ -670,7 +670,7 @@ theorem two_mul_pent_three_sq :
 /-- **`2·P²·P(x³)² = 2·A₁·φ(x⁹) − x²·A₂·ψ(x⁹)`**. -/
 theorem pent_sq_mul_pent_three_sq :
     C 2 * (pentagonalSeries ℤ ^ 2 * (expand 3 (by norm_num) (pentagonalSeries ℤ)) ^ 2) =
-      C 2 * A1 * expand 9 (by norm_num) phi - X ^ 2 * (A2 * expand 9 (by norm_num) psi) := by
+      C 2 * (A1 * expand 9 (by norm_num) phi) - X ^ 2 * (A2 * expand 9 (by norm_num) psi) := by
   calc C 2 * (pentagonalSeries ℤ ^ 2 * (expand 3 (by norm_num) (pentagonalSeries ℤ)) ^ 2)
       = pentagonalSeries ℤ ^ 2 * (C 2 * (expand 3 (by norm_num) (pentagonalSeries ℤ)) ^ 2) := by
         ring
@@ -679,6 +679,6 @@ theorem pent_sq_mul_pent_three_sq :
         rw [two_mul_pent_three_sq]
     _ = (pentagonalSeries ℤ ^ 2 * psi) * expand 9 (by norm_num) phi -
           X ^ 2 * ((pentagonalSeries ℤ ^ 2 * phi) * expand 9 (by norm_num) psi) := by ring
-    _ = _ := by rw [pent_sq_mul_psi, pent_sq_mul_phi]
+    _ = _ := by rw [pent_sq_mul_psi, pent_sq_mul_phi, mul_assoc]
 
 end TauTrack.S54.Lattice
