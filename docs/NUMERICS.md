@@ -1139,3 +1139,12 @@ Needs mpmath; about 13 seconds; 60 digits, then exact arithmetic modulo primes; 
 polynomials of `x_i`, `x_ix_{i+1}` and `Y_iY_{i+1}` are rational (denominators `5^a7^b`). Modulo split primes
 `q < 2300`: 24 labellings, `E(K₅)` torsion-free (179, 191), and `P₅ = Σ iσ^iy₅ ∉ 3E(K₅)` (659). `P₅ ≡ ±(1, 0)`
 modulo 3 at every tested prime.
+
+## S51 stage 12(F): closed-geodesic periods at 11, 37, 389 (27 Nov 2026, `scripts/numerics/geodesic_wall.py`)
+
+Needs mpmath (loads `mazur_tate.py`); about 13 seconds; exact (integer plus modular symbols); asserting. Record:
+`docs/S51-PROGRESS.md`, stage 12(F). For fundamental `D < 220` with `N` split: narrow classes by cycles of reduced
+forms, a form with `N ∣ A`, `B ≡ β (mod 2N)` in each, automorph in `Γ₀(N)`, plus period `[(t − Bu)/(2Au)]`. 11a1:
+class sums `= −10·(S48's P_D/Ω)` at the 13 discriminants of S48 8(c), non-zero throughout. 37a1 (29 discriminants),
+389a1 (31): every class sum is 0; at `h = 2`, norm `−1` (40, 65, 85, 104 at 37; 65, 85 at 389) the periods are
+`±2`, `±4`.

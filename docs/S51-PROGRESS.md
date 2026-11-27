@@ -61,6 +61,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 12(C)(ii) | R5 `[script]` (`padic_regulator.py`). **The `p`-adic BSD formula of Mazur–Tate–Teitelbaum, `a_r·log_p(γ)^r = (1 − 1/α)²·Reg_p` (`Ш`, `c_v`, torsion all 1), holds for 389a1 (`r = 2`) at `p = 3, 5, 7, 11, 13` and for 37a1 (`r = 1`) at `p = 5, 7, 11, 13`, modulo `p^{n−1+r}`.** The `p`-adic regulator is computed from scratch: Frobenius on de Rham cohomology by Kedlaya's algorithm (trace `a_p`, determinant `p`), the unit-root line, the Mazur–Tate `σ` (pinned by integrality), heights in Stein–Wuthrich's normalisation. Checked against Mazur–Stein–Tate's published regulators of 389a1 at 5 and 7. The period normalisation `φ⁺ = −2λ_E` (389a1), `+2λ_E` (37a1) comes from `√5·L(E, χ₅, 1)/ω₁ = 8, 4` (20 digits). With Kato's integral divisibility: **`Ш(389a1)[p^∞] = 0` for `p = 5, 7, 11, 13`** (Stein–Wuthrich had it, Thm 12.3) | done 27 Nov 2026 | see git log |
 | 12(D) | R5 `[script]` (`function_field_bsd.py`). **The BSD formula over `K = 𝔽_q(C)` at rank 2, with the `L`-function from its Euler product over the places of `K`: for `E = C` (E_i, 11a1, 37a1, 389a1 at every good `p ≤ 23`, 30 cases) `L(E/K, s)` vanishes to order exactly 2 at `s = 1` and `L* = (4q − a²)/#E(𝔽_q)² = #Ш·Reg/#E(K)_tors²`** with the regulator from the degree form on `End` (its off-diagonal entry from the twist's point count), the torsion from point counts and `#Ш = n²` (Milne 1968, Thm 3). Also over `𝔽_{p²}` (`Ш` grows to `(n·a)²`), rank 4 when `a_p = 0` (quaternion order), and rank 0 for non-isogenous pairs (`#Ш = (a − a′)²`). The 389a1 curve at `p = 11` has rank 2 over `𝔽₁₁(E)` with generators `1`, `(π − 1)/2` and `#Ш = 4` | done 27 Nov 2026 | see git log |
 | 12(E) | R5 `[script]` (`kolyvagin_389a.py`). **Kolyvagin's derived class `κ₅` of 389a1 is non-zero** (`K = ℚ(√−7)`, `ℓ = 5`, `p = 3`): the six Heegner points of conductor 5 at 60 digits, `y_K = 0` and `Tr y₅ = a₅y_K = 0`; complex conjugation `y_i ↦ −y_{2−i}`; `x(y₅)` a root of a sextic over `ℚ` with denominators `5^a7^b`; `E(K₅)` torsion-free; the derived point `P₅ = Σ iσ^i y₅` is not in `3E(K₅)`, by reduction at `q = 659` for all 24 labellings the Galois structure allows. Kolyvagin's conjecture at `p = 3` for 389a1, recomputed (Jetchev–Lauter–Stein 2009). `P₅ ≡ ±(1, 0)` modulo 3 at every tested prime, the other classes of `E(ℚ)/3` excluded; so `κ₅ = ±δ(1, 0)` if `Ш[3] = 0` | done 27 Nov 2026 | see git log |
+| 12(F) | R5 `[script]` (`geodesic_wall.py`) and record. **The real-quadratic wall: the class sums of closed-geodesic periods vanish exactly at 37 (29 discriminants) and 389 (31), while the genus-twisted sums do not**; at 11 the integers reproduce S48's periods (unit `−Ω/10`). Darmon's points (trace carries `L′(E/K, 1) = 0` at 389) and generalised Kato classes recorded and graded. **CS-R2 written**: the wall is the absence of any construction of two independent points (or a cycle of height `L″(E, 1)`) over `ℚ`; the attempt reaches it from (A), (B), (C), (E), (F) and crosses it over `𝔽_p(E)` (D). Stage 12 complete | done 27 Nov 2026 | see git log |
 | 13 | T3, T4: the seed `P₀`; Schoen, the sixfold; exterior powers (CS5) | | |
 | 14 | E5: eta quotients spanning cusp forms; the bridge to S50 (record only) | | |
 | 15 | D4: cold review; `docs/S51-INPUTS.md` completed | | |
@@ -81,7 +82,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 9 | Exact ranks by 2-descent | R3 | `[Lean]` | 9 | 9(a) done: `#Sel₂(37a1) = 2` by script, and a Lean route that needs no image at 2; 9(b) done: the parity at 2 in Lean, general and for the field of 148; 9(c) done: `rank 37a1 = 1`, `E(ℚ) ≅ ℤ`, `#Sel₂ = 2` in Lean; 9(d)(i) done: rank 389a1 = 2 and rank 5077a1 = 3 by script, through `h = 1, 2` of the cubic fields; 9(d)(ii) done: `rank 389a1 = 2`, `E(ℚ) ≅ ℤ²`, `#Sel₂ = 4` in Lean, with class number 1 for the field of 1556; 9(d)(iii) done: `rank 5077a1 = 3`, `E(ℚ) ≅ ℤ³`, `#Sel₂ = 8` in Lean, with class number 2 for the field of 20308; 9(e)(i) done: `#Sel₂ = 2^r·#E[2]·#Ш[2]` for TauCeti's `Ш`, and `Ш[2] = 0` for 389a1 and 5077a1, in Lean; 9(e)(ii) done: `Ш(37a1)[2] = 0` and the generator class of `E(ℚ)/2E(ℚ)` in Lean. **Stage 9 complete** |
 | 10 | Codimension 2 on `Eⁿ` | T2 | `[script]`, `[Lean]` | 10 | 10(a) done: the counts `n²(n² − 1)/12` and `C(n, 2)²`, the span by products of divisors (`n ≤ 6`), and the pole at `s = 3` (Frobenius exact, means) by script; 10(b) done: `n = 2, 3` in Lean, both cases, degrees 2 and 4; 10(c) done: codimension 3 on `E⁶` (175, 400) spanned by triple products, and integral index 1 in codimension 2 for `n ≤ 4`, by script. Stage 10 complete |
 | 11 | The functional equation at level `N`; the analytic half for 37a1 | R4 | `[Lean]` | 11 | done: TauCeti had the sign theorems; ours is the prime-level `a_p = −1` corollary and `rank ≤ ord` for 37a1 under `Modularity37` |
-| 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | (A) done: the Heegner traces vanish at 389; (B) done: Mazur–Tate's `θ_ℓ` in `I^r` at ranks 0, 1, 2, exactly `r` at most pairs; (C)(i) done: the `p`-adic `L`-function of 389a1 has order exactly 2 at five primes, so `Ш(389a1)[p^∞]` is finite there (with Kato and Mazur); (C)(ii) done: the `p`-adic BSD formula at rank 2 (389a1, five primes) and rank 1 (37a1, four primes), with the `p`-adic regulator from Kedlaya's algorithm, so `Ш(389a1)[p^∞] = 0` at `p = 5, 7, 11, 13` (with Kato); (D) done: BSD over `𝔽_q(E)` at rank 2 from the Euler product (and ranks 0, 4); (E) done: Kolyvagin's derived class `κ₅` at 389a1 is non-zero (`K = ℚ(√−7)`, `ℓ = 5`, `p = 3`), and `≡ ±δ(1, 0)` at every tested prime; (F) next |
+| 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | (A) done: the Heegner traces vanish at 389; (B) done: Mazur–Tate's `θ_ℓ` in `I^r` at ranks 0, 1, 2, exactly `r` at most pairs; (C)(i) done: the `p`-adic `L`-function of 389a1 has order exactly 2 at five primes, so `Ш(389a1)[p^∞]` is finite there (with Kato and Mazur); (C)(ii) done: the `p`-adic BSD formula at rank 2 (389a1, five primes) and rank 1 (37a1, four primes), with the `p`-adic regulator from Kedlaya's algorithm, so `Ш(389a1)[p^∞] = 0` at `p = 5, 7, 11, 13` (with Kato); (D) done: BSD over `𝔽_q(E)` at rank 2 from the Euler product (and ranks 0, 4); (E) done: Kolyvagin's derived class `κ₅` at 389a1 is non-zero (`K = ℚ(√−7)`, `ℓ = 5`, `p = 3`), and `≡ ±δ(1, 0)` at every tested prime; (F) done: the geodesic class sums vanish exactly at 37 and 389 (genus twists do not), Darmon's points and generalised Kato classes recorded; CS-R2 written. **Stage 12 complete** |
 | 13 | Beyond products of divisors; the seed `P₀` | T3 | `[Lean]`, CS | 13 | |
 | 14 | Exterior powers of Hodge structures | T4 | `[Lean]` or CS5 | 13 | |
 | 15 | Eta quotients spanning cusp forms | E5 | `[source]`, `[script]` | 14 | |
@@ -296,7 +297,8 @@ Open; to be filled in stage 11.
 
 ### CS-R2, from the plan: rank two
 
-Open; to be filled in stage 12. From stage 0(b) (`docs/S51-SOURCES.md` §§4–5), to start from:
+Written after the attempt (stage 12(A)–(F), 27 Nov 2026); the sheet follows the target list below. From stage 0(b)
+(`docs/S51-SOURCES.md` §§4–5), the starting point:
 - The Gross–Kudla cycle with three equal forms of prime level has sign `a_N(f)`, the root number (`w = a_N` is
   `[script]` since stage 2): the cycle case is
   37 and 5077, not 389, and there the conjectured height is 0 because `L(f, s − 1)²` divides the triple product
@@ -319,6 +321,69 @@ statement from what the corpus has (one sub-stage each):
 - (D) `E` over `𝔽_p(E)` as a full rank-2 identity, where the two ladders coincide (stage 5(d)).
 - (E) Kolyvagin's derived classes at 389a1.
 - (F) Stark–Heegner and generalised Kato classes: recorded, graded.
+
+**The sheet, after the attempt.**
+
+*Objects in our coordinates.*
+- `E = 389a1`, `E(ℚ) = ℤ(0, 0) ⊕ ℤ(−1, 1)` (`[Lean]`, 9(d)(ii)).
+- `R = 0.15246017794314375162` and `L″(E, 1)/2 = 0.75931650028842677023` (stage 2, `[script]`).
+- `L(E, 1) = 0` exactly by modular symbols (stage 7).
+- Over imaginary `K`: the Heegner points, zero (12(A); `y_K = 0` for `K = ℚ(√−7)`, 12(E)), and the derived class
+  `κ₅ ≠ 0`, `≡ ±δ(1, 0)` (12(E)).
+- Over real `K`: the geodesic class sums `P_D = 0`, and genus-twisted sums non-zero (12(F)).
+- On the `L`-side: Mazur–Tate's `θ_ℓ ∈ I²` (12(B)); `L_p` with `a₀ = a₁ = 0`, `a₂ ≠ 0` (12(C)(i)) and
+  `a₂·log_p(γ)² = (1 − 1/α)²·Reg_p` (12(C)(ii)).
+- Over `𝔽_p(E)`: rank 2 with generators `1`, `(π − m)/n` and the BSD identity exact (12(D)).
+
+*How they interact.*
+- Order 0 and 1 objects vanish, and order 2 objects do not. The Heegner trace measures `L′(E/K, 1)` and the
+  geodesic sum measures `L(E/K, 1)`; both vanish because `L(E, s)` has a double zero.
+- The second-order objects all see the regulator:
+  - `a₂` is the `p`-adic regulator, exactly (12(C)(ii));
+  - `θ_ℓ` modulo `I³` is conjecturally a Mazur–Tate regulator (`[memory]`);
+  - `κ₅` is a class modulo 3 that coincides with a rational point (12(E)).
+- Over a function field the second point is supplied by Frobenius (12(D)).
+
+*What cannot work, and why.*
+- **Gross–Zagier over imaginary `K`**: `L′(E/K, 1) = 0`, so the Heegner point is torsion (12(A)).
+- **Waldspurger–Popa over real `K`**: `L(E/K, 1) = 0`, so the class sums vanish (12(F)).
+- **Darmon's points**: the trace to `K` carries `L′(E/K, 1)` (Bertolini–Darmon), which is 0 (12(F)).
+- **The Gross–Kudla–Schoen cycle with `f = g = h`**: the sign is `a₃₈₉ = +1`, so the cycle lives on a Shimura curve
+  cube, not on `X₀(389)³`.
+- Each of these produces one point (or class) from a first-order quantity, and rank 2 needs a lattice of rank 2.
+
+*What works nearby.*
+- `p`-adic: BSD at rank 2 holds at five primes, and `Ш[p^∞]` is finite there (12(C)).
+- Kolyvagin's derived classes: non-zero (12(E)); with Kolyvagin's structure theorem they give Selmer coranks
+  (`[memory]`).
+- Function fields: Yun–Zhang (`[source, P]`) give the `r`-th derivative as the self-intersection of a
+  Heegner–Drinfeld cycle for even `r`, and 12(D) makes rank 2 explicit for constant curves.
+- Generalised Kato classes: canonical `p`-adic Selmer classes in analytic rank 2 (conjectural; first non-vanishing
+  cases by Castella–Hsieh).
+
+*What is missing.* The exact stopping point:
+1. **In the literature** (`[source, P]`, §4): no construction of two independent rational points from special
+   points or cycles is known for `E/ℚ` of rank 2. Correspondingly there is no cycle over `ℚ` whose height is
+   `L″(E, 1)`. This is the wall itself. Our framework reaches it from five sides ((A), (B), (C), (E), (F)) and
+   crosses it only over `𝔽_p(E)` (D).
+2. **In the corpus, open and computable:**
+   - Darmon's 1992 prediction compared with `κ₅ ≡ ±δ(1, 0)` (read the paper first);
+   - `Ш(389a1)[3] = 0` (12(E) ledger);
+   - Darmon's points at 389 (`389`-adic integration, Darmon–Pollack's overconvergent symbols);
+   - generalised Kato classes (weight-1 theta series, Lauder's algorithm).
+3. **In Lean:** Gross–Zagier, Euler systems (Kolyvagin, Kato), the modular parametrisation as a map; none in
+   Mathlib or TauCeti (scan of stage 0(a)).
+
+*What to read.*
+- Darmon, Invent. Math. 110 (1992) and *Rational points on modular elliptic curves* (CBMS 101, 2004);
+- Bertolini–Darmon, Duke 76 (1994), derived heights;
+- Jetchev–Lauter–Stein (2009);
+- Darmon–Rotger, diagonal cycles I and II, and "Elliptic curves of rank two and generalised Kato classes";
+- Darmon–Lauder–Rotger, "Stark points and `p`-adic iterated integrals attached to modular forms of weight one";
+- Castella–Hsieh, arXiv:1809.09066;
+- Yun–Zhang (2017).
+
+All are graded in `S51-SOURCES.md` §§4, 10.
 
 The grading rules are unchanged: no claim of progress on the conjecture beyond what is proved.
 
@@ -522,6 +587,11 @@ scope (with the reason). No row stays blank.
 | Stage 12(E): `κ₅ ≠ 0` with `κ₁ = 0` | Kolyvagin's structure theorem (1991, `[memory]`) reads the coranks of `Sel_{3^∞}(E/K)^±` off the least number of Kolyvagin primes with a non-zero class; with analytic rank 2 this is Jetchev–Lauter–Stein's route to "corank `≥ 2`" | recorded `[memory]`; the theorem is not read or checked in S51 | CS-R2 |
 | Stage 12(E): the derived point is the image of the Heegner element `θ = Σ σ^i ⊗ y_i` in `I/I² ⊗ E` | the Heegner-point twin of 12(B)'s `θ_ℓ ∈ I^r` | recorded in the entry (`[hand]`) | — |
 | Stage 12(E): other Kolyvagin primes `ℓ` and other `p` | which `κ_ℓ` vanish; the conjecture needs only one non-zero class | out of scope for S51 | — |
+| Stage 12(F): the geodesic class sums vanish at ranks 1 and 2, genus twists survive | Popa's formula with genus characters checked numerically against `L(f ⊗ χ_{D₁}, 1)·L(f ⊗ χ_{D₂}, 1)` at 37 and 389 (the constant should be the same at every `D`) | out of scope for S51: a first attempt was too slow; recorded for the review | — |
+| Stage 12(F): norm `+1` units hide the twisted sums in the minus part | the genus characters with `D₁, D₂ < 0` need minus symbols, which stage 7 does not have | out of scope for S51 (stage 7's symbols are plus symbols) | — |
+| Stage 12(F): Darmon's points at 389 | twins of `y₅` over real fields; computable by `389`-adic integration (Darmon–Pollack); their trace vanishes | construction sheet CS-R2 (what is missing, 2) | CS-R2 |
+| Stage 12(F): generalised Kato classes for 389a1 | the proposed canonical rank-2 classes; the elliptic Stark conjecture as a `2 × 2` determinant of `p`-adic logs | construction sheet CS-R2 (what is missing, 2) | CS-R2 |
+| Stage 12 complete: the wall reached from five sides | the review (stage 15) should check that no entry claims progress on rank 2 beyond these graded statements | stage 15 | 15 |
 | Stage 10(a), twin: the Hodge classes of `Eⁿ` are the spin singlets of `2k` fermions on `n` orbitals (Weyl–Paldus at `S = 0`), and CM breaks `SU(2)` to `U(1)` | a physical reading of the counts and of the span by products of divisors (singlet pairs) | pursued: `docs/PHYSICS-LINKS.md` A19 | — |
 
 ## Stage 0(a): library scan (26 Nov 2026)
@@ -3018,3 +3088,92 @@ because the total charge is zero: shifting `i ↦ i + k` changes `P₅` by `k·T
   - 37a1 (rank 1): `y_K` itself is non-torsion (S48 8(b)), and no derivative is needed.
   - 5077a1 (rank 3): the classes with two Kolyvagin primes are the first expected to be non-zero (`[memory]`), out
     of reach here.
+
+## Stage 12(F) (R5, script and record): the real-quadratic wall, Stark–Heegner points and generalised Kato classes (27 Nov 2026)
+
+`scripts/numerics/geodesic_wall.py`, `[script]`, exact (integer modular symbols), about 13 seconds. Sources:
+`docs/S51-SOURCES.md` §4 (Darmon 2001, Bertolini–Darmon 2009, Darmon–Rotger, Castella–Hsieh, Yun–Zhang; graded in
+stage 0(b)) and §10 (Popa 2006, `[memory]`). S48 8(c) found the closed geodesics of `X₀(11)` and their periods (the
+real-quadratic twin of Heegner points). This stage runs the same objects at 37 and 389, exactly, and records the two
+rank-2 constructions that go beyond them.
+
+**Objects.**
+- A **real quadratic field** `K = ℚ(√D)`, `D > 0` fundamental, in which `N` splits. Its **narrow class group** (the
+  classes of binary quadratic forms of discriminant `D` under `SL₂(ℤ)`, "proper equivalence") has order `h⁺`, which
+  is `h` or `2h` as the fundamental unit has norm `−1` or `+1`.
+- For each narrow class, a form `Q = [A, B, C]` in it with `N ∣ A` and `B ≡ β (mod 2N)`; its **automorph**
+  `γ_Q = [[(t − Bu)/2, −Cu], [Au, (t + Bu)/2]] ∈ Γ₀(N)`, `t² − Du² = 4`. On `X₀(N)` the semicircle joining the
+  two roots of `Q` closes up into a **closed geodesic**, and `γ_Q` moves a point once round it.
+- The **geodesic period** `∫ 2πi f(z) dz` along it. It equals the modular symbol `{∞, γ_Q∞}` (a cycle on `X₀(N)`), so
+  its plus part is the integer `p(Q) = [(t − Bu)/(2Au)]` of stage 7's symbols.
+- The **class sum** `P_D = Σ p(Q)` over the narrow classes (the trivial genus character), and the **genus-twisted**
+  sums `Σ χ(Q)p(Q)`, `χ` a character of the class group that factors through the genera (`D = D₁D₂`).
+
+**Morphisms.**
+- The period map `γ ↦ ∫_τ^{γτ} 2πi f` is a homomorphism `Γ₀(N) → Λ` (independent of `τ`). This is what makes a
+  geodesic period a modular symbol, and an integer once the lattice is fixed.
+- Popa's formula (2006, `[memory]`; S48 checked the case `h = 1` at 11a1 to 30 digits) is the twin of Gross's formula
+  for definite Heegner objects: `(Σ χ(Q)·period)² = √D·L(f ⊗ χ_{D₁}, 1)·L(f ⊗ χ_{D₂}, 1)`. For `χ = 1` the
+  product is `L(f, 1)·L(f ⊗ χ_D, 1) = L(E/K, 1)`.
+- Since `D > 0` and `N` splits, `L(E/K, s)` has sign `+1`. So the geodesics see the **value** at the centre, where
+  Heegner points see the **derivative**.
+
+**Result** `[script]`.
+- **11a1 (rank 0).**
+  - `P_D` is non-zero at every tested `D < 220`.
+  - At S48's thirteen discriminants it equals `−10·(P_D/Ω)` exactly. The symbol unit is `−Ω/10`, so the integers
+    reproduce S48's periods `1, 1, 1, 2, −2, 3, 1, −1, 2, −2, 2, 2, 1`.
+- **37a1 (rank 1, 29 discriminants) and 389a1 (rank 2, 31 discriminants): `P_D = 0` at every one, exactly.**
+  - When `h = 1` the single period `p(Q)` is 0: the closed geodesic carries no `f`-part in its plus period.
+  - When `h = 2` with a unit of norm `−1` (`D = 40, 65, 85, 104` at 37; `D = 65, 85` at 389), the two periods are
+    `p` and `−p` with `p = 2` (37) and `p = 4` (389).
+  - So the genus-twisted sum `2p` is not zero: `L(f ⊗ χ_{D₁}, 1)·L(f ⊗ χ_{D₂}, 1) ≠ 0` there (Popa, `[memory]`),
+    and only the trivial character vanishes.
+
+  This is `L(f, 1) = 0` seen on every real quadratic field at once. It is not a new fact: stage 7 has
+  `L(E, 1)/Ω = 0` exactly at 37 and 389.
+
+**The wall, with its two sides.**
+- **Imaginary `K`, `N` split.** The sign of `L(E/K, s)` is `−1`. Heegner points carry `L′(E/K, 1)`. They vanish at
+  rank 2 (12(A)), and their first derived classes do not (12(E)).
+- **Real `K`, `N` split.** The sign is `+1`. Geodesic periods carry `L(E/K, 1)`. They vanish at rank 1 and at rank 2
+  (this stage).
+- **Real `K`, `N = pM`, `p` inert.** The sign is `−1`. **Darmon's (Stark–Heegner) points** are defined by `p`-adic
+  integration (Darmon 2001, Conj. 7: global over narrow ring class fields, `[source, P]`). By Bertolini–Darmon
+  (2009, `[source, P]`) their genus combinations are global points of infinite order iff `L′(E/K, χ, 1) ≠ 0`.
+  - With `χ = 1`, `L′(E/K, 1) = L′(E, 1)·L(E_D, 1) + L(E, 1)·L′(E_D, 1)`, which is `0` at 389 (`[hand]`). So the
+    trace of Darmon's points to `K` is torsion at 389 for every such `K`: the same wall as 12(A).
+  - At 389, `p = 389` and `M = 1`. Computing the points needs `389`-adic integration against the measure that the
+    modular symbols define on `ℙ¹(ℚ₃₈₉)`, and Tate's parameter at 389. Not attempted: individual points over ring
+    class fields would be the twins of `y₅` (12(E)), and their trace is already known to vanish.
+- **Generalised Kato classes** (Darmon–Rotger, `[source, P]` for the conjecture, `[memory]` for the weights). They
+  are `p`-adic Selmer classes `κ(f, g, h)` from diagonal cycles, with `g`, `h` of weight 1, conjecturally non-zero
+  exactly in analytic rank 2 (for the twist by `ρ_g ⊗ ρ_h`).
+  - Darmon–Lauder–Rotger's "elliptic Stark conjecture" (`[memory]`) predicts the matching `p`-adic iterated integral
+    as a 2 × 2 determinant of `p`-adic logarithms of points, divided by the logarithm of a unit. Castella–Hsieh
+    (arXiv:1809.09066, `[source, P]`) give first cases of non-vanishing.
+  - These are the objects proposed for rank 2 over `ℚ`. They need weight-1 forms and Lauder's ordinary
+    projection, neither in the corpus.
+
+**Worked example: `D = 65` at 389.**
+- `65 = 5·13`, `h = 2`, and `8² − 65 = −1`, so the unit `8 + √65` has norm `−1`.
+- The square of the unit gives `(t, u) = (258, 32)` in `t² − 65u² = 4`, and both narrow classes appear.
+- The two forms of the classes, moved to `389 ∣ A`, give plus periods `4` and `−4`. Their sum is `0 = P₆₅`, as
+  `L(389a1, 1) = 0` requires. Their difference `8` is the genus-twisted sum for `χ_{5,13}`, predicted non-zero
+  because the twists of 389a1 by `χ₅` and `χ₁₃` both have sign `+1` (`χ_D(−389) = 1`) and non-vanishing central
+  values (`[memory]`; not computed here).
+
+**Physical analogy** (analogy only). A closed geodesic is a periodic orbit of the geodesic flow, and its period is
+the flux of `f` through the loop. Summing over all orbits of one discriminant is averaging over a symmetry class. At
+rank `≥ 1` that average is zero, while orbit-by-orbit fluxes with alternating signs (the genus characters) survive.
+A dipole has no net charge but a non-zero dipole moment, the same pattern as 12(E).
+
+**Ladder line.**
+- **Rung.** Ranks 1 and 2 on the real-quadratic side, where the value at the centre vanishes; rank 0 is the only
+  rung with non-zero class sums. With 12(A) and 12(E) it closes the special-point side of stage 12. Every special
+  point or cycle over a quadratic field sees `L(E/K)` to order 0 or 1, so none sees order 2.
+- **Twin.** On the cycle ladder, the Hodge classes of `E × E` are the `Hom` column. The closed geodesics are cycles
+  (`H₁(X₀(N))`) as well, and the class sum is a projection to the `f`-isotypic part, as S48 8(c) recorded.
+- **The eta quotient.** It does not enter (at 11 the symbols are those of `η(z)²η(11z)²`; the Eisenstein part is
+  stage 7's).
+- **Landscape.** The level-11 form: the S48 values, now as exact integers.
