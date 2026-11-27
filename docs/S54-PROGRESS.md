@@ -62,3 +62,48 @@ On the tori: an element of `SL(2, ℤ)` is a linear automorphism of the torus `�
 integer. For hyperbolic `γ` (the cat map and its kin) the next check, R3, compares `Ψ` with the continued fraction
 of the fixed point of `γ` (Hirzebruch's formula `[memory]`) and with the partial zeta values at `s = 0` of the real
 quadratic field of the eigenvalue of `γ` (Meyer `[memory]`).
+
+## Strand K: Kronecker's limit formula (started 27 Nov 2026, the owner's choice)
+
+The owner's word on the choice of strand (27 Nov 2026): "Kronecker limit".
+
+**The statement**, in the corpus's normalisation (`realEisenstein`, residue `π` at `s = 1`):
+
+`E*(z, s) = π/(s − 1) + 2π(γ − log 2 − log(√y·|η(z)|²)) + O(s − 1)`.
+
+`[script]` `scripts/numerics/s54_kronecker.py`: checked at `z = i`, `ρ`, `0.3 + 0.8i` and `0.1 + 2.5i` to 8–9 digits
+(at `s = 1 + 10⁻⁸`, from the Fourier expansion). The `s = 1` row identity below is checked to 12 digits.
+
+### CS-K: construction sheet for the limit formula
+
+**Objects.** The torus `ℂ/(ℤ + ℤz)`. Its lattice splits into rows `{cz + d : d ∈ ℤ}`, one for each `c`. The
+Epstein zeta `E*(z, s) = Σ_c Σ_d y^s/|cz + d|^{2s}`. Dedekind's `η(z) = q^{1/24}∏(1 − qⁿ)`.
+
+**Route** (rows, then `s → 1⁺` along the reals):
+1. `E*(z, s) = 2ζ(2s)y^s + 2Σ_{c ≥ 1} y^s·S_c(s)`, with `S_c(s) = Σ_d |cz + d|^{−2s}` (the row `c = 0` gives `2ζ(2s)y^s`).
+2. Each row minus its integral: `S_c(s) = (cy)^{1−2s}·B(½, s − ½) + R_c(s)`, with `|R_c(s)| ≤ 2(cy)^{−2s}`. The
+   bound holds because the row is unimodal: a sum minus an integral is at most the total variation.
+3. The integrals sum to `2y^{1−s}B(½, s − ½)ζ(2s − 1)`. Its Laurent expansion at `s = 1` is `π/(s − 1) +
+   2πγ − π log y − 2π log 2 + O(s − 1)`. Ingredients: Mathlib's `tendsto_riemannZeta_sub_one_div` (the
+   constant `γ`), `digamma_one_half`, `digamma_one`; TauCeti's `integral_one_add_sq_rpow`.
+4. `Σ_c y^s R_c(s) → Σ_c y R_c(1)` by Tannery's theorem (`tendsto_tsum_of_dominated_convergence`), with the
+   bound of step 2.
+5. **At `s = 1` each row is closed** (K1(a), done): `y·S_c(1) − π/c = (2π/c)·Re Σ_{n ≥ 1} q^{cn}`.
+6. **Summed over the rows it is eta** (K1(b), done): `Σ_{c ≥ 1}(1/c) Re Σ_{n ≥ 1} q^{cn} = −log|η(z)| − πy/12`.
+7. Assemble: `π²y/3 + (2πγ − π log y − 2π log 2) + 2·2π(−log|η| − πy/12)
+   = 2π(γ − log 2 − log(√y|η|²))`.
+
+**What is missing.** Steps 1–4 and 7. The unimodal sum–integral bound (step 2) is the only estimate not in a
+library. Mathlib has `AntitoneOn.integral_le_sum` and `AntitoneOn.sum_le_integral` on the two half-lines.
+
+**Done** `[Lean]`, standard axioms:
+- `TauTrack/S54/KroneckerCot.lean`, `hasSum_inv_sq_add_sq`: **`Σ_{d ∈ ℤ} 1/((d − u)² + a²) =
+  (π/a)(1 + 2·Re Σ_{n ≥ 1} qⁿ)`** for `z = u + ia ∈ ℍ`. It is the imaginary part of Euler's partial fractions
+  for `π cot(πx)` at `x = −z`, with Mathlib's `q`-expansion of `π cot(πz)`.
+- `TauTrack/S54/KroneckerEta.lean`, `log_norm_eta`: **`log|η(z)| = −πy/12 − Σ_{c ≥ 1}(1/c)·Re Σ_{n ≥ 1}(q^c)ⁿ`**.
+  One factor `1 − qⁿ` for each `n` becomes one row `c` of the lattice for each `c`, by `−log(1 − w) = Σ w^c/c` and
+  a swap of the double sum.
+
+On the tori: the two theorems say that **at `s = 1`, the row `c` of the torus `ℂ/(ℤ + ℤz)` contributes, beyond
+its smooth average `π/c`, exactly the `c`-th term of `−2π log|q^{−1/24}η(z)|`**. Dedekind's product over `n` and
+the sum over the rows of the lattice are the same double sum, read in the two orders.
