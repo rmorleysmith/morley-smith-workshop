@@ -199,6 +199,10 @@ route: the local condition at 2 is replaced by a descent on the coordinates.
     has rank 2 is `[memory]`, unchecked.
   - Sums of three cubes: the only known obstruction is `n ≡ ±4 (mod 9)` (cubes are `0, ±1` modulo 9), `[memory]`. It
     is the same kind of argument as step 1's lemma, with 9 in place of 4.
+  - Given before: the owner raised taxicab numbers on 16 Nov 2026, with the cube and hexagon remark. The note made
+    then: `x³ + y³ = (x + y)(x + ρy)(x + ρ²y)` over the Eisenstein integers `ℤ[ρ]`, so a sum of two cubes is a norm
+    from the hexagonal lattice times `x + y`. That is the 3-descent's field: `ℚ(ρ)` plays for `j = 0` the part that
+    `ℚ(β)` played in step 1.
   - **A possible step** (queue row 6): the method of step 1 on a `j = 0` curve. Either the congruence obstruction
     modulo 9 for `x³ + y³ = n` in Lean, or the coordinates of a 3-descent (`x − T` replaced by `y − √k` in
     `ℚ(√k)^×` modulo cubes).
