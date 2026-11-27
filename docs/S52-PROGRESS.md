@@ -55,7 +55,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 | Step | What | Status | Where |
 |---|---|---|---|
 | 1 | CS-R1, the bottom rung: rank 0 on the level-11 curves | **done** (27 Nov 2026): for 11a3 the descent image is trivial, rank 0, `#E(ℚ) = 5`; for 11a1 rank 0 by the 5-isogeny (1(b)); BSD for 11a1 from three inputs. `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` (1(c)); the parity route replaces the real cut on 37a1 (1(d)). Step 1 complete | `TauTrack/S52/Cubic44.lean`, `ParityObstruction.lean`, `Rank11.lean`, `Isogeny11.lean`, `BSD11Three.lean`, `Selmer11.lean`, `CubicCoords.lean`, `Parity37.lean` |
-| 2 | Stage 7's modular symbols in Lean. At 11 the value `1/5` is S36's (`Manin/Level11*.lean`); the target is levels 37 and 389: `T₂` on Manin symbols, then `∫₀^{i∞} f = 0` for the rank-2 form from a certificate | **in progress**: 2(a) done (the Hecke relation on every path; symbols as functions of the bottom row). Next 2(b) `T₂` on symbols, 2(c) a certificate checker and level 37, 2(d) level 389 | `TauTrack/S52/ManinHecke.lean` |
+| 2 | Stage 7's modular symbols in Lean. At 11 the value `1/5` is S36's (`Manin/Level11*.lean`); the target is levels 37 and 389: `T₂` on Manin symbols, then `∫₀^{i∞} f = 0` for the rank-2 form from a certificate | **in progress**: 2(a) done (the Hecke relation on every path; symbols as functions of the bottom row); 2(b) done (`T₂` on symbols, `hecke_two_rowSym`). Next 2(c) a certificate checker and level 37, 2(d) level 389 | `TauTrack/S52/ManinHecke.lean`, `ManinT2.lean` |
 | 3 | CS-L37: the level-37 newform from eta quotients at level `37m` | not started | — |
 | 4 | Codimension 2 on `E⁴` in Lean | not started | — |
 | 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | not started | — |
@@ -448,6 +448,70 @@ is a stationary weighing up to the factor `λ`.
 | Step 2(a): the relation holds for every prime `p ∤ N` | `T₃` on symbols, to separate eigenforms where `T₂` does not | recorded: not needed at 37 and 389, where `a₂ = −2` is a simple root (S51 stage 7, by script) | — |
 | Step 2(a): the statement is for integrals of one form | the same for TauCeti's abstract modular symbols and their period pairing | out of scope for S52: S36's integrals are enough for the values | — |
 
+## Step 2(b): `T₂` on Manin symbols (27 Nov 2026)
+
+`tau-track/TauTrack/S52/ManinT2.lean`: `[Lean]`, standard axioms, no `sorry`; `lake build` passes (24637 jobs).
+Named inputs: none. Outline: `docs/PROOF-OUTLINES.md`, "S52 step 2(b)". The formula is Merel's (the four
+"Heilbronn matrices" at 2; `[memory]` for the attribution: Merel 1994, and Stein's book §8.3); the proof here was
+worked out by hand from step 2(a) and is not copied from a source.
+
+**Where we came from, where we are going.** Step 2(a) gave the Hecke relation along any path. A Manin symbol is a
+special path, the image `{g0, g∞}` of the edge from `0` to `∞` under a matrix of determinant 1. Its three images
+under `T₂` are paths of matrices of determinant 2, which are not symbols. This step cuts each of them back into
+symbols. The result is a closed rule on the finite set of symbols: at a prime level `N` there are `N + 1` unknowns,
+and `T₂` acts on them by a formula with four terms. Step 2(c) will solve the resulting linear system at level 37,
+and 2(d) at level 389.
+
+**Objects and morphisms.**
+- `R(c : d)` (`rowSym f c d`): the symbol of a point `(c : d)` of the projective line over `ℤ/N`, `N` an odd
+  prime; it is `∫_{g0}^{g∞} f` for any `g ∈ SL₂(ℤ)` with bottom row `(c, d)` (`sym_eq_rowSym`), and `R(kc : kd) =
+  R(c : d)` (`rowSym_mul`).
+- An **integer matrix of determinant 2**, `M = (p q; r s)`. Modulo 2 it has rank 1, so exactly one of three things
+  happens: the first column is even; the second column is even; the two columns are congruent and odd.
+- The **path of `M`**: from `M·0 = q/s` to `M·∞ = p/r`. The ends depend only on the columns up to scaling
+  (`smul_zero_eq_of_col`, `smul_infty_eq_of_col`).
+
+**Result** `[Lean]`.
+- `path_of_col_one_even`: if `p = 2p′`, `r = 2r′`, the path of `M` is the symbol of `(p′ q; r′ s)`.
+- `path_of_col_two_even`: if `q = 2q′`, `s = 2s′`, it is the symbol of `(p q′; r s′)`.
+- `path_of_cols_congr`: if `p + q = 2u`, `r + s = 2v`, the path passes through the cusp `u/v` and is the sum of the
+  symbols of `(u q; v s)` and `(p u; r v)`.
+- `hecke_two_rowSym`: **for `T₂ f = λ f` and every `g ∈ SL₂(ℤ)` with bottom row `(c, d)`:
+  `λ·R(c : d) = R(c : 2d) + R(2c : d) + R(2c : c + d) + R(c + d : 2d)`.**
+
+**Worked example.** `g = 1`, the symbol `R(0 : 1) = ∫₀^{i∞} f = I`. The formula gives
+`λ·I = R(0 : 2) + R(0 : 1) + R(0 : 1) + R(1 : 2) = 3I + R(1 : 2)`, so `(λ − 3)·I = R(1 : 2)`. And `R(1 : 2)` is
+the symbol of `(0 −1; 1 2)`, the path from `−1/2` to `0`. Compare step 2(a): `(3 − λ)·I = ∫₀^{1/2} f`. The two
+agree because the path `{−1/2, 0}` is the path `{1/2, 1}` shifted by 1, and `{0, 1}` weighs nothing.
+For the three matrices behind it: `diag(2, 1)` has first column even (`c = 0`), `(1 0; 0 2)` has second column even
+(`b = 0`), and `(1 1; 0 2)` has both columns odd in the top row and splits at the cusp `1/1`.
+
+**The picture.** A symbol is an edge of the tessellation of the upper half-plane by ideal triangles (the Farey
+tessellation). A matrix of determinant 2 sends the edge `{0, ∞}` to a geodesic that is either an edge again (two
+cases) or the diagonal of an ideal quadrilateral made of two triangles (the third case). The diagonal is replaced
+by two sides of the quadrilateral, passing through the cusp `u/v`. Three images, one of which is a diagonal: four
+edges.
+
+**Analogy** (analogy only). Coarse-graining on a lattice: the doubled or halved path is redrawn on the original
+grid, and where it cuts a cell diagonally it is replaced by two edges of the cell.
+
+**Ladder line.**
+- **Rung.** Towards rung 2: the linear system whose solution gives `L(E, 1) = 0` for 389a1.
+- **Twin.** The same four-term formula acts on the homology of the modular curve, where the Hodge classes of
+  `E × E′` come from Hecke correspondences (S48 stage 4).
+- **The eta quotient.** The constant function `R ≡ 1` is not a solution (it fails the 2-term relation), but the
+  Eisenstein symbol of S51 stage 7 satisfies the formula with `λ = 3 = 1 + 2`.
+- **Landscape.** `2` plays the part it played in step 1: the cases are the three non-zero vectors of `𝔽₂²`.
+
+**Ledger rows** (S52, step 2(b)).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| Step 2(b): `hecke_two_rowSym` | with the 2-term and 3-term relations in terms of `R`, a finite linear system on `N + 1` unknowns for each eigenvalue `λ` | later step | 2(c) |
+| Step 2(b): the formula is stated for bottom rows of matrices | every point `(c : d)` of the projective line is such a row (`rowMat`, or the identity), so it holds at every point | later step: one line in 2(c) | 2(c) |
+| Step 2(b): the three determinant-2 cases | the same analysis at an odd prime `p` has `p + 1` matrices and continued-fraction splittings of length up to `log p` | out of scope for S52: `T₂` suffices at 37 and 389 | — |
+| Step 2(b): `N` is assumed prime | for composite `N` the projective line over `ℤ/N` needs its own model | out of scope for S52: the ladder has prime levels | — |
+
 ### CS-R1b: from 11a3 to 11a1 (the curve of `BSDInputs11`)
 
 **Closed in step 1(b)** (below): the identification did not need TauCeti's `veluCurve`. Vélu's two functions were written down, their equation proved with an explicit cofactor, and the `Isogeny` built directly. The sheet is kept as written.
@@ -511,8 +575,8 @@ is a stationary weighing up to the factor `λ`.
 | 3 | `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` | 1(c) | done |
 | 4 | The parity route on 37a1, replacing the real cut | 1(d) | done: yes, it does |
 | 5 | Step 2(a): the Hecke relation on every path between cusps; symbols depend on the bottom row | 2(a) | done |
-| 5b | Step 2(b): `T₂` on Manin symbols (the four terms `(c : 2d)`, `(2c : d)`, `(2c : c + d)`, `(c + d : 2d)`), the symbols as a function on the projective line over `ℤ/N` | 2(b) | next |
-| 5c | Step 2(c): a checked linear certificate; at level 37, `∫₀^{i∞} f = 0` for the form with `a₂ = −2` | 2(c) | after 5b |
+| 5b | Step 2(b): `T₂` on Manin symbols (the four terms `(c : 2d)`, `(2c : d)`, `(2c : c + d)`, `(c + d : 2d)`), the symbols as a function on the projective line over `ℤ/N` | 2(b) | done |
+| 5c | Step 2(c): a checked linear certificate; at level 37, `∫₀^{i∞} f = 0` for the form with `a₂ = −2` | 2(c) | next |
 | 5d | Step 2(d): at level 389, `∫₀^{i∞} f = 0` for the form with `a₂ = −2`: the central value of the rank-2 curve vanishes, with even sign | 2(d) | after 5c |
 | 5e | Steps 3–7 of the table above | 3–7 | not started |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |

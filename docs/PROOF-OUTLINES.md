@@ -5159,3 +5159,19 @@ for 5.
 3. **Bottom rows.** For `g, h ∈ SL₂(ℤ)` the lower-left entry of `hg⁻¹` is `c′d − d′c`. If `N` divides it then
    `hg⁻¹ ∈ Γ₀(N)` and the symbols agree (S36's `sym_mul_left`).
 
+### S52 step 2(b). `T₂` on Manin symbols (`tau-track/TauTrack/S52/ManinT2.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms. `g = (a b; c d) ∈ SL₂(ℤ)`, `N` an odd prime.
+1. **Ends from columns.** For a rational matrix `G`, `G·0` is the ratio of the second column and `G·∞` of the
+   first; proportional columns give the same cusp.
+2. **Determinant 2.** `M = (p q; r s)`, `ps − qr = 2`. First column even: `M·0`, `M·∞` are the ends of the symbol of
+   `(p/2 q; r/2 s)`. Second column even: of `(p q/2; r s/2)`. Otherwise `p + q = 2u`, `r + s = 2v`, and
+   `(u q; v s)`, `(p u; r v)` have determinant `(ps − qr)/2 = 1`; the first runs from `M·0` to `u/v`, the second
+   from `u/v` to `M·∞`.
+3. **The three matrices.** `diag(2, 1)·g = (2a 2b; c d)`: by the parity of `c`, `d` the path is `R(c : 2d)`,
+   `R(2c : d)`, or `R(c + d : 2d) + R(2c : c + d)`. `(1 j; 0 2)·g = (A B; 2c 2d)` with `A = a + jc`, `B = b + jd`:
+   by the parity of `A`, `B` the same three outcomes (after scaling the row by 2, which is invertible modulo `N`).
+4. **Each outcome once.** `ad − bc = 1` is odd. Going through the parities of `a, b, c, d` (ten of the sixteen
+   are excluded by the determinant), the three matrices give the three outcomes, one each.
+5. **Sum.** Step 2(a) with `p = 2` on the path `{g0, g∞}`.
+
