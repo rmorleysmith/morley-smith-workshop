@@ -56,6 +56,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 12 | R5: rank two by special cycles. **An attempt, on the owner's direction (see CS-R2): targets (A)–(F), one sub-stage each;** the sheet CS-R2 after the attempt | | |
 | 11+(b) | Generalised BSD `[Lean]` (`GeneralisedBSD.lean`), on the owner's question (27 Nov 2026). **The centre clause of Beilinson–Bloch–Kato as a Lean `Prop` (`CentreClause`); BSD's rank clause is that clause in codimension 1 with `CH¹ = Cl(ℚ[E])`, through TauCeti's `E(ℚ) ≃+ Cl(ℚ[E])`; at every level and weight, root number `−1` makes the clause predict a cycle of infinite order; the Euler factor of `f ⊗ f ⊗ f` is `Sym³ · (f at s − 1)²`; the Euler factor of `H⁴(E³)` has the `ζ(s − 2)` factor exactly `dim Hdg⁴(E³) = 6` times (and 20 for `E⁴`); `ζ(s − 2)^d·G` has a pole of order exactly `d` at 3.** Standard axioms | done 27 Nov 2026 | see git log |
 | 12(A) | R5 `[script]` (`heegner_389a.py`). **The Heegner wall at 389, exactly: for all 19 fundamental `−d ≥ −120` with 389 split, the trace `y_K = Σ φ(τ_j)` of the Heegner points is `0` in `C/Λ_E` (to `10⁻²⁰`), while for `h(−d) ≥ 2` a single Heegner point is not torsion of order `≤ 1000`.** Forced by Gross–Zagier: `ord L(E/K, s) = 2 + ord L(E_{−d}, s)` is odd, so `≥ 3` | done 27 Nov 2026 | see git log |
+| 12(B) | R5 `[script]` (`mazur_tate.py`). **The Mazur–Tate elements `θ_ℓ ∈ ℤ[(ℤ/ℓ)^×]` climb the ladder: for every prime `ℓ < 400` off the level, `θ_ℓ` of 11a1 is outside the augmentation ideal `I` (except the two `ℓ` with `a_ℓ = 2`), `θ_ℓ` of 37a1 is in `I` and, at 96 of the 108 pairs `(ℓ, p)` with `p` an odd prime dividing `ℓ − 1`, not in `I²`; `θ_ℓ` of 389a1 is in `I²` at every pair and, at 96 of 108, not in `I³`.** Exact (integers): modular symbols from stage 7 by Manin's continued-fraction trick, the Hecke relation `Σ[a/ℓ] = (a_ℓ − 2)[0]` asserted at every `ℓ`, and membership in `I^k` decided in `ℤ[T]/((1 + T)^{ℓ−1} − 1)` locally at each odd `p` | done 27 Nov 2026 | see git log |
 | 13 | T3, T4: the seed `P₀`; Schoen, the sixfold; exterior powers (CS5) | | |
 | 14 | E5: eta quotients spanning cusp forms; the bridge to S50 (record only) | | |
 | 15 | D4: cold review; `docs/S51-INPUTS.md` completed | | |
@@ -76,7 +77,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 9 | Exact ranks by 2-descent | R3 | `[Lean]` | 9 | 9(a) done: `#Sel₂(37a1) = 2` by script, and a Lean route that needs no image at 2; 9(b) done: the parity at 2 in Lean, general and for the field of 148; 9(c) done: `rank 37a1 = 1`, `E(ℚ) ≅ ℤ`, `#Sel₂ = 2` in Lean; 9(d)(i) done: rank 389a1 = 2 and rank 5077a1 = 3 by script, through `h = 1, 2` of the cubic fields; 9(d)(ii) done: `rank 389a1 = 2`, `E(ℚ) ≅ ℤ²`, `#Sel₂ = 4` in Lean, with class number 1 for the field of 1556; 9(d)(iii) done: `rank 5077a1 = 3`, `E(ℚ) ≅ ℤ³`, `#Sel₂ = 8` in Lean, with class number 2 for the field of 20308; 9(e)(i) done: `#Sel₂ = 2^r·#E[2]·#Ш[2]` for TauCeti's `Ш`, and `Ш[2] = 0` for 389a1 and 5077a1, in Lean; 9(e)(ii) done: `Ш(37a1)[2] = 0` and the generator class of `E(ℚ)/2E(ℚ)` in Lean. **Stage 9 complete** |
 | 10 | Codimension 2 on `Eⁿ` | T2 | `[script]`, `[Lean]` | 10 | 10(a) done: the counts `n²(n² − 1)/12` and `C(n, 2)²`, the span by products of divisors (`n ≤ 6`), and the pole at `s = 3` (Frobenius exact, means) by script; 10(b) done: `n = 2, 3` in Lean, both cases, degrees 2 and 4; 10(c) done: codimension 3 on `E⁶` (175, 400) spanned by triple products, and integral index 1 in codimension 2 for `n ≤ 4`, by script. Stage 10 complete |
 | 11 | The functional equation at level `N`; the analytic half for 37a1 | R4 | `[Lean]` | 11 | done: TauCeti had the sign theorems; ours is the prime-level `a_p = −1` corollary and `rank ≤ ord` for 37a1 under `Modularity37` |
-| 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | (A) done: the Heegner traces vanish at 389; (B)–(F) next |
+| 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | (A) done: the Heegner traces vanish at 389; (B) done: Mazur–Tate's `θ_ℓ` in `I^r` at ranks 0, 1, 2, exactly `r` at most pairs; (C)–(F) next |
 | 13 | Beyond products of divisors; the seed `P₀` | T3 | `[Lean]`, CS | 13 | |
 | 14 | Exterior powers of Hodge structures | T4 | `[Lean]` or CS5 | 13 | |
 | 15 | Eta quotients spanning cusp forms | E5 | `[source]`, `[script]` | 14 | |
@@ -492,6 +493,9 @@ scope (with the reason). No row stays blank.
 | Stage 11+(b): the triple-product factorisation | at 37 (rank 1) the factor `L(f, s − 1)²` gives `ord_{s=2} L(f ⊗ f ⊗ f) ≥ 2`, so `L′(f ⊗ f ⊗ f, 2) = 0` and the Gross–Kudla height of the diagonal cycle on `X₀(37)³` is `0` (Gross–Kudla 1992, Conjecture 13.2; Yuan–Zhang–Zhang 2012 prove the formula, `[source, P]`, not yet regraded). At 389 the sign `a_389 = +1` is even and the cycle is not the object (CS-R2). The bad-prime factor (Steinberg at `p ∥ N`) is not in Lean | CS-R2 (this sharpens its first bullet: the local identity is now `[Lean]`); the global order needs `L(Sym³ f, s)` entire (Kim–Shahidi), not in any library | CS-R2 |
 | Stage 11+(b): the edge factor of `H⁴(Eⁿ)` | with `hasPoleOfOrder_zeta_pow_mul`, Tate's clause for `H⁴(E³)` (pole order 6 = rank of the algebraic classes, all products of divisors by 10(b)) reduces to two inputs: the Euler product of the local identity, and `L(Sym² E, 2) ≠ 0` (Shimura 1975, Gelbart–Jacquet 1978, `[source, P]`); for `E⁴` also `L(Sym⁴ E, 3) ≠ 0` (Kim–Shahidi 2002). Mathlib has no `L(Sym^m E, s)` | out of scope for S51: symmetric-power `L`-functions are absent from every library; the local half and the pole lemma are in Lean | — |
 | Stage 11+(b): CM | for `E_i` the `Sym^{2j}` factors split into Hecke characters and the edge exponent becomes `d₀ + d₄` over `ℚ` (stage 10(a)); S41's `hasPoleOfOrder_prod_LFunction` is the Dirichlet-character case of that count | out of scope for S51: Hecke `L`-functions of `ℚ(i)` with infinity type are not in Mathlib (S42's road) | — |
+| Stage 12(B): `θ_ℓ(389a1) ∈ I²` everywhere tested, and not in `I³` at 96 of 108 pairs | Mazur–Tate's refined conjecture gives the image of `θ_ℓ` in `I²/I³` as `#Ш·∏c_v/#E(ℚ)_tors²` times a `G`-valued regulator, the determinant of their height pairing of the two generators with values in `(ℤ/ℓ)^× ⊗ (ℤ/ℓ)^×` (`[memory]` for the exact shape). The 12 pairs where `θ_ℓ ∈ I³` are then the `(ℓ, p)` where that determinant vanishes modulo `p` | later: the leading-term check is a script (the generators `(0, 0)`, `(−1, 1)` of 389a1 from stage 9 and discrete logarithms in `E(𝔽_ℓ)`), once Mazur–Tate's pairing is read from the paper; recorded here and in CS-R2 | CS-R2 |
+| Stage 12(B): the same at 5077a1 (rank 3, `θ_ℓ ∈ I³`) | the exact modular symbols at level 5077 need the plus quotient of dimension `≈ 423` over `ℚ`; the stage-7 code (rational elimination) does not reach it in reasonable time | out of scope for S51: a sparse modular-symbol solver over `𝔽_p` with rational reconstruction is a new tool; recorded for the review | — |
+| Stage 12(B): the order of `θ_ℓ` is a rank read off the group ring, with no `L`-value and no analytic continuation | it is the `p`-adic and "mod `ℓ`" shadow of the centre clause (`GeneralisedBSD.lean`); in Lean, `ℤ[G]`, the augmentation ideal and its powers exist (Mathlib `MonoidAlgebra`, `Ideal.pow`), and the Manin-symbol values are finite data | later: a Lean statement "`θ_7(389a1) ∈ I²`" from the six integers `[a/7]` is reachable by `decide`, but the integers themselves rest on the stage-7 script (no modular symbols of a given newform in Lean); recorded for the review, not staged | — |
 | Stage 10(a), twin: the Hodge classes of `Eⁿ` are the spin singlets of `2k` fermions on `n` orbitals (Weyl–Paldus at `S = 0`), and CM breaks `SU(2)` to `U(1)` | a physical reading of the counts and of the span by products of divisors (singlet pairs) | pursued: `docs/PHYSICS-LINKS.md` A19 | — |
 
 ## Stage 0(a): library scan (26 Nov 2026)
@@ -2577,3 +2581,57 @@ the centre count the null-homologous states (extensions, `Ext¹`), poles at the 
 - **The eta quotient.** Absent.
 - **Landscape.** At 11 the sign is `+1`; at 37 and 5077 the triple product's sign is `−1` and the `L(f, s − 1)²` factor
   forces a zero of order `≥ 2` (37) and `≥ 6` (5077) at its centre.
+
+## Stage 12(B) (R5, script): the Mazur–Tate elements and the augmentation ideal (27 Nov 2026)
+
+`scripts/numerics/mazur_tate.py`, `[script]`, exact, 13 seconds (it reruns stage 7's `eisenstein_split.py` first).
+Source: Mazur and Tate, "Refined conjectures of the 'Birch and Swinnerton-Dyer type'", Duke Math. J. 54 (1987)
+(`[source, P]`, not yet regraded: recorded in `docs/S51-SOURCES.md` §8).
+
+**Objects.**
+- The **modular symbol** `[r]` of a cusp `r ∈ ℚ`: the period of the newform `f_E` along the path from `i∞` to `r`,
+  real part, normalised; here `[r] = φ⁺({∞, r})` with `φ⁺` stage 7's primitive integer plus-eigenvector on Manin
+  symbols, evaluated by **Manin's trick** (the continued fraction of `r` cuts `{∞, r}` into unimodular paths `g{0, ∞}`,
+  each a Manin symbol `(c : d)` read off the bottom row of `g`).
+- `G = (ℤ/ℓ)^×`, the Galois group of `ℚ(ζ_ℓ)/ℚ`; the **group ring** `ℤ[G]`; the **augmentation ideal** `I` (sums
+  `Σ c_a σ_a` with `Σ c_a = 0`) and its powers `I^k`.
+- The **Mazur–Tate element** `θ_ℓ = Σ_{a ∈ G} [a/ℓ] σ_a ∈ ℤ[G]` (the "modular element"; its images under the characters
+  of `G` are the twisted values `L(E, χ, 1)` up to Gauss sums and periods).
+**Morphisms.** The augmentation `ℤ[G] → ℤ`; the isomorphism `ℤ[G] ≅ ℤ[T]/((1 + T)^n − 1)`, `σ_g ↦ 1 + T` for a generator
+`g` (`n = ℓ − 1`); `I/I² ≅ G` (`σ − 1 ↦ σ`).
+
+**The conjecture** (Mazur–Tate's weak vanishing, `[source, P]`): `θ_ℓ ∈ I^r`, `r = rank E(ℚ)`. It needs no analytic
+continuation: it is a statement about finitely many integers.
+
+**Result** `[script]`, for every prime `ℓ < 400` off the level:
+- **Checks of the set-up.** `[−r] = [r]`, and `Σ_{a=1}^{ℓ−1}[a/ℓ] = (a_ℓ − 2)[0]` (the Hecke relation, with `a_ℓ` from point
+  counts) at every `ℓ`, for all three curves.
+- **Rank 0, 11a1** (`[0] = −2`): `θ_ℓ ∉ I` except at the two `ℓ` with `a_ℓ = 2` (101, 151).
+- **Rank 1, 37a1** (`[0] = 0`): `θ_ℓ ∈ I` at every `ℓ`; at 96 of the 108 pairs `(ℓ, p)`, `p` an odd prime dividing
+  `ℓ − 1`, `θ_ℓ ∉ I² ⊗ ℤ_(p)`: the order is exactly 1.
+- **Rank 2, 389a1** (`[0] = 0`, stage 7): **`θ_ℓ ∈ I² ⊗ ℤ_(p)` at all 108 pairs**, and `∉ I³ ⊗ ℤ_(p)` at 96 of them: the
+  order is exactly 2 there.
+
+The tests are local at odd `p` because the normalisation of `φ⁺` (a factor 2 between `Ω` and the least real period;
+the Manin constant) can rescale `θ_ℓ` by a power of 2.
+
+**Worked example: 389a1 at `ℓ = 7`.** `[a/7]` for `a = 1, …, 6` is `−1, −1, 2, 2, −1, −1` (symmetric under `a ↦ −a`).
+The sum is 0, so `θ_7 ∈ I`. With the generator 3 (`a = 3^k`: `k = 0, 2, 1, 4, 5, 3` for `a = 1, …, 6`):
+`b₁ = Σ [a/7]·k_a = 0 + (−1)·2 + 2·1 + 2·4 + (−1)·5 + (−1)·3 = 0`, so `θ_7 ∈ I²` (even over `ℤ`); `b₂ = Σ [a/7]·C(k_a, 2) =
+−1 + 2·6 − 10 − 3 = −2`, not `0` modulo 3, so `θ_7 ∉ I³`: order exactly 2. For 37a1 at `ℓ = 7`, `[a/7] = 1, 0, −1, −1,
+0, 1` and `b₁ = −2`, not divisible by 3: order exactly 1.
+
+**Physical analogy** (analogy only). `θ_ℓ` is a finite Fourier series on the circle group `(ℤ/ℓ)^×`; lying in `I^r` is
+vanishing of its first `r` moments, as a multipole expansion whose monopole and dipole vanish starts at the
+quadrupole. Rank 2 is a quadrupole.
+
+**Ladder line.**
+- **Rung.** The point ladder's rung 2 now has a finite, exact witness of its order: `θ_ℓ ∈ I²` at 389, against `I` at 37
+  and nothing at 11. The Heegner wall of 12(A) does not stop it: Mazur–Tate elements are made from all twists, not
+  from one quadratic field.
+- **Twin.** On the cycle ladder the order of the pole at the edge is the exponent of `ζ(s − 2)` in the Euler factor
+  (`lambdaFourLocal_three`); here the order at the centre is the power of `I` containing `θ_ℓ`. Both are read off
+  finite data.
+- **The eta quotient.** It enters through stage 7: the Eisenstein part, cut off by `T₂ − 3`, is where the eta
+  quotient's class lives; `φ⁺` of 389a1 lies off it (`3 − a₂ = 5` is prime to `n₃₈₉ = 97`).
+- **Landscape.** At 11 the order is 0 except where `a_ℓ = 2`; the level-11 form is the bottom rung of this ladder too.

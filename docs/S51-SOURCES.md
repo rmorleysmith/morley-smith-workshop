@@ -329,3 +329,10 @@ marked beside it. To be read before the package quotes any of them (stage 15).
 - **Tate's algorithm** `[memory]`: for split multiplicative reduction `c_p = v_p(Δ)`. Used for `c₁₁ = 5, 1, 1` on
   11a1, 11a2, 11a3 (for 11a1 this is `[Lean]`, S48 stage 12(d)).
 - **LMFDB** `[memory]`: `#T(11a2) = 1`; for 37b1, `#T = 3` and `c₃₇ = 3`.
+
+## 8. Mazur–Tate elements (stage 12(B), 27 Nov 2026)
+
+- B. Mazur and J. Tate, "Refined conjectures of the 'Birch and Swinnerton-Dyer type'", Duke Math. J. 54 (1987),
+  711–750. `[source, P]` for the existence of the paper and the definition of `θ_M` from modular symbols; the shape of
+  the conjectures (weak vanishing `θ_M ∈ I^r`; the leading term in `I^r/I^{r+1}` as a `G`-valued regulator) is
+  `[memory]` until the paper is read. Stage 12(B) checks only weak vanishing, by script.

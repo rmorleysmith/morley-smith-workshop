@@ -1091,3 +1091,11 @@ mpmath, 34 digits; run with `~/Math/Fugue/04-verify/.venv/bin/python`; 7 seconds
 of `Γ₀(389)` are integer combinations of the AGM periods `w₁ = 2.49021256085505507…`, `w₂ = 1.97173770155164820…·i`
 (to `10⁻²⁰`) and generate the lattice; B: for the 19 fundamental `−d ≥ −120` with 389 split, `Σ_j φ(τ_j) ∈ Λ_E` to
 `10⁻²⁰`; for `h ≥ 2` one point is at distance `> 10⁻⁶` (smallest `6.0·10⁻⁵`) from the torsion of order `≤ 1000`.
+
+## S51 stage 12(B): Mazur–Tate elements of 11a1, 37a1, 389a1 (27 Nov 2026, `scripts/numerics/mazur_tate.py`)
+
+Run with `~/Math/Fugue/04-verify/.venv/bin/python` (it loads `eisenstein_split.py`, which needs mpmath); 13 seconds;
+exact integers; asserting. Record: `docs/S51-PROGRESS.md`, stage 12(B). For every prime `ℓ < 400` off the level:
+`[a/ℓ] = φ⁺({∞, a/ℓ})` by Manin's trick; `[−r] = [r]`; `Σ_{a=1}^{ℓ−1}[a/ℓ] = (a_ℓ − 2)[0]` with `a_ℓ` from point counts.
+11a1: `θ_ℓ ∉ I` iff `a_ℓ ≠ 2`. 37a1: `θ_ℓ ∈ I` always; not in `I²` at some odd `p | ℓ − 1` (96 of 108 pairs).
+389a1: `θ_ℓ ∈ I² ⊗ ℤ_(p)` at all 108 pairs; not in `I³` at 96. Membership decided in `ℤ[T]/((1 + T)^n − 1)`.
