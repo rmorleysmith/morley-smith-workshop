@@ -13,6 +13,9 @@ Plan: `docs/S55-PLAN.md`.
   discriminant right now with the eta function, and you couldn't find that?!"
 - **27 Nov 2026, to the main session**: "I'm not letting that slip, please go back through your work and make sure
   you've not made any similar mistakes."
+- **27 Nov 2026, to the main session** (after the audit): "Good, stop creating walls for us please. Assume there are
+  no walls until one presents itself, or ask me before declaring a wall. Continue please, and if we don't have these
+  things anywhere, I'd suggest we create them using our approach."
 
 ## Steps 1, 2 and 5: `a_p ≡ 1 + p` modulo the torsion (27 Nov 2026)
 
@@ -100,8 +103,8 @@ and no statement linking them has been found. The conjecture of the plan, §3(g)
 ## Where S55 stands
 
 Steps 1–5 are in Lean (5: the congruence; its comparison with S48 is open). Steps 6 and 7 were already in the corpus,
-and the one missing piece of 7 (`E₁₂` on the `λ`-line) is now in Lean. Step 8: one wall stands (Hecke on cusp
-divisors), the valence formula is in TauCeti and is a step to take, and the owner's question (h) waits on him.
+and the one missing piece of 7 (`E₁₂` on the `λ`-line) is now in Lean. Step 8: Hecke on cusp divisors is unbuilt
+(no library has a Jacobian of a modular curve; per the owner's rule of 27 Nov it is to be built, not called a wall), the valence formula is in TauCeti and is a step to take, and the owner's question (h) waits on him.
 Nothing in S55 is conditional on a named input.
 
 ## Audit of my absence claims (27 Nov 2026, on the owner's instruction)
