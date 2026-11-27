@@ -9,6 +9,13 @@ Plan: `docs/S54-PLAN.md`. Key fact behind it: `docs/S52-PROGRESS.md`, "Key fact:
 - **27 Nov 2026, to this session** (straight after): "Sorry -  I meant Dedekind's work, and I'm not suggesting it
   isn't classical, but I'm hoping we can reveal more about the results and find links between them and our tori"
 
+- **27 Nov 2026, to this session** (the choice of strand): "Kronecker limit". Then: "Carry on and finish the limit".
+- **27 Nov 2026, to this session** (after the limit formula was proved): "Please continue with the entire plan until
+  you encounter something which isn't possible in our own machinery. We need to keep to the target, which is to shed
+  more light on Hodge and BSD, so make sure we pursue any lead we find through their relationship with eta quotients,
+  or the tau function as they're constructs which are helping us progress the most with fleshing out the details on a
+  more fundamental level."
+
 Ideas log checked (`~/Math/private/ideas/IDEAS-LOG.md`). Dedekind zeta was given on 10, 11 and 16 Nov 2026. Dedekind
 cuts, eta and sums appear as "three different things by the same person" in the entry of 16 Nov. New here:
 Dedekind's work as a whole, read on the tori.
@@ -136,3 +143,29 @@ only through `y`. The row `c = 0` (the real line, `Σ |d|^{−2s}`) gives `2y·�
 supplies the factor `q^{1/24}` of eta. The rest of the shape of the torus, its `x` and the finer dependence on `y`,
 sits in the excesses of the rows `c ≥ 1` over their integrals, which add up to `−2π log|∏(1 − qⁿ)|`. The two together
 make `−4π log|η|`.
+
+## Strand C, stage 3 at level 27: the points of `y² + y = x³` by cubic characters (27 Nov 2026)
+
+`[Lean]` `TauTrack/S54/CubicCount.lean`, `TauTrack/S54/Gauss27.lean`. Standard axioms; no `sorry`, `axiom` or
+`native_decide`. No modular form is used.
+
+- `card_cubic27`: over every finite field with `q` elements, **`#{(x, y) : y² + y = x³} = q + Σ J(χ, χ)`**, the sum
+  over the non-trivial characters with `χ³ = 1`. The equation is `y(y + 1) = x³`; the number of cube roots of `c` is
+  `1 + Σ χ(c)` (TauCeti), and `Σ_y χ(y)χ(y + 1) = J(χ, χ)`.
+- `frobeniusTrace_curve27_of_not_dvd`: **`a_q = 0` when `3 ∤ q − 1`** (TauCeti's `frobeniusTrace` of the model
+  `curve27`). Half of the primes, with no input.
+- `frobeniusTrace_curve27_of_orderOf`: **`a_q = −(J + J̄)`** with `J = J(χ, χ)` for a cubic character `χ`.
+- `gauss27`: **`4q = a_q² + 27d²` and `a_q ≡ 2 (mod 3)`** when `q ≡ 1 (mod 3)` (Gauss's theorem for this cubic). The
+  Jacobi sum is `m + nω` in the Eisenstein integers, with norm `q` (Mathlib) and `≡ −1 (mod 3)` (TauCeti).
+- `gauss27_unique`, `frobeniusTrace_curve27_eq`: for a prime `p ≡ 1 (mod 3)` the two conditions determine `a_p`.
+  Worked: `a₇ = −1`, `a₁₃ = 5`, `a₁₉ = −7` (they agree with stage 0(a)'s script and with LMFDB 27.a).
+
+What it says for BSD: the `L`-function of 27a3 is now written down from the primes alone. At `p ≡ 2 (mod 3)` the
+local factor is `1 + p^{1−2s}`. At `p ≡ 1 (mod 3)` it is `(1 − Jp^{−s})(1 − J̄p^{−s})`-shaped, with `−J` the primary
+generator `π ≡ 1 (mod 3)` of a prime of `ℤ[ω]` above `p`. That is the `L`-function of a Hecke character of `ℚ(ω)`.
+With `Rank27.lean` (rank 0, three rational points), what a BSD statement at 27a3 still needs is the value `L(E, 1)`,
+and it can come from the lattice `ℤ[ω]` (as `S42/GaussPsiL.lean` does at `ℤ[i]`), not from modularity.
+
+What it says for the eta quotient: stage 4 (the wall) is now a statement about `η(3z)²η(9z)²` alone. Its coefficient
+`c(p)` equals `a_p` for every prime `p ≡ 1 (mod 3)` if and only if `c(p) ≡ 2 (mod 3)` and `4p − c(p)²` is `27` times
+a square.
