@@ -512,6 +512,14 @@ lattice with the point as its weight.
 Not found by these searches: Jacobi's identity for `P³` as a stated theorem, the two weight-`3/2` identities, the
 form `η(3z)²η(9z)²`.
 
+**Re-checked with `octo`** (27 Nov 2026, night, on the owner's instruction; database: Mathlib `v4.37.0-rc1`,
+324594 declarations; TauCeti is not in the database). Queries: Jacobi's identity for the cube of the Euler product;
+quintuple product identity; `η(z)⁵/η(2z)²` as a theta series; the `q`-expansion of the hexagonal theta series;
+representations by `x² + xy + y²`. Nearest hits: `jacobiTheta`, `eulerFunction`, `ModularForm.eta`,
+`ModularForm.discriminant_eq_q_prod`, none of them the identities. Exact-term greps of those names and of
+`cube`/`pow_three` next to `eta`/`eulerFunction`/`tprod_one_sub` in TauCeti: no statement of them either. The record
+above stands.
+
 ## The Hodge rung at `ρ`: Frobenius on `H²(E_ρ × E_ρ)` and `η(3z)²η(9z)²·Θ_hex(3z)` (27 Nov 2026, evening)
 
 `[Lean]`, standard axioms, no named input: `S54/Hodge27.lean`. `[script]` `scripts/numerics/s54_level27.py`, checks
