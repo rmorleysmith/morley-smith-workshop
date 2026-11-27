@@ -2378,6 +2378,98 @@ with ours; `maskCoordsEquiv` is built on our own index map).
 | `maskCoordsEquiv` vs TauCeti's `piEquiv` | the two coordinate systems differ by a permutation of `Fin N`, or are equal | not checked; nothing depends on it | — |
 | The kernel of `lieMap k J` | rational classes of type `(p, p)` (`typeSubmodule`) | open: row 8(d) | CS-Bridge |
 
+## Queue row 8(c): the wedge of the model is the product of the exterior algebra; step 4 with no model in its statement (27 Nov 2026)
+
+`tau-track/TauTrack/S52/MaskWedge.lean`, `HodgeExteriorPower.lean`: `[Lean]`, standard axioms, no `sorry`;
+`lake build` passes (24769 jobs). No named input, no script. Outline: `docs/PROOF-OUTLINES.md`, "S52 queue row
+8(c)".
+
+**Where we came from, where we are going.** Row 8(b) identified the model's coordinates with Mathlib's exterior
+power and its matrices with TauCeti's `lieMap`, and restated the dimensions of step 4. The other half of step 4
+says the classes of degree 4 are *spanned by products of divisor classes*, and a product in the model is its
+`wedge`, with its own sign rule. This entry proves that sign rule in the exterior algebra, identifies the two
+products, and restates step 4 in full: the statement now mentions only `⋀[ℚ]^k (Fin 8 → ℚ)`, TauCeti's `lieMap`
+and TauCeti's `wedge`. With this, the first half of the owner's request (the link to the verified exterior
+algebra) is complete for step 4. Next: 8(d), the Hodge types and step 6.
+
+**Objects and morphisms.**
+- `e_S`, `e_T`: basis vectors of the exterior algebra for finite sets `S`, `T` of positions.
+- `inversions S T`: the number of pairs `s ∈ S`, `t ∈ T` with `t < s`.
+- The model's `wedge` on coordinate vectors and its sign `wsign d S T` (S51): a fold over the bits of `S` of the
+  number of bits of `T` below.
+- TauCeti's `exteriorPower.wedge : ⋀ᵏ × ⋀ˡ → ⋀^{k+l}`, the product of the exterior algebra restricted to degrees.
+- For an operator `f`: `ker (lieMap k f)`, the classes of degree `k` it kills.
+
+**Result** `[Lean]`.
+- `basis_mul_basis`: **`e_S · e_T = (−1)^{inversions S T}·e_{S ∪ T}` if `S` and `T` are disjoint, and `0` if
+  not**, for any commutative ring and any basis indexed by a linear order.
+- `and_eq_zero_iff_disjoint`, `maskSet_or`: on masks, "`&&&` is zero" is disjointness and `|||` is union
+  (general).
+- `wsign_eq`: the model's sign is `(−1)^{inversions}` (`BelowFact d`, checked by the kernel for `d = 4, 6, 8`).
+- `maskCoords_wedge`: **if `x`, `y` have integer coordinates `u`, `v`, then `x ∧ y` has the coordinates
+  `wedge … u v`.**
+- `eq_span_wedge_of_model`: the transfer of a spanning theorem.
+- `ker_lieMap_complexJ_four_eq_span`: **on `E_i⁴`, the classes of `⋀⁴ ℚ⁸` killed by `J` are spanned by the wedges
+  `p ∧ q` of two classes of `⋀² ℚ⁸` killed by `J`.**
+- `ker_lieMap_sl2_four_eq_span`: **the same for the classes killed by `e` and `f`** (`E⁴` without CM).
+With row 8(b)'s dimensions (16 and 36; 10 and 20) these are step 4's four theorems.
+
+**Worked example: the sign.** `S = {1, 2}`, `T = {0, 3}`. Pairs `(s, t)` with `t < s`: `(1, 0)` and `(2, 0)`.
+Two inversions, sign `+`: `e_{{1,2}} · e_{{0,3}} = e_{{0,1,2,3}}`. By hand: `b₁ ∧ b₂ ∧ b₀ ∧ b₃`; moving `b₀` to
+the front passes two vectors, `(−1)² = +`. In the model: masks `6 = 0110₂` and `9 = 1001₂`, `6 & 9 = 0`,
+`6 | 9 = 15`; for bit 1 of `S`, the bits of 9 below position 1: one (bit 0); for bit 2: one; total 2.
+A sign `−`: `S = {1}`, `T = {0}`: one inversion, `b₁ ∧ b₀ = −b₀ ∧ b₁`.
+A divisor product on `E_i²`: `(x₀ ∧ y₀) ∧ (x₁ ∧ y₁) = e_{{0,1}} · e_{{2,3}}`, no inversions, `= e_{{0,1,2,3}}`,
+the class of a point.
+
+**The picture.** Two rows of occupied boxes, laid one after the other, have to be merged into one sorted row.
+Each time a vector of the second row must pass a vector of the first, the sign flips; the number of passes is
+the number of pairs out of order. If a box is occupied in both rows, the product is zero (two copies of the
+same vector). On masks: no common bit, the union of the bits, and a count of bits below.
+For the theorems: a class killed by `J` in degree 2 is a divisor class of `E_i⁴` (S51's reading); the Leibniz
+rule says the product of two such classes is again killed by `J`; and the model's certificate says there is
+nothing else in degree 4.
+
+**Analogy** (analogy only). Merging two sorted hands of cards and counting how many times a card from the second
+hand has to be slid past a card from the first.
+
+**What is not proved.** That "killed by `J`" means "of type `(p, p)`" in TauCeti's `typeSubmodule`, and the same
+bridge for step 6's ten generators (row 8(d)). The explicit list of the sixteen classes of degree 2
+(`x_j ∧ y_j`, `x_j ∧ y_k + x_k ∧ y_j`, `x_j ∧ x_k + y_j ∧ y_k`) as elements of `⋀² ℚ⁸` is not written: the
+theorems speak of "the classes of degree 2 killed by `J`", whose dimension is 16 by row 8(b). That a class
+killed by `J` in degree 2 is the class of a divisor is Lefschetz's theorem on `(1, 1)`-classes, not a Lean
+statement here.
+
+**Due diligence.** No named input. The two spanning theorems contain `complexJ`, `raiseE`, `lowerF`
+(`monomialEnd`, `Basis.constr` on the standard basis), Mathlib's exterior powers, TauCeti's `lieMap` and `wedge`,
+and nothing else. The inclusion "products are killed" is TauCeti's Leibniz rule, with no certificate; the other
+inclusion is step 4's certificate carried through `maskCoords_wedge`.
+
+**Search record.** Mathlib: `ExteriorAlgebra/Basis.lean` (`basis_mul_of_disjoint`, with the sign as
+`(permOfDisjoint …).sign`; `basis_mul_of_not_disjoint`). TauCeti: `ExteriorAlgebra/Contraction.lean`
+(`ι_mul_basis`, `basisEraseSign_eq_neg_one_pow_card_filter_lt`: the case where `S` is one element, from which
+`basis_mul_basis` is built by induction on the least element), `ExteriorPower/WedgePairing.lean` (`wedge`,
+`coe_wedge`), `Algebra/Lie/ExteriorPower.lean` (`lieMap_wedge`). No statement of the product of two basis
+vectors with the sign as a count of inversions was found.
+
+**Ladder line.**
+- **Rung.** The cycle ladder at `E⁴`: step 4 is complete in the library's terms.
+- **Twin.** S43's base case, the owner's "four curves give everything" on `E_i × E_i`: the same statement one
+  degree down and two factors fewer.
+- **The eta quotient.** None.
+- **Landscape.** The Hodge ring of a power of an elliptic curve is generated in degree 2 (Murasaki; Tankeev),
+  `[source, S]` in S51: here it is a Lean statement for `n = 4`, degree 4, about kernels.
+
+**Ledger rows** (S52, queue row 8(c)).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| `ker_lieMap_complexJ_four_eq_span` | step 4's sweep row "all products of two divisor classes are killed by `M`" (16² and 10² checks in the model) | **closed with no computation**: it is `wedge_mem_ker_lieMap`, the Leibniz rule | row 10 |
+| `basis_mul_basis` | the three pairings `ω₀₁ω₂₃`, `ω₀₂ω₁₃`, `ω₀₃ω₁₂` and the Bianchi relation (Leads) can be computed in the exterior algebra directly | open: sweep (row 10) | row 10 |
+| `maskCoords_wedge` | S51 stage 10's `n = 2, 3` theorems restate in the same way (`bitFacts_four`, `bitFacts_six`, `belowFact_*`) | not restated: sweep (row 10) | row 10 |
+| `eq_span_wedge_of_model` at step 6 | `spInv 4 70` is spanned by products of the three invariants of degree 2 | open: row 8(d), after the ten generators are tied to `lieMap` | CS-Bridge |
+| "generated in degree 2" for degree 6 and 8 on `E⁴` | by Poincaré duality `[hand]`, or two more certificates | not attempted: not part of step 4 | — |
+
 ### CS-Bridge: from the bitmask model to TauCeti's exterior powers and Hodge types (sheet for queue row 8, 27 Nov 2026)
 
 **Target.** Each theorem of `S51/CodimTwo.lean`, `S52/CodimTwoFour.lean` and `S52/LefschetzSeed.lean` restated
@@ -2389,7 +2481,7 @@ about `⋀[ℚ]^k (Fin d → ℚ)`, `exteriorPower.lieMap` and, for the Hodge cl
 `T = S − 2^s + 2^{π s}`. `wedge`, with `wsign` = `(−1)` to the number of inversions. `hodgeNoCM`, `hodgeCM`,
 `spInv`: common kernels of `derMat`s.
 
-**What was done.** Row 8(a): the library-side formula for the matrix of `lieMap k f` (`FockDerivation.lean`). Row 8(b): item 1 below, for `d = 4, 6, 8` (`MaskBridge.lean`), by five kernel-checked bit facts per `d` and a general proof for every `k` and every monomial operator; `hodgeCM` and `hodgeNoCM` identified with kernels of `lieMap`; step 4's four dimensions restated (`HodgeExteriorPower.lean`).
+**What was done.** Row 8(a): the library-side formula for the matrix of `lieMap k f` (`FockDerivation.lean`). Row 8(b): item 1 below, for `d = 4, 6, 8` (`MaskBridge.lean`), by five kernel-checked bit facts per `d` and a general proof for every `k` and every monomial operator; `hodgeCM` and `hodgeNoCM` identified with kernels of `lieMap`; step 4's four dimensions restated (`HodgeExteriorPower.lean`). Row 8(c): item 2 below (`MaskWedge.lean`: `basis_mul_basis`, `maskCoords_wedge`), and step 4's spanning theorems with no model in their statements (`ker_lieMap_complexJ_four_eq_span`, `ker_lieMap_sl2_four_eq_span`).
 
 **What is missing, in order.**
 1. **The dictionary** (row 8(b)). For `(d, k, N)`: the map `i ↦ {u : Fin d | (mk d k i).testBit u}` from
@@ -2705,8 +2797,8 @@ Of these, (A) is the nearest to a step of this loop; it is not in the queue, and
 | 8 | The bridge to TauCeti's verified definitions (external review, item B; the owner: "paramount"). Sheet CS-Bridge | 4, 6 | in parts, below |
 | 8(a) | The library side: `D_f = Σᵢ f(bᵢ) ∧ (bᵢ* ⌟ ·)`, and the matrix of `lieMap k f` for a monomial `f` in Mathlib's basis, with the model's sign | 4, 6 | done (`FockDerivation.lean`); the search records of step 4, step 6, CS-Lef and S51 CS5 corrected |
 | 8(b) | The dictionary bitmask ↔ subset; `derMat` = the matrix of `lieMap k f` | 4, 6 | done (`MaskBridge.lean`: `maskCoordsEquiv`, `maskCoords_lieMap`; `HodgeExteriorPower.lean`: the dimensions 10, 16, 20, 36 on `⋀ᵏ ℚ⁸`) |
-| 8(c) | `wedge` of the model = TauCeti's `exteriorPower.wedge` | 4, 6 | next |
-| 8(d) | `hodgeCM` as `typeSubmodule k J p p`; `hodgeNoCM`, `spInv` as common kernels of `lieMap`; the theorems of steps 4 and 6 restated | 4, 6 | open |
+| 8(c) | `wedge` of the model = TauCeti's `exteriorPower.wedge` | 4, 6 | done (`MaskWedge.lean`); step 4 restated in full about `⋀ᵏ ℚ⁸`, `lieMap` and `wedge` (`HodgeExteriorPower.lean`) |
+| 8(d) | `hodgeCM` as `typeSubmodule k J p p`; `spInv` as the common kernel of `lieMap` of the ten generators; step 6 restated | 4, 6 | next |
 | 9 | `η(z)ᵃη(pz)ᵃ` as a cusp form (`EtaPairForm.lean`), its `q`-expansion equal to `etaPairSeries` | 7(d) | in a side session's hands (the file is in the tree, untracked, and builds); this loop records it when that session commits |
 | 10 | The sweep of rows marked "open, small": products of two divisor classes killed by `M` on `E⁴` (step 4); the closed constant of `siegelFunction_prod_grid` (7(c)); a `d = 1` certificate on `E⁴` if the search finds one; `θ_A + θ_B = θ_C + θ_D` as modular forms by the Sturm bound (3(b)); the Bianchi relation among the three pairings (Leads); `F(diag) = c·Δ(τ)Δ(τ′)` at weight 12 (7(e)) | 3, 4, 7 | open |
 | 11 | Step 8: the package | 8 | after rows 6b–10 |

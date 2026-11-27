@@ -108,7 +108,7 @@ theorem foldr_ite_eq_sum {α : Type*} (l : List α) (p q : α → Prop) [Decidab
     split_ifs <;> ring
 
 /-- A sum over the positions `s < d` with `b s` is a sum over `Fin d`. -/
-theorem sum_filter_range_eq (d : ℕ) (b : ℕ → Bool) (h : ℕ → ℤ) :
+theorem sum_filter_range_eq {A : Type*} [AddCommMonoid A] (d : ℕ) (b : ℕ → Bool) (h : ℕ → A) :
     (((List.range d).filter b).map h).sum = ∑ u : Fin d, if b u.val = true then h u.val else 0 := by
   induction d with
   | zero => simp
@@ -368,12 +368,11 @@ theorem card_maskSub {d k N : ℕ} (hd : BitFacts d) (hN : (masks d k).length = 
   rw [maskSub, mk_eq_getElem hi, ← hd.popc_eq ⟨_, hmem.1⟩]
   exact hmem.2
 
-/-- **The coordinates of the model are onto.** -/
-theorem maskCoords_surjective {d k N : ℕ} (hd : BitFacts d) (hN : (masks d k).length = N) :
-    Function.Surjective (maskCoords d k N) := by
-  intro v
-  refine ⟨∑ j, v j • (Pi.basisFun ℚ (Fin d)).exteriorPower k
-    ⟨maskSub d k N j, card_maskSub hd hN j⟩, ?_⟩
+/-- The coordinates of a combination of the basis vectors of the masks are its coefficients. -/
+theorem maskCoords_sum_smul_basis {d k N : ℕ} (hd : BitFacts d) (hN : (masks d k).length = N)
+    (v : Fin N → ℚ) :
+    maskCoords d k N (∑ j, v j • (Pi.basisFun ℚ (Fin d)).exteriorPower k
+      ⟨maskSub d k N j, card_maskSub hd hN j⟩) = v := by
   ext i
   rw [map_sum, Finset.sum_apply, Finset.sum_eq_single i]
   · rw [map_smul, Pi.smul_apply, maskCoords_apply, coe_basis_exteriorPower,
@@ -384,6 +383,25 @@ theorem maskCoords_surjective {d k N : ℕ} (hd : BitFacts d) (hN : (masks d k).
       if_neg (fun h ↦ hj (maskSub_injective hN h)), smul_zero]
   · intro h
     exact absurd (Finset.mem_univ i) h
+
+/-- **The coordinates of the model are onto.** -/
+theorem maskCoords_surjective {d k N : ℕ} (hd : BitFacts d) (hN : (masks d k).length = N) :
+    Function.Surjective (maskCoords d k N) :=
+  fun v ↦ ⟨_, maskCoords_sum_smul_basis hd hN v⟩
+
+/-- **An element of `⋀ᵏ ℚ^d` is the combination of the basis vectors of the masks with its
+coordinates as coefficients**, inside the exterior algebra. -/
+theorem coe_eq_sum_maskCoords {d k N : ℕ} (hd : BitFacts d) (hN : (masks d k).length = N)
+    (x : ⋀[ℚ]^k (Fin d → ℚ)) :
+    (x : ExteriorAlgebra ℚ (Fin d → ℚ)) =
+      ∑ i, maskCoords d k N x i • (Pi.basisFun ℚ (Fin d)).ExteriorAlgebra (maskSub d k N i) := by
+  have hx : x = ∑ j, maskCoords d k N x j • (Pi.basisFun ℚ (Fin d)).exteriorPower k
+      ⟨maskSub d k N j, card_maskSub hd hN j⟩ :=
+    maskCoords_injective hd hN (maskCoords_sum_smul_basis hd hN _).symm
+  conv_lhs => rw [hx]
+  rw [Submodule.coe_sum]
+  refine Finset.sum_congr rfl fun i _ ↦ ?_
+  rw [Submodule.coe_smul, coe_basis_exteriorPower]
 
 /-- **The model is the exterior power**: `⋀ᵏ ℚ^d ≃ ℚ^N`. -/
 noncomputable def maskCoordsEquiv {d k N : ℕ} (hd : BitFacts d) (hN : (masks d k).length = N) :

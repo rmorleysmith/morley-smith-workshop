@@ -5483,3 +5483,17 @@ norm gives an even valuation.
 5. **The matrix.** On a basis vector `e_T`, `T = set(mk j₀)`: the left side is `lieCoef (set(mk i)) T` by 3; the
    right side is the entry `derEntry (mk i) (mk j₀)` by 4, equal to it by 2. Linearity gives every `x`.
 6. **Kernels and dimensions.** Kernels correspond under the isomorphism, so they have the dimensions of step 4.
+
+### S52 queue row 8(c). The product of basis vectors; the model's wedge; step 4 in the library's terms (`tau-track/TauTrack/S52/MaskWedge.lean`, `HodgeExteriorPower.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input.
+1. **`e_S · e_T`.** Induction on `S`, removing its least element `a`: `e_S = b_a ∧ e_{S'}`, so
+   `e_S · e_T = b_a ∧ (e_{S'} · e_T)`. Wedging `b_a` into `e_{S' ∪ T}` costs `(−1)` to the number of elements
+   below `a`, all of them in `T` because `a` is below `S'`; it is zero if `a ∈ T`.
+2. **Masks.** No common bit ⟺ disjoint; `|||` ⟺ union; the bits of `T` below `s` are counted by `popc` under the
+   mask `2^s − 1` (kernel check). So `wsign` is the sign of 1.
+3. **Coordinates.** Expand `x` and `y` in the basis of the masks; the coordinate of `x · y` at a mask is the
+   model's double sum.
+4. **Spanning.** "Products of killed classes are killed" is the Leibniz rule for `lieMap`. For the converse, the
+   model says the kernel in degree 4 is spanned by the model-wedges of pairs of the degree-2 classes; carry each
+   through 3 and the isomorphism of row 8(b).
