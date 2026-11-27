@@ -378,6 +378,12 @@ statement from what the corpus has (one sub-stage each):
 3. **In Lean:** Gross–Zagier, Euler systems (Kolyvagin, Kato), the modular parametrisation as a map; none in
    Mathlib or TauCeti (scan of stage 0(a)).
 
+*The Euler-system reading* (27 Nov 2026, Leads). Targets (B), (E) and (F) are three faces of Euler systems:
+Mazur–Tate elements in `I^r`, Kolyvagin's derived classes, and generalised Kato classes from diagonal cycles. S48
+8(b)'s weight-3/2 relation is the first norm relation of the Heegner Euler system. The Lean-reachable pieces (the
+cyclotomic norm relation, the derivative identity in `ℤ[C_m]`, the distribution relation of Siegel functions) are
+step 7 of the proposed staging.
+
 *What to read.*
 - Darmon, Invent. Math. 110 (1992) and *Rational points on modular elliptic curves* (CBMS 101, 2004);
 - Bertolini–Darmon, Duke 76 (1994), derived heights;
@@ -433,6 +439,50 @@ TauCeti's `Geometry/Hodge/` has duals, products and internal Hom, but no exterio
   the regulator, is a value of the theta functions that the corpus started from. Whether the regulator has a
   reading of the same kind (it is a determinant of values of a Green's function on `E(ℝ)` plus logarithms) is the
   natural question; nothing is claimed.
+
+- (owner's direction, 27 Nov 2026, relayed from a side session) **Euler systems, and where we came from.** No
+  Euler-system or Kolyvagin code in Mathlib or TauCeti (the side session's search); TauCeti has the Siegel units on
+  `X(N)` (`siegelMeromorphicFunction`, under Kubert–Lang's conditions) but no distribution relation. Ledger rows
+  "Euler-system direction"; physical readings `docs/PHYSICS-LINKS.md` A20–A22; the Lean pieces are step 7 of the
+  proposed staging (`docs/S51-PACKAGE.md` §10).
+  - *Lean-reachable pieces* (`[hand]`, checked numerically in the side session; not yet in Lean or an asserting
+    script). (a) The cyclotomic norm relation `N_{ℚ(μ_{nℓ})/ℚ(μ_n)}(1 − ζ_{nℓ}) = (1 − ζ_n)^{1 − Frob_ℓ^{−1}}`, for a
+    prime `ℓ ∤ n` and `ζ_{nℓ}^ℓ = ζ_n`. Proof: `∏_{x^ℓ = ζ_n}(1 − x) = 1 − ζ_n`, and the one root in `μ_n` is
+    `Frob_ℓ^{−1}(ζ_n)`. Smallest case `1 − ζ₁₀ = (1 − ζ₅)/(1 − ζ₅³)`. (b) Kolyvagin's derivative `D = Σ_{i<m} iσ^i` in
+    `ℤ[C_m]`: `(σ − 1)D = m − N` with `N = Σσ^i`, so on a character `ω ≠ 1`, `D` acts by `m/(ω − 1)`. (c) The
+    distribution relation of Siegel functions (Kubert–Lang ch. 2, `[memory]`), the source of the norm relations of
+    Kato's Euler system. Out of reach for now: the étale regulator, explicit reciprocity, Poitou–Tate duality, the
+    Chebotarev choice of `ℓ`.
+  - *In our record without the name.* S48 8(b)'s relation `b(ℓ²d) = (a_ℓ − χ_{−d}(ℓ))b(d) − ℓb(d/ℓ²)`
+    (`heegner_37a.py`, D) is Kolyvagin's first norm relation summed over the class group `[hand]`: of the `ℓ + 1`
+    cyclic `ℓ`-isogenies from a curve with `End = O_K`, `1 + χ(ℓ)` stay at `O_K`, so `a_ℓ y_K = Tr y_ℓ + (1 + χ(ℓ))y_K`.
+    Stage 12(A) is the bottom class vanishing at rank 2; 12(E) is the first derived class, non-zero. Euler-system
+    bounds need `E[p]` irreducible; for 11a1, `E[5]` is reducible, which is why Miller uses Mazur's Eisenstein ideal
+    at 5 (`docs/S51-INPUTS.md`, row 9). The bound fails at the prime the eta quotient governs.
+  - *Siegel forms, `Φ` and the block diagonal.* The direct sum is on the arguments (`diag(Z₁, Z₂)`, `A₁ × A₂`) and
+    the forms multiply; `Siegel/Theta.lean` has `Θ(diag(Z₁, Z₂)) = Θ(Z₁)Θ(Z₂)`. Pulling back Siegel Eisenstein series
+    along block-diagonal embeddings gives `L`-functions (`[memory]`): Garrett 1987, `ℍ³ ⊂ ℍ₃`, gives
+    `L(f ⊗ g ⊗ h, s)`, the `L`-function of CS-R2's Gross–Kudla–Schoen cycles; the doubling method,
+    `ℍ_n × ℍ_n ⊂ ℍ_{2n}`, gives the standard `L`-function. Pushing forward along `ℍ × ℍ → ℍ₂` builds the `GSp₄`
+    Euler system (Loeffler–Skinner–Zerbes, JEMS 2022, `[memory]`). S44's product principle is a statement about the
+    same restriction.
+  - *Congruences give the lower bound.* S47 9(c), `691E₈⁽⁴⁾ ≡ −405J` with `J` the Ikeda lift of `Δ`, is Ramanujan's
+    congruence lifted to degree 4. Eisenstein congruences give lower bounds on Selmer groups (Ribet 1976 at 691;
+    Skinner–Urban 2014), Euler systems give upper bounds, and a main conjecture is the squeeze (`[memory]`). Brown
+    (Compositio 2007) used Saito–Kurokawa congruences for Bloch–Kato Selmer classes; for Ikeda lifts, Brown–Keaton
+    on the Ikeda congruence ideal (`[memory]`, to check).
+  - *`τ`.* (a) `Δ ≡ η(z)^aη(pz)^a (mod p)`, `a = 24/(p + 1)`, for `p = 5, 7, 11, 23` `[hand]`: `24 − a = pa` and
+    `(1 − qⁿ)^p ≡ 1 − q^{pn}`. At 11 this is the route of S48 7(a) (`ramanujanTau_modEq_newform11`, `[Lean]`). At 23,
+    `η(z)η(23z)` has weight 1 and is dihedral (`x³ − x − 1`, `h(−23) = 3`; stage 14's `[1·23]` row), the input type
+    of generalised Kato classes (12(F)); whether a weight-1 pair of level 23 fits 389a1 is `[speculation]`.
+    (b) `τ(11) ≡ a₁₁ (mod 11)` `[Lean]` (S48 7(a)), with `a₁₁ = 1` (split multiplicative) and `τ(11) = 534612 =
+    11·48601 + 1`. Both forms are ordinary at 11 with the same irreducible residual representation, and
+    `12 ≡ 2 (mod 10)`, so they should lie in one 11-adic Hida family (`[memory]`, to check). The 11-adic `L`-function
+    of 11a1 has an exceptional zero whose `L`-invariant comes from S48 stage 9's Tate parameter `q`
+    (Greenberg–Stevens, `L = −2a₁₁′(2)` along the family, `[memory]`). (c) The Hecke recursion
+    `τ(p^{r+1}) = τ(p)τ(p^r) − p^{11}τ(p^{r−1})` is the polynomial `P_p` of the Euler-system norm relation. Kato's
+    Euler system for `Δ` bounds the Bloch–Kato Selmer groups of its critical twists away from the exceptional primes
+    2, 3, 5, 7, 23, 691 (Swinnerton-Dyer, `[memory]`), the primes where our eta and Eisenstein congruences live.
 
 ## Implications ledger
 
@@ -516,7 +566,7 @@ scope (with the reason). No row stays blank.
 | 0(b): local images have sizes `#E(ℚ_ℓ)[2]`, `2·#E(ℚ₂)[2]`, `#E(ℝ)[2]/2` | the script of stage 4 can check its computed images against these sizes at 2, 11 and `∞` | pursued in 4(a): the image of `E(ℚ₂)` for 11a3 computed by script; its Lean form is CS-R1 | 4(a); CS-R1 |
 | 0(b): rank = analytic rank and `Ш` finite at rank `≤ 1` needs three theorems | the `sha` input of S48 names one fact about one curve; its source for the exact order is still `[memory]` | pursued: `[source, P]`, Miller Thm 1.2 (stage 4(c)) | stage 4(c) |
 | 0(b): "exactly 3" at 5077a1 is numerical | the package says so wherever the analytic rank of 5077a1 is quoted | pursued: the algebraic rank is exactly 3 in Lean (9(d)(iii)); the analytic order 3 stays numerical (`rank_ladder_heights.py`) | 9(d)(iii) |
-| 0(b): the CM count `C(n, k)²` and the value 2 of the mean over `ℚ(i)` are `[hand]` | assert both by script | the mean: pursued (2.001 over the split primes below `10⁵`, `[script]`); the count: later stage | stage 3; 10 |
+| 0(b): the CM count `C(n, k)²` and the value 2 of the mean over `ℚ(i)` are `[hand]` | assert both by script | the mean: pursued (2.001 over the split primes below `10⁵`, `[script]`); the count: pursued in 10(a) (`C(n, k)²` for `E_i`, `n ≤ 12`, `codim2_powers.py`, `[script]`) | stage 3; 10(a) |
 | Stage 1: the constant term of `θ log u_N` is `−n_N` at every `N` | it is the order of `u_p` at `∞` once `u_p` is a function on `X₀(p)`; the Fricke involution moves it to the cusp 0; the divisor is `n_p((0) − (∞))` | pursued: the order at `∞` is `−n_N` by the criterion too (`orderAtInfty_etaRoot`), and `n_N` at the cusp 0 | stage 6 |
 | Stage 1: `dlog u_N` has integer residues | its periods over `Γ₀(N)` lie in `2πi·ℤ`: `γ ↦ (r_N/24)·∫_z^{γz} Ẽ_N dz` is a homomorphism `Γ₀(N) → ℤ` (Dedekind–Rademacher, `[memory]`); modulo `n_p` it is the Eisenstein class | pursued: the homomorphism (G); modulo `n_p`, on the closed Manin symbols, it satisfies the Manin relations, is odd, and `T_q = q + 1` for `q = 2, 3, 5, 7` at 11, 23, 37, 389 (`eisenstein_split.py`, H). It is one of two Eisenstein classes; the other is the discrete logarithm | stage 7 |
 | Stage 1: the coefficients of `θ log u_p` are `−r_p·σ*_p(n)` | the Eisenstein congruence at every rung: a newform of level `p` congruent to `σ*_p` modulo a prime over `n_p` (Mazur, `[memory]`); S35 proved it at 11, where `dim S₂ = 1` | pursued: `det(3 − T₂)` on `S₂(Γ₀(p))` is 5, 11, 15, 1135540588000 at 11, 23, 37, 389, each divisible by `n_p` (`eisenstein_split.py`, D). The congruent form is 11a1 at 11; a form over `ℚ(√5)` at 23; 37b1 at 37 (`a₂ = 0 ≡ 3`); at 389 a form off the curve (`3 − a₂(389a1) = 5`, and 97 divides the cofactor) | stage 7 |
@@ -633,6 +683,19 @@ scope (with the reason). No row stays blank.
 | Stage 15(b): `CentreClause` needs finiteness | in codimension 1 the finiteness is Mordell–Weil (TauCeti); in higher codimension finite generation of `CH^k(X)_hom` is itself conjectural (Bloch–Beilinson), so the clause now carries that conjecture explicitly | pursued: the definition says so | 16 |
 | Stage 12 complete: the wall reached from five sides | the review (stage 15) should check that no entry claims progress on rank 2 beyond these graded statements | pursued in 15(b): one overreach found, 12(F)'s "crosses it over `𝔽_p(E)`"; reworded (Tate's and Milne's theorem reproduced by script) | 15 |
 | Stage 10(a), twin: the Hodge classes of `Eⁿ` are the spin singlets of `2k` fermions on `n` orbitals (Weyl–Paldus at `S = 0`), and CM breaks `SU(2)` to `U(1)` | a physical reading of the counts and of the span by products of divisors (singlet pairs) | pursued: `docs/PHYSICS-LINKS.md` A19 | — |
+| Euler-system direction (owner, 27 Nov 2026), Lean piece (a): `N(1 − ζ_{nℓ}) = (1 − ζ_n)^{1 − Frob_ℓ^{−1}}` for a prime `ℓ ∤ n` | the smallest Euler system, in reach of Mathlib's cyclotomic fields | S52 candidate: proposed step 7(a) | Leads; package §10 |
+| Euler-system direction, Lean piece (b): `(σ − 1)D = m − N` in `ℤ[C_m]`, `D = Σ_{i<m} iσ^i` | the algebra of Kolyvagin's derived classes, provable on Mathlib's group rings | S52 candidate: proposed step 7(b) | Leads; package §10 |
+| Euler-system direction, Lean piece (c): the distribution relation of Siegel functions (Kubert–Lang ch. 2) | the norm relations of Kato's Euler system, on TauCeti's `SiegelFunction/` (which has the Siegel units, not the relation) | S52 candidate: proposed step 7(c) | Leads; package §10 |
+| Euler-system direction: S48 8(b)'s relation `b(ℓ²d) = (a_ℓ − χ_{−d}(ℓ))b(d) − ℓb(d/ℓ²)` | it is Kolyvagin's first norm relation summed over the class group `[hand]`: the Heegner Euler system is already in our record, at 37a1 | recorded | Leads; CS-R2 |
+| Euler-system direction: stage 12(A) is the bottom class vanishing | the derived classes carry rank 2 (Kolyvagin's conjecture; W. Zhang 2014 under hypotheses, `[memory]`) | pursued: 12(E), `κ₅ ≠ 0` at 389a1 | 12(E) |
+| Euler-system direction: Euler-system bounds need `E[p]` irreducible, and `E[5]` of 11a1 is reducible | the bound fails at the prime the eta quotient governs; Mazur's Eisenstein ideal takes over there (Miller) | recorded | S51-INPUTS row 9; stage 7 |
+| Euler-system direction: `D = (y d/dy)Σ_{i<m} yⁱ` at `y = σ` | Mazur–Tate's `θ ∈ I^r` and Darmon's refined conjecture (Invent. Math. 110, 1992) as the counterpart of a fugacity-refined index | analogy recorded; `θ ∈ I^r` pursued in 12(B) | PHYSICS-LINKS A21; 12(B) |
+| Euler-system direction: the Gan–Gross–Prasad tower `SO(n) ⊂ SO(n + 1)` | Heegner points (`n = 2`), Gross–Kudla–Schoen cycles (`n = 3`) and the `GSp₄` Euler system (`Spin(3, 2) ≅ Sp(4, ℝ)`) on one spin road | out of scope for S51 (no spin groups in the S51 Lean); S49 row (f), CS-R2 | PHYSICS-LINKS A22; S49 |
+| Euler-system direction: block-diagonal pullback of Siegel Eisenstein series (Garrett 1987: `ℍ³ ⊂ ℍ₃` gives `L(f ⊗ g ⊗ h, s)`) | the `L`-function of CS-R2's cycle from our own Siegel machinery, where `Θ(diag(Z₁, Z₂)) = Θ(Z₁)Θ(Z₂)` is the theta case | S52 candidate: proposed step 7(e) | Leads; package §10 |
+| Euler-system direction: S47 9(c), `691E₈⁽⁴⁾ ≡ −405J` with `J` the Ikeda lift of `Δ` | an Eisenstein congruence, hence a lower bound on a Bloch–Kato Selmer group (Brown 2007 for Saito–Kurokawa lifts; Brown–Keaton for Ikeda lifts, to check) | out of scope for S51: sources to check first | Leads |
+| Euler-system direction: `Δ ≡ η(z)^aη(pz)^a (mod p)`, `a = 24/(p + 1)`, `p = 5, 7, 11, 23` `[hand]` | S48 7(a) at every `p` with `p + 1 ∣ 24`; at 23 a weight-1 dihedral form, the input type of generalised Kato classes | S52 candidate: proposed step 7(d); the fit to 389a1 `[speculation]` | Leads; 12(F) |
+| Euler-system direction: `τ(11) ≡ a₁₁(11a1) = 1 (mod 11)`, both forms ordinary at 11 | `Δ` and 11a1 in one 11-adic Hida family; the exceptional zero's `L`-invariant from S48 9's Tate parameter (Greenberg–Stevens) | out of scope for S51: sources to check; a calibration script at most | Leads |
+| Euler-system direction: Kato's Euler system for `Δ`, away from 2, 3, 5, 7, 23, 691 (Swinnerton-Dyer) | the exceptional primes are where our eta and Eisenstein congruences live | recorded | Leads |
 
 ## Stage 0(a): library scan (26 Nov 2026)
 

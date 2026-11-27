@@ -321,6 +321,43 @@ The physics column is an analogy unless it says otherwise.
 - **Later.** Codimension 3 on `E⁶` (stage 10(c)): six-fermion singlets as products of three pairs. And a Weil-type
   fourfold, where products of divisors do not span (stage 13): a singlet that is not built from pairs.
 
+### A20. Kolyvagin's derivative is a Green's function with the zero mode removed (Euler-system direction, 27 Nov 2026)
+
+- **Mathematics** (`[hand]`; checked at `m = 7` in a side session). In the group ring `ℤ[C_m]` with generator `σ`,
+  `D = Σ_{i<m} iσ^i` satisfies `(σ − 1)D = m − N`, `N = Σ_{i<m} σ^i`. So `D` inverts `σ − 1` off the invariants: on a
+  character `ω ≠ 1` it acts by `m/(ω − 1)`, and `N` projects onto the invariants.
+- **Physics** (`[memory]`). On a compact space the Laplacian has no inverse; the Green's function solves
+  `ΔG = δ − 1/Vol`, with the zero mode subtracted. `(σ − 1)D = m − N` is the discrete form on the cycle `C_m`, with
+  `m·1` as the delta and `N` as the constant mode. Poitou–Tate duality plays the residue theorem: the derived class
+  `κ_ℓ` is ramified only at `ℓ` (its one "pole"), and the sum of its local pairings vanishes.
+- **Later.** Whether the products `D_{ℓ₁}D_{ℓ₂}` (Kolyvagin's classes for squarefree `n`) read as the Green's function
+  on the torus `C_{m₁} × C_{m₂}`.
+
+### A21. The root number is a Witten index; Mazur–Tate elements are its refinement by a fugacity (Euler-system direction, 27 Nov 2026)
+
+- **Mathematics** (`[Lean]` for the parity, stage 11, `coeff_prime_mul_neg_one_pow_analyticRank`; `[script]` for
+  `θ_ℓ ∈ I^r`, stage 12(B)). The root number sees the rank modulo 2. The Mazur–Tate element `θ_ℓ ∈ ℤ[G]` sees more:
+  it lies in `I^r`, `I` the augmentation ideal. With `y = σ`, `D = (y d/dy)Σ_{i<m} yⁱ`, a derivative of the trace.
+- **Physics** (`[memory]`). The Witten index `Tr(−1)^F` survives deformations because it only counts modulo
+  cancelling pairs, like a parity. Refined by a fugacity, `Tr(−1)^F y^Q`, the order of vanishing at `y = 1` carries
+  more. `I` is the ideal of `y = 1`, and `θ_ℓ ∈ I^r` says the refined index vanishes to order `r`. Darmon's refined
+  conjecture (Invent. Math. 110, 1992) is the same statement for Heegner points.
+- **Later.** The mixed derivatives `D_{ℓ₁}D_{ℓ₂}` as derivatives in two fugacities.
+
+### A22. One spin tower for special cycles (Euler-system direction, 27 Nov 2026)
+
+- **Mathematics** (`[memory]`). The special cycles behind Euler systems and Gross–Zagier-type formulas come from the
+  embeddings `SO(n) ⊂ SO(n + 1)` of Gan–Gross–Prasad: Heegner points (`n = 2`), the Gross–Kudla–Schoen diagonal
+  cycles (`n = 3`, the triple product), the `GSp₄` Euler system (`GSpin(4) ⊂ GSpin(5)`, Loeffler–Skinner–Zerbes,
+  JEMS 2022). The exceptional isomorphisms `Spin(2, 1) ≅ SL₂(ℝ)`, `Spin(2, 2) ≅ SL₂(ℝ) × SL₂(ℝ)`,
+  `Spin(3, 2) ≅ Sp(4, ℝ)`, `Spin(4, 2) ≅ SU(2, 2)` put every rung on the Clifford side.
+- **Physics** (`[memory]`). `Spin(4, 2) ≅ SU(2, 2)` is the conformal group of Minkowski space acting on twistors;
+  `Spin(3, 2)` is the isometry group of anti-de Sitter space in four dimensions. The unitary group `U(2, 2)` is also
+  the group of Skinner–Urban's lower bound in the main conjecture.
+- **Later.** S49 row (f), `Sp(4, ℝ) ≅ Spin(3, 2)`, is where the spinor road meets this tower. `[speculation]` Bulk
+  and boundary: Siegel's `Φ` restricts to the boundary, where the Eisenstein classes and the divisors of Siegel
+  units live; Euler-system classes are built at the boundary for cuspidal ("bulk") motives.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691
