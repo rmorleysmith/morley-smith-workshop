@@ -5213,3 +5213,24 @@ for 5.
 6. **The curve.** Under the input the continuation of `L(E, s)` agrees with `L(f, s)` near 1 (as in S51 stage
    11), and `rank E(ℚ) = 2` (S51 stage 9(d)(ii)).
 
+
+### S52 step 3(a). Four lattices of level 37 and their theta series (`tau-track/TauTrack/S52/Theta37.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input. The Gram matrices are found by `scripts/numerics/genus37.py`.
+1. **The data** `Gram37`: `G` symmetric with even diagonal, `A` with even diagonal and `G·A = 37`, `det G = 37²`,
+   and `xᵀGx > 0` for `x ≠ 0`.
+2. **Positivity** for each lattice: write `xᵀGx` as four squares in triangular form with positive weights
+   (`pos_of_squares`: a sum of non-negative terms that is not positive has every term 0, and the triangular shape
+   gives `x₃ = 0`, then `x₂`, `x₁`, `x₀`).
+3. **The lattice** is TauCeti's `ofGramMatrix` on the standard basis of `ℚ⁴`: even by the diagonal, determinant
+   `det G`.
+4. **Level divides 37**: TauCeti's criterion `level ∣ N ⟺ N·G⁻¹` is integral with even diagonal, with witness `A`
+   (`G⁻¹ = A/37` from `G·A = 37`).
+5. **Level is not 1**: level 1 means even unimodular, so the discriminant group has one element; it has
+   `|det| = 1369`.
+6. **The form**: the signed discriminant `(−1)²·1369 = 37²` is a square, so the nebentypus is trivial, and
+   `ZLattice.thetaFormGamma0` gives a `ModularForm (Γ₀(level)) 2`; cast along `level = 37`.
+7. **Coefficients**: TauCeti's `qExpansion_thetaSeries_realModel_coeff`: the `m`-th coefficient is `r_L(2m)`.
+8. **Half-differences**: `q`-expansions are linear on modular forms of one group, so `(θ_c − θ_d)/2` has
+   coefficients `(r_c(2m) − r_d(2m))/2`; at `m = 0` both counts are 1 (only the zero vector has `Q = 0`, by
+   positivity).

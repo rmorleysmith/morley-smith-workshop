@@ -305,6 +305,9 @@ with orders at the cusps (`etaQuotientOrder`, Ligozat's formula). Stage 6 applie
 
 Open; to be filled in stage 11.
 
+*Added 27 Nov 2026:* taken up in S52 step 3. The sheet is in `docs/S52-PROGRESS.md` ("CS-L37"), written after
+step 3(a): four quaternary lattices of level 37 in Lean, with the candidate form `(θ_C − θ_D)/2`.
+
 ### CS-R2, from the plan: rank two
 
 Written after the attempt (stage 12(A)–(F), 27 Nov 2026); the sheet follows the target list below. From stage 0(b)

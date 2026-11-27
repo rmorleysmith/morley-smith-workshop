@@ -56,7 +56,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 |---|---|---|---|
 | 1 | CS-R1, the bottom rung: rank 0 on the level-11 curves | **done** (27 Nov 2026): for 11a3 the descent image is trivial, rank 0, `#E(ℚ) = 5`; for 11a1 rank 0 by the 5-isogeny (1(b)); BSD for 11a1 from three inputs. `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` (1(c)); the parity route replaces the real cut on 37a1 (1(d)). Step 1 complete | `TauTrack/S52/Cubic44.lean`, `ParityObstruction.lean`, `Rank11.lean`, `Isogeny11.lean`, `BSD11Three.lean`, `Selmer11.lean`, `CubicCoords.lean`, `Parity37.lean` |
 | 2 | Stage 7's modular symbols in Lean. At 11 the value `1/5` is S36's (`Manin/Level11*.lean`); the target is levels 37 and 389: `T₂` on Manin symbols, then `∫₀^{i∞} f = 0` for the rank-2 form from a certificate | **in progress**: 2(a) done (the Hecke relation on every path; symbols as functions of the bottom row); 2(b) done (`T₂` on symbols, `hecke_two_rowSym`); 2(c) done (the certificate theorem; at level 37, `∫₀^{i∞} f = 0` for `a₂ = −2`); 2(d) done (**level 389: `∫₀^{i∞} f = 0` for `a₂ = −2`**); 2(e) done (**under `Modularity389`, order of vanishing at least 2, and `rank ≤ order` for 389a1**). Step 2 complete | `TauTrack/S52/ManinHecke.lean`, `ManinT2.lean`, `ManinSystem.lean`, `Level37.lean`, `Level389.lean`, `Analytic389.lean` |
-| 3 | CS-L37: the level-37 newform from eta quotients at level `37m` | not started | — |
+| 3 | CS-L37: the level-37 newform (planned from eta quotients at level `37m`; done instead from theta series of quaternion lattices at level 37) | **in progress**: 3(a) done (four lattices of level 37 in Lean, their theta series as modular forms on `Γ₀(37)`, `form37a = (θ_C − θ_D)/2` with constant term 0; by script its expansion is that of 37a1 and `T₂ = −2`). Next 3(b): the shell counts in Lean | `S52/Theta37.lean`; `genus37.py`; sheet CS-L37 |
 | 4 | Codimension 2 on `E⁴` in Lean | not started | — |
 | 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | not started | — |
 | 6 | Stage 13's Lefschetz step in Lean | not started | — |
@@ -730,6 +730,170 @@ that needs `L″(E, 1) ≠ 0` (Leads). And "rank ≤ order" at one curve is not 
 | Step 2(e): the same argument at 37 | `Modularity37` and `cuspIntegral_eq_zero_level37` give `L(37a1, 1) = 0` a second way | recorded; S51 has it from the sign | — |
 | Step 2(e): rung 3 (5077a1, sign `−1`) | order odd and at least 1 from the sign; order at least 3 needs `L′(E, 1) = 0`, which is a height (Gross–Zagier), not a period | out of scope for S52 | — |
 
+## Step 3(a): four lattices of level 37, and the rank-1 form as half a difference of theta series (27 Nov 2026)
+
+`tau-track/TauTrack/S52/Theta37.lean`: `[Lean]`, standard axioms, no `sorry`; `lake build` passes (24663 jobs).
+No named input. Certificate search: `scripts/numerics/genus37.py` (0.2 seconds, asserting). Outline:
+`docs/PROOF-OUTLINES.md`, "S52 step 3(a)". The rest of step 3 is on the sheet CS-L37 below.
+
+**Where we came from, where we are going.** The corpus began with a lattice and its theta series (the count of
+lattice points on each sphere). S51 stage 14 found that the eta quotients, which gave the form of level 11, give
+nothing at level 37: no eta quotient of weight 2 lives on `Γ₀(37)`. Step 2(c) proved that a cusp form of level 37
+with `T₂ f = −2f` has `∫₀^{i∞} f = 0`, for any such `f`; no such `f` was in Lean. This step goes back to the
+lattice. Four lattices of rank 4 are written down by their Gram matrices, each is shown in Lean to have level 37,
+and TauCeti's theorem turns each theta series into a modular form of weight 2 on `Γ₀(37)`. Half the difference of
+two of them is a form whose `q`-expansion begins `q − 2q² − 3q³ + …`: the form of the rank-1 curve 37a1 (by
+script, to order 14). Next: the coefficients in Lean (3(b)), then cuspidality, the eigen-equation, and step 2(c)
+applied to it with no input (CS-L37).
+
+**Objects and morphisms.**
+- A **lattice** `L` here is `ℤ⁴` with a positive definite quadratic form `Q(x) = xᵀGx`, `G` a symmetric integer
+  matrix (the **Gram matrix**). It is **even** when the diagonal of `G` is even, so that `Q` takes even values.
+- Its **theta series** `θ_L(τ) = Σ_{x ∈ ℤ⁴} q^{Q(x)/2}`, `q = e^{2πiτ}`. The coefficient of `q^m` is the
+  **representation number** `r_L(2m)`: how many lattice points have `Q = 2m` (the population of a shell).
+- The **level** of `L`: the least `N` with `N·G⁻¹` integral and even on the diagonal. The theta series of an even
+  lattice of rank `2k` and level `N` is a modular form of weight `k` on `Γ₀(N)` with a quadratic character, which
+  is trivial when `(−1)^k det G` is a square (TauCeti's `ZLattice.thetaFormGamma0` and
+  `nebentypus_eq_one_iff_isSquare`).
+- The **genus** of `L`: the lattices that are isometric to `L` over the real numbers and over the `p`-adic integers
+  for every `p`. Lattices of one genus have the same determinant and level; their shells can differ.
+- **Neighbours at 2** (Kneser): from `L` and a vector `v` with `Q(v) ≡ 0 (mod 8)`, the lattice of the
+  `x ∈ L` whose pairing with `v` is even, together with `v/2`. Neighbours stay in the genus.
+- The **quaternion algebra** `(−2, −37)` over `ℚ` (old: "Hamilton's quaternions with `i² = −2`, `j² = −37`"). It
+  is a division algebra at 37 and over `ℝ`, and a matrix algebra at every other prime. A **maximal order** in it is
+  a rank-4 lattice closed under multiplication; with `Q = 2·(reduced norm)` it is even of determinant `37²`.
+
+**Result** `[Lean]`.
+- `Gram37`: the data of one lattice: `G`, the matrix `A` with `G·A = 37` and even diagonal, `det G = 37²`, and
+  positivity.
+- `Gram37.level_lattice`: **the level is exactly 37.** It divides 37 by TauCeti's `level_dvd_iff_gramMatrix`
+  with the witness `A`; it is not 1 because level 1 means unimodular and the determinant is `37²`.
+- `Gram37.thetaForm : ModularForm (Γ₀(37)) 2`, and `Gram37.qExpansion_thetaForm_coeff`: **its `m`-th coefficient
+  is `r_L(2m)`.**
+- `gramA`, `gramB`, `gramC`, `gramD`: the four lattices.
+
+  | | `G` | shells `r(2m)`, `m = 0, …, 8` `[script]` |
+  |---|---|---|
+  | `A` | `[[2,0,1,1],[0,4,−1,−2],[1,−1,10,1],[1,−2,1,20]]` | 1, 2, 2, 4, 2, 4, 8, 4, 10 |
+  | `B` | `[[4,1,−1,−1],[1,6,−3,2],[−1,−3,8,4],[−1,2,4,14]]` | 1, 0, 2, 2, 6, 4, 8, 6, 10 |
+  | `C` | `[[2,1,0,1],[1,8,1,4],[0,1,10,−2],[1,4,−2,12]]` | 1, 2, 0, 0, 6, 2, 14, 4, 10 |
+  | `D` | `[[4,−1,−1,0],[−1,4,2,1],[−1,2,6,−2],[0,1,−2,20]]` | 1, 0, 4, 6, 2, 6, 2, 6, 10 |
+
+- `form37a = (θ_C − θ_D)/2` and `form37b = (θ_A − θ_B)/2`, modular forms of weight 2 on `Γ₀(37)`.
+  `qExpansion_form37a_coeff`: the `m`-th coefficient of `form37a` is `(r_C(2m) − r_D(2m))/2`.
+  `qExpansion_form37a_coeff_zero`: **its constant term is 0** (each lattice has exactly one vector with `Q = 0`,
+  `Gram37.representationNumber_lattice_zero`).
+
+**Result** `[script]` (`genus37.py`, exact integer arithmetic, asserting).
+- The neighbours at 2 of `A`, and their neighbours, fall into exactly four isometry classes, `A`, `B`, `C`, `D`.
+- `(θ_C − θ_D)/2 = q − 2q² − 3q³ + 2q⁴ − 2q⁵ + 6q⁶ − q⁷ + 6q⁹ + 4q¹⁰ − 5q¹¹ − 6q¹² − 2q¹³ + 2q¹⁴ + …`, and
+  `(θ_A − θ_B)/2 = q + q³ − 2q⁴ − q⁷ − 2q⁹ + 3q¹¹ − 2q¹² − 4q¹³ + …`.
+- `θ_A + θ_B = θ_C + θ_D` to order 14. The four theta series span a space of dimension 3.
+- `T₂` acts on the two forms as `−2` and `0`, on the coefficients to order 7 (`a_n(T₂ f) = a_{2n} + 2a_{n/2}`).
+- *Calibration*: the coefficients at `p ≤ 13` are `p + 1 − #E(𝔽_p)` for 37a1 (`y² + y = x³ − x`) and for 37b1.
+
+**Worked example: lattice `A`.** Completing the square,
+`Q = 2(a + c/2 + d/2)² + 4(b − c/4 − d/2)² + (37/4)c² + (37/2)d²`: four positive squares, so `Q > 0` away from 0
+(`pos_of_squares`), and the prime 37 sits on the last two. `Q = 2` forces `c = d = 0` (each would cost at least
+`37/4`), then `2a² + 4b² = 2`, so `b = 0`, `a = ±1`: the shell `Q = 2` has two points, `±(1, 0, 0, 0)` `[hand]`,
+as in the table. The level: `37·G⁻¹ = [[20,−1,−2,−1],[−1,10,1,1],[−2,1,4,0],[−1,1,0,2]]`, integral, diagonal
+`20, 10, 4, 2` even. It is the matrix of `A` again with the basis in reverse order: the lattice is isometric to
+its own dual rescaled by 37.
+
+**The picture.** Draw the lattice in 4-space and the spheres `Q = 2, 4, 6, …` around the origin. The theta series
+is the list of how many lattice points lie on each sphere. Two lattices of one genus have the same volume per
+point and look the same at every prime; far from the origin their shells fill at the same average rate. The cusp
+form is what is left when the two lists are subtracted: the part of the shell counts that does not average out.
+The four lattices come in two kinds. `A` and `C` have two points on the first shell (the units `±1` of an order);
+`B` and `D` have none. The rank-1 form is the difference of one of each kind, `C − D`.
+
+**The four lattices as `Hom` lattices** `[memory]` (Deuring, Eichler; not checked here). The maximal orders of
+the quaternion algebra ramified at 37 and infinity are the endomorphism rings of the supersingular elliptic curves
+over `𝔽̄₃₇`, and the lattices of the genus are `Hom(E_i, E_j)` with `Q = 2·deg`. There are three such curves at
+37 (one with `j ∈ 𝔽₃₇`, and a conjugate pair), which gives four lattices up to isometry: two of the kind
+`End(E_i)`, with the identity on the first shell, and two of the kind `Hom(E_i, E_j)`, `i ≠ j`, with no map of
+degree 1. The count four and the first shells agree with the script. This is "the split" of S45 again (the
+memory note `the-split-key-fact`): the diagonal blocks `End` alone give `θ_A − θ_C = form37b − form37a`
+`[script]`, one combination; the two forms are separated only with the cross terms `Hom`. S51 12(D) met the same
+quaternion orders as the rank-4 rung over `𝔽_{p²}(E)`.
+
+**Analogy** (analogy only). A powder diffraction pattern records how many lattice planes sit at each spacing, with
+no directions: it is the list of shell populations. Two crystals of the same density and the same local structure
+can have different patterns; the difference between the two patterns is the analogue of the cusp form.
+
+**What is not proved.** In Lean, `form37a` is a modular form with constant term 0 at infinity. That its
+`q`-expansion begins `q − 2q² − …` is by script; that it vanishes at the cusp 0, that `T₂ form37a = −2 form37a`,
+and that it is the form of 37a1 for every coefficient are not proved (the last is the modularity theorem and
+stays the input `Modularity37`). The sheet CS-L37 lists what each needs.
+
+**Search record.** TauCeti: `ZLattice.thetaFormGamma0` (general level), `IntegralLattice.ofGramMatrix` with
+`isEven_ofGramMatrix_iff`, `determinant_ofGramMatrix`, `level_dvd_iff_gramMatrix`, `level_eq_one_iff`,
+`signedDiscr_realModel`, `level_realModel`; `ThetaSeries/D4.lean` is the model for the construction; Kneser
+neighbours exist for unimodular lattices only (`IntegralLattice/Neighbor/`); `StoredGenusCertificate` (LMFDB
+records) stores theta prefixes as representation numbers. No Brandt matrices and no orders of quaternion algebras
+in TauCeti or Mathlib. The neighbour search is therefore the script's, and Lean checks each lattice it returns.
+
+**Ladder line.**
+- **Rung.** Rung 1 (37a1): the form whose central value step 2(c) proves to be 0 now has a candidate in Lean,
+  with no eta quotient.
+- **Twin.** On the cycle ladder the classes on `E_i × E_j` live in `Hom(E_i, E_j)` (S43, "four curves give
+  everything"); here the forms of level 37 are read from the same `Hom` lattices, in characteristic 37.
+- **The eta quotient.** At 11 the form is `η(z)²η(11z)²`. At 37 there is none; the theta series of the quaternion
+  lattices take its place.
+- **Landscape.** The genus has four classes because 37 is the first prime where the modular curve has genus 2 and
+  two of the three supersingular `j`-invariants are not rational.
+
+**Ledger rows** (S52, step 3(a)).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| Step 3(a): `form37a` in Lean with coefficients `(r_C(2m) − r_D(2m))/2` | its first coefficients `1, −2, −3, 2, −2, 6, …` in Lean need the shell counts `r_C(2m)`, `r_D(2m)` for small `m`: a count over a box, with the bound from the squares | next sub-step, 3(b) | CS-L37 |
+| Step 3(a): constant term 0 at infinity | cuspidality needs the cusp 0 as well: theta inversion (TauCeti's `thetaSeries_slash_S`) sends `θ_L` to the theta series of the dual lattice divided by `√det`, and the four determinants are equal | open, 3(c) | CS-L37 |
+| Step 3(a): `T₂ = −2` on `form37a` to order 7 `[script]` | the Sturm bound on `Γ₀(37)` in weight 2 is `⌊2·38/12⌋ = 6`, so the coefficients to order 12 prove `T₂ form37a = −2 form37a`; then `cuspIntegral_eq_zero_level37` gives `∫₀^{i∞} form37a = 0` with no named input | open, 3(d) and 3(e) | CS-L37 |
+| Step 3(a): `θ_A + θ_B = θ_C + θ_D` to order 14 `[script]` | an identity of modular forms by the same Sturm bound once seven coefficients of each are in Lean; it says the four theta series span dimension 3 = `dim M₂(Γ₀(37))` | recorded; follows from 3(b) | CS-L37 |
+| Step 3(a): `θ_A − θ_C = form37b − form37a` `[script]` | the theta series of the two maximal orders alone do not separate the two cusp forms; the `Hom` lattices do. The cross terms carry the information, as in "the split" | recorded, `[script]`; the reading as `End` and `Hom` is `[memory]` | this entry |
+| Step 3(a): four classes in the genus | which of `A`, `C` is `End` of the curve with `j ∈ 𝔽₃₇`, and the class number 3 of the algebra, are not computed | open, not needed for the forms | — |
+| Step 3(a): a witness for `Modularity37` | needs a `Newform` (an eigenform of every `T_n`, new at 37) and `a_n(f) = a_n(E)` for every `n`. The second is the modularity theorem for 37a1 | stays an input; see the sheet | CS-L37 |
+| Step 3(a): the same construction at 389 | the genus of the maximal order of the algebra ramified at 389 has many classes (the class number is `g + 1 = 33`); the rank-2 form is a combination of their theta series | not attempted: a larger certificate, same Lean template (`Gram37` with 389 for 37) | — |
+
+### CS-L37: the form of level 37 in Lean (sheet written after step 3(a), 27 Nov 2026)
+
+**Target.** A cusp form `f` of weight 2 on `Γ₀(37)` in Lean with `a₁ = 1` and `T₂ f = −2f`, built from our
+lattices, so that step 2(c) gives `∫₀^{i∞} f = 0` with no named input. Beyond it: a witness for `Modularity37`.
+
+**Objects in our coordinates.** `form37a = (θ_C − θ_D)/2` (`Theta37.lean`), a `ModularForm (Γ₀(37)) 2` with
+`a_m = (r_C(2m) − r_D(2m))/2` and `a₀ = 0`. The squares:
+`Q_C = 2(a + b/2 + d/2)² + (15/2)(b + 2c/15 + 7d/15)² + (148/15)(c − d/4)² + (37/4)d²`,
+`Q_D = 4(a − b/4 − c/4)² + (15/4)(b + 7c/15 + 4d/15)² + (74/15)(c − d/2)² + (37/2)d²`.
+
+**What was tried.** The eta route of S51 stage 14 (a level `37m` whose `S₂` is spanned by eta quotients) was not
+taken: the theta route stays at level 37 and every lattice is checked by a short Lean term. 3(a) is done.
+
+**What is missing, in order.**
+- **3(b) The shell counts in Lean.** `r_L(2m)` is `Set.ncard` of a shell of `IntegralLattice.vectorsOfNorm`. Needed:
+  a bijection of the shell with the integer vectors in a box with `xᵀGx = 2m` (the box from the squares: for `C`,
+  `|d| ≤ √(8m/37)`, and so on), then a count by `decide +kernel`. For `m ≤ 12` the boxes hold about a thousand
+  points. TauCeti's `StoredGenusCertificate` has to certify the same kind of statement; read how it does it first.
+- **3(c) Cuspidality.** `CuspForm` asks for vanishing at every cusp. `Γ₀(37)` has two, `∞` and 0. At `∞`: `a₀ = 0`
+  (done). At 0: `θ_L|S` is `θ` of the dual lattice over `√det L` (TauCeti's `thetaSeries_slash_S`,
+  `ThetaSeries/Inversion.lean`), with constant term `1/37` for each of the four; the difference vanishes. Every
+  other `γ ∈ SL₂(ℤ)` is `δ·S·Tʲ` with `δ ∈ Γ₀(37)` (the bottom-row argument of step 2(a), `sym_eq_of_bottom_row`).
+- **3(d) The eigen-equation.** `T₂ f = −2f` from TauCeti's Sturm bound (`ModularForm.eq_of_sturm_bound`; the index
+  of `Γ₀(37)` is 38 and the bound is 6) and the `q`-expansion of `T_p`
+  (`HeckeSlash/Recurrence.lean`, `qExpansion_coeff_heckeSlash…_of_prime`, stated on `Γ₁`; step 2(e)'s
+  `cuspFormCharSpaceOneEquiv` moves between `Γ₀` and `Γ₁` with trivial character). Needs `a₁, …, a₁₂` from 3(b).
+- **3(e) The conclusion.** `cuspIntegral_eq_zero_level37` applied to the cusp form of 3(c) with 3(d).
+
+**What stays an input.** A `Newform 37 2` needs the eigen-equation for every `T_n` and newness. For every `n` at
+once this needs `dim S₂(Γ₀(37)) = 2`, or that the `−2`-eigenspace of `T₂` is a line; neither dimension formula is
+in Lean. And `a_n(f) = a_n(E)` for every `n` is the modularity theorem for 37a1 (Wiles; here the curve is a
+quotient of `J₀(37)` by its own construction, Mazur–Swinnerton-Dyer, `[memory]`). `Modularity37` remains the
+named input; what 3(b)–(e) add is that its analytic consequence at the centre holds for an explicit form.
+
+**What to read.** Eichler's basis problem and Pizer's algorithm for the theta series of quaternion orders; Gross,
+*Heights and the special values of L-series* (the Brandt module at prime level); Hijikata–Pizer–Shemanske on
+which newforms theta series reach.
+
 ### CS-R1b: from 11a3 to 11a1 (the curve of `BSDInputs11`)
 
 **Closed in step 1(b)** (below): the identification did not need TauCeti's `veluCurve`. Vélu's two functions were written down, their equation proved with an explicit cofactor, and the `Isogeny` built directly. The sheet is kept as written.
@@ -804,5 +968,9 @@ that needs `L″(E, 1) ≠ 0` (Leads). And "rank ≤ order" at one curve is not 
 | 5c | Step 2(c): a checked linear certificate; at level 37, `∫₀^{i∞} f = 0` for the form with `a₂ = −2` | 2(c) | done |
 | 5d | Step 2(d): at level 389, `∫₀^{i∞} f = 0` for the form with `a₂ = −2`: the central value of the rank-2 curve vanishes, with even sign | 2(d) | done |
 | 5d′ | Step 2(e): for a newform of level 389 with the coefficients of 389a1 (a modularity input, as `Modularity37`), the analytic order at `s = 1` is at least 2: `L(f, 1) = 0` from 2(d), and the order is even (S51 stage 11, `a₃₈₉ = +1`) | 2(e) | done |
-| 5e | Steps 3–7 of the table above | 3–7 | next: step 3 |
+| 5e | Step 3(a): four quaternary lattices of level 37 and their theta series on `Γ₀(37)`; `form37a = (θ_C − θ_D)/2` | 3(a) | done |
+| 5f | Step 3(b): the shell counts `r_C(2m)`, `r_D(2m)` in Lean for `m ≤ 12`, hence `a₁, …, a₁₂` of `form37a` | 3(b) | next |
+| 5g | Step 3(c): `form37a` is a cusp form (the cusp 0 by theta inversion) | 3(c) | not started |
+| 5h | Step 3(d), 3(e): `T₂ form37a = −2 form37a` by the Sturm bound; then `∫₀^{i∞} form37a = 0` from step 2(c), no input | 3(d), 3(e) | not started |
+| 5i | Steps 4–7 of the table above | 4–7 | not started |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |

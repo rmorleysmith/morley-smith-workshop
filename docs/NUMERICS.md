@@ -1180,3 +1180,13 @@ Step 2(d) (the same script, searching in two stages: S and T relations first, th
 at most three digits; checked by the Lean kernel in `TauTrack/S52/Level389.lean`. Calibration: the script reports
 "no certificate" for `(N, e) = (11, −2)`, `(37, 0)`, `(389, 3)`, where the central value is not zero.
 
+## S52 step 3(a): the genus of the level-37 quaternary lattice (27 Nov 2026, `scripts/numerics/genus37.py`)
+
+`python3 scripts/numerics/genus37.py`, standard library, exact integers and rationals, 0.2 seconds, asserting. A
+certificate search: it starts from the Gram matrix of a maximal order of the quaternion algebra `(−2, −37)` with
+twice the reduced norm, takes Kneser neighbours at 2 until no new isometry class appears (four classes), and prints
+each Gram matrix `G` with `37·G⁻¹` and the theta coefficients to `q¹⁴`. Lean checks each lattice
+(`tau-track/TauTrack/S52/Theta37.lean`). Asserted: determinant `37²` and `37·G⁻¹` integral with even diagonal for
+each; `θ_A + θ_B = θ_C + θ_D`; `(θ_C − θ_D)/2` and `(θ_A − θ_B)/2` begin as the forms of 37a1 and 37b1; `T₂` acts
+on them as `−2` and `0` to order 7. *Calibration*: `a_p` for `p ≤ 13` against point counts on the two curves.
+Record: `docs/S52-PROGRESS.md`, step 3(a).
