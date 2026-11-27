@@ -5391,3 +5391,26 @@ for 5.
 4. **No cusp forms below weight 12** (Mathlib): `φ_c(τ, 0) = 0` for every `c`.
 5. **Sum.** `F(τ, 0, τ′) = Σ_c φ_c(τ, 0)·e^{πi c τ′}` is a sum of zeros.
 
+
+### S52 queue row 6. Cubes modulo 9, 1728, 1729; the parity method on `y² + y = x³` (`tau-track/TauTrack/S52/Cubes.lean`, `ParityCube.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input.
+
+**Cubes.**
+1. **Modulo 9.** Check the 9 residues: a cube is `0, ±1`. Check the 81 pairs and the 729 triples: two cubes miss
+   `3, 4, 5, 6`, three cubes miss `4, 5`. An integer statement follows by casting to `ZMod 9`.
+2. **13.** `13 ≡ 4`, so no two or three integer cubes; `7³ + 2³ = 13·27`.
+3. **A cube is not two rational cubes.** Mathlib's `fermatLastTheoremThree`, moved to `ℚ` by
+   `fermatLastTheoremFor_iff_rat`; `1728 = 12³`.
+4. **1729.** If `a ≤ b` and `a³ + b³ ≤ 1729` then `b < 13` (`13³ = 2197`). Check all pairs, and all quadruples,
+   below 13.
+
+**The parity method on the `j = 0` curve.**
+1. **Coordinates.** `A = ℚ[T]/(T³ + 1/4)`, `β = 2T`, `β³ = −2`; every `s` is `U + Vβ + Wβ²`, and `1, β, β²` are
+   independent (degree count in `AdjoinRoot`).
+2. **Expansion.** `−(1 + β)s² = iii − ii·β − i·β²`: multiply out and reduce by `β³ = −2`.
+3. **A point with class `η`** means `i = 0`, `ii = 1/2`. Clear denominators: `i(a, b, c) = 0`,
+   `2·ii(a, b, c) = d²`. Modulo 4 all of `a, b, c, d` are even (256 cases); the halves satisfy the same
+   equations; strong induction on `|d|` gives `d = 0`.
+4. **`η` a square** means `i = 0`, `ii = 0`, `iii = 1`. Clear denominators; modulo 5 all of `a, b, c, d` vanish
+   (625 cases); descent at 5 gives `d = 0`.
