@@ -22,6 +22,8 @@ I. The 2-adic place: units of Z_2[theta] modulo (theta^7) = (8, 4 theta, 4 theta
    them; eps2 is not a 2-adic square, so mu(P) is nontrivial at 2 and the image of E(Q_2) (order 2) is
    {1, [eps2]}: the class of F satisfies the condition at 2 with no further cut.
 J. Conclusion: Sel_2(37a1) = {1, [eps2]} = mu(<P>), so E(Q)/2E(Q) = Z/2, rank 1 and Sha[2] = 0.
+K. The Lean certificate of stage 9(e)(ii): f(1/4) = 1/64 > 0 > -37/512 = f(3/8), so the middle real root e
+   lies in [1/4, 3/8], and 0 - T has signs (+, -, -) at the three roots.
 
 Run with ~/Math/Fugue/04-verify/.venv/bin/python (mpmath for the real roots). Exits 0 on success.
 """
@@ -323,4 +325,23 @@ print("I. modulo theta^7: 64 units, %d square residues, %d unit classes modulo s
 
 # ---------------------------------------------------------------- J
 print("J. Sel_2(37a1) = {1, [eps2]} = mu(<(0, 0)>): rank 1 and Sha[2] = 0; with stage 8, E(Q) = Z")
+
+# ---------------------------------------------------------------- K. the Lean certificate of stage 9(e)(ii)
+# `exists_middle_root_curve37Model`: f(1/4) > 0 > f(3/8), so f has a root e in [1/4, 3/8], and
+# `two_nsmul_ne_point37`: mu(0, 1/2) = [0 - T] has value 0 - e < 0 at e, so it is not a square.
+
+
+def f37(x):
+    return x ** 3 - x + Fr(1, 4)
+
+
+assert f37(Fr(1, 4)) == Fr(1, 64) and f37(Fr(3, 8)) == Fr(-37, 512)
+r_roots = sorted(t / 2 for t in ROOTS)                           # the roots of f are theta / 2
+assert all(abs(f37(0) + r ** 3 - r) < mp.mpf(10) ** -50 for r in r_roots)
+e_mid = r_roots[1]
+assert Fr(1, 4) < e_mid < Fr(3, 8)
+assert tuple(1 if -r > 0 else -1 for r in r_roots) == (1, -1, -1)  # the signs of 0 - T
+print("K. f(1/4) = 1/64, f(3/8) = -37/512; the middle root e = %s lies in [1/4, 3/8]; 0 - T has signs"
+      " (+, -, -) at the roots %s: (0, 1/2) is not in 2E(Q)" % (mp.nstr(e_mid, 12),
+                                                            [mp.nstr(r, 8) for r in r_roots]))
 print("all assertions passed")

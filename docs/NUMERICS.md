@@ -991,7 +991,7 @@ Lean files check each number again in the kernel.
 ## S51 stage 9(a): a complete 2-descent for 37a1 (26 Nov 2026, `scripts/numerics/descent_37a.py`)
 
 Run with `~/Math/Fugue/04-verify/.venv/bin/python` (mpmath at 60 digits for the real roots and to propose square
-roots; every square root is checked by exact multiplication in `ℤ[θ]`). Under a second, asserting (A–J). Record:
+roots; every square root is checked by exact multiplication in `ℤ[θ]`). Under a second, asserting (A–K). Record:
 `docs/S51-PROGRESS.md`, stage 9(a).
 - Models: `Δ = 37`; `y′² = x³ − x + 1/4` (disc `37/16`); `θ = 2x` satisfies `θ³ − 4θ + 2` (disc 148);
   `Y² = X³ − 16X + 16` (disc `2⁸·37`).
@@ -1005,6 +1005,9 @@ roots; every square root is checked by exact multiplication in `ℤ[θ]`). Under
 - `E(ℝ)`: signs `(+, −, −)` on the bounded component, `(+, +, +)` on the other.
 - `μ(nP)`, `P = (0, 0)`, `n = 1..8`: `[θ² − 3]` for odd `n`, trivial for even `n`; `(−2θ)(θ² − 3) = (θ² − 2)²`.
 - Modulo `θ⁷ = (8, 4θ, 4θ²)`: 64 units, 4 square residues, 16 classes; `θ² − 3` is not a 2-adic square.
+- Block K (stage 9(e)(ii), the Lean certificate): `f(1/4) = 1/64`, `f(3/8) = −37/512` exactly; the roots of
+  `f = x³ − x + 1/4` are `−1.1071599, 0.26959444, 0.83756544` (60 digits; the middle one is `0.0196` above `1/4`);
+  `0 − T` has signs `(+, −, −)` there.
 
 ## S51 stage 9(d)(i): complete 2-descents for 389a1 and 5077a1 (27 Nov 2026, `scripts/numerics/descent_389_5077.py`)
 

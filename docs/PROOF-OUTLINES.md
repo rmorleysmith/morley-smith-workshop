@@ -4821,3 +4821,18 @@ Lean yet (9(d)(ii)).
    finite `Sel₂(τ)`, and `Ш[2]` is finite. So `#Ш[2] ≤ 1`.
 6. **The curves.** For 389a1, `#Sel₂ = 4 = 2²·1`; for 5077a1, `#Sel₂ = 8 = 2³·1`. Both counts use no real cut, so they
    hold for every family of auxiliary local conditions, in particular the infinite completions.
+
+### S51 stage 9(e)(ii). `Ш(37a1)[2] = 0`, and `(0, 0)` generates `E(ℚ)/2E(ℚ)` (`tau-track/TauTrack/S51/ShaTwo.lean`, 27 Nov 2026)
+
+1. **Towers.** For fields `K → F → G` with `G` an `F`-algebra compatibly with `K`, restricting a class of
+   `H¹(G_K, E)` to `F` and then to `G` is restricting it to `G` (TauCeti). So a class that vanishes over `F`
+   vanishes over `G`: Selmer for a family `F` implies Selmer for any family `G` over it.
+2. **The count at `ℚ_∞`.** Give `ℝ` the `ℚ_∞`-algebra structure of Mathlib's embedding `ℚ_∞ → ℝ`. It is compatible with
+   `ℚ`, because two ring maps `ℚ → ℝ` agree. By 1, `Sel₂(finite places, ℚ_∞) ≤ Sel₂(finite places, ℝ)`, so the
+   explicit counts satisfy `#Sel₂(ℚ_∞) ≤ #Sel₂(ℝ) ≤ 2` (9(c), with the real cut).
+3. **`Ш[2] = 0`.** `2 ≤ 2^1·#E[2] = 2`, and 9(e)(i).
+4. **The generator class.** `μ(0, 1/2) = [0 − T]`. Restricted to `ℝ` and evaluated at a root `e` of `f`, it is the
+   class of `0 − e` in `ℝ^×/ℝ^{×2}`. There is a root `e ∈ [1/4, 3/8]` by the intermediate value theorem
+   (`f(1/4) = 1/64`, `f(3/8) = −37/512`). There `0 − e < 0` is not a square, so `μ(0, 1/2) ≠ 1`. Since `μ(2Q) = 1`,
+   `(0, 1/2) ≠ 2Q`.
+5. **`E/2E = {0, [P]}`.** `#E/2E = 2^1·1 = 2`, and `[P] ≠ 0` by 4. A group of order 2 is `{0, [P]}`.

@@ -526,7 +526,7 @@ noncomputable def pointEquiv37 :
   exact Point.addEquivVariableChange (curve37a1.baseChange ℚ) variableChange37
 
 /-- `W(ℚ)[2]` is trivial, whichever decidable equality the group law is built from. -/
-private theorem card_ker_nsmul_two_curve37Model [inst : DecidableEq ℚ] :
+theorem card_ker_nsmul_two_curve37Model [inst : DecidableEq ℚ] :
     Nat.card (nsmulAddMonoidHom (α := curve37Model.toAffine.Point) 2).ker = 1 := by
   obtain rfl : inst = instDecidableEqRat := Subsingleton.elim _ _
   have hbot : (nsmulAddMonoidHom (α := curve37Model.toAffine.Point) 2).ker = ⊥ := by
@@ -558,7 +558,7 @@ theorem finrank_point_curve37a1 : finrank ℤ (curve37a1.baseChange ℚ).toAffin
   exact finrank_point_curve37Model_le_one
 
 /-- The rank of the model is 1, whichever decidable equality the group law uses. -/
-private theorem finrank_point_curve37Model [inst : DecidableEq ℚ] :
+theorem finrank_point_curve37Model [inst : DecidableEq ℚ] :
     finrank ℤ curve37Model.toAffine.Point = 1 := by
   obtain rfl : inst = instDecidableEqRat := Subsingleton.elim _ _
   exact pointEquiv37.toIntLinearEquiv.finrank_eq.trans finrank_point_curve37a1
