@@ -5200,3 +5200,16 @@ for 5.
 3. **Three decidable checks**: every claimed index is correct (`u·j ≡ v` modulo 389); every index is at most 389;
    the coefficient of each of the 390 unknowns in the sum is `290` at 389 and `0` elsewhere.
 
+### S52 step 2(e). Order at least 2 for 389a1 under modularity (`tau-track/TauTrack/S52/Analytic389.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; named input `Modularity389`.
+1. **The newform on `Γ₀(389)`.** With trivial nebentypus, `f` lies in the character space of `1`; re-read it as a
+   cusp form `g` on `Γ₀(389)` with the same values; its restriction to `Γ₁(389)` is `f`.
+2. **`T₂`.** `T₂ f = a₂ f` for a newform (TauCeti), and `a₂ = −2`: the hypothesis of step 2(d).
+3. **The period.** `∫₀^{i∞} g = 0` (step 2(d)); and `∫₀^{i∞} f = L(f, 1)/(−2πi)` (TauCeti). So `L(f, 1) = 0`.
+4. **Not zero.** `L(f, s)` is entire and not identically zero (the first coefficient is 1), so its order at 1 is
+   finite; it is not 0 because `L(f, 1) = 0`.
+5. **Even.** `a₃₈₉·(−1)^r = −i²·1 = 1` (S51 stage 11) and `a₃₈₉ = 1`, so `r` is even. Even and not 0: at least 2.
+6. **The curve.** Under the input the continuation of `L(E, s)` agrees with `L(f, s)` near 1 (as in S51 stage
+   11), and `rank E(ℚ) = 2` (S51 stage 9(d)(ii)).
+

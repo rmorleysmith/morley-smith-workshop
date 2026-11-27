@@ -55,7 +55,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 | Step | What | Status | Where |
 |---|---|---|---|
 | 1 | CS-R1, the bottom rung: rank 0 on the level-11 curves | **done** (27 Nov 2026): for 11a3 the descent image is trivial, rank 0, `#E(ℚ) = 5`; for 11a1 rank 0 by the 5-isogeny (1(b)); BSD for 11a1 from three inputs. `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` (1(c)); the parity route replaces the real cut on 37a1 (1(d)). Step 1 complete | `TauTrack/S52/Cubic44.lean`, `ParityObstruction.lean`, `Rank11.lean`, `Isogeny11.lean`, `BSD11Three.lean`, `Selmer11.lean`, `CubicCoords.lean`, `Parity37.lean` |
-| 2 | Stage 7's modular symbols in Lean. At 11 the value `1/5` is S36's (`Manin/Level11*.lean`); the target is levels 37 and 389: `T₂` on Manin symbols, then `∫₀^{i∞} f = 0` for the rank-2 form from a certificate | **in progress**: 2(a) done (the Hecke relation on every path; symbols as functions of the bottom row); 2(b) done (`T₂` on symbols, `hecke_two_rowSym`); 2(c) done (the certificate theorem; at level 37, `∫₀^{i∞} f = 0` for `a₂ = −2`); 2(d) done (**level 389: `∫₀^{i∞} f = 0` for `a₂ = −2`**). Next 2(e): the order of vanishing at least 2 under a modularity input | `TauTrack/S52/ManinHecke.lean`, `ManinT2.lean`, `ManinSystem.lean`, `Level37.lean`, `Level389.lean` |
+| 2 | Stage 7's modular symbols in Lean. At 11 the value `1/5` is S36's (`Manin/Level11*.lean`); the target is levels 37 and 389: `T₂` on Manin symbols, then `∫₀^{i∞} f = 0` for the rank-2 form from a certificate | **in progress**: 2(a) done (the Hecke relation on every path; symbols as functions of the bottom row); 2(b) done (`T₂` on symbols, `hecke_two_rowSym`); 2(c) done (the certificate theorem; at level 37, `∫₀^{i∞} f = 0` for `a₂ = −2`); 2(d) done (**level 389: `∫₀^{i∞} f = 0` for `a₂ = −2`**); 2(e) done (**under `Modularity389`, order of vanishing at least 2, and `rank ≤ order` for 389a1**). Step 2 complete | `TauTrack/S52/ManinHecke.lean`, `ManinT2.lean`, `ManinSystem.lean`, `Level37.lean`, `Level389.lean`, `Analytic389.lean` |
 | 3 | CS-L37: the level-37 newform from eta quotients at level `37m` | not started | — |
 | 4 | Codimension 2 on `E⁴` in Lean | not started | — |
 | 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | not started | — |
@@ -659,6 +659,77 @@ of vanishing; and it is not a statement about BSD.
 | Step 2(d): no certificate where the value is not zero | exact non-zero values (`1/5`, `1/3`) need a second unknown, the real period, as a symbol combination | recorded (S36 has `1/5`) | — |
 | Step 2(d): the certificate has small multipliers (at most three digits, `D = 290 = 2·5·29`) | `5 = 1 + 2 − a₂`; the factors 2 and 29 are unexplained | lead | Leads |
 
+## Step 2(e): under modularity, the `L`-function of 389a1 vanishes to order at least 2 (27 Nov 2026)
+
+`tau-track/TauTrack/S52/Analytic389.lean`: `[Lean]`, standard axioms, no `sorry`; `lake build` passes (24645
+jobs). Named input: `Modularity389` (`docs/S51-INPUTS.md`, row 13). Outline: `docs/PROOF-OUTLINES.md`, "S52 step
+2(e)".
+
+**Where we came from, where we are going.** S51 stage 11 proved, for 37a1 under a modularity input, that the order
+of vanishing is odd and so at least the rank 1. Its only tool was the sign of the functional equation, which sees
+the order modulo 2. At rank 2 the sign says "even", which allows 0. Step 2(d) supplied what the sign cannot: the
+value at the centre is 0. This step joins the two for 389a1: even and not zero, so at least 2, which is the rank
+S51 proved. With it the rank-2 rung has both sides in Lean, the algebraic one outright and the analytic one under
+a named input. Step 2 is complete. Next is step 3 (the level-37 newform).
+
+**Objects and morphisms.**
+- A **newform** `f` of level 389, weight 2, trivial nebentypus (TauCeti's `Newform 389 2` with `f.χ = 1`): a
+  normalised cusp form that is an eigenform of every Hecke operator, with `T_p f = a_p f`
+  (`heckeTCuspNat_eq_qExpansion_coeff_smul`).
+- **Re-reading on `Γ₀(389)`**: a trivial-nebentypus form on `Γ₁(389)` is a form on `Γ₀(389)` with the same values
+  (TauCeti's `cuspFormCharSpaceOneEquiv`).
+- **The period is the `L`-value**: `∫₀^{i∞} f(z) dz = L(f, 1)/(−2πi)` (TauCeti's
+  `cuspIntegral_mul_pow_zero_infty_eq_L`, `n = 0`).
+- **The analytic rank** `r` of `f`: the order of vanishing of `L(f, s)` at `s = 1`; for prime level and weight 2,
+  `(−1)^r = a_p` (S51 stage 11).
+- **The input** `Modularity389`: a newform whose coefficients are the Dirichlet coefficients of `L(E, s)` for
+  `E = 389a1`, with the two local values `a₂(E) = −2` and `a₃₈₉(E) = 1`.
+
+**Result** `[Lean]`.
+- `L_one_eq_zero_of_coeff_two`: **a newform of level 389 with `a₂ = −2` has `L(f, 1) = 0`.** No input.
+- `two_le_analyticRank`: if also `a₃₈₉ = 1`, the analytic rank is at least 2. No input.
+- `Modularity389.two_le_analyticOrder_389a1`: under the input, every continuation of `L(E, s)` to a connected
+  open set containing 1 vanishes to order at least 2 at `s = 1`.
+- `Modularity389.finrank_le_analyticOrder_389a1`: **`rank E(ℚ) ≤ ord_{s=1} L(E, s)` for 389a1**, with the rank 2
+  of S51.
+
+**Worked example: the two local values** (calibration, a few lines of arithmetic).
+- `a₂`: over `𝔽₂` the curve `y² + y = x³ + x² − 2x` has the points `(0, 0)`, `(0, 1)`, `(1, 0)`, `(1, 1)` and the
+  point at infinity: five. `a₂ = 2 + 1 − 5 = −2`.
+- `a₃₈₉`: the reduction is multiplicative (a node), and it is split when `−c₆` is a square modulo 389. Here
+  `c₆ = −856`, `856 ≡ 78`, and `78^{194} ≡ 1`: a square. So `a₃₈₉ = +1`, and the count of points on the nodal
+  cubic agrees: 389, so `389 + 1 − 389 = 1`.
+
+**The picture.** The functional equation is a mirror at `s = 1`: it tells whether the graph of `L` is even or
+odd about the centre. An even function can sit above zero at the centre or touch it; the mirror cannot tell which.
+The certificate of step 2(d) says it touches. An even function that vanishes at the centre vanishes there twice.
+
+**Analogy** (analogy only). A selection rule that allows a transition and a matrix element that happens to
+vanish: symmetry (the sign) permits a non-zero central value, the dynamics (the periods) make it zero, and parity
+then forces the next term to vanish too.
+
+**What the theorem does not say.** It is conditional on `Modularity389`. It does not say the order is exactly 2:
+that needs `L″(E, 1) ≠ 0` (Leads). And "rank ≤ order" at one curve is not the Birch–Swinnerton-Dyer conjecture.
+
+**Ladder line.**
+- **Rung.** Rung 2: `rank E(ℚ) = 2` (S51, no input) and `ord ≥ 2` (here, under modularity). Rung 1 had the same
+  shape with 1 (S51 stage 11).
+- **Twin.** On the cycle ladder the rank of the classes equals the order of a pole (S51 5(d), over `𝔽_p`, by
+  script). Here "rank ≤ order of a zero" is in Lean at ranks 1 and 2.
+- **The eta quotient.** Not used.
+- **Landscape.** The step from rung 1 to rung 2 replaces one bit (a sign) by a linear system (the symbols); what
+  rung 3 would need is the derivative `L′` at the centre (Gross–Zagier), a different object again.
+
+**Ledger rows** (S52, step 2(e)).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| Step 2(e): `rank ≤ order` at 389a1 under modularity | equality needs `L″(E, 1) ≠ 0` | open, recorded as a lead | Leads |
+| Step 2(e): the two local values are inputs | evaluating Mathlib's `LFunction` at a prime of good reduction (`a₂`) and of multiplicative reduction (`a₃₈₉`) in Lean | open: S51 F6 recorded the same gap at 37; no library evaluates a coefficient of the Euler product | S51-INPUTS row 13 |
+| Step 2(e): `L_one_eq_zero_of_coeff_two` holds for every newform of level 389 with `a₂ = −2` | the newform is unique (multiplicity one: `a₂ = −2` is a simple root of the characteristic polynomial of `T₂`, S51 stage 7 by script) | recorded; uniqueness is not needed for the theorem | — |
+| Step 2(e): the same argument at 37 | `Modularity37` and `cuspIntegral_eq_zero_level37` give `L(37a1, 1) = 0` a second way | recorded; S51 has it from the sign | — |
+| Step 2(e): rung 3 (5077a1, sign `−1`) | order odd and at least 1 from the sign; order at least 3 needs `L′(E, 1) = 0`, which is a height (Gross–Zagier), not a period | out of scope for S52 | — |
+
 ### CS-R1b: from 11a3 to 11a1 (the curve of `BSDInputs11`)
 
 **Closed in step 1(b)** (below): the identification did not need TauCeti's `veluCurve`. Vélu's two functions were written down, their equation proved with an explicit cofactor, and the `Isogeny` built directly. The sheet is kept as written.
@@ -732,6 +803,6 @@ of vanishing; and it is not a statement about BSD.
 | 5b | Step 2(b): `T₂` on Manin symbols (the four terms `(c : 2d)`, `(2c : d)`, `(2c : c + d)`, `(c + d : 2d)`), the symbols as a function on the projective line over `ℤ/N` | 2(b) | done |
 | 5c | Step 2(c): a checked linear certificate; at level 37, `∫₀^{i∞} f = 0` for the form with `a₂ = −2` | 2(c) | done |
 | 5d | Step 2(d): at level 389, `∫₀^{i∞} f = 0` for the form with `a₂ = −2`: the central value of the rank-2 curve vanishes, with even sign | 2(d) | done |
-| 5d′ | Step 2(e): for a newform of level 389 with the coefficients of 389a1 (a modularity input, as `Modularity37`), the analytic order at `s = 1` is at least 2: `L(f, 1) = 0` from 2(d), and the order is even (S51 stage 11, `a₃₈₉ = +1`) | 2(e) | next |
-| 5e | Steps 3–7 of the table above | 3–7 | not started |
+| 5d′ | Step 2(e): for a newform of level 389 with the coefficients of 389a1 (a modularity input, as `Modularity37`), the analytic order at `s = 1` is at least 2: `L(f, 1) = 0` from 2(d), and the order is even (S51 stage 11, `a₃₈₉ = +1`) | 2(e) | done |
+| 5e | Steps 3–7 of the table above | 3–7 | next: step 3 |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |
