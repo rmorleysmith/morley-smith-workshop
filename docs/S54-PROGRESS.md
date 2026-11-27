@@ -614,8 +614,57 @@ Sturm bound: the lattice and the divisor sum are each compared with one series o
 **Reading.** The weight-1 rung of the ladder at `ρ` is Dedekind's zeta function of `ℚ(ω)`, now by the same lattice
 method as the weight-2 and weight-3 rungs: `1 ↦ ζ_{ℚ(ω)}`, `α ↦` the curve, `α² ↦` the surface. The pentagonal
 numbers (Euler's `η`) are the common ground on which the lattice and the divisors are compared. `χ₋₃` is the Lean
-function `chi3`; its identification with `kroneckerSym (−3)` (TauCeti's form of the same count,
-`coeff_thetaHex_eq_divisor_sum`) is not written.
+function `chi3`, identified with `kroneckerSym (−3)` in `HexCountKronecker.lean` (next section).
+
+## The count at `i`: sums of two squares, and the Kronecker symbol at `ρ` (27 Nov 2026, late night; the owner: "link in the kroneckerSym and then the count at i")
+
+`[Lean]`, standard axioms, no named input: `S54/HexCountKronecker.lean`, `S54/LambertGauss.lean`,
+`S54/GaussCount.lean`. `[script]` `scripts/numerics/s56_hex_count.py`, checks (4)–(9).
+
+**The Kronecker symbol.** `chi3_eq_kroneckerSym`: the function `chi3` is TauCeti's `kroneckerSym (−3)` on `ℕ`
+(periodicity `kroneckerSym_mod_right`, then the three residues). So `card_hex_kronecker`:
+`#{X² + 3Y² = 4N} = 6·Σ_{d ∣ N} (−3/d)`, the statement TauCeti reaches by a Sturm bound
+(`coeff_thetaHex_eq_divisor_sum`), now also by the pentagonal numbers.
+
+**`card_two_squares`: for `N ≥ 1`, the number of `(a, b) ∈ ℤ²` with `a² + b² = N` is `4·Σ_{d ∣ N} χ₋₄(d)`** (Jacobi's
+two-square theorem); `card_two_squares_chi` with Mathlib's `ZMod.χ₄`. As series, `phi_sq_eq`: **`φ² = 1 + 4L₄`**,
+the theta series of `ℤ[i]` against the Lambert series of `χ₋₄`: the coefficients of `ζ_{ℚ(i)}(s) = ζ(s)L(s, χ₋₄)`.
+
+The common ground is `T = Σ_k (−1)^k x^{k(2k−1)} = ∏(1 − x^{2n−1})(1 − x^{4n})`, with `D₄ = Σ_k (−1)^k k x^{k(2k−1)}`:
+
+1. **Divisor side**, `gaussT_mul_lamGauss`: `T·L₄ = −D₄`. The same `z`-derivative of the finite triple product as at
+   `ρ`, at `y = X²`, `z = −X` (at `ρ`: `y = X³`). The same evaluation without the derivative gives
+   `gaussT_mul_expand`: `T·P(x²) = P(x⁴)·P(x)`.
+2. **Lattice side**, `gaussT_mul_phi_sq`: `T·φ² = P(−x)³`, and `pent_neg_cube`: `P(−x)³ = T − 4D₄` (Jacobi's identity
+   at `−x`, re-indexed by `a = 2k` and `a = 1 − 2k`).
+3. Cancel `T`.
+
+**Where `i` differs from `ρ`.** At `ρ` the lattice side was a bijection of planes: the forms `pen c + pen k` and
+`3m² + m + 3t²` are the same plane turned by 45°. At `i` the corresponding planes (`k(2k−1) + pen c` against
+`2·pen e + 2·pen f`) have different discriminants, `−12` and `−16`, so no linear map matches them; the identity
+holds through cancellation of signs. The proof goes through products instead:
+
+- `pent_sq_eq` (Gauss, `P² = P(x²)·θ`) at `x` and at `−x`: `P(−x)² = P(x²)·φ`;
+- `thetaS_mul_phi`: `θ·φ = θ(x²)²`. This one is a plane bijection: the points `(m, n)` with `m + n` even are the
+  plane turned by 45°, the others cancel under `m ↔ n`;
+- hence `(P(−x)·P(x)·P(x⁴))² = (P(x²)³)²`, and `pentNeg_mul`: `P(−x)·P(x)·P(x⁴) = P(x²)³` by the constant term;
+- with `T·P(x²) = P(x⁴)·P(x)`: `T·φ²·P(x²)³ = P(−x)³·P(x²)³`.
+
+**The weight-1 rung at both tori**, by one method:
+
+| torus | lattice count | Lean | common ground |
+|---|---|---|---|
+| `ℂ/ℤ[ω]` | `6·Σ_{d ∣ N} χ₋₃(d)` | `card_hex`, `card_hex_kronecker` | `P`, `D = Σ (−1)^k k x^{k(3k−1)/2}` |
+| `ℂ/ℤ[i]` | `4·Σ_{d ∣ N} χ₋₄(d)` | `card_two_squares`, `card_two_squares_chi` | `T`, `D₄ = Σ (−1)^k k x^{k(2k−1)}` |
+
+The factors `6` and `4` are the numbers of units of the two rings. In both, the count of the torus's lattice is the
+Dirichlet convolution `1 * χ`, the coefficients of the Dedekind zeta function of the field.
+
+**Library record** (27 Nov 2026). `octo` (Mathlib): "number of representations as a sum of two squares…" returns
+`Nat.eq_sq_add_sq_iff` (which numbers are sums of two squares), not the count. Exact-term greps in Mathlib and
+TauCeti for `two.square theorem`, `χ₄ d`, and `card`/`ncard`/`representationNumber` next to `sq_add_sq` or
+`two_squares`: one file, `ClassFieldTheory/Global/Cyclotomic/Gaussian/Norm.lean`, which cites the rational two-square
+theorem as a criterion. The count `r₂(N) = 4Σχ₋₄(d)` was not found by these searches.
 
 ## Where S54 stands (27 Nov 2026, end of the day)
 

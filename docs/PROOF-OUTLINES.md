@@ -5610,3 +5610,14 @@ norm gives an even valuation.
    below `M` are those of the limit.
 3. **Cancel `P`.** `Θ_hex = 1 + 6L`.
 
+### S56 direction 4 at `i`. `#{a² + b² = N} = 4·Σ_{d ∣ N} χ₋₄(d)` (`tau-track/TauTrack/S54/LambertGauss.lean`, `GaussCount.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input. Script: `scripts/numerics/s56_hex_count.py`, checks (4)–(9).
+1. **Divisor side.** `T·L₄ = −D₄`, `T = Σ (−1)^k x^{k(2k−1)}`: the `z`-derivative of `Q_M` at `y = X²`, `z = −X`. The
+   value of `Q_M` there gives `T·P(x²) = P(x⁴)·P(x)`.
+2. **Gauss twice.** `P² = P(x²)·θ` and, at `−x`, `P(−x)² = P(x²)·φ`.
+3. **A plane identity.** `θ·φ = θ(x²)²`: `m + n` even is the plane turned by 45°; odd cancels under `m ↔ n`.
+4. **A product.** Squares of `P(−x)P(x)P(x⁴)` and `P(x²)³` agree (2, 3); constant terms give the sign.
+5. **Lattice side.** `T·φ²·P(x²)³ = P(−x)³·P(x²)³` from 1, 2, 4; `P(−x)³ = T − 4D₄` is Jacobi at `−x`.
+6. **Cancel `T`.** `φ² = 1 + 4L₄`.
+
