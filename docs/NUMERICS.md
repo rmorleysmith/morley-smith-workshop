@@ -1083,3 +1083,11 @@ Standard library, exact, instant, asserting. Record: `docs/S51-PROGRESS.md`, sta
 `Modularity37.LFunction37_apply_37` (`docs/S51-INPUTS.md`, row 11). `Δ = 37`, `c₄ = 48` a unit mod 37
 (multiplicative); one singular point `(5, 18)`; tangent discriminant 23, a non-square mod 37 (non-split);
 `#Ẽ(𝔽₃₇) = 39`, so `a₃₇ = 37 + 1 − 39 = −1`.
+
+## S51 stage 12(A): the Heegner traces of 389a1 vanish (27 Nov 2026, `scripts/numerics/heegner_389a.py`)
+
+mpmath, 34 digits; run with `~/Math/Fugue/04-verify/.venv/bin/python`; 7 seconds; asserting. Record:
+`docs/S51-PROGRESS.md`, stage 12(A). `a_n` by point counts to `n = 20000`; A: the periods of `f` along ten elements
+of `Γ₀(389)` are integer combinations of the AGM periods `w₁ = 2.49021256085505507…`, `w₂ = 1.97173770155164820…·i`
+(to `10⁻²⁰`) and generate the lattice; B: for the 19 fundamental `−d ≥ −120` with 389 split, `Σ_j φ(τ_j) ∈ Λ_E` to
+`10⁻²⁰`; for `h ≥ 2` one point is at distance `> 10⁻⁶` (smallest `6.0·10⁻⁵`) from the torsion of order `≤ 1000`.

@@ -54,6 +54,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 10(c) | T2 `[script]` (`codim3_index.py`). **Products of `k` divisors span `Hdg^{2k}(Eⁿ)` over `ℚ` for `2k ≤ n ≤ 6`; at `E⁶`, codimension 3, of dimension 175 (no CM; Narayana `N(7, 4)`) and 400 (`E_i`). Over `ℤ`, products of divisors span `Hdg⁴(Eⁿ, ℤ)` for `n = 2, 3, 4`, both cases (index 1, by Smith normal form).** | done 27 Nov 2026 | see git log |
 | 11 | R4 `[Lean]` (`AnalyticHalf37.lean`). **A newform of prime level `p`, weight 2, trivial nebentypus, with `a_p = −1`, has odd analytic rank** (`odd_analyticRank_of_coeff_prime_eq_neg_one`, from TauCeti's `a_p = −ε_p`, Fricke sign and parity theorems). **Under `Modularity37`, every continuation of `L(37a1, s)` vanishes to odd order at 1, so `rank E(ℚ) = 1 ≤ ord`** (`finrank_le_analyticOrder_37a1`). Standard axioms. `w = −1 ⇒ L(f, k/2) = 0` at every level was already in TauCeti (`L_eq_zero_of_normalizedFrickeOperatorCusp_eq_smul`) | done 27 Nov 2026 | see git log |
 | 12 | R5: rank two by special cycles. **An attempt, on the owner's direction (see CS-R2): targets (A)–(F), one sub-stage each;** the sheet CS-R2 after the attempt | | |
+| 12(A) | R5 `[script]` (`heegner_389a.py`). **The Heegner wall at 389, exactly: for all 19 fundamental `−d ≥ −120` with 389 split, the trace `y_K = Σ φ(τ_j)` of the Heegner points is `0` in `C/Λ_E` (to `10⁻²⁰`), while for `h(−d) ≥ 2` a single Heegner point is not torsion of order `≤ 1000`.** Forced by Gross–Zagier: `ord L(E/K, s) = 2 + ord L(E_{−d}, s)` is odd, so `≥ 3` | done 27 Nov 2026 | see git log |
 | 13 | T3, T4: the seed `P₀`; Schoen, the sixfold; exterior powers (CS5) | | |
 | 14 | E5: eta quotients spanning cusp forms; the bridge to S50 (record only) | | |
 | 15 | D4: cold review; `docs/S51-INPUTS.md` completed | | |
@@ -74,7 +75,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 9 | Exact ranks by 2-descent | R3 | `[Lean]` | 9 | 9(a) done: `#Sel₂(37a1) = 2` by script, and a Lean route that needs no image at 2; 9(b) done: the parity at 2 in Lean, general and for the field of 148; 9(c) done: `rank 37a1 = 1`, `E(ℚ) ≅ ℤ`, `#Sel₂ = 2` in Lean; 9(d)(i) done: rank 389a1 = 2 and rank 5077a1 = 3 by script, through `h = 1, 2` of the cubic fields; 9(d)(ii) done: `rank 389a1 = 2`, `E(ℚ) ≅ ℤ²`, `#Sel₂ = 4` in Lean, with class number 1 for the field of 1556; 9(d)(iii) done: `rank 5077a1 = 3`, `E(ℚ) ≅ ℤ³`, `#Sel₂ = 8` in Lean, with class number 2 for the field of 20308; 9(e)(i) done: `#Sel₂ = 2^r·#E[2]·#Ш[2]` for TauCeti's `Ш`, and `Ш[2] = 0` for 389a1 and 5077a1, in Lean; 9(e)(ii) done: `Ш(37a1)[2] = 0` and the generator class of `E(ℚ)/2E(ℚ)` in Lean. **Stage 9 complete** |
 | 10 | Codimension 2 on `Eⁿ` | T2 | `[script]`, `[Lean]` | 10 | 10(a) done: the counts `n²(n² − 1)/12` and `C(n, 2)²`, the span by products of divisors (`n ≤ 6`), and the pole at `s = 3` (Frobenius exact, means) by script; 10(b) done: `n = 2, 3` in Lean, both cases, degrees 2 and 4; 10(c) done: codimension 3 on `E⁶` (175, 400) spanned by triple products, and integral index 1 in codimension 2 for `n ≤ 4`, by script. Stage 10 complete |
 | 11 | The functional equation at level `N`; the analytic half for 37a1 | R4 | `[Lean]` | 11 | done: TauCeti had the sign theorems; ours is the prime-level `a_p = −1` corollary and `rank ≤ ord` for 37a1 under `Modularity37` |
-| 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | to be attempted through targets (A)–(F) of CS-R2 |
+| 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | (A) done: the Heegner traces vanish at 389; (B)–(F) next |
 | 13 | Beyond products of divisors; the seed `P₀` | T3 | `[Lean]`, CS | 13 | |
 | 14 | Exterior powers of Hodge structures | T4 | `[Lean]` or CS5 | 13 | |
 | 15 | Eta quotients spanning cusp forms | E5 | `[source]`, `[script]` | 14 | |
@@ -483,6 +484,8 @@ scope (with the reason). No row stays blank.
 | Stage 11: `rank ≤ ord` for 37a1 under `Modularity37` | the reverse inequality `ord ≤ 1` is Gross–Zagier with Kolyvagin (`L′(E, 1) ≠ 0` via the Heegner point of S48 8(b)); numerically `L′(E, 1) = 0.3059997738…` (stage 2) | out of scope for S51: `L′(E, 1) ≠ 0` needs the derivative of `ModularForm.L` at 1 bounded away from 0, a rigorous numerical integral that Mathlib's `L` does not yet support; Gross–Zagier is not formalised (CS-L37) | CS-L37 |
 | Stage 11: the same corollary at 389 and 5077 | `a_389(389a1) = +1`, `a_5077(5077a1) = −1` give even and odd parity, so `ord ≥ 2` and `ord ≥ 3` need more than the sign: for 389a1 the sign gives only `ord` even, i.e. `ord ≥ 2` once `L(E, 1) = 0` is known (stage 7: `L(E, 1)/Ω = 0` by modular symbols, `[script]`) | later: 12 (rank two), where `L(E, 1) = 0` at 389 is the starting point; a Lean `L(E, 1) = 0` needs the modular-symbol identity in Lean, not available | 12 |
 | Stage 11: `Modularity37` has no Lean witness | the input is satisfiable only through an explicit newform of level 37 in Lean (theta series of quaternary forms, or `η`-free constructions; plan CS-L37) | construction sheet CS-L37, unchanged | CS-L37 |
+| Stage 12(A): the Heegner traces of 389a1 vanish | the individual Heegner points `φ(τ_j) ∈ E(H)` (ring class field) are not torsion; only their trace to `K` dies. So the rank-2 information, if any, sits in the Galois structure of the points over `H` (the `χ`-components `Σ χ(σ) φ(τ_σ)` for nontrivial class-group characters `χ`, whose heights are `L′(E/K, χ, 1)` by Gross–Zagier) | pursued next as a script check within 12 (the `χ`-components are non-zero, and they see `L(E, χ)`, not `L(E)`, so they carry no rank-2 information over `ℚ`); recorded in CS-R2 | 12; CS-R2 |
+| Stage 12(A): the same check at 5077 (rank 3, odd sign) | over `K` the sign is `−1` and `ord L(E/K) ≥ 3 + 0`; the traces vanish there too, and the Heegner method is blind to every rank `≥ 2` | out of scope: the 389 case already shows the wall; at 5077 the `q`-series at level 5077 needs `~3·10⁵` terms per point | — |
 | Stage 10(a), twin: the Hodge classes of `Eⁿ` are the spin singlets of `2k` fermions on `n` orbitals (Weyl–Paldus at `S = 0`), and CM breaks `SU(2)` to `U(1)` | a physical reading of the counts and of the span by products of divisors (singlet pairs) | pursued: `docs/PHYSICS-LINKS.md` A19 | — |
 
 ## Stage 0(a): library scan (26 Nov 2026)
@@ -2465,3 +2468,43 @@ centre.
 - **The eta quotient.** Absent: no eta quotient lies in `S₂(Γ₀(37))` (Rouse–Webb, stage 0(b)), which is why the newform
   has to come in as an input.
 - **Landscape.** At 11 the sign is `+1` (`a₁₁ = +1`, split) and `L(f, 1) ≠ 0` is proved (S48); at 37 it is `−1`.
+
+## Stage 12(A) (R5, script): the Heegner wall at 389, exactly (27 Nov 2026)
+
+`scripts/numerics/heegner_389a.py`, `[script]`, mpmath at 34 digits, 7 seconds, asserting. Adapted from S48 8(b)'s
+`heegner_37a.py`.
+
+**Objects.**
+- `X₀(389)`, the modular curve (pairs of elliptic curves with a cyclic 389-isogeny); `φ : X₀(389) → E`, the **modular
+  parametrisation**, here `φ(τ) = Σ (a_n/n) qⁿ` into `ℂ/Λ_E`.
+- `K = ℚ(√−d)` with 389 split; its **Heegner points** `τ = (−b + √−d)/(2a)`, `389 ∣ a`, one per ideal class; their
+  images lie in `E(H)`, `H` the Hilbert class field (`[source, P]`, Gross–Zagier).
+- `y_K = Σ_j φ(τ_j)`, the **trace** to `E(K)`.
+**Morphisms.** `φ`; the trace `E(H) → E(K)`; the height `ĥ`.
+
+**Result** `[script]`.
+- **A.** The periods of `f` along ten elements of `Γ₀(389)` lie in `Λ_E` (from the curve by the AGM) with integer
+  coordinates and generate it.
+- **B.** For each of the 19 fundamental discriminants `−d ≥ −120` with 389 split (`h` from 1 to 10): `y_K = 0` in
+  `ℂ/Λ_E` (both coordinates integers to `10⁻²⁰`). For `h ≥ 2`, one Heegner point alone is at distance `> 6·10⁻⁵` from
+  every torsion point of order `≤ 1000`.
+
+**Why it must be so** (`[source, P]` Gross–Zagier, with `[hand]` for the count): `ĥ(y_K) = c·L′(E/K, 1)` with `c ≠ 0`,
+and `L(E/K, s) = L(E, s)·L(E_{−d}, s)`. Here `ord L(E, s) = 2` (even sign, `a₃₈₉ = +1`; `L(E, 1) = 0`, stage 7) and the
+sign over `K` is `−1`, so `ord L(E/K) ≥ 3`: `L′(E/K, 1) = 0`, `y_K` torsion, and `E(K)_tors = 0` here.
+
+**Worked example.** `d = 7`, `h = 1`: the one Heegner point `τ = (−b + √−7)/778` maps to `0 ∈ E(K)`. At 37a1 the same
+construction gives `P₇ = b(7)·(0, 0) ≠ 0` (S48 8(b)): one rank lower, the point is there.
+
+**Physical analogy** (analogy only). Destructive interference: each Heegner point is a non-zero amplitude, and the sum
+over the class group (a discrete Fourier mode at the trivial character) cancels exactly.
+
+**Ladder line.**
+- **Rung.** Rank 2 on the point ladder: the one explicit construction of rational points from modular curves stops
+  here, as the theory says. This is the wall, seen exactly.
+- **Twin.** On the cycle ladder the analogous wall is the Weil classes (stage 13): products of divisors span every
+  Hodge class up to codimension 3 on `E⁶` (stage 10), and the constructions stop where the classes are no longer
+  products.
+- **The eta quotient.** Absent: no eta quotient at 389 (Rouse–Webb, stage 0(b)).
+- **Landscape.** At 11 (rank 0) the Heegner traces are torsion for the opposite reason (`L(E, 1) ≠ 0` makes the
+  twist's sign carry the zero; S48 stage 1).
