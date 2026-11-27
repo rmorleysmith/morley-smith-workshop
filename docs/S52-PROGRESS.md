@@ -54,7 +54,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 
 | Step | What | Status | Where |
 |---|---|---|---|
-| 1 | CS-R1, the bottom rung: rank 0 on the level-11 curves | **done** (27 Nov 2026): for 11a3 the descent image is trivial, rank 0, `#E(ℚ) = 5`; for 11a1 rank 0 by the 5-isogeny (1(b)); BSD for 11a1 from three inputs. Open: 1(c) `Sel₂`, 1(d) the parity route on 37a1 | `TauTrack/S52/Cubic44.lean`, `ParityObstruction.lean`, `Rank11.lean`, `Isogeny11.lean`, `BSD11Three.lean` |
+| 1 | CS-R1, the bottom rung: rank 0 on the level-11 curves | **done** (27 Nov 2026): for 11a3 the descent image is trivial, rank 0, `#E(ℚ) = 5`; for 11a1 rank 0 by the 5-isogeny (1(b)); BSD for 11a1 from three inputs. `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` (1(c)). Open: 1(d) the parity route on 37a1 | `TauTrack/S52/Cubic44.lean`, `ParityObstruction.lean`, `Rank11.lean`, `Isogeny11.lean`, `BSD11Three.lean`, `Selmer11.lean` |
 | 2 | Stage 7's modular symbols in Lean; `L(E, 1)/Ω = 1/5` at 11 as a rational number | not started | — |
 | 3 | CS-L37: the level-37 newform from eta quotients at level `37m` | not started | — |
 | 4 | Codimension 2 on `E⁴` in Lean | not started | — |
@@ -157,10 +157,10 @@ route: the local condition at 2 is replaced by a descent on the coordinates.
 |---|---|---|---|
 | Step 1: the descent image of 11a3 is trivial | `E(ℚ) = 2E(ℚ)`, rank 0, `#E(ℚ) = 5` | pursued: `finrank_point_curve11a3`, `card_point_curve11a3` | `Rank11.lean` |
 | Step 1: rank 0 for 11a3 | rank 0 for 11a1 (Cremona; TauCeti's `curve11a2`), the curve of S48's `BSDInputs11`, by the 5-isogeny `X₁(11) → X₀(11)` | pursued, step 1(b): `isogeny11`, `finrank_point_curve11a2`, `birchSwinnertonDyer_11a1_of_three` | `Isogeny11.lean`, `BSD11Three.lean` |
-| Step 1: `Sel₂` | `range μ = ⊥` is proved, not `Sel₂ = 1`: the Selmer group of TauCeti is defined by completions, and the parity lemma is about rational coordinates. `Sel₂(11a3) = 1` needs the same lemma over `ℚ₂` (the forms have no primitive zero modulo 4, so none over `ℤ₂`) | open; a short step once 2-adic integers are used | step 1(c) |
+| Step 1: `Sel₂` | `range μ = ⊥` is proved, not `Sel₂ = 1`: the Selmer group of TauCeti is defined by completions, and the parity lemma is about rational coordinates. `Sel₂(11a3) = 1` needs the same lemma over `ℚ₂` (the forms have no primitive zero modulo 4, so none over `ℤ₂`) | pursued, step 1(c): `selmerGroup₂_curve11a3Model_eq_bot` | `Selmer11.lean` |
 | Step 1: the method | the same coordinates give `C_m` for every unramified class `m` of a curve `y² + y = cubic`; a class is excluded when its pair of quadrics has no primitive zero modulo a power of 2. For 37a1 the real place did this job; the parity route may do it too | to test on 37a1 (`t = θ − 1` there) | step 1(d), not started |
 | Step 1: `X₁(11)(ℚ)` has five points | no elliptic curve over `ℚ` has a rational point of order 11 (Billing–Mahler), given the moduli interpretation | out of scope: the moduli interpretation of `X₁(11)` is in no library | — |
-| Step 1: `ShaTwo.lean`'s identity `#Sel₂ = 2^r·#E[2]·#Ш[2]` | with `Sel₂(11a3) = 1` it would give `Ш(11a3)[2] = 0` | follows step 1(c) | step 1(c) |
+| Step 1: `ShaTwo.lean`'s identity `#Sel₂ = 2^r·#E[2]·#Ш[2]` | with `Sel₂(11a3) = 1` it would give `Ш(11a3)[2] = 0` | pursued, step 1(c): `sha_torsionBy_two_curve11a3Model` | `Selmer11.lean` |
 
 ## Step 1(b): the 5-isogeny `X₁(11) → X₀(11)`, rank 0 for 11a1, and BSD from three inputs (27 Nov 2026)
 
@@ -235,11 +235,79 @@ translations, as a crystal's density is an average over lattice translations. Th
 | From | Implication | Status | Where |
 |---|---|---|---|
 | Step 1(b): `isogeny11` | rank 0 for 11a1; `BSDInputs11.rank` is a theorem | pursued: `finrank_point_curve11a2`, `birchSwinnertonDyer_11a1_of_three` | `Isogeny11.lean`, `BSD11Three.lean` |
-| Step 1(b): rank 0 and S48's `card_torsion_curve11a2` | `#E₁(ℚ) = 5` | not stated; one line, as `card_point_curve11a3` | step 1(c) |
+| Step 1(b): rank 0 and S48's `card_torsion_curve11a2` | `#E₁(ℚ) = 5` | pursued, step 1(c): `card_point_curve11a2` | `BSD11Three.lean` |
 | Step 1(b): the isogeny has degree 5 and kernel `Φ` | TauCeti's `degree_veluIsogeny` and `ker_veluIsogeny` hold for `veluIsogeny`; for `isogeny11` they need the identification with it (`eq_veluCurve_of_equation`, with Vélu's sums evaluated) | out of scope for S52: the rank needs only that the map is not zero | — |
 | Step 1(b): the graph of `isogeny11` | a divisor class on `E₃ × E₁`, the third class of `ρ = 3` (S51 5(a) on complex tori) | recorded; joining TauCeti's algebraic isogenies to S51's lattice model is CS5-type work | — |
 | Step 1(b): the pullback of `(η(z)/η(11z))¹²` to `X₁(11)` | its divisor is supported on the cusps of `X₁(11)`, among them the five rational points | recorded as a lead | Leads |
 | Step 1(b): three inputs left | modularity and the Manin constant are statements about modular symbols and the newform: steps 2 and 3 | later steps | 2, 3 |
+
+## Step 1(c): the 2-Selmer group of 11a3 is trivial, and `Ш(11a3)[2] = 0` (27 Nov 2026)
+
+`tau-track/TauTrack/S52/Selmer11.lean` (with new lemmas in `ParityObstruction.lean`, and `eq_one_or_eq_unitEta`
+split out in `Rank11.lean`): `[Lean]`, standard axioms, no `sorry`; `lake build` passes (24629 jobs). Named inputs:
+none. Outline: `docs/PROOF-OUTLINES.md`, "S52 step 1(c)".
+
+**Where we came from, where we are going.** Step 1 showed that the class `η` is not the shadow of a *rational*
+point. That gives the rank. The Selmer group and `Ш` ask a finer question, the one S51's stage 9(e) answered for
+37a1, 389a1 and 5077a1: is `η` the shadow of a point over every completion of `ℚ`? If it were, `η` would be an
+element of `Ш`: a curve with points everywhere locally and none globally. This step shows it already fails at 2.
+With it the level-11 rung has everything the higher rungs have (rank, torsion, `Sel₂`, `Ш[2]`). Next is 1(d): the
+same method on 37a1, where S51 used the real numbers.
+
+**Objects and morphisms.**
+- **The completion `ℚ₂`** (the 2-adic numbers; in Lean `v.adicCompletion ℚ` for the place `v = 2`) and its
+  **valuation ring** `ℤ₂` (old: "the 2-adic integers"): the elements of size at most 1. Every element of `ℚ₂` is in
+  `ℤ₂` or has its inverse there.
+- **Reduction** `ρ : ℤ₂ → ℤ/4`, a ring homomorphism (Mathlib's `PadicInt.toZModPow 2`, carried to the completion by
+  `PadicInt.adicCompletionIntegersEquiv`).
+- **The local condition at a field `L ⊇ ℚ`** (TauCeti's `localCondition L`): the square classes of `K` whose image
+  over `L` is the shadow of a point of `E(L)`.
+- **The 2-Selmer group** `Sel₂`: the classes of square norm that satisfy the local condition at every completion.
+  It contains the shadows of rational points. **`Ш[2]`** is what is left over:
+  `#Sel₂ = 2^rank·#E(ℚ)[2]·#Ш[2]` (S51 `ShaTwo.lean`).
+
+**Result** `[Lean]`.
+- `exists_scaling`: four elements of `L`, not all zero, can be divided by one of them so that all lie in the
+  valuation ring and one of them is `1`.
+- `no_point_of_valuationSubring`, `no_one_of_valuationSubring`: the two systems of step 1 have no solution over a
+  field with a valuation ring `O` and a homomorphism `O → ℤ/4`. `cubic44_ne_zero_of_valuationSubring`: the cubic
+  `β³ − 2β² + 2` has no root there.
+- `unitEta_notMem_localCondition`: `[η]` fails the local condition at such a field.
+- `selmerGroup₂_curve11a3Model_eq_bot`: **`Sel₂ = 1`** for the model of 11a3, for every auxiliary family of local
+  conditions.
+- `sha_torsionBy_two_curve11a3Model`: **`Ш[2] = 0`** for TauCeti's `Ш` of the model.
+- `card_point_curve11a2`: `#E(ℚ) = 5` for 11a1 (rank 0 from step 1(b), torsion from S48).
+
+**Worked example: the descent in one step.** Over `ℚ` step 1 halved a solution again and again. Over `ℚ₂` one
+normalises first. Take `(U, V, W, D) = (1/2, 3, 5/4, 1)`. The 2-adic sizes are `2, 1, 4, 1`; the largest belongs to
+`W = 5/4`. Divide by it: `(2/5, 12/5, 1, 4/5)`. All four are now 2-adic integers and one of them is `1`. Their
+reductions modulo 4 are `(2, 0, 1, 0)` (since `1/5 ≡ 1`). The equations are homogeneous, so they still hold; modulo 4
+they would force all four reductions to be even; `1` is odd. So no solution, whatever the equations' right sides.
+
+**The picture.** The curve `C_η` (two quadrics in projective 3-space) has no point over `ℚ₂`. Projective space over
+`ℚ₂` is compact: every point has coordinates in `ℤ₂` with one coordinate equal to 1. So "no point modulo 4 with a
+unit coordinate" is the whole story, and the infinite descent of step 1 is this compactness unrolled.
+
+**Analogy** (analogy only). Normal ordering before taking a limit: divide by the largest scale so that nothing
+blows up, then read off the leading behaviour. The 2-adic numbers make the "largest scale" well defined.
+
+**Ladder line.**
+- **Rung.** The bottom rung now has `Sel₂` and `Ш[2]` in Lean, as the rungs 1, 2, 3 have from S51.
+- **Twin.** `Ш` for points is the Brauer group for cycles (S51 5(d), 12(D)): a class that is everywhere locally
+  trivial. Here it is 2-torsion-free; over `𝔽_p(E)` the twin statement was `#Br` odd.
+- **The eta quotient.** Not used.
+- **Landscape.** The obstruction lives at the prime 2 because the descent is by 2; the level 11 enters only
+  through the field of discriminant `−44`.
+
+**Ledger rows** (S52, step 1(c)).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| Step 1(c): `Sel₂(11a3) = 1` | `Ш(11a3)[2] = 0` | pursued: `sha_torsionBy_two_curve11a3Model` | `Selmer11.lean` |
+| Step 1(c): `Ш[2] = 0` for 11a3 | `Ш[2] = 0` for 11a1: `Ш[2]` is not an isogeny invariant in general, but the isogeny has odd degree 5, so the 2-parts agree `[hand]` | open: needs the map on `Ш` along `isogeny11` (TauCeti has `Ш` and isogenies, not their composite) | step 1(e), not started |
+| Step 1(c): `BSDInputs11Three.sha` asks `#Ш(11a1) = 1` | the 2-part would follow from the row above; the odd part needs Euler systems and the Eisenstein ideal (S51 Leads) | recorded | S51 Leads |
+| Step 1(c): the lemmas are stated for any field with a valuation ring reducing modulo 4 | they apply to every finite extension of `ℚ₂` in which 2 is unramified; a base field other than `ℚ` | recorded, no use yet | — |
+| Step 1(c): `exists_scaling` | the same normalisation gives "no primitive zero modulo `p^k` implies no zero over `ℚ_p`" for any homogeneous system: the tool for 1(d) and for the cubes lead (modulo 9) | later steps | 1(d), queue row 6 |
 
 ### CS-R1b: from 11a3 to 11a1 (the curve of `BSDInputs11`)
 
@@ -294,7 +362,7 @@ translations, as a crystal's density is an average over lattice translations. Th
 |---|---|---|---|
 | 1 | Rank 0 for 11a3 by the parity descent | 1 | done |
 | 2 | The 5-isogeny `E₃ → E₁` as a `Hom`; rank 0 for 11a1; `BSDInputs11.rank` discharged | 1(b) | done |
-| 3 | `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` | 1(c) | next |
-| 4 | The parity route on 37a1, replacing the real cut | 1(d) | open |
+| 3 | `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` | 1(c) | done |
+| 4 | The parity route on 37a1, replacing the real cut | 1(d) | next |
 | 5 | Steps 2–7 of the table above | 2–7 | not started |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |

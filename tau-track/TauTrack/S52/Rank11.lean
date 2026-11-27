@@ -544,12 +544,12 @@ theorem eq_one_or_eq_of_card_le_two {G : Type*} [Group G] [Finite G] (h : Nat.ca
   omega
 
 open scoped Classical in
-/-- **The image of the descent map of 11a3 is trivial**: every rational point is twice a rational
-point. A class in the image is unramified and of square norm, so it is `1` or `[η]`; and `[η]` is
-not the class of a point. -/
-theorem range_μ_curve11a3Model_eq_bot [inst : DecidableEq ℚ] :
-    (μ (W := curve11a3Model.toAffine)).range = ⊥ := by
-  obtain rfl : inst = fun a b ↦ Classical.propDecidable (a = b) := Subsingleton.elim _ _
+/-- **An unramified class of square norm is `1` or `[η]`.** `A(∅, 2)` has four elements, the norm
+class is non-trivial at `−1`, so its kernel has at most two, and `1 ≠ [η]` lie in it. -/
+theorem eq_one_or_eq_unitEta {m : curve11a3Model.toAffine.M}
+    (hmA : m ∈ curve11a3Model.toAffine.selmerGroupA (𝓞 ℚ) ∅)
+    (hN : curve11a3Model.toAffine.normM m = 1) :
+    m = 1 ∨ m = ((unitEta : curve11a3Model.toAffine.Aˣ) : curve11a3Model.toAffine.M) := by
   have hA := card_selmerGroupA_empty_curve11a3Model
   have : Finite (curve11a3Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) :=
     Nat.finite_of_card_ne_zero (by rw [hA]; norm_num)
@@ -596,19 +596,28 @@ theorem range_μ_curve11a3Model_eq_bot [inst : DecidableEq ℚ] :
   have he : e ≠ 1 := fun h ↦ unitEta_ne_one
     (congrArg (fun x : φ.ker ↦
       ((x : curve11a3Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) : curve11a3Model.toAffine.M)) h)
+  let k : φ.ker := ⟨⟨m, hmA⟩, by
+    rw [MonoidHom.mem_ker]
+    exact hN⟩
+  rcases eq_one_or_eq_of_card_le_two hker he k with h | h
+  · exact Or.inl (congrArg (fun x : φ.ker ↦
+      ((x : curve11a3Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) : curve11a3Model.toAffine.M)) h)
+  · exact Or.inr (congrArg (fun x : φ.ker ↦
+      ((x : curve11a3Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) : curve11a3Model.toAffine.M)) h)
+
+open scoped Classical in
+/-- **The image of the descent map of 11a3 is trivial**: every rational point is twice a rational
+point. A class in the image is unramified and of square norm, so it is `1` or `[η]`; and `[η]` is
+not the class of a point. -/
+theorem range_μ_curve11a3Model_eq_bot [inst : DecidableEq ℚ] :
+    (μ (W := curve11a3Model.toAffine)).range = ⊥ := by
+  obtain rfl : inst = fun a b ↦ Classical.propDecidable (a = b) := Subsingleton.elim _ _
   refine (Subgroup.eq_bot_iff_forall _).mpr fun m hm ↦ ?_
   have hSel := curve11a3Model.toAffine.range_μ_le_selmerGroup₂ (𝓞 ℚ) (fun _ : Unit ↦ ℝ) hm
-  let k : φ.ker := ⟨⟨m, selmerGroup₂_curve11a3Model_le_selmerGroupA_empty _ hSel⟩, by
-    rw [MonoidHom.mem_ker]
-    exact ((curve11a3Model.toAffine.mem_selmerGroup₂_iff (𝓞 ℚ) _).mp hSel).1⟩
-  rcases eq_one_or_eq_of_card_le_two hker he k with h | h
-  · exact congrArg (fun x : φ.ker ↦
-      ((x : curve11a3Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) : curve11a3Model.toAffine.M)) h
-  · have hmη : m = ((unitEta : curve11a3Model.toAffine.Aˣ) : curve11a3Model.toAffine.M) :=
-      congrArg (fun x : φ.ker ↦
-        ((x : curve11a3Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) : curve11a3Model.toAffine.M)) h
-    exact absurd (hmη ▸ hm)
-      (@unitEta_notMem_range_μ fun a b ↦ Classical.propDecidable (a = b))
+  rcases eq_one_or_eq_unitEta (selmerGroup₂_curve11a3Model_le_selmerGroupA_empty _ hSel)
+    ((curve11a3Model.toAffine.mem_selmerGroup₂_iff (𝓞 ℚ) _).mp hSel).1 with h | h
+  · exact h
+  · exact absurd (h ▸ hm) (@unitEta_notMem_range_μ fun a b ↦ Classical.propDecidable (a = b))
 
 /-! ### The rank -/
 

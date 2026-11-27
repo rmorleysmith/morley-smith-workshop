@@ -5115,3 +5115,22 @@ for 5.
    submodule has rank 0, so `finrank ℤ E₁(ℚ) = finrank ℤ E₃(ℚ) = 0`.
 6. **BSD.** S48's `birchSwinnertonDyer_11a1` with the `rank` field filled by 5.
 
+### S52 step 1(c). `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` (`tau-track/TauTrack/S52/Selmer11.lean`, `ParityObstruction.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms. `L` a field over `ℚ`, `O` a valuation ring of `L`, `ρ : O → ℤ/4`.
+1. **Scaling.** Among `U, V, W, D` (with `D ≠ 0`) pick the one of largest valuation and divide by it: all four
+   land in `O` and one is `1`.
+2. **The systems over `L`.** They are homogeneous, so the scaled unknowns satisfy them in `O`; apply `ρ`; step 1's
+   lemma modulo 4 makes every reduction even; `ρ(1) = 1` is not.
+3. **No root.** A root `x` of `f` gives `β = 2x` with `β³ − 2β² + 2 = 0`. If `β ∈ O`, reduce: no root in `ℤ/4`. If
+   not, `γ = β⁻¹ ∈ O` and `1 − 2γ + 2γ³ = 0`: no root in `ℤ/4` either.
+4. **Coordinates over `L`.** The lemmas of step 1 (`4s = U + Vβ + Wβ²`, independence, the expansion of
+   `(1 − β)s²`) hold verbatim for `L[T]/(f)`.
+5. **The local condition.** If `[η]` restricted to `L` were the class of a point of `E(L)`: for the point at
+   infinity, `η` would be a square (system two); for `(x, y)`, by 3 the class is that of `x − T`, and
+   `x − T = η·s²` (system one). Both are impossible.
+6. **At 2.** `L` the completion of `ℚ` at 2, `O` its integers, `ρ` Mathlib's `toZModPow 2` through
+   `adicCompletionIntegersEquiv`.
+7. **`Sel₂`.** A Selmer class is unramified of square norm, so `1` or `[η]` (step 1); `[η]` fails at 2.
+8. **`Ш[2]`.** S51's `sha_torsionBy_two_eq_bot`: `#Sel₂ = 1 ≤ 2⁰·1`.
+
