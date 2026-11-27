@@ -4776,3 +4776,33 @@ Lean yet (9(d)(ii)).
    `#A(∅, 2) = 2^{2+1}·#Cl[2] = 8`. The norm class kills `Sel₂` and is nontrivial at `−1`, so `#Sel₂ ≤ 4`.
 5. **Rank.** `2^{rank}·#E[2] ≤ #Sel₂ ≤ 4` with `E[2] = 0` gives `rank ≤ 2`. Stage 8(a) gives `rank ≥ 2`. Then
    `#Sel₂ = 4`, and since `E(ℚ)` is finitely generated and torsion-free, `E(ℚ) ≅ ℤ²`.
+
+### S51 stage 9(d)(iii). The rank of 5077a1 is 3, and `h(K₂₀₃₀₈) = 2` (`tau-track/TauTrack/S51/Cubic20308.lean`, `Rank5077Exact.lean`, 27 Nov 2026)
+
+1. **The field.** For `θ` of minimal polynomial `g = X³ − 28X + 50` generating `K`, the index formula gives
+   `0 < d_K ≤ 20308`. So `K` is totally real with unit rank 2, and Minkowski's bound is `(2/9)√20308 < 32`.
+2. **Norms of linear elements.** `N(a + bθ) = −b³·g(−a/b) = a³ − 28ab² − 50b³`, from `N(r − θ) = g(r)`.
+3. **Dedekind's cofactor.** If `α ∈ P`, then `P ∣ (α)`, so `(α) = P·J` with `N(J) = |N(α)|/N(P)`, and
+   `[P] = [J]⁻¹` in `Cl(K)`.
+4. **The prime above 2.** A prime containing 2 contains `θ³ = 2(14θ − 25)`, hence `θ − 2`. Since `N(θ − 2) = −2`,
+   it equals `(θ − 2)`.
+5. **The prime `Q` of norm 5.** Modulo 5, `g = X(X² + 2)`, so `θ ∈ Q` and `5 − θ ∈ Q`.
+   - Uniqueness: two such primes are coprime, so their product contains `5 − θ`, and `25 ∣ N(5 − θ) = 35` is false.
+   - `[Q]² = 1`: `θ = (θ − 2) + 2 ∈ (θ − 2)`, so `(θ) = (θ − 2)·J` with `N(J) = 50/2 = 25`. `Q ∣ J`, because
+     `Q ∣ (θ)` and `Q ≠ (θ − 2)`. Then `J = Q·J′` with `N(J′) = 5`, so `J′ = Q`, and `(θ) = (θ − 2)·Q²`.
+6. **Small classes.** Let `S = {1} ∪ {[Q]}`. By 5 it is closed under products and inverses. A prime `P` of norm
+   `≤ 31`, of norm `p^f`:
+   - `p = 2`: `P = (θ − 2)` by 4.
+   - `p = 3, 19`: `f = 1` is impossible (`g` has no root mod 3 or 19). `N(P) = 9` would give `(3) = P·J` with `N(J) = 3`,
+     a prime of norm 3. `N(P) = 27` gives `P = (3)`.
+   - `p = 5`: `N(P) = 5` gives `P = Q`; `N(P) = 25` gives `(5) = P·J` with `N(J) = 5`, so `J = Q`.
+   - `f = 1`, `p ∈ {7, 11, 13, 17, 23, 29, 31}`: the residue `z` of `θ` is a root of `g` mod `p`. A linear element
+     `a + bθ` with `a + bz ≡ 0` has `N = p·m` with `m ∈ {1, 5, 7, 11}`, and every ideal of norm 1, 5, 7 or 11 has
+     already been placed in `S` (7 and 11 first, by the same method with `m ∈ {1, 5}`). Apply 3.
+7. **`h ≤ 2`.** Every class contains an ideal of norm `≤ 31` (Minkowski), and that ideal factors into primes of norm
+   `≤ 31`, each with class in `S` by 6. So `Cl(K) = S`, and `S` has at most two elements because `Q` is unique.
+8. **The descent.** As in 9(d)(ii): `Sel₂ ≤ A(∅, 2)`, at `(θ − 2)` by the parity of 9(b). `#A(∅, 2) = 2^{2+1}·#Cl[2]
+   = 8·#Cl[2] ≤ 16`, and the norm class (nontrivial at `−1`) gives `2·#Sel₂ ≤ #A(∅, 2)`, so `#Sel₂ ≤ 8`.
+9. **Rank.** `2^{rank} ≤ #Sel₂ ≤ 8` with `E[2] = 0` gives `rank ≤ 3`. Stage 8(b) gives `rank ≥ 3`. So `#Sel₂ = 8`
+   and `E(ℚ) ≅ ℤ³`.
+10. **`h = 2`.** `16 = 2·#Sel₂ ≤ 8·#Cl[2]`, so `#Cl[2] ≥ 2`. With 7, `h = 2`.

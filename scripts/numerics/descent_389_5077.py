@@ -580,4 +580,26 @@ for name, C in CURVES.items():
 # ---------------------------------------------------------------- I. conclusion
 print("I. #Sel_2(389a1) <= 4 = #mu(E(Q)) and #Sel_2(5077a1) <= 8 = #mu(E(Q)): rank 389a1 = 2, rank 5077a1 = 3,"
       " Sel_2 = E(Q)/2E(Q) and Sha[2] = 0 for both")
+# ---------------------------------------------------------------- J. the Lean certificate for h(K_20308) <= 2
+# TauTrack/S51/Cubic20308.lean places every prime of norm <= 31 in {1, [Q]}, Q the prime of norm 5,
+# using only linear elements a + b theta, whose norm is N(a, b) = a^3 - 28ab^2 - 50b^3.  Each row:
+# (p, z = theta mod p, a, b, N(J)) with a + bz = 0 mod p and |N(a + b theta)| = p N(J).
+g = lambda c: c**3 - 28 * c + 50
+lnorm = lambda a, b: a**3 - 28 * a * b * b - 50 * b**3
+assert all(lnorm(a, -1) == g(a) for a in range(-50, 51))            # N(a - theta) = g(a)
+LEAN_ROWS = [(2, 0, -2, 1, 1), (7, 3, 3, -1, 1), (7, 5, 5, -1, 5), (7, 6, -5, 2, 5),
+             (11, 10, -15, 7, 5), (13, 8, -5, -1, 5), (17, 9, -11, 5, 7), (23, 1, 1, -1, 1),
+             (29, 11, -15, 4, 5), (31, 9, 13, 2, 11)]
+roots = {p: [z for z in range(p) if g(z) % p == 0] for p in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31)}
+assert roots[3] == [] and roots[19] == [] and roots[5] == [0]                # 3, 19 inert; theta = 0 at Q
+assert sorted((p, z) for p, z, *_ in LEAN_ROWS) == sorted((p, z) for p, zs in roots.items()
+                                                           for z in zs if p != 5)
+for p, z, a, b, m in LEAN_ROWS:
+    assert (a + b * z) % p == 0 and abs(lnorm(a, b)) == p * m
+assert all(q in (1, 5, 7, 11) for *_, q in LEAN_ROWS)                      # cofactors already placed
+assert lnorm(5, -1) == 35 and 35 % 25 != 0                                 # Q is the only prime of norm 5
+assert lnorm(0, 1) == -50 and lnorm(-2, 1) == -2                           # (theta) = (theta - 2) Q^2
+assert 2 * 142.51 / 9 < 32 and 142.51**2 > 20308                           # Minkowski: N(I) <= 31
+print("J. Lean certificate for h(K_20308) <= 2: the %d rows (p, z, a + b theta, N(J)) %s all check;"
+      " (5 - theta) has norm 35, (theta) = (theta - 2) Q^2" % (len(LEAN_ROWS), LEAN_ROWS))
 print("all assertions passed")

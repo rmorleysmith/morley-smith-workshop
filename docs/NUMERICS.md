@@ -1035,3 +1035,8 @@ non-residue. Under a second, asserting (A–I). Record: `docs/S51-PROGRESS.md`, 
   `Cl[2]`. On 389a1 both point classes are unit classes.
 - Conclusion: `#Sel₂ ≤ 4·#Cl[2] = 4` and `8`, and the point classes fill these groups. So the ranks are 2 and 3,
   and `Ш[2] = 0` for both curves. Across the three rungs, `dim Sel₂ = 1 + rk₂ Cl⁺(K)`.
+- Block J (stage 9(d)(iii)): the Lean certificate for `h(K₂₀₃₀₈) ≤ 2`, asserted. It has ten rows
+  `(p, z, a + bθ, N(J))`, one for each root of `g` modulo a prime `p ≤ 31` other than 5, with `a + bz ≡ 0 (mod p)` and
+  `|N(a + bθ)| = p·N(J)`. The norm is `N(a, b) = a³ − 28ab² − 50b³`, checked against `g` at `b = −1`, and each
+  `N(J) ∈ {1, 5, 7, 11}`. Also asserted: 3 and 19 are inert; `N(5 − θ) = 35` is not divisible by 25;
+  `N(θ) = −50` and `N(θ − 2) = −2`; Minkowski `< 32`.
