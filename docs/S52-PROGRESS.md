@@ -235,7 +235,7 @@ translations, as a crystal's density is an average over lattice translations. Th
 | From | Implication | Status | Where |
 |---|---|---|---|
 | Step 1(b): `isogeny11` | rank 0 for 11a1; `BSDInputs11.rank` is a theorem | pursued: `finrank_point_curve11a2`, `birchSwinnertonDyer_11a1_of_three` | `Isogeny11.lean`, `BSD11Three.lean` |
-| Step 1(b): rank 0 and TauCeti's `card_torsion_curve11a2` | `#E₁(ℚ) = 5` | not stated; one line, as `card_point_curve11a3` | step 1(c) |
+| Step 1(b): rank 0 and S48's `card_torsion_curve11a2` | `#E₁(ℚ) = 5` | not stated; one line, as `card_point_curve11a3` | step 1(c) |
 | Step 1(b): the isogeny has degree 5 and kernel `Φ` | TauCeti's `degree_veluIsogeny` and `ker_veluIsogeny` hold for `veluIsogeny`; for `isogeny11` they need the identification with it (`eq_veluCurve_of_equation`, with Vélu's sums evaluated) | out of scope for S52: the rank needs only that the map is not zero | — |
 | Step 1(b): the graph of `isogeny11` | a divisor class on `E₃ × E₁`, the third class of `ρ = 3` (S51 5(a) on complex tori) | recorded; joining TauCeti's algebraic isogenies to S51's lattice model is CS5-type work | — |
 | Step 1(b): the pullback of `(η(z)/η(11z))¹²` to `X₁(11)` | its divisor is supported on the cusps of `X₁(11)`, among them the five rational points | recorded as a lead | Leads |
