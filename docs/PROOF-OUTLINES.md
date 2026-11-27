@@ -4759,3 +4759,20 @@ Lean yet (9(d)(ii)).
    `#Sel₂(5077a1) ≤ 8`.
 6. **Equality.** The point classes give `2² = 4` and `2³ = 8` distinct elements of `μ(E(ℚ))`, so equality holds
    everywhere: `Sel₂ = μ(E(ℚ))`, `E(ℚ)[2] = 0`, rank 2 and rank 3, and `Ш[2] = 0`.
+
+### S51 stage 9(d)(ii). The rank of 389a1 is 2 (`tau-track/TauTrack/S51/Cubic1556.lean`, `Rank389Exact.lean`, 27 Nov 2026)
+
+1. **The field.** For `θ` of minimal polynomial `g = X³ + 2X² − 8X + 2` generating `K`, the index formula gives
+   `0 < d_K ≤ 1556`. So `K` is totally real with unit rank 2, and Minkowski's bound is `(2/9)√1556 < 9`.
+2. **Residue fields.** If `absNorm P = p` is prime, then `𝓞 K ⧸ P ≅ ZMod p` (cardinality `p`), and the image of `θ` is
+   a root of `g` in `ZMod p`. A finite check settles each `p`: modulo 3 the only root is 1, and there are none
+   modulo 5 or 7.
+3. **Class number 1.** A prime `P` of norm `N ≤ 8` contains `N`, and `N` is a prime power (the residue field is
+   finite).
+   - If `2 | N`, then `2 ∈ P`, so `θ³ = 2(−θ² + 4θ − 1) ∈ P`, so `θ ∈ P`, so `P = (θ)` (norm 2, maximal).
+   - If `N = 3`, then `1 − θ ∈ P`, so `P = (1 − θ)` (norm `|g(1)| = 3`, maximal).
+   - `N = 5, 7` are impossible by step 2, and 6 is not a prime power.
+4. **The descent.** As in 9(c): `Sel₂ ≤ A(∅, 2)` (TauCeti away from 2, the parity of 9(b) at `(θ)`), and
+   `#A(∅, 2) = 2^{2+1}·#Cl[2] = 8`. The norm class kills `Sel₂` and is nontrivial at `−1`, so `#Sel₂ ≤ 4`.
+5. **Rank.** `2^{rank}·#E[2] ≤ #Sel₂ ≤ 4` with `E[2] = 0` gives `rank ≤ 2`. Stage 8(a) gives `rank ≥ 2`. Then
+   `#Sel₂ = 4`, and since `E(ℚ)` is finitely generated and torsion-free, `E(ℚ) ≅ ℤ²`.

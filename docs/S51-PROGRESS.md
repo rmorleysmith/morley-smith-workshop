@@ -45,7 +45,8 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 9(b) | R3 `[Lean]` (`TauTrack/S51/ParityAtTwo.lean`). **The parity at 2.** For a prime `w = (θ)` of any Dedekind domain with `v₂(N θ) = 1`, and norms of elements outside `w` 2-adic units, `v₂(N u) = −v_w(u)` (`padicValRat_norm_eq_neg_toAdd_valuationOfNeZero`); so a unit of square norm has even valuation at `w` (`two_dvd_toAdd_valuationOfNeZero_of_isSquare`). Outside the only prime above 2, norms are odd (`odd_norm_of_notMem`, by Cauchy in `𝓞/(x)`). In TauCeti's field of discriminant 148: `(θ)` is the only prime above 2 (`Cubic148.eq_span_generator_of_two_mem`) and the parity holds there (`Cubic148.two_dvd_toAdd_valuationOfNeZero_of_isSquare`). Standard axioms | done 26 Nov 2026 | see git log |
 | 9(c) | R3 `[Lean]` (`Rank37.lean`): **`rank 37a1 = 1`, `E(ℚ) ≅ ℤ`, `#Sel₂ = 2`.** `Sel₂ ≤ A(∅, 2)` (the parity of 9(b) carried to TauCeti's factor ring through an isomorphism with `𝓞 K` over `ℤ`, by TauCeti's `tower_bot`); `#A(∅, 2) = 8`; the cuts by `−1` (norm `−1`) and `t = 2T − 1 = θ − 1` (norm 1, negative at the smallest real root); the change of variables `y ↦ y − 1/2` to `curve37a1` | done 27 Nov 2026 | see git log |
 | 9(d)(i) | R3 for 389a1 and 5077a1 by script (`descent_389_5077.py`, exact). **`h(K₁₅₅₆) = 1` and `h(K₂₀₃₀₈) = 2`, so `#Sel₂ ≤ 4·#Cl[2]` gives `#Sel₂(389a1) ≤ 4` and `#Sel₂(5077a1) ≤ 8`. The point classes fill both groups: rank 389a1 = 2, rank 5077a1 = 3, `Ш[2] = 0`.** No real cut is available: in both fields the sign image of the units is `±(+,+,+), ±(+,−,−)`, so `h⁺ = 2h`. The class of `(0, 2)` on 5077a1 is the nontrivial class of `Cl[2]`. Across the rungs, `dim Sel₂ = 1 + rk₂ Cl⁺(K)` | done 27 Nov 2026 | see git log |
-| 9(d)(ii) | The Lean half for 389a1 (and 5077a1 if the field allows). The 37a1 route with TauCeti's `a₂` hypothesis (`⟨0, 1, 0, −2, 1/4⟩`); it needs `h(K₁₅₅₆) = 1` (Minkowski `8.77`; `𝔭₂ = (θ)` and `𝔭₃ = (θ − 1)`; 5 and 7 inert) and unit rank 2, which TauCeti does not have; for 5077a1, `h = 2` with `Cl = ⟨[𝔭₅]⟩`. Lean as far as the fields allow, then a sheet naming where it stops | | |
+| 9(d)(ii) | R3 `[Lean]` for 389a1 (`Cubic1556.lean`, `Rank389Exact.lean`). **`rank 389a1 = 2`, `E(ℚ) ≅ ℤ²`, `#Sel₂ = 4`.** The field of discriminant 1556 has class number 1 and unit rank 2. Minkowski's bound is below 9, and each prime of norm `N ≤ 8` is settled through its residue field: `N = 2, 4, 8` give `(θ)`; `N = 3` gives `(1 − θ)`, since in `ZMod 3` the only root is 1; `N = 5, 7` have no roots; 6 is not a prime power. Then the 37a1 route with TauCeti's `a₂` hypothesis, and **one cut only, by the norm of `−1`**: `#Sel₂ ≤ 8/2`. Standard axioms | done 27 Nov 2026 | see git log |
+| 9(d)(iii) | 5077a1 in Lean. Only `h(K₂₀₃₀₈) ≤ 2` is needed, not `h = 2`: TauCeti's count uses `#Cl[2]`, so `#A(∅, 2) ≤ 16` and the norm cut gives `#Sel₂ ≤ 8`. The certificate places 13 primes of norm `≤ 31` in `⟨[𝔭₅]⟩` (9(d)(i), block D), with `𝔭₅² = (25 − 2θ − θ²)`. In Lean this needs norms of elements `a + bθ + cθ²` and the primes of degree 2 above 5 (norm 25). Attempt; otherwise a sheet naming the stop | | |
 | 9(e) | From 9(c): `Ш(37a1)[2] = 0` in Lean (TauCeti's `Ш` and its sequence `0 → E/2E → Sel₂ → Ш[2] → 0`, with the comparison of its `Sel₂` to the explicit one), and `(0, 0) ∉ 2E(ℚ)` (`μ(0, 1/2) = [−T]`, which has signs `(+, −, −)`), so `(0, 0)` generates `E(ℚ)/2E(ℚ)` | | |
 | 10 | T2: codimension 2 on `Eⁿ` | | |
 | 11 | R4: `w = −1 ⇒ L(f, 1) = 0` at every level, from TauCeti's Fricke functional equation; the analytic half for 37a1 | | |
@@ -67,7 +68,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 6 | `Δ(z)/Δ(Nz)` on `Γ₀(N)`; the roots at 23, 37 | E2, E3 | `[Lean]` | 6 | done, at every `N > 1` |
 | 7 | The split of `S₂(Γ₀(p))`; exact `L(E, 1)/Ω` by modular symbols | E4 | `[script]` | 7 | done, at 11, 23, 37, 389; with the Dedekind–Rademacher homomorphism and the two Eisenstein classes modulo `n_p` |
 | 8 | `r ≤ rank` for 37a1, 389a1, 5077a1 | R2 | `[Lean]` | 8 | done: `1 ≤ rank` (TauCeti), `2 ≤ rank`, `3 ≤ rank` for 37a1, 389a1, 5077a1, each curve torsion-free |
-| 9 | Exact ranks by 2-descent | R3 | `[Lean]` | 9 | 9(a) done: `#Sel₂(37a1) = 2` by script, and a Lean route that needs no image at 2; 9(b) done: the parity at 2 in Lean, general and for the field of 148; 9(c) done: `rank 37a1 = 1`, `E(ℚ) ≅ ℤ`, `#Sel₂ = 2` in Lean; 9(d)(i) done: rank 389a1 = 2 and rank 5077a1 = 3 by script, through `h = 1, 2` of the cubic fields; the Lean half in 9(d)(ii); `Ш(37a1)[2] = 0` and the generator class in 9(e) |
+| 9 | Exact ranks by 2-descent | R3 | `[Lean]` | 9 | 9(a) done: `#Sel₂(37a1) = 2` by script, and a Lean route that needs no image at 2; 9(b) done: the parity at 2 in Lean, general and for the field of 148; 9(c) done: `rank 37a1 = 1`, `E(ℚ) ≅ ℤ`, `#Sel₂ = 2` in Lean; 9(d)(i) done: rank 389a1 = 2 and rank 5077a1 = 3 by script, through `h = 1, 2` of the cubic fields; 9(d)(ii) done: `rank 389a1 = 2`, `E(ℚ) ≅ ℤ²`, `#Sel₂ = 4` in Lean, with class number 1 for the field of 1556; 5077a1 in Lean in 9(d)(iii); `Ш(37a1)[2] = 0` and the generator class in 9(e) |
 | 10 | Codimension 2 on `Eⁿ` | T2 | `[script]`, `[Lean]` | 10 | |
 | 11 | The functional equation at level `N`; the analytic half for 37a1 | R4 | `[Lean]` | 11 | |
 | 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | to be attempted through targets (A)–(F) of CS-R2 |
@@ -95,6 +96,22 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
   `norm`, `vp`, `signs`); `sqrt_in_K` (square roots through the three real embeddings, checked exactly); the four
   levels of the Selmer bound; `class_of` (the class of `μ(nP)`); `ec_add` on `y² + y = x³ − x`; units modulo `θ⁷`
   and their squares. For 9(b)–(d).
+- **The cubic field of discriminant 1556** (stage 9(d)(ii), `[Lean]`, `TauTrack/S51/Cubic1556.lean`):
+  - General lemmas: `nonempty_quotient_ringEquiv_zmod` (a prime of norm `p` has residue ring `ZMod p`) and
+    `isPrimePow_absNorm`.
+  - In `Cubic1556`: `discr_polynomial` (1556), `discr_pos_and_le`, `nrRealPlaces_eq_three`, `norm_generator`
+    (`−2`) and `norm_one_sub_generator` (`−3`).
+  - Also in `Cubic1556`: `eq_span_generator_of_two_mem`, `eq_span_one_sub_generator_of_absNorm_eq_three`,
+    `absNorm_ne_five_and_seven`, `isPrincipalIdealRing`, `classNumber_eq_one`, `units_rank_eq_two` and
+    `odd_norm_of_notMem_span_generator`. Template: TauCeti's `Cubic148`. For 9(d)(ii), and 9(d)(iii) as a
+    template.
+- **The rank of 389a1** (stage 9(d)(ii), `[Lean]`, `TauTrack/S51/Rank389Exact.lean`):
+  - The model: `curve389Model = ⟨0, 1, 0, −2, 1/4⟩` (`IsCharNeTwoNF`) and `variableChange389_smul`.
+  - The field: `irreducible_cubic1556_int` (no root modulo 5) and `exists_generator_curve389Model`.
+  - The bound: `selmerGroup₂_curve389Model_le_selmerGroupA_empty`, `card_selmerGroupA_empty_curve389Model`
+    (8) and `card_selmerGroup₂_curve389Model_le_four`.
+  - The results: **`finrank_point_curve389a1`** (= 2), `card_selmerGroup₂_curve389Model_eq_four`, the
+    `HasUniqueDiv` instance and **`nonempty_addEquiv_point_curve389a1`**.
 - **2-descents for 389a1 and 5077a1** (stage 9(d)(i), `[script]`, `descent_389_5077.py`): the class `Cubic`
   for any monic integral cubic with `𝓞_K = ℤ[θ]`. It provides exact signs at the real places (rational brackets),
   prime ideals by Kummer–Dedekind (`primes_above`), the factorisation of `(u)` (`factor`: Hensel at simple roots,
@@ -398,11 +415,15 @@ scope (with the reason). No row stays blank.
 | Stage 9(c): `rank 37a1 = 1` and `E(ℚ) ≅ ℤ` in Lean | the algebraic half of the rank-1 rung. With `L′(E, 1) ≠ 0` (stage 11, CS-L37) it would be the rank statement of BSD for 37a1; Gross–Zagier and Kolyvagin give it in the literature (`[source, P]`) | later stage | 11; CS-L37 |
 | Stage 9(c): the bound is `2·#Sel₂ ≤ #A(∅, 2) = 2^{r+1}·#Cl[2]` once 2 leaves `S` by the norm, so `2^{rank+1} ≤ 2^{r+1}·#Cl[2]` with `r = 2` for a totally real cubic | 389a1 (field discriminant 1556, totally real): if `Cl` has odd order, `rank ≤ 2`, and with stage 8(a) (`rank ≥ 2`, `[Lean]`) **`rank 389a1 = 2` exactly**, with no cut at the real place. 5077a1 (field discriminant 20308, totally real; Eisenstein at 2, so the index is odd): `rank = 3` forces `#Cl[2] ≥ 2`, **so the class number of that field is even** (`[hand]`, both). The rank is read off the 2-rank of a class group | pursued: by script in 9(d)(i). `h(K₁₅₅₆) = 1` (Minkowski `8.77`), so rank 389a1 = 2. `h(K₂₀₃₀₈) = 2` exactly: at most 2 from 804 relations, and even because of the eight point classes. So `#Sel₂(5077a1) ≤ 8` and rank 5077a1 = 3. The Lean half needs the class number and unit rank of these two fields, which TauCeti does not have | 9(d)(i); 9(d)(ii) |
 | Stage 9(c): the archimedean cut uses only the smallest root `e` | at 37a1 one sign suffices because `#Sel₂` already meets the lower bound. In general the three real places cut `ker N` by the image of `U/U² → {±1}³`; at 37a1 that image is all of `{±1}³` (stage 9(a)), the narrow class number is 1 | pursued (9(a), asserted) | 9(a) |
-| Stage 9(d)(i): `h(K₁₅₅₆) = 1`, `h(K₂₀₃₀₈) = 2`; `rank 389a1 = 2`, `rank 5077a1 = 3`, `Ш[2] = 0` for both (`[script]`, with TauCeti's `selmerGroup₂_le_selmerGroupA` and the parity of 9(b) for `Sel₂ ≤ A(∅, 2) ∩ ker N`) | the algebraic halves of rungs 2 and 3, by the same three cuts as rung 1 less the real one. At rank `≥ 2` there is no Kolyvagin, and these ranks are known by descent, not from `L`. Buhler–Gross–Zagier (1985) prove that the order of vanishing at 5077a1 is 3 and test BSD numerically (`[memory]`, not checked here) | later stage: the Lean half (9(d)(ii)); the analytic side for rank `≥ 2` is CS-R2 | 9(d)(ii); 12 |
+| Stage 9(d)(i): `h(K₁₅₅₆) = 1`, `h(K₂₀₃₀₈) = 2`; `rank 389a1 = 2`, `rank 5077a1 = 3`, `Ш[2] = 0` for both (`[script]`, with TauCeti's `selmerGroup₂_le_selmerGroupA` and the parity of 9(b) for `Sel₂ ≤ A(∅, 2) ∩ ker N`) | the algebraic halves of rungs 2 and 3, by the same three cuts as rung 1 less the real one. At rank `≥ 2` there is no Kolyvagin, and these ranks are known by descent, not from `L`. Buhler–Gross–Zagier (1985) prove that the order of vanishing at 5077a1 is 3 and test BSD numerically (`[memory]`, not checked here) | pursued for 389a1: `rank = 2`, `E(ℚ) ≅ ℤ²`, `#Sel₂ = 4` in Lean (9(d)(ii)); 5077a1 in 9(d)(iii); the analytic side for rank `≥ 2` is CS-R2 | 9(d)(ii); 9(d)(iii); 12 |
 | Stage 9(d)(i): in both fields the units have sign image `±(+,+,+), ±(+,−,−)`, so `h⁺ = 2h` | the real cut fails at rungs 2 and 3. Every norm-one unit class already has the signs that `E(ℝ)` allows, so the real place removes nothing. At rung 1 it removes half. The real place sees the narrow class group, and the narrow class group is where the Selmer rank sits | pursued (asserted, G) | 9(d)(i) |
 | Stage 9(d)(i): `dim Sel₂ = 1 + rk₂ Cl⁺(K)` at 37a1, 389a1, 5077a1 (1, 2, 3; `Cl⁺ = 1, ℤ/2, (ℤ/2)²`) | for curves `y² + y = x³ + a₂x² + a₄x + a₆` with prime `Δ` and three real roots, the Selmer rank may be read off the narrow class group of the cubic field. Brumer–Kramer (1977) bound `dim Sel₂` by the 2-rank of the class group of this cubic field (`[source, S]`, from secondary accounts; the exact hypotheses are not checked) | later stage: test on more prime-discriminant curves by script, and find the exact statement, in stage 12 (CS-R2: the rank-2 wall sits in `Cl⁺[2]` here) | 12 |
-| Stage 9(d)(i): the class of `(0, 2)` on 5077a1 is `−2θ`, with `(−2θ) = (𝔭₂²𝔭₅)²` and `[𝔭₅]` of order 2 | the third independent point is invisible to the units. It enters only through the class group, so any Lean proof of rank 5077a1 `≤ 3` must name `𝔭₅`, show `𝔭₅² = (25 − 2θ − θ²)`, and bound `h ≤ 2` (13 primes up to Minkowski's `31.67`) | later stage: 9(d)(ii) attempts the Lean half for 389a1 first (class number 1) and records the 5077a1 class-group step as its stop or its next piece | 9(d)(ii) |
+| Stage 9(d)(i): the class of `(0, 2)` on 5077a1 is `−2θ`, with `(−2θ) = (𝔭₂²𝔭₅)²` and `[𝔭₅]` of order 2 | the third independent point is invisible to the units. It enters only through the class group, so any Lean proof of rank 5077a1 `≤ 3` must name `𝔭₅`, show `𝔭₅² = (25 − 2θ − θ²)`, and bound `h ≤ 2` (13 primes up to Minkowski's `31.67`) | later stage: 389a1 is done in Lean (9(d)(ii)). For 5077a1, Lean needs only `h ≤ 2`, which is the closure over 13 primes; that is 9(d)(iii) | 9(d)(iii) |
 | Stage 9(d)(i): all five generators have signs `(+, −, −)` | every integral generator used lies on the bounded component of `E(ℝ)` (`e₁ < x < e₂`). Their sums reach the other component | out of scope: a remark about these generators, with no use in the bound | — |
+| Stage 9(d)(ii): `rank 389a1 = 2` and `E(ℚ) ≅ ℤ²` in Lean (`finrank_point_curve389a1`, `nonempty_addEquiv_point_curve389a1`) | the algebraic half of rung 2, in Lean. Rungs 1 and 2 are now exact in Lean. Rung 0 (rank 0 for 11a1) is still open in Lean (CS-R1). That `(0, 0)` and `(−1, 1)` generate `E(ℚ)`, and not a subgroup of odd index, is saturation (stage 2, `[script]`), not Lean | later stage: saturation in Lean would need canonical heights (TauCeti's `CanonicalHeight/`), recorded for stage 12; the analytic side is CS-R2 | 12; CS-R2 |
+| Stage 9(d)(ii): `nonempty_quotient_ringEquiv_zmod` and `isPrimePow_absNorm` | a Minkowski check in Lean becomes a finite residue computation. A prime of norm `p` is read off a root of the cubic in `ZMod p` by `decide`, and a composite norm that is not a prime power is ruled out by `decide`. The same pattern serves every field on the ladder whose bound is small | pursued: the template for 9(d)(iii) (bound 31, 13 primes) | 9(d)(iii) |
+| Stage 9(d)(ii): at rank 2 the Lean proof needs **one** cut, the norm class of `−1` | the bound `#Sel₂ ≤ #A(∅, 2)/2 = 4` is the whole argument once `h = 1`, with no real place and no place at 2. At rank 1 (37a1) the real place was needed, and at rank 3 the class group is | pursued (the shape of `card_selmerGroup₂_curve389Model_le_four`) | 9(d)(ii) |
+| Stage 9(d)(ii): for 5077a1 only `h(K₂₀₃₀₈) ≤ 2` is needed in Lean | TauCeti's `card_selmerGroupA` counts `#ker(x ↦ x²)` on `Cl`, which is at most `#Cl`. The evenness of `h` (from the points) is not needed for the bound, only for knowing that `h = 2` | pursued: the target of 9(d)(iii) | 9(d)(iii) |
 
 ## Stage 0(a): library scan (26 Nov 2026)
 
@@ -1794,3 +1815,86 @@ This is an analogy only.
   cubic fields is `5/4` (`[memory]`, not checked here), and it is the narrow 2-rank that carries the rank here.
   The question for stage 12 is whether the rank-2 wall, an analytic or cycle-theoretic proof, has anything to say
   about `Cl⁺[2]`.
+
+## Stage 9(d)(ii) (R3, Lean): the rank of 389a1 is 2, and `E(ℚ) ≅ ℤ²` (27 Nov 2026)
+
+`tau-track/TauTrack/S51/Cubic1556.lean` and `tau-track/TauTrack/S51/Rank389Exact.lean`, `[Lean]`. Standard axioms only
+(`propext`, `Classical.choice`, `Quot.sound`), and `lake build` passes. Named inputs: none. Outline:
+`docs/PROOF-OUTLINES.md`, "S51 stage 9(d)(ii)". Numbers: `descent_389_5077.py` (9(d)(i)); no new script.
+
+**Search first.** TauCeti (pin `522d48f`; upstream `main` `557dcf0`) has no field of discriminant 1556 and no exact
+rank for 389a1 (9(d)(i)). The template for the field is `Cubic148`: the index formula bounds `d_K`, Minkowski's bound
+follows, and the primes below it are checked. From TauCeti:
+- `PowerBasis.norm_algebraMap_sub_gen`, which gives `N(r − θ) = g(r)`. Its module was built locally at the same
+  pin; the pin is unchanged.
+- `IntegralPrimitiveElement`, `selmerGroup₂_le_selmerGroupA` (with its `a₂` hypothesis) and the rest of the
+  9(c) list.
+
+From Mathlib:
+- `isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime` and `ZMod.ringEquivOfPrime`;
+- `FiniteField.isPrimePow_card`, the decidable `IsPrimePow`, and `Ideal.absNorm_mem`.
+
+`Ideal.absNorm_eq_pow_inertiaDeg'_of_liesOver` was found but not needed.
+
+**Objects.**
+- `K`, any number field with an integer `θ` of minimal polynomial `g = X³ + 2X² − 8X + 2` that generates it.
+  In the descent, `K = ℚ[T]⧸(f)` for `f = X³ + X² − 2X + 1/4`, with `θ = 2T` (`exists_generator_curve389Model`).
+- `𝓞 K ⧸ P` for a prime `P`, the residue field, and `ZMod p`.
+- `W = curve389Model : y² = x³ + x² − 2x + 1/4`, with `C • E = W` for `C = (1, 0, 0, −1/2)` and `E = 389a1`.
+- `A(∅, 2) ⊆ M = A^×/A^{×2}` and `Sel₂ ⊆ M`, as in 9(c).
+
+**Morphisms.**
+- `𝓞 K ⧸ P ≃+* ZMod p` when `absNorm P = p` is prime (`nonempty_quotient_ringEquiv_zmod`). It sends `θ` to a root
+  of `g` modulo `p` (`residue_eq`).
+- `N : A(∅, 2) → ℚ^×/ℚ^{×2}`, the norm class (`normM.domRestrict`). `Sel₂` lies in its kernel.
+- `μ : E(ℚ)/2E(ℚ) ↪ Sel₂` (TauCeti), and `Point.addEquivVariableChange : W(ℚ) ≃+ E(ℚ)`.
+
+**Result** `[Lean]`.
+1. `Cubic1556.isPrincipalIdealRing`, `classNumber_eq_one`: **`h(K) = 1`.** Minkowski's bound is
+   `(2/9)√d_K ≤ (2/9)√1556 < 9`. A prime `P` of norm `N ≤ 8` contains `N` (`absNorm_mem`), and `N` is a prime power
+   (`isPrimePow_absNorm`).
+   - `N = 2, 4, 8`: `2 ∈ P`, so `P = (θ)`.
+   - `N = 3`: `P = (1 − θ)`.
+   - `N = 5, 7`: impossible.
+   - `N = 6`: not a prime power.
+2. `Cubic1556.units_rank_eq_two`: **unit rank 2** (`d_K > 0`, so the three places are real).
+3. `selmerGroup₂_curve389Model_le_selmerGroupA_empty`: **`Sel₂ ≤ A(∅, 2)`.** TauCeti gives `Sel₂ ≤ A({2}, 2)`:
+   `a₂ = 1`, `a₄ = −2` and `a₆ = 1/4` are integral away from 2, and 389 is squarefree. At `(θ)`, the parity of 9(b)
+   applies, using `Cubic1556.eq_span_generator_of_two_mem` and `odd_norm_of_notMem_span_generator`.
+4. `card_selmerGroupA_empty_curve389Model`: **`#A(∅, 2) = 2^{2+1}·1 = 8`.**
+5. `card_selmerGroup₂_curve389Model_le_four`: **`#Sel₂ ≤ 4`**, since the norm class of `−1` is `[−1] ≠ 1`.
+6. `finrank_point_curve389a1`: **the rank of 389a1 is 2** (`2^{rank} ≤ 4`, `E[2] = 0`, and stage 8(a)).
+7. `card_selmerGroup₂_curve389Model_eq_four`: **`#Sel₂ = 4`**.
+8. `nonempty_addEquiv_point_curve389a1`: **`E(ℚ) ≅ ℤ²`** (torsion-free, stage 8(a)).
+
+**What is not proved here.**
+- That `(0, 0)` and `(−1, 1)` generate `E(ℚ)`. That is saturation, from heights (stage 2, `[script]`).
+- `Ш(389a1)[2] = 0` as a statement about TauCeti's `Ш`. It follows from 7 by the sequence of 9(e).
+- 5077a1 in Lean, which is 9(d)(iii).
+- The analytic side, which is CS-R2.
+
+**Worked example: the primes below Minkowski's bound `8.766`.** `g(z) = z³ + 2z² − 8z + 2`.
+
+| norm | primes of `𝓞 K` | why |
+|---|---|---|
+| 2 | `(θ)` | `N(θ) = −2`; `θ³ = 2(−θ² + 4θ − 1)`, so every prime containing 2 contains `θ` |
+| 3 | `(1 − θ)` | `g(0, 1, 2) ≡ 2, 0, 2 (mod 3)`; `N(1 − θ) = g(1) = −3` |
+| 4, 8 | none | the only prime above 2 is `(θ)`, of norm 2 |
+| 5 | none | `g(0, …, 4) ≡ 2, 2, 2, 3, 1 (mod 5)` |
+| 6 | none | not a prime power |
+| 7 | none | `g(0, …, 6) ≡ 2, 4, 2, 2, 3, 4, 4 (mod 7)` |
+
+The descent count: `#A(∅, 2) = 8`. The norm halves it to 4, and the two points `(0, 0)` and `(−1, 1)`, with their
+sum, fill all of it: the four unit classes `1`, `1 − 4θ + θ²`, `1 − 4θ − θ²` and `−3 + 10θ + 4θ²` of 9(d)(i).
+
+**Physical analogy.** A crystal checked for defects up to a length scale. Minkowski's bound says that any defect,
+here a non-principal ideal class, would already show up in a prime of norm below 9. Five residue computations,
+one for each `N`, find none, so the lattice `𝓞 K` is defect-free. This is an analogy only.
+
+**Ladder line.**
+- **Rung.** Rung 2 of the point ladder is closed on the algebraic side in Lean: rank exactly 2 and `E(ℚ) ≅ ℤ²`.
+- **Twin.** The twin is `ρ(E_i × E_i) = 4` (S43's four curves). There an upper bound meets explicit classes, as
+  here `#Sel₂ ≤ 4` meets four point classes.
+- **The eta quotient.** Absent.
+- **Landscape.** Rank 2 costs one cut once the class number is 1. The narrow class group (`ℤ/2` here,
+  9(d)(i)) is invisible to the Lean proof: it is the reason no real cut exists, not a step of the bound.
