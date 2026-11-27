@@ -92,11 +92,14 @@ and no statement linking them has been found. The conjecture of the plan, §3(g)
   problems `[Γ₀(N)]`, `[Γ₁(N)]`, no Jacobian; `EisensteinIdeal/` has Mazur's index and, on `main` only, Eisenstein ideals
   of Hecke algebras). So "`T_p` multiplies the cusp class by `1 + p`" cannot be stated as such. Its substitute is Manin's relation above, which is in Lean.
   What would be needed for the statement itself: the Jacobian or `Pic⁰` of `X₀(11)`, and Hecke correspondences.
-- **The valence formula. Not a wall** (corrected in the audit below). It is in TauCeti at our pin:
-  `TauCeti.ModularForm.valence_formula`, `valence_formula_weighted` (`LevelOne/ValenceFormula.lean`, by the contour
-  around the fundamental domain), and at general level `Norm/Valence.lean`. I wrote "Not in Mathlib or TauCeti",
-  without listing `NumberTheory/ModularForms/LevelOne/`. Next: state the bulk/boundary law of `s54_bulk_boundary.py`
-  on the line `E₄³ − λE₆²` with it.
+- **The valence formula: done** `[Lean]` (27 Nov 2026), `S55/ValenceLine.lean`, standard axioms. I first wrote "Not
+  in Mathlib or TauCeti"; it is TauCeti's `valence_formula_weighted` (`LevelOne/ValenceFormula.lean`). On the line
+  `f_λ = E₄³ − λE₆²` (`lineForm`), with `q`-expansion `(1 − λ) + (720 + 1008λ)q + …`:
+  - `bulk_add_boundary_lineForm`: **(zeros in the bulk, weighted by `1/e_P`) + (order at the cusp) = 1** for every `λ`;
+  - `bulk_lineForm_of_ne_one`: for `λ ≠ 1` the order at the cusp is 0 and the bulk carries all of it;
+  - `bulk_lineForm_one`: at `λ = 1` (`f_1 = 1728Δ`) the order at the cusp is 1 and the bulk is empty;
+  - `smul_lineForm_E_twelve`: `441·f_{−250/441} = 691·E₁₂`.
+  This is the statement `s54_bulk_boundary.py` checked by a numerical contour integral.
 - **How torsion moves when the bulk is changed** (the owner, 27 Nov). No sheet yet: the family `E₄³ − λE₆²` is
   Hecke-stable only at its two eigenforms. To be put to the owner: which change (level, twist, or a zero) is meant.
 
@@ -104,7 +107,8 @@ and no statement linking them has been found. The conjecture of the plan, §3(g)
 
 Steps 1–5 are in Lean (5: the congruence; its comparison with S48 is open). Steps 6 and 7 were already in the corpus,
 and the one missing piece of 7 (`E₁₂` on the `λ`-line) is now in Lean. Step 8: Hecke on cusp divisors is unbuilt
-(no library has a Jacobian of a modular curve; per the owner's rule of 27 Nov it is to be built, not called a wall), the valence formula is in TauCeti and is a step to take, and the owner's question (h) waits on him.
+(no library has a Jacobian of a modular curve; per the owner's rule of 27 Nov it is to be built, not called a
+wall), the valence formula is applied on the `λ`-line in Lean, and the owner's question (h) waits on him.
 Nothing in S55 is conditional on a named input.
 
 ## Audit of my absence claims (27 Nov 2026, on the owner's instruction)

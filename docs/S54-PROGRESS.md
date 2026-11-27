@@ -549,7 +549,8 @@ The valence formula is in TauCeti at our pin: `TauCeti.ModularForm.valence_formu
 `LevelOne/FundamentalDomainBoundary/`), and at every finite-index level through the norm map
 (`NumberTheory/ModularForms/Norm/Valence.lean`). I wrote here that it was not in Mathlib or TauCeti under that name.
 That was wrong: the file is named for it, and I had not listed the directory. Corrected in the audit of 27 Nov 2026 (`docs/S55-PROGRESS.md`, "Audit").
-The law (zeros in the bulk) + (order at the cusp) = `k/12` can therefore be stated on our forms in Lean.
+The law (zeros in the bulk) + (order at the cusp) = `k/12` is now proved on the line in Lean:
+`S55/ValenceLine.lean` (`bulk_add_boundary_lineForm`, `bulk_lineForm_of_ne_one`, `bulk_lineForm_one`).
 
 ### The two contour integrals, and where each already sits in the corpus
 
