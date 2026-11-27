@@ -303,3 +303,50 @@ primes both are `π² + π̄²`).
 This is Tate's conjecture for `E_i × E_i` in its local form, with the eta power as the witness that nothing else
 in `H²` has eigenvalue `±p`: the order of the pole of `L(H², s)` at `s = 2` is 3 over `ℚ` and 4 over `ℚ(i)` exactly
 because the remaining factor is the `L`-function of a cusp form.
+
+## `τ` modulo 2 (27 Nov 2026)
+
+`[Lean]` `S54/TauModTwo.lean`, standard axioms. Modulo 2, `P(x)² = P(x²)`, so `P(q)²⁴`, `P(q⁴)²P(q⁸)²` and `P(q⁴)⁶`
+are all `P(q⁸)³`. Hence **`τ(n) ≡ c_n(η(4z)²η(8z)²) ≡ c_n(η(4z)⁶) (mod 2)` for every `n`**
+(`ramanujanTau_modEq_eta32`, `ramanujanTau_modEq_eta16`). The common reduction is `q·P(q⁸)³ = Σ q^{(2m+1)²}`
+(Jacobi): `Δ`, the curve `E_i` and the transcendental part of `E_i × E_i` are one theta series modulo 2. It is the
+case `p = 2` that S52's `Δ ≡ η(z)ᵃη(pz)ᵃ (mod p)` pattern did not see: at `p = 2` the reduction of `Δ` is also the
+reduction of the CM forms of level 32 and 16.
+
+## CS-C4-27: the closing edge at level 27 (a wall for the present machinery)
+
+**Target.** `c_p(η(3z)²η(9z)²) = a_p(y² + y = x³)` at every prime. By `gauss27` and `gauss27_unique` this is:
+`c(p) ≡ 2 (mod 3)` and `4p = c(p)² + 27d²` for `p ≡ 1 (mod 3)`, and `c(p) = 0` for `p ≡ 2 (mod 3)`.
+
+**Why the level-32 route stops.** At 32 the eta quotient factors as (Gauss's theta) × (Jacobi's), two one-variable
+series, each a specialisation of the triple product. At 27, `η(3z)²η(9z)² = b(q³)·c(q³)/3` with the Borweins' cubic
+theta functions `b = η(z)³/η(3z)`, `c = 3η(3z)³/η(z)`, and no eta quotient `η(z)^a η(3z)^b` of weight `1/2` is
+holomorphic at both cusps. The theta side lives on the hexagonal lattice with a linear weight:
+`Σ_{α ≡ 1 (mod 3)} α·q^{N(α)}`.
+
+**What would be needed** (one of):
+1. The triple product at a general `z` as an identity of series (`TripleFinite.lean` has it at every finite level
+   for every `z`; the limit was taken only at `z = −1` and at the root), then the quintuple product, then an
+   identity between `η(3z)²η(9z)²` and products of one-variable thetas with characters modulo 3 and 12, by
+   splitting the hexagonal sum along `m² + mn + n² = (3s² + d²)/4`. `[hand]`, not checked.
+2. Hecke's theta series with the harmonic polynomial `α ↦ α` as a modular form on all of `ℍ` (TauCeti has it on the
+   imaginary axis), and the line `S₂(Γ₀(27))` (stage 2(b)).
+
+Neither is in the present machinery. The curve side at 27 is complete, so the statement is fixed and checkable by
+script (stage 0(a): 429 primes).
+
+## Where S54 stands (27 Nov 2026, end of the day)
+
+| piece | status |
+|---|---|
+| K1 Kronecker's limit formula at `s = 1` | done `[Lean]` |
+| R1, R2 (mod 12) Rademacher's `Φ` | done `[Lean]`; `Ψ` class function `[script]` |
+| C3 at 27: `a_p` by cubic Jacobi sums, Gauss's form | done `[Lean]` |
+| C3 at 32: `a_p` by quartic Jacobi sums, Gauss's form | done `[Lean]` |
+| C2(a), C4 at 32: `η(4z)²η(8z)²` cusp form, `a_p = c_p` at every prime | done `[Lean]` (`modularity_curve32`) |
+| C6: Frobenius on `H²(E_i × E_i)`, with `η(4z)⁶` | done `[Lean]` (`trace_H2_eq_eta`) |
+| `τ` modulo 2 against both forms | done `[Lean]` |
+| C4 at 27 | wall: CS-C4-27 |
+| C1, C2(b), C2(c), C2(a) at 27 | not started (small) |
+| T1, T2 (three tori at `−23`), K2, K3, R3 | not started |
+| package (S54-PACKAGE, DICTIONARY §14, ROADMAP row) | not written |

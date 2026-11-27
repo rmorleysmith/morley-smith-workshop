@@ -181,3 +181,22 @@ pole at the edge, is the cycle ladder's twin of the order of zero at the centre 
 - **S51's candidates for the next batch** (Hodge side; the owner decides): `IsPolarisedBy H (seedP Z)` for the
   Weil-type form of `X × X̂`; a rename of one of S48's two `weilRe`, so that `hseed` follows from `weil_mem` in Lean;
   CS5; Schoen's surfaces (CS1, the target `Jfam 2 2 Q`).
+
+## 8. The base case seen by Frobenius, and an eta power for the transcendental part (S54, 27 November 2026)
+
+Account: `docs/S54-PROGRESS.md`. Not a package yet: S54 is still running.
+
+- **`[Lean]` `trace_H2_eq_eta`** (`S54/Hodge16.lean`): for `E_i : y² = x³ − x` and every odd prime `p`,
+  `2p + a_p² = 3p + χ₋₄(p)·p + c_p(η(4z)⁶)`. The left side is the trace of Frobenius on `H²(E_i × E_i)` (Künneth,
+  `[hand]`). On the right, `3p` is the three Hodge classes over `ℚ` (`E × 0`, `0 × E`, `Δ`), `χ₋₄(p)·p` is the fourth
+  (`Γ_i`, over `ℚ(i)`), and the rest is the `p`-th coefficient of the eta power `η(4z)⁶`.
+- **What it says about the base case** ("four curves give everything", S43): the four Hodge classes of
+  `E_i × E_i` are exactly the part of `H²` on which Frobenius has eigenvalue `±p`. The transcendental lattice, of
+  rank 2 and type `(2, 0) + (0, 2)`, is a cusp form of weight 3: `η(4z)⁶`. Tate's conjecture for this surface,
+  prime by prime, with the eta power as the reason nothing else is algebraic.
+- **`[Lean]` `modularity_curve32`** (`S54/Eta32Form.lean`): the curve itself is the eta quotient `η(4z)²η(8z)²`, at
+  every prime, with no input. Both statements come from one new tool, Jacobi's triple product
+  (`S54/TripleFinite.lean`), which neither library had.
+- **What did not move.** The same at level 27 (`E_ρ`, `y² + y = x³`): the curve side is done (`gauss27`), the eta
+  side needs two-variable theta identities (CS-C4-27 in `docs/S54-PROGRESS.md`). No cycle class map; the Künneth
+  step is `[hand]`.
