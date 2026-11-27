@@ -56,7 +56,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 |---|---|---|---|
 | 1 | CS-R1, the bottom rung: rank 0 on the level-11 curves | **done** (27 Nov 2026): for 11a3 the descent image is trivial, rank 0, `#E(ℚ) = 5`; for 11a1 rank 0 by the 5-isogeny (1(b)); BSD for 11a1 from three inputs. `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` (1(c)); the parity route replaces the real cut on 37a1 (1(d)). Step 1 complete | `TauTrack/S52/Cubic44.lean`, `ParityObstruction.lean`, `Rank11.lean`, `Isogeny11.lean`, `BSD11Three.lean`, `Selmer11.lean`, `CubicCoords.lean`, `Parity37.lean` |
 | 2 | Stage 7's modular symbols in Lean. At 11 the value `1/5` is S36's (`Manin/Level11*.lean`); the target is levels 37 and 389: `T₂` on Manin symbols, then `∫₀^{i∞} f = 0` for the rank-2 form from a certificate | **in progress**: 2(a) done (the Hecke relation on every path; symbols as functions of the bottom row); 2(b) done (`T₂` on symbols, `hecke_two_rowSym`); 2(c) done (the certificate theorem; at level 37, `∫₀^{i∞} f = 0` for `a₂ = −2`); 2(d) done (**level 389: `∫₀^{i∞} f = 0` for `a₂ = −2`**); 2(e) done (**under `Modularity389`, order of vanishing at least 2, and `rank ≤ order` for 389a1**). Step 2 complete | `TauTrack/S52/ManinHecke.lean`, `ManinT2.lean`, `ManinSystem.lean`, `Level37.lean`, `Level389.lean`, `Analytic389.lean` |
-| 3 | CS-L37: the level-37 newform (planned from eta quotients at level `37m`; done instead from theta series of quaternion lattices at level 37) | **in progress**: 3(a) done (four lattices of level 37 in Lean, their theta series as modular forms on `Γ₀(37)`, `form37a = (θ_C − θ_D)/2` with constant term 0; by script its expansion is that of 37a1 and `T₂ = −2`). 3(b) done (the shells `Q ≤ 24` of the four lattices counted in Lean; **the coefficients of `form37a` up to `q¹²` are those of 37a1**, `qExpansion_form37a_coeff_eq`). Next 3(c): the cusp 0 | `S52/Theta37.lean`, `S52/Shells37.lean`; `genus37.py`; sheet CS-L37 |
+| 3 | CS-L37: the level-37 newform (planned from eta quotients at level `37m`; done instead from theta series of quaternion lattices at level 37) | **in progress**: 3(a) done (four lattices of level 37 in Lean, their theta series as modular forms on `Γ₀(37)`, `form37a = (θ_C − θ_D)/2` with constant term 0; by script its expansion is that of 37a1 and `T₂ = −2`). 3(b) done (the shells `Q ≤ 24` of the four lattices counted in Lean; **the coefficients of `form37a` up to `q¹²` are those of 37a1**, `qExpansion_form37a_coeff_eq`). 3(c) done (**`cusp37a`: the form is a cusp form**, the cusp 0 by theta inversion and equal covolumes). Next 3(d): `T₂ = −2` by the Sturm bound | `S52/Theta37.lean`, `S52/Shells37.lean`, `S52/Cusp37.lean`; `genus37.py`; sheet CS-L37 |
 | 4 | Codimension 2 on `E⁴` in Lean | not started | — |
 | 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | not started | — |
 | 6 | Stage 13's Lefschetz step in Lean | not started | — |
@@ -940,6 +940,85 @@ Mathlib: `LinearMap.BilinForm.apply_mul_apply_le_of_forall_zero_le` (Cauchy–Sc
 | Step 3(b): the box lemma is general | shells of the level-389 lattices by the same lemmas (`Gram37` with 389) | not attempted; see step 3(a)'s row on 389 | — |
 | Step 3(b): the script's shell counts | the script (3(a)) and the kernel agree on all 52 counts | checked: the lists in `Shells37.lean` are the script's output | `genus37.py` |
 
+## Step 3(c): the form is a cusp form (27 Nov 2026)
+
+`tau-track/TauTrack/S52/Cusp37.lean`: `[Lean]`, standard axioms, no `sorry`; `lake build` passes (24667 jobs). No
+named input, no script. Outline: `docs/PROOF-OUTLINES.md`, "S52 step 3(c)".
+
+**Where we came from, where we are going.** Step 2(c)'s theorem is about a `CuspForm`: the integral from 0 to
+`i∞` only converges when the form vanishes at both ends. Steps 3(a) and 3(b) gave `form37a` as a modular form with
+constant term 0 at `∞`. This step proves it vanishes at the other cusp, 0, and bundles it as
+`cusp37a : CuspForm (Γ₀(37)) 2`. What carries the proof is the oldest tool of the corpus, Poisson summation: at the
+cusp 0 a theta series turns into the theta series of the dual lattice. Next: the eigen-equation `T₂ = −2` (3(d)).
+
+**Objects and morphisms.**
+- A **cusp** of `Γ₀(37)`: a point of `ℚ ∪ {∞}` up to the action of the group. There are two, `∞` and `0`. A form
+  **vanishes at the cusp `γ·∞`** when `f|γ` tends to 0 as `Im τ → ∞` (Mathlib's `OnePoint.IsZeroAt`); a **cusp
+  form** vanishes at every cusp.
+- `S : τ ↦ −1/τ`, which exchanges `∞` and `0`; `U_j : τ ↦ τ + j`.
+- The **dual lattice** `L^∨`: the vectors whose pairing with every vector of `L` is an integer. The **covolume**
+  of `L` is `√det G`, here `√(37²) = 37`.
+- **Inversion** (Jacobi; Poisson summation): `θ_L(−1/τ) = (covol L)⁻¹·(−i)^k·τ^k·θ_{L^∨}(τ)` in rank `2k`
+  (TauCeti's `ZLattice.thetaSeries_S_smul`).
+
+**Result** `[Lean]`.
+- `Gram37.thetaForm_S_smul`: **`θ_L(−1/τ) = −(1/37)·τ²·θ_{L^∨}(τ)`** for each lattice of the genus.
+- `Gram37.tendsto_thetaForm`, `Gram37.tendsto_dualTheta`: `θ_L → 1` and `θ_{L^∨} → 1` at `i∞`.
+- `Gram37.isZeroAtImInfty_halfDiff`, `Gram37.isZeroAtImInfty_halfDiff_slash_S`: the half-difference vanishes at
+  `∞` and at `0`.
+- `exists_row`, `rowMat_eq`: every `γ ∈ SL₂(ℤ)` outside `Γ₀(37)` is `δ·S·U_j` with `δ ∈ Γ₀(37)`.
+- `Gram37.isZeroAtImInfty_halfDiff_slash`: the half-difference vanishes at `γ·∞` for every `γ ∈ SL₂(ℤ)`.
+- `Gram37.halfDiffCusp`, and **`cusp37a`, `cusp37b : CuspForm (Γ₀(37)) 2`**, with the same values as `form37a`,
+  `form37b` (`coe_cusp37a`) and the coefficients of step 3(b) (`qExpansion_cusp37a_coeff_eq`).
+
+**Worked example: the two constant terms.** At `∞` each theta series begins with 1 (the zero vector), so
+`(θ_C − θ_D)/2` begins with `(1 − 1)/2 = 0`. At `0`, inversion gives `θ_L|S = −(1/37)·θ_{L^∨}`, and `θ_{L^∨}` also
+begins with 1, so the constant term of each `θ_L|S` is `−1/37` and the half-difference begins with
+`(−1/37 + 1/37)/2 = 0`. The two lattices cancel because they have the same covolume, 37; that is what belonging to
+one genus buys. For the cosets: `γ = (1 0; 5 1)` has bottom row `(5, 1)`; `5·15 = 75 ≡ 1 (mod 37)`, so `j = 15`,
+and `γ·(S·U₁₅)⁻¹` has lower-left entry `5·15 − 1 = 74 = 2·37`. The cosets of `Γ₀(37)` are the identity and the 37
+classes `S·U_j`: `1 + 37 = 38`, the index; the cusp `∞` has width 1 and the cusp `0` has width 37.
+
+**The picture.** The quotient of the upper half-plane by `Γ₀(37)` is a surface with two punctures. Near the
+puncture `∞` the form is a power series in `q`; near the puncture `0`, after the flip `S`, it is a power series
+again. A cusp form has no constant term at either puncture, which is the condition for `f(τ)dτ` to be a
+differential without poles on the closed surface. The surface `X₀(37)` has genus 2 `[memory]`, so two independent
+such differentials: `cusp37a` and `cusp37b`. In the lattice picture, going to the puncture `0` replaces the
+lattice by its dual, as a diffraction pattern replaces a crystal by its reciprocal lattice; the first term at that
+end is one over the volume of a cell.
+
+**Analogy** (analogy only). The reciprocal lattice of crystallography: the Fourier transform of a sum of delta
+functions on `L` is a sum of delta functions on `L^∨` divided by the cell volume. Poisson summation is that
+sentence, and inversion of theta series is Poisson summation applied to a Gaussian.
+
+**What is not proved.** `T₂ cusp37a = −2·cusp37a` (3(d)), and so the vanishing of the integral (3(e)). That
+`cusp37a` and `cusp37b` span the cusp forms needs the dimension 2, which is not in Lean.
+
+**Search record.** TauCeti: `ZLattice.thetaSeries_S_smul` (`ThetaSeries/Inversion.lean`),
+`ZLattice.tendsto_thetaSeries_atImInfty` (`ThetaSeries/Cusp.lean`, which also proves that a single theta series is
+never a cusp form), `IsIntegral.covolume_eq_sqrt_card_discriminantGroup`, `natCard_discriminantGroup_realModel`;
+`etaQuotientCuspForm` is the model for building a `CuspForm` through `OnePoint.isZeroAt_iff_forall_SL2Z`. Mathlib:
+`IsZeroAtImInfty.slash` (upper-triangular matrices keep vanishing at `i∞`). No statement that a difference of
+theta series of one genus is a cusp form was found. From S52 step 2(a): `rowMat`.
+
+**Ladder line.**
+- **Rung.** Rung 1: the candidate of 3(a) is a cusp form, so `∫₀^{i∞}` and the `L`-function of it are defined.
+- **Twin.** On the cycle ladder a class had to be of type `(k, k)` to count; here the form has to vanish at both
+  punctures. Each is the condition that the object lives on the closed variety.
+- **The eta quotient.** At 11 cuspidality came from the orders of `η` at the cusps (Ligozat). Here it comes from
+  two lattices having the same volume.
+- **Landscape.** The proof is for any two lattices of the genus: every half-difference of the four theta series
+  is a cusp form.
+
+**Ledger rows** (S52, step 3(c)).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| Step 3(c): `cusp37a : CuspForm (Γ₀(37)) 2` with `a₁ = 1`, `a₂ = −2` | step 2(c) applies once `T₂ cusp37a = −2·cusp37a` is proved | open, 3(d) | CS-L37 |
+| Step 3(c): the proof uses only equal covolumes | a difference of theta series of two even lattices of rank 4 with the same level and determinant is a cusp form when both have trivial character; lattices of different determinant do not cancel at 0 | recorded; stated in Lean for the genus at 37 only | — |
+| Step 3(c): `cusp37a`, `cusp37b` have `a₂ = −2`, `0` | they are linearly independent, so `dim S₂(Γ₀(37)) ≥ 2`; equality is the genus of `X₀(37)` `[memory]` | recorded; the upper bound is not in Lean | CS-L37 |
+| Step 3(c): the cosets `1`, `S·U_j` | the same decomposition gives the 38 Manin symbols of step 2(b): the symbol of `(0 : 1)` and the 37 symbols of `(1 : j)` | recorded; it is `exists_bottom` of step 2(c) seen from the cusps | — |
+
 ### CS-L37: the form of level 37 in Lean (sheet written after step 3(a), 27 Nov 2026)
 
 **Target.** A cusp form `f` of weight 2 on `Γ₀(37)` in Lean with `a₁ = 1` and `T₂ f = −2f`, built from our
@@ -959,7 +1038,7 @@ taken: the theta route stays at level 37 and every lattice is checked by a short
   a bijection of the shell with the integer vectors in a box with `xᵀGx = 2m` (the box from the squares: for `C`,
   `|d| ≤ √(8m/37)`, and so on), then a count by `decide +kernel`. For `m ≤ 12` the boxes hold about a thousand
   points. TauCeti's `StoredGenusCertificate` has to certify the same kind of statement; read how it does it first.
-- **3(c) Cuspidality.** `CuspForm` asks for vanishing at every cusp. `Γ₀(37)` has two, `∞` and 0. At `∞`: `a₀ = 0`
+- **3(c) Cuspidality. Done** (step 3(c), `Cusp37.lean`: `cusp37a`). As planned: `CuspForm` asks for vanishing at every cusp. `Γ₀(37)` has two, `∞` and 0. At `∞`: `a₀ = 0`
   (done). At 0: `θ_L|S` is `θ` of the dual lattice over `√det L` (TauCeti's `thetaSeries_slash_S`,
   `ThetaSeries/Inversion.lean`), with constant term `1/37` for each of the four; the difference vanishes. Every
   other `γ ∈ SL₂(ℤ)` is `δ·S·Tʲ` with `δ ∈ Γ₀(37)` (the bottom-row argument of step 2(a), `sym_eq_of_bottom_row`).
@@ -1055,7 +1134,7 @@ which newforms theta series reach.
 | 5d′ | Step 2(e): for a newform of level 389 with the coefficients of 389a1 (a modularity input, as `Modularity37`), the analytic order at `s = 1` is at least 2: `L(f, 1) = 0` from 2(d), and the order is even (S51 stage 11, `a₃₈₉ = +1`) | 2(e) | done |
 | 5e | Step 3(a): four quaternary lattices of level 37 and their theta series on `Γ₀(37)`; `form37a = (θ_C − θ_D)/2` | 3(a) | done |
 | 5f | Step 3(b): the shell counts `r_C(2m)`, `r_D(2m)` in Lean for `m ≤ 12`, hence `a₁, …, a₁₂` of `form37a` | 3(b) | done (and the same for `A`, `B`, `form37b`) |
-| 5g | Step 3(c): `form37a` is a cusp form (the cusp 0 by theta inversion) | 3(c) | next |
-| 5h | Step 3(d), 3(e): `T₂ form37a = −2 form37a` by the Sturm bound; then `∫₀^{i∞} form37a = 0` from step 2(c), no input | 3(d), 3(e) | not started |
+| 5g | Step 3(c): `form37a` is a cusp form (the cusp 0 by theta inversion) | 3(c) | done (`cusp37a`, `cusp37b`) |
+| 5h | Step 3(d), 3(e): `T₂ form37a = −2 form37a` by the Sturm bound; then `∫₀^{i∞} form37a = 0` from step 2(c), no input | 3(d), 3(e) | next |
 | 5i | Steps 4–7 of the table above | 4–7 | not started |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |

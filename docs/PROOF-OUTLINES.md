@@ -5249,3 +5249,18 @@ for 5.
 6. **Evaluation.** `shellCount G … (2m)` for `m < 13` against the list, by `decide +kernel`, for each lattice.
 7. **Coefficients.** `a_m = (r_C(2m) − r_D(2m))/2` (step 3(a)) with the two lists, case by case.
 
+### S52 step 3(c). `form37a` is a cusp form (`tau-track/TauTrack/S52/Cusp37.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input.
+1. **At `∞`.** Each theta series tends to 1 at `i∞` (TauCeti), so `(θ_c − θ_d)/2` tends to 0.
+2. **Covolume.** For the real model of a lattice of the genus, the covolume is the square root of the order of the
+   discriminant group, `√1369 = 37`.
+3. **Inversion.** TauCeti's `thetaSeries_S_smul` with `k = 2`: `θ_L(−1/τ) = 37⁻¹·(−i)²·τ²·θ_{L^∨}(τ)`.
+4. **At `0`.** `(f|S)(τ) = f(−1/τ)·τ⁻² = −(1/74)(θ_{c^∨}(τ) − θ_{d^∨}(τ))`, and each dual theta series tends to 1.
+5. **Cosets.** If `37 ∤ c` for the bottom row `(c, d)` of `γ`, take `j ≡ d/c (mod 37)`; then
+   `γ·(S·U_j)⁻¹` has lower-left entry `c·j − d ≡ 0`, so it lies in `Γ₀(37)`.
+6. **Every cusp.** For `γ ∈ Γ₀(37)`: `f|γ = f`, use 1. Otherwise `f|γ = ((f|δ)|S)|U_j = (f|S)|U_j`; use 4 and that
+   slashing by an upper-triangular matrix keeps vanishing at `i∞` (Mathlib).
+7. **Bundle.** Mathlib's criterion: vanishing at a cusp of `SL₂(ℤ)` is vanishing of `f|γ` at `i∞` for every `γ`
+   sending `∞` to it; every cusp of `Γ₀(37)` is a cusp of `SL₂(ℤ)`.
+
