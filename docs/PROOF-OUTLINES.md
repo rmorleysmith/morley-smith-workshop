@@ -5587,3 +5587,16 @@ norm gives an even valuation.
 7. **The cusp form.** `η(3z)²η(9z)²` on `Γ₁(27)` by TauCeti's eta-quotient criterion; its `q`-expansion is the
    series of step 5.
 
+### S54 C6 at level 27. `2p + a_p² = 3p + (p/3)p + c_p(η(3z)²η(9z)²·Θ_hex(3z))` (`tau-track/TauTrack/S54/Hodge27.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input. Script: `scripts/numerics/s54_level27.py`, checks (W), (7).
+1. **The hexagonal theta series.** `Θ_hex = φ·φ(x³) + x·ψ·ψ(x³)`: points `(X + Y√−3)/2`, `X ≡ Y (mod 2)`.
+2. **Product.** `P²φ = A₂`, `P²ψ = 2A₁` in the variables `x` and `x³`:
+   `F = η(3z)²η(9z)²·Θ_hex(3z) = q·A₂(q³)A₂(q⁹) + 4q⁴·A₁(q³)A₁(q⁹)`.
+3. **Change of basis.** `(A, B) = (3m + 9n + 2, m − n)` and `(−3m − 9n − 4, n − m)` carry the two planes onto the
+   fibre `A² + 27B² = 4N`, `A ≡ 2 (mod 3)`; the weight becomes `(A + 9B)(A − 3B)/4`; `AB` cancels under `B ↦ −B`.
+   So `4c_F(N) = Σ (A² − 27B²)`.
+4. **At a prime.** The fibre is `(a, ±d)` (`gauss27_unique`): `c_F(p) = (a² − 27d²)/2 = a² − 2p`. Empty for
+   `p ≡ 2 (mod 3)`.
+5. **The trace.** `a_p = a` (`gauss27`) or `0`; `(p/3) = ±1`; add.
+

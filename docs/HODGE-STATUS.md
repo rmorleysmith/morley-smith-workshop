@@ -202,5 +202,11 @@ Account: `docs/S54-PROGRESS.md`. Not a package yet: S54 is still running.
   `E_ρ : y² + y = x³` is the eta quotient `η(3z)²η(9z)²` at every prime, with no input, and
   `2c(N) = Σ A` over `A² + 27B² = 4N`, `A ≡ 2 (mod 3)`: the theta series of `1 + 3ℤ[ω]` with the point as its weight
   (`two_mul_coeff_eta27Series_hecke`). CS-C4-27 in `docs/S54-PROGRESS.md`, first recorded as a wall, is closed.
-- **What did not move.** The analogue of `trace_H2_eq_eta` for `E_ρ × E_ρ` (the weight-3 form for `ψ²` at `ρ`) is
-  not started. No cycle class map; the Künneth step is `[hand]`.
+- **`[Lean]` `trace_H2_curve27`** (`S54/Hodge27.lean`, 27 Nov 2026 evening): for every prime `p ≠ 3`,
+  `2p + a_p² = 3p + (p/3)·p + c_p(F)` with `F = η(3z)²η(9z)²·Θ_hex(3z) = Σ_{α ≡ 1 (mod 3)} α²·q^{N(α)}`, `Θ_hex` the
+  theta series of `ℤ[ω]`. The four Hodge classes of `E_ρ × E_ρ` are `3p + χ₋₃(p)·p`; the transcendental lattice is
+  the weight-3 form `F`. At `i` the same factorisation holds, `η(4z)⁶ = η(4z)²η(8z)²·θ(4z)²`
+  (`eta16Series_eq_eta32Series_mul`): at both tori the transcendental part of `H²(E × E)` is the form of the curve
+  times a theta series of the curve's lattice, i.e. the lattice sum with weight `α²` in place of `α`.
+- **What did not move.** No cycle class map; the Künneth step is `[hand]`. `F` is an integer `q`-series here, not
+  yet a modular form of weight 3 in Lean.

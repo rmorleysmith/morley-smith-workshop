@@ -1,6 +1,7 @@
 """S54 C4 at level 27: the identities behind  a_p(y^2 + y = x^3) = c_p(eta(3z)^2 eta(9z)^2).
 
-Lean: tau-track/TauTrack/S54/LatticeSeries.lean, Level27Series.lean, Modularity27.lean, Eta27Form.lean.
+Lean: tau-track/TauTrack/S54/LatticeSeries.lean, Level27Series.lean, Modularity27.lean, Eta27Form.lean,
+Hodge27.lean.
 This script checks the same statements by exact integer arithmetic, with every map used in the proofs.
 
 With P = sum (-1)^c x^{c(3c-1)/2} (Euler), phi = sum_{t in Z} x^{t^2}, psi = sum_{u in Z} x^{u(u+1)},
@@ -17,6 +18,10 @@ A1 = sum (3m+1) x^{3m^2+2m}, A2 = sum (6m+1) x^{3m^2+m}:
  (H)   2 c(N) = sum of A over A^2 + 27 B^2 = 4N with A = 2 (mod 3): Hecke's theta series
        sum_{alpha = 1 mod 3} alpha q^{N(alpha)} of Z[w], with alpha = (A + B sqrt(-27))/2.
  (6)   c(p) = a_p(y^2 + y = x^3) for every prime p < PMAX (point count).
+ (W)   F = eta(3z)^2 eta(9z)^2 Theta_hex(3z), Theta_hex = sum over Z[w] of x^{N(beta)}:
+       F = q A2(q^3) A2(q^9) + 4 q^4 A1(q^3) A1(q^9), and 4 c_F(N) = sum of A^2 - 27 B^2 over the same
+       pairs as in (H): F = sum_{alpha = 1 mod 3} alpha^2 q^{N(alpha)}.
+ (7)   2p + a_p^2 = 3p + (p/3) p + c_p(F) for every prime p != 3 below PMAX (Hodge27.lean).
  (M)   the maps: on each fibre of the exponent, the two linear bijections and the sign-reversing
        involution used for (1) and (2), and the five bijections used for (3).
 
@@ -111,6 +116,28 @@ for x in range(-R, R):
 assert all(ring[N] == hecke[N] for N in range(NM)), "(H) ring form"
 print("(H): 2c(N) = sum of the traces of the alpha in 1 + 3Z[w] of norm N, for N < %d" % NM)
 
+# (W) weight 3: F = eta(3z)^2 eta(9z)^2 Theta_hex(3z), Theta_hex = phi phi(x^3) + x psi psi(x^3).
+theta_hex = [x + y for x, y in zip(mul(phi, expand(phi, 3)), shift(mul(psi, expand(psi, 3)), 1))]
+count = [0] * NM
+for u in Z:
+    for v in Z:
+        if u * u - u * v + v * v < NM:
+            count[u * u - u * v + v * v] += 1
+assert theta_hex == count and count[:8] == [1, 6, 0, 6, 6, 0, 0, 12]
+F = mul(eta27, expand(theta_hex, 3))
+F2 = [x + 4 * y for x, y in zip(shift(expand(mul(A2, expand(A2, 3)), 3), 1),
+                                shift(expand(mul(A1, expand(A1, 3)), 3), 4))]
+assert F == F2, "(W) decomposition"
+sq_sum = defaultdict(int)
+for A in range(-2 * R, 2 * R):
+    for B in Z:
+        E4 = A * A + 27 * B * B
+        if A % 3 == 2 and E4 % 4 == 0 and E4 // 4 < NM:
+            sq_sum[E4 // 4] += A * A - 27 * B * B
+assert all(4 * F[N] == sq_sum[N] for N in range(NM)), "(W) 4 c_F(N) = sum (A^2 - 27 B^2)"
+assert F[:20] == [0, 1, 0, 0, 4, 0, 0, -13, 0, 0, 0, 0, 0, -1, 0, 0, 16, 0, 0, 11]
+print("(W): F = eta27 * Theta_hex(3z) = sum alpha^2 q^N(alpha) for N < %d" % NM)
+
 # (6)
 def is_prime(n):
     return n > 1 and all(n % d for d in range(2, int(n**0.5) + 1))
@@ -126,6 +153,9 @@ def a_p(p):
 primes = [p for p in range(2, PMAX) if is_prime(p)]
 assert all(a_p(p) == eta27[p] for p in primes), "(6)"
 print("(6): a_p(y^2 + y = x^3) = c(p) at the %d primes below %d" % (len(primes), PMAX))
+# (7) Frobenius on H^2(E x E): 2p + a_p^2 = 3p + (p/3) p + c_p(F), p != 3
+assert all(2 * p + a_p(p) ** 2 == 3 * p + (1 if p % 3 == 1 else -1) * p + F[p] for p in primes if p != 3), "(7)"
+print("(7): 2p + a_p^2 = 3p + (p/3) p + c_p(F) at every prime p != 3 below %d" % PMAX)
 
 # (M) the maps of (1): Q(a,b) = tri a + b^2, T(c,m) = pen c + 3m^2 + m
 r = range(-25, 25)

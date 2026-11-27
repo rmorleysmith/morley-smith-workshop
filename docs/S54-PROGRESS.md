@@ -512,6 +512,58 @@ lattice with the point as its weight.
 Not found by these searches: Jacobi's identity for `P³` as a stated theorem, the two weight-`3/2` identities, the
 form `η(3z)²η(9z)²`.
 
+## The Hodge rung at `ρ`: Frobenius on `H²(E_ρ × E_ρ)` and `η(3z)²η(9z)²·Θ_hex(3z)` (27 Nov 2026, evening)
+
+`[Lean]`, standard axioms, no named input: `S54/Hodge27.lean`. `[script]` `scripts/numerics/s54_level27.py`, checks
+(W) and (7).
+
+**`trace_H2_curve27`: for `E_ρ : y² + y = x³` and every prime `p ≠ 3`,
+`2p + a_p² = 3p + (p/3)·p + c_p(F)`, with `F = η(3z)²η(9z)²·Θ_hex(3z)`.**
+
+Here `Θ_hex(x) = Σ_{β ∈ ℤ[ω]} x^{N(β)} = 1 + 6x + 6x³ + 6x⁴ + 12x⁷ + …` is the theta series of the hexagonal
+lattice (`thetaHex`; `coeff_thetaHex`: its `N`-th coefficient counts the pairs `X² + 3Y² = 4N`), and `(p/3)` is the
+Legendre symbol, the character `χ₋₃`.
+
+- **The left side** is the trace of Frobenius on `H²(E_ρ × E_ρ)` (Künneth, `[hand]`).
+- **On the right**, `3p` is the three Hodge classes over `ℚ` (`E × 0`, `0 × E`, `Δ`), `(p/3)·p` is the fourth (the
+  graph of multiplication by `ω`, defined over `ℚ(ω)`), and `c_p(F)` is the transcendental part.
+- **The form.** `F = q + 4q⁴ − 13q⁷ − q¹³ + 16q¹⁶ + 11q¹⁹ + …` has weight 3. Its coefficients
+  (`four_mul_coeff_eta27HexSeries`): **`4c_F(N) = Σ (A² − 27B²)` over `A² + 27B² = 4N`, `A ≡ 2 (mod 3)`**. These are
+  the same lattice points `α = (A + B√−27)/2 ∈ 1 + 3ℤ[ω]` as for the curve, now with the weight `α²`:
+  `F = Σ_{α ≡ 1 (mod 3)} α²·q^{N(α)}`, against `η(3z)²η(9z)² = Σ α·q^{N(α)}`.
+- **At a prime** `4p = a² + 27d²`: `c_F(p) = a² − 2p = π² + π̄²` (`coeff_eta27HexSeries_prime`), and `c_F(p) = 0` for
+  `p ≡ 2 (mod 3)`.
+
+**How it is proved.** No new identity is needed beyond `P²φ = A₂` and `P²ψ = 2A₁`:
+
+1. `Θ_hex = φ·φ(x³) + x·ψ·ψ(x³)`: the points `(X + Y√−3)/2` of `ℤ[ω]` with `X, Y` both even, and both odd.
+2. Multiply by `P²P(x³)²` and use the two identities in each variable:
+   `F = q·A₂(q³)·A₂(q⁹) + 4q⁴·A₁(q³)·A₁(q⁹)` (`eta27HexSeries_eq`). Each term is a theta series of the plane whose
+   weight is a product of two linear forms, `(6m + 1)(6n + 1)` and `(3m + 1)(3n + 1)`.
+3. The change of basis `(A, B) = (3m + 9n + 2, m − n)`, respectively `(−3m − 9n − 4, n − m)`, carries the two
+   planes onto the two classes of the fibre `A² + 27B² = 4N`, `A ≡ 2 (mod 3)`, and the weights to
+   `(A + 9B)(A − 3B)/4`. The cross term `AB` cancels under `B ↦ −B`.
+
+**The same shape at `i`** (`eta16Series_eq_eta32Series_mul`): `η(4z)⁶ = η(4z)²η(8z)²·θ(4z)²`, with
+`θ(x)² = Σ_{(m,n) ∈ ℤ²} (−1)^{m+n} x^{m²+n²}` the signed theta series of `ℤ[i]` (Gauss's identity). So at both
+tori:
+
+| torus | curve (weight 2) | lattice theta (weight 1) | `H²` transcendental part (weight 3) |
+|---|---|---|---|
+| `ℂ/ℤ[i]` | `η(4z)²η(8z)²` | `θ(4z)²`, signed, over `ℤ[i]` | `η(4z)⁶` |
+| `ℂ/ℤ[ω]` | `η(3z)²η(9z)²` | `Θ_hex(3z)`, over `ℤ[ω]` | `η(3z)²η(9z)²·Θ_hex(3z)` |
+
+**The transcendental lattice of `E × E` is the form of the curve multiplied by the theta series of the lattice of
+the curve.** In lattice points: the curve is `Σ α·q^{N(α)}`, the surface is `Σ α²·q^{N(α)}`, and the theta series is
+`Σ q^{N(α)}`; the weights `1, α, α²` are the harmonic polynomials of degree 0, 1, 2 on the plane. This is the split
+of 25 Nov on the form side: the Hodge classes are the terms `3p + χ(p)·p` (Eisenstein, poles), and what is not
+algebraic is the theta series with the weight `α²`.
+
+**Not done.** `F` as a modular form of weight 3 on `Γ₀(27)` with character `χ₋₃` (the statement is about its integer
+`q`-series). TauCeti's `Θ_{A₂}` (`ThetaSeries/A2.lean`) is the same series as `Θ_hex` after the comparison of
+coefficients `#{X² + 3Y² = 4N} = 6Σ_{d ∣ N} χ₋₃(d)`, which is not written here. No cycle class map; the Künneth
+step is `[hand]`.
+
 ## Where S54 stands (27 Nov 2026, end of the day)
 
 | piece | status |
@@ -522,6 +574,7 @@ form `η(3z)²η(9z)²`.
 | C3 at 32: `a_p` by quartic Jacobi sums, Gauss's form | done `[Lean]` |
 | C2(a), C4 at 32: `η(4z)²η(8z)²` cusp form, `a_p = c_p` at every prime | done `[Lean]` (`modularity_curve32`) |
 | C6: Frobenius on `H²(E_i × E_i)`, with `η(4z)⁶` | done `[Lean]` (`trace_H2_eq_eta`) |
+| C6 at 27: Frobenius on `H²(E_ρ × E_ρ)`, with `η(3z)²η(9z)²·Θ_hex(3z)` | done `[Lean]` (`trace_H2_curve27`) |
 | `τ` modulo 2 against both forms | done `[Lean]` |
 | C2(a), C4 at 27: `η(3z)²η(9z)²` cusp form, `a_p = c_p` at every prime | done `[Lean]` (`modularity_curve27`; CS-C4-27 closed 27 Nov 2026, first recorded as a wall) |
 | C1, C2(b), C2(c) | not started (small) |
