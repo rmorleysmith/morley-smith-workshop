@@ -174,7 +174,7 @@ in S54 and S55 against Mathlib, TauCeti at our pin `522d48f`, the file tree of T
 | `Δ = η²⁴` "`[memory]`" | Mathlib's definition of `ModularForm.discriminant` (`Discriminant.lean`) | S54 Siegel–eta sheet |
 | Jacobi's triple product in neither library | TauCeti `hasSum_qTheta_mul_tprod_one_sub_pow` (`Analysis/SpecialFunctions/JacobiTripleProduct.lean`) | S54 CS-C4-32 and C4 record, HODGE-STATUS §8, `S54/TripleFinite.lean` |
 | the valence formula not in Mathlib or TauCeti | TauCeti `ModularForm.valence_formula` (`LevelOne/ValenceFormula.lean`), general level `Norm/Valence.lean` | S54 bulk/boundary; S55 step 8 |
-| CS-C4-27 a wall ("neither is in the present machinery") | the triple product at general `w` and its cubic evaluations (TauCeti, `QPochhammer.lean`); Hecke–Schoeneberg and `Θ_{A₂}` (`ThetaSeries/GeneralLevel.lean`, `A2.lean`) | S54 CS-C4-27, status table |
+| CS-C4-27 a wall ("neither is in the present machinery") | the triple product at general `w` and its cubic evaluations (TauCeti, `QPochhammer.lean`); Hecke–Schoeneberg and `Θ_{A₂}` (`ThetaSeries/GeneralLevel.lean`, `A2.lean`) | S54 CS-C4-27, status table; closed the same evening (`modularity_curve27`, S54-PROGRESS "Closed") |
 | every date "28 Nov 2026" in S54, S55 and memory | all of this work is of 27 Nov 2026 (commits and clock) | S54-PROGRESS, S55-PLAN, S55-PROGRESS |
 
 **Results I proved that a library already had, not cited when written** (now cited):

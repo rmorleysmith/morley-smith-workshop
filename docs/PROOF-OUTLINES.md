@@ -5566,3 +5566,24 @@ norm gives an even valuation.
 2. **Sign.** For even `k`, `6k − 1 ≡ 11 (mod 12)` and `χ₁₂(11) = χ₋₄(3)·χ₋₃(2) = (−1)(−1) = 1`; for odd `k`,
    `6k − 1 ≡ 5` and `χ₁₂(5) = χ₋₄(1)·χ₋₃(2) = −1`. So `χ₁₂(6k − 1) = (−1)ᵏ`.
 3. **Coefficient.** Mathlib's pentagonal number theorem gives `(−1)ᵏ` at the exponent `pentagonal k`.
+
+### S54 C4 at level 27. `a_p(y² + y = x³) = c_p(η(3z)²η(9z)²)` (`tau-track/TauTrack/S54/LatticeSeries.lean`, `Level27Series.lean`, `Modularity27.lean`, `Eta27Form.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input. Script: `scripts/numerics/s54_level27.py`. Full account:
+`docs/S54-PROGRESS.md`, CS-C4-27, "Closed".
+1. **Lattice series.** `ser e w = Σ_v w(v)X^{e(v)}`; products of lattice series are lattice series of the product
+   lattice. An identity of series is an identity of weighted point counts on each fibre `{e = N}`.
+2. **Jacobi.** `P³ = −Σ (−1)^a a x^{a(a−1)/2}`: the limit of the corpus's finite triple product `jacobi_finite`.
+3. **Two weight-`3/2` identities.** `P²·Σ x^{t²} = Σ (6m + 1) x^{3m²+m}` and
+   `P²·Σ x^{u(u+1)} = 2Σ (3m + 1) x^{3m²+2m}`. Multiply Jacobi by the theta series; split the weight `a` as
+   `(a + b) − b`; `(−1)^a b` cancels under `a ↦ 1 − a`; sort by `a + b (mod 3)`: two classes are linear images of
+   `ℤ²`, the third carries a sign-reversing involution. Cancel `P`.
+4. **One weight-1 identity.** `2P(x³)² = ψ·φ(x⁹) − x²·φ·ψ(x⁹)`: turn `ℤ²` by 45° (`n ± m`), sort by residues
+   mod 3, five linear bijections.
+5. **The form.** Multiply 3 and 4 and put `x = q³`: `2c(N) = Σ A` over `A² + 27B² = 4N`, `A ≡ 2 (mod 3)`, the theta
+   series of `1 + 3ℤ[ω]` with the point as weight.
+6. **At a prime.** `gauss27_unique` leaves the two points `(A, ±B)`, so `c(p) = A = a_p` (`gauss27`); the fibre is
+   empty and `a_p = 0` when `p ≢ 1 (mod 3)`.
+7. **The cusp form.** `η(3z)²η(9z)²` on `Γ₁(27)` by TauCeti's eta-quotient criterion; its `q`-expansion is the
+   series of step 5.
+

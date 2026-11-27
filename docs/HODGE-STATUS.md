@@ -198,7 +198,9 @@ Account: `docs/S54-PROGRESS.md`. Not a package yet: S54 is still running.
   every prime, with no input. Both statements come from Jacobi's triple product in a finite, formal form
   (`S54/TripleFinite.lean`). (First written "which neither library had": wrong. TauCeti has the analytic identity,
   `TauCeti.hasSum_qTheta_mul_tprod_one_sub_pow`; corrected 27 Nov 2026.)
-- **What did not move.** The same at level 27 (`E_ρ`, `y² + y = x³`): the curve side is done (`gauss27`), the eta
-  side is open (CS-C4-27 in `docs/S54-PROGRESS.md`: TauCeti's triple product at general `w`, its cubic evaluations, and
-  Hecke–Schoeneberg with `Θ_{A₂}` are routes to attempt; first recorded as a wall). No cycle class map; the Künneth
-  step is `[hand]`.
+- **`[Lean]` `modularity_curve27`** (`S54/Eta27Form.lean`, 27 Nov 2026 evening): the same at level 27. The curve
+  `E_ρ : y² + y = x³` is the eta quotient `η(3z)²η(9z)²` at every prime, with no input, and
+  `2c(N) = Σ A` over `A² + 27B² = 4N`, `A ≡ 2 (mod 3)`: the theta series of `1 + 3ℤ[ω]` with the point as its weight
+  (`two_mul_coeff_eta27Series_hecke`). CS-C4-27 in `docs/S54-PROGRESS.md`, first recorded as a wall, is closed.
+- **What did not move.** The analogue of `trace_H2_eq_eta` for `E_ρ × E_ρ` (the weight-3 form for `ψ²` at `ρ`) is
+  not started. No cycle class map; the Künneth step is `[hand]`.

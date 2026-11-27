@@ -376,7 +376,7 @@ are all `P(q⁸)³`. Hence **`τ(n) ≡ c_n(η(4z)²η(8z)²) ≡ c_n(η(4z)⁶)
 case `p = 2` that S52's `Δ ≡ η(z)ᵃη(pz)ᵃ (mod p)` pattern did not see: at `p = 2` the reduction of `Δ` is also the
 reduction of the CM forms of level 32 and 16.
 
-## CS-C4-27: the closing edge at level 27 (a wall for the present machinery)
+## CS-C4-27: the closing edge at level 27 (closed 27 Nov 2026; first recorded as a wall)
 
 **Target.** `c_p(η(3z)²η(9z)²) = a_p(y² + y = x³)` at every prime. By `gauss27` and `gauss27_unique` this is:
 `c(p) ≡ 2 (mod 3)` and `4p = c(p)² + 27d²` for `p ≡ 1 (mod 3)`, and `c(p) = 0` for `p ≡ 2 (mod 3)`.
@@ -409,6 +409,109 @@ give forms of weight 2 and level 27 such as `Θ_{A₂}(z)·Θ_{A₂}(9z)` `[hand
 TauCeti's Sturm bound. Route 2's premise stands: Hecke's twisted theta series is in TauCeti only on the imaginary axis
 (`NumberTheory/LFunctions/Grossencharacter/Theta.lean`). So C4 at 27 is open, with library routes to attempt.
 
+### Closed (27 Nov 2026, evening)
+
+`[Lean]`, standard axioms, no named input: `S54/LatticeSeries.lean`, `S54/Level27Series.lean`,
+`S54/Modularity27.lean`, `S54/Eta27Form.lean`. `[script]` `scripts/numerics/s54_level27.py`: every identity to
+`x⁵⁰⁰`, every map used in the proofs, and `a_p = c_p` at the 78 primes below 400, in exact arithmetic.
+
+**`modularity_curve27`: for every prime `p`, the `p`-th `q`-expansion coefficient of the cusp form `η(3z)²η(9z)²`
+of weight 2 on `Γ₁(27)` is the trace of Frobenius of `y² + y = x³` over `𝔽_p`.** No modularity theorem is used.
+
+That `η(3z)²η(9z)²` is the form of this curve, and that it is Hecke's theta series of `ℤ[ω]`, is classical. The
+route here is none of the three listed above: it is built from the corpus's finite triple product
+(`TripleSpecial.lean`, `jacobi_finite`), by counting lattice points.
+
+**The objects.** `P = ∏(1 − xⁿ) = Σ_c (−1)^c x^{c(3c−1)/2}` (Euler; Mathlib's `pentagonalSeries`). Four theta series
+of the line `ℤ`:
+
+| series | sum | weight on the point |
+|---|---|---|
+| `φ` | `Σ_{t ∈ ℤ} x^{t²}` | 1 |
+| `ψ` | `Σ_{u ∈ ℤ} x^{u(u+1)}` | 1 |
+| `A₁` | `Σ_{m ∈ ℤ} (3m + 1) x^{3m² + 2m}` | linear |
+| `A₂` | `Σ_{m ∈ ℤ} (6m + 1) x^{3m² + m}` | linear |
+
+**Step 0. Lattice series** (`LatticeSeries.lean`). For an exponent `e` on a lattice with finite fibres and a
+weight `w`, `ser e w = Σ_v w(v) X^{e(v)}`. The product of two lattice series is the lattice series of the product
+lattice (`ser_mul`: exponents add, weights multiply); `X ↦ X^d` multiplies the exponent by `d` (`expand_ser`). So an
+identity between products of theta series is, coefficient by coefficient, an identity between weighted counts of
+lattice points on a fibre `{e = N}`, and it is proved by a bijection of fibres or by an involution that reverses
+the sign (`finsum_mem_bij`, `finsum_mem_involution`).
+
+**Step 1. Jacobi** (`pentagonalSeries_pow_three`). `P³ = −Σ_{a ∈ ℤ} (−1)^a a x^{a(a−1)/2}`, the limit `M → ∞` of the
+corpus's `jacobi_finite` together with Euler's theorem, as for Gauss's identity in `GaussSeries.lean`. (TauCeti has
+the analytic ingredients, the triple product and `hasDerivAt_qTheta_one`: `θ_q′(1) = −P²`.)
+
+**Step 2. `P²·φ = A₂` and `P²·ψ = 2A₁`** (`pent_sq_mul_phi`, `pent_sq_mul_psi`). Multiply Jacobi's series by `φ`:
+the result is the theta series of the plane `ℤ²` with exponent `a(a−1)/2 + b²` and weight `(−1)^a a`. On one fibre:
+
+1. write the weight as `a = (a + b) − b`. The part `(−1)^a b` cancels under the reflection `a ↦ 1 − a`, which keeps
+   `a(a−1)/2` and flips the sign.
+2. sort the points by `a + b (mod 3)`.
+   - class 0 is the image of `ℤ²` under `(c, m) ↦ (c − 2m, −m − c)`;
+   - class 1 is the image of `ℤ²` under `(c, m) ↦ (2m + 1 − c, m + c)`;
+   - both maps carry the exponent `c(3c−1)/2 + 3m² + m` of `P·A₂` to `a(a−1)/2 + b²`, with weights
+     `−3m(−1)^c` and `−(3m + 1)(−1)^c`, which add to `−(6m + 1)(−1)^c`;
+   - on class 2 the map `(a, b) ↦ ((a + 4b + 1)/3, (2a − b − 1)/3)` is an involution that keeps the exponent and
+     `a + b` and changes the parity of `a`: the class sums to zero.
+
+So `J·φ = −P·A₂` with `J = −P³`, and `P` cancels. For `ψ` the exponent is `a(a−1)/2 + b(b+1)`; classes 1 and 2 are
+images of `ℤ²` (each with weight `−(3m + 1)(−1)^c`) and class 0 carries the involution
+`((a + 4b + 3)/3, (2a − b − 3)/3)`, which gives the factor 2.
+
+With Gauss's products for `φ` and `ψ` these two identities are `η(z)⁵/η(2z)² = Σ (6m + 1) q^{(6m+1)²/24}` and
+`η(z)²η(4z)²/η(2z) = Σ (3m + 1) q^{(3m+1)²/3}` (`[script]`), the two classical companions of Jacobi's `η³` in weight
+`3/2`, usually obtained from the quintuple product. Here they come from Jacobi's identity alone.
+
+**Step 3. `2·P(x³)² = ψ·φ(x⁹) − x²·φ·ψ(x⁹)`** (`two_mul_pent_three_sq`). The left side is the theta series of `ℤ²`
+with exponent `3·pen(n) + 3·pen(m)` and sign `(−1)^{n+m}`. The points with `n + m` even are `(j + t, j − t)`: the
+sublattice of index 2, the square lattice turned by 45°. In these coordinates the exponent is `u(u+1) + 9t²` with
+`u = 3j − 1` or `u = −3j`. The points with `n + m` odd are `(i + w + 1, i − w)`, and the exponent is
+`2 + s² + 9w(w+1)` with `s = ±(3i + 1)`. The points of the two right-hand lattices that are not reached,
+`u ≡ 1` and `s ≡ 0 (mod 3)`, match each other by `(s, w) ↦ (3w + 1, s/3)`. Five bijections.
+
+**Step 4. The form.** Multiplying, `2·P²·P(x³)² = 2·A₁·φ(x⁹) − x²·A₂·ψ(x⁹)` (`pent_sq_mul_pent_three_sq`). With
+`x = q³` and the factor `q`, the left side is `2η(3z)²η(9z)²`, and the right side is a difference of two theta
+series of the plane with a linear weight (`two_mul_coeff_eta27Series`):
+
+`2c(N) = 2·Σ_{(3n+1)² + 27t² = N} (3n + 1) − Σ_{(6n+1)² + 27(2w+1)² = 4N} (6n + 1)`.
+
+The two sums are the even and the odd part of one sum (`two_mul_coeff_eta27Series_hecke`):
+
+**`2c(N) = Σ A` over the integer pairs `(A, B)` with `A² + 27B² = 4N` and `A ≡ 2 (mod 3)`.**
+
+The numbers `α = (A + B√−27)/2` are exactly the elements of `1 + 3ℤ[ω]` (`α = 1 + 3(x + yω)` has `B = y`,
+`A = 2 + 6x − 3y`), with norm `N` and trace `A`. So `η(3z)²η(9z)² = Σ_{α ≡ 1 (mod 3)} α·q^{N(α)}`: Hecke's theta
+series of the hexagonal lattice with the weight "the point itself", the series this sheet asked for. It is reached
+without the quintuple product and without the modularity of the theta series; the modularity is that of the eta
+quotient (`eta27Form`, TauCeti's criterion).
+
+**Step 5. At a prime.** `gauss27_unique`: `4p = A² + 27B²` with `A ≡ 2 (mod 3)` determines `A`. So the fibre is the
+two points `(A, ±B)`, `2c(p) = 2A`, and `A = a_p` by `gauss27` (cubic Jacobi sums, `Gauss27.lean`). For
+`p ≢ 1 (mod 3)` the fibre is empty and `a_p = 0` (`frobeniusTrace_curve27_of_not_dvd`). Hence
+`frobeniusTrace_curve27_eq_coeff`, and `coeff_eta27Series_small`: `c₇ = −1`, `c₁₃ = 5`, `c₁₉ = −7`.
+
+**What it says.** The two tori of the corpus now each have their closing edge, in the same shape:
+
+| torus | curve | eta quotient | lattice sum | `a_p` |
+|---|---|---|---|---|
+| `ℂ/ℤ[i]` | `y² = x³ − x`, level 32 | `η(4z)²η(8z)²` | over `ℤ[i]`: `p = m² + 4k²`, `m ≡ 2k − 1 (mod 4)` | `−2m` |
+| `ℂ/ℤ[ω]` | `y² + y = x³`, level 27 | `η(3z)²η(9z)²` | over `1 + 3ℤ[ω]`: `4p = A² + 27B²`, `A ≡ 2 (mod 3)` | `A` |
+
+In both, the trace of Frobenius at `p` is the trace `α + ᾱ` of a lattice point `α` of norm `p` of the torus's own
+lattice (`α = −m + 2ki`, `α = (A + B√−27)/2`), fixed by a congruence, and the cusp form is the theta series of that
+lattice with the point as its weight.
+
+**Library record** (27 Nov 2026; TauCeti at `522d48f`, Mathlib at TauCeti's manifest). Listed:
+`TauCeti/NumberTheory/ModularForms/{DedekindEta, JacobiTheta, ThetaSeries}`, `TauCeti/Analysis/SpecialFunctions`,
+`Mathlib/NumberTheory/ModularForms`, `Mathlib/Combinatorics/Enumerative/Pentagonal`. Searched in both libraries:
+`quintuple` (three files, none the quintuple product identity), the Euler product to the power 3,
+`pentagonalSeries` (Mathlib's two Pentagonal files only), `(6 * n + 1) *` and `(3 * n + 1) *`, `Gamma1 27` and
+`Gamma0 27`. Found and cited above: the triple product, `hasDerivAt_qTheta_one`, `Θ_{A₂}` (`ThetaSeries/A2.lean`).
+Not found by these searches: Jacobi's identity for `P³` as a stated theorem, the two weight-`3/2` identities, the
+form `η(3z)²η(9z)²`.
+
 ## Where S54 stands (27 Nov 2026, end of the day)
 
 | piece | status |
@@ -420,8 +523,8 @@ TauCeti's Sturm bound. Route 2's premise stands: Hecke's twisted theta series is
 | C2(a), C4 at 32: `η(4z)²η(8z)²` cusp form, `a_p = c_p` at every prime | done `[Lean]` (`modularity_curve32`) |
 | C6: Frobenius on `H²(E_i × E_i)`, with `η(4z)⁶` | done `[Lean]` (`trace_H2_eq_eta`) |
 | `τ` modulo 2 against both forms | done `[Lean]` |
-| C4 at 27 | open (CS-C4-27; first recorded as a wall, corrected in the audit of 27 Nov 2026) |
-| C1, C2(b), C2(c), C2(a) at 27 | not started (small) |
+| C2(a), C4 at 27: `η(3z)²η(9z)²` cusp form, `a_p = c_p` at every prime | done `[Lean]` (`modularity_curve27`; CS-C4-27 closed 27 Nov 2026, first recorded as a wall) |
+| C1, C2(b), C2(c) | not started (small) |
 | T1, T2 (three tori at `−23`), K2, K3, R3 | not started |
 | package (S54-PACKAGE, DICTIONARY §14, ROADMAP row) | not written |
 
@@ -452,8 +555,8 @@ TauCeti's Sturm bound. Route 2's premise stands: Hecke's twisted theta series is
   - **`kronecker_at_rho`: `2π(γ − log 2 − log(√(√3/2)·|η(ρ)|²)) = πγ + π log(√3/2) + 3√3·L′(1, χ₋₃)`.**
   So at both knots, `i` and `ρ`, the value of eta is the derivative of the Dirichlet `L`-function of the torus's
   field. For the owner's question on the Eisenstein integers: on the torus `ℂ/ℤ[ρ]` eta is tied to `L(s, χ₋₃)`
-  exactly as on `ℂ/ℤ[i]` it is tied to `L(s, χ₋₄)`; what is still missing at `ρ` is the eta quotient of the curve
-  (CS-C4-27).
+  exactly as on `ℂ/ℤ[i]` it is tied to `L(s, χ₋₄)`. The eta quotient of the curve at `ρ` is now done as well
+  (`modularity_curve27`, CS-C4-27).
 
 ### The sheet (objects, what joins them, what is missing)
 
@@ -508,8 +611,9 @@ Reading for the two targets:
 - **BSD.** The rank is a statement about the cusp part at its centre (`L(E, 1)`), and the regulators and periods
   are on the Eisenstein side. Kronecker's formula is the one place where the two parts are tied by an exact
   identity at a knot: `|η(i)|` on the cusp side equals `L′(1, χ₋₄)` on the Eisenstein side.
-- **Level 27** (the wall CS-C4-27) is the knot `ρ` itself. The comparison at `ρ` is done on the Eisenstein side
-  (`kronecker_at_rho`); the cusp side, the eta quotient of the curve, needs the hexagonal theta series.
+- **Level 27** (CS-C4-27, closed 27 Nov 2026) is the knot `ρ` itself. The comparison at `ρ` is done on the
+  Eisenstein side (`kronecker_at_rho`) and on the cusp side: the eta quotient of the curve is the theta series of
+  the hexagonal lattice with a linear weight (`two_mul_coeff_eta27Series_hecke`, `modularity_curve27`).
 
 ### Wallis, Basel and the `1/24` (answer to the owner's question)
 

@@ -17,6 +17,9 @@ import TauTrack.S54.Level27Series
   `pent_sq_mul_pent_three_sq` (`Level27Series.lean`) with `x = q³`.
 * `two_mul_coeff_eta27Series`: so
   **`2c(N) = 2Σ_{(3n+1)² + 27t² = N} (3n + 1) − Σ_{(6n+1)² + 27(2w+1)² = 4N} (6n + 1)`**.
+* `two_mul_coeff_eta27Series_hecke`: the two sums are one,
+  **`2c(N) = Σ_{A² + 27B² = 4N, A ≡ 2 (mod 3)} A`**: with `α = (A + B√−27)/2` running over
+  `1 + 3ℤ[ω]`, this is Hecke's theta series `Σ_{α ≡ 1 (mod 3)} α·q^{N(α)}` of `ℤ[ω]`.
 * `coeff_eta27Series_prime`: for a prime `p` with `4p = a² + 27d²` and `a ≡ 2 (mod 3)`, `c(p) = a`.
   By `gauss27_unique` every point on either fibre is `±(a, d)` up to the factor `2`; which of the
   two fibres is inhabited is decided by the parity of `a`, and both give `a`.
@@ -105,6 +108,91 @@ theorem two_mul_coeff_eta27Series (N : ℕ) :
   ext v
   simp only [Set.mem_ofPred_eq]
   constructor <;> intro hv <;> linarith
+
+/-- **`η(3z)²η(9z)²` is Hecke's theta series of `ℤ[ω]` modulo 3**, in coordinates:
+`2c(N) = Σ A` over the pairs `(A, B)` with `A² + 27B² = 4N` and `A ≡ 2 (mod 3)`. The elements
+`α = (A + B√−27)/2` are exactly those of `1 + 3ℤ[ω]`, with norm `N` and trace `A`, so this is
+`c(N) = Σ_{α ≡ 1 (mod 3), N(α) = N} α`. -/
+theorem two_mul_coeff_eta27Series_hecke (N : ℕ) :
+    2 * coeff N eta27Series =
+      ∑ᶠ v ∈ {v : ℤ × ℤ | v.1 ^ 2 + 27 * v.2 ^ 2 = 4 * N ∧ v.1 % 3 = 2}, v.1 := by
+  set H := {v : ℤ × ℤ | v.1 ^ 2 + 27 * v.2 ^ 2 = 4 * N ∧ v.1 % 3 = 2} with hH
+  have hHf : H.Finite := by
+    refine ((Set.finite_Icc (-(4 * (N : ℤ))) (4 * N)).prod
+      (Set.finite_Icc (-(4 * (N : ℤ))) (4 * N))).subset ?_
+    rintro ⟨A, B⟩ hv
+    simp only [hH, Set.mem_ofPred_eq] at hv
+    obtain ⟨hv, -⟩ := hv
+    simp only [Set.mem_prod, Set.mem_Icc]
+    refine ⟨⟨?_, ?_⟩, ?_, ?_⟩ <;>
+      nlinarith [sq_nonneg (A - 1), sq_nonneg (A + 1), sq_nonneg (B - 1), sq_nonneg (B + 1),
+        sq_nonneg A, sq_nonneg B]
+  -- `A` and `B` have the same parity
+  have hpar : ∀ A B : ℤ, A ^ 2 + 27 * B ^ 2 = 4 * N → (A - B) % 2 = 0 := by
+    intro A B h
+    rcases Int.even_or_odd' A with ⟨a, rfl | rfl⟩ <;>
+      rcases Int.even_or_odd' B with ⟨b, rfl | rfl⟩
+    · omega
+    · exfalso
+      have : (4 : ℤ) ∣ 27 := ⟨N - a ^ 2 - 27 * b ^ 2 - 27 * b, by linarith⟩
+      norm_num at this
+    · exfalso
+      have : (4 : ℤ) ∣ 1 := ⟨N - a ^ 2 - a - 27 * b ^ 2, by linarith⟩
+      norm_num at this
+    · omega
+  have b1 : ∑ᶠ v ∈ H ∩ {v | v.1 % 2 = 0}, v.1 =
+      2 * ∑ᶠ v ∈ {v : ℤ × ℤ | (3 * v.1 + 1) ^ 2 + 27 * v.2 ^ 2 = N}, (3 * v.1 + 1) := by
+    rw [mul_finsum_mem]
+    symm
+    refine finsum_mem_bij (fun v ↦ (2 * (3 * v.1 + 1), 2 * v.2))
+      (fun v ↦ ((v.1 / 2 - 1) / 3, v.2 / 2)) ?_ ?_ ?_ ?_ fun _ _ ↦ rfl
+    · rintro ⟨n, t⟩ hv
+      simp only [hH, Set.mem_inter_iff, Set.mem_ofPred_eq] at hv ⊢
+      exact ⟨⟨by linarith, by omega⟩, by omega⟩
+    · rintro ⟨A, B⟩ hv
+      simp only [hH, Set.mem_inter_iff, Set.mem_ofPred_eq] at hv ⊢
+      obtain ⟨⟨hv, h3⟩, h2⟩ := hv
+      have hp := hpar A B hv
+      obtain ⟨n, rfl⟩ : ∃ n, A = 2 * (3 * n + 1) := ⟨(A / 2 - 1) / 3, by omega⟩
+      obtain ⟨t, rfl⟩ : ∃ t, B = 2 * t := ⟨B / 2, by omega⟩
+      rw [show (2 * (3 * n + 1) / 2 - 1) / 3 = n by omega, show 2 * t / 2 = t by omega]
+      linarith
+    · rintro ⟨n, t⟩ _
+      simp only [Prod.mk.injEq]; omega
+    · rintro ⟨A, B⟩ hv
+      simp only [hH, Set.mem_inter_iff, Set.mem_ofPred_eq] at hv
+      obtain ⟨⟨hv, h3⟩, h2⟩ := hv
+      have hp := hpar A B hv
+      simp only [Prod.mk.injEq]; omega
+  have b2 : ∑ᶠ v ∈ H ∩ {v | v.1 % 2 = 1}, v.1 =
+      -∑ᶠ v ∈ {v : ℤ × ℤ | (6 * v.1 + 1) ^ 2 + 27 * (2 * v.2 + 1) ^ 2 = 4 * N},
+        (6 * v.1 + 1) := by
+    rw [neg_eq_neg_one_mul, mul_finsum_mem]
+    symm
+    refine finsum_mem_bij (fun v ↦ (-(6 * v.1 + 1), 2 * v.2 + 1))
+      (fun v ↦ ((-v.1 - 1) / 6, (v.2 - 1) / 2)) ?_ ?_ ?_ ?_ fun x _ ↦ by simp only; ring
+    · rintro ⟨n, w⟩ hv
+      simp only [hH, Set.mem_inter_iff, Set.mem_ofPred_eq] at hv ⊢
+      exact ⟨⟨by linarith, by omega⟩, by omega⟩
+    · rintro ⟨A, B⟩ hv
+      simp only [hH, Set.mem_inter_iff, Set.mem_ofPred_eq] at hv ⊢
+      obtain ⟨⟨hv, h3⟩, h2⟩ := hv
+      have hp := hpar A B hv
+      obtain ⟨n, rfl⟩ : ∃ n, A = -(6 * n + 1) := ⟨(-A - 1) / 6, by omega⟩
+      obtain ⟨w, rfl⟩ : ∃ w, B = 2 * w + 1 := ⟨(B - 1) / 2, by omega⟩
+      rw [show (-(-(6 * n + 1)) - 1) / 6 = n by omega, show (2 * w + 1 - 1) / 2 = w by omega]
+      linarith
+    · rintro ⟨n, w⟩ _
+      simp only [Prod.mk.injEq]; omega
+    · rintro ⟨A, B⟩ hv
+      simp only [hH, Set.mem_inter_iff, Set.mem_ofPred_eq] at hv
+      obtain ⟨⟨hv, h3⟩, h2⟩ := hv
+      have hp := hpar A B hv
+      simp only [Prod.mk.injEq]; omega
+  have s := finsum_mem_split2 hHf (fun v ↦ v.1) (fun v ↦ v.1)
+  beta_reduce at s
+  rw [two_mul_coeff_eta27Series, s, b1, b2]
+  ring
 
 /-- `c(N) = 0` unless `N ≡ 1 (mod 3)`. -/
 theorem coeff_eta27Series_of_mod_three {N : ℕ} (hN : N % 3 ≠ 1) : coeff N eta27Series = 0 := by
