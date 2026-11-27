@@ -5369,3 +5369,13 @@ for 5.
 6. **Assemble** the horizontal half from 2, 3, 5.
 7. **The grid.** For each `a` apply the vertical half (7(c)(i)) at the point `((r₁ + a)/N, r₂)`; then 6.
 
+### S52 step 7(d). `τ(n) ≡ c_n(η(z)ᵃη(pz)ᵃ) (mod p)` for `p + 1 ∣ 24` (`tau-track/TauTrack/S52/TauEtaCongruence.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input.
+1. **`τ` as coefficients.** `τ(n)` is the `n`-th coefficient of `q·P²⁴`, `P = ∏(1 − qⁿ)` (S48).
+2. **Reduction.** `P` reduces to `P` over `𝔽_p` (S48).
+3. **Frobenius.** In `𝔽_p⟦q⟧`, `P^p = P(q^p)` (Mathlib).
+4. **Count.** `24 = a + pa`, so `P²⁴ = Pᵃ·(P^p)ᵃ = Pᵃ·P(q^p)ᵃ` in `𝔽_p⟦q⟧`.
+5. **Coefficients.** Two integer series with the same reduction have coefficients congruent modulo `p`.
+6. **The primes.** `p + 1 ∣ 24` and `p ≤ 23`: check each `p`.
+

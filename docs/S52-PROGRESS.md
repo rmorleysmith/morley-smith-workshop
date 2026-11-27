@@ -72,7 +72,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 | 4 | Codimension 2 on `E⁴` in Lean | **done** (27 Nov 2026): `hodgeNoCM_four_four` (dimension 20) and `hodgeCM_four_four` (dimension 36): the Hodge classes of degree 4 are spanned by products of divisor classes; degree 2 as well (10, 16). S51's definitions, sparse certificates | `S52/CodimTwoFour.lean`, `CodimTwoFourData.lean`; `codim2_sparse_certs.py` |
 | 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | **done** (27 Nov 2026): `weilFamily k`, the members `[[−Wᴴ, −W], [1, 1]]` with `−i(W − Wᴴ) > 0`: connected, invertible, containing every seed, and polarised by the one form `−i√d·Ω` with entries in `ℚ(√−d)`; `weil_algebraic_on_weilFamily` fires S48's transport theorem on it | `S52/SeedFamily.lean` |
 | 6 | Stage 13's Lefschetz step in Lean | **done for fourfolds** (27 Nov 2026): at `k = 2` the invariants of `sp₄` on `Λ(M* ⊕ M)` are spanned by `A`, `B`, `π` in degree 2 (dimension 3) and by their six products in degree 4 (dimension 6), where the Weil classes live. General `k` is open, with the sheet CS-Lef | `S52/LefschetzSeed.lean`, `LefschetzSeedData.lean`; `lefschetz_seed_certs.py`; sheet CS-Lef |
-| 7 | Euler-system pieces (cyclotomic norm relation; `(σ − 1)D = m − N`; Siegel distribution relation; `Δ ≡ η^aη_p^a (mod p)`; block-diagonal restriction) | **in progress**: 7(a), 7(b) done: both are already in TauCeti (found by the search); stated over `ℚ` in the lead's form, and the derivative on a character added. 7(c) done: **the distribution relation of Siegel functions** `∏_{N·s ≡ r} g_s = c·g_r` on the `N × N` grid (not in TauCeti), in two halves. Next 7(d) | `S52/EulerPieces.lean`, `S52/SiegelDistribution.lean` |
+| 7 | Euler-system pieces (cyclotomic norm relation; `(σ − 1)D = m − N`; Siegel distribution relation; `Δ ≡ η^aη_p^a (mod p)`; block-diagonal restriction) | **in progress**: 7(a), 7(b) done: both are already in TauCeti (found by the search); stated over `ℚ` in the lead's form, and the derivative on a character added. 7(c) done: **the distribution relation of Siegel functions** `∏_{N·s ≡ r} g_s = c·g_r` on the `N × N` grid (not in TauCeti), in two halves. 7(d) done: `τ(n) ≡ c_n(η(z)ᵃη(pz)ᵃ) (mod p)` for the six primes `p = 2, 3, 5, 7, 11, 23`. Next 7(e) | `S52/EulerPieces.lean`, `S52/SiegelDistribution.lean`, `S52/TauEtaCongruence.lean` |
 | 8 | The shareable package | after the others are blocked or done | — |
 
 ## Step 1: 11a3 has rank 0, and the image at 2 was not needed (27 Nov 2026)
@@ -1648,6 +1648,88 @@ analogue for sums over `ℤ`, `Topology/Algebra/InfiniteSum/NatInt.lean`).
 | `sum_bernoulliFun_two` | the general `Σ_{a<N} N^{k−1}B_k((x + a)/N) = B_k(x)` (Raabe) | recorded; only `k = 2` is needed here | — |
 | The two halves as norms for two isogenies | Kato's norm relations are these relations for the Siegel units on `Y(N)`, pushed to `K₂`; with step 7(a) the pattern "norm = Euler factor applied below" has both its cyclotomic and its modular instance of the distribution half | recorded; the `K₂` side is out of reach | CS-R2 |
 
+## Step 7(d): `Δ ≡ η(z)ᵃη(pz)ᵃ (mod p)` for the six primes with `p + 1 ∣ 24` (27 Nov 2026)
+
+`tau-track/TauTrack/S52/TauEtaCongruence.lean`: `[Lean]`, standard axioms, no `sorry`; `lake build` passes (24707
+jobs). No named input, no script. Outline: `docs/PROOF-OUTLINES.md`, "S52 step 7(d)".
+
+**Where we came from, where we are going.** Ramanujan's `τ` is where the corpus started: `Δ = q∏(1 − qⁿ)²⁴`, with
+the 24 of the lattice. S47 stage 1 recorded the congruences `Δ ≡ η(z)ᵃη(pz)ᵃ (mod p)` for the primes with
+`p + 1 ∣ 24`; S48 7(a) proved the one at 11 in Lean (`τ(n) ≡ a_n(11a1) (mod 11)`); S51 stage 14 met the same six
+products as the eta products of the cycle shapes `1ᵃpᵃ` of `M₂₄`. This step proves all six at once, by the
+argument of S48 with the prime as a variable. Next: 7(e).
+
+**Objects and morphisms.**
+- `P = ∏_{n ≥ 1}(1 − qⁿ)` as an integer power series (Mathlib's `pentagonalSeries`); `Δ = q·P²⁴`
+  (`deltaSeries`, S48), whose coefficients are `τ(n)`.
+- **The eta product** `η(z)ᵃη(pz)ᵃ = q·P(q)ᵃ·P(q^p)ᵃ` (`etaPairSeries p a`): the leading power is `q` exactly when
+  `a(1 + p) = 24`. It has weight `a` and level `p`.
+- **Reduction modulo `p`**: the ring map `ℤ⟦q⟧ → 𝔽_p⟦q⟧`. **Frobenius**: in `𝔽_p⟦q⟧`, `f(q)^p = f(q^p)`.
+
+**Result** `[Lean]`.
+- `map_deltaSeries_eq_etaPair`: **for a prime `p` and `a` with `a(p + 1) = 24`,
+  `q∏(1 − qⁿ)²⁴ = q∏(1 − qⁿ)ᵃ(1 − q^{pn})ᵃ` in `𝔽_p⟦q⟧`.**
+- `ramanujanTau_modEq_etaPair`: **`τ(n) ≡ c_n (mod p)` for every `n`**, `c_n` the coefficients of `η(z)ᵃη(pz)ᵃ`.
+- `prime_of_add_one_dvd`: the primes with `p + 1 ∣ 24` are `2, 3, 5, 7, 11, 23`.
+- The six cases by name:
+
+  | `p` | `a` | the form `η(z)ᵃη(pz)ᵃ` | Lean |
+  |---|---|---|---|
+  | 2 | 8 | weight 8, level 2 | `ramanujanTau_modEq_two` |
+  | 3 | 6 | weight 6, level 3 | `ramanujanTau_modEq_three` |
+  | 5 | 4 | weight 4, level 5 | `ramanujanTau_modEq_five` |
+  | 7 | 3 | weight 3, level 7 | `ramanujanTau_modEq_seven` |
+  | 11 | 2 | weight 2, level 11: the form of 11a1 | `ramanujanTau_modEq_eleven` |
+  | 23 | 1 | weight 1, level 23 | `ramanujanTau_modEq_twentyThree` |
+
+- `etaPairSeries_eleven`: at `p = 11` the series is S48's `eta11Series`.
+
+**Worked example: `p = 23`** `[hand]`. `η(z)η(23z) = q·P(q)·P(q²³)`, and below `q²⁴` only `P(q)` matters:
+`P = 1 − q − q² + q⁵ + q⁷ − …` (Euler's pentagonal numbers), so `c₁, …, c₈ = 1, −1, −1, 0, 0, 1, 0, 1`. Against
+`τ`: `τ(2) = −24 ≡ −1`; `τ(3) = 252 = 11·23 − 1 ≡ −1`; `τ(4) = −1472 = −64·23 ≡ 0`; `τ(5) = 4830 = 210·23 ≡ 0`;
+`τ(6) = −6048 = −263·23 + 1 ≡ 1`; `τ(7) = −16744 = −728·23 ≡ 0`; `τ(8) = 84480 = 3673·23 + 1 ≡ 1`. And `p = 5`:
+`η(z)⁴η(5z)⁴ = q − 4q² + 2q³ + 8q⁴ − 5q⁵ + …`, with `τ(2) = −24 ≡ −4`, `τ(3) = 252 ≡ 2`, `τ(4) = −1472 ≡ 8`,
+`τ(5) = 4830 ≡ 0 (mod 5)`.
+
+**The picture.** `Δ` is the 24th power of one infinite product. Reducing modulo `p` lets `p` copies of a factor
+`1 − qⁿ` be traded for one copy of `1 − q^{pn}`: Frobenius stretches the variable. Out of 24 copies, `a` stay as
+they are and the other `pa` are traded for `a` stretched ones. This works without remainder exactly when
+`a + pa = 24`. Geometrically the stretched product lives at level `p`: `Δ`, a form on the whole modular curve,
+becomes modulo `p` indistinguishable from a form of lower weight `a` on the curve of level `p`. The six primes are
+the divisors of 24 shifted by one; they are also the primes dividing the order of `M₂₄`, and `1ᵃpᵃ` is how an
+element of order `p` permutes the 24 points `[memory]`.
+
+**Analogy** (analogy only). Twenty-four identical oscillators; modulo `p`, a bundle of `p` of them is the same as
+one oscillator at `p` times the frequency. The count closes for `p + 1 ∣ 24`.
+
+**What is not proved.** That `η(z)ᵃη(pz)ᵃ` is a modular form of weight `a` and level `p` (TauCeti's eta-quotient
+criterion gives it; not applied here); that it is a Hecke eigenform; any statement about Galois representations
+(for `p = 23` the form of weight 1 is dihedral, and this congruence is the classical description of `τ(n)` modulo
+23, `[memory]`).
+
+**Search record.** S48 `EtaCongruence.lean` (`deltaSeries`, `ramanujanTau_eq_coeff`, `map_pentagonalSeries`);
+Mathlib `FiniteField.PowerSeries.expand_card`. TauCeti has `Δ` as an eigenform
+(`LevelOne/DiscriminantEigenform.lean`) and no congruence for `τ` modulo these primes.
+
+**Ladder line.**
+- **Rung.** The bottom rung of the point ladder (11a1) is the case `p = 11`; the other five primes have no
+  elliptic curve (the weight is not 2).
+- **Twin.** S47 9(c), `691·E₈⁽⁴⁾ ≡ −405·J`: a congruence between forms of different kinds; here between forms of
+  different weights and levels.
+- **The eta quotient.** This is the eta quotient of the ladder, at the six primes where it is a pure product.
+- **Landscape.** Six congruences, one proof; the prime 691 (Eisenstein) is the seventh classical modulus and is
+  of a different nature.
+
+**Ledger rows** (S52, step 7(d)).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| `ramanujanTau_modEq_etaPair` | S47 stage 1's six congruences are in Lean; S48 7(a) is the case `p = 11` | done | this entry |
+| `p = 23`, `a = 1` | `τ(n) (mod 23)` is given by the coefficients of `η(z)η(23z)`, which are 0, 1, 2 or −1 according to how `x³ − x − 1` splits modulo `n` prime `[memory]` | recorded; the splitting statement needs the dihedral form, not in Lean | S51 stage 14 |
+| The six forms | each `η(z)ᵃη(pz)ᵃ` is a cusp form of weight `a` on `Γ₀(p)` with a character, by TauCeti's `etaQuotientCuspForm` | open, small: an application of the library criterion | — |
+| `p = 2, 3, 5, 7` | `τ(n)` modulo 2, 3, 5, 7 also has closed forms in divisor sums (Ramanujan) `[memory]`; they follow from congruences between these eta products and Eisenstein series | recorded; not attempted | — |
+| The cycle shapes `1ᵃpᵃ` of `M₂₄` | the other 15 shapes of S51 stage 14 are not pure powers of one prime and have no congruence of this kind with `Δ` | recorded | S51 stage 14 |
+
 ### CS-Lef: the Lefschetz step at the seed for every `k` (sheet written after step 6, 27 Nov 2026)
 
 **Target.** For every `k`: the invariants of `Sp(M)`, `M = ℚ^{2k}`, in `Λ^•(M* ⊕ M)` are the subalgebra generated
@@ -1817,6 +1899,6 @@ which newforms theta series reach.
 | 5l | Step 7(a), 7(b): the cyclotomic norm relation and `(σ − 1)D = m − N` | 7(a), 7(b) | done: found in TauCeti, instantiated; `(ω − 1)·Σ i·ω^i = m` added |
 | 5m | Step 7(c)(i): the distribution relation of Siegel functions, vertical half | 7(c)(i) | done |
 | 5m′ | Step 7(c)(ii): the horizontal half, and the full relation on the `N × N` grid | 7(c)(ii) | done (`siegelFunction_prod_grid`) |
-| 5n | Step 7(d): `Δ ≡ η(z)^aη(pz)^a (mod p)` for `p + 1 ∣ 24` | 7(d) | next |
-| 5o | Step 7(e): the block-diagonal restriction of Siegel forms | 7(e) | not started (partly in `Siegel/BlockDiagonal.lean`) |
+| 5n | Step 7(d): `Δ ≡ η(z)^aη(pz)^a (mod p)` for `p + 1 ∣ 24` | 7(d) | done (all six primes) |
+| 5o | Step 7(e): the block-diagonal restriction of Siegel forms | 7(e) | next (partly in `Siegel/BlockDiagonal.lean`) |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |
