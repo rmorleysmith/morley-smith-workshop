@@ -129,6 +129,23 @@ valuable to show how we reached our conclusions and what concepts took us there.
   paths giving `L(f, 1)/Ω`; eigenform = curve, owned only at 11; restriction to the diagonal; theta series where
   eta stops). The three motifs it found under-used are under Leads ("Three motifs from the anchors"); the second
   is proved (`EtaTwelve.lean`).
+- **27 Nov 2026, in a third side session** (a fork asked how eta quotients relate to eta and to Dedekind's zeta
+  function; relayed to this session on his instruction): "How does the eta quotient relate to the Dedekind Eta
+  function and also Dedekind's zeta function? One of the key realisations in the original corpus was that the eta
+  function was multiplicative and possessed an euler product". After the fork's answer: "Is any of what you've said
+  here missing from the main session? It feels like we should lean on this as a key fact to help us establish a
+  higher view of things. How does this relate to the work we are currently doing deep amongst the elliptic curves
+  and hodge structures? How does the dedekind eta, zeta and eta quotient manifest themselves there?" And then: "Yes
+  please, go ahead and tell the other session. Instruct them to plan the next step and present it to me, I think
+  these are valuable."
+  Ideas log checked: the Euler product and multiplicativity were given on 10 Nov 2026 for `τ`, the coefficients of
+  `Δ = η²⁴` ("Building out the Ramanujan tau function"). `ζ` of `ℚ(ζ₁₂)` as a convolution of characters was given
+  on 16 Nov 2026 (item 5 of that entry). New here: eta, eta quotients and Dedekind zeta read as one ladder, and the
+  request to use it as the higher view over the curves and Hodge work. Correction given by the fork, and repeated
+  here: the Euler product belongs to the Dirichlet series of eta's coefficients, `L(s, χ₁₂) = Σ χ₁₂(n) n^{−s}`, not to
+  `η(z)`, which is a product over `n` of `(1 − qⁿ)` (a `q`-product, not an Euler product over primes). The synthesis
+  is recorded below under "Key fact: one ladder". The plan it asked for is `docs/S54-PLAN.md`, proposed and not
+  agreed.
 
 ## The steps
 
@@ -3109,6 +3126,56 @@ Of these, (A) is the nearest to a step of this loop; it is not in the queue, and
   `MordellWeil/PointModTorsion/Isogeny.lean`; Vélu 1971.
 - **Why it matters.** With it, `BSDInputs11.rank` is a theorem, and BSD for 11a1 in TauCeti's form rests on three
   inputs: modularity, the Manin constant, and `Ш` trivial.
+
+## Key fact: one ladder (eta, eta quotients, Dedekind zeta; 27 Nov 2026, after the loop)
+
+Recorded at the owner's request ("we should lean on this as a key fact to help us establish a higher view of
+things", third side session above). The pieces are in the tree. Before this entry the synthesis was not written down
+anywhere. Labels: `[Lean]` with the file; `[hand]` derived by hand and not checked; `[memory]` classical,
+attributed from memory, not checked against a source here.
+
+**The ladder, by the degree of the Euler product.** Each rung is a family of `q`-series whose coefficients are
+multiplicative with an Euler product of degree `d`.
+
+| degree | object | where |
+|---|---|---|
+| 1 | `η(z) = Σ χ₁₂(n)·q^{n²/24}` over `n ≡ ±1 (mod 6)`: a theta series of the rank-one lattice with the character modulo 12; `n ↦ χ₁₂(n)` is completely multiplicative, with `L(s, χ₁₂)` | `[Lean]` `S52/EtaTwelve.lean` |
+| 1 | `L(s, χ₁₂)` is one of the four factors of `ζ` of `ℚ(ζ₁₂) = ℚ(i, √−3)`: `ζ·L(χ₋₄)·L(χ₋₃)·L(χ₁₂)` | `[Lean]` `Dedekind/Twelve.lean` |
+| 1 | `η(24z) = Σ χ₁₂(n) q^{n²}` is a Hecke eigenform of weight ½ (for the operators `T(p²)`) | `[memory]`; no half-integral weight in Lean (S15) |
+| 2 | the eta quotients that are eigenforms: `Δ = η²⁴` (weight 12) and the six eta pairs `η(z)ᵃη(pz)ᵃ`, `a(p + 1) = 24`; at weight 2 (`p = 11`) the eigenform is the curve 11a1 | `[Lean]` `S52/EtaPairEigen.lean`, `LevelEleven/` |
+| 2 | the eta pair at 23 (weight 1) is the two-dimensional Artin representation of the `S₃`-field of `x³ − x − 1`, and `ζ_K = ζ·L(η(z)η(23z), s)` for its cubic field `K` of discriminant `−23` | `[script]` `artin_s3_level23.py` (traces); the `ζ_K` identity `[memory]` |
+| 3, 4 | `Sym²`, products: `E × E`, `E⁴`, the Hodge side | S43–S52 |
+
+**Dedekind zeta is a row multiplied back together**: the factors of one abelian field (degree 1), or `ζ` times an
+eta-quotient `L`-function (the cubic field at 23).
+
+**Where the three appear among the curves.**
+- `Δ = η²⁴` is the discriminant of the lattice `ℤ + ℤτ`, the curve `ℂ/⟨1, τ⟩` (TauCeti
+  `Elliptic/Uniformization.lean`: `g₂³ − 27g₃² = (2π)¹²Δ`).
+- A weight-2 eta quotient is the curve: 11a1 is `η(z)²η(11z)²`. Only rank 0 occurs among eta quotients (S51 stage
+  14).
+- A weight-0 eta quotient is a torsion point: `(η(z)/η(11z))¹²` has divisor `5(0) − 5(∞)` on `X₀(11)`, the cusp
+  class of order 5 (S48 stage 7(b), `[Lean]`).
+- The Dedekind zeta of the descent field is the Selmer bound: its class number and units, `Cubic44`, `Cubic108`,
+  `Cubic1556`, `Cubic20308` (`[Lean]`).
+- At a CM curve (27a3 over `ℤ[ρ]`, `E_i` over `ℤ[i]`) `L(E, s)` is a Hecke `L`-function of `ℚ(ρ)` or `ℚ(i)`, and the
+  period is `|η|` at the CM point (Chowla–Selberg; Kronecker's limit formula) `[memory]`; S42 tested the `η(4z)⁶`
+  case numerically.
+
+**Where they appear in the Hodge work.**
+- The Hodge classes of `E × E` are counted by the poles of `ζ(s − 1)` in the `L`-function of `H²`. For `E_i × E_i`
+  the hand computation gives `L(H², s) = ζ(s − 1)²·ζ_{ℚ(i)}(s − 1)·L(ψ², s)`: three classes defined over `ℚ`, and the
+  fourth, the graph of `i`, defined over `ℚ(i)`, entering through the Dedekind zeta of `ℚ(i)` `[hand]`. S51 10(a)
+  has the pole orders by script, not this factorisation.
+- `End(E_i) ⊗ ℚ = ℚ(i)` is the field whose zeta appears: "the split" (the diagonal blocks are theta; the Hodge
+  classes are in `Hom`).
+- On the diagonal of `ℍ₂` a Siegel cusp form of weight 12 is `c·η(τ)²⁴η(τ′)²⁴` (`exists_apply_diag_eq`, `[Lean]`
+  `S52/DiagonalTwelve.lean`).
+
+**The one-line version.** Eta is the degree-1 seed; an eta quotient that is an eigenform is a curve; Dedekind's zeta
+does the bookkeeping for how many independent classes there are: points through the descent, cycles through poles.
+The three meet at the CM levels 27 and 32 (lead C below). The plan built on this is `docs/S54-PLAN.md`, proposed
+and not agreed.
 
 ## Leads
 
