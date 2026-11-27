@@ -72,7 +72,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 | 4 | Codimension 2 on `E⁴` in Lean | **done** (27 Nov 2026): `hodgeNoCM_four_four` (dimension 20) and `hodgeCM_four_four` (dimension 36): the Hodge classes of degree 4 are spanned by products of divisor classes; degree 2 as well (10, 16). S51's definitions, sparse certificates | `S52/CodimTwoFour.lean`, `CodimTwoFourData.lean`; `codim2_sparse_certs.py` |
 | 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | **done** (27 Nov 2026): `weilFamily k`, the members `[[−Wᴴ, −W], [1, 1]]` with `−i(W − Wᴴ) > 0`: connected, invertible, containing every seed, and polarised by the one form `−i√d·Ω` with entries in `ℚ(√−d)`; `weil_algebraic_on_weilFamily` fires S48's transport theorem on it | `S52/SeedFamily.lean` |
 | 6 | Stage 13's Lefschetz step in Lean | **done for fourfolds** (27 Nov 2026): at `k = 2` the invariants of `sp₄` on `Λ(M* ⊕ M)` are spanned by `A`, `B`, `π` in degree 2 (dimension 3) and by their six products in degree 4 (dimension 6), where the Weil classes live. General `k` is open, with the sheet CS-Lef | `S52/LefschetzSeed.lean`, `LefschetzSeedData.lean`; `lefschetz_seed_certs.py`; sheet CS-Lef |
-| 7 | Euler-system pieces (cyclotomic norm relation; `(σ − 1)D = m − N`; Siegel distribution relation; `Δ ≡ η^aη_p^a (mod p)`; block-diagonal restriction) | **in progress**: 7(a), 7(b) done: both are already in TauCeti (found by the search); stated over `ℚ` in the lead's form, and the derivative on a character added. 7(c)(i) done: the distribution relation of Siegel functions in the vertical direction, `∏_b g_{(r₁,(r₂+b)/N)}(τ) = c·g_r(Nτ)` (not in TauCeti). Next 7(c)(ii) | `S52/EulerPieces.lean`, `S52/SiegelDistribution.lean` |
+| 7 | Euler-system pieces (cyclotomic norm relation; `(σ − 1)D = m − N`; Siegel distribution relation; `Δ ≡ η^aη_p^a (mod p)`; block-diagonal restriction) | **in progress**: 7(a), 7(b) done: both are already in TauCeti (found by the search); stated over `ℚ` in the lead's form, and the derivative on a character added. 7(c) done: **the distribution relation of Siegel functions** `∏_{N·s ≡ r} g_s = c·g_r` on the `N × N` grid (not in TauCeti), in two halves. Next 7(d) | `S52/EulerPieces.lean`, `S52/SiegelDistribution.lean` |
 | 8 | The shareable package | after the others are blocked or done | — |
 
 ## Step 1: 11a3 has rank 0, and the image at 2 was not needed (27 Nov 2026)
@@ -1569,6 +1569,85 @@ relation for Siegel functions. Mathlib: `X_pow_sub_C_eq_prod` (`FieldTheory/Kumm
 | Step 7(c)(i): the constant `(−1)^{N+1}e^{πi(r₁−1)(N−1)/2}` | for rational `r₁` it is a root of unity; in the 12th power of a Siegel unit it disappears, as in Kubert–Lang | recorded | — |
 | Step 7(c)(i) at `N = 2`, `r = (1/2, 0)` | `g₁(τ)g₂(τ) = −e^{−πi/4}g₁(2τ)`, a relation among Weber functions; with TauCeti's `g₀g₁g₂ = 2ζ₈` it gives `g₀(τ)·g₁(2τ) = −2i` | recorded `[hand]` from the two Lean identities; the instance is not stated in Lean | — |
 
+## Step 7(c)(ii): the horizontal half, and the distribution relation of Siegel functions (27 Nov 2026)
+
+`tau-track/TauTrack/S52/SiegelDistribution.lean` (extended): `[Lean]`, standard axioms, no `sorry`; `lake build`
+passes (24705 jobs). No named input, no script. Outline: `docs/PROOF-OUTLINES.md`, "S52 step 7(c)(ii)".
+
+**Where we came from, where we are going.** Step 7(c)(i) multiplied the Siegel functions along one side of the
+`N × N` grid of points dividing `r`, and landed on the curve with `τ` replaced by `Nτ`. This step multiplies along
+the other side, which comes back from `Nτ` to `τ`, and puts the two together: the distribution relation of
+Kubert and Lang, the modular analogue of step 7(a)'s norm relation. Step 7(c) is complete. Next: 7(d).
+
+**Objects and morphisms.**
+- As in 7(c)(i): `g_r(τ)`, `q = e^{2πiτ}`, `w = e^{2πi(r₁τ + r₂)}`.
+- **Dividing the first coordinate**: the `N` points `((r₁ + a)/N, r₂)`, taken on the curve at `Nτ`. Their `w` are
+  `qᵃ·w`: the point is moved by `a` steps of `τ`, a translate by `N`-torsion in the `τ`-direction of the curve
+  `ℂ/(ℤ·Nτ + ℤ)`.
+- **Regrouping** (`tprod_one_sub_regroup`): the bijection `ℕ ≅ {0, …, N − 1} × ℕ`, `m = nN + a` (Mathlib's
+  `Nat.divModEquiv`), applied to an absolutely convergent product.
+- The **second Bernoulli polynomial** `B₂(x) = x² − x + 1/6`, which carries the exponent of `q` in front of the
+  product.
+
+**Result** `[Lean]`.
+- `tprod_one_sub_regroup`: `∏_m (1 − g_m) = ∏_{a<N} ∏_n (1 − g_{nN+a})` when `Σ|g_m|` converges.
+- `sum_bernoulliFun_two`: **`Σ_{a<N} N·B₂((x + a)/N) = B₂(x)`.**
+- `siegelFunction_prod_horizontal`:
+  **`∏_{a<N} g_{((r₁+a)/N, r₂)}(Nτ) = (−1)^{N+1}·e^{−πi r₂(N − 1)/2}·g_{(r₁, r₂)}(τ)`.**
+- `siegelFunction_prod_grid`: **the distribution relation**:
+  `∏_{a<N} ∏_{b<N} g_{((r₁+a)/N, (r₂+b)/N)}(τ) = c·g_{(r₁, r₂)}(τ)`, for every real `r₁, r₂`, every `N ≥ 1` and
+  every `τ` in the upper half-plane, with `c` the product of the constants of the two halves (in closed form
+  `c = (−1)^{N+1}·e^{πi(N−1)(r₁ − r₂ − (N+1)/2)/2}` `[hand]`; a root of unity when `r₁, r₂` are rational).
+
+**Worked example: `N = 2`.** The four points dividing `r = (0, 0)` by 2 are `(0, 0)`, `(0, 1/2)`, `(1/2, 0)`,
+`(1/2, 1/2)`. `g_{(0,0)} = 0` (the factor `1 − w` vanishes), and the relation reads `0 = 0`: the origin has to be
+left out, which is why TauCeti's `g₀g₁g₂ = 2ζ₈` for the three non-zero points is a separate statement (it is the
+relation with the vanishing factor divided out, the analogue of `∏_{ζ^N = 1, ζ ≠ 1}(1 − ζ) = N`). For
+`r = (1/2, 0)`: the points are `(1/4, 0)`, `(1/4, 1/2)`, `(3/4, 0)`, `(3/4, 1/2)`, and the product of their four
+Siegel functions is a constant times `g₁`. For the Bernoulli relation at `N = 2`, `x = 0`:
+`2·B₂(0) + 2·B₂(1/2) = 2/6 + 2·(1/4 − 1/2 + 1/6) = 1/3 − 1/6 = 1/6 = B₂(0)`.
+
+**The picture.** The `N²` points `s` with `N·s = r` are a grid on the elliptic curve: the fibre of
+multiplication by `N`. Multiplying a function over the fibre is the norm for that map, and the relation says the
+norm of the theta function at `s` is the theta function at `N·s = r`. Multiplication by `N` factors as two
+quotient maps, each by a cyclic group of order `N`: first by the torsion in the real direction (the roots of
+unity `ζᵇ`, step 7(c)(i)), then by the torsion in the `τ`-direction (the shifts `qᵃ`, this step). The first is
+the cyclotomic identity in every factor; the second is no identity at all in each factor, only a re-reading of
+which factor belongs to which point: the factors `1 − q^m w` are dealt out to the `N` points according to
+`m mod N`. The exponent of `q` in front has to be dealt out too, and that is exactly what
+`Σ N·B₂((x + a)/N) = B₂(x)` does: `B₂` is the polynomial whose values distribute.
+
+**Analogy** (analogy only). Dealing a deck into `N` hands and collecting it again: nothing is computed, but the
+bookkeeping must close. `B₂` is the weight for which it does.
+
+**What is not proved.** The closed form of the constant, and that it is a root of unity for rational `r`. The
+relation with the origin removed for `r = 0` (the analogue of `g₀g₁g₂ = 2ζ₈` for general `N`). Nothing about
+Kato's elements or their norm relations in `K₂`.
+
+**Search record.** As 7(c)(i). Mathlib: `Nat.divModEquiv`, `Multipliable.tprod_prod'`, `tprod_eq_zero_mul'`,
+`multipliable_one_sub_of_summable`, `Finset.prod_range_reflect`, `bernoulliFun_two`. TauCeti:
+`summable_norm_pow_succ_mul`. No lemma regrouping a product over `ℕ` by residues was found (TauCeti has the
+analogue for sums over `ℤ`, `Topology/Algebra/InfiniteSum/NatInt.lean`).
+
+**Ladder line.**
+- **Rung.** The Euler-system side of rank 2: the distribution relation behind the norm relations of Siegel units.
+- **Twin.** 7(a): `N(1 − ζ_{mℓ})·(1 − Frob⁻¹η) = 1 − η`. Here the same shape with no Euler factor, because every
+  point of the fibre is kept.
+- **The eta quotient.** At `r = 0` with the origin removed the relation becomes a statement about `η`: the
+  product of the `N² − 1` functions is a constant (for `N = 2`, `2ζ₈`).
+- **Landscape.** `B₂` and its distribution property are the first Bernoulli-type identity of the corpus proved in
+  Lean; the same property for `B_k` underlies the `p`-adic `L`-functions of S51 12(C).
+
+**Ledger rows** (S52, step 7(c)(ii)).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| `siegelFunction_prod_grid` | for `r` rational with denominator `M`, the functions `g_s` of level `NM` multiply to those of level `M`: the distribution relation on `(ℚ/ℤ)²` | done in the form stated; the reduction modulo `ℤ²` uses TauCeti's `siegelFunction_add_intCast` and is not written out | — |
+| The constant | closed form `(−1)^{N+1}e^{πi(N−1)(r₁ − r₂ − (N+1)/2)/2}` `[hand]`; a 12th power removes it for rational `r` | open, small | — |
+| `r = 0` | the relation with the origin removed, `∏_{s ≠ 0, N·s = 0} g_s = const`, generalising TauCeti's `g₀g₁g₂ = 2ζ₈` | open: needs the limit `g_r/(1 − w)` as `r → 0`, or a direct product computation with `η` | — |
+| `sum_bernoulliFun_two` | the general `Σ_{a<N} N^{k−1}B_k((x + a)/N) = B_k(x)` (Raabe) | recorded; only `k = 2` is needed here | — |
+| The two halves as norms for two isogenies | Kato's norm relations are these relations for the Siegel units on `Y(N)`, pushed to `K₂`; with step 7(a) the pattern "norm = Euler factor applied below" has both its cyclotomic and its modular instance of the distribution half | recorded; the `K₂` side is out of reach | CS-R2 |
+
 ### CS-Lef: the Lefschetz step at the seed for every `k` (sheet written after step 6, 27 Nov 2026)
 
 **Target.** For every `k`: the invariants of `Sp(M)`, `M = ℚ^{2k}`, in `Λ^•(M* ⊕ M)` are the subalgebra generated
@@ -1737,7 +1816,7 @@ which newforms theta series reach.
 | 5k | Step 6: the Lefschetz step at the seed | 6 | done for `k = 2` (degrees 2 and 4); general `k` open with the sheet CS-Lef |
 | 5l | Step 7(a), 7(b): the cyclotomic norm relation and `(σ − 1)D = m − N` | 7(a), 7(b) | done: found in TauCeti, instantiated; `(ω − 1)·Σ i·ω^i = m` added |
 | 5m | Step 7(c)(i): the distribution relation of Siegel functions, vertical half | 7(c)(i) | done |
-| 5m′ | Step 7(c)(ii): the horizontal half, and the full relation on the `N × N` grid | 7(c)(ii) | next |
-| 5n | Step 7(d): `Δ ≡ η(z)^aη(pz)^a (mod p)` for `p + 1 ∣ 24` | 7(d) | not started |
+| 5m′ | Step 7(c)(ii): the horizontal half, and the full relation on the `N × N` grid | 7(c)(ii) | done (`siegelFunction_prod_grid`) |
+| 5n | Step 7(d): `Δ ≡ η(z)^aη(pz)^a (mod p)` for `p + 1 ∣ 24` | 7(d) | next |
 | 5o | Step 7(e): the block-diagonal restriction of Siegel forms | 7(e) | not started (partly in `Siegel/BlockDiagonal.lean`) |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |

@@ -5352,3 +5352,20 @@ for 5.
    gives the constant.
 6. **Assemble.** Split the product over `b` factor by factor, apply 1 once and 2 twice, compare.
 
+### S52 step 7(c)(ii). The horizontal half and the distribution relation (`tau-track/TauTrack/S52/SiegelDistribution.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input.
+1. **Regrouping.** `ℕ ≅ Fin N × ℕ` by `m = nN + a`; an absolutely convergent product can be taken over the
+   product index set fibre by fibre (Mathlib), and a product over `Fin N` is a finite product.
+2. **The `w`-side.** `∏_{m≥0}(1 − q^m x) = (1 − x)∏_{m≥1}(1 − q^m x)`; regroup the left side by 1; in each fibre
+   split off `n = 0`: `(1 − qᵃx)·∏_{n≥1}(1 − (q^N)ⁿ·qᵃx)`.
+3. **The `w⁻¹`-side.** With `qᵃ·y_a = y`: `(q^N)^{n+1}·y_a = q^{nN + (N−1−a) + 1}·y`; reflect `a ↦ N − 1 − a` and
+   regroup `∏_{m≥1}(1 − q^m y)` by 1.
+4. **`B₂`.** `N·B₂((x + a)/N) = x²/N − x + N/6 + (2x/N − 1)a + a²/N`; sum with `Σa = N(N−1)/2` and
+   `Σa² = (N−1)N(2N−1)/6`.
+5. **The members at `Nτ`.** For the point `((r₁ + a)/N, r₂)`: `w = qᵃ·w₀`, and `qᵃ·w⁻¹ = w₀⁻¹`, with `w₀` the
+   `w` of `r` at `τ`. The elementary factors multiply to `(−1)^N e^{πiB₂(r₁)τ}` by 4 and to
+   `e^{πi r₂(r₁−1)}·e^{−πi r₂(N−1)/2}`.
+6. **Assemble** the horizontal half from 2, 3, 5.
+7. **The grid.** For each `a` apply the vertical half (7(c)(i)) at the point `((r₁ + a)/N, r₂)`; then 6.
+
