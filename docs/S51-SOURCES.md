@@ -397,3 +397,9 @@ None of these was read in this stage; all are `[memory]`, and the script checks 
   script also checks that `F` splits into six distinct roots at each prime used.
 - H. Darmon, "A refined conjecture of Mazur–Tate type for Heegner points", Invent. Math. 110 (1992) `[memory]`: the
   Heegner element in `ℤ[G] ⊗ E` lies in a power of the augmentation ideal, with leading term a regulator.
+- A. Popa, "Central values of Rankin L-series over real quadratic fields", Compositio Math. 142 (2006) `[memory]`
+  (stage 12(F)): the square of a genus-character sum of closed-geodesic periods is `√D·L(f ⊗ χ_{D₁}, 1)·
+  L(f ⊗ χ_{D₂}, 1)`. S48 8(c) checked the case `χ = 1`, `h = 1` at 11a1 to 30 digits; stage 12(F) uses only the
+  vanishing `L(f, 1) = 0` at 37 and 389, and reports the genus-twisted sums without checking the formula.
+- Darmon–Lauder–Rotger, "Stark points and `p`-adic iterated integrals attached to modular forms of weight one",
+  Forum Math. Pi 3 (2015) `[memory]`: the elliptic Stark conjecture (a `2 × 2` regulator of `p`-adic logarithms).
