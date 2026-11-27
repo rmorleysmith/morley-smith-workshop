@@ -5148,3 +5148,14 @@ for 5.
    `2·#Sel₂ ≤ #N`. Hence `#Sel₂ ≤ 2`. (`two_mul_card_le_of_notMem`: `H` and `tH` are disjoint in `N`.)
 6. **Equality.** TauCeti's `pow_rank_le_card_selmerGroup₂` with rank 1 and trivial 2-torsion (S51).
 
+### S52 step 2(a). The Hecke relation on every path between cusps (`tau-track/TauTrack/S52/ManinHecke.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms.
+1. **A path is `g{0, ∞}`.** Two distinct cusps are `g·0` and `g·∞` for a rational matrix `g` of positive
+   determinant (TauCeti).
+2. **Integrate the eigen-equation.** `f|diag(p, 1) + Σ_j f|(1 j; 0 p) = λf` (S36), integrated from `g·0` to `g·∞`.
+   The integral is additive over the `p + 1` terms because each `f|δ|g = f|(δg)` is integrable along the imaginary
+   axis (S36), and `∫_a^b f|δ = ∫_{δa}^{δb} f` (TauCeti's `cuspIntegral_slash`).
+3. **Bottom rows.** For `g, h ∈ SL₂(ℤ)` the lower-left entry of `hg⁻¹` is `c′d − d′c`. If `N` divides it then
+   `hg⁻¹ ∈ Γ₀(N)` and the symbols agree (S36's `sym_mul_left`).
+

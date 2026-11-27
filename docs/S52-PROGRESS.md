@@ -55,7 +55,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 | Step | What | Status | Where |
 |---|---|---|---|
 | 1 | CS-R1, the bottom rung: rank 0 on the level-11 curves | **done** (27 Nov 2026): for 11a3 the descent image is trivial, rank 0, `#E(ℚ) = 5`; for 11a1 rank 0 by the 5-isogeny (1(b)); BSD for 11a1 from three inputs. `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` (1(c)); the parity route replaces the real cut on 37a1 (1(d)). Step 1 complete | `TauTrack/S52/Cubic44.lean`, `ParityObstruction.lean`, `Rank11.lean`, `Isogeny11.lean`, `BSD11Three.lean`, `Selmer11.lean`, `CubicCoords.lean`, `Parity37.lean` |
-| 2 | Stage 7's modular symbols in Lean; `L(E, 1)/Ω = 1/5` at 11 as a rational number | not started | — |
+| 2 | Stage 7's modular symbols in Lean. At 11 the value `1/5` is S36's (`Manin/Level11*.lean`); the target is levels 37 and 389: `T₂` on Manin symbols, then `∫₀^{i∞} f = 0` for the rank-2 form from a certificate | **in progress**: 2(a) done (the Hecke relation on every path; symbols as functions of the bottom row). Next 2(b) `T₂` on symbols, 2(c) a certificate checker and level 37, 2(d) level 389 | `TauTrack/S52/ManinHecke.lean` |
 | 3 | CS-L37: the level-37 newform from eta quotients at level `37m` | not started | — |
 | 4 | Codimension 2 on `E⁴` in Lean | not started | — |
 | 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | not started | — |
@@ -381,6 +381,73 @@ prime 2 is one that reads a parity. An event that either detector vetoes is not 
 | Step 1(d): for `tp` the obstruction first appears modulo 16 | the level of the obstruction is not bounded by 4 in general; the group structure avoided it here | recorded | this entry |
 | Step 1(d): `exists_coords_cubic` is generic | `Selmer11.lean`'s copies for 11a3 could be replaced by it | out of scope: tidying, no new result | — |
 
+## Step 2(a): the Hecke relation on every path between cusps (27 Nov 2026)
+
+`tau-track/TauTrack/S52/ManinHecke.lean`: `[Lean]`, standard axioms, no `sorry`; `lake build` passes. Named inputs:
+none. Outline: `docs/PROOF-OUTLINES.md`, "S52 step 2(a)". Search first: TauCeti has abstract modular symbols with
+Hecke operators (`ModularSymbols/Hecke/`) and period maps; our S36 files (`Manin/LevelN.lean`) have the integrals
+`∫_a^b f` of a cusp form, Manin's relation along the path `0 → i∞`, and the symbols with their two relations. Neither
+has the Hecke operator acting on the integral symbols.
+
+**Where we came from, where we are going.** S35–S36 found the 5 of level 11 as a statement about paths: five times
+the path from `0` to `i∞` is a closed path on `X₀(11)`, because `1 + 2 − a₂ = 5`. That used the Hecke operator `T₂`
+along one path. S51 stage 7 computed by script, for levels 11, 23, 37, 389, the exact rational numbers
+`L(E, 1)/Ω`, among them `0` for 389a1, the curve of rank 2. That zero is not forced by a sign: the sign of 389a1 is
+`+1`. It comes from linear algebra on Manin symbols with `T₂`. To have it in Lean we need `T₂` on every symbol, and
+for that the Hecke relation along every path. This step proves it. Steps 2(b)–(d) turn it into the formula on symbols
+and then into the vanishing at 37 and at 389.
+
+**Objects and morphisms.**
+- A **cusp** is a point of `ℚ ∪ {∞}`; a **path** `{a, b}` between cusps carries the number `∫_a^b f(z) dz`
+  (`cuspIntegral f a b`), for a weight-2 cusp form `f` on `Γ₀(N)`. Paths add (`{a, b} + {b, c} = {a, c}`) and are
+  unchanged by `Γ₀(N)`.
+- The **Hecke operator** `T_p` on forms, `p ∤ N`: `T_p f = f|diag(p, 1) + Σ_{j<p} f|(1 j; 0 p)`. On points of the
+  upper half-plane the `p + 1` matrices are `z ↦ pz` and `z ↦ (z + j)/p`.
+- A **Manin symbol** (S36 `sym f g`): the path `{g0, g∞}` for `g ∈ SL₂(ℤ)`. With `g = (a b; c d)` it runs from
+  `b/d` to `a/c`.
+- The **projective line over `ℤ/N`**: the bottom rows `(c : d)` up to scaling. For `N` prime it has `N + 1` points:
+  `(1 : t)` for `t` modulo `N`, and `(0 : 1)`.
+
+**Result** `[Lean]`.
+- `hecke_cuspIntegral`: if `T_p f = λ f` with `p ∤ N`, then for all cusps `a`, `b`:
+  **`λ·∫_a^b f = ∫_{pa}^{pb} f + Σ_{j<p} ∫_{(a+j)/p}^{(b+j)/p} f`.**
+- `sym_eq_of_bottom_row`: the symbol of `g` depends only on `(c : d)` modulo `N`.
+- `sym_eq_rowMat`, `sym_eq_one`, `sym_rowMat_congr`: every symbol equals the standard symbol of `(0 −1; 1 t)`
+  (bottom row `(1 : t)`, `t` modulo `N`) or of the identity (bottom row `(0 : 1)`), and `sym_one`: the latter is
+  `∫₀^{i∞} f`.
+
+**Worked example.** `p = 2`, the path `{0, ∞}`. The three matrices send it to `{0, ∞}` (doubling), `{0, ∞}`
+(halving) and `{1/2, ∞}` (halving after a shift). So `λ·I = 2I + ∫_{1/2}^{∞} f = 3I − ∫_0^{1/2} f`, with
+`I = ∫₀^{i∞} f`: `(3 − λ)·I = ∫₀^{1/2} f`, S36's `manin_relation`. With `λ = −2` (levels 11, 37, 389) this is
+`5I = ∫₀^{1/2} f`, and `{0, 1/2}` is a closed path. For another path, `{0, 1/3}` goes to `{0, 2/3}`, `{0, 1/6}` and
+`{1/2, 2/3}`.
+
+**The picture.** `T₂` is a correspondence: each point `z` is sent to three points, `2z`, `z/2` and `(z + 1)/2`
+(the three lattices of index 2). A path is sent to three paths. An eigenform is a way of weighing paths for which
+the three images together weigh `λ` times the original. S36 used this for one path; now it holds for every path, so
+it can be iterated and combined.
+
+**Analogy** (analogy only). A transfer matrix: `T₂` moves weight from a path to its three images, and an eigenform
+is a stationary weighing up to the factor `λ`.
+
+**Ladder line.**
+- **Rung.** Aimed at rung 2 of the point ladder: the analytic side `L(E, 1) = 0` for 389a1, to stand beside the
+  rank 2 proved in S51.
+- **Twin.** On the cycle side the Hecke operators are themselves cycles (S48 stage 4, the isogeny cycles `T_n` on
+  `E × E`); here the same correspondences act on paths.
+- **The eta quotient.** S51 stage 7: the Eisenstein part of the symbols is the winding of the eta quotient
+  (`Φ_N`); the eigenvalue `1 + p` belongs to it, and `1 + p − λ` measures the distance from it.
+- **Landscape.** For `Δ` the same relation with `λ = τ(p)` holds in weight 12.
+
+**Ledger rows** (S52, step 2(a)).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| Step 2(a): `hecke_cuspIntegral` at `p = 2` on the path `{g0, g∞}` | the three images are one or two unimodular paths each, four in all: `T₂` on symbols | later step | 2(b) |
+| Step 2(a): symbols depend on `(c : d)` | at a prime level the symbols are `N + 1` complex numbers with the 2-term and 3-term relations and the `T₂` relation: a finite linear system | later step | 2(b), 2(c) |
+| Step 2(a): the relation holds for every prime `p ∤ N` | `T₃` on symbols, to separate eigenforms where `T₂` does not | recorded: not needed at 37 and 389, where `a₂ = −2` is a simple root (S51 stage 7, by script) | — |
+| Step 2(a): the statement is for integrals of one form | the same for TauCeti's abstract modular symbols and their period pairing | out of scope for S52: S36's integrals are enough for the values | — |
+
 ### CS-R1b: from 11a3 to 11a1 (the curve of `BSDInputs11`)
 
 **Closed in step 1(b)** (below): the identification did not need TauCeti's `veluCurve`. Vélu's two functions were written down, their equation proved with an explicit cofactor, and the `Isogeny` built directly. The sheet is kept as written.
@@ -443,5 +510,9 @@ prime 2 is one that reads a parity. An event that either detector vetoes is not 
 | 2 | The 5-isogeny `E₃ → E₁` as a `Hom`; rank 0 for 11a1; `BSDInputs11.rank` discharged | 1(b) | done |
 | 3 | `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` | 1(c) | done |
 | 4 | The parity route on 37a1, replacing the real cut | 1(d) | done: yes, it does |
-| 5 | Steps 2–7 of the table above | 2–7 | next: step 2 |
+| 5 | Step 2(a): the Hecke relation on every path between cusps; symbols depend on the bottom row | 2(a) | done |
+| 5b | Step 2(b): `T₂` on Manin symbols (the four terms `(c : 2d)`, `(2c : d)`, `(2c : c + d)`, `(c + d : 2d)`), the symbols as a function on the projective line over `ℤ/N` | 2(b) | next |
+| 5c | Step 2(c): a checked linear certificate; at level 37, `∫₀^{i∞} f = 0` for the form with `a₂ = −2` | 2(c) | after 5b |
+| 5d | Step 2(d): at level 389, `∫₀^{i∞} f = 0` for the form with `a₂ = −2`: the central value of the rank-2 curve vanishes, with even sign | 2(d) | after 5c |
+| 5e | Steps 3–7 of the table above | 3–7 | not started |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |
