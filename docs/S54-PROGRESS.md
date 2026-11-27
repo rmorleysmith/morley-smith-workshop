@@ -260,3 +260,16 @@ the corpus, not a named input. What it does not yet give: `eta32Series` as the `
 By-products, reusable: Jacobi's `∏(1 − xⁿ)³ = Σ(−1)^m(2m + 1)x^{m(m+1)/2}` in finite form is the identity behind
 Ramanujan's proofs of the partition congruences and it writes `Δ = (η³)⁸` as an eight-fold sum; Gauss's
 `∏(1 − xⁿ)²/(1 − x^{2n}) = Σ(−1)^m x^{m²}` is the theta function of the lattice `ℤ`.
+
+### Stage 2(a) at level 32, and the statement on the cusp form (27 Nov 2026)
+
+`[Lean]` `S54/Eta32Form.lean`, standard axioms.
+- `eta32Form`: **`η(4z)²η(8z)²` is a cusp form of weight 2 on `Γ₁(32)`**, from TauCeti's `etaQuotientCuspForm`. Its
+  orders at `c = 1, 2, 4, 8, 16, 32` are `1/32, 1/8, 1/2, 1, 1, 1`.
+- `qExpansion_eta32Form_coeff`: its `q`-expansion is `eta32Series` (the pattern of `S52/EtaPairForm.lean`).
+- **`modularity_curve32`: for every prime `p`, `(qExpansion 1 eta32Form).coeff p = a_p(y² = x³ − x)`.**
+
+This is the modularity of `E_i` (32a2) at every prime, with no named input. In S52 the three-input BSD statement at
+11a1 carries `Modularity` as an input that we could not remove; at level 32 the corresponding statement is now a
+theorem. Not yet proved: the coefficients at composite `n` (the Hecke relations for `eta32Series`, from the lattice
+formula), and the nebentypus of `eta32Form` being trivial on `Γ₀(32)`.
