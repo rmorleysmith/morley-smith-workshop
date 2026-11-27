@@ -16,6 +16,10 @@ Plan: `docs/S55-PLAN.md`.
 - **27 Nov 2026, to the main session** (after the audit): "Good, stop creating walls for us please. Assume there are
   no walls until one presents itself, or ask me before declaring a wall. Continue please, and if we don't have these
   things anywhere, I'd suggest we create them using our approach."
+- **27 Nov 2026, to the main session** (with a screenshot of Wikipedia's table `E₈ = E₄²`, `E₁₀ = E₄E₆`,
+  `691E₁₂ = 441E₄³ + 250E₆²`, …, `236364091E₂₄ = …`, Garvan's identity and `Δ = (2π)¹²(E₄³ − E₆²)/1728`): "This is
+  probably what you need to push the eisenstein series further. And dedekinds eta function is related directly to
+  the modular discriminant."
 
 ## Steps 1, 2 and 5: `a_p ≡ 1 + p` modulo the torsion (27 Nov 2026)
 
@@ -79,6 +83,49 @@ boundary recursion (this file), and the congruence `a(n) ≡ σ*(n) (mod 5)` (S3
   (`NumberTheory/ModularForms/LevelOne/GradedRing.lean`), and in TauCeti in `q`-expansion form
   (`LevelOne/QExpansion.lean`); Mathlib defines `Δ` as `η²⁴`. See the audit below.
 
+## Step 7, continued: the Eisenstein table and its zeros (27 Nov 2026, on the owner's pointer)
+
+The owner sent the table of `E_k` in `E₄, E₆` with Garvan's identity. What the libraries had, from a listing of
+Mathlib `NumberTheory/ModularForms/{LevelOne, EisensteinSeries}` and TauCeti
+`NumberTheory/ModularForms/{LevelOne, EisensteinSeries, ThetaSeries}` at the pin, the TauCeti `main` file list, and a
+grep of both trees for `3617, 43867, 174611, 77683, 236364091, 1617, Garvan, Hankel` (27 Nov 2026):
+- Mathlib: every level-one form is a polynomial in `E₄, E₆` and they are algebraically independent
+  (`LevelOne/GradedRing.lean`), but no row of the table; `Δ := η²⁴` (`Discriminant.lean`) and
+  `Δ = (E₄³ − E₆²)/1728`; the coefficients `−(2k/B_k)σ_{k−1}(n)` of `E_k` (`E_qExpansion_coeff`); the Sturm bound.
+- TauCeti: `E₈ = E₄²` through theta series of rank 16 (`ThetaSeries/Eisenstein.lean`, `thetaForm_eq_E₄_mul_E₄` and
+  `thetaForm_eq_E_eight`); the Bernoulli numbers to `B₃₈` (`Bernoulli/Values.lean`); `j = E₄³/Δ`
+  (`Analysis/Complex/ModularForms/LevelOne/JInputs.lean`). The numbers `3617, …` occur only in the Bernoulli values.
+
+Now `[Lean]`, standard axioms, `TauTrack/S55/EisensteinTable.lean`:
+- **every row of the table**, `E₈` to `E₂₄` (`E_eight_form` … `E_twentyFour_form`, pointwise `…_apply`), by the first
+  three `q`-coefficients and the level-one Sturm bound. `E₈ = E₄²` re-proves TauCeti's theta-series statement;
+  `691·E₁₂` was `LambdaLine.lean`.
+- **on the `λ`-line** (`E_sixteen_eq_lineForm` …): `E₁₆, E₁₈, E₂₀, E₂₂` are `E₄^a E₆^b` times one form
+  `E₄³ − λE₆²` of `ValenceLine.lean`, at `λ = −2000/1617, −5500/38367, −121250/53361, −20500/57183`; with `E₁₂` at
+  `−250/441`, all five bulk zeros sit at negative `λ`, that is at `j = 1728λ/(λ − 1) ∈ (0, 1728)`.
+- **Garvan's identity** (`garvan`): `Δ² = −691/(1728²·250)·det(E₄ E₆ E₈; E₆ E₈ E₁₀; E₈ E₁₀ E₁₂)`. Given the table it
+  is algebra: the determinant is `(E₄³ − E₆²)(E₁₂ − E₄³)`, and `691(E₁₂ − E₄³) = −250(E₄³ − E₆²)`.
+- **the zeros on the `j`-line** (`j_of_E_twelve_eq_zero` …), from `E₄³ = jΔ` and `E₆² = (j − 1728)Δ`:
+
+  | `k` | at a zero of `E_k` |
+  |---|---|
+  | 12 | `691·j = 432000` |
+  | 16 | `j = 0` or `3617·j = 3456000` |
+  | 18 | `j = 1728` or `43867·j = 9504000` |
+  | 20 | `j = 0` or `174611·j = 209520000` |
+  | 22 | `j ∈ {0, 1728}` or `77683·j = 35424000` |
+  | 24 | `236364091·j² − 340364160000·j + 30710845440000 = 0` |
+
+  The leading coefficient is always the normaliser, the numerator of `B_k/(2k)`. So **the `j`-value of the zero of
+  `E₁₂` is `432000/691`**: Ramanujan's prime is the denominator of the point where `E₁₂` vanishes.
+- **reduced at `p = k + 1`, the zeros are supersingular** (`TauTrack/S55/EisensteinSupersingular.lean`, by `decide`):
+  `432000/691 ≡ 5 (mod 13)`, and `y² = x³ + x + 4` has `j = 5` and 14 points over `𝔽₁₃`; likewise `{0, 8}` at 17,
+  `{18, 7}` at 19, `{0, 3, 19}` at 23, each with an explicit curve of `p + 1` points.
+  `scripts/numerics/s55_supersingular.py` checks by counting every curve that these are all the supersingular
+  `j`-invariants at those primes. This is Deligne's theorem that `E_{p−1}` reduces to the Hasse invariant (Serre,
+  Bourbaki 416, 1972; Kaneko–Zagier 1998), checked at four primes: the bulk zeros of the Eisenstein series are the
+  supersingular curves, one prime at a time.
+
 ## Step 5, second half: the congruence against the gluing index (not matched)
 
 `c_p(η(4z)⁶) ≡ 2p (mod 16)` is sharp: `c_p = 2p − 16k²` with `k` odd for `p ≡ 5 (mod 8)`. S48 stage 11(b) has
@@ -106,7 +153,9 @@ and no statement linking them has been found. The conjecture of the plan, §3(g)
 ## Where S55 stands
 
 Steps 1–5 are in Lean (5: the congruence; its comparison with S48 is open). Steps 6 and 7 were already in the corpus,
-and the one missing piece of 7 (`E₁₂` on the `λ`-line) is now in Lean. Step 8: Hecke on cusp divisors is unbuilt
+and the one missing piece of 7 (`E₁₂` on the `λ`-line) is now in Lean. On the owner's pointer the whole Eisenstein table `E₈`–`E₂₄`, Garvan's identity, the
+`j`-values of the zeros and their supersingular reductions at 13, 17, 19, 23 followed (`EisensteinTable.lean`,
+`EisensteinSupersingular.lean`). Step 8: Hecke on cusp divisors is unbuilt
 (no library has a Jacobian of a modular curve; per the owner's rule of 27 Nov it is to be built, not called a
 wall), the valence formula is applied on the `λ`-line in Lean, and the owner's question (h) waits on him.
 Nothing in S55 is conditional on a named input.
