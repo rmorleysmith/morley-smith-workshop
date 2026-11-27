@@ -336,3 +336,30 @@ marked beside it. To be read before the package quotes any of them (stage 15).
   711–750. `[source, P]` for the existence of the paper and the definition of `θ_M` from modular symbols; the shape of
   the conjectures (weak vanishing `θ_M ∈ I^r`; the leading term in `I^r/I^{r+1}` as a `G`-valued regulator) is
   `[memory]` until the paper is read. Stage 12(B) checks only weak vanishing, by script.
+
+## 9. The `p`-adic `L`-function and Iwasawa theory (stage 12(C)(i), 27 Nov 2026)
+
+Read by one reader (a fetch agent); its report is summarised here.
+- K. Kato, "p-adic Hodge theory and values of zeta functions of modular forms", Astérisque 295 (2004), Theorem
+  17.4 `[source, P]` (the numdam text, OCR noisy). Hypothesis: good ordinary reduction at `p`. (1) `X` is
+  `Λ`-torsion. (2) `L_p ∈ Λ ⊗ ℚ`, and `length_𝔭 X ≤ ord_𝔭 L_p` at every height-one prime `𝔭` not containing `p`.
+  (3) Under `p ≠ 2` and the big-image condition 12.5.2 (the image of `Gal(ℚ̄/ℚ(ζ_{p^∞}))` contains `SL₂(ℤ_p)`), the
+  same at every height-one prime, with `L_p ∈ Λ`. Stage 12(C)(i) uses only (1) and (2) at `𝔭 = (T)`; nothing there
+  excludes `p = 3`.
+- B. Mazur, "Rational points of abelian varieties with values in towers of number fields", Invent. Math. 18 (1972):
+  the control theorem (finite kernel and cokernel of `Sel_{p^∞}(E/ℚ_n) → Sel_{p^∞}(E/ℚ_∞)^{Γ_n}` at good ordinary
+  `p`) `[source, S]`, from Greenberg, "Iwasawa theory for elliptic curves" (arXiv math/9809206), Thm 1.2. The step
+  `corank Sel(ℚ) ≤ ord_T char(X)` is `[hand]` (structure theorem), and is the chain of Stein–Wuthrich §10.
+- W. Stein and C. Wuthrich, "Algorithms for the arithmetic of elliptic curves using Iwasawa theory", Math. Comp. 82
+  (2013) `[source, P]` (author preprint). Thm 6.1 (Schneider, Perrin-Riou, Jones): `ord_T char(X) ≥ r`, with equality
+  if and only if the `p`-adic height is non-degenerate and `Ш[p^∞]` is finite. Thms 7.3, 7.4: `char(X)` divides
+  `L_p` (integrally when `ρ_p` is surjective, up to `p^m` otherwise). **Thm 12.3: for the rank-2 curve of conductor
+  389, `Ш[p] = 0` for every good ordinary `p < 48 859` except `p = 16 231`**, the exception because `v_p(Reg_p) = 3`
+  there. Thm 1.1: `Ш[p] = 0` for curves of rank `≥ 2`, conductor `≤ 30 000`, non-CM, good ordinary `5 ≤ p < 1000`
+  with `ρ̄_p` surjective. The reader did not match their example curve to 389a1 beyond conductor and rank.
+- B. Mazur, J. Tate and J. Teitelbaum, "On p-adic analogues of the conjectures of Birch and Swinnerton-Dyer",
+  Invent. Math. 84 (1986) `[source, S]`, from Greenberg and from Stein–Wuthrich Conj. 5.1. The functional equation
+  `L_p(E, 2 − s) = w_E⟨N⟩^{s−1}L_p(E, s)`; the conjecture `ord_{T=0} L_p = r` at good ordinary `p`, and
+  `L_p^*(E, 0) = (1 − 1/α)²·∏c_v·#Ш/#E(ℚ)_tors²·Reg_γ`, `Reg_γ = Reg_p/log_p(κ(γ))^r`, as an exact equality. The
+  measure's normalisation in `padic_L.py` is `[memory]`; the checks (distribution relation, `a₀ = (1 − 1/α)²[0]`)
+  confirm it.

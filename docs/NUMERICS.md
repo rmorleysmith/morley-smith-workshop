@@ -1099,3 +1099,15 @@ exact integers; asserting. Record: `docs/S51-PROGRESS.md`, stage 12(B). For ever
 `[a/ℓ] = φ⁺({∞, a/ℓ})` by Manin's trick; `[−r] = [r]`; `Σ_{a=1}^{ℓ−1}[a/ℓ] = (a_ℓ − 2)[0]` with `a_ℓ` from point counts.
 11a1: `θ_ℓ ∉ I` iff `a_ℓ ≠ 2`. 37a1: `θ_ℓ ∈ I` always; not in `I²` at some odd `p | ℓ − 1` (96 of 108 pairs).
 389a1: `θ_ℓ ∈ I² ⊗ ℤ_(p)` at all 108 pairs; not in `I³` at 96. Membership decided in `ℤ[T]/((1 + T)^n − 1)`.
+
+## S51 stage 12(C)(i): the p-adic L-functions of 11a1, 37a1, 389a1 and their order at T = 0 (27 Nov 2026, `scripts/numerics/padic_L.py`)
+
+Run with `~/Math/Fugue/04-verify/.venv/bin/python` (it loads `mazur_tate.py`, which loads `eisenstein_split.py`);
+14 seconds; exact integers modulo `p^M`; asserting. Record: `docs/S51-PROGRESS.md`, stage 12(C)(i). At every good
+ordinary odd `p < 14`: the unit root `α` of `x² − a_p x + p` to `p^M`; the Mazur–Swinnerton-Dyer measure
+`μ(a + p^n) = α^{−n}[a/p^n] − α^{−n−1}[a/p^{n−1}]`, its distribution relation checked at every level below `n`; the
+Riemann sum `Σ_j c_j (1 + T)^j` equal to `L_p(E, T)` modulo `(1 + T)^{p^{n−1}} − 1`, so `a₀, a₁, a₂` exact modulo
+`p^{n−1}` (`n = 7, 5, 4, 3, 3` at `p = 3, 5, 7, 11, 13`); `a₀ = (1 − 1/α)²[0]`. 11a1: order 0 at 3, 5, 7, 13.
+37a1: order exactly 1 at 5, 7, 11, 13 (3 is supersingular). 389a1: `a₀ = a₁ = 0` and `a₂` a `p`-adic unit at
+3, 5, 7, 11, 13 (`a₂ ≡ 704, 277, 130, 37, 7` modulo `3⁶, 5⁴, 7³, 11², 13²`): order exactly 2. For each tested `p` a
+prime `ℓ` with `a_ℓ ≢ 1 + ℓ (mod p)` (residual irreducibility), except 11a1 at 5.

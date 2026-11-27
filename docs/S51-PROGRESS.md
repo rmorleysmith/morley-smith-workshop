@@ -57,6 +57,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 11+(b) | Generalised BSD `[Lean]` (`GeneralisedBSD.lean`), on the owner's question (27 Nov 2026). **The centre clause of Beilinson–Bloch–Kato as a Lean `Prop` (`CentreClause`); BSD's rank clause is that clause in codimension 1 with `CH¹ = Cl(ℚ[E])`, through TauCeti's `E(ℚ) ≃+ Cl(ℚ[E])`; at every level and weight, root number `−1` makes the clause predict a cycle of infinite order; the Euler factor of `f ⊗ f ⊗ f` is `Sym³ · (f at s − 1)²`; the Euler factor of `H⁴(E³)` has the `ζ(s − 2)` factor exactly `dim Hdg⁴(E³) = 6` times (and 20 for `E⁴`); `ζ(s − 2)^d·G` has a pole of order exactly `d` at 3.** Standard axioms | done 27 Nov 2026 | see git log |
 | 12(A) | R5 `[script]` (`heegner_389a.py`). **The Heegner wall at 389, exactly: for all 19 fundamental `−d ≥ −120` with 389 split, the trace `y_K = Σ φ(τ_j)` of the Heegner points is `0` in `C/Λ_E` (to `10⁻²⁰`), while for `h(−d) ≥ 2` a single Heegner point is not torsion of order `≤ 1000`.** Forced by Gross–Zagier: `ord L(E/K, s) = 2 + ord L(E_{−d}, s)` is odd, so `≥ 3` | done 27 Nov 2026 | see git log |
 | 12(B) | R5 `[script]` (`mazur_tate.py`). **The Mazur–Tate elements `θ_ℓ ∈ ℤ[(ℤ/ℓ)^×]` climb the ladder: for every prime `ℓ < 400` off the level, `θ_ℓ` of 11a1 is outside the augmentation ideal `I` (except the two `ℓ` with `a_ℓ = 2`), `θ_ℓ` of 37a1 is in `I` and, at 96 of the 108 pairs `(ℓ, p)` with `p` an odd prime dividing `ℓ − 1`, not in `I²`; `θ_ℓ` of 389a1 is in `I²` at every pair and, at 96 of 108, not in `I³`.** Exact (integers): modular symbols from stage 7 by Manin's continued-fraction trick, the Hecke relation `Σ[a/ℓ] = (a_ℓ − 2)[0]` asserted at every `ℓ`, and membership in `I^k` decided in `ℤ[T]/((1 + T)^{ℓ−1} − 1)` locally at each odd `p` | done 27 Nov 2026 | see git log |
+| 12(C)(i) | R5 `[script]` (`padic_L.py`). **The `p`-adic `L`-function of 389a1 vanishes to order exactly 2 at `p = 3, 5, 7, 11, 13`** (`a₀ = a₁ = 0`, `a₂` a `p`-adic unit, exact modulo `3⁶, 5⁴, 7³, 11², 13²`), against order 1 for 37a1 and order 0 for 11a1 at the same primes. Mazur–Swinnerton-Dyer measure from stage 7's modular symbols; distribution relation and interpolation asserted; residual irreducibility witnessed at each `p`. With Kato's divisibility and Mazur's control theorem (`[source]`, §9 of `S51-SOURCES.md`) and the Lean rank 2 (9(d)(ii)): **`Ш(389a1)[p^∞]` is finite at these five primes** | done 27 Nov 2026 | see git log |
 | 13 | T3, T4: the seed `P₀`; Schoen, the sixfold; exterior powers (CS5) | | |
 | 14 | E5: eta quotients spanning cusp forms; the bridge to S50 (record only) | | |
 | 15 | D4: cold review; `docs/S51-INPUTS.md` completed | | |
@@ -77,7 +78,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 9 | Exact ranks by 2-descent | R3 | `[Lean]` | 9 | 9(a) done: `#Sel₂(37a1) = 2` by script, and a Lean route that needs no image at 2; 9(b) done: the parity at 2 in Lean, general and for the field of 148; 9(c) done: `rank 37a1 = 1`, `E(ℚ) ≅ ℤ`, `#Sel₂ = 2` in Lean; 9(d)(i) done: rank 389a1 = 2 and rank 5077a1 = 3 by script, through `h = 1, 2` of the cubic fields; 9(d)(ii) done: `rank 389a1 = 2`, `E(ℚ) ≅ ℤ²`, `#Sel₂ = 4` in Lean, with class number 1 for the field of 1556; 9(d)(iii) done: `rank 5077a1 = 3`, `E(ℚ) ≅ ℤ³`, `#Sel₂ = 8` in Lean, with class number 2 for the field of 20308; 9(e)(i) done: `#Sel₂ = 2^r·#E[2]·#Ш[2]` for TauCeti's `Ш`, and `Ш[2] = 0` for 389a1 and 5077a1, in Lean; 9(e)(ii) done: `Ш(37a1)[2] = 0` and the generator class of `E(ℚ)/2E(ℚ)` in Lean. **Stage 9 complete** |
 | 10 | Codimension 2 on `Eⁿ` | T2 | `[script]`, `[Lean]` | 10 | 10(a) done: the counts `n²(n² − 1)/12` and `C(n, 2)²`, the span by products of divisors (`n ≤ 6`), and the pole at `s = 3` (Frobenius exact, means) by script; 10(b) done: `n = 2, 3` in Lean, both cases, degrees 2 and 4; 10(c) done: codimension 3 on `E⁶` (175, 400) spanned by triple products, and integral index 1 in codimension 2 for `n ≤ 4`, by script. Stage 10 complete |
 | 11 | The functional equation at level `N`; the analytic half for 37a1 | R4 | `[Lean]` | 11 | done: TauCeti had the sign theorems; ours is the prime-level `a_p = −1` corollary and `rank ≤ ord` for 37a1 under `Modularity37` |
-| 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | (A) done: the Heegner traces vanish at 389; (B) done: Mazur–Tate's `θ_ℓ` in `I^r` at ranks 0, 1, 2, exactly `r` at most pairs; (C)–(F) next |
+| 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | (A) done: the Heegner traces vanish at 389; (B) done: Mazur–Tate's `θ_ℓ` in `I^r` at ranks 0, 1, 2, exactly `r` at most pairs; (C)(i) done: the `p`-adic `L`-function of 389a1 has order exactly 2 at five primes, so `Ш(389a1)[p^∞]` is finite there (with Kato and Mazur); (C)(ii) next (the `p`-adic regulator and the leading coefficient), then (D)–(F) |
 | 13 | Beyond products of divisors; the seed `P₀` | T3 | `[Lean]`, CS | 13 | |
 | 14 | Exterior powers of Hodge structures | T4 | `[Lean]` or CS5 | 13 | |
 | 15 | Eta quotients spanning cusp forms | E5 | `[source]`, `[script]` | 14 | |
@@ -496,6 +497,11 @@ scope (with the reason). No row stays blank.
 | Stage 12(B): `θ_ℓ(389a1) ∈ I²` everywhere tested, and not in `I³` at 96 of 108 pairs | Mazur–Tate's refined conjecture gives the image of `θ_ℓ` in `I²/I³` as `#Ш·∏c_v/#E(ℚ)_tors²` times a `G`-valued regulator, the determinant of their height pairing of the two generators with values in `(ℤ/ℓ)^× ⊗ (ℤ/ℓ)^×` (`[memory]` for the exact shape). The 12 pairs where `θ_ℓ ∈ I³` are then the `(ℓ, p)` where that determinant vanishes modulo `p` | later: the leading-term check is a script (the generators `(0, 0)`, `(−1, 1)` of 389a1 from stage 9 and discrete logarithms in `E(𝔽_ℓ)`), once Mazur–Tate's pairing is read from the paper; recorded here and in CS-R2 | CS-R2 |
 | Stage 12(B): the same at 5077a1 (rank 3, `θ_ℓ ∈ I³`) | the exact modular symbols at level 5077 need the plus quotient of dimension `≈ 423` over `ℚ`; the stage-7 code (rational elimination) does not reach it in reasonable time | out of scope for S51: a sparse modular-symbol solver over `𝔽_p` with rational reconstruction is a new tool; recorded for the review | — |
 | Stage 12(B): the order of `θ_ℓ` is a rank read off the group ring, with no `L`-value and no analytic continuation | it is the `p`-adic and "mod `ℓ`" shadow of the centre clause (`GeneralisedBSD.lean`); in Lean, `ℤ[G]`, the augmentation ideal and its powers exist (Mathlib `MonoidAlgebra`, `Ideal.pow`), and the Manin-symbol values are finite data | later: a Lean statement "`θ_7(389a1) ∈ I²`" from the six integers `[a/7]` is reachable by `decide`, but the integers themselves rest on the stage-7 script (no modular symbols of a given newform in Lean); recorded for the review, not staged | — |
+| Stage 12(C)(i): `ord_T L_p(389a1) = 2` at `p = 3, 5, 7, 11, 13` | with Kato 17.4(2), Mazur's control and the Lean rank: `Ш(389a1)[p^∞]` finite and Schneider's `p`-adic height non-degenerate at these primes (Stein–Wuthrich Thm 6.1) | pursued: this entry (`[script]` + `[Lean]` + `[source]`); Stein–Wuthrich Thm 12.3 already has `Ш[p] = 0` for all good ordinary `p < 48 859` but 16 231 | 12(C)(i) |
+| Stage 12(C)(i): `a₂` is a `p`-adic unit at all five primes | `p`-adic BSD (Mazur–Tate–Teitelbaum, as quoted by Stein–Wuthrich Conj 5.1) predicts `a₂ = (1 − 1/α)²·Reg_γ` (`Ш`, `c_v`, torsion all 1), `Reg_γ = Reg_p/log_p(γ)²`. So `v_p(Reg_γ) = −2v_p(1 − 1/α)`: 0 at 5, 7, 11, 13 and `−2` at 3 (anomalous, `α ≡ 1 mod 3`). With Kato's integral divisibility this would give `Ш[p^∞] = 0` | next sub-stage: 12(C)(ii), Schneider's height of `(0, 0)`, `(−1, 1)` (Mazur–Stein–Tate's algorithm, `E₂` by Kedlaya or by integrality of `σ`) | 12(C)(ii) |
+| Stage 12(C)(i): `a₁ ≡ 0` at 389 to the precision | forced by the functional equation `L_p(E, 2 − s) = w⟨N⟩^{s−1}L_p(E, s)` with `w = +1` (Greenberg, `[source, S]`); a check of the symbols at `p`-power denominators, not an independent fact | recorded; no further action | — |
+| Stage 12(C)(i): the same chain at 5077a1 | `ord_T L_p = 3` would give `Ш(5077a1)[p^∞]` finite, rung 3 | out of scope for S51: the level-5077 symbols (12(B) row) | — |
+| Stage 12(C)(i): the chain in Lean | TauCeti has `Λ ≅ ℤ_p[[T]]` (`powerSeriesCoordinate`) and Mathlib has abstract `p`-adic measures (`Padics/Measure`); neither library has Selmer groups over `ℚ_∞`, the structure theorem for `Λ`-modules, the control theorem, or Kato's Euler system | out of scope for S51: Iwasawa theory of elliptic curves is absent from every library; a named-input version (Kato's inequality as input) would hide the content; recorded for the review | — |
 | Stage 10(a), twin: the Hodge classes of `Eⁿ` are the spin singlets of `2k` fermions on `n` orbitals (Weyl–Paldus at `S = 0`), and CM breaks `SU(2)` to `U(1)` | a physical reading of the counts and of the span by products of divisors (singlet pairs) | pursued: `docs/PHYSICS-LINKS.md` A19 | — |
 
 ## Stage 0(a): library scan (26 Nov 2026)
@@ -2635,3 +2641,88 @@ quadrupole. Rank 2 is a quadrupole.
 - **The eta quotient.** It enters through stage 7: the Eisenstein part, cut off by `T₂ − 3`, is where the eta
   quotient's class lives; `φ⁺` of 389a1 lies off it (`3 − a₂ = 5` is prime to `n₃₈₉ = 97`).
 - **Landscape.** At 11 the order is 0 except where `a_ℓ = 2`; the level-11 form is the bottom rung of this ladder too.
+
+## Stage 12(C)(i) (R5, script): the `p`-adic `L`-function at rank 2, and `Ш(389a1)[p^∞]` finite at five primes (27 Nov 2026)
+
+`scripts/numerics/padic_L.py`, `[script]`, exact (integers modulo `p^M`), 14 seconds (it reruns 12(B) and stage 7
+first). Sources, graded in `docs/S51-SOURCES.md` §9: Mazur–Tate–Teitelbaum (1986), Kato (2004), Mazur (1972),
+Stein–Wuthrich (2013).
+
+**Objects.**
+- A prime `p` of **good ordinary reduction** (old word: the reduction modulo `p` has non-zero **Hasse invariant**):
+  `p ∤ N` and `p ∤ a_p`. The **unit root** `α ∈ ℤ_p^×` of `x² − a_p x + p`: the eigenvalue of Frobenius that is a
+  `p`-adic unit (the other is `p/α`).
+- The **cyclotomic `ℤ_p`-extension** `ℚ_∞ = ⋃ ℚ_n`, `ℚ_n ⊂ ℚ(ζ_{p^{n+1}})` of degree `p^n`; its Galois group
+  `Γ ≅ 1 + pℤ_p` (by the cyclotomic character), with generator `γ = 1 + p`.
+- The **Iwasawa algebra** `Λ = ℤ_p[[Γ]] ≅ ℤ_p[[T]]`, `γ ↦ 1 + T` (in TauCeti: `powerSeriesCoordinate`).
+- The **Mazur–Swinnerton-Dyer measure** `μ` on `ℤ_p^×`, a finitely additive `ℤ_p`-valued function on residue classes:
+  `μ(a + p^nℤ_p) = α^{−n}[a/p^n] − α^{−n−1}[a/p^{n−1}]`, with `[r]` the modular symbol of 12(B). The **`p`-adic
+  `L`-function** `L_p(E, T) = ∫ (1 + T)^{log_γ⟨x⟩} dμ(x) ∈ Λ`, `⟨x⟩ = x/ω(x)`, `ω` the Teichmüller character.
+- The **`p`-primary Selmer group** `Sel_{p^∞}(E/F) ⊂ H¹(F, E[p^∞])`; over `ℚ_∞` its Pontryagin dual
+  `X = X(E/ℚ_∞)` is a finitely generated `Λ`-module; when it is torsion, the structure theorem gives
+  `X ~ ⊕ Λ/(f_i)` (up to finite modules), and its **characteristic ideal** is `char(X) = (∏ f_i)`.
+
+**Morphisms.** The **augmentation** `Λ → ℤ_p`, `T ↦ 0` (descending from `ℚ_∞` to `ℚ`); the restriction
+`Sel_{p^∞}(E/ℚ) → Sel_{p^∞}(E/ℚ_∞)^Γ` (Mazur's control theorem); the **Kummer map**
+`E(ℚ) ⊗ ℚ_p/ℤ_p → Sel_{p^∞}(E/ℚ)`; and interpolation, `L_p(E, 0) = (1 − 1/α)² L(E, 1)/Ω⁺`.
+
+**Result** `[script]`. Write `L_p(E, T) = Σ a_k T^k`. Modulo `w_{n−1}(T) = (1 + T)^{p^{n−1}} − 1`, `L_p` equals the
+Riemann sum `Σ_j c_j (1 + T)^j`, `c_j = Σ_a μ(ω(a)γ^j + p^n)`, and for `p` odd `a₀, a₁, a₂` are exact modulo
+`p^{n−1}` (`n = 7, 5, 4, 3, 3` at `p = 3, 5, 7, 11, 13`).
+- **Checks.** `α² − a_pα + p ≡ 0`; the distribution relation `μ(a + p^k) = Σ_{b ≡ a} μ(b + p^{k+1})` at every level
+  (the Hecke relation at `p`); `a₀ = (1 − 1/α)²[0]`.
+- **11a1** (rank 0): order 0 at `p = 3, 5, 7, 13`. At 5 (anomalous, `a₅ = 1`) `v₅(a₀) = 2`.
+- **37a1** (rank 1): `a₀ = 0`, `a₁` a unit at 5, 7, 11, and `v₁₃(a₁) = 1`: order exactly 1 at `p = 5, 7, 11, 13`
+  (3 is supersingular, `a₃ = −3`).
+- **389a1** (rank 2): **`a₀ = 0`, `a₁ ≡ 0` and `a₂` a `p`-adic unit at `p = 3, 5, 7, 11, 13`**: order exactly 2.
+  `a₂ ≡ 704 (3⁶)`, `277 (5⁴)`, `130 (7³)`, `37 (11²)`, `7 (13²)`. `a₁ = 0` exactly is forced by the functional
+  equation (sign `+1`); the computation confirms it to the precision.
+- **Residual irreducibility.** At each tested `p` some prime `ℓ` has `a_ℓ ≢ 1 + ℓ (mod p)`. For a semistable curve a
+  reducible `ρ̄_{E,p}` has semisimplification `1 ⊕ χ_p`, so this rules it out `[hand]`. The one exception is
+  11a1 at 5 (its rational 5-torsion). Finiteness below does not need it (Kato's 17.4(2) assumes only good ordinary
+  reduction); the integral divisibility of 12(C)(ii) does (Kato's 17.4(3): `p ≠ 2` and a big-image condition).
+
+**What follows: `Ш(389a1)[p^∞]` is finite for `p = 3, 5, 7, 11, 13`** (`[script]` + `[Lean]` + `[source]`; outline in
+`docs/PROOF-OUTLINES.md`). With `r = rank E(ℚ) = 2` (`[Lean]`, 9(d)(ii)):
+`2 ≤ corank Sel_{p^∞}(E/ℚ) ≤ ord_T char(X) ≤ ord_T L_p = 2`. The first inequality is the Kummer map. The second is
+Mazur's control theorem (`[source, S]`) with the structure theorem (`[hand]`). The third is Kato's Theorem 17.4(2)
+at the height-one prime `(T)` (`[source, P]`). So the corank of `Ш[p^∞] = Sel/(E(ℚ) ⊗ ℚ_p/ℤ_p)` is 0. The same chain
+gives `ord_T char(X) = 2 = r`: the order part of the `p`-adic BSD conjecture of Mazur–Tate–Teitelbaum, at rank 2, at
+five primes. By Schneider and Perrin-Riou (Stein–Wuthrich, Thm 6.1, `[source, P]`), `ord_T char(X) ≥ r` with
+equality if and only if Schneider's `p`-adic height pairing is non-degenerate and `Ш[p^∞]` is finite. **So the
+`p`-adic regulator of 389a1 is non-zero at these five primes** as well.
+
+This is Stein and Wuthrich's method, and they prove more (2013, Thm 12.3, `[source, P]`): `Ш(389a1)[p] = 0` for
+every good ordinary `p < 48 859` except 16 231, from the leading coefficient against the `p`-adic regulator. Our five
+primes re-derive the weaker statement (finiteness) on our own modular symbols. No novelty is claimed.
+
+**What is not claimed.** Finiteness of `Ш(389a1)` (all `p` at once); `Ш[p^∞] = 0` (that needs the leading
+coefficient against the `p`-adic regulator, sub-stage 12(C)(ii)); anything at 5077a1 (its symbols are out of reach,
+12(B)).
+
+**Worked example: 389a1 at `p = 5`, level `n = 2`** (precision 5). `[a/5] = −2, 2, 2, −2` for `a = 1, …, 4`, and the
+units modulo 25 are `ω(a)·6^j` with `ω = 1, 7, 18, 24`. In each `c_j` the `[·/5]` terms cancel
+(`−2 + 2 + 2 − 2 = 0`), so `c_j = α^{−2} Σ_a [ω(a)6^j/25] = α^{−2}·(0, 2, 2, 0, −4)` for `j = 0, …, 4`. Then
+`a₀ = α^{−2}·0 = 0`, `a₁ = Σ j c_j = α^{−2}(2 + 4 − 16) = −10α^{−2} ≡ 0`, and `a₂ = Σ C(j, 2)c_j = α^{−2}(2 − 24) =
+−22α^{−2}`. With `α ≡ 2 (mod 5)`, `α^{−2} ≡ 4`, so `a₂ ≡ 4·3 ≡ 2 (mod 5)`: not 0, and the order is 2. At level 5
+the same coefficient is `277 (mod 625)`.
+
+**Physical analogy** (analogy only). `X` is like a state space carrying a symmetry `γ`, and `char(X)` is like its
+characteristic polynomial in `T = γ − 1`. The order at `T = 0` counts the "zero modes", the directions that `γ`
+fixes. Iwasawa's main conjecture is then an identity of the form "spectral determinant = analytic partition
+function". Kato's divisibility is one inequality of that identity, and it is enough to count zero modes.
+
+**Ladder line.**
+- **Rung.** Rung 2's order now has an exact `p`-adic witness at five primes, and through Kato and Mazur it bounds
+  the Selmer corank. `Ш(389a1)[p^∞]` is finite at those primes. The complex order `ord_{s=1} L = 2` stays numerical
+  (stage 2). The wall of CS-R2 is finiteness of `Ш` at analytic rank `≥ 2`. Here, as in Stein–Wuthrich, it gives way
+  one prime at a time, never at all primes together.
+- **Twin.** On the cycle ladder over `𝔽_p`, the Tate conjecture for `E × E` is a theorem (stage 5(d)), and its `Ш`,
+  the Brauer group, is finite with order `n²`. Here the Selmer side is the `Ext¹` twin, finite one prime at a time.
+- **The eta quotient.** It enters through irreducibility. At prime level, a reducible `ρ̄_{E,p}` is Eisenstein:
+  `a_ℓ ≡ 1 + ℓ (mod p)`, the congruence of the eta quotient's Eisenstein series, possible only for `p ∣ n_N`
+  (stage 7). At 389 that is `n₃₈₉ = 97`, so the witnesses at `p ≤ 13` find what the eta quotient predicts. At 11 the
+  eta quotient's prime 5 is the one exception, where 11a1 is reducible.
+- **Landscape.** The level-11 form at 5 is anomalous (`a₅ = 1`) and Eisenstein at the same prime. Its `p`-adic
+  `L`-value, in our integral normalisation (`[0] = −2`), has `v₅ = 2`, all of it from the Euler factor
+  `(1 − 1/α)²`: `α(α − 1) = −5`, so `v₅(α − 1) = 1`.

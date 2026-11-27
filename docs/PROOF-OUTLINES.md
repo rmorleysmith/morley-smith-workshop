@@ -4901,3 +4901,21 @@ Arguments by hand on cited facts, with the linear algebra and the arithmetic ass
    match each target factor to a `fourFactor` atom and `ring`.
 6. **Edge.** `(s − 1)ζ(s) → 1` (Mathlib's `riemannZeta_residue_one`), so `(s − 1)^d ζ(s)^d G(s + 2) → G(3)`; shift by 2
    (S41's `HasPoleOfOrder.comp_sub`).
+
+### S51 stage 12(C)(i). `Ш(389a1)[p^∞]` is finite at `p = 3, 5, 7, 11, 13` (`scripts/numerics/padic_L.py`, 27 Nov 2026)
+
+`[script]` for step 1, `[Lean]` for step 2, `[source]` for steps 3, 4 and 6 (`docs/S51-SOURCES.md` §9), `[hand]`
+for 5.
+1. **The order is at most 2.** The coefficient `a₂` of `L_p(E, T)` is computed exactly modulo `p^{n−1}` from the
+   Riemann sum of the Mazur–Swinnerton-Dyer measure, and is a unit; so `ord_{T=0} L_p ≤ 2`.
+2. **The rank is 2.** `finrank_point_curve389a1` (stage 9(d)(ii)); the Kummer map puts `E(ℚ) ⊗ ℚ_p/ℤ_p` inside
+   `Sel_{p^∞}(E/ℚ)`, so its `ℤ_p`-corank is at least 2.
+3. **Kato** (Thm 17.4(1), (2); good ordinary reduction is the only hypothesis). `X(E/ℚ_∞)` is `Λ`-torsion, and
+   `length_𝔭 X ≤ ord_𝔭 L_p` at every height-one prime `𝔭 ∌ p`; at `𝔭 = (T)`: `ord_T char(X) ≤ ord_T L_p`.
+4. **Mazur's control theorem.** `Sel_{p^∞}(E/ℚ) → Sel_{p^∞}(E/ℚ_∞)^Γ` has finite kernel and cokernel, so the corank
+   of `Sel_{p^∞}(E/ℚ)` is the `ℤ_p`-rank of `X/TX`.
+5. **Structure theorem.** `X ~ ⊕ Λ/(f_i)`, so `rank_{ℤ_p} X/TX` is the number of `i` with `T ∣ f_i`, at most
+   `ord_T char(X)`. Hence `2 ≤ corank Sel ≤ ord_T char(X) ≤ ord_T L_p ≤ 2`: the corank of `Ш[p^∞]` is
+   `corank Sel − rank = 0`, and a cofinitely generated `ℤ_p`-module of corank 0 is finite.
+6. **Non-degeneracy.** `ord_T char(X) = r`, so by Schneider and Perrin-Riou (Stein–Wuthrich Thm 6.1) the `p`-adic height
+   pairing is non-degenerate.
