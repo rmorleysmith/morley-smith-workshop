@@ -208,5 +208,6 @@ Account: `docs/S54-PROGRESS.md`. Not a package yet: S54 is still running.
   the weight-3 form `F`. At `i` the same factorisation holds, `η(4z)⁶ = η(4z)²η(8z)²·θ(4z)²`
   (`eta16Series_eq_eta32Series_mul`): at both tori the transcendental part of `H²(E × E)` is the form of the curve
   times a theta series of the curve's lattice, i.e. the lattice sum with weight `α²` in place of `α`.
-- **What did not move.** No cycle class map; the Künneth step is `[hand]`. `F` is an integer `q`-series here, not
-  yet a modular form of weight 3 in Lean.
+  `F` is the `q`-expansion of a cusp form of weight 3 on `Γ₁(27)` (`eta27HexForm`, `trace_H2_curve27_form`,
+  `S54/Hodge27Form.lean`), built from TauCeti's `Θ_{A₂}` and level raising.
+- **What did not move.** No cycle class map; the Künneth step is `[hand]`.

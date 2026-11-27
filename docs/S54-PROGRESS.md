@@ -568,10 +568,18 @@ are the harmonic polynomials of degree 0, 1, 2 on the plane. This is the split
 of 25 Nov on the form side: the Hodge classes are the terms `3p + χ(p)·p` (Eisenstein, poles), and what is not
 algebraic is the theta series with the weight `α²`.
 
-**Not done.** `F` as a modular form of weight 3 on `Γ₀(27)` with character `χ₋₃` (the statement is about its integer
-`q`-series). TauCeti's `Θ_{A₂}` (`ThetaSeries/A2.lean`) is the same series as `Θ_hex` after the comparison of
-coefficients `#{X² + 3Y² = 4N} = 6Σ_{d ∣ N} χ₋₃(d)`, which is not written here. No cycle class map; the Künneth
-step is `[hand]`.
+**`F` is a cusp form** (27 Nov 2026, night; `S54/Hodge27Form.lean`, `[Lean]`, standard axioms). `eta27HexForm`, the
+cusp form `η(3z)²η(9z)²·Θ_{A₂}(3z)` of weight 3 on `Γ₁(27)`, is built from three library pieces: TauCeti's theta form
+of the root lattice `A₂` (Hecke–Schoeneberg, `ThetaSeries/A2.lean`), TauCeti's level-raising operator
+(`ModularForm.levelRaise`, `Degeneracy.lean`) and Mathlib's `CuspForm.mulModularForm`. Our part is the comparison
+`repNumber_A2`: the number of vectors of norm `2m` in `A₂` is the number of pairs `X² + 3Y² = 4m`, by the change of
+basis `(u, v) ↦ (2u − v, v)` from the simple roots. Hence `qExpansion_thetaA2_coeff` (the `q`-expansion of `Θ_{A₂}` is
+`thetaHex`), `qExpansion_eta27HexForm_coeff` (that of the cusp form is `eta27HexSeries`) and
+**`trace_H2_curve27_form`: for every prime `p ≠ 3`, `2p + a_p² = 3p + (p/3)·p + c_p(η(3z)²η(9z)²·Θ_{A₂}(3z))`**, the
+coefficient being that of the cusp form.
+
+**Not done.** The character of the form (`χ₋₃` on `Γ₀(27)`) is not stated; it is a cusp form on `Γ₁(27)`. No cycle
+class map; the Künneth step is `[hand]`.
 
 ## Where S54 stands (27 Nov 2026, end of the day)
 
@@ -583,7 +591,7 @@ step is `[hand]`.
 | C3 at 32: `a_p` by quartic Jacobi sums, Gauss's form | done `[Lean]` |
 | C2(a), C4 at 32: `η(4z)²η(8z)²` cusp form, `a_p = c_p` at every prime | done `[Lean]` (`modularity_curve32`) |
 | C6: Frobenius on `H²(E_i × E_i)`, with `η(4z)⁶` | done `[Lean]` (`trace_H2_eq_eta`) |
-| C6 at 27: Frobenius on `H²(E_ρ × E_ρ)`, with `η(3z)²η(9z)²·Θ_hex(3z)` | done `[Lean]` (`trace_H2_curve27`) |
+| C6 at 27: Frobenius on `H²(E_ρ × E_ρ)`, with the cusp form `η(3z)²η(9z)²·Θ_{A₂}(3z)` | done `[Lean]` (`trace_H2_curve27_form`) |
 | `τ` modulo 2 against both forms | done `[Lean]` |
 | C2(a), C4 at 27: `η(3z)²η(9z)²` cusp form, `a_p = c_p` at every prime | done `[Lean]` (`modularity_curve27`; CS-C4-27 closed 27 Nov 2026, first recorded as a wall) |
 | C1, C2(b), C2(c) | not started (small) |
