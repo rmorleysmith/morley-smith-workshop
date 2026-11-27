@@ -1111,3 +1111,13 @@ Riemann sum `Σ_j c_j (1 + T)^j` equal to `L_p(E, T)` modulo `(1 + T)^{p^{n−1}
 37a1: order exactly 1 at 5, 7, 11, 13 (3 is supersingular). 389a1: `a₀ = a₁ = 0` and `a₂` a `p`-adic unit at
 3, 5, 7, 11, 13 (`a₂ ≡ 704, 277, 130, 37, 7` modulo `3⁶, 5⁴, 7³, 11², 13²`): order exactly 2. For each tested `p` a
 prime `ℓ` with `a_ℓ ≢ 1 + ℓ (mod p)` (residual irreducibility), except 11a1 at 5.
+
+## S51 stage 12(C)(ii): the p-adic BSD formula at ranks 1 and 2 (27 Nov 2026, `scripts/numerics/padic_regulator.py`)
+
+Run with `~/Math/Fugue/04-verify/.venv/bin/python` (it loads `padic_L.py`); 38 seconds; exact rationals rounded
+`p`-adically, plus one mpmath calibration at 30 digits (margin `10⁻²⁰`); asserting. Record: `docs/S51-PROGRESS.md`,
+stage 12(C)(ii). Kedlaya's Frobenius matrix on `dx/Y, x dx/Y` (trace `a_p`, determinant `p`); the unit-root constant
+`c`; the Mazur–Tate `σ` integral for `c` and not for `c + 1`; Stein–Wuthrich's height `ĥ_p = 2 log_p(d/σ)`, quadratic
+and with the parallelogram law; Mazur–Stein–Tate's regulators of 389a1 at 5 and 7 reproduced; the calibration
+`√5·L(E, χ₅, 1)/ω₁ = 8, 4` against `Σχ₅(a)φ⁺(a/5) = −8, 4`. Then `a_r·log_p(1 + p)^r = (1 − 1/α)²Reg_p` modulo
+`p^{n−1+r}` for 389a1 (`r = 2`, `p = 3, 5, 7, 11, 13`) and 37a1 (`r = 1`, `p = 5, 7, 11, 13`).

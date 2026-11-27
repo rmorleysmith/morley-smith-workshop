@@ -4919,3 +4919,17 @@ for 5.
    `corank Sel − rank = 0`, and a cofinitely generated `ℤ_p`-module of corank 0 is finite.
 6. **Non-degeneracy.** `ord_T char(X) = r`, so by Schneider and Perrin-Riou (Stein–Wuthrich Thm 6.1) the `p`-adic height
    pairing is non-degenerate.
+
+### S51 stage 12(C)(ii). `Ш(389a1)[p^∞] = 0` at `p = 5, 7, 11, 13` (`scripts/numerics/padic_regulator.py`, 27 Nov 2026)
+
+`[script]` for steps 1–2, `[Lean]` and 12(C)(i) for step 3, `[source]` for steps 4–5, `[hand]` for 6.
+1. **The formula.** `a₂(λ_E)·log_p(γ)² = (1 − 1/α)²·Reg_p` modulo `p^{n+1}`, both sides of valuation 2. The regulator
+   is in Stein–Wuthrich's normalisation, and `L_p` is normalised by `Ω_E`.
+2. **Big image.** `a_ℓ ≢ 1 + ℓ (mod p)` for some `ℓ`, so `ρ̄_{E,p}` is irreducible.
+3. **Orders.** `ord_T L_p = 2 = rank = ord_T char(X)` (12(C)(i)).
+4. **Kato, integral.** `ρ̄_p` irreducible and `E` semistable give `ρ̄_p` surjective (Serre). For `p ≥ 5` this gives
+   `ρ_p` surjective (Stein–Wuthrich 7.2), so Kato's 17.4(3) applies: `char(X) ∣ L_p` in `Λ`, whence
+   `v_p(char(X)^*) ≤ v_p(L_p^*)` for the leading coefficients at `T = 0` (equal orders).
+5. **Schneider and Perrin-Riou.** With the `p`-adic height non-degenerate (step 1: `Reg_p ≠ 0`),
+   `char(X)^* = (1 − 1/α)²·Reg_γ·#Ш[p^∞]·∏c_v/#E(ℚ)_tors²` up to a `p`-adic unit.
+6. **Conclusion.** `v_p(#Ш[p^∞]) ≤ v_p(L_p^*) − v_p((1 − 1/α)²Reg_γ) = 0` by step 1, so `Ш[p^∞] = 0`.

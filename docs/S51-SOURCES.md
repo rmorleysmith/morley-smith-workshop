@@ -363,3 +363,18 @@ Read by one reader (a fetch agent); its report is summarised here.
   `L_p^*(E, 0) = (1 − 1/α)²·∏c_v·#Ш/#E(ℚ)_tors²·Reg_γ`, `Reg_γ = Reg_p/log_p(κ(γ))^r`, as an exact equality. The
   measure's normalisation in `padic_L.py` is `[memory]`; the checks (distribution relation, `a₀ = (1 − 1/α)²[0]`)
   confirm it.
+- Normalisation of the `p`-adic height (a second question to the same reader). Stein–Wuthrich (4.1)
+  `[source, P]`: `ĥ_p(P) = 2 log_p(e(P)/σ_p(P))`, `e(P)` the square root of the denominator of `x(P)`. There is no
+  `1/p`. The pairing carries the `1/2`, and `Reg_γ = Reg_p/log_p(κ(γ))^r`. Their footnote says the factor 2 relative
+  to Mazur–Stein–Tate is what makes the conjecture hold unmodified. Mazur–Stein–Tate, "Computation of p-adic heights
+  and log convergence", Doc. Math. Extra Vol. Coates (2006), (1.1) `[source, P]`: `h_p = (1/p) log_p(σ/d)`, with the
+  pairing `h(P) + h(R) − h(P + R)` (no `1/2`). Their §4.3 table gives the regulator of 389a1:
+  `1 + 2·5 + 2·5² + 4·5³ + 3·5⁴ + …` at 5 and `6 + 3·7² + 2·7³ + …` at 7. Stage 12(C)(ii) reproduces both, as
+  `Reg_p/p²` in Stein–Wuthrich's normalisation, and finds the formula exact with constant 1 in that normalisation.
+- K. Kedlaya, "Counting points on hyperelliptic curves using Monsky–Washnitzer cohomology", J. Ramanujan Math. Soc.
+  16 (2001) `[memory]`: the algorithm. The script's checks (trace `a_p`, determinant `p`) validate the implementation
+  without the paper. The relation of the unit-root line to `c` (Katz; Mazur–Stein–Tate §3) is `[memory]`. The script
+  checks it by the integrality of `σ`, which singles out `c`.
+- Serre, "Propriétés galoisiennes des points d'ordre fini des courbes elliptiques" (1972), Prop. 21: for a semistable
+  curve, `ρ̄_{E,p}` irreducible implies surjective `[memory]`. Stein–Wuthrich Prop. 7.2: for `p ≥ 5`, `ρ̄_p` surjective
+  iff `ρ_p` surjective `[source, P]`.

@@ -58,6 +58,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 12(A) | R5 `[script]` (`heegner_389a.py`). **The Heegner wall at 389, exactly: for all 19 fundamental `−d ≥ −120` with 389 split, the trace `y_K = Σ φ(τ_j)` of the Heegner points is `0` in `C/Λ_E` (to `10⁻²⁰`), while for `h(−d) ≥ 2` a single Heegner point is not torsion of order `≤ 1000`.** Forced by Gross–Zagier: `ord L(E/K, s) = 2 + ord L(E_{−d}, s)` is odd, so `≥ 3` | done 27 Nov 2026 | see git log |
 | 12(B) | R5 `[script]` (`mazur_tate.py`). **The Mazur–Tate elements `θ_ℓ ∈ ℤ[(ℤ/ℓ)^×]` climb the ladder: for every prime `ℓ < 400` off the level, `θ_ℓ` of 11a1 is outside the augmentation ideal `I` (except the two `ℓ` with `a_ℓ = 2`), `θ_ℓ` of 37a1 is in `I` and, at 96 of the 108 pairs `(ℓ, p)` with `p` an odd prime dividing `ℓ − 1`, not in `I²`; `θ_ℓ` of 389a1 is in `I²` at every pair and, at 96 of 108, not in `I³`.** Exact (integers): modular symbols from stage 7 by Manin's continued-fraction trick, the Hecke relation `Σ[a/ℓ] = (a_ℓ − 2)[0]` asserted at every `ℓ`, and membership in `I^k` decided in `ℤ[T]/((1 + T)^{ℓ−1} − 1)` locally at each odd `p` | done 27 Nov 2026 | see git log |
 | 12(C)(i) | R5 `[script]` (`padic_L.py`). **The `p`-adic `L`-function of 389a1 vanishes to order exactly 2 at `p = 3, 5, 7, 11, 13`** (`a₀ = a₁ = 0`, `a₂` a `p`-adic unit, exact modulo `3⁶, 5⁴, 7³, 11², 13²`), against order 1 for 37a1 and order 0 for 11a1 at the same primes. Mazur–Swinnerton-Dyer measure from stage 7's modular symbols; distribution relation and interpolation asserted; residual irreducibility witnessed at each `p`. With Kato's divisibility and Mazur's control theorem (`[source]`, §9 of `S51-SOURCES.md`) and the Lean rank 2 (9(d)(ii)): **`Ш(389a1)[p^∞]` is finite at these five primes** | done 27 Nov 2026 | see git log |
+| 12(C)(ii) | R5 `[script]` (`padic_regulator.py`). **The `p`-adic BSD formula of Mazur–Tate–Teitelbaum, `a_r·log_p(γ)^r = (1 − 1/α)²·Reg_p` (`Ш`, `c_v`, torsion all 1), holds for 389a1 (`r = 2`) at `p = 3, 5, 7, 11, 13` and for 37a1 (`r = 1`) at `p = 5, 7, 11, 13`, modulo `p^{n−1+r}`.** The `p`-adic regulator is computed from scratch: Frobenius on de Rham cohomology by Kedlaya's algorithm (trace `a_p`, determinant `p`), the unit-root line, the Mazur–Tate `σ` (pinned by integrality), heights in Stein–Wuthrich's normalisation. Checked against Mazur–Stein–Tate's published regulators of 389a1 at 5 and 7. The period normalisation `φ⁺ = −2λ_E` (389a1), `+2λ_E` (37a1) comes from `√5·L(E, χ₅, 1)/ω₁ = 8, 4` (20 digits). With Kato's integral divisibility: **`Ш(389a1)[p^∞] = 0` for `p = 5, 7, 11, 13`** (Stein–Wuthrich had it, Thm 12.3) | done 27 Nov 2026 | see git log |
 | 13 | T3, T4: the seed `P₀`; Schoen, the sixfold; exterior powers (CS5) | | |
 | 14 | E5: eta quotients spanning cusp forms; the bridge to S50 (record only) | | |
 | 15 | D4: cold review; `docs/S51-INPUTS.md` completed | | |
@@ -78,7 +79,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 9 | Exact ranks by 2-descent | R3 | `[Lean]` | 9 | 9(a) done: `#Sel₂(37a1) = 2` by script, and a Lean route that needs no image at 2; 9(b) done: the parity at 2 in Lean, general and for the field of 148; 9(c) done: `rank 37a1 = 1`, `E(ℚ) ≅ ℤ`, `#Sel₂ = 2` in Lean; 9(d)(i) done: rank 389a1 = 2 and rank 5077a1 = 3 by script, through `h = 1, 2` of the cubic fields; 9(d)(ii) done: `rank 389a1 = 2`, `E(ℚ) ≅ ℤ²`, `#Sel₂ = 4` in Lean, with class number 1 for the field of 1556; 9(d)(iii) done: `rank 5077a1 = 3`, `E(ℚ) ≅ ℤ³`, `#Sel₂ = 8` in Lean, with class number 2 for the field of 20308; 9(e)(i) done: `#Sel₂ = 2^r·#E[2]·#Ш[2]` for TauCeti's `Ш`, and `Ш[2] = 0` for 389a1 and 5077a1, in Lean; 9(e)(ii) done: `Ш(37a1)[2] = 0` and the generator class of `E(ℚ)/2E(ℚ)` in Lean. **Stage 9 complete** |
 | 10 | Codimension 2 on `Eⁿ` | T2 | `[script]`, `[Lean]` | 10 | 10(a) done: the counts `n²(n² − 1)/12` and `C(n, 2)²`, the span by products of divisors (`n ≤ 6`), and the pole at `s = 3` (Frobenius exact, means) by script; 10(b) done: `n = 2, 3` in Lean, both cases, degrees 2 and 4; 10(c) done: codimension 3 on `E⁶` (175, 400) spanned by triple products, and integral index 1 in codimension 2 for `n ≤ 4`, by script. Stage 10 complete |
 | 11 | The functional equation at level `N`; the analytic half for 37a1 | R4 | `[Lean]` | 11 | done: TauCeti had the sign theorems; ours is the prime-level `a_p = −1` corollary and `rank ≤ ord` for 37a1 under `Modularity37` |
-| 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | (A) done: the Heegner traces vanish at 389; (B) done: Mazur–Tate's `θ_ℓ` in `I^r` at ranks 0, 1, 2, exactly `r` at most pairs; (C)(i) done: the `p`-adic `L`-function of 389a1 has order exactly 2 at five primes, so `Ш(389a1)[p^∞]` is finite there (with Kato and Mazur); (C)(ii) next (the `p`-adic regulator and the leading coefficient), then (D)–(F) |
+| 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | (A) done: the Heegner traces vanish at 389; (B) done: Mazur–Tate's `θ_ℓ` in `I^r` at ranks 0, 1, 2, exactly `r` at most pairs; (C)(i) done: the `p`-adic `L`-function of 389a1 has order exactly 2 at five primes, so `Ш(389a1)[p^∞]` is finite there (with Kato and Mazur); (C)(ii) done: the `p`-adic BSD formula at rank 2 (389a1, five primes) and rank 1 (37a1, four primes), with the `p`-adic regulator from Kedlaya's algorithm, so `Ш(389a1)[p^∞] = 0` at `p = 5, 7, 11, 13` (with Kato); (D)–(F) next |
 | 13 | Beyond products of divisors; the seed `P₀` | T3 | `[Lean]`, CS | 13 | |
 | 14 | Exterior powers of Hodge structures | T4 | `[Lean]` or CS5 | 13 | |
 | 15 | Eta quotients spanning cusp forms | E5 | `[source]`, `[script]` | 14 | |
@@ -498,10 +499,16 @@ scope (with the reason). No row stays blank.
 | Stage 12(B): the same at 5077a1 (rank 3, `θ_ℓ ∈ I³`) | the exact modular symbols at level 5077 need the plus quotient of dimension `≈ 423` over `ℚ`; the stage-7 code (rational elimination) does not reach it in reasonable time | out of scope for S51: a sparse modular-symbol solver over `𝔽_p` with rational reconstruction is a new tool; recorded for the review | — |
 | Stage 12(B): the order of `θ_ℓ` is a rank read off the group ring, with no `L`-value and no analytic continuation | it is the `p`-adic and "mod `ℓ`" shadow of the centre clause (`GeneralisedBSD.lean`); in Lean, `ℤ[G]`, the augmentation ideal and its powers exist (Mathlib `MonoidAlgebra`, `Ideal.pow`), and the Manin-symbol values are finite data | later: a Lean statement "`θ_7(389a1) ∈ I²`" from the six integers `[a/7]` is reachable by `decide`, but the integers themselves rest on the stage-7 script (no modular symbols of a given newform in Lean); recorded for the review, not staged | — |
 | Stage 12(C)(i): `ord_T L_p(389a1) = 2` at `p = 3, 5, 7, 11, 13` | with Kato 17.4(2), Mazur's control and the Lean rank: `Ш(389a1)[p^∞]` finite and Schneider's `p`-adic height non-degenerate at these primes (Stein–Wuthrich Thm 6.1) | pursued: this entry (`[script]` + `[Lean]` + `[source]`); Stein–Wuthrich Thm 12.3 already has `Ш[p] = 0` for all good ordinary `p < 48 859` but 16 231 | 12(C)(i) |
-| Stage 12(C)(i): `a₂` is a `p`-adic unit at all five primes | `p`-adic BSD (Mazur–Tate–Teitelbaum, as quoted by Stein–Wuthrich Conj 5.1) predicts `a₂ = (1 − 1/α)²·Reg_γ` (`Ш`, `c_v`, torsion all 1), `Reg_γ = Reg_p/log_p(γ)²`. So `v_p(Reg_γ) = −2v_p(1 − 1/α)`: 0 at 5, 7, 11, 13 and `−2` at 3 (anomalous, `α ≡ 1 mod 3`). With Kato's integral divisibility this would give `Ш[p^∞] = 0` | next sub-stage: 12(C)(ii), Schneider's height of `(0, 0)`, `(−1, 1)` (Mazur–Stein–Tate's algorithm, `E₂` by Kedlaya or by integrality of `σ`) | 12(C)(ii) |
+| Stage 12(C)(i): `a₂` is a `p`-adic unit at all five primes | `p`-adic BSD (Mazur–Tate–Teitelbaum, as quoted by Stein–Wuthrich Conj 5.1) predicts `a₂ = (1 − 1/α)²·Reg_γ` (`Ш`, `c_v`, torsion all 1), `Reg_γ = Reg_p/log_p(γ)²`. So `v_p(Reg_γ) = −2v_p(1 − 1/α)`: 0 at 5, 7, 11, 13 and `−2` at 3 (anomalous, `α ≡ 1 mod 3`). With Kato's integral divisibility this would give `Ш[p^∞] = 0` | pursued: 12(C)(ii). In Stein–Wuthrich's normalisation (no `1/p` in the height) both sides have valuation 2 at every tested `p`, and they are equal; the valuations predicted here assumed the `1/p` and are superseded | 12(C)(ii) |
 | Stage 12(C)(i): `a₁ ≡ 0` at 389 to the precision | forced by the functional equation `L_p(E, 2 − s) = w⟨N⟩^{s−1}L_p(E, s)` with `w = +1` (Greenberg, `[source, S]`); a check of the symbols at `p`-power denominators, not an independent fact | recorded; no further action | — |
 | Stage 12(C)(i): the same chain at 5077a1 | `ord_T L_p = 3` would give `Ш(5077a1)[p^∞]` finite, rung 3 | out of scope for S51: the level-5077 symbols (12(B) row) | — |
 | Stage 12(C)(i): the chain in Lean | TauCeti has `Λ ≅ ℤ_p[[T]]` (`powerSeriesCoordinate`) and Mathlib has abstract `p`-adic measures (`Padics/Measure`); neither library has Selmer groups over `ℚ_∞`, the structure theorem for `Λ`-modules, the control theorem, or Kato's Euler system | out of scope for S51: Iwasawa theory of elliptic curves is absent from every library; a named-input version (Kato's inequality as input) would hide the content; recorded for the review | — |
+| Stage 12(C)(ii): `a₂·log_p(γ)² = (1 − 1/α)²Reg_p` for 389a1 at five primes, `Reg_p` from Kedlaya's matrix | with Kato 17.4(3) and Schneider–Perrin-Riou: `Ш(389a1)[p^∞] = 0` at `p = 5, 7, 11, 13` | pursued: this entry (`[script]` + `[Lean]` + `[source]`); all `p` at once is the wall (CS-R2) | 12(C)(ii); CS-R2 |
+| Stage 12(C)(ii): at `p = 3` the formula holds, but Kato's integral hypothesis needs `ρ_{E,3}` onto `GL₂(ℤ₃)` | `Ш(389a1)[3^∞] = 0` would follow; surjectivity modulo 3 does not by itself lift to `ℤ₃` | out of scope for S51: a check of the image modulo 9 by Frobenius traces is a script, recorded for the review; `Ш[3^∞]` finite stands (12(C)(i)) | — |
+| Stage 12(C)(ii): the constant is exactly 1 in Stein–Wuthrich's normalisation (no `1/p`, factor 2) and in no other we tried | numerical confirmation of their footnote that this normalisation makes the conjecture hold unmodified; Mazur–Stein–Tate's `h` is `ĥ_p/(2p)` up to sign | recorded (`docs/S51-SOURCES.md` §9) | — |
+| Stage 12(C)(ii): the unit-root constant `c` is Katz's `E₂(E, ω)`, `E₂ = b₂ − 12c` | the `p`-adic `E₂` at a single curve, the evaluation counterpart of stage 1's `E₂(z) − pE₂(pz)` | recorded; no further implication within S51 | — |
+| Stage 12(C)(ii): 37a1 at 13 has `v₁₃(Reg) = 2` and `v₁₃(a₁) = 1` | the formula is consistent with the extra divisibility (`Ш(37a1)` trivial, Gross–Zagier–Kolyvagin) | recorded | — |
+| Stage 12(C)(ii): the method in Lean | Monsky–Washnitzer cohomology, `p`-adic sigma functions and `p`-adic heights are in no library | out of scope for S51; recorded for the review | — |
 | Stage 10(a), twin: the Hodge classes of `Eⁿ` are the spin singlets of `2k` fermions on `n` orbitals (Weyl–Paldus at `S = 0`), and CM breaks `SU(2)` to `U(1)` | a physical reading of the counts and of the span by products of divisors (singlet pairs) | pursued: `docs/PHYSICS-LINKS.md` A19 | — |
 
 ## Stage 0(a): library scan (26 Nov 2026)
@@ -2726,3 +2733,91 @@ function". Kato's divisibility is one inequality of that identity, and it is eno
 - **Landscape.** The level-11 form at 5 is anomalous (`a₅ = 1`) and Eisenstein at the same prime. Its `p`-adic
   `L`-value, in our integral normalisation (`[0] = −2`), has `v₅ = 2`, all of it from the Euler factor
   `(1 − 1/α)²`: `α(α − 1) = −5`, so `v₅(α − 1) = 1`.
+
+## Stage 12(C)(ii) (R5, script): the `p`-adic BSD formula at ranks 1 and 2, with the regulator from scratch (27 Nov 2026)
+
+`scripts/numerics/padic_regulator.py`, `[script]`, exact (rationals, `p`-adically rounded) except one 30-digit
+calibration; 38 seconds (it reruns 12(C)(i), 12(B) and stage 7 first). Sources (`docs/S51-SOURCES.md` §9):
+Stein–Wuthrich (2013) for the normalisation, Mazur–Stein–Tate (2006) for the method and a table, Kedlaya (2001) for
+the Frobenius matrix, Kato (2004) for the consequence.
+
+**Objects.**
+- **De Rham cohomology** `H¹_dR(E/ℚ_p)`, 2-dimensional. Write the curve as `Y² = Q(x)` with `Q` a monic cubic and
+  `Y = y + (a₁x + a₃)/2`; the classes `w₀ = dx/Y` (twice the invariant differential `ω`) and `w₁ = x dx/Y` span it.
+- **Frobenius on it** (old form: the Dwork–Monsky–Washnitzer theory of `p`-adic cohomology), computed by **Kedlaya's
+  algorithm**: lift Frobenius by `x ↦ x^p`, `Y ↦ Y^p(1 + (Q(x^p) − Q(x)^p)/Y^{2p})^{1/2}`, expand, and reduce each
+  term `A(x)dx/Y^{2m+1}` to a combination of `w₀, w₁` by the exact differentials `d(S/Y^{2m−1})` and `d(x^kY)`. The
+  result is a 2 × 2 matrix `M` with trace `a_p` and determinant `p`.
+- **The unit-root line** `U ⊂ H¹_dR`: the eigenline of the unit eigenvalue `α`. It is spanned by `w₁ + c·w₀` for one
+  `c ∈ ℤ_p` (`c` is `b₂/12 − E₂(E, ω)/12`, with `E₂` Katz's `p`-adic Eisenstein series of weight 2).
+- **The `p`-adic sigma function** (Mazur–Tate) `σ(t) ∈ ℤ_p[[t]]`, `t = −x/y`: the odd function with
+  `−(log σ)'' = x + c` in the formal logarithm `z` (the derivative `d/ω`). For one value of `c` its coefficients are
+  `p`-integral, and that value is the `c` of the unit-root line.
+- **The `p`-adic height** (Stein–Wuthrich (4.1)): `ĥ_p(P) = (2/n²)·log_p(d(nP)/σ(t(nP)))`, where `nP` is the first
+  multiple reducing to the identity modulo `p`, `x(nP) = a/d²`, and `log_p` is the Iwasawa logarithm (`log_p p = 0`).
+  The pairing is `⟨P, R⟩ = (ĥ_p(P + R) − ĥ_p(P) − ĥ_p(R))/2`, and the **`p`-adic regulator** is
+  `Reg_p = det⟨P_i, P_j⟩` on a basis of `E(ℚ)`.
+- **The period normalisation.** `λ_E(r)` is the plus modular symbol normalised by the BSD period
+  `Ω_E = ∫_{E(ℝ)}|ω| = 2ω₁` (two real components, `Δ > 0`), and `φ⁺ = u_E·λ_E`.
+
+**Morphisms.** Frobenius `M` acting on `H¹_dR`; the formal logarithm `t ↦ z`; the reduction map `E(ℚ) → E(𝔽_p)`, whose
+kernel `nP` lands in; the twist by `χ₅`, `Σ_a χ₅(a)λ_E(a/5) = √5·L(E, χ₅, 1)/Ω_E` (Birch's formula), which calibrates
+`u_E`.
+
+**Result** `[script]`.
+- **Checks of the machinery.** Kedlaya's `M` has trace `a_p` and determinant `p` to `p^{N−1}` at every prime used.
+  `σ_c` is integral to degree `2p + 3` or more, and `σ_{c+1}` is not. `ĥ_p(2P) = 4ĥ_p(P)` and the parallelogram law
+  hold. **Mazur–Stein–Tate's table** (§4.3, read by the fetch agent): their regulator of 389a1 is `Reg_p/p²` in our
+  normalisation, and it agrees, `1 + 2·5 + 2·5² + 4·5³ + 3·5⁴ (mod 5⁵)` and `6 + 3·7² + 2·7³ (mod 7⁴)`.
+- **Calibration** (mpmath, 30 digits). `√5·L(E, χ₅, 1)/ω₁ = 8.000…` for 389a1 and `4.000…` for 37a1, to 20 digits.
+  The exact sums `Σχ₅(a)φ⁺(a/5)` are `−8` and `4`. So `u_E = −2` (389a1) and `u_E = +2` (37a1).
+- **The formula.** With `L_p` normalised by `Ω_E` (`a_r(λ_E) = a_r(φ⁺)/u_E`) and `γ = 1 + p`,
+  **`a_r·log_p(γ)^r = (1 − 1/α)²·Reg_p`**, the `p`-adic BSD formula of Mazur–Tate–Teitelbaum with `#Ш = ∏c_v =
+  #E(ℚ)_tors = 1`. It holds modulo `p^{n−1+r}`, with both sides of valuation `r` or more:
+  - 389a1 (`r = 2`) at `p = 3, 5, 7, 11, 13`, with both sides of valuation 2. At 3 (anomalous) `(1 − 1/α)²` carries
+    the 9 and `Reg₃` is a unit.
+  - 37a1 (`r = 1`) at `p = 5, 7, 11, 13`, with valuation 1, and 2 at 13, where the height of `(0, 0)` is divisible
+    by `13²`.
+
+  The two sides come from disjoint data: the left from modular symbols (stage 7), the right from the curve's
+  equation through Kedlaya's matrix and the two points.
+- **What follows: `Ш(389a1)[p^∞] = 0` for `p = 5, 7, 11, 13`** (`[script]` + `[Lean]` + `[source]`; outline in
+  `docs/PROOF-OUTLINES.md`). The chain:
+  - Kato's integral divisibility (17.4(3): `p ≠ 2`, big image) gives `char(X) ∣ L_p` in `Λ`. Both have order 2
+    at `T = 0` (12(C)(i)).
+  - The leading coefficient of `char(X)` is `(1 − 1/α)²·Reg_γ·#Ш[p^∞]` up to a unit (Schneider, Perrin-Riou).
+  - Hence `v_p(#Ш[p^∞]) ≤ v_p(a₂·log_p(γ)²) − v_p((1 − 1/α)²Reg_p) = 0`.
+
+  The big-image hypothesis holds for `p ≥ 5`: `ρ̄_{E,p}` is irreducible (12(C)(i)'s witnesses), and for a
+  semistable curve with `p ∤ v_389(Δ) = 1` irreducible implies surjective (Serre, `[memory]`), which lifts to
+  `ℤ_p` for `p ≥ 5` (Stein–Wuthrich Prop. 7.2). At 3 the lift is not automatic, so `Ш[3^∞]` stays "finite"
+  (12(C)(i)). Stein and Wuthrich prove this and more (Thm 12.3, all good ordinary `p < 48 859` but one). No novelty
+  is claimed: this is their method, re-run on our symbols with our own regulator.
+
+**Worked example: 389a1 at `p = 5`.** `#E(𝔽₅) = 9`, and `9·(0, 0)` reduces to the identity (its `x` has denominator
+`246050721225 = 5²·…`). Kedlaya's matrix is `[[70, 96], [435, 552]] (mod 5⁴)`, with trace `622 ≡ −3 = a₅` and
+determinant `≡ 5`. The unit-root constant is `c ≡ 208`. The heights, divided by 5, are
+`ĥ(P₁)/5 ≡ 425`, `ĥ(P₂)/5 ≡ 138` and `⟨P₁, P₂⟩/5 ≡ 158`, so
+`Reg₅/25 ≡ 425·138 − 158² ≡ 561 = 1 + 2·5 + 2·5² + 4·5³`, Mazur–Stein–Tate's value. On the other side,
+`a₂(φ⁺) ≡ 277` (12(C)(i)), so `a₂(λ_E) ≡ 277/(−2) ≡ 174`. With `α ≡ 407`, `(1 − 1/α)² ≡ 514` and
+`log₅(6)/5 ≡ 361`, both sides divided by 25 give `174·361² ≡ 229 ≡ 514·561 (mod 5⁴)`.
+
+**Physical analogy** (analogy only). Kedlaya's matrix is a transfer matrix for one step of Frobenius. Its unit-root
+line is the dominant mode, and iterating `M` projects onto it, as a power method finds a ground state. The constant
+`c` is that mode's offset, and it fixes the `p`-adic analogue of the Green's function (`log σ`), from which the
+heights are read. The formula equates a determinant of two-point functions (the regulator) with a second-order
+response coefficient (`a₂`), the same pairing of a Gram determinant with an `L`-value as in the real BSD formula
+(stage 2).
+
+**Ladder line.**
+- **Rung.** At rung 2 the `p`-adic analogue of the full BSD formula, leading coefficient included, now holds at
+  five primes, the regulator side computed independently. With Kato it gives `Ш(389a1)[p^∞] = 0` at four primes.
+  The complex formula at rung 2 is still numerical (stage 2, 25 digits). Rung 1 (37a1) runs the same machinery as a
+  control.
+- **Twin.** On the cycle ladder the twin of `Reg_p` is the Gram determinant of the divisor classes (stage 5, the
+  `ρ = 2, 3, 4` ladder): there the pairing is the intersection form and the determinant is an integer. Here it is a
+  `p`-adic height pairing on `Ext¹`, and the determinant is a `p`-adic number matched against `a₂`.
+- **The eta quotient.** Through the big-image hypothesis, as in 12(C)(i): it fails only at Eisenstein primes, at 389
+  only at `n₃₈₉ = 97`.
+- **Landscape.** Katz's `p`-adic `E₂` enters as `c`, the same `E₂` whose `Γ₀(p)`-corrected form `E₂(z) − pE₂(pz)` is the
+  eta quotient's log-derivative (stage 1). Here `E₂` is evaluated at one curve, through Frobenius.
