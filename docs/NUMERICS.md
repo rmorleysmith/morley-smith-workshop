@@ -1005,3 +1005,33 @@ roots; every square root is checked by exact multiplication in `ℤ[θ]`). Under
 - `E(ℝ)`: signs `(+, −, −)` on the bounded component, `(+, +, +)` on the other.
 - `μ(nP)`, `P = (0, 0)`, `n = 1..8`: `[θ² − 3]` for odd `n`, trivial for even `n`; `(−2θ)(θ² − 3) = (θ² − 2)²`.
 - Modulo `θ⁷ = (8, 4θ, 4θ²)`: 64 units, 4 square residues, 16 classes; `θ² − 3` is not a 2-adic square.
+
+## S51 stage 9(d)(i): complete 2-descents for 389a1 and 5077a1 (27 Nov 2026, `scripts/numerics/descent_389_5077.py`)
+
+Run with `~/Math/Fugue/04-verify/.venv/bin/python`. mpmath, at 50 digits, is used only to propose square roots,
+and each one is checked by exact multiplication in `ℤ[θ]`. Real roots are bracketed in rationals to width
+`2⁻¹³³`, and signs are exact. Non-squares are certified by a degree-one prime at which the element is a quadratic
+non-residue. Under a second, asserting (A–I). Record: `docs/S51-PROGRESS.md`, stage 9(d).
+- Models: `Δ = 389` and `5077` (prime). `y′² = f(x)` has disc `q/16`, and `θ = 2x` satisfies
+  `θ³ + 2θ² − 8θ + 2` (disc `1556 = 4·389`) and `θ³ − 28θ + 50` (disc `20308 = 4·5077`). Both are Eisenstein
+  at 2, so `𝓞_K = ℤ[θ]`.
+- Real roots: `−4.0806, 0.2708, 1.8098` and `−6.0249, 2.1316, 3.8932`. Minkowski's bound: `8.7658` and
+  `31.668`.
+- `(2) = 𝔭₂³`, with `𝔭₂ = (θ)` and `(θ − 2)` respectively (norm `−2`). `v_{𝔭₂} = v₂ ∘ N` on `[−4, 4]³`.
+- `K₁₅₅₆`: 5 and 7 are inert and `(3) = 𝔭₃𝔮₉`; `𝔭₂` and `𝔭₃` are principal, so `h = 1`.
+- `K₂₀₃₀₈`: `(5) = 𝔭₅𝔮₂₅` with `𝔭₅ = (5, θ)`, and `𝔭₅² = (25 − 2θ − θ²) = (θ/(θ − 2))`. 804 smooth elements of
+  `[−10, 10]³` place all 13 primes of norm `≤ 31` in `⟨[𝔭₅]⟩`, nine of them in the class of `𝔭₅`. For example,
+  `−5 + θ + θ²` ties in `𝔭₁₇` and `−5 + 4θ` ties in `𝔭₃₁`. So `h ≤ 2`. The class number is even because the eight
+  point classes outnumber the at most four norm-one unit classes. So `h = 2`.
+- Point classes: `α_P = 2(2x − θ)` has norm `16(2y + 1)²` (`144, 16` and `784, 784, 400`). Every exponent in
+  `(α_P)` is even, and every `α_P` has signs `(+, −, −)`: all five points lie on the bounded component. The
+  4 and 8 product classes are distinct.
+- Units:
+  - `K₁₅₅₆`: `1 − 4θ ∓ θ²`.
+  - `K₂₀₃₀₈`: `13 − 4θ − θ²` and `33 − 24θ + 4θ²`, found as quotients of elements with the same ideal.
+  - With `−1`, each pair spans `U/U²`. In both fields the sign image is `±(+,+,+), ±(+,−,−)`, so `h⁺ = 2h`.
+  - `Cl⁺ = ℤ/2` and `(ℤ/2)²` respectively, because `25 − 2θ − θ²` is totally positive.
+- The class of `(0, 2)` on 5077a1 is `−2θ`, and `(−2θ) = (𝔭₂²𝔭₅)²`: this point gives the nontrivial class of
+  `Cl[2]`. On 389a1 both point classes are unit classes.
+- Conclusion: `#Sel₂ ≤ 4·#Cl[2] = 4` and `8`, and the point classes fill these groups. So the ranks are 2 and 3,
+  and `Ш[2] = 0` for both curves. Across the three rungs, `dim Sel₂ = 1 + rk₂ Cl⁺(K)`.

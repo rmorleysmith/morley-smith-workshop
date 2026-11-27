@@ -4738,3 +4738,24 @@ used. Not Lean yet (9(b), 9(c)).
    So `1, φ(−1), φ(t), φ(−1)φ(t)` are distinct, `#range φ ≥ 4`, and `#Sel₂ ≤ #ker φ = 8/#range φ ≤ 2`.
 7. **Rank.** `2^{rank}·#E[2] ≤ #Sel₂ ≤ 2`, `E[2] = 0` (torsion-free, stage 8(b)), so `rank ≤ 1`; TauCeti gives
    `rank ≥ 1`. Then `2 = 2^{rank} ≤ #Sel₂ ≤ 2`, and a finitely generated torsion-free group of rank 1 is `ℤ`.
+
+### S51 stage 9(d)(i). The ranks of 389a1 and 5077a1 are 2 and 3 (`scripts/numerics/descent_389_5077.py`, 27 Nov 2026)
+
+The descent of 9(a) with the real cut replaced by the class group. Every computation is asserted by the script. Not
+Lean yet (9(d)(ii)).
+
+1. **Where `Sel₂` lives.** `Sel₂ ⊂ A({2}, 2)` (TauCeti, for `y′² = f(x)`: the coefficients are integral away from 2,
+   and the prime `q` divides `disc f = q/16` once). The cubic in `θ = 2x` is Eisenstein at 2, so `(2) = 𝔭₂³`.
+   As in 9(a), square norm forces even valuation at `𝔭₂`, so `Sel₂ ⊂ A(∅, 2) ∩ ker N`.
+2. **The count.** `1 → U/U² → A(∅, 2) → Cl[2] → 1` and `#U/U² = 8` (Dirichlet, totally real cubic). The norm maps
+   `A(∅, 2)` onto `{±1}`, because valuations are even and `N(−1) = −1`. So `#(A(∅, 2) ∩ ker N) = 4·#Cl[2]`.
+3. **`h(K₁₅₅₆) = 1`.** The primes of norm at most Minkowski's `8.77` are `𝔭₂` and `𝔭₃`, both principal (Kummer–Dedekind
+   with `𝓞_K = ℤ[θ]`; 5 and 7 are inert). So `#Sel₂(389a1) ≤ 4`.
+4. **`h(K₂₀₃₀₈) ≤ 2`.** `𝔭₅² = (θ/(θ − 2))` is principal. Each of the 13 primes of norm `≤ 31` is joined to
+   `⟨[𝔭₅]⟩` by an element whose ideal is that prime times primes already joined.
+5. **`h(K₂₀₃₀₈)` is even.** Each `α_P = 2(2x − θ)` has norm `16(2y + 1)²` and even valuations, so its class is in
+   `A(∅, 2) ∩ ker N`. The eight products over the three points are distinct classes (non-residue certificates). If
+   `h` were odd, `A(∅, 2) ∩ ker N` would be the norm-one unit classes, at most 4 of them. So `h = 2` and
+   `#Sel₂(5077a1) ≤ 8`.
+6. **Equality.** The point classes give `2² = 4` and `2³ = 8` distinct elements of `μ(E(ℚ))`, so equality holds
+   everywhere: `Sel₂ = μ(E(ℚ))`, `E(ℚ)[2] = 0`, rank 2 and rank 3, and `Ш[2] = 0`.
