@@ -12,14 +12,17 @@ zeta function is `E*(i, s) = 4ζ(s)L(s, χ₋₄)` (`Zeros/TwoSquares.lean`). Kr
 
 * `LFunction_chiFour_one`: **`L(1, χ₋₄) = π/4`** (Leibniz; the analytic class number formula of
   `ℚ(i)`). The pole of the Epstein zeta has residue `π` for every torus, and for this torus it is
-  `4L(1, χ₋₄)`.
+  `4L(1, χ₋₄)`. TauCeti has the value, by the cotangent formula, as
+  `DirichletCharacter.LFunction_one_eq_pi_div_four`; this is a second proof, from the torus.
 * `kronecker_at_I`: **`2π(γ − log 2 − log|η(i)|²) = πγ + 4L′(1, χ₋₄)`**, that is
   `log|η(i)|² = γ/2 − log 2 − (2/π)·L′(1, χ₋₄)`.
 
 The general step is `laurent_of_mul_zeta`: if `F(s) = A(s)ζ(s)` for `s > 1` and `F(s) − π/(s − 1)`
 has a limit `K` at `1⁺`, then `A(1) = π` and `K = γA(1) + A′(1)`.
 
-S54 strand K, K3 at `i` in Lean (the Chowla–Selberg/Lerch value of eta at a CM point).
+S54 strand K, K3 at `i` in Lean (the Chowla–Selberg/Lerch value of eta at a CM point). TauCeti `main`
+(not our pin) has the Chowla–Selberg class mean `TauCeti.NumberField.chowlaSelberg_classMean` for every
+imaginary quadratic field; `kronecker_at_I` is its case `D = 4`.
 -/
 
 open Complex Filter Topology ModularForm

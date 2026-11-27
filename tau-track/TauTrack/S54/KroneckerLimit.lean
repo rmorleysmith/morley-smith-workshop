@@ -17,6 +17,10 @@ For `z = x + iy` in the upper half-plane, the real-analytic Eisenstein series of
 
 (`tendsto_realEisenstein_sub_pole`). The constant term is Dedekind's eta at the torus.
 
+TauCeti `main` has the same theorem since 26 Nov 2026 (PR #46034, `UpperHalfPlane.tendsto_epsteinZeta_sub` in
+`NumberTheory/ModularForms/DedekindEta/LimitFormula.lean`, adapted from grh-lean), by the same route; it is
+not at the TauCeti commit pinned here (`522d48f`). This file was written without checking `main`.
+
 The proof reads the lattice row by row (CS-K in `docs/S54-PROGRESS.md`):
 1. `realEisenstein_eq_rows`: `E*(z, s) = 2y^sζ(2s) + 2Σ_{c ≥ 1} y^s·S_c(s)`, `S_c(s) = Σ_d |cz + d|^{−2s}`.
 2. Each row is its integral plus a remainder (`KroneckerRowBound.lean`):

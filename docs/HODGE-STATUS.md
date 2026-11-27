@@ -195,8 +195,10 @@ Account: `docs/S54-PROGRESS.md`. Not a package yet: S54 is still running.
   rank 2 and type `(2, 0) + (0, 2)`, is a cusp form of weight 3: `η(4z)⁶`. Tate's conjecture for this surface,
   prime by prime, with the eta power as the reason nothing else is algebraic.
 - **`[Lean]` `modularity_curve32`** (`S54/Eta32Form.lean`): the curve itself is the eta quotient `η(4z)²η(8z)²`, at
-  every prime, with no input. Both statements come from one new tool, Jacobi's triple product
-  (`S54/TripleFinite.lean`), which neither library had.
+  every prime, with no input. Both statements come from Jacobi's triple product in a finite, formal form
+  (`S54/TripleFinite.lean`). (First written "which neither library had": wrong. TauCeti has the analytic identity,
+  `TauCeti.hasSum_qTheta_mul_tprod_one_sub_pow`; corrected 27 Nov 2026.)
 - **What did not move.** The same at level 27 (`E_ρ`, `y² + y = x³`): the curve side is done (`gauss27`), the eta
-  side needs two-variable theta identities (CS-C4-27 in `docs/S54-PROGRESS.md`). No cycle class map; the Künneth
+  side is open (CS-C4-27 in `docs/S54-PROGRESS.md`: TauCeti's triple product at general `w`, its cubic evaluations, and
+  Hecke–Schoeneberg with `Θ_{A₂}` are routes to attempt; first recorded as a wall). No cycle class map; the Künneth
   step is `[hand]`.

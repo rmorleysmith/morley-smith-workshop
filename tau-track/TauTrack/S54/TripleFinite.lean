@@ -22,9 +22,11 @@ a polynomial in `z` of degree `2M`. It is `z^M` times the truncated triple produ
   `b_j·∏_{k < i}(1 − x^{2(k+1)}) = x^{(j − M − 1)²}·∏_{k < i}(1 − x^{2(j+1+k)})`.
 
 As `M → ∞` with `m = j − M − 1` fixed this says `b_j·∏_{k ≥ 1}(1 − x^{2k}) → x^{m²}`: Jacobi's triple
-product `∏(1 − x^{2k})(1 + x^{2k−1}z)(1 + x^{2k−1}/z) = Σ_m x^{m²}z^m`. Neither Mathlib nor TauCeti has
-it (27 Nov 2026); it is needed for the closing edge of the CM triangle at level 32 (CS-C4-32 in
-`docs/S54-PROGRESS.md`).
+product `∏(1 − x^{2k})(1 + x^{2k−1}z)(1 + x^{2k−1}/z) = Σ_m x^{m²}z^m`. TauCeti has the analytic
+identity, `TauCeti.hasSum_qTheta_mul_tprod_one_sub_pow` (`Analysis/SpecialFunctions/JacobiTripleProduct.lean`,
+`‖q‖ < 1` in a complete normed field); this file is a finite, formal version over any commutative ring,
+used for coefficient identities in `ℤ⟦X⟧` at level 32 (CS-C4-32 in `docs/S54-PROGRESS.md`). An earlier
+version of this docstring said neither library had the triple product; that was wrong.
 -/
 
 open Polynomial Finset

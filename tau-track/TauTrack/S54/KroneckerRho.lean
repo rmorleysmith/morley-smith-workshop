@@ -10,10 +10,12 @@ of the June figures), the curve `y² + y = x³` of level 27. Its Epstein zeta fu
 `E*(ρ, s) = 6(√3/2)^s ζ(s)L(s, χ₋₃)` (`Zeros/EisensteinLattice.lean`). With Kronecker's limit
 formula and `laurent_of_mul_zeta` (`KroneckerCM.lean`):
 
-* `LFunction_chiThree_one`: **`3√3·L(1, χ₋₃) = π`**, the class number formula of `ℚ(ρ)`.
+* `LFunction_chiThree_one`: **`3√3·L(1, χ₋₃) = π`**, the class number formula of `ℚ(ρ)`. TauCeti has
+  the value as `DirichletCharacter.LFunction_one_eq_pi_div_three_mul_sqrt_three`; this is a second proof.
 * `kronecker_at_rho`: **`2π(γ − log 2 − log(√(√3/2)·|η(ρ)|²)) = πγ + π log(√3/2) + 3√3·L′(1, χ₋₃)`**.
 
-S54 strand K, K3 at `ρ` in Lean.
+S54 strand K, K3 at `ρ` in Lean. It is the case `D = 3` of TauCeti's `chowlaSelberg_classMean` (on
+`main`, not our pin).
 -/
 
 open Complex Filter Topology ModularForm

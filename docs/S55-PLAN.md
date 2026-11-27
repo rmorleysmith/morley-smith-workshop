@@ -1,16 +1,16 @@
 # S55 plan: Hecke on the boundary
 
-Proposed 28 Nov 2026 by the main session, at the owner's request. **Agreed 28 Nov 2026** (the owner, on reading
+Proposed 27 Nov 2026 by the main session, at the owner's request. **Agreed 27 Nov 2026** (the owner, on reading
 it: "Yes, go ahead"). Progress: `docs/S55-PROGRESS.md`.
 
-The owner's words (28 Nov 2026, on the bulk/boundary figure): "Yes the picture is good! It begs the question though,
+The owner's words (27 Nov 2026, on the bulk/boundary figure): "Yes the picture is good! It begs the question though,
 how does this match up with hecke recursion in our level 11 newform? I would you suggest you plan out the
 implications here from a high level, I'll review and then we'll see you off to fill in the formalisations - does
 that sound ok?"
 
 Ideas log checked. The Hecke operator and the newform 11.2.a.a were given on 10 Nov 2026 ("This was key in the
 original investigation"); the curve 11a1 beside `Δ` on 19 Nov (S35). New here: the question of how the
-bulk/boundary picture of 28 Nov sits with the Hecke recursion.
+bulk/boundary picture of 27 Nov sits with the Hecke recursion.
 
 Labels: `[Lean]` proved in the corpus, `[script]` checked by an asserting script, `[hand]` reasoning not yet
 checked by either, `[memory]` a classical statement not yet checked against a source.
@@ -27,7 +27,7 @@ part of the curve on which the bulk recursion and the boundary recursion cannot 
 Most of this is already proved in the corpus, in separate places and under other names. What is missing is the
 statements that join them, and the same thing at levels 27 and 32 and on the Hodge side.
 
-## 2. What is already proved (checked 28 Nov 2026)
+## 2. What is already proved (checked 27 Nov 2026)
 
 | statement | where | label |
 |---|---|---|
@@ -54,7 +54,7 @@ integral the owner asked for. The coefficients `σ*(n)` obey the Hecke recursion
 
 **(b) Two recursions, one modulo 5.** The polynomial of Frobenius is `X² − a_pX + p` on the curve and
 `(X − 1)(X − p)` on the boundary. Modulo 5 they are equal. The root `1` is the torsion point, fixed by Frobenius; the
-root `p` is the other half of the 5-torsion. In the Eisenstein-part / cusp-part map of 28 Nov: the 5-torsion of the
+root `p` is the other half of the 5-torsion. In the Eisenstein-part / cusp-part map of 27 Nov: the 5-torsion of the
 curve is where the cusp part looks Eisenstein.
 
 **(c) Modularity of 11a1 modulo 5 needs no input.** The curve gives `a_p(E) ≡ 1 + p` and the form gives
@@ -66,7 +66,7 @@ divisible by 4, and by 8 at `p ≡ 1 (mod 4)`. From `gauss27`: `4(p + 1 − a_p)
 `a_p ≡ 1 + p` modulo the order of the cuspidal group (4 at 32, 3 at 27) `[script]`, to be made `[Lean]`.
 
 **(e) The level-1 parallel is Ramanujan's 691.** On the line `E₄³ − λE₆²` the two Hecke eigenforms are `Δ` at
-`λ = 1` (everything on the boundary) and `E₁₂` at `λ = −250/441` `[script]`. They are congruent modulo 691, the
+`λ = 1` (everything on the boundary) and `E₁₂` at `λ = −250/441` (`[script]` when planned; `[Lean]` since, `S55/LambdaLine.lean`). They are congruent modulo 691, the
 numerator of the constant term of `E₁₂`. At level 11 and weight 2 the numerator is 5. So `τ(n) ≡ σ₁₁(n) (mod 691)`
 and `a(n) ≡ σ*(n) (mod 5)` are one statement: *a cusp form and an Eisenstein series are congruent modulo the
 boundary term of the Eisenstein series.*
@@ -109,7 +109,7 @@ its own sheet before it can be staged.
    same form, with the constant terms `691/65520` and `5/12`, and the position `λ = −250/441` of `E₁₂`.
 8. **Walls, sheets only.** (i) Hecke correspondences acting on cusps as multiplication by `1 + p` (the corpus has no
    divisor class group of a modular curve; the modular-symbol form of step 6 is the substitute). (ii) The valence
-   formula. (iii) The owner's question (h).
+   formula (not a wall: it is in TauCeti, `LevelOne/ValenceFormula.lean`; corrected 27 Nov 2026). (iii) The owner's question (h).
 
 Steps 1, 2, 5 and 7 are a day or less. Steps 3 and 4 depend on what TauCeti has for `E₂` and for `T_p` on
 `q`-expansions. Step 6 is the one most likely to stop at a wall.
@@ -120,7 +120,8 @@ It would give one account of the "three fives at 11" (and of 691) as the boundar
 torsion as the place where bulk and boundary recursions agree; the same at 27 and 32; and a first Hodge-side
 congruence of the same kind. It would not give modularity of 11a1 (only its reduction modulo 5), nothing about
 rank, and nothing yet about how torsion varies in a family. Every result named is classical (Mazur's Eisenstein
-ideal at prime level `[memory]`, Ramanujan's congruence); what would be ours is the single frame and its
+ideal at prime level, whose index TauCeti has as `cuspidalIndex` with the theorem named and not proved, Ramanujan's
+congruence); what would be ours is the single frame and its
 formalisation.
 
 ## 6. Questions for the owner

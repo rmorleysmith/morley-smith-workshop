@@ -4,12 +4,17 @@ Plan: `docs/S55-PLAN.md`.
 
 ## The owner's words
 
-- **28 Nov 2026, to the main session** (the question): "Yes the picture is good! It begs the question though, how
+- **27 Nov 2026, to the main session** (the question): "Yes the picture is good! It begs the question though, how
   does this match up with hecke recursion in our level 11 newform? I would you suggest you plan out the implications
   here from a high level, I'll review and then we'll see you off to fill in the formalisations - does that sound ok?"
-- **28 Nov 2026, to the main session** (on the plan): "Yes, go ahead"
+- **27 Nov 2026, to the main session** (on the plan): "Yes, go ahead"
+- **27 Nov 2026, to the main session** (quoting my report of step 7): "E₁₂ at λ = −250/441 is script only; it needs
+  Δ = (E₄³ − E₆²)/1728, which I could not locate in the libraries ? Seriously? We're building off the modular
+  discriminant right now with the eta function, and you couldn't find that?!"
+- **27 Nov 2026, to the main session**: "I'm not letting that slip, please go back through your work and make sure
+  you've not made any similar mistakes."
 
-## Steps 1, 2 and 5: `a_p ≡ 1 + p` modulo the torsion (28 Nov 2026)
+## Steps 1, 2 and 5: `a_p ≡ 1 + p` modulo the torsion (27 Nov 2026)
 
 `[Lean]` `tau-track/TauTrack/S55/TorsionCongruence.lean`. Standard axioms; no `sorry`, `axiom` or `native_decide`.
 
@@ -27,7 +32,7 @@ Plan: `docs/S55-PLAN.md`.
 The moduli 5, 4, 3 are the orders of the cuspidal groups cut out by eta quotients at levels 11, 32, 27
 (`s54_cusp_torsion.py`).
 
-## Step 4: one recursion, two systems of eigenvalues (28 Nov 2026)
+## Step 4: one recursion, two systems of eigenvalues (27 Nov 2026)
 
 `[Lean]` `S55/BoundaryRecursion.lean`, standard axioms.
 
@@ -40,7 +45,7 @@ The moduli 5, 4, 3 are the orders of the cuspidal groups cut out by eta quotient
 
 The bulk half was already in the corpus (`LevelEleven/Basic.lean`). The plan listed it as to do: corrected here.
 
-## Step 3: the Eisenstein series is the logarithmic derivative of the eta quotient (28 Nov 2026)
+## Step 3: the Eisenstein series is the logarithmic derivative of the eta quotient (27 Nov 2026)
 
 `[Lean]` `S55/EisensteinDlog.lean`, standard axioms.
 
@@ -54,7 +59,7 @@ In the variable `q`: `q·(d/dq) log u = −5 − 12·Σ σ*(n)qⁿ`. The `5` is 
 Lean: the divisor `5(0) − 5(∞)` of the eta quotient (S48), the Eisenstein series whose coefficients obey the
 boundary recursion (this file), and the congruence `a(n) ≡ σ*(n) (mod 5)` (S35(b)).
 
-## Steps 6 and 7: already in the corpus (found 28 Nov 2026 while formalising)
+## Steps 6 and 7: already in the corpus (found 27 Nov 2026 while formalising)
 
 - **Step 6** is `Manin/Level11.lean` `[Lean]`: the Hecke relation as an identity of functions, Manin's relation
   `(1 + p − a(p))·∫₀^{i∞} f = Σ_{b<p} ∫₀^{b/p} f`, `manin_mem_periodLattice11` (the left side is a period for every
@@ -65,7 +70,11 @@ boundary recursion (this file), and the congruence `a(n) ≡ σ*(n) (mod 5)` (S3
 - **Step 7**: `RamanujanTau/Basic.lean` has `τ(n) ≡ σ₁₁(n) (mod 691)` with the Hecke recursion of `τ`
   (`ramanujanTau_prime_pow`) and `E₄³ = E₁₂ + (720 − 65520/691)Δ`; `ElevenFive/Congruence.lean` has the level-11
   form and says in its header that it is the analogue. The position of `E₁₂` on the line `E₄³ − λE₆²`
-  (`λ = −250/441`) is `[script]`; it needs `Δ = (E₄³ − E₆²)/1728`, not located in the libraries.
+  (`λ = −250/441`) is `[Lean]`: `S55/LambdaLine.lean`, `E_twelve_eq : 691·E₁₂ = 441·E₄³ + 250·E₆²`, from the corpus's
+  `E₄_cube_eq` and Mathlib's `ModularForm.discriminant_eq_E₄_cube_sub_E₆_sq`, standard axioms. I first reported it as
+  `[script]` because `Δ = (E₄³ − E₆²)/1728` was "not located in the libraries". It is in Mathlib
+  (`NumberTheory/ModularForms/LevelOne/GradedRing.lean`), and in TauCeti in `q`-expansion form
+  (`LevelOne/QExpansion.lean`); Mathlib defines `Δ` as `η²⁴`. See the audit below.
 
 ## Step 5, second half: the congruence against the gluing index (not matched)
 
@@ -75,17 +84,59 @@ and no statement linking them has been found. The conjecture of the plan, §3(g)
 
 ## Step 8: the walls (sheets)
 
-- **Hecke on the cusps as divisors.** The corpus has no divisor class group of a modular curve, so "`T_p` multiplies
-  the cusp class by `1 + p`" cannot be stated as such. Its substitute is Manin's relation above, which is in Lean.
+- **Hecke on the cusps as divisors.** The corpus has no divisor class group of a modular curve, and neither does
+  TauCeti at our pin or on `main` (checked in the audit below: `AlgebraicGeometry/ModularCurve/` has the moduli
+  problems `[Γ₀(N)]`, `[Γ₁(N)]`, no Jacobian; `EisensteinIdeal/` has Mazur's index and, on `main` only, Eisenstein ideals
+  of Hecke algebras). So "`T_p` multiplies the cusp class by `1 + p`" cannot be stated as such. Its substitute is Manin's relation above, which is in Lean.
   What would be needed for the statement itself: the Jacobian or `Pic⁰` of `X₀(11)`, and Hecke correspondences.
-- **The valence formula.** Not in Mathlib or TauCeti. Objects: a modular form of level 1, its orders at the points
-  of the fundamental domain and at the cusp. Route: the contour integral of `f′/f` checked numerically in
-  `s54_bulk_boundary.py`. Missing: the contour (arcs through `i` and `ρ` with indentations) and the limit of the
-  top edge. Not attempted.
-- **How torsion moves when the bulk is changed** (the owner, 28 Nov). No sheet yet: the family `E₄³ − λE₆²` is
+- **The valence formula. Not a wall** (corrected in the audit below). It is in TauCeti at our pin:
+  `TauCeti.ModularForm.valence_formula`, `valence_formula_weighted` (`LevelOne/ValenceFormula.lean`, by the contour
+  around the fundamental domain), and at general level `Norm/Valence.lean`. I wrote "Not in Mathlib or TauCeti",
+  without listing `NumberTheory/ModularForms/LevelOne/`. Next: state the bulk/boundary law of `s54_bulk_boundary.py`
+  on the line `E₄³ − λE₆²` with it.
+- **How torsion moves when the bulk is changed** (the owner, 27 Nov). No sheet yet: the family `E₄³ − λE₆²` is
   Hecke-stable only at its two eigenforms. To be put to the owner: which change (level, twist, or a zero) is meant.
 
 ## Where S55 stands
 
-Steps 1–5 are in Lean (5: the congruence; its comparison with S48 is open). Steps 6 and 7 were already in the corpus.
-Step 8 is three sheets. Nothing in S55 is conditional on a named input.
+Steps 1–5 are in Lean (5: the congruence; its comparison with S48 is open). Steps 6 and 7 were already in the corpus,
+and the one missing piece of 7 (`E₁₂` on the `λ`-line) is now in Lean. Step 8: one wall stands (Hecke on cusp
+divisors), the valence formula is in TauCeti and is a step to take, and the owner's question (h) waits on him.
+Nothing in S55 is conditional on a named input.
+
+## Audit of my absence claims (27 Nov 2026, on the owner's instruction)
+
+After the owner's two messages above I checked every "not in the libraries" claim and every `[memory]` label I wrote
+in S54 and S55 against Mathlib, TauCeti at our pin `522d48f`, the file tree of TauCeti `main`, and the corpus. Method:
+`ls -R` of each subject directory, then grep by meaning and by distinctive constants, then the file headers. Results:
+
+**Claims that were false** (each corrected in place, marked with the date):
+
+| claim | where it is | where I wrote the claim |
+|---|---|---|
+| `Δ = (E₄³ − E₆²)/1728` not located | Mathlib `ModularForm.discriminant_eq_E₄_cube_sub_E₆_sq` (`LevelOne/GradedRing.lean`); TauCeti `LevelOne/QExpansion.lean` | S55 step 7; S54 Siegel–eta sheet |
+| `Δ = η²⁴` "`[memory]`" | Mathlib's definition of `ModularForm.discriminant` (`Discriminant.lean`) | S54 Siegel–eta sheet |
+| Jacobi's triple product in neither library | TauCeti `hasSum_qTheta_mul_tprod_one_sub_pow` (`Analysis/SpecialFunctions/JacobiTripleProduct.lean`) | S54 CS-C4-32 and C4 record, HODGE-STATUS §8, `S54/TripleFinite.lean` |
+| the valence formula not in Mathlib or TauCeti | TauCeti `ModularForm.valence_formula` (`LevelOne/ValenceFormula.lean`), general level `Norm/Valence.lean` | S54 bulk/boundary; S55 step 8 |
+| CS-C4-27 a wall ("neither is in the present machinery") | the triple product at general `w` and its cubic evaluations (TauCeti, `QPochhammer.lean`); Hecke–Schoeneberg and `Θ_{A₂}` (`ThetaSeries/GeneralLevel.lean`, `A2.lean`) | S54 CS-C4-27, status table |
+| every date "28 Nov 2026" in S54, S55 and memory | all of this work is of 27 Nov 2026 (commits and clock) | S54-PROGRESS, S55-PLAN, S55-PROGRESS |
+
+**Results I proved that a library already had, not cited when written** (now cited):
+
+- `L(1, χ₋₄) = π/4`, `3√3·L(1, χ₋₃) = π`: TauCeti `DirichletCharacter.LFunction_one_eq_pi_div_four`,
+  `LFunction_one_eq_pi_div_three_mul_sqrt_three` (`Cotangent.lean`), at our pin. Ours (`KroneckerCM`, `KroneckerRho`)
+  come by another route, from the residue of the torus.
+- Kronecker's first limit formula (K1): TauCeti `main`, PR #46034 of 26 Nov 2026,
+  `UpperHalfPlane.tendsto_epsteinZeta_sub`, same route, from grh-lean; with Chowla–Selberg
+  (`chowlaSelberg_classMean`), of which `kronecker_at_I`, `kronecker_at_rho` are the cases `D = 4, 3`. Not at our pin.
+- `E₄(ρ) = 0`, `E₆(i) = 0` (marked `[memory]`): TauCeti `E₄_ρ`, `E₆_I` (`Analysis/Complex/ModularForms/LevelOne/JInputs.lean`).
+- Wallis, Basel, the sine product (marked `[memory]`): Mathlib `Real.tendsto_prod_pi_div_two`, `hasSum_zeta_two`,
+  `Complex.tendsto_euler_sin_prod`.
+- The cuspidal orders 5 at 11 and 11 at 23 (script): TauCeti `cuspidalIndex` (`EisensteinIdeal/CuspidalIndex.lean`).
+
+**Claims that stand** (checked in file contents at the pin, and by file name on `main`): no Jacobian or divisor class group of a modular curve; Hecke's
+twisted theta series only on the imaginary axis (`Grossencharacter/Theta.lean`); no Hodge structure on an exterior
+power; no Borwein cubic theta functions or quintuple product.
+
+The cause was the same each time: I searched for the name I expected and did not list the directory, the rule already
+in my notes since 17 Nov. From now on a claim of absence in these records names the directories listed and the date.

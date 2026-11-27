@@ -16,7 +16,7 @@ Plan: `docs/S54-PLAN.md`. Key fact behind it: `docs/S52-PROGRESS.md`, "Key fact:
   or the tau function as they're constructs which are helping us progress the most with fleshing out the details on a
   more fundamental level."
 
-- **28 Nov 2026, in a fork** (relayed to this session on his instruction), three messages:
+- **27 Nov 2026, in a fork** (relayed to this session on his instruction), three messages:
   1. "I read you mentioned Catalan numbers earlier, can you tell me where that comes in? I have some other questions
      as well: You mentioned at level 32 the eta quotient factors into two one-variable theta series, each a triple
      product. Could you elaborate on that for me please? I'm thinking about the original corpus, and the
@@ -45,16 +45,16 @@ Plan: `docs/S54-PLAN.md`. Key fact behind it: `docs/S52-PROGRESS.md`, "Key fact:
   product, the question of how the eta quotient sits beside the Siegel machinery and the four curves, and the
   request to zoom out one level.
 
-- **28 Nov 2026, in the same fork** (second relay, on his instruction):
+- **27 Nov 2026, in the same fork** (second relay, on his instruction):
   4. "Yes, this is perfect. So the eta should link us up to what we're interested in right, which is what is
      happening at the boundary? We need contour integrals?! Can we see how the boundary changes when we add some
      "energy" to the bulk?"
   5. "Pass it on please, I think this is what we want - I'm hoping it will allow us to analyse what torsion's effect
      on the system is from the boundary, since it might offer a more complete or better approach."
-- **28 Nov 2026, to this session** (replying to the Eisenstein-part / cusp-part map): "Just replying to your message
+- **27 Nov 2026, to this session** (replying to the Eisenstein-part / cusp-part map): "Just replying to your message
   - this is solid, and this is key to the arguments about zeta as well when packaged with the eta quotients"
 
-- **28 Nov 2026, to this session** (on the bulk/boundary figure): "Yes the picture is good! It begs the question
+- **27 Nov 2026, to this session** (on the bulk/boundary figure): "Yes the picture is good! It begs the question
   though, how does this match up with hecke recursion in our level 11 newform? I would you suggest you plan out the
   implications here from a high level, I'll review and then we'll see you off to fill in the formalisations - does
   that sound ok?" The plan is `docs/S55-PLAN.md` (for review, not agreed). The corpus already had the two
@@ -147,6 +147,14 @@ Epstein zeta `E*(z, s) = Σ_c Σ_d y^s/|cz + d|^{2s}`. Dedekind's `η(z) = q^{1/
 6. **Summed over the rows it is eta** (K1(b), done): `Σ_{c ≥ 1}(1/c) Re Σ_{n ≥ 1} q^{cn} = −log|η(z)| − πy/12`.
 7. Assemble: `π²y/3 + (2πγ − π log y − 2π log 2) + 2·2π(−log|η| − πy/12)
    = 2π(γ − log 2 − log(√y|η|²))`.
+
+**Upstream, found in the audit of 27 Nov 2026 (`docs/S55-PROGRESS.md`, "Audit").** TauCeti `main` has had Kronecker's first limit formula since
+26 Nov 2026 (PR #46034): `UpperHalfPlane.tendsto_epsteinZeta_sub` in
+`NumberTheory/ModularForms/DedekindEta/LimitFormula.lean`, by the same route (each row against Euler's beta integral,
+the cotangent partial fractions at `s = 1`), adapted from grh-lean (`lsernau/grh-lean`, `src/Lib/CM/KroneckerLimit.lean`).
+The same PR proves the Chowla–Selberg class mean `TauCeti.NumberField.chowlaSelberg_classMean` and the class number
+formula `w·L(1, χ) = 2πh/√D`; `kronecker_at_I` and `kronecker_at_rho` are its cases `D = 4` and `D = 3`. None of it is
+at our pin `522d48f`, so K1 was proved again here. I did not check `main` before writing K1, against the standing rule.
 
 **What is missing.** Nothing for K1 at `s = 1`: all seven steps are in Lean (27 Nov 2026). Not yet stated: the
 `s = 0` form `∂_s E*(z, 0) = −2 log(√y·|η(z)|²) + c₀`, which follows from the functional equation
@@ -264,8 +272,14 @@ At a prime `p ≡ 1 (mod 4)` there is one `a` and two `m = ±k`, so `c(p) = 2(�
 `a_p = −2M` with `p = M² + 4k²`, `M ≡ 2k − 1 (mod 4)`, which is the same number `[hand]`. At `p ≡ 3 (mod 4)`,
 `c(p) = 0 = a_p`. So **`c(p) = a_p(E_i)` at every odd prime, with no modular-forms input beyond the product**.
 
-What is missing: (G) and (J). Both follow from Jacobi's triple product, which is in neither Mathlib nor TauCeti
-(Mathlib has the pentagonal number theorem only). Route for the triple product, formal in `ℤ⟦x⟧[z]`:
+What is missing: (G) and (J). Both follow from Jacobi's triple product. I wrote here that it was in neither Mathlib
+nor TauCeti. **That was wrong** (the audit of 27 Nov 2026 (`docs/S55-PROGRESS.md`, "Audit")): TauCeti has it at our pin,
+`TauCeti.hasSum_qTheta_mul_tprod_one_sub_pow` (`Analysis/SpecialFunctions/JacobiTripleProduct.lean`, Andrews' proof,
+`‖q‖ < 1` in a complete normed field, every `w ≠ 0`), with the product evaluations behind Gauss's and Jacobi's
+specialisations in `Analysis/SpecialFunctions/QPochhammer.lean` (`qTheta_sq_self`, `qTheta_neg_one`,
+`hasDerivAt_qTheta_one`). What follows is a finite, formal version over any commutative ring, which the coefficient
+identities in `ℤ⟦X⟧` use; whether they could have been read off the analytic statement was not examined before it was
+written. Route for the triple product, formal in `ℤ⟦x⟧[z]`:
 1. `Q_M(z) = ∏_{k < M}(1 + x^{2k+1}z)(z + x^{2k+1})`; functional equation
    `Q_M(x²z)·(z + x^{2M−1}) = x^{2M−1}(1 + x^{2M+1}z)·Q_M(z)`.
 2. Coefficients: `b_j x^{2j}(1 − x^{4M−2j}) = b_{j+1} x^{2M−1}(1 − x^{2j+2})`, with `b_{2M} = x^{M²}`. So
@@ -282,8 +296,9 @@ functions (the Borweins' `b`, `c`) or Hecke's theta series on all of `ℍ`.
 
 - `S54/TripleFinite.lean`: **Jacobi's triple product in finite form.** For `Q_M(z) = ∏_{k<M}(1 + x^{2k+1}z)(z + x^{2k+1})`
   over any commutative ring: the functional equation `Q_comp`, the recursion `coeff_rec`, and in a domain the closed
-  form `coeff_closed`: `b_j·∏_{k<i}(1 − x^{2(k+1)}) = x^{(j−M−1)²}·∏_{k<i}(1 − x^{2(j+1+k)})`. Neither Mathlib nor TauCeti
-  had the triple product.
+  form `coeff_closed`: `b_j·∏_{k<i}(1 − x^{2(k+1)}) = x^{(j−M−1)²}·∏_{k<i}(1 − x^{2(j+1+k)})`. (I wrote "neither
+  Mathlib nor TauCeti had the triple product"; TauCeti has the analytic identity, see above. This is its finite,
+  formal form.)
 - `S54/TripleSpecial.lean`: `gauss_finite` (the value at `z = −1`) and `jacobi_finite` (the derivative at the root
   `z = −x`), exact identities at every `M`.
 - `S54/Eta32Series.lean`: `eta32Series = q·P(q⁴)²·P(q⁸)²` with Mathlib's `pentagonalSeries`, and
@@ -383,6 +398,17 @@ holomorphic at both cusps. The theta side lives on the hexagonal lattice with a 
 Neither is in the present machinery. The curve side at 27 is complete, so the statement is fixed and checkable by
 script (stage 0(a): 429 primes).
 
+**Corrected in the audit of 27 Nov 2026 (`docs/S55-PROGRESS.md`, "Audit"): this is not a wall.** Route 1's first step is in TauCeti at our pin: the
+triple product at a general `w`, as an identity of convergent series (`TauCeti.hasSum_qTheta_mul_tprod_one_sub_pow`),
+and two cubic evaluations of the theta product, `qTheta_mul_tprod_of_sq_add_add_one_eq_zero`
+(`θ_q(ω)·P(q) = (1 − ω)·P(q³)` at a primitive cube root of unity `ω`) and `qTheta_pow_three_self_mul`
+(`θ_{s³}(s)·P(s³) = P(s)`), both in `Analysis/SpecialFunctions/QPochhammer.lean`. A third route was not considered:
+TauCeti's Hecke–Schoeneberg theorem (`ZLattice.thetaFormOfLevel`, `NumberTheory/ModularForms/ThetaSeries/GeneralLevel.lean`)
+and the theta series of `A₂` as a form in `M₁(Γ₀(3), χ₋₃)` with coefficients `6Σ_{d∣m} χ₋₃(d)` (`ThetaSeries/A2.lean`)
+give forms of weight 2 and level 27 such as `Θ_{A₂}(z)·Θ_{A₂}(9z)` `[hand]`, to be compared with `η(3z)²η(9z)²` by
+TauCeti's Sturm bound. Route 2's premise stands: Hecke's twisted theta series is in TauCeti only on the imaginary axis
+(`NumberTheory/LFunctions/Grossencharacter/Theta.lean`). So C4 at 27 is open, with library routes to attempt.
+
 ## Where S54 stands (27 Nov 2026, end of the day)
 
 | piece | status |
@@ -394,12 +420,12 @@ script (stage 0(a): 429 primes).
 | C2(a), C4 at 32: `η(4z)²η(8z)²` cusp form, `a_p = c_p` at every prime | done `[Lean]` (`modularity_curve32`) |
 | C6: Frobenius on `H²(E_i × E_i)`, with `η(4z)⁶` | done `[Lean]` (`trace_H2_eq_eta`) |
 | `τ` modulo 2 against both forms | done `[Lean]` |
-| C4 at 27 | wall: CS-C4-27 |
+| C4 at 27 | open (CS-C4-27; first recorded as a wall, corrected in the audit of 27 Nov 2026) |
 | C1, C2(b), C2(c), C2(a) at 27 | not started (small) |
 | T1, T2 (three tori at `−23`), K2, K3, R3 | not started |
 | package (S54-PACKAGE, DICTIONARY §14, ROADMAP row) | not written |
 
-## The Siegel–eta sheet, and one level up (28 Nov 2026, on the owner's direction)
+## The Siegel–eta sheet, and one level up (27 Nov 2026, on the owner's direction)
 
 ### Proved today `[Lean]`, standard axioms
 
@@ -414,6 +440,9 @@ script (stage 0(a): 429 primes).
   `E*(i, s) = 4ζ(s)L(s, χ₋₄)` (`Zeros/TwoSquares.lean`):
   - **`LFunction_chiFour_one`: `L(1, χ₋₄) = π/4`.** The pole of the Epstein zeta of a torus has residue `π` for every
     torus; for the square torus it is `4L(1, χ₋₄)`. This is the class number formula of `ℚ(i)`, read off the torus.
+    The value itself is in TauCeti at our pin (`DirichletCharacter.LFunction_one_eq_pi_div_four`, from the cotangent
+    formula, `DirichletCharacter/LFunction/Cotangent.lean`; also `LFunction_one_eq_pi_div_three_mul_sqrt_three` for
+    `χ₋₃`). Ours is a second proof, from the torus. Not cited when written; added in the audit of 27 Nov 2026.
   - **`kronecker_at_I`: `2π(γ − log 2 − log|η(i)|²) = πγ + 4L′(1, χ₋₄)`.** The value of eta at the point `i` is the
     derivative of the Dirichlet `L`-function at `1` (K3 of the plan, at `i`, now in Lean and not only by script).
   - `laurent_of_mul_zeta`: the general step (`F = A·ζ`, limit `K` ⟹ `A(1) = π`, `K = γA(1) + A′(1)`).
@@ -431,12 +460,18 @@ script (stage 0(a): 429 primes).
 **The knots.** The June figures 01 and 02 show `E₄ = Θ_{E₈}` on the half-plane and, under the Cayley transform, on
 the disc; the caption marks its one zero at `ρ` `[June caption, checked]`. The images of `ρ` under the modular group
 are the "knots". `ρ` is the torus `ℂ/ℤ[ρ]`, the curve `y² + y = x³` of level 27. The other form of level 1, `E₆`,
-has its zero at `i` `[memory]`, the torus `ℂ/ℤ[i]`, the curve `E_i` of level 32. So the two knots of the level-1
+has its zero at `i` (TauCeti `E₆_I`, with `E₄_ρ` and both orders of vanishing, in
+`Analysis/Complex/ModularForms/LevelOne/JInputs.lean`; first marked `[memory]`), the torus `ℂ/ℤ[i]`, the curve `E_i`
+of level 32. So the two knots of the level-1
 picture are the two curves of the CM triangle.
 
 **Interior and boundary.** An eta quotient has no zero in the half-plane (`etaQuotient_ne_zero`, TauCeti; used in
 S52): all its zeros are at the cusps, the boundary circle of the disc. `E₄` and `E₆` have their zeros inside, at the
-knots. The bridge is `Δ = η²⁴ = (E₄³ − E₆²)/1728` `[memory; to be located in Mathlib]`: the interior zeros cancel.
+knots. The bridge is `Δ = η²⁴ = (E₄³ − E₆²)/1728`: the interior zeros cancel. Both are in Mathlib: `Δ = η²⁴` is the
+definition of `ModularForm.discriminant` (`NumberTheory/ModularForms/Discriminant.lean`), and
+`ModularForm.discriminant_eq_E₄_cube_sub_E₆_sq` (`LevelOne/GradedRing.lean`); TauCeti has the `q`-expansion form
+(`LevelOne/QExpansion.lean`). I first marked this "`[memory; to be located in Mathlib]`"; corrected in
+the audit of 27 Nov 2026 (`docs/S55-PROGRESS.md`, "Audit").
 
 **What is fed to the Siegel form.** `Siegel/Theta.lean` has `Θ_{L ⊕ M} = Θ_L·Θ_M` and the block formula. S52 has
 the cusp forms of degree 2 on the diagonal (zero below weight 12, a multiple of `Δ ⊗ Δ` at 12). With `pent_sq_eq`
@@ -448,7 +483,7 @@ series is a product of eta quotients.
    `2τ + 1` equals `η(τ)²/η(2τ)` (the series is done; the `Rep` step and the lattice `ℤ` as a `Submodule` are not).
 2. The unsigned theta `Σ q^{m²} = η(2τ)⁵/(η(τ)²η(4τ)²)` `[memory]`.
 3. Jacobi's identity as a series identity (`P³`), the limit of `jacobi_finite`. At present it is used through
-   congruences only.
+   congruences only. (TauCeti has the analytic triple product and `hasDerivAt_qTheta_one`, from which it follows.)
 4. A route for `E₈`: its theta series `E₄` is not an eta quotient (it has an interior zero). It must go through `Δ`.
 5. `eta32Form` and `η(4z)⁶` against the degree-2 diagonal theorem.
 
@@ -458,7 +493,7 @@ Every object of the last weeks splits in the same two parts.
 
 | object | Eisenstein part (zeros inside, at CM knots; `ζ` and Dirichlet `L`) | cusp part (zeros only at cusps; eta quotients) | status |
 |---|---|---|---|
-| level 1 | `E₄` (zero at `ρ`), `E₆` (zero at `i`) | `Δ = η²⁴`, `τ(n)` | `[June]`, `[memory]` |
+| level 1 | `E₄` (zero at `ρ`), `E₆` (zero at `i`) | `Δ = η²⁴`, `τ(n)` | `[June]`; TauCeti `E₄_ρ`, `E₆_I`; Mathlib `discriminant` |
 | `H²(E_i × E_i)`, Frobenius | `3p + χ₋₄(p)·p`: the four curves (S43) | `c_p(η(4z)⁶)`: the transcendental lattice | `[Lean]` `trace_H2_eq_eta` |
 | the curve `E_i`, `H¹` | none (`H¹` has no algebraic classes) | `η(4z)²η(8z)²`, `a_p` | `[Lean]` `modularity_curve32` |
 | Epstein zeta of a torus | the pole, residue `π`; at `i`: `4L(1, χ₋₄)` | the constant term: `log(√y·\|η\|²)` | `[Lean]` K1, `LFunction_chiFour_one` |
@@ -476,7 +511,12 @@ Reading for the two targets:
 - **Level 27** (the wall CS-C4-27) is the knot `ρ` itself. The comparison at `ρ` is done on the Eisenstein side
   (`kronecker_at_rho`); the cusp side, the eta quotient of the curve, needs the hexagonal theta series.
 
-### Wallis, Basel and the `1/24` (answer to the owner's question; `[memory]` unless marked)
+### Wallis, Basel and the `1/24` (answer to the owner's question)
+
+In Mathlib: Wallis `Real.tendsto_prod_pi_div_two` (`Analysis/Real/Pi/Wallis.lean`), Basel `hasSum_zeta_two`
+(`NumberTheory/ZetaValues.lean`), the sine product `Complex.tendsto_euler_sin_prod`
+(`Analysis/SpecialFunctions/Trigonometric/EulerSineProd.lean`); the triple product is TauCeti's. First written as
+`[memory]`; sources added in the audit of 27 Nov 2026.
 
 Wallis: `π/2 = ∏ 4n²/(4n² − 1)`. Basel: `ζ(2) = π²/6`. Both are Euler's product `sin(πx) = πx·∏(1 − x²/n²)`: Wallis
 is its value at `x = 1/2`, Basel is its `x²` coefficient. Jacobi's triple product is the `q`-version of the same
@@ -485,7 +525,7 @@ which is exactly `−4π log|q^{1/24}|`, the leading factor of eta; the rows `c 
 series, the logarithmic derivative of the sine product. So Basel's `π²/6` is the `1/24` of eta, and the sine product
 is what turns each row of the torus into a factor `(1 − qⁿ)`.
 
-## Bulk and boundary (28 Nov 2026, on the owner's direction; the map above is agreed: "this is solid")
+## Bulk and boundary (27 Nov 2026, on the owner's direction; the map above is agreed: "this is solid")
 
 "Bulk" is the upper half-plane (the inside of the disc), "boundary" is the cusps (the circle). The words are a
 parallel with physics, not a physical claim.
@@ -504,8 +544,12 @@ The valence formula as a contour integral, checked at `λ = 0.5, 0.9, 1`: around
 and the top edge gives `−(order at the cusp)`. So **(zeros in the bulk) + (order at the cusp) = 1** throughout, and
 at `λ = 1` the whole weight has moved to the boundary. An eta quotient is a form with everything on the boundary.
 
-The valence formula is not in Mathlib or TauCeti under that name (searched 28 Nov 2026); it would be a theorem to
-prove, or to locate under another name, before stating it on our forms.
+The valence formula is in TauCeti at our pin: `TauCeti.ModularForm.valence_formula` and `valence_formula_weighted`
+(`NumberTheory/ModularForms/LevelOne/ValenceFormula.lean`, proved by the contour around the fundamental domain in
+`LevelOne/FundamentalDomainBoundary/`), and at every finite-index level through the norm map
+(`NumberTheory/ModularForms/Norm/Valence.lean`). I wrote here that it was not in Mathlib or TauCeti under that name.
+That was wrong: the file is named for it, and I had not listed the directory. Corrected in the audit of 27 Nov 2026 (`docs/S55-PROGRESS.md`, "Audit").
+The law (zeros in the bulk) + (order at the cusp) = `k/12` can therefore be stated on our forms in Lean.
 
 ### The two contour integrals, and where each already sits in the corpus
 
@@ -528,7 +572,10 @@ the cusp classes by these relations:
 | 27 | 6 | `ℤ/3` | `X₀(27)` (27a1 `[memory]`); ours, 27a3 `y² + y = x³` | 3 rational points on 27a3 `[Lean]` S52 `Rank27` |
 | 32 | 8 | `ℤ/4` | `X₀(32)` (32a1 `[memory]`); ours, 32a2 `y² = x³ − x` | `ℤ/2 × ℤ/2` on 32a2 `[memory]`: order 4 |
 
-At 11 and 23 the script reproduces S48 (asserted). At 27 and 32 the group has the order of the rational torsion of
+At 11 and 23 the script reproduces S48 (asserted). TauCeti has Mazur's index at prime level,
+`TauCeti.cuspidalIndex P = (P − 1)/gcd(P − 1, 12)` (`NumberTheory/ModularForms/EisensteinIdeal/CuspidalIndex.lean`;
+5 at 11, 11 at 23), with Mazur's theorem that it is the order of the cusp class named in its header and not proved.
+The rows at 11 and 23 agree with it (cited in the audit of 27 Nov 2026). At 27 and 32 the group has the order of the rational torsion of
 our curve. At 32 the group is `ℤ/4` and the torsion of 32a2 is `ℤ/2 × ℤ/2`: `X₀(32)` and 32a2 are isogenous, not
 equal `[memory]`, and an isogeny preserves the `L`-function but not the torsion group.
 
@@ -548,4 +595,4 @@ knots = CM points = Eisenstein side.
 3. K2: `ζ_K` as the sum of the Epstein zetas of the class tori, with eta at each torus (the owner's remark that this
    is "key to the arguments about zeta ... when packaged with the eta quotients"); at one class it is done
    (`LFunction_chiFour_one`, `kronecker_at_I`, `kronecker_at_rho`).
-4. How the torsion moves when the bulk is changed (the owner's question of 28 Nov): not addressed yet.
+4. How the torsion moves when the bulk is changed (the owner's question of 27 Nov): not addressed yet.
