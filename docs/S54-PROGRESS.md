@@ -45,6 +45,19 @@ Plan: `docs/S54-PLAN.md`. Key fact behind it: `docs/S52-PROGRESS.md`, "Key fact:
   product, the question of how the eta quotient sits beside the Siegel machinery and the four curves, and the
   request to zoom out one level.
 
+- **28 Nov 2026, in the same fork** (second relay, on his instruction):
+  4. "Yes, this is perfect. So the eta should link us up to what we're interested in right, which is what is
+     happening at the boundary? We need contour integrals?! Can we see how the boundary changes when we add some
+     "energy" to the bulk?"
+  5. "Pass it on please, I think this is what we want - I'm hoping it will allow us to analyse what torsion's effect
+     on the system is from the boundary, since it might offer a more complete or better approach."
+- **28 Nov 2026, to this session** (replying to the Eisenstein-part / cusp-part map): "Just replying to your message
+  - this is solid, and this is key to the arguments about zeta as well when packaged with the eta quotients"
+
+  Ideas log checked: "the bulk" was given on 11 Nov 2026 (the Siegel theta series of `E₈ ⊕ E₈` as a way to analyse
+  it); the valence formula was set out on 16 Nov; boundaries (AdS) on 12–13 Nov. New here: eta as the boundary
+  object, reading torsion from the boundary, and watching the boundary as the bulk is changed.
+
 Ideas log checked (`~/Math/private/ideas/IDEAS-LOG.md`). Dedekind zeta was given on 10, 11 and 16 Nov 2026. Dedekind
 cuts, eta and sums appear as "three different things by the same person" in the entry of 16 Nov. New here:
 Dedekind's work as a whole, read on the tori.
@@ -465,3 +478,68 @@ product. In our proof of Kronecker's formula `[Lean]`: the row `c = 0` of the to
 which is exactly `−4π log|q^{1/24}|`, the leading factor of eta; the rows `c ≥ 1` were summed by the cotangent
 series, the logarithmic derivative of the sine product. So Basel's `π²/6` is the `1/24` of eta, and the sine product
 is what turns each row of the torus into a factor `(1 − qⁿ)`.
+
+## Bulk and boundary (28 Nov 2026, on the owner's direction; the map above is agreed: "this is solid")
+
+"Bulk" is the upper half-plane (the inside of the disc), "boundary" is the cusps (the circle). The words are a
+parallel with physics, not a physical claim.
+
+### A zero leaving through the cusp `[script]`
+
+`scripts/numerics/s54_bulk_boundary.py` (mpmath, asserting; figure `docs/figures/s54_bulk_boundary.svg`). The family
+`F_λ = E₄³ − λE₆²` of weight 12:
+- `λ = 0`: `E₄³`, a triple zero at the knot `ρ`, order 0 at the cusp;
+- `0 < λ < 1`: one simple zero on the line `Re τ = 1/2`, at the point with `j = 1728λ/(λ − 1)`. It climbs from `ρ`
+  towards the cusp as `λ` grows (`Im τ` = 0.94, 1.24, 1.54, 2.29 at `λ` = 0.01, 0.5, 0.9, 0.999);
+- `λ = 1`: `1728Δ = 1728η²⁴`. No zero inside; order 1 at the cusp.
+
+The valence formula as a contour integral, checked at `λ = 0.5, 0.9, 1`: around the fundamental domain
+`(1/2πi)∮F′/F` splits as (two arcs) + (two sides) + (top edge). The arcs always give `k/12 = 1`, the sides cancel,
+and the top edge gives `−(order at the cusp)`. So **(zeros in the bulk) + (order at the cusp) = 1** throughout, and
+at `λ = 1` the whole weight has moved to the boundary. An eta quotient is a form with everything on the boundary.
+
+The valence formula is not in Mathlib or TauCeti under that name (searched 28 Nov 2026); it would be a theorem to
+prove, or to locate under another name, before stating it on our forms.
+
+### The two contour integrals, and where each already sits in the corpus
+
+1. *Around the fundamental domain* (`f′/f`): the valence formula, a conservation law between bulk and boundary.
+2. *From cusp to cusp*: for eta, the integral of `η′/η` gives Dedekind's sums, i.e. Rademacher's `Φ`
+   (`S54/Rademacher.lean`, `[Lean]`: integrality and the law modulo 12). For a cusp form `f`, the integral from `0`
+   to `∞` is `L(f, 1)`: the central value of BSD is a boundary-to-boundary integral, the modular symbols of S51 and
+   S52 (`[Lean]` at levels 37 and 389: `L(f, 1) = 0`).
+
+### Torsion read from the boundary `[script]`, with the Lean results it matches
+
+`scripts/numerics/s54_cusp_torsion.py` (exact integers, asserting). A weight-0 eta quotient on `X₀(N)` has all its
+zeros and poles at the cusps, so its divisor is a relation between cusps. The quotient of the degree-0 divisors on
+the cusp classes by these relations:
+
+| `N` | cusps | group cut out by eta quotients | the curve | its rational torsion |
+|---|---|---|---|---|
+| 11 | 2 | `ℤ/5`, from `(η(z)/η(11z))¹²`, divisor `5(0) − 5(∞)` | 11a1 `= X₀(11)` | `ℤ/5` `[Lean]` S48 5(a), 7(b), 12(b) |
+| 23 | 2 | `ℤ/11` | `J₀(23)`, genus 2 | cusp class of order 11 `[script]` S48 stage 10 |
+| 27 | 6 | `ℤ/3` | `X₀(27)` (27a1 `[memory]`); ours, 27a3 `y² + y = x³` | 3 rational points on 27a3 `[Lean]` S52 `Rank27` |
+| 32 | 8 | `ℤ/4` | `X₀(32)` (32a1 `[memory]`); ours, 32a2 `y² = x³ − x` | `ℤ/2 × ℤ/2` on 32a2 `[memory]`: order 4 |
+
+At 11 and 23 the script reproduces S48 (asserted). At 27 and 32 the group has the order of the rational torsion of
+our curve. At 32 the group is `ℤ/4` and the torsion of 32a2 is `ℤ/2 × ℤ/2`: `X₀(32)` and 32a2 are isogenous, not
+equal `[memory]`, and an isogeny preserves the `L`-function but not the torsion group.
+
+**Reading** (a proposal; `[hand]` where not marked). On these curves the rational torsion is exactly what is
+visible from the boundary: relations between cusps, each one an eta quotient. Points of infinite order come from
+the bulk: S48's Heegner points are the images of CM points, the knots, and they have infinite order on the twists
+(`[Lean]` S48 stage 1; Gross–Zagier `[script]` stage 8). So in the BSD formula the torsion term is a boundary
+quantity and the rank and regulator are bulk quantities, and the central value `L(f, 1)` is the cusp-to-cusp
+integral that links them. This is the same split as the map above: boundary = cusp part = eta quotients; bulk
+knots = CM points = Eisenstein side.
+
+### Next (not started; the owner decides the order)
+
+1. In Lean, the cusp relation at 27 and 32 in the style of S48 7(b): e.g. at 32, `η(z)⁴η(4z)²/η(2z)⁶` has orders
+   `2, −2` at the cusp classes `1, 2` and `0` elsewhere `[script]`.
+2. The valence formula for level 1 in Lean (construction sheet first; contour integration is the cost).
+3. K2: `ζ_K` as the sum of the Epstein zetas of the class tori, with eta at each torus (the owner's remark that this
+   is "key to the arguments about zeta ... when packaged with the eta quotients"); at one class it is done
+   (`LFunction_chiFour_one`, `kronecker_at_I`, `kronecker_at_rho`).
+4. How the torsion moves when the bulk is changed (the owner's question of 28 Nov): not addressed yet.
