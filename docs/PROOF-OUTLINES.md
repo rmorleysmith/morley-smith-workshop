@@ -4948,3 +4948,24 @@ for 5.
    `3E(K₅)` into `3E(𝔽_q)`, so `P₅ ∉ 3E(K₅)`.
 5. **The class.** `E(K₅)` is torsion-free (reduction at 179 and 191), so the Kummer map `E(K₅)/3 → H¹(K₅, E[3])` is
    injective and restriction from `K` is injective: `κ₅ ≠ 0`.
+
+### S51 stage 13. The seed `X × X̂` is S47's member `seedP Z`; `Sp(M)` fixes its Weil classes (`TauTrack/S51/Seed*.lean`, 27 Nov 2026)
+
+`[Lean]` for steps 1–4; `[hand]` and `[memory]` (Milne) for step 5.
+1. **Eigenvectors.** Write `Z = X + iY`. Then `Z̄ = X − iY`, and `J_Z = [[−XY⁻¹, −Y − XY⁻¹X], [Y⁻¹, Y⁻¹X]]`.
+   Multiplying blocks gives `J_Z·(−Z̄, 1)ᵀ = i·(−Z̄, 1)ᵀ` and `J_Z·(−Z, 1)ᵀ = −i·(−Z, 1)ᵀ`; this is where
+   `i² = −1` enters. So `J_Z·P = P·J₀` (`cx_siegelJ_mul_seedP`).
+2. **Invertible.** `det P = det(−Z̄ − (−Z)) = det(2iY) = (2i)^k det Y ≠ 0`, using the Schur complement with the
+   identity block (`det_fromBlocks_one₂₂`). So `Jfam k k P = P·J₀·P⁻¹ = J_Z` (`jfam_seedP`).
+3. **`K`-coordinates.** `Φ = [−i√d·J | 1]`. Blockwise:
+   - `Φ·η = [d·J | −(−i√d)·1]`, and `(i√d)·(−i√d) = d`, so `Φ·η = i√d·Φ`;
+   - `Φ·dualJ M = [−i√d·J·(−Mᵀ) | M]`, and `−J·Mᵀ = M·J` when `M J Mᵀ = J` and `M² = −1`, so `Φ·dualJ M = M·Φ`;
+   - `Φ` is injective: real parts give `m`, imaginary parts give `Jx`, and `J` is invertible.
+   With step 2, `seed_member` follows.
+4. **`Sp(M)`.** From `g J gᵀ = J` and `gᵀ J g = J`: `J·g^{−T} = g·J` and `J·g = g^{−T}·J`. These give
+   `η·lefAct g = lefAct g·η` and `Φ·lefAct g = g·Φ`, and `det g = 1` is Mathlib's `SymplecticGroup.det_eq_one`
+   (`lefAct_kLinear_det_one`).
+5. **Lefschetz** (`[hand]`, `[memory]`). The Lefschetz group of `X × X̂ ≅ X × X` centralises `M₂(ℚ) ⊆ End⁰`, so it
+   lies in `Sp(M)` acting diagonally, which is `lefAct` in the coordinates `M* ⊕ M`. The Weil classes are `Re Ω` and
+   `Im Ω`, and `Ω` is scaled by the `K`-determinant, which is 1. So they are invariants of the Lefschetz group, and by
+   Milne (1999) they are products of divisor classes.

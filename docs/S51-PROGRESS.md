@@ -62,7 +62,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 12(D) | R5 `[script]` (`function_field_bsd.py`). **The BSD formula over `K = 𝔽_q(C)` at rank 2, with the `L`-function from its Euler product over the places of `K`: for `E = C` (E_i, 11a1, 37a1, 389a1 at every good `p ≤ 23`, 30 cases) `L(E/K, s)` vanishes to order exactly 2 at `s = 1` and `L* = (4q − a²)/#E(𝔽_q)² = #Ш·Reg/#E(K)_tors²`** with the regulator from the degree form on `End` (its off-diagonal entry from the twist's point count), the torsion from point counts and `#Ш = n²` (Milne 1968, Thm 3). Also over `𝔽_{p²}` (`Ш` grows to `(n·a)²`), rank 4 when `a_p = 0` (quaternion order), and rank 0 for non-isogenous pairs (`#Ш = (a − a′)²`). The 389a1 curve at `p = 11` has rank 2 over `𝔽₁₁(E)` with generators `1`, `(π − 1)/2` and `#Ш = 4` | done 27 Nov 2026 | see git log |
 | 12(E) | R5 `[script]` (`kolyvagin_389a.py`). **Kolyvagin's derived class `κ₅` of 389a1 is non-zero** (`K = ℚ(√−7)`, `ℓ = 5`, `p = 3`): the six Heegner points of conductor 5 at 60 digits, `y_K = 0` and `Tr y₅ = a₅y_K = 0`; complex conjugation `y_i ↦ −y_{2−i}`; `x(y₅)` a root of a sextic over `ℚ` with denominators `5^a7^b`; `E(K₅)` torsion-free; the derived point `P₅ = Σ iσ^i y₅` is not in `3E(K₅)`, by reduction at `q = 659` for all 24 labellings the Galois structure allows. Kolyvagin's conjecture at `p = 3` for 389a1, recomputed (Jetchev–Lauter–Stein 2009). `P₅ ≡ ±(1, 0)` modulo 3 at every tested prime, the other classes of `E(ℚ)/3` excluded; so `κ₅ = ±δ(1, 0)` if `Ш[3] = 0` | done 27 Nov 2026 | see git log |
 | 12(F) | R5 `[script]` (`geodesic_wall.py`) and record. **The real-quadratic wall: the class sums of closed-geodesic periods vanish exactly at 37 (29 discriminants) and 389 (31), while the genus-twisted sums do not**; at 11 the integers reproduce S48's periods (unit `−Ω/10`). Darmon's points (trace carries `L′(E/K, 1) = 0` at 389) and generalised Kato classes recorded and graded. **CS-R2 written**: the wall is the absence of any construction of two independent points (or a cycle of height `L″(E, 1)`) over `ℚ`; the attempt reaches it from (A), (B), (C), (E), (F) and crosses it over `𝔽_p(E)` (D). Stage 12 complete | done 27 Nov 2026 | see git log |
-| 13 | T3, T4: the seed `P₀`; Schoen, the sixfold; exterior powers (CS5) | | |
+| 13 | T3, T4 `[Lean]` (`SeedMember.lean`, `SeedCoordinates.lean`, `SeedTransport.lean`) and sheets. **`X × X̂` with its `√−d`-action is S47's member `seedP Z = [[−Z̄, −Z], [1, 1]]`**: `jfam_seedP` (`Jfam k k (seedP Z) = J_Z`), `seed_member` (in the `K`-coordinates `Φ(x, m) = m − i√d·Jx`, `Φ∘η = i√d·Φ` and `Φ∘J_{X×X̂} = Jfam(seedP Z)∘Φ`; `Φ` injective). S48's `SemiregularTransport` fix is closed: `weil_algebraic_of_seed` is S48's shape with `P₀ = seedP Z`. **`Sp(M)` acts on `X × X̂` `K`-linearly with `K`-determinant 1** (`lefAct_kLinear_det_one`), so it fixes the Weil classes; it contains the Lefschetz group of `X × X̂` (`[hand]`), and with Milne's theorem (`[memory]`) the seed's Weil classes are products of divisor classes for every `Z`: the input `hseed` holds. CS1, CS2 unchanged; CS5 open (TauCeti has no tensor or exterior powers of Hodge structures), sheets updated | done 27 Nov 2026 | see git log |
 | 14 | E5: eta quotients spanning cusp forms; the bridge to S50 (record only) | | |
 | 15 | D4: cold review; `docs/S51-INPUTS.md` completed | | |
 | 16 | The package: `docs/S51-PACKAGE.md`, HODGE-STATUS, DICTIONARY §12, ROADMAP row S51 | | |
@@ -83,12 +83,13 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 10 | Codimension 2 on `Eⁿ` | T2 | `[script]`, `[Lean]` | 10 | 10(a) done: the counts `n²(n² − 1)/12` and `C(n, 2)²`, the span by products of divisors (`n ≤ 6`), and the pole at `s = 3` (Frobenius exact, means) by script; 10(b) done: `n = 2, 3` in Lean, both cases, degrees 2 and 4; 10(c) done: codimension 3 on `E⁶` (175, 400) spanned by triple products, and integral index 1 in codimension 2 for `n ≤ 4`, by script. Stage 10 complete |
 | 11 | The functional equation at level `N`; the analytic half for 37a1 | R4 | `[Lean]` | 11 | done: TauCeti had the sign theorems; ours is the prime-level `a_p = −1` corollary and `rank ≤ ord` for 37a1 under `Modularity37` |
 | 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | (A) done: the Heegner traces vanish at 389; (B) done: Mazur–Tate's `θ_ℓ` in `I^r` at ranks 0, 1, 2, exactly `r` at most pairs; (C)(i) done: the `p`-adic `L`-function of 389a1 has order exactly 2 at five primes, so `Ш(389a1)[p^∞]` is finite there (with Kato and Mazur); (C)(ii) done: the `p`-adic BSD formula at rank 2 (389a1, five primes) and rank 1 (37a1, four primes), with the `p`-adic regulator from Kedlaya's algorithm, so `Ш(389a1)[p^∞] = 0` at `p = 5, 7, 11, 13` (with Kato); (D) done: BSD over `𝔽_q(E)` at rank 2 from the Euler product (and ranks 0, 4); (E) done: Kolyvagin's derived class `κ₅` at 389a1 is non-zero (`K = ℚ(√−7)`, `ℓ = 5`, `p = 3`), and `≡ ±δ(1, 0)` at every tested prime; (F) done: the geodesic class sums vanish exactly at 37 and 389 (genus twists do not), Darmon's points and generalised Kato classes recorded; CS-R2 written. **Stage 12 complete** |
-| 13 | Beyond products of divisors; the seed `P₀` | T3 | `[Lean]`, CS | 13 | |
-| 14 | Exterior powers of Hodge structures | T4 | `[Lean]` or CS5 | 13 | |
+| 13 | Beyond products of divisors; the seed `P₀` | T3 | `[Lean]`, CS | 13 | done: the seed is S47's member `seedP Z` (`seed_member`, `jfam_seedP`), so `weil_algebraic_of_seed` starts from it; its Weil classes are fixed by `Sp(M)` (`lefAct_kLinear_det_one`), hence Lefschetz classes (Milne, `[memory]`); CS1 (Schoen), CS2 (the sixfold) unchanged, sheets updated |
+| 14 | Exterior powers of Hodge structures | T4 | `[Lean]` or CS5 | 13 | CS5, open: TauCeti (pin `522d48f`) has Tate twists, duals, products and internal Hom of Hodge structures, not tensor or exterior powers; Mathlib has `⋀[R]^n M` with a basis and a Hodge star; the sheet says what is missing |
 | 15 | Eta quotients spanning cusp forms | E5 | `[source]`, `[script]` | 14 | |
 
 ## Components (filled as they are proved)
 
+- **The seed in S47's family** (stage 13, `[Lean]`, `TauTrack/S51/SeedMember.lean`, `SeedCoordinates.lean`, `SeedTransport.lean`): `seedP`, `det_seedP` (`(2i)^k det Y`), `isUnit_det_seedP`, `cx_siegelJ_mul_seedP`, **`jfam_seedP`**; `kMat` (`Φ(x, m) = m − i√d·Jx`), `kMat_mul_eta`, `kMat_mul_dualJ`, `kMat_mulVec_injective`, **`seed_member`**; `lefAct`, `etaMat_comm_lefAct`, `kMat_mul_lefAct`, **`lefAct_kLinear_det_one`**; `weil_algebraic_of_seed`. For stages 15, 16 and CS5.
 - **The rank of 37a1** (stage 9(c), `[Lean]`, `TauTrack/S51/Rank37.lean`): the model `curve37Model`
   (`y² = x³ − x + 1/4`, `Δ = 37`), `variableChange37_smul`, `irreducible_cubic148_int`/`_rat`,
   `irreducible_f_curve37Model`, `exists_generator` (`θ = 2T`, the hypotheses of `Cubic148`),
@@ -391,6 +392,27 @@ Carried from S48 (text in `docs/S48-PROGRESS.md` and `docs/S48-PACKAGE.md` §8):
 CS3 (rank two, now CS-R2), CS4 (weight 3/2), CS5 (exterior powers of Hodge structures; stage 0(a) confirms that
 TauCeti's `Geometry/Hodge/` has duals, products and internal Hom, but no exterior or tensor powers).
 
+### CS1, CS2, CS5 after stage 13
+
+**What stage 13 changed.** The seed is placed: `X × X̂` is S47's member `seedP Z` (`seed_member`), and its Weil classes are Lefschetz classes for every `Z` (`lefAct_kLinear_det_one` with Milne). So in the chain *seed algebraic → transport → every member*, only the transport is an input. CS1 and CS2 ask for cycles where the transport is not available, and CS5 for the setting in which all of this is one statement.
+
+- **CS1 (Schoen).**
+  - *Objects.* A triple cover `C₇ → C₃` (genus 7 over genus 3); its Prym `P`, a fourfold of Weil type for `ℚ(√−3)`; the three lifts of the canonical `ℙ²`, surfaces in `P`.
+  - *Interactions.* Their classes in `Λ⁴H₁(P)` span the Weil plane (Schoen, `[source]` through S48).
+  - *Missing.* `H₁(P)` with its `ℤ[ζ₃]`-action in coordinates. That needs a period matrix of `C₇` with the `ℤ/3` action, then the classes of the three surfaces as vectors.
+  - *What stage 13 adds.* A target: in `K`-coordinates `P` must be `Jfam 2 2 Q` for some `Q`. Compare `Q` with `seedP Z`, as S48 6(c) compared Markman's swap on `E_i⁴`.
+  - *To read.* Schoen 1998 (`[source]`, S48 sources); van Geemen's survey, §§5–6 (`[memory]`).
+- **CS2 (the sixfold).**
+  - *Objects.* The non-split Weil sixfold (`det = −3`); a quaternionic surface `B` on the Shimura curve of discriminant 6; the split eightfold `A × B`.
+  - *Missing.* Semiregularity of a secant sheaf on a fourfold (Markman at `n = 4`). Stage 13's seed argument works in every dimension: `X × X̂` is the member `seedP Z` and its classes are Lefschetz classes for every `k`. So the gap is the transport alone, as in S48.
+  - *To read.* Markman's paper, the semiregularity step (S48 sources); S48-PACKAGE §8.
+- **CS5 (exterior powers of Hodge structures).**
+  - *Objects.* A TauCeti `HodgeStructure` `H` of weight 1; `⋀[ℚ]^k H_ℚ`, with Hodge pieces `⊕_{p+q=k} ⋀^pH^{1,0} ⊗ ⋀^qH^{0,1}`.
+  - *Interactions.* With it, S47's `hodgeSubalgebra` (circle-fixed, over `ℝ`), S48 13(b) ("fixed by the circle = type `(k, k)`") and stage 10(b)'s coordinate model `CodimTwo.lean` all become statements about one TauCeti object. A Hodge class is then a `Hom` from `ℚ(−k)`.
+  - *What exists.* TauCeti (pin `522d48f`): `Tate/TensorProduct.lean` (tensor with a Tate structure only), `Dual`, `Prod`, `InternalHom`, `MumfordTate`. Mathlib: `⋀[R]^n M` (`ExteriorPower/Basic.lean`), its basis (`ExteriorPower/Basis.lean`), the pairing and a Hodge star (`ExteriorPower/HodgeStar.lean`); `ExteriorAlgebra.gradedAlgebra`.
+  - *Missing.* (1) the decomposition of `⋀^k(V ⊗ ℂ)` from `V ⊗ ℂ = H^{1,0} ⊕ H^{0,1}`, as a TauCeti Hodge structure; (2) its compatibility with `exteriorPower.map` (morphisms); (3) the bridge from `CodimTwo.lean`'s bitmask model to `Basis.exteriorPower` (ledger, stage 10(b)); (4) the Lefschetz group and Milne's theorem, which would put `hseed` (stage 13) in Lean.
+  - *To read.* Mathlib's `ExteriorPower/Basis.lean` and `HodgeStar.lean`; TauCeti `Tate/TensorProduct.lean`, as the pattern for (1); Milne 1999, "Lefschetz classes on abelian varieties" (`[memory]`).
+
 ## Leads
 
 - (stage 12(D)) `[speculation]` **`Ш` in towers.** Over `𝔽_{p^k}(E)`, `#Ш(E) = (n·v_k)²`, with `v_k = (π^k − π̄^k)/(π − π̄)` the index of `ℤ[π^k]` in `ℤ[π]`, of size about `p^{(k−1)/2}`. Over `ℚ_n` (the cyclotomic tower of 12(C)) Iwasawa theory predicts `#Ш[p^∞](E/ℚ_n) = p^{μp^n + λn + ν}` up to the rank's contribution. Both are "the conductor of the Frobenius order" growing in a tower; whether the analogy says anything about `λ` at 389a1 is open.
@@ -416,7 +438,7 @@ scope (with the reason). No row stays blank.
 
 | From | Implication | Status | Where |
 |---|---|---|---|
-| S48 `SemiregularTransport` fix | the seed `P₀ = X × X̂` must be a member of S47's family | later stage | 13 |
+| S48 `SemiregularTransport` fix | the seed `P₀ = X × X̂` must be a member of S47's family | pursued, stage 13: `seed_member`, `jfam_seedP`, `weil_algebraic_of_seed` | 13 |
 | S48 `BSDInputs11` | rank 0 is provable by descent; `Ш[2]` from the same Selmer group | construction sheet, then stage | CS-R1, 4 |
 | S48 Eisenstein congruence mod 5 | the eta quotient's log-derivative is the Eisenstein series | pursued (`eta_arrow_eleven`) | stage 1 |
 | S48 cusp class of order 11 at 23 | the root `(η(z)/η(pz))^{r_p}` at every prime, divisor `cuspidalIndex p` | pursued (`etaRoot_smul`, `orderAtInfty_etaRoot`, `natCast_mul_etaQuotientOrder_etaRoot_one`) | stage 6 |
@@ -547,8 +569,8 @@ scope (with the reason). No row stays blank.
 | Stage 10(a): the counts in every even degree are Narayana numbers, `N(n + 1, k + 1)`, with total the Catalan number `C_{n+1}` (no CM), and `C(n, k)²` with total `C(2n, n)` (`E_i`) | above the middle degree every count mirrors one below it (the symmetry `k ↦ n − k`, asserted; hard Lefschetz). The first degree not reached from codimension 2 or its dual is codimension 3 on `E⁶`: `dim Hdg⁶(E⁶) = 175` without CM, `400` for `E_i`. Whether triple products of divisors span there is the next rung of the same question | pursued: 10(c) `[script]`. Triple products of divisors span `Hdg⁶(E⁶)` (175 and 400), and products of `k` divisors span `Hdg^{2k}(Eⁿ)` for every `2k ≤ n ≤ 6` | 10(c) |
 | Stage 10(a): `L(H⁴(Eⁿ), s) = ζ(s − 2)^{d₀}·L(Sym²E, s − 1)^{d₂}·L(Sym⁴E, s)^{d₄}` up to finitely many factors, with `(d₀, d₂, d₄) = (m₀ − m₂, m₂ − m₄, m₄)` | the order of the pole at `s = 3` is `d₀` exactly when `L(Sym²E, 2)` and `L(Sym⁴E, 3)` are finite and nonzero: the edge of the critical strip, by Gelbart–Jacquet and Kim–Shahidi (`[source, S]`). `Sym⁴` first enters at `n = 4` (`d₄ = 1`), so `E⁴` is the first power whose Tate count uses the automorphy of `Sym⁴` | pursued: the trace identity is asserted exactly in 10(a), block C; the non-vanishing is cited, not checked | 10(a) |
 | Stage 10(a): for `E_i` over `ℚ` the mean over all primes is `(C(n, 2)² + C(n, 2))/2`: at inert primes `a_p = 0` and `tr/p² = C(n, 2)` | complex conjugation acts on the `C(n, 2)²` Hodge classes with trace `C(n, 2)`. So over `ℚ` they are `1^{(C² + C)/2} ⊕ χ₋₄^{(C² − C)/2}` as a Galois module (`C = C(n, 2)`; `[hand]`). At `n = 2` in degree 2 the same count gives stage 3's three classes over `ℚ` and four over `ℚ(i)` | pursued: the means in 10(a), block D; the Galois module is `[hand]` here, the same mechanism as stage 5(c)'s conjugation in Lean | 10(a); 5(c) |
-| Stage 10(a): the squeeze `rank_p ≤ rank_ℚ ≤ dim_ℚ ker ≤ dim_p ker` | a computation over `𝔽_p` proves a dimension over `ℚ` when the two ends meet. When they do not meet, as for products of divisors on a Weil-type fourfold, it gives only bounds, and the defect has to be computed over `ℚ` | later stage: 13 (beyond products of divisors), where the defect is the point | 13 |
-| Stage 10(b): `CodimTwo.lean` works in a coordinate model (bitmasks, signs by inversion count), not in Mathlib's `ExteriorAlgebra` | the theorems are about the model. The bridge is `Basis.ExteriorAlgebra` with `basis_mul_of_disjoint` (sign `permOfDisjoint`) for the wedge, and `ExteriorAlgebra.map (1 + e)` = `exp` of our derivation for the group action; with it the statements transfer to S47's `hodgeSubalgebra` framework (for `J`, over `ℝ`) | later stage: 13 (CS5, exterior powers of Hodge structures), where the same bridge is needed | 13 |
+| Stage 10(a): the squeeze `rank_p ≤ rank_ℚ ≤ dim_ℚ ker ≤ dim_p ker` | a computation over `𝔽_p` proves a dimension over `ℚ` when the two ends meet. When they do not meet, as for products of divisors on a Weil-type fourfold, it gives only bounds, and the defect has to be computed over `ℚ` | pursued, stage 13: the defect over `ℚ` is S47 5(a)'s (0 on `E_i⁴`, 2 for generic Weil `(2, 2)`, exact); at every seed `X × X̂` it is 0 (`lefAct_kLinear_det_one` with Milne) | 13 |
+| Stage 10(b): `CodimTwo.lean` works in a coordinate model (bitmasks, signs by inversion count), not in Mathlib's `ExteriorAlgebra` | the theorems are about the model. The bridge is `Basis.ExteriorAlgebra` with `basis_mul_of_disjoint` (sign `permOfDisjoint`) for the wedge, and `ExteriorAlgebra.map (1 + e)` = `exp` of our derivation for the group action; with it the statements transfer to S47's `hodgeSubalgebra` framework (for `J`, over `ℝ`) | construction sheet CS5 (stage 13 sheet, what is missing 1) | CS5 |
 | Stage 10(b): `n = 4` (`70 × 70` certificates, entries `≤ 2`, `d = 2`) exhausted 42 GB in the kernel and was dropped from Lean | the cost is recomputation of definitional entries and `O(i)` access into literal vectors, not arithmetic. A kernel-friendly encoding (one packed `Nat` per row, or `Array` with `Nat` indices) would bring `n = 4` within reach | out of scope for S51: `n = 4` stands at `[script]` (10(a), and the certificates are asserted by `codim2_lean_certs.py`); recorded for whoever next needs a larger `decide` | — |
 | Stage 10(b): the certificate for `n = 4` needs `d = 2` | whether products of divisors span the **integral** Hodge classes of `H⁴(E⁴, ℤ)` (index of the `ℤ`-span in its saturation) is a separate question; `d = 2` here comes from the chosen left inverse and decides nothing | pursued: 10(c) `[script]`. The index is 1 for `n = 2, 3, 4`, both cases: products of divisors span `Hdg⁴(Eⁿ, ℤ)` over `ℤ`; `d = 2` was an artefact of the left inverse | 10(c) |
 | Stage 10(c): products of divisors span `Hdg⁴(Eⁿ, ℤ)` over `ℤ` for `n ≤ 4` | this is the integral Hodge conjecture for these classes, in the strongest form (products of divisors alone). The 10(b) certificates for `n ≤ 3` have `d = 1`, and `C·B = 1`, `1 − B·C = X·M` over `ℤ` already give `ker_ℤ M = range_ℤ B`: the Lean statement over `ℤ` needs only an integer version of `ker_eq_range_of_cert` | out of scope for S51: a short Lean lemma with no new mathematics; recorded here for whoever needs the integral form (the certificates are already in `CodimTwo.lean`) | — |
@@ -591,6 +613,11 @@ scope (with the reason). No row stays blank.
 | Stage 12(F): norm `+1` units hide the twisted sums in the minus part | the genus characters with `D₁, D₂ < 0` need minus symbols, which stage 7 does not have | out of scope for S51 (stage 7's symbols are plus symbols) | — |
 | Stage 12(F): Darmon's points at 389 | twins of `y₅` over real fields; computable by `389`-adic integration (Darmon–Pollack); their trace vanishes | construction sheet CS-R2 (what is missing, 2) | CS-R2 |
 | Stage 12(F): generalised Kato classes for 389a1 | the proposed canonical rank-2 classes; the elliptic Stark conjecture as a `2 × 2` determinant of `p`-adic logs | construction sheet CS-R2 (what is missing, 2) | CS-R2 |
+| Stage 13: `jfam_seedP`, `seed_member` | `X × X̂` with its `√−d`-action sits in S47's family at `seedP Z`, so Markman's transport (S48's named input) starts from a point of the family | pursued here: `weil_algebraic_of_seed` | 13 |
+| Stage 13: `lefAct_kLinear_det_one` | the Weil classes of `X × X̂` are fixed by its Lefschetz group for every `Z`; with Milne's theorem they are products of divisor classes, so `hseed` holds with `Alg` = algebraic classes | pursued here (`[hand]` for the Lefschetz group, `[memory]` for Milne); in Lean it needs the Lefschetz group and Milne's theorem, neither in Mathlib or TauCeti | CS5 |
+| Stage 13: off the seed the `K`-determinant is a non-trivial character on the Lefschetz group (`U(H)`, not `SU(H)`) | the Weil classes stop being Lefschetz classes there; this is all that the transport has to carry | recorded (S47 5(a) A–D: 2 exceptional classes in `H⁴` for generic Weil `(2, 2)`) | — |
+| Stage 13: CS1, CS2 | unchanged: Schoen's surfaces need the Prym of the triple cover in coordinates; the sixfold needs semiregularity of a secant sheaf on a fourfold | construction sheets CS1, CS2 (updated in this stage) | CS1, CS2 |
+| Stage 13: CS5 | the exterior power of a Hodge structure, so that `Λ^k` of a torus is a TauCeti object and S47's `hodgeSubalgebra`, S48 13(b) and `CodimTwo.lean` speak about it | construction sheet CS5 (updated in this stage) | CS5 |
 | Stage 12 complete: the wall reached from five sides | the review (stage 15) should check that no entry claims progress on rank 2 beyond these graded statements | stage 15 | 15 |
 | Stage 10(a), twin: the Hodge classes of `Eⁿ` are the spin singlets of `2k` fermions on `n` orbitals (Weyl–Paldus at `S = 0`), and CM breaks `SU(2)` to `U(1)` | a physical reading of the counts and of the span by products of divisors (singlet pairs) | pursued: `docs/PHYSICS-LINKS.md` A19 | — |
 
@@ -3177,3 +3204,97 @@ A dipole has no net charge but a non-zero dipole moment, the same pattern as 12(
 - **The eta quotient.** It does not enter (at 11 the symbols are those of `η(z)²η(11z)²`; the Eisenstein part is
   stage 7's).
 - **Landscape.** The level-11 form: the S48 values, now as exact integers.
+
+## Stage 13 (T3, T4, Lean and sheets): the seed `X × X̂` is S47's member `seedP Z`, and its Weil classes are Lefschetz classes (27 Nov 2026)
+
+`tau-track/TauTrack/S51/SeedMember.lean`, `SeedCoordinates.lean`, `SeedTransport.lean`, `[Lean]`, standard axioms;
+`lake build` passes. No named input is added. `weil_algebraic_of_seed` carries S48's `SemiregularTransport` and
+`hseed` unchanged (`docs/S51-INPUTS.md`, row 10). Outline: `docs/PROOF-OUTLINES.md`, "S51 stage 13".
+
+**Why three files.** S48's `MarkmanShape.lean` and `WeilHodge.lean` both declare `TauTrack.S48.weilRe`, as
+different objects, so no file can import both. `SeedMember.lean` needs neither. `SeedCoordinates.lean` imports
+`WeilHodge` and `SeedTransport.lean` imports `MarkmanShape`, and each also imports `SeedMember`.
+
+**Objects.**
+- `Z ∈ ℍ_k`. The torus `X = ℂ^k/(ℤ^k + Zℤ^k)` has the real complex structure `J_Z = siegelJ Z` on `M = ℝ^{2k}`
+  (S48).
+- `X × X̂`, on `V = M* ⊕ M`. It has the complex structure `dualJ J_Z = [[−J_Zᵀ, 0], [0, J_Z]]` and the action
+  `η = etaMat d = [[0, J], [dJ, 0]]` of `√−d` (S48 6(d)).
+- S47's family: complex structures `Jfam p q P = P·J₀·P⁻¹` on `ℂ^{p+q}`, with `J₀ = diag(i·1_p, −i·1_q)`.
+- **The seed matrix** `seedP Z = [[−Z̄, −Z], [1, 1]]`, of size `2k × 2k`.
+- **The `K`-coordinates** `Φ = kMat d : V → ℂ^{2k}`, `Φ(x, m) = m − i√d·Jx`.
+- **The action of `Sp(M)` on `X × X̂`**: `lefAct g = [[g^{−T}, 0], [0, g]]`.
+
+**Morphisms.**
+- `Φ` takes `(V, η)` to `(ℂ^{2k}, multiplication by i√d)`. It is an isomorphism for `d > 0`.
+- `seedP Z` takes `(ℂ^{2k}, J₀)` to `(ℂ^{2k}, J_Z)`.
+- `lefAct g` is an automorphism of `(V, η)`.
+
+**Result** `[Lean]`.
+- `det_seedP`: `det (seedP Z) = (2i)^k·det Y`, a unit.
+- `cx_siegelJ_mul_seedP`: `J_Z·P = P·J₀`. The columns `(−Z̄w, w)` span the `+i` eigenspace of `J_Z`, and the columns
+  `(−Zw, w)` the `−i` eigenspace.
+- **`jfam_seedP`: `Jfam k k (seedP Z) = J_Z`**, a member of signature `(k, k)`.
+- `kMat_mul_eta`: `Φ∘η = i√d·Φ` for `d ≥ 0`. `kMat_mul_dualJ`: `Φ∘dualJ M = M∘Φ` when `M² = −1` and `M` preserves
+  `J`. `kMat_mulVec_injective`: `Φ` is injective for `d > 0`.
+- **`seed_member`**: `X × X̂` with its `ℚ(√−d)`-action is S47's member `seedP Z`. In `K`-coordinates `√−d` is `√d·i`,
+  the complex structure is `Jfam k k (seedP Z)`, and `det (seedP Z)` is a unit.
+- `weil_algebraic_of_seed`: S48's `weil_algebraic_of_semiregularTransport` with `P₀ = seedP Z`. This closes the S48
+  fix (ledger: "the seed `P₀ = X × X̂` must be a member of S47's family").
+- **`lefAct_kLinear_det_one`**: for `g ∈ Sp(M)` (Mathlib's `symplecticGroup`), `lefAct g` has three properties:
+  - it commutes with `η`;
+  - it is the real matrix `g` in `K`-coordinates (`Φ∘lefAct g = g∘Φ`);
+  - its `K`-determinant is `det g = 1` (Mathlib's `SymplecticGroup.det_eq_one`).
+
+**The seed's Weil classes are Lefschetz classes** (`[hand]` on `[Lean]`, with `[memory]` for Milne's theorem).
+1. The Weil classes are `Re Ω` and `Im Ω`, where `Ω` spans `⋀^{2k}_K` of the `K`-dual of `V`. An automorphism of
+   `(V, η)` multiplies `Ω` by its `K`-determinant. By `lefAct_kLinear_det_one`, every `lefAct g` fixes both classes.
+2. `X` is principally polarised by `J`, so `X̂ ≅ X` and `End⁰(X × X̂) ⊇ M₂(ℚ)`. The centraliser of `M₂(ℚ)` in the
+   symplectic group of the product polarisation is `Sp(M)` acting diagonally. In the coordinates `M* ⊕ M` that is
+   `lefAct g`, because `J·g·J⁻¹ = g^{−T}` for symplectic `g`. So the Lefschetz group of `X × X̂` (the centraliser of
+   `End⁰`) lies in `lefAct(Sp(M))` for every `Z` (`[hand]`).
+3. By Milne's theorem (1999, `[memory]`; tested in S47 5(a)(B) on nine test-beds, `[script]`), the invariants of
+   the Lefschetz group are the classes spanned by products of divisor classes.
+4. So at every seed the Weil classes are sums of products of divisor classes, hence algebraic. The input `hseed` of
+   `weil_algebraic_of_seed` holds with `Alg` = algebraic classes.
+5. This is where products of divisors end. Off the seed, on a generic member of signature `(2, 2)`, the Lefschetz
+   group is `U(H)`. The `K`-determinant is a non-trivial character on it, and the Weil classes are 2 exceptional
+   classes in `H⁴` (S47 5(a), exact over `ℚ`). The transport has to carry exactly this.
+
+**What is not proved.**
+- Steps 2–3 are not in Lean. They need the Lefschetz group and Milne's theorem, and neither Mathlib nor TauCeti has
+  them (CS5, what is missing 4).
+- The transport (Markman) stays a named input.
+- The family `Fam` through `seedP Z` along which Markman transports (the secant sheaf) is not constructed.
+- CS1, CS2 and CS5 are open. Their sheets were updated in this stage (construction sheets, "CS1, CS2, CS5 after
+  stage 13").
+
+**Worked example: `k = 1`, `Z = i`, `d = 3`.**
+- `X = E_i`, and `J_Z = [[0, −1], [1, 0]]`, which is Mathlib's `J`.
+- `seedP i = [[i, −i], [1, 1]]`, with `det = 2i = (2i)¹·det(1)`.
+- `J(i, 1)ᵀ = (−1, i) = i·(i, 1)ᵀ`, so the first column is the `+i` eigenvector.
+- On `V = ℝ⁴ = M* ⊕ M`, `Φ(x, m) = (m₁ + i√3·x₂, m₂ − i√3·x₁)` and `η(x, m) = (Jm, 3Jx)`. Then
+  `Φ(η(x, m)) = (−3x₂ + i√3·m₁, 3x₁ + i√3·m₂) = i√3·Φ(x, m)`.
+- So `E_i × E_i` carries a `ℚ(√−3)`-action of signature `(1, 1)`, besides its CM by `ℤ[i]`.
+- Its Weil classes lie in `H²` and are divisor classes, as step 4 says. In this lowest case they lie in the span of
+  S43's four curves (S43: the four curves span the Hodge classes of `E_i × E_i` over `ℤ`).
+- `g = [[1, 1], [0, 1]] ∈ SL₂ = Sp₂` acts by `lefAct g`. Its `K`-determinant is 1.
+
+**Physical analogy** (analogy only).
+- `V = M* ⊕ M` is a phase space: positions `x`, momenta `m`. `Φ = m − i√d·Jx` is the oscillator's complex
+  coordinate `p − iωq`, and `η` is the generator of the motion, `η² = −d`, frequency `√d`.
+- The Weil class `Ω` is a filled Fermi sea: the top wedge of all `2k` orbitals. A unitary change of orbitals
+  multiplies it by a determinant; a special unitary one fixes it.
+- At the seed every symmetry is special unitary (det 1), and the sea is built from pairs (divisors). Off the seed
+  the symmetry group gains a phase, and the sea is a new state that pairs do not reach.
+
+**Ladder line.**
+- **Rung.** T3, beyond products of divisors. The seed is the last point where products of divisors still suffice,
+  and it is now in Lean as a member of the family. The rung above is the generic member, reached only through the
+  transport.
+- **Twin.** On the point ladder, a CM point (Heegner) is a seed where a construction exists. Rank 2 needs a
+  construction away from such points, which is CS-R2's wall. Both walls ask for a way to move a cycle off its
+  special point.
+- **The eta quotient.** Absent.
+- **Landscape.** `Z = i` gives S43's `E_i × E_i` with a second, `ℚ(√−3)`, Weil structure. `Z = τ·1` gives
+  `E_τ^{2k}`, where stage 10 found products of divisors spanning, as the argument predicts.
