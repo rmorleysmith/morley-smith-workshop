@@ -5423,3 +5423,30 @@ for 5.
 2. **The equation.** From `maninLattice`: the real period of `2πi·Λ_f` is `10πκ` and is unique, so `Ω = 10πκ`;
    `L(f, 1) = 2πκ`; hence `Ω = 5·L(f, 1)` (`realPeriod_eq_five_mul_Lf_one`). This fills S48's `BSDInputs11`.
 3. **BSD.** S48's `birchSwinnertonDyer_11a1`.
+
+### S52 queue row 6b. `y² + y = x³`: rank 0, three points, and Fermat's theorem for cubes (`tau-track/TauTrack/S52/Cubic108.lean`, `ParityAtPrime.lean`, `Rank27.lean`, `CubeFermat.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input.
+
+**The field `K = ℚ(θ)`, `θ³ = −2`.**
+1. `disc(X³ + 2) = −108 = index²·d_K`, so `−108 ≤ d_K < 0`: one real and one complex place; unit rank 1.
+2. `N θ = −2` (constant term) and `N(1 − θ) = 3` (the value of `X³ + 2` at 1). Ideals of prime norm are prime.
+   A prime containing 2 contains `θ³`, so it is `(θ)`; a prime containing 3 contains `(1 − θ)³ = 3(1 − θ + θ²)`,
+   so it is `(1 − θ)`.
+3. Minkowski: a prime ideal to check has norm `< 3`, so norm 2, so it contains 2, so it is `(θ)`. Class number 1.
+
+**Parity at a prime `p`.** If `(θ)` is the only prime above `p`, `v_p(N θ) = 1`, and norms outside `(θ)` are prime
+to `p` (the quotient by `(x)` is a finite ring in which `p` is a unit), then `v_p(N u) = −v_{(θ)}(u)`; a square
+norm gives an even valuation.
+
+**Rank.**
+1. Selmer classes lie in `A(S, 2)`, `S` = places above 2 and 3 (TauCeti; `disc f = −27/16`).
+2. Their norm is a square, so by the parity at 2 and at 3 they lie in `A(∅, 2)`.
+3. `#A(∅, 2) = 2^{1+1} = 4`; the norm class is non-trivial at `−1`, so at most two classes have square norm; `1`
+   and `[η]` are two (row 6: `η` is not a square).
+4. `[η]` is not the class of a point (row 6). So the image of `μ` is trivial, `#E(ℚ)/2E(ℚ) = 1 = 2^{rank}`.
+
+**Points.** Rank 0, so every point is torsion. Nagell–Lutz: integral with `(2y + 1)² ∣ 108`, so
+`y ∈ {0, −1, 1, −2}` and `x³ ∈ {0, 2}`: `x = 0`; or of order 2 with `(4x)³ = −16`: none.
+
+**Fermat.** From `r³ + s³ = t³`, `rst ≠ 0`: `(x, y) = (rt/s², r³/s³)` is on the curve and `x ≠ 0`.

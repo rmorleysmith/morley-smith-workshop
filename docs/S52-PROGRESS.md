@@ -107,7 +107,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 | 4 | Codimension 2 on `E⁴` in Lean | **done** (27 Nov 2026): `hodgeNoCM_four_four` (dimension 20) and `hodgeCM_four_four` (dimension 36): the Hodge classes of degree 4 are spanned by products of divisor classes; degree 2 as well (10, 16). S51's definitions, sparse certificates | `S52/CodimTwoFour.lean`, `CodimTwoFourData.lean`; `codim2_sparse_certs.py` |
 | 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | **done** (27 Nov 2026): `weilFamily k`, the members `[[−Wᴴ, −W], [1, 1]]` with `−i(W − Wᴴ) > 0`: connected, invertible, containing every seed, and polarised by the one form `−i√d·Ω` with entries in `ℚ(√−d)`; `weil_algebraic_on_weilFamily` fires S48's transport theorem on it | `S52/SeedFamily.lean` |
 | 6 | Stage 13's Lefschetz step in Lean | **done for fourfolds** (27 Nov 2026): at `k = 2` the invariants of `sp₄` on `Λ(M* ⊕ M)` are spanned by `A`, `B`, `π` in degree 2 (dimension 3) and by their six products in degree 4 (dimension 6), where the Weil classes live. General `k` is open, with the sheet CS-Lef | `S52/LefschetzSeed.lean`, `LefschetzSeedData.lean`; `lefschetz_seed_certs.py`; sheet CS-Lef |
-| 7 | Euler-system pieces (cyclotomic norm relation; `(σ − 1)D = m − N`; Siegel distribution relation; `Δ ≡ η^aη_p^a (mod p)`; block-diagonal restriction) | **in progress**: 7(a), 7(b) done: both are already in TauCeti (found by the search); stated over `ℚ` in the lead's form, and the derivative on a character added. 7(c) done: **the distribution relation of Siegel functions** `∏_{N·s ≡ r} g_s = c·g_r` on the `N × N` grid (not in TauCeti), in two halves. 7(d) done: `τ(n) ≡ c_n(η(z)ᵃη(pz)ᵃ) (mod p)` for the six primes `p = 2, 3, 5, 7, 11, 23`. 7(e) done: the restriction was already in `Siegel/BlockRestriction.lean`; added: a Siegel cusp form of degree 2 and weight `< 12` vanishes on the diagonal. **Step 7 (a)–(e) complete.** The cubes lead (queue row 6) is done as far as two finite checks reach: `Cubes.lean`, `ParityCube.lean`; rank 0 for the `j = 0` curve is queue row 6b | `S52/EulerPieces.lean`, `S52/SiegelDistribution.lean`, `S52/TauEtaCongruence.lean`, `S52/DiagonalVanishing.lean`, `S52/Cubes.lean`, `S52/ParityCube.lean` |
+| 7 | Euler-system pieces (cyclotomic norm relation; `(σ − 1)D = m − N`; Siegel distribution relation; `Δ ≡ η^aη_p^a (mod p)`; block-diagonal restriction) | **in progress**: 7(a), 7(b) done: both are already in TauCeti (found by the search); stated over `ℚ` in the lead's form, and the derivative on a character added. 7(c) done: **the distribution relation of Siegel functions** `∏_{N·s ≡ r} g_s = c·g_r` on the `N × N` grid (not in TauCeti), in two halves. 7(d) done: `τ(n) ≡ c_n(η(z)ᵃη(pz)ᵃ) (mod p)` for the six primes `p = 2, 3, 5, 7, 11, 23`. 7(e) done: the restriction was already in `Siegel/BlockRestriction.lean`; added: a Siegel cusp form of degree 2 and weight `< 12` vanishes on the diagonal. **Step 7 (a)–(e) complete.** The cubes lead (queue row 6) is done as far as two finite checks reach: `Cubes.lean`, `ParityCube.lean`; queue row 6b done: **rank 0 and `#E(ℚ) = 3` for `y² + y = x³`, and Fermat's theorem for exponent 3 from the descent** (`Cubic108.lean`, `ParityAtPrime.lean`, `Rank27.lean`, `CubeFermat.lean`) | `S52/EulerPieces.lean`, `S52/SiegelDistribution.lean`, `S52/TauEtaCongruence.lean`, `S52/DiagonalVanishing.lean`, `S52/Cubes.lean`, `S52/ParityCube.lean` |
 | 8 | The shareable package | after the others are blocked or done | — |
 
 ## Step 1: 11a3 has rank 0, and the image at 2 was not needed (27 Nov 2026)
@@ -1940,7 +1940,7 @@ of two cubes and start using sums of three cubes": modulo 9 two cubes miss `3, 4
 `4, 5`, and four cubes miss nothing (`4 = 1 + 1 + 1 + 1`). The three statements are different in kind: the first
 is Fermat's theorem (a curve of rank 0), the second a finite search, the third a congruence.
 
-**What is not proved.** That `y² + y = x³` has rank 0: the two theorems exclude the class `[η]` and show it is
+**What is not proved** (as of this row; the rank was proved in row 6b, next). That `y² + y = x³` has rank 0: the two theorems exclude the class `[η]` and show it is
 not trivial, and the missing half is that `1` and `[η]` are the only classes of square norm unramified outside
 the bad primes (sheet CS-Cubes; queue row 6b). The 3-descent coordinates of the lead (classes in `ℚ(ρ)^×` modulo
 cubes) were not built: Mathlib's proof of the case `n = 3` is that descent, in `ℤ[ζ₃]` on the multiplicity of
@@ -1956,9 +1956,10 @@ first number with two representations is smaller (`91 = 3³ + 4³ = 6³ − 5³`
 
 **Search record.** Mathlib: `Mathlib/NumberTheory/FLT/Three.lean` (`fermatLastTheoremThree`,
 `cube_of_castHom_ne_zero`: cubes modulo 9 for its case 1), `FLT/Basic.lean` (`fermatLastTheoremFor_iff_rat`);
-no statement on 1729, taxicab numbers, or sums of three cubes. TauCeti: nothing on sums of cubes; the field
-`ℚ(∛2)` appears in `NumberTheory/LocalField/WorkedExamples/NonGaloisCubic.lean` and
-`ModularForms/SiegelFunction/ClassNumberOne.lean` (to read for row 6b). Ours: `ParityObstruction.lean`
+no statement on 1729, taxicab numbers, or sums of three cubes. TauCeti: nothing on sums of cubes, and no file
+on the field `ℚ(∛2)` (corrected in row 6b: the two files first named here,
+`LocalField/WorkedExamples/NonGaloisCubic.lean` and `SiegelFunction/ClassNumberOne.lean`, are about `∛5` over
+`ℚ₅` and about Siegel functions). Ours: `ParityObstruction.lean`
 (`exists_common_denominator`, reused), `Rank11.lean` (the template).
 
 **Ladder line.**
@@ -1973,7 +1974,7 @@ no statement on 1729, taxicab numbers, or sums of three cubes. TauCeti: nothing 
 
 | From | Implication | Status | Where |
 |---|---|---|---|
-| `cubeEta_mul_sq_ne_point`, `cubeEta_mul_sq_ne_one` | the image of the descent map of 27a3 is trivial; rank 0; then by the 3-isogeny the Fermat cubic has rank 0 (Euler's theorem by our route) | open, no wall seen: sheet CS-Cubes, queue row 6b | CS-Cubes |
+| `cubeEta_mul_sq_ne_point`, `cubeEta_mul_sq_ne_one` | the image of the descent map of 27a3 is trivial; rank 0; Euler's theorem by our route | **done in queue row 6b**: `finrank_point_curve27a3`, `fermatLastTheoremFor_three_of_descent` (by a substitution, with no isogeny) | row 6b |
 | Three curves done by hand (11a3, 37a1, 27a3) | the lead "a general parity test for `y² + y = cubic`": the forms `i`, `ii`, `iii` as functions of `a₂, a₄, a₆` | open: lead (Leads, step 1(d)); now three data points, and one case (27a3) where the second check needs an odd prime | Leads |
 | `zero_of_cube_one_mod_five` | the unit `η` is a non-square at the prime `(β − 2)` above 5: the "second check" is a reduction of the unit, so for any curve it is a search over small primes for one where `η` is a non-residue | done here; the general statement is one line with a ring map `𝓞 → 𝔽_p` and is used in row 6b | row 6b |
 | `sum_three_cubes_zmod_nine` | the only known obstruction for sums of three cubes `[memory]` | done as stated; no further claim | — |
@@ -2034,7 +2035,134 @@ not contain its conclusion" was applied to the document and not to the file.
 | The slip | every other `structure … : Prop` of S52 should be read against its row in `S51-INPUTS.md` | done in this iteration: `Modularity389` (`Analytic389.lean`) matches row 13 field by field; S52 has no other input structure (`grep "^structure" TauTrack/S52/`) | — |
 | `bsdInputs11Three_iff` | the Manin input is one real equation `Ω = 10πκ`; a proof needs the period lattice of the Weierstrass curve (TauCeti has the real period only) and the pullback of the Néron differential | open: not attempted, it is the content of "Manin constant 1" for `X₀(11) = E`; S36 has `Λ_f` | `S51-INPUTS.md` row 7′ |
 
+## Queue row 6b: `y² + y = x³` has rank 0 and three rational points; Fermat's theorem for cubes from the descent (27 Nov 2026)
+
+`tau-track/TauTrack/S52/ParityAtPrime.lean`, `Cubic108.lean`, `Rank27.lean`, `CubeFermat.lean`: `[Lean]`, standard
+axioms, no `sorry`; `lake build` passes (24725 jobs). No named input, no script. Outline:
+`docs/PROOF-OUTLINES.md`, "S52 queue row 6b".
+
+**Where we came from, where we are going.** Step 1 proved rank 0 for 11a3 by a descent in a cubic field, with one
+class left over and excluded by parity. Row 6 found the same two checks on the `j = 0` curve `y² + y = x³` and left
+the bookkeeping on the sheet CS-Cubes. This row does the bookkeeping. It went through as the sheet predicted, with
+one change from step 1: two primes are removed from the bad set, 2 and 3. Then the torsion is a finite search, and
+the three rational points give Fermat's theorem for exponent 3 by a substitution of one line. That theorem is
+Euler's and is in Mathlib; this is a second route to it, through our own method. The owner's lead on cubes
+(27 Nov 2026) is closed by it. Next in the queue: the bridge to TauCeti's exterior powers (row 8).
+
+**Objects and morphisms.**
+- `E : y² + y = x³` over `ℚ` (`curve27a3`, an integral model; Cremona's 27a3), discriminant `−27`, `j = 0`.
+- The model `W : y² = x³ + 1/4` (`curve27a3Model`) and the isomorphism `y ↦ y − 1/2` (`variableChange27`,
+  `pointEquiv27`).
+- `K = ℚ(β)`, `β³ = −2`, the algebra of the 2-descent. Its ring of integers `𝓞`, the primes `(β)` above 2 and
+  `(1 − β)` above 3, the units `±(1 + β)ᵏ`.
+- The **descent map** `μ : E(ℚ) → K^×/K^{×2}`, `(x, y) ↦ x − T`, whose kernel is `2E(ℚ)`; its image lies in the
+  **Selmer group** (the classes that are locally in the image at every place).
+- `A(S, 2)`: the classes whose valuation is even at every prime of `K` not above `S`. `A(∅, 2)`: even everywhere.
+- The norm `N : K^× → ℚ^×`. The image of `μ` has square norm.
+- The substitution `(r, s, t) ↦ (x, y) = (rt/s², r³/s³)` from solutions of `r³ + s³ = t³` to points of `E`.
+
+**Result** `[Lean]`.
+- `ParityAtPrime.lean`: `not_dvd_norm_of_notMem`, `two_dvd_toAdd_valuationOfNeZero_of_isSquare`: S51's "parity at
+  2" for any prime `p`: if `(θ)` is the only prime above `p` and `v_p(N θ) = 1`, a class of square norm has even
+  valuation at `(θ)`.
+- `Cubic108.lean`: for `K` generated by a root `θ` of `X³ + 2`: `discr_neg_and_ge` (`−108 ≤ d_K < 0`),
+  `norm_generator` (`N θ = −2`), `norm_one_sub_generator` (`N(1 − θ) = 3`), `eq_span_generator_of_two_mem`,
+  `eq_span_one_sub_of_three_mem`, **`classNumber_eq_one`**, `units_rank_eq_one`.
+- `Rank27.lean`: `selmerGroup₂_curve27a3Model_le_selmerGroupA_empty` (every Selmer class is unramified, at 2 and 3
+  too), `card_selmerGroupA_empty_curve27a3Model` (`#A(∅, 2) = 4`), `eq_one_or_eq_cubeEta` (square norm leaves `1`
+  and `[η]`), `cubeEta_notMem_range_μ`, **`range_μ_curve27a3Model_eq_bot`**,
+  **`finrank_point_curve27a3 : rank E(ℚ) = 0`**.
+- `CubeFermat.lean`: `x_eq_zero_of_curve27a3` (**a rational solution of `y² + y = x³` has `x = 0`**),
+  `rat_points_curve27a3`, **`card_point_curve27a3 : #E(ℚ) = 3`**,
+  **`fermatLastTheoremWith_rat_three_of_descent`**, **`fermatLastTheoremFor_three_of_descent :
+  FermatLastTheoremFor 3`** (Mathlib's statement), `rat_sum_two_cubes_ne_1728_of_descent`.
+
+**Every cog, in order.**
+1. A Fermat triple gives a point. If `r³ + s³ = t³` with `rst ≠ 0`, put `y = r³/s³`. Then
+   `y(y + 1) = r³(r³ + s³)/s⁶ = r³t³/s⁶ = (rt/s²)³`. So `(rt/s², r³/s³)` is on `E`, with `x ≠ 0`.
+2. A point gives a class. `x − T` in `K^×` modulo squares, `T = β/2`.
+3. The class is unramified away from 2 and 3 (TauCeti's bound: the discriminant of `x³ + 1/4` is `−27/16`).
+4. It is unramified at 2 and 3 as well. Its norm is a square (it is `y²`). Above 2 there is one prime, `(β)`, of
+   norm 2; above 3 one prime, `(1 − β)`, of norm 3. So the valuation of the class at that prime is the 2-adic,
+   respectively 3-adic, valuation of a square: even.
+5. Unramified classes are units modulo squares, because every ideal is principal: `{±1}·(1 + β)^ℤ` modulo squares,
+   four classes: `1`, `−1`, `1 + β`, `−(1 + β)`.
+6. Their norms are `1, −1, −1, 1`. Square norm leaves `1` and `η = −(1 + β)`.
+7. `η` is not a square (row 6: descent at 5), so these are two classes; and no point has the class `η` (row 6:
+   parity modulo 4).
+8. So every point has trivial class: `E(ℚ) = 2E(ℚ)`. A finitely generated group with that property and no
+   2-torsion has rank 0.
+9. Rank 0 means every point is torsion. Torsion points have integer coordinates with `(2y + 1)² ∣ 4·27`
+   (Nagell–Lutz, TauCeti), or have order 2.
+10. The search: `x = 0`. This contradicts step 1.
+
+**Worked example: the numbers.**
+- The norm in `ℤ[β]`: `N(a + bβ + cβ²) = a³ − 2b³ + 4c³ + 6abc` `[hand]`. `N(β) = −2`, `N(1 − β) = 1 + 2 = 3`,
+  `N(1 + β) = 1 − 2 = −1`.
+- `(1 − β)³ = 1 − 3β + 3β² − β³ = 3(1 − β + β²)`, and `1 − β + β²` is the inverse of `−(1 + β)`: 3 is a unit times
+  the cube of `1 − β`.
+- Minkowski's bound: `(4/π)·(3!/3³)·√108 ≈ 1.2732 × 0.2222 × 10.392 ≈ 2.94`. Every ideal class contains an ideal
+  of norm at most 2; the only prime ideal of norm 2 is `(β)`.
+- Torsion: `(2y + 1)²` divides 108 and is odd, so it is 1 or 9: `y ∈ {0, −1}` or `y ∈ {1, −2}`. Then
+  `x³ = y² + y` is `0` or `2`, and 2 is not a cube. Order 2 would need `y = −1/2`, `x³ = −1/4`, `(4x)³ = −16`.
+- The near miss `9³ + 10³ = 12³ + 1`: with `r = 9`, `s = 10`, `y = 729/1000` and
+  `y(y + 1) = 729·1729/10⁶ = (9/100)³·1729`. It is a cube exactly if 1729 is, and `1729 = 12³ + 1`.
+
+**The picture.** Draw `y(y + 1) = x³` in the plane: one branch through `(0, 0)` and `(0, −1)`, both on the line
+`x = 0`. The two points are inflection points, each of order 3, and with the point at infinity they are the whole
+group `ℤ/3`. A Fermat triple would be a rational point off that line. The
+descent says: to each rational point attach the "square class" of `x − T` in `ℚ(∛2)`; the arithmetic of that
+field (one prime over 2, one over 3, all ideals principal, one fundamental unit) leaves two possible labels, and
+the second label fails a parity test. So every point is a double, and a rational point that is a double of a
+double of a double … without end must be torsion.
+
+**Analogy** (analogy only). A lock with four tumblers, two settings each. The field cuts the sixteen settings to
+four (units modulo squares), the norm cuts four to two, and the parity test modulo 4 cuts two to one.
+
+**What is not proved.** Nothing about `x³ + y³ = n` for `n ≠ 1`. The rank of the Fermat cubic itself (27a1,
+3-isogenous to this curve) is not stated: the substitution avoids the isogeny. That the three points form `ℤ/3`
+as a group (it has three elements, so it is, but no `AddEquiv` with `ZMod 3` is written). No claim that this
+proof of the case `n = 3` is new: that the case follows from the rank of a curve of conductor 27 is classical
+`[memory]`.
+
+**Due diligence.** No named input. `fermatLastTheoremFor_three_of_descent` has Mathlib's statement
+`FermatLastTheoremFor 3`. Independence from Mathlib's proof was checked in Lean: `fermatLastTheoremThree` is not in
+the import closure of `CubeFermat.lean`, and a traversal of the 84325 constants the theorem depends on does not
+meet it. `Cubes.lean` (row 6) does import Mathlib's proof, for `rat_sum_two_cubes_ne_cube`; the same statement at
+1728 is now also `rat_sum_two_cubes_ne_1728_of_descent`, without it. The slip in row 6's search record is
+corrected there: TauCeti has no file on `ℚ(∛2)`.
+
+**Search record.** TauCeti: `RingTheory/Norm/Basic.lean` (`PowerBasis.norm_algebraMap_sub_gen`, used for
+`N(1 − θ)`), `NumberField/Index/Discriminant.lean`, `EllipticCurve/DivisionPolynomial/NagellLutz.lean`
+(`isInteger_or_order_two_of_torsion_rat`), `Torsion/Discriminant.lean`
+(`evalEval_ψ₂_eq_zero_or_sq_dvd_four_mul_Δ_rat`), `Torsion/WorkedExamples.lean` (the template for the search),
+`MordellWeil/XSubT.lean`. Mathlib: `NumberField/ClassNumber.lean`
+(`isPrincipalIdealRing_of_isPrincipal_of_norm_le_of_isPrime`), `FLT/Basic.lean` (`fermatLastTheoremFor_iff_rat`).
+Ours: `S51/ParityAtTwo.lean`, `S52/Cubic44.lean`, `S52/Rank11.lean`.
+
+**Ladder line.**
+- **Rung.** The point ladder at conductor 27, `j = 0`: rank 0, three points. Third curve with the rank proved by
+  the parity method (11a3, 37a1 as a replacement for the real cut, 27a3).
+- **Twin.** `E_i` (`j = 1728`) on the Hodge side; this curve has complex multiplication by `ℤ[ρ]`, the hexagonal
+  lattice, which the owner's remark of 16 Nov 2026 tied to sums of two cubes.
+- **The eta quotient.** `η(3z)²η(9z)²` at level 27 `[memory]`.
+- **Landscape.** Euler's theorem; the family `y² + ny = x³` for "`n` is a sum of two rational cubes".
+
+**Ledger rows** (S52, queue row 6b).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| `fermatLastTheoremFor_three_of_descent` | Fermat's theorem for exponent 3 by a 2-descent | done; a second proof of a theorem Mathlib has; no claim of novelty | — |
+| The substitution `y = r³/s³` | `r³ + s³ = n·t³` gives a point of `y² + y = n·x³`, that is of `Y² + nY = X³`: "`n` is a sum of two rational cubes" is a question about one curve for each `n`, with descent field `ℚ(∛(2n²))` | open: lead (Leads, "Sums of two cubes, one curve for each `n`"); `n = 13` and `n = 1729` have points of infinite order `[memory]`, so there the method can only bound | Leads |
+| `finrank_point_curve27a3` | rank 0 for the Fermat cubic 27a1 by the 3-isogeny | open, not needed for the theorem; would need a 3-isogeny in TauCeti's `Hom`, as step 1(b) built the 5-isogeny | — |
+| `ParityAtPrime.lean` | S51's `ParityAtTwo.lean` is its case `p = 2`; the removal of a prime from `S` works whenever there is one prime above `p` of residue degree 1 and `v_p(disc)` is the only obstruction | done as a separate file; S51's file is left as it is | — |
+| `card_point_curve27a3` | the left side of BSD for 27a3 at rank 0: torsion 3, and the `L`-function is that of a Hecke character of `ℚ(ρ)` (S42) `[memory]` | not attempted: lead for a later batch (it joins S42's Hecke `L`-functions to the point ladder) | — |
+| Three curves by the parity method | the general parity test for `y² + y = cubic` (Leads, step 1(d)) | open: lead; 27a3 adds a case with two primes removed and the second check at an odd prime | Leads |
+
 ### CS-Cubes: rank 0 for `y² + y = x³` (sheet written with queue row 6, 27 Nov 2026)
+
+**Closed, 27 Nov 2026**: every item below was done in queue row 6b (`Cubic108.lean`, `ParityAtPrime.lean`,
+`Rank27.lean`, `CubeFermat.lean`). The sheet is kept as the plan that was followed.
 
 **Target.** `rank E(ℚ) = 0` for `E : y² + y = x³` in Lean, by the route of `Rank11.lean`. With the 3-isogeny to
 `x³ + y³ = 1` it would give Euler's theorem from our descent; Mathlib already has that theorem, so the gain is the
@@ -2276,6 +2404,14 @@ Of these, (A) is the nearest to a step of this loop; it is not in the queue, and
      imaginary axis, and positivity of `h` on a half-line gives a non-zero first moment. Lead only.
   With the sheet CS-L37 (B), item 7 is the route to "order exactly 1" for `cusp37a` that uses our own objects.
 
+- **Sums of two cubes, one curve for each `n`** (from queue row 6b, 27 Nov 2026). The substitution
+  `y = r³/s³`, `x = rt/s²` turns `r³ + s³ = n·t³` into `y² + y = n·x³`, and `Y = ny`, `X = nx` into
+  `Y² + nY = X³`. So "`n` is a sum of two rational cubes" asks for a rational point with `X ≠ 0` on that curve
+  (`j = 0` for every `n`). Completing the square, `θ = 2X` satisfies `θ³ = −2n²`: the descent field is
+  `ℚ(∛(2n²))`. For `n = 1` this is row 6b. For `n = 13` (`(7/3)³ + (2/3)³`) and `n = 1729` there are points, so
+  the descent can only bound the rank. The first `n` to try are those with `n ≡ ±4 (mod 9)` small and no
+  representation known. `[hand]`; nothing done.
+
 ## Queue
 
 | Order | Result | Step | Status |
@@ -2302,9 +2438,9 @@ Of these, (A) is the nearest to a step of this loop; it is not in the queue, and
 | 5n | Step 7(d): `Δ ≡ η(z)^aη(pz)^a (mod p)` for `p + 1 ∣ 24` | 7(d) | done (all six primes) |
 | 5o | Step 7(e): the block-diagonal restriction of Siegel forms | 7(e) | done: the restriction was in `Siegel/BlockRestriction.lean`; `apply_diag_eq_zero` added |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | done: cubes modulo 9, 1728, 1729 (`Cubes.lean`); on `y² + y = x³` the class `[η]` is excluded modulo 4 and `η` is not a square modulo 5 (`ParityCube.lean`) |
-| 6b | Rank 0 for `y² + y = x³` (27a3): the field `ℚ(∛2)` (class number 1, units), the classes unramified at 2 and at 3, and the port of `Rank11.lean`. Sheet CS-Cubes; no wall seen | lead | next |
+| 6b | Rank 0 for `y² + y = x³` (27a3): the field `ℚ(∛2)` (class number 1, units), the classes unramified at 2 and at 3, and the port of `Rank11.lean` | lead | done: `finrank_point_curve27a3`, `card_point_curve27a3` (`#E(ℚ) = 3`), and `fermatLastTheoremFor_three_of_descent` (Fermat's theorem for exponent 3 from the descent) |
 | 7 | The BSD input (external review, item A): `BSD11Three.lean` is to take S51's `maninLattice` (row 7′ of `S51-INPUTS.md`) and not the older `maninConstant`; then the step 1(b) entry, the ROADMAP row and `S51-INPUTS.md` made consistent | 1(b) | done: `BSDInputs11Three.maninLattice`, `bsdInputs11Three_iff`, `BSDInputs11Three.realPeriod_eq`; records aligned |
-| 8 | The bridge to TauCeti's verified definitions (external review, item B; the owner: "paramount"): bitmask coordinates ≃ `⋀[ℚ]^k (Fin 8 → ℚ)`; `derMat` = matrix of `exteriorPower.lieMap`; our `wedge` = TauCeti's; `hodgeCM`, `hodgeNoCM` as `typeSubmodule k J p p`; `spInv` as the common kernel of `lieMap`. With it, the corrections to the search records of S51 CS5, step 6 and CS-Lef | 4, 6 | open |
+| 8 | The bridge to TauCeti's verified definitions (external review, item B; the owner: "paramount"): bitmask coordinates ≃ `⋀[ℚ]^k (Fin 8 → ℚ)`; `derMat` = matrix of `exteriorPower.lieMap`; our `wedge` = TauCeti's; `hodgeCM`, `hodgeNoCM` as `typeSubmodule k J p p`; `spInv` as the common kernel of `lieMap`. With it, the corrections to the search records of S51 CS5, step 6 and CS-Lef | 4, 6 | next |
 | 9 | `η(z)ᵃη(pz)ᵃ` as a cusp form (`EtaPairForm.lean`), its `q`-expansion equal to `etaPairSeries` | 7(d) | in a side session's hands (the file is in the tree, untracked, and builds); this loop records it when that session commits |
 | 10 | The sweep of rows marked "open, small": products of two divisor classes killed by `M` on `E⁴` (step 4); the closed constant of `siegelFunction_prod_grid` (7(c)); a `d = 1` certificate on `E⁴` if the search finds one; `θ_A + θ_B = θ_C + θ_D` as modular forms by the Sturm bound (3(b)); the Bianchi relation among the three pairings (Leads); `F(diag) = c·Δ(τ)Δ(τ′)` at weight 12 (7(e)) | 3, 4, 7 | open |
 | 11 | Step 8: the package | 8 | after rows 6b–10 |
