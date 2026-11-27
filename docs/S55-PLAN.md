@@ -1,6 +1,7 @@
-# S55 plan (for review): Hecke on the boundary
+# S55 plan: Hecke on the boundary
 
-Proposed 28 Nov 2026 by the main session, at the owner's request. **Not agreed.** Nothing here is started.
+Proposed 28 Nov 2026 by the main session, at the owner's request. **Agreed 28 Nov 2026** (the owner, on reading
+it: "Yes, go ahead"). Progress: `docs/S55-PROGRESS.md`.
 
 The owner's words (28 Nov 2026, on the bulk/boundary figure): "Yes the picture is good! It begs the question though,
 how does this match up with hecke recursion in our level 11 newform? I would you suggest you plan out the
