@@ -1,28 +1,38 @@
 import TauTrack.S48.BSD11
+import TauTrack.S51.ManinInput
 import TauTrack.S52.Isogeny11
 
 /-!
 # BSD for 11a1 from three named inputs
 
 S48's `birchSwinnertonDyer_11a1` takes `BSDInputs11`: modularity, the Manin constant, rank 0, and `Ш` trivial.
-Rank 0 is now a theorem (`finrank_point_curve11a2`: the parity descent on 11a3 and the 5-isogeny
-`X₁(11) → X₀(11)`), so three inputs remain.
+S51 restated the Manin input as a statement about the period lattice (`ManinBSDInputs11.maninLattice`), because the
+equation `Ω = 5·L(f, 1)` was the leading-coefficient half of the conclusion (S51 finding F2). Rank 0 is now a theorem
+(`finrank_point_curve11a2`: the parity descent on 11a3 and the 5-isogeny `X₁(11) → X₀(11)`), so three inputs remain.
 
 * `card_point_curve11a2`: `#E(ℚ) = 5` for 11a1.
-* `BSDInputs11Three`: modularity, Manin constant 1, `Ш` trivial.
-* `BSDInputs11Three.toBSDInputs11`: the four inputs of S48, with the rank filled in.
+* `BSDInputs11Three`: modularity, Manin's statement in lattice form, `Ш` trivial.
+* `bsdInputs11Three_iff`: what the three inputs say, with the Manin input written as the one equation
+  `Ω = 10πκ` between the real period of the curve and a period of the modular form.
+* `BSDInputs11Three.toManinBSDInputs11`, `BSDInputs11Three.toBSDInputs11`: the four inputs of S51 and of S48, with
+  the rank filled in and the equation `Ω = 5·L(f, 1)` derived (`realPeriod_eq_five_mul_Lf_one`).
 * `birchSwinnertonDyer_11a1_of_three`: **BSD for 11a1, in TauCeti's form, from the three inputs.**
 
 None of the three inputs is proved here. Modularity is a theorem (Wiles; Taylor–Wiles; for this curve classical),
 the Manin constant of 11a1 is 1, and `Ш(11a1)` is trivial (Miller, building on Kolyvagin and Mazur): sources in
-`docs/S51-INPUTS.md`, rows 6–9. S52 step 1(b) (`docs/S52-PROGRESS.md`).
+`docs/S51-INPUTS.md`, rows 6, 7′, 9. S52 step 1(b) (`docs/S52-PROGRESS.md`).
+
+**Correction of 27 Nov 2026** (queue row 7). The first version of this file took the Manin input in S48's older
+form, the equation `(Ω : ℂ) = 5 * Lf 1`, while the record said it used the lattice form. An external reviewer
+found the mismatch. The structure now carries `maninLattice`, and the equation is derived.
 -/
 
 open TauCeti TauCeti.WorkedExamples
 
 namespace TauTrack.S52
 
-open TauTrack.S48
+open TauTrack.S48 TauTrack.S51 TauTrack.Manin
+open scoped Real
 
 /-- **`E(ℚ)` of 11a1 has exactly five elements**: rank 0 makes every point torsion, and S48's
 `card_torsion_curve11a2` counts the torsion. -/
@@ -43,20 +53,40 @@ theorem card_point_curve11a2 : Nat.card (curve11a2.baseChange ℚ).toAffine.Poin
 structure BSDInputs11Three : Prop where
   /-- **Modularity**: the Dirichlet coefficients of `L(E, s)` are the coefficients of `f = η(z)²η(11z)²`. -/
   modularity : ∀ n : ℕ, E11Q.LFunction n = newform11 n
-  /-- **Manin constant 1**: the real period of the minimal model is `5·L(f, 1)`. -/
-  maninConstant : (E11Q.minimalRealPeriod : ℂ) = 5 * Lf 1
+  /-- **Manin**: the real period of the minimal model is the real period of the lattice `2πi·Λ_f` of the
+  differential `2πi·f(z)dz` on `X₀(11)`. No `L`-value, torsion order or Tamagawa number appears. -/
+  maninLattice : IsRealPeriod omegaLattice11 E11Q.minimalRealPeriod
   /-- **The Shafarevich–Tate group is trivial.** -/
   sha : Nat.card E11Q.sha = 1
 
-/-- The four inputs of S48, with the rank supplied by `finrank_point_curve11a2`. -/
-theorem BSDInputs11Three.toBSDInputs11 (h : BSDInputs11Three) : BSDInputs11 where
+/-- **What the three inputs say.** The Manin input is the one equation `Ω = 10πκ`, where
+`κ = Im ∫₀^{i∞} f(z)dz` (`isRealPeriod_omegaLattice11_iff`). -/
+theorem bsdInputs11Three_iff : BSDInputs11Three ↔
+    (∀ n : ℕ, E11Q.LFunction n = newform11 n) ∧ E11Q.minimalRealPeriod = 10 * π * κ ∧
+      Nat.card E11Q.sha = 1 :=
+  ⟨fun h ↦ ⟨h.modularity, isRealPeriod_omegaLattice11_iff.mp h.maninLattice, h.sha⟩,
+    fun h ↦ ⟨h.1, isRealPeriod_omegaLattice11_iff.mpr h.2.1, h.2.2⟩⟩
+
+/-- The four inputs of S51 (Manin's in lattice form), with the rank supplied by
+`finrank_point_curve11a2`. -/
+theorem BSDInputs11Three.toManinBSDInputs11 (h : BSDInputs11Three) : ManinBSDInputs11 where
   modularity := h.modularity
-  maninConstant := h.maninConstant
+  maninLattice := h.maninLattice
   rank := finrank_point_curve11a2
   sha := h.sha
 
+/-- The four inputs of S48: the rank is a theorem and the equation `Ω = 5·L(f, 1)` is derived from the
+lattice statement. -/
+theorem BSDInputs11Three.toBSDInputs11 (h : BSDInputs11Three) : BSDInputs11 :=
+  h.toManinBSDInputs11.toBSDInputs11
+
+/-- **The equation that used to be the input**, now a consequence: `Ω = 5·L(f, 1)`. -/
+theorem BSDInputs11Three.realPeriod_eq (h : BSDInputs11Three) :
+    (E11Q.minimalRealPeriod : ℂ) = 5 * Lf 1 :=
+  realPeriod_eq_five_mul_Lf_one h.maninLattice
+
 /-- **The Birch and Swinnerton-Dyer conjecture for 11a1, from three inputs**, in TauCeti's form. -/
 theorem birchSwinnertonDyer_11a1_of_three (h : BSDInputs11Three) : E11Q.BirchSwinnertonDyer :=
-  birchSwinnertonDyer_11a1 h.toBSDInputs11
+  birchSwinnertonDyer_11a1_of_lattice h.toManinBSDInputs11
 
 end TauTrack.S52

@@ -45,8 +45,9 @@ The `rank` input is the order-of-vanishing clause of the conclusion on the arith
 statement about `E(ℚ)`, checked by an exact 2-descent (`scripts/numerics/descent_11a.py`), and stays an input.
 The Lean descent of 37a1 does not carry over as it stands: the real place cuts nothing and one class survives. For
 the isogenous curve 11a3 that class is excluded by a parity descent on coordinates, and rank 0 is a theorem
-(`TauTrack.S52.finrank_point_curve11a3`, S52 step 1). For 11a1 itself the input stays until the 5-isogeny is in Lean
-(`docs/S52-PROGRESS.md`, CS-R1b).
+(`TauTrack.S52.finrank_point_curve11a3`, S52 step 1). For 11a1 itself the 5-isogeny is in Lean since S52 step 1(b)
+(`TauTrack.S52.finrank_point_curve11a2`), and `TauTrack.S52.BSDInputs11Three` is this file's structure without the
+`rank` field.
 
 S51 stage 4(b) (`docs/S51-PROGRESS.md`).
 -/

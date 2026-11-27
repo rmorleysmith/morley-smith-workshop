@@ -5414,3 +5414,12 @@ for 5.
    equations; strong induction on `|d|` gives `d = 0`.
 4. **`η` a square** means `i = 0`, `ii = 0`, `iii = 1`. Clear denominators; modulo 5 all of `a, b, c, d` vanish
    (625 cases); descent at 5 gives `d = 0`.
+
+### S52 queue row 7. BSD for 11a1 from three inputs, with Manin's in lattice form (`tau-track/TauTrack/S52/BSD11Three.lean`, corrected 27 Nov 2026)
+
+`[Lean]`, standard axioms; named inputs: `modularity`, `maninLattice`, `sha` (`docs/S51-INPUTS.md`, rows 6, 7′, 9).
+1. **Rank.** `finrank_point_curve11a2` (step 1 and the 5-isogeny of step 1(b)) fills the `rank` field of S51's
+   `ManinBSDInputs11`.
+2. **The equation.** From `maninLattice`: the real period of `2πi·Λ_f` is `10πκ` and is unique, so `Ω = 10πκ`;
+   `L(f, 1) = 2πκ`; hence `Ω = 5·L(f, 1)` (`realPeriod_eq_five_mul_Lf_one`). This fills S48's `BSDInputs11`.
+3. **BSD.** S48's `birchSwinnertonDyer_11a1`.

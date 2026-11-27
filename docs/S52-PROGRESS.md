@@ -247,7 +247,12 @@ symbols, the newform) are aimed at them.
 - `finrank_point_curve11a2`: **the rank of 11a1 over `ℚ` is 0**, by TauCeti's `finrank_pointModTorsion_eq`
   (isogenous curves have the same rank) and step 1.
 - `birchSwinnertonDyer_11a1_of_three`: **BSD for 11a1 in TauCeti's form from three named inputs**
-  (`BSDInputs11Three`): modularity, Manin constant 1, `Ш` trivial. S48 needed four.
+  (`BSDInputs11Three`): modularity, Manin's statement on the period lattice (`maninLattice`, row 7′), `Ш` trivial.
+  S48 needed four.
+  *Correction, 27 Nov 2026 (queue row 7).* As first committed, the Lean field was S48's older equation
+  `maninConstant : Ω = 5·L(f, 1)` (row 7, which S51's finding F2 had shown to be half of the conclusion), while this
+  entry said row 7′. An external reviewer found the mismatch. The structure now carries `maninLattice`, and the
+  equation is derived (`BSDInputs11Three.realPeriod_eq`). See "Queue row 7" below.
 
 **The three inputs** (unchanged from S48 and S51; `docs/S51-INPUTS.md`, rows 6, 7′, 9). None contains the
 conclusion: each is a statement about one object (the `L`-series, a period, `Ш`), and the conclusion needs all
@@ -1974,6 +1979,61 @@ no statement on 1729, taxicab numbers, or sums of three cubes. TauCeti: nothing 
 | `sum_three_cubes_zmod_nine` | the only known obstruction for sums of three cubes `[memory]` | done as stated; no further claim | — |
 | 1729 | the curve `x³ + y³ = 1729` has two independent points `[memory]` | not attempted: it needs a descent on `y² = x³ − 432·1729²`, a different field for each `n` | — |
 
+## Queue row 7: the Manin input of the three-input theorem, corrected (27 Nov 2026)
+
+`tau-track/TauTrack/S52/BSD11Three.lean`: `[Lean]`, standard axioms, no `sorry`; `lake build` passes. No script.
+This is a correction found by an external reviewer, not a new result.
+
+**Where we came from, where we are going.** S48 proved BSD for 11a1 from four named inputs, one of them the equation
+`Ω = 5·L(f, 1)`. S51's audit (finding F2) saw that, with the torsion order 5 and the Tamagawa number 5 proved, this
+equation is the leading-coefficient half of the statement being proved, and replaced it with Manin's statement
+about periods (`ManinInput.lean`). S52 step 1(b) proved the rank and dropped that input, but its structure was
+built on S48's, so the old equation came back in, while the entry and `S51-INPUTS.md` row 13 said "row 7′". The
+record and the Lean now agree. Next is row 6b (rank 0 for the `j = 0` curve), then row 8.
+
+**Objects and morphisms.**
+- `Λ_f` (`periodLattice11`, S36): the lattice of integrals of `f(z)dz` over closed paths on `X₀(11)`,
+  `f = η(z)²η(11z)²`. `omegaLattice11 = 2πi·Λ_f`.
+- `κ = Im ∫₀^{i∞} f(z)dz`, a positive real number.
+- `IsRealPeriod Λ t`: `t > 0`, `t ∈ Λ`, and every real point of `Λ` is an integer multiple of `t`.
+- `Ω = E11Q.minimalRealPeriod`: TauCeti's real period of the minimal model of 11a1.
+- The chain of structures: `BSDInputs11Three` (S52, three fields) `→ ManinBSDInputs11` (S51, four fields; the rank
+  filled in by `finrank_point_curve11a2`) `→ BSDInputs11` (S48, four fields; the equation derived by
+  `realPeriod_eq_five_mul_Lf_one`) `→` TauCeti's `BirchSwinnertonDyer`.
+
+**Result** `[Lean]`.
+- `BSDInputs11Three`: fields `modularity`, `maninLattice : IsRealPeriod omegaLattice11 Ω`, `sha`.
+- `bsdInputs11Three_iff`: the three inputs hold exactly when the coefficients agree, `Ω = 10πκ`, and `#Ш = 1`.
+- `BSDInputs11Three.toManinBSDInputs11`, `.toBSDInputs11`, and `.realPeriod_eq`: **`Ω = 5·L(f, 1)` is a consequence
+  of the inputs, not one of them.**
+- `birchSwinnertonDyer_11a1_of_three`: unchanged statement, now through `birchSwinnertonDyer_11a1_of_lattice`.
+
+**Worked example: where the 5 comes from.** The input says `Ω = 10πκ`. The 10 is `2·5`: the path from `0` to `i∞`
+is one fifth of a closed path on `X₀(11)` (`Λ_f ∩ iℝ = ℤ·5iκ`, S36; the 5 is the order of the class of
+`(0) − (∞)`), and multiplying by `2πi` turns `5iκ` into `−10πκ`. Separately `L(f, 1) = 2πκ` (`Lf_one_eq`). So
+`Ω = 10πκ = 5·(2πκ) = 5·L(f, 1)`. In the old form the 5 was assumed; in this form it is counted.
+
+**The picture.** `Λ_f` is a lattice in the plane; the input says only where the curve's real period sits on it: at
+the first point of `2πi·Λ_f` on the positive real axis. Nothing in that sentence knows about `L`-values.
+
+**Due diligence.** The input does not contain the conclusion as stated: no `L`-value, torsion order or Tamagawa
+number appears in it. It is true as Lean states it only if `Ω = 10πκ`, by `bsdInputs11Three_iff`; that equation is
+checked numerically to `10⁻³⁵` (`S51-INPUTS.md`, row 7′) and is not proved. Witnesses: the lattice has a real period
+and only one (`isRealPeriod_omegaLattice11`, `IsRealPeriod.unique`). As S51's recheck (15(b)) said and still holds:
+given the proved lemmas, the new input is equivalent to the old equation, as any true sufficient input about one
+real number must be. What changed is which side is assumed and which is proved.
+
+**How the slip happened.** `BSD11Three.lean` was written by copying S48's structure and deleting the `rank` field;
+the entry was written from `S51-INPUTS.md`. Neither was checked against the other. The rule "a named input must
+not contain its conclusion" was applied to the document and not to the file.
+
+**Ledger rows** (S52, queue row 7).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| The slip | every other `structure … : Prop` of S52 should be read against its row in `S51-INPUTS.md` | done in this iteration: `Modularity389` (`Analytic389.lean`) matches row 13 field by field; S52 has no other input structure (`grep "^structure" TauTrack/S52/`) | — |
+| `bsdInputs11Three_iff` | the Manin input is one real equation `Ω = 10πκ`; a proof needs the period lattice of the Weierstrass curve (TauCeti has the real period only) and the pullback of the Néron differential | open: not attempted, it is the content of "Manin constant 1" for `X₀(11) = E`; S36 has `Λ_f` | `S51-INPUTS.md` row 7′ |
+
 ### CS-Cubes: rank 0 for `y² + y = x³` (sheet written with queue row 6, 27 Nov 2026)
 
 **Target.** `rank E(ℚ) = 0` for `E : y² + y = x³` in Lean, by the route of `Rank11.lean`. With the 3-isogeny to
@@ -2242,8 +2302,8 @@ Of these, (A) is the nearest to a step of this loop; it is not in the queue, and
 | 5n | Step 7(d): `Δ ≡ η(z)^aη(pz)^a (mod p)` for `p + 1 ∣ 24` | 7(d) | done (all six primes) |
 | 5o | Step 7(e): the block-diagonal restriction of Siegel forms | 7(e) | done: the restriction was in `Siegel/BlockRestriction.lean`; `apply_diag_eq_zero` added |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | done: cubes modulo 9, 1728, 1729 (`Cubes.lean`); on `y² + y = x³` the class `[η]` is excluded modulo 4 and `η` is not a square modulo 5 (`ParityCube.lean`) |
-| 6b | Rank 0 for `y² + y = x³` (27a3): the field `ℚ(∛2)` (class number 1, units), the classes unramified at 2 and at 3, and the port of `Rank11.lean`. Sheet CS-Cubes; no wall seen | lead | open, after row 7 |
-| 7 | The BSD input (external review, item A): `BSD11Three.lean` is to take S51's `maninLattice` (row 7′ of `S51-INPUTS.md`) and not the older `maninConstant`; then the step 1(b) entry, the ROADMAP row and `S51-INPUTS.md` made consistent | 1(b) | next |
+| 6b | Rank 0 for `y² + y = x³` (27a3): the field `ℚ(∛2)` (class number 1, units), the classes unramified at 2 and at 3, and the port of `Rank11.lean`. Sheet CS-Cubes; no wall seen | lead | next |
+| 7 | The BSD input (external review, item A): `BSD11Three.lean` is to take S51's `maninLattice` (row 7′ of `S51-INPUTS.md`) and not the older `maninConstant`; then the step 1(b) entry, the ROADMAP row and `S51-INPUTS.md` made consistent | 1(b) | done: `BSDInputs11Three.maninLattice`, `bsdInputs11Three_iff`, `BSDInputs11Three.realPeriod_eq`; records aligned |
 | 8 | The bridge to TauCeti's verified definitions (external review, item B; the owner: "paramount"): bitmask coordinates ≃ `⋀[ℚ]^k (Fin 8 → ℚ)`; `derMat` = matrix of `exteriorPower.lieMap`; our `wedge` = TauCeti's; `hodgeCM`, `hodgeNoCM` as `typeSubmodule k J p p`; `spInv` as the common kernel of `lieMap`. With it, the corrections to the search records of S51 CS5, step 6 and CS-Lef | 4, 6 | open |
 | 9 | `η(z)ᵃη(pz)ᵃ` as a cusp form (`EtaPairForm.lean`), its `q`-expansion equal to `etaPairSeries` | 7(d) | in a side session's hands (the file is in the tree, untracked, and builds); this loop records it when that session commits |
 | 10 | The sweep of rows marked "open, small": products of two divisor classes killed by `M` on `E⁴` (step 4); the closed constant of `siegelFunction_prod_grid` (7(c)); a `d = 1` certificate on `E⁴` if the search finds one; `θ_A + θ_B = θ_C + θ_D` as modular forms by the Sturm bound (3(b)); the Bianchi relation among the three pairings (Leads); `F(diag) = c·Δ(τ)Δ(τ′)` at weight 12 (7(e)) | 3, 4, 7 | open |
