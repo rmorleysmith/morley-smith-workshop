@@ -5549,3 +5549,12 @@ norm gives an even valuation.
    form of weight 0, hence constant. A line is preserved by every `T_n`, so `f` is an eigenform; the eigenvalue
    of `T_ℓ` is the coefficient of `qˡ` because the coefficient of `q` is 1; the Hecke relations are TauCeti's
    formula for the coefficients of `T_ℓ f`.
+
+### S52 queue row 10(b), completed. `F(diag(τ, τ′)) = c·Δ(τ)Δ(τ′)` at weight 12 (`tau-track/TauTrack/S52/DiagonalTwelve.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input.
+1. **Exchange.** The matrix `U = [[0, 1], [1, 0]]` is unimodular; the element `diag(U, U)` of `Sp₄(ℤ)` sends
+   `diag(τ, τ′)` to `diag(τ′, τ)`, and a form of weight 12 picks up `det(U)¹² = 1`.
+2. **Two variables.** `F(τ, τ′)Δ(τ₀) = F(τ₀, τ′)Δ(τ)` (first variable), `F(τ₀, τ′) = F(τ′, τ₀)` (exchange),
+   `F(τ′, τ₀)Δ(τ₁) = F(τ₁, τ₀)Δ(τ′)` (first variable again). Multiply out.
+3. **The constant.** Take `τ₀ = τ₁ = i` and divide by `Δ(i)² ≠ 0`.

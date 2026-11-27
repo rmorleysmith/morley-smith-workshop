@@ -116,7 +116,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 | 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | **done** (27 Nov 2026): `weilFamily k`, the members `[[−Wᴴ, −W], [1, 1]]` with `−i(W − Wᴴ) > 0`: connected, invertible, containing every seed, and polarised by the one form `−i√d·Ω` with entries in `ℚ(√−d)`; `weil_algebraic_on_weilFamily` fires S48's transport theorem on it | `S52/SeedFamily.lean` |
 | 6 | Stage 13's Lefschetz step in Lean | **done for fourfolds** (27 Nov 2026): at `k = 2` the invariants of `sp₄` on `Λ(M* ⊕ M)` are spanned by `A`, `B`, `π` in degree 2 (dimension 3) and by their six products in degree 4 (dimension 6), where the Weil classes live. General `k` is open, with the sheet CS-Lef | `S52/LefschetzSeed.lean`, `LefschetzSeedData.lean`; `lefschetz_seed_certs.py`; sheet CS-Lef |
 | 7 | Euler-system pieces (cyclotomic norm relation; `(σ − 1)D = m − N`; Siegel distribution relation; `Δ ≡ η^aη_p^a (mod p)`; block-diagonal restriction) | **in progress**: 7(a), 7(b) done: both are already in TauCeti (found by the search); stated over `ℚ` in the lead's form, and the derivative on a character added. 7(c) done: **the distribution relation of Siegel functions** `∏_{N·s ≡ r} g_s = c·g_r` on the `N × N` grid (not in TauCeti), in two halves. 7(d) done: `τ(n) ≡ c_n(η(z)ᵃη(pz)ᵃ) (mod p)` for the six primes `p = 2, 3, 5, 7, 11, 23`. 7(e) done: the restriction was already in `Siegel/BlockRestriction.lean`; added: a Siegel cusp form of degree 2 and weight `< 12` vanishes on the diagonal. **Step 7 (a)–(e) complete.** The cubes lead (queue row 6) is done as far as two finite checks reach: `Cubes.lean`, `ParityCube.lean`; queue row 6b done: **rank 0 and `#E(ℚ) = 3` for `y² + y = x³`, and Fermat's theorem for exponent 3 from the descent** (`Cubic108.lean`, `ParityAtPrime.lean`, `Rank27.lean`, `CubeFermat.lean`) | `S52/EulerPieces.lean`, `S52/SiegelDistribution.lean`, `S52/TauEtaCongruence.lean`, `S52/DiagonalVanishing.lean`, `S52/Cubes.lean`, `S52/ParityCube.lean` |
-| 8 | The shareable package | after the others are blocked or done | — |
+| 8 | The shareable package | **in progress** (27 Nov 2026): `docs/S52-PACKAGE.md` written; the dictionary entries and the final ROADMAP row are next | `docs/S52-PACKAGE.md` |
 
 ## Step 1: 11a3 has rank 0, and the image at 2 was not needed (27 Nov 2026)
 
@@ -2793,9 +2793,10 @@ space is the line of `Δ`.
 constant; here "degree" is the weight and the two points are the cusps.
 
 **What is not proved, with reasons.**
-- `F(diag(τ, τ′)) = c·Δ(τ)Δ(τ′)`: it needs `F(diag(τ, τ′)) = F(diag(τ′, τ))`, the invariance of `F` under the
-  unimodular matrix that exchanges the two coordinates. Our Siegel files have that invariance for Fourier
-  coefficients (`SiegelModularForm.coeff_conj`), not yet as a statement about values. One lemma away.
+- `F(diag(τ, τ′)) = c·Δ(τ)Δ(τ′)`: **proved in the next iteration** (`apply_diag_swap`, `exists_apply_diag_eq` in
+  `DiagonalTwelve.lean`). The invariance of `F` under the unimodular matrix that exchanges the two coordinates was
+  already in our Siegel files as a statement about values (`SiegelModularForm.map_gU`, `smul_gU_val`); the entry
+  as first written had looked only at the coefficient form (`coeff_conj`).
 - A certificate with scale `d = 1` in degree 4 on `E⁴`. Calibration `[script]`: the lattice spanned by **all**
   products of two divisor classes is saturated in `ℤ⁷⁰` (elementary divisors all 1; rank 20 without CM from 55
   products, rank 36 with CM from 136). So integrally the products span. Step 4's certificates select 20 and 36
@@ -2825,11 +2826,43 @@ the Lean proofs are from the library, not from that paper.
 | From | Implication | Status | Where |
 |---|---|---|---|
 | `siegelFunction_prod_grid'` | step 7(c)'s row "the closed form of the constant" | closed | — |
-| `apply_diag_mul_discriminant` | step 7(e)'s row "`F(diag) = c·Δ(τ)Δ(τ′)` at weight 12" | half closed: `Δ(τ)` times a function of `τ′`; the symmetric form needs the exchange symmetry of `F` on values | this entry |
-| Calibration: all products saturated | step 4's row "a `d = 1` certificate" | open with the reason: integrally true by `[script]`; a Lean statement needs a `ℤ`-basis among the products or a rectangular squeeze | this entry |
+| `apply_diag_mul_discriminant`, `exists_apply_diag_eq` | step 7(e)'s row "`F(diag) = c·Δ(τ)Δ(τ′)` at weight 12" | closed: `F(diag(τ, τ′)) = c·Δ(τ)Δ(τ′)` with `c = F(diag(i, i))/Δ(i)²` | `DiagonalTwelve.lean` |
+| Calibration: all products saturated | step 4's row "a `d = 1` certificate" | open, with the sheet CS-Integral: integrally true by `[script]`; a Lean statement needs a `ℤ`-basis among the products or a rectangular squeeze | CS-Integral |
 | `finrank_cuspForm_etaPair` | row 9 (`η(z)ᵃη(pz)ᵃ` as a cusp form with the series of 7(d)) | done by the side session, and more: the space is a line, `f` is a Hecke eigenform, the Hecke relations hold for `c(n)` | `EtaPairForm.lean`, `EtaPairEigen.lean` |
 | `heckeT_prime_etaPairCuspForm` at `(11, 2)` | S48's `eta11Form` is a Hecke eigenform with the coefficients of 11a1 as eigenvalues | consequence; not restated for `eta11Form` (the two forms have the same `q`-expansion: `qExpansion_etaPairCuspForm_eleven`) | — |
 | The six as `Newform`s | TauCeti's `Newform` structure at levels 2, 3, 5, 7, 11, 23 | open: not attempted | — |
+
+### CS-Integral: the integral form of step 4 (sheet written with queue row 10(b), 27 Nov 2026)
+
+**Target.** Over `ℤ`: the classes of `Λ⁴ ℤ⁸` killed by `J` (or by `e` and `f`) are the `ℤ`-span of the products of
+two divisor classes. Step 4 proves the rational statement.
+
+**Objects in our coordinates.** `M`, the integer matrix of the derivation(s) on `ℤ⁷⁰`; the products
+`P_{ij} = D_i ∧ D_j` of the 10 (or 16) divisor classes: 55 (or 136) vectors of `ℤ⁷⁰`, of rank 20 (or 36); the
+squeeze certificate `M·B = 0`, `C·B = d·1`, `d·1 − B·C = X·M`, with `B` made of 20 (or 36) selected products.
+
+**What was tried.** The certificates of step 4 have `d = 2` in degree 4 (`dNo4`, `dCM4`) and `d = 1` in degree 2
+(`dNo2`, `dCM2`). So in degree 2 the integral statement is already what Lean checks: with `d = 1`,
+`1 − B·C = X·M` shows every integer vector killed by `M` is an integer combination of the columns of `B`. In
+degree 4, calibration `[script]` (in line, a few seconds): the lattice spanned by **all** 55 (or 136) products has
+every elementary divisor equal to 1, so it is saturated: the integral statement is true.
+
+**What failed, and why.** No certificate with `d = 1` was produced. The squeeze needs `B` square over the kernel
+(`C·B = d·1`), that is, a choice of 20 (or 36) products that is a `ℤ`-basis of the saturated lattice. A lattice
+can be spanned by a set none of whose subsets is a basis (as `ℤ` is spanned by `{2, 3}`), so such a choice is not
+guaranteed, and the selections of step 4 are not one (their index is a power of 2).
+
+**What works nearby.** S51 stage 10(c) found integral index 1 on `E⁶` in codimension 3 by the same kind of
+script. `basis_mul_basis` (row 8(c)) gives the products exactly in the exterior algebra over `ℤ`, so the statement
+can be posed there with no model.
+
+**What is missing.** Either a search over selections of products for one of index 1, or a squeeze lemma for a
+rectangular `B` (`M·B = 0` and `1 − B·C = X·M` with `C` an integer left factor: no `C·B = 1` is needed for the
+inclusion `ker M ⊆ range B` over `ℤ`). The second is the cleaner route: it is `ker_eq_range_of_cert` without its
+injectivity half, and the certificate is a matrix `C` with `B·C ≡ 1` modulo the rows of `M`.
+
+**What to read.** `TauTrack/S51/CodimTwo.lean` (`ker_eq_range_of_cert`); `scripts/numerics/codim2_sparse_certs.py`
+(`certificate`).
 
 ### CS-Bridge: from the bitmask model to TauCeti's exterior powers and Hodge types (sheet for queue row 8, 27 Nov 2026)
 
@@ -3166,5 +3199,5 @@ Of these, (A) is the nearest to a step of this loop; it is not in the queue, and
 | 8(d)(ii) | `spInv` as the common kernel of `lieMap` of the ten generators; step 6 restated | 6 | done (`LefschetzExteriorPower.lean`: `spInvariants_two_eq_span`, `spInvariants_four_eq_span`). **Row 8 complete** |
 | 9 | `η(z)ᵃη(pz)ᵃ` as a cusp form (`EtaPairForm.lean`), its `q`-expansion equal to `etaPairSeries` | 7(d) | done by a side session, and more (`EtaPairEigen.lean`: the space of cusp forms is a line; Hecke eigenform; Hecke relations for `c(n)`); verified and committed by the loop on 27 Nov 2026 |
 | 10(a) | Sweep, first part: `θ_A + θ_B = θ_C + θ_D` by the Sturm bound; the Bianchi relation among the three pairings; S51's `n = 2, 3` through the bridge; the ten generators of `sp₄` independent; (products of divisor classes killed: closed in row 8(c)) | 3, 4, 6 | done (`ThetaRelation37.lean`, `Bianchi.lean`, `HodgeSmall.lean`, `spE_linearIndependent`) |
-| 10(b) | Sweep, second part: the closed constant of `siegelFunction_prod_grid` (7(c)); `F(diag) = c·Δ(τ)Δ(τ′)` at weight 12 (7(e)); a `d = 1` certificate on `E⁴` (4) | 4, 7 | done as far as stated: the constant is closed (`siegelFunction_prod_grid'`); at weight 12, `F(diag) = Δ(τ)·g(τ′)` (`apply_diag_mul_discriminant`), the symmetric form open for one lemma; the `d = 1` certificate open with its reason (integrally true by `[script]`) |
-| 11 | Step 8: the package | 8 | next |
+| 10(b) | Sweep, second part: the closed constant of `siegelFunction_prod_grid` (7(c)); `F(diag) = c·Δ(τ)Δ(τ′)` at weight 12 (7(e)); a `d = 1` certificate on `E⁴` (4) | 4, 7 | done as far as stated: the constant is closed (`siegelFunction_prod_grid'`); at weight 12, `F(diag(τ, τ′)) = c·Δ(τ)Δ(τ′)` (`exists_apply_diag_eq`); the `d = 1` certificate open with the sheet CS-Integral (integrally true by `[script]`) |
+| 11 | Step 8: the package | 8 | `docs/S52-PACKAGE.md` written (27 Nov 2026); `docs/DICTIONARY.md` §13 and the final ROADMAP row next |
