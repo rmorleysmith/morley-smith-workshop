@@ -5279,3 +5279,21 @@ for 5.
 5. **The integral.** Step 2(c)'s `cuspIntegral_eq_zero_level37` with 4: `∫₀^{i∞} cusp37a = 0`.
 6. **The `L`-value.** `∫₀^{i∞} f = L(f, 1)/(−2πi)` (TauCeti), so `L(cusp37a, 1) = 0`.
 
+### S52 step 4. Codimension 2 on `E⁴` (`tau-track/TauTrack/S52/CodimTwoFour.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input. Certificates from `scripts/numerics/codim2_sparse_certs.py`.
+1. **Sparse rows.** `rowEntry r j` is the sum of the values a row lists at `j`; `toMatR` is the matrix of a list
+   of rows. `mulRow r B` is the combination of the rows of `B` named by `r`; by induction on `r`,
+   `rowEntry (mulRow r B) j = Σ_k rowEntry r k · rowEntry B_k j` when the columns of `r` are in range. Hence
+   `toMatR A · toMatR B = toMatR (mulR A B)`.
+2. **Masks.** `masks 8 2` and `masks 8 4` equal the literal lists `L2`, `L4` (one evaluation each).
+3. **The derivations.** Each derivation matrix equals `toMatR` of its sparse rows: entry by entry on the literal
+   masks.
+4. **Products.** A product `u ∧ v` at a coordinate is a double sum over all pairs of coordinates; terms with
+   `u_i = 0` or `v_j = 0` vanish, so it is a sum over the supports. With the supports of the divisor classes
+   (checked), the column of `B` for a selected product is read off.
+5. **The squeeze.** `M·B = 0`, `C·B = d`, `d − B·C = X·M` reduce by 1 to equalities of row entries of list
+   products, each checked by the kernel; without CM `M` is `e` stacked on `f` and `X = (X_e | X_f)`.
+6. **Conclusion.** S51's `eq_span_sel_of_cert`: the kernel is the span of the selected vectors, of dimension the
+   number of columns: 10, 16 in degree 2; 20, 36 in degree 4.
+

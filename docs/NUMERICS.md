@@ -1190,3 +1190,15 @@ each Gram matrix `G` with `37·G⁻¹` and the theta coefficients to `q¹⁴`. L
 each; `θ_A + θ_B = θ_C + θ_D`; `(θ_C − θ_D)/2` and `(θ_A − θ_B)/2` begin as the forms of 37a1 and 37b1; `T₂` acts
 on them as `−2` and `0` to order 7. *Calibration*: `a_p` for `p ≤ 13` against point counts on the two curves.
 Record: `docs/S52-PROGRESS.md`, step 3(a).
+
+## S52 step 4: sparse certificates for codimension 2 on `E⁴` (27 Nov 2026, `scripts/numerics/codim2_sparse_certs.py`)
+
+`python3 scripts/numerics/codim2_sparse_certs.py --lean tau-track/TauTrack/S52/CodimTwoFourData.lean`, standard
+library, exact rationals, 0.8 seconds, asserting. A certificate search: it mirrors the coordinate model of S51's
+`CodimTwo.lean` at `n = 4`, selects independent divisor classes (degree 2) and products (degree 4), finds integer
+`C`, `X`, `d` with `C·B = d` and `d − B·C = X·M`, and writes the masks, the derivations, the supports and the
+certificates as sparse rows. Lean checks every identity (`TauTrack/S52/CodimTwoFour.lean`). Asserted: the three
+identities; the dimensions 10, 16, 20, 36. *Calibration*: the derivations preserve the multidegree, and the Hodge
+classes count `6 + 12 + 2 = 20` without CM and `6 + 24 + 6 = 36` for `E_i` by multidegree. Record:
+`docs/S52-PROGRESS.md`, step 4.
+

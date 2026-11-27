@@ -57,7 +57,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 | 1 | CS-R1, the bottom rung: rank 0 on the level-11 curves | **done** (27 Nov 2026): for 11a3 the descent image is trivial, rank 0, `#E(ℚ) = 5`; for 11a1 rank 0 by the 5-isogeny (1(b)); BSD for 11a1 from three inputs. `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` (1(c)); the parity route replaces the real cut on 37a1 (1(d)). Step 1 complete | `TauTrack/S52/Cubic44.lean`, `ParityObstruction.lean`, `Rank11.lean`, `Isogeny11.lean`, `BSD11Three.lean`, `Selmer11.lean`, `CubicCoords.lean`, `Parity37.lean` |
 | 2 | Stage 7's modular symbols in Lean. At 11 the value `1/5` is S36's (`Manin/Level11*.lean`); the target is levels 37 and 389: `T₂` on Manin symbols, then `∫₀^{i∞} f = 0` for the rank-2 form from a certificate | **in progress**: 2(a) done (the Hecke relation on every path; symbols as functions of the bottom row); 2(b) done (`T₂` on symbols, `hecke_two_rowSym`); 2(c) done (the certificate theorem; at level 37, `∫₀^{i∞} f = 0` for `a₂ = −2`); 2(d) done (**level 389: `∫₀^{i∞} f = 0` for `a₂ = −2`**); 2(e) done (**under `Modularity389`, order of vanishing at least 2, and `rank ≤ order` for 389a1**). Step 2 complete | `TauTrack/S52/ManinHecke.lean`, `ManinT2.lean`, `ManinSystem.lean`, `Level37.lean`, `Level389.lean`, `Analytic389.lean` |
 | 3 | CS-L37: the level-37 newform (planned from eta quotients at level `37m`; done instead from theta series of quaternion lattices at level 37) | **done as far as we reach** (27 Nov 2026): 3(a) four lattices of level 37 and their theta series; 3(b) the shells counted in Lean, coefficients to `q¹²`; 3(c) `cusp37a` is a cusp form; 3(d) `T₂ cusp37a = −2·cusp37a`; 3(e) **`∫₀^{i∞} cusp37a = 0` and `L(cusp37a, 1) = 0` with no named input**. Open, on the sheet: a `Newform` structure and the identification with the curve (`Modularity37` stays an input) | `S52/Theta37.lean`, `Shells37.lean`, `Cusp37.lean`, `Hecke37.lean`; `genus37.py`; sheet CS-L37 |
-| 4 | Codimension 2 on `E⁴` in Lean | not started | — |
+| 4 | Codimension 2 on `E⁴` in Lean | **done** (27 Nov 2026): `hodgeNoCM_four_four` (dimension 20) and `hodgeCM_four_four` (dimension 36): the Hodge classes of degree 4 are spanned by products of divisor classes; degree 2 as well (10, 16). S51's definitions, sparse certificates | `S52/CodimTwoFour.lean`, `CodimTwoFourData.lean`; `codim2_sparse_certs.py` |
 | 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | not started | — |
 | 6 | Stage 13's Lefschetz step in Lean | not started | — |
 | 7 | Euler-system pieces (cyclotomic norm relation; `(σ − 1)D = m − N`; Siegel distribution relation; `Δ ≡ η^aη_p^a (mod p)`; block-diagonal restriction) | not started | — |
@@ -1110,6 +1110,108 @@ is not zero: the theorem was not vacuous. `cuspIntegral_cusp37a` and `L_cusp37a_
 | `L(cusp37a, 1) = 0` and `cusp37a ≠ 0` | the order of vanishing at 1 is finite and at least 1; "exactly 1" is `L′ ≠ 0` (Gross–Zagier's side) | open, out of scope (as S51 stage 11) | — |
 | Step 2(c)'s certificate had no witness | it has one now (`cusp37a`) | closed | this entry |
 
+## Step 4: codimension 2 on `E⁴` in Lean (27 Nov 2026)
+
+`tau-track/TauTrack/S52/CodimTwoFour.lean` with the generated `CodimTwoFourData.lean`: `[Lean]`, standard axioms,
+no `sorry`; `lake build` passes (24673 jobs; the two files build in 20 seconds). No named input. Certificates:
+`scripts/numerics/codim2_sparse_certs.py` (0.8 seconds, asserting). Outline: `docs/PROOF-OUTLINES.md`, "S52 step 4".
+
+**Where we came from, where we are going.** S43 began with "four curves give everything": on `E_i × E_i` the classes
+`E × 0`, `0 × E`, `Δ`, `Γ_i` span the Hodge classes. S51 stage 10 carried this to codimension 2 on `Eⁿ`: in a
+coordinate model, the Hodge classes of degree 4 are spanned by products of divisor classes, proved in Lean for
+`n = 2, 3` and by script for `n = 4`, where the kernel ran out of memory at 42 GB. `n = 4` is the case that
+matters for the rest of the corpus: `E_i⁴` is the fourfold of S43 and S48 6(c), and S43 left "`Λ⁴` in Lean" open.
+This step proves `n = 4` with S51's definitions unchanged. Next: step 5 (the family at the seed).
+
+**Objects and morphisms.**
+- `Λ⁴ℚ⁸` in S51's coordinates: `H⁴(E⁴, ℚ)`, with basis the 70 four-element subsets of
+  `{x₀, y₀, x₁, y₁, x₂, y₂, x₃, y₃}`, written as bitmasks; `Λ²ℚ⁸` has 28.
+- The derivations `e : y_j ↦ x_j`, `f : x_j ↦ y_j` (the Lie algebra of the Hodge group `SL₂` of a curve without CM,
+  acting on all four factors at once) and `J : x_j ↦ y_j, y_j ↦ −x_j` (that of `U(1)` for `E_i`). The **Hodge
+  classes** in the model are the common kernel (`hodgeNoCM`, `hodgeCM`).
+- The **divisor classes** `x_j ∧ y_j`, `x_j ∧ y_k + x_k ∧ y_j`, and for `E_i` also `x_j ∧ x_k + y_j ∧ y_k`: 10 and
+  16 of them. Their products in `Λ⁴` (`prodNoCM`, `prodCM`).
+- The **squeeze** (S51's `eq_span_sel_of_cert`): integer matrices `B` (the chosen products as columns), `C`, `X`
+  and `d ≠ 0` with `M·B = 0`, `C·B = d`, `d − B·C = X·M`. The first says the columns are killed by `M`; the third
+  says anything killed by `M` is `B` of something. So `ker M = range B`, of dimension the number of columns.
+- New here: a matrix as a **list of sparse rows** (`toMatR`), each row a list of `(column, value)`; the product on
+  lists (`mulR`); the literal lists of masks `L2`, `L4`; the **support** of a divisor class (its one or two
+  non-zero coordinates).
+
+**Result** `[Lean]`.
+- `toMatR_mul`: the product of sparse matrices is the matrix product.
+- `wedge_support`: a product of two vectors with supports `s`, `t` is a sum over `s × t`.
+- `cert_noCM`, `cert_CM`: the squeeze, with every hypothesis a statement the kernel evaluates on lists.
+- `hodgeNoCM_four_two`, `hodgeCM_four_two`: in degree 2 on `E⁴` the Hodge classes are spanned by the divisor
+  classes, of dimension **10** and **16**.
+- `hodgeNoCM_four_four`: **in degree 4 on `E⁴`, without CM, the Hodge classes are spanned by 20 products of two
+  divisor classes, and have dimension 20** `= 4²(4² − 1)/12`.
+- `hodgeCM_four_four`: **on `E_i⁴` they are spanned by 36 products, and have dimension 36** `= C(4, 2)²`.
+
+**Worked example: where 20 and 36 come from** `[script]` (calibration, asserted). Sort the 70 basis vectors by
+how many of `x_j, y_j` they contain for each `j`, the multidegree. The derivations act inside each factor, so they
+keep the multidegree, and the kernel splits:
+
+| multidegree | pieces | size of each | Hodge, no CM | Hodge, `E_i` |
+|---|---|---|---|---|
+| `(2, 2, 0, 0)` | 6 | 1 | 1 | 1 |
+| `(2, 1, 1, 0)` | 12 | 4 | 1 | 2 |
+| `(1, 1, 1, 1)` | 1 | 16 | 2 | 6 |
+| total | | 70 | `6 + 12 + 2 = 20` | `6 + 24 + 6 = 36` |
+
+The piece `(2, 2, 0, 0)` for the factors 0 and 1 is the single vector `x₀y₀x₁y₁`, the product of two fibres. The
+certificates are small: without CM, `B` has 38 non-zero entries, `C` 20 and `X` 77, with `d = 2`; for `E_i`, 78,
+39 and 60.
+
+**The picture.** A 4-form on `E⁴` picks four of the eight real directions. The Hodge group turns every factor in
+the same way, so it can mix `x_j` with `y_j` but cannot move a direction from one factor to another: the
+multidegree is conserved, and the question falls into small pieces. The interesting piece takes one direction
+from each factor. There a Hodge class has to pair the four factors off: `(01)(23)`, `(02)(13)` or `(03)(12)`,
+each pairing a product of two diagonal classes `ω_jk = x_j ∧ y_k + x_k ∧ y_j`. The three pairings satisfy one
+linear relation, which leaves 2. For `E_i` the group is only a circle, the condition is only that two factors
+carry `z` and two carry `z̄`, and there are `C(4, 2) = 6` ways.
+
+**Analogy** (analogy only; `docs/PHYSICS-LINKS.md` A19). Four spins ½ have two independent singlet states. The
+three ways of pairing them into two singlet bonds are linearly dependent; any two form a basis (the valence-bond
+basis). That is the piece `(1, 1, 1, 1)` without CM.
+
+**What changed against S51.** Not the mathematics and not the statement. S51's `decide` asked the kernel to
+multiply dense `70 × 70` matrices whose entries were recomputed from the definitions at each use (each look-up
+of a mask filtered all 256 subsets). Here (1) the masks are checked once and then read from a literal list;
+(2) each matrix is a list of sparse rows and the products are taken on the lists, with one lemma saying this is
+the matrix product; (3) a product of two divisors is a sum of at most four terms. The brief proposed decomposing
+the certificate by weight; the weights explain the count (the table above) but were not needed for the proof.
+
+**What is not proved.** As in S51: that the coordinate model is Mathlib's exterior algebra, and that these kernels
+are the Hodge classes (the Hodge group of `E`, `[source, S]`). The theorem names 20 (or 36) products that span;
+it does not state that each of the 100 (or 256) products lies in the kernel. The result is a known theorem
+(Tankeev, Murasaki, Murty) checked at `n = 4`; no claim on the Hodge conjecture.
+
+**Search record.** S51 `CodimTwo.lean`: `eq_span_sel_of_cert`, `ker_fromRows_map`, the model. Mathlib:
+`Matrix.fromRows_mul`, `Matrix.fromCols_mul_fromRows`. Mathlib and TauCeti have no sparse matrices with a product
+lemma (two Mathlib files mention sparse matrices in prose only), so `toMatR`, `mulR` and `toMatR_mul` are new.
+
+**Ladder line.**
+- **Rung.** Codimension 2 on the cycle ladder is in Lean for `n ≤ 4`; `n = 4` is the first with two independent
+  classes in the top multidegree.
+- **Twin.** Step 2(d)'s certificate at level 389 and this one are the same kind of object: a sparse linear
+  certificate found by script and checked by the kernel.
+- **The eta quotient.** Not used.
+- **Landscape.** On `E_i⁴`, all 36 Hodge classes of degree 4 are products of divisors. The Weil classes of
+  S48 6(c) on this fourfold are therefore among them: for a product of elliptic curves nothing exotic remains,
+  which is the reason the Weil classes are a question only on other members of the family.
+
+**Ledger rows** (S52, step 4).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| Step 4: `n = 4` in Lean | S51's table (10(b)) is complete for `n ≤ 4`; S51's ledger row "`n = 4` dropped from Lean" is closed | done; the S51 row is annotated | S51-PROGRESS |
+| Step 4: 36 Hodge classes on `E_i⁴`, all products of divisors | S48 6(c)'s Weil classes on `E_i⁴` (`Re, Im` of the `Λ⁴` form) lie in the span of products of divisors; S43's open item "`Λ⁴` in Lean" has its dimension count, in the coordinate model | recorded; expressing S48's two classes in the 36 products is not done | — |
+| Step 4: only the selected products are stated | "every product of two divisor classes is killed by `M`" (the easy inclusion) for all 100 and 256 products: the same `wedge_support` evaluation, on more pairs | open, small; not needed for the span | — |
+| Step 4: `d = 2` | S51 10(c) `[script]`: the integral index is 1, so `d = 2` is an artefact of the left inverse. A certificate with `d = 1` would give the integral statement in Lean | open; needs a unimodular completion of `B` instead of a left inverse on pivot rows | — |
+| Step 4: sparse rows and `toMatR_mul` | the same lemmas would take `n = 5, 6` (`C(10, 4) = 210` and `C(12, 4) = 495` coordinates in degree 4) and codimension 3 on `E⁶` (S51 10(c)), at the cost of longer lists | not attempted | — |
+| Step 4: the bridge to `ExteriorAlgebra` | unchanged from S51 (CS5): the statements are about the coordinate model | open, S51's sheet | S51-PROGRESS |
+
 ### CS-L37: the form of level 37 in Lean (sheet written after step 3(a), 27 Nov 2026)
 
 **Target.** A cusp form `f` of weight 2 on `Γ₀(37)` in Lean with `a₁ = 1` and `T₂ f = −2f`, built from our
@@ -1233,5 +1335,6 @@ which newforms theta series reach.
 | 5f | Step 3(b): the shell counts `r_C(2m)`, `r_D(2m)` in Lean for `m ≤ 12`, hence `a₁, …, a₁₂` of `form37a` | 3(b) | done (and the same for `A`, `B`, `form37b`) |
 | 5g | Step 3(c): `form37a` is a cusp form (the cusp 0 by theta inversion) | 3(c) | done (`cusp37a`, `cusp37b`) |
 | 5h | Step 3(d), 3(e): `T₂ form37a = −2 form37a` by the Sturm bound; then `∫₀^{i∞} form37a = 0` from step 2(c), no input | 3(d), 3(e) | done (`heckeT_two_cusp37a`, `L_cusp37a_one`); the `Newform` and the identification with 37a1 are open on the sheet CS-L37 |
-| 5i | Steps 4–7 of the table above | 4–7 | next: step 4 |
+| 5i | Step 4: codimension 2 on `E⁴` in Lean | 4 | done |
+| 5j | Steps 5–7 of the table above | 5–7 | next: step 5 |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |
