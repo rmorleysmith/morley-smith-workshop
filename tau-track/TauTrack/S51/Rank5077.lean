@@ -8,7 +8,7 @@ import Mathlib.Tactic
 # The curve 5077a1 has rank at least 3; 37a1 and 5077a1 have no torsion
 
 `E : y² + y = x³ − 7x + 6` over `ℚ`, of discriminant 5077 (Cremona's 5077a1, the curve of rank 3 of least
-conductor; the curve of Buhler, Gross and Zagier).
+conductor in Cremona's tables and the LMFDB; the curve of Buhler, Gross and Zagier, Math. Comp. 44 (1985)).
 
 * `torsion_curve5077a1_eq_bot`: **`E(ℚ)` is torsion-free.** `#E(𝔽₂) = 5` and `#E(𝔽₃) = 7`.
 * `linearIndependent_points5077`: **the points `(−2, 3)`, `(−1, 3)`, `(0, 2)` are linearly independent over `ℤ`.**
@@ -21,7 +21,8 @@ conductor; the curve of Buhler, Gross and Zagier).
 * `torsion_curve37a1_eq_bot`: the rational torsion of 37a1 is trivial (`#E(𝔽₂) = 5`, `#E(𝔽₃) = 7`); with
   TauCeti's `finrank_point_curve37a1_pos`, `one_le_finrank_point_curve37a1`.
 
-The upper bounds (ranks exactly 3 and 1) are not proved here.
+The upper bounds are in `Rank5077Exact.lean` (`finrank_point_curve5077a1`, rank exactly 3) and `Rank37.lean`
+(`finrank_point_curve37a1`, rank exactly 1).
 
 S51 stage 8(b) (`docs/S51-PROGRESS.md`). The certificates were found by `scripts/numerics/rank_lower_certificates.py`.
 -/

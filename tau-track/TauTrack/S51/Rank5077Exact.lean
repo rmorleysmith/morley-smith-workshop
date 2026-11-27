@@ -13,14 +13,16 @@ import Mathlib.Tactic
 /-!
 # The curve 5077a1 has rank exactly 3, and `E(ℚ) ≅ ℤ³`
 
-`E : y² + y = x³ − 7x + 6` (Cremona's 5077a1, the curve of rank 3 of least conductor). Completing
+`E : y² + y = x³ − 7x + 6` (Cremona's 5077a1, the curve of rank 3 of least conductor in Cremona's
+tables and the LMFDB; Buhler–Gross–Zagier, Math. Comp. 44 (1985)). Completing
 the square, `y ↦ y + 1/2`, gives the model `W : y² = f(x) = x³ − 7x + 25/4`, and `θ = 2x`
 satisfies `θ³ − 28θ + 50 = 0`, so the étale algebra `ℚ[X]⧸(f)` of the 2-descent is the cubic
-field `K` of discriminant 20308 (`Cubic20308`: at most two ideal classes, unit rank 2,
-`(2) = (θ − 2)³`).
+field `K` of polynomial discriminant 20308 (equal to `d_K`, since the cubic is Eisenstein at 2 and 5077 is
+prime; not formalised). `Cubic20308`: at most two ideal classes, unit rank 2, and
+`(θ − 2)` the only prime above 2, of norm 2.
 
 * `selmerGroup₂_curve5077Model_le_selmerGroupA_empty`: **every Selmer class is unramified, at 2
-  too.** Away from 2 the coefficients of `W` are integral and `disc f = 5077/16` is squarefree;
+  too.** Away from 2 the coefficients of `W` are integral and `disc f = 5077/16` has valuation at most 1 at every odd prime;
   at the one prime `(θ − 2)` above 2 the norm condition makes the valuation even
   (`ParityAtTwo`; `N(θ − 2) = −2`).
 * `card_selmerGroupA_empty_curve5077Model_le`: `#A(∅, 2) = 2^(2+1) · #Cl[2] ≤ 16`.
@@ -28,7 +30,7 @@ field `K` of discriminant 20308 (`Cubic20308`: at most two ideal classes, unit r
   `A(∅, 2)` kills `Sel₂` and is nontrivial at `−1`.
 * `finrank_point_curve5077a1`: **`rank E(ℚ) = 3`**, with stage 8's
   `three_le_finrank_point_curve5077a1`.
-* `card_selmerGroup₂_curve5077Model_eq_eight`: `#Sel₂ = 8`, so `Sel₂ = E(ℚ)/2E(ℚ)`.
+* `card_selmerGroup₂_curve5077Model_eq_eight`: `#Sel₂ = 8`, so the image of `E(ℚ)/2E(ℚ)` fills `Sel₂`.
 * `classNumber_factor_curve5077Model`: **`h(K) = 2`**, read off from the descent:
   `16 = 2·#Sel₂ ≤ #A(∅, 2) = 8·#Cl[2]`, so the class group is not trivial.
 * `nonempty_addEquiv_point_curve5077a1`: **`E(ℚ) ≅ ℤ³`** (torsion-free by
@@ -449,7 +451,8 @@ theorem finrank_point_curve5077Model [inst : DecidableEq ℚ] :
   exact pointEquiv5077.toIntLinearEquiv.finrank_eq.trans finrank_point_curve5077a1
 
 open scoped Classical in
-/-- **`#Sel₂ = 8`**: `2^rank · #E[2] = 8 ≤ #Sel₂ ≤ 8`, so `Sel₂ = E(ℚ)/2E(ℚ)`. -/
+/-- **`#Sel₂ = 8`**: `2^rank · #E[2] = 8 ≤ #Sel₂ ≤ 8`, so the image of `E(ℚ)/2E(ℚ)` fills `Sel₂` (equal
+finite cardinalities). -/
 theorem card_selmerGroup₂_curve5077Model_eq_eight {ι : Type*} (Loc : ι → Type*)
     [(i : ι) → Field (Loc i)] [(i : ι) → Algebra ℚ (Loc i)] :
     Nat.card (curve5077Model.toAffine.selmerGroup₂ (𝓞 ℚ) Loc) = 8 := by
@@ -459,7 +462,7 @@ theorem card_selmerGroup₂_curve5077Model_eq_eight {ι : Type*} (Loc : ι → T
     @finrank_point_curve5077Model fun a b ↦ Classical.propDecidable (a = b)] at h
   simpa using h
 
-/-- **The class number of the cubic field of discriminant 20308 is 2**, read off from the descent:
+/-- **The class number of the cubic field `ℚ[X]⧸(X³ − 28X + 50)` is 2**, read off from the descent:
 the three independent points give `#Sel₂ = 8`, and `2·#Sel₂ ≤ #A(∅, 2) = 8·#Cl[2]`, so
 `#Cl[2] ≥ 2`; with `Cubic20308.classNumber_le_two`. -/
 theorem classNumber_factor_curve5077Model (p : curve5077Model.toAffine.f.Factors) :

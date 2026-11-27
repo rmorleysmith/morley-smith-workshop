@@ -15,15 +15,18 @@ import Mathlib.Tactic
 
 `E : y² + y = x³ − x` (Cremona's 37a1). Completing the square, `y ↦ y + 1/2`, gives the model
 `W : y² = f(x) = x³ − x + 1/4`, and `θ = 2x` satisfies `θ³ − 4θ + 2 = 0`, so the étale algebra
-`ℚ[X]⧸(f)` of the 2-descent is the cubic field `K` of discriminant 148 (TauCeti's `Cubic148`:
-class number 1, unit rank 2, `(2) = (θ)³`).
+`ℚ[X]⧸(f)` of the 2-descent is the cubic field `K = ℚ(θ)`. Its polynomial discriminant is 148; this
+equals `d_K` (the cubic is Eisenstein at 2 and 37 is prime), which is not formalised. TauCeti's
+`Cubic148` gives class number 1 and unit rank 2; `ParityAtTwo` (`Cubic148.eq_span_generator_of_two_mem`)
+gives that `(θ)` is the only prime above 2, of norm 2 (so `(2) = (θ)³`; not stated in Lean).
 
-* `selmerGroup₂_le_selmerGroupA_empty`: **every Selmer class is unramified, at 2 too.** Away from 2
-  the coefficients of `W` are integral and `disc f = 37/16` is squarefree, so TauCeti's
-  `selmerGroup₂_le_selmerGroupA` puts `Sel₂` in `A({2}, 2)`. At the one prime `(θ)` above 2, the
+* `selmerGroup₂_curve37Model_le_selmerGroupA_empty`: **every Selmer class is unramified, at 2
+  too.** Away from 2 the coefficients of `W` are integral and `disc f = 37/16` has valuation at most
+  1 at every odd prime (37 is squarefree), so TauCeti's `selmerGroup₂_le_selmerGroupA` puts `Sel₂`
+  in `A({2}, 2)`. At the one prime `(θ)` above 2, the
   norm condition makes the valuation even (`ParityAtTwo`: `v_θ(u) = −v₂(N u)`).
-* `card_selmerGroupA_empty`: `#A(∅, 2) = 2^(2+1) · #Cl[2] = 8`.
-* `card_selmerGroup₂_le_two`: **`#Sel₂(W/ℚ) ≤ 2`.** On `A(∅, 2)` the pair (norm class, sign at the
+* `card_selmerGroupA_empty_curve37Model`: `#A(∅, 2) = 2^(2+1) · #Cl[2] = 8`.
+* `card_selmerGroup₂_curve37Model_le_two`: **`#Sel₂(W/ℚ) ≤ 2`.** On `A(∅, 2)` the pair (norm class, sign at the
   smallest real root `e` of `f`) takes four values: `1`, its value at `−1` (norm `−1`), at
   `t = 2T − 1` (the unit `θ − 1`, of norm 1, negative at `e ≈ −1.107`), and their product. The
   Selmer group lies in the kernel.
@@ -32,7 +35,7 @@ class number 1, unit rank 2, `(2) = (θ)³`).
   `torsion_curve37a1_eq_bot`).
 
 For 11a3 the same route still needs the image at 2 (S51-PROGRESS, CS-R1). Here the norm alone
-removes 2, because `(2) = (θ)³` with `(θ)` principal of residue degree 1.
+removes 2, because `(θ)` is the only prime above 2, principal, of norm 2.
 -/
 
 open Polynomial WeierstrassCurve WeierstrassCurve.Affine NumberField IsDedekindDomain Module
@@ -113,7 +116,7 @@ noncomputable instance : Unique curve37Model.toAffine.f.Factors where
   uniq p := Subtype.ext <| eq_of_monic_of_associated p.monic (monic_f _) <|
     p.irreducible.associated_of_dvd irreducible_f_curve37Model p.dvd
 
-theorem coe_factor (p : curve37Model.toAffine.f.Factors) :
+theorem coe_factor_curve37Model (p : curve37Model.toAffine.f.Factors) :
     (p : ℚ[X]) = X ^ 3 - X + C (1 / 4) := by
   rw [Subsingleton.elim p default]
   exact f_curve37Model
@@ -121,21 +124,21 @@ theorem coe_factor (p : curve37Model.toAffine.f.Factors) :
 instance (p : curve37Model.toAffine.f.Factors) : NumberField (AdjoinRoot (p : ℚ[X])) :=
   .of_module_finite ℚ _
 
-theorem root_factor_eq (p : curve37Model.toAffine.f.Factors) :
+theorem root_factor_curve37Model_eq (p : curve37Model.toAffine.f.Factors) :
     AdjoinRoot.root (p : ℚ[X]) ^ 3 - AdjoinRoot.root (p : ℚ[X]) + 1 / 4 = 0 := by
   have h : aeval (AdjoinRoot.root (p : ℚ[X])) (X ^ 3 - X + C (1 / 4) : ℚ[X]) = 0 := by
-    rw [← coe_factor p]
+    rw [← coe_factor_curve37Model p]
     exact (AdjoinRoot.aeval_eq _).trans AdjoinRoot.mk_self
   simpa using h
 
 /-- **The generator `θ = 2T` of the field factor**, an integer of minimal polynomial
 `X³ − 4X + 2` that generates the field: the hypotheses of TauCeti's `Cubic148`. -/
-theorem exists_generator (p : curve37Model.toAffine.f.Factors) :
+theorem exists_generator_curve37Model (p : curve37Model.toAffine.f.Factors) :
     ∃ θ : 𝓞 (AdjoinRoot (p : ℚ[X])), minpoly ℤ θ = X ^ 3 - 4 * X + 2 ∧
       Algebra.adjoin ℚ {(θ : AdjoinRoot (p : ℚ[X]))} = ⊤ ∧
       (θ : AdjoinRoot (p : ℚ[X])) = 2 * AdjoinRoot.root (p : ℚ[X]) := by
   set r := AdjoinRoot.root (p : ℚ[X])
-  have hr := root_factor_eq p
+  have hr := root_factor_curve37Model_eq p
   have hri : _root_.IsIntegral ℤ (2 * r) := ⟨X ^ 3 - 4 * X + 2, by monicity!, by
     rw [← aeval_def]
     simp only [map_add, map_sub, map_mul, map_pow, aeval_X, map_ofNat]
@@ -194,28 +197,28 @@ instance isIntegralClosure_factor (p : curve37Model.toAffine.f.Factors) :
   exact TauCeti.IsIntegralClosure.tower_bot (A := 𝓞 ℚ)
 
 /-- The factor ring is `𝓞 K`. -/
-noncomputable def factorEquiv (p : curve37Model.toAffine.f.Factors) :
+noncomputable def factorEquivCurve37Model (p : curve37Model.toAffine.f.Factors) :
     curve37Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) p ≃+* 𝓞 (AdjoinRoot (p : ℚ[X])) :=
   (IsIntegralClosure.equiv ℤ (curve37Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) p)
     (AdjoinRoot (p : ℚ[X])) (𝓞 (AdjoinRoot (p : ℚ[X])))).toRingEquiv
 
 theorem algebraMap_factorEquiv (p : curve37Model.toAffine.f.Factors)
     (b : curve37Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) :
-    algebraMap (𝓞 (AdjoinRoot (p : ℚ[X]))) (AdjoinRoot (p : ℚ[X])) (factorEquiv p b) =
+    algebraMap (𝓞 (AdjoinRoot (p : ℚ[X]))) (AdjoinRoot (p : ℚ[X])) (factorEquivCurve37Model p b) =
       algebraMap (curve37Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) (AdjoinRoot (p : ℚ[X])) b :=
   IsIntegralClosure.algebraMap_equiv ℤ _ (AdjoinRoot (p : ℚ[X])) _ b
 
 /-- **The parity at 2, in TauCeti's factor ring.** At a prime `w` above 2 of the integral closure
 of `𝓞 ℚ` in the field factor, a unit whose norm is a square has even valuation. The prime is
 `(θ)`, transported from `𝓞 K` along `IsIntegralClosure.equiv`. -/
-theorem two_dvd_of_mem_primesAbove (p : curve37Model.toAffine.f.Factors)
+theorem two_dvd_of_mem_primesAbove_curve37Model (p : curve37Model.toAffine.f.Factors)
     (w : HeightOneSpectrum (curve37Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) p))
     (hw : w ∈ HeightOneSpectrum.primesAbove (𝓞 ℚ) _ placesAboveTwo)
     (u : (AdjoinRoot (p : ℚ[X]))ˣ) (hu : IsSquare (Algebra.norm ℚ (u : AdjoinRoot (p : ℚ[X])))) :
     (2 : ℤ) ∣ Multiplicative.toAdd (w.valuationOfNeZero u) := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
-  obtain ⟨θ, hmin, hgen, -⟩ := exists_generator p
-  let e := factorEquiv p
+  obtain ⟨θ, hmin, hgen, -⟩ := exists_generator_curve37Model p
+  let e := factorEquivCurve37Model p
   have he := algebraMap_factorEquiv p
   have h2w : (2 : curve37Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) ∈ w.asIdeal := by
     have h : (2 : 𝓞 ℚ) ∈ (HeightOneSpectrum.under (𝓞 ℚ) w).asIdeal := hw
@@ -249,7 +252,7 @@ theorem two_dvd_of_mem_primesAbove (p : curve37Model.toAffine.f.Factors)
 
 /-- The norm condition, componentwise: a unit of `W.A` with square norm class has a component of
 square norm in the (single) field factor. -/
-theorem isSquare_norm_projFactor (u : curve37Model.toAffine.Aˣ)
+theorem isSquare_norm_projFactor_curve37Model (u : curve37Model.toAffine.Aˣ)
     (hN : curve37Model.toAffine.normM (u : curve37Model.toAffine.M) = 1)
     (p : curve37Model.toAffine.f.Factors) :
     IsSquare (Algebra.norm ℚ (AdjoinRoot.projFactor curve37Model.toAffine.f_ne_zero
@@ -267,7 +270,7 @@ theorem isSquare_norm_projFactor (u : curve37Model.toAffine.Aˣ)
 open scoped Classical in
 /-- **Every 2-Selmer class of the model lies in `A(∅, 2)`**: unramified at every prime, including
 the prime `(θ)` above 2. -/
-theorem selmerGroup₂_le_selmerGroupA_empty {ι : Type*} (Loc : ι → Type*)
+theorem selmerGroup₂_curve37Model_le_selmerGroupA_empty {ι : Type*} (Loc : ι → Type*)
     [(i : ι) → Field (Loc i)] [(i : ι) → Algebra ℚ (Loc i)] :
     curve37Model.toAffine.selmerGroup₂ (𝓞 ℚ) Loc ≤
       curve37Model.toAffine.selmerGroupA (𝓞 ℚ) ∅ := by
@@ -284,15 +287,15 @@ theorem selmerGroup₂_le_selmerGroupA_empty {ι : Type*} (Loc : ι → Type*)
   intro w _
   by_cases hw : w ∈ HeightOneSpectrum.primesAbove (𝓞 ℚ)
       (curve37Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) placesAboveTwo
-  · exact two_dvd_of_mem_primesAbove p w hw _ (by simpa using isSquare_norm_projFactor u hN p)
+  · exact two_dvd_of_mem_primesAbove_curve37Model p w hw _ (by simpa using isSquare_norm_projFactor_curve37Model u hN p)
   · exact hSp w hw
 
 /-! ### `#A(∅, 2) = 8` -/
 
 /-- **`#A(∅, 2) = 8`**: the field factor has unit rank 2 and class number 1 (`Cubic148`). -/
-theorem card_selmerGroupA_empty :
+theorem card_selmerGroupA_empty_curve37Model :
     Nat.card (curve37Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) = 8 := by
-  obtain ⟨θ, hmin, hgen, -⟩ := exists_generator (default : curve37Model.toAffine.f.Factors)
+  obtain ⟨θ, hmin, hgen, -⟩ := exists_generator_curve37Model (default : curve37Model.toAffine.f.Factors)
   have hu : finrank ℤ (Additive (curve37Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) default)ˣ) = 2 :=
     (finrank_units_integralClosure ℚ _).trans
       (TauCeti.NumberField.Cubic148.units_rank_eq_two hmin hgen)
@@ -321,7 +324,7 @@ theorem f_baseChange_real : (curve37Model.baseChange ℝ).toAffine.f = X ^ 3 - X
   simp [Affine.f, sub_eq_add_neg]
 
 /-- The smallest real root `e ≈ −1.107` of `x³ − x + 1/4`; it is below `1/2`. -/
-theorem exists_smallest_root : ∃ e : ℝ, (curve37Model.baseChange ℝ).toAffine.f.eval e = 0 ∧
+theorem exists_smallest_root_curve37Model : ∃ e : ℝ, (curve37Model.baseChange ℝ).toAffine.f.eval e = 0 ∧
     (∀ x, (curve37Model.baseChange ℝ).toAffine.f.eval x = 0 → e ≤ x) ∧ e < 1 / 2 := by
   have hP0 := (curve37Model.baseChange ℝ).toAffine.monic_f.ne_zero
   have hP := f_baseChange_real
@@ -351,22 +354,22 @@ theorem root_A_eq : 4 * AdjoinRoot.root curve37Model.toAffine.f ^ 3 -
 
 /-- The unit `t = 2T − 1` of `W.A`, with inverse `4T² + 2T − 3`: in the field factor it is the
 unit `θ − 1` of `𝓞 K`. -/
-noncomputable def unitT : curve37Model.toAffine.Aˣ where
+noncomputable def unitT37 : curve37Model.toAffine.Aˣ where
   val := 2 * AdjoinRoot.root curve37Model.toAffine.f - 1
   inv := 4 * AdjoinRoot.root curve37Model.toAffine.f ^ 2 +
     2 * AdjoinRoot.root curve37Model.toAffine.f - 3
   val_inv := by linear_combination 2 * root_A_eq
   inv_val := by linear_combination 2 * root_A_eq
 
-theorem val_unitT : (unitT : curve37Model.toAffine.A) =
+theorem val_unitT37 : (unitT37 : curve37Model.toAffine.A) =
     2 * AdjoinRoot.root curve37Model.toAffine.f - 1 := rfl
 
 /-- `N(2T − 1) = (−2)³ · f(1/2) = 1`. -/
-theorem norm_unitT : Algebra.norm ℚ (unitT : curve37Model.toAffine.A) = 1 := by
-  have h : (unitT : curve37Model.toAffine.A) = algebraMap ℚ curve37Model.toAffine.A (-2) *
+theorem norm_unitT37 : Algebra.norm ℚ (unitT37 : curve37Model.toAffine.A) = 1 := by
+  have h : (unitT37 : curve37Model.toAffine.A) = algebraMap ℚ curve37Model.toAffine.A (-2) *
       (AdjoinRoot.of curve37Model.toAffine.f (1 / 2) -
         AdjoinRoot.root curve37Model.toAffine.f) := by
-    rw [val_unitT, ← AdjoinRoot.algebraMap_eq, mul_sub, ← map_mul,
+    rw [val_unitT37, ← AdjoinRoot.algebraMap_eq, mul_sub, ← map_mul,
       show (-2 : ℚ) * (1 / 2) = -1 by norm_num]
     simp only [map_neg, map_one, map_ofNat]
     ring
@@ -378,14 +381,14 @@ theorem norm_unitT : Algebra.norm ℚ (unitT : curve37Model.toAffine.A) = 1 := b
   norm_num
 
 /-- `t` is a unit of the ring of integers, so its class is unramified everywhere. -/
-theorem unitT_mem_selmerGroupA :
-    ((unitT : curve37Model.toAffine.Aˣ) : curve37Model.toAffine.M) ∈
+theorem unitT37_mem_selmerGroupA :
+    ((unitT37 : curve37Model.toAffine.Aˣ) : curve37Model.toAffine.M) ∈
       curve37Model.toAffine.selmerGroupA (𝓞 ℚ) ∅ := by
   rw [mem_selmerGroupA_iff]
   intro p
   rw [AdjoinRoot.modPowEquivPiFactors_mk, mem_selmerGroupFactor_unit_iff]
   intro w _
-  obtain ⟨θ, hmin, -, hθ⟩ := exists_generator p
+  obtain ⟨θ, hmin, -, hθ⟩ := exists_generator_curve37Model p
   have hθ' : algebraMap (𝓞 (AdjoinRoot (p : ℚ[X]))) (AdjoinRoot (p : ℚ[X])) θ =
       2 * AdjoinRoot.root (p : ℚ[X]) := hθ
   have heq : θ ^ 3 - 4 * θ + 2 = 0 := by
@@ -398,10 +401,10 @@ theorem unitT_mem_selmerGroupA :
     ⟨θ - 1, θ ^ 2 + θ - 3, by linear_combination heq, by linear_combination heq⟩
   have hb : Units.map (algebraMap (curve37Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) p)
       (AdjoinRoot (p : ℚ[X])) : _ →* AdjoinRoot (p : ℚ[X]))
-      (Units.map ((factorEquiv p).symm : 𝓞 (AdjoinRoot (p : ℚ[X])) →*
+      (Units.map ((factorEquivCurve37Model p).symm : 𝓞 (AdjoinRoot (p : ℚ[X])) →*
         curve37Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) p) uO) =
       Units.map (AdjoinRoot.projFactor curve37Model.toAffine.f_ne_zero
-        curve37Model.toAffine.squarefree_f p).toRingHom.toMonoidHom unitT := by
+        curve37Model.toAffine.squarefree_f p).toRingHom.toMonoidHom unitT37 := by
     ext
     have hroot := AdjoinRoot.projFactor_mk curve37Model.toAffine.f_ne_zero
       curve37Model.toAffine.squarefree_f X p
@@ -411,7 +414,7 @@ theorem unitT_mem_selmerGroupA :
         2 * AdjoinRoot.root (p : ℚ[X]) - 1 := by
       rw [map_sub, map_mul, map_ofNat, map_one, hroot]
     simp only [Units.coe_map, MonoidHom.coe_ofClass]
-    rw [← algebraMap_factorEquiv, RingEquiv.apply_symm_apply, val_unitT]
+    rw [← algebraMap_factorEquiv, RingEquiv.apply_symm_apply, val_unitT37]
     change algebraMap (𝓞 (AdjoinRoot (p : ℚ[X]))) (AdjoinRoot (p : ℚ[X])) (θ - 1) = _
     rw [map_sub, map_one, hθ']
     exact hproj.symm
@@ -419,16 +422,16 @@ theorem unitT_mem_selmerGroupA :
   exact dvd_zero 2
 
 /-- The pair (norm class in `ℚ`, sign class in `ℝ`). -/
-abbrev ClassPair : Type :=
+abbrev ClassPair37 : Type :=
   (ℚˣ ⧸ (powMonoidHom 2 : ℚˣ →* ℚˣ).range) × (ℝˣ ⧸ (powMonoidHom 2 : ℝˣ →* ℝˣ).range)
 
 open scoped Classical in
 /-- **`#Sel₂(W/ℚ) ≤ 2`.** The pair (norm class, sign at `e`) on `A(∅, 2)` kills `Sel₂` and takes
 the four values `1`, `φ(−1)`, `φ(t)`, `φ(−1)φ(t)`. -/
-theorem card_selmerGroup₂_le_two :
+theorem card_selmerGroup₂_curve37Model_le_two :
     Nat.card (curve37Model.toAffine.selmerGroup₂ (𝓞 ℚ) (fun _ : Unit ↦ ℝ)) ≤ 2 := by
-  obtain ⟨e, he, hmin, he2⟩ := exists_smallest_root
-  have hA := card_selmerGroupA_empty
+  obtain ⟨e, he, hmin, he2⟩ := exists_smallest_root_curve37Model
+  have hA := card_selmerGroupA_empty_curve37Model
   have : Finite (curve37Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) :=
     Nat.finite_of_card_ne_zero (by rw [hA]; norm_num)
   let φ := (curve37Model.toAffine.normM.prod
@@ -438,7 +441,7 @@ theorem card_selmerGroup₂_le_two :
   -- the Selmer group lies in the kernel
   have hker : Nat.card (curve37Model.toAffine.selmerGroup₂ (𝓞 ℚ) fun _ : Unit ↦ ℝ) ≤
       Nat.card φ.ker := by
-    refine Nat.card_le_card_of_injective (fun m ↦ ⟨⟨m, selmerGroup₂_le_selmerGroupA_empty _ m.2⟩,
+    refine Nat.card_le_card_of_injective (fun m ↦ ⟨⟨m, selmerGroup₂_curve37Model_le_selmerGroupA_empty _ m.2⟩,
       by
         have hm := (curve37Model.toAffine.mem_selmerGroup₂_iff (𝓞 ℚ) _).mp m.2
         have hR := (mem_localCondition_real_iff curve37Model.toAffine he hmin _).mp (hm.2.2 ())
@@ -449,7 +452,7 @@ theorem card_selmerGroup₂_le_two :
   -- the two values
   let n : curve37Model.toAffine.selmerGroupA (𝓞 ℚ) ∅ :=
     ⟨_, curve37Model.toAffine.neg_one_mem_selmerGroupA (𝓞 ℚ) ∅⟩
-  let t : curve37Model.toAffine.selmerGroupA (𝓞 ℚ) ∅ := ⟨_, unitT_mem_selmerGroupA⟩
+  let t : curve37Model.toAffine.selmerGroupA (𝓞 ℚ) ∅ := ⟨_, unitT37_mem_selmerGroupA⟩
   have hn1 : (φ n).1 ≠ 1 := by
     change curve37Model.toAffine.normM (QuotientGroup.mk (-1 : curve37Model.toAffine.Aˣ)) ≠ 1
     rw [normM_neg_one, Ne, TauCeti.powMonoidHom_range_mk_eq_one_iff_exists_pow]
@@ -457,26 +460,26 @@ theorem card_selmerGroup₂_le_two :
     have hz' : z ^ 2 = -1 := by simpa using hz
     nlinarith [sq_nonneg z]
   have ht1 : (φ t).1 = 1 := by
-    change curve37Model.toAffine.normM (unitT : curve37Model.toAffine.M) = 1
+    change curve37Model.toAffine.normM (unitT37 : curve37Model.toAffine.M) = 1
     rw [normM_mk, TauCeti.powMonoidHom_range_mk_eq_one_iff_exists_pow]
-    exact ⟨1, by simp [norm_unitT]⟩
+    exact ⟨1, by simp [norm_unitT37]⟩
   have ht2 : (φ t).2 ≠ 1 := by
     change (curve37Model.baseChange ℝ).toAffine.evalM he
-      (curve37Model.toAffine.localRes ℝ (unitT : curve37Model.toAffine.M)) ≠ 1
+      (curve37Model.toAffine.localRes ℝ (unitT37 : curve37Model.toAffine.M)) ≠ 1
     have hroot : curve37Model.toAffine.mapA ℝ (AdjoinRoot.root curve37Model.toAffine.f) =
         AdjoinRoot.root (curve37Model.baseChange ℝ).toAffine.f := by
       rw [← AdjoinRoot.mk_X, mapA_mk, Polynomial.map_X, AdjoinRoot.mk_X]
     rw [localRes_mk, Ne, evalM_mk_eq_one_iff_real]
-    simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass, val_unitT, map_sub,
+    simp only [Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass, val_unitT37, map_sub,
       map_mul, map_ofNat, map_one, hroot, evalA_root]
     linarith
   -- four distinct values in the range
   have hrange : 4 ≤ Nat.card
-      (MonoidHom.range (G := curve37Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) (N := ClassPair) φ) := by
+      (MonoidHom.range (G := curve37Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) (N := ClassPair37) φ) := by
     have hfin : Finite
-        (MonoidHom.range (G := curve37Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) (N := ClassPair) φ) :=
+        (MonoidHom.range (G := curve37Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) (N := ClassPair37) φ) :=
       Finite.of_surjective _ (MonoidHom.rangeRestrict_surjective
-        (G := curve37Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) (N := ClassPair) φ)
+        (G := curve37Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) (N := ClassPair37) φ)
     have h₁ : (1 : _ × _) ≠ φ n := fun h ↦ hn1 (by rw [← h]; rfl)
     have h₂ : (1 : _ × _) ≠ φ t := fun h ↦ ht2 (by rw [← h]; rfl)
     have h₃ : (1 : _ × _) ≠ φ n * φ t := fun h ↦ hn1 (by
@@ -498,9 +501,9 @@ theorem card_selmerGroup₂_le_two :
     have hs : s.card = 4 := by
       rw [Finset.card_insert_of_notMem (by simp [h₁, h₂, h₃]),
         Finset.card_insert_of_notMem (by simp [h₄, h₅]), Finset.card_pair h₆]
-    have hsub : (s : Set ClassPair) ⊆
-        (MonoidHom.range (G := curve37Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) (N := ClassPair) φ :
-          Set ClassPair) := by
+    have hsub : (s : Set ClassPair37) ⊆
+        (MonoidHom.range (G := curve37Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) (N := ClassPair37) φ :
+          Set ClassPair37) := by
       intro x hx
       simp only [s, Finset.coe_insert, Finset.coe_singleton, Set.mem_insert_iff,
         Set.mem_singleton_iff] at hx
@@ -513,7 +516,7 @@ theorem card_selmerGroup₂_le_two :
     rw [Set.ncard_coe_finset, hs] at h
     rwa [← Nat.card_coe_set_eq] at h
   have hmul := Subgroup.card_ker_mul_card_range
-    (G := curve37Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) (G' := ClassPair) φ
+    (G := curve37Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) (G' := ClassPair37) φ
   rw [hA] at hmul
   nlinarith
 
@@ -545,7 +548,7 @@ private theorem finrank_point_curve37Model_le_one [inst : DecidableEq ℚ] :
   obtain rfl : inst = fun a b ↦ Classical.propDecidable (a = b) := Subsingleton.elim _ _
   have h := curve37Model.toAffine.pow_rank_le_card_selmerGroup₂ (fun _ : Unit ↦ ℝ)
   rw [@card_ker_nsmul_two_curve37Model fun a b ↦ Classical.propDecidable (a = b), mul_one] at h
-  have h2 := h.trans card_selmerGroup₂_le_two
+  have h2 := h.trans card_selmerGroup₂_curve37Model_le_two
   by_contra hr
   rw [not_le] at hr
   have h4 := Nat.pow_le_pow_right two_pos (hr : 2 ≤ _)
@@ -564,11 +567,11 @@ theorem finrank_point_curve37Model [inst : DecidableEq ℚ] :
   exact pointEquiv37.toIntLinearEquiv.finrank_eq.trans finrank_point_curve37a1
 
 open scoped Classical in
-/-- **`#Sel₂ = 2`**: `2^rank · #E[2] = 2 ≤ #Sel₂ ≤ 2`, so `Sel₂ = E(ℚ)/2E(ℚ)` and Ш[2] is
-trivial. -/
-theorem card_selmerGroup₂_eq_two :
+/-- **`#Sel₂ = 2`**: `2^rank · #E[2] = 2 ≤ #Sel₂ ≤ 2`, so the image of `E(ℚ)/2E(ℚ)` fills `Sel₂`
+(equal finite cardinalities). `Ш[2] = 0` is `sha_torsionBy_two_curve37Model` (`ShaTwo.lean`). -/
+theorem card_selmerGroup₂_curve37Model_eq_two :
     Nat.card (curve37Model.toAffine.selmerGroup₂ (𝓞 ℚ) (fun _ : Unit ↦ ℝ)) = 2 := by
-  refine le_antisymm card_selmerGroup₂_le_two ?_
+  refine le_antisymm card_selmerGroup₂_curve37Model_le_two ?_
   have h := curve37Model.toAffine.pow_rank_le_card_selmerGroup₂ (fun _ : Unit ↦ ℝ)
   rw [@card_ker_nsmul_two_curve37Model fun a b ↦ Classical.propDecidable (a = b), mul_one,
     @finrank_point_curve37Model fun a b ↦ Classical.propDecidable (a = b)] at h

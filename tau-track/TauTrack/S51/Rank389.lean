@@ -6,7 +6,8 @@ import Mathlib.Tactic
 /-!
 # The curve 389a1 has rank at least 2, and no torsion
 
-`E : y² + y = x³ + x² − 2x` over `ℚ`, of discriminant 389 (Cremona's 389a1, the curve of rank 2 of least conductor).
+`E : y² + y = x³ + x² − 2x` over `ℚ`, of discriminant 389 (Cremona's 389a1, the curve of rank 2 of least
+conductor in Cremona's tables and the LMFDB).
 
 * `torsion_curve389a1_eq_bot`: **`E(ℚ)` is torsion-free.** `#E(𝔽₂) = 5` and `#E(𝔽₇) = 13`, counted by the kernel;
   `2·5` and `7·13` are coprime.
@@ -19,7 +20,7 @@ import Mathlib.Tactic
 * `two_le_finrank_point_curve389a1`: **`2 ≤ rank E(ℚ)`**, with TauCeti's Mordell–Weil theorem for the finite
   generation.
 
-The upper bound (rank exactly 2) is not proved here.
+The upper bound is in `Rank389Exact.lean`: `finrank_point_curve389a1` (rank exactly 2).
 
 S51 stage 8(a) (`docs/S51-PROGRESS.md`). The certificates were found by `scripts/numerics/rank_lower_certificates.py`.
 -/

@@ -15,15 +15,15 @@ rank of the algebraic classes (Tate). Classical BSD is the centre at `k = 1`, `X
 general, so the centre clause is stated against an abelian group `CH`; in codimension 1 on an elliptic curve the group
 exists in Lean, as the ideal class group of the affine coordinate ring.
 
-* `CentreClause F s₀ CH`: `ord_{s₀} F = rank CH`, invariant under isomorphism of `CH` (`CentreClause.congr`).
+* `CentreClause F s₀ CH`: `CH` is finitely generated and `ord_{s₀} F = rank CH`, invariant under isomorphism of `CH` (`CentreClause.congr`).
 * `centreClause_classGroup_iff`, `BirchSwinnertonDyer.centreClause_classGroup`: **BSD's rank clause is the centre
   clause in codimension 1 with `CH¹ = Cl(ℚ[E])`**, through TauCeti's `E(ℚ) ≃+ Cl(ℚ[E])` (`Point.toClassEquiv`, the
   Riemann–Roch argument of genus one). The identification `Cl(ℚ[E]) = CH¹(E ∖ O) = CH¹(E)_hom` is `[source, S]`.
 * `centreClause_witness`, `not_centreClause_witness`: the clause can hold and can fail.
 * `exists_not_isTorsion_of_centreClause`: an odd order forces an element of infinite order in `CH`.
-* `exists_not_isTorsion_of_rootNumber_eq_neg_one`: **at every level and weight, root number `−1` makes the conjecture
-  predict a cycle of infinite order** (for weight `k ≥ 4`, in the `f`-part of `CH^{k/2}` of a Kuga–Sato variety; for
-  `k = 2`, a point of infinite order). `exists_not_isTorsion_of_coeff_prime`: the same read off `a_p` at prime level.
+* `exists_not_isTorsion_of_rootNumber_eq_neg_one`: **at every level and weight, with trivial nebentypus, root number
+  `−1` makes the conjecture predict a cycle of infinite order** (for weight `k ≥ 4`, in the `f`-part of `CH^{k/2}` of a
+  Kuga–Sato variety; for `k = 2`, a point of infinite order). `exists_not_isTorsion_of_coeff_prime`: the same read off `a_p` at prime level.
 * `tripleProduct_local`: **the Euler factor of `f ⊗ f ⊗ f` at a good prime is `Sym³` times the square of the factor of
   `f` at `s − 1`**, the identity behind the Gross–Kudla–Schoen statements of construction sheet CS-R2.
 * `lambdaFourLocal_three`, `lambdaFourLocal_four`: **the Euler factor of `H⁴(Eⁿ)` at a good prime, `n = 3, 4`**: the
@@ -44,23 +44,26 @@ open HeckeRing.GL2 UpperHalfPlane Filter Topology
 /-! ### The centre clause -/
 
 /-- **The centre clause of the Beilinson–Bloch–Kato conjecture** for one analytic function `F` (a continuation of
-`L(M, s)`) at the centre `s₀`, against an abelian group `CH` standing for `CH^k(X)_hom`: the order of vanishing of `F`
-at `s₀` is the rank of `CH`. -/
+`L(M, s)`) at the centre `s₀`, against an abelian group `CH` standing for `CH^k(X)_hom`: `CH` is finitely generated,
+and the order of vanishing of `F` at `s₀` is its rank. (Without the first clause, `Module.finrank` would read an
+infinite rank as 0.) -/
 def CentreClause (F : ℂ → ℂ) (s₀ : ℂ) (CH : Type*) [AddCommGroup CH] : Prop :=
-  analyticOrderAt F s₀ = (Module.finrank ℤ CH : ℕ∞)
+  Module.Finite ℤ CH ∧ analyticOrderAt F s₀ = (Module.finrank ℤ CH : ℕ∞)
 
 /-- The clause sees `CH` only up to isomorphism. -/
 theorem CentreClause.congr {F : ℂ → ℂ} {s₀ : ℂ} {CH CH' : Type*} [AddCommGroup CH] [AddCommGroup CH']
     (e : CH ≃+ CH') : CentreClause F s₀ CH ↔ CentreClause F s₀ CH' := by
   unfold CentreClause
   rw [e.toIntLinearEquiv.finrank_eq]
+  exact and_congr_left' ⟨fun _ => Module.Finite.equiv e.toIntLinearEquiv,
+    fun _ => Module.Finite.equiv e.toIntLinearEquiv.symm⟩
 
 /-- **An odd order forces a cycle of infinite order.** -/
 theorem exists_not_isTorsion_of_centreClause {F : ℂ → ℂ} {s₀ : ℂ} {CH : Type*} [AddCommGroup CH]
     (h : CentreClause F s₀ CH) (hodd : Odd (analyticOrderNatAt F s₀)) :
     ∃ c : CH, ∀ n : ℤ, n ≠ 0 → n • c ≠ 0 := by
   have hr : analyticOrderNatAt F s₀ = Module.finrank ℤ CH := by
-    rw [analyticOrderNatAt, h, ENat.toNat_coe]
+    rw [analyticOrderNatAt, h.2, ENat.toNat_coe]
   obtain ⟨f, hf⟩ := exists_linearIndependent_of_le_finrank (R := ℤ) (M := CH) (n := 1) (hr ▸ hodd.pos)
   refine ⟨f 0, fun n hn hc => hn ?_⟩
   exact linearIndependent_iff'.1 hf Finset.univ (fun _ => n) (by simpa using hc) 0 (Finset.mem_univ _)
@@ -68,13 +71,13 @@ theorem exists_not_isTorsion_of_centreClause {F : ℂ → ℂ} {s₀ : ℂ} {CH 
 /-- **Witnesses**: the clause can hold (a simple zero against `ℤ`) and can fail (a simple zero against `0`), so
 as a hypothesis it is neither vacuous nor automatic. -/
 theorem centreClause_witness (s₀ : ℂ) : CentreClause (fun s => s - s₀) s₀ ℤ := by
-  unfold CentreClause
+  refine ⟨inferInstance, ?_⟩
   rw [analyticOrderAt_id_sub_const_self, Module.finrank_self, Nat.cast_one]
 
 theorem not_centreClause_witness (s₀ : ℂ) : ¬ CentreClause (fun s => s - s₀) s₀ PUnit := by
-  unfold CentreClause
-  rw [analyticOrderAt_id_sub_const_self, Module.finrank_zero_of_subsingleton]
-  decide
+  rintro ⟨-, h⟩
+  rw [analyticOrderAt_id_sub_const_self, Module.finrank_zero_of_subsingleton] at h
+  exact absurd h (by decide)
 
 /-! ### Codimension 1: BSD -/
 
@@ -83,12 +86,14 @@ section BSD
 variable (E : WeierstrassCurve ℚ) [E.IsElliptic]
 
 /-- **BSD's rank clause is the centre clause in codimension 1, with `CH¹` the ideal class group of the affine
-coordinate ring `ℚ[E]`.** -/
+coordinate ring `ℚ[E]`.** The finiteness half of the clause is TauCeti's Mordell–Weil theorem
+(`moduleFinite_point_of_numberField`). -/
 theorem centreClause_classGroup_iff (F : ℂ → ℂ) :
     analyticOrderAt F 1 = Module.finrank ℤ E.toAffine.Point ↔
       CentreClause F 1 (Additive (ClassGroup E.toAffine.CoordinateRing)) := by
   classical
-  exact CentreClause.congr WeierstrassCurve.Affine.Point.toClassEquiv
+  exact (and_iff_right (inferInstance : Module.Finite ℤ E.toAffine.Point)).symm.trans
+    (CentreClause.congr WeierstrassCurve.Affine.Point.toClassEquiv)
 
 /-- Under TauCeti's statement of BSD, every continuation of `L(E, s)` satisfies the centre clause with
 `CH¹ = Cl(ℚ[E])`. -/
@@ -101,9 +106,10 @@ end BSD
 
 /-! ### Every weight: the sign predicts a cycle -/
 
-/-- **Root number `−1` ⇒ the conjecture predicts a cycle of infinite order**, at every level `N` and weight `k`. If
-the centre clause holds for `L(f, s)` at `k/2` against `CH` (for `k ≥ 4`, the `f`-part of `CH^{k/2}(W_{k−2})_hom` of
-the Kuga–Sato variety; for `k = 2`, the points of the attached abelian variety), then `CH` has an element of infinite
+/-- **Root number `−1` ⇒ the conjecture predicts a cycle of infinite order**, at every level `N` and weight `k`, with
+trivial nebentypus. If the centre clause holds for `L(f, s)` at `k/2` against `CH` (for `k ≥ 4`, the `f`-part of
+`CH^{k/2}(W_{k−2})_hom` of the Kuga–Sato variety; for `k = 2`, `E(ℚ)` when `f` has rational coefficients, and in
+general the `f`-part of `A_f(ℚ)`, whose rank is `[K_f : ℚ]` times the order), then `CH` has an element of infinite
 order. -/
 theorem exists_not_isTorsion_of_rootNumber_eq_neg_one {N : ℕ} [NeZero N] {k : ℤ} (hk : 0 < k) (f : Newform N k)
     (hχ : f.χ = 1) (hε : Complex.I ^ k * f.frickeSign hχ = -1) {CH : Type*} [AddCommGroup CH]

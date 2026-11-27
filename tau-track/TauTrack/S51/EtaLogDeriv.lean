@@ -41,7 +41,7 @@ The constant term of `correctedE2 N` is `1 − N` (TauCeti's `qExpansion_coeff_c
 `u = (η(z)/η(11z))¹²` is S48's `etaQuot11` (`etaQuot11_eq`), the function on `X₀(11)` with divisor
 `5(0) − 5(∞)`. `logDeriv u = πi·correctedE2 11` (`logDeriv_etaQuot11`), so `θ log u = E/2` with
 `E = −10 − 24·Σ σ*(n)qⁿ`: the constant term `−5` is the order of `u` at `∞`, found in S48 from the product
-(`tendsto_etaQuot11_mul_qParam`), and the higher coefficients are `−12·σ*(n)`, to which the newform is congruent
+(`tendsto_etaQuot11_mul_qParam`), and the higher coefficients are `−12·σ*(n)`; the newform satisfies `a(n) ≡ σ*(n)`
 modulo the same 5 (S35's `newform11_modEq_sigmaStar`). `eta_arrow_eleven` puts the four statements side by side.
 
 S51 stage 1 (`docs/S51-PROGRESS.md`).

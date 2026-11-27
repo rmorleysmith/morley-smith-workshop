@@ -23,8 +23,12 @@ import Mathlib.Tactic
   `rank E(ℚ) = 1`** (stage 9(c)). This is the inequality `rank ≤ ord` of BSD for 37a1; the reverse (`ord ≤ 1`) is
   Gross–Zagier and Kolyvagin and is not proved here.
 
-Neither input contains the conclusion: the first is a statement about coefficients, the second about one local
-factor; the parity comes from the functional equation of the newform. S51 stage 11, `docs/S51-PROGRESS.md`.
+The first input is a statement about coefficients. The second is a local computation (non-split multiplicative
+reduction at 37), checked by script and not formalised: no library yet evaluates a coefficient of Mathlib's
+`LFunction` (the route: TauCeti's `localPolynomial_eq_of_not_hasGoodReduction` and
+`HasMultiplicativeReduction.frobeniusTrace_reduction_eq_neg_one` over `ℚ₃₇`, and the coefficient of an Euler product
+at a prime). Under `coeff` the second input is equivalent to root number `−1`, so it carries the parity; what Lean
+adds is the chain from `a₃₇` through the Atkin–Lehner and Fricke signs to the functional equation. S51 stage 11, `docs/S51-PROGRESS.md`.
 -/
 
 namespace TauTrack.S51
@@ -48,8 +52,8 @@ theorem odd_analyticRank_of_coeff_prime_eq_neg_one {p : ℕ} [NeZero p] (hp : p.
   exact (neg_one_pow_eq_neg_one_iff_odd (by norm_num : (-1 : ℂ) ≠ 1)).1 hr
 
 /-- **Parity read off `a_p`, every weight** (prime level `p`, trivial nebentypus, `k > 0`):
-`a_p(f) · (−1)^r = −i^k · (√p)^{k−2}`, i.e. the root number `i^k ε_p` is `−a_p / p^{(k−2)/2}`. At `k = 2` this is
-`(−1)^r = −a_p`. -/
+`a_p(f) · (−1)^r = −i^k · (√p)^{k−2}`, i.e. `ε_p = −a_p / p^{(k−2)/2}` and the root number `i^k ε_p` is
+`−i^k a_p / p^{(k−2)/2}`. At `k = 2` this is `(−1)^r = a_p`. -/
 theorem coeff_prime_mul_neg_one_pow_analyticRank {p : ℕ} [NeZero p] (hp : p.Prime) {k : ℤ} (hk : 0 < k)
     (f : Newform p k) (hχ : f.χ = 1) :
     (qExpansion 1 f.toCuspForm).coeff p * (-1 : ℂ) ^ f.analyticRank hk =

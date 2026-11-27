@@ -13,13 +13,15 @@ import Mathlib.Tactic
 /-!
 # The curve 389a1 has rank exactly 2, and `E(ℚ) ≅ ℤ²`
 
-`E : y² + y = x³ + x² − 2x` (Cremona's 389a1, the curve of rank 2 of least conductor). Completing the
+`E : y² + y = x³ + x² − 2x` (Cremona's 389a1, the curve of rank 2 of least conductor in Cremona's
+tables and the LMFDB). Completing the
 square, `y ↦ y + 1/2`, gives the model `W : y² = f(x) = x³ + x² − 2x + 1/4`, and `θ = 2x` satisfies
 `θ³ + 2θ² − 8θ + 2 = 0`, so the étale algebra `ℚ[X]⧸(f)` of the 2-descent is the cubic field `K`
-of discriminant 1556 (`Cubic1556`: class number 1, unit rank 2, `(2) = (θ)³`).
+of polynomial discriminant 1556 (equal to `d_K`, since the cubic is Eisenstein at 2 and 389 is prime;
+not formalised). `Cubic1556`: class number 1, unit rank 2, and `(θ)` the only prime above 2, of norm 2.
 
 * `selmerGroup₂_curve389Model_le_selmerGroupA_empty`: **every Selmer class is unramified, at 2
-  too.** Away from 2 the coefficients of `W` are integral and `disc f = 389/16` is squarefree, so
+  too.** Away from 2 the coefficients of `W` are integral and `disc f = 389/16` has valuation at most 1 at every odd prime, so
   TauCeti's `selmerGroup₂_le_selmerGroupA` (which allows the `a₂` term) puts `Sel₂` in `A({2}, 2)`.
   At the one prime `(θ)` above 2, the norm condition makes the valuation even (`ParityAtTwo`).
 * `card_selmerGroupA_empty_curve389Model`: `#A(∅, 2) = 2^(2+1) · #Cl[2] = 8`.
@@ -28,7 +30,7 @@ of discriminant 1556 (`Cubic1556`: class number 1, unit rank 2, `(2) = (θ)³`).
   available: every unit of norm 1 already has the signs that `E(ℝ)` allows
   (`descent_389_5077.py`, block G).
 * `finrank_point_curve389a1`: **`rank E(ℚ) = 2`**, with stage 8's `two_le_finrank_point_curve389a1`.
-* `card_selmerGroup₂_curve389Model_eq_four`: `#Sel₂ = 4`, so `Sel₂ = E(ℚ)/2E(ℚ)`.
+* `card_selmerGroup₂_curve389Model_eq_four`: `#Sel₂ = 4`, so the image of `E(ℚ)/2E(ℚ)` fills `Sel₂`.
 * `nonempty_addEquiv_point_curve389a1`: **`E(ℚ) ≅ ℤ²`** (torsion-free by
   `torsion_curve389a1_eq_bot`).
 
@@ -416,7 +418,8 @@ theorem finrank_point_curve389Model [inst : DecidableEq ℚ] :
   exact pointEquiv389.toIntLinearEquiv.finrank_eq.trans finrank_point_curve389a1
 
 open scoped Classical in
-/-- **`#Sel₂ = 4`**: `2^rank · #E[2] = 4 ≤ #Sel₂ ≤ 4`, so `Sel₂ = E(ℚ)/2E(ℚ)`. -/
+/-- **`#Sel₂ = 4`**: `2^rank · #E[2] = 4 ≤ #Sel₂ ≤ 4`, so the image of `E(ℚ)/2E(ℚ)` fills `Sel₂` (equal
+finite cardinalities). -/
 theorem card_selmerGroup₂_curve389Model_eq_four {ι : Type*} (Loc : ι → Type*)
     [(i : ι) → Field (Loc i)] [(i : ι) → Algebra ℚ (Loc i)] :
     Nat.card (curve389Model.toAffine.selmerGroup₂ (𝓞 ℚ) Loc) = 4 := by

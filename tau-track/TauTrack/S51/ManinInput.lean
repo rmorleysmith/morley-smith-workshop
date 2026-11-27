@@ -10,8 +10,9 @@ import Mathlib.Tactic
 S48's `BSDInputs11.maninConstant` was the equation `Ω = 5·L(f, 1)`. With the torsion order 5 and the Tamagawa
 product 5 proved, that equation is the leading-coefficient clause of the Birch–Swinnerton-Dyer statement for 11a1:
 the input contained its conclusion (S51 stage 0(c), finding F2). Manin's statement is about periods, not about
-`L`-values: the Néron differential of `E` pulls back to `±2πi·f(z)dz` on `X₀(11)`, so the period lattice of `E` is
-`2πi·Λ_f`, where `Λ_f` is the lattice of the integrals of `f(z)dz` over closed paths (`periodLattice11`, S36).
+`L`-values: the Néron differential of `E` pulls back to `±c·2πi·f(z)dz` on `X₀(11)`, with Manin constant `c = 1` for
+11a1 (`[memory]`: here `X₀(11)` is the curve itself; Cremona's tables, and Agashe–Ribet–Stein for small conductor), so
+the period lattice of `E` is `2πi·Λ_f`, where `Λ_f` is the lattice of the integrals of `f(z)dz` over closed paths (`periodLattice11`, S36).
 
 This file states the input in that form and proves the rest.
 
@@ -32,10 +33,18 @@ This file states the input in that form and proves the rest.
 the real period of the curve and a period of the modular form. It mentions no `L`-value, no torsion and no Tamagawa
 number; the factor 5 and the value `L(f, 1)` are theorems here. It is weaker than the equality of the two lattices
 (TauCeti has the real period of a Weierstrass curve, not its period lattice), and it is what the equality gives for
-a curve with one real component.
+a curve with one real component: `IsRealPeriod` is the least positive real point of the lattice, which is the real
+period `Ω = ω₁` only when `Δ < 0` (for `Δ > 0` the real period is `2ω₁`, `[memory]`); 11a1 has `Δ = −11⁵`.
+
+**The new input is equivalent to the old one**: by `isRealPeriod_omegaLattice11_iff` and `Lf_one_eq`, it says
+`Ω = 10πκ = 5·L(f, 1)`, S48's `maninConstant`. With the other inputs and the proved torsion and Tamagawa values it is
+still equivalent to the leading-coefficient clause. The gain is that the 5 is now a theorem, from
+`Λ_f ∩ iℝ = ℤ·5I₀` (S36), and the input is stated in Manin's terms (periods), not in terms of `L(f, 1)`.
 
 The `rank` input is the order-of-vanishing clause of the conclusion on the arithmetic side (finding F3): it is a
 statement about `E(ℚ)`, checked by an exact 2-descent (`scripts/numerics/descent_11a.py`), and stays an input.
+The Lean descent of 37a1 does not carry over: for 11a1 the real place cuts nothing and one class survives to the
+image of `E(ℚ₂)`, which no library computes (construction sheet CS-R1).
 
 S51 stage 4(b) (`docs/S51-PROGRESS.md`).
 -/

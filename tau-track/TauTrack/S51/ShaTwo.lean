@@ -209,7 +209,7 @@ theorem sha_torsionBy_two_curve37Model : AddSubgroup.torsionBy curve37Model.sha 
   refine (ShaTwo.card_selmerGroup₂_le_of_tower _ (isUnit_iff_ne_zero.2 (by norm_num))
     (G := fun _ : Unit ↦ ℝ) (fun _ ↦ Rat.infinitePlace)).trans ?_
   rw [finrank_point_curve37Model, card_ker_nsmul_two_curve37Model]
-  exact card_selmerGroup₂_le_two
+  exact card_selmerGroup₂_curve37Model_le_two
 
 /-- **`Ш(389a1)[2] = 0`**, for the short model `y² = x³ + x² − 2x + 1/4` of 389a1: the explicit
 count `#Sel₂ = 4 = 2² · 1` leaves no room for `Ш[2]`. -/
