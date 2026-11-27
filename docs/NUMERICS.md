@@ -1148,3 +1148,21 @@ forms, a form with `N ∣ A`, `B ≡ β (mod 2N)` in each, automorph in `Γ₀(N
 class sums `= −10·(S48's P_D/Ω)` at the 13 discriminants of S48 8(c), non-zero throughout. 37a1 (29 discriminants),
 389a1 (31): every class sum is 0; at `h = 2`, norm `−1` (40, 65, 85, 104 at 37; 65, 85 at 389) the periods are
 `±2`, `±4`.
+
+## S51 stage 14: eta quotients at prime level, and the `M₂₄` eta products (27 Nov 2026, `scripts/numerics/eta_span.py`)
+
+Standard library; exact (integers, fractions) except part F (double precision, margins stated); 2.4 seconds;
+asserting. Record: `docs/S51-PROGRESS.md`, stage 14.
+- A: `dim M_k`, `dim S_k(Γ₀(p))` by the genus formula; `S₂` at 11, 23, 37, 389, 5077 = `1, 2, 2, 32, 422`.
+- B: level-`p` eta quotients with trivial character exist in weight `k ≤ 48`: every even `k` at 11, 23; `12 ∣ k` at
+  37, 5077; `4 ∣ k` at 389 (Rouse–Webb, Lemma 12).
+- C: in each weight they form one chain `f₀u^{j r_p}`, orders at `∞` spaced by `n_p`, at most
+  `⌊(p + 1)k/(12n_p)⌋ + 1` of them (primes `< 1000` and 5077, `k ≤ 48`).
+- D: weight 2: `η(z)²η(11z)²` spans `S₂(Γ₀(11))`; `η(z)²η(23z)²` is 1 of 2 at 23; none at 37, 389, 5077; no
+  `M₂(Γ₀(p))` spanned (`p < 1000`); `n_p = 1` ⇔ `p − 1 ∣ 12` ⇔ genus 0; `M_k` spanned exactly at `p = 2, 3, 5, 7, 13`
+  (every weight where eta quotients exist), `S_k ≠ 0` spanned exactly there and at `(11, 2)`.
+- E: the 21 `M₂₄` cycle shapes: cusp forms on `Γ₀(N)`, `N` = least × largest cycle, balanced, Hecke-multiplicative
+  to `n ≤ 400`.
+- F: the six of weight 2 = newforms of 11a1, 14a1, 15a1, 20a1, 24a1, 36a1 (point counts, `p < 400`); root number
+  `+1` (`F(1/t) = t²F(t)`, `10⁻¹⁰`); `L(f, 1) = 0.2538…0.7011` (margin `> 0.1`); `[1·23] = (θ_{[1,1,6]} − θ_{[2,1,3]})/2`
+  to `n ≤ 400`.

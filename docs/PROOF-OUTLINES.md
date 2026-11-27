@@ -4969,3 +4969,18 @@ for 5.
    lies in `Sp(M)` acting diagonally, which is `lefAct` in the coordinates `M* ⊕ M`. The Weil classes are `Re Ω` and
    `Im Ω`, and `Ω` is scaled by the `K`-determinant, which is 1. So they are invariants of the Lefschetz group, and by
    Milne (1999) they are products of divisor classes.
+
+### S51 stage 14. Eta quotients of prime level form one chain spaced by the cuspidal index (`scripts/numerics/eta_span.py`, 27 Nov 2026)
+
+`[hand]`, asserted by enumeration (primes `< 1000` and 5077, weights `≤ 48`).
+1. **Ratios.** If `η^aη_p^b` and `η^{a′}η_p^{b′}` have weight `k` and trivial character on `Γ₀(p)`, then
+   `c = a − a′ = b′ − b`, and their ratio is `u^c`, `u = η(z)/η(pz)`.
+2. **The step.** The congruences `a + pb ≡ 0 ≡ pa + b (mod 24)` give `c(p − 1) ≡ 0 (mod 24)`, and evenness of `b`
+   gives `2 ∣ c`. So `c` is a multiple of `lcm(2, 24/gcd(24, p − 1)) = 24/gcd(12, p − 1) = r_p`.
+3. **Orders.** `ord_∞ u^{r_p} = r_p(1 − p)/24 = −n_p`, with `n_p = (p − 1)/gcd(12, p − 1)`, the numerator of
+   `(p − 1)/12`. The two orders of a weight-`k` eta quotient add up to `(p + 1)k/12`. So holomorphic ones have
+   `ord_∞ ∈ [0, (p + 1)k/12]` in a single class modulo `n_p`: at most `⌊(p + 1)k/(12n_p)⌋ + 1` of them, linearly
+   independent because their leading exponents differ.
+4. **Spanning.** `dim S_k(Γ₀(p)) = (k − 1)(g − 1) + ⌊k/4⌋ε₂ + ⌊k/3⌋ε₃ + (k/2 − 1)·2` for `k ≥ 4`, which grows like
+   `(p + 1)(k − 1)/12`. Comparing with step 3: for `n_p ≥ 2` spanning fails once `p` or `k` is moderate. The
+   enumeration finds the exceptions (D): the genus-0 primes (`n_p = 1`) and `(11, 2)`.

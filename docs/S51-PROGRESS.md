@@ -63,7 +63,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 12(E) | R5 `[script]` (`kolyvagin_389a.py`). **Kolyvagin's derived class `κ₅` of 389a1 is non-zero** (`K = ℚ(√−7)`, `ℓ = 5`, `p = 3`): the six Heegner points of conductor 5 at 60 digits, `y_K = 0` and `Tr y₅ = a₅y_K = 0`; complex conjugation `y_i ↦ −y_{2−i}`; `x(y₅)` a root of a sextic over `ℚ` with denominators `5^a7^b`; `E(K₅)` torsion-free; the derived point `P₅ = Σ iσ^i y₅` is not in `3E(K₅)`, by reduction at `q = 659` for all 24 labellings the Galois structure allows. Kolyvagin's conjecture at `p = 3` for 389a1, recomputed (Jetchev–Lauter–Stein 2009). `P₅ ≡ ±(1, 0)` modulo 3 at every tested prime, the other classes of `E(ℚ)/3` excluded; so `κ₅ = ±δ(1, 0)` if `Ш[3] = 0` | done 27 Nov 2026 | see git log |
 | 12(F) | R5 `[script]` (`geodesic_wall.py`) and record. **The real-quadratic wall: the class sums of closed-geodesic periods vanish exactly at 37 (29 discriminants) and 389 (31), while the genus-twisted sums do not**; at 11 the integers reproduce S48's periods (unit `−Ω/10`). Darmon's points (trace carries `L′(E/K, 1) = 0` at 389) and generalised Kato classes recorded and graded. **CS-R2 written**: the wall is the absence of any construction of two independent points (or a cycle of height `L″(E, 1)`) over `ℚ`; the attempt reaches it from (A), (B), (C), (E), (F) and crosses it over `𝔽_p(E)` (D). Stage 12 complete | done 27 Nov 2026 | see git log |
 | 13 | T3, T4 `[Lean]` (`SeedMember.lean`, `SeedCoordinates.lean`, `SeedTransport.lean`) and sheets. **`X × X̂` with its `√−d`-action is S47's member `seedP Z = [[−Z̄, −Z], [1, 1]]`**: `jfam_seedP` (`Jfam k k (seedP Z) = J_Z`), `seed_member` (in the `K`-coordinates `Φ(x, m) = m − i√d·Jx`, `Φ∘η = i√d·Φ` and `Φ∘J_{X×X̂} = Jfam(seedP Z)∘Φ`; `Φ` injective). S48's `SemiregularTransport` fix is closed: `weil_algebraic_of_seed` is S48's shape with `P₀ = seedP Z`. **`Sp(M)` acts on `X × X̂` `K`-linearly with `K`-determinant 1** (`lefAct_kLinear_det_one`), so it fixes the Weil classes; it contains the Lefschetz group of `X × X̂` (`[hand]`), and with Milne's theorem (`[memory]`) the seed's Weil classes are products of divisor classes for every `Z`: the input `hseed` holds. CS1, CS2 unchanged; CS5 open (TauCeti has no tensor or exterior powers of Hodge structures), sheets updated | done 27 Nov 2026 | see git log |
-| 14 | E5: eta quotients spanning cusp forms; the bridge to S50 (record only) | | |
+| 14 | E5 `[script]` (`eta_span.py`). **At a prime `p`, the eta quotients of weight `k` form one chain `f₀·u^{j r_p}`, spaced by the cuspidal index `n_p` in the order at `∞`**, so there are at most `⌊(p + 1)k/(12n_p)⌋ + 1` of them against `dim S_k(Γ₀(p)) ≈ (p + 1)(k − 1)/12`. Rouse–Webb's answer asserted by enumeration: on the ladder only `S₂(Γ₀(11))` is spanned (`η(z)²η(11z)²`); 23 has one of two dimensions; 37, 389, 5077 have no weight-2 eta quotient (they exist only in weights `12 ∣ k`, `4 ∣ k`, `12 ∣ k`); no `M₂(Γ₀(p))` is spanned (`p < 1000`). For `p < 1000`, `k ≤ 48`: `M_k(Γ₀(p))` is spanned exactly at the genus-0 primes `2, 3, 5, 7, 13` (`n_p = 1` iff `p − 1 ∣ 12`), and `S_k ≠ 0` exactly there and at `(11, 2)`. **`M₂₄` record**: the 21 cycle-shape eta products are multiplicative cusp forms (Hecke relations to `n ≤ 400`); the six of weight 2 are the newforms of 11a1, 14a1, 15a1, 20a1, 24a1, 36a1 (point counts, `p < 400`), each of root number `+1` and `L(f, 1) ≠ 0`; `[1·23] = (θ_{[1,1,6]} − θ_{[2,1,3]})/2` | done 27 Nov 2026 | see git log |
 | 15 | D4: cold review; `docs/S51-INPUTS.md` completed | | |
 | 16 | The package: `docs/S51-PACKAGE.md`, HODGE-STATUS, DICTIONARY §12, ROADMAP row S51 | | |
 
@@ -85,7 +85,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | (A) done: the Heegner traces vanish at 389; (B) done: Mazur–Tate's `θ_ℓ` in `I^r` at ranks 0, 1, 2, exactly `r` at most pairs; (C)(i) done: the `p`-adic `L`-function of 389a1 has order exactly 2 at five primes, so `Ш(389a1)[p^∞]` is finite there (with Kato and Mazur); (C)(ii) done: the `p`-adic BSD formula at rank 2 (389a1, five primes) and rank 1 (37a1, four primes), with the `p`-adic regulator from Kedlaya's algorithm, so `Ш(389a1)[p^∞] = 0` at `p = 5, 7, 11, 13` (with Kato); (D) done: BSD over `𝔽_q(E)` at rank 2 from the Euler product (and ranks 0, 4); (E) done: Kolyvagin's derived class `κ₅` at 389a1 is non-zero (`K = ℚ(√−7)`, `ℓ = 5`, `p = 3`), and `≡ ±δ(1, 0)` at every tested prime; (F) done: the geodesic class sums vanish exactly at 37 and 389 (genus twists do not), Darmon's points and generalised Kato classes recorded; CS-R2 written. **Stage 12 complete** |
 | 13 | Beyond products of divisors; the seed `P₀` | T3 | `[Lean]`, CS | 13 | done: the seed is S47's member `seedP Z` (`seed_member`, `jfam_seedP`), so `weil_algebraic_of_seed` starts from it; its Weil classes are fixed by `Sp(M)` (`lefAct_kLinear_det_one`), hence Lefschetz classes (Milne, `[memory]`); CS1 (Schoen), CS2 (the sixfold) unchanged, sheets updated |
 | 14 | Exterior powers of Hodge structures | T4 | `[Lean]` or CS5 | 13 | CS5, open: TauCeti (pin `522d48f`) has Tate twists, duals, products and internal Hom of Hodge structures, not tensor or exterior powers; Mathlib has `⋀[R]^n M` with a basis and a Hodge star; the sheet says what is missing |
-| 15 | Eta quotients spanning cusp forms | E5 | `[source]`, `[script]` | 14 | |
+| 15 | Eta quotients spanning cusp forms | E5 | `[source]`, `[script]` | 14 | done: Rouse–Webb's answer by enumeration (only `S₂(Γ₀(11))` on the ladder); the chain spaced by `n_p`; the genus-0 primes; the 21 `M₂₄` shapes recorded, the six of weight 2 identified with rank-0 curves |
 
 ## Components (filled as they are proved)
 
@@ -444,7 +444,7 @@ scope (with the reason). No row stays blank.
 | S48 cusp class of order 11 at 23 | the root `(η(z)/η(pz))^{r_p}` at every prime, divisor `cuspidalIndex p` | pursued (`etaRoot_smul`, `orderAtInfty_etaRoot`, `natCast_mul_etaQuotientOrder_etaRoot_one`) | stage 6 |
 | Probe: index 2 at 5077a1 | saturation must be checked at every rung | pursued (each basis saturated, `[script]`) | stage 2 |
 | Probe: genuine zeros at 389, 5077 | exact vanishing by modular symbols at 389 | pursued: the eigenvector of 389a1 vanishes on the path from 0 to `i∞`, so `L(E, 1)/Ω = 0` as a rational number, with sign `+1` (`eisenstein_split.py`, E). At 5077 the zero of `L` is forced by the sign; the zero of `L′` is a statement about a Heegner point (Gross–Zagier), not about this path | stage 7; 12 |
-| `τ ≡ a_n (mod 11)` (M₂₄ twining) | eta products of cycle shapes at other levels | later stage, record only | 14, S50 |
+| `τ ≡ a_n (mod 11)` (M₂₄ twining) | eta products of cycle shapes at other levels | pursued, stage 14 (E, F: all 21 shapes; the congruences `Δ ≡ η(z)^aη(pz)^a (mod p)` for `p + 1 ∣ 24` are S47 stage 1's); the moonshine side is S50's | 14, S50 |
 | S41, S48 stage 10 | poles count cycles at every rung of T | pursued (`ρ = 2, 3, 4` against the means `0, 1, 2`, `[script]`) | stage 3 |
 | June scan (fork, 26 Nov 2026) | June carried only `L`-values from point counts and `η(z)²η(11z)²`; S48's machinery is new | later stage (provenance in the package) | 16 |
 | S43 `integralHodgeConjectureFor_EiEi` | the integral statement at every rung of T, not only over `ℚ` | pursued: `integralHodgeConjectureFor_prod`, for every product of two elliptic curves | stage 5(a) |
@@ -507,7 +507,7 @@ scope (with the reason). No row stays blank.
 | Stage 2: at 11a1 the height has a term at 11 (`Δ = −11⁵`, `c₁₁ = 5`) | the series of stage 2 does not apply; the term at 11 is the Tate-parameter height of S48 stage 9 | out of scope: rank 0, no height enters the formula at 11a1; the twists of S48 8(a) used Gross–Zagier's own heights | — |
 | Stage 2: `Ω = 2π/AGM(√(e₁ − e₃), √(e₁ − e₂))` when `Δ > 0` | the real period is a theta constant (Gauss); a bridge to the theta side of the corpus | lead, recorded under Leads | Leads |
 | 0(b): Tate's conjecture counts classes over the base field | every rung of T names its field: `E_i × E_i` has `ρ = 3` and a simple pole over `ℚ`, `ρ = 4` and a double pole over `ℚ(i)` | pursued in stage 3 (`[script]`: 3 over `ℚ`, 4 over `ℚ(i)`, with the Galois action on the four curves); Lean in stage 5 | stage 3; 5 |
-| 0(b): Rouse–Webb: no prime level has `M₂` spanned by eta quotients | E5 is answered by the source: only `S₂(Γ₀(11))` on the ladder; at 37, 389, 5077 no weight-2 eta quotient exists. The rank-`≥ 1` newforms are not eta quotients, which is why CS-L37 needs theta series or modular symbols | later stage (assert by enumeration) | 14; CS-L37, 11 |
+| 0(b): Rouse–Webb: no prime level has `M₂` spanned by eta quotients | E5 is answered by the source: only `S₂(Γ₀(11))` on the ladder; at 37, 389, 5077 no weight-2 eta quotient exists. The rank-`≥ 1` newforms are not eta quotients, which is why CS-L37 needs theta series or modular symbols | pursued, stage 14 (`eta_span.py` B, D: asserted by enumeration) | 14; CS-L37, 11 |
 | 0(b): the Gross–Kudla sign for `f = g = h` at prime level is the root number | the cycle case is the odd rungs (37, 5077) and its conjectured height is 0; the diagonal cycle with three equal forms does not see rank 2 | construction sheet | CS-R2, 12 |
 | 0(b): Cremona's series for `L^{(r)}(1)` assumes order `≥ r` | the series proves nothing about the lower derivatives: exact vanishing at 389 by modular symbols; at 5077, `L′(1) = 0` is Gross–Zagier with a torsion trace, a named input if used | later stage | 7, 11 |
 | 0(b): local images have sizes `#E(ℚ_ℓ)[2]`, `2·#E(ℚ₂)[2]`, `#E(ℝ)[2]/2` | the script of stage 4 can check its computed images against these sizes at 2, 11 and `∞` | later stage | 4 |
@@ -618,6 +618,11 @@ scope (with the reason). No row stays blank.
 | Stage 13: off the seed the `K`-determinant is a non-trivial character on the Lefschetz group (`U(H)`, not `SU(H)`) | the Weil classes stop being Lefschetz classes there; this is all that the transport has to carry | recorded (S47 5(a) A–D: 2 exceptional classes in `H⁴` for generic Weil `(2, 2)`) | — |
 | Stage 13: CS1, CS2 | unchanged: Schoen's surfaces need the Prym of the triple cover in coordinates; the sixfold needs semiregularity of a secant sheaf on a fourfold | construction sheets CS1, CS2 (updated in this stage) | CS1, CS2 |
 | Stage 13: CS5 | the exterior power of a Hodge structure, so that `Λ^k` of a torus is a TauCeti object and S47's `hodgeSubalgebra`, S48 13(b) and `CodimTwo.lean` speak about it | construction sheet CS5 (updated in this stage) | CS5 |
+| Stage 14: the chain, spaced by `n_p` | eta quotients of prime level see one order at `∞` in every `n_p`, so the order of the cuspidal group measures how far they are from spanning; at the rank-`≥ 1` rungs `n_p = 3, 97, 423` | pursued here (C, D) | 14 |
+| Stage 14: `n_p = 1` iff `X₀(p)` has genus 0 | `u^{r_p}` is then a Hauptmodul (a function of degree 1), and eta quotients span every `M_k` in which they exist | pursued here (D, by enumeration for `p < 1000`) | 14 |
+| Stage 14: the rank-1 newform at 37 lies in `S₂(Γ₀(37m))` as an oldform | if some level `37m` has `S₂` spanned by eta quotients (Rouse–Webb list 121 levels `≤ 500` whose ring is generated by them), the level-37 newform becomes a finite combination of eta quotients, each modular by TauCeti's Newman–Gordon–Hughes criterion: a route to CS-L37 in Lean | construction sheet CS-L37 (lead, `[speculation]` until the list is checked) | CS-L37 |
+| Stage 14: the six weight-2 `M₂₄` shapes are rank-0 curves | no cycle shape reaches rank `≥ 1`; the eta products stay on the bottom rung, as the eta quotient does at the prime rungs | recorded (F) | — |
+| Stage 14: `[1·23]`, `[3·21]`, `[12²]` have weight 1 | weight-1 eta products are theta series of class-group characters (`h(−23) = 3` asserted for 23), i.e. Artin `L`-functions of dihedral representations | out of scope for S51 (the Galois track, S40/S42); record for S50 | S42, S50 |
 | Stage 12 complete: the wall reached from five sides | the review (stage 15) should check that no entry claims progress on rank 2 beyond these graded statements | stage 15 | 15 |
 | Stage 10(a), twin: the Hodge classes of `Eⁿ` are the spin singlets of `2k` fermions on `n` orbitals (Weyl–Paldus at `S = 0`), and CM breaks `SU(2)` to `U(1)` | a physical reading of the counts and of the span by products of divisors (singlet pairs) | pursued: `docs/PHYSICS-LINKS.md` A19 | — |
 
@@ -3298,3 +3303,117 @@ different objects, so no file can import both. `SeedMember.lean` needs neither. 
 - **The eta quotient.** Absent.
 - **Landscape.** `Z = i` gives S43's `E_i × E_i` with a second, `ℚ(√−3)`, Weil structure. `Z = τ·1` gives
   `E_τ^{2k}`, where stage 10 found products of divisors spanning, as the argument predicts.
+
+## Stage 14 (E5, script and record): eta quotients at prime level form one chain spaced by the cuspidal index; the `M₂₄` eta products (27 Nov 2026)
+
+`scripts/numerics/eta_span.py`, `[script]`, standard library, exact (integers and fractions), except the `L`-values
+and root numbers of part F, which are in double precision (stated margins). It runs in 2.4 seconds. Sources:
+`docs/S51-SOURCES.md` §4 (Rouse–Webb `[P]`; Ligozat `[P]`; Newman, Gordon–Hughes `[S]`; Mason and
+Dummit–Kisilevsky–McKay `[S]`); §11 (this stage).
+
+**Objects.**
+- **The eta function** (Dedekind's) `η(z) = q^{1/24}∏(1 − qⁿ)`, `q = e^{2πiz}`. An **eta quotient of level `N`** is
+  `f = ∏_{δ∣N} η(δz)^{r_δ}`, of **weight** `k = Σr_δ/2`.
+- **The criterion** (Newman 1957–59, Gordon–Hughes 1993). Suppose `Σδr_δ ≡ 0` and `Σ(N/δ)r_δ ≡ 0 (mod 24)`. Then `f`
+  transforms like a form on `Γ₀(N)` with the character `χ(d) = ((−1)^k∏δ^{r_δ}/d)`.
+- **Ligozat's order** of `f` at the cusp `c/d`: `N/(24·gcd(d, N/d)·d)·Σ gcd(d, δ)²r_δ/δ`. `f` is **holomorphic** when
+  every order is `≥ 0`, and a **cusp form** when every order is `> 0`.
+- `M_k(Γ₀(N))`, `S_k(Γ₀(N))`: the modular forms and the cusp forms of weight `k` with trivial character. The
+  difference `M_k/S_k` is the **Eisenstein part**.
+- At a prime `p`:
+  - the eta quotients are `η(z)^aη(pz)^b`, with orders `(a + pb)/24` at `∞` and `(pa + b)/24` at `0`;
+  - the character is trivial iff `b` is even;
+  - `u = η(z)/η(pz)`, `r_p = 24/gcd(12, p − 1)`, and `n_p = numerator((p − 1)/12)`, **the cuspidal index** (the
+    order of the cuspidal group, Ogg). By stage 6, `u^{r_p}` is a function on `X₀(p)` with divisor
+    `n_p((0) − (∞))`.
+- **`M₂₄`** (the Mathieu group, of order 244823040) permutes 24 points. A **cycle shape** `∏δ^{a_δ}` lists its cycle
+  lengths, with `Σδa_δ = 24`. Its **eta product** is `∏η(δz)^{a_δ}`.
+
+**Morphisms.**
+- Multiplication by `u^{r_p}` preserves the weight and the character, and moves the order at `∞` down by `n_p` and
+  the order at `0` up by `n_p`.
+- `f ↦ (c(p))_p`: the Hecke eigenvalues of a multiplicative form.
+- **Modularity** (Wiles et al.) attaches to each elliptic curve `E/ℚ` of conductor `N` a newform with `c(p) = a_p(E)`.
+  It is used here only to name the curve whose point counts the script matches.
+
+**Result** `[script]`.
+- **A. Dimensions.** `dim M_k`, `dim S_k` by the genus formula. Checked values: `S₂(Γ₀(p))` has dimension `1, 2, 2,
+  32, 422` at `p = 11, 23, 37, 389, 5077`.
+- **B. Weights** (Rouse–Webb, Lemma 12). An eta quotient of level `p` with trivial character, even a weakly
+  holomorphic one, exists in weight `k` exactly as follows (`k ≤ 48`):
+  - every even `k` at 11 and 23 (`≡ 11 (mod 12)`);
+  - `12 ∣ k` at 37 and 5077 (`≡ 1 (mod 12)`);
+  - `4 ∣ k` at 389 (`≡ 5 (mod 12)`).
+- **C. The chain.** In each weight, the holomorphic eta quotients of level `p` are `f₀·u^{j r_p}`, `j = 0, 1, …`. The
+  step is `(a, b) ↦ (a + r_p, b − r_p)`, and the orders at `∞` are spaced by exactly `n_p`. Asserted for every prime
+  `p < 1000`, for 5077, and for every even `k ≤ 48`. So the number of them is at most `⌊(p + 1)k/(12n_p)⌋ + 1`, and
+  they are linearly independent, because their orders at `∞` are distinct.
+- **D. Spanning.**
+  - Weight 2 on the ladder:
+    - at 11, exactly `η(z)²η(11z)²`, which **spans `S₂(Γ₀(11))`**;
+    - at 23, exactly `η(z)²η(23z)²`, which spans one of the two dimensions;
+    - at 37, 389 and 5077, none.
+  - **No `M₂(Γ₀(p))` is spanned** for `p < 1000`: every weight-2 eta quotient of prime level is a cusp form, and
+    `M₂` has an Eisenstein line.
+  - `n_p = 1` ⇔ `p − 1 ∣ 12` ⇔ `X₀(p)` has genus 0 (`p = 2, 3, 5, 7, 13`).
+  - For `p < 1000` and even `k ≤ 48`:
+    - **`M_k(Γ₀(p))` is spanned by eta quotients of level `p` exactly at the genus-0 primes**, in every weight where
+      they exist;
+    - `S_k(Γ₀(p)) ≠ 0` is spanned exactly there and at `(p, k) = (11, 2)`.
+- **E. `M₂₄`** (record for S50). For each of the 21 cycle shapes:
+  - Take `N = (least cycle)·(largest cycle)` and `k = (number of cycles)/2`. The eta product is then **a cusp form on
+    `Γ₀(N)` with character `χ`**: Ligozat's order is `> 0` at every cusp.
+  - It is balanced: `a_δ = a_{N/δ}`.
+  - It is **multiplicative**: its coefficients satisfy the Hecke relations of weight `k` and character `χ` up to
+    `n = 400`.
+- **F. The six of weight 2** (`[1²11²]`, `[1·2·7·14]`, `[1·3·5·15]`, `[2²10²]`, `[2·4·6·12]`, `[6⁴]`).
+  - **They are the newforms of 11a1, 14a1, 15a1, 20a1, 24a1 and 36a1**: `c(p) = p + 1 − #E(𝔽_p)` for every good
+    `p < 400`.
+  - Each has root number `+1`: `F(1/t) = t²F(t)` at `t = 1.3` to `10⁻¹⁰`. By hand, the shapes are balanced, so the
+    Fricke sign is `i^{−k} = −1`.
+  - Each has `L(f, 1) = 0.2538, 0.3302, 0.3502, 0.4707, 0.5391, 0.7011` (margin `> 0.1`), so each has analytic rank
+    0.
+  - The weight-1 shape `[1·23]` is `(θ_{[1,1,6]} − θ_{[2,1,3]})/2` for `n ≤ 400`, the class-group character of
+    `ℚ(√−23)` (`h = 3`).
+
+**Why the chain decides it** (`[hand]`, asserted in C).
+- Two eta quotients of the same weight and level `p` differ by a weight-0 eta quotient `u^c` with trivial character,
+  and the congruences force `r_p ∣ c`.
+- `u^{r_p}` has order `−n_p` at `∞`. So the orders at `∞` run through one residue class modulo `n_p` inside
+  `[0, (p + 1)k/12]`; the two orders always add up to `(p + 1)k/12`.
+- `dim S_k(Γ₀(p))` grows like `(p + 1)(k − 1)/12`. So spanning needs `n_p` small. At `n_p = 1` (genus 0) every order
+  is reached, and `u^{r_p}` is a Hauptmodul (the generator of the function field of `X₀(p)`, of degree 1).
+- 11 is the one prime of positive genus where it still happens: `n₁₁ = 5`, genus 1, weight 2.
+
+**Not done.**
+- Higher levels `N = pm`, where Rouse–Webb find more spanned spaces. This is a lead for CS-L37 (ledger).
+- Which result is in which `M₂₄` paper (S51-SOURCES §4).
+- The moonshine side: the coefficients as virtual characters (Mason) are not computed. S50 is not staged.
+
+**Worked example: weight 12, where `Δ` lives.**
+- At every prime the chain in weight 12 contains `Δ(z) = η(z)²⁴` and `Δ(pz) = η(pz)²⁴`, `gcd(12, p − 1)` steps of
+  `u^{−r_p}` apart.
+- At 13 (genus 0) it runs one step past each end: 15 eta quotients, with orders at `∞` equal to `0, 1, …, 14`. That
+  is all of `M₁₂(Γ₀(13))` (dimension 15).
+- At 37: 13 quotients, orders `1, 4, 7, …, 37` (spacing `n₃₇ = 3`), against `dim S₁₂(Γ₀(37)) = 35`.
+- At 5077: 13 quotients, spacing 423, against 4655.
+- At 11 the chain is `Δ(z)`, `η(z)¹²η(11z)¹²`, `Δ(11z)`. The middle term is `(η(z)²η(11z)²)⁶`, the sixth power of
+  the level-11 form. Its order at `∞` is 6, midway between those of `Δ(z)` (1) and `Δ(11z)` (11).
+
+**Physical analogy** (analogy only). A comb with teeth `n_p` apart, laid across a band of width `(p + 1)k/12`,
+resolves only one mode in `n_p`. A spectrum is resolved completely only when the comb's spacing is 1, which here is
+genus 0. At 11 the band in weight 2 is so narrow (width 2, one cusp-form mode) that one tooth is enough.
+
+**Ladder line.**
+- **Rung.** The eta quotient reaches the newform only at rank 0: 11a1 on the ladder, and the six weight-2 `M₂₄` shapes,
+  all rank 0. At the rungs of rank `≥ 1` (37, 389, 5077) no weight-2 eta quotient exists. There the chain's spacing
+  is the order of the cuspidal group (`3, 97, 423`), which is the torsion and Eisenstein side. So the rank lives off
+  the eta quotients, as the plan's opening paragraph put it.
+- **Twin.** On the cycle ladder, products of divisors span the Hodge classes only at the bottom and at the seed
+  (stages 10, 13), and the Weil classes are what they miss. Here products of etas span only at genus 0 and at 11, and
+  the newforms of positive rank are what they miss (an analogy between the two "product" constructions, not a
+  theorem).
+- **The eta quotient.** It is the subject. Its log-derivative (stage 1) reaches the Eisenstein line that the eta
+  quotients themselves never reach in weight 2 (D).
+- **Landscape.** `[1²⁴] = Δ` (`τ`). `[1²11²]` is the level-11 form. The congruence `Δ ≡ η(z)²η(11z)² (mod 11)` (S47
+  stage 1; S48 7(a)) is the `11A` twining of `M₂₄` at the bottom of the chain.

@@ -403,3 +403,16 @@ None of these was read in this stage; all are `[memory]`, and the script checks 
   vanishing `L(f, 1) = 0` at 37 and 389, and reports the genus-twisted sums without checking the formula.
 - Darmon–Lauder–Rotger, "Stark points and `p`-adic iterated integrals attached to modular forms of weight one",
   Forum Math. Pi 3 (2015) `[memory]`: the elliptic Stark conjecture (a `2 × 2` regulator of `p`-adic logarithms).
+## 11. Stage 14: eta quotients and the `M₂₄` shapes
+
+- **The chain at prime level** `[hand]`, asserted in `eta_span.py` C. Two eta quotients of level `p` and the same
+  weight differ by `u^c`, and the congruences force `r_p ∣ c`. Not taken from Rouse–Webb; their Lemma 12 is the
+  weights (B).
+- **Genus 0 at prime level** `[memory]`: `X₀(p)` has genus 0 exactly for `p = 2, 3, 5, 7, 13`. Asserted from the genus
+  formula for `p < 1000` (D). That `(η(z)/η(pz))^{24/(p−1)}` is then a Hauptmodul is classical (`[memory]`); the
+  script asserts only the divisor's degree `n_p = 1` (stage 6) and the spanning.
+- **`η(z)η(23z) = (θ_{[1,1,6]} − θ_{[2,1,3]})/2`** `[memory]` (classical; attributed to Hecke in the literature, not
+  checked), asserted to `n ≤ 400`.
+- **Weight-2 eta quotients that are newforms of elliptic curves** `[memory]`: Martin–Ono (1997) list twelve
+  conductors (11, 14, 15, 20, 24, 27, 32, 36, 48, 64, 80, 144). Not read; the six `M₂₄` cases (11, 14, 15, 20, 24, 36)
+  are asserted by point counts.
