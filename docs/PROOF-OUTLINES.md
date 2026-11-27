@@ -5264,3 +5264,18 @@ for 5.
 7. **Bundle.** Mathlib's criterion: vanishing at a cusp of `SL₂(ℤ)` is vanishing of `f|γ` at `i∞` for every `γ`
    sending `∞` to it; every cusp of `Γ₀(37)` is a cusp of `SL₂(ℤ)`.
 
+### S52 steps 3(d), 3(e). `T₂ cusp37a = −2·cusp37a` and `L(cusp37a, 1) = 0` (`tau-track/TauTrack/S52/Hecke37.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input.
+1. **Sturm at 37.** A cusp form on `Γ₀(37)` is a modular form; the index is 38, the strict width at `∞` is 1, and
+   `⌊2·38/12⌋ = 6`. If `a₀ = … = a₆ = 0` the order of the `q`-expansion is at least 7, so the form is 0.
+2. **The form `g = T₂ f + 2f`**, `f = res cusp37a` on `Γ₁(37)`. `f` has trivial character (it comes from `Γ₀`),
+   `T₂` preserves the trivial-character space, so `g` does too, and `g` is a cusp form on `Γ₀(37)` with the same
+   values.
+3. **Its coefficients.** `q`-expansion is additive; TauCeti's recurrence at the prime `2 ∤ 37` with trivial
+   character gives `a_m(T₂ f) = a_{2m} + 2a_{m/2}`; the coefficients `a₀, …, a₁₂` are step 3(b)'s. For `m ≤ 6` the
+   sum `a_{2m} + 2a_{m/2} + 2a_m` is 0, case by case.
+4. **So** `g = 0` by 1, that is `T₂ f = −2f`.
+5. **The integral.** Step 2(c)'s `cuspIntegral_eq_zero_level37` with 4: `∫₀^{i∞} cusp37a = 0`.
+6. **The `L`-value.** `∫₀^{i∞} f = L(f, 1)/(−2πi)` (TauCeti), so `L(cusp37a, 1) = 0`.
+

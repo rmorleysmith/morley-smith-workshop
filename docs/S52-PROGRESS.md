@@ -56,7 +56,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 |---|---|---|---|
 | 1 | CS-R1, the bottom rung: rank 0 on the level-11 curves | **done** (27 Nov 2026): for 11a3 the descent image is trivial, rank 0, `#E(ℚ) = 5`; for 11a1 rank 0 by the 5-isogeny (1(b)); BSD for 11a1 from three inputs. `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` (1(c)); the parity route replaces the real cut on 37a1 (1(d)). Step 1 complete | `TauTrack/S52/Cubic44.lean`, `ParityObstruction.lean`, `Rank11.lean`, `Isogeny11.lean`, `BSD11Three.lean`, `Selmer11.lean`, `CubicCoords.lean`, `Parity37.lean` |
 | 2 | Stage 7's modular symbols in Lean. At 11 the value `1/5` is S36's (`Manin/Level11*.lean`); the target is levels 37 and 389: `T₂` on Manin symbols, then `∫₀^{i∞} f = 0` for the rank-2 form from a certificate | **in progress**: 2(a) done (the Hecke relation on every path; symbols as functions of the bottom row); 2(b) done (`T₂` on symbols, `hecke_two_rowSym`); 2(c) done (the certificate theorem; at level 37, `∫₀^{i∞} f = 0` for `a₂ = −2`); 2(d) done (**level 389: `∫₀^{i∞} f = 0` for `a₂ = −2`**); 2(e) done (**under `Modularity389`, order of vanishing at least 2, and `rank ≤ order` for 389a1**). Step 2 complete | `TauTrack/S52/ManinHecke.lean`, `ManinT2.lean`, `ManinSystem.lean`, `Level37.lean`, `Level389.lean`, `Analytic389.lean` |
-| 3 | CS-L37: the level-37 newform (planned from eta quotients at level `37m`; done instead from theta series of quaternion lattices at level 37) | **in progress**: 3(a) done (four lattices of level 37 in Lean, their theta series as modular forms on `Γ₀(37)`, `form37a = (θ_C − θ_D)/2` with constant term 0; by script its expansion is that of 37a1 and `T₂ = −2`). 3(b) done (the shells `Q ≤ 24` of the four lattices counted in Lean; **the coefficients of `form37a` up to `q¹²` are those of 37a1**, `qExpansion_form37a_coeff_eq`). 3(c) done (**`cusp37a`: the form is a cusp form**, the cusp 0 by theta inversion and equal covolumes). Next 3(d): `T₂ = −2` by the Sturm bound | `S52/Theta37.lean`, `S52/Shells37.lean`, `S52/Cusp37.lean`; `genus37.py`; sheet CS-L37 |
+| 3 | CS-L37: the level-37 newform (planned from eta quotients at level `37m`; done instead from theta series of quaternion lattices at level 37) | **done as far as we reach** (27 Nov 2026): 3(a) four lattices of level 37 and their theta series; 3(b) the shells counted in Lean, coefficients to `q¹²`; 3(c) `cusp37a` is a cusp form; 3(d) `T₂ cusp37a = −2·cusp37a`; 3(e) **`∫₀^{i∞} cusp37a = 0` and `L(cusp37a, 1) = 0` with no named input**. Open, on the sheet: a `Newform` structure and the identification with the curve (`Modularity37` stays an input) | `S52/Theta37.lean`, `Shells37.lean`, `Cusp37.lean`, `Hecke37.lean`; `genus37.py`; sheet CS-L37 |
 | 4 | Codimension 2 on `E⁴` in Lean | not started | — |
 | 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | not started | — |
 | 6 | Stage 13's Lefschetz step in Lean | not started | — |
@@ -581,7 +581,7 @@ contained a form with `L(f, 1) ≠ 0`.
 | From | Implication | Status | Where |
 |---|---|---|---|
 | Step 2(c): the certificate theorem holds at every odd prime level and integer eigenvalue | level 389, `e = −2`: `∫₀^{i∞} f = 0` for the form of the rank-2 curve, where the sign is `+1` | later step | 2(d) |
-| Step 2(c): `cuspIntegral_eq_zero_level37` | with a newform of level 37 in Lean it gives `L(37a1, 1) = 0` without the functional equation | waits on step 3 (CS-L37) | 3 |
+| Step 2(c): `cuspIntegral_eq_zero_level37` | with a newform of level 37 in Lean it gives `L(37a1, 1) = 0` without the functional equation | done for the explicit form `cusp37a` (steps 3(d), 3(e): `L_cusp37a_one`, no input); the identification of `cusp37a` with the curve stays `Modularity37` | 3 |
 | Step 2(c): `∫₀^{i∞} f = 0` | the order of vanishing is at least 1; order at least 2 at 389 needs the sign `+1` as well (S51 stage 11's parity) | later step | 2(d) |
 | Step 2(c): the same checker with target `Y_N − q·(a closed-path combination)` | exact non-zero values such as `1/3` for 37b1 (`e = 0`) | recorded: needs the real period as a symbol combination; S36 did it at 11 | — |
 | Step 2(c): the plain search does not finish at 389 in two minutes | a faster search: eliminate with S and T first, or solve modulo a prime and lift | later step | 2(d) |
@@ -1019,6 +1019,97 @@ theta series of one genus is a cusp form was found. From S52 step 2(a): `rowMat`
 | Step 3(c): `cusp37a`, `cusp37b` have `a₂ = −2`, `0` | they are linearly independent, so `dim S₂(Γ₀(37)) ≥ 2`; equality is the genus of `X₀(37)` `[memory]` | recorded; the upper bound is not in Lean | CS-L37 |
 | Step 3(c): the cosets `1`, `S·U_j` | the same decomposition gives the 38 Manin symbols of step 2(b): the symbol of `(0 : 1)` and the 37 symbols of `(1 : j)` | recorded; it is `exists_bottom` of step 2(c) seen from the cusps | — |
 
+## Steps 3(d), 3(e): `T₂ = −2` on the form, and its central value is 0 with no input (27 Nov 2026)
+
+`tau-track/TauTrack/S52/Hecke37.lean`: `[Lean]`, standard axioms, no `sorry`; `lake build` passes (24669 jobs).
+**No named input.** Outline: `docs/PROOF-OUTLINES.md`, "S52 steps 3(d), 3(e)".
+
+**Where we came from, where we are going.** Step 2(c) proved, by a certificate of sixteen relations among Manin
+symbols, that every cusp form `f` of level 37 with `T₂ f = −2f` has `∫₀^{i∞} f = 0`. The theorem had no example:
+no such `f` existed in Lean, and the ledger row waited on step 3. Steps 3(a)–(c) built `cusp37a` from two
+lattices. This step proves the hypothesis for it, so the two halves of S52 meet: the lattice side supplies the
+form, the symbol side supplies the vanishing. S51 stage 11 had `L(37a1, 1) = 0` from the sign of the functional
+equation under the input `Modularity37`; here the statement is about an explicit form and uses no input. Step 3
+is complete as far as we reach; what stays an input is on the sheet. Next: step 4.
+
+**Objects and morphisms.**
+- The **Hecke operator** `T₂` on cusp forms of level 37 (TauCeti's `heckeTCuspNat 2 2`, defined on `Γ₁(37)`; a form
+  on `Γ₀(37)` is restricted first, `res`). On `q`-expansions, for trivial character, weight 2 and `2 ∤ 37`:
+  `a_m(T₂ f) = a_{2m}(f) + 2·a_{m/2}(f)`, the second term only for even `m` (TauCeti's recurrence).
+- The **trivial-character space**: the forms on `Γ₁(37)` that are already invariant under `Γ₀(37)`. `T₂` preserves
+  it (`heckeTCuspNat_mem_cuspFormCharSpace`), and it is `S₂(Γ₀(37))` re-read (`cuspFormCharSpaceOneEquiv`).
+- The **Sturm bound**: a modular form of weight `k` on a group of index `μ` whose `q`-expansion vanishes beyond
+  order `kμ/12` is 0 (TauCeti's `sturm_bound_finiteIndex_SL2Z`). For `Γ₀(37)`: `μ = 38`, `k = 2`, bound 6.
+- The **period** `∫₀^{i∞} f(τ)dτ = L(f, 1)/(−2πi)` (TauCeti's `cuspIntegral_mul_pow_zero_infty_eq_L`).
+
+**Result** `[Lean]`.
+- `cuspForm37_eq_zero_of_coeff`: a cusp form of weight 2 on `Γ₀(37)` with `a₀ = … = a₆ = 0` is 0.
+- `heckeT_two_cusp37a`: **`T₂ cusp37a = −2·cusp37a`.**
+- `cuspIntegral_cusp37a`: **`∫₀^{i∞} cusp37a = 0`.**
+- `L_cusp37a_one`: **`L(cusp37a, 1) = 0`.**
+- `cusp37a_ne_zero`: `cusp37a ≠ 0`.
+
+**Worked example: the seven checks.** The form `g = T₂ f + 2f` has `a_m(g) = a_{2m} + 2a_{m/2} + 2a_m`. With
+`a₀, …, a₁₂ = 0, 1, −2, −3, 2, −2, 6, −1, 0, 6, 4, −5, −6`:
+
+| `m` | `a_{2m}` | `2a_{m/2}` | `2a_m` | sum |
+|---|---|---|---|---|
+| 0 | 0 | 0 | 0 | 0 |
+| 1 | −2 | | 2 | 0 |
+| 2 | 2 | 2 | −4 | 0 |
+| 3 | 6 | | −6 | 0 |
+| 4 | 0 | −4 | 4 | 0 |
+| 5 | 4 | | −4 | 0 |
+| 6 | −6 | −6 | 12 | 0 |
+
+Seven zeros, and the bound is 6: `g = 0`.
+
+**The picture.** A form of weight 2 on `Γ₀(37)` has a fixed number of zeros on the closed surface, counted with
+the right weights: `2·38/12 = 6⅓` (the valence formula). A form that vanishes to order 7 at the single point `∞`
+has too many, so it is the zero form. That is the whole content of the Sturm bound, and it is why twelve
+coefficients of `cusp37a` decide an identity between functions. `T₂` itself: a point of the surface is a lattice
+with a marked subgroup of order 37; `T₂` sums a function over the three sublattices of index 2. On `q`-expansions
+this reads "keep every second coefficient, and add twice the series stretched by 2".
+
+**Analogy** (analogy only). A polynomial of degree at most 6 with seven roots is zero. The space of forms is
+finite-dimensional for the same reason a space of polynomials of bounded degree is, and an identity between two
+forms is checked on finitely many coefficients as an identity between two polynomials is checked at finitely many
+points.
+
+**What is not proved.** That the coefficients of `cusp37a` are those of the curve 37a1 for every `n` (this is the
+modularity theorem; `Modularity37` stays a named input). That `cusp37a` is an eigenform of the other `T_p` (it is,
+on paper, because `T_p` commutes with `T₂` and the `−2`-eigenspace is a line; the line needs
+`dim S₂(Γ₀(37)) = 2`, not in Lean). That the order of vanishing at `s = 1` is exactly 1.
+
+**Due diligence.** The hypothesis of `cuspIntegral_eq_zero_level37` (step 2(c)) now has a witness, `cusp37a`, which
+is not zero: the theorem was not vacuous. `cuspIntegral_cusp37a` and `L_cusp37a_one` have no hypotheses.
+
+**Search record.** TauCeti: `ModularForm.sturm_bound_finiteIndex_SL2Z`, `Gamma0_prime_index`,
+`strictWidthInfty_Gamma0`; `qExpansion_coeff_heckeSlashGamma1CuspFormEnd_diagCosetGamma1_of_mem_cuspFormCharSpace`
+(`HeckeSlash/Recurrence.lean`); `heckeTCuspNat_mem_cuspFormCharSpace`; `restrict_mem_cuspFormCharSpace_one`,
+`cuspFormCharSpaceOneEquiv`; `cuspIntegral_mul_pow_zero_infty_eq_L`. Mathlib: `CuspForm.toModularFormₗ_injective`.
+
+**Ladder line.**
+- **Rung.** Rung 1 (37a1): the algebraic side is `rank = 1` (S51, no input). The analytic side now has, with no
+  input, an explicit form with `a₂ = −2` whose `L`-function vanishes at 1; the identification of that form with
+  the curve is the one remaining input.
+- **Twin.** On the cycle ladder the seed of S47 was an explicit member of a family at which the general theorem
+  fires; `cusp37a` plays that part for step 2(c).
+- **The eta quotient.** At 11, `η(z)²η(11z)²`. At 37, `(θ_C − θ_D)/2`.
+- **Landscape.** Both rank-1 statements at 37 are now in Lean without input on their own side; the bridge between
+  the sides is modularity.
+
+**Ledger rows** (S52, steps 3(d), 3(e)).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| `L_cusp37a_one` | with `a_n(cusp37a) = a_n(37a1)` for all `n` it is `L(37a1, 1) = 0` without the functional equation | the identification is the modularity theorem; stays the input `Modularity37` | CS-L37 |
+| `heckeT_two_cusp37a` by seven coefficients | the same method gives `T_p cusp37a = a_p·cusp37a` for any one prime `p ∤ 37`, from the coefficients up to `q^{6p}` (shells up to `Q = 12p`) | not done; each prime is a larger box, same lemmas | — |
+| `cuspForm37_eq_zero_of_coeff` | `θ_A + θ_B = θ_C + θ_D` as modular forms (step 3(b)'s `shells_add_eq` gives the coefficients to 12; the Sturm bound for modular forms needs 0 to 6) | recorded, not stated in Lean: one application of the same bound to a `ModularForm` | — |
+| The rescaled dual `37·G⁻¹` of `C` has the shells of `D`, and of `D` those of `C`; `A` and `B` are fixed `[script]` (calibration, shells to `Q = 16`) | by inversion (step 3(c)) the Fricke involution `W₃₇` sends `θ_C` to `−θ_D`: so `W₃₇ cusp37a = +cusp37a` (sign of the functional equation `−1`, odd order) and `W₃₇ cusp37b = −cusp37b` (sign `+1`). The involution swaps the `End` lattice with the `Hom` lattice exactly on the rank-1 form `[hand]` | **lead**, not in Lean: needs the isometries `37·C⁻¹ ≅ D` as integer matrices and TauCeti's `ThetaSeries/Fricke.lean` | Leads |
+| `L(cusp37a, 1) = 0` and `cusp37a ≠ 0` | the order of vanishing at 1 is finite and at least 1; "exactly 1" is `L′ ≠ 0` (Gross–Zagier's side) | open, out of scope (as S51 stage 11) | — |
+| Step 2(c)'s certificate had no witness | it has one now (`cusp37a`) | closed | this entry |
+
 ### CS-L37: the form of level 37 in Lean (sheet written after step 3(a), 27 Nov 2026)
 
 **Target.** A cusp form `f` of weight 2 on `Γ₀(37)` in Lean with `a₁ = 1` and `T₂ f = −2f`, built from our
@@ -1042,6 +1133,7 @@ taken: the theta route stays at level 37 and every lattice is checked by a short
   (done). At 0: `θ_L|S` is `θ` of the dual lattice over `√det L` (TauCeti's `thetaSeries_slash_S`,
   `ThetaSeries/Inversion.lean`), with constant term `1/37` for each of the four; the difference vanishes. Every
   other `γ ∈ SL₂(ℤ)` is `δ·S·Tʲ` with `δ ∈ Γ₀(37)` (the bottom-row argument of step 2(a), `sym_eq_of_bottom_row`).
+- **3(d), 3(e). Done** (`Hecke37.lean`: `heckeT_two_cusp37a`, `cuspIntegral_cusp37a`, `L_cusp37a_one`). The target of this sheet is reached; what follows under "What stays an input" is what remains open. As planned:
 - **3(d) The eigen-equation.** `T₂ f = −2f` from TauCeti's Sturm bound (`ModularForm.eq_of_sturm_bound`; the index
   of `Γ₀(37)` is 38 and the bound is 6) and the `q`-expansion of `T_p`
   (`HeckeSlash/Recurrence.lean`, `qExpansion_coeff_heckeSlash…_of_prime`, stated on `Γ₁`; step 2(e)'s
@@ -1118,6 +1210,11 @@ which newforms theta series reach.
 - (step 2(d)) **Order exactly 2.** With 2(e), the analytic order of 389a1 is at least 2 under modularity, and S51
   has rank 2. Equality of the two needs `L″(E, 1) ≠ 0`. S51 stage 2 has the number to 37 digits by script; a
   proof needs an error-bounded evaluation of `L″` in Lean. `[speculation]` as a route.
+- **The Fricke involution on the genus at 37** (from steps 3(c)–(e), 27 Nov 2026). The rescaled dual `37·G⁻¹`
+  fixes the lattices `A` and `B` and swaps `C` and `D` `[script]`. With inversion this gives `W₃₇ = +1` on
+  `cusp37a` and `−1` on `cusp37b` `[hand]`: the sign of the functional equation of the rank-1 form read from two
+  lattices being dual to each other. In Lean it needs the two isometries as integer matrices and TauCeti's
+  `ThetaSeries/Fricke.lean`. It would give "odd order" for `cusp37a` with no input.
 
 ## Queue
 
@@ -1135,6 +1232,6 @@ which newforms theta series reach.
 | 5e | Step 3(a): four quaternary lattices of level 37 and their theta series on `Γ₀(37)`; `form37a = (θ_C − θ_D)/2` | 3(a) | done |
 | 5f | Step 3(b): the shell counts `r_C(2m)`, `r_D(2m)` in Lean for `m ≤ 12`, hence `a₁, …, a₁₂` of `form37a` | 3(b) | done (and the same for `A`, `B`, `form37b`) |
 | 5g | Step 3(c): `form37a` is a cusp form (the cusp 0 by theta inversion) | 3(c) | done (`cusp37a`, `cusp37b`) |
-| 5h | Step 3(d), 3(e): `T₂ form37a = −2 form37a` by the Sturm bound; then `∫₀^{i∞} form37a = 0` from step 2(c), no input | 3(d), 3(e) | next |
-| 5i | Steps 4–7 of the table above | 4–7 | not started |
+| 5h | Step 3(d), 3(e): `T₂ form37a = −2 form37a` by the Sturm bound; then `∫₀^{i∞} form37a = 0` from step 2(c), no input | 3(d), 3(e) | done (`heckeT_two_cusp37a`, `L_cusp37a_one`); the `Newform` and the identification with 37a1 are open on the sheet CS-L37 |
+| 5i | Steps 4–7 of the table above | 4–7 | next: step 4 |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |
