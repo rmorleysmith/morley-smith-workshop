@@ -1,8 +1,53 @@
 # S54 plan: one ladder, from eta to the curves at the CM levels
 
 Proposed 27 Nov 2026 by the main session, at the owner's request (relayed from a side session: "Instruct them to
-plan the next step and present it to me"). **Not started; staging not agreed.** S53 (`docs/S53-PLAN.md`) is also
-proposed and not started. The owner decides which comes first.
+plan the next step and present it to me"). S53 (`docs/S53-PLAN.md`) is also proposed and not started.
+
+**Agreed 27 Nov 2026: S54 runs before S53.** The owner's words: "Whichever will get us further towards pushing into
+unknown territory, I like the sound of pursuing Dedekinds as it underlies a lot of our constructions." The stage 4
+wall is to be attempted (`attempt the walls`, 26 Nov 2026). The work runs step by step in the main session, and
+each commit is pushed.
+
+Then, the same day: "Sorry - I meant Dedekind's work, and I'm not suggesting it isn't classical, but I'm hoping we can
+reveal more about the results and find links between them and our tori". So the plan now runs on Dedekind's work as a
+whole: eta, zeta, ideals and their classes, and the sums named after him. Each piece is read on the flat tori
+`ℂ/Λ` of the corpus. Strands T, K and R below were added for this. The CM stages 1–6 stay as strand C.
+
+## Dedekind's work on the tori (added 27 Nov 2026)
+
+| Dedekind | on a torus `ℂ/Λ`, `Λ = ℤ + ℤτ` | in hand |
+|---|---|---|
+| ideals and ideal classes of `𝒪_K` (`K` imaginary quadratic) | the tori with CM by `𝒪_K`, one for each class: `ℂ/𝔞` | Mathlib `ClassGroup`; ours, S42 `ClassZeta.lean` |
+| `ζ_K` | the sum over those tori of their Epstein zetas `Z_𝔞(s) = Σ' N(λ)^{−s}` | `[Lean]` S42 `dedekindZeta_eq_sum_partialZeta`, `partialZeta_eq_LSeries` |
+| `η(τ)` | the Kronecker limit: the constant term at `s = 1` of the torus's Epstein zeta `E*(τ, s)` is `−log(√y·|η(τ)|²)` up to constants | `E*` continued, residue `π`, `E*(τ, 0) = −1` `[Lean]` (`Zeros/EisensteinFE.lean`); the limit formula **not** in Lean |
+| the multiplier of `η`, through Dedekind sums `s(d, c)` | the monodromy `γ ∈ SL₂(ℤ)` of a torus bundle over the circle (the mapping torus of `γ` on `ℂ/Λ`); Rademacher's `Φ(γ)` | TauCeti `DedekindSum.lean` (with reciprocity), `DedekindEta/DedekindSum.lean`; the mapping-torus reading `[memory]` (Atiyah, *The logarithm of the Dedekind η-function*, 1987) |
+| `ψ(N) = N∏(1 + 1/p)` | the number of sheets of `X₀(N) → X(1)`, i.e. the degree-`N` cyclic isogenies of a torus | Mathlib/TauCeti index of `Γ₀(N)` (used for the Sturm bounds) |
+
+**Strand T (tori as ideal classes).** At discriminant `−23` there are three tori, for the classes of `[1, 1, 6]`,
+`[2, 1, 3]` and `[2, −1, 3]`. Lead A says the weight-1 eta pair is half the difference of their theta series. With
+S42's `classL`, the `L`-function of the cubic class character is the same half-difference of their Epstein zetas.
+- T1 `[Lean]`: stage 5 below (lead A), stated on the three tori.
+- T2 `[Lean]`: `L(s, χ) = L(η(z)η(23z), s)` for the cubic character `χ` of `Cl(−23)`, from T1 and `classL`. That makes
+  the weight-1 eta pair, the class group of `ℚ(√−23)` and its three tori one object.
+
+**Strand K (Kronecker's limit formula).** A wall to attempt.
+- K1 `[Lean]`: `∂_s E*(τ, s)|_{s=0} = −2 log(√y·|η(τ)|²) + c₀`, with `c₀` explicit. Route `[hand]`: the
+  difference is harmonic (`y²Δ E* = s(s − 1)E*`, differentiated at `s = 0`, gives `y²Δ ∂_sE* = 1`; and
+  `y²Δ(−2 log √y) = 1`, `log|η|²` harmonic). It is `SL₂(ℤ)`-invariant (`|η|²√y` is invariant) and of moderate growth,
+  so it is constant. The functional equation moves it to `s = 1`.
+- K2 `[Lean]`: summed over the class tori, the constant term of `ζ_K` at `s = 1` (or `ζ_K′(0)`) is a sum of
+  `log(√y_𝔞·|η(τ_𝔞)|²)`. For a class character `χ ≠ 1`: `L(1, χ) = −(2π/(w√|d|))·Σ_𝔞 χ(𝔞) log(√y_𝔞·|η(τ_𝔞)|²)`.
+  At `−23`, with T2, this gives `L(η(z)η(23z), 1)` from `|η|` at the three tori.
+- K3 `[script]`: the Chowla–Selberg value of `|η|` at the CM tori (`τ = i`, `ρ`) against `Γ(1/4)`, `Γ(1/3)`.
+
+**Strand R (Dedekind sums and mapping tori).**
+- R1 `[Lean]`: Rademacher's `Φ(γ) = (a + d)/c − 12·sgn(c)·s(d, |c|)` (and `b/d` at `c = 0`) is an integer, from
+  TauCeti's multiplier (`ε(γ)` is a 24th root of unity).
+- R2 `[Lean]`: `Φ` is a class function on `SL₂(ℤ)`, and `Φ(AB) = Φ(A) + Φ(B) − 3·sgn(c_A c_B c_{AB})`. So `Φ` is
+  a quasi-morphism, and it is the obstruction to a homomorphism coming from the square root in `√(cτ + d)`.
+- R3 `[script]`: on hyperbolic `γ`, whose mapping tori are the torus bundles with a unit `ε` of a real quadratic
+  field as monodromy, `Φ` against the values of that field's partial zeta at `s = 0` (Meyer; Hirzebruch) `[memory]`.
+  This turns Dedekind sums into Dedekind zeta values for real quadratic fields, the case that has no CM tori.
 
 The key fact this plan is built on: `docs/S52-PROGRESS.md`, "Key fact: one ladder". The owner's words: the same
 file, "The owner's words", third side session.
@@ -93,13 +138,14 @@ If it closes: 2, 3 and 4 together give **`L(27a3, s) = L(η(3z)²η(9z)², s) = 
 Frobenius form of "the fourth Hodge class of `E_i × E_i` enters through `ζ_{ℚ(i)}`". With S43's four curves
 (`E × 0`, `0 × E`, `Δ`, `Γ_i`), it says which of the four is seen over `ℚ` and which over `ℚ(i)`.
 
-**Stage 7. Package.** `docs/S54-PACKAGE.md`, DICTIONARY §14 ("the ladder"), HODGE-STATUS, ROADMAP row S54.
+**Stage 7. Package.** `docs/S54-PACKAGE.md`, DICTIONARY §14 ("the ladder"; "Dedekind on the tori"), HODGE-STATUS, ROADMAP row S54.
 
 ## 3. Order and size
 
-Recommended order: 0 → 1 → 2 → 3 → 6 → 5 → 4. Stages 1, 2, 3(a) and 6 are each a day or less on the S52
-pattern. Stage 3(b) is the largest of the sure stages (character sums to Jacobi sums). Stage 5 repeats S52 step 3(c)
-at weight 1. Stage 4 is the wall: it is attempted last, when everything it needs is in place.
+Stage 0(a) done (`scripts/numerics/s54_cm_ladder.py`, see `docs/S54-PROGRESS.md`). Order: R1–R2 (short; TauCeti
+has the sums) → C1–C3 and stage 6 → T1–T2 → K1–K2 (the Kronecker wall) → C4 (the Hecke theta wall). Strand R and
+the stages of strand C are each a day or less on the S52 pattern. T1 repeats S52 step 3(c) at weight 1. K1 and C4
+are the walls.
 
 ## 4. What it would and would not give
 
@@ -110,8 +156,6 @@ Hecke `L`-functions. There the eta-quotient edge needs Eichler–Shimura, which 
 results are classical: `L(E, s) = L(ψ, s)` for CM curves is Deuring's (1950s), and with Hecke's theta series it
 gives modularity `[memory]`. What would be ours is the route through the ladder and its formalisation.
 
-## 5. For the owner to decide
+## 5. Decided
 
-1. Whether S54 runs before S53.
-2. Whether stage 4 is attempted in this batch or left as a construction sheet.
-3. Whether to run it as a Ralph loop (a brief `docs/RALPH-S54.md` would be written first) or step by step here.
+S54 before S53; walls attempted; step by step in the main session (27 Nov 2026).
