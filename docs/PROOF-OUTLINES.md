@@ -4806,3 +4806,18 @@ Lean yet (9(d)(ii)).
 9. **Rank.** `2^{rank} ≤ #Sel₂ ≤ 8` with `E[2] = 0` gives `rank ≤ 3`. Stage 8(b) gives `rank ≥ 3`. So `#Sel₂ = 8`
    and `E(ℚ) ≅ ℤ³`.
 10. **`h = 2`.** `16 = 2·#Sel₂ ≤ 8·#Cl[2]`, so `#Cl[2] ≥ 2`. With 7, `h = 2`.
+
+### S51 stage 9(e)(i). The 2-descent identity for TauCeti's `Ш`, and `Ш[2] = 0` for 389a1 and 5077a1 (`tau-track/TauTrack/S51/ShaTwo.lean`, 27 Nov 2026)
+
+1. **All places as two families.** `Place K = HeightOneSpectrum (𝓞 K) ⊕ InfinitePlace K`. A class is Selmer at all
+   places iff it is Selmer at every `.inl v` and every `.inr w`. So `Sel_m(τ) = Sel_m(τ∘inl) ⊓ Sel_m(τ∘inr)`: `≤` by
+   TauCeti's `selmerGroup_le_comp`, `≥` by cases on the place.
+2. **Comparison.** TauCeti's cohomological descent map is an isomorphism from `Sel₂(τ∘inl) ⊓ Sel₂(τ∘inr)` onto the
+   explicit `selmerGroup₂ (𝓞 K) Loc`, with `Loc` the infinite completions. So the two have the same order.
+3. **`E/2E`.** `E(K)` is finitely generated (Mordell–Weil, TauCeti), so `#E/2E = 2^r·#E[2]`.
+4. **The sequence.** `0 → E/2E → Sel₂(τ) → Ш[2] → 0` is exact (TauCeti). Lagrange for `ker s ≤ Sel₂(τ)` gives
+   `#Sel₂ = #(Sel₂/ker s)·#ker s = #Ш[2]·#E/2E`, because `s` is onto and `ker s = im δ ≅ E/2E`.
+5. **`Ш[2] = 0`.** If `#Sel₂ ≤ 2^r·#E[2]`, then `#E/2E·#Ш[2] ≤ #E/2E`. Here `#E/2E > 0`, because `E/2E` injects into the
+   finite `Sel₂(τ)`, and `Ш[2]` is finite. So `#Ш[2] ≤ 1`.
+6. **The curves.** For 389a1, `#Sel₂ = 4 = 2²·1`; for 5077a1, `#Sel₂ = 8 = 2³·1`. Both counts use no real cut, so they
+   hold for every family of auxiliary local conditions, in particular the infinite completions.

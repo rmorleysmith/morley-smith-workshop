@@ -317,15 +317,17 @@ theorem card_selmerGroupA_empty_curve389Model :
 abbrev NormClass : Type := ℚˣ ⧸ (powMonoidHom 2 : ℚˣ →* ℚˣ).range
 
 open scoped Classical in
-/-- **`#Sel₂(W/ℚ) ≤ 4`.** The norm class on `A(∅, 2)` kills `Sel₂` and is nontrivial at `−1`. -/
-theorem card_selmerGroup₂_curve389Model_le_four :
-    Nat.card (curve389Model.toAffine.selmerGroup₂ (𝓞 ℚ) (fun _ : Unit ↦ ℝ)) ≤ 4 := by
+/-- **`#Sel₂(W/ℚ) ≤ 4`**, for every family `Loc` of auxiliary local conditions (no real cut is
+used). The norm class on `A(∅, 2)` kills `Sel₂` and is nontrivial at `−1`. -/
+theorem card_selmerGroup₂_curve389Model_le_four {ι : Type*} (Loc : ι → Type*)
+    [(i : ι) → Field (Loc i)] [(i : ι) → Algebra ℚ (Loc i)] :
+    Nat.card (curve389Model.toAffine.selmerGroup₂ (𝓞 ℚ) Loc) ≤ 4 := by
   have hA := card_selmerGroupA_empty_curve389Model
   have : Finite (curve389Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) :=
     Nat.finite_of_card_ne_zero (by rw [hA]; norm_num)
   let φ := curve389Model.toAffine.normM.domRestrict
       (curve389Model.toAffine.selmerGroupA (𝓞 ℚ) ∅)
-  have hker : Nat.card (curve389Model.toAffine.selmerGroup₂ (𝓞 ℚ) fun _ : Unit ↦ ℝ) ≤
+  have hker : Nat.card (curve389Model.toAffine.selmerGroup₂ (𝓞 ℚ) Loc) ≤
       Nat.card φ.ker := by
     refine Nat.card_le_card_of_injective
       (fun m ↦ ⟨⟨m, selmerGroup₂_curve389Model_le_selmerGroupA_empty _ m.2⟩, by
@@ -376,7 +378,7 @@ noncomputable def pointEquiv389 :
   exact Point.addEquivVariableChange (curve389a1.baseChange ℚ) variableChange389
 
 /-- `W(ℚ)[2]` is trivial, whichever decidable equality the group law is built from. -/
-private theorem card_ker_nsmul_two_curve389Model [inst : DecidableEq ℚ] :
+theorem card_ker_nsmul_two_curve389Model [inst : DecidableEq ℚ] :
     Nat.card (nsmulAddMonoidHom (α := curve389Model.toAffine.Point) 2).ker = 1 := by
   obtain rfl : inst = instDecidableEqRat := Subsingleton.elim _ _
   have hbot : (nsmulAddMonoidHom (α := curve389Model.toAffine.Point) 2).ker = ⊥ := by
@@ -395,7 +397,7 @@ private theorem finrank_point_curve389Model_le_two [inst : DecidableEq ℚ] :
   obtain rfl : inst = fun a b ↦ Classical.propDecidable (a = b) := Subsingleton.elim _ _
   have h := curve389Model.toAffine.pow_rank_le_card_selmerGroup₂ (fun _ : Unit ↦ ℝ)
   rw [@card_ker_nsmul_two_curve389Model fun a b ↦ Classical.propDecidable (a = b), mul_one] at h
-  have h2 := h.trans card_selmerGroup₂_curve389Model_le_four
+  have h2 := h.trans (card_selmerGroup₂_curve389Model_le_four _)
   by_contra hr
   rw [not_le] at hr
   have h8 := Nat.pow_le_pow_right two_pos (hr : 3 ≤ _)
@@ -408,17 +410,18 @@ theorem finrank_point_curve389a1 : finrank ℤ (curve389a1.baseChange ℚ).toAff
   exact finrank_point_curve389Model_le_two
 
 /-- The rank of the model is 2, whichever decidable equality the group law uses. -/
-private theorem finrank_point_curve389Model [inst : DecidableEq ℚ] :
+theorem finrank_point_curve389Model [inst : DecidableEq ℚ] :
     finrank ℤ curve389Model.toAffine.Point = 2 := by
   obtain rfl : inst = instDecidableEqRat := Subsingleton.elim _ _
   exact pointEquiv389.toIntLinearEquiv.finrank_eq.trans finrank_point_curve389a1
 
 open scoped Classical in
 /-- **`#Sel₂ = 4`**: `2^rank · #E[2] = 4 ≤ #Sel₂ ≤ 4`, so `Sel₂ = E(ℚ)/2E(ℚ)`. -/
-theorem card_selmerGroup₂_curve389Model_eq_four :
-    Nat.card (curve389Model.toAffine.selmerGroup₂ (𝓞 ℚ) (fun _ : Unit ↦ ℝ)) = 4 := by
-  refine le_antisymm card_selmerGroup₂_curve389Model_le_four ?_
-  have h := curve389Model.toAffine.pow_rank_le_card_selmerGroup₂ (fun _ : Unit ↦ ℝ)
+theorem card_selmerGroup₂_curve389Model_eq_four {ι : Type*} (Loc : ι → Type*)
+    [(i : ι) → Field (Loc i)] [(i : ι) → Algebra ℚ (Loc i)] :
+    Nat.card (curve389Model.toAffine.selmerGroup₂ (𝓞 ℚ) Loc) = 4 := by
+  refine le_antisymm (card_selmerGroup₂_curve389Model_le_four Loc) ?_
+  have h := curve389Model.toAffine.pow_rank_le_card_selmerGroup₂ Loc
   rw [@card_ker_nsmul_two_curve389Model fun a b ↦ Classical.propDecidable (a = b), mul_one,
     @finrank_point_curve389Model fun a b ↦ Classical.propDecidable (a = b)] at h
   simpa using h

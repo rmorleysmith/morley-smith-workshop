@@ -339,17 +339,18 @@ theorem card_selmerGroupA_empty_curve5077Model_le :
   exact ⟨Nat.mul_pos (by norm_num) hk0, (Nat.mul_le_mul_left _ hk).trans (by norm_num)⟩
 
 open scoped Classical in
-/-- **`2·#Sel₂(W/ℚ) ≤ #A(∅, 2)`.** The norm class on `A(∅, 2)` kills `Sel₂` and is nontrivial at
-`−1`. -/
-theorem two_mul_card_selmerGroup₂_curve5077Model_le :
-    2 * Nat.card (curve5077Model.toAffine.selmerGroup₂ (𝓞 ℚ) (fun _ : Unit ↦ ℝ)) ≤
+/-- **`2·#Sel₂(W/ℚ) ≤ #A(∅, 2)`**, for every family `Loc` of auxiliary local conditions. The norm
+class on `A(∅, 2)` kills `Sel₂` and is nontrivial at `−1`. -/
+theorem two_mul_card_selmerGroup₂_curve5077Model_le {ι : Type*} (Loc : ι → Type*)
+    [(i : ι) → Field (Loc i)] [(i : ι) → Algebra ℚ (Loc i)] :
+    2 * Nat.card (curve5077Model.toAffine.selmerGroup₂ (𝓞 ℚ) Loc) ≤
       Nat.card (curve5077Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) := by
   have hA := card_selmerGroupA_empty_curve5077Model_le
   have : Finite (curve5077Model.toAffine.selmerGroupA (𝓞 ℚ) ∅) :=
     Nat.finite_of_card_ne_zero hA.1.ne'
   let φ := curve5077Model.toAffine.normM.domRestrict
       (curve5077Model.toAffine.selmerGroupA (𝓞 ℚ) ∅)
-  have hker : Nat.card (curve5077Model.toAffine.selmerGroup₂ (𝓞 ℚ) fun _ : Unit ↦ ℝ) ≤
+  have hker : Nat.card (curve5077Model.toAffine.selmerGroup₂ (𝓞 ℚ) Loc) ≤
       Nat.card φ.ker := by
     refine Nat.card_le_card_of_injective
       (fun m ↦ ⟨⟨m, selmerGroup₂_curve5077Model_le_selmerGroupA_empty _ m.2⟩, by
@@ -393,9 +394,10 @@ theorem two_mul_card_selmerGroup₂_curve5077Model_le :
 
 open scoped Classical in
 /-- **`#Sel₂(W/ℚ) ≤ 8`**, from `2·#Sel₂ ≤ #A(∅, 2) ≤ 16`. -/
-theorem card_selmerGroup₂_curve5077Model_le_eight :
-    Nat.card (curve5077Model.toAffine.selmerGroup₂ (𝓞 ℚ) (fun _ : Unit ↦ ℝ)) ≤ 8 := by
-  have h := two_mul_card_selmerGroup₂_curve5077Model_le
+theorem card_selmerGroup₂_curve5077Model_le_eight {ι : Type*} (Loc : ι → Type*)
+    [(i : ι) → Field (Loc i)] [(i : ι) → Algebra ℚ (Loc i)] :
+    Nat.card (curve5077Model.toAffine.selmerGroup₂ (𝓞 ℚ) Loc) ≤ 8 := by
+  have h := two_mul_card_selmerGroup₂_curve5077Model_le Loc
   have hA := card_selmerGroupA_empty_curve5077Model_le.2
   omega
 
@@ -408,7 +410,7 @@ noncomputable def pointEquiv5077 :
   exact Point.addEquivVariableChange (curve5077a1.baseChange ℚ) variableChange5077
 
 /-- `W(ℚ)[2]` is trivial, whichever decidable equality the group law is built from. -/
-private theorem card_ker_nsmul_two_curve5077Model [inst : DecidableEq ℚ] :
+theorem card_ker_nsmul_two_curve5077Model [inst : DecidableEq ℚ] :
     Nat.card (nsmulAddMonoidHom (α := curve5077Model.toAffine.Point) 2).ker = 1 := by
   obtain rfl : inst = instDecidableEqRat := Subsingleton.elim _ _
   have hbot : (nsmulAddMonoidHom (α := curve5077Model.toAffine.Point) 2).ker = ⊥ := by
@@ -427,7 +429,7 @@ private theorem finrank_point_curve5077Model_le_three [inst : DecidableEq ℚ] :
   obtain rfl : inst = fun a b ↦ Classical.propDecidable (a = b) := Subsingleton.elim _ _
   have h := curve5077Model.toAffine.pow_rank_le_card_selmerGroup₂ (fun _ : Unit ↦ ℝ)
   rw [@card_ker_nsmul_two_curve5077Model fun a b ↦ Classical.propDecidable (a = b), mul_one] at h
-  have h2 := h.trans card_selmerGroup₂_curve5077Model_le_eight
+  have h2 := h.trans (card_selmerGroup₂_curve5077Model_le_eight _)
   by_contra hr
   rw [not_le] at hr
   have h16 := Nat.pow_le_pow_right two_pos (hr : 4 ≤ _)
@@ -441,17 +443,18 @@ theorem finrank_point_curve5077a1 :
   exact finrank_point_curve5077Model_le_three
 
 /-- The rank of the model is 3, whichever decidable equality the group law uses. -/
-private theorem finrank_point_curve5077Model [inst : DecidableEq ℚ] :
+theorem finrank_point_curve5077Model [inst : DecidableEq ℚ] :
     finrank ℤ curve5077Model.toAffine.Point = 3 := by
   obtain rfl : inst = instDecidableEqRat := Subsingleton.elim _ _
   exact pointEquiv5077.toIntLinearEquiv.finrank_eq.trans finrank_point_curve5077a1
 
 open scoped Classical in
 /-- **`#Sel₂ = 8`**: `2^rank · #E[2] = 8 ≤ #Sel₂ ≤ 8`, so `Sel₂ = E(ℚ)/2E(ℚ)`. -/
-theorem card_selmerGroup₂_curve5077Model_eq_eight :
-    Nat.card (curve5077Model.toAffine.selmerGroup₂ (𝓞 ℚ) (fun _ : Unit ↦ ℝ)) = 8 := by
-  refine le_antisymm card_selmerGroup₂_curve5077Model_le_eight ?_
-  have h := curve5077Model.toAffine.pow_rank_le_card_selmerGroup₂ (fun _ : Unit ↦ ℝ)
+theorem card_selmerGroup₂_curve5077Model_eq_eight {ι : Type*} (Loc : ι → Type*)
+    [(i : ι) → Field (Loc i)] [(i : ι) → Algebra ℚ (Loc i)] :
+    Nat.card (curve5077Model.toAffine.selmerGroup₂ (𝓞 ℚ) Loc) = 8 := by
+  refine le_antisymm (card_selmerGroup₂_curve5077Model_le_eight Loc) ?_
+  have h := curve5077Model.toAffine.pow_rank_le_card_selmerGroup₂ Loc
   rw [@card_ker_nsmul_two_curve5077Model fun a b ↦ Classical.propDecidable (a = b), mul_one,
     @finrank_point_curve5077Model fun a b ↦ Classical.propDecidable (a = b)] at h
   simpa using h
@@ -465,7 +468,7 @@ theorem classNumber_factor_curve5077Model (p : curve5077Model.toAffine.f.Factors
   obtain ⟨θ, hmin, hgen, -⟩ :=
     exists_generator_curve5077Model (default : curve5077Model.toAffine.f.Factors)
   refine le_antisymm (Cubic20308.classNumber_le_two hmin hgen) ?_
-  have h2 := two_mul_card_selmerGroup₂_curve5077Model_le
+  have h2 := two_mul_card_selmerGroup₂_curve5077Model_le (fun _ : Unit ↦ ℝ)
   rw [card_selmerGroup₂_curve5077Model_eq_eight, card_selmerGroupA_empty_curve5077Model_eq] at h2
   let e := factorEquivCurve5077Model (default : curve5077Model.toAffine.f.Factors)
   have : Finite (ClassGroup (curve5077Model.toAffine.ringOfIntegersFactor (𝓞 ℚ) default)) :=
