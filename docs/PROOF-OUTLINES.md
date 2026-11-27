@@ -4716,3 +4716,25 @@ used. Not Lean yet (9(b), 9(c)).
 6. **The field of 148.** A prime containing 2 contains `4θ` and 2, hence `θ³ = 4θ − 2`, hence `θ`, hence the maximal
    ideal `(θ)` (norm 2, so prime, and nonzero). Steps 2 and 5 apply with `w = (θ)`: `v₂(N θ) = v₂(−2) = 1`, and
    `N a` odd for `a ∉ (θ)` gives `v₂(N a) = 0`.
+
+### S51 stage 9(c). The rank of 37a1 is 1 (`tau-track/TauTrack/S51/Rank37.lean`, 27 Nov 2026)
+
+1. **Model.** `y ↦ y − 1/2` takes `y² + y = x³ − x` to `W : y² = x³ − x + 1/4`, of discriminant 37. Points of the two
+   curves correspond as groups (TauCeti's `addEquivVariableChange`).
+2. **The field.** `f = x³ − x + 1/4` has no rational root, since a root `x` gives the root `2x` of `X³ − 4X + 2`,
+   which has no root modulo 3. So `A = ℚ[T]⧸(f)` is a cubic field, and `θ = 2T` is an integer of minimal
+   polynomial `X³ − 4X + 2` that generates it: `Cubic148` applies (class number 1, unit rank 2, `N θ = −2`).
+3. **Unramified away from 2.** Outside the place 2 the coefficients `0, −1, 1/4` are integral and
+   `disc f = 37/16` has valuation `≥ exp(−1)`, so TauCeti's comparison puts `Sel₂` in `A({2}, 2)`.
+4. **Unramified at 2.** A Selmer class `[u]` has `N u` a square. Its component in the field factor has the same
+   norm (one factor). The only prime of the factor ring above 2 is carried to `(θ) ⊂ 𝓞 K`, through an isomorphism
+   of integral closures of `ℤ` (TauCeti's `tower_bot`, then `IsIntegralClosure.equiv`). There, 9(b) gives
+   `v_θ(u) = −v₂(N u)`, which is even. So `Sel₂ ≤ A(∅, 2)`.
+5. **Count.** `#A(∅, 2) = 2^{r+1}·#Cl[2] = 2³·1 = 8`.
+6. **Cuts.** Let `φ = (norm class, sign at the smallest real root e)` on `A(∅, 2)`. Selmer classes lie in `ker φ`
+   (norm condition; TauCeti's real local condition). `φ(−1)` has norm class `[−1] ≠ 1`, since `−1` is not a square
+   in `ℚ`. `t = 2T − 1` is a unit (`(2T − 1)(4T² + 2T − 3) = 1 + 2(4T³ − 4T + 1)`), so `[t] ∈ A(∅, 2)`;
+   `N t = (−2)³·f(1/2) = 1`, and `t(e) = 2e − 1 < 0` (`e < −1` by the intermediate value theorem on `[−2, −1]`).
+   So `1, φ(−1), φ(t), φ(−1)φ(t)` are distinct, `#range φ ≥ 4`, and `#Sel₂ ≤ #ker φ = 8/#range φ ≤ 2`.
+7. **Rank.** `2^{rank}·#E[2] ≤ #Sel₂ ≤ 2`, `E[2] = 0` (torsion-free, stage 8(b)), so `rank ≤ 1`; TauCeti gives
+   `rank ≥ 1`. Then `2 = 2^{rank} ≤ #Sel₂ ≤ 2`, and a finitely generated torsion-free group of rank 1 is `ℤ`.
