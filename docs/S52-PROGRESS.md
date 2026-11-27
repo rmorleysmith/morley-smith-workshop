@@ -1,7 +1,9 @@
 # S52 progress: our own constructions in Lean, each pushed until blocked or done
 
-Started 27 November 2026, straight after S51 (`docs/S51-PACKAGE.md`, §10 has the proposal). This is not a Ralph loop:
-the work is done directly in the session, one step at a time, each step verified and committed.
+Started 27 November 2026, straight after S51 (`docs/S51-PACKAGE.md`, §10 has the proposal). Step 1 was done directly
+in the session; from step 1(b) on the work ran as a loop (`docs/RALPH-S52.md`), one step at a time, each step
+verified and committed. **Complete, 27 November 2026**: every row of the queue is done or has a stated status with
+a sheet; the account for readers outside the project is `docs/S52-PACKAGE.md`.
 
 **Grading tags.** As in S51: `[Lean]` proved in Lean, no `sorry`, standard axioms; `[script]` asserted by a script;
 `[source, P]`, `[source, S]`, `[memory]`, `[hand]`, `[speculation]`. No statement here claims novelty, or progress on
@@ -116,7 +118,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 | 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | **done** (27 Nov 2026): `weilFamily k`, the members `[[−Wᴴ, −W], [1, 1]]` with `−i(W − Wᴴ) > 0`: connected, invertible, containing every seed, and polarised by the one form `−i√d·Ω` with entries in `ℚ(√−d)`; `weil_algebraic_on_weilFamily` fires S48's transport theorem on it | `S52/SeedFamily.lean` |
 | 6 | Stage 13's Lefschetz step in Lean | **done for fourfolds** (27 Nov 2026): at `k = 2` the invariants of `sp₄` on `Λ(M* ⊕ M)` are spanned by `A`, `B`, `π` in degree 2 (dimension 3) and by their six products in degree 4 (dimension 6), where the Weil classes live. General `k` is open, with the sheet CS-Lef | `S52/LefschetzSeed.lean`, `LefschetzSeedData.lean`; `lefschetz_seed_certs.py`; sheet CS-Lef |
 | 7 | Euler-system pieces (cyclotomic norm relation; `(σ − 1)D = m − N`; Siegel distribution relation; `Δ ≡ η^aη_p^a (mod p)`; block-diagonal restriction) | **in progress**: 7(a), 7(b) done: both are already in TauCeti (found by the search); stated over `ℚ` in the lead's form, and the derivative on a character added. 7(c) done: **the distribution relation of Siegel functions** `∏_{N·s ≡ r} g_s = c·g_r` on the `N × N` grid (not in TauCeti), in two halves. 7(d) done: `τ(n) ≡ c_n(η(z)ᵃη(pz)ᵃ) (mod p)` for the six primes `p = 2, 3, 5, 7, 11, 23`. 7(e) done: the restriction was already in `Siegel/BlockRestriction.lean`; added: a Siegel cusp form of degree 2 and weight `< 12` vanishes on the diagonal. **Step 7 (a)–(e) complete.** The cubes lead (queue row 6) is done as far as two finite checks reach: `Cubes.lean`, `ParityCube.lean`; queue row 6b done: **rank 0 and `#E(ℚ) = 3` for `y² + y = x³`, and Fermat's theorem for exponent 3 from the descent** (`Cubic108.lean`, `ParityAtPrime.lean`, `Rank27.lean`, `CubeFermat.lean`) | `S52/EulerPieces.lean`, `S52/SiegelDistribution.lean`, `S52/TauEtaCongruence.lean`, `S52/DiagonalVanishing.lean`, `S52/Cubes.lean`, `S52/ParityCube.lean` |
-| 8 | The shareable package | **in progress** (27 Nov 2026): `docs/S52-PACKAGE.md` written; the dictionary entries and the final ROADMAP row are next | `docs/S52-PACKAGE.md` |
+| 8 | The shareable package | **done** (27 Nov 2026): `docs/S52-PACKAGE.md`, `docs/DICTIONARY.md` §13, ROADMAP row S52 | `docs/S52-PACKAGE.md` |
 
 ## Step 1: 11a3 has rank 0, and the image at 2 was not needed (27 Nov 2026)
 
@@ -1269,7 +1271,7 @@ lemma (two Mathlib files mention sparse matrices in prose only), so `toMatR`, `m
 |---|---|---|---|
 | Step 4: `n = 4` in Lean | S51's table (10(b)) is complete for `n ≤ 4`; S51's ledger row "`n = 4` dropped from Lean" is closed | done; the S51 row is annotated | S51-PROGRESS |
 | Step 4: 36 Hodge classes on `E_i⁴`, all products of divisors | S48 6(c)'s Weil classes on `E_i⁴` (`Re, Im` of the `Λ⁴` form) lie in the span of products of divisors; S43's open item "`Λ⁴` in Lean" has its dimension count, in the coordinate model | recorded; expressing S48's two classes in the 36 products is not done | — |
-| Step 4: only the selected products are stated | "every product of two divisor classes is killed by `M`" (the easy inclusion) for all 100 and 256 products: the same `wedge_support` evaluation, on more pairs | open, small; not needed for the span | — |
+| Step 4: only the selected products are stated | "every product of two divisor classes is killed by `M`" (the easy inclusion) for all 100 and 256 products: the same `wedge_support` evaluation, on more pairs | **closed** (queue row 8(c)): a product of killed classes is killed, by TauCeti's Leibniz rule (`wedge_mem_ker_lieMap`), with no evaluation | row 8(c) |
 | Step 4: `d = 2` | S51 10(c) `[script]`: the integral index is 1, so `d = 2` is an artefact of the left inverse. A certificate with `d = 1` would give the integral statement in Lean | open; needs a unimodular completion of `B` instead of a left inverse on pivot rows | — |
 | Step 4: sparse rows and `toMatR_mul` | the same lemmas would take `n = 5, 6` (`C(10, 4) = 210` and `C(12, 4) = 495` coordinates in degree 4) and codimension 3 on `E⁶` (S51 10(c)), at the cost of longer lists | not attempted | — |
 | Step 4: the bridge to `ExteriorAlgebra` | unchanged from S51 (CS5): the statements are about the coordinate model | open, S51's sheet | S51-PROGRESS |
@@ -1697,7 +1699,7 @@ analogue for sums over `ℤ`, `Topology/Algebra/InfiniteSum/NatInt.lean`).
 | From | Implication | Status | Where |
 |---|---|---|---|
 | `siegelFunction_prod_grid` | for `r` rational with denominator `M`, the functions `g_s` of level `NM` multiply to those of level `M`: the distribution relation on `(ℚ/ℤ)²` | done in the form stated; the reduction modulo `ℤ²` uses TauCeti's `siegelFunction_add_intCast` and is not written out | — |
-| The constant | closed form `(−1)^{N+1}e^{πi(N−1)(r₁ − r₂ − (N+1)/2)/2}` `[hand]`; a 12th power removes it for rational `r` | open, small | — |
+| The constant | closed form `(−1)^{N+1}e^{πi(N−1)(r₁ − r₂ − (N+1)/2)/2}` `[hand]`; a 12th power removes it for rational `r` | **closed** (queue row 10(b)): `siegelFunction_prod_grid'` | row 10(b) |
 | `r = 0` | the relation with the origin removed, `∏_{s ≠ 0, N·s = 0} g_s = const`, generalising TauCeti's `g₀g₁g₂ = 2ζ₈` | open: needs the limit `g_r/(1 − w)` as `r → 0`, or a direct product computation with `η` | — |
 | `sum_bernoulliFun_two` | the general `Σ_{a<N} N^{k−1}B_k((x + a)/N) = B_k(x)` (Raabe) | recorded; only `k = 2` is needed here | — |
 | The two halves as norms for two isogenies | Kato's norm relations are these relations for the Siegel units on `Y(N)`, pushed to `K₂`; with step 7(a) the pattern "norm = Euler factor applied below" has both its cyclotomic and its modular instance of the distribution half | recorded; the `K₂` side is out of reach | CS-R2 |
@@ -1780,7 +1782,7 @@ Mathlib `FiniteField.PowerSeries.expand_card`. TauCeti has `Δ` as an eigenform
 |---|---|---|---|
 | `ramanujanTau_modEq_etaPair` | S47 stage 1's six congruences are in Lean; S48 7(a) is the case `p = 11` | done | this entry |
 | `p = 23`, `a = 1` | `τ(n) (mod 23)` is given by the coefficients of `η(z)η(23z)`, which are 0, 1, 2 or −1 according to how `x³ − x − 1` splits modulo `n` prime `[memory]` | recorded; the splitting statement needs the dihedral form, not in Lean | S51 stage 14 |
-| The six forms | each `η(z)ᵃη(pz)ᵃ` is a cusp form of weight `a` on `Γ₀(p)` with a character, by TauCeti's `etaQuotientCuspForm` | open, small: an application of the library criterion | — |
+| The six forms | each `η(z)ᵃη(pz)ᵃ` is a cusp form of weight `a` on `Γ₀(p)` with a character, by TauCeti's `etaQuotientCuspForm` | **closed** (queue row 9, a side session): `etaPairCuspForm`, on `Γ₁(p)`; and the space is a line, the form a Hecke eigenform | row 9 |
 | `p = 2, 3, 5, 7` | `τ(n)` modulo 2, 3, 5, 7 also has closed forms in divisor sums (Ramanujan) `[memory]`; they follow from congruences between these eta products and Eisenstein series | recorded; not attempted | — |
 | The cycle shapes `1ᵃpᵃ` of `M₂₄` | the other 15 shapes of S51 stage 14 are not pure powers of one prime and have no congruence of this kind with `Δ` | recorded | S51 stage 14 |
 
@@ -1862,7 +1864,7 @@ done), `Siegel/FourierJacobi.lean` (`fjCoeff`, `hasSum_fourierJacobi`, `summable
 |---|---|---|---|
 | 7(e) as listed | the restriction of Siegel forms to block-diagonal matrices is `SiegelModularForm.restrictLeft`, already in `Siegel/BlockRestriction.lean` | done before S52; found by the search | — |
 | `apply_diag_eq_zero` | Igusa's `χ₁₀` vanishes on the diagonal; `1/χ₁₀` has its pole there (A23, experiment 5) | done as a statement about every cusp form of weight `< 12`; `χ₁₀` itself is not in Lean | PHYSICS-LINKS A23 |
-| `fjZeroCusp` at weight 12 | each `φ_c(τ, 0)` is a multiple of `Δ(τ)` (the space is one-dimensional, Mathlib's `rank_eq_one_of_weight_eq_twelve`), so `F(τ, 0, τ′) = Δ(τ)·g(τ′)`, and by the swap symmetry `g` is a multiple of `Δ`: `F(diag) = c·Δ(τ)Δ(τ′)` | open, small: one more step with the same tools | — |
+| `fjZeroCusp` at weight 12 | each `φ_c(τ, 0)` is a multiple of `Δ(τ)` (the space is one-dimensional, Mathlib's `rank_eq_one_of_weight_eq_twelve`), so `F(τ, 0, τ′) = Δ(τ)·g(τ′)`, and by the swap symmetry `g` is a multiple of `Δ`: `F(diag) = c·Δ(τ)Δ(τ′)` | **closed** (queue row 10(b)): `exists_apply_diag_eq` | row 10(b) |
 | The order of vanishing | `∂²F/∂z²` at `z = 0` has weight `k + 2` in each variable; for `χ₁₀` it is `c·Δ(τ)Δ(τ′)` | open: needs the Taylor expansion of a Jacobi form in `z` (`Siegel/JacobiHolomorphic.lean` has the holomorphy) | — |
 | A cusp form of degree 2 in Lean | `χ₁₀` as a product of the ten even theta constants, or as a Maass lift | open; `Siegel/Maass.lean` and `Siegel/ThetaForm.lean` are the starting points | — |
 
@@ -2374,7 +2376,7 @@ with ours; `maskCoordsEquiv` is built on our own index map).
 |---|---|---|---|
 | `maskCoords_lieMap` | S51 stage 10(b)'s theorems for `n = 2, 3` (`d = 4, 6`) transfer in the same way | not restated: one line each with `bitFacts_four`, `bitFacts_six`; left for the sweep (row 10) | row 10 |
 | `maskCoords_lieMap` | step 6's `spInv` (ten generators given by tables) is the common kernel of ten `lieMap`s | open: row 8(d) | CS-Bridge |
-| `BitFacts d` by a finite check | the statement for every `d` | open, small in kind but five lemmas: not needed for any result in the corpus (all use `d ≤ 8`); recorded on CS-Bridge | CS-Bridge |
+| `BitFacts d` by a finite check | the statement for every `d` | open, recorded on the sheet CS-Bridge: five lemmas on `Nat.testBit`; not needed for any result in the corpus (all use `d ≤ 8`) | CS-Bridge |
 | `maskCoordsEquiv` vs TauCeti's `piEquiv` | the two coordinate systems differ by a permutation of `Fin N`, or are equal | not checked; nothing depends on it | — |
 | The kernel of `lieMap k J` | rational classes of type `(p, p)` (`typeSubmodule`) | open: row 8(d) | CS-Bridge |
 
@@ -2645,7 +2647,7 @@ symplectic invariants (its first fundamental theorem is for the orthogonal group
 | From | Implication | Status | Where |
 |---|---|---|---|
 | Rows 8(a)–(d) | every theorem of steps 4 and 6 is restated about Mathlib's exterior powers and TauCeti's `lieMap`, `wedge`, `typeSubmodule` | done; CS-Bridge closed | CS-Bridge |
-| `spGen_eq_toLin'`, `spE_mem` | the ten generators span `sp₄`, so `spInvariants` is the space of invariants of the Lie algebra | open, small: ten vectors of `ℤ¹⁶` independent; taken into the sweep (row 10) | row 10 |
+| `spGen_eq_toLin'`, `spE_mem` | the ten generators span `sp₄`, so `spInvariants` is the space of invariants of the Lie algebra | **closed** (queue row 10(a)): `spE_linearIndependent`; `dim sp₄ = 10` is `[hand]` | row 10(a) |
 | `spInvariants_two_eq_span` | `weilRe_model_mem`, `weilIm_model_mem` (step 6) as statements about elements of `⋀⁴ ℚ⁸` | not restated: they are polynomials in `A`, `B`, `π`, hence invariant by `wedge_mem_ker_lieMap`; the tie to S48's Weil classes is the open part | CS-Bridge item 4 |
 | Lie algebra versus group | invariants of `Sp(M)` | not in Lean; stated as a limit in the package | CS-Lef |
 
@@ -3200,4 +3202,4 @@ Of these, (A) is the nearest to a step of this loop; it is not in the queue, and
 | 9 | `η(z)ᵃη(pz)ᵃ` as a cusp form (`EtaPairForm.lean`), its `q`-expansion equal to `etaPairSeries` | 7(d) | done by a side session, and more (`EtaPairEigen.lean`: the space of cusp forms is a line; Hecke eigenform; Hecke relations for `c(n)`); verified and committed by the loop on 27 Nov 2026 |
 | 10(a) | Sweep, first part: `θ_A + θ_B = θ_C + θ_D` by the Sturm bound; the Bianchi relation among the three pairings; S51's `n = 2, 3` through the bridge; the ten generators of `sp₄` independent; (products of divisor classes killed: closed in row 8(c)) | 3, 4, 6 | done (`ThetaRelation37.lean`, `Bianchi.lean`, `HodgeSmall.lean`, `spE_linearIndependent`) |
 | 10(b) | Sweep, second part: the closed constant of `siegelFunction_prod_grid` (7(c)); `F(diag) = c·Δ(τ)Δ(τ′)` at weight 12 (7(e)); a `d = 1` certificate on `E⁴` (4) | 4, 7 | done as far as stated: the constant is closed (`siegelFunction_prod_grid'`); at weight 12, `F(diag(τ, τ′)) = c·Δ(τ)Δ(τ′)` (`exists_apply_diag_eq`); the `d = 1` certificate open with the sheet CS-Integral (integrally true by `[script]`) |
-| 11 | Step 8: the package | 8 | `docs/S52-PACKAGE.md` written (27 Nov 2026); `docs/DICTIONARY.md` §13 and the final ROADMAP row next |
+| 11 | Step 8: the package | 8 | done (27 Nov 2026): `docs/S52-PACKAGE.md`, `docs/DICTIONARY.md` §13, ROADMAP row S52 |

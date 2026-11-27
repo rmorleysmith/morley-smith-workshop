@@ -850,3 +850,131 @@ codimension-2 cycle `Δ₁₂₃ − Δ₁₂ − Δ₁₃ − Δ₂₃ + Δ₁ 
 height is the derivative of the triple-product `L`-function at the centre (Gross–Kudla 1992, `[source, P]`, on Shimura
 curves of squarefree level). *Example:* the local factor of `f ⊗ f ⊗ f` at a good prime is `Sym³` times the square of
 the factor of `f` at `s − 1` `[Lean: tripleProduct_local]`; the cycle itself is construction sheet CS-R2.
+
+## 13. Our own constructions in Lean: parity descents, the bridge to the exterior algebra, eta eigenforms (S52 step 8, 27 Nov 2026)
+
+Tags as in `docs/S52-PROGRESS.md`. The Lean files are in `tau-track/TauTrack/S52/`; the account is
+`docs/S52-PACKAGE.md`. Every example is proved in the Lean named.
+
+**Parity descent** (old: "infinite descent at 2"; the argument that `√2` is irrational, on a pair of quadrics). In
+a 2-descent with cubic field `K = ℚ(β)`, a class `η` is excluded for rational points by writing
+`x − T = η·s²` with `s = U + Vβ + Wβ²`, comparing the coefficients of `1, β, β²`, clearing denominators, and
+showing that the resulting equations force every unknown to be even modulo a power of 2; halving gives the same
+equations, so there is no solution. It replaces the computation of the image of `E(ℚ₂)`. *Example:* 11a3, modulo 4
+`[Lean: no_rat_point, eta_mul_sq_ne_point, finrank_point_curve11a3]`; `y² + y = x³`, modulo 4
+`[Lean: no_rat_cube_point, cubeEta_mul_sq_ne_point]`.
+
+**Second check** (old: "the unit is not a square"). In the same descent, that the surviving unit `η` is a non-trivial
+class. It is detected at a prime where `η` reduces to a non-residue, which need not be 2. *Example:* in `ℚ(∛2)`,
+`η = −(1 + β)` reduces to 2 modulo the prime `(β − 2)` above 5, a non-residue
+`[Lean: zero_of_cube_one_mod_five, cubeEta_mul_sq_ne_one]`.
+
+**Removing a prime by the norm** (old: "the class is unramified at `p` because its norm is a square"). If there is
+one prime `(θ)` above `p`, of norm `p`, then the valuation of a class at `(θ)` is the `p`-adic valuation of its
+norm; a square norm gives an even valuation, so `p` leaves the bad set. *Example:* 2 and 3 for `y² + y = x³`
+`[Lean: two_dvd_toAdd_valuationOfNeZero_of_isSquare (S52, for a prime p), Cubic108.eq_span_one_sub_of_three_mem]`.
+
+**Isogeny from Vélu's formulas** (old: "quotient by a finite subgroup"). For a finite subgroup `Φ` of `E`, the
+quotient map `E → E/Φ` in coordinates: `X′` is `x` plus the sum of the translates of `x` by the non-zero points of
+`Φ`, minus constants. *Example:* the 5-isogeny `X₁(11) → X₀(11)` (11a3 → 11a1), one identity of rational functions
+`[Lean: equation_veluX11_veluY11, isogeny11]`; isogenous curves have the same rank
+`[Lean: finrank_point_curve11a2]`.
+
+**Fermat for cubes from a curve** (old: "Euler's theorem by descent on a curve of conductor 27"). A solution of
+`r³ + s³ = t³` gives the point `(rt/s², r³/s³)` of `y² + y = x³`; the curve has rank 0 and three rational points,
+all with `x = 0`. *Example:* `[Lean: card_point_curve27a3, fermatLastTheoremFor_three_of_descent]`. Mathlib's proof
+of the same theorem (`fermatLastTheoremThree`) is a descent in `ℤ[ζ₃]` and is not used.
+
+**Checked certificate** (old: "a witness"; "certifying linear algebra"). An object found by a script whose
+correctness Lean verifies by a finite computation, so that the theorem does not depend on the script. Two kinds are
+used. For a kernel: integer matrices with `M·B = 0`, `C·B = d`, `d − B·C = X·M`, which squeeze `ker M` to the span
+of the columns of `B` over `ℚ` `[Lean: eq_span_sel_of_cert (S51), cert_noCM, cert_CM, lef_cert]`. For a linear
+consequence: an integer combination of given relations that isolates one unknown
+`[Lean: cuspIntegral_eq_zero_of_certificate, cert37_sum, cert389_sum]`.
+
+**Manin symbol** (old: "modular symbol attached to a coset"). For a cusp form `f` of weight 2 on `Γ₀(N)` and
+`g ∈ SL₂(ℤ)`, the integral of `f` from `g·0` to `g·∞`; it depends only on the bottom row of `g` modulo `N`, so on a
+point of the projective line over `ℤ/N` `[Lean: sym_eq_of_bottom_row]`. The Hecke operator `T₂` acts on symbols by
+four terms `[Lean: hecke_two_rowSym]`. *Example:* at `N = 37` and `N = 389`, `T₂ f = −2f` forces `∫₀^{i∞} f = 0`
+`[Lean: cuspIntegral_eq_zero_level37, cuspIntegral_eq_zero_level389]`.
+
+**Theta series of a lattice in a genus** (old: "the generating function of representation numbers"). For an even
+positive lattice `L` of rank 4 and level `N`, `θ_L = Σ_m r_L(2m)qᵐ` is a modular form of weight 2 on `Γ₀(N)`;
+lattices of one genus have theta series that differ by cusp forms. *Example:* four lattices `A, B, C, D` of level 37;
+`(θ_C − θ_D)/2` is a cusp form with the first twelve coefficients of 37a1
+`[Lean: cusp37a, qExpansion_form37a_coeff_eq]`; `θ_A + θ_B = θ_C + θ_D` `[Lean: thetaForm_add_eq]`.
+
+**Sturm bound, as a tool** (old: "a modular form is determined by finitely many coefficients"). A modular form of
+weight `k` on a group of index `μ` whose `q`-expansion vanishes beyond order `kμ/12` is zero. It turns a finite
+count into an identity. *Example:* at level 37 and weight 2 the bound is 6: seven vanishing coefficients give
+`T₂ f = −2f` `[Lean: heckeT_two_cusp37a]` and `r_A + r_B = r_C + r_D` for every norm
+`[Lean: representationNumber_add_eq]`.
+
+**Creation and contraction** (old: "exterior and interior multiplication"; in physics, creation and annihilation
+operators). On the exterior algebra `⋀ M` with basis `e_S`: creation by `b_p` sends `e_S` to `±e_{S ∪ p}` (or `0` if
+`p ∈ S`), contraction by the coordinate `b_s*` sends `e_S` to `±e_{S∖s}` (or `0` if `s ∉ S`); the sign is `(−1)` to
+the number of elements of `S` below. *Example:* TauCeti's `ι_mul_basis`, `contractLeft_coord_basis`.
+
+**Derivation induced by an endomorphism** (old: "the action of the Lie algebra `gl(M)` on forms"). `D_f(v₁ ∧ … ∧ v_k)
+= Σ_j v₁ ∧ … f(v_j) … ∧ v_k`; TauCeti's `ExteriorAlgebra.derivationOfEnd`, and `exteriorPower.lieMap k f` on
+`⋀ᵏ M`. It is a sum of creations after contractions: `D_f = Σᵢ f(bᵢ) ∧ (bᵢ* ⌟ ·)`
+`[Lean: derivationOfEnd_eq_sum]`. *Example:* for `f(b_s) = c(s)·b_{π s}`, the coefficient of `e_T` in `D_f e_S`
+carries the sign `(−1)` to the number of elements strictly between `s` and `π s`
+`[Lean: derivationOfEnd_basis_of_monomial, neg_one_pow_card_lt_add_card_lt]`.
+
+**Inversions** (old: "the sign of a shuffle"). For finite sets `S`, `T` of positions, the number of pairs `s ∈ S`,
+`t ∈ T` with `t < s`. `e_S · e_T = (−1)^{inversions}·e_{S ∪ T}` if `S`, `T` are disjoint, and `0` if not
+`[Lean: basis_mul_basis]`. *Example:* `S = {1, 2}`, `T = {0, 3}`: two inversions, sign `+`.
+
+**Mask dictionary** (old: "subsets as binary numbers"). A subset of `{0, …, d − 1}` written as the integer with
+those binary digits. Removing an element is subtracting a power of 2, adding one is adding a power of 2, disjointness
+is "bitwise and is zero", union is "bitwise or". With it the coordinate model of S51 and S52 is Mathlib's exterior
+power `[Lean: maskSet, maskCoordsEquiv, maskCoords_lieMap, maskCoords_wedge]`. *Example:* the mask `5 = 0101₂` is
+`{0, 2}`.
+
+**Type `(p, p)`, for a rational class** (old: "Hodge class", in linear algebra). For a complex structure `J` on a
+real vector space, a complexified `k`-vector has type `(p, q)` if the derivation of `J` multiplies it by `(p − q)i`
+(TauCeti's `exteriorPower.typeSubmodule`). A rational class of degree `2p` has type `(p, p)` exactly when the
+derivation of `J` kills it `[Lean: complexClass_mem_typeSubmodule_iff, rationalHodge_eq_ker]`. *Example:* on `E_i²`
+the rational classes of type `(1, 1)` have dimension 4, the owner's "four curves"
+`[Lean: finrank_rationalHodge_Ei_two_one]`; on `E_i⁴`, 16 and 36 in degrees 2 and 4.
+
+**Extension of scalars for an action** (old: "base change"). `⋀[A]^n (A ⊗ M) ≃ A ⊗ ⋀[R]^n M` (TauCeti's
+`equivBaseChange`), under which the derivation of `f ⊗ A` is the extension of the derivation of `f`
+`[Lean: equivBaseChange_symm_lieMap]`.
+
+**Lefschetz classes at the seed** (old: "invariants of the symplectic group"; Milne's Lefschetz classes). On
+`V = M* ⊕ M`, the classes killed by the symplectic Lie algebra of `M` acting by `(−Xᵀ, X)`. In degree 2 they are
+spanned by `A` (the form of `M`), `B` (its dual) and `π` (the pairing); in degree 4, for `dim M = 4`, by their
+products `[Lean: spInvariants_two_eq_span, spInvariants_four_eq_span]`.
+
+**The three pairings** (old: "the first Bianchi identity", in the physics reading). On `E⁴`, with
+`ω_{jk} = x_j ∧ y_k + x_k ∧ y_j`: `ω₀₁ ∧ ω₂₃ + ω₀₂ ∧ ω₁₃ + ω₀₃ ∧ ω₁₂ = 0` `[Lean: bianchi]`.
+
+**Weil family** (old: "abelian varieties of Weil type in a period domain"). The period matrices
+`[[−Wᴴ, −W], [1, 1]]` with `−i(W − Wᴴ)` positive definite: connected, of dimension `k²`, polarised by one form with
+entries in `ℚ(√−d)` `[Lean: weilFamily, isPolarisedBy_weilP, isPreconnected_weilFamily]`.
+
+**Eta pair** (old: "multiplicative eta product of two factors"). `η(z)ᵃη(pz)ᵃ` with `a(p + 1) = 24`:
+`(p, a) = (2, 8), (3, 6), (5, 4), (7, 3), (11, 2), (23, 1)`. It is a cusp form of weight `a` on `Γ₁(p)`, the only
+one up to scalars, hence a Hecke eigenform with multiplicative coefficients, and `τ(n)` is congruent to its `n`-th
+coefficient modulo `p` `[Lean: etaPairCuspForm, finrank_cuspForm_etaPair, heckeT_prime_etaPairCuspForm,
+ramanujanTau_modEq_etaPair]`. *Example:* `(11, 2)` is the form of 11a1.
+
+**Distribution relation** (old: "Kubert–Lang relation for Siegel units"). The product of the Siegel functions `g_s`
+over the `N²` points `s` with `N·s ≡ r` is a root of unity times `g_r`
+`[Lean: siegelFunction_prod_grid']`, the constant being `(−1)^{N+1}e^{πi(N−1)(r₀ − r₁ − (N+1)/2)/2}`.
+
+**Restriction to the diagonal** (old: "the Witt operator" on Siegel forms of degree 2). `F ↦ F(diag(τ, τ′))`, the
+restriction to products of two elliptic curves. For a cusp form it vanishes below weight 12 and is `c·Δ(τ)Δ(τ′)` at
+weight 12 `[Lean: apply_diag_eq_zero, exists_apply_diag_eq]`.
+
+**Named input** (old: "hypothesis"; "conditional on"). A hypothesis stated as a Lean structure, so that a
+conditional theorem shows what it assumes. The project's three checks: it does not contain the conclusion; it is
+true as stated; it has witness lemmas. *Example:* `BSDInputs11Three`, with the Manin input in lattice form
+`[Lean: bsdInputs11Three_iff]`; the earlier form of that input failed the first check and was corrected.
+
+**Construction sheet** (old: "notes on where we are stuck"). The record written when a result stops: the objects in
+our coordinates, how they interact, what was tried, what failed and why, what works nearby, what is missing, what
+to read. *Example:* CS-L37, CS-Lef, CS-Integral in `docs/S52-PROGRESS.md`; CS-Cubes and CS-Bridge are closed sheets,
+kept as the plans that were followed.
