@@ -2649,6 +2649,91 @@ symplectic invariants (its first fundamental theorem is for the orthogonal group
 | `spInvariants_two_eq_span` | `weilRe_model_mem`, `weilIm_model_mem` (step 6) as statements about elements of `⋀⁴ ℚ⁸` | not restated: they are polynomials in `A`, `B`, `π`, hence invariant by `wedge_mem_ker_lieMap`; the tie to S48's Weil classes is the open part | CS-Bridge item 4 |
 | Lie algebra versus group | invariants of `Sp(M)` | not in Lean; stated as a limit in the package | CS-Lef |
 
+## Queue row 10, first part: four small rows closed (27 Nov 2026)
+
+`tau-track/TauTrack/S52/ThetaRelation37.lean`, `Bianchi.lean`, `HodgeSmall.lean`, and `spE_linearIndependent` in
+`LefschetzExteriorPower.lean`: `[Lean]`, standard axioms, no `sorry`; `lake build` passes (24785 jobs). No named
+input. One calibration script of a second (in line, not kept): the signs of the relation among the three
+pairings. Outline: `docs/PROOF-OUTLINES.md`, "S52 queue row 10(a)".
+
+**Where we came from, where we are going.** The owner asked (27 Nov 2026, relayed) that rows marked "open, small"
+be proved and not left: "I don't want to end up stuck later because we didn't fill in a lemma that begged to be
+filled in." Eight such rows were collected in queue row 10. One was closed for free by the bridge (row 8(c)).
+This entry closes four more. Each uses a tool built earlier in S52, and two of them turn a finite check into a
+statement for all cases. Three rows remain for the second part of the sweep, then the package.
+
+**Objects and morphisms.** As in the steps they complete: the four lattices `A, B, C, D` of level 37 and their
+theta series `θ_L = Σ_m r_L(2m)qᵐ` (step 3); the classes `ω_{jk} = x_j ∧ y_k + x_k ∧ y_j` on `E⁴` (step 4); the
+ten generators of `sp₄` (step 6); the kernels of `J`, and of `e` and `f`, on `⋀ᵏ ℚ^{2n}` (row 8).
+
+**Result** `[Lean]`.
+1. **`θ_A + θ_B = θ_C + θ_D`** (`thetaForm_add_eq`), and **`r_A(2m) + r_B(2m) = r_C(2m) + r_D(2m)` for every
+   `m`** (`representationNumber_add_eq`). Step 3(b) had this for `m ≤ 12` by counting; the cusp form
+   `thetaRel37 = (θ_A − θ_C)/2 + (θ_B − θ_D)/2` has its first seven coefficients zero, and the Sturm bound at
+   level 37 is 6 (`thetaRel37_eq_zero`).
+2. **`ω₀₁ ∧ ω₂₃ + ω₀₂ ∧ ω₁₃ + ω₀₃ ∧ ω₁₂ = 0`** in `⋀⁴ ℚ⁸` (`bianchi`; `bianchi_algebra` in the exterior algebra).
+3. **`E²`, `E³`, `E_i²`, `E_i³` through the bridge** (`HodgeSmall.lean`): dimensions 3, 1 and 6, 6 without CM;
+   rational classes of type `(1, 1)` and `(2, 2)`: 4, 1 on `E_i²` and 9, 9 on `E_i³`; in each case degree 4 is
+   spanned by products of degree 2 (`rationalHodge_Ei_two_two_eq_span`, `rationalHodge_Ei_three_two_eq_span`,
+   `ker_lieMap_sl2_two_eq_span`, `ker_lieMap_sl2_three_eq_span`).
+4. **The ten generators of `sp₄` are linearly independent** (`spE_linearIndependent`): each has entry 1 at a
+   position where the other nine have 0 (`spE_spPos`).
+
+**Worked example 1: a finite count becomes an infinite statement.** The shells: `r_A(2) = 2`, `r_B(2) = 0`,
+`r_C(2) = 2`, `r_D(2) = 0`: `2 + 0 = 2 + 0`. At `m = 2`: `2 + 4 = 4 + 2`. Step 3(b) checked 13 such
+equalities. A modular form of weight 2 on `Γ₀(37)` has at most `2·38/12 = 6` zeros at the cusp `∞` unless it
+is zero; a form whose expansion begins at `q⁷` has 7. So the thirteen equalities force all of them: for every
+norm, the lattices `A` and `B` together represent it as often as `C` and `D` together.
+
+**Worked example 2: the relation by hand.** One of the six monomials of degree 4: `x₀ ∧ y₁ ∧ x₂ ∧ y₃`
+(positions `0, 3, 4, 7`). It occurs in `ω₀₁ω₂₃` as `(x₀y₁)(x₂y₃)`, sign `+`; in `ω₀₃ω₁₂` as
+`(x₀y₃)(x₂y₁)`, which is `e_{{0,7}}·e_{{4,3}}` after sorting, and bringing it to order costs a sign `−`; and
+not in `ω₀₂ω₁₃`. `+1 − 1 = 0`. Each of the six monomials occurs in exactly two of the three products, with
+opposite signs.
+
+**The picture.** Four points can be paired off in three ways: `(01)(23)`, `(02)(13)`, `(03)(12)`. Each pairing
+gives a class on `E⁴`, the product of two reduced diagonals. The three classes add up to zero. For a tensor
+with the symmetries of a curvature tensor the same three pairings of four indices satisfy
+`R_{0123} + R_{0231} + R_{0312} = 0`, the first Bianchi identity; the owner's side session made the connection
+through the count `20 = 4²(4² − 1)/12` (A23). So of the three pairings two are independent, and the space of
+`sl₂`-invariants of degree 4 has dimension `20` and not `21`.
+
+**Analogy** (analogy only; A23). Three ways to play a doubles tournament round with four players; the "sum
+over the three rounds" of an antisymmetric quantity vanishes.
+
+**What is not proved.** That the first two pairings are independent (it is visible from the monomials; not
+written). That `sp₄` has dimension 10, so that the ten generators are a basis (`[hand]`: `X = [[a, b], [c, −aᵀ]]`
+with `b`, `c` symmetric, `4 + 3 + 3`). Anything connecting the relation to an actual curvature tensor: that is
+S53's question.
+
+**Due diligence.** No named input. `representationNumber_add_eq` rests on `shells_add_eq` (kernel counts over
+boxes, step 3(b)) and TauCeti's Sturm bound. `bianchi` is stated with TauCeti's `wedge`; its twelve products are
+each checked by `decide` (disjointness, union, number of inversions).
+
+**Search record.** TauCeti: `ModularForm.sturm_bound_finiteIndex_SL2Z` (used through step 3(d)'s
+`cuspForm37_eq_zero_of_coeff`), `AlgebraicCurvature/ExteriorSquare.lean` (algebraic curvature tensors with
+`finrank = n²(n² − 1)/12`: the same count, on the symmetric square of `⋀²`; no map from our invariants to it is
+written).
+
+**Ladder line.**
+- **Rung.** Point ladder at 37 (the theta identity) and cycle ladder at `E²`, `E³`, `E⁴`.
+- **Twin.** `finrank_rationalHodge_Ei_two_one = 4` is the owner's base case "four curves give everything" (S43),
+  now in TauCeti's vocabulary of types.
+- **The eta quotient.** None.
+- **Landscape.** The genus of a quaternion order: `θ_A + θ_B = θ_C + θ_D` says the two pairs have the same
+  Eisenstein part, so the differences are cusp forms; the Fricke lead (Leads) is about how the classes pair up.
+
+**Ledger rows** (S52, queue row 10, first part).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| `representationNumber_add_eq` | step 3(b)'s row "`θ_A + θ_B = θ_C + θ_D` as modular forms" | closed | — |
+| `bianchi` | the lead "the three pairings and the Bianchi identity" | closed as a statement; independence of two of the three not written | Leads |
+| `bianchi` | a linear map from the `sl₂`-invariants of degree 4 to TauCeti's algebraic curvature tensors | open: S53 stage 5 (not started; the owner's to schedule) | `docs/S53-PLAN.md` |
+| `HodgeSmall.lean` | S51 stage 10(b)'s ledger row "the theorems are about the model" | closed for `n = 2, 3, 4` | S51-PROGRESS |
+| `spE_linearIndependent` | `spInvariants` is the space of invariants of all of `sp₄` | closed up to `dim sp₄ = 10` (`[hand]`) and linearity of `lieMap` in the operator (TauCeti) | — |
+| Remaining sweep rows | the constant of `siegelFunction_prod_grid`; `F(diag) = c·Δ(τ)Δ(τ′)` at weight 12; a `d = 1` certificate on `E⁴` | open: second part of row 10 | row 10 |
+
 ### CS-Bridge: from the bitmask model to TauCeti's exterior powers and Hodge types (sheet for queue row 8, 27 Nov 2026)
 
 **Closed, 27 Nov 2026**, except item 4 (the two `weilRe` of S48) and the general-`d` bit lemmas: items 1–3 were done in rows 8(a)–(d) (`FockDerivation.lean`, `MaskBridge.lean`, `MaskWedge.lean`, `HodgeExteriorPower.lean`, `HodgeType.lean`, `LefschetzExteriorPower.lean`).
@@ -2918,7 +3003,8 @@ Of these, (A) is the nearest to a step of this loop; it is not in the queue, and
   `docs/PHYSICS-LINKS.md` A23). In step 4's top block the products `ω₀₁ω₂₃`, `ω₀₂ω₁₃`, `ω₀₃ω₁₂` span a space of
   dimension 2. The one relation among them, with its signs, is one evaluation in step 4's model
   (`wedge_support`), and A23 reads it as the first Bianchi identity of a curvature tensor, with
-  `20 = n²(n² − 1)/12` the number of components of the Riemann tensor in four dimensions `[hand]`. Not done.
+  `20 = n²(n² − 1)/12` the number of components of the Riemann tensor in four dimensions `[hand]`. **Done** (queue
+  row 10(a), `Bianchi.lean`): `ω₀₁ ∧ ω₂₃ + ω₀₂ ∧ ω₁₃ + ω₀₃ ∧ ω₁₂ = 0`, the cyclic sum.
 
 - **Moments and the derivative at the centre** (the owner's question of 27 Nov 2026, relayed by a side session;
   the connections are that session's, `[hand]` unless marked).
@@ -2982,5 +3068,6 @@ Of these, (A) is the nearest to a step of this loop; it is not in the queue, and
 | 8(d)(i) | `hodgeCM` as the rational classes of `typeSubmodule k J p p` | 4 | done (`HodgeType.lean`: `rationalHodge_eq_ker`; on `E_i⁴`, types `(1, 1)` and `(2, 2)`: dimensions 16, 36, and `(2, 2)` spanned by products) |
 | 8(d)(ii) | `spInv` as the common kernel of `lieMap` of the ten generators; step 6 restated | 6 | done (`LefschetzExteriorPower.lean`: `spInvariants_two_eq_span`, `spInvariants_four_eq_span`). **Row 8 complete** |
 | 9 | `η(z)ᵃη(pz)ᵃ` as a cusp form (`EtaPairForm.lean`), its `q`-expansion equal to `etaPairSeries` | 7(d) | in a side session's hands (the file is in the tree, untracked, and builds); this loop records it when that session commits |
-| 10 | The sweep of rows marked "open, small": products of two divisor classes killed by `M` on `E⁴` (step 4; **closed in row 8(c)** by the Leibniz rule); the closed constant of `siegelFunction_prod_grid` (7(c)); a `d = 1` certificate on `E⁴` if the search finds one; `θ_A + θ_B = θ_C + θ_D` as modular forms by the Sturm bound (3(b)); the Bianchi relation among the three pairings (Leads); `F(diag) = c·Δ(τ)Δ(τ′)` at weight 12 (7(e)); S51's `n = 2, 3` restated through the bridge (8(b), 8(c)); the ten generators span `sp₄` (8(d)) | 3, 4, 6, 7 | next |
+| 10(a) | Sweep, first part: `θ_A + θ_B = θ_C + θ_D` by the Sturm bound; the Bianchi relation among the three pairings; S51's `n = 2, 3` through the bridge; the ten generators of `sp₄` independent; (products of divisor classes killed: closed in row 8(c)) | 3, 4, 6 | done (`ThetaRelation37.lean`, `Bianchi.lean`, `HodgeSmall.lean`, `spE_linearIndependent`) |
+| 10(b) | Sweep, second part: the closed constant of `siegelFunction_prod_grid` (7(c)); `F(diag) = c·Δ(τ)Δ(τ′)` at weight 12 (7(e)); a `d = 1` certificate on `E⁴` if the search finds one (4) | 4, 7 | next |
 | 11 | Step 8: the package | 8 | after rows 6b–10 |

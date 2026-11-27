@@ -206,14 +206,14 @@ theorem maskCoords_wedge {d a b Na Nb Nc : ℕ} (hd : BitFacts d) (hb : BelowFac
 /-- **A spanning statement of the model, in the exterior power.** If the model says that the
 classes of degree 4 are spanned by wedges of pairs of classes `P i` of degree 2, and the wedge of
 two classes of `K₂` lies in `K₄`, then `K₄` is spanned by the wedges of pairs of elements of `K₂`. -/
-theorem eq_span_wedge_of_model {d N2 N4 D r : ℕ} (hd : BitFacts d) (hb : BelowFact d)
+theorem eq_span_wedge_of_model {d N2 N4 D : ℕ} {r : Type*} (hd : BitFacts d) (hb : BelowFact d)
     (hN2 : (masks d 2).length = N2) (hN4 : (masks d (2 + 2)).length = N4)
     (K2 : Submodule ℚ (⋀[ℚ]^2 (Fin d → ℚ))) (K4 : Submodule ℚ (⋀[ℚ]^(2 + 2) (Fin d → ℚ)))
     (hclosed : ∀ p ∈ K2, ∀ q ∈ K2, exteriorPower.wedge ℚ (Fin d → ℚ) 2 2 p q ∈ K4)
     (H2 : Submodule ℚ (Fin N2 → ℚ)) (H4 : Submodule ℚ (Fin N4 → ℚ))
     (hK2 : ∀ x, x ∈ K2 ↔ maskCoords d 2 N2 x ∈ H2)
     (hK4 : ∀ x, x ∈ K4 ↔ maskCoords d (2 + 2) N4 x ∈ H4)
-    (P : Fin D → Fin N2 → ℤ) (sel : Fin r → Fin D × Fin D)
+    (P : Fin D → Fin N2 → ℤ) (sel : r → Fin D × Fin D)
     (hP : ∀ i, (fun a ↦ (P i a : ℚ)) ∈ H2)
     (hspan : H4 = Submodule.span ℚ (Set.range fun b ↦
       Int.castRingHom ℚ ∘ wedge d 2 2 N2 N2 N4 (P (sel b).1) (P (sel b).2))) :

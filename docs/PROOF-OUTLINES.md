@@ -5523,3 +5523,15 @@ norm gives an even valuation.
    model's span to the span of `A`, `B`, `π`.
 4. **Degree 4.** Row 8(c)'s transfer: products of invariants are invariant (Leibniz), and the model says the
    six products span.
+
+### S52 queue row 10(a). Four small results (`tau-track/TauTrack/S52/ThetaRelation37.lean`, `Bianchi.lean`, `HodgeSmall.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input.
+1. **Theta identity.** `(θ_A − θ_C)/2 + (θ_B − θ_D)/2` is a cusp form of weight 2 on `Γ₀(37)` (step 3(c)); its
+   coefficients are `((r_A + r_B) − (r_C + r_D))/2`, zero for `m < 7` by the shell counts; the Sturm bound is 6;
+   so it is zero, and every coefficient is zero.
+2. **Bianchi.** Expand the three products into twelve products of basis vectors; each is `±e_U` by
+   `basis_mul_basis`; the twelve terms cancel in pairs.
+3. **`n = 2, 3`.** The transfer of rows 8(b)–(d) with S51's theorems, `d = 4, 6`.
+4. **`sp₄`.** Evaluate a vanishing combination of the ten matrices at the position where the `t`-th has its
+   entry 1 and the others 0.

@@ -104,6 +104,26 @@ theorem spInvariants_four_eq_span :
   · rw [spInv_two.1]
     exact Submodule.subset_span ⟨i, rfl⟩
 
+/-! ### The ten generators are independent -/
+
+/-- A position in the `4 × 4` matrix for each generator, at which that generator has entry `1`
+and the other nine have entry `0`. -/
+def spPos : Fin 10 → ℕ × ℕ :=
+  ![(0, 0), (0, 1), (1, 0), (1, 1), (0, 2), (1, 3), (0, 3), (2, 0), (3, 1), (2, 1)]
+
+theorem spE_spPos : ∀ s t : Fin 10,
+    spE s.val (spPos t).1 (spPos t).2 = if s = t then 1 else 0 := by decide +kernel
+
+/-- **The ten generators of `sp₄` are linearly independent**: a combination that vanishes at every
+entry has all coefficients zero. With `spE_mem` (each lies in `sp₄`) and `dim sp₄ = 10`, they are a
+basis of `sp₄`. -/
+theorem spE_linearIndependent (c : Fin 10 → ℚ)
+    (h : ∀ i j : ℕ, ∑ s : Fin 10, c s * (spE s.val i j : ℚ) = 0) : c = 0 := by
+  funext t
+  have ht := h (spPos t).1 (spPos t).2
+  simp only [spE_spPos] at ht
+  simpa using ht
+
 /-! ### The three invariants of degree 2 -/
 
 /-- `A = e₀ ∧ e₂ + e₁ ∧ e₃`: the symplectic form of `M`, an element of `⋀² M*`. -/
