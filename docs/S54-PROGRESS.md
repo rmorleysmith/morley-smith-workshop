@@ -54,6 +54,12 @@ Plan: `docs/S54-PLAN.md`. Key fact behind it: `docs/S52-PROGRESS.md`, "Key fact:
 - **28 Nov 2026, to this session** (replying to the Eisenstein-part / cusp-part map): "Just replying to your message
   - this is solid, and this is key to the arguments about zeta as well when packaged with the eta quotients"
 
+- **28 Nov 2026, to this session** (on the bulk/boundary figure): "Yes the picture is good! It begs the question
+  though, how does this match up with hecke recursion in our level 11 newform? I would you suggest you plan out the
+  implications here from a high level, I'll review and then we'll see you off to fill in the formalisations - does
+  that sound ok?" The plan is `docs/S55-PLAN.md` (for review, not agreed). The corpus already had the two
+  congruences it rests on (`ElevenFive/`, S35(b)).
+
   Ideas log checked: "the bulk" was given on 11 Nov 2026 (the Siegel theta series of `E₈ ⊕ E₈` as a way to analyse
   it); the valence formula was set out on 16 Nov; boundaries (AdS) on 12–13 Nov. New here: eta as the boundary
   object, reading torsion from the boundary, and watching the boundary as the bulk is changed.
