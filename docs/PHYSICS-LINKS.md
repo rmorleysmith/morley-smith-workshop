@@ -358,6 +358,72 @@ The physics column is an analogy unless it says otherwise.
   and boundary: Siegel's `Φ` restricts to the boundary, where the Eisenstein classes and the divisors of Siegel
   units live; Euler-system classes are built at the boundary for cuspidal ("bulk") motives.
 
+### A23. `E²` and `E⁴` are the `𝒩 = 4` and `𝒩 = 8` multiplets; the Hodge classes of degree 4 are curvature tensors (S52 step 4; the owner, 27 Nov 2026)
+
+The owner, 27 Nov 2026, in a side session, after S52 step 4 (divisor classes on `E⁴` of dimension 10 and 16):
+"Jumping in here with an observation that it seems convenient that dimensions 10 and 16 are the exact dimensions
+required for bosonic string theory - right? This fits with our observation of Ramanujan's Tau and the fermionic
+connection with the zeta function." And then: "N=4, indeed, this is where a yang mills superstring theory comes
+into play, is there anything we can learn here, or any experiments we can pertaining to this diagnosis? It's
+probably not worth pursuing right now since it would be a lot of work from a different angle, but it can be written
+down."
+
+Given before in part: `𝒩 = 4` Yang–Mills is in the ideas log (27 Oct 2026, and the entry "Why Yang–Mills N=4 and
+not Hodge"); the two rank-16 lattices and the heterotic string are B1 and S44. New here: the reading of the
+counts 10, 16, 20, 28, 70 of step 4.
+
+Terms, corrected. The bosonic string needs 26 dimensions, the superstring 10; `26 = 10 + 16` is the heterotic
+string, whose 16 extra directions sit on `E₈ ⊕ E₈` or `D₁₆⁺` (B1). `𝒩 = 4` super Yang–Mills is a gauge theory in
+four dimensions, not a string theory, and its `𝒩` counts supersymmetries; it is not the `n` of `Eⁿ`. The numbers
+do meet: the spinor of ten dimensions has 16 real components, and in four dimensions `16 = 4 × 4`, which is
+`𝒩 = 4`.
+
+- **Mathematics.**
+  - `H^•(Eⁿ) = Λ^•(ℂ^{2n})`, the spinor module (Fock space) of `2n` fermionic modes; degree parity is `(−1)^F`
+    (S48 stage 3, S49). `[Lean]` for the module; the counts below are binomial coefficients.
+  - `n = 2`: `1, 4, 6, 4, 1`, sixteen in all, eight even and eight odd. `n = 4`: `1, 8, 28, 56, 70, 56, 28, 8, 1`,
+    256 in all. Step 4's `Λ²ℚ⁸` (28 coordinates) and `Λ⁴ℚ⁸` (70) are two of these.
+  - Without CM the Hodge group is `SL₂` acting on `ℂ² ⊗ ℂⁿ`. By skew Howe duality (`[memory]`)
+    `Λ⁴(ℂ² ⊗ ℂⁿ) = (spin 0) ⊗ S_{(2,2)}(ℂⁿ) ⊕ (spin 1) ⊗ S_{(2,1,1)}(ℂⁿ) ⊕ (spin 2) ⊗ Λ⁴(ℂⁿ)`; at `n = 4`:
+    `70 = 20 + 3·15 + 5·1`. The Hodge classes are the spin-0 part, `S_{(2,2)}(ℚⁿ)`, of dimension
+    `n²(n² − 1)/12`.
+  - `S_{(2,2)}` is the symmetry type of the Riemann curvature tensor, and `n²(n² − 1)/12` is its number of
+    components: `1, 6, 20, 50, 105` for `n = 2, …, 6`, the counts of S51 10(a). The divisor classes are
+    `Sym²(ℚⁿ)`, symmetric bilinear forms: `n(n + 1)/2 = 10` at `n = 4`, the components of a metric in four
+    dimensions. `[hand]`: "products of divisors span" is the statement that curvature tensors are spanned by
+    Kulkarni–Nomizu products of symmetric forms; the one relation among the three pairings in step 4's top block
+    is the first Bianchi identity; step 4's table `6 + 12 + 2 = 20` is the usual count of `R_{ijij}`, `R_{ijik}`
+    and `R_{ijkl}` in four dimensions.
+  - `[hand]` The Lefschetz decomposition is the Ricci decomposition: the image of `θ ∧ ·` on the divisor classes
+    is the Ricci part (10 at `n = 4`), and the primitive classes are the Weyl tensors
+    (`n(n + 1)(n + 2)(n − 3)/12`: none at `n = 3`, 10 at `n = 4`, 35 at `n = 5`). So `20 = 10 + 10`.
+  - For `E_i⁴` the counts are Hodge numbers of the torus: `16 = h^{1,1}` and `36 = h^{2,2}`; every class of
+    type `(p, p)` is rational.
+- **Physics** (`[memory]`).
+  - The vector multiplet of `𝒩 = 4` Yang–Mills is `Λ^•ℂ⁴`: helicities `1, ½, 0, −½, −1` with multiplicities
+    `1, 4, 6, 4, 1`. It has the Betti numbers of `E × E`.
+  - The multiplet of `𝒩 = 8` supergravity is `Λ^•ℂ⁸`: 1 graviton, 8 gravitini, 28 vectors, 56 spinors, 70 scalars.
+    Step 4 worked in the spaces of its vectors and its scalars. The 256 of the owner's earlier remark
+    ("256 … 4^4", in `S52-PROGRESS.md`) is `2⁸`, the size of this multiplet.
+  - Under `SU(2) × SU(4) ⊂ SU(8)` the 70 scalars split as `(1, 20′) ⊕ (3, 15) ⊕ (5, 1)`. The `20′` of `SU(4)` is
+    the representation of the half-BPS operators `tr φ^{(i}φ^{j)}` of `𝒩 = 4` Yang–Mills. It is our 20.
+  - In four dimensions the metric has 10 components, the Riemann tensor 20, the Weyl tensor 10.
+- **Plan.** `docs/S53-PLAN.md` (proposed 27 Nov 2026, not started): the base, the napkin counts by script, a
+  speculative base, and stages.
+- **Experiments, written down, not run** (27 Nov 2026).
+  1. Lean, one `decide` in step 4's model: the Bianchi relation among `ω₀₁ω₂₃`, `ω₀₂ω₁₃`, `ω₀₃ω₁₂`.
+  2. Script or Lean: the split of the 20 into `θ ∧ (divisors)` and primitive classes, with dimensions
+     `0, 10, 35` of the primitive part at `n = 3, 4, 5` (Weyl).
+  3. Script: the multiplicities of spin 0, 1, 2 of the Hodge `sl₂` on `Λ⁴ℚ⁸`: `20, 15, 1`.
+  4. S-duality of Maxwell theory on `E × E` is Poisson summation on `H²(E × E, ℤ) = Λ²ℤ⁴` (signature `(3, 3)`;
+     the lattice of S48 11(b)): the inversion of S52 step 3(c) for an indefinite lattice.
+  5. The dyon partition function `1/Φ₁₀` of `𝒩 = 4` string theory (Dijkgraaf–Verlinde–Verlinde) has its pole on
+     the diagonal `z = 0`, where `Φ₁₀ ≈ z²·Δ(τ)Δ(τ′)`: this is S52 step 7(e), the block-diagonal restriction of
+     Siegel forms.
+- **Later.** `[speculation]` Whether the 10 of the heterotic split and the 10 of `Sym²(ℚ⁴)` have one origin is
+  not known to us; the 10 here is the metric's. The link of our 16 to the heterotic 16 that can be tested is
+  `E₈` as a unimodular hermitian lattice of rank 4 over `ℤ[i]` (`[memory]`), a principal polarisation of `E_i⁴`.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691
