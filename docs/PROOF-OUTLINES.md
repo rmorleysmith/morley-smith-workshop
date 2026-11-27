@@ -4887,3 +4887,17 @@ Arguments by hand on cited facts, with the linear algebra and the arithmetic ass
 
 `a_p = −ε_p·(√p)^{k−2}` (TauCeti, `p ∥ p`), `ε_p = ε_N`, `(−1)^r = i^k ε_N`; multiply and use `ε_N² = 1`
 (`linear_combination`).
+
+### S51 stage 11, addendum (b). Statements of the generalised conjecture (`tau-track/TauTrack/S51/GeneralisedBSD.lean`, 27 Nov 2026)
+
+1. **Codimension 1.** `CentreClause` depends on `CH` only through `finrank ℤ`, which an `≃+` preserves
+   (`toIntLinearEquiv.finrank_eq`); apply to TauCeti's `toClassEquiv`.
+2. **Odd order.** `ord = finrank` and odd give `finrank ≥ 1`, so a linearly independent `f : Fin 1 → CH`
+   (`exists_linearIndependent_of_le_finrank`); `n • f 0 = 0` forces `n = 0` (`linearIndependent_iff'`).
+3. **Sign.** `(−1)^r = i^k ε_N = −1` (TauCeti) gives `r` odd; at prime level, `a_p(−1)^r = −a_p` with `a_p ≠ 0`.
+4. **Triple product.** Expand the eight factors (`Fintype.prod_prod_type`) and `ring`.
+5. **`H⁴(Eⁿ)`.** `∏_{j∈S} e_j = α^a β^{4−a}` with `a` the number of even coordinates (`prod_filter_mul_prod_filter_not`);
+   group by `a` (`Finset.prod_comp`); the image and fibre sizes by `decide +kernel` (`3, 9, 3`; `1, 16, 36, 16, 1`);
+   match each target factor to a `fourFactor` atom and `ring`.
+6. **Edge.** `(s − 1)ζ(s) → 1` (Mathlib's `riemannZeta_residue_one`), so `(s − 1)^d ζ(s)^d G(s + 2) → G(3)`; shift by 2
+   (S41's `HasPoleOfOrder.comp_sub`).

@@ -54,6 +54,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 10(c) | T2 `[script]` (`codim3_index.py`). **Products of `k` divisors span `Hdg^{2k}(Eⁿ)` over `ℚ` for `2k ≤ n ≤ 6`; at `E⁶`, codimension 3, of dimension 175 (no CM; Narayana `N(7, 4)`) and 400 (`E_i`). Over `ℤ`, products of divisors span `Hdg⁴(Eⁿ, ℤ)` for `n = 2, 3, 4`, both cases (index 1, by Smith normal form).** | done 27 Nov 2026 | see git log |
 | 11 | R4 `[Lean]` (`AnalyticHalf37.lean`). **A newform of prime level `p`, weight 2, trivial nebentypus, with `a_p = −1`, has odd analytic rank** (`odd_analyticRank_of_coeff_prime_eq_neg_one`, from TauCeti's `a_p = −ε_p`, Fricke sign and parity theorems). **Under `Modularity37`, every continuation of `L(37a1, s)` vanishes to odd order at 1, so `rank E(ℚ) = 1 ≤ ord`** (`finrank_le_analyticOrder_37a1`). Standard axioms. `w = −1 ⇒ L(f, k/2) = 0` at every level was already in TauCeti (`L_eq_zero_of_normalizedFrickeOperatorCusp_eq_smul`) | done 27 Nov 2026 | see git log |
 | 12 | R5: rank two by special cycles. **An attempt, on the owner's direction (see CS-R2): targets (A)–(F), one sub-stage each;** the sheet CS-R2 after the attempt | | |
+| 11+(b) | Generalised BSD `[Lean]` (`GeneralisedBSD.lean`), on the owner's question (27 Nov 2026). **The centre clause of Beilinson–Bloch–Kato as a Lean `Prop` (`CentreClause`); BSD's rank clause is that clause in codimension 1 with `CH¹ = Cl(ℚ[E])`, through TauCeti's `E(ℚ) ≃+ Cl(ℚ[E])`; at every level and weight, root number `−1` makes the clause predict a cycle of infinite order; the Euler factor of `f ⊗ f ⊗ f` is `Sym³ · (f at s − 1)²`; the Euler factor of `H⁴(E³)` has the `ζ(s − 2)` factor exactly `dim Hdg⁴(E³) = 6` times (and 20 for `E⁴`); `ζ(s − 2)^d·G` has a pole of order exactly `d` at 3.** Standard axioms | done 27 Nov 2026 | see git log |
 | 12(A) | R5 `[script]` (`heegner_389a.py`). **The Heegner wall at 389, exactly: for all 19 fundamental `−d ≥ −120` with 389 split, the trace `y_K = Σ φ(τ_j)` of the Heegner points is `0` in `C/Λ_E` (to `10⁻²⁰`), while for `h(−d) ≥ 2` a single Heegner point is not torsion of order `≤ 1000`.** Forced by Gross–Zagier: `ord L(E/K, s) = 2 + ord L(E_{−d}, s)` is odd, so `≥ 3` | done 27 Nov 2026 | see git log |
 | 13 | T3, T4: the seed `P₀`; Schoen, the sixfold; exterior powers (CS5) | | |
 | 14 | E5: eta quotients spanning cusp forms; the bridge to S50 (record only) | | |
@@ -487,6 +488,10 @@ scope (with the reason). No row stays blank.
 | Stage 12(A): the Heegner traces of 389a1 vanish | the individual Heegner points `φ(τ_j) ∈ E(H)` (ring class field) are not torsion; only their trace to `K` dies. So the rank-2 information, if any, sits in the Galois structure of the points over `H` (the `χ`-components `Σ χ(σ) φ(τ_σ)` for nontrivial class-group characters `χ`, whose heights are `L′(E/K, χ, 1)` by Gross–Zagier) | pursued next as a script check within 12 (the `χ`-components are non-zero, and they see `L(E, χ)`, not `L(E)`, so they carry no rank-2 information over `ℚ`); recorded in CS-R2 | 12; CS-R2 |
 | Stage 12(A): the same check at 5077 (rank 3, odd sign) | over `K` the sign is `−1` and `ord L(E/K) ≥ 3 + 0`; the traces vanish there too, and the Heegner method is blind to every rank `≥ 2` | out of scope: the 389 case already shows the wall; at 5077 the `q`-series at level 5077 needs `~3·10⁵` terms per point | — |
 | Stage 11, extended on the owner's request (27 Nov 2026): parity at every weight | `coeff_prime_mul_neg_one_pow_analyticRank` `[Lean]`: at prime level, `a_p·(−1)^r = −i^k·p^{(k−2)/2}`. In Beilinson–Bloch–Kato's form (`M = H^{2k−1}(X)(k)`: order at the centre = rank of `CH^k(X)_hom`; `k = 1`, `X = E` is BSD), an odd `r` at weight 4 predicts a non-torsion Heegner cycle in `CH²` of a Kuga–Sato variety (Nekovář, S.-W. Zhang, `[source, P]`, not yet regraded). The two ladders are the two columns of that conjecture (`Ext¹`: `CH_hom`; `Hom`: algebraic classes, stage 10) | pursued (Lean, this row); the cycle side: (a) Zhang's higher-weight Gross–Zagier by script, with Beilinson–Bloch heights: out of scope for S51 (a new script track, no Kuga–Sato machinery in the corpus), recorded for the review; (b) Gross–Kudla–Schoen: CS-R2; (c) Bloch–Kato Selmer groups in general, abelian varieties beyond products, Euler systems: missing from every library | 11; CS-R2 |
+| Stage 11+(b): `CentreClause` and `Cl(ℚ[E])` | codimension 1 is the only codimension where a Chow group exists in Lean (TauCeti's `toClassEquiv`, genus-one Riemann–Roch). The step `Cl(ℚ[E]) = CH¹(E ∖ O) = CH¹(E)_hom` is `[source, S]` (Pic of a Dedekind domain; removing `O` kills `ℤ·[O]`). For `CH^k`, `k ≥ 2`, no library has cycles, rational equivalence or a cycle class map | out of scope for S51: Chow groups in Lean are a library project; recorded for the review, with the class group as the template | — |
+| Stage 11+(b): the triple-product factorisation | at 37 (rank 1) the factor `L(f, s − 1)²` gives `ord_{s=2} L(f ⊗ f ⊗ f) ≥ 2`, so `L′(f ⊗ f ⊗ f, 2) = 0` and the Gross–Kudla height of the diagonal cycle on `X₀(37)³` is `0` (Gross–Kudla 1992, Conjecture 13.2; Yuan–Zhang–Zhang 2012 prove the formula, `[source, P]`, not yet regraded). At 389 the sign `a_389 = +1` is even and the cycle is not the object (CS-R2). The bad-prime factor (Steinberg at `p ∥ N`) is not in Lean | CS-R2 (this sharpens its first bullet: the local identity is now `[Lean]`); the global order needs `L(Sym³ f, s)` entire (Kim–Shahidi), not in any library | CS-R2 |
+| Stage 11+(b): the edge factor of `H⁴(Eⁿ)` | with `hasPoleOfOrder_zeta_pow_mul`, Tate's clause for `H⁴(E³)` (pole order 6 = rank of the algebraic classes, all products of divisors by 10(b)) reduces to two inputs: the Euler product of the local identity, and `L(Sym² E, 2) ≠ 0` (Shimura 1975, Gelbart–Jacquet 1978, `[source, P]`); for `E⁴` also `L(Sym⁴ E, 3) ≠ 0` (Kim–Shahidi 2002). Mathlib has no `L(Sym^m E, s)` | out of scope for S51: symmetric-power `L`-functions are absent from every library; the local half and the pole lemma are in Lean | — |
+| Stage 11+(b): CM | for `E_i` the `Sym^{2j}` factors split into Hecke characters and the edge exponent becomes `d₀ + d₄` over `ℚ` (stage 10(a)); S41's `hasPoleOfOrder_prod_LFunction` is the Dirichlet-character case of that count | out of scope for S51: Hecke `L`-functions of `ℚ(i)` with infinity type are not in Mathlib (S42's road) | — |
 | Stage 10(a), twin: the Hodge classes of `Eⁿ` are the spin singlets of `2k` fermions on `n` orbitals (Weyl–Paldus at `S = 0`), and CM breaks `SU(2)` to `U(1)` | a physical reading of the counts and of the span by products of divisors (singlet pairs) | pursued: `docs/PHYSICS-LINKS.md` A19 | — |
 
 ## Stage 0(a): library scan (26 Nov 2026)
@@ -2509,3 +2514,66 @@ over the class group (a discrete Fourier mode at the trivial character) cancels 
 - **The eta quotient.** Absent: no eta quotient at 389 (Rouse–Webb, stage 0(b)).
 - **Landscape.** At 11 (rank 0) the Heegner traces are torsion for the opposite reason (`L(E, 1) ≠ 0` makes the
   twist's sign carry the zero; S48 stage 1).
+
+## Stage 11 addendum (b) (Lean): statements of the generalised conjecture (27 Nov 2026)
+
+`tau-track/TauTrack/S51/GeneralisedBSD.lean`, `[Lean]`, standard axioms. Asked by the owner (27 Nov 2026): "the
+generalized version of BSD and whether we can fill in any statements related to that". Named inputs: none; the
+conjecture's centre clause appears only as an antecedent (`docs/S51-INPUTS.md`, row 12). Outline:
+`docs/PROOF-OUTLINES.md`, "S51 stage 11, addendum (b)".
+
+**Search first.** No library has Chow groups, Bloch–Kato Selmer groups, Kuga–Sato varieties, symmetric-power or
+triple-product `L`-functions (grep of Mathlib and TauCeti at the pin for `Chow`, `BlochKato`, `Beilinson`, `Kuga`,
+`tripleProduct`, `Sym`). TauCeti has `Point.toClassEquiv : W.Point ≃+ Additive (ClassGroup W.CoordinateRing)`
+(surjectivity by a genus-one Riemann–Roch argument, ported from AINTLIB) and `isDedekindDomain_coordinateRing`;
+S41 has `HasPoleOfOrder` and the local Rankin–Selberg identities.
+
+**Objects.**
+- A **motive** `M = H^{2k−1}(X)(k)` for a smooth projective `X` over `ℚ` (here only its `L`-function enters).
+- The **Chow group** `CH^k(X)`: cycles of codimension `k` modulo rational equivalence; `CH^k(X)_hom` the ones whose
+  cohomology class is `0` (null-homologous). For `X = E`, `k = 1`: `CH¹(E)_hom = Pic⁰(E) = E(ℚ)` (Abel–Jacobi).
+- The **ideal class group** `Cl(ℚ[E])` of the coordinate ring of the affine curve `E ∖ O` (a Dedekind domain).
+- `CentreClause F s₀ CH`: `ord_{s₀} F = rank_ℤ CH`, for any abelian group `CH`.
+- The **triple product** `f ⊗ f ⊗ f`, Euler factor of degree 8; **`Sym³ f`**, degree 4.
+- `lambdaFourLocal n α β X`: `det(1 − X·Frob | Λ⁴H¹(Eⁿ))`, the product over the 4-element subsets of coordinates.
+**Morphisms.** `toClassEquiv : E(ℚ) ≃+ Cl(ℚ[E])` (a point `P` goes to the class of the ideal `⟨X − x, Y − y⟩`); the
+grouping of 4-subsets by their number of `x`-coordinates (`Finset.prod_comp`).
+
+**Results** `[Lean]`.
+1. `centreClause_classGroup_iff`, `BirchSwinnertonDyer.centreClause_classGroup`: BSD's rank clause for `E` is the
+   centre clause with `CH = Cl(ℚ[E])`. `centreClause_witness`, `not_centreClause_witness`: the clause can hold and
+   can fail.
+2. `exists_not_isTorsion_of_centreClause`: an odd order gives an element of infinite order.
+   `exists_not_isTorsion_of_rootNumber_eq_neg_one` (every level `N`, weight `k`, trivial character, `i^k ε_N = −1`)
+   and `exists_not_isTorsion_of_coeff_prime` (prime level, `a_p = i^k p^{(k−2)/2}`): **under the centre clause, a
+   cycle of infinite order exists.** At `k = 4` the group meant is the `f`-part of `CH²(W₂)_hom` of the Kuga–Sato
+   threefold, where Heegner cycles live (Nekovář 1995, S.-W. Zhang 1997, `[source, P]`, not yet regraded).
+3. `tripleProduct_local`: `∏(1 − e_i e_j e_l X) = Sym³(X)·((1 − αβ·αX)(1 − αβ·βX))²`.
+4. `lambdaFourLocal_three`: `det(1 − X·Frob | H⁴(E³)) = (1 − (αβ)²X)^{dim Hdg⁴(E³)}·(Sym²(αβX))³`, the exponent
+   being `finrank ℚ (hodgeNoCM 3 4 15)`, which `CodimTwo.lean` proves is 6. `lambdaFourLocal_four`: exponents
+   `20, 15, 1` (the `d₀, d₂, d₄` of stage 10(a)).
+5. `hasPoleOfOrder_zeta_pow_mul`: `ζ(s − 2)^d·G(s)` has a pole of order exactly `d` at `s = 3` if `G` is continuous
+   at 3 with `G(3) ≠ 0`.
+
+**What is not proved.** Any instance of the centre clause beyond what BSD-type theorems give; Chow groups in
+codimension `≥ 2`; the Euler products of 3 and 4 (no `L(Sym^m, s)` anywhere); the bad-prime factors.
+
+**Worked example.** At `p = 5` on 11a1, `a₅ = 1`, so `α, β = (1 ± √−19)/2`, `αβ = 5`, `α² + β² = a² − 2p = −9`. In
+the degree-15 polynomial `det(1 − X·Frob | H⁴(E³))` the factor `(1 − 25X)` occurs `9` times (the subsets with two
+`x`'s and two `y`'s, `3·3 = 9`): `6` of them are the edge factor `ζ(s − 2)^6` and `3` sit inside the three
+`Sym²` factors `(1 − 5α²X)(1 − 25X)(1 − 5β²X)`. The trace is `9·25 + 3·5·(α² + β²) = 225 − 135 = 90`, which is stage
+10(a)'s formula `d₀p² + d₂p(a² − p) + d₄(a⁴ − 3a²p + p²)` at `(d₀, d₂, d₄) = (6, 3, 0)`: `150 − 60 + 0 = 90` (the
+formula is asserted in `codim2_powers.py`, block C, at every good `p < 10⁵`).
+
+**Physical analogy** (analogy only). The two clauses are a sum rule read at two ends of the critical strip: zeros at
+the centre count the null-homologous states (extensions, `Ext¹`), poles at the edge count the conserved charges
+(invariants, `Hom`).
+
+**Ladder line.**
+- **Rung.** Both ladders are now stated as the two clauses of one Lean-level pattern; the point ladder's bottom
+  rung is the only place the Chow group is in Lean.
+- **Twin.** The centre clause (`Ext¹`) and the edge factor (`Hom`) sit in the same file, with the Hodge dimension of
+  10(b) written into the Euler factor's exponent.
+- **The eta quotient.** Absent.
+- **Landscape.** At 11 the sign is `+1`; at 37 and 5077 the triple product's sign is `−1` and the `L(f, s − 1)²` factor
+  forces a zero of order `≥ 2` (37) and `≥ 6` (5077) at its centre.
