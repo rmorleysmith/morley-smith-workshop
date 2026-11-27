@@ -24,8 +24,8 @@ the one point `Z = i·1` (the product `E_i^n`, where `γ` is the sum of the axis
 * `curveClass_mem_siegel`: **`γ` is a Hodge class of `ℂⁿ/(ℤⁿ + Zℤⁿ)` for every `Z ∈ ℍ_n`.**
 * `esymmClass_mem_siegel`: so are all the divided powers `γ^d/d!` (S47's `e_d(ν)`): the classes of the theta
   divisor, of the minimal curve, and of every `W_{g−d}`.
-* `PoincareFormula`, `poincare_span_le`: Poincaré's formula as a named input, and its consequence: on a Jacobian the
-  integral classes `ℤ·γ^d/d!` are algebraic Hodge classes.
+* `PoincareFormula`, `poincare_span_le`: Poincaré's formula as a named input on the Jacobian locus `Jac`, and its
+  consequence: at a point of `Jac` the integral classes `ℤ·γ^d/d!` are algebraic Hodge classes.
 -/
 
 @[expose] public section
@@ -183,21 +183,27 @@ theorem esymmClass_mem_siegel (Z : SiegelUpperHalfSpace (Fin g)) (d : ℕ) :
     rw [Algebra.smul_def]; simp
   rwa [hcast, smul_smul, inv_mul_cancel₀ hne, one_smul] at this
 
-/-- **Poincaré's formula, as a named input.** For the Jacobian of a curve of genus `g`, the image `W_{g−d}` of the
-`(g − d)`-th symmetric power of the curve has class `γ^d/d!` (in homology degree `2d`). `Alg` stands for the classes of
-algebraic cycles; the formula says each divided power lies in it. -/
-def PoincareFormula (g : ℕ) (Alg : AddSubgroup (ExteriorAlgebra ℝ (Eg g))) : Prop :=
-  ∀ d, esymmClass g d ∈ Alg
+/-- **Poincaré's formula, as a named input, on the Jacobian locus.** `Jac ⊆ ℍ_g` stands for the period matrices of
+Jacobians of curves of genus `g`, and `Alg Z` for the classes of algebraic cycles on `ℂ^g/(ℤ^g + Zℤ^g)`. For `Z ∈ Jac`,
+the image `W_{g−d}` of the `(g − d)`-th symmetric power of the curve has class `γ^d/d!` (in homology degree `2d`), so
+each divided power lies in `Alg Z`. Off the Jacobian locus this is not Poincaré's theorem: for a very general
+principally polarised abelian variety of dimension `≥ 4` the class `γ^{g−1}/(g−1)!` is claimed not to be algebraic over
+`ℤ` (Engel–de Gaay Fortman–Schreieder, claimed, unrefereed). Witnesses: `TauTrack.S51.poincareFormula_top`,
+`TauTrack.S51.not_poincareFormula_bot`. (S51 stage 15 tied the input to `Jac`, finding F1 of `docs/S51-INPUTS.md`.) -/
+def PoincareFormula (g : ℕ) (Jac : Set (SiegelUpperHalfSpace (Fin g)))
+    (Alg : SiegelUpperHalfSpace (Fin g) → AddSubgroup (ExteriorAlgebra ℝ (Eg g))) : Prop :=
+  ∀ Z ∈ Jac, ∀ d, esymmClass g d ∈ Alg Z
 
-/-- Under Poincaré's formula, the integral span of the classes `γ^d/d!` consists of classes that are algebraic and
-Hodge: the integral Hodge conjecture for these classes on a Jacobian. -/
-theorem poincare_span_le (Z : SiegelUpperHalfSpace (Fin g)) {Alg : AddSubgroup (ExteriorAlgebra ℝ (Eg g))}
-    (h : PoincareFormula g Alg) :
+/-- Under Poincaré's formula, at a point `Z` of the Jacobian locus the integral span of the classes `γ^d/d!` consists
+of classes that are algebraic and Hodge: the integral Hodge conjecture for these classes on a Jacobian. -/
+theorem poincare_span_le {Jac : Set (SiegelUpperHalfSpace (Fin g))}
+    {Alg : SiegelUpperHalfSpace (Fin g) → AddSubgroup (ExteriorAlgebra ℝ (Eg g))} (h : PoincareFormula g Jac Alg)
+    {Z : SiegelUpperHalfSpace (Fin g)} (hZ : Z ∈ Jac) :
     AddSubgroup.closure (Set.range (esymmClass g)) ≤
-      Alg ⊓ (hodgeSubalgebra (siegelJ Z).mulVecLin).toSubring.toAddSubgroup := by
+      Alg Z ⊓ (hodgeSubalgebra (siegelJ Z).mulVecLin).toSubring.toAddSubgroup := by
   rw [AddSubgroup.closure_le]
   rintro _ ⟨d, rfl⟩
-  exact ⟨h d, esymmClass_mem_siegel Z d⟩
+  exact ⟨h Z hZ d, esymmClass_mem_siegel Z d⟩
 
 end Divided
 

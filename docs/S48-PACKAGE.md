@@ -235,6 +235,9 @@ Full text: CS1–CS3 in `docs/S48-PLAN.md` §6 (CS1 revised in `docs/S48-PROGRES
   theorem (`realPeriod_eq_five_mul_Lf_one`: the real period of `2πi·Λ_f` is `10πκ`, and `L(f, 1) = 2πκ`). Cite
   `birchSwinnertonDyer_11a1_of_lattice` (inputs `ManinBSDInputs11`) in place of `birchSwinnertonDyer_11a1`. The
   rank stays an input; an exact 2-descent checks it (`scripts/numerics/descent_11a.py`, S51 stage 4(a)).
+- **Fixed in S51 stage 15, 27 Nov 2026 (finding F1).** `PoincareFormula g Jac Alg` now quantifies over the points of
+  a locus `Jac` (the Jacobians), with `Alg` depending on the point, and `poincare_span_le` needs `Z ∈ Jac`. Witnesses
+  `poincareFormula_top`, `not_poincareFormula_bot` in `TauTrack/S51/InputWitnesses.lean`.
 
 ## 11. Verification
 

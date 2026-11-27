@@ -4984,3 +4984,13 @@ for 5.
 4. **Spanning.** `dim S_k(Γ₀(p)) = (k − 1)(g − 1) + ⌊k/4⌋ε₂ + ⌊k/3⌋ε₃ + (k/2 − 1)·2` for `k ≥ 4`, which grows like
    `(p + 1)(k − 1)/12`. Comparing with step 3: for `n_p ≥ 2` spanning fails once `p` or `k` is moderate. The
    enumeration finds the exceptions (D): the genus-0 primes (`n_p = 1`) and `(11, 2)`.
+
+### S51 stage 15(a). Witnesses for the Künneth and Poincaré inputs (`TauTrack/S51/InputWitnesses.lean`, 27 Nov 2026)
+
+`[Lean]`.
+1. `kunnethInput_model`: `LinearEquiv.refl`.
+2. `not_kunnethInput_off`: an equivalence would carry finrank `0` (the off structure's Hodge classes form a
+   subsingleton, `subsingleton_hodgeClasses_off`) to finrank `404` (`finrank_hodgeClasses_kunnethModel`).
+3. `poincareFormula_top`: every class lies in `⊤`.
+4. `not_poincareFormula_bot`: at a point of the locus and `d = 0`, `esymmClass g 0 = 1`
+   (`esymmF_zero`), and `1 ∉ ⊥` since the exterior algebra is non-trivial.
