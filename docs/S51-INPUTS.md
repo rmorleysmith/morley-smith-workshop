@@ -66,6 +66,9 @@ input. S41 has none: its pole counts rest on Mathlib's theorems (`LFunction_appl
     *Update, 27 Nov 2026 (S52 step 1):* the surviving class is excluded without `ℚ₂`, by a parity descent on
     coordinates, and rank 0 is a Lean theorem for the isogenous curve 11a3 (`finrank_point_curve11a3`). The input
     for 11a1 stays until the 5-isogeny is formalised (`docs/S52-PROGRESS.md`, CS-R1b).
+    *Update, S52 step 1(b):* the 5-isogeny is in Lean and the rank of 11a1 is a theorem
+    (`finrank_point_curve11a2`). `BSDInputs11.rank` is no longer an input: `birchSwinnertonDyer_11a1_of_three`
+    takes modularity, the Manin constant and `Ш` only.
   - **F9** (`hseed`, row 10): it is the conclusion at the seed, and `weil_algebraic_of_seed` holds for any `P₀`.
     Recorded as such (docstrings, stage table, ledger); the Lean identification of the two `weilRe`s is open
     (they share a name and cannot be imported together; CS5).

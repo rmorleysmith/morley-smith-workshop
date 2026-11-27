@@ -5099,3 +5099,19 @@ for 5.
    `card_range_μ : #range μ = 2^rank·#E(ℚ)[2]` gives `2^rank ∣ 1`: rank 0. With `card_torsion_curve11a3`,
    `#E(ℚ) = 5`.
 
+### S52 step 1(b). The 5-isogeny `X₁(11) → X₀(11)`; rank 0 for 11a1 (`tau-track/TauTrack/S52/Isogeny11.lean`, `BSD11Three.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms. `x`, `y` the generic point of `E₃ : y² + y = x³ − x²`; `D = x(x − 1)`.
+1. **Vélu's functions** (`[hand]` for the derivation). With `Φ = ⟨(0, 0)⟩`: `t = 2`, `w = 4`, so the quotient is
+   `y² + y = x³ − x² − 10x − 20`, and `X′ = N_X/D²`, `Y′ = N_Y/D³`.
+2. **The equation.** `x ≠ 0` and `x ≠ 1` in the function field (the valuation of `x` at infinity is `exp 2`). The
+   cleared identity is `linear_combination c(x) * (y² + y = x³ − x²)`; dividing by `D⁶` gives the equation of `E₁`
+   at `(X′, Y′)`.
+3. **The pole.** `N_X` and `D²` are polynomials in `x` of degrees 5 and 4, so the valuation of `X′` at infinity is
+   `exp(2·5 − 2·4) = exp 2` (TauCeti's `infinityPlace_algebraMap_polynomial`). So `X′` is transcendental.
+4. **The isogeny.** TauCeti's `functionFieldLift` gives `ℚ(E₁) → ℚ(E₃)` from 2 and 3, and
+   `mapsInfinity_of_one_lt_infinityPlace` gives pointedness from the pole.
+5. **The rank.** `finrank_pointModTorsion_eq` for the non-zero `Hom`: the ranks modulo torsion agree. The torsion
+   submodule has rank 0, so `finrank ℤ E₁(ℚ) = finrank ℤ E₃(ℚ) = 0`.
+6. **BSD.** S48's `birchSwinnertonDyer_11a1` with the `rank` field filled by 5.
+

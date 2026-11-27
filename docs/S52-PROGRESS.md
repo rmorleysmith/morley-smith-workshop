@@ -54,7 +54,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 
 | Step | What | Status | Where |
 |---|---|---|---|
-| 1 | CS-R1, the bottom rung: rank 0 on the level-11 curves | **done for 11a3** (27 Nov 2026): the descent image is trivial, rank 0, `#E(ℚ) = 5`, in Lean. Open for 11a1: the 5-isogeny as a TauCeti `Hom` (sheet CS-R1b below) | `TauTrack/S52/Cubic44.lean`, `ParityObstruction.lean`, `Rank11.lean` |
+| 1 | CS-R1, the bottom rung: rank 0 on the level-11 curves | **done** (27 Nov 2026): for 11a3 the descent image is trivial, rank 0, `#E(ℚ) = 5`; for 11a1 rank 0 by the 5-isogeny (1(b)); BSD for 11a1 from three inputs. Open: 1(c) `Sel₂`, 1(d) the parity route on 37a1 | `TauTrack/S52/Cubic44.lean`, `ParityObstruction.lean`, `Rank11.lean`, `Isogeny11.lean`, `BSD11Three.lean` |
 | 2 | Stage 7's modular symbols in Lean; `L(E, 1)/Ω = 1/5` at 11 as a rational number | not started | — |
 | 3 | CS-L37: the level-37 newform from eta quotients at level `37m` | not started | — |
 | 4 | Codimension 2 on `E⁴` in Lean | not started | — |
@@ -156,13 +156,94 @@ route: the local condition at 2 is replaced by a descent on the coordinates.
 | From | Implication | Status | Where |
 |---|---|---|---|
 | Step 1: the descent image of 11a3 is trivial | `E(ℚ) = 2E(ℚ)`, rank 0, `#E(ℚ) = 5` | pursued: `finrank_point_curve11a3`, `card_point_curve11a3` | `Rank11.lean` |
-| Step 1: rank 0 for 11a3 | rank 0 for 11a1 (Cremona; TauCeti's `curve11a2`), the curve of S48's `BSDInputs11`, by the 5-isogeny `X₁(11) → X₀(11)` | construction sheet CS-R1b: the isogeny as a TauCeti `Hom` | below |
+| Step 1: rank 0 for 11a3 | rank 0 for 11a1 (Cremona; TauCeti's `curve11a2`), the curve of S48's `BSDInputs11`, by the 5-isogeny `X₁(11) → X₀(11)` | pursued, step 1(b): `isogeny11`, `finrank_point_curve11a2`, `birchSwinnertonDyer_11a1_of_three` | `Isogeny11.lean`, `BSD11Three.lean` |
 | Step 1: `Sel₂` | `range μ = ⊥` is proved, not `Sel₂ = 1`: the Selmer group of TauCeti is defined by completions, and the parity lemma is about rational coordinates. `Sel₂(11a3) = 1` needs the same lemma over `ℚ₂` (the forms have no primitive zero modulo 4, so none over `ℤ₂`) | open; a short step once 2-adic integers are used | step 1(c) |
 | Step 1: the method | the same coordinates give `C_m` for every unramified class `m` of a curve `y² + y = cubic`; a class is excluded when its pair of quadrics has no primitive zero modulo a power of 2. For 37a1 the real place did this job; the parity route may do it too | to test on 37a1 (`t = θ − 1` there) | step 1(d), not started |
 | Step 1: `X₁(11)(ℚ)` has five points | no elliptic curve over `ℚ` has a rational point of order 11 (Billing–Mahler), given the moduli interpretation | out of scope: the moduli interpretation of `X₁(11)` is in no library | — |
 | Step 1: `ShaTwo.lean`'s identity `#Sel₂ = 2^r·#E[2]·#Ш[2]` | with `Sel₂(11a3) = 1` it would give `Ш(11a3)[2] = 0` | follows step 1(c) | step 1(c) |
 
+## Step 1(b): the 5-isogeny `X₁(11) → X₀(11)`, rank 0 for 11a1, and BSD from three inputs (27 Nov 2026)
+
+`tau-track/TauTrack/S52/Isogeny11.lean`, `BSD11Three.lean`: `[Lean]`, standard axioms, no `sorry`; `lake build`
+passes. Named inputs of the last theorem: three (below). Outline: `docs/PROOF-OUTLINES.md`, "S52 step 1(b)". The
+cofactor was found by a short script (polynomial division, a certificate search); Lean checks it.
+
+**Where we came from, where we are going.** The level 11 has been with the project since the June corpus: the form
+`η(z)²η(11z)²`, the 5 of S35–S36 (`ElevenFive/`), the congruence `τ(n) ≡ a_n (mod 11)` (S48 7(a)), and S48's BSD
+theorem for 11a1 from four named inputs. One of the four was the rank. S51 checked it by script and recorded a wall
+(CS-R1). Step 1 removed the wall for the neighbouring curve 11a3; this step carries the result across to 11a1 along
+the map that forgets a point of order 11 down to its subgroup. Three inputs are left, and steps 2 and 3 (modular
+symbols, the newform) are aimed at them.
+
+**Objects and morphisms.**
+- `E₃ : y² + y = x³ − x²` (11a3, `X₁(11)`), and `E₁ : y² + y = x³ − x² − 10x − 20` (Cremona's 11a1, `X₀(11)`;
+  TauCeti's `curve11a2` and S48's `E11Q`, because TauCeti uses LMFDB labels).
+- `Φ = {∞, (0, 0), (0, −1), (1, 0), (1, −1)} ⊂ E₃(ℚ)`, the subgroup of order 5 (all of `E₃(ℚ)`, by step 1).
+- **The function field** `ℚ(E₃)` (old: "the field of rational functions on the curve"): fractions of polynomials in
+  `x` and `y`, with `y² + y = x³ − x²`.
+- **An isogeny** `E₃ → E₁` (old: "a rational map that is a homomorphism"), in TauCeti's form: a homomorphism of
+  fields `ℚ(E₁) → ℚ(E₃)` going the other way (the *pullback*: a function on `E₁` becomes a function on `E₃` by
+  composing with the map), which sends the point at infinity to the point at infinity.
+- **Vélu's formulas** (1971): for a finite subgroup `Φ`, add up a function over its translates. Here
+  - `X′ = x + 1/x² + 2/(x − 1) + 1/(x − 1)²`,
+  - `Y′ = y − (2y + 1)·(1/x³ + 1/(x − 1)³ + 1/(x − 1)²)`.
+  The poles of `X′` are at `x = 0`, `x = 1` and infinity: the five points of `Φ`, each a double pole, so the map has
+  degree `10/2 = 5` `[hand]`.
+
+**Result** `[Lean]`.
+- `equation_veluX11_veluY11`: **`Y′² + Y′ = X′³ − X′² − 10X′ − 20` in `ℚ(E₃)`.** Over the common denominator
+  `D = x(x − 1)`, with `X′ = N_X/D²` and `Y′ = N_Y/D³`, it is
+  `N_Y² + N_Y·D³ − N_X³ + N_X²D² + 10N_XD⁴ + 20D⁶ = c(x)·(y² + y − x³ + x²)` (`velu11_cleared`), with
+  `c(x) = x¹² − 6x¹¹ + 11x¹⁰ − 12x⁹ + 31x⁸ − 54x⁷ + 61x⁶ − 60x⁵ + 76x⁴ − 84x³ + 60x² − 24x + 4`.
+- `infinityPlace_veluX11`: `X′` has a double pole at infinity; `transcendental_veluX11`.
+- `isogeny11 : Isogeny W3 W1`: the isogeny `E₃ → E₁`.
+- `finrank_point_curve11a2`: **the rank of 11a1 over `ℚ` is 0**, by TauCeti's `finrank_pointModTorsion_eq`
+  (isogenous curves have the same rank) and step 1.
+- `birchSwinnertonDyer_11a1_of_three`: **BSD for 11a1 in TauCeti's form from three named inputs**
+  (`BSDInputs11Three`): modularity, Manin constant 1, `Ш` trivial. S48 needed four.
+
+**The three inputs** (unchanged from S48 and S51; `docs/S51-INPUTS.md`, rows 6, 7′, 9). None contains the
+conclusion: each is a statement about one object (the `L`-series, a period, `Ш`), and the conclusion needs all
+three with the proved rank, torsion and Tamagawa number. None is proved here.
+
+**Worked example.** Take `x = 2` on `E₃`: `y² + y = 4`, so `2y + 1 = ±√17`.
+- `X′ = 2 + 1/4 + 2 + 1 = 21/4`.
+- `2Y′ + 1 = (2y + 1)(1 − 2/8 − 2 − 2) = −(13/4)(2y + 1)`, so `(2Y′ + 1)² = 169·17/16 = 2873/16`.
+- On `E₁`: `4(X′³ − X′² − 10X′ − 20) + 1 = 4·2857/64 + 1 = 2873/16`. The two agree.
+- The five rational points of `E₃` all go to infinity (they are the poles). So the five rational points of `E₁`
+  are not images of rational points of `E₃`: the map on rational points is zero, and both groups are `ℤ/5`.
+
+**The picture.** `X₁(11)` is a five-sheeted cover of `X₀(11)`: over a point "an elliptic curve with a subgroup of
+order 11" lie the five ways (up to sign) of choosing a generator. `Φ` permutes the sheets, and `X′`, `Y′` are the
+simplest functions that do not see the permutation, since they are sums over it. A homomorphism between curves
+cannot change the rank, because composing with the map back (the dual isogeny) is multiplication by 5, which loses
+only torsion.
+
+**Analogy** (analogy only). Averaging over a symmetry group to get an invariant: `X′` is `x` averaged over the five
+translations, as a crystal's density is an average over lattice translations. The quotient curve is the unit cell.
+
+**Ladder line.**
+- **Rung.** Rank 0 for 11a1, in Lean, and BSD at the bottom rung now rests on three inputs.
+- **Twin.** On the cycle side the graph of an isogeny is itself a cycle on `E₃ × E₁`: `ρ(E₃ × E₁) = 3`, from
+  `finrank_hodgeClasses_three` once `Hom(E₃, E₁) = ℤ` is known. The isogeny built here is that class's source.
+- **The eta quotient.** `(η(z)/η(11z))¹²` is a function on `X₀(11) = E₁` with divisor `5(0) − 5(∞)` (S48 7(b)). Its
+  pullback to `E₃` along `isogeny11` is a function on `X₁(11)`: not computed.
+- **Landscape.** The 5 of level 11 appears a third time: `n₁₁ = 5`, `#E(ℚ) = 5`, and the degree of this map.
+
+**Ledger rows** (S52, step 1(b)).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| Step 1(b): `isogeny11` | rank 0 for 11a1; `BSDInputs11.rank` is a theorem | pursued: `finrank_point_curve11a2`, `birchSwinnertonDyer_11a1_of_three` | `Isogeny11.lean`, `BSD11Three.lean` |
+| Step 1(b): rank 0 and TauCeti's `card_torsion_curve11a2` | `#E₁(ℚ) = 5` | not stated; one line, as `card_point_curve11a3` | step 1(c) |
+| Step 1(b): the isogeny has degree 5 and kernel `Φ` | TauCeti's `degree_veluIsogeny` and `ker_veluIsogeny` hold for `veluIsogeny`; for `isogeny11` they need the identification with it (`eq_veluCurve_of_equation`, with Vélu's sums evaluated) | out of scope for S52: the rank needs only that the map is not zero | — |
+| Step 1(b): the graph of `isogeny11` | a divisor class on `E₃ × E₁`, the third class of `ρ = 3` (S51 5(a) on complex tori) | recorded; joining TauCeti's algebraic isogenies to S51's lattice model is CS5-type work | — |
+| Step 1(b): the pullback of `(η(z)/η(11z))¹²` to `X₁(11)` | its divisor is supported on the cusps of `X₁(11)`, among them the five rational points | recorded as a lead | Leads |
+| Step 1(b): three inputs left | modularity and the Manin constant are statements about modular symbols and the newform: steps 2 and 3 | later steps | 2, 3 |
+
 ### CS-R1b: from 11a3 to 11a1 (the curve of `BSDInputs11`)
+
+**Closed in step 1(b)** (below): the identification did not need TauCeti's `veluCurve`. Vélu's two functions were written down, their equation proved with an explicit cofactor, and the `Isogeny` built directly. The sheet is kept as written.
 
 - **Objects.** `E₃ = ` 11a3, `E₁ = ` Cremona 11a1 `: y² + y = x³ − x² − 10x − 20` (TauCeti's `curve11a2`, S48's
   `E11Q`). The subgroup `Φ = ⟨(0, 0)⟩ ⊂ E₃(ℚ)` of order 5. The quotient map `E₃ → E₃/Φ = E₁`, an isogeny of degree 5:
@@ -212,8 +293,8 @@ route: the local condition at 2 is replaced by a descent on the coordinates.
 | Order | Result | Step | Status |
 |---|---|---|---|
 | 1 | Rank 0 for 11a3 by the parity descent | 1 | done |
-| 2 | The 5-isogeny `E₃ → E₁` as a `Hom`; rank 0 for 11a1; `BSDInputs11.rank` discharged | 1(b) | next |
-| 3 | `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` | 1(c) | after 2 |
+| 2 | The 5-isogeny `E₃ → E₁` as a `Hom`; rank 0 for 11a1; `BSDInputs11.rank` discharged | 1(b) | done |
+| 3 | `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` | 1(c) | next |
 | 4 | The parity route on 37a1, replacing the real cut | 1(d) | open |
 | 5 | Steps 2–7 of the table above | 2–7 | not started |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |
