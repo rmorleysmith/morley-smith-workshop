@@ -1166,3 +1166,13 @@ asserting. Record: `docs/S51-PROGRESS.md`, stage 14.
 - F: the six of weight 2 = newforms of 11a1, 14a1, 15a1, 20a1, 24a1, 36a1 (point counts, `p < 400`); root number
   `+1` (`F(1/t) = t²F(t)`, `10⁻¹⁰`); `L(f, 1) = 0.2538…0.7011` (margin `> 0.1`); `[1·23] = (θ_{[1,1,6]} − θ_{[2,1,3]})/2`
   to `n ≤ 400`.
+
+## S52 step 2(c): a certificate search for Manin symbols (27 Nov 2026, `scripts/numerics/manin_certificate.py`)
+
+`python3 scripts/numerics/manin_certificate.py 37 -2 cert37`, standard library, exact rationals, 0.03 seconds. Not a
+numerical claim: it searches for integer multipliers of the 2-term, 3-term and `T₂` relations among the `N + 1`
+standard Manin symbols that add up to `D` times the symbol of `(0 : 1)`, asserts the sum, and prints the result as
+Lean `Line`s. The Lean kernel checks the certificate (`TauTrack/S52/Level37.lean`). At level 37 with eigenvalue
+`−2`: 28 lines, `D = 60`. Record: `docs/S52-PROGRESS.md`, step 2(c). At level 389 this plain elimination does not
+finish in two minutes; a faster search is step 2(d).
+

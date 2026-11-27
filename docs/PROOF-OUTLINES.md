@@ -5175,3 +5175,19 @@ for 5.
    are excluded by the determinant), the three matrices give the three outcomes, one each.
 5. **Sum.** Step 2(a) with `p = 2` on the path `{g0, g∞}`.
 
+### S52 step 2(c). The certificate theorem, and level 37 (`tau-track/TauTrack/S52/ManinSystem.lean`, `Level37.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; the certificate is checked by the kernel.
+1. **Relations.** The 2-term relation from S36's `sym_mul_S` (the bottom row of `gS` is `(d, −c)`); the 3-term
+   relation from S36's `sym_add_add` with `A = (0 1; −1 1)`, `B = (1 −1; 1 0)` (the triangle `0, 1, ∞`); the `T₂`
+   relation from step 2(b).
+2. **Standard unknowns.** `R(u : v) = Y_j` when `u ≢ 0` and `uj ≡ v` (scale the row by `u`), and `R(0 : v) = Y_N`
+   when `v ≢ 0` (scale by `v`).
+3. **A line vanishes.** Take `g` with the bottom row of the point (`rowMat p` or `1`), apply 1, rewrite each term
+   by 2, multiply by `m`.
+4. **Forms.** A linear form is a list of (index, coefficient); its value is the sum of the coefficients of each
+   index against the unknowns (induction on the list).
+5. **Certificate.** The value of the concatenated forms is 0 by 3 and `D·Y_N` by 4, so `Y_N = 0`.
+6. **Level 37.** Three decidable checks on `cert37` (28 lines, `D = 60`): indices correct, indices at most 37,
+   coefficients equal to `60` at 37 and `0` elsewhere.
+

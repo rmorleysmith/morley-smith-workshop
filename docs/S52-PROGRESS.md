@@ -55,7 +55,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 | Step | What | Status | Where |
 |---|---|---|---|
 | 1 | CS-R1, the bottom rung: rank 0 on the level-11 curves | **done** (27 Nov 2026): for 11a3 the descent image is trivial, rank 0, `#E(ℚ) = 5`; for 11a1 rank 0 by the 5-isogeny (1(b)); BSD for 11a1 from three inputs. `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` (1(c)); the parity route replaces the real cut on 37a1 (1(d)). Step 1 complete | `TauTrack/S52/Cubic44.lean`, `ParityObstruction.lean`, `Rank11.lean`, `Isogeny11.lean`, `BSD11Three.lean`, `Selmer11.lean`, `CubicCoords.lean`, `Parity37.lean` |
-| 2 | Stage 7's modular symbols in Lean. At 11 the value `1/5` is S36's (`Manin/Level11*.lean`); the target is levels 37 and 389: `T₂` on Manin symbols, then `∫₀^{i∞} f = 0` for the rank-2 form from a certificate | **in progress**: 2(a) done (the Hecke relation on every path; symbols as functions of the bottom row); 2(b) done (`T₂` on symbols, `hecke_two_rowSym`). Next 2(c) a certificate checker and level 37, 2(d) level 389 | `TauTrack/S52/ManinHecke.lean`, `ManinT2.lean` |
+| 2 | Stage 7's modular symbols in Lean. At 11 the value `1/5` is S36's (`Manin/Level11*.lean`); the target is levels 37 and 389: `T₂` on Manin symbols, then `∫₀^{i∞} f = 0` for the rank-2 form from a certificate | **in progress**: 2(a) done (the Hecke relation on every path; symbols as functions of the bottom row); 2(b) done (`T₂` on symbols, `hecke_two_rowSym`); 2(c) done (the certificate theorem; at level 37, `∫₀^{i∞} f = 0` for `a₂ = −2`). Next 2(d) level 389 | `TauTrack/S52/ManinHecke.lean`, `ManinT2.lean`, `ManinSystem.lean`, `Level37.lean` |
 | 3 | CS-L37: the level-37 newform from eta quotients at level `37m` | not started | — |
 | 4 | Codimension 2 on `E⁴` in Lean | not started | — |
 | 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | not started | — |
@@ -512,6 +512,78 @@ grid, and where it cuts a cell diagonally it is replaced by two edges of the cel
 | Step 2(b): the three determinant-2 cases | the same analysis at an odd prime `p` has `p + 1` matrices and continued-fraction splittings of length up to `log p` | out of scope for S52: `T₂` suffices at 37 and 389 | — |
 | Step 2(b): `N` is assumed prime | for composite `N` the projective line over `ℤ/N` needs its own model | out of scope for S52: the ladder has prime levels | — |
 
+## Step 2(c): a checked certificate, and level 37 (27 Nov 2026)
+
+`tau-track/TauTrack/S52/ManinSystem.lean`, `Level37.lean`: `[Lean]`, standard axioms, no `sorry`, no
+`native_decide` (the certificate is checked by the kernel, `decide +kernel`); `lake build` passes (24641 jobs).
+Named inputs: none. Outline: `docs/PROOF-OUTLINES.md`, "S52 step 2(c)". Certificate search:
+`scripts/numerics/manin_certificate.py` (`docs/NUMERICS.md`).
+
+**Where we came from, where we are going.** Steps 2(a) and 2(b) gave three kinds of linear relation among the
+symbols of an eigenform. At a prime level `N` the unknowns are `N + 1` complex numbers, and one of them is the
+integral `∫₀^{i∞} f`, which is `L(f, 1)` up to `2π`. If that unknown is a combination of the relations, it is zero.
+Finding the combination is a computation; checking it is arithmetic. This step builds the checker once, for every
+prime level, and runs it at level 37, where the answer is known another way (S51 stage 11: the sign of the
+functional equation is `−1`). Level 389 is next: there the sign is `+1` and nothing but the relations gives the zero.
+
+**Objects and morphisms.**
+- **The unknowns** `Y₀, …, Y_N` (`stdSym f j`): `Y_j = R(1 : j)` for `j < N`, and `Y_N = R(0 : 1) = ∫₀^{i∞} f`.
+- **A relation at a standard point** `(c, d)` (`(1, p)` or `(0, 1)`), with integer entries:
+  - S: `R(d : −c) + R(c : d) = 0` (`two_term_rowSym`);
+  - T: `R(c : d) + R(−d : c + d) + R(c + d : −c) = 0` (`three_term_rowSym`);
+  - H: `R(c : 2d) + R(2c : d) + R(2c : c + d) + R(c + d : 2d) − e·R(c : d) = 0` (`hecke_intSym`).
+- **A certificate line** (`Line`): a relation, a point, an integer multiplier `m`, and for each term the claimed
+  index `j` of the unknown it equals. The claim "`R(u : v) = Y_j`" is checked by `valid`: `j = N` if `u ≡ 0`,
+  and otherwise `j < N` with `u·j ≡ v (mod N)` (`intSym_eq_stdSym`).
+- **A certificate**: a list of lines whose linear forms add up to `D·Y_N`, `D ≠ 0`.
+
+**Result** `[Lean]`.
+- `Line.evalForm_eq_zero`: a line with correct indices vanishes on the symbols of an eigenform.
+- `cuspIntegral_eq_zero_of_certificate`: **if every line is correct and the lines add up to `D·Y_N` with `D ≠ 0`,
+  then `∫₀^{i∞} f = 0`**, for every weight-2 cusp form `f` on `Γ₀(N)` with `T₂ f = e f`, `N` an odd prime.
+- `cuspIntegral_eq_zero_level37`: **at level 37, `∫₀^{i∞} f = 0` for every `f` with `T₂ f = −2f`.** The
+  certificate `cert37` has 28 lines and `D = 60`.
+
+**Worked example.** Three of the 28 lines, at the point `(1 : 0)`:
+- `S 0 84 37 0`: the relation `R(0 : −1) + R(1 : 0) = 0`, that is `Y₃₇ + Y₀ = 0`, with multiplier 84.
+- `T 0 (−24) 0 37 36`: `R(1 : 0) + R(0 : 1) + R(1 : −1) = 0`, that is `Y₀ + Y₃₇ + Y₃₆ = 0`, with multiplier `−24`.
+- `H 0 (−12) 0 0 19 0 0`: `R(1 : 0) + R(2 : 0) + R(2 : 1) + R(1 : 0) + 2R(1 : 0) = 0`, that is
+  `4Y₀ + Y₁₉ + Y₀ = 0` (`2·19 = 38 ≡ 1`), with multiplier `−12`.
+Adding all 28 with their multipliers, every unknown cancels except `Y₃₇`, which is left with coefficient 60.
+
+**The picture.** The 38 symbols are the edges of the tessellation, folded up by `Γ₀(37)`: 38 edges on the surface
+`X₀(37)`. The S relations say an edge reversed is its negative; the T relations say the three sides of a triangle
+add to zero; the H relations say how a `−2`-eigenform weighs the images of an edge. Together they leave a
+two-dimensional space of ways to weigh edges (the form's real and imaginary periods), and on that whole space the
+edge from `0` to `∞` weighs nothing.
+
+**Analogy** (analogy only). Kirchhoff's laws: the relations are loop and node laws on a network, and the
+certificate is a combination of them that isolates one branch and shows that no current flows in it.
+
+**What the theorem does not say.** It is about forms with `T₂ f = −2f`; that such a form exists at level 37 and
+is the form of 37a1 is not proved in Lean (CS-L37, step 3). The certificate would not exist if the `−2`-eigenspace
+contained a form with `L(f, 1) ≠ 0`.
+
+**Ladder line.**
+- **Rung.** Rung 1, the analytic side, by a second route: S51 used the sign, this uses the symbols. It is the
+  rehearsal for rung 2.
+- **Twin.** A certificate is to the vanishing of a period what an explicit cycle is to a Hodge class: a finite
+  witness.
+- **The eta quotient.** For `e = 3 = 1 + 2` (the Eisenstein eigenvalue) no certificate exists: the winding of the
+  eta quotient is a solution with `Y_N ≠ 0` (S51 stage 7).
+- **Landscape.** At level 11 the same system with `e = −2` leaves `Y_N ≠ 0`, and S36 found `5Y_N` in the period
+  lattice.
+
+**Ledger rows** (S52, step 2(c)).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| Step 2(c): the certificate theorem holds at every odd prime level and integer eigenvalue | level 389, `e = −2`: `∫₀^{i∞} f = 0` for the form of the rank-2 curve, where the sign is `+1` | later step | 2(d) |
+| Step 2(c): `cuspIntegral_eq_zero_level37` | with a newform of level 37 in Lean it gives `L(37a1, 1) = 0` without the functional equation | waits on step 3 (CS-L37) | 3 |
+| Step 2(c): `∫₀^{i∞} f = 0` | the order of vanishing is at least 1; order at least 2 at 389 needs the sign `+1` as well (S51 stage 11's parity) | later step | 2(d) |
+| Step 2(c): the same checker with target `Y_N − q·(a closed-path combination)` | exact non-zero values such as `1/3` for 37b1 (`e = 0`) | recorded: needs the real period as a symbol combination; S36 did it at 11 | — |
+| Step 2(c): the plain search does not finish at 389 in two minutes | a faster search: eliminate with S and T first, or solve modulo a prime and lift | later step | 2(d) |
+
 ### CS-R1b: from 11a3 to 11a1 (the curve of `BSDInputs11`)
 
 **Closed in step 1(b)** (below): the identification did not need TauCeti's `veluCurve`. Vélu's two functions were written down, their equation proved with an explicit cofactor, and the `Isogeny` built directly. The sheet is kept as written.
@@ -576,7 +648,7 @@ grid, and where it cuts a cell diagonally it is replaced by two edges of the cel
 | 4 | The parity route on 37a1, replacing the real cut | 1(d) | done: yes, it does |
 | 5 | Step 2(a): the Hecke relation on every path between cusps; symbols depend on the bottom row | 2(a) | done |
 | 5b | Step 2(b): `T₂` on Manin symbols (the four terms `(c : 2d)`, `(2c : d)`, `(2c : c + d)`, `(c + d : 2d)`), the symbols as a function on the projective line over `ℤ/N` | 2(b) | done |
-| 5c | Step 2(c): a checked linear certificate; at level 37, `∫₀^{i∞} f = 0` for the form with `a₂ = −2` | 2(c) | next |
-| 5d | Step 2(d): at level 389, `∫₀^{i∞} f = 0` for the form with `a₂ = −2`: the central value of the rank-2 curve vanishes, with even sign | 2(d) | after 5c |
+| 5c | Step 2(c): a checked linear certificate; at level 37, `∫₀^{i∞} f = 0` for the form with `a₂ = −2` | 2(c) | done |
+| 5d | Step 2(d): at level 389, `∫₀^{i∞} f = 0` for the form with `a₂ = −2`: the central value of the rank-2 curve vanishes, with even sign | 2(d) | next (needs a faster certificate search) |
 | 5e | Steps 3–7 of the table above | 3–7 | not started |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |
