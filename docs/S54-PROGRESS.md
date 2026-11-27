@@ -273,3 +273,33 @@ This is the modularity of `E_i` (32a2) at every prime, with no named input. In S
 11a1 carries `Modularity` as an input that we could not remove; at level 32 the corresponding statement is now a
 theorem. Not yet proved: the coefficients at composite `n` (the Hecke relations for `eta32Series`, from the lattice
 formula), and the nebentypus of `eta32Form` being trivial on `Γ₀(32)`.
+
+## The Hodge rung on the eta side: Frobenius on `H²(E_i × E_i)` and `η(4z)⁶` (27 Nov 2026)
+
+`[Lean]` `S54/Eta16Series.lean`, `S54/Hodge16.lean`. Standard axioms.
+
+- `coeff_eta16Series`: the coefficients of `η(4z)⁶ = q·P(q⁴)⁶ = q·(P(q⁴)³)²`, from Jacobi's identity squared:
+  **`c(n) = Σ_{A² + B² = 2n, A, B odd} (−1)^{(A−1)/2 + (B−1)/2}·((A − 1)/2)·((B − 1)/2)`**.
+- `coeff_eta16Series_prime`: at a prime `p = m₀² + 4k²`, **`c(p) = 2(m₀² − 4k²) = π² + π̄²`** with `π = m₀ + 2ki`.
+- **`trace_H2_eq_eta`: for every odd prime `p`,**
+
+  **`2p + a_p(E_i)² = 3p + χ₋₄(p)·p + c_p(η(4z)⁶)`.**
+
+Reading. The left side is the trace of Frobenius on `H²(E_i × E_i)` (Künneth `[hand]`; the identity itself is a
+Lean theorem about point counts and coefficients). The right side has one term for each piece of the Hodge
+decomposition of S43:
+- `3p`: the classes of `E × 0`, `0 × E` and the diagonal, algebraic over `ℚ`;
+- `χ₋₄(p)·p`: the class of the graph of multiplication by `i`, algebraic over `ℚ(i)`;
+- `c_p(η(4z)⁶)`: the transcendental lattice `T(E_i × E_i)`, of rank 2 and type `(2, 0) + (0, 2)`.
+
+So the four Hodge classes (the owner's base case, "four curves give everything") account for exactly the part of
+`H²` whose Frobenius eigenvalues are `±p`, and what is left over is an eta power. In the ladder: `E_i` is
+`η(4z)²η(8z)²` (weight 2), and the part of `E_i × E_i` that is not algebraic is `η(4z)⁶` (weight 3). Both come from
+the one identity `P³ = Σ(−1)^m(2m + 1)x^{m(m+1)/2}` of Jacobi: once with Gauss's theta function, once squared.
+`η(4z)⁶` is the form of the Hecke character `ψ²` of S41/S42 (`psiGauss`, `completedPsiL`, entire with
+`Λ(3 − s) = Λ(s)`); the identification of `eta16Series` with S41's `psiCoeff` at all `n` is not yet in Lean (at
+primes both are `π² + π̄²`).
+
+This is Tate's conjecture for `E_i × E_i` in its local form, with the eta power as the witness that nothing else
+in `H²` has eigenvalue `±p`: the order of the pole of `L(H², s)` at `s = 2` is 3 over `ℚ` and 4 over `ℚ(i)` exactly
+because the remaining factor is the `L`-function of a cusp form.
