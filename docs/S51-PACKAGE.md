@@ -280,6 +280,8 @@ Full text in `docs/S51-PROGRESS.md`, "Construction sheets".
 checks, labelled as calibration.
 1. **CS-R1, the bottom rung.** The image of `E(ℚ₂)` in the descent algebra for 11a1 (or 11a3) in Lean. That gives
    rank 0, and BSD for 11a1 with one input fewer.
+   *Done for 11a3 on 27 Nov 2026 (S52 step 1): the image at 2 was not needed; `docs/S52-PROGRESS.md`. Open for
+   11a1: the 5-isogeny in Lean.*
 2. **Stage 7's modular symbols in Lean.** Manin symbols at prime level, `T₂` and the involution, the integer plus
    eigenvector, and `L(E, 1)/Ω = 1/5` at 11 as a rational number, with the period map as the one named input.
 3. **CS-L37.** The level-37 newform as a combination of eta quotients at a level `37m` (stage 14's lead), in Lean.

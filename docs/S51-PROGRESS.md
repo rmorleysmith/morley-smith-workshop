@@ -227,6 +227,12 @@ None yet beyond the walls of plan §5.
 
 ### CS-R1, opened in stage 0(a): 2-descent for 11a1 against TauCeti's template
 
+**Closed for 11a3 in S52 step 1 (27 Nov 2026).** The last cut did not need the image of `E(ℚ₂)`: in the coordinates
+of `s`, "`x − T = η·s²`" is a pair of integer quadratic equations with no solution, by descent at 2
+(`TauTrack/S52/ParityObstruction.lean`). The descent image of 11a3 is trivial, its rank is 0 and `#E(ℚ) = 5`, in Lean
+(`TauTrack/S52/Rank11.lean`). What remains for 11a1 is the 5-isogeny as a TauCeti `Hom`: `docs/S52-PROGRESS.md`,
+CS-R1b. The sheet below is kept as written.
+
 - **Objects.** `W : Y² = f(X) = X³ − 4X² − 160X − 1264`, the model of 11a1 with `X = 4x`, `Y = 4(2y + 1)`
   `[hand]`; its étale algebra `A = ℚ[X]/(f)`; the descent map `μ : W(ℚ) → A^×/(A^×)²`, `P ↦ x(P) − T`
   (TauCeti `MordellWeil/XSubT.lean`); the Selmer group `Sel₂ ⊂ A^×/(A^×)²` cut out by the local images.

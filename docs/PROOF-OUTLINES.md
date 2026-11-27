@@ -5074,3 +5074,28 @@ for 5.
    finite; `PUnit` fails on the second conjunct.
 5. `seed_member` (now `d > 0`): `kMat_mulVec_injective` is the new first conjunct; the rest as before, with
    `kMat_mul_eta` at `hd.le`.
+
+### S52 step 1. 11a3 has rank 0: the descent image is trivial (`tau-track/TauTrack/S52/Rank11.lean`, `ParityObstruction.lean`, `Cubic44.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms. `W : y² = x³ − x² + 1/4`, `β = 2T`, `β³ − 2β² + 2 = 0`, `η = 1 − β`.
+1. **The field** (`Cubic44`). The index formula gives `−44 ≤ d_K < 0`: one complex place, one real. Minkowski's bound
+   is `(4/π)(2/9)√44 < 2`, so every ideal is principal. Unit rank 1. A prime containing 2 contains
+   `β³ = 2(β² − 1)`, so it is `(β)`, of norm 2.
+2. **Unramified.** A class in the image of `μ` is in TauCeti's Selmer group. Away from 2, `disc f = −11/16` has
+   valuation at most 1, so TauCeti's `selmerGroup₂_le_selmerGroupA` applies. At `(β)` the norm is a square, and
+   `v_β = v₂ ∘ N` (S51 `ParityAtTwo`), so the valuation is even. So the image lies in `A(∅, 2)`.
+3. **The count.** `#A(∅, 2) = 2^{1+1}·#Cl[2] = 4`. The norm class is non-trivial at `−1`, so its kernel on
+   `A(∅, 2)` has at most 2 elements. It contains `1` and `[η]` (`N(η) = 2³·f(1/2) = 1`).
+4. **Coordinates.** Every `s ∈ A` has `4s = U + Vβ + Wβ²` (reduce a polynomial modulo `f`). Then
+   `16(1 − β)s² = iii − ii·β − i·β²`, by expanding and reducing with `β³ = 2β² − 2` (`linear_combination`). `1`,
+   `β`, `β²` are independent (a polynomial of degree `≤ 2` divisible by `f` is 0).
+5. **`[η] ≠ 1`.** `1 = η·s²` gives `i = 0`, `ii = 0`, `iii = 16`; scaled by 4, the system of `no_rat_one`.
+6. **`[η]` is not the class of a point.** `x − T = η·s²` gives `i = 0`, `ii = 8`; scaled by 2, the system of
+   `no_rat_point`. (`f` has no rational root, so the class of `(x, y)` is that of `x − T`.)
+7. **The two systems.** Over a common denominator the unknowns are integers `(a, b, c, d)`. Modulo 4 the equations
+   force all four even (`decide` on `ℤ/4`); halving gives a solution with smaller `|d|`; strong induction on `|d|`
+   gives `d = 0`, which a denominator is not.
+8. **Conclusion.** By 3, 5, 6 a class in the image is `1`. So `range μ = ⊥`, and TauCeti's
+   `card_range_μ : #range μ = 2^rank·#E(ℚ)[2]` gives `2^rank ∣ 1`: rank 0. With `card_torsion_curve11a3`,
+   `#E(ℚ) = 5`.
+

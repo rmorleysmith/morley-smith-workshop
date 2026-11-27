@@ -63,6 +63,9 @@ input. S41 has none: its pole counts rest on Mathlib's theorems (`LFunction_appl
   - **F7** (row 12, `CentreClause`): infinite rank read as 0. **Fixed** (finiteness conjunct).
   - **F8** (row 8, `rank` for 11a1): the reviewer's suggested route (the 37a1 descent) fails: for 11a1 the real place
     cuts nothing and one class survives to the image of `E(ℚ₂)`. Stays CS-R1; `ManinInput.lean` now says why.
+    *Update, 27 Nov 2026 (S52 step 1):* the surviving class is excluded without `ℚ₂`, by a parity descent on
+    coordinates, and rank 0 is a Lean theorem for the isogenous curve 11a3 (`finrank_point_curve11a3`). The input
+    for 11a1 stays until the 5-isogeny is formalised (`docs/S52-PROGRESS.md`, CS-R1b).
   - **F9** (`hseed`, row 10): it is the conclusion at the seed, and `weil_algebraic_of_seed` holds for any `P₀`.
     Recorded as such (docstrings, stage table, ledger); the Lean identification of the two `weilRe`s is open
     (they share a name and cannot be imported together; CS5).

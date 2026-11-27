@@ -21,6 +21,7 @@ polynomial discriminant `−44` (`Cubic44`: class number 1, unit rank 1, `(β)` 
   `ParityObstruction`, which have no rational solution by descent at 2.
 * `range_μ_curve11a3Model_eq_bot`: **the image of the descent map is trivial**: `E(ℚ) = 2E(ℚ)`.
 * `finrank_point_curve11a3`: **`rank E(ℚ) = 0`**.
+* `card_point_curve11a3`: **`#E(ℚ) = 5`**, with TauCeti's torsion count.
 
 The construction sheet CS-R1 (`docs/S51-PROGRESS.md`) recorded this as needing the image of
 `E(ℚ₂)`. It is not needed: the class `[η]` is excluded for rational points by parity in the
@@ -635,5 +636,21 @@ theorem finrank_point_curve11a3Model [inst : DecidableEq ℚ] :
 theorem finrank_point_curve11a3 : finrank ℤ (curve11a3.baseChange ℚ).toAffine.Point = 0 := by
   rw [← pointEquiv11.toIntLinearEquiv.finrank_eq]
   exact finrank_point_curve11a3Model
+
+/-- **`E(ℚ)` of 11a3 has exactly five elements**: the point at infinity and `(0, 0)`, `(0, −1)`,
+`(1, 0)`, `(1, −1)`. Rank 0 makes every point torsion, and TauCeti's `card_torsion_curve11a3` counts
+the torsion. As `E = X₁(11)`, these are the five rational cusps. -/
+theorem card_point_curve11a3 : Nat.card (curve11a3.baseChange ℚ).toAffine.Point = 5 := by
+  have hfg : AddGroup.FG (curve11a3.baseChange ℚ).toAffine.Point :=
+    fg_point_of_numberField (W := (curve11a3.baseChange ℚ).toAffine)
+  have : Module.Finite ℤ (curve11a3.baseChange ℚ).toAffine.Point :=
+    Module.Finite.iff_addGroup_fg.mpr hfg
+  have htors : Module.IsTorsion ℤ (curve11a3.baseChange ℚ).toAffine.Point :=
+    Module.finrank_eq_zero_iff_isTorsion.mp finrank_point_curve11a3
+  have htop : AddCommGroup.torsion (curve11a3.baseChange ℚ).toAffine.Point = ⊤ := by
+    rw [eq_top_iff]
+    intro P _
+    exact (isAddTorsion_iff_isTorsion_int.mpr htors) P
+  rw [← TauCeti.WorkedExamples.card_torsion_curve11a3, htop, AddSubgroup.card_top]
 
 end TauTrack.S52

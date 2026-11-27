@@ -34,7 +34,7 @@ gives that `(θ)` is the only prime above 2, of norm 2 (so `(2) = (θ)³`; not s
 * `nonempty_addEquiv_int_point_curve37a1`: **`E(ℚ) ≅ ℤ`** (torsion-free by
   `torsion_curve37a1_eq_bot`).
 
-For 11a3 the same route still needs the image at 2 (S51-PROGRESS, CS-R1). Here the norm alone
+For 11a3 the norm leaves one class, which a parity descent excludes (`TauTrack.S52.Rank11`). Here the norm alone
 removes 2, because `(θ)` is the only prime above 2, principal, of norm 2.
 -/
 

@@ -43,8 +43,10 @@ still equivalent to the leading-coefficient clause. The gain is that the 5 is no
 
 The `rank` input is the order-of-vanishing clause of the conclusion on the arithmetic side (finding F3): it is a
 statement about `E(ℚ)`, checked by an exact 2-descent (`scripts/numerics/descent_11a.py`), and stays an input.
-The Lean descent of 37a1 does not carry over: for 11a1 the real place cuts nothing and one class survives to the
-image of `E(ℚ₂)`, which no library computes (construction sheet CS-R1).
+The Lean descent of 37a1 does not carry over as it stands: the real place cuts nothing and one class survives. For
+the isogenous curve 11a3 that class is excluded by a parity descent on coordinates, and rank 0 is a theorem
+(`TauTrack.S52.finrank_point_curve11a3`, S52 step 1). For 11a1 itself the input stays until the 5-isogeny is in Lean
+(`docs/S52-PROGRESS.md`, CS-R1b).
 
 S51 stage 4(b) (`docs/S51-PROGRESS.md`).
 -/
