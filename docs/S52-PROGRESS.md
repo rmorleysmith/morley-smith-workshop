@@ -2734,6 +2734,103 @@ written).
 | `spE_linearIndependent` | `spInvariants` is the space of invariants of all of `sp₄` | closed up to `dim sp₄ = 10` (`[hand]`) and linearity of `lieMap` in the operator (TauCeti) | — |
 | Remaining sweep rows | the constant of `siegelFunction_prod_grid`; `F(diag) = c·Δ(τ)Δ(τ′)` at weight 12; a `d = 1` certificate on `E⁴` | open: second part of row 10 | row 10 |
 
+## Queue rows 10(b) and 9: the last small rows, and the eta products as Hecke eigenforms (27 Nov 2026)
+
+`tau-track/TauTrack/S52/SiegelDistribution.lean` (two theorems added), `DiagonalTwelve.lean`, and the side
+session's `EtaPairForm.lean`, `EtaPairEigen.lean`: `[Lean]`, standard axioms, no `sorry`; `lake build` passes
+(24787 jobs). No named input. One calibration script of a few seconds (in line, not kept): the lattice of
+products of divisor classes on `E⁴`. Outline: `docs/PROOF-OUTLINES.md`, "S52 queue rows 10(b), 9".
+
+**Where we came from, where we are going.** These are the remaining rows of the sweep the owner asked for
+(27 Nov 2026), and row 9, which a side session took after his question "Why are we not proving things like this
+if we are able to?". With them every row of the queue is done or has a stated status with its reason, and what
+is left is the package (step 8).
+
+**Objects and morphisms.**
+- The Siegel function `g_r(τ)` for `r ∈ ℝ²` (TauCeti), and the `N²` points `s = ((r₀ + a)/N, (r₁ + b)/N)` over
+  `r` (step 7(c)).
+- A Siegel cusp form `F` of degree 2 and weight 12, the diagonal points `diag(τ, τ′)`, and `Δ`, the cusp form of
+  weight 12 and level one (step 7(e)).
+- `η(z)ᵃη(pz)ᵃ` for the six pairs `(p, a)` with `a(p + 1) = 24`, its series `q∏(1 − qⁿ)ᵃ(1 − q^{pn})ᵃ` with
+  coefficients `c(n)` (step 7(d)), the space of cusp forms of weight `a` on `Γ₁(p)`, and the Hecke operators
+  `T_n` on it.
+
+**Result** `[Lean]`.
+1. `siegelFunction_prod_grid_const`, `siegelFunction_prod_grid'`: **the distribution relation with its
+   constant: `∏_{N·s ≡ r} g_s(τ) = (−1)^{N+1}·e^{πi(N−1)(r₀ − r₁ − (N+1)/2)/2}·g_r(τ)`.**
+2. `apply_diag_mul_discriminant` (`DiagonalTwelve.lean`): **for a Siegel cusp form `F` of degree 2 and weight
+   12, `F(diag(τ, τ′))·Δ(τ₀) = F(diag(τ₀, τ′))·Δ(τ)`**: on the diagonal, `F` is `Δ(τ)` times a function of `τ′`.
+3. Row 9, by the side session (`EtaPairForm.lean`, `EtaPairEigen.lean`), checked here by the full build and the
+   axiom list:
+   - `etaPairCuspForm p a h`: `η(z)ᵃη(pz)ᵃ` is a cusp form of weight `a` on `Γ₁(p)`;
+     `qExpansion_etaPairCuspForm_coeff`: its `q`-expansion is the series of step 7(d);
+     `ramanujanTau_modEq_etaPairCuspForm`: `τ(n)` is congruent modulo `p` to the `n`-th coefficient of a cusp
+     form of weight `a` and level `p`.
+   - `cuspForm_eq_smul_etaPairCuspForm`, `finrank_cuspForm_etaPair`: **the cusp forms of weight `a` on `Γ₁(p)`
+     form a line.**
+   - `heckeT_prime_etaPairCuspForm`: **`T_ℓ f = c(ℓ)·f` for every prime `ℓ`.**
+   - `etaPairSeries_coeff_level_mul`, `etaPairSeries_coeff_prime_mul`: **`c(pm) = c(p)c(m)`, and
+     `c(ℓm) + χ(ℓ)ℓ^{a−1}c(m/ℓ) = c(ℓ)c(m)` for a prime `ℓ ≠ p`.**
+
+**Worked example: the constant at `N = 2`.** `(−1)³·e^{πi·(1/2)(r₀ − r₁ − 3/2)}`. At `r = (0, 0)`:
+`−e^{−3πi/4}`, an eighth root of unity. For odd `N` the factor `(−1)^{N+1}` is `1` and the exponent is
+`πi(N − 1)/2` times `r₀ − r₁ − (N + 1)/2`, with `(N − 1)/2` an integer: the constant is a root of unity whose
+order is fixed by the denominators of `r₀ − r₁`.
+
+**Worked example: the eta product at 11.** `(p, a) = (11, 2)`: `f = η(z)²η(11z)² = q − 2q² − q³ + 2q⁴ + q⁵ + …`,
+the form of 11a1. The space of cusp forms of weight 2 on `Γ₁(11)` is a line (genus 1), so every `T_ℓ` multiplies
+`f` by a number, read off the coefficient of `q`: `c(2) = −2`, `c(3) = −1`. The relation at `ℓ = 2`, `m = 2`:
+`c(4) + 2·c(1) = c(2)²`, that is `2 + 2 = 4`.
+
+**The picture.** For the eta product: `f` has no zero in the upper half-plane, and at each of the two cusps it
+vanishes exactly one step. Any other cusp form `g` vanishes at least one step at each cusp. So `g/f` has no pole
+anywhere: a function on a compact curve with no pole is constant. The equation `a(p + 1) = 24` is what gives
+`f` exactly as many zeros as a form of that weight may have, all of them spent on the cusps.
+For the diagonal: fix `τ′`; the restriction of `F` in `τ` is a cusp form of weight 12 and level one, and that
+space is the line of `Δ`.
+
+**Analogy** (analogy only). A polynomial of degree 2 that vanishes at two given points is determined up to a
+constant; here "degree" is the weight and the two points are the cusps.
+
+**What is not proved, with reasons.**
+- `F(diag(τ, τ′)) = c·Δ(τ)Δ(τ′)`: it needs `F(diag(τ, τ′)) = F(diag(τ′, τ))`, the invariance of `F` under the
+  unimodular matrix that exchanges the two coordinates. Our Siegel files have that invariance for Fourier
+  coefficients (`SiegelModularForm.coeff_conj`), not yet as a statement about values. One lemma away.
+- A certificate with scale `d = 1` in degree 4 on `E⁴`. Calibration `[script]`: the lattice spanned by **all**
+  products of two divisor classes is saturated in `ℤ⁷⁰` (elementary divisors all 1; rank 20 without CM from 55
+  products, rank 36 with CM from 136). So integrally the products span. Step 4's certificates select 20 and 36
+  products and have `d = 2`: those selections span a sublattice of index a power of 2. A Lean statement over
+  `ℤ` needs either a selection that is a `ℤ`-basis or a squeeze lemma for a rectangular `B`; neither was built.
+- The six eta products as `Newform`s, and their Dirichlet series as Euler products: the Hecke relations are
+  proved for coefficients; the packaging into TauCeti's `Newform` is not done.
+
+**Due diligence.** No named input. The side session's theorems were not written in this loop; they were read
+(statements and module docstrings), built in the full build, and checked for the standard axioms here. Its
+docstring notes that the multiplicativity of these six products is in Dummit–Kisilevsky–McKay (1985), and that
+the Lean proofs are from the library, not from that paper.
+
+**Search record.** As steps 7(c), 7(d), 7(e). Mathlib: `CuspForm.exists_smul_discriminant_of_weight_eq_twelve`,
+`ModularForm.eq_const_of_weight_zero`. TauCeti: `etaQuotientCuspForm`, `orderAtInfty_etaQuotient_slash`,
+`heckeTCuspNat`, `qExpansion_coeff_heckeTCuspNat_of_primeFactors_subset`.
+
+**Ladder line.**
+- **Rung.** The eta ladder of S51 stage 14: at the six primes with `p + 1 ∣ 24` the eta product is the whole
+  space of cusp forms of its weight, an eigenform, with `τ ≡ c (mod p)`.
+- **Twin.** The owner's `τ` thread (bosons and fermions, `Δ = η²⁴`): six shadows of `Δ` at lower weight.
+- **The eta quotient.** This is it.
+- **Landscape.** The 30 multiplicative eta products; `M₂₄` (S51 stage 14 noted the weight-2 shapes).
+
+**Ledger rows** (S52, queue rows 10(b) and 9).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| `siegelFunction_prod_grid'` | step 7(c)'s row "the closed form of the constant" | closed | — |
+| `apply_diag_mul_discriminant` | step 7(e)'s row "`F(diag) = c·Δ(τ)Δ(τ′)` at weight 12" | half closed: `Δ(τ)` times a function of `τ′`; the symmetric form needs the exchange symmetry of `F` on values | this entry |
+| Calibration: all products saturated | step 4's row "a `d = 1` certificate" | open with the reason: integrally true by `[script]`; a Lean statement needs a `ℤ`-basis among the products or a rectangular squeeze | this entry |
+| `finrank_cuspForm_etaPair` | row 9 (`η(z)ᵃη(pz)ᵃ` as a cusp form with the series of 7(d)) | done by the side session, and more: the space is a line, `f` is a Hecke eigenform, the Hecke relations hold for `c(n)` | `EtaPairForm.lean`, `EtaPairEigen.lean` |
+| `heckeT_prime_etaPairCuspForm` at `(11, 2)` | S48's `eta11Form` is a Hecke eigenform with the coefficients of 11a1 as eigenvalues | consequence; not restated for `eta11Form` (the two forms have the same `q`-expansion: `qExpansion_etaPairCuspForm_eleven`) | — |
+| The six as `Newform`s | TauCeti's `Newform` structure at levels 2, 3, 5, 7, 11, 23 | open: not attempted | — |
+
 ### CS-Bridge: from the bitmask model to TauCeti's exterior powers and Hodge types (sheet for queue row 8, 27 Nov 2026)
 
 **Closed, 27 Nov 2026**, except item 4 (the two `weilRe` of S48) and the general-`d` bit lemmas: items 1–3 were done in rows 8(a)–(d) (`FockDerivation.lean`, `MaskBridge.lean`, `MaskWedge.lean`, `HodgeExteriorPower.lean`, `HodgeType.lean`, `LefschetzExteriorPower.lean`).
@@ -3067,7 +3164,7 @@ Of these, (A) is the nearest to a step of this loop; it is not in the queue, and
 | 8(c) | `wedge` of the model = TauCeti's `exteriorPower.wedge` | 4, 6 | done (`MaskWedge.lean`); step 4 restated in full about `⋀ᵏ ℚ⁸`, `lieMap` and `wedge` (`HodgeExteriorPower.lean`) |
 | 8(d)(i) | `hodgeCM` as the rational classes of `typeSubmodule k J p p` | 4 | done (`HodgeType.lean`: `rationalHodge_eq_ker`; on `E_i⁴`, types `(1, 1)` and `(2, 2)`: dimensions 16, 36, and `(2, 2)` spanned by products) |
 | 8(d)(ii) | `spInv` as the common kernel of `lieMap` of the ten generators; step 6 restated | 6 | done (`LefschetzExteriorPower.lean`: `spInvariants_two_eq_span`, `spInvariants_four_eq_span`). **Row 8 complete** |
-| 9 | `η(z)ᵃη(pz)ᵃ` as a cusp form (`EtaPairForm.lean`), its `q`-expansion equal to `etaPairSeries` | 7(d) | in a side session's hands (the file is in the tree, untracked, and builds); this loop records it when that session commits |
+| 9 | `η(z)ᵃη(pz)ᵃ` as a cusp form (`EtaPairForm.lean`), its `q`-expansion equal to `etaPairSeries` | 7(d) | done by a side session, and more (`EtaPairEigen.lean`: the space of cusp forms is a line; Hecke eigenform; Hecke relations for `c(n)`); verified and committed by the loop on 27 Nov 2026 |
 | 10(a) | Sweep, first part: `θ_A + θ_B = θ_C + θ_D` by the Sturm bound; the Bianchi relation among the three pairings; S51's `n = 2, 3` through the bridge; the ten generators of `sp₄` independent; (products of divisor classes killed: closed in row 8(c)) | 3, 4, 6 | done (`ThetaRelation37.lean`, `Bianchi.lean`, `HodgeSmall.lean`, `spE_linearIndependent`) |
-| 10(b) | Sweep, second part: the closed constant of `siegelFunction_prod_grid` (7(c)); `F(diag) = c·Δ(τ)Δ(τ′)` at weight 12 (7(e)); a `d = 1` certificate on `E⁴` if the search finds one (4) | 4, 7 | next |
-| 11 | Step 8: the package | 8 | after rows 6b–10 |
+| 10(b) | Sweep, second part: the closed constant of `siegelFunction_prod_grid` (7(c)); `F(diag) = c·Δ(τ)Δ(τ′)` at weight 12 (7(e)); a `d = 1` certificate on `E⁴` (4) | 4, 7 | done as far as stated: the constant is closed (`siegelFunction_prod_grid'`); at weight 12, `F(diag) = Δ(τ)·g(τ′)` (`apply_diag_mul_discriminant`), the symmetric form open for one lemma; the `d = 1` certificate open with its reason (integrally true by `[script]`) |
+| 11 | Step 8: the package | 8 | next |

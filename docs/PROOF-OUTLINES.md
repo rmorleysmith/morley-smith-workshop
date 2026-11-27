@@ -5535,3 +5535,17 @@ norm gives an even valuation.
 3. **`n = 2, 3`.** The transfer of rows 8(b)–(d) with S51's theorems, `d = 4, 6`.
 4. **`sp₄`.** Evaluate a vanishing combination of the ten matrices at the position where the `t`-th has its
    entry 1 and the others 0.
+
+### S52 queue rows 10(b), 9. The Siegel constant; weight 12 on the diagonal; eta products as eigenforms (`tau-track/TauTrack/S52/SiegelDistribution.lean`, `DiagonalTwelve.lean`, `EtaPairForm.lean`, `EtaPairEigen.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input.
+1. **The constant.** The `N` factors `(−1)^{N+1}` multiply to `(−1)^{N(N+1)} = 1`. The exponentials add:
+   `Σ_{a<N} ((r₀ + a)/N − 1) = r₀ − (N + 1)/2`. Combine with the horizontal factor.
+2. **Weight 12.** Each `τ ↦ φ_c(τ, 0)` is a cusp form of level one and weight 12 (step 7(e)), so a multiple
+   `λ_c·Δ`; hence `φ_c(τ, 0)Δ(τ₀) = φ_c(τ₀, 0)Δ(τ)`. Multiply the Fourier–Jacobi series at `τ` by `Δ(τ₀)` and at
+   `τ₀` by `Δ(τ)`: the same series, so the same sum.
+3. **Eta products** (the side session's argument). `f = η(z)ᵃη(pz)ᵃ` has no zero in the upper half-plane and
+   order one step at each cusp; a cusp form `g` has order at least one step at each cusp; `g/f` is a modular
+   form of weight 0, hence constant. A line is preserved by every `T_n`, so `f` is an eigenform; the eigenvalue
+   of `T_ℓ` is the coefficient of `qˡ` because the coefficient of `q` is 1; the Hecke relations are TauCeti's
+   formula for the coefficients of `T_ℓ f`.

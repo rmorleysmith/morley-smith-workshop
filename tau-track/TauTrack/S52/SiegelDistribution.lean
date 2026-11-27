@@ -346,4 +346,38 @@ theorem siegelFunction_prod_grid (r₀ r₁ : ℝ) {N : ℕ} (hN : 0 < N) {τ : 
   rw [Finset.prod_congr rfl h, Finset.prod_mul_distrib, siegelFunction_prod_horizontal r₀ r₁ hN hτ]
   ring
 
+/-- **The constant of the distribution relation, in closed form**:
+`(−1)^{N+1}·e^{πi(N−1)(r₀ − r₁ − (N+1)/2)/2}`. -/
+theorem siegelFunction_prod_grid_const (r₀ r₁ : ℝ) {N : ℕ} (hN : 0 < N) :
+    (∏ a ∈ Finset.range N, ((-1 : ℂ) ^ (N + 1) *
+        cexp (π * I * ((((r₀ + a) / N : ℝ) : ℂ) - 1) * ((N - 1) / 2)))) *
+        ((-1) ^ (N + 1) * cexp (-(π * I * r₁ * ((N - 1) / 2)))) =
+      (-1) ^ (N + 1) * cexp (π * I * ((N - 1) / 2) * (r₀ - r₁ - (N + 1) / 2)) := by
+  have hN0 : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hN.ne'
+  have h1 : ((-1 : ℂ) ^ (N + 1)) ^ N = 1 := by
+    rw [← pow_mul, mul_comm]
+    exact (Nat.even_mul_succ_self N).neg_one_pow
+  have hs : ∑ a ∈ Finset.range N, ((((r₀ + a) / N : ℝ) : ℂ) - 1) = r₀ - (N + 1) / 2 := by
+    push_cast
+    rw [Finset.sum_sub_distrib, ← Finset.sum_div, Finset.sum_add_distrib, Finset.sum_const,
+      Finset.sum_const, Finset.card_range, sum_range_natCast, nsmul_eq_mul, nsmul_eq_mul]
+    field_simp
+    ring
+  have h2 : ∑ a ∈ Finset.range N, π * I * ((((r₀ + a) / N : ℝ) : ℂ) - 1) * ((N - 1) / 2) =
+      π * I * ((N - 1) / 2) * (r₀ - (N + 1) / 2) := by
+    rw [← hs, Finset.mul_sum]
+    refine Finset.sum_congr rfl fun a _ ↦ ?_
+    ring
+  rw [Finset.prod_mul_distrib, Finset.prod_const, Finset.card_range, h1, one_mul,
+    ← Complex.exp_sum, h2, mul_left_comm, ← Complex.exp_add]
+  congr 2
+  ring
+
+/-- **The distribution relation of Siegel functions, with its constant.** -/
+theorem siegelFunction_prod_grid' (r₀ r₁ : ℝ) {N : ℕ} (hN : 0 < N) {τ : ℂ} (hτ : 0 < τ.im) :
+    ∏ a ∈ Finset.range N, ∏ b ∈ Finset.range N, siegelFunction ![(r₀ + a) / N, (r₁ + b) / N] τ =
+      (-1) ^ (N + 1) * cexp (π * I * ((N - 1) / 2) * (r₀ - r₁ - (N + 1) / 2)) *
+        siegelFunction ![r₀, r₁] τ := by
+  rw [siegelFunction_prod_grid r₀ r₁ hN hτ, siegelFunction_prod_grid_const r₀ r₁ hN]
+
 end TauTrack.S52
