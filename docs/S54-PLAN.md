@@ -19,7 +19,7 @@ whole: eta, zeta, ideals and their classes, and the sums named after him. Each p
 |---|---|---|
 | ideals and ideal classes of `𝒪_K` (`K` imaginary quadratic) | the tori with CM by `𝒪_K`, one for each class: `ℂ/𝔞` | Mathlib `ClassGroup`; ours, S42 `ClassZeta.lean` |
 | `ζ_K` | the sum over those tori of their Epstein zetas `Z_𝔞(s) = Σ' N(λ)^{−s}` | `[Lean]` S42 `dedekindZeta_eq_sum_partialZeta`, `partialZeta_eq_LSeries` |
-| `η(τ)` | the Kronecker limit: the constant term at `s = 1` of the torus's Epstein zeta `E*(τ, s)` is `−log(√y·|η(τ)|²)` up to constants | `E*` continued, residue `π`, `E*(τ, 0) = −1` `[Lean]` (`Zeros/EisensteinFE.lean`); the limit formula **not** in Lean |
+| `η(τ)` | the Kronecker limit: the constant term at `s = 1` of the torus's Epstein zeta `E*(τ, s)` is `−log(√y·|η(τ)|²)` up to constants | `E*` continued, residue `π`, `E*(τ, 0) = −1` `[Lean]` (`Zeros/EisensteinFE.lean`); the limit formula `[Lean]` at `s = 1` (S54 K1, `S54/KroneckerLimit.lean`, 27 Nov 2026) |
 | the multiplier of `η`, through Dedekind sums `s(d, c)` | the monodromy `γ ∈ SL₂(ℤ)` of a torus bundle over the circle (the mapping torus of `γ` on `ℂ/Λ`); Rademacher's `Φ(γ)` | TauCeti `DedekindSum.lean` (with reciprocity), `DedekindEta/DedekindSum.lean`; the mapping-torus reading `[memory]` (Atiyah, *The logarithm of the Dedekind η-function*, 1987) |
 | `ψ(N) = N∏(1 + 1/p)` | the number of sheets of `X₀(N) → X(1)`, i.e. the degree-`N` cyclic isogenies of a torus | Mathlib/TauCeti index of `Γ₀(N)` (used for the Sturm bounds) |
 
@@ -35,6 +35,9 @@ S42's `classL`, the `L`-function of the cubic class character is the same half-d
   difference is harmonic (`y²Δ E* = s(s − 1)E*`, differentiated at `s = 0`, gives `y²Δ ∂_sE* = 1`; and
   `y²Δ(−2 log √y) = 1`, `log|η|²` harmonic). It is `SL₂(ℤ)`-invariant (`|η|²√y` is invariant) and of moderate growth,
   so it is constant. The functional equation moves it to `s = 1`.
+  **Done 27 Nov 2026** at `s = 1`, by a different route: the lattice row by row, each row against its integral, and
+  Tannery's theorem (`tendsto_realEisenstein_sub_pole`; CS-K in `docs/S54-PROGRESS.md`). The `s = 0` form follows
+  from the functional equation and is not yet stated in Lean.
 - K2 `[Lean]`: summed over the class tori, the constant term of `ζ_K` at `s = 1` (or `ζ_K′(0)`) is a sum of
   `log(√y_𝔞·|η(τ_𝔞)|²)`. For a class character `χ ≠ 1`: `L(1, χ) = −(2π/(w√|d|))·Σ_𝔞 χ(𝔞) log(√y_𝔞·|η(τ_𝔞)|²)`.
   At `−23`, with T2, this gives `L(η(z)η(23z), 1)` from `|η|` at the three tori.

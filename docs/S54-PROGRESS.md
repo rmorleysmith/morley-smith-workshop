@@ -93,8 +93,9 @@ Epstein zeta `E*(z, s) = Σ_c Σ_d y^s/|cz + d|^{2s}`. Dedekind's `η(z) = q^{1/
 7. Assemble: `π²y/3 + (2πγ − π log y − 2π log 2) + 2·2π(−log|η| − πy/12)
    = 2π(γ − log 2 − log(√y|η|²))`.
 
-**What is missing.** Steps 1–4 and 7 (steps 5 and 6 are done). The unimodal sum–integral bound (step 2) is the only estimate not in a
-library. Mathlib has `AntitoneOn.integral_le_sum` and `AntitoneOn.sum_le_integral` on the two half-lines.
+**What is missing.** Nothing for K1 at `s = 1`: all seven steps are in Lean (27 Nov 2026). Not yet stated: the
+`s = 0` form `∂_s E*(z, 0) = −2 log(√y·|η(z)|²) + c₀`, which follows from the functional equation
+(`Zeros/EisensteinFE.lean`).
 
 **Done** `[Lean]`, standard axioms:
 - `TauTrack/S54/KroneckerCot.lean`, `hasSum_inv_sq_add_sq`: **`Σ_{d ∈ ℤ} 1/((d − u)² + a²) =
@@ -107,6 +108,31 @@ library. Mathlib has `AntitoneOn.integral_le_sum` and `AntitoneOn.sum_le_integra
 - `TauTrack/S54/KroneckerRows.lean`, `tsum_row_excess`: **`Σ_{c ≥ 1}(y·Σ_d 1/|cz + d|² − π/c) = −2π log|η(z)| − π²y/6`**,
   steps 5 and 6 assembled. The row `c` of the torus at `s = 1` is computed by `hasSum_row` at the point `cz`.
 
+- `TauTrack/S54/KroneckerRowBound.lean`, `abs_tsum_rowFun_sub_integral_le`: **`|Σ_d ((d + u)² + a²)^{−s} −
+  ∫ ((t + u)² + a²)^{−s} dt| ≤ 2a^{−2s}`** for `a > 0`, `s > 1/2` (step 2), with `integral_rowFun`:
+  **`∫ ((t + u)² + a²)^{−s} dt = a^{1−2s}·B(½, s − ½)`** (TauCeti's `integral_one_add_sq_div_rpow`). A row is a single
+  bump; the integer part of the offset is moved into the summation index, and Mathlib's integral test
+  (`AntitoneOn.integral_le_tsum`, `AntitoneOn.tsum_le_integral`) is applied to the two sides of the peak.
+- `TauTrack/S54/KroneckerLimit.lean`, **Kronecker's first limit formula** (`tendsto_realEisenstein_sub_pole`):
+
+  `Tendsto (fun s ↦ realEisenstein s z − π/(s − 1)) (𝓝[>] 1) (𝓝 (2π(γ − log 2 − log(√y·‖η(z)‖²))))`.
+
+  The steps: `realEisenstein_eq_rows` (step 1, `E* = 2y^sζ(2s) + 2Σ_{c ≥ 1} y^s S_c(s)` for `s > 1`); `tsum_rows_eq`
+  (step 3, the integrals add up to `y^{1−s}B(½, s − ½)ζ(2s − 1)`); `hasDerivAt_betaHalf` (`B(½, s − ½)` has value `π`
+  and derivative `−2π log 2` at `1`, from Mathlib's `Γ′(1) = −γ` and `Γ′(½) = −√π(γ + 2 log 2)`) and
+  `tendsto_mainTerm_slope` (the Laurent constant `−π log y − 2π log 2`); `tendsto_zetaR_sub_one_div` (Mathlib's
+  `ζ(σ) − 1/(σ − 1) → γ`, for the real series); `tendsto_tsum_rowRem` (step 4, Tannery's theorem with the bound
+  `2(y⁻¹ + y⁻²)/c²` on `(1, 2]`, and the value `−2π log|η| − π²y/6` from `tsum_row_excess`); the assembly (step 7).
+  Standard axioms; no `sorry`, `axiom` or `native_decide`.
+
 On the tori: the theorems say that **at `s = 1`, the row `c` of the torus `ℂ/(ℤ + ℤz)` contributes, beyond
 its smooth average `π/c`, exactly the `c`-th term of `−2π log|q^{−1/24}η(z)|`**. Dedekind's product over `n` and
 the sum over the rows of the lattice are the same double sum, read in the two orders.
+
+The full formula adds what happens before the limit. Each row of the torus is a bump in the column variable. Its
+integral is `(cy)^{1−2s}·B(½, s − ½)`, and the rows' integrals add up to `y^{1−s}B(½, s − ½)ζ(2s − 1)`. That term
+carries the whole pole, `π/(s − 1)`, together with a constant `2πγ − π log y − 2π log 2` that depends on the torus
+only through `y`. The row `c = 0` (the real line, `Σ |d|^{−2s}`) gives `2y·ζ(2) = π²y/3 = −4π log|q^{1/24}|`: it
+supplies the factor `q^{1/24}` of eta. The rest of the shape of the torus, its `x` and the finer dependence on `y`,
+sits in the excesses of the rows `c ≥ 1` over their integrals, which add up to `−2π log|∏(1 − qⁿ)|`. The two together
+make `−4π log|η|`.
