@@ -13,6 +13,8 @@ import TauTrack.S54.Hodge27
   number of pairs `X² + 3Y² = 4m`: the change of basis `(u, v) ↦ (2u − v, v)` from the simple roots.
   So the `q`-expansion of TauCeti's theta form `Θ_{A₂}` (Hecke–Schoeneberg, `ThetaSeries/A2.lean`)
   is our `thetaHex` (`qExpansion_thetaA2_coeff`).
+* `coeff_thetaHex_eq_divisor_sum`: so the `m`-th coefficient of `thetaHex` is `6·Σ_{d ∣ m} (−3/d)`
+  (TauCeti's count for `A₂`).
 * `thetaA2Three`: `Θ_{A₂}(3z)` on `Γ₁(27)`, by TauCeti's level-raising operator.
 * `eta27HexForm`: **the cusp form `η(3z)²η(9z)²·Θ_{A₂}(3z)` of weight 3 on `Γ₁(27)`**, and
   `qExpansion_eta27HexForm_coeff`: its `q`-expansion is `eta27HexSeries`.
@@ -117,6 +119,14 @@ theorem qExpansion_thetaA2_coeff (m : ℕ) :
     (isEven_typeARootLattice 2).qExpansion_thetaSeries_realModel_coeff
       (isPosDef_typeARootLattice 2) m, coeff_thetaHex, ← repNumber_A2]
   norm_cast
+
+/-- **The hexagonal lattice counts divisors with `χ₋₃`**: for `m ≥ 1`, the `m`-th coefficient of
+`thetaHex` is `6·Σ_{d ∣ m} (−3/d)`, the coefficient of `ζ(s)·L(s, χ₋₃)` times six. From TauCeti's
+`representationNumber_typeARootLattice_two_mul` (a Sturm-bound comparison with an Eisenstein
+series) and `repNumber_A2`. -/
+theorem coeff_thetaHex_eq_divisor_sum {m : ℕ} (hm : m ≠ 0) :
+    thetaHex.coeff m = 6 * ∑ d ∈ m.divisors, kroneckerSym (-3) d := by
+  rw [coeff_thetaHex, ← repNumber_A2, representationNumber_typeARootLattice_two_mul hm]
 
 /-- `Θ_{A₂}(3z)` as a modular form of weight 1 on `Γ₁(27)`. -/
 noncomputable def thetaA2Three : ModularForm ((Gamma1 27).map (mapGL ℝ)) 1 :=

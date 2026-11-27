@@ -578,6 +578,10 @@ basis `(u, v) ↦ (2u − v, v)` from the simple roots. Hence `qExpansion_thetaA
 **`trace_H2_curve27_form`: for every prime `p ≠ 3`, `2p + a_p² = 3p + (p/3)·p + c_p(η(3z)²η(9z)²·Θ_{A₂}(3z))`**, the
 coefficient being that of the cusp form.
 
+Also `coeff_thetaHex_eq_divisor_sum`: for `m ≥ 1` the `m`-th coefficient of `Θ_hex` is `6·Σ_{d ∣ m} (−3/d)`, the
+coefficients of `6·ζ(s)L(s, χ₋₃)`. This uses TauCeti's count for `A₂` (a Sturm-bound comparison with an Eisenstein
+series), not a bijection of ours; S56 direction 4 asks for the bijective proof.
+
 **Not done.** The character of the form (`χ₋₃` on `Γ₀(27)`) is not stated; it is a cusp form on `Γ₁(27)`. No cycle
 class map; the Künneth step is `[hand]`.
 
