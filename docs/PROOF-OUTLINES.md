@@ -4862,3 +4862,13 @@ Arguments by hand on cited facts, with the linear algebra and the arithmetic ass
    there (cited). For `E_i` over `ℚ`, `Sym⁴` contributes one more `ζ(s − 2)` (its middle character is trivial:
    Frobenius at an inert prime acts on it by `+p²`), so the order is `d₀ + d₄`. The identity
    `C² − nC(n, 3) + C(n, 4) = C(C + 1)/2` with `C = C(n, 2)` is asserted.
+
+### S51 stage 10(b). Codimension 2 on `E²`, `E³` in Lean (`tau-track/TauTrack/S51/CodimTwo.lean`, 27 Nov 2026)
+
+1. **Cast.** Over `ℚ`: `M'B' = 0`, `C'B' = d·1`, `d·1 − B'C' = X'M'` (`Matrix.map_mul`, `map_cast_smul_one`).
+2. **`ker ⊆ range`.** If `M'v = 0`, then `(d·1 − B'C')v = X'M'v = 0`, so `v = B'(d⁻¹C'v)`.
+3. **`range ⊆ ker`.** `M'B'w = 0`.
+4. **Injective.** `B'w = B'w'` gives `d·w = C'B'w = C'B'w' = d·w'`.
+5. **Span.** `range B' = span` of its columns (`Matrix.range_mulVecLin`), the selected vectors; all given vectors lie
+   in the kernel (`decide`), so the kernel is their span, of dimension `r` (`finrank_range_of_inj`).
+6. **The instances.** Each identity is a finite computation on integer matrices, checked by `decide +kernel`.

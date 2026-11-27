@@ -1059,3 +1059,12 @@ point counts for C and D; 10 seconds; asserting (A–D). Record: `docs/S51-PROGR
 - Means of `tr_p/p²` over `2 < p < 10⁵`, `n = 3, 4, 5`: 11a1 `5.974, 19.863, 49.576` (expected `6, 20, 50`); `E_i`
   at `p ≡ 1 (mod 4)` `9.004, 36.014, 100.032` (`9, 36, 100`); `E_i` at all `p` `5.994, 20.968, 54.899`
   (`6, 21, 55`). Tolerances: five standard errors from the limiting distributions (`0.153`–`5.138`). Statistical.
+
+## S51 stage 10(b): Lean certificates for codimension 2 (27 Nov 2026, `scripts/numerics/codim2_lean_certs.py`)
+
+Standard library, integers and rationals, 2 seconds, asserting. Record: `docs/S51-PROGRESS.md`, stage 10(b).
+Mirrors the Lean definitions (`popc`, `masks`, `derEntry`, `wsign`, `wedge`, `basisVec2`). For `n = 2, 3, 4`, both
+cases, degrees 2 and 4: all given vectors lie in the kernel exactly; `dim ker = r` exactly over `ℚ`
+(`3, 1, 4, 1, 6, 6, 9, 9, 10, 20, 16, 36`); integer `sel, d, C, X` with `C·B = d·1` and `d·1 − B·C = X·M`
+(`d = 1` except `n = 4` degree 4, `d = 2`; entries `≤ 2`). `--lean OUT` writes the certificates and theorems for
+`n ≤ 3`.
