@@ -1242,6 +1242,8 @@ it does not state that each of the 100 (or 256) products lies in the kernel. The
 **Search record.** S51 `CodimTwo.lean`: `eq_span_sel_of_cert`, `ker_fromRows_map`, the model. Mathlib:
 `Matrix.fromRows_mul`, `Matrix.fromCols_mul_fromRows`. Mathlib and TauCeti have no sparse matrices with a product
 lemma (two Mathlib files mention sparse matrices in prose only), so `toMatR`, `mulR` and `toMatR_mul` are new.
+*Correction, 27 Nov 2026 (queue row 8(a)).* This record did not look for the action itself: TauCeti has it as
+`exteriorPower.lieMap` (`Algebra/Lie/ExteriorPower.lean`), with `lieMap_wedge`. The model's tie to it is row 8.
 
 **Ladder line.**
 - **Rung.** Codimension 2 on the cycle ladder is in Lean for `n ≤ 4`; `n = 4` is the first with two independent
@@ -1436,6 +1438,10 @@ Lean theorem: `Alg` is abstract.
 (`eq_span_sel_of_cert`). S52 step 4: `toMatR_mul`, `wedge_support`, `derMat_eq_toMatR`. Mathlib has
 `Matrix.symplecticGroup` and `SymplecticGroup.det_eq_one` but no symplectic Lie algebra acting on exterior
 powers and no invariant theory (no first fundamental theorem for any classical group); TauCeti has none.
+*Correction, 27 Nov 2026 (queue row 8(a)).* Wrong on two counts. TauCeti has the Lie-algebra action on exterior
+powers (`exteriorPower.lieMap`, `ExteriorAlgebra.derivationOfEnd`), and it has invariant tensors of the
+orthogonal group (`RepresentationTheory/ClassicalGroups/BrauerGenerators/Orthogonal/`, a first fundamental
+theorem). No symplectic counterpart was found.
 
 **Ladder line.**
 - **Rung.** The Weil rung at its seed: for fourfolds, "invariant ⇒ product of divisors" is in Lean in the degree
@@ -2159,6 +2165,153 @@ Ours: `S51/ParityAtTwo.lean`, `S52/Cubic44.lean`, `S52/Rank11.lean`.
 | `card_point_curve27a3` | the left side of BSD for 27a3 at rank 0: torsion 3, and the `L`-function is that of a Hecke character of `ℚ(ρ)` (S42) `[memory]` | not attempted: lead for a later batch (it joins S42's Hecke `L`-functions to the point ladder) | — |
 | Three curves by the parity method | the general parity test for `y² + y = cubic` (Leads, step 1(d)) | open: lead; 27a3 adds a case with two primes removed and the second check at an odd prime | Leads |
 
+## Queue row 8(a): a derivation of the exterior algebra is a sum of creations after contractions (27 Nov 2026)
+
+`tau-track/TauTrack/S52/FockDerivation.lean`: `[Lean]`, standard axioms, no `sorry`; `lake build` passes (24763
+jobs). No named input, no script. Outline: `docs/PROOF-OUTLINES.md`, "S52 queue row 8(a)".
+
+**Where we came from, where we are going.** Steps 4 and 6, and S51 stage 10, prove their statements in a coordinate
+model: basis `k`-vectors are bitmasks, and the action of an endomorphism is a matrix `derMat` whose signs are
+"`(−1)` to the number of bits strictly between". An external reviewer asked how that model is tied to the
+verified exterior algebra, and the owner made it the priority ("It's paramount that we try to link to verified
+definitions of exterior algebra in Tau Ceti, and their definitions for Hodge Structures", 27 Nov 2026). TauCeti
+has the action as a definition (`exteriorPower.lieMap`, the restriction of `ExteriorAlgebra.derivationOfEnd`) and
+has the two elementary operators in coordinates (wedge with a basis vector; contraction with a coordinate). It
+does not have the sentence that joins them. This entry proves that sentence, in general, and reads off the
+matrix of `lieMap k f` in Mathlib's basis, with the model's sign. It is also the first statement of S53's
+picture (the cohomology of `Eⁿ` as a fermionic Fock space) to be proved. What remains for row 8 is on the sheet
+CS-Bridge: the dictionary between bitmasks and subsets, then the Hodge classes as TauCeti's types.
+
+**Objects and morphisms.**
+- `M`, a module with a finite basis `b` indexed by a linearly ordered set `I`; `⋀ M`, the exterior algebra
+  (Mathlib's `ExteriorAlgebra R M`), with basis `e_S = b_{s₁} ∧ … ∧ b_{s_k}` for finite sets
+  `S = {s₁ < … < s_k}` (`b.ExteriorAlgebra`); `⋀ᵏ M`, the span of the `e_S` with `#S = k` (`b.exteriorPower k`).
+- **Creation** (exterior multiplication) by a vector `m`: `x ↦ m ∧ x`. **Contraction** (interior product) by a
+  linear form `d`: `d ⌟ (v₁ ∧ … ∧ v_k) = Σ (−1)^{j−1} d(v_j)·v₁ ∧ … v̂_j … ∧ v_k` (`contractLeft`).
+- The **derivation** `D_f` of `⋀ M` induced by an endomorphism `f`: `D_f(v₁ ∧ … ∧ v_k) = Σ v₁ ∧ … f(v_j) … ∧ v_k`
+  (`ExteriorAlgebra.derivationOfEnd`; on `⋀ᵏ M` it is `exteriorPower.lieMap k f`).
+- A **monomial** endomorphism: `f(b_s) = c(s)·b_{π(s)}` for a map `π : I → I` and scalars `c`. Every operator of
+  S51 stage 10 and of steps 4 and 6 (`e`, `f`, `J`, the ten generators of `sp₄`) is of this kind.
+
+**Result** `[Lean]`.
+- `createContract_mem_derivationLieAlgebra`: `x ↦ m ∧ (d ⌟ x)` is a derivation of `⋀ M`.
+- `derivationOfEnd_smulRight`: it is `D_f` for the rank-one map `f(v) = d(v)·m`.
+- `derivationOfEnd_eq_sum`: **`D_f x = Σᵢ f(bᵢ) ∧ (bᵢ* ⌟ x)`** for every `x` in `⋀ M`.
+- `derivationOfEnd_basis_of_monomial`: **for a monomial `f`,
+  `D_f e_S = Σ c(s)·(−1)^{#{u ∈ S : u < s} + #{u ∈ S∖{s} : u < π s}}·e_{S∖{s} ∪ {π s}}`**, the sum over `s ∈ S`
+  with `π s ∉ S∖{s}`.
+- `coe_lieMap_basis_of_monomial`: the same for `exteriorPower.lieMap k f` on Mathlib's basis vector
+  `b.exteriorPower k S` (`coe_basis_exteriorPower` identifies the two bases).
+- `neg_one_pow_card_lt_add_card_lt`: for `s, p ∉ T`, `(−1)^{#{u ∈ T : u < s} + #{u ∈ T : u < p}}` is `(−1)` to
+  the number of elements of `T` strictly between `s` and `p`. With `T = S∖{s}`, `p = π s`, this is the sign of
+  `CodimTwo.derEntry`.
+
+**Worked example.** `M = ℚ⁴` with basis `x₀, y₀, x₁, y₁` in positions `0, 1, 2, 3`, and `J : x_j ↦ y_j`,
+`y_j ↦ −x_j` (so `π = (0 1)(2 3)`, `c = (1, −1, 1, −1)`). Take `S = {0, 2}`, the vector `x₀ ∧ x₁`.
+- `s = 0`: `π s = 1 ∉ {2}`. Below `0` in `S`: none. Below `1` in `{2}`: none. Term `+e_{{1, 2}} = y₀ ∧ x₁`.
+- `s = 2`: `π s = 3 ∉ {0}`. Below `2` in `S`: one. Below `3` in `{0}`: one. Sign `(−1)² = +`. Term
+  `+e_{{0, 3}} = x₀ ∧ y₁`.
+So `J(x₀ ∧ x₁) = y₀ ∧ x₁ + x₀ ∧ y₁`, which is the Leibniz rule done by hand. A case with a sign: `S = {1, 2}`
+(`y₀ ∧ x₁`), `s = 2`, `π s = 3`: no element of `{1}` lies strictly between 2 and 3, sign `+`, term
+`y₀ ∧ y₁`; and `s = 1`, `π s = 0`: none between, `c = −1`, term `−x₀ ∧ x₁`. For `S = {0, 3}`, `s = 0`,
+`π s = 1`: none between, `+y₀ ∧ y₁`. For `J` the count never gives a sign, because `π` swaps neighbours. It does
+for an operator that carries a vector across another: with `b₀ ↦ b₂` and `S = {0, 1}`, one element of `{1}` lies
+below 2, and the formula gives `−e_{{1, 2}}`; by hand, `b₂ ∧ b₁ = −b₁ ∧ b₂`.
+
+**The picture.** Think of the positions `0, …, d − 1` as boxes in a row, and `e_S` as the row with the boxes of
+`S` occupied. Contraction by `b_s*` empties box `s`; to do it the vector in box `s` is first carried to the front
+of the row, and each occupied box it passes costs a sign. Creation by `b_p` fills box `p`, carrying the new
+vector from the front to its place, again a sign for each occupied box passed. Empty `s`, then fill `p`: the
+boxes passed twice cancel, and what is left is the boxes strictly between `s` and `p`. A derivation does this for
+each occupied box in turn and adds the results. A basis vector is killed by the move if box `p` is already
+occupied by something other than what was just removed.
+
+**Analogy** (S53's reading; `docs/PHYSICS-LINKS.md` A23). In a fermionic Fock space the boxes are one-particle
+states, `e_S` is the state with those states occupied, creation and contraction are `a†_p` and `a_s`, and the
+statement is "a one-body operator is `Σ f_{ps}·a†_p a_s`". The exclusion principle is `b_p ∧ b_p = 0`.
+
+**What is not proved.** That `derMat` (the bitmask matrix of `CodimTwo.lean`) is the matrix of `lieMap k f`: the
+formula is now the same on both sides, but the dictionary between a bitmask and a `Finset (Fin d)` is not
+written. Nothing yet about the wedge of the model, or about Hodge types. These are the sheet CS-Bridge.
+
+**Due diligence.** No named input. The statements are about TauCeti's `ExteriorAlgebra.derivationOfEnd` and
+`exteriorPower.lieMap` and Mathlib's `Module.Basis.ExteriorAlgebra` and `Module.Basis.exteriorPower`, with no
+definition of ours in the conclusions except `createContract`, which unfolds to TauCeti's two operators.
+
+**Search record, and corrections to earlier ones.** TauCeti (pin `522d48f`):
+`LinearAlgebra/ExteriorAlgebra/Derivation/OfEnd.lean` (`derivationOfEnd`, `eq_derivationOfEnd`: uniqueness),
+`Algebra/Lie/ExteriorPower.lean` (`lieMap`, `lieMap_apply_ιMulti`, `lieMap_wedge`),
+`LinearAlgebra/ExteriorAlgebra/Contraction.lean` (`ι_mul_basis`, `contractLeft_coord_basis`, `basisEraseSign`,
+`ι_mul_eq_involute_mul`), `ExteriorAlgebra/Coordinates.lean` (creation and contraction on coordinate vectors,
+anticommutation relations), `LinearAlgebra/CliffordAlgebra/Contraction.lean` (`contractLeft_mul`),
+`CliffordAlgebra/Derivation.lean` (`derivation_contractLeft`), `ExteriorPower/NumberOperator.lean`
+(`Σ εᵢιᵢ = p` on degree `p`: the case `f = 1` of this entry's theorem). No statement expressing
+`derivationOfEnd f` through creations and contractions was found.
+The records of step 4, step 6, the sheet CS-Lef and S51's sheet CS5 said that TauCeti had no Lie-algebra action on
+exterior powers and nothing on types `(p, q)`. That was wrong: a side session found them on 27 Nov 2026 after
+the external review. The three records are annotated.
+
+**Ladder line.**
+- **Rung.** The cycle ladder: the bookkeeping under S51 stage 10, step 4 and step 6 now has one general theorem
+  on the library's side.
+- **Twin.** S47's `hodgeSubalgebra` (circle-fixed classes) and S48 13(b) (fixed by the circle = type `(k, k)`):
+  the same action, on `ℝ`-coordinates.
+- **The eta quotient.** None here.
+- **Landscape.** The Fock space of S53; the Clifford action of TauCeti (`c(v) = ε(v) − ι(v)`), where spinors
+  (the owner's S49 road) live on the same space.
+
+**Ledger rows** (S52, queue row 8(a)).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| `coe_lieMap_basis_of_monomial` | `derMat d k N π c` is the matrix of `lieMap k f` in the basis of masks | open, next: queue row 8(b), sheet CS-Bridge item 1 | CS-Bridge |
+| `derivationOfEnd_eq_sum` | S53 stage 1 ("`H^•(Eⁿ)` is a Fock space; one-body operators are bilinears") has its first theorem | done as stated; S53 is not started and stays the owner's to schedule | `docs/S53-PLAN.md` |
+| `derivationOfEnd_eq_sum` at `f = 1` | TauCeti's number operator `Σ εᵢιᵢ = p` on degree `p` | already in TauCeti (`NumberOperator.lean`); consistent | — |
+| The Lie bracket | `[a†_p a_s, a†_q a_t] = δ_{sq} a†_p a_t − δ_{tp} a†_q a_s` is `derivationOfEnd` being a Lie homomorphism (TauCeti) read through this entry | not written out: no use for it yet | — |
+| Search-record errors | steps 4 and 6, CS-Lef, S51 CS5 said TauCeti lacked these pieces | corrected in place, with the date | this entry |
+
+### CS-Bridge: from the bitmask model to TauCeti's exterior powers and Hodge types (sheet for queue row 8, 27 Nov 2026)
+
+**Target.** Each theorem of `S51/CodimTwo.lean`, `S52/CodimTwoFour.lean` and `S52/LefschetzSeed.lean` restated
+about `⋀[ℚ]^k (Fin d → ℚ)`, `exteriorPower.lieMap` and, for the Hodge classes of `E_iⁿ`, TauCeti's
+`exteriorPower.typeSubmodule`.
+
+**Objects in our coordinates.** `mk d k i`: the `i`-th `k`-bit mask below `2^d`. `derMat d k N π c`: entries
+`derEntry d π c T S`, a sum over the bits `s` of `S` of `c(s)·(−1)^{popc((S − 2^s) & (2^{max} − 2^{min+1}))}` when
+`T = S − 2^s + 2^{π s}`. `wedge`, with `wsign` = `(−1)` to the number of inversions. `hodgeNoCM`, `hodgeCM`,
+`spInv`: common kernels of `derMat`s.
+
+**What was done.** Row 8(a): the library-side formula for the matrix of `lieMap k f` (`FockDerivation.lean`).
+
+**What is missing, in order.**
+1. **The dictionary** (row 8(b)). For `(d, k, N)`: the map `i ↦ {u : Fin d | (mk d k i).testBit u}` from
+   `Fin N` to `Set.powersetCard (Fin d) k` is a bijection (injective by a check, onto by counting), giving the
+   basis `maskBasis` of `⋀[ℚ]^k (Fin d → ℚ)` and the coordinates `⋀[ℚ]^k (Fin d → ℚ) ≃ₗ (Fin N → ℚ)`. Then
+   `derEntry` on masks = the Finset formula of 8(a). Either three general lemmas on bits (`testBit` of
+   `S − 2^s`; equality of masks; `popc` of the "between" mask), or a finite check for each `(d, k)` in use:
+   `(4, 2)`, `(4, 4)`, `(6, 2)`, `(6, 4)`, `(8, 2)`, `(8, 4)`. The general lemmas are preferred: they are short
+   and the check at `(8, 4)` is 4900 entries.
+2. **The wedge** (row 8(c)). `wedge` in coordinates = TauCeti's `exteriorPower.wedge`: Mathlib's
+   `ExteriorAlgebra.basis_mul_of_disjoint` has the sign as `permOfDisjoint`; it has to be matched with `wsign`
+   (inversions). Then `lieMap_wedge` gives "a product of invariants is invariant" without a certificate.
+3. **The Hodge classes** (row 8(d)). `hodgeCM n k N` = the rational points of
+   `typeSubmodule k J p p` (`mem_typeSubmodule`: type `(p, q)` iff `lieMap k J` acts by `(p − q)i`), for `J` the
+   complex structure of `E_iⁿ`; `hodgeNoCM` = the classes of type `(p, p)` for every `J_τ`, which is the common
+   kernel of `e` and `f` because `J_τ` spans `sl₂` as `τ` varies (`[hand]`; to be proved or stated as the
+   definition's justification); `spInv` = the common kernel of `lieMap` of the ten generators.
+4. **Naming.** S48 has two definitions called `weilRe`; one has to be renamed before both files can be imported
+   together, then `weilClassRe` is tied to the model.
+
+**What is not in TauCeti** (checked at pin `522d48f`): a Hodge structure on an exterior power as a
+`HodgeStructureOn`, and a predicate `IsHodgeClass`. `typeSubmodule` is a submodule of `ℂ ⊗ ⋀ᵏV`, defined from
+an almost complex structure. So after item 3 our statements will be about `typeSubmodule`, and not about a
+TauCeti Hodge structure; this limit is recorded for the package.
+
+**What to read.** `TauCeti/LinearAlgebra/ExteriorPower/AlmostComplexType.lean`,
+`ExteriorPower/Coordinates.lean` (`piEquiv`; its order of subsets is `finChooseEquiv`'s, which item 1 avoids by
+building its own index map), `Geometry/Hodge/WeightOne/Basic.lean`, Mathlib's `ExteriorAlgebra/Basis.lean`
+(`basis_mul_of_disjoint`).
+
 ### CS-Cubes: rank 0 for `y² + y = x³` (sheet written with queue row 6, 27 Nov 2026)
 
 **Closed, 27 Nov 2026**: every item below was done in queue row 6b (`Cubic108.lean`, `ParityAtPrime.lean`,
@@ -2237,8 +2390,9 @@ step 4's lemmas. The obstacle is the quantifier over `k`: no finite check gives 
 - An induction on `k` is plausible: `M = M' ⊕ H` with `H` a hyperbolic plane, and the invariants of
   `Sp(M') × SL₂ ⊂ Sp(M)` are known from the smaller cases; the extra root vectors cut them down.
 
-**What is missing.** In Mathlib and TauCeti: the action of a Lie algebra on an exterior algebra as derivations
-(we have it only in S51's bitmask model), highest-weight theory for `sp₄` beyond what Mathlib's `sl₂` triples
+**What is missing** (corrected 27 Nov 2026: the action of a Lie algebra on an exterior algebra by derivations is
+in TauCeti, `ExteriorAlgebra.derivationOfEnd` and `ExteriorAlgebra.LieAction`; and the orthogonal group has a
+first fundamental theorem there, the symplectic group does not). In Mathlib and TauCeti: highest-weight theory for `sp₄` beyond what Mathlib's `sl₂` triples
 give, and any fundamental theorem of invariant theory. In our own files: the bridge from the bitmask model to
 `ExteriorAlgebra` (CS5).
 
@@ -2440,7 +2594,11 @@ Of these, (A) is the nearest to a step of this loop; it is not in the queue, and
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | done: cubes modulo 9, 1728, 1729 (`Cubes.lean`); on `y² + y = x³` the class `[η]` is excluded modulo 4 and `η` is not a square modulo 5 (`ParityCube.lean`) |
 | 6b | Rank 0 for `y² + y = x³` (27a3): the field `ℚ(∛2)` (class number 1, units), the classes unramified at 2 and at 3, and the port of `Rank11.lean` | lead | done: `finrank_point_curve27a3`, `card_point_curve27a3` (`#E(ℚ) = 3`), and `fermatLastTheoremFor_three_of_descent` (Fermat's theorem for exponent 3 from the descent) |
 | 7 | The BSD input (external review, item A): `BSD11Three.lean` is to take S51's `maninLattice` (row 7′ of `S51-INPUTS.md`) and not the older `maninConstant`; then the step 1(b) entry, the ROADMAP row and `S51-INPUTS.md` made consistent | 1(b) | done: `BSDInputs11Three.maninLattice`, `bsdInputs11Three_iff`, `BSDInputs11Three.realPeriod_eq`; records aligned |
-| 8 | The bridge to TauCeti's verified definitions (external review, item B; the owner: "paramount"): bitmask coordinates ≃ `⋀[ℚ]^k (Fin 8 → ℚ)`; `derMat` = matrix of `exteriorPower.lieMap`; our `wedge` = TauCeti's; `hodgeCM`, `hodgeNoCM` as `typeSubmodule k J p p`; `spInv` as the common kernel of `lieMap`. With it, the corrections to the search records of S51 CS5, step 6 and CS-Lef | 4, 6 | next |
+| 8 | The bridge to TauCeti's verified definitions (external review, item B; the owner: "paramount"). Sheet CS-Bridge | 4, 6 | in parts, below |
+| 8(a) | The library side: `D_f = Σᵢ f(bᵢ) ∧ (bᵢ* ⌟ ·)`, and the matrix of `lieMap k f` for a monomial `f` in Mathlib's basis, with the model's sign | 4, 6 | done (`FockDerivation.lean`); the search records of step 4, step 6, CS-Lef and S51 CS5 corrected |
+| 8(b) | The dictionary bitmask ↔ subset; `derMat` = the matrix of `lieMap k f` | 4, 6 | next |
+| 8(c) | `wedge` of the model = TauCeti's `exteriorPower.wedge` | 4, 6 | open |
+| 8(d) | `hodgeCM` as `typeSubmodule k J p p`; `hodgeNoCM`, `spInv` as common kernels of `lieMap`; the theorems of steps 4 and 6 restated | 4, 6 | open |
 | 9 | `η(z)ᵃη(pz)ᵃ` as a cusp form (`EtaPairForm.lean`), its `q`-expansion equal to `etaPairSeries` | 7(d) | in a side session's hands (the file is in the tree, untracked, and builds); this loop records it when that session commits |
 | 10 | The sweep of rows marked "open, small": products of two divisor classes killed by `M` on `E⁴` (step 4); the closed constant of `siegelFunction_prod_grid` (7(c)); a `d = 1` certificate on `E⁴` if the search finds one; `θ_A + θ_B = θ_C + θ_D` as modular forms by the Sturm bound (3(b)); the Bianchi relation among the three pairings (Leads); `F(diag) = c·Δ(τ)Δ(τ′)` at weight 12 (7(e)) | 3, 4, 7 | open |
 | 11 | Step 8: the package | 8 | after rows 6b–10 |

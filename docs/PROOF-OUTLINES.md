@@ -5450,3 +5450,19 @@ norm gives an even valuation.
 `y ∈ {0, −1, 1, −2}` and `x³ ∈ {0, 2}`: `x = 0`; or of order 2 with `(4x)³ = −16`: none.
 
 **Fermat.** From `r³ + s³ = t³`, `rst ≠ 0`: `(x, y) = (rt/s², r³/s³)` is on the curve and `x ≠ 0`.
+
+### S52 queue row 8(a). A derivation of `⋀ M` is a sum of creations after contractions (`tau-track/TauTrack/S52/FockDerivation.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input.
+1. **`x ↦ m ∧ (d ⌟ x)` is a derivation.** Contraction is an odd derivation:
+   `d ⌟ (xy) = (d ⌟ x)y + x̃(d ⌟ y)` (`x̃` the grade involution). A vector passes `x̃` and becomes `x`:
+   `m ∧ x̃ = x ∧ m`. So `m ∧ (d ⌟ (xy)) = (m ∧ (d ⌟ x))y + x(m ∧ (d ⌟ y))`.
+2. **On a generator** `v`: `m ∧ (d ⌟ v) = d(v)·m`. A derivation is determined by its values on generators
+   (TauCeti's `eq_derivationOfEnd`), so it is `D_f` for `f(v) = d(v)·m`.
+3. **Sum over a basis.** `Σᵢ f(bᵢ) ∧ (bᵢ* ⌟ ·)` is a derivation with value `Σᵢ bᵢ*(v)·f(bᵢ) = f(v)` on `v`: it is
+   `D_f`.
+4. **On `e_S`, monomial `f`.** `bᵢ* ⌟ e_S` is `0` for `i ∉ S` and `±e_{S∖i}` for `i ∈ S`; `b_p ∧ e_T` is `0` for
+   `p ∈ T` and `±e_{T∪p}` otherwise; the signs are `(−1)` to the number of elements below (TauCeti's
+   `basisEraseSign`).
+5. **The sign.** Elements of `T = S∖{s}` below both `s` and `p` are counted twice; what is left is the number
+   strictly between.
