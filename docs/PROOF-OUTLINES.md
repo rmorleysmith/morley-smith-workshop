@@ -5134,3 +5134,17 @@ for 5.
 7. **`Sel₂`.** A Selmer class is unramified of square norm, so `1` or `[η]` (step 1); `[η]` fails at 2.
 8. **`Ш[2]`.** S51's `sha_torsionBy_two_eq_bot`: `#Sel₂ = 1 ≤ 2⁰·1`.
 
+### S52 step 1(d). `#Sel₂(37a1) = 2` with no real place (`tau-track/TauTrack/S52/Parity37.lean`, `CubicCoords.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms. `θ = 2T`, `θ³ − 4θ + 2 = 0`, `t = θ − 1`.
+1. **Coordinates** for any monic cubic (`exists_coords_cubic`, `coords_eq_zero_cubic`), and
+   `16(θ − 1)s² = r₀ + r₁θ + r₂θ²` by `linear_combination` with the relation `4T³ − 4T + 1 = 0`.
+2. **The systems.** "`x − T = t·s²`" is `r₂ = 0`, `r₁ = −8`; "`1 = t·s²`" is `r₂ = 0`, `r₁ = 0`, `r₀ = 16`. Scaled
+   and made homogeneous, both force all coordinates even modulo 4 (`decide`); with `exists_scaling` they have no
+   solution over a field with a valuation ring reducing modulo 4.
+3. **No root.** `θ³ − 4θ + 2` has no root modulo 4, nor does the equation of `θ⁻¹`.
+4. **The local condition.** As step 1(c): `[t]` is not the class of a point over the completion at 2.
+5. **Counting.** `N` = unramified classes of square norm. `−1 ∈ A(∅, 2) ∖ N`, so `2·#N ≤ 8`. `t ∈ N ∖ Sel₂`, so
+   `2·#Sel₂ ≤ #N`. Hence `#Sel₂ ≤ 2`. (`two_mul_card_le_of_notMem`: `H` and `tH` are disjoint in `N`.)
+6. **Equality.** TauCeti's `pow_rank_le_card_selmerGroup₂` with rank 1 and trivial 2-torsion (S51).
+

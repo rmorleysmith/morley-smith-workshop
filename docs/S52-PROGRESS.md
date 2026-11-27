@@ -54,7 +54,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 
 | Step | What | Status | Where |
 |---|---|---|---|
-| 1 | CS-R1, the bottom rung: rank 0 on the level-11 curves | **done** (27 Nov 2026): for 11a3 the descent image is trivial, rank 0, `#E(ℚ) = 5`; for 11a1 rank 0 by the 5-isogeny (1(b)); BSD for 11a1 from three inputs. `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` (1(c)). Open: 1(d) the parity route on 37a1 | `TauTrack/S52/Cubic44.lean`, `ParityObstruction.lean`, `Rank11.lean`, `Isogeny11.lean`, `BSD11Three.lean`, `Selmer11.lean` |
+| 1 | CS-R1, the bottom rung: rank 0 on the level-11 curves | **done** (27 Nov 2026): for 11a3 the descent image is trivial, rank 0, `#E(ℚ) = 5`; for 11a1 rank 0 by the 5-isogeny (1(b)); BSD for 11a1 from three inputs. `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` (1(c)); the parity route replaces the real cut on 37a1 (1(d)). Step 1 complete | `TauTrack/S52/Cubic44.lean`, `ParityObstruction.lean`, `Rank11.lean`, `Isogeny11.lean`, `BSD11Three.lean`, `Selmer11.lean`, `CubicCoords.lean`, `Parity37.lean` |
 | 2 | Stage 7's modular symbols in Lean; `L(E, 1)/Ω = 1/5` at 11 as a rational number | not started | — |
 | 3 | CS-L37: the level-37 newform from eta quotients at level `37m` | not started | — |
 | 4 | Codimension 2 on `E⁴` in Lean | not started | — |
@@ -158,7 +158,7 @@ route: the local condition at 2 is replaced by a descent on the coordinates.
 | Step 1: the descent image of 11a3 is trivial | `E(ℚ) = 2E(ℚ)`, rank 0, `#E(ℚ) = 5` | pursued: `finrank_point_curve11a3`, `card_point_curve11a3` | `Rank11.lean` |
 | Step 1: rank 0 for 11a3 | rank 0 for 11a1 (Cremona; TauCeti's `curve11a2`), the curve of S48's `BSDInputs11`, by the 5-isogeny `X₁(11) → X₀(11)` | pursued, step 1(b): `isogeny11`, `finrank_point_curve11a2`, `birchSwinnertonDyer_11a1_of_three` | `Isogeny11.lean`, `BSD11Three.lean` |
 | Step 1: `Sel₂` | `range μ = ⊥` is proved, not `Sel₂ = 1`: the Selmer group of TauCeti is defined by completions, and the parity lemma is about rational coordinates. `Sel₂(11a3) = 1` needs the same lemma over `ℚ₂` (the forms have no primitive zero modulo 4, so none over `ℤ₂`) | pursued, step 1(c): `selmerGroup₂_curve11a3Model_eq_bot` | `Selmer11.lean` |
-| Step 1: the method | the same coordinates give `C_m` for every unramified class `m` of a curve `y² + y = cubic`; a class is excluded when its pair of quadrics has no primitive zero modulo a power of 2. For 37a1 the real place did this job; the parity route may do it too | to test on 37a1 (`t = θ − 1` there) | step 1(d), not started |
+| Step 1: the method | the same coordinates give `C_m` for every unramified class `m` of a curve `y² + y = cubic`; a class is excluded when its pair of quadrics has no primitive zero modulo a power of 2. For 37a1 the real place did this job; the parity route may do it too | pursued, step 1(d): it does (`card_selmerGroup₂_curve37Model_le_two_of_two`) | `Parity37.lean` |
 | Step 1: `X₁(11)(ℚ)` has five points | no elliptic curve over `ℚ` has a rational point of order 11 (Billing–Mahler), given the moduli interpretation | out of scope: the moduli interpretation of `X₁(11)` is in no library | — |
 | Step 1: `ShaTwo.lean`'s identity `#Sel₂ = 2^r·#E[2]·#Ш[2]` | with `Sel₂(11a3) = 1` it would give `Ш(11a3)[2] = 0` | pursued, step 1(c): `sha_torsionBy_two_curve11a3Model` | `Selmer11.lean` |
 
@@ -309,6 +309,78 @@ blows up, then read off the leading behaviour. The 2-adic numbers make the "larg
 | Step 1(c): the lemmas are stated for any field with a valuation ring reducing modulo 4 | they apply to every finite extension of `ℚ₂` in which 2 is unramified; a base field other than `ℚ` | recorded, no use yet | — |
 | Step 1(c): `exists_scaling` | the same normalisation gives "no primitive zero modulo `p^k` implies no zero over `ℚ_p`" for any homogeneous system: the tool for 1(d) and for the cubes lead (modulo 9) | later steps | 1(d), queue row 6 |
 
+## Step 1(d): on 37a1 the cut at the real place is replaced by parity at 2 (27 Nov 2026)
+
+`tau-track/TauTrack/S52/Parity37.lean`, `CubicCoords.lean`: `[Lean]`, standard axioms, no `sorry`; `lake build`
+passes (24633 jobs). Named inputs: none. Outline: `docs/PROOF-OUTLINES.md`, "S52 step 1(d)". The forms and the
+answer were found by two short searches (certificate searches, seconds); Lean proves the statements.
+
+**Where we came from, where we are going.** S51 stage 9(c) proved rank 1 for 37a1. Its last cut used the real
+numbers: among the four unramified classes of square norm, two are negative at the smallest real root of the cubic,
+and a point's shadow cannot be. For 11a3 the real numbers could cut nothing, which is what made S51 record a wall,
+and step 1 found the cut at 2 instead. The question of this step was whether the cut at 2 is a special feature of
+level 11 or the general mechanism. It is the mechanism: at 37 it removes exactly the classes the real place
+removed. So one method, norm plus parity at 2, now gives the Selmer group on both rungs, and `Sel₂` of 37a1 no
+longer depends on which auxiliary places are supplied. Step 1 is complete; step 2 (modular symbols) is next.
+
+**Objects and morphisms.**
+- `W : y² = x³ − x + 1/4` (37a1), `θ = 2T` with `θ³ − 4θ + 2 = 0`, `K = ℚ(θ)` totally real of discriminant 148,
+  unit rank 2. The unramified classes `A(∅, 2)` number `2³ = 8`.
+- Of square norm: four, `1`, `t`, `p`, `tp`, with **`t = θ − 1`** (a unit of norm 1) and `p = μ(0, 0)`, the shadow
+  of the point `(0, 0)`.
+- **The local condition at `ℚ₂`** is a subgroup of the square classes (TauCeti's `localCondition`), and it contains
+  the shadow of every rational point.
+- **Coordinates** `4s = U + Vθ + Wθ²` in `L[T]/(f)` for any field `L ⊇ ℚ` (`exists_coords_cubic`, now stated for
+  every monic cubic), in which `16(θ − 1)s² = r₀ + r₁θ + r₂θ²` with
+  - `r₀ = −U² − 2V² − 8W² − 4UW + 4VW`,
+  - `r₁ = U² + 4V² + 18W² − 2UV + 8UW − 12VW`,
+  - `r₂ = −V² − 6W² + 2UV − 2UW + 8VW`.
+
+**Result** `[Lean]`.
+- `no_point37_of_valuationSubring`: the system `r₂ = 0`, `2r₁ + D² = 0` (that is, "`x − T = t·s²`") has no solution
+  over a field with a valuation ring reducing modulo 4. `no_one37_of_valuationSubring`: `t` is not a square there.
+- `unitT37_notMem_localCondition`: **`[t]` fails the local condition at 2.**
+- `two_mul_card_le_of_notMem`: a subgroup that misses an element of a larger one has at most half its size.
+- `card_selmerGroup₂_curve37Model_le_two_of_two`: **`#Sel₂ ≤ 2` for every family of auxiliary local conditions**:
+  `8 → 4` by the norm (it misses `−1`), `4 → 2` by parity at 2 (it misses `t`).
+- `card_selmerGroup₂_curve37Model_eq_two'`: `#Sel₂ = 2`, for every such family.
+
+**The cog that saves a computation.** Two classes had to go, `t` and `tp`. For `tp` the search found that the
+obstruction only appears modulo 16, which would have been a check over `16⁴ = 65536` cases. It is not needed. The
+local condition is a *group* and contains `p` (a rational point is a 2-adic point). If it contained `tp` it would
+contain `tp·p⁻¹ = t`. So excluding `t` excludes `tp`, and in the count this is the step `4 → 2`: a subgroup of the
+four that misses one element has at most two.
+
+**Worked example.** The system modulo 4, in lowest terms `(a, b, c, d)`:
+- `r₂ ≡ −b² − 2c² + 2ab − 2ac (mod 4)`, so `b` is even; then `r₂ ≡ −2c² − 2ac`, so `c(a + c)` is even.
+- `2r₁ + d² ≡ 2a² + 4(…) + d² (mod 4)` with `b` even: `2a² + d² ≡ 0`, so `d` is even and then `a` is even.
+- With `a` even, `c(a + c)` even gives `c` even. All four are even: not lowest terms.
+
+**The picture.** Each of the four classes is a curve of genus 1 in space, cut out by two quadrics. The real place
+asks whether the curve has real points with the right sign; the prime 2 asks whether it has points modulo 4. For
+`t` both answers are no. They are different tests of the same curve, and a curve with a rational point passes
+every test: this is the local–global principle read backwards. At level 11 only the second test was available.
+
+**Analogy** (analogy only). Two detectors on one beam line. The real place is a detector that reads a sign; the
+prime 2 is one that reads a parity. An event that either detector vetoes is not a rational point.
+
+**Ladder line.**
+- **Rung.** Rank 1 (S51) is unchanged. `Sel₂` of 37a1 is now 2 with no real condition, by the method of rung 0.
+- **Twin.** On the cycle ladder the Hodge classes were cut by one condition (type `(k, k)`); here two different
+  local conditions cut the same class, and either suffices.
+- **The eta quotient.** Not used.
+- **Landscape.** Both curves are `y² + y = cubic`, for which `θ = 2x` is Eisenstein at 2: one prime above 2, where
+  the parity lives.
+
+**Ledger rows** (S52, step 1(d)).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| Step 1(d): `#Sel₂(37a1) = 2` for every auxiliary family | `Ш(37a1)[2] = 0` without the tower `ℚ → ℚ_∞ → ℝ` of S51 9(e)(ii) | recorded: S51's theorem stands; a second proof would be three lines with `ShaTwo.sha_torsionBy_two_eq_bot` | — |
+| Step 1(d): the method works at 11 and at 37 | a general statement for `y² + y = x³ + a₂x² + a₄x + a₆`: the classes of square norm in `A(∅, 2)`, each tested by a pair of quadrics modulo a power of 2 | lead: at 389a1 and 5077a1 no class is excluded (S51: `Sel₂` is filled by points), so the test must pass there | Leads |
+| Step 1(d): for `tp` the obstruction first appears modulo 16 | the level of the obstruction is not bounded by 4 in general; the group structure avoided it here | recorded | this entry |
+| Step 1(d): `exists_coords_cubic` is generic | `Selmer11.lean`'s copies for 11a3 could be replaced by it | out of scope: tidying, no new result | — |
+
 ### CS-R1b: from 11a3 to 11a1 (the curve of `BSDInputs11`)
 
 **Closed in step 1(b)** (below): the identification did not need TauCeti's `veluCurve`. Vélu's two functions were written down, their equation proved with an explicit cofactor, and the `Isogeny` built directly. The sheet is kept as written.
@@ -356,6 +428,13 @@ blows up, then read off the leading behaviour. The 2-adic numbers make the "larg
     modulo 9 for `x³ + y³ = n` in Lean, or the coordinates of a 3-descent (`x − T` replaced by `y − √k` in
     `ℚ(√k)^×` modulo cubes).
 
+- (step 1(d)) **A general parity test for `y² + y = cubic`.** For `E : y² + y = x³ + a₂x² + a₄x + a₆`, `θ = 2x` is
+  Eisenstein at 2, the norm removes 2 from the bad set, and each unramified class `m` of square norm gives a pair
+  of quadrics in the coordinates of `s`. A class is not in `Sel₂` if the pair has no primitive zero modulo `2^k`.
+  Done by hand at 11a3 (`k = 2`) and 37a1 (`k = 2`, with `k = 4` avoided by the group structure). A statement for
+  the family, with the forms as functions of `a₂, a₄, a₆`, would make the Selmer group of every such curve a finite
+  check. `[speculation]` as a general theorem; the forms are a routine computation.
+
 ## Queue
 
 | Order | Result | Step | Status |
@@ -363,6 +442,6 @@ blows up, then read off the leading behaviour. The 2-adic numbers make the "larg
 | 1 | Rank 0 for 11a3 by the parity descent | 1 | done |
 | 2 | The 5-isogeny `E₃ → E₁` as a `Hom`; rank 0 for 11a1; `BSDInputs11.rank` discharged | 1(b) | done |
 | 3 | `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` | 1(c) | done |
-| 4 | The parity route on 37a1, replacing the real cut | 1(d) | next |
-| 5 | Steps 2–7 of the table above | 2–7 | not started |
+| 4 | The parity route on 37a1, replacing the real cut | 1(d) | done: yes, it does |
+| 5 | Steps 2–7 of the table above | 2–7 | next: step 2 |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |
