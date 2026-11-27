@@ -2563,7 +2563,95 @@ for `exteriorPower.map`; nothing for `lieMap`), `Geometry/Hodge/` (no exterior p
 | Without CM | `hodgeNoCM` as "type `(p, p)` for a generic `J_τ`" | open: needs the Hodge group; stated as a limit in the package | — |
 | Step 6 | `spInv` as the common kernel of ten `lieMap`s, and its spanning theorem | open, next: row 8(d), second part | CS-Bridge |
 
+## Queue row 8(d), second part: the Lefschetz step at the seed, in the library's terms (27 Nov 2026)
+
+`tau-track/TauTrack/S52/LefschetzExteriorPower.lean` (and `pairVec`, `maskCoords_pairVec` in `MaskBridge.lean`):
+`[Lean]`, standard axioms, no `sorry`; `lake build` passes (24779 jobs). No named input, no script. Outline:
+`docs/PROOF-OUTLINES.md`, "S52 queue row 8(d)(ii)".
+
+**Where we came from, where we are going.** Step 6 proved the Lefschetz step of S51 stage 13 for fourfolds in
+the bitmask model: the classes killed by ten generators of `sp₄` are spanned by `A`, `B`, `π` in degree 2 and by
+their six products in degree 4. Rows 8(a)–(c) built the bridge from the model to Mathlib's exterior powers and
+TauCeti's `lieMap` and `wedge`. This entry carries step 6 across. With it every theorem of steps 4 and 6 is a
+statement about the library's objects, and queue row 8 is complete. The sheet CS-Bridge is closed. Next: the
+sweep of small rows (row 10), then the package.
+
+**Objects and morphisms.**
+- `M = ℚ⁴` with its alternating form `J` (basis `p₁, p₂, q₁, q₂`), and `V = M* ⊕ M = ℚ⁸`: coordinates
+  `0, …, 3` for `M*`, `4, …, 7` for `M`. At the seed of S51 stage 13, `V = H₁(X × X̂)` for an abelian surface `X`.
+- `sp₄ = {X : XᵀJ + JX = 0}`, the Lie algebra of the symplectic group of `M`; an element acts on `V` by
+  `(−Xᵀ, X)`: by `X` on `M` and by minus its transpose on `M*`.
+- `spGen t`, `t = 0, …, 9`: ten elements of `sp₄` in this action, as endomorphisms of `ℚ⁸`.
+- `spInvariants k`: the classes of `⋀ᵏ ℚ⁸` killed by `lieMap k (spGen t)` for all ten `t`.
+- `e_a ∧ e_b` (`pairVec a b`): the basis vector of `⋀² ℚ⁸` for `a < b`.
+- `A = e₀∧e₂ + e₁∧e₃` (the form of `M`, in `⋀² M*`), `B = e₄∧e₆ + e₅∧e₇` (its dual, in `⋀² M`),
+  `π = e₀∧e₄ + e₁∧e₅ + e₂∧e₆ + e₃∧e₇` (the pairing of `M*` with `M`).
+
+**Result** `[Lean]`.
+- `spGen_eq_toLin'`: `spGen t` is the linear map of the `8 × 8` matrix `(−Xᵀ, X)` of the `t`-th generator.
+- `maskCoords_mem_spInv_iff`: the model's `spInv k N` is `spInvariants k`, read in coordinates.
+- `finrank_spInvariants_two`, `finrank_spInvariants_four`: dimensions 3 and 6.
+- `maskCoords_pairVec`: the coordinates of `e_a ∧ e_b` are the model's `basisVec2`.
+- `spInvariants_two_eq_span`: **the invariants of degree 2 are spanned by `A`, `B`, `π`.**
+- `spInvariants_four_eq_span`: **the invariants of degree 4 are spanned by the products `p ∧ q` of two
+  invariants of degree 2.**
+
+**Worked example: why `π` is invariant.** Take the generator `X = E₁₂` on `M` (it sends `p₂` to `p₁`), together
+with what the symplectic condition forces on `q`. On the pair of coordinates it touches, `X` moves
+`e₅ ↦ e₄` in `M` and `−Xᵀ` moves `e₀ ↦ −e₁` in `M*`. The derivation on `π`:
+- `e₁ ∧ e₅ ↦ e₁ ∧ e₄` (from `e₅ ↦ e₄`),
+- `e₀ ∧ e₄ ↦ −e₁ ∧ e₄` (from `e₀ ↦ −e₁`),
+and the two cancel. The same cancellation, term by term, is the statement that the pairing
+`M* × M → ℚ` does not change when `M` is moved by `g` and `M*` by `g⁻ᵀ`.
+The count in degree 4: three invariants give `3·4/2 = 6` products `A², AB, Aπ, B², Bπ, π²`, and they are
+independent: the dimension is 6.
+
+**The picture.** `V` is two copies of the same four-dimensional space, one written with lower indices and one
+with upper. The symplectic group moves the two copies in opposite senses, so that three things stay fixed: the
+area form on the lower copy (`A`), the area form on the upper copy (`B`), and the pairing between the copies
+(`π`). The theorem says that in degrees 2 and 4 nothing else stays fixed, beyond what can be built from these
+three by multiplication. On `X × X̂` the three are the classes of the polarisation of `X̂`, the polarisation of
+`X`, and the Poincaré bundle (`[hand]`, S48): three divisors. So "the Weil classes of the seed are invariants"
+(S51) becomes "they are polynomials in three divisor classes".
+
+**Analogy** (analogy only; PHYSICS-LINKS A23). Index contraction: with a metric-like form and its inverse
+available, the only scalars one can write are complete contractions. `A`, `B` and `π` are the three ways of
+contracting two indices.
+
+**What is not proved.** That the ten generators span `sp₄` (each lies in it: `spE_mem`; `sp₄` has dimension 10,
+so it is a statement of independence, not written). That invariants of the Lie algebra are the invariants of
+the group `Sp(M)` (true for a connected group, `[memory]`; not in Lean). Degrees 6 and 8, and every `k > 2`
+(sheet CS-Lef). The identification of `A`, `B`, `π` with classes of divisors on `X × X̂`, and of the Weil classes
+with S48's `weilClassRe` (S48 has two definitions named `weilRe` in files that cannot be imported together;
+CS-Bridge item 4, left for the tidy-up).
+
+**Due diligence.** No named input. `spInvariants_two_eq_span` and `spInvariants_four_eq_span` contain `spGen`
+(tied to explicit matrices by `spGen_eq_toLin'` and to `sp₄` by `spE_mem`), `pairVec` (a vector of Mathlib's
+basis), TauCeti's `lieMap` and `wedge`.
+
+**Search record.** As rows 8(a)–(c). Mathlib: `Matrix.toLin'`, `Matrix.mulVec_single_one`. TauCeti: nothing on
+symplectic invariants (its first fundamental theorem is for the orthogonal group,
+`RepresentationTheory/ClassicalGroups/BrauerGenerators/Orthogonal/`).
+
+**Ladder line.**
+- **Rung.** The cycle ladder at the seed `X × X̂`, `k = 2`: stage 13's Lefschetz step in the library's terms.
+- **Twin.** Step 4 (`E⁴`): the same two-line shape, "dimension" and "spanned by products of degree 2".
+- **The eta quotient.** None.
+- **Landscape.** Milne's theorem on Lefschetz classes; the first fundamental theorem for `Sp`; S53's `sp(2n)`
+  acting on the Fock space.
+
+**Ledger rows** (S52, queue row 8(d), second part).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| Rows 8(a)–(d) | every theorem of steps 4 and 6 is restated about Mathlib's exterior powers and TauCeti's `lieMap`, `wedge`, `typeSubmodule` | done; CS-Bridge closed | CS-Bridge |
+| `spGen_eq_toLin'`, `spE_mem` | the ten generators span `sp₄`, so `spInvariants` is the space of invariants of the Lie algebra | open, small: ten vectors of `ℤ¹⁶` independent; taken into the sweep (row 10) | row 10 |
+| `spInvariants_two_eq_span` | `weilRe_model_mem`, `weilIm_model_mem` (step 6) as statements about elements of `⋀⁴ ℚ⁸` | not restated: they are polynomials in `A`, `B`, `π`, hence invariant by `wedge_mem_ker_lieMap`; the tie to S48's Weil classes is the open part | CS-Bridge item 4 |
+| Lie algebra versus group | invariants of `Sp(M)` | not in Lean; stated as a limit in the package | CS-Lef |
+
 ### CS-Bridge: from the bitmask model to TauCeti's exterior powers and Hodge types (sheet for queue row 8, 27 Nov 2026)
+
+**Closed, 27 Nov 2026**, except item 4 (the two `weilRe` of S48) and the general-`d` bit lemmas: items 1–3 were done in rows 8(a)–(d) (`FockDerivation.lean`, `MaskBridge.lean`, `MaskWedge.lean`, `HodgeExteriorPower.lean`, `HodgeType.lean`, `LefschetzExteriorPower.lean`).
 
 **Target.** Each theorem of `S51/CodimTwo.lean`, `S52/CodimTwoFour.lean` and `S52/LefschetzSeed.lean` restated
 about `⋀[ℚ]^k (Fin d → ℚ)`, `exteriorPower.lieMap` and, for the Hodge classes of `E_iⁿ`, TauCeti's
@@ -2687,7 +2775,7 @@ step 4's lemmas. The obstacle is the quantifier over `k`: no finite check gives 
 in TauCeti, `ExteriorAlgebra.derivationOfEnd` and `ExteriorAlgebra.LieAction`; and the orthogonal group has a
 first fundamental theorem there, the symplectic group does not). In Mathlib and TauCeti: highest-weight theory for `sp₄` beyond what Mathlib's `sl₂` triples
 give, and any fundamental theorem of invariant theory. In our own files: the bridge from the bitmask model to
-`ExteriorAlgebra` (CS5).
+`ExteriorAlgebra` (CS5) — **done for `k = 2`**, queue row 8 (`LefschetzExteriorPower.lean`).
 
 **What to read.** H. Weyl, *The Classical Groups*, ch. VI; R. Howe, *Remarks on classical invariant theory*
 (1989), §§2–4; Goodman and Wallach, *Symmetry, Representations, and Invariants*, ch. 5; J. S. Milne, *Lefschetz
@@ -2887,12 +2975,12 @@ Of these, (A) is the nearest to a step of this loop; it is not in the queue, and
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | done: cubes modulo 9, 1728, 1729 (`Cubes.lean`); on `y² + y = x³` the class `[η]` is excluded modulo 4 and `η` is not a square modulo 5 (`ParityCube.lean`) |
 | 6b | Rank 0 for `y² + y = x³` (27a3): the field `ℚ(∛2)` (class number 1, units), the classes unramified at 2 and at 3, and the port of `Rank11.lean` | lead | done: `finrank_point_curve27a3`, `card_point_curve27a3` (`#E(ℚ) = 3`), and `fermatLastTheoremFor_three_of_descent` (Fermat's theorem for exponent 3 from the descent) |
 | 7 | The BSD input (external review, item A): `BSD11Three.lean` is to take S51's `maninLattice` (row 7′ of `S51-INPUTS.md`) and not the older `maninConstant`; then the step 1(b) entry, the ROADMAP row and `S51-INPUTS.md` made consistent | 1(b) | done: `BSDInputs11Three.maninLattice`, `bsdInputs11Three_iff`, `BSDInputs11Three.realPeriod_eq`; records aligned |
-| 8 | The bridge to TauCeti's verified definitions (external review, item B; the owner: "paramount"). Sheet CS-Bridge | 4, 6 | in parts, below |
+| 8 | The bridge to TauCeti's verified definitions (external review, item B; the owner: "paramount"). Sheet CS-Bridge | 4, 6 | done, in the parts below |
 | 8(a) | The library side: `D_f = Σᵢ f(bᵢ) ∧ (bᵢ* ⌟ ·)`, and the matrix of `lieMap k f` for a monomial `f` in Mathlib's basis, with the model's sign | 4, 6 | done (`FockDerivation.lean`); the search records of step 4, step 6, CS-Lef and S51 CS5 corrected |
 | 8(b) | The dictionary bitmask ↔ subset; `derMat` = the matrix of `lieMap k f` | 4, 6 | done (`MaskBridge.lean`: `maskCoordsEquiv`, `maskCoords_lieMap`; `HodgeExteriorPower.lean`: the dimensions 10, 16, 20, 36 on `⋀ᵏ ℚ⁸`) |
 | 8(c) | `wedge` of the model = TauCeti's `exteriorPower.wedge` | 4, 6 | done (`MaskWedge.lean`); step 4 restated in full about `⋀ᵏ ℚ⁸`, `lieMap` and `wedge` (`HodgeExteriorPower.lean`) |
 | 8(d)(i) | `hodgeCM` as the rational classes of `typeSubmodule k J p p` | 4 | done (`HodgeType.lean`: `rationalHodge_eq_ker`; on `E_i⁴`, types `(1, 1)` and `(2, 2)`: dimensions 16, 36, and `(2, 2)` spanned by products) |
-| 8(d)(ii) | `spInv` as the common kernel of `lieMap` of the ten generators; step 6 restated | 6 | next |
+| 8(d)(ii) | `spInv` as the common kernel of `lieMap` of the ten generators; step 6 restated | 6 | done (`LefschetzExteriorPower.lean`: `spInvariants_two_eq_span`, `spInvariants_four_eq_span`). **Row 8 complete** |
 | 9 | `η(z)ᵃη(pz)ᵃ` as a cusp form (`EtaPairForm.lean`), its `q`-expansion equal to `etaPairSeries` | 7(d) | in a side session's hands (the file is in the tree, untracked, and builds); this loop records it when that session commits |
-| 10 | The sweep of rows marked "open, small": products of two divisor classes killed by `M` on `E⁴` (step 4); the closed constant of `siegelFunction_prod_grid` (7(c)); a `d = 1` certificate on `E⁴` if the search finds one; `θ_A + θ_B = θ_C + θ_D` as modular forms by the Sturm bound (3(b)); the Bianchi relation among the three pairings (Leads); `F(diag) = c·Δ(τ)Δ(τ′)` at weight 12 (7(e)) | 3, 4, 7 | open |
+| 10 | The sweep of rows marked "open, small": products of two divisor classes killed by `M` on `E⁴` (step 4; **closed in row 8(c)** by the Leibniz rule); the closed constant of `siegelFunction_prod_grid` (7(c)); a `d = 1` certificate on `E⁴` if the search finds one; `θ_A + θ_B = θ_C + θ_D` as modular forms by the Sturm bound (3(b)); the Bianchi relation among the three pairings (Leads); `F(diag) = c·Δ(τ)Δ(τ′)` at weight 12 (7(e)); S51's `n = 2, 3` restated through the bridge (8(b), 8(c)); the ten generators span `sp₄` (8(d)) | 3, 4, 6, 7 | next |
 | 11 | Step 8: the package | 8 | after rows 6b–10 |

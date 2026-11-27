@@ -5510,3 +5510,16 @@ norm gives an even valuation.
 3. **Nothing is lost.** `m ↦ 1 ⊗ m` is injective for `ℚ → ℝ` and for `ℝ → ℂ` (faithfully flat), and the comparison
    is an isomorphism: the image is `0` exactly when `lieMap J x = 0`.
 4. **`E_i⁴`.** Rows 8(b), 8(c).
+
+### S52 queue row 8(d)(ii). The Lefschetz step at the seed in the library's terms (`tau-track/TauTrack/S52/LefschetzExteriorPower.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input.
+1. **Generators.** Each of the ten tables of step 6 is a monomial operator on `ℚ⁸`; on basis vectors it agrees
+   with the matrix `(−Xᵀ, X)` (step 6's `tables_spec`).
+2. **Invariants.** By row 8(b), the common kernel of the ten `derMat`s is the common kernel of the ten `lieMap`s,
+   in coordinates; dimensions 3 and 6 follow.
+3. **Degree 2.** The coordinates of `e_a ∧ e_b` are the model's `basisVec2` (the mask `2^a + 2^b` is the pair
+   `{a, b}`), so the coordinates of `A`, `B`, `π` are the model's three classes; the isomorphism carries the
+   model's span to the span of `A`, `B`, `π`.
+4. **Degree 4.** Row 8(c)'s transfer: products of invariants are invariant (Leibniz), and the model says the
+   six products span.

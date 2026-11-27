@@ -418,6 +418,45 @@ theorem lieMap_eq_zero_iff {d k N : ℕ} (hd : BitFacts d) (hN : (masks d k).len
   rw [LinearMap.mem_ker, Matrix.mulVecLin_apply, ← maskCoords_lieMap hd hN π c hπ x]
   exact ⟨fun h ↦ by rw [h, map_zero], fun h ↦ maskCoords_injective hd hN (h.trans (map_zero _).symm)⟩
 
+/-! ### Basis vectors of degree 2 -/
+
+/-- The mask `2^a + 2^b` is the pair `{a, b}`. -/
+theorem maskSet_two_pow_add {d : ℕ} (hd : BitFacts d) {a b : Fin d} (hab : a ≠ b) :
+    maskSet d (2 ^ a.val + 2 ^ b.val) = {a, b} ∧ 2 ^ a.val + 2 ^ b.val < 2 ^ d := by
+  have ha : 2 ^ a.val < 2 ^ d := Nat.pow_lt_pow_right (by norm_num) a.isLt
+  have hb : (2 ^ a.val).testBit b.val = false :=
+    Nat.testBit_two_pow_of_ne (fun h ↦ hab (Fin.ext h))
+  refine ⟨?_, hd.add_pow_lt ⟨2 ^ a.val, ha⟩ b hb⟩
+  ext v
+  rw [mem_maskSet, hd.add_pow ⟨2 ^ a.val, ha⟩ b v hb, Finset.mem_insert, Finset.mem_singleton,
+    Nat.testBit_two_pow, Bool.or_eq_true, decide_eq_true_eq, decide_eq_true_eq]
+  constructor
+  · rintro (h | h)
+    · exact Or.inr h
+    · exact Or.inl (Fin.ext h.symm)
+  · rintro (h | h)
+    · exact Or.inr (congrArg Fin.val h.symm)
+    · exact Or.inl h
+
+/-- The basis vector `e_a ∧ e_b` of `⋀² ℚ^d`, for `a < b`. -/
+noncomputable def pairVec {d : ℕ} (a b : Fin d) (hab : a < b) : ⋀[ℚ]^2 (Fin d → ℚ) :=
+  (Pi.basisFun ℚ (Fin d)).exteriorPower 2 ⟨{a, b}, Finset.card_pair hab.ne⟩
+
+/-- **The coordinates of `e_a ∧ e_b` are the model's `basisVec2`.** -/
+theorem maskCoords_pairVec {d N : ℕ} (hd : BitFacts d) (a b : Fin d) (hab : a < b) (i : Fin N) :
+    maskCoords d 2 N (pairVec a b hab) i = (basisVec2 d a.val b.val N i : ℚ) := by
+  obtain ⟨hset, hlt⟩ := maskSet_two_pow_add hd hab.ne
+  rw [maskCoords_apply, pairVec, coe_basis_exteriorPower, Module.Basis.repr_self,
+    Finsupp.single_apply]
+  change _ = ((if mk d 2 i.val = 2 ^ a.val + 2 ^ b.val then
+    (if a.val < b.val then (1 : ℤ) else -1) else 0 : ℤ) : ℚ)
+  rw [if_pos (show a.val < b.val from hab)]
+  by_cases h : mk d 2 i.val = 2 ^ a.val + 2 ^ b.val
+  · rw [if_pos h, if_pos (by rw [maskSub, h, hset]), Int.cast_one]
+  · rw [if_neg h, if_neg, Int.cast_zero]
+    intro h'
+    exact h (maskSet_injOn (mk_lt d 2 i) hlt (h'.symm.trans hset.symm))
+
 /-! ### The Hodge classes of the model, in the exterior power -/
 
 theorem πJ_lt (n : ℕ) (s : Fin (2 * n)) : πJ s.val < 2 * n := by
