@@ -72,7 +72,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 | 4 | Codimension 2 on `E⁴` in Lean | **done** (27 Nov 2026): `hodgeNoCM_four_four` (dimension 20) and `hodgeCM_four_four` (dimension 36): the Hodge classes of degree 4 are spanned by products of divisor classes; degree 2 as well (10, 16). S51's definitions, sparse certificates | `S52/CodimTwoFour.lean`, `CodimTwoFourData.lean`; `codim2_sparse_certs.py` |
 | 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | **done** (27 Nov 2026): `weilFamily k`, the members `[[−Wᴴ, −W], [1, 1]]` with `−i(W − Wᴴ) > 0`: connected, invertible, containing every seed, and polarised by the one form `−i√d·Ω` with entries in `ℚ(√−d)`; `weil_algebraic_on_weilFamily` fires S48's transport theorem on it | `S52/SeedFamily.lean` |
 | 6 | Stage 13's Lefschetz step in Lean | **done for fourfolds** (27 Nov 2026): at `k = 2` the invariants of `sp₄` on `Λ(M* ⊕ M)` are spanned by `A`, `B`, `π` in degree 2 (dimension 3) and by their six products in degree 4 (dimension 6), where the Weil classes live. General `k` is open, with the sheet CS-Lef | `S52/LefschetzSeed.lean`, `LefschetzSeedData.lean`; `lefschetz_seed_certs.py`; sheet CS-Lef |
-| 7 | Euler-system pieces (cyclotomic norm relation; `(σ − 1)D = m − N`; Siegel distribution relation; `Δ ≡ η^aη_p^a (mod p)`; block-diagonal restriction) | **in progress**: 7(a), 7(b) done: both are already in TauCeti (found by the search); stated over `ℚ` in the lead's form, and the derivative on a character added. 7(c) done: **the distribution relation of Siegel functions** `∏_{N·s ≡ r} g_s = c·g_r` on the `N × N` grid (not in TauCeti), in two halves. 7(d) done: `τ(n) ≡ c_n(η(z)ᵃη(pz)ᵃ) (mod p)` for the six primes `p = 2, 3, 5, 7, 11, 23`. Next 7(e) | `S52/EulerPieces.lean`, `S52/SiegelDistribution.lean`, `S52/TauEtaCongruence.lean` |
+| 7 | Euler-system pieces (cyclotomic norm relation; `(σ − 1)D = m − N`; Siegel distribution relation; `Δ ≡ η^aη_p^a (mod p)`; block-diagonal restriction) | **in progress**: 7(a), 7(b) done: both are already in TauCeti (found by the search); stated over `ℚ` in the lead's form, and the derivative on a character added. 7(c) done: **the distribution relation of Siegel functions** `∏_{N·s ≡ r} g_s = c·g_r` on the `N × N` grid (not in TauCeti), in two halves. 7(d) done: `τ(n) ≡ c_n(η(z)ᵃη(pz)ᵃ) (mod p)` for the six primes `p = 2, 3, 5, 7, 11, 23`. 7(e) done: the restriction was already in `Siegel/BlockRestriction.lean`; added: a Siegel cusp form of degree 2 and weight `< 12` vanishes on the diagonal. **Step 7 (a)–(e) complete**; the cubes lead is next | `S52/EulerPieces.lean`, `S52/SiegelDistribution.lean`, `S52/TauEtaCongruence.lean`, `S52/DiagonalVanishing.lean` |
 | 8 | The shareable package | after the others are blocked or done | — |
 
 ## Step 1: 11a3 has rank 0, and the image at 2 was not needed (27 Nov 2026)
@@ -1730,6 +1730,88 @@ Mathlib `FiniteField.PowerSeries.expand_card`. TauCeti has `Δ` as an eigenform
 | `p = 2, 3, 5, 7` | `τ(n)` modulo 2, 3, 5, 7 also has closed forms in divisor sums (Ramanujan) `[memory]`; they follow from congruences between these eta products and Eisenstein series | recorded; not attempted | — |
 | The cycle shapes `1ᵃpᵃ` of `M₂₄` | the other 15 shapes of S51 stage 14 are not pure powers of one prime and have no congruence of this kind with `Δ` | recorded | S51 stage 14 |
 
+## Step 7(e): on the diagonal, a Siegel cusp form of degree 2 and weight below 12 vanishes (27 Nov 2026)
+
+`tau-track/TauTrack/S52/DiagonalVanishing.lean`: `[Lean]`, standard axioms, no `sorry`; `lake build` passes (24709
+jobs). No named input, no script. Outline: `docs/PROOF-OUTLINES.md`, "S52 step 7(e)".
+
+**Where we came from, where we are going.** The lead asked for "the block-diagonal restriction of Siegel forms".
+The search found it already in our own files, from the Siegel stages: `Siegel/BlockDiagonal.lean` (the
+transformation law) and `Siegel/BlockRestriction.lean` (`SiegelModularForm.restrictLeft`: the restriction of a
+form of degree `n + m` to `diag(Z₁, Z₂)` is a Siegel modular form of degree `n`). So the piece itself was done. The
+owner's side session (A23, experiment 5) named what it is for: the dyon partition function `1/Φ₁₀` has its pole on
+the diagonal `z = 0`, because Igusa's cusp form of weight 10 vanishes there. This step proves that vanishing as a
+theorem about every cusp form of weight below 12, from the Fourier–Jacobi expansion of the Siegel stages and
+Mathlib's dimension formula. Step 7 is complete except for the owner's lead on cubes, which is next.
+
+**Objects and morphisms.**
+- The Siegel upper half-space of degree 2: `Z = (τ z; z τ′)`. The point `Z` is the period matrix of an abelian
+  surface; on the **diagonal** `z = 0` the surface is the product `E_τ × E_τ′` of two elliptic curves.
+- A **Siegel modular form** `F` of degree 2 and weight `k`, with Fourier coefficients `a(M)` at symmetric integer
+  matrices `M`; a **cusp form** has `a(M) = 0` unless `M` is positive definite (`IsCusp`).
+- The **Fourier–Jacobi expansion** `F(τ, z, τ′) = Σ_c φ_c(τ, z)·e^{πi c τ′}` (`hasSum_fourierJacobi`), and the
+  functions `τ ↦ φ_c(τ, 0)` (`fjZeroFun`).
+- Cusp forms of level one, `CuspForm 𝒮ℒ k`, and Mathlib's `CuspForm.rank_eq_zero_of_weight_lt_twelve`: there are
+  none below weight 12 (the first is `Δ`).
+
+**Result** `[Lean]`.
+- `fjZeroFun_slash`: `τ ↦ φ_c(τ, 0)` transforms with weight `k` under `SL₂(ℤ)`.
+- `norm_fjZeroFun_le`: for a cusp form, `|φ_c(τ, 0)| ≤ e^{−π(Im τ − 1)}·S` when `Im τ ≥ 1`.
+- `fjZeroCusp`: **for a cusp form `F`, each `τ ↦ φ_c(τ, 0)` is a cusp form of weight `k` and level one.**
+- `fjCoeff_zero_right_eq_zero`: for `k < 12`, `φ_c(τ, 0) = 0`.
+- `apply_diag_eq_zero`: **a Siegel cusp form of degree 2 and weight `k < 12` vanishes at every `diag(τ, τ′)`.**
+
+**Worked example: weight 10** `[memory]`. The cusp forms of degree 2 begin at weight 10, with Igusa's `χ₁₀`
+(also written `Φ₁₀`), one-dimensional. The theorem says `χ₁₀(τ, 0, τ′) = 0`. Near the diagonal
+`χ₁₀ ≈ c·z²·Δ(τ)Δ(τ′)`: the first term that survives is the second derivative in `z`, and it has weight
+`10 + 2 = 12` in each variable, where `Δ` is waiting. At weight 12 the bound is sharp: `χ₁₂` restricts to a
+non-zero multiple of `Δ(τ)Δ(τ′)`. Neither `χ₁₀` nor `χ₁₂` is constructed in our files, so in Lean the theorem has
+no example yet beyond the zero form.
+
+**The picture.** Fix `τ′` and move `τ`: the surface is `E_τ × E_τ′`, and `F` restricted to this family is a
+function of the first curve alone. The symmetries of the first curve (`SL₂(ℤ)` acting on `τ`) are symmetries of
+the product, so the restriction is a modular form of the same weight in `τ`. If `F` is a cusp form the restriction
+dies as `E_τ` degenerates, so it is a cusp form in `τ`. Below weight 12 there is no such thing. The vanishing
+is forced by a shortage of forms on the factor, not by any computation with `F`. Expanding in `τ′` first
+(`Σ_c φ_c(τ, 0)·e^{πi c τ′}`) lets one variable be treated at a time.
+
+**Analogy** (analogy only; A23). A wavefunction of two particles restricted to the configurations where they do
+not interact is a combination of products of one-particle states of the same energy; if there are no
+one-particle states at that energy, it vanishes there, and the first non-zero term measures the interaction
+(here `z²`).
+
+**What is not proved.** The order of vanishing (2 for `χ₁₀`), the coefficient `Δ(τ)Δ(τ′)`, and anything at weight
+12 or above. A cusp form in Lean to apply it to: `χ₁₀` is not constructed. The statement for degree `n + m` with
+`restrictLeft` (the index types of the degree-2 files, `Fin 2`, and of `BlockRestriction.lean`, `n ⊕ m`, differ).
+
+**Due diligence.** The hypothesis "cusp form of weight `k < 12`" is satisfied in Lean only by the zero form; by
+`[memory]` it is satisfied by the multiples of `χ₁₀`, and by nothing else non-zero (there are no cusp forms of
+degree 2 below weight 10). So the theorem's content is exactly the statement about `χ₁₀`, conditional on its
+existence.
+
+**Search record.** TauTrack: `Siegel/BlockDiagonal.lean`, `Siegel/BlockRestriction.lean` (the restriction, already
+done), `Siegel/FourierJacobi.lean` (`fjCoeff`, `hasSum_fourierJacobi`, `summable_fjCoeff`),
+`Siegel/JacobiModular.lean` (`fjCoeff_modular`), `Siegel/JacobiHolomorphic.lean` (`differentiableAt_fjCoeff`),
+`Siegel/SiegelPhi.lean` (the case `c = 0`, which this file follows), `Siegel/CuspForm.lean` (`IsCusp`). Mathlib:
+`CuspForm.rank_eq_zero_of_weight_lt_twelve`, `OnePoint.isZeroAt_iff_forall_SL2Z`.
+
+**Ladder line.**
+- **Rung.** The Siegel side of the corpus: the first vanishing theorem on the locus of products.
+- **Twin.** S44's product principle: on products, forms factor through the factors. Here the factor has no room.
+- **The eta quotient.** `Δ = η²⁴` is the reason for the number 12.
+- **Landscape.** The diagonal is the Humbert surface `H₁`; `χ₁₀` vanishes exactly there, to order 2, which is why
+  `1/χ₁₀` has a double pole on it (`[memory]`).
+
+**Ledger rows** (S52, step 7(e)).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| 7(e) as listed | the restriction of Siegel forms to block-diagonal matrices is `SiegelModularForm.restrictLeft`, already in `Siegel/BlockRestriction.lean` | done before S52; found by the search | — |
+| `apply_diag_eq_zero` | Igusa's `χ₁₀` vanishes on the diagonal; `1/χ₁₀` has its pole there (A23, experiment 5) | done as a statement about every cusp form of weight `< 12`; `χ₁₀` itself is not in Lean | PHYSICS-LINKS A23 |
+| `fjZeroCusp` at weight 12 | each `φ_c(τ, 0)` is a multiple of `Δ(τ)` (the space is one-dimensional, Mathlib's `rank_eq_one_of_weight_eq_twelve`), so `F(τ, 0, τ′) = Δ(τ)·g(τ′)`, and by the swap symmetry `g` is a multiple of `Δ`: `F(diag) = c·Δ(τ)Δ(τ′)` | open, small: one more step with the same tools | — |
+| The order of vanishing | `∂²F/∂z²` at `z = 0` has weight `k + 2` in each variable; for `χ₁₀` it is `c·Δ(τ)Δ(τ′)` | open: needs the Taylor expansion of a Jacobi form in `z` (`Siegel/JacobiHolomorphic.lean` has the holomorphy) | — |
+| A cusp form of degree 2 in Lean | `χ₁₀` as a product of the ten even theta constants, or as a Maass lift | open; `Siegel/Maass.lean` and `Siegel/ThetaForm.lean` are the starting points | — |
+
 ### CS-Lef: the Lefschetz step at the seed for every `k` (sheet written after step 6, 27 Nov 2026)
 
 **Target.** For every `k`: the invariants of `Sp(M)`, `M = ℚ^{2k}`, in `Λ^•(M* ⊕ M)` are the subalgebra generated
@@ -1900,5 +1982,5 @@ which newforms theta series reach.
 | 5m | Step 7(c)(i): the distribution relation of Siegel functions, vertical half | 7(c)(i) | done |
 | 5m′ | Step 7(c)(ii): the horizontal half, and the full relation on the `N × N` grid | 7(c)(ii) | done (`siegelFunction_prod_grid`) |
 | 5n | Step 7(d): `Δ ≡ η(z)^aη(pz)^a (mod p)` for `p + 1 ∣ 24` | 7(d) | done (all six primes) |
-| 5o | Step 7(e): the block-diagonal restriction of Siegel forms | 7(e) | next (partly in `Siegel/BlockDiagonal.lean`) |
-| 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |
+| 5o | Step 7(e): the block-diagonal restriction of Siegel forms | 7(e) | done: the restriction was in `Siegel/BlockRestriction.lean`; `apply_diag_eq_zero` added |
+| 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | next |

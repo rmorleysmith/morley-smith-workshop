@@ -5379,3 +5379,15 @@ for 5.
 5. **Coefficients.** Two integer series with the same reduction have coefficients congruent modulo `p`.
 6. **The primes.** `p + 1 ∣ 24` and `p ≤ 23`: check each `p`.
 
+### S52 step 7(e). A Siegel cusp form of degree 2 and weight `< 12` vanishes on the diagonal (`tau-track/TauTrack/S52/DiagonalVanishing.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input.
+1. **Weight.** The Jacobi transformation law of `φ_c` at `z = 0` has no exponential factor: `τ ↦ φ_c(τ, 0)` is
+   invariant of weight `k` under `SL₂(ℤ)`.
+2. **Decay.** For a cusp form only positive definite `M` contribute, so `M₀₀ ≥ 1`; each term at height `y ≥ 1` is
+   at most `e^{−π(y − 1)}` times its size at height 1, and the series at height 1 converges.
+3. **Cusp form.** Holomorphic (the Fourier–Jacobi coefficient is holomorphic in `(τ, z)`), invariant by 1, and
+   zero at `i∞` by 2; every cusp of `SL₂(ℤ)` is a translate of `i∞`.
+4. **No cusp forms below weight 12** (Mathlib): `φ_c(τ, 0) = 0` for every `c`.
+5. **Sum.** `F(τ, 0, τ′) = Σ_c φ_c(τ, 0)·e^{πi c τ′}` is a sum of zeros.
+
