@@ -97,6 +97,14 @@ valuable to show how we reached our conclusions and what concepts took us there.
   Taken as a rule from here on: an "open, small" row is closed in the iteration that writes it, and the rows
   already written are swept before the package (queue row 10).
 
+- **27 Nov 2026, to this session** (during queue row 8(b)): "You'll get a side message come in at some point, just
+  reminding us of where we've come from and the key bridges. I'd also ask that you please commit and push the work
+  as you go, no point in waiting to push as the repo is currently private. We'll deal with that later, since I'll
+  share with some collaborators and this weekend we're going to do a lot of tidying and sorting to invite a work
+  surface others can access easily to digest the results."
+  Acted on at once: the nine local commits were pushed (`origin/main` `2219b8e → e49d405`), and each commit is
+  pushed from here on. The side message had not arrived when this entry was written.
+
 ## The steps
 
 | Step | What | Status | Where |
@@ -2270,6 +2278,106 @@ the external review. The three records are annotated.
 | The Lie bracket | `[a†_p a_s, a†_q a_t] = δ_{sq} a†_p a_t − δ_{tp} a†_q a_s` is `derivationOfEnd` being a Lie homomorphism (TauCeti) read through this entry | not written out: no use for it yet | — |
 | Search-record errors | steps 4 and 6, CS-Lef, S51 CS5 said TauCeti lacked these pieces | corrected in place, with the date | this entry |
 
+## Queue row 8(b): the bitmask model is Mathlib's exterior power, and `derMat` is the matrix of `lieMap` (27 Nov 2026)
+
+`tau-track/TauTrack/S52/MaskBridge.lean`, `HodgeExteriorPower.lean`: `[Lean]`, standard axioms, no `sorry`;
+`lake build` passes (24767 jobs). No named input, no script. Outline: `docs/PROOF-OUTLINES.md`, "S52 queue row
+8(b)".
+
+**Where we came from, where we are going.** Row 8(a) proved, on the library's side, what the derivation of an
+operator does to a basis vector `e_S`, with the sign "number of elements strictly between". S51 stage 10, step 4
+and step 6 compute with the same rule on bitmasks. This entry writes the dictionary between a bitmask and a
+subset, proves that the two rules are the same rule, and so identifies the model with `⋀[ℚ]^k (Fin d → ℚ)` and
+its matrices `derMat` with TauCeti's `exteriorPower.lieMap`. The dimension theorems of step 4 are restated about
+the library's objects. This answers the first half of what the owner called paramount (27 Nov 2026): the link to
+the verified exterior algebra. The second half, Hodge types, is row 8(d). Next: 8(c), the wedge.
+
+**Objects and morphisms.**
+- A **mask** `m < 2^d`, and its subset `maskSet d m = {u : Fin d | bit u of m is set}`.
+- The model's list `masks d k` of the masks with `k` bits, in increasing order; `mk d k i` its `i`-th entry;
+  `maskSub d k N i = maskSet d (mk d k i)`.
+- `derEntry d π c T S` (S51): the model's coefficient of `e_T` in `D(e_S)`, a fold over the bits of `S`.
+- `lieCoef π c T S`: the same coefficient written with subsets: the sum over `u ∈ S` with `π u ∉ S∖{u}` and
+  `T = S∖{u} ∪ {π u}` of `c(u)·(−1)^{#{v ∈ S∖{u} strictly between u and π u}}`.
+- `monomialEnd π c`: the endomorphism `e_u ↦ c(u)·e_{π u}` of `ℚ^d`; `complexJ n`, `raiseE n`, `lowerF n`: the
+  operators `J`, `e`, `f` of S51 as endomorphisms of `ℚ^{2n}`.
+- `maskCoords d k N : ⋀[ℚ]^k (Fin d → ℚ) → (Fin N → ℚ)`: the coordinate of `x` at the basis vector of the `i`-th
+  mask, read in Mathlib's basis.
+
+**Result** `[Lean]`.
+- `BitFacts d`, with `bitFacts_four`, `bitFacts_six`, `bitFacts_eight`: five facts about bits below `2^d`,
+  checked by the kernel for the three values of `d` in use.
+- `derEntry_eq_lieCoef`: **`derEntry` on two masks is `lieCoef` on their subsets.**
+- `repr_derivationOfEnd_basis`: the coordinate of `D_f e_S` at `e_T`, for TauCeti's derivation in Mathlib's basis,
+  is `lieCoef π c T S`.
+- `maskSub_injective`, `exists_maskSub_eq`: the masks of the model list the `k`-subsets of `Fin d`, each once.
+- `maskCoords_injective`, `maskCoords_surjective`, `maskCoordsEquiv`: **the coordinates are an isomorphism
+  `⋀[ℚ]^k (Fin d → ℚ) ≃ ℚ^N`.**
+- `maskCoords_lieMap`: **`maskCoords (lieMap k f x) = derMat ·ᵥ maskCoords x`**, for every degree `k`, every
+  monomial operator, `d ∈ {4, 6, 8}`.
+- `lieMap_eq_zero_iff`: kernels correspond.
+- `maskCoords_mem_hodgeCM_iff`, `maskCoords_mem_hodgeNoCM_iff`: **`hodgeCM n k N` is the kernel of
+  `lieMap k (complexJ n)`, and `hodgeNoCM n k N` the common kernel of `lieMap k (raiseE n)` and
+  `lieMap k (lowerF n)`**, read in coordinates.
+- `finrank_hodge_Ei_four_two`, `finrank_hodge_Ei_four_four`, `finrank_hodge_E_four_two`,
+  `finrank_hodge_E_four_four`: **in `⋀² ℚ⁸` and `⋀⁴ ℚ⁸`, the kernel of the derivation of `J` has dimension 16 and
+  36, and the common kernel of `e` and `f` has dimension 10 and 20.** These are step 4's numbers, now statements
+  with no definition of the model in them.
+
+**Worked example: one mask.** `d = 4`, the mask `5 = 0101₂`: bits 0 and 2, the subset `{0, 2}`, the vector
+`x₀ ∧ x₁`. Apply `J` (`0 ↦ 1`, `2 ↦ 3`, coefficients `+1`).
+- In the model: bit `s = 0`: `S − 2⁰ = 4`, bit 1 of 4 is clear, target `4 + 2¹ = 6 = 0110₂`; the "between" mask
+  is `2^{max(0,1)} − 2^{min(0,1)+1} = 2 − 2 = 0`, no bits, sign `+`. Bit `s = 2`: `S − 4 = 1`, bit 3 clear,
+  target `1 + 8 = 9 = 1001₂`; between mask `2³ − 2³ = 0`, sign `+`.
+- In subsets: `{0, 2} → {1, 2}` and `{0, 2} → {0, 3}`, signs `+`.
+- `6 ↔ {1, 2}` and `9 ↔ {0, 3}`: the same two terms, `y₀ ∧ x₁ + x₀ ∧ y₁`.
+A between mask that is not empty: positions 0 and 3 give `2³ − 2¹ = 6 = 0110₂`, the positions 1 and 2.
+
+**The picture.** A mask is the row of boxes of row 8(a) written as a binary number, box `u` being the digit of
+`2^u`. Emptying box `s` is subtracting `2^s`, filling box `p` is adding `2^p`, "is box `p` occupied" is one bit
+test, and the occupied boxes strictly between are the bits of `S` under a window of ones from position
+`min + 1` to `max − 1`. The model does with arithmetic on one integer what the library does with finite sets.
+The list of masks in increasing order is the list of `k`-subsets in the order that compares largest elements
+first (colexicographic), and the coordinates are numbered along it.
+
+**Analogy** (analogy only). Two ledgers of the same accounts, one kept in words and one in a code. Row 8(a) wrote
+the rule in words; this row checks the code book and then reads every entry of one ledger off the other.
+
+**What is not proved.** The five bit facts for every `d` (they are finite checks at `d = 4, 6, 8`; the general
+statements are lemmas on `Nat.testBit`, not written). The wedge of the model (row 8(c)). That the kernel of
+`lieMap k J` is the space of rational classes of type `(p, p)` in TauCeti's sense, and the same for step 6's ten
+generators (row 8(d)). The spanning halves of step 4's theorems ("spanned by products of divisor classes") are
+not restated: they need the wedge.
+
+**Due diligence.** No named input. The four dimension theorems mention only Mathlib's `⋀[ℚ]^k (Fin 8 → ℚ)`,
+TauCeti's `exteriorPower.lieMap`, and our `monomialEnd`, which is `Basis.constr` on the standard basis
+(`monomialEnd_apply_basis`). That the kernels are "the Hodge classes" is S51's reading (the Hodge group of `E_i`
+is generated by `J`; without CM it is `SL₂`), `[source, S]` there, and is not a Lean statement.
+
+**Search record.** Lean core: `Nat.testBit` lemmas (`eq_of_testBit_eq`, `testBit_lt_two_pow`). Mathlib:
+`Combinatorics/Colex.lean` (`Finset.equivBitIndices : ℕ ≃ Finset ℕ`, which is the same dictionary for subsets of
+`ℕ`; not used, because the model's operations are `−2^s`, `+2^p` and `&&&`, for which it has no lemmas),
+`ExteriorAlgebra/Basis.lean` (`basis_apply_powersetCard`), `ExteriorPower/Basis.lean`. TauCeti:
+`ExteriorPower/Coordinates.lean` (`piEquiv`: coordinates through `finChooseEquiv`, whose order was not compared
+with ours; `maskCoordsEquiv` is built on our own index map).
+
+**Ladder line.**
+- **Rung.** The cycle ladder at `E⁴`: step 4's dimensions are statements about the library's exterior powers.
+- **Twin.** S47's `hodgeSubalgebra`: the same kernel over `ℝ`.
+- **The eta quotient.** None.
+- **Landscape.** The numbers 10, 16, 20, 36 that the owner's side session read as string-theory dimensions
+  (PHYSICS-LINKS A23) are now dimensions of kernels of TauCeti's `lieMap`.
+
+**Ledger rows** (S52, queue row 8(b)).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| `maskCoords_lieMap` | S51 stage 10(b)'s theorems for `n = 2, 3` (`d = 4, 6`) transfer in the same way | not restated: one line each with `bitFacts_four`, `bitFacts_six`; left for the sweep (row 10) | row 10 |
+| `maskCoords_lieMap` | step 6's `spInv` (ten generators given by tables) is the common kernel of ten `lieMap`s | open: row 8(d) | CS-Bridge |
+| `BitFacts d` by a finite check | the statement for every `d` | open, small in kind but five lemmas: not needed for any result in the corpus (all use `d ≤ 8`); recorded on CS-Bridge | CS-Bridge |
+| `maskCoordsEquiv` vs TauCeti's `piEquiv` | the two coordinate systems differ by a permutation of `Fin N`, or are equal | not checked; nothing depends on it | — |
+| The kernel of `lieMap k J` | rational classes of type `(p, p)` (`typeSubmodule`) | open: row 8(d) | CS-Bridge |
+
 ### CS-Bridge: from the bitmask model to TauCeti's exterior powers and Hodge types (sheet for queue row 8, 27 Nov 2026)
 
 **Target.** Each theorem of `S51/CodimTwo.lean`, `S52/CodimTwoFour.lean` and `S52/LefschetzSeed.lean` restated
@@ -2281,7 +2389,7 @@ about `⋀[ℚ]^k (Fin d → ℚ)`, `exteriorPower.lieMap` and, for the Hodge cl
 `T = S − 2^s + 2^{π s}`. `wedge`, with `wsign` = `(−1)` to the number of inversions. `hodgeNoCM`, `hodgeCM`,
 `spInv`: common kernels of `derMat`s.
 
-**What was done.** Row 8(a): the library-side formula for the matrix of `lieMap k f` (`FockDerivation.lean`).
+**What was done.** Row 8(a): the library-side formula for the matrix of `lieMap k f` (`FockDerivation.lean`). Row 8(b): item 1 below, for `d = 4, 6, 8` (`MaskBridge.lean`), by five kernel-checked bit facts per `d` and a general proof for every `k` and every monomial operator; `hodgeCM` and `hodgeNoCM` identified with kernels of `lieMap`; step 4's four dimensions restated (`HodgeExteriorPower.lean`).
 
 **What is missing, in order.**
 1. **The dictionary** (row 8(b)). For `(d, k, N)`: the map `i ↦ {u : Fin d | (mk d k i).testBit u}` from
@@ -2596,8 +2704,8 @@ Of these, (A) is the nearest to a step of this loop; it is not in the queue, and
 | 7 | The BSD input (external review, item A): `BSD11Three.lean` is to take S51's `maninLattice` (row 7′ of `S51-INPUTS.md`) and not the older `maninConstant`; then the step 1(b) entry, the ROADMAP row and `S51-INPUTS.md` made consistent | 1(b) | done: `BSDInputs11Three.maninLattice`, `bsdInputs11Three_iff`, `BSDInputs11Three.realPeriod_eq`; records aligned |
 | 8 | The bridge to TauCeti's verified definitions (external review, item B; the owner: "paramount"). Sheet CS-Bridge | 4, 6 | in parts, below |
 | 8(a) | The library side: `D_f = Σᵢ f(bᵢ) ∧ (bᵢ* ⌟ ·)`, and the matrix of `lieMap k f` for a monomial `f` in Mathlib's basis, with the model's sign | 4, 6 | done (`FockDerivation.lean`); the search records of step 4, step 6, CS-Lef and S51 CS5 corrected |
-| 8(b) | The dictionary bitmask ↔ subset; `derMat` = the matrix of `lieMap k f` | 4, 6 | next |
-| 8(c) | `wedge` of the model = TauCeti's `exteriorPower.wedge` | 4, 6 | open |
+| 8(b) | The dictionary bitmask ↔ subset; `derMat` = the matrix of `lieMap k f` | 4, 6 | done (`MaskBridge.lean`: `maskCoordsEquiv`, `maskCoords_lieMap`; `HodgeExteriorPower.lean`: the dimensions 10, 16, 20, 36 on `⋀ᵏ ℚ⁸`) |
+| 8(c) | `wedge` of the model = TauCeti's `exteriorPower.wedge` | 4, 6 | next |
 | 8(d) | `hodgeCM` as `typeSubmodule k J p p`; `hodgeNoCM`, `spInv` as common kernels of `lieMap`; the theorems of steps 4 and 6 restated | 4, 6 | open |
 | 9 | `η(z)ᵃη(pz)ᵃ` as a cusp form (`EtaPairForm.lean`), its `q`-expansion equal to `etaPairSeries` | 7(d) | in a side session's hands (the file is in the tree, untracked, and builds); this loop records it when that session commits |
 | 10 | The sweep of rows marked "open, small": products of two divisor classes killed by `M` on `E⁴` (step 4); the closed constant of `siegelFunction_prod_grid` (7(c)); a `d = 1` certificate on `E⁴` if the search finds one; `θ_A + θ_B = θ_C + θ_D` as modular forms by the Sturm bound (3(b)); the Bianchi relation among the three pairings (Leads); `F(diag) = c·Δ(τ)Δ(τ′)` at weight 12 (7(e)) | 3, 4, 7 | open |

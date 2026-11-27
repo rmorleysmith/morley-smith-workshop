@@ -5466,3 +5466,20 @@ norm gives an even valuation.
    `basisEraseSign`).
 5. **The sign.** Elements of `T = S∖{s}` below both `s` and `p` are counted twice; what is left is the number
    strictly between.
+
+### S52 queue row 8(b). The bitmask model is the exterior power; `derMat` is the matrix of `lieMap` (`tau-track/TauTrack/S52/MaskBridge.lean`, `HodgeExteriorPower.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input.
+1. **Bits.** For `d = 4, 6, 8`, checked on all masks below `2^d`: `popc` counts the set bits; clearing a set bit
+   `s` removes `s` from the subset; adding `2^p` to a mask with bit `p` clear inserts `p` and stays below `2^d`;
+   the bits of `X` under `2^{max} − 2^{min+1}` are the elements of its subset strictly between.
+2. **`derEntry` is a sum.** The fold over the set bits of `S` is a sum over `Fin d`; by 1, each condition and each
+   sign is the corresponding statement about subsets: `derEntry T S = lieCoef (set T) (set S)`.
+3. **The library side.** Row 8(a) gives `D_f e_S` as a sum of signed basis vectors; taking the coordinate at `e_T`
+   and using "below `s` plus below `p` ≡ strictly between" gives `lieCoef T S`.
+4. **Indexing.** Masks below `2^d` and subsets of `Fin d` correspond (injective by bits, onto by counting `2^d`);
+   the masks with `k` bits are the `k`-subsets; the list has no repeats. So `i ↦ set(mk i)` is a bijection from
+   `Fin N` to the `k`-subsets, and the coordinates are an isomorphism.
+5. **The matrix.** On a basis vector `e_T`, `T = set(mk j₀)`: the left side is `lieCoef (set(mk i)) T` by 3; the
+   right side is the entry `derEntry (mk i) (mk j₀)` by 4, equal to it by 2. Linearity gives every `x`.
+6. **Kernels and dimensions.** Kernels correspond under the isomorphism, so they have the dimensions of step 4.
