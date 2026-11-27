@@ -173,7 +173,7 @@ for d in range(3, 121):
     taus = heegner_taus(d, beta)
     yK = sum(phi(t) for t in taus)
     m = torsion_order(yK, 6)
-    assert m is not None, (d, coords(yK))
+    assert m == 1, (d, m, coords(yK))                      # the trace is 0 in C/Lambda_E
     single = None
     if len(taus) >= 2:
         single = dist_torsion(phi(taus[0]), 1000)

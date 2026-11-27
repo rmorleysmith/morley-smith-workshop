@@ -34,7 +34,7 @@ G. Saturation. Let m <= phi on the real points (a bound in exact rational arithm
    (B' = max(B, min hhat(P_i))), and those with hhat <= B are matched against the combinations sum c_i P_i computed
    exactly. Result: each basis is saturated, and the least canonical height of a non-zero point of E(Q) is the least
    one found. (With rank E(Q) = r, a fact not proved here, a saturated set of r independent points is a basis.)
-H. The two sides: L^(r)(1)/r! = Omega * R * prod c_p * #Sha / #T^2 to 1e-24, with prod c_p * #Sha / #T^2 = 1/5 for
+H. The two sides: L^(r)(1)/r! = Omega * R * prod c_p * #Sha / #T^2 to 1e-35, with prod c_p * #Sha / #T^2 = 1/5 for
    11a1 and 1 for the others. Against LMFDB (16 digits) and Buhler-Gross-Zagier (25 digits) for 5077a1.
 I. The three points (-3, 0), (-2, 3), (-1, 3) of 5077a1 have regulator 4R to 1e-24: index 2.
 
@@ -435,7 +435,7 @@ for label, a, N, r, pts, rest, Delta, T in CURVES:
     # H
     rhs = Om * R * mpf(rest.numerator) / rest.denominator
     rel = abs(lead / rhs - 1)
-    assert rel < mpf(10) ** -24, (label, lead, rhs)
+    assert rel < mpf(10) ** -35, (label, lead, rhs)
     lm = LMFDB[label]
     for mine, theirs in zip((Om, R, lead), lm):
         assert abs(mine / mpf(theirs) - 1) < mpf(10) ** -15, (label, mine, theirs)

@@ -6,7 +6,7 @@ public import Mathlib.Data.Matrix.ColumnRowPartitioned
 import Mathlib.Tactic
 
 /-!
-# `X × X̂` in `K`-coordinates: the seed of `SemiregularTransport` is S47's member `seedP Z`
+# `X × X̂` in `K`-coordinates: S47's member `seedP Z`
 
 S48 stage 6(d) (`WeilHodge.lean`) works on `X × X̂` in its own coordinates: `V = M* ⊕ M = ℝ^{(n ⊕ n) ⊕ (n ⊕ n)}` with
 the complex structure `dualJ M` and the action `η = etaMat n d` of `√−d`. S47 (`WeilFamily.lean`) works in
@@ -18,10 +18,15 @@ the complex structure `dualJ M` and the action `η = etaMat n d` of `√−d`. S
   `K`-coordinates the complex structure of `X × X̂` is the real matrix `M` itself, acting on `ℂ^{n ⊕ n}`.
 * `kMat_mulVec_injective`: `Φ` is injective for `d > 0` (real dimension `4n` on both sides, so an isomorphism).
 * `lefAct_kLinear_det_one`: **`g ∈ Sp(M)`, acting by `(x, m) ↦ (g^{-T}x, gm)`, commutes with `√−d`, is `g` in
-  `K`-coordinates, and has `K`-determinant 1.** So it fixes the Weil classes; this group contains the Lefschetz group
-  of `X × X̂` for every `Z` (`[hand]`), and Milne's theorem makes the Weil classes of the seed Lefschetz classes.
-* `seed_member`: **`X × X̂` with its `ℚ(√−d)`-action is S47's member `seedP Z`**: `Φ ∘ η = i√d·Φ` and
-  `Φ ∘ J_{X × X̂} = Jfam k k (seedP Z) ∘ Φ`, with `det (seedP Z)` a unit.
+  `K`-coordinates, and has `K`-determinant 1.** Hence (`[hand]`: the `K`-volume form is multiplied by the
+  `K`-determinant) it fixes the Weil classes; this group contains the Lefschetz group of `X × X̂` for every `Z`
+  (`[hand]`), so by Milne's theorem (J. S. Milne, "Lefschetz classes on abelian varieties", Duke Math. J. 96 (1999),
+  `[memory]`) the Weil classes of the seed are Lefschetz classes. A shorter route needs no Milne: S48's `weil_mem` puts
+  `WeilHodge`'s Weil classes in `ℝ[A, B, π]`, and `A`, `B`, `π` are divisor classes (`[hand]`).
+* `seed_member`: **for `d > 0`, `X × X̂` with its `ℚ(√−d)`-action is S47's member `seedP Z`**: `Φ` is injective
+  (an isomorphism of real `4k`-dimensional spaces), `Φ ∘ η = i√d·Φ` and `Φ ∘ J_{X × X̂} = Jfam k k (seedP Z) ∘ Φ`, with
+  `det (seedP Z)` a unit. That `Φ` carries `WeilHodge`'s Weil classes to MarkmanShape's `weilRe/weilIm` is `[script]`
+  (S48 stage 6(a)), not Lean.
 
 Nothing here makes a class algebraic. S51 stage 13 (`docs/S51-PROGRESS.md`).
 -/
@@ -179,16 +184,18 @@ section Seed
 
 variable {k : ℕ}
 
-/-- **The seed `X × X̂`, with its `ℚ(√−d)`-action, is S47's member `seedP Z`.** In the `K`-coordinates `Φ`, `η = √−d`
-is `√d·i`, and the complex structure of `X × X̂` is `Jfam k k (seedP Z)`, a member of signature `(k, k)` with
-invertible `seedP Z`. -/
-theorem seed_member (Z : SiegelUpperHalfSpace (Fin k)) {d : ℝ} (hd : 0 ≤ d) :
+/-- **The seed `X × X̂`, with its `ℚ(√−d)`-action, is S47's member `seedP Z`** (`d > 0`). The `K`-coordinates `Φ`
+are injective, in them `η = √−d` is `√d·i`, and the complex structure of `X × X̂` is `Jfam k k (seedP Z)`, a member
+of signature `(k, k)` with invertible `seedP Z`. -/
+theorem seed_member (Z : SiegelUpperHalfSpace (Fin k)) {d : ℝ} (hd : 0 < d) :
+    Function.Injective (fun v : (Fin k ⊕ Fin k) ⊕ (Fin k ⊕ Fin k) → ℝ =>
+      kMat (n := Fin k) d *ᵥ (fun j => (v j : ℂ))) ∧
     IsUnit (seedP Z).det ∧
       kMat (n := Fin k) d * (TauTrack.S48.etaMat (Fin k) d).map Complex.ofReal =
         (I * (Real.sqrt d : ℂ)) • kMat (n := Fin k) d ∧
       kMat (n := Fin k) d * (TauTrack.S48.dualJ (TauTrack.S48.siegelJ Z)).map Complex.ofReal =
         Jfam k k (seedP Z) * kMat (n := Fin k) d := by
-  refine ⟨isUnit_det_seedP Z, kMat_mul_eta hd, ?_⟩
+  refine ⟨kMat_mulVec_injective hd, isUnit_det_seedP Z, kMat_mul_eta hd.le, ?_⟩
   rw [jfam_seedP]
   exact kMat_mul_dualJ (TauTrack.S48.siegelJ_mul_self Z) (TauTrack.S48.siegelJ_symplectic Z) d
 

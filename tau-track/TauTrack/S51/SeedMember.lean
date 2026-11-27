@@ -102,8 +102,9 @@ theorem cx_siegelJ_mul_seedP (Z : SiegelUpperHalfSpace (Fin k)) :
     try simp only [smul_add, smul_smul, neg_mul, mul_neg, one_mul, mul_one, I_mul_I, neg_neg]
     module
 
-/-- **`Jfam k k (seedP Z) = J_Z`**: the complex structure of `ℂ^k/(ℤ^k + Zℤ^k)` is a member of S47's family, of
-signature `(k, k)`. -/
+/-- **`Jfam k k (seedP Z) = J_Z`** (complexified): the matrix of the complex structure `J_Z` of `ℂ^k/(ℤ^k + Zℤ^k)`,
+extended `ℂ`-linearly to `ℂ^{k ⊕ k}`, is S47's `Jfam k k (seedP Z)`, of signature `(k, k)`. It becomes the
+`K`-linear structure of a Weil-type `2k`-fold, `X × X̂`, through the `K`-coordinates of `SeedCoordinates.lean`. -/
 theorem jfam_seedP (Z : SiegelUpperHalfSpace (Fin k)) :
     Jfam k k (seedP Z) = (TauTrack.S48.siegelJ Z).map Complex.ofReal := by
   rw [Jfam, ← cx_siegelJ_mul_seedP, Matrix.mul_assoc, mul_nonsing_inv _ (isUnit_det_seedP Z), Matrix.mul_one]

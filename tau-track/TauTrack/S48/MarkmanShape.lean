@@ -25,8 +25,14 @@ In S47's coordinates: `K ⊗ ℝ = ℂ`, the space is `ℂ^{p+q}`, the members o
 * `fixed_iff_weight_eq_zero`: a non-zero complex-valued class on which the circle acts through `e^{iwθ}` (weight
   `w = a − b` for a class of type `(a, b)`) is fixed by the circle iff `w = 0`.
 * `weilForm_weight`: the `K`-determinant has weight `p − q` at every member.
-* `SemiregularTransport Fam Alg φ`: **the named input**: on a connected family, if `φ` is algebraic at one member (the
-  seed) and Hodge at every member, it is algebraic at every member.
+* `IsPolarisedBy H P`: the member `P` is polarised by the hermitian form `H` (the Riemann conditions for
+  `E = Im H`); `isPolarisedBy_one`: the base member `J₀` is polarised by `diag(1, …, 1, −1, …, −1)`.
+* `IsKRational d H`: the entries of `H` lie in `K = ℚ(√−d)`; `isKRational_sigForm`. Over `ℂ` every member is polarised
+  by some hermitian form (`(P⁻¹)ᴴ·H·P⁻¹`); it is an abelian variety when a `K`-rational one polarises it.
+* `SemiregularTransport d H Fam Alg φ`: **the named input**: on a connected family of members polarised by one
+  `K`-rational `H`, if `φ` is algebraic at one member (the seed) and Hodge at every member, it is algebraic at every
+  member. (S51 stage 15(b):
+  without the polarisation the input is false for natural `Alg`, since S47's family contains non-algebraic tori.)
 * `semiregularTransport_hodge`, `semiregularTransport_empty`: the input can hold, and it holds with no algebraic
   classes at all, so it does not make any class algebraic without the seed.
 * `weil_algebraic_of_semiregularTransport`: **the shape of Markman's theorem**: for signature `(n, n)`, if the two Weil
@@ -44,6 +50,7 @@ spaces. Nothing here proves that any class is algebraic. S48 stage 13(a) (`docs/
 namespace TauTrack.S48
 
 open TauTrack.S47 Matrix Complex
+open scoped ComplexOrder
 
 section Weight
 
@@ -120,9 +127,65 @@ theorem weilForm_weight {P : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ} (hP
   push_cast
   rfl
 
-/-- **Semiregular transport**, the named input. `Fam` is a set of members, `Alg P` the algebraic classes at `P`. The
-statement: if `Fam` is connected, `φ` is algebraic at one member `P₀` of `Fam` (the seed), and `φ` is a Hodge class at
-every member of `Fam`, then `φ` is algebraic at every member of `Fam`.
+/-- **A polarisation of the member `P` by the `K`-hermitian form `H`**: `H` is hermitian, the complex structure
+`J = Jfam p q P` is `H`-unitary (`JᴴHJ = H`), and `−i·H·J` is positive definite. For `E = Im H` these are the Riemann
+conditions `E(Jx, Jy) = E(x, y)` and `E(x, Jx) > 0` for `x ≠ 0`, since `Im(xᴴHJx) = xᴴ(−i·HJ)x` when `JᴴHJ = H` and
+`J² = −1`. Every member is polarised by some complex `H`; what matters is a `K`-rational one (`IsKRational`). S47's
+family (all invertible `P`) contains members that no `K`-rational `H` polarises: complex tori that are not abelian
+varieties. -/
+def IsPolarisedBy (H P : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ) : Prop :=
+  H.IsHermitian ∧ (Jfam p q P)ᴴ * H * Jfam p q P = H ∧ ((-I) • (H * Jfam p q P)).PosDef
+
+/-- The standard hermitian form of signature `(p, q)`: `diag(1, …, 1, −1, …, −1)`. -/
+noncomputable def sigForm : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ :=
+  diagonal (Sum.elim (fun _ => 1) (fun _ => -1))
+
+/-- **`H` is `K`-rational**: its entries lie in `K = ℚ(√−d)`, embedded in `ℂ` by `√−d ↦ i√d`. Then `Im H / √d` is a
+rational alternating form on `K^{p+q}`, and a member polarised by `H` is an abelian variety (of Weil type when
+`p = q`). Without rationality the condition says nothing: `J = PJ₀P⁻¹` is polarised by `(P⁻¹)ᴴ·H·P⁻¹`. -/
+def IsKRational (d : ℝ) (H : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ) : Prop :=
+  ∀ i j, ∃ a b : ℚ, H i j = (a : ℂ) + (b : ℂ) * (I * (Real.sqrt d : ℂ))
+
+theorem isKRational_sigForm (d : ℝ) : IsKRational d (sigForm (p := p) (q := q)) := by
+  intro i j
+  by_cases h : i = j
+  · subst h
+    rcases i with i | i
+    · exact ⟨1, 0, by simp [sigForm]⟩
+    · exact ⟨-1, 0, by simp [sigForm]⟩
+  · exact ⟨0, 0, by simp [sigForm, diagonal_apply_ne _ h]⟩
+
+/-- **Witness**: the base member `J₀` (`P = 1`) is polarised by `diag(1, …, 1, −1, …, −1)`. -/
+theorem isPolarisedBy_one : IsPolarisedBy (sigForm (p := p) (q := q)) 1 := by
+  have hJ : Jfam p q 1 = J0 p q := by rw [Jfam, inv_one, Matrix.mul_one, Matrix.one_mul]
+  refine ⟨?_, ?_, ?_⟩
+  · rw [IsHermitian, sigForm, diagonal_conjTranspose]
+    congr 1
+    funext k
+    rcases k with k | k <;> simp
+  · rw [hJ, sigForm, J0, diagonal_conjTranspose, diagonal_mul_diagonal, diagonal_mul_diagonal]
+    congr 1
+    funext k
+    rcases k with k | k <;> simp [sigEigen]
+  · have h1 : (-I) • (sigForm (p := p) (q := q) * Jfam p q 1) = 1 := by
+      rw [hJ, sigForm, J0, diagonal_mul_diagonal, ← diagonal_one, ← diagonal_smul]
+      congr 1
+      funext k
+      rcases k with k | k <;> simp [sigEigen]
+    rw [h1]
+    exact PosDef.one
+
+/-- **Semiregular transport**, the named input. `H` is the polarisation, `K`-rational for `K = ℚ(√−d)`, `Fam` a set
+of members, `Alg P` the algebraic classes at `P`. The statement: if `H` is `K`-rational, `Fam` is connected, every
+member of `Fam` is polarised by `H` (so every member is an abelian variety of Weil type), `φ` is
+algebraic at one member `P₀` of `Fam` (the seed), and `φ` is a Hodge class at every member of `Fam`, then `φ` is
+algebraic at every member of `Fam`.
+
+For the two Weil classes and signature `(n, n)` it is the Lefschetz `(1, 1)` theorem at `n = 1` and Markman's theorem
+at `n = 2` (`docs/S48-PLAN.md` §2.3), and at `n = 3` for discriminant `−1` (Markman 2025, Thm 1.5.1); otherwise it
+is open. Without the polarisation it would be false for natural
+`Alg`: S47's family contains complex tori that are not algebraic, and on general tori of Weil type the Weil classes
+are not Chern classes of coherent sheaves (Voisin 2002, `[source, S]`; `docs/S43-NOTES.md`).
 
 This is the variational Hodge conjecture (Grothendieck) for the one class `φ` along `Fam`. For the Weil classes on
 the family of Weil type through `X × X̂`, Markman obtains it from a sheaf at `P₀ = X × X̂` that is semiregular, with
@@ -130,37 +193,42 @@ the semiregularity theorem of Buchweitz and Flenner. Their theorem needs the see
 sheaf; the antecedent here asks only that it be algebraic, so for a general class this input says more than their
 theorem. The seed itself is a separate hypothesis of `weil_algebraic_of_semiregularTransport`, and
 `semiregularTransport_empty` shows that the transport alone makes no class algebraic. -/
-def SemiregularTransport (Fam : Set (Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ))
+def SemiregularTransport (d : ℝ) (H : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ)
+    (Fam : Set (Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ))
     (Alg : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ → Set (WClass p q)) (φ : WClass p q) : Prop :=
-  IsPreconnected Fam → (∃ P₀ ∈ Fam, φ ∈ Alg P₀) → (∀ P ∈ Fam, IsHodgeAt P φ) → ∀ P ∈ Fam, φ ∈ Alg P
+  IsKRational d H → IsPreconnected Fam → (∀ P ∈ Fam, IsPolarisedBy H P) → (∃ P₀ ∈ Fam, φ ∈ Alg P₀) → (∀ P ∈ Fam, IsHodgeAt P φ) →
+    ∀ P ∈ Fam, φ ∈ Alg P
 
 /-- The named input can hold: it does when the algebraic classes at each member are its Hodge classes. -/
-theorem semiregularTransport_hodge (Fam : Set (Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ)) (φ : WClass p q) :
-    SemiregularTransport Fam (fun P => {ψ | IsHodgeAt P ψ}) φ :=
-  fun _ _ h => h
+theorem semiregularTransport_hodge (d : ℝ) (H : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ)
+    (Fam : Set (Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ)) (φ : WClass p q) :
+    SemiregularTransport d H Fam (fun P => {ψ | IsHodgeAt P ψ}) φ :=
+  fun _ _ _ _ h => h
 
 /-- **The seed cannot be dropped.** With no algebraic classes at any member, the transport holds (its seed is
 missing), and `φ` is algebraic nowhere. So the transport by itself makes no class algebraic; algebraicity at every
 member needs the seed as well. -/
-theorem semiregularTransport_empty (Fam : Set (Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ)) (φ : WClass p q) :
-    SemiregularTransport Fam (fun _ => ∅) φ :=
-  fun _ ⟨_, _, h⟩ _ => h.elim
+theorem semiregularTransport_empty (d : ℝ) (H : Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ)
+    (Fam : Set (Matrix (Fin p ⊕ Fin q) (Fin p ⊕ Fin q) ℂ)) (φ : WClass p q) :
+    SemiregularTransport d H Fam (fun _ => ∅) φ :=
+  fun _ _ _ ⟨_, _, h⟩ _ => h.elim
 
 /-- **The shape of Markman's theorem.** For signature `(n, n)`, on a connected family of members: if the two Weil
-classes are algebraic at one member `P₀` (the seed; for Markman, `X × X̂`, from his sheaf) and have semiregular
-transport along the family, they are algebraic at every member. The remaining hypothesis of the transport, "Hodge at
+classes are algebraic at one member `P₀` (the seed; for Markman, `X × X̂`) and have semiregular transport along a
+family polarised by one `K`-rational `H`, they are algebraic at every member. The remaining hypothesis of the transport, "Hodge at
 every member", is S47's theorem. -/
 theorem weil_algebraic_of_semiregularTransport {n : ℕ}
     {Fam : Set (Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ)} (hFam : ∀ P ∈ Fam, IsUnit P.det)
-    (hconn : IsPreconnected Fam)
+    (hconn : IsPreconnected Fam) {d : ℝ} {H : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ} (hH : IsKRational d H)
+    (hpol : ∀ P ∈ Fam, IsPolarisedBy H P)
     {Alg : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ → Set (WClass n n)}
     {P₀ : Matrix (Fin n ⊕ Fin n) (Fin n ⊕ Fin n) ℂ} (hP₀ : P₀ ∈ Fam)
     (hseed : weilRe n n ∈ Alg P₀ ∧ weilIm n n ∈ Alg P₀)
-    (hRe : SemiregularTransport Fam Alg (weilRe n n))
-    (hIm : SemiregularTransport Fam Alg (weilIm n n)) :
+    (hRe : SemiregularTransport d H Fam Alg (weilRe n n))
+    (hIm : SemiregularTransport d H Fam Alg (weilIm n n)) :
     ∀ P ∈ Fam, weilRe n n ∈ Alg P ∧ weilIm n n ∈ Alg P := fun P hP =>
-  ⟨hRe hconn ⟨P₀, hP₀, hseed.1⟩ (fun Q hQ => ((isHodgeAt_weil_iff (hFam Q hQ)).2 rfl).1) P hP,
-    hIm hconn ⟨P₀, hP₀, hseed.2⟩ (fun Q hQ => ((isHodgeAt_weil_iff (hFam Q hQ)).2 rfl).2) P hP⟩
+  ⟨hRe hH hconn hpol ⟨P₀, hP₀, hseed.1⟩ (fun Q hQ => ((isHodgeAt_weil_iff (hFam Q hQ)).2 rfl).1) P hP,
+    hIm hH hconn hpol ⟨P₀, hP₀, hseed.2⟩ (fun Q hQ => ((isHodgeAt_weil_iff (hFam Q hQ)).2 rfl).2) P hP⟩
 
 /-- **The signature condition is necessary.** If `p ≠ q` and the algebraic classes at a member are Hodge classes
 there, the two Weil classes are not both algebraic at that member. -/

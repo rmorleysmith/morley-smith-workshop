@@ -26,8 +26,10 @@ Plücker coordinates `12, 13, 14 | 34, 24, 23`.
 * `finrank_hodgeClasses_prod`: **`ρ(E × E′) = 2 + rank Hom(E, E′)`.**
 * `finrank_homLattice_le_two`, `finrank_hodgeClasses_prod_le`: `rank Hom ≤ 2`, so `2 ≤ ρ ≤ 4`.
 * `integralHodgeConjectureFor_prod`: **the two fibres and the graphs of the homomorphisms span the Hodge classes
-  over `ℤ`**: the integral Hodge conjecture in degree 2 (the Lefschetz `(1,1)` theorem) for every product of two
-  elliptic curves, with explicit cycles. It generalises S43's `integralHodgeConjectureFor_EiEi`.
+  over `ℤ`**: the integral Hodge conjecture in degree 2 for every product of two elliptic curves, which is classical
+  (the Lefschetz `(1,1)` theorem, 1924), here in coordinates with explicit classes. It is a span identity in `Λ²ℤ⁴`:
+  that `graphClass v` is the cycle class of the graph and that `homLattice` is `Hom` of the complex tori are `[hand]`
+  (`graphClass_eq_pluckerZ` gives the Plücker vector). It generalises S43's `integralHodgeConjectureFor_EiEi`.
 
 The ladder (`homLattice_mul_I` and after): for `τ = ti`, `τ′ = si` with real `t, s`,
 
@@ -267,8 +269,9 @@ theorem finrank_hodgeClasses_prod_le :
 def algProd (τ τ' : ℂ) : Submodule ℤ (StandardWeightOne.Lattice (Fin 3)) :=
   Submodule.span ℤ ({classEx0, class0xE} ∪ graphClass '' (homLattice τ τ' : Set (Fin 4 → ℤ)))
 
-/-- **The integral Hodge conjecture for `E × E′` in degree 2, with explicit cycles**: the classes of `E × 0`,
-`0 × E′` and the graphs of the homomorphisms `E → E′` span the Hodge classes over `ℤ`. -/
+/-- **The integral Hodge conjecture for `E × E′` in degree 2, with explicit classes** (classical: Lefschetz
+`(1,1)`): the classes of `E × 0`, `0 × E′` and the graphs of the homomorphisms `E → E′` span the Hodge classes over
+`ℤ`. The cycle-class reading of `graphClass` is `[hand]`. -/
 theorem integralHodgeConjectureFor_prod :
     IntegralHodgeConjectureFor (hodgeProd τ τ' hτ hτ') 1 (algProd τ τ') := by
   apply le_antisymm

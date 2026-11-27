@@ -238,6 +238,16 @@ Full text: CS1–CS3 in `docs/S48-PLAN.md` §6 (CS1 revised in `docs/S48-PROGRES
 - **Fixed in S51 stage 15, 27 Nov 2026 (finding F1).** `PoincareFormula g Jac Alg` now quantifies over the points of
   a locus `Jac` (the Jacobians), with `Alg` depending on the point, and `poincare_span_le` needs `Z ∈ Jac`. Witnesses
   `poincareFormula_top`, `not_poincareFormula_bot` in `TauTrack/S51/InputWitnesses.lean`.
+- **Fixed in S51 stage 15(b), 27 Nov 2026 (finding F5).** `SemiregularTransport` constrained the family only by
+  invertibility and connectedness. S47's family contains complex tori that are not algebraic, where the Weil classes
+  are not Chern classes of coherent sheaves (Voisin 2002), so the input was false for natural `Alg`. It now takes a
+  hermitian form `H` with entries in `K = ℚ(√−d)` (`IsKRational d H`) and requires every member to be polarised by it
+  (`IsPolarisedBy H P`: `H`-unitary, `−i·H·J` positive definite; witnesses `isKRational_sigForm`,
+  `isPolarisedBy_one`). Rationality is what makes the members abelian varieties: over `ℂ` every member is polarised by
+  some form. For the Weil classes it is then the Lefschetz `(1,1)` theorem at
+  `n = 1`, Markman at `n = 2` and at `n = 3` for discriminant `−1`, and open otherwise. Also recorded: the
+  `maninLattice` input of 4(b) is equivalent to `maninConstant` given the proved lemmas; what is gained is that the 5
+  is proved, not that the input is gone.
 
 ## 11. Verification
 

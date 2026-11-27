@@ -315,6 +315,7 @@ for cm in (False, True):
                 halves.append({r: v // 2 for r, v in sq.items()})
         ih, rh = elementary_divisor_product(prods + halves, len(B4))
         assert rh == expect
+        assert ip == 1 and ih == 1                               # saturated: they span Hdg^4(E^n, Z)
         RESULT[(cm, n)] = (ip, ih)
 print("B. index of the Z-span in Hdg^4(E^n, Z), (products of divisors, with D^2/2 added):",
       {("E_i" if cm else "noCM", n): v for (cm, n), v in RESULT.items()}, flush=True)

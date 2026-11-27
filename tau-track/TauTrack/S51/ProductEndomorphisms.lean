@@ -20,11 +20,14 @@ Two statements about where the top rung of the cycle ladder sits.
 * `finrank_homLattice_self_eq_two_iff`, `finrank_hodgeClasses_self_eq_four_iff`: **`ρ(E × E) = 4` iff `τ` is
   quadratic**; `finrank_hodgeClasses_self`: otherwise `ρ(E × E) = 3`. This is complex multiplication, read on the
   Picard number.
-* `gram_quadratic`, `det_gram_quadratic`: for `Aτ² + Bτ + C = 0`, the two fibres with `D_1` and `D_{Aτ}` have Gram
-  determinant **`B² − 4AC`**, the discriminant of the equation (`−4` at `τ = i`).
+* `gram_quadratic`, `det_gram_quadratic`: the two fibres with `D_1` and `D_{(0, A, −C, −B)}` have Gram determinant
+  **`B² − 4AC`**, an identity for all integers `A, B, C`. When `Aτ² + Bτ + C = 0` with `gcd(A, B, C) = 1` these four
+  classes span the Hodge lattice (`End = ℤ[Aτ]`, `[hand]`; no Lean lemma states the basis), and the determinant is
+  the discriminant of the equation (`−4` at `τ = i`); for a non-primitive equation they span a sublattice (`2τ² + 2`
+  gives `−16`).
 * `mem_ellipticHodgeEndomorphisms_of_mem_homLattice`: the number `α = a + bτ` of an element of our lattice lies in
   TauCeti's `ellipticHodgeEndomorphisms τ`, the `ℚ`-algebra of rational Hodge endomorphisms (`ℚ`, or `ℚ(τ)` in the
-  quadratic case). Ours is the integral lattice inside it.
+  quadratic case). Our lattice maps into it.
 
 ## Conjugation
 
@@ -192,8 +195,9 @@ theorem gram_quadratic (A B C : ℤ) :
     inter_comm (reducedGraph _) classEx0, inter_comm (reducedGraph _) class0xE, inter_reducedGraph, polar]
   ring
 
-/-- **The discriminant at `ρ = 4`**: for `Aτ² + Bτ + C = 0` the two fibres, `D_1` and `D_{Aτ}` have Gram
-determinant `B² − 4AC`, the discriminant of the equation of `τ` (`−4` for `τ = i`). -/
+/-- **The discriminant at `ρ = 4`**: the two fibres, `D_1` and `D_{(0, A, −C, −B)}` have Gram determinant
+`B² − 4AC`, for all integers. For a primitive equation `Aτ² + Bτ + C = 0` this is the discriminant of the Hodge
+lattice (`−4` for `τ = i`; the basis statement is `[hand]`). -/
 theorem det_gram_quadratic (A B C : ℤ) :
     (gram ![classEx0, class0xE, reducedGraph ![1, 0, 0, 1], reducedGraph ![0, A, -C, -B]]).det =
       B ^ 2 - 4 * A * C := by

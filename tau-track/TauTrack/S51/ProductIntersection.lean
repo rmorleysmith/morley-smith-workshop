@@ -8,7 +8,8 @@ import Mathlib.Tactic
 # The intersection form on the Hodge classes of `E × E′`: `U ⊕ (Hom(E, E′), −2·deg)`
 
 On an abelian surface two classes of `H₂ = Λ²H₁` have an intersection number, the coefficient of their wedge in
-`Λ⁴H₁ = ℤ` read against the complex orientation `e₁ ∧ e₃ ∧ e₂ ∧ e₄`. With S43's integral wedge pairing `wedgeZ` (the
+`Λ⁴H₁ = ℤ` read against the complex orientation `e₁ ∧ e₃ ∧ e₂ ∧ e₄` (for `τ, τ′` in the upper half-plane; for other
+non-real `τ, τ′` the orientation may be the opposite one). With S43's integral wedge pairing `wedgeZ` (the
 coefficient of `e₁ ∧ e₂ ∧ e₃ ∧ e₄`) this is `inter x y = −wedgeZ x y`.
 
 Stage 5(a) wrote a Hodge class of `E × E′` as `p[E × 0] + q[0 × E′] + D_α`, `α ∈ Hom(E, E′)`. Here:
@@ -19,8 +20,9 @@ Stage 5(a) wrote a Hodge class of `E × E′` as `p[E × 0] + q[0 × E′] + D_�
 * `inter_graphClass`: **`Γ_α · Γ_β = deg(α − β)`**; `inter_classEx0_graphClass`: `(E × 0)·Γ_α = deg α`;
   `inter_class0xE_graphClass`: `(0 × E′)·Γ_α = 1`; `inter_graphClass_self`: `Γ_α² = 0`.
 * `degree_mul_im`: **`deg α · Im τ′ = |α|² · Im τ`**; `degree_pos`: for `τ, τ′` in the upper half-plane a non-zero
-  homomorphism has positive degree. So the form is negative definite on `Hom`: the lattice has signature
-  `(1, ρ − 1)`, the Hodge index theorem on `E × E′`.
+  homomorphism has positive degree. So the form is negative definite on `Hom` (`inter_reducedGraph_self_neg`); with
+  `inter_decomp` the lattice has signature `(1, ρ − 1)` (`[hand]`; no Lean statement gives the signature), the Hodge
+  index theorem on `E × E′`.
 * The Gram determinants of the ladder: `det_gram_fibres` (`−1`, `ρ = 2`); `det_gram_graph` (**`2·deg α`** for the
   two fibres and one graph, `ρ = 3`): `det_gram_diag` (2, the diagonal) and `det_gram_five` (10, the 5-isogeny);
   `det_gram_fourCurves` (**`−4`** for S43's four curves, `ρ = 4`). The signs are `(−1)^{ρ−1}`.

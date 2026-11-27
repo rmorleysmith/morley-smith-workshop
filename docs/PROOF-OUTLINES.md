@@ -4994,3 +4994,22 @@ for 5.
 3. `poincareFormula_top`: every class lies in `⊤`.
 4. `not_poincareFormula_bot`: at a point of the locus and `d = 0`, `esymmClass g 0 = 1`
    (`esymmF_zero`), and `1 ∉ ⊥` since the exterior algebra is non-trivial.
+
+### S51 stage 15(b). The polarised transport and the finite centre clause (S48 `MarkmanShape.lean`, S51 `GeneralisedBSD.lean`, 27 Nov 2026)
+
+`[Lean]`.
+1. `isKRational_sigForm`: on the diagonal the entries are `1` (take `a = 1, b = 0`) and `−1` (`a = −1, b = 0`); off the
+   diagonal `0` (`a = b = 0`).
+2. `isPolarisedBy_one`: `Jfam p q 1 = J₀` (`inv_one`). Hermitian: the conjugate transpose of a diagonal matrix is the
+   diagonal of the conjugates, and `±1` are real. Unitary: `J₀ᴴ·H·J₀` is diagonal with entries `conj(i)·1·i = 1` and
+   `conj(−i)·(−1)·(−i) = −1`. Positive: `(−i)·H·J₀` is diagonal with entries `−i·1·i = 1` and `−i·(−1)·(−i) = 1`,
+   so it is `1` (`diagonal_smul`), and `PosDef.one`.
+3. `weil_algebraic_of_semiregularTransport`, `weil_algebraic_of_seed`: the transport now has two more antecedents
+   (`IsKRational d H`, every member polarised by `H`); the proofs pass `hH` and `hpol` through.
+4. `CentreClause` is `Module.Finite ℤ CH ∧ ord = finrank`. `CentreClause.congr`: finiteness transfers along the
+   equivalence both ways (`Module.Finite.equiv`), and `finrank` is invariant. `centreClause_classGroup_iff`: the
+   finiteness of `E(ℚ)` is TauCeti's `moduleFinite_point_of_numberField`, so BSD's rank clause is equivalent to the
+   centre clause for `E(ℚ)` (`and_iff_right`), and then for `Cl(ℚ[E])` by `Point.toClassEquiv`. The witnesses: `ℤ` is
+   finite; `PUnit` fails on the second conjunct.
+5. `seed_member` (now `d > 0`): `kMat_mulVec_injective` is the new first conjunct; the rest as before, with
+   `kMat_mul_eta` at `hd.le`.
