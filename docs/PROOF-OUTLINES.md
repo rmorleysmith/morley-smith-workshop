@@ -5600,3 +5600,13 @@ norm gives an even valuation.
    `p ≡ 2 (mod 3)`.
 5. **The trace.** `a_p = a` (`gauss27`) or `0`; `(p/3) = ±1`; add.
 
+### S56 direction 4. The hexagonal lattice has `6·Σ_{d ∣ N} χ₋₃(d)` points of norm `N` (`tau-track/TauTrack/S54/HexCount.lean`, `LambertHex.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input. Script: `scripts/numerics/s56_hex_count.py`.
+1. **Lattice side.** `P·Θ_hex = Σ (−1)^k (1 − 6k) x^{pen k}`: multiply by `P`, use `P²φ = A₂`, `P²ψ = 2A₁`; on the plane
+   `(c, k)` the weight `3(c − k)` cancels under `c ↔ k`; `c + k` even/odd are the two planes turned by 45°.
+2. **Divisor side.** `P·L = −Σ (−1)^k k x^{pen k}`: the `z`-derivative at `z = −X` of the finite triple product `Q_M`
+   at `y = X³` (a polynomial in `z`); product rule for the Lambert sum, `coeff_mul_E` for the series; coefficients
+   below `M` are those of the limit.
+3. **Cancel `P`.** `Θ_hex = 1 + 6L`.
+

@@ -580,10 +580,42 @@ coefficient being that of the cusp form.
 
 Also `coeff_thetaHex_eq_divisor_sum`: for `m ≥ 1` the `m`-th coefficient of `Θ_hex` is `6·Σ_{d ∣ m} (−3/d)`, the
 coefficients of `6·ζ(s)L(s, χ₋₃)`. This uses TauCeti's count for `A₂` (a Sturm-bound comparison with an Eisenstein
-series), not a bijection of ours; S56 direction 4 asks for the bijective proof.
+series), not a bijection of ours. The proof by our own method is `card_hex`, in the section below.
 
 **Not done.** The character of the form (`χ₋₃` on `Γ₀(27)`) is not stated; it is a cusp form on `Γ₁(27)`. No cycle
 class map; the Künneth step is `[hand]`.
+
+## The hexagonal count by the pentagonal numbers (27 Nov 2026, night; the owner: "Prove the hexagonal count by our bijections")
+
+`[Lean]`, standard axioms, no named input, no modular form: `S54/HexCount.lean`, `S54/LambertHex.lean`. `[script]`
+`scripts/numerics/s56_hex_count.py`. This is S56 direction 4.
+
+**`card_hex`: for `N ≥ 1`, the number of pairs `(X, Y)` with `X² + 3Y² = 4N`, that is the number of points of norm `N`
+of the hexagonal lattice `ℤ[ω]`, is `6·Σ_{d ∣ N} χ₋₃(d)`.** As series, `thetaHex_eq`: **`Θ_hex = 1 + 6L`** with
+`L = Σ_N (Σ_{d ∣ N} χ₋₃(d)) x^N` the Lambert series of `χ₋₃`, the coefficients of `ζ(s)·L(s, χ₋₃) = ζ_{ℚ(ω)}(s)`.
+
+The count is classical (the class number one of `ℤ[ω]`). The proof here uses neither the arithmetic of `ℤ[ω]` nor a
+Sturm bound: the lattice and the divisor sum are each compared with one series on the pentagonal numbers,
+`D = Σ_k (−1)^k k x^{k(3k−1)/2}`.
+
+1. **`P·Θ_hex = P − 6D = Σ_k (−1)^k (1 − 6k) x^{k(3k−1)/2}`** (`pent_mul_thetaHex`). Lattice points. Multiply by `P`:
+   the left side is `A₂·φ(x³) + 2x·A₁·ψ(x³)` (by `P²φ = A₂`, `P²ψ = 2A₁`), two planes with a linear weight; the
+   right side is the plane `(c, k)` with exponent `pen c + pen k` and weight `(−1)^{c+k}(1 − 6k)`. The part
+   `3(c − k)` of the weight cancels under `c ↔ k`; the points with `c + k` even and odd are the two planes on the
+   left turned by 45°. Cancel `P`.
+2. **`P·L = −D`** (`pent_mul_lamHex`). Euler's product with a marker `z`,
+   `∏(1 − z x^{3n−2})(1 − z⁻¹ x^{3n−1})(1 − x^{3n}) = Σ_k (−1)^k z^k x^{k(3k−1)/2}`, has logarithmic derivative `−L` in
+   `z` at `z = 1` on the left and `Σ (−1)^k k x^{pen k}` over `P` on the right. This is done on the corpus's finite
+   triple product `Q_M` (`TripleFinite.lean`), which is a polynomial in `z`: the product rule (`logDeriv_Q`) gives
+   the truncated Lambert series, the closed form of the coefficients (`coeff_mul_E`) gives the two sums
+   (`lambert_finite`), and `M → ∞` is taken coefficient by coefficient. No analysis.
+3. `P·(Θ_hex − 1 − 6L) = 0`, and `P ≠ 0`.
+
+**Reading.** The weight-1 rung of the ladder at `ρ` is Dedekind's zeta function of `ℚ(ω)`, now by the same lattice
+method as the weight-2 and weight-3 rungs: `1 ↦ ζ_{ℚ(ω)}`, `α ↦` the curve, `α² ↦` the surface. The pentagonal
+numbers (Euler's `η`) are the common ground on which the lattice and the divisors are compared. `χ₋₃` is the Lean
+function `chi3`; its identification with `kroneckerSym (−3)` (TauCeti's form of the same count,
+`coeff_thetaHex_eq_divisor_sum`) is not written.
 
 ## Where S54 stands (27 Nov 2026, end of the day)
 
