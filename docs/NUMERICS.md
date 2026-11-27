@@ -1068,3 +1068,11 @@ cases, degrees 2 and 4: all given vectors lie in the kernel exactly; `dim ker = 
 (`3, 1, 4, 1, 6, 6, 9, 9, 10, 20, 16, 36`); integer `sel, d, C, X` with `C·B = d·1` and `d·1 − B·C = X·M`
 (`d = 1` except `n = 4` degree 4, `d = 2`; entries `≤ 2`). `--lean OUT` writes the certificates and theorems for
 `n ≤ 3`.
+
+## S51 stage 10(c): codimension 3 on `E⁶` and the integral index (27 Nov 2026, `scripts/numerics/codim3_index.py`)
+
+numpy; run with `~/Math/Fugue/04-verify/.venv/bin/python`; 20 seconds; asserting. Record: `docs/S51-PROGRESS.md`,
+stage 10(c). A: for every `2k ≤ n ≤ 6`, both cases, products of `k` divisors are Hodge (exact over `ℤ`) and their rank
+over `𝔽_p` (`p = 2³¹ − 1`, random projection) equals the kernel dimension over `𝔽_p`, which equals the Narayana /
+`C(n, k)²` count; `E⁶`: 175 and 400. B: exact Smith normal form (self-tested); NS basis saturated; index of products in
+`Hdg⁴(Eⁿ, ℤ)` is 1 for `n = 2, 3, 4`, both cases, with and without `D²/2`.
