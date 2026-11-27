@@ -5558,3 +5558,11 @@ norm gives an even valuation.
 2. **Two variables.** `F(τ, τ′)Δ(τ₀) = F(τ₀, τ′)Δ(τ)` (first variable), `F(τ₀, τ′) = F(τ′, τ₀)` (exchange),
    `F(τ′, τ₀)Δ(τ₁) = F(τ₁, τ₀)Δ(τ′)` (first variable again). Multiply out.
 3. **The constant.** Take `τ₀ = τ₁ = i` and divide by `Δ(i)² ≠ 0`.
+
+### S52, after the loop. Eta is a theta series for the character modulo 12 (`tau-track/TauTrack/S52/EtaTwelve.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input.
+1. **Exponent.** `2·pentagonal k = k(3k − 1)` (Mathlib), so `24·pentagonal k + 1 = 36k² − 12k + 1 = (6k − 1)²`.
+2. **Sign.** For even `k`, `6k − 1 ≡ 11 (mod 12)` and `χ₁₂(11) = χ₋₄(3)·χ₋₃(2) = (−1)(−1) = 1`; for odd `k`,
+   `6k − 1 ≡ 5` and `χ₁₂(5) = χ₋₄(1)·χ₋₃(2) = −1`. So `χ₁₂(6k − 1) = (−1)ᵏ`.
+3. **Coefficient.** Mathlib's pentagonal number theorem gives `(−1)ᵏ` at the exponent `pentagonal k`.

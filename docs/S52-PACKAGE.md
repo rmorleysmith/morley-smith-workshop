@@ -4,7 +4,7 @@
 `docs/S52-PROGRESS.md` (every step: objects and maps first, a worked example, the picture, the live implications
 ledger, the construction sheets, and the owner's messages verbatim); proof outlines: `docs/PROOF-OUTLINES.md`
 ("S52 …"); named inputs: `docs/S51-INPUTS.md`; terms: `docs/DICTIONARY.md` §13; the account of the batch before:
-`docs/S51-PACKAGE.md`. Lean: `tau-track/TauTrack/S52/` (45 files, about 11,300 lines, of which about 1,600 are
+`docs/S51-PACKAGE.md`. Lean: `tau-track/TauTrack/S52/` (46 files, about 11,400 lines, of which about 1,600 are
 generated certificate data), on Mathlib and the TauCeti library at pin `522d48f`.
 
 **Grades.** `[Lean]` proved in Lean with no `sorry` and the standard axioms (`propext`, `Classical.choice`,
@@ -156,6 +156,9 @@ With these, every theorem of steps 4 and 6 is restated with no definition of the
 - A Siegel cusp form of degree 2 restricted to the diagonal: each Fourier–Jacobi coefficient at `z = 0` is a cusp
   form of level one, so the restriction vanishes below weight 12 and is `c·Δ(τ)Δ(τ′)` at weight 12
   (`DiagonalVanishing.lean`, `DiagonalTwelve.lean`).
+- Eta as a theta series: the coefficient of `q^{k(3k−1)/2}` in `∏(1 − qⁿ)` is `χ₁₂(6k − 1)`, with
+  `24·k(3k−1)/2 + 1 = (6k − 1)²`, so `η(z) = Σ_k χ₁₂(6k − 1)q^{(6k−1)²/24}` (`EtaTwelve.lean`,
+  `coeff_pentagonalSeries_eq_chiTwelve`; added after the loop closed, from a side session's lead).
 - Cubes: residues modulo 9, `13 = (7/3)³ + (2/3)³`, 1728 and 1729 (`Cubes.lean`).
 
 ## 5. The named inputs
@@ -210,6 +213,10 @@ how we reached our conclusions and what concepts took us there."
 - **Direction.** He set it in a sentence (§ "What S52 is") and asked for a conclusion within reach before
   sharing: "let's push into the unknown now to see where our constructions can take us, but take care not to spend
   a long time running scripts here".
+- **Anchors.** Near the end he named what he works from: "the anchors here I'm working from are Ramanujan's Tau and
+  the Dedekind Eta Quotients, Hecke Eigenforms and Cusp forms", and asked which parts of the construction do the
+  bridging. He also asked that the eta products be shown to be Hecke eigenforms ("I feel as though it should be
+  shown to be a Hecke eigenform, right?"); a side session proved it the same day.
 - **Ideas in passing.** Seeing the count `256` in step 1 he wrote about squares, cubes, `1728 = 12³` and taxicab
   numbers: "we ran out of cubes in our 12 "tones" you know?". His arithmetic slip (`256 = 4⁴`, not `8³`) is in
   the record with his own comment on it. The remark became the cubes lead, then the descent on `y² + y = x³`,
@@ -245,13 +252,19 @@ on how we get on."
   newform.
 - **The Fricke lead**: odd order of vanishing for `cusp37a` with no input.
 - **CS-Integral** by a rectangular certificate.
+- **The owner's anchors** (27 Nov 2026: "It may be that the Eta Quotient and Ramanujan Tau are the 80/20 in terms
+  of linking together the important concepts"). Two leads from a side session's reading of them: the eta pair at
+  23 as a half-difference of two binary theta series, `η(z)η(23z) = (θ_{[1,1,6]} − θ_{[2,1,3]})/2`, which the line
+  theorem `finrank_cuspForm_etaPair` reduces to one coefficient; and the CM levels 27 and 32, where the eta
+  quotient, a theta series of `ℤ[ρ]` or `ℤ[i]` with a Hecke character, the `L`-function and the curve could be one
+  object with no modularity input (`docs/S52-PROGRESS.md`, Leads, "Three motifs from the anchors").
 - **A Hodge structure on `⋀ᵏ` of a weight-one structure** in TauCeti's framework, which would let §3's theorems
   be statements about `HodgeStructureOn`.
 
 ## 9. Verification
 
 - Build: in `tau-track`, `lake build` (run here as
-  `systemd-run --user --scope -q -p MemoryMax=24G -p MemorySwapMax=0 lake build`); 24787 jobs, no errors.
+  `systemd-run --user --scope -q -p MemoryMax=24G -p MemorySwapMax=0 lake build`); 24789 jobs, no errors.
 - No `sorry`, no added axiom, and no native evaluation in `TauTrack/S52/` (checked by a text search); `#print
   axioms` on each headline theorem shows the standard three.
 - Finite checks are done by the kernel (`decide`, `decide +kernel`): the congruence tables, the lattice-point

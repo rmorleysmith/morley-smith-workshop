@@ -107,6 +107,29 @@ valuable to show how we reached our conclusions and what concepts took us there.
   Acted on at once: the nine local commits were pushed (`origin/main` `2219b8e → e49d405`), and each commit is
   pushed from here on. The side message had not arrived when this entry was written.
 
+- **27 Nov 2026, in a side session** (after the eta products were shown to be cusp forms; relayed to the loop
+  after it had closed): "I feel as though it should be shown to be a Hecke eigenform, right? The Eta quotient gives
+  us ways to compose Hecke eigenforms perhaps?" And then: "Once you're done, notify the main session what you did,
+  in case it's helpful for tying up loose ends or bringing together a more solid argument/evidence".
+  The side session checked the ideas log: the monoid of eta-quotient exponent vectors and the levels
+  `η(z)^{24/(N+1)}η(Nz)^{24/(N+1)}` with `(N + 1) ∣ 24` were given before; the request for the eigenform proof is
+  new. The proof is `EtaPairEigen.lean` (queue row 9).
+- **27 Nov 2026, in a second side session** (the reminder he had announced to the loop; it arrived after the loop
+  closed): "Throughout this I'm baring in mind that there may be shorter routes through our work, which may or may
+  not be visible yet since there's a lot of others work to tie in here. It's worth noting that the anchors here I'm
+  working from are Ramanujan's Tau and the Dedekind Eta Quotients, Hecke Eigenforms and Cusp forms. It may be that
+  the Eta Quotient and Ramanujan Tau are the 80/20 in terms of linking together the important concepts.
+
+  What would you say are the key parts of our construction in terms of bridging and connection". And after the
+  answer: "If you think any of the motifs discussed here aren't being used to their full capacity then feel free to
+  message the main loop."
+  The side session checked the ideas log: eta quotients as a corpus object were given before; the framing of `τ`,
+  eta quotients, eigenforms and cusp forms as the anchors, "the 80/20", has no earlier entry. Its answer, in one
+  line: the spine is `Δ = η²⁴` with six bridges (`Δ = (E₄³ − E₆²)/1728`; `Δ ≡ η^aη_p^a (mod p)`; Hecke operators on
+  paths giving `L(f, 1)/Ω`; eigenform = curve, owned only at 11; restriction to the diagonal; theta series where
+  eta stops). The three motifs it found under-used are under Leads ("Three motifs from the anchors"); the second
+  is proved (`EtaTwelve.lean`).
+
 ## The steps
 
 | Step | What | Status | Where |
@@ -3165,6 +3188,34 @@ Of these, (A) is the nearest to a step of this loop; it is not in the queue, and
   the descent can only bound the rank. The first `n` to try are those with `n ≡ ±4 (mod 9)` small and no
   representation known. `[hand]`; nothing done.
 
+- **Three motifs from the anchors** (a side session's reading of the owner's question of 27 Nov 2026 on `τ`, eta
+  quotients, eigenforms and cusp forms; received after the loop closed).
+  - **(A) The eta pair at 23 as a half-difference of theta series.** `η(z)η(23z) = (θ_{[1,1,6]} − θ_{[2,1,3]})/2`
+    for the binary forms `x² + xy + 6y²`, `2x² + xy + 3y²` of discriminant `−23` (S51 `[script]`; checked to `q⁴⁰`
+    by the side session, calibration). It is the shape of `cusp37a = (θ_C − θ_D)/2` in rank 2. With
+    `finrank_cuspForm_etaPair` (weight 1 on `Γ₁(23)` is a line) the Lean proof needs the two binary lattices as
+    even lattices of level 23 with their weight-1 theta series (non-trivial nebentypus), their difference a cusp
+    form, and one coefficient. It would join the eta and theta bridges, read `τ(n) mod 23` from two quadratic
+    forms, and be the first object of Artin type in the tree (the cubic field of discriminant `−23`, `[memory]`).
+    Not done.
+  - **(B) Eta is a theta series for the character modulo 12. Done** (`EtaTwelve.lean`, 27 Nov 2026): the
+    coefficient of `q^{k(3k−1)/2}` in `∏(1 − qⁿ)` is `χ₁₂(6k − 1)`, and `24·k(3k−1)/2 + 1 = (6k − 1)²`
+    (`coeff_pentagonalSeries_eq_chiTwelve`, `twentyFour_mul_pentagonal_add_one`). So
+    `η(z) = Σ_k χ₁₂(6k − 1)·q^{(6k−1)²/24}`. The owner's "twelve tones" (27 Nov 2026) are the residues modulo 12.
+    Not written: the same statement as a sum over `n > 0` with `n² = 24m + 1`.
+  - **(C) The CM levels, where "eigenform = curve" might be proved and not assumed.** `η(4z)²η(8z)²` (conductor
+    32, `j = 1728`, the curve `E_i`) and `η(3z)²η(9z)²` (conductor 27, `j = 0`, the curve of queue row 6b)
+    `[memory]`. For these the form is a theta series of `ℤ[i]` or `ℤ[ρ]` with a Hecke character; S42 has the
+    template at `i` (`GaussTheta.lean`, `GaussPsiL.lean`, `GaussL.lean`). At 27a3, where rank 0 and `#E(ℚ) = 3` are
+    Lean theorems, the `L`-function with its functional equation could come from the lattice `ℤ[ρ]` with no
+    modularity input, and `a_p` from a Jacobi-sum count `[hand]`. To read first: `S41/FermatChars.lean`,
+    `S42/GaussPsi.lean`. Not done; listed in the package under "proposed next".
+  - From the eigenform session, also not done: the weight-2 eta shapes at composite level (14, 15, 20, 24, 36) by
+    the same division argument on a character space; the eigenvalue of `T_n` for composite `n`; the six forms as
+    `Newform`s. At `(11, 2)`: `S₂(Γ₁(11))` is a line in Lean, so a modularity input for 11a1 could be stated more
+    weakly (any non-zero cusp form with the curve's coefficients is this one). Not checked against
+    `BSDInputs11Three`.
+
 ## Queue
 
 | Order | Result | Step | Status |
@@ -3203,3 +3254,4 @@ Of these, (A) is the nearest to a step of this loop; it is not in the queue, and
 | 10(a) | Sweep, first part: `θ_A + θ_B = θ_C + θ_D` by the Sturm bound; the Bianchi relation among the three pairings; S51's `n = 2, 3` through the bridge; the ten generators of `sp₄` independent; (products of divisor classes killed: closed in row 8(c)) | 3, 4, 6 | done (`ThetaRelation37.lean`, `Bianchi.lean`, `HodgeSmall.lean`, `spE_linearIndependent`) |
 | 10(b) | Sweep, second part: the closed constant of `siegelFunction_prod_grid` (7(c)); `F(diag) = c·Δ(τ)Δ(τ′)` at weight 12 (7(e)); a `d = 1` certificate on `E⁴` (4) | 4, 7 | done as far as stated: the constant is closed (`siegelFunction_prod_grid'`); at weight 12, `F(diag(τ, τ′)) = c·Δ(τ)Δ(τ′)` (`exists_apply_diag_eq`); the `d = 1` certificate open with the sheet CS-Integral (integrally true by `[script]`) |
 | 11 | Step 8: the package | 8 | done (27 Nov 2026): `docs/S52-PACKAGE.md`, `docs/DICTIONARY.md` §13, ROADMAP row S52 |
+| 12 | After the loop closed (27 Nov 2026): the owner's words from two side sessions recorded; three motifs under Leads; motif (B), eta as a theta series for `χ₁₂` | 7(d) | done (`EtaTwelve.lean`); (A) and (C) are leads |
