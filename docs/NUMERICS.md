@@ -1202,3 +1202,13 @@ identities; the dimensions 10, 16, 20, 36. *Calibration*: the derivations preser
 classes count `6 + 12 + 2 = 20` without CM and `6 + 24 + 6 = 36` for `E_i` by multidegree. Record:
 `docs/S52-PROGRESS.md`, step 4.
 
+## S52 step 6: certificates for the Lefschetz step at the seed (27 Nov 2026, `scripts/numerics/lefschetz_seed_certs.py`)
+
+`cd scripts/numerics && python3 lefschetz_seed_certs.py --lean ../../tau-track/TauTrack/S52/LefschetzSeedData.lean`,
+standard library (it imports `codim2_sparse_certs.py`), 0.3 seconds, asserting. A certificate search: the ten
+generators of `sp₄` (asserted: `XᵀJ + JX = 0`, rank 10), their action `(−Xᵀ, X)` on `M* ⊕ M` as tables, the three
+classes `A`, `B`, `π`, and sparse certificates that the common kernel of the ten derivations is spanned by them in
+degree 2 (dimension 3) and by their six products in degree 4 (dimension 6). Lean checks every identity
+(`TauTrack/S52/LefschetzSeed.lean`). *Calibration*: the invariants in degrees `0, 2, 4, 6, 8` have dimensions
+`1, 3, 6, 3, 1`. Record: `docs/S52-PROGRESS.md`, step 6.
+

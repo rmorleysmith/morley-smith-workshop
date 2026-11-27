@@ -5314,3 +5314,18 @@ for 5.
 6. **The seeds.** For `Z` symmetric, `Zᴴ = Z̄`, so `weilP Z = seedP Z`, and `−i(Z − Z̄) = 2·Im Z` is positive.
 7. **Transport.** S51's `weil_algebraic_of_seed` with the family and 1–6.
 
+### S52 step 6. The Lefschetz step at the seed, `k = 2` (`tau-track/TauTrack/S52/LefschetzSeed.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input. Certificates from `scripts/numerics/lefschetz_seed_certs.py`.
+1. **Generators.** Ten integer matrices `X` with `XᵀJ + JX = 0`; each sends a basis vector of `M` to a multiple
+   of one basis vector, and so does `−Xᵀ` on `M*`; the tables `(π, c)` record this (checked entry by entry).
+2. **Invariants.** `spInv` is the common kernel of the ten derivations of `Λ^k ℚ⁸` induced by the tables.
+3. **Squeeze for a family.** Stack the ten matrices into one indexed by pairs (generator, row); S51's squeeze
+   applies, with `X·M = Σ_t X_t·M_t` and the kernel of the stack equal to the common kernel.
+4. **Sparse certificates.** As in step 4: each derivation matrix equals `toMatR` of its rows (on the literal
+   masks), products are taken on lists, and every identity is an equality of row entries checked by the kernel.
+5. **Degree 2.** `B` has the columns `A`, `B`, `π`; the kernel has dimension 3.
+6. **Degree 4.** The six products are evaluated on the supports of `A`, `B`, `π` (2, 2 and 4 coordinates); the
+   kernel has dimension 6.
+7. **The Weil combinations.** Members of a span.
+

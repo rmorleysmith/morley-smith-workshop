@@ -71,7 +71,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 | 3 | CS-L37: the level-37 newform (planned from eta quotients at level `37m`; done instead from theta series of quaternion lattices at level 37) | **done as far as we reach** (27 Nov 2026): 3(a) four lattices of level 37 and their theta series; 3(b) the shells counted in Lean, coefficients to `q¹²`; 3(c) `cusp37a` is a cusp form; 3(d) `T₂ cusp37a = −2·cusp37a`; 3(e) **`∫₀^{i∞} cusp37a = 0` and `L(cusp37a, 1) = 0` with no named input**. Open, on the sheet: a `Newform` structure and the identification with the curve (`Modularity37` stays an input) | `S52/Theta37.lean`, `Shells37.lean`, `Cusp37.lean`, `Hecke37.lean`; `genus37.py`; sheet CS-L37 |
 | 4 | Codimension 2 on `E⁴` in Lean | **done** (27 Nov 2026): `hodgeNoCM_four_four` (dimension 20) and `hodgeCM_four_four` (dimension 36): the Hodge classes of degree 4 are spanned by products of divisor classes; degree 2 as well (10, 16). S51's definitions, sparse certificates | `S52/CodimTwoFour.lean`, `CodimTwoFourData.lean`; `codim2_sparse_certs.py` |
 | 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | **done** (27 Nov 2026): `weilFamily k`, the members `[[−Wᴴ, −W], [1, 1]]` with `−i(W − Wᴴ) > 0`: connected, invertible, containing every seed, and polarised by the one form `−i√d·Ω` with entries in `ℚ(√−d)`; `weil_algebraic_on_weilFamily` fires S48's transport theorem on it | `S52/SeedFamily.lean` |
-| 6 | Stage 13's Lefschetz step in Lean | not started | — |
+| 6 | Stage 13's Lefschetz step in Lean | **done for fourfolds** (27 Nov 2026): at `k = 2` the invariants of `sp₄` on `Λ(M* ⊕ M)` are spanned by `A`, `B`, `π` in degree 2 (dimension 3) and by their six products in degree 4 (dimension 6), where the Weil classes live. General `k` is open, with the sheet CS-Lef | `S52/LefschetzSeed.lean`, `LefschetzSeedData.lean`; `lefschetz_seed_certs.py`; sheet CS-Lef |
 | 7 | Euler-system pieces (cyclotomic norm relation; `(σ − 1)D = m − N`; Siegel distribution relation; `Δ ≡ η^aη_p^a (mod p)`; block-diagonal restriction) | not started | — |
 | 8 | The shareable package | after the others are blocked or done | — |
 
@@ -1327,6 +1327,131 @@ but no block-diagonal `PosDef` lemma; `posDef_fromBlocks_diag` is proved here.
 | Step 5: `WeilHalfSpace k` | it is the unbounded realisation of the hermitian symmetric domain of `U(k, k)`, on which `U(k, k)` acts by `W ↦ (AW + B)(CW + D)⁻¹`; the Siegel space is the fixed locus of `W ↦ Wᵀ` | recorded `[memory]`; the action is not in Lean | — |
 | Step 5: `isPolarisedBy_of_eigen` | any explicit family given by eigenvectors can be checked the same way (for instance the Prym or Schoen families of S43) | recorded; not attempted | — |
 
+## Step 6: the Lefschetz step at the seed, for fourfolds (27 Nov 2026)
+
+`tau-track/TauTrack/S52/LefschetzSeed.lean` with the generated `LefschetzSeedData.lean`: `[Lean]`, standard axioms,
+no `sorry`; `lake build` passes (24679 jobs; the file builds in 33 seconds). No named input. Certificates:
+`scripts/numerics/lefschetz_seed_certs.py` (0.3 seconds, asserting). Outline: `docs/PROOF-OUTLINES.md`, "S52 step
+6". General `k`: the sheet CS-Lef below.
+
+**Where we came from, where we are going.** S51 stage 13 identified the seed `X × X̂` inside S47's family and
+proved that the symplectic group `Sp(M)` fixes its Weil classes (`lefAct_kLinear_det_one`). The next sentence of
+that stage was quoted, not proved: "by Milne's theorem the invariants of this group are the classes spanned by
+products of divisor classes". That sentence is what makes the seed hypothesis `hseed` of step 5 true. Here it is
+proved for `k = 2`, the fourfold `X × X̂` with `X` an abelian surface, in degrees 2 and 4, where the Weil classes
+live. The tool is step 4's: a sparse certificate checked by the kernel. For general `k` the statement is the first
+fundamental theorem of invariant theory for `Sp`; the sheet says what that needs. Next: step 7.
+
+**Objects and morphisms.**
+- `M = ℚ⁴` with its alternating form, basis `p₁, p₂, q₁, q₂`; `V = M* ⊕ M = H₁(X × X̂, ℚ)`, eight coordinates.
+- `Sp(M)` acts on `V` by `(g⁻ᵀ, g)`. Its Lie algebra `sp₄` (old: "infinitesimal symplectic transformations") is
+  the matrices `X = [[A, B], [C, −Aᵀ]]` with `B`, `C` symmetric; it has dimension 10 and acts on `V` by
+  `(−Xᵀ, X)`. The group is connected, so its invariants are the classes killed by the Lie algebra.
+- `Λ^k ℚ⁸` in S51's coordinates (bitmasks), with the derivation induced by each generator (`derMat`).
+  `spInv k N`: the common kernel of the ten derivations.
+- **The three invariant classes of degree 2** (`lefDiv`): `A = p₁*∧q₁* + p₂*∧q₂*` in `Λ²M*`, `B = p₁∧q₁ + p₂∧q₂`
+  in `Λ²M`, and `π = Σ_j e_j*∧e_j`, the pairing of `M*` with `M`. On `X × X̂` they are the classes of the
+  polarisation of `X̂`, the polarisation of `X` and the Poincaré bundle `[hand]` (S48).
+
+**Result** `[Lean]`.
+- `spE_mem`: each of the ten generators satisfies `XᵀJ + JX = 0`. `tables_spec`: the tables used for the
+  derivations are the action `(−Xᵀ, X)`.
+- `iInf_ker_eq_span_sel`: S51's squeeze for a family of matrices (`M_t·B = 0`, `C·B = d`, `d − B·C = Σ X_t·M_t`).
+- `spInv_two`: **the invariants of degree 2 are spanned by `A`, `B`, `π`**; dimension 3.
+- `spInv_four`: **the invariants of degree 4 are spanned by the six products `A², AB, Aπ, B², Bπ, π²`**;
+  dimension 6.
+- `weilRe_model_mem`, `weilIm_model_mem`: `(B − dA)² − dπ²` and `(B − dA)·π` are invariants.
+
+**Worked example: the count `1, 3, 6, 3, 1`** `[script]` (calibration). The invariants of `sp₄` in degrees
+`0, 2, 4, 6, 8` have dimensions `1, 3, 6, 3, 1`, fourteen in all. In degree 2 the three are `A`, `B`, `π`, one in
+each of `Λ²M*`, `Λ²M`, `M* ⊗ M`. In degree 4 the six monomials of degree 2 in three letters are independent: no
+relation yet. In degree 6 there are ten cubic monomials for a space of dimension 3, so seven relations appear;
+the first is `A³ = 0`, because `A` lives on the four-dimensional `M*`. For `k = 1` the same count is `1, 3, 1`
+(S51's `hodgeNoCM_two_two`, `_two_four`), five in all, and there already `A² = 0`. The Weil classes for
+`K = ℚ(√−d)` are the real and imaginary parts of `(B − dA + √−d·π)²` (S48 6(a)):
+`(B − dA)² − dπ² = d²A² − 2dAB + B² − dπ²` and `2√d·(B − dA)π`: two points of the six-dimensional space.
+
+**The picture.** `V` is a phase space twice over: `M` and its dual. The group moves `M` and moves `M*` by the
+inverse transpose, so the only things it cannot disturb are the three pairings one can write without choosing
+anything: the form on `M`, the form on `M*`, and the evaluation of `M*` on `M`. The theorem says that in degree 4
+every invariant is built from these three by multiplication: there is no invariant 4-form that is not a product
+of invariant 2-forms. At the seed, an invariant of the group is a Hodge class that must be there for every `Z`,
+and the three pairings are divisors: so the Weil classes at the seed are algebraic for the plainest reason.
+Off the seed the group shrinks to a unitary group, `π` alone survives in degree 2, and the two Weil classes are
+no longer products (S47 5(a)).
+
+**Analogy** (analogy only; A19). The invariants of the rotation group in tensors are built from the dot product
+and the determinant, and nothing else: that is the first fundamental theorem for rotations. Here the group is
+symplectic, the "dot product" is the alternating form, and the theorem is checked in the one case the fourfold
+needs.
+
+**What is not proved.** General `k` (sheet CS-Lef). Degrees 6 and 8 for `k = 2` (the counts are by script).
+That the model is Mathlib's exterior algebra and that `weilRe_model_mem`'s combination is S48's `weilClassRe`
+(`[script]`, S48 6(a); the two files declaring `weilRe` cannot be imported together). That `A`, `B`, `π` are
+divisor classes (`[hand]`). That the ten matrices span `sp₄` is checked by the script (rank 10), not in Lean; it
+is not needed for the inclusion "invariants ⊆ span", which uses that they lie in `sp₄`. So `hseed` is not yet a
+Lean theorem: `Alg` is abstract.
+
+**Search record.** S51: `SeedCoordinates.lean` (`lefAct_kLinear_det_one`), `CodimTwo.lean`
+(`eq_span_sel_of_cert`). S52 step 4: `toMatR_mul`, `wedge_support`, `derMat_eq_toMatR`. Mathlib has
+`Matrix.symplecticGroup` and `SymplecticGroup.det_eq_one` but no symplectic Lie algebra acting on exterior
+powers and no invariant theory (no first fundamental theorem for any classical group); TauCeti has none.
+
+**Ladder line.**
+- **Rung.** The Weil rung at its seed: for fourfolds, "invariant ⇒ product of divisors" is in Lean in the degree
+  of the Weil classes.
+- **Twin.** Step 4 was the same statement for the Hodge group of `E⁴` (`SL₂` or `U(1)`); here the group is
+  `Sp₄`. Both are instances of "the invariants of the Lefschetz group are generated by divisors" (Milne).
+- **The eta quotient.** Not used.
+- **Landscape.** The fourteen invariants are one irreducible module for a second `sp₄` acting on degrees
+  (`[memory]`, skew Howe duality): the Lefschetz algebra of the seed.
+
+**Ledger rows** (S52, step 6).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| Step 6: `spInv_four` at `k = 2` | with `Alg P` := "combinations of products of divisor classes" and the bridge to S48's classes, `hseed` of `weil_algebraic_on_weilFamily` would be a theorem for fourfolds | open: the bridge (CS5) and the reconciliation of the two `weilRe` | CS-Lef; CS5 |
+| Step 6: general `k` | the first fundamental theorem for `Sp(M)` acting on `Λ(M* ⊕ M)` | open, construction sheet | CS-Lef |
+| Step 6: `k = 3` (sixfolds; `Λ⁶ℚ¹²`, 924 coordinates, 21 generators) | the same certificate method; needs triple products (`wedge` twice) | not attempted | CS-Lef |
+| Step 6: degrees 6 and 8 at `k = 2` have dimensions 3 and 1 `[script]` | the relations among cubic monomials (`A³ = 0` and six more), and Poincaré duality `Λ^k ≅ Λ^{8−k}` on invariants | recorded; not in Lean | — |
+| Step 6: the fourteen invariants | one irreducible module of the dual `sp₄` (the Lefschetz algebra of the seed, generated by `A`, `B`, `π` and their adjoints) `[memory]` | recorded; a lead for S49's spinor road | — |
+| Step 6: the side-session lead on the Bianchi identity | here the six products are independent: no Bianchi-type relation in degree 4 at the seed, unlike step 4's top block | recorded | Leads |
+
+### CS-Lef: the Lefschetz step at the seed for every `k` (sheet written after step 6, 27 Nov 2026)
+
+**Target.** For every `k`: the invariants of `Sp(M)`, `M = ℚ^{2k}`, in `Λ^•(M* ⊕ M)` are the subalgebra generated
+by `A`, `B`, `π`. With step 5 it would make the seed hypothesis a theorem for every `k`, in the model.
+
+**Objects in our coordinates.** `V = M* ⊕ M`, `4k` coordinates; the `k(2k + 1)` generators
+`[[A, B], [C, −Aᵀ]]` of `sp_{2k}` acting by `(−Xᵀ, X)`; `A`, `B`, `π` as in step 6.
+
+**What was done.** `k = 1` is S51's `hodgeNoCM_two_two` and `_two_four` (the group is `SL₂`; dimensions
+`1, 3, 1`). `k = 2`, degrees 2 and 4, is step 6 (dimensions 3 and 6), by a sparse certificate.
+
+**What fails for general `k`, and why.** A certificate is a finite object for one `k`. The size is not the
+obstacle for small `k`: at `k = 3` the space is `Λ⁶ℚ¹²` with 924 coordinates and 21 generators, within reach of
+step 4's lemmas. The obstacle is the quantifier over `k`: no finite check gives it.
+
+**What works nearby.**
+- The invariant theory statement, `[memory]`: the first fundamental theorem for `Sp(M)` says the invariants of
+  any tensor power of `M` are spanned by complete contractions with the form; on `Λ(M ⊗ ℚ²)` this gives
+  generation in degree 2.
+- Skew Howe duality, `[memory]`: `Λ(M ⊗ ℚ²)` is multiplicity-free under `Sp(M) × sp₄`, and the `Sp(M)`-invariants
+  form one irreducible `sp₄`-module, generated from the vacuum by the three raising operators `A`, `B`, `π`. This
+  is the cleanest route: the raising operators are multiplication by the divisor classes.
+- An induction on `k` is plausible: `M = M' ⊕ H` with `H` a hyperbolic plane, and the invariants of
+  `Sp(M') × SL₂ ⊂ Sp(M)` are known from the smaller cases; the extra root vectors cut them down.
+
+**What is missing.** In Mathlib and TauCeti: the action of a Lie algebra on an exterior algebra as derivations
+(we have it only in S51's bitmask model), highest-weight theory for `sp₄` beyond what Mathlib's `sl₂` triples
+give, and any fundamental theorem of invariant theory. In our own files: the bridge from the bitmask model to
+`ExteriorAlgebra` (CS5).
+
+**What to read.** H. Weyl, *The Classical Groups*, ch. VI; R. Howe, *Remarks on classical invariant theory*
+(1989), §§2–4; Goodman and Wallach, *Symmetry, Representations, and Invariants*, ch. 5; J. S. Milne, *Lefschetz
+classes on abelian varieties* (1999); F. Hazama and V. K. Murty on abelian varieties whose Hodge ring is
+generated by divisors.
+
 ### CS-L37: the form of level 37 in Lean (sheet written after step 3(a), 27 Nov 2026)
 
 **Target.** A cusp form `f` of weight 2 on `Γ₀(37)` in Lean with `a₁ = 1` and `T₂ f = −2f`, built from our
@@ -1457,5 +1582,6 @@ which newforms theta series reach.
 | 5h | Step 3(d), 3(e): `T₂ form37a = −2 form37a` by the Sturm bound; then `∫₀^{i∞} form37a = 0` from step 2(c), no input | 3(d), 3(e) | done (`heckeT_two_cusp37a`, `L_cusp37a_one`); the `Newform` and the identification with 37a1 are open on the sheet CS-L37 |
 | 5i | Step 4: codimension 2 on `E⁴` in Lean | 4 | done |
 | 5j | Step 5: a connected family of Weil type through the seeds, polarised by one `K`-rational form | 5 | done |
-| 5k | Steps 6–7 of the table above | 6–7 | next: step 6 |
+| 5k | Step 6: the Lefschetz step at the seed | 6 | done for `k = 2` (degrees 2 and 4); general `k` open with the sheet CS-Lef |
+| 5l | Step 7 of the table above: (a) cyclotomic norm relation; (b) `(σ − 1)D = m − N`; (c) Siegel distribution relation; (d) `Δ ≡ η^aη_p^a (mod p)`; (e) block-diagonal restriction | 7 | next: 7(a) |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |
