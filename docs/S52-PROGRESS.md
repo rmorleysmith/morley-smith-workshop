@@ -2470,6 +2470,99 @@ vectors with the sign as a count of inversions was found.
 | `eq_span_wedge_of_model` at step 6 | `spInv 4 70` is spanned by products of the three invariants of degree 2 | open: row 8(d), after the ten generators are tied to `lieMap` | CS-Bridge |
 | "generated in degree 2" for degree 6 and 8 on `E⁴` | by Poincaré duality `[hand]`, or two more certificates | not attempted: not part of step 4 | — |
 
+## Queue row 8(d), first part: "killed by `J`" is "rational of type `(p, p)`" in TauCeti's sense (27 Nov 2026)
+
+`tau-track/TauTrack/S52/HodgeType.lean`: `[Lean]`, standard axioms, no `sorry`; `lake build` passes (24777 jobs).
+No named input, no script. Outline: `docs/PROOF-OUTLINES.md`, "S52 queue row 8(d)(i)".
+
+**Where we came from, where we are going.** Rows 8(a)–(c) moved step 4 from the bitmask model to the library's
+exterior powers: the classes of `E_i⁴` are "the classes of `⋀ᵏ ℚ⁸` killed by the derivation of `J`". The owner's
+request has a second half: "…and their definitions for Hodge Structures" (27 Nov 2026). TauCeti's definition of
+the type of a class is `exteriorPower.typeSubmodule`, over `ℝ` and `ℂ`. This entry proves that a rational class
+is killed by `J` exactly when its complexification has type `(p, p)` there, and restates step 4 for `E_i⁴` as a
+statement about rational classes of type `(1, 1)` and `(2, 2)`. This is as far as TauCeti's definitions go (it
+has no Hodge structure on an exterior power). What is left of row 8 is step 6's ten generators (8(d), second
+part).
+
+**Objects and morphisms.**
+- `M`, a rational vector space (here `ℚ^{2n} = H¹(Eⁿ, ℚ)`), and `J : M → M`.
+- **Extension of scalars** (base change): `ℝ ⊗[ℚ] M`, a real vector space, with `J ⊗ ℝ`; and
+  `ℂ ⊗[ℝ] ⋀[ℝ]^k (ℝ ⊗[ℚ] M)`, the complexified real exterior power.
+- TauCeti's comparison `equivBaseChange : ⋀[A]^n (A ⊗[R] M) ≃ A ⊗[R] ⋀[R]^n M`: "the exterior power of the
+  extension is the extension of the exterior power".
+- `complexClass k x = 1 ⊗ x_ℝ`: the image of a rational `k`-vector `x`.
+- **Type `(p, q)`** (TauCeti's `typeSubmodule k J p q`, `p + q = k`): the complexified `k`-vectors on which the
+  derivation of `J` acts as multiplication by `(p − q)i`. A wedge of `p` vectors with `Jv = iv` and `q` vectors
+  with `Jv = −iv` is of this type.
+- `rationalHodge J p`: the rational classes `x` of degree `2p` with `complexClass x` of type `(p, p)`.
+
+**Result** `[Lean]`.
+- `equivBaseChange_symm_lieMap`: **`lieMap` commutes with extension of scalars**, for any commutative rings
+  `R → A`.
+- `complexClass_mem_typeSubmodule_iff`: **`complexClass (2p) x ∈ typeSubmodule (2p) (J ⊗ ℝ) p p` ⟺
+  `lieMap (2p) J x = 0`.**
+- `rationalHodge_eq_ker`: `rationalHodge J p = ker (lieMap (2p) J)`.
+- `complexJ_mul_self`: `J² = −1` for the operator of `E_iⁿ` (it is a complex structure, for every `n`).
+- `finrank_rationalHodge_Ei_four_one`, `finrank_rationalHodge_Ei_four_two`: **on `E_i⁴`, the rational classes of
+  type `(1, 1)` have dimension 16 and those of type `(2, 2)` dimension 36.**
+- `rationalHodge_Ei_four_two_eq_span`: **those of type `(2, 2)` are spanned by the products of two rational
+  classes of type `(1, 1)`.**
+
+**Worked example.** `E_i`, one curve: `M = ℚ²`, `Jx = y`, `Jy = −x`. Over `ℂ`: `ω = x − iy` has
+`Jω = y + ix = i(x − iy) = iω`, type `(1, 0)`; `ω̄ = x + iy` has `Jω̄ = −iω̄`, type `(0, 1)`. In degree 2:
+`ω ∧ ω̄ = (x − iy) ∧ (x + iy) = 2i·x ∧ y`. The derivation gives `Jω ∧ ω̄ + ω ∧ Jω̄ = (i − i)ω ∧ ω̄ = 0`:
+type `(1, 1)`, eigenvalue `(1 − 1)i = 0`. And directly on the rational class:
+`J(x ∧ y) = y ∧ y + x ∧ (−x) = 0`. So `x ∧ y`, the class of a point of `E_i`, is rational of type `(1, 1)`.
+On `E_i²`, `x₀ ∧ x₁` is rational and not of type `(1, 1)`: `J(x₀ ∧ x₁) = y₀ ∧ x₁ + x₀ ∧ y₁ ≠ 0`; but
+`x₀ ∧ x₁ + y₀ ∧ y₁` is, since `J(y₀ ∧ y₁) = −x₀ ∧ y₁ − y₀ ∧ x₁`. That class is the graph of multiplication by
+`i`, one of the owner's four curves (S43).
+
+**The picture.** `J` turns each plane `(x_j, y_j)` by a quarter turn. Its derivation on `k`-vectors is the
+velocity of that rotation: how a `k`-vector starts to move when every plane begins to turn at once. Over `ℂ`
+the motion splits into pure rotations, and a vector of type `(p, q)` rotates at speed `p − q`. Type `(p, p)` is
+speed zero: the vectors that do not move. A rational vector is real, so it can only be still or not; "of type
+`(p, p)`" and "killed by the derivation" are the same condition, and the theorem says the passage
+`ℚ → ℝ → ℂ` loses nothing.
+
+**Analogy** (analogy only). A rigid body spinning about an axis: the points that stay still are those on the
+axis, and one finds them by asking where the velocity field vanishes.
+
+**What is not proved.** That the rational classes of type `(p, p)` on `ℚ^{2n}` with this `J` are the Hodge
+classes of the variety `E_iⁿ`: that needs `H^k(E_iⁿ, ℚ) = ⋀ᵏ H¹` with its Hodge structure, which TauCeti does not
+have as a `HodgeStructureOn` (it has `torusExteriorPowerEquiv` for homology of a torus, and Hodge structures of
+weight one). The case without CM: `hodgeNoCM` is the space of `sl₂`-invariants (row 8(b)); that these are the
+classes of type `(p, p)` for the complex structure of a curve without CM is the statement that its Hodge group
+is `SL₂`, `[source, S]` in S51, not in Lean. Types `(p, q)` with `p ≠ q` for complex classes.
+
+**Due diligence.** No named input. `complexJ_mul_self` is there so that `typeSubmodule` is applied to a
+complex structure and not to an arbitrary endomorphism. The three theorems on `E_i⁴` mention TauCeti's
+`typeSubmodule` (through `rationalHodge`, whose membership is that by definition: `mem_rationalHodge` is `Iff.rfl`),
+TauCeti's `wedge`, and Mathlib's exterior powers.
+
+**Search record.** TauCeti: `ExteriorPower/AlmostComplexType.lean` (`typeSubmodule`, `mem_typeSubmodule`),
+`ExteriorPower/BaseChange.lean` (`equivBaseChange`, `equivBaseChange_symm_tmul_ιMulti`, `equivBaseChange_map`
+for `exteriorPower.map`; nothing for `lieMap`), `Geometry/Hodge/` (no exterior powers). Mathlib:
+`Module.FaithfullyFlat.one_tmul_eq_zero_iff` (`1 ⊗ m = 0 ⟺ m = 0`), `exteriorPower.ιMulti_span`.
+
+**Ladder line.**
+- **Rung.** The cycle ladder at `E_i⁴`, in TauCeti's vocabulary of types.
+- **Twin.** S48 13(b): "fixed by the circle = type `(k, k)`" on TauCeti's Hodge structures of weight one; this is
+  the same sentence one level up, on exterior powers, in infinitesimal form.
+- **The eta quotient.** None.
+- **Landscape.** The Hodge conjecture for `E_i⁴` in codimension 2 is classical (products of divisors); the Lean
+  statement here is the linear-algebra half: the classes of type `(2, 2)` are products of classes of type
+  `(1, 1)`. That classes of type `(1, 1)` are divisors is Lefschetz's theorem, not in Lean.
+
+**Ledger rows** (S52, queue row 8(d), first part).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| `equivBaseChange_symm_lieMap` | a general lemma that TauCeti lacks (it has the `exteriorPower.map` version) | done; a candidate to offer upstream, the owner's decision | — |
+| `rationalHodge_eq_ker` | S47's `hodgeSubalgebra` and S48 13(b) can be compared with `typeSubmodule` the same way | not done: those files work over `ℝ` with their own coordinates; recorded for a later batch | — |
+| The limit of TauCeti's definitions | a `HodgeStructureOn` for `⋀ᵏ` of a weight-one structure, with `typeSubmodule` as its pieces | open: it is S51's sheet CS5 item (1) in its remaining form; not attempted in S52 | S51 CS5 |
+| Without CM | `hodgeNoCM` as "type `(p, p)` for a generic `J_τ`" | open: needs the Hodge group; stated as a limit in the package | — |
+| Step 6 | `spInv` as the common kernel of ten `lieMap`s, and its spanning theorem | open, next: row 8(d), second part | CS-Bridge |
+
 ### CS-Bridge: from the bitmask model to TauCeti's exterior powers and Hodge types (sheet for queue row 8, 27 Nov 2026)
 
 **Target.** Each theorem of `S51/CodimTwo.lean`, `S52/CodimTwoFour.lean` and `S52/LefschetzSeed.lean` restated
@@ -2481,7 +2574,7 @@ about `⋀[ℚ]^k (Fin d → ℚ)`, `exteriorPower.lieMap` and, for the Hodge cl
 `T = S − 2^s + 2^{π s}`. `wedge`, with `wsign` = `(−1)` to the number of inversions. `hodgeNoCM`, `hodgeCM`,
 `spInv`: common kernels of `derMat`s.
 
-**What was done.** Row 8(a): the library-side formula for the matrix of `lieMap k f` (`FockDerivation.lean`). Row 8(b): item 1 below, for `d = 4, 6, 8` (`MaskBridge.lean`), by five kernel-checked bit facts per `d` and a general proof for every `k` and every monomial operator; `hodgeCM` and `hodgeNoCM` identified with kernels of `lieMap`; step 4's four dimensions restated (`HodgeExteriorPower.lean`). Row 8(c): item 2 below (`MaskWedge.lean`: `basis_mul_basis`, `maskCoords_wedge`), and step 4's spanning theorems with no model in their statements (`ker_lieMap_complexJ_four_eq_span`, `ker_lieMap_sl2_four_eq_span`).
+**What was done.** Row 8(a): the library-side formula for the matrix of `lieMap k f` (`FockDerivation.lean`). Row 8(b): item 1 below, for `d = 4, 6, 8` (`MaskBridge.lean`), by five kernel-checked bit facts per `d` and a general proof for every `k` and every monomial operator; `hodgeCM` and `hodgeNoCM` identified with kernels of `lieMap`; step 4's four dimensions restated (`HodgeExteriorPower.lean`). Row 8(c): item 2 below (`MaskWedge.lean`: `basis_mul_basis`, `maskCoords_wedge`), and step 4's spanning theorems with no model in their statements (`ker_lieMap_complexJ_four_eq_span`, `ker_lieMap_sl2_four_eq_span`). Row 8(d), first part: item 3 below for `hodgeCM` (`HodgeType.lean`: `complexClass_mem_typeSubmodule_iff`, `rationalHodge`), with `lieMap` commuting with extension of scalars proved in general.
 
 **What is missing, in order.**
 1. **The dictionary** (row 8(b)). For `(d, k, N)`: the map `i ↦ {u : Fin d | (mk d k i).testBit u}` from
@@ -2798,7 +2891,8 @@ Of these, (A) is the nearest to a step of this loop; it is not in the queue, and
 | 8(a) | The library side: `D_f = Σᵢ f(bᵢ) ∧ (bᵢ* ⌟ ·)`, and the matrix of `lieMap k f` for a monomial `f` in Mathlib's basis, with the model's sign | 4, 6 | done (`FockDerivation.lean`); the search records of step 4, step 6, CS-Lef and S51 CS5 corrected |
 | 8(b) | The dictionary bitmask ↔ subset; `derMat` = the matrix of `lieMap k f` | 4, 6 | done (`MaskBridge.lean`: `maskCoordsEquiv`, `maskCoords_lieMap`; `HodgeExteriorPower.lean`: the dimensions 10, 16, 20, 36 on `⋀ᵏ ℚ⁸`) |
 | 8(c) | `wedge` of the model = TauCeti's `exteriorPower.wedge` | 4, 6 | done (`MaskWedge.lean`); step 4 restated in full about `⋀ᵏ ℚ⁸`, `lieMap` and `wedge` (`HodgeExteriorPower.lean`) |
-| 8(d) | `hodgeCM` as `typeSubmodule k J p p`; `spInv` as the common kernel of `lieMap` of the ten generators; step 6 restated | 4, 6 | next |
+| 8(d)(i) | `hodgeCM` as the rational classes of `typeSubmodule k J p p` | 4 | done (`HodgeType.lean`: `rationalHodge_eq_ker`; on `E_i⁴`, types `(1, 1)` and `(2, 2)`: dimensions 16, 36, and `(2, 2)` spanned by products) |
+| 8(d)(ii) | `spInv` as the common kernel of `lieMap` of the ten generators; step 6 restated | 6 | next |
 | 9 | `η(z)ᵃη(pz)ᵃ` as a cusp form (`EtaPairForm.lean`), its `q`-expansion equal to `etaPairSeries` | 7(d) | in a side session's hands (the file is in the tree, untracked, and builds); this loop records it when that session commits |
 | 10 | The sweep of rows marked "open, small": products of two divisor classes killed by `M` on `E⁴` (step 4); the closed constant of `siegelFunction_prod_grid` (7(c)); a `d = 1` certificate on `E⁴` if the search finds one; `θ_A + θ_B = θ_C + θ_D` as modular forms by the Sturm bound (3(b)); the Bianchi relation among the three pairings (Leads); `F(diag) = c·Δ(τ)Δ(τ′)` at weight 12 (7(e)) | 3, 4, 7 | open |
 | 11 | Step 8: the package | 8 | after rows 6b–10 |

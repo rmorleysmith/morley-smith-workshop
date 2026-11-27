@@ -5497,3 +5497,16 @@ norm gives an even valuation.
 4. **Spanning.** "Products of killed classes are killed" is the Leibniz rule for `lieMap`. For the converse, the
    model says the kernel in degree 4 is spanned by the model-wedges of pairs of the degree-2 classes; carry each
    through 3 and the isomorphism of row 8(b).
+
+### S52 queue row 8(d)(i). Killed by `J` ⟺ rational of type `(p, p)` (`tau-track/TauTrack/S52/HodgeType.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; no named input.
+1. **`lieMap` and extension of scalars.** On `a ⊗ (m₁ ∧ … ∧ m_n)`: the comparison sends it to
+   `a·(1 ⊗ m₁) ∧ … ∧ (1 ⊗ m_n)`; the derivation of `f ⊗ A` replaces one factor `1 ⊗ m_j` by `1 ⊗ f(m_j)`; that is
+   the image of `a ⊗ (m₁ ∧ … f(m_j) … ∧ m_n)`. Such elements span.
+2. **Type `(p, p)`.** By TauCeti's `mem_typeSubmodule`, the condition is that the complexified derivation kills
+   `1 ⊗ x_ℝ` (eigenvalue `(p − p)i = 0`). It acts on the second factor; by 1 the second factor becomes the image
+   of `1 ⊗ lieMap J x`.
+3. **Nothing is lost.** `m ↦ 1 ⊗ m` is injective for `ℚ → ℝ` and for `ℝ → ℂ` (faithfully flat), and the comparison
+   is an isomorphism: the image is `0` exactly when `lieMap J x = 0`.
+4. **`E_i⁴`.** Rows 8(b), 8(c).
