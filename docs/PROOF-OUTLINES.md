@@ -4933,3 +4933,18 @@ for 5.
 5. **Schneider and Perrin-Riou.** With the `p`-adic height non-degenerate (step 1: `Reg_p ≠ 0`),
    `char(X)^* = (1 − 1/α)²·Reg_γ·#Ш[p^∞]·∏c_v/#E(ℚ)_tors²` up to a `p`-adic unit.
 6. **Conclusion.** `v_p(#Ш[p^∞]) ≤ v_p(L_p^*) − v_p((1 − 1/α)²Reg_γ) = 0` by step 1, so `Ш[p^∞] = 0`.
+
+### S51 stage 12(E). Kolyvagin's class `κ₅` of 389a1 is non-zero (`scripts/numerics/kolyvagin_389a.py`, 27 Nov 2026)
+
+`[script]` for steps 1–4, `[memory]` for the construction of `κ₅` (Gross 1991; Kolyvagin).
+1. **The points.** Compute the six Heegner points `y_i = σ^iy₅` over `K₅` (`K = ℚ(√−7)`, conductor 5) at 60 digits,
+   indexed by `Pic(O₅) = ⟨[2, −1, 22]⟩`. Check `Tr y₅ = a₅y_K` (both 0) and `τy_i = −y_{2−i}`.
+2. **Algebraic data.** Recognise `F = ∏(T − x_i)`, `H = ∏(T − x_ix_{i+1})` and `H₂ = ∏(T − Y_iY_{i+1})` in `ℚ[T]`
+   (residual `< 10⁻⁴⁵`; denominators `5^a7^b`). Each is invariant under the dihedral group.
+3. **Reduction.** For a prime `q = x² + xy + 44y²` (split completely in `K₅`) and a prime `𝔔 ∣ q`, the reductions of
+   `(x_i, Y_i)` satisfy `F`, `H` and `H₂` modulo `q`. So the true reduction is among the labellings of the roots that
+   respect them (24 at the primes used).
+4. **Non-divisibility.** At `q = 659`, `Σ i·y_i` is not in `3E(𝔽_q)` for any of the 24. Reduction carries
+   `3E(K₅)` into `3E(𝔽_q)`, so `P₅ ∉ 3E(K₅)`.
+5. **The class.** `E(K₅)` is torsion-free (reduction at 179 and 191), so the Kummer map `E(K₅)/3 → H¹(K₅, E[3])` is
+   injective and restriction from `K` is injective: `κ₅ ≠ 0`.

@@ -60,6 +60,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 12(C)(i) | R5 `[script]` (`padic_L.py`). **The `p`-adic `L`-function of 389a1 vanishes to order exactly 2 at `p = 3, 5, 7, 11, 13`** (`a₀ = a₁ = 0`, `a₂` a `p`-adic unit, exact modulo `3⁶, 5⁴, 7³, 11², 13²`), against order 1 for 37a1 and order 0 for 11a1 at the same primes. Mazur–Swinnerton-Dyer measure from stage 7's modular symbols; distribution relation and interpolation asserted; residual irreducibility witnessed at each `p`. With Kato's divisibility and Mazur's control theorem (`[source]`, §9 of `S51-SOURCES.md`) and the Lean rank 2 (9(d)(ii)): **`Ш(389a1)[p^∞]` is finite at these five primes** | done 27 Nov 2026 | see git log |
 | 12(C)(ii) | R5 `[script]` (`padic_regulator.py`). **The `p`-adic BSD formula of Mazur–Tate–Teitelbaum, `a_r·log_p(γ)^r = (1 − 1/α)²·Reg_p` (`Ш`, `c_v`, torsion all 1), holds for 389a1 (`r = 2`) at `p = 3, 5, 7, 11, 13` and for 37a1 (`r = 1`) at `p = 5, 7, 11, 13`, modulo `p^{n−1+r}`.** The `p`-adic regulator is computed from scratch: Frobenius on de Rham cohomology by Kedlaya's algorithm (trace `a_p`, determinant `p`), the unit-root line, the Mazur–Tate `σ` (pinned by integrality), heights in Stein–Wuthrich's normalisation. Checked against Mazur–Stein–Tate's published regulators of 389a1 at 5 and 7. The period normalisation `φ⁺ = −2λ_E` (389a1), `+2λ_E` (37a1) comes from `√5·L(E, χ₅, 1)/ω₁ = 8, 4` (20 digits). With Kato's integral divisibility: **`Ш(389a1)[p^∞] = 0` for `p = 5, 7, 11, 13`** (Stein–Wuthrich had it, Thm 12.3) | done 27 Nov 2026 | see git log |
 | 12(D) | R5 `[script]` (`function_field_bsd.py`). **The BSD formula over `K = 𝔽_q(C)` at rank 2, with the `L`-function from its Euler product over the places of `K`: for `E = C` (E_i, 11a1, 37a1, 389a1 at every good `p ≤ 23`, 30 cases) `L(E/K, s)` vanishes to order exactly 2 at `s = 1` and `L* = (4q − a²)/#E(𝔽_q)² = #Ш·Reg/#E(K)_tors²`** with the regulator from the degree form on `End` (its off-diagonal entry from the twist's point count), the torsion from point counts and `#Ш = n²` (Milne 1968, Thm 3). Also over `𝔽_{p²}` (`Ш` grows to `(n·a)²`), rank 4 when `a_p = 0` (quaternion order), and rank 0 for non-isogenous pairs (`#Ш = (a − a′)²`). The 389a1 curve at `p = 11` has rank 2 over `𝔽₁₁(E)` with generators `1`, `(π − 1)/2` and `#Ш = 4` | done 27 Nov 2026 | see git log |
+| 12(E) | R5 `[script]` (`kolyvagin_389a.py`). **Kolyvagin's derived class `κ₅` of 389a1 is non-zero** (`K = ℚ(√−7)`, `ℓ = 5`, `p = 3`): the six Heegner points of conductor 5 at 60 digits, `y_K = 0` and `Tr y₅ = a₅y_K = 0`; complex conjugation `y_i ↦ −y_{2−i}`; `x(y₅)` a root of a sextic over `ℚ` with denominators `5^a7^b`; `E(K₅)` torsion-free; the derived point `P₅ = Σ iσ^i y₅` is not in `3E(K₅)`, by reduction at `q = 659` for all 24 labellings the Galois structure allows. Kolyvagin's conjecture at `p = 3` for 389a1, recomputed (Jetchev–Lauter–Stein 2009). `P₅ ≡ ±(1, 0)` modulo 3 at every tested prime, the other classes of `E(ℚ)/3` excluded; so `κ₅ = ±δ(1, 0)` if `Ш[3] = 0` | done 27 Nov 2026 | see git log |
 | 13 | T3, T4: the seed `P₀`; Schoen, the sixfold; exterior powers (CS5) | | |
 | 14 | E5: eta quotients spanning cusp forms; the bridge to S50 (record only) | | |
 | 15 | D4: cold review; `docs/S51-INPUTS.md` completed | | |
@@ -80,7 +81,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 9 | Exact ranks by 2-descent | R3 | `[Lean]` | 9 | 9(a) done: `#Sel₂(37a1) = 2` by script, and a Lean route that needs no image at 2; 9(b) done: the parity at 2 in Lean, general and for the field of 148; 9(c) done: `rank 37a1 = 1`, `E(ℚ) ≅ ℤ`, `#Sel₂ = 2` in Lean; 9(d)(i) done: rank 389a1 = 2 and rank 5077a1 = 3 by script, through `h = 1, 2` of the cubic fields; 9(d)(ii) done: `rank 389a1 = 2`, `E(ℚ) ≅ ℤ²`, `#Sel₂ = 4` in Lean, with class number 1 for the field of 1556; 9(d)(iii) done: `rank 5077a1 = 3`, `E(ℚ) ≅ ℤ³`, `#Sel₂ = 8` in Lean, with class number 2 for the field of 20308; 9(e)(i) done: `#Sel₂ = 2^r·#E[2]·#Ш[2]` for TauCeti's `Ш`, and `Ш[2] = 0` for 389a1 and 5077a1, in Lean; 9(e)(ii) done: `Ш(37a1)[2] = 0` and the generator class of `E(ℚ)/2E(ℚ)` in Lean. **Stage 9 complete** |
 | 10 | Codimension 2 on `Eⁿ` | T2 | `[script]`, `[Lean]` | 10 | 10(a) done: the counts `n²(n² − 1)/12` and `C(n, 2)²`, the span by products of divisors (`n ≤ 6`), and the pole at `s = 3` (Frobenius exact, means) by script; 10(b) done: `n = 2, 3` in Lean, both cases, degrees 2 and 4; 10(c) done: codimension 3 on `E⁶` (175, 400) spanned by triple products, and integral index 1 in codimension 2 for `n ≤ 4`, by script. Stage 10 complete |
 | 11 | The functional equation at level `N`; the analytic half for 37a1 | R4 | `[Lean]` | 11 | done: TauCeti had the sign theorems; ours is the prime-level `a_p = −1` corollary and `rank ≤ ord` for 37a1 under `Modularity37` |
-| 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | (A) done: the Heegner traces vanish at 389; (B) done: Mazur–Tate's `θ_ℓ` in `I^r` at ranks 0, 1, 2, exactly `r` at most pairs; (C)(i) done: the `p`-adic `L`-function of 389a1 has order exactly 2 at five primes, so `Ш(389a1)[p^∞]` is finite there (with Kato and Mazur); (C)(ii) done: the `p`-adic BSD formula at rank 2 (389a1, five primes) and rank 1 (37a1, four primes), with the `p`-adic regulator from Kedlaya's algorithm, so `Ш(389a1)[p^∞] = 0` at `p = 5, 7, 11, 13` (with Kato); (D) done: BSD over `𝔽_q(E)` at rank 2 from the Euler product (and ranks 0, 4); (E), (F) next |
+| 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | (A) done: the Heegner traces vanish at 389; (B) done: Mazur–Tate's `θ_ℓ` in `I^r` at ranks 0, 1, 2, exactly `r` at most pairs; (C)(i) done: the `p`-adic `L`-function of 389a1 has order exactly 2 at five primes, so `Ш(389a1)[p^∞]` is finite there (with Kato and Mazur); (C)(ii) done: the `p`-adic BSD formula at rank 2 (389a1, five primes) and rank 1 (37a1, four primes), with the `p`-adic regulator from Kedlaya's algorithm, so `Ш(389a1)[p^∞] = 0` at `p = 5, 7, 11, 13` (with Kato); (D) done: BSD over `𝔽_q(E)` at rank 2 from the Euler product (and ranks 0, 4); (E) done: Kolyvagin's derived class `κ₅` at 389a1 is non-zero (`K = ℚ(√−7)`, `ℓ = 5`, `p = 3`), and `≡ ±δ(1, 0)` at every tested prime; (F) next |
 | 13 | Beyond products of divisors; the seed `P₀` | T3 | `[Lean]`, CS | 13 | |
 | 14 | Exterior powers of Hodge structures | T4 | `[Lean]` or CS5 | 13 | |
 | 15 | Eta quotients spanning cusp forms | E5 | `[source]`, `[script]` | 14 | |
@@ -516,6 +517,11 @@ scope (with the reason). No row stays blank.
 | Stage 12(D): `a_p = 0` gives rank 4 over `𝔽_{p²}(E)` | the rank of `E(K)` is the rank of `End_K`, 4 for a quaternion order: the top rung of the point ladder over function fields, twin of `ρ(E × E) = 6` for supersingular `E` over `𝔽_{p²}` | recorded; the regulator (reduced norm form) and `Ш` not computed | — |
 | Stage 12(D): the supersingular rows over `𝔽_p` | `#Ш = n²` follows from Milne's Theorem 3 (`#Ш·|det| = 4q − a²`, `Hom_k = End_{𝔽_p}`, commutative of rank 2 over a prime field), not from his Corollary, which assumes ordinary | recorded (`[hand]` from `[source, P]`) | — |
 | Stage 12(D): in Lean | the identity is algebra once the Euler product is rational: `∏(1 − α_iα_jT)` with `α + β = a`, `αβ = q` and the degree-form determinant are ring identities; the content (Milne's theorem, `E(K) = E(k) ⊕ End`) is not in any library | out of scope for S51: a ring-identity file would add no content; recorded for the review | — |
+| Stage 12(E): `κ₅ = ±δ(1, 0)` if `Ш(389a1)[3] = 0` | the derived class lands on a definite rational point. Darmon's refined conjecture of Mazur–Tate type for Heegner points (1992, `[memory]`) predicts the image of the Heegner element in `I/I² ⊗ E` as a regulator, so `(1, 0)` is a test of that prediction | recorded; Darmon's formula not read, so the comparison is not made in S51 | CS-R2 |
+| Stage 12(E): `Ш(389a1)[3] = 0` | would make `κ₅ = ±δ(1, 0)` unconditional. Stein–Wuthrich Thm 12.3 as summarised in `S51-SOURCES.md` §9 covers good ordinary `p < 48 859` but 16 231; whether `p = 3` is within their hypotheses is not re-read (row "at `p = 3` … Kato's integral hypothesis") | recorded for the review | — |
+| Stage 12(E): `κ₅ ≠ 0` with `κ₁ = 0` | Kolyvagin's structure theorem (1991, `[memory]`) reads the coranks of `Sel_{3^∞}(E/K)^±` off the least number of Kolyvagin primes with a non-zero class; with analytic rank 2 this is Jetchev–Lauter–Stein's route to "corank `≥ 2`" | recorded `[memory]`; the theorem is not read or checked in S51 | CS-R2 |
+| Stage 12(E): the derived point is the image of the Heegner element `θ = Σ σ^i ⊗ y_i` in `I/I² ⊗ E` | the Heegner-point twin of 12(B)'s `θ_ℓ ∈ I^r` | recorded in the entry (`[hand]`) | — |
+| Stage 12(E): other Kolyvagin primes `ℓ` and other `p` | which `κ_ℓ` vanish; the conjecture needs only one non-zero class | out of scope for S51 | — |
 | Stage 10(a), twin: the Hodge classes of `Eⁿ` are the spin singlets of `2k` fermions on `n` orbitals (Weyl–Paldus at `S = 0`), and CM breaks `SU(2)` to `U(1)` | a physical reading of the counts and of the span by products of divisors (singlet pairs) | pursued: `docs/PHYSICS-LINKS.md` A19 | — |
 
 ## Stage 0(a): library scan (26 Nov 2026)
@@ -2905,3 +2911,110 @@ points have to be found one by one, as `(0, 0)` and `(−1, 1)` were.
 - **The eta quotient.** It does not enter.
 - **Landscape.** `E_i` (the rows `n = 2, 4`) and the reductions of the level-11 curve (`n = 1`). 11a1 at 19 is
   supersingular, rank 4 over `𝔽₃₆₁`.
+
+## Stage 12(E) (R5, script): Kolyvagin's derived class at 389a1 is non-zero (27 Nov 2026)
+
+`scripts/numerics/kolyvagin_389a.py`, `[script]`, 60 digits and then exact arithmetic modulo primes, about 13 seconds.
+Sources: `docs/S51-SOURCES.md` §10 (Gross 1991 on Kolyvagin's construction, Jetchev–Lauter–Stein 2009, Kolyvagin
+1991, Cox, Darmon 1992; all `[memory]`). Stage 12(A) found the Heegner wall: at rank 2 the Heegner point over `K` is
+torsion. This stage takes the next step of Kolyvagin's method, the derived classes, and finds one that is not zero.
+
+**Objects.**
+- `E = 389a1`, `y² + y = x³ + x² − 2x`, with `Y = 2y + 1`; `E(ℚ) = ℤ(0, 0) ⊕ ℤ(−1, 1)` (9(d)(ii), `[Lean]`).
+- `K = ℚ(√−7)`: class number 1, and 389 splits in `K` (the Heegner hypothesis).
+- The **ring class field** `K₅` of conductor 5. Its Galois group over `K` is `Pic(O₅)`, with `O₅ = ℤ + 5O_K` of
+  discriminant −175. That group is cyclic of order 6 = `5 + 1`, generated by the class `σ` of the form `[2, −1, 22]`.
+  `K₅` has degree 12 over `ℚ`, and its Galois group over `ℚ` is dihedral: complex conjugation `τ` inverts `σ`.
+- The **Heegner points** `y₁ ∈ E(K)` (conductor 1) and `y₅ ∈ E(K₅)` (conductor 5). Both are images under the modular
+  parametrisation `φ: X₀(389) → E` of CM points `τ = (−B + √−7c²)/(2A)`, with `389 ∣ A` and `B ≡ c·β₁ (mod 778)`. The
+  points `y_i = σ^i y₅` (`i ∈ ℤ/6`) correspond to the six form classes, by Shimura reciprocity.
+- **Kolyvagin's prime** `ℓ = 5` for `p = 3`: 5 is inert in `K`, `3 ∣ a₅ = −3` and `3 ∣ 5 + 1`.
+- The **derived operator** `D₅ = Σ_{i=0}^{5} i·σ^i ∈ ℤ[Gal(K₅/K)]` and the **derived point** `P₅ = D₅y₅`.
+- **Kolyvagin's class** `κ₅ ∈ H¹(K, E[3])`. It is the class whose restriction to `K₅` is `δ(P₅)`, where
+  `δ: E(K₅)/3 → H¹(K₅, E[3])` is the Kummer map. It exists because `P₅` modulo 3 is fixed by the Galois group, and
+  `E(K₅)[3] = 0` makes restriction an isomorphism onto the invariants. It lies in the 3-Selmer group (Kolyvagin).
+
+**Morphisms.**
+- The telescoping identity `(σ − 1)D₅ = 6 − Tr` in the group ring. With the **norm relation** `Tr y₅ = a₅y₁` (the
+  Hecke operator `T₅` on Heegner points), it gives `(σ − 1)P₅ = 6y₅ − a₅y₁ ∈ 3E(K₅)`.
+- **Reduction** at a prime `𝔔` of `K₅` of residue degree 1. It maps `E(K₅)` to `E(𝔽_q)` and sends `3E(K₅)` into
+  `3E(𝔽_q)`. So a single `𝔔` with `P₅ mod 𝔔 ∉ 3E(𝔽_q)` proves `P₅ ∉ 3E(K₅)`. The primes `q` that split completely
+  in `K₅` are those of the form `x² + xy + 44y²`.
+
+**Result** `[script]`.
+- **(B) The norm relation and the wall.** `y₁ = 0` exactly: the point lies on the lattice to 60 digits, so the
+  Heegner point over `K` is zero, not just torsion. Also `Tr y₅ = Σ y_i = 0 = a₅y₁`, and `(σ − 1)P₅ = 6y₅`.
+- **(C) Complex conjugation.** It acts on the six points as the reflection `y_i ↦ −y_{2−i}`, as Gross's
+  sign rule predicts with root number +1. Two consequences:
+  - `x(y₁)` and `x(y₄)` are real, with `Y` purely imaginary;
+  - `τP₅ ≡ P₅` modulo `3E(K₅)`, so `κ₅` lies in the `+` eigenspace, the one belonging to `E(ℚ)`.
+- **(D) The points are algebraic, and small.** `x(y₅)` is a root of
+  `T⁶ + (10/7)T⁵ − (867/49)T⁴ − (76/245)T³ + (3148/35)T² − (25944/245)T + 48771/1225`.
+  - The reflection fixes `x(y₁)`, so the field `ℚ(x(y₅))` has degree 6, not 12.
+  - The edge polynomials `H = ∏(T − x_ix_{i+1})` and `H₂ = ∏(T − Y_iY_{i+1})` are rational too, with
+    denominators only powers of 5 and 7.
+  - All three are recognised with residual below `10⁻⁴⁵`.
+- **(E) Labellings and torsion.** Modulo each split prime `q < 2300` (except 389):
+  - `F` has six roots in `𝔽_q`;
+  - exactly 24 labellings `i ↦ (x, Y)` respect `F`, `H` and `H₂`: the 12 primes of `K₅` above `q`, times the
+    global sign `P ↦ −P`;
+  - the true reduction is among them, because the true points satisfy all three equations;
+  - at `q = 239` an accidental coincidence lets 48 labellings through, and that prime is skipped.
+
+  `#E(𝔽₁₇₉) = 199` and `#E(𝔽₁₉₁) = 196` are coprime, so **`E(K₅)` is torsion-free**, and `E(K₅)[3] = 0` in particular.
+- **(F) `P₅ ∉ 3E(K₅)`, so `κ₅ ≠ 0`.**
+  - At `q = 659` (`#E(𝔽_q) = 3·229`) the reduction of `P₅` is not in `3E(𝔽_q)` for any of the 24 labellings. The same
+    holds at 709, 1061, 1471, 1789 and 2251.
+  - **This is Kolyvagin's conjecture for 389a1 at `p = 3`, at the first Kolyvagin prime.** Jetchev, Lauter and Stein
+    (2009, `[memory]`) verified it with the same `K`, `ℓ` and `p`. This computation is independent of theirs and
+    agrees.
+- **(G) Which class.**
+  - Modulo `3E(𝔽_q)`, the reduction of `P₅` agrees with `±R` at all seven split primes `q < 2300` where 3 divides
+    `#E(𝔽_q)`, for `R = (1, 0) = (0, 0) + (−1, 1)`.
+  - Each other line of `E(ℚ)/3E(ℚ) ≅ 𝔽₃²` is excluded at some prime:
+    - `q = 659` excludes `(1, 2)`;
+    - `q = 1061` excludes `(1, 0)`;
+    - `q = 1471` excludes `(0, 1)`;
+    - `q = 659` and 1061 exclude `(0, 0)`.
+  - `Sel₃(E/K)⁺ = Sel₃(E/ℚ)`, and `κ₅` is in the `+` part. So **if `Ш(389a1)[3] = 0`, then `κ₅ = ±δ(1, 0)`**
+    (`[hand]` from the script). The `±` is the sign convention of `φ` and of `σ`.
+
+What is checked by reduction is exact. What is numerical is the recognition of `F`, `H` and `H₂`: their
+coefficients are read off at 60 digits and asserted to `10⁻⁴⁵`. The reductions inherit that grade.
+
+**Worked example: `q = 659`.**
+- `659 = 21² + 21·2 + 44·2²` splits completely in `K₅`.
+- `F ≡ ∏(T − r)` modulo 659, over `r ∈ {12, 192, 206, 596, 602, 650}`.
+- One labelling allowed by `H` and `H₂` is `y₀, …, y₅ ↦ (12, 335), (192, 625), (650, 133), (596, 472), (602, 205),
+  (206, 525)`.
+- Then `P₅ = Σ i·y_i ≡ (363, 303)`.
+- `E(𝔽₆₅₉)` has order `687 = 3·229`, so `E(𝔽₆₅₉)/3 ≅ ℤ/3`, detected by multiplication by 229:
+  `229·(363, 303) = (239, 166) ≠ O`.
+- So `P₅` is not 3 times anything in `E(𝔽₆₅₉)`, and not 3 times anything in `E(K₅)`.
+- On the rational side, `229·(0, 0) = 229·(−1, 1) = (239, 166)` and `229·(1, 0) = (239, 492) = −(239, 166)`:
+  `P₅ ≡ −(1, 0)` there, in this labelling.
+
+**The derived point is the first moment of the Heegner element.** Write `θ = Σ σ^i ⊗ y_i` in
+`ℤ[G] ⊗ E(K₅)`, and expand `σ^i = 1 + i(σ − 1) + (terms in I²)`, where `I` is the augmentation ideal. Then
+`θ ≡ 1 ⊗ Tr y₅ + (σ − 1) ⊗ P₅ (mod I²)` (`[hand]`). At rank 2 the trace vanishes, so `θ ∈ I`, and its image in
+`I/I² ⊗ E = G ⊗ E` is `σ ⊗ P₅`. This is the Heegner-point twin of stage 12(B), where the Mazur–Tate element `θ_ℓ`
+lies in `I^r`. Darmon's refined conjecture of Mazur–Tate type for Heegner points (1992, `[memory]`) predicts this
+image as a regulator.
+
+**Physical analogy** (analogy only). When the total charge (the monopole moment, here `Tr y₅`) of a distribution
+vanishes, the dipole moment `Σ i·y_i` is the leading observable. It is independent of the choice of origin exactly
+because the total charge is zero: shifting `i ↦ i + k` changes `P₅` by `k·Tr y₅`. That is the identity
+`(σ − 1)P₅ = 6y₅ − Tr y₅` read modulo 3.
+
+**Ladder line.**
+- **Rung.** Rung 2 (389a1). The Euler system does not vanish at rank 2: the base class `κ₁ = y₁` is zero, and the
+  first derived class is not. Kolyvagin's structure theorem (1991, `[memory]`) turns the least number of primes
+  carrying a non-zero class (here 1) into the coranks of the eigenspaces of `Sel_{3^∞}(E/K)`. That theorem is not
+  read or checked here. Through it, Jetchev–Lauter–Stein relate the conjecture to Selmer coranks at analytic rank
+  `≥ 2` (`[memory]`).
+- **Twin.** 12(B): the same "first non-vanishing moment" on the `L`-side, `θ_ℓ ∈ I^r`.
+- **The eta quotient.** It does not enter.
+- **Landscape.**
+  - 37a1 (rank 1): `y_K` itself is non-torsion (S48 8(b)), and no derivative is needed.
+  - 5077a1 (rank 3): the classes with two Kolyvagin primes are the first expected to be non-zero (`[memory]`), out
+    of reach here.

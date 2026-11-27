@@ -1130,3 +1130,12 @@ Standard library (it loads `artin_tate_products.py`); under a second; integers a
 good `p ≤ 23`): order 2 at `T = 1/q`, `L* = (4q − a²)/#E(𝔽_q)² = n²·((4q − b²)/n²)/#E(𝔽_q)²` with
 `b = #E^tw(𝔽_q) − 1 − q = a` and `n` by the torsion test. Over `𝔽_{p²}` (ordinary): `#Ш = (n·a)²`. `a_p = 0`: order 4
 over `𝔽_{p²}`. Rank 0 (non-isogenous pairs): `L(1/q) = (a − a′)²/#E′(𝔽_q)²`.
+
+## S51 stage 12(E): Kolyvagin's derived class at 389a1 (27 Nov 2026, `scripts/numerics/kolyvagin_389a.py`)
+
+Needs mpmath; about 13 seconds; 60 digits, then exact arithmetic modulo primes; asserting. Record:
+`docs/S51-PROGRESS.md`, stage 12(E). `K = ℚ(√−7)`, `ℓ = 5`, `p = 3`. The six Heegner points of conductor 5 by the
+`q`-expansion of `φ`, and `(x, Y)` by the `q`-expansion of `℘`. `y_K = 0`, `Tr y₅ = 0`, and `τy_i = −y_{2−i}`. The
+polynomials of `x_i`, `x_ix_{i+1}` and `Y_iY_{i+1}` are rational (denominators `5^a7^b`). Modulo split primes
+`q < 2300`: 24 labellings, `E(K₅)` torsion-free (179, 191), and `P₅ = Σ iσ^iy₅ ∉ 3E(K₅)` (659). `P₅ ≡ ±(1, 0)`
+modulo 3 at every tested prime.

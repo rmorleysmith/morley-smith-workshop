@@ -378,3 +378,22 @@ Read by one reader (a fetch agent); its report is summarised here.
 - Serre, "Propriétés galoisiennes des points d'ordre fini des courbes elliptiques" (1972), Prop. 21: for a semistable
   curve, `ρ̄_{E,p}` irreducible implies surjective `[memory]`. Stein–Wuthrich Prop. 7.2: for `p ≥ 5`, `ρ̄_p` surjective
   iff `ρ_p` surjective `[source, P]`.
+
+## 10. Kolyvagin's derived classes (stage 12(E), 27 Nov 2026)
+
+None of these was read in this stage; all are `[memory]`, and the script checks what it uses directly.
+- B. Gross, "Kolyvagin's work on modular elliptic curves", in *L-functions and Arithmetic* (Durham 1989), LMS
+  Lecture Notes 153 (1991) `[memory]`: the derived operators `D_ℓ = Σ iσ^i` with `(σ − 1)D_ℓ = ℓ + 1 − Tr`; the
+  norm relation `Tr_{K_ℓ/K} y_ℓ = a_ℓ y_K` (checked numerically); the classes `κ_n` and their Selmer property; the
+  action of complex conjugation `τy_n = −ε σ y_n` up to torsion (checked numerically, with the reflection
+  `y_i ↦ −y_{2−i}`). Section numbers are not cited.
+- D. Jetchev, K. Lauter and W. Stein, "Explicit Heegner points: Kolyvagin's conjecture and non-trivial elements in the
+  Shafarevich–Tate group", J. Number Theory 129 (2009) `[memory]`: Kolyvagin's conjecture verified for 389a1 with
+  `K = ℚ(√−7)`, `ℓ = 5`, `p = 3`; and the relation of the conjecture to Selmer coranks at analytic rank `≥ 2`.
+- V. Kolyvagin, "On the structure of Selmer groups", Math. Ann. 291 (1991) `[memory]`: the coranks of the
+  eigenspaces of `Sel_{p^∞}(E/K)` from the least number of primes carrying a non-zero class.
+- D. Cox, *Primes of the form x² + ny²*, Thm 9.4 and its version for orders `[memory]`: `q ∤ D` splits completely in
+  the ring class field of the order of discriminant `D` if and only if `q` is represented by the principal form. The
+  script also checks that `F` splits into six distinct roots at each prime used.
+- H. Darmon, "A refined conjecture of Mazur–Tate type for Heegner points", Invent. Math. 110 (1992) `[memory]`: the
+  Heegner element in `ℤ[G] ⊗ E` lies in a power of the augmentation ideal, with leading term a regulator.
