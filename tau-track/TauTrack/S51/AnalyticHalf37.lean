@@ -10,6 +10,9 @@ import Mathlib.Tactic
 * `odd_analyticRank_of_coeff_prime_eq_neg_one`: **a newform of prime level `p`, weight 2 and trivial nebentypus
   with `a_p(f) = −1` has odd analytic rank.** The chain, all TauCeti: `a_p = −ε_p` (Atkin–Lehner at an exact
   divisor, weight 2), `ε_p = ε_N` the Fricke sign (`N = p`), and `(−1)^r = i^k·ε_N` (the functional equation).
+* `coeff_prime_mul_neg_one_pow_analyticRank`: for every weight `k > 0`, `a_p·(−1)^r = −i^k·p^{(k−2)/2}`: the
+  parity is read off `a_p` (the generalised conjecture of Beilinson–Bloch–Kato predicts a non-torsion cycle in
+  `CH^{k/2}` of a Kuga–Sato variety when `r` is odd; that side is not formalised).
 * `Modularity37`: the named input: a newform of level 37, weight 2, trivial nebentypus, whose `q`-expansion
   coefficients are the Dirichlet coefficients of `L(E, s)` for `E = 37a1` (Mathlib's `LFunction`, an Euler product of
   local factors).
@@ -43,6 +46,23 @@ theorem odd_analyticRank_of_coeff_prime_eq_neg_one {p : ℕ} [NeZero p] (hp : p.
   have hr := f.neg_one_pow_analyticRank_eq_I_zpow_mul_frickeSign hχ (by norm_num : (0 : ℤ) < 2)
   rw [← h, mul_one, show (Complex.I : ℂ) ^ (2 : ℤ) = -1 by simp [zpow_two]] at hr
   exact (neg_one_pow_eq_neg_one_iff_odd (by norm_num : (-1 : ℂ) ≠ 1)).1 hr
+
+/-- **Parity read off `a_p`, every weight** (prime level `p`, trivial nebentypus, `k > 0`):
+`a_p(f) · (−1)^r = −i^k · (√p)^{k−2}`, i.e. the root number `i^k ε_p` is `−a_p / p^{(k−2)/2}`. At `k = 2` this is
+`(−1)^r = −a_p`. -/
+theorem coeff_prime_mul_neg_one_pow_analyticRank {p : ℕ} [NeZero p] (hp : p.Prime) {k : ℤ} (hk : 0 < k)
+    (f : Newform p k) (hχ : f.χ = 1) :
+    (qExpansion 1 f.toCuspForm).coeff p * (-1 : ℂ) ^ f.analyticRank hk =
+      -(Complex.I ^ k * ((Real.sqrt p : ℝ) : ℂ) ^ (k - 2)) := by
+  have hpsq : ¬ p ^ 2 ∣ p := by
+    intro h
+    have := Nat.le_of_dvd hp.pos h
+    nlinarith [hp.two_le]
+  rw [f.qExpansion_coeff_prime_eq_neg_atkinLehnerSign_mul hχ hp dvd_rfl hpsq, f.atkinLehnerSign_self hχ,
+    f.neg_one_pow_analyticRank_eq_I_zpow_mul_frickeSign hχ hk]
+  have hε : f.frickeSign hχ * f.frickeSign hχ = 1 := by
+    rcases f.frickeSign_eq_one_or_neg_one hχ with h | h <;> simp [h]
+  linear_combination (-(Complex.I ^ k * ((Real.sqrt p : ℝ) : ℂ) ^ (k - 2))) * hε
 
 /-- **37a1 over `ℚ`**: `y² + y = x³ − x`. -/
 noncomputable abbrev E37Q : WeierstrassCurve ℚ := curve37a1.baseChange ℚ

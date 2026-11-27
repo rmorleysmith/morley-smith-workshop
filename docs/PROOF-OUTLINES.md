@@ -4882,3 +4882,8 @@ Arguments by hand on cited facts, with the linear algebra and the arithmetic ass
    `eqOn_of_differentiable_of_eq_on_lt_re`, with `LSeries_qExpansion_coeff_eq` on `Re s > 2` and modularity);
    `U` is open, so `F` and `L(f, ·)` agree near 1 and have the same order there (`analyticOrderAt_congr`).
 5. **`rank ≤ ord`.** `rank = 1` (stage 9(c)) and an odd number is `≥ 1`.
+
+### S51 stage 11, addendum. Parity read off `a_p` at every weight (27 Nov 2026)
+
+`a_p = −ε_p·(√p)^{k−2}` (TauCeti, `p ∥ p`), `ε_p = ε_N`, `(−1)^r = i^k ε_N`; multiply and use `ε_N² = 1`
+(`linear_combination`).
