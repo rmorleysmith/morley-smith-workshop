@@ -1121,3 +1121,12 @@ stage 12(C)(ii). Kedlaya's Frobenius matrix on `dx/Y, x dx/Y` (trace `a_p`, dete
 and with the parallelogram law; Mazur–Stein–Tate's regulators of 389a1 at 5 and 7 reproduced; the calibration
 `√5·L(E, χ₅, 1)/ω₁ = 8, 4` against `Σχ₅(a)φ⁺(a/5) = −8, 4`. Then `a_r·log_p(1 + p)^r = (1 − 1/α)²Reg_p` modulo
 `p^{n−1+r}` for 389a1 (`r = 2`, `p = 3, 5, 7, 11, 13`) and 37a1 (`r = 1`, `p = 5, 7, 11, 13`).
+
+## S51 stage 12(D): BSD over F_q(C) from the Euler product (27 Nov 2026, `scripts/numerics/function_field_bsd.py`)
+
+Standard library (it loads `artin_tate_products.py`); under a second; integers and rationals; asserting. Record:
+`docs/S51-PROGRESS.md`, stage 12(D). `log L(E/K, T) = Σ_j #C(𝔽_{q^j})a_{q^j}(E)T^j/j` to degree 12; times
+`(1 − a_qT + qT²)(1 − qa_qT + q³T²)` it is a polynomial of degree 4. Rank 2 (`E = C`: E_i, 11a1, 37a1, 389a1, odd
+good `p ≤ 23`): order 2 at `T = 1/q`, `L* = (4q − a²)/#E(𝔽_q)² = n²·((4q − b²)/n²)/#E(𝔽_q)²` with
+`b = #E^tw(𝔽_q) − 1 − q = a` and `n` by the torsion test. Over `𝔽_{p²}` (ordinary): `#Ш = (n·a)²`. `a_p = 0`: order 4
+over `𝔽_{p²}`. Rank 0 (non-isogenous pairs): `L(1/q) = (a − a′)²/#E′(𝔽_q)²`.

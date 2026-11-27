@@ -59,6 +59,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 12(B) | R5 `[script]` (`mazur_tate.py`). **The Mazur–Tate elements `θ_ℓ ∈ ℤ[(ℤ/ℓ)^×]` climb the ladder: for every prime `ℓ < 400` off the level, `θ_ℓ` of 11a1 is outside the augmentation ideal `I` (except the two `ℓ` with `a_ℓ = 2`), `θ_ℓ` of 37a1 is in `I` and, at 96 of the 108 pairs `(ℓ, p)` with `p` an odd prime dividing `ℓ − 1`, not in `I²`; `θ_ℓ` of 389a1 is in `I²` at every pair and, at 96 of 108, not in `I³`.** Exact (integers): modular symbols from stage 7 by Manin's continued-fraction trick, the Hecke relation `Σ[a/ℓ] = (a_ℓ − 2)[0]` asserted at every `ℓ`, and membership in `I^k` decided in `ℤ[T]/((1 + T)^{ℓ−1} − 1)` locally at each odd `p` | done 27 Nov 2026 | see git log |
 | 12(C)(i) | R5 `[script]` (`padic_L.py`). **The `p`-adic `L`-function of 389a1 vanishes to order exactly 2 at `p = 3, 5, 7, 11, 13`** (`a₀ = a₁ = 0`, `a₂` a `p`-adic unit, exact modulo `3⁶, 5⁴, 7³, 11², 13²`), against order 1 for 37a1 and order 0 for 11a1 at the same primes. Mazur–Swinnerton-Dyer measure from stage 7's modular symbols; distribution relation and interpolation asserted; residual irreducibility witnessed at each `p`. With Kato's divisibility and Mazur's control theorem (`[source]`, §9 of `S51-SOURCES.md`) and the Lean rank 2 (9(d)(ii)): **`Ш(389a1)[p^∞]` is finite at these five primes** | done 27 Nov 2026 | see git log |
 | 12(C)(ii) | R5 `[script]` (`padic_regulator.py`). **The `p`-adic BSD formula of Mazur–Tate–Teitelbaum, `a_r·log_p(γ)^r = (1 − 1/α)²·Reg_p` (`Ш`, `c_v`, torsion all 1), holds for 389a1 (`r = 2`) at `p = 3, 5, 7, 11, 13` and for 37a1 (`r = 1`) at `p = 5, 7, 11, 13`, modulo `p^{n−1+r}`.** The `p`-adic regulator is computed from scratch: Frobenius on de Rham cohomology by Kedlaya's algorithm (trace `a_p`, determinant `p`), the unit-root line, the Mazur–Tate `σ` (pinned by integrality), heights in Stein–Wuthrich's normalisation. Checked against Mazur–Stein–Tate's published regulators of 389a1 at 5 and 7. The period normalisation `φ⁺ = −2λ_E` (389a1), `+2λ_E` (37a1) comes from `√5·L(E, χ₅, 1)/ω₁ = 8, 4` (20 digits). With Kato's integral divisibility: **`Ш(389a1)[p^∞] = 0` for `p = 5, 7, 11, 13`** (Stein–Wuthrich had it, Thm 12.3) | done 27 Nov 2026 | see git log |
+| 12(D) | R5 `[script]` (`function_field_bsd.py`). **The BSD formula over `K = 𝔽_q(C)` at rank 2, with the `L`-function from its Euler product over the places of `K`: for `E = C` (E_i, 11a1, 37a1, 389a1 at every good `p ≤ 23`, 30 cases) `L(E/K, s)` vanishes to order exactly 2 at `s = 1` and `L* = (4q − a²)/#E(𝔽_q)² = #Ш·Reg/#E(K)_tors²`** with the regulator from the degree form on `End` (its off-diagonal entry from the twist's point count), the torsion from point counts and `#Ш = n²` (Milne 1968, Thm 3). Also over `𝔽_{p²}` (`Ш` grows to `(n·a)²`), rank 4 when `a_p = 0` (quaternion order), and rank 0 for non-isogenous pairs (`#Ш = (a − a′)²`). The 389a1 curve at `p = 11` has rank 2 over `𝔽₁₁(E)` with generators `1`, `(π − 1)/2` and `#Ш = 4` | done 27 Nov 2026 | see git log |
 | 13 | T3, T4: the seed `P₀`; Schoen, the sixfold; exterior powers (CS5) | | |
 | 14 | E5: eta quotients spanning cusp forms; the bridge to S50 (record only) | | |
 | 15 | D4: cold review; `docs/S51-INPUTS.md` completed | | |
@@ -79,7 +80,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 9 | Exact ranks by 2-descent | R3 | `[Lean]` | 9 | 9(a) done: `#Sel₂(37a1) = 2` by script, and a Lean route that needs no image at 2; 9(b) done: the parity at 2 in Lean, general and for the field of 148; 9(c) done: `rank 37a1 = 1`, `E(ℚ) ≅ ℤ`, `#Sel₂ = 2` in Lean; 9(d)(i) done: rank 389a1 = 2 and rank 5077a1 = 3 by script, through `h = 1, 2` of the cubic fields; 9(d)(ii) done: `rank 389a1 = 2`, `E(ℚ) ≅ ℤ²`, `#Sel₂ = 4` in Lean, with class number 1 for the field of 1556; 9(d)(iii) done: `rank 5077a1 = 3`, `E(ℚ) ≅ ℤ³`, `#Sel₂ = 8` in Lean, with class number 2 for the field of 20308; 9(e)(i) done: `#Sel₂ = 2^r·#E[2]·#Ш[2]` for TauCeti's `Ш`, and `Ш[2] = 0` for 389a1 and 5077a1, in Lean; 9(e)(ii) done: `Ш(37a1)[2] = 0` and the generator class of `E(ℚ)/2E(ℚ)` in Lean. **Stage 9 complete** |
 | 10 | Codimension 2 on `Eⁿ` | T2 | `[script]`, `[Lean]` | 10 | 10(a) done: the counts `n²(n² − 1)/12` and `C(n, 2)²`, the span by products of divisors (`n ≤ 6`), and the pole at `s = 3` (Frobenius exact, means) by script; 10(b) done: `n = 2, 3` in Lean, both cases, degrees 2 and 4; 10(c) done: codimension 3 on `E⁶` (175, 400) spanned by triple products, and integral index 1 in codimension 2 for `n ≤ 4`, by script. Stage 10 complete |
 | 11 | The functional equation at level `N`; the analytic half for 37a1 | R4 | `[Lean]` | 11 | done: TauCeti had the sign theorems; ours is the prime-level `a_p = −1` corollary and `rank ≤ ord` for 37a1 under `Modularity37` |
-| 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | (A) done: the Heegner traces vanish at 389; (B) done: Mazur–Tate's `θ_ℓ` in `I^r` at ranks 0, 1, 2, exactly `r` at most pairs; (C)(i) done: the `p`-adic `L`-function of 389a1 has order exactly 2 at five primes, so `Ш(389a1)[p^∞]` is finite there (with Kato and Mazur); (C)(ii) done: the `p`-adic BSD formula at rank 2 (389a1, five primes) and rank 1 (37a1, four primes), with the `p`-adic regulator from Kedlaya's algorithm, so `Ш(389a1)[p^∞] = 0` at `p = 5, 7, 11, 13` (with Kato); (D)–(F) next |
+| 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | (A) done: the Heegner traces vanish at 389; (B) done: Mazur–Tate's `θ_ℓ` in `I^r` at ranks 0, 1, 2, exactly `r` at most pairs; (C)(i) done: the `p`-adic `L`-function of 389a1 has order exactly 2 at five primes, so `Ш(389a1)[p^∞]` is finite there (with Kato and Mazur); (C)(ii) done: the `p`-adic BSD formula at rank 2 (389a1, five primes) and rank 1 (37a1, four primes), with the `p`-adic regulator from Kedlaya's algorithm, so `Ш(389a1)[p^∞] = 0` at `p = 5, 7, 11, 13` (with Kato); (D) done: BSD over `𝔽_q(E)` at rank 2 from the Euler product (and ranks 0, 4); (E), (F) next |
 | 13 | Beyond products of divisors; the seed `P₀` | T3 | `[Lean]`, CS | 13 | |
 | 14 | Exterior powers of Hodge structures | T4 | `[Lean]` or CS5 | 13 | |
 | 15 | Eta quotients spanning cusp forms | E5 | `[source]`, `[script]` | 14 | |
@@ -326,6 +327,7 @@ TauCeti's `Geometry/Hodge/` has duals, products and internal Hom, but no exterio
 
 ## Leads
 
+- (stage 12(D)) `[speculation]` **`Ш` in towers.** Over `𝔽_{p^k}(E)`, `#Ш(E) = (n·v_k)²`, with `v_k = (π^k − π̄^k)/(π − π̄)` the index of `ℤ[π^k]` in `ℤ[π]`, of size about `p^{(k−1)/2}`. Over `ℚ_n` (the cyclotomic tower of 12(C)) Iwasawa theory predicts `#Ш[p^∞](E/ℚ_n) = p^{μp^n + λn + ν}` up to the rank's contribution. Both are "the conductor of the Frobenius order" growing in a tower; whether the analogy says anything about `λ` at 389a1 is open.
 - (stage 7) **The pairing of the two Eisenstein classes.** The cuspidal class `v_Φ` and the Shimura class
   `v_log` modulo `n_p` should pair by the Weil pairing of the two subgroups (Merel 1996, `[memory]`). On symbols:
   the cup product `P/6` of `x0_23_exact.py`, which needs integral lifts when `3 ∣ n_p` (37).
@@ -509,6 +511,11 @@ scope (with the reason). No row stays blank.
 | Stage 12(C)(ii): the unit-root constant `c` is Katz's `E₂(E, ω)`, `E₂ = b₂ − 12c` | the `p`-adic `E₂` at a single curve, the evaluation counterpart of stage 1's `E₂(z) − pE₂(pz)` | recorded; no further implication within S51 | — |
 | Stage 12(C)(ii): 37a1 at 13 has `v₁₃(Reg) = 2` and `v₁₃(a₁) = 1` | the formula is consistent with the extra divisibility (`Ш(37a1)` trivial, Gross–Zagier–Kolyvagin) | recorded | — |
 | Stage 12(C)(ii): the method in Lean | Monsky–Washnitzer cohomology, `p`-adic sigma functions and `p`-adic heights are in no library | out of scope for S51; recorded for the review | — |
+| Stage 12(D): BSD at rank 2 over `𝔽_q(E)` from the Euler product, with explicit generators `1`, `(π − m)/n` | over a function field the rank-2 rung is a theorem because Frobenius supplies the second point; over `ℚ` no endomorphism does (`End_ℚ(E) = ℤ` for 389a1). The analogue "E over `ℚ(E)`" has rank `r + 1` (the identity map), not `2r` | recorded in CS-R2 (what `ℚ` lacks) | CS-R2 |
+| Stage 12(D): `#Ш(E/𝔽_{p^k}(E)) = (n·v_k)²` grows along the tower `𝔽_{p^k}` (`v_k` the index of `ℤ[π^k]` in `ℤ[π]`) | the function-field shadow of Iwasawa's growth of `Ш` along `ℚ_n` (12(C)); here the growth is the conductor of `ℤ[π^k]` | recorded under Leads as `[speculation]`; no further stage | — |
+| Stage 12(D): `a_p = 0` gives rank 4 over `𝔽_{p²}(E)` | the rank of `E(K)` is the rank of `End_K`, 4 for a quaternion order: the top rung of the point ladder over function fields, twin of `ρ(E × E) = 6` for supersingular `E` over `𝔽_{p²}` | recorded; the regulator (reduced norm form) and `Ш` not computed | — |
+| Stage 12(D): the supersingular rows over `𝔽_p` | `#Ш = n²` follows from Milne's Theorem 3 (`#Ш·|det| = 4q − a²`, `Hom_k = End_{𝔽_p}`, commutative of rank 2 over a prime field), not from his Corollary, which assumes ordinary | recorded (`[hand]` from `[source, P]`) | — |
+| Stage 12(D): in Lean | the identity is algebra once the Euler product is rational: `∏(1 − α_iα_jT)` with `α + β = a`, `αβ = q` and the degree-form determinant are ring identities; the content (Milne's theorem, `E(K) = E(k) ⊕ End`) is not in any library | out of scope for S51: a ring-identity file would add no content; recorded for the review | — |
 | Stage 10(a), twin: the Hodge classes of `Eⁿ` are the spin singlets of `2k` fermions on `n` orbitals (Weyl–Paldus at `S = 0`), and CM breaks `SU(2)` to `U(1)` | a physical reading of the counts and of the span by products of divisors (singlet pairs) | pursued: `docs/PHYSICS-LINKS.md` A19 | — |
 
 ## Stage 0(a): library scan (26 Nov 2026)
@@ -2821,3 +2828,80 @@ response coefficient (`a₂`), the same pairing of a Gram determinant with an `L
   only at `n₃₈₉ = 97`.
 - **Landscape.** Katz's `p`-adic `E₂` enters as `c`, the same `E₂` whose `Γ₀(p)`-corrected form `E₂(z) − pE₂(pz)` is the
   eta quotient's log-derivative (stage 1). Here `E₂` is evaluated at one curve, through Frobenius.
+
+## Stage 12(D) (R5, script): BSD at rank 2 over a function field, from the Euler product (27 Nov 2026)
+
+`scripts/numerics/function_field_bsd.py`, `[script]`, integers and rationals, under a second. Sources:
+`docs/S51-SOURCES.md` §6 (Milne 1968, Theorem 3 and its Corollary, `[source, P]`; Tate's Bourbaki talk, conjectures
+(B), (C), (d)). Stage 5(d) recorded the statement as the twin of the Artin–Tate formula. This stage computes the
+point side on its own terms: the `L`-function from its Euler product, and the Mordell–Weil group, its torsion and its
+regulator by separate counts.
+
+**Objects.**
+- The **function field** `K = 𝔽_q(C)` of a curve `C` over `𝔽_q`: the rational functions on `C`. Here `C` is itself an
+  elliptic curve. Its **places** are the closed points `v` of `C` (Galois orbits of points over `𝔽̄_q`), each with a
+  residue field `𝔽_{q^{d(v)}}`, `d(v)` its degree. They play the role the primes play for `ℚ`.
+- A **constant curve** `E/K`: an elliptic curve over `𝔽_q` regarded over `K`. It has good reduction at every place,
+  and at `v` the reduction is `E` over `𝔽_{q^{d(v)}}`, with Frobenius trace `a_v = a_{q^{d(v)}}(E)`.
+- Its **`L`-function** `L(E/K, T) = ∏_v (1 − a_vT^{d(v)} + q^{d(v)}T^{2d(v)})^{−1}`, `T = q^{−s}`, the centre
+  `s = 1` being `T = 1/q`.
+- Its **Mordell–Weil group** `E(K)`, the `K`-points of `E`, which are the maps `C → E` over `𝔽_q`. A map is a
+  translate of a homomorphism, so `E(K) = E(𝔽_q) ⊕ Hom_{𝔽_q}(C, E)`.
+- For `C = E`: `Hom = End_{𝔽_q}(E)`, an order `O` in `ℚ(π)` containing `ℤ[π]` with index `n`. The **height pairing**
+  is the trace form `⟨φ, ψ⟩ = deg(φ + ψ) − deg φ − deg ψ` (Milne's Theorem 3), and the regulator is its determinant.
+  `Ш(E/K) = Br(E × E)`.
+
+**Morphisms.** Grouping the places by degree turns the Euler product into a sum over extension fields:
+`log L(E/K, T) = Σ_j #C(𝔽_{q^j})·a_{q^j}(E)·T^j/j`, since `Σ_{d∣j} d·N_d = #C(𝔽_{q^j})` (`N_d` places of degree
+`d`). The map `φ ↦ 1 + π` on `End` has kernel the points of the quadratic twist, so `deg(1 + π) = #E^tw(𝔽_q)`.
+
+**Result** `[script]`.
+- **The Euler product is rational.** It is computed to degree 12 from point counts. Times
+  `D(T) = (1 − a_qT + qT²)(1 − qa_qT + q³T²)` (the factors from `H⁰(C)` and `H²(C)`) it is the polynomial
+  `(1 − qT)²·(1 − (a_q² − 2q)T + q²T²)` exactly: coefficients 5 to 12 vanish.
+- **Rank 2** (`E = C`; E_i, 11a1, 37a1, 389a1 at every good odd `p ≤ 23`, 30 cases): `L` vanishes to order exactly 2
+  at `T = 1/q`, with leading coefficient `L* = (4q − a²)/#E(𝔽_q)²` in `u = 1 − qT`. On the Mordell–Weil side, computed
+  separately:
+  - `#E(K)_tors = #E(𝔽_q)`;
+  - the Gram matrix of the trace form on `ℤ[π]` is `[[2, b], [b, 2q]]`, with `b = #E^tw(𝔽_q) − 1 − q`, which equals
+    `a`;
+  - `n` is found by the torsion test of 5(d), and `Reg = (4q − a²)/n²`.
+
+  Then **`L* = #Ш·Reg/#E(K)_tors²` with `#Ш = n²`**: the BSD formula at rank 2, exactly. The factors `log q` cancel
+  between `L*` and the heights.
+- **Over `𝔽_{p²}`** (ordinary, 22 cases): `End` is unchanged, `n₂ = n·|a|`, and the identity holds with
+  `#Ш = (n·a)²`. For example `Ш(E_i/𝔽₁₆₉(E_i))` has order 144, and 389a1 over `𝔽₂₈₉(E)` has order 144.
+- **Rank 4** (`a_p = 0`, 8 cases): over `𝔽_{p²}` Frobenius is the scalar `−p`, `End` becomes a quaternion order of
+  rank 4, and `L·D = (1 − qT)⁴`: a zero of order 4.
+- **Rank 0** (non-isogenous `E′` over `𝔽_p(C)`, 28 cases): `L(E′/K, 1/q) = (a − a′)²/#E′(𝔽_q)² = #Ш/#tors²` with
+  `#Ш = (a − a′)²`, Milne's corollary.
+- **The two ladders** (F): `L* = ((4q − a²)/q)·q/#E(𝔽_q)²`, with `(4q − a²)/q` stage 5(d)'s Artin–Tate leading
+  coefficient of `E × E`. Rank 2 is `ρ − 2`, `Reg·n²` is `|disc NS|` modulo the hyperbolic plane, and `Ш` is `Br`.
+
+Milne's Theorem 3 is the identity `#Ш·|det| = q·∏_{a_i ≠ b_j}(1 − a_i/b_j) = 4q − a²` for this case. The script
+checks it in BSD form against an independently computed `L`-function. Nothing here is new.
+
+**Worked example: 389a1 at `p = 11`.** `#E(𝔽₁₁) = 16`, so `a = −4`. The Euler product starts
+`L = 1 − 64T + …` (`#E(𝔽₁₁)·a = 16·(−4)`), and `L·D = (1 − 11T)²(1 + 6T + 121T²)` with
+`D = (1 + 4T + 11T²)(1 + 44T + 1331T²)`. At `T = 1/11` the remaining factor is `1 + 6/11 + 1 = 28/11` and
+`D(1/11) = (16/11)·16 = 256/11`, so `L* = 28/256 = 7/64`. On the other side:
+- the twist has `#E^tw(𝔽₁₁) = 8`, so `b = 8 − 12 = −4 = a`; the Gram matrix is `[[2, −4], [−4, 22]]`, of
+  determinant 28;
+- `E(𝔽₁₁)` contains all four 2-torsion points, so `(π − 1)/2` is an endomorphism and `n = 2`; then `Reg = 28/4 = 7`
+  and `#Ш = 4`;
+- `#Ш·Reg/#tors² = 4·7/16² = 7/64`.
+
+**The curve 389a1 has rank 2 over `𝔽₁₁(E)`, with the generators `1` and `(π − 1)/2`.**
+
+**Physical analogy** (analogy only). Over a finite field, time evolution (Frobenius) is itself a symmetry of the
+system, and it supplies the second conserved charge. Over `ℚ` there is no such symmetry to borrow, and the rank-2
+points have to be found one by one, as `(0, 0)` and `(−1, 1)` were.
+
+**Ladder line.**
+- **Rung.** Rung 2 of the point ladder holds as a theorem with explicit generators over every `𝔽_p(E)`, on the
+  reductions of 389a1 themselves. Rungs 0 and 4 hold there too.
+- **Twin.** The cycle ladder's `E × E` over `𝔽_p`, `ρ = 4` and `#Br = n²` (5(d)): one formula seen from the two
+  columns. Points of `E/K` are cycles (graphs) on `E × E`, the height is the intersection form, and `Ш` is `Br`.
+- **The eta quotient.** It does not enter.
+- **Landscape.** `E_i` (the rows `n = 2, 4`) and the reductions of the level-11 curve (`n = 1`). 11a1 at 19 is
+  supersingular, rank 4 over `𝔽₃₆₁`.
