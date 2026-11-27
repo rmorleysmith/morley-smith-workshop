@@ -49,6 +49,18 @@ valuable to show how we reached our conclusions and what concepts took us there.
   session to please continue onwards, using a loop if not requiring input from me. As you can see, if I spot
   something which stands out, I bring it up and we weave it in. I find it useful to step back often and take a look
   at where we've come from and where we're going."
+- **27 Nov 2026, in a side session, after step 4** (found in that session's entry A23 of
+  `docs/PHYSICS-LINKS.md`; not relayed by message): "Jumping in here with an observation that it seems convenient
+  that dimensions 10 and 16 are the exact dimensions required for bosonic string theory - right? This fits with our
+  observation of Ramanujan's Tau and the fermionic connection with the zeta function." And then: "N=4, indeed, this
+  is where a yang mills superstring theory comes into play, is there anything we can learn here, or any experiments
+  we can pertaining to this diagnosis? It's probably not worth pursuing right now since it would be a lot of work
+  from a different angle, but it can be written down."
+  The side session checked the ideas log: `𝒩 = 4` Yang–Mills was given before (27 Oct 2026); the reading of step
+  4's counts 10, 16, 20, 28, 70 is new. Its entry A23 corrects the terms (the bosonic string needs 26 dimensions,
+  the superstring 10, and `26 = 10 + 16` is the heterotic string) and writes down five experiments. Two of them
+  touch this loop: the relation among the three pairings `ω₀₁ω₂₃`, `ω₀₂ω₁₃`, `ω₀₃ω₁₂` of step 4 read as the first
+  Bianchi identity (Leads), and step 7(e).
 
 ## The steps
 
@@ -1420,6 +1432,11 @@ which newforms theta series reach.
   `cusp37a` and `−1` on `cusp37b` `[hand]`: the sign of the functional equation of the rank-1 form read from two
   lattices being dual to each other. In Lean it needs the two isometries as integer matrices and TauCeti's
   `ThetaSeries/Fricke.lean`. It would give "odd order" for `cusp37a` with no input.
+- **The three pairings and the Bianchi identity** (the owner's side-session remark after step 4, 27 Nov 2026;
+  `docs/PHYSICS-LINKS.md` A23). In step 4's top block the products `ω₀₁ω₂₃`, `ω₀₂ω₁₃`, `ω₀₃ω₁₂` span a space of
+  dimension 2. The one relation among them, with its signs, is one evaluation in step 4's model
+  (`wedge_support`), and A23 reads it as the first Bianchi identity of a curvature tensor, with
+  `20 = n²(n² − 1)/12` the number of components of the Riemann tensor in four dimensions `[hand]`. Not done.
 
 ## Queue
 
