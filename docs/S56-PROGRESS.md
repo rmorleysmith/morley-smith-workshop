@@ -60,6 +60,31 @@ equations, graded). His "shear" is read as `τ ↦ τ + b`: a fractional shear m
 `N` by `e^{2πi·bN}`, a twist by a character (`S56-PICTURES.md` §5, `[hand]`). This replaces the reading "the
 lattice multiplying itself" above, which was the assistant's guess.
 
+27 Nov 2026 (evening, same side session), verbatim:
+
+> This is absolutely key to our arguments because clearly there is a continuation here. What comes next here? We
+> recall that Riemann's Zeta is proven to encode where the primes are, where does it fit in here? It's obviously the
+> perfectly correct symmetry in the 4 curves, but that implies continuation here doesn't it?
+
+Answer given (the assistant's; grades as marked):
+
+- **Where zeta is.** A point pinned at 1 at every prime is an Euler factor `(1 − p·p^{−s})^{−1}`, a factor
+  `ζ(s − 1)`. So `L(H²(E_ρ × E_ρ), s) = ζ(s − 1)³·L(s − 1, χ₋₃)·L(ψ², s)`: the four curves are three zetas and one
+  Dirichlet `L`-function. `[script]` at `i` (`s54_cm_ladder.py`); `[hand]` at `ρ`; the prime-by-prime statement is
+  `[Lean]` (`trace_H2_curve27`). Tate's conjecture reads: the order of the pole at `s = 2` is the number of curves.
+- **Zeta is also ring 0.** The moment `k = 0` (count of lattice points) has Dirichlet series `6ζ(s)L(s, χ₋₃)`, the
+  zeta function of `ℚ(ω)` (S56 stage 4).
+- **Continuation.** Each rung `k` has `L(ψᵏ, s) = Σ M_k(N)N^{−s}`. Hecke (1918–20): it continues to the plane with
+  `s ↔ k + 1 − s`. In the picture, locally: `α ↦ p/α = ᾱ`, inversion in the circle of radius `√p`, which swaps the
+  two families of strands. Globally: the inversion `τ ↦ −1/τ` of the theta series (Poisson summation on the
+  lattice). With the owner's shear `τ ↦ τ + b` these generate the modular group.
+- **What it would say about primes.** `ζ` locates the primes; `L(ψᵏ, s)` locates the angles of the lattice points
+  above them. No zero on `Re s = 1 + k/2` gives equidistribution of the angles (Hecke); the Riemann hypothesis for
+  `L(ψᵏ)` would give the square-root error. The certified proof of 20 Nov 2026 covers Dirichlet `L`-functions, not
+  these. No claim is made here.
+- **Next, proposed for the loop:** stage 4 (ring 0 = Dedekind zeta), then a new stage "the `L`-function of a rung":
+  `L(ψᵏ, s)` as the Mellin transform of `F_k`, the functional equation from the inversion, search TauCeti first.
+
 The list he refers to is the four directions and the limit in `docs/S56-PLAN.md`, recorded as stated to him.
 `~/Math/private/ideas/IDEAS-LOG.md` was not consulted for this entry (the directions are the assistant's, the
 judgement that the path "might lead to new places" is his).
