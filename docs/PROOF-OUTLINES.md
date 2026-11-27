@@ -5234,3 +5234,18 @@ for 5.
 8. **Half-differences**: `q`-expansions are linear on modular forms of one group, so `(θ_c − θ_d)/2` has
    coefficients `(r_c(2m) − r_d(2m))/2`; at `m = 0` both counts are 1 (only the zero vector has `Q = 0`, by
    positivity).
+
+### S52 step 3(b). Shell counts and the first coefficients of `form37a` (`tau-track/TauTrack/S52/Shells37.lean`, 27 Nov 2026)
+
+`[Lean]`, standard axioms; the counts are checked by the kernel; no named input.
+1. **Columns of `G⁻¹`.** `y = A eᵢ/37` has `G y = eᵢ` (from `G·A = 37`), so `⟨x, y⟩ = xᵢ` and `Q(y) = Aᵢᵢ/37`.
+2. **The box.** Cauchy–Schwarz for the positive form: `xᵢ² = ⟨x, y⟩² ≤ Q(x)·Q(y)`, that is `37xᵢ² ≤ Q(x)Aᵢᵢ`.
+3. **Coordinates.** Every lattice point is `point (a, b, c, d)` for unique integers, and its norm is the integer
+   `qf G a b c d`.
+4. **The shell is a filtered box.** If `Q(x) = n` and `n·Aᵢᵢ < 37(bᵢ + 1)²` then `xᵢ² < (bᵢ + 1)²`, so
+   `|xᵢ| ≤ bᵢ`. So the shell is the image, under the injective `point`, of the points of the box with `qf = n`.
+5. **Count.** The size of a filtered product of four intervals is a fourfold sum of indicators; each sum over
+   `−b, …, b` is a sum over `range (2b + 1)` shifted by `b` (`sumZ_eq`).
+6. **Evaluation.** `shellCount G … (2m)` for `m < 13` against the list, by `decide +kernel`, for each lattice.
+7. **Coefficients.** `a_m = (r_C(2m) − r_D(2m))/2` (step 3(a)) with the two lists, case by case.
+

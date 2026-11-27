@@ -56,7 +56,7 @@ valuable to show how we reached our conclusions and what concepts took us there.
 |---|---|---|---|
 | 1 | CS-R1, the bottom rung: rank 0 on the level-11 curves | **done** (27 Nov 2026): for 11a3 the descent image is trivial, rank 0, `#E(ℚ) = 5`; for 11a1 rank 0 by the 5-isogeny (1(b)); BSD for 11a1 from three inputs. `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` (1(c)); the parity route replaces the real cut on 37a1 (1(d)). Step 1 complete | `TauTrack/S52/Cubic44.lean`, `ParityObstruction.lean`, `Rank11.lean`, `Isogeny11.lean`, `BSD11Three.lean`, `Selmer11.lean`, `CubicCoords.lean`, `Parity37.lean` |
 | 2 | Stage 7's modular symbols in Lean. At 11 the value `1/5` is S36's (`Manin/Level11*.lean`); the target is levels 37 and 389: `T₂` on Manin symbols, then `∫₀^{i∞} f = 0` for the rank-2 form from a certificate | **in progress**: 2(a) done (the Hecke relation on every path; symbols as functions of the bottom row); 2(b) done (`T₂` on symbols, `hecke_two_rowSym`); 2(c) done (the certificate theorem; at level 37, `∫₀^{i∞} f = 0` for `a₂ = −2`); 2(d) done (**level 389: `∫₀^{i∞} f = 0` for `a₂ = −2`**); 2(e) done (**under `Modularity389`, order of vanishing at least 2, and `rank ≤ order` for 389a1**). Step 2 complete | `TauTrack/S52/ManinHecke.lean`, `ManinT2.lean`, `ManinSystem.lean`, `Level37.lean`, `Level389.lean`, `Analytic389.lean` |
-| 3 | CS-L37: the level-37 newform (planned from eta quotients at level `37m`; done instead from theta series of quaternion lattices at level 37) | **in progress**: 3(a) done (four lattices of level 37 in Lean, their theta series as modular forms on `Γ₀(37)`, `form37a = (θ_C − θ_D)/2` with constant term 0; by script its expansion is that of 37a1 and `T₂ = −2`). Next 3(b): the shell counts in Lean | `S52/Theta37.lean`; `genus37.py`; sheet CS-L37 |
+| 3 | CS-L37: the level-37 newform (planned from eta quotients at level `37m`; done instead from theta series of quaternion lattices at level 37) | **in progress**: 3(a) done (four lattices of level 37 in Lean, their theta series as modular forms on `Γ₀(37)`, `form37a = (θ_C − θ_D)/2` with constant term 0; by script its expansion is that of 37a1 and `T₂ = −2`). 3(b) done (the shells `Q ≤ 24` of the four lattices counted in Lean; **the coefficients of `form37a` up to `q¹²` are those of 37a1**, `qExpansion_form37a_coeff_eq`). Next 3(c): the cusp 0 | `S52/Theta37.lean`, `S52/Shells37.lean`; `genus37.py`; sheet CS-L37 |
 | 4 | Codimension 2 on `E⁴` in Lean | not started | — |
 | 5 | The family `Fam`, with `IsPolarisedBy H (seedP Z)` | not started | — |
 | 6 | Stage 13's Lefschetz step in Lean | not started | — |
@@ -856,6 +856,90 @@ in TauCeti or Mathlib. The neighbour search is therefore the script's, and Lean 
 | Step 3(a): a witness for `Modularity37` | needs a `Newform` (an eigenform of every `T_n`, new at 37) and `a_n(f) = a_n(E)` for every `n`. The second is the modularity theorem for 37a1 | stays an input; see the sheet | CS-L37 |
 | Step 3(a): the same construction at 389 | the genus of the maximal order of the algebra ramified at 389 has many classes (the class number is `g + 1 = 33`); the rank-2 form is a combination of their theta series | not attempted: a larger certificate, same Lean template (`Gram37` with 389 for 37) | — |
 
+## Step 3(b): the shells in Lean, and the first twelve coefficients of the form (27 Nov 2026)
+
+`tau-track/TauTrack/S52/Shells37.lean`: `[Lean]`, standard axioms, no `sorry`; `lake build` passes (24665 jobs).
+No named input and no script: the counts are evaluated by the kernel. Outline: `docs/PROOF-OUTLINES.md`, "S52
+step 3(b)".
+
+**Where we came from, where we are going.** Step 3(a) put `form37a = (θ_C − θ_D)/2` in Lean with coefficients
+`(r_C(2m) − r_D(2m))/2`, the shell counts themselves known only by script. This step counts the shells in Lean,
+so the expansion `q − 2q² − 3q³ + …` is now a theorem up to `q¹²`. Twelve is the number the eigen-equation needs:
+the Sturm bound on `Γ₀(37)` is 6, and `T₂` reads the coefficient `2n` (CS-L37, 3(d)). Next: the cusp 0 (3(c)).
+
+**Objects and morphisms.**
+- The **shell** of a lattice `L` at `n`: the set of `x ∈ L` with `Q(x) = n` (TauCeti's `vectorsOfNorm`); its size
+  is the representation number `r_L(n)`.
+- **Integer coordinates**: the isomorphism `ℤ⁴ → L` (`Gram37.coordEquiv`), under which `Q` becomes the polynomial
+  `qf G a b c d = xᵀGx` (`Gram37.norm_point`).
+- The **box** `|xᵢ| ≤ bᵢ` in `ℤ⁴`, and `shellCount G b₀ b₁ b₂ b₃ n`: the number of its points with `xᵀGx = n`, a
+  function on integers that the kernel evaluates.
+- The **columns of `G⁻¹`**: the vector `yᵢ` with `G·yᵢ = eᵢ`. Pairing with it reads off a coordinate,
+  `⟨x, yᵢ⟩ = xᵢ`, and `Q(yᵢ) = (G⁻¹)ᵢᵢ = Aᵢᵢ/37`.
+
+**Result** `[Lean]`.
+- `Gram37.coord_sq_le`: **`37·xᵢ² ≤ Q(x)·Aᵢᵢ`** for every `x`. It is the Cauchy–Schwarz inequality
+  `⟨x, yᵢ⟩² ≤ Q(x)·Q(yᵢ)` (Mathlib's `apply_mul_apply_le_of_forall_zero_le`).
+- `Gram37.representationNumber_eq_shellCount`: if `n·Aᵢᵢ < 37·(bᵢ + 1)²` for each `i`, then
+  `r_L(n) = shellCount G b₀ b₁ b₂ b₃ n`.
+- `shells_gramA`, `shells_gramB`, `shells_gramC`, `shells_gramD`: the shells `Q = 2m`, `m ≤ 12`:
+
+  | | box | `r(2m)`, `m = 0, …, 12` |
+  |---|---|---|
+  | `A` | `3, 2, 1, 1` | 1, 2, 2, 4, 2, 4, 8, 4, 10, 6, 12, 12, 16 |
+  | `B` | `2, 2, 2, 1` | 1, 0, 2, 2, 6, 4, 8, 6, 10, 10, 12, 6, 20 |
+  | `C` | `3, 1, 1, 1` | 1, 2, 0, 0, 6, 2, 14, 4, 10, 14, 16, 4, 12 |
+  | `D` | `2, 2, 2, 1` | 1, 0, 4, 6, 2, 6, 2, 6, 10, 2, 8, 14, 24 |
+
+- `qExpansion_form37a_coeff_eq`: **the coefficients of `form37a` up to `q¹²` are
+  `0, 1, −2, −3, 2, −2, 6, −1, 0, 6, 4, −5, −6`.**
+- `qExpansion_form37b_coeff_eq`: those of `form37b` are `0, 1, 0, 1, −2, 0, 0, −1, 0, −2, 0, 3, −2`.
+- `shells_add_eq`: `r_A(2m) + r_B(2m) = r_C(2m) + r_D(2m)` for `m ≤ 12`.
+
+**Worked example: lattice `C`, shells up to `Q = 24`.** Here `37·G⁻¹` has diagonal `20, 6, 4, 4`. The bound
+`37·xᵢ² ≤ 24·Aᵢᵢ` gives `x₀² ≤ 12.97`, `x₁² ≤ 3.89`, `x₂² ≤ 2.59`, `x₃² ≤ 2.59`, so `|x₀| ≤ 3` and the others are
+at most 1: a box of `7·3·3·3 = 189` points holds every shell up to 24. (The second bound is tight: `24·6 = 144`
+against `37·4 = 148`.) The kernel evaluates `Q` on the 189 points thirteen times. First shells: `Q = 2` at
+`±(1, 0, 0, 0)` only; nothing at `Q = 4` or `6`. For `D` the box has 375 points and the first shells hold 0, 4, 6.
+So `a₁ = (2 − 0)/2 = 1`, `a₂ = (0 − 4)/2 = −2`, `a₃ = (0 − 6)/2 = −3`.
+
+**The picture.** The points with `Q ≤ n` fill an ellipsoid. The smallest box around it touches it on each face at
+one point, and that point is a multiple of the corresponding column of `G⁻¹`; the half-width of the box in the
+direction `i` is `√(n·(G⁻¹)ᵢᵢ)`. Cauchy–Schwarz is the statement that the ellipsoid lies between the two parallel
+faces. Counting a shell is then finite: walk the integer points of the box and keep those on the ellipsoid of
+level exactly `n`.
+
+**Analogy** (analogy only). For a Gaussian with precision matrix `G` the variance of one coordinate alone is
+`(G⁻¹)ᵢᵢ`, not `1/Gᵢᵢ`: the other coordinates can conspire to carry the point further out. The box of the
+ellipsoid is the same statement.
+
+**What is not proved.** Nothing beyond `q¹²` is counted, and nothing here says the coefficients continue as those
+of the curve. Cuspidality and the eigen-equation are 3(c) and 3(d).
+
+**Search record.** TauCeti: `representationNumber` is `Set.ncard` of `vectorsOfNorm`; `ofGramMatrixBasisFunEquiv`
+with `coe_ofGramMatrixBasisFunEquiv_apply` gives the integer coordinates; the root-lattice files count shells by
+classifying the vectors by hand, and `StoredGenusCertificate` states shell counts as fields to be supplied. No
+general "count over a box" lemma was found, so `coord_sq_le` and `representationNumber_eq_shellCount` are new here.
+Mathlib: `LinearMap.BilinForm.apply_mul_apply_le_of_forall_zero_le` (Cauchy–Schwarz for semidefinite forms).
+
+**Ladder line.**
+- **Rung.** Rung 1: the candidate form of 37a1 has its first twelve coefficients in Lean.
+- **Twin.** S51 10(a) counted classes of cycles; here the count is of lattice points, with a certificate that is
+  only a box.
+- **The eta quotient.** Not used.
+- **Landscape.** The same two lemmas count any shell of any lattice given with `N·G⁻¹`; the cost is the volume of
+  the box.
+
+**Ledger rows** (S52, step 3(b)).
+
+| From | Implication | Status | Where |
+|---|---|---|---|
+| Step 3(b): `a₁, …, a₁₂` of `form37a` | enough for `T₂ form37a = −2 form37a` by the Sturm bound: `a_{2n} + 2a_{n/2} = −2a_n` for `n ≤ 6` holds on the list (`−2 = −2·1`; `2 + 2 = −2·(−2)`; `6 = −2·(−3)`; `0 − 4 = −2·2`; `4 = −2·(−2)`; `−6 − 6 = −2·6`) `[hand]` | open in Lean, 3(d) | CS-L37 |
+| Step 3(b): `a₁ = 1` | `form37a ≠ 0`, so its `L`-function is not identically zero once it is a cusp form | recorded; used in 3(e) | CS-L37 |
+| Step 3(b): `shells_add_eq` | with the Sturm bound (6) it gives `θ_A + θ_B = θ_C + θ_D` as modular forms | recorded; a corollary once the Sturm bound is set up in 3(d) | CS-L37 |
+| Step 3(b): the box lemma is general | shells of the level-389 lattices by the same lemmas (`Gram37` with 389) | not attempted; see step 3(a)'s row on 389 | — |
+| Step 3(b): the script's shell counts | the script (3(a)) and the kernel agree on all 52 counts | checked: the lists in `Shells37.lean` are the script's output | `genus37.py` |
+
 ### CS-L37: the form of level 37 in Lean (sheet written after step 3(a), 27 Nov 2026)
 
 **Target.** A cusp form `f` of weight 2 on `Γ₀(37)` in Lean with `a₁ = 1` and `T₂ f = −2f`, built from our
@@ -870,7 +954,8 @@ lattices, so that step 2(c) gives `∫₀^{i∞} f = 0` with no named input. Bey
 taken: the theta route stays at level 37 and every lattice is checked by a short Lean term. 3(a) is done.
 
 **What is missing, in order.**
-- **3(b) The shell counts in Lean.** `r_L(2m)` is `Set.ncard` of a shell of `IntegralLattice.vectorsOfNorm`. Needed:
+- **3(b) The shell counts in Lean. Done** (step 3(b), `Shells37.lean`): the box comes from Cauchy–Schwarz against
+  the columns of `G⁻¹`, not from the squares. As planned: `r_L(2m)` is `Set.ncard` of a shell of `IntegralLattice.vectorsOfNorm`. Needed:
   a bijection of the shell with the integer vectors in a box with `xᵀGx = 2m` (the box from the squares: for `C`,
   `|d| ≤ √(8m/37)`, and so on), then a count by `decide +kernel`. For `m ≤ 12` the boxes hold about a thousand
   points. TauCeti's `StoredGenusCertificate` has to certify the same kind of statement; read how it does it first.
@@ -969,8 +1054,8 @@ which newforms theta series reach.
 | 5d | Step 2(d): at level 389, `∫₀^{i∞} f = 0` for the form with `a₂ = −2`: the central value of the rank-2 curve vanishes, with even sign | 2(d) | done |
 | 5d′ | Step 2(e): for a newform of level 389 with the coefficients of 389a1 (a modularity input, as `Modularity37`), the analytic order at `s = 1` is at least 2: `L(f, 1) = 0` from 2(d), and the order is even (S51 stage 11, `a₃₈₉ = +1`) | 2(e) | done |
 | 5e | Step 3(a): four quaternary lattices of level 37 and their theta series on `Γ₀(37)`; `form37a = (θ_C − θ_D)/2` | 3(a) | done |
-| 5f | Step 3(b): the shell counts `r_C(2m)`, `r_D(2m)` in Lean for `m ≤ 12`, hence `a₁, …, a₁₂` of `form37a` | 3(b) | next |
-| 5g | Step 3(c): `form37a` is a cusp form (the cusp 0 by theta inversion) | 3(c) | not started |
+| 5f | Step 3(b): the shell counts `r_C(2m)`, `r_D(2m)` in Lean for `m ≤ 12`, hence `a₁, …, a₁₂` of `form37a` | 3(b) | done (and the same for `A`, `B`, `form37b`) |
+| 5g | Step 3(c): `form37a` is a cusp form (the cusp 0 by theta inversion) | 3(c) | next |
 | 5h | Step 3(d), 3(e): `T₂ form37a = −2 form37a` by the Sturm bound; then `∫₀^{i∞} form37a = 0` from step 2(c), no input | 3(d), 3(e) | not started |
 | 5i | Steps 4–7 of the table above | 4–7 | not started |
 | 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |
