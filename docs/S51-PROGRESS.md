@@ -52,7 +52,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 10(a) | T2 `[script]` (`scripts/numerics/codim2_powers.py`). **Codimension 2 on `Eⁿ`: the counts, the span by products of divisors, and the pole at `s = 3`.** `dim Hdg⁴(Eⁿ) = n²(n² − 1)/12` without CM and `C(n, 2)²` for `E_i`, exactly from weights (`n ≤ 12`); in every even degree the counts are Narayana numbers and `C(n, k)²`. For `n ≤ 6` products of divisors span `Hdg⁴`, by a squeeze between ranks over `𝔽_p` and over `ℚ`. `tr(Frob_p ∣ H⁴(Eⁿ)) = d₀p² + d₂p(a_p² − p) + d₄(a_p⁴ − 3a_p²p + p²)` exactly at every good `p < 10⁵`. The means of `tr/p²` give `d₀` for 11a1, `C(n, 2)²` for `E_i` at split primes, and `(C(n, 2)² + C(n, 2))/2` over all primes, within five standard errors | done 27 Nov 2026 | see git log |
 | 10(b) | T2 `[Lean]` (`TauTrack/S51/CodimTwo.lean`). **For `n = 2, 3`, with and without CM, the Hodge classes of `Eⁿ` in degrees 2 and 4 are spanned over `ℚ` by the divisor classes and by their products, of dimensions `3, 6` / `4, 9` (degree 2) and `1, 6` / `1, 9` (degree 4).** Coordinate model of `Λ^k ℚ^{2n}` by bitmasks; Hodge classes = common kernel of the Lie algebra (`e, f` for `SL₂`; `J` for `U(1)`); a squeeze in integers (`ker_eq_range_of_cert`) with certificates from `codim2_lean_certs.py`, checked by `decide +kernel`. Standard axioms. `n = 4` is certified by script only: its kernel check exhausted 42 GB | done 27 Nov 2026 | see git log |
 | 10(c) | T2 `[script]` (`codim3_index.py`). **Products of `k` divisors span `Hdg^{2k}(Eⁿ)` over `ℚ` for `2k ≤ n ≤ 6`; at `E⁶`, codimension 3, of dimension 175 (no CM; Narayana `N(7, 4)`) and 400 (`E_i`). Over `ℤ`, products of divisors span `Hdg⁴(Eⁿ, ℤ)` for `n = 2, 3, 4`, both cases (index 1, by Smith normal form).** | done 27 Nov 2026 | see git log |
-| 11 | R4: `w = −1 ⇒ L(f, 1) = 0` at every level, from TauCeti's Fricke functional equation; the analytic half for 37a1 | | |
+| 11 | R4 `[Lean]` (`AnalyticHalf37.lean`). **A newform of prime level `p`, weight 2, trivial nebentypus, with `a_p = −1`, has odd analytic rank** (`odd_analyticRank_of_coeff_prime_eq_neg_one`, from TauCeti's `a_p = −ε_p`, Fricke sign and parity theorems). **Under `Modularity37`, every continuation of `L(37a1, s)` vanishes to odd order at 1, so `rank E(ℚ) = 1 ≤ ord`** (`finrank_le_analyticOrder_37a1`). Standard axioms. `w = −1 ⇒ L(f, k/2) = 0` at every level was already in TauCeti (`L_eq_zero_of_normalizedFrickeOperatorCusp_eq_smul`) | done 27 Nov 2026 | see git log |
 | 12 | R5: rank two by special cycles. **An attempt, on the owner's direction (see CS-R2): targets (A)–(F), one sub-stage each;** the sheet CS-R2 after the attempt | | |
 | 13 | T3, T4: the seed `P₀`; Schoen, the sixfold; exterior powers (CS5) | | |
 | 14 | E5: eta quotients spanning cusp forms; the bridge to S50 (record only) | | |
@@ -73,7 +73,7 @@ novelty, or progress on the Hodge conjecture or BSD. Unrefereed claims are cited
 | 8 | `r ≤ rank` for 37a1, 389a1, 5077a1 | R2 | `[Lean]` | 8 | done: `1 ≤ rank` (TauCeti), `2 ≤ rank`, `3 ≤ rank` for 37a1, 389a1, 5077a1, each curve torsion-free |
 | 9 | Exact ranks by 2-descent | R3 | `[Lean]` | 9 | 9(a) done: `#Sel₂(37a1) = 2` by script, and a Lean route that needs no image at 2; 9(b) done: the parity at 2 in Lean, general and for the field of 148; 9(c) done: `rank 37a1 = 1`, `E(ℚ) ≅ ℤ`, `#Sel₂ = 2` in Lean; 9(d)(i) done: rank 389a1 = 2 and rank 5077a1 = 3 by script, through `h = 1, 2` of the cubic fields; 9(d)(ii) done: `rank 389a1 = 2`, `E(ℚ) ≅ ℤ²`, `#Sel₂ = 4` in Lean, with class number 1 for the field of 1556; 9(d)(iii) done: `rank 5077a1 = 3`, `E(ℚ) ≅ ℤ³`, `#Sel₂ = 8` in Lean, with class number 2 for the field of 20308; 9(e)(i) done: `#Sel₂ = 2^r·#E[2]·#Ш[2]` for TauCeti's `Ш`, and `Ш[2] = 0` for 389a1 and 5077a1, in Lean; 9(e)(ii) done: `Ш(37a1)[2] = 0` and the generator class of `E(ℚ)/2E(ℚ)` in Lean. **Stage 9 complete** |
 | 10 | Codimension 2 on `Eⁿ` | T2 | `[script]`, `[Lean]` | 10 | 10(a) done: the counts `n²(n² − 1)/12` and `C(n, 2)²`, the span by products of divisors (`n ≤ 6`), and the pole at `s = 3` (Frobenius exact, means) by script; 10(b) done: `n = 2, 3` in Lean, both cases, degrees 2 and 4; 10(c) done: codimension 3 on `E⁶` (175, 400) spanned by triple products, and integral index 1 in codimension 2 for `n ≤ 4`, by script. Stage 10 complete |
-| 11 | The functional equation at level `N`; the analytic half for 37a1 | R4 | `[Lean]` | 11 | |
+| 11 | The functional equation at level `N`; the analytic half for 37a1 | R4 | `[Lean]` | 11 | done: TauCeti had the sign theorems; ours is the prime-level `a_p = −1` corollary and `rank ≤ ord` for 37a1 under `Modularity37` |
 | 12 | Rank two by special cycles | R5 | `[script]`, CS-R2 | 12 | to be attempted through targets (A)–(F) of CS-R2 |
 | 13 | Beyond products of divisors; the seed `P₀` | T3 | `[Lean]`, CS | 13 | |
 | 14 | Exterior powers of Hodge structures | T4 | `[Lean]` or CS5 | 13 | |
@@ -480,6 +480,9 @@ scope (with the reason). No row stays blank.
 | Stage 10(b): the certificate for `n = 4` needs `d = 2` | whether products of divisors span the **integral** Hodge classes of `H⁴(E⁴, ℤ)` (index of the `ℤ`-span in its saturation) is a separate question; `d = 2` here comes from the chosen left inverse and decides nothing | pursued: 10(c) `[script]`. The index is 1 for `n = 2, 3, 4`, both cases: products of divisors span `Hdg⁴(Eⁿ, ℤ)` over `ℤ`; `d = 2` was an artefact of the left inverse | 10(c) |
 | Stage 10(c): products of divisors span `Hdg⁴(Eⁿ, ℤ)` over `ℤ` for `n ≤ 4` | this is the integral Hodge conjecture for these classes, in the strongest form (products of divisors alone). The 10(b) certificates for `n ≤ 3` have `d = 1`, and `C·B = 1`, `1 − B·C = X·M` over `ℤ` already give `ker_ℤ M = range_ℤ B`: the Lean statement over `ℤ` needs only an integer version of `ker_eq_range_of_cert` | out of scope for S51: a short Lean lemma with no new mathematics; recorded here for whoever needs the integral form (the certificates are already in `CodimTwo.lean`) | — |
 | Stage 10(c): the integral index in codimension 3 on `E⁶` | the same Smith normal form on `924`-dimensional `Λ⁶`, with `2625` and `14040` generators | out of scope for S51: the rational span is the rung, and the integral question in codimension 2 is answered (`n ≤ 4`); the generator counts make it a long exact computation with nothing new expected at the ladder | — |
+| Stage 11: `rank ≤ ord` for 37a1 under `Modularity37` | the reverse inequality `ord ≤ 1` is Gross–Zagier with Kolyvagin (`L′(E, 1) ≠ 0` via the Heegner point of S48 8(b)); numerically `L′(E, 1) = 0.3059997738…` (stage 2) | out of scope for S51: `L′(E, 1) ≠ 0` needs the derivative of `ModularForm.L` at 1 bounded away from 0, a rigorous numerical integral that Mathlib's `L` does not yet support; Gross–Zagier is not formalised (CS-L37) | CS-L37 |
+| Stage 11: the same corollary at 389 and 5077 | `a_389(389a1) = +1`, `a_5077(5077a1) = −1` give even and odd parity, so `ord ≥ 2` and `ord ≥ 3` need more than the sign: for 389a1 the sign gives only `ord` even, i.e. `ord ≥ 2` once `L(E, 1) = 0` is known (stage 7: `L(E, 1)/Ω = 0` by modular symbols, `[script]`) | later: 12 (rank two), where `L(E, 1) = 0` at 389 is the starting point; a Lean `L(E, 1) = 0` needs the modular-symbol identity in Lean, not available | 12 |
+| Stage 11: `Modularity37` has no Lean witness | the input is satisfiable only through an explicit newform of level 37 in Lean (theta series of quaternary forms, or `η`-free constructions; plan CS-L37) | construction sheet CS-L37, unchanged | CS-L37 |
 | Stage 10(a), twin: the Hodge classes of `Eⁿ` are the spin singlets of `2k` fermions on `n` orbitals (Weyl–Paldus at `S = 0`), and CM breaks `SU(2)` to `U(1)` | a physical reading of the counts and of the span by products of divisors (singlet pairs) | pursued: `docs/PHYSICS-LINKS.md` A19 | — |
 
 ## Stage 0(a): library scan (26 Nov 2026)
@@ -2413,3 +2416,52 @@ orbitals is generated over the integers by products of singlet pairs, with no fr
   it is the index of products in `Hdg_ℤ`. Both indices are 1.
 - **The eta quotient.** Absent here.
 - **Landscape.** Known theorems over `ℚ` (Tankeev, Murasaki, Murty); no claim of progress.
+
+## Stage 11 (R4, Lean): the analytic half for 37a1 (27 Nov 2026)
+
+`tau-track/TauTrack/S51/AnalyticHalf37.lean`, `[Lean]`, standard axioms. Witness for the local input:
+`scripts/numerics/a37_nonsplit.py`. Named inputs: `Modularity37` (`docs/S51-INPUTS.md`, row 11). Outline:
+`docs/PROOF-OUTLINES.md`, "S51 stage 11".
+
+**Search first.** TauCeti (pin `522d48f`) already has the functional equation at level `N`
+(`frickeCompletedL_functional_equation`), the sign `i^k ε_N` (`LFunction/Sign.lean`), `w ≠ 1 ⇒ L(f, k/2) = 0`
+(`L_eq_zero_of_normalizedFrickeOperatorCusp_eq_smul`), the parity `(−1)^r = i^k ε_N(f)` (`LFunction/Parity.lean`),
+Atkin–Lehner signs (`AtkinLehner/Sign.lean`) and `a_p = −ε_p·p^{(k−2)/2}` at `p ∥ N`
+(`Newforms/BadPrime/AtkinLehner.lean`). So the first half of R4 is TauCeti's; this stage assembles the second.
+
+**Objects.**
+- A **newform** (primitive Hecke eigenform) `f` of level `N`, weight `k`: TauCeti's `Newform N k`, with `q`-expansion
+  `Σ a_n qⁿ`, `a_1 = 1`; `χ = 1` means it lives on `Γ₀(N)`.
+- Its **analytic rank**: the order of vanishing of Mathlib's entire `L(f, s)` at the centre `s = k/2`.
+- The **Fricke involution** (Atkin–Lehner `W_N`, `z ↦ −1/(Nz)`), with eigenvalue `ε_N(f) = ±1`; the **root number**
+  (sign of the functional equation) is `i^k ε_N`.
+- `E37Q`: 37a1 over `ℚ`, `y² + y = x³ − x`; `E37Q.LFunction`: Mathlib's Euler product of local factors.
+**Morphisms.** `f ↦ W_N f` (an involution of the new space); the Mellin transform `f ↦ Λ_N(s, f)`; a continuation
+`F` of the Dirichlet series of `E`, compared with `L(f, s)` by modularity.
+
+**Result** `[Lean]`.
+- `odd_analyticRank_of_coeff_prime_eq_neg_one`: level `p` prime, weight 2, `χ = 1`, `a_p(f) = −1` ⇒ the analytic rank
+  is odd. (`a_p = −ε_p`; `ε_p = ε_N` since `N = p`; `(−1)^r = i²·ε_N = −1`.)
+- Under `Modularity37`: `analyticOrderNatAt_eq` (every continuation's order at 1 is `f`'s analytic rank),
+  `analyticOrder_odd_37a1`, and `finrank_le_analyticOrder_37a1`: **`rank E(ℚ) ≤ ord_{s=1} L(E, s)`**, with the
+  rank 1 of stage 9(c).
+
+**What is not proved.** `ord ≤ 1` (Gross–Zagier, Kolyvagin); the input itself (CS-L37).
+
+**Worked example.** At 37 the reduction of `y² + y = x³ − x` is a node at `(5, 18)`; its tangents have slopes
+`(−1 ± √23)/2`, and 23 is not a square mod 37, so the node is non-split: `#Ẽ(𝔽₃₇) = 39 = 37 + 2`, `a₃₇ = −1`. Then
+`ε₃₇ = −a₃₇ = +1`, the root number is `i²·(+1) = −1`, and `L(E, s)` vanishes to odd order; numerically
+`L(E, 1) = 0` and `L′(E, 1) = 0.30599977…` (stage 2), order exactly 1, matching the Lean rank 1.
+
+**Physical analogy** (analogy only). The Fricke involution is a parity operator (`z ↦ −1/(Nz)`, a reflection of the
+strip across `|z| = 1/√N`); an odd state has a node at the reflection's fixed point, as `L(E, s)` has a zero at the
+centre.
+
+**Ladder line.**
+- **Rung.** Rank 1 on the point ladder now has both inequalities' easy halves in Lean: `rank = 1` (9(c)) and
+  `ord ≥ 1` (here, from modularity). The missing piece is `ord ≤ 1`.
+- **Twin.** On the cycle ladder the parity has no analogue at the edge: poles there are forced by algebraic classes
+  (`Hom`), zeros at the centre by the sign (`Ext¹`); the sign is the one place the functional equation decides a rank.
+- **The eta quotient.** Absent: no eta quotient lies in `S₂(Γ₀(37))` (Rouse–Webb, stage 0(b)), which is why the newform
+  has to come in as an input.
+- **Landscape.** At 11 the sign is `+1` (`a₁₁ = +1`, split) and `L(f, 1) ≠ 0` is proved (S48); at 37 it is `−1`.

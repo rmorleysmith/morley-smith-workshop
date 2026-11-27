@@ -4872,3 +4872,13 @@ Arguments by hand on cited facts, with the linear algebra and the arithmetic ass
 5. **Span.** `range B' = span` of its columns (`Matrix.range_mulVecLin`), the selected vectors; all given vectors lie
    in the kernel (`decide`), so the kernel is their span, of dimension `r` (`finrank_range_of_inj`).
 6. **The instances.** Each identity is a finite computation on integer matrices, checked by `decide +kernel`.
+
+### S51 stage 11. Odd analytic rank for 37a1 (`tau-track/TauTrack/S51/AnalyticHalf37.lean`, 27 Nov 2026)
+
+1. **`a_p = −ε_p`.** TauCeti `qExpansion_coeff_prime_eq_neg_atkinLehnerSign_mul` at `p ∥ p` (`¬ p² ∣ p`), weight 2.
+2. **`ε_p = ε_N`.** `atkinLehnerSign_self` at `N = p`.
+3. **Parity.** `neg_one_pow_analyticRank_eq_I_zpow_mul_frickeSign`: `(−1)^r = i²·ε_N = −1`, so `r` is odd.
+4. **Continuations.** A continuation `F` of `L(E, s)` equals `L(f, s)` on its domain (S48's
+   `eqOn_of_differentiable_of_eq_on_lt_re`, with `LSeries_qExpansion_coeff_eq` on `Re s > 2` and modularity);
+   `U` is open, so `F` and `L(f, ·)` agree near 1 and have the same order there (`analyticOrderAt_congr`).
+5. **`rank ≤ ord`.** `rank = 1` (stage 9(c)) and an odd number is `≥ 1`.

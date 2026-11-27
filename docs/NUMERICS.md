@@ -1076,3 +1076,10 @@ stage 10(c). A: for every `2k ≤ n ≤ 6`, both cases, products of `k` divisors
 over `𝔽_p` (`p = 2³¹ − 1`, random projection) equals the kernel dimension over `𝔽_p`, which equals the Narayana /
 `C(n, k)²` count; `E⁶`: 175 and 400. B: exact Smith normal form (self-tested); NS basis saturated; index of products in
 `Hdg⁴(Eⁿ, ℤ)` is 1 for `n = 2, 3, 4`, both cases, with and without `D²/2`.
+
+## S51 stage 11: `a_37(37a1) = −1` (27 Nov 2026, `scripts/numerics/a37_nonsplit.py`)
+
+Standard library, exact, instant, asserting. Record: `docs/S51-PROGRESS.md`, stage 11; witness for
+`Modularity37.LFunction37_apply_37` (`docs/S51-INPUTS.md`, row 11). `Δ = 37`, `c₄ = 48` a unit mod 37
+(multiplicative); one singular point `(5, 18)`; tangent discriminant 23, a non-square mod 37 (non-split);
+`#Ẽ(𝔽₃₇) = 39`, so `a₃₇ = 37 + 1 − 39 = −1`.
