@@ -43,8 +43,10 @@ S42's `classL`, the `L`-function of the cubic class character is the same half-d
 **Strand R (Dedekind sums and mapping tori).**
 - R1 `[Lean]`: Rademacher's `Φ(γ) = (a + d)/c − 12·sgn(c)·s(d, |c|)` (and `b/d` at `c = 0`) is an integer, from
   TauCeti's multiplier (`ε(γ)` is a 24th root of unity).
-- R2 `[Lean]`: `Φ` is a class function on `SL₂(ℤ)`, and `Φ(AB) = Φ(A) + Φ(B) − 3·sgn(c_A c_B c_{AB})`. So `Φ` is
-  a quasi-morphism, and it is the obstruction to a homomorphism coming from the square root in `√(cτ + d)`.
+- R2 `[Lean]`: `Φ(AB) = Φ(A) + Φ(B) − 3·sgn(c_A c_B c_{AB})`, so `Φ` is a quasi-morphism, and the defect comes from
+  the square root in `√(cτ + d)`. The class function is not `Φ` but `Ψ(γ) = Φ(γ) − 3·sgn(c(a + d))` (corrected
+  27 Nov 2026 by `s54_rademacher_phi.py`: `Φ` moves under conjugation). In Lean so far: the law mod 12, through
+  the character `ε²`.
 - R3 `[script]`: on hyperbolic `γ`, whose mapping tori are the torus bundles with a unit `ε` of a real quadratic
   field as monodromy, `Φ` against the values of that field's partial zeta at `s = 0` (Meyer; Hirzebruch) `[memory]`.
   This turns Dedekind sums into Dedekind zeta values for real quadratic fields, the case that has no CM tori.

@@ -35,3 +35,30 @@ every good prime below 3000 (429 at each level):
 Source search (stage 0(b), first pass): LMFDB lists 27.2.a.a as `η(3z)²η(9z)²` with CM by `ℚ(√−3)`
 (https://www.lmfdb.org/ModularForm/GL2/Q/holomorphic/27/2/a/a/). No source was found stating identity 2 in exactly
 this form. The script is the check.
+
+## Strand R, R1 and R2 (first part): Rademacher's `Φ` from Dedekind's sums (27 Nov 2026)
+
+`[Lean]` `tau-track/TauTrack/S54/Rademacher.lean`. Standard axioms. No `sorry`, `axiom` or `native_decide`.
+
+- `exists_rademacherPhi_eq_intCast`: **`Φ(γ) = (a + d)/c − 12·sgn(c)·s(d, |c|)` is an integer** for every
+  `γ ∈ SL(2, ℤ)` (and `b/d` at `c = 0`). Dedekind's sum is a fraction, and `12·s(d, c)` differs from `(a + d)/c` by an
+  integer. The proof reads this off TauCeti's eta multiplier: `ε(γ) = exp(πi(Φ(γ) − 3·sgn(c))/12)`
+  (`etaMultiplier_eq_exp_rademacherPhi`) is a 24th root of unity.
+- `etaMultiplier_mul_sq`, `etaCharSq`: **`ε²` is a character of `SL(2, ℤ)`**, with twelfth roots of unity as values,
+  and `ε(T)² = e^{2πi/12}`. The square removes the sign of the principal root through the cocycle of `cτ + d`.
+- `rademacherPhi_mul_modEq`: **`Φ(γ) − 3·sgn(c)` is additive modulo 12.** It is the abelianisation
+  `SL(2, ℤ) → ℤ/12`, written with Dedekind sums.
+
+`[script]` `scripts/numerics/s54_rademacher_phi.py` (exact fractions, 3000 random products of `S` and `T`):
+- the exact law `Φ(AB) = Φ(A) + Φ(B) − 3·sgn(c_A c_B c_{AB})` holds every time;
+- **correction to the plan**: `Φ` is not a class function. It moved under conjugation in 808 of 3000 cases.
+  `Ψ(γ) = Φ(γ) − 3·sgn(c(a + d))` is a class function in all 3000. `Ψ` is the invariant attached to the mapping
+  torus of `γ` `[memory: Rademacher; Atiyah 1987]`. The plan's R2 is corrected;
+- on hyperbolic `γ`, `Ψ(γⁿ) = n·Ψ(γ)` for `n ≤ 8`. Arnold's cat map `(2 1; 1 1)`, a map of the torus to itself, has
+  `Ψ = 0`, and `(3 1; 2 1)` has `Ψ = −1`.
+
+On the tori: an element of `SL(2, ℤ)` is a linear automorphism of the torus `ℝ²/ℤ²`, and gluing the ends of
+`torus × [0, 1]` by it gives a torus bundle over the circle. Through Dedekind's sums, `Ψ` assigns that 3-manifold an
+integer. For hyperbolic `γ` (the cat map and its kin) the next check, R3, compares `Ψ` with the continued fraction
+of the fixed point of `γ` (Hirzebruch's formula `[memory]`) and with the partial zeta values at `s = 0` of the real
+quadratic field of the eigenvalue of `γ` (Meyer `[memory]`).
