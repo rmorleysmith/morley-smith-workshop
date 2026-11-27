@@ -38,6 +38,17 @@ valuable to show how we reached our conclusions and what concepts took us there.
   I want to give the impression that I understand the high level concepts here and transformations, which I do from
   quite a geometric/visual perspective, but I'm deeply interested in progressing and dedicating serious effort to
   learning every cog that goes into this."
+- **27 Nov 2026, relayed by a third side session** (on the step-1 worked example): "256 quadruples sounds
+  suspiciously like 8^3. It's worth baring in mind at the root level our pattern seems to develop and show itself
+  amongst squares and cubes. Ramanujan's taxi-cab numbers too 1728 is 12^3, which is where I think we transition to
+  numbers being the sum of two cubes, since we ran out of cubes in our 12 "tones" you know? I guess at some point we
+  run out of sums of two cubes and start using sums of three cubes etc. Just a thought relating back to the sum of
+  divisors functions and their relationship with Eisenstein series, the lattice and Ramanujan's tau."
+- **27 Nov 2026, relayed by the same side session** (after the correction `256 = 4⁴`): "Haha these are the kind of
+  silly mistakes I always used to make at school, 4^4. Pass it on, if there's any value, and instruct the main
+  session to please continue onwards, using a loop if not requiring input from me. As you can see, if I spot
+  something which stands out, I bring it up and we weave it in. I find it useful to step back often and take a look
+  at where we've come from and where we're going."
 
 ## The steps
 
@@ -172,6 +183,26 @@ route: the local condition at 2 is replaced by a descent on the coordinates.
 - **Why it matters.** With it, `BSDInputs11.rank` is a theorem, and BSD for 11a1 in TauCeti's form rests on three
   inputs: modularity, the Manin constant, and `Ш` trivial.
 
+## Leads
+
+- (owner, 27 Nov 2026) **Squares, cubes and 1728.**
+  - `256 = 4⁴`: four unknowns modulo 4. Powers of 2 appear because the descent is at 2.
+  - `1728 = 3·240 + 2·504` is the coefficient of `q` in `E₄³ − E₆²`, so `Δ = (E₄³ − E₆²)/1728`: a cube minus a
+    square, with the exponents 3 and 2 as the multipliers of `240 = 240σ₃(1)` and `504 = 504σ₅(1)`. `[Lean]` in
+    Mathlib (`LevelOne/GradedRing.lean`, the coefficient 1728); in our corpus `SerreDerivative/Basic.lean` and
+    `Orbifold/WeightedHopf.lean` use it. This is the link from the divisor sums `σ₃`, `σ₅` to the lattice and `τ`.
+  - 2-descent works in `K^×` modulo squares; 3-descent works in `K^×` modulo cubes and is natural on the curves
+    `y² = x³ + k` with `j = 0`. `j = 1728` is `E_i`. `12 = lcm(4, 6)`, the orders of the two special automorphism
+    groups `[hand]`.
+  - `1729 = 12³ + 1³ = 10³ + 9³` (and `1728 = 12³` is one cube). "`n` is a sum of two rational cubes" says the curve
+    `x³ + y³ = n`, of `j = 0`, has a rational point: a rank question on the point ladder. Whether the curve of 1729
+    has rank 2 is `[memory]`, unchecked.
+  - Sums of three cubes: the only known obstruction is `n ≡ ±4 (mod 9)` (cubes are `0, ±1` modulo 9), `[memory]`. It
+    is the same kind of argument as step 1's lemma, with 9 in place of 4.
+  - **A possible step** (queue row 6): the method of step 1 on a `j = 0` curve. Either the congruence obstruction
+    modulo 9 for `x³ + y³ = n` in Lean, or the coordinates of a 3-descent (`x − T` replaced by `y − √k` in
+    `ℚ(√k)^×` modulo cubes).
+
 ## Queue
 
 | Order | Result | Step | Status |
@@ -181,3 +212,4 @@ route: the local condition at 2 is replaced by a descent on the coordinates.
 | 3 | `Sel₂(11a3) = 1` and `Ш(11a3)[2] = 0` | 1(c) | after 2 |
 | 4 | The parity route on 37a1, replacing the real cut | 1(d) | open |
 | 5 | Steps 2–7 of the table above | 2–7 | not started |
+| 6 | The parity method on a `j = 0` curve (`x³ + y³ = n` modulo 9, or 3-descent coordinates) | lead | not started |
