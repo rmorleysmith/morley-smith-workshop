@@ -600,7 +600,8 @@ ladder, and aim at a uniform theorem per rung, the same statement at both tori a
 - The gamma identity (`beta_sum_eq`): duplication at `1/3` and `1/6`, reflection at `1/3` (Mathlib).
 - In the lattice framework: `periodLattice_E27C_smul`: the complex period lattice of the curve is fixed by
   multiplication by every sixth root of unity (`j = 0`). Not proved: that `Ω` is the positive generator of the real
-  points of that lattice, so that the lattice is `Ω·ℤ[ω]`; nothing in the libraries joins `realPeriod` (a real
+  points of that lattice, so that the lattice is `(Ω/√−3)·ℤ[ω]` (hexagonal with least positive real element `Ω`; `g₃ = −1` for
+  `y² = 4x³ + 1`; an earlier wording here said `Ω·ℤ[ω]`, corrected by `docs/CS-CENTRAL-VALUE-27.md`); nothing in the libraries joins `realPeriod` (a real
   integral) to `periodLattice` (grep of TauCeti's elliptic-function files for `realPeriod`, 28 Nov 2026: no hit).
 - For the central value: TauCeti has Weierstrass `ζ`, `σ`, the Legendre relation, the addition theorem, torsion
   and the uniformisation (`Analysis/SpecialFunctions/Elliptic/`), and `EisensteinSeries/DivisionValues.lean`,
@@ -654,6 +655,23 @@ ladder, and aim at a uniform theorem per rung, the same statement at both tori a
   `centralValue : L(f, 1) = Ω/9` and `sha : #Ш = 1`. Rank 0, torsion 3, Tamagawa product 1, the Euler factors, the
   Hecke relations and `Ω = √3·Γ(1/3)³/(2π)` are proved. The central value is `[script]` (30 digits); `Ш` rests on
   Rubin's theorem (not read). Witness lemmas for the two inputs are still to be written.
+
+**D, the central value: construction sheet and a third route** (`docs/CS-CENTRAL-VALUE-27.md`,
+`S56/CentralValue27.lean`, `CentralValue27Defs.lean`, `s56_central27.py`).
+- Route F (the Fermat cubic), found while writing the sheet: with `X = b/a`, `Y = c/a` the cubic identity is
+  `X³ + Y³ = 1`, and `x·dX/dx = −Y²·η(z)²η(3z)²` (`[script]`; it follows from `logDeriv_c_div_b` and
+  `cubic_identity`). So the first rung is the invariant differential of the Fermat cubic, and
+  `L(f, 1) = 2π∫₀^∞ f(iy)dy = (1/3)∫₀¹ dX/(1 − X³)^{2/3} = B(1/3, 1/3)/9 = Ω/9`. No `ζ`-function, no regularised
+  sum, no period lattice, no modular transformation.
+- In Lean already: `beta_third_third_eq_period : B(1/3, 1/3) = E27Q.minimalRealPeriod`;
+  `fermat_integral_eq_period : (1/3)∫₀¹ ds/(1 − s³)^{2/3} = Ω/9`. Not yet: that `L(f, 1)` equals that integral
+  (steps F2–F9 of the sheet: the Mellin integral; the functions `a`, `b` on `(0, 1)`; termwise differentiation
+  under `Rep`; the change of variables). `CentralValue27Defs.lean` fixes the shared objects: `fermatSeries`,
+  `fermatG`, `FermatSide`.
+- Route K (Eisenstein–Kronecker) stays as the lattice statement: `L(f, 1) = L(1, χ₋₃)·Θ_hex(ρ)` (`[script]`), and
+  with route F, `Θ_hex(ρ) = Γ(1/3)³/(2π²)`. Its long steps are the regularised sum at `s = 1` and
+  `Ω⁶ = 27·g₃(ℤ[ω])`. Route M (modular symbols, as at 11) is longer here and keeps the Manin constant as an input.
+- The twin at `i`, `[script]`: `L(η(4z)²η(8z)², 1) = B(1/4, 1/2)/8`.
 
 ## Ledger additions
 
