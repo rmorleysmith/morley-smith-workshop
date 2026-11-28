@@ -73,7 +73,7 @@ theorem pointMap_phi27_pointT : (Hom.ofIsogeny phi27).pointMap pointT₀ = 0 :=
 theorem pointMap_phi27_pointNegT : (Hom.ofIsogeny phi27).pointMap pointNegT₀ = 0 :=
   pointMap_phi27_of_mem (by simp [mem_kerΦ])
 
-variable (K : Type*) [Field K] [CharZero K] [DecidableEq K]
+variable (K : Type*) [Field K] [CharZero K] [Algebra ℚ K] [DecidableEq K]
 
 /-- **`φ(T) = O` over every field `K ⊇ ℚ`.** -/
 theorem pointMap_phi27_map_pointT :

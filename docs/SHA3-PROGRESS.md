@@ -44,7 +44,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | C3a | `φ(T) = O` over every field `K ⊇ ℚ`; `#E(K)[φ] = 3` | **done** | `S56/Sha27ThreeKernel.lean`: `pointMap_eq_zero_of_mem_ker` (any field), `pointMap_phi27_map_pointT`, `natCard_ker_phi27_map` |
 | C3b | `μ₃(ℚ₃) = 1` (`−3` not a square in `ℚ₃`); Galois-invariant elements of `KummerCoeff ℚ₃ 3` are 0 | **done** | `S56/Sha27ThreeMu.lean`: `not_exists_sq_eq_neg_three`, `eq_one_of_pow_three_eq_one`, `eq_zero_of_mem_H0_kummerCoeff_three` |
 | C3c | `E'(ℚ₃)[φ̂] = 0`: an invariant `Q` pairs with the invariant `E[φ]` into `μ₃(ℚ₃) = 1`, so `Q = 0` (`kerCoeffWeilPairing_smul`, `_nondegenerate_right`) | **done** | `S56/Sha27ThreeDualKernel.lean`: `smul_kerCoeff_phi27_map` (G_K trivial on `E[φ]`), `ker_dual_phi27_map_eq_bot`, `ker_dual_phi27_primeThree_eq_bot` |
-| C3d | `#H¹_φ̂(ℚ₃) = 1` (product formula at a finite place, Kummer ratio 3) | open | |
+| C3d | `#H¹_φ̂(ℚ₃) = 1` (product formula at a finite place, Kummer ratio 3) | **done** | `S56/Sha27ThreeLocalDual.lean`: `natCard_quotient_three_adicCompletionIntegers`, `natCard_localCondition_phi27_primeThree` (`= 9`), `natCard_localCondition_dual_phi27_primeThree` (`= 1`) |
 | B1 | `E'[φ̂] ≅ μ₃`; `Sel_φ̂ ⊆ {1, 3, 9}` | open | |
 | D | `Sel_φ̂ = 0`, `Ш(E')[φ̂] = 0` | open | |
 | B2 | class of 3 in `Sel_φ̂` relaxed at 3 | open | |
@@ -56,7 +56,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-C3d, B1, D, B2, E, F, G, H, I.
+B1, D, B2, E, F, G, H, I.
 
 ## Notes from iterations
 
@@ -115,6 +115,15 @@ elements (C3a, `AddSubgroup.eq_top_of_card_eq`); then an invariant `Q ∈ E'(Kˢ
 unity (`kerCoeffWeilPairing_smul`), all 0 over `ℚ₃` (C3b), so `Q = 0` (`kerCoeffWeilPairing_nondegenerate_right`).
 The degree `deg φ_K = 3` is only propositional, so the vanishing of invariants is restated for any `n = 3`. This
 also covers bridge B1's first half (`E'[φ̂] ≅ μ₃`) in the form the descent uses.
+
+**Iteration 9 (28 Nov 2026).** C3d. TauCeti `natCard_localCondition_selmerStructure_mul_natCard_localCondition_dual`
+gives `9 · #H¹_φ̂ = 3 · 1 · #(ℤ₃/3)`; `#(ℤ₃/3) = 3` through `integerEquivAdicCompletionIntegers`,
+`irreducible_three_integer` and `residueFieldEquivAdicCompletion`. **Instances (for every later stage):** TauCeti's
+Selmer structures are stated over a general field, so at `K = ℚ` they carry the general algebra structures on
+`ℚ_v` and on the separable closures, not `DivisionRing.toRatAlgebra`. Files that state Selmer facts switch the
+default off (`attribute [-instance] DivisionRing.toRatAlgebra`); the earlier local lemmas now take any
+`[Algebra ℚ K]`. `Isogeny.baseChange` and `φ.map (algebraMap …)` agree only up to defeq of the curve types: pass
+through `exact`/`have`, not `rw`.
 
 ## Questions for the owner
 

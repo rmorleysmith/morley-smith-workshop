@@ -26,7 +26,7 @@ namespace TauTrack.S56.Sha27Three
 
 open TauTrack.S52 TauTrack.S56 TauCeti.Isogeny
 
-variable (K : Type*) [Field K] [CharZero K] [DecidableEq K]
+variable (K : Type*) [Field K] [CharZero K] [Algebra ℚ K] [DecidableEq K]
 
 /-- **`G_K` acts trivially on `E(Kˢ)[φ]`**: the three points of the geometric kernel are already the
 three points of `E(K)[φ]`. -/
@@ -71,8 +71,15 @@ theorem ker_dual_phi27_map_eq_bot
 
 /-- **`E'(ℚ₃)[φ̂] = 0`**: no point of `y² + y = x³ − 7` over `ℚ₃` but `O` is killed by the dual
 isogeny. (The geometric kernel of `φ̂` is `{O, (0, (−1 ± 3√−3)/2)}`, and `√−3 ∉ ℚ₃`.) -/
-theorem ker_dual_phi27_primeThree_eq_bot [DecidableEq (primeThree.adicCompletion ℚ)] :
+theorem ker_dual_phi27_primeThree_eq_bot [DecidableEq (primeThree.adicCompletion ℚ)]
+    [Algebra ℚ (primeThree.adicCompletion ℚ)] :
     (Hom.ofIsogeny (phi27.map (algebraMap ℚ (primeThree.adicCompletion ℚ))).dual).pointMapHom.ker = ⊥ :=
   ker_dual_phi27_map_eq_bot _ fun _ hx ↦ eq_zero_of_mem_H0_kummerCoeff_three hx
+
+theorem natCard_ker_dual_phi27_primeThree [DecidableEq (primeThree.adicCompletion ℚ)]
+    [Algebra ℚ (primeThree.adicCompletion ℚ)] :
+    Nat.card (Hom.ofIsogeny
+      (phi27.map (algebraMap ℚ (primeThree.adicCompletion ℚ))).dual).pointMapHom.ker = 1 := by
+  rw [ker_dual_phi27_primeThree_eq_bot, AddSubgroup.card_bot]
 
 end TauTrack.S56.Sha27Three

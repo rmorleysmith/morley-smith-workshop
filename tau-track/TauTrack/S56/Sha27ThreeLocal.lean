@@ -69,7 +69,7 @@ theorem finiteKummerRatio_phi27_primeThree : phi27.finiteKummerRatio primeThree 
 
 /-- **At most three points of `E(K)` die under `φ`**, over every field `K ⊇ ℚ`: they are Galois invariants
 of the geometric kernel, which has `deg φ = 3` points (`φ` is separable in characteristic 0). -/
-theorem natCard_ker_phi27_map_le (K : Type*) [Field K] [CharZero K] [DecidableEq K] :
+theorem natCard_ker_phi27_map_le (K : Type*) [Field K] [CharZero K] [Algebra ℚ K] [DecidableEq K] :
     Nat.card (Isogeny.Hom.ofIsogeny (phi27.map (algebraMap ℚ K))).pointMapHom.ker ≤ 3 := by
   set ψ := phi27.map (algebraMap ℚ K)
   have hdeg : ψ.degree = 3 := by rw [Isogeny.degree_map, degree_phi27]
@@ -83,7 +83,7 @@ theorem natCard_ker_phi27_map_le (K : Type*) [Field K] [CharZero K] [DecidableEq
 
 /-- The points of `E(K)` killed by `φ` form a finite group (inside the Galois invariants of the
 geometric kernel, which has three points). -/
-theorem finite_ker_phi27_map (K : Type*) [Field K] [CharZero K] [DecidableEq K] :
+theorem finite_ker_phi27_map (K : Type*) [Field K] [CharZero K] [Algebra ℚ K] [DecidableEq K] :
     Finite (Isogeny.Hom.ofIsogeny (phi27.map (algebraMap ℚ K))).pointMapHom.ker := by
   set ψ := phi27.map (algebraMap ℚ K)
   have hdeg : ψ.degree = 3 := by rw [Isogeny.degree_map, degree_phi27]
@@ -98,7 +98,8 @@ theorem finite_ker_phi27_map (K : Type*) [Field K] [CharZero K] [DecidableEq K] 
 /-- **The index of `φ E(ℚ₃)` in `E'(ℚ₃)` is three times the number of points of `E(ℚ₃)` killed by
 `φ`**: the Kummer ratio at 3 is 3 (`finiteKummerRatio_phi27_primeThree`). With
 `natCard_ker_phi27_map_le` the index is at most 9. -/
-theorem index_range_phi27_primeThree [DecidableEq (primeThree.adicCompletion ℚ)] :
+theorem index_range_phi27_primeThree [DecidableEq (primeThree.adicCompletion ℚ)]
+    [Algebra ℚ (primeThree.adicCompletion ℚ)] [IsScalarTower ℤ ℚ (primeThree.adicCompletion ℚ)] :
     (Isogeny.Hom.ofIsogeny (phi27.map (algebraMap ℚ (primeThree.adicCompletion ℚ)))).pointMapHom.range.index =
       3 * Nat.card
         (Isogeny.Hom.ofIsogeny (phi27.map (algebraMap ℚ (primeThree.adicCompletion ℚ)))).pointMapHom.ker := by
@@ -111,7 +112,8 @@ theorem index_range_phi27_primeThree [DecidableEq (primeThree.adicCompletion ℚ
   rw [div_eq_iff hpos.ne'] at h
   exact_mod_cast h
 
-theorem index_range_phi27_primeThree_le [DecidableEq (primeThree.adicCompletion ℚ)] :
+theorem index_range_phi27_primeThree_le [DecidableEq (primeThree.adicCompletion ℚ)]
+    [Algebra ℚ (primeThree.adicCompletion ℚ)] [IsScalarTower ℤ ℚ (primeThree.adicCompletion ℚ)] :
     (Isogeny.Hom.ofIsogeny (phi27.map (algebraMap ℚ (primeThree.adicCompletion ℚ)))).pointMapHom.range.index ≤ 9 := by
   rw [index_range_phi27_primeThree]
   have := natCard_ker_phi27_map_le (primeThree.adicCompletion ℚ)
