@@ -39,7 +39,8 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | A1 | `Φ = {O, T, −T}`; Vélu's `X = x + 1/x²`, `Y = y − (2y+1)/x³`; `veluCurve E Φ = 27a1` | **done** | `S56/Sha27ThreeVelu.lean`: `kerΦ`, `three_nsmul_pointT`, `veluX_curve27`, `veluY_curve27`, `veluCurve_curve27` |
 | A2 | `φ*ω' = ω`; `φ = phi27 : E → E'` of degree 3 | **done** | `Sha27ThreeVelu.lean`: `phi27` (Vélu then the identity change of variables onto 27a1), `pullbackDifferential_phi27`, `degree_phi27` |
 | C1 | `c₃(27a1) = 3` (Tate, IV*) | **done** | `S56/Sha27ThreeTamagawa.lean`: `isTateTerminal_curve27a1_integer`, `tamagawaNumberAt_curve27a1_primeThree`; also `Δ_E27Q' = −3⁹` and `E27Q'.IsElliptic` in `Sha27ThreeVelu.lean` |
-| C2 | Kummer ratio of `φ` over `ℚ₃` is 3; `#H¹_φ(ℚ₃) = 9` | open | |
+| C2a | Kummer ratio of `φ` over `ℚ₃` is 3 | **done** | `S56/Sha27ThreeLocal.lean`: `isGlobalMinimal_E27Q'`, `finiteKummerRatio_phi27_primeThree` (TauCeti `finiteKummerRatio_eq_of_isGlobalMinimal`) |
+| C2b | `#E(ℚ₃)[φ] = 3`, so `#H¹_φ(ℚ₃) = [E'(ℚ₃) : φE(ℚ₃)] = 9` | open | |
 | C3 | `E'(ℚ₃)[φ̂] = 0`; `#H¹_φ̂(ℚ₃) = 1` | open | |
 | B1 | `E'[φ̂] ≅ μ₃`; `Sel_φ̂ ⊆ {1, 3, 9}` | open | |
 | D | `Sel_φ̂ = 0`, `Ш(E')[φ̂] = 0` | open | |
@@ -52,7 +53,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-C2, C3, B1, D, B2, E, F, G, H, I.
+C2b, C3, B1, D, B2, E, F, G, H, I.
 
 ## Notes from iterations
 
@@ -80,6 +81,10 @@ transcendental. `phi27` composes TauCeti's `veluIsogeny` with `variableChangeIso
 **Iteration 3 (28 Nov 2026).** C1: change of variables `(1, 3, 0, 4)` takes 27a1 to `[0, 9, 9, 27, 0]`, which
 meets TauCeti's `IV*` stopping test at 3 (`b₆ = 81`); the Step-8 quadratic `y² + 9y` has the root 0, so
 `tateLocalIndex = 3` (`tateLocalIndex_IVStar_of_hasTateYRoot`). Pattern copied from `BSD27Local.lean`'s `c₃ = 1`.
+
+**Iteration 4 (28 Nov 2026).** C2a: both equations globally minimal (`Δ = −3³`, `−3⁹`, below `3¹²`; pattern of
+`Period27.lean`'s `isGlobalMinimal_E27Q`); TauCeti's `finiteKummerRatio_eq_of_isGlobalMinimal` with `c = 1`
+gives `1⁻¹·3/1 = 3`. Next: the kernel count over `ℚ₃`, then the index.
 
 ## Questions for the owner
 
