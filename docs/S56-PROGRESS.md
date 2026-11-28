@@ -673,6 +673,37 @@ ladder, and aim at a uniform theorem per rung, the same statement at both tori a
   `Ω⁶ = 27·g₃(ℤ[ω])`. Route M (modular symbols, as at 11) is longer here and keeps the Manin constant as an input.
 - The twin at `i`, `[script]`: `L(η(4z)²η(8z)², 1) = B(1/4, 1/2)/8`.
 
+### 28 Nov 2026 (main session, eighth): the central value of 27a3; BSD for 27a3 from `#Ш = 1`
+
+**`centralValue27 : Lf27 1 = Ω/9`** and **`birchSwinnertonDyer_27a3_of_sha`**: TauCeti's BSD statement for
+`y² + y = x³` holds if `#Ш = 1` (`S56/CentralValue27Final.lean`; standard axioms). Route F of
+`docs/CS-CENTRAL-VALUE-27.md`, all nine steps in Lean.
+
+- The Mellin side (`CentralValue27Mellin.lean`): `L(f, 1) = 2π∫₀^∞ f(iy) dy` for any weight-2 cusp form on `Γ₁(N)`
+  (`L_one_eq_two_pi_mellin`), and with `x = e^{−6πy}`, `L(f, 1) = (1/3)∫₀¹ x^{−2/3}·P(x)²P(x³)² dx` (`mellinSide`).
+- Series on the interval (`CentralValue27FermatSeries.lean`), for any integer series represented on the disc:
+  termwise differentiation, `q·F′(q)` is the sum of `θA` (`rep_thetaD`, from Mathlib's
+  `hasSum_deriv_of_summable_norm`); the real sum `rev A` is differentiable with `x·(rev A)′ = rev (θA)`
+  (`rep_hasDerivAt_rev`); `rev` is additive and multiplicative. Reusable for every rung.
+- The Fermat side (`CentralValue27Fermat.lean`). `X = b/a = P³/(P₃·a)` on `(0, 1)`:
+  - the derivative is `X′ = −9P₃⁸/a²`, from the series identity `θ(b)·a − b·θ(a) = −9x·P₃⁸` (times `P₃²`;
+    `fermat_deriv_series`), which is a linear combination of (Da), (C1) and `a² = 1 + 12S − 36S(x³)`;
+  - `1 − X³ = 27x·P₃⁹/(P³a³) = (3x^{1/3}P₃³/(P·a))³` from (C1), so `Y = c/a` is the positive real cube root and
+    `|X′|·(1 − X³)^{−2/3} = x^{−2/3}·P²P₃²` (`integrand_eq`);
+  - `X(0) = 1`, `X ≤ (1 − x)²` (termwise `(1 − t)³ ≤ 1 − t³`, `a ≥ 1`), `X` strictly decreasing, so `X` maps
+    `(0, 1)` onto `(0, 1)` (`fermatX_image`, by the intermediate value theorem); no modular transformation is used;
+  - Mathlib's change of variables `integral_image_eq_integral_abs_deriv_smul` gives
+    `∫₀¹ x^{−2/3}·P²P₃² dx = ∫₀¹ dX/(1 − X³)^{2/3}` (`fermatSide`).
+- With `(1/3)∫₀¹ dX/(1 − X³)^{2/3} = B(1/3, 1/3)/9 = Ω/9` (`fermat_integral_eq_period`), `L(f, 1) = Ω/9`.
+
+So the inputs of BSD for 27a3 are down to one: `#Ш(E/ℚ) = 1` (Rubin's theorem for CM curves with `L(E, 1) ≠ 0`,
+with descents at 2 and 3; not proved here).
+
+Build note. A module importing both `CentralValue27Mellin` and `CentralValue27Fermat` made Lake abort with
+"Stack overflow detected" before Lean ran (Lean itself checks the file). Lake builds it with
+`LEAN_MAIN_USE_THREAD=1 LEAN_STACK_SIZE_KB=2097152` in the environment. The same setting is expected to lift the
+earlier overflow for modules importing both `RungForms` and `RungEuler` (not yet tried).
+
 ## Ledger additions
 
 - `rung_frobenius` ⟹ the Dirichlet series of the `k`-th rung has Euler factor `(1 − πᵏp^{−s})^{−1}(1 − π̄ᵏp^{−s})^{−1}`
@@ -707,3 +738,6 @@ ladder, and aim at a uniform theorem per rung, the same statement at both tori a
 - `modularity_27a3` ⟹ the library's `L`-function of `y² + y = x³` is the Dirichlet series of `η(3z)²η(9z)²`
   (`[Lean]`, every coefficient).
 - `birchSwinnertonDyer_27a3_of_two` ⟹ BSD for 27a3 given `L(f,1) = Ω/9` and `#Ш = 1` (`[Lean]` given the two).
+- `centralValue27` ⟹ `L(η(3z)²η(9z)², 1) = B(1/3, 1/3)/9 = Ω/9`: the first rung at `ρ` is the invariant differential of
+  the Fermat cubic in the theta coordinates `X = b/a`, `Y = c/a` (`[Lean]`); BSD for 27a3 rests on `#Ш = 1` alone
+  (`birchSwinnertonDyer_27a3_of_sha`, `[Lean]` given that input).

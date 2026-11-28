@@ -5663,3 +5663,15 @@ norm gives an even valuation.
 - `coeff_quinticSeries`: `hecke_planes` → quintic weight on the two planes (`sixteen_mul_tr_five`) → `thetaD_ser`.
 - `pent_cube_dissect`: Jacobi's `P³ = Σ(−1)^k(2k+1)x^{tri k}` sorted by `k mod 3`; classes 0, 2 give
   `P(x³)a(x³)` (`pent_mul_thetaHex`), class 1 gives `−3x·P(x⁹)³`.
+
+### S56, 28 Nov 2026 (eighth). `L(η(3z)²η(9z)², 1) = Ω/9`; BSD for 27a3 from `#Ш = 1` (`tau-track/TauTrack/S56/CentralValue27Final.lean`)
+
+`[Lean]`, standard axioms; BSD with the one named input `#Ш = 1`.
+1. **Mellin.** `L(f, 1) = 2π∫₀^∞ f(iy) dy`; with `x = e^{−6πy}`, `= (1/3)∫₀¹ x^{−2/3}·P(x)²P(x³)² dx`.
+2. **Theta coordinates.** `X = b/a = P³/(P₃a)`, `Y = c/a`, `X³ + Y³ = 1` (C1).
+3. **Derivative.** `θ(b)·a − b·θ(a) = −9x·P₃⁸` as series (from (Da), (C1), `a²`), termwise on `(0, 1)`:
+   `X′ = −9P₃⁸/a²`.
+4. **Integrand.** `|X′|·Y^{−2} = x^{−2/3}·P²P₃²`.
+5. **Ends.** `X(0) = 1`; `X ≤ (1 − x)²`; strictly decreasing; image `(0, 1)`.
+6. **Substitution.** `∫₀¹ x^{−2/3}P²P₃² dx = ∫₀¹ dX/(1 − X³)^{2/3}`; Euler's beta integral: `= B(1/3, 1/3)/3 = Ω/3`.
+

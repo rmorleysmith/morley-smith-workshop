@@ -79,19 +79,20 @@ So `η(z)²η(3z)²·dx/x = −dX/Y²`. On the imaginary axis `z = it`: `x` runs
 
 `L(f, 1) = 2π∫₀^∞ f(iy)dy = (1/3)∫₀¹ η(z)²η(3z)²·dx/x = (1/3)∫₀¹ dX/(1 − X³)^{2/3} = B(1/3, 1/3)/9 = Ω/9`.
 
-Chain, in the order to prove:
+Chain, in the order proved (all `[Lean]`, standard axioms, 28 Nov 2026; `birchSwinnertonDyer_27a3_of_sha` gives
+TauCeti's BSD statement for 27a3 from `#Ш = 1` alone):
 
 | | lemma | status |
 |---|---|---|
 | F1 | `B(1/3, 1/3) = Ω`; `(1/3)∫₀¹ dX/(1 − X³)^{2/3} = Ω/9` | `[Lean]` (`beta_third_third_eq_period`, `fermat_integral_eq_period`) |
-| F2 | `Lf27 1 = 2π∫₀^∞ f(iy)dy` | `[to prove]`: S48's proof of `L_one_eq_two_pi_integral` with `eta27Form` in place of `eta11Form`; it uses only Mathlib's `L_apply_of_ne_zero` and `Λ_eq_mellin`. Short. Better stated once for any cusp form of weight 2 on `Γ₁(N)`. |
-| F3 | `f(iy) = F(e^{−6πy})` with `F` the function represented by `X·P²·P₃²` on the disc, real on `(0, 1)` | `[to prove]` from `eta27Form_apply`, `rep_eta27Series`. Short. |
-| F4 | the functions `a, b` on `(0, 1)`: `Rep thetaHex A`, `Rep (P³/P₃ …) B`, with `A ≥ 1`, `0 < B`, and the identities of `CubicSystem.lean` as identities of functions | `[to prove]`: `Rep thetaHex` from its Lambert form or from the lattice sum; positivity from non-negative coefficients. Moderate. |
-| F5 | termwise differentiation: if `Rep A F` then `Rep (thetaD A) (q ↦ q·F′(q))` on the disc | `[to prove]`, general; the pattern is `hasSum_D_E2` in `S56/RamanujanSigma.lean` (Mathlib `Complex.hasSum_deriv_of_summable_norm`). Moderate, reusable for every later rung. |
-| F6 | `x·(B/A)′ = −(C/A)²·x^{1/3}P²P₃²` on `(0, 1)` | `[to prove]` from F4, F5, `logDeriv_c_div_b`, `cubic_identity`: algebra on functions. Short once F4, F5 exist. |
-| F7 | the end values: `B/A → 1` as `x → 0⁺`; `B/A → 0` as `x → 1⁻` | `[to prove]`. The first is continuity at 0. The second is elementary: `B = ∏(1 − xⁿ)²/(1 + xⁿ + x²ⁿ) ≤ (1 − x)²` and `A ≥ 1`; no modular transformation is needed. Short. |
-| F8 | change of variables in the improper integral: `∫₀¹ F(x)·dx/x = ∫₀¹ dX/(1 − X³)^{2/3}` | `[to prove]`: `X = B/A` is strictly decreasing and differentiable on `(0, 1)`; Mathlib `integral_image_eq_integral_abs_deriv_smul` on `Ioo 0 1` (as TauCeti uses it in `Beta/Basic.lean`), image `Ioo 0 1` by F7 and monotonicity. Moderate: the care is in integrability and in `Y = (1 − X³)^{1/3}` being the positive real cube root (`C/A > 0`). |
-| F9 | `Lf27 1 = Ω/9` | assembly of F1–F3, F8 and the substitution `x = e^{−6πy}`. Short. |
+| F2 | `Lf27 1 = 2π∫₀^∞ f(iy)dy` | `[Lean]` (28 Nov 2026): `L_one_eq_two_pi_mellin` (any weight-2 cusp form on `Γ₁(N)`), `CentralValue27Mellin.lean` |
+| F3 | `f(iy) = F(e^{−6πy})` with `F` the function represented by `X·P²·P₃²` on the disc, real on `(0, 1)` | `[Lean]` (28 Nov 2026): `mellinSide`, `CentralValue27Mellin.lean` |
+| F4 | the functions `a, b` on `(0, 1)`: `Rep thetaHex A`, `Rep (P³/P₃ …) B`, with `A ≥ 1`, `0 < B`, and the identities of `CubicSystem.lean` as identities of functions | `[Lean]` (28 Nov 2026): `rep_thetaHex`, `one_le_rev_thetaHex`, `rev_P_pos`, `rev_P3_pos`, `cubic_real`, `CentralValue27Fermat.lean` |
+| F5 | termwise differentiation: if `Rep A F` then `Rep (thetaD A) (q ↦ q·F′(q))` on the disc | `[Lean]` (28 Nov 2026): `rep_thetaD`, `rep_hasDerivAt_rev`, `CentralValue27FermatSeries.lean` |
+| F6 | `x·(B/A)′ = −(C/A)²·x^{1/3}P²P₃²` on `(0, 1)` | `[Lean]` (28 Nov 2026): `fermat_deriv_series` (the series form `θ(b)·a − b·θ(a) = −9x·P₃⁸`, times `P₃²`), `hasDerivAt_fermatX` |
+| F7 | the end values: `B/A → 1` as `x → 0⁺`; `B/A → 0` as `x → 1⁻` | `[Lean]` (28 Nov 2026): `fermatX_zero`, `fermatX_le` (`X ≤ (1 − x)²`), `fermatX_image` (`X` maps `(0, 1)` onto `(0, 1)`) |
+| F8 | change of variables in the improper integral: `∫₀¹ F(x)·dx/x = ∫₀¹ dX/(1 − X³)^{2/3}` | `[Lean]` (28 Nov 2026): `fermatSide`, by Mathlib `integral_image_eq_integral_abs_deriv_smul` and `integrand_eq` |
+| F9 | `Lf27 1 = Ω/9` | `[Lean]` (28 Nov 2026): `centralValue27`, `CentralValue27Final.lean` |
 
 What it uses that is ours: `cubic_identity`, `logDeriv_c_div_b`, `rung_one`'s form, `realPeriod27`. What it does not
 use: `ζ`, quasi-periods, regularised sums, the period lattice, any modular transformation.
