@@ -737,6 +737,58 @@ Still open for `#Ш = 1`: `Ш[3]` (3-isogeny descent; TauCeti has the isogeny Se
 descent is set out in `docs/CS-SHA3-27.md`: `E' : y² + y = x³ − 7`, targets `#Sel_φ ≤ 3`, `#Sel_φ̂ ≤ 1`, and four
 bridges between TauCeti's Galois cohomology and explicit arithmetic.
 
+### 28 Nov 2026 (main session, tenth): `Ш(27a3)[3] = 0` by 3-isogeny descent
+
+The author asked for Ш[3] as its own batch (a Ralph loop driven by `docs/RALPH-SHA3.md`, state in
+`docs/SHA3-PROGRESS.md`, plan in `docs/CS-SHA3-27.md`). **`sha_torsionBy_three_E27Q :
+AddSubgroup.torsionBy E27Q.sha 3 = ⊥`** (`S56/Sha27ThreeSha.lean`; standard axioms), for `E : y² + y = x³` as
+TauCeti's BSD statement reads it. Twenty-six files `S56/Sha27Three*.lean`, about 3,300 lines.
+
+Objects. `T = (0, 0)` of order 3 and `Φ = {O, T, −T}`; Vélu's isogeny for `Φ` lands on
+`E' : y² + y = x³ − 7` (27a1) with `X = x + 1/x²` (`veluCurve_curve27`), and `φ = phi27 : E → E'` has degree 3
+(`degree_phi27`); `φ̂` is TauCeti's dual. `E[φ] = Φ` is a trivial Galois module and `E'[φ̂] ≅ μ₃` by the Weil
+pairing on kernels (`weilDualAt_bijective`). The argument follows Silverman X.4 and Cassels (1965), with
+TauCeti's isogeny Selmer groups, descent sequences and orthogonality bound.
+
+- **`Sel_φ̂ = 0`** (stages B, C, D). Under `ε : E'[φ̂] ≅ μ₃` and Kummer, a `φ̂`-Selmer class is the class of some
+  `a ∈ ℚ^×` unramified outside 3, so `a ∈ {1, 3, 9}` modulo cubes (`exists_eq_three_pow_mul_cube_of_mem_selmerGroup`).
+  At `ℚ₃` the local image of `φ̂` is trivial: the Kummer ratio is `c₃(E')/c₃(E) = 3/1` (Tate's algorithm,
+  `tamagawaNumberAt_curve27a1_primeThree`, type IV*), `E'(ℚ₃)[φ̂] = 0` because `μ₃(ℚ₃) = 1`, and TauCeti's local
+  product formula gives `#H¹_φ̂(ℚ₃) = 1`, `#H¹_φ(ℚ₃) = 9` (`natCard_localKummerCondition_dual_phi27_placeThree`).
+  Since 3 and 9 are not cubes in `ℚ₃`, `Sel_φ̂ = 0` and `Ш(E')[φ̂] = 0` (`selmerGroup_dual_phi27_eq_bot`,
+  `shafarevichTateGroupKer_dual_phi27_eq_bot`).
+- **`#Sel_φ̂^{3} = 3`** (B2). Relaxed at 3, the group contains `x₃ = ε_*⁻¹κ(3)`: at primes `v ≠ 3` both curves have
+  good reduction and `κ(3)` is unramified; at the real place 3 is a cube (`natCard_relaxedSelmerDual`).
+- **`Sel_φ,{3} = 0`** (E). A class strict at 3 is unramified at every prime (E1); `G_ℚ` acts trivially on `E[φ]`,
+  so it is a continuous character `χ : G_ℚ → ℤ/3` killing every local inertia group (E2, `strictChar_apply_inertia`).
+  The fixed field of `ker χ` is finite and Galois (Mathlib's Krull correspondence), unramified at every prime (E3:
+  local inertia fixing `E` gives one `w | v` with `e = 1`, `ramificationIndex_adicCompletion`, and all `w | v`
+  share `e`, `Ideal.ramificationIdx_eq_of_isGaloisGroup`), hence `ℚ` by Minkowski's theorem (TauCeti's
+  `finrank_eq_one_of_finrank_eq_one_of_isUnramifiedIn`, after Mathlib's `exists_not_isUnramifiedAt_int`); so
+  `χ = 1` (`eq_one_of_forall_inertia`, `strictSelmer_eq_bot`).
+- **`#Sel_φ ≤ 3`** (F). TauCeti's orthogonality bound for `φ̂` at `{3}`:
+  `[Sel_φ̂^{3} : Sel_φ̂]·[Sel_φ : Sel_φ,{3}] ≤ [H¹(ℚ₃, E'[φ̂]) : H¹_φ̂(ℚ₃)]`, i.e. `3·#Sel_φ ≤ 9`
+  (`natCard_selmerGroup_phi27_le`).
+- **`Ш(E)[φ] = 0`** (G). `#E(ℚ) = 3` (rank 0 from S52, torsion 3), so `φ` kills `E(ℚ)`; `E'(ℚ)` contains
+  `O, (3, 4), (3, −5)`; TauCeti's `card_selmerGroup` gives `#E'(ℚ)·#Ш(E)[φ] = #Sel_φ ≤ 3`
+  (`shafarevichTateGroupKer_phi27_eq_bot`). Hence also `#Sel_φ = 3` and `#E'(ℚ) = 3`.
+- **`Ш(E)[3] = 0`** (H). For `3c = 0`: `φ̂_*φ_*c = 3c = 0`, so `φ_*c ∈ Ш(E')[φ̂] = 0` and `c ∈ Ш(E)[φ] = 0`
+  (`torsionBy_shafarevichTateGroup_three_E27Q`).
+
+Worked example: the cyclic cubic field `ℚ(ζ₉)⁺` (discriminant 81) gives a character unramified outside 3; it is
+not in `Sel_φ,{3}` because it ramifies at 3, and the bound of stage F leaves room in `Sel_φ` for exactly the three
+classes coming from `E'(ℚ) = {O, (3, 4), (3, −5)}`.
+
+**BSD for 27a3 restated.** `natCard_sha_E27Q_eq_one` (Cauchy's theorem, with Ш[2] = Ш[3] = 0) and
+**`birchSwinnertonDyer_27a3_of_sha_primes`**: BSD for 27a3 holds if `Ш(E/ℚ)` is finite and has no `p`-torsion for
+primes `p ≥ 5` (`[Lean | input]`). Both inputs are true (Rubin's theorem for CM curves with `L(E, 1) ≠ 0`); they
+are not proved here.
+
+Lean notes worth keeping: Lake's trace logs duplicated a module-system import warning along every import path and
+filled the RAM-backed `/tmp` (`allowNonModules = true` in `tau-track/lakefile.toml` stops the warning); chained
+rewrites that blow up the kernel go through when split into separate theorems; `AddSubgroup.torsionBy` takes an
+integer, so `torsionBy.nsmul_iff` does not match a literal `3`.
+
 ## Ledger additions
 
 - `rung_frobenius` ⟹ the Dirichlet series of the `k`-th rung has Euler factor `(1 − πᵏp^{−s})^{−1}(1 − π̄ᵏp^{−s})^{−1}`
@@ -778,3 +830,9 @@ bridges between TauCeti's Galois cohomology and explicit arithmetic.
   `∛2 − 1` failing the local condition at `ℚ₂` (`[Lean]`).
 - `sha_torsionBy_two_E27Q` ⟹ `Ш(E/ℚ)[2] = 0` for 27a3 as TauCeti's BSD statement reads it, through
   `shaEquivOfVariableChange` (`[Lean]`).
+- `sha_torsionBy_three_E27Q` ⟹ `Ш(E/ℚ)[3] = 0` for 27a3 by 3-isogeny descent: `Sel_φ̂ = 0`, `#Sel_φ ≤ 3` by the
+  orthogonality bound at 3 and Minkowski's theorem, `Ш(E)[φ] = 0` (`[Lean]`).
+- `birchSwinnertonDyer_27a3_of_sha_primes` ⟹ BSD for 27a3 given that `Ш` is finite with no `p`-torsion for primes
+  `p ≥ 5` (`[Lean]` given those two inputs).
+- `eq_one_of_forall_inertia` ⟹ every continuous character of `G_ℚ` into a discrete group that kills all local
+  inertia groups is trivial (`[Lean]`; reusable for other descents over `ℚ`).

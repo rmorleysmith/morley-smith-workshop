@@ -3,6 +3,15 @@
 28 Nov 2026. Follows `Ш(27a3)[2] = 0` (`S56/Sha27Two.lean`, `docs/S56-PROGRESS.md`, ninth entry). Toward the BSD
 input `#Ш = 1` of `birchSwinnertonDyer_27a3_of_sha`.
 
+**Status: closed, 28 Nov 2026.** `sha_torsionBy_three_E27Q : AddSubgroup.torsionBy E27Q.sha 3 = ⊥` is proved
+(`tau-track/TauTrack/S56/Sha27ThreeSha.lean`, standard axioms). All four bridges were built: (1) `E[φ] = Φ`
+trivial and `E'[φ̂] ≅ μ₃` (`Sha27ThreeSelmerKummer`, `Sha27ThreeMuEquiv`); (2) `Sel_φ̂ ⊆ {1, 3, 9}`
+(`Sha27ThreeKummerGroup`); (3) the local image at `ℚ₃` by an order count, `#H¹_φ̂(ℚ₃) = 1` (`Sha27ThreeLocalPlace`);
+(4) `#Sel_φ ≤ 3` by route (b), the orthogonality bound with `Sel_φ,{3} = 0` from Minkowski via the fixed field of
+the character (`Sha27ThreeStrictZero`, `Sha27ThreeSelmerBound`). Stage by stage: `docs/SHA3-PROGRESS.md`; account:
+`docs/S56-PROGRESS.md`, tenth entry. Interaction 1 holds as written: the kernel of `φ_*` on Ш is TauCeti's
+`shafarevichTateGroupKer`. The text below is the plan as written before the batch.
+
 ## Objects
 
 - `E : y² + y = x³` (27a3), or the model `W : y² = x³ + 1/4` (S52's `curve27a3Model`). The point `T = (0, 0)` of `E`

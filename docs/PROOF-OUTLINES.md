@@ -5691,3 +5691,20 @@ norm gives an even valuation.
    inverse the isogeny of the inverse change; the induced maps on Ш are inverse, so `Ш(E27Q)[2] = 0` and
    `#Ш(E27Q) = #Ш(model)`.
 
+### S56, 28 Nov 2026 (tenth). `Ш(27a3)[3] = 0` (`tau-track/TauTrack/S56/Sha27Three*.lean`)
+
+`[Lean]`, standard axioms, for `E27Q : y² + y = x³`; `φ = phi27 : E → E' = 27a1`, `φ̂` its dual.
+1. **Vélu.** `Φ = {O, T, −T}`, `T = (0, 0)`: `veluCurve E Φ = E' : y² + y = x³ − 7`, `X = x + 1/x²`; `deg φ = 3`.
+2. **Kernels.** `E[φ] = Φ`, trivial action; `E'[φ̂] ≅ μ₃` (Weil pairing with a generator of `Φ`).
+3. **`Sel_φ̂ ⊆ {1, 3, 9}`.** Unramified at `p ≠ 3` (good reduction, `3 ∤ p`) ⟹ Kummer class of `a = ±3^k d³`; `−1` a cube.
+4. **Local at 3.** `c₃(E) = 1`, `c₃(E') = 3` (IV*) ⟹ Kummer ratio 3; `μ₃(ℚ₃) = 1` ⟹ `E'(ℚ₃)[φ̂] = 0`; product formula
+   ⟹ `#H¹_φ̂(ℚ₃) = 1`, `#H¹_φ(ℚ₃) = #H¹(ℚ₃, E'[φ̂]) = 9`.
+5. **`Sel_φ̂ = 0`.** 3, 9 not cubes in `ℚ₃` ⟹ `Ш(E')[φ̂] = 0` (`selmerShaMap` onto).
+6. **Relaxed.** `Sel_φ̂^{3} = {0, x₃, 2x₃}`, `x₃ = ε_*⁻¹κ(3)`: good reduction away from 3, `∛3 ∈ ℝ`.
+7. **Strict.** `c ∈ Sel_φ,{3}` ⟹ unramified at every prime ⟹ `χ_c : G_ℚ → ℤ/3` kills every inertia group ⟹ fixed
+   field of `ker χ_c` finite Galois, unramified everywhere ⟹ `ℚ` (Minkowski) ⟹ `c = 0`.
+8. **Bound.** Orthogonality for `φ̂` at `{3}`: `3 · #Sel_φ ≤ 9`.
+9. **`Ш(E)[φ] = 0`.** `#E(ℚ) = 3` ⟹ `φE(ℚ) = 0`; `#E'(ℚ) ≥ 3`; `#Sel_φ = #E'(ℚ)·#Ш(E)[φ]`.
+10. **`Ш(E)[3] = 0`.** `φ̂ ∘ φ = [3]` on Ш; steps 5 and 9.
+11. **BSD.** `Ш` finite, `Ш[p] = 0` for `p ≥ 5`, with `Ш[2] = Ш[3] = 0` ⟹ `#Ш = 1` (Cauchy) ⟹ BSD for 27a3.
+

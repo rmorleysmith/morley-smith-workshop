@@ -64,11 +64,11 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | F | `#Sel_φ ≤ 3` | **done** | `S56/Sha27ThreeSelmerBound.lean`: `natCard_selmerGroup_phi27_le` (TauCeti orthogonality bound for `φ̂` at `{3}`: `3 · #Sel_φ ≤ 9`) |
 | G | `Ш(E)[φ] = 0` | **done** | `S56/Sha27ThreeShaPhi.lean`: `natCard_point_E27Q` (3), `pointMap_phi27_eq_zero`, `range_pointMapHom_phi27` (`φE(ℚ) = 0`), `three_le_natCard_point_E27Q'`, `shafarevichTateGroupKer_phi27_eq_bot` |
 | H | `Ш(E)[3] = 0`: `torsionBy E27Q.sha 3 = ⊥`; BSD input restated | **done** | `S56/Sha27ThreeSha.lean`: `torsionBy_shafarevichTateGroup_three_E27Q` (any `τ`), **`sha_torsionBy_three_E27Q`**, `natCard_sha_E27Q_eq_one` (finite + no `p`-torsion for `p ≥ 5`), `birchSwinnertonDyer_27a3_of_sha_primes` |
-| I | Records: S56-PROGRESS, PROOF-OUTLINES, CS-SHA3-27, STATUS, memory | open | |
+| I | Records: S56-PROGRESS, PROOF-OUTLINES, CS-SHA3-27, STATUS, memory | **done** | S56-PROGRESS tenth entry and ledger lines; PROOF-OUTLINES "S56 (tenth)"; CS-SHA3-27 marked closed; STATUS-2026-11-28 rows; memory `s56-lattice-point-path` |
 
 ## Queue
 
-I.
+(empty: the batch is complete.)
 
 ## Notes from iterations
 
@@ -370,6 +370,9 @@ the membership is `(3 : ℤ) • c = 0` by definition (`torsionBy.nsmul_iff` onl
 `exists_prime_addOrderOf_dvd_card'`) from `Ш` finite and `Ш[p] = 0` for primes `p ≥ 5`, and
 `birchSwinnertonDyer_27a3_of_sha_primes`: BSD for 27a3 now rests on exactly those two inputs. **For I:** the
 records listed in the prompt; then the promise.
+
+**Iteration 29 (28 Nov 2026).** I done: the records listed above. The batch is complete:
+`sha_torsionBy_three_E27Q` is proved with the standard three axioms, and everything is pushed.
 
 ## Questions for the owner
 
