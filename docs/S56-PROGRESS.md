@@ -442,8 +442,8 @@ repository here, none started):
    multiplicity `C(n, p)²` there: 16 and 36 for `n = 4`, the values of `finrank_rationalHodge_Ei_four_one`,
    `_two` (`S52/HodgeType.lean`). At an inert prime Frobenius acts on the 16 classes of `p = 1` by `+p` on 10
    (defined over `ℚ`) and `−p` on 6 (defined over `ℚ(i)` only); on all of `Λ²` the eigenvalue `+p` has multiplicity
-   16 and `−p` 12, the extra `+p` being classes of the supersingular reduction that do not lift (`[hand]`; the
-   `p = 2` split 20/16 is to be checked by script). A prime-by-prime statement of this kind would join S51, S52,
+   16 and `−p` 12, the extra `+p` being classes of the supersingular reduction that do not lift (`[hand]`; on
+   `H⁴` the second reader's 20/16 is corrected to 21/15 by the script of the sixth entry). A prime-by-prime statement of this kind would join S51, S52,
    S54 and S56.
 3. *Back to the Siegel–eta sheet* (`docs/S54-PROGRESS.md`, "Missing"). Item 2 there, the unsigned theta
    `Σq^{m²} = η(2τ)⁵/(η(τ)²η(4τ)²)`, is `phi_mul_pent` as a series; item 3, Jacobi's `P³`, is in use as a series
@@ -489,6 +489,24 @@ vanishing at `ρ`) returned `ModularForm.levelOne_odd_weight_eq_zero`, `sturm_bo
   TauCeti's `frickeCompletedL_sub_eq_of_normalizedFrickeOperatorCusp_eq_smul`); the Euler product needs either the
   form as a TauCeti `Eigenform` or multiplicativity of the rung on coprime norms from the lattice (a bijection
   fibre(M) × fibre(N) → fibre(MN); Mathlib's `GaussianInt` is Euclidean, so nearer at `i`).
+
+**Bridge 2, the traces on `Hᵏ(Eⁿ)` against the Hodge counts** (`S56/KunnethTrace.lean`, `s56_kunneth.py`; plan
+stage 3). Definition: `kunnethTr n k A N := [tᵏ](1 + A·t + N·t²)ⁿ`. Nothing in the file is étale cohomology; that
+this is the trace of Frobenius on `Hᵏ(Eⁿ) = Λᵏ(H¹(E)^{⊕n})` is Künneth, by hand.
+- `kunnethTr_even`, `kunnethTr_odd` (every `n`, `k`): the coefficient in the rungs, e.g.
+  `[t^{2q}] = C(n,q)²·N^q + Σ_{d ≥ 1} C(n,q−d)·C(n,q+d)·N^{q−d}·tr(2d)`.
+- `n = 4`: `[t²] = 16N + 6·tr 2`, `[t⁴] = 36N² + 16N·tr 2 + tr 4`, and the 16, 36 are the S52 ranks:
+  `kunnethTr_four_two_hodge`, `kunnethTr_four_four_hodge` (with `finrank ℚ (rationalHodge (complexJ 4) p)`).
+- At a split prime, with the ladder: `two_kunnethTr_four_four_split32`:
+  `2·tr(H⁴(E_i⁴)) = 72p² + 16p·rung4 2 p + rung4 4 p`, and the general `two_kunnethTr_even_split32`; the same at `ρ`
+  (`…_split27`). Off the split primes: `a_p = 0` and the trace is `C(n,q)·p^q` (`kunnethTr_curve32_inert`,
+  `…27_inert`). `sum_kunnethTr_curve32`: the alternating sum is `#E(𝔽_p)ⁿ`.
+- The split over `ℚ`: `hodge_four_one_eq` (16 = 10 + 6) and `hodge_four_two_eq` (36 = (20 + 1) + 15) set the
+  S52 counts of classes killed by `sl₂` (10 and 20) beside the CM counts, as arithmetic. That an inert Frobenius
+  acts by `+p` on 10 and `−p` on 6, and by `+p²` on 21 and `−p²` on 15, is `[script]` (a model: `√(−p)·R` with `R` a
+  reflection anticommuting with `J`, ranks computed exactly on `Λ²`, `Λ⁴` of `ℚ⁸`). The 20 classes killed by `sl₂`
+  lie inside the 21. No Frobenius or reflection acts on `rationalHodge` in Lean; no Hodge count for `E_ρ⁴` is in
+  Lean (`rationalHodge` is instantiated at the lattice of `E_i` only).
 
 ## Ledger additions
 
