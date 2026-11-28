@@ -50,8 +50,8 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | C4c | At `placeThree`: `[E'(ℚ₃) : φE(ℚ₃)] = 9`, `#H¹_φ̂ = 1`, for the `Place ℚ` family of TauCeti's `Comparison.lean` | **done** | `S56/Sha27ThreeLocalPlace.lean`: `index_range_phi27_placeThree` (9), `index_range_dual_phi27_placeThree` (1), `natCard_localKummerCondition_phi27_placeThree` (9), `natCard_localKummerCondition_dual_phi27_placeThree` (1), `natCard_H1_dual_phi27_placeThree` (9), `index_localKummerCondition_dual_phi27_placeThree` (9, the local factor of stage F) |
 | B1a | `E'[φ̂] ≅ μ₃` as Galois modules, and `H¹(K, E'[φ̂]) ≅ H¹(K, μ₃)` | **done** | `S56/Sha27ThreeMuEquiv.lean`: `weilDualAt` (`Q ↦ e_φ(P, Q)`, any isogeny, `P` fixed), `weilDualAt_bijective` (`P` generating), `h1WeilDualAt`, `exists_zmultiples_eq_top_kerCoeff_phi27_map` |
 | B1b | Naturality: `ε` commutes with restriction to `ℚ_v` along `τ` (Kummer coefficients at the level `φ.degree`), and preserves unramified classes | **done** | `S56/Sha27ThreeMuLocal.lean`: `conjCoeff` (the local map `b ∘ ε ∘ a⁻¹`), `explicitMap1_explicitCoeff1_conj`, `explicitCoeff1_mem_unramifiedH1`, `explicitMap1_explicitCoeff1_mem_unramifiedH1`, `pointCoeffBaseChange_injective`, `kerCoeffBaseChange_dual_phi27_bijective` |
-| B1c | Assembly: `ε_*` of a `Sel_φ̂` class lies in `unramifiedOutsideKummerCohomology τ {placeThree} 3`, so it is the Kummer class of `a` with `[a] ∈ ℚ({3}, 3)` | done | `Sha27ThreeSelmerKummer.lean`: `exists_kummer_of_mem_selmerGroup_dual`, `h1MuThree` |
-| B1d | `ℚ({3}, 3) = {[1], [3], [9]}` | open | |
+| B1c | Assembly: `ε_*` of a `Sel_φ̂` class lies in `unramifiedOutsideKummerCohomology τ {placeThree} 3`, so it is the Kummer class of `a` with `[a] ∈ ℚ({3}, 3)` | **done** | `Sha27ThreeSelmerKummer.lean`: `exists_kummer_of_mem_selmerGroup_dual`, `h1MuThree` |
+| B1d | `ℚ({3}, 3) = {[1], [3], [9]}` | **done** | `S56/Sha27ThreeKummerGroup.lean`: `exists_eq_three_pow_mul_cube_of_mem_selmerGroup` (`a = 3^k·d³`, `k < 3`), `mk_three_pow_mem_selmerGroup`, `threeUnit` |
 | D | `Sel_φ̂ = 0`, `Ш(E')[φ̂] = 0` | open | |
 | B2 | class of 3 in `Sel_φ̂` relaxed at 3 | open | |
 | E | `Sel_φ,{3} = 0` (no everywhere-unramified cubic character of `G_ℚ`) | open | |
@@ -62,7 +62,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-B1d, D, B2, E, F, G, H, I.
+D, B2, E, F, G, H, I.
 
 ## Notes from iterations
 
@@ -197,6 +197,21 @@ definition), hence in `unramifiedKerCohomology` (`localKummerCondition_le_unrami
 carries it across `ε`, and `mem_unramifiedOutsideKummerCohomology_iff_exists` gives `a ∈ ℚˣ` with
 `[a] ∈ ℚ({3}, phi27.degree)` and `kummerMap a = ε_* c`. The level is kept as `phi27.degree` (rewrite with
 `degree_phi27` in B1d).
+
+**Iteration 16 (28 Nov 2026).** B1d in `Sha27ThreeKummerGroup.lean`, all from TauCeti. Search: Mathlib's
+`RingTheory/DedekindDomain/SelmerGroup.lean` defines `K⟮S, n⟯` and leaves the exact sequence as TODO; TauCeti
+supplies it (`RingTheory/DedekindDomain/SInteger/SelmerGroup/Basic.lean`), with
+`selmerGroup.exists_mul_pow_mem_unit` (when the primes of `S` generate the class group, `a·c^n` is an `S`-unit).
+The class group of `𝓞 ℚ` is trivial (TauCeti `Rat.RingOfIntegers.isPrincipalIdealRing`, Mathlib
+`card_classGroup_eq_one`), and TauCeti's `mem_sUnits_rat_iff_eq_sign_mul_prod` (`NumberField/SUnits/Rat/Structure.lean`)
+writes a rational `{3}`-unit as `±3^z`. So `a = 3^(z mod 3)·(±3^(z div 3)/c)³`. Translating `{placeThree}` to
+`{v | primesEquiv v ∈ {3}}` is `singleton_placeThree_eq`. Not needed after all: `Rat.padicValuation`
+(Mathlib has only `valuation_equiv_padicValuation`, an equivalence, not an equality). **For D:** a Selmer class `c`
+has `ε_* c = kummer(a)` with `a = 3^k d³`, so `ε_* c = k·kummer(3)`; at `placeThree` the local condition is trivial
+(C4c, `#H¹_φ̂(ℚ₃) = 1`), so the restriction of `c` is 0, and the local `ε` is injective on `H¹` (`conjCoeff` is
+bijective, so `explicitCoeff1` of it is an isomorphism), so `kummer(3^k)` restricts to 0 in `H¹(ℚ₃, μ₃)`, i.e. `3^k`
+is a cube in `ℚ₃` (`kummerMap` injective mod cubes), which forces `k = 0` by valuation (`v₃(3^k) = k`, cubes have
+valuation in `3ℤ`); then `ε_* c = 0` and `c = 0` (`h1MuThree` is an isomorphism).
 
 ## Questions for the owner
 
