@@ -55,7 +55,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | D | `Sel_φ̂ = 0`, `Ш(E')[φ̂] = 0` | **done** | `S56/Sha27ThreeSelmerDual.lean`: `eq_zero_of_pow_three_eq_three_pow` (3, 9 not cubes in `ℚ₃`), `selmerGroup_dual_phi27_eq_bot`, `shafarevichTateGroupKer_dual_phi27_eq_bot` |
 | B2a | `Sel_φ̂^{3}` (relaxed at 3) maps under `ε_*` into `{κ(1), κ(3), κ(9)}`: finite, `#Sel_φ̂^{3} ≤ 3` | **done** | `S56/Sha27ThreeRelaxed.lean`: `relaxedSelmerDual`, `h1MuThree_mem_range_of_mem_relaxedSelmerDual`, `natCard_relaxedSelmerDual_le`, `finite_relaxedSelmerDual` |
 | B2b | `ε_*⁻¹ κ(3)` satisfies the local condition at every prime `v ≠ 3` (good reduction of both curves; `κ(3)` unramified at `v`; B1b's square backwards) | **done** | `S56/Sha27ThreeRelaxedClass.lean`: `muThreeInv` (`ε⁻¹`), `h1MuThree_symm_apply`, `kummerCoeffBaseChange_bijective`, `isElliptic_integralModel_E27Q_of_notMem`, `classThree` (`x₃`), `kerRes_classThree_mem_localKummerCondition` |
-| B2c | `ε_*⁻¹ κ(3)` satisfies the local condition at the real place (`3` is a cube in `ℝ`), so `#Sel_φ̂^{3} = 3` | open | |
+| B2c | `ε_*⁻¹ κ(3)` satisfies the local condition at the real place (`3` is a cube in `ℝ`), so `#Sel_φ̂^{3} = 3` | **done** | `S56/Sha27ThreeRelaxedReal.lean`: `kerRes_classThree_eq_zero_of_cube` (any `L ⊇ ℚ` where 3 is a cube), `kerRes_classThree_mem_localKummerCondition_inr`, `classThree_mem_relaxedSelmerDual`, `kummerMap_threeUnit_pow_ne_one` (3, 9 not cubes in `ℚ`), `classThree_ne_zero`, `two_nsmul_classThree_ne_zero`, `natCard_relaxedSelmerDual` (= 3) |
 | E | `Sel_φ,{3} = 0` (no everywhere-unramified cubic character of `G_ℚ`) | open | |
 | F | `#Sel_φ ≤ 3` | open | |
 | G | `Ш(E)[φ] = 0` | open | |
@@ -64,7 +64,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-B2c, E, F, G, H, I.
+E, F, G, H, I.
 
 ## Notes from iterations
 
@@ -253,6 +253,19 @@ each module's trace the import warning "designed for use with the module system"
 grew with depth (2.4 GB for `Sha27ThreeRelaxed.trace`), and lake's output filled the RAM-backed `/tmp`. Fix:
 `allowNonModules = true` in `tau-track/lakefile.toml` (Lake's documented opt-out; no rebuild triggered). The existing
 traces' logs were deduplicated in place: build cache 16 GB → 1.9 GB, same 15858 jobs up to date.
+
+**Iteration 20 (28 Nov 2026).** B2c done, so all of B2 is done: `#Sel_φ̂^{3} = 3`, the first factor of stage F's
+bound. The real place: ℚ is totally real (Mathlib's `IsTotallyReal ℚ`), and its completion at an infinite place is
+`≃+* ℝ` (`InfinitePlace.Completion.ringEquivRealOfIsReal`), which also supplies `CharZero` for the generic lemma. The
+argument is stated for any `L ⊇ ℚ` of characteristic 0 in which 3 is a cube: B1b's square (`conjCoeff`) with
+`kummerCoeffBaseChange_bijective`, then `explicitMap1_kummerMap` and `kummerMap_eq_one_iff`. That 3 and 9 are not
+rational cubes comes from stage D's ℚ₃ lemma by mapping a rational cube root into ℚ₃. The lower bound is an
+injection `Fin 3 → Sel_φ̂^{3}`, `k ↦ k·x₃`. **For E:** the strict group of `phi27` at `{3}` consists of classes of
+`H¹(ℚ, ℤ/3)` (trivial action, B1c's `smul_kerCoeff_phi27`) that satisfy the local condition everywhere and are 0 at 3;
+at `v ∤ 3` the condition is unramified (good reduction, as in B2b, for `phi27` itself). First search TauCeti for
+`Hom(G_ℚ, ℤ/n)` unramified everywhere ⇒ 0 (class field / Minkowski; grep `unramified`, `abs_discr_gt_two`,
+`Minkowski`, `isUnramified`), and check whether `strictAt` at 3 already forces the restriction at the inertia of 3 to
+vanish (then only "unramified everywhere ⇒ trivial" is needed).
 
 ## Questions for the owner
 
