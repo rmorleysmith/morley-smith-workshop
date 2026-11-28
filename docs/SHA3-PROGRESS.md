@@ -38,7 +38,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 |---|---|---|---|
 | A1 | `Φ = {O, T, −T}`; Vélu's `X = x + 1/x²`, `Y = y − (2y+1)/x³`; `veluCurve E Φ = 27a1` | **done** | `S56/Sha27ThreeVelu.lean`: `kerΦ`, `three_nsmul_pointT`, `veluX_curve27`, `veluY_curve27`, `veluCurve_curve27` |
 | A2 | `φ*ω' = ω`; `φ = phi27 : E → E'` of degree 3 | **done** | `Sha27ThreeVelu.lean`: `phi27` (Vélu then the identity change of variables onto 27a1), `pullbackDifferential_phi27`, `degree_phi27` |
-| C1 | `c₃(27a1) = 3` (Tate, IV*) | open | |
+| C1 | `c₃(27a1) = 3` (Tate, IV*) | **done** | `S56/Sha27ThreeTamagawa.lean`: `isTateTerminal_curve27a1_integer`, `tamagawaNumberAt_curve27a1_primeThree`; also `Δ_E27Q' = −3⁹` and `E27Q'.IsElliptic` in `Sha27ThreeVelu.lean` |
 | C2 | Kummer ratio of `φ` over `ℚ₃` is 3; `#H¹_φ(ℚ₃) = 9` | open | |
 | C3 | `E'(ℚ₃)[φ̂] = 0`; `#H¹_φ̂(ℚ₃) = 1` | open | |
 | B1 | `E'[φ̂] ≅ μ₃`; `Sel_φ̂ ⊆ {1, 3, 9}` | open | |
@@ -52,7 +52,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-C1, C2, C3, B1, D, B2, E, F, G, H, I.
+C2, C3, B1, D, B2, E, F, G, H, I.
 
 ## Notes from iterations
 
@@ -76,6 +76,10 @@ with `s = x³`, `Y² + Y = s − 4 + 3/s + 1/s² = X³ − 7`. In Lean the equat
 `leibniz_pow`) and `2Y + 1 = (2y + 1)(x³ − 2)/x³`, so `φ^*(dX/(2Y+1)) = dx/(2y+1)`; `x³ ≠ 2` because `x` is
 transcendental. `phi27` composes TauCeti's `veluIsogeny` with `variableChangeIsogeny 1` so that the target is
 `E27Q'` on the nose (no dependent rewriting later).
+
+**Iteration 3 (28 Nov 2026).** C1: change of variables `(1, 3, 0, 4)` takes 27a1 to `[0, 9, 9, 27, 0]`, which
+meets TauCeti's `IV*` stopping test at 3 (`b₆ = 81`); the Step-8 quadratic `y² + 9y` has the root 0, so
+`tateLocalIndex = 3` (`tateLocalIndex_IVStar_of_hasTateYRoot`). Pattern copied from `BSD27Local.lean`'s `c₃ = 1`.
 
 ## Questions for the owner
 

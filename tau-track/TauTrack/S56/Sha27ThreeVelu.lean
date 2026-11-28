@@ -35,6 +35,17 @@ abbrev curve27a1 : WeierstrassCurve ℤ := ⟨0, 0, 1, 0, -7⟩
 /-- `27a1` over `ℚ`. -/
 noncomputable abbrev E27Q' : WeierstrassCurve ℚ := curve27a1.baseChange ℚ
 
+theorem Δ_E27Q' : E27Q'.Δ = -19683 := by
+  show (curve27a1.map (algebraMap ℤ ℚ)).Δ = _
+  rw [map_Δ]
+  simp only [WeierstrassCurve.Δ, WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆,
+    WeierstrassCurve.b₈]
+  norm_num
+
+instance : E27Q'.IsElliptic := by
+  rw [isElliptic_iff, Δ_E27Q']
+  exact isUnit_iff_ne_zero.mpr (by norm_num)
+
 /-- `E` as an affine curve, the object Vélu's construction takes. -/
 noncomputable abbrev WE : Affine ℚ := E27Q.toAffine
 
