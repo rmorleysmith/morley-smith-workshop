@@ -20,6 +20,7 @@ and they satisfy `Y² + Y = X³ - 7`: the quotient curve is **`E' : y² + y = x�
 * `two_nsmul_pointT`, `three_nsmul_pointT`: `2T = -T`, `3T = 0`.
 * `veluX_curve27`, `veluY_curve27`: Vélu's coordinates in closed form.
 * `veluCurve_curve27`: `veluCurve E Φ = E'`.
+* `phi27`, `degree_phi27`, `pullbackDifferential_phi27`: `φ : E → E'` of degree 3 with `φ^*ω' = ω`.
 -/
 
 open WeierstrassCurve WeierstrassCurve.Affine TauCeti
@@ -187,5 +188,85 @@ theorem veluCurve_curve27 : veluCurve WE kerΦ = E27Q' := by
   simp
   field_simp
   linear_combination (genericX WE ^ 3 - 2) ^ 2 * hE
+
+/-! ### The invariant differential -/
+
+theorem genericX_pow_three_ne_two : genericX WE ^ 3 ≠ 2 := by
+  intro h
+  apply transcendental_genericX WE
+  refine ⟨Polynomial.X ^ 3 - Polynomial.C 2, fun h0 => ?_, ?_⟩
+  · have := congrArg (Polynomial.natDegree) h0
+    rw [Polynomial.natDegree_X_pow_sub_C] at this
+    simp at this
+  · simp [h]
+
+theorem two_mul_genericY_add_one_ne_zero : 2 * genericY WE + 1 ≠ 0 := by
+  have h := invariantDifferentialDenom_ne_zero WE
+  rw [invariantDifferentialDenom_def] at h
+  simpa using h
+
+/-- **Vélu's isogeny preserves the invariant differential**: `φ^*(dX / (2Y + 1)) = dx / (2y + 1)`.
+With `X = x + x⁻²` one has `dX = (1 - 2/x³) dx`, and `2Y + 1 = (2y + 1)(1 - 2/x³)`. -/
+theorem pullbackDifferential_veluIsogeny_curve27 :
+    (veluIsogeny WE kerΦ).pullbackDifferential
+        (invariantDifferential (veluCurve WE kerΦ).toAffine) = invariantDifferential WE := by
+  have ha₁ : (veluCurve WE kerΦ).a₁ = 0 := by rw [veluCurve_curve27]; simp
+  have ha₃ : (veluCurve WE kerΦ).a₃ = 1 := by rw [veluCurve_curve27]; simp
+  rw [invariantDifferential_def, invariantDifferential_def, Isogeny.pullbackDifferential_smul,
+    Isogeny.pullbackDifferential_D, map_inv₀, invariantDifferentialDenom_def,
+    invariantDifferentialDenom_def]
+  simp only [map_add, map_mul, map_ofNat, AlgHom.commutes, fieldPullback_veluIsogeny_genericX,
+    fieldPullback_veluIsogeny_genericY, veluX_curve27, veluY_curve27]
+  rw [ha₁, ha₃]
+  have hx := genericX_ne_zero
+  have hx3 : genericX WE ^ 3 - 2 ≠ 0 := sub_ne_zero.2 genericX_pow_three_ne_two
+  have hy := two_mul_genericY_add_one_ne_zero
+  have hWa₁ : (WE.a₁ : ℚ) = 0 := by simp
+  have hWa₃ : (WE.a₃ : ℚ) = 1 := by simp
+  have key : KaehlerDifferential.D ℚ WE.FunctionField (genericX WE) +
+      KaehlerDifferential.D ℚ WE.FunctionField (genericX WE ^ 2)⁻¹ =
+      (1 - (genericX WE ^ 2)⁻¹ ^ 2 * (2 * genericX WE)) •
+        KaehlerDifferential.D ℚ WE.FunctionField (genericX WE) := by
+    rw [Derivation.leibniz_inv, Derivation.leibniz_pow]
+    simp only [Nat.add_one_sub_one, pow_one, ← Nat.cast_smul_eq_nsmul WE.FunctionField,
+      smul_smul]
+    nth_rw 1 [← one_smul WE.FunctionField (KaehlerDifferential.D ℚ WE.FunctionField (genericX WE))]
+    rw [← add_smul]
+    congr 1
+    push_cast
+    ring
+  rw [hWa₁, hWa₃, key, smul_smul]
+  congr 1
+  simp only [map_zero, map_one, zero_mul, add_zero]
+  have hA : 2 * (genericY WE - (2 * genericY WE + 1) / genericX WE ^ 3) + 1 =
+      (2 * genericY WE + 1) * (genericX WE ^ 3 - 2) / genericX WE ^ 3 := by
+    field_simp
+    ring
+  rw [hA]
+  field_simp
+
+/-! ### The isogeny `φ : E → E'` with target the integral model of 27a1 -/
+
+theorem one_smul_veluCurve : (1 : VariableChange ℚ) • (veluCurve WE kerΦ).toAffine = E27Q'.toAffine := by
+  rw [one_smul, veluCurve_curve27]
+
+/-- **The 3-isogeny `φ : E → E'`**, `E : y² + y = x³`, `E' : y² + y = x³ - 7`: Vélu's isogeny for
+`Φ = {O, T, -T}`, followed by the identity change of variables onto `E'`. -/
+noncomputable def phi27 : Isogeny WE E27Q'.toAffine :=
+  (Isogeny.variableChangeIsogeny 1 one_smul_veluCurve).comp (veluIsogeny WE kerΦ)
+
+/-- **`φ^*ω' = ω`.** -/
+theorem pullbackDifferential_phi27 :
+    phi27.pullbackDifferential (invariantDifferential E27Q'.toAffine) = invariantDifferential WE := by
+  rw [phi27, Isogeny.pullbackDifferential_comp, LinearMap.comp_apply,
+    Isogeny.pullbackDifferential_variableChangeIsogeny_invariantDifferential]
+  simp only [map_smul, pullbackDifferential_veluIsogeny_curve27]
+  rw [show ((1 : VariableChange ℚ).u : ℚ) = 1 from rfl, one_smul]
+
+/-- **`φ` has degree 3.** -/
+theorem degree_phi27 : phi27.degree = 3 := by
+  rw [phi27, Isogeny.degree_comp, Isogeny.degree_variableChangeIsogeny, degree_veluIsogeny,
+    one_mul, Nat.card_eq_fintype_card, Fintype.card, Finset.card_eq_sum_ones,
+    sum_kerΦ (fun _ => 1)]
 
 end TauTrack.S56.Sha27Three

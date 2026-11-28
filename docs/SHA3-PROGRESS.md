@@ -37,7 +37,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | Stage | What | State | Lean / evidence |
 |---|---|---|---|
 | A1 | `Φ = {O, T, −T}`; Vélu's `X = x + 1/x²`, `Y = y − (2y+1)/x³`; `veluCurve E Φ = 27a1` | **done** | `S56/Sha27ThreeVelu.lean`: `kerΦ`, `three_nsmul_pointT`, `veluX_curve27`, `veluY_curve27`, `veluCurve_curve27` |
-| A2 | `φ*ω' = ω` | open | |
+| A2 | `φ*ω' = ω`; `φ = phi27 : E → E'` of degree 3 | **done** | `Sha27ThreeVelu.lean`: `phi27` (Vélu then the identity change of variables onto 27a1), `pullbackDifferential_phi27`, `degree_phi27` |
 | C1 | `c₃(27a1) = 3` (Tate, IV*) | open | |
 | C2 | Kummer ratio of `φ` over `ℚ₃` is 3; `#H¹_φ(ℚ₃) = 9` | open | |
 | C3 | `E'(ℚ₃)[φ̂] = 0`; `#H¹_φ̂(ℚ₃) = 1` | open | |
@@ -52,7 +52,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-A2, C1, C2, C3, B1, D, B2, E, F, G, H, I.
+C1, C2, C3, B1, D, B2, E, F, G, H, I.
 
 ## Notes from iterations
 
@@ -71,6 +71,11 @@ A1 by hand: `T + T = (0, −1)`; `x(P ± T) = ((y or y+1)/x)² − x`, so `X = (
 `y(P + T) = −y³/x³ + y − 1`, `y(P − T) = −(y+1)³/x³ + y + 1`, so `Y = 3y + 1 − (2y+1)(x³+1)/x³ = y − (2y+1)/x³`;
 with `s = x³`, `Y² + Y = s − 4 + 3/s + 1/s² = X³ − 7`. In Lean the equation is
 `linear_combination (x³ − 2)²·(y² + y − x³)`.
+
+**Iteration 2 (28 Nov 2026).** A2: `dX = (1 − 2/x³) dx` (Mathlib `Derivation.leibniz_inv`,
+`leibniz_pow`) and `2Y + 1 = (2y + 1)(x³ − 2)/x³`, so `φ^*(dX/(2Y+1)) = dx/(2y+1)`; `x³ ≠ 2` because `x` is
+transcendental. `phi27` composes TauCeti's `veluIsogeny` with `variableChangeIsogeny 1` so that the target is
+`E27Q'` on the nose (no dependent rewriting later).
 
 ## Questions for the owner
 
