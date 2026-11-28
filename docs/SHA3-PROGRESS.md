@@ -59,7 +59,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | E1 | A class of `Sel_φ,{3}` (strict at 3) restricts to an unramified class at every prime `v` | **done** | `S56/Sha27ThreeStrict.lean`: `strictSelmer`, `kerRes_placeThree_eq_zero_of_mem_strictSelmer`, `kerRes_mem_unramifiedKerCohomology_of_mem_strictSelmer` |
 | E2 | Trivial action: such a class is a continuous homomorphism `χ : G_ℚ → ℤ/3` (TauCeti `H1EquivOfSmulEqSelf`), and `χ ∘ absoluteGaloisGroupMap τ_v` kills the local inertia `separableClosureInertiaSubgroup ℚ_v` for every `v` | **done** | `S56/Sha27ThreeStrictChar.lean`: `kerCoeffBaseChange_phi27_bijective`, `smul_kerCoeff_baseChange_phi27` (trivial `G_L`-action on `E(Lˢ)[φ]`), `strictChar` (`H1EquivOfSmulEqSelf`), `strictChar_apply_inertia` |
 | E3a | Local converse, one place: if local inertia along `τ_v` maps into `E.fixingSubgroup` for a finite subextension `E ⊆ Kˢ` (any number field `K`), then some `w | v` of `E` has `e(w | v) = 1` | **done** | `S56/Sha27ThreeInertiaLocal.lean`: `exists_algHom_adicCompletion_eq_and_fixes` (TauCeti's extension to `E_w`, with: what fixes `τ(E)` fixes `τ'(E_w)`), `exists_ramificationIdx_eq_one_of_inertia_le` |
-| E3b | For `E/K` Galois, all `w | v` share `e`, so `v ∉ ramifiedSupport K E` (Mathlib `Ideal.ramificationIdx_eq_of_isGaloisGroup`, TauCeti `mem_ramifiedSupport_iff_exists`) | open | |
+| E3b | For `E/K` Galois, all `w | v` share `e`, so `v ∉ ramifiedSupport K E` (Mathlib `Ideal.ramificationIdx_eq_of_isGaloisGroup`, TauCeti `mem_ramifiedSupport_iff_exists`) | done | `Sha27ThreeInertiaGalois.lean`: `notMem_ramifiedSupport_of_inertia_le`, `isUnramifiedAt_of_inertia_le` |
 | E4 | `Sel_φ,{3} = 0`: the fixed field of `ker χ` has empty ramified support, so degree 1 by Minkowski (TauCeti `finrank_eq_one_of_finrank_eq_one_of_isUnramifiedIn`, Mathlib `NumberField.exists_not_isUnramifiedIn`), so `χ = 0` | open | |
 | F | `#Sel_φ ≤ 3` | open | |
 | G | `Ш(E)[φ] = 0` | open | |
@@ -68,7 +68,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-E3b, E4, F, G, H, I.
+E4, F, G, H, I.
 
 ## Notes from iterations
 
@@ -308,6 +308,17 @@ Build note: the TauCeti modules imported (`LocalGlobal.AbsoluteGaloisGroup`,
 few minutes. **For E3b:** Mathlib `Ideal.ramificationIdx_eq_of_isGaloisGroup` (`NumberTheory/RamificationInertia/Galois.lean:140`)
 needs an `IsGaloisGroup` instance for `Gal(E/K)` acting on `𝓞 E`; TauCeti's ramified-support files show the setup
 (`exists_not_isUnramifiedAt_int_of_isGalois` in Mathlib's `ExistsRamified.lean` builds the action).
+
+**Iteration 24 (28 Nov 2026).** E3b done (`Sha27ThreeInertiaGalois.lean`). For any number field `K`, finite place
+`v`, finite Galois `E ⊆ Kˢ` and `τ`: if inertia maps into `E.fixingSubgroup`, then `v ∉ ramifiedSupport K E`. The
+proof takes E3a's `w | v` with `e(w | v) = 1`; Mathlib's `Ideal.ramificationIdx_eq_of_isGaloisGroup` (with
+`IsGaloisGroup.of_isFractionRing _ _ _ K E`) gives every prime `P | v` the same index; TauCeti's
+`mem_ramifiedSupport_iff_exists` asks for one with `e > 1`; `omega` closes it. The TauCeti names live in
+`TauCeti.NumberField` and must be written out in full, because Mathlib's `NumberField` shadows them. Corollary
+`isUnramifiedAt_of_inertia_le` (from `isUnramifiedAway_ramifiedSupport`). **For E4:** the fixed field of `ker χ`
+needs to be an `IntermediateField ℚ ℚˢ` that is finite (it has index ≤ 3) and Galois (`ker χ` is normal).
+Minkowski (TauCeti `finrank_eq_one_of_finrank_eq_one_of_isUnramifiedIn` with `K = ℚ`, or Mathlib
+`NumberField.finrank_eq_one_of_unramified`) then gives degree 1, so `ker χ = ⊤`.
 
 ## Questions for the owner
 
