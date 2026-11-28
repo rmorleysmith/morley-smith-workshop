@@ -49,7 +49,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | C4b | Kummer ratio 3 at `placeThree`: `c₃(E) = 1`, `c₃(E') = 3` and minimality at any `v` with `v(3) = exp(−1)` | done | `Sha27ThreeTamagawaPlace.lean`: `tamagawaNumberAt_curve27_of_irreducible`, `tamagawaNumberAt_curve27a1_of_irreducible`, `isMinimal_E27Q_placeThree`, `isMinimal_E27Q'_placeThree`, `finiteKummerRatio_phi27_placeThree` |
 | C4c | At `placeThree`: `[E'(ℚ₃) : φE(ℚ₃)] = 9`, `#H¹_φ̂ = 1`, for the `Place ℚ` family of TauCeti's `Comparison.lean` | **done** | `S56/Sha27ThreeLocalPlace.lean`: `index_range_phi27_placeThree` (9), `index_range_dual_phi27_placeThree` (1), `natCard_localKummerCondition_phi27_placeThree` (9), `natCard_localKummerCondition_dual_phi27_placeThree` (1), `natCard_H1_dual_phi27_placeThree` (9), `index_localKummerCondition_dual_phi27_placeThree` (9, the local factor of stage F) |
 | B1a | `E'[φ̂] ≅ μ₃` as Galois modules, and `H¹(K, E'[φ̂]) ≅ H¹(K, μ₃)` | **done** | `S56/Sha27ThreeMuEquiv.lean`: `weilDualAt` (`Q ↦ e_φ(P, Q)`, any isogeny, `P` fixed), `weilDualAt_bijective` (`P` generating), `h1WeilDualAt`, `exists_zmultiples_eq_top_kerCoeff_phi27_map` |
-| B1b | Naturality: `ε` commutes with restriction to `ℚ_v` along `τ` (Kummer coefficients at the level `φ.degree`), and preserves unramified classes | open | |
+| B1b | Naturality: `ε` commutes with restriction to `ℚ_v` along `τ` (Kummer coefficients at the level `φ.degree`), and preserves unramified classes | **done** | `S56/Sha27ThreeMuLocal.lean`: `conjCoeff` (the local map `b ∘ ε ∘ a⁻¹`), `explicitMap1_explicitCoeff1_conj`, `explicitCoeff1_mem_unramifiedH1`, `explicitMap1_explicitCoeff1_mem_unramifiedH1`, `pointCoeffBaseChange_injective`, `kerCoeffBaseChange_dual_phi27_bijective` |
 | B1c | Assembly: `ε_*` of a `Sel_φ̂` class lies in `unramifiedOutsideKummerCohomology τ {placeThree} 3`, so it is the Kummer class of `a` with `[a] ∈ ℚ({3}, 3)` | open | |
 | B1d | `ℚ({3}, 3) = {[1], [3], [9]}` | open | |
 | D | `Sel_φ̂ = 0`, `Ш(E')[φ̂] = 0` | open | |
@@ -62,7 +62,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-B1b, B1c, B1d, D, B2, E, F, G, H, I.
+B1c, B1d, D, B2, E, F, G, H, I.
 
 ## Notes from iterations
 
@@ -175,6 +175,17 @@ family works at `.inl v`). B1a done generically. **For B1b:** the local `ε` use
 of the global generator, and lands in `KummerCoeff L (φ.baseChange L).degree`; that level equals `φ.degree` only
 propositionally, so a cast of Kummer coefficients (compared through values in `Lˢ`, as
 `coe_kerCoeffWeilPairing_baseChange` does) is needed.
+
+**Iteration 14 (28 Nov 2026).** B1b, without a local Weil pairing and without the degree cast foreseen in
+iteration 13: since `kerCoeffBaseChange τ : E'(ℚˢ)[φ̂] → E'(Lˢ)[φ̂]` is bijective (injective, and three points on
+each side), the local map is *defined* as `ε' = kummerCoeffBaseChange ∘ ε ∘ (kerCoeffBaseChange)⁻¹`; it is
+`G_L`-equivariant by the two equivariances along `absoluteGaloisGroupMap τ`, and the square commutes by
+construction. Both Kummer coefficient modules are at the level `phi27.degree`, so no cast arises. Proved for
+abstract discrete modules (`conjCoeff`), then `unramifiedH1` (kernel of restriction to inertia) is preserved by
+any coefficient map. **For B1c:** the global `ε` is over `K = ℚ`, i.e. for `phi27` itself, not
+`phi27.map (algebraMap ℚ ℚ)` (a different term); `smul_kerCoeff_phi27_map` and the generator lemma are stated for
+the latter, so B1c restates them for `phi27` (`#E(ℚ)[φ] ≥ 3` from `pointT₀`, `pointNegT₀`, `0`, as in
+`natCard_ker_phi27_map`).
 
 ## Questions for the owner
 
