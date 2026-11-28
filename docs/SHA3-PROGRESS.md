@@ -57,7 +57,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | B2b | `ε_*⁻¹ κ(3)` satisfies the local condition at every prime `v ≠ 3` (good reduction of both curves; `κ(3)` unramified at `v`; B1b's square backwards) | **done** | `S56/Sha27ThreeRelaxedClass.lean`: `muThreeInv` (`ε⁻¹`), `h1MuThree_symm_apply`, `kummerCoeffBaseChange_bijective`, `isElliptic_integralModel_E27Q_of_notMem`, `classThree` (`x₃`), `kerRes_classThree_mem_localKummerCondition` |
 | B2c | `ε_*⁻¹ κ(3)` satisfies the local condition at the real place (`3` is a cube in `ℝ`), so `#Sel_φ̂^{3} = 3` | **done** | `S56/Sha27ThreeRelaxedReal.lean`: `kerRes_classThree_eq_zero_of_cube` (any `L ⊇ ℚ` where 3 is a cube), `kerRes_classThree_mem_localKummerCondition_inr`, `classThree_mem_relaxedSelmerDual`, `kummerMap_threeUnit_pow_ne_one` (3, 9 not cubes in `ℚ`), `classThree_ne_zero`, `two_nsmul_classThree_ne_zero`, `natCard_relaxedSelmerDual` (= 3) |
 | E1 | A class of `Sel_φ,{3}` (strict at 3) restricts to an unramified class at every prime `v` | **done** | `S56/Sha27ThreeStrict.lean`: `strictSelmer`, `kerRes_placeThree_eq_zero_of_mem_strictSelmer`, `kerRes_mem_unramifiedKerCohomology_of_mem_strictSelmer` |
-| E2 | Trivial action: such a class is a continuous homomorphism `χ : G_ℚ → ℤ/3` (TauCeti `H1EquivOfSmulEqSelf`), and `χ ∘ absoluteGaloisGroupMap τ_v` kills the local inertia `separableClosureInertiaSubgroup ℚ_v` for every `v` | open | |
+| E2 | Trivial action: such a class is a continuous homomorphism `χ : G_ℚ → ℤ/3` (TauCeti `H1EquivOfSmulEqSelf`), and `χ ∘ absoluteGaloisGroupMap τ_v` kills the local inertia `separableClosureInertiaSubgroup ℚ_v` for every `v` | **done** | `S56/Sha27ThreeStrictChar.lean`: `kerCoeffBaseChange_phi27_bijective`, `smul_kerCoeff_baseChange_phi27` (trivial `G_L`-action on `E(Lˢ)[φ]`), `strictChar` (`H1EquivOfSmulEqSelf`), `strictChar_apply_inertia` |
 | E3 | Local converse: if local inertia along `τ_v` maps into `E.fixingSubgroup` for a finite Galois subextension `E ⊆ ℚˢ`, then `v ∉ ramifiedSupport ℚ E` | open | |
 | E4 | `Sel_φ,{3} = 0`: the fixed field of `ker χ` has empty ramified support, so degree 1 by Minkowski (TauCeti `finrank_eq_one_of_finrank_eq_one_of_isUnramifiedIn`, Mathlib `NumberField.exists_not_isUnramifiedIn`), so `χ = 0` | open | |
 | F | `#Sel_φ ≤ 3` | open | |
@@ -67,7 +67,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-E2, E3, E4, F, G, H, I.
+E3, E4, F, G, H, I.
 
 ## Notes from iterations
 
@@ -283,6 +283,14 @@ Pieces for E3:
 - for Galois `E`, all `w | v` have the same `e`.
 
 The step I expect to be hardest: inertia fixing `τ(E)` implies it fixes `τ'(E_w)`, since `E_w = ℚ_v·E`. Look for a lemma that the image of `ℚ_v ⊗ E` is all of `E_w`, or use that `τ'.fieldRange` is the compositum. TauCeti has no "ℚ has no unramified cubic character" result to reuse; the Kronecker–Weber file (`ClassFieldTheory/ClassFields/KroneckerWeber.lean`) would need the same bridge. In stage F the strict group is that of `phi27.dual.dual`; rewrite with `Isogeny.dual_dual`.
+
+**Iteration 22 (28 Nov 2026).** E2 done. Proof steps:
+- Take a cocycle `f` representing `c` (`QuotientAddGroup.induction_on`).
+- Unfold unramifiedness: `unramifiedKerCohomology_eq_unramifiedH1`, `kerRes_eq_explicitMap1`, `unramifiedH1_def`, then `explicitMap1_mk` (it rewrites both maps).
+- `G_{ℚ_v}` acts trivially on `E(ℚ_vˢ)[φ]` by the bijective base change, so `H1EquivOfSmulEqSelf` on the inertia group sends the zero class to the trivial character.
+- Evaluating at `g` gives `b(f(τ_v g)) = 0`, and `b` is injective.
+
+`erw` was needed where `explicitMap1_mk` and `H1EquivOfSmulEqSelf_mk` meet the `Z1` coercion; pass `smul_kerCoeff_phi27` explicitly to `H1EquivOfSmulEqSelf_mk`. **For E3** (the local converse), state it for any number field `K`, any `E : IntermediateField K Kˢ` with `[NumberField E]` and `IsGalois K E`, and any `τ`: if `absoluteGaloisGroupMap τ` maps inertia into `E.fixingSubgroup`, then `v ∉ ramifiedSupport K E`. E4 applies it to `E = fixedField (ker χ)`, which is Galois over `ℚ` since `ker χ` is normal.
 
 ## Questions for the owner
 
