@@ -5675,3 +5675,16 @@ norm gives an even valuation.
 5. **Ends.** `X(0) = 1`; `X ≤ (1 − x)²`; strictly decreasing; image `(0, 1)`.
 6. **Substitution.** `∫₀¹ x^{−2/3}P²P₃² dx = ∫₀¹ dX/(1 − X³)^{2/3}`; Euler's beta integral: `= B(1/3, 1/3)/3 = Ω/3`.
 
+### S56, 28 Nov 2026 (ninth). `Ш(27a3)[2] = 0` (`tau-track/TauTrack/S56/Sha27Two.lean`)
+
+`[Lean]`, standard axioms, for the model `W : y² = x³ + 1/4`.
+1. **Selmer bound (S52).** `Sel₂ ⊆ A(∅, 2)`, `#A(∅, 2) = 4`; square norm leaves `{1, [η]}`, `η = −(1 + 2T)`.
+2. **Coordinates.** Over `L ⊇ ℚ`: `t = −2T`, `t³ = 2`, `η = t − 1`; every `w = A + Bt + Ct²`, uniquely.
+3. **Equations.** `η·w² = x − T` ⟺ `c² = 2b² + 4ac + 8ab` and `4a² − 2ac − 2bc − b² = 2`, `(a, b, c) = (A, −2B, 4C)`;
+   `η·w² = 1` gives `= 0` in place of `= 2`, with `(a, b, c) ≠ 0`.
+4. **Valuation.** `v(2) = π = exp(−1)`, `M = max`: first equation ⟹ `v(c), v(b) ≤ π²·v(a)`, `v(a) = M`;
+   then `v(4a² − 2ac − 2bc − b²) = π²M²`, never `v(2) = π` and never `0`.
+5. **Points.** `x³ + 1/4 ≠ 0` over `L` (`3·v(x) ≠ 2`), so the image of `(x, y)` is `[x − T]`.
+6. **Conclusion.** `[η] ∉` local condition at `ℚ₂` ⟹ `Sel₂ = 1`; `2^r·#E[2] = 1` (S52) ⟹ `Ш[2] = 0` (S51's descent
+   identity).
+

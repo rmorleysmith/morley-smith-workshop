@@ -704,6 +704,34 @@ Build note. A module importing both `CentralValue27Mellin` and `CentralValue27Fe
 `LEAN_MAIN_USE_THREAD=1 LEAN_STACK_SIZE_KB=2097152` in the environment. The same setting is expected to lift the
 earlier overflow for modules importing both `RungForms` and `RungEuler` (not yet tried).
 
+### 28 Nov 2026 (main session, ninth): `Ш(27a3)[2] = 0` by 2-descent
+
+The author asked for the descents first, toward the last BSD input `#Ш = 1`. **`sha_torsionBy_two_curve27a3Model`**:
+`Ш(W/ℚ)[2] = 0` for the model `W : y² = x³ + 1/4` of 27a3 (`S56/Sha27Two.lean`; standard axioms).
+
+- S52 (`S52/Rank27.lean`) had every 2-Selmer class in `A(∅, 2)` of order 4 (`ℚ(∛2)`: class number 1, unit rank 1,
+  one prime above each of 2 and 3), and a class there of square norm equal to `1` or `[η]`, `η = −(1 + 2T) = ∛2 − 1`
+  (`eq_one_or_eq_cubeEta`). It excluded `[η]` from the image of `E(ℚ)` by global descents at 5 and 2; that gives
+  rank 0, not `Sel₂ = 1`.
+- New: `[η]` fails the **local condition at `ℚ₂`** (`cubeEta_notMem_localCondition`, `S56/Descent27Local.lean`),
+  over any field `L ⊇ ℚ` with a valuation `v(2) = exp(−1)`. With `t = −2T` (`t³ = 2`) and `w = A + Bt + Ct²`, both
+  `η·w² = x − T` (the image of `(x, y)`) and `η·w² = 1` (the image of `O`) reduce to two quadratic equations in
+  `(a, b, c) = (A, −2B, 4C)`: `c² = 2b² + 4ac + 8ab` and `4a² − 2ac − 2bc − b² = 2` (resp. `= 0`). A valuation
+  argument rules both out (`S56/Descent27Valuation.lean`): from the first, `v(c), v(b) ≤ π²·v(a)` with
+  `π = exp(−1)`, so the second has valuation `π²·v(a)²`, an even power, against `v(2) = π`; and `x³ + 1/4 ≠ 0`
+  over `L` because `3·v(x)` is never `2`. The local condition at 3 and the real place do not exclude `[η]`
+  (`scripts/numerics/s56_descent27.py` checks the 2-adic statement modulo `2⁴`, `2⁵` and the arithmetic of
+  `ℚ(∛2)`).
+- So **`Sel₂(W/ℚ) = 1`** (`selmerGroup₂_curve27a3Model_eq_bot`, any auxiliary local conditions); with
+  `2^rank·#E(ℚ)[2] = 1` (from S52's `range_μ_curve27a3Model_eq_bot`) the 2-descent identity of S51
+  (`ShaTwo.sha_torsionBy_two_eq_bot`) gives `Ш[2] = 0`.
+
+Still open for `#Ш = 1`: `Ш[3]` (3-isogeny descent; TauCeti has the isogeny Selmer structure in
+`GaloisCohomology/Selmer/Isogeny/`), the other primes and finiteness (Rubin), and the transfer from the model to
+`E27Q` (a grep of TauCeti at the current pin on 28 Nov 2026 for `sha` together with `variableChange`, `AddEquiv`, `congr`
+found no lemma moving `Ш` along a change of variables; `Ш` is defined in
+`GaloisCohomology/Selmer/NumberField.lean`).
+
 ## Ledger additions
 
 - `rung_frobenius` ⟹ the Dirichlet series of the `k`-th rung has Euler factor `(1 − πᵏp^{−s})^{−1}(1 − π̄ᵏp^{−s})^{−1}`
@@ -741,3 +769,5 @@ earlier overflow for modules importing both `RungForms` and `RungEuler` (not yet
 - `centralValue27` ⟹ `L(η(3z)²η(9z)², 1) = B(1/3, 1/3)/9 = Ω/9`: the first rung at `ρ` is the invariant differential of
   the Fermat cubic in the theta coordinates `X = b/a`, `Y = c/a` (`[Lean]`); BSD for 27a3 rests on `#Ш = 1` alone
   (`birchSwinnertonDyer_27a3_of_sha`, `[Lean]` given that input).
+- `sha_torsionBy_two_curve27a3Model` ⟹ `Ш(27a3)[2] = 0` for the model `y² = x³ + 1/4`: `Sel₂ = 1`, the class of
+  `∛2 − 1` failing the local condition at `ℚ₂` (`[Lean]`).
