@@ -47,7 +47,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | C3d | `#H¹_φ̂(ℚ₃) = 1` (product formula at a finite place, Kummer ratio 3) | **done** | `S56/Sha27ThreeLocalDual.lean`: `natCard_quotient_three_adicCompletionIntegers`, `natCard_localCondition_phi27_primeThree` (`= 9`), `natCard_localCondition_dual_phi27_primeThree` (`= 1`) |
 | C4a | The 3-adic facts for any Dedekind `R` with fraction field `ℚ` and `v(3) = exp(−1)`; `placeThree : HeightOneSpectrum (𝓞 ℚ)` | **done** | `S56/Sha27ThreeAdic.lean`: `irreducible_three_of_valued`, `eq_zero_of_mem_H0_kummerCoeff_three_of_valued`, `natCard_quotient_three_of_valued`, `placeThree`, `valued_three_placeThree`, `natCard_quotient_three_placeThree` |
 | C4b | Kummer ratio 3 at `placeThree`: `c₃(E) = 1`, `c₃(E') = 3` and minimality at any `v` with `v(3) = exp(−1)` | done | `Sha27ThreeTamagawaPlace.lean`: `tamagawaNumberAt_curve27_of_irreducible`, `tamagawaNumberAt_curve27a1_of_irreducible`, `isMinimal_E27Q_placeThree`, `isMinimal_E27Q'_placeThree`, `finiteKummerRatio_phi27_placeThree` |
-| C4c | At `placeThree`: `[E'(ℚ₃) : φE(ℚ₃)] = 9`, `#H¹_φ̂ = 1`, for the `Place ℚ` family of TauCeti's `Comparison.lean` | open | |
+| C4c | At `placeThree`: `[E'(ℚ₃) : φE(ℚ₃)] = 9`, `#H¹_φ̂ = 1`, for the `Place ℚ` family of TauCeti's `Comparison.lean` | **done** | `S56/Sha27ThreeLocalPlace.lean`: `index_range_phi27_placeThree` (9), `index_range_dual_phi27_placeThree` (1), `natCard_localKummerCondition_phi27_placeThree` (9), `natCard_localKummerCondition_dual_phi27_placeThree` (1), `natCard_H1_dual_phi27_placeThree` (9), `index_localKummerCondition_dual_phi27_placeThree` (9, the local factor of stage F) |
 | B1 | `E'[φ̂] ≅ μ₃`; `Sel_φ̂ ⊆ {1, 3, 9}` | open | |
 | D | `Sel_φ̂ = 0`, `Ш(E')[φ̂] = 0` | open | |
 | B2 | class of 3 in `Sel_φ̂` relaxed at 3 | open | |
@@ -59,7 +59,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-C4c, B1, D, B2, E, F, G, H, I.
+B1, D, B2, E, F, G, H, I.
 
 ## Notes from iterations
 
@@ -147,6 +147,18 @@ specialised with C4a's `irreducible_three_of_valued`. Minimality at `placeThree`
 (`isMinimal_placeThree_of_not_dvd`: divisibility pulled back to `ℤ` by `Rat.ringOfIntegersEquiv`). Then the local
 form `finiteKummerRatio_eq_of_isMinimal` (no global minimality over `𝓞 ℚ` needed), with `c = 1`, `2 ≠ 0` and
 `deg φ = 3 ≠ 0` in `𝓞 ℚ` proved inline (TauCeti's own versions are private).
+
+**Iteration 12 (28 Nov 2026).** C4c. Everything stated with `localKummerCondition` of `φ.baseChange ℚ₃`, which is
+what the orthogonality bound of `Comparison.lean` multiplies (no `τ` needed locally). Index 9 from the Kummer
+ratio and `#ker = 3`; index 1 for `φ̂` from TauCeti's `Hom.index_range_mul_index_range_dual_eq_card_ker_mul_card_ker_dual_mul`
+(`9 · x = 3 · 1 · 3`); Kummer images via `Isogeny.range_kummerMap` and `natCard_range_kummerMap`; and
+`#H¹(ℚ₃, E'[φ̂]) = 1 · 9` from local Tate duality, `natCard_localKummerCondition_mul_dual_eq_natCard_H1` at
+`p = natGenerator placeThree`, which needs TauCeti's `FinitePadicExtension (v.adicCompletion ℚ) (natGenerator v)`
+instance (`LocalField/RatCompletion.lean`) and `Isogeny.dual_dual`. **Stage F reading of the bound:** apply it to
+`ψ = φ̂` at `S = {placeThree}`: `[Sel_φ̂^S : Sel_φ̂] · [Sel_φ : Sel_φ,S] ≤ [H¹(ℚ₃, E'[φ̂]) : H¹_φ̂] = 9`, with
+`ψ̂ = φ̂̂ = φ` (`dual_dual`); with `Sel_φ̂ = 0` (D), the class of 3 in `Sel_φ̂^S` (B2, so the first factor ≥ 3) and
+`Sel_φ,S = 0` (E), this gives `#Sel_φ ≤ 3`. Rare `rw` lesson: `Isogeny.baseChange` is an abbreviation that `rw`
+does not unfold, so `degree_map` is applied by term (`degree_baseChange_phi27`).
 
 ## Questions for the owner
 
