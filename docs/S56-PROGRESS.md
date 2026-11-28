@@ -534,6 +534,30 @@ functions; for weight ½ the corpus's `Rep` (a series evaluated on the disc) doe
   one-dimensional Euclidean space and its `ZLattice.thetaSeries` identified with `jacobiTheta`; then
   `siegelTheta_m1` of `Siegel/Theta.lean`). No `siegelTheta` statement for items 2, 4 either.
 
+**Bridge 1, BSD for 27a3 with the inputs counted** (`S56/BSD27.lean`, `BSD27Local.lean`, `s56_bsd27.py`; plan
+stage 6). `birchSwinnertonDyer_27a3 (h : BSDInputs27) : E27Q.BirchSwinnertonDyer`, TauCeti's form.
+- Discharged: rank 0 (S52); `card_torsion_curve27`: `#E(ℚ)_tors = 3` (reduction at 5 and 7, the point `(0,0)`,
+  rank 0); `tamagawaProduct_curve27 = 1` (`c_p = 1` away from 3; at 3 Tate's algorithm stops at Kodaira symbol II,
+  `isTateTerminal_curve27_integer`, so `c₃ = 1`); the traces at the primes (S54).
+- **Five inputs remain** (`BSDInputs27`), so the theorem is not yet "only `Ш`":
+  1. `eulerFactors`: the coefficients at prime powers of Mathlib's Euler product `E.LFunction` (no library lemma
+     evaluates a coefficient of `ArithmeticFunction.eulerProduct`; listing in the file header, 28 Nov 2026);
+  2. `hecke`: `η(3z)²η(9z)²` is multiplicative with the recurrence at `p ≠ 3` (the `ρ`-twin of
+     `rung4_mul_coprime` at `j = 1`; needs `ℤ[ω]` as a Euclidean domain);
+  3. `realPeriod`: `Ω = √3·Γ(1/3)³/(2π)` (`[script]`, 18 digits);
+  4. `centralValue`: `L(f, 1) = √3·Γ(1/3)³/(18π)` (`[script]`, 30 digits), an Eisenstein–Kronecker value;
+  5. `sha`: `#Ш = 1` (Rubin's theorem for CM curves is the source to read; not read).
+  With 3 and 4, `L(E, 1)/Ω = 1/9`. `LFunction_eq_coeff` derives modularity in TauCeti's sense from 1 and 2 and
+  S54's traces; `eulerFactors27_of_modularity` shows 1 asks no more than the `modularity` input of S48.
+- To do before this is cited: witness lemmas for the five inputs to the standard of `docs/S51-INPUTS.md` (the file
+  shows 1 follows from S48-style modularity plus 2, but has no separate witnesses).
+- Construction sheet for `L(E, 1)/Ω`: (i) `realPeriod` from TauCeti's `realPeriod_eq_integral_of_one_real_root`
+  on `4x³ + 1`, a beta integral `B(1/6, 1/3)`, reflection and duplication for `Γ`; (ii) `centralValue` either by
+  `L(f, 1) = 2π∫₀^∞ f(iy)dy` (S48's proof generalised to `Γ₁(N)`) or by the lattice sum
+  `Σ_{α ≡ 1 (3)} ᾱ/N(α)^s` at `s = 1`, which is conditionally convergent and needs Hecke's regularisation;
+  `kronecker_at_rho` is the weight-0 limit formula, not this weight-1 value; (iii) `hecke` at `ρ`;
+  (iv) `eulerFactors` from TauCeti's `localPolynomial_eq_of_hasGoodReduction`.
+
 ## Ledger additions
 
 - `rung_frobenius` ⟹ the Dirichlet series of the `k`-th rung has Euler factor `(1 − πᵏp^{−s})^{−1}(1 − π̄ᵏp^{−s})^{−1}`
