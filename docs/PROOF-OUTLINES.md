@@ -5621,3 +5621,32 @@ norm gives an even valuation.
 5. **Lattice side.** `T·φ²·P(x²)³ = P(−x)³·P(x²)³` from 1, 2, 4; `P(−x)³ = T − 4D₄` is Jacobi at `−x`.
 6. **Cancel `T`.** `φ² = 1 + 4L₄`.
 
+
+### S56 stage 1(c), `k = 3`. `Σ α³·q^{N(α)} = η(3z)⁸` over `1 + 3ℤ[ω]` (`tau-track/TauTrack/S56/RungThree.lean`, 28 Nov 2026)
+
+`[Lean]`, standard axioms; no named input. Script: `scripts/numerics/s56_ladder.py`, checks (W), (U).
+1. **`θ = x·d/dx`** multiplies the weight of a lattice point by its exponent; Leibniz.
+2. **Wronskian.** `φψ + 4(φ·θψ − θφ·ψ) = 2P⁶`: the weight `(2u + 1)² − (2t)²` is a product of two linear forms on
+   the plane turned by 45°; `P⁶` is Jacobi's series squared.
+3. **Three cosets.** `α³` is the same for `α`, `ωα`, `ω²α`; on the union the weight is `(X³ − 9XY²)/4`.
+4. **Leibniz.** With `2A₁ = P²ψ`, `A₂ = P²φ` the `θP` terms cancel: `3P²` times the Wronskian.
+
+### S56 stage 1(c), `k = 4`. `Σ α⁴·q^{N(α)} = η(3z)²η(9z)²·Θ_hex(3z)³` (`tau-track/TauTrack/S56/EulerSigma.lean`, `LambertSquare.lean`, `RungFour.lean`, 28 Nov 2026)
+
+`[Lean]`, standard axioms; no named input. Script: `scripts/numerics/s56_rung_four.py`.
+1. **Weight.** In the coordinates of `ωα` the weight is `−X′Y′(X′² − 3Y′²)` plus a term odd in `B`: the rung is
+   the bracket `B(A, A′) = A·θA′ − θA·A′` of the two series whose product is the second rung.
+2. **Rotation by `ω`.** `Σ (X² − 3Y²) = 0` over the points of norm `N`; as series, the bracket of `φ, φ₃` and of
+   `ψ, ψ₃` reduces to `−xψψ₃/2`.
+3. **Euler.** `θP = −P·Σσ(N)x^N`, from finite products and the pentagonal number theorem.
+4. **Second derivative in `z`** of the finite triple product: `P·(L² − Σ_{3 ∤ n} xⁿ/(1 − xⁿ)²) = Σ (−1)^k k² x^{k(3k−1)/2}`.
+5. **Heat equation.** `3k² = 2·k(3k − 1)/2 + k`: the right side of 4 is `(2θP + D)/3`.
+6. **Eta identity.** From 3, 4, 5 and `a = 1 + 6L`: `P·P₃·a² = P·P₃ + 12(P·θP₃ − P₃·θP)`.
+7. **Leibniz.** With `A₂ = P²φ`, `2A₁ = P²ψ`: `F₄/q = P·P₃·a·(P·P₃ + 12·B(P, P₃)) = P²P₃²a³`.
+
+### S56 stage 2. `Σ α²·q^{N(α)} = η(4z)⁶` at `i`, every `N` (`tau-track/TauTrack/S56/Ladder32.lean`, `rung4_two`, 28 Nov 2026)
+
+`[Lean]`, standard axioms; no named input.
+1. `η(4z)⁶ = q·J(q⁴)²`, the plane `(a, b)` with weight `(−1)^{a+b}ab`.
+2. The four parity classes of `(a, b)` are four copies of the lattice points `(m, k)`.
+3. The four weights add to `m² − 4k² − 2k`; `Σ k = 0` under `k ↦ −k`.

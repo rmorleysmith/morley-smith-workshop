@@ -105,11 +105,11 @@ Palomar's render stage was failing for every `tau-track` entry as of 18 Nov 2026
 
 | stage | what | status |
 |---|---|---|
-| 0 | calibration script: `F_k` for `k ≤ 6` at both tori, product formulas, `Hᵏ(Eᵏ)` traces | done `[script]` at `ρ` and at `i` (`s56_ladder.py`); product formulas at `i` not searched |
+| 0 | calibration script: `F_k` for `k ≤ 6` at both tori, product formulas, `Hᵏ(Eᵏ)` traces | done `[script]` at `ρ` and at `i` (`s56_ladder.py`); product formulas at `i` searched 28 Nov (`s56_rung_four.py`, check (i)) |
 | 1(a) | `α³` at `ρ` | done `[Lean]` as the case `k = 3` of 1(b); `F₃ = η(3z)⁸` is `[script]` |
 | 1(b) | every `k` at `ρ`: `c_k(p) = πᵏ + π̄ᵏ`, recurrence | done `[Lean]` (`S56/Ladder27.lean`: `rung_prime`, `rung_frobenius`, `pow_eq_rungs`) |
-| 1(c) | product formulas for the rungs at `ρ` | `k = 2, 3` `[Lean]` (`rung_three`: `F₃ = η(3z)⁸`); `k = 4, 5, 6` `[script]`, proofs open |
-| 2 | the ladder at `i` in the lattice-series language | done `[Lean]` (`S56/Ladder32.lean`: `rung4_one` at every `N`, `rung4_frobenius` for every `k`); `F₂ = η(4z)⁶` at primes only |
+| 1(c) | product formulas for the rungs at `ρ` | `k = 2, 3, 4` `[Lean]` (`rung_three`: `F₃ = η(3z)⁸`; `rung_four`: `F₄ = F₁·a³`); `k = 5, 6` `[script]`, proofs open (route in the entry of 28 Nov, third) |
+| 2 | the ladder at `i` in the lattice-series language | done `[Lean]` (`S56/Ladder32.lean`: `rung4_one`, `rung4_two` at every `N`, `rung4_frobenius` for every `k`); closed forms for `k = 3, …, 8` `[script]` (`s56_rung_four.py`) |
 | 3 | the Hodge reading on `Eⁿ` against the S51/S52 counts | open |
 | 4(a) | lattice counts `6Σχ₋₃(d)`, `4Σχ₋₄(d)` | done `[Lean]` (`card_hex`, `card_hex_kronecker`, `card_two_squares`, `card_two_squares_chi`; `docs/S54-PROGRESS.md`) |
 | 4(b) | `Σ r(N)N^{−s} = 6ζ(s)L(s, χ₋₃)` | open |
@@ -218,6 +218,79 @@ the same way (higher brackets of the same series) is not tried.
   `[script]` only.
 - `pow_eq_rungs` (the sorting of `a_pᵏ` by rung) is a statement about any trace and norm and applies unchanged.
 
+### 28 Nov 2026 (main session, third; the owner: "Good - let's continue")
+
+**`F₄ = F₁·a³`, proved.** `[Lean]` `tau-track/TauTrack/S56/RungFour.lean`, with `EulerSigma.lean` and
+`LambertSquare.lean`; standard axioms, no named input. `rung_four`: `rung 4 N = 2·[q^N] eta27CubeSeries`, that is
+**`Σ_{α ∈ 1 + 3ℤ[ω]} α⁴·q^{N(α)} = η(3z)²η(9z)²·Θ_hex(3z)³`**. Notation: `x = q³`, `P₃ = P(x³)`, `a = Θ_hex(x)`,
+`θ = x·d/dx`, `B(f, g) = f·θg − θf·g`, `A′ = A(x³)`.
+
+1. **The quartic weight** (`rung_four_planes`). For `α = (A + 3B√−3)/2` put `ωα = (X′ + Y′√−3)/2`, so
+   `X′ = (A + 9B)/2`, `Y′ = (A − 3B)/2` (the coordinates in which S54 wrote the second rung as `X′Y′`). Then
+   `α⁴ + ᾱ⁴ = −X′Y′(X′² − 3Y′²) + (3/2)·AB(A² − 27B²)`, and the last term cancels under `B ↦ −B`. The weight is
+   odd in both coordinates of two orthogonal axes: a cube on one axis times a linear weight on the other. So
+   **the fourth rung is the bracket of the two series whose product is the second rung**:
+   `F₂/q = A₂A₂′ + 4x·A₁A₁′` (S54) and `F₄/q = A₂A₂′ + 6·B(A₂, A₂′) + x·(16·A₁A₁′ + 24·B(A₁, A₁′))`.
+2. **The rotation by `ω`** (`hex_rot`, `hex_harmonic`). The sum of `X² − 3Y²` over the points of norm `N` of
+   the hexagonal lattice is `0`: the three rotations of a point add to zero. As series:
+   `2·B(φ, φ₃) + x·(2·B(ψ, ψ₃) + ψψ₃) = 0`.
+3. **The eta identity** (`pent_hex_sq`): **`P·P₃·a² = P·P₃ + 12·(P·θP₃ − P₃·θP)`**, that is
+   `a² = 1 + 12·θ log(P(x³)/P(x))`: the Eisenstein series of weight 2 and level 3 is the logarithmic derivative
+   of `η(3z)/η(z)`, and it is the square of the hexagonal theta series. It is the count of the lattice
+   `ℤ[ω]²` (`12·Σ_{d ∣ N, 3 ∤ d} d` points of norm `N`; the reading as a count is `[hand]`). Proof here:
+   - **Euler** (`thetaD_pent`): `θP = −P·Σσ(N)x^N`, from the finite products and Mathlib's pentagonal number
+     theorem (`coeff_prod_one_sub_X_pow_eventually_eq`).
+   - **The second derivative in `z`** of the finite triple product (`logDeriv2_Q`, `lambert2_finite`,
+     `pent_mul_lamSq`): `P·(L² − Σ_{3 ∤ n} xⁿ/(1 − xⁿ)²) = Σ_k (−1)^k k² x^{k(3k−1)/2}`, `L` the Lambert series
+     of `χ₋₃`. The first derivative gave `P·L` (27 Nov, the hexagonal count).
+   - **The heat equation** (`three_mul_pentD2`): `3k² = 2·k(3k − 1)/2 + k`, so two derivatives in `z` are one
+     in `x`: the right side is `(2θP + D)/3`.
+   - `Σ_{3 ∤ n} xⁿ/(1 − xⁿ)² = Σσ(N)x^N − Σσ(N)x^{3N}` (`lamTwo_eq`), and `a = 1 + 6L`.
+4. **Leibniz** (`quartic_combination`). With `A₂ = P²φ`, `2A₁ = P²ψ`:
+   `F₄/q = P²P₃²·a + 12·P·P₃·B(P, P₃)·a = P·P₃·a·(P·P₃ + 12·B(P, P₃)) = P²P₃²·a³`.
+
+So `F₄ = F₂·a²`: the fourth rung is the second times the Eisenstein series of weight 2.
+
+**`F₂ = η(4z)⁶` at `i`, at every `N`.** `[Lean]` `rung4_two` in `S56/Ladder32.lean`. `η(4z)⁶ = q·J(q⁴)²`,
+Jacobi's series squared: the plane `(a, b)` with weight `(−1)^{a+b}ab`. The four parity classes of `(a, b)` are
+four copies of the lattice points (`(a + b − 1, (a − b)/2)` and its mirror for `a + b` even,
+`(±(a − b), (a + b − 1)/2)` for `a + b` odd); the weights add to `m² − 4k² − 2k`, and `Σ k = 0`.
+
+**Closed forms at `i`, found by script, not proved** (`s56_rung_four.py`, check (i), to `y⁶⁰`). With `y = q⁴`,
+`F_k = q·G_k(y)`, `U = φ(y)⁴`, `v = φ(−y)²`, and `G₁ = P(y)²P(y²)² = ψ(y)²φ(−y)²`:
+
+| `k` | `G_k/G₁` |
+|---|---|
+| 2 | `v` `[Lean]` |
+| 3 | `2U − v²` |
+| 4 | `v³` |
+| 5 | `v⁴ + 4Uv² − 4U²` |
+| 6 | `v⁵ − 16Uv³ + 16U²v` |
+| 7 | `−v⁶ − 2Uv⁴ + 12U²v² − 8U³` |
+| 8 | `v⁷ + 64Uv⁵ − 64U²v³` |
+
+`v = φ(−y)²` plays at `i` the part of `a` at `ρ`: `G₂ = G₁·v`, `G₄ = G₁·v³`, as `F₂ = F₁·a`, `F₄ = F₁·a³`.
+The proof of `F₄` at `ρ` should carry over line by line (second derivative of the triple product at the
+specialisation of `LambertGauss.lean`; the rotation is by `i`): not done.
+
+**Rungs 5 and 6 at `ρ`: the route, not walked.** With `c′ = P₃³/P` (`F₀/q`; `F₀ = c(q³)/3` in the Borweins'
+notation) every rung so far is `c′` times a polynomial in `a` and `b = P³/P₃`:
+`1, b, ab, b³, a³b, ab(2b³ − a³), b³(3a³ − 2b³)` for `k = 0, …, 6`. Two relations by script that the table
+implies: `F₅F₀ = 2F₂F₃ − F₁F₄` and `F₆F₀² = 3F₂³ − 2F₃²F₀`. The weights for `k = 5, 6` need brackets of order
+2 and 3, which bring the weight-3 and weight-4 Lambert series of level 3. The same machine gives them: the
+third and fourth derivatives in `z` of the finite triple product (`logDeriv2_Q` is the second). The third
+derivative should give `b³` and `c³` as Lambert series and the Borweins' `a³ = b³ + c³`. Mathlib has the
+analytic Ramanujan formula for `E₄` (`Derivative.serreDerivative_E₄`,
+`Mathlib/NumberTheory/ModularForms/RamanujanFormula.lean`), not used here.
+
+**Library record (28 Nov 2026).** Octo, two queries ("logarithmic derivative of Euler product … sum of divisors
+power series"; "square of theta series of hexagonal lattice equals Eisenstein series weight 2 level 3"), scope
+everything (Mathlib database): nearest hits `ModularForm.tsum_logDeriv_eta_q`
+(`Mathlib/NumberTheory/ModularForms/DedekindEta.lean:137`, the analytic logarithmic derivative of `η`) and the
+level-one `E₄`, `E₆` files; no formal power-series statement of `θP = −P·Σσ(N)x^N` and no level-3 statement.
+`grep -rl "logDeriv_eta\|sigma.*pentagonal\|pentagonal.*sigma"` over `.lake/packages/TauCeti`: no file. So
+`thetaD_pent` and `pent_hex_sq` are built here on Mathlib's `pentagonalSeries`.
+
 ## Ledger additions
 
 - `rung_frobenius` ⟹ the Dirichlet series of the `k`-th rung has Euler factor `(1 − πᵏp^{−s})^{−1}(1 − π̄ᵏp^{−s})^{−1}`
@@ -225,3 +298,8 @@ the same way (higher brackets of the same series) is not tried.
 - `pow_eq_rungs` ⟹ the number of Frobenius-fixed directions (after twist) in `H¹(E)^{⊗k}` is `C(k, k/2)` whenever
   no `t_m(a, p)`, `m > 0`, is `2p^{m/2}`, i.e. `π/π̄` is not a root of unity. To compare with the S51/S52 counts of
   Hodge classes on `Eⁿ` (stage 3): not done.
+- `rung_four` ⟹ `F₄ = F₂·a²`: on `H⁴(E⁴)` the new piece at a split prime is `π⁴ + π̄⁴`, and its generating
+  series is the second rung times the weight-2 Eisenstein series of level 3 (`[Lean]` for the series; the reading
+  on `H⁴(E⁴)` is `[hand]`, Künneth).
+- `pent_hex_sq` ⟹ the number of points of norm `N` of `ℤ[ω]²` is `12·Σ_{d ∣ N, 3 ∤ d} d` (`[hand]` from the
+  identity and Euler's formula; the coefficient statement is not in Lean).
