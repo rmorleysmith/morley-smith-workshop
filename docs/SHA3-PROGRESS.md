@@ -43,7 +43,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | C2b | `#E(ℚ₃)[φ] ≤ 3`, so `[E'(ℚ₃) : φE(ℚ₃)] = 3·#E(ℚ₃)[φ] ≤ 9` | **done** | `Sha27ThreeLocal.lean`: `natCard_ker_phi27_map_le` (any field of char. 0), `finite_ker_phi27_map`, `index_range_phi27_primeThree`, `index_range_phi27_primeThree_le` |
 | C3a | `φ(T) = O` over every field `K ⊇ ℚ`; `#E(K)[φ] = 3` | **done** | `S56/Sha27ThreeKernel.lean`: `pointMap_eq_zero_of_mem_ker` (any field), `pointMap_phi27_map_pointT`, `natCard_ker_phi27_map` |
 | C3b | `μ₃(ℚ₃) = 1` (`−3` not a square in `ℚ₃`); Galois-invariant elements of `KummerCoeff ℚ₃ 3` are 0 | **done** | `S56/Sha27ThreeMu.lean`: `not_exists_sq_eq_neg_three`, `eq_one_of_pow_three_eq_one`, `eq_zero_of_mem_H0_kummerCoeff_three` |
-| C3c | `E'(ℚ₃)[φ̂] = 0`: an invariant `Q` pairs with the invariant `E[φ]` into `μ₃(ℚ₃) = 1`, so `Q = 0` (`kerCoeffWeilPairing_smul`, `_nondegenerate_right`) | open | |
+| C3c | `E'(ℚ₃)[φ̂] = 0`: an invariant `Q` pairs with the invariant `E[φ]` into `μ₃(ℚ₃) = 1`, so `Q = 0` (`kerCoeffWeilPairing_smul`, `_nondegenerate_right`) | **done** | `S56/Sha27ThreeDualKernel.lean`: `smul_kerCoeff_phi27_map` (G_K trivial on `E[φ]`), `ker_dual_phi27_map_eq_bot`, `ker_dual_phi27_primeThree_eq_bot` |
 | C3d | `#H¹_φ̂(ℚ₃) = 1` (product formula at a finite place, Kummer ratio 3) | open | |
 | B1 | `E'[φ̂] ≅ μ₃`; `Sel_φ̂ ⊆ {1, 3, 9}` | open | |
 | D | `Sel_φ̂ = 0`, `Ш(E')[φ̂] = 0` | open | |
@@ -56,7 +56,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-C3c, C3d, B1, D, B2, E, F, G, H, I.
+C3d, B1, D, B2, E, F, G, H, I.
 
 ## Notes from iterations
 
@@ -109,6 +109,12 @@ acts trivially on `E(Kˢ)[φ]` (all three points are `K`-rational, `kerPointMapE
 (invariants of `μ_n(Kˢ)` = `μ_n(K)`); `valued_three` (S56 `BSD27Local.lean`, `v(3) = exp(−1)`). A square has even
 valuation (`WithZero.exp_log`, `exp_nsmul`), so `−3` is not a square, and `ζ³ = 1`, `ζ ≠ 1` would give
 `(2ζ + 1)² = −3`.
+
+**Iteration 8 (28 Nov 2026).** C3c. `E(Kˢ)[φ]` is fixed by `G_K` because its invariants already have 3
+elements (C3a, `AddSubgroup.eq_top_of_card_eq`); then an invariant `Q ∈ E'(Kˢ)[φ̂]` pairs to invariant cube roots of
+unity (`kerCoeffWeilPairing_smul`), all 0 over `ℚ₃` (C3b), so `Q = 0` (`kerCoeffWeilPairing_nondegenerate_right`).
+The degree `deg φ_K = 3` is only propositional, so the vanishing of invariants is restated for any `n = 3`. This
+also covers bridge B1's first half (`E'[φ̂] ≅ μ₃`) in the form the descent uses.
 
 ## Questions for the owner
 
