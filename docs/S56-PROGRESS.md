@@ -102,6 +102,12 @@ no existing row changes number).
 `~/Math/private/ideas/IDEAS-LOG.md` was not consulted for this entry (an instruction and a request for an account,
 no new idea of his).
 
+28 Nov 2026 (main session, later), in paraphrase (from this date the author's messages are kept verbatim only in
+`docs/private/OWNER-WORDS.md`): the identities of the ladder are wanted as links, stated generally enough to be
+carried into the Siegel and Hodge work. The cubic system at `ρ` and the eight-square form at `i` are to be
+completed; then the work done since the last public push is to be tidied, named, documented and staged for the
+public formal repository, with a visual overview page (`docs/GOAL-PROMOTION.md`).
+
 The list he refers to is the four directions and the limit in `docs/S56-PLAN.md`, recorded as stated to him.
 `~/Math/private/ideas/IDEAS-LOG.md` was not consulted for this entry (the directions are the assistant's, the
 judgement that the path "might lead to new places" is his).
