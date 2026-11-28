@@ -61,14 +61,14 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | E3a | Local converse, one place: if local inertia along `τ_v` maps into `E.fixingSubgroup` for a finite subextension `E ⊆ Kˢ` (any number field `K`), then some `w | v` of `E` has `e(w | v) = 1` | **done** | `S56/Sha27ThreeInertiaLocal.lean`: `exists_algHom_adicCompletion_eq_and_fixes` (TauCeti's extension to `E_w`, with: what fixes `τ(E)` fixes `τ'(E_w)`), `exists_ramificationIdx_eq_one_of_inertia_le` |
 | E3b | For `E/K` Galois, all `w | v` share `e`, so `v ∉ ramifiedSupport K E` (Mathlib `Ideal.ramificationIdx_eq_of_isGaloisGroup`, TauCeti `mem_ramifiedSupport_iff_exists`) | **done** | `S56/Sha27ThreeInertiaGalois.lean`: `notMem_ramifiedSupport_of_inertia_le`, `isUnramifiedAt_of_inertia_le` |
 | E4 | `Sel_φ,{3} = 0`: the fixed field of `ker χ` has empty ramified support, so degree 1 by Minkowski (TauCeti `finrank_eq_one_of_finrank_eq_one_of_isUnramifiedIn`, Mathlib `NumberField.exists_not_isUnramifiedIn`), so `χ = 0` | **done** | `S56/Sha27ThreeStrictZero.lean`: `eq_one_of_forall_inertia` (a continuous character of `G_ℚ` to a discrete group killing every inertia group is trivial), `strictSelmer_eq_bot` |
-| F | `#Sel_φ ≤ 3` | open | |
+| F | `#Sel_φ ≤ 3` | **done** | `S56/Sha27ThreeSelmerBound.lean`: `natCard_selmerGroup_phi27_le` (TauCeti orthogonality bound for `φ̂` at `{3}`: `3 · #Sel_φ ≤ 9`) |
 | G | `Ш(E)[φ] = 0` | open | |
 | H | `Ш(E)[3] = 0`: `torsionBy E27Q.sha 3 = ⊥`; BSD input restated | open | |
 | I | Records: S56-PROGRESS, PROOF-OUTLINES, CS-SHA3-27, STATUS, memory | open | |
 
 ## Queue
 
-F, G, H, I.
+G, H, I.
 
 ## Notes from iterations
 
@@ -333,6 +333,19 @@ worked at once. **For F:** apply `relIndex_selmerGroup_relaxedAt_mul_relIndex_st
 `φ := phi27.dual`, `S = {3}`; the first factor is `#relaxedSelmerDual / #Sel_φ̂ = 3 / 1` (B2c, D), the second is
 `[Sel_φ : Strict_{φ,{3}}] = #Sel_φ` (E4, after `Isogeny.dual_dual`); the right side is the product of the local
 indices, 9 at 3 (`hfin` from `finite_H1_kerCoeff_adicCompletion_rat`).
+
+**Iteration 26 (28 Nov 2026).** F done (`Sha27ThreeSelmerBound.lean`): `natCard_selmerGroup_phi27_le`. TauCeti's
+`relIndex_selmerGroup_relaxedAt_mul_relIndex_strictAt_dual_le phi27.dual τ {placeThree} (fun _ _ ↦ inferInstance)`,
+then `rw` with `Finset.prod_singleton`, C4c's `index_localKummerCondition_dual_phi27_placeThree` (needs
+`classical` for `DecidableEq ℚ₃`), `Isogeny.dual_dual` (rewrites inside `selmerStructure` without trouble),
+`Finset.coe_singleton`, D's `selmerGroup_dual_phi27_eq_bot`, E4's `strictSelmer_eq_bot` and
+`AddSubgroup.relIndex_bot_left` twice; B2c's `natCard_relaxedSelmerDual` gives `3 · #Sel_φ ≤ 9`, and `omega`.
+`H.relIndex K = [K : H ⊓ K]`, so the first factor is `#Sel_φ̂^{3}` and the second `#Sel_φ`, as planned. **For
+G:** TauCeti `card_selmerGroup` (`Selmer/Isogeny/Finite.lean:83`, needs `Algebra.IsSeparable` of the function
+field, as in D, and `DecidableEq ℚ`): `#Sel_φ = [E'(ℚ) : φE(ℚ)] · #Ш(E)[φ]`. So it suffices that the index is at
+least 3: `E'(ℚ)` has the points `(3, 4)`, `(3, −5)` of order 3 on `y² + y = x³ − 7`; show that the image of
+`E(ℚ)` is `0` (S52's rank 0 for 27a3 gives `E(ℚ) = {O, T, −T}`, and `φ` kills `Φ`, C3a) or, without the rank,
+that `Q = (3, 4)` is not in `φE(ℚ)` and neither is `2Q` (then the three cosets of `0, Q, 2Q` are distinct).
 
 ## Questions for the owner
 
