@@ -40,7 +40,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | A2 | `φ*ω' = ω`; `φ = phi27 : E → E'` of degree 3 | **done** | `Sha27ThreeVelu.lean`: `phi27` (Vélu then the identity change of variables onto 27a1), `pullbackDifferential_phi27`, `degree_phi27` |
 | C1 | `c₃(27a1) = 3` (Tate, IV*) | **done** | `S56/Sha27ThreeTamagawa.lean`: `isTateTerminal_curve27a1_integer`, `tamagawaNumberAt_curve27a1_primeThree`; also `Δ_E27Q' = −3⁹` and `E27Q'.IsElliptic` in `Sha27ThreeVelu.lean` |
 | C2a | Kummer ratio of `φ` over `ℚ₃` is 3 | **done** | `S56/Sha27ThreeLocal.lean`: `isGlobalMinimal_E27Q'`, `finiteKummerRatio_phi27_primeThree` (TauCeti `finiteKummerRatio_eq_of_isGlobalMinimal`) |
-| C2b | `#E(ℚ₃)[φ] = 3`, so `#H¹_φ(ℚ₃) = [E'(ℚ₃) : φE(ℚ₃)] = 9` | open | |
+| C2b | `#E(ℚ₃)[φ] ≤ 3`, so `[E'(ℚ₃) : φE(ℚ₃)] = 3·#E(ℚ₃)[φ] ≤ 9` | **done** | `Sha27ThreeLocal.lean`: `natCard_ker_phi27_map_le` (any field of char. 0), `finite_ker_phi27_map`, `index_range_phi27_primeThree`, `index_range_phi27_primeThree_le` |
 | C3 | `E'(ℚ₃)[φ̂] = 0`; `#H¹_φ̂(ℚ₃) = 1` | open | |
 | B1 | `E'[φ̂] ≅ μ₃`; `Sel_φ̂ ⊆ {1, 3, 9}` | open | |
 | D | `Sel_φ̂ = 0`, `Ш(E')[φ̂] = 0` | open | |
@@ -53,7 +53,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-C2b, C3, B1, D, B2, E, F, G, H, I.
+C3, B1, D, B2, E, F, G, H, I.
 
 ## Notes from iterations
 
@@ -85,6 +85,15 @@ meets TauCeti's `IV*` stopping test at 3 (`b₆ = 81`); the Step-8 quadratic `y�
 **Iteration 4 (28 Nov 2026).** C2a: both equations globally minimal (`Δ = −3³`, `−3⁹`, below `3¹²`; pattern of
 `Period27.lean`'s `isGlobalMinimal_E27Q`); TauCeti's `finiteKummerRatio_eq_of_isGlobalMinimal` with `c = 1`
 gives `1⁻¹·3/1 = 3`. Next: the kernel count over `ℚ₃`, then the index.
+
+**Iteration 5 (28 Nov 2026).** C2b: `E(K)[φ] ≃ H⁰(G_K, E[φ])` (TauCeti `kerPointMapEquivInvariants`), a
+subgroup of the geometric kernel, which has `deg φ = 3` points (`natCard_kerCoeff_eq_degree`; separability from
+`isSeparable_dual_and_self_iff`, `3 ≠ 0`). The Kummer ratio then gives `[E'(ℚ₃) : φE(ℚ₃)] = 3·#E(ℚ₃)[φ]`. The
+instance of `algebraMap ℚ ℚ₃` inside `finiteKummerRatio` differs from the default one; `finiteKummerRatio_def`
+moves between them. In fact `#E(ℚ₃)[φ] = 3` (`T` is rational), but only the bound is needed. Note for C3: by
+TauCeti's product formula at a finite place, `#H¹_φ·#H¹_φ̂ = #E(ℚ₃)[φ]·#E'(ℚ₃)[φ̂]·3`, so the Kummer ratio 3 gives
+`#H¹_φ̂(ℚ₃) = #E'(ℚ₃)[φ̂]` whatever `#E(ℚ₃)[φ]` is; C3 needs `E'(ℚ₃)[φ̂] = 0` (from `E'[φ̂] ≅ μ₃` and
+`μ₃(ℚ₃) = 1`). TauCeti's `natCard_H1_kerCoeff` (p-adic fields) gives `#H¹(ℚ₃, E'[φ̂]) = #ker φ̂ · #ker φ · 3`.
 
 ## Questions for the owner
 

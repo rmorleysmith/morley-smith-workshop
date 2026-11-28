@@ -1,6 +1,8 @@
 import TauTrack.S56.Period27
 import TauTrack.S56.Sha27ThreeTamagawa
 import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.Point.Index.Isogeny.Tamagawa
+import TauCeti.AlgebraicGeometry.EllipticCurve.GaloisCohomology.Isogeny.Cardinality
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Dual.Separability
 
 /-!
 # The local Kummer ratio of `φ : 27a3 → 27a1` at 3
@@ -18,6 +20,10 @@ Kummer ratio
 
 * `isGlobalMinimal_E27Q'`: `y² + y = x³ - 7` is globally minimal (`Δ = -3⁹`).
 * `finiteKummerRatio_phi27_primeThree`: the local Kummer ratio of `φ` at 3 is 3.
+* `natCard_ker_phi27_map_le`: over any field of characteristic 0, at most 3 points die under `φ`
+  (Galois invariants of the geometric kernel, TauCeti `kerPointMapEquivInvariants`,
+  `natCard_kerCoeff_eq_degree`).
+* `index_range_phi27_primeThree`, `_le`: `[E'(ℚ₃) : φE(ℚ₃)] = 3·#E(ℚ₃)[φ] ≤ 9`.
 -/
 
 open WeierstrassCurve IsDedekindDomain TauCeti
@@ -60,3 +66,55 @@ theorem finiteKummerRatio_phi27_primeThree : phi27.finiteKummerRatio primeThree 
     isGlobalMinimal_E27Q' primeThree, tamagawaNumberAt_curve27a1_primeThree,
     tamagawaNumberAt_curve27_primeThree]
   simp
+
+/-- **At most three points of `E(K)` die under `φ`**, over every field `K ⊇ ℚ`: they are Galois invariants
+of the geometric kernel, which has `deg φ = 3` points (`φ` is separable in characteristic 0). -/
+theorem natCard_ker_phi27_map_le (K : Type*) [Field K] [CharZero K] [DecidableEq K] :
+    Nat.card (Isogeny.Hom.ofIsogeny (phi27.map (algebraMap ℚ K))).pointMapHom.ker ≤ 3 := by
+  set ψ := phi27.map (algebraMap ℚ K)
+  have hdeg : ψ.degree = 3 := by rw [Isogeny.degree_map, degree_phi27]
+  have hsep : Algebra.IsSeparable ψ.fieldPullback.fieldRange
+      (E27Q.map (algebraMap ℚ K)).toAffine.FunctionField :=
+    (ψ.isSeparable_dual_and_self_iff.2 (by rw [hdeg]; norm_num)).2
+  have := Isogeny.natCard_kerCoeff_eq_degree ψ
+  rw [Nat.card_congr (Isogeny.Hom.ofIsogeny ψ).kerPointMapEquivInvariants.toEquiv, ← hdeg, ← this]
+  have : Finite (Isogeny.Hom.ofIsogeny ψ).KerCoeff := Nat.finite_of_card_ne_zero (by rw [this, hdeg]; norm_num)
+  exact Finite.card_subtype_le _
+
+/-- The points of `E(K)` killed by `φ` form a finite group (inside the Galois invariants of the
+geometric kernel, which has three points). -/
+theorem finite_ker_phi27_map (K : Type*) [Field K] [CharZero K] [DecidableEq K] :
+    Finite (Isogeny.Hom.ofIsogeny (phi27.map (algebraMap ℚ K))).pointMapHom.ker := by
+  set ψ := phi27.map (algebraMap ℚ K)
+  have hdeg : ψ.degree = 3 := by rw [Isogeny.degree_map, degree_phi27]
+  have hsep : Algebra.IsSeparable ψ.fieldPullback.fieldRange
+      (E27Q.map (algebraMap ℚ K)).toAffine.FunctionField :=
+    (ψ.isSeparable_dual_and_self_iff.2 (by rw [hdeg]; norm_num)).2
+  have hc := Isogeny.natCard_kerCoeff_eq_degree ψ
+  have : Finite (Isogeny.Hom.ofIsogeny ψ).KerCoeff :=
+    Nat.finite_of_card_ne_zero (by rw [hc, hdeg]; norm_num)
+  exact Finite.of_equiv _ (Isogeny.Hom.ofIsogeny ψ).kerPointMapEquivInvariants.symm.toEquiv
+
+/-- **The index of `φ E(ℚ₃)` in `E'(ℚ₃)` is three times the number of points of `E(ℚ₃)` killed by
+`φ`**: the Kummer ratio at 3 is 3 (`finiteKummerRatio_phi27_primeThree`). With
+`natCard_ker_phi27_map_le` the index is at most 9. -/
+theorem index_range_phi27_primeThree [DecidableEq (primeThree.adicCompletion ℚ)] :
+    (Isogeny.Hom.ofIsogeny (phi27.map (algebraMap ℚ (primeThree.adicCompletion ℚ)))).pointMapHom.range.index =
+      3 * Nat.card
+        (Isogeny.Hom.ofIsogeny (phi27.map (algebraMap ℚ (primeThree.adicCompletion ℚ)))).pointMapHom.ker := by
+  have h := finiteKummerRatio_phi27_primeThree
+  rw [Isogeny.finiteKummerRatio_def phi27 primeThree, Isogeny.kummerRatio_def] at h
+  have := finite_ker_phi27_map (primeThree.adicCompletion ℚ)
+  have hpos : (0 : ℚ) < Nat.card
+      (Isogeny.Hom.ofIsogeny (phi27.map (algebraMap ℚ (primeThree.adicCompletion ℚ)))).pointMapHom.ker := by
+    exact_mod_cast Nat.card_pos
+  rw [div_eq_iff hpos.ne'] at h
+  exact_mod_cast h
+
+theorem index_range_phi27_primeThree_le [DecidableEq (primeThree.adicCompletion ℚ)] :
+    (Isogeny.Hom.ofIsogeny (phi27.map (algebraMap ℚ (primeThree.adicCompletion ℚ)))).pointMapHom.range.index ≤ 9 := by
+  rw [index_range_phi27_primeThree]
+  have := natCard_ker_phi27_map_le (primeThree.adicCompletion ℚ)
+  omega
+
+end TauTrack.S56.Sha27Three
