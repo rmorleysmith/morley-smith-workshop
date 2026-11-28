@@ -54,7 +54,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | B1d | `ℚ({3}, 3) = {[1], [3], [9]}` | **done** | `S56/Sha27ThreeKummerGroup.lean`: `exists_eq_three_pow_mul_cube_of_mem_selmerGroup` (`a = 3^k·d³`, `k < 3`), `mk_three_pow_mem_selmerGroup`, `threeUnit` |
 | D | `Sel_φ̂ = 0`, `Ш(E')[φ̂] = 0` | **done** | `S56/Sha27ThreeSelmerDual.lean`: `eq_zero_of_pow_three_eq_three_pow` (3, 9 not cubes in `ℚ₃`), `selmerGroup_dual_phi27_eq_bot`, `shafarevichTateGroupKer_dual_phi27_eq_bot` |
 | B2a | `Sel_φ̂^{3}` (relaxed at 3) maps under `ε_*` into `{κ(1), κ(3), κ(9)}`: finite, `#Sel_φ̂^{3} ≤ 3` | **done** | `S56/Sha27ThreeRelaxed.lean`: `relaxedSelmerDual`, `h1MuThree_mem_range_of_mem_relaxedSelmerDual`, `natCard_relaxedSelmerDual_le`, `finite_relaxedSelmerDual` |
-| B2b | `ε_*⁻¹ κ(3)` satisfies the local condition at every prime `v ≠ 3` (good reduction of both curves; `κ(3)` unramified at `v`; B1b's square backwards) | open | |
+| B2b | `ε_*⁻¹ κ(3)` satisfies the local condition at every prime `v ≠ 3` (good reduction of both curves; `κ(3)` unramified at `v`; B1b's square backwards) | **done** | `S56/Sha27ThreeRelaxedClass.lean`: `muThreeInv` (`ε⁻¹`), `h1MuThree_symm_apply`, `kummerCoeffBaseChange_bijective`, `isElliptic_integralModel_E27Q_of_notMem`, `classThree` (`x₃`), `kerRes_classThree_mem_localKummerCondition` |
 | B2c | `ε_*⁻¹ κ(3)` satisfies the local condition at the real place (`3` is a cube in `ℝ`), so `#Sel_φ̂^{3} = 3` | open | |
 | E | `Sel_φ,{3} = 0` (no everywhere-unramified cubic character of `G_ℚ`) | open | |
 | F | `#Sel_φ ≤ 3` | open | |
@@ -64,7 +64,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-B2b, B2c, E, F, G, H, I.
+B2c, E, F, G, H, I.
 
 ## Notes from iterations
 
@@ -241,6 +241,18 @@ met: `selmerStructure_localization` exists for both `Isogeny` and `WeierstrassCu
 than `H¹(ℝ, μ₃) = 0`, use that `3 = (3^{1/3})³` in the completion at the real place, so `κ(3)` restricts to `0` there
 (`explicitMap1_kummerMap`, `kummerMap_eq_one_iff`) and, across the square with bijective coefficient maps, so does
 `ε_*⁻¹ κ(3)`, which is then in the local condition (a subgroup).
+
+**Iteration 19 (28 Nov 2026).** B2b done. `ε⁻¹` is the inverse of `weilDualAt` as a `G_ℚ`-equivariant map
+(`AddEquiv.symm_map_smul_of_map_smul`), and `ε_*⁻¹ = (ε⁻¹)_*` holds by `rfl`. At `v ∤ 3`, `κ(3)` is unramified
+(B1d's `[3] ∈ ℚ({3}, 3)`), and a generic lemma carries unramifiedness across `(ε⁻¹)_*` with bijective coefficient base
+change. Good reduction of 27a3 at `v` comes from `Δ = −27`, and that of 27a1 from B1c. Two build lessons:
+(1) in one proof, the chain of rewrites (local condition = unramified, `kerRes` = `explicitMap1`, unfolding
+`classThree`) followed by `exact` exhausts the kernel's memory, although elaboration is fast (`debug.skipKernelTC`
+let it pass); split into three theorems, each is cheap. (2) `lake build` was killed, but not by Lean. Lake stores in
+each module's trace the import warning "designed for use with the module system" for every import path, so the logs
+grew with depth (2.4 GB for `Sha27ThreeRelaxed.trace`), and lake's output filled the RAM-backed `/tmp`. Fix:
+`allowNonModules = true` in `tau-track/lakefile.toml` (Lake's documented opt-out; no rebuild triggered). The existing
+traces' logs were deduplicated in place: build cache 16 GB → 1.9 GB, same 15858 jobs up to date.
 
 ## Questions for the owner
 
