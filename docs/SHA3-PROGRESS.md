@@ -42,7 +42,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | C2a | Kummer ratio of `φ` over `ℚ₃` is 3 | **done** | `S56/Sha27ThreeLocal.lean`: `isGlobalMinimal_E27Q'`, `finiteKummerRatio_phi27_primeThree` (TauCeti `finiteKummerRatio_eq_of_isGlobalMinimal`) |
 | C2b | `#E(ℚ₃)[φ] ≤ 3`, so `[E'(ℚ₃) : φE(ℚ₃)] = 3·#E(ℚ₃)[φ] ≤ 9` | **done** | `Sha27ThreeLocal.lean`: `natCard_ker_phi27_map_le` (any field of char. 0), `finite_ker_phi27_map`, `index_range_phi27_primeThree`, `index_range_phi27_primeThree_le` |
 | C3a | `φ(T) = O` over every field `K ⊇ ℚ`; `#E(K)[φ] = 3` | **done** | `S56/Sha27ThreeKernel.lean`: `pointMap_eq_zero_of_mem_ker` (any field), `pointMap_phi27_map_pointT`, `natCard_ker_phi27_map` |
-| C3b | `μ₃(ℚ₃) = 1` (`−3` not a square in `ℚ₃`); Galois-invariant elements of `KummerCoeff ℚ₃ 3` are 0 | open | |
+| C3b | `μ₃(ℚ₃) = 1` (`−3` not a square in `ℚ₃`); Galois-invariant elements of `KummerCoeff ℚ₃ 3` are 0 | **done** | `S56/Sha27ThreeMu.lean`: `not_exists_sq_eq_neg_three`, `eq_one_of_pow_three_eq_one`, `eq_zero_of_mem_H0_kummerCoeff_three` |
 | C3c | `E'(ℚ₃)[φ̂] = 0`: an invariant `Q` pairs with the invariant `E[φ]` into `μ₃(ℚ₃) = 1`, so `Q = 0` (`kerCoeffWeilPairing_smul`, `_nondegenerate_right`) | open | |
 | C3d | `#H¹_φ̂(ℚ₃) = 1` (product formula at a finite place, Kummer ratio 3) | open | |
 | B1 | `E'[φ̂] ≅ μ₃`; `Sel_φ̂ ⊆ {1, 3, 9}` | open | |
@@ -56,7 +56,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-C3b, C3c, C3d, B1, D, B2, E, F, G, H, I.
+C3c, C3d, B1, D, B2, E, F, G, H, I.
 
 ## Notes from iterations
 
@@ -104,6 +104,11 @@ over any field by the same argument through places (`Hom.pointMap_ofIsogeny_eq_i
 `translation_smul_pointEquivDegreeOnePlace`), proved here as `pointMap_eq_zero_of_mem_ker`. Then `φ(T) = O` over
 `ℚ`, transported to every `K ⊇ ℚ` by `Hom.pointMap_map`, and with C2b `#E(K)[φ] = 3`. Consequence for C3c: `G_K`
 acts trivially on `E(Kˢ)[φ]` (all three points are `K`-rational, `kerPointMapEquivInvariants`).
+
+**Iteration 7 (28 Nov 2026).** C3b. Search: TauCeti `mem_H0_kummerCoeff_iff` / `baseRootsOfUnityEquivInvariants`
+(invariants of `μ_n(Kˢ)` = `μ_n(K)`); `valued_three` (S56 `BSD27Local.lean`, `v(3) = exp(−1)`). A square has even
+valuation (`WithZero.exp_log`, `exp_nsmul`), so `−3` is not a square, and `ζ³ = 1`, `ζ ≠ 1` would give
+`(2ζ + 1)² = −3`.
 
 ## Questions for the owner
 
