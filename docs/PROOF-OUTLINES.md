@@ -1168,7 +1168,7 @@ fundamental domain, cusp forms, convergence, finite dimension.
 - **Mathlib, CFSG, Stacks, Weil**: nothing on Siegel modular forms found (Mathlib and TauCeti by
   local text search at our pin; the AxiomMath repositories by GitHub code search).
 
-## The Cauchy and Dirichlet algebras (`tau-track/TauTrack/TwoRings/`)
+## The Cauchy and Dirichlet algebras (`tau-track/TauTrack/CauchyDirichlet/`)
 
 ### S16(a), (b). The Dirichlet algebra acts on the Cauchy algebra; Lambert series; Noetherian (`Basic.lean`, `Noetherian.lean`, 13 Nov 2026)
 
@@ -1359,7 +1359,7 @@ statement in terms of TauCeti's Mellin transform of `Θ_L(it) − 1`; the Euler 
 here).
 
 **Related, already in the workshop.** `E₄² = E₈` (weight 8) as `σ₇(n) = σ₃(n) + 120 ∑ σ₃(i)σ₃(j)`
-(`TwoRings/SigmaSeven.lean`); `E₄³ = E₁₂ + (720 − 65520/691)Δ` (`RamanujanTau/Basic.lean`,
+(`CauchyDirichlet/SigmaSeven.lean`); `E₄³ = E₁₂ + (720 − 65520/691)Δ` (`RamanujanTau/Basic.lean`,
 `E₄_cube_eq`), which is the rank-24 formula for the lattice `E₈ ⊕ E₈ ⊕ E₈` (`N₂ = 720`) and the
 source of `τ ≡ σ₁₁ (mod 691)`. **Ramanujan's theta function** `f(a, b) = ∑_{n ∈ ℤ}
 a^{n(n+1)/2} b^{n(n−1)/2}` is not defined under that name; it is Mathlib's two-variable Jacobi
@@ -5709,7 +5709,7 @@ norm gives an even valuation.
 11. **BSD.** `Ш` finite, `Ш[p] = 0` for `p ≥ 5`, with `Ш[2] = Ш[3] = 0` ⟹ `#Ш = 1` (Cauchy) ⟹ BSD for 27a3.
 
 
-### Cauchy and Dirichlet algebras, 28 Nov 2026. Matrices, Rankin–Cohen brackets, Brandt systems (`tau-track/TauTrack/TwoRings/{Matrices,RankinCohenSeries,Brandt}.lean`)
+### Cauchy and Dirichlet algebras, 28 Nov 2026. Matrices, Rankin–Cohen brackets, Brandt systems (`tau-track/TauTrack/CauchyDirichlet/{Matrices,RankinCohenSeries,Brandt}.lean`)
 
 Account: `docs/TWO-RINGS-LINEAR-ALGEBRA.md`.
 
@@ -5724,7 +5724,7 @@ Account: `docs/TWO-RINGS-LINEAR-ALGEBRA.md`.
   * `a² = 1 + 12S − 36S₃`.
 * **Brandt systems.** Detailed balance makes `W^{−1/2}BW^{1/2}` symmetric and makes `(1/w_i)` a left eigenvector. Pairing an eigenvector `v` with `(1/w_i)` gives `(λ − deg)·⟨1/w, v⟩ = 0`. An anti-invariant `v` gives a sum `T` with `T = −T`, so `T = 0` over `ℚ`. The tables at 11, 19, 23, 37 and 43 are script data: Lean checks them by `decide`, and for 23 and 43 by `linarith` on the cusp hyperplane.
 
-### Cauchy and Dirichlet algebras, 28 Nov 2026 (later). The Bell map, the sieve, Hecke eigenvalues (`tau-track/TauTrack/TwoRings/Bell.lean`, `S56/RungBell.lean`)
+### Cauchy and Dirichlet algebras, 28 Nov 2026 (later). The Bell map, the sieve, Hecke eigenvalues (`tau-track/TauTrack/CauchyDirichlet/Bell.lean`, `S56/RungBell.lean`)
 
 **Statement.** Over any commutative ring `R`, the Bell series `f ↦ ∑_k f(p^k)X^k` at a prime is a ring homomorphism (`bellHom`). All primes together give `bellPi : ArithmeticFunction R →+* (Nat.Primes → R⟦X⟧)`. The multiplicative functions are, as a monoid, the product over the primes of the power series with constant term `1` (`multiplicativeEquiv`); the inverse is Mathlib's formal Euler product. `bell p f · (1 − aX + cX²) = 1` holds exactly when `f(1) = 1`, `f(p) = a` and `f(p^{e+2}) = a f(p^{e+1}) − c f(p^e)` (`bell_mul_heckePoly_eq_one_iff`). Under the Hecke relations, a common eigenvector has multiplicative eigenvalues with these local factors (`hecke_eigenvalues`). For the rungs, `rungFun j` at `i` and `rhoFun j` at `ρ` are formal Euler products of `1/(1 − a_p X + χ(p)^{j+1}pʲX²)`, with `χ = χ₄` and `χ = χ₋₃` respectively (`rungFun_eq_eulerProduct`, `rhoFun_eq_eulerProduct`).
 

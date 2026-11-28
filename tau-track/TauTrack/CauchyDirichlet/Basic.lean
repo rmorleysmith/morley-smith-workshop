@@ -25,7 +25,7 @@ module over the Dirichlet algebra, free of rank one on the generator `q`.
 
 The two algebras are the completed monoid algebras of `(ℕ, +)` and `(ℕ_{>0}, ×)`. By unique
 factorisation the second is a product of copies of the first, one for each prime; the Bell series
-realise this (`TwoRings/Bell.lean`).
+realise this (`CauchyDirichlet/Bell.lean`).
 
 * `qSeries f`: the `q`-series `∑ f(n) qⁿ` of an arithmetic function.
 * `coeff_qSeries_mul`: the product of the Cauchy algebra is the Cauchy product.
@@ -43,7 +43,7 @@ realise this (`TwoRings/Bell.lean`).
 open PowerSeries ArithmeticFunction Finset
 open scoped ArithmeticFunction.zeta ArithmeticFunction.sigma
 
-namespace TauTrack.TwoRings
+namespace TauTrack.CauchyDirichlet
 
 variable {R : Type*} [CommRing R]
 
@@ -192,4 +192,4 @@ theorem coeff_lambert (k n : ℕ) :
   rw [← coeff_dirichletAct_eq_sum_V, dirichletAct_pow_qSeries_zeta, coeff_qSeries]
   rfl
 
-end TauTrack.TwoRings
+end TauTrack.CauchyDirichlet

@@ -13,11 +13,11 @@ Earlier notes called these "Ring A" and "Ring B". This note uses these names ins
 | **`q`-expansion module** | `q·R⟦q⟧`, with `g • F = ∑_d g(d)·F(q^d)` | a free Dirichlet-module of rank one on `q` | `dirichletAct`, `dirichletAct_qSeries`, `dirichletAct_X` |
 | **Bell map** | `f ↦ (∑_k f(p^k) X^k)_p` | the factorisation `(ℕ_{>0}, ×) ≅ ⊕_p (ℕ, +)` | `bellPi` |
 
-The Lean folder is still called `TauTrack/TwoRings/`. Renaming it is a separate decision.
+The Lean folder is `tau-track/TauTrack/CauchyDirichlet/` (namespace `TauTrack.CauchyDirichlet`); it was `TwoRings/` until 28 Nov 2026.
 
 ## 1. The structural fact
 
-* The Cauchy algebra's truncated matrices are Toeplitz: they are unchanged by the translation `n ↦ n + 1` (`cauchyMatrixHom`, `TwoRings/Matrices.lean`) `[Lean]`.
+* The Cauchy algebra's truncated matrices are Toeplitz: they are unchanged by the translation `n ↦ n + 1` (`cauchyMatrixHom`, `CauchyDirichlet/Matrices.lean`) `[Lean]`.
 * The Dirichlet algebra's truncated matrices are unchanged by the dilation `n ↦ dn` (`dirichletMatrixHom`, `vMatrix`) `[Lean]`.
 * Unique factorisation, `(ℕ_{>0}, ×) ≅ ⊕_p (ℕ, +)`, makes the Dirichlet algebra a product of Cauchy algebras, one variable `X_p` for each prime. This explains three things:
   * why the two algebras differ: one variable against infinitely many. Over a field the Cauchy algebra is Noetherian (`isNoetherianRing_powerSeries` `[Lean]`), and the Dirichlet algebra is not;
@@ -26,7 +26,7 @@ The Lean folder is still called `TauTrack/TwoRings/`. Renaming it is a separate 
 
 ## 2. What is now in Lean
 
-All of the following is in `tau-track/TauTrack/TwoRings/Bell.lean` `[Lean]`, over any commutative ring `R`. The proofs use only the standard axioms.
+All of the following is in `tau-track/TauTrack/CauchyDirichlet/Bell.lean` `[Lean]`, over any commutative ring `R`. The proofs use only the standard axioms.
 
 * **The Bell series at a prime is a ring homomorphism** (`bellHom`). This is the one shared map: `TauTrack/Dedekind/LocalFactor.lean` and `Dedekind/BellHom.lean` (previously over `ℂ` only) now import it and keep only their complex specialisations.
 * **The Bell map** `bellPi : ArithmeticFunction R →+* (Nat.Primes → R⟦X⟧)` is a ring homomorphism, and it is injective on multiplicative functions (`bellPi_injOn`).
@@ -63,7 +63,7 @@ All of the following is in `tau-track/TauTrack/TwoRings/Bell.lean` `[Lean]`, ove
    * `ModularForm.eq_of_sturm_bound`: forms that agree up to the bound are equal;
    * `ModularForm.sturmLength`.
 
-   They are ported from Chris Birkbeck's Mathlib PR #39000 `[TauCeti]`. The search of 28 Nov 2026 grepped `TauCeti/NumberTheory/ModularForms/` from the wrong root, so it missed the package under `.lake/packages/TauCeti/`. Our own files already use Sturm bounds: `S52/Hecke37.lean`, `LevelEleven/Dimension.lean`, `S55/EisensteinTable.lean`, `RamanujanTau/Basic.lean` and `TwoRings/SigmaSeven.lean`. So the sieve and this bound together turn a finite check at primes into a proof that two eigenforms are equal.
+   They are ported from Chris Birkbeck's Mathlib PR #39000 `[TauCeti]`. The search of 28 Nov 2026 grepped `TauCeti/NumberTheory/ModularForms/` from the wrong root, so it missed the package under `.lake/packages/TauCeti/`. Our own files already use Sturm bounds: `S52/Hecke37.lean`, `LevelEleven/Dimension.lean`, `S55/EisensteinTable.lean`, `RamanujanTau/Basic.lean` and `CauchyDirichlet/SigmaSeven.lean`. So the sieve and this bound together turn a finite check at primes into a proof that two eigenforms are equal.
 
 ## 4. The numerical-testing trick
 
@@ -75,6 +75,6 @@ To test an identity between eigenforms, or to extract an eigenform from a lattic
 4. **Stop at the Sturm bound** `(k/12)·N·∏_{p|N}(1 + 1/p)` (TauCeti's `sturm_bound_finiteIndex_SL2Z`). Agreement up to it is a proof, not just evidence.
 5. **Keep it exact.** Use integer characteristic polynomials, and work in `ℚ(√d)` for irrational eigenvalues instead of float eigenvalues.
 
-Applied to `scripts/numerics/two_rings_linear_algebra.py`: Part 3 can drop the quaternary theta enumeration and rebuild every `a_n` from the Brandt eigenvector at primes `[open]`.
+Applied to `scripts/numerics/cauchy_dirichlet_linear_algebra.py`: Part 3 can drop the quaternary theta enumeration and rebuild every `a_n` from the Brandt eigenvector at primes `[open]`.
 
 Credits: Bell series (E. T. Bell, 1915); the Dirichlet ring (Cashwell–Everett, 1959); Hecke's Euler products (1937); the formal Euler product API (Thomas Browning, Mathlib); the Sturm bound (Sturm, 1987; Lean port by Chris Birkbeck). No novelty is claimed.

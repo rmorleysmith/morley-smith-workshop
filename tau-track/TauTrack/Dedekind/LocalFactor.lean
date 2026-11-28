@@ -4,7 +4,7 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Basic
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Trivial
 public import TauCeti.NumberTheory.NumberField.PrimeIdeal
 public import Mathlib.NumberTheory.ArithmeticFunction.LFunction
-public import TauTrack.TwoRings.Bell
+public import TauTrack.CauchyDirichlet.Bell
 import Mathlib.Tactic
 
 /-!
@@ -29,7 +29,7 @@ namespace TauTrack
 /-! ## Bell series
 
 `bell`, `coeff_bell`, `bell_mul`, `bell_ofPowerSeries`, `bell_congr` are in
-`TauTrack/TwoRings/Bell.lean`, over any commutative ring. -/
+`TauTrack/CauchyDirichlet/Bell.lean`, over any commutative ring. -/
 
 /-! ## Two geometric series -/
 

@@ -2,7 +2,7 @@ module
 
 public import TauTrack.Siegel.HeckeFourier
 public import TauTrack.Siegel.SiegelPhiHom
-public import TauTrack.TwoRings.Hecke
+public import TauTrack.CauchyDirichlet.Hecke
 import Mathlib.Tactic
 
 /-!
@@ -78,10 +78,10 @@ theorem siegelPhi_hecke {p : ℕ} [NeZero p] (hp : p.Prime) (F : SiegelModularFo
   change qExpansion 1 (hecke k p F).siegelPhi =
     qExpansion 1 ((1 + (p : ℂ) ^ (k - 2)) • ⇑(TauCeti.heckeTLevelOne k p F.siegelPhi))
   rw [ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL,
-    TwoRings.qExpansion_heckeTLevelOne_prime k hp]
+    CauchyDirichlet.qExpansion_heckeTLevelOne_prime k hp]
   ext n
   rw [SiegelModularForm.qExpansion_coeff_siegelPhi, coeff₂_hecke_left hp]
-  simp only [map_smul, map_add, TwoRings.coeff_U, TwoRings.coeff_V, smul_eq_mul,
+  simp only [map_smul, map_add, CauchyDirichlet.coeff_U, CauchyDirichlet.coeff_V, smul_eq_mul,
     SiegelModularForm.qExpansion_coeff_siegelPhi, Nat.cast_mul, Int.natCast_dvd_natCast]
   by_cases hd : p ∣ n
   · simp only [hd, ↓reduceIte, Int.natCast_div]

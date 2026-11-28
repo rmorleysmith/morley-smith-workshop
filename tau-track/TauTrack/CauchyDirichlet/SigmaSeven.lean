@@ -1,6 +1,6 @@
 module
 
-public import TauTrack.TwoRings.Basic
+public import TauTrack.CauchyDirichlet.Basic
 public import Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion
 public import Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula
 import Mathlib.Tactic
@@ -14,7 +14,7 @@ coefficients this is
   `σ₇(n) = σ₃(n) + 120 ∑_{i + j = n} σ₃(i) σ₃(j)`.
 
 Here `σ_k = ζ * n^k` is a product in the Dirichlet algebra, and the sum on the right is a product in
-the Cauchy algebra. In the language of `TwoRings/Basic.lean`, with `G = q/(1 − q)`:
+the Cauchy algebra. In the language of `CauchyDirichlet/Basic.lean`, with `G = q/(1 − q)`:
 
   `n⁷ • G = n³ • G + 120 · (n³ • G)²`.
 
@@ -28,7 +28,7 @@ the Cauchy algebra. In the language of `TwoRings/Basic.lean`, with `G = q/(1 −
 open ModularForm EisensteinSeries UpperHalfPlane PowerSeries Finset ArithmeticFunction
 open scoped MatrixGroups ArithmeticFunction.sigma ArithmeticFunction.zeta
 
-namespace TauTrack.TwoRings
+namespace TauTrack.CauchyDirichlet
 
 /-- **`E₄² = E₈`.** -/
 theorem E₄_mul_E₄_eq_E_eight :
@@ -113,4 +113,4 @@ theorem dirichletAct_pow_seven :
   rw [dirichletAct_pow_qSeries_zeta, dirichletAct_pow_qSeries_zeta]
   exact sigmaSeries_seven
 
-end TauTrack.TwoRings
+end TauTrack.CauchyDirichlet

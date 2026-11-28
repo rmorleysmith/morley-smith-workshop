@@ -24,7 +24,7 @@ a cusp form of weight `i + j`. So `S_* = ⨁_k S_k(Γ)` is a graded module over 
 open scoped MatrixGroups DirectSum
 open UpperHalfPlane ModularForm
 
-namespace TauTrack.TwoRings
+namespace TauTrack.CauchyDirichlet
 
 set_option linter.unusedSectionVars false
 
@@ -95,4 +95,4 @@ theorem span_discriminant_eq_top :
     exact Submodule.mem_span_singleton.mpr ⟨_, (of_cuspForm_eq_smul_discriminant k g).symm⟩
   | add x y hx hy => exact Submodule.add_mem _ hx hy
 
-end TauTrack.TwoRings
+end TauTrack.CauchyDirichlet

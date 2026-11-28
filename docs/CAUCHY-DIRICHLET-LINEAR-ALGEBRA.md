@@ -2,7 +2,7 @@
 
 **Date:** 28 November 2026
 **Names.** "Cauchy algebra" is `R⟦q⟧` and "Dirichlet algebra" is `ArithmeticFunction R`; earlier drafts called them Ring A and Ring B. Their structure, with the Bell map, is in `docs/DIRICHLET-ALGEBRA-STRUCTURE.md`.
-**Scope.** The original corpus treated arithmetic convolutions on lattices as linear algebra. This note records that formulation, the three Lean files added to `tau-track/TauTrack/TwoRings/`, and what came out of the accompanying script for CM and non-CM levels. Each statement carries an evidence tag: `[Lean]`, `[script]`, `[source]`, `[hand]` or `[open]`.
+**Scope.** The original corpus treated arithmetic convolutions on lattices as linear algebra. This note records that formulation, the three Lean files added to `tau-track/TauTrack/CauchyDirichlet/`, and what came out of the accompanying script for CM and non-CM levels. Each statement carries an evidence tag: `[Lean]`, `[script]`, `[source]`, `[hand]` or `[open]`.
 
 The Lean files and the script were drafted with Gemini on 28 November 2026 and reviewed the same day. The review checked the build, the axioms and the script run, and corrected the claims recorded in §5.
 
@@ -10,7 +10,7 @@ The Lean files and the script were drafted with Gemini on 28 November 2026 and r
 
 ## 1. Where it comes from `[source]`
 
-The sources are the May–October 2026 files (`Fugue/.work/run/dna_algebra.py`, `Python/hsln/hecke.py`, `Python/hsln/algebra.py`) and `TauTrack/TwoRings/{Basic,CuspModule,CuspModuleFree,Hecke,Noetherian,SigmaSeven}.lean`. The programme in them rests on one structural fact about coefficient sequences `(a_n)`:
+The sources are the May–October 2026 files (`Fugue/.work/run/dna_algebra.py`, `Python/hsln/hecke.py`, `Python/hsln/algebra.py`) and `TauTrack/CauchyDirichlet/{Basic,CuspModule,CuspModuleFree,Hecke,Noetherian,SigmaSeven}.lean`. The programme in them rests on one structural fact about coefficient sequences `(a_n)`:
 
 * **The Cauchy algebra** is the ring of `q`-series under the Cauchy product. It encodes direct sums of lattices, since `Θ_{L ⊕ M} = Θ_L · Θ_M`.
 * **The Dirichlet algebra** is the ring of arithmetic functions under Dirichlet convolution. It encodes Euler products and the divisor-sum lattice counts: `r_2 = 4(1 ∗ χ₋₄)`, `r_hex = 6(1 ∗ χ₋₃)` and `r_{E₈} = 240·σ₃`.
@@ -24,7 +24,7 @@ The sources are the May–October 2026 files (`Fugue/.work/run/dna_algebra.py`, 
 
 The three files build with `lake build` (Lean `v4.37.0-rc1`) with no `sorry`, `admit`, axiom or `native_decide`. `#print axioms` on the main results shows only `propext`, `Classical.choice` and `Quot.sound`.
 
-### A. Finite matrices: [`Matrices.lean`](../tau-track/TauTrack/TwoRings/Matrices.lean)
+### A. Finite matrices: [`Matrices.lean`](../tau-track/TauTrack/CauchyDirichlet/Matrices.lean)
 
 * **The Cauchy algebra.** `cauchyMatrix N f` is the `N × N` lower-triangular Toeplitz matrix of `f`, with entry `coeff (i − j) f` for `j ≤ i`. The map `cauchyMatrixHom N : R⟦X⟧ →+* Matrix (Fin N) (Fin N) R` is a ring homomorphism, and `cauchyMatrix_mulVec` says the matrix acts on truncations as multiplication by `f`.
 * **The Dirichlet algebra.** `dirichletMatrix N g` has entry `g((i+1)/(j+1))` when `(j+1) ∣ (i+1)`. The map `dirichletMatrixHom N` is a ring homomorphism (`dirichletMatrix_mulVec`).
@@ -34,7 +34,7 @@ The three files build with `lake build` (Lean `v4.37.0-rc1`) with no `sorry`, `a
   * `dirichletAct_eq_sum_vMatrix`: for `F` with zero constant term, `(g · F)` truncated to `N` terms is `(Σ_{d ≤ N} g(d) V_d)` applied to the truncation of `F`.
   * `heckeMatrix N p k χp` is the matrix of `T_p`. By `heckeMatrix_qExpansion_E`, `E_k` is an eigenvector with eigenvalue `σ_{k−1}(p)` on the rows `p·i < N`.
 
-### B. Rankin–Cohen brackets: [`RankinCohenSeries.lean`](../tau-track/TauTrack/TwoRings/RankinCohenSeries.lean)
+### B. Rankin–Cohen brackets: [`RankinCohenSeries.lean`](../tau-track/TauTrack/CauchyDirichlet/RankinCohenSeries.lean)
 
 * **The bracket.** `thetaD` is the Euler derivation `q d/dq`. It satisfies `thetaD_mul` and `thetaD_V` (`θ(V_d f) = d·V_d(θf)`). The formal bracket is `rcBracket k l n f g`, with these properties:
   * the first bracket written out (`rcBracket_one`);
@@ -46,7 +46,7 @@ The three files build with `lake build` (Lean `v4.37.0-rc1`) with no `sorry`, `a
   * It does not reprove `rung_three` ([`RungThree.lean`](../tau-track/TauTrack/S56/RungThree.lean)), the statement `Σ_{α ∈ 1+3ℤ[ω]} α³ q^{N(α)} = η(3z)⁸`. The two results describe the same form in two ways: as a bracket of two weight-one theta series, and as a lattice sum weighted by `α³`.
   * The corollary `two_mul_coeff_rcBracket_eq_rung_three` combines the two, so it depends on `rung_three`.
 
-### C. Brandt matrices: [`Brandt.lean`](../tau-track/TauTrack/TwoRings/Brandt.lean)
+### C. Brandt matrices: [`Brandt.lean`](../tau-track/TauTrack/CauchyDirichlet/Brandt.lean)
 
 * **The general results.** `BrandtSystem ι κ` is the structure of three axioms: rows sum to the degree (`row_sum`), `w_j B_{ij} = w_i B_{ji}` (`detailed_balance`), and the matrices commute (`comm`). From these alone:
   * `isHermitian_symmetrize` and `symmetrize_mul_eq`: `W^{−1/2} B(k) W^{1/2}` is real symmetric.
@@ -67,7 +67,7 @@ The three files build with `lake build` (Lean `v4.37.0-rc1`) with no `sorry`, `a
 
 ## 3. What the script shows `[script]`
 
-[`scripts/numerics/two_rings_linear_algebra.py`](../scripts/numerics/two_rings_linear_algebra.py) runs with `~/Math/Fugue/04-verify/.venv/bin/python` (numpy) and exits 0. Every check is an assert. The reference values of `a_p` come from point counts on the Weierstrass models. The Part 3 eigenvalues are numpy floats; everything else is exact.
+[`scripts/numerics/cauchy_dirichlet_linear_algebra.py`](../scripts/numerics/cauchy_dirichlet_linear_algebra.py) runs with `~/Math/Fugue/04-verify/.venv/bin/python` (numpy) and exits 0. Every check is an assert. The reference values of `a_p` come from point counts on the Weierstrass models. The Part 3 eigenvalues are numpy floats; everything else is exact.
 
 ### Lattice counts by matrix–vector products
 
@@ -108,7 +108,7 @@ The script pairs the `B(p)` eigenvectors with Gross's ternary lattices `T_i = {2
 ## 4. Next steps `[open]`
 
 1. **Quaternion orders in Lean.** Connect `BrandtSystem` to `TauCeti.NumberTheory.Quaternion.Order.Basic` and `TauCeti.NumberTheory.IntegralLattice.Neighbor` (`IsNeighbor.sameGenus`), so that the tables in `Brandt.lean` follow from ideal counts at `N = 11, 19, 23, 37, 43` instead of being data. The script's `B(p)` and the hypothesis on conjugate theta series would then be proved.
-2. **Brackets on the CM ladder.** Prove `[a, F₀]_n ∈ F₀·ℤ[a, b]` for the brackets above, in `TwoRings/RankinCohenSeries.lean`. The brackets `[a, F₀]_n` have even weight `2n + 2`, while the rung `F_k` has weight `k + 1`. So brackets alone can reach only the odd `k`; the even rungs need other products. `S56/CubicSystem.lean` already has the Eisenstein factor of rung 5 in `a`, `b` (`eis_rung_five`). The open question is whether brackets give a uniform route.
+2. **Brackets on the CM ladder.** Prove `[a, F₀]_n ∈ F₀·ℤ[a, b]` for the brackets above, in `CauchyDirichlet/RankinCohenSeries.lean`. The brackets `[a, F₀]_n` have even weight `2n + 2`, while the rung `F_k` has weight `k + 1`. So brackets alone can reach only the odd `k`; the even rungs need other products. `S56/CubicSystem.lean` already has the Eisenstein factor of rung 5 in `a`, `b` (`eis_rung_five`). The open question is whether brackets give a uniform route.
 3. **Composite squarefree levels.** Extend the Brandt builder from maximal orders (prime `N`) to Eichler orders (squarefree `N = pq`).
 
 ---
@@ -116,7 +116,7 @@ The script pairs the `B(p)` eigenvectors with Gross's ternary lattices `T_i = {2
 ## 5. Review corrections, 28 November 2026
 
 * The first draft cited `not_ringEquiv_powerSeries` for "the two algebras are not isomorphic". No such Lean result exists. §1 now gives the Noetherian argument, with its sources.
-* The script sat in a scratch directory outside the repository. It is now `scripts/numerics/two_rings_linear_algebra.py`.
+* The script sat in a scratch directory outside the repository. It is now `scripts/numerics/cauchy_dirichlet_linear_algebra.py`.
 * The draft said the bracket "reduces `F₃ = η(3z)⁸` to a short derivation", replacing `RungThree.lean`. It does not: §2B says what it adds.
 * The draft called the Brandt tables "certified". They are script data checked in Lean; §2C says what is proved.
 * Credits added: Brandt, Eichler, Gross, Rankin, Cohen, Borwein–Borwein–Garvan, Cashwell–Everett. No novelty is claimed.

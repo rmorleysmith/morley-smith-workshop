@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Linear algebra + arithmetic convolutions on the lattice (TwoRings + Brandt).
+"""Linear algebra + arithmetic convolutions on the lattice (CauchyDirichlet + Brandt).
 
 Demonstrates the original corpus's matrix/convolution formulation
 (`Python/hsln/hecke.py`, `Fugue/.work/run/dna_algebra.py`,
-`TauTrack/TwoRings/{Basic,Hecke,SigmaSeven}.lean`):
+`TauTrack/CauchyDirichlet/{Basic,Hecke,SigmaSeven}.lean`):
 
-  Part 1: Matrix representation of TwoRings (Ring A Cauchy Toeplitz C_A,
+  Part 1: Matrix representation of CauchyDirichlet (Ring A Cauchy Toeplitz C_A,
           Ring B Dirichlet divisor matrix M_B, shifts V_d, downsamplers U_d,
           Hecke operators T_p^(k) = U_p + p^{k-1} V_p) computing Z[i], Z[w],
           E_8, Z^4, E_4^2 = E_8, and principal Q_{11,1} theta series via pure
           linear algebra (zero multi-D lattice loops).
 
-  Part 2: The CM ladder at rho via TwoRings + exact Rankin-Cohen brackets
+  Part 2: The CM ladder at rho via CauchyDirichlet + exact Rankin-Cohen brackets
           [a, F_0]_n and twisted Hecke eigenvectors T_p^(k+1, chi).
 
   Part 3: Non-CM ideal-class Brandt matrices B(p) by pure exact integer linear
@@ -21,7 +21,7 @@ Demonstrates the original corpus's matrix/convolution formulation
           (11a1, 19a1, 23 Q(sqrt(5)), 37a1/37b1, 43a1 + Q(sqrt(2)), 67a1),
           and automatic Gross/Waldspurger weight-3/2 theta cusp at rank-1 N=43.
 
-The Brandt tables of `TauTrack/TwoRings/Brandt.lean` come from Part 3 (classes may be listed in a
+The Brandt tables of `TauTrack/CauchyDirichlet/Brandt.lean` come from Part 3 (classes may be listed in a
 different order there). Reference a_p come from point counts on the Weierstrass models. Eigenvalues
 in Part 3 are numpy floats; everything else is exact. Brackets in Part 2 use a = a(q^3),
 b = b(q^3) and are checked on truncations.
@@ -113,7 +113,7 @@ def eta_prod(N: int, step: int = 1, power: int = 1) -> np.ndarray:
 
 
 # ==============================================================================
-# PART 1: Matrix Realisation of TwoRings
+# PART 1: Matrix Realisation of CauchyDirichlet
 # ==============================================================================
 def cauchy_toeplitz(f: np.ndarray) -> np.ndarray:
     """Lower-triangular Toeplitz matrix C_A(f) of shape (N, N): (C_A(f) @ g) = f * g (Cauchy)."""
@@ -166,7 +166,7 @@ def to_qseries(f_1toL: np.ndarray, c0: int = 0) -> np.ndarray:
 
 def run_part1():
     print("=" * 78)
-    print("PART 1: Matrix Realisation of TwoRings (Toeplitz C_A, Divisor M_B, V_d, U_d, T_p)")
+    print("PART 1: Matrix Realisation of CauchyDirichlet (Toeplitz C_A, Divisor M_B, V_d, U_d, T_p)")
     print("=" * 78)
     N = 65  # indices 0..64; arithmetic indices 1..64
     L = N - 1
@@ -206,13 +206,13 @@ def run_part1():
     assert list(theta_Z4) == jacobi_r4
     print(f"  [PASS] C_A(theta_Z2) @ theta_Z2 == Jacobi r_4 (first 8: {list(theta_Z4[:8])})")
 
-    # E_4^2 = E_8 (TauTrack/TwoRings/SigmaSeven.lean)
+    # E_4^2 = E_8 (TauTrack/CauchyDirichlet/SigmaSeven.lean)
     E8 = to_qseries(480 * (Mz @ id7[1:]), 1)
     E4_sq = cauchy_toeplitz(E4) @ E4
     assert np.array_equal(E4_sq, E8)
     print(f"  [PASS] C_A(E4) @ E4 == E8 (sigma_7 = sigma_3 + 120 (sigma_3 * sigma_3))")
 
-    # Principal level-11 quaternary form Q_{11,1} = (x^2+xy+3y^2)^2 via TwoRings
+    # Principal level-11 quaternary form Q_{11,1} = (x^2+xy+3y^2)^2 via CauchyDirichlet
     theta_m11 = to_qseries(2 * (Mz @ chi_m11[1:]), 1)
     theta_Q11_1 = cauchy_toeplitz(theta_m11) @ theta_m11
     # Cross-check with 4D count of Q11_1 = [[2,0,1,0],[0,2,0,1],[1,0,6,0],[0,1,0,6]] up to q^12
@@ -262,7 +262,7 @@ def run_part1():
 
 
 # ==============================================================================
-# PART 2: CM Ladder at rho via TwoRings + Exact Rankin-Cohen Brackets
+# PART 2: CM Ladder at rho via CauchyDirichlet + Exact Rankin-Cohen Brackets
 # ==============================================================================
 def D_op(f: np.ndarray) -> np.ndarray:
     """q d/dq diagonal operator."""
@@ -357,19 +357,19 @@ def fit_in_ab_F0(target: np.ndarray, a_q: np.ndarray, b_q: np.ndarray, F0: np.nd
 
 def run_part2(N: int, Mz: np.ndarray, theta_hex: np.ndarray, chi_m3: np.ndarray):
     print("\n" + "=" * 78)
-    print("PART 2: CM Ladder at rho via TwoRings + Exact Rankin-Cohen Brackets")
+    print("PART 2: CM Ladder at rho via CauchyDirichlet + Exact Rankin-Cohen Brackets")
     print("=" * 78)
 
-    # Build Borwein (a(q^3), b(q^3)) and F_0(q) via TwoRings
+    # Build Borwein (a(q^3), b(q^3)) and F_0(q) via CauchyDirichlet
     I_N = np.eye(N, dtype=object)
     U3, V3 = U_mat(3, N), V_mat(3, N)
     # In variable x: M_B(zeta) @ chi_{-3}
     zx = to_qseries(Mz @ chi_m3[1:], 0)
-    F0_two_rings = (I_N - V3 @ U3) @ zx
+    F0_module = (I_N - V3 @ U3) @ zx
 
     # Direct CM ladder rungs F_0 .. F_9
     F = compute_cm_rungs(N, kmax=9)
-    assert np.array_equal(F0_two_rings, F[0]), "F0_two_rings != F_0"
+    assert np.array_equal(F0_module, F[0]), "F0_module != F_0"
     print(f"  [PASS] F_0 = (I - V_3 U_3) (zeta * chi_-3) exactly (first 11: {list(F[0][:11])})")
 
     # a_q = theta_hex(q^3), b_q = (eta(3z)^3 / eta(9z))(q^3) -> in q-var, eta_prod(N, 3, 3) / eta_prod(N, 9, 1)

@@ -21,7 +21,7 @@ graded `M_*`-module is Noetherian.
 
 open scoped MatrixGroups
 
-namespace TauTrack.TwoRings
+namespace TauTrack.CauchyDirichlet
 
 /-- **The graded ring of level-one modular forms is Noetherian.** -/
 theorem isNoetherianRing_levelOne : IsNoetherianRing (DirectSum ℤ (ModularForm 𝒮ℒ)) :=
@@ -32,4 +32,4 @@ theorem isNoetherianRing_levelOne : IsNoetherianRing (DirectSum ℤ (ModularForm
 theorem isNoetherianRing_powerSeries (K : Type*) [Field K] : IsNoetherianRing (PowerSeries K) :=
   inferInstance
 
-end TauTrack.TwoRings
+end TauTrack.CauchyDirichlet

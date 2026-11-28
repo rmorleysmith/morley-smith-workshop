@@ -1,6 +1,6 @@
 module
 
-public import TauTrack.TwoRings.Hecke
+public import TauTrack.CauchyDirichlet.Hecke
 public import Mathlib.Data.Matrix.Mul
 public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 import Mathlib.Tactic
@@ -8,7 +8,7 @@ import Mathlib.Tactic
 /-!
 # Linear algebra of the Cauchy and Dirichlet algebras: Toeplitz, divisor, shift and Hecke matrices
 
-Every operation in `TwoRings/Basic.lean` and `TwoRings/Hecke.lean` restricts cleanly to finite
+Every operation in `CauchyDirichlet/Basic.lean` and `CauchyDirichlet/Hecke.lean` restricts cleanly to finite
 truncations `Fin N → R` as matrix–vector multiplication:
 
 * **The Cauchy algebra** becomes the algebra of lower-triangular Toeplitz matrices `cauchyMatrix N f`,
@@ -27,7 +27,7 @@ truncations `Fin N → R` as matrix–vector multiplication:
 open PowerSeries ArithmeticFunction Finset Matrix ModularFormClass UpperHalfPlane
 open scoped ArithmeticFunction.zeta ArithmeticFunction.sigma MatrixGroups
 
-namespace TauTrack.TwoRings
+namespace TauTrack.CauchyDirichlet
 
 section Truncation
 
@@ -421,4 +421,4 @@ theorem heckeMatrix_qExpansion_E (N : ℕ) {k : ℕ} (hk : 3 ≤ k) {p : ℕ} (h
 
 end Operators
 
-end TauTrack.TwoRings
+end TauTrack.CauchyDirichlet

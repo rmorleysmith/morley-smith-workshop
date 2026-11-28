@@ -1,7 +1,7 @@
 module
 
 public import TauTrack.SerreDerivative.Hessian
-public import TauTrack.TwoRings.SigmaSeven
+public import TauTrack.CauchyDirichlet.SigmaSeven
 public import TauTrack.RamanujanTau.Basic
 public import Mathlib.Analysis.Complex.LocallyUniformLimit
 public import TauCeti.NumberTheory.ModularForms.QExpansion.Basic
@@ -33,7 +33,7 @@ B. Ramakrishnan and B. Sahu, arXiv:0711.3512, equation (1)) are for the owner to
 @[expose] public section
 
 open UpperHalfPlane ModularForm EisensteinSeries Derivative Function Complex PowerSeries
-open TauTrack.TwoRings
+open TauTrack.CauchyDirichlet
 open scoped Real Manifold MatrixGroups ArithmeticFunction.sigma
 
 namespace TauTrack

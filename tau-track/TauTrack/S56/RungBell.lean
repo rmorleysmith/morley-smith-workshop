@@ -1,6 +1,6 @@
 import TauTrack.S56.RungEuler
 import TauTrack.S56.RungMultiplicativeRho
-import TauTrack.TwoRings.Bell
+import TauTrack.CauchyDirichlet.Bell
 import Mathlib.NumberTheory.LegendreSymbol.ZModChar
 
 /-!
@@ -8,7 +8,7 @@ import Mathlib.NumberTheory.LegendreSymbol.ZModChar
 
 The rung results of `RungEuler.lean` (at `i`) and `RungMultiplicativeRho.lean` (at `ρ`) are
 recursions at prime powers. The multiplicative sieve `bell_mul_heckePoly_eq_one_iff`
-(`TwoRings/Bell.lean`) turns each one into a closed local factor, and `eulerProduct_bell` turns
+(`CauchyDirichlet/Bell.lean`) turns each one into a closed local factor, and `eulerProduct_bell` turns
 the family of local factors into a formal Euler product.
 
 At `i`, the `j`-th rung `c_j(n)` (`rungFun j`, weight `k = j + 1`, character `χ₄^{j+1}`):

@@ -1,4 +1,4 @@
-import TauTrack.TwoRings.Basic
+import TauTrack.CauchyDirichlet.Basic
 import TauTrack.S56.CubicSystem
 import Mathlib.Tactic
 
@@ -30,7 +30,7 @@ J. M. Borwein, P. B. Borwein and F. G. Garvan. No novelty is claimed.
 
 open PowerSeries Finset
 
-namespace TauTrack.TwoRings
+namespace TauTrack.CauchyDirichlet
 
 section Bracket
 
@@ -229,4 +229,4 @@ theorem two_mul_coeff_rcBracket_eq_rung_three (N : ℕ) :
 
 end CMLadder
 
-end TauTrack.TwoRings
+end TauTrack.CauchyDirichlet

@@ -30,7 +30,7 @@ From these three axioms alone we deduce in complete generality:
    hypothesis here, not proved.
 
 The concrete systems `brandt11`, `brandt19`, `brandt23`, `brandt37`, `brandt43` (for `p ∈ {2, 3}`)
-are data tables computed by script (`scripts/numerics/two_rings_linear_algebra.py`, from maximal
+are data tables computed by script (`scripts/numerics/cauchy_dirichlet_linear_algebra.py`, from maximal
 orders of `B_{N,∞}`). Lean checks the three axioms, the masses `(N − 1)/12` and the Hecke
 eigenvalues of `11a1`, `19a1`, `37a1`, `37b1`, `43a1` and of the `ℚ(√5)` and `ℚ(√2)` pairs at 23 and
 43; that the tables are the Brandt matrices of those orders is not proved here.
@@ -44,7 +44,7 @@ L-series*, 1987). No novelty is claimed.
 
 open Matrix Finset
 
-namespace TauTrack.TwoRings
+namespace TauTrack.CauchyDirichlet
 
 /-- Abstract Brandt matrix system indexed by ideal classes `ι` and operator labels `κ`. -/
 structure BrandtSystem (ι : Type*) [Fintype ι] [DecidableEq ι] (κ : Type*) where
@@ -355,4 +355,4 @@ end Concrete
 
 end BrandtSystem
 
-end TauTrack.TwoRings
+end TauTrack.CauchyDirichlet

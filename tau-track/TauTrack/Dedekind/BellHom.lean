@@ -11,7 +11,7 @@ import Mathlib.Tactic
 # The Bell series as a ring homomorphism
 
 The ring homomorphism `bellHom`, `bell_prod`, `bell_moebius` (the Bell series of the Möbius
-function is `1 − X`) and `eq_of_bell_eq` are in `TauTrack/TwoRings/Bell.lean`, over any
+function is `1 − X`) and `eq_of_bell_eq` are in `TauTrack/CauchyDirichlet/Bell.lean`, over any
 commutative ring. This file keeps the complex specialisations: Dirichlet characters and `ζ` as
 arithmetic functions, their Bell series, and their `L`-series.
 -/

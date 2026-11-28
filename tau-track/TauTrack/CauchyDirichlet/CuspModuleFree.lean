@@ -1,6 +1,6 @@
 module
 
-public import TauTrack.TwoRings.CuspModule
+public import TauTrack.CauchyDirichlet.CuspModule
 public import Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing
 import Mathlib.Tactic
 
@@ -20,7 +20,7 @@ The freeness uses that `M_*` is an integral domain (TauCeti: it is `ℂ[E₄, E�
 open scoped MatrixGroups DirectSum
 open UpperHalfPlane ModularForm
 
-namespace TauTrack.TwoRings
+namespace TauTrack.CauchyDirichlet
 
 /-- The inclusion of the cusp forms of all weights into the graded ring of modular forms. -/
 noncomputable def cuspToModular : (⨁ k, CuspForm 𝒮ℒ k) →+ (⨁ k, ModularForm 𝒮ℒ k) :=
@@ -92,4 +92,4 @@ noncomputable def discriminantModuleEquiv :
 theorem discriminantModuleEquiv_apply (f : ⨁ k, ModularForm 𝒮ℒ k) :
     discriminantModuleEquiv f = f • DirectSum.of (CuspForm 𝒮ℒ) 12 CuspForm.discriminant := rfl
 
-end TauTrack.TwoRings
+end TauTrack.CauchyDirichlet

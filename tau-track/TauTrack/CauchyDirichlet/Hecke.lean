@@ -1,6 +1,6 @@
 module
 
-public import TauTrack.TwoRings.Basic
+public import TauTrack.CauchyDirichlet.Basic
 public import TauCeti.NumberTheory.ModularForms.LevelOne.Hecke
 public import TauCeti.NumberTheory.ModularForms.LevelOne.Eigenbasis
 import Mathlib.Tactic
@@ -9,7 +9,7 @@ import Mathlib.Tactic
 # Hecke operators on `q`-series: the weight-`k` action of the Dirichlet algebra
 
 Two families of operators on `q`-series: the substitutions `V_a F(q) = F(q^a)` of
-`TwoRings/Basic.lean`, and
+`CauchyDirichlet/Basic.lean`, and
 
   `U_d (∑ c_m q^m) = ∑ c_{dm} q^m`.
 
@@ -32,7 +32,7 @@ The Hecke operator of weight `k` is their Dirichlet convolution, twisted by `a^{
 open PowerSeries Finset ModularFormClass UpperHalfPlane
 open scoped MatrixGroups
 
-namespace TauTrack.TwoRings
+namespace TauTrack.CauchyDirichlet
 
 /-- `U_d (∑ c_m q^m) = ∑ c_{dm} q^m`. -/
 noncomputable def U {R : Type*} [CommRing R] (d : ℕ) (F : R⟦X⟧) : R⟦X⟧ :=
@@ -113,4 +113,4 @@ theorem heckeSeries_qExpansion_E {k : ℕ} (hk : 3 ≤ k) (n : ℕ) [NeZero n] :
   rw [← qExpansion_heckeTLevelOne, TauCeti.heckeTLevelOne_E hk n]
   exact ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_SL _ (ModularForm.E hk)
 
-end TauTrack.TwoRings
+end TauTrack.CauchyDirichlet
