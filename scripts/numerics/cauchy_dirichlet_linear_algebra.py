@@ -1343,8 +1343,98 @@ def run_part3():
     print(f"  [PASS] N=43: sieved a_1..a_15 == quaternary theta counts {f43_from_theta[:15]}")
 
 
+def run_part4():
+    """S57 checks: Redheffer, Witt addition, the operator Bell series, isogeny counts."""
+    import random
+    from math import gcd
+    print("\nPart 4: S57 (docs/DIRICHLET-ALGEBRA-STRUCTURE.md section 5)")
+
+    def mobius(n):
+        res, m, d = 1, n, 2
+        while d * d <= m:
+            if m % d == 0:
+                m //= d
+                if m % d == 0:
+                    return 0
+                res = -res
+            d += 1
+        return -res if m > 1 else res
+
+    # Item 6: det of Redheffer's matrix is the Mertens function
+    for N in range(1, 41):
+        R = [[1 if (j == 1 or j % i == 0) else 0 for j in range(1, N + 1)] for i in range(1, N + 1)]
+        assert det_exact(R) == sum(mobius(n) for n in range(1, N + 1)), N
+    print("  [PASS] det R_N == M(N) for N <= 40")
+
+    # Item 1: Witt addition via the ghost map, against E(x)E(y), to degree D
+    D = 14
+    rng = random.Random(57)
+
+    def wprod(x):                       # E(x) = prod (1 - x_n X^n) to degree D
+        E = [Fraction(0)] * (D + 1)
+        E[0] = Fraction(1)
+        for n in range(1, D + 1):
+            new = E[:]
+            for m in range(n, D + 1):
+                new[m] -= x[n] * E[m - n]
+            E = new
+        return E
+
+    def ghost(x):
+        return [None] + [sum(d * x[d] ** (n // d) for d in range(1, n + 1) if n % d == 0)
+                         for n in range(1, D + 1)]
+
+    def unghost(w):                     # solve w_n = sum_{d | n} d x_d^{n/d} for x_n
+        x = [None] * (D + 1)
+        for n in range(1, D + 1):
+            rest = sum(d * x[d] ** (n // d) for d in range(1, n) if n % d == 0)
+            x[n] = Fraction(w[n] - rest, n)
+        return x
+
+    for _ in range(5):
+        x = [None] + [rng.randint(-3, 3) for _ in range(D)]
+        y = [None] + [rng.randint(-3, 3) for _ in range(D)]
+        gx, gy = ghost(x), ghost(y)
+        s_ = unghost([None] + [gx[n] + gy[n] for n in range(1, D + 1)])
+        assert all(v.denominator == 1 for v in s_[1:])
+        Ex, Ey, Es = wprod(x), wprod(y), wprod(s_)
+        prod = [sum(Ex[i] * Ey[m - i] for i in range(m + 1)) for m in range(D + 1)]
+        assert Es == prod
+    print(f"  [PASS] Witt sums are integral and E(x + y) == E(x) E(y) to degree {D} (5 random pairs)")
+
+    # Item 2: operator Bell series on random q-series, weight k = 12
+    k, L = 12, 400
+
+    def hecke(n, F, M):
+        return [sum(d ** (k - 1) * F[m * n // (d * d)] for d in range(1, n + 1)
+                    if m % d == 0 and n % d == 0) for m in range(M)]
+    F = [rng.randint(-5, 5) for _ in range(L)]
+    for p in (2, 3):
+        for e in range(3):
+            M = L // p ** (e + 3)
+            lhs = hecke(p, hecke(p ** (e + 1), F, M * p), M)
+            rhs = [a + p ** (k - 1) * b for a, b in
+                   zip(hecke(p ** (e + 2), F, M), hecke(p ** e, F, M))]
+            assert lhs == rhs, (p, e)
+    for m_, n_ in ((2, 3), (3, 4), (4, 5)):
+        M = L // (m_ * n_ * m_)
+        assert hecke(m_, hecke(n_, F, M * m_), M) == hecke(m_ * n_, F, M)
+    print("  [PASS] T_p T_{p^(e+1)} == T_{p^(e+2)} + p^11 T_{p^e} and T_m T_n == T_mn on a random q-series")
+
+    # Item 3: r_2(m) r_2(n) == 4 r_2(mn) for coprime m, n
+    def r2(n):
+        b = int(n ** 0.5) + 1
+        return sum(1 for a in range(-b, b + 1) for c in range(-b, b + 1) if a * a + c * c == n)
+    for m_ in range(1, 26):
+        for n_ in range(1, 26):
+            if gcd(m_, n_) == 1:
+                assert r2(m_) * r2(n_) == 4 * r2(m_ * n_), (m_, n_)
+    print("  [PASS] r_2(m) r_2(n) == 4 r_2(mn) for coprime m, n <= 25")
+
+
 if __name__ == "__main__":
     N, Mz, theta_hex, chi_m3 = run_part1()
     run_part2(N, Mz, theta_hex, chi_m3)
     run_part3()
+    run_part4()
     print("\nALL PARTS PASSED CLEANLY.")
