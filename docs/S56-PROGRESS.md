@@ -117,8 +117,8 @@ Palomar's render stage was failing for every `tau-track` entry as of 18 Nov 2026
 | 0 | calibration script: `F_k` for `k ≤ 6` at both tori, product formulas, `Hᵏ(Eᵏ)` traces | done `[script]` at `ρ` and at `i` (`s56_ladder.py`); product formulas at `i` searched 28 Nov (`s56_rung_four.py`, check (i)) |
 | 1(a) | `α³` at `ρ` | done `[Lean]` as the case `k = 3` of 1(b); `F₃ = η(3z)⁸` is `[script]` |
 | 1(b) | every `k` at `ρ`: `c_k(p) = πᵏ + π̄ᵏ`, recurrence | done `[Lean]` (`S56/Ladder27.lean`: `rung_prime`, `rung_frobenius`, `pow_eq_rungs`) |
-| 1(c) | product formulas for the rungs at `ρ` | `k = 2, 3, 4` `[Lean]` (`rung_three`: `F₃ = η(3z)⁸`; `rung_four`: `F₄ = F₁·a³`); `k = 5, 6` `[script]`, proofs open (route in the entry of 28 Nov, third) |
-| 2 | the ladder at `i` in the lattice-series language | done `[Lean]` (`S56/Ladder32.lean`: `rung4_one`, `rung4_two` at every `N`, `rung4_frobenius` for every `k`); closed forms for `k = 3, …, 8` `[script]` (`s56_rung_four.py`) |
+| 1(c) | product formulas for the rungs at `ρ` | `k = 2, 3, 4` `[Lean]` (`rung_three`: `F₃ = η(3z)⁸`; `rung_four`: `F₄ = F₁·a³`); `k = 5`: reduced to an explicit second bracket `[Lean]` (`coeff_quinticSeries`), closed form `[script]`; `k = 6` `[script]`; missing lemmas listed in the entry of 28 Nov, fourth |
+| 2 | the ladder at `i` in the lattice-series language | done `[Lean]` (`S56/Ladder32.lean`: `rung4_one`, `rung4_two` at every `N`, `rung4_frobenius` for every `k`); `rung4_three`, `rung4_four_eq` at every `N` `[Lean]` (Eisenstein forms; `S56/Ladder32High.lean`, `Ladder32Four.lean`); eta-quotient forms for `k = 4, …, 8` `[script]` |
 | 3 | the Hodge reading on `Eⁿ` against the S51/S52 counts | open |
 | 4(a) | lattice counts `6Σχ₋₃(d)`, `4Σχ₋₄(d)` | done `[Lean]` (`card_hex`, `card_hex_kronecker`, `card_two_squares`, `card_two_squares_chi`; `docs/S54-PROGRESS.md`) |
 | 4(b) | `Σ r(N)N^{−s} = 6ζ(s)L(s, χ₋₃)` | open |
@@ -300,6 +300,76 @@ level-one `E₄`, `E₆` files; no formal power-series statement of `θP = −P�
 `grep -rl "logDeriv_eta\|sigma.*pentagonal\|pentagonal.*sigma"` over `.lake/packages/TauCeti`: no file. So
 `thetaD_pent` and `pent_hex_sq` are built here on Mathlib's `pentagonalSeries`.
 
+### 28 Nov 2026 (main session, fourth; the owner: "Do rung 4 please, then try 5 and 6 …")
+
+Three subagents worked in parallel on separate files; the main session checked each result (forbidden terms,
+build, `#print axioms`, script) and committed.
+
+**Ramanujan's identity in the formal ring** (`S56/RamanujanSigma.lean`, statement in `S56/SigmaThree.lean`).
+`ramanujan_sigma : 6·θS = S − 12S² + 5S₃` for `S = Σσ(n)xⁿ`, `S₃ = Σσ₃(n)xⁿ`: Ramanujan's `D E₂ = (E₂² − E₄)/12`
+on coefficients. It is Mathlib's analytic theorem (`Derivative.normalizedDerivOfComplex_E₂`, S. Lee) read off through
+the q-expansions of `E₂` and `E₄` (`EisensteinSeries.hasSum_qExpansion_E2`, `E_qExpansion_coeff`), termwise
+differentiation (`Complex.hasSum_deriv_of_summable_norm`), the Cauchy product and uniqueness of coefficients
+(`ModularFormClass.qExpansion_coeff_unique`). Absence of a ready `ℤ`-statement of the convolution
+`Σσ(j)σ(n−j)`: grep of Mathlib and TauCeti on 28 Nov 2026 (`sigma 1 … sigma 1`, `sigma_convolution`,
+`ramanujan.*sigma`), no hit; octo was not run for this one.
+
+**Why Ramanujan's identity is needed.** A rung is a bracket of one-variable theta series. A first-order bracket
+uses `θ` once, so Euler's `θP = −P·S` suffices. A second-order bracket uses `θ²`, hence `θS`, which is Ramanujan's
+identity. The quasi-modular terms cancel because the weight `αᵏ` is harmonic.
+
+**Rung 3 at `i`** (`rung4_three`). `F₃ = η(4z)²η(8z)²·𝓔(4z)`, `𝓔 = 1 + 24Σ(σ(n) − 2σ(n/2))xⁿ`, the weight-2
+Eisenstein series of level 2. With `f = Σχ(m)m q^{m²} = q·P(q⁸)³` and `g = Σ(−1)^t q^{4t²}` the curve is `f·g`, and
+`α³ + ᾱ³ = 2(−m³ + 12mk²)` is the first bracket `θ(fg) − 4f·θg`. By script `𝓔 = 2φ(x)⁴ − φ(−x)⁴`.
+
+**Rung 4 at `i`** (`rung4_four_bracket`, `rung4_four_eq`). The first bracket of `η(4z)³` with itself is zero, so
+rung 4 is a second-order bracket: in the coordinates `β = (1 + i)α = a + bi` (`a`, `b` odd), `α⁴ = −β⁴/4`, and with
+`Ψ = Σ_{n ≥ 0} x^{n(n+1)/2} = Σ_{k ∈ ℤ} x^{k(2k−1)}`,
+
+`F₄ = q·[Ψ² + 16Ψ·θΨ + 96(θΨ)² − 32Ψ·θ²Ψ](q⁴)`, one bijection `(k, l) ↦ (2k + 2l − 1, k − l)`, no parity classes.
+
+With `Ψ·P = P(x²)²` (`psiT_mul_pent`, from `gaussT_mul_expand` at `−x` and `P(−x)P(x)P(x⁴) = P(x²)³`,
+`pent_neg_mul`) and Ramanujan's identity at `x` and `x²`:
+
+`9·F₄ = q·[Ψ²·(2𝓔² + 8E₄(x²) − E₄(x))](q⁴)`, `E₄ = 1 + 240S₃`.
+
+The eta-quotient form of 28 Nov (third), `F₄ = η(4z)¹⁴/η(8z)⁴`, is equivalent to
+`2𝓔² + 8E₄(x²) − E₄(x) = 9·P(x)¹⁶/P(x²)⁸`, which is Jacobi's eight-square theorem; `[script]` (J8), not in Lean.
+
+**Rung 5 at `ρ`: reduced, not closed** (`S56/RungFiveSix.lean`). `hecke_planes` sorts any sum over the fibre onto
+the two planes behind `rung_one`; `rung_five_planes` and `coeff_quinticSeries` give
+`[xⁿ] quinticSeries = rung 5 (3n + 1)` with `quinticSeries` an explicit combination of `θ^i A₁·θ^j φ(x⁹)` and
+`x²·θ^i A₂·θ^j ψ(x⁹)`, `i + j ≤ 2`. By script (`s56_rung_56.py`) `F₅ = F₁·(1 − 30S₃(x) + 270S₃(x³))` with `x = q³`,
+that is `F₁·(9E₄(9z) − E₄(3z))/8`, and `a(2b³ − a³) = (9E₄(x³) − E₄(x))/8`. Missing for the closed form:
+1. weighted versions of `fibre_three` (the points with `3 ∣ U` no longer cancel; they leave the Wronskian of
+   `RungThree` at `x⁹`, the source of terms `x²P₉⁶`);
+2. the Leibniz step (a `linear_combination` after 1);
+3. one weight-4 identity of level 9, equivalent to the cubic system `a³ = b³ + c³`, `E₄ = a(9a³ − 8b³)`,
+   `a(x) = a(x³) + 2c(x³)`; it does not follow from Ramanujan's identity alone (`S₄(Γ₀(9)) ≠ 0`);
+4. `a(x) = a(x³) + 2c(x³)` is rung 0, `Σ_{α ≡ 1 (3)} q^{N(α)} = η(9z)³/η(3z)`: not attempted.
+
+**New in Lean on the way**: `pent_cube_dissect : P³ = P(x³)·a(x³) − 3x·P(x⁹)³`, that is `b(x) = a(x³) − c(x³)`
+(Jacobi's series sorted by `k mod 3`, with `pent_mul_thetaHex`). The Borweins' relation, in our lattice language.
+
+**Rung 6 at `ρ`: nothing in Lean.** `α⁶` is fixed by all six units and even in both coordinates, so it is a
+third-order bracket of weight-½ series: it needs `θ³`, hence `D E₄ = (E₂E₄ − E₆)/3` in the formal ring (Mathlib has
+it analytically, `normalizedDerivOfComplex_E₄`; the transfer is the one done for `E₂`). By script
+`F₆ = η(3z)⁸·(b³ + 3c³)`, `b³ = 1 − 9Σ(Σ_{d ∣ N}χ(d)d²)x^N`, `c³ = 27Σ(Σ_{d ∣ N}χ(N/d)d²)x^N`; also
+`Σ_{β ∈ ℤ[ω]} β⁶q^{N(β)} = 6q·a(q)·P(q)⁶P(q³)⁶ =: T` and `6F₆(q) = T(q) + 27T(q³)`.
+
+**The pattern** (script at `ρ` for 5, 6; Lean elsewhere): every rung is a lower rung times an Eisenstein series.
+At `ρ`: `F₂ = F₁·a`, `F₄ = F₁·a³ = F₂·a²`, `F₅ = F₁·(9E₄(9z) − E₄(3z))/8`, `F₆ = F₃·(b³ + 3c³)`. At `i`:
+`F₃ = F₁·𝓔`, `9F₄ = qΨ²·(2𝓔² + 8E₄(2·) − E₄)`. The reason: in product coordinates the moments of a theta series
+are polynomials in its logarithmic `z`-derivatives (Lambert series), and a harmonic weight keeps only the modular
+combinations.
+
+**Route for what is open** (no wall declared): the eta-quotient forms need "Eisenstein series = eta quotient"
+identities of weight 3 and 4: eight squares at `i`; `a³ = b³ + c³` and `E₄ = a(9a³ − 8b³)` at `ρ`. Two routes:
+the third and fourth `z`-derivatives of the finite triple product at a point where the first moment is a product;
+or the division argument on modular forms (TauCeti `orderAtInfty_etaQuotient_slash`, Mathlib
+`ModularForm.eq_const_of_weight_zero`), as in `S52/EtaPairEigen.lean`, then the transfer to coefficients as done
+for `E₂`.
+
 ## Ledger additions
 
 - `rung_frobenius` ⟹ the Dirichlet series of the `k`-th rung has Euler factor `(1 − πᵏp^{−s})^{−1}(1 − π̄ᵏp^{−s})^{−1}`
@@ -312,3 +382,9 @@ level-one `E₄`, `E₆` files; no formal power-series statement of `θP = −P�
   on `H⁴(E⁴)` is `[hand]`, Künneth).
 - `pent_hex_sq` ⟹ the number of points of norm `N` of `ℤ[ω]²` is `12·Σ_{d ∣ N, 3 ∤ d} d` (`[hand]` from the
   identity and Euler's formula; the coefficient statement is not in Lean).
+- `rung4_three`, `rung4_four_eq` ⟹ at `i` the third and fourth rungs are the curve, resp. `qΨ(q⁴)²`, times
+  Eisenstein series of level 2 (`[Lean]`); the eta-quotient form of rung 4 ⟺ Jacobi's eight-square theorem
+  (`[script]`).
+- `ramanujan_sigma` ⟹ `12·Σ_{j=1}^{n−1}σ(j)σ(n−j) = 5σ₃(n) − (6n − 1)σ(n)` in `ℤ⟦X⟧` (`[Lean]`, from Mathlib's
+  analytic theorem).
+- `pent_cube_dissect` ⟹ `b(x) = a(x³) − c(x³)` (`[Lean]`).

@@ -5650,3 +5650,16 @@ norm gives an even valuation.
 1. `η(4z)⁶ = q·J(q⁴)²`, the plane `(a, b)` with weight `(−1)^{a+b}ab`.
 2. The four parity classes of `(a, b)` are four copies of the lattice points `(m, k)`.
 3. The four weights add to `m² − 4k² − 2k`; `Σ k = 0` under `k ↦ −k`.
+
+### S56, 28 Nov 2026 (fourth): rungs 3, 4 at `i`; Ramanujan's identity; rung 5 at `ρ` reduced
+
+- `ramanujan_sigma` (`6θS = S − 12S² + 5S₃`): Mathlib's `D E₂ = (E₂² − E₄)/12` → q-series of both sides
+  (termwise derivative, Cauchy product) → the difference is the zero form → coefficients vanish → cast to `ℤ`.
+- `rung4_three`: fibre → plane of the curve (`gauss_sort`) → cubic weight `= θ(fg) − 4f·θg` → Euler → `G₁·𝓔(q⁴)`.
+- `rung4_four_bracket`: fibre ↔ plane of `Ψ²` by `(k, l) ↦ (2k + 2l − 1, k − l)` → weight `a⁴ − 6a²b² + b⁴` in
+  `θ`-derivatives of `Ψ`.
+- `rung4_four_eq`: `Ψ·P = P(x²)²` → `θΨ = Ψ(S − 4S(x²))` → `θ²Ψ` by `ramanujan_sigma` at `x`, `x²` →
+  `9·bracket = Ψ²(2𝓔² + 8E₄(x²) − E₄)`.
+- `coeff_quinticSeries`: `hecke_planes` → quintic weight on the two planes (`sixteen_mul_tr_five`) → `thetaD_ser`.
+- `pent_cube_dissect`: Jacobi's `P³ = Σ(−1)^k(2k+1)x^{tri k}` sorted by `k mod 3`; classes 0, 2 give
+  `P(x³)a(x³)` (`pent_mul_thetaHex`), class 1 gives `−3x·P(x⁹)³`.
