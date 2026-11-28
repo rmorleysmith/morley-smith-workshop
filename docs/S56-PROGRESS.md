@@ -624,6 +624,37 @@ ladder, and aim at a uniform theorem per rung, the same statement at both tori a
   (`hecke`, `realPeriod`, `centralValue`, `sha`). The same Euler factors for `y² = x³ − x` (`E32Q`, every prime)
   and for `11a2` at `p ≠ 11` (the split multiplicative factor at 11 not attempted).
 
+**B, one theorem per rung for both tori** (`S56/LadderMul.lean`, `RungMultiplicativeRho.lean`, `LadderGauss.lean`,
+`Hecke27.lean`, `s56_multiplicative_rho.py`).
+- The abstract core: `LadderRing R`, a commutative domain with a conjugation, an integer norm
+  (`a·ā = nrm a`), Bézout, a conductor element `c` with "primary" meaning `a ≡ 1 (mod c)`, the only primary unit
+  being 1, and a primary associate for every element of norm prime to the conductor. With
+  `cS j N = Σ αʲ` over the primary elements of norm `N`:
+  `cS_mul` (multiplicative on coprime norms), `cS_split_rec`
+  (`c_j(p^{e+2}) = c_j(p)c_j(p^{e+1}) − pʲc_j(pᵉ)` at `p = ππ̄`), `cS_inert_even`, `cS_inert_odd`,
+  `cS_of_not_coprime` (0 at the conductor). This is the Euler factor of every rung, proved once.
+- At `ρ`: `ladderRho : LadderRing (QuadraticAlgebra ℤ (-1) (-1))` (`c = 3`), with division with remainder for
+  `ℤ[ω]` proved directly (`exists_div`). The fibre point `(A, B)` is `(A + 3B)/2 + 3B·ω`. **`rung_mul_coprime`:
+  `2·rung j (MN) = rung j M · rung j N`**; `rung_split_pow` (`p ≡ 1 mod 3`), `rung_inert_even`
+  (`rung j p^{2e} = 2(−p)^{ej}`, `p ≡ 2 mod 3`), `rung_inert_odd`, `rung_three_pow`.
+- At `i`: `ladderGauss : LadderRing ℤ[i]` (`c = 2 + 2i`), `cG_eq_cS`, and the statements of
+  `RungMultiplicative`/`RungEuler` again through the abstract theorem.
+- `hecke27 : Hecke27`: `η(3z)²η(9z)²` is multiplicative with the recurrence at `p ≠ 3`, from `j = 1`.
+- Library listing for `ℤ[ω]`, 28 Nov 2026 (grep; octo not run): Mathlib `IsCyclotomicExtension.Rat.three_pid`
+  (the ring of integers of `ℚ(ζ₃)` is a PID); TauCeti `NumberField/Cyclotomic/Three/Basic.lean`, `Primary.lean`
+  (norm, units, primary associates for that ring of integers); Mathlib `Algebra/QuadraticAlgebra` (the concrete
+  ring, no Euclidean or domain instance for `ℤ` coefficients found). The concrete ring was used because the fibre
+  is given in coordinates.
+- Not written: the Euler product at `ρ` as a `HasProd` (a port of `RungEulerProduct.lean`).
+
+**Assembled** (`S56/BSD27Two.lean`).
+- **`modularity_27a3 (n) : E27Q.LFunction n = [qⁿ]η(3z)²η(9z)²`** for every `n`, with no input: S54's traces at
+  the primes, A's Euler factors, B's Hecke relations.
+- **`birchSwinnertonDyer_27a3_of_two`**: TauCeti's BSD statement for `y² + y = x³` from two inputs:
+  `centralValue : L(f, 1) = Ω/9` and `sha : #Ш = 1`. Rank 0, torsion 3, Tamagawa product 1, the Euler factors, the
+  Hecke relations and `Ω = √3·Γ(1/3)³/(2π)` are proved. The central value is `[script]` (30 digits); `Ш` rests on
+  Rubin's theorem (not read). Witness lemmas for the two inputs are still to be written.
+
 ## Ledger additions
 
 - `rung_frobenius` ⟹ the Dirichlet series of the `k`-th rung has Euler factor `(1 − πᵏp^{−s})^{−1}(1 − π̄ᵏp^{−s})^{−1}`
@@ -653,3 +684,8 @@ ladder, and aim at a uniform theorem per rung, the same statement at both tori a
   norms for every power, and for `j = 2, 4` equal `2·L` of a cusp form (`[Lean]`); the Euler factors are `[script]`.
 - `kunnethTr_four_*_hodge` ⟹ the multiplicity of `p^q` in the trace on `H^{2q}(E_i⁴)` is the S52 Hodge rank
   (`[Lean]` for the polynomial; `[hand]` for Künneth).
+- `LadderRing.cS_mul`, `cS_split_rec`, `cS_inert_*` ⟹ every rung at both tori has the Euler factor of `L(ψʲ, s)`
+  (`[Lean]`, one proof, instances `ladderRho`, `ladderGauss`).
+- `modularity_27a3` ⟹ the library's `L`-function of `y² + y = x³` is the Dirichlet series of `η(3z)²η(9z)²`
+  (`[Lean]`, every coefficient).
+- `birchSwinnertonDyer_27a3_of_two` ⟹ BSD for 27a3 given `L(f,1) = Ω/9` and `#Ш = 1` (`[Lean]` given the two).
