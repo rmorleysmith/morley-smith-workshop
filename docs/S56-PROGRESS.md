@@ -105,13 +105,13 @@ Palomar's render stage was failing for every `tau-track` entry as of 18 Nov 2026
 
 | stage | what | status |
 |---|---|---|
-| 0 | calibration script: `F_k` for `k ≤ 6` at both tori, product formulas, `Hᵏ(Eᵏ)` traces | open |
-| 1(a) | `α³` at `ρ` | open |
-| 1(b) | every `k` at `ρ`: `c_k(p) = πᵏ + π̄ᵏ`, recurrence | open |
-| 1(c) | product formulas for the rungs at `ρ` | open |
+| 0 | calibration script: `F_k` for `k ≤ 6` at both tori, product formulas, `Hᵏ(Eᵏ)` traces | done at `ρ` `[script]` (`s56_ladder.py`); at `i` open |
+| 1(a) | `α³` at `ρ` | done `[Lean]` as the case `k = 3` of 1(b); `F₃ = η(3z)⁸` is `[script]` |
+| 1(b) | every `k` at `ρ`: `c_k(p) = πᵏ + π̄ᵏ`, recurrence | done `[Lean]` (`S56/Ladder27.lean`: `rung_prime`, `rung_frobenius`, `pow_eq_rungs`) |
+| 1(c) | product formulas for the rungs at `ρ` | found for `k ≤ 6` `[script]`; `k = 2` `[Lean]`; proofs for `k ≥ 3` open |
 | 2 | the ladder at `i` in the lattice-series language | open |
 | 3 | the Hodge reading on `Eⁿ` against the S51/S52 counts | open |
-| 4(a) | lattice counts `6Σχ₋₃(d)`, `4Σχ₋₄(d)` | open |
+| 4(a) | lattice counts `6Σχ₋₃(d)`, `4Σχ₋₄(d)` | done `[Lean]` (`card_hex`, `card_hex_kronecker`, `card_two_squares`, `card_two_squares_chi`; `docs/S54-PROGRESS.md`) |
 | 4(b) | `Σ r(N)N^{−s} = 6ζ(s)L(s, χ₋₃)` | open |
 | 4(c) | Euler factors of `L(H²(E × E))`: three zetas, one Dirichlet `L`, and `L(ψ²)`, at `ρ` and `i` | open |
 | 4(d) | `L(ψᵏ, s)` as the Dirichlet series of the moments; Euler product | open |
@@ -134,4 +134,54 @@ Empty.
 
 ## Entries
 
-None yet.
+### 28 Nov 2026 (main session; the owner: "Continue building the ladder please")
+
+**Stage 4(a), done 27 Nov** in the main session on the owner's requests ("Prove the hexagonal count by our
+bijections"; "link in the kroneckerSym and then the count at i"). Account: `docs/S54-PROGRESS.md`, sections "The
+hexagonal count by the pentagonal numbers" and "The count at `i`". Lean in `tau-track/TauTrack/S54/`: `HexCount.lean`,
+`LambertHex.lean`, `HexCountKronecker.lean`, `LambertGauss.lean`, `GaussCount.lean`.
+
+**Stages 0 (at `ρ`), 1(a), 1(b).** `[Lean]` `tau-track/TauTrack/S56/Ladder27.lean`, standard axioms, no named input.
+`[script]` `scripts/numerics/s56_ladder.py`.
+
+- **The rung.** A lattice point `α = (A + B√−27)/2 ∈ 1 + 3ℤ[ω]` has trace `A` and norm `N`. `tr k A N` is
+  `αᵏ + ᾱᵏ` as an integer polynomial in `A` and `N`: `t₀ = 2`, `t₁ = A`, `t_{k+2} = A·t_{k+1} − N·t_k`
+  (`tr_eq_pow`). `rung k N = Σ t_k(A, N)` over the points of norm `N`, which is `2·[q^N]F_k` for
+  `F_k = Σ_α αᵏ q^{N(α)}`.
+- **`rung_one`, `rung_two`**: `F₁` is the curve `η(3z)²η(9z)²` and `F₂` is the surface form
+  `η(3z)²η(9z)²·Θ_hex(3z)` (S54).
+- **`rung_prime`**: at a prime `p` with `4p = a² + 27d²`, `a ≡ 2 (mod 3)`: `rung k p = 2·t_k(a, p)`, for every `k`.
+  `rung_of_mod_three`: every rung vanishes off `N ≡ 1 (mod 3)`.
+- **`rung_frobenius`**: for a prime `p ≡ 1 (mod 3)` there is `π ∈ ℂ` with `π + π̄ = a_p(E_ρ)`, `π·π̄ = p`, and
+  `[q^p]F_k = πᵏ + π̄ᵏ` for every `k`. The lattice point is the Frobenius eigenvalue; the `k`-th rung reads its
+  `k`-th power.
+- **`pow_eq_rungs`** (the Hodge reading in integers): for any trace `a` and norm `p`,
+  `aᵏ = Σ_{2j < k} C(k, j)·pʲ·t_{k−2j}(a, p) + [k even]·C(k, k/2)·p^{k/2}`.
+  The left side is the trace of Frobenius on `H¹(E)^{⊗k}` (Künneth, `[hand]`). On the right, the last term is
+  `C(k, k/2)` classes with eigenvalue `p^{k/2}` (the classes of Hodge type `(k/2, k/2)` in the tensor power), and
+  the rest is the rungs `k − 2j`, each `C(k, j)` times, Tate-twisted by `pʲ`. At `k = 2`: `a² = t₂ + 2p`, the
+  S54 statement. This is the owner's spiral: the strands `αʲᾱ^{k−j}` meet on the real axis exactly at `2j = k`.
+
+**Stage 1(c), found by script, not proved** (`s56_ladder.py`, check (4), to `q⁴⁰⁰`). With `x = q³`,
+`a = Θ_hex(x)`, `b = P(x)³/P(x³)` (the Borweins' cubic theta functions `a`, `b`), `F₁ = q·P(x)²P(x³)²`:
+
+| `k` | `F_k` |
+|---|---|
+| 2 | `F₁·a` `[Lean]` |
+| 3 | `F₁·b² = q·P(x)⁸ = η(3z)⁸` |
+| 4 | `F₁·a³` |
+| 5 | `F₁·a·(2b³ − a³)` |
+| 6 | `F₁·b²·(3a³ − 2b³)` |
+
+Every rung up to 6 is the curve times a polynomial in `a` and `b`. `F₃ = η(3z)⁸` is the theta series of the
+hexagonal lattice with a cubic weight (Macdonald's identity for `A₂` is the classical name for `η⁸` as such a sum;
+not checked against a source). No proof here: the product `P⁸` is not a product of two plane series with linear
+weights, so the method of S54 does not apply as it stands.
+
+## Ledger additions
+
+- `rung_frobenius` ⟹ the Dirichlet series of the `k`-th rung has Euler factor `(1 − πᵏp^{−s})^{−1}(1 − π̄ᵏp^{−s})^{−1}`
+  at split `p`, once multiplicativity of the rung is known (`[hand]`; multiplicativity is not in Lean).
+- `pow_eq_rungs` ⟹ the number of Frobenius-fixed directions (after twist) in `H¹(E)^{⊗k}` is `C(k, k/2)` whenever
+  no `t_m(a, p)`, `m > 0`, is `2p^{m/2}`, i.e. `π/π̄` is not a root of unity. To compare with the S51/S52 counts of
+  Hodge classes on `Eⁿ` (stage 3): not done.
