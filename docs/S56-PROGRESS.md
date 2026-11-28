@@ -376,6 +376,91 @@ or the division argument on modular forms (TauCeti `orderAtInfty_etaQuotient_sla
 `ModularForm.eq_const_of_weight_zero`), as in `S52/EtaPairEigen.lean`, then the transfer to coefficients as done
 for `E₂`.
 
+### 28 Nov 2026 (main session, fifth): the cubic system at `ρ`, the eta form of rung 4 at `i`, sums of squares
+
+Direction (paraphrase): complete the cubic system and the eight squares; look for general results that can be
+carried into the Siegel and Hodge work. Three proofs were written in parallel on separate files and checked
+(forbidden terms, build, `#print axioms`, script) before each commit.
+
+**Three methods that recur** (each is stated generally in the Lean):
+1. *One lattice, two coordinate systems.* A harmonic weight summed over the lattice points can be sorted onto two
+   planes that differ by a rotation (45° at `i`: `x` odd, `y` even against `a`, `b` odd). Each plane gives a bracket
+   of one-variable theta series. Equating them gives a differential identity between theta series with no
+   Eisenstein series in the proof. (`Ladder32Eta.lean`.)
+2. *The norm over the roots of unity.* If `p³ = U − V` with `U` a series in `x³` and `V = x·(series in x³)`, then
+   `(p(x)p(ωx)p(ω²x))³ = U³ − V³` (`cube_norm`), and `P(x)P(ωx)P(ω²x)P(x⁹) = P(x³)⁴` (`pent_norm`, any commutative
+   ring with `w² + w + 1 = 0`). (`CubicSystemNorm.lean`.)
+3. *A series fixed by `G(x) = p²·G(xᵖ)` is zero.* Ramanujan's identity gives only differences
+   `E₄(x) − p²E₄(xᵖ)`; the dissection relations turn the candidate identity into this functional equation, which
+   pins `E₄` itself. (`eq_zero_of_eq_nine_expand`; the same at `p = 2` in `EightSquares.lean`.)
+
+**The cubic system at `ρ`** (`CubicSystem.lean`; `a = Θ_hex`, `b = P³/P₃`, `c³ = 27x·P₃⁹/P³`; the cubic theta
+functions and these identities are the Borweins', Garvan's and Ramanujan's; the route is ours):
+- `cubic_identity`: `a³ = b³ + c³`, from `pent_cube_dissect` (`b(x) = a(x³) − c(x³)`) by method 2.
+- `hex_dissect`: `a(x) = a(x³) + 2c(x³)`, from the cubic identity at `x` and `x³` and uniqueness of cube roots.
+  `two_b`: `2b = 3a(x³) − a(x)`. This is also rung 0: `Σ_{α ≡ 1 (3)} q^{N(α)} = η(9z)³/η(3z)`.
+- `thetaD_thetaHex`: `12·θa = a·E₂ + 3a³ − 4b³`.
+- `eisFour_sub`: `E₄(x) − 9E₄(x³) = 8a(a³ − 2b³)` (Ramanujan's identity at `x`, `x³`).
+- `eisFour_cubic`: **`E₄ = a(9a³ − 8b³)`** (method 3); `eisFour_eq`: `E₄ = 9a⁴ − a·(3a(x³) − a)³`, in `Θ_hex` alone.
+- `eis_rung_five`: `(9E₄(x³) − E₄(x))/8 = a(2b³ − a³)`, the Eisenstein factor of rung 5 equals its `a`, `b` form.
+- `logDeriv_c_div_b`: `θ log(c³/b³) = a²`.
+
+**Rung 4 at `i` as an eta quotient** (`Ladder32Eta.lean`), by method 1, without Ramanujan's identity:
+- `gauss_plane`: the plane `2k(2k−1) + t² = n` maps onto the fibre of `4n + 1`, once each.
+- `rung4_zero`, `rung4_two_plane`, `rung4_four_plane`: rungs 0, 2, 4 as brackets of `ψ(x²)` and `φ(x)`.
+- **`rung4_four_eta`: `Σα⁴q^{N(α)} = η(4z)²η(8z)²·φ(−q⁴)⁶ = η(4z)¹⁴/η(8z)⁴`** at every `N`.
+- **`rung4_mul`: `F₄·F₀ = F₂²`.**
+- `thetaD_sigma_level_four`: `θ(S − 4S(x²)) = (S − 5S(x²) + 4S(x⁴))(1 + 8S(x²) − 32S(x⁴))`, from the lattice and
+  Euler's formula only.
+- `rung4_three_eta`: `F₃ = F₁·(2φ(q⁴)⁴ − φ(−q⁴)⁴)`; `eisTwo_eq`: `𝓔 = 2φ⁴ − φ(−x)⁴`.
+
+**Sums of squares** (Jacobi's theorems, as formal identities):
+- `thetaS_pow_four`: `φ(−x)⁴ = 1 − 8S + 48S(x²) − 64S(x⁴)`; `phi_pow_four`: `φ(x)⁴ = 1 + 8S − 32S(x⁴)`.
+- `thetaS_pow_eight`: `9φ(−x)⁸ = 2𝓔² + 8E₄(x²) − E₄(x)`.
+- `eisTwo_sq`: `5𝓔² = 4E₄(x²) + E₄(x)` (method 3 at `p = 2`: `G = 4·G(x²)` is `eisFour_sub_sixteen`,
+  `E₄(x) − 16E₄(x⁴) = 5(𝓔² − 4𝓔(x²)²)`, which is `phi_pow_four` differentiated two ways).
+- **`thetaS_pow_eight_classical`: `φ(−x)⁸ = 1 − 16S₃ + 256S₃(x²)`**; `coeff_thetaS_pow_eight`:
+  `[xⁿ]φ(−x)⁸ = 16Σ_{d ∣ n}(−1)^d d³`; `phi_pow_eight`: `φ⁸ = 1 + 16S₃ − 32S₃(x²) + 256S₃(x⁴)` (`EightSquares.lean`).
+Library check, 28 Nov 2026: octo on Mathlib (two queries on the four- and eight-square counts) returned
+`Nat.sum_four_squares` (Lagrange, existence) and `sum_eight_sq_mul_sum_eight_sq` (Degen) as nearest; grep of
+TauCeti and `TauTrack` for `four_squares`, `sum_four_sq`, `eight_squares`, `jacobi … four/eight` found no count.
+
+**Rungs 5 and 6 at `ρ` after this.** The Eisenstein form and the `a`, `b` form of rung 5 are now equal in Lean
+(`eis_rung_five`). What is still missing for `rung 5 = 2[q^N] F₁·a(2b³ − a³)`: the weighted versions of
+`fibre_three` and the Leibniz step (sorting, listed in the fourth entry). Rung 6 needs `θ³`, hence
+`D E₄ = (E₂E₄ − E₆)/3` in the formal ring (the transfer from Mathlib done for `E₂` applies).
+
+**Bridges noted by a second reader** (notes passed on by the author, 28 Nov 2026; each checked against the
+repository here, none started):
+1. *BSD for 27a3 with modularity discharged* (plan stage 6). In Lean already: rank 0 and the Mordell–Weil group
+   (`S52/Rank27.lean`), modularity (`modularity_curve27`, `S54/Eta27Form.lean`), Kronecker's limit formula at `ρ`
+   (`S54/KroneckerRho.lean`). Still to prove before only `Ш` remains: `L(E, 1)/Ω` exactly as a lattice
+   (Eisenstein–Kronecker) value, the Tamagawa number at 3, the period. The CM route replaces the Manin-lattice input
+   of `11a1` by that lattice value; it is an input until proved.
+2. *The ladder against the Hodge counts* (plan stage 3). `pow_eq_rungs` expands `a_pᵏ`, the trace on the tensor
+   power; `H^{2p}(Eⁿ)` is the exterior power `Λ^{2p}(H¹(E)^{⊕n})`. At a split prime the eigenvalue `p^p` has
+   multiplicity `C(n, p)²` there: 16 and 36 for `n = 4`, the values of `finrank_rationalHodge_Ei_four_one`,
+   `_two` (`S52/HodgeType.lean`). At an inert prime Frobenius acts on the 16 classes of `p = 1` by `+p` on 10
+   (defined over `ℚ`) and `−p` on 6 (defined over `ℚ(i)` only); on all of `Λ²` the eigenvalue `+p` has multiplicity
+   16 and `−p` 12, the extra `+p` being classes of the supersingular reduction that do not lift (`[hand]`; the
+   `p = 2` split 20/16 is to be checked by script). A prime-by-prime statement of this kind would join S51, S52,
+   S54 and S56.
+3. *Back to the Siegel–eta sheet* (`docs/S54-PROGRESS.md`, "Missing"). Item 2 there, the unsigned theta
+   `Σq^{m²} = η(2τ)⁵/(η(τ)²η(4τ)²)`, is `phi_mul_pent` as a series; item 3, Jacobi's `P³`, is in use as a series
+   (`pentagonalSeries_pow_three`); item 4, a route for `E₈` not through `Δ`: `eisFour_cubic` gives
+   `E₄ = a(a³ + 8c³)` as a series, the theta series of `E₈` over its sublattice `A₂⁴`. All three are series
+   statements; the statements on the half-plane are not done. `F₃ = η(3z)⁸` is Macdonald's identity for `A₂`.
+4. *The rungs as cusp forms.* TauCeti's `etaQuotientCuspForm` (`DedekindEta/Nebentypus.lean`) and our
+   `thetaA2Three` (`S54/Hodge27Form.lean`) exist; `η(3z)⁸`, `F₁a³`, `η(4z)⁶`, `η(4z)¹⁴/η(8z)⁴` are series only.
+   Mathlib's `ModularForms/LFunction.lean` gives the Dirichlet series and its continuation for a form; the Euler
+   product needs multiplicativity of the rung on coprime norms (from the lattice), and the functional equation
+   `s ↔ k + 1 − s` needs the action of the Fricke involution. Which levels Mathlib's file covers is to be checked
+   before any estimate of length. This is plan stage 4(c)–(e).
+5. *Supersingular `j = 0` and `j = 1728`.* S55 has the zeros of `E_{p−1}` reducing to supersingular `j`
+   (`S55/EisensteinSupersingular.lean`, `p = 13, 17, 19, 23`); S54 has `a_p(E_ρ) = 0` for `p ≡ 2 (mod 3)` and
+   `a_p(E_i) = 0` for `p ≡ 3 (mod 4)`. A statement joining them (the CM point is a zero of `E₄`, resp. `E₆`, and
+   the curve has `a_p = 0` at the inert primes) is not written.
+
 ## Ledger additions
 
 - `rung_frobenius` ⟹ the Dirichlet series of the `k`-th rung has Euler factor `(1 − πᵏp^{−s})^{−1}(1 − π̄ᵏp^{−s})^{−1}`
@@ -394,3 +479,8 @@ for `E₂`.
 - `ramanujan_sigma` ⟹ `12·Σ_{j=1}^{n−1}σ(j)σ(n−j) = 5σ₃(n) − (6n − 1)σ(n)` in `ℤ⟦X⟧` (`[Lean]`, from Mathlib's
   analytic theorem).
 - `pent_cube_dissect` ⟹ `b(x) = a(x³) − c(x³)` (`[Lean]`).
+- `rung4_four_eta` ⟹ the fourth rung at `i` is the CM form `η(4z)¹⁴/η(8z)⁴` (`[Lean]`, series);
+  `rung4_mul` ⟹ `F₄F₀ = F₂²` (`[Lean]`).
+- `eisFour_cubic` ⟹ `Θ_{E₈} = E₄ = a⁴ + 8ac³` as a series in `Θ_hex` and eta quotients (`[Lean]` for the series
+  `1 + 240Σσ₃(n)xⁿ`; its identification with the theta series of `E₈` in the corpus is `[hand]` here).
+- `thetaS_pow_four`, `phi_pow_four` ⟹ Jacobi's four-square count (`[Lean]`, as series identities).
