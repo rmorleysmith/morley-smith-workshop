@@ -474,6 +474,22 @@ the Hasse invariant (Deuring's theorem and the reduction of `E_{p−1}` are cite
 `y² = x³ − x`); the converse for `p ≡ 1` beyond `p = 13`. Search record, 28 Nov 2026: octo on Mathlib (one query on
 vanishing at `ρ`) returned `ModularForm.levelOne_odd_weight_eq_zero`, `sturm_bound_levelOne` as nearest.
 
+**Bridge 4, the rungs as cusp forms and their L-functions** (`S56/RungForms.lean`; plan stage 4(c)–(e)).
+- Cusp forms with q-expansion twice-equal to the rungs (`two_mul_qExpansion_*_coeff`): `eta9Form` = `η(3z)⁸`
+  (weight 4, `Γ₁(9)`, rung 3 at `ρ`); `eta27CubeForm` = `η(3z)²η(9z)²Θ_{A₂}(3z)³` (weight 5, `Γ₁(27)`, rung 4 at
+  `ρ`); `eta16Form` = `η(4z)⁶` (weight 3, `Γ₁(16)`, rung 2 at `i`); `eta32FourForm` = `η(4z)¹⁴/η(8z)⁴` (weight 5,
+  `Γ₁(32)`, rung 4 at `i`); rungs 1, 2 at `ρ` and 1 at `i` restated against the S54 forms.
+- `hasSum_L_rung_three` and its three siblings: `Σ rung(n)·n^{−s} = 2·L(f, s)` on `Re s > k/2 + 1`;
+  `differentiable_L_*`: `L` is entire; `functional_equation_*`: `Λ_N(k − s, f) = iᵏ·Λ_N(s, W_N f)`.
+- From the libraries: the eta-quotient constructor `etaQuotientCuspForm` (TauCeti, negative exponents allowed);
+  Mathlib's `ModularForms/LFunction.lean` (D. Loeffler: every arithmetic subgroup, `CuspForm.hasSum_L`,
+  `CuspForm.differentiable_L`); TauCeti's `LFunction/FunctionalEquation.lean`
+  (`frickeCompletedL_functional_equation_gamma1`).
+- Not done: the functional equation of `F_k` with itself needs `W_N F = c·F` (a computation with `η(−1/z)`, then
+  TauCeti's `frickeCompletedL_sub_eq_of_normalizedFrickeOperatorCusp_eq_smul`); the Euler product needs either the
+  form as a TauCeti `Eigenform` or multiplicativity of the rung on coprime norms from the lattice (a bijection
+  fibre(M) × fibre(N) → fibre(MN); Mathlib's `GaussianInt` is Euclidean, so nearer at `i`).
+
 ## Ledger additions
 
 - `rung_frobenius` ⟹ the Dirichlet series of the `k`-th rung has Euler factor `(1 − πᵏp^{−s})^{−1}(1 − π̄ᵏp^{−s})^{−1}`
