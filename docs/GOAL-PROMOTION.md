@@ -131,6 +131,9 @@ assets beyond what GitHub Pages allows, light and dark), readable by someone who
 - the dependency graph of the Lean folders, generated from the imports;
 - a timeline of the batches;
 - "ways forward": the open items from the roadmap and the status files, as stated there.
+  Include the five bridges recorded in `docs/S56-PROGRESS.md` (28 Nov 2026, fifth entry): BSD for 27a3, the
+  ladder against the Hodge counts prime by prime, the Siegel–eta sheet, the rungs as cusp forms and `L(ψᵏ, s)`,
+  the supersingular `j = 0`, `1728`. Each as stated there, with what is in Lean and what is not.
 Every number and status on the page is generated from `docs/INVENTORY.md` and `RESULTS.md` by a script, so that
 the page cannot drift from the repository. Also give the owner a private Artifact of the page.
 
