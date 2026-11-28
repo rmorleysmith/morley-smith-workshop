@@ -582,6 +582,12 @@ stage 6). `birchSwinnertonDyer_27a3 (h : BSDInputs27) : E27Q.BirchSwinnertonDyer
 with itself: the Fricke eigenvalue is not computed. (iii) Multiplicativity at `ρ`: `ℤ[ω]` as a Euclidean domain
 is not in hand. (iv) Rungs 5, 6 at `ρ`: sorting lemmas and `D E₄`. (v) The lake stack overflow above.
 
+### 28 Nov 2026 (main session, seventh): towards BSD for 27a3, and one theorem per rung
+
+Direction (paraphrase): discharge the inputs of BSD for 27a3 in the order A (the Euler factors of the curve's
+`L`-function), B (multiplicativity at `ρ`), C (the real period); state the results in the lattice framework of the
+ladder, and aim at a uniform theorem per rung, the same statement at both tori and for every power.
+
 ## Ledger additions
 
 - `rung_frobenius` ⟹ the Dirichlet series of the `k`-th rung has Euler factor `(1 − πᵏp^{−s})^{−1}(1 − π̄ᵏp^{−s})^{−1}`
