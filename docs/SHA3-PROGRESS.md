@@ -45,6 +45,9 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | C3b | `μ₃(ℚ₃) = 1` (`−3` not a square in `ℚ₃`); Galois-invariant elements of `KummerCoeff ℚ₃ 3` are 0 | **done** | `S56/Sha27ThreeMu.lean`: `not_exists_sq_eq_neg_three`, `eq_one_of_pow_three_eq_one`, `eq_zero_of_mem_H0_kummerCoeff_three` |
 | C3c | `E'(ℚ₃)[φ̂] = 0`: an invariant `Q` pairs with the invariant `E[φ]` into `μ₃(ℚ₃) = 1`, so `Q = 0` (`kerCoeffWeilPairing_smul`, `_nondegenerate_right`) | **done** | `S56/Sha27ThreeDualKernel.lean`: `smul_kerCoeff_phi27_map` (G_K trivial on `E[φ]`), `ker_dual_phi27_map_eq_bot`, `ker_dual_phi27_primeThree_eq_bot` |
 | C3d | `#H¹_φ̂(ℚ₃) = 1` (product formula at a finite place, Kummer ratio 3) | **done** | `S56/Sha27ThreeLocalDual.lean`: `natCard_quotient_three_adicCompletionIntegers`, `natCard_localCondition_phi27_primeThree` (`= 9`), `natCard_localCondition_dual_phi27_primeThree` (`= 1`) |
+| C4a | The 3-adic facts for any Dedekind `R` with fraction field `ℚ` and `v(3) = exp(−1)`; `placeThree : HeightOneSpectrum (𝓞 ℚ)` | **done** | `S56/Sha27ThreeAdic.lean`: `irreducible_three_of_valued`, `eq_zero_of_mem_H0_kummerCoeff_three_of_valued`, `natCard_quotient_three_of_valued`, `placeThree`, `valued_three_placeThree`, `natCard_quotient_three_placeThree` |
+| C4b | Kummer ratio 3 at `placeThree`: `c₃(E) = 1`, `c₃(E') = 3` and minimality at any `v` with `v(3) = exp(−1)` | open | |
+| C4c | At `placeThree`: `[E'(ℚ₃) : φE(ℚ₃)] = 9`, `#H¹_φ̂ = 1`, for the `Place ℚ` family of TauCeti's `Comparison.lean` | open | |
 | B1 | `E'[φ̂] ≅ μ₃`; `Sel_φ̂ ⊆ {1, 3, 9}` | open | |
 | D | `Sel_φ̂ = 0`, `Ш(E')[φ̂] = 0` | open | |
 | B2 | class of 3 in `Sel_φ̂` relaxed at 3 | open | |
@@ -56,7 +59,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-B1, D, B2, E, F, G, H, I.
+C4b, C4c, B1, D, B2, E, F, G, H, I.
 
 ## Notes from iterations
 
@@ -124,6 +127,17 @@ Selmer structures are stated over a general field, so at `K = ℚ` they carry th
 default off (`attribute [-instance] DivisionRing.toRatAlgebra`); the earlier local lemmas now take any
 `[Algebra ℚ K]`. `Isogeny.baseChange` and `φ.map (algebraMap …)` agree only up to defeq of the curve types: pass
 through `exact`/`have`, not `rw`.
+
+**Iteration 10 (28 Nov 2026).** Reading `Selmer/Isogeny/Comparison.lean` and `Selmer/NumberField.lean`: the
+orthogonality bound and `WeierstrassCurve.sha` use localisations indexed by `GlobalNumberFields.Place ℚ`, whose
+finite places are `HeightOneSpectrum (𝓞 ℚ)` (completion `v.adicCompletion ℚ` by definition, as in Ш[2]'s
+`placeTwo`). C1–C3d were done at `primeThree : HeightOneSpectrum ℤ` (where `tamagawaNumberAt` of the BSD statement
+lives), a different type of completion. The field-generic lemmas (`natCard_ker_phi27_map`,
+`ker_dual_phi27_map_eq_bot`, any `[Algebra ℚ K]`) carry over unchanged; the 3-specific ones are redone for any
+Dedekind `R` with `v(3) = exp(−1)` (C4a now; C4b, C4c next) and specialised to `placeThree`. TauCeti's
+`finiteKummerRatio_eq_of_isGlobalMinimal` and the Tamagawa machinery are generic in `R`. (Mathlib's
+`adicCompletion.padicEquiv` identifies both completions with `ℚ_[3]`, but transporting point indices along it
+would cost more than restating.)
 
 ## Questions for the owner
 
