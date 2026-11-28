@@ -41,7 +41,10 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | C1 | `c₃(27a1) = 3` (Tate, IV*) | **done** | `S56/Sha27ThreeTamagawa.lean`: `isTateTerminal_curve27a1_integer`, `tamagawaNumberAt_curve27a1_primeThree`; also `Δ_E27Q' = −3⁹` and `E27Q'.IsElliptic` in `Sha27ThreeVelu.lean` |
 | C2a | Kummer ratio of `φ` over `ℚ₃` is 3 | **done** | `S56/Sha27ThreeLocal.lean`: `isGlobalMinimal_E27Q'`, `finiteKummerRatio_phi27_primeThree` (TauCeti `finiteKummerRatio_eq_of_isGlobalMinimal`) |
 | C2b | `#E(ℚ₃)[φ] ≤ 3`, so `[E'(ℚ₃) : φE(ℚ₃)] = 3·#E(ℚ₃)[φ] ≤ 9` | **done** | `Sha27ThreeLocal.lean`: `natCard_ker_phi27_map_le` (any field of char. 0), `finite_ker_phi27_map`, `index_range_phi27_primeThree`, `index_range_phi27_primeThree_le` |
-| C3 | `E'(ℚ₃)[φ̂] = 0`; `#H¹_φ̂(ℚ₃) = 1` | open | |
+| C3a | `φ(T) = O` over every field `K ⊇ ℚ`; `#E(K)[φ] = 3` | **done** | `S56/Sha27ThreeKernel.lean`: `pointMap_eq_zero_of_mem_ker` (any field), `pointMap_phi27_map_pointT`, `natCard_ker_phi27_map` |
+| C3b | `μ₃(ℚ₃) = 1` (`−3` not a square in `ℚ₃`); Galois-invariant elements of `KummerCoeff ℚ₃ 3` are 0 | open | |
+| C3c | `E'(ℚ₃)[φ̂] = 0`: an invariant `Q` pairs with the invariant `E[φ]` into `μ₃(ℚ₃) = 1`, so `Q = 0` (`kerCoeffWeilPairing_smul`, `_nondegenerate_right`) | open | |
+| C3d | `#H¹_φ̂(ℚ₃) = 1` (product formula at a finite place, Kummer ratio 3) | open | |
 | B1 | `E'[φ̂] ≅ μ₃`; `Sel_φ̂ ⊆ {1, 3, 9}` | open | |
 | D | `Sel_φ̂ = 0`, `Ш(E')[φ̂] = 0` | open | |
 | B2 | class of 3 in `Sel_φ̂` relaxed at 3 | open | |
@@ -53,7 +56,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-C3, B1, D, B2, E, F, G, H, I.
+C3b, C3c, C3d, B1, D, B2, E, F, G, H, I.
 
 ## Notes from iterations
 
@@ -94,6 +97,13 @@ moves between them. In fact `#E(ℚ₃)[φ] = 3` (`T` is rational), but only the
 TauCeti's product formula at a finite place, `#H¹_φ·#H¹_φ̂ = #E(ℚ₃)[φ]·#E'(ℚ₃)[φ̂]·3`, so the Kummer ratio 3 gives
 `#H¹_φ̂(ℚ₃) = #E'(ℚ₃)[φ̂]` whatever `#E(ℚ₃)[φ]` is; C3 needs `E'(ℚ₃)[φ̂] = 0` (from `E'[φ̂] ≅ μ₃` and
 `μ₃(ℚ₃) = 1`). TauCeti's `natCard_H1_kerCoeff` (p-adic fields) gives `#H¹(ℚ₃, E'[φ̂]) = #ker φ̂ · #ker φ · 3`.
+
+**Iteration 6 (28 Nov 2026).** C3a. Search: TauCeti has `ker_veluIsogeny` (the translation kernel is `Φ`) and
+`mem_ker_iff_toPointHom_eq_zero`, but only over a separably closed field; no `ker_map`. The forward direction holds
+over any field by the same argument through places (`Hom.pointMap_ofIsogeny_eq_iff_restrict`,
+`translation_smul_pointEquivDegreeOnePlace`), proved here as `pointMap_eq_zero_of_mem_ker`. Then `φ(T) = O` over
+`ℚ`, transported to every `K ⊇ ℚ` by `Hom.pointMap_map`, and with C2b `#E(K)[φ] = 3`. Consequence for C3c: `G_K`
+acts trivially on `E(Kˢ)[φ]` (all three points are `K`-rational, `kerPointMapEquivInvariants`).
 
 ## Questions for the owner
 
