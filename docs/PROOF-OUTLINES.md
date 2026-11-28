@@ -5752,3 +5752,15 @@ Standard axioms only. Sources: E. T. Bell (1915); Cashwell–Everett (1959); Hec
 | eigenforms, `τ` | TauCeti's coprime and prime-power recursions, then `bell_mul_heckePoly_of_isMultiplicative` and `eulerProduct_bell` |
 
 Standard axioms only. Sources: Hecke (1937); Mordell (1917). The analytic Euler product of an eigenform's `L`-function is TauCeti's (`ModularForms/LFunction/EulerProduct.lean`); this file gives the formal one in the Dirichlet algebra.
+
+### Cauchy and Dirichlet algebras, 28 Nov 2026 (night). The fermionic inverse (`CauchyDirichlet/Bell.lean`, `EigenSeries.lean`)
+
+**Statement.** If the multiplicative `f` has Bell series `(1 − a_p X + c_p X²)⁻¹` at every prime, the Euler product `g` of the polynomials `1 − a_p X + c_p X²` satisfies `g * f = 1`. Then `g(p) = −a_p`, `g(p²) = c_p`, `g(p^{k+3}) = 0`, and `g(n) = 0` whenever `p³ ∣ n` (`exists_inverse_of_bell_mul_heckePoly`, `apply_prime_pow_of_bell_eq_heckePoly`, `apply_eq_zero_of_cube_dvd`). The instances are every normalised TauCeti eigenform (`eigenCoeff_inverse`) and `τ` (`tau_inverse`).
+
+| Step | Outline |
+|---|---|
+| existence | `g` is the Euler product of polynomials with constant term `1` (`bell_eulerProduct`); `g * f` is multiplicative with Bell series `1` at every prime, so it is `1` (`eq_of_bell_eq`) |
+| values | read the coefficients of `1 − aX + cX²` (`coeff_heckePoly`) |
+| cube-free support | write `n = p^v m` with `p ∤ m` and `v ≥ 3`; multiplicativity gives `g(n) = g(p^v) g(m) = 0` |
+
+Standard axioms only.
