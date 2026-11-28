@@ -58,7 +58,8 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | B2c | `ε_*⁻¹ κ(3)` satisfies the local condition at the real place (`3` is a cube in `ℝ`), so `#Sel_φ̂^{3} = 3` | **done** | `S56/Sha27ThreeRelaxedReal.lean`: `kerRes_classThree_eq_zero_of_cube` (any `L ⊇ ℚ` where 3 is a cube), `kerRes_classThree_mem_localKummerCondition_inr`, `classThree_mem_relaxedSelmerDual`, `kummerMap_threeUnit_pow_ne_one` (3, 9 not cubes in `ℚ`), `classThree_ne_zero`, `two_nsmul_classThree_ne_zero`, `natCard_relaxedSelmerDual` (= 3) |
 | E1 | A class of `Sel_φ,{3}` (strict at 3) restricts to an unramified class at every prime `v` | **done** | `S56/Sha27ThreeStrict.lean`: `strictSelmer`, `kerRes_placeThree_eq_zero_of_mem_strictSelmer`, `kerRes_mem_unramifiedKerCohomology_of_mem_strictSelmer` |
 | E2 | Trivial action: such a class is a continuous homomorphism `χ : G_ℚ → ℤ/3` (TauCeti `H1EquivOfSmulEqSelf`), and `χ ∘ absoluteGaloisGroupMap τ_v` kills the local inertia `separableClosureInertiaSubgroup ℚ_v` for every `v` | **done** | `S56/Sha27ThreeStrictChar.lean`: `kerCoeffBaseChange_phi27_bijective`, `smul_kerCoeff_baseChange_phi27` (trivial `G_L`-action on `E(Lˢ)[φ]`), `strictChar` (`H1EquivOfSmulEqSelf`), `strictChar_apply_inertia` |
-| E3 | Local converse: if local inertia along `τ_v` maps into `E.fixingSubgroup` for a finite Galois subextension `E ⊆ ℚˢ`, then `v ∉ ramifiedSupport ℚ E` | open | |
+| E3a | Local converse, one place: if local inertia along `τ_v` maps into `E.fixingSubgroup` for a finite subextension `E ⊆ Kˢ` (any number field `K`), then some `w | v` of `E` has `e(w | v) = 1` | **done** | `S56/Sha27ThreeInertiaLocal.lean`: `exists_algHom_adicCompletion_eq_and_fixes` (TauCeti's extension to `E_w`, with: what fixes `τ(E)` fixes `τ'(E_w)`), `exists_ramificationIdx_eq_one_of_inertia_le` |
+| E3b | For `E/K` Galois, all `w | v` share `e`, so `v ∉ ramifiedSupport K E` (Mathlib `Ideal.ramificationIdx_eq_of_isGaloisGroup`, TauCeti `mem_ramifiedSupport_iff_exists`) | open | |
 | E4 | `Sel_φ,{3} = 0`: the fixed field of `ker χ` has empty ramified support, so degree 1 by Minkowski (TauCeti `finrank_eq_one_of_finrank_eq_one_of_isUnramifiedIn`, Mathlib `NumberField.exists_not_isUnramifiedIn`), so `χ = 0` | open | |
 | F | `#Sel_φ ≤ 3` | open | |
 | G | `Ш(E)[φ] = 0` | open | |
@@ -67,7 +68,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-E3, E4, F, G, H, I.
+E3b, E4, F, G, H, I.
 
 ## Notes from iterations
 
@@ -291,6 +292,22 @@ The step I expect to be hardest: inertia fixing `τ(E)` implies it fixes `τ'(E_
 - Evaluating at `g` gives `b(f(τ_v g)) = 0`, and `b` is injective.
 
 `erw` was needed where `explicitMap1_mk` and `H1EquivOfSmulEqSelf_mk` meet the `Z1` coercion; pass `smul_kerCoeff_phi27` explicitly to `H1EquivOfSmulEqSelf_mk`. **For E3** (the local converse), state it for any number field `K`, any `E : IntermediateField K Kˢ` with `[NumberField E]` and `IsGalois K E`, and any `τ`: if `absoluteGaloisGroupMap τ` maps inertia into `E.fixingSubgroup`, then `v ∉ ramifiedSupport K E`. E4 applies it to `E = fixedField (ker χ)`, which is Galois over `ℚ` since `ker χ` is normal.
+
+**Iteration 23 (28 Nov 2026).** E3a done. It is stated for any number field `K`, finite place `v`, embedding `τ` and
+finite subextension `E ⊆ Kˢ`, and builds the inertia bridge in the direction TauCeti lacks. Steps:
+- Rerun TauCeti's proof of `exists_algHom_adicCompletion_eq` through `K_v ⊗ E ≅ ∏ E_u`. On pure tensors the map is
+  `a ⊗ x ↦ a·τ(x)`, so a `K_v`-endomorphism fixing `τ(E)` fixes every value; no density argument is needed.
+- An inertia element fixes `τ(E)` (`absoluteGaloisGroupMap_commutes`), so inertia lies in the fixing subgroup of
+  `τ'.fieldRange`.
+- With TauCeti's `finiteIntermediateField…` instances, `separableClosureInertiaSubgroup_le_fixingSubgroup_iff` makes
+  that field unramified; then `IsUnramified.of_algEquiv` transfers this to `E_w`.
+- `ramificationIndex_adicCompletion` turns it into `e(w | v) = 1`.
+
+Build note: the TauCeti modules imported (`LocalGlobal.AbsoluteGaloisGroup`,
+`AdicValuation.RamificationIndex`, `Unramified.Existence`) were not yet built in the pin; `lake build` of them took a
+few minutes. **For E3b:** Mathlib `Ideal.ramificationIdx_eq_of_isGaloisGroup` (`NumberTheory/RamificationInertia/Galois.lean:140`)
+needs an `IsGaloisGroup` instance for `Gal(E/K)` acting on `𝓞 E`; TauCeti's ramified-support files show the setup
+(`exists_not_isUnramifiedAt_int_of_isGalois` in Mathlib's `ExistsRamified.lean` builds the action).
 
 ## Questions for the owner
 
