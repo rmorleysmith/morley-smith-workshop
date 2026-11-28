@@ -50,7 +50,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | C4c | At `placeThree`: `[E'(ℚ₃) : φE(ℚ₃)] = 9`, `#H¹_φ̂ = 1`, for the `Place ℚ` family of TauCeti's `Comparison.lean` | **done** | `S56/Sha27ThreeLocalPlace.lean`: `index_range_phi27_placeThree` (9), `index_range_dual_phi27_placeThree` (1), `natCard_localKummerCondition_phi27_placeThree` (9), `natCard_localKummerCondition_dual_phi27_placeThree` (1), `natCard_H1_dual_phi27_placeThree` (9), `index_localKummerCondition_dual_phi27_placeThree` (9, the local factor of stage F) |
 | B1a | `E'[φ̂] ≅ μ₃` as Galois modules, and `H¹(K, E'[φ̂]) ≅ H¹(K, μ₃)` | **done** | `S56/Sha27ThreeMuEquiv.lean`: `weilDualAt` (`Q ↦ e_φ(P, Q)`, any isogeny, `P` fixed), `weilDualAt_bijective` (`P` generating), `h1WeilDualAt`, `exists_zmultiples_eq_top_kerCoeff_phi27_map` |
 | B1b | Naturality: `ε` commutes with restriction to `ℚ_v` along `τ` (Kummer coefficients at the level `φ.degree`), and preserves unramified classes | **done** | `S56/Sha27ThreeMuLocal.lean`: `conjCoeff` (the local map `b ∘ ε ∘ a⁻¹`), `explicitMap1_explicitCoeff1_conj`, `explicitCoeff1_mem_unramifiedH1`, `explicitMap1_explicitCoeff1_mem_unramifiedH1`, `pointCoeffBaseChange_injective`, `kerCoeffBaseChange_dual_phi27_bijective` |
-| B1c | Assembly: `ε_*` of a `Sel_φ̂` class lies in `unramifiedOutsideKummerCohomology τ {placeThree} 3`, so it is the Kummer class of `a` with `[a] ∈ ℚ({3}, 3)` | open | |
+| B1c | Assembly: `ε_*` of a `Sel_φ̂` class lies in `unramifiedOutsideKummerCohomology τ {placeThree} 3`, so it is the Kummer class of `a` with `[a] ∈ ℚ({3}, 3)` | done | `Sha27ThreeSelmerKummer.lean`: `exists_kummer_of_mem_selmerGroup_dual`, `h1MuThree` |
 | B1d | `ℚ({3}, 3) = {[1], [3], [9]}` | open | |
 | D | `Sel_φ̂ = 0`, `Ш(E')[φ̂] = 0` | open | |
 | B2 | class of 3 in `Sel_φ̂` relaxed at 3 | open | |
@@ -62,7 +62,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-B1c, B1d, D, B2, E, F, G, H, I.
+B1d, D, B2, E, F, G, H, I.
 
 ## Notes from iterations
 
@@ -186,6 +186,17 @@ any coefficient map. **For B1c:** the global `ε` is over `K = ℚ`, i.e. for `p
 `phi27.map (algebraMap ℚ ℚ)` (a different term); `smul_kerCoeff_phi27_map` and the generator lemma are stated for
 the latter, so B1c restates them for `phi27` (`#E(ℚ)[φ] ≥ 3` from `pointT₀`, `pointNegT₀`, `0`, as in
 `natCard_ker_phi27_map`).
+
+**Iteration 15 (28 Nov 2026).** B1c in `Sha27ThreeSelmerKummer.lean`. Over `ℚ` itself: `G_ℚ` fixes
+`E(ℚˢ)[φ]` (`#E(ℚ)[φ] ≥ 3` from `O, T, −T`, so the invariants are everything), `kerGen` generates, and
+`h1MuThree := h1WeilDualAt phi27 … kerGen …` is `ε_* : H¹(ℚ, E'[φ̂]) ≅ H¹(ℚ, μ₃)`. Good reduction of 27a1 at
+`v ∤ 3` by hand (`isIntegral_of_exists_lift` with lifts `0, 0, 1, 0, −7`; `Δ = −3⁹` a unit), and
+`v ≠ placeThree → 3 ∉ v`. A `φ̂`-Selmer class at `.inl v` lies in the local Kummer condition
+(`mem_selmerGroup_iff_forall_kerRes_mem_localKummerCondition`, read at `v.adicCompletion ℚ` by
+definition), hence in `unramifiedKerCohomology` (`localKummerCondition_le_unramifiedKerCohomology`); B1b
+carries it across `ε`, and `mem_unramifiedOutsideKummerCohomology_iff_exists` gives `a ∈ ℚˣ` with
+`[a] ∈ ℚ({3}, phi27.degree)` and `kummerMap a = ε_* c`. The level is kept as `phi27.degree` (rewrite with
+`degree_phi27` in B1d).
 
 ## Questions for the owner
 
