@@ -6,14 +6,14 @@ public import Mathlib.NumberTheory.ArithmeticFunction.Moebius
 import Mathlib.Tactic
 
 /-!
-# Linear algebra of the two rings: Toeplitz, divisor, shift and Hecke matrices
+# Linear algebra of the Cauchy and Dirichlet algebras: Toeplitz, divisor, shift and Hecke matrices
 
 Every operation in `TwoRings/Basic.lean` and `TwoRings/Hecke.lean` restricts cleanly to finite
 truncations `Fin N → R` as matrix–vector multiplication:
 
-* **Ring A (Cauchy)** becomes the algebra of lower-triangular Toeplitz matrices `cauchyMatrix N f`,
+* **The Cauchy algebra** becomes the algebra of lower-triangular Toeplitz matrices `cauchyMatrix N f`,
   giving a ring homomorphism `cauchyMatrixHom N : R⟦X⟧ →+* Matrix (Fin N) (Fin N) R`.
-* **Ring B (Dirichlet)** becomes the algebra of lower-triangular divisor matrices
+* **The Dirichlet algebra** becomes the algebra of lower-triangular divisor matrices
   `(dirichletMatrix N g) i j = if (j + 1) ∣ (i + 1) then g ((i + 1) / (j + 1)) else 0`,
   giving a ring homomorphism `dirichletMatrixHom N : ArithmeticFunction R →+* Matrix (Fin N) (Fin N) R`.
   In particular `M_B(ζ) * M_B(μ) = 1` (`dirichletMatrix_zeta_mul_moebius`).
@@ -47,7 +47,7 @@ def arithVec (N : ℕ) (f : ArithmeticFunction R) : Fin N → R := fun i => f (i
 
 end Truncation
 
-/-! ## Ring A: Cauchy Toeplitz matrices -/
+/-! ## The Cauchy algebra: Toeplitz matrices -/
 
 section CauchyMatrix
 
@@ -152,7 +152,7 @@ noncomputable def cauchyMatrixHom (N : ℕ) : R⟦X⟧ →+* Matrix (Fin N) (Fin
 
 end CauchyMatrix
 
-/-! ## Ring B: Dirichlet divisor matrices and Möbius matrix inversion -/
+/-! ## The Dirichlet algebra: divisor matrices and Möbius matrix inversion -/
 
 section DirichletMatrix
 
@@ -364,7 +364,8 @@ theorem uMatrix_mulVec_of_lt (N d : ℕ) (F : R⟦X⟧) (i : Fin N) (hi : d * i.
   · intro hmem
     exact (hmem (Finset.mem_univ _)).elim
 
-/-- **Ring B acts on `q`-series via `∑_{d=1}^N g(d) • V_d` in truncation `Fin N`.** -/
+/-- **The Dirichlet algebra acts on `q`-series via `∑_{d=1}^N g(d) • V_d`**, in truncation
+`Fin N`. -/
 theorem dirichletAct_eq_sum_vMatrix (N : ℕ) (g : ArithmeticFunction R) {F : R⟦X⟧}
     (hF : constantCoeff F = 0) :
     truncVec N (dirichletAct g F) =

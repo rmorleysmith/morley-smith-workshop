@@ -1168,42 +1168,42 @@ fundamental domain, cusp forms, convergence, finite dimension.
 - **Mathlib, CFSG, Stacks, Weil**: nothing on Siegel modular forms found (Mathlib and TauCeti by
   local text search at our pin; the AxiomMath repositories by GitHub code search).
 
-## The two rings (`tau-track/TauTrack/TwoRings/`)
+## The Cauchy and Dirichlet algebras (`tau-track/TauTrack/TwoRings/`)
 
-### S16(a), (b). Ring B acts on Ring A; Lambert series; Noetherian (`Basic.lean`, `Noetherian.lean`, 13 Nov 2026)
+### S16(a), (b). The Dirichlet algebra acts on the Cauchy algebra; Lambert series; Noetherian (`Basic.lean`, `Noetherian.lean`, 13 Nov 2026)
 
 **Setting.** A sequence `(a_n)_{n ≥ 1}` is a `q`-series `∑ a_n qⁿ` (`qSeries`) or an arithmetic
-function. Ring A: product of `q`-series (Cauchy, `coeff_qSeries_mul`). Ring B: Mathlib's
+function. The Cauchy algebra: product of `q`-series (Cauchy, `coeff_qSeries_mul`). The Dirichlet algebra: Mathlib's
 `ArithmeticFunction` with Dirichlet product. The owner's witness that the two products differ
 (`rings_disagree_on_zeta`) is in the June corpus and is not repeated here.
 
-**Statement.** `V_d F(q) = F(q^d)` is an endomorphism of Ring A (`V_mul`) with `V_d V_e = V_{de}`
+**Statement.** `V_d F(q) = F(q^d)` is an endomorphism of the Cauchy algebra (`V_mul`) with `V_d V_e = V_{de}`
 (`V_V`). Put `g • F = ∑_d g(d) V_d F` (`dirichletAct`, defined by coefficients:
 `∑_{d ∣ n} g(d) F_{n/d}`). Then `g • qSeries f = qSeries (g * f)` (`dirichletAct_qSeries`). So
-`q`-series without constant term are a module over Ring B (`dirichletAct_mul`, `dirichletAct_one`,
+`q`-series without constant term are a module over the Dirichlet algebra (`dirichletAct_mul`, `dirichletAct_one`,
 `dirichletAct_add_left`), free of rank one on `q` (`dirichletAct_X : g • q = qSeries g`).
 
 | Step | Outline |
 |---|---|
 | `V_d` is a ring map | for `d ≠ 0` it is Mathlib's `PowerSeries.expand` (compare coefficients), an algebra homomorphism |
 | the action is the Dirichlet product | `(g * f)(n) = ∑_{de = n} g(d) f(e) = ∑_{d ∣ n} g(d) f(n/d)` (`Nat.sum_divisorsAntidiagonal`) |
-| module laws | every `F` with `F(0) = 0` is a `qSeries f`; then the laws are associativity and unit of Ring B |
+| module laws | every `F` with `F(0) = 0` is a `qSeries f`; then the laws are associativity and unit of the Dirichlet algebra |
 | Lambert series | `qSeries ζ = q/(1 − q)` (`qSeries_zeta_mul_one_sub`); `n^k • q/(1 − q) = ∑ σ_k(n) qⁿ` (`dirichletAct_pow_qSeries_zeta`) is `ζ * n^k = σ_k` (Mathlib `zeta_mul_pow_eq_sigma`) |
 
-So the non-constant part of Ramanujan's Eisenstein series `E_{k+1}` is one element of Ring B
-(`n ↦ n^k`) acting on one element of Ring A (the geometric series). In words: Ring B is the
-(completed) monoid algebra of `(ℕ_{>0}, ×)`, and that monoid acts on Ring A by the ring
+So the non-constant part of Ramanujan's Eisenstein series `E_{k+1}` is one element of the Dirichlet algebra
+(`n ↦ n^k`) acting on one element of the Cauchy algebra (the geometric series). In words: the Dirichlet algebra is the
+(completed) monoid algebra of `(ℕ_{>0}, ×)`, and that monoid acts on the Cauchy algebra by the ring
 endomorphisms `q ↦ q^d`.
 
 **Noetherian.** `⨁_k M_k(SL(2, ℤ))` is Noetherian (`isNoetherianRing_levelOne`): it is
 `ℂ[E₄, E₆]` (TauCeti) and Hilbert's basis theorem is in Mathlib. `K⟦q⟧` is Noetherian
 (`isNoetherianRing_powerSeries`, a Mathlib instance). Not proved, stated from memory (Cashwell and
-Everett 1959, to be checked): Ring B over a field is a power series ring in countably many
-variables, one per prime, a unique factorisation domain that is *not* Noetherian.
+Everett 1959, to be checked): the Dirichlet algebra over a field is a power series ring in countably many
+variables, one per prime, a unique factorisation domain that is *not* Noetherian. (The Bell map of `Bell.lean`, 28 Nov 2026, is this product decomposition in Lean.)
 
 **What "module in the graded-ring sense" can mean, precisely.** Two structures, which do not
-combine: (1) over the graded ring `M_*` (Ring A side): cusp forms `S_* = Δ·M_*`, Jacobi forms of
-fixed index, quasimodular forms; (2) over Ring B / the Hecke algebra, one weight at a time:
+combine: (1) over the graded ring `M_*` (Cauchy side): cusp forms `S_* = Δ·M_*`, Jacobi forms of
+fixed index, quasimodular forms; (2) over the Dirichlet algebra / the Hecke algebra, one weight at a time:
 `T_p = U_p + p^{k−1}V_p` on `M_k`. `T_n` is not `M_*`-linear (`T_n(fg) ≠ f·T_n g`). Not yet in
 Lean: (1) as a `DirectSum.Gmodule` instance (no graded module of modular forms was found in
 Mathlib or TauCeti); the weight-`k` twist of the action that gives Hecke operators. Standard
@@ -1229,8 +1229,8 @@ form times `Δ` (`of_cuspForm_eq_smul_discriminant`), so `Δ` generates (`span_d
 
 **Statement.** `E₄² = E₈` (`E₄_mul_E₄_eq_E_eight`); `σ₇(n) = σ₃(n) + 120 ∑_{i+j=n} σ₃(i)σ₃(j)` for
 all `n` (`sigma_seven_eq`, in `ℕ`); for Lambert series, with `G = q/(1 − q)`:
-`n⁷ • G = n³ • G + 120·(n³ • G)²` (`dirichletAct_pow_seven`). The `•` is Ring B, the square is
-Ring A.
+`n⁷ • G = n³ • G + 120·(n³ • G)²` (`dirichletAct_pow_seven`). The `•` is the Dirichlet algebra, the square is
+The Cauchy algebra.
 
 | Step | Outline |
 |---|---|
@@ -1256,7 +1256,7 @@ the Eisenstein series are common eigenvectors with eigenvalue `σ_{k−1}(n)`
 | the sum over `ad = n` | the coefficient of `q^m` in `V_a U_d F` is `c_{d·m/a}` if `a ∣ m`, else 0; the `a ∣ n` with `a ∣ m` are the divisors of `gcd(m, n)`; `(n/a)(m/a) = mn/a²` |
 | to modular forms | TauCeti's `qExpansion_coeff_heckeTLevelOne` is the same coefficient formula |
 
-So the picture is: Ring B acts on `q`-series through `V` alone (weight "one", no `U`); the Hecke
+So the picture is: The Dirichlet algebra acts on `q`-series through `V` alone (weight "one", no `U`); the Hecke
 operators are the Dirichlet convolution of the family `a ↦ a^{k−1}V_a` with the family `d ↦ U_d`.
 Not proved here: the multiplication rule `T_mT_n = ∑_{d ∣ (m,n)} d^{k−1}T_{mn/d²}` for `heckeSeries`
 (TauCeti has Hecke multiplicativity for modular forms); that a normalised common eigenvector has
@@ -1327,7 +1327,7 @@ scalars and `D`. `θ` is the operator on `ℂ⟦q⟧` multiplying the `n`-th coe
 | `∑ τ(n)qⁿ = θ²S + 240·S·θ²S − 300·(θS)²`, `S = ∑ σ₃(n)qⁿ` (`discriminantSeries_eq`) | take `q`-expansions in `4E₄D²E₄ = 5(DE₄)² + 960Δ` (`hessian_E₄`), with `E₄ = 1 + 240S` (`qExpansion_E₄`), `θ(1) = 0`, and divide by 960 |
 | `τ(n) = n²σ₃(n) + 60∑_{i+j=n}(4j² − 5ij)σ₃(i)σ₃(j)` (`ramanujanTau_vanDerPol`), in `ℤ` | the coefficient of `qⁿ` |
 
-So the analytic `D` and the formal derivation of Ring A are the same operator, which is the
+So the analytic `D` and the formal derivation of the Cauchy algebra are the same operator, which is the
 corpus's "one Lie derivative, two gradings" on the `q`-series side. Not proved: the same for
 `E₆` (`−3024E₄Δ` gives a formula for the coefficients of `E₄Δ`); the symmetrised form
 `60∑(2n − 3m)(n − 3m)σ₃(m)σ₃(n − m)`.
@@ -4470,7 +4470,7 @@ comparison with TauCeti's `spinAction (hyperbolic _)` `[S48 stage 6 or not on th
    `K`-determinant back to its determinant times it; and `det(cos θ + sin θ·J) = e^{i(p−q)θ}` on every member.
 3. **Hodge on the family.** S47's `weilClasses_circle_iff`, split into its two classes.
 4. **The shape.** `SemiregularTransport` asks for a connected family, a seed (algebraic at one member) and "Hodge at
-   every member"; the first two are hypotheses of the theorem, and 3 with `p = q = n` supplies the third for both
+   every member"; the first two are hypotheses of theorem, and 3 with `p = q = n` supplies the third for both
    classes. Without the seed the input is empty: with no algebraic classes at all it holds (`semiregularTransport_empty`).
 5. **Necessity.** If both classes were algebraic at a member and algebraic classes are Hodge there, 3 gives `p = q`.
 
@@ -5709,7 +5709,7 @@ norm gives an even valuation.
 11. **BSD.** `Ш` finite, `Ш[p] = 0` for `p ≥ 5`, with `Ш[2] = Ш[3] = 0` ⟹ `#Ш = 1` (Cauchy) ⟹ BSD for 27a3.
 
 
-### TwoRings, 28 Nov 2026. Matrices, Rankin–Cohen brackets, Brandt systems (`tau-track/TauTrack/TwoRings/{Matrices,RankinCohenSeries,Brandt}.lean`)
+### Cauchy and Dirichlet algebras, 28 Nov 2026. Matrices, Rankin–Cohen brackets, Brandt systems (`tau-track/TauTrack/TwoRings/{Matrices,RankinCohenSeries,Brandt}.lean`)
 
 Account: `docs/TWO-RINGS-LINEAR-ALGEBRA.md`.
 
@@ -5723,3 +5723,19 @@ Account: `docs/TWO-RINGS-LINEAR-ALGEBRA.md`.
   * `12θa = a·E₂ + 3a³ − 4b³`;
   * `a² = 1 + 12S − 36S₃`.
 * **Brandt systems.** Detailed balance makes `W^{−1/2}BW^{1/2}` symmetric and makes `(1/w_i)` a left eigenvector. Pairing an eigenvector `v` with `(1/w_i)` gives `(λ − deg)·⟨1/w, v⟩ = 0`. An anti-invariant `v` gives a sum `T` with `T = −T`, so `T = 0` over `ℚ`. The tables at 11, 19, 23, 37 and 43 are script data: Lean checks them by `decide`, and for 23 and 43 by `linarith` on the cusp hyperplane.
+
+### Cauchy and Dirichlet algebras, 28 Nov 2026 (later). The Bell map, the sieve, Hecke eigenvalues (`tau-track/TauTrack/TwoRings/Bell.lean`, `S56/RungBell.lean`)
+
+**Statement.** Over any commutative ring `R`, the Bell series `f ↦ ∑_k f(p^k)X^k` at a prime is a ring homomorphism (`bellHom`). All primes together give `bellPi : ArithmeticFunction R →+* (Nat.Primes → R⟦X⟧)`. The multiplicative functions are, as a monoid, the product over the primes of the power series with constant term `1` (`multiplicativeEquiv`); the inverse is Mathlib's formal Euler product. `bell p f · (1 − aX + cX²) = 1` holds exactly when `f(1) = 1`, `f(p) = a` and `f(p^{e+2}) = a f(p^{e+1}) − c f(p^e)` (`bell_mul_heckePoly_eq_one_iff`). Under the Hecke relations, a common eigenvector has multiplicative eigenvalues with these local factors (`hecke_eigenvalues`). For the rungs, `rungFun j` at `i` and `rhoFun j` at `ρ` are formal Euler products of `1/(1 − a_p X + χ(p)^{j+1}pʲX²)`, with `χ = χ₄` and `χ = χ₋₃` respectively (`rungFun_eq_eulerProduct`, `rhoFun_eq_eulerProduct`).
+
+| Step | Outline |
+|---|---|
+| ring homomorphism | the divisors of `p^k` are the `p^i`, so the Dirichlet sum at `p^k` is the Cauchy sum at `k` (`bell_mul`); this holds for every `f`, not only multiplicative ones |
+| Euler factor at another prime | `ofPowerSeries q F` vanishes at `p^k` for `k ≥ 1` and `p ≠ q`, since `p^k` is not a power of `q`; so its Bell series at `p` is the constant `F(0)` (`bell_ofPowerSeries_of_ne`) |
+| Bell series of an Euler product | Mathlib's `tendsTo_eulerProduct_ofPowerSeries` (with the new instance `northcott_primes`): at `p^k` the Euler product equals a finite product over a set `s ∋ p`; take its Bell series at `p` factor by factor, so only the factor at `p` survives (`bell_eulerProduct`) |
+| inverse | the Euler product of the Bell series of a multiplicative `f` is multiplicative (Mathlib `isMultiplicative_eulerProduct`) and has the same Bell series, so it is `f` (`eq_of_bell_eq`) |
+| sieve | coefficient `n` of `F·(1 − aX + cX²)` is `F_n − aF_{n−1} + cF_{n−2}`; read it at `n = 0`, `1` and `e + 2` |
+| eigenvalues | `T(mn)v = T(m)(λ_n v) = λ_m λ_n v`; the same for the prime-power recursion; cancel `v ≠ 0` (`smul_left_injective`), then apply the sieve |
+| rungs | split primes: `rungFun_split_pow` (`χ(p) = 1`); inert primes: `rungFun_inert_even` / `_odd` give `a_p = 0` and `c = −(−p)ʲ = χ(p)^{j+1}pʲ` with `χ(p) = −1`; ramified prime: all higher values vanish, `a_p = c = 0`. At `ρ` the same over `ℚ` from `rung_split_pow`, `rung_inert_even`/`_odd`, `rung_three_pow` |
+
+Standard axioms only. Sources: E. T. Bell (1915); Cashwell–Everett (1959); Hecke (1937); the formal Euler product API is Thomas Browning's (Mathlib). The Sturm bound for every finite-index `Γ ≤ SL(2, ℤ)` was already in TauCeti (`ModularForm.sturm_bound_finiteIndex_SL2Z`, ported from Chris Birkbeck's Mathlib PR #39000). Not done: the operators `B(n)` for every `n` on a `BrandtSystem`, which `hecke_eigenvalues` needs before it applies there.

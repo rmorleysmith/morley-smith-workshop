@@ -6,26 +6,32 @@ public import Mathlib.RingTheory.PowerSeries.WellKnown
 import Mathlib.Tactic
 
 /-!
-# The two rings on coefficient sequences, and how one acts on the other
+# The Cauchy and Dirichlet algebras on coefficient sequences, and the `q`-expansion module
 
 A sequence `(a_n)_{n ≥ 1}` can be read as a `q`-series `∑ a_n qⁿ` or as an arithmetic function.
 This gives two products on the same additive group:
 
-* **Ring A** (Cauchy): the product of `q`-series, `(f ⋆ g)(n) = ∑_{i + j = n} f(i) g(j)`;
-* **Ring B** (Dirichlet): the product of arithmetic functions, `(f * g)(n) = ∑_{d e = n} f(d) g(e)`.
+* **the Cauchy algebra** `R⟦q⟧`: the product of `q`-series, `(f ⋆ g)(n) = ∑_{i + j = n} f(i) g(j)`;
+* **the Dirichlet algebra** `ArithmeticFunction R`: the product of arithmetic functions,
+  `(f * g)(n) = ∑_{d e = n} f(d) g(e)`.
 
 They are related by an action. The substitution `V_d : F(q) ↦ F(q^d)` is an endomorphism of
-Ring A, and `V_d V_e = V_{de}`. For an arithmetic function `g` put
+the Cauchy algebra, and `V_d V_e = V_{de}`. For an arithmetic function `g` put
 
   `g • F = ∑_d g(d) · V_d F`   (`dirichletAct g F`).
 
 Then `g • (q-series of f) = q-series of (g * f)`. So the `q`-series without constant term form a
-module over Ring B, free of rank one on the generator `q`.
+module over the Dirichlet algebra, free of rank one on the generator `q`.
+
+The two algebras are the completed monoid algebras of `(ℕ, +)` and `(ℕ_{>0}, ×)`. By unique
+factorisation the second is a product of copies of the first, one for each prime; the Bell series
+realise this (`TwoRings/Bell.lean`).
 
 * `qSeries f`: the `q`-series `∑ f(n) qⁿ` of an arithmetic function.
-* `coeff_qSeries_mul`: Ring A is the Cauchy product.
-* `V d`, `V_eq_expand`, `V_mul`, `V_V`: the substitution `q ↦ q^d`, an endomorphism of Ring A.
-* `dirichletAct_qSeries`: Ring B acts through the `V_d`.
+* `coeff_qSeries_mul`: the product of the Cauchy algebra is the Cauchy product.
+* `V d`, `V_eq_expand`, `V_mul`, `V_V`: the substitution `q ↦ q^d`, an endomorphism of the
+  Cauchy algebra.
+* `dirichletAct_qSeries`: the Dirichlet algebra acts through the `V_d`.
 * `dirichletAct_mul`, `dirichletAct_one`: the module laws.
 * `qSeries_zeta`, `dirichletAct_pow_qSeries_zeta`: the Lambert series. The geometric series
   `q/(1 − q)` is the `q`-series of `ζ`, and `n^k • q/(1 − q) = ∑ σ_k(n) qⁿ`, the non-constant part
@@ -71,7 +77,7 @@ theorem exists_qSeries_eq {F : R⟦X⟧} (hF : constantCoeff F = 0) :
   rw [coeff_qSeries]
   rfl
 
-/-- **Ring A.** The product of `q`-series is the Cauchy product of the coefficients. -/
+/-- **The Cauchy algebra.** The product of `q`-series is the Cauchy product of the coefficients. -/
 theorem coeff_qSeries_mul (f g : ArithmeticFunction R) (n : ℕ) :
     coeff n (qSeries f * qSeries g) = ∑ p ∈ antidiagonal n, f p.1 * g p.2 := by
   simp [coeff_mul]
@@ -91,7 +97,7 @@ theorem V_eq_expand {d : ℕ} (hd : d ≠ 0) (F : R⟦X⟧) : V d F = expand d h
   ext n
   rw [coeff_V, coeff_expand]
 
-/-- **`V_d` is an endomorphism of Ring A**: `(F G)(q^d) = F(q^d) G(q^d)`. -/
+/-- **`V_d` is an endomorphism of the Cauchy algebra**: `(F G)(q^d) = F(q^d) G(q^d)`. -/
 theorem V_mul {d : ℕ} (hd : d ≠ 0) (F G : R⟦X⟧) : V d (F * G) = V d F * V d G := by
   rw [V_eq_expand hd, V_eq_expand hd, V_eq_expand hd, map_mul]
 
@@ -102,7 +108,7 @@ theorem V_one_left (F : R⟦X⟧) : V 1 F = F := by
 theorem V_V {d e : ℕ} (hd : d ≠ 0) (he : e ≠ 0) (F : R⟦X⟧) : V d (V e F) = V (d * e) F := by
   rw [V_eq_expand he, V_eq_expand hd, V_eq_expand (Nat.mul_ne_zero hd he), expand_mul]
 
-/-! ## Ring B acts on `q`-series -/
+/-! ## The Dirichlet algebra acts on `q`-series: the `q`-expansion module -/
 
 /-- The action of an arithmetic function on a `q`-series, `g • F = ∑_d g(d) · F(q^d)`, by
 coefficients: the coefficient of `qⁿ` is `∑_{d ∣ n} g(d) F_{n/d}`. -/
@@ -120,8 +126,8 @@ theorem coeff_dirichletAct_eq_sum_V (g : ArithmeticFunction R) (F : R⟦X⟧) (n
   rw [coeff_V]
   simp [Nat.dvd_of_mem_divisors hd]
 
-/-- **Ring B acts through the substitutions.** `g • (q-series of f)` is the `q`-series of the
-Dirichlet product `g * f`. -/
+/-- **The Dirichlet algebra acts through the substitutions.** `g • (q-series of f)` is the
+`q`-series of the Dirichlet product `g * f`. -/
 theorem dirichletAct_qSeries (g f : ArithmeticFunction R) :
     dirichletAct g (qSeries f) = qSeries (g * f) := by
   ext n
@@ -169,8 +175,8 @@ theorem qSeries_zeta_mul_one_sub :
   rw [qSeries_zeta, mul_assoc, mk_one_mul_one_sub_eq_one, mul_one]
 
 /-- **The Lambert series.** `n^k • q/(1 − q) = ∑_n σ_k(n) qⁿ`: the non-constant part of an
-Eisenstein series is the arithmetic function `n ↦ n^k` of Ring B acting on the geometric series
-of Ring A. -/
+Eisenstein series is the arithmetic function `n ↦ n^k` of the Dirichlet algebra acting on the
+geometric series of the Cauchy algebra. -/
 theorem dirichletAct_pow_qSeries_zeta (k : ℕ) :
     dirichletAct ((pow k : ArithmeticFunction ℕ) : ArithmeticFunction R)
         (qSeries ((ζ : ArithmeticFunction ℕ) : ArithmeticFunction R)) =

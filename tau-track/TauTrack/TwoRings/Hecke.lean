@@ -6,7 +6,7 @@ public import TauCeti.NumberTheory.ModularForms.LevelOne.Eigenbasis
 import Mathlib.Tactic
 
 /-!
-# Hecke operators on `q`-series: the weight-`k` action of Ring B
+# Hecke operators on `q`-series: the weight-`k` action of the Dirichlet algebra
 
 Two families of operators on `q`-series: the substitutions `V_a F(q) = F(q^a)` of
 `TwoRings/Basic.lean`, and

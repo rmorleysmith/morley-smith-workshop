@@ -22,8 +22,9 @@ With `rungCoeff j n = c_j(n) = rung4 j n / 2` (the multiplicative function `rung
 Absolute convergence is a hypothesis of `rung_eulerProduct`; `rungCoeff_summable` supplies it for
 every `j` on the crude half-plane `Re s > j/2 + 3` (from `|α|ʲ = n^{j/2}` and at most `(2n + 1)²`
 points; the true half-plane is `Re s > j/2 + 1`), giving `rung_eulerProduct_of_re` from the lattice
-alone. The closed form of the local factor, `1/(1 − c_j(p)p^{−s} + p^{j−2s})`, is
-not derived here from the recurrences. S56 stage 4(d).
+alone. The closed form of the local factor, `1/(1 − c_j(p)p^{−s} + χ₄(p)^{j+1}p^{j−2s})`, is
+derived from the recurrences in `RungBell.lean` (`bell_rungFun`, `rungFun_eq_eulerProduct`).
+S56 stage 4(d).
 -/
 
 open Complex

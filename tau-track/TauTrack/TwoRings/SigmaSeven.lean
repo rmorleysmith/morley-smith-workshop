@@ -13,8 +13,8 @@ coefficients this is
 
   `σ₇(n) = σ₃(n) + 120 ∑_{i + j = n} σ₃(i) σ₃(j)`.
 
-Here `σ_k = ζ * n^k` is a product in Ring B (Dirichlet), and the sum on the right is a product in
-Ring A (Cauchy). In the language of `TwoRings/Basic.lean`, with `G = q/(1 − q)`:
+Here `σ_k = ζ * n^k` is a product in the Dirichlet algebra, and the sum on the right is a product in
+the Cauchy algebra. In the language of `TwoRings/Basic.lean`, with `G = q/(1 − q)`:
 
   `n⁷ • G = n³ • G + 120 · (n³ • G)²`.
 
@@ -100,7 +100,7 @@ theorem sigma_seven_eq (n : ℕ) :
   exact_mod_cast h
 
 /-- The same identity for Lambert series: with `G = q/(1 − q)` the `q`-series of `ζ`,
-`n⁷ • G = n³ • G + 120 · (n³ • G)²`. The action `•` is Ring B, the square is Ring A. -/
+`n⁷ • G = n³ • G + 120 · (n³ • G)²`. The action `•` is the Dirichlet product, the square the Cauchy product. -/
 theorem dirichletAct_pow_seven :
     dirichletAct ((pow 7 : ArithmeticFunction ℕ) : ArithmeticFunction ℂ)
         (qSeries ((ζ : ArithmeticFunction ℕ) : ArithmeticFunction ℂ)) =

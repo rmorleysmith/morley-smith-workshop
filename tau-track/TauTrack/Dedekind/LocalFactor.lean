@@ -4,6 +4,7 @@ public import TauCeti.NumberTheory.ArithmeticDirichletSeries.EulerProduct.Basic
 public import TauCeti.NumberTheory.ArithmeticDirichletSeries.Trivial
 public import TauCeti.NumberTheory.NumberField.PrimeIdeal
 public import Mathlib.NumberTheory.ArithmeticFunction.LFunction
+public import TauTrack.TwoRings.Bell
 import Mathlib.Tactic
 
 /-!
@@ -25,38 +26,10 @@ open TauCeti TauCeti.IdealArithmeticFunction TauCeti.NumberField
 
 namespace TauTrack
 
-/-! ## Bell series -/
+/-! ## Bell series
 
-/-- The Bell series of an arithmetic function at `p`: `∑_k f(p^k) X^k`. -/
-noncomputable def bell (p : ℕ) (f : ArithmeticFunction ℂ) : PowerSeries ℂ :=
-  PowerSeries.mk fun k => f (p ^ k)
-
-@[simp]
-theorem coeff_bell (p : ℕ) (f : ArithmeticFunction ℂ) (k : ℕ) :
-    PowerSeries.coeff k (bell p f) = f (p ^ k) := by
-  simp [bell]
-
-/-- **Dirichlet convolution becomes multiplication of Bell series.** -/
-theorem bell_mul {p : ℕ} (hp : p.Prime) (f g : ArithmeticFunction ℂ) :
-    bell p (f * g) = bell p f * bell p g := by
-  ext k
-  rw [coeff_bell, PowerSeries.coeff_mul, ArithmeticFunction.mul_apply,
-    Nat.sum_divisorsAntidiagonal (fun a b => f a * g b), Nat.sum_divisors_prime_pow hp,
-    Finset.Nat.sum_antidiagonal_eq_sum_range_succ_mk]
-  refine Finset.sum_congr rfl fun i hi => ?_
-  rw [Nat.pow_div (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)) hp.pos, coeff_bell, coeff_bell]
-
-theorem bell_ofPowerSeries {p : ℕ} (hp : 1 < p) (F : PowerSeries ℂ) :
-    bell p (ofPowerSeries p F) = F := by
-  ext k
-  rw [coeff_bell, ofPowerSeries_apply_pow hp]
-
-/-- If two arithmetic functions have the same values at the powers of `p`, their Bell series
-agree. -/
-theorem bell_congr {p : ℕ} {f g : ArithmeticFunction ℂ} (h : ∀ k, f (p ^ k) = g (p ^ k)) :
-    bell p f = bell p g := by
-  ext k
-  rw [coeff_bell, coeff_bell, h]
+`bell`, `coeff_bell`, `bell_mul`, `bell_ofPowerSeries`, `bell_congr` are in
+`TauTrack/TwoRings/Bell.lean`, over any commutative ring. -/
 
 /-! ## Two geometric series -/
 

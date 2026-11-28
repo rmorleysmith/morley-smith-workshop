@@ -1,6 +1,7 @@
-# Two rings as linear algebra: convolutions, Rankin–Cohen brackets, Brandt matrices
+# The Cauchy and Dirichlet algebras as linear algebra: convolutions, Rankin–Cohen brackets, Brandt matrices
 
 **Date:** 28 November 2026
+**Names.** "Cauchy algebra" is `R⟦q⟧` and "Dirichlet algebra" is `ArithmeticFunction R`; earlier drafts called them Ring A and Ring B. Their structure, with the Bell map, is in `docs/DIRICHLET-ALGEBRA-STRUCTURE.md`.
 **Scope.** The original corpus treated arithmetic convolutions on lattices as linear algebra. This note records that formulation, the three Lean files added to `tau-track/TauTrack/TwoRings/`, and what came out of the accompanying script for CM and non-CM levels. Each statement carries an evidence tag: `[Lean]`, `[script]`, `[source]`, `[hand]` or `[open]`.
 
 The Lean files and the script were drafted with Gemini on 28 November 2026 and reviewed the same day. The review checked the build, the axioms and the script run, and corrected the claims recorded in §5.
@@ -11,11 +12,11 @@ The Lean files and the script were drafted with Gemini on 28 November 2026 and r
 
 The sources are the May–October 2026 files (`Fugue/.work/run/dna_algebra.py`, `Python/hsln/hecke.py`, `Python/hsln/algebra.py`) and `TauTrack/TwoRings/{Basic,CuspModule,CuspModuleFree,Hecke,Noetherian,SigmaSeven}.lean`. The programme in them rests on one structural fact about coefficient sequences `(a_n)`:
 
-* **Ring A** is the ring of `q`-series under the Cauchy product. It encodes direct sums of lattices, since `Θ_{L ⊕ M} = Θ_L · Θ_M`.
-* **Ring B** is the ring of arithmetic functions under Dirichlet convolution. It encodes Euler products and the divisor-sum lattice counts: `r_2 = 4(1 ∗ χ₋₄)`, `r_hex = 6(1 ∗ χ₋₃)` and `r_{E₈} = 240·σ₃`.
-* **The two rings are different.** Ring A over a field is Noetherian (`isNoetherianRing_powerSeries`, `[Lean]`). Ring B is a UFD in infinitely many variables and is not Noetherian (Cashwell–Everett 1959, `[source]`).
-* **Ring B acts linearly on Ring A** through the operators `V_d : F(q) ↦ F(q^d)`: `dirichletAct g F = Σ_d g(d) V_d F`. Pairing the `V_a` with `U_d : Σ c_m q^m ↦ Σ c_{dm} q^m` gives the weight-`k` Hecke operators, `T_n = Σ_{ad = n} a^{k−1} V_a U_d` (`heckeSeries_eq_sum`).
-* **The audited boundary** (`Fugue/02-threads/composition-algebra.md`). Neither convolution inverts integer factorisation, and eta quotients have no zeros in `ℍ`. The leverage of the two rings is forward linear algebra in finite-dimensional spaces of modular forms and lattices.
+* **The Cauchy algebra** is the ring of `q`-series under the Cauchy product. It encodes direct sums of lattices, since `Θ_{L ⊕ M} = Θ_L · Θ_M`.
+* **The Dirichlet algebra** is the ring of arithmetic functions under Dirichlet convolution. It encodes Euler products and the divisor-sum lattice counts: `r_2 = 4(1 ∗ χ₋₄)`, `r_hex = 6(1 ∗ χ₋₃)` and `r_{E₈} = 240·σ₃`.
+* **The two algebras are different.** The Cauchy algebra over a field is Noetherian (`isNoetherianRing_powerSeries`, `[Lean]`). The Dirichlet algebra is a UFD in infinitely many variables and is not Noetherian (Cashwell–Everett 1959, `[source]`).
+* **The Dirichlet algebra acts linearly on the Cauchy algebra** through the operators `V_d : F(q) ↦ F(q^d)`: `dirichletAct g F = Σ_d g(d) V_d F`. Pairing the `V_a` with `U_d : Σ c_m q^m ↦ Σ c_{dm} q^m` gives the weight-`k` Hecke operators, `T_n = Σ_{ad = n} a^{k−1} V_a U_d` (`heckeSeries_eq_sum`).
+* **The audited boundary** (`Fugue/02-threads/composition-algebra.md`). Neither convolution inverts integer factorisation, and eta quotients have no zeros in `ℍ`. The leverage of the two algebras is forward linear algebra in finite-dimensional spaces of modular forms and lattices.
 
 ---
 
@@ -25,8 +26,8 @@ The three files build with `lake build` (Lean `v4.37.0-rc1`) with no `sorry`, `a
 
 ### A. Finite matrices: [`Matrices.lean`](../tau-track/TauTrack/TwoRings/Matrices.lean)
 
-* **Ring A.** `cauchyMatrix N f` is the `N × N` lower-triangular Toeplitz matrix of `f`, with entry `coeff (i − j) f` for `j ≤ i`. The map `cauchyMatrixHom N : R⟦X⟧ →+* Matrix (Fin N) (Fin N) R` is a ring homomorphism, and `cauchyMatrix_mulVec` says the matrix acts on truncations as multiplication by `f`.
-* **Ring B.** `dirichletMatrix N g` has entry `g((i+1)/(j+1))` when `(j+1) ∣ (i+1)`. The map `dirichletMatrixHom N` is a ring homomorphism (`dirichletMatrix_mulVec`).
+* **The Cauchy algebra.** `cauchyMatrix N f` is the `N × N` lower-triangular Toeplitz matrix of `f`, with entry `coeff (i − j) f` for `j ≤ i`. The map `cauchyMatrixHom N : R⟦X⟧ →+* Matrix (Fin N) (Fin N) R` is a ring homomorphism, and `cauchyMatrix_mulVec` says the matrix acts on truncations as multiplication by `f`.
+* **The Dirichlet algebra.** `dirichletMatrix N g` has entry `g((i+1)/(j+1))` when `(j+1) ∣ (i+1)`. The map `dirichletMatrixHom N` is a ring homomorphism (`dirichletMatrix_mulVec`).
 * **Möbius inversion is a matrix inverse.** `M_B(ζ) M_B(μ) = 1` (`dirichletMatrix_zeta_mul_moebius`), and the product the other way round is also `1`.
 * **The operators as sparse matrices.**
   * `vMatrix N d` and `uMatrix N d` are the matrices of `V_d` and `U_d`.
@@ -114,7 +115,7 @@ The script pairs the `B(p)` eigenvectors with Gross's ternary lattices `T_i = {2
 
 ## 5. Review corrections, 28 November 2026
 
-* The first draft cited `not_ringEquiv_powerSeries` for "the two rings are inequivalent". No such Lean result exists. §1 now gives the Noetherian argument, with its sources.
+* The first draft cited `not_ringEquiv_powerSeries` for "the two algebras are not isomorphic". No such Lean result exists. §1 now gives the Noetherian argument, with its sources.
 * The script sat in a scratch directory outside the repository. It is now `scripts/numerics/two_rings_linear_algebra.py`.
 * The draft said the bracket "reduces `F₃ = η(3z)⁸` to a short derivation", replacing `RungThree.lean`. It does not: §2B says what it adds.
 * The draft called the Brandt tables "certified". They are script data checked in Lean; §2C says what is proved.

@@ -1,0 +1,80 @@
+# The Dirichlet algebra as a product of power-series algebras
+
+**Date:** 28 November 2026. **Status:** targets 1–3 and 5 done in Lean or found in the libraries; target 4 done in its abstract form. This follows `docs/CAUCHY-DIRICHLET-LINEAR-ALGEBRA.md`. Tags: `[Lean]` = in our tree, `[Mathlib]`, `[TauCeti]`, `[open]` = to formalise.
+
+## 0. Names
+
+Earlier notes called these "Ring A" and "Ring B". This note uses these names instead:
+
+| name | object | as a monoid algebra | Lean |
+|---|---|---|---|
+| **Cauchy algebra** | `R⟦q⟧`, the product of `q`-series | completed algebra of `(ℕ, +)` | `PowerSeries R` |
+| **Dirichlet algebra** | arithmetic functions under Dirichlet convolution | completed algebra of `(ℕ_{>0}, ×)` | `ArithmeticFunction R` |
+| **`q`-expansion module** | `q·R⟦q⟧`, with `g • F = ∑_d g(d)·F(q^d)` | a free Dirichlet-module of rank one on `q` | `dirichletAct`, `dirichletAct_qSeries`, `dirichletAct_X` |
+| **Bell map** | `f ↦ (∑_k f(p^k) X^k)_p` | the factorisation `(ℕ_{>0}, ×) ≅ ⊕_p (ℕ, +)` | `bellPi` |
+
+The Lean folder is still called `TauTrack/TwoRings/`. Renaming it is a separate decision.
+
+## 1. The structural fact
+
+* The Cauchy algebra's truncated matrices are Toeplitz: they are unchanged by the translation `n ↦ n + 1` (`cauchyMatrixHom`, `TwoRings/Matrices.lean`) `[Lean]`.
+* The Dirichlet algebra's truncated matrices are unchanged by the dilation `n ↦ dn` (`dirichletMatrixHom`, `vMatrix`) `[Lean]`.
+* Unique factorisation, `(ℕ_{>0}, ×) ≅ ⊕_p (ℕ, +)`, makes the Dirichlet algebra a product of Cauchy algebras, one variable `X_p` for each prime. This explains three things:
+  * why the two algebras differ: one variable against infinitely many. Over a field the Cauchy algebra is Noetherian (`isNoetherianRing_powerSeries` `[Lean]`), and the Dirichlet algebra is not;
+  * why the Dirichlet algebra is a UFD (Cashwell–Everett);
+  * why Euler products exist.
+
+## 2. What is now in Lean
+
+All of the following is in `tau-track/TauTrack/TwoRings/Bell.lean` `[Lean]`, over any commutative ring `R`. The proofs use only the standard axioms.
+
+* **The Bell series at a prime is a ring homomorphism** (`bellHom`). This is the one shared map: `TauTrack/Dedekind/LocalFactor.lean` and `Dedekind/BellHom.lean` (previously over `ℂ` only) now import it and keep only their complex specialisations.
+* **The Bell map** `bellPi : ArithmeticFunction R →+* (Nat.Primes → R⟦X⟧)` is a ring homomorphism, and it is injective on multiplicative functions (`bellPi_injOn`).
+* **Multiplicative functions are families of local factors** (`multiplicativeEquiv`). The Bell series give an isomorphism of monoids
+  `{multiplicative f} ≃* ∏_p {F ∈ R⟦X⟧ : F(0) = 1}`.
+  Dirichlet convolution becomes the product of power series, prime by prime. The inverse is the formal Euler product. It is built on Mathlib's `ArithmeticFunction.ofPowerSeries` and `eulerProduct` (Thomas Browning) `[Mathlib]`, which needed only a Northcott instance for the primes (`northcott_primes`). The pieces are:
+  * `bell_eulerProduct`: the Euler product has the given Bell series;
+  * `eulerProduct_bell`: a multiplicative function is the Euler product of its Bell series.
+* **The multiplicative sieve** (`bell_mul_heckePoly_eq_one_iff`). `bell p f · (1 − aX + cX²) = 1` holds exactly when `f(1) = 1`, `f(p) = a` and `f(p^{e+2}) = a·f(p^{e+1}) − c·f(p^e)` for all `e`. Related lemmas:
+  * `bell_mul_heckePoly_of_isMultiplicative`: the multiplicative case, where `f(1) = 1` is automatic;
+  * `bell_eq_invOfUnit`: the same statement as `bell p f = (1 − aX + cX²)⁻¹`.
+* **Hecke relations give multiplicative eigenvalues** (`hecke_eigenvalues`). Take linear maps `T n` on a vector space with:
+  * `T 1 = 1`;
+  * `T(mn) = T(m)T(n)` for coprime `m` and `n`;
+  * `T(p^{e+2}) = T(p)T(p^{e+1}) − c_p T(p^e)`.
+
+  Let `v ≠ 0` be a common eigenvector with `T n v = λ_n v`. Then `n ↦ λ_n` is multiplicative, and its Bell series at `p` is `1/(1 − λ_p X + c_p X²)`.
+
+**Instances: the rungs** (`tau-track/TauTrack/S56/RungBell.lean`) `[Lean]`.
+
+* **At `i`.** Take `c_j = rungFun j`, of weight `k = j + 1` and character `χ₄^{j+1}`, where `χ₄` is Mathlib's `ZMod.χ₄`. At **every** prime `p` its local factor is
+  `1/(1 − c_j(p) X + χ₄(p)^{j+1} pʲ X²)` (`bell_rungFun`).
+  The split, inert and ramified primes all fit this one formula, `1 − a_p X + χ(p)p^{k−1}X²`. So `c_j` is the formal Euler product of these factors (`rungFun_eq_eulerProduct`). This fills the gap that `S56/RungEulerProduct.lean` recorded: the closed form of the local factor had not been derived from the recursions.
+* **At `ρ`.** Take `r_j/2 = rhoFun j` over `ℚ`, with `χ₋₃(p) = (p/3)`. The same results hold (`bell_rhoFun`, `rhoFun_eq_eulerProduct`), and the ramified prime is `3`.
+
+## 3. Lean targets, status
+
+1. **`bellHom` over any commutative ring.** Done (§2).
+2. **The product map.** Done: `bellPi`, `bellPi_injOn` and `multiplicativeEquiv`. The map is a ring homomorphism on *all* arithmetic functions, not only on multiplicative ones, because the divisors of `p^k` are the `p^i`.
+3. **The multiplicative sieve as a theorem.** Done, in both directions. The rung lemmas at `i` and `ρ` are instances of it (§2).
+4. **From Brandt matrices to multiplicative eigenvalues.** Done abstractly (`hecke_eigenvalues`). To apply it, `BrandtSystem` needs the operators `B(n)` for every `n` and the Hecke relations among them. The structure has only `B(2)` and `B(3)`, so this waits on deriving the tables from quaternion orders (target 1 of the linear-algebra note) `[open]`.
+5. **A Sturm bound for `Γ₀(N)`.** Already in TauCeti; the earlier search was wrong. `TauCeti/NumberTheory/ModularForms/SturmBound.lean` has:
+   * `ModularForm.sturm_bound_finiteIndex_SL2Z`: bound `k·[SL₂(ℤ) : Γ]/12`, for every finite-index `Γ`, so including `Γ₀(N)`;
+   * `ModularForm.eq_of_sturm_bound`: forms that agree up to the bound are equal;
+   * `ModularForm.sturmLength`.
+
+   They are ported from Chris Birkbeck's Mathlib PR #39000 `[TauCeti]`. The search of 28 Nov 2026 grepped `TauCeti/NumberTheory/ModularForms/` from the wrong root, so it missed the package under `.lake/packages/TauCeti/`. Our own files already use Sturm bounds: `S52/Hecke37.lean`, `LevelEleven/Dimension.lean`, `S55/EisensteinTable.lean`, `RamanujanTau/Basic.lean` and `TwoRings/SigmaSeven.lean`. So the sieve and this bound together turn a finite check at primes into a proof that two eigenforms are equal.
+
+## 4. The numerical-testing trick
+
+To test an identity between eigenforms, or to extract an eigenform from a lattice or a quaternion order:
+
+1. **Do the expensive step only at primes.** Here that means lattice enumeration, quaternion ideal counts or `B(p)`. At CM levels, get `a_p` from a norm representation `p = N(π)` (Cornacchia), with no enumeration, and set `a_p = 0` at inert primes.
+2. **Fill in every `n ≤ X` with a linear sieve.** At prime powers use `a_{p^{e+1}} = a_p a_{p^e} − χ(p)p^{k−1}a_{p^{e−1}}`. For coprime `m` and `n` use `a_{mn} = a_m a_n`. This takes `O(X)` operations after about `X/log X` computations at primes. In Lean this step is now exactly `bell_mul_heckePoly_eq_one_iff` and `eulerProduct_bell`.
+3. **Prefer operations in the Dirichlet algebra (divisor matrices), which cost `N log N`.** Products in the Cauchy algebra (Toeplitz matrices) cost `N²`. Use an FFT for them, or avoid them.
+4. **Stop at the Sturm bound** `(k/12)·N·∏_{p|N}(1 + 1/p)` (TauCeti's `sturm_bound_finiteIndex_SL2Z`). Agreement up to it is a proof, not just evidence.
+5. **Keep it exact.** Use integer characteristic polynomials, and work in `ℚ(√d)` for irrational eigenvalues instead of float eigenvalues.
+
+Applied to `scripts/numerics/two_rings_linear_algebra.py`: Part 3 can drop the quaternary theta enumeration and rebuild every `a_n` from the Brandt eigenvector at primes `[open]`.
+
+Credits: Bell series (E. T. Bell, 1915); the Dirichlet ring (Cashwell–Everett, 1959); Hecke's Euler products (1937); the formal Euler product API (Thomas Browning, Mathlib); the Sturm bound (Sturm, 1987; Lean port by Chris Birkbeck). No novelty is claimed.

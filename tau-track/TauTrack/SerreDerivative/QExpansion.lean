@@ -17,7 +17,7 @@ import Mathlib.Tactic
   multiples and `D`.
 * `hasSum_D`: for such `f`, `D f (τ) = ∑ n aₙ qⁿ` (term-by-term differentiation).
 * `qExpansion_coeff_D`: **the `n`-th coefficient of `D f` is `n` times that of `f`**. So the
-  analytic operator `D` and the formal derivation `θ = q d/dq` of the ring of `q`-series (Ring A)
+  analytic operator `D` and the formal derivation `θ = q d/dq` of the Cauchy algebra of `q`-series
   are the same operator (`qExpansion_D`).
 * `discriminantSeries_eq`: in `ℂ⟦q⟧`, with `S = ∑ σ₃(n) qⁿ`,
   **`∑ τ(n) qⁿ = θ²S + 240 · S · θ²S − 300 · (θS)²`**. This is the `q`-expansion of the Hessian
