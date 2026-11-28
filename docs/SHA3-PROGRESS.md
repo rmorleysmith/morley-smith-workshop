@@ -48,7 +48,10 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | C4a | The 3-adic facts for any Dedekind `R` with fraction field `ℚ` and `v(3) = exp(−1)`; `placeThree : HeightOneSpectrum (𝓞 ℚ)` | **done** | `S56/Sha27ThreeAdic.lean`: `irreducible_three_of_valued`, `eq_zero_of_mem_H0_kummerCoeff_three_of_valued`, `natCard_quotient_three_of_valued`, `placeThree`, `valued_three_placeThree`, `natCard_quotient_three_placeThree` |
 | C4b | Kummer ratio 3 at `placeThree`: `c₃(E) = 1`, `c₃(E') = 3` and minimality at any `v` with `v(3) = exp(−1)` | done | `Sha27ThreeTamagawaPlace.lean`: `tamagawaNumberAt_curve27_of_irreducible`, `tamagawaNumberAt_curve27a1_of_irreducible`, `isMinimal_E27Q_placeThree`, `isMinimal_E27Q'_placeThree`, `finiteKummerRatio_phi27_placeThree` |
 | C4c | At `placeThree`: `[E'(ℚ₃) : φE(ℚ₃)] = 9`, `#H¹_φ̂ = 1`, for the `Place ℚ` family of TauCeti's `Comparison.lean` | **done** | `S56/Sha27ThreeLocalPlace.lean`: `index_range_phi27_placeThree` (9), `index_range_dual_phi27_placeThree` (1), `natCard_localKummerCondition_phi27_placeThree` (9), `natCard_localKummerCondition_dual_phi27_placeThree` (1), `natCard_H1_dual_phi27_placeThree` (9), `index_localKummerCondition_dual_phi27_placeThree` (9, the local factor of stage F) |
-| B1 | `E'[φ̂] ≅ μ₃`; `Sel_φ̂ ⊆ {1, 3, 9}` | open | |
+| B1a | `E'[φ̂] ≅ μ₃` as Galois modules, and `H¹(K, E'[φ̂]) ≅ H¹(K, μ₃)` | **done** | `S56/Sha27ThreeMuEquiv.lean`: `weilDualAt` (`Q ↦ e_φ(P, Q)`, any isogeny, `P` fixed), `weilDualAt_bijective` (`P` generating), `h1WeilDualAt`, `exists_zmultiples_eq_top_kerCoeff_phi27_map` |
+| B1b | Naturality: `ε` commutes with restriction to `ℚ_v` along `τ` (Kummer coefficients at the level `φ.degree`), and preserves unramified classes | open | |
+| B1c | Assembly: `ε_*` of a `Sel_φ̂` class lies in `unramifiedOutsideKummerCohomology τ {placeThree} 3`, so it is the Kummer class of `a` with `[a] ∈ ℚ({3}, 3)` | open | |
+| B1d | `ℚ({3}, 3) = {[1], [3], [9]}` | open | |
 | D | `Sel_φ̂ = 0`, `Ш(E')[φ̂] = 0` | open | |
 | B2 | class of 3 in `Sel_φ̂` relaxed at 3 | open | |
 | E | `Sel_φ,{3} = 0` (no everywhere-unramified cubic character of `G_ℚ`) | open | |
@@ -59,7 +62,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-B1, D, B2, E, F, G, H, I.
+B1b, B1c, B1d, D, B2, E, F, G, H, I.
 
 ## Notes from iterations
 
@@ -159,6 +162,19 @@ instance (`LocalField/RatCompletion.lean`) and `Isogeny.dual_dual`. **Stage F re
 `ψ̂ = φ̂̂ = φ` (`dual_dual`); with `Sel_φ̂ = 0` (D), the class of 3 in `Sel_φ̂^S` (B2, so the first factor ≥ 3) and
 `Sel_φ,S = 0` (E), this gives `#Sel_φ ≤ 3`. Rare `rw` lesson: `Isogeny.baseChange` is an abbreviation that `rw`
 does not unfold, so `degree_map` is applied by term (`degree_baseChange_phi27`).
+
+**Iteration 13 (28 Nov 2026).** B1 split into a–d. Search: TauCeti has no comparison of the `φ̂`-descent with
+field Kummer theory (checked `WeilPairing/{Kummer,KummerComparison,Rational,Isogeny}.lean`,
+`Isogeny/KummerComparison.lean`); it has the pieces: `kerCoeffWeilPairing` with `_smul`, `_nondegenerate_right`
+and base-change naturality `coe_kerCoeffWeilPairing_baseChange`; `explicitCoeff1`, `explicitCoeff1Equiv` and
+commuting squares `explicitMap1_explicitMap1_of_comp_eq` (`ContCohomology/ExplicitFunctoriality.lean`); on the
+Kummer side `unramifiedOutsideKummerCohomology` and `kummerMap_mem_unramifiedOutsideKummerCohomology_iff`
+(`DedekindDomain/Kummer/SelmerGroup.lean`), both built from `explicitMap1` and `unramifiedH1`; and on the Selmer
+side `kerRes_mem_unramifiedKerCohomology_of_mem_selmerGroup` (arbitrary localisation family, so the `Place ℚ`
+family works at `.inl v`). B1a done generically. **For B1b:** the local `ε` uses the image `kerCoeffBaseChange τ P`
+of the global generator, and lands in `KummerCoeff L (φ.baseChange L).degree`; that level equals `φ.degree` only
+propositionally, so a cast of Kummer coefficients (compared through values in `Lˢ`, as
+`coe_kerCoeffWeilPairing_baseChange` does) is needed.
 
 ## Questions for the owner
 
