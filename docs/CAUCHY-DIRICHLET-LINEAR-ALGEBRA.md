@@ -105,6 +105,8 @@ The script pairs the `B(p)` eigenvectors with Gross's ternary lattices `T_i = {2
 
 ---
 
+**Update, 28 Nov 2026 (later).** Part 3 now has a Bonus C. It computes `a_p` at primes only and fills in the rest by the sieve, as described in `docs/DIRICHLET-ALGEBRA-STRUCTURE.md` §4. The rational `a_p` are rechecked exactly as roots of `det(B(p) − a_p)`.
+
 ## 4. Next steps `[open]`
 
 1. **Quaternion orders in Lean.** Connect `BrandtSystem` to `TauCeti.NumberTheory.Quaternion.Order.Basic` and `TauCeti.NumberTheory.IntegralLattice.Neighbor` (`IsNeighbor.sameGenus`), so that the tables in `Brandt.lean` follow from ideal counts at `N = 11, 19, 23, 37, 43` instead of being data. The script's `B(p)` and the hypothesis on conjugate theta series would then be proved.

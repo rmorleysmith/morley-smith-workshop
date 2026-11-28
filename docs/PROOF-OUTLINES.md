@@ -5739,3 +5739,16 @@ Account: `docs/TWO-RINGS-LINEAR-ALGEBRA.md`.
 | rungs | split primes: `rungFun_split_pow` (`χ(p) = 1`); inert primes: `rungFun_inert_even` / `_odd` give `a_p = 0` and `c = −(−p)ʲ = χ(p)^{j+1}pʲ` with `χ(p) = −1`; ramified prime: all higher values vanish, `a_p = c = 0`. At `ρ` the same over `ℚ` from `rung_split_pow`, `rung_inert_even`/`_odd`, `rung_three_pow` |
 
 Standard axioms only. Sources: E. T. Bell (1915); Cashwell–Everett (1959); Hecke (1937); the formal Euler product API is Thomas Browning's (Mathlib). The Sturm bound for every finite-index `Γ ≤ SL(2, ℤ)` was already in TauCeti (`ModularForm.sturm_bound_finiteIndex_SL2Z`, ported from Chris Birkbeck's Mathlib PR #39000). Not done: the operators `B(n)` for every `n` on a `BrandtSystem`, which `hecke_eigenvalues` needs before it applies there.
+
+### Cauchy and Dirichlet algebras, 28 Nov 2026 (evening). Hecke eigen-series are Euler products (`tau-track/TauTrack/CauchyDirichlet/EigenSeries.lean`)
+
+**Statement.** Let `F ∈ ℂ⟦q⟧` with `a_1 ≠ 0`, and suppose `T_n F = λ_n F` for every `n ≥ 1`, where `T_n = heckeSeries k n` (coefficients `∑_{d∣(m,n)} d^{k−1}a_{mn/d²}`). Then `λ_n = a_n/a_1`, `λ` is multiplicative, and `bell p λ · (1 − λ_p X + p^{k−1}X²) = 1` (`heckeSeries_eigen`). Every normalised TauCeti `Eigenform N k` is the formal Euler product of `1/(1 − a_p X + χ(p)p^{k−1}X²)` (`eigenCoeff_eq_eulerProduct`). So is `τ`, with `p^{11}` (`tau_eq_eulerProduct`).
+
+| Step | Outline |
+|---|---|
+| eigenvalue = coefficient | `gcd(1, n) = 1`, so coefficient 1 of `T_n F` is `a_n`; comparing with `λ_n a_1` gives `λ_n a_1 = a_n` |
+| multiplicative | coefficient `m` of `T_n F` for coprime `m, n`: one divisor, so `λ_n a_m = a_{mn}`; substitute `a_j = λ_j a_1` and cancel `a_1` |
+| prime powers | `m = p^{e+1}`, `n = p`: divisors `{1, p}`, so `λ_p a_{p^{e+1}} = a_{p^{e+2}} + p^{k−1}a_{p^e}`; substitute and cancel; then apply the sieve |
+| eigenforms, `τ` | TauCeti's coprime and prime-power recursions, then `bell_mul_heckePoly_of_isMultiplicative` and `eulerProduct_bell` |
+
+Standard axioms only. Sources: Hecke (1937); Mordell (1917). The analytic Euler product of an eigenform's `L`-function is TauCeti's (`ModularForms/LFunction/EulerProduct.lean`); this file gives the formal one in the Dirichlet algebra.

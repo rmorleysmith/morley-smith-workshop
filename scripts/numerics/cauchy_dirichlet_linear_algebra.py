@@ -5,8 +5,8 @@ Demonstrates the original corpus's matrix/convolution formulation
 (`Python/hsln/hecke.py`, `Fugue/.work/run/dna_algebra.py`,
 `TauTrack/CauchyDirichlet/{Basic,Hecke,SigmaSeven}.lean`):
 
-  Part 1: Matrix representation of CauchyDirichlet (Ring A Cauchy Toeplitz C_A,
-          Ring B Dirichlet divisor matrix M_B, shifts V_d, downsamplers U_d,
+  Part 1: Matrix representation of CauchyDirichlet (Cauchy algebra: Toeplitz C_A,
+          Dirichlet algebra: divisor matrix M_B, shifts V_d, downsamplers U_d,
           Hecke operators T_p^(k) = U_p + p^{k-1} V_p) computing Z[i], Z[w],
           E_8, Z^4, E_4^2 = E_8, and principal Q_{11,1} theta series via pure
           linear algebra (zero multi-D lattice loops).
@@ -20,10 +20,15 @@ Demonstrates the original corpus's matrix/convolution formulation
           commutativity B(p) B(q) = B(q) B(p), simultaneous Hecke eigenvalues
           (11a1, 19a1, 23 Q(sqrt(5)), 37a1/37b1, 43a1 + Q(sqrt(2)), 67a1),
           and automatic Gross/Waldspurger weight-3/2 theta cusp at rank-1 N=43.
+          Bonus C applies the testing trick: B(p) at primes up to the Sturm bound
+          only (a_p checked as exact roots of det(B(p) - a_p)), every other a_n by
+          the multiplicative sieve, and the composites checked against
+          eta(z)^2 eta(11z)^2 (n <= 80) and the quaternary theta counts at 43.
 
 The Brandt tables of `TauTrack/CauchyDirichlet/Brandt.lean` come from Part 3 (classes may be listed in a
-different order there). Reference a_p come from point counts on the Weierstrass models. Eigenvalues
-in Part 3 are numpy floats; everything else is exact. Brackets in Part 2 use a = a(q^3),
+different order there). Reference a_p come from point counts on the Weierstrass models. Simultaneous
+eigenvalues in Part 3 are numpy floats (Bonus C rechecks the rational ones exactly);
+everything else is exact. Brackets in Part 2 use a = a(q^3),
 b = b(q^3) and are checked on truncations.
 
 Run with ~/Math/Fugue/04-verify/.venv/bin/python (numpy). Exits 0 on success.
@@ -79,7 +84,7 @@ def moebius_vec(N: int) -> np.ndarray:
 
 
 def q_mul(a: np.ndarray, b: np.ndarray) -> np.ndarray:
-    """Truncated Cauchy product (Ring A), exact integer/object."""
+    """Truncated Cauchy product (Cauchy algebra), exact integer/object."""
     N = len(a)
     out = np.zeros(N, dtype=object)
     for i in range(N):
@@ -236,14 +241,14 @@ def run_part1():
         safe = (N - 1) // d + 1
         assert np.array_equal((Ud @ Vd)[:safe, :safe], np.eye(safe, dtype=object))
 
-    # Ring B module action: (sum_d g[d] V_d) @ qSeries(f) == qSeries(M_B(g) @ f)
+    # q-expansion module action: (sum_d g[d] V_d) @ qSeries(f) == qSeries(M_B(g) @ f)
     rng_f = np.array([0] + [((n * n + 3 * n) % 11) - 5 for n in range(1, N)], dtype=object)
     rng_g = np.array([0] + [((-1) ** n) * (n % 7) for n in range(1, N)], dtype=object)
     V_action = sum((rng_g[d] * V_mat(d, N) for d in range(1, N)), np.zeros((N, N), dtype=object))
     lhs = V_action @ to_qseries(rng_f[1:], 0)
     rhs = to_qseries(dirichlet_matrix(rng_g) @ rng_f[1:], 0)
     assert np.array_equal(lhs, rhs)
-    print("  [PASS] Ring B module action: (sum g[d] V_d) @ qSeries(f) == qSeries(M_B(g) @ f)")
+    print("  [PASS] q-expansion module action: (sum g[d] V_d) @ qSeries(f) == qSeries(M_B(g) @ f)")
 
     # Delta = q * prod (1 - q^n)^24
     p1 = eta_prod(N, step=1, power=24)
@@ -1120,6 +1125,59 @@ def find_curve_disc_negN(N: int):
     return found
 
 
+
+def det_exact(M) -> Fraction:
+    """Exact determinant of a square integer matrix by fraction-valued Gaussian elimination."""
+    A = [[Fraction(int(x)) for x in row] for row in M]
+    n = len(A)
+    det = Fraction(1)
+    for c in range(n):
+        piv = next((r for r in range(c, n) if A[r][c] != 0), None)
+        if piv is None:
+            return Fraction(0)
+        if piv != c:
+            A[c], A[piv] = A[piv], A[c]
+            det = -det
+        det *= A[c][c]
+        for r in range(c + 1, n):
+            f = A[r][c] / A[c][c]
+            for j in range(c, n):
+                A[r][j] -= f * A[c][j]
+    return det
+
+
+def sieve_from_primes(ap: dict[int, int], X: int, k: int, N: int) -> list:
+    """The multiplicative sieve (Lean: bell_mul_heckePoly_eq_one_iff, eulerProduct_bell).
+
+    From a_p at the primes p <= X with p != N, build a_n for every n <= X prime to N:
+    a_{mn} = a_m a_n for coprime m, n, and a_{p^{e+1}} = a_p a_{p^e} - p^{k-1} a_{p^{e-1}}.
+    Entries divisible by N are None. O(X) operations after the prime values.
+    """
+    spf = list(range(X + 1))
+    for i in range(2, int(X ** 0.5) + 1):
+        if spf[i] == i:
+            for j in range(i * i, X + 1, i):
+                if spf[j] == j:
+                    spf[j] = i
+    a: list = [0] * (X + 1)
+    a[1] = 1
+    for n in range(2, X + 1):
+        q = spf[n]
+        m, pe = n, 1
+        while m % q == 0:
+            m //= q
+            pe *= q
+        if q == N:
+            a[n] = None
+        elif m > 1:
+            a[n] = None if (a[m] is None or a[pe] is None) else a[m] * a[pe]
+        elif pe == q:
+            a[n] = ap[q]
+        else:
+            a[n] = ap[q] * a[n // q] - q ** (k - 1) * a[n // (q * q)]
+    return a
+
+
 def run_part3():
     print("\n" + "=" * 78)
     print("PART 3: Non-CM Brandt Matrices B(p) by Exact Integer Linear Algebra")
@@ -1242,6 +1300,47 @@ def run_part3():
         ap_curve = weierstrass_ap(0, 1, 1, 0, 0, p)
         assert f43_from_theta[p - 1] == ap_curve, f"p={p}: {f43_from_theta[p-1]} != {ap_curve}"
     print(f"  [PASS] Quaternary Brandt series from v43a1 reproduces f_43a1(q) = {f43_from_theta[:13]} (matches #E(F_p) through p=13!)")
+
+    # Bonus C: the testing trick (docs/DIRICHLET-ALGEBRA-STRUCTURE.md section 4). Compute B(p)
+    # only at the primes up to the Sturm bound, check the eigenvalues exactly, and fill in every
+    # other coefficient with the multiplicative sieve. The composites are then checked against
+    # two independent full expansions: eta(z)^2 eta(11z)^2 at level 11 and the quaternary
+    # Brandt theta series at level 43 (Bonus B), which count lattice points at every m.
+    print("\n  Bonus C: Brandt a_p at primes only, the rest by the multiplicative sieve")
+    sieve_primes = [2, 3, 5, 7, 11, 13]
+    sieved = {}
+    for N, curves in known_curves.items():
+        if not curves:
+            continue
+        ps = [p for p in sieve_primes if p != N]
+        sturm = (2 * (N + 1)) // 12          # k [SL2(Z) : Gamma0(N)] / 12 with k = 2, N prime
+        assert all(p in ps for p in range(2, sturm + 1) if all(p % d for d in range(2, p))), (N, sturm)
+        _, _, _, B_full = build_brandt_matrices(N, ps)
+        for curve in curves:
+            ap_curve = {p: weierstrass_ap(*curve, p) for p in ps}
+            for p in ps:   # exact: a_p is a root of the integer characteristic polynomial of B(p)
+                Bp = B_full[p]
+                assert det_exact(Bp - ap_curve[p] * np.eye(Bp.shape[0], dtype=np.int64)) == 0, (N, p)
+            a = sieve_from_primes(ap_curve, sturm, 2, N)
+            sieved[(N, curve)] = ap_curve
+            print(f"  [PASS] N={N}: a_p of {curve} is an exact eigenvalue of B(p) for p in {ps}; "
+                  f"Sturm bound {sturm}, a_1..a_{sturm} = {a[1:sturm + 1]}")
+    # Level 11: primes <= 13 from Brandt, larger primes from point counts, all composites by sieve
+    X = 80
+    ap11 = dict(sieved[(11, known_curves[11][0])])
+    for p in range(17, X + 1):
+        if all(p % d for d in range(2, p)):
+            ap11[p] = weierstrass_ap(*known_curves[11][0], p)
+    a11 = sieve_from_primes(ap11, X, 2, 11)
+    eta11 = q_mul(eta_prod(X + 1, 1, 2), eta_prod(X + 1, 11, 2))   # q^{-1} eta(z)^2 eta(11z)^2
+    for n in range(1, X + 1):
+        if n % 11:
+            assert a11[n] == eta11[n - 1], (n, a11[n], eta11[n - 1])
+    print(f"  [PASS] N=11: sieved a_n == coefficients of eta(z)^2 eta(11z)^2 for all n <= {X} prime to 11")
+    # Level 43: the sieve against the lattice-point counts of Bonus B, composites included
+    a43 = sieve_from_primes(sieved[(43, known_curves[43][0])], 15, 2, 43)
+    assert a43[1:16] == f43_from_theta[:15], (a43[1:16], f43_from_theta[:15])
+    print(f"  [PASS] N=43: sieved a_1..a_15 == quaternary theta counts {f43_from_theta[:15]}")
 
 
 if __name__ == "__main__":

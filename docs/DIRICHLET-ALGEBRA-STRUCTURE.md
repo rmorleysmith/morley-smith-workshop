@@ -1,6 +1,6 @@
 # The Dirichlet algebra as a product of power-series algebras
 
-**Date:** 28 November 2026. **Status:** targets 1–3 and 5 done in Lean or found in the libraries; target 4 done in its abstract form. This follows `docs/CAUCHY-DIRICHLET-LINEAR-ALGEBRA.md`. Tags: `[Lean]` = in our tree, `[Mathlib]`, `[TauCeti]`, `[open]` = to formalise.
+**Date:** 28 November 2026. **Status:** targets 1–3 and 5 done in Lean or found in the libraries; target 4 done in its abstract form; Hecke eigen-series and TauCeti eigenforms as Euler products (§2.1); the script uses the testing trick (§4). This follows `docs/CAUCHY-DIRICHLET-LINEAR-ALGEBRA.md`. Tags: `[Lean]` = in our tree, `[Mathlib]`, `[TauCeti]`, `[open]` = to formalise.
 
 ## 0. Names
 
@@ -52,6 +52,24 @@ All of the following is in `tau-track/TauTrack/CauchyDirichlet/Bell.lean` `[Lean
   The split, inert and ramified primes all fit this one formula, `1 − a_p X + χ(p)p^{k−1}X²`. So `c_j` is the formal Euler product of these factors (`rungFun_eq_eulerProduct`). This fills the gap that `S56/RungEulerProduct.lean` recorded: the closed form of the local factor had not been derived from the recursions.
 * **At `ρ`.** Take `r_j/2 = rhoFun j` over `ℚ`, with `χ₋₃(p) = (p/3)`. The same results hold (`bell_rhoFun`, `rhoFun_eq_eulerProduct`), and the ramified prime is `3`.
 
+### 2.1 From the `q`-expansion module to Euler products
+
+These results are in `tau-track/TauTrack/CauchyDirichlet/EigenSeries.lean` `[Lean]`. They link the two sides: an eigenvector on the Cauchy side is an Euler product on the Dirichlet side.
+
+* **The first coefficient of `T_n F` is `a_n`** (`coeff_one_heckeSeries`). This is why eigenvalues are coefficients.
+* **Formal eigen-series** (`heckeSeries_eigen`). Let `F ∈ ℂ⟦q⟧` with `a_1 ≠ 0`, and suppose `T_n F = λ_n F` for every weight-`k` operator `heckeSeries k n`. Then:
+  * `λ_n = a_n/a_1`;
+  * `λ` is multiplicative;
+  * its Bell series at `p` is `1/(1 − λ_p X + p^{k−1}X²)`.
+
+  No modularity is used. Reading coefficient `m` of `T_n F = λ_n F` gives `λ_n a_m = ∑_{d∣(m,n)} d^{k−1} a_{mn/d²}`, and the sieve's hypotheses follow:
+  * coprime `m, n`: the sum has one term, so `a_{mn} = a_m a_n` up to the factor `a_1`;
+  * `m = p^{e+1}`, `n = p`: the sum has two terms, which give the prime-power recursion.
+
+  So the relation `T(mn) = T(m)T(n)` is *produced* by the eigenvector, not assumed.
+* **TauCeti's Hecke eigenforms** (`eigenCoeff_eq_eulerProduct`). Every normalised `HeckeRing.GL2.Eigenform N k`, at any level `N` and nebentypus `χ`, is the formal Euler product of `1/(1 − a_p X + χ(p)p^{k−1}X²)`. TauCeti supplies the two recursions (`qExpansion_coeff_mul`, `qExpansion_coeff_prime_pow_add_two`); the Euler-product packaging is `multiplicativeEquiv`.
+* **Ramanujan's `τ`** (`tau_eq_eulerProduct`): `∑ τ(n) n^{−s} = ∏_p (1 − τ(p)p^{−s} + p^{11−2s})^{−1}` (Mordell, 1917).
+
 ## 3. Lean targets, status
 
 1. **`bellHom` over any commutative ring.** Done (§2).
@@ -75,6 +93,15 @@ To test an identity between eigenforms, or to extract an eigenform from a lattic
 4. **Stop at the Sturm bound** `(k/12)·N·∏_{p|N}(1 + 1/p)` (TauCeti's `sturm_bound_finiteIndex_SL2Z`). Agreement up to it is a proof, not just evidence.
 5. **Keep it exact.** Use integer characteristic polynomials, and work in `ℚ(√d)` for irrational eigenvalues instead of float eigenvalues.
 
-Applied to `scripts/numerics/cauchy_dirichlet_linear_algebra.py`: Part 3 can drop the quaternary theta enumeration and rebuild every `a_n` from the Brandt eigenvector at primes `[open]`.
+Applied to `scripts/numerics/cauchy_dirichlet_linear_algebra.py`, Bonus C of Part 3 `[script]`:
+* For each rational curve at levels 11, 19, 37 (both curves), 43 and 67, `B(p)` is built only at primes `p ≤ 13`, which covers the Sturm bound `⌊(N+1)/6⌋` in every case.
+* Each `a_p` from the point counts is checked exactly as a root of `det(B(p) − a_p)`.
+* Every other `a_n` is then filled in by the sieve.
+* The composites agree with two independent full expansions:
+  * `η(z)²η(11z)²` for all `n ≤ 80` prime to 11;
+  * the quaternary theta counts at 43 for `n ≤ 15`.
+* The whole script runs in about 5 seconds.
+
+The sieve and the Sturm bound are theorems. Two inputs are still needed: that the Brandt eigenvector gives an eigenform (Eichler), and that the curve gives an eigenform (modularity). Both are `[source]`. With them, agreement up to the bound proves the forms are equal.
 
 Credits: Bell series (E. T. Bell, 1915); the Dirichlet ring (Cashwell–Everett, 1959); Hecke's Euler products (1937); the formal Euler product API (Thomas Browning, Mathlib); the Sturm bound (Sturm, 1987; Lean port by Chris Birkbeck). No novelty is claimed.
