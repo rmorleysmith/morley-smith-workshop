@@ -115,3 +115,69 @@ for p in range(5, PMAX):
             hodge = comb(k, k // 2) * p ** (k // 2) if k % 2 == 0 else 0
             assert ap**k == sum(comb(k, j) * p**j * t(k - 2 * j, ap, p) for j in range((k + 1) // 2)) + hodge, "(3)"
 print("(2), (3): [q^p] F_k = t_k(a_p, p) and the decomposition of a_p^k, k <= %d, p < %d" % (KMAX, PMAX))
+
+# ---- F_3 = eta(3z)^8: the two identities of S56/RungThree.lean ----
+#  theta = x d/dx.  (W) phi psi + 4 (phi theta psi - theta phi psi) = 2 P^6
+#  (U) 2[(3 theta + 1)A1 phi - 9 A1 theta phi] - [3 theta A2 psi - 9 A2 theta psi - 2 A2 psi] = 6 P^8
+ser1 = lambda e, w: [sum(w(c) for c in range(-40, 40) if e(c) == m) for m in range(n)]
+th = lambda s_: [m * c for m, c in enumerate(s_)]
+phi = ser1(lambda t_: t_ * t_, lambda t_: 1)
+psi = ser1(lambda u: u * (u + 1), lambda u: 1)
+A1 = ser1(lambda m: 3 * m * m + 2 * m, lambda m: 3 * m + 1)
+A2 = ser1(lambda m: 3 * m * m + m, lambda m: 6 * m + 1)
+comb_ = lambda *terms: [sum(c * s_[i] for c, s_ in terms) for i in range(n)]
+assert comb_((1, mul(phi, psi)), (4, mul(phi, th(psi))), (-4, mul(th(phi), psi))) == [2 * x for x in power(P, 6)], "(W)"
+U = comb_((6, mul(th(A1), phi)), (2, mul(A1, phi)), (-18, mul(A1, th(phi))),
+          (-3, mul(th(A2), psi)), (9, mul(A2, th(psi))), (2, mul(A2, psi)))
+assert U == [6 * x for x in power(P, 8)] == [6 * x for x in G[3]], "(U)"
+print("(W), (U): the Wronskian is 2P^6 and the cubic rung is P^8")
+
+# ---- the ladder at i (S56/Ladder32.lean): alpha = -m + 2k i, m = 2k - 1 (mod 4) ----
+r4 = {k: [0] * NM for k in range(KMAX + 1)}
+for m in range(-25, 25):
+    for kk in range(-12, 12):
+        N = m * m + 4 * kk * kk
+        if (m + 1 - 2 * kk) % 4 == 0 and N < NM:
+            for k in r4:
+                r4[k][N] += t(k, -2 * m, N)
+P_full = [0] * NM
+for c in range(-40, 40):
+    e = c * (3 * c - 1) // 2
+    if e < NM:
+        P_full[e] += -1 if c % 2 else 1
+
+
+def mulN(a_, b_):
+    return [sum(a_[i] * b_[m - i] for i in range(m + 1)) for m in range(NM)]
+
+
+def expN(a_, d):
+    out = [0] * NM
+    for i, x in enumerate(a_):
+        if d * i < NM:
+            out[d * i] = x
+    return out
+
+
+P4, P8 = expN(P_full, 4), expN(P_full, 8)
+sq4 = mulN(P4, P4)
+eta32 = [0] + mulN(sq4, mulN(P8, P8))[: NM - 1]
+eta16 = [0] + mulN(sq4, mulN(sq4, sq4))[: NM - 1]
+assert all(r4[1][N] == 2 * eta32[N] for N in range(NM)), "F_1 at i"
+assert all(r4[2][N] == 2 * eta16[N] for N in range(NM)), "F_2 at i"
+
+
+def a_p32(p):
+    squares = defaultdict(int)
+    for y in range(p):
+        squares[y * y % p] += 1
+    return p - sum(squares[(x**3 - x) % p] for x in range(p))
+
+
+for p in range(3, PMAX):
+    if is_prime(p):
+        ap = a_p32(p)
+        for k in range(1, KMAX + 1):
+            assert r4[k][p] == (2 * t(k, ap, p) if p % 4 == 1 else 0), "ladder at i"
+print("at i: F_1 = eta(4z)^2 eta(8z)^2, F_2 = eta(4z)^6, and [q^p] F_k = t_k(a_p, p), k <= %d, p < %d" % (KMAX, PMAX))
+

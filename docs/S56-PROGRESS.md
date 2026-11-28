@@ -105,11 +105,11 @@ Palomar's render stage was failing for every `tau-track` entry as of 18 Nov 2026
 
 | stage | what | status |
 |---|---|---|
-| 0 | calibration script: `F_k` for `k ≤ 6` at both tori, product formulas, `Hᵏ(Eᵏ)` traces | done at `ρ` `[script]` (`s56_ladder.py`); at `i` open |
+| 0 | calibration script: `F_k` for `k ≤ 6` at both tori, product formulas, `Hᵏ(Eᵏ)` traces | done `[script]` at `ρ` and at `i` (`s56_ladder.py`); product formulas at `i` not searched |
 | 1(a) | `α³` at `ρ` | done `[Lean]` as the case `k = 3` of 1(b); `F₃ = η(3z)⁸` is `[script]` |
 | 1(b) | every `k` at `ρ`: `c_k(p) = πᵏ + π̄ᵏ`, recurrence | done `[Lean]` (`S56/Ladder27.lean`: `rung_prime`, `rung_frobenius`, `pow_eq_rungs`) |
-| 1(c) | product formulas for the rungs at `ρ` | found for `k ≤ 6` `[script]`; `k = 2` `[Lean]`; proofs for `k ≥ 3` open |
-| 2 | the ladder at `i` in the lattice-series language | open |
+| 1(c) | product formulas for the rungs at `ρ` | `k = 2, 3` `[Lean]` (`rung_three`: `F₃ = η(3z)⁸`); `k = 4, 5, 6` `[script]`, proofs open |
+| 2 | the ladder at `i` in the lattice-series language | done `[Lean]` (`S56/Ladder32.lean`: `rung4_one` at every `N`, `rung4_frobenius` for every `k`); `F₂ = η(4z)⁶` at primes only |
 | 3 | the Hodge reading on `Eⁿ` against the S51/S52 counts | open |
 | 4(a) | lattice counts `6Σχ₋₃(d)`, `4Σχ₋₄(d)` | done `[Lean]` (`card_hex`, `card_hex_kronecker`, `card_two_squares`, `card_two_squares_chi`; `docs/S54-PROGRESS.md`) |
 | 4(b) | `Σ r(N)N^{−s} = 6ζ(s)L(s, χ₋₃)` | open |
@@ -177,6 +177,46 @@ Every rung up to 6 is the curve times a polynomial in `a` and `b`. `F₃ = η(3z
 hexagonal lattice with a cubic weight (Macdonald's identity for `A₂` is the classical name for `η⁸` as such a sum;
 not checked against a source). No proof here: the product `P⁸` is not a product of two plane series with linear
 weights, so the method of S54 does not apply as it stands.
+
+### 28 Nov 2026 (main session; the owner: "Do the ladder at i and the the proof for F_3. Either rewrite in terms of the other curves or an eta function identity")
+
+**`F₃ = η(3z)⁸`, proved.** `[Lean]` `tau-track/TauTrack/S56/RungThree.lean`, standard axioms, no named input.
+`rung_three`: `rung 3 N = 2·[q^N] q·P(q³)⁸` for every `N`, that is
+**`Σ_{α ∈ 1 + 3ℤ[ω]} α³·q^{N(α)} = η(3z)⁸`**. The route is the second of the owner's two: an eta identity.
+
+1. **`θ = x·d/dx`** (`thetaD`). On a lattice series it multiplies the weight of a point by its exponent
+   (`thetaD_ser`), and it obeys the Leibniz rule (`thetaD_mul`).
+2. **The eta identity** (`wronskian`): **`φ·ψ + 4(φ·θψ − θφ·ψ) = 2P⁶`.** The Wronskian of the two theta series of
+   weight `1/2` is `η⁶`. Proof by lattice points: on the plane `(t, u)` the left weight is
+   `(2u + 1)² − (2t)² = (2u + 1 − 2t)(2u + 1 + 2t)`, a product of two linear forms in the coordinates turned by
+   45°; the right side is `2J²`, Jacobi's series squared, the plane `(a, b)` with weight `(−1)^{a+b}ab`. The two
+   parity classes of `a + b` are two copies of the plane `(t, u)`, and what is left over, `Σ (2u + 1 − 2t)`,
+   cancels under `(t, u) ↦ (−t, −1 − u)`.
+3. **The cubic weight** (`twelve_mul_rung_three`, `three_mul_rung_three`). `α³` is the same for `α`, `ωα`, `ω²α`,
+   so three times the rung is the sum over the three cosets together: the points `(X + Y√−3)/2` with
+   `X ≡ 2 (mod 3)` and `Y` free. There `α³ + ᾱ³ = X(X² − 9Y²)/4 = (X³ − 9XY²)/4`: a cube on one axis, and a
+   linear weight on one axis times a square on the other. A square or a cube of the coordinate is `θ` applied to
+   the one-variable series. So for the two parity classes
+   `3·rung₃ = 2[(3θ + 1)A₁·φ − 9A₁·θφ] − [3θA₂·ψ − 9A₂·θψ − 2A₂·ψ]` coefficient by coefficient.
+4. **Leibniz** (`cubic_combination`). With `2A₁ = P²ψ`, `A₂ = P²φ` the terms in `θP` cancel and the right side is
+   `3P²·[φψ + 4(φθψ − θφψ)] = 6P⁸`.
+
+So the cubic rung is `P²` (the factor common to `A₁`, `A₂`) times `P⁶` (the Wronskian): `η⁸ = η²·η⁶`, where `η²`
+carries the lattice and `η⁶` is what differentiating the two theta series produces. Whether the rungs 4, 5, 6 go
+the same way (higher brackets of the same series) is not tried.
+
+**Stage 2, the ladder at `i`.** `[Lean]` `tau-track/TauTrack/S56/Ladder32.lean`, standard axioms.
+
+- Lattice points `α = −m + 2k·i`, `m ≡ 2k − 1 (mod 4)` (the normalisation of `gauss32`), trace `−2m`, norm
+  `m² + 4k²`; `gaussFibre`, `rung4 k N = Σ t_k(−2m, N)`.
+- **`rung4_one`: `F₁ = η(4z)²η(8z)²` at every `N`.** This restates the curve at `i` as a lattice series over
+  `ℤ[i]` (S54 had it at the primes and as a finite sum): Jacobi's series times Gauss's
+  (`eta32Series_eq_theta`), sorted by the parity of `a + t`, each class one copy of the fibre.
+- `rung4_prime`, `rung4_of_mod_four`; **`rung4_frobenius`: for `p ≡ 1 (mod 4)` there is `π` with
+  `π + π̄ = a_p(E_i)`, `π·π̄ = p` and `[q^p]F_k = πᵏ + π̄ᵏ` for every `k`.**
+- `rung4_two_prime`: `F₂ = η(4z)⁶` at the primes (from S54's `coeff_eta16Series_prime`). At every `N` it is
+  `[script]` only.
+- `pow_eq_rungs` (the sorting of `a_pᵏ` by rung) is a statement about any trace and norm and applies unchanged.
 
 ## Ledger additions
 
