@@ -5708,3 +5708,18 @@ norm gives an even valuation.
 10. **`Ш(E)[3] = 0`.** `φ̂ ∘ φ = [3]` on Ш; steps 5 and 9.
 11. **BSD.** `Ш` finite, `Ш[p] = 0` for `p ≥ 5`, with `Ш[2] = Ш[3] = 0` ⟹ `#Ш = 1` (Cauchy) ⟹ BSD for 27a3.
 
+
+### TwoRings, 28 Nov 2026. Matrices, Rankin–Cohen brackets, Brandt systems (`tau-track/TauTrack/TwoRings/{Matrices,RankinCohenSeries,Brandt}.lean`)
+
+Account: `docs/TWO-RINGS-LINEAR-ALGEBRA.md`.
+
+* **Matrices.** Truncating to `N` terms turns each ring into a ring of `N × N` matrices.
+  * Cauchy multiplication becomes lower-triangular Toeplitz matrices. The homomorphism property is a re-indexing of the antidiagonal sum.
+  * Dirichlet convolution becomes divisor matrices. Here the re-indexing runs over `divisorsAntidiagonal`, through the middle divisor `j + 1 = p₂(k + 1)`.
+  * So `ζ ∗ μ = 1` gives `M_B(ζ)M_B(μ) = 1`. The operators `V_d`, `U_d` and `T_p` become sparse matrices, and `E_k` is an eigenvector of `T_p` on the rows `p·i < N`.
+* **Brackets.** `θ` is a derivation that commutes with `V_d` up to the factor `d`. The relation `[Θ_hex(q³), F₀]₁ = η(3z)⁸` is checked at `x = q³`, after multiplying by `4·P·P₃³`, as one `linear_combination` of four facts:
+  * `G₀·P = P₃³`;
+  * its `θ`-derivative;
+  * `12θa = a·E₂ + 3a³ − 4b³`;
+  * `a² = 1 + 12S − 36S₃`.
+* **Brandt systems.** Detailed balance makes `W^{−1/2}BW^{1/2}` symmetric and makes `(1/w_i)` a left eigenvector. Pairing an eigenvector `v` with `(1/w_i)` gives `(λ − deg)·⟨1/w, v⟩ = 0`. An anti-invariant `v` gives a sum `T` with `T = −T`, so `T = 0` over `ℚ`. The tables at 11, 19, 23, 37 and 43 are script data: Lean checks them by `decide`, and for 23 and 43 by `linarith` on the cusp hyperplane.
