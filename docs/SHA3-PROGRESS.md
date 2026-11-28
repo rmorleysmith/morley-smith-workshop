@@ -53,7 +53,9 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | B1c | Assembly: `ε_*` of a `Sel_φ̂` class lies in `unramifiedOutsideKummerCohomology τ {placeThree} 3`, so it is the Kummer class of `a` with `[a] ∈ ℚ({3}, 3)` | **done** | `Sha27ThreeSelmerKummer.lean`: `exists_kummer_of_mem_selmerGroup_dual`, `h1MuThree` |
 | B1d | `ℚ({3}, 3) = {[1], [3], [9]}` | **done** | `S56/Sha27ThreeKummerGroup.lean`: `exists_eq_three_pow_mul_cube_of_mem_selmerGroup` (`a = 3^k·d³`, `k < 3`), `mk_three_pow_mem_selmerGroup`, `threeUnit` |
 | D | `Sel_φ̂ = 0`, `Ш(E')[φ̂] = 0` | **done** | `S56/Sha27ThreeSelmerDual.lean`: `eq_zero_of_pow_three_eq_three_pow` (3, 9 not cubes in `ℚ₃`), `selmerGroup_dual_phi27_eq_bot`, `shafarevichTateGroupKer_dual_phi27_eq_bot` |
-| B2 | class of 3 in `Sel_φ̂` relaxed at 3 | open | |
+| B2a | `Sel_φ̂^{3}` (relaxed at 3) maps under `ε_*` into `{κ(1), κ(3), κ(9)}`: finite, `#Sel_φ̂^{3} ≤ 3` | **done** | `S56/Sha27ThreeRelaxed.lean`: `relaxedSelmerDual`, `h1MuThree_mem_range_of_mem_relaxedSelmerDual`, `natCard_relaxedSelmerDual_le`, `finite_relaxedSelmerDual` |
+| B2b | `ε_*⁻¹ κ(3)` satisfies the local condition at every prime `v ≠ 3` (good reduction of both curves; `κ(3)` unramified at `v`; B1b's square backwards) | open | |
+| B2c | `ε_*⁻¹ κ(3)` satisfies the local condition at the real place (`3` is a cube in `ℝ`), so `#Sel_φ̂^{3} = 3` | open | |
 | E | `Sel_φ,{3} = 0` (no everywhere-unramified cubic character of `G_ℚ`) | open | |
 | F | `#Sel_φ ≤ 3` | open | |
 | G | `Ш(E)[φ] = 0` | open | |
@@ -62,7 +64,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-B2, E, F, G, H, I.
+B2b, B2c, E, F, G, H, I.
 
 ## Notes from iterations
 
@@ -227,6 +229,18 @@ have good reduction there) and B1b's square read backwards (`conjCoeff` is bijec
 the real place `H¹(ℝ, E'[φ̂])` should vanish (odd order module, `G_ℝ` of order 2) — search TauCeti for the
 archimedean local condition first. Alternatively, if the relaxed group's index is easier to bound below through
 the strict group of `φ`, re-read the bound in `Comparison.lean`.
+
+**Iteration 18 (28 Nov 2026).** Re-reading the bound of stage F in `Comparison.lean`: for `ψ = phi27.dual` it is
+`Sel_ψ.relIndex Sel_ψ^{3} · Sel_{ψ̂,{3}}.relIndex Sel_ψ̂ ≤ [H¹(ℚ₃, E'[φ̂]) : H¹_φ̂(ℚ₃)] = 9`, where Mathlib's
+`H.relIndex K = [K : H ⊓ K]` (and `0` when infinite). With D the first factor is `#Sel_φ̂^{3}`, so B2 must show that
+this group is finite and has 3 elements; with E the second factor is `#Sel_φ` (for `ψ̂ = phi27`, by
+`Isogeny.dual_dual`), and stage G will also need `Sel_φ` finite (TauCeti `Selmer/Isogeny/Finite.lean`). B2 is split
+into a (upper bound and finiteness: done), b (the finite places) and c (the real place). B2a reuses B1c's argument
+with the relaxed hypotheses (`SelmerStructure.mem_selmerGroup_relaxedAt_iff`), and `κ(3^k d³) = κ(3^k)`. Name clash
+met: `selmerStructure_localization` exists for both `Isogeny` and `WeierstrassCurve`; qualify. **For B2c:** rather
+than `H¹(ℝ, μ₃) = 0`, use that `3 = (3^{1/3})³` in the completion at the real place, so `κ(3)` restricts to `0` there
+(`explicitMap1_kummerMap`, `kummerMap_eq_one_iff`) and, across the square with bijective coefficient maps, so does
+`ε_*⁻¹ κ(3)`, which is then in the local condition (a subgroup).
 
 ## Questions for the owner
 
