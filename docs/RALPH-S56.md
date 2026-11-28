@@ -33,6 +33,12 @@ inputs. The lead is the ladder; the others are its sides and its application.
 3. **The Hodge reading on `Eⁿ`**: the trace on `Hⁿ(Eⁿ)` as (Hodge classes, counted in S51/S52) + (rungs).
 4. **The weight-1 rung as Dedekind's zeta**: (a) `#{X² + 3Y² = 4N} = 6Σ_{d ∣ N} χ₋₃(d)`,
    `#{m² + n² = N} = 4Σ_{d ∣ N} χ₋₄(d)`; (b) `Σ r(N)N^{−s} = 6ζ(s)L(s, χ₋₃)`.
+   **The `L`-function of a rung** (added on the owner's word, 27 Nov 2026): (c) the Euler factors of
+   `L(H²(E × E), s) = ζ(s − 1)³L(s − 1, χ₋₃)L(ψ², s)` at every prime, at `ρ` and at `i`; (d) `L(ψᵏ, s)` as the
+   Dirichlet series of the moments, with its Euler product; (e) its continuation and functional equation
+   `s ↔ k + 1 − s` from the inversion of the theta series (search TauCeti's Grössencharacter and theta-inversion
+   files first); (f) the local symmetry `α ↦ p/α` and the shear `τ ↦ τ + b` as a twist; (g) equidistribution of
+   the angles as a statement and a lead.
 5. **All the CM eta quotients**: levels 36, 64, 144 (list and curves checked against a source first), then the
    uniform statement.
 6. **BSD at 27**: (a) the statement with modularity and rank discharged; (b) `L(E, 1)/Ω` from the lattice sum,

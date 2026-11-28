@@ -85,6 +85,14 @@ Answer given (the assistant's; grades as marked):
 - **Next, proposed for the loop:** stage 4 (ring 0 = Dedekind zeta), then a new stage "the `L`-function of a rung":
   `L(ψᵏ, s)` as the Mellin transform of `F_k`, the functional equation from the inversion, search TauCeti first.
 
+28 Nov 2026 (just after midnight, same side session), on the proposal to add "the `L`-function of a rung",
+verbatim:
+
+> Yes exactly! I understand now, it's like zooming out a level. Add it please
+
+Added as stage 4(c)–(g) in `docs/S56-PLAN.md`, the loop prompt and the steps table (numbered inside stage 4 so that
+no existing row changes number).
+
 The list he refers to is the four directions and the limit in `docs/S56-PLAN.md`, recorded as stated to him.
 `~/Math/private/ideas/IDEAS-LOG.md` was not consulted for this entry (the directions are the assistant's, the
 judgement that the path "might lead to new places" is his).
@@ -105,6 +113,11 @@ Palomar's render stage was failing for every `tau-track` entry as of 18 Nov 2026
 | 3 | the Hodge reading on `Eⁿ` against the S51/S52 counts | open |
 | 4(a) | lattice counts `6Σχ₋₃(d)`, `4Σχ₋₄(d)` | open |
 | 4(b) | `Σ r(N)N^{−s} = 6ζ(s)L(s, χ₋₃)` | open |
+| 4(c) | Euler factors of `L(H²(E × E))`: three zetas, one Dirichlet `L`, and `L(ψ²)`, at `ρ` and `i` | open |
+| 4(d) | `L(ψᵏ, s)` as the Dirichlet series of the moments; Euler product | open |
+| 4(e) | continuation and functional equation `s ↔ k + 1 − s` from the inversion | open |
+| 4(f) | the local symmetry `α ↦ p/α`; the shear `τ ↦ τ + b` as a twist | open |
+| 4(g) | equidistribution of the angles: statement and lead | open |
 | 5 | levels 36, 64, 144; the uniform statement | open |
 | 6(a) | BSD for 27a3 stated, modularity and rank discharged | open |
 | 6(b) | `L(E, 1)/Ω` from the lattice sum (sheet, then attempt) | open |

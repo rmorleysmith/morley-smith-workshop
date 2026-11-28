@@ -94,6 +94,30 @@ characters + the rungs `c_k(p)·p^{(n−k)/2}` with multiplicities. State it aga
   `thetaHex` with TauCeti's form, or prove the count by our own route (multiplicativity on the lattice).
 - (b) The Dirichlet series: `Σ r(N) N^{−s} = 6ζ(s)L(s, χ₋₃)`, against the corpus's `Dedekind/` and `Zeros/` files.
 
+**Stage 4, continued. The `L`-function of a rung** (added 27 Nov 2026 on the owner's word: "it's like zooming out a
+level. Add it please"). Zeta is in the picture twice: ring 0 is `ζ_{ℚ(ω)}`, and each of the four curves, pinned at 1
+at every prime, is a factor `ζ(s − 1)` or `L(s − 1, χ₋₃)`. One level out, every rung `k` has
+`L(ψᵏ, s) = Σ_N M_k(N)·N^{−s}`, and the inversion `τ ↦ −1/τ` continues it.
+- (c) **The factorisation.** `L(H²(E_ρ × E_ρ), s) = ζ(s − 1)³·L(s − 1, χ₋₃)·L(ψ², s)` as an identity of Euler
+  factors at every prime `p ≠ 3` (from `trace_H2_curve27` and the determinant, not only the trace), and the same at
+  `i` (`[script]` today, `s54_cm_ladder.py`). State Tate's count: order of pole at `s = 2` = number of curves.
+- (d) **The Dirichlet series of a rung.** `L(ψᵏ, s)` as the series of the moments `M_k(N)` on `heckeFibre`; its
+  Euler product from multiplicativity of the lattice sum (unique factorisation in `ℤ[ω]`, or the recurrence
+  `c_{n+1} = a·c_n − p·c_{n−1}` at prime powers); absolute convergence for `Re s > 1 + k/2`.
+- (e) **The continuation.** `Λ(ψᵏ, s)` as the Mellin transform of `F_k`; the functional equation `s ↔ k + 1 − s`
+  from the inversion of the theta series (Poisson summation on the lattice; for `k = 1, 2` from the modularity of
+  the eta quotient, `eta27Form`). Search first: TauCeti has `NumberTheory/LFunctions/Grossencharacter/` (Hecke's
+  theta on the imaginary axis), `ModularForms/LFunction`, `ThetaSeries/Inversion.lean`, and the corpus has Hecke
+  non-vanishing on `Re s ≥ 1` (S42); Mathlib has `ModularForms/LFunction.lean`. Reuse and cite.
+- (f) **The two symmetries.** The local one: `α ↦ p/α = ᾱ`, inversion in the circle of radius `√p`, as the
+  functional equation of the local factor. The global one: the owner's shear `τ ↦ τ + b` (a twist by a character:
+  the term of norm `N` is multiplied by `e^{2πi·bN}`) and the inversion, generating the modular group.
+- (g) **What it says about primes** (statement and lead only): non-vanishing on the edge gives equidistribution of
+  the angles of the lattice points above the primes (Hecke). Relate to the corpus's S42 statement; check which
+  characters it covers. No claim on the Riemann hypothesis for these `L`-functions; the proof certified on
+  21 Nov 2026 covers Dirichlet `L`-functions only.
+Stage 4(e) at `k = 1` is the `L`-function that stage 6(b) evaluates at `s = 1`.
+
 **Stage 5. All the CM eta quotients.** `[Lean]`. Levels 36 (`η(6z)⁴`, `y² = x³ + 1`), 64 (`η(8z)⁸/(η(4z)²η(16z)²)`,
 `y² = x³ − 4x`), 144 (`η(12z)¹²/(η(6z)⁴η(24z)⁴)`, `y² = x³ − 1`): check the list and the curves against a source
 (Martin; Martin–Ono) before use. Each: the lattice series, the trace by the Jacobi sums of S54 with the twist, the
