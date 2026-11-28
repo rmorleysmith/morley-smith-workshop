@@ -70,6 +70,16 @@ These results are in `tau-track/TauTrack/CauchyDirichlet/EigenSeries.lean` `[Lea
 * **TauCeti's Hecke eigenforms** (`eigenCoeff_eq_eulerProduct`). Every normalised `HeckeRing.GL2.Eigenform N k`, at any level `N` and nebentypus `χ`, is the formal Euler product of `1/(1 − a_p X + χ(p)p^{k−1}X²)`. TauCeti supplies the two recursions (`qExpansion_coeff_mul`, `qExpansion_coeff_prime_pow_add_two`); the Euler-product packaging is `multiplicativeEquiv`.
 * **Ramanujan's `τ`** (`tau_eq_eulerProduct`): `∑ τ(n) n^{−s} = ∏_p (1 − τ(p)p^{−s} + p^{11−2s})^{−1}` (Mordell, 1917).
 
+### 2.2 The fermionic inverse
+
+The fermionic inverse is in `Bell.lean` and `EigenSeries.lean` `[Lean]`. If `f` has local factors `(1 − a_p X + c_p X²)⁻¹`, its Dirichlet inverse has local factors `1 − a_p X + c_p X²`. So the inverse is:
+* multiplicative;
+* `−a_p` at `p`;
+* `c_p` at `p²`;
+* zero off the cube-free numbers.
+
+The main lemmas are `exists_inverse_of_bell_mul_heckePoly` and `apply_eq_zero_of_cube_dvd`. The instances are `eigenCoeff_inverse` (every normalised TauCeti eigenform) and `tau_inverse`. For `ζ` the same reasoning gives Möbius on the squarefree numbers. This is the primon-gas count of `docs/PHYSICS-LINKS.md` §A16, with two fermionic modes per prime.
+
 ## 3. Lean targets, status
 
 1. **`bellHom` over any commutative ring.** Done (§2).
@@ -105,3 +115,37 @@ Applied to `scripts/numerics/cauchy_dirichlet_linear_algebra.py`, Bonus C of Par
 The sieve and the Sturm bound are theorems. Two inputs are still needed: that the Brandt eigenvector gives an eigenform (Eichler), and that the curve gives an eigenform (modularity). Both are `[source]`. With them, agreement up to the bound proves the forms are equal.
 
 Credits: Bell series (E. T. Bell, 1915); the Dirichlet ring (Cashwell–Everett, 1959); Hecke's Euler products (1937); the formal Euler product API (Thomas Browning, Mathlib); the Sturm bound (Sturm, 1987; Lean port by Chris Birkbeck). No novelty is claimed.
+
+## 5. Connections to the rest of the work (speculative, 28 Nov 2026)
+
+These are directions, not results. Each item names what is already in our tree and what would have to be built.
+
+1. **Big Witt vectors, Rankin–Selberg and Adams operations.**
+   * The local factors `1 + X·R⟦X⟧` under multiplication are the big Witt vectors of `R` (standard; see Hazewinkel's survey). TauCeti has the big Witt ring `W_S(R)` with its ghost map (`TauCeti/RingTheory/WittVector/Big/`) `[TauCeti]`.
+   * So `multiplicativeEquiv` says that the multiplicative functions are `∏_p W(R)` as additive groups of Witt vectors.
+   * The Witt *product* is the tensor product of local factors: the product of `(1 − αX)⁻¹` and `(1 − βX)⁻¹` is `(1 − αβX)⁻¹`. Prime by prime, that is the local Rankin–Selberg factor.
+   * Our `Dedekind/Ramanujan.lean` (`ζ(s)ζ(s−α)ζ(s−β)ζ(s−α−β)/ζ(2s−α−β) = ∑ σ_α σ_β n^{−s}`, found by comparing Bell series) would then be the Witt product of two Eisenstein families. Rankin–Selberg for two eigenforms would be the same statement for cusp forms (S27(e)).
+   * The Witt Frobenius `α ↦ α^j` is the Adams operation. On the CM rungs it matches `rungFun j` at split primes, where `(α, β) = (π^j, π̄^j)`, but not at inert primes. There the rungs are induced from `ℚ(i)`, so `a_p = 0`. The ladder is `Ind ψ^j`, not `ψ^j(Ind ψ)`.
+   * Lean target: identify `oneSeries R` with TauCeti's big Witt vectors. The local Rankin–Selberg factor would then be a ring identity.
+2. **The Hecke algebra as an operator-valued Bell series.**
+   * Prime by prime, the Hecke algebra is a polynomial algebra in `T_p`. The identity `∑_e T_{p^e} X^e = (1 − T_p X + p^{k−1}X²)⁻¹` is the operator form of the sieve. In geometry it is the Ihara-type identity for the Bruhat–Tits tree at `p`.
+   * Lean target: prove it for `heckeSeries` directly from its coefficient formula. Then `hecke_eigenvalues` applies to every eigenvector of the whole family, not just one.
+   * The same identity for the Brandt matrices `B(p^e)` is target 4. It would make `BrandtSystem` a module over the Dirichlet algebra. Then Gross's theta series would become Dirichlet-module maps from the ideal classes into the `q`-expansion module.
+3. **The split, again.** In the key fact that theta sees diagonal blocks and Hodge lives in the cross terms (`Hom`), the two algebras play the two roles:
+   * Cauchy products are orthogonal direct sums of lattices: `Θ_{L⊕M} = Θ_L Θ_M`.
+   * Dirichlet products count sublattices and isogenies: index-`n` sublattices of `ℤ²` number `σ₁(n)`, from `ζ(s)ζ(s−1)`.
+
+   So the isogeny cycles `T_n` on `E × E` (S48 stage 4) should form a module over the Dirichlet algebra. Their classes in `NS(E × E)` should then have Bell series at each `p` given by the `p`-isogeny tree. If so, the Bell map would separate the Hodge classes of `E × E` by prime.
+4. **Weight 3/2 lives on square classes.** Gross's weight-3/2 coefficients are not multiplicative. Shimura's relations make `n ↦ c(|D|n²)` a module over the multiplicative functions of `n`, one module for each square class `|D|·□`. So each class is fixed by one number, `c(|D|)`, plus an Euler factor twisted by `χ_D`. In that picture, `conjugate_pair_vanishing` and the root-number zeros at 37, 43 and 67 are statements about the generator `c(|D|)` alone. That is why the sieve cannot see them.
+5. **Congruences from the primes.** Two multiplicative functions over any ring are equal as soon as their local polynomials agree at every prime (`eq_of_bell_eq` plus the sieve). Over `ZMod 691`, Ramanujan's congruence `τ(n) ≡ σ₁₁(n)` follows from `τ(p) ≡ 1 + p^{11}`. That holds because `σ₁₁` has local polynomial `(1 − X)(1 − p^{11}X) = 1 − (1 + p^{11})X + p^{11}X²`. A reducible local polynomial mod ℓ is the Eisenstein-ideal picture: the 691 of S47 and the fives at 11 of S48. Lean target: the general "congruence at primes implies congruence everywhere" lemma, then `τ ≡ σ₁₁ (mod 691)` for all `n` from our prime-level statement.
+6. **Determinants on both sides.**
+   * The Cauchy side has Toeplitz determinants (Szegő).
+   * The Dirichlet side has the Redheffer matrix: the divisor matrix of `ζ` with its first column set to `1`. Its determinant is the Mertens function `M(N)` (Redheffer 1977). The Riemann hypothesis is equivalent to `M(N) = O(N^{1/2+ε})`.
+   * Redheffer's matrix fits `dirichletMatrix` exactly. As a modelling object (not an attack) it fits the RH parallels the owner is collecting.
+   * Lean target: `det = M(N)`, a finite statement. Neither Mathlib nor TauCeti mentions Redheffer: a case-insensitive grep on 28 Nov 2026 found nothing.
+7. **The eta–zeta ladder.**
+   * `ζ_K = ζ · L(χ_K)` is a Dirichlet product, and its Bell series is two geometric series (`bell_normCoeff_one`).
+   * The CM rungs are `L(ψ^j)` for the Hecke character `ψ` of `K`.
+   * The base change of `ψ` back to `K` gives `L(ψ^j)L(ψ̄^j)`, again a Dirichlet product, whose Bell series at a split `p` are four geometric series.
+   * So the whole ladder is generated, under the Witt operations of item 1, by the characters of `K`. Eta quotients enter only through their `q`-expansions, which live in the `q`-expansion module.
+

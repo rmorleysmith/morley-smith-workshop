@@ -32,6 +32,11 @@ Mathlib's `ArithmeticFunction.ofPowerSeries` and `ArithmeticFunction.eulerProduc
   (`T 1 = 1`, `T(mn) = T(m)T(n)` for coprime `m, n`, and the two-term recursion at prime powers),
   the eigenvalues `n ↦ λ_n` of a common eigenvector form a multiplicative function with these
   local factors.
+* `exists_inverse_of_bell_mul_heckePoly`, `apply_prime_pow_of_bell_eq_heckePoly`,
+  `apply_eq_zero_of_cube_dvd`: **the fermionic inverse.** The Dirichlet inverse of such an Euler
+  product is multiplicative with local factor `1 − a_p X + c_p X²`, so it is `−a_p` at `p`, `c_p`
+  at `p²`, and it vanishes off the cube-free numbers (the primon-gas reading in
+  `docs/PHYSICS-LINKS.md` §A16).
 
 Credits: Bell series (E. T. Bell, 1915); the Dirichlet ring as power series in one variable per
 prime (Cashwell–Everett, 1959); Hecke's Euler products (1937); the formal Euler product API is
@@ -339,5 +344,66 @@ theorem hecke_eigenvalues {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
   rw [← hv _ (hpe _), hpow p e hp, LinearMap.sub_apply, mul_apply_eq_comp,
     hv _ (hpe _), map_smul, hv p hp.ne_zero, LinearMap.smul_apply, hv _ (hpe _), smul_smul,
     smul_smul, sub_smul, mul_comm (lam p)]
+
+
+/-! ## The fermionic inverse
+
+If `f` has local factors `1/(1 − a_p X + c_p X²)`, its Dirichlet inverse has local factors
+`1 − a_p X + c_p X²`: one "fermion" contributes `−a_p` at `p`, two contribute `c_p` at `p²`, and
+there is no third, so the inverse vanishes off the cube-free numbers. For `f = ζ` (`a = 1`,
+`c = 0`) this is Möbius, supported on the squarefree numbers. -/
+
+theorem coeff_heckePoly (a c : R) (n : ℕ) :
+    coeff n (heckePoly a c) =
+      if n = 0 then 1 else if n = 1 then -a else if n = 2 then c else 0 := by
+  rcases n with _ | _ | _ | n <;> simp [heckePoly, coeff_X_pow, coeff_one]
+
+/-- **The fermionic inverse.** If the multiplicative `f` has Bell series `(1 − a_p X + c_p X²)⁻¹`
+at every prime, the multiplicative function with Bell series `1 − a_p X + c_p X²` is its
+Dirichlet inverse. -/
+theorem exists_inverse_of_bell_mul_heckePoly {f : ArithmeticFunction R}
+    (hf : f.IsMultiplicative) (a c : Nat.Primes → R)
+    (h : ∀ p : Nat.Primes, bell p f * heckePoly (a p) (c p) = 1) :
+    ∃ g : ArithmeticFunction R, g.IsMultiplicative ∧ g * f = 1 ∧
+      ∀ p : Nat.Primes, bell p g = heckePoly (a p) (c p) := by
+  have hc : ∀ q : Nat.Primes, constantCoeff (heckePoly (a q) (c q)) = 1 := fun q => by
+    simp [heckePoly]
+  refine ⟨_, isMultiplicative_eulerProduct_ofPowerSeries _ hc, ?_,
+    bell_eulerProduct (fun q => heckePoly (a q) (c q)) hc⟩
+  refine eq_of_bell_eq ((isMultiplicative_eulerProduct_ofPowerSeries _ hc).mul hf)
+    isMultiplicative_one fun p hp => ?_
+  rw [bell_mul hp, bell_one hp.one_lt,
+    bell_eulerProduct (fun q => heckePoly (a q) (c q)) hc ⟨p, hp⟩, mul_comm]
+  exact h ⟨p, hp⟩
+
+/-- The values of the fermionic inverse at prime powers: `g(p) = −a_p`, `g(p²) = c_p`, and
+`g(p^k) = 0` for `k ≥ 3`. -/
+theorem apply_prime_pow_of_bell_eq_heckePoly {g : ArithmeticFunction R} {p : ℕ} {a c : R}
+    (hg : bell p g = heckePoly a c) :
+    g p = -a ∧ g (p ^ 2) = c ∧ ∀ k, g (p ^ (k + 3)) = 0 := by
+  have hk := fun n => congrArg (coeff n) hg
+  simp only [coeff_bell, coeff_heckePoly] at hk
+  refine ⟨by simpa using hk 1, by simpa using hk 2, fun k => by simpa using hk (k + 3)⟩
+
+/-- **The fermionic inverse lives on the cube-free numbers.** -/
+theorem apply_eq_zero_of_cube_dvd {g : ArithmeticFunction R} (hg : g.IsMultiplicative)
+    {a c : Nat.Primes → R} (hb : ∀ p : Nat.Primes, bell p g = heckePoly (a p) (c p))
+    {n : ℕ} {p : ℕ} (hp : p.Prime) (hdvd : p ^ 3 ∣ n) : g n = 0 := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp
+  obtain ⟨v, m, hpm, rfl⟩ := Nat.exists_eq_pow_mul_and_not_dvd hn.ne' p hp.ne_one
+  have hv : 3 ≤ v := by
+    by_contra hlt'
+    have hlt : v < 3 := not_le.mp hlt'
+    have : p ^ 3 ∣ p ^ v * m := hdvd
+    have h1 : p ^ (v + 1) ∣ p ^ v * m :=
+      (Nat.pow_dvd_pow p (by omega)).trans this
+    rw [pow_succ] at h1
+    exact hpm (Nat.dvd_of_mul_dvd_mul_left (pow_pos hp.pos v) h1)
+  have hcop : (p ^ v).Coprime m :=
+    Nat.Coprime.pow_left v ((Nat.Prime.coprime_iff_not_dvd hp).mpr hpm)
+  obtain ⟨k, rfl⟩ : ∃ k, v = k + 3 := ⟨v - 3, by omega⟩
+  rw [hg.map_mul_of_coprime hcop, (apply_prime_pow_of_bell_eq_heckePoly (hb ⟨p, hp⟩)).2.2 k,
+    zero_mul]
 
 end TauTrack

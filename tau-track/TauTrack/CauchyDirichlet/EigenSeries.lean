@@ -28,6 +28,9 @@ side.
   `∏_p (1 − a_p p^{−s} + χ(p) p^{k−1} p^{−2s})^{−1}`. TauCeti supplies the two recursions
   (`Eigenform.qExpansion_coeff_mul`, `Eigenform.qExpansion_coeff_prime_pow_add_two`); the Euler
   product packaging is `TauTrack.multiplicativeEquiv`.
+* `eigenCoeff_inverse`, `tau_inverse`: the Dirichlet inverse of the coefficients (the "fermionic"
+  count of `docs/PHYSICS-LINKS.md` §A16) is multiplicative, `−a_p` at `p`, `χ(p)p^{k−1}` at `p²`,
+  and zero off the cube-free numbers.
 * `tau_eq_eulerProduct`: Ramanujan's `τ` is `∏_p (1 − τ(p) X + p^{11} X²)^{−1}` (Mordell, 1917),
   from TauCeti's recursions for `Δ`.
 
@@ -193,5 +196,38 @@ theorem tau_eq_eulerProduct :
   congr 1
   funext p
   rw [bell_eq_invOfUnit (bell_tauAF p.prop)]
+
+
+/-! ## The fermionic inverses -/
+
+open HeckeRing.GL2 in
+/-- **The fermionic inverse of a Hecke eigenform.** The Dirichlet inverse `μ_f` of the coefficients
+of a normalised eigenform is multiplicative, `μ_f(p) = −a_p`, `μ_f(p²) = χ(p)p^{k−1}`, and
+`μ_f(n) = 0` whenever a cube divides `n`. -/
+theorem eigenCoeff_inverse {N : ℕ} [NeZero N] {k : ℤ} (f : Eigenform N k)
+    (h₁ : coeff 1 (UpperHalfPlane.qExpansion 1 f.toCuspForm) = 1) :
+    ∃ g : ArithmeticFunction ℂ, g.IsMultiplicative ∧ g * eigenCoeff f = 1 ∧
+      ∀ p : ℕ, p.Prime → g p = -eigenCoeff f p ∧
+        g (p ^ 2) = (MulChar.ofUnitHom f.χ : DirichletCharacter ℂ N) p * (p : ℂ) ^ (k - 1) ∧
+        ∀ n, p ^ 3 ∣ n → g n = 0 := by
+  obtain ⟨g, hg, hinv, hb⟩ := exists_inverse_of_bell_mul_heckePoly
+    (eigenCoeff_isMultiplicative f h₁) (fun p => eigenCoeff f p)
+    (fun p => (MulChar.ofUnitHom f.χ : DirichletCharacter ℂ N) (p : ℕ) * ((p : ℕ) : ℂ) ^ (k - 1))
+    (fun p => bell_eigenCoeff f h₁ p.prop)
+  refine ⟨g, hg, hinv, fun p hp => ?_⟩
+  obtain ⟨h1, h2, -⟩ := apply_prime_pow_of_bell_eq_heckePoly (hb ⟨p, hp⟩)
+  exact ⟨h1, h2, fun n hn => apply_eq_zero_of_cube_dvd hg hb hp hn⟩
+
+/-- **The fermionic inverse of `τ`**: `μ_Δ(p) = −τ(p)`, `μ_Δ(p²) = p^{11}`, and `μ_Δ` vanishes off
+the cube-free numbers. -/
+theorem tau_inverse :
+    ∃ g : ArithmeticFunction ℂ, g.IsMultiplicative ∧ g * tauAF = 1 ∧
+      ∀ p : ℕ, p.Prime → g p = -tauAF p ∧ g (p ^ 2) = (p : ℂ) ^ 11 ∧
+        ∀ n, p ^ 3 ∣ n → g n = 0 := by
+  obtain ⟨g, hg, hinv, hb⟩ := exists_inverse_of_bell_mul_heckePoly tauAF_isMultiplicative
+    (fun p => tauAF p) (fun p => ((p : ℕ) : ℂ) ^ 11) (fun p => bell_tauAF p.prop)
+  refine ⟨g, hg, hinv, fun p hp => ?_⟩
+  obtain ⟨h1, h2, -⟩ := apply_prime_pow_of_bell_eq_heckePoly (hb ⟨p, hp⟩)
+  exact ⟨h1, h2, fun n hn => apply_eq_zero_of_cube_dvd hg hb hp hn⟩
 
 end TauTrack.CauchyDirichlet

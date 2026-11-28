@@ -280,6 +280,16 @@ The physics column is an analogy unless it says otherwise.
   - For a curve without complex multiplication Frobenius does not act on the lattice `H¹(E, ℤ)`; it acts on étale
     cohomology. The single space that carries every prime's Frobenius is the Galois representation. `E_i` and `E_ρ`
     are the cases where it is an endomorphism of the lattice.
+- **Now in Lean (28 Nov 2026).** The two-mode count is a theorem in the Dirichlet algebra
+  (`tau-track/TauTrack/CauchyDirichlet/Bell.lean`, `EigenSeries.lean`):
+  - the Dirichlet inverse of any Euler product with local factors `(1 − a_p X + c_p X²)⁻¹` is multiplicative, with
+    `−a_p` at `p`, `c_p` at `p²`, and zero off the cube-free numbers (`exists_inverse_of_bell_mul_heckePoly`,
+    `apply_eq_zero_of_cube_dvd`);
+  - it applies to every normalised TauCeti eigenform, with `c_p = χ(p)p^{k−1}` (`eigenCoeff_inverse`), and to `τ`,
+    with `c_p = p^{11}` (`tau_inverse`).
+
+  So the 26 Nov throwaway check of `μ_E` for 11a1 is now a corollary, apart from the bad prime. At 11 the local
+  factor is linear, which is the case `c = 0`.
 
 ### A17. The Néron–Severi lattice of `E × E′` is Lorentzian; curves of genus 1 are null (S51 stage 5(b))
 
