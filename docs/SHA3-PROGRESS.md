@@ -63,12 +63,12 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | E4 | `Sel_φ,{3} = 0`: the fixed field of `ker χ` has empty ramified support, so degree 1 by Minkowski (TauCeti `finrank_eq_one_of_finrank_eq_one_of_isUnramifiedIn`, Mathlib `NumberField.exists_not_isUnramifiedIn`), so `χ = 0` | **done** | `S56/Sha27ThreeStrictZero.lean`: `eq_one_of_forall_inertia` (a continuous character of `G_ℚ` to a discrete group killing every inertia group is trivial), `strictSelmer_eq_bot` |
 | F | `#Sel_φ ≤ 3` | **done** | `S56/Sha27ThreeSelmerBound.lean`: `natCard_selmerGroup_phi27_le` (TauCeti orthogonality bound for `φ̂` at `{3}`: `3 · #Sel_φ ≤ 9`) |
 | G | `Ш(E)[φ] = 0` | **done** | `S56/Sha27ThreeShaPhi.lean`: `natCard_point_E27Q` (3), `pointMap_phi27_eq_zero`, `range_pointMapHom_phi27` (`φE(ℚ) = 0`), `three_le_natCard_point_E27Q'`, `shafarevichTateGroupKer_phi27_eq_bot` |
-| H | `Ш(E)[3] = 0`: `torsionBy E27Q.sha 3 = ⊥`; BSD input restated | open | |
+| H | `Ш(E)[3] = 0`: `torsionBy E27Q.sha 3 = ⊥`; BSD input restated | **done** | `S56/Sha27ThreeSha.lean`: `torsionBy_shafarevichTateGroup_three_E27Q` (any `τ`), **`sha_torsionBy_three_E27Q`**, `natCard_sha_E27Q_eq_one` (finite + no `p`-torsion for `p ≥ 5`), `birchSwinnertonDyer_27a3_of_sha_primes` |
 | I | Records: S56-PROGRESS, PROOF-OUTLINES, CS-SHA3-27, STATUS, memory | open | |
 
 ## Queue
 
-H, I.
+I.
 
 ## Notes from iterations
 
@@ -359,6 +359,17 @@ nonzero, hence `E'(ℚ)` finite. The points `(3, 4)`, `(3, −5)` of `E'` give `
 `Hom.ofIsogeny_comp_ofIsogeny`, `ofIsogeny_dual_comp_ofIsogeny`), so `φ_* c = 0` (D), so
 `c ∈ Ш(E)[φ] = 0` (G). Here `Ш(E)` is `WE.shafarevichTateGroup τ`; then pass to `E27Q.sha` (TauCeti
 `sha_eq_shafarevichTateGroup`, as in `finite_selmerGroup_place`) and, if needed, `ShaTransfer.lean`.
+
+**Iteration 28 (28 Nov 2026).** H done (`Sha27ThreeSha.lean`): **`sha_torsionBy_three_E27Q :
+AddSubgroup.torsionBy E27Q.sha 3 = ⊥`**, standard three axioms. No change of variables was needed: `phi27` is
+built on `E27Q` itself, so TauCeti's `sha_eq_shafarevichTateGroup` (with `τ₀ = fun _ ↦ IsSepClosed.lift`) is the
+only bridge. The chain: `ofIsogeny_dual_comp_ofIsogeny` + `shafarevichTateMap_comp` / `_nsmul` / `_id` give
+`φ̂_*φ_* c = 3c`; D and G finish. Lean notes: `AddSubgroup.torsionBy A n` takes `n : ℤ`, so with a literal `3`
+the membership is `(3 : ℤ) • c = 0` by definition (`torsionBy.nsmul_iff` only matches `↑(n : ℕ)`); then
+`← natCast_zsmul` and `exact_mod_cast`. Also: `natCard_sha_E27Q_eq_one` by Cauchy (Mathlib
+`exists_prime_addOrderOf_dvd_card'`) from `Ш` finite and `Ш[p] = 0` for primes `p ≥ 5`, and
+`birchSwinnertonDyer_27a3_of_sha_primes`: BSD for 27a3 now rests on exactly those two inputs. **For I:** the
+records listed in the prompt; then the promise.
 
 ## Questions for the owner
 
