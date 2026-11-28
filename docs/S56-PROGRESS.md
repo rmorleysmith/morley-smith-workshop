@@ -726,11 +726,16 @@ The author asked for the descents first, toward the last BSD input `#Ш = 1`. **
   `2^rank·#E(ℚ)[2] = 1` (from S52's `range_μ_curve27a3Model_eq_bot`) the 2-descent identity of S51
   (`ShaTwo.sha_torsionBy_two_eq_bot`) gives `Ш[2] = 0`.
 
+**Transfer to the curve itself** (`S56/ShaTransfer.lean`, standard axioms). A change of variables is an isogeny of
+degree one (TauCeti's `variableChangeIsogeny`) whose inverse is the isogeny of `C⁻¹`, so the induced maps on Ш
+(TauCeti's `shafarevichTateMap`) are inverse: `shaEquivOfVariableChange : Ш(W₁) ≃+ Ш(W₂)`. Hence
+**`sha_torsionBy_two_E27Q : Ш(E/ℚ)[2] = 0`** for `E27Q`, the curve of `birchSwinnertonDyer_27a3_of_sha`, and
+`natCard_sha_E27Q : #Ш(E27Q) = #Ш(model)`.
+
 Still open for `#Ш = 1`: `Ш[3]` (3-isogeny descent; TauCeti has the isogeny Selmer structure in
-`GaloisCohomology/Selmer/Isogeny/`), the other primes and finiteness (Rubin), and the transfer from the model to
-`E27Q` (a grep of TauCeti at the current pin on 28 Nov 2026 for `sha` together with `variableChange`, `AddEquiv`, `congr`
-found no lemma moving `Ш` along a change of variables; `Ш` is defined in
-`GaloisCohomology/Selmer/NumberField.lean`).
+`GaloisCohomology/Selmer/Isogeny/`), and the other primes and finiteness (Rubin). The 3-isogeny
+descent is set out in `docs/CS-SHA3-27.md`: `E' : y² + y = x³ − 7`, targets `#Sel_φ ≤ 3`, `#Sel_φ̂ ≤ 1`, and four
+bridges between TauCeti's Galois cohomology and explicit arithmetic.
 
 ## Ledger additions
 
@@ -771,3 +776,5 @@ found no lemma moving `Ш` along a change of variables; `Ш` is defined in
   (`birchSwinnertonDyer_27a3_of_sha`, `[Lean]` given that input).
 - `sha_torsionBy_two_curve27a3Model` ⟹ `Ш(27a3)[2] = 0` for the model `y² = x³ + 1/4`: `Sel₂ = 1`, the class of
   `∛2 − 1` failing the local condition at `ℚ₂` (`[Lean]`).
+- `sha_torsionBy_two_E27Q` ⟹ `Ш(E/ℚ)[2] = 0` for 27a3 as TauCeti's BSD statement reads it, through
+  `shaEquivOfVariableChange` (`[Lean]`).

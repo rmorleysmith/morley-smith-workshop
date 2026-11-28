@@ -34,13 +34,41 @@ input `#Ш = 1` of `birchSwinnertonDyer_27a3_of_sha`.
 5. Local orders: `#H¹_φ(ℚ_v)·#H¹_φ̂(ℚ_v) = #E(ℚ_v)[φ]·#E'(ℚ_v)[φ̂]·|3|_v^{−1}` at finite `v`, and the real-place factor
    from the periods (TauCeti `Selmer/Isogeny/Local.lean`). At `v = 3` the factor `|3|₃^{−1} = 3` is where the work is.
 
-## What is missing
+## The numbers (`scripts/numerics/s56_isogeny3_27.py`, 28 Nov 2026)
 
-- `E'` as an explicit curve (Vélu's formulas for the quotient by `⟨T⟩`; to compute and check by script before
-  Lean).
-- The unramified Kummer classes at `p ≠ 3` (step 3).
-- The local image at `ℚ₃` of one of the two Kummer maps (step 5); with the product formula, that determines both.
-- Step 1's identification, if TauCeti does not state it.
+- Vélu's formulas for `⟨T⟩`, `T = (0, 0)`, give **`E' : y² + y = x³ − 7`**, `Δ(E') = −3⁹`; the Vélu map lands on `E'`
+  over `𝔽_p` (checked at five primes); `#E(𝔽_p) = #E'(𝔽_p)` for good `p < 200`.
+- `E'(ℚ) = ⟨(3, 4)⟩ ≅ ℤ/3` (the gcd of `#E'(𝔽_p)` is 3; rank 0 is shared with `E`). Since `E'[φ̂] ≅ μ₃` has no
+  rational point but `(3, 4)`, `φ̂` maps `E'(ℚ)` onto `E(ℚ) = ⟨T⟩`.
+- So `[E'(ℚ) : φE(ℚ)] = 3` and `[E(ℚ) : φ̂E'(ℚ)] = 1`, and `Ш(E)[3] = 0` follows from **`#Sel_φ ≤ 3`** and
+  **`#Sel_φ̂ ≤ 1`**.
+- `Sel_φ̂ ⊆ ℚ^×/ℚ^{×3}` unramified outside 3 is contained in the classes of `1, 3, 9` (`−1` is a cube); the whole
+  content of the `φ̂` side is that **3 is not in the local image at `ℚ₃`**.
+
+## What is missing (four bridges)
+
+1. **Kernels as Galois modules.** `E[φ] = ⟨T⟩ ≅ ℤ/3` with trivial action, and `E'[φ̂] ≅ μ₃`. *In TauCeti*:
+   `kerCoeffWeilPairing` identifies `E'(ℚˢ)[φ̂]` with `Hom(E(ℚˢ)[φ], μ₃)` as discrete Galois modules
+   (`GaloisCohomology/WeilPairing/Isogeny.lean`). *To build*: `E(ℚˢ)[φ] = ⟨T⟩` with trivial action (from
+   `ker_veluIsogeny`), hence `E'[φ̂] ≅ μ₃`, and the transport of `H¹` along these isomorphisms.
+2. **Unramified Kummer classes.** *In TauCeti*: under `kummerIso`, the classes of `H¹(G_K, μₙ)` unramified outside `S`
+   are exactly `K(S, n)` (`kummerMap_mem_unramifiedOutsideKummerCohomology_iff`,
+   `NumberTheory/DedekindDomain/Kummer/SelmerGroup.lean`; local form `kummerMap_mem_unramifiedH1_iff`), and
+   `φ`-Selmer classes are unramified at good places prime to `deg φ` (`Selmer/Isogeny/Unramified.lean`). *To
+   build*: the assembly giving `Sel_φ̂ ⊆ {1, 3, 9}`.
+3. **The local image at `ℚ₃`** of the Kummer map of `φ̂`, and the computation that it misses the class of 3. *In
+   TauCeti*: the order of the local image (`natCard_range_kummerMap`, `Selmer/Isogeny/Local.lean`) and the Kummer
+   character of a function (`Isogeny/KummerCharacter.lean`, a route to the classical `δ(P) = f(P)`). *To build*:
+   the explicit image, or an order count at `ℚ₃` that excludes 3.
+4. **`#Sel_φ ≤ 3`.** Either the classes of `Hom(G_ℚ, ℤ/3)` unramified outside 3 number 3 (`ℚ(ζ₉)⁺` is the only
+   cyclic cubic field unramified outside 3), or TauCeti's orthogonality bound at `S = {3}` applied to `φ̂`,
+   `[Sel_φ̂^S : Sel_φ̂]·[Sel_φ : Sel_φ,S] ≤ [H¹(ℚ₃, E'[φ̂]) : H¹_φ̂(ℚ₃)]`, together with `Sel_φ,S = 0`: an everywhere
+   unramified homomorphism `G_ℚ → ℤ/3` is trivial (Minkowski; Mathlib's `NumberField.abs_discr_gt_two`). *To
+   build*: the passage from an unramified class to a cubic field of discriminant `±1`.
+
+Searched 28 Nov 2026: octo (Mathlib corpus; no TauCeti corpus is installed) on the five phrases of these bridges,
+then grep of TauCeti for `rootsOfUnity`, `WeilPairing`, `unramified` with `Kummer` in the elliptic-curve and
+number-theory folders. The hits are the ones named above.
 
 ## What to read
 

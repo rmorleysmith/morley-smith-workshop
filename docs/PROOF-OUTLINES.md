@@ -5687,4 +5687,7 @@ norm gives an even valuation.
 5. **Points.** `x³ + 1/4 ≠ 0` over `L` (`3·v(x) ≠ 2`), so the image of `(x, y)` is `[x − T]`.
 6. **Conclusion.** `[η] ∉` local condition at `ℚ₂` ⟹ `Sel₂ = 1`; `2^r·#E[2] = 1` (S52) ⟹ `Ш[2] = 0` (S51's descent
    identity).
+7. **Transfer** (`S56/ShaTransfer.lean`). The change of variables `y ↦ y + 1/2` is an isogeny of degree one with
+   inverse the isogeny of the inverse change; the induced maps on Ш are inverse, so `Ш(E27Q)[2] = 0` and
+   `#Ш(E27Q) = #Ш(model)`.
 
