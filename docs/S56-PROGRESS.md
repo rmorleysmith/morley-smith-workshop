@@ -508,6 +508,17 @@ this is the trace of Frobenius on `Hᵏ(Eⁿ) = Λᵏ(H¹(E)^{⊕n})` is Künnet
   lie inside the 21. No Frobenius or reflection acts on `rationalHodge` in Lean; no Hodge count for `E_ρ⁴` is in
   Lean (`rationalHodge` is instantiated at the lattice of `E_i` only).
 
+**The Euler-product step at `i`, from the lattice, for every rung** (`S56/RungMultiplicative.lean`,
+`s56_multiplicative.py`). `mem_gaussFibre_iff`, `primary_iff`: the fibre of `N` is the set of Gaussian integers of
+norm `N` that are `≡ 1 (mod 2 + 2i)`. `rung4_cast`: `rung4 j N = 2·c_j(N)`, `c_j(N) = Σ αʲ` over the fibre.
+**`rung4_mul_coprime`: `2·rung4 j (MN) = rung4 j M · rung4 j N` for coprime `M`, `N` and every `j`** (`cG_mul`:
+`c_j` is multiplicative). Multiplication is a bijection fibre(M) × fibre(N) → fibre(MN): injective because the only
+primary unit is 1 (`eq_of_mul_eq`), surjective by `gcd(γ, M)` and Bézout (`exists_split`, no valuations), on
+Mathlib's `GaussianInt` as a Euclidean domain. Not in Lean, `[script]`: the prime powers
+(`c_j(p^{e+1}) = c_j(p)c_j(p^e) − pʲc_j(p^{e−1})` at a split prime; `c_j(p^{2e}) = (−p)^{je}`, odd powers 0, at an
+inert prime; `c_j(2^e) = 0`), which need the fibre of `p^e`. At `ρ` the same proof needs `ℤ[ω]` as a Euclidean
+domain (not searched for) and the six units.
+
 ## Ledger additions
 
 - `rung_frobenius` ⟹ the Dirichlet series of the `k`-th rung has Euler factor `(1 − πᵏp^{−s})^{−1}(1 − π̄ᵏp^{−s})^{−1}`
