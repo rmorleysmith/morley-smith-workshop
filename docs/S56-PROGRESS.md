@@ -588,6 +588,24 @@ Direction (paraphrase): discharge the inputs of BSD for 27a3 in the order A (the
 `L`-function), B (multiplicativity at `ρ`), C (the real period); state the results in the lattice framework of the
 ladder, and aim at a uniform theorem per rung, the same statement at both tori and for every power.
 
+**C, the real period** (`S56/Period27.lean`, `Period27Lattice.lean`, `s56_period27.py`).
+**`realPeriod27 : E27Q.minimalRealPeriod = √3·Γ(1/3)³/(2π)`**, the `realPeriod` field of `BSDInputs27` literally.
+- The curve: `isGlobalMinimal_E27Q` (`Δ = −27` is not divisible by a twelfth power), so the period of this equation
+  is the minimal one (TauCeti's `IsGlobalMinimal.minimalRealPeriod_eq`); the two-torsion polynomial is `4x³ + 1`,
+  with one real root `−c`, `c = 2^{−2/3}`, and TauCeti's `realPeriod_eq_integral_of_one_real_root` gives
+  `Ω = 2∫_{−c}^∞ dx/√(4x³ + 1)`.
+- The integral (`two_mul_integral_cubic`): split at 0; the left piece is `c·B(1/3, 1/2)/3`, the right piece
+  `c·B(1/3, 1/6)/3` (Euler's two beta integrals, TauCeti's `integral_one_sub_rpow_rpow`,
+  `integral_rpow_mul_one_add_rpow`).
+- The gamma identity (`beta_sum_eq`): duplication at `1/3` and `1/6`, reflection at `1/3` (Mathlib).
+- In the lattice framework: `periodLattice_E27C_smul`: the complex period lattice of the curve is fixed by
+  multiplication by every sixth root of unity (`j = 0`). Not proved: that `Ω` is the positive generator of the real
+  points of that lattice, so that the lattice is `Ω·ℤ[ω]`; nothing in the libraries joins `realPeriod` (a real
+  integral) to `periodLattice` (grep of TauCeti's elliptic-function files for `realPeriod`, 28 Nov 2026: no hit).
+- For the central value: TauCeti has Weierstrass `ζ`, `σ`, the Legendre relation, the addition theorem, torsion
+  and the uniformisation (`Analysis/SpecialFunctions/Elliptic/`), and `EisensteinSeries/DivisionValues.lean`,
+  `WeightOne/Weighted.lean`; listed by grep, statements not yet read.
+
 ## Ledger additions
 
 - `rung_frobenius` ⟹ the Dirichlet series of the `k`-th rung has Euler factor `(1 − πᵏp^{−s})^{−1}(1 − π̄ᵏp^{−s})^{−1}`
