@@ -1,6 +1,7 @@
 module
 
 public import TauTrack.CauchyDirichlet.Bell
+public import TauTrack.CauchyDirichlet.Basic
 public import TauCeti.RingTheory.WittVector.Big.Basic
 import Mathlib.Tactic
 
@@ -28,6 +29,12 @@ Dirichlet algebra, the power series with constant term `1`:
   `heckePoly_eq_wittSeries` (`1 − (α + β)X + αβX² = E([α] + [β])`), the local `L`-polynomial of
   an eigenform with Satake parameters `α, β` is the Witt vector `[α] + [β]`, and the local
   `L`-polynomial of the Rankin–Selberg product of two eigenforms is the Witt product.
+* `wittSeries_versch`: **the Verschiebung is the substitution `q ↦ qⁿ`.** With
+  `(V_n x)_m = x_{m/n}` for `n ∣ m` and `0` otherwise, `E(V_n x) = V_n E(x)`, the operator `V_n` of
+  `CauchyDirichlet/Basic.lean`. In particular `E(V_n [a]) = 1 − a Xⁿ` (`wittSeries_versch_teichmuller`),
+  the local factor of a prime of residue degree `n`.
+* `ghostPolynomial_versch_teichmuller`: the ghost components of `V_n [a]` are `n a^{m/n}` at
+  multiples of `n` and `0` elsewhere.
 
 The identification of `W(R)` with `(1 + X R⟦X⟧, ×)` is classical (Witt 1937; Cartier; see
 Hazewinkel, *Witt vectors. Part 1*, 2009). The big Witt ring and its ghost map are TauCeti's.
@@ -412,5 +419,102 @@ theorem wittSeries_rankinSelberg (α β γ δ : R) :
     teichmuller_mul, wittSeries_add, wittSeries_add, wittSeries_add, wittSeries_teichmuller,
     wittSeries_teichmuller, wittSeries_teichmuller, wittSeries_teichmuller]
   ring
+
+/-! ## Verschiebung -/
+
+/-- The Verschiebung on coordinates: `(V_n x)_m = x_{m/n}` if `n ∣ m`, else `0`. -/
+def vers (n : ℕ) (x : ℕ → R) : ℕ → R := fun m => if n ∣ m then x (m / n) else 0
+
+theorem wittProd_vers {n : ℕ} (hn : n ≠ 0) (x : ℕ → R) (M : ℕ) :
+    wittProd (vers n x) (n * M) = V n (wittProd x M) := by
+  have hpos := Nat.pos_of_ne_zero hn
+  rw [V_eq_expand hn, wittProd, wittProd, map_prod]
+  have himg : (Finset.Icc 1 M).image (n * ·) ⊆ Finset.Icc 1 (n * M) := by
+    intro k hk
+    simp only [Finset.mem_image, Finset.mem_Icc] at hk ⊢
+    obtain ⟨i, ⟨hi1, hiM⟩, rfl⟩ := hk
+    exact ⟨Nat.one_le_iff_ne_zero.mpr (mul_ne_zero hn (by omega)), Nat.mul_le_mul_left n hiM⟩
+  rw [← Finset.prod_subset himg, Finset.prod_image fun i _ j _ h => Nat.eq_of_mul_eq_mul_left hpos h]
+  · refine Finset.prod_congr rfl fun i _ => ?_
+    simp only [vers, dvd_mul_right, ite_true, Nat.mul_div_cancel_left _ hpos, map_sub, map_one,
+      map_mul, expand_C, map_pow, expand_X, pow_mul]
+  · intro k _ hk
+    have : ¬ n ∣ k := by
+      rintro ⟨i, rfl⟩
+      refine hk (Finset.mem_image.mpr ⟨i, ?_, rfl⟩)
+      simp only [Finset.mem_Icc] at *
+      exact ⟨Nat.one_le_iff_ne_zero.mpr fun h => by simp [h] at *,
+        (Nat.mul_le_mul_left_iff hpos).mp ‹_ ∧ _›.2⟩
+    simp [vers, this]
+
+/-- **The Verschiebung is the substitution `q ↦ qⁿ`**: `E(V_n x) = V_n E(x)`. -/
+theorem wittSeries_vers {n : ℕ} (hn : n ≠ 0) (x : ℕ → R) :
+    wittSeries (vers n x) = V n (wittSeries x) := by
+  have hpos := Nat.pos_of_ne_zero hn
+  ext m
+  rw [coeff_wittSeries _ (show m ≤ n * m from Nat.le_mul_of_pos_left m hpos), wittProd_vers hn,
+    coeff_V, coeff_V]
+  split_ifs with h
+  · exact (coeff_wittSeries x (Nat.div_le_self m n)).symm
+  · rfl
+
+/-- The Verschiebung on Witt vectors. -/
+noncomputable def versch (n : ℕ) (x : BigWittVector ⊤ R) : BigWittVector ⊤ R :=
+  BigWittVector.mk' (vers n x.coeff)
+
+theorem coeff_versch_of_pos (n : ℕ) (x : BigWittVector ⊤ R) {m : ℕ} (hm : 0 < m) :
+    (versch n x).coeff m = vers n x.coeff m := by
+  rw [versch, BigWittVector.coeff_mk']
+  exact Set.indicator_of_mem (SetLike.mem_coe.2 (TruncationSet.mem_top.mpr hm)) _
+
+theorem wittSeries_versch {n : ℕ} (hn : n ≠ 0) (x : BigWittVector ⊤ R) :
+    wittSeries (versch n x).coeff = V n (wittSeries x.coeff) := by
+  rw [← wittSeries_vers hn]
+  exact wittSeries_congr fun m hm => coeff_versch_of_pos n x hm
+
+theorem vers_teichmuller {n : ℕ} (hn : n ≠ 0) (a : R) {m : ℕ} (hm : 0 < m) :
+    vers n (teichmuller a).coeff m = (Pi.single n a : ℕ → R) m := by
+  simp only [vers, coeff_teichmuller]
+  by_cases h : n ∣ m
+  · obtain ⟨j, rfl⟩ := h
+    rw [ite_eq_left ⟨j, rfl⟩, Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero hn)]
+    by_cases hj : j = 1
+    · subst hj; simp
+    · rw [Pi.single_eq_of_ne hj, Pi.single_eq_of_ne]
+      intro h'
+      exact hj (by
+        have := Nat.eq_of_mul_eq_mul_left (Nat.pos_of_ne_zero hn) (h'.trans (mul_one n).symm)
+        exact this)
+  · rw [ite_eq_right h, Pi.single_eq_of_ne]
+    rintro rfl
+    exact h dvd_rfl
+
+/-- **`E(V_n [a]) = 1 − a Xⁿ`**: the local factor of a prime of residue degree `n`. -/
+theorem wittSeries_versch_teichmuller {n : ℕ} (hn : n ≠ 0) (a : R) :
+    wittSeries (versch n (teichmuller a)).coeff = 1 - C a * X ^ n := by
+  rw [wittSeries_versch hn, wittSeries_teichmuller, V_eq_expand hn, map_sub, map_one, map_mul,
+    expand_C, expand_X]
+
+/-- The ghost components of `V_n [a]`: `n a^{m/n}` if `n ∣ m`, else `0`. -/
+theorem ghostPolynomial_versch_teichmuller {n : ℕ} (hn : n ≠ 0) (a : R) {m : ℕ} (hm : m ≠ 0) :
+    ghostPolynomial m (versch n (teichmuller a)).coeff = if n ∣ m then (n : R) * a ^ (m / n) else 0 := by
+  rw [ghostPolynomial_eq_sum]
+  have hc : ∀ d ∈ m.divisors, (versch n (teichmuller a)).coeff d = (Pi.single n a : ℕ → R) d :=
+    fun d hd => by
+      rw [coeff_versch_of_pos n _ (Nat.pos_of_mem_divisors hd), vers_teichmuller hn a
+        (Nat.pos_of_mem_divisors hd)]
+  rw [Finset.sum_congr rfl fun d hd => by rw [hc d hd]]
+  split_ifs with h
+  · rw [Finset.sum_eq_single n]
+    · simp
+    · intro d _ hd
+      rw [Pi.single_eq_of_ne hd, zero_pow (Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero hm)
+        (Nat.dvd_of_mem_divisors ‹_›)) (Nat.pos_of_mem_divisors ‹_›)).ne', mul_zero]
+    · intro hn'
+      exact absurd (Nat.mem_divisors.mpr ⟨h, hm⟩) hn'
+  · refine Finset.sum_eq_zero fun d hd => ?_
+    have : d ≠ n := by rintro rfl; exact h (Nat.dvd_of_mem_divisors hd)
+    rw [Pi.single_eq_of_ne this, zero_pow (Nat.div_pos (Nat.le_of_dvd (Nat.pos_of_ne_zero hm)
+      (Nat.dvd_of_mem_divisors hd)) (Nat.pos_of_mem_divisors hd)).ne', mul_zero]
 
 end TauTrack.CauchyDirichlet
