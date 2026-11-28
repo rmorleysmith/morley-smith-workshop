@@ -149,3 +149,33 @@ These are directions, not results. Each item names what is already in our tree a
    * The base change of `ψ` back to `K` gives `L(ψ^j)L(ψ̄^j)`, again a Dirichlet product, whose Bell series at a split `p` are four geometric series.
    * So the whole ladder is generated, under the Witt operations of item 1, by the characters of `K`. Eta quotients enter only through their `q`-expansions, which live in the `q`-expansion module.
 
+## 6. S57 in Lean (28 Nov 2026, night)
+
+Items 1, 2, 3, 5, 6 and 7 of §5 now have Lean files in `tau-track/TauTrack/CauchyDirichlet/`. All build with the standard axioms only. Item 4 (weight 3/2) is for later. `scripts/numerics/cauchy_dirichlet_linear_algebra.py` Part 4 checks items 1, 2, 3 and 6 numerically `[script]`.
+
+1. **Big Witt vectors** (`Witt.lean`). The map is `E(x) = ∏_{n≥1} (1 − x_n Xⁿ)` on TauCeti's `BigWittVector ⊤ R`.
+   * `theta_wittSeries`: the ghost components are the logarithmic derivative, `θE(x) = −(∑ w_n(x)Xⁿ)·E(x)` with `θ = X d/dX`.
+   * `wittSeries_add`: Witt addition is multiplication of local factors over every commutative ring. Over a ring without additive torsion the logarithmic derivative determines the series (`eq_of_theta_eq`). The general case follows from the universal ring `ℤ[x_n, y_n]`.
+   * `wittSeries_injective`; `E([a]) = 1 − aX`; `[a][b] = [ab]`.
+   * `heckePoly_eq_wittSeries`: `1 − (α+β)X + αβX² = E([α] + [β])`. `wittSeries_rankinSelberg`: the Witt product `([α]+[β])([γ]+[δ])` gives the Rankin–Selberg local factor.
+   * `wittSeries_versch`: the Witt Verschiebung is the Cauchy-side operator `q ↦ qⁿ`, `E(V_n x) = V_n E(x)`. So `E(V_n[a]) = 1 − aXⁿ`.
+   * TauCeti's big Witt folder has no link to power series (no "PowerSeries" in `Big/`, listed 28 Nov 2026). Its Frobenius and Verschiebung are announced in `TruncationSet.lean` but not yet defined.
+2. **The operator Bell series** (`OperatorBell.lean`). `heckeBell_mul`: `(1 − T_pY + p^{k−1}Y²)·∑ T_{pᵉ}Yᵉ = 1` in `(End ℂ⟦q⟧)⟦Y⟧`, on every `q`-series, with no modular form chosen. `heckeSeries_coprime_mul`: `T_mT_n = T_{mn}` for coprime `m, n`. The abstract sieve `mul_bellOf_eq_one` holds in any ring with central `c`. Brandt prime-power matrices satisfy the same identity with `c = p` (`brandtBell_mul`).
+3. **Isogeny cycles** (`IsogenyCycles.lean`). `heckeCycle_eq_gauss`: `[T_n]/4 = g(n)·[E×0] + n·g(n)·[0×E]` with `g = ζ * χ₄`. Formally, `∑ [T_n]/4·n^{−s} = ζ_{ℚ(i)}(s)[E×0] + ζ_{ℚ(i)}(s−1)[0×E]`.
+   * Both coordinates are multiplicative. Their local factors are `1/((1−X)(1−χ₄(p)X))` and `1/((1−pX)(1−χ₄(p)pX))`, and both are formal Euler products.
+   * `r₂_mul_of_coprime`: `r₂(m)r₂(n) = 4r₂(mn)`.
+   * So the Bell map separates the isogeny classes of `E_i × E_i` by prime.
+5. **Congruences** (`Congruence.lean`).
+   * `map_eq_of_hecke`: if a ring map identifies `(f(p), c_p)` with `(g(p), d_p)` at every prime, it identifies `f` and `g` everywhere.
+   * `ramanujanTau_modEq_iff_prime`: `τ ≡ σ₁₁ (mod 691)` holds everywhere if and only if it holds at primes.
+   * The Witt reading: modulo 691 the local factor of `Δ` is `E([1] + [p^{11}])`, the local factor of `E₁₂` (`heckePoly_tau_mod_691`). Modulo 5 the level-11 newform has `E([1] + [p])` at `p ≠ 11` (`heckePoly_newform11_mod_5`). An Eisenstein congruence says that the Satake parameters reduce to the Teichmüller vectors of `1` and `p^{k−1}`.
+6. **Redheffer** (`Redheffer.lean`). `det_redheffer`: `det R_N = M(N)` for `N ≥ 1`. It comes from a general statement, `det_updateCol_transpose_dirichletMatrix`: if `g(1) = 1` and `g * h = 1`, then the transposed divisor matrix of `g` with its first column replaced by ones has determinant `∑_{n≤N} h(n)`. So every invertible arithmetic function has a Redheffer matrix whose determinant is the summatory function of its inverse.
+7. **The CM ladder** (`CMLadder.lean`). The local factor of rung `j` at `i` is the induction formula `E(⊕_{𝔭|p} V_{f_𝔭}[ψ(𝔭)ʲ])`:
+   * at split `p`, `E([πʲ] + [π̄ʲ])`;
+   * at inert `p`, `E(V₂[(−p)ʲ])`;
+   * at `2`, `E(0)`.
+
+   In ghost coordinates the Adams operation `ψ^j` (`w_m ↦ w_{mj}`) commutes with `V₂` for odd `j`. For `j = 2i` it gives `[βⁱ] + [βⁱ]`. So the ladder is `Ind_K(ψʲ)`, and it equals `ψ^j(Ind_K ψ)` exactly for odd `j`. The even case is the Witt identity `F₂V₂ = 2`.
+
+Credits: Witt (1937), Cartier, Hazewinkel's survey (2009) for the power-series model; Hecke (1937) for the operator identities; Redheffer (1977); Ramanujan (1916) for 691; Hecke characters and the induction formula are classical. No novelty is claimed.
+

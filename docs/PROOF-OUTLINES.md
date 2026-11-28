@@ -1258,9 +1258,50 @@ the Eisenstein series are common eigenvectors with eigenvalue `σ_{k−1}(n)`
 
 So the picture is: The Dirichlet algebra acts on `q`-series through `V` alone (weight "one", no `U`); the Hecke
 operators are the Dirichlet convolution of the family `a ↦ a^{k−1}V_a` with the family `d ↦ U_d`.
-Not proved here: the multiplication rule `T_mT_n = ∑_{d ∣ (m,n)} d^{k−1}T_{mn/d²}` for `heckeSeries`
-(TauCeti has Hecke multiplicativity for modular forms); that a normalised common eigenvector has
-multiplicative coefficients. Standard axioms only.
+The multiplication rule for `heckeSeries` is now proved in two parts (S57(b), `OperatorBell.lean`):
+`T_mT_n = T_{mn}` for coprime `m, n`, and `T_pT_{p^{e+1}} = T_{p^{e+2}} + p^{k−1}T_{pᵉ}`. That a
+normalised common eigenvector has multiplicative coefficients is `EigenSeries.lean`. Standard axioms
+only.
+
+### S57. The Dirichlet algebra programme (`Witt.lean`, `OperatorBell.lean`, `IsogenyCycles.lean`, `Congruence.lean`, `CMLadder.lean`, `Redheffer.lean`, 28 Nov 2026, night)
+
+**(a) Big Witt vectors.** `E(x) = ∏ (1 − x_n Xⁿ)`, as the coefficientwise limit of the finite
+products (`wittProd`; coefficient `m` is stable from `M = m` on).
+
+| Step | Outline |
+|---|---|
+| ghost identity | `θ(1 − aXᵈ) = −(∑_{k≥1} d aᵏ X^{dk})(1 − aXᵈ)`; `θ` is a derivation, so `θ∏ = −(∑ gᵢ)∏`; the sum of the factor ghosts up to `M` agrees with `∑ w_n Xⁿ` below degree `M` |
+| uniqueness | if `θF = −gF`, `θH = −gH`, `g(0) = 0`, `F(0) = H(0)`: then `n f_n = −∑_{i≥1} g_i f_{n−i}` and strong induction, cancelling `n` (no additive torsion) |
+| addition | ghost is additive, so `E(x+y)` and `E(x)E(y)` have the same `θ`-equation; general `R` by pushing the universal pair over `ℤ[x_n, y_n]` along `eval₂` (`wittSeries_map`, `BigWittVector.map`) |
+| injectivity | `[Xⁿ]E(x) = [Xⁿ]∏_{k<n} − x_n`; induction on `n` |
+| Teichmüller | `[a]` has one coordinate; ghosts `aⁿ`; `[a][b] = [ab]` by `ghostMap_injective` over `ℤ[a, b]` and naturality |
+| Verschiebung | `∏_{k ≤ nM}(1 − (V_n x)_k X^k)`: factors with `n ∤ k` are `1`; reindex by `k = ni`; `expand` is a ring map |
+
+**(b) Operator Bell series.** `T_{pᵉ} = ∑_{i≤e} p^{i(k−1)}V_{pⁱ}U_{p^{e−i}}` from `heckeSeries_eq_sum`
+and `Nat.divisors_prime_pow`. Apply `T_p = U_p + p^{k−1}V_p`: `U_pV_1U_{pᵉ} = U_{p^{e+1}}`,
+`U_pV_{p^{i+1}} = V_{pⁱ}`, `V_pV_{pⁱ} = V_{p^{i+1}}`; the terms regroup into `T_{p^{e+2}} + p^{k−1}T_{pᵉ}`.
+Coprime: `U_dV_b = V_bU_d` when `(d, b) = 1`, and the divisors of `mn` are the products `ab`
+(`Nat.Coprime.mul_injOn_divisors`). The abstract sieve compares coefficients of
+`(1 − tY + cY²)·∑T_eYᵉ`.
+
+**(c) Isogeny cycles.** S48's `[T_n] = r₂(n)([E×0] + n[0×E])` and S54's `r₂(n) = 4∑_{d|n}χ₄(d)`
+(the `finsum` over `{a² + b² = n}` is S48's `Finset` count). `(ζ * h)(pᵉ) = ∑ h(p)ⁱ` for completely
+multiplicative `h`, so the recursion holds with `c = h(p)`, and the sieve gives the local factors.
+
+**(d) Congruences.** Push `f, g` along `φ`; multiplicative functions agree if they agree on prime
+powers; induction on `(e, e+1)` with the two recursions. For 691: `σ_{11}` obeys the recursion with
+`c = p^{11}`; the Witt reading is `heckePoly_eq_wittSeries` with `α = 1`, `β = p^{11}`.
+
+**(e) CM ladder.** Split: S56's `cG_split` at `e = 1` gives `c_j(p) = πʲ + π̄ʲ`, and `ππ̄ = p`. Inert:
+`c_j(p) = 0` and `χ₄(p)^{j+1}pʲ = −(−p)ʲ`. Ghosts of `V₂[β]`: `2β^{m/2}` at even `m`, else `0`; for odd
+`j`, `2 ∣ mj ⇔ 2 ∣ m`.
+
+**(f) Redheffer.** `D(g)` is lower triangular with diagonal `g(1)`, so `det D(g)ᵀ = 1`, and
+`D(h)ᵀD(g)ᵀ = D(gh)ᵀ = 1`. Cramer: `det(Aᵀ with column 0 := 𝟙) = cramer(Aᵀ, 𝟙)₀`, and
+`Aᵀ·cramer = det·𝟙` gives `cramer = D(h)ᵀ𝟙`, whose first coordinate is `∑_{j} h(j+1)`.
+Redheffer's matrix is the case `g = ζ`, `h = μ`.
+
+Standard axioms only. Numerical cross-checks: script Part 4.
 
 ## Level one and level eleven
 
