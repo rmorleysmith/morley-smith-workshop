@@ -3,27 +3,74 @@
 Loop prompt: `docs/RALPH-SHA3.md`. Sheet: `docs/CS-SHA3-27.md`. Started 28 Nov 2026 on the author's word (he
 was asked whether to run Ш[3] now as its own batch, and agreed).
 
+The work is on `E = E27Q : y² + y = x³` itself (not on S52's model), so no transfer is needed at the end, and
+`c₃(E) = 1` is already proved there (`tamagawaNumberAt_curve27_primeThree`, `S56/BSD27Local.lean`).
+
+## The route (fixed in iteration 1, after reading TauCeti's isogeny-Selmer files)
+
+Notation: `φ = veluIsogeny E Φ : E → E'`, `Φ = {O, T, −T}`, `T = (0, 0)`, `φ̂ = φ.dual`. All local conditions are
+indices of points (TauCeti `natCard_localCondition_selmerStructure`), so the local work at 3 is a count of points,
+done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) : φE₁(F)] / #E₁(F)[φ] =
+|c|⁻¹·c(E₂)/c(E₁)` for minimal models, `φ*ω₂ = cω₁`, `2 ≠ 0`).
+
+1. `E' = veluCurve E Φ = 27a1 : y² + y = x³ − 7` (A1), and `φ*ω' = ω`, so `c = 1` (A2).
+2. At `ℚ₃`: `c₃(E') = 3` (Tate's algorithm, type IV*; C1), so the Kummer ratio of `φ` is 3 and
+   `#H¹_φ(ℚ₃) = 3·#E(ℚ₃)[φ] = 9` (C2). TauCeti's product formula at a finite place,
+   `#H¹_φ·#H¹_φ̂ = #E(ℚ₃)[φ]·#E'(ℚ₃)[φ̂]·#(ℤ₃/3)`, with `E'(ℚ₃)[φ̂] = 0` (C3), gives `#H¹_φ̂(ℚ₃) = 1`.
+3. `E'[φ̂] ≅ μ₃` (TauCeti `kerCoeffWeilPairing`, since `E[φ] = Φ` is a trivial Galois module) and Kummer theory
+   (`kummerIso`, `kummerMap_mem_unramifiedOutsideKummerCohomology_iff`) put `Sel_φ̂` inside the classes of
+   `ℚ^×/ℚ^{×3}` unramified outside 3, i.e. `{1, 3, 9}` (B1). With `H¹_φ̂(ℚ₃) = 0` and 3 not a cube in `ℚ₃`:
+   `Sel_φ̂ = 0` (D).
+4. The class of 3 satisfies the `φ̂`-conditions away from 3 (unramified at good `p`, TauCeti
+   `localCondition_selmerStructure_eq_unramifiedKerCohomology`; `E'` has good reduction away from 3), so the
+   `φ̂`-Selmer group relaxed at 3 has index ≥ 3 over `Sel_φ̂` (B2).
+5. TauCeti's orthogonality bound for `φ̂` at `S = {3}` (with `dual_dual`):
+   `[Sel_φ̂^{3} : Sel_φ̂]·[Sel_φ : Sel_φ,{3}] ≤ [H¹(ℚ₃, μ₃) : H¹_φ̂(ℚ₃)] ≤ 9`, so `[Sel_φ : Sel_φ,{3}] ≤ 3` (F);
+   `Sel_φ,{3} = 0` because a homomorphism `G_ℚ → ℤ/3` unramified everywhere is trivial (Minkowski, E). So
+   `#Sel_φ ≤ 3`.
+6. `Ш(E)[φ] = 0`: `#Sel_φ = [E'(ℚ) : φE(ℚ)]·#Ш(E)[φ]` (`card_selmerGroup`), `φE(ℚ) = φΦ = 0` and
+   `(3, 4) ∈ E'(ℚ)` is nonzero, so the index is ≥ 3 (G). `Ш(E')[φ̂] = 0` from `Sel_φ̂ = 0`
+   (`selmerShaMap_surjective`). Then `Ш(E)[3] = 0` through `φ̂∘φ = [3]` (H).
+
 ## Stages
 
 | Stage | What | State | Lean / evidence |
 |---|---|---|---|
-| A | Setup: `T`, `Φ`, `φ = veluIsogeny`, `E'` coefficients, `E[φ] = Φ` trivial, `E'[φ̂] ≅ μ₃`, `φ̂ ∘ φ = [3]` | open | |
-| B | `Sel_φ̂` unramified outside 3 lies in `{1, 3, 9}` | open | |
-| C | Local image of `φ̂` at `ℚ₃` misses 3 and 9 | open | |
+| A1 | `Φ = {O, T, −T}`; Vélu's `X = x + 1/x²`, `Y = y − (2y+1)/x³`; `veluCurve E Φ = 27a1` | **done** | `S56/Sha27ThreeVelu.lean`: `kerΦ`, `three_nsmul_pointT`, `veluX_curve27`, `veluY_curve27`, `veluCurve_curve27` |
+| A2 | `φ*ω' = ω` | open | |
+| C1 | `c₃(27a1) = 3` (Tate, IV*) | open | |
+| C2 | Kummer ratio of `φ` over `ℚ₃` is 3; `#H¹_φ(ℚ₃) = 9` | open | |
+| C3 | `E'(ℚ₃)[φ̂] = 0`; `#H¹_φ̂(ℚ₃) = 1` | open | |
+| B1 | `E'[φ̂] ≅ μ₃`; `Sel_φ̂ ⊆ {1, 3, 9}` | open | |
 | D | `Sel_φ̂ = 0`, `Ш(E')[φ̂] = 0` | open | |
-| E | `Sel_φ,{3} = 0` (no unramified cubic characters of `G_ℚ`) | open | |
-| F | `#Sel_φ ≤ 3` (orthogonality bound at `S = {3}`) | open | |
+| B2 | class of 3 in `Sel_φ̂` relaxed at 3 | open | |
+| E | `Sel_φ,{3} = 0` (no everywhere-unramified cubic character of `G_ℚ`) | open | |
+| F | `#Sel_φ ≤ 3` | open | |
 | G | `Ш(E)[φ] = 0` | open | |
-| H | `Ш(E)[3] = 0`, then `torsionBy E27Q.sha 3 = ⊥`; BSD input restated | open | |
+| H | `Ш(E)[3] = 0`: `torsionBy E27Q.sha 3 = ⊥`; BSD input restated | open | |
 | I | Records: S56-PROGRESS, PROOF-OUTLINES, CS-SHA3-27, STATUS, memory | open | |
 
 ## Queue
 
-A, B, C, D, E, F, G, H, I (in that order; B and C may be taken in either order; E is independent of B–D).
+A2, C1, C2, C3, B1, D, B2, E, F, G, H, I.
 
 ## Notes from iterations
 
-(none yet)
+**Iteration 1 (28 Nov 2026).** Search: TauCeti `GaloisCohomology/Selmer/Isogeny/*` (Selmer group, descent
+sequence, `Sel_φ → Sel_n → Sel_φ̂` exact, local conditions as point indices, product formula at finite places,
+orthogonality bound), `Isogeny/Velu/*` (curve characterised, coefficients not computed),
+`Affine/Point/Index/Isogeny/Tamagawa.lean` (Kummer ratio = `|c|⁻¹·c₂/c₁`), `Isogeny/Differential.lean`
+(pullback of differentials), `Isogeny/Dual/Basic.lean` (`dual_dual`, `comp_dual`),
+`NumberField/Discriminant/RamifiedSupport/*` and `NumberField/GaloisCohomology/FiniteRamification.lean`
+(field unramified ⇒ class unramified; the converse needed for E is not yet located). The explicit Kummer map
+`δ(P) = f(P)` is not in TauCeti (`Isogeny/KummerCharacter.lean` has the character of a function only); the route
+above avoids it. Earlier batches: S56 `BSD27Local.lean` has `c₃(E) = 1` by TauCeti's Tate algorithm (pattern
+for C1), `ShaTransfer.lean` the change-of-variables transfer.
+
+A1 by hand: `T + T = (0, −1)`; `x(P ± T) = ((y or y+1)/x)² − x`, so `X = (2y² + 2y + 1)/x² − x = x + 1/x²`;
+`y(P + T) = −y³/x³ + y − 1`, `y(P − T) = −(y+1)³/x³ + y + 1`, so `Y = 3y + 1 − (2y+1)(x³+1)/x³ = y − (2y+1)/x³`;
+with `s = x³`, `Y² + Y = s − 4 + 3/s + 1/s² = X³ − 7`. In Lean the equation is
+`linear_combination (x³ − 2)²·(y² + y − x³)`.
 
 ## Questions for the owner
 
