@@ -16,7 +16,8 @@ twice the `N`-th coefficient of `F_k = Σ_α αᵏ q^{N(α)}`.
   (`eta32Series_eq_theta`: Jacobi's series times Gauss's), sorted by the parity of `a + t`.
 * `rung4_prime`, `rung4_of_mod_four`: at a prime `p = m² + 4k²`, `rung4 k p = 2·t_k(−2m, p)`; every
   rung vanishes off `N ≡ 1 (mod 4)`.
-* `rung4_two_prime`: `F₂ = η(4z)⁶` at the primes (`coeff_eta16Series_prime`, S54).
+* `rung4_two`: **`F₂ = η(4z)⁶`** at every `N`: Jacobi's series squared, sorted into the four parity
+  classes of the plane. (`rung4_two_prime` is the same at the primes, from S54.)
 * `rung4_frobenius`: **for a prime `p ≡ 1 (mod 4)` there is `π ∈ ℂ` with `π + π̄ = a_p(E_i)`,
   `π·π̄ = p`, and `[q^p]F_k = πᵏ + π̄ᵏ` for every `k`.**
 
@@ -193,6 +194,213 @@ theorem rung4_two_prime {p : ℕ} (hp : p.Prime) {m k : ℤ} (h : (p : ℤ) = m 
   rw [rung4_prime 2 hp h hm, coeff_eta16Series_prime hp h hodd]
   simp only [tr]
   linear_combination (-4 : ℤ) * h
+
+/-- **The second rung at `i` is `η(4z)⁶`**, at every `N`: `Σ α²·q^{N(α)} = η(4z)⁶`.
+
+`η(4z)⁶ = q·J(q⁴)²` with Jacobi's `J = P³`, the plane `(a, b)` with weight `(−1)^{a+b}ab`. The four
+parity classes of `(a, b)` are four copies of the lattice points: `(a + b − 1, (a − b)/2)` and its
+mirror for `a + b` even, `(±(a − b), (a + b − 1)/2)` for `a + b` odd. The weights add to
+`m² − 4k² − 2k`, and `Σ k = 0`. -/
+theorem rung4_two (N : ℕ) : rung4 2 N = 2 * coeff N eta16Series := by
+  have h4 : ∀ v, 0 ≤ ((4 : ℕ) : ℤ) * tri v := fun v ↦ mul_nonneg (by norm_num) (tri_nonneg v)
+  have f4 := finFib_mul 4 (by norm_num) finFib_tri
+  have h6 : (expand 4 (by norm_num) (pentagonalSeries ℤ)) ^ 6 =
+      expand 4 (by norm_num) (pentagonalSeries ℤ ^ 3) *
+        expand 4 (by norm_num) (pentagonalSeries ℤ ^ 3) := by
+    rw [map_pow]; ring
+  have hser : eta16Series = ser (fun p : ℤ × ℤ ↦ ((1 : ℕ) : ℤ) +
+      (((4 : ℕ) : ℤ) * tri p.1 + ((4 : ℕ) : ℤ) * tri p.2))
+      (fun p ↦ sg p.1 * p.1 * (sg p.2 * p.2)) := by
+    rw [eta16Series, h6, pentagonalSeries_pow_three, map_neg, neg_mul_neg,
+      expand_ser 4 (by norm_num) _ _ tri_nonneg, ser_mul _ _ _ _ h4 h4 f4 f4,
+      ← pow_one (X : ℤ⟦X⟧), X_pow_mul_ser 1 _ _ (fun v ↦ add_nonneg (h4 _) (h4 _))]
+  rw [hser, coeff_ser]
+  simp only [Nat.cast_ofNat, Nat.cast_one]
+  set S := {v : ℤ × ℤ | 1 + (4 * tri v.1 + 4 * tri v.2) = (N : ℤ)} with hS
+  have hSf : S.Finite := by
+    refine (finFib_prod _ _ h4 h4 f4 f4 ((N : ℤ) - 1)).subset fun v hv ↦ ?_
+    simp only [hS, Set.mem_ofPred_eq, Nat.cast_ofNat] at hv ⊢
+    omega
+  have hGf := gaussFibre_finite N
+  have s := finsum_mem_split2 hSf (fun v ↦ v.1) (fun v ↦ sg v.1 * v.1 * (sg v.2 * v.2))
+  have s0 := finsum_mem_split2
+    (hSf.subset Set.inter_subset_left : (S ∩ {v | v.1 % 2 = 0}).Finite) (fun v ↦ v.2)
+    (fun v ↦ sg v.1 * v.1 * (sg v.2 * v.2))
+  have s1 := finsum_mem_split2
+    (hSf.subset Set.inter_subset_left : (S ∩ {v | v.1 % 2 = 1}).Finite) (fun v ↦ v.2)
+    (fun v ↦ sg v.1 * v.1 * (sg v.2 * v.2))
+  beta_reduce at s s0 s1
+  have sgE : ∀ c : ℤ, sg (2 * c) = 1 := sg_two_mul
+  have sgO : ∀ c : ℤ, sg (2 * c + 1) = -1 := fun c ↦ by rw [sg_add_one, sg_two_mul]
+  have bEE : ∑ᶠ v ∈ S ∩ {v | v.1 % 2 = 0} ∩ {v | v.2 % 2 = 0}, sg v.1 * v.1 * (sg v.2 * v.2) =
+      ∑ᶠ v ∈ gaussFibre N, ((v.1 + 1) / 2 + v.2) * ((v.1 + 1) / 2 - v.2) := by
+    refine finsum_mem_bij (fun v ↦ (v.1 + v.2 - 1, (v.1 - v.2) / 2))
+      (fun v ↦ ((v.1 + 1) / 2 + v.2, (v.1 + 1) / 2 - v.2)) ?_ ?_ ?_ ?_ ?_
+    · rintro ⟨a, b⟩ hv
+      simp only [hS, gaussFibre, Set.mem_inter_iff, Set.mem_ofPred_eq] at hv ⊢
+      obtain ⟨⟨hv, ha⟩, hb⟩ := hv
+      obtain ⟨c, rfl⟩ : ∃ c, a = 2 * c := ⟨a / 2, by omega⟩
+      obtain ⟨d, rfl⟩ : ∃ d, b = 2 * d := ⟨b / 2, by omega⟩
+      rw [show (2 * c - 2 * d) / 2 = c - d by omega]
+      exact ⟨by linarith [two_mul_tri (2 * c), two_mul_tri (2 * d)], by omega⟩
+    · rintro ⟨m, k⟩ hv
+      simp only [hS, gaussFibre, Set.mem_inter_iff, Set.mem_ofPred_eq] at hv ⊢
+      obtain ⟨hv, h4'⟩ := hv
+      obtain ⟨j, rfl⟩ : ∃ j, m = 2 * j - 1 := ⟨(m + 1) / 2, by omega⟩
+      rw [show (2 * j - 1 + 1) / 2 = j by omega]
+      exact ⟨⟨by linarith [two_mul_tri (j + k), two_mul_tri (j - k)], by omega⟩, by omega⟩
+    · rintro ⟨a, b⟩ hv
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq] at hv
+      simp only [Prod.mk.injEq]; omega
+    · rintro ⟨m, k⟩ hv
+      simp only [gaussFibre, Set.mem_ofPred_eq] at hv
+      simp only [Prod.mk.injEq]; omega
+    · rintro ⟨a, b⟩ hv
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq] at hv
+      obtain ⟨⟨-, ha⟩, hb⟩ := hv
+      obtain ⟨c, rfl⟩ : ∃ c, a = 2 * c := ⟨a / 2, by omega⟩
+      obtain ⟨d, rfl⟩ : ∃ d, b = 2 * d := ⟨b / 2, by omega⟩
+      simp only
+      rw [sgE, sgE, show (2 * c + 2 * d - 1 + 1) / 2 = c + d by omega,
+        show (2 * c - 2 * d) / 2 = c - d by omega]
+      ring
+  have bOO : ∑ᶠ v ∈ S ∩ {v | v.1 % 2 = 1} ∩ {v | v.2 % 2 = 1}, sg v.1 * v.1 * (sg v.2 * v.2) =
+      ∑ᶠ v ∈ gaussFibre N, ((1 - v.1) / 2 + v.2) * ((1 - v.1) / 2 - v.2) := by
+    refine finsum_mem_bij (fun v ↦ (1 - v.1 - v.2, (v.1 - v.2) / 2))
+      (fun v ↦ ((1 - v.1) / 2 + v.2, (1 - v.1) / 2 - v.2)) ?_ ?_ ?_ ?_ ?_
+    · rintro ⟨a, b⟩ hv
+      simp only [hS, gaussFibre, Set.mem_inter_iff, Set.mem_ofPred_eq] at hv ⊢
+      obtain ⟨⟨hv, ha⟩, hb⟩ := hv
+      obtain ⟨c, rfl⟩ : ∃ c, a = 2 * c + 1 := ⟨(a - 1) / 2, by omega⟩
+      obtain ⟨d, rfl⟩ : ∃ d, b = 2 * d + 1 := ⟨(b - 1) / 2, by omega⟩
+      rw [show (2 * c + 1 - (2 * d + 1)) / 2 = c - d by omega]
+      exact ⟨by linarith [two_mul_tri (2 * c + 1), two_mul_tri (2 * d + 1)], by omega⟩
+    · rintro ⟨m, k⟩ hv
+      simp only [hS, gaussFibre, Set.mem_inter_iff, Set.mem_ofPred_eq] at hv ⊢
+      obtain ⟨hv, h4'⟩ := hv
+      obtain ⟨j, rfl⟩ : ∃ j, m = 1 - 2 * j := ⟨(1 - m) / 2, by omega⟩
+      rw [show (1 - (1 - 2 * j)) / 2 = j by omega]
+      exact ⟨⟨by linarith [two_mul_tri (j + k), two_mul_tri (j - k)], by omega⟩, by omega⟩
+    · rintro ⟨a, b⟩ hv
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq] at hv
+      simp only [Prod.mk.injEq]; omega
+    · rintro ⟨m, k⟩ hv
+      simp only [gaussFibre, Set.mem_ofPred_eq] at hv
+      simp only [Prod.mk.injEq]; omega
+    · rintro ⟨a, b⟩ hv
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq] at hv
+      obtain ⟨⟨-, ha⟩, hb⟩ := hv
+      obtain ⟨c, rfl⟩ : ∃ c, a = 2 * c + 1 := ⟨(a - 1) / 2, by omega⟩
+      obtain ⟨d, rfl⟩ : ∃ d, b = 2 * d + 1 := ⟨(b - 1) / 2, by omega⟩
+      simp only
+      rw [sgO, sgO, show (1 - (1 - (2 * c + 1) - (2 * d + 1))) / 2 = c + d + 1 by omega,
+        show (2 * c + 1 - (2 * d + 1)) / 2 = c - d by omega]
+      ring
+  have bEO : ∑ᶠ v ∈ S ∩ {v | v.1 % 2 = 0} ∩ {v | v.2 % 2 = 1}, sg v.1 * v.1 * (sg v.2 * v.2) =
+      ∑ᶠ v ∈ gaussFibre N, -(((v.1 + 2 * v.2 + 1) / 2) * ((2 * v.2 + 1 - v.1) / 2)) := by
+    refine finsum_mem_bij (fun v ↦ (v.1 - v.2, (v.1 + v.2 - 1) / 2))
+      (fun v ↦ ((v.1 + 2 * v.2 + 1) / 2, (2 * v.2 + 1 - v.1) / 2)) ?_ ?_ ?_ ?_ ?_
+    · rintro ⟨a, b⟩ hv
+      simp only [hS, gaussFibre, Set.mem_inter_iff, Set.mem_ofPred_eq] at hv ⊢
+      obtain ⟨⟨hv, ha⟩, hb⟩ := hv
+      obtain ⟨c, rfl⟩ : ∃ c, a = 2 * c := ⟨a / 2, by omega⟩
+      obtain ⟨d, rfl⟩ : ∃ d, b = 2 * d + 1 := ⟨(b - 1) / 2, by omega⟩
+      rw [show (2 * c + (2 * d + 1) - 1) / 2 = c + d by omega]
+      exact ⟨by linarith [two_mul_tri (2 * c), two_mul_tri (2 * d + 1)], by omega⟩
+    · rintro ⟨m, k⟩ hv
+      simp only [hS, gaussFibre, Set.mem_inter_iff, Set.mem_ofPred_eq] at hv ⊢
+      obtain ⟨hv, h4'⟩ := hv
+      obtain ⟨j, rfl⟩ : ∃ j, m = 2 * k - 1 + 4 * j := ⟨(m + 1 - 2 * k) / 4, by omega⟩
+      rw [show (2 * k - 1 + 4 * j + 2 * k + 1) / 2 = 2 * k + 2 * j by omega,
+        show (2 * k + 1 - (2 * k - 1 + 4 * j)) / 2 = 1 - 2 * j by omega]
+      exact ⟨⟨by linarith [two_mul_tri (2 * k + 2 * j), two_mul_tri (1 - 2 * j)], by omega⟩,
+        by omega⟩
+    · rintro ⟨a, b⟩ hv
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq] at hv
+      simp only [Prod.mk.injEq]; omega
+    · rintro ⟨m, k⟩ hv
+      simp only [gaussFibre, Set.mem_ofPred_eq] at hv
+      simp only [Prod.mk.injEq]; omega
+    · rintro ⟨a, b⟩ hv
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq] at hv
+      obtain ⟨⟨-, ha⟩, hb⟩ := hv
+      obtain ⟨c, rfl⟩ : ∃ c, a = 2 * c := ⟨a / 2, by omega⟩
+      obtain ⟨d, rfl⟩ : ∃ d, b = 2 * d + 1 := ⟨(b - 1) / 2, by omega⟩
+      simp only
+      rw [sgE, sgO, show (2 * c + (2 * d + 1) - 1) / 2 = c + d by omega,
+        show (2 * c - (2 * d + 1) + 2 * (c + d) + 1) / 2 = 2 * c by omega,
+        show (2 * (c + d) + 1 - (2 * c - (2 * d + 1))) / 2 = 2 * d + 1 by omega]
+      ring
+  have bOE : ∑ᶠ v ∈ S ∩ {v | v.1 % 2 = 1} ∩ {v | v.2 % 2 = 0}, sg v.1 * v.1 * (sg v.2 * v.2) =
+      ∑ᶠ v ∈ gaussFibre N, -(((2 * v.2 + 1 - v.1) / 2) * ((v.1 + 2 * v.2 + 1) / 2)) := by
+    refine finsum_mem_bij (fun v ↦ (v.2 - v.1, (v.1 + v.2 - 1) / 2))
+      (fun v ↦ ((2 * v.2 + 1 - v.1) / 2, (v.1 + 2 * v.2 + 1) / 2)) ?_ ?_ ?_ ?_ ?_
+    · rintro ⟨a, b⟩ hv
+      simp only [hS, gaussFibre, Set.mem_inter_iff, Set.mem_ofPred_eq] at hv ⊢
+      obtain ⟨⟨hv, ha⟩, hb⟩ := hv
+      obtain ⟨c, rfl⟩ : ∃ c, a = 2 * c + 1 := ⟨(a - 1) / 2, by omega⟩
+      obtain ⟨d, rfl⟩ : ∃ d, b = 2 * d := ⟨b / 2, by omega⟩
+      rw [show (2 * c + 1 + 2 * d - 1) / 2 = c + d by omega]
+      exact ⟨by linarith [two_mul_tri (2 * c + 1), two_mul_tri (2 * d)], by omega⟩
+    · rintro ⟨m, k⟩ hv
+      simp only [hS, gaussFibre, Set.mem_inter_iff, Set.mem_ofPred_eq] at hv ⊢
+      obtain ⟨hv, h4'⟩ := hv
+      obtain ⟨j, rfl⟩ : ∃ j, m = 2 * k - 1 + 4 * j := ⟨(m + 1 - 2 * k) / 4, by omega⟩
+      rw [show (2 * k - 1 + 4 * j + 2 * k + 1) / 2 = 2 * k + 2 * j by omega,
+        show (2 * k + 1 - (2 * k - 1 + 4 * j)) / 2 = 1 - 2 * j by omega]
+      exact ⟨⟨by linarith [two_mul_tri (2 * k + 2 * j), two_mul_tri (1 - 2 * j)], by omega⟩,
+        by omega⟩
+    · rintro ⟨a, b⟩ hv
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq] at hv
+      simp only [Prod.mk.injEq]; omega
+    · rintro ⟨m, k⟩ hv
+      simp only [gaussFibre, Set.mem_ofPred_eq] at hv
+      simp only [Prod.mk.injEq]; omega
+    · rintro ⟨a, b⟩ hv
+      simp only [Set.mem_inter_iff, Set.mem_ofPred_eq] at hv
+      obtain ⟨⟨-, ha⟩, hb⟩ := hv
+      obtain ⟨c, rfl⟩ : ∃ c, a = 2 * c + 1 := ⟨(a - 1) / 2, by omega⟩
+      obtain ⟨d, rfl⟩ : ∃ d, b = 2 * d := ⟨b / 2, by omega⟩
+      simp only
+      rw [sgO, sgE, show (2 * c + 1 + 2 * d - 1) / 2 = c + d by omega,
+        show (2 * (c + d) + 1 - (2 * d - (2 * c + 1))) / 2 = 2 * c + 1 by omega,
+        show (2 * d - (2 * c + 1) + 2 * (c + d) + 1) / 2 = 2 * d by omega]
+      ring
+  have hk0 : ∑ᶠ v ∈ gaussFibre N, v.2 = 0 := by
+    refine finsum_mem_involution hGf (fun v ↦ (v.1, -v.2)) ?_ ?_ ?_
+    · rintro ⟨m, k⟩ hv
+      simp only [gaussFibre, Set.mem_ofPred_eq] at hv ⊢
+      exact ⟨by linarith [hv.1], by omega⟩
+    · rintro ⟨m, k⟩ _
+      simp
+    · rintro ⟨m, k⟩ _
+      rfl
+  have hpt : ∀ v ∈ gaussFibre N, tr 2 (-(2 * v.1)) N =
+      2 * (((v.1 + 1) / 2 + v.2) * ((v.1 + 1) / 2 - v.2)) +
+        2 * (((1 - v.1) / 2 + v.2) * ((1 - v.1) / 2 - v.2)) +
+        2 * -(((v.1 + 2 * v.2 + 1) / 2) * ((2 * v.2 + 1 - v.1) / 2)) +
+        2 * -(((2 * v.2 + 1 - v.1) / 2) * ((v.1 + 2 * v.2 + 1) / 2)) + 4 * v.2 := by
+    rintro ⟨m, k⟩ hv
+    simp only [gaussFibre, Set.mem_ofPred_eq] at hv
+    obtain ⟨hv, h4'⟩ := hv
+    obtain ⟨j, rfl⟩ : ∃ j, m = 2 * j - 1 := ⟨(m + 1) / 2, by omega⟩
+    simp only [tr]
+    rw [show (2 * j - 1 + 1) / 2 = j by omega, show (1 - (2 * j - 1)) / 2 = 1 - j by omega,
+      show (2 * j - 1 + 2 * k + 1) / 2 = j + k by omega,
+      show (2 * k + 1 - (2 * j - 1)) / 2 = k + 1 - j by omega]
+    linear_combination (2 : ℤ) * hv
+  have key : ∑ᶠ v ∈ gaussFibre N, tr 2 (-(2 * v.1)) N =
+      2 * ∑ᶠ v ∈ gaussFibre N, ((v.1 + 1) / 2 + v.2) * ((v.1 + 1) / 2 - v.2) +
+        2 * ∑ᶠ v ∈ gaussFibre N, ((1 - v.1) / 2 + v.2) * ((1 - v.1) / 2 - v.2) +
+        2 * ∑ᶠ v ∈ gaussFibre N, -(((v.1 + 2 * v.2 + 1) / 2) * ((2 * v.2 + 1 - v.1) / 2)) +
+        2 * ∑ᶠ v ∈ gaussFibre N, -(((2 * v.2 + 1 - v.1) / 2) * ((v.1 + 2 * v.2 + 1) / 2)) +
+        4 * ∑ᶠ v ∈ gaussFibre N, v.2 := by
+    rw [mul_finsum_mem, mul_finsum_mem, mul_finsum_mem, mul_finsum_mem, mul_finsum_mem,
+      ← finsum_mem_add_distrib hGf, ← finsum_mem_add_distrib hGf, ← finsum_mem_add_distrib hGf,
+      ← finsum_mem_add_distrib hGf]
+    exact finsum_mem_congr rfl hpt
+  rw [rung4, key, hk0, ← bEE, ← bOO, ← bEO, ← bOE, s, s0, s1]
+  ring
 
 /-- **The lattice point is Frobenius, at `i`.** For a prime `p ≡ 1 (mod 4)` there is `π ∈ ℂ` with
 `π + π̄ = a_p(E_i)`, `π·π̄ = p`, and `rung4 j p = 2(πʲ + π̄ʲ)` for every `j`. -/
