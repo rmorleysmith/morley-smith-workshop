@@ -52,7 +52,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | B1b | Naturality: `ε` commutes with restriction to `ℚ_v` along `τ` (Kummer coefficients at the level `φ.degree`), and preserves unramified classes | **done** | `S56/Sha27ThreeMuLocal.lean`: `conjCoeff` (the local map `b ∘ ε ∘ a⁻¹`), `explicitMap1_explicitCoeff1_conj`, `explicitCoeff1_mem_unramifiedH1`, `explicitMap1_explicitCoeff1_mem_unramifiedH1`, `pointCoeffBaseChange_injective`, `kerCoeffBaseChange_dual_phi27_bijective` |
 | B1c | Assembly: `ε_*` of a `Sel_φ̂` class lies in `unramifiedOutsideKummerCohomology τ {placeThree} 3`, so it is the Kummer class of `a` with `[a] ∈ ℚ({3}, 3)` | **done** | `Sha27ThreeSelmerKummer.lean`: `exists_kummer_of_mem_selmerGroup_dual`, `h1MuThree` |
 | B1d | `ℚ({3}, 3) = {[1], [3], [9]}` | **done** | `S56/Sha27ThreeKummerGroup.lean`: `exists_eq_three_pow_mul_cube_of_mem_selmerGroup` (`a = 3^k·d³`, `k < 3`), `mk_three_pow_mem_selmerGroup`, `threeUnit` |
-| D | `Sel_φ̂ = 0`, `Ш(E')[φ̂] = 0` | open | |
+| D | `Sel_φ̂ = 0`, `Ш(E')[φ̂] = 0` | **done** | `S56/Sha27ThreeSelmerDual.lean`: `eq_zero_of_pow_three_eq_three_pow` (3, 9 not cubes in `ℚ₃`), `selmerGroup_dual_phi27_eq_bot`, `shafarevichTateGroupKer_dual_phi27_eq_bot` |
 | B2 | class of 3 in `Sel_φ̂` relaxed at 3 | open | |
 | E | `Sel_φ,{3} = 0` (no everywhere-unramified cubic character of `G_ℚ`) | open | |
 | F | `#Sel_φ ≤ 3` | open | |
@@ -62,7 +62,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-D, B2, E, F, G, H, I.
+B2, E, F, G, H, I.
 
 ## Notes from iterations
 
@@ -212,6 +212,21 @@ has `ε_* c = kummer(a)` with `a = 3^k d³`, so `ε_* c = k·kummer(3)`; at `pla
 bijective, so `explicitCoeff1` of it is an isomorphism), so `kummer(3^k)` restricts to 0 in `H¹(ℚ₃, μ₃)`, i.e. `3^k`
 is a cube in `ℚ₃` (`kummerMap` injective mod cubes), which forces `k = 0` by valuation (`v₃(3^k) = k`, cubes have
 valuation in `3ℤ`); then `ε_* c = 0` and `c = 0` (`h1MuThree` is an isomorphism).
+
+**Iteration 17 (28 Nov 2026).** D in `Sha27ThreeSelmerDual.lean`, by the route recorded in iteration 16, with no
+new search needed beyond TauCeti's `explicitMap1_kummerMap` (restriction of a Kummer class is the Kummer class of
+the image), `kummerMap_eq_one_iff`, and `selmerShaMap_surjective` (`Sel_φ̂ ↠ Ш(E')[φ̂]`, the right end of the
+descent sequence). The trivial local condition: `AddSubgroup.eq_bot_of_card_eq` on C4c's count. The cube test in
+`ℚ₃`: `log ∘ Valued.v` turns `y³ = 3^k` into `3·log v(y) = −k`. One `rw` lesson: rewriting with
+`← h1WeilDualAt_apply` leaves the generator hypothesis as a side goal unless it is passed by name
+(`(hgen := zmultiples_kerGen)`). **For B2:** the class to exhibit is `ε_*⁻¹(κ(3))` in the `φ̂`-Selmer group relaxed
+at `Sum.inl '' {placeThree}`; its local conditions are needed at every other place, including the real place
+(`.inr`): at finite `v ∤ 3` use `localKummerCondition_eq_unramifiedKerCohomology` (both 27a3, `Δ = −27`, and 27a1
+have good reduction there) and B1b's square read backwards (`conjCoeff` is bijective, so restriction of
+`ε_*⁻¹(κ(3))` is unramified iff that of `κ(3)` is, which is `kummerMap_mem_unramifiedH1_iff` with `v(3) = 0`); at
+the real place `H¹(ℝ, E'[φ̂])` should vanish (odd order module, `G_ℝ` of order 2) — search TauCeti for the
+archimedean local condition first. Alternatively, if the relaxed group's index is easier to bound below through
+the strict group of `φ`, re-read the bound in `Comparison.lean`.
 
 ## Questions for the owner
 
