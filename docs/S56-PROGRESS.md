@@ -519,6 +519,21 @@ Mathlib's `GaussianInt` as a Euclidean domain. Not in Lean, `[script]`: the prim
 inert prime; `c_j(2^e) = 0`), which need the fibre of `p^e`. At `ρ` the same proof needs `ℤ[ω]` as a Euclidean
 domain (not searched for) and the six units.
 
+**Bridge 3, the Siegel–eta sheet on the half-plane** (`S56/HalfPlaneLifts.lean`; the "Missing" list of
+`docs/S54-PROGRESS.md`). The tool: two modular forms of one weight and level with equal q-expansions are equal
+(Mathlib `ModularForm.qExpansion_eq_zero_iff`), so a series identity between q-expansions gives the identity of
+functions; for weight ½ the corpus's `Rep` (a series evaluated on the disc) does the same.
+- Item 4, a route for `E₈` not through `Δ`: **`E₄_eq_thetaA2`: `E₄(z) = 9Θ(z)⁴ − Θ(z)·(3Θ(3z) − Θ(z))³`** for every
+  `z`, `Θ` = TauCeti's `thetaFormRealModelTypeARootLatticeTwo`, all on `Γ₁(9)`, from `eisFour_eq`.
+  **`thetaE8_eq_thetaA2`**: the theta series of the root lattice `E₈` in terms of that of `A₂`, with TauCeti's
+  `thetaSeries_realModel_typeE₈RootLattice` (`Θ_{E₈} = E₄`).
+- Item 2, the unsigned theta: **`jacobiTheta_eq_eta_quotient`: `ϑ(2τ) = η(2τ)⁵/(η(τ)²η(4τ)²)`** with Mathlib's
+  `jacobiTheta` and `ModularForm.eta`, from `phi_mul_pent`.
+- Item 1, for `jacobiTheta`: `jacobiTheta_add_one_mul_eta`: `ϑ(2τ + 1)·η(2τ) = η(τ)²` (Gauss), from
+  `pent_sq_eq_thetaS`. Not written: the same with `siegelTheta` of the lattice `ℤ` (needs `ℤ` as a `Submodule` of a
+  one-dimensional Euclidean space and its `ZLattice.thetaSeries` identified with `jacobiTheta`; then
+  `siegelTheta_m1` of `Siegel/Theta.lean`). No `siegelTheta` statement for items 2, 4 either.
+
 ## Ledger additions
 
 - `rung_frobenius` ⟹ the Dirichlet series of the `k`-th rung has Euler factor `(1 − πᵏp^{−s})^{−1}(1 − π̄ᵏp^{−s})^{−1}`
@@ -542,3 +557,9 @@ domain (not searched for) and the six units.
 - `eisFour_cubic` ⟹ `Θ_{E₈} = E₄ = a⁴ + 8ac³` as a series in `Θ_hex` and eta quotients (`[Lean]` for the series
   `1 + 240Σσ₃(n)xⁿ`; its identification with the theta series of `E₈` in the corpus is `[hand]` here).
 - `thetaS_pow_four`, `phi_pow_four` ⟹ Jacobi's four-square count (`[Lean]`, as series identities).
+- `thetaE8_eq_thetaA2` ⟹ `Θ_{E₈}(z) = 9Θ_{A₂}(z)⁴ − Θ_{A₂}(z)(3Θ_{A₂}(3z) − Θ_{A₂}(z))³` on the half-plane
+  (`[Lean]`; replaces the `[hand]` identification in the entry above).
+- `rung4_mul_coprime`, `hasSum_L_rung4_*` ⟹ the Dirichlet series of the rungs at `i` are multiplicative on coprime
+  norms for every power, and for `j = 2, 4` equal `2·L` of a cusp form (`[Lean]`); the Euler factors are `[script]`.
+- `kunnethTr_four_*_hodge` ⟹ the multiplicity of `p^q` in the trace on `H^{2q}(E_i⁴)` is the S52 Hodge rank
+  (`[Lean]` for the polynomial; `[hand]` for Künneth).
