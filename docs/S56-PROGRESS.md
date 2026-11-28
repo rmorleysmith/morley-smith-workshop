@@ -461,6 +461,19 @@ repository here, none started):
    `a_p(E_i) = 0` for `p ≡ 3 (mod 4)`. A statement joining them (the CM point is a zero of `E₄`, resp. `E₆`, and
    the curve has `a_p = 0` at the inert primes) is not written.
 
+### 28 Nov 2026 (main session, sixth): the bridges, as each is reached
+
+**Bridge 5, CM zeros and inert primes** (`S56/CMZeros.lean`). `cm_zero_rho`: for a prime `p ≥ 5`, `p ≡ 2 (mod 3)`:
+`j(ρ) = 0`, `E_{p−1}(ρ) = 0`, the Frobenius trace of `y² + y = x³` over `𝔽_p` is 0, and the `p`-th coefficient of
+`η(3z)²η(9z)²` is 0. `cm_zero_I`: the same at `i` for `p ≡ 3 (mod 4)` with `j(i) = 1728`, `y² = x³ − x`,
+`η(4z)²η(8z)²`. Tables at 13, 17, 19, 23 against S55 (`table_thirteen` … `table_twentyThree`). The vanishing at the
+elliptic points is TauCeti's (`TauCeti.ModularForm.apply_ρ_eq_zero_of_not_dvd`, `apply_I_eq_zero_of_not_dvd`,
+`EllipticPoints.lean`); the traces are S54's; the tables S55's. Not in Lean: a definition of supersingularity or of
+the Hasse invariant (Deuring's theorem and the reduction of `E_{p−1}` are cited, by hand); the isomorphism over
+`𝔽_p` of the two models of each curve (`y² = x³ + 1` in S55 against `y² + y = x³` in S54; `y² = x³ + x` against
+`y² = x³ − x`); the converse for `p ≡ 1` beyond `p = 13`. Search record, 28 Nov 2026: octo on Mathlib (one query on
+vanishing at `ρ`) returned `ModularForm.levelOne_odd_weight_eq_zero`, `sturm_bound_levelOne` as nearest.
+
 ## Ledger additions
 
 - `rung_frobenius` ⟹ the Dirichlet series of the `k`-th rung has Euler factor `(1 − πᵏp^{−s})^{−1}(1 − π̄ᵏp^{−s})^{−1}`
