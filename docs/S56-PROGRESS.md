@@ -558,6 +558,30 @@ stage 6). `birchSwinnertonDyer_27a3 (h : BSDInputs27) : E27Q.BirchSwinnertonDyer
   `kronecker_at_rho` is the weight-0 limit formula, not this weight-1 value; (iii) `hecke` at `ρ`;
   (iv) `eulerFactors` from TauCeti's `localPolynomial_eq_of_hasGoodReduction`.
 
+**The Euler factors and the Euler product at `i`, for every rung, from the lattice** (`S56/RungEuler.lean`,
+`RungEulerProduct.lean`, `s56_euler.py`).
+- The fibre of a prime power: at a split prime `p = ππ̄` the `e + 1` points `πᵃπ̄^{e−a}` (`cG_split`); at an inert
+  prime the one point `(−p)ᵉ` in degree `2e`, none in odd degree (Mathlib's
+  `GaussianInt.prime_of_nat_prime_of_mod_four_eq_three`); none at `2ᵉ`.
+- `rung4_split_pow`: `2·rung4 j p^{e+2} = rung4 j p · rung4 j p^{e+1} − 2pʲ·rung4 j pᵉ`; `rung4_inert_even`:
+  `rung4 j p^{2e} = 2(−p)^{ej}`; `rung4_inert_odd`, `rung4_two_pow`: 0.
+- `rungFun j`, an integer-valued `ArithmeticFunction` with `2·rungFun j n = rung4 j n`, is multiplicative
+  (`rungFun_isMultiplicative`) with those local values.
+- **`rung_eulerProduct_of_re`: `Σ rungFun j (n)·n^{−s} = ∏_p Σ_e rungFun j (pᵉ)·p^{−es}` for every `j`, on
+  `Re s > j/2 + 3`**, with no modular form in the proof (Mathlib's `EulerProduct`). The half-plane is the crude one
+  from `|α|ʲ = n^{j/2}` and at most `(2n+1)²` points; `eulerProduct_of_hasSum` gives the product wherever the
+  Dirichlet series is known to converge.
+- Not in the tree: the closed local factor `1/(1 − c_j(p)p^{−s} + p^{j−2s})` as the value of the local sum
+  (`[script]`; the recurrences that determine it are in Lean); the three corollaries for the cusp forms
+  (`η(4z)²η(8z)²` on `Re s > 2`, `η(4z)⁶` on `Re s > 5/2`, `η(4z)¹⁴/η(8z)⁴` on `Re s > 7/2`). The corollaries
+  compile with `lake env lean` but **a module importing both `RungForms` and `RungEuler` makes `lake build` abort
+  with a stack overflow**: the import graph under `RungForms` is too redundant. This is a build problem to fix in
+  the tidy-up (fewer redundant imports, or module headers), not a mathematical one.
+
+**Where the reach stopped today.** (i) BSD for 27a3: five inputs remain. (ii) The functional equation of a rung
+with itself: the Fricke eigenvalue is not computed. (iii) Multiplicativity at `ρ`: `ℤ[ω]` as a Euclidean domain
+is not in hand. (iv) Rungs 5, 6 at `ρ`: sorting lemmas and `D E₄`. (v) The lake stack overflow above.
+
 ## Ledger additions
 
 - `rung_frobenius` ⟹ the Dirichlet series of the `k`-th rung has Euler factor `(1 − πᵏp^{−s})^{−1}(1 − π̄ᵏp^{−s})^{−1}`
