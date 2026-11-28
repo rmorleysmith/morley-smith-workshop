@@ -606,6 +606,24 @@ ladder, and aim at a uniform theorem per rung, the same statement at both tori a
   and the uniformisation (`Analysis/SpecialFunctions/Elliptic/`), and `EisensteinSeries/DivisionValues.lean`,
   `WeightOne/Weighted.lean`; listed by grep, statements not yet read.
 
+**A, the Euler factors of the curve's `L`-function** (`S56/EulerCoeffLocal.lean`, `EulerCoeffCurve.lean`,
+`EulerCoeff.lean`).
+- The general lemma (`EulerCoeffLocal.lean`, Mathlib only):
+  `ArithmeticFunction.eulerProduct_ofPowerSeries_apply_prime_pow`: for local factors given by power series with
+  constant term 1 at distinct primes, the value of the Euler product at `pᵉ` is the `e`-th coefficient of the
+  factor at `p`. Listing, 28 Nov 2026: Mathlib's Euler-product section has `tendsTo_eulerProduct_of_tendsTo`,
+  `isMultiplicative_eulerProduct`, `tendsTo_eulerProduct_ofPowerSeries` only; grep of Mathlib and TauCeti for
+  `eulerProduct_apply`, `LFunction.*prime_pow`, `localPolynomial_baseChange` found no evaluation at an `n`
+  (octo run earlier for `BSD27.lean`, not again).
+- Any `E : WeierstrassCurve ℤ` (`EulerCoeffCurve.lean`): `LFunction_baseChange_prime`: at `p ∤ Δ` the `p`-th
+  coefficient of `(E/ℚ).LFunction` is the Frobenius trace of the reduction;
+  `LFunction_baseChange_prime_pow_add_two`: the recurrence; `…_succ_of_additive`: 0 at additive reduction
+  (`p ∣ Δ`, `p ∣ c₄`, `p¹² ∤ Δ`). The library's local polynomial is read off its chosen minimal equation; TauCeti's
+  comparison of minimal models and the invariance of the point count under a change of variables carry it to ours.
+- `eulerFactors27 : EulerFactors27`, so **`birchSwinnertonDyer_27a3_of_four`: BSD for 27a3 from four inputs**
+  (`hecke`, `realPeriod`, `centralValue`, `sha`). The same Euler factors for `y² = x³ − x` (`E32Q`, every prime)
+  and for `11a2` at `p ≠ 11` (the split multiplicative factor at 11 not attempted).
+
 ## Ledger additions
 
 - `rung_frobenius` ⟹ the Dirichlet series of the `k`-th rung has Euler factor `(1 − πᵏp^{−s})^{−1}(1 − π̄ᵏp^{−s})^{−1}`
