@@ -62,13 +62,13 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | E3b | For `E/K` Galois, all `w | v` share `e`, so `v ∉ ramifiedSupport K E` (Mathlib `Ideal.ramificationIdx_eq_of_isGaloisGroup`, TauCeti `mem_ramifiedSupport_iff_exists`) | **done** | `S56/Sha27ThreeInertiaGalois.lean`: `notMem_ramifiedSupport_of_inertia_le`, `isUnramifiedAt_of_inertia_le` |
 | E4 | `Sel_φ,{3} = 0`: the fixed field of `ker χ` has empty ramified support, so degree 1 by Minkowski (TauCeti `finrank_eq_one_of_finrank_eq_one_of_isUnramifiedIn`, Mathlib `NumberField.exists_not_isUnramifiedIn`), so `χ = 0` | **done** | `S56/Sha27ThreeStrictZero.lean`: `eq_one_of_forall_inertia` (a continuous character of `G_ℚ` to a discrete group killing every inertia group is trivial), `strictSelmer_eq_bot` |
 | F | `#Sel_φ ≤ 3` | **done** | `S56/Sha27ThreeSelmerBound.lean`: `natCard_selmerGroup_phi27_le` (TauCeti orthogonality bound for `φ̂` at `{3}`: `3 · #Sel_φ ≤ 9`) |
-| G | `Ш(E)[φ] = 0` | open | |
+| G | `Ш(E)[φ] = 0` | **done** | `S56/Sha27ThreeShaPhi.lean`: `natCard_point_E27Q` (3), `pointMap_phi27_eq_zero`, `range_pointMapHom_phi27` (`φE(ℚ) = 0`), `three_le_natCard_point_E27Q'`, `shafarevichTateGroupKer_phi27_eq_bot` |
 | H | `Ш(E)[3] = 0`: `torsionBy E27Q.sha 3 = ⊥`; BSD input restated | open | |
 | I | Records: S56-PROGRESS, PROOF-OUTLINES, CS-SHA3-27, STATUS, memory | open | |
 
 ## Queue
 
-G, H, I.
+H, I.
 
 ## Notes from iterations
 
@@ -346,6 +346,19 @@ field, as in D, and `DecidableEq ℚ`): `#Sel_φ = [E'(ℚ) : φE(ℚ)] · #Ш(E
 least 3: `E'(ℚ)` has the points `(3, 4)`, `(3, −5)` of order 3 on `y² + y = x³ − 7`; show that the image of
 `E(ℚ)` is `0` (S52's rank 0 for 27a3 gives `E(ℚ) = {O, T, −T}`, and `φ` kills `Φ`, C3a) or, without the rank,
 that `Q = (3, 4)` is not in `φE(ℚ)` and neither is `2Q` (then the three cosets of `0, Q, 2Q` are distinct).
+
+**Iteration 27 (28 Nov 2026).** G done (`Sha27ThreeShaPhi.lean`): `shafarevichTateGroupKer_phi27_eq_bot`. Search:
+S56 `BSD27Local.lean` already had `mem_torsion_curve27` (rank 0 from S52) and `card_torsion_curve27` (3) for
+`E27Q` itself, so `#E(ℚ) = 3`; Mathlib `AddSubgroup.eq_bot_or_eq_top_of_prime_card` with C3a's
+`pointMap_phi27_pointT` gives `ker φ = E(ℚ)`. TauCeti `Selmer/Isogeny/Finite.lean`: `card_selmerGroup`
+(`#Sel_φ = [E'(ℚ) : φE(ℚ)] · #Ш(E)[φ]`), `finite_selmerGroup_place` (unconditional), and
+`Hom.finiteIndex_range_pointMapHom` (needs `fg_point_of_numberField` as a local instance) for the index being
+nonzero, hence `E'(ℚ)` finite. The points `(3, 4)`, `(3, −5)` of `E'` give `#E'(ℚ) ≥ 3`; `nlinarith` closes
+`#E'(ℚ) · #Ш[φ] ≤ 3`. Byproduct (not stated separately): `#E'(ℚ) = 3` and `#Sel_φ = 3`. **For H:** for `c` with
+`3c = 0` in `Ш(E)`: `φ_* c ∈ Ш(E')[φ̂]` because `φ̂ ∘ φ = [3]` (TauCeti `shafarevichTateMap_comp`,
+`Hom.ofIsogeny_comp_ofIsogeny`, `ofIsogeny_dual_comp_ofIsogeny`), so `φ_* c = 0` (D), so
+`c ∈ Ш(E)[φ] = 0` (G). Here `Ш(E)` is `WE.shafarevichTateGroup τ`; then pass to `E27Q.sha` (TauCeti
+`sha_eq_shafarevichTateGroup`, as in `finite_selmerGroup_place`) and, if needed, `ShaTransfer.lean`.
 
 ## Questions for the owner
 
