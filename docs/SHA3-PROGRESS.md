@@ -56,7 +56,10 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 | B2a | `Sel_φ̂^{3}` (relaxed at 3) maps under `ε_*` into `{κ(1), κ(3), κ(9)}`: finite, `#Sel_φ̂^{3} ≤ 3` | **done** | `S56/Sha27ThreeRelaxed.lean`: `relaxedSelmerDual`, `h1MuThree_mem_range_of_mem_relaxedSelmerDual`, `natCard_relaxedSelmerDual_le`, `finite_relaxedSelmerDual` |
 | B2b | `ε_*⁻¹ κ(3)` satisfies the local condition at every prime `v ≠ 3` (good reduction of both curves; `κ(3)` unramified at `v`; B1b's square backwards) | **done** | `S56/Sha27ThreeRelaxedClass.lean`: `muThreeInv` (`ε⁻¹`), `h1MuThree_symm_apply`, `kummerCoeffBaseChange_bijective`, `isElliptic_integralModel_E27Q_of_notMem`, `classThree` (`x₃`), `kerRes_classThree_mem_localKummerCondition` |
 | B2c | `ε_*⁻¹ κ(3)` satisfies the local condition at the real place (`3` is a cube in `ℝ`), so `#Sel_φ̂^{3} = 3` | **done** | `S56/Sha27ThreeRelaxedReal.lean`: `kerRes_classThree_eq_zero_of_cube` (any `L ⊇ ℚ` where 3 is a cube), `kerRes_classThree_mem_localKummerCondition_inr`, `classThree_mem_relaxedSelmerDual`, `kummerMap_threeUnit_pow_ne_one` (3, 9 not cubes in `ℚ`), `classThree_ne_zero`, `two_nsmul_classThree_ne_zero`, `natCard_relaxedSelmerDual` (= 3) |
-| E | `Sel_φ,{3} = 0` (no everywhere-unramified cubic character of `G_ℚ`) | open | |
+| E1 | A class of `Sel_φ,{3}` (strict at 3) restricts to an unramified class at every prime `v` | **done** | `S56/Sha27ThreeStrict.lean`: `strictSelmer`, `kerRes_placeThree_eq_zero_of_mem_strictSelmer`, `kerRes_mem_unramifiedKerCohomology_of_mem_strictSelmer` |
+| E2 | Trivial action: such a class is a continuous homomorphism `χ : G_ℚ → ℤ/3` (TauCeti `H1EquivOfSmulEqSelf`), and `χ ∘ absoluteGaloisGroupMap τ_v` kills the local inertia `separableClosureInertiaSubgroup ℚ_v` for every `v` | open | |
+| E3 | Local converse: if local inertia along `τ_v` maps into `E.fixingSubgroup` for a finite Galois subextension `E ⊆ ℚˢ`, then `v ∉ ramifiedSupport ℚ E` | open | |
+| E4 | `Sel_φ,{3} = 0`: the fixed field of `ker χ` has empty ramified support, so degree 1 by Minkowski (TauCeti `finrank_eq_one_of_finrank_eq_one_of_isUnramifiedIn`, Mathlib `NumberField.exists_not_isUnramifiedIn`), so `χ = 0` | open | |
 | F | `#Sel_φ ≤ 3` | open | |
 | G | `Ш(E)[φ] = 0` | open | |
 | H | `Ш(E)[3] = 0`: `torsionBy E27Q.sha 3 = ⊥`; BSD input restated | open | |
@@ -64,7 +67,7 @@ done with TauCeti's Kummer ratio `kummerRatio_eq_of_isMinimal_smul` (`[E₂(F) :
 
 ## Queue
 
-E, F, G, H, I.
+E2, E3, E4, F, G, H, I.
 
 ## Notes from iterations
 
@@ -266,6 +269,20 @@ at `v ∤ 3` the condition is unramified (good reduction, as in B2b, for `phi27`
 `Hom(G_ℚ, ℤ/n)` unramified everywhere ⇒ 0 (class field / Minkowski; grep `unramified`, `abs_discr_gt_two`,
 `Minkowski`, `isUnramified`), and check whether `strictAt` at 3 already forces the restriction at the inertia of 3 to
 vanish (then only "unramified everywhere ⇒ trivial" is needed).
+
+**Iteration 21 (28 Nov 2026).** Stage E split into E1–E4; E1 done. **What I searched:**
+- Mathlib has Minkowski's theorem in the forms `NumberField.abs_discr_gt_two` and `NumberField.exists_not_isUnramifiedIn` / `finrank_eq_one_of_unramified` (`NumberTheory/NumberField/ExistsRamified.lean`). TauCeti adds the relative form `NumberField.finrank_eq_one_of_finrank_eq_one_of_isUnramifiedIn`.
+- TauCeti has trivial-action `H¹ ≃ continuous homs` as `H1EquivOfSmulEqSelf` (`ContCohomology/LowDegree.lean`).
+- The bridge between global and local inertia exists in TauCeti in only one direction: away from the ramified support, local inertia fixes the field (`absoluteGaloisGroupMap_mem_fixingSubgroup_of_notMem_ramifiedSupport`, `LocalGlobal/AbsoluteGaloisGroup.lean`; `explicitMap1_mem_unramifiedH1_of_notMem_ramifiedSupport`, `GaloisCohomology/FiniteRamification.lean`). The converse (E3) is ours to build.
+
+Pieces for E3:
+- `exists_algHom_adicCompletion_eq` gives `w | v` and `τ' : E_w → ℚ_vˢ` compatible with `τ`;
+- `separableClosureInertiaSubgroup_le_fixingSubgroup_iff` says inertia fixes `F` ⇔ `F/ℚ_v` is unramified (with a local-field structure on `F`);
+- `ramificationIndex_adicCompletion` (`RingTheory/DedekindDomain/AdicValuation/RamificationIndex.lean`) says `e(E_w/ℚ_v) = e(w|v)`;
+- `mem_ramifiedSupport_iff_exists` says `1 < e`;
+- for Galois `E`, all `w | v` have the same `e`.
+
+The step I expect to be hardest: inertia fixing `τ(E)` implies it fixes `τ'(E_w)`, since `E_w = ℚ_v·E`. Look for a lemma that the image of `ℚ_v ⊗ E` is all of `E_w`, or use that `τ'.fieldRange` is the compositum. TauCeti has no "ℚ has no unramified cubic character" result to reuse; the Kronecker–Weber file (`ClassFieldTheory/ClassFields/KroneckerWeber.lean`) would need the same bridge. In stage F the strict group is that of `phi27.dual.dual`; rewrite with `Isogeny.dual_dual`.
 
 ## Questions for the owner
 
