@@ -130,8 +130,41 @@ Lean files go in `tau-track/TauTrack/S62/`.
   (holomorphic, no spectral theorem needed since `S_k` is finite-dimensional): the reproducing kernel of
   `S_{k+2}`, the Petersson pairing of the `x`-kernel with an eigenform as its Hecke eigenvalue, then
   `Σ_x λ(x²)x^{−s}` against `L(Sym² f)` from `RankinSelberg/SymSquare.lean`.
+- **(g⁗) Both classification items done, spectral side begun** (owner, 29 Nov 2026, night: finish the two
+  items, then the spectral side). `S62/LagrangianHeckeSum.lean`: `mem_splitSet_iff` (**the split points are
+  exactly `{x = 0}`**: `det M = 0` and `M` primitive give `M = u vᵀ`, and `u`, `v` are the bottom rows of
+  `γ₁`, `γ₂`); `fiberEquiv` (**the fibre over `x ≠ 0` is in bijection with the primitive matrices of determinant
+  `x²`**); `hasSum_heat_kernel` (**the corrected `τ²` coefficient is `Σ_x (k + 1)(2k − 1) x² K_{k+2, x²}(z, w)`**, with
+  `K_{κ,n} = Σ_{M prim, det n} (M₀₁zw + M₀₀z + M₁₁w + M₁₀)^{−κ}`). `S62/LagrangianSpectral.lean`:
+  `heckeKernel_smul_left`, `heckeKernel_smul_right` (**`K_{κ,n}` is modular of weight `κ` in each variable**, by
+  reindexing `M ↦ gᵀM` and `M ↦ M·PgP`); `summable_heckeKernel` (absolute convergence, `κ > 6`, `n = x²`).
+  `K_{κ,n}` is the primitive part of Zagier's kernel `ω_n` (Zagier 1977, §5). Unfolding against the
+  reproducing kernel of `S_κ` gives `ω_n = C_κ n^{1−κ} Σ_f a_f(n) f(z)f(w)/(f, f)`,
+  `C_κ = (−1)^{κ/2}π/(2^{κ−3}(κ − 1))`; then `K_{κ,n} = Σ_{d² ∣ n} μ(d)d^{−κ}ω_{n/d²}` and
+  `Σ_y a_f(y²)y^{−s} = L(Sym² f, s)/ζ(2s − 2κ + 2)` give, for `x^{2j}`-weighted sums,
+  `Σ_{x ≥ 1} x^{2j}K_{κ,x²} = C_κ/(ζ(κ − 2j) ζ(2κ − 4j − 2)) · Σ_f L(Sym² f, 2κ − 2 − 2j) f(z)f(w)/(f, f)`.
+  - `j = 0`, `κ = k`: the `τ⁰` non-split part of the weight-`k` series is
+    `2C_k/(ζ(k)ζ(2k − 2)) Σ_f L(Sym² f, 2k − 2) f ⊗ f/(f, f)`, the cusp part of Garrett's pullback formula
+    (Garrett 1984; Böcherer 1985), here read off from the Plücker decomposition.
+  - `j = 1`, `κ = k + 2`: **the corrected `τ²` coefficient is
+    `2(k + 1)(2k − 1) C_{k+2}/(ζ(k)ζ(2k − 2)) · Σ_f L(Sym² f, 2k) f(z)f(w)/(f, f)`**, `f` over the normalised
+    eigenforms of weight `k + 2`: the next critical value down. Each heat-corrected Taylor coefficient in `τ`
+    sees one critical value `L(Sym² f, 2κ − 2 − 2j)`, the set in Zagier's 1977 theorem; compare the
+    differential operators on pullbacks of Böcherer–Satoh–Yamazaki (1992).
+  - Numerics (`scripts/numerics/hecke_kernel_spectral.py`, asserting): at `κ = 12`, `K_{12,n}/(Δ(z)Δ(w))` is the
+    same at three pairs of points and equals the predicted constant for `n = 1, 2, 3, 4, 6, 9` to `≤ 3·10⁻¹⁰`
+    (with `(Δ, Δ) = 1.0353620568·10⁻⁶`); the `j = 1` sum matches `L(Sym² Δ, 20) = 0.998568068…` to `2·10⁻⁸`, the
+    `j = 0` sum matches `L(Sym² Δ, 22)` to `2·10⁻¹¹`.
+  - Lean route for the rest: (S1) holomorphy of `K(·, w)` (as for `holPl`); (S2) cuspidality, `K → 0` as
+    `Im z → ∞`, uniform in `Re z`; (S3) the reproducing integral
+    `∫_ℍ f(z)((w − z̄)/2i)^{−κ}y^κ dμ = (4π/(κ − 1)) f(w)`, by the `q`-expansion and the Lipschitz integral
+    `∫_ℝ e^{2πinz}(z̄ − w)^{−κ}dx`; (S4) unfolding over `SL(2, ℤ)\M_n` into `T_n`, with TauCeti's
+    `peterssonInnerCosets` and the Hecke adjoint; (S5) expansion in the basis
+    `exists_peterssonOrthonormalBasis_eigenformAwayFromLevel` (level 1: `LevelOne/Eigenbasis.lean`); (S6) the
+    Möbius step and the `Sym²` Dirichlet series, against `RankinSelberg/SymSquare.lean`. None of S3–S4 is in
+    Mathlib, TauCeti or the corpus (octo; grep of "reproducing", "Bergman", "Poincar", 29 Nov 2026).
 - Open: the cycle class map (étale, above); `ψ` as Mathlib's idelic `HeckeCharacter`; for (g): the sharp
-  abscissa `(m + 1)/2`, Plücker points ↔ `P(ℤ)\Sp(2m, ℤ)` up to sign, the converse of `pt5_splitSp`, the
-  the spectral side of the non-split part (Garrett–Böcherer), `periodPl = S41.plucker`,
+  abscissa `(m + 1)/2`, Plücker points ↔ `P(ℤ)\Sp(2m, ℤ)` up to sign, the
+  spectral side of the non-split part (S1–S6 above), `periodPl = S41.plucker`,
   continuation and poles (Langlands), the bridge from the `LG` counts to the local densities of
   `Siegel/Tamagawa.lean`.
