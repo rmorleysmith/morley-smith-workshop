@@ -182,9 +182,13 @@ Lean files go in `tau-track/TauTrack/S62/`.
   `= L(Sym² f, s + 2k − 2)/(ζ(s + k)ζ(2s + 2k − 2))`). Route for S3–S5 revised to Zagier's unfolding over the
   cusp, so the reproducing integral over all of `ℍ` is not needed: (S3a) Hermite seed and unfolding,
   **done** (`S62/LagrangianUnfold.lean`: `unfoldEquiv : Pairs × seedSet n ≃ primMats n`, `heckeKernel_unfold`:
-  `K(z, w) = Σ_{(c,d)} (cz + d)^{−κ} H(γz, w)`); (S3b) Lipschitz expansion of `H` in `z` (Mathlib's
-  `EisensteinSeries.qExpansion_identity`); (S4) complex unfolding `⟨K(·, w), f⟩ = ∫_strip H f̄ y^κ dμ`, dominated
-  by the corpus's nonnegative unfolding; (S5) Parseval in `x`, Gamma in `y`, giving
+  `K(z, w) = Σ_{(c,d)} (cz + d)^{−κ} H(γz, w)`); (S3b) Lipschitz expansion of `H` in `z`, **done**
+  (`S62/LagrangianSeed.lean`: `seedEquiv : seedSet n ≃ seedIndex n × ℤ`, seeds `[[a, 0], [b₀ + at, n/a]]`;
+  `seedKernel_expansion`: `H = (−2πi)^κ/(κ − 1)! Σ_{(a,b₀)} a^{−κ} Σ_m m^{κ−1} e(m(z + (dw + b₀)/a))`, from Mathlib's
+  `EisensteinSeries.qExpansion_identity`); (S4) complex unfolding, **done up to one integrability input**
+  (`S62/LagrangianStrip.lean`: general unfolding `∫_strip G = ∫_𝒟ᵒ Σ_{Γ∞\PSL} G(γz)` for periodic `G`, nonnegative
+  and complex; `integral_fdo_heckeKernel`: `∫_𝒟ᵒ K(z, w) f̄ y^κ dμ = 2 ∫_strip H f̄ y^κ dμ` given
+  `∫_strip |H f̄ y^κ| < ∞`); (S4′) that integrability, open; (S5) Parseval in `x`, Gamma in `y`, giving
   `C_κ n^{1−κ}`-normalised eigenvalues, then TauCeti's eigenbasis.
 - Open: the cycle class map (étale, above); `ψ` as Mathlib's idelic `HeckeCharacter`; for (g): the sharp
   abscissa `(m + 1)/2`, Plücker points ↔ `P(ℤ)\Sp(2m, ℤ)` up to sign, the
