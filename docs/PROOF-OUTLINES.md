@@ -5915,3 +5915,23 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
 - The count modulo `p^r`.
 
 **Status notes.** Every `Siegel/` file named in the last four sections now ends its docstring with `## Status (29 Nov 2026)`: what is proved, what is open, a rough difficulty, and what was tried.
+
+### S62: the H² package of `E_i × E_i`, 29 Nov 2026 (`S62/H2Package.lean`, `S62/HeckeBridge.lean`)
+
+**Statements.**
+- `h2CharPoly_curve32`: at every odd `p`, `det(1 − X·Frob_p | H²) = (1 − pX)³(1 − χ₋₄(p)pX)(1 − c_pX + χ₋₄(p)p²X²)`, with Künneth's `H² = Λ²H¹ ⊕ (H¹ ⊗ H¹) ⊕ Λ²H¹`.
+- `bell_h2Fun_mul_h2CharPoly`: `h2Fun = id³ * (χ₋₄·id) * c` has Bell series `det(1 − X·Frob_p | H²)⁻¹` at every odd `p` (and `(1 − 2X)⁻³` at `2`).
+- `LSeries_h2Fun`: `L(h2Fun, s) = ζ(s − 1)³ L(χ₋₄, s − 1) L(η(4z)⁶, s)`, `Re s > 4`.
+- `LSeries_h2Fun_eq_orbit`: the same with `ζ(s − 1)L(χ₋₄, s − 1) = ¼E*(i, s − 1)`, the genus-one orbit sum at `z = i`.
+- `hasPoleOfOrder_h2_algebraic`: the algebraic part has a pole of order exactly `3` at `s = 2`; over `ℚ(i)`, `4`.
+- `psiCoeff_eq_coeff_eta16`: S41's `L(ψ, s)` has the coefficients of `η(4z)⁶` at every `n`.
+
+**Proof outline.**
+- Local: S54's `trace_H2_eq_eta` gives `c_p = a_p² − p − χ₋₄(p)p`. At split `p` the factorisation is a ring identity. At inert `p`, `a_p = 0` and `c_p = 0`, and `(1 − pX)⁴(1 + pX)² = (1 − pX)³(1 + pX)(1 − p²X²)`.
+- Formal: Bell series turn convolution into products (`bell_mul`). `id` and `χ₋₄·id` have Bell series `(1 − pX)⁻¹` and `(1 − χ₋₄(p)pX)⁻¹` by the sieve (`bell_mul_heckePoly_of_isMultiplicative`). `c` has `(1 − c_pX + χ₋₄(p)p²X²)⁻¹` (S56 `bell_rungFun`, with `χ³ = χ`).
+- Analytic: `L(n·f, s) = L(f, s − 1)` termwise. Then Mathlib's `ArithmeticFunction.LSeries_mul'` four times, with summability from `LSeriesSummable_one_iff`, `LSeriesSummable_of_one_lt_re` and S56's `rungCoeff_summable`.
+- Orbit: `realEisenstein_I_eq` (Zeros) is `E*(i, s) = 4ζ(s)L(s, χ₄)`.
+- Poles: `((s − 1)ζ(s))³ L(χ₋₄, s) → L(χ₋₄, 1) ≠ 0` (Mathlib's residue and nonvanishing), then S41's `HasPoleOfOrder.comp_sub`.
+- Bridge: the sum of `ψ` over all `α` of norm `n` is a sum over (unit, primary) pairs. `ψ(uβ) = ψ(β) = β²`, and each primary `β` is `toG v` with `v` in S56's fibre.
+
+**Not proved here.** `L(η(4z)⁶, 2) ≠ 0` (Hecke's nonvanishing on the edge for `ψ`); the half-plane `Re s > 2`; the higher-genus Plücker–Epstein form of the Siegel Eisenstein series (plan stage (g)).

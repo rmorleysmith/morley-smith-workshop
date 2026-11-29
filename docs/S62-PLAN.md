@@ -46,3 +46,15 @@ Nothing linked these. The stages below do.
   counts are the local factors of that orbit sum. A later stage.
 
 Lean files go in `tau-track/TauTrack/S62/`.
+
+## Progress (29 Nov 2026, night)
+
+- **(a)–(e) done** (`S62/H2Package.lean`): `h2CharPoly_curve32`, `bell_h2Fun`,
+  `bell_h2Fun_mul_h2CharPoly`, `bell_h2Fun_two`, `LSeries_h2Fun` (`Re s > 4`),
+  `LSeries_h2Fun_eq_orbit`, `hasPoleOfOrder_h2_algebraic` (order 3),
+  `hasPoleOfOrder_h2_algebraic_gauss` (order 4 over `ℚ(i)`).
+- **(f) done** (`S62/HeckeBridge.lean`): `psiCoeff_eq_rungFun`, `psiCoeff_eq_coeff_eta16`.
+- Correction to the survey: the lattice-sum form of `η(4z)⁶` was already proved at every `n` in S56
+  (`rung4_two`), not only at primes.
+- Open: `L(η(4z)⁶, 2) ≠ 0` (Hecke nonvanishing on the edge); the true half-plane `Re s > 2`;
+  (g) the higher-genus Plücker–Epstein form.

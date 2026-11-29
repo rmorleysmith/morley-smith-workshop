@@ -1,0 +1,359 @@
+import TauTrack.S54.Hodge16
+import TauTrack.S56.KunnethTrace
+import TauTrack.S41.TensorEuler
+import TauTrack.S56.RungBell
+import TauTrack.S56.RungEulerProduct
+import TauTrack.Zeros.TwoSquares
+import TauTrack.S41.PoleCount
+
+/-!
+# The H² package of `E_i × E_i`: three zetas, their local factors, and the orbit sum
+
+For `E_i : y² = x³ − x` the surface `E_i × E_i` has
+
+  **`L(H²(E_i × E_i), s) = ζ(s − 1)³ · L(χ₋₄, s − 1) · L(η(4z)⁶, s)`**.
+
+This file links the pieces of the corpus that carry this identity (S41, S54, S56) at three levels:
+locally at each prime, formally as Euler products, and analytically. It also links the identity
+to the genus-one orbit sum.
+
+## Local: the zeta of `H²` at each prime
+
+* `h2CharPoly a d`: `det(1 − X·Frob | H²)` by Künneth, `H² = Λ²H¹ ⊕ (H¹ ⊗ H¹) ⊕ Λ²H¹`, for
+  Frobenius on `H¹` of trace `a` and determinant `d`: `(1 − dX)²·det(1 − X(g ⊗ g))`
+  (`TensorEuler.lean`). `h2CharPoly_eq_prod` gives the six eigenvalues `αβ` (four times), `α²`, `β²`.
+* `h2CharPoly_curve32`: **at every odd `p`,
+  `det(1 − X·Frob_p | H²) = (1 − pX)³ (1 − χ₋₄(p)pX) (1 − c_p X + χ₋₄(p)p²X²)`**, with `c_p` the
+  coefficient of `η(4z)⁶`. The proof uses S54's trace identity `trace_H2_eq_eta`, plus `a_p = 0`
+  at inert primes.
+
+## Formal: the Hasse–Weil gluing
+
+* `h2Fun = id³ * (χ₋₄·id) * c`: the coefficients of `L(H², s)` as a Dirichlet convolution, where
+  `c` is S56's lattice coefficient `rungFun 2`, `c(n) = Σ_{α primary, N(α) = n} α²`. It equals
+  the coefficient of `η(4z)⁶` at every `n` (`rungFun_two_eq_coeff`, from S56's `rung4_two`).
+* `bell_h2Fun`, `bell_h2Fun_mul_h2CharPoly`: **at every odd prime `p` the Bell series of `h2Fun`
+  is `det(1 − X·Frob_p | H²)⁻¹`**. At `p = 2` it is `(1 − 2X)^{−3}` (`bell_h2Fun_two`). So `h2Fun`
+  is the Euler product of the local zetas, as formal Dirichlet series.
+
+## Analytic
+
+* `LSeries_h2Fun`: **`L(h2Fun, s) = ζ(s − 1)³ L(χ₋₄, s − 1) L(η(4z)⁶, s)`** for `Re s > 4`.
+
+## The orbit sum at the CM point
+
+* `LSeries_h2Fun_eq_orbit`: **`L(H², s) = ζ(s − 1)² · ¼E*(i, s − 1) · L(η(4z)⁶, s)`** for real
+  `s > 4`. Here `E*(z, s) = Σ_{(c, d) ≠ 0} y^s/|cz + d|^{2s}` is the sum over the orbit of bottom
+  rows `(c d)` in genus one, the Epstein zeta of `ℤ + ℤz`. At the CM point `z = i` it is
+  `4ζ(s)L(χ₋₄, s) = 4ζ_{ℚ(i)}(s)` (`realEisenstein_I_eq`, `Zeros/TwoSquares.lean`). So the four
+  algebraic curves give `ζ(s − 1)² ζ_{ℚ(i)}(s − 1)`: two copies of `ζ`, and the Dedekind zeta of
+  `ℚ(i)`, which is the Epstein zeta of the square lattice.
+
+## Poles
+
+* `hasPoleOfOrder_h2_algebraic`: **`ζ(s − 1)³ L(χ₋₄, s − 1)` has a pole of order exactly `3` at
+  `s = 2`**, one for each of the curves `E × 0`, `0 × E`, `Δ` defined over `ℚ`.
+* `hasPoleOfOrder_h2_algebraic_gauss`: over `ℚ(i)` the algebraic part is
+  `ζ_{ℚ(i)}(s − 1)⁴`, of order `4`, one for each of the four curves.
+
+## Status (29 Nov 2026)
+
+* Proved: everything above.
+* Open: `L(η(4z)⁶, 2) ≠ 0`. With it, the full `L(H², s)` has a pole of order `3` at `s = 2`, the
+  Tate-conjecture shape. `s = 2` is the edge of absolute convergence (weight 3). For a Hecke
+  character this is Hecke's nonvanishing on the edge, which is not in Mathlib or TauCeti. Hard;
+  not tried. A route: `L(ψ, s)` is `L(η(4z)⁶, s)` (`HeckeBridge.lean`), and the
+  Rankin–Selberg or de la Vallée-Poussin argument for Hecke `L`-functions.
+* Not done: the half-plane `Re s > 4` is the crude one from `rungCoeff_summable`. The true one,
+  `Re s > 2`, needs `|c(n)| ≤ d(n)·n`. Routine; not tried.
+* Not done: `L(η(4z)⁶, s)` here is the Dirichlet series of the lattice coefficients. S56's
+  `RungForms.lean` identifies it with Mathlib's `L`-function of the cusp form. That file cannot
+  be imported next to `RungEulerProduct` (a `lake` stack overflow, recorded there), so the
+  identification is not restated here.
+* The `H²` meaning of `h2CharPoly` is Künneth by hand, as in S56's `KunnethTrace.lean`. No étale
+  cohomology is formalised.
+
+S62 stages (a)–(e) (`docs/S62-PLAN.md`).
+-/
+
+set_option linter.unusedVariables false
+
+open Polynomial
+
+namespace TauTrack.S62
+
+open TauTrack.S41 TauTrack.S54 TauTrack.S56
+
+/-- `det(1 − X·Frob | H²(E × E))` when Frobenius on `H¹(E)` has trace `a` and determinant `d`:
+by Künneth `H² = Λ²H¹ ⊕ (H¹ ⊗ H¹) ⊕ Λ²H¹`, the two outer pieces contribute `1 − dX` each. -/
+noncomputable def h2CharPoly {R : Type*} [CommRing R] (a d : R) : R[X] :=
+  (1 - C d * X) ^ 2 * tensorCharPoly a d
+
+/-- **The six eigenvalues on `H²`**: `αβ` four times, `α²`, `β²`. -/
+theorem h2CharPoly_eq_prod {R : Type*} [CommRing R] (α β : R) :
+    h2CharPoly (α + β) (α * β) =
+      (1 - C (α * β) * X) ^ 4 * ((1 - C (α ^ 2) * X) * (1 - C (β ^ 2) * X)) := by
+  rw [h2CharPoly, tensorCharPoly_eq_prod]
+  ring
+
+/-- **The local zeta of `H²(E_i × E_i)` at every odd prime factors into the three `L`-functions**:
+`det(1 − X·Frob_p | H²) = (1 − pX)³ (1 − χ₋₄(p)pX) (1 − c_p X + χ₋₄(p)p²X²)`, with `c_p` the
+`p`-th coefficient of `η(4z)⁶`. The factors are the Euler factors at `p` of `ζ(s − 1)³`,
+`L(χ₋₄, s − 1)` and `L(η(4z)⁶, s)` (with `X = p^{−s}`). -/
+theorem h2CharPoly_curve32 (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2) :
+    h2CharPoly ((curve32 (ZMod p)).frobeniusTrace) (p : ℤ) =
+      (1 - C (p : ℤ) * X) ^ 3 * (1 - C (ZMod.χ₄ (p : ZMod 4) * p) * X) *
+        (1 - C (PowerSeries.coeff p eta16Series) * X +
+          C (ZMod.χ₄ (p : ZMod 4) * (p : ℤ) ^ 2) * X ^ 2) := by
+  have h := trace_H2_eq_eta p hp2
+  have h4 : p % 4 = 1 ∨ p % 4 = 3 := by
+    rcases hp.out.eq_two_or_odd' with h2 | ⟨m, rfl⟩
+    · exact absurd h2 hp2
+    · omega
+  rcases h4 with h4 | h4
+  · rw [ZMod.χ₄_nat_one_mod_four h4] at h ⊢
+    have hc : PowerSeries.coeff p eta16Series =
+        (curve32 (ZMod p)).frobeniusTrace ^ 2 - 2 * p := by linarith
+    rw [hc, h2CharPoly, tensorCharPoly]
+    simp only [map_sub, map_mul, map_pow, map_ofNat, one_mul]
+    ring
+  · have ha := frobeniusTrace_curve32_inert p (by omega)
+    rw [ZMod.χ₄_nat_three_mod_four h4] at h ⊢
+    rw [ha] at h
+    have hc : PowerSeries.coeff p eta16Series = 0 := by linarith
+    rw [hc, ha, h2CharPoly, tensorCharPoly]
+    simp only [map_sub, map_mul, map_pow, map_one, map_ofNat, map_neg, map_zero]
+    ring
+
+/-! ### The global coefficients: Bell series -/
+
+open ArithmeticFunction
+
+/-- `n ↦ n`, the coefficients of `ζ(s − 1)`. -/
+def idA : ArithmeticFunction ℤ := ⟨fun n ↦ (n : ℤ), Nat.cast_zero⟩
+
+/-- `n ↦ χ₋₄(n)·n`, the coefficients of `L(χ₋₄, s − 1)`. -/
+def chiIdA : ArithmeticFunction ℤ := ⟨fun n ↦ ZMod.χ₄ (n : ZMod 4) * n, by simp⟩
+
+@[simp] theorem idA_apply (n : ℕ) : idA n = n := rfl
+@[simp] theorem chiIdA_apply (n : ℕ) : chiIdA n = ZMod.χ₄ (n : ZMod 4) * n := rfl
+
+theorem idA_isMultiplicative : idA.IsMultiplicative :=
+  ⟨by simp, fun {m n} _ ↦ by simp⟩
+
+theorem chiIdA_isMultiplicative : chiIdA.IsMultiplicative :=
+  ⟨by simp, fun {m n} _ ↦ by simp only [chiIdA_apply, Nat.cast_mul, map_mul]; ring⟩
+
+/-- **The coefficients of `L(H²(E_i × E_i), s)`**: the Dirichlet convolution
+`id³ * (χ₋₄·id) * c`, with `c` the coefficients of `η(4z)⁶` (S56's `rungFun 2`). -/
+noncomputable def h2Fun : ArithmeticFunction ℤ := idA ^ 3 * chiIdA * rungFun 2
+
+theorem h2Fun_isMultiplicative : h2Fun.IsMultiplicative :=
+  ((idA_isMultiplicative.pow : (idA ^ 3).IsMultiplicative).mul chiIdA_isMultiplicative).mul (rungFun_isMultiplicative 2)
+
+theorem heckePoly_zero (a : ℤ) : TauTrack.heckePoly a 0 = 1 - PowerSeries.C a * PowerSeries.X := by
+  simp [TauTrack.heckePoly]
+
+theorem bell_idA (p : ℕ) :
+    TauTrack.bell p idA * TauTrack.heckePoly (p : ℤ) 0 = 1 :=
+  TauTrack.bell_mul_heckePoly_of_isMultiplicative idA_isMultiplicative fun e ↦ by
+    simp only [idA_apply, zero_mul, sub_zero]; push_cast; ring
+
+theorem bell_chiIdA (p : ℕ) :
+    TauTrack.bell p chiIdA * TauTrack.heckePoly (ZMod.χ₄ (p : ZMod 4) * p) 0 = 1 :=
+  TauTrack.bell_mul_heckePoly_of_isMultiplicative chiIdA_isMultiplicative fun e ↦ by
+    simp only [chiIdA_apply, zero_mul, sub_zero]; push_cast
+    rw [pow_succ (p : ZMod 4) (e + 1), map_mul]; ring
+
+/-- `c(n)`, S56's lattice coefficient, is the `n`-th coefficient of `η(4z)⁶`. -/
+theorem rungFun_two_eq_coeff (n : ℕ) : rungFun 2 n = PowerSeries.coeff n eta16Series := by
+  have h1 := two_mul_rungFun 2 n
+  have h2 := rung4_two n
+  omega
+
+/-- **The Hasse–Weil gluing, prime by prime.** At every prime `p`, the Bell series of `h2Fun`
+(the `p`-part of `L(H², s)` as a power series in `X = p^{−s}`) is the inverse of
+`(1 − pX)³ (1 − χ₋₄(p)pX) (1 − c_p X + χ₋₄(p)p²X²)`. -/
+theorem bell_h2Fun (p : ℕ) [hp : Fact p.Prime] :
+    TauTrack.bell p h2Fun *
+      ((1 - PowerSeries.C (p : ℤ) * PowerSeries.X) ^ 3 *
+        (1 - PowerSeries.C (ZMod.χ₄ (p : ZMod 4) * p) * PowerSeries.X) *
+        TauTrack.heckePoly (PowerSeries.coeff p eta16Series)
+          (ZMod.χ₄ (p : ZMod 4) * (p : ℤ) ^ 2)) = 1 := by
+  have e3 : ZMod.χ₄ (p : ZMod 4) ^ 3 = ZMod.χ₄ (p : ZMod 4) := by
+    generalize (p : ZMod 4) = x
+    revert x; decide
+  have hr := bell_rungFun 2 p
+  rw [show (2 + 1 : ℕ) = 3 from rfl, e3, rungFun_two_eq_coeff] at hr
+  have hi := bell_idA p
+  have hc := bell_chiIdA p
+  rw [heckePoly_zero] at hi hc
+  rw [h2Fun, TauTrack.bell_mul hp.out, TauTrack.bell_mul hp.out, pow_succ, pow_succ, pow_one,
+    TauTrack.bell_mul hp.out, TauTrack.bell_mul hp.out]
+  calc _ = (TauTrack.bell p idA * (1 - PowerSeries.C (p : ℤ) * PowerSeries.X)) ^ 3 *
+        (TauTrack.bell p chiIdA *
+          (1 - PowerSeries.C (ZMod.χ₄ (p : ZMod 4) * p) * PowerSeries.X)) *
+        (TauTrack.bell p (rungFun 2) * TauTrack.heckePoly (PowerSeries.coeff p eta16Series)
+          (ZMod.χ₄ (p : ZMod 4) * (p : ℤ) ^ 2)) := by ring
+    _ = 1 := by rw [hi, hc, hr]; ring
+
+/-- **The local zeta of `H²(E_i × E_i)` at an odd prime is the `p`-part of `h2Fun`**:
+`bell_p(h2Fun) · det(1 − X·Frob_p | H²) = 1`, with the Künneth polynomial of
+`h2CharPoly_curve32`. -/
+theorem bell_h2Fun_mul_h2CharPoly (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2) :
+    TauTrack.bell p h2Fun *
+      ((h2CharPoly ((curve32 (ZMod p)).frobeniusTrace) (p : ℤ) : ℤ[X]) : PowerSeries ℤ) = 1 := by
+  rw [h2CharPoly_curve32 p hp2, ← bell_h2Fun p]
+  congr 1
+  simp only [Polynomial.coe_mul, Polynomial.coe_pow, Polynomial.coe_sub, Polynomial.coe_add,
+    Polynomial.coe_one, Polynomial.coe_C, Polynomial.coe_X, TauTrack.heckePoly]
+
+/-- At `p = 2` only the three rational classes remain: `bell_2(h2Fun) · (1 − 2X)³ = 1`. -/
+theorem bell_h2Fun_two :
+    TauTrack.bell 2 h2Fun * (1 - PowerSeries.C (2 : ℤ) * PowerSeries.X) ^ 3 = 1 := by
+  have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
+  have h := bell_h2Fun 2
+  have hc : PowerSeries.coeff 2 eta16Series = 0 := by
+    rw [← rungFun_two_eq_coeff]; simpa using rungFun_two_pow 2 0
+  have hχ : ZMod.χ₄ ((2 : ℕ) : ZMod 4) = 0 := by decide
+  rw [hc, hχ] at h
+  simpa [TauTrack.heckePoly] using h
+
+/-! ### The analytic factorisation -/
+
+/-- Multiplying the coefficients by `n` shifts the variable: `L(n·f, s) = L(f, s − 1)`. -/
+theorem term_mul_self (f : ℕ → ℂ) (s : ℂ) (n : ℕ) :
+    LSeries.term (fun n ↦ (n : ℂ) * f n) s n = LSeries.term f (s - 1) n := by
+  rcases eq_or_ne n 0 with rfl | hn
+  · simp
+  have hn' : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hn
+  rw [LSeries.term_of_ne_zero hn, LSeries.term_of_ne_zero hn, Complex.cpow_sub _ _ hn',
+    Complex.cpow_one]
+  have : (n : ℂ) ^ s ≠ 0 := by simp [hn']
+  field_simp
+
+theorem LSeries_mul_self (f : ℕ → ℂ) (s : ℂ) :
+    LSeries (fun n ↦ (n : ℂ) * f n) s = LSeries f (s - 1) := by
+  simp only [LSeries, term_mul_self]
+
+theorem LSeriesSummable_mul_self {f : ℕ → ℂ} {s : ℂ} :
+    LSeriesSummable (fun n ↦ (n : ℂ) * f n) s ↔ LSeriesSummable f (s - 1) := by
+  rw [LSeriesSummable, LSeriesSummable, funext (term_mul_self f s)]
+
+/-! ### The three `L`-functions -/
+
+/-- `n ↦ n` over `ℂ`. -/
+theorem LSeries_id_eq {s : ℂ} (hs : 2 < s.re) :
+    LSeries (fun n ↦ (n : ℂ)) s = riemannZeta (s - 1) := by
+  have h : (fun n : ℕ ↦ (n : ℂ)) = fun n : ℕ ↦ (n : ℂ) * (1 : ℕ → ℂ) n := by funext n; simp
+  rw [h, LSeries_mul_self, LSeries_one_eq_riemannZeta (by simp; linarith)]
+
+theorem LSeriesSummable_id {s : ℂ} (hs : 2 < s.re) : LSeriesSummable (fun n ↦ (n : ℂ)) s := by
+  have h : (fun n : ℕ ↦ (n : ℂ)) = fun n : ℕ ↦ (n : ℂ) * (1 : ℕ → ℂ) n := by funext n; simp
+  rw [h, LSeriesSummable_mul_self, LSeriesSummable_one_iff]; simp; linarith
+
+/-- `n ↦ χ₋₄(n)·n` over `ℂ`. -/
+theorem LSeries_chiId_eq {s : ℂ} (hs : 2 < s.re) :
+    LSeries (fun n ↦ (n : ℂ) * chiFour n) s = chiFour.LFunction (s - 1) := by
+  rw [LSeries_mul_self, DirichletCharacter.LFunction_eq_LSeries _ (by simp; linarith)]
+
+theorem LSeriesSummable_chiId {s : ℂ} (hs : 2 < s.re) :
+    LSeriesSummable (fun n ↦ (n : ℂ) * chiFour n) s := by
+  rw [LSeriesSummable_mul_self]
+  exact chiFour.LSeriesSummable_of_one_lt_re (by simp; linarith)
+
+/-- **`L(H²(E_i × E_i), s) = ζ(s − 1)³ · L(χ₋₄, s − 1) · L(η(4z)⁶, s)`** on `Re s > 4`, with
+`L(H², s)` the Dirichlet series of `h2Fun` and `L(η(4z)⁶, s) = Σ c(n) n^{−s}` (S56's
+`rungCoeff 2`). The half-plane is the crude one of `rungCoeff_summable`; the true half-plane of
+absolute convergence is `Re s > 2`. -/
+theorem LSeries_h2Fun {s : ℂ} (hs : 4 < s.re) :
+    LSeries (fun n ↦ (h2Fun n : ℂ)) s =
+      riemannZeta (s - 1) ^ 3 * chiFour.LFunction (s - 1) * LSeries (rungCoeff 2) s := by
+  have hs2 : 2 < s.re := by linarith
+  set I : ArithmeticFunction ℂ := ↑idA
+  set Ch : ArithmeticFunction ℂ := ↑chiIdA
+  set R : ArithmeticFunction ℂ := ↑(rungFun 2)
+  have hcoe : (↑h2Fun : ArithmeticFunction ℂ) = I * I * I * Ch * R := by
+    rw [h2Fun, intCoe_mul, intCoe_mul, pow_succ, pow_succ, pow_one, intCoe_mul, intCoe_mul]
+  have hI : (fun n ↦ I n) = fun n : ℕ ↦ (n : ℂ) := by
+    funext n; simp [I, intCoe_apply]
+  have hCh : (fun n ↦ Ch n) = fun n : ℕ ↦ (n : ℂ) * chiFour n := by
+    funext n; simp only [Ch, intCoe_apply, chiIdA_apply, chiFour_natCast]; push_cast; ring
+  have hR : (fun n ↦ R n) = rungCoeff 2 := by
+    funext n; simp [R, intCoe_apply, rungCoeff]
+  have sI : LSeriesSummable (fun n ↦ I n) s := hI ▸ LSeriesSummable_id hs2
+  have sCh : LSeriesSummable (fun n ↦ Ch n) s := hCh ▸ LSeriesSummable_chiId hs2
+  have sR : LSeriesSummable (fun n ↦ R n) s := hR ▸ rungCoeff_summable 2 (by norm_num; linarith)
+  have h : (fun n ↦ (h2Fun n : ℂ)) = fun n ↦ (I * I * I * Ch * R) n := by
+    funext n; rw [← hcoe, intCoe_apply]
+  have s2 := LSeriesSummable_mul sI sI
+  have s3 := LSeriesSummable_mul s2 sI
+  have s4 := LSeriesSummable_mul s3 sCh
+  rw [h, LSeries_mul' s4 sR, LSeries_mul' s3 sCh, LSeries_mul' s2 sI, LSeries_mul' sI sI, hI, hCh,
+    hR, LSeries_id_eq hs2, LSeries_chiId_eq hs2]
+  ring
+
+/-! ### The orbit sum at the CM point -/
+
+/-- **The algebraic part of `L(H², s)` is the genus-one orbit sum at `i`**:
+`L(H²(E_i × E_i), s) = ζ(s − 1)² · ¼E*(i, s − 1) · L(η(4z)⁶, s)` for real `s > 4`, where
+`E*(z, s) = Σ_{(c,d) ≠ 0} y^s/|cz + d|^{2s}` is the Epstein zeta of `ℤ + ℤz`, the sum over the
+orbit of bottom rows. At `z = i` it is `4ζ(s)L(χ₋₄, s) = 4ζ_{ℚ(i)}(s)` (`realEisenstein_I_eq`). -/
+theorem LSeries_h2Fun_eq_orbit {s : ℝ} (hs : 4 < s) :
+    LSeries (fun n ↦ (h2Fun n : ℂ)) s =
+      riemannZeta (s - 1) ^ 2 * ((realEisenstein (s - 1) UpperHalfPlane.I : ℂ) / 4) *
+        LSeries (rungCoeff 2) s := by
+  rw [LSeries_h2Fun (by simpa using hs), realEisenstein_I_eq (by linarith)]
+  push_cast
+  ring
+
+/-! ### Poles -/
+
+open TauTrack.S41 Filter Topology in
+theorem chiFour_ne_one : chiFour ≠ 1 := by
+  intro h
+  have h1 := chiFour_odd
+  rw [h] at h1
+  have : (1 : DirichletCharacter ℂ 4) (-1) = 1 := MulChar.one_apply isUnit_one.neg
+  rw [DirichletCharacter.Odd, this] at h1
+  norm_num at h1
+
+open TauTrack.S41 Filter Topology in
+/-- `ζ(s)^a L(χ₋₄, s)^b` has a pole of order exactly `a` at `s = 1`. -/
+theorem hasPoleOfOrder_zeta_pow_mul (a b : ℕ) :
+    HasPoleOfOrder (fun s ↦ riemannZeta s ^ a * chiFour.LFunction s ^ b) 1 a := by
+  refine ⟨chiFour.LFunction 1 ^ b,
+    pow_ne_zero _ (DirichletCharacter.LFunction_apply_one_ne_zero chiFour_ne_one), ?_⟩
+  have hL : Tendsto (fun s ↦ chiFour.LFunction s ^ b) (𝓝[≠] 1) (𝓝 (chiFour.LFunction 1 ^ b)) :=
+    (((DirichletCharacter.differentiable_LFunction chiFour_ne_one).continuous.tendsto 1).pow
+      b).mono_left nhdsWithin_le_nhds
+  have hz := riemannZeta_residue_one.pow a
+  rw [one_pow] at hz
+  refine ((hz.mul hL).congr' (Eventually.of_forall fun s ↦ ?_)).trans (by rw [one_mul])
+  show ((s - 1) * riemannZeta s) ^ a * chiFour.LFunction s ^ b =
+    (s - 1) ^ a * (riemannZeta s ^ a * chiFour.LFunction s ^ b)
+  rw [mul_pow]
+  ring
+
+open TauTrack.S41 in
+/-- **The algebraic part of `L(H², s)` over `ℚ` has a pole of order exactly `3` at `s = 2`**: the
+three curves `E × 0`, `0 × E`, `Δ` defined over `ℚ`. The graph of `i` gives `L(χ₋₄, s − 1)`,
+which is finite and nonzero at `s = 2`. -/
+theorem hasPoleOfOrder_h2_algebraic :
+    HasPoleOfOrder (fun s ↦ riemannZeta (s - 1) ^ 3 * chiFour.LFunction (s - 1)) 2 3 := by
+  have h := (hasPoleOfOrder_zeta_pow_mul 3 1).comp_sub 1
+  simp only [pow_one] at h
+  convert h using 2
+  norm_num
+
+open TauTrack.S41 in
+/-- **Over `ℚ(i)` the order is `4`**: after base change all four curves are defined, and the
+algebraic part is `ζ_{ℚ(i)}(s − 1)⁴ = (ζ(s − 1)L(χ₋₄, s − 1))⁴`, which has a pole of order `4`. -/
+theorem hasPoleOfOrder_h2_algebraic_gauss :
+    HasPoleOfOrder (fun s ↦ (riemannZeta (s - 1) * chiFour.LFunction (s - 1)) ^ 4) 2 4 := by
+  have h := (hasPoleOfOrder_zeta_pow_mul 4 4).comp_sub 1
+  convert h using 2
+  · ring
+  · norm_num
+
+end TauTrack.S62

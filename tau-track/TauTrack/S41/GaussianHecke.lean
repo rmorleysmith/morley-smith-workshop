@@ -28,7 +28,8 @@ trivial on the units `±1, ±i` and `ψ(α) = α²` for `α ≡ 1 (mod 2)`.
   inert prime `p ≡ 3 (mod 4)` and at `2`.
 
 `scripts/numerics/hecke_psi_eta4.py` asserts `∑ psiCoeff n qⁿ = η(4z)⁶ = q ∏ (1 − q^{4n})⁶`
-coefficient by coefficient for `n ≤ 8000`, hence `a_p = ψ(π) + ψ(π̄)` at split primes. The level is
+coefficient by coefficient for `n ≤ 8000`, hence `a_p = ψ(π) + ψ(π̄)` at split primes. Since 29 Nov
+2026 this is a theorem for every `n`: `TauTrack.S62.psiCoeff_eq_coeff_eta16` (`S62/HeckeBridge.lean`). The level is
 `|d_K| N(2) = 16` and the weight `2 + 1 = 3`.
 -/
 
