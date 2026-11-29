@@ -45,8 +45,10 @@ from `SL(2, ℤ) × SL(2, ℤ) → Sp(4, ℤ)` (`splitSp`).
 * Not shown in Lean: `periodPl Z = S41.plucker Z` in genus two (different index types,
   `Set.powersetCard (Fin 4) 2` against `Fin 6`) and the `O(2, 3)` form of `E₂` as a theorem.
   Easy to moderate (a reindexing).
-* Not shown: the non-split part of `E₂(diag(z, w))`, the Lagrangians not of the form `L₁ ⊕ L₂`
-  (Garrett–Böcherer pullback: it carries `Σ_f L(Sym² f) f(z) f(w)` over cusp forms). Hard.
+* The non-split part of `E₂(diag(z, w))`, the Lagrangians not of the form `L₁ ⊕ L₂`: begun in
+  `LagrangianNonSplit.lean` (each term as a hyperbolic distance to a Hecke correspondence; the
+  coupling `τ`). The sum and its spectral side (Garrett–Böcherer pullback, `Σ_f L(Sym² f) f(z) f(w)`)
+  are not shown. Hard.
 -/
 
 open Matrix UpperHalfPlane EisensteinSeries

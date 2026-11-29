@@ -106,8 +106,18 @@ Lean files go in `tau-track/TauTrack/S62/`.
   `splitPart_I`, `idealLSeries_absNorm_sq_eq_splitPart` (the central object's Tate factor is the square of
   the split part at `diag(i, i)`); `j_eq_sum_plucker` (`det(CZ + D) = ⟨p(γ), π(Z)⟩` in every genus) and
   `height_smul_eq_pairing` (the orbit sum and the Kähler potential in orthogonal form).
+- **(g″) The non-split part and the coupling, begun** (owner, 29 Nov 2026, night: begin as suggested, to get
+  a feel; the off-diagonal as a "rotational coupling"; keep geodesics and the Grassmannian in view;
+  `S62/LagrangianNonSplit.lean`). `j_coupled` (`det(CZ + D) = a(zw − τ²) + bz + cw + d − 2xτ`: the coupling
+  pairs only with `x`); `plA_mul_plD_sub` (`ad − bc = −x²`, so a non-split Lagrangian is the graph of a Hecke
+  correspondence `g` of determinant `x²`); `height_nonsplit` (`det Im(γ·diag(z, w)) = 1/(4x² cosh²(ρ(w,
+  −\overline{g·z})/2))`, a function of a hyperbolic distance); `deriv_tau_lagrangian`,
+  `heat_correction_lagrangian` (for `F = det(CZ + D)^{−k}`: `∂_τF = 2kx·det^{−k−1}` and
+  `½∂_τ²F − (1/k)∂_z∂_wF = (k + 1)(2k − 1)x²·det^{−k−2}` at `τ = 0`: split terms drop out, non-split ones are
+  weighted by the degree `x²`). Next: the sum over Lagrangians (interchange, `k > 3`), grouping by Hecke
+  double coset, the spectral side.
 - Open: the cycle class map (étale, above); `ψ` as Mathlib's idelic `HeckeCharacter`; for (g): the sharp
   abscissa `(m + 1)/2`, Plücker points ↔ `P(ℤ)\Sp(2m, ℤ)` up to sign, the converse of `pt5_splitSp`, the
-  non-split part (Garrett–Böcherer), `periodPl = S41.plucker`,
+  non-split sum by Hecke double coset and its spectral side (Garrett–Böcherer), `periodPl = S41.plucker`,
   continuation and poles (Langlands), the bridge from the `LG` counts to the local densities of
   `Siegel/Tamagawa.lean`.

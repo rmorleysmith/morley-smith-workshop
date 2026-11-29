@@ -5973,4 +5973,11 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
 5. At `diag(i, i)`: `ζ(2s)E_1(i, s) = 4ζ_{ℚ(i)}(s)` gives `ζ(2s)²·split = 8ζ_{ℚ(i)}(s)²` (`splitPart_I`), so `(Σ_𝔞 N𝔞^{1−s})² = ζ(2s − 2)²·split(s − 1)/8`.
 6. Pairing: `CZ + D = (C D)·[Z; 1]`, and Cauchy–Binet on `(C D)` (`m × 2m`) and `[Z; 1]` (`2m × m`) gives `det(CZ + D) = Σ_J p_J(γ)π_J(Z)` (`j_eq_sum_plucker`), hence `det Im(γZ) = det Y/|⟨p(γ), π(Z)⟩|²`.
 
-**Not proved here.** The cycle class map joining the curve-level and class-level Frobenius (étale cohomology; surveyed 29 Nov 2026, not feasible on today's libraries); `ψ` as Mathlib's idelic Hecke character; in higher genus, the sharp abscissa `(m + 1)/2`, the split part at `diag(z, w)`, and continuation.
+**The non-split part and the coupling `τ` (`S62/LagrangianNonSplit.lean`).**
+1. Coordinates: `a = p₀₁, b = p₀₃, c = −p₁₂, d = p₂₃, x = p₀₂ = −p₁₃` (`plA`, …, `plX`). Expanding the `2 × 2` determinant of `CZ + D` at `Z = (z τ; τ w)` and using isotropy gives `det(CZ + D) = a(zw − τ²) + bz + cw + d − 2xτ` (`j_coupled`).
+2. The Plücker relation `p₀₁p₂₃ − p₀₂p₁₃ + p₀₃p₁₂ = 0` with `p₁₃ = −p₀₂` gives `ad − bc = −x²` (`plA_mul_plD_sub`).
+3. If `x ≠ 0` then `az + c ≠ 0` (otherwise `a = c = 0` and `x = 0`), and `det(CZ + D) = (az + c)(w + g·z)` with `g·z = (bz + d)/(az + c)`, `Im(g·z) = x² Im z/|az + c|²` (`j_diagZ_factor`, `im_corr`).
+4. Mathlib's `cosh_half_dist` gives `cosh(ρ(w, u)/2) = |w − ū|/(2√(Im w Im u))`; at `u = −\overline{g·z}` this is `|w + g·z|/(2√(Im w Im g·z))`, so `det Im(γ·diag(z, w)) = Im z Im w/(|az + c|²|w + g·z|²) = 1/(4x² cosh²(ρ/2))` (`height_nonsplit`).
+5. Taylor in `τ`, one term: for `P = A + Bτ + Cτ²`, `∂P^m = mP^{m−1}(B + 2Cτ)` and `∂²P^m(0) = m(m−1)A^{m−2}B² + 2mCA^{m−1}` (`deriv_deriv_quad_zpow`, via an eventual equality near `0`). With `B = −2x`, `C = −a`, and the mixed derivative `∂_z∂_w P^m = m(m−1)P^{m−2}(aw + b)(az + c) + maP^{m−1}`, the identity `(aw + b)(az + c) = aP₀ + x²` (step 2) cancels the `a`-terms: `½∂_τ²F + (1/m)∂_z∂_wF = (m − 1)(2m + 1)x²P₀^{m−2}` (`heat_correction`, `heat_correction_lagrangian`). First order: `∂_τF = −2mxP₀^{m−1}` (`deriv_tau_lagrangian`).
+
+**Not proved here.** The cycle class map joining the curve-level and class-level Frobenius (étale cohomology; surveyed 29 Nov 2026, not feasible on today's libraries); `ψ` as Mathlib's idelic Hecke character; in higher genus, the sharp abscissa `(m + 1)/2`, the sum over non-split Lagrangians by Hecke double coset and its spectral expansion (Garrett–Böcherer), and continuation.
