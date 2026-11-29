@@ -54,9 +54,16 @@ truncated at height `T`).
   `Sp(2n, ℤ) ⋊ ⟨Z ↦ −Z̄⟩` acts with half of `F_n` as its fundamental domain, just as `PGL(2, ℤ)`
   does with `Δ` in genus one (this is a statement only, not proved here).
 
-Not proved here, from Siegel 1939: every orbit meets `F_n`, which needs the maximum of `det Im` on
-an orbit and Minkowski's reduction theorem over `ℝ`. `F_n` is cut out by finitely many of the
-height inequalities, and two interior points of `F_n` in one orbit differ by `±1`.
+## Status (29 Nov 2026)
+
+* Proved, in `HeightMax.lean`: every orbit meets `F_n` (`exists_smul_mem_siegelFD`).
+* Open: `F_n` is cut out by finitely many height inequalities (Siegel 1939). The missing input
+  is Minkowski's bound `y₁₁ ⋯ y_nn ≤ c_n det Y` for reduced `Y`. With it, `height < 1` at a
+  reduced `Z` bounds the bottom rows `(C D)`. Medium hard; not yet tried.
+* Open: two interior points of `F_n` in one orbit differ by `±1`. This needs the finiteness
+  above and an argument that the strict inequalities pin down `γ`. Hard; not tried.
+* Not proved, stated only: half of `F_n` is a fundamental domain for `Sp(2n, ℤ) ⋊ ⟨Z ↦ −Z̄⟩`.
+
 TauCeti's `IsMinkowskiReduced` (`LinearAlgebra/IntegralLattice/PosDef/Reduction.lean`, pin 522d48f) is
 the same condition for integral lattices with integer norms. ROADMAP rows S58(f), S9(c), S30.
 -/

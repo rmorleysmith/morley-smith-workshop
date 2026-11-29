@@ -39,6 +39,12 @@ determinant (Mathlib's `LinearMap.det_restrictScalars`). So
 This is the Jacobian of the action of `Sp(2m, ℝ)` on `ℍ_m`. The derivative of `Z ↦ γZ` is
 congruence by `(CZ + D)⁻ᵀ` (`TauTrack.Siegel.hasDerivAt_act`).
 
+## Status (29 Nov 2026)
+
+Complete for fields with `2 ≠ 0`. The identity `det = (det M)^{m+1}` is a polynomial identity,
+so it holds over every commutative ring. Our proof divides by `2` at the transvection step, so
+characteristic `2` is not covered. It is not needed for `ℝ` or `ℂ`.
+
 The counting lemma `prod_upperTriangle_mul` follows TauCeti's private lemma of the same name in
 `TauCeti/MeasureTheory/Measure/SymmetricMatrix/Congruence.lean` (Apache 2.0).
 -/

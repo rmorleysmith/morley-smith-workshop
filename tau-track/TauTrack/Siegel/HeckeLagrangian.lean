@@ -27,7 +27,11 @@ The proofs use only the two relations `γ J γᵀ = m J` and `γᵀ J γ = m J`:
   integral combination of the rows of `γ`.
 
 Not proved here: that every self-orthogonal submodule which is free of rank `n` arises (for `m`
-prime this is surjectivity onto the Lagrangian subspaces of `𝔽_p^{2n}`).
+prime this is surjectivity onto the Lagrangian subspaces of `𝔽_p^{2n}`). At `m = p` the
+linear-algebra half is now proved: every Lagrangian of `𝔽_p^{2n}` is spanned by the bottom rows
+of a matrix in `Sp(2n, 𝔽_p)` (`completeSp`, `Dickson.lean`). The remaining half is to lift that
+matrix to `Sp(2n, ℤ)` (strong approximation), which is open and has not been tried. For
+composite `m` nothing has been tried.
 -/
 
 @[expose] public section

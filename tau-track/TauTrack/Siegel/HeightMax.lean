@@ -36,6 +36,11 @@ Move `Z` to a point of greatest height. Then reduce its imaginary part by
 `(U 0; 0 U⁻ᵀ)`, using Minkowski's theorem over `ℝ` (`exists_minkowskiReduced`). Then shear its
 real part into the cube. The last two steps keep `det Im` (`|det U| = 1`, and translations
 do not touch `Y`), so the height condition survives (`heightReduced_smul_of_height_eq`).
+
+## Status (29 Nov 2026)
+
+Complete, with nothing open in this file. The maximum need not be unique. Points where it is
+not unique lie on the walls of `F_n`, and those walls are described in `FundamentalDomain.lean`.
 -/
 
 @[expose] public section

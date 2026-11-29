@@ -23,9 +23,9 @@ The Euler product of `ζ(2k)` gives `∏_p ∏_{k=1}^n (1 − p^{−2k}) = ∏_{
   (`siegelVolume_eq_tamagawa_card`).
 
 The archimedean factor is `2 ∏_{k=1}^n π^{−k} Γ(k)` and the local densities sit underneath it.
-That is the shape of Weil's statement that the Tamagawa number of `Sp_{2n}` is `1`. Siegel's
-theorem that `V_n` is the volume of `Sp(2n, ℤ)\ℍ_n`, Dickson's count for `n ≥ 2` and
-`τ(Sp_{2n}) = 1` are not proved here. At `n = 1` the count is Mathlib's order of `SL(2, 𝔽_p)`
+That is the shape of Weil's statement that the Tamagawa number of `Sp_{2n}` is `1`. Dickson's
+count is proved in every genus in `Dickson.lean` (`natCard_symplecticGroup`). There,
+`siegelVolume_eq_tamagawa_group` restates the last theorem below with the true group orders. At `n = 1` the count is Mathlib's order of `SL(2, 𝔽_p)`
 (`card_SL_two_zmod_eq_spOrder`), and the statement is `siegelVolume_one_eq_tamagawa`.
 
 At `n = 1` the product `∏_p (1 − p^{−2}) = 6/π²` is the density of coprime pairs of integers.
@@ -44,6 +44,13 @@ In genus `n` the product of the local densities is `∏_{k=1}^n ζ(2k)^{−1}`.
 * L. E. Dickson, *Linear groups*, Teubner, 1901.
 * C. L. Siegel, *Symplectic geometry*, Amer. J. Math. 65 (1943), 1–86.
 * A. Weil, *Adeles and algebraic groups*, Birkhäuser, 1982.
+
+## Status (29 Nov 2026)
+
+* Proved: the Euler product of the local densities, and the Tamagawa form of `V_n`. Dickson's
+  count is in `Dickson.lean`.
+* Open: Siegel's theorem `μ(Sp(2n, ℤ)\ℍ_n) = V_n`, and so `τ(Sp_{2n}) = 1`. Given the formula
+  here, they are equivalent. Hard; see `Volume.lean` for the steps.
 -/
 
 @[expose] public section

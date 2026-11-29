@@ -31,6 +31,14 @@ Every positive definite real symmetric matrix `Y` has a Minkowski-reduced repres
 
 TauCeti's `IntegralLattice.IsPosSemidef.exists_isMinkowskiReduced` is the same statement for
 integral lattices, where integer norms make the minima exist for free.
+
+## Status (29 Nov 2026)
+
+* Proved: existence of a reduced representative.
+* Open: Minkowski's bound `y₁₁ ⋯ y_nn ≤ c_n det Y` for reduced `Y` (Minkowski 1905). It is the
+  key input for the finitely many walls of `F_n` and for the finite volume of `F_n`. The usual
+  proof is by induction on `n` with the successive minima. Medium hard; not tried.
+* Open: a reduced form in the interior of the reduction domain is unique up to `±1`.
 -/
 
 @[expose] public section

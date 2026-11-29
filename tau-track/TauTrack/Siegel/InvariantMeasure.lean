@@ -44,6 +44,15 @@ is the Lebesgue measure on these coordinates, restricted to `ℍ_m` (`siegelSet 
 
 The whole group is handled at once; no generators are needed. In genus one this is the
 invariance of `dx dy/y²` (Mathlib, `UpperHalfPlane/Measure.lean`, for `GL(2, ℝ)`).
+
+## Status (29 Nov 2026)
+
+* Proved: invariance in integral form, for all of `Sp(2m, ℝ)` and for `Sp(2m, ℤ)`.
+* Not proved: the pushforward form `Measure.map (γ ·) μ = μ`. It needs `actCoord` to be
+  measurable on all of the coordinate space, not only on `siegelSet` (for example by extending
+  it by the identity off `siegelSet`). Routine; not done.
+* Not proved: comparison with TauCeti's `symmetricLebesgue` coordinates. Not needed so far.
+* Open: `μ(F_m) < ∞` and `μ(F_m) = V_m`; see `Volume.lean`.
 -/
 
 @[expose] public section

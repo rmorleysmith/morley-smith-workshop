@@ -80,6 +80,19 @@ The constant `3/π` also appears in the residue of the Rankin–Selberg series
 * G. Harder, *A Gauss–Bonnet formula for discrete arithmetically defined groups*,
   Ann. Sci. ÉNS 4 (1971), 409–455.
 * A. Weil, *Adeles and algebraic groups*, Birkhäuser, 1982.
+
+## Status (29 Nov 2026)
+
+* Proved: the arithmetic of `V_n` in every genus; `V_1` is the covolume (from TauCeti); the
+  residue `3/π = 1/V_1`.
+* Open: `μ(F_n) = V_n` for `n ≥ 2` (Siegel's theorem). The steps are, in order:
+  1. `μ(F_n) < ∞`, from Minkowski's bound (see `Reduction.lean`);
+  2. `F_n` is a fundamental domain up to measure zero (see `FundamentalDomain.lean`);
+  3. Siegel's computation, by the residue of the Eisenstein series or by Weil's
+     `τ(Sp_{2n}) = 1`.
+
+  Hard. The measure itself is in `InvariantMeasure.lean`; the local factors are now proved
+  (`Dickson.lean`).
 -/
 
 @[expose] public section
