@@ -38,14 +38,15 @@ correspondences weighted by `x^{2ν}`, which shifts the symmetric-square `L`-val
 ## Status (29 Nov 2026)
 
 * Proved: everything above, standard axioms only; one Lagrangian at a time.
-* Not shown: the sum over Lagrangians of the corrected coefficient (interchange of derivative and
-  sum: local uniform convergence of the weight-`k` series, `k > 3`). Moderate.
-* Not shown: the grouping of non-split Lagrangians by Hecke double coset (`x` fixed ↔ `g` of
-  determinant `x²` up to `SL(2, ℤ) × SL(2, ℤ)`, with primitivity), giving the non-split part as
-  `Σ_x x^{−2s} (T(x²)-kernel)`. Moderate.
-* Not shown: the spectral expansion of the kernel (`Σ_j h(t_j) u_j(z) u_j(w)`) and
-  `Σ λ_j(n²) n^{−s} = L(Sym² u_j, s)/ζ(2s)`, the Garrett–Böcherer pullback. Hard (needs the
-  spectral theorem on `SL(2, ℤ)\ℍ`, not in Mathlib).
+* The sum over Lagrangians of the corrected coefficient: done in `LagrangianNonSplitSum.lean`
+  (`hasSum_heat`, weight `k > 6`).
+* The grouping of non-split Lagrangians by Hecke double coset: done in `LagrangianHecke.lean`
+  (`nonsplit_orbit`, `heckeM_surj`: for each `x ≠ 0` one `SL(2, ℤ) × SL(2, ℤ)`-orbit, Hecke matrices
+  = the primitive matrices of determinant `x²`).
+* Not shown: the spectral side (the Petersson pairing of the kernel with an eigenform and
+  `Σ λ_f(n²) n^{−s} = L(Sym² f, s)/ζ(2s)`, the Garrett–Böcherer pullback). Hard; TauCeti's
+  Petersson product, Hecke operators and eigenbasis and the corpus's `RankinSelberg/` are the
+  inputs to use.
 -/
 
 open Matrix UpperHalfPlane Filter Topology

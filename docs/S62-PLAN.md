@@ -116,8 +116,22 @@ Lean files go in `tau-track/TauTrack/S62/`.
   `½∂_τ²F − (1/k)∂_z∂_wF = (k + 1)(2k − 1)x²·det^{−k−2}` at `τ = 0`: split terms drop out, non-split ones are
   weighted by the degree `x²`). Next: the sum over Lagrangians (interchange, `k > 3`), grouping by Hecke
   double coset, the spectral side.
+- **(g‴) The sum and the double cosets, done** (owner, 29 Nov 2026, night: "continue with the sum and then the
+  double coset"; borrow spectral ideas without Mathlib, check the corpus). `S62/LagrangianNonSplitSum.lean`:
+  `hasSum_heat` (for `k > 6`, `½∂_τ²E_k − (1/k)∂_z∂_wE_k = (k + 1)(2k − 1) Σ_p x² ⟨p, π⟩^{−k−2}` at `τ = 0`; uniform
+  polydisc bounds, termwise derivatives by Cauchy's estimate). `S62/LagrangianHecke.lean`: Lagrangian Plücker
+  points are primitive (`exists_bezout`), Hecke matrices are primitive (`heckeM_prim`), equivariance
+  (`plX_mul_splitSp`), `(x, M)` determines the point, `nonsplit_orbit` (one `SL(2, ℤ)²`-orbit for each `x ≠ 0`),
+  `heckeM_surj` (Hecke matrices = primitive matrices of determinant `x²`, via TauCeti's Shimura 3.32–3.33 at
+  level 1). Spectral inputs found (corpus scan, 29 Nov 2026): TauCeti `Petersson/` (inner product, Hecke adjoint,
+  orthonormal eigenbasis), `LevelOne/Hecke.lean`, `LevelOne/Eigenbasis.lean`, `MaassForms/`, `Laplacian.lean`;
+  corpus `RankinSelberg/` (unfolding, `SymSquare.lean`), `Haberland/`, `Zeros/EisensteinLaplace.lean`. Absent:
+  Selberg transform, point-pair invariants, reproducing/Bergman kernels, Poincaré series. Proposed route
+  (holomorphic, no spectral theorem needed since `S_k` is finite-dimensional): the reproducing kernel of
+  `S_{k+2}`, the Petersson pairing of the `x`-kernel with an eigenform as its Hecke eigenvalue, then
+  `Σ_x λ(x²)x^{−s}` against `L(Sym² f)` from `RankinSelberg/SymSquare.lean`.
 - Open: the cycle class map (étale, above); `ψ` as Mathlib's idelic `HeckeCharacter`; for (g): the sharp
   abscissa `(m + 1)/2`, Plücker points ↔ `P(ℤ)\Sp(2m, ℤ)` up to sign, the converse of `pt5_splitSp`, the
-  non-split sum by Hecke double coset and its spectral side (Garrett–Böcherer), `periodPl = S41.plucker`,
+  the spectral side of the non-split part (Garrett–Böcherer), `periodPl = S41.plucker`,
   continuation and poles (Langlands), the bridge from the `LG` counts to the local densities of
   `Siegel/Tamagawa.lean`.
