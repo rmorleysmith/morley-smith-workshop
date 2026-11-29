@@ -5831,7 +5831,48 @@ Standard axioms only.
 - `negConj_mem_siegelFD`. Conjugating `γ` by `diag(1, −1)` gives `flipSp γ = (A −B; −C D)`, which is again in `Sp(2n, ℤ)`. Because `C` and `D` are real, `det(C(−Z̄) + D)` is the complex conjugate of `det(−CZ + D)`. Hence `Z ↦ −Z̄` preserves condition 1. It fixes `Im Z` and negates `Re Z`, so it preserves conditions 2 and 3 as well.
 
 **Open.**
-- Every orbit meets `F_n` (Siegel 1939). This needs the maximum of `det Im` on an orbit, which holds because only finitely many bottom rows `(C, D)` modulo `GL(n, ℤ)` have `|det(CZ + D)| ≤ 1`, and Minkowski's reduction theorem over `ℝ`, which holds because only finitely many integral `g` have `gᵀYg ≤ c`.
+- Every orbit meets `F_n`: **done 29 Nov 2026**, in the next section.
 - `F_n` is cut out by finitely many walls.
 - Interior points of `F_n` in the same orbit differ by `±1`.
-- The volume `∏ ζ(2k)` times gamma factors (S58(f)).
+- The volume: the arithmetic and the Tamagawa form are done (sections below). Siegel's theorem that `V_n` is the volume is open, and so is the invariant measure `det Y^{−(n+1)} dX dY` (S9(b)).
+
+### Every orbit meets `F_n`, 29 Nov 2026 (`Siegel/Reduction.lean`, `Siegel/HeightMax.lean`)
+
+**Statement.** `exists_smul_mem_siegelFD`: for every `Z ∈ ℍ_m` there is `γ ∈ Sp(2m, ℤ)` with `γZ ∈ F_m` (Siegel 1939). It uses the standard axioms only.
+
+**Proof outline.**
+- *Finitely many lattice points in an ellipsoid* (`finite_qInt_le`). A positive definite `A` has `μ‖v‖² ≤ vᵀAv` for some `μ > 0`. The minimum of `vᵀAv` on the unit sphere is attained by compactness (`exists_lower_bound`). So `{x ∈ ℤᵐ : xᵀAx ≤ c}` is bounded, hence finite. With finite sublevel sets, any nonempty family has a minimiser (`exists_min_of_finite_sublevel`).
+- *Minkowski reduction over `ℝ`* (`exists_minkowskiReduced`). Choose the rows of `U ∈ GL(m, ℤ)` one at a time in lexicographic order: row `k` minimises `gᵀYg` over the `g` with `gcd(g_k, …, g_{m−1}) = 1` that can still be completed. Completion uses Bezout through `Generation`'s `exists_unit_mulVec_eq_single`. The first condition of Minkowski reduction is then the minimality (`minkowskiFirst_of_lexMin`). The second, `y_{k,k+1} ≥ 0`, comes from a diagonal `±1` matrix chosen row by row (`signSeq`). This changes no diagonal entry.
+- *The height as a Plücker form* (`HeightMax.lean`).
+  - For `γ ∈ Sp(2m, ℝ)` the bottom rows are Lagrangian, `C Dᵀ = D Cᵀ` (`rows_lagrangian`). So the imaginary cross terms cancel: `(CZ + D) Y⁻¹ (CZ + D)ᴴ = (CX + D) Y⁻¹ (CX + D)ᵀ + C Y Cᵀ`, a real matrix (`den_mul_mul_conjTranspose`).
+  - Factor `Y = RᵀR` by the spectral theorem (`exists_factor`). With `G = (C D)` and `K = (Rᵀ, XR⁻¹; 0, R⁻¹)` this is `H Hᵀ` with `H = GK` (`gk_mul_transpose`). So `|det(CZ + D)|² = det Y · det(HHᵀ)` (`normSq_j_eq`), and `det Im(γZ) = 1/det(HHᵀ)` (`height_smul_eq_inv`).
+  - Cauchy–Binet (TauCeti's `Matrix.compound_mul`) gives `det(HHᵀ) = p Q pᵀ`. Here `p` is the integral Plücker vector of `G`, its `m × m` minors (`plucker`), and `Q = K_m K_mᵀ` with `K_m` the `m`-th compound of `K` (`det_HHt_eq_qInt`). `K_m` is invertible because `K` is, so `Q` is positive definite (`posDef_pluckerForm`).
+  - So `det Im(γZ)` is `1/q(p(γ))` for one positive definite form `q`. Finitely many `p` have `q(p) ≤ c`, so the height has a maximum on the orbit (`exists_height_max`).
+- *Assembly.*
+  1. Move `Z` to a point `W` of maximal height. It satisfies the height condition (`heightReduced_iff`).
+  2. Apply `Z ↦ UZUᵀ` with `U` from the Minkowski step. This keeps the height, because `det U = ±1` (`height_smul_gU`).
+  3. Apply the shear `Z ↦ Z + S` that rounds the real parts. This keeps `Im Z` (`im_smul_gT`).
+
+  A move that keeps the height keeps the height condition (`heightReduced_smul_of_height_eq`).
+
+### Siegel's volume and its Tamagawa form, 29 Nov 2026 (`Siegel/Volume.lean`, `Siegel/Tamagawa.lean`)
+
+**Statements.**
+- `siegelVolume n = 2 ∏_{k=1}^n π^{−k} Γ(k) ζ(2k)`, with `V_1 = π/3`, `V_2 = π³/270` and `V_3 = π⁶/127575`.
+- Bernoulli form: `V_n = 2 ∏ (k−1)! 2^{2k−1} |B_{2k}| π^k/(2k)!`.
+- Against Harder's `χ = ∏ ζ(1 − 2k)` (−1/12, −1/1440): `V_n = 2 ∏ (2^{2k−1} π^k (k−1)!/(2k−1)!) · |χ|`.
+- Genus one: TauCeti's covolume of `PSL(2, ℤ)` is `V_1`. The local density is `#SL(2, 𝔽_p)/p³ = 1 − p^{−2}`, with product `6/π²`, the density of coprime pairs. The halved coprime Eisenstein series has residue `3/π = 1/V_1`.
+- Every genus (`Tamagawa.lean`):
+  - Dickson's `#Sp(2n, 𝔽_p) = p^{n²} ∏ (p^{2k} − 1)` equals `p^{n(2n+1)} ∏_{k=1}^n (1 − p^{−2k})`.
+  - `∏_p ∏_k (1 − p^{−2k}) = ∏_k ζ(2k)^{−1}`.
+  - Hence `V_n = 2 ∏ π^{−k} Γ(k) · (∏_p #Sp(2n, 𝔽_p)/p^{dim Sp_{2n}})^{−1}` (`siegelVolume_eq_tamagawa_card`).
+
+**Proof outline.**
+- The values come from `riemannZeta_two_mul_nat` (Bernoulli form of `ζ(2k)`) and `riemannZeta_neg_nat_eq_bernoulli`.
+- The Euler product is Mathlib's `riemannZeta_eulerProduct_hasProd` at `s = 2k`, inverted, moved from `ℂ` to `ℝ`, and multiplied over `k` (`hasProd_prod`).
+- Dickson's formula is rewritten by induction on `n` (`spOrder_succ`): `(n+1)(2n+3) = n(2n+1) + (2n+1) + 2(n+1)`.
+
+**Not proved here.**
+- Siegel's theorem that `V_n` is the volume of `Sp(2n, ℤ)\ℍ_n` for `n ≥ 2`, with the invariant measure.
+- Dickson's count of `Sp(2n, 𝔽_p)` for `n ≥ 2`. At `n = 1` it is Mathlib's order of `SL(2, 𝔽_p)` (`card_SL_two_zmod_eq_spOrder`).
+- Weil's `τ(Sp_{2n}) = 1`, whose shape the last formula has.
