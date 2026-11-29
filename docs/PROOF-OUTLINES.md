@@ -5941,4 +5941,13 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
 4. S56's lattice series is Mathlib's `L` (`LSeries_rungCoeff_two_eq_L`). Multiply the pole of order 3 of `ζ(s − 1)³L(χ₋₄, s − 1)` by the continuous nonzero factor (`hasPoleOfOrder_LH2`).
 5. Over `ℚ(i)`, `(ζ(s − 1)L(χ₋₄, s − 1))⁴ L(η(4z)⁶, s)²` has order 4, the Hodge rank of S52 (`tate_shape_gauss`). The centre `L(η(4z)⁶, 3/2) ≠ 0` comes from the same lemma.
 
-**Not proved here.** The factorisation over `ℚ(i)` by base change (a reading); the `Gal(ℚ(i)/ℚ)` action that gives rank 3 over `ℚ`; the half-plane `Re s > 2`; the higher-genus Plücker–Epstein form of the Siegel Eisenstein series (plan stage (g)).
+**The Galois side (`S62/GaloisTate.lean`).** Tate's conjecture reads the pole order as the rank of the Galois-invariant classes.
+1. On `y² = x³ − x` in characteristic `p`, `[c](x, y) = (−x, cy)` with `c² = −1` is the automorphism `i`, and `Frob ∘ [c] = [c^p] ∘ Frob` with `c^p = χ₋₄(p)c` (`frobMap_cmMap`, `pow_eq_chi_mul`). So Frobenius fixes the graph `Γ_i` at split primes and sends it to `Γ_{−i}` at inert ones.
+2. On classes this is S51's `conjClass` at inert primes (`frobClass`, `frobClass_graphClass`). In S42's coordinates on `NS ≅ ℤ⁴` it is `diag(χ₋₄(p), 1, 1, 1)` (`toMatrix_frobNS`).
+3. The algebraic part of the Euler factor is `det(1 − pX·Frob_p | NS) = (1 − pX)³(1 − χ₋₄(p)pX)` (`h2CharPoly_curve32_galois`).
+4. The classes fixed at every odd prime are S51's `fixedHodge`, of rank 3 (`galoisInv_oddPrimes`; the prime 3 already forces it). So the pole order equals the invariant rank (`tate_EiEi_rat`).
+5. Base change: the coefficients of `η(4z)⁶` live on `n ≡ 1 (mod 4)`, so the form equals its twist by `χ₋₄` (`pmul_chiA_rungFun_two`). Twisting is multiplicative for Dirichlet convolution (`pmul_chiA_mul`), so `L(H² ⊗ χ₋₄) = L(χ₋₄, s−1)³L(χ₀, s−1)L(η(4z)⁶, s)`, and `L(H²)L(H² ⊗ χ₋₄) = (1 − 2^{1−s})(ζL(χ₋₄))⁴(s−1)L(η(4z)⁶, s)²` (`LH2_mul_LH2tw`). Its pole has order 4, the rank of `NS`, all fixed at split primes (`tate_EiEi_gauss`).
+
+**The true half-plane (`H2Package.lean`).** A bound on prime powers passes to all `n` for multiplicative functions (`abs_le_of_primePow`). At a split prime `c(pᵉ) = Re Σ_a (πᵃπ̄^{e−a})²` (S56), and `|Re w²| ≤ N(w) = pᵉ`; at an inert prime `c(p^{2k}) = p^{2k}`; otherwise `0`. So `|c(n)| ≤ n·d(n) = (id ∗ id)(n)` and `Σ c(n)n^{−s}` converges absolutely on `Re s > 2` (`rungCoeff_two_summable`). Both the lattice series and Mathlib's `L` are analytic there and agree on `Re s > 5/2`, so they agree on `Re s > 2` (identity theorem).
+
+**Not proved here.** The cycle class map joining the curve-level and class-level Frobenius (étale cohomology); the true local factor at the ramified prime 2; the higher-genus Plücker–Epstein form of the Siegel Eisenstein series (plan stage (g)).

@@ -63,5 +63,18 @@ Lean files go in `tau-track/TauTrack/S62/`.
   at `s = 2`. Also `L(η(4z)⁶, 3/2) ≠ 0` (the centre), the lattice series equal to Mathlib's `L`,
   and `tate_shape_gauss` (order `4` over `ℚ(i)` beside the Hodge rank `4`). No Hecke nonvanishing
   needed.
-- Open: base change to `ℚ(i)` as a theorem; the `Gal(ℚ(i)/ℚ)` action giving rank `3`; the true
-  half-plane `Re s > 2`; (g) the higher-genus Plücker–Epstein form.
+- **(e″) The Galois side and base change, done** (`S62/GaloisTate.lean`, 29 Nov 2026, night). A
+  survey first: S51 already had conjugation on the classes with fixed rank `3`
+  (`finrank_fixedHodge`), and S43 had the four curves as a `ℤ`-basis of `NS`. New:
+  `frobMap_cmMap` (`Frob ∘ [c] = [c^p] ∘ Frob` on `y² = x³ − x`, `c^p = χ₋₄(p)c`);
+  `toMatrix_frobNS` (Frobenius on `NS` is `diag(χ₋₄(p), 1, 1, 1)`);
+  `h2CharPoly_curve32_galois` (the algebraic Euler factor is `det(1 − pX·Frob_p | NS)`);
+  `galoisInv_oddPrimes` (invariants = S51's `fixedHodge`, rank 3); `tate_EiEi_rat` (pole order =
+  invariant rank); `pmul_chiA_rungFun_two` (`η(4z)⁶ ⊗ χ₋₄ = η(4z)⁶`); `LH2_mul_LH2tw` and
+  `tate_EiEi_gauss` (base change: order 4 = rank of `NS`, ramified factor `1 − 2^{1−s}` explicit).
+- **The true half-plane, done** (`H2Package.lean`): `|c(n)| ≤ n·d(n)` (`abs_rungFun_two_le`) gives
+  `rungCoeff_two_summable` on `Re s > 2`; `LSeries_h2Fun` and the orbit form now hold there; the
+  identity theorem extends S56's `L`-identification to `Re s > 2` (`TatePole.lean`).
+- Open: the cycle class map joining the curve-level and class-level Frobenius (with étale
+  cohomology); the true local factor at the ramified prime `2`; `L(H²/ℚ(i), s)` over the ideals of
+  `ℤ[i]`; (g) the higher-genus Plücker–Epstein form.

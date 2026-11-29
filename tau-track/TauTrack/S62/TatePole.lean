@@ -28,8 +28,9 @@ The same argument works for any cusp form that is positive on the imaginary axis
 * `L_ofReal_pos_of_imagAxis`: a cusp form that is positive on `iℝ_{>0}` has `L(f, σ) > 0` for
   every real `σ > 0`.
 * `L_eta16Form_ofReal_pos`, `L_eta16Form_two_ne_zero`, `L_eta16Form_central_ne_zero`.
-* `LSeries_rungCoeff_two_eq_L`: the lattice Dirichlet series of S56 is Mathlib's `L(η(4z)⁶, s)`.
-* `LH2`, the continued `L(H², s)`, and `LSeries_h2Fun_eq_LH2`.
+* `LSeries_rungCoeff_two_eq_L`: the lattice Dirichlet series of S56 is Mathlib's `L(η(4z)⁶, s)`
+  on `Re s > 2` (S56 has `Re s > 5/2`; the rest by the identity theorem).
+* `LH2`, the continued `L(H², s)`, and `LSeries_h2Fun_eq_LH2` (on `Re s > 2`).
 * `hasPoleOfOrder_LH2`: **`L(H²(E_i × E_i), s)` has a pole of order exactly `3` at `s = 2`.**
 * `tate_shape_gauss`: over `ℚ(i)` the analogous product has a pole of order `4`, and `4` is the
   dimension of the rational `(1, 1)` classes (S52).
@@ -37,17 +38,12 @@ The same argument works for any cusp form that is positive on the imaginary axis
 ## Status (29 Nov 2026)
 
 * Proved: everything above, with the standard axioms only.
-* Reading, not a theorem: over `ℚ(i)`, the `L`-function of `H²` is
-  `ζ_{ℚ(i)}(s − 1)⁴ · L(η(4z)⁶, s)²`. It rests on base change, and on the twist of `η(4z)⁶` by
-  `χ₋₄` being `η(4z)⁶` itself, which holds because the form has CM. `tate_shape_gauss` states the
-  analytic and Hodge sides of this side by side. Base change is not formalised. Moderate: the
-  coefficients are explicit, so a Bell-series proof in the style of `H2Package` is plausible.
-* Not formalised: the rank `3` of the Galois-invariant algebraic classes over `ℚ`. Over `ℂ` the
-  Hodge rank is `4` (S52). The `3` comes from `Gal(ℚ(i)/ℚ)`, which sends the graph `Γ_i` to
-  `Γ_{−i}`: the invariant classes have rank `3`, and the anti-invariant class matches the factor
-  `L(χ₋₄, s − 1)`. This action is not in Lean. Moderate.
-* Not formalised: étale cohomology. `H²` here means the Künneth local factor (`h2CharPoly`), as in
-  `H2Package.lean`.
+* Closed in `GaloisTate.lean` (29 Nov 2026, night): base change to `ℚ(i)` as a theorem
+  (`LH2_mul_LH2tw`, with `η(4z)⁶ ⊗ χ₋₄ = η(4z)⁶` proved and the ramified factor `1 − 2^{1−s}`
+  explicit), and the Galois side: Frobenius on `NS` is `diag(χ₋₄(p), 1, 1, 1)`, its invariants have
+  rank `3`, and the pole order equals that rank (`tate_EiEi_rat`).
+* Not formalised: étale cohomology and the cycle class map. `H²` here means the Künneth local
+  factor (`h2CharPoly`), as in `H2Package.lean`.
 * The positivity route needs a form that is positive on the imaginary axis. Other forms need another
   argument, such as Hecke's nonvanishing on the edge (not in Mathlib or TauCeti).
 
@@ -148,8 +144,7 @@ theorem L_eta16Form_central_ne_zero :
   rw [h]; exact_mod_cast hr.ne'
 
 
-/-- S56's lattice series is Mathlib's `L`-function of the cusp form `η(4z)⁶`. -/
-theorem LSeries_rungCoeff_two_eq_L {s : ℂ} (hs : 5 / 2 < s.re) :
+theorem LSeries_rungCoeff_two_eq_L_of_five_half {s : ℂ} (hs : 5 / 2 < s.re) :
     LSeries (S56.rungCoeff 2) s = ModularForm.L (by norm_num : (0 : ℤ) < 3) S56.eta16Form s := by
   have h := (S56.hasSum_L_rung4_two hs).div_const 2
   rw [mul_div_cancel_left₀ _ two_ne_zero] at h
@@ -164,6 +159,28 @@ theorem LSeries_rungCoeff_two_eq_L {s : ℂ} (hs : 5 / 2 < s.re) :
     push_cast
     ring
 
+open Filter Topology in
+/-- **S56's lattice series is Mathlib's `L`-function of the cusp form `η(4z)⁶`** on the whole
+half-plane `Re s > 2` of absolute convergence. Both sides are analytic there, they agree on
+`Re s > 5/2` (S56), and the half-plane is connected. -/
+theorem LSeries_rungCoeff_two_eq_L {s : ℂ} (hs : 2 < s.re) :
+    LSeries (S56.rungCoeff 2) s = ModularForm.L (by norm_num : (0 : ℤ) < 3) S56.eta16Form s := by
+  have hab : LSeries.abscissaOfAbsConv (S56.rungCoeff 2) ≤ (2 : ℝ) :=
+    LSeries.abscissaOfAbsConv_le_of_forall_lt_LSeriesSummable fun y hy ↦
+      rungCoeff_two_summable (by simpa using hy)
+  have hf : AnalyticOnNhd ℂ (LSeries (S56.rungCoeff 2)) {s : ℂ | 2 < s.re} :=
+    (LSeries_analyticOnNhd _).mono fun z (hz : 2 < z.re) ↦
+      lt_of_le_of_lt hab (EReal.coe_lt_coe_iff.mpr hz)
+  have hg : AnalyticOnNhd ℂ (ModularForm.L (by norm_num : (0 : ℤ) < 3) S56.eta16Form)
+      {s : ℂ | 2 < s.re} := fun z _ ↦ S56.differentiable_L_rung4_two.analyticAt z
+  have h3 : LSeries (S56.rungCoeff 2) =ᶠ[𝓝 (3 : ℂ)]
+      ModularForm.L (by norm_num : (0 : ℤ) < 3) S56.eta16Form := by
+    filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds
+      (show (3 : ℂ) ∈ {b : ℂ | (5 / 2 : ℝ) < b.re} by norm_num)] with z hz
+    exact LSeries_rungCoeff_two_eq_L_of_five_half hz
+  exact hf.eqOn_of_preconnected_of_eventuallyEq hg (convex_halfSpace_re_gt 2).isPreconnected
+    (show (3 : ℂ) ∈ {s : ℂ | 2 < s.re} by norm_num) h3 hs
+
 /-- **The `L`-function of `H²(E_i × E_i)`, continued**:
 `ζ(s − 1)³ · L(χ₋₄, s − 1) · L(η(4z)⁶, s)`, with Mathlib's `ζ`, Dirichlet `L` and entire `L` of the
 cusp form. -/
@@ -172,9 +189,9 @@ noncomputable def LH2 (s : ℂ) : ℂ :=
     ModularForm.L (by norm_num : (0 : ℤ) < 3) S56.eta16Form s
 
 /-- `LH2` continues the Dirichlet series of `h2Fun`. -/
-theorem LSeries_h2Fun_eq_LH2 {s : ℂ} (hs : 4 < s.re) :
+theorem LSeries_h2Fun_eq_LH2 {s : ℂ} (hs : 2 < s.re) :
     LSeries (fun n ↦ (h2Fun n : ℂ)) s = LH2 s := by
-  rw [LSeries_h2Fun hs, LH2, LSeries_rungCoeff_two_eq_L (by linarith)]
+  rw [LSeries_h2Fun hs, LH2, LSeries_rungCoeff_two_eq_L hs]
 
 open TauTrack.S41 Filter Topology in
 /-- **The shape of Tate's conjecture for `E_i × E_i` over `ℚ`**: `L(H², s)` has a pole of order

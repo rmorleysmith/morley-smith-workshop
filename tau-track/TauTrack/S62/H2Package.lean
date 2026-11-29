@@ -38,12 +38,15 @@ to the genus-one orbit sum.
 
 ## Analytic
 
-* `LSeries_h2Fun`: **`L(h2Fun, s) = ζ(s − 1)³ L(χ₋₄, s − 1) L(η(4z)⁶, s)`** for `Re s > 4`.
+* `rungCoeff_two_summable`: `|c(n)| ≤ n·d(n)` (`abs_rungFun_two_le`, from the prime powers and
+  multiplicativity), so `Σ c(n) n^{−s}` converges absolutely on `Re s > 2`.
+* `LSeries_h2Fun`: **`L(h2Fun, s) = ζ(s − 1)³ L(χ₋₄, s − 1) L(η(4z)⁶, s)`** for `Re s > 2`, the
+  true half-plane of absolute convergence.
 
 ## The orbit sum at the CM point
 
 * `LSeries_h2Fun_eq_orbit`: **`L(H², s) = ζ(s − 1)² · ¼E*(i, s − 1) · L(η(4z)⁶, s)`** for real
-  `s > 4`. Here `E*(z, s) = Σ_{(c, d) ≠ 0} y^s/|cz + d|^{2s}` is the sum over the orbit of bottom
+  `s > 2`. Here `E*(z, s) = Σ_{(c, d) ≠ 0} y^s/|cz + d|^{2s}` is the sum over the orbit of bottom
   rows `(c d)` in genus one, the Epstein zeta of `ℤ + ℤz`. At the CM point `z = i` it is
   `4ζ(s)L(χ₋₄, s) = 4ζ_{ℚ(i)}(s)` (`realEisenstein_I_eq`, `Zeros/TwoSquares.lean`). So the four
   algebraic curves give `ζ(s − 1)² ζ_{ℚ(i)}(s − 1)`: two copies of `ζ`, and the Dedekind zeta of
@@ -62,8 +65,7 @@ to the genus-one orbit sum.
 * Closed in `TatePole.lean`: `L(η(4z)⁶, 2) ≠ 0`, by positivity of `η(4it)⁶` on the imaginary
   axis, not by Hecke's nonvanishing on the edge. So the full `L(H², s)` has a pole of order
   exactly `3` at `s = 2` (`hasPoleOfOrder_LH2`).
-* Not done: the half-plane `Re s > 4` is the crude one from `rungCoeff_summable`. The true one,
-  `Re s > 2`, needs `|c(n)| ≤ d(n)·n`. Routine; not tried.
+* Done (29 Nov 2026, night): the true half-plane `Re s > 2`, from `|c(n)| ≤ n·d(n)`.
 * `L(η(4z)⁶, s)` here is the Dirichlet series of the lattice coefficients. `TatePole.lean`
   identifies it with Mathlib's `L`-function of the cusp form (`LSeries_rungCoeff_two_eq_L`). There
   the two import closures build together with `LEAN_MAIN_USE_THREAD=1 LEAN_STACK_SIZE_KB=2097152`.
@@ -259,14 +261,116 @@ theorem LSeriesSummable_chiId {s : ℂ} (hs : 2 < s.re) :
   rw [LSeriesSummable_mul_self]
   exact chiFour.LSeriesSummable_of_one_lt_re (by simp; linarith)
 
-/-- **`L(H²(E_i × E_i), s) = ζ(s − 1)³ · L(χ₋₄, s − 1) · L(η(4z)⁶, s)`** on `Re s > 4`, with
+/-! ### The true half-plane: `|c(n)| ≤ n·d(n)` -/
+
+/-- A bound on prime powers passes to all `n` for multiplicative functions. -/
+theorem abs_le_of_primePow {f g : ArithmeticFunction ℤ} (hf : f.IsMultiplicative)
+    (hg : g.IsMultiplicative)
+    (hpp : ∀ p e : ℕ, p.Prime → 0 < e → |f (p ^ e)| ≤ g (p ^ e)) (n : ℕ) : |f n| ≤ g n := by
+  induction n using Nat.recOnPosPrimePosCoprime with
+  | prime_pow p e hp he => exact hpp p e hp he
+  | zero => simp
+  | one => simp [hf.map_one, hg.map_one]
+  | coprime a b _ _ hab iha ihb =>
+    rw [hf.map_mul_of_coprime hab, hg.map_mul_of_coprime hab, abs_mul]
+    exact mul_le_mul iha ihb (abs_nonneg _) ((abs_nonneg _).trans iha)
+
+/-- `(id ∗ id)(n) = n·d(n)`. -/
+theorem idA_mul_idA_apply (n : ℕ) : (idA * idA) n = n * (ArithmeticFunction.sigma 0 n : ℤ) := by
+  rw [ArithmeticFunction.mul_apply, sigma_zero_apply]
+  have : ∀ x ∈ n.divisorsAntidiagonal, idA x.1 * idA x.2 = (n : ℤ) := fun x hx ↦ by
+    rw [Nat.mem_divisorsAntidiagonal] at hx
+    simp only [idA_apply]; rw [← hx.1]; push_cast; ring
+  rw [Finset.sum_congr rfl this, Finset.sum_const, nsmul_eq_mul, mul_comm,
+    ← Nat.map_div_right_divisors, Finset.card_map]
+
+theorem idA_mul_idA_prime_pow {p : ℕ} (hp : p.Prime) (e : ℕ) :
+    (idA * idA) (p ^ e) = (e + 1) * (p : ℤ) ^ e := by
+  rw [idA_mul_idA_apply, sigma_zero_apply_prime_pow hp]; push_cast; ring
+
+theorem re_sum {ι : Type*} (s : Finset ι) (f : ι → GaussianInt) :
+    (∑ a ∈ s, f a).re = ∑ a ∈ s, (f a).re := by
+  classical
+  induction s using Finset.induction_on with
+  | empty => simp
+  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, Zsqrtd.re_add, ih]
+
+theorem norm_pow' (w : GaussianInt) (n : ℕ) : (w ^ n).norm = w.norm ^ n := by
+  induction n with
+  | zero => simp
+  | succ n ih => rw [pow_succ, Zsqrtd.norm_mul, ih, pow_succ]
+
+/-- `|Re(w²)| ≤ N(w)` in `ℤ[i]`. -/
+theorem abs_re_sq_le_norm (w : GaussianInt) : |(w ^ 2).re| ≤ w.norm := by
+  rw [sq, Zsqrtd.re_mul, Zsqrtd.norm_def, abs_le]
+  constructor <;> nlinarith [sq_nonneg w.re, sq_nonneg w.im]
+
+/-- **`|c(pᵉ)| ≤ (e + 1)pᵉ`** for the coefficients of `η(4z)⁶`. -/
+theorem abs_rungFun_two_prime_pow {p : ℕ} (hp : p.Prime) (e : ℕ) :
+    |rungFun 2 (p ^ e)| ≤ (e + 1) * (p : ℤ) ^ e := by
+  have hpos : (0 : ℤ) ≤ (e + 1) * (p : ℤ) ^ e := by positivity
+  have : Fact p.Prime := ⟨hp⟩
+  rcases hp.eq_two_or_odd' with rfl | hodd
+  · rcases e with _ | e
+    · simp [(rungFun_isMultiplicative 2).map_one]
+    · rw [rungFun_two_pow]; simpa using hpos
+  have h4 : p % 4 = 1 ∨ p % 4 = 3 := by obtain ⟨m, rfl⟩ := hodd; omega
+  rcases h4 with h4 | h4
+  · obtain ⟨m, k, -, h, hm⟩ := gauss32 (F := ZMod p) (by rw [ZMod.card]; omega)
+    rw [ZMod.card] at h
+    obtain ⟨hπ, -, -, -⟩ := split_setup hp h hm
+    set π := toG (m, k)
+    have hN : π.norm = p := by
+      have := Zsqrtd.norm_eq_mul_conj π
+      rw [hπ] at this
+      exact_mod_cast this
+    rw [rungFun_apply, show ((p ^ e : ℕ) : ℤ) = (p : ℤ) ^ e by push_cast; ring, cG_split hp h hm,
+      hsum, re_sum]
+    calc |∑ a ∈ Finset.range (e + 1), ((π ^ 2) ^ a * (star π ^ 2) ^ (e - a)).re|
+        ≤ ∑ a ∈ Finset.range (e + 1), |((π ^ 2) ^ a * (star π ^ 2) ^ (e - a)).re| :=
+          Finset.abs_sum_le_sum_abs _ _
+      _ ≤ ∑ a ∈ Finset.range (e + 1), (p : ℤ) ^ e := by
+          refine Finset.sum_le_sum fun a ha ↦ ?_
+          have ha' : a ≤ e := by simp at ha; omega
+          have hw : (π ^ 2) ^ a * (star π ^ 2) ^ (e - a) = (π ^ a * star π ^ (e - a)) ^ 2 := by
+            ring
+          rw [hw]
+          refine (abs_re_sq_le_norm _).trans (le_of_eq ?_)
+          rw [Zsqrtd.norm_mul, norm_pow', norm_pow', Zsqrtd.norm_conj, hN, ← pow_add,
+            Nat.add_sub_cancel' ha']
+      _ = (e + 1) * (p : ℤ) ^ e := by simp
+  · rcases Nat.even_or_odd e with ⟨k, rfl⟩ | ⟨k, rfl⟩
+    · rw [← two_mul, rungFun_inert_even p h4, abs_pow, abs_neg, Nat.abs_cast, mul_comm k 2]
+      push_cast
+      nlinarith [pow_nonneg (Nat.cast_nonneg p : (0 : ℤ) ≤ p) (2 * k)]
+    · rw [rungFun_inert_odd h4]; simpa using hpos
+
+/-- **`|c(n)| ≤ n·d(n)`**: the coefficients of `η(4z)⁶` are bounded by those of `ζ(s − 1)²`. -/
+theorem abs_rungFun_two_le (n : ℕ) : |rungFun 2 n| ≤ (idA * idA) n :=
+  abs_le_of_primePow (rungFun_isMultiplicative 2) (idA_isMultiplicative.mul idA_isMultiplicative)
+    (fun p e hp _ ↦ by rw [idA_mul_idA_prime_pow hp]; exact abs_rungFun_two_prime_pow hp e) n
+
+theorem LSeriesSummable_of_norm_le {f g : ℕ → ℂ} {s : ℂ} (hg : LSeriesSummable g s)
+    (h : ∀ n, ‖f n‖ ≤ ‖g n‖) : LSeriesSummable f s :=
+  Summable.of_norm_bounded (summable_norm_iff.mpr hg) fun n ↦ LSeries.norm_term_le s (h n)
+
+/-- **The true half-plane**: `Σ c(n) n^{−s}` converges absolutely on `Re s > 2`. -/
+theorem rungCoeff_two_summable {s : ℂ} (hs : 2 < s.re) : LSeriesSummable (rungCoeff 2) s := by
+  have hI := LSeriesSummable_id hs
+  have h2 := LSeriesSummable_mul (f := (idA : ArithmeticFunction ℂ)) (g := idA)
+    (by simpa [intCoe_apply] using hI) (by simpa [intCoe_apply] using hI)
+  refine LSeriesSummable_of_norm_le h2 fun n ↦ ?_
+  rw [← intCoe_mul, intCoe_apply, rungCoeff, Complex.norm_intCast, Complex.norm_intCast]
+  exact_mod_cast (abs_rungFun_two_le n).trans (le_abs_self _)
+
+/-- **`L(H²(E_i × E_i), s) = ζ(s − 1)³ · L(χ₋₄, s − 1) · L(η(4z)⁶, s)`** on `Re s > 2`, with
 `L(H², s)` the Dirichlet series of `h2Fun` and `L(η(4z)⁶, s) = Σ c(n) n^{−s}` (S56's
-`rungCoeff 2`). The half-plane is the crude one of `rungCoeff_summable`; the true half-plane of
-absolute convergence is `Re s > 2`. -/
-theorem LSeries_h2Fun {s : ℂ} (hs : 4 < s.re) :
+`rungCoeff 2`). `Re s > 2` is the true half-plane of absolute convergence: `ζ(s − 1)` needs it,
+and `c(n)` reaches it by `rungCoeff_two_summable`. -/
+theorem LSeries_h2Fun {s : ℂ} (hs : 2 < s.re) :
     LSeries (fun n ↦ (h2Fun n : ℂ)) s =
       riemannZeta (s - 1) ^ 3 * chiFour.LFunction (s - 1) * LSeries (rungCoeff 2) s := by
-  have hs2 : 2 < s.re := by linarith
+  have hs2 : 2 < s.re := hs
   set I : ArithmeticFunction ℂ := ↑idA
   set Ch : ArithmeticFunction ℂ := ↑chiIdA
   set R : ArithmeticFunction ℂ := ↑(rungFun 2)
@@ -280,7 +384,7 @@ theorem LSeries_h2Fun {s : ℂ} (hs : 4 < s.re) :
     funext n; simp [R, intCoe_apply, rungCoeff]
   have sI : LSeriesSummable (fun n ↦ I n) s := hI ▸ LSeriesSummable_id hs2
   have sCh : LSeriesSummable (fun n ↦ Ch n) s := hCh ▸ LSeriesSummable_chiId hs2
-  have sR : LSeriesSummable (fun n ↦ R n) s := hR ▸ rungCoeff_summable 2 (by norm_num; linarith)
+  have sR : LSeriesSummable (fun n ↦ R n) s := hR ▸ rungCoeff_two_summable hs2
   have h : (fun n ↦ (h2Fun n : ℂ)) = fun n ↦ (I * I * I * Ch * R) n := by
     funext n; rw [← hcoe, intCoe_apply]
   have s2 := LSeriesSummable_mul sI sI
@@ -293,10 +397,10 @@ theorem LSeries_h2Fun {s : ℂ} (hs : 4 < s.re) :
 /-! ### The orbit sum at the CM point -/
 
 /-- **The algebraic part of `L(H², s)` is the genus-one orbit sum at `i`**:
-`L(H²(E_i × E_i), s) = ζ(s − 1)² · ¼E*(i, s − 1) · L(η(4z)⁶, s)` for real `s > 4`, where
+`L(H²(E_i × E_i), s) = ζ(s − 1)² · ¼E*(i, s − 1) · L(η(4z)⁶, s)` for real `s > 2`, where
 `E*(z, s) = Σ_{(c,d) ≠ 0} y^s/|cz + d|^{2s}` is the Epstein zeta of `ℤ + ℤz`, the sum over the
 orbit of bottom rows. At `z = i` it is `4ζ(s)L(χ₋₄, s) = 4ζ_{ℚ(i)}(s)` (`realEisenstein_I_eq`). -/
-theorem LSeries_h2Fun_eq_orbit {s : ℝ} (hs : 4 < s) :
+theorem LSeries_h2Fun_eq_orbit {s : ℝ} (hs : 2 < s) :
     LSeries (fun n ↦ (h2Fun n : ℂ)) s =
       riemannZeta (s - 1) ^ 2 * ((realEisenstein (s - 1) UpperHalfPlane.I : ℂ) / 4) *
         LSeries (rungCoeff 2) s := by
