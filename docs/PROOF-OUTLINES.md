@@ -5834,7 +5834,7 @@ Standard axioms only.
 - Every orbit meets `F_n`: **done 29 Nov 2026**, in the next section.
 - `F_n` is cut out by finitely many walls.
 - Interior points of `F_n` in the same orbit differ by `±1`.
-- The volume: the arithmetic and the Tamagawa form are done (sections below). Siegel's theorem that `V_n` is the volume is open, and so is the invariant measure `det Y^{−(n+1)} dX dY` (S9(b)).
+- The volume: the arithmetic and the Tamagawa form are done (sections below), and so is the invariant measure `det Y^{−(n+1)} dX dY` (S9(b)). Siegel's theorem that `V_n` is the volume of `F_n` for this measure is open.
 
 ### Every orbit meets `F_n`, 29 Nov 2026 (`Siegel/Reduction.lean`, `Siegel/HeightMax.lean`)
 
@@ -5854,6 +5854,21 @@ Standard axioms only.
   3. Apply the shear `Z ↦ Z + S` that rounds the real parts. This keeps `Im Z` (`im_smul_gT`).
 
   A move that keeps the height keeps the height condition (`heightReduced_smul_of_height_eq`).
+
+### The invariant measure on `ℍ_n`, 29 Nov 2026 (`Siegel/SymCongruence.lean`, `Siegel/InvariantMeasure.lean`)
+
+**Statement.** In the coordinates `s = (z_ij)_{i ≤ j} ∈ ℂ^{n(n+1)/2}`, let `μ` be Lebesgue measure on `ℍ_n` with density `det(Im Z)^{−(n+1)}` (`siegelMeasure`). For every `γ ∈ Sp(2n, ℝ)` and every `g ≥ 0`, `∫ g(γZ) dμ = ∫ g dμ` (`lintegral_siegelMeasure_comp_act`, Siegel 1943). The `Sp(2n, ℤ)` case is `lintegral_siegelMeasure_comp_act_int`. Only the standard axioms are used.
+
+**Proof outline.**
+- *Congruence on symmetric matrices* (`SymCongruence.lean`, any field with `2 ≠ 0`). `S ↦ MSMᵀ` is a linear map `congMap M` of the coordinate space, and `M ↦ det(congMap M)` is multiplicative.
+  - On a transvection the value is `1`. Conjugating by `diag(…, 2, …)` doubles the parameter, and two transvections with the same indices multiply by adding their parameters. So the value `x` has `x = x²` and `x ≠ 0`.
+  - On `diag(d)` the coordinate `(i, j)` is multiplied by `d_i d_j`. Each index occurs `n + 1` times among the pairs `i ≤ j`, so the value is `(det)^{n+1}`.
+  - Mathlib writes every matrix as transvections times a diagonal times transvections. Hence `det(congMap M) = (det M)^{n+1}` (`det_congMap`).
+
+  TauCeti has the real case on the self-adjoint submodule. Over `ℂ`, Mathlib's `LinearMap.det_restrictScalars` turns this into the real determinant `|det W|^{2(n+1)}` (`det_restrictScalars_congMap`).
+- *The derivative of the action* (`hasFDerivAt_act`). `γZ = (AZ + B)(CZ + D)⁻¹`. Use the product rule, and Mathlib's derivative of `Ring.inverse` in the matrix normed ring. Together with S11's identity `A − (γZ)C = (CZ + D)⁻ᵀ` (`sub_act_mul_eq`), the derivative is `U ↦ (CZ + D)⁻ᵀ U (CZ + D)⁻¹`. This is congruence by `W = (CZ + D)⁻ᵀ`, of real determinant `|det(CZ + D)|^{−2(n+1)}` (`det_actDeriv`).
+- *Density.* `det Im(γZ) = det Im Z / |det(CZ + D)|²` (`height_smul`). So `det Im(γZ)^{−(n+1)}` is `det Im Z^{−(n+1)} · |det(CZ + D)|^{2(n+1)}`, and the Jacobian cancels this factor (`jacobian_mul_density`).
+- *Change of variables.* `γ` maps `ℍ_n` bijectively onto itself (`image_actCoord`, `injOn_actCoord`, from the group action). Mathlib's `lintegral_image_eq_lintegral_abs_det_fderiv_mul` gives the result for the whole group at once, without generators.
 
 ### Siegel's volume and its Tamagawa form, 29 Nov 2026 (`Siegel/Volume.lean`, `Siegel/Tamagawa.lean`)
 
