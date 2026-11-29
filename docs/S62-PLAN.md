@@ -56,5 +56,12 @@ Lean files go in `tau-track/TauTrack/S62/`.
 - **(f) done** (`S62/HeckeBridge.lean`): `psiCoeff_eq_rungFun`, `psiCoeff_eq_coeff_eta16`.
 - Correction to the survey: the lattice-sum form of `η(4z)⁶` was already proved at every `n` in S56
   (`rung4_two`), not only at primes.
-- Open: `L(η(4z)⁶, 2) ≠ 0` (Hecke nonvanishing on the edge); the true half-plane `Re s > 2`;
-  (g) the higher-genus Plücker–Epstein form.
+- **(e′) The Tate shape, done** (`S62/TatePole.lean`, owner's request, 29 Nov 2026, night):
+  `L(η(4z)⁶, σ) > 0` for every real `σ > 0`, because `η(4it)⁶ > 0` and Mathlib's `Λ` is the
+  Mellin integral on the imaginary axis (`L_ofReal_pos_of_imagAxis`, a lemma for any cusp form
+  positive there). Hence `hasPoleOfOrder_LH2`: the full `L(H², s)` has a pole of order exactly `3`
+  at `s = 2`. Also `L(η(4z)⁶, 3/2) ≠ 0` (the centre), the lattice series equal to Mathlib's `L`,
+  and `tate_shape_gauss` (order `4` over `ℚ(i)` beside the Hodge rank `4`). No Hecke nonvanishing
+  needed.
+- Open: base change to `ℚ(i)` as a theorem; the `Gal(ℚ(i)/ℚ)` action giving rank `3`; the true
+  half-plane `Re s > 2`; (g) the higher-genus Plücker–Epstein form.

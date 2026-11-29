@@ -5934,4 +5934,11 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
 - Poles: `((s − 1)ζ(s))³ L(χ₋₄, s) → L(χ₋₄, 1) ≠ 0` (Mathlib's residue and nonvanishing), then S41's `HasPoleOfOrder.comp_sub`.
 - Bridge: the sum of `ψ` over all `α` of norm `n` is a sum over (unit, primary) pairs. `ψ(uβ) = ψ(β) = β²`, and each primary `β` is `toG v` with `v` in S56's fibre.
 
-**Not proved here.** `L(η(4z)⁶, 2) ≠ 0` (Hecke's nonvanishing on the edge for `ψ`); the half-plane `Re s > 2`; the higher-genus Plücker–Epstein form of the Siegel Eisenstein series (plan stage (g)).
+**The Tate shape (`S62/TatePole.lean`).** The goal is that the full `L(H², s)` has a pole of order exactly 3 at `s = 2`, so the transcendental factor must not vanish there: `L(η(4z)⁶, 2) ≠ 0`. The point `s = 2` is the edge of absolute convergence, where the usual tool is Hecke's nonvanishing. This proof avoids it.
+1. On the imaginary axis `η(it)` is real (`eta_I_mul_re`) and nonzero, so `η(4it)⁶ > 0` (`eta16_re_pow_pos`).
+2. Mathlib's completed `L`-function is the Mellin integral `Λ(f, s) = ∫₀^∞ f(it) t^{s−1} dt`, convergent for every `s` (`IsStrongFEPair.hasMellin`). For real `σ > 0` it is the integral of a positive function, so `Λ(σ) > 0` (`setIntegral_pos_iff_support_of_nonneg_ae`).
+3. `L = Λ · 2/Γ_ℂ(σ)` with `Γ_ℂ(σ) = 2(2π)^{−σ}Γ(σ) > 0`, so `L(σ) > 0` (`L_ofReal_pos_of_imagAxis`, for any cusp form positive on the axis).
+4. S56's lattice series is Mathlib's `L` (`LSeries_rungCoeff_two_eq_L`). Multiply the pole of order 3 of `ζ(s − 1)³L(χ₋₄, s − 1)` by the continuous nonzero factor (`hasPoleOfOrder_LH2`).
+5. Over `ℚ(i)`, `(ζ(s − 1)L(χ₋₄, s − 1))⁴ L(η(4z)⁶, s)²` has order 4, the Hodge rank of S52 (`tate_shape_gauss`). The centre `L(η(4z)⁶, 3/2) ≠ 0` comes from the same lemma.
+
+**Not proved here.** The factorisation over `ℚ(i)` by base change (a reading); the `Gal(ℚ(i)/ℚ)` action that gives rank 3 over `ℚ`; the half-plane `Re s > 2`; the higher-genus Plücker–Epstein form of the Siegel Eisenstein series (plan stage (g)).

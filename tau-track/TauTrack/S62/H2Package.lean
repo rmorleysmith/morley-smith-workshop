@@ -59,17 +59,14 @@ to the genus-one orbit sum.
 ## Status (29 Nov 2026)
 
 * Proved: everything above.
-* Open: `L(η(4z)⁶, 2) ≠ 0`. With it, the full `L(H², s)` has a pole of order `3` at `s = 2`, the
-  Tate-conjecture shape. `s = 2` is the edge of absolute convergence (weight 3). For a Hecke
-  character this is Hecke's nonvanishing on the edge, which is not in Mathlib or TauCeti. Hard;
-  not tried. A route: `L(ψ, s)` is `L(η(4z)⁶, s)` (`HeckeBridge.lean`), and the
-  Rankin–Selberg or de la Vallée-Poussin argument for Hecke `L`-functions.
+* Closed in `TatePole.lean`: `L(η(4z)⁶, 2) ≠ 0`, by positivity of `η(4it)⁶` on the imaginary
+  axis, not by Hecke's nonvanishing on the edge. So the full `L(H², s)` has a pole of order
+  exactly `3` at `s = 2` (`hasPoleOfOrder_LH2`).
 * Not done: the half-plane `Re s > 4` is the crude one from `rungCoeff_summable`. The true one,
   `Re s > 2`, needs `|c(n)| ≤ d(n)·n`. Routine; not tried.
-* Not done: `L(η(4z)⁶, s)` here is the Dirichlet series of the lattice coefficients. S56's
-  `RungForms.lean` identifies it with Mathlib's `L`-function of the cusp form. That file cannot
-  be imported next to `RungEulerProduct` (a `lake` stack overflow, recorded there), so the
-  identification is not restated here.
+* `L(η(4z)⁶, s)` here is the Dirichlet series of the lattice coefficients. `TatePole.lean`
+  identifies it with Mathlib's `L`-function of the cusp form (`LSeries_rungCoeff_two_eq_L`). There
+  the two import closures build together with `LEAN_MAIN_USE_THREAD=1 LEAN_STACK_SIZE_KB=2097152`.
 * The `H²` meaning of `h2CharPoly` is Künneth by hand, as in S56's `KunnethTrace.lean`. No étale
   cohomology is formalised.
 
