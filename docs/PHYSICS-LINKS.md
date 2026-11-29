@@ -434,6 +434,19 @@ do meet: the spinor of ten dimensions has 16 real components, and in four dimens
   not known to us; the 10 here is the metric's. The link of our 16 to the heterotic 16 that can be tested is
   `E₈` as a unimodular hermitian lattice of rank 4 over `ℤ[i]` (`[memory]`), a principal polarisation of `E_i⁴`.
 
+### A24. Genus two lives on the `(3, 2)` quadric: `Sp(4) ≅ Spin(3, 2)`, the AdS₄ group (S62 stage (g), 29 Nov 2026)
+
+- **Proved** (`S62/LagrangianEpstein.lean`, `q32_pt5`). The Plücker point of every Lagrangian bottom row of
+  `Sp(4, ℤ)` is an isotropic vector of `Q = x² + yz + uw` on `ℤ⁵`, signature `(3, 2)`; so the genus-two orbit sum
+  `E₂(Z, s)` runs over a null cone of an orthogonal lattice. `#LG(2, 4)(𝔽_p) = (p + 1)(p² + 1)`
+  (`S62/LagrangianPoints.lean`), the count of a quadric threefold.
+- **Physics** (`[memory]`). `SO(3, 2)` is the isometry group of anti-de Sitter space `AdS₄` and the conformal
+  group of 2+1-dimensional Minkowski space; `Sp(4, ℝ)` is its double cover, the group of the Dirac singleton
+  representations. `ℍ₂` is the bounded symmetric domain of type IV₃, a space of oriented negative-definite planes
+  in `ℝ^{3,2}`.
+- **Later.** Genus-two Siegel Eisenstein series as Epstein sums over null vectors of `ℤ^{3,2}`, and the
+  Borcherds lift on `O(3, 2)` (whose products give `Φ₁₀` of A23, item 5).
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691

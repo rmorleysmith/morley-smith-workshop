@@ -22,7 +22,7 @@ three parts, one for each family of standard generators (`Generators.lean`):
   `det Im Z` is largest on the orbit (`heightReduced_iff`). With `γ = J` it gives `|det Z| ≥ 1`
   (`one_le_normSq_det`).
 * **Minkowski reduction** (`MinkowskiReduced`), for `(U 0; 0 U⁻ᵀ)`, `U ∈ GL(n, ℤ)`, which acts by
-  `Z ↦ U Z Uᵀ` (`smul_gU_val`), so `Y ↦ U Y Uᵀ` on `Y = Im Z` (`im_smul_gU`): `Y` is
+  `Z ↦ U Z Uᵀ` (`smul_gU_val'`), so `Y ↦ U Y Uᵀ` on `Y = Im Z` (`im_smul_gU`): `Y` is
   Minkowski-reduced, that is, each `y_kk` is least among the values `gᵀ Y g` of integral vectors
   `g` with `gcd(g_k, …, g_{n−1}) = 1`, and `y_{k,k+1} ≥ 0`.
 * **shear** (`ShearReduced`), for `(1 S; 0 1)`, `S` integral symmetric, which acts by
@@ -199,7 +199,7 @@ theorem act_gU (U V : Matrix n n ℤ) (hVU : V * U = 1) (W : Matrix n n ℂ) :
   rw [map_cast_mul_inv hVU]
 
 /-- **`(U 0; 0 U⁻ᵀ)` acts by `Z ↦ U Z Uᵀ`.** -/
-theorem smul_gU_val (U V : Matrix n n ℤ) (hVU : V * U = 1) (Z : SiegelUpperHalfSpace n) :
+theorem smul_gU_val' (U V : Matrix n n ℤ) (hVU : V * U = 1) (Z : SiegelUpperHalfSpace n) :
     (ofInt (gU U V hVU) • Z).1 =
       U.map (Int.cast : ℤ → ℂ) * Z.1 * (Uᵀ).map (Int.cast : ℤ → ℂ) := by
   rw [smul_val]; exact act_gU U V hVU _
@@ -219,7 +219,7 @@ representative. -/
 theorem im_smul_gU (U V : Matrix n n ℤ) (hVU : V * U = 1) (Z : SiegelUpperHalfSpace n) :
     (ofInt (gU U V hVU) • Z).1.map Complex.im =
       U.map (Int.cast : ℤ → ℝ) * Z.1.map Complex.im * (Uᵀ).map (Int.cast : ℤ → ℝ) := by
-  rw [smul_gU_val, im_intMat_mul_mul]
+  rw [smul_gU_val', im_intMat_mul_mul]
 
 /-! ## Genus one: `F_1 = 𝒟` -/
 

@@ -86,5 +86,19 @@ Lean files go in `tau-track/TauTrack/S62/`.
 - Étale, surveyed 29 Nov 2026 and not pursued: `H²_ét(E_i × E_i)` and the cycle class map cannot
   be stated on Mathlib or TauCeti today (details in `IdealSum.lean`'s Status). Later option: the
   Tate module `T_ℓ E_i` through TauCeti's `tateModuleGaloisRepresentation`.
-- Open: the cycle class map (étale, above); `ψ` as Mathlib's idelic `HeckeCharacter`; (g) the
-  higher-genus Plücker–Epstein form.
+- **(g) Higher genus, done** (owner's request, 29 Nov 2026, night; three files).
+  `S62/LagrangianEpstein.lean`: `siegelEpstein m s Z = Σ_p q_Z(p)^{−s}` over the Plücker points of the
+  primitive Lagrangian bottom rows, with terms `det Im(γZ)^s` (`siegelEpstein_term`); `plucker_mul`
+  (`p(γδ) = p(γ)δ^{(m)}`, Cauchy–Binet); `siegelEpstein_smul` (`Sp(2m, ℤ)`-invariance);
+  `summable_siegelEpstein` (`s > C(2m, m)/2`); genus two, `q32_pt5` (the Plücker point is isotropic for
+  `x² + yz + uw`, signature `(3, 2)`). `S62/LagrangianPoints.lean`: `natCard_lagrangianSub`
+  (`#LG(N, 2N)(𝔽_p) = ∏_{k=1}^{N}(p^k + 1)`, from Dickson's frames) and `natCard_lagrangianSub_eq_sum`
+  (`Σ_{S ⊆ [N]} p^{ΣS}`, the Schubert cells). `S62/LagrangianGenusOne.lean`: `siegelEpstein_one`
+  (`E_1 = coprimeEisenstein`), `siegelEpstein_one_I` (`ζ(2s)E_1(i, s) = 4ζ_{ℚ(i)}(s)`) and
+  `idealLSeries_absNorm_eq_siegelEpstein` (the central object's Tate-class factor is
+  `¼ζ(2s − 2)E_1(i, s − 1)`). Also: `Siegel/FundamentalDomain.lean`'s `smul_gU_val` renamed `smul_gU_val'`
+  (it clashed with `Siegel/Fourier.lean`'s, so the Siegel and S62 towers could not be imported together).
+- Open: the cycle class map (étale, above); `ψ` as Mathlib's idelic `HeckeCharacter`; for (g): the sharp
+  abscissa `(m + 1)/2`, Plücker points ↔ `P(ℤ)\Sp(2m, ℤ)` up to sign, the split part at `diag(z, w)`,
+  continuation and poles (Langlands), the bridge from the `LG` counts to the local densities of
+  `Siegel/Tamagawa.lean`.
