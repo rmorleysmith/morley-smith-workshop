@@ -175,6 +175,17 @@ Lean files go in `tau-track/TauTrack/S62/`.
   for the `T_n` that S4 produces; `CauchyDirichlet/IsogenyCycles.lean` and S48's `T_n` on `E_i × E_i`: the
   fibre over `x` is the primitive part of the isogeny cycle of degree `x²`, the non-split Lagrangians being
   graphs of cyclic isogenies.
+- **S6 done, S3 begun** (owner, 29 Nov 2026, night: "S6 and then move on to the rest, from S3"). S6
+  (`S62/LagrangianSymSq.lean`, on the corpus's `symSq` and Bell series): `sqAF_eq` (`a(n²)` = `L(Sym² f)` ∗
+  `ζ(2s − 2k + 2)^{−1}` in the Dirichlet algebra), `LSeries_sqAF_mul_riemannZeta` (Shimura's
+  `Σ a(n²)n^{−s} ζ(2s − 2k + 2) = L(Sym² f, s)`), `LSeries_primAF` (the primitive `x`-coefficient's series
+  `= L(Sym² f, s + 2k − 2)/(ζ(s + k)ζ(2s + 2k − 2))`). Route for S3–S5 revised to Zagier's unfolding over the
+  cusp, so the reproducing integral over all of `ℍ` is not needed: (S3a) Hermite seed and unfolding,
+  **done** (`S62/LagrangianUnfold.lean`: `unfoldEquiv : Pairs × seedSet n ≃ primMats n`, `heckeKernel_unfold`:
+  `K(z, w) = Σ_{(c,d)} (cz + d)^{−κ} H(γz, w)`); (S3b) Lipschitz expansion of `H` in `z` (Mathlib's
+  `EisensteinSeries.qExpansion_identity`); (S4) complex unfolding `⟨K(·, w), f⟩ = ∫_strip H f̄ y^κ dμ`, dominated
+  by the corpus's nonnegative unfolding; (S5) Parseval in `x`, Gamma in `y`, giving
+  `C_κ n^{1−κ}`-normalised eigenvalues, then TauCeti's eigenbasis.
 - Open: the cycle class map (étale, above); `ψ` as Mathlib's idelic `HeckeCharacter`; for (g): the sharp
   abscissa `(m + 1)/2`, Plücker points ↔ `P(ℤ)\Sp(2m, ℤ)` up to sign, the
   spectral side of the non-split part (S1–S6 above), `periodPl = S41.plucker`,
