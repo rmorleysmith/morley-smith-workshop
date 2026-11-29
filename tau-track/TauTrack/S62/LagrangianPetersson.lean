@@ -30,11 +30,7 @@ Since `|c_m(w)| ≤ C m^{κ−1} e^{−2πm Im(w)/x²}`, the right side converge
 ## Status (29 Nov 2026)
 
 Done: S3–S5 analytically, for every level-one cusp form, and the reproducing property at `n = 1`.
-Next: the arithmetic of `c_m(w)`. For the
-full kernel `ω_n` (no primitivity), `Σ_{b mod a} e(mb/a) = a·[a ∣ m]` turns the series into
-`(T_n f^ρ)(w)` up to the constant `C_κ n^{1−κ}`, `f^ρ(w) = \overline{f(−\bar w)}`, so a Hecke eigenform
-`f` with real coefficients gives `⟨ω_n(·, w), f⟩ = C a_f(n) n^{1−κ} f(w)` (Zagier 1977, §5); the
-primitive kernel needs the Möbius step `K_n = Σ_{d² ∣ n} μ(d) d^{−κ} ω_{n/d²}`.
+The arithmetic of `c_m(w)` (S5b) is `PeterssonHecke.lean`, the spectral expansion `HeckeSpectral.lean`.
 -/
 
 open Matrix UpperHalfPlane

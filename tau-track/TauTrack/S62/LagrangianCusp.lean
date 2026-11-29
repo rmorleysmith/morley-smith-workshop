@@ -318,7 +318,8 @@ theorem heckeKernel_twelve {x : ℤ} (hx : x ≠ 0) :
   linear_combination (-(ModularForm.discriminant z)) * h1
 
 /-- **The corrected `τ²` coefficient of the weight-`10` Plücker series is a constant multiple of
-`Δ(z) Δ(w)`.** -/
+`Δ(z) Δ(w)`.** The constant is `heat_weight_ten_symSq` (`HeckeKernelTwelve.lean`):
+`ζ(10)ζ(18)·A = 19π/(2⁸⟨Δ, Δ⟩)·L(Sym² Δ, 20)`. -/
 theorem heat_weight_ten :
     ∃ A : ℂ, ∀ z w : ℍ,
       deriv (deriv (fun τ ↦ holPl 10 z τ w)) 0 / 2 -

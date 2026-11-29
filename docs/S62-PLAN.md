@@ -194,11 +194,24 @@ Lean files go in `tau-track/TauTrack/S62/`.
   `S62/LagrangianPetersson.lean`: `petersson_heckeKernel`, `∫_𝒟ᵒ K_{κ,x²}(z, w) f̄ y^κ dμ =
   2 Σ_m c_m(w) conj(a_m) Γ(κ − 1)/(4πm)^{κ−1}` with `c_m` the seed's coefficients, for every level-one cusp
   form; `petersson_heckeKernel_one`, the reproducing property at `n = 1` with the constant
-  `C_κ = (−1)^{κ/2}π/(2^{κ−3}(κ − 1))` of the numerics). Open: (S5b) the arithmetic of `c_m(w)` (Ramanujan
-  sums → `T_n`, the Möbius step to the primitive kernel), then TauCeti's eigenbasis; the original (S5) text: Parseval in `x`, Gamma in `y`, giving
-  `C_κ n^{1−κ}`-normalised eigenvalues, then TauCeti's eigenbasis.
+  `C_κ = (−1)^{κ/2}π/(2^{κ−3}(κ − 1))` of the numerics). (S5b) **done** (owner, 29 Nov 2026, night: "Good idea"). Route: not the Ramanujan sums but the slash
+  form. `S62/PeterssonHecke.lean`: the series is `C_κ Σ_{(a,b₀)} a^{−κ} f^ρ((dw + b₀)/a)` over the seeds
+  (`petersson_heckeKernel_slash`); TauCeti's `T_n` evaluated on any function (`heckeSlashLevelOne_apply`);
+  the content fibration (Hermite matrices of determinant `x²` and content `g` = `g` × primitive ones of
+  determinant `(x/g)²`) and Möbius inversion (`primHermiteIdx_moebius`) give
+  `∫_𝒟 K f̄ y^κ = C_κ Σ_{ge=|x|} μ(g)g^{−κ}(e²)^{1−κ}(T_{e²}f^ρ)(w)` (`petersson_heckeKernel_hecke`), and
+  for an eigenform with real coefficients `C_κ(Σ μ(g)g^{−κ}(e²)^{1−κ}ε(e²))f(w)` (`petersson_heckeKernel_eigen`).
+  The bracket is S6's `primAF F |x|` (`primAF_eq`). `S62/HeckeSpectral.lean`: with the corpus's reality
+  and orthogonality of the newform basis (`RankinSelberg/TwoForms.lean`), **`heckeKernel_spectral`**:
+  `K_{κ,x²}(z, w) = C_κ Σ_F primAF F |x| F(z)F(w)/⟨F, F⟩`; **`heat_spectral`**: for every `k > 6`,
+  `ζ(k)ζ(2k − 2)·(τ² coefficient) = Σ_F 2(k + 1)(2k − 1)C_{k+2}L(Sym² F, 2k)/⟨F, F⟩·F(z)F(w)`.
+  `S62/HeckeKernelTwelve.lean`: `C₁₂ = π/(2⁹·11)`; `heckeKernel_twelve_explicit` (the constant of S1–S2,
+  through the corpus's `⟨Δ, Δ⟩ = (225/2048)Λ(Δ, 2)Λ(Δ, 3)`); `heat_weight_ten_symSq` (the constant `A` of
+  `heat_weight_ten`: `ζ(10)ζ(18)·A = 19π/(2⁸⟨Δ, Δ⟩)·L(Sym² Δ, 20)`). Items 1–3 of
+  `scripts/numerics/hecke_kernel_spectral.py` are now theorems; item 4 (the `τ⁰` part, `L(Sym² Δ, 22)`)
+  needs the `τ⁰` analogue of `hasSum_heat_kernel`.
 - Open: the cycle class map (étale, above); `ψ` as Mathlib's idelic `HeckeCharacter`; for (g): the sharp
   abscissa `(m + 1)/2`, Plücker points ↔ `P(ℤ)\Sp(2m, ℤ)` up to sign, the
-  spectral side of the non-split part (S1–S6 above), `periodPl = S41.plucker`,
+  spectral side of the `τ⁰` non-split part and of the Eisenstein (split) part, `periodPl = S41.plucker`,
   continuation and poles (Langlands), the bridge from the `LG` counts to the local densities of
   `Siegel/Tamagawa.lean`.
