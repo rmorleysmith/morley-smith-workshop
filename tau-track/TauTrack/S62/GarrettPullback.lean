@@ -29,9 +29,9 @@ diagram of `docs/GARRETT-PULLBACK-NOTE.tex`:
 ## Status (29 Nov 2026)
 
 Done, no inputs. The range `k > 6` comes from the corpus's convergence bound for the Plücker series
-(`summable_bound`); the classical formula holds for `k ≥ 4`. Open: the Siegel-modular reading (the Plücker
-series as a Siegel modular form of degree two, so that this is a statement about the restriction map
-`M_k(Sp₄(ℤ)) → M_k(SL₂(ℤ)) ⊗ M_k(SL₂(ℤ))`), and the level-32 / CM versions.
+(`summable_bound`); the classical formula holds for `k ≥ 4`. The Siegel-modular reading is in
+`SiegelEisenstein.lean`: `E⁽²⁾_k ∈ M_k(Sp₄(ℤ))`, this formula for its restriction to `ℍ × ℍ`
+(`garrett_restriction`), and `Φ E⁽²⁾_k = E_k`. Open: the level-32 / CM versions.
 -/
 
 open Matrix

@@ -314,15 +314,50 @@ spec & Shimura's series, $L(\Sym^2F,\cdot)$ & \texttt{LagrangianSymSq}, \texttt{
 $K_{\kappa,1}$ & $=C_\kappa\cdot\mathrm{id}$, positive & \texttt{SpectralPositivity}\\
 $L>0$ & $L(\Sym^2F,\sigma)>0$, $\tau^2$ kernel positive & \texttt{HeatPositivity}\\
 $\tau^0$ & Garrett's formula, $E_k\otimes E_k$ from split & \texttt{GarrettPullback}\\
-$\tau^0$, $>0$ & cusp part positive semidefinite & \texttt{garrettCusp\_posSemidef}
+$\tau^0$, $>0$ & cusp part positive semidefinite & \texttt{garrettCusp\_posSemidef}\\
+$\Sigma\in M_k$ & $E^{(2)}_k\in M_k(\Sp_4(\Z))$ & \texttt{SiegelEisenstein}\\
+$\Delta^*$ & Garrett as restriction; $\Phi E^{(2)}_k=E_k$ & \texttt{garrett\_restriction}
 \end{tabular}
 \end{center}
 
 \noindent Every arrow of the diagram is now in Lean at every weight $k>6$: the $\tau^0$ orbit sum fibred over
 $x$ (\texttt{hasSum\_tau0Fibre}), the split piece, which is $2E_k\otimes E_k$ for the
-two-signed Plücker sum (\texttt{splitHol\_eq}), and Shimura's series at $s=0$. What remains is the Siegel-modular
-reading of the left column: \texttt{holPl} as an element of $M_k(\Sp_4(\Z))$, so that $\Delta^*$ is the
-restriction map of modular forms.
+two-signed Plücker sum (\texttt{splitHol\_eq}), and Shimura's series at $s=0$, and the left column is
+now a Siegel modular form (\S\ref{sec:siegel}).
+
+\section{The left column as a Siegel modular form}\label{sec:siegel}
+
+\grade{Lean: \texttt{siegelEisenstein2}, S62 \texttt{SiegelEisenstein}.} For $k>6$,
+$E^{(2)}_k=\tfrac12\sum_p\langle p,\pi(Z)\rangle^{-k}$ is an element of $M_k(\Sp_4(\Z))$ in the corpus's sense:
+holomorphic on $\mathbb H_2$, invariant of weight $k$, bounded on $\Im Z\ge 1$. Invariance is the cocycle
+relation $j(\delta\gamma,Z)=j(\delta,\gamma Z)\,j(\gamma,Z)$ together with the permutation $p\mapsto p\cdot\gamma^{(2)}$ of
+the Plücker points. Convergence and boundedness come from one identity. Write $Z=X+iY$, $p=(a,b,c,d,x)$,
+$P=\left(\begin{smallmatrix}b&-x\\-x&c\end{smallmatrix}\right)$, and translate $p$ by $X$:
+$P'=P+a\operatorname{adj}X$, $d'=\langle p,\pi(X)\rangle$. Then
+\[
+|\langle p,\pi(X+iY)\rangle|^2=d'^2+a^2\det(Y)^2+\operatorname{tr}\big((P'Y)^2\big),
+\]
+the cross terms cancelling by the Plücker relation $ad-bc=-x^2$ (\texttt{sq\_pair\_ge}). On $Y\ge\kappa$ this is at
+least $d'^2+a^2\kappa^4+\kappa^2\operatorname{tr}P'^2$, since $\operatorname{tr}(P^2E)$ and
+$\operatorname{tr}(PEPE)$ are sums of squares for $E\ge 0$; with $|X_{ij}|\le R$ it gives
+$|\langle p,\pi(Z)\rangle|\ge\kappa^2\|p\|/(6(1+R)^2)$ (\texttt{lower\_pairZ}). Holomorphy then follows from
+locally uniform convergence (TauCeti's uniform-limit theorem in several variables), boundedness from a shear
+into $|X_{ij}|\le\tfrac12$.
+
+Garrett's formula is now a statement about the restriction map $\Delta^*$ (\texttt{garrett\_restriction}),
+and the boundary enters through Siegel's $\Phi$:
+\[
+\begin{tikzcd}[column sep=large]
+M_k(\Sp_4(\Z)) \arrow[r,"\Delta^*"] \arrow[dr,"\Phi"'] & M_k\otimes M_k \arrow[d,"\mathrm{id}\otimes a_0"]\\
+& M_k
+\end{tikzcd}
+\qquad
+\Phi E^{(2)}_k=E_k .
+\]
+\grade{Lean: \texttt{siegelPhi\_siegelEisenstein2}} for even $k>6$: $\Phi F(z)=\lim_{\Im w\to\infty}F(\operatorname{diag}(z,w))$
+(the corpus's \texttt{tendsto\_siegelPhi}), and on Garrett's right-hand side $E_k(w)\to1$ while every cusp form
+$F(w)\to0$. The triangle is proved here for $E^{(2)}_k$ only, through Garrett's formula; for a general $F$ it needs
+$\Delta^*F\in M_k\otimes M_k$, which is not in Lean.
 
 \begin{thebibliography}{9}\small
 \bibitem{G} P.~B.~Garrett, \emph{Pullbacks of Eisenstein series; applications}, in Automorphic forms of several
