@@ -5889,5 +5889,29 @@ Standard axioms only.
 
 **Not proved here.**
 - Siegel's theorem that `V_n` is the volume of `Sp(2n, ℤ)\ℍ_n` for `n ≥ 2`, with the invariant measure.
-- Dickson's count of `Sp(2n, 𝔽_p)` for `n ≥ 2`. At `n = 1` it is Mathlib's order of `SL(2, 𝔽_p)` (`card_SL_two_zmod_eq_spOrder`).
 - Weil's `τ(Sp_{2n}) = 1`, whose shape the last formula has.
+
+### Dickson's order of `Sp(2N, 𝔽_p)`, by Lagrangian frames, 29 Nov 2026 (`Siegel/Dickson.lean`)
+
+**Statements.**
+- `natCard_symplecticGroup`: `#Sp(2N, 𝔽_p) = p^{N²} ∏_{k=1}^N (p^{2k} − 1)` for every `N` and every prime `p`.
+- `siegelVolume_eq_tamagawa_group`: `V_N = 2 ∏ π^{−k} Γ(k) · (∏_p #Sp(2N, 𝔽_p)/p^{N(2N+1)})^{−1}`, now with the true group order rather than Dickson's formula.
+- `completeSp`: every Lagrangian frame of `𝔽_p^{2N}` is the bottom half of a symplectic matrix.
+
+**Proof outline.** This is the framework of `LagrangianCount.lean`: `ω(x, y) = x · J y` and `|L| · |L^⊥| = p^{2N}`.
+1. Isotropic frames of length `k` (independent, pairwise `ω`-orthogonal) number `∏_{i<k} (p^{2N−i} − p^i)`. The next vector lies in `⟨f⟩^⊥` (`p^{2N−k}` points) and outside `⟨f⟩` (`p^k` points). The equivalence `isoFrameSuccEquiv` splits off the last vector (`Fin.snoc`).
+2. The bottom rows of `M ∈ Sp` form a Lagrangian frame. `M J Mᵀ = J` read entrywise is `ω(row a, row b) = J_ab` (`mem_symplecticGroup_iff_omegaMod`).
+3. Completion. Given a Lagrangian frame `f`, the map `v ↦ (ω(v, f_j))_j` has kernel `⟨f⟩^⊥`, which has `p^N` elements, so by rank–nullity it is onto. Choose `g_i` with `ω(g_i, f_j) = −δ_ij`. Replace `g_a` by `g_a + ∑_{b<a} ω(g_b, g_a) f_b`. That keeps `ω(·, f)` and makes the `g` isotropic. The rows `(g, f)` then form a symplectic matrix.
+4. Fibres. If `K ∈ Sp` has bottom rows `(0 1)`, then `K = (1 S; 0 1)` with `S` symmetric (`eq_shear_of_bottom`). So `(f, S) ↦ (1 S; 0 1) · completeSp f` is a bijection from frames × `Sym_N(𝔽_p)` onto `Sp`. Its inverse sends `M` to its bottom frame and to `M · (completeSp f)⁻¹`. TauCeti's `Matrix.natCard_isSymm` counts `Sym_N`.
+5. Arithmetic: `p^{2N−i} − p^i = p^i (p^{2(N−i)} − 1)`, the product reflected, and `binom(N, 2) + binom(N+1, 2) = N²`.
+
+Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
+
+**Library check (29 Nov 2026).** Mathlib has `Matrix.card_GL_field` and `Matrix.card_SL_field`. Neither Mathlib nor TauCeti (pin 522d48f) has the order of the symplectic group: octo search, and a grep of `card` in TauCeti's symplectic files. TauCeti's `BilinearForm/SymplecticBasis.lean` gives symplectic bases, a different route to step 3, which we did not use.
+
+**Not proved here.**
+- The count over `𝔽_q` for prime powers `q`. The argument is the same, but `omegaMod` lives on `ZMod m`.
+- Surjectivity of `Sp(2N, ℤ) → Sp(2N, 𝔽_p)`. With it, `completeSp` would close the `m = p` case of the "not proved" item in `HeckeLagrangian.lean`. Not tried.
+- The count modulo `p^r`.
+
+**Status notes.** Every `Siegel/` file named in the last four sections now ends its docstring with `## Status (29 Nov 2026)`: what is proved, what is open, a rough difficulty, and what was tried.
