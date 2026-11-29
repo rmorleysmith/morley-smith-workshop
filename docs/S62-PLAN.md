@@ -163,6 +163,18 @@ Lean files go in `tau-track/TauTrack/S62/`.
     `exists_peterssonOrthonormalBasis_eigenformAwayFromLevel` (level 1: `LevelOne/Eigenbasis.lean`); (S6) the
     Möbius step and the `Sym²` Dirichlet series, against `RankinSelberg/SymSquare.lean`. None of S3–S4 is in
     Mathlib, TauCeti or the corpus (octo; grep of "reproducing", "Bergman", "Poincar", 29 Nov 2026).
+- **S1–S2 done** (owner, 29 Nov 2026, night: "Yes, S1–S2"). `S62/LagrangianCusp.lean`: holomorphy in each
+  variable (`differentiableOn_heckeKernel_left/right`); `K(z, w) → 0` as `Im z → ∞`
+  (`tendsto_heckeKernel_atImInfty`: `|L_M| ≥ |M₀₁w + M₀₀| Im z`, and `|L_M(i, w)| ≤ 2|L_M(z, w)|` on the strip,
+  then Tannery); **`heckeCuspForm : CuspForm 𝒮ℒ κ`**; symmetry `K(z, w) = K(w, z)`; **`K_{12,x²} = C_x Δ ⊗ Δ`**
+  (`heckeKernel_twelve`, from `S₁₂ = ℂΔ`); **`heat_weight_ten`: the corrected `τ²` coefficient of the weight-10
+  series is `A·Δ(z)Δ(w)`**, the constant `A` (by the script, `∝ L(Sym² Δ, 20)/(Δ, Δ)`) still needing S3–S6.
+  Corpus tools for the rest (owner's pointer, 29 Nov 2026): `CauchyDirichlet/EigenSeries.lean` and `Bell.lean`
+  for S6 (the Bell series of an eigenform is `1/(1 − a_pX + p^{k−1}X²)`, so `Σ_e a(p^{2e})X^e` is its even
+  part, a local identity for `eq_of_bell_eq`); `CauchyDirichlet/Hecke.lean` (`T_n = Σ_{ad=n} a^{k−1}V_aU_d`)
+  for the `T_n` that S4 produces; `CauchyDirichlet/IsogenyCycles.lean` and S48's `T_n` on `E_i × E_i`: the
+  fibre over `x` is the primitive part of the isogeny cycle of degree `x²`, the non-split Lagrangians being
+  graphs of cyclic isogenies.
 - Open: the cycle class map (étale, above); `ψ` as Mathlib's idelic `HeckeCharacter`; for (g): the sharp
   abscissa `(m + 1)/2`, Plücker points ↔ `P(ℤ)\Sp(2m, ℤ)` up to sign, the
   spectral side of the non-split part (S1–S6 above), `periodPl = S41.plucker`,
