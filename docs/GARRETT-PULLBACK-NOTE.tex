@@ -278,10 +278,25 @@ the reproducing kernel of $S_\kappa$ up to a positive constant. Its quadratic fo
 \grade{Lean: \texttt{heckeKernel\_one\_posSemidef}, \texttt{spectralConst\_eq}, S62 \texttt{SpectralPositivity}}.
 At $x>1$ the operator $T^{\mathrm{prim}}_{x^2}$ is self-adjoint but has no sign. The full non-split sum is the
 operator with eigenvalues $L(\Sym^2F,2k-2)/(\zeta\zeta)$, so its positivity is exactly the positivity of those
-$L$-values. At $s=2k-2$ (and at $2k$ for the $\tau^2$ term) the point lies in the region where the Euler
-product converges absolutely, and there $L(\Sym^2F,s)$ is the exponential of a convergent real series, so it is
-positive \grade{source}; turning that into Lean
-is the next step for the $\tau^2$ kernel.
+$L$-values, and those are positive. For real $\sigma>k$ the Rankin--Selberg identity
+\[
+\zeta(\sigma-k+1)\,L(\Sym^2F,\sigma)=\zeta(2\sigma-2k+2)\sum_{n\ge1}a_F(n)^2\,n^{-\sigma}
+\]
+has positive zeta values and a series of nonnegative terms with $a_F(1)=1$, so $L(\Sym^2F,\sigma)>0$; no Euler
+product is needed \grade{Lean: \texttt{LSeries\_symSq\_pos}, S62 \texttt{HeatPositivity}}. Garrett's
+$2k-2$ and the $\tau^2$ value $2k$ (weight $k+2$) both lie in this range. Hence every spectral weight of the
+$\tau^2$ pullback is positive, and
+\[
+\begin{aligned}
+&(-1)^{(k+2)/2}\,\zeta(k)\zeta(2k-2)\sum_{i,j}c_i\bar c_j\,H_k(z_i,-\bar z_j)\\
+&\qquad=\sum_F \underbrace{\frac{2(k+1)(2k-1)\,c_{k+2}\,L(\Sym^2F,2k)}{\pet FF}}_{>0}\Big|\sum_i c_iF(z_i)\Big|^2\ \ge0,
+\end{aligned}
+\]
+where $H_k$ is the corrected $\tau^2$ coefficient
+$(\tfrac12\partial_\tau^2-\tfrac1k\partial_z\partial_w)E\big|_{\tau=0}$. So the non-split $\tau^2$ pullback is a
+positive operator.
+\grade{Lean: \texttt{heatPl\_posSemidef}.} In the diagram of \S6 it is the arrow
+``eigenvalues on $F$'' landing in the positive cone.
 
 \section{Where each piece lives}
 
@@ -295,6 +310,7 @@ $p_!\dashv p^*$, $\mathrm{ev}_w$ & unfolding, reproducing kernel & \texttt{Lagra
 $\Phi$ & $K_{\kappa,n}\mapsto C_\kappa T^{\mathrm{prim}}_n$ & \texttt{PeterssonHecke}, \texttt{HeckeSpectral}\\
 spec & Shimura's series, $L(\Sym^2F,\cdot)$ & \texttt{LagrangianSymSq}, \texttt{heat\_spectral}\\
 $K_{\kappa,1}$ & $=C_\kappa\cdot\mathrm{id}$, positive & \texttt{SpectralPositivity}\\
+$L>0$ & $L(\Sym^2F,\sigma)>0$, $\tau^2$ kernel positive & \texttt{HeatPositivity}\\
 $\tau^0$ & Garrett's formula itself & \grade{source}, \grade{script} \texttt{hecke\_kernel\_spectral.py}
 \end{tabular}
 \end{center}
