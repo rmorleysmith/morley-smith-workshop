@@ -26,9 +26,8 @@ This is Zagier's expansion of his kernel `ω_n` (1977, §5), for the primitive k
 
 ## Status (29 Nov 2026)
 
-Done at every weight, no inputs. Open: the `τ⁰` non-split part (`L(Sym² F, 2k + 2)`, the script's item 4),
-which needs the `τ⁰` analogue of `hasSum_heat_kernel`; the Eisenstein part of the full Plücker series
-(the split points `x = 0`); and the Siegel-modular reading (the pullback of the degree-two Eisenstein
+Done at every weight, no inputs. The `τ⁰` part (Garrett's formula itself, with `E_k ⊗ E_k` from the split
+points and `L(Sym² F, 2k − 2)`) is `garrett_pullback` (`GarrettPullback.lean`). Open: the Siegel-modular reading (the pullback of the degree-two Eisenstein
 series to `ℍ × ℍ`), which needs Siegel Eisenstein series of degree two as objects.
 -/
 

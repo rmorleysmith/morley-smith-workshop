@@ -24,8 +24,7 @@ being the positive numbers `L(Sym² F, 2k)/(ζ(k)ζ(2k − 2))` up to a positive
 
 ## Status (29 Nov 2026)
 
-Done, no inputs. The `τ⁰` analogue (Garrett's `L(Sym² F, 2k − 2)` with the Eisenstein term `E_k ⊗ E_k`)
-waits on the `τ⁰` version of `hasSum_heat_kernel`.
+Done, no inputs. The `τ⁰` analogue is `garrettCusp_posSemidef` (`GarrettPullback.lean`).
 -/
 
 open Matrix
