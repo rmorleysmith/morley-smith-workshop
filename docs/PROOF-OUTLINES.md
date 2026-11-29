@@ -5805,3 +5805,33 @@ Standard axioms only. Sources: Hecke (1937); Mordell (1917). The analytic Euler 
 | cube-free support | write `n = p^v m` with `p ∤ m` and `v ≥ 3`; multiplicativity gives `g(n) = g(p^v) g(m) = 0` |
 
 Standard axioms only.
+
+### Siegel's fundamental domain, 29 Nov 2026 (`tau-track/TauTrack/Siegel/FundamentalDomain.lean`)
+
+**What there already was.** Genus one had Mathlib's `𝒟 = {|z| ≥ 1, |Re z| ≤ 1/2}` (`ModularGroup.fd`), used in RankinSelberg, S44 (systole) and S46 (reflection lines). It also had the shear parametrisation of the truncated domain in Haberland (`ShearGreen.lean`, `BoundaryGreen.lean`), and the triangle `i, ρ, ∞` with its three reflections (`Orbifold/Triangle.lean`). Degree `n` had no fundamental domain: Mathlib has none, and TauCeti (pin 522d48f) has Minkowski reduction only for integral lattices.
+
+**The definition.** `siegelFD n` is the set of `Z` satisfying three conditions, one for each family of generators of `Sp(2n, ℤ)`:
+
+1. *Height* (for `J` and everything it generates): `|det(CZ + D)| ≥ 1` for all `γ`.
+2. *Minkowski* (for `Z ↦ UZUᵀ`): `Y = Im Z` is Minkowski-reduced. That is, `y_kk ≤ gᵀYg` whenever `gcd(g_k, …) = 1`, and `y_{k,k+1} ≥ 0`.
+3. *Shear* (for `Z ↦ Z + S`): `|Re z_ij| ≤ 1/2` for every entry.
+
+**Proof outline.**
+- `height_smul`. Take determinants in `Im(γZ) = (CZ+D)⁻ᴴ Im Z (CZ+D)⁻¹` (`imH_act`). The determinant of a conjugate transpose is the conjugate, so `det Im(γZ) = det Im Z / |det(CZ + D)|²`. Then `heightReduced_iff`: condition 1 holds iff `det Im(γZ) ≤ det Im Z` for all `γ`, by dividing by the positive number `det Im Z`.
+- Generators.
+  - `smul_gT_val`: the blocks `(1 S; 0 1)` give `num = Z + S`, `den = 1`.
+  - `smul_gU_val`: `(U 0; 0 Vᵀ)` gives `UZ(Vᵀ)⁻¹`, and `(Vᵀ)⁻¹ = Uᵀ` from `VU = 1`. Taking imaginary parts entrywise gives `im_smul_gU`, because the entries of `U` are real.
+  - `exists_shearReduced`: subtract the rounded real parts, `S_ij = −round(Re z_ij)`. This `S` is symmetric because `Z` is.
+  - `j_gJ`: `den(J, Z) = Z`, so condition 1 gives `|det Z| ≥ 1`.
+- `toSiegel_mem_siegelFD_iff`, genus one. Condition 2 is empty, because `gcd(g₀) = 1` forces `g₀ = ±1`. Condition 3 is `|Re z| ≤ 1/2`. For condition 1, every `γ ∈ Sp(2, ℤ)` is `spOf g` (`exists_spOf`), so `j = cz + d`. Taking `g = S` gives `|z| ≥ 1`. Conversely, on `𝒟` every `(d, c) ≠ 0` has `|d + cz|² ≥ 1` (S44's `one_le_normSq_of_mem_fd`), and `(c, d) ≠ 0` because `det g = 1`.
+- `mem_fd_iff_shear`. For `y > 0`, `x² + y² ≥ 1` iff `y ≥ √(1 − x²)`. So `𝒟` is the image of the half-strip `[−1/2, 1/2] × [0, ∞)` under the shear `(u, v) ↦ (u, √(1 − u²) + v)`. This is Haberland's parametrisation.
+- Two triangles.
+  - `mem_fd_iff_triangle`: `σ₁` negates `Re` and keeps `|z|`, so `𝒟 = Δ ∪ σ₁(Δ)`.
+  - `exists_triangleAction_mem_triangle`: take `g` with `gz ∈ 𝒟` (Mathlib's `exists_smul_mem_fd`). `g` acts through the Coxeter group (`exists_triangleAction_eq_smul`), so compose with `σ₁` if needed.
+- `negConj_mem_siegelFD`. Conjugating `γ` by `diag(1, −1)` gives `flipSp γ = (A −B; −C D)`, which is again in `Sp(2n, ℤ)`. Because `C` and `D` are real, `det(C(−Z̄) + D)` is the complex conjugate of `det(−CZ + D)`. Hence `Z ↦ −Z̄` preserves condition 1. It fixes `Im Z` and negates `Re Z`, so it preserves conditions 2 and 3 as well.
+
+**Open.**
+- Every orbit meets `F_n` (Siegel 1939). This needs the maximum of `det Im` on an orbit, which holds because only finitely many bottom rows `(C, D)` modulo `GL(n, ℤ)` have `|det(CZ + D)| ≤ 1`, and Minkowski's reduction theorem over `ℝ`, which holds because only finitely many integral `g` have `gᵀYg ≤ c`.
+- `F_n` is cut out by finitely many walls.
+- Interior points of `F_n` in the same orbit differ by `±1`.
+- The volume `∏ ζ(2k)` times gamma factors (S58(f)).
