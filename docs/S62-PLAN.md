@@ -1,0 +1,48 @@
+# S62: the H² package of `E_i × E_i`: three zetas, their local factors, and the orbit sum
+
+Side quest from the Siegel work (owner, 29 Nov 2026, night). The aim is one object that links
+the Hasse–Weil L-function of the surface `E_i × E_i` (`E_i : y² = x³ − x`) to the lattice `ℤ[i]`
+and to the genus-one orbit sum, and that later stages can extend to higher genus.
+
+  `L(H²(E_i × E_i), s) = ζ(s − 1)³ · L(χ₋₄, s − 1) · L(η(4z)⁶, s)`   (away from `2`)
+
+## What the corpus already had (survey, 29 Nov 2026)
+
+| Piece | Where | Form |
+|---|---|---|
+| Trace of Frobenius on `H²` at each odd `p`: `2p + a_p² = 3p + χ₋₄(p)p + c_p(η(4z)⁶)` | `S54/Hodge16.lean` `trace_H2_eq_eta` | first coefficient of the Euler factor only |
+| Split/inert readings: four classes of weight `p` at `p ≡ 1 (4)`; `3p − p` at `p ≡ 3 (4)` | `S54/Gauss32.lean` `trace_H2_split`, `trace_H2_inert` | traces |
+| `det(1 − X(g ⊗ g)) = (1 − (a² − 2d)X + d²X²)(1 − dX)²` | `S41/TensorEuler.lean` | polynomial identity |
+| `η(4z)⁶ = Σ_{α primary} α² q^{N(α)}` at **every** `n` | `S56/Ladder32.lean` `rung4_two` | lattice sum |
+| Multiplicativity, Bell series `1/(1 − c_p X + χ₋₄(p)p²X²)`, Euler product of `L(η(4z)⁶, s)` | `S56/RungMultiplicative`, `RungBell`, `RungEulerProduct` | Euler product |
+| `η(4z)⁶` as a cusp form, Mathlib's `L`-function | `S56/RungForms.lean` | modular form |
+| `ψ(α) = λ(α)α²` as a Hecke character; `psiCoeff` | `S41/GaussianHecke.lean` | equal to the eta coefficients by script only (`n ≤ 8000`) |
+| `Z_{ℤ[i]}(s) = 4ζ(s)L(s, χ₋₄) = 4ζ_{ℚ(i)}(s)`, continuation, residue `π` | `S41/GaussianFlux.lean` | Epstein |
+| Kronecker's limit formula for `E*(z, s) = Σ y^s/|cz + d|^{2s}` | `S54/KroneckerLimit.lean` | orbit sum, genus one |
+| Pole orders of products of Dirichlet `L`-functions | `S41/PoleCount.lean` | `HasPoleOfOrder` |
+
+Nothing linked these. The stages below do.
+
+## Stages
+
+- **(a) The local zeta of `H²` at every odd `p`.** Künneth: `H² = Λ²H¹ ⊕ (H¹ ⊗ H¹) ⊕ Λ²H¹`, so
+  `det(1 − X Frob | H²) = (1 − pX)² · det(1 − X(g ⊗ g))`. It factors as
+  `(1 − pX)³ (1 − χ₋₄(p)pX)(1 − c_p X + χ₋₄(p)p²X²)`, with `c_p` the coefficient of `η(4z)⁶`.
+- **(b) The global coefficients.** `h2Fun = id³ * (χ₋₄ · id) * c` (Dirichlet convolution). Its Bell
+  series at every odd `p` is the inverse of the local factor in (a), and at `2` it is `(1 − 2X)^{−3}`.
+  This is the Hasse–Weil gluing, as formal Euler products.
+- **(c) Analytic factorisation.** `L(h2Fun, s) = ζ(s − 1)³ L(χ₋₄, s − 1) L(η(4z)⁶, s)` on a
+  half-plane of absolute convergence.
+- **(d) The orbit sum at the CM point.** `E*(i, s) = Z_{ℤ[i]}(s) = 4ζ(s)L(χ₋₄, s)`. So the
+  algebraic part is `ζ(s − 1)² · ¼E*(i, s − 1)`: the genus-one orbit sum evaluated at `i`.
+- **(e) Poles.** `ζ(s − 1)³ L(χ₋₄, s − 1)` has a pole of order exactly `3` at `s = 2`, the number
+  of curves defined over `ℚ`. Open: `L(η(4z)⁶, 2) ≠ 0`, which would give the full `L(H², s)` the
+  same order. That is the edge of absolute convergence; for Hecke characters it is Hecke's
+  theorem, not in the libraries.
+- **(f) Bridge.** `psiCoeff n` (S41) is the lattice coefficient `c(n)` (S56), which turns S41's
+  script check into a theorem.
+- **(g) Toward higher genus (statement level).** The Siegel Eisenstein series is the Epstein zeta
+  of the Plücker form over primitive Lagrangian bottom rows (HeightMax's identity). Dickson's
+  counts are the local factors of that orbit sum. A later stage.
+
+Lean files go in `tau-track/TauTrack/S62/`.
