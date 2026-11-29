@@ -444,6 +444,10 @@ do meet: the spinor of ten dimensions has 16 real components, and in four dimens
   group of 2+1-dimensional Minkowski space; `Sp(4, ℝ)` is its double cover, the group of the Dirac singleton
   representations. `ℍ₂` is the bounded symmetric domain of type IV₃, a space of oriented negative-definite planes
   in `ℝ^{3,2}`.
+- **Proved later the same night** (`S62/LagrangianSplit.lean`). The split Lagrangians `L₁ ⊕ L₂` (the period point
+  `diag(z, w)` of `E_z × E_w`) are the null vectors on the hyperplane `x = 0`, of signature `(2, 2)`:
+  `SO(2, 2) ≅ (SL(2) × SL(2))/±1`, the isometries of `AdS₃`. Their orbit sum is `½E_1(z)E_1(w)`.
+  `det(CZ + D)` is the pairing of the null vector `p(γ)` with the period vector `π(Z)`.
 - **Later.** Genus-two Siegel Eisenstein series as Epstein sums over null vectors of `ℤ^{3,2}`, and the
   Borcherds lift on `O(3, 2)` (whose products give `Φ₁₀` of A23, item 5).
 

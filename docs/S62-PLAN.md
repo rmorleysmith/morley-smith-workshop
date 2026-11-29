@@ -98,7 +98,16 @@ Lean files go in `tau-track/TauTrack/S62/`.
   `idealLSeries_absNorm_eq_siegelEpstein` (the central object's Tate-class factor is
   `¼ζ(2s − 2)E_1(i, s − 1)`). Also: `Siegel/FundamentalDomain.lean`'s `smul_gU_val` renamed `smul_gU_val'`
   (it clashed with `Siegel/Fourier.lean`'s, so the Siegel and S62 towers could not be imported together).
+- **(g′) The split part and the pairing, done** (owner, 29 Nov 2026, night: "genus two is orthogonal" as a
+  key fact; `S62/LagrangianSplit.lean`). `height_splitSp` (`det Im(γ·diag(z, w)) = Im(γ₁z)Im(γ₂w)`);
+  `pt5_splitSp` (split Plücker points = Segre tensors on the hyperplane `x = 0`, signature `(2, 2)`);
+  `splitPl_eq_iff`, `splitEquiv` (coprime pairs ≃ split points × sign); `coprimeEisenstein_mul_eq_splitPart`
+  (`E_1(z)E_1(w) = 2·split`), `coprimeEisenstein_mul_le_siegelEpstein` (`≤ 2E₂(diag(z, w))`, `s > 3`);
+  `splitPart_I`, `idealLSeries_absNorm_sq_eq_splitPart` (the central object's Tate factor is the square of
+  the split part at `diag(i, i)`); `j_eq_sum_plucker` (`det(CZ + D) = ⟨p(γ), π(Z)⟩` in every genus) and
+  `height_smul_eq_pairing` (the orbit sum and the Kähler potential in orthogonal form).
 - Open: the cycle class map (étale, above); `ψ` as Mathlib's idelic `HeckeCharacter`; for (g): the sharp
-  abscissa `(m + 1)/2`, Plücker points ↔ `P(ℤ)\Sp(2m, ℤ)` up to sign, the split part at `diag(z, w)`,
+  abscissa `(m + 1)/2`, Plücker points ↔ `P(ℤ)\Sp(2m, ℤ)` up to sign, the converse of `pt5_splitSp`, the
+  non-split part (Garrett–Böcherer), `periodPl = S41.plucker`,
   continuation and poles (Langlands), the bridge from the `LG` counts to the local densities of
   `Siegel/Tamagawa.lean`.
