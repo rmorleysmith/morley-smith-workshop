@@ -22,10 +22,8 @@ sum which, paired with a cusp form `f(w)`, gives the Hecke operator `T_n` on `f`
 
 ## Status (29 Nov 2026)
 
-Done: the residue reindexing and the expansion. Next: the strip integral
-`⟨K(·, w), f⟩ = ∫_{strip} H(z, w) \overline{f(z)} y^κ dμ` (S4: complex-valued unfolding, dominated by
-the corpus's nonnegative `RankinSelberg/Unfolding.lean`), then Parseval in `x` and the Gamma
-integral in `y` to read off `(κ − 2)!/(4πm)^{κ−1}` times the `m`-th coefficient (S5).
+Done: the residue reindexing and the expansion. Used by `LagrangianStrip.lean` (S4: periodicity and
+holomorphy of the seed) and `LagrangianPetersson.lean` (S5: the seed as one `q`-series).
 -/
 
 open Matrix UpperHalfPlane

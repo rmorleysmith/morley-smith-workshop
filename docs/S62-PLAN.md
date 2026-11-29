@@ -188,7 +188,14 @@ Lean files go in `tau-track/TauTrack/S62/`.
   `EisensteinSeries.qExpansion_identity`); (S4) complex unfolding, **done up to one integrability input**
   (`S62/LagrangianStrip.lean`: general unfolding `∫_strip G = ∫_𝒟ᵒ Σ_{Γ∞\PSL} G(γz)` for periodic `G`, nonnegative
   and complex; `integral_fdo_heckeKernel`: `∫_𝒟ᵒ K(z, w) f̄ y^κ dμ = 2 ∫_strip H f̄ y^κ dμ` given
-  `∫_strip |H f̄ y^κ| < ∞`); (S4′) that integrability, open; (S5) Parseval in `x`, Gamma in `y`, giving
+  `∫_strip |H f̄ y^κ| < ∞`); (S4′) that integrability and (S5) the strip integral, **done**
+  (`S62/StripParseval.lean`: for `Φ = (Σ A_m q^m)·conj(Σ B_n q^n)·y^κ`, `∫_strip |Φ| < ∞` and
+  `∫_strip Φ = Σ_m A_m conj(B_m) Γ(κ − 1)/(4πm)^{κ−1}`, Hecke's bound for `B = a(f)`;
+  `S62/LagrangianPetersson.lean`: `petersson_heckeKernel`, `∫_𝒟ᵒ K_{κ,x²}(z, w) f̄ y^κ dμ =
+  2 Σ_m c_m(w) conj(a_m) Γ(κ − 1)/(4πm)^{κ−1}` with `c_m` the seed's coefficients, for every level-one cusp
+  form; `petersson_heckeKernel_one`, the reproducing property at `n = 1` with the constant
+  `C_κ = (−1)^{κ/2}π/(2^{κ−3}(κ − 1))` of the numerics). Open: (S5b) the arithmetic of `c_m(w)` (Ramanujan
+  sums → `T_n`, the Möbius step to the primitive kernel), then TauCeti's eigenbasis; the original (S5) text: Parseval in `x`, Gamma in `y`, giving
   `C_κ n^{1−κ}`-normalised eigenvalues, then TauCeti's eigenbasis.
 - Open: the cycle class map (étale, above); `ψ` as Mathlib's idelic `HeckeCharacter`; for (g): the sharp
   abscissa `(m + 1)/2`, Plücker points ↔ `P(ℤ)\Sp(2m, ℤ)` up to sign, the

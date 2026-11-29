@@ -6017,4 +6017,11 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
 4. Unfolding for any periodic `G`: the strip and `⋃ γ⁻¹𝒟ᵒ` are both fundamental domains for `Γ∞`; split the union (a.e. disjoint), move each piece to `𝒟ᵒ`, and exchange sum and integral (`integral_tsum`), every step controlled by `∫_strip |G|` through the same two fundamental domains.
 5. With `G = H f̄ y^κ`: `f(γz) = j^κ f(z)` and `Im(γz) = y/(j j̄)` give `G(γz) = j^{−κ}H(γz)f̄(z)y^κ`, so `K f̄ y^κ = Σ_{(c,d)} G(γz)`; each coset of `Γ∞\PSL(2, ℤ)` comes from `±(c, d)`, so this is `2Σ_q G(q⁻¹z)`; integrate over `𝒟ᵒ` and use 4.
 
+**S4′ and S5 (`S62/StripParseval.lean`, `S62/LagrangianPetersson.lean`).**
+1. In coordinates `z = x + iy` on `[0, 1) × (0, ∞)` with `dμ = dx dy/y²`, `(Σ A_m q^m)·conj(Σ B_n q^n)·y^{κ−2} = Σ_{m,n} A_m conj(B_n) e((m − n)x) y^{κ−2} e^{−2π(m+n)y}` (Cauchy product of two absolutely convergent series; `|q| = e^{−2πy}`).
+2. Each term: `∫₀¹ e(kx) dx = δ_{k0}` and `∫₀^∞ y^{κ−2}e^{−ry} dy = Γ(κ − 1)r^{1−κ}`, a product integral.
+3. Domination: the norm of the `(m, n)` term integrates to `|A_m||B_n|Γ(κ − 1)(2π(m + n))^{1−κ} ≤ Γ(κ − 1)|A_m|·|B_n|n^{1−κ}` (`B₀ = 0`), summable if `Σ|A_m| < ∞` and `Σ|B_n|n^{1−κ} < ∞`; the latter is Hecke's `a_n = O(n^{κ/2})` with `κ > 4`. This gives both `∫_strip |Φ| < ∞` and the exchange of sum and integral.
+4. The seed is one `q`-series: `H(z, w) = Σ_m c_m(w) e(mz)`, `c_m(w) = (−2πi)^κ/(κ − 1)! m^{κ−1} Σ_{(a,b₀)} a^{−κ} e(m(dw + b₀)/a)`, finitely many `(a, b₀)` and `|e((dw + b₀)/a)| < 1`, so `Σ|c_m(w)| < ∞`.
+5. With S4: `∫_𝒟ᵒ K f̄ y^κ = 2 Σ_m c_m(w) conj(a_m) Γ(κ − 1)/(4πm)^{κ−1}`. At `n = 1`, `c_m(w) = (−2πi)^κ/(κ − 1)! m^{κ−1} e(mw)`, and the powers of `m` cancel: the reproducing property with `C_κ = 2(−2πi)^κΓ(κ − 1)/((κ − 1)!(4π)^{κ−1}) = (−1)^{κ/2}π/(2^{κ−3}(κ − 1))`.
+
 **Not proved here.** The cycle class map joining the curve-level and class-level Frobenius (étale cohomology; surveyed 29 Nov 2026, not feasible on today's libraries); `ψ` as Mathlib's idelic Hecke character; in higher genus, the sharp abscissa `(m + 1)/2`, the spectral expansion of the non-split part in Lean (holomorphy, cuspidality, the reproducing integral, unfolding; Garrett–Böcherer, Zagier), and continuation.

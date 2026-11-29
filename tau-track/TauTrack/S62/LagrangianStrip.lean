@@ -25,11 +25,9 @@ integrability of the right-hand integrand.
 
 ## Status (29 Nov 2026)
 
-Done: the unfolding identity, conditional on `∫_{strip} |G| < ∞`. Open: that integrability (the
-seed decays like `(ay + d Im w)^{1−κ}` after the `x`-integral over each line, and `|f| y^{κ/2}` is
-bounded, with exponential decay at the cusp); then S5, the strip integral by Parseval in `x` and the
-Gamma integral in `y`, giving `Σ_m c_m(w) \overline{a_m} Γ(κ − 1)/(4πm)^{κ−1}` with `c_m(w)` the
-coefficients of `seedKernel_expansion`.
+Done: the unfolding identity. The integrability hypothesis is discharged, and the strip integral
+computed, in `LagrangianPetersson.lean` (`strip_stripFun`, `petersson_heckeKernel`), through the
+strip Parseval of `StripParseval.lean`.
 -/
 
 open Matrix UpperHalfPlane Metric
