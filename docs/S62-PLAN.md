@@ -75,6 +75,16 @@ Lean files go in `tau-track/TauTrack/S62/`.
 - **The true half-plane, done** (`H2Package.lean`): `|c(n)| ≤ n·d(n)` (`abs_rungFun_two_le`) gives
   `rungCoeff_two_summable` on `Re s > 2`; `LSeries_h2Fun` and the orbit form now hold there; the
   identity theorem extends S56's `L`-identification to `Re s > 2` (`TatePole.lean`).
-- Open: the cycle class map joining the curve-level and class-level Frobenius (with étale
-  cohomology); the true local factor at the ramified prime `2`; `L(H²/ℚ(i), s)` over the ideals of
-  `ℤ[i]`; (g) the higher-genus Plücker–Epstein form.
+- **(e‴) Ideal sums, done** (`S62/IdealSum.lean`, owner's request, 29 Nov 2026, night). Every
+  factor of `L(H²/ℚ(i), s)` as a sum over Mathlib's ideals of `𝓞 K = ℤ[i]`:
+  `idealCoeff_psiIdeal` (`Σ_{N𝔞=n} ψ(𝔞) = c(n)`, via `(𝔞, u) ↦ u·gen 𝔞` onto the elements of norm
+  `n`, four units); `psiIdeal_eq_zero_of_even` (conductor at `(1 + i)`); `idealLSeries_absNorm`
+  (`ζ_{ℚ(i)}(s − 1)`); `idealLSeries_psi`; `LH2Gauss_eq`; `LH2Gauss_mul_eq`
+  (`(1 − 2^{1−s}) L(H²/ℚ(i), s) = L(H², s) L(H² ⊗ χ₋₄, s)`: the factor at `2` explained);
+  `tate_EiEi_ideals` (order `4` = rank `NS`); `idealLSeries_absNorm_eq_realEisenstein` (the Tate
+  classes over `ℚ(i)` are `(¼E*(i, s − 1))⁴`: ideal counts from the Eisenstein series).
+- Étale, surveyed 29 Nov 2026 and not pursued: `H²_ét(E_i × E_i)` and the cycle class map cannot
+  be stated on Mathlib or TauCeti today (details in `IdealSum.lean`'s Status). Later option: the
+  Tate module `T_ℓ E_i` through TauCeti's `tateModuleGaloisRepresentation`.
+- Open: the cycle class map (étale, above); `ψ` as Mathlib's idelic `HeckeCharacter`; (g) the
+  higher-genus Plücker–Epstein form.

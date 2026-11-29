@@ -54,13 +54,14 @@ fixes the graph of `[i]` when `p ≡ 1 (mod 4)` and sends it to the graph of `[�
 * Reading, not a theorem: that `frobClass p` is the action of Frobenius on the cohomology classes.
   The curve-level statement (`frobMap_cmMap`) and the class-level map (`frobClass_graphClass`)
   are both theorems with the same `χ₋₄(p)`. The cycle class map joining them, and étale
-  cohomology, are not formalised. Hard.
-* The twist `L(H² ⊗ χ₋₄, s)` is the coefficientwise twist. At the ramified prime `2` this differs
-  from the true local factor of the base change, which is why `(1 − 2^{1−s})` appears. It is
-  nonzero at `s = 2`, so the order of the pole is unaffected. The true factor at `2` needs the
-  inertia invariants. Moderate; not tried.
-* Not done: `L(H²/ℚ(i), s)` as a sum over the ideals of `ℤ[i]`. Mathlib has
-  `NumberField.HeckeCharacter.LSeries`, which is a possible route. Moderate.
+  cohomology, are not formalised. Not feasible on today's libraries (survey of 29 Nov 2026 in
+  `IdealSum.lean`'s Status); the nearest route is `End(T_ℓ E_i)` through TauCeti.
+* The twist `L(H² ⊗ χ₋₄, s)` is the coefficientwise twist, which is why `(1 − 2^{1−s})` appears.
+  Explained in `IdealSum.lean` (`LH2Gauss_mul_eq`): the true base change, written over the ideals
+  of `ℤ[i]`, satisfies `(1 − 2^{1−s}) L(H²/ℚ(i), s) = L(H², s) L(H² ⊗ χ₋₄, s)`; the factor is the
+  Euler factor at `(1 + i)` of one copy of `ζ_{ℚ(i)}(s − 1)`.
+* Done in `IdealSum.lean`: `L(H²/ℚ(i), s)` as sums over the ideals of `ℤ[i]` (Mathlib's ideals and
+  `dedekindZeta`), with S41's `HeckeCharacterPID` `ψ` rather than Mathlib's idelic one.
 
 S62 stage (e″) (`docs/S62-PLAN.md`).
 -/

@@ -5950,4 +5950,11 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
 
 **The true half-plane (`H2Package.lean`).** A bound on prime powers passes to all `n` for multiplicative functions (`abs_le_of_primePow`). At a split prime `c(pᵉ) = Re Σ_a (πᵃπ̄^{e−a})²` (S56), and `|Re w²| ≤ N(w) = pᵉ`; at an inert prime `c(p^{2k}) = p^{2k}`; otherwise `0`. So `|c(n)| ≤ n·d(n) = (id ∗ id)(n)` and `Σ c(n)n^{−s}` converges absolutely on `Re s > 2` (`rungCoeff_two_summable`). Both the lattice series and Mathlib's `L` are analytic there and agree on `Re s > 5/2`, so they agree on `Re s > 2` (identity theorem).
 
-**Not proved here.** The cycle class map joining the curve-level and class-level Frobenius (étale cohomology); the true local factor at the ramified prime 2; the higher-genus Plücker–Epstein form of the Siegel Eisenstein series (plan stage (g)).
+**Ideal sums (`S62/IdealSum.lean`).** Over `ℚ(i)` every factor of `L(H²)` is a sum over the ideals of `ℤ[i]`.
+1. `ℤ[i]` is a PID with four units (TauCeti). The map `(𝔞, u) ↦ u·gen(𝔞)` is a bijection from {ideals of norm `n`} × units onto {elements of norm `n`} (`idealUnitEquiv`), and those are the pairs `a² + b² = n` (`coordNormEquiv`).
+2. `ψ(α) = λ(α)α²` is unit-invariant, so `Σ_{N𝔞=n} ψ(𝔞) = ¼ Σ_{a²+b²=n} ψ(a + bi) = c(n)` (`idealCoeff_psiIdeal`, through S62's `psiCoeff_eq_rungFun`). `λ` vanishes on even norms, so `ψ` has conductor at `(1 + i)` (`psiIdeal_eq_zero_of_even`).
+3. `Σ_𝔞 N𝔞 · N𝔞^{−s} = ζ_{ℚ(i)}(s − 1)` (`idealLSeries_absNorm`); `L(ψ, s) = L(ψ̄, s) = L(η(4z)⁶, s)` on `Re s > 2`.
+4. `L(H²/ℚ(i), s) := ζ_{ℚ(i)}(s − 1)⁴ L(ψ, s) L(ψ̄, s) = (ζL(χ₋₄))⁴(s − 1) L(η(4z)⁶, s)²` (`LH2Gauss_eq`), and `(1 − 2^{1−s}) L(H²/ℚ(i), s) = L(H², s) L(H² ⊗ χ₋₄, s)` (`LH2Gauss_mul_eq`). The coefficientwise twist kills the Euler factor `(1 − 2^{1−s})^{−1}` of one copy of `ζ_{ℚ(i)}(s − 1)` at `(1 + i)`: that is the factor at 2.
+5. For `K = ℚ(i)`, `ζ_{ℚ(i)}(s − 1) = ¼E*(i, s − 1)` (`idealLSeries_absNorm_eq_realEisenstein`): the Tate classes over `ℚ(i)` are the fourth power of the square lattice's orbit sum.
+
+**Not proved here.** The cycle class map joining the curve-level and class-level Frobenius (étale cohomology; surveyed 29 Nov 2026, not feasible on today's libraries); `ψ` as Mathlib's idelic Hecke character; the higher-genus Plücker–Epstein form of the Siegel Eisenstein series (plan stage (g)).
