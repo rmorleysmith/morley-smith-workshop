@@ -29,8 +29,9 @@ For `φ = a + b i` (multiplication on `E_i = ℂ/ℤ[i]`, or any real `a, b` on 
   `D_φ · D_ψ = −2 Re(φ ψ̄)`. So the span of the graphs is `U ⊕ End(E)(−2)`, negative definite off the hyperbolic plane
   `U`: the Hodge index theorem on `E × E`, the inequality behind Weil's proof of the Riemann hypothesis for curves.
 
-S47 stage 7(d) (`docs/S47-PROGRESS.md`); the point counts and Hasse are `[script]`
-(`scripts/numerics/torsion_tamagawa.py`).
+S47 stage 7(d) (`docs/S47-PROGRESS.md`); the point counts are `[script]`
+(`scripts/numerics/torsion_tamagawa.py`). Hasse is TauCeti's (`HasseBound.lean`, by positivity of the
+degree on `ℤ[π]`); the argument on the four curves over `𝔽_q` is `S62/WeilFrobenius.lean`.
 -/
 
 @[expose] public section
