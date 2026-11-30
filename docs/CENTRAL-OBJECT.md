@@ -380,13 +380,13 @@ after the Eisenstein side is taken out.
 | layer | `g = 1` | `g = 2` | `g = 3` | every `g` |
 |---|---|---|---|---|
 | Euler factor = pencil over `K⁺`; local RH ⇔ Hasse at each real place | `rh_genus_one_iff` [L] | `rh_genus_two_iff` [L] | `rh_weilOf_iff` [L] | `rh_weilOf_iff` [L] |
-| inside the interval = tempered; a real pair outside = Eisenstein/CAP | `eisenstein_genus_one` [L] | `rh_fails_of_real_pair` (Saito–Kurokawa) [L]; `χ₁₀`, `χ₁₂`: `β²/4q = 9/8` at `p = 2` [S] | — | `pencil_root_outside` [L] |
+| inside the interval = tempered; a real pair outside = Eisenstein/CAP | `eisenstein_genus_one` [L] | `rh_fails_of_real_pair` [L]; every Saito–Kurokawa lift at every `p`: `saitoKurokawa_not_rh` [L]; `χ₁₀` at 2, `χ₁₂` at 3 [L, factors from S] | — | `pencil_root_outside` [L] |
 | count = `mass(O_K)` × order sum (Eisenstein side) | `H(n₀f²) = (2h_K/w_K)·((μχ) ⋆ σ₁)(f)`, every `K`, every `f` (`hurwitz_eq_cohenAF_of_imagQuadratic`) [L] | Cohen over `K⁺` and the order sum [S, 238 cases] | even part, 113 pairs [S] | AAGG with `τ_T = e` [C] |
 | order sum = Euler product; Bell series | `(1 − χX)/((1 − X)(1 − NX))`, `(μχ) ⋆ σ₁` (`cohen_bell`, `cohenAF_prime_pow`) [L] | Euler product [S]; over `K⁺` with `ℤ[β]` maximal, `ζ_{K⁺}ζ_{K⁺}(s−1)/L_{K⁺}` [C] | Euler product [S] | [C] |
 | total mass | `π/3`, `ζ(−1) = −1/12` | `ζ(−1)ζ(−3)` | `ζ(−1)ζ(−3)ζ(−5)` | `V_g = 2∏π^{−j}Γ(j)ζ(2j)` [L, S58]; Harder's `∏ζ(1 − 2j)` [source] |
 | twist `[−1]`: even and odd parts | odd part 0 (`−1 ∈ Aut E`) | odd part 0 (all hyperelliptic) | odd = Serre's obstruction [S] | split, `twist_twist`; odd moments see only `W⁻`, and `A_g` has none [L] |
 | cusp remainder in the moments | `τ` at the tenth moment (`ramanujanTau_eq_classNumber_sum` [L]; Birch [S]) | `τ` again at `|λ| = 10`; `χ₁₀` at 14; `χ_{6,8}` at 16 [source] | odd: `χ₉`-type at `|λ| = 17` [source] | — |
-| Ramanujan–Petersson for cusp forms | `ramanujan_iff_local_rh` [L]; true by Deligne [not in Lean]; `p = 2, 3` [L] | Weissauer, non-lifts [not in Lean]; the weight-20 non-lift at `p = 2, 3` [S] | — | open in general |
+| Ramanujan–Petersson for cusp forms | `ramanujan_iff_local_rh` [L]; true by Deligne [not in Lean]; `p = 2, 3` [L] | Weissauer, non-lifts [not in Lean]; the weight-20 non-lift at `p = 2, 3`: `nonLift20_rh_two`, `nonLift20_rh_three` [L, eigenvalues from S] | — | open in general |
 | where Eisenstein meets cusp | `691 ∣ ζ(−11)`: `classNumber_sum_mod_691` [L]; S47, S55 | Harder's congruence modulo 41: `41 ∣ Λ(ΔE₁₀, 14)` [S]; the congruence is Harder's [source] | — | — |
 
 *Siegel spinors* [S, `scripts/numerics/siegel_spinor_pencil.py`]. The genus-two spinor factor
@@ -409,7 +409,16 @@ The results:
   (Kurokawa's values). All four roots lie on `|α|² = p³⁷` at `p = 2, 3`, and both `β` lie inside
   (`β²/4q = 0.054, 0.81` and `0.44, 0.16`).
 
-So the pencil does sort lifts from non-lifts at level one, prime by prime.
+So the pencil does sort lifts from non-lifts at level one, prime by prime. In Lean
+(`Hub/SpinorFactor.lean`):
+- the spinor factor is the reverse of `weil2 q λ(p) c₂` (`spinorEuler_eq`), and Ramanujan–Petersson at
+  `p` is Hasse's bound over `K⁺` (`rh_spinor_iff`);
+- the Saito–Kurokawa factor splits as `(α − p^{k−1})(α − p^{k−2})(α² − aα + p^{2k−3})`
+  (`spinor_saitoKurokawa`), so every lift fails at every prime (`saitoKurokawa_not_rh`), while its cusp
+  part is tempered exactly when Ramanujan holds for `f` (`saitoKurokawa_rh_cusp`);
+- `hasse_of_quadratic` turns Hasse's bound into three integer inequalities on the coefficients. With it,
+  the non-lift's factors at `2` and `3` are certified tempered (`nonLift20_rh_two`,
+  `nonLift20_rh_three`). The eigenvalues are inputs from the script; the form itself is not in Lean.
 
 *Three primes from `L`-values* [S, `harder_41_euler_163.py`]. For `f = ΔE₁₀` with
 `Λ(s) = Γ(s)L(f, s)/(2π)^s`:
@@ -502,10 +511,10 @@ line becomes a `2g × 2g` index, and Weil's theorem says it is positive (G5).
   quadratic field and every `f`, and `τ(p)` term by term (`Hub/HurwitzGeneral.lean`,
   `Hub/TauTermByTerm.lean`). Next: Kronecker–Hurwitz `Σ_t H(4p − t²) = 2p` with Popa–Zagier's
   augmentation, so that the Deuring weights sum to `p` in Lean.
-- **[S → L, G11]** The genus-two spinor factor in Lean: `Q_p` as `weilOf` of `P⁺`, and the
-  Saito–Kurokawa factorisation from a lift's `λ(p)`, `λ(p²)`. The numerics are in
-  `siegel_spinor_pencil.py`. The vector-valued `χ_{6,8}`, and Harder's `S_{4,10}`, need Taïbi's or
-  Cléry–van der Geer's tables, or covariants.
+- **[L, G11, done 30 Nov 2026]** The genus-two spinor factor in Lean (`Hub/SpinorFactor.lean`).
+  Still open: the Siegel forms themselves in Lean (TauCeti has `SiegelModularForm`, and S62 has
+  `E⁽²⁾_k`), which would turn the eigenvalue inputs into theorems. The vector-valued `χ_{6,8}`, and
+  Harder's `S_{4,10}`, need Taïbi's or Cléry–van der Geer's tables, or covariants.
 - **[S → C, G10]** The Bell series over `K⁺` when `ℤ[β]` is not maximal. There the local order sum
   depends on the lattice of orders at `𝔩`, not only on `N𝔩` and the exponent, so the local factor may
   be a new rational function. This needs the local sums `Σ_𝔩` from `order_sum_local_densities.py`,
