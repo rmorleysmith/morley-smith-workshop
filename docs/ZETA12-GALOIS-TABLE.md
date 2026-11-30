@@ -65,4 +65,25 @@ Each NS class sits on one row, and that row's fixed field is where the class bec
 
 ## Status
 
-Not started. Proposed, not yet staged. The order is the main session's call, after B1a/B1b.
+Started 30 Nov 2026, after B1a/B1b (φ₁₂,₁, χ₁₂ eigen at every prime).
+
+- **Task 1, E_ρ × E_ρ: done in Lean** (`TauTrack/Zeta12/`), standard axioms only.
+  - `GaloisRho.lean`:
+    - `frobMap_cmRho`: on y² + y = x³, Frob ∘ [c] = [c^p] ∘ Frob, with [c](x, y) = (cx, y).
+    - `mem_NSRho`: NS is {x₃₄ = x₁₂, x₂₃ = x₁₂ + x₁₄}, of rank 4.
+    - `conjRho_graphClass`: conjugation sends Γ_α to Γ_ᾱ.
+    - `conjRho_graphRho`: Γ_ρ ↦ 3[E×0] + 3[0×E] − Δ − Γ_ρ.
+    - `charpoly_frobNSRho`: the characteristic polynomial is (X − χ₋₃(p))(X − 1)³. Over ℤ the matrix is
+      triangular, not diagonal, because Γ_ρ + Γ_ρ̄ has odd coefficients. The note's `diag(χ₋₃(p),1,1,1)`
+      holds over ℚ.
+    - `h2CharPoly_curve27(_galois)`: the Euler factor of H² at every p ≠ 3, with the algebraic part
+      det(1 − pX·Frob | NS).
+    - `finrank_galoisInvRho_primesNotThree` = 3 and `finrank_galoisInvRho_splitRho` = 4.
+  - `TatePoleRho.lean`:
+    - Θ_{A₂}(3it) > 0, from its q-series.
+    - η(3it)²η(9it)²Θ_{A₂}(3it) > 0.
+    - `L_eta27HexForm_ofReal_pos` (so L(f, 2) ≠ 0 and L(f, 3/2) ≠ 0).
+    - `hasPoleOfOrder_LH2Rho`: a pole of order 3 at s = 2, equal to the invariant rank over ℚ.
+    - `tate_shape_eisenstein`: order 4 over ℚ(√−3), equal to the rank of NS.
+  - Open from task 1: ideal sums over ℤ[ρ] (the analogue of `IdealSum`).
+- Tasks 2–4 next, in order.
