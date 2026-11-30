@@ -292,12 +292,51 @@ dictionary].
   is, whether `χ₉ = √χ₁₈` is defined over `𝔽_q`. The twist `[−1]` turns every Frobenius angle by `π`, so it is a half-turn on each
   eigenvalue. It flips the obstruction sign, and the twist taken twice is the identity (`twist_twist`).
   That is the double cover seen in Frobenius angles: one turn reverses the spinor, two restore it.
+- *`τ` from the genus-one count* [L, `Hub/TauFromCurves.lean`; S, `genus_one_tau_moment.py`]. Since
+  `S₁₂ = ℂΔ`, TauCeti's Eichler–Selberg formula (Popa–Zagier's proof) gives, for every `n ≥ 1`,
+  `τ(n) = −½Σ_{t² ≤ 4n} H(4n − t²)·P₁₂(t, n) − ½Σ_{dd′ = n} min(d, d′)¹¹`, with `H(0) = −1/12`
+  (`ramanujanTau_eq_classNumber_sum`). At a prime the divisor term is `1`, so
+  `Σ_t H(4p − t²)·P₁₂(t, p) = −2τ(p) − 2` (`ramanujanTau_prime_classNumber_sum`). By Deuring,
+  `H(4p − t²)/2` is the weighted count of curves with trace `t` (S, ten primes), so
+  `Σ_{E/𝔽_p} P₁₂(a_E, p)/#Aut(E) = −τ(p) − 1`. This is Birch's theorem (1968). The moments
+  `S_R(p) = Σ_E a_E^{2R}/#Aut` are polynomials in `p` for `R ≤ 4`, with Catalan leading coefficients
+  `1, 2, 5, 14, 42` (Sato–Tate), and
+  `S₅(p) = 42p⁶ − 90p⁴ − 75p³ − 35p² − 9p − 1 − τ(p)` (S, ten primes). The odd moments vanish because
+  `−1 ∈ Aut(E)` for every `E`. So `τ` enters genus one through an even moment.
+- *Ramanujan's 691 in the count* [L, `classNumber_sum_mod_691`]. At a prime, the class-number sum is
+  `−2σ₁₁(p) − 2` modulo `691`. In the trace formula the cusp part `τ(p)` meets the Eisenstein part
+  `σ₁₁(p)` modulo the numerator of `ζ(−11) = 691/32760`. This is Ramanujan's congruence (1916), the
+  same one as S47 9(c) and S55, now read in the curve count. In our language: the tenth moment of the
+  count is its Eisenstein polynomial modulo `691`. This is a parallel; the congruence is Ramanujan's.
+- *Higher genus, from the sources* (checked 30 Nov 2026; Bergström–Faber–van der Geer 2014,
+  Cléry–Faber–van der Geer 2019, Faber 2013).
+  - In genus two the first non-Tate piece is again `τ`. It is the motive `S[12]` in `V_{9,1}`,
+    `|λ| = 10`, at the same threshold as Birch. `χ₁₀` (Saito–Kurokawa, `S[18]`) first appears at
+    `V_{7,7}`, `|λ| = 14`. The first form that is not a lift, `χ_{6,8}`, is at `V_{11,5}`, `|λ| = 16`.
+    These come from BFvdG's formula, their Conj. 6.3.
+  - In genus three, the local systems with `|λ|` odd have no cohomology on `A₃`. This is
+    `twistEven_moment_odd` in Lean, for the counts. On `M₃` they do, through Teichmüller forms, which are
+    divisible by `χ₉`. New motives first appear at `|λ| = 17` (Faber; CFvdG §12.1 lists three systems
+    there, two matching `SO(7)` forms of Chenevier–Renard).
+  - So our odd moments over `𝔽₃` (weights 3 and 5) are the first data that `M₃` has and `A₃` lacks, but
+    they should still be Tate-type, polynomial in `q`. The genus-three counterpart of Birch's `τ` in
+    odd weight comes at `|λ| = 17`. One prime cannot test the polynomiality.
+- *The zeta ratio and the volume* [C; S58 in Lean]. AAGG's `ν_ℓ` are volumes normalised by
+  `#GSp_{2g}(ℤ/ℓⁿ)`. Away from `2p·disc P` they are the local factors of `ζ_K/ζ_{K⁺}`. The group orders
+  multiply to S58's Tamagawa form: `∏_ℓ #Sp(2g, 𝔽_ℓ)/ℓ^{g(2g+1)} = ∏_j ζ(2j)^{−1}`
+  (`siegelVolume_eq_tamagawa_group`), so `V_g = 2∏π^{−j}Γ(j)ζ(2j)` (Siegel). In the orbifold
+  normalisation the same volume is Harder's `χ(Sp_{2g}(ℤ)) = ∏_{j ≤ g} ζ(1 − 2j)`: `−1/12` and
+  `−1/1440`. So `vol(F_g)` (S58, open as `V_n = vol(F_n)`) is the total mass behind the order sums, and
+  each isogeny class contributes `ζ_K/ζ_{K⁺}` at the good primes.
 - Credits:
   - Achter–Altuğ–Garcia–Gordon (2023) for the densities; Gekeler (2003) in genus one;
   - Zagier (1975) and Cohen (1975) for `H`;
   - Ichikawa (1995) for `χ₉`; Lachaud–Ritzenthaler–Zykin (2010);
   - Bergström–Faber–van der Geer (2014) for odd local systems on `M₃` and Teichmüller forms;
-  - Serre for the obstruction.
+  - Serre for the obstruction;
+  - Eichler (1955), Selberg (1956), Zagier, Popa–Zagier (2020; formalised in TauCeti), Deuring (1941),
+    Birch (1968), Ramanujan (1916), Faber (2013), Cléry–Faber–van der Geer (2019), Siegel (1943),
+    Harder (1971).
   Our links: the order sum as the class-number form of the bad-prime `ν_ℓ` (∗), the Euler product, the
   guess `τ_T = e` with the genus-two `e = 1` lemma, and odd moments as the odd part of the twist split.
 
@@ -351,6 +390,9 @@ line becomes a `2g × 2g` index, and Weil's theorem says it is positive (G5).
   (not yet read). In genus two, test it by counting `ν_ℓ` in `GSp₄(ℤ/ℓⁿ)` at `ℓ = 2, 3`.
 - **[open, G10]** The odd moments of `M₃` against the traces of Bergström–Faber–van der Geer on the
   local systems `V_λ` with `|λ|` odd, and the sign of `χ₉` on each quartic over `𝔽₃` against `W⁻`.
+  In genus one, `τ` enters through an even moment because `−1` acts on every elliptic curve. In genus
+  three, the odd moments are the part that `−1` does not reach. Their first non-Tate piece should
+  appear at `|λ| = 17` (Faber), through `χ₉`. Testing this needs counts over `𝔽₅` or more primes.
 - **[L target, G4]** `N_T(p^K)` equals the number of `End`-stable cyclic subgroups of order `p^K`, in
   Lean, through TauCeti's `cyclicIsogenyPolynomial` (primitive matrices of determinant `p^K`).
 - **[L target, G3]** The count of curves by trace (Deuring), via TauCeti's point counts, against our
