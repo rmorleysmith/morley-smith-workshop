@@ -60,8 +60,45 @@ Moves 1–3 give the climbing identity for every `T` and every `p`. At good prim
 everything except level 1, so the whole Bell series is read off the genus-one count `N_p(T)`.
 
 At bad primes (`p ∣ Δ`) the Hensel part survives. Its value depends on the conductor `f` in
-`Δ = Df²` (`β = v_p(f)`) and on the content (`α`), and the result is Kaufhold's `F_p(T, X)`. This is
-the next arithmetic stage (F7).
+`Δ = Df²` (`β = v_p(f)`) and on the content (`α`), and the result is Kaufhold's `F_p(T, X)`.
+
+### 2a. Bad primes by two lattice moves
+
+Write `L_p(T, X) = Σ_j S_T(p^j)X^j` and `g = diag(1, p)`, so `T[g] = (n, pr, p²m)` is the form on the
+index-`p` sublattice `{y ≡ 0}`. For `p ∤ n` there are two moves (script
+`siegel_bad_prime_moves.py`, K1–K2, at `p = 2, 3, 5`):
+
+* **M1, sublattice.** `L_p(T[g], X) = p³X² L_p(T, X) + (1 − X)(1 − p²X²)`.
+* **M2, content.** `L_p(pT, X) = p²X L_p(T, X) + L_p(T[g], X)`.
+
+For odd `p`, every `T` reduces by `x ↦ x + ty` to `p^α(n, 0, p^{2β+d}m₀)` with `p ∤ nm₀`,
+`d ∈ {0, 1}`. Start from the good factor `(1 − X)(1 + χpX)` (`d = 0`) or the ramified factor
+`(1 − X)(1 − p²X²)` (`d = 1`), apply M1 `β` times and M2 `α` times, and the result is the brute-force
+sum and Kaufhold's polynomial (K3, 28 forms at `p = 3, 5`). At `X = p^{−k}` the recursion
+`G_{b+1} = (1 − χpX) + p³X²G_b` is the conductor recursion inside Cohen's `H(k − 1, N)`:
+`G_b(p^{−k}) = p^{(3−2k)b}(σ_{2k−3}(p^b) − χp^{k−2}σ_{2k−3}(p^{b−1}))` (K4). So the divisor sum of
+Cohen's function is the sublattice tower of `T`, one index-`p` step per power of the conductor.
+
+**M1 is proved at every prime** (`S65/PluckerSublattice.lean`, `plSum_sublattice`). The argument:
+
+1. *Units on the cone.* Let `U_T(q)` be the cone sum over points with `b` a unit. A free digit in `c`
+   gives `S_T(p^{j+2}) = U_T(p^{j+2}) − U_T(p^{j+1})` and `S_T(p) = U_T(p) − 1`
+   (`plSum_eq_uSum`, `plSum_prime_eq_uSum`).
+2. *Parametrise by `(b, x)`.* With `b` a unit the cone point is `(b, x²/b, x)`, so
+   `U_T(q) = Σ_{b unit, x} e((mb + nx²b⁻¹ + rx)/q)` (`uSum_eq_uPar`).
+3. *For `T[g]`, units in `x` cancel.* Substituting `c = x²/b` and shifting `c ↦ c + p^{K−1}` rotates
+   the character by `e(n/p) ≠ 1` (`sum_xunit_eq_zero`).
+4. *The rest is one level down with fibre `p³`.* With `x = py`, the sum reduces to level `p^k`, each
+   point counted `p²` times in `b` and `p` times in `y` (`uPar_sublattice`).
+
+The boundary values `U_{T[g]}(p) = 0` and `U_{T[g]}(p²) = p²(p − 1)` give the correction
+`(1 − X)(1 − p²X²)`.
+
+Index-`p` reduction formulas for local densities are classical in essence: Kaufhold (1959) for genus
+two, and Katsurada and Kitaoka for the general recursions. Cohen (1975) gives `H(k − 1, N)`. What is
+ours is to read Cohen's divisor sum as the sublattice tower of the cone sum, and to prove the step by a
+cancellation on the Veronese cone. Still open in Lean: M2, the ramified base, and the reduction to the
+normal shape. With those, Kaufhold's polynomial and Cohen's local factor follow.
 
 ## 3. Higher class numbers
 
@@ -198,7 +235,30 @@ At every good prime, for every `A`, this gives Katsurada's good factor:
 
 * `n = 2k + 1`: `1 + Σ c_j X^j = (1 − X) Π_{i=1}^{k} (1 − p^{2i} X²)` (`siegel_poly_odd`);
 * `n = 2k + 2`: `1 + Σ c_j X^j = (1 − X)(1 + ε p^{k+1} X) Π_{i=1}^{k} (1 − p^{2i} X²)` with `ε = ±1`
-  (`siegel_poly_even`). `ε = +1` when the form splits completely. Classically `ε` is the `χ` of the table; that link is not yet in Lean.
+  (`siegel_poly_even`). `ε = +1` when the form splits completely.
+
+**`ε` is the character of the discriminant (proved, odd `p`).** Put
+`disc A = (−1)^{⌊n/2⌋} det(A + Aᵀ)` (`discF`, `S65/GenusDiscriminant.lean`). The matrix `A + Aᵀ` is
+fixed by `Q_A` at every prime (`symm_eq_of_quadF`), and each hyperbolic plane split off multiplies
+`disc` by a nonzero square: `det(A_W + A_Wᵀ)` picks up `−c²` (`discF_split`). An anisotropic plane has
+a non-square discriminant: if `b² − 4ac = s²`, the form vanishes at `(s − b, 2a)`
+(`not_isSquare_discF_aniso`). So the anisotropic kernel of an even-rank form is a plane exactly when
+`disc` is a non-square, and
+
+  `1 + Σ c_j X^j = (1 − X)(1 + (((−1)^{k+1} det(A + Aᵀ))/p) p^{k+1}X) Π_{i=1}^{k}(1 − p^{2i}X²)`
+
+(`siegel_poly_even_legendre`, `n = 2k + 2`, `p` odd). Reading off `c₁` through the Veronese rule gives
+the number of zeros of `Q_A` with no Gauss sum (`quadric_count_odd`, `quadric_count_even`,
+`quadric_count_legendre`):
+
+* `n = 2k + 1`: `#{v ≠ 0 : Q_A(v) = 0} = p^{2k} − 1`;
+* `n = 2k + 2`: `#{v ≠ 0 : Q_A(v) = 0} = p^{2k+1} − 1 + ε(p − 1)p^k`.
+
+This is the classical count of points on a nonsingular quadric (Weil's Gauss-sum count; Lidl–
+Niederreiter, *Finite Fields*, §6.2). Here it comes the other way round, from the rank-graded climb: the
+Siegel series is computed first, by border sums, and the point count is its linear coefficient. At
+`p = 2` the polynomial identity holds with `ε = ±1` (`siegel_poly_even`), and script R5 checks that
+`ε` is the Kronecker symbol `(D/2)` there; the Arf-invariant argument is not in Lean.
 
 This is the classical route to local densities: Witt's decomposition into hyperbolic planes and an
 anisotropic kernel (Siegel; see Kitaoka, *Arithmetic of Quadratic Forms*, on local densities). Katsurada (1999)
@@ -213,11 +273,7 @@ Script `siegel_rank_sum_closed_form.py` checks four things:
 * R3: the isotropic expansion `P_A = Σ_{U totally singular} p^{d(d+1)/2} X^d Π_{i<n−d} (1 − p^i X)`;
 * R4: the closed form against Katsurada for `n ≤ 4`.
 
-Not yet in Lean:
-
-* `ε` as the quadratic character of `(−1)^{n/2} det 2T`. It is fixed by `c_1` through
-  `siegelCoeff_one_rule` and `genus_prime_rule_diag`, but the link is not written.
-* The isotropic expansion R3.
+Not yet in Lean: the isotropic expansion R3, and `ε` at `p = 2`.
 
 The pattern of rungs is:
 
@@ -273,9 +329,11 @@ which Galois moves the graph of complex multiplication (`Γ_i ↔ Γ_{−i}`), w
   * the hyperbolic step and the normal form;
   * hence Katsurada's good factor for every `A` at every good prime, in every degree (§4).
 
-  Still open: `ε` as `χ((−1)^{n/2} det 2T)` in Lean.
-* **(b) Bad primes.** The Hensel part at `p ∣ Δ` gives Kaufhold's `F_p`, and with it Cohen's full
-  `H(k − 1, N)`.
+  `ε = ((−1)^{n/2} det(A + Aᵀ) / p)` and the quadric counts done 30 Nov 2026 for odd `p`
+  (`S65/GenusDiscriminant.lean`).
+* **(b) Bad primes.** Two lattice moves give Kaufhold's `F_p`, and with it Cohen's full
+  `H(k − 1, N)` (§2a). M1 is in Lean (`S65/PluckerSublattice.lean`). Open: M2, the ramified base, and
+  the reduction.
 * **(c) F5–F6 and W1.** The analytic assembly and Siegel–Weil at weight 4.
 * **(d) Monodromy.** The four curves through §6.
 
