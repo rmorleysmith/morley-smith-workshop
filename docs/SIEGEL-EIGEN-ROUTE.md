@@ -37,8 +37,8 @@ become theorems, what we already have, and the order of work.
     transformation law of theta constants with characteristics.
   - B3, Hecke's trick for `E₆⁽²⁾`: analytic continuation in `s` of `det(Im Z)^s E_k`.
   B1 gives the lifts and their eigenvalues together (see D′), so it is the recommended route.
-  **B1 done 30 Nov 2026 as a construction** (`Siegel/MaassLift.lean`, see below); `φ_{10,1}`,
-  `φ_{12,1}` as inputs are still open.
+  **B1 done 30 Nov 2026 as a construction** (`Siegel/MaassLift.lean`, see below); the inputs
+  `φ_{10,1}` and `φ_{12,1}` are built (`PhiTenForm.lean`, `PhiTwelveForm.lean`).
 - **C. A finite criterion.** To prove `T(2)F = λF` from finitely many coefficients one needs either
   `dim S₂₀ = 3` (Igusa's structure theorem, `M_* = ℂ[E₄, E₆, χ₁₀, χ₁₂] ⊕ χ₃₅·(…)`), or a
   degree-two Sturm bound (Poor–Yuen: a form is determined by its coefficients of small dyadic trace).
