@@ -524,8 +524,10 @@ line becomes a `2g × 2g` index, and Weil's theorem says it is positive (G5).
   (`coeff₂_mul_eq_sum`), D′ (`hecke_eq_smul_of_maass`) and B1, the Maass lift as a
   `SiegelModularForm` (`maassLift`, `hecke_maassLift`), needing no growth hypothesis after Hecke's
   bound for Jacobi cusp forms (`maassLiftOfCusp`, `Siegel/JacobiBound.lean`); `φ_{10,1} = η¹⁸ϑ₁²` and
-  `χ₁₀` are built (`Siegel/PhiTenForm.lean`). Next: `φ_{12,1}`, and the Kohnen-eigen
-  property of the `c₀` (`docs/SIEGEL-EIGEN-ROUTE.md`, B1a–B1b). The vector-valued `χ_{6,8}`, and
+  `χ₁₀` are built (`Siegel/PhiTenForm.lean`), and `χ₁₀` is a Hecke eigenform at every prime,
+  `T(p)χ₁₀ = (c₀(3p²) + (−3/p)p⁸ + p⁸ + p⁹)χ₁₀`, by `J^cusp_{10,1} = ℂφ_{10,1}`
+  (`Siegel/JacobiDimOne.lean`, `Siegel/KohnenTen.lean`; `λ(2) = 240` as above). Next: `φ_{12,1}`
+  (`docs/SIEGEL-EIGEN-ROUTE.md`, B1a). The vector-valued `χ_{6,8}`, and
   Harder's `S_{4,10}`, need Taïbi's or Cléry–van der Geer's tables, or covariants.
 - **[S → C, G10]** The Bell series over `K⁺` when `ℤ[β]` is not maximal. There the local order sum
   depends on the lattice of orders at `𝔩`, not only on `N𝔩` and the exponent, so the local factor may

@@ -166,9 +166,26 @@ Still open:
   `φ_{0,1} = 4Σ_{i=2,3,4} ϑ_i(τ, z)²/ϑ_i(τ, 0)²`; or `(E₄²E_{4,1} − E₆E_{6,1})/144` from Jacobi
   Eisenstein series. Route not yet chosen; the `S`/`T` machinery of `JacobiSL2.lean` applies to
   either.
-- **B1b.** That `c₀` is Kohnen-eigen. One route is `dim J^{cusp}_{k,1} = 1` for `k = 10, 12` plus a Jacobi
-  Hecke operator preserving it (Eichler–Zagier §4). The other is Kohnen's isomorphism with
-  `S_{k−1/2}^+` and Hecke theory there.
+
+B1b for weight 10, done 30 Nov 2026. `χ₁₀` is a Hecke eigenform at every prime, with no hypothesis:
+- `LevelOneSeries.lean`: a level-one `q`-series `Σ_{n ≥ 1} b(n)qⁿ` with an `S`-law is a Mathlib
+  `CuspForm 𝒮ℒ k` (`cuspFormOfQSeries`), so Mathlib's dimension formula gives `S₁₀ = 0`
+  (`qser_coeff_eq_zero_of_ten`) and `S₁₂ = ℂΔ` (`qser_coeff_eq_zero_of_twelve`, using the
+  `q`-coefficient `1` of `Δ`).
+- `JacobiDimOne.lean`: **`J^cusp_{10,1} = ℂ φ_{10,1}`** on coefficients (`jacobi_ten_one_eq`). The
+  Taylor coefficients `χ₀ = f(·, 0)` and `χ₂ = ∂²_z f(·, 0)` (termwise derivatives,
+  `hasDerivAt_tsum_exp`) are cusp forms of weights 10 and 12 (`chi2_S`: differentiate the `S`-law
+  twice). Their coefficients `A(n) = Σ_r d(4n − r²)` and `B(n) = Σ_r (2πir)² d(4n − r²)` meet the
+  values of `d` in a triangle: the new values at row `n` are `d(4n)` and `d(4n − 1)`, every other
+  term sits at `4n − r² ≤ 4n − 4` (`d_eq_zero_of_AB`). Eichler–Zagier Theorem 3.4 in its index-one
+  form.
+- `KohnenTen.lean`: `heckeRHS_maassA_one` computes `T(p)` at `(n, r, 1)` on Maass coefficients with no
+  eigen hypothesis: Kohnen's operator at `D = 4n − r²` plus `(p^{k−1} + p^{k−2})c(D)`. The first
+  Fourier–Jacobi coefficient of `T(p)χ₁₀` is then a cusp form in `J_{10,1}`, so a multiple of
+  `φ_{10,1}`: **`kohnenEigen_phiC0`** and **`hecke_chiTen_eigen`**:
+  `T(p)χ₁₀ = (c₀(3p²) + (−3/p)p⁸ + p⁸ + p⁹)χ₁₀`. Numerically (calibration only) `a_p = c₀(3p²) +
+  (−3/p)p⁸` is the coefficient of `ΔE₆ ∈ S₁₈` at `p = 2, 3, 5, 7` (`−528, −4284, −1025850,
+  3225992`), so `λ₂ = 240`.
 
 ## Order
 
@@ -177,8 +194,8 @@ Still open:
    `λ(p) = a + p^{k−1} + p^{k−2}` from the coefficients, for any Maass form, at every prime.
 3. B1 — the lift as a `SiegelModularForm` done 30 Nov 2026 (`maassLift`, `hecke_maassLift`), and
    without the growth hypothesis by Hecke's bound (`maassLiftOfCusp`, `JacobiBound.lean`);
-   `φ_{10,1}` and `χ₁₀ = chiTen` done 30 Nov 2026 (`PhiTenForm.lean`); next B1b (Kohnen-eigen for
-   `φ_{10,1}`) and `φ_{12,1}`.
+   `φ_{10,1}` and `χ₁₀ = chiTen` done 30 Nov 2026 (`PhiTenForm.lean`); B1b for `χ₁₀` done 30 Nov
+   2026 (`KohnenTen.lean`, `hecke_chiTen_eigen`); next `φ_{12,1}` and `χ₁₂`.
 4. D: Eisenstein coefficients (S65 F5–F7), or the coefficients of `χ₁₀` through the lift.
 5. C: `dim S₂₀ = 3`, then the non-lift and its `λ(2) = −840960` as a theorem.
 
