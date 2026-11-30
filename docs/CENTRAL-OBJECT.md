@@ -356,6 +356,50 @@ dictionary].
   Our links: the order sum as the class-number form of the bad-prime `ν_ℓ` (∗), the Euler product, the
   guess `τ_T = e` with the genus-two `e = 1` lemma, and odd moments as the odd part of the twist split.
 
+**G11. All genera together: one pencil, two sides, one grading** [L where marked; S; C].
+
+Every genus reduces to genus one over `K⁺` in three ways: through the Euler factor, through the
+count, and through the local factors. The twist adds a `ℤ/2` grading. The cusp forms are what is left
+after the Eisenstein side is taken out.
+
+| layer | `g = 1` | `g = 2` | `g = 3` | every `g` |
+|---|---|---|---|---|
+| Euler factor = pencil over `K⁺`; local RH ⇔ Hasse at each real place | `rh_genus_one_iff` [L] | `rh_genus_two_iff` [L] | `rh_weilOf_iff` [L] | `rh_weilOf_iff` [L] |
+| inside the interval = tempered; a real pair outside = Eisenstein/CAP | `eisenstein_genus_one` [L] | `rh_fails_of_real_pair` (Saito–Kurokawa) [L] | — | `pencil_root_outside` [L] |
+| count = `mass(O_K)` × order sum (Eisenstein side) | `H(n₀ℓ^{2a}) = h_K·Cohen` (`hurwitz_eq_cohen`) [L] | Cohen over `K⁺` and the order sum [S, 238 cases] | even part, 113 pairs [S] | AAGG with `τ_T = e` [C] |
+| order sum = Euler product; Bell series | `(1 − χX)/((1 − X)(1 − NX))`, `(μχ) ⋆ σ₁` (`cohen_bell`, `cohenAF_prime_pow`) [L] | Euler product [S]; over `K⁺` with `ℤ[β]` maximal, `ζ_{K⁺}ζ_{K⁺}(s−1)/L_{K⁺}` [C] | Euler product [S] | [C] |
+| total mass | `π/3`, `ζ(−1) = −1/12` | `ζ(−1)ζ(−3)` | `ζ(−1)ζ(−3)ζ(−5)` | `V_g = 2∏π^{−j}Γ(j)ζ(2j)` [L, S58]; Harder's `∏ζ(1 − 2j)` [source] |
+| twist `[−1]`: even and odd parts | odd part 0 (`−1 ∈ Aut E`) | odd part 0 (all hyperelliptic) | odd = Serre's obstruction [S] | split, `twist_twist`; odd moments see only `W⁻`, and `A_g` has none [L] |
+| cusp remainder in the moments | `τ` at the tenth moment (`ramanujanTau_eq_classNumber_sum` [L]; Birch [S]) | `τ` again at `|λ| = 10`; `χ₁₀` at 14; `χ_{6,8}` at 16 [source] | odd: `χ₉`-type at `|λ| = 17` [source] | — |
+| Ramanujan–Petersson for cusp forms | `ramanujan_iff_local_rh` [L]; true by Deligne [not in Lean]; `p = 2, 3` [L] | Weissauer, non-lifts [not in Lean] | — | open in general |
+| where Eisenstein meets cusp | `691 ∣ ζ(−11)`: `classNumber_sum_mod_691` [L] | Harder's congruences (S47, S55) | — | — |
+
+*What this says about RH.*
+- **The local statement is the pencil.** For each Euler factor, the Riemann hypothesis (Weil for
+  curves, Ramanujan–Petersson for eigenforms) is Hasse's inequality `β² ≤ 4q` at every real place of
+  `K⁺`. For curves, positivity proves it (G7: `rh_iff_pencil_nonneg`, Weil's argument). For `τ` it is
+  `ramanujan_iff_local_rh`, and the proof is Deligne's.
+- **Our counts restate Ramanujan; they do not prove it.** Eichler–Selberg and Deuring give
+  `−τ(p) − 1 = Σ_{E/𝔽_p} p⁵·U₁₀(cos θ_E)/#Aut(E)`. Hasse alone gives `|τ(p) + 1| ≤ 11p⁶`. Ramanujan's
+  `2p^{11/2}` is exactly square-root cancellation over the `p` curves. That is the vertical Sato–Tate
+  law (Birch, Katz), whose source is Deligne's theorem.
+- **The Euler product does not reach the global RH of `L(Δ, s)`.** Mordell's Euler product
+  (`tau_eq_eulerProduct`, in Lean) and local RH at every `p` give absolute convergence for
+  `Re s > 13/2`. The zeros on `Re s = 6` are a global statement. The recent Lean proof covers `ζ` and
+  Dirichlet `L`-functions, and `L(Δ, s)` is outside it. Weil's positivity criterion is the global
+  form of the pencil (`docs/WEIL-POSITIVITY-NOTES.md`).
+- **The pencil sorts the spectrum.** Eisenstein series, Saito–Kurokawa lifts and the trivial factors
+  in the counts have a real root outside the interval. Tempered cusp forms have all roots inside.
+  The order sums, being Eisenstein, carry the outside part. The cusp forms are the remainder, and the
+  conjectures of Ramanujan type say the remainder stays inside.
+
+*Credits.* Weil, Hasse, Ramanujan, Petersson, Mordell, Deligne, Eichler, Selberg, Deuring, Birch,
+Katz, Cohen, Hurwitz, Kronecker, Cox (Theorem 7.24), Saito–Kurokawa, Weissauer, Harder, Siegel, and
+Achter–Altuğ–Garcia–Gordon. TauCeti formalised Eichler–Selberg (Popa–Zagier), the class numbers of
+orders and the forms-to-Picard bridge. Our links: the pencil as the common form of local RH; the
+order sum as the Eisenstein side, with its Euler product and Bell series; and the twist grading, with
+the cusp remainder read off in the moments.
+
 ## 3. The bookkeeping layer: local factors are Witt vectors
 
 `Hub/LocalFactors.lean` [L] places every local factor of the tree in the big Witt ring
@@ -404,11 +448,9 @@ line becomes a `2g × 2g` index, and Weil's theorem says it is positive (G5).
 - **[C, G10]** `τ_T = e` for the CM torus, and the local identity (∗) for `g ≥ 2`. Test it with a
   genus-three `P` that has `e = 2` and `w_K = 2`, if one exists, or with Li–Rüd's appendix to AAGG
   (not yet read). In genus two, test it by counting `ν_ℓ` in `GSp₄(ℤ/ℓⁿ)` at `ℓ = 2, 3`.
-- **[L target, G10]** `H(|D|f²) = L(0, χ_D)·Σ_{d∣f} μχ ⋆ σ₁` in Lean for every fundamental `D < 0`.
-  The pieces are in TauCeti: `hurwitzClassNumber_eq_sum_card_primitiveReducedForms`,
-  `card_pic_intAddMulOrder_eq_card_primitiveReducedForms`, and Cox 7.24, used in
-  `ConductorTower`. What is missing is the unit index `[O_K^× : O_f^×] = w_K/2` for `f > 1`. With
-  that, `ramanujanTau_eq_classNumber_sum` becomes T4 in Lean.
+- **[L, G10–G11, partly done]** `H(n₀ℓ^{2a}) = h_K·Cohen` is in Lean for `n₀` squarefree,
+  `w_K = 2`, one prime (`Hub/HurwitzTower.lean`). Still open: `n₀ = 4m`, several primes in `f` (by
+  multiplicativity), and `w_K = 4, 6` (the unit index `w_K/2`). With those done, T4 becomes a theorem.
 - **[S → C, G10]** The Bell series over `K⁺` when `ℤ[β]` is not maximal. There the local order sum
   depends on the lattice of orders at `𝔩`, not only on `N𝔩` and the exponent, so the local factor may
   be a new rational function. This needs the local sums `Σ_𝔩` from `order_sum_local_densities.py`,
@@ -437,7 +479,8 @@ Credits:
 - Cohen (1975, totally real fields), Howe (1995) and Marseglia (2021) for G8;
 - Serre, Lauter (2001), Lachaud–Ritzenthaler–Zykin (2010), Bergström and Achter–Altuğ–Garcia–Gordon (2023) for G9;
 - Achter–Altuğ–Garcia–Gordon (2023), Gekeler (2003), Zagier (1975), Ichikawa (1995) and Bergström–Faber–van der Geer (2014) for G10;
+- Deligne (1974), Saito–Kurokawa, Weissauer (2009), Mordell (1917) and Katz for G11;
 - TauCeti for the degree form and the Hasse bound in Lean.
 
-No novelty is claimed. The links named G1–G10 are the routes by which our constructions reach these
+No novelty is claimed. The links named G1–G11 are the routes by which our constructions reach these
 results.
