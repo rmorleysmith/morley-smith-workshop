@@ -1,6 +1,7 @@
 import TauTrack.Hub.HurwitzTower
 import TauTrack.Hub.RamanujanEuler
 import TauCeti.NumberTheory.Multiquadratic.FundamentalDiscriminant.Realization
+import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.Units
 
 /-!
 # Hub: `H(n₀f²) = h_K·((μχ) ⋆ σ₁)(f)` for every conductor `f`
@@ -17,7 +18,14 @@ Let `K` be imaginary quadratic with discriminant `−n₀` and `w_K = 2`. For ev
   TauCeti's class number of the order of conductor `d` divided by `h_K` (Cox 7.24). Summed over the
   divisors it gives `cohenAF χ = (μχ) ⋆ σ₁` (`sum_divisors_phiAF`).
 
-Credits: Hurwitz and Kronecker; Dedekind and Weber; Cox, Theorem 7.24 (in TauCeti); Cohen (1975).
+For every imaginary quadratic `K`, including `ℚ(i)` and `ℚ(√−3)`,
+`H(n₀f²) = (2h_K/w_K)·((μχ) ⋆ σ₁)(f)` (`hurwitz_eq_cohenAF_of_imagQuadratic`). The extra roots of
+unity are absorbed by `weight_mul_index`: `w(n₀d²)·[O_K^× : O_d^×] = w_K`, from TauCeti's unit index
+(`index_range_unitsMap_intAddMulOrder_mul_two`). Since `2h_K/w_K = L(0, χ)`, every Hurwitz class
+number is `L(0, χ_D)` times the `f`-th coefficient of `ζ(s)ζ(s − 1)/L(s, χ_D)`.
+
+Credits: Hurwitz and Kronecker; Dedekind and Weber; Cox, Theorem 7.24 (in TauCeti, with the unit
+index); Cohen (1975).
 -/
 
 open ArithmeticFunction TauCeti TauCeti.BinaryQuadraticForm TauCeti.GlobalNumberFields
@@ -208,5 +216,118 @@ theorem hurwitz_eq_cohenAF (hK : Module.finrank ℚ K = 2) [NumberField.IsTotall
     lt_of_lt_of_le h4 (Nat.le_mul_of_pos_right _ (pow_pos (Nat.pos_of_ne_zero hd0) 2))
   rw [if_neg (by omega), if_neg (by omega), card_prim_eq_phiAF hK hw hn₀ d]
   ring
+
+/-! ### Every imaginary quadratic field: the unit index -/
+
+/-- A fundamental discriminant `−n₀ < 0` has `n₀ ≥ 3`. -/
+theorem three_le_of_isFundamentalDiscr {n₀ : ℕ} (hD : Int.IsFundamentalDiscr (-(n₀ : ℤ))) :
+    3 ≤ n₀ := by
+  have h0 := hD.ne_zero
+  have h4 := hD.emod_four_eq_zero_or_one
+  omega
+
+/-- **The automorphism weights balance the unit index**: for the order of conductor `d`,
+`w(n₀d²)·[O_K^× : O_d^×] = w_K`, where `w(3) = 6`, `w(4) = 4` and `w = 2` otherwise. -/
+theorem weight_mul_index (hK : Module.finrank ℚ K = 2) [NumberField.IsTotallyComplex K]
+    {n₀ : ℕ} (hn₀ : NumberField.discr K = -n₀) (d : ℕ) [NeZero d] :
+    (if n₀ * d ^ 2 = 3 then 6 else if n₀ * d ^ 2 = 4 then 4 else 2 : ℕ) *
+      (Units.map ((intAddMulOrder K d).toRingOfIntegers.val :
+        (intAddMulOrder K d).toRingOfIntegers →* NumberField.RingOfIntegers K)).range.index =
+      NumberField.Units.torsionOrder K := by
+  have h3 : 3 ≤ n₀ := three_le_of_isFundamentalDiscr (hn₀ ▸ isFundamentalDiscr_discr hK)
+  rcases Nat.lt_or_ge 1 d with hd | hd
+  · have hbig : 4 < n₀ * d ^ 2 := by nlinarith
+    rw [if_neg (by omega), if_neg (by omega), mul_comm]
+    exact index_range_unitsMap_intAddMulOrder_mul_two hK hd
+  · have hd1 : d = 1 := by have := NeZero.ne d; omega
+    subst hd1
+    rw [index_range_unitsMap_intAddMulOrder hK,
+      TauCeti.NumberField.Units.torsionOrder_eq_of_finrank_eq_two hK, hn₀]
+    simp only [one_pow, mul_one, if_true]
+    split_ifs <;> omega
+
+/-- **One order, any imaginary quadratic field**: `2h(n₀d²)/w(n₀d²) = (2h_K/w_K)·((μχ) ⋆ id)(d)`. -/
+theorem weighted_card_prim_eq_phiAF (hK : Module.finrank ℚ K = 2)
+    [NumberField.IsTotallyComplex K] {n₀ : ℕ} (hn₀ : NumberField.discr K = -n₀) (d : ℕ)
+    [NeZero d] :
+    2 * ((primitiveReducedForms (n₀ * d ^ 2)).card : ℂ) /
+        (if n₀ * d ^ 2 = 3 then 6 else if n₀ * d ^ 2 = 4 then 4 else 2 : ℂ) =
+      2 * Nat.card (ClassGroup (NumberField.RingOfIntegers K)) /
+        NumberField.Units.torsionOrder K * phiAF (chiK hK) d := by
+  set idx := (Units.map ((intAddMulOrder K d).toRingOfIntegers.val :
+    (intAddMulOrder K d).toRingOfIntegers →* NumberField.RingOfIntegers K)).range.index
+  have hpic : (Nat.card (Pic (intAddMulOrder K d)) : ℂ) * idx =
+      Nat.card (ClassGroup (NumberField.RingOfIntegers K)) * phiAF (chiK hK) d := by
+    have h := congrArg (Int.cast : ℤ → ℂ) (card_pic_intAddMulOrder_mul_index_eq hK d)
+    push_cast at h
+    rw [h, phiAF_apply _ (NeZero.ne d)]
+    simp [chiK, fundamentalDiscriminantCharCast_apply]
+  have hw := congrArg (Nat.cast : ℕ → ℂ) (weight_mul_index hK hn₀ d)
+  push_cast at hw
+  rw [← card_pic_intAddMulOrder_eq_card_primitiveReducedForms hK (f := d) (n := n₀ * d ^ 2)
+    (by rw [hn₀]; push_cast; ring), ← hw]
+  have hidx : (idx : ℂ) ≠ 0 := by
+    intro h0
+    have h := hw
+    rw [h0, mul_zero] at h
+    exact (Nat.cast_ne_zero.mpr (NumberField.Units.torsionOrder_ne_zero K)) h.symm
+  have hwne : (if n₀ * d ^ 2 = 3 then 6 else if n₀ * d ^ 2 = 4 then 4 else 2 : ℂ) ≠ 0 := by
+    split_ifs <;> norm_num
+  calc _ = 2 * ((Nat.card (Pic (intAddMulOrder K d)) : ℂ) * idx) /
+        ((if n₀ * d ^ 2 = 3 then 6 else if n₀ * d ^ 2 = 4 then 4 else 2 : ℂ) * idx) := by
+          field_simp
+    _ = _ := by rw [hpic]; ring
+
+/-- **`H(n₀f²) = (2h_K/w_K)·((μχ) ⋆ σ₁)(f)` for every imaginary quadratic field `K` of
+discriminant `−n₀` and every conductor `f ≥ 1`.** For `w_K = 2` this is `hurwitz_eq_cohenAF`; for
+`ℚ(i)` it reads `H(4f²) = ½·Σ_{d ∣ f} φ_χ(d)`, and for `ℚ(√−3)` it reads `H(3f²) = ⅓·Σ_{d ∣ f} φ_χ(d)`. -/
+theorem hurwitz_eq_cohenAF_of_imagQuadratic (hK : Module.finrank ℚ K = 2)
+    [NumberField.IsTotallyComplex K] {n₀ : ℕ} (hn₀ : NumberField.discr K = -n₀) (f : ℕ)
+    [NeZero f] :
+    (hurwitzClassNumber (n₀ * f ^ 2) : ℂ) =
+      2 * Nat.card (ClassGroup (NumberField.RingOfIntegers K)) /
+        NumberField.Units.torsionOrder K * cohenAF (chiK hK) f := by
+  have hD : Int.IsFundamentalDiscr (-(n₀ : ℤ)) := hn₀ ▸ isFundamentalDiscr_discr hK
+  have h3 : 3 ≤ n₀ := three_le_of_isFundamentalDiscr hD
+  have hf0 : f ≠ 0 := NeZero.ne f
+  have hN : n₀ * f ^ 2 ≠ 0 := mul_ne_zero (by omega) (pow_ne_zero _ hf0)
+  rw [hurwitzClassNumber_eq_sum_card_primitiveReducedForms hN]
+  push_cast
+  rw [← Finset.sum_subset (s₁ := f.divisors)]
+  rotate_left
+  · intro g hg
+    have hgf : g ∣ f := Nat.dvd_of_mem_divisors hg
+    have hsq : g ^ 2 ∣ n₀ * f ^ 2 := Dvd.dvd.mul_left (pow_dvd_pow_of_dvd hgf 2) _
+    exact Finset.mem_filter.mpr ⟨Nat.mem_divisors.mpr
+      ⟨(Dvd.intro _ (pow_two g).symm).trans hsq, hN⟩, hsq⟩
+  · intro g hg hgf
+    obtain ⟨hgN, hsq⟩ := Finset.mem_filter.mp hg
+    have hg0 : 0 < g := Nat.pos_of_mem_divisors hgN
+    have hr0 : n₀ * f ^ 2 / g ^ 2 ≠ 0 := by
+      intro h0
+      rw [Nat.div_eq_zero_iff_lt (pow_pos hg0 2)] at h0
+      exact absurd (Nat.le_of_dvd (Nat.pos_of_ne_zero hN) hsq) (not_le.mpr h0)
+    have hcard : (primitiveReducedForms (n₀ * f ^ 2 / g ^ 2)).card = 0 := by
+      rw [Finset.card_eq_zero, Finset.eq_empty_iff_forall_notMem]
+      intro F hF
+      have h4' := neg_emod_four_of_mem_primitiveReducedForms hr0 hF
+      have := dvd_of_sq_mul_eq hD hg0 (Nat.div_mul_cancel hsq) h4'
+      exact hgf (Nat.mem_divisors.mpr ⟨this, hf0⟩)
+    simp [hcard]
+  rw [← Nat.sum_div_divisors, ← sum_divisors_phiAF, Finset.mul_sum]
+  refine Finset.sum_congr rfl fun d hd ↦ ?_
+  have hd0 : d ≠ 0 := (Nat.pos_of_mem_divisors hd).ne'
+  have : NeZero d := ⟨hd0⟩
+  have hdf : d ∣ f := Nat.dvd_of_mem_divisors hd
+  have hdiv : n₀ * f ^ 2 / (f / d) ^ 2 = n₀ * d ^ 2 := by
+    obtain ⟨k, hk⟩ := hdf
+    have hk0 : k ≠ 0 := by rintro rfl; simp at hk; exact hf0 hk
+    rw [hk, Nat.mul_div_cancel_left _ (Nat.pos_of_ne_zero hd0), mul_pow,
+      show n₀ * (d ^ 2 * k ^ 2) = n₀ * d ^ 2 * k ^ 2 by ring,
+      Nat.mul_div_cancel _ (pow_pos (Nat.pos_of_ne_zero hk0) 2)]
+  simp only [hdiv]
+  rw [← weighted_card_prim_eq_phiAF hK hn₀ d]
+  congr 1
+  split_ifs <;> norm_num
 
 end TauTrack.Hub
