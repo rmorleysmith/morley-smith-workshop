@@ -85,7 +85,18 @@ Started 30 Nov 2026, after B1a/B1b (φ₁₂,₁, χ₁₂ eigen at every prime)
     - `L_eta27HexForm_ofReal_pos` (so L(f, 2) ≠ 0 and L(f, 3/2) ≠ 0).
     - `hasPoleOfOrder_LH2Rho`: a pole of order 3 at s = 2, equal to the invariant rank over ℚ.
     - `tate_shape_eisenstein`: order 4 over ℚ(√−3), equal to the rank of NS.
-  - Open from task 1: ideal sums over ℤ[ρ] (the analogue of `IdealSum`).
+  - `IdealSumRho.lean` (the analogue of S62's `IdealSum`), done 30 Nov 2026:
+    - `psiRhoIdeal`: ψ(𝔞) summed over the six generators; `psiRhoIdeal_eq_primary` says it is α² for
+      the primary generator α (α ≡ 2 mod 3, TauCeti's `IsPrimaryEisenstein`) when 3 ∤ N𝔞, and
+      `psiRhoIdeal_eq_zero_of_three_dvd` says it vanishes when 3 ∣ N𝔞.
+    - `idealCoeff_psiRhoIdeal`: **Σ_{N𝔞 = n} ψ(𝔞) = c(n)**, the coefficients of
+      η(3z)²η(9z)²Θ_{A₂}(3z). The primary lattice points go to S54's `heckeFibre` (A² + 27B² = 4n,
+      A ≡ 2 mod 3) by x₀ = 3B, x₁ = (3B − A)/2; the ρ-part −3AB cancels under B ↦ −B, and the rest is
+      S54's `four_mul_coeff_eta27HexSeries`.
+    - `LH2Eis_eq`: L(H²/ℚ(√−3), s) = ζ_{ℚ(√−3)}(s − 1)⁴ L(ψ, s) L(ψ̄, s)
+      = (ζ(s − 1)L(χ₋₃, s − 1))⁴ L(f, s)² on Re s > 5/2.
+    - `tate_ErhoErho_ideals`: pole of order 4 at s = 2, the rank of the split-prime invariants.
+    - Numerics: `scripts/numerics/zeta12_rho_ideal_sums.py` (n ≤ 400).
 - **Task 2, E_i × E_ρ: done** (`MixedProduct.lean`).
   - `mem_NSiRho`, `finrank_NSiRho = 2`, `NSiRho_eq_span`: NS is ⟨E×0, 0×E⟩, because 1, i, ρ, iρ are
     independent over ℚ (`int_lin_indep_i_rho`, from the irrationality of √3).
@@ -119,4 +130,4 @@ Started 30 Nov 2026, after B1a/B1b (φ₁₂,₁, χ₁₂ eigen at every prime)
     D_i·D_ρ, the product of the two anti-invariant divisors. It is defined over ℚ(√3) and over none
     of ℚ, ℚ(i), ℚ(√−3). It needs both CM fields at once.
   - `rows_two_two_two`: 18 = 11 + 3 + 3 + 1.
-- Open: ideal sums over ℤ[ρ]; the BSD leads (twists by χ₋₄, χ₋₃, χ₁₂).
+- Open: the BSD leads (twists by χ₋₄, χ₋₃, χ₁₂). The ℤ[ρ] ideal sums are done (`IdealSumRho.lean`).
