@@ -372,7 +372,7 @@ after the Eisenstein side is taken out.
 | twist `[−1]`: even and odd parts | odd part 0 (`−1 ∈ Aut E`) | odd part 0 (all hyperelliptic) | odd = Serre's obstruction [S] | split, `twist_twist`; odd moments see only `W⁻`, and `A_g` has none [L] |
 | cusp remainder in the moments | `τ` at the tenth moment (`ramanujanTau_eq_classNumber_sum` [L]; Birch [S]) | `τ` again at `|λ| = 10`; `χ₁₀` at 14; `χ_{6,8}` at 16 [source] | odd: `χ₉`-type at `|λ| = 17` [source] | — |
 | Ramanujan–Petersson for cusp forms | `ramanujan_iff_local_rh` [L]; true by Deligne [not in Lean]; `p = 2, 3` [L] | Weissauer, non-lifts [not in Lean] | — | open in general |
-| where Eisenstein meets cusp | `691 ∣ ζ(−11)`: `classNumber_sum_mod_691` [L] | Harder's congruences (S47, S55) | — | — |
+| where Eisenstein meets cusp | `691 ∣ ζ(−11)`: `classNumber_sum_mod_691` [L]; S47, S55 | Harder's congruence modulo 41 at level one (from memory, to check) | — | — |
 
 *What this says about RH.*
 - **The local statement is the pencil.** For each Euler factor, the Riemann hypothesis (Weil for
