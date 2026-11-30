@@ -97,8 +97,45 @@ The boundary values `U_{T[g]}(p) = 0` and `U_{T[g]}(p²) = p²(p − 1)` give th
 Index-`p` reduction formulas for local densities are classical in essence: Kaufhold (1959) for genus
 two, and Katsurada and Kitaoka for the general recursions. Cohen (1975) gives `H(k − 1, N)`. What is
 ours is to read Cohen's divisor sum as the sublattice tower of the cone sum, and to prove the step by a
-cancellation on the Veronese cone. Still open in Lean: M2, the ramified base, and the reduction to the
-normal shape. With those, Kaufhold's polynomial and Cohen's local factor follow.
+cancellation on the Veronese cone.
+
+**M2 is proved at every prime** (`S65/PluckerContent.lean`, `plSum_content`). The cone sum of `pT`
+splits as
+
+  `C_{pT}(j + 2) = p² Hens_{j+1}(T) + p³ C_T(j)`   (`zSum_content`, every `T`, every `p`).
+
+The second term is the multiples of `p`. The first is Hensel's lemma in counting form: a smooth point
+of the cone mod `p^{j+1}` has `p²` lifts mod `p^{j+2}`, and `pT` does not see the lift. The count is
+done without lifting. Off the vertex one of `b`, `c` is a unit and fixes the cone point, so the Hensel
+part is a sum over `(b, x)`, `b` a unit (`hensSum_eq_gPar`). The reduction `ℤ/p^{j+2} → ℤ/p^{j+1}` is
+`p`-to-one in each coordinate (`gPar_content`).
+
+### 2b. The Veronese rule at every power: roots of the genus-one form
+
+The `(b, x)` parametrisation gives more. Put `x = bt`; the phase becomes `b·Q_T(t)` with
+`Q_T(t) = nt² + rt + m`. The sum over units `b` is then a Ramanujan sum, which counts the `t` with
+`Q_T(t) ≡ 0`. For `p ∤ n`, at every prime (`S65/PluckerRootCount.lean`, `plSum_rootCount`):
+
+  `L_p(T, X) = (1 − X)(1 − pX) Σ_{K ≥ 0} N_T(p^K)(pX)^K`,   `N_T(p^K) = #{t mod p^K : Q_T(t) ≡ 0}`.
+
+At `K = 1` this is the Veronese rule `S_T(p) = p N_p(T) − (p + 1)` of §2. The formula climbs it: the
+whole local factor of the genus-two coefficient counts the roots of the genus-one form `T` modulo every
+power of `p`. For odd `p`, `t ↦ 2nt + r` turns `N_T(p^K)` into the number of square roots of `Δ` mod
+`p^K` (`rootCount_eq_sqrtCount`). This gives:
+
+* the good factor again: `Δ` a unit has `1 + χ` roots at every level;
+* the ramified base `(1 − X)(1 − p²X²)` at `p ∥ Δ`: `0` is the one root mod `p`, and there is none mod
+  `p²` (`plSum_ramified`).
+
+Script K5 checks the formula at `p = 2, 3, 5`, `Δ = 0` included. The link between local densities and
+counts of solutions of congruences is Siegel's definition of a local density. Square-root counts of
+discriminants are the classical way to count binary forms: the forms `(a, b, c)` of discriminant `D`
+with first coefficient `a` correspond to the `b mod 2a` with `b² ≡ D mod 4a`. What is ours is the derivation from the cone: two substitutions on the Veronese
+parametrisation, with no Gauss sums and no reduction theory.
+
+Still open in Lean: the closed form of the square-root counts of `p^eΔ₀`, or equivalently the
+reduction of every `T` to the shape of the moves; the case `p ∣ n` by the swap `(n, r, m) ↦ (m, r, n)`.
+With these, Kaufhold's polynomial and Cohen's local factor follow for every `T`.
 
 ## 3. Higher class numbers
 
@@ -332,8 +369,9 @@ which Galois moves the graph of complex multiplication (`Γ_i ↔ Γ_{−i}`), w
   `ε = ((−1)^{n/2} det(A + Aᵀ) / p)` and the quadric counts done 30 Nov 2026 for odd `p`
   (`S65/GenusDiscriminant.lean`).
 * **(b) Bad primes.** Two lattice moves give Kaufhold's `F_p`, and with it Cohen's full
-  `H(k − 1, N)` (§2a). M1 is in Lean (`S65/PluckerSublattice.lean`). Open: M2, the ramified base, and
-  the reduction.
+  `H(k − 1, N)` (§2a). Both moves are in Lean (`S65/PluckerSublattice.lean`,
+  `S65/PluckerContent.lean`). So are the root-count formula and the ramified base
+  (`S65/PluckerRootCount.lean`, §2b). Open: the square-root counts in closed form and the swap.
 * **(c) F5–F6 and W1.** The analytic assembly and Siegel–Weil at weight 4.
 * **(d) Monodromy.** The four curves through §6.
 

@@ -35,10 +35,10 @@ conductor recursion in Cohen's `H(k − 1, N)` (K4).
 
 ## Status
 
-Done (30 Nov 2026): the sublattice move at every prime. Open: the content move in Lean (K2), the
-ramified base `(1 − X)(1 − p²X²)` at `p ∥ Δ`, and the reduction of every `T` to the normal shape
-`p^a(n, 0, p^{2b+d}m₀)` (K3), which then give Kaufhold's polynomial and the local factor of Cohen's
-`H(k − 1, N)`.
+Done (30 Nov 2026): the sublattice move at every prime. The content move is in
+`S65/PluckerContent.lean`, the ramified base in `S65/PluckerRootCount.lean`. Open: the reduction of
+every `T` to the normal shape `p^a(n, 0, p^{2b+d}m₀)` (K3), which with these gives Kaufhold's
+polynomial and the local factor of Cohen's `H(k − 1, N)`.
 -/
 
 open Complex
