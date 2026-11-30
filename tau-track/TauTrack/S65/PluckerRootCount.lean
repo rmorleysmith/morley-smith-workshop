@@ -17,7 +17,7 @@ mod `p^K` (`rootCount_eq_sqrtCount`). The ramified base `(1 − X)(1 − p²X²)
 
 * `uPar_eq_sum_units`: in `U_T(N) = Σ_{b unit, x} e((mb + nx²/b + rx)/N)` put `x = bt`; the phase is
   `b·Q_T(t)` with `Q_T(t) = m + rt + nt²`, so `U_T(N) = Σ_t Σ_{b unit} e(b Q_T(t)/N)`.
-* `sum_units_char`: the inner sum is a Ramanujan sum,
+* `sum_units_ramanujan`: the inner sum is a Ramanujan sum,
   `Σ_{b unit mod p^{j+1}} e(ab/p^{j+1}) = p^{j+1}[a ≡ 0] − p^j[a ≡ 0 mod p^j]`.
 * `uPar_rootCount`: hence `U_T(p^{j+1}) = p^{j+1}(N_T(p^{j+1}) − N_T(p^j))`.
 * `plSum_rootCount`: with `S_T(p^{j+2}) = U_T(p^{j+2}) − U_T(p^{j+1})` (`plSum_eq_uSum`, `p ∤ n`).
@@ -78,7 +78,7 @@ theorem uPar_eq_sum_units (T : ℤ × ℤ × ℤ) (N : ℕ) [NeZero N] :
 
 open Classical in
 /-- **The Ramanujan sum mod `p^{j+1}`**: `Σ_{b unit} e(ab/p^{j+1}) = p^{j+1}[a = 0] − p^j[a ≡ 0 mod p^j]`. -/
-theorem sum_units_char (j : ℕ) (a : ZMod (p ^ (j + 1))) :
+theorem sum_units_ramanujan (j : ℕ) (a : ZMod (p ^ (j + 1))) :
     ∑ b : ZMod (p ^ (j + 1)), (if IsUnit b then ZMod.stdAddChar (a * b) else 0) =
       (if a = 0 then (p : ℂ) ^ (j + 1) else 0) -
         (if ZMod.castHom (pow_dvd_pow p (Nat.le_succ j)) (ZMod (p ^ j)) a = 0 then (p : ℂ) ^ j
@@ -121,7 +121,7 @@ open Classical in
 theorem uPar_rootCount (T : ℤ × ℤ × ℤ) (j : ℕ) :
     uPar T (p ^ (j + 1)) = (p : ℂ) ^ (j + 1) * rootCount T (p ^ (j + 1)) -
       (p : ℂ) ^ (j + 1) * rootCount T (p ^ j) := by
-  rw [uPar_eq_sum_units, Finset.sum_congr rfl fun t _ ↦ sum_units_char j (qT T t),
+  rw [uPar_eq_sum_units, Finset.sum_congr rfl fun t _ ↦ sum_units_ramanujan j (qT T t),
     Finset.sum_sub_distrib]
   simp only [qT_castHom]
   rw [sum_castHom (pow_dvd_pow p (Nat.le_succ j))

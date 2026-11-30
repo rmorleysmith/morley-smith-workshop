@@ -451,6 +451,46 @@ do meet: the spinor of ten dimensions has 16 real components, and in four dimens
 - **Later.** Genus-two Siegel Eisenstein series as Epstein sums over null vectors of `ℤ^{3,2}`, and the
   Borcherds lift on `O(3, 2)` (whose products give `Φ₁₀` of A23, item 5).
 
+### A25. The spinor at the bottom: `ℤ⁴` squares to the `(3, 2)` space; the two singletons are the two parities (review, 30 Nov 2026)
+
+- **Mathematics** (`[Lean]`, `Hub/NullCone.lean`, from S41 `SymplecticOrthogonal`). `Sp(4)` preserves the Pfaffian form on
+  `Λ²ℤ⁴` and fixes `ω`, so it acts on `ω^⊥`, of signature `(2, 3)` (`spinor_pf`, `spinor_omega`, `spinor_signature`):
+  `ℤ⁴` is the spinor of the five-dimensional orthogonal space, and Lagrangians are its null vectors
+  (`nullCone_lagrangian`). For an abelian surface, `H¹` is the spinor of `H²_prim` in the same way.
+- **Physics** (`[memory]`). The oscillator (Weil) representation of `Mp(4, ℝ)` splits into even and odd parts.
+  These are Dirac's two singletons of `SO(3, 2)` (Dirac 1963), Rac and Di. Flato and Fronsdal showed that
+  `Di ⊗ Di` is the massless fields on `AdS₄`. Genus-two theta functions are vectors in this representation, so the
+  owner's "two half-spin modules" (S49) are the singletons.
+- **Toy model.** The vacuum is the Gaussian `e^{πi xᵗZx}`, `Z ∈ ℍ₂`, and the parity `(−1)^F` is `x ↦ −x`.
+  **Target [L, small]:** the even and odd theta vectors of genus two as the two parity sectors.
+- **Goes with** A16 (primon gas as a spinor module) and the bosons/fermions note `docs/TAU-BOSONS-FERMIONS.md`
+  (`1/Δ` as 24 bosons, `Δ` as their alternating reciprocal).
+
+### A26. Theta is the free Schrödinger propagator on a circle; Gauss sums are quantum revivals (review, 30 Nov 2026)
+
+- **Mathematics** (`[Lean]` in part). `θ(z, τ) = Σ e^{πin²τ + 2πinz}` solves the heat equation
+  `4πi ∂_τθ = ∂_z²θ` (Mathlib `jacobiTheta₂_heat`). With `τ` real it is the free Schrödinger equation on a
+  circle with `τ` as time. At rational time `τ = a/q` the propagator is a finite sum of shifted deltas whose
+  weights are Gauss sums. Our closed forms of the Gauss sums (`S65/GenusVeronese.lean`) and the Siegel sums
+  `S_T(p)` are these weights.
+- **Physics.** The Talbot effect and fractional revivals of a wave packet in a box or ring (Berry and Klein,
+  *J. Mod. Opt.* 43, 1996). Genus two is a particle on a 2-torus with a matrix of times `Z ∈ ℍ₂`.
+- **Toy model, target [L, small to medium].** The revival formula at `τ = a/q` from `jacobiTheta₂_heat`, and at
+  `q = p` its weights as the `S_T(p)` of S65. Gap: no Hermite functions or Mehler kernel in our tree.
+- **Goes with** S38 (completeness and the Dirac delta) and A4 (theta functions as Landau levels).
+
+### A27. Colour triality on the hexagonal lattice: level-one `su(3)` characters from `Θ_{A₂}/η²` (review, 30 Nov 2026)
+
+- **Mathematics** (`[source]`; S54, S56 in Lean for `Θ_{A₂}`). `A₂*/A₂ = ℤ/3`. The three theta functions of the
+  cosets, divided by `η²`, are the three level-one characters of affine `su(3)` (Frenkel and Kac 1980). Their
+  `S`-matrix is the discrete Fourier transform on `ℤ/3`. The same lattice carries `χ₋₃`, the level-27 eta
+  quotient `η(3z)²η(9z)²` and the curve `E_ρ`.
+- **Physics.** `ℤ/3` is the centre of `SU(3)`, colour triality. The characters are the `SU(3)₁` WZW model in two
+  dimensions. This is a parallel to four-dimensional QCD, not QCD itself.
+- **Toy model, target [L, small].** The three characters from our `Θ_{A₂}` and their `S`-matrix.
+- **Goes with** B1 (heterotic strings, `E₈` level one by the same Frenkel–Kac construction) and B5 of
+  `docs/TAU-BOSONS-FERMIONS.md`.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691
