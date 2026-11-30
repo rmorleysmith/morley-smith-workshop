@@ -133,9 +133,54 @@ discriminants are the classical way to count binary forms: the forms `(a, b, c)`
 with first coefficient `a` correspond to the `b mod 2a` with `b² ≡ D mod 4a`. What is ours is the derivation from the cone: two substitutions on the Veronese
 parametrisation, with no Gauss sums and no reduction theory.
 
-Still open in Lean: the closed form of the square-root counts of `p^eΔ₀`, or equivalently the
-reduction of every `T` to the shape of the moves; the case `p ∣ n` by the swap `(n, r, m) ↦ (m, r, n)`.
-With these, Kaufhold's polynomial and Cohen's local factor follow for every `T`.
+### 2c. Kaufhold's polynomial and Cohen's local factor (proved)
+
+For odd `p` and every `T` (`S65/KaufholdCohen.lean`, `kaufhold`). Write `T = p^α T₀` with `T₀`
+primitive at `p`, and `Δ(T₀) = p^{2β}Δ₁` with `p² ∤ Δ₁`, `χ = (Δ₁/p)` (so `χ = 0` when `p ∣ Δ₁`). Then
+
+  `(1 − χpX) L_p(T, X) = (1 − X)(1 − p²X²) F_{α, β+α}(X)`,   `F_{α,B} = Σ_{i ≤ α} (p²X)^i G_{B−i}`,
+
+  `G₀ = 1`,  `G_{b+1} = 1 − χpX + p³X² G_b`,  so `G_b = Σ_{j ≤ b}(p³X²)^j − χpX Σ_{j < b}(p³X²)^j`
+  (`kaufG_eq`).
+
+At `X = p^{−k}` (`cohen_G`, `cohen_F`):
+
+  `p^{(2k−3)b} G_b = σ_{2k−3}(p^b) − χp^{k−2}σ_{2k−3}(p^{b−1})`,
+  `p^{(2k−3)B} F_{α,B} = Σ_{i ≤ α} p^{(k−1)i}[σ_{2k−3}(p^{B−i}) − χp^{k−2}σ_{2k−3}(p^{B−i−1})]`.
+
+These are the `p`-parts of Cohen's `H(k − 1, N)` and of Maass's `Σ_{d ∣ (n, r, m)} d^{k−1}H(k − 1, N/d²)`.
+
+The proof works entirely with the whole-cone sums `C_T(K) = Z(p^K, p^K)` and their series
+`c_T = Σ C_T(K)X^K`, with `L_p = (1 − X)c_T`. Three steps:
+
+1. **Content tower.** From `zSum_content`, `c_{pT} = Q + (p²X + p³X²)c_T`, with an extra
+   `− p⁵X³c_{T'}` when `T = pT'`, and `Q = 1 − p²X²`. Take any chain `c_{b+1} = Q + p³X²c_b` with
+   `c_{T₀} = c_β`. Then `c_{p^αT₀} = Σ_{i ≤ α}(p²X)^i c_{β+α−i}` (`content_tower`).
+2. **Conductor chain.** The chain is the sublattice tower `T₁[g^b] = (1, p^b r, p^{2b}m₁)`
+   (`cSer_chain_succ`, from M1).
+3. **Base.** For `p ∤ n` the cone series depends only on `Δ` (`cSer_eq_of_disc`, from §2b). So `T₀`
+   can be replaced by `T₁[g^β]`, where `T₁ = (1, r₀, n₀m₀ + (v² + v)Δ₁)` and `p^β = 2v + 1`. Here
+   `T₁` has discriminant `Δ₁`. The swap `(n, r, m) ↦ (m, r, n)` exchanges `b` and `c` on the cone
+   (`zSum_swap`) and covers `p ∤ m`. If `p` divides both `n` and `m`, then `p ∤ r`, so `β = 0` and the
+   good base applies. The base is `(1 − χpX)c_{T₁} = Q`, using `χ² = 1` or `χ = 0` (`cSer_base`), and
+   `(1 − χpX)c_b = Q·G_b` follows by induction (`chain_mul`).
+
+**The links used.** The theorems are classical: Kaufhold (1959) for the polynomial, Cohen (1975) for
+`H(k − 1, N)`, Maass (1972) for the divisor sum over the content. Our route reaches them through three
+links:
+
+* **Cohen's divisor sum `Σ_{d ∣ content}` is the content move.** It comes from Hensel's lemma in
+  counting form on the Veronese cone (`zSum_content`), as a power series identity that closes on
+  itself (`content_tower`). It is not assumed from Maass's lifting.
+* **The conductor recursion inside `H(k − 1, N)` is the index-`p` sublattice tower** `T[g^b]` of the
+  genus-one form, with one step per power of the conductor.
+* **The base is the root count of the genus-one form.** The local factor depends only on `Δ` because
+  it counts the square roots of `Δ` modulo `p^K` (§2b). That replaces the reduction theory of binary
+  forms in the usual treatment.
+
+Not covered: `p = 2`, where `t ↦ 2nt + r` is not invertible. The root-count formula itself holds at
+`p = 2`, but the square-root counts differ. Script K3 checks the `p = 3, 5` statements against brute
+force.
 
 ## 3. Higher class numbers
 
@@ -371,7 +416,8 @@ which Galois moves the graph of complex multiplication (`Γ_i ↔ Γ_{−i}`), w
 * **(b) Bad primes.** Two lattice moves give Kaufhold's `F_p`, and with it Cohen's full
   `H(k − 1, N)` (§2a). Both moves are in Lean (`S65/PluckerSublattice.lean`,
   `S65/PluckerContent.lean`). So are the root-count formula and the ramified base
-  (`S65/PluckerRootCount.lean`, §2b). Open: the square-root counts in closed form and the swap.
+  (`S65/PluckerRootCount.lean`, §2b). Kaufhold's polynomial and Cohen's local factor for every `T` at
+  odd `p` done 30 Nov 2026 (`S65/KaufholdCohen.lean`, §2c). Open: `p = 2`.
 * **(c) F5–F6 and W1.** The analytic assembly and Siegel–Weil at weight 4.
 * **(d) Monodromy.** The four curves through §6.
 
