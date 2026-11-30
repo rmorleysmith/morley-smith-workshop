@@ -175,3 +175,5 @@ which Galois moves the graph of complex multiplication (`Γ_i ↔ Γ_{−i}`), w
   `H(k − 1, N)`.
 * **(c) F5–F6 and W1.** The analytic assembly and Siegel–Weil at weight 4.
 * **(d) Monodromy.** The four curves through §6.
+
+For the Hodge-side programme that comes out of this, see `docs/S65-HODGE-ROADMAP.md`.
