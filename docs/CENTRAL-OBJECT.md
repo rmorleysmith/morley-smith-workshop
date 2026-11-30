@@ -321,6 +321,22 @@ dictionary].
   - So our odd moments over `𝔽₃` (weights 3 and 5) are the first data that `M₃` has and `A₃` lacks, but
     they should still be Tate-type, polynomial in `q`. The genus-three counterpart of Birch's `τ` in
     odd weight comes at `|λ| = 17`. One prime cannot test the polynomiality.
+- *The conductor tower: orders, Picard groups and the Bell series* [L, `Hub/ConductorTower.lean`].
+  TauCeti's class number formula for orders (Cox 7.24) gives
+  `#Pic(O_{ℓ^j})·[O_K^× : O^×] = h_K·ℓ^{j−1}(ℓ − χ(ℓ))` (`picWeight_prime_pow`). The tower `j ≤ a` therefore
+  sums to `h_K·(σ₁(ℓ^a) − χσ₁(ℓ^{a−1}))` (`sum_picWeight_eq_cohen`). So the genus-one order sum is a sum
+  of Picard groups, and its local factor is Cohen's (`cohen_local_orders`, S65 `cohen_G`). Its Bell
+  series is `(1 − χX)/((1 − X)(1 − NX))` (`cohen_bell`), the factor of `ζ(s)ζ(s − 1)/L(s, χ)`, the
+  Dirichlet series of `μχ ⋆ σ₁`. The statement holds for any `N`, so over `K⁺` with `ℤ[β]` maximal the
+  factor at `𝔩` is that of `ζ_{K⁺}(s)ζ_{K⁺}(s − 1)/L_{K⁺}(s, χ)`.
+- *`τ(p)` term by term* [S, T4]. `H(4p − t²) = L(0, χ_{D_t})·Cohen(f_t)`, so
+  `τ(p) = −½Σ_t L(0, χ_{D_t})·Cohen(f_t)·P₁₂(t, p) − 1` (ten primes). Every term is Eisenstein-type:
+  an `L`-value, a Bell coefficient and a polynomial. `τ` is what their sum leaves.
+- *Framing.* The order sum, its Euler product and its Bell series are on the Eisenstein side: `ζ`,
+  `L`, `σ` and the Siegel–Eisenstein local factors. The cusp forms are what the weighted moments leave
+  after that side is taken out: `τ` at `|λ| = 10`, `χ₁₀` at `14`, `χ_{6,8}` at `16`, and the `χ₉`-type
+  motives at `|λ| = 17` in genus three. The order sum does not give `τ`'s own Euler product, which
+  comes from Hecke (S57 `Bell.lean`, `heckePoly`).
 - *The zeta ratio and the volume* [C; S58 in Lean]. AAGG's `ν_ℓ` are volumes normalised by
   `#GSp_{2g}(ℤ/ℓⁿ)`. Away from `2p·disc P` they are the local factors of `ζ_K/ζ_{K⁺}`. The group orders
   multiply to S58's Tamagawa form: `∏_ℓ #Sp(2g, 𝔽_ℓ)/ℓ^{g(2g+1)} = ∏_j ζ(2j)^{−1}`
@@ -388,6 +404,15 @@ line becomes a `2g × 2g` index, and Weil's theorem says it is positive (G5).
 - **[C, G10]** `τ_T = e` for the CM torus, and the local identity (∗) for `g ≥ 2`. Test it with a
   genus-three `P` that has `e = 2` and `w_K = 2`, if one exists, or with Li–Rüd's appendix to AAGG
   (not yet read). In genus two, test it by counting `ν_ℓ` in `GSp₄(ℤ/ℓⁿ)` at `ℓ = 2, 3`.
+- **[L target, G10]** `H(|D|f²) = L(0, χ_D)·Σ_{d∣f} μχ ⋆ σ₁` in Lean for every fundamental `D < 0`.
+  The pieces are in TauCeti: `hurwitzClassNumber_eq_sum_card_primitiveReducedForms`,
+  `card_pic_intAddMulOrder_eq_card_primitiveReducedForms`, and Cox 7.24, used in
+  `ConductorTower`. What is missing is the unit index `[O_K^× : O_f^×] = w_K/2` for `f > 1`. With
+  that, `ramanujanTau_eq_classNumber_sum` becomes T4 in Lean.
+- **[S → C, G10]** The Bell series over `K⁺` when `ℤ[β]` is not maximal. There the local order sum
+  depends on the lattice of orders at `𝔩`, not only on `N𝔩` and the exponent, so the local factor may
+  be a new rational function. This needs the local sums `Σ_𝔩` from `order_sum_local_densities.py`,
+  tabulated over families.
 - **[open, G10]** The odd moments of `M₃` against the traces of Bergström–Faber–van der Geer on the
   local systems `V_λ` with `|λ|` odd, and the sign of `χ₉` on each quartic over `𝔽₃` against `W⁻`.
   In genus one, `τ` enters through an even moment because `−1` acts on every elliptic curve. In genus
