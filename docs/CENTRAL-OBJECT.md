@@ -230,6 +230,77 @@ for every genus, `Hub/RelativePencil.lean`].
   Our links: the twist as the Teichmüller vector `[−1]`, the even/odd split as the mechanism, and
   Cohen over the real cubic `K⁺` as the even part.
 
+**G10. All genera: the order sum is the bad-prime part of the local densities, and the odd moments are
+the odd part** [S, `scripts/numerics/order_sum_local_densities.py`; L, `Hub/OddMoments.lean`; C for the
+dictionary].
+- *Two formulas for one mass.* Achter, Altuğ, Garcia and Gordon (Theorem A) count principally polarised
+  varieties with Frobenius `P` (ordinary, or `q = p`) as `q^{g(g+1)/4}·τ_T·ν_∞·∏_ℓ ν_ℓ`. Here
+  `ν_ℓ` is a volume of a Frobenius conjugacy class in `GSp_{2g}(ℤ_ℓ)`, and `τ_T` is the Tamagawa number of
+  the CM torus. By their Lemma 6.2, `ν_ℓ = ζ_{K,ℓ}(1)/ζ_{K⁺,ℓ}(1)` away from `2p·disc P`. Ours is
+  `mass(O_K)·Σ_O w(O)`, with `mass(O_K) = (e/2^g)·L_{K⁺}(0, χ)`. The analytic class number formula turns
+  `L(0, χ)` into `L(1, χ)·√(d_K/d_{K⁺})/(2π)^g`, and `ν_∞` is `|D(π)|^{1/2}/(2π)^g`. So the two agree
+  prime by prime if
+
+  `τ_T = e`  and  `ν_ℓ = L_ℓ(1, χ)·Σ_ℓ·[O_{K⁺} : ℤ[β]]_ℓ / [O_K : ℤ[π, q/π]]_ℓ`  for `ℓ ≠ p`.  (∗)
+
+  Here `Σ_ℓ` is the `ℓ`-part of the order sum. So the order sum is the class-number form of the bad-prime
+  densities, and `e` is the global factor.
+- *The order sum is an Euler product* [S, D1]. `Σ_O w(O) = ∏_ℓ Σ_ℓ`, where `Σ_ℓ` sums over the orders that
+  differ from `O_K` only at `ℓ`. This holds on all counted data and on the 9 genus-two polynomials with
+  `p ≤ 17` whose index involves two primes.
+- *Genus one is Gekeler's theorem* [S, D2]. `ν_ℓ` is counted directly in `M₂(ℤ/ℓⁿ)`. It equals
+  `L_ℓ(1, χ)·(σ₁(ℓ^c) − χ(ℓ)σ₁(ℓ^{c−1}))/ℓ^c`, which is (∗) with Cohen's local factor
+  (`cohen_local_orders`), in 28 cases with `ℓ = 2, 3, 5`.
+- *`e` against `τ_T`* [S, D3–D4]. In genus one, `τ_T = 1 = e`. AAGG's genus-four example has
+  `τ_T = 2`; its field is `ℚ(ζ₂₀)`, which is unramified over its real subfield at every finite prime
+  (`d_K = 2000²`), so `e = 2`. In genus two, `e = 1` whenever `P` is ordinary, irreducible and
+  `w_K = 2`. The reason: an unramified `K/K⁺` lies in the genus field, so `K` is biquadratic, and then
+  the twist argument forces `π² = ±p`. The search with `p ≤ 43` finds `e = 2` only with
+  `w_K ∈ {4, 6, 12}`. So `τ_T = e` agrees with every known value, but our counts have not tested `e = 2`.
+  That first becomes possible in genus three.
+- *The Siegel reading of the even mass* [L for the local factor]. When `ℤ[β] = O_{K⁺}` the even mass is
+  `(e/2^g)·H_{K⁺}(β² − 4q)`. That is Cohen's function over `K⁺`, whose local factor at `𝔩` is S65's
+  Kaufhold–Cohen `G` at `N𝔩` (`cohen_kplus_local`). Over `ℚ`, `H(4q − a²)` is the Fourier coefficient
+  of Zagier's weight-3/2 Eisenstein series. So in every genus the even mass is the genus-one Siegel
+  factor read over `K⁺`, and the order sum carries the conductor.
+- *The odd side* [L, `Hub/OddMoments.lean`; S]. For any involution `σ` that preserves the support,
+  `Σ W·f = Σ W⁻·f` when `f ∘ σ = −f` (`moment_odd`), and the even part has no odd moments
+  (`twistEven_moment_odd`). With `σ = twist3 : (s₁, s₂, s₃) ↦ (−s₁, s₂, −s₃)`, `s₁^a s₂^b s₃^c` is odd
+  exactly when `a + c` is odd (`monomial_twist3`). Over `𝔽₃` (`#M₃ = 973`):
+
+  | moment | `Σ W·f` | hyperelliptic | quartic |
+  |---|---|---|---|
+  | `s₁` | 0 | 0 | 0 |
+  | `s₁³` | −752 | 0 | −752 |
+  | `s₃` | −2192 | 0 | −2192 |
+  | `s₁s₂` | −1472 | 0 | −1472 |
+  | `s₁⁵` | −18500 | 0 | −18500 |
+  | `s₁³s₂` | −16544 | 0 | −16544 |
+  | `s₁s₂²` | −13664 | 0 | −13664 |
+  | `s₂s₃` | −8616 | 0 | −8616 |
+  | `s₁²s₃` | −10916 | 0 | −10916 |
+  | `s₁²` (even) | 2676 | 728 | 1948 |
+
+  Every odd moment comes from the plane quartics, through the obstruction. The count of principally
+  polarised threefolds has no odd moments at all, so the odd moments are exactly what `M₃` has and `A₃`
+  does not. The checks `Σ N₁ = #M₃,₁ = 3892 = 4·973`, `Σ N₂ = 12406` and `Σ N₃ = 30156` hold.
+- *A spinor needs two full turns.* `−1` is an automorphism of every principally polarised `(A, λ)`, and
+  it acts on Siegel forms of weight `k` by `(−1)^k`. So odd weight dies on `A₃`, and this is
+  `twistEven_moment_odd`. A non-hyperelliptic curve does not have `−1`, so `M₃ → A₃` behaves like a
+  double cover, `Spin → SO`. On the cover, Teichmüller's form `χ₉ = √χ₁₈` (Ichikawa) lives in odd
+  weight. Lachaud–Ritzenthaler–Zykin read the obstruction sign off whether `χ₁₈` is a square in `𝔽_q`, that
+  is, whether `χ₉ = √χ₁₈` is defined over `𝔽_q`. The twist `[−1]` turns every Frobenius angle by `π`, so it is a half-turn on each
+  eigenvalue. It flips the obstruction sign, and the twist taken twice is the identity (`twist_twist`).
+  That is the double cover seen in Frobenius angles: one turn reverses the spinor, two restore it.
+- Credits:
+  - Achter–Altuğ–Garcia–Gordon (2023) for the densities; Gekeler (2003) in genus one;
+  - Zagier (1975) and Cohen (1975) for `H`;
+  - Ichikawa (1995) for `χ₉`; Lachaud–Ritzenthaler–Zykin (2010);
+  - Bergström–Faber–van der Geer (2014) for odd local systems on `M₃` and Teichmüller forms;
+  - Serre for the obstruction.
+  Our links: the order sum as the class-number form of the bad-prime `ν_ℓ` (∗), the Euler product, the
+  guess `τ_T = e` with the genus-two `e = 1` lemma, and odd moments as the odd part of the twist split.
+
 ## 3. The bookkeeping layer: local factors are Witt vectors
 
 `Hub/LocalFactors.lean` [L] places every local factor of the tree in the big Witt ring
@@ -275,8 +346,11 @@ line becomes a `2g × 2g` index, and Weil's theorem says it is positive (G5).
 - **[open, G9]** The odd part `W⁻` in genus three: a formula through `χ₁₈` or through the Shimura class
   group's action on the obstruction sign; `𝔽₅` would need about `3·10¹⁰` quartics, so a sampled or
   orbit-wise count.
-- **[C, all genera]** The even mass `(e/2^g)·L_{K⁺}(0, χ)·Σ_O(…)` for every `g` against
-  Achter–Altuğ–Garcia–Gordon's density formula: the local factors should match ours order by order.
+- **[C, G10]** `τ_T = e` for the CM torus, and the local identity (∗) for `g ≥ 2`. Test it with a
+  genus-three `P` that has `e = 2` and `w_K = 2`, if one exists, or with Li–Rüd's appendix to AAGG
+  (not yet read). In genus two, test it by counting `ν_ℓ` in `GSp₄(ℤ/ℓⁿ)` at `ℓ = 2, 3`.
+- **[open, G10]** The odd moments of `M₃` against the traces of Bergström–Faber–van der Geer on the
+  local systems `V_λ` with `|λ|` odd, and the sign of `χ₉` on each quartic over `𝔽₃` against `W⁻`.
 - **[L target, G4]** `N_T(p^K)` equals the number of `End`-stable cyclic subgroups of order `p^K`, in
   Lean, through TauCeti's `cyclicIsogenyPolynomial` (primitive matrices of determinant `p^K`).
 - **[L target, G3]** The count of curves by trace (Deuring), via TauCeti's point counts, against our
@@ -295,7 +369,8 @@ Credits:
 - Deligne (1969), Shimura–Taniyama, Gekeler (2003) and Achter–Williams (2015) for G7;
 - Cohen (1975, totally real fields), Howe (1995) and Marseglia (2021) for G8;
 - Serre, Lauter (2001), Lachaud–Ritzenthaler–Zykin (2010), Bergström and Achter–Altuğ–Garcia–Gordon (2023) for G9;
+- Achter–Altuğ–Garcia–Gordon (2023), Gekeler (2003), Zagier (1975), Ichikawa (1995) and Bergström–Faber–van der Geer (2014) for G10;
 - TauCeti for the degree form and the Hasse bound in Lean.
 
-No novelty is claimed. The links named G1–G9 are the routes by which our constructions reach these
+No novelty is claimed. The links named G1–G10 are the routes by which our constructions reach these
 results.

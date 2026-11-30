@@ -504,6 +504,12 @@ do meet: the spinor of ten dimensions has 16 real components, and in four dimens
   Zykin detect with Klein's form `χ₁₈`. This is a parallel only.
 - **Goes with** A25 (the two singleton parities), S49 (`(−1)^F` on cohomology) and
   `docs/TAU-BOSONS-FERMIONS.md`.
+- **Addendum (G10, 30 Nov 2026): two full turns** (`[Lean]` `Hub/OddMoments.lean`). Odd moments of the
+  curve count see only `W⁻`, and the polarised count has none: `−1 ∈ Aut(A, λ)` kills odd weight on
+  `A₃`. On `M₃` the odd sector survives through Teichmüller's `χ₉ = √χ₁₈`, so `M₃ → A₃` behaves like
+  `Spin → SO`. The twist turns each Frobenius angle by `π`: once reverses the obstruction sign, twice
+  restores it (`twist_twist`). Physics parallel: a spinor returns to itself only after a `4π` rotation,
+  and the graded trace `Tr (−1)^F` sees only the fermionic sector. A parallel only.
 
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
