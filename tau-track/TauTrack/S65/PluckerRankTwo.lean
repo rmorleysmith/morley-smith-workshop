@@ -1,4 +1,5 @@
 import TauTrack.S62.LagrangianHeckeSum
+import TauTrack.S65.PluckerSingularSeries
 
 /-!
 # The Plücker points with `a ≠ 0` (S65, stage F1)
@@ -18,6 +19,8 @@ the Siegel Eisenstein series the points with `a ≠ 0` carry the positive defini
 * `rankTwoData_shift`: the set is stable under `(b, c, x) ↦ (b + a n₂₂, c + a n₁₁, x + a n₁₂)`,
   which is `S ↦ S + N` for `N` symmetric integral. So the points with a given `a` are the integral
   translates of finitely many residues modulo `a`.
+* `mem_rankTwoData_iff`: **membership is the condition `plCond a` of the exponential sum `S_T(a)`**
+  (`PluckerSingularSeries.lean`), checked prime by prime.
 
 ## Status
 
@@ -163,5 +166,26 @@ theorem rankTwoData_shift {a : ℤ} (ha : a ≠ 0) {b c x : ℤ} (h : (b, c, x) 
   refine dvd_add (dvd_add (dvd_sub (dvd_sub (dvd_sub h3 (dvd_mul_of_dvd_left hb _))
     (dvd_mul_of_dvd_left hc _)) (dvd_mul_of_dvd_left (dvd_mul_of_dvd_left h2 _) _))
     (dvd_mul_of_dvd_left (dvd_mul_of_dvd_right hx _) _)) (dvd_mul_of_dvd_left h2 _)
+
+/-- **The residue data are the triples of `plCond`**, the condition summed over in `S_T(a)`. -/
+theorem mem_rankTwoData_iff {a : ℕ} (ha : a ≠ 0) (b c x : ℤ) :
+    (b, c, x) ∈ RankTwoData a ↔ plCond a b c x := by
+  have ha' : (a : ℤ) ≠ 0 := by exact_mod_cast ha
+  simp only [RankTwoData, Set.mem_setOf_eq, plCond, IsPrimMat]
+  refine and_congr_right fun ⟨d, hd⟩ ↦ ?_
+  rw [hd, Int.mul_ediv_cancel_left _ ha']
+  simp only [of_apply, cons_val', cons_val_zero, cons_val_one, empty_val', cons_val_fin_one,
+    Fin.isValue]
+  have hdℓ : ∀ ℓ : ℕ, (ℓ : ℤ) ∣ d ↔ (a : ℤ) * ℓ ∣ a * d := fun ℓ ↦ (mul_dvd_mul_iff_left ha').symm
+  constructor
+  · intro h ℓ hℓ hla ⟨hb, hc, _, hq⟩
+    exact h ℓ hℓ ⟨hb, by exact_mod_cast hla, (hdℓ ℓ).mpr hq, hc⟩
+  · intro h ℓ hℓ ⟨hb, hla, hdl, hc⟩
+    have hla' : ℓ ∣ a := by exact_mod_cast hla
+    have hx2 : (ℓ : ℤ) ∣ x ^ 2 := by
+      have : x ^ 2 = b * c - a * d := by linarith
+      rw [this]; exact dvd_sub (dvd_mul_of_dvd_left hb c) (dvd_mul_of_dvd_left hla d)
+    have hx : (ℓ : ℤ) ∣ x := (Nat.prime_iff_prime_int.mp hℓ).dvd_of_dvd_pow hx2
+    exact h ℓ hℓ hla' ⟨hb, hc, hx, (hdℓ ℓ).mp hdl⟩
 
 end TauTrack.Siegel
