@@ -92,10 +92,58 @@ for the count].
 - Polynomials with roots off `|α| = √q` give indefinite `T_C`. So the Riemann hypothesis for `C` reads:
   **the higher Frobenius pencil is a Siegel index**. This is Weil's positivity of the Rosati form
   (1948), placed in Siegel's coordinates.
-- **Question [C]:** is the degree-`2g` Siegel Eisenstein coefficient at `T_C` a count of curves, or of
-  principally polarised abelian varieties, over `𝔽_q` with characteristic polynomial `P_C`? This
-  would extend Deuring's count (G3) to higher genus. The class numbers would be those of CM orders of
-  degree `2g`. At `g = 2` the index has degree 4, the degree of the Schottky form.
+- **RH as an iff** [L, `Hub/RHPencil.lean`, `rh_iff_pencil_nonneg`]. With `σ(z) = q/z̄` the inversion in
+  the circle `|z| = √q`, the pencil form `H(f) = Σ_α f(α)·conj f(σα)` has matrix `2T_C`. For any finite
+  `σ`-stable multiset of non-zero roots, `H ≥ 0` on polynomials of degree below `#R` **if and only if**
+  every root has `|α|² = q`. The converse direction uses one Lagrange interpolant: `+1` at `α`, `−1` at
+  `σα ≠ α`, `0` elsewhere, which makes `H` negative. Genus one: `rh_genus_one_iff`, and `frobenius_rh` from
+  TauCeti's Hasse bound.
+
+**G7. Genus two is genus one over `K⁺`, and the count is Deuring's over `K⁺`** [L for the RH reading;
+S for the count, `scripts/numerics/genus_two_count.py`].
+- *The pencil.* For `P(X) = X⁴ − s₁X³ + s₂X² − ps₁X + p²` put `β = π + p/π`. Then
+  `P(α) = α²·P⁺(α + p/α)` with `P⁺(Y) = Y² − s₁Y + (s₂ − 2p)` (`weil2_eq`), and `π` is a root of
+  `X² − βX + p` over `K⁺ = ℚ(β)`. So the genus-two pencil is the genus-one index `(1, β, p)` over the
+  real quadratic field `K⁺`. RH for the curve is Hasse's bound `β² ≤ 4p` at both real places of `K⁺`
+  (`rh_genus_two_iff`, L).
+- *The count.* Take all genus-two curves over `𝔽_p`, `p = 3, 5, 7`, each counted with weight
+  `1/#Aut`; the total is `p³`. For `P` irreducible and ordinary with `ℤ[π, p/π] = O_K` (132 polynomials)
+  the count is exactly
+
+  `W(P) = e·h⁻(K)/(Q·w) − [s₁ = 0]·H(4p² − s₂²)/4 = (e/4)·L_{K⁺}(0, χ_{K/K⁺}) − [s₁ = 0]·…`
+
+  Here `h⁻ = h(K)/h(K⁺)`, `Q` is the unit index, `w = #μ_K`, and `e = 2` when `K/K⁺` is unramified at
+  every finite prime (else `1`).
+  - The first term is the mass of the Shimura class group, which counts principally polarised surfaces
+    with CM by `O_K` (Shimura–Taniyama). Deligne (1969) makes ordinary abelian varieties over `𝔽_p`
+    modules over `ℤ[π, p/π]`.
+  - The second term removes the Weil restrictions of elliptic curves over `𝔽_{p²}`. These are
+    principally polarised but are not Jacobians, and they occur only when `s₁ = 0`. Their count is
+    Deuring's `H` over `𝔽_{p²}`.
+- *Deuring generalised.* Genus one reads `h(K)/w = L(0, χ_K)/2`. Genus two reads
+  `e·L_{K⁺}(0, χ_{K/K⁺})/4`. In both, the count is the `L(0)` of the quadratic character of the CM
+  field over its real subfield, divided by `2^g` (`e = 1` in genus one), taken over the field where the
+  pencil becomes genus one.
+  - When `K` is biquadratic (`s₁ = 0`), `h⁻ = Q·h(k₁)h(k₂)/2` with `k₁ = ℚ(√(−s₂ − 2p))` and
+    `k₂ = ℚ(√(s₂² − 4p²))`: a product of two genus-one class numbers (12 cases).
+- *Answer to the G5 question: no, not at `T_C`.* The polynomials `x⁴ ± s₂x² + p²` (`π ↦ iπ`) have
+  `GL₄(ℤ)`-equivalent `2T_C` (PARI `qfisom`, 11 pairs) but different counts. For example, at `p = 5` the
+  counts are `1` and `3`, and `1/6` and `3/2`. A Siegel modular form's coefficient is a class function
+  of `T`, so **no degree-4 Siegel form, Eisenstein or cusp, has the count as its coefficient at `T_C`**.
+  - The reason is in the `L`-value. `L_{K⁺}(s, χ_{K/K⁺}) = L(s, Ind_{K⁺}^ℚ χ)` is a two-dimensional
+    Artin `L`-function, irreducible (dihedral) when `K` is not Galois. A Siegel Eisenstein coefficient
+    carries only the one-dimensional character of `ℚ(√det 2T)`.
+  - Genus one escapes because `Ind` from `ℚ` is one-dimensional. This is the `g = 1` coincidence behind
+    G3.
+  - The natural home of the count is instead **Cohen's Eisenstein series over `K⁺`** (Cohen 1975 defined
+    `H` over totally real fields), at the relative index `(1, β, p)`. That identification is [C]: the
+    normalisation is checked here only through the `L(0)` values.
+- Credits: Weil (1948); Deligne (1969); Shimura–Taniyama (1961); Deuring (1941); Cohen (1975); Herglotz
+  and Kubota for biquadratic class numbers. Gekeler (2003) wrote Deuring's count as an Euler product of
+  local matrix counts. Achter and Williams (2015) did the same for principally polarised abelian
+  surfaces with a given Weil polynomial (arXiv:1403.3037), and our formula is a class-number form of
+  that count. Our links: the pencil `(1, β, p)` over `K⁺` as the carrier, `rh_genus_two_iff` in Lean,
+  and the class test that separates the count from `T_C`.
 
 ## 3. The bookkeeping layer: local factors are Witt vectors
 
@@ -136,8 +184,11 @@ line becomes a `2g × 2g` index, and Weil's theorem says it is positive (G5).
 
 ## 5. Open threads
 
-- **[C, G5]** The degree-`2g` coefficient at `T_C` as a count over `𝔽_q`. Test at `g = 2` against
-  counts of genus-two curves by `P_C` and Katsurada's factors at good primes.
+- **[C, G7]** The genus-two count as a coefficient of Cohen's Eisenstein series over `K⁺` at
+  `(1, β, p)`: fix the normalisation, and treat non-maximal `ℤ[π, p/π]` (the analogue of Hurwitz's sum
+  over orders, 54 polynomials at `p ≤ 7`).
+- **[S target, G7]** Genus three: `K⁺` cubic, mass `e·L_{K⁺}(0, χ)/8`, minus the decomposable
+  polarisations and the hyperelliptic/plane-quartic split.
 - **[L target, G4]** `N_T(p^K)` equals the number of `End`-stable cyclic subgroups of order `p^K`, in
   Lean, through TauCeti's `cyclicIsogenyPolynomial` (primitive matrices of determinant `p^K`).
 - **[L target, G3]** The count of curves by trace (Deuring), via TauCeti's point counts, against our
@@ -153,7 +204,8 @@ Credits:
 - Kaufhold (1959), Cohen (1975) and Katsurada (1999) for the Siegel factors;
 - Witt (1937) and Cartier for the Witt model;
 - Shioda–Mitani (1974) for binary forms as transcendental lattices;
+- Deligne (1969), Shimura–Taniyama, Gekeler (2003) and Achter–Williams (2015) for G7;
 - TauCeti for the degree form and the Hasse bound in Lean.
 
-No novelty is claimed. The links named G1–G6 are the routes by which our constructions reach these
+No novelty is claimed. The links named G1–G7 are the routes by which our constructions reach these
 results.
