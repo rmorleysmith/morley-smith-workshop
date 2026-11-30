@@ -145,6 +145,44 @@ S for the count, `scripts/numerics/genus_two_count.py`].
   that count. Our links: the pencil `(1, β, p)` over `K⁺` as the carrier, `rh_genus_two_iff` in Lean,
   and the class test that separates the count from `T_C`.
 
+**G8. The count in every case is Deuring–Cohen over the real orders** [S,
+`scripts/numerics/genus_two_cohen.py`, `scripts/numerics/genus_two_orders.py`; L for the local factor and
+for every genus, `Hub/RelativePencil.lean`].
+- *Every genus is genus one over `K⁺`* [L]. A Weil polynomial of genus `g` is `X^g·P⁺(X + q/X)`
+  (`weilOf`, `weilOf_eval`). All its roots lie on `|α|² = q` **if and only if** every root of `P⁺` is
+  real with `β² ≤ 4q` (`rh_weilOf_iff`, and `rh_relative_iff` for any function). That is Hasse's bound at
+  every real place of `K⁺`, and `weilOf_two` recovers genus two.
+- *Cohen over `K⁺`* [S]. Take `ℤ[β] = O_{K⁺}` and `w_K = 2`, so that the orders above
+  `R = O_{K⁺}[π]` are `O_{K⁺} + 𝔤O_K`. Write `(β² − 4p) = 𝔡_{K/K⁺}𝔣²`. Then for every such `P` at
+  `p ≤ 7` (141 polynomials, 17 of them with `𝔣 ≠ 1`)
+
+  `W(P) = (e/4)·H_{K⁺}(β² − 4p) − [s₁ = 0]·H(4p² − s₂²)/4`,
+  `H_{K⁺}(Δ) = L_{K⁺}(0, χ_{K/K⁺})·Σ_{𝔡 ∣ 𝔣} μ(𝔡)χ(𝔡)σ₁(𝔣/𝔡)`.
+
+  This is **Cohen's `H(1, ·)` over the totally real field `K⁺`**, with factor `e/2^g`. Genus one is
+  `W = H(4p − a²)/2`, so the normalisation is the same in both genera. The local factor at `𝔩^a ∥ 𝔣`
+  is our S65 `cohen_G` at `k = 2` with `p` replaced by `N𝔩` (`cohen_kplus_local`, L). As a sum over
+  orders it is `Σ_{j ≤ a} N𝔩^j(1 − χ(𝔩)/N𝔩)` (`cohen_local_orders`, L).
+- *When `ℤ[β]` is not maximal* [S]. Then orders with non-maximal real part `O₊ = O ∩ K⁺` appear.
+  Enumerating all conjugation-stable orders `R ⊆ O ⊆ O_K` gives, for **every** `w_K = 2` polynomial at
+  `p ≤ 7` (97 up to twist, maximal or not):
+
+  `W(P) + split = mass(O_K)·Σ_O [O_{K⁺} : O₊]·u(O)/u(O₊)`.
+
+  The sum runs over the orders that are **relative quadratic**, meaning `O/O₊` is locally free over
+  `O₊` (locally `O = O₊[x]`). Here `u` is the local unit index `[Ô_K^× : Ô^×]`, and `R = ℤ[β][π]` is
+  always one of these orders. This is Hurwitz's sum over orders done twice: once over the real orders
+  of `K⁺`, once over the relative orders above each. `R` is Gorenstein in all 121 ordinary cases.
+- *Roots of unity* [S]. When `w_K > 2` (`K ⊇ ℚ(i)` or `ℚ(√−3)`), the count is in many cases a
+  sub-sum of the same weights (`K1'`), and in a few it differs (O3, 24 cases listed). This fits
+  Howe's obstruction to principal polarisations (Howe 1995), which can empty an order's class of
+  principally polarised varieties. It is not yet a formula.
+- Credits: Cohen (1975) for `H` over totally real fields; Deligne (1969); Howe (1995) for principally
+  polarised ordinary varieties and the obstruction; Marseglia (2021) for computing polarised abelian
+  varieties over finite fields by orders; Achter–Williams (2015). Our links: the pencil over `K⁺`
+  carries the count, the local factor is our genus-one `cohen_G` at `N𝔩`, and orders with non-maximal
+  real part enter with the real-order weight `[O_{K⁺} : O₊]/u(O₊)`.
+
 ## 3. The bookkeeping layer: local factors are Witt vectors
 
 `Hub/LocalFactors.lean` [L] places every local factor of the tree in the big Witt ring
@@ -184,11 +222,14 @@ line becomes a `2g × 2g` index, and Weil's theorem says it is positive (G5).
 
 ## 5. Open threads
 
-- **[C, G7]** The genus-two count as a coefficient of Cohen's Eisenstein series over `K⁺` at
-  `(1, β, p)`: fix the normalisation, and treat non-maximal `ℤ[π, p/π]` (the analogue of Hurwitz's sum
-  over orders, 54 polynomials at `p ≤ 7`).
-- **[S target, G7]** Genus three: `K⁺` cubic, mass `e·L_{K⁺}(0, χ)/8`, minus the decomposable
-  polarisations and the hyperelliptic/plane-quartic split.
+- **[S → L, G8]** The genus-two count as Cohen's `H` over `K⁺`: exact for `w_K = 2`. Open: the `w_K > 2`
+  correction via Howe's obstruction, and a proof of the order sum (Deligne's modules plus Shimura's
+  class groups of relative quadratic orders).
+- **[next, all genera]** Genus three: `K⁺` cubic, predicted mass `e·Σ_O(…)·L_{K⁺}(0, χ)/8`. Two
+  differences from genus two: a principally polarised threefold over `𝔽_q` that is a Jacobian over
+  `𝔽̄_q` is a Jacobian over `𝔽_q` either of itself or of its quadratic twist (Serre's obstruction),
+  and the non-Jacobians are again products and Weil restrictions. Test: count plane quartics and
+  hyperelliptic genus-3 curves over `𝔽₃` by `P_C`.
 - **[L target, G4]** `N_T(p^K)` equals the number of `End`-stable cyclic subgroups of order `p^K`, in
   Lean, through TauCeti's `cyclicIsogenyPolynomial` (primitive matrices of determinant `p^K`).
 - **[L target, G3]** The count of curves by trace (Deuring), via TauCeti's point counts, against our
@@ -205,7 +246,8 @@ Credits:
 - Witt (1937) and Cartier for the Witt model;
 - Shioda–Mitani (1974) for binary forms as transcendental lattices;
 - Deligne (1969), Shimura–Taniyama, Gekeler (2003) and Achter–Williams (2015) for G7;
+- Cohen (1975, totally real fields), Howe (1995) and Marseglia (2021) for G8;
 - TauCeti for the degree form and the Hasse bound in Lean.
 
-No novelty is claimed. The links named G1–G7 are the routes by which our constructions reach these
+No novelty is claimed. The links named G1–G8 are the routes by which our constructions reach these
 results.
