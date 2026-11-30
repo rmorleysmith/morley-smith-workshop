@@ -96,4 +96,21 @@ theorem ramanujanTau_prime_classNumber_sum {p : ℕ} (hp : p.Prime) :
   rw [hd] at h
   linear_combination 2 * h
 
+/-- **Ramanujan's 691 in the class-number sum.** At a prime, `Σ_t H(4p − t²)·P₁₂(t, p)` is
+`−2σ₁₁(p) − 2` plus a multiple of `691`: the cusp part `τ(p)` meets the Eisenstein part `σ₁₁(p)`
+modulo `691`, the numerator of `ζ(−11) = 691/32760` (`ramanujanTau_congr`). -/
+theorem classNumber_sum_mod_691 {p : ℕ} (hp : p.Prime) :
+    haveI : NeZero p := ⟨hp.ne_zero⟩
+    ∃ m : ℤ, (∑ t ∈ (Finset.Icc (-4 * (p : ℤ)) (4 * p)).filter (fun t ↦ t ^ 2 ≤ 4 * (p : ℤ)),
+        (TauCeti.hurwitzClassNumber (4 * (p : ℤ) - t ^ 2).toNat : ℂ) *
+          (dickson 2 (p : ℂ) 10).eval (t : ℂ)) =
+      -2 * ((ArithmeticFunction.sigma 11 p : ℕ) : ℂ) - 2 + 691 * m := by
+  obtain ⟨m, hm⟩ := (ramanujanTau_congr p).dvd
+  refine ⟨2 * m, ?_⟩
+  rw [ramanujanTau_prime_classNumber_sum hp]
+  have hc : ((ArithmeticFunction.sigma 11 p : ℕ) : ℂ) - (ramanujanTau p : ℂ) = 691 * (m : ℂ) := by
+    exact_mod_cast hm
+  push_cast
+  linear_combination 2 * hc
+
 end TauTrack.Hub
