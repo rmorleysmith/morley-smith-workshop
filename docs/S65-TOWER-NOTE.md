@@ -151,6 +151,74 @@ graded by rank. Script `siegel_degree_n_collapse.py` checks `W_{p²} = W_p` by b
 `n = 1, 2, 3` and sees it fail at bad primes. It also checks the rank sums against Katsurada's good
 factor for `n ≤ 4`. In genus two this matches §2: the rank-two sum is `−χp = S_T(p²)`.
 
+**The rank sums by hyperbolic planes (proved in Lean, `S65/GenusHyperbolic.lean` and
+`S65/GenusNormalForm.lean`, 30 Nov 2026).** Collect the rank sums into one polynomial,
+
+  `P_A(X) = Σ_{S ∈ Sym_n(𝔽_p)} e(⟨A, S⟩/p) X^{rank S}`,
+
+so that at a good prime `P_A(X) = 1 + Σ_j c_j X^j` is the local Siegel series
+(`siegel_poly_eq_rankPoly`). One step climbs every degree:
+
+* **The hyperbolic step** (`rankPoly_hyp`). For `H = x₁x₂` and any `A'`, at every prime (`p = 2` and
+  degenerate `A'` included),
+
+    `P_{H ⊥ A'}(X) = (1 − X)(1 + pX) · P_{A'}(pX)`.
+
+  Write `S = [[M, N], [Nᵀ, S']]` with `M` the `2 × 2` block. Fix `S'` and sum over the border `N`
+  and over `M`.
+  * If a row of `N` is not orthogonal to `ker S'`, a congruence by `[[1, P], [0, 1]]` with `S'Pᵀ = 0`
+    shifts `M₀₁` and keeps the rank, so the sum over `M` cancels (`border_eq_zero`).
+  * Otherwise `N = RS'`. A congruence clears the border, and the rank splits as
+    `rank(M − RS'Rᵀ) + rank S'` (`rank_bord_clear`). The sum over `M` is then
+    `(1 − X)(1 + pX) · X^{rank S'}` times a character of `N` (`border_of_range`, with the plane's own
+    sum `hypBase_eq`).
+  * That character sums to `|im S'| = p^{rank S'}` over the border (`border_sum`).
+
+  So each `S'` is weighted by `(pX)^{rank S'}`. This is the same scaling by `p` per rung as in §2.
+* **Climbing** (`rankPoly_stack`). Iterating the step over `w` planes gives
+
+    `P_{H^w ⊥ A₀}(X) = Π_{i<w} (1 − p^i X)(1 + p^{i+1} X) · P_{A₀}(p^w X)`.
+
+  The kernel contributes `1`, `1 − Y` or `(1 − Y)(1 − pY)` (no kernel, a line, an anisotropic plane:
+  `rankPoly_empty`, `rankPoly_dim_one`, `rankPoly_aniso`, the last two from `siegelCoeff_one_rule`).
+* **Every good form is such a stack** (`rankPoly_normal`).
+  * `P_A` depends only on the quadratic form `Q_A`, at `p = 2` too (`rankPoly_congr_quadF`). This is
+    because symmetric matrices are spanned by the `vvᵀ`.
+  * `P_A` is unchanged by a change of basis (`rankPoly_congr_mat`).
+  * In three or more variables `Q_A` has a nonzero zero (`exists_isotropic`, from Mathlib's
+    Chevalley–Warning `char_dvd_card_solutions`).
+  * A nonzero zero `v` of a nondegenerate form has a partner `u'` with `Q(u') = 0` and
+    `B(v, u') = 1`. The pair splits off a plane, and the orthogonal complement is again
+    nondegenerate (`split_hyperbolic`).
+
+  Induction on `n` then gives `w`, and `a ≤ 2` with `2w + a = n`, for every nondegenerate form at
+  every prime.
+
+At every good prime, for every `A`, this gives Katsurada's good factor:
+
+* `n = 2k + 1`: `1 + Σ c_j X^j = (1 − X) Π_{i=1}^{k} (1 − p^{2i} X²)` (`siegel_poly_odd`);
+* `n = 2k + 2`: `1 + Σ c_j X^j = (1 − X)(1 + ε p^{k+1} X) Π_{i=1}^{k} (1 − p^{2i} X²)` with `ε = ±1`
+  (`siegel_poly_even`). `ε = +1` when the form splits completely. Classically `ε` is the `χ` of the table; that link is not yet in Lean.
+
+This is the classical route to local densities: Witt's decomposition into hyperbolic planes and an
+anisotropic kernel (Siegel; see Kitaoka, *Arithmetic of Quadratic Forms*, on local densities). Katsurada (1999)
+gives the explicit polynomial in every degree. What is ours is the argument for the step, a border
+sum on `Sym_n(𝔽_p)` with no Gauss sums, and its formalisation. The step is uniform in `p`, and the
+factor `(1 + pX)` is the same rung as the `p`-scaling of §2.
+
+Script `siegel_rank_sum_closed_form.py` checks four things:
+
+* R1: the border sum at `p = 2, 3, 5`;
+* R2: the step for random `A'`, degenerate ones included;
+* R3: the isotropic expansion `P_A = Σ_{U totally singular} p^{d(d+1)/2} X^d Π_{i<n−d} (1 − p^i X)`;
+* R4: the closed form against Katsurada for `n ≤ 4`.
+
+Not yet in Lean:
+
+* `ε` as the quadratic character of `(−1)^{n/2} det 2T`. It is fixed by `c_1` through
+  `siegelCoeff_one_rule` and `genus_prime_rule_diag`, but the link is not written.
+* The isotropic expansion R3.
+
 The pattern of rungs is:
 
 * **odd `n`.** No character. The tower adds the factor `ζ(2s − n + 1)^{−1}`.
@@ -196,12 +264,16 @@ which Galois moves the graph of complex multiplication (`Γ_i ↔ Γ_{−i}`), w
 
 ## 7. Next
 
-* **(a) Genus-`n` Veronese and prime powers in Lean.** Done 30 Nov 2026 (`S65/GenusVeronese.lean`,
-  `S65/GenusClimb.lean`): `ν(S/p) = p^{rank S}`, the collapse of every power to the prime at good
-  `p`, `c_j` = rank-`j` sums, degree `≤ n`, the factor `1 − X`. Still open: the closed form of the
-  rank-`j` sums for `j ≥ 2` (Katsurada's `∏(1 − p^{2i}X²)/(1 − χp^{n/2}X)`, checked for `n ≤ 4`).
-  The route is to stratify `Sym_n(𝔽_p)` by rank and run the Gauss sums of `genus_prime_rule_diag`
-  on each stratum.
+* **(a) Genus-`n` Veronese, prime powers and the closed form in Lean.** Done 30 Nov 2026
+  (`S65/GenusVeronese.lean`, `S65/GenusClimb.lean`, `S65/GenusHyperbolic.lean`,
+  `S65/GenusNormalForm.lean`). Proved:
+  * `ν(S/p) = p^{rank S}`;
+  * every power collapses to the prime at good `p`;
+  * `c_j` is the rank-`j` sum;
+  * the hyperbolic step and the normal form;
+  * hence Katsurada's good factor for every `A` at every good prime, in every degree (§4).
+
+  Still open: `ε` as `χ((−1)^{n/2} det 2T)` in Lean.
 * **(b) Bad primes.** The Hensel part at `p ∣ Δ` gives Kaufhold's `F_p`, and with it Cohen's full
   `H(k − 1, N)`.
 * **(c) F5–F6 and W1.** The analytic assembly and Siegel–Weil at weight 4.
