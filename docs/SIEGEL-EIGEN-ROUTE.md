@@ -140,12 +140,32 @@ The results:
   **`maassLiftOfCusp`**, `coeff₂_maassLiftOfCusp`, **`hecke_maassLiftOfCusp`** need only `φ`, its
   expansion, `k` even and the cusp condition.
 
-What `χ₁₀ = V(φ_{10,1})` and `χ₁₂ = V(φ_{12,1})` still need:
-- **B1a.** `φ_{10,1} = η¹⁸ϑ₁(τ, z)²` (Eichler–Zagier Theorem 3.6) and `φ_{12,1}` as `JacobiForm`s,
-  with `c(n, r) = c₀(4n − r²)` and `c₀(N) = 0` for `N ≤ 0`.
-  - Index one: `c(n, r)` depends only on `4n − r²`, by the elliptic law and the uniqueness of
-    Jacobi–Fourier coefficients.
-  - Growth: no longer needed (`maassLiftOfCusp`).
+`φ_{10,1}` and `χ₁₀` (B1a for weight 10, done 30 Nov 2026):
+- `Siegel/JacobiSL2.lean`: the index factor `c z²/(cτ + d)` is a cocycle (`index_cocycle`), so the
+  `g` at which the Jacobi modular law holds form a subgroup; with Mathlib's
+  `SpecialLinearGroup.SL2Z_generators`, the laws at `S` and `T` give it on all of `SL(2, ℤ)`
+  (`jLaw_of_S_T`, `modular_of_S_T`).
+- `Siegel/JacobiIndexOne.lean`: for any Jacobi form of index one, the elliptic law and uniqueness
+  give `c(n + rl + l², r + 2l) = c(n, r)` (`coef_shift`), so `c(n, r) = c₀(4n − r²)`
+  (`jc_indexOneC`).
+- `Siegel/PhiTenOne.lean`: `ϑ(τ, z) = Σ_n e^{πi(n+½)²τ + 2πi(n+½)(z+½)}` (`thetaOne`, `i·ϑ₁`) via
+  Mathlib's `jacobiTheta₂`; `ϑ(τ + 1) = e^{πi/4}ϑ`; `ϑ(−1/τ, z/τ) = −i(−iτ)^{1/2}e^{πiz²/τ}ϑ` from
+  `jacobiTheta₂_functional_equation`; the elliptic law of `ϑ²`; `η(τ + 1)¹⁸ = −iη¹⁸` and
+  `η(−1/τ)¹⁸ = −iτ⁹η¹⁸` from Mathlib's `eta`. For `φ_{10,1} = −η¹⁸ϑ² = η¹⁸ϑ₁²` the phases cancel
+  (`phiTen_S`, `phiTen_T`, `phiTen_modular`).
+- `Siegel/PhiTenForm.lean`: holomorphy; the expansion, with `η¹⁸ = e^{3πiτ/2}P(q)` and
+  `P(q) = ∏(1 − qⁿ)¹⁸ = Σ p_j q^j` by Taylor's theorem on the unit disc. The term `(j, a, b)` sits at
+  `n = j + 1 + a(a+1)/2 + b(b+1)/2`, `r = a + b + 1`, and **`4n − r² = 4j + 3 + (a − b)²`**
+  (`disc_phiIdx`), so the form is cuspidal. **`phiTenForm : JacobiForm 10 1`**, `phiC0_nonpos`,
+  `phiC0_three` (`c₀(3) = 1`); **`chiTen : SiegelModularForm (Fin 2) 10`** with
+  `A(1, 1, 1) = 1` (`coeff₂_chiTen_one`) and `hecke_chiTen` (Saito–Kurokawa eigenvalue
+  `a + p⁹ + p⁸`, given Kohnen-eigen `c₀`).
+
+Still open:
+- **B1a for weight 12.** `φ_{12,1} = Δ·φ_{0,1}/12` (Eichler–Zagier §9), with
+  `φ_{0,1} = 4Σ_{i=2,3,4} ϑ_i(τ, z)²/ϑ_i(τ, 0)²`; or `(E₄²E_{4,1} − E₆E_{6,1})/144` from Jacobi
+  Eisenstein series. Route not yet chosen; the `S`/`T` machinery of `JacobiSL2.lean` applies to
+  either.
 - **B1b.** That `c₀` is Kohnen-eigen. One route is `dim J^{cusp}_{k,1} = 1` for `k = 10, 12` plus a Jacobi
   Hecke operator preserving it (Eichler–Zagier §4). The other is Kohnen's isomorphism with
   `S_{k−1/2}^+` and Hecke theory there.
@@ -156,8 +176,9 @@ What `χ₁₀ = V(φ_{10,1})` and `χ₁₂ = V(φ_{12,1})` still need:
 2. D′ — done 30 Nov 2026 (`hecke_eq_smul_of_maass`): the Saito–Kurokawa eigenvalue
    `λ(p) = a + p^{k−1} + p^{k−2}` from the coefficients, for any Maass form, at every prime.
 3. B1 — the lift as a `SiegelModularForm` done 30 Nov 2026 (`maassLift`, `hecke_maassLift`), and
-   without the growth hypothesis by Hecke's bound (`maassLiftOfCusp`, `JacobiBound.lean`); next
-   B1a (`φ_{10,1}`, `φ_{12,1}`) and B1b (Kohnen-eigen), then `χ₁₀`, `χ₁₂` as lifts.
+   without the growth hypothesis by Hecke's bound (`maassLiftOfCusp`, `JacobiBound.lean`);
+   `φ_{10,1}` and `χ₁₀ = chiTen` done 30 Nov 2026 (`PhiTenForm.lean`); next B1b (Kohnen-eigen for
+   `φ_{10,1}`) and `φ_{12,1}`.
 4. D: Eisenstein coefficients (S65 F5–F7), or the coefficients of `χ₁₀` through the lift.
 5. C: `dim S₂₀ = 3`, then the non-lift and its `λ(2) = −840960` as a theorem.
 
