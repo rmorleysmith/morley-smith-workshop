@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """S65 F7: the local Siegel series of genus two at bad primes, by two lattice moves.
 
-Run with ~/Math/.venv/bin/python.  Every check asserts.  About a minute.
+Run with ~/Math/.venv/bin/python.  Every check asserts.  About 6 s.
 
 S_T(p^j) = sum_{(b, c, x) mod p^j, plCond} e((mb + nc + rx)/p^j), T = (n, r, m) (as in
 S65/PluckerSingularSeries.lean), L_p(T, X) = sum_j S_T(p^j) X^j.  With g = diag(1, p),
@@ -18,6 +18,9 @@ K3  the moves generate Kaufhold's polynomial: for odd p every T reduces (mod p^J
 K4  at X = p^{-k} the sublattice move is Cohen's recursion: with
     c_b = sigma_{2k-3}(p^b) - chi p^{k-2} sigma_{2k-3}(p^{b-1}) (the p-part of the divisor sum in
     H(k - 1, N)), G_b(p^{-k}) = p^{(3 - 2k) b} c_b and G_{b+1} = (1 - chi p X) + p^3 X^2 G_b.
+K5  the root count (p not | n, every p): L_p(T, X) = (1 - X)(1 - pX) sum_K N_T(p^K) (pX)^K with
+    N_T(p^K) = #{t mod p^K : n t^2 + r t + m = 0}; for odd p, N_T(p^K) = #{z mod p^K : z^2 = Delta}
+    (p = 2, 3, 5; Delta = 0 included)  (S65/PluckerRootCount.lean)
 """
 from functools import lru_cache
 
@@ -140,3 +143,30 @@ for p in (2, 3, 5, 7):
                 cb = sig(b) - chi * sp.Integer(p) ** (k - 2) * sig(b - 1)
                 assert sp.simplify(G[b].subs(X, sp.Rational(1, p ** k)) - sp.Integer(p) ** ((3 - 2 * k) * b) * cb) == 0
 print("K4 the sublattice move at X = p^{-k} is the conductor recursion of Cohen's H(k - 1, N)  [ok]")
+
+
+# K5: the root count
+def NQ(T, q):
+    n, r, m = T
+    return sum(1 for t in range(q) if (n * t * t + r * t + m) % q == 0)
+
+
+def rho(D, q):
+    return sum(1 for z in range(q) if (z * z - D) % q == 0)
+
+
+count = 0
+for p, J in ((2, 7), (3, 4), (5, 3)):
+    for T in [(1, 0, 1), (1, 1, 1), (1, 0, p), (1, 1, p), (3, 1, 5), (1, 0, -1), (5, 3, 7), (1, 2, 2), (3, 2, 4),
+              (1, 0, 8), (1, 4, 12), (3, 0, 0), (2, p, p * p), (1, 0, p ** 3)]:
+        if T[0] % p == 0:
+            continue
+        n, r, m = T
+        L = Lpoly(T, p, J)
+        R = trunc((1 - X) * (1 - p * X) * sum(NQ(T, p ** K) * (p * X) ** K for K in range(J + 1)), J)
+        assert sp.expand(L - R) == 0, (p, T)
+        if p != 2:
+            assert all(NQ(T, p ** K) == rho(r * r - 4 * n * m, p ** K) for K in range(J + 1))
+        count += 1
+print(f"K5 L_p(T, X) = (1 - X)(1 - pX) sum_K N_T(p^K)(pX)^K, N_T = roots of nt^2 + rt + m "
+      f"({count} pairs, p = 2, 3, 5)  [ok]")
