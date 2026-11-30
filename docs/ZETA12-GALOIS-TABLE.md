@@ -86,4 +86,37 @@ Started 30 Nov 2026, after B1a/B1b (φ₁₂,₁, χ₁₂ eigen at every prime)
     - `hasPoleOfOrder_LH2Rho`: a pole of order 3 at s = 2, equal to the invariant rank over ℚ.
     - `tate_shape_eisenstein`: order 4 over ℚ(√−3), equal to the rank of NS.
   - Open from task 1: ideal sums over ℤ[ρ] (the analogue of `IdealSum`).
-- Tasks 2–4 next, in order.
+- **Task 2, E_i × E_ρ: done** (`MixedProduct.lean`).
+  - `mem_NSiRho`, `finrank_NSiRho = 2`, `NSiRho_eq_span`: NS is ⟨E×0, 0×E⟩, because 1, i, ρ, iρ are
+    independent over ℚ (`int_lin_indep_i_rho`, from the irrationality of √3).
+  - `mixedTensorCharPoly_eq_prod`: Frobenius on H¹(E_i) ⊗ H¹(E_ρ) has det(1 − X·F) = ∏(1 − αᵢβⱼX).
+    When a = b this is S41's `tensorCharPoly` (`mixedTensorCharPoly_self`).
+  - `eval_inv_mixedTensorCharPoly`: det(1 − p⁻¹F) = (a − b)²/p. So p is an eigenvalue exactly when
+    the reductions are isogenous over 𝔽_p.
+  - `trace_mul_eq_zero`: a_p(E_i)·a_p(E_ρ) = 0 unless p ≡ 1 (mod 12).
+  - `sq_trace_eq_iff`: a_p(E_i)² = a_p(E_ρ)² iff p ≡ 11 (mod 12).
+  - `mixedTensorCharPoly_eleven`: at those primes the factor is (1 − pX)²(1 + pX)².
+  - `no_tate_class_off_chi12`: no eigenvalue ±p elsewhere.
+  - So the χ₁₂ row is exactly where the two reductions become isogenous. The ±p classes cancel in
+    the trace, and no divisor class lifts.
+  - Not done: the degree-4 L-function L(ψ_i ⊗ ψ_ρ, s) itself. Its nonvanishing at s = 2 is
+    Rankin–Selberg / Hecke and is not in Lean.
+- **Task 3, the table: done** (`Table.lean`, `zeta12_table`). Over ℚ, ℚ(i), ℚ(√−3), ℚ(√3), ℚ(ζ₁₂):
+  - E_i²: 3, 4, 3, 3, 4;
+  - E_ρ²: 3, 3, 4, 3, 4;
+  - E_i × E_ρ: 2 throughout;
+  - (E_i × E_ρ)²: 6, 7, 7, 6, 8 (as NS(E_i²) ⊕ NS(E_ρ²); the decomposition itself is a reading).
+- **Task 4, all genera: done** (`AllGenera.lean`; numerics `scripts/numerics/zeta12_all_genera.py`,
+  which checks the model by exact linear algebra on Λ^{2k}).
+  - Model: on the Hodge classes e_R f_S e′_U f′_V of E_i^a × E_ρ^b, Frobenius at an inert prime
+    swaps R ↔ S (or U ↔ V) with sign +1, since F e = f and F f = −pe give (−p)^r(−1)^{r²} = p^r.
+  - `trace_rows`: the trace is c₁ + χ₋₄c₄ + χ₋₃c₃ + χ₁₂c₁₂, with
+    c = Σ_{r+u=k} T_±(C(a,r))·T_±(C(b,u)), T₊(n) = C(n+1,2) and T₋(n) = C(n,2).
+  - `burnside_*`: the invariant counts are c₁ over ℚ, c₁ + c₄ over ℚ(i), c₁ + c₃ over ℚ(√−3),
+    c₁ + c₁₂ over ℚ(√3) and the sum of all four over ℚ(ζ₁₂).
+  - **Answer to the Hodge lead.** `rowTwelve_one`: no divisor on any E_i^a × E_ρ^b sits on the χ₁₂
+    row. `rowTwelve_two_two_two`: in codimension 2 on (E_i × E_ρ)² there is exactly one such class,
+    D_i·D_ρ, the product of the two anti-invariant divisors. It is defined over ℚ(√3) and over none
+    of ℚ, ℚ(i), ℚ(√−3). It needs both CM fields at once.
+  - `rows_two_two_two`: 18 = 11 + 3 + 3 + 1.
+- Open: ideal sums over ℤ[ρ]; the BSD leads (twists by χ₋₄, χ₋₃, χ₁₂).
