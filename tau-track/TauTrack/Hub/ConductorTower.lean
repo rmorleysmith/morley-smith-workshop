@@ -1,5 +1,6 @@
 import TauTrack.Hub.RelativePencil
 import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.OrderOfConductor
+import TauCeti.NumberTheory.NumberField.Quadratic.Units
 
 /-!
 # Hub: the conductor tower in genus one, by orders and by Bell series
@@ -119,5 +120,44 @@ theorem cohen_bell (N χ : ℂ) :
         coeff_mk, coeff_mk, coeff_mk]
   rw [hshift, mul_comm (mk _) (1 - C χ * X), mul_assoc, ← mul_assoc (mk _),
     sigP_series_mul_one_sub, geom_series_mul, mul_one]
+
+/-! ### When `w_K = 2`, the weight is the class number of the order -/
+
+/-- **The unit index is `1` when `w_K = 2`.** In an imaginary quadratic field whose only roots of
+unity are `±1`, every unit is `±1`, so it already lies in every order. -/
+theorem unitIndex_eq_one (hK : Module.finrank ℚ K = 2) [NumberField.IsTotallyComplex K]
+    (hw : NumberField.Units.torsionOrder K = 2) (f : ℕ) [NeZero f] :
+    (Units.map ((intAddMulOrder K f).toRingOfIntegers.val :
+      (intAddMulOrder K f).toRingOfIntegers →* NumberField.RingOfIntegers K)).range.index = 1 := by
+  rw [Subgroup.index_eq_one, eq_top_iff]
+  intro u _
+  have hu : u ∈ NumberField.Units.torsion K := by
+    rw [TauCeti.NumberField.Units.torsion_eq_top_of_isTotallyComplex hK]; trivial
+  rcases TauCeti.NumberField.Units.torsion_eq_one_or_neg_one_of_torsionOrder_eq_two hw ⟨u, hu⟩
+    with h | h
+  · simp only at h; rw [h]; exact Subgroup.one_mem _
+  · simp only at h
+    rw [h]
+    refine ⟨-1, Units.ext ?_⟩
+    simp
+
+/-- With `w_K = 2`, the weight of the order of conductor `f` is its class number. -/
+theorem picWeight_eq_card_pic (hK : Module.finrank ℚ K = 2) [NumberField.IsTotallyComplex K]
+    (hw : NumberField.Units.torsionOrder K = 2) (f : ℕ) [NeZero f] :
+    picWeight K f = Nat.card (Pic (intAddMulOrder K f)) := by
+  rw [picWeight, unitIndex_eq_one hK hw, Nat.cast_one, mul_one]
+
+/-- **The class numbers up the tower** (`w_K = 2`):
+`Σ_{j ≤ a} h(ℤ + ℓ^j O_K) = h_K·(σ₁(ℓ^a) − χ(ℓ)σ₁(ℓ^{a−1}))`. -/
+theorem sum_card_pic_eq_cohen (hK : Module.finrank ℚ K = 2) [NumberField.IsTotallyComplex K]
+    (hw : NumberField.Units.torsionOrder K = 2) {ℓ : ℕ} (hℓ : ℓ.Prime) [NeZero ℓ] (a : ℕ) :
+    (∑ j ∈ Finset.range (a + 1), (Nat.card (Pic (intAddMulOrder K (ℓ ^ j))) : ℂ)) =
+      Nat.card (ClassGroup (NumberField.RingOfIntegers K)) *
+        (Siegel.sigP ℓ (a + 1) -
+          (fundamentalDiscriminantChar (NumberField.discr K) (isFundamentalDiscr_discr hK) ℓ : ℂ) *
+            Siegel.sigP ℓ a) := by
+  rw [← sum_picWeight_eq_cohen hK hℓ a]
+  push_cast
+  exact Finset.sum_congr rfl fun j _ ↦ by rw [picWeight_eq_card_pic hK hw]; push_cast; rfl
 
 end TauTrack.Hub
