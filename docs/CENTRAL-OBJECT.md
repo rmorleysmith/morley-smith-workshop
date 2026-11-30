@@ -526,8 +526,10 @@ line becomes a `2g × 2g` index, and Weil's theorem says it is positive (G5).
   bound for Jacobi cusp forms (`maassLiftOfCusp`, `Siegel/JacobiBound.lean`); `φ_{10,1} = η¹⁸ϑ₁²` and
   `χ₁₀` are built (`Siegel/PhiTenForm.lean`), and `χ₁₀` is a Hecke eigenform at every prime,
   `T(p)χ₁₀ = (c₀(3p²) + (−3/p)p⁸ + p⁸ + p⁹)χ₁₀`, by `J^cusp_{10,1} = ℂφ_{10,1}`
-  (`Siegel/JacobiDimOne.lean`, `Siegel/KohnenTen.lean`; `λ(2) = 240` as above). Next: `φ_{12,1}`
-  (`docs/SIEGEL-EIGEN-ROUTE.md`, B1a). The vector-valued `χ_{6,8}`, and
+  (`Siegel/JacobiDimOne.lean`, `Siegel/KohnenTen.lean`; `λ(2) = 240` as above). The same for
+  weight 12: `φ_{12,1}` from the three even thetas, `J^cusp_{12,1} = ℂφ_{12,1}` and
+  `T(p)χ₁₂ = (c₀(3p²) + (−3/p)p¹⁰ + p¹⁰ + p¹¹)χ₁₂` (`Siegel/PhiTwelveForm.lean`,
+  `Siegel/KohnenTwelve.lean`; `λ(2) = 2784`). The vector-valued `χ_{6,8}`, and
   Harder's `S_{4,10}`, need Taïbi's or Cléry–van der Geer's tables, or covariants.
 - **[S → C, G10]** The Bell series over `K⁺` when `ℤ[β]` is not maximal. There the local order sum
   depends on the lattice of orders at `𝔩`, not only on `N𝔩` and the exponent, so the local factor may

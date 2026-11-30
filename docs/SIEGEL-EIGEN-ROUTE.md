@@ -161,11 +161,17 @@ The results:
   `A(1, 1, 1) = 1` (`coeff₂_chiTen_one`) and `hecke_chiTen` (Saito–Kurokawa eigenvalue
   `a + p⁹ + p⁸`, given Kohnen-eigen `c₀`).
 
-Still open:
-- **B1a for weight 12.** `φ_{12,1} = Δ·φ_{0,1}/12` (Eichler–Zagier §9), with
-  `φ_{0,1} = 4Σ_{i=2,3,4} ϑ_i(τ, z)²/ϑ_i(τ, 0)²`; or `(E₄²E_{4,1} − E₆E_{6,1})/144` from Jacobi
-  Eisenstein series. Route not yet chosen; the `S`/`T` machinery of `JacobiSL2.lean` applies to
-  either.
+B1a for weight 12, done 30 Nov 2026 (`PhiTwelveOne.lean`, `PhiTwelveForm.lean`). Route: theta
+products, `12φ_{12,1} = Δφ_{0,1} = η¹⁸(ϑ₃(0)²ϑ₄(0)²ϑ₂(z)² + ϑ₂(0)²ϑ₄(0)²ϑ₃(z)² + ϑ₂(0)²ϑ₃(0)²ϑ₄(z)²)`.
+- The three even thetas on Mathlib's `jacobiTheta₂`; `T` and `S` permute them as `(3 4)` and
+  `(2 4)` (the six permutations are `SL(2, ℤ)/Γ(2) ≅ S₃`), and the bracket is the sum over the three
+  ways to choose which theta carries `z`, so it is moved into itself. `phiTwelve_modular`,
+  `phiTwelve_elliptic`.
+- The expansion is first taken in `q^{1/8}`, `ζ^{1/2}` (`eTerm`); the laws `τ ↦ τ + 1`, `z ↦ z + 1`
+  and uniqueness of coefficients force the exponents to be integers (`eCoef_integral`), so the
+  cancellation of the half-integral powers between the three terms is never written out.
+- Every term has `4n − r² ≥ 3` (`disc_A`, `disc_B`); **`phiTwelveForm : JacobiForm 12 1`**,
+  cuspidal, `c₀(3) = 1`, and the lift **`chiTwelveLift`** with `A(1, 1, 1) = 1`.
 
 B1b for weight 10, done 30 Nov 2026. `χ₁₀` is a Hecke eigenform at every prime, with no hypothesis:
 - `LevelOneSeries.lean`: a level-one `q`-series `Σ_{n ≥ 1} b(n)qⁿ` with an `S`-law is a Mathlib
@@ -187,6 +193,14 @@ B1b for weight 10, done 30 Nov 2026. `χ₁₀` is a Hecke eigenform at every pr
   (−3/p)p⁸` is the coefficient of `ΔE₆ ∈ S₁₈` at `p = 2, 3, 5, 7` (`−528, −4284, −1025850,
   3225992`), so `λ₂ = 240`.
 
+B1b for weight 12, done 30 Nov 2026 (`JacobiDimTwelve.lean`, `KohnenTwelve.lean`):
+- **`J^cusp_{12,1} = ℂ φ_{12,1}`** (`jacobi_twelve_one_eq`): now `χ₀ ∈ S₁₂ = ℂΔ` with
+  `q`-coefficient `d(4) + 2d(3)`, and `χ₂ ∈ S₁₄ = 0` (Mathlib's `S_k ≅ M_{k−12}` and `M₂ = 0`). For
+  `φ_{12,1}`, `c₀(4) = 10` by counting the terms at `qζ⁰` (2 + 4 + 4), so `d(4) + 2d(3) = 12 ≠ 0`.
+- **`hecke_chiTwelveLift_eigen`**: `T(p)χ₁₂ = (c₀(3p²) + (−3/p)p¹⁰ + p¹⁰ + p¹¹)χ₁₂` at every
+  prime. Numerically `a_p = c₀(3p²) + (−3/p)p¹⁰` is the coefficient of `ΔE₁₀ ∈ S₂₂` at
+  `p = 2, 3, 5, 7` (`−288, −128844, 21640950, −768078808`), so `λ₂ = 2784`.
+
 ## Order
 
 1. A — done.
@@ -195,7 +209,8 @@ B1b for weight 10, done 30 Nov 2026. `χ₁₀` is a Hecke eigenform at every pr
 3. B1 — the lift as a `SiegelModularForm` done 30 Nov 2026 (`maassLift`, `hecke_maassLift`), and
    without the growth hypothesis by Hecke's bound (`maassLiftOfCusp`, `JacobiBound.lean`);
    `φ_{10,1}` and `χ₁₀ = chiTen` done 30 Nov 2026 (`PhiTenForm.lean`); B1b for `χ₁₀` done 30 Nov
-   2026 (`KohnenTen.lean`, `hecke_chiTen_eigen`); next `φ_{12,1}` and `χ₁₂`.
+   2026 (`KohnenTen.lean`, `hecke_chiTen_eigen`); `φ_{12,1}`, `χ₁₂` and B1b for `χ₁₂` done 30 Nov
+   2026 (`PhiTwelveForm.lean`, `KohnenTwelve.lean`, `hecke_chiTwelveLift_eigen`).
 4. D: Eisenstein coefficients (S65 F5–F7), or the coefficients of `χ₁₀` through the lift.
 5. C: `dim S₂₀ = 3`, then the non-lift and its `λ(2) = −840960` as a theorem.
 
