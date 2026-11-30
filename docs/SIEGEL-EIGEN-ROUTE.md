@@ -43,7 +43,7 @@ become theorems, what we already have, and the order of work.
   Both are large. This is needed for the non-lift only.
 - **D. Exact coefficients.** The positive definite coefficients of `E⁽²⁾_k` (S65 F5–F7: Siegel's
   integral `c_k det(T)^{k−3/2}` and the singular series as Cohen's `H(k − 1, ·)`).
-- **D′. Lifts without dimension counts.** For a Maass form with
+- **D′. Lifts without dimension counts** — done 30 Nov 2026 (see below). For a Maass form with
   `A(n, r, m) = Σ_{d ∣ (n,r,m)} d^{k−1} c((4nm − r²)/d²)`, `coeff₂_hecke` turns `T(p)` into an identity
   among the `c(N)`. If `c` satisfies the Kohnen–Hecke relation
   `c(p²N) + (−N/p)p^{k−2}c(N) + p^{2k−3}c(N/p²) = a·c(N)`, then
@@ -52,11 +52,49 @@ become theorems, what we already have, and the order of work.
   so it can be done now. It makes `λ(p)` of every Saito–Kurokawa lift a theorem, conditional only on the
   Kohnen-eigen property of `c`.
 
+## D′ in detail (checked numerically and proved in Lean, 30 Nov 2026)
+
+Statement. Let `c : ℤ → ℂ` vanish for `N < 0`, at `N = 0`, and for `N ≡ 1, 2 (mod 4)`, and let
+`A(n, r, m) = Σ_{d ∣ (n, r, m)} d^{k−1} c((4nm − r²)/d²)` for `n, m ≥ 0` (and `0` otherwise). If
+`c(p²N) + (−N/p)p^{k−2}c(N) + p^{2k−3}c(N/p²) = a·c(N)` for every `N` (Kohnen's `T(p²)`; `c(N/p²) = 0`
+when `N/p²` is not a discriminant), then the right side of `coeff₂_hecke` applied to `A` is
+`(a + p^{k−1} + p^{k−2})·A`. The script `scratchpad dprime.py` tested this with random `c` that satisfy
+the relation at `p` only: zero mismatches at `p = 2, 3, 5`, `k = 10, 12, 20`, `n, m ≤ 6`.
+
+Proof plan (`Q = (n, r, m)`, `D = 4nm − r²`, neighbours `Q_v = ((n + rv + mv²)/p, r + 2mv, pm)` and
+`Q_∞ = (pn, r, m/p)`, which are the `shear` terms of `coeff₂_hecke`):
+1. *Away from `p`.* The neighbours are `Q` composed with a matrix of determinant `p`, so for `d` prime to
+   `p`, `d ∣ Q_v ⇔ d ∣ Q` and `(Q/d)_v = Q_v/d`. Hence `T(p)` commutes with `Q ↦ Q/d`, and it is enough
+   to treat `A_p(Q) = Σ_{p^i ∣ Q} p^{i(k−1)} c(D/p^{2i})`.
+2. *Induction on `e = v_p(content Q)`.* If `Q = pQ′`, the neighbours of `Q` are the unscaled neighbours
+   `R_v` of `Q′`, and `R_v = p·Q′_v` exactly when `Q′_v` is integral. Substituting `T A_p(Q′) = λA_p(Q′)`
+   and Kohnen's relation with `(−D/p) = 0` gives `T A_p(Q) = λA_p(Q)`.
+3. *Base case, `Q` primitive at `p`.* Two local facts about binary forms mod `p`:
+   - L0: the number of integral neighbours is `1 + (−D/p)` (roots of `Q` on `P¹(𝔽_p)`);
+   - L1: exactly one neighbour is divisible by `p` when `D/p²` is a discriminant, and none otherwise.
+   Then `T A_p(Q) = (a + p^{k−1} + p^{k−2}(ν − χ))c(D) + p^{2k−3}(#{v : p ∣ Q_v} − 1)c(D/p²) = λc(D)`.
+
+In Lean (`TauTrack/Siegel/MaassHecke.lean`, standard axioms only), at every prime, `p = 2` included:
+- `kronDisc Δ p`: the Kronecker symbol `(Δ/p)` (Jacobi for odd `p`; by `Δ mod 8` at `p = 2`);
+- `rootNum_eq`: the roots of a primitive binary form on `P¹(𝔽_p)` number `1 + (r² − 4nm / p)`
+  (odd `p` through `quadraticChar_card_sqrts`, `p = 2` by residues) — this is L0;
+- `epsNum_eq_one`: one neighbour is divisible by `p` exactly when `D/p²` is a discriminant — L1;
+- `cntN_eq`: neighbours divisible by `p^i` number `p + 1`, `ν`, `ε`, `0` for `i < a`, `= a`, `= a + 1`,
+  `> a + 1`;
+- `maassA_split`: step 1; `seq_identity`: the recursion of step 2 (`E_{a+1} = p^{k−1}E_a`);
+- `KohnenEigen p k c a` (the hypothesis) and `heckeRHS_maassA`: the right side of `coeff₂_hecke` at `A`
+  is `(a + p^{k−1} + p^{k−2})·A(n, r, m)` for every `(n, r, m)`;
+- **`hecke_eq_smul_of_maass`**: a `SiegelModularForm (Fin 2) k` whose coefficients are `maassG k c`
+  (Maass's formula on `n > 0`, zero elsewhere), with `c` Kohnen-eigen at `p`, supported on
+  discriminants `N > 0`, satisfies `hecke k p F = (a + p^{k−1} + p^{k−2}) • F`.
+The theorem is conditional on two inputs only: that `F` exists as a Siegel form (B1), and that `c` is
+Kohnen-eigen (for `χ₁₀`, `χ₁₂`: the half-integral weight forms attached to `ΔE₆`, `ΔE₁₀`).
+
 ## Order
 
 1. A — done.
-2. D′: the Saito–Kurokawa eigenvalue `λ(p) = a + p^{k−1} + p^{k−2}` from the coefficients
-   (no generators needed; it is a statement about any Maass form).
+2. D′ — done 30 Nov 2026 (`hecke_eq_smul_of_maass`): the Saito–Kurokawa eigenvalue
+   `λ(p) = a + p^{k−1} + p^{k−2}` from the coefficients, for any Maass form, at every prime.
 3. B1: the Maass lift as a `SiegelModularForm`, then `χ₁₀`, `χ₁₂` as lifts.
 4. D: Eisenstein coefficients (S65 F5–F7), or the coefficients of `χ₁₀` through the lift.
 5. C: `dim S₂₀ = 3`, then the non-lift and its `λ(2) = −840960` as a theorem.

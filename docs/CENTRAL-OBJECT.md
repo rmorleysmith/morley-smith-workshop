@@ -419,6 +419,13 @@ So the pencil does sort lifts from non-lifts at level one, prime by prime. In Le
 - `hasse_of_quadratic` turns Hasse's bound into three integer inequalities on the coefficients. With it,
   the non-lift's factors at `2` and `3` are certified tempered (`nonLift20_rh_two`,
   `nonLift20_rh_three`). The eigenvalues are inputs from the script; the form itself is not in Lean.
+- Maass's eigenvalue theorem on coefficients (`Siegel/MaassHecke.lean`, `hecke_eq_smul_of_maass`): if
+  `A(n, r, m) = Σ_{d ∣ (n,r,m)} d^{k−1}c((4nm − r²)/d²)` and `c` is a `T(p²)`-eigenvector with
+  eigenvalue `a`, then `T(p)F = (a + p^{k−1} + p^{k−2})F`, at every `p`. The local input is the root
+  count `1 + (−D/p)` of the binary form on `P¹(𝔽_p)` (`rootNum_eq`), the same count as the Plücker
+  roots of S65 — the splitting of `p` in `ℚ(√−D)`. So the `p^{k−1}, p^{k−2}` part of `λ(p)` (the
+  `ζ(s − k + 1)ζ(s − k + 2)` of the spinor factor) comes from the shear `T(p)` and the quadratic field
+  of each coefficient.
 
 *Three primes from `L`-values* [S, `harder_41_euler_163.py`]. For `f = ΔE₁₀` with
 `Λ(s) = Γ(s)L(f, s)/(2π)^s`:
@@ -513,7 +520,9 @@ line becomes a `2g × 2g` index, and Weil's theorem says it is positive (G5).
   augmentation, so that the Deuring weights sum to `p` in Lean.
 - **[L, G11, done 30 Nov 2026]** The genus-two spinor factor in Lean (`Hub/SpinorFactor.lean`).
   Still open: the Siegel forms themselves in Lean (TauCeti has `SiegelModularForm`, and S62 has
-  `E⁽²⁾_k`), which would turn the eigenvalue inputs into theorems. The vector-valued `χ_{6,8}`, and
+  `E⁽²⁾_k`), which would turn the eigenvalue inputs into theorems. Done 30 Nov 2026: stage A
+  (`coeff₂_mul_eq_sum`) and D′ (`hecke_eq_smul_of_maass`); next B1, the Maass lift as a
+  `SiegelModularForm` (`docs/SIEGEL-EIGEN-ROUTE.md`). The vector-valued `χ_{6,8}`, and
   Harder's `S_{4,10}`, need Taïbi's or Cléry–van der Geer's tables, or covariants.
 - **[S → C, G10]** The Bell series over `K⁺` when `ℤ[β]` is not maximal. There the local order sum
   depends on the lattice of orders at `𝔩`, not only on `N𝔩` and the exponent, so the local factor may
