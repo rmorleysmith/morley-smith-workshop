@@ -62,6 +62,7 @@ Each NS class sits on one row, and that row's fixed field is where the class bec
   - Twisting moves an L-value between rows.
   - Root numbers and ranks of the twists by 12-adic characters are a natural next batch, alongside
     the S51 ladders and the S56 BSD for 27a3.
+  - Done 30 Nov 2026: every twist has rank 0, and Ш_an = 1 exactly; see Status.
 
 ## Status
 
@@ -130,4 +131,34 @@ Started 30 Nov 2026, after B1a/B1b (φ₁₂,₁, χ₁₂ eigen at every prime)
     D_i·D_ρ, the product of the two anti-invariant divisors. It is defined over ℚ(√3) and over none
     of ℚ, ℚ(i), ℚ(√−3). It needs both CM fields at once.
   - `rows_two_two_two`: 18 = 11 + 3 + 3 + 1.
-- Open: the BSD leads (twists by χ₋₄, χ₋₃, χ₁₂). The ℤ[ρ] ideal sums are done (`IdealSumRho.lean`).
+- **The BSD twists: rank 0 over ℚ in Lean** (`Twists.lean`, `Rank432.lean`, `RankFermat.lean`,
+  `Rank432b.lean`, `Rank288.lean`; numerics `scripts/numerics/zeta12_bsd_twists.py`).
+  - `frobeniusTrace_shortW_twist`: a_p(y² = x³ + ad²x + bd³) = χ_d(p)·a_p(y² = x³ + ax + b), by
+    x ↦ dx in the character sum.
+  - Twisting a curve by its own CM character changes no trace, since a_p = 0 at the inert primes
+    (`quadraticChar_neg_one_mul_frobeniusTrace_curve32`,
+    `quadraticChar_neg_three_mul_frobeniusTrace_curve27`). So the four rows give two isogeny classes
+    per curve (`twist_rows_curve32`, `twist_rows_curve27`):
+    - E_i: 32a on the rows 1, χ₋₄, and y² = x³ − 9x (conductor 288) on the rows χ₋₃, χ₁₂.
+    - E_ρ: 27a on the rows 1, χ₋₃ (y² = x³ + 16 and the Fermat cubic y² = x³ − 432, 27a1), and
+      conductor 432 on the rows χ₋₄, χ₁₂ (y² = x³ − 16 and y² = x³ + 432).
+  - Ranks over ℚ by explicit 2-descent in TauCeti's `μ` framework, all 0:
+    - 27a3 (S52 `Rank27`); y² = x³ − 16, x³ − 432, x³ + 432 (`finrank_point_curve432`,
+      `finrank_point_curveFermat`, `finrank_point_curve432b`). Each model y² = x³ + a has k³a = 2
+      for k = ∓2, ∓6, so γ = kT has γ³ = −2 and the descent algebra is ℚ(∛2) every time; the unit
+      class [−(1 + γ)] gives i = 0 with 2·ii = −d², 6·ii = −d², 6·ii = d², and modulo 4 every
+      coordinate is even, so infinite descent kills it.
+    - y² = x³ − 9x (`finrank_point_curve288`): the cubic splits as x(x − 3)(x + 3), so the descent
+      algebra is ℚ³ by evaluation at 0, 3, −3. Each of x, x − 3, x + 3 is d·s² with d | 6; of the
+      32 sign-compatible classes only the four images of E(ℚ)[2] survive (`classes_288`), the
+      other 28 die modulo 8 (two of them after first showing 6 | t). So #E(ℚ)/2E(ℚ) ≤ 4 ≤ #E(ℚ)[2].
+      This is the congruent number curve for n = 3: the classical fact that 3 is not a congruent
+      number, reached here from the χ₋₃ row of the table.
+    - So all four twists of E_ρ by the characters of ℚ(ζ₁₂) have rank 0 in Lean.
+  - Numerics (PARI, exact: modular symbols give L(E, 1)/ω₁ as a rational, no floats asserted):
+    every twist has root number +1 and Ш_an = 1 exactly, with L/ω₁ = 1/4 (32a), 1 (288),
+    1/9 (27a3), 1/3 (27a1), 1 (both models of conductor 432). Since
+    E(K) ⊗ ℚ is the sum of the twists over the characters of K, the rank is 0 over ℚ, ℚ(i),
+    ℚ(√−3), ℚ(√3) and ℚ(ζ₁₂). Torsion: E_i(ℚ(ζ₁₂)) ≅ ℤ/4 × ℤ/2, E_ρ(ℚ(ζ₁₂)) ≅ ℤ/3 × ℤ/3.
+  - Not in Lean: the rank of 32a itself (y² = x³ − x), rank E(ℚ(√d)) = rank E + rank E^d (not in
+    TauCeti), and the twisted L-values.
