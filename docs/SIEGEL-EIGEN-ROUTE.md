@@ -124,12 +124,28 @@ The results:
   `maassG k c₀`), and **`hecke_maassLift`**: if `c₀` is Kohnen-eigen at `p` with eigenvalue `a`, then
   `T(p)` acts by `a + p^{k−1} + p^{k−2}`.
 
+`Siegel/JacobiBound.lean` removes the growth hypothesis (Hecke's bound, done 30 Nov 2026):
+- `jphi_elliptic`, `jphi_modular`: `Φ(τ, z) = v^{k/2} e^{−2πy²/v} |φ(τ, z)|` is invariant under the
+  Jacobi group. The modular law rests on `Im(z/w)²|w|²/v + Im(rz²/w) = y²/v`, `w = rτ + s`.
+- `exists_reduced`: every point moves into `Im τ ≥ ½`, `0 ≤ Im z ≤ Im τ`, using Mathlib's fundamental
+  domain (`Im τ ≥ √3/2`) and `z ↦ z + lτ`.
+- `exists_jphi_le_region`, `exists_jphi_le`: `Φ` is bounded. On the region, with `α = y/v`, the
+  exponent is `−2πv(n + rα + α²)`, and `4(n + rα + α²) = (2α + r)² + (4n − r²) ≥ 1` by the cusp
+  condition; the series is then dominated by its values at `τ = i/2`, `z ∈ {0, i/2}`.
+- `norm_coef_mul_exp_le`: `|c(n, r)| e^{−2π(nv + ry)}` is at most the supremum of `|φ|` on the torus
+  `Im τ = v`, `Im z = y` (Fourier coefficients on `(ℝ/ℤ)²`, `TorusLift.lean`).
+- **`norm_jc_le`**: `|c(n, r)| ≤ B e^{π/2} (4n − r²)^{k/2}`, taking `v = 1/D`, `y = −r/(2D)`
+  (then `y²/v + nv + ry = ¼`). `jacobi_coeff_bound`: `|c₀(N)| ≤ C(1 + |N|)^k` on discriminants.
+- `discPart c₀` restricts `c₀` to `N ≡ 0, 3 (mod 4)`; it has the same `jc`, so
+  **`maassLiftOfCusp`**, `coeff₂_maassLiftOfCusp`, **`hecke_maassLiftOfCusp`** need only `φ`, its
+  expansion, `k` even and the cusp condition.
+
 What `χ₁₀ = V(φ_{10,1})` and `χ₁₂ = V(φ_{12,1})` still need:
 - **B1a.** `φ_{10,1} = η¹⁸ϑ₁(τ, z)²` (Eichler–Zagier Theorem 3.6) and `φ_{12,1}` as `JacobiForm`s,
-  with `c(n, r) = c₀(4n − r²)` and polynomial growth of `c₀`.
+  with `c(n, r) = c₀(4n − r²)` and `c₀(N) = 0` for `N ≤ 0`.
   - Index one: `c(n, r)` depends only on `4n − r²`, by the elliptic law and the uniqueness of
     Jacobi–Fourier coefficients.
-  - Growth: Hecke's bound for Jacobi cusp forms, or directly from the product formula.
+  - Growth: no longer needed (`maassLiftOfCusp`).
 - **B1b.** That `c₀` is Kohnen-eigen. One route is `dim J^{cusp}_{k,1} = 1` for `k = 10, 12` plus a Jacobi
   Hecke operator preserving it (Eichler–Zagier §4). The other is Kohnen's isomorphism with
   `S_{k−1/2}^+` and Hecke theory there.
@@ -139,7 +155,8 @@ What `χ₁₀ = V(φ_{10,1})` and `χ₁₂ = V(φ_{12,1})` still need:
 1. A — done.
 2. D′ — done 30 Nov 2026 (`hecke_eq_smul_of_maass`): the Saito–Kurokawa eigenvalue
    `λ(p) = a + p^{k−1} + p^{k−2}` from the coefficients, for any Maass form, at every prime.
-3. B1 — the lift as a `SiegelModularForm` done 30 Nov 2026 (`maassLift`, `hecke_maassLift`); next
+3. B1 — the lift as a `SiegelModularForm` done 30 Nov 2026 (`maassLift`, `hecke_maassLift`), and
+   without the growth hypothesis by Hecke's bound (`maassLiftOfCusp`, `JacobiBound.lean`); next
    B1a (`φ_{10,1}`, `φ_{12,1}`) and B1b (Kohnen-eigen), then `χ₁₀`, `χ₁₂` as lifts.
 4. D: Eisenstein coefficients (S65 F5–F7), or the coefficients of `χ₁₀` through the lift.
 5. C: `dim S₂₀ = 3`, then the non-lift and its `λ(2) = −840960` as a theorem.
