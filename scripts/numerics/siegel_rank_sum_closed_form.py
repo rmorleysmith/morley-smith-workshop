@@ -14,6 +14,9 @@ R4  closed form at good p: with Witt index w and anisotropic kernel A_0 (dim 0, 
       P_A(X) = prod_{i < w} (1 - p^i X)(1 + p^{i+1} X) * P_{A_0}(p^w X),
     P_{A_0} = 1, 1 - Y, (1 - Y)(1 - pY), equals Katsurada's
       (1 - X) prod_{i <= n/2} (1 - p^{2i} X^2) / (1 - chi p^{n/2} X)   (n <= 4, p = 3, 5).
+R5  the quadric from c_1: #{v != 0 : Q_A(v) = 0} = p^{n-1} - 1 + eps (p - 1) p^{n/2 - 1} (n even),
+    p^{n-1} - 1 (n odd), with eps the sign of the ladder; at p = 2 eps is the Kronecker symbol
+    (D/2) of D = (-1)^{n/2} det(A + A^t) (n = 2, 4; p = 2, 3, 5).
 """
 import itertools
 import random
@@ -166,3 +169,27 @@ for p in (3, 5):
             else:
                 assert sp.expand(lhs - witt_form(n // 2 - 1, 2, p)) == 0
 print("R4 good p: P_A = prod_{i<w}(1 - p^i X)(1 + p^{i+1} X) P_{A_0}(p^w X) = Katsurada  (n <= 4)  [ok]")
+
+
+# R5: points of the quadric from c_1, and the sign at p = 2
+def kron2(D):
+    return 1 if D % 8 in (1, 7) else -1
+
+
+for p in (2, 3, 5):
+    for n in ((2, 4) if p < 5 else (2,)):
+        for _ in range(4):
+            while True:
+                A = [[random.randrange(p) for _ in range(n)] for _ in range(n)]
+                D = (-1) ** (n // 2) * int(sp.Matrix(n, n, lambda i, j: A[i][j] + A[j][i]).det())
+                if D % p:
+                    break
+            c1 = sp.Poly(P(A, p), X).coeff_monomial(X)
+            eps = sp.Rational(c1 + 1, p ** (n // 2))
+            assert eps in (1, -1)
+            Z = sum(1 for v in itertools.product(range(p), repeat=n) if any(v)
+                    and sum(A[i][j] * v[i] * v[j] for i in range(n) for j in range(n)) % p == 0)
+            assert Z == p ** (n - 1) - 1 + eps * (p - 1) * p ** (n // 2 - 1), (p, A, Z, eps)
+            chi = kron2(D) if p == 2 else int(sp.jacobi_symbol(D % p, p))
+            assert eps == chi, (p, A, D, eps)
+print("R5 quadric count from c_1; eps = (D/p), Kronecker (D/2) at p = 2  (n = 2, 4)  [ok]")

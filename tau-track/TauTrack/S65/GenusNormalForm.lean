@@ -257,7 +257,9 @@ theorem mulVec_cols (c : κ → ι → ZMod p) (y : κ → ZMod p) :
 theorem split_hyperbolic (A : Matrix ι ι (ZMod p)) (hA : Nondeg A) {v : ι → ZMod p}
     (hv0 : v ≠ 0) (hv : quadF A v = 0) :
     ∃ (m : ℕ) (AW : Matrix (Fin m) (Fin m) (ZMod p)), m + 2 = Fintype.card ι ∧ Nondeg AW ∧
-      ∀ X, rankPoly A X = rankPoly (fromBlocks (hypF p) 0 0 AW) X := by
+      (∀ X, rankPoly A X = rankPoly (fromBlocks (hypF p) 0 0 AW) X) ∧
+      ∃ (g : Matrix ι (Fin 2 ⊕ Fin m) (ZMod p)) (h : Matrix (Fin 2 ⊕ Fin m) ι (ZMod p)),
+        h * g = 1 ∧ ∀ y, quadF A (g *ᵥ y) = quadF (fromBlocks (hypF p) 0 0 AW) y := by
   classical
   -- a partner `u` with `B(v, u) = 1`, then `u'` isotropic
   obtain ⟨y, hy⟩ : ∃ y, polF A v y ≠ 0 := by
@@ -342,7 +344,27 @@ theorem split_hyperbolic (A : Matrix ι ι (ZMod p)) (hA : Nondeg A) {v : ι →
     intro z
     rw [show gW *ᵥ z = ∑ k, z k • (fb k : ι → ZMod p) from mulVec_cols _ z]
     exact Submodule.sum_mem _ fun k _ ↦ Submodule.smul_mem _ _ (fb k).2
-  refine ⟨m, AW, ?_, ?_, fun X ↦ ?_⟩
+  have hQ : ∀ y, quadF A (g *ᵥ y) = quadF (fromBlocks (hypF p) 0 0 AW) y := by
+    intro y
+    rw [quadF_hyp_block, quadF_congr, hg, mulVec_cols, Fintype.sum_sum_type,
+      Fin.sum_univ_two]
+    simp only [hcolv, Sum.elim_inl, Sum.elim_inr, Matrix.cons_val_zero, Matrix.cons_val_one,
+      Matrix.cons_val_fin_one]
+    set w := ∑ k, y (Sum.inr k) • (fb k : ι → ZMod p) with hwdef
+    have hwW : polF A w v = 0 ∧ polF A w u' = 0 := by
+      rw [← memW, hwdef]
+      exact Submodule.sum_mem _ fun k _ ↦ Submodule.smul_mem _ _ (fb k).2
+    have hgw : gW *ᵥ (fun k ↦ y (Sum.inr k)) = w := mulVec_cols _ _
+    rw [hgw, quadF_add_polF, quadF_add_polF, quadF_smul, quadF_smul, hv, hu'q]
+    have e1 : polF A (y (Sum.inl 0) • v) (y (Sum.inl 1) • u') = y (Sum.inl 0) * y (Sum.inl 1) := by
+      rw [polF_smul_left, polF_comm, polF_smul_left, hu'v]; ring
+    have e2 : polF A (y (Sum.inl 0) • v + y (Sum.inl 1) • u') w = 0 := by
+      rw [polF_add_left, polF_smul_left, polF_smul_left, polF_comm A v w, polF_comm A u' w, hwW.1,
+        hwW.2]
+      ring
+    rw [e1, e2]
+    ring
+  refine ⟨m, AW, ?_, ?_, fun X ↦ ?_, g, h, hhg, hQ⟩
   · have h1 := Module.finrank_eq_card_basis b
     rw [Module.finrank_fintype_fun_eq_card, Fintype.card_sum, Fintype.card_fin,
       Fintype.card_fin] at h1
@@ -370,25 +392,7 @@ theorem split_hyperbolic (A : Matrix ι ι (ZMod p)) (hA : Nondeg A) {v : ι →
     rw [show gW *ᵥ z = ∑ k, z k • (fb k : ι → ZMod p) from mulVec_cols _ z] at hx0
     exact funext (Fintype.linearIndependent_iff.mp hfbli z hx0)
   · rw [← rankPoly_congr_mat A hgh hhg X]
-    refine rankPoly_congr_quadF (fun y ↦ ?_) X
-    rw [quadF_congr, quadF_hyp_block, quadF_congr, hg, mulVec_cols, Fintype.sum_sum_type,
-      Fin.sum_univ_two]
-    simp only [hcolv, Sum.elim_inl, Sum.elim_inr, Matrix.cons_val_zero, Matrix.cons_val_one,
-      Matrix.cons_val_fin_one]
-    set w := ∑ k, y (Sum.inr k) • (fb k : ι → ZMod p) with hwdef
-    have hwW : polF A w v = 0 ∧ polF A w u' = 0 := by
-      rw [← memW, hwdef]
-      exact Submodule.sum_mem _ fun k _ ↦ Submodule.smul_mem _ _ (fb k).2
-    have hgw : gW *ᵥ (fun k ↦ y (Sum.inr k)) = w := mulVec_cols _ _
-    rw [hgw, quadF_add_polF, quadF_add_polF, quadF_smul, quadF_smul, hv, hu'q]
-    have e1 : polF A (y (Sum.inl 0) • v) (y (Sum.inl 1) • u') = y (Sum.inl 0) * y (Sum.inl 1) := by
-      rw [polF_smul_left, polF_comm, polF_smul_left, hu'v]; ring
-    have e2 : polF A (y (Sum.inl 0) • v + y (Sum.inl 1) • u') w = 0 := by
-      rw [polF_add_left, polF_smul_left, polF_smul_left, polF_comm A v w, polF_comm A u' w, hwW.1,
-        hwW.2]
-      ring
-    rw [e1, e2]
-    ring
+    exact rankPoly_congr_quadF (fun y ↦ by rw [quadF_congr]; exact hQ y) X
 
 end Split
 
@@ -473,7 +477,7 @@ theorem rankPoly_normal (n : ℕ) :
   intro A hA
   by_cases hiso : ∃ v, v ≠ 0 ∧ quadF A v = 0
   · obtain ⟨v, hv0, hv⟩ := hiso
-    obtain ⟨m, AW, hm, hAW, hP⟩ := split_hyperbolic A hA hv0 hv
+    obtain ⟨m, AW, hm, hAW, hP, -⟩ := split_hyperbolic A hA hv0 hv
     rw [Fintype.card_fin] at hm
     obtain ⟨w, a, ha, hwa, hPW⟩ := ih m (by omega) AW hAW
     refine ⟨w + 1, a, ha, by omega, fun X ↦ ?_⟩
