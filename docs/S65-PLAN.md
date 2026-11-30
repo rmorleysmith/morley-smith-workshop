@@ -56,10 +56,10 @@ that the degree-`n` factor at `p` is a local density of `T` (an `n`-ary form), a
 | Stage | Content | Size |
 |---|---|---|
 | F0 | The script above | done 30 Nov 2026 |
-| F1 | Lean: `a ≠ 0` ⇒ `⟨p, π(Z)⟩ = a det(Z + S_p)`; the Plücker points with given `a ≠ 0` are exactly the primitive `(b, c, x)` with `a ∣ bc − x²` | small |
+| F1 | Lean: `a ≠ 0` ⇒ `⟨p, π(Z)⟩ = a det(Z + S_p)`; the Plücker points with given `a ≠ 0` are exactly the primitive `(b, c, x)` with `a ∣ bc − x²` | **done 30 Nov 2026** (`S65/PluckerRankTwo.lean`: `Lfun_eq_det`, `rankTwoEquiv`, `rankTwoData_shift`) |
 | F2 | Lean: `S_T(a)` as an arithmetic function; invariance under shifts and units; multiplicativity by CRT | medium |
 | F3 | Lean: the Veronese step and `S_T(p) = χ_{−N}(p)p − 1` for `p ∤ 2N`; `S_T(p^j)` for `j ≥ 2` at good `p` | medium |
-| F4 | Lean: the Garrett sum rule `Σ_r A(n, r, m) = e_k(n)e_k(m) + Σ_F c_F a_F(n)a_F(m)`; the singular coefficients from `Φ` and the `GL₂(ℤ)` law | medium |
+| F4 | Lean: the Garrett sum rule `Σ_r A(n, r, m) = e_k(n)e_k(m) + Σ_F c_F a_F(n)a_F(m)`; the singular coefficients from `Φ` and the `GL₂(ℤ)` law | **done 30 Nov 2026** (`S65/GarrettSumRule.lean`: `sum_coeff₂_eq_of_restrict` for every degree-two form; `S65/SiegelEisensteinCoeff.lean`: `coeff₂_siegelEisenstein2_singular`, `garrett_sum_rule`, `garrett_sum_rule_of_lt_twelve`) |
 | F5 | Lean: the `a ≠ 0` part as `Σ_a a^{−k} Σ_S Σ_N det(Z + S + N)^{−k}`; Fourier coefficients supported on `T > 0`; `det T^{k−3/2}` by `GL₂(ℝ)` equivariance | large |
 | F6 | Lean: Siegel's constant `c_k` (Lipschitz in `x₁`, Gaussian in `x₁₂`, Lipschitz of exponent `k − ½` in `x₂`) | large |
 | F7 | Kaufhold's polynomial at bad primes; Maass's form through Cohen's `H` | large |
