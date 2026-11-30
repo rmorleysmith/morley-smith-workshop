@@ -116,8 +116,14 @@ quadric (`#ℙ^{n−2}`, plus `χ p^{(n−2)/2}` when `n` is even):
 | 3 | `−1` | `(1 − X)(1 − p²X²)` |
 | 4 | `χ_{det 2T}(p) p² − 1` | `(1 − X)(1 − p²X²)(1 − p⁴X²)/(1 − χp²X)` |
 
-(Script P3 checks the `n = 2, 3, 4` entries against the coefficient of `X` in Katsurada's factor,
-and genus three at `3²`.) The pattern of rungs is:
+**Proved in Lean** (`S65/GenusVeronese.lean`, 30 Nov 2026), for every `n` and every prime `p`:
+symmetric rank one ⇔ `λvvᵗ` (`rank_eq_one_iff_of_isSymm`), fibres are `𝔽_p^×`-orbits
+(`veronese_fibre`, `card_veronese_fibre`), and
+`(p − 1)Σ_{rank one} e(⟨A, S⟩/p) = p·#{v ≠ 0 : Q_A(v) = 0} − (pⁿ − 1)` (`genus_prime_rule`).
+For a diagonal form `Σ aᵢvᵢ²`, `p` odd, the Gauss-sum evaluation gives the table's closed form
+`χ((−1)^{n/2}∏aᵢ)p^{n/2} − 1` / `−1` (`genus_prime_rule_diag`), and the genus-two `S_T(p)` is the
+`n = 2` case on the nose (`plSum_eq_rankOne`). Script P3 checks `n = 2, 3, 4` against Katsurada
+and genus three at `3²`. The pattern of rungs is:
 
 * **odd `n`.** No character. The tower adds the factor `ζ(2s − n + 1)^{−1}`.
 * **even `n`.** A new character `χ_T` with discriminant `(−1)^{n/2}det 2T`. Its `L(s − n/2, χ_T)`
@@ -162,8 +168,9 @@ which Galois moves the graph of complex multiplication (`Γ_i ↔ Γ_{−i}`), w
 
 ## 7. Next
 
-* **(a) Genus-`n` Veronese in Lean.** Rank-one symmetric matrices over `𝔽_p` are `λvvᵗ`, and
-  `S^{(n)}_T(p) = p#Q_T − #ℙ^{n−1}`. This is the tower rule as a theorem in every degree.
+* **(a) Genus-`n` Veronese in Lean.** Done 30 Nov 2026 (`S65/GenusVeronese.lean`). Still open:
+  `ν(S/p) = p^{rank S}` in degree `n` and the degree-`n` prime powers (the climbing identity of §2
+  in `n` variables).
 * **(b) Bad primes.** The Hensel part at `p ∣ Δ` gives Kaufhold's `F_p`, and with it Cohen's full
   `H(k − 1, N)`.
 * **(c) F5–F6 and W1.** The analytic assembly and Siegel–Weil at weight 4.

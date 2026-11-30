@@ -63,7 +63,7 @@ that the degree-`n` factor at `p` is a local density of `T` (an `n`-ary form), a
 | F5 | Lean: the `a ≠ 0` part as `Σ_a a^{−k} Σ_S Σ_N det(Z + S + N)^{−k}`; Fourier coefficients supported on `T > 0`; `det T^{k−3/2}` by `GL₂(ℝ)` equivariance | large |
 | F6 | Lean: Siegel's constant `c_k` (Lipschitz in `x₁`, Gaussian in `x₁₂`, Lipschitz of exponent `k − ½` in `x₂`) | large |
 | F7 | Kaufhold's polynomial at bad primes; Maass's form through Cohen's `H` | large |
-| T1 | Lean: the genus-`n` Veronese: rank-one symmetric matrices over `𝔽_p` are `λvvᵗ`, `S^{(n)}_T(p) = p #Q_T(𝔽_p) − #ℙ^{n−1}(𝔽_p)` in every degree (`docs/S65-TOWER-NOTE.md` §4; script P3 checks `n = 2, 3, 4` against Katsurada) | medium |
+| T1 | Lean: the genus-`n` Veronese: rank-one symmetric matrices over `𝔽_p` are `λvvᵗ`, `S^{(n)}_T(p) = p #Q_T(𝔽_p) − #ℙ^{n−1}(𝔽_p)` in every degree (`docs/S65-TOWER-NOTE.md` §4; script P3 checks `n = 2, 3, 4` against Katsurada) | **done 30 Nov 2026** (`S65/GenusVeronese.lean`: `rank_eq_one_iff_of_isSymm`, `card_veronese_fibre`, `genus_prime_rule`; Gauss-sum closed form `genus_prime_rule_diag`; genus two `plSum_eq_rankOne`). Open: `ν(S/p) = p^{rank}`, degree-`n` prime powers |
 | W1 | Siegel–Weil at weight 4: the sharp range `k > 3` for `E⁽²⁾_k` (Plücker points on the cone: `#{‖p‖ ≤ X} = O(X³)`), then `E⁽²⁾_4 = Θ⁽²⁾_{E₈}` | large |
 
 After these: S62's Hodge structures and the monodromy of the four curves `E × 0, 0 × E, Δ, Γ`, read
