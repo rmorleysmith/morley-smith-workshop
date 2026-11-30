@@ -1,0 +1,170 @@
+# S65: climbing powers and genera in the Dirichlet algebra
+
+30 Nov 2026. This note is the account of S65's prime-power stage and what it says about higher
+class numbers and the genus tower. Lean: `tau-track/TauTrack/S65/PluckerSingularSeries.lean`,
+`PluckerPrimePowers.lean`. Numerics: `scripts/numerics/siegel_prime_powers_tower.py` (P1–P5, all
+asserting). The classical sources are Siegel (1935–39), Maass (1972), Kaufhold (1959), Cohen (1975),
+Katsurada (1999), Igusa (1981); everything below that is a theorem of theirs is credited to them, and
+the Lean statements are our own derivations of the genus-two cases.
+
+## 1. The object and the algebra
+
+`E⁽²⁾_k(Z) = ½ Σ_p ⟨p, π(Z)⟩^{−k}` over Plücker points of Lagrangians (S62). For `T = (n, r, m)`,
+`Δ = r² − 4nm`, its Fourier coefficient is an archimedean factor times the singular series
+`Σ_a S_T(a) a^{−k}`, with
+
+  `S_T(a) = Σ_{(b, c, x) mod a, Plücker} e((mb + nc + rx)/a)`.
+
+`a ↦ S_T(a)` lives in the **Dirichlet algebra** `(ArithmeticFunction, ⋆)`: functions on `ℕ`
+under Dirichlet convolution, a commutative monoid object whose multiplicative elements are fixed by
+their values on prime powers (their Bell series `Σ_j f(p^j)X^j`, one power series per prime). The
+monoidal structure is the one the owner points to: convolution of arithmetic functions is
+multiplication of Bell series prime by prime, and of Dirichlet series globally.
+
+```text
+   binary forms T  ──── S ────▶  (ArithmeticFunction ℂ, ⋆)
+        │                              │ Bell_p
+        │ (content, Δ)                 ▼
+        ▼                         ℂ[[X]]  at each prime p
+   local invariants  ─────────▶  (1 − X)(1 + χ_Δ(p) p X)   (p ∤ 2Δ)
+```
+
+## 2. Climbing the powers of a prime (proved)
+
+| statement | Lean | scope |
+|---|---|---|
+| `S_T(aa′) = S_T(a)S_T(a′)`, `(a, a′) = 1` | `plSum_mul` | every `T` |
+| `S_T(p) = p·N_p(T) − (p + 1)`, `N_p(T)` = zeros of `ms² + rst + nt²` on `ℙ¹(𝔽_p)` | `plSum_prime_veronese` | every `T`, `p` |
+| `S_T(p^{j+2}) = Hens_{j+2}(T) + Z(p^{j+1}, p^j) − Z(p^{j+1}, p^{j+1})` | `plSum_climb` | every `T`, `p`, `j` |
+| `Z(pq′, d) = 0` if `d ∣ q′` and `T ≢ 0 (p)` | `zSum_eq_zero_of_free_digit` | |
+| `Hens_{j+2}(T) = 0` if `p ∤ Δ` | `hensSum_eq_zero` | every `p`, also `p = 2` |
+| `S_T(p²) = −(1 + S_T(p))`, `S_T(p^{j+3}) = 0` if `p ∤ Δ` | `plSum_prime_sq`, `plSum_prime_pow` | |
+| `S_T(p^j) = 1, χp − 1, −χp, 0, …` | `plSum_primePow_good` | odd `p ∤ Δ` |
+| `S_T(a) = ∏_{p^k ∥ a} L_p(k)` | `plSumN_euler` | `a` prime to `2Δ` |
+| **`S_T = μ ⋆ (μ² · χ_Δ · id)`** | `plSumN_eq_moebius_mul` | `a` prime to `2Δ` |
+
+**How the climb works.** Three moves, each a statement about the lattice `(ℤ/p^j)³`:
+
+1. *A free digit.* If the condition only sees `v mod p^{j−1}`, translating one coordinate by
+   `p^{j−1}` keeps the condition and multiplies the character by a nontrivial `p`-th root of unity,
+   so the sum is zero.
+2. *Hensel along a tangent.* At a point of the cone `bc = x²` off the vertex, the normal is
+   `(c, b, −2x)`. If `ℓ_T = (m, n, r)` were proportional to it, then
+   `c²Δ = 4m²(x² − bc) = 0` (or `b²Δ = 0`), so `p ∣ Δ`. At good `p` there is a tangent direction `u`
+   that `T` sees; the shift `v ↦ v + p^{j+1}u` stays on the cone mod `p^{j+2}` and rotates the
+   character. The smooth part of the cone contributes nothing above level 1.
+3. *One level down.* The multiples `p·v′` of level `j + 2` are the cone of level `j + 1`, because
+   `F(pv′) = p²F(v′)` and `e(ℓ_T(pv′)/p^{j+2}) = e(ℓ_T(v′)/p^{j+1})`.
+
+Moves 1–3 give the climbing identity for every `T` and every `p`. At good primes, moves 1 and 2 kill
+everything except level 1, so the whole Bell series is read off the genus-one count `N_p(T)`.
+
+At bad primes (`p ∣ Δ`) the Hensel part survives. Its value depends on the conductor `f` in
+`Δ = Df²` (`β = v_p(f)`) and on the content (`α`), and the result is Kaufhold's `F_p(T, X)`. This is
+the next arithmetic stage (F7).
+
+## 3. Higher class numbers
+
+At a good prime,
+
+  `1 + χpX = (1 − p²X²)/(1 − χpX)`,
+
+so the singular series is, away from `2Δ`,
+
+  `Σ_a S_T(a) a^{−s} = L(s − 1, χ_Δ) / (ζ(s) ζ(2s − 2))`.
+
+There are three rungs of Dirichlet convolution:
+
+* `μ`: Bell series `1 − X`, the genus-one rung, the same factor that gives Ramanujan's sums and
+  `σ_{k−1}` for `E_k`.
+* `χ_Δ · id`: Bell series `1/(1 − χpX)`, the class-number rung.
+* `μ(√·)·id²` on squares: Bell series `1 − p²X²`, Siegel's `ζ(2s − 2)^{−1}`.
+
+At `s = k`, the factor `L(k − 1, χ_D)` with `D` the fundamental discriminant of `Δ`
+(`Δ = Df²`) is a **higher class number**. By the functional equation it equals
+`L(2 − k, χ_D) = −B_{k−1, χ_D}/(k − 1)` up to explicit factors. Cohen's `H(k − 1, N)`, `N = −Δ`, is
+`L(2 − k, χ_D)` times the divisor sum over the conductor that the bad primes supply. At the edge
+`k = 2`, `L(1, χ_D) = πh(D)/√|D|` (for `D < −4`) is the class number itself.
+
+Combined with the Garrett sum rule (`garrett_sum_rule`, S65 F4), Maass's formula gives
+**Cohen's class number relations**:
+
+  `Σ_r H(k − 1, 4n − r²) = 2ζ(3 − 2k)σ_{k−1}(n)/ζ(1 − k)`   (k = 4, 6, 8, 10),
+
+with defect `−(25401600/15893)·τ(n)` at `k = 12`, from the single cusp form `Δ ⊗ Δ` in Garrett's
+formula. The Kronecker–Hurwitz relation `Σ_r H(4n − r²) = 2σ(n) − Σ_{d∣n} min(d, n/d)` is the
+`k = 2` shadow: the extra term is the non-holomorphic correction. (Script P4; Cohen 1975 for the
+relations; here they are read as a consequence of the genus-two restriction to `ℍ × ℍ`.)
+
+## 4. The genus tower at a prime
+
+In degree `n` the singular series runs over `R ∈ Sym_n(ℚ)/Sym_n(ℤ)` with weight `ν(R)` (the product
+of the denominators of the elementary divisors). Its part with `ν(R) = p` is `R = S/p` with `S`
+symmetric of rank one mod `p`. Over a field these are `λvvᵗ`, the **Veronese image** of
+`𝔽_p^× × ℙ^{n−1}(𝔽_p)`, and `tr(TS) = λT[v]`. So for every `n`, every `T` and every `p`:
+
+  **`S^{(n)}_T(p) = p · #Q_T(𝔽_p) − #ℙ^{n−1}(𝔽_p)`**,   `Q_T = {T[v] = 0}`, the quadric of `T`.
+
+This is one rule for the whole tower: the degree-`n` local factor at `p` counts points on the
+`(n − 2)`-dimensional quadric of the degree-`n` form. With the classical point counts of a smooth
+quadric (`#ℙ^{n−2}`, plus `χ p^{(n−2)/2}` when `n` is even):
+
+| `n` | `S^{(n)}_T(p)` (`p ∤ det 2T`) | good local factor (Katsurada) |
+|---|---|---|
+| 1 | `p[p ∣ t] − 1 = c_p(t)` (Ramanujan) | `1 − X` (at `p ∤ t`) |
+| 2 | `χ_{−det 2T}(p) p − 1` | `(1 − X)(1 − p²X²)/(1 − χpX)` |
+| 3 | `−1` | `(1 − X)(1 − p²X²)` |
+| 4 | `χ_{det 2T}(p) p² − 1` | `(1 − X)(1 − p²X²)(1 − p⁴X²)/(1 − χp²X)` |
+
+(Script P3 checks the `n = 2, 3, 4` entries against the coefficient of `X` in Katsurada's factor,
+and genus three at `3²`.) The pattern of rungs is:
+
+* **odd `n`.** No character. The tower adds the factor `ζ(2s − n + 1)^{−1}`.
+* **even `n`.** A new character `χ_T` with discriminant `(−1)^{n/2}det 2T`. Its `L(s − n/2, χ_T)`
+  is the higher class number of the even-rank form `T`.
+
+Genus two is the first even rung. The binary quadratic forms there are the source of the ordinary
+class numbers.
+
+## 5. Faithfulness: what the coefficient sees
+
+The map `T ↦ S_T` is not faithful on classes. At good primes it sees only `χ_Δ`, and at bad primes
+the content and the conductor: it sees the **genus** of `T`, never its class. Siegel's theorem says
+the same thing from the other side: the Eisenstein series is the weighted average of theta series
+over a genus.
+
+* **E₈, weight 4 (Siegel–Weil; script P5).** `x² + 5y²` and `2x² + 2xy + 3y²` are the two classes of
+  discriminant `−20`. `E₈` represents each of them `1814400` times, which is `A_4(T)`. A one-class
+  genus cannot see the difference.
+* **`E₈ ⊕ E₈` and `D₁₆⁺`, weight 8 (P5).** These are two classes in one genus. Their genus-two
+  theta coefficients agree, and both equal `A_8(T)`. The theta series of these two lattices agree
+  in genera 1, 2 and 3 and first differ in genus 4, by a multiple of Schottky's `J` (Igusa 1981;
+  S44's Schottky form).
+
+So the tower separates lattice classes only from genus four up, and the separating part is the cusp
+part (Siegel cusp forms), not the Eisenstein part. The Eisenstein part is the faithful image of the
+*genus* (the local data at every prime). The cusp part carries the classes; at weight 12 in genus
+one it is `τ(n)`, the defect in Cohen's relation in §3.
+
+## 6. Toward the four curves
+
+At the CM point the binary form is the norm form of `ℤ[i]`, `T = (1, 0, 1)`, with `Δ = −4`. Its
+singular series is `L(s − 1, χ₋₄)/(ζ(s)ζ(2s − 2))` (at odd primes; times the factor at 2).
+
+The character `χ₋₄` is the one by which Frobenius acts on the fourth curve `Γ_i` of
+`NS(E_i × E_i)`. S62's `GaloisTate` has Frobenius on `NS` as `diag(χ₋₄(p), 1, 1, 1)`. The same
+`L(s − 1, χ₋₄)` is the Néron–Severi factor of S62's central `L(H²(E_i × E_i), s)`.
+
+We record this as the starting point for the monodromy phase, not as a theorem: the genus-two
+Fourier coefficient at the norm form of the CM lattice carries exactly the quadratic character by
+which Galois moves the graph of complex multiplication (`Γ_i ↔ Γ_{−i}`), while `E × 0`, `0 × E` and
+`Δ` carry the trivial character.
+
+## 7. Next
+
+* **(a) Genus-`n` Veronese in Lean.** Rank-one symmetric matrices over `𝔽_p` are `λvvᵗ`, and
+  `S^{(n)}_T(p) = p#Q_T − #ℙ^{n−1}`. This is the tower rule as a theorem in every degree.
+* **(b) Bad primes.** The Hensel part at `p ∣ Δ` gives Kaufhold's `F_p`, and with it Cohen's full
+  `H(k − 1, N)`.
+* **(c) F5–F6 and W1.** The analytic assembly and Siegel–Weil at weight 4.
+* **(d) Monodromy.** The four curves through §6.
