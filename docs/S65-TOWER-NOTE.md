@@ -123,7 +123,35 @@ symmetric rank one ⇔ `λvvᵗ` (`rank_eq_one_iff_of_isSymm`), fibres are `𝔽
 For a diagonal form `Σ aᵢvᵢ²`, `p` odd, the Gauss-sum evaluation gives the table's closed form
 `χ((−1)^{n/2}∏aᵢ)p^{n/2} − 1` / `−1` (`genus_prime_rule_diag`), and the genus-two `S_T(p)` is the
 `n = 2` case on the nose (`plSum_eq_rankOne`). Script P3 checks `n = 2, 3, 4` against Katsurada
-and genus three at `3²`. The pattern of rungs is:
+and genus three at `3²`. **Climbing the powers in degree `n` (proved in Lean, `S65/GenusClimb.lean`, 30 Nov 2026).** Put
+`W_q(w) = Σ_{S ∈ Sym_n(ℤ/q)} w(ν(S/q)) e(⟨A, S⟩/q)` for any weight `w`, where `ν(S/q) = |S(ℤ/q)ⁿ|`.
+The coefficient of `X^j` in the local Siegel series is `c_j = W_{p^j}([ν = p^j])`. At a good prime
+(`p ∤ det(A + Aᵀ)`) the three moves of §2 work in `n` variables:
+
+* **Hensel along a tangent** (`hensel_sum`). Let `S ≢ 0 (mod p)` at level `p^{r+1}` with `r ≥ 1`.
+  Congruence by `g = 1 + p^r E_ik` is the translation `S ↦ S + p^r(E_ik S + S E_ki)`. It keeps `ν`
+  (`imCard_congr`) and multiplies the character by `e((ÃS̄)_ik/p)`. Since `Ã` is invertible mod `p`,
+  some entry of `ÃS̄` is nonzero, so each class mod `p` cancels.
+* **One level down** (`sum_red_zero`). `S ≡ 0` is `pS'`, with `ν(pS'/p^{r+1}) = ν(S'/p^r)` and the
+  same character.
+* So **`W_{p^{r+1}} = W_{p^r}` for `r ≥ 1`, for every weight** (`siegelW_collapse`). Every power
+  collapses to the prime (`siegelW_pow_eq_prime`), and there **`ν(S/p) = p^{rank S}`**
+  (`imCard_eq_pow_rank`).
+
+Consequences, for every `n` and every good `p`:
+
+* `c_j` is the rank-`j` character sum over `Sym_n(𝔽_p)` (`siegelCoeff_eq_rankSum`).
+* `c_j = 0` for `j > n` (`siegelCoeff_eq_zero_of_lt`).
+* `1 + Σ_{j=1}^{n} c_j = 0`, so `b_p(T, X)` has the factor `1 − X` in every degree
+  (`siegel_series_one`).
+* `(p − 1)c_1 = p·#{v ≠ 0 : Q_A(v) = 0} − (pⁿ − 1)` (`siegelCoeff_one_rule`).
+
+The whole climb in degree `n` is therefore a statement about `Sym_n(𝔽_p)` alone: a character sum
+graded by rank. Script `siegel_degree_n_collapse.py` checks `W_{p²} = W_p` by brute force for
+`n = 1, 2, 3` and sees it fail at bad primes. It also checks the rank sums against Katsurada's good
+factor for `n ≤ 4`. In genus two this matches §2: the rank-two sum is `−χp = S_T(p²)`.
+
+The pattern of rungs is:
 
 * **odd `n`.** No character. The tower adds the factor `ζ(2s − n + 1)^{−1}`.
 * **even `n`.** A new character `χ_T` with discriminant `(−1)^{n/2}det 2T`. Its `L(s − n/2, χ_T)`
@@ -168,9 +196,12 @@ which Galois moves the graph of complex multiplication (`Γ_i ↔ Γ_{−i}`), w
 
 ## 7. Next
 
-* **(a) Genus-`n` Veronese in Lean.** Done 30 Nov 2026 (`S65/GenusVeronese.lean`). Still open:
-  `ν(S/p) = p^{rank S}` in degree `n` and the degree-`n` prime powers (the climbing identity of §2
-  in `n` variables).
+* **(a) Genus-`n` Veronese and prime powers in Lean.** Done 30 Nov 2026 (`S65/GenusVeronese.lean`,
+  `S65/GenusClimb.lean`): `ν(S/p) = p^{rank S}`, the collapse of every power to the prime at good
+  `p`, `c_j` = rank-`j` sums, degree `≤ n`, the factor `1 − X`. Still open: the closed form of the
+  rank-`j` sums for `j ≥ 2` (Katsurada's `∏(1 − p^{2i}X²)/(1 − χp^{n/2}X)`, checked for `n ≤ 4`).
+  The route is to stratify `Sym_n(𝔽_p)` by rank and run the Gauss sums of `genus_prime_rule_diag`
+  on each stratum.
 * **(b) Bad primes.** The Hensel part at `p ∣ Δ` gives Kaufhold's `F_p`, and with it Cohen's full
   `H(k − 1, N)`.
 * **(c) F5–F6 and W1.** The analytic assembly and Siegel–Weil at weight 4.
