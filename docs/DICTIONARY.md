@@ -978,3 +978,32 @@ true as stated; it has witness lemmas. *Example:* `BSDInputs11Three`, with the M
 our coordinates, how they interact, what was tried, what failed and why, what works nearby, what is missing, what
 to read. *Example:* CS-L37, CS-Lef, CS-Integral in `docs/S52-PROGRESS.md`; CS-Cubes and CS-Bridge are closed sheets,
 kept as the plans that were followed.
+
+## 14. Key fact: the derivations of the Dirichlet algebra (30 Nov 2026)
+
+Lean: `tau-track/TauTrack/CauchyDirichlet/LogDerivation.lean` (commit `056996a`).
+
+- **Every completely additive function gives a derivation.** If `ℓ(mn) = ℓ(m) + ℓ(n)`, then
+  `D_ℓ f(n) = ℓ(n)f(n)` satisfies Leibniz for Dirichlet convolution: `D_ℓ(f ⋆ g) = D_ℓ f ⋆ g + f ⋆ D_ℓ g`
+  (`ellDerivation`). The reason is that `ℓ(n) = ℓ(a) + ℓ(b)` on every factorisation `n = ab`.
+- **`ℓ = log` is `−d/ds`.** `L(D_log f, s) = −L′(f, s)` (`LSeries_logDerivation`). It is the
+  Dirichlet-side partner of `θ = q d/dq` on the Cauchy algebra.
+- **`ℓ = v_p` is `θ` at one prime.** Under the Bell map at `p`, `D_{v_p}` is `θ = X d/dX`, and its Bell
+  series at every other prime is `0` (`bell_valDerivation`, `bell_valDerivation_of_ne`). So the Bell
+  isomorphism (Dirichlet algebra = ∏_p power series) turns `D_{v_p}` into the Euler operator on the `p`-th
+  factor.
+- **`D_log = Σ_p log p · D_{v_p}`** (`logDerivation_apply_eq_sum`). The log-derivation is a weighted sum
+  of one Euler operator per prime, with weights `log p`.
+- **`Λ = μ ⋆ D_log ζ`** (`vonMangoldt_eq_logDeriv_zeta`). Von Mangoldt's function is the logarithmic
+  derivative of `ζ` inside the algebra (`−ζ′/ζ = L(Λ)`, coefficient by coefficient). More generally,
+  `u ↦ u⁻¹ D u` turns products of units into sums (`logDeriv_mul`), so for any Euler product the
+  logarithmic derivative is a sum over primes.
+- `ℓ = Ω` (prime factors with multiplicity) gives a third derivation (`omegaDerivation`).
+
+Not the same object: Barbeau's arithmetic derivative `n′` (`p′ = 1`) is a derivation of multiplication
+on `ℕ`, not of the Dirichlet algebra. Mathlib, TauCeti and TauTrack had no derivation of the Dirichlet
+algebra before this: no Mathlib file mentions both `Derivation` and `ArithmeticFunction` (listing,
+30 Nov 2026).
+
+Classical: Dirichlet, von Mangoldt (`Λ = μ ⋆ log`), Cashwell–Everett (1959) for the power-series
+picture. The link stated here is the reading through the Bell map: `D_{v_p} = θ` at `p`.
