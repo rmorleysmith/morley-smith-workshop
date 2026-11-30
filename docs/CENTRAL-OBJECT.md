@@ -329,9 +329,24 @@ dictionary].
   series is `(1 − χX)/((1 − X)(1 − NX))` (`cohen_bell`), the factor of `ζ(s)ζ(s − 1)/L(s, χ)`, the
   Dirichlet series of `μχ ⋆ σ₁`. The statement holds for any `N`, so over `K⁺` with `ℤ[β]` maximal the
   factor at `𝔩` is that of `ζ_{K⁺}(s)ζ_{K⁺}(s − 1)/L_{K⁺}(s, χ)`.
-- *`τ(p)` term by term* [S, T4]. `H(4p − t²) = L(0, χ_{D_t})·Cohen(f_t)`, so
-  `τ(p) = −½Σ_t L(0, χ_{D_t})·Cohen(f_t)·P₁₂(t, p) − 1` (ten primes). Every term is Eisenstein-type:
-  an `L`-value, a Bell coefficient and a polynomial. `τ` is what their sum leaves.
+- *`τ(p)` term by term* [L, `Hub/TauTermByTerm.lean`; S, T4]. For every imaginary quadratic `K` of
+  discriminant `−n₀` and every `f ≥ 1`, `H(n₀f²) = (2h_K/w_K)·((μχ) ⋆ σ₁)(f)`
+  (`hurwitz_eq_cohenAF_of_imagQuadratic`, `Hub/HurwitzGeneral.lean`). Only the divisors `g ∣ f` contribute
+  (`dvd_of_sq_mul_eq`), and the roots of unity of `ℚ(i)`, `ℚ(√−3)` cancel against the unit index
+  (`weight_mul_index`, from TauCeti's `index_range_unitsMap_intAddMulOrder_mul_two`). With no field in
+  the statement, `H(n₀f²) = H(n₀)·((μχ_{−n₀}) ⋆ σ₁)(f)` (`hurwitz_eq_hurwitz_mul_cohenAF`), through
+  TauCeti's model `ℚ(√−n₀)`. So, with `4p − t² = n₀(t)c(t)²` (`exists_fundamental_decomposition`),
+  `Σ_t H(n₀(t))·((μχ_{−n₀(t)}) ⋆ σ₁)(c(t))·P₁₂(t, p) = −2τ(p) − 2` (`ramanujanTau_term_by_term`).
+  Every term is Eisenstein-type: the `L`-value `H(n₀) = L(0, χ_{−n₀})`, a Bell coefficient of
+  `ζ(s)ζ(s − 1)/L(s, χ)` and a polynomial. `τ` is what their sum leaves. Cohen's `H(r, N)` at `r = 1`
+  is this formula. At `r = k − 1` it gives the Siegel Eisenstein coefficients (Maass), which is how
+  S65 and `siegel_spinor_pencil.py` compute them.
+- *Euler's primes* [L, `Hub/EulerPrimes.lean`; S]. `4(n² + n + 41) − (2n + 1)² = 163`, so for a prime
+  `p = n² + n + 41` the `t = 2n + 1` term of `τ(p)` has `H(163) = 1` (`euler_term`, from TauCeti's class
+  number one). By Deuring that term is a single curve, the CM curve with `j = −640320³`. This is checked
+  for `n ≤ 6`, where it is the only `j` with `|a_p| = 2n + 1` (`harder_41_euler_163.py`, H3).
+  `euler_prime`: `n² + n + 41` is prime for `n ≤ 39`, because no prime below `41` divides it (each is
+  inert in `ℚ(√−163)`, Rabinowitsch's criterion for `h = 1`). At `n = 40` the value is `41²`.
 - *Framing.* The order sum, its Euler product and its Bell series are on the Eisenstein side: `ζ`,
   `L`, `σ` and the Siegel–Eisenstein local factors. The cusp forms are what the weighted moments leave
   after that side is taken out: `τ` at `|λ| = 10`, `χ₁₀` at `14`, `χ_{6,8}` at `16`, and the `χ₉`-type
@@ -365,14 +380,49 @@ after the Eisenstein side is taken out.
 | layer | `g = 1` | `g = 2` | `g = 3` | every `g` |
 |---|---|---|---|---|
 | Euler factor = pencil over `K⁺`; local RH ⇔ Hasse at each real place | `rh_genus_one_iff` [L] | `rh_genus_two_iff` [L] | `rh_weilOf_iff` [L] | `rh_weilOf_iff` [L] |
-| inside the interval = tempered; a real pair outside = Eisenstein/CAP | `eisenstein_genus_one` [L] | `rh_fails_of_real_pair` (Saito–Kurokawa) [L] | — | `pencil_root_outside` [L] |
-| count = `mass(O_K)` × order sum (Eisenstein side) | `H(n₀ℓ^{2a}) = h_K·Cohen` (`hurwitz_eq_cohen`) [L] | Cohen over `K⁺` and the order sum [S, 238 cases] | even part, 113 pairs [S] | AAGG with `τ_T = e` [C] |
+| inside the interval = tempered; a real pair outside = Eisenstein/CAP | `eisenstein_genus_one` [L] | `rh_fails_of_real_pair` (Saito–Kurokawa) [L]; `χ₁₀`, `χ₁₂`: `β²/4q = 9/8` at `p = 2` [S] | — | `pencil_root_outside` [L] |
+| count = `mass(O_K)` × order sum (Eisenstein side) | `H(n₀f²) = (2h_K/w_K)·((μχ) ⋆ σ₁)(f)`, every `K`, every `f` (`hurwitz_eq_cohenAF_of_imagQuadratic`) [L] | Cohen over `K⁺` and the order sum [S, 238 cases] | even part, 113 pairs [S] | AAGG with `τ_T = e` [C] |
 | order sum = Euler product; Bell series | `(1 − χX)/((1 − X)(1 − NX))`, `(μχ) ⋆ σ₁` (`cohen_bell`, `cohenAF_prime_pow`) [L] | Euler product [S]; over `K⁺` with `ℤ[β]` maximal, `ζ_{K⁺}ζ_{K⁺}(s−1)/L_{K⁺}` [C] | Euler product [S] | [C] |
 | total mass | `π/3`, `ζ(−1) = −1/12` | `ζ(−1)ζ(−3)` | `ζ(−1)ζ(−3)ζ(−5)` | `V_g = 2∏π^{−j}Γ(j)ζ(2j)` [L, S58]; Harder's `∏ζ(1 − 2j)` [source] |
 | twist `[−1]`: even and odd parts | odd part 0 (`−1 ∈ Aut E`) | odd part 0 (all hyperelliptic) | odd = Serre's obstruction [S] | split, `twist_twist`; odd moments see only `W⁻`, and `A_g` has none [L] |
 | cusp remainder in the moments | `τ` at the tenth moment (`ramanujanTau_eq_classNumber_sum` [L]; Birch [S]) | `τ` again at `|λ| = 10`; `χ₁₀` at 14; `χ_{6,8}` at 16 [source] | odd: `χ₉`-type at `|λ| = 17` [source] | — |
-| Ramanujan–Petersson for cusp forms | `ramanujan_iff_local_rh` [L]; true by Deligne [not in Lean]; `p = 2, 3` [L] | Weissauer, non-lifts [not in Lean] | — | open in general |
-| where Eisenstein meets cusp | `691 ∣ ζ(−11)`: `classNumber_sum_mod_691` [L]; S47, S55 | Harder's congruence modulo 41 at level one (from memory, to check) | — | — |
+| Ramanujan–Petersson for cusp forms | `ramanujan_iff_local_rh` [L]; true by Deligne [not in Lean]; `p = 2, 3` [L] | Weissauer, non-lifts [not in Lean]; the weight-20 non-lift at `p = 2, 3` [S] | — | open in general |
+| where Eisenstein meets cusp | `691 ∣ ζ(−11)`: `classNumber_sum_mod_691` [L]; S47, S55 | Harder's congruence modulo 41: `41 ∣ Λ(ΔE₁₀, 14)` [S]; the congruence is Harder's [source] | — | — |
+
+*Siegel spinors* [S, `scripts/numerics/siegel_spinor_pencil.py`]. The genus-two spinor factor
+`Q_p(X) = 1 − λ(p)X + (λ(p)² − λ(p²) − p^{2k−4})X² − p^{2k−3}λ(p)X³ + p^{4k−6}X⁴` is a pencil of weight
+`q = p^{2k−3}` over the two roots `β` of `P⁺`. Everything here is built from scratch:
+- Siegel Eisenstein coefficients from Maass's formula through Cohen's `H(k − 1, N)`;
+- Igusa's `χ₁₀ ∝ E₄E₆ − E₁₀` and `χ₁₂ ∝ 441E₄³ + 250E₆² − 691E₁₂`;
+- `T(p)` on Fourier coefficients;
+- Andrianov's rationality `Σ_d a(p^dT)X^d = a(T)(1 − p^{k−2}X)(1 − χ(p)p^{k−2}X)/Q_p(X)` at `h = 1`
+  forms `T`. Its numerator was read off from `χ₁₀` at four forms and checked on `χ₁₂` and on the
+  non-lift.
+
+The results:
+- `χ₁₀` and `χ₁₂` are the Saito–Kurokawa lifts of `ΔE₆` and `ΔE₁₀`: `λ(2) = 240` and `2784`. Their
+  factors have `|α|²/q = ½, 1, 1, 2`, and one `β` at `β²/4q = (p + 1)²/4p` lies outside
+  (`pencil_root_outside`).
+- `S₂₀ = ⟨χ₁₀², E₄²χ₁₂, E₄E₆χ₁₀⟩` has `T(2)` characteristic polynomial
+  `(x + 840960)(x² − 1378464x + 328189501440)`. The quadratic is `T₂` on `S₃₈` shifted by `2¹⁹ + 2¹⁸`
+  (the lifts). The linear factor is the non-lift, with `λ(2) = −840960` and `λ(3) = 346935960`
+  (Kurokawa's values). All four roots lie on `|α|² = p³⁷` at `p = 2, 3`, and both `β` lie inside
+  (`β²/4q = 0.054, 0.81` and `0.44, 0.16`).
+
+So the pencil does sort lifts from non-lifts at level one, prime by prime.
+
+*Three primes from `L`-values* [S, `harder_41_euler_163.py`]. For `f = ΔE₁₀` with
+`Λ(s) = Γ(s)L(f, s)/(2π)^s`:
+- `Λ(14)/Λ(20) = 41/13680`. This `41` is Harder's prime at `s = j + k = 14`, `(j, k) = (4, 10)`. Faber
+  and van der Geer checked the congruence `λ_F(p) ≡ p⁸ + a_f(p) + p¹³ (mod 41)` for `F ∈ S_{4,10}` for
+  `p ≤ 37`. Atobe–Chida–Ibukiyama–Katsurada–Yamauchi prove a stronger congruence under conditions that
+  can be checked in examples; whether this case was checked there was not confirmed.
+- The odd ratios all carry `131·593`, the primes of `B₂₂ = 11·131·593/138`. This is the weight-22
+  analogue of Ramanujan's `691`: `a_f(n) ≡ σ₂₁(n) (mod 131·593)`, checked for `n ≤ 50`. It is also the
+  constant in Igusa's normalisation of `χ₁₂`.
+- Euler's `41 = (163 + 1)/4` comes from `h(−163) = L(0, χ_{−163}) = 1`. Both `41`s come from
+  `L`-values, an Eisenstein-type class number in Euler's case and a cusp-form critical value in
+  Harder's. No relation between them is known, so the shared `41` is a coincidence of small primes.
 
 *What this says about RH.*
 - **The local statement is the pencil.** For each Euler factor, the Riemann hypothesis (Weil for
@@ -448,9 +498,14 @@ line becomes a `2g × 2g` index, and Weil's theorem says it is positive (G5).
 - **[C, G10]** `τ_T = e` for the CM torus, and the local identity (∗) for `g ≥ 2`. Test it with a
   genus-three `P` that has `e = 2` and `w_K = 2`, if one exists, or with Li–Rüd's appendix to AAGG
   (not yet read). In genus two, test it by counting `ν_ℓ` in `GSp₄(ℤ/ℓⁿ)` at `ℓ = 2, 3`.
-- **[L, G10–G11, partly done]** `H(n₀ℓ^{2a}) = h_K·Cohen` is in Lean for `n₀` squarefree,
-  `w_K = 2`, one prime (`Hub/HurwitzTower.lean`). Still open: `n₀ = 4m`, several primes in `f` (by
-  multiplicativity), and `w_K = 4, 6` (the unit index `w_K/2`). With those done, T4 becomes a theorem.
+- **[L, G10–G11, done 30 Nov 2026]** `H(n₀f²) = (2h_K/w_K)·((μχ) ⋆ σ₁)(f)` for every imaginary
+  quadratic field and every `f`, and `τ(p)` term by term (`Hub/HurwitzGeneral.lean`,
+  `Hub/TauTermByTerm.lean`). Next: Kronecker–Hurwitz `Σ_t H(4p − t²) = 2p` with Popa–Zagier's
+  augmentation, so that the Deuring weights sum to `p` in Lean.
+- **[S → L, G11]** The genus-two spinor factor in Lean: `Q_p` as `weilOf` of `P⁺`, and the
+  Saito–Kurokawa factorisation from a lift's `λ(p)`, `λ(p²)`. The numerics are in
+  `siegel_spinor_pencil.py`. The vector-valued `χ_{6,8}`, and Harder's `S_{4,10}`, need Taïbi's or
+  Cléry–van der Geer's tables, or covariants.
 - **[S → C, G10]** The Bell series over `K⁺` when `ℤ[β]` is not maximal. There the local order sum
   depends on the lattice of orders at `𝔩`, not only on `N𝔩` and the exponent, so the local factor may
   be a new rational function. This needs the local sums `Σ_𝔩` from `order_sum_local_densities.py`,

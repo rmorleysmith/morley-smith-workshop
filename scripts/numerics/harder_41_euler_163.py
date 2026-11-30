@@ -6,7 +6,9 @@ H1. f = Delta*E10, the newform of weight 22 and level 1. With Lambda(s) = Gamma(
     41 divides the critical value at s = 14 = j + k for (j, k) = (4, 10). This is the prime in Harder's
     congruence (2003): a vector-valued Siegel eigenform F in S_{4,10}(Sp4(Z)) with
         lambda_F(p) = p^8 + a_f(p) + p^13  (mod 41).
-    It was checked by Faber and van der Geer, and proved by Atobe, Chida, Ibukiyama, Katsurada and Yamauchi.
+    Faber and van der Geer checked it for p <= 37. Atobe, Chida, Ibukiyama, Katsurada and Yamauchi
+    (Harder's conjecture I, JMSJ 2023; II, arXiv 2306.07582) prove a stronger congruence under conditions
+    checkable in examples; whether this case was verified there is not checked here.
     The congruence itself needs eigenvalues of a vector-valued form and is not computed here.
 H2. The odd ratios Lambda(s)/Lambda(21) all carry 131 * 593. These primes divide the numerator of
     B_22 = 854513/138 = 11 * 131 * 593/138. They are the weight-22 analogue of Ramanujan's 691: the
