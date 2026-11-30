@@ -37,6 +37,8 @@ become theorems, what we already have, and the order of work.
     transformation law of theta constants with characteristics.
   - B3, Hecke's trick for `E₆⁽²⁾`: analytic continuation in `s` of `det(Im Z)^s E_k`.
   B1 gives the lifts and their eigenvalues together (see D′), so it is the recommended route.
+  **B1 done 30 Nov 2026 as a construction** (`Siegel/MaassLift.lean`, see below); `φ_{10,1}`,
+  `φ_{12,1}` as inputs are still open.
 - **C. A finite criterion.** To prove `T(2)F = λF` from finitely many coefficients one needs either
   `dim S₂₀ = 3` (Igusa's structure theorem, `M_* = ℂ[E₄, E₆, χ₁₀, χ₁₂] ⊕ χ₃₅·(…)`), or a
   degree-two Sturm bound (Poor–Yuen: a form is determined by its coefficients of small dyadic trace).
@@ -90,12 +92,55 @@ In Lean (`TauTrack/Siegel/MaassHecke.lean`, standard axioms only), at every prim
 The theorem is conditional on two inputs only: that `F` exists as a Siegel form (B1), and that `c` is
 Kohnen-eigen (for `χ₁₀`, `χ₁₂`: the half-integral weight forms attached to `ΔE₆`, `ΔE₁₀`).
 
+## B1 in detail (Lean, 30 Nov 2026)
+
+`Siegel/FourierSeriesForm.lean` (the analytic half, any coefficients):
+- `PSDSupported A`, `PolyBounded A`: `A(n, r, m) = 0` off `n, m ≥ 0`, `r² ≤ 4nm`, and
+  `|A| ≤ C(1 + |n| + |m|)^K`;
+- `le_pair`: `Im Z ≥ c·1` gives `nY₀₀ + rY₀₁ + mY₁₁ ≥ c(n + m)` on positive semidefinite `(n, r, m)`;
+  with `|r| ≤ n + m` the terms are dominated by `(1 + n + m)^K e^{−πc(|n| + |r| + |m|)}`
+  (`summable_maj`);
+- `fser A`, `hasSum_fser`, `isHolomorphic_fser` (term-by-term `HasFDerivAt`, as for theta),
+  `isBoundedAtInfinity_fser`, `slash_gT_fser` (translations), `slash_gU_fser` (`Z ↦ UZUᵀ`, even
+  weight, when `A ∘ conjT U = A`; `conjT U` is `T ↦ UᵀTU` on binary forms).
+
+`Siegel/MaassLift.lean`. The inputs are:
+- `φ : JacobiForm k 1` with coefficients `c(n, r) = c₀(4n − r²)` (`jc c₀`);
+- `k` even, `k ≥ 1`;
+- `c₀(N) = 0` for `N ≤ 0`;
+- `|c₀(N)| ≤ C(1 + |N|)^K`.
+
+The results:
+- `psdSupported_maassG`, `polyBounded_maassG`: Maass's coefficients `maassG k c₀` satisfy both
+  analytic conditions;
+- `maassG_conjT`: they are `GL₂(ℤ)`-invariant (content `cont3_conjT`, discriminant `disc3_conjT`, and
+  the sign of `n` on definite forms, `pos_conjT`);
+- `coefV_eq_maassG`, `hasSum_fj_lift`: **`F(Z) = Σ_{m ≥ 1} (V_m φ)(τ, z) e^{2πimτ′}`**;
+- `slash_S1_fser`: the embedded `S` on `τ`; the factor `e^{2πim z²/τ}` of the index-`m` law of
+  `V_m φ` (`JacobiForm.V`) cancels the shift `τ′ ↦ τ′ − z²/τ`;
+- `gJ_eq`: `J = S₁ W S₁ W` with `W` the swap `τ ↔ τ′`; so the generators of `Sp₄(ℤ)` all act
+  trivially (`slash_maassG_of_mem`, `standardSubgroup_eq_top`);
+- **`maassLift … : SiegelModularForm (Fin 2) k`**, `coeff₂_maassLift` (its coefficients are
+  `maassG k c₀`), and **`hecke_maassLift`**: if `c₀` is Kohnen-eigen at `p` with eigenvalue `a`, then
+  `T(p)` acts by `a + p^{k−1} + p^{k−2}`.
+
+What `χ₁₀ = V(φ_{10,1})` and `χ₁₂ = V(φ_{12,1})` still need:
+- **B1a.** `φ_{10,1} = η¹⁸ϑ₁(τ, z)²` (Eichler–Zagier Theorem 3.6) and `φ_{12,1}` as `JacobiForm`s,
+  with `c(n, r) = c₀(4n − r²)` and polynomial growth of `c₀`.
+  - Index one: `c(n, r)` depends only on `4n − r²`, by the elliptic law and the uniqueness of
+    Jacobi–Fourier coefficients.
+  - Growth: Hecke's bound for Jacobi cusp forms, or directly from the product formula.
+- **B1b.** That `c₀` is Kohnen-eigen. One route is `dim J^{cusp}_{k,1} = 1` for `k = 10, 12` plus a Jacobi
+  Hecke operator preserving it (Eichler–Zagier §4). The other is Kohnen's isomorphism with
+  `S_{k−1/2}^+` and Hecke theory there.
+
 ## Order
 
 1. A — done.
 2. D′ — done 30 Nov 2026 (`hecke_eq_smul_of_maass`): the Saito–Kurokawa eigenvalue
    `λ(p) = a + p^{k−1} + p^{k−2}` from the coefficients, for any Maass form, at every prime.
-3. B1: the Maass lift as a `SiegelModularForm`, then `χ₁₀`, `χ₁₂` as lifts.
+3. B1 — the lift as a `SiegelModularForm` done 30 Nov 2026 (`maassLift`, `hecke_maassLift`); next
+   B1a (`φ_{10,1}`, `φ_{12,1}`) and B1b (Kohnen-eigen), then `χ₁₀`, `χ₁₂` as lifts.
 4. D: Eisenstein coefficients (S65 F5–F7), or the coefficients of `χ₁₀` through the lift.
 5. C: `dim S₂₀ = 3`, then the non-lift and its `λ(2) = −840960` as a theorem.
 

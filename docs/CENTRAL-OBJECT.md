@@ -521,8 +521,9 @@ line becomes a `2g × 2g` index, and Weil's theorem says it is positive (G5).
 - **[L, G11, done 30 Nov 2026]** The genus-two spinor factor in Lean (`Hub/SpinorFactor.lean`).
   Still open: the Siegel forms themselves in Lean (TauCeti has `SiegelModularForm`, and S62 has
   `E⁽²⁾_k`), which would turn the eigenvalue inputs into theorems. Done 30 Nov 2026: stage A
-  (`coeff₂_mul_eq_sum`) and D′ (`hecke_eq_smul_of_maass`); next B1, the Maass lift as a
-  `SiegelModularForm` (`docs/SIEGEL-EIGEN-ROUTE.md`). The vector-valued `χ_{6,8}`, and
+  (`coeff₂_mul_eq_sum`), D′ (`hecke_eq_smul_of_maass`) and B1, the Maass lift as a
+  `SiegelModularForm` (`maassLift`, `hecke_maassLift`). Next: `φ_{10,1} = η¹⁸ϑ₁²` and `φ_{12,1}` as
+  inputs, and the Kohnen-eigen property of their `c₀` (`docs/SIEGEL-EIGEN-ROUTE.md`, B1a–B1b). The vector-valued `χ_{6,8}`, and
   Harder's `S_{4,10}`, need Taïbi's or Cléry–van der Geer's tables, or covariants.
 - **[S → C, G10]** The Bell series over `K⁺` when `ℤ[β]` is not maximal. There the local order sum
   depends on the lattice of orders at `𝔩`, not only on `N𝔩` and the exponent, so the local factor may
