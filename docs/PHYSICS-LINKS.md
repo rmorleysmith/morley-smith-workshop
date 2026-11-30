@@ -491,6 +491,20 @@ do meet: the spinor of ten dimensions has 16 real components, and in four dimens
 - **Goes with** B1 (heterotic strings, `E₈` level one by the same Frenkel–Kac construction) and B5 of
   `docs/TAU-BOSONS-FERMIONS.md`.
 
+### A28. The quadratic twist as a `ℤ/2` grading: an even mass and an odd obstruction (S66 G9, 30 Nov 2026)
+
+- **Mathematics** (`[Lean]` `Hub/TwistSplit.lean`; `[script]` `genus_three_twist.py`). The twist `π ↦ −π` is
+  multiplication by the Teichmüller vector `[−1]`, an involution, so every count of curves splits as
+  `W = W⁺ + W⁻`. In genus three over `𝔽₃` the even part is the mass of principally polarised threefolds,
+  Cohen's `H` over the cubic `K⁺` (all 113 ordinary pairs). The odd part is Serre's obstruction (nonzero
+  for 96 of the pairs). Hyperelliptic curves are purely even.
+- **Physics.** A `ℤ/2` grading with an operator `(−1)^F` splits a partition function into a bosonic and a
+  fermionic part, and only the graded trace sees the odd sector. Here the even sector is the
+  Eisenstein-like class number, and the odd sector is the obstruction, which Lachaud, Ritzenthaler and
+  Zykin detect with Klein's form `χ₁₈`. This is a parallel only.
+- **Goes with** A25 (the two singleton parities), S49 (`(−1)^F` on cohomology) and
+  `docs/TAU-BOSONS-FERMIONS.md`.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691

@@ -183,6 +183,53 @@ for every genus, `Hub/RelativePencil.lean`].
   carries the count, the local factor is our genus-one `cohen_G` at `N𝔩`, and orders with non-maximal
   real part enter with the real-order weight `[O_{K⁺} : O₊]/u(O₊)`.
 
+**G9. Genus three: the twist splits the count, and the even part is Cohen over the cubic `K⁺`** [S,
+`scripts/numerics/genus_three_count.py`, `genus_three_twist.py`, `cm_orders.py`; L for the twist,
+`Hub/TwistSplit.lean`].
+- *Enumeration* [S]. All genus-three curves over `𝔽₃` are counted, each weighted by `1/#Aut`:
+  hyperelliptic `y² = f` (mass `3⁵ = 243`) and smooth plane quartics (mass `3⁶ + 1 = 730`). Each is
+  grouped by its Frobenius polynomial, computed from `#C(𝔽₃)`, `#C(𝔽₉)` and `#C(𝔽₂₇)`.
+- *The twist* [L]. The quadratic twist `π ↦ −π` is `T ↦ −T` on local factors, which is multiplication
+  by the Teichmüller vector `[−1]` (`twist_witt`), an involution (`twist_twist`). On `P⁺` it is
+  `β ↦ −β` (`weilOf_twist`), and RH is twist-invariant (`rh_twist_iff`). Any count splits uniquely as
+  `W = W⁺ + W⁻`, even plus odd (`even_add_odd`, `split_unique`).
+- *Why the twist is needed.* A non-hyperelliptic Jacobian over `𝔽̄_q` comes down to `𝔽_q` either as
+  itself or as its twist (Serre's obstruction), and `Aut(Jac C) = Aut(C) × {±1}`. Hyperelliptic counts
+  are twist-even (checked). So:
+  - the **even part** `W⁺(P) = W_h(P) + ½(W_q(P) + W_q(P(−x)))` is the mass of principally polarised
+    threefolds with Frobenius `P`;
+  - the **odd part** `W⁻(P) = ½(W_q(P) − W_q(P(−x)))` is the obstruction.
+- *Even part = Cohen over `K⁺`* [S]. For all 113 ordinary irreducible twist pairs (all have `w_K = 2`):
+
+  `W⁺(P) = mass(O_K)·Σ_O [O_{K⁺} : O₊]·u(O)/u(O₊) − [s₁ = s₂ = 0]·H(4q³ − s₃²)/6`.
+
+  Here `mass(O_K) = e·h⁻/(Qw) = (e/8)·L_{K⁺}(0, χ_{K/K⁺})`, and the sum runs over the relative quadratic
+  orders, as in G8. In the 96 cases with `ℤ[β] = O_{K⁺}`, this is `(e/8)·H_{K⁺}(β² − 4q)`, Cohen's
+  function over the cubic field. The last term removes the Weil restrictions of elliptic curves from
+  `𝔽₂₇`.
+- *Odd part* [S]. `W⁻ ≠ 0` for 96 of the 113 pairs, and `|W⁻| ≤ ½(W_q(P) + W_q(P(−x)))` always. In 63
+  pairs every non-hyperelliptic class lies on one side. The odd part is not a class number: Lachaud,
+  Ritzenthaler and Zykin (2010) detect the obstruction by whether Klein's form `χ₁₈` takes a square
+  value.
+- *All genera.* The pattern through `g = 1, 2, 3` is the following.
+  - The real Weil polynomial puts every genus in genus one over `K⁺` [L, `rh_weilOf_iff`].
+  - The twist-even mass of principally polarised varieties with Frobenius `P` (`w_K = 2`) is
+    `(e/2^g)·L_{K⁺}(0, χ_{K/K⁺})·Σ_O [O_{K⁺} : O₊]·u(O)/u(O₊)` [S at `g ≤ 3`, C beyond]. That is
+    Cohen's `H` over the totally real field `K⁺` when `ℤ[β]` is maximal.
+  - From `g = 4` on, Jacobians are a thin subset of the principally polarised varieties, so the
+    statement is about polarised varieties, not curves.
+  - Achter, Altuğ, Garcia and Gordon (2023) count principally polarised varieties in an isogeny
+    class, in every genus, by Frobenius densities on `GSp_{2g}`. Our order sum is a class-number reading
+    of the same mass.
+- Credits:
+  - Serre for the obstruction, and Lauter's appendix (2001);
+  - Lachaud–Ritzenthaler–Zykin (2010);
+  - Bergström for point counts on moduli of genus three (the totals `q⁵` and `q⁶ + 1`);
+  - Achter–Altuğ–Garcia–Gordon (2023, [Algebra & Number Theory 17:7](https://msp.org/ant/2023/17-7/p01.xhtml));
+  - Cohen (1975).
+  Our links: the twist as the Teichmüller vector `[−1]`, the even/odd split as the mechanism, and
+  Cohen over the real cubic `K⁺` as the even part.
+
 ## 3. The bookkeeping layer: local factors are Witt vectors
 
 `Hub/LocalFactors.lean` [L] places every local factor of the tree in the big Witt ring
@@ -225,11 +272,11 @@ line becomes a `2g × 2g` index, and Weil's theorem says it is positive (G5).
 - **[S → L, G8]** The genus-two count as Cohen's `H` over `K⁺`: exact for `w_K = 2`. Open: the `w_K > 2`
   correction via Howe's obstruction, and a proof of the order sum (Deligne's modules plus Shimura's
   class groups of relative quadratic orders).
-- **[next, all genera]** Genus three: `K⁺` cubic, predicted mass `e·Σ_O(…)·L_{K⁺}(0, χ)/8`. Two
-  differences from genus two: a principally polarised threefold over `𝔽_q` that is a Jacobian over
-  `𝔽̄_q` is a Jacobian over `𝔽_q` either of itself or of its quadratic twist (Serre's obstruction),
-  and the non-Jacobians are again products and Weil restrictions. Test: count plane quartics and
-  hyperelliptic genus-3 curves over `𝔽₃` by `P_C`.
+- **[open, G9]** The odd part `W⁻` in genus three: a formula through `χ₁₈` or through the Shimura class
+  group's action on the obstruction sign; `𝔽₅` would need about `3·10¹⁰` quartics, so a sampled or
+  orbit-wise count.
+- **[C, all genera]** The even mass `(e/2^g)·L_{K⁺}(0, χ)·Σ_O(…)` for every `g` against
+  Achter–Altuğ–Garcia–Gordon's density formula: the local factors should match ours order by order.
 - **[L target, G4]** `N_T(p^K)` equals the number of `End`-stable cyclic subgroups of order `p^K`, in
   Lean, through TauCeti's `cyclicIsogenyPolynomial` (primitive matrices of determinant `p^K`).
 - **[L target, G3]** The count of curves by trace (Deuring), via TauCeti's point counts, against our
@@ -247,7 +294,8 @@ Credits:
 - Shioda–Mitani (1974) for binary forms as transcendental lattices;
 - Deligne (1969), Shimura–Taniyama, Gekeler (2003) and Achter–Williams (2015) for G7;
 - Cohen (1975, totally real fields), Howe (1995) and Marseglia (2021) for G8;
+- Serre, Lauter (2001), Lachaud–Ritzenthaler–Zykin (2010), Bergström and Achter–Altuğ–Garcia–Gordon (2023) for G9;
 - TauCeti for the degree form and the Hasse bound in Lean.
 
-No novelty is claimed. The links named G1–G8 are the routes by which our constructions reach these
+No novelty is claimed. The links named G1–G9 are the routes by which our constructions reach these
 results.
