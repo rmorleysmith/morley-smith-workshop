@@ -29,7 +29,9 @@ of `docs/CENTRAL-OBJECT.md` G5. For `g = 1` it is `(1, a, q)`.
 So the Riemann hypothesis for a curve over `𝔽_q` is exactly **"the higher Frobenius pencil is a Siegel
 index"**, meaning a positive semi-definite form, which is the condition for it to index a Fourier
 coefficient. In genus one (`rh_genus_one_iff`, `frobenius_rh`) the pencil is `T_E = (1, a, q)`, and
-TauCeti's Hasse bound gives `|α|² = q` for both Frobenius eigenvalues.
+TauCeti's Hasse bound gives `|α|² = q` for both Frobenius eigenvalues. In genus two
+(`rh_genus_two_iff`) the pencil over `K⁺ = ℚ(π + p/π)` is a genus-one index `(1, β, p)`, and RH is
+Hasse's bound for it at both real places of `K⁺`.
 
 Credits: the theorem for curves is Weil's (1948), and the positivity of the Rosati form is his route. The
 equivalence "RH ⇔ positivity of a quadratic form" is the shape of Weil's explicit-formula criterion for
@@ -211,5 +213,68 @@ theorem frobenius_rh {F : Type*} [Field F] [Finite F] (W : WeierstrassCurve F) (
     normSq α = (Nat.card F : ℝ) := by
   refine (rh_genus_one_iff (a := (W.frobeniusTrace : ℝ))).mp ?_ α (by exact_mod_cast hα)
   exact_mod_cast W.frobeniusTrace_sq_le_four_mul_card
+
+/-! ### Genus two: the pencil over `K⁺` is a genus-one pencil
+
+For `P(X) = X⁴ − s₁X³ + s₂X² − p s₁X + p²`, put `β = π + p/π`. Then `P(α) = α²·P⁺(α + p/α)` with
+`P⁺(Y) = Y² − s₁Y + (s₂ − 2p)` (`weil2_eq`), and `π` is a root of `X² − βX + p` over `K⁺ = ℚ(β)`. So
+the genus-two Frobenius pencil is the genus-one index `(1, β, p)` over the real quadratic field `K⁺`,
+and RH for the curve is Hasse's bound at both real places of `K⁺` (`rh_genus_two_iff`). The count of
+curves with a given `P` follows the same reading: it is a genus-one class number over `K⁺`
+(`scripts/numerics/genus_two_count.py`, C3; `docs/CENTRAL-OBJECT.md` G7). -/
+
+/-- The genus-two Weil polynomial `X⁴ − s₁X³ + s₂X² − p s₁X + p²` at `α`. -/
+def weil2 (p s₁ s₂ : ℝ) (α : ℂ) : ℂ :=
+  α ^ 4 - s₁ * α ^ 3 + s₂ * α ^ 2 - p * s₁ * α + p ^ 2
+
+/-- The real Weil polynomial `Y² − s₁Y + (s₂ − 2p)` of `β = π + p/π`. -/
+def weil2Plus (p s₁ s₂ : ℝ) (β : ℂ) : ℂ := β ^ 2 - s₁ * β + (s₂ - 2 * p)
+
+theorem weil2_eq (p s₁ s₂ : ℝ) {α : ℂ} (hα : α ≠ 0) :
+    weil2 p s₁ s₂ α = α ^ 2 * weil2Plus p s₁ s₂ (α + p / α) := by
+  unfold weil2 weil2Plus
+  field_simp
+  ring
+
+/-- **Genus two is genus one over `K⁺`.** All roots of the Weil polynomial lie on `|α|² = p` if and
+only if every root `β` of `Y² − s₁Y + (s₂ − 2p)` is real with `β² ≤ 4p`: the relative index
+`(1, β, p)` over `K⁺ = ℚ(β)` is positive at both real places. -/
+theorem rh_genus_two_iff {p : ℝ} (hp : 0 < p) (s₁ s₂ : ℝ) :
+    (∀ α : ℂ, weil2 p s₁ s₂ α = 0 → normSq α = p) ↔
+      ∀ β : ℂ, weil2Plus p s₁ s₂ β = 0 → β.im = 0 ∧ β.re ^ 2 ≤ 4 * p := by
+  constructor
+  · intro h β hβ
+    -- a root `α` of `X² − βX + p`
+    obtain ⟨δ, hδ⟩ := IsAlgClosed.exists_pow_nat_eq (β ^ 2 - 4 * p) two_pos
+    set α := (β + δ) / 2 with hαdef
+    have hquad : α ^ 2 - β * α + p = 0 := by
+      rw [hαdef]; linear_combination (1 / 4 : ℂ) * hδ
+    have hα0 : α ≠ 0 := by
+      rintro h0; rw [h0] at hquad; simp at hquad; exact hp.ne' hquad
+    have hsum : α + p / α = β := by
+      field_simp; linear_combination hquad
+    have hroot : weil2 p s₁ s₂ α = 0 := by
+      rw [weil2_eq p s₁ s₂ hα0, hsum, hβ, mul_zero]
+    have hn := h α hroot
+    have hconj : (p : ℂ) / α = starRingEnd ℂ α := by
+      rw [div_eq_iff hα0, mul_comm, mul_conj, hn]
+    rw [hconj] at hsum
+    rw [← hsum, add_conj]
+    refine ⟨by simp, ?_⟩
+    simp only [ofReal_re]
+    have : α.re ^ 2 ≤ normSq α := by rw [normSq_apply]; nlinarith [sq_nonneg α.im]
+    nlinarith
+  · intro h α hα
+    have hα0 : α ≠ 0 := by
+      rintro rfl; simp [weil2] at hα; exact hp.ne' hα
+    set β := α + p / α
+    have hβ : weil2Plus p s₁ s₂ β = 0 := by
+      rw [weil2_eq p s₁ s₂ hα0] at hα
+      exact (mul_eq_zero.mp hα).resolve_left (pow_ne_zero _ hα0)
+    obtain ⟨him, hle⟩ := h β hβ
+    have hβr : β = (β.re : ℂ) := Complex.ext (by simp) (by simp [him])
+    have hquad : α ^ 2 - (β.re : ℂ) * α + p = 0 := by
+      rw [← hβr]; simp only [β]; field_simp; ring
+    exact (rh_genus_one_iff (a := β.re) (q := p)).mp hle α hquad
 
 end TauTrack.Hub
