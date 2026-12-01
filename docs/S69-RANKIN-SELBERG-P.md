@@ -262,8 +262,8 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
        them (`eq_of_eq_on_re_gt`).
      - **`completedTwist_eta_two_sub`**: with `Z = 144z`,
        `Λ_η(Z, 2 − s) = 36^{2−s} · 2i Z̄ 4^{−s} [Λ_B(−1/(36z), s) + 3^{s−2} Λ_B(−1/(12z), s)]`.
-       So the dual of `E_η` is the level-4 `χ₋₄` series at the points `W₁₄₄z/4`-scaled
-       (`−1/(36z) = 4·W₁₄₄z`) and `−1/(12z) = 4·W₄₈z` (`coe_dualPt`, `coe_dualPt3`).
+       So the dual of `E_η` is the level-4 `χ₋₄` series at the points `−1/(36z) = 4·W₁₄₄z` and
+       `−1/(12z) = 4·W₄₈z` (`coe_dualPt`, `coe_dualPt3`).
      - Standard axioms only.
    - **5(b) Continuation (next).** `𝓘` is entire.
      - `twistFEPair` is a strong pair (the `(0,0)` term has `P = 0`), so
