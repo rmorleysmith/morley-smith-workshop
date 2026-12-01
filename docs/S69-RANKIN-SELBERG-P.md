@@ -265,17 +265,35 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
        So the dual of `E_η` is the level-4 `χ₋₄` series at the points `−1/(36z) = 4·W₁₄₄z` and
        `−1/(12z) = 4·W₄₈z` (`coe_dualPt`, `coe_dualPt3`).
      - Standard axioms only.
-   - **5(b) Continuation (next).** `𝓘` is entire.
-     - `twistFEPair` is a strong pair (the `(0,0)` term has `P = 0`), so
-       `Λ_η(Z, s) = ∫₀^∞ θ_η(Z, t) t^{s−1} dt` for every `s`.
-     - Bound on `D₁₄₄ = ⋃ γ_q⁻¹ F`:
-       `|f₁ f̄₂ y³ · y^{−1} θ_η(144z, t)| ≤ 12 (|f₁|y)(|f₂|y^{3/2}) Σ_{v≠0} Q^{1/2} e^{−πtQ}`.
-       Here `|P_{144z}| = 12√y Q^{1/2}`, and every factor on the right is invariant under `Γ₀(144)`.
-     - On each translate, `f_i|γ_q` decays exponentially (Mathlib's `CuspForm.translate` and the
-       decay at `i∞`). On the standard domain `F`, `Q_w(c, d) ≥ ½(c²y + d²/y)`. Together these give
-       `∫_{D₁₄₄} |…| dμ ≤ C_N t^{−N}` for `t ≥ 1`; for `t ≤ 1` use `θ_η(t) = t^{−2}N^{−1}θ_{η'}(1/t)`.
-     - Fubini then gives the entire Mellin transform. With 5(a) this continues
-       `L(2s − 1, η) Σ aₙb̄ₙ n^{−s−1}` to an entire function after completion.
+   - **5(b) Continuation. Done 1 Dec 2026** (`S69/ShimuraKernel`, `S69/ShimuraContinuation`).
+     The integral is continued as a whole, through the integrated theta function
+     `Θ_I(φ, t) = ∫_{D₁₄₄} H(z) y^{−1} G_φ(144z, t) dμ` (`shimuraTheta`), `H = f₁ f̄₂ y³`.
+     - **Cusp decay at every cusp** (`petAt_isBigO`, `isKernel_petAt`): for a cusp form `f` on an
+       arithmetic group and `γ ∈ SL(2, ℤ)`, `|f(γw)|² Im(γw)^k = O(Im(w)^t)` at `i∞` for every `t`
+       (Mathlib's `CuspForm.translate`, `petersson_exp_decay_left`,
+       `exists_bound_fundamental_domain_of_isBigO`), so it is a Rankin–Selberg kernel in the sense
+       of `RankinSelberg/Kernel`.
+     - **The theta bound** (`norm_thetaFE_smul_le`): for `Z = Nγw`,
+       `|G_φ(Z, t)| ≤ (Σ|φ|) √(Im Z) (πt/N)^{−1/2} (Θ_w(t/(2N²)) − 1)`. Here
+       `Q_Z(c, d) = Q_w((Nc, d)γ)/N` (`qf_scalePt_smul`), the lattice map is injective
+       (`injective_vecMul_scale`), and `√q e^{−aq} ≤ a^{−1/2} e^{−aq/2}` (`sqrt_mul_exp_le`).
+     - **Domination** (`lintegral_thetaIntegrand_le`): `D₁₄₄` is the union of the `γ_q𝒟ᵒ` over the
+       cosets of `Γ̄₀(144)` (finite index, `cosetLift`). With `2ab ≤ a² + b²` for `a = |f₁|y`,
+       `b = |f₂|y^{3/2}`, `∫_{D₁₄₄} |H y^{−1} G_φ(144z, t)| ≤ (Σ|φ|) 144 (πt)^{−1/2} Φ_K(t/(2·144²))`,
+       where `Φ_K` is the theta function of the level-one kernel
+       `K(w) = Σ_q (|f₁|²y² + |f₂|²y³)(γ_q w)` (`shimuraKernel`).
+     - Hence `Θ_I` decays faster than every power, is locally integrable, and satisfies
+       `Θ_I(φ, 1/x) = 144^{−1} x² Θ_I(φ', x)`. It is a strong FE pair (`shimuraFEPair`), so
+       **`Λ_I(φ, s)` is entire** (`differentiable_shimuraΛ`) with
+       **`Λ_I(φ, 2 − s) = 144^{−1} Λ_I(φ', s)`** (`shimuraΛ_two_sub`).
+     - **Fubini** (`shimuraΛ_eq_integral`, `Re s > 3/2`):
+       `Λ_I(φ, s) = ∫_{D₁₄₄} H y^{−1} Λ_φ(144z, s) dμ`.
+     - **The Dirichlet side** (`shimuraΛ_eta_eq`, `Re s > 5/2`), with `φ_η(c, d) = η(d)`:
+       `Λ_I(φ_η, s) = 144^{2s} π^{−s} Γ(s) · 2 L(2s − 1, η) Σ aₙb̄ₙ (4πn)^{−(s+1)} Γ(s + 1)`.
+       So `L(2s − 1, η) Σ aₙb̄ₙ n^{−s−1}`, completed, continues to an entire function.
+     - Standard axioms only. No named inputs.
+     - What remains for the FE is the dual side `Λ_I(φ_η', s)`, with `φ_η'` the symplectic Fourier
+       transform of `φ_η`: that is 5(c).
    - **5(c) The dual integrals.**
      - Under `z ↦ W₁₄₄z`, the first dual term becomes `−(1/12)∫ (f₁|W)(f₂|W)‾ y² · y^{−1}E^{(4)}`,
        where `E^{(4)} = Σ_{4∣c} χ₋₄(d) P Q^{−s} = L(2s − 1, χ₋₄) Σ_{primitive, 4∣c}`.
