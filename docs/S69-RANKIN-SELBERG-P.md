@@ -60,8 +60,18 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
    - (a) Done 1 Dec 2026 (`S69/LocalRankin.lean`): for Hecke sequences `a, b` at a good prime,
      `(1 − e₁T + e₂T² − e₃T³ + e₄T⁴) ∑ aₖbₖTᵏ = 1 − PQT²` as formal power series. The order-4
      recurrence is a polynomial identity, and `satake_product` identifies the left factor.
-   - (b) To do: `ψ = Φ₁∘N₁ · Φ₂∘N₂` at every prime coprime to 6, reduced to a finite check of
-     `χ_f` on `(O/12)^×` (the primary normalisations depend only on `π mod 12`).
+   - (b) Done 1 Dec 2026 (`S69/HeckeSplit.lean`, `psi_split`): for every `π ∈ O_K` prime to 6,
+     `χ_f(π)σ₁(π)²σ₇(π)³σ₁₁(π) = Φ₁(N₁π)·Φ₂(N₂π)`.
+     - `Φ₁(a + bi) = (−1)^b ω₁(a + bi)(a − bi)`. The sign `(−1)^b` replaces the choice of a primary
+       generator and makes `Φ₁` unit-invariant (`Phi1_mul_I`, `Phi1_neg`). For primary `α` it is
+       Hecke's `ω₁(α)ᾱ` (`Phi1_of_even`).
+     - `Φ₂(β) = ω₂(β)β²` is unit-invariant (`Phi2_mul_rho`, `Phi2_neg`).
+     - Infinity types: `\overline{N₁π} = σ₁₁σ₇` and `N₂π = σ₁σ₇` (`normI_conj`, `normRho_spec`).
+     - Finite parts: the check splits by the Chinese remainder theorem. At 2 it is
+       `χ₂ = (−1)^{b(N₁π)}·ω₂(N₂π)` on the 12 units of `O/2` (`part_two`); at 3 it is `χ₃ = ω₁(N₁π)`
+       on the 72 units of `O/3` (`part_three`). Since `N₁π ≡ π² mod 𝔭₃`, only `ω₁²` is seen there.
+     - The Jacobi sums of `JacobiHecke` factor: `α₁α₂α₉ = Φ₁(N₁π)Φ₂(N₂π)` at the twelve primes
+       (`jacobi_split_13` … `jacobi_split_277`).
    - (c) To do: the prime-power coefficients of `f₁`, `f₂` as Hecke sequences, from the ideal sums
      over `ℤ[i]` and `ℤ[ρ]`; `f₂ = η(2z)³η(6z)³` to the Sturm bound.
 2. **Weight-one twisted theta inversion.** `Θ_z^{(1),χ}(t) = ∑ χ(d)(c z̄ + d) e^{−πt|cz+d|²/y}`.
