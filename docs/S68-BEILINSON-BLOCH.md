@@ -100,6 +100,16 @@ law above times:
   ramified uniformiser and at infinity. This is a one-line consequence of Tate's rule, not a new
   theorem.
 
+**Coxeter reading of the periods.** The lattices `ℤ[i]` and `ℤ[ρ]` are the root lattices of `B₂`
+and of `A₂`/`G₂`. Their full automorphism groups are the units `μ_K` (rotations) extended by complex
+conjugation (a reflection): the dihedral Coxeter groups `I₂(4) = W(B₂)` of order 8 and
+`I₂(6) = W(G₂)` of order 12. The Coxeter numbers are `h = 4` and `h = 6`, which is `|μ_K|`. So the step
+`j ↦ j + |μ_K|` of Tate's rule is a step of `h`, and the period `2|μ_K| = 2h` is the order of the
+Weyl group. The conjugation that doubles `h` to `|W|` is the same symmetry that identifies
+`f_{ψ^j}` with `f_{ψ̄^j}`. This is a restatement in Cartan–Coxeter terms, not a new proof. It does
+suggest a question for products: whether the sign laws of the mixed pieces are governed by
+`W(B₂) × W(G₂)`, or by a larger Weyl group containing it.
+
 ## 2. The mixed pieces
 
 **Proposition (sign of `f_{ψ_i^j} ⊗ f_{ψ_ρ^l}`).** Put `k₁ = j + 1`, `k₂ = l + 1`. Then:
@@ -200,10 +210,89 @@ Over ℚ(ζ₁₂) and its subfields the rows add as in `RankTwistSum`.
   are lower bounds, since a `+` piece can still vanish (Schoen's `D = 172, …`). The root numbers
   are the only inputs not formalised.
 
+**The closed formula over all odd degrees (`TauTrack/Zeta12/ForcedTotal.lean`, e52c561).**
+Per degree there is no short closed form, because the sign of `f_{ψ^j}` depends on `|j|`
+(`f_{ψ^j} = f_{ψ̄^j}`), which is not periodic on `ℤ`. Summed over all odd `n`, the degree drops
+out. Within a factor the blocks `(r, s)` with `r − s = j` add up by Vandermonde,
+`Σ_s C(a, s + j)·C(a, s) = C(2a, a + j)` (`bb_sum_choose_shift`, `bb_pair_collapse`), and
+**`forcedTotal_eq`** reads
+
+  `Σ_{n odd} forcedZeros(a, b, n, χ) = C(2b, b)·A_i(a) + T₊(a)·A_ρ(b, χ) + T₋(a)·A_ρ(b, χ·χ₋₄) + M(a, b)`,
+
+where:
+- `A_i(a) = Σ_{j odd, w(ψ_i^j) = −1} C(2a, a + j)` and `A_ρ(b, χ) = Σ_{l odd, w(ψ_ρ^l ⊗ χ) = −1} C(2b, b + l)`;
+- `M(a, b) = Σ_{j + l odd, w(j, l) = −1} C(2a, a + j)·C(2b, b + l)`;
+- `T₊(a) = Σ_r C(C(a,r) + 1, 2)` and `T₋(a) = Σ_r C(C(a,r), 2)`, with `2T₊ = C(2a, a) + 2^a` and
+  `2T₋ + 2^a = C(2a, a)` (`two_mul_sum_tPlus`, `two_mul_sum_tMinus`).
+
+So the total is a short sum of central-binomial terms, with the signs entering only through the sets
+`{j : w = −1}`. Values: `E_i⁵` gives 1 and `E_i⁶` gives 12 (`forcedTotal_Ei`); `(E_i × E_ρ)³` gives 192 (row 1) and 200
+(`χ₋₄` row); `(E_i × E_ρ)⁴` gives 3696 and 3824; `E_ρ³` gives 0 and 1 (`forcedTotal_values`). For
+`a = b = 0, …, 7` the totals over ℚ are `0, 0, 8, 192, 3696, 65904, 1130648, 18960916`.
+`scripts/numerics/zeta12_forced_zeros.py` recomputes the count degree by degree, in exact integers,
+and asserts that it equals the closed formula for `a, b ≤ 7` on both rows.
+
+## 4a. What is unconditional, what is input, what is conjecture
+
+- **Unconditional (Lean, standard axioms):** everything about the counts as combinatorics. That
+  covers the closed periodic laws of the recursions, `forcedZeros` in `H³` and `H⁵` for every
+  genus, the closed formula over all degrees, the exhaustion `blocks_split`, and the ranks over
+  `ℚ`, `ℚ(√d)` and `ℚ(ζ₁₂)` of the Rank files. The Rank files use Mordell–Weil from TauCeti, and
+  the quadratic-extension rank formula now needs no hypothesis over number fields
+  (`finrank_point_eq_add_finrank_quadraticTwist_of_numberField`).
+- **Input (stated, checked, not formalised):** that the definitions are root numbers.
+  - The single-piece laws are derived from Tate's local constants (§1) and checked exactly to
+    `j = 29`.
+  - The mixed law `bbSignMixed` is the weakest input. It is a formula read off from PARI, checked
+    numerically on every pair with `j + l ≤ 9` (`zeta12_forced_zeros.py --signs`: all 20 pairs agree, functional equation to `2^{−92}` or better, 1 Dec 2026).
+    Deriving it from local constants at 2 and 3 would remove it.
+- **Conjecture:** that each root number `−1` gives a cycle (Beilinson–Bloch). So the counts are
+  conditional lower bounds for `rank CH^c(X)_hom`. They are not cycles.
+
+## 4b. Audit of the Zeta12 files (1 Dec 2026, c38b8e9)
+
+A cold read of every `Zeta12/*.lean` file looked for vacuous statements: hypotheses that cannot
+hold, conjunctions true by definition and passed off as content, and conclusions smuggled into
+inputs. **None was found.** Every main theorem has a non-empty domain, and its hypotheses are
+satisfiable.
+
+The fixes were of two kinds.
+
+New lemmas that close gaps:
+- `quadraticChar_neg_one_eq`, `quadraticChar_neg_three_eq` and `quadraticChar_three_eq` identify
+  the Legendre symbols in the twist theorems with `χ₋₄`, `χ₋₃` and `χ₁₂`. This is quadratic
+  reciprocity for `−1`, `−3` and `3`; the converse for `−3` comes from the cube root of unity
+  `(s − 1)/2`.
+- `frobeniusTrace_twistFermat_eq_curve27`: the Fermat cubic has the traces of `E_ρ`. RankFermat
+  had cited this theorem before it existed.
+- `finrank_point_eq_add_finrank_quadraticTwist_of_numberField`.
+- `zeta12_table_eq_rows`: the lattice model of `Table` and the permutation model of `AllGenera`
+  agree entry by entry.
+- `mem_split_thirteen`: no "fixed at every split prime" condition is empty.
+- `forcedZeros_three_mixed_only`: all `H³` forced zeros over ℚ are mixed.
+- `coeff_one_h2Mixed`: the trace on `H²(E_i × E_ρ)` is `2p + ab`.
+
+Wording:
+- Defined products (`LH2Rho`, `LH2Eis`) and modelled Frobenius maps (`frobClassRho`,
+  `frobClassMixed`, the permutation model) are marked as definitions.
+- Pole-order and rank conjunctions are stated to be independent facts that agree.
+- `no_tate_class_off_chi12` is renamed `no_eigenvalue_pm_p_off_chi12`, since it covers `𝔽_p` and
+  `𝔽_{p²}` only.
+- The label 32a2 is used, and the classical congruent-number equivalences are marked as not
+  formalised.
+- `psiRhoIdeal` is a function on ideals; its multiplicativity is not proved, and nothing uses it.
+
+Open from the audit:
+- the Dirichlet-series identity behind `LH2Rho`;
+- the multiplicativity of `psiRhoIdeal`;
+- the index-2 remark in GaloisRho;
+- the mixed sign law from local constants.
+
 ## 5. Next steps
 
-1. ~~Lean: the all-genera forced-zero count~~ (done 1 Dec 2026, above). Still open: a closed form
-   in every odd degree (generating function), and the `ℚ(√−3), ℚ(√3), ℚ(ζ₁₂)` sums.
+1. ~~Lean: the all-genera forced-zero count~~ (done 1 Dec 2026, above), ~~a closed form over all
+   odd degrees~~ (`forcedTotal_eq`, above). Still open: the `ℚ(√−3), ℚ(√3), ℚ(ζ₁₂)` sums as
+   theorems, and the mixed sign law from Tate's local constants (removes the last numerical input).
 2. **C2, the cycles.**
    - (a) `E_i × E_ρ × E_ρ`: the Gross–Kudla–Schoen cycle. Show in Lean that its class in
      `H⁴` is 0 (the modified diagonal is null-homologous by the Künneth computation, as in the S47
