@@ -90,3 +90,36 @@ and not checked against the literature; it is a link worth naming, with no novel
 - whether `E₈³` or the Leech lattice is the right ambient lattice (frame shapes of `Co₀`);
 - the analogue for `f₁`. It has weight 2 and coefficients in `ℚ(√−2)`, so it is not an eta product;
   a twisted module may be needed.
+
+## Parallels with geometric Langlands (discussion, 1 Dec 2026; speculation, not claims)
+
+Classical facts, from memory, to be checked before any public use:
+- Beilinson–Drinfeld chiral algebras are the geometric form of vertex algebras: a VOA spreads over
+  a curve as a factorisation algebra.
+- The Feigin–Frenkel centre of affine `ĝ` at the critical level is the algebra of functions on opers
+  for the Langlands dual group. This is where VOAs enter geometric Langlands.
+- For a torus `T` (the abelian case), geometric Langlands is the Fourier–Mukai transform on
+  `Bun_T`. The lattice VOA `V_L` is the vertex algebra of the torus `T_L = L ⊗ ℂ^×`.
+
+A dictionary for our objects (owner's "theta / eta / tau / zeta"):
+
+| ours | geometric Langlands / VOA side |
+|---|---|
+| lattice `L`, theta `Θ_L` | sections of line bundles on `Bun_{T_L}(E) = E ⊗ L` (an abelian variety), conformal blocks of `V_L` |
+| eta `η`, `1/η^r` | the Heisenberg (Fock) part, a chiral determinant (determinant line bundle) |
+| tau, `Δ = η²⁴` | the determinant line at central charge 24; the 24-boson Fock space |
+| Hecke operators, index-`p` sublattices | Hecke modifications at a point; Hecke functors as correspondences |
+| zeta and L-functions | traces of Frobenius (the function–sheaf dictionary); our Euler factors |
+| CM curves `E_i`, `E_ρ` | the curve `E` on which `Bun_T` lives: `E_ρ ⊗ A₂ ≅ E_ρ²`, the abelian surface of S43/S47 |
+| automorphism `g` of `L`, fixed lattice = CM order (table above) | twisted (twined) sectors, a fixed-point locus |
+
+Shape of a possible presentation:
+- **objects**: pairs (even lattice `L` with an automorphism `g`, CM curve `E`);
+- **morphisms**: Hecke correspondences (sublattices of index `p`), twists, and inclusions of fixed
+  lattices;
+- **invariants**: the twined characters `Θ_{L^g}/η_g` and the L-functions of the eigenforms.
+
+This is the abelian (torus) shadow of geometric Langlands. Whether it is a new construction is the
+owner's open question. First tests, once S69 is done:
+1. Check that `Bun_{T_{A₂}}(E_ρ) = E_ρ ⊗ A₂` and that its theta functions give `Θ_{A₂}`.
+2. Find where the Hecke eigenvalues of `f₂` act on that space.
