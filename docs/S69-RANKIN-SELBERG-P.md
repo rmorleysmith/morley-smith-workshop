@@ -7,7 +7,7 @@ parallel or later route.
 
 The Hecke character of `P` splits (`scripts/numerics/zeta12_rankin_split.py`) as
 `ψ = Φ₁∘N_{K/ℚ(i)} · Φ₂∘N_{K/ℚ(ρ)}`. Here:
-- `f₁ = ∑ aₙqⁿ = ¼ ∑_{α ∈ ℤ[i]} Φ₁(α) q^{N(α)} ∈ S₂(Γ₀(288), χ₁₂)`, where `Φ₁(α) = ω₁(α)ᾱ` with
+- `f₁ = ∑ aₙqⁿ = ¼ ∑_{α ∈ ℤ[i]} Φ₁(α) q^{N(α)} ∈ S₂(Γ₀(144), χ₁₂)` (level 144, not 288 as first written: corrected 1 Dec 2026 by PARI and by the eta-quotient form of stage 1(d), `scripts/numerics/zeta12_f1_eta.py`), where `Φ₁(α) = ω₁(α)ᾱ` with
   `α ≡ 1 mod (2 + 2i)` and `ω₁` of order 8 on `𝔽₉^×`; the coefficients lie in `ℚ(√−2)`;
 - `f₂ = ∑ bₙqⁿ = ⅙ ∑_{β ∈ ℤ[ρ]} ω₂(β)β² q^{N(β)} = η(2z)³η(6z)³ ∈ S₃(Γ₀(12), χ₋₃)`.
 
@@ -47,7 +47,7 @@ The completed function is `Λ(s) = 20736^{s/2} Γ_ℂ(s) Γ_ℂ(s − 1) L(ψ, s
 ## What is new
 
 The existing machinery is weight 0, level 1 (or a trace to level 1), with no character, and pairs
-forms of equal weight. Here the weights are 2 and 3, there are nebentypes, and the levels are 288
+forms of equal weight. Here the weights are 2 and 3, there are nebentypes, and the levels are 144
 and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series with character:
 
   `⟨f₂, f₁^ρ · E₁(·, s̄; χ)⟩_{Γ₀(N)} = c · Γ(s + 2)(4π)^{−(s+2)} D(s + 2)`,

@@ -19,7 +19,7 @@ Both are monoid homomorphisms into any commutative ring `R` with `w⁸ − w⁴ 
 `ω = w⁸`). The coefficients of the theta series are the lattice sums of `HeckeLadder.lean` over the
 primary elements:
 - `aₙ = coeffA n = Σ g₁(α)` over `α ≡ 1 mod (2 + 2i)` of norm `n`, the coefficients of
-  `f₁ ∈ S₂(Γ₀(288), χ₁₂)`;
+  `f₁ ∈ S₂(Γ₀(144), χ₁₂)`;
 - `bₙ = coeffB n = Σ g₂(β)` over `β ≡ 1 mod 3` of norm `n`, the coefficients of
   `f₂ = η(2z)³η(6z)³` at `n` prime to `3`.
 

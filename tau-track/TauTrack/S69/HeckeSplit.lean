@@ -30,7 +30,7 @@ The infinity types match because `σ₇σ₁₁` restricts to complex conjugatio
   `ω₁²`, of order `4`, is seen).
 
 The factorisation of `ψ` through the two norm maps is what makes `L(P, s)` the Rankin–Selberg
-L-function `L(f₁ ⊗ f₂, s)` of the theta series of `Φ₁` (weight 2, level 288) and `Φ₂`
+L-function `L(f₁ ⊗ f₂, s)` of the theta series of `Φ₁` (weight 2, level 144) and `Φ₂`
 (`= η(2z)³η(6z)³`, weight 3, level 12), by Mackey's formula for induced representations. The
 corollaries `jacobi_split_*` join this to the Jacobi sums of `JacobiHecke`: for instance at `p = 13`,
 `α₁α₂α₉ = Φ₁(N₁π₁₃) Φ₂(N₂π₁₃)`. The other twist `ω₁⁵ = ω₁ · (χ₋₃ ∘ N)` also works; it gives the same
