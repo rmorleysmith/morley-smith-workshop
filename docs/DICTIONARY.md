@@ -1007,3 +1007,31 @@ algebra before this: no Mathlib file mentions both `Derivation` and `ArithmeticF
 
 Classical: Dirichlet, von Mangoldt (`Λ = μ ⋆ log`), Cashwell–Everett (1959) for the power-series
 picture. The link stated here is the reading through the Bell map: `D_{v_p} = θ` at `p`.
+
+## 15. Two corrections from the June re-check (1 Dec 2026)
+
+Source: `docs/FUGUE-RECHECK-2026-12-01.md` §§3–4. Both concern statements in the June 2026 Fugue
+files and the October audit, not the Lean corpus.
+
+**Rankin–Selberg is the pointwise product, not Dirichlet convolution** (old: "the multiplicative
+locus is closed under `∗`, which is the Rankin–Selberg product"; ledger C11, composition §2.5).
+Dirichlet convolution `f ∗ g` gives the product `L(f, s)L(g, s)`; its Bell series at `p` is the
+product of the two Bell series (`bell_mul`). The Rankin–Selberg series has the pointwise
+coefficients `aₙbₙ`. These are multiplicative too, but the Bell series at a good prime is
+`(1 − PQT²)/∏_{i,j}(1 − αᵢβⱼT)`: degree 4 below and a numerator that completes to the factor
+`L(2s − k₁ − k₂ + 2, χ₁χ₂)`. *Example:* `Σ σ_a(n)σ_b(n)n^{−s} = ζ(s)ζ(s−a)ζ(s−b)ζ(s−a−b)/ζ(2s−a−b)`
+(Ramanujan 1916) `[Lean: Fugue.LSeries_sigma_mul_sigma]`; the generic local identity
+`[Lean: satake_product, rankin_local]`; for `f₁ ⊗ f₂` the numerator `1 − χ₋₄(p)p³T²`
+`[Lean: rankin_local_P]`, which is the `L(2s − 3, χ₋₄)` in S69's identity. Classical: Rankin (1939),
+Selberg (1940), Shimura (1976) with nebentypus.
+
+**An admissible eta quotient has a nebentypus** (old: "a modular form on `Γ₀(N)` provided Newman's
+two congruences and Ligozat's orders hold"; `math-connections.md` §1, ledger C14). With
+`Σ r_δ = 2k`, `Σ δr_δ ≡ 0` and `Σ (N/δ)r_δ ≡ 0 (mod 24)`, `∏ η(δz)^{r_δ}` is a form of weight `k` on
+`Γ₁(N)` with character `χ_r(d) = ((−1)^k ∏ δ^{r_δ} / d)`; it is on `Γ₀(N)` with trivial character only
+when `(−1)^k ∏ δ^{r_δ}` is a square (Newman 1957/59, Gordon–Hughes 1993, Ligozat 1975; Ono, *Web of
+Modularity*, Thm 1.64) `[Lean: TauCeti etaQuotientCuspForm_mem_cuspFormCharSpace]`. *Examples:*
+`η(2z)³η(6z)³` has `χ₋₃` `[Lean: eta26Char_eq]`; the blocks of `f₁` have `χ₁₂` `[Lean: charF_eq]`.
+**What survives of "admissibility is linear":** the character is multiplicative in the exponent
+vector, `χ_{r+s} = χ_r χ_s` with weights adding `[Lean: etaQuotientChar_add]`, so admissible vectors
+of level `N` form a monoid graded by the character, and the trivial-character ones a submonoid.
