@@ -220,9 +220,27 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
        `∫_{D_N} f ḡ y^{k} E(z, s) dμ = 2 L(2s − 1, η) Σ aₙ b̄ₙ (4πn)^{−(s+k−1)} Γ(s + k − 1)`,
        with `D_N` TauCeti's tiling of a fundamental domain for `Γ̄₀(N)`. Two hypotheses remain
        named inputs: `∫_strip |f ḡ| y^{Re s + k} dμ < ∞`, and summability of the right side.
-     - **Left for stage 4(f):** discharge the two named inputs for `f₁` (weight 2, `χ₁₂`, level 144)
-       and `f₂` (weight 3, `χ₋₃`, level 12, raised to 144), and connect `E(z, s)` at level 144 to
-       stage 3's `twistSeries` at the point `144z`.
+     - **Stage 4(f) done (1 Dec 2026).** `S69/ShimuraLink`: `tsum_shimuraTerm_eq_twistSeries`,
+       `E(z, s) = M^{−s} · twistSeries (Mz) (r ↦ η(r₂)) s`, by `c = Mc'` and `pf_level`, `qf_level`
+       (`scalePt M z` is the point `Mz`). `S69/ShimuraInputs`: both named inputs for cusp forms of
+       width one. The strip input by AM–GM, `|f||g|y^{k+σ} ≤ |f|²y^k y^{σ−1/2} + |g|²y^{k+1}y^{σ−1/2}`
+       (`enorm_shimuraG_le`), whose strip integrals are the Rankin–Selberg series of `f` and `g`
+       (`lintegral_strip_eq_tsum`), so `hfin` reduces to `Σ|aₙ|²n^{−(σ+k−3/2)}`, `Σ|bₙ|²n^{−(σ+k−1/2)}`
+       (`lintegral_shimuraG_ne_top`). Those and `hsum` follow from Hecke's bound `aₙ = O(n^{k/2})`
+       (Mathlib's `CuspFormClass.qExpansion_isBigO`) for `Re s > 5/2` (`summable_norm_mul_coeff`,
+       `lintegral_shimuraG_ne_top_of_width`, `summable_shimura_coeff`). Not the sharp range; enough
+       for stage 5, which continues from there. For `f₁`, `f₂`: `f₂` raised to level 144 by TauCeti's
+       `slash_scaleGL_mem_functionCharSpace_of_dvd` with `d = 1` (character `psi144`, `χ₋₃` of
+       `u mod 12`); the unfolding character `etaShimura = χ₁₂ χ̄₋₃` on `(ℤ/144)ˣ`, equal to `χ₋₄` on
+       `n` prime to 6 (`etaShimura_natCast`, from `chi12_mul_chiM3`) and 0 otherwise
+       (`etaShimura_natCast_eq_zero`). **`integral_shimura_f1_f2`**: for `Re s > 5/2`,
+       `∫_{D₁₄₄} f₁ f̄₂ y³ · y^{−1}E(z, s) dμ = 2 L(2s − 1, η) Σ aₙ b̄ₙ (4πn)^{−(s+1)} Γ(s + 1)`, and
+       **`integral_shimura_f1_f2_twist`** the same with `E = 144^{−s} twistSeries(144z, r ↦ η(r₂), s)`.
+       Standard axioms only.
+     - **For stage 5:** `L(2s − 1, η) = L(2s − 1, χ₋₄)(1 + 3^{1−2s})` (η is `χ₋₄` with the
+       Euler factor at 3 removed); `twistSeries(144z, ·)` continues by stage 3 with `N = 144`
+       (`completedTwist_eq`); the integral against an entire, moderately growing kernel continues
+       because `f₁` is cuspidal.
 5. **Continuation and functional equation of `D`.** Combine stages 3 and 4 with Mathlib's Dirichlet
    functional equation for `L(2s − 3, χ₋₄)` and the factor `1 + 27·9^{−s}`. This gives
    `Λ(ψ, 4 − s) = W Λ(ψ, s)`.
