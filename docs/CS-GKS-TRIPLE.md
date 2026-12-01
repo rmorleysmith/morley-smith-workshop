@@ -213,6 +213,30 @@ Galois orbit of `(3, 1, 2, 0)`.
           equation;
         - Weil's theorem at every prime;
         - `L(P, s) = L(ψ, s)`.
+    - **The split: Gaussian × Eisenstein (1 Dec 2026)** (`scripts/numerics/zeta12_rankin_split.py`,
+      exact in `ℤ[ζ₂₄]`). This follows the owner's pointer to counting ideals by eta quotients and
+      Eisenstein lattice norms.
+      - `K = ℚ(i)ℚ(ρ)`, and the infinity type splits:
+        `π^T = σ₁(π)²σ₇(π)³σ₁₁(π) = \overline{N₁π}·(N₂π)²`, with `N₁ = N_{K/ℚ(i)}` and
+        `N₂ = N_{K/ℚ(ρ)}`.
+      - The finite part splits too: `ψ(𝔭) = Φ₁(N₁𝔭)·Φ₂(N₂𝔭)` at all 49 split primes below 1300. Here:
+        - `Φ₁((α)) = ω₁(α)ᾱ`, with `α ≡ 1 mod (2 + 2i)` and `ω₁((1 + i)ᵏ mod 3) = ζ₈ᵏ`. This is a
+          character of `𝔽₉^×` of order 8, and the level is `288`.
+        - `Φ₂((β)) = ω₂(β)β²`, with `ω₂` the character of `(ℤ[ρ]/2)^× = 𝔽₄^×` with `ω₂(ρ) = ρ`. No
+          normalisation is needed, since `ω₂(u)u² = 1` on units, and the level is `12`.
+        - `ω₁ζ₈^{4k}`, the twist by `χ₋₃∘N`, also works; it gives the same L-function.
+      - By Mackey, `Ind_K^ℚ ψ = Ind Φ₁ ⊗ Ind Φ₂`. So **`L(P, s) = L(f₁ ⊗ f₂, s)`, a Rankin–Selberg
+        L-function of two CM theta series** with harmonic weights `ᾱ` and `β²`, whose unit groups
+        are finite.
+      - **`f₂ = η(2z)³η(6z)³`**, Dedekind's eta quotient in `S₃(Γ₀(12), χ₋₃)`, checked to `q³⁰⁰`.
+        Its Sturm bound is `6`.
+      - `f₁` has weight 2 and coefficients in `ℚ(√−2)`: `a₁₃ = 4`, `a₃₇ = 2`, `a₅ = 3√−2`,
+        `a₁₇ = −3√−2`.
+      - **This gives a route to the functional equation that avoids the infinite unit group of `K`.**
+        Extend the corpus's `RankinSelberg/` (unfolding and kernels, `Λ(1 − s) = Λ(s)` at levels 1
+        and 11) to the pair (`f₁`, level 288, weight 2; `f₂`, level 12, weight 3). This needs a
+        weight-one non-holomorphic Eisenstein series, a lattice sum in the sense of S41/S42
+        `EpsteinFE`, `PlanarEpstein`.
       - Not in Lean: the fit of `ψ` from the Jacobi sums, the conductor, and Tate's global formula
         itself.
 - **Automorphisms.**

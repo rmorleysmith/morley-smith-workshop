@@ -95,6 +95,14 @@ For `C₁₂` this has to be tested, not assumed.
          - Hecke's functional equation for `ψ`; Mathlib defines the L-function but has no
            functional equation;
          - Weil's theorem at all primes.
+     - The split (1 Dec 2026, `zeta12_rankin_split.py`, exact): `ψ = Φ₁∘N_{K/ℚ(i)} · Φ₂∘N_{K/ℚ(ρ)}`.
+       - So `L(P, s) = L(f₁ ⊗ η(2z)³η(6z)³, s)`, a Rankin–Selberg product of a Gaussian theta
+         series (weight 2, level 288, coefficients in `ℚ(√−2)`) and Dedekind's eta quotient
+         (weight 3, level 12).
+       - This gives a route to Hecke's functional equation with finite unit groups only, by
+         extending `RankinSelberg/` beyond level 1 and 11.
+       - The other route is Hecke over `K` itself, building on the TauCeti `main` partial-zeta
+         functional equation, which needs a pin bump.
    - (b) **The test that matters: harmonic volume.**
      - Approach: compute the complex Abel–Jacobi image of `κ(C₁₂)` in the `P`-component.
      - Why it matters: `P` has Hodge type `(3,0)`, so it lies outside the algebraic part of the
