@@ -160,5 +160,11 @@ Started 30 Nov 2026, after B1a/B1b (φ₁₂,₁, χ₁₂ eigen at every prime)
     1/9 (27a3), 1/3 (27a1), 1 (both models of conductor 432). Since
     E(K) ⊗ ℚ is the sum of the twists over the characters of K, the rank is 0 over ℚ, ℚ(i),
     ℚ(√−3), ℚ(√3) and ℚ(ζ₁₂). Torsion: E_i(ℚ(ζ₁₂)) ≅ ℤ/4 × ℤ/2, E_ρ(ℚ(ζ₁₂)) ≅ ℤ/3 × ℤ/3.
-  - Not in Lean: the rank of 32a itself (y² = x³ − x), rank E(ℚ(√d)) = rank E + rank E^d (not in
-    TauCeti), and the twisted L-values.
+  - 32a itself (`finrank_point_curve32a`, `Rank32.lean`): the same split descent over
+    x(x − 1)(x + 1). This is Fermat's theorem that 1 is not a congruent number.
+  - **Rank over every subfield of ℚ(ζ₁₂)** (`RankTwistSum.lean`):
+    `finrank_point_eq_add_finrank_quadraticTwist` proves rank E(L) = rank E(K) + rank E^L(K) for
+    any quadratic L/K, by Galois descent through TauCeti's `quadraticTwistPointEquiv`. Applied
+    twice, E_i and E_ρ have rank 0 over ℚ(i), ℚ(√−3), ℚ(√3) and ℚ(ζ₁₂).
+  - Not in Lean: the twisted L-values and the rest of the BSD formula. The general statements
+    and the next directions are in `docs/BSD-ALL-GENERA.md`.
