@@ -10,8 +10,8 @@ The `E_i × E_i` package of `S62/GaloisTate.lean` again, with `ℚ(√−3)` in 
 
 ## The curve
 
-On `y² + y = x³` the map `[c](x, y) = (cx, y)` with `c³ = 1` is the automorphism `ρ`
-(`cmRho_onCurve`). Frobenius satisfies `Frob ∘ [c] = [c^p] ∘ Frob` (`frobMap_cmRho`), and
+On `y² + y = x³` the map `[c](x, y) = (cx, y)` preserves the curve for every `c` with `c³ = 1`
+(`cmRho_onCurve`), and is the automorphism `ρ` for `c ≠ 1`. Frobenius satisfies `Frob ∘ [c] = [c^p] ∘ Frob` (`frobMap_cmRho`), and
 `c^p = c^{p mod 3}` (`pow_eq_pow_mod_three`). So Frobenius fixes the graph of `[ρ]` when
 `p ≡ 1 (mod 3)` and sends it to the graph of `[ρ²] = [ρ̄]` when `p ≡ 2 (mod 3)`.
 
@@ -25,14 +25,17 @@ On `y² + y = x³` the map `[c](x, y) = (cx, y)` with `c³ = 1` is the automorph
 * `conjRho_graphClass`: **`Γ_α ↦ Γ_ᾱ`**, with `ᾱ` written in the basis `1, ρ`
   (`conjHomRho`). The fibres and the diagonal are fixed and
   **`Γ_ρ ↦ 3[E × 0] + 3[0 × E] − Δ − Γ_ρ`** (`conjRho_graphRho`).
-* `frobClassRho p`: conjugation when `p ≡ 2 (mod 3)`, the identity otherwise.
+* `frobClassRho p`: **modelled** as conjugation when `p ≡ 2 (mod 3)`, the identity otherwise
+  (a definition, justified by `frobMap_cmRho` on points; see the last paragraph).
   `charpoly_frobNSRho`: **`(X − χ₋₃(p))(X − 1)³`** for `p ≠ 3`. Over `ℤ` the matrix is triangular,
-  not diagonal (`toMatrix_frobNSRho_inert`): the fixed and anti-fixed classes span a sublattice of
-  index 2, because `Γ_ρ + Γ_ρ̄ = 3[E × 0] + 3[0 × E] − Δ` has odd coefficients.
+  not diagonal (`toMatrix_frobNSRho_inert`). Remark (not proved here): the fixed and anti-fixed
+  classes span a sublattice of index 2, because `Γ_ρ + Γ_ρ̄ = 3[E × 0] + 3[0 × E] − Δ` has odd
+  coefficients.
 
 ## The Euler factor and the invariants
 
-* `h2CharPoly_curve27`: **at every prime `p ≠ 3`,
+* `h2CharPoly_curve27` (`h2CharPoly` is S62's Künneth polynomial, so `H²` enters through the
+  Künneth reading): **at every prime `p ≠ 3`,
   `det(1 − X·Frob_p | H²) = (1 − pX)³(1 − χ₋₃(p)pX)(1 − c_pX + χ₋₃(p)p²X²)`**, `c_p` the
   coefficient of `η(3z)²η(9z)²Θ_{A₂}(3z)`; and `h2CharPoly_curve27_galois`: the algebraic factor
   is `det(1 − pX·Frob_p | NS)`.
@@ -60,7 +63,8 @@ section Curve
 
 variable {F : Type*} [CommRing F] (p : ℕ) [Fact p.Prime] [CharP F p]
 
-/-- `[c](x, y) = (cx, y)`: the automorphism `ρ` of `y² + y = x³` when `c² + c + 1 = 0`. -/
+/-- `[c](x, y) = (cx, y)`: an automorphism of `y² + y = x³` for every `c` with `c³ = 1`
+(`cmRho_onCurve`); it is `ρ` when moreover `c ≠ 1`, i.e. `c² + c + 1 = 0`. -/
 def cmRho (c : F) (P : F × F) : F × F := (c * P.1, P.2)
 
 theorem cmRho_onCurve {c : F} (hc : c ^ 3 = 1) {P : F × F} (h : P.2 ^ 2 + P.2 = P.1 ^ 3) :
@@ -243,8 +247,9 @@ theorem conjRho_classDiag : conjRho classDiag = classDiag := by
 
 /-! ### Frobenius on `NS(E_ρ × E_ρ)` -/
 
-/-- **Frobenius at `p` on classes**: conjugation when `p ≡ 2 (mod 3)` (inert in `ℚ(√−3)`), the
-identity otherwise. -/
+/-- **Frobenius at `p` on classes, modelled**: conjugation when `p ≡ 2 (mod 3)` (inert in
+`ℚ(√−3)`), the identity otherwise. A definition; the identification with Frobenius on cohomology
+is the reading of the module docstring. -/
 def frobClassRho (p : ℕ) : StandardWeightOne.Lattice (Fin 3) →ₗ[ℤ] StandardWeightOne.Lattice (Fin 3) :=
   if p % 3 = 2 then conjRho else LinearMap.id
 
@@ -324,7 +329,8 @@ theorem charpoly_frobNSRho {p : ℕ} (hp : p % 3 = 1 ∨ p % 3 = 2) :
 
 /-! ### The Euler factor of `H²(E_ρ × E_ρ)` -/
 
-/-- **The local zeta of `H²(E_ρ × E_ρ)` at every prime `p ≠ 3`**:
+/-- **The local zeta of `H²(E_ρ × E_ρ)` at every prime `p ≠ 3`**, through the Künneth polynomial
+`h2CharPoly` of the Frobenius trace on `H¹`:
 `det(1 − X·Frob_p | H²) = (1 − pX)³ (1 − χ₋₃(p)pX) (1 − c_pX + χ₋₃(p)p²X²)`, `c_p` the coefficient of
 `η(3z)²η(9z)²Θ_{A₂}(3z)`. -/
 theorem h2CharPoly_curve27 (p : ℕ) [hp : Fact p.Prime] (hp3 : p ≠ 3) :

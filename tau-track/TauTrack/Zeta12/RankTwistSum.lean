@@ -25,12 +25,13 @@ statement; the `finrank` statement assumes `E(L)` finitely generated, as it is o
 * `rank_point_eq_add_rank_quadraticTwist`: **`rank E(L) = rank E(K) + rank Eᴸ(K)`**, as
   cardinals, for every Weierstrass curve `E`.
 * `finrank_point_eq_add_finrank_quadraticTwist`: the same for `finrank`, when `E(L)` is finitely
-  generated.
+  generated; `finrank_point_eq_add_finrank_quadraticTwist_of_numberField` discharges that by
+  Mordell–Weil (TauCeti) when `L` is a number field and `E` is elliptic.
 * `rank_point_quadraticTwist_eq_of_sq_eq`: for `L = K(√d)` the twist is, up to a change of
   variables over `K`, the explicit twist by `(0, −d)`; for a short Weierstrass equation
   `y² = x³ + ax + b` that is `y² = x³ + d²ax + d³b` (`rtsScaleTwo_smul_quadraticTwistOf`), and for
   `y² + y = x³` it is `y² = x³ + 16d³` (`quadraticTwistOf_curve27a3`).
-* `finrank_point_curve32a_of_sq_eq`, `finrank_point_curve27a3_of_sq_eq`: **`y² = x³ − x` (32a)
+* `finrank_point_curve32a_of_sq_eq`, `finrank_point_curve27a3_of_sq_eq`: **`y² = x³ − x` (32a2)
   and `y² + y = x³` (27a3) have rank 0 over `ℚ(√d)` for `d = −1, −3, 3`.** The twists are
   `y² = x³ − x`, `y² = x³ − 9x`, `y² = x³ − 9x` for 32a and `y² = x³ − 16`, `y² = x³ − 432` (27a1),
   `y² = x³ + 432` for 27a3, all of rank 0 over `ℚ` by the 2-descents of `Rank32`, `Rank288`,
@@ -50,8 +51,9 @@ isomorphism `quadraticTwistPointEquiv` with its anti-equivariance
 `Affine.Point.exists_baseChange_eq_of_map_eq`, and Mathlib's rank-nullity over `ℤ`. It is the
 point-side counterpart of the Burnside counts in `Zeta12/AllGenera.lean`: there the count over
 `ℚ(i)` is `c₁ + c₄`, the rows of the trivial character and of `χ₋₄`; here the rank over `ℚ(√d)` is
-the rank of `E` (the trivial character) plus that of its `χ_d`-twist. The rank over `K` is
-the sum over the characters of `K`.
+the rank of `E` (the trivial character) plus that of its `χ_d`-twist. For a quadratic extension
+this is the rank as a sum over the two characters of `Gal(L/K)`; for `ℚ(ζ₁₂)` the theorem is applied
+twice (a tower of quadratic extensions), not as a general sum over characters.
 -/
 
 open Polynomial WeierstrassCurve Module
@@ -225,6 +227,15 @@ theorem finrank_point_eq_add_finrank_quadraticTwist
   unfold Module.finrank
   rw [h, Cardinal.toNat_add (lt_of_le_of_lt le_self_add hlt)
     (lt_of_le_of_lt le_add_self hlt)]
+
+/-- **`rank E(L) = rank E(K) + rank Eᴸ(K)` over a number field, unconditionally**: for an elliptic
+curve the finiteness hypothesis of `finrank_point_eq_add_finrank_quadraticTwist` is the
+Mordell–Weil theorem, TauCeti's `moduleFinite_point_of_numberField`. -/
+theorem finrank_point_eq_add_finrank_quadraticTwist_of_numberField [NumberField L] [E.IsElliptic] :
+    finrank ℤ (E.baseChange L).toAffine.Point =
+      finrank ℤ (E.baseChange K).toAffine.Point +
+        finrank ℤ ((E.quadraticTwist L).baseChange K).toAffine.Point :=
+  finrank_point_eq_add_finrank_quadraticTwist (E := E)
 
 /-- **Rank zero over `L` from rank zero over `K` for `E` and for its twist.** -/
 theorem finrank_point_eq_zero_of_rank_eq_zero

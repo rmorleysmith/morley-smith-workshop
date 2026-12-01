@@ -34,10 +34,16 @@ The combinatorics of that permutation representation:
   is a product of Hecke `L`-functions, nonvanishing at the edge `s = k + 1`, so this count is the
   order of its pole there: Tate's conjecture in this case. That reading is not formalised here.
 * `rowTwelve_one`: **`c₁₂ = 0` in codimension `1`**: no divisor of any `E_i^a × E_ρ^b` lies on the
-  `χ₁₂` row. `rowTwelve_two_two_two`: **in codimension 2 on `(E_i × E_ρ)²` there is exactly one**:
-  the product `D_i · D_ρ` of the anti-invariant divisors `D_i = Γ_i − Γ_{−i}` and `D_ρ = Γ_ρ − Γ_ρ̄`,
-  defined over `ℚ(√3)` but over none of `ℚ, ℚ(i), ℚ(√−3)`.
-* `zeta12_table_codim_one`: in codimension 1 the counts recover `zeta12_table`.
+  `χ₁₂` row. `rowTwelve_two_two_two`: **in codimension 2 on `(E_i × E_ρ)²` the count is one**.
+  Reading (not formalised): the class is the product `D_i · D_ρ` of the anti-invariant divisors
+  `D_i = Γ_i − Γ_{−i}` and `D_ρ = Γ_ρ − Γ_ρ̄`, defined over `ℚ(√3)` but over none of
+  `ℚ, ℚ(i), ℚ(√−3)`.
+* `zeta12_table_codim_one`: in codimension 1 the counts recover the values of `zeta12_table`, all
+  five columns; `Table.lean`'s `zeta12_table_eq_rows` matches the two models entry by entry.
+
+Everything here is about the **permutation model** of Frobenius on the Hodge classes described
+above: `fixCount`, `trace_rows` and the `burnside_*` counts are theorems about that model; that it
+is the Galois action on the cohomology is the input (checked by `zeta12_all_genera.py`).
 -/
 
 namespace TauTrack.Zeta12
@@ -198,11 +204,12 @@ theorem burnside_Zeta12 (a b k : ℕ) :
 
 /-! ### The `χ₁₂` row -/
 
-/-- **No divisor lies on the `χ₁₂` row**, for any `E_i^a × E_ρ^b`. -/
+/-- **No divisor lies on the `χ₁₂` row**, for any `E_i^a × E_ρ^b` (in the permutation model). -/
 theorem rowTwelve_one (a b : ℕ) : rowTwelve a b 1 = 0 := by
   simp [rowTwelve, sum_range_succ, tMinus]
 
-/-- **Exactly one class of codimension 2 on `(E_i × E_ρ)²` lies on the `χ₁₂` row**: `D_i · D_ρ`. -/
+/-- **One basis class of codimension 2 on `(E_i × E_ρ)²` lies on the `χ₁₂` row** in the permutation
+model (reading: `D_i · D_ρ`). -/
 theorem rowTwelve_two_two_two : rowTwelve 2 2 2 = 1 := by decide
 
 /-- The full codimension-2 row decomposition of `(E_i × E_ρ)²`: `18 = 11 + 3 + 3 + 1`. -/
@@ -210,17 +217,18 @@ theorem rows_two_two_two :
     rowOne 2 2 2 = 11 ∧ rowFour 2 2 2 = 3 ∧ rowThree 2 2 2 = 3 ∧ rowTwelve 2 2 2 = 1 := by
   decide
 
+/-- The count over `ℚ, ℚ(i), ℚ(√−3), ℚ(√3), ℚ(ζ₁₂)`: the rows whose character is trivial on
+`Gal(ℚ(ζ₁₂)/K)`. -/
+def rowColumns (a b k : ℕ) : ℕ × ℕ × ℕ × ℕ × ℕ :=
+  (rowOne a b k, rowOne a b k + rowFour a b k, rowOne a b k + rowThree a b k,
+    rowOne a b k + rowTwelve a b k, rowOne a b k + rowFour a b k + rowThree a b k + rowTwelve a b k)
+
 /-- In codimension 1 the rows recover `zeta12_table`: over `ℚ, ℚ(i), ℚ(√−3), ℚ(√3), ℚ(ζ₁₂)` the
 counts are `3,4,3,3,4` for `E_i²`, `3,3,4,3,4` for `E_ρ²`, `2` for `E_i × E_ρ` and `6,7,7,6,8` for
 `(E_i × E_ρ)²`. -/
 theorem zeta12_table_codim_one :
-    (rowOne 2 0 1, rowOne 2 0 1 + rowFour 2 0 1, rowOne 2 0 1 + rowThree 2 0 1,
-        rowOne 2 0 1 + rowTwelve 2 0 1) = (3, 4, 3, 3) ∧
-      (rowOne 0 2 1, rowOne 0 2 1 + rowFour 0 2 1, rowOne 0 2 1 + rowThree 0 2 1,
-        rowOne 0 2 1 + rowTwelve 0 2 1) = (3, 3, 4, 3) ∧
-      (rowOne 1 1 1, rowFour 1 1 1, rowThree 1 1 1, rowTwelve 1 1 1) = (2, 0, 0, 0) ∧
-      (rowOne 2 2 1, rowOne 2 2 1 + rowFour 2 2 1, rowOne 2 2 1 + rowThree 2 2 1,
-        rowOne 2 2 1 + rowTwelve 2 2 1) = (6, 7, 7, 6) := by
+    rowColumns 2 0 1 = (3, 4, 3, 3, 4) ∧ rowColumns 0 2 1 = (3, 3, 4, 3, 4) ∧
+      rowColumns 1 1 1 = (2, 2, 2, 2, 2) ∧ rowColumns 2 2 1 = (6, 7, 7, 6, 8) := by
   decide
 
 end TauTrack.Zeta12

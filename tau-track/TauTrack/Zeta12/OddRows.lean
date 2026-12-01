@@ -20,7 +20,7 @@ carries the Galois representation of the CM newform `f_{ψ^j}` (weight `j + 1`),
 * `swap_fixed_both_eq_empty_of_odd`: the same on `E_i^a × E_ρ^b` for a prime inert in both
   `ℚ(i)` and `ℚ(√−3)` (`p ≡ 11 mod 12`).
 
-The `L`-function of `H^n(E^a)` is therefore `∏ L(f_{ψ^{r−s}}, s − s₀)^{C(a,r)C(a,s)}` times the
+Reading (not formalised here): the `L`-function of `H^n(E^a)` is `∏ L(f_{ψ^{r−s}}, s − s₀)^{C(a,r)C(a,s)}` times the
 Hodge rows; its centre (`n` odd) is the centre of each `f_{ψ^j}`. The central orders are the
 analytic side of the Beilinson–Bloch conjecture for these varieties (the BSD conjecture when
 `n = 1`); `scripts/numerics/zeta12_psi_central.py` computes them exactly by modular symbols.

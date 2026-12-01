@@ -34,8 +34,10 @@ characters `ψ`, `ψ̄`. Here `ψ(𝔞) = α²` for the generator `α` of `𝔞`
 * `idealLSeries_psiRho`: `L(ψ, s) = L(ψ̄, s) = L(η(3z)²η(9z)²Θ_{A₂}(3z), s)` on `Re s > 5/2`.
 * `LH2Eis_eq`: **`L(H²/ℚ(√−3), s) = ζ_{ℚ(√−3)}(s − 1)⁴ L(ψ, s) L(ψ̄, s)
   = (ζ(s − 1)L(χ₋₃, s − 1))⁴ L(f, s)²`**, the Tate classes by the Dedekind zeta function.
-* `tate_ErhoErho_ideals`: its pole at `s = 2` has order `4`, the rank of `NS(E_ρ × E_ρ)`, all
-  of which is fixed at the primes that split in `ℚ(√−3)`.
+* `tate_ErhoErho_ideals`: its pole at `s = 2` has order `4`, equal to the rank of the
+  Frobenius-fixed part of the model of `NS(E_ρ × E_ρ)` at split primes (fixed by definition of the
+  model; the pole order is the analytic content).
+* `psiRhoIdeal` is a function on ideals; its multiplicativity is not proved (not needed here).
 
 The half-plane is `Re s > 5/2` (TauCeti's `LSeries_qExpansion_coeff_eq` for weight 3), not S62's
 `Re s > 2`, which needed a coefficient bound.
@@ -218,7 +220,9 @@ theorem card_units_eis : Nat.card (𝓞 K)ˣ = 6 := by
 instance : Finite (𝓞 K)ˣ := Nat.finite_of_card_ne_zero (by rw [card_units_eis]; norm_num)
 
 /-- **`ψ` on ideals**: the sum of `ψ` over the six generators. Exactly one of them is primary when
-`3 ∤ N𝔞` (`psiRhoIdeal_eq_primary`), so this is `α²` for the primary generator `α`. -/
+`3 ∤ N𝔞` (`psiRhoIdeal_eq_primary`), so this is `α²` for the primary generator `α`. As defined it is
+a function on ideals; its multiplicativity (which makes it the Hecke character) is not proved here,
+and nothing below uses it: the ideal sums are coefficient identities. -/
 noncomputable def psiRhoIdeal (I : Ideal (𝓞 K)) : ℂ :=
   ∑ᶠ u : (𝓞 K)ˣ, psiRhoElt K (u * Submodule.IsPrincipal.generator I)
 
@@ -378,8 +382,10 @@ theorem idealLSeries_psiBarRho {s : ℂ} (hs : 5 / 2 < s.re) :
     (fun {n} hn ↦ idealCoeff_psiBarRhoIdeal K hn) s]
   exact LSeries_eta27Hex hs
 
-/-- **`L(H²(E_ρ × E_ρ)/ℚ(√−3), s)` as sums over the ideals of `ℤ[ρ]`**: four copies of
-`ζ_{ℚ(√−3)}(s − 1)`, one for each class of `NS`, and the two Hecke characters `ψ`, `ψ̄`. -/
+/-- **`L(H²(E_ρ × E_ρ)/ℚ(√−3), s)` as sums over the ideals of `ℤ[ρ]`**, *defined* as the product
+of four copies of `ζ_{ℚ(√−3)}(s − 1)`, one for each class of `NS`, and the ideal series of `ψ`, `ψ̄`.
+That this product is the L-function of `H²` (Künneth and the CM decomposition) is the reading, not a
+theorem here; `LH2Eis_eq` evaluates the product. -/
 noncomputable def LH2Eis (s : ℂ) : ℂ :=
   idealLSeries K (fun I ↦ (absNorm I : ℂ)) s ^ 4 * idealLSeries K (psiRhoIdeal K) s *
     idealLSeries K (psiBarRhoIdeal K) s
@@ -392,10 +398,11 @@ theorem LH2Eis_eq {s : ℂ} (hs : 5 / 2 < s.re) :
     idealLSeries_psiRho K hs, idealLSeries_psiBarRho K hs]
   ring
 
-/-- **The shape of Tate's conjecture over `ℚ(√−3)`, by ideals**: `L(H²(E_ρ × E_ρ)/ℚ(√−3), s)`,
-written as sums over the ideals of `ℤ[ρ]`, continues past `Re s > 5/2` to a function with a pole of
-order `4` at `s = 2`, the rank of `NS(E_ρ × E_ρ)`, all of which is fixed by Frobenius at the
-primes that split in `ℚ(√−3)`. -/
+/-- **The shape of Tate's conjecture over `ℚ(√−3)`, by ideals**: the product `LH2Eis` of ideal
+series agrees on `Re s > 5/2` with a function that has a pole of order `4` at `s = 2`. The order is
+stated as the rank of the Frobenius-fixed part of the model of `NS(E_ρ × E_ρ)` at split primes
+(`galoisInvRho splitRho`, `GaloisRho.lean`), where the fixing holds by the model's definition: the
+two conjuncts are independent facts (an analytic pole order, a count in the model) that agree. -/
 theorem tate_ErhoErho_ideals :
     (∀ s : ℂ, 5 / 2 < s.re → LH2Eis K s =
       (riemannZeta (s - 1) * chiThree.LFunction (s - 1)) ^ 4 *

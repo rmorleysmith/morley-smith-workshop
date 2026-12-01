@@ -5,8 +5,9 @@ import TauTrack.Zeta12.Rank432
 
 `y² = x³ − 432` is the Weierstrass model of the Fermat cubic `x³ + y³ = 1` (Cremona 27a1; its
 minimal model is `y² + y = x³ − 7`). It is the quadratic twist of `E_ρ : y² = x³ + 16` by `χ₋₃`
-(`d = −3`: `16·(−3)³ = −432`), so it has the traces of `E_ρ` (`Zeta12/Twists.lean`); the two curves
-are 3-isogenous.
+(`d = −3`: `16·(−3)³ = −432`), so it has the traces of `E_ρ` at every `p ≥ 5`
+(`frobeniusTrace_twistFermat_eq_curve27` in `Zeta12/Twists.lean`); the two curves are 3-isogenous
+(classical; not formalised here).
 
 The model `W : y² = x³ − 1/108` (`u = 6`) has `γ = −6T` with `γ³ = −2`, so the 2-descent algebra
 is `ℚ(∛2)` again and `Rank432.lean` applies with its numerals changed. A point of the unit class

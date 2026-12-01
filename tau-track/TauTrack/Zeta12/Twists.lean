@@ -9,7 +9,7 @@ curve by a quadratic character `χ_d` multiplies its Frobenius traces by `χ_d(p
 curves the twist by the curve's own character changes nothing, because the trace vanishes at the
 inert primes. So the four twists of each curve fall into two classes:
 
-* `E_i : y² = x³ − x` (32a): the twists by `1` and `χ₋₄` have the traces of `E_i`; the twists by
+* `E_i : y² = x³ − x` (32a2): the twists by `1` and `χ₋₄` have the traces of `E_i`; the twists by
   `χ₋₃` and `χ₁₂` have the traces of `y² = x³ − 9x` (conductor 288).
 * `E_ρ : y² + y = x³` (27a3), that is `y² = x³ + 16`: the twists by `1` and `χ₋₃` have the traces of
   `E_ρ`; the twists by `χ₋₄` and `χ₁₂` have the traces of `y² = x³ − 16`, and also of
@@ -22,11 +22,17 @@ inert primes. So the four twists of each curve fall into two classes:
 * `frobeniusTrace_curve27_eq_shortRho`: `y² + y = x³` and `y² = x³ + 16` have the same trace at
   every odd `p`.
 * `frobeniusTrace_twist288_eq` (`χ(3)` and `χ(−3)`), `frobeniusTrace_twist432_eq` (`χ(−1)`),
-  `frobeniusTrace_twist432b_eq` (`χ(3)`): the twists as curves.
+  `frobeniusTrace_twist432b_eq` (`χ(3)`), `frobeniusTrace_twistFermat_eq` (`χ(−3)`): the twists as
+  curves; `frobeniusTrace_twistFermat_eq_curve27`: the Fermat cubic `y² = x³ − 432` has the traces
+  of `E_ρ`.
 * `quadraticChar_neg_one_mul_frobeniusTrace_curve32`, `quadraticChar_neg_three_mul_frobeniusTrace_curve27`:
   **the twist by the curve's own CM character is invisible**: `χ₋₄(p)a_p(E_i) = a_p(E_i)` and
   `χ₋₃(p)a_p(E_ρ) = a_p(E_ρ)`.
 * `twist_rows_curve32`, `twist_rows_curve27`: the four rows collapse to two trace sequences per curve.
+* `quadraticChar_neg_one_eq`, `quadraticChar_neg_three_eq`, `quadraticChar_three_eq`: the rows are
+  stated with the Legendre symbols `(−1/p)`, `(−3/p)`, `(3/p)`; these lemmas identify them with the
+  Dirichlet characters `χ₋₄`, `χ₋₃`, `χ₁₂` as functions of `p mod 4, 3, 12` (quadratic reciprocity for
+  `−1`, `−3`, `3`; the converse for `−3` by a cube root of unity `(s − 1)/2`).
 
 Ranks: `Rank432.lean` (`y² = x³ − 16` has rank 0); `y² = x³ − 9x` in `Rank288.lean`.
 
@@ -208,6 +214,78 @@ theorem quadraticChar_neg_three_mul_frobeniusTrace_curve27 (h3 : p ≠ 3) :
     rw [(quadraticChar_one_iff_isSquare h30).mpr (isSquare_neg_three_of_mod_three p h), one_mul]
   · rw [frobeniusTrace_curve27_inert p h, mul_zero]
 
+/-! ### The Legendre symbols are the Dirichlet characters `χ₋₄`, `χ₋₃`, `χ₁₂` -/
+
+theorem twists_two_ne_zero (h2 : p ≠ 2) : (2 : ZMod p) ≠ 0 := by
+  intro h0
+  have h0' : ((2 : ℕ) : ZMod p) = 0 := by exact_mod_cast h0
+  rw [ZMod.natCast_eq_zero_iff] at h0'
+  exact h2 ((Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_two).mp h0')
+
+/-- A square root `s` of `−3` gives the cube root of unity `ω = (s − 1)/2 ≠ 1`, so `3 ∣ p − 1`. -/
+theorem mod_three_of_isSquare_neg_three (h2 : p ≠ 2) (h3 : p ≠ 3)
+    (hs : IsSquare (-3 : ZMod p)) : p % 3 = 1 := by
+  obtain ⟨s, hs⟩ := hs
+  have h20 := twists_two_ne_zero p h2
+  have h30 := three_ne_zero_zmod p h3
+  set ω : ZMod p := (s - 1) / 2 with hω
+  have hq : ω ^ 2 + ω + 1 = 0 := by
+    rw [hω]; field_simp; linear_combination -hs
+  have hω3 : ω ^ 3 = 1 := by linear_combination (ω - 1) * hq
+  have hω0 : ω ≠ 0 := by rintro h; rw [h] at hω3; norm_num at hω3
+  have hω1 : ω ≠ 1 := by
+    rintro h; rw [h] at hq; exact h30 (by linear_combination hq)
+  set u : (ZMod p)ˣ := Units.mk0 ω hω0
+  have hu3 : u ^ 3 = 1 := by ext; simp [u, hω3]
+  have hu1 : u ≠ 1 := by intro h; apply hω1; simpa [u] using congrArg Units.val h
+  have : Fact (Nat.Prime 3) := ⟨Nat.prime_three⟩
+  have hord : orderOf u = 3 := orderOf_eq_prime hu3 hu1
+  have hdvd : 3 ∣ Fintype.card (ZMod p)ˣ := hord ▸ orderOf_dvd_card
+  rw [ZMod.card_units_eq_totient, Nat.totient_prime hp.out] at hdvd
+  have := hp.out.two_le
+  have : p % 3 ≠ 0 := by
+    intro h0; exact h3 ((Nat.prime_dvd_prime_iff_eq Nat.prime_three hp.out).mp
+      (Nat.dvd_of_mod_eq_zero h0)).symm
+  omega
+
+/-- **`χ₋₃` as a Dirichlet character**: the Legendre symbol `(−3/p)` is `1` at `p ≡ 1 (mod 3)` and
+`−1` at `p ≡ 2 (mod 3)`. -/
+theorem quadraticChar_neg_three_eq (h2 : p ≠ 2) (h3 : p ≠ 3) :
+    quadraticChar (ZMod p) (-3) = if p % 3 = 1 then 1 else -1 := by
+  split_ifs with h
+  · exact (quadraticChar_one_iff_isSquare (by simpa using three_ne_zero_zmod p h3)).mpr
+      (isSquare_neg_three_of_mod_three p h)
+  · exact quadraticChar_neg_one_iff_not_isSquare.mpr
+      fun hs ↦ h (mod_three_of_isSquare_neg_three p h2 h3 hs)
+
+/-- **`χ₋₄` as a Dirichlet character**: `(−1/p)` is `1` at `p ≡ 1 (mod 4)` and `−1` at `p ≡ 3`. -/
+theorem quadraticChar_neg_one_eq (h2 : p ≠ 2) :
+    quadraticChar (ZMod p) (-1) = if p % 4 = 1 then 1 else -1 := by
+  have hodd : p % 2 ≠ 0 := by
+    intro h0; exact h2 ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hp.out).mp
+      (Nat.dvd_of_mod_eq_zero h0)).symm
+  split_ifs with h
+  · exact (quadraticChar_one_iff_isSquare (neg_ne_zero.mpr one_ne_zero)).mpr
+      (ZMod.exists_sq_eq_neg_one_iff.mpr (by omega))
+  · exact quadraticChar_neg_one_iff_not_isSquare.mpr
+      fun hs ↦ (ZMod.exists_sq_eq_neg_one_iff.mp hs) (by omega)
+
+/-- **`χ₁₂` as a Dirichlet character** (quadratic reciprocity for `3`): `(3/p) = 1` iff
+`p ≡ ±1 (mod 12)`. -/
+theorem quadraticChar_three_eq (h2 : p ≠ 2) (h3 : p ≠ 3) :
+    quadraticChar (ZMod p) 3 = if p % 12 = 1 ∨ p % 12 = 11 then 1 else -1 := by
+  have h3m : quadraticChar (ZMod p) 3 =
+      quadraticChar (ZMod p) (-1) * quadraticChar (ZMod p) (-3) := by
+    rw [← map_mul]; norm_num
+  rw [h3m, quadraticChar_neg_one_eq p h2, quadraticChar_neg_three_eq p h2 h3]
+  have h0 : p % 3 ≠ 0 := by
+    intro h0; exact h3 ((Nat.prime_dvd_prime_iff_eq Nat.prime_three hp.out).mp
+      (Nat.dvd_of_mod_eq_zero h0)).symm
+  have h0' : p % 2 ≠ 0 := by
+    intro h0; exact h2 ((Nat.prime_dvd_prime_iff_eq Nat.prime_two hp.out).mp
+      (Nat.dvd_of_mod_eq_zero h0)).symm
+  split_ifs <;> norm_num <;> omega
+
 /-! ### Two trace sequences per curve -/
 
 /-- **The four twists of `E_i`**, at `p ≥ 5`: by `χ₋₄` the traces of `E_i`, by `χ₋₃` and by `χ₁₂`
@@ -245,3 +323,23 @@ theorem twist_rows_curve27 (h2 : p ≠ 2) (h3 : p ≠ 3) :
   refine ⟨h1, by rw [h432, hs], ?_, ?_⟩
   · rw [mul_assoc, h1, h432, hs]
   · rw [h432b, h432, h3m, ← hs, mul_assoc, h1]
+
+/-! ### The Fermat cubic -/
+
+/-- `y² = x³ − 432`, the Fermat cubic `x³ + y³ = 1` (27a1): the twist of `E_ρ` by `χ₋₃`. -/
+def twistFermat (F : Type*) [Field F] : WeierstrassCurve F := shortW 0 (-432)
+
+/-- `y² = x³ − 432` is the twist of `y² = x³ + 16` by `χ(−3)` (`16·(−3)³ = −432`). -/
+theorem frobeniusTrace_twistFermat_eq (h2 : p ≠ 2) (h3 : p ≠ 3) :
+    (twistFermat (ZMod p)).frobeniusTrace =
+      quadraticChar (ZMod p) (-3) * (shortRho (ZMod p)).frobeniusTrace := by
+  have hn : (-3 : ZMod p) ≠ 0 := neg_ne_zero.mpr (three_ne_zero_zmod p h3)
+  rw [shortRho, ← frobeniusTrace_shortW_twist (ringChar_zmod_ne_two p h2) _ _ _ hn, twistFermat]
+  congr 2 <;> norm_num
+
+/-- **The Fermat cubic has the traces of `E_ρ`** at every `p ≥ 5`: its twist character is `E_ρ`'s
+own, which the trace does not see. -/
+theorem frobeniusTrace_twistFermat_eq_curve27 (h2 : p ≠ 2) (h3 : p ≠ 3) :
+    (twistFermat (ZMod p)).frobeniusTrace = (curve27 (ZMod p)).frobeniusTrace := by
+  rw [frobeniusTrace_twistFermat_eq p h2 h3, ← frobeniusTrace_curve27_eq_shortRho p h2,
+    quadraticChar_neg_three_mul_frobeniusTrace_curve27 p h3]

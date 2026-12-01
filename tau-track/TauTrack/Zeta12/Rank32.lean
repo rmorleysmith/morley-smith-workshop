@@ -3,7 +3,7 @@ import TauTrack.Zeta12.Rank288
 /-!
 # `y² = x³ − x` has rank 0: complete 2-descent over `ℚ³`
 
-`E : y² = x³ − x` is Cremona's 32a, the curve of `j = 1728` with complex multiplication by
+`E : y² = x³ − x` is Cremona's 32a2, the curve of `j = 1728` with complex multiplication by
 `ℤ[i]`, of conductor `32 = 2⁵`. Here `f = X(X − 1)(X + 1)` splits over `ℚ`, so
 `E(ℚ)[2] = {O, (0, 0), (1, 0), (−1, 0)}` and the 2-descent algebra `A = ℚ[T]⧸(f)` is `ℚ³`, by
 evaluation at `0`, `1`, `−1` (`ev32a`, `eq_of_ev32a`; the inverse is `elt32a`). The descent map
@@ -22,8 +22,8 @@ sends a point to the square classes of `(x, x − 1, x + 1)`. The proof is `Rank
 
 The descent is the classical complete 2-descent for a curve with full rational 2-torsion
 (Silverman, *The Arithmetic of Elliptic Curves*, X.1, Proposition 1.4). `y² = x³ − x` is the
-congruent number curve for `n = 1`, and rank 0 here is equivalent to Fermat's theorem that 1 is
-not a congruent number (no right triangle with rational sides has square area), proved by
+congruent number curve for `n = 1`, and rank 0 here is equivalent (classically, with the torsion;
+the equivalence is not formalised here) to Fermat's theorem that 1 is not a congruent number (no right triangle with rational sides has square area), proved by
 Fermat's infinite descent. The route here is the descent itself, not Mathlib's
 `not_fermat_42`. The group-theoretic input is TauCeti's descent map `μ`, `card_range_μ` and the
 Mordell–Weil theorem `fg_point_of_numberField`. ZETA12 BSD lead, the base curve of the `χ₋₃`

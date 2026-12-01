@@ -33,7 +33,8 @@ factor at `3`,
 
 As in S62, the identification of these products with `L(H², s)` over `ℚ` and over `ℚ(√−3)` is the
 Euler-factor computation (`h2CharPoly_curve27`) plus the reading of the base change; the
-Dirichlet-series identity over all `n` is not restated here.
+Dirichlet-series identity over all `n` is not restated here. In each theorem the pole order and the
+rank are proved separately and are logically independent; neither is used to prove the other.
 
 Credits: Hecke (the CM form), Deuring, Tate (1965). ZETA12 task 1.
 -/
@@ -170,8 +171,9 @@ theorem hasPoleOfOrder_zeta_pow_mul_chiThree (a b : ℕ) :
   rw [mul_pow]
   ring
 
-/-- **The `L`-function of `H²(E_ρ × E_ρ)`, continued** (up to the factor at `3`):
-`ζ(s − 1)³ · L(χ₋₃, s − 1) · L(η(3z)²η(9z)²Θ_{A₂}(3z), s)`. -/
+/-- **The `L`-function of `H²(E_ρ × E_ρ)`, continued** (up to the factor at `3`), *defined* as the
+product `ζ(s − 1)³ · L(χ₋₃, s − 1) · L(η(3z)²η(9z)²Θ_{A₂}(3z), s)`. That it is `L(H², s)` rests on
+the Euler factors `h2CharPoly_curve27`; the Dirichlet-series identity is not restated here. -/
 noncomputable def LH2Rho (s : ℂ) : ℂ :=
   riemannZeta (s - 1) ^ 3 * chiThree.LFunction (s - 1) *
     ModularForm.L (by norm_num : (0 : ℤ) < 3) eta27HexForm s
@@ -179,8 +181,10 @@ noncomputable def LH2Rho (s : ℂ) : ℂ :=
 open TauTrack.S41 Filter Topology in
 /-- **The shape of Tate's conjecture for `E_ρ × E_ρ` over `ℚ`**: a pole of order exactly `3` at
 `s = 2`. The three curves `E × 0`, `0 × E`, `Δ` give `ζ(s − 1)³`; the graph of `ρ` gives
-`L(χ₋₃, s − 1)`, finite and nonzero at `s = 2`; and `L(f, 2) > 0` because `f(it) > 0`. And `3` is
-the rank of the classes fixed by Frobenius at every `p ≠ 3`. -/
+`L(χ₋₃, s − 1)`, finite and nonzero at `s = 2`; and `L(f, 2) > 0` because `f(it) > 0`. The pole
+order is analytic content (the two nonvanishings). The second conjunct, that `3` is the rank of the
+classes fixed by the model Frobenius at every `p ≠ 3`, is an independent count; the theorem is that
+the two agree. -/
 theorem hasPoleOfOrder_LH2Rho :
     HasPoleOfOrder LH2Rho 2 3 ∧ Module.finrank ℤ (galoisInvRho primesNotThree) = 3 := by
   refine ⟨?_, finrank_galoisInvRho_primesNotThree⟩
@@ -202,8 +206,9 @@ theorem hasPoleOfOrder_LH2Rho :
 open TauTrack.S41 Filter Topology in
 /-- **Over `ℚ(√−3)`: order `4`, the rank of `NS`.** After base change all four curves are defined
 (Frobenius is trivial on `NS` at the split primes), and the `L`-function of `H²` becomes
-`ζ_{ℚ(√−3)}(s − 1)⁴ · L(f, s)²` with `ζ_{ℚ(√−3)} = ζ · L(χ₋₃)`. Its pole at `s = 2` has order
-exactly `4`. -/
+`ζ_{ℚ(√−3)}(s − 1)⁴ · L(f, s)²` with `ζ_{ℚ(√−3)} = ζ · L(χ₋₃)` (that reading is not formalised;
+`IdealSumRho.lean` gives the product as ideal sums). Its pole at `s = 2` has order exactly `4`; the
+rank conjunct is an independent count in the model (trivial Frobenius at split primes). -/
 theorem tate_shape_eisenstein :
     HasPoleOfOrder (fun s ↦ (riemannZeta (s - 1) * chiThree.LFunction (s - 1)) ^ 4 *
         ModularForm.L (by norm_num : (0 : ℤ) < 3) eta27HexForm s ^ 2) 2 4 ∧

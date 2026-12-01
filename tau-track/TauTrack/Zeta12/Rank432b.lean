@@ -4,8 +4,8 @@ import TauTrack.Zeta12.Rank432
 # `y² = x³ + 432` has rank 0: the twist of 27a3 by `χ₁₂`
 
 `y² = x³ + 432` is the quadratic twist of `E_ρ : y² = x³ + 16` by `χ₁₂` (`d = 3`: `16·3³ = 432`),
-of conductor 432. It has the traces of `y² = x³ + 432` (`Zeta12/Twists.lean`), to which it is
-3-isogenous.
+of conductor 432. It has the traces of `y² = x³ − 16` (`twist_rows_curve27` in `Zeta12/Twists.lean`),
+to which it is 3-isogenous (classical; not formalised here).
 
 The model `W : y² = x³ + 1/108` (`u = 6`) has `γ = 6T` with `γ³ = −2`: the 2-descent algebra is
 `ℚ(∛2)`. A point of the unit class `[η]`, `η = −(1 + γ)`, would solve `i = 0`, `6·ii = d²`; modulo 4

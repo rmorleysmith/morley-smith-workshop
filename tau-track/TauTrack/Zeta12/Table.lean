@@ -1,4 +1,5 @@
 import TauTrack.Zeta12.MixedProduct
+import TauTrack.Zeta12.AllGenera
 
 /-!
 # The `ℚ(ζ₁₂)` table as a theorem
@@ -31,11 +32,15 @@ The classes defined over `K` are the classes of `NS` fixed by Frobenius at every
 The trace of Frobenius on `NS ⊗ ℚ` is `3 + χ₋₄`, `3 + χ₋₃`, `2` and `6 + χ₋₄ + χ₋₃`
 (`charpoly_frobNS`, `charpoly_frobNSRho`). By orthogonality of characters, each entry counts the
 characters in that sum that are trivial on `Gal(ℚ(ζ₁₂)/K)`. The `χ₁₂` column gets nothing beyond
-`ℚ`: no class in the table lives on the `χ₁₂` row (task 2, `sq_trace_eq_iff`).
+`ℚ`: no class in the table lives on the `χ₁₂` row (`rowTwelve_one` in `AllGenera.lean`).
+`zeta12_table_eq_rows`: the table agrees entry by entry with the permutation-model counts
+`rowColumns` of `AllGenera.lean`, two independent computations. `mem_split_thirteen`: `13` splits
+in all five fields, so no "fixed at every split prime" condition here is empty.
 
 For `(E_i × E_ρ)²` the lattice is `NS(E_i²) ⊕ NS(E_ρ²)`, from the classical decomposition
 `NS(E₁ × ⋯ × E₄) = ℤ⁴ ⊕ ⨁_{j<k} Hom(E_j, E_k)` together with `Hom(E_i, E_ρ) = 0`
-(`finrank_NSiRho`). The decomposition itself is a reading, not formalised here.
+(`finrank_NSiRho`). The decomposition itself is a reading, not formalised here: `rankFourfold` is
+*defined* as the rank of the product, so for the fourfold row the decomposition is an input.
 -/
 
 namespace TauTrack.Zeta12
@@ -119,8 +124,8 @@ theorem finrank_fixedRho : Module.finrank ℤ fixedRho = 3 := by
 
 /-! ### `E_i × E_ρ`: the row `2` -/
 
-/-- Frobenius on `NS(E_i × E_ρ)`: the identity, since `E × 0` and `0 × E` are defined over `ℚ`
-(`NSiRho_eq_span`). -/
+/-- Frobenius on `NS(E_i × E_ρ)`: the identity **by definition** (the model), justified since
+`NS(E_i × E_ρ)` is spanned by `E × 0` and `0 × E` (`NSiRho_eq_span`), which are defined over `ℚ`. -/
 def frobClassMixed (_p : ℕ) : StandardWeightOne.Lattice (Fin 3) →ₗ[ℤ] StandardWeightOne.Lattice (Fin 3) :=
   LinearMap.id
 
@@ -134,7 +139,8 @@ theorem galoisInvMixed_eq (S : Set ℕ) : galoisInvMixed S = NSiRho := by
 
 /-! ### The table -/
 
-/-- The rank of the invariant classes of `(E_i × E_ρ)²`: `NS(E_i²) ⊕ NS(E_ρ²)`. -/
+/-- The rank of the invariant classes of `(E_i × E_ρ)²`, *defined* through the decomposition
+`NS(E_i²) ⊕ NS(E_ρ²)` (an input; see the module docstring). -/
 noncomputable def rankFourfold (S : Set ℕ) : ℕ :=
   Module.finrank ℤ (galoisInv S × galoisInvRho S)
 
@@ -191,5 +197,32 @@ theorem zeta12_table :
     rw [galoisInvMixed_eq, finrank_NSiRho]
   simp only [rankFourfold_eq, m, fQ, fG, fE, fS, fZ, gQ, gG, gE, gS, gZ]
   norm_num
+
+/-- **The split-prime sets are not empty**: `13 ≡ 1 (mod 12)` splits in all five fields. -/
+theorem mem_split_thirteen :
+    13 ∈ splitQ ∧ 13 ∈ splitGauss ∧ 13 ∈ splitEis ∧ 13 ∈ splitSqrt3 ∧ 13 ∈ splitZeta12 := by
+  have p13 : (13 : ℕ).Prime := by norm_num
+  exact ⟨⟨p13, by norm_num⟩, ⟨p13, by norm_num, rfl⟩, ⟨p13, by norm_num, rfl⟩,
+    ⟨p13, by norm_num, Or.inl rfl⟩, ⟨p13, by norm_num, rfl⟩⟩
+
+/-- **The two models agree**: the ranks of `zeta12_table` (Frobenius on lattices of `NS`) are the
+codimension-1 counts `rowColumns` of the permutation model in `AllGenera.lean`. -/
+theorem zeta12_table_eq_rows :
+    (Module.finrank ℤ (galoisInv splitQ), Module.finrank ℤ (galoisInv splitGauss),
+        Module.finrank ℤ (galoisInv splitEis), Module.finrank ℤ (galoisInv splitSqrt3),
+        Module.finrank ℤ (galoisInv splitZeta12)) = rowColumns 2 0 1 ∧
+      (Module.finrank ℤ (galoisInvRho splitQ), Module.finrank ℤ (galoisInvRho splitGauss),
+        Module.finrank ℤ (galoisInvRho splitEis), Module.finrank ℤ (galoisInvRho splitSqrt3),
+        Module.finrank ℤ (galoisInvRho splitZeta12)) = rowColumns 0 2 1 ∧
+      (Module.finrank ℤ (galoisInvMixed splitQ), Module.finrank ℤ (galoisInvMixed splitGauss),
+        Module.finrank ℤ (galoisInvMixed splitEis), Module.finrank ℤ (galoisInvMixed splitSqrt3),
+        Module.finrank ℤ (galoisInvMixed splitZeta12)) = rowColumns 1 1 1 ∧
+      (rankFourfold splitQ, rankFourfold splitGauss, rankFourfold splitEis,
+        rankFourfold splitSqrt3, rankFourfold splitZeta12) = rowColumns 2 2 1 := by
+  obtain ⟨⟨a1, a2, a3, a4, a5⟩, ⟨b1, b2, b3, b4, b5⟩, ⟨c1, c2, c3, c4, c5⟩,
+    ⟨d1, d2, d3, d4, d5⟩⟩ := zeta12_table
+  obtain ⟨e1, e2, e3, e4⟩ := zeta12_table_codim_one
+  rw [a1, a2, a3, a4, a5, b1, b2, b3, b4, b5, c1, c2, c3, c4, c5, d1, d2, d3, d4, d5, e1, e2, e3, e4]
+  exact ⟨rfl, rfl, rfl, rfl⟩
 
 end TauTrack.Zeta12

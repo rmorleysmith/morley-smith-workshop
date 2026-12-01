@@ -22,7 +22,7 @@ sends a point to the square classes of `(x, x − 3, x + 3)`.
 
 The descent is the classical complete 2-descent for a curve with full rational 2-torsion (as in
 Silverman, *The Arithmetic of Elliptic Curves*, X.1, Proposition 1.4). Rank 0 here is equivalent
-to the classical statement that 3 is not a congruent number, since `y² = x³ − 9x` is the
+(classically, with the torsion; the equivalence is not formalised here) to the statement that 3 is not a congruent number, since `y² = x³ − 9x` is the
 congruent number curve for `n = 3`. The integral
 reduction, the factor lemma and the modulo-8 table are elementary and written out here; the
 group-theoretic input is TauCeti's descent map `μ`, `card_range_μ` and the Mordell–Weil theorem

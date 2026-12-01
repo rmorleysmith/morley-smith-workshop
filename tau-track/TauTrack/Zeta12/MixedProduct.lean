@@ -18,9 +18,11 @@ complex multiplication by different fields, so they are not isogenous and `Hom(E
 
 ## The transcendental part
 
-On `H¹(E_i) ⊗ H¹(E_ρ)`, Frobenius at `p ∤ 6` has the reversed characteristic polynomial
-`mixedTensorCharPoly a b p = ∏ (1 − αᵢβⱼX)` (`mixedTensorCharPoly_eq_prod`), where `a = a_p(E_i)` and
-`b = a_p(E_ρ)`. Its trace is `ab`, so the trace on `H²(E_i × E_ρ)` is `2p + ab` (`h2Mixed`).
+On `H¹(E_i) ⊗ H¹(E_ρ)`, Frobenius at `p ∤ 6` is modelled by the reversed characteristic
+polynomial `mixedTensorCharPoly a b p = ∏ (1 − αᵢβⱼX)` (`mixedTensorCharPoly_eq_prod`: the
+definition is the tensor product of the two `H¹` factors), where `a = a_p(E_i)` and `b = a_p(E_ρ)`.
+Its trace is `ab`, so the trace of the Künneth model `h2Mixed` of `H²(E_i × E_ρ)` is `2p + ab`
+(`coeff_one_h2Mixed`).
 
 * `mixedTensorCharPoly_self`: when `a = b` it is S41's `tensorCharPoly`, the `E × E` case.
 * `eval_inv_mixedTensorCharPoly`: **`det(1 − p⁻¹·Frob) = (a − b)²/p`**, so `p` is an eigenvalue of
@@ -32,6 +34,9 @@ On `H¹(E_i) ⊗ H¹(E_ρ)`, Frobenius at `p ∤ 6` has the reversed characteris
   At `p ≡ 1` this uses `16k² ≠ 27d²` (from `p = m² + 4k²` and `4p = a² + 27d²`). At `p ≡ 5, 7`
   exactly one trace vanishes.
 * `mixedTensorCharPoly_eleven`: at `p ≡ 11 (mod 12)` the factor is `(1 − pX)²(1 + pX)²`.
+* `no_eigenvalue_pm_p_off_chi12`: off `p ≡ 11` neither `p` nor `−p` is an eigenvalue, so there is no
+  Tate class of `H¹ ⊗ H¹` over `𝔽_p` or `𝔽_{p²}` (larger extensions, eigenvalue `ζp` with `ζ` a
+  higher root of unity, are not covered).
 
 So the `χ₁₂` row (`p ≡ 11`, where `χ₋₄ = χ₋₃ = −1`) is exactly where the two reductions become
 isogenous, both supersingular, and `H¹ ⊗ H¹` gains two Frobenius-fixed classes over `𝔽_p`. Their
@@ -180,8 +185,21 @@ theorem mixedTensorCharPoly_self (a d : R) : mixedTensorCharPoly a a d = tensorC
   simp only [mixedTensorCharPoly, tensorCharPoly, map_mul, map_add, map_sub, map_pow, map_ofNat]
   ring
 
-/-- **`det(1 − X·Frob | H²(E × E'))`**: `H²(E) ⊕ H¹ ⊗ H¹ ⊕ H²(E')`. -/
+/-- **`det(1 − X·Frob | H²(E × E'))`**, *defined* by the Künneth reading
+`H²(E) ⊕ H¹ ⊗ H¹ ⊕ H²(E')`. -/
 noncomputable def h2Mixed (a b d : R) : R[X] := (1 - C d * X) ^ 2 * mixedTensorCharPoly a b d
+
+/-- **The trace on `H²(E × E')` is `2d + ab`**: minus the `X`-coefficient of `h2Mixed`. -/
+theorem coeff_one_h2Mixed (a b d : R) : (h2Mixed a b d).coeff 1 = -(2 * d + a * b) := by
+  have e : h2Mixed a b d = 1 - C (2 * d + a * b) * X + X ^ 2 *
+      (C (d ^ 2 + 2 * d * a * b + d * (a ^ 2 + b ^ 2) - 2 * d ^ 2) -
+        C (a * b * d ^ 2 + 2 * d * (d * (a ^ 2 + b ^ 2) - 2 * d ^ 2) + d ^ 2 * a * b) * X +
+        C (d ^ 4 + 2 * d * a * b * d ^ 2 + d ^ 2 * (d * (a ^ 2 + b ^ 2) - 2 * d ^ 2)) * X ^ 2 -
+        C (2 * d * d ^ 4 + d ^ 2 * a * b * d ^ 2) * X ^ 3 + C (d ^ 2 * d ^ 4) * X ^ 4) := by
+    simp only [h2Mixed, mixedTensorCharPoly, map_add, map_sub, map_mul, map_pow, map_ofNat]
+    ring
+  rw [e]
+  simp [coeff_one, coeff_X_pow_mul']
 
 end Tensor
 
@@ -288,8 +306,9 @@ theorem mixedTensorCharPoly_eleven (h : p % 12 = 11) :
   ring
 
 /-- **No eigenvalue `±p` off the `χ₁₂` row**: for a prime `p ≥ 5` with `p ≢ 11 (mod 12)`, neither
-`p` nor `−p` is an eigenvalue of Frobenius on `H¹(E_i) ⊗ H¹(E_ρ)`. -/
-theorem no_tate_class_off_chi12 (h5 : 5 ≤ p) (h : p % 12 ≠ 11) :
+`p` nor `−p` is an eigenvalue of Frobenius on `H¹(E_i) ⊗ H¹(E_ρ)`: no Tate class over `𝔽_p` or
+`𝔽_{p²}`. -/
+theorem no_eigenvalue_pm_p_off_chi12 (h5 : 5 ≤ p) (h : p % 12 ≠ 11) :
     ((mixedTensorCharPoly (curve32 (ZMod p)).frobeniusTrace (curve27 (ZMod p)).frobeniusTrace
         (p : ℤ)).map (Int.castRingHom ℚ)).eval (p : ℚ)⁻¹ ≠ 0 ∧
       ((mixedTensorCharPoly (curve32 (ZMod p)).frobeniusTrace (curve27 (ZMod p)).frobeniusTrace

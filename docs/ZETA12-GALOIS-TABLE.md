@@ -108,7 +108,7 @@ Started 30 Nov 2026, after B1a/B1b (φ₁₂,₁, χ₁₂ eigen at every prime)
   - `trace_mul_eq_zero`: a_p(E_i)·a_p(E_ρ) = 0 unless p ≡ 1 (mod 12).
   - `sq_trace_eq_iff`: a_p(E_i)² = a_p(E_ρ)² iff p ≡ 11 (mod 12).
   - `mixedTensorCharPoly_eleven`: at those primes the factor is (1 − pX)²(1 + pX)².
-  - `no_tate_class_off_chi12`: no eigenvalue ±p elsewhere.
+  - `no_eigenvalue_pm_p_off_chi12`: no eigenvalue ±p elsewhere (no Tate class over 𝔽_p or 𝔽_{p²}).
   - So the χ₁₂ row is exactly where the two reductions become isogenous. The ±p classes cancel in
     the trace, and no divisor class lifts.
   - Not done: the degree-4 L-function L(ψ_i ⊗ ψ_ρ, s) itself. Its nonvanishing at s = 2 is

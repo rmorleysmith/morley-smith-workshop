@@ -26,7 +26,13 @@ Here they enter only as definitions:
   `4`, resp. `6`, in `j` multiplies the sign by `−1`, resp. by `−1` iff `3 ∣ j`) from the base
   cases `j = 1, 3` (`E_i`) and `j = 1, 3, 5` (`E_ρ`), which come from exact Atkin–Lehner
   eigenvalues. The **closed periodic laws** are then theorems: `bbSignI_eq`, `bbSignRho_eq`.
-* `bbSignMixed`: the closed formula of §2 (coprime conductors).
+* `bbSignMixed`: the closed formula of §2 (coprime conductors). It is the weakest input: a formula
+  read off from PARI's root numbers, not derived here. It is checked numerically for every pair
+  with `j + l ≤ 9` (`scripts/numerics/zeta12_forced_zeros.py --signs`); `H³` uses `(1,2), (2,1)`,
+  `H⁵` adds `(1,4), (4,1), (2,3), (3,2)`, and `ForcedTotal`'s closed formula uses every pair.
+
+So every count below is a theorem about these definitions, unconditional as combinatorics; that it
+counts root numbers `−1` is the input above, and that the zeros come from cycles is the conjecture.
 
 ## Results
 
@@ -84,7 +90,8 @@ theorem bbSignIm_eq (m : ℕ) :
       rw [bbSignIm, ih m (by omega)]
       split_ifs <;> first | rfl | omega
 
-/-- **The `E_i` law**: `w(f_{ψ_i^j} ⊗ χ) = +1` iff `j ≡ 1, 3 (mod 8)`, for every odd `j`. -/
+/-- **The `E_i` law**: Tate's recursion `bbSignI` has the closed form `+1` iff `j ≡ 1, 3 (mod 8)`,
+for every odd `j` (read as `w(f_{ψ_i^j} ⊗ χ)`). -/
 theorem bbSignI_eq (j : ℕ) (hj : j % 2 = 1) :
     bbSignI j = if j % 8 = 1 ∨ j % 8 = 3 then 1 else -1 := by
   rw [bbSignI, bbSignIm_eq, show 2 * (j / 2) + 1 = j by omega]
@@ -105,8 +112,8 @@ theorem bbSignRhom_eq (t4 : Bool) (m : ℕ) :
         by_cases h3 : (2 * m + 1) % 3 = 0 <;> simp only [h3, ↓reduceIte] <;>
         split_ifs <;> first | rfl | omega
 
-/-- **The `E_ρ` law**: rows `1, χ₋₃`: `+1` iff `j ≡ 1, 3, 7 (mod 12)`; rows `χ₋₄, χ₁₂`: `+1` iff
-`j ≡ 1, 7, 9 (mod 12)`. -/
+/-- **The `E_ρ` law**: Tate's recursion `bbSignRho` has the closed form, rows `1, χ₋₃`: `+1` iff
+`j ≡ 1, 3, 7 (mod 12)`; rows `χ₋₄, χ₁₂`: `+1` iff `j ≡ 1, 7, 9 (mod 12)`. -/
 theorem bbSignRho_eq (j : ℕ) (hj : j % 2 = 1) :
     bbSignRho false j = (if j % 12 = 1 ∨ j % 12 = 3 ∨ j % 12 = 7 then 1 else -1) ∧
       bbSignRho true j = (if j % 12 = 1 ∨ j % 12 = 7 ∨ j % 12 = 9 then 1 else -1) := by
@@ -175,7 +182,8 @@ def forcedRho (a b n : ℕ) (t4 : Bool) : ℕ :=
 
 /-- **The forced central zeros of `H^n(E_i^a × E_ρ^b) ⊗ χ`** on the row `χ` (`t4`: whether `χ`
 contains `χ₋₄`). Over a subfield `K` of `ℚ(ζ₁₂)` the Beilinson–Bloch lower bound is the sum over
-the rows of `K`. -/
+the rows of `K`. Meaningful for odd `n` only: for even `n` the diagonal (Hodge) blocks are not
+counted and the centre is not a critical point of every piece. -/
 def forcedZeros (a b n : ℕ) (t4 : Bool) : ℕ := forcedMixed a b n + forcedI a b n + forcedRho a b n t4
 
 /-! ### `H³`: every genus -/
@@ -194,6 +202,13 @@ theorem forcedZeros_three (a b : ℕ) :
   simp only [forcedZeros, forcedMixed, forcedI, forcedRho, bbBlocks_three]
   simp (config := {decide := true}) [bbMult, bbSignMixed, bbSignI, bbSignRho, tPlus, tMinus]
   ring
+
+/-- **In `H³` over `ℚ` the single pieces carry no forced zero**, for every `a, b`: all of
+`forcedZeros_three` is mixed. -/
+theorem forcedZeros_three_mixed_only (a b : ℕ) :
+    forcedI a b 3 = 0 ∧ forcedRho a b 3 false = 0 := by
+  simp only [forcedI, forcedRho, bbBlocks_three]
+  simp (config := {decide := true}) [bbMult, bbSignI, bbSignRho, tPlus, tMinus]
 
 /-- **`H³` on the `χ₋₄` row**: `a·C(b,2) + C(a,2)·b + C(b,3)`; the extra term is
 `f_{ψ_ρ³} ⊗ χ₋₄ = η(3z)⁸ ⊗ χ₋₄` on each `E_ρ³` (Schoen's case). -/
