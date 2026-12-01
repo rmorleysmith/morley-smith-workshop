@@ -59,3 +59,32 @@ factorisation of a form as an eta quotient need not pass through admissible fact
   shapes come from the key fact.
 - **A7, spans and dimensions.** Rouse–Webb: the span of the monoid's degree-`k` part in
   `M_k(Γ₀(N), χ)`. Compare with dimension formulas at our levels, as an exact (rational) check.
+
+## The compact form: one Dirichlet polynomial (1 Dec 2026)
+
+Lean `tau-track/TauTrack/S69/EtaDirichlet.lean`; exact checks `scripts/numerics/s69_eta_dirichlet.py`.
+
+To an exponent vector attach `P_r(s) = Σ_{δ|N} r_δ δ^{−s}` (`etaPoly`). Then `r ↦ P_r` is additive
+(`etaPoly_add`), so the graded monoid sits inside the Dirichlet polynomials, and:
+
+| datum | read off `P_r` | Lean |
+|---|---|---|
+| weight `2k` | `P_r(0)` | `etaPoly_zero` |
+| order at `∞` | `P_r(−1)/24` | `etaQuotientOrder_zero_eq` |
+| order at `0` | `P_r(1)/24`; Newman: `24 ∣ N·P_r(1)` | `etaQuotientOrder_one_eq`, `natCast_mul_etaPoly_one` |
+| order at `1/c` | twisted `Σ gcd(δ,c)² r_δ δ^{−s}` at `s = 1` | `etaQuotientOrder_eq_twist` |
+| character | `∏ δ^{r_δ} = exp(−P_r′(0))` | `log_prod_eq` |
+| Fricke `W_N` | `P_{r(N/·)}(s) = N^{−s}P_r(−s)` | `etaPoly_fricke` |
+
+**Why it is the Mellin shadow.** The `q`-coefficients of `log η^r` are
+`−Σ_{δ|n} r_δ σ_{−1}(n/δ)`, so the Dirichlet series of `log η^r` is `−P_r(s)ζ(s)ζ(s+1)` (checked
+exactly to `n = 60` on Δ, 11a, `f₂`, `η(4z)⁶`, `η(3z)⁸`, 27a and the two blocks of `f₁`). The `24` is
+`1/(ζ(−1)ζ(0))`. Every eta-product newform in the table has orders `1` at both `∞` and `0`.
+
+The three points are not a triangle: they are a segment `{−1, 0, 1}` with the reflection
+`s ↦ −s` (Fricke), which swaps the two cusps and fixes the weight.
+
+**As an anchor.** The eta quotient carries weight, level, character, cusp orders, Fricke, and the
+Γ₀(N) submonoid, and its Mellin shadow is built from ζ. It does not carry Hecke eigen-ness: products
+of eigenforms are rarely eigenforms (Martin lists the finitely many multiplicative eta quotients),
+so Hecke theory, CM and theta series sit as a second layer on top of it.
