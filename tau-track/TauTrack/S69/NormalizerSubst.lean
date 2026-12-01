@@ -245,4 +245,25 @@ theorem setIntegral_domainN_comp_frickePt {F : ℍ → ℂ}
   simp_rw [← frickeGL_smul_eq_frickePt]
   exact setIntegral_domainN_comp_fricke 144 hF
 
+/-! ### Integrability moves with the substitution -/
+
+/-- If `F` is `Γ₀(N)`-invariant and integrable on `D_N`, so is `F ∘ α` for a normaliser `α`. -/
+theorem integrableOn_domainN_comp_smul {N : ℕ} {α : GL (Fin 2) ℝ}
+    (hα : ConjAct.toConjAct α⁻¹ • (Gamma0 N).map (mapGL ℝ) = (Gamma0 N).map (mapGL ℝ))
+    {F : ℍ → ℂ} (hF : ∀ γ : SL(2, ℤ), γ ∈ Gamma0 N → ∀ z : ℍ, F (γ • z) = F z)
+    (hint : IntegrableOn F (domainN N)) : IntegrableOn (fun z ↦ F (α • z)) (domainN N) := by
+  have hD := ModularGroup.isFundamentalDomain_iUnion_out_inv_smul_fdo (Gamma0bar N)
+  have hD' := ModularGroup.isFundamentalDomain_smul_of_inv_conjAct_eq hα hD
+  have h1 := (hD.integrableOn_iff hD' (invariant_Gamma0bar hF)).mp hint
+  rw [← Set.image_smul] at h1
+  exact ((measurePreserving_smul α volume).integrableOn_image
+    (measurableEmbedding_const_smul α)).mp h1
+
+theorem integrableOn_domainN_comp_vadd (k : ℤ) {F : ℍ → ℂ}
+    (hF : ∀ γ : SL(2, ℤ), γ ∈ Gamma0 144 → ∀ z : ℍ, F (γ • z) = F z)
+    (hint : IntegrableOn F (domainN 144)) :
+    IntegrableOn (fun z ↦ F (((k : ℝ) / 12) +ᵥ z)) (domainN 144) := by
+  simp_rw [← upperRightHom_smul_GL]
+  exact integrableOn_domainN_comp_smul (conjAct_upperRightHom_Gamma0_144 k) hF hint
+
 end TauTrack.S69.NormalizerSubst
