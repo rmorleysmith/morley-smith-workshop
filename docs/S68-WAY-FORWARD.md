@@ -76,10 +76,12 @@ For `C₁₂` this has to be tested, not assumed.
    ℚ: the curve, the base point `(0, 0)`, the cycle (`GKSCycle` applies as it stands), and the
    automorphism group. If Singerman's maximality of the triangle group `(4, 6, 12)` holds, that group
    is `μ₁₂`. The steps:
-   - (a) **The sign exactly.**
-     - Derive `w(P) = −1` from local constants at `𝔭₂²` and `𝔭₃`, as `MixedSignLocal` does for `M`,
-       replacing the PARI value by a derivation.
-     - Inputs: the Gauss sums of the local characters, which TauCeti has for Grössencharacters.
+   - (a) **The sign exactly. Done 1 Dec 2026** (`zeta12_root_number_local.py`, CS-GKS-TRIPLE C2d).
+     - `ψ` is fitted from our Jacobi sums: infinity type `(2, 0, 3, 1)`, conductor `𝔭₂²𝔭₃`.
+     - The Gauss sum is exact, `τ = −12`, with `γ = 12`, so `W(P) = −1` in every convention.
+     - Locally `W₂ = +1` and `W₃ = −1`, where `τ₃ = −3` is Stickelberger's pure quartic Gauss sum
+       over `𝔽₉`.
+     - Not in Lean yet. A finite Gauss-sum table over `ZMod`/`GaloisField 3 2` is a candidate.
    - (b) **The test that matters: harmonic volume.**
      - Approach: compute the complex Abel–Jacobi image of `κ(C₁₂)` in the `P`-component.
      - Why it matters: `P` has Hodge type `(3,0)`, so it lies outside the algebraic part of the

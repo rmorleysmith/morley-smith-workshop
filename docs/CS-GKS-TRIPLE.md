@@ -144,6 +144,32 @@ Galois orbit of `(3, 1, 2, 0)`.
     asserted.
   - Cross-check: the same pipeline gives `L(1/2) = 0.7239`, conductor norm 4, sign `+1` for a piece
     on `C^12_{1,1}`. That matches Lilienfeldt–Shnidman's `L(M^{12}, 2) ≈ 0.724` (Prop. 4.2).
+  - **Derived exactly (1 Dec 2026, `zeta12_root_number_local.py`), replacing PARI's value.**
+    - The Hecke character `ψ` of `P` is read off our own Jacobi sums
+      `ψ(𝔭) = α₁α₂α₉`, `α_u = −J(χ^u, χ^{2u})`, at every `p ≡ 1 (mod 12)` below 1200.
+      - Its infinity type is `(m₁, m₅, m₇, m₁₁) = (2, 0, 3, 1)`: the valuations of `ψ(𝔭)` at the
+        conjugates of `𝔭`.
+      - Its finite part `χ_f(π) = ψ(𝔭)/∏σ_t(π)^{m_t}` is the unique character of `(O/12)^×`
+        matching all the primes and the units `ζ`, `ζ − 1`. Its conductor is `𝔣 = 𝔭₂²𝔭₃ = (2)𝔭₃`.
+    - Tate's global constant (`K = ℚ(ζ₁₂)` has class number 1) is
+      `W = W_∞ · χ_u(γ) · τ/√N𝔣`, with `(γ) = 𝔣𝔡` and `τ = Σ_{x ∈ (O/𝔣)^×} χ_f(x) e(Tr(x/γ))`.
+      - Here `𝔡 = 𝔭₂²𝔭₃`, so `𝔣𝔡 = (12)` and `γ = 12`. Since `12` is rational and positive, the
+        unitary infinity part gives `χ_u(12) = 1`.
+      - `τ = −12` exactly in `ℤ[ζ₂₄]`.
+      - The unitary weights at the two complex places are `ℓ = 1, −3`, so `W_∞ = i^{±4} = 1`.
+      - So `W(P) = −1`, and the value does not depend on the convention (`χ` or `χ̄`, `±i`).
+      - `W(Ind_K^ℚ ψ) = W(ψ)`, because the λ-factor of `K/ℚ` is 1.
+    - **Local factors.** The idempotents `3, −2` split `O/𝔣` and give `τ = τ₂τ₃`.
+      - At 2, `τ₂ = 4`: `χ_f` is wild there, of order 6 on `(O/2)^×`, so `W₂ = +1`.
+      - At 3, `τ₃ = −3`: `χ_f` is tame there, quartic on `𝔽₉^×` and trivial on `𝔽₃^×`, so
+        `W₃ = −1`. This is a pure Gauss sum: Stickelberger's evaluation (Berndt–Evans–Williams,
+        Thm 11.6.3, with `3 ≡ −1 mod 4`) gives `(−1)^{(3+1)/4}·3 = −3`.
+      - **The sign of `P` lives at 3**, for these additive characters.
+    - Checks:
+      - the `γ`-independence `τ(12ε) = χ_f(ε)τ(12)` holds for `ε = ζ, ζ − 1, −1`;
+      - six further Jacobi-sum characters agree with `lfunrootres` (`--pari`, printed): the `(3,0)`
+        triple of `C₁₂` (`−1`, also with `γ = 12`), `α₁`, `α₂`, `α₃`, `C^12_{1,1}` `(1,3,8)` (`+1`),
+        and the `ψ_ρ³` orbit of `C^12_{1,4}` (`−1`, conductor `𝔭₃`, `τ = 3`).
 - **Automorphisms.**
   - No permutation of `(1, 2, 9)` is a unit multiple of it, so no Möbius map of the branch points
     lifts.
