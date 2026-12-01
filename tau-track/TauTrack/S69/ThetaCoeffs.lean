@@ -273,7 +273,7 @@ theorem g1_natCast (w : R) (hw : w ^ 8 - w ^ 4 + 1 = 0) (p : ℕ) (h3 : p % 3 �
   rw [g1_apply, omega1, conjI]
   have hre : (p : ℤ[i]).re = p := Zsqrtd.re_natCast p
   have him : (p : ℤ[i]).im = 0 := Zsqrtd.im_natCast p
-  simp only [resI, hre, him, Int.cast_zero, mul_zero, sub_zero, Int.cast_natCast]
+  simp only [resI, hre, him, Int.cast_zero, mul_zero, Int.cast_natCast]
   rcases natCast_mod3 p h3 with ⟨h, hc⟩ | ⟨h, hc⟩
   · rw [Int.cast_natCast] at h
     rw [h, hc, ite_of_not (show _ ≠ _ by decide), show logF9 (1, 0) = 0 by decide]

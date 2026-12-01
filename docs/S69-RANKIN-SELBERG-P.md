@@ -95,9 +95,17 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
        `{β primary, Nβ = n} × {±1} → {a² + 3b² = n}` (`two_mul_coeffB_sum`). The six units are
        distinct mod 3 (`unit_mod_three`), and a unit keeping `ℤ[√−3]` is `±1` (`unit_of_even`).
        On `ℤ[√−3]`, `ω₂ = 1`, so `g₂ = (a + b√−3)²` and the cross terms cancel under `b ↦ −b`.
+     - `S69/Eta26Form.lean`: **`f₂ = η(2z)³η(6z)³ ∈ S₃(Γ₁(12), χ₋₃)`** (`eta26Form`,
+       `eta26Form_mem_cuspFormCharSpace`, `eta26Char_eq`), by TauCeti's eta-quotient criterion
+       (Newman's congruences `Σδr_δ = Σ(12/δ)r_δ = 24`, Ligozat's orders positive). These are the
+       linear admissibility conditions on exponent vectors met in June 2026
+       (`Fugue/02-threads/composition-algebra.md`, `eta_compose.py`). Its `q`-expansion is
+       `eta26Series`, so **the `n`-th coefficient of the cusp form is `bₙ` for every `n` prime to 6**
+       (`qExpansion_eta26Form_eq_coeffB`, `w = e^{2πi/24}`, `w24_rel`). From the libraries: `L(f₂, s)`
+       entire, its Dirichlet series on `Re s > 5/2`, Hecke's two-form functional equation at
+       level 12 (`functional_equation_eta26`).
      - Not covered: `f₁` has no eta-quotient expression, so its modularity needs the twisted theta
-       inversion of stage 2. The modularity of `η(2z)³η(6z)³` on `Γ₀(12)` (Newman–Ligozat) is
-       classical and not in Lean here. `coeffB` misses `b₃ = −3` by definition; `D(s)` is unaffected,
+       inversion of stage 2. `coeffB` misses `b₃ = −3` by definition; `D(s)` is unaffected,
        since `a₃ₖ = 0`.
 2. **Weight-one twisted theta inversion.** `Θ_z^{(1),χ}(t) = ∑ χ(d)(c z̄ + d) e^{−πt|cz+d|²/y}`.
    This is Poisson summation with a harmonic polynomial of degree 1 and a character, extending
