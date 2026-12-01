@@ -329,8 +329,12 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
        - `Γ₀(144)`: `χ₁₂(d)` (have);
        - `T^{1/4}`: `f₁(z + 1/4) = i f₁` (`aₙ` lives on `n ≡ 1 (4)`); `T^{1/3}`:
          `f₁(z + 1/3) = −f₁/2 + (i√3/2) f̄₁` (`aₙ` lives on `n ≡ 1, 5 (12)`, real on 1, imaginary on 5:
-         `f̄₁ = f₁ ⊗ χ₋₃`, an inner twist). In Lean: `F₁ + 2F₂` lives on `n ≡ 1 (12)` (the `n ≡ 4`
-         terms cancel under `j ↦ −j`) and `F₃ − F₁ + 2F₄ − 2F₂` on `n ≡ 5 (12)`. To do.
+         `f̄₁ = f₁ ⊗ χ₋₃`, an inner twist). **Done in Lean** (`S69/F1Shifts`, standard axioms only):
+         `g = F₁ + 2F₂` lives on `n ≡ 1 (12)` and `h = F₃ − F₁ + 2F₄ − 2F₂` on `n ≡ 5 (12)`
+         (`coeff_cSer_zero_eq_zero`, `coeff_cSer_one_eq_zero`: a primary `a + bi` has
+         `a² + b² ≡ 1 (4)`, and `a, b mod 3` fix the `ζ₈`-coordinate it feeds; `decide` over 144
+         residue pairs), so `g(z + k/12) = ζ^k g`, `h(z + k/12) = ζ^{5k} h` (`f1G_vadd`, `f1H_vadd`),
+         and `f1Form_add_quarter`, `f1Form_add_third`, `f1Conj_add_quarter`, `f1Conj_add_third`.
        - **`W₁₄₄` (done, `EtaFricke`)**: `etaQuotient_fricke` for every eta quotient
          (`∏ η(δ(−1/(Nτ)))^{r_δ} = C(−iτ)^k ∏ η(δτ)^{r_{N/δ}}`, `C² = ∏ (N/δ)^{r_δ}`); `W` swaps
          `F₁ ↔ F₄`, `F₂ ↔ F₃` with constants `96√3, 72√3, 24√3, 288√3`;
@@ -342,15 +346,61 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
        `f₂(z + 1/4)` an eta quotient of level 24. So the orbit of `f₂` stays in a finite span of eta
        quotients of level dividing 144, closed under `W₁₄₄` by `etaQuotient_fricke`. Only the six
        cusps above are needed for the value; the vanishing at the other ten needs the exponent classes.
-     - **Route for the rest** (proposed): (i) the translation laws of `f₁` above; (ii) the
-       contributing part by a Γ₀(12)-picture: `S(z) = 12^{−s} E_g(12z)` with
-       `E_g(w) = Σ g(c) conj(cw + d) Im(w)^s |cw + d|^{−2s}`, `g(c) = G(12c)` (period 12), which is
-       `Γ₀(12)`-covariant with `χ₋₄(d)`; then `w = 12z` turns `Γ₀(144)` into `Γ₀(12) ∩ Γ⁰(12)`, of index
-       12 in `Γ₀(12)` (cosets `Tᵏ`), and the integral becomes `∫_{Γ₀(12)} F^♯ E_g` with
-       `F^♯(w) = Σ_k F((w + k)/12)`, the projection onto `n ≡ m (12)`; `E_g` lives on odd `c`, i.e. the
-       cusps `0` and `1/3` of `Γ₀(12)`, which are the images of the six; (iii) the vanishing at the
-       other cusps then comes from the projection, since `aₙbₘ` with `n ≡ m (12)` forces
-       `n ≡ m ≡ 1 (12)`.
+     - **The Lean route** (designed 1 Dec 2026; numerics: sections 8–13 of
+       `scripts/numerics/s69_dual_cusps.py`). It replaces the Γ₀(12)-trace proposal and uses
+       `integral_shimura_eq` at level 144 as it stands.
+       1. *`Γ₀(144)` is normal in `N = M⁻¹ SL(2, ℤ) M`.* Under `w = 12z`, `Γ₀(144)` becomes
+          `Γ₀(12) ∩ Γ⁰(12)`, the preimage of the scalars `{±1, ±5}` of `SL(2, ℤ/12)`. These are
+          central, since `(ℤ/12)ˣ` has exponent 2, so the preimage is normal. So `T^{1/12}`,
+          `W₁₄₄` and all of `Γ₀(12)` normalise `Γ₀(144)`, and `z ↦ αz` for `α ∈ N` carries a
+          fundamental domain of `Γ₀(144)` to another. Mathlib's measure on `ℍ` is
+          `GL(2, ℝ)`-invariant (`SMulInvariantMeasure`).
+       2. *`h` drops out.* `S(z + 1/12) = S(z)`, since `G` lives on `12 ∣ c`. We have
+          `f₁(z + k/12) = ζ^k g + ζ^{5k}(√−2/2) h`, and `f₂` has no coefficient on `n ≡ 5 (12)`.
+          Substituting `z ↦ z + k/12` and averaging over `k` gives **`J = ∫ g f̄₂ y² S`**. Numerics:
+          the cusp sum with `g` in place of `f₁` still gives `−144ψ_N`.
+       3. *Two orbits of cusps.* Write `S = Σ_{c₁ odd, d} g(c₁) T(z; 12c₁, d)`.
+          - The pairs with `v₃(c₁) ≤ v₃(d)` form the `T^{1/12}`-orbit of the cusp `0`: twelve
+            translates of `S₀`, the sum over the pairs `(12c₁, 12d₁)` with `v₃(c₁) ≤ v₃(d₁)`.
+          - The other pairs form the orbit of the cusp `1/36`. Its stabiliser is `T^{1/3}`, so
+            there are four translates, taken at `k = 0, 3, 6, 9`.
+
+          Both are reindexings `d ↦ d − kc₁`, and both are unique: the residue of `k` mod 4 is
+          forced, and mod 3 it is fixed by `v₃`.
+       4. *The orbit of `0`.* `J₀ = Σ_k ζ^k ∫ g conj(f₂(· + k/12)) y² S₀ = 12 ∫ g conj(f₂⁽¹⁾) y² S₀`,
+          with **`f₂⁽¹⁾ = (f₂ + Q)/2 − (b₃/2)(f₂(3z) − Q(3z))`**, `b₃ = −3`, and
+          **`Q = η(4z)⁹η(12z)⁹/(η(2z)η(8z)η(6z)η(24z))³ = f₂ ⊗ χ₋₄ = −i f₂(z + 1/4)`** (checked
+          exactly to `n ≤ 120`). Substitute `z = W₁₄₄ u`:
+          - `S₀(Wu)` is `144^s conj(144u)^{−1}` times `L(2s − 1, χ₋₄)(1 + 3^{2−2s})` times the
+            primitive level-144 series with `etaShimura` on `d`;
+          - `g(Wu) = −48√3 u² (g + h)(u)` (from `formF1_fricke`, `formF2_fricke`), and
+            `(g + h)(Wu) = −144√3 u² g(u)`;
+          - `f₂⁽¹⁾(Wu)` has the Fricke duals `f₂(12u)`, `f₂(4u)`, `Q̃(u)`, `Q(u)`
+            (`etaQuotient_fricke`).
+
+          Only `Q`, with coefficients `χ₋₄(n) bₙ`, meets the support of `g + h`, so the result is
+          `Σ aₙ b̄ₙ`.
+       5. *The orbit of `1/36`.* `f₂(z + 1/2) = −f₂(z)` and `f₂(z ± 1/4) = ±i Q`, so
+          **`J₁ = 2 ∫ g conj(f₂ + Q) y² S_{1/36}`**. Substitute `z = σu`, `σ = (1, 0; 36, 1) ∈ Γ₀(12)`:
+          - `g(σu) = −i (36u + 1)² g(u)`;
+          - `f₂(σu) = (36u + 1)³ f₂(u)`;
+          - **`Q(σu) = 8i (36u + 1)³ f₂(4u)`**: TauCeti's `eta_natCast_mul_smul` for `δ ∣ 36`, and for
+            `δ = 8, 24` a factorisation through `η(τ + 1/2)`;
+          - `S_{1/36}(σu)` is `−48i L(2s − 1, χ₋₄)` times the same primitive series.
+
+          Only `f₂` meets the support of `g`.
+       6. *Unfolding.* Both pieces are Shimura's unfolding at `∞` of `Γ₀(144)` with `η = etaShimura`
+          (`integral_shimura_eq`, in a primitive form), followed by Parseval. The supports
+          finish it. The cusp `1/9` of the earlier table contributes 0 here through `f₂(4u)`.
+
+       Lean pieces, in order:
+       - (a) substitution by a normalising `α`;
+       - (b) `h` drops out;
+       - (c) the reindexing of pairs;
+       - (d) the eta-quotient identities (`Q`, `f₂⁽¹⁾`, the Fricke duals, the `σ`-transforms, and
+         the Atkin–Lehner signs `f₂ | W₁₂ = i f₂`, `f₂ | W₄ = f₂`, `f₂ | W₃ = −i f₂` if needed);
+       - (e) the primitive unfolding with the supports;
+       - (f) the constants, giving `W = −1`.
    - **5(d) Assembly.** The dual Dirichlet series should come out as `W`, times Euler factors at 2
      and 3, times `D̄`. With the stage-0 identity `L(ψ, s) = (1 + 27·9^{−s}) L(2s − 3, χ₋₄) D(s)`
      (its good-prime part is 1(a); the factors at 2 and 3 are still to be done in Lean), this gives

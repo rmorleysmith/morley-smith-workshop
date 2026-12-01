@@ -31,6 +31,10 @@ What is computed (floats at 80 digits with PARI; printed, not asserted):
   f1(z + 1/3) = -f1/2 + (i sqrt 3/2) conj-coefficient f1); b_n lives on n = 1, 3, 7, 9 mod 12 with b_{3n} = b_3 b_n;
 - the Fricke involution: f1 | W_144 = -((1 + i sqrt 2)/sqrt 3) conj-coefficient f1 (Lean: EtaFricke.f1Form_fricke).
 
+Sections 8-13 (the Lean route of plan 5(c)): Gamma_0(144) is normal in M^{-1} SL2(Z) M (asserted); the cusp sum with
+g = F1 + 2F2 in place of f1; f2 under W_12, W_4, W_3 and z -> z + 1/2; Q = f2 x chi_{-4} as an eta quotient; g and Q at
+sigma = (1,0;36,1); f2^(1) = (f2 + Q)/2 - (b_3/2)(f2(3z) - Q(3z)).
+
 Run: ~/Math/.venv/bin/python scripts/numerics/s69_dual_cusps.py [NMAX]
 """
 import sys
@@ -233,3 +237,97 @@ lam_fr = pari('-(1 + I*sqrt(2))/sqrt(3)')
 print('7. Fricke: max |(f1|W_144)_n - lambda conj(a_n)|, n <= 60, lambda = -(1 + i sqrt 2)/sqrt 3:',
       float(max(abs(fw.get(k, 0) - lam_fr * pari.conj(a_ser.get(k, 0))) for k in set(fw) | {Fr(n) for n in range(1, 61)}
                 if k <= 60)))
+
+# ---------------------------------------------------------------------------------------------------------------
+# Sections 8-11: the simplifications behind the Lean route for 5(c) (docs/S69-RANKIN-SELBERG-P.md, 5(c) route).
+
+print('8. Gamma_0(144) is normal in M^{-1} SL2(Z) M, M = diag(12, 1): T^{1/12} gamma T^{-1/12} in Gamma_0(144)')
+nchk = 0
+for a0 in range(-40, 41):
+    for c0 in range(-3, 4):
+        c = 144 * c0
+        if gcd(a0, c) != 1:
+            continue
+        g_, x, y = egcd(a0, c)            # a0 x + c y = 1: d = x, b = -y
+        for t in range(-2, 3):
+            a, b, c_, d = a0, -y + t * a0, c, x + t * c     # (a b; c d) times (1 t; 0 1)
+            if a * d - b * c_ != 1:
+                continue
+            A, B, C, D = Fr(a) + Fr(c_, 12), Fr(b) + Fr(d - a, 12) - Fr(c_, 144), Fr(c_), Fr(d) - Fr(c_, 12)
+            assert A.denominator == B.denominator == D.denominator == 1 and C % 144 == 0 and A * D - B * C == 1
+            nchk += 1
+print('   checked %d elements (asserted); reason: a = d mod 12 since (Z/12)^x has exponent 2' % nchk)
+
+G1COMB = [(rF1, 1), (rF2, 2)]           # g = F1 + 2F2, the part of f1 on n = 1 (12) (Lean: F1Shifts.f1G)
+coef_g = {}
+contrib_g = []
+for (a, b, c, d) in cusps:
+    h = 144 // gcd(c * c, 144)
+    ms = [m for m in range(1, 145) if abs(GTAB[(-m * c) % 144]) > 1e-30]
+    if not ms:
+        continue
+    lam_max = Fr(NMAX, ms[0] ** 2)
+    al = comb_slash(G1COMB, (a, b, c, d), lam_max)
+    be = slash_eta(r2, (a, b, c, d), lam_max)
+    common = [k for k in al if k in be]
+    part = {}
+    for lam in common:
+        for m in range(1, NMAX + 1):
+            nn = lam * m * m
+            if nn > NMAX:
+                break
+            gm = GTAB[(-m * c) % 144]
+            if abs(gm) > 1e-30:
+                part[nn] = part.get(nn, 0) + gm * m ** 3 * h * al[lam] * pari.conj(be[lam])
+    if any(abs(v) > 1e-30 for v in part.values()):
+        contrib_g.append('%d/%d' % (a, c))
+    for k, v in part.items():
+        coef_g[k] = coef_g.get(k, 0) + v
+dev_g = max(abs(coef_g.get(Fr(n), 0) + 144 * psi[n]) for n in range(1, NMAX + 1))
+print('9. h drops out: the cusp sum with f1 replaced by g = F1 + 2F2: max deviation from -144 psi_N, N <= %d: %.3e'
+      % (NMAX, float(dev_g)))
+print('   contributing cusps with g:', contrib_g)
+
+print('10. f2 under the normaliser of Gamma_0(12): f2(z + 1/2) = -f2(z), and f2 | W_Q = lambda_Q f2 for')
+print('    W_12 = (0,-1;12,0), W_4 = (4,1;12,4), W_3 = (3,1;24,9): ratio f2(Wz) / ((cz + d)^3 f2(z)) at two points')
+f2 = lambda t: pari('eta(2*(%s),1)^3*eta(6*(%s),1)^3' % (t, t))
+for name, (A, B, C, D) in [('W_12', (0, -1, 12, 0)), ('W_4', (4, 1, 12, 4)), ('W_3', (3, 1, 24, 9))]:
+    rats = []
+    for t in ('0.13+0.41*I', '-0.27+0.33*I'):
+        w = '((%d)*(%s)+(%d))/((%d)*(%s)+(%d))' % (A, t, B, C, t, D)
+        rats.append(f2(w) / (pari('((%d)*(%s)+(%d))^3' % (C, t, D)) * f2(t)))
+    det = A * D - B * C
+    print('    %s (det %d): ratio %s, |difference of the two ratios| %.1e, ratio * det^{3/2} = %s'
+          % (name, det, pari.round(rats[0] * 10 ** 12) / 10 ** 12, float(abs(rats[0] - rats[1])),
+             pari.round(rats[0] * pari('%d^(3/2)' % det) * 10 ** 12) / 10 ** 12))
+print('    f2(z + 1/2) + f2(z) at z = 0.13 + 0.41i: %.1e' % float(abs(f2('0.63+0.41*I') + f2('0.13+0.41*I'))))
+
+Q = {4: 9, 12: 9, 2: -3, 8: -3, 6: -3, 24: -3}
+q_ser = slash_eta(Q, GINF, 60)
+tw = {Fr(n): chi4(n) * bn[n] for n in range(1, 61) if chi4(n) * bn[n] != 0}
+rq = q_ser[Fr(1)] / tw[Fr(1)]
+print('11. Q = eta(4z)^9 eta(12z)^9 / (eta(2z) eta(8z) eta(6z) eta(24z))^3 is f2 twisted by chi_{-4} (times %s): '
+      'max deviation %.1e; f2(z + 1/4) = i (f2 x chi_{-4})(z)' % (pari.round(rq), float(max(
+          abs(q_ser.get(k, 0) - rq * tw.get(k, 0)) for k in set(q_ser) | set(tw)))))
+
+print('12. at the cusp 1/36, sigma = (1,0;36,1) in Gamma_0(12): g(sigma z) = -i (36z+1)^2 g(z) and '
+      'Q(sigma z) = C (36z+1)^3 f2(4z); ratios at two points:')
+etaq = lambda r, t: pari('1' + ''.join('*eta(%d*(%s),1)^(%d)' % (dl, t, rr) for dl, rr in r.items()))
+gfun = lambda t: etaq(rF1, t) + 2 * etaq(rF2, t)
+for t in ('0.013+0.021*I', '-0.007+0.017*I'):
+    st = '(%s)/(36*(%s)+1)' % (t, t)
+    j = pari('36*(%s)+1' % t)
+    print('    z = %s: g ratio %s, Q / f2(4z) ratio %s' % (t, pari.round(gfun(st) / (j ** 2 * gfun(t)) * 10 ** 10) / 10 ** 10,
+                                                   pari.round(etaq(Q, st) / (j ** 3 * f2('4*(%s)' % t)) * 10 ** 10) / 10 ** 10))
+
+F2_3 = {6: 3, 18: 3}
+Q_3 = {3 * k: v for k, v in Q.items()}
+c_f2 = {int(k): v for k, v in slash_eta(r2, GINF, 120).items()}
+c_q = {int(k): v for k, v in slash_eta(Q, GINF, 120).items()}
+c_f23 = {int(k): v for k, v in slash_eta(F2_3, GINF, 120).items()}
+c_q3 = {int(k): v for k, v in slash_eta(Q_3, GINF, 120).items()}
+b3 = bn[3]
+devp = max(abs((c_f2.get(n, 0) + c_q.get(n, 0)) / 2 - b3 * (c_f23.get(n, 0) - c_q3.get(n, 0)) / 2
+               - (bn[n] if n % 12 == 1 else 0)) for n in range(1, 121))
+print('13. f2^(1) (the part of f2 on n = 1 (12)) = (f2 + Q)/2 - (b_3/2)(f2(3z) - Q(3z)), b_3 = %s: max deviation, '
+      'n <= 120: %.1e' % (pari.round(b3), float(devp)))
