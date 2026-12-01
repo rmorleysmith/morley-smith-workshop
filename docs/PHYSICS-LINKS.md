@@ -567,6 +567,18 @@ do meet: the spinor of ten dimensions has 16 real components, and in four dimens
 - **Later.** Is there a single lattice reading (the Leech lattice, 24 dimensions) of "`τ`, the eta products and 11a"? The
   twining above uses only the 24 coordinates, not the lattice. In the Leech lattice, `Co₀` acts. Its elements of order
   11 and 23 are conjugate into `M₂₄`, by Sylow: 11 and 23 divide `|Co₀|` exactly once (`[memory]`).
+- **Since then (1 Dec 2026; `[script]`, `scripts/numerics/s70_leech_frames.py`; details in
+  `docs/S70-VOA-NOTES.md`).**
+  - `M₂₄` was rebuilt from Conway's generators: order `244823040`, all 21 cycle shapes, every `η_g`
+    multiplicative.
+  - S69's `f₂ = η(2z)³η(6z)³` is **not** an `M₂₄` cycle shape.
+  - It **is** the frame shape `2³6³` of a sign-twisted element of `2¹²:M₂₄ ⊂ Co₀`: the class 3A (`1⁶3⁶`)
+    with signs flipped along a Golay word. So the Leech lattice, not only its 24 coordinates, is where the
+    twining of `f₂` lives.
+  - **Physics reading.** The 26 of the bosonic string enters through `II₂₅,₁`, whose reflection group has
+    the Leech lattice as its Coxeter diagram (Conway, `[memory]`). Borcherds's fake Monster Lie algebra
+    has denominator `Δ = η²⁴`, and its `Co₀`-twisted denominators involve the `η_g` (`[memory]`). Then `f₂`
+    is the 24 transverse oscillators twisted by one Leech symmetry.
 
 ### B3. The Leech lattice and 691
 

@@ -87,9 +87,123 @@ and not checked against the literature; it is a link worth naming, with no novel
 
 **Not yet checked:**
 - the lifting phases;
-- whether `E₈³` or the Leech lattice is the right ambient lattice (frame shapes of `Co₀`);
+- whether `E₈³` or the Leech lattice is the right ambient lattice (frame shapes of `Co₀`): **both carry
+  `2³6³`**; see the next section;
 - the analogue for `f₁`. It has weight 2 and coefficients in `ℚ(√−2)`, so it is not an eta product;
   a twisted module may be needed.
+
+## `f₂` is the eta product of a Leech-lattice automorphism (1 Dec 2026)
+
+The question came from the file name `Eta26`: does it point to the 26 sporadic groups? The name only
+records the levels 2 and 6. But the check below finds that `f₂ = η(2z)³η(6z)³` is the eta product of an
+automorphism of the Leech lattice. That brings in two sporadic groups, `M₂₄` and `Co₁ = Co₀/{±1}`. The
+26 that does belong here is the bosonic string's: see "Coxeter groups" below for the 26-dimensional
+lattice `II₂₅,₁`.
+
+`scripts/numerics/s70_leech_frames.py` (asserting; exact integer arithmetic) checks the following.
+
+1. **`M₂₄` from Conway's generators.** The maps `x + 1`, `2x`, `−1/x` and `δ` (`x³/9` on squares, `9x³`
+   on non-squares) on `PL(23) = {∞, 0, …, 22}` generate a group of order `244823040 = |M₂₄|`.
+2. **Mason's list.** The 21 cycle shapes of `M₂₄` all occur. Each eta product `η_g` is multiplicative
+   on coprime pairs up to `q⁴⁰⁰`. In the corpus:
+   - `1²11²` is the curve 11a (S47, S48);
+   - `4⁶` is `η(4z)⁶` (S54, S62);
+   - `3⁸` is `η(3z)⁸`, Schoen's form (S68);
+   - `1²⁴` is `Δ`.
+3. **`2³6³` is not a cycle shape of `M₂₄`.** The elements of order 6 have shapes `1²2²3²6²` and `6⁴`
+   only. Nor is `3²9²` (the form `η(3z)²η(9z)²` of 27a), since `M₂₄` has no element of order 9.
+4. **The Golay code.** It is built from the quadratic-residue code: 4096 words, weight enumerator
+   `1, 759, 2576, 759, 1`, invariant under the four generators.
+5. **`2³6³` is a frame shape of the monomial group `2¹²:M₂₄ ⊂ Co₀`.** This group consists of sign changes
+   along Golay words followed by `M₂₄` (that it preserves the Leech lattice is classical, `[memory]`). A
+   `k`-cycle whose signs multiply to `−1` has characteristic polynomial `xᵏ + 1`, that is, frame `(2k)/k`.
+   The explicit witness:
+   - take `g` of cycle shape `1⁶3⁶` (class 3A of `M₂₄`, eta product `η(z)⁶η(3z)⁶`);
+   - flip signs on a Golay word that contains 3 of its 6 fixed points and meets 3 of its six
+     3-cycles in an odd number of points;
+   - each flipped fixed point turns `1` into `2`, and each flipped 3-cycle turns `3` into `6`.
+
+   So **`f₂` is the sign-twisted form of `η(z)⁶η(3z)⁶`**: the same `ℚ(√−3)` symmetry, with half the
+   cycles negated.
+6. **The positive frame shapes found in `2¹²:M₂₄`** (a lower bound from sampling) are the 21 of `M₂₄`
+   plus `2³6³`, `4²8²`, `4·20` and `2·22`. All four eta products are multiplicative.
+
+**Classical vs new.** Frame shapes of `Co₀` and their eta products are classical (Kondo; the
+multiplicative eta products of Dummit–Kisilevsky–McKay; `[memory]`, not yet checked for `2³6³`
+specifically). What the corpus adds is the explicit witness and its reading as a twist of 3A. No
+novelty is claimed.
+
+**Still open.**
+- Elements of `Co₀` outside `2¹²:M₂₄`, among them those of order 9, for `3²9²`.
+- Whether the twined character `Θ_{Λ^g}/η_g` on `V_Λ` has the CM order as its fixed lattice, as on
+  `E₈³`.
+
+## Coxeter groups: where they classify the symmetries (survey, 1 Dec 2026)
+
+The owner asked whether Coxeter groups give a better way to classify these symmetries. Earlier the
+same day, on the periods 8 and 12 of S68, he had pointed to Cartan and Coxeter.
+
+**What the corpus has.** Listing by `grep -i "coxeter|weyl group|W(E|root system|reflection group"` over
+`docs/`, `tau-track/TauTrack/` and `scripts/`, 1 Dec 2026:
+- **S30(a)** `Orbifold/Triangle.lean`: the `(2, 3, ∞)` Coxeter group (Mathlib's `CoxeterMatrix.Group`) acts
+  on `ℍ` by the reflections in the sides of the triangle `i, ρ, ∞`, and `SL(2, ℤ)` acts through it.
+  `Siegel/FundamentalDomain.lean` proves the covering half.
+- **S68** "Coxeter reading of the periods":
+  - `ℤ[i]` and `ℤ[ρ]` are the root lattices of `B₂` and `G₂`;
+  - their Weyl groups are `I₂(4)` and `I₂(6)`;
+  - the Coxeter numbers `4` and `6` are `|μ_K|`.
+- **S70** `s70_twined_frames.py`: frame shapes of `W(E₈)`, sampled (59 found).
+- **NUMERICS, S46**: `mass(8) = 1/|W(E₈)|`.
+- **PHYSICS-LINKS A**: the reflection group of `U ⊕ ⟨−2⟩²` at `ρ = 4`, kept for later.
+
+**What the libraries have.** From octo searches, then listings of the directories, 1 Dec 2026, TauCeti
+at pin `522d48f`.
+- **Mathlib:**
+  - `GroupTheory/Coxeter/` (`CoxeterMatrix`, `CoxeterSystem`, `CoxeterMatrix.E₈`);
+  - `LinearAlgebra/RootSystem/WeylGroup.lean` (`RootPairing.weylGroup`);
+  - `CartanMatrix.E₈`.
+- **TauCeti, Coxeter groups:**
+  - `GroupTheory/Coxeter/` (Bruhat order, longest element, Poincaré series, Hecke algebra, Coxeter
+    elements);
+  - `LinearAlgebra/RootSystem/Coxeter/Element/` (`Charpoly`, `Conj`, `Regular`);
+  - `charpoly_e8SimplyConnectedRootDatum` and `ActsBy.charpoly_weylGroupRootRep`.
+- **TauCeti, sporadic groups and Leech:**
+  - `GroupTheory/SpecificGroups/CFSG/Sporadic/Mathieu/TwentyFour/` (`M24` in `Perm (Fin 24)`, `card_M24`,
+    the Golay code);
+  - `Sporadic/Conway/` (presentations of `Co₁`, `Co₂`, `Co₃`);
+  - `LinearAlgebra/IntegralLattice/Rank24/Leech/`.
+
+**Assessment.**
+1. **The frame shape is the invariant behind `η_g`.** It is the characteristic polynomial of `g` on the
+   lattice, so it is a class function for any group acting there. Coxeter structure is not needed to
+   build `η_g`; it helps to list the classes.
+2. **Where the symmetry group is a Weyl group** (`E₈`, `A₂`, `D₄`, …), Carter's classification by
+   Carter diagrams (1972, `[memory]`) lists the conjugacy classes and gives each characteristic
+   polynomial from the diagram. This would turn the sampled list of 59 `W(E₈)` frame shapes into an
+   exhaustive one. TauCeti's Coxeter-element charpoly files are the Lean entry point.
+3. **The Leech lattice has no roots** (no vectors of norm 2). Its reflection group is trivial, so `Co₀`
+   is not a Coxeter group, and its classes are labelled by frame shapes and ATLAS names, not by Coxeter
+   diagrams.
+4. **`Co₀` enters a Coxeter group in 26 dimensions** (Conway 1983, `[memory]`). The even unimodular
+   Lorentzian lattice `II₂₅,₁` has a reflection group:
+   - its Coxeter diagram is the Leech lattice itself, with one simple root for each Leech vector;
+   - `Aut(II₂₅,₁) = W ⋊ (Λ ⋊ Co₀)`, so `Co₀` acts as the symmetries of the diagram.
+
+   Borcherds's fake Monster Lie algebra has root lattice `II₂₅,₁`, and its denominator identity involves
+   `Δ = η²⁴`. Its twisted denominator identities for `g ∈ Co₀` involve `η_g` (Borcherds; Scheithauer's
+   generalised Kac–Moody algebras for elements of `Co₀`; `[memory]`). **This is the bosonic string's
+   26 = 24 + 2:**
+   - the 24 transverse oscillators give `1/η²⁴`;
+   - `II₂₅,₁` is the momentum lattice;
+   - `f₂ = η_g` is the twist of the 24 oscillators by a Leech symmetry.
+
+**Proposals (not staged).**
+- (a) Exhaustive `W(E₈)` frame shapes by Carter diagrams; compare with the 59 sampled.
+- (b) Check whether `2³6³` appears among the twisted denominator identities of Borcherds or Scheithauer,
+  and what Lie algebra it gives.
+- (c) In Lean, on TauCeti's `M24` and Golay code: the explicit signed permutation of item 5 and its
+  characteristic polynomial `(x² − 1)³(x⁶ − 1)³`, by `decide`. This would put `f₂ = η_g` on an element of
+  `Aut(Λ)` in Lean.
 
 ## Parallels with geometric Langlands (discussion, 1 Dec 2026; speculation, not claims)
 
