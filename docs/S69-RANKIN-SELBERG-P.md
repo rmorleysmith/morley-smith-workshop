@@ -165,6 +165,41 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
      function has a constant term.
 4. **Unfolding at `Γ₀(N)` with nebentype.** Extend `Unfolding`/`CosetSum` from `Γ∞ \ PSL₂(ℤ)` to
    `Γ∞ \ Γ₀(N)` (cusp `∞`), and `Trace.lean` to complex-valued kernels of weight 1.
+   - **Plan (1 Dec 2026, from the stage-4 search).** The integrand is `H(z) y^{−1} E_φ(z, s)` with
+     `H = f₁ · \bar f₂ · y³` and `φ(c, d) = χ₋₄(d)[144 | c]`, our stage-3 series. Why this is
+     `Γ₀(144)`-invariant: for `γ ∈ Γ₀(N)` with bottom row `(e, f)`,
+     `H(γz) = χ₁₂χ₋₃(f)(ez + f)^{−1} H(z) = χ₋₄(f)(ez + f)^{−1}H(z)` (weights 2 and 3 differ by one;
+     the characters multiply, which is the graded-monoid fact of `docs/ETA-MONOID.md`), while
+     `y^{−1}E_φ(γz, s) = \bar χ₋₄(f)(ez + f) y^{−1}E_φ(z, s)` because `P_{γz}(v) = P_z(vγ)/(e z̄ + f)` and
+     `Q_{γz}(v) = Q_z(vγ)`. Writing each nonzero `v = m·(c, d)` with `(c, d)` primitive,
+     `E_φ = L(2s − 1, χ₋₄) · Σ_{(c,d) primitive, N | c} χ₋₄(d) P Q^{−s}`, and for the `γ` with bottom
+     row `(c, d)` the summand times `H y^{−1}` is `H(γz) Im(γz)^{s−1}`. Unfolding gives
+     `∫_{Γ₀(N)\ℍ} H y^{−1} E_φ dμ = 2 L(2s − 1, χ₋₄) Γ(s + 1)(4π)^{−(s+1)} Σ aₙ bₙ n^{−(s+1)}`
+     (`bₙ` real). Absolute convergence for `Re s > 3/2` from `|f₁| y`, `|f₂| y^{3/2}` bounded.
+     Steps:
+     - (a) **generic unfolding** for any `H ≤ PSL₂(ℤ)` containing `Γ∞` and any fundamental domain
+       of `H` (nonnegative, then complex with a finite-norm hypothesis) — generalises
+       `Unfolding.lean`, using TauCeti's `subgroup_iUnion_out_inv_smul` and
+       `isFundamentalDomain_subgroupOf_iff`;
+     - (b) `Γ∞ \ Γ̄₀(N)` ↔ primitive `(c, d)` with `N | c`, modulo `±` (generalises `CosetSum`);
+     - (c) the primitive decomposition `E_φ = L(2s − 1, χ) × coset sum`;
+     - (d) the invariance identities for `H` and `y^{−1}E_φ` (from `mul_mem_functionCharSpace`);
+     - (e) the strip integral `∫_strip f \bar g y^{s+1} dμ = Γ(s+1)(4π)^{−(s+1)} Σ aₙ \bar bₙ n^{−(s+1)}`
+       (generalises `StripLIntegral`'s `|f|²` case and `TwoForms`).
+     Library listing (1 Dec 2026, octo then grep): Mathlib has `Gamma0`, `cuspOrbitInfty`,
+     `UpperHalfPlane.petersson`; TauCeti has `peterssonInner`, `peterssonInnerCosets` (level `N`,
+     sum over `SL₂(ℤ)/Γ` of `∫_𝒟`), `cuspFormCharSpace` orthogonality, `fdHalfOpen`,
+     `isFundamentalDomain_iUnion_out_inv_smul_fdo(_withCenter)`, and `covolume_eq_index_mul_covolume`.
+     Neither has an Eisenstein series with character, a `Γ∞ \ Γ₀(N)` coset sum, or a Rankin–Selberg
+     unfolding (grep for `unfold`, `Gamma_infty`, `eisenstein.*char` over
+     `NumberTheory/ModularForms` of both).
+   - **4(a) and 4(d) done 1 Dec 2026 in Lean.** `S69/UnfoldGamma0.lean`: for any `H ≤ PSL₂(ℤ)`
+     containing `Γ∞` and any fundamental domain `s` of `H`, `∫_strip G = ∫_s Σ_{p ∈ H/Γ∞} G(p⁻¹z)`
+     (`lintegral_strip_eq_fd_tsum`; complex form `integral_strip_eq_fd_tsum` under
+     `∫_strip ‖G‖ < ∞`); `Gamma0bar N`, `GammaInf_le_Gamma0bar`, and `integral_strip_eq_Gamma0_tsum` on
+     TauCeti's tiling. `S69/PairingWeight.lean`: `charSpace_smul` (`f(γz) = χ(d)(cz + d)^k f(z)`) and
+     **`pairing_smul`**: `H = f ḡ y^{k+1}` has `H(γz) = χ(d) ψ̄(d) (cz + d)^{−1} H(z)`.
+     Next: 4(b) cosets ↔ primitive pairs, 4(c) primitive decomposition, 4(e) strip integral.
 5. **Continuation and functional equation of `D`.** Combine stages 3 and 4 with Mathlib's Dirichlet
    functional equation for `L(2s − 3, χ₋₄)` and the factor `1 + 27·9^{−s}`. This gives
    `Λ(ψ, 4 − s) = W Λ(ψ, s)`.
