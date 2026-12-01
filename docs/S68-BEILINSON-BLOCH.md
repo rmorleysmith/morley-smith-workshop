@@ -181,12 +181,29 @@ For `X = E_i^a × E_ρ^b` and `n = 2c − 1`, the predicted lower bound is
 
 Over ℚ(ζ₁₂) and its subfields the rows add as in `RankTwistSum`.
 
+**In Lean (`TauTrack/Zeta12/ForcedZeros.lean`, 1 Dec 2026; standard axioms, no `sorry`).**
+- The signs are definitions by Tate's recursion from the base cases. The periodic laws are
+  theorems: `bbSignI_eq` (mod 8), `bbSignRho_eq` (mod 12, both rows), `bbSignRho_rows` (the rows
+  differ iff `3 ∣ j`), `bbSignI_period`, `bbSignRho_period`.
+- `forcedZeros a b n t4` counts the root-number-`−1` pieces of `H^n(E_i^a × E_ρ^b) ⊗ χ`.
+- **`forcedZeros_three`**: in `H³` over ℚ, **`a·C(b,2) + C(a,2)·b`** for every `a, b`.
+  `forcedZeros_three_four`: the `χ₋₄` row adds `C(b,3)`, so over `ℚ(i)` the count is
+  `2a·C(b,2) + 2C(a,2)·b + C(b,3)`.
+- `forcedZeros_schoen`: `E_ρ³` has 0 forced zeros in `H³` over ℚ and 1 over `ℚ(i)`.
+  `forcedZeros_triple`: `E_i × E_ρ²` has 1 over ℚ.
+- **`forcedZeros_five`**: in `H⁵` over ℚ the count is
+  `C(a,5) + C(b,5) + 2C(a,2)C(b,3) + ab·C(b,3) + ab·C(a,3) + (a+b)C(a,2)C(b,2) + a·C(b,4) + b·C(a,4)`.
+- `card_blocks_sum` and **`blocks_split`**: `C(2a+2b, n) = 4·#mixed + 2·#E_i-single + 2·#E_ρ-single`
+  for odd `n`, so the three kinds of piece exhaust odd cohomology.
+- Read with Beilinson–Bloch, these give
+  `rank CH²(E_i^a × E_ρ^b / ℚ)_hom ≥ a·C(b,2) + C(a,2)·b`, and the `H⁵` formula for `CH³`. They
+  are lower bounds, since a `+` piece can still vanish (Schoen's `D = 172, …`). The root numbers
+  are the only inputs not formalised.
+
 ## 5. Next steps
 
-1. **Lean: the all-genera forced-zero count.** Extend `OddRows` to `E_i^a × E_ρ^b`, with pieces
-   grouped by `(j, l, row)`, the sign functions of §1–§2 as definitions, and a closed formula for
-   `Σ mult·[w = −1]`. This is the BSD-side twin of the all-genera Hodge count. The root numbers
-   enter as definitions justified here, not proved in Lean.
+1. ~~Lean: the all-genera forced-zero count~~ (done 1 Dec 2026, above). Still open: a closed form
+   in every odd degree (generating function), and the `ℚ(√−3), ℚ(√3), ℚ(ζ₁₂)` sums.
 2. **C2, the cycles.**
    - (a) `E_i × E_ρ × E_ρ`: the Gross–Kudla–Schoen cycle. Show in Lean that its class in
      `H⁴` is 0 (the modified diagonal is null-homologous by the Künneth computation, as in the S47
