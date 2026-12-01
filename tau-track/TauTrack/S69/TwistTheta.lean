@@ -1,5 +1,8 @@
 import TauTrack.Zeros.EisensteinFE
+import TauTrack.Zeros.CatalanDerivative
+import TauTrack.Dedekind.Twelve
 import Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable
+import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 
 /-!
 # The theta function of the weight-one Eisenstein series, and its inversion
@@ -32,6 +35,20 @@ It is proved one variable at a time, as `epsteinTheta_inv` is: Poisson summation
 (`summable_kerTerm`); after exchanging the sums, Poisson summation in `c` (`hasSum_kerTerm_c`)
 gives the dual terms (`dualTerm`). The linear factor turns into `(−i/y)(n − m z̄)`, and the
 reflection `n ↦ −n` makes it `P(m, n)`. There is no constant term on either side: `P(0) = 0`.
+
+## Periodic weights and the character `χ₋₄`
+
+For a weight `φ` on `(ℤ/N)²` put `Θ_φ(t) = Σ_v φ(v) P(v) e^{−πt Q(v)}` (`wTheta`). Splitting `ℤ²` into
+residue classes (`resEquiv₂`) and using `P(Nv) = N P(v)`, `Q(Nv) = N² Q(v)` gives (`wTheta_inv`)
+
+  `Θ_φ(t) = N^{−3} t^{−2} Θ_{φ'}(1/(tN²))`,  `φ'(w) = Σ_r φ(r) e((r₂w₁ − r₁w₂)/N)` (`symplFT`).
+
+For `φ(r) = χ₋₄(r₂)` on `(ℤ/4)²` (`chiWeight`) the transform is `φ'(w) = 4 g(χ₋₄) [w₂ = 0] χ₋₄(w₁)`
+with the Gauss sum `g(χ₋₄) = 2i` (`symplFT_chiWeight`, from `gaussSum_chiFour` and the primitivity of
+`χ₋₄`), so the dual series runs over `4 | d` weighted by `χ₋₄(c)` (`wTheta_chiWeight_inv`). The
+theta series of `Γ₀(N)` with nebentypus, `Σ_{N | c} χ(d) P_z(c, d) e^{−πt Q_z(c, d)}`, is this one at
+the point `Nz` and time `Nt`: `P_z(Nc, d) = P_{Nz}(c, d)` and `Q_z(Nc, d) = N Q_{Nz}(c, d)`
+(`pf_level`, `qf_level`).
 -/
 
 open Complex
@@ -525,5 +542,217 @@ theorem tsum_twistTerm_eq {t : ℝ} (ht : 0 < t) (α₁ α₂ : ℝ) :
   rw [← hc]
   push_cast
   ring
+
+
+/-! ### Periodic weights -/
+
+theorem pf_mul (a C D : ℝ) : pf z (a * C) (a * D) = a * pf z C D := by
+  unfold pf; push_cast; ring
+
+theorem qf_mul (a C D : ℝ) : qf z (a * C) (a * D) = a ^ 2 * qf z C D := by
+  unfold qf; ring
+
+section Periodic
+
+variable {N : ℕ} [NeZero N]
+
+theorem finEquiv_symm_val (r : ZMod N) : (((ZMod.finEquiv N).symm r : Fin N) : ℕ) = r.val := by
+  cases N with
+  | zero => exact absurd rfl (NeZero.ne 0)
+  | succ n => rfl
+
+variable (N) in
+/-- `ℤ × ZMod N ≃ ℤ`, `(q, r) ↦ qN + r.val`. -/
+def resEquiv : ℤ × ZMod N ≃ ℤ :=
+  ((Equiv.refl ℤ).prodCongr (ZMod.finEquiv N).symm.toEquiv).trans (Int.divModEquiv N).symm
+
+theorem resEquiv_apply (q : ℤ) (r : ZMod N) : resEquiv N (q, r) = q * N + r.val := by
+  simp [resEquiv, Int.divModEquiv_symm_apply]
+
+theorem resEquiv_cast (q : ℤ) (r : ZMod N) : ((resEquiv N (q, r) : ℤ) : ZMod N) = r := by
+  rw [resEquiv_apply]
+  push_cast
+  simp
+
+theorem resEquiv_real (q : ℤ) (r : ZMod N) :
+    ((resEquiv N (q, r) : ℤ) : ℝ) = N * ((q : ℝ) + (r.val : ℝ) / N) := by
+  have hN : (N : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne N
+  rw [resEquiv_apply]
+  push_cast
+  field_simp
+
+variable (N) in
+/-- `(ZMod N × ZMod N) × ℤ² ≃ ℤ²`, `((r₁, r₂), (a, b)) ↦ (aN + r₁, bN + r₂)`. -/
+def resEquiv₂ : (ZMod N × ZMod N) × (ℤ × ℤ) ≃ ℤ × ℤ :=
+  (Equiv.prodProdProdComm _ _ _ _).trans
+    (((Equiv.prodComm _ _).prodCongr (Equiv.prodComm _ _)).trans
+      ((resEquiv N).prodCongr (resEquiv N)))
+
+theorem resEquiv₂_apply (x : (ZMod N × ZMod N) × (ℤ × ℤ)) :
+    resEquiv₂ N x = (resEquiv N (x.2.1, x.1.1), resEquiv N (x.2.2, x.1.2)) := rfl
+
+/-- The terms `φ(v) P(v) e^{−πt Q(v)}` for a weight `φ` on `(ℤ/N)²`. -/
+noncomputable def wTerm (φ : ZMod N × ZMod N → ℂ) (t : ℝ) (p : ℤ × ℤ) : ℂ :=
+  φ ((p.1 : ZMod N), (p.2 : ZMod N)) * (pf z p.1 p.2 * cexp ((-π * t * qf z p.1 p.2 : ℝ)))
+
+/-- `Θ_φ(t) = Σ_{v ∈ ℤ²} φ(v) P(v) e^{−πt Q(v)}`. -/
+noncomputable def wTheta (φ : ZMod N × ZMod N → ℂ) (t : ℝ) : ℂ := ∑' p : ℤ × ℤ, wTerm z φ t p
+
+/-- The symplectic finite Fourier transform `φ'(w) = Σ_r φ(r) e((r₂w₁ − r₁w₂)/N)`. -/
+noncomputable def symplFT (φ : ZMod N × ZMod N → ℂ) (w : ZMod N × ZMod N) : ℂ :=
+  ∑ r : ZMod N × ZMod N, φ r * ZMod.stdAddChar (r.2 * w.1 - r.1 * w.2)
+
+theorem summable_wTerm (φ : ZMod N × ZMod N → ℂ) {t : ℝ} (ht : 0 < t) :
+    Summable (wTerm z φ t) := by
+  refine Summable.of_norm_bounded
+    ((summable_norm_pf_gauss z ht 0 0).mul_left (∑ r : ZMod N × ZMod N, ‖φ r‖)) fun p ↦ ?_
+  simp only [wTerm, add_zero, norm_mul, Complex.norm_exp_ofReal]
+  calc _ = ‖φ ((p.1 : ZMod N), (p.2 : ZMod N))‖ *
+        (‖pf z p.1 p.2‖ * Real.exp (-π * t * qf z p.1 p.2)) := by ring
+    _ ≤ _ := by
+      gcongr
+      exact Finset.single_le_sum (f := fun r ↦ ‖φ r‖) (fun _ _ ↦ norm_nonneg _)
+        (Finset.mem_univ _)
+
+theorem wTerm_resEquiv₂ (φ : ZMod N × ZMod N → ℂ) (t : ℝ) (r : ZMod N × ZMod N) (w : ℤ × ℤ) :
+    wTerm z φ t (resEquiv₂ N (r, w)) =
+      φ r * N * twistTerm z (t * N ^ 2) (r.1.val / N) (r.2.val / N) w := by
+  simp only [wTerm, resEquiv₂_apply, resEquiv_cast, twistTerm]
+  rw [resEquiv_real, resEquiv_real, pf_mul, qf_mul]
+  have e : (-π * t * ((N : ℝ) ^ 2 * qf z ((w.1 : ℝ) + (r.1.val : ℝ) / N)
+      ((w.2 : ℝ) + (r.2.val : ℝ) / N)) : ℝ) =
+      -π * (t * N ^ 2) * qf z ((w.1 : ℝ) + (r.1.val : ℝ) / N) ((w.2 : ℝ) + (r.2.val : ℝ) / N) := by
+    ring
+  rw [e]
+  push_cast
+  ring
+
+theorem dualTerm_res (t : ℝ) (r : ZMod N × ZMod N) (v : ℤ × ℤ) :
+    dualTerm z t (r.1.val / N) (r.2.val / N) v =
+      ZMod.stdAddChar (r.2 * (v.1 : ZMod N) - r.1 * (v.2 : ZMod N)) *
+        (pf z v.1 v.2 * cexp ((-π / t * qf z v.1 v.2 : ℝ))) := by
+  have hcast : r.2 * (v.1 : ZMod N) - r.1 * (v.2 : ZMod N) =
+      (((r.2.val : ℤ) * v.1 - (r.1.val : ℤ) * v.2 : ℤ) : ZMod N) := by
+    push_cast
+    simp
+  have hN : (N : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne N
+  rw [hcast, ZMod.stdAddChar_coe, dualTerm, mul_assoc]
+  congr 2
+  push_cast
+  field_simp
+
+/-- **The inversion with a periodic weight**: for `φ` on `(ℤ/N)²` and `t > 0`,
+
+  `Θ_φ(t) = N^{−3} t^{−2} Θ_{φ'}(1/(tN²))`,  `φ'(w) = Σ_r φ(r) e((r₂w₁ − r₁w₂)/N)`. -/
+theorem wTheta_inv (φ : ZMod N × ZMod N → ℂ) {t : ℝ} (ht : 0 < t) :
+    wTheta z φ t = ((N : ℂ) ^ 3)⁻¹ * ((t : ℂ) ^ 2)⁻¹ * wTheta z (symplFT φ) (1 / (t * N ^ 2)) := by
+  have hN : (N : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne N
+  have hNC : (N : ℂ) ≠ 0 := by exact_mod_cast NeZero.ne N
+  have htC : (t : ℂ) ≠ 0 := by exact_mod_cast ht.ne'
+  have htN : 0 < t * N ^ 2 := by positivity
+  have hs : Summable fun x ↦ wTerm z φ t (resEquiv₂ N x) :=
+    (resEquiv₂ N).summable_iff.mpr (summable_wTerm z φ ht)
+  rw [wTheta, ← (resEquiv₂ N).tsum_eq, hs.tsum_prod, tsum_fintype]
+  simp_rw [wTerm_resEquiv₂, tsum_mul_left, tsum_twistTerm_eq z htN]
+  rw [wTheta]
+  have hs2 (r : ZMod N × ZMod N) : Summable fun v : ℤ × ℤ ↦
+      ZMod.stdAddChar (r.2 * (v.1 : ZMod N) - r.1 * (v.2 : ZMod N)) *
+        (pf z v.1 v.2 * cexp ((-π / (t * N ^ 2) * qf z v.1 v.2 : ℝ))) := by
+    refine (summable_dualTerm z htN (r.1.val / N) (r.2.val / N)).congr fun v ↦ ?_
+    exact dualTerm_res z _ r v
+  simp_rw [dualTerm_res]
+  have e1 : ∀ v : ℤ × ℤ, wTerm z (symplFT φ) (1 / (t * N ^ 2)) v =
+      ∑ r : ZMod N × ZMod N, φ r * (ZMod.stdAddChar (r.2 * (v.1 : ZMod N) - r.1 * (v.2 : ZMod N)) *
+        (pf z v.1 v.2 * cexp ((-π / (t * N ^ 2) * qf z v.1 v.2 : ℝ)))) := by
+    intro v
+    rw [wTerm, symplFT, Finset.sum_mul]
+    refine Finset.sum_congr rfl fun r _ ↦ ?_
+    have e : (-π * (1 / (t * N ^ 2)) * qf z v.1 v.2 : ℝ) = -π / (t * N ^ 2) * qf z v.1 v.2 := by
+      ring
+    rw [e]
+    ring
+  simp_rw [e1]
+  rw [Summable.tsum_finsetSum fun r _ ↦ (hs2 r).mul_left (φ r), Finset.mul_sum]
+  refine Finset.sum_congr rfl fun r _ ↦ ?_
+  rw [tsum_mul_left]
+  push_cast
+  field_simp
+
+end Periodic
+
+
+/-! ### The character `χ₋₄`: the Gauss sum enters -/
+
+theorem chiFour_three : chiFour (3 : ZMod 4) = -1 := by
+  simpa using chiFour_of_mod_four_eq_three (p := 3) (by norm_num)
+
+theorem chiFour_inv_apply (w : ZMod 4) : chiFour⁻¹ w = chiFour w := by
+  have c0 : chiFour (0 : ZMod 4) = 0 := by simpa using chiFour_of_even (p := 0) (by norm_num)
+  have c2 : chiFour (2 : ZMod 4) = 0 := by simpa using chiFour_of_even (p := 2) (by norm_num)
+  rw [MulChar.inv_apply_eq_inv']
+  fin_cases w
+  · change (chiFour (0 : ZMod 4))⁻¹ = chiFour 0
+    rw [c0, inv_zero]
+  · change (chiFour (1 : ZMod 4))⁻¹ = chiFour 1
+    rw [map_one, inv_one]
+  · change (chiFour (2 : ZMod 4))⁻¹ = chiFour 2
+    rw [c2, inv_zero]
+  · change (chiFour (3 : ZMod 4))⁻¹ = chiFour 3
+    rw [chiFour_three]
+    norm_num
+
+/-- The weight `χ₋₄(d)` on `(ℤ/4)²`. -/
+noncomputable def chiWeight (r : ZMod 4 × ZMod 4) : ℂ := chiFour r.2
+
+/-- **Its symplectic Fourier transform**: `φ'(w) = 4 g(χ₋₄) [w₂ = 0] χ₋₄(w₁)`, `g(χ₋₄) = 2i`. -/
+theorem symplFT_chiWeight (w : ZMod 4 × ZMod 4) :
+    symplFT chiWeight w = 8 * I * (if w.2 = 0 then chiFour w.1 else 0) := by
+  have h1 : ∑ a : ZMod 4, ZMod.stdAddChar (a * -w.2) =
+      ((if -w.2 = 0 then Fintype.card (ZMod 4) else 0 : ℕ) : ℂ) :=
+    AddChar.sum_mulShift _ (ZMod.isPrimitive_stdAddChar 4)
+  have h2 : ∑ b : ZMod 4, chiFour b * ZMod.stdAddChar (b * w.1) = chiFour w.1 * (2 * I) := by
+    have h := gaussSum_mulShift_of_isPrimitive (e := ZMod.stdAddChar)
+      chiFour_isPrimitive w.1
+    rw [chiFour_inv_apply, gaussSum_chiFour] at h
+    rw [← h, gaussSum]
+    refine Finset.sum_congr rfl fun b _ ↦ ?_
+    rw [AddChar.mulShift_apply, mul_comm w.1]
+  have e : symplFT chiWeight w = (∑ a : ZMod 4, ZMod.stdAddChar (a * -w.2)) *
+      ∑ b : ZMod 4, chiFour b * ZMod.stdAddChar (b * w.1) := by
+    rw [symplFT, Fintype.sum_prod_type, Finset.sum_mul_sum]
+    refine Finset.sum_congr rfl fun a _ ↦ Finset.sum_congr rfl fun b _ ↦ ?_
+    rw [chiWeight, sub_eq_add_neg, AddChar.map_add_eq_mul, ← mul_neg]
+    ring
+  rw [e, h1, h2]
+  simp only [neg_eq_zero]
+  split_ifs <;> simp [ZMod.card]
+  ring
+
+/-- **The inversion for `χ₋₄`**: `Θ_χ(t) = 4^{−3} t^{−2} Θ_{φ'}(1/(16t))` with
+`φ'(w) = 8i [w₂ = 0] χ₋₄(w₁)`: the dual series runs over `4 | d` with `χ₋₄(c)`. -/
+theorem wTheta_chiWeight_inv {t : ℝ} (ht : 0 < t) :
+    wTheta z chiWeight t = ((4 : ℂ) ^ 3)⁻¹ * ((t : ℂ) ^ 2)⁻¹ *
+      wTheta z (fun w ↦ 8 * I * (if w.2 = 0 then chiFour w.1 else 0)) (1 / (t * 4 ^ 2)) := by
+  rw [wTheta_inv z chiWeight ht]
+  simp_rw [funext symplFT_chiWeight]
+  norm_num
+
+/-! ### Level `N`: the change of point `z ↦ Nz` -/
+
+/-- For `z' = Nz`: `P_z(NC, D) = P_{z'}(C, D)`. -/
+theorem pf_level {z' : ℍ} {M : ℝ} (hre : z'.re = M * z.re) (him : z'.im = M * z.im) (C D : ℝ) :
+    pf z (M * C) D = pf z' C D := by
+  unfold pf
+  rw [hre, him]
+  push_cast
+  ring
+
+/-- For `z' = Nz`: `Q_z(NC, D) = N Q_{z'}(C, D)`. -/
+theorem qf_level {z' : ℍ} {M : ℝ} (hM : 0 < M) (hre : z'.re = M * z.re)
+    (him : z'.im = M * z.im) (C D : ℝ) : qf z (M * C) D = M * qf z' C D := by
+  have hy := z.im_pos.ne'
+  unfold qf
+  rw [hre, him]
+  field_simp
 
 end TauTrack.S69.TwistTheta
