@@ -241,9 +241,57 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
        Euler factor at 3 removed); `twistSeries(144z, ·)` continues by stage 3 with `N = 144`
        (`completedTwist_eq`); the integral against an entire, moderately growing kernel continues
        because `f₁` is cuspidal.
-5. **Continuation and functional equation of `D`.** Combine stages 3 and 4 with Mathlib's Dirichlet
-   functional equation for `L(2s − 3, χ₋₄)` and the factor `1 + 27·9^{−s}`. This gives
-   `Λ(ψ, 4 − s) = W Λ(ψ, s)`.
+5. **Continuation and functional equation of `D`.** Target: `Λ(ψ, 4 − s) = W Λ(ψ, s)`, through the
+   completed Rankin–Selberg integral `𝓘(s) = ∫_{D₁₄₄} f₁ f̄₂ y³ · y^{−1} Λ_η(144z, s) dμ`, where
+   `Λ_η(Z, s) = completedTwist Z (r ↦ η(r₂)) s = 144^s π^{−s} Γ(s) twistSeries(Z)`. By stage 4,
+   `𝓘(s) = 144^{2s} π^{−s} Γ(s) · 2 L(2s − 1, η) Σ aₙ b̄ₙ (4πn)^{−(s+1)} Γ(s + 1)` for `Re s > 5/2`.
+   - **5(a) The Eisenstein side. Done 1 Dec 2026** (`S69/EisensteinDual`). Let
+     `B(Z, s) = Σ_{ℤ²} χ₋₄(d) P_Z Q_Z^{−s}` be stage 3's `chiWeight` series (`N = 4`), with
+     `Λ_B = 4^s π^{−s} Γ(s) B`.
+     - `η = [3 ∤ d] χ₋₄` on integers (`etaShimura_intCast`). With `χ₋₄(3) = −1` this gives
+       `Σ η(d) P_Z Q_Z^{−s} = B(Z) + 3^{1−s} B(Z/3)` (`twistSeries_eta_eq`), via
+       `P_Z(c, 3d) = 3P_{Z/3}(c, d)` and `Q_Z(c, 3d) = 3Q_{Z/3}(c, d)`.
+     - The swap: `E_φ(−1/Z) = Z̄^{−1} E_{φ∘rot}(Z)`, with `rot(c, d) = (−d, c)`
+       (`twistSeries_negInv`, from `P_{−1/Z}(c, d) = P_Z(d, −c)/Z̄` and
+       `Q_{−1/Z}(c, d) = Q_Z(d, −c)`).
+     - The scale: `Σ_{4∣c} χ₋₄(d) P_W Q_W^{−s} = 4^{−s} B(4W)` (`twistSeries_cusp_eq`).
+     - Together with `completedTwist_chi_two_sub`, these give the **`W₄` self-duality**
+       `Λ_B(Z, 2 − s) = 2i Z̄ 4^{−s} Λ_B(−4/Z, s)` (`completedTwist_chi_W4`), and
+       `Λ_η(Z, s) = 36^s (Λ_B(Z, s) + 3^{1−s} Λ_B(Z/3, s))` (`completedTwist_eta_eq`).
+     - Both hold for every `s`: they are proved for `Re s > 3/2`, and the identity theorem extends
+       them (`eq_of_eq_on_re_gt`).
+     - **`completedTwist_eta_two_sub`**: with `Z = 144z`,
+       `Λ_η(Z, 2 − s) = 36^{2−s} · 2i Z̄ 4^{−s} [Λ_B(−1/(36z), s) + 3^{s−2} Λ_B(−1/(12z), s)]`.
+       So the dual of `E_η` is the level-4 `χ₋₄` series at the points `W₁₄₄z/4`-scaled
+       (`−1/(36z) = 4·W₁₄₄z`) and `−1/(12z) = 4·W₄₈z` (`coe_dualPt`, `coe_dualPt3`).
+     - Standard axioms only.
+   - **5(b) Continuation (next).** `𝓘` is entire.
+     - `twistFEPair` is a strong pair (the `(0,0)` term has `P = 0`), so
+       `Λ_η(Z, s) = ∫₀^∞ θ_η(Z, t) t^{s−1} dt` for every `s`.
+     - Bound on `D₁₄₄ = ⋃ γ_q⁻¹ F`:
+       `|f₁ f̄₂ y³ · y^{−1} θ_η(144z, t)| ≤ 12 (|f₁|y)(|f₂|y^{3/2}) Σ_{v≠0} Q^{1/2} e^{−πtQ}`.
+       Here `|P_{144z}| = 12√y Q^{1/2}`, and every factor on the right is invariant under `Γ₀(144)`.
+     - On each translate, `f_i|γ_q` decays exponentially (Mathlib's `CuspForm.translate` and the
+       decay at `i∞`). On the standard domain `F`, `Q_w(c, d) ≥ ½(c²y + d²/y)`. Together these give
+       `∫_{D₁₄₄} |…| dμ ≤ C_N t^{−N}` for `t ≥ 1`; for `t ≤ 1` use `θ_η(t) = t^{−2}N^{−1}θ_{η'}(1/t)`.
+     - Fubini then gives the entire Mellin transform. With 5(a) this continues
+       `L(2s − 1, η) Σ aₙb̄ₙ n^{−s−1}` to an entire function after completion.
+   - **5(c) The dual integrals.**
+     - Under `z ↦ W₁₄₄z`, the first dual term becomes `−(1/12)∫ (f₁|W)(f₂|W)‾ y² · y^{−1}E^{(4)}`,
+       where `E^{(4)} = Σ_{4∣c} χ₋₄(d) P Q^{−s} = L(2s − 1, χ₋₄) Σ_{primitive, 4∣c}`.
+     - This splits cleanly, since `d` is odd. Its unfolding at `Γ₀(144)` runs over the cusps `a/c`
+       with `4 ∣ c`, so it needs `f₁`, `f₂` at the cusps with denominators dividing 36.
+     - The second term, at `−1/(48z)`, conjugates by `diag(3, 1)` to a level-12 series at `Γ₀(144)`.
+     - The expansions are to be computed **exactly** from TauCeti's eta multiplier
+       (`DedekindEta/Transformation`: `etaMultiplier` with Dedekind sums for every `γ`;
+       `ScaledTransformation`). `f₂` is an eta quotient, and `f₁ = g + √−2h` with `g`, `h` integer
+       combinations of eta quotients (`F1Form`).
+     - A naive numerical try with truncated `q`-series at small `Im γw` was unreliable
+       (1 Dec 2026), so the work is exact from the start.
+   - **5(d) Assembly.** The dual Dirichlet series should come out as `W`, times Euler factors at 2
+     and 3, times `D̄`. With the stage-0 identity `L(ψ, s) = (1 + 27·9^{−s}) L(2s − 3, χ₋₄) D(s)`
+     (its good-prime part is 1(a); the factors at 2 and 3 are still to be done in Lean), this gives
+     `Λ(ψ, 4 − s) = W Λ(ψ, s)`.
 6. **The sign.** Show that the `W` of stage 5 is `−1`, and that it equals Tate's `tateW` of
    `Zeta12/TateGlobal.lean`.
 
