@@ -104,9 +104,34 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
        (`qExpansion_eta26Form_eq_coeffB`, `w = e^{2πi/24}`, `w24_rel`). From the libraries: `L(f₂, s)`
        entire, its Dirichlet series on `Re s > 5/2`, Hecke's two-form functional equation at
        level 12 (`functional_equation_eta26`).
-     - Not covered: `f₁` has no eta-quotient expression, so its modularity needs the twisted theta
-       inversion of stage 2. `coeffB` misses `b₃ = −3` by definition; `D(s)` is unaffected,
-       since `a₃ₖ = 0`.
+     - `coeffB` misses `b₃ = −3` by definition; `D(s)` is unaffected, since `a₃ₖ = 0`.
+   - (d) Done 1 Dec 2026: **`f₁ ∈ S₂(Γ₀(144), χ₁₂)` by eta quotients, for every `n`.** The owner
+     pointed back to the June Newman and Ligozat conditions; they apply to `f₁` too, once `f₁` is
+     split into its coordinates in `ℤ[ζ₈]`. With `E(z) = Σ_{n ≥ 1} χ₋₃(n) n q^{n²}` and
+     `θ(z) = Σ q^{t²}`:
+     `f₁ = g + √−2·h`, `g = F₁ + 2F₂`, `2h = F₃ − F₁ + 2F₄ − 2F₂`, where
+     `F₁ = E(z)θ(36z)`, `F₂ = E(4z)θ(9z)`, `F₃ = E(z)θ(4z)`, `F₄ = E(4z)θ(z)`
+     (script `scripts/numerics/zeta12_f1_eta.py`, cb3cc2b).
+     - `S69/F1Lattice.lean` (eb6b3c0): the four `ζ₈`-coordinates of `aₙ` are lattice series over
+       `ℤ²` with exponent `a² + b²`; the identities above hold as power series
+       (`cSer_zero_eq`, `two_mul_cSer_one_eq`, `cSer_two`, `cSer_three`). The proof averages over
+       the eight symmetries of `a² + b²` and then compares two tables of weights mod 12 by `decide`
+       (144 residue pairs). `ser_embed` carries each product `E(dz)θ(d′z)` to `ℤ²`. Link with
+       stage 1(c): `two_mul_coeffA`.
+     - `S69/F1Form.lean` (f7f215c): `E(z) = η(3z)²η(12z)²/η(6z)` (`eBlock`), from Jacobi's
+       `P²ψ = 2A₁` (S54 `pent_sq_mul_psi`, the weight-3/2 identities of S54) and Gauss's
+       `ψ·P(x²) = 2P(x⁴)²` (S56 `psiTwo_mul_pent`, with `ψ = 2Ψ(x²)`, `psi_eq_two_psiTwo`); and
+       `θ(z) = η(2z)⁵/(η(z)²η(4z)²)` (`thBlock`, S56 `phi_mul_pent`). So each `F_i` is an eta
+       quotient of level 144. Newman's congruences and Ligozat's orders (all positive) make it a cusp
+       form on `Γ₁(144)` (TauCeti `etaQuotientCuspForm`). Its nebentypus is `(3/d) = χ₁₂(d)`
+       (`charF_eq`, by `(δ/d) = (2/d)^i(3/d)^j` for `δ = 2^i3^j`).
+       `f1Form = F₁ + 2F₂ + ((w³ + w⁹)/2)(F₃ − F₁ + 2F₄ − 2F₂)`, and **its `n`-th coefficient is
+       `aₙ` for every `n`** (`qExpansion_f1Form_coeff`); `f1Form_mem_cuspFormCharSpace`. From the
+       libraries: `L(f₁, s) = Σ aₙn^{−s}` on `Re s > 2` (`hasSum_L_f1`), entire, and Hecke's
+       two-form functional equation at level 144 (`functional_equation_f1`).
+     - So both factors are now cusp forms with nebentypus in Lean: `f₁` at level 144 with `χ₁₂`,
+       `f₂` at level 12 with `χ₋₃`. The twisted theta inversion of stage 2 is no longer needed for
+       `f₁`; it is still needed for the Eisenstein series `E₁(z, s; χ₋₄)` of stage 3, at level 144.
 2. **Weight-one twisted theta inversion.** `Θ_z^{(1),χ}(t) = ∑ χ(d)(c z̄ + d) e^{−πt|cz+d|²/y}`.
    This is Poisson summation with a harmonic polynomial of degree 1 and a character, extending
    `Zeros/EisensteinTheta`. The Gauss sum of `χ` enters here.
