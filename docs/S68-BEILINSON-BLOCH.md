@@ -243,8 +243,15 @@ and asserts that it equals the closed formula for `a, b ≤ 7` on both rows.
 - **Input (stated, checked, not formalised):** that the definitions are root numbers.
   - The single-piece laws are derived from Tate's local constants (§1) and checked exactly to
     `j = 29`.
-  - The mixed law `bbSignMixed` is the weakest input. It is a formula read off from PARI, checked
-    numerically on every pair with `j + l ≤ 9` (`zeta12_forced_zeros.py --signs`: all 20 pairs agree, functional equation to `2^{−92}` or better, 1 Dec 2026).
+  - The mixed law `bbSignMixed` is **derived** (`Zeta12/MixedSignLocal.lean`, 8fd5633).
+    `w = ε_∞ ε₂ ε₃` with `ε_∞ = (−1)^{max(k₁,k₂)}`, `ε₂ = χ_f(−1)χ_g(2)^{a₂}` and
+    `ε₃ = χ_g(−1)χ_f(3)^{a₃}`. Closed form: `w = (−1)^{min(k₁,k₂)} χ_g(2)^{a₂} χ_f(3)^{a₃}`.
+    - The conductor exponents `a₂ = 2 + c(ψ_i^j) ∈ {5, 4, 2}` and `a₃ = 1 + c(ψ_ρ^l) ∈ {3, 2, 1}`
+      are proved from the unit filtrations of `ℤ[i]` at `1 + i` and `ℤ[ρ]` at `√−3`.
+    - What remains input is the standard properties of `GL₂` local constants: the unramified twist
+      rule, `ε(π)ε(π̃) = ω(−1)`, the archimedean value, and the Rankin–Selberg product. These are
+      textbook theorems, but TauCeti does not have them.
+    - Earlier it was checked numerically on every pair with `j + l ≤ 9` (`zeta12_forced_zeros.py --signs`: all 20 pairs agree, functional equation to `2^{−92}` or better, 1 Dec 2026).
     Deriving it from local constants at 2 and 3 would remove it.
 - **Conjecture:** that each root number `−1` gives a cycle (Beilinson–Bloch). So the counts are
   conditional lower bounds for `rank CH^c(X)_hom`. They are not cycles.
@@ -292,12 +299,14 @@ Open from the audit:
 
 1. ~~Lean: the all-genera forced-zero count~~ (done 1 Dec 2026, above), ~~a closed form over all
    odd degrees~~ (`forcedTotal_eq`, above). Still open: the `ℚ(√−3), ℚ(√3), ℚ(ζ₁₂)` sums as
-   theorems, and the mixed sign law from Tate's local constants (removes the last numerical input).
-2. **C2, the cycles.**
-   - (a) `E_i × E_ρ × E_ρ`: the Gross–Kudla–Schoen cycle. Show in Lean that its class in
-     `H⁴` is 0 (the modified diagonal is null-homologous by the Künneth computation, as in the S47
-     cycle files), and test non-triviality through `L′ ≠ 0` and Yuan–Zhang–Zhang.
-   - (b) `E_ρ³ / ℚ(i)`: Schoen's CM cycles transported to `E_ρ³`, or graphs of `[ρ]` on
+   theorems. ~~The mixed sign law from local constants~~ (done 1 Dec 2026, `MixedSignLocal`).
+   The single-piece laws still rest on Tate's rule plus base cases; a derivation of `ε₂(ψ_i^j)`
+   itself, not only its square, would need Gauss sums of the local characters.
+2. **C2, the cycles.** Construction sheet `docs/CS-GKS-TRIPLE.md` (1 Dec 2026). It has the
+   Gross–Kudla–Schoen cycle on `X₀(864)³ → E_i × E_ρ²`, the library survey, and the Picard test
+   case `y³ = x⁴ + 1`, with `Jac ~ E_ρ × E_i²` and a torsion Ceresa cycle (Laga–Shnidman). The
+   recommended steps C2a–C2c are there; they are not agreed. Also open:
+   - `E_ρ³ / ℚ(i)`: Schoen's CM cycles transported to `E_ρ³`, or graphs of `[ρ]` on
      `E_ρ × E_ρ` crossed with CM points.
 3. Rigorous `L′ ≠ 0` (interval arithmetic) if a cycle construction needs it.
 
