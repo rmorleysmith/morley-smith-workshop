@@ -394,8 +394,30 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
           finish it. The cusp `1/9` of the earlier table contributes 0 here through `f₂(4u)`.
 
        Lean pieces, in order:
-       - (a) substitution by a normalising `α`;
-       - (b) `h` drops out;
+       - (a) substitution by a normalising `α`. **Done 1 Dec 2026** (`S69/NormalizerSubst`,
+         f3044a2, 5ace5ee): for `α ∈ GL(2, ℝ)` with `α⁻¹Γ₀(N)α = Γ₀(N)` and `F` invariant under
+         `Γ₀(N)`, `∫_{D_N} F(αz) = ∫_{D_N} F(z)` and integrability moves with it
+         (`setIntegral_domainN_comp_smul`, `integrableOn_domainN_comp_smul`); instances for
+         `W_N` (`conjAct_frickeGL_Gamma0`), `T^{k/12}` (`setIntegral_domainN_comp_vadd`) and
+         `Γ₀(12)` (`setIntegral_domainN_comp_Gamma0_12`), and `W₁₄₄` in the coordinates of
+         `EtaFricke` (`setIntegral_domainN_comp_frickePt`).
+       - (b) `h` drops out. **Done 1 Dec 2026** (`S69/DualSeries` 0829302, `S69/DualDropH`
+         5ace5ee). `DualSeries` sets up the dual integrand `F Ḡ y² E_Φ(144z, s)` for any bounded
+         weight `Φ` on `ℤ²`: it is integrable on `D₁₄₄` for `Re s > 3/2`
+         (`integrableOn_dualIntegrand`; on `z = γw` the series is at most
+         `B√(144y)·144^{σ'}E(w, σ')`, `σ' = Re s − 1/2`, and `2ab ≤ a² + b²` puts it under the
+         level-one kernel of 5(b)), it transforms under `SL(2, ℤ)` and translations by
+         reindexing (`wSeries_smul`, `wSeries_vadd`), `144(γz) = γ'(144z)` with
+         `γ' = (a, 144b; c/144, d)` (`scalePt_smul_Gamma0`), and it is `Γ₀(144)`-invariant when
+         `χ(γ)ψ̄(γ)Φ(uγ'⁻¹) = Φ(u)` (`dualIntegrand_smul`). `DualDropH`: the dual weight is such
+         an eigen-weight (`dualPhi_eigen`, from `G(xv)η(v) = G(x)`), unchanged by the shear
+         `d ↦ d − 12kc` (`dualPhi_shear`); `f₂` has no coefficient on `n ≡ 5 (12)`
+         (`coeff_eta26Series_five`: `a² + 3b² ≢ 2 (3)`), so
+         `Σ_k e(5k/12) conj f₂(z + k/12) = 0` (`sum_conj_eta26_shift`), and averaging the
+         `h`-integrand over the twelve translates gives `12∫P = 0`
+         (`integral_dualIntegrand_f1H`), hence **`∫_{D₁₄₄} f₁ f̄₂ y² E'(144z, s) =
+         ∫_{D₁₄₄} g f̄₂ y² E'(144z, s)`** for `Re s > 3/2` (`integral_dual_f1_eq_g`).
+         Axioms: `propext`, `Classical.choice`, `Quot.sound`.
        - (c) the reindexing of pairs;
        - (d) the eta-quotient identities (`Q`, `f₂⁽¹⁾`, the Fricke duals, the `σ`-transforms, and
          the Atkin–Lehner signs `f₂ | W₁₂ = i f₂`, `f₂ | W₄ = f₂`, `f₂ | W₃ = −i f₂` if needed);
