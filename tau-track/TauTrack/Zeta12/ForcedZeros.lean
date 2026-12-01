@@ -26,10 +26,12 @@ Here they enter only as definitions:
   `4`, resp. `6`, in `j` multiplies the sign by `−1`, resp. by `−1` iff `3 ∣ j`) from the base
   cases `j = 1, 3` (`E_i`) and `j = 1, 3, 5` (`E_ρ`), which come from exact Atkin–Lehner
   eigenvalues. The **closed periodic laws** are then theorems: `bbSignI_eq`, `bbSignRho_eq`.
-* `bbSignMixed`: the closed formula of §2 (coprime conductors). It is the weakest input: a formula
-  read off from PARI's root numbers, not derived here. It is checked numerically for every pair
-  with `j + l ≤ 9` (`scripts/numerics/zeta12_forced_zeros.py --signs`); `H³` uses `(1,2), (2,1)`,
-  `H⁵` adds `(1,4), (4,1), (2,3), (3,2)`, and `ForcedTotal`'s closed formula uses every pair.
+* `bbSignMixed`: the closed formula of §2 (coprime conductors). **Derived** in
+  `MixedSignLocal.lean` (`rootNumberLocal_eq_bbSignMixed`) from the local constants of `GL₂`
+  and the conductors of `ψ^j`, which are computed there. The local-constant properties remain
+  classical inputs. It is also checked numerically for every pair with `j + l ≤ 9`
+  (`scripts/numerics/zeta12_forced_zeros.py --signs`). `H³` uses `(1,2), (2,1)`; `H⁵` adds
+  `(1,4), (4,1), (2,3), (3,2)`; `ForcedTotal`'s closed formula uses every pair.
 
 So every count below is a theorem about these definitions, unconditional as combinatorics; that it
 counts root numbers `−1` is the input above, and that the zeros come from cycles is the conjecture.
