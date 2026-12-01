@@ -106,3 +106,14 @@ For `C₁₂` this has to be tested, not assumed.
 
 Option 1(b) is the one that could turn the sign into a statement about a cycle without waiting for
 heights. It also uses the corpus's own period machinery.
+
+**Update, 1 Dec 2026: 1(b) done numerically** (`CS-GKS-TRIPLE.md` §C3).
+- The coordinates of the cycle of `C₁₂` in `P` are the real numbers `R = ₃F₂(1)/(B·B)` of the three
+  `(3,0)` pairs and the one `(2,1)` pair.
+- None is in `ℚ(√3)` with coefficients up to `10¹⁵` at 80 digits. The pairs that theory forces into
+  `ℚ(√3)` are there, and the three `(3,0)` pairs satisfy the `ℚ(√3)`-linear relations that the
+  symmetry of the cycle demands.
+- Calibration agrees with the known cases: hyperelliptic gives `1/2`; Picard gives torsion; the Klein
+  quartic gives non-torsion.
+- Next, not agreed: a rigorous "non-trivial modulo algebraic equivalence" by interval arithmetic, and
+  1(a), the sign by local constants.

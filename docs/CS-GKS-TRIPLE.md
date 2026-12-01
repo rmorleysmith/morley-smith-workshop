@@ -163,6 +163,101 @@ Galois orbit of `(3, 1, 2, 0)`.
     forced zero. Two things are open: which descent is the piece, and how the extra automorphism
     (unit 7 swapping `0` and `∞`) acts on it.
 
+## C3: the harmonic volume of `C₁₂ : y¹² = x(1 − x)²` (done 1 Dec 2026)
+
+The question is whether the Gross–Kudla–Schoen (equivalently, Ceresa) cycle of `C₁₂` has a non-torsion
+image in the intermediate Jacobian of `P`. That would make it non-torsion **modulo algebraic
+equivalence**: `P` is irreducible with a `(3,0)` part, because its four Hodge lines have distinct
+weights and form one Galois orbit, so algebraically trivial cycles map to `0` in `J(P)`.
+
+**The reduction.**
+- Take the base point over `x = 0` (fixed by `μ₁₂`) and the holomorphic eigenforms
+  `η_u = x^{⟨u/12⟩−1}(1 − x)^{⟨2u/12⟩−1} dx` for `u ∈ {1, 2, 3, 7}`.
+- Let `κ` be a lift of `[0, 1]` on sheet `0` followed by the lift on sheet `2` backwards. Sheets `0`
+  and `2` meet over `x = 1`. The `σ^k κ` generate `H₁` (they span the cycles of the dessin).
+- For holomorphic `u, v`, the iterated integral `∫ η_u η_v` is a homomorphism `π₁ → ℂ/(periods)`
+  (Chen) that multiplies by `ζ^{u+v}` under `σ`. If `w = −(u + v)` is a new character of `H¹`, it is
+  the coordinate of the cycle on the triple `{u, v, w}` (Harris–Pulte; Darmon–Rotger–Sols). If `w`
+  is not a character, its value is forced into `ℚ(ζ₁₂)`.
+- By Chen's formulas everything is decided by one real number:
+  `R_{uv} = ∫∫_{0<s<t<1} f_u(s) f_v(t) / (B_u B_v)`.
+  - Here `f_u` is the integrand of `η_u` on `[0, 1]` and `B_u = ∫₀¹ f_u` is a Beta value.
+  - The numerator is Tadokoro's `₃F₂(1)`.
+- If `R_{uv} ∉ ℚ(√3)` for a `P` pair, the cycle is non-torsion modulo algebraic equivalence. This
+  has the shape of Otsubo's criterion for the Fermat curves themselves.
+- Lean (`HarmonicPalindrome`): the pairs are `{1,2}` (type `(2,1)`) and `{2,3}, {2,7}, {3,7}` (type
+  `(3,0)`). The forced pairs are `{1,3}, {1,7}`. The Picard curve has no `P` pair.
+
+**The numbers** (`zeta12_harmonic_volume.py`, 60–80 digits, printed and not asserted).
+
+| Curve | Pairs | `R` | Over `ℚ(ζ_N)⁺` |
+|---|---|---|---|
+| `C₁₂`, forced | `{1,3}`, `{1,7}` | `1/√3`, `(3 + √3)/6` | in, as forced |
+| `C₁₂`, `(3,0)` | `{2,3}`, `{2,7}`, `{3,7}` | `0.52929…`, `0.82150…`, `0.83487…` | none with coefficients ≤ 10¹⁵ |
+| `C₁₂`, `(2,1)` | `{1,2}` | `0.55251…` | none with coefficients ≤ 10¹⁵ |
+| `C^12_{1,1}` (hyperelliptic) | all ten | `1/2` | in: the palindrome |
+| Picard `C^12_{1,3}` | forced, and the repeat `{2,5,5}` | `1/√3`, `(3 + √3)/6` | in (Laga–Shnidman: torsion) |
+| Klein quartic `C^7_{1,2}` | `{1,2}`, `{1,4}`, `{2,4}` | `0.549…`, `0.831…`, `0.854…` | none (Kimura: non-torsion) |
+| `C^12_{1,4}` (Schoen's `ψ_ρ³` type) | `{1,4}`, `{1,7}`, `{4,7}` | `0.775…`, `0.838…`, `0.604…` | none; its three forced pairs are in |
+
+- **Symmetry check.** The three `(3,0)` pairs of `C₁₂` must compute one coordinate, since the cycle
+  is symmetric. They do:
+  - `R₃₇ = (1 + 1/√3) R₂₃`;
+  - `(2 + 2√3) R₂₇ + (2 + √3) R₂₃ = 3 + 2√3`.
+  - Both are PSLQ relations, with residuals at the working precision. Read exactly, they are `₃F₂`
+    identities of contiguous or Thomae type.
+- The `(2,1)` value `R₁₂` has no such relation to `R₂₃`: it is the other coordinate.
+
+**Conclusion (numerical).** The `P`-coordinates of the cycle of `C₁₂` are not in `ℚ(ζ₁₂)` to 80
+digits with coefficients up to `10¹⁵`. This is evidence that the Gross–Kudla–Schoen and Ceresa
+cycles of `C₁₂` are non-torsion modulo algebraic equivalence. It is the cycle that Beilinson–Bloch
+asks for at the sign `−1` of `P`. It is not a proof:
+- irrationality of a `₃F₂(1)` ratio is out of reach;
+- a rigorous version of the weaker statement "non-trivial modulo algebraic equivalence" would bound
+  the distance from the lattice with interval arithmetic.
+
+Published results that do not reach this curve:
+- Nemoto (2024) needs a prime `p > 7` dividing `N`.
+- Otsubo (2012) treats `F_N` itself.
+- Kimura and Tadokoro treat the Klein quartic and `F₆`.
+
+`C^12_{1,4}` behaves the same way.
+
+**The palindrome.**
+- **The area picture.** Write `X(t) = ∫₀ᵗ f_u` and `Y(t) = ∫₀ᵗ f_v`. Then `R_{uv} − 1/2` is the signed
+  area between the path `t ↦ (X, Y)` and the diagonal of the rectangle `[0, B_u] × [0, B_v]` (the
+  Lévy area), divided by `B_u B_v`.
+- **Reading backwards.** Reading the path backwards swaps the order of the two forms (`iter_reverse`).
+  The two orders add up to the product (`shuffle`).
+- **Torsion from symmetry.** When the Möbius map `x ↦ 1 − x` lifts, as on the hyperelliptic
+  `C^12_{1,1}`, every path is symmetric under the half-turn of its rectangle. Its area is then zero and
+  `R = 1/2` (`iter_palindrome`). This is the hyperelliptic reason the cycle is torsion, seen in one
+  line.
+- **Where symmetry fails.** On `C₁₂` no Möbius map lifts (`no_moebius_one_two`): the palindrome is
+  broken, and the broken part is the cycle.
+- **Hopf-algebra reading.** Iterated integrals form the shuffle Hopf algebra, whose antipode reverses
+  words, `S(uv) = vu`. The coordinate of the cycle is the non-palindromic part `uv − vu`, the first Lie
+  bracket of the path signature.
+
+**The twelve-tone reading.**
+- Characters are pitch classes. `H¹(C₁₂)` misses `{0, 4, 6, 8}`, and the holomorphic set is
+  `{1, 2, 3, 7}`.
+- The invariant triples are the trichords that sum to `0 mod 12`: `{1,2,9}`, `{2,3,7}`, `{3,10,11}`,
+  `{5,9,10}`. All four are the set class `(015)`. The Galois group `(ℤ/12)^×` acts as the identity,
+  `M₅`, `M₇` and inversion.
+- The pair-plus-note splittings of `{2,3,7}` are the three readings `(2,3 | 7)`, `(2,7 | 3)`,
+  `(3,7 | 2)`. They give one coordinate, which is the symmetry relation above.
+- The interval cycles `(1,7,4)` and `(1,4,7)` of `{1,2,9}` and its inversion are retrogrades of each
+  other. On this curve, retrograde is not prime: `R₂₃ ≠ R₃₂ = 1 − R₂₃`.
+
+**The ribbon reading.**
+- The loop `κ` goes out along one sheet ("one oscillation"). At `x = 1` it turns round the branch
+  point, where sheets `0` and `2` meet with local monodromy `ζ²` (the twist). It then comes back along
+  the other sheet ("another oscillation").
+- The phases `1 − ζ^{2u}` in the periods and `1 − ζ^{2(u+v)}` in the iterated integral record the
+  twist.
+- These are readings, not claims. The precise statement is the antipode/palindrome mechanism above.
+
 ## The cycle in Lean (C2a, done 1 Dec 2026)
 
 - **`Zeta12/GKSCycle.lean`** works on TauCeti's Chow groups. Setting: `C` separated, quasi-compact,
@@ -239,6 +334,16 @@ Galois orbit of `(3, 1, 2, 0)`.
   pattern), so that both sides of the Picard test are formal apart from the Laga–Shnidman criterion.
 
 ## Sources
+- N. Otsubo, *On the Abel–Jacobi maps of Fermat Jacobians*, Math. Z. 270 (2012), arXiv:1003.0357
+  (first part read 1 Dec 2026): Thm 1.1, `₃F₂(1)` criterion for `F_N`.
+- Y. Tadokoro, *A nontrivial algebraic cycle in the Jacobian variety of the Fermat sextic*,
+  arXiv:0710.5209 (read 1 Dec 2026): Prop. 3.7 (the `₃F₂` for iterated integrals), Thm 2.2.
+- Y. Nemoto, *Non-torsion algebraic cycles on the Jacobians of Fermat quotients*, Canad. Math. Bull.
+  (2024), arXiv:2404.11873 (first part read 1 Dec 2026): Thm 1.1 needs a prime `p > 7` dividing `N`.
+- P. Eskandari, V. K. Murty, *On the harmonic volume of Fermat curves*, Proc. AMS 149 (2021) (abstract
+  only).
+- H. Darmon, V. Rotger, I. Sols, *Iterated integrals, diagonal cycles and rational points on elliptic
+  curves* (2012) (recalled, not re-read): the Abel–Jacobi image of `Δ_GKS` as an iterated integral.
 
 - J. Laga, A. Shnidman, *Ceresa cycles of bielliptic Picard curves*, arXiv:2312.12965 (read 1 Dec
   2026: abstract and §1 verbatim; later sections from a summary only).

@@ -315,6 +315,9 @@ Open from the audit:
      - Every projection to `C` and `C²` kills it as a cycle.
      - In a Künneth model at every genus its class vanishes (`GKSKunneth`).
    - Done the same day: **C2d** (`FermatQuotientInvariants`, `zeta12_fermat_quotients.py`).
+   - Done the same day: **C3**, the harmonic volume of `y¹² = x(1 − x)²` (`HarmonicPalindrome`,
+     `zeta12_harmonic_volume.py`; `CS-GKS-TRIPLE.md` §C3): numerical evidence that its cycle is
+     non-torsion modulo algebraic equivalence.
      - `M` itself is on no cyclic quotient of `F₁₂`, `F₂₄` or `F₃₆`.
      - Its relative `P` (conductor `𝔭₂²𝔭₃`, root number `−1` by PARI) is the whole invariant part
        of `∧³H¹` for `y¹² = x(1 − x)²`.
