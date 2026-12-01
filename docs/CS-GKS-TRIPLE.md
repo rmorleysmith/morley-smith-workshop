@@ -38,25 +38,105 @@ have, and what would have to be brought up to speed.
     Yuan–Zhang–Zhang proved it ("Triple product L-series and Gross–Kudla–Schoen cycles"). So
     `L′(M, 2) ≠ 0` would make `Z` non-torsion modulo rational equivalence.
 
-## A CM test case inside our family: `y³ = x⁴ + 1`
+## The Picard test: `C₀ : y³ = x⁴ + 1` (done 1 Dec 2026)
 
 `scripts/numerics/zeta12_picard_curve.py` (exact point counts, every prime `5 ≤ p < 200`) shows that
 `Jac(C₀)`, with `C₀ : y³ = x⁴ + 1`, is a twist of `E_ρ` (`y² = x³ − 1`) times a surface with the traces
 of two copies of a quartic twist of `E_i`. Geometrically, `Jac(C₀) ~ E_ρ × E_i²`.
 
-Laga–Shnidman (arXiv:2312.12965) prove that the Ceresa cycle of `C₀`, the case `t = 0` of
-`y³ = x⁴ + 2tx² + 1`, is torsion. In general the cycle is torsion exactly when a point on
-`y² = x³ + 1` is torsion. So this curve is a natural check on the framework, with the opposite
-outcome to `M`. The pieces of `∧³H¹(Jac C₀)` that the Ceresa class sees should carry **no** forced
-zero. We can compute their root numbers with the local-constant machinery once the twists are pinned
-down.
+`C₀` is the case `t = 0` of Laga–Shnidman's bielliptic Picard family `C_t : y³ = x⁴ + 2tx² + 1`
+(arXiv:2312.12965). They prove:
+
+- `κ(C_t)` is torsion in `CH₁(J_t)` exactly when `Q_t` is torsion, where `Q_t = (4(t² − 1), 8t(t² − 1))`
+  lies on `E_t : y² = x³ + 64(t² − 1)²` (Thm 1.1, Cor 1.2).
+- `h³(J_t)^{μ₆} ≅ h¹(E_t)(−1)`.
+
+The point and curve are in the form of their general `(a, b)` formula, which we checked by algebra. At
+`t = 0`, `Q₀ = (−4, 0)` is 2-torsion, so `κ(C₀)` is torsion.
+
+**What we did with our own machinery.**
+
+1. **Symmetry kills the class.**
+   - `σ(x, y) = (ix, ρy)` acts on `x^m dx/y^n` by `i^{m+1}ρ^{−n}`. So `H¹(C₀) ⊗ ℂ` is the sum of the
+     six characters `(a, b) ∈ ℤ/4 × ℤ/3` with `a, b ≠ 0`.
+   - In `∧³H¹ = H³(Jac)` no triple of distinct characters sums to zero, so `(∧³H¹)^{μ₁₂} = 0`.
+   - Under the family symmetry `μ₆ = ⟨σ²⟩` exactly two triples survive, `{(1,b), (2,b), (3,b)}`
+     for `b = 1, 2`. These are the lines `det V_b`, of Hodge types `(2,1)` and `(1,2)`, and `σ`
+     acts on them by `i⁶ = −1`.
+   - `H¹` has no invariants, so the counts hold for `H³_prim` too.
+   - The full cube `H¹^{⊗3}` has 12 invariant monomials: the vanishing is a property of the
+     alternating cube.
+   - Laga–Shnidman's criterion (*Vanishing criteria for Ceresa cycles*, Compositio 2025) says that
+     `H³_prim(J)^{Aut} = 0` makes the Ceresa class vanish in `CH ⊗ ℚ`. With it, the first count
+     gives torsion at `t = 0`.
+   - Lean: `Zeta12/PicardInvariants.lean` (`invUnder_one`, `invUnder_two`, `hodge_invUnder_two`,
+     `sum_invUnder_two`, `h1_invUnder_two`, `card_tensor_invariants`, `sigma_preserves`,
+     `tau_preserves`).
+2. **The `μ₆` piece is `h¹(36a1)(−1)`, checked exactly.**
+   - For `p ≡ 1 (mod 3)`, `det(Frob | V_b)` comes in `ℤ[ρ]` from character sums over `𝔽_p, 𝔽_{p²},
+     𝔽_{p³}` and Newton's identities. It satisfies `det V₁ + det V₂ = p · a_p(y² = x³ + 1)`, with
+     `det V₁ = p·π`, `N(π) = p`, for every prime `p < 110`.
+   - For `p ≡ 2 (mod 3)` Frobenius swaps `V₁, V₂` and `a_p = 0`.
+   - 36a1 has root number `+1`, rank 0 (2-descent) and torsion `ℤ/6`, all exact in PARI. So **no
+     zero is forced in the piece the Ceresa class sees**, matching the torsion theorem.
+   - Script: `scripts/numerics/zeta12_picard_ceresa.py`.
+3. **The family, the same identification for `t = 2, …, 5`** (exact Frobenius check at
+   `p ≡ 1 mod 3`, `p < 62`):
+
+   | `t` | `E_t` | root number | rank | `Q_t` |
+   |---|---|---|---|---|
+   | 2 | `y² = x³ + 576` | `−1` | 1 | infinite order |
+   | 3 | `y² = x³ + 4096 ≅ x³ + 1` | `+1` | 0 | order 6 |
+   | 4 | `y² = x³ + 14400` | `+1` | 2 | infinite order |
+   | 5 | `y² = x³ + 36864` | `−1` | 1 | infinite order |
+
+   The sign forces a zero at `t = 2, 5`, and there `κ(C_t)` has infinite order. At `t = 4` the sign
+   is `+1` yet the rank is 2 and `κ` has infinite order. **Signs detect zeros of odd order only**: a
+   framework built on root numbers predicts cycles where the sign is `−1` and is silent at even
+   order. This is the standard limitation, now seen in our own family.
+
+**Conclusion of the test.** The framework, meaning our symmetry counts plus the local-sign
+machinery, agrees with the proved theorem at every point we checked. The one classical input is
+Laga–Shnidman's criterion turning `(∧³H¹)^{Aut} = 0` into torsion, a statement about Chow motives
+with group actions.
 
 Related, for orientation:
-- Qiu–Zhang (Tunisian J. Math. 2024): the Gross–Schoen cycle vanishes when `(H¹(C)^{⊗3})^{Aut C} = 0`.
-  That is an invariant count of exactly the kind our permutation models make.
+- Qiu–Zhang (Tunisian J. Math. 2024): vanishing of the Gross–Schoen cycle from invariant counts of
+  the same kind.
 - Lilienfeldt–Shnidman, "Experiments with Ceresa classes of cyclic Fermat quotients": a
   computational study consistent with Beilinson–Bloch.
 - Bloch (Crelle 350, 1984): the Ceresa cycle of the Fermat quartic, where Beilinson–Bloch began.
+
+## The cycle in Lean (C2a, done 1 Dec 2026)
+
+- **`Zeta12/GKSCycle.lean`** works on TauCeti's Chow groups. Setting: `C` separated, quasi-compact,
+  locally of finite type over a field `k`, with a `k`-point `e`.
+  - `C³ = C ×_k (C ×_k C)` as Mathlib pullbacks; the seven maps `d₁₂₃, …, d₃` as `pullback.lift`s;
+    `gks α` for any `n`-cycle `α` (for a curve, `α = [C]`), built with `Chow.cyclesMap`.
+  - Proved: every projection `C³ → C` and `C³ → C²` sends `Δ_GKS` to zero **as a cycle**
+    (`cyclesMap_pr₁_gks`, …, `cyclesMap_pr₂₃_gks`), because maps through `Spec k` kill `n`-cycles
+    for `n ≠ 0` (`cyclesOfDimension_spec_eq_bot`).
+- **`Zeta12/GKSKunneth.lean`** handles the remaining `H¹ ⊗ H¹ ⊗ H¹` component, which needs a cycle
+  class map, in a Künneth model.
+  - The class of a cycle pairs with `a ⊗ b ⊗ c` by `∫` of the pulled-back classes, so `Δ_GKS` gives
+    `∫(a − a(e))(b − b(e))(c − c(e))` (`gksPairing_eq`). This vanishes because `H^{≥3}` of a curve is
+    zero (`gksPairing_eq_zero`): Gross–Schoen's homological triviality.
+  - Witness at every genus: `curveModel ω`, the ring `K ⊕ V ⊕ K` with cup product `ω`
+    (`curveModel_gksPairing_eq_zero`, `curveModel_integral_mul`).
+
+## Ledger: what is ours, what is classical input, and where it could come from
+
+| Step | Status | Source |
+|---|---|---|
+| Sign of `M` (`w = −1`) | Lean, from local constants | ours (`MixedSignLocal`); GL₂ local-constant properties are input |
+| Symmetry counts on `∧³H¹` | Lean | ours (`PicardInvariants`), the same style as S42 `FermatQuarticChars` |
+| Frobenius on the `μ₆` piece | exact script | ours |
+| Invariants vanish ⇒ cycle torsion | classical input | Laga–Shnidman (2025), Qiu–Zhang (2024); needs Chow motives with group action, not in any library |
+| `Δ_GKS` as a cycle, projections kill it | Lean | TauCeti `Chow.cyclesMap`, Mathlib pullbacks |
+| Class of `Δ_GKS` vanishes | Lean in the Künneth model | ours; the cycle class map itself is absent from the libraries |
+| Curve with maps to `E_i`, `E_ρ` | not yet | `X₀(864)` needs modular parametrisations (absent); alternatives below |
+| Height of `Z` = `L′(M, 2)` × local factors | classical input | Gross–Kudla, Yuan–Zhang–Zhang |
+| `L′(M, 2) ≠ 0` | float only (`5.6857`) | rigorous by interval arithmetic: C2c |
 
 ## What the libraries have (listed 1 Dec 2026: `ls -R` of `TauCeti/AlgebraicGeometry/{Chow,AlgebraicCycle,IntersectionNumber,ModularCurve,AbelianVariety}`, `mathlib/Mathlib/AlgebraicGeometry/AlgebraicCycle`; grep of both trees for the names below; octo, scope `everything`)
 
@@ -73,47 +153,41 @@ Related, for orientation:
 | `X₀(N)` as a curve and modular parametrisations `X₀(N) → E` | **absent** (TauCeti `ModularCurve` has moduli problems, no parametrisation) |
 | Local constants of `GL₂`, triple-product signs (Prasad) | **absent** (TauCeti has character conductors, Gauss sums of Grössencharacters) |
 
-## What can be done now, and what would need bringing up to speed
+## What would need bringing up to speed
 
-1. **Definable now: `Δ_GKS` in Lean, at the level of cycles.** For a curve `C` over a field with a
-   rational point `e`:
-   - the seven pieces are pushforwards of the fundamental cycle of `C` along closed immersions
-     `C → C³`;
-   - `Z` is their pushforward along a morphism `C³ → X`, using TauCeti's `Chow.cyclesMap`.
-
-   This is a definitional layer with no claim of non-triviality. Small.
-2. **Feasible in our models: the class of `Δ_GKS` vanishes in `H⁴(C³)`.** In the Künneth model
-   `H*(C)^{⊗3}`, the class of each partial diagonal is a sum of Künneth components. The alternating
-   sum kills every component (Gross–Schoen's computation). This is the same style as the S47 and S51
-   model computations: honest about being a model, since the libraries have no cycle class map.
-3. **Not near-term in Lean: non-triviality of `Z`.** It needs either heights of cycles or an
+1. **Not near-term in Lean: non-triviality of `Z`.** It needs either heights of cycles or an
    Abel–Jacobi map, and both are research-scale library projects. The realistic route keeps
    Yuan–Zhang–Zhang as a named input and certifies the two analytic facts outside Lean:
    - `L′(M, 2) ≠ 0`, by interval arithmetic on the series (we have `5.6857` as a float);
    - `L(288, 1) ≠ 0` and `L(32a2, 1) ≠ 0`, exactly by modular symbols (the eigenform-testing route).
-4. **Modular curves.** The construction uses `X₀(864)` and its parametrisations, which nobody has in
-   Lean. Alternative curves with maps to both `E_i` and `E_ρ` avoid modular curves:
+2. **The curve.** The construction uses `X₀(864)` and its parametrisations, which nobody has in Lean.
+   Alternative curves with maps to both `E_i` and `E_ρ` avoid modular curves:
    - Fermat curves `F₁₂ → F₃, F₄`;
-   - the Picard curve above, whose Jacobian is already `~ E_ρ × E_i²`.
+   - Picard-type curves.
 
-   For those, though, the height formula of Yuan–Zhang–Zhang does not apply as stated.
+   The Picard test shows the constraint: a cycle canonically attached to the curve and its base
+   point is invariant under the automorphisms fixing `e`. So its `M`-component can be non-zero only
+   if `M` meets the invariants. A candidate curve must be chosen so that it does (an invariant
+   count of the `PicardInvariants` kind), and the height formula of Yuan–Zhang–Zhang does not apply
+   to it as stated.
 
 ## Recommendation (not agreed)
 
-- **C2a:** define `Δ_GKS` and `Z` in Lean, and prove the Künneth-model vanishing of the class
-  (items 1–2).
-- **C2b:** the Picard test case. Compute the twists and the root numbers of the `∧³H¹(Jac C₀)` pieces
-  with `MixedSignLocal`'s machinery, and check that the piece the Ceresa class sees has no forced
-  zero, as Laga–Shnidman's torsion result requires. This is a test of the framework against a
-  proved theorem.
+- ~~**C2a**~~ (done: `GKSCycle`, `GKSKunneth`).
+- ~~**C2b**~~ (done: the Picard test passes; see the section above).
 - **C2c:** rigorous `L′(M, 2) ≠ 0` by interval arithmetic, with Yuan–Zhang–Zhang as the named input.
-
-Items 3 and 4 are where the libraries would need bringing up to speed: cycle class maps, heights,
-modular parametrisations. These are not batch-sized.
+- **C2d (new):** the invariant count for candidate curves. Among the cyclic Fermat quotients of
+  `F₁₂` (which include `C₀`), find the ones whose `(∧³H¹)^{Aut, e}` contains the characters of `M`.
+  This is the same finite count as `PicardInvariants`, run over a family.
+- **C2e (new, small):** rank 0 of 36a1 (`y² = x³ + 1`) in Lean by our 2-descent (the `Rank288`
+  pattern), so that both sides of the Picard test are formal apart from the Laga–Shnidman criterion.
 
 ## Sources
 
-- J. Laga, A. Shnidman, *Ceresa cycles of bielliptic Picard curves*, arXiv:2312.12965.
+- J. Laga, A. Shnidman, *Ceresa cycles of bielliptic Picard curves*, arXiv:2312.12965 (read 1 Dec
+  2026: abstract and §1 verbatim; later sections from a summary only).
+- J. Laga, A. Shnidman, *Vanishing criteria for Ceresa cycles*, Compositio Math. 161 (2025),
+  arXiv:2406.03891 (abstract read).
 - C. Qiu, W. Zhang, *Vanishing results in Chow groups for the modified diagonal cycles*, Tunis. J. Math.
   6 (2024), arXiv:2209.09736.
 - A. Beauville, C. Schoen, *A non-hyperelliptic curve with torsion Ceresa cycle modulo algebraic

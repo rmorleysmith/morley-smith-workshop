@@ -302,10 +302,20 @@ Open from the audit:
    theorems. ~~The mixed sign law from local constants~~ (done 1 Dec 2026, `MixedSignLocal`).
    The single-piece laws still rest on Tate's rule plus base cases; a derivation of `ε₂(ψ_i^j)`
    itself, not only its square, would need Gauss sums of the local characters.
-2. **C2, the cycles.** Construction sheet `docs/CS-GKS-TRIPLE.md` (1 Dec 2026). It has the
-   Gross–Kudla–Schoen cycle on `X₀(864)³ → E_i × E_ρ²`, the library survey, and the Picard test
-   case `y³ = x⁴ + 1`, with `Jac ~ E_ρ × E_i²` and a torsion Ceresa cycle (Laga–Shnidman). The
-   recommended steps C2a–C2c are there; they are not agreed. Also open:
+2. **C2, the cycles.** Construction sheet `docs/CS-GKS-TRIPLE.md` (1 Dec 2026): the
+   Gross–Kudla–Schoen cycle on `X₀(864)³ → E_i × E_ρ²`, the library survey, and a ledger of what
+   is ours and what is classical input.
+   - Done the same day: the **Picard test** (`PicardInvariants`, `zeta12_picard_ceresa.py`).
+     - `(∧³H¹(y³ = x⁴ + 1))^{μ₁₂} = 0`.
+     - The `μ₆` piece is `h¹(36a1)(−1)`, with root number `+1` and rank 0, so no zero is forced,
+       matching Laga–Shnidman's torsion theorem.
+     - On the family `t = 2, …, 5`, the sign `−1` comes with non-torsion `κ`, and `t = 4` shows a
+       zero of even order that the sign cannot see.
+   - Done the same day: **`Δ_GKS` in Lean** on TauCeti's Chow groups (`GKSCycle`).
+     - Every projection to `C` and `C²` kills it as a cycle.
+     - In a Künneth model at every genus its class vanishes (`GKSKunneth`).
+   - Open, not agreed: C2c (rigorous `L′(M, 2) ≠ 0`), C2d (invariant counts for Fermat quotients of
+     `F₁₂` as candidate curves), C2e (rank 0 of 36a1 in Lean). Also open:
    - `E_ρ³ / ℚ(i)`: Schoen's CM cycles transported to `E_ρ³`, or graphs of `[ρ]` on
      `E_ρ × E_ρ` crossed with CM points.
 3. Rigorous `L′ ≠ 0` (interval arithmetic) if a cycle construction needs it.
