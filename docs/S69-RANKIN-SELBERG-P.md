@@ -294,18 +294,63 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
      - Standard axioms only. No named inputs.
      - What remains for the FE is the dual side `Λ_I(φ_η', s)`, with `φ_η'` the symplectic Fourier
        transform of `φ_η`: that is 5(c).
-   - **5(c) The dual integrals.**
-     - Under `z ↦ W₁₄₄z`, the first dual term becomes `−(1/12)∫ (f₁|W)(f₂|W)‾ y² · y^{−1}E^{(4)}`,
-       where `E^{(4)} = Σ_{4∣c} χ₋₄(d) P Q^{−s} = L(2s − 1, χ₋₄) Σ_{primitive, 4∣c}`.
-     - This splits cleanly, since `d` is odd. Its unfolding at `Γ₀(144)` runs over the cusps `a/c`
-       with `4 ∣ c`, so it needs `f₁`, `f₂` at the cusps with denominators dividing 36.
-     - The second term, at `−1/(48z)`, conjugates by `diag(3, 1)` to a level-12 series at `Γ₀(144)`.
-     - The expansions are to be computed **exactly** from TauCeti's eta multiplier
-       (`DedekindEta/Transformation`: `etaMultiplier` with Dedekind sums for every `γ`;
-       `ScaledTransformation`). `f₂` is an eta quotient, and `f₁ = g + √−2h` with `g`, `h` integer
-       combinations of eta quotients (`F1Form`).
-     - A naive numerical try with truncated `q`-series at small `Im γw` was unreliable
-       (1 Dec 2026), so the work is exact from the start.
+   - **5(c) The dual integrals. Started 1 Dec 2026**: design verified numerically, first two Lean
+     pieces done (`S69/DualWeight`, `S69/EtaFricke`, standard axioms only).
+     - **The dual weight** (`symplFT_etaWeight`, `gaussEta_intCast`, `gaussEta_twelve_mul`):
+       `φ_η'(c, d) = 144 [144 ∣ d] G(c)` with `G(c) = Σ_r η(r) e(rc/144)`; `G(c) = 0` unless `12 ∣ c`
+       (η has period 12), and `G(12K) = 24i χ₋₄(K)(1 − 3[3 ∣ K])`. So
+       `Λ_I(φ_η', s) = 144² π^{−s} Γ(s) J(s)`, `J(s) = ∫_{D₁₄₄} f₁ f̄₂ y² S dμ`,
+       `S(z) = Σ G(c) conj(cz + d) y^s |cz + d|^{−2s}`.
+     - **The cusp-by-cusp unfolding** (numerics: `scripts/numerics/s69_dual_cusps.py`). Write
+       `(c, d) = m(c₀, d₀)` with `(c₀, d₀)` the bottom row of `τ ∈ SL(2, ℤ)` and group by the cusp
+       `κ = τ^{−1}∞`. With `h_κ` the width and `f|τ^{−1} = Σ α_λ e(λz)`, `f₂|τ^{−1} = Σ β_λ e(λz)`:
+       `J = 2Γ(s+1)(4π)^{−s−1} Σ_κ A_κ(s) h_κ Σ_λ α_λ β̄_λ λ^{−s−1}`, `A_κ(s) = Σ_m m^{1−2s} G(−m c_κ)`.
+       The FE with `W = −1` is equivalent to: for every `N`,
+       `Σ_{κ, m, λ : m²λ = N} G(−m c_κ) m³ h_κ α_λ β̄_λ = −144 ψ_N`.
+       The cusp expansions were computed exactly in form (`δγ = γ'U`, `η(γ'w) = ε(γ')√(c'w + d') η(w)`
+       with Dedekind sums, PARI series at 80 digits); the identity holds for every `N ≤ 300` to 10^{−67}.
+       This replaces the unreliable naive try noted earlier the same day.
+     - **Only six cusps contribute**: `1/12, 5/12, 7/12, 11/12, 1/36, 7/36`, all of width 1, all
+       above the cusp `∞` of `Γ₀(12)`. At the ten other cusps where some `G(−mc) ≠ 0`, the exponents
+       of `f₁|τ^{−1}` and `f₂|τ^{−1}` lie in different classes mod 1, so the strip integrals vanish
+       (e.g. at `1/6`: `f₁` on `1/4 + ℤ`, `f₂` on `ℤ`).
+     - **At the six**: `f₂|γ = χ₋₃(d) f₂` (level 12), and `f₁|γ = u g₁ + v g₅`, where `g₁`, `g₅` are
+       the parts of `f₁` on `n ≡ 1, 5 (12)`. Since `f₂` lives on `n ≡ 1, 3, 7, 9 (12)`, only `u` pairs.
+       `Σ χ₋₃(d) u = −2i` over the four cusps of denominator 12 (`u = −1/(2√3) + i(√(2/3) ∓ 1/2)`),
+       and `−2i` over the two of denominator 36 (`u = −i`). With
+       `A₁₂ = −24i L(2s−1, χ₋₄)(1 + 3^{2−2s})` and `A₃₆ = −48i L(2s−1, χ₋₄)`:
+       `−48(1 + 9·9^{−s}) − 96 = −144(1 + 3·9^{−s})`, which is `−144 L(2s−1, η)/L(2s−1, χ₋₄)`.
+       So the dual side is `−144 L(2s−1, η) Σ aₙbₙ n^{−s−1} = −144 L(ψ, s+1)`: `W = −1`.
+     - **The symmetries of `f₁`** that reach these cusps. `Γ₀(144)`, the translation `T^{1/12}` and
+       the Fricke involution `W₁₄₄` generate `M^{−1} SL(2, ℤ) M` with `M = diag(12, 1)`
+       (`M T^{1/12} M^{−1} = T`, `M W M^{−1} = S`, `⟨Γ₀(12), S⟩ = SL(2, ℤ)`), which contains `Γ₀(12)`.
+       On `f₁` they act on the two-dimensional space spanned by `f₁` and `f̄₁` (conjugate
+       coefficients):
+       - `Γ₀(144)`: `χ₁₂(d)` (have);
+       - `T^{1/4}`: `f₁(z + 1/4) = i f₁` (`aₙ` lives on `n ≡ 1 (4)`); `T^{1/3}`:
+         `f₁(z + 1/3) = −f₁/2 + (i√3/2) f̄₁` (`aₙ` lives on `n ≡ 1, 5 (12)`, real on 1, imaginary on 5:
+         `f̄₁ = f₁ ⊗ χ₋₃`, an inner twist). In Lean: `F₁ + 2F₂` lives on `n ≡ 1 (12)` (the `n ≡ 4`
+         terms cancel under `j ↦ −j`) and `F₃ − F₁ + 2F₄ − 2F₂` on `n ≡ 5 (12)`. To do.
+       - **`W₁₄₄` (done, `EtaFricke`)**: `etaQuotient_fricke` for every eta quotient
+         (`∏ η(δ(−1/(Nτ)))^{r_δ} = C(−iτ)^k ∏ η(δτ)^{r_{N/δ}}`, `C² = ∏ (N/δ)^{r_δ}`); `W` swaps
+         `F₁ ↔ F₄`, `F₂ ↔ F₃` with constants `96√3, 72√3, 24√3, 288√3`;
+         **`f₁(−1/(144z)) = −48√3(1 + i√2) z² f̄₁(z)`** (`f1Form_fricke`), i.e.
+         `f₁ | W₁₄₄ = −((1 + i√2)/√3) f̄₁` (absolute value 1, checked numerically to `n ≤ 60`), with
+         `coeff_f1Conj`; and `f₂(−1/(144z)) = 24√3 · 1728 i z³ f₂(12z)` (`eta26Form_fricke`).
+     - **`f₂` on the same group**: `f₂` lives on `n ≢ 2 (3)` and `b_{3n} = b₃bₙ`, so
+       `f₂(z + 1/3) = ω f₂(z) + (1 − ω) b₃ f₂(3z)`; and `η(τ + 1/2) = e^{πi/24} η(2τ)³/(η(τ)η(4τ))` makes
+       `f₂(z + 1/4)` an eta quotient of level 24. So the orbit of `f₂` stays in a finite span of eta
+       quotients of level dividing 144, closed under `W₁₄₄` by `etaQuotient_fricke`. Only the six
+       cusps above are needed for the value; the vanishing at the other ten needs the exponent classes.
+     - **Route for the rest** (proposed): (i) the translation laws of `f₁` above; (ii) the
+       contributing part by a Γ₀(12)-picture: `S(z) = 12^{−s} E_g(12z)` with
+       `E_g(w) = Σ g(c) conj(cw + d) Im(w)^s |cw + d|^{−2s}`, `g(c) = G(12c)` (period 12), which is
+       `Γ₀(12)`-covariant with `χ₋₄(d)`; then `w = 12z` turns `Γ₀(144)` into `Γ₀(12) ∩ Γ⁰(12)`, of index
+       12 in `Γ₀(12)` (cosets `Tᵏ`), and the integral becomes `∫_{Γ₀(12)} F^♯ E_g` with
+       `F^♯(w) = Σ_k F((w + k)/12)`, the projection onto `n ≡ m (12)`; `E_g` lives on odd `c`, i.e. the
+       cusps `0` and `1/3` of `Γ₀(12)`, which are the images of the six; (iii) the vanishing at the
+       other cusps then comes from the projection, since `aₙbₘ` with `n ≡ m (12)` forces
+       `n ≡ m ≡ 1 (12)`.
    - **5(d) Assembly.** The dual Dirichlet series should come out as `W`, times Euler factors at 2
      and 3, times `D̄`. With the stage-0 identity `L(ψ, s) = (1 + 27·9^{−s}) L(2s − 3, χ₋₄) D(s)`
      (its good-prime part is 1(a); the factors at 2 and 3 are still to be done in Lean), this gives
