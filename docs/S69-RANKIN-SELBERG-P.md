@@ -72,8 +72,33 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
        on the 72 units of `O/3` (`part_three`). Since `N₁π ≡ π² mod 𝔭₃`, only `ω₁²` is seen there.
      - The Jacobi sums of `JacobiHecke` factor: `α₁α₂α₉ = Φ₁(N₁π)Φ₂(N₂π)` at the twelve primes
        (`jacobi_split_13` … `jacobi_split_277`).
-   - (c) To do: the prime-power coefficients of `f₁`, `f₂` as Hecke sequences, from the ideal sums
-     over `ℤ[i]` and `ℤ[ρ]`; `f₂ = η(2z)³η(6z)³` to the Sturm bound.
+   - (c) Done 1 Dec 2026. The coefficients of `f₁`, `f₂` are Hecke sequences, and `f₂` is the eta
+     quotient at every `n` prime to 6 (not only to a Sturm bound).
+     - `S69/HeckeLadder.lean` (0c23976): S56's `LadderRing` sums with any multiplicative weight
+       `g : R →* S`, `cW`. Multiplicative (`cW_mul`); at split primes
+       `heckeSeq (gπ + gπ̄) (gπ·gπ̄)` (`cW_split_hecke`); at inert primes `heckeSeq 0 (−g q)`
+       (`cW_inert_hecke`).
+     - `S69/ThetaCoeffs.lean` (0c23976): the weights `g₁(α) = ω₁(α)ᾱ` on `ℤ[i]`, `g₂(β) = ω₂(β)β²`
+       on `ℤ[ω]`, equal to `Φ₁`, `Φ₂` on primary elements (`g1_eq_Phi1`, `g2_eq_Phi2`).
+       `aₙ = coeffA n`, `bₙ = coeffB n`. For every prime `p ≥ 5`,
+       `a_{pᵉ} = heckeSeq a_p (χ₁₂(p)p) e` and `b_{pᵉ} = heckeSeq b_p (χ₋₃(p)p²) e`
+       (`coeffA_prime_pow`, `coeffB_prime_pow`). With stage 1(a) this gives the local Rankin–Selberg
+       factor `1 − χ₋₄(p)p³T²` at every `p ≥ 5` (`rankin_local_P`).
+     - `S69/Eta26Series.lean` (20bb383): `η(2z)³η(6z)³ = q·P(q²)³P(q⁶)³` from Jacobi's identity at
+       two scales, its coefficients as a sum over pairs `m(m+1) + 3m′(m′+1) = N`
+       (`coeff_eta26Series`).
+     - `S69/EtaLattice.lean` (26abd2f): for odd `n`, `2c_n = Σ_{a² + 3b² = n} (a² − 3b²)`
+       (`two_mul_coeff_eta26_sq`). The parity of `m + m′` splits the pairs into the classes of
+       `ωβ` and `ω²β`; in each, the weight is a quadratic in `(a, b)` whose linear part cancels.
+     - `S69/Eta26Hecke.lean`: `bₙ = c_n(η(2z)³η(6z)³)` for `n` prime to 6 (`coeffB_eq_eta26`). Each
+       primary `β` of odd norm has exactly two associates `±u(β)β` in `ℤ[√−3]`, giving a bijection
+       `{β primary, Nβ = n} × {±1} → {a² + 3b² = n}` (`two_mul_coeffB_sum`). The six units are
+       distinct mod 3 (`unit_mod_three`), and a unit keeping `ℤ[√−3]` is `±1` (`unit_of_even`).
+       On `ℤ[√−3]`, `ω₂ = 1`, so `g₂ = (a + b√−3)²` and the cross terms cancel under `b ↦ −b`.
+     - Not covered: `f₁` has no eta-quotient expression, so its modularity needs the twisted theta
+       inversion of stage 2. The modularity of `η(2z)³η(6z)³` on `Γ₀(12)` (Newman–Ligozat) is
+       classical and not in Lean here. `coeffB` misses `b₃ = −3` by definition; `D(s)` is unaffected,
+       since `a₃ₖ = 0`.
 2. **Weight-one twisted theta inversion.** `Θ_z^{(1),χ}(t) = ∑ χ(d)(c z̄ + d) e^{−πt|cz+d|²/y}`.
    This is Poisson summation with a harmonic polynomial of degree 1 and a character, extending
    `Zeros/EisensteinTheta`. The Gauss sum of `χ` enters here.
