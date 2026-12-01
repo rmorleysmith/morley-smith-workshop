@@ -135,6 +135,21 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
 2. **Weight-one twisted theta inversion.** `Θ_z^{(1),χ}(t) = ∑ χ(d)(c z̄ + d) e^{−πt|cz+d|²/y}`.
    This is Poisson summation with a harmonic polynomial of degree 1 and a character, extending
    `Zeros/EisensteinTheta`. The Gauss sum of `χ` enters here.
+   - **Done 1 Dec 2026 in Lean** (`S69/TwistTheta.lean`; numerics `scripts/numerics/s69_stage2_theta.py`).
+     One variable: shifted, phased Poisson summation with and without a linear factor, from
+     Mathlib's functional equations of `jacobiTheta₂` and `jacobiTheta₂'`. Two variables:
+     `P(c, d) = c z̄ + d`, `Q(c, d) = |cz + d|²/y`, and **the shifted inversion**
+     `Σ P(v + α) e^{−πtQ(v + α)} = t^{−2} Σ e(α₂c − α₁d) P(c, d) e^{−πQ(c, d)/t}` (`tsum_twistTerm_eq`):
+     Poisson in `d`, exchange (the kernel is summable on `ℤ²`), Poisson in `c`. **Periodic weights**:
+     `Θ_φ(t) = N^{−3} t^{−2} Θ_{φ'}(1/(tN²))` with the symplectic finite Fourier transform
+     `φ'(w) = Σ_r φ(r) e((r₂w₁ − r₁w₂)/N)` (`wTheta_inv`). **The character**: for `φ = χ₋₄(d)` on
+     `(ℤ/4)²`, `φ' = 4·g(χ₋₄)·[w₂ = 0]·χ₋₄(w₁)` with `g(χ₋₄) = 2i` (`symplFT_chiWeight`, from the corpus'
+     `gaussSum_chiFour` and `chiFour_isPrimitive`), so the dual series runs over `4 | d` weighted by
+     `χ₋₄(c)` (`wTheta_chiWeight_inv`). **Level 144**: `Σ_{144 | c} χ₋₄(d) P_z e^{−πtQ_z}` is the
+     level-4 series at the point `144z` and time `144t`, since `P_z(Nc, d) = P_{Nz}(c, d)` and
+     `Q_z(Nc, d) = N Q_{Nz}(c, d)` (`pf_level`, `qf_level`). This replaces the level-144 transform
+     `φ' = 36·2i·χ₋₄(w₁/36)[36 | w₁]` of the script, which stays as an exact check.
+     Commits 9134c86, 39787d8, cfb69f4.
 3. **`E₁(z, s; χ)`.** Continuation and functional equation as a `WeakFEPair`, with weight and root
    number from stage 2.
 4. **Unfolding at `Γ₀(N)` with nebentype.** Extend `Unfolding`/`CosetSum` from `Γ∞ \ PSL₂(ℤ)` to
