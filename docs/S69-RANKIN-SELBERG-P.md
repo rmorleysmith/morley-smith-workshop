@@ -200,6 +200,29 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
      TauCeti's tiling. `S69/PairingWeight.lean`: `charSpace_smul` (`f(γz) = χ(d)(cz + d)^k f(z)`) and
      **`pairing_smul`**: `H = f ḡ y^{k+1}` has `H(γz) = χ(d) ψ̄(d) (cz + d)^{−1} H(z)`.
      Next: 4(b) cosets ↔ primitive pairs, 4(c) primitive decomposition, 4(e) strip integral.
+   - **4(b), 4(c), 4(e) and the assembly done 1 Dec 2026 in Lean.**
+     - `S69/CosetPairs` (e780fef): `cosetN` sends a primitive `(c, d)` with `N ∣ c` to
+       `γ_v⁻¹Γ∞ ∈ Γ̄₀(N)/Γ∞`, two-to-one with fibres `±v`; cosets of `Γ∞` in `Γ̄₀(N)` are compared with
+       those in `PSL₂(ℤ)` (`mk_eq_iff`), so the level-one `CosetSum` carries over;
+       `tsum_coset_eq_half_pairs(_complex)`.
+     - `S69/PrimitiveSplit` (e780fef): `tsum_eq_mul_tsum_primitive` (sort by gcd, Mathlib's
+       `gammaSetDivGcdSigmaEquiv`); `shimuraTerm` `= [M ∣ c] χ(d) P Q^{−s}` is homogeneous with
+       factor `χ(n) n^{1−2s}` **when `χ` is taken modulo the level `M`** (a gcd sharing a prime with
+       `M` would otherwise break `M ∣ nc ⟺ M ∣ c`); `tsum_shimuraTerm_eq`:
+       `Σ_{ℤ²} T = L(2s − 1, χ) Σ_{primitive, M ∣ c} T` for `Re s > 3/2`. For S69 the character is
+       `χ₋₄` lifted to modulus 144, whose `L`-function is `L(2s − 1, χ₋₄)(1 + 3^{1−2s})`.
+     - `S69/StripPair` (e9b825e): `hasSum_mul_conj_horizontal`, Parseval for two `q`-series by
+       polarization from Mathlib's `hasSum_norm_sq_qExpansion_coeff_mul_exp`;
+       `integral_strip_mul_conj`: `∫_strip f ḡ y^{s+1} dμ = Σ aₙ b̄ₙ (4πn)^{−s} Γ(s)`.
+     - `S69/ShimuraUnfold`: `pairing_mul_shimuraTerm`, the pointwise identity
+       `H(z) y^{−1} T(v) = H(γ_v z) Im(γ_v z)^{s−1}`; and **`integral_shimura_eq`**: for `f` of weight
+       `k`, character `χ`, `g` of weight `k + 1`, character `ψ`, `η = χψ̄` modulo `N`, `Re s > 3/2`,
+       `∫_{D_N} f ḡ y^{k} E(z, s) dμ = 2 L(2s − 1, η) Σ aₙ b̄ₙ (4πn)^{−(s+k−1)} Γ(s + k − 1)`,
+       with `D_N` TauCeti's tiling of a fundamental domain for `Γ̄₀(N)`. Two hypotheses remain
+       named inputs: `∫_strip |f ḡ| y^{Re s + k} dμ < ∞`, and summability of the right side.
+     - **Left for stage 4(f):** discharge the two named inputs for `f₁` (weight 2, `χ₁₂`, level 144)
+       and `f₂` (weight 3, `χ₋₃`, level 12, raised to 144), and connect `E(z, s)` at level 144 to
+       stage 3's `twistSeries` at the point `144z`.
 5. **Continuation and functional equation of `D`.** Combine stages 3 and 4 with Mathlib's Dirichlet
    functional equation for `L(2s − 3, χ₋₄)` and the factor `1 + 27·9^{−s}`. This gives
    `Λ(ψ, 4 − s) = W Λ(ψ, s)`.
