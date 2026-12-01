@@ -169,6 +169,8 @@ and any Weierstrass curve, so it serves any later twist family.
   The theorem `n` congruent ⇒ counts equal (Coates–Wiles direction) is far.
 - Value: the classical "all `n`" BSD statement, in our own lattice language.
 
+**Chosen (1 Dec 2026): C.** Work in `docs/S68-BEILINSON-BLOCH.md`: the root-number law proved from Tate's rule, the mixed pieces, Schoen's family.
+
 **Recommendation.**
 - A is done.
 - Next, **C1 with C2 as its target**, because it is the generalisation the all-genera theorem
