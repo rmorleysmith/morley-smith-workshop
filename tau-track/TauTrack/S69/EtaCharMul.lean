@@ -11,12 +11,22 @@ Since the Kronecker symbol is multiplicative in its numerator,
   `χ_{r + s} = χ_r · χ_s`   (`etaQuotientChar_add`).
 
 So the admissible exponent vectors of level `N` form an additive monoid graded by the character,
-and those with trivial character form a submonoid. This is the corrected form of the June 2026
+and those with trivial character form a submonoid. With the other three additive facts,
+
+* `etaQuotient_add`: `η^{r + s} = η^r η^s` on the upper half-plane;
+* `etaQuotientOrder_add`: Ligozat's cusp orders are linear in `r`;
+* `mul_mem_functionCharSpace`: `M_k(χ) · M_l(ψ) ⊆ M_{k+l}(χψ)`;
+* `admissible_add`: weight and Newman's two congruences are additive,
+
+**the eta-quotient map is a homomorphism of graded monoids** (`etaQuotientModularForm_add`): from
+the holomorphic admissible exponent vectors to `⊕_{k, χ} M_k(Γ₁(N), χ)`, graded by weight and
+character. See `docs/ETA-MONOID.md`. This is the corrected form of the June 2026
 statement "admissibility is linear" (`docs/FUGUE-RECHECK-2026-12-01.md` §4), which put every
 admissible eta quotient on `Γ₀(N)` and left out the nebentypus.
 -/
 
 open TauCeti TauCeti.ModularForm
+open scoped UpperHalfPlane MatrixGroups
 
 namespace TauTrack.S69.EtaCharMul
 
@@ -58,5 +68,74 @@ theorem etaQuotientChar_add {N : ℕ} [NeZero N] {r s : ℕ → ℤ} {k l : ℤ}
     rw [Pi.add_apply, zpow_add₀ (kroneckerSym_ne_zero_of_dvd (Nat.dvd_of_mem_divisors hδ) hcop)]
   rw [hprod]
   ring
+
+
+/-! ### The graded monoid -/
+
+/-- **Exponents add**: `η^{r + s} = η^r η^s` on the upper half-plane. -/
+theorem etaQuotient_add (N : ℕ) (r s : ℕ → ℤ) {τ : ℂ} (hτ : 0 < τ.im) :
+    etaQuotient N (r + s) τ = etaQuotient N r τ * etaQuotient N s τ := by
+  simp only [etaQuotient_apply, ← Finset.prod_mul_distrib]
+  refine Finset.prod_congr rfl fun δ hδ ↦ ?_
+  rw [Pi.add_apply, zpow_add₀ (_root_.ModularForm.eta_ne_zero (by
+    simpa using mul_pos (Nat.cast_pos.2 (Nat.pos_of_mem_divisors hδ)) hτ))]
+
+/-- **The cusp orders are additive** (Ligozat's orders are linear in the exponents). -/
+theorem etaQuotientOrder_add (N : ℕ) (r s : ℕ → ℤ) (c : ℤ) :
+    etaQuotientOrder N (r + s) c = etaQuotientOrder N r c + etaQuotientOrder N s c := by
+  simp only [etaQuotientOrder_def, ← Finset.sum_add_distrib, Pi.add_apply]
+  refine Finset.sum_congr rfl fun δ _ ↦ ?_
+  push_cast
+  ring
+
+/-- **Characters multiply under products**: `M_k(χ) · M_l(ψ) ⊆ M_{k+l}(χψ)` on functions. -/
+theorem mul_mem_functionCharSpace {N : ℕ} [NeZero N] {k l : ℤ} {χ ψ : (ZMod N)ˣ →* ℂˣ}
+    {f g : ℍ → ℂ} (hf : f ∈ functionCharSpace k χ) (hg : g ∈ functionCharSpace l ψ) :
+    f * g ∈ functionCharSpace (k + l) (χ * ψ) := by
+  intro γ
+  have hdet : (((Matrix.SpecialLinearGroup.mapGL ℝ) (γ : SL(2, ℤ))).det : ℝ) = 1 := by simp
+  rw [ModularForm.mul_slash, hf γ, hg γ, hdet, abs_one, one_smul, MonoidHom.mul_apply,
+    Units.val_mul, smul_mul_smul_comm]
+
+/-- The admissibility conditions are additive. -/
+theorem admissible_add {N : ℕ} {r s : ℕ → ℤ} {k l : ℤ}
+    (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
+    (h24' : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * r δ)
+    (hl : ∑ δ ∈ N.divisors, s δ = 2 * l) (h24s : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * s δ)
+    (h24s' : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * s δ) :
+    ∑ δ ∈ N.divisors, (r + s) δ = 2 * (k + l) ∧
+      (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * (r + s) δ ∧
+      (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * (r + s) δ := by
+  simp only [Pi.add_apply, mul_add, Finset.sum_add_distrib]
+  exact ⟨by rw [hk, hl], dvd_add h24 h24s, dvd_add h24' h24s'⟩
+
+/-- **The eta-quotient map is a homomorphism of graded monoids**: the modular form of `r + s`
+is the product of those of `r` and `s` (weights add), and it lies in the character space of
+`χ_r χ_s`. -/
+theorem etaQuotientModularForm_add {N : ℕ} [NeZero N] {r s : ℕ → ℤ} {k l : ℤ}
+    (hk : ∑ δ ∈ N.divisors, r δ = 2 * k) (h24 : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * r δ)
+    (h24' : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * r δ)
+    (hord : ∀ d ∈ N.divisors, 0 ≤ etaQuotientOrder N r d)
+    (hl : ∑ δ ∈ N.divisors, s δ = 2 * l) (h24s : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, (δ : ℤ) * s δ)
+    (h24s' : (24 : ℤ) ∣ ∑ δ ∈ N.divisors, ((N / δ : ℕ) : ℤ) * s δ)
+    (hords : ∀ d ∈ N.divisors, 0 ≤ etaQuotientOrder N s d) :
+    ⇑(etaQuotientModularForm N (r + s) (k + l) (admissible_add hk h24 h24' hl h24s h24s').1
+        (admissible_add hk h24 h24' hl h24s h24s').2.1
+        (admissible_add hk h24 h24' hl h24s h24s').2.2
+        (fun d hd ↦ by rw [etaQuotientOrder_add]; exact add_nonneg (hord d hd) (hords d hd))) =
+      ⇑((etaQuotientModularForm N r k hk h24 h24' hord).mul
+        (etaQuotientModularForm N s l hl h24s h24s' hords)) ∧
+    etaQuotientModularForm N (r + s) (k + l) (admissible_add hk h24 h24' hl h24s h24s').1
+        (admissible_add hk h24 h24' hl h24s h24s').2.1
+        (admissible_add hk h24 h24' hl h24s h24s').2.2
+        (fun d hd ↦ by rw [etaQuotientOrder_add]; exact add_nonneg (hord d hd) (hords d hd)) ∈
+      modFormCharSpace (k + l) (etaQuotientChar N r k hk h24 h24' *
+        etaQuotientChar N s l hl h24s h24s') := by
+  refine ⟨?_, ?_⟩
+  · funext τ
+    simp only [coe_etaQuotientModularForm, ModularForm.coe_mul, Pi.mul_apply]
+    exact etaQuotient_add N r s τ.im_pos
+  · rw [← etaQuotientChar_add]
+    exact etaQuotientModularForm_mem_modFormCharSpace _ _ _ _ _ _ _
 
 end TauTrack.S69.EtaCharMul
