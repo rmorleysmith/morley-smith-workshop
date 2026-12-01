@@ -152,6 +152,17 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
      Commits 9134c86, 39787d8, cfb69f4.
 3. **`E₁(z, s; χ)`.** Continuation and functional equation as a `WeakFEPair`, with weight and root
    number from stage 2.
+   - **Done 1 Dec 2026 in Lean** (`S69/TwistFE.lean`, commit 23b1444). For a weight `φ` on `(ℤ/N)²`,
+     `E_φ(z, s) = Σ φ(v) P(v) Q(v)^{−s}` (`twistSeries`; `P(v)(cz + d) = yQ(v)`, so this is
+     `y Σ φ(v)(cz + d)^{−1} Q(v)^{1−s}`, weight one at `s − 1`). `G_φ(t) = Θ_φ(t/N)` is continuous and
+     decays exponentially (the `v = 0` term vanishes, `Q ≥ r(z)²/y` elsewhere), and
+     `G_φ(1/x) = N^{−1}x²G_{φ'}(x)`; so `(G_φ, G_{φ'})` is a strong `WeakFEPair` of weight 2 with
+     root number `N^{−1}` (`twistFEPair`). Hence `Λ_φ` is **entire** (`differentiable_completedTwist`),
+     **`Λ_φ(2 − s) = N^{−1}Λ_{φ'}(s)`** (`completedTwist_two_sub`), and
+     **`Λ_φ(s) = N^s π^{−s} Γ(s) E_φ(z, s)` for `Re s > 3/2`** (`completedTwist_eq`). For `χ₋₄`:
+     `Λ_χ(2 − s) = 4^{−1}Λ_{φ'}(s)` with `φ'(w) = 8i[w₂ = 0]χ₋₄(w₁)` (`completedTwist_chi_two_sub`).
+     Level 144 enters through the point `144z` (`pf_level`, `qf_level`). No poles: neither theta
+     function has a constant term.
 4. **Unfolding at `Γ₀(N)` with nebentype.** Extend `Unfolding`/`CosetSum` from `Γ∞ \ PSL₂(ℤ)` to
    `Γ∞ \ Γ₀(N)` (cusp `∞`), and `Trace.lean` to complex-valued kernels of weight 1.
 5. **Continuation and functional equation of `D`.** Combine stages 3 and 4 with Mathlib's Dirichlet
