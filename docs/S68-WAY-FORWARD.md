@@ -81,7 +81,9 @@ For `C₁₂` this has to be tested, not assumed.
      - The Gauss sum is exact, `τ = −12`, with `γ = 12`, so `W(P) = −1` in every convention.
      - Locally `W₂ = +1` and `W₃ = −1`, where `τ₃ = −3` is Stickelberger's pure quartic Gauss sum
        over `𝔽₉`.
-     - Not in Lean yet. A finite Gauss-sum table over `ZMod`/`GaloisField 3 2` is a candidate.
+     - Lean (`RootNumberLocal`): the local Gauss sums `τ₂ = 4`, `τ₃ = −3`, `τ = −12` (also for `χ̄`).
+       Also proved: `χ_f` is the unique character with the unit values forced by the infinity type
+       and conductor `𝔭₂²` at 2. So the sign depends only on the infinity type and the conductor.
    - (b) **The test that matters: harmonic volume.**
      - Approach: compute the complex Abel–Jacobi image of `κ(C₁₂)` in the `P`-component.
      - Why it matters: `P` has Hodge type `(3,0)`, so it lies outside the algebraic part of the

@@ -170,6 +170,21 @@ Galois orbit of `(3, 1, 2, 0)`.
       - six further Jacobi-sum characters agree with `lfunrootres` (`--pari`, printed): the `(3,0)`
         triple of `C₁₂` (`−1`, also with `γ = 12`), `α₁`, `α₂`, `α₃`, `C^12_{1,1}` `(1,3,8)` (`+1`),
         and the `ψ_ρ³` orbit of `C^12_{1,4}` (`−1`, conductor `𝔭₃`, `τ = 3`).
+    - **In Lean** (`TauTrack/Zeta12/RootNumberLocal.lean`, standard axioms):
+      - `O/2 = 𝔽₂[t]/(t⁴ + t² + 1)` and `O/𝔭₃ = 𝔽₉` are written as explicit finite rings, with
+        `χ₂`, `χ₃` as tables. The script checks that `χ₂ ⊗ χ₃` is the fitted `χ_f` on all of
+        `(O/12)^×`.
+      - `chi_unique`: a character of `(O/2)^× × 𝔽₉^×` with the unit values forced by the infinity
+        type, `χ(ζ) = ζ₁₂²` and `χ(ζ − 1) = ζ₁₂` (`unit_zeta`, `unit_zeta_sub_one` in `ℤ[ζ₁₂]`),
+        that is non-trivial on `1 + 𝔭₂` is `χ₂ ⊗ χ₃`.
+        - The units generate a subgroup of index 2. The other extension has order 3 at 2, so its
+          conductor is only `𝔭₂𝔭₃`.
+        - **So `W(P)` depends only on the infinity type `(2, 0, 3, 1)` and the conductor `𝔭₂²𝔭₃`.**
+      - `gauss2_eq` (`τ₂ = 4`), `gauss3_eq` (`τ₃ = −3`), `gauss_eq_mul`, `gauss_eq` (`τ = −12`):
+        these hold in any commutative ring with `z⁸ − z⁴ + 1 = 0`, and also for `χ̄`
+        (`gauss2_bar_eq`, `gauss3_bar_eq`).
+      - Not in Lean: the fit of `ψ` from the Jacobi sums, the conductor, and Tate's global formula
+        itself.
 - **Automorphisms.**
   - No permutation of `(1, 2, 9)` is a unit multiple of it, so no Möbius map of the branch points
     lifts.

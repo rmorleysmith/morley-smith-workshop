@@ -39,6 +39,10 @@ Set-up (docs/CS-GKS-TRIPLE.md, section C2d).
   agrees with PARI's lfunrootres in all four conventions (--pari). Every test value is real, so the
   tests do not separate the conventions; W(P) does not depend on them.
 
+Lean: TauTrack/Zeta12/RootNumberLocal.lean proves the local Gauss sums tau_2 = 4, tau_3 = -3,
+tau = -12 (also for chi-bar), and that chi_f is the unique character with the forced unit values
+and conductor pp2^2 at 2; the tables there are checked against the fitted chi_f below.
+
 Exact: Z[zeta_L] group-ring sums reduced mod Phi_L. Floats only in the --pari cross-check.
 Run: ~/Math/.venv/bin/python scripts/numerics/zeta12_root_number_local.py [--pari]
 """
@@ -257,6 +261,18 @@ assert cyclo_reduce(prod + [0] * (24 - len(prod)), 24) == P['taus'][1][0]   # ta
 assert sorted({int(ei) for ei, u in zip(P['e'], UNITS) if u[2] >= 2}) == [0, 6, 12, 18]
 assert sorted({int(ei) for ei, u in zip(P['e'], UNITS) if u[3] >= 1}) == [0, 4, 8, 12, 16, 20]
 
+
+# ---- agreement with the Lean tables (TauTrack/Zeta12/RootNumberLocal.lean) ---------------------
+# chi_f(x) = chi2(x mod 2) + chi3(x mod pp3) on all of (O/12)^x, where x mod 2 is encoded by its
+# bits c0 + 2c1 + 4c2 + 8c3 and x mod pp3 = (c0 - c2) + (c1 - c3) i (zeta -> i) as a + 3b.
+CHI2 = [0, 0, 16, 20, 8, 16, 12, 0, 0, 0, 8, 4, 4, 20, 0, 12]
+CHI3 = [0, 0, 0, 12, 18, 6, 12, 6, 18]
+for ei, u in zip(P['e'], UNITS):
+    cf = [int(v) for v in pari.Vec(pari.lift(u[0]))][::-1] + [0] * 4
+    x2 = sum((cf[i] % 2) << i for i in range(4))
+    x3 = (cf[0] - cf[2]) % 3 + 3 * ((cf[1] - cf[3]) % 3)
+    assert int(ei) * (24 // D) % 24 == (CHI2[x2] + CHI3[x3]) % 24
+print('chi_f = chi2 (x) chi3 of RootNumberLocal.lean on all of (O/12)^x: OK')
 
 # ---- the gamma-independence check (chi_u cancels chi_f on units), on P ------------------------
 for eps in ('x', 'x-1', '-1'):
