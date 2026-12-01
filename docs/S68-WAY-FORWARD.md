@@ -115,5 +115,11 @@ heights. It also uses the corpus's own period machinery.
   symmetry of the cycle demands.
 - Calibration agrees with the known cases: hyperelliptic gives `1/2`; Picard gives torsion; the Klein
   quartic gives non-torsion.
-- Next, not agreed: a rigorous "non-trivial modulo algebraic equivalence" by interval arithmetic, and
-  1(a), the sign by local constants.
+- Done the same day:
+  - **non-triviality certified** (§C3b): with the log (Lie) normalisation, the point in `J(P)` has
+    coordinates `n` with `k·n ∉ ℤ⁴` for every `k ≤ 1000` (Arb). So the Gross–Kudla–Schoen cycle of
+    `C₁₂` is not algebraically equivalent to zero. The named input is the iterated-integral formula
+    for the Abel–Jacobi map.
+  - **the symmetry relations proved** (§C3c) by Stokes on the three faces of the dessin. Lean
+    `HarmonicStokes` derives them from the face identities and shuffles.
+- Next, not agreed: 1(a), the sign by local constants; the same programme for `C^12_{1,4}`.

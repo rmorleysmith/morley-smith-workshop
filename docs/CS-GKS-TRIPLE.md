@@ -204,8 +204,7 @@ weights and form one Galois orbit, so algebraically trivial cycles map to `0` in
   is symmetric. They do:
   - `R₃₇ = (1 + 1/√3) R₂₃`;
   - `(2 + 2√3) R₂₇ + (2 + √3) R₂₃ = 3 + 2√3`.
-  - Both are PSLQ relations, with residuals at the working precision. Read exactly, they are `₃F₂`
-    identities of contiguous or Thomae type.
+  - Both were found by PSLQ and are now proved exactly by Stokes on the faces of the dessin (§C3c).
 - The `(2,1)` value `R₁₂` has no such relation to `R₂₃`: it is the other coordinate.
 
 **Conclusion (numerical).** The `P`-coordinates of the cycle of `C₁₂` are not in `ℚ(ζ₁₂)` to 80
@@ -213,8 +212,7 @@ digits with coefficients up to `10¹⁵`. This is evidence that the Gross–Kudl
 cycles of `C₁₂` are non-torsion modulo algebraic equivalence. It is the cycle that Beilinson–Bloch
 asks for at the sign `−1` of `P`. It is not a proof:
 - irrationality of a `₃F₂(1)` ratio is out of reach;
-- a rigorous version of the weaker statement "non-trivial modulo algebraic equivalence" would bound
-  the distance from the lattice with interval arithmetic.
+- the weaker statement, not torsion of small order, is now certified with ball arithmetic (§C3b).
 
 Published results that do not reach this curve:
 - Nemoto (2024) needs a prime `p > 7` dividing `N`.
@@ -257,6 +255,102 @@ Published results that do not reach this curve:
 - The phases `1 − ζ^{2u}` in the periods and `1 − ζ^{2(u+v)}` in the iterated integral record the
   twist.
 - These are readings, not claims. The precise statement is the antipode/palindrome mechanism above.
+
+## C3b: the point in `J(P)`, certified (done 1 Dec 2026)
+
+**The right lift is the logarithm.**
+- The iterated integral `∫ η_a η_b` is a homomorphism on `H₁` only modulo periods. To evaluate it
+  on the non-integral class `PD(ξ)` it must be extended linearly from a ℤ-basis of loops. We use
+  `σᵐκ`, `m = 0..7`, a ℤ-basis because `H₁ = ℤ[x]/(Φ₁₂Φ₆Φ₄)`.
+- Lifting `γ ↦ γ − 1` gives values that are not consistent across the three readings of the
+  `(3,0)` triple.
+- Lifting by `γ ↦ log γ` (the Lie element of the group-like element: Hain, Darmon–Rotger–Sols)
+  replaces `∫ η_aη_b` by its antisymmetric part `ẑ_ab = ½(∫_κ η_aη_b − ∫_κ η_bη_a)`. This is the
+  Lévy area of `κ`, the non-palindromic part.
+- With it, the readings `(3,7 | 2)` and `(7,2 | 3)` agree exactly to 40 digits. The reading
+  `(2,3 | 7)` differs by exactly `3·X`, which is a lattice-type shift: it belongs to a differently
+  ordered sub-Hodge structure.
+
+**Hopf language.** Iterated integrals are a character of the shuffle Hopf algebra:
+- the shuffle product is `shuffle`;
+- path composition is the deconcatenation coproduct;
+- path reversal is the antipode (`iter_reverse`).
+
+The Abel–Jacobi coordinate is the value on the primitive (Lie) part, and the logarithm is the
+projection onto it. That is why the log lift is the coherent one. This is roadmap S25's Hopf
+algebras, in the form the cycle needs: the Dirichlet coalgebra of S25(b) is the multiplicative
+analogue of the deconcatenation coproduct.
+
+**The point.**
+- Use the rational sub-Hodge structure spanned by the ordered triples `(3,7,2)·g`, `g ∈ (ℤ/12)^×`,
+  whose first slot is the `E_i` factor. Its `(3,0)` line is `η₃⊗η₇⊗η₂` and its `(2,1)` line is
+  `η̄₃⊗η₁⊗η₂` (the image under `×7`). The coordinates are:
+  - `A = ẑ₇₂ · S₃ · p₃`;
+  - `B = −ẑ₁₂ · S₃ · p̄₃`;
+  - here `S_c = −24i J_c/|p_c|²`, and the complex Beta integral
+    `J_c = π γ(A_c)γ(B_c)γ(1 − A_c − B_c)` gives
+    `S_c = −24i sin(πA_c) sin(πB_c)/(sin(πC_c)|1 − ζ^{2c}|²)`. So `S₃ = −6i` exactly.
+- The lattice is `{(φ₁(t)X, φ₇(t)Y) : t ∈ ℤ[ζ₁₂]}`, with `X = p₃p₇p₂` and `Y = p̄₃p₁p₂`. The
+  products `σⁱκ × σʲκ × σᵏκ` span `H₃(C³, ℤ)` on this piece.
+- Writing `A/X = φ₁(t)` and `B/Y = φ₇(t)` with `t = Σ n_m ζᵐ`, the point is zero (respectively
+  torsion) iff `n ∈ ℤ⁴` (respectively `ℚ⁴`).
+
+**Certified** (`zeta12_harmonic_volume_rigorous.py`, Arb via python-flint).
+- `R₇₂` and `R₁₂` are computed as certified integrals with analytic integrands, after the
+  substitutions `t = r¹²` and `1 − t = r¹²`: `R₇₂ = 0.17849742116439007067…`,
+  `R₁₂ = 0.55251047084098038840…` (radii `< 10⁻³⁰`).
+- The coordinates are `n = (−1.2956192094672737605…, 0.9240315680214818363…, 0,
+  −0.4620157840107409181…)`, with radii `< 10⁻²⁴`.
+- Two coordinates are structural: `n₂ = 0` and `n₃ = −n₁/2`. So `t` is real, as complex conjugation
+  requires of a cycle defined over `ℝ`.
+- **For every `k ≤ 1000`, `k·n ∉ ℤ⁴`.** So the point is not torsion of order `≤ 1000`, and this
+  absorbs every convention factor (`±1`, `2`, the Ceresa/GKS factor).
+
+**Statement.**
+- The Gross–Kudla–Schoen cycle of `C₁₂` at the point over `0` is **not algebraically equivalent to
+  zero**. No multiple of it by `k ≤ 1000` is.
+- What this rests on:
+  - the classical iterated-integral formula for the Abel–Jacobi map (Harris, Pulte, Hain,
+    Darmon–Rotger–Sols) in the log normalisation above, which is named here as input, not proved
+    in Lean;
+  - the irreducibility of `P` (one Galois orbit with distinct Hodge weights), which makes the
+    algebraic part of the intermediate Jacobian vanish on `J(P)`.
+- Full non-torsion needs `n ∉ ℚ⁴`, i.e. `R₇₂` or `R₁₂ ∉ ℚ(√3)`. That is numerical (PSLQ, §C3).
+- By S.-W. Zhang's comparison of the Gross–Schoen and Ceresa cycles, the Ceresa cycle is then
+  non-torsion in the Chow group as well. Zhang's comparison is recalled, not re-read.
+
+## C3c: the symmetry relations, proved by Stokes on the dessin (done 1 Dec 2026)
+
+**The faces.**
+- The complement of the dessin is three discs, one around each point over `∞`.
+- Going round the slit (monodromy `+1` at `x = 0`, `+2` at `x = 1`), the boundary of a face is the
+  loop `path_k · path_{k−2}⁻¹ · path_{k−3} · path_{k−5}⁻¹ · …`, four turns long (ramification `4` at
+  `∞`).
+- This is a null-homotopic loop at `e`, so the iterated integral of every word in holomorphic forms
+  vanishes on it. Chen's deconcatenation expands it into segment integrals.
+
+**The results** (`zeta12_harmonic_stokes.py`, exact over `ℚ(ζ₁₂)`, asserted).
+- **Length 2: the forced pairs, evaluated.** `R₁₃ = 1/√3` and `R₁₇ = 1/2 + √3/6`, exactly. On the
+  `P` pairs there is no constraint.
+- **Length 3 on `{2, 3, 7}`.**
+  - The three faces give the same six identities: the phases cancel on an invariant triple.
+  - The shuffle relations `Bₓ I_yz = T_xyz + T_yxz + T_yzx` eliminate the six triple integrals.
+  - Exactly two relations remain:
+    - `(1 + √3) B₇ I₂₃ − 4 B₃ I₇₂ = (√3 − 1) B₂B₃B₇`;
+    - `√3 B₂ I₃₇ − 4 B₃ I₇₂ = (√3 − 1) B₂B₃B₇`.
+  - Hence `R₃₇ = (1 + 1/√3) R₂₃` and `R₇₂ = (1 + √3)(R₂₃ − 2 + √3)/4`, the relations PSLQ found.
+- **The mechanism.** By the shuffles, the cyclic sum of the triple integrals minus the anticyclic
+  sum is `2ΣBᵢIⱼₖ − 3B₂B₃B₇`.
+  So the third-order Riemann bilinear relation collapses to second-order data.
+- **Lean** (`HarmonicStokes`): `relation_one` and `relation_two` are derived from the six face
+  identities and nine shuffles by a generated `linear_combination` certificate, in any field of
+  characteristic zero with `z⁴ − z² + 1 = 0` and `√3 = 2z − z³`. The face identities are the
+  analytic inputs: Chen expansion of a null-homotopic loop.
+
+**The palindrome again.** The `(3,0)` coordinate has one real degree of freedom (`t` is real).
+The three readings `(2,3 | 7)`, `(3,7 | 2)`, `(7,2 | 3)` of the trichord `{2,3,7}` are
+`ℚ(√3)`-affinely tied together by the faces. What survives is the one Lévy area that no face, no
+Möbius map and no shuffle can force to be a palindrome.
 
 ## The cycle in Lean (C2a, done 1 Dec 2026)
 
