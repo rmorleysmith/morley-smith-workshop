@@ -183,6 +183,36 @@ Galois orbit of `(3, 1, 2, 0)`.
       - `gauss2_eq` (`τ₂ = 4`), `gauss3_eq` (`τ₃ = −3`), `gauss_eq_mul`, `gauss_eq` (`τ = −12`):
         these hold in any commutative ring with `z⁸ − z⁴ + 1 = 0`, and also for `χ̄`
         (`gauss2_bar_eq`, `gauss3_bar_eq`).
+    - **Connected up in Lean (1 Dec 2026)**: `TauTrack/Zeta12/JacobiHecke.lean`, `TateGlobal.lean`,
+      standard axioms. Data from `scripts/numerics/zeta12_jacobi_hecke.py`.
+      - **Jacobi sums = Hecke character.**
+        - `resChar` is the 12th power residue symbol at `𝔭 = (p, ζ − r)`, as a Mathlib
+          `MulChar (ZMod p) R`.
+        - `alpha` is built from Mathlib's `jacobiSum`.
+        - `psi13`, …, `psi277`: at all twelve split primes `p < 300`,
+          `α₁α₂α₉ = χ_f(π)·σ₁(π)²σ₇(π)³σ₁₁(π)`, with `χ_f` from the `RootNumberLocal` tables. Also
+          `(π) = 𝔭`, by `π(r) = 0` and `N(π) = p`.
+        - The general statement is Weil's theorem; it is not formalised.
+      - **`chi_unique_jacobi`.** The unit values and the Jacobi sum at `13` determine `χ_f`.
+        - `π₁₃ = 1 + ζ² + ζ³` lies outside the index-2 subgroup that the units reach.
+        - So the conductor `𝔭₂²𝔭₃` is now a consequence and no longer an input.
+      - **The product formula on units.** `χ_f(ε)·∏σ_t(ε)^{m_t} = 1` for `ε = ζ, ζ − 1`. This is
+        `ψ` being trivial on `K^×`, and it is why `W` does not depend on `γ`.
+      - **The additive character.**
+        - `Tr = 4c₀ + 2c₂`.
+        - `e(Tr(x/12))` is trivial on `𝔣 = 2(1 + ζ²)O` and non-trivial on `(2)` and on `𝔭₂𝔭₃`.
+        - Here `𝔭₂ = (1 + ζ + ζ²)` and `𝔭₃ = (1 + ζ²)`, with norms `4` and `9`.
+        - So `γ = 12` is admissible at 2 and 3.
+      - **The global Gauss sum.** `τ = ∑_{(O/𝔣)^×} χ_f(x)e(Tr(x/12)) = −12` over the CRT lifts
+        `3x̃₂ − 2x̃₃`, also for `χ̄`.
+      - **Tate's formula** (`tateW_eq`). Over `ℂ` with `w = e^{2πi/24}`:
+        `W = W_∞χ_u(12)τ/√144 = −1` for `s = ±i` and for `χ`, `χ̄`.
+      - Not in Lean:
+        - that this `W` is the sign of `Λ(ψ, s) = WΛ(ψ̄, 4 − s)`. Hecke and Tate prove this; Mathlib
+          has `NumberField.HeckeCharacter.LFunction` as an Euler product (2026), but no functional
+          equation;
+        - Weil's theorem at every prime;
+        - `L(P, s) = L(ψ, s)`.
       - Not in Lean: the fit of `ψ` from the Jacobi sums, the conductor, and Tate's global formula
         itself.
 - **Automorphisms.**

@@ -84,6 +84,17 @@ For `C₁₂` this has to be tested, not assumed.
      - Lean (`RootNumberLocal`): the local Gauss sums `τ₂ = 4`, `τ₃ = −3`, `τ = −12` (also for `χ̄`).
        Also proved: `χ_f` is the unique character with the unit values forced by the infinity type
        and conductor `𝔭₂²` at 2. So the sign depends only on the infinity type and the conductor.
+     - Connected up in Lean (`JacobiHecke`, `TateGlobal`, 1 Dec 2026):
+       - Mathlib Jacobi sums of the residue symbol equal `χ_f(π)π^T` at the twelve split primes
+         below 300.
+       - The Jacobi sum at 13 replaces the conductor as an input.
+       - The product formula holds on units.
+       - `γ = 12` is admissible.
+       - The global `τ = −12`, and Tate's `W = −1` over `ℂ` in every convention.
+       - Open:
+         - Hecke's functional equation for `ψ`; Mathlib defines the L-function but has no
+           functional equation;
+         - Weil's theorem at all primes.
    - (b) **The test that matters: harmonic volume.**
      - Approach: compute the complex Abel–Jacobi image of `κ(C₁₂)` in the `P`-component.
      - Why it matters: `P` has Hodge type `(3,0)`, so it lies outside the algebraic part of the

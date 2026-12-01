@@ -42,6 +42,9 @@ Set-up (docs/CS-GKS-TRIPLE.md, section C2d).
 Lean: TauTrack/Zeta12/RootNumberLocal.lean proves the local Gauss sums tau_2 = 4, tau_3 = -3,
 tau = -12 (also for chi-bar), and that chi_f is the unique character with the forced unit values
 and conductor pp2^2 at 2; the tables there are checked against the fitted chi_f below.
+TauTrack/Zeta12/JacobiHecke.lean checks the Jacobi sums against chi_f(pi) pi^T at the split primes
+p < 300 (data: zeta12_jacobi_hecke.py), and TauTrack/Zeta12/TateGlobal.lean assembles Tate's formula
+(W = -1 over C in every convention).
 
 Exact: Z[zeta_L] group-ring sums reduced mod Phi_L. Floats only in the --pari cross-check.
 Run: ~/Math/.venv/bin/python scripts/numerics/zeta12_root_number_local.py [--pari]
