@@ -107,6 +107,62 @@ Related, for orientation:
   computational study consistent with Beilinson–Bloch.
 - Bloch (Crelle 350, 1984): the Ceresa cycle of the Fermat quartic, where Beilinson–Bloch began.
 
+## C2d: the cyclic quotients of `F₁₂` (done 1 Dec 2026)
+
+Which curves can carry a cycle for `M`? A cycle canonically attached to a curve sees only the part of
+`∧³H¹` that is invariant under the automorphisms. For a curve `y¹² = xᵃ(1 − x)ᵇ` with a base point
+fixed by `μ₁₂`, that part is spanned by the triples of characters `{u₁, u₂, u₃}` with
+`u₁ + u₂ + u₃ ≡ 0 (mod 12)`. Each triple carries the Hecke character `∏ −J(χ^{uᵢa}, χ^{uᵢb})` of
+`ℚ(ζ₁₂)`, whose infinity type is its vector of Hodge counts over the four embeddings. `M` has the
+Galois orbit of `(3, 1, 2, 0)`.
+
+- **The six curves.** Up to isomorphism there are six curves `C^12_{a,b}` (Lean `classification`):
+  `(1,1)` (genus 5, hyperelliptic), `(1,2)` (genus 4), `(1,3)` (the Picard curve), `(1,4)` (genus 4),
+  `(1,5)` (genus 3) and `(1,11)` (genus 0).
+- **Only `(1,2)` has `M`'s infinity type.** Its invariant triples are exactly one Galois orbit of
+  four, `{1,2,9}, {2,3,7}, {3,10,11}, {5,9,10}`, all of `M`'s infinity type, and no other curve has
+  one (Lean `inv3_one_two`, `hlist_one_two`, `no_other_M_type`).
+  - Geometrically `Jac(C^12_{1,2}) ~ E_i × E_ρ × A` with `A ~ E_ρ²`: `u = 3, 9` give `E_i`,
+    `u = 2, 10` give `E_ρ`, and `u = 1, 5, 7, 11` (CM type `{1, 7}`) give `A`. The triple
+    `{1, 2, 9}` takes one character from each.
+  - So the invariant part lies in `H¹(A) ⊗ H¹(E_ρ) ⊗ H¹(E_i)`: three factors, as a triple product
+    must have.
+  - The quotient maps `y ↦ y³` and `y ↦ y²` are `C → (y⁴ = x(1 − x)²)` (genus 1, CM by `ℚ(i)`) and
+    `C → (y⁶ = x(1 − x)²)` (genus 1, CM by `ℚ(ρ)`).
+- **The `(1,2)` piece is a relative of `M`, not `M`.** Its Frobenius traces at `p ≡ 1 (mod 12)`
+  differ from `a_p(32a2)(a_p(27a3)² − 2p)` (at `p = 13`: `−88` against `−6`). They match no product
+  of quartic and sextic twists of `E_i`, `E_ρ` either. The factor from `A` is a `ψ_ρ`-type character
+  of `ℚ(ζ₁₂)` twisted by a finite character that does not descend. No cyclic quotient of `F₁₂`
+  carries `M` itself. The same holds for `F₂₄` and `F₃₆`: their only orbits of `M`'s infinity type
+  are `P` pulled back (`zeta12_fermat_quotients_n.py`).
+- **Its sign is `−1`.**
+  - PARI identifies the Hecke character of the piece (`gcharidentify` from 40 primes, checked on 46
+    more). Its conductor is `𝔭₂²𝔭₃` (norm 144).
+  - The functional equation holds to `2⁻¹³¹` with **root number `−1`**, `L(P, 2) = 0` and
+    `L′ ≈ 2.630` (unitary normalisation, centre `1/2`).
+  - These are floating-point values, printed by `zeta12_fermat_quotients.py --signs` and not
+    asserted.
+  - Cross-check: the same pipeline gives `L(1/2) = 0.7239`, conductor norm 4, sign `+1` for a piece
+    on `C^12_{1,1}`. That matches Lilienfeldt–Shnidman's `L(M^{12}, 2) ≈ 0.724` (Prop. 4.2).
+- **Automorphisms.**
+  - No permutation of `(1, 2, 9)` is a unit multiple of it, so no Möbius map of the branch points
+    lifts.
+  - The branching signature is `(12, 6, 4)`. If, as I recall Singerman's 1972 list, the triangle
+    group `(4, 6, 12)` is maximal, then `Aut(C^12_{1,2}) = μ₁₂`. The list has not been checked
+    against the source.
+  - Granting that, the piece is the whole of `(∧³H¹)^{Aut}`, and the Gross–Kudla–Schoen cycle at
+    `e = (0, 0)` is the canonical cycle there. Beilinson–Bloch then predicts a non-torsion class in
+    the `P`-part of `CH²`.
+  - That this class is the Gross–Kudla–Schoen cycle itself is the natural expectation. It is not
+    implied by Beilinson–Bloch alone.
+- **The other pieces.**
+  - `C^12_{1,1}` has a mirror-type orbit (sign `+1`) but is hyperelliptic, so its cycle is torsion
+    anyway.
+  - `C^12_{1,4}` has a `ψ_ρ³`-type pair `{1,4,7}, {5,8,11}`, a relative of Schoen's `η(3z)⁸`. Its
+    base change to `ℚ(ζ₁₂)` has sign `−1`, so exactly one of the two descents to `ℚ` carries a
+    forced zero. Two things are open: which descent is the piece, and how the extra automorphism
+    (unit 7 swapping `0` and `∞`) acts on it.
+
 ## The cycle in Lean (C2a, done 1 Dec 2026)
 
 - **`Zeta12/GKSCycle.lean`** works on TauCeti's Chow groups. Setting: `C` separated, quasi-compact,
@@ -134,7 +190,8 @@ Related, for orientation:
 | Invariants vanish ⇒ cycle torsion | classical input | Laga–Shnidman (2025), Qiu–Zhang (2024); needs Chow motives with group action, not in any library |
 | `Δ_GKS` as a cycle, projections kill it | Lean | TauCeti `Chow.cyclesMap`, Mathlib pullbacks |
 | Class of `Δ_GKS` vanishes | Lean in the Künneth model | ours; the cycle class map itself is absent from the libraries |
-| Curve with maps to `E_i`, `E_ρ` | not yet | `X₀(864)` needs modular parametrisations (absent); alternatives below |
+| Curve with maps to `E_i`, `E_ρ` | `M`: not on any cyclic quotient of `F₁₂` (Lean + exact traces) | `X₀(864)` needs modular parametrisations (absent) |
+| Relative `P` of `M` on `y¹² = x(1 − x)²` | invariant count in Lean; sign `−1` by PARI | ours; `Aut = μ₁₂` rests on the maximality of the triangle group `(4,6,12)` |
 | Height of `Z` = `L′(M, 2)` × local factors | classical input | Gross–Kudla, Yuan–Zhang–Zhang |
 | `L′(M, 2) ≠ 0` | float only (`5.6857`) | rigorous by interval arithmetic: C2c |
 
@@ -176,9 +233,8 @@ Related, for orientation:
 - ~~**C2a**~~ (done: `GKSCycle`, `GKSKunneth`).
 - ~~**C2b**~~ (done: the Picard test passes; see the section above).
 - **C2c:** rigorous `L′(M, 2) ≠ 0` by interval arithmetic, with Yuan–Zhang–Zhang as the named input.
-- **C2d (new):** the invariant count for candidate curves. Among the cyclic Fermat quotients of
-  `F₁₂` (which include `C₀`), find the ones whose `(∧³H¹)^{Aut, e}` contains the characters of `M`.
-  This is the same finite count as `PicardInvariants`, run over a family.
+- ~~**C2d**~~ (done: only `y¹² = x(1 − x)²` has `M`'s infinity type, as a twisted relative with
+  sign `−1`; see the section above and `docs/S68-WAY-FORWARD.md`).
 - **C2e (new, small):** rank 0 of 36a1 (`y² = x³ + 1`) in Lean by our 2-descent (the `Rank288`
   pattern), so that both sides of the Picard test are formal apart from the Laga–Shnidman criterion.
 
@@ -197,5 +253,10 @@ Related, for orientation:
 - S. Bloch, *Algebraic cycles and values of L-functions*, J. reine angew. Math. 350 (1984), 94–108.
 - B. Gross, S. Kudla, Compositio 81 (1992); B. Gross, C. Schoen, Ann. Inst. Fourier 45 (1995);
   X. Yuan, S. Zhang, W. Zhang (preprint); D. Prasad, Compositio 75 (1990).
+- D. Lilienfeldt, A. Shnidman, *Experiments with Ceresa classes of cyclic Fermat quotients*,
+  arXiv:2112.00520 v2 (read in full 1 Dec 2026): Beauville's eigenvalue criterion; the curves
+  `C^9_{1,2}`, `C^12_{1,3}`, `C^15_{1,5}`; Jacobi-sum characters identified in Magma; `L(M^{12}, 2) ≈ 0.724`.
+- D. Singerman, *Finitely maximal Fuchsian groups*, J. London Math. Soc. (2) 6 (1972) (recalled, not
+  re-read).
 - *Non-vanishing of Ceresa and Gross–Kudla–Schoen cycles associated to modular curves*,
   arXiv:2407.20998 (not yet read).

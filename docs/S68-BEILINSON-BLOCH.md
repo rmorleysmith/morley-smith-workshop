@@ -314,8 +314,13 @@ Open from the audit:
    - Done the same day: **`Δ_GKS` in Lean** on TauCeti's Chow groups (`GKSCycle`).
      - Every projection to `C` and `C²` kills it as a cycle.
      - In a Künneth model at every genus its class vanishes (`GKSKunneth`).
-   - Open, not agreed: C2c (rigorous `L′(M, 2) ≠ 0`), C2d (invariant counts for Fermat quotients of
-     `F₁₂` as candidate curves), C2e (rank 0 of 36a1 in Lean). Also open:
+   - Done the same day: **C2d** (`FermatQuotientInvariants`, `zeta12_fermat_quotients.py`).
+     - `M` itself is on no cyclic quotient of `F₁₂`, `F₂₄` or `F₃₆`.
+     - Its relative `P` (conductor `𝔭₂²𝔭₃`, root number `−1` by PARI) is the whole invariant part
+       of `∧³H¹` for `y¹² = x(1 − x)²`.
+     - Review and options: `docs/S68-WAY-FORWARD.md`.
+   - Open, not agreed: the options of `S68-WAY-FORWARD.md` §3 (harmonic volume of
+     `y¹² = x(1 − x)²` recommended), C2c, C2e. Also open:
    - `E_ρ³ / ℚ(i)`: Schoen's CM cycles transported to `E_ρ³`, or graphs of `[ρ]` on
      `E_ρ × E_ρ` crossed with CM points.
 3. Rigorous `L′ ≠ 0` (interval arithmetic) if a cycle construction needs it.
