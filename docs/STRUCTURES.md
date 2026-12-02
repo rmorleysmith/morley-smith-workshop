@@ -387,6 +387,28 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The other quaternary forms of level 12 (`x² + 3y² + 3z² + 9w²`, …) through the primes above 3.
   - Hecke operators at inert primes for `U(2)` over `ℚ(√−3)`.
 
+### 1.24 The genus-2 count is a symmetric square root of `E(E + 4)` (2 Dec 2026, late)
+- **Statement.**
+  - For `M ∈ Sp(2g, ℤ)` put `𝒱 = P̃Q̃ᵀ`. Then `𝒱` is symmetric, `𝒱𝒱ᴴ = E(E + 4)`, `E𝒱 = 𝒱Ē`, and
+    `𝒱 ≡ Ē (mod 2)`.
+  - `(E + 2, 𝒱)` is the Cayley frame of the Gram matrix `S = MMᵀ`, i.e. of the point `M(iI_g)`.
+  - Each fibre of `M ↦ (E, 𝒱)` is a coset of `U_g(ℤ[i])`, which has 32 elements in genus two.
+  - So `N(E) = 32·#Sym(E)`, where `Sym(E)` is the set of symmetric Gaussian `𝒱` with the three
+    properties. Genus one: `#{γ : N(B) = n} = 4·#{v : |v|² = n(n + 4), v ≡ n (2)}`.
+- **Status.**
+  - Lean: `Hub/SiegelCount.lean`, all statements except `Sym(E) ⊆ image`.
+  - That inclusion uses the classical fact that positive unimodular forms of rank 4 are sums of four
+    squares; the equality is asserted for `tr E ≤ 11` (`scripts/numerics/siegel_count_genus2.py`).
+- **Classical link.**
+  - `E ∈ Herm₂(ℤ[i]) = NS(E_i × E_i)`, with `tr E = E·θ` and `2 det E = E²` (Néron–Severi of a CM
+    square).
+  - The genus-one form is the hyperbolic lattice-point count at `i` as a representation number.
+- **Could parallel.**
+  - For distinct eigenvalues, a relative norm equation in `ℚ(√D, i)` summed over ideal classes of
+    `ℤ[i][E]`: the Hilbert-modular (real multiplication) side. Matched in class-number-one cases only.
+  - Scalar `E`: Siegel/Hermitian local densities (S65).
+  - The hexagonal frame at `ρI_g` (`HexSiegel`) should give the same with `ℤ[√−3]` and `E(E + 12)`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

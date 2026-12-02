@@ -312,7 +312,7 @@ All of these are in Lean with the standard axioms (commits a898c73, 90e7b76).
   - `ncard_unitary_two`, `ncard_stabiliser_two`: it has 32 elements when `g = 2` (finite check by
     `decide` over entries in `{0, ±1, ±i}`).
   
-  The counts `N(E)` for `E ≠ 0` remain numerics (§11.2). S65's local densities are the natural tool.
+  The counts `N(E)` for `E ≠ 0` are reduced to a `2 × 2` problem in §11.4.
 - **L5, the hexagonal frame in every genus** (`Hub/HexSiegel.lean`). At `ρI_g`:
   - `Ã = (A − 2B + 2C − D) + (A + D)√−3` and `B̃ = (−A + 2B + C + D) + (A + C − D)√−3`.
   - `hex_relations_iff`: `ÃÃᴴ − B̃B̃ᴴ = 12` and `ÃB̃ᵀ = B̃Ãᵀ` ⟺ `Sp(2g, ℤ)`.
@@ -328,7 +328,56 @@ All of these are in Lean with the standard axioms (commits a898c73, 90e7b76).
   `ρ`, the vanishing of moments, Liouville's formula, the stabiliser, the energy as Cartan projection,
   and the meeting point with S62's Plücker coordinates.
 - **Open.**
-  - A formula for `N(E)` (genus-2 counts).
+  - A closed formula for `#Sym(E)` (§11.4): the norm equations over `ℚ(√D)(i)`, summed over classes.
   - `E` as a function of `Z = M(iI)` written out (`Y + XY⁻¹X + Y⁻¹ − 2 + i(XY⁻¹ − Y⁻¹X)`, from
     `S = MMᵀ`; not in Lean).
   - The spectral side in genus 2.
+
+### 11.4 The genus-2 count through the symmetric square root (2 Dec 2026, late)
+In Lean with the standard axioms (`Hub/SiegelCount.lean`). Asserted for `tr E ≤ 11` in
+`scripts/numerics/siegel_count_genus2.py`.
+- **The object.** Put `𝒱 = P̃Q̃ᵀ`, a Gaussian `g × g` matrix. For `M ∈ Sp(2g, ℤ)`:
+  - `Vt_transpose`: `𝒱` is symmetric (this is the relation `P̃Q̃ᵀ = Q̃P̃ᵀ`);
+  - `Vt_mul_conjTranspose`: `𝒱𝒱ᴴ = E(E + 4)`;
+  - `energy_mul_Vt`: `E𝒱 = 𝒱Ē`;
+  - `Vt_sub_conj_energy`: `𝒱 − Ē = 2(D − iC)Q̃ᵀ`, so `𝒱 ≡ Ē (mod 2)`.
+  
+  The second and third use the transposed relations `P̃ᴴP̃ − Q̃ᵀQ̄̃ = 4`, `P̃ᴴQ̃ = Q̃ᵀP̄̃`, which come from
+  `Mᵀ ∈ Sp(2g, ℤ)` (`transpose_relations`).
+- **What `(E, 𝒱)` is.** `Pt_gram`, `Qt_gram`: for the Gram matrix `S = MMᵀ`, `P̃(S) = E + 2` and
+  `Q̃(S) = 𝒱`. So `(E + 2, 𝒱)` is the Cayley frame of `S`: `E + 2` is twice the `ℤ[i]`-linear part of
+  `S` and `𝒱` twice its antilinear part. `S` is the point `M(iI_g)` written as a positive symplectic
+  matrix, and `(E, 𝒱)` determines it (`energy_Vt_eq_iff`).
+- **The fibres.** `orthogonal_iff_Qt_eq_zero`: for `k ∈ Sp(2g, ℤ)`, `kkᵀ = 1` exactly when `Q̃(k) = 0`
+  (an orthogonal symplectic matrix commutes with `J`). `fibre_eq_image`: the fibre of
+  `M ↦ (E, 𝒱)` through `γ` is the coset `γ·U_g(ℤ[i])`. `ncard_fibre_two`: in genus two every fibre has
+  32 elements. Hence
+  `N(E) = #{M ∈ Sp(4, ℤ) : E(M) = E} = 32 · #{𝒱(M) : E(M) = E}`.
+- **The count.** Let `Sym(E) = {𝒱 ∈ Sym₂(ℤ[i]) : 𝒱𝒱ᴴ = E(E + 4), E𝒱 = 𝒱Ē, 𝒱 ≡ Ē (2)}`. Lean gives
+  `𝒱(M) ∈ Sym(E)`. Conversely, every `𝒱 ∈ Sym(E)` comes from some `M`: the matrix `S` with frame
+  `(E + 2, 𝒱)` is integral, symmetric, symplectic and positive (`E + 2 > 0`), and a positive unimodular
+  integral form of rank 4 is the sum of four squares (classical; not in Lean), so `S = MMᵀ`. The script
+  asserts the resulting identity
+  `N(E) = 32 · #Sym(E)`
+  for every Hermitian `E` with `tr E ≤ 11`, against the count through the pairs `(P̃, Q̃)`.
+- **Genus one.** There `𝒱 = v` is a Gaussian integer and the identity reads
+  `#{γ ∈ SL₂(ℤ) : N(B(γ)) = n} = 4·#{v ∈ ℤ[i] : |v|² = n(n + 4), v ≡ n (2)}`
+  (asserted for `n ≤ 60` by brute force over `SL₂(ℤ)`). This is the hyperbolic lattice-point count at
+  `i` as a representation number of `n(n + 4) = 4 sinh²(d/2)·4 cosh²(d/2)`.
+- **Structure of `Sym(E)` (observations, not in Lean).**
+  - `E ∈ Herm₂(ℤ[i])` is a class in `NS(E_i × E_i)`, the classical identification of the Néron–Severi
+    group of `E × E` (CM by `ℤ[i]`) with Hermitian matrices over `ℤ[i]`. With `θ` the product
+    polarisation, `tr E = E·θ` and `2 det E = E·E`. So the counts are graded by divisor classes, and
+    the spectral data `(tr E, det E)` are intersection numbers (S43's "four curves give everything").
+  - If `E` has distinct eigenvalues, `E𝒱 = 𝒱Ē` cuts `𝒱` down to a rank-4 lattice, and `𝒱𝒱ᴴ = E(E + 4)`
+    becomes a relative norm equation `N(v) = e(e + 4)` in `K = F(i)`, `F = ℚ(√D)`, `D = tr² − 4 det`.
+    For diagonal `E` this is visible directly: `𝒱 = diag(v₁, v₂)` with `|v_k|² = e_k(e_k + 4)`, the
+    genus-one count twice. For `D = 5, 13, 17` (class number one) the spectral sums
+    `Σ_{(tr, det) fixed} N(E)/32` matched `r_K(e)·r_K(e + 4)` in the order `ℤ[i][E]`; elsewhere that
+    order gives 0, so ideal classes of `ℤ[i][E]` must be summed. Not yet a formula.
+  - For scalar `E = aI` the commutant is all of `Sym₂`, and `#Sym(aI)` is a genuine representation
+    count of `a(a + 4)·I` by symmetric Gaussian matrices: `N(aI)/32 = 1, 24, 32, 32, 36, 88, 96, 64`
+    for `a = 0, …, 7`. This is where Siegel/Hermitian local densities (S65) apply directly.
+  - So S65's Siegel series are not the tool for generic `E`. The reduction points instead to norm
+    equations over the CM fields `ℚ(√D, i)`, which is the Hilbert-modular side (real multiplication
+    by `ℚ(√D)` on the orbit points).
