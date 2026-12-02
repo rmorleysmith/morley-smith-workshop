@@ -87,6 +87,50 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Every rank-one Hecke character in the `ℚ(ζ₁₂)` table: the script takes any
   `ψ` given in coordinates.
 
+### 1.6 The Gross–Schoen height of `C₁₂` is the height of `P` alone (2 Dec 2026)
+- **Statement.**
+  - The base point over `x = 0` is `μ₁₂`-fixed, and `H¹(C₁₂)` has no `μ₁₂`-invariants. So
+    `x_e = e − K/(2g−2)` is torsion.
+  - In Zhang's formula,
+    `⟨Δ_e, Δ_e⟩ = (3/2)ω_a² − Σ_v φ(X_v) log Nv`.
+  - This is the height of the `P`-component, with nothing projected away.
+- **Status.** By hand, from S.-W. Zhang, Invent. Math. 179 (2010), Thm 1.3.1.
+- **Could parallel.** Any curve with a large cyclic automorphism group and a fixed point. The
+  symmetry that isolates `P` in cohomology also isolates it in the height.
+
+### 1.7 The third subfield `ℚ(√3)` reappears as the trace field of `C₁₂`'s triangle group (2 Dec 2026)
+- **Statement.**
+  - `C₁₂` is uniformised by the triangle group `(4, 6, 12)`.
+  - That group is not arithmetic: its arithmetic dimension is 2 and its invariant trace field is
+    `ℚ(√3)`.
+  - `ℚ(√3)` is the third quadratic subfield of `ℚ(ζ₁₂)`. It is the field whose characters give the
+    weight-one or Maass factor in 1.3.
+- **Status.** Arithmetic dimension: read, Nugent–Voight arXiv:1510.04637. The link to S71 is
+  noted.
+- **Could parallel.** A modular embedding of `C₁₂` into a Hilbert or quaternionic modular surface
+  over `ℚ(√3)` (Cohen–Wolfart). The triple-product factor `f_{χ₃}`.
+
+### 1.8 The S71 factorised shape is the input of a 2026 Euler system over `ℚ(ζ₁₂)` (2 Dec 2026)
+- **Statement.**
+  - Do (arXiv:2610.28196) builds anticyclotomic Euler systems for characters of a biquadratic
+    `K₁K₂`.
+  - Those characters have the shape `ψ₁ · ψ̃₁′^c · ψ̃₂ · N^{…}`: products of pullbacks.
+  - His worked example is `ℚ(ζ₁₂)`.
+  - Our `M` and `P` look like his "unconjugated" side, which is constructed there but not applied.
+- **Status.** Noted; conventions not yet matched (`S68-BB-WRAP-UP.md` §2.4).
+- **Could parallel.** Bloch–Kato upper bounds for every factorising row of the `ℚ(ζ₁₂)` table.
+
+### 1.9 The split picks the geometric presentation (2 Dec 2026)
+- **Statement.** `L(P)` has two Rankin–Selberg readings.
+  - `(f₁, ℚ(ω), Φ₂)` has `ε_∞ = +1`, so the sign sits at a finite place and there is no
+    Heegner-type cycle.
+  - `(f₂, ℚ(i), Φ₁N)` has sign set `{∞}`, so the coherent algebra is `M₂(ℚ)` and generalized
+    Heegner cycles exist.
+  - The two quadratic subfields play different geometric roles for the same `L`-function.
+- **Status.** By hand (Saito–Tunnell at 2 and 3; unverified).
+- **Could parallel.** A second cycle for `P`. In rank 1, its AJ point should be proportional to the
+  GKS point.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
