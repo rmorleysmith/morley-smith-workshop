@@ -22,6 +22,7 @@ dividing by an `L`-value.
 open Complex MeasureTheory Set
 open UpperHalfPlane hiding I
 open CongruenceSubgroup ModularGroup TauCeti TauCeti.ModularForm
+open Matrix.SpecialLinearGroup Matrix.GeneralLinearGroup
 open scoped Real ComplexConjugate MatrixGroups ModularForm
 
 namespace TauTrack.S69.DualUnfold
@@ -363,5 +364,122 @@ theorem wSeries_psi0_eq {s : ℂ} (hs : 3 / 2 < s.re) (u : ℍ) :
   rw [h12, show (1 + scl 3 s) * (scl 12 s * ∑' v, psi0' v * tT u s v) =
     scl 12 s * ((1 + scl 3 s) * ∑' v, psi0' v * tT u s v) by ring, hrec, hA]
   ring
+
+/-! ### Invariance of the orbit-`0` integrand -/
+
+theorem vadd_smul_Gamma0 (k : ℤ) {γ : SL(2, ℤ)} (hγ : γ ∈ Gamma0 144) (z : ℍ) :
+    ((k : ℝ) / 12) +ᵥ (γ • z) = shiftConj (-k) γ hγ • (((k : ℝ) / 12) +ᵥ z) := by
+  rw [← upperRightHom_smul_GL, ← upperRightHom_smul_GL, sl_moeb, sl_moeb, ← mul_smul, ← mul_smul]
+  change (upperRightHom ((k : ℝ) / 12) * mapGL ℝ γ) • z = (mapGL ℝ (shiftConj (-k) γ hγ) * _) • z
+  rw [upperRightHom_mul_mapGL k hγ]
+
+/-- **A translate by `k/12` of a `Γ₀(144)`-invariant function is `Γ₀(144)`-invariant.** -/
+theorem invariant_comp_vadd (k : ℤ) {F : ℍ → ℂ}
+    (hF : ∀ γ : SL(2, ℤ), γ ∈ Gamma0 144 → ∀ z : ℍ, F (γ • z) = F z) :
+    ∀ γ : SL(2, ℤ), γ ∈ Gamma0 144 → ∀ z : ℍ,
+      F (((k : ℝ) / 12) +ᵥ (γ • z)) = F (((k : ℝ) / 12) +ᵥ z) := fun γ hγ z ↦ by
+  rw [vadd_smul_Gamma0 k hγ, hF _ (shiftConj_mem (-k) hγ)]
+
+/-- **The averaged integrand as a sum of translates** (the pointwise identity of piece (c)). -/
+theorem dualIntegrand_shiftAvg_eq (Φ : ℤ × ℤ → ℂ) (m n : ℕ) (s : ℂ) (z : ℍ) :
+    dualIntegrand f1G (shiftAvg m n eta26Form) Φ s z =
+      ∑ j ∈ Finset.range n, dualIntegrand f1G eta26Form (fun u ↦ Φ (shear ((m * j : ℕ) : ℤ) u)) s
+        ((((-((m * j : ℕ) : ℤ) : ℤ) : ℝ) / 12) +ᵥ z) := by
+  simp only [dualIntegrand_vadd, shear_shear_neg, pairing, UpperHalfPlane.vadd_im, f1G_vadd_neg]
+  rw [dualIntegrand, pairing, shiftAvg, map_sum, Finset.mul_sum, Finset.sum_mul, Finset.sum_mul,
+    Finset.sum_mul]
+  refine Finset.sum_congr rfl fun j _ ↦ ?_
+  rw [map_mul, conj_exp_twelve]
+  ring
+
+/-- **The orbit-`0` integrand is `Γ₀(144)`-invariant.** -/
+theorem dualIntegrand_shiftAvg_invariant {Φ : ℤ × ℤ → ℂ}
+    (he : ∀ (t : ℤ) (γ : Gamma0 144) (u : ℤ × ℤ),
+      chiAt chiF γ * conj (chiAt psi144 γ) * Φ (shear t (rowMul u (levelConj γ)⁻¹)) =
+        Φ (shear t u)) (m n : ℕ) (s : ℂ) :
+    ∀ γ : SL(2, ℤ), γ ∈ Gamma0 144 → ∀ z : ℍ,
+      dualIntegrand f1G (shiftAvg m n eta26Form) Φ s (γ • z) =
+        dualIntegrand f1G (shiftAvg m n eta26Form) Φ s z := fun γ hγ z ↦ by
+  rw [dualIntegrand_shiftAvg_eq, dualIntegrand_shiftAvg_eq]
+  refine Finset.sum_congr rfl fun j _ ↦ ?_
+  exact invariant_comp_vadd _ (dualIntegrand_g_invariant
+    (Φ := fun u ↦ Φ (shear ((m * j : ℕ) : ℤ) u)) (he ((m * j : ℕ) : ℤ)) s) γ hγ z
+
+/-! ### The orbit-`0` integrand at `W₁₄₄ u` -/
+
+open DualEtaIds in
+/-- **The Fricke dual of `A₀f₂`**, up to `24√3 i u³`:
+`F′ = 10368 f₂(12u) + 1296 Q(3u) + 1152 f₂(4u) − 144 Q(u)` (`shiftAvg_one_twelve_frickePt`). -/
+noncomputable def fDual (u : ℍ) : ℂ :=
+  10368 * f2C (12 * u) + 1296 * qEta (3 * u) + 1152 * f2C (4 * u) - 144 * qEta u
+
+/-- `g + h`, the Fricke dual of `g` (`f1G_frickePt`). -/
+noncomputable def ghSum (u : ℍ) : ℂ := f1G u + f1H u
+
+theorem scalePt_frickePt (u : ℍ) :
+    scalePt 144 (EisensteinDual.negInvPt (scalePt 144 u)) = ModularGroup.S • u := by
+  apply UpperHalfPlane.ext
+  rw [modular_S_smul]
+  change ((144 : ℕ) : ℂ) * ((EisensteinDual.negInvPt (scalePt 144 u) : ℍ) : ℂ) = (-(u : ℂ))⁻¹
+  rw [EtaFricke.coe_frickePt]
+  have hu : (u : ℂ) ≠ 0 := DualEtaIds.ne_zero_of_im_pos u.im_pos
+  push_cast
+  field_simp
+
+theorem rowMul_S_inv (p : ℤ × ℤ) : rowMul p ModularGroup.S⁻¹ = (-p.2, p.1) := by
+  simp [rowMul, ModularGroup.S]
+
+theorem im_frickePt (u : ℍ) :
+    (EisensteinDual.negInvPt (scalePt 144 u)).im = u.im / (144 * Complex.normSq u) := by
+  change ((EisensteinDual.negInvPt (scalePt 144 u) : ℍ) : ℂ).im = _
+  rw [EtaFricke.coe_frickePt]
+  have hn : 0 < Complex.normSq (u : ℂ) := Complex.normSq_pos.mpr (DualEtaIds.ne_zero_of_im_pos u.im_pos)
+  simp only [Complex.div_im, Complex.normSq_mul, Complex.mul_im, Complex.mul_re]
+  simp only [Complex.neg_im, Complex.neg_re, Complex.one_im, Complex.one_re, Complex.natCast_re,
+    Complex.natCast_im, Complex.normSq_natCast, UpperHalfPlane.coe_im, UpperHalfPlane.coe_re]
+  field_simp
+  ring
+
+/-- **The orbit-`0` integrand at `W₁₄₄ u`**: the powers of `u` cancel,
+`D₀(Wu) = (i/6) (g + h)(u) \overline{F′(u)} y² E_Ψ(u, s)`. -/
+theorem dualIntegrand_orbit0_frickePt (s : ℂ) (u : ℍ) :
+    dualIntegrand f1G (shiftAvg 1 12 eta26Form) phi0 s
+        (EisensteinDual.negInvPt (scalePt 144 u)) =
+      I / 6 * (pairing 2 ghSum fDual u * ((u.im : ℂ))⁻¹ * wSeries psi0 u s) := by
+  have hrow : (fun p ↦ phi0 (rowMul p ModularGroup.S⁻¹)) = psi0 := by
+    funext p; rw [rowMul_S_inv]; rfl
+  unfold dualIntegrand pairing
+  rw [scalePt_frickePt, wSeries_smul, denom_S, hrow, DualEtaIds.f1G_frickePt, DualEtaIds.shiftAvg_one_twelve_frickePt,
+    im_frickePt]
+  have hu : (u : ℂ) ≠ 0 := DualEtaIds.ne_zero_of_im_pos u.im_pos
+  have hy : (u.im : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr u.im_pos.ne'
+  have hn : ((Complex.normSq (u : ℂ) : ℝ) : ℂ) = (u : ℂ) * conj (u : ℂ) := (Complex.mul_conj _).symm
+  have hcu : conj (u : ℂ) ≠ 0 := (map_ne_zero _).mpr hu
+  have h3 : ((Real.sqrt 3 : ℝ) : ℂ) ^ 2 = 3 := by
+    rw [← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]; norm_num
+  simp only [map_mul, map_pow, Complex.conj_ofReal, Complex.conj_I, ghSum, fDual]
+  push_cast
+  rw [hn]
+  field_simp
+  rw [h3]
+  ring
+
+/-- **The orbit-`0` integral after `W₁₄₄`**: for `Re s > 3/2`,
+`(1 + 3^{1−2s}) J₀ = 576 · 12^{1−2s}(1 + 3^{2−2s}) ∫_{D₁₄₄} (g + h) \overline{F′} y³ · y^{−1} E(u, s)`,
+`E` the Shimura series of level 144 with character `η`. -/
+theorem integral_orbit0_eq {s : ℂ} (hs : 3 / 2 < s.re) :
+    (1 + scl 3 s) * ∫ z in domainN 144, dualIntegrand f1G (shiftAvg 1 12 eta26Form) phi0 s z =
+      576 * scl 12 s * (1 + 3 * scl 3 s) *
+        ∫ u in domainN 144, pairing 2 ghSum fDual u * ((u.im : ℂ))⁻¹ *
+          ∑' v, shimuraTerm u etaShimura s v := by
+  rw [← setIntegral_domainN_comp_frickePt (dualIntegrand_shiftAvg_invariant phi0_shear_eigen 1 12 s),
+    ← integral_const_mul, ← integral_const_mul]
+  refine integral_congr_ae (Filter.Eventually.of_forall fun u ↦ ?_)
+  simp only
+  rw [dualIntegrand_orbit0_frickePt]
+  have h := wSeries_psi0_eq hs u
+  linear_combination (I / 6 * (pairing 2 ghSum fDual u * ((u.im : ℂ))⁻¹)) * h -
+    576 * scl 12 s * (1 + 3 * scl 3 s) * (pairing 2 ghSum fDual u * ((u.im : ℂ))⁻¹) *
+      (∑' v, shimuraTerm u etaShimura s v) * I_sq
 
 end TauTrack.S69.DualUnfold
