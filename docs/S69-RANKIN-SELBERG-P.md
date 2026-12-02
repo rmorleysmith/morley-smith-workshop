@@ -512,8 +512,22 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
        `ψ` as an idelic character. With the stage-0 identity `L(ψ, s) = (1 + 27·9^{−s}) L(2s − 3, χ₋₄) D(s)`
      (its good-prime part is 1(a); the factors at 2 and 3 are still to be done in Lean), this gives
      `Λ(ψ, 4 − s) = W Λ(ψ, s)`.
-6. **The sign.** Show that the `W` of stage 5 is `−1`, and that it equals Tate's `tateW` of
-   `Zeta12/TateGlobal.lean`.
+6. **The sign. Done 2 Dec 2026** (`S69/RankinTate`, c899409; standard axioms only, no named inputs).
+   Hecke's functional equation reads `Λ(ψ, 4 − t) = W·Λ(ψ̄, t)`, so two things are needed.
+   - **`ψ̄` gives the same function.** The coefficients of `L_RS` are real: `aₙb̄ₙ = cₙ(g)bₙ ∈ ℤ`
+     (`h` lives on `n ≡ 5 (12)`, where `b` vanishes; `abCoeff_conj`), `η(m)m³ ∈ ℤ` (`sqEta_conj`),
+     hence `rsCoeff` is real (`rsCoeff_conj`). With `Λ_ψ̄(t) := \overline{Λ_ψ(t̄)}`
+     (`completedRSbar`, entire by `differentiableAt_conj_conj_iff`), the real Gamma factors and the
+     Dirichlet series give `Λ_ψ̄ = Λ_ψ` on `Re t > 7/2` (`completedRSbar_eq_of_re`), and everywhere by
+     the identity theorem (`completedRSbar_eq`).
+   - **The sign is Tate's.** **`Λ(ψ, 4 − t) = tateW(i, τ(χ_f))·Λ(ψ̄, t)`** for every `t`
+     (`completedRS_four_sub_tateW`), where `tateW = W_∞·χ_u(12)·τ(χ_f)/√144` is Tate's global root
+     number from the Gauss sum of the finite part of `ψ` (S68, `Zeta12/TateGlobal.tateW_eq`); the same
+     in the other three conventions, `s = −i` and `χ̄_f` (`completedRS_four_sub_tateW_all`).
+   So the `−1` found analytically, by unfolding the dual integral at the two cusp orbits of `Γ₀(144)`
+   (5(c)), and the `−1` given by Tate's local constants (S68) are the same number, now as one Lean
+   statement. What remains between this and `L(ψ, s)` itself is the ideal-theoretic sum over `ℤ[ζ₁₂]`
+   and the factors at 2 and 3 (5(d), not formalised).
 
 ## Hecke over `K`: the parallel route
 

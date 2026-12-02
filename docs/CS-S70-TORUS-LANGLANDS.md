@@ -79,6 +79,7 @@ Geometrically it is a product of two CM tori (an external tensor product).
 | Hecke functor `H_{λ,x}` | translation by `λ(x)`; index-`p` sublattices (M1) |
 | chiral algebra, factorisation | `V_L` spread over `E` (O3) |
 | function–sheaf: trace of Frobenius | point counts on `E ⊗ L` (I4); our Euler factors |
+| global ε-factor = product of local ones (Laumon's product formula, 1987, via the ℓ-adic Fourier transform; Deligne's conjecture) | the analytic sign of `Λ_ψ` equals Tate's `W = W_∞·χ_u(12)·τ(χ_f)/√144` (S69 stage 6, `completedRS_four_sub_tateW`; S68 local constants) |
 
 **Where the non-abelian programme might attach.** `V_{A₂}` and `V_{E₈}` are the level-1 affine VOAs of
 `sl₃` and `e₈` (Frenkel–Kac). These are non-abelian Kac–Moody algebras built from lattices, so the
@@ -95,7 +96,10 @@ constructions. This is an open direction, from memory, to be read up before any 
 - **An eigenform as both theta and eta.** For `f₂` this is in progress in S69 (C2/C3 lattice identity
   over `a² + 3b² = n`); for `η(4z)⁶` it is in S54/S62.
 - **Hecke.** S56 `LadderMul`; S69 `HeckeLadder` and `ThetaCoeffs` (Hecke sequences at every prime).
-- **Rankin–Selberg as a tensor product (M4).** S69 `LocalRankin`, `rankin_local_P`.
+- **Rankin–Selberg as a tensor product (M4).** S69 `LocalRankin`, `rankin_local_P`; the completed
+  `Λ_ψ` entire with `Λ(ψ, 4 − t) = W·Λ(ψ̄, t)` and `W` Tate's root number (S69 stages 5–6). In the
+  dictionary above this is the number-field counterpart of the ε-factor row: the sign computed
+  globally (unfolding) equals the product of local constants.
 - **Siegel / higher genus.** S58, S62, S65: the genus-`g` partition functions (speculative link).
 - **The abelian surface `E_ρ × E_ρ` and its Hodge classes.** S43, S47 (O2's CM splitting).
 
