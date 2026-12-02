@@ -166,8 +166,13 @@ theorem kerRes_explicitCoeff1_kummerMap_three_mem_localKummerCondition
   have := isElliptic_integralModel_E27Q'_of_notMem v h3
   let _ := isIntegral_E27Q_adicCompletion v
   have := isElliptic_integralModel_E27Q_of_notMem v h3
-  rw [(phi27.dual.baseChange (v.adicCompletion ℚ)).localKummerCondition_eq_unramifiedKerCohomology v
-    (by rw [degree_baseChange_dual_phi27]; exact_mod_cast h3)]
+  rw [(phi27.dual.baseChange (v.adicCompletion ℚ)).localKummerCondition_eq_unramifiedKerCohomology
+    (by
+      rw [degree_baseChange_dual_phi27]
+      intro h
+      exact h3 (by exact_mod_cast
+        (IsDedekindDomain.HeightOneSpectrum.natCast_residueField_adicCompletion_eq_zero_iff
+          (K := ℚ) (v := v) (n := 3)).mp (by exact_mod_cast h)))]
   exact kerRes_explicitCoeff1_kummerMap_three_mem_unramified τ v hv
 
 /-- **`x₃` satisfies the `φ̂`-Selmer local condition at every prime `v ≠ 3`.** (Kept as three

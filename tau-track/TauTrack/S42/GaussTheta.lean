@@ -1,7 +1,7 @@
 module
 
 public import TauCeti.Analysis.SpecialFunctions.Gaussian.Harmonic
-public import TauCeti.Analysis.Fourier.PoissonSummation
+public import TauCeti.Analysis.Fourier.Poisson.Lattice
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.Tactic

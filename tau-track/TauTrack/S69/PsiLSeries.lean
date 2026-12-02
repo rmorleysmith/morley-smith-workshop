@@ -174,11 +174,11 @@ theorem small_series (hp2 : p = 2 ∨ p = 3) :
     rcases k with _ | k
     · rw [pow_zero, normCoeff_apply_one, if_pos rfl]
       exact isMultiplicative_psiArith.map_one
-    · rw [if_neg (Nat.succ_ne_zero k), normCoeff_eq_sum_normFiber]
+    · rw [if_neg (Nat.succ_ne_zero k), normCoeff_eq_sum_absNormFiber]
       apply Finset.sum_eq_zero
       intro I hI
       apply psiHom_eq_zero_of_not_coprime
-      rw [(mem_normFiber Kz).mp hI]
+      rw [Ideal.mem_absNormFiber.mp hI]
       intro h
       have := Nat.Coprime.coprime_dvd_left (dvd_pow_self p (Nat.succ_ne_zero k)) h
       rcases hp2 with rfl | rfl <;> norm_num at this

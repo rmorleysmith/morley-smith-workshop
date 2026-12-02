@@ -39,7 +39,7 @@ open TauTrack.S69 TauTrack.S69.F1Form TauTrack.S69.Eta26Form TauTrack.S69.Eisens
 /-- `√(a w) = √a √w` for real `a ≥ 0`. -/
 theorem csqrt_ofReal_mul {a : ℝ} (ha : 0 ≤ a) (w : ℂ) :
     Complex.sqrt ((a : ℂ) * w) = (Real.sqrt a : ℂ) * Complex.sqrt w :=
-  (TauCeti.ofReal_mul_cpow ha w 2⁻¹).trans
+  (Complex.ofReal_mul_cpow ha w 2⁻¹).trans
     (congrArg (· * Complex.sqrt w) (Complex.sqrt_of_nonneg (zero_le_real.2 ha)))
 
 /-- **`η(−1/(aτ)) = √a √(−iτ) η(aτ)`** for real `a > 0`. -/
