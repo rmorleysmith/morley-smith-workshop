@@ -269,32 +269,66 @@ For `M = (A B; C D)` with integer `g × g` blocks, put `P̃ = (A + D) + i(B − 
   `ℤ[i]²`. The ratio is not constant. What replaces the genus-one rule "`r₂(n)r₂(n + 4)` corrected on
   classes" is open.
 
-### 11.3 Link-ups with the corpus
-- **L1, the split.** `energy_diagonal` says the diagonal subgroup `SL₂(ℤ)²` sees only the diagonal of
-  `E`. The off-diagonal entry `e₀₁ ∈ ℤ[i]` is the coupling between the two factors. This is the
-  frame-side form of the split key fact (theta sees diagonal blocks, Hodge lives in the cross terms).
-  It runs parallel to S62, where the split part of the Garrett restriction is `{x = 0}` and the
-  τ-coupling sees only `x ≠ 0`. That is a parallel, not an identification. Matching `e₀₁` with S62's
-  `x` is the next thing to try.
-- **L2, the distance.** `trace_energy` together with the Cartan check gives `tr E = Σ 4 sinh² t_k`, the
-  genus-`g` form of `cosh_dist_I_smul`. In S45 the systole and the Epstein zeta are functions of the
-  same Cartan data.
-- **L3, Hecke operators.** Replacing `4` by `4m` (that is, `ADᵀ − BCᵀ = m`) gives the similitudes of
-  multiplier `m`, the double cosets of `Siegel/HeckeCosets`. Liouville's similitude
-  `(u, v) ↦ (u + v, u − v)` of §8.5 is the multiplier-2 case for the Hermitian lattice `ℤ[ρ]²`, where
-  `2` is inert. So the second step of Liouville's formula is a Hecke-type relation at an inert prime
-  (a parallel; not formalised).
-- **L4, Hermitian forms.** `E` ranges over positive semi-definite Hermitian `ℤ[i]`-matrices, the index
-  set of Fourier coefficients of degree-2 Hermitian modular forms over `ℚ(i)`. These are Braun's
-  Hermitian forms; their Eisenstein series were studied by Krieg (from memory; references still to be
-  checked). The S65 machinery (local densities, Kaufhold–Cohen) is the natural tool for `N(E)`.
-- **L5, the model in one line.** The pieces used so far are:
-  - integer polynomial Cayley coordinates;
-  - a unit of the CM order acting on residue classes (`ρ` on `𝔽₄`, `i` on `ℤ[i]/2`);
-  - one similitude of multiplier 2;
+### 11.3 Link-ups with the corpus, as theorems (2 Dec 2026, night)
+All of these are in Lean with the standard axioms (commits a898c73, 90e7b76).
+- **L1, the split and S62's coupling** (`Hub/SiegelS62Bridge.lean`).
+  - `cayley_splitSp`: on S62's `splitSp γ₁ γ₂`, `P̃ = diag(A(γ₁), A(γ₂))`, `Q̃ = diag(B(γ₁), B(γ₂))`, and
+    `x = 0`.
+  - The bottom block in Cayley form is `G = D − iC`, with `P̃ − Q̄̃ = 2G`. `det_G` gives
+    `det G = (d − a) − i(b + c)` in S62's Plücker coordinates, and `j_at_I_eq_conj_det` gives
+    `j(γ, iI₂) = conj(det G)`. The coupling `x` drops out because it pairs with `τ = 0`.
+    `det_P_sub_conj_Q`: `det(P̃ − Q̄̃) = 4 det G`.
+  - `plX_eq_im`: `x = Im(Ḡ₀₀G₁₀)`. `gram_G_one_zero_im`: the second column contributes `−x`, so
+    `(GGᴴ)₁₀` is real. So `x` is the imaginary part that cancels between the two columns of `G`.
+  - `coupling_independent`: `x` and the off-diagonal energy `E₀₁` are different invariants. One
+    explicit element has `x = 0`, `E₀₁ = 1`; another has `x = 1`, `E₀₁ = 0`. Matching `E₀₁` with S62's
+    `x`, as proposed in §11.3's first version, is therefore false as an identity. What holds is that
+    both vanish on the split part, and that `x` is the part of the bottom row invisible at `iI₂`.
+- **L2, the distance** (`Hub/SiegelLinks.lean`).
+  - `energy_eq_gram`: `E = (S₁₁ + S₂₂ − 2) + i(S₁₂ − S₂₁)` for the Gram matrix `S = MMᵀ`.
+  - `gram_mul_J_gram`: `S·(JSJᵀ) = 1`.
+  - `gram_add_inv`: `S + S⁻¹ = (X Y; −Y X)` with `E + 2 = X + iY`.
+  
+  Hence the eigenvalues of `E` are `λ + λ⁻¹ − 2 = 4 sinh² t` over the eigenvalues `λ = e^{2t}` of `S`.
+  This is the Lean form of the exact charpoly check of §11.2.
+- **L3, Hecke operators and Liouville.**
+  - `cayley_relations_iff_mul`: `P̃P̃ᴴ − Q̃Q̃ᴴ = 4m`, `P̃Q̃ᵀ = Q̃P̃ᵀ` ⟺ `MJMᵀ = mJ` (multiplier-`m`
+    similitudes, the Hecke double cosets).
+  - `liouville_frame`: Liouville's map `(1 −1; 1 1)` is the multiplier-2 frame with `Q̃ = 0` and
+    `P̃ = 2(1 − i)`.
+  - `Hub/LiouvilleZeta12.lean`: `ℤ[ρ]² = ℤ[ρ] ⊕ iℤ[ρ] = ℤ[ζ₁₂]`, with `N((a + bi)p) = (a² + b²)N(p)`
+    (`NmSum_gaussAct`) and the `ℤ[i]`-action commuting with `ρ` (`gaussAct_rot`). The ideal `(1 + i)`
+    is exactly the isotropic line `{cl z₁ = cl z₂}` (`mem_range_one_add_I_iff`), and `(1 + i)² = (2)`
+    (`mem_range_two_iff`).
+  
+  So Liouville's identity is `3·#Q(n) = #T(n) − 2·#(𝔭 ∩ T(n)) + 4·#(𝔭² ∩ T(n))` for the prime
+  `𝔭 = (1 + i)` of `ℤ[ζ₁₂]` above 2. Its residue field is `𝔽₄`, because 2 is inert in `ℤ[ρ]`
+  (`card_prime_multiples`). This ties Liouville's formula to the ring `ℤ[ζ₁₂]` of S67/S69.
+- **L4, Hermitian forms and the stabiliser** (`Hub/SiegelLinks.lean`, `Hub/SiegelStabiliser.lean`).
+  - `energy_isHermitian`, `Pt_Pt_eq`: `E` is Hermitian, and `P̃P̃ᴴ = 4 + E`.
+  - `energy_mul_unitary`: `E(Mk) = E(M)`, so `E` is a function of the point `M(iI_g)`.
+    `energy_unitary_mul`: `E(kM) = UEUᴴ`.
+  - `stabiliser_iff`: the stabiliser is `U_g(ℤ[i])`, i.e. `M = (X Y; −Y X)` with `X + iY` unitary.
+  - `ncard_unitary_two`, `ncard_stabiliser_two`: it has 32 elements when `g = 2` (finite check by
+    `decide` over entries in `{0, ±1, ±i}`).
+  
+  The counts `N(E)` for `E ≠ 0` remain numerics (§11.2). S65's local densities are the natural tool.
+- **L5, the hexagonal frame in every genus** (`Hub/HexSiegel.lean`). At `ρI_g`:
+  - `Ã = (A − 2B + 2C − D) + (A + D)√−3` and `B̃ = (−A + 2B + C + D) + (A + C − D)√−3`.
+  - `hex_relations_iff`: `ÃÃᴴ − B̃B̃ᴴ = 12` and `ÃB̃ᵀ = B̃Ãᵀ` ⟺ `Sp(2g, ℤ)`.
+  - `hexA_mul`, `hexB_mul`: the group law with `2√−3`.
+  - `hex_injective`, `hex_surjective`: a bijection onto the admissible pairs.
+- **The model in one line.** The pieces used are:
+  - integer polynomial Cayley coordinates at a CM point, in every genus;
+  - a unit of the CM order acting on residue classes;
+  - one prime of `ℤ[ζ₁₂]` above 2;
   - one σ-identity from S56.
   
-  From these come `SL₂(ℤ)` as Gaussian pairs, the frames at `i` and `ρ`, the vanishing of moments,
-  Liouville's formula, and `Sp(2g, ℤ)` with its energy. The Borwein identities (IIa) and (IIb) were not
-  needed.
-
+  From these come `SL₂(ℤ)` and `Sp(2g, ℤ)` as Gaussian or Eisenstein pairs, the frames at `i` and
+  `ρ`, the vanishing of moments, Liouville's formula, the stabiliser, the energy as Cartan projection,
+  and the meeting point with S62's Plücker coordinates.
+- **Open.**
+  - A formula for `N(E)` (genus-2 counts).
+  - `E` as a function of `Z = M(iI)` written out (`Y + XY⁻¹X + Y⁻¹ − 2 + i(XY⁻¹ − Y⁻¹X)`, from
+    `S = MMᵀ`; not in Lean).
+  - The spectral side in genus 2.

@@ -366,10 +366,26 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** The Cayley transform of Siegel's half space onto the generalised disc; the
   Cartan (`KAK`) decomposition; `Aut(E_i × E_i)`; Hermitian modular forms over `ℚ(i)` (Braun, Krieg).
 - **Could parallel.**
-  - The off-diagonal `e₀₁` against S62's `x` (split/non-split).
-  - Multiplier `m` frames as the Hecke cosets of `Siegel/HeckeCosets`.
-  - The `ρ` version at `ρI_g` over `ℤ[ρ]`.
-  - `N(E)` through S65's local densities.
+  - Done 2 Dec night, CS-FRAMES §11.3:
+    - S62's `x` (`det G = (d − a) − i(b + c)`, `x = Im(Ḡ₀₀G₁₀)`, independent of `E₀₁`);
+    - multiplier `m`;
+    - the `ρ` version (`HexSiegel`);
+    - Gram/Cartan as theorems;
+    - stabiliser = 32.
+  - Open: `N(E)` through S65's local densities.
+
+### 1.23 Liouville's step is the prime `1 + i` of `ℤ[ζ₁₂]` (2 Dec 2026, night)
+- **Statement.**
+  - `ℤ[ρ]² = ℤ[ζ₁₂]` as a `ℤ[i]`-module, with `N((a + bi)p) = (a² + b²)N(p)`.
+  - The ideal `(1 + i)` is the isotropic line `{z₁ ≡ z₂ mod 2}`, and `(1 + i)² = (2)`.
+  - Liouville's lattice identity reads `3·#Q(n) = #T(n) − 2·#(𝔭 ∩ T(n)) + 4·#(𝔭² ∩ T(n))`.
+  - In genus-one Cayley terms, Liouville's map is the multiplier-2, energy-0 frame `P̃ = 2(1 − i)`.
+- **Status.** Lean: `Hub/LiouvilleZeta12.lean`, `SiegelLinks.liouville_frame` (90e7b76, a898c73).
+- **Classical link.** `2 = −i(1 + i)²` ramifies in `ℚ(i)` and is inert in `ℚ(√−3)`, so in `ℚ(ζ₁₂)`,
+  `2 = 𝔭²` with residue degree 2. This is the prime that S69's `L(ψ)` over ideals of `ℤ[ζ₁₂]` sees at 2.
+- **Could parallel.**
+  - The other quaternary forms of level 12 (`x² + 3y² + 3z² + 9w²`, …) through the primes above 3.
+  - Hecke operators at inert primes for `U(2)` over `ℚ(√−3)`.
 
 ## 2. Index of earlier key facts
 

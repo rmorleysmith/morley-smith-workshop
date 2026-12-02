@@ -7,7 +7,9 @@ We count frames N(E) = #{M : Q Q* = E} through the bijection and compare with th
 representation numbers r(E) = #{X in M_2(Z[i]) : X X* = E}.  Checks (asserted, exact integers):
   1. brute force over Sp(4,Z) with sum M^2 <= 4 + T agrees with the (P,Q) count by trace;
   2. N(0) = 32 (the stabiliser of iI_2) and the counts by trace up to 6;
-  3. charpoly(MM^T)(x) = x^2 charpoly(E)(x + 1/x - 2) exactly (cartan_check);
+  3. charpoly(MM^T)(x) = x^2 charpoly(E)(x + 1/x - 2) exactly (cartan_check); now also a theorem in
+     Lean: SiegelLinks.energy_eq_gram, gram_mul_J_gram, gram_add_inv; N(0) = 32 is
+     SiegelStabiliser.ncard_stabiliser_two;
   4. the multiplicities N(E) / (r(E) r(4+E)) are printed for inspection (not asserted).
 """
 import itertools
