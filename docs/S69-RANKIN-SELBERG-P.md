@@ -432,10 +432,30 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
          **`∫ f₁ f̄₂ y² E' = ∫ g conj(A₀f₂) y² E_{φ₀} + ∫ g conj(A₁f₂) y² E_{φ₁}`** for
          `Re s > 3/2` (`integral_dual_f1_orbits`), with `A₀f₂ = Σ_{k<12} e(k/12) f₂(z − k/12)`
          (12 × the part of `f₂` on `n ≡ 1 (12)`) and `A₁f₂ = Σ_{j<4} e(j/4) f₂(z − j/4)`
-         (4 × the part on `n ≡ 1 (4)`, i.e. `2(f₂ + Q)`) (`shiftAvg`). Next, (d): identify
-         `A₀f₂`, `A₁f₂` with eta quotients (`Q`, `f₂(3z)`, `Q(3z)`).
-       - (d) the eta-quotient identities (`Q`, `f₂⁽¹⁾`, the Fricke duals, the `σ`-transforms, and
-         the Atkin–Lehner signs `f₂ | W₁₂ = i f₂`, `f₂ | W₄ = f₂`, `f₂ | W₃ = −i f₂` if needed);
+         (4 × the part on `n ≡ 1 (4)`, i.e. `2(f₂ + Q)`) (`shiftAvg`).
+       - (d) the eta-quotient identities. **Done 2 Dec 2026** (`S69/DualEtaIds`, 89882cf,
+         d207727; standard axioms only).
+         - `η(τ + 1/2) η(τ) η(4τ) = e^{πi/24} η(2τ)³` (`eta_add_half`), from TauCeti's
+           `eta_two_mul` and `eta_add_one_div_two` and Euler's split
+           `∏(1 + qⁿ) = ∏(1 + q^{2n+1}) ∏(1 + q^{2n})` (`tprod_one_add_split`). Hence
+           `f₂(z + 1/2) = −f₂` and **`f₂(z + 1/4) = i Q(z)`** with `Q` the eta quotient of level 24
+           (`qEta`, `f2C_add_quarter`), and **`A₁f₂ = 2(f₂ + Q)`** (`shiftAvg_three_four`).
+         - The coefficients: `bₙ = 0` for even `n` and for `n ≡ 2 (3)`, and **`b_{3m} = −3bₘ`**
+           (`coeff_eta26Series_three_mul`: `(a, b) ↦ (3b, a)` is multiplication by `√−3` on the
+           lattice of `2bₙ = Σ_{a² + 3b² = n}(a² − 3b²)`). With the `q`-expansions of `f₂(dz + x)`
+           (`hasSum_f2C`, reindexed by `Function.Injective.hasSum_iff`):
+           **`A₀f₂ = 6(f₂ + Q) + 18(f₂(3z) − Q(3z))`** (`shiftAvg_one_twelve`), i.e.
+           `f₂⁽¹⁾ = (f₂ + Q)/2 − (b₃/2)(f₂(3z) − Q(3z))`, coefficient by coefficient.
+         - Fricke duals: `f₂(−1/(12τ)) = 24√3(−iτ)³f₂(τ)`, `Q(−1/(24τ)) = 24√3(−iτ)³Q(τ/2)`
+           (`f2C_fricke`, `qEta_fricke`), so
+           **`A₀f₂(Wu) = 24√3 i u³ (10368 f₂(12u) + 1296 Q(3u) + 1152 f₂(4u) − 144 Q(u))`**
+           (`shiftAvg_one_twelve_frickePt`); `g(Wu) = −48√3u²(g + h)(u)` and
+           `(g + h)(Wu) = −144√3u² g(u)` (`f1G_frickePt`, `f1G_add_f1H_frickePt`).
+         - `σ`-transforms, by `σ = W₁₄₄ T^{−1/4} W₁₄₄` (no Dedekind sums or `η(τ + 1/2)` at
+           `δ = 8, 24` needed): **`f₂(σu) = (36u + 1)³f₂(u)`**, **`Q(σu) = 8i(36u + 1)³f₂(4u)`**
+           (`f2C_sigma`, `qEta_sigma`), so `A₁f₂(σu) = 2(36u + 1)³(f₂(u) + 8i f₂(4u))`
+           (`shiftAvg_three_four_sigma`), and **`g(σu) = −i(36u + 1)²g(u)`** (`f1G_sigma`, from
+           `(g + h)(z + 1/4) = i(g + h)(z)`). The Atkin–Lehner signs were not needed.
        - (e) the primitive unfolding with the supports;
        - (f) the constants, giving `W = −1`.
    - **5(d) Assembly.** The dual Dirichlet series should come out as `W`, times Euler factors at 2
