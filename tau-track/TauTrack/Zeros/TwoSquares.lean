@@ -44,9 +44,9 @@ namespace TauTrack
 /-- The number of ideals of norm `n ≠ 0`, as a subtype of all ideals. -/
 theorem card_ideal_absNorm_eq (K : Type*) [Field K] [NumberField K] {n : ℕ} (hn : n ≠ 0) :
     Nat.card {I : Ideal (𝓞 K) // absNorm I = n} = TauCeti.dedekindZetaCoeff K n := by
-  rw [← TauCeti.card_normFiber_eq_dedekindZetaCoeff K hn, ← Nat.card_eq_finsetCard]
+  rw [← TauCeti.card_absNormFiber_eq_dedekindZetaCoeff K hn, ← Nat.card_eq_finsetCard]
   symm
-  refine Nat.card_congr ((Equiv.subtypeEquivRight fun I => TauCeti.mem_normFiber (K := K)).trans
+  refine Nat.card_congr ((Equiv.subtypeEquivRight fun I => Ideal.mem_absNormFiber).trans
     { toFun := fun I => ⟨I.1.1, I.2⟩
       invFun := fun I => ⟨⟨I.1, by
         rw [← Ideal.absNorm_ne_zero_iff_mem_nonZeroDivisors]

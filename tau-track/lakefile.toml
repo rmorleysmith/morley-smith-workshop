@@ -15,7 +15,7 @@ relaxedAutoImplicit = false
 [[require]]
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti"
-rev = "522d48f5cf3a7d1e2de29e18281399b335b25833"
+rev = "main-2026-12-01"
 
 [[lean_lib]]
 name = "TauTrack"

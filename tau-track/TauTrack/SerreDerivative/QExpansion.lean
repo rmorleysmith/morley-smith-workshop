@@ -269,14 +269,14 @@ theorem discriminantSeries_eq :
 `τ(n) = n² σ₃(n) + 60 ∑_{i + j = n} (4j² − 5ij) σ₃(i) σ₃(j)`. -/
 theorem ramanujanTau_vanDerPol (n : ℕ) :
     ramanujanTau n = (n : ℤ) ^ 2 * (σ 3 n : ℤ) +
-      60 * ∑ p ∈ Finset.antidiagonal n,
+      60 * ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n,
         (4 * (p.2 : ℤ) ^ 2 - 5 * (p.1 : ℤ) * (p.2 : ℤ)) * (σ 3 p.1 : ℤ) * (σ 3 p.2 : ℤ) := by
   have h := congrArg (coeff n) discriminantSeries_eq
   rw [coeff_discriminantSeries, map_sub, map_add, coeff_smul, coeff_smul, coeff_mul, coeff_mul,
     coeff_theta, coeff_theta, coeff_sigmaSeries] at h
   simp only [coeff_theta, coeff_sigmaSeries, smul_eq_mul] at h
   have h' : (ramanujanTau n : ℂ) = (((n : ℤ) ^ 2 * (σ 3 n : ℤ) +
-      60 * ∑ p ∈ Finset.antidiagonal n,
+      60 * ∑ p ∈ Finset.HasAntidiagonal.antidiagonal n,
         (4 * (p.2 : ℤ) ^ 2 - 5 * (p.1 : ℤ) * (p.2 : ℤ)) * (σ 3 p.1 : ℤ) * (σ 3 p.2 : ℤ) : ℤ) : ℂ) := by
     rw [h]
     push_cast

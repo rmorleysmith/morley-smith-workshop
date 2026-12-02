@@ -46,10 +46,13 @@ variable (τ : ∀ v : GlobalNumberFields.Place ℚ,
 theorem natCard_selmerGroup_phi27_le : Nat.card (phi27.selmerGroup τ) ≤ 3 := by
   classical
   have h := relIndex_selmerGroup_relaxedAt_mul_relIndex_strictAt_dual_le phi27.dual τ
-    {placeThree} (fun _ _ ↦ inferInstance)
-  rw [Finset.prod_singleton, index_localKummerCondition_dual_phi27_placeThree,
-    Isogeny.dual_dual, Finset.coe_singleton, selmerGroup_dual_phi27_eq_bot,
-    AddSubgroup.relIndex_bot_left] at h
+    ({Sum.inl placeThree} : Finset (GlobalNumberFields.Place ℚ))
+  have hS : (({Sum.inl placeThree} : Finset (GlobalNumberFields.Place ℚ)) : Set (GlobalNumberFields.Place ℚ)) =
+      Sum.inl '' ({placeThree} : Set (HeightOneSpectrum (𝓞 ℚ))) := by
+    rw [Finset.coe_singleton, Set.image_singleton]
+  rw [Finset.prod_singleton, hS] at h
+  erw [index_localKummerCondition_dual_phi27_placeThree] at h
+  rw [Isogeny.dual_dual, selmerGroup_dual_phi27_eq_bot, AddSubgroup.relIndex_bot_left] at h
   have hs : ((phi27.selmerStructure τ).strictAt
       (Sum.inl '' ({placeThree} : Set (HeightOneSpectrum (𝓞 ℚ))))).selmerGroup = ⊥ :=
     strictSelmer_eq_bot τ
