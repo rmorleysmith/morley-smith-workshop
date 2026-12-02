@@ -245,6 +245,33 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `p`-adic `L`-function" in the style of Bertolini–Darmon. Compare the `C₁₂` cycle, whose height is
   also a square-root object (S68).
 
+### 1.16 The square roots are CM-point sums of `η(2z)³η(6z)³` over `Pic(ℤ[6i])` (2 Dec 2026)
+- **Statement.** `L(χ_l, ½) = c_l π^{l−1} |S(l)|²`, where `S(l)` is the `φ`-weighted sum of
+  `δ^{(l−5)/2}(η(2z)³η(6z)³)` over the four Γ₁(12) CM points of conductor 6. Here `c_l` is
+  `l`-smooth. `S(l) = 0` exactly at sign `−1`. `|S(l)|²·(π/ϖ)^{2l−4}·κ⁻¹` is `5·2^a3^b·A(l)²`, with
+  `A(l)` = 1, 1, 1, 7, 187, 11, 39937, … (`l = 7, 11, …`).
+- **Status.** Numerical, asserted at 90 digits; `c_l` asserted at `l = 7, 15`.
+  `scripts/numerics/zeta12_cm_square_roots.py`, `CS-PADIC.md` §8a.
+- **Classical link.** Waldspurger; Bertolini–Darmon–Prasanna (toric periods of `δ^j f` at CM
+  points); Rodriguez-Villegas–Zagier (integer square roots of central values).
+- **Could parallel.** An exact Ramanujan-system recursion for `A(l)` (the rationals side), and
+  `p`-adic interpolation of `S(l)` in `l` (the square root of §1.14's branch).
+
+### 1.17 Square frame count: SL₂(ℤ) around `i` counted by two Eisenstein coefficients (2 Dec 2026)
+- **Statement.** `#{γ ∈ SL₂(ℤ) : (a−d)² + (b+c)² = n}` is `16·(1⋆χ₋₄)(n)·(1⋆χ₋₄)(n+4)` for even
+  `n ≥ 2`, half that for `n ≡ 1 (mod 4)`, and 0 for `n ≡ 3 (mod 4)`. The map
+  `(a, b, c, d) ↦ (a−d, b+c, a+d, b−c)` is a bijection onto pairs of representations of `n` and
+  `n + 4` with matched parities. Since `a²+b²+c²+d² = n + 2 = 2 cosh d(i, γi)`, this sorts the
+  hyperbolic lattice count around `i` by distance.
+- **Status.** Lean, `TauTrack/Hub/FrameCount.lean` (`card_framesSL`); standard axioms. It extends
+  the public `SquareFrameEnergies.exists_iff`, which is the existence statement only.
+- **Classical link.** Jacobi's two-square theorem (`S54.Lattice.card_two_squares`). Hyperbolic
+  lattice-point counting (Selberg, Patterson). Shifted convolution sums `Σ r₂(n) r₂(n+h)` of the
+  weight-one Eisenstein series of `ℚ(i)`.
+- **Could parallel.** On the spectral side the weights are `|u_j(i)|²`, toric periods of Maass forms
+  at the CM point `i`. These are the trivial-character, maximal-order relatives of §1.16. The
+  divisor-sum (σ-type) side and the period side are the two ends of the same expansion.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

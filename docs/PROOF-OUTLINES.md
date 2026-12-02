@@ -6034,3 +6034,9 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
 7. Weight 12: `S₁₂ = ℂΔ`, `τ(n)` real, `T_nΔ = τ(n)Δ` (corpus `RamanujanTau`), `C₁₂ = π/(2⁹·11)`; `⟨Δ, Δ⟩ = (225/2048)Λ(Δ, 2)Λ(Δ, 3) ≠ 0` (corpus `SturmZagier`, `Positivity`) fixes the constants of `heckeKernel_twelve` and `heat_weight_ten`.
 
 **Not proved here.** The cycle class map joining the curve-level and class-level Frobenius (étale cohomology; surveyed 29 Nov 2026, not feasible on today's libraries); `ψ` as Mathlib's idelic Hecke character; in higher genus, the sharp abscissa `(m + 1)/2`, the `τ⁰` non-split part (`L(Sym² F, 2k + 2)`), the Eisenstein (split) part and the Siegel-modular reading as Garrett's pullback (degree-two Siegel Eisenstein series as objects), and continuation.
+
+### Square frame count, 2 Dec 2026 (`Hub/FrameCount.lean`)
+1. `(a, b, c, d) ↦ (x, y, u, v) = (a − d, b + c, a + d, b − c)`. Then `u² + v² − x² − y² = 4(ad − bc) = 4`, and `x + u = 2a`, `y + v = 2b` are even. Inverse: `a = (u + x)/2`, `b = (y + v)/2`, `c = (y − v)/2`, `d = (u − x)/2`. With `x = 2k − u`, `y = 2m − v`, the determinant is `k(u − k) − m(m − v) = (u² + v² − x² − y²)/4 = 1` (`framesEquiv`).
+2. Parity bookkeeping (`parities`): `x² ≡ x mod 2` modulo 4, so the residues of `x² + y² = n` and `u² + v² = n + 4` mod 4 fix how many of `x, y` and of `u, v` are odd. For even `n` the parities match by themselves (`matched_eq_prod_of_even`). For `n ≡ 1 (mod 4)` exactly one of each pair is odd, so swapping `u ↔ v` exchanges matched and unmatched pairs (`prodEquivSum`). `n ≡ 3` has no representation.
+3. Counts: `Nat.card_prod`, `Nat.card_sum` (finite: `twoSq n ⊆ [−n, n]²` via `Int.le_self_sq`); Jacobi `r₂(N) = 4 Σ_{d∣N} χ₋₄(d)` (`S54.Lattice.card_two_squares`) through `finsum_one` and `Nat.cast_finsum_mem`.
+4. `SL₂(ℤ)` form: `framesSLEquiv` by `Matrix.det_fin_two`, `!![a, b; c, d]`; `card_framesSL`.

@@ -253,6 +253,51 @@ Tags:
   algebraic (Shimura), so the sum can be done in exact arithmetic through Ramanujan's `E₂, E₄, E₆`
   at `i`.
 
+## 8a. The square roots computed: a CM-point sum (2 Dec 2026, night)
+Reading (a) of §8 holds. Script `scripts/numerics/zeta12_cm_square_roots.py` asserts all of this
+(mpmath at 90 digits, `f₂` to 9000 terms, rational fits to `10⁻⁴⁵` or better).
+- **The sum.** Put `n = l − 2`, `j = (l − 5)/2` and `φ = νψ̄_E^n` on `ℚ(i)`. Then
+  `S(l) = Σ_{[𝔞] ∈ Pic(ℤ[6i])} φ(𝔞) N(𝔞)^{−n} · F(𝔞^{−1}L₀, P₀)`, where
+  - `L₀ = ℤ + (i/6)ℤ` and `P₀ = 1/12` give a CM point of conductor 6 on `X₁(12)`;
+  - `F(L, P) = w₂^{−n} · (δ^j f₂)(w₁/w₂)`, with `(w₁, w₂)` a basis of `L` and `w₂/12 ≡ P mod L`;
+  - `δ` is the Maass–Shimura operator and `f₂ = η(2z)³η(6z)³`.
+  The class number is 4: the classes are those of `(5, ±4, 8)`, `(4, 0, 9)` and `(1, 0, 36)`, with
+  representatives of norm prime to 6. The order is `ℤ[6i]`, not the `ℤ[12i]` guessed in §8. Each term
+  is a class function (three representatives per class agree), but only with the weight
+  `φ(𝔞)/N(𝔞)^n` unconjugated.
+- **Waldspurger, checked.** `L(χ_l, ½) = c_l · π^{l−1} · |S(l)|²` with `c_l` an `l`-smooth rational:
+
+  | `l` | 7 | 11 | 15 | 19 | 23 | 27 |
+  |---|---|---|---|---|---|---|
+  | `c_l` | `2³/3⁷` | `2⁴/(3¹²·5)` | `2⁵/(3¹⁷5²7)` | `2⁵/(3²⁴5²7²)` | `2⁵/(3³⁰5³7²11)` | `2⁶/(3³⁵5⁴7²11²13)` |
+
+  The script asserts `l = 7` and `15`. The rest were fitted against the PARI values in the scratch run.
+- **Sign.** `S(l) = 0` (below `10⁻⁵⁵`) for every `l ≡ 1 (mod 4)`, `l = 9, …, 45`. These are exactly
+  the weights where §1.12 of STRUCTURES gives root number `−1`.
+- **The square roots on their own.** Without any `L`-value, `Q(l) = |S(l)|²(π/ϖ)^{2l−4}·405·3^{1/4}/√2`
+  is rational for `l ≡ 3 (mod 4)` up to 47. Here `ϖ = Γ(¼)²/(2√(2π))` is the lemniscate period of
+  `ℚ(i)`, and `√2·3^{−1/4}/405` is the constant `κ/π` of §3. Each `Q(l)` is `5 · 2^a 3^b · A(l)²`:
+
+  | `l` | 7 | 11 | 15 | 19 | 23 | 27 | 31 | 35 | 39 | 43 | 47 |
+  |---|---|---|---|---|---|---|---|---|---|---|---|
+  | `A(l)` | 1 | 1 | 1 | 7 | 11·17 | 11 | 39937 | 7·23·1597 | 191·433 | 7·19·67·179·653 | 7·11·23·93539221 |
+
+  `39937` is the large prime already seen in `N_χ(31)` (§3).
+- **Classical link.** These are Bertolini–Darmon–Prasanna's toric periods, which Waldspurger's
+  formula expresses as Shimura's nearly holomorphic CM values. The integer sequence `A(l)` is the
+  Rankin–Selberg analogue of Rodriguez-Villegas–Zagier's square roots for `ℚ(√−7)`.
+- **What is new here.** The match of `|S(l)|` with the `χ`-branch values `N_χ(l)` of `T_λ`, and the
+  integer sequence `A(l)` over `ℚ(ζ₁₂)`.
+- **Next (the rationals side).** Make `S(l)` exact. By Shimura, `(δ^j f₂)(τ)/Ω^{l−2}` at these CM
+  points lies in an abelian extension, and it can be computed from `E₂*, E₄, E₆` and `η` at `6i`
+  and its translates (Chowla–Selberg; Ramanujan's derivative system). That turns `A(l)` into a
+  recursion over `ℚ`, as in Rodriguez-Villegas–Zagier, and makes it a Lean target.
+- **The frame count beside it.** The trivial-character analogue at the maximal order `ℤ[i]` is the
+  hyperbolic lattice count of `SL₂(ℤ)` around `i`. Its spectral expansion has weights `|u_j(i)|²`,
+  which Waldspurger also reads as toric periods. Its arithmetic side is the square-frame count, now
+  in Lean (`TauTrack/Hub/FrameCount.lean`, `card_framesSL`): `16·(1⋆χ₋₄)(n)·(1⋆χ₋₄)(n+4)` matrices
+  for even `n`. See STRUCTURES 1.17.
+
 ## 9. Facts for a note to Do (the owner writes any message)
 - Prop. 6.6.6 assumes that `ξ₁` satisfies Lemma 6.6.2 (i)–(iv). Theorems 6.5.1, 6.7.1 and 6.8.1 use
   Prop. 6.6.6 in their proofs (6.8.1 via "the proof of Theorem 6.7.1"), but do not list these
