@@ -78,7 +78,7 @@ of `Pic(ℤ[6i])` and the form `η(2z)³η(6z)³` in place of the level-one form
 
 ## 6. Open
 - (Closed 2 Dec 2026.) Liouville's formula for `x² + y² + 3z² + 3w²` is in Lean (§8.5), by lattice
-  classes and the 2-neighbour isometry; (IIa) and (IIb) were not needed.
+  classes and the norm-doubling similitude `(u, v) ↦ (u + v, u − v)`; (IIa) and (IIb) were not needed.
 - The constants `2^{2k−2}π^{k+1}/(k − 1)!` (at `i`) and `2^{2k+1}π^{k+1}y₀^k/(3^{5/2}(k − 1)!)` (at `ρ`) as
   theorems (Rankin–Selberg unfolding against `θ_k`); a uniform formula in the discriminant is not yet
   guessed from two points.
@@ -168,7 +168,7 @@ Proved:
     `#T(n) = F₀₀ + 3s₁ + 3s₂ + 9t` (`card_Tf`).
   - `ℤ[√−3]²` is the classes in `𝔽₂²`: `#Q(n) = F₀₀ + s₁ + s₂ + t` (`card_even`, `ncard_Q`).
   - The isotropic line `z₁ ≡ z₂ (mod 2)` has `F₀₀ + 3t` elements (`card_diag`). It is the image of `T(n/2)`
-    under the **2-neighbour isometry** `(u, v) ↦ (u + v, u − v)`, which doubles the norm
+    under the **norm-doubling similitude** `(u, v) ↦ (u + v, u − v)`
     (`Nm_add_Nm_sub`, `card_diag_two_mul`); for odd `n` it is empty apart from `F₀₀ = 0`
     (`card_diag_odd`).
   - `F₀₀ = #T(n/4)` (both coordinates in `2ℤ[ρ]`, `F_zero_four_mul`).
@@ -180,9 +180,10 @@ Proved:
   further symmetry of `𝔽₄²` that preserves `N(z₁) + N(z₂)` up to the factor 2: the matrix
   `[[1, 1], [1, −1]]`, i.e. `(1 + i)` acting on `ℤ[ρ] ⊗ ℤ[i]`. It is the genus-2 Cayley picture in the
   smallest case: a `2 × 2` matrix over `ℤ[i]` with `HH* = 2I`, acting on the `ℤ[ρ]`-lattice `A₂ ⊕ A₂`.
-- **Classical links.** Liouville (1860s) found the formula; Alaca–Alaca–Williams gave modern proofs by
-  theta functions and by Ramanujan's level-12 identities. The 2-neighbour step is Kneser's neighbour
-  method in its simplest form (`A₂ ⊕ A₂` against its 2-neighbour). Our route reaches Liouville's formula
+- **Classical links.** The formula is Liouville's (19th century; modern proofs by theta functions are
+  in the work of Alaca, Alaca and Williams — from memory, exact reference to check). The similitude
+  step is the classical relation between `ℤ[ρ]²` and its sublattice `{z₁ ≡ z₂ mod 2}`, the same device
+  as `r₄(n) − r₄(n/2)` arguments for four squares. Our route reaches Liouville's formula
   through S56's cubic identity `a² = 1 + 12S − 36S(x³)` (itself proved from the Borweins' `a³ = b³ + c³`
   in our own way) and the class count; the Borwein identities (IIa), (IIb) are bypassed.
 

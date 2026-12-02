@@ -340,7 +340,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Status.**
   - Lean: `Hub/HexCayley.lean`, `Hub/HexFrameCount.lean`, `Hub/HexSublattice.lean`.
   - Lean (later, 99e9010): the whole of Liouville's formula, `Hub/LiouvilleTwelve.lean`
-    (`three_mul_ncard_Q`: classes in `𝔽₄²` plus the 2-neighbour isometry `(u, v) ↦ (u + v, u − v)`) and
+    (`three_mul_ncard_Q`: classes in `𝔽₄²` plus the norm-doubling similitude `(u, v) ↦ (u + v, u − v)`) and
     `Hub/LiouvilleSigma.lean` (`liouville_twelve`, via S56 `thetaHex_sq`). (IIa), (IIb) were bypassed.
   - Asserted: the spectral side (`scripts/numerics/frame_bergman_at_rho.py`).
   - Write-up: `CS-FRAMES.md` §8–§10.

@@ -11,8 +11,8 @@ Write `z = x + yρ ∈ ℤ[ρ]` with norm `Nm(x, y) = x² − xy + y²`, and let
   non-zero classes of that component. So the nine classes with both components non-zero have one size
   `t`, the three with `z₂ ≡ 0` one size `s₁`, and the three with `z₁ ≡ 0` one size `s₂`.
 * The isotropic line `z₁ ≡ z₂` is the image of `T(n/2)` under `(u, v) ↦ (u + v, u − v)` (the matrix
-  `[[1, 1], [1, −1]]`, with `N(u + v) + N(u − v) = 2(N u + N v)`): the 2-neighbour of `A₂ ⊕ A₂` is
-  `A₂ ⊕ A₂` scaled by `2`. Hence `#T(n/2) = F₀ + 3t`.
+  `[[1, 1], [1, −1]]`, with `N(u + v) + N(u − v) = 2(N u + N v)`): a similitude of norm `2` of
+  `A₂ ⊕ A₂` onto its sublattice `{z₁ ≡ z₂ mod 2}`. Hence `#T(n/2) = F₀ + 3t`.
 * The class `0` is `2·T(n/4)`, of size `F₀`.
 * `ℤ[√−3]² ⊂ ℤ[ρ]²` is `y₁, y₂` even, i.e. the classes in `𝔽₂²`, of size `F₀ + s₁ + s₂ + t`; and
   `x + 2kρ = (x − k) + k√−3` has norm `(x − k)² + 3k²`.
@@ -213,7 +213,7 @@ theorem Nm_add_Nm_sub (u v : ℤ × ℤ) :
     Nm (u.1 + v.1, u.2 + v.2) + Nm (u.1 - v.1, u.2 - v.2) = 2 * (Nm u + Nm v) := by
   simp only [Nm]; ring
 
-/-- **The 2-neighbour of `A₂ ⊕ A₂` is `A₂ ⊕ A₂` scaled by `2`.** `(u, v) ↦ (u + v, u − v)` is a
+/-- **A norm-doubling similitude onto the isotropic line.** `(u, v) ↦ (u + v, u − v)` is a
 bijection from `T(m)` onto the isotropic line `{cl z₁ = cl z₂}` of `T(2m)`. -/
 theorem card_diag_two_mul (m : ℤ) :
     ((Tf (2 * m)).filter fun p => cl p.1 = cl p.2).card = (Tf m).card := by
@@ -297,7 +297,7 @@ theorem F_zero_four_mul (m : ℤ) : F (4 * m) (0, 0) (0, 0) = (Tf m).card := by
     simp only [Prod.mk.injEq]
     omega
   · rintro ⟨⟨a, b⟩, ⟨c, d⟩⟩ hp
-    simp only [Finset.mem_coe, Finset.coe_filter, Set.mem_ofPred_eq, cl, Prod.mk.injEq] at hp
+    simp only [Finset.coe_filter, Set.mem_ofPred_eq, cl, Prod.mk.injEq] at hp
     simp only [Prod.mk.injEq]
     omega
 
