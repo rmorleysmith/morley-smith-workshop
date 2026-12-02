@@ -456,7 +456,26 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
            (`f2C_sigma`, `qEta_sigma`), so `A₁f₂(σu) = 2(36u + 1)³(f₂(u) + 8i f₂(4u))`
            (`shiftAvg_three_four_sigma`), and **`g(σu) = −i(36u + 1)²g(u)`** (`f1G_sigma`, from
            `(g + h)(z + 1/4) = i(g + h)(z)`). The Atkin–Lehner signs were not needed.
-       - (e) the primitive unfolding with the supports;
+       - (e) **done 2 Dec 2026** (`S69/DualUnfold`, e88999d … 923f6fa): the primitive unfolding with
+         the supports, for both orbits, by a 3-adic recursion instead of the gcd decomposition (no
+         division by `L`-values). Write `x = 3^{1−2s}` and `T_p = P(p)Q(p)^{−s}`.
+         - Orbit of `0`: `z = W₁₄₄u` turns `E_{φ₀}(144z)` into `\bar u^{−1}E_{ψ₀}(u)` with
+           `ψ₀(c, d) = φ₀(−d, c)` (closed form `psi0'_eq`); the weight obeys
+           `ψ(3c, 3d) = −ψ(c, d) + κ[3 ∤ d]ψ(c, d)` (`tsum_recursion_three`), so
+           `(1 + x)E_{ψ₀} = 12^{1−2s}(1 + 3x)(−3456i)` times the level-144 Shimura series with
+           `η = χ₋₄[3 ∤ d]` (`wSeries_psi0_eq`). Supports by phases: `f₂(12u)`, `f₂(4u)`,
+           `f₂(3u + 1/4)` give zero under `u ↦ u + k/12` (`integral_f2s_eq_zero`, with `V_d` from
+           TauCeti's `CuspForm.levelRaise` for integrability), and `Q(u) = −if₂(u + 1/4)` moves
+           back with `(g + h)(u + 1/4) = i(g + h)(u)` (`rShift_integral`). Result
+           (`integral_orbit0`): `(1 + x)J₀ = −82944·12^{1−2s}(1 + 3x)·2L(2s − 1, η)Σ cₙ(g + h)b̄ₙ(4πn)^{−s−1}Γ(s + 1)`.
+         - Orbit of `1/36`: `z = σu` turns `E_{φ₁}(144z)` into `\overline{(36u + 1)}^{−1}144^s`
+           times a series with weight `Ψ₁ = ψ₁(144·)`, `ψ₁(c, d) = φ₁(c − 36d, 144d)`
+           (`wSeries_phi1_sigma`, `psi1_eq`); the same recursion with `κ = 0` (`tsum_Psi1_eq`);
+           the powers of `36u + 1` cancel (`dualIntegrand_orbit1_sigma`); `8if₂(4u)` drops by the
+           phase `i` under `u ↦ u + 1/4`. Result (`integral_orbit1`):
+           `(1 + x)J₁ = −13824·144^s·144^{1−2s}·2L(2s − 1, η)Σ aₙ(g)b̄ₙ(4πn)^{−s−1}Γ(s + 1)`.
+         - Together (`integral_dual_unfolded`, `Re s > 5/2`, axioms `propext`, `Classical.choice`,
+           `Quot.sound`): `(1 + x)∫_{D₁₄₄} f₁f̄₂y²E'(144z, s)` is the sum of the two.
        - (f) the constants, giving `W = −1`.
    - **5(d) Assembly.** The dual Dirichlet series should come out as `W`, times Euler factors at 2
      and 3, times `D̄`. With the stage-0 identity `L(ψ, s) = (1 + 27·9^{−s}) L(2s − 3, χ₋₄) D(s)`
