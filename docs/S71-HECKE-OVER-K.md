@@ -69,29 +69,81 @@ functional equation from upstream when it lands. Our own route remains as the ch
   series. What we are looking for is how far "every Hecke character of a biquadratic CM field
   is a Rankin–Selberg product" holds, and what measures the failure.
 
-**S71.3, refined (2 Dec 2026, worked by hand; elementary, to be checked against the literature).**
+**S71.3, worked out (2 Dec 2026).** Lean parts are in `TauTrack/S71/SquareSplit.lean` (688f9ea).
+The idelic parts are elementary arguments done by hand, still to be checked against the
+literature.
 
-*Notation.* `K = ℚ(ζ₁₂)`, `σ₁ = gal5` fixes `K₁ = ℚ(i)`, `σ₂ = gal7` fixes `K₂ = ℚ(ω)`, and
-`σ₁σ₂ = gal11 = c` is complex conjugation. For an ideal function `χ` of `K`, write
-`χ|_{Kⱼ}(𝔟) := χ(𝔟𝓞_K)`. Then `χ(𝔞)χ(σⱼ𝔞) = χ|_{Kⱼ}(N_{K/Kⱼ}𝔞)`, because
-`𝔞·σⱼ𝔞 = (N_{K/Kⱼ}𝔞)𝓞_K`.
+*Notation.* `K = ℚ(ζ₁₂)`, `G = Gal(K/ℚ) = {1, σ₅, σ₇, σ₁₁}`, the Klein four-group. Its three
+quadratic subfields are `K₁ = ℚ(i)` (fixed by `σ₅`), `K₂ = ℚ(ω)` (fixed by `σ₇`) and
+`K₃ = ℚ(√3)` (fixed by `σ₁₁ = c`, complex conjugation), with `√3 = 2ζ − ζ³`. For a Hecke
+character `χ` of `K` write `χ|_{Kⱼ} = χ∘ι` for its restriction to the ideles (or ideals) of `Kⱼ`.
+Then `χ · χ^{σⱼ} = χ|_{Kⱼ} ∘ N_{K/Kⱼ}`, because `x · σⱼx = N_{K/Kⱼ}x`.
 
-- **The square always splits.** Suppose `χχ^c = N^w`, i.e. `χ(c𝔞) = \overline{χ(𝔞)}` and
-  `|χ(𝔞)|² = N𝔞^w`. This holds for Jacobi-sum characters and for our `ψ`. Then `σ₂ = σ₁c` gives
-  `χ(σ₁𝔞)χ(σ₂𝔞) = N𝔞^w`, and so
-  **`χ(𝔞)² = χ|_{K₁}(N₁𝔞) · χ|_{K₂}(N₂𝔞) · N𝔞^{−w}`**.
-  - `χ²` is a product of pullbacks from `ℚ(i)` and `ℚ(ω)`, with explicit factors: the
-    restrictions of `χ` to the two subfields.
-  - So `L(χ², s)` is a Rankin–Selberg product for every such `χ`.
-- **The obstruction for `χ` itself is 2-torsion.** It is the class of `χ` in
-  `A / (A^{σ₁} · A^{σ₂})`, where `A` is the group of such characters, and the identity above shows
-  it is killed by 2.
-  - `σ`-invariant characters are norm pullbacks. For a cyclic `Gal(K/Kⱼ)` this uses
-    `Ĥ⁻¹(G, C_K) = 0` from class field theory.
-  - The condition `(1 − σ₁)(1 − σ₂)χ = 1` that one might expect as a test is just purity, so it is
-    automatic.
-- **What this changes.** The S69 route (Rankin–Selberg, finite unit groups only) reaches every
-  `χ²` and every factoring `χ`. Hecke over `K` is needed only for the 2-torsion residue.
+- **1. The square of every `χ` splits (`sq_mul_restrQ_eq`, in Lean, no hypothesis).**
+  - `χ² · (χ|_ℚ ∘ N_{K/ℚ}) = (χ|_{K₁} ∘ N₁) · (χ|_{K₂} ∘ N₂) · (χ|_{K₃} ∘ N₃)`.
+  - Proof: in the group ring `ℤ[G]`, `2 + Σ_g g = (1 + σ₅) + (1 + σ₇) + (1 + σ₁₁)`.
+  - **Classical link.** This is the relation in `ℤ[V₄]` behind Kuroda's
+    `ζ_K ζ_ℚ² = ζ_{K₁} ζ_{K₂} ζ_{K₃}` for biquadratic fields (and Brauer's relations). Here it is
+    read on characters, not on permutation representations.
+- **2. When `χ` itself is a product of pullbacks from all three subfields.**
+  - The kernel of `C_K → C_{K₁} × C_{K₂} × C_{K₃}`, `x ↦ (Nⱼx)`, is `C_ℚ[2]`. Indeed
+    `x σⱼx = 1` for all `j` gives `x² · N_{K/ℚ}x = 1` and `N_{K/ℚ}x = 1`, so `x² = 1` and `x` is
+    `G`-fixed, so `x ∈ C_K^G = C_ℚ`.
+  - `C_ℚ[2]` is the group of sign vectors `(±1)_v`, over all places of `ℚ`, modulo the diagonal.
+  - So **`χ = ∏ χⱼ ∘ Nⱼ` if and only if every local component of `χ|_ℚ` is even**,
+    i.e. `(χ|_ℚ)_v(−1) = 1` at every place `v`.
+  - The obstruction is a vector of signs with product `1`. At places unramified in `χ` it is
+    trivial. At `∞` it is `(−1)^{Σ n_τ} = (−1)^{2w} = 1` for an algebraic `χ`.
+  - Example: a `χ` with `χ|_ℚ = χ₁₂` (one exists, since restriction `Ĉ_K → Ĉ_ℚ` is onto) has
+    odd components at `2` and `3`, so it is not a product of pullbacks. Its square is.
+- **3. When `χ` is a product of pullbacks from `K₁` and `K₂` alone** (the Rankin–Selberg case
+  of S69).
+  - The kernel of `x ↦ (N₁x, N₂x)` is `ker(N_{K₃/ℚ} : C_{K₃} → C_ℚ)`. For such `x`,
+    `σ₅x = σ₇x = x⁻¹`, so `σ₁₁x = x`.
+  - So **`χ = χ₁∘N₁ · χ₂∘N₂` (up to a power of the norm) if and only if `χ|_{K₃}` is invariant
+    under `Gal(K₃/ℚ)`**. Equivalently, **`χ · χ^c = θ ∘ N_{K/ℚ}` for a Hecke character `θ` of
+    `ℚ`**. The two conditions differ by a power of `χ_{K/K₃} = χ₋₄ ∘ N_{K₃/ℚ}`, which is itself a
+    pullback.
+  - **Correction to the first draft.** The first draft assumed `χ∘c = χ̄`. That fails for `ψ`,
+    because `f₁` has coefficients in `ℚ(√−2)`. The right condition is `χ · (χ∘c) = θ∘N`, and
+    under it there is no 2-torsion residue: `χ` factors outright.
+  - **For `ψ`, `θ = N³`** (`psiHom_mul_gal11`, in Lean). It reduces to two facts about the finite
+    characters:
+    - in `𝔽₉ˣ`, `log₉ x̄ = 3 log₉ x`, and norms from `K` are `≡ 1 (mod 3)`;
+    - in `𝔽₄ˣ`, `log₄ x̄ = 2 log₄ x`.
+  - With such a `θ` the square identity takes the two-factor form
+    `χ² · N^w = χ|_{K₁}∘N₁ · χ|_{K₂}∘N₂` (`sq_mul_pow_eq`, in Lean).
+- **4. `L`-functions.**
+  - Case 3: `L(χ, s) = L(f_{χ₁} ⊗ f_{χ₂}, s)`. This is Mackey's formula, and S69 is the case
+    `χ = ψ`.
+  - Case 2: Mackey twice gives
+    `Ind χ₁ ⊗ Ind χ₂ ⊗ Ind χ₃ = Ind_K^ℚ(χ₁χ₂χ₃) ⊕ Ind_K^ℚ(χ₁χ₂χ₃^τ)`, so
+    **`L(f_{χ₁} ⊗ f_{χ₂} ⊗ f_{χ₃}, s) = L(χ, s) · L(χ^♯, s)`**, a Garrett triple product. Here
+    `χ^♯ = χ₁∘N₁ · χ₂∘N₂ · χ₃^τ∘N₃`.
+    - `f_{χ₃}` comes from a Hecke character of the real quadratic field `ℚ(√3)`. It is a
+      weight-one form or a Maass form (Hecke, Maass 1949), according to the signs of `χ₃` at the
+      two real places.
+    - This links S71 to S62's Garrett pullback.
+  - Every `χ` (fact 1): `χ² · (χ|_ℚ∘N)` is always in case 2, so its `L`-function always sits
+    inside a triple product.
+- **5. The generalisation (elementary; to be checked against the literature).**
+  - Fact 1 is an identity in `ℤ[G]`, so it extends to any Galois `K/F`. Some power `χ^m` is a
+    product of (conjugated) norm pullbacks from proper subfields `K^H`, `H ≠ 1`, whenever
+    `m · 1` lies in the left ideal of `ℤ[G]` generated by the `N_H`, `H ≠ 1`.
+  - Over `ℚ` that happens exactly when no irreducible representation of `G` is fixed-point-free,
+    i.e. has `ρ^H = 0` for every `H ≠ 1`.
+  - **Abelian `G`: exactly when `G` is not cyclic.** A cyclic group has a faithful character,
+    and that character kills every `N_H` with `H ≠ 1`.
+  - **Elementary abelian `G = (ℤ/2)^r`, by counting hyperplanes:**
+    `Σ_{[G:H] = 2} N_H = 2^{r−1} + (2^{r−1} − 1) N_G`. Hence
+    `χ^{2^{r−1}} · (χ|_ℚ∘N)^{2^{r−1}−1} = ∏ χ|_{Kⱼ}∘N_{K/Kⱼ}` over the `2^r − 1` quadratic
+    subfields. For `ℚ(ζ₂₄)`, `r = 3`, this gives `χ⁴`. That answers question (e)(ii) of the first
+    draft.
+  - Non-abelian groups with fixed-point-free representations (all Sylow subgroups cyclic or
+    generalised quaternion: Burnside, Zassenhaus, Wolf) are the exceptions. `Q₈` is one.
+  - **Classical links:** Artin's induction theorem and Brauer relations, read dually on
+    characters. Which groups have fixed-point-free representations is Wolf's classification
+    (*Spaces of constant curvature*).
 
 *Lean steps, on our own objects (no upstream functional equation needed):*
 - (a) **Generic local Mackey identity.** For multiplicative `a` on the ideals of `ℤ[i]` and `b` on
@@ -100,14 +152,12 @@ functional equation from upstream when it lands. Our own route remains as the ch
   at `p`. This generalises `PsiPrimes.localIdentity` from `(Φ₁, Φ₂)` to every pair.
 - (b) `normCoeff(a∘N₁ · b∘N₂) = ` the Rankin–Selberg convolution of the coefficients, at every
   `n` coprime to 6 (and at 2, 3 by the conductor). This generalises `normCoeff_psi_eq`.
-- (c) The square identity on the ideals of `ℤ[ζ₁₂]`, and `L(χ²)` as a Rankin–Selberg product for
-  every self-dual `χ`.
-- (d) Test cases: the Jacobi-sum characters `J(a, b)` of `F₁₂`. Decide which `J` factor
-  themselves, which is the 2-torsion class, by exact arithmetic.
-- (e) Further generalisations, as questions for now:
-  - `ℚ(ζ₈) = ℚ(i)ℚ(√−2)`, the other cyclotomic biquadratic CM field;
-  - multiquadratic CM fields, e.g. `ℚ(ζ₂₄)` with group `(ℤ/2)³`: is `χ^{2^{r−1}}` always a
-    product of pullbacks?
+- (c) **Done** (688f9ea): fact 1 for every `χ`; the two-factor form under `χ·χ^c = N^w`; and `ψ`
+  satisfies it with `w = 3`.
+- (d) Fact 1 for any Galois `K/F` on ideals, `∏_{g ∈ H} g𝔞 = (N_{K/K^H}𝔞) 𝓞_K`, on Mathlib's
+  `Ideal.relNorm` / `spanNorm`. Then the group-ring identities of item 5 for `(ℤ/2)^r`.
+- (e) Test cases: a `χ` of `ℚ(ζ₁₂)` with odd local signs (case 2 fails), and the Jacobi-sum
+  characters of `F₁₂`: decide which satisfy the condition of case 3.
 
 **S71.4. Hecke's twisted theta inversion for imaginary quadratic and biquadratic `K`.**
 - Our `TwistTheta` (S69 stage 2) is the rank-2 lattice case with the linear harmonic factor
