@@ -124,7 +124,73 @@ Notes on the table:
   Lean has `L(ψ) = L_RS`. The PARI identification checks `ψ` against PARI's character at 78 further
   prime ideals, numerically.
 
-## 4. To check in the PDF (Do, arXiv:2610.28196)
+## 4. Against Do's Theorem 6.8.1 (PDF §§6.5–6.8 read, 2 Dec 2026)
+
+**What the theorem says.**
+- Theorem 6.8.1: take `χ` as in Assumption 6.2, with:
+  - (1) `∏_{p | N} ε_p = 1`;
+  - (2) `p > k₁′`;
+  - (3) `p ∤ 6h_{K₀}`;
+  - (4) "the sign of the functional equation of `χ` is `+1`".
+- If `(k₁′, k₁, k₂)` are the sides of a triangle, then `dim Sel_BK(K₀, V_χ) ≥ 1`.
+- **This is a lower bound.**
+- Remark 6.8.2: if the *bottom* class `ᶜz_χ ∈ Sel_BK(K₀, V_χ)` is non-torsion, the dimension is
+  exactly 1.
+
+**How the proof gets non-torsion.**
+- It uses the reciprocity law of Thm 6.1.1, after Bertolini–Seveso–Venerucci 2022.
+- It uses the factorisation of Prop. 6.6.6:
+  `(𝓛_p^g(f, g, h))² = w · 𝓛^{K₀}_{Katz}(ψ-branch) · 𝓛^{K₀}_{Katz}(χ-branch)`.
+- **The ψ-branch is made a unit** by the twist `(ψ₁, ψ₁′) ↦ (ψ₁φ, ψ₁′φ)` with `φ` a ring class
+  character, via Burungale–He–Tian–Ye (Thm 1.4). This is the same move as our `λ` (§3).
+- **The χ-branch must be non-zero in the Iwasawa algebra.** For that, the χ-family needs sign `+1`
+  at its classical points in the g-unbalanced range `k₁ ≥ k₁′ + k₂`. That is the content of
+  condition (4) as the proof uses it.
+
+**Our `T_λ` against the hypotheses.**
+
+| Hypothesis | `T_λ`, weights `(k₁′, k₁, k₂) = (2, 3, 3)`, `p ≡ 1 (12)`, `p ≥ 13` | Status |
+|---|---|---|
+| 6.2(1)–(3): shapes and types | `ψ₁′ = ψ̄_Eλ`, `ψ₁ = νψ̄_E²λ` on `ℚ(i)`; `ψ₂ = Φ₂` on `ℚ(ω)` | exact |
+| 6.2(4): self-duality | both nebentypus conditions | by hand (§3.1) |
+| 6.2(5): `ψ₁(𝔭₁) ≢ ψ₁(𝔭̄₁) mod 𝔓` | `ψ₁(𝔭̄₁) ≡ 0` and `ψ₁(𝔭₁) ≢ 0 mod 𝔭₁`, since the weight is `≥ 2` (ordinary CM) | by hand |
+| Triangle | `3 < 2 + 3` | exact |
+| (1) `∏ε_p = 1` | `+1`, with `ε₃ = +1` (Prasad) and `ε₂ = +1` | PARI + Prasad |
+| (2), (3) | `p > 2`; `h_{K₀} = 1`, `p ≥ 13` | exact |
+| (4) χ-branch sign | the χ-member at `k₁` is `(νψ̄_E^{k₁−2})~Φ̃₂` (`λ` cancels). Its sign is `+1` with `L ≠ 0` for `k₁ ≡ 3 (4)`, `k₁ ≥ 7` (checked at 7, 11, 15), and `−1` for `k₁ ≡ 1 (4)`. The family's classical points have `k₁ ≡ 3 (mod p − 1)` and `4 | p − 1`, so they all lie on the `+1` side | PARI (script, last section) |
+| Lemma 6.6.2 (congruence ideal of `θ_{ξ₁}(S₁)`) | (i) `ξ̄₁⁻` conductor at split primes only: the conductor of `ψ₁` is `(1+i)¹²·3`, with 2 ramified and 3 inert in `ℚ(i)`. Do's own example 6.5.1(2) has the same feature at a ramified prime | **open** |
+| Intro: `p ∤ N(𝔣₁′𝔣₁)·disc·N(𝔣₂)·disc` | conductors are supported at 2 and 3 | exact |
+
+Here `g₃ = θ_{νψ̄_E²λ}` has level `2304 = 2⁸3²` and nebentypus `χ₋₃`, and `E₂₅₆` has level 256
+(PARI, from the gchar conductors; `θ_{Φ₁}` comes out at level 144 as a check).
+
+**Conclusion.**
+- If the Lemma 6.6.2 condition holds or is not needed, Do's Theorem 6.8.1 gives
+  **`dim Sel_BK(K₀, V_P) ≥ 1`**. By Shapiro, this is the Bloch–Kato Selmer group of `P` over `ℚ`.
+- That is the Selmer-group form of the lower bound we have so far only on the cycle side (`C₁₂`'s
+  Gross–Kudla–Schoen point, certified to order 1000).
+
+**The non-torsion class that is still needed (the upper bound).**
+- `dim Sel_BK = 1` needs the bottom class `ᶜz_χ`, the class of the generalized Gross–Kudla–Schoen
+  cycle of `T_λ`, to be non-torsion.
+- By the balanced reciprocity law, `log_BK res_{𝒫₃}(ᶜz_χ)` equals the value of the g-unbalanced
+  Garrett–Rankin `p`-adic `L`-function at the balanced point:
+  `𝓛_p^g(E₂₅₆, g₃, f₂)(2, 3, 3) ≠ 0 ⟹ ᶜz_χ` non-torsion.
+- That value is a `p`-adic iterated integral (Darmon–Rotger):
+  `⟨η_{g₃}, e_ord(d⁻¹ E₂₅₆^{[p]} × f₂)⟩` at `t = 0`.
+  - It can be computed with Lauder's overconvergent algorithm, at level 2304 and weight 3
+    (`dim S₃(2304, χ₋₃)` is several hundred), for one `p ≡ 1 (12)`, say `p = 13`.
+  - This is a substantial but finite computation. It is the next stage, not done here.
+- **A cheaper route through CM.** Prop. 6.6.6 writes the same value as a product of two Katz
+  `p`-adic `L`-values of `K₀` (of `ψ`- and `χ`-type). The `χ` value sits at `P`'s own point, outside
+  the interpolation range. It is a `p`-adic analogue of `L′(P, 2)`, and `P` is a Jacobi-sum
+  character of `ℚ(ζ₁₂)`. Gross–Koblitz and Coleman's work on Fermat curves give `p`-adic periods
+  there.
+  - Whether a closed form exists is a question for the next stage. It is the `p`-adic twin of our
+    `₃F₂(1)` harmonic-volume formula, and the natural tool is Asakura's `p`-adic hypergeometric
+    functions.
+
+## 5. To check in the PDF (Do, arXiv:2610.28196) — items 2–3 now answered in §4
 1. The labelling `(ψ₁′, ψ₁, ψ₂)` and which side is `χ`, including the `N^t` shift for `(2,3,3)`.
 2. The exact sign/conductor hypothesis of §6.2: is "finite local signs `+1`" enough when all three
    levels are even (`256`, level of `g₃`, `12`)?

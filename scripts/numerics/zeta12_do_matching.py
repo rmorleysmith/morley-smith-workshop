@@ -295,4 +295,16 @@ rows = [("(32a2, theta_nu, f2)            (2,1,3)", results["P"][1] * results["Q
 for nm, eps, einf in rows:
     print(f"triple {nm}: eps = {eps:+d}, eps_inf = {einf:+d}, finite-place product {eps * einf:+d}")
 assert [eps * einf for _, eps, einf in rows] == [-1, 1, -1, 1, 1]
+
+# ---- Do, Thm 6.8.1 (4): the chi-branch along the g-family of T_lambda --------------------------------
+# With (k1', k2) = (2, 3) fixed, the chi-side at weight k1 is (nu psiE-bar^{k1-2}) o N_1 * Phi2 o N_2
+# (lambda cancels: lambda lambda^c = 1). k1 = 3 is P; k1 >= 5 is the g-unbalanced interpolation range.
+# Sign -1 at k1 = 3 and at k1 = 1 (4); +1 with L != 0 at k1 = 3 (4), k1 >= 7. For p = 1 (12) the classical
+# points of the family through k1 = 3 have k1 = 3 (mod p - 1), so the chi-branch is non-zero there.
+for m in (3, 5, 7, 9, 13):
+    def psi_m(c, m=m):
+        a, b = normI(c)
+        return nu(a, b) * psiE(a, b).conjugate() ** m * Phi2(*normRho(c))
+    N_, eps_, ord_ = identify(f"chi_(k1={m + 2})", psi_m, m + 2, (abs(2 - m), m + 2))
+    assert (eps_, ord_) == ((1, 0) if (m + 2) % 4 == 3 else (-1, 1)), m
 print("done")
