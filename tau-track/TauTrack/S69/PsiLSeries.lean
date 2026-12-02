@@ -406,4 +406,17 @@ theorem functional_equation_psi (t : ℂ) :
         (Zeta12.TateGlobal.gaussGlobal Zeta12.TateGlobal.w24) * RankinTate.completedRSbar t :=
   RankinTate.completedRS_four_sub_tateW t
 
+/-! ### The forced central zero -/
+
+/-- **`Λ(ψ, t)` is odd about the centre**: `Λ(ψ, 2 + u) = −Λ(ψ, 2 − u)`, from the sign `W = −1`. -/
+theorem completedRS_two_add (u : ℂ) : completedRS (2 + u) = -completedRS (2 - u) := by
+  rw [← completedRS_four_sub, show (4 : ℂ) - (2 - u) = 2 + u by ring]
+
+/-- **The forced central zero**: `Λ(ψ, 2) = 0`. The sign `−1` of the functional equation forces
+`L(P, s)` to vanish at the centre, which Beilinson–Bloch reads as a non-torsion cycle. -/
+theorem completedRS_two_eq_zero : completedRS 2 = 0 := by
+  have h := completedRS_two_add 0
+  rw [add_zero, sub_zero] at h
+  linear_combination h / 2
+
 end TauTrack.S69.PsiLSeries
