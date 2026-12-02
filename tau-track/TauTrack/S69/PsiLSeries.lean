@@ -413,10 +413,44 @@ theorem completedRS_two_add (u : ℂ) : completedRS (2 + u) = -completedRS (2 - 
   rw [← completedRS_four_sub, show (4 : ℂ) - (2 - u) = 2 + u by ring]
 
 /-- **The forced central zero**: `Λ(ψ, 2) = 0`. The sign `−1` of the functional equation forces
-`L(P, s)` to vanish at the centre, which Beilinson–Bloch reads as a non-torsion cycle. -/
+`Λ(ψ, t)` to vanish at the centre; `Λ` is not identically zero (`exists_completedRS_ne_zero`), so
+the sign is determined. -/
 theorem completedRS_two_eq_zero : completedRS 2 = 0 := by
   have h := completedRS_two_add 0
   rw [add_zero, sub_zero] at h
   linear_combination h / 2
+
+/-! ### `Λ(ψ, t)` is not identically zero
+
+Without this, `Λ ≡ 0` would satisfy every functional equation and the sign `W = −1` would say
+nothing. The first coefficient of `L_RS` is `1`, so `L_RS(x) → 1` along real `x → ∞`
+(Mathlib's `LSeries_eventually_eq_zero_iff'`), and the Gamma prefactor does not vanish. -/
+
+/-- The first Rankin–Selberg coefficient: `rsCoeff 1 = sqEta 1 · a₁ b̄₁ = 1`. -/
+theorem rsCoeff_one : rsCoeff 1 = 1 := by
+  have h1 : sqEta 1 = 1 := by simpa using sqEta_mul_self 1
+  simp [rsCoeff, LSeries.convolution, ArithmeticFunction.mul_apply]
+  simp [_root_.toArithmeticFunction, h1, abCoeff_one]
+
+/-- **`Λ(ψ, t)` is not identically zero**: some `t` has `Λ(ψ, t) ≠ 0`. -/
+theorem exists_completedRS_ne_zero : ∃ t : ℂ, completedRS t ≠ 0 := by
+  by_contra! h
+  have hL : (fun x : ℝ ↦ LSeries rsCoeff x) =ᶠ[Filter.atTop] 0 := by
+    filter_upwards [Filter.eventually_gt_atTop (7 / 2 : ℝ)] with x hx
+    have ht : (7 / 2 : ℝ) < (x : ℂ).re := by simpa using hx
+    have h0 := h x
+    rw [completedRS_eq ht] at h0
+    have hG1 : Complex.Gamma ((x : ℂ) - 1) ≠ 0 :=
+      Complex.Gamma_ne_zero_of_re_pos (by simp; linarith)
+    have hG : Complex.Gamma (x : ℂ) ≠ 0 := Complex.Gamma_ne_zero_of_re_pos (by simp; linarith)
+    have hpi : (Real.pi : ℂ) ≠ 0 := by exact_mod_cast Real.pi_ne_zero
+    have h4pi : ((4 * Real.pi : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (by positivity : (4 * Real.pi) ≠ 0)
+    simpa [hG1, hG, Complex.cpow_eq_zero_iff, hpi, h4pi] using h0
+  rcases LSeries_eventually_eq_zero_iff'.mp hL with h1 | htop
+  · exact one_ne_zero (rsCoeff_one.symm.trans (h1 1 one_ne_zero))
+  · have hs := LSeriesSummable_rsCoeff (s := (3 : ℂ)) (by norm_num)
+    have := hs.abscissaOfAbsConv_le
+    rw [htop] at this
+    exact absurd this (not_le.mpr (EReal.coe_lt_top _))
 
 end TauTrack.S69.PsiLSeries
