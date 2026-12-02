@@ -77,9 +77,11 @@ of `Pic(ℤ[6i])` and the form `η(2z)³η(6z)³` in place of the level-one form
 - Hyperbolic lattice-point counting (Selberg, Patterson).
 
 ## 6. Open
-- Liouville's formula for `x² + y² + 3z² + 3w²` in Lean, as the identity `D log t = −φ(−q²)²φ(−q⁶)²`
-  (§7). The σ side is already available from S51 (`logDeriv_eta_div_eta_mul`).
-- The constant `2^{2k−2}π^{k+1}/(k − 1)!` as a theorem (Rankin–Selberg unfolding against `θ_k`).
+- Liouville's formula for `x² + y² + 3z² + 3w²` in Lean. Half done: (I) is in Lean (§8.3). What is left
+  is (II), i.e. the two weight-one identities (IIa), (IIb) of §8.3.
+- The constants `2^{2k−2}π^{k+1}/(k − 1)!` (at `i`) and `2^{2k+1}π^{k+1}y₀^k/(3^{5/2}(k − 1)!)` (at `ρ`) as
+  theorems (Rankin–Selberg unfolding against `θ_k`); a uniform formula in the discriminant is not yet
+  guessed from two points.
 - The Maass-form version, with the trivial character and `|u_j(i)|²`. There the odd forms vanish at
   `i`, the third instance of the sign pattern.
 
@@ -104,4 +106,106 @@ of `Pic(ℤ[6i])` and the form `η(2z)³η(6z)³` in place of the level-one form
 - **Eta quotients at level 12.** `t`, `θ₁` and `f₂ = η(2z)³η(6z)³` are elements of the eta monoid (S69
   `EtaCharMul`, `Eta26Form`). `2c_n = Σ_{a²+3b²=n}(a² − 3b²)` (S69 `EtaLattice`) is the `ℤ[ρ]` lattice
   moment, the conductor-12 twin of `c_k`.
+
+## 8. The hexagonal frame at `ρ` (2 Dec 2026, later)
+
+### 8.1 Coordinates (Lean, `TauTrack/Hub/HexCayley.lean`)
+At a CM point `z₀` the Cayley coordinates times `z₀ − z̄₀` are integral. At `i` the factor is `2i`; at
+`ρ = (−1 + √−3)/2` it is `√−3`, the ramified prime of `ℤ[ρ]`:
+- `√−3·α = (c − b) + dρ − aρ̄`, `√−3·β = b + (a − d)ρ − cρ̄`, both in `ℤ[ρ]`.
+- Doubled into Mathlib's `ℤ[√−3]`: `Ã = (a − 2b + 2c − d) + (a + d)√−3`, `B̃ = (−a + 2b + c + d) + (a + c − d)√−3`.
+
+Proved:
+- `normH_A_sub_normH_B`: `N(Ã) − N(B̃) = 12`.
+- `Ah_mul`, `Bh_mul`: `2√−3·Ã(γδ) = ÃÃ′ − B̃B̃̄′` and `2√−3·B̃(γδ) = ÃB̃′ − B̃Ã̄′`.
+- `Ah_inv`, `Bh_inv`: `Ã(γ⁻¹) = −Ã̄` and `B̃(γ⁻¹) = −B̃`.
+- `Ah_add_Bh`: `Ã + B̃ = 3c + (2a + c)√−3`, so `Ã ≡ −B̃` modulo `√−3`.
+- `hex_injective`, `hex_surjective`: a bijection onto the pairs with `N(Ã) − N(B̃) = 12`, both in `2ℤ[ρ]`,
+  and `3 ∣ Re(Ã + B̃)`.
+- `Bh_eq_zero_iff`: the six matrices fixing `ρ`.
+- `cosh_dist_smul_self`, for every `z`: `cosh d(z, γz) = 1 + |cz² + (d − a)z − b|²/(2(Im z)²)`. This is
+  the systole formula of `morley-smith-formal`, now in tau-track.
+- `cosh_dist_rho_smul`: `cosh d(ρ, γρ) = 1 + N(B̃)/6`. So the hexagonal energy `n = N(B̃)/4` is
+  `3 sinh²(d/2)`; at `i` it was `4 sinh²(d/2)`.
+
+### 8.2 Counting (Lean, `TauTrack/Hub/HexFrameCount.lean`)
+- `card_hexFramesSL`: `#{γ : energy n}` is `36·(1⋆χ₋₃)(n)·(1⋆χ₋₃)(n + 3)` for `3 ∣ n`,
+  `18·(…)(…)` for `n ≡ 1 (3)`, and `0` for `n ≡ 2 (3)`. This is the pattern at `i` with
+  `(2, 4, χ₋₄)` replaced by `(√−3, 3, χ₋₃)`. Negating `X` exchanges matched and unmatched pairs.
+- `hexMoment_eq_zero_of_odd`, `hexMoment_eq_zero_of_not_three_dvd`: the moments
+  `Σ_{U²+3V²=4N}(U + V√−3)^k` vanish unless `6 ∣ k`, through `−1` and the rotation by `ρ`
+  (`rotRho_bijOn`). This is the lattice side of `f(ρ) = 0` for `6 ∤ k`.
+- `hexFrame_moment_three_dvd`, `hexFrame_moment_one_mod_three`: the energy shells of `Σ_γ Ã^k` are
+  `r(n)·c_k(n + 3)`, halved for `n ≡ 1 (3)`.
+
+### 8.3 Liouville, the weight-one half (Lean, `TauTrack/Hub/HexSublattice.lean`)
+- `three_mul_ncard_normThree`, `ncard_normThree_divisors`:
+  `3·#{x² + 3y² = N} = r(N) + 2r(N/4)`, i.e. `#{x² + 3y² = N} = 2(1⋆χ₋₃)(N) + 4(1⋆χ₋₃)(N/4)`.
+  - As theta series this is **(I)** `3φ(q)φ(q³) = a(q) + 2a(q⁴)`.
+  - Proof: `ℤ[√−3]` is the preimage of `𝔽₂ ⊂ 𝔽₄ = ℤ[ρ]/2`, and multiplication by `ρ` cycles the three
+    non-zero classes, so a third of the elements outside `2ℤ[ρ]` lie in `ℤ[√−3]`. It is the frame
+    argument once more, with classes modulo `2` in place of energy shells.
+- Liouville's formula is `3φ(q)²φ(q³)² = a(q)² − 2a(q²)² + 4a(q⁴)²`, because `a²` is a σ-series
+  (S56 `logDeriv_c_div_b`). Given (I), it is equivalent to
+  **(II)** `a(q)² − 2a(q)a(q⁴) − 3a(q²)² + 4a(q⁴)² = 0`.
+- With `a(q) − a(q⁴) = 6qψ(q²)ψ(q⁶)` (the odd part), (II) becomes `a(x)² − a(x²)² = 12xψ(x)²ψ(x³)²`.
+  That is the product of
+  - **(IIa)** `a(q) + a(q²) = 2ψ(q)³/ψ(q³)` and
+  - **(IIb)** `a(q) − a(q²) = 6qψ(q³)³/ψ(q)`.
+- All of these are asserted to `q⁴⁰⁰` in `scripts/numerics/hauptmodul12_sigma.py`. (IIa) and (IIb) are
+  cubic identities of the Borweins' kind (from memory; the exact source still to be checked). They are
+  not yet in Lean.
+
+### 8.4 Spectral side at `ρ` (asserted, `scripts/numerics/frame_bergman_at_rho.py`)
+- **Bergman kernel**: `conj(2√−3)^k Σ_n ε(n) r(n) c_k(n + 3)/(4(n + 3))^k = (8π/(k − 1)) y₀^k Σ_f |f(ρ)|²/⟨f, f⟩`.
+  Here `y₀ = √3/2`, and the identity is checked at `k = 12, 18, 24, 30`; the constant is the same as at `i`.
+- **Chowla–Selberg**: `Δ(ρ) = −27(Ω/2π)¹²` and `(ΔE₆)(ρ) = −5832(Ω/2π)¹⁸`, with `Ω = Γ(1/3)³/(2π)`.
+- **Central values over `ℚ(√−3)`**: `L(f × θ_k, k) = 2^{2k+1}π^{k+1}y₀^k|f(ρ)|²/(3^{5/2}(k − 1)!)`.
+  Here `θ_k = Σ_𝔞 x_𝔞^k q^{N𝔞}`, the Rankin–Selberg conductor is `9`, and the identity holds at
+  `k = 12, 18` and for both embeddings at `k = 24`.
+- **Corollary**: the ratio of the two weight-12 frame sums (at `i` and at `ρ`) is
+  `|Δ(i)|²/(y₀¹²|Δ(ρ)|²)`, a ratio of Chowla–Selberg periods with `⟨Δ, Δ⟩` cancelled.
+
+## 9. Twists and higher genus (owner's questions, 2 Dec 2026)
+- **Other imaginary quadratic fields.** The construction works at every CM point `z₀`:
+  `(z₀ − z̄₀)α, (z₀ − z̄₀)β ∈ O`, and `N(A) − N(B) = |D|`. For class number one (`D = −3, −4, −7, −8,
+  −11, −19, …`) the frame count is `r_K(n)·r_K(n + |D|)`, corrected on the classes modulo the
+  different. For class number above one, the CM points of a class group are summed, as in CS-PADIC §8
+  over `Pic(ℤ[6i])`.
+- **Which L-functions appear (terminology).**
+  - Holomorphic weight `k` gives Rankin–Selberg products `L(f × θ_{ψ^k})` with Hecke characters of
+    infinity type `k` (the BDP range): §3 at `i`, §8.4 at `ρ`.
+  - The quadratic twist `L(f ⊗ χ_D)` belongs to the *trivial* character. There
+    `L(f_K, s) = L(f, s)L(f ⊗ χ_D, s)`, and it is seen by the unweighted count (`k = 0`). That count is
+    the hyperbolic lattice-point count, whose spectral side runs over Maass forms with
+    `|u_j(z₀)|² ∝ L(u_j, ½)L(u_j ⊗ χ_D, ½)` (Waldspurger; Zhang for this form).
+  - So "twisting by ℚ(√−3)" means sitting at `ρ`. Holomorphic weights give Hecke-character twists;
+    weight zero gives the quadratic twist by `χ₋₃`.
+- **Higher genus.** The Cayley transform of `Sp(2g, ℝ)` sends `γ = (A B; C D)` to `[[P, Q], [Q̄, P̄]]`,
+  with `2P = (A + D) + i(B − C)` and `2Q = (A − D) − i(B + C)`. These are Gaussian-integer `g × g`
+  matrices satisfying `PP* − QQ* = 1` and `PQᵀ = QPᵀ`, and the frame energy becomes the Hermitian matrix
+  `4QQ*`.
+  - At `Z₀ = iI₂` (the point of `E_i × E_i`, S62) the count is graded by Hermitian `ℤ[i]`-matrices.
+    These are Fourier-coefficient territory: Hermitian and Siegel Eisenstein series, S65.
+  - The spectral side is `Σ_F |F(iI₂)|²/⟨F, F⟩`. Pulled back to `ℍ × ℍ` (Garrett, S62), `F(i, i)`
+    involves the genus-one values `g(i)`, and Ichino's pullback formula puts `L(½, Sym²g × F)` there
+    (for Saito–Kurokawa lifts).
+  - Proposed as a next stage; not started.
+
+## 10. The June fugue (search of 2 Dec 2026; facts only)
+What the June material has, from `hsln-archive` and `fugue-exploration`:
+- the disc picture of `E₄ = Θ_{E₈}` under `τ ↦ (τ − i)/(τ + i)`, with `ρ` at Cayley radius `2 − √3`
+  (`fugue-exploration/scripts/render.py`, `geom.py`);
+- `r₂ = 4(1⋆χ₋₄)` and the hexagonal `6(1⋆χ₋₃)`;
+- the radii of the zeros of `E₄` in the `q`-disc, `|q(γρ)| = exp(−π√3/(c² − cd + d²))`, indexed by
+  hexagonal norms;
+- genus-2 representation numbers of `E₈` for the Siegel theta;
+- `τ` through `Δ`'s product, Hecke relations and `691`.
+
+It has no Siegel disc, no `SU(1, 1)` matrices, and no link between `τ` and lattices. The present work
+supplies those links:
+- `c² − cd + d² = N(cρ + d)` is the hexagonal norm of the frame;
+- `E₄(ρ) = 0` is the `k ≡ 4 (6)` case of `hexMoment_eq_zero_of_not_three_dvd` through the kernel;
+- at weight 12 the frame sum at `i` or `ρ` is `(8π/11)y₀¹²|Δ(z₀)|²/⟨Δ, Δ⟩`, so `Δ`, and through it `τ`,
+  is what the weight-12 frame count measures.
 

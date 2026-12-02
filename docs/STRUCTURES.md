@@ -328,6 +328,25 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** The level-3 analogue `θ log(c³/b³) = a²` (S56 CubicSystem) is already in Lean. The
   same Cayley coordinates over `ℤ[ρ]` would give the hexagonal frame at `ρ`.
 
+### 1.21 The hexagonal frame at `ρ`, and Liouville's formula through `ℤ[ρ]/2` (2 Dec 2026)
+- **Statement.**
+  - At `ρ` the Cayley coordinates times `√−3` lie in `ℤ[ρ]`, with `N(A) − N(B) = 3`. The frame count is
+    `36/18/0·(1⋆χ₋₃)(n)(1⋆χ₋₃)(n + 3)`.
+  - The moments vanish unless `6 ∣ k`, and `cosh d(ρ, γρ) = 1 + 2n/3`.
+  - The Bergman kernel at `ρ` has the same constant as at `i`. The central values over `ℚ(√−3)` are
+    `2^{2k+1}π^{k+1}y₀^k|f(ρ)|²/(3^{5/2}(k − 1)!)`.
+  - Separately, `3φ(q)φ(q³) = a(q) + 2a(q⁴)` by `ρ` cycling `𝔽₄ˣ`. This is the weight-one half of
+    Liouville's formula for `x² + y² + 3z² + 3w²`.
+- **Status.**
+  - Lean: `Hub/HexCayley.lean`, `Hub/HexFrameCount.lean`, `Hub/HexSublattice.lean`.
+  - Asserted: the spectral side (`scripts/numerics/frame_bergman_at_rho.py`) and the remaining half of
+    Liouville, i.e. (II) = (IIa)·(IIb) (`scripts/numerics/hauptmodul12_sigma.py`).
+  - Write-up: `CS-FRAMES.md` §8–§10.
+- **Classical link.** The Cayley transform at a CM point; Chowla–Selberg; Waldspurger and BDP;
+  Liouville; the Borweins' cubic theta functions.
+- **Could parallel.** Every class-number-one discriminant. With class groups, CS-PADIC §8. The genus-2
+  frame at `iI₂` (CS-FRAMES §9).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
