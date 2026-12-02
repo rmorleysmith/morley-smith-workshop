@@ -127,13 +127,15 @@ theorem rsSum_eq_LSeries {s : ℂ} (hs : -1 < s.re) :
 
 /-- `Σ aₙ b̄ₙ n^{−t}` converges absolutely for `Re t > 7/2` (Hecke's bound, via
 `summable_shimura_coeff`). -/
-theorem LSeriesSummable_abCoeff {s : ℂ} (hs : 5 / 2 < s.re) : LSeriesSummable abCoeff (s + 1) := by
+theorem summable_norm_term_abCoeff {s : ℂ} (hs : 5 / 2 < s.re) :
+    Summable fun n ↦ ‖term abCoeff (s + 1) n‖ := by
   have h := summable_shimura_coeff (k := 2) (width_Gamma1 144) (width_Gamma1 12) f1Form eta26Form hs
   set σ : ℝ := (s + ((2 : ℕ) : ℂ) - 1).re with hσ
   have hσ' : σ = (s + 1).re := by rw [hσ]; push_cast; ring_nf
   have hσ0 : 0 < σ := by rw [hσ']; simp; linarith
   have hG : 0 < Real.Gamma σ := Real.Gamma_pos_of_pos hσ0
-  refine Summable.of_norm_bounded (h.mul_left ((4 * π) ^ σ / Real.Gamma σ)) fun n ↦ ?_
+  refine Summable.of_nonneg_of_le (fun _ ↦ norm_nonneg _) (fun n ↦ ?_)
+    (h.mul_left ((4 * π) ^ σ / Real.Gamma σ))
   rcases eq_or_ne n 0 with rfl | hn
   · simp only [term, ite_true, norm_zero]
     positivity
@@ -148,6 +150,9 @@ theorem LSeriesSummable_abCoeff {s : ℂ} (hs : 5 / 2 < s.re) : LSeriesSummable 
   have hnσ : 0 < (n : ℝ) ^ σ := by positivity
   simp only [abCoeff]
   field_simp
+
+theorem LSeriesSummable_abCoeff {s : ℂ} (hs : 5 / 2 < s.re) : LSeriesSummable abCoeff (s + 1) :=
+  (summable_norm_term_abCoeff hs).of_norm
 
 /-! ### `L(f₁ ⊗ f₂)` as one Dirichlet series -/
 
