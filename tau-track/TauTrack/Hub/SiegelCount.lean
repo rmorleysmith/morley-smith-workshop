@@ -10,7 +10,9 @@ For `M = (A B; C D) ∈ Sp(2g, ℤ)` with Cayley frame `P̃, Q̃` (`SiegelCayley
 * `Vt_transpose`: **`𝒱` is symmetric**;
 * `Vt_mul_conjTranspose`: **`𝒱𝒱ᴴ = E(E + 4)`**;
 * `energy_mul_Vt`: **`E𝒱 = 𝒱Ē`**;
-* `Vt_sub_conj_energy`: **`𝒱 ≡ Ē (mod 2)`**;
+* `Vt_sub_conj_energy`: **`𝒱 ≡ Ē (mod 2)`**; `Vt_sub_energy`: **`𝒱 ≡ E (mod 2)`** (as `E ≡ Ē`,
+  `sub_map_star`), the genus-two form of `v ≡ n (mod 2)`;
+* `Vt_halve`: **if `E = 2E'` then `𝒱 = 2𝒱'` with `𝒱'𝒱'ᴴ = E'(E' + 2)`**: the parity condition is used up;
 * `Pt_gram`, `Qt_gram`: for the Gram matrix `S = MMᵀ`, **`P̃(S) = E + 2` and `Q̃(S) = 𝒱`**. So `(E, 𝒱)` is the
   Cayley frame of `S`, and `S` is the point `M(iI_g)` written as a positive symplectic matrix;
 * `energy_Vt_eq_iff`: `(E, 𝒱)(M) = (E, 𝒱)(M')` exactly when `MMᵀ = M'M'ᵀ`;
@@ -113,6 +115,45 @@ theorem Vt_sub_conj_energy (A B C D : Matrix n n ℤ) :
     Vt A B C D - (Qt A B C D * (Qt A B C D)ᴴ).map star =
       (2 : GaussianInt) • (mk D (-C) * (Qt A B C D)ᵀ) := by
   rw [Vt, map_star_mul, map_star_conjTranspose, ← sub_mul, P_sub_conj_Q, smul_mul_assoc]
+
+/-- A Gaussian matrix is congruent to its conjugate mod 2: `Z − Z̄ = 2i·Im Z`. -/
+theorem sub_map_star (Z : Matrix n n GaussianInt) :
+    Z - Z.map star = (2 : GaussianInt) • mk 0 (Z.map Zsqrtd.im) :=
+  Matrix.ext fun i j => by
+    refine Zsqrtd.ext ?_ ?_
+    · simp [Matrix.sub_apply, Matrix.smul_apply]
+    · simp [Matrix.sub_apply, Matrix.smul_apply]; ring
+
+/-- **`𝒱 ≡ E (mod 2)`**: the parity condition, with `E` in place of `Ē`. In genus one, `v ≡ n (mod 2)`. -/
+theorem Vt_sub_energy (A B C D : Matrix n n ℤ) :
+    Vt A B C D - Qt A B C D * (Qt A B C D)ᴴ =
+      (2 : GaussianInt) • (mk D (-C) * (Qt A B C D)ᵀ -
+        mk 0 ((Qt A B C D * (Qt A B C D)ᴴ).map Zsqrtd.im)) := by
+  rw [smul_sub, ← Vt_sub_conj_energy, ← sub_map_star]; abel
+
+/-- **Halving.** If `E = 2E'`, then `𝒱 = 2𝒱'` with `𝒱'𝒱'ᴴ = E'(E' + 2)`: the parity condition is used up
+and the shift `4` becomes `2`. -/
+theorem Vt_halve {A B C D : Matrix n n ℤ} (hM : fromBlocks A B C D ∈ symplecticGroup n ℤ)
+    {E' : Matrix n n GaussianInt} (hE : Qt A B C D * (Qt A B C D)ᴴ = (2 : GaussianInt) • E') :
+    ∃ V' : Matrix n n GaussianInt, Vt A B C D = (2 : GaussianInt) • V' ∧ V' * V'ᴴ = E' * (E' + 2) := by
+  set X := mk D (-C) * (Qt A B C D)ᵀ - mk 0 ((Qt A B C D * (Qt A B C D)ᴴ).map Zsqrtd.im)
+  refine ⟨E' + X, ?_, ?_⟩
+  · rw [smul_add, ← hE, ← Vt_sub_energy]; abel
+  · have h := Vt_mul_conjTranspose hM
+    have hV : Vt A B C D = (2 : GaussianInt) • (E' + X) := by
+      rw [smul_add, ← hE, ← Vt_sub_energy]; abel
+    rw [hV, hE] at h
+    have h4 : (4 : Matrix n n GaussianInt) = (2 : GaussianInt) • (2 : Matrix n n GaussianInt) := by
+      rw [two_smul]; norm_num
+    apply smul_right_injective _ (two_ne_zero : (2 : GaussianInt) ≠ 0)
+    apply smul_right_injective _ (two_ne_zero : (2 : GaussianInt) ≠ 0)
+    simp only
+    calc (2 : GaussianInt) • (2 : GaussianInt) • ((E' + X) * (E' + X)ᴴ)
+        = ((2 : GaussianInt) • (E' + X)) * ((2 : GaussianInt) • (E' + X))ᴴ := by
+          rw [conjTranspose_smul, smul_mul_smul_comm, smul_smul]; norm_num
+      _ = _ := h
+      _ = (2 : GaussianInt) • (2 : GaussianInt) • (E' * (E' + 2)) := by
+          rw [h4, ← smul_add, smul_mul_smul_comm, smul_smul]
 
 /-! ### `(E, 𝒱)` is the Cayley frame of the Gram matrix `S = MMᵀ` -/
 

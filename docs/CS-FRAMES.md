@@ -474,11 +474,61 @@ Asserted in `scripts/numerics/siegel_count_cyclotomic.py`. Not in Lean.
   prime above 2.
 - **Reading.**
   - The parity condition (integrality of `S = MMᵀ`) is a congruence on the generator at the prime
-    above 2. So the count over `K` is an ideal count weighted by a function of the generator modulo
-    a power of that prime: a combination of Hecke characters of `K` of 2-power conductor.
-  - For `ℚ(ζ₁₂)` these are characters of `(ℤ[ζ₁₂]/𝔭^k)^×/μ₁₂`. The prime is S69's (the `L(ψ)` of
-    S69 runs over the ideals of `ℤ[ζ₁₂]`) and Liouville's.
+    above 2. The guess made here, that the weights are Hecke characters of 2-power conductor, is
+    wrong for `ℚ(ζ₁₂)`: §11.7 shows the 2-adic weight is constant, fixed by `v₂(det E)`.
+  - The prime `𝔭` is S69's (the `L(ψ)` of S69 runs over the ideals of `ℤ[ζ₁₂]`) and Liouville's.
+- **Open.** The `ℚ(ζ₈)` weights (§11.7); a proof of the bijection (§11.5 argument plus the parity
+  translation).
+
+### 11.7 What decides the weights over `ℚ(ζ₁₂)` (2 Dec 2026, night)
+Lean: `Vt_sub_energy`, `Vt_halve` in `TauTrack/Hub/SiegelCount.lean` (standard axioms). Asserted:
+`scripts/numerics/siegel_count_two_adic.py` (`t ≤ 56`, 35 s).
+- **Parity is `𝒱 ≡ E (mod 2)` (Lean).**
+  - A Gaussian matrix agrees with its conjugate mod 2: `Z − Z̄ = 2i·Im Z` (`sub_map_star`). So
+    `𝒱 ≡ Ē` (`Vt_sub_conj_energy`) is the same as `𝒱 ≡ E (mod 2)`.
+  - At the source: `P̃ − Q̃ = 2(D + iB)` and `Q̃̄ ≡ Q̃`, so `𝒱 = P̃Q̃ᵀ ≡ Q̃Q̃ᴴ = E`.
+  - Genus one is `v ≡ n (mod 2)`, word for word.
+- **Halving (Lean, `Vt_halve`).** If `E = 2E'` then `𝒱 = 2𝒱'` with `𝒱'𝒱'ᴴ = E'(E' + 2)`. The parity
+  condition is used up, and only integrality of `𝒱'` is left. The shift `4` becomes `2`, the shift
+  of `(E + 2, 𝒱)`, the Cayley frame of `S = MMᵀ` (§11.4).
+- **The 2-adic dictionary for `D = 3f²`.**
+  - `f` is even and `tr E = t` is even. Write `t = 2t₁`, `f = 2f₁`.
+  - Then `e = t₁ + f₁√3 ∈ ℤ[√3]`, and `v_𝔭(e) = v₂(det E)`, where `𝔭 = (1 + i) = (1 + √3)ℤ[ζ₁₂]`.
+    The prime `1 + √3` of `ℤ[√3]` is inert in `K/F`.
+  - `E ≡ 0 (mod 2)` exactly when `v₂(det E) ≥ 2`.
+- **Results.**
+  - **(a) Proved by a finite search.** If `v₂(det E) = 0` (`D ≡ 12 mod 32`, `t ≡ 0 mod 4`), the
+    equations for `𝒱` have no solution mod 8, in any of the 128 residue classes of `E`. This is a
+    local obstruction at 2.
+  - **(b) Asserted.** `N(E) = 0` whenever `v₂(det E)` is 0 or odd: 8064 energies, with
+    `v₂ = 0, 1, 3, 5, 7`, for `t ≤ 56`. For odd `v₂`, solutions exist mod 8, so that obstruction
+    needs a finer 2-adic argument (open).
+  - **(c) Asserted.** When `v₂(det E)` is even and at least 2, every ideal `𝔫` with an exact-norm
+    generator has weight:
+    - 4 (`±w, ±iw`) or 0, when `v₂(det E) = 2`;
+    - 12 (all of `μ₁₂`), when `v₂(det E) ≥ 4`.
+
+    Weight 0 occurs only when `f/2` has an odd prime factor (`f = 12, 20, 24, 28`). Among
+    `t ≤ 56` the ideal counts are:
+
+    | `v₂(det E)` | weight | odd prime divides `f/2` | ideals |
+    |---|---|---|---|
+    | 2 | 4 | no | 128 |
+    | 2 | 4 | yes | 400 |
+    | 2 | 0 | yes | 896 |
+    | 4 | 12 | no | 40 |
+    | 6 | 12 | no | 16 |
+- **Reading.**
+  - At the prime above 2 there is no character. Parity removes every `E ≢ 0 (mod 2)`. After halving,
+    each surviving ideal counts `|μ₄| = 4` or `|μ₁₂| = 12` according to `v₂(det E)` alone.
+  - When `f/2` is a power of 2, the count is a plain ideal count:
+    `N(E) = 32·4·#{𝔫 : 𝔫c(𝔫) = (m), 𝔫𝔟_E principal with an exact-norm generator}`, with 12 in place
+    of 4 for `v₂(det E) ≥ 4`.
+  - The split between 0 and 4 lives at the odd primes dividing the conductor `f/2` of `ℤ[i][e]`.
+    It is a ring-class condition (Pic of the order, as in Gauss's composition for orders of
+    non-fundamental discriminant), not a ray-class condition at 2.
 - **Open.**
-  - The exact congruence deciding 0 versus 4 (`ℚ(ζ₁₂)`) and 0/2/4 (`ℚ(ζ₈)`), i.e. the Hecke
-    characters.
-  - A proof of the bijection (§11.5 argument plus the parity translation).
+  - The odd-`v₂` obstruction (b) as a proof.
+  - The ring-class condition at odd `p | f/2`, stated through `Pic(ℤ[i][e])`.
+  - `ℚ(ζ₈)`. With `f = 4, 8, 16` (2-power conductor), weight 0 versus 2 still splits about 1 : 2 at
+    `v₂(det E) = 0`, so there a genuine 2-adic congruence remains.

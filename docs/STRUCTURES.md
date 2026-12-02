@@ -429,9 +429,28 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The hexagonal frame at `ρI₂` with `ℚ(√D, √−3)` and `e(e + 12)`.
   - `ℚ(√3)` gives `K = ℚ(ζ₁₂)`, the S67/S69 field (CS-FRAMES §11.6, asserted).
     - The energies with spectral field `ℚ(√3)` count generators of ideals of `ℤ[ζ₁₂]` of relative
-      norm `e(e + 4)`, weighted by a congruence at `𝔭 = (1 + i)`.
+      norm `e(e + 4)`. The weight at `𝔭 = (1 + i)` is fixed by `v₂(det E)` (1.26).
     - Ideals prime to `𝔭` never contribute, so `D = 12` itself is empty.
     - `𝔭` is the prime of Liouville's step (1.23).
+
+### 1.26 The parity condition is `𝒱 ≡ E (mod 2)`, and over `ℚ(ζ₁₂)` it carries no character (2 Dec 2026, night)
+- **Statement.**
+  - For every `M ∈ Sp(2g, ℤ)`, `𝒱 ≡ E (mod 2)`. If `E = 2E'`, then `𝒱 = 2𝒱'` with
+    `𝒱'𝒱'ᴴ = E'(E' + 2)`.
+  - For spectra with `D = 3f²` (`K = ℚ(ζ₁₂)`), `N(E) > 0` forces `v₂(det E)` even and at least 2.
+    Each contributing ideal then counts 4 (`v₂ = 2`) or 12 (`v₂ ≥ 4`), or 0 because of odd primes
+    dividing `f/2`.
+- **Status.**
+  - Lean: `Vt_sub_energy`, `Vt_halve` (`Hub/SiegelCount.lean`).
+  - The case `v₂(det E) = 0` is proved by an exhaustive search mod 8.
+  - The rest is asserted for `t ≤ 56` (`scripts/numerics/siegel_count_two_adic.py`, CS-FRAMES §11.7).
+- **Classical link.**
+  - Genus one: `v ≡ n (mod 2)` in `#{γ : N(B) = n} = 4·#{v : |v|² = n(n + 4), v ≡ n (2)}`.
+  - Ring class groups of orders (Gauss, Dedekind's conductor).
+- **Could parallel.**
+  - The ring-class weights at odd `p | f/2` should be ring class characters of `ℤ[i][e]`. Their
+    theta series are CM forms of `K/F`.
+  - `ℚ(ζ₈)` keeps a genuine 2-adic congruence (open).
 
 ## 2. Index of earlier key facts
 
