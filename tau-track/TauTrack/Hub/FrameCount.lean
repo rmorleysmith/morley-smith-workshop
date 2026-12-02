@@ -298,17 +298,10 @@ theorem frameMap_bijOn (n : ℤ) : Set.BijOn frameMap (frames n) (matched n) := 
     exact ⟨((framesEquiv n).symm ⟨w, hw⟩).1, ((framesEquiv n).symm ⟨w, hw⟩).2,
       congrArg Subtype.val ((framesEquiv n).apply_symm_apply ⟨w, hw⟩)⟩
 
-/-- **Weighted frame sum, even energy.** For even `n`, summing `(2α)^k = ((a + d) + (b − c)i)^k`
-over the matrices of frame energy `n` gives `r₂(n)` times the `k`-th moment at `n + 4`: one energy
-shell of the Bergman kernel at `i` is a product of an Eisenstein coefficient and a CM coefficient. -/
-theorem frame_moment_even {n : ℤ} (hn : Even n) (k : ℕ) :
-    ∑ᶠ g ∈ frames n, (((g.1 + g.2.2.2 : ℤ) : ℂ) + ((g.2.1 - g.2.2.1 : ℤ) : ℂ) * Complex.I) ^ k =
+/-- The weighted sum over all pairs of representations factors. -/
+theorem sum_prod_twoSq (n : ℤ) (k : ℕ) :
+    ∑ᶠ w ∈ twoSq n ×ˢ twoSq (n + 4), ((w.2.1 : ℂ) + w.2.2 * Complex.I) ^ k =
       (Nat.card (twoSq n) : ℂ) * latticeMoment k (n + 4) := by
-  have hb := finsum_mem_eq_of_bijOn
-    (f := fun g : ℤ × ℤ × ℤ × ℤ => (((g.1 + g.2.2.2 : ℤ) : ℂ) + ((g.2.1 - g.2.2.1 : ℤ) : ℂ) * Complex.I) ^ k)
-    (g := fun w : (ℤ × ℤ) × (ℤ × ℤ) => ((w.2.1 : ℂ) + w.2.2 * Complex.I) ^ k)
-    frameMap (frameMap_bijOn n) (fun _ _ => rfl)
-  rw [hb, matched_eq_prod_of_even hn]
   have h1 := twoSq_finite n
   have h2 := twoSq_finite (n + 4)
   rw [finsum_mem_eq_finite_toFinset_sum _ (h1.prod h2), latticeMoment,
@@ -316,4 +309,63 @@ theorem frame_moment_even {n : ℤ} (hn : Even n) (k : ℕ) :
   rw [show (h1.prod h2).toFinset = h1.toFinset ×ˢ h2.toFinset by ext; simp, Finset.sum_product]
   simp [Finset.sum_const, nsmul_eq_mul]
 
+/-- The frame sum moved to matched pairs. -/
+theorem frame_sum_eq_matched (n : ℤ) (k : ℕ) :
+    ∑ᶠ g ∈ frames n, (((g.1 + g.2.2.2 : ℤ) : ℂ) + ((g.2.1 - g.2.2.1 : ℤ) : ℂ) * Complex.I) ^ k =
+      ∑ᶠ w ∈ matched n, ((w.2.1 : ℂ) + w.2.2 * Complex.I) ^ k :=
+  finsum_mem_eq_of_bijOn
+    (f := fun g : ℤ × ℤ × ℤ × ℤ => (((g.1 + g.2.2.2 : ℤ) : ℂ) + ((g.2.1 - g.2.2.1 : ℤ) : ℂ) * Complex.I) ^ k)
+    (g := fun w : (ℤ × ℤ) × (ℤ × ℤ) => ((w.2.1 : ℂ) + w.2.2 * Complex.I) ^ k)
+    frameMap (frameMap_bijOn n) (fun _ _ => rfl)
+
+/-- **Weighted frame sum, even energy.** For even `n`, summing `(2α)^k = ((a + d) + (b − c)i)^k`
+over the matrices of frame energy `n` gives `r₂(n)` times the `k`-th moment at `n + 4`: one energy
+shell of the Bergman kernel at `i` is a product of an Eisenstein coefficient and a CM coefficient. -/
+theorem frame_moment_even {n : ℤ} (hn : Even n) (k : ℕ) :
+    ∑ᶠ g ∈ frames n, (((g.1 + g.2.2.2 : ℤ) : ℂ) + ((g.2.1 - g.2.2.1 : ℤ) : ℂ) * Complex.I) ^ k =
+      (Nat.card (twoSq n) : ℂ) * latticeMoment k (n + 4) := by
+  rw [frame_sum_eq_matched, matched_eq_prod_of_even hn, sum_prod_twoSq]
+
+/-- Swapping `x ↔ y` in the first representation. -/
+def swapFirst (w : (ℤ × ℤ) × (ℤ × ℤ)) : (ℤ × ℤ) × (ℤ × ℤ) := ((w.1.2, w.1.1), w.2)
+
+theorem swapFirst_bijOn {n : ℤ} (hn : n % 4 = 1) :
+    Set.BijOn swapFirst (matched n) (twoSq n ×ˢ twoSq (n + 4) \ matched n) := by
+  refine ⟨?_, ?_, ?_⟩
+  · rintro ⟨⟨x, y⟩, ⟨u, v⟩⟩ ⟨h1, h2, h3, h4⟩
+    simp only [twoSq, Set.mem_ofPred_eq] at h1 h2
+    have P := (parities h1 h2).2.1 hn
+    dsimp only at h3 h4
+    refine ⟨⟨show y ^ 2 + x ^ 2 = n by linarith, h2⟩, ?_⟩
+    rintro ⟨-, -, h5, h6⟩
+    dsimp only [swapFirst] at h5 h6
+    tauto
+  · rintro ⟨⟨x, y⟩, w⟩ - ⟨⟨x', y'⟩, w'⟩ - h
+    simp only [swapFirst, Prod.mk.injEq] at h
+    simp [h.1.1, h.1.2, h.2]
+  · rintro ⟨⟨x, y⟩, ⟨u, v⟩⟩ ⟨⟨h1, h2⟩, hm⟩
+    simp only [twoSq, Set.mem_ofPred_eq] at h1 h2
+    have P := (parities h1 h2).2.1 hn
+    refine ⟨((y, x), (u, v)), ⟨show y ^ 2 + x ^ 2 = n by linarith, h2, ?_, ?_⟩, rfl⟩
+    · have : ¬ (Even (x + u) ∧ Even (y + v)) := fun h => hm ⟨h1, h2, h⟩
+      show Even (y + u); tauto
+    · have : ¬ (Even (x + u) ∧ Even (y + v)) := fun h => hm ⟨h1, h2, h⟩
+      show Even (x + v); tauto
+
+/-- **Weighted frame sum, `n ≡ 1 (mod 4)`.** Twice the sum of `(2α)^k` over the matrices of frame
+energy `n` is `r₂(n)` times the `k`-th moment at `n + 4`: the swap `x ↔ y` exchanges matched and
+unmatched pairs. -/
+theorem frame_moment_one_mod_four {n : ℤ} (hn : n % 4 = 1) (k : ℕ) :
+    2 * ∑ᶠ g ∈ frames n, (((g.1 + g.2.2.2 : ℤ) : ℂ) + ((g.2.1 - g.2.2.1 : ℤ) : ℂ) * Complex.I) ^ k =
+      (Nat.card (twoSq n) : ℂ) * latticeMoment k (n + 4) := by
+  set G := fun w : (ℤ × ℤ) × (ℤ × ℤ) => ((w.2.1 : ℂ) + w.2.2 * Complex.I) ^ k with hG
+  have hsub : matched n ⊆ twoSq n ×ˢ twoSq (n + 4) := fun w hw => ⟨hw.1, hw.2.1⟩
+  have hfin : (twoSq n ×ˢ twoSq (n + 4)).Finite := (twoSq_finite n).prod (twoSq_finite _)
+  have hswap : ∑ᶠ w ∈ matched n, G w = ∑ᶠ w ∈ twoSq n ×ˢ twoSq (n + 4) \ matched n, G w :=
+    finsum_mem_eq_of_bijOn swapFirst (swapFirst_bijOn hn) (fun _ _ => rfl)
+  have hU : twoSq n ×ˢ twoSq (n + 4) = matched n ∪ (twoSq n ×ˢ twoSq (n + 4) \ matched n) :=
+    (Set.union_sdiff_cancel hsub).symm
+  rw [frame_sum_eq_matched, ← sum_prod_twoSq, hU,
+    finsum_mem_union Set.disjoint_sdiff_right (hfin.subset hsub) (hfin.subset Set.sdiff_subset),
+    ← hswap, two_mul]
 end TauTrack.Hub.FrameCount

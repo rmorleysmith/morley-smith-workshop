@@ -311,6 +311,23 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** The same chain at conductor 6 is CS-PADIC §8a–8b. The Maass version with
   `|u_j(i)|²` is a third case of the sign pattern.
 
+### 1.20 `SL₂(ℤ)` as Gaussian pairs, and the level-12 Hauptmodul as a σ-series (2 Dec 2026)
+- **Statement.**
+  - `γ ↦ (A, B) = (2α, 2β)` is a group-law-preserving bijection from `SL₂(ℤ)` onto
+    `{(A, B) ∈ ℤ[i]² : N(A) − N(B) = 4, A ≡ B̄ mod 2}`.
+  - The frame energy is `N(B) = 2 cosh d(i, γi) − 2`.
+  - Separately, `D log t = −φ(−q²)²φ(−q⁶)²` for the `X₀(12)` Hauptmodul `t`. Its σ-expansion is
+    Liouville's formula for `x² + y² + 3z² + 3w²`.
+- **Status.**
+  - Lean: `Hub/CayleyFrame.lean` (bijection, product law, inverse, stabiliser, cosh) and
+    `Hub/FrameCount.lean` (`frame_moment_one_mod_four`).
+  - The `t` identity is asserted to `q^400` (`scripts/numerics/hauptmodul12_sigma.py`); it is not in Lean.
+  - Write-up: `CS-FRAMES.md` §2 and §7.
+- **Classical link.** The Cayley transform and `SU(1, 1)`; Liouville's eight-term formulas for quaternary
+  forms; Fine's theta identities.
+- **Could parallel.** The level-3 analogue `θ log(c³/b³) = a²` (S56 CubicSystem) is already in Lean. The
+  same Cayley coordinates over `ℤ[ρ]` would give the hexagonal frame at `ρ`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
