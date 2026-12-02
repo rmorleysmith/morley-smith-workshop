@@ -349,6 +349,28 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Every class-number-one discriminant. With class groups, CS-PADIC §8. The genus-2
   frame at `iI₂` (CS-FRAMES §9).
 
+### 1.22 `Sp(2g, ℤ)` as Gaussian matrix pairs; the energy matrix as Cartan projection (2 Dec 2026)
+- **Statement.**
+  - `M ↦ (P̃, Q̃) = ((A + D) + i(B − C), (A − D) − i(B + C))` is a bijection from `Sp(2g, ℤ)` onto
+    `{P̃P̃ᴴ − Q̃Q̃ᴴ = 4, P̃Q̃ᵀ = Q̃P̃ᵀ, P̃ ≡ Q̄̃ mod 2}`, with a group law.
+  - `tr(Q̃Q̃ᴴ) = ‖M‖² − 2g`.
+  - On `SL₂(ℤ)^g`, `E = Q̃Q̃ᴴ` is diagonal.
+  - (Asserted, exact) `charpoly(MMᵀ)(x) = x^g·charpoly(E)(x + 1/x − 2)`: `E` is the Cartan projection
+    of `M`.
+  - The stabiliser of `iI₂` has order 32 (`μ₄ ≀ S₂`).
+- **Status.**
+  - Lean: `Hub/SiegelCayley.lean` (3630fb6).
+  - Asserted: `scripts/numerics/siegel_frame_genus2.py` (brute force over `Sp(4, ℤ)` to trace 6, and the
+    Cartan identity).
+  - Write-up: CS-FRAMES §11.
+- **Classical link.** The Cayley transform of Siegel's half space onto the generalised disc; the
+  Cartan (`KAK`) decomposition; `Aut(E_i × E_i)`; Hermitian modular forms over `ℚ(i)` (Braun, Krieg).
+- **Could parallel.**
+  - The off-diagonal `e₀₁` against S62's `x` (split/non-split).
+  - Multiplier `m` frames as the Hecke cosets of `Siegel/HeckeCosets`.
+  - The `ρ` version at `ρI_g` over `ℤ[ρ]`.
+  - `N(E)` through S65's local densities.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

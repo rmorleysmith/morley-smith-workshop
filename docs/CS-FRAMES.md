@@ -221,7 +221,7 @@ Proved:
   - The spectral side is `Σ_F |F(iI₂)|²/⟨F, F⟩`. Pulled back to `ℍ × ℍ` (Garrett, S62), `F(i, i)`
     involves the genus-one values `g(i)`, and Ichino's pullback formula puts `L(½, Sym²g × F)` there
     (for Saito–Kurokawa lifts).
-  - Proposed as a next stage; not started.
+  - Done for the coordinates in every genus (2 Dec 2026, §11); the spectral side is not started.
 
 ## 10. The June fugue (search of 2 Dec 2026; facts only)
 What the June material has, from `hsln-archive` and `fugue-exploration`:
@@ -239,4 +239,62 @@ supplies those links:
 - `E₄(ρ) = 0` is the `k ≡ 4 (6)` case of `hexMoment_eq_zero_of_not_three_dvd` through the kernel;
 - at weight 12 the frame sum at `i` or `ρ` is `(8π/11)y₀¹²|Δ(z₀)|²/⟨Δ, Δ⟩`, so `Δ`, and through it `τ`,
   is what the weight-12 frame count measures.
+
+## 11. Every genus, and the link-ups (2 Dec 2026, late)
+
+### 11.1 Coordinates (Lean, `TauTrack/Hub/SiegelCayley.lean`)
+For `M = (A B; C D)` with integer `g × g` blocks, put `P̃ = (A + D) + i(B − C)` and
+`Q̃ = (A − D) − i(B + C)`, Gaussian `g × g` matrices (twice the Cayley blocks at `iI_g`).
+- `cayley_relations_iff`, `mem_symplecticGroup_iff`: `P̃P̃ᴴ − Q̃Q̃ᴴ = 4` and `P̃Q̃ᵀ = Q̃P̃ᵀ` hold exactly
+  when `M ∈ Sp(2g, ℤ)` (Mathlib's `symplecticGroup`, `J = (0, −1; 1, 0)`).
+- `cayley_injective`, `cayley_surjective`: `M ↦ (P̃, Q̃)` is a bijection onto the pairs satisfying the two
+  relations with `P̃ ≡ Q̄̃ (mod 2)` (`P_sub_conj_Q`: `P̃ − Q̄̃ = 2(D − iC)`).
+- `P_mul`, `Q_mul`: `2P̃(MN) = P̃P̃' + Q̃Q̄̃'`, `2Q̃(MN) = P̃Q̃' + Q̃P̄̃'`.
+- `trace_energy`: `tr(Q̃Q̃ᴴ) = Σ M_{kl}² − 2g`.
+- `Pt_diagonal`, `Qt_diagonal`, `energy_diagonal`: on `SL₂(ℤ)^g` the coordinates are `diag(A(γ_k))`,
+  `diag(B(γ_k))` of §1, and `E = Q̃Q̃ᴴ = diag(N(B(γ_k)))`.
+- The algebra runs through `mk X Y = X + iY` for integer matrices (`mk_mul`, `mk_conjTranspose`,
+  `mk_inj`), so every identity is a statement about integer matrices, proved by `noncomm_ring`.
+
+### 11.2 The genus-2 count (asserted, `scripts/numerics/siegel_frame_genus2.py`)
+- The count through `(P̃, Q̃)` agrees with brute force over `Sp(4, ℤ)` at every trace energy `≤ 6`:
+  `32, 256, 768, 1024, 3840, 6400, 4096`.
+- Energy `0` has 32 elements: `P̃ = 2U` with `U` a monomial unitary matrix over `ℤ[i]`, the group
+  `μ₄ ≀ S₂`. This is the automorphism group of `E_i × E_i` with its product polarisation (classical).
+- `charpoly(MMᵀ)(x) = x² · charpoly(E)(x + 1/x − 2)`, exactly. So the eigenvalues of the energy
+  matrix are `4 sinh² t_k`, where `e^{±t_k}` are the singular values of `M`. In other words, `E` is the
+  Cartan projection: the vector-valued distance from `iI₂` to `M(iI₂)`. At `g = 1` this is
+  `N(B) = 4 sinh²(d/2)` (`CayleyFrame.norm_B_eq_sinh_sq`).
+- The counts `N(E)` are printed beside the Hermitian representation numbers `r(E)`, `r(4 + E)` of
+  `ℤ[i]²`. The ratio is not constant. What replaces the genus-one rule "`r₂(n)r₂(n + 4)` corrected on
+  classes" is open.
+
+### 11.3 Link-ups with the corpus
+- **L1, the split.** `energy_diagonal` says the diagonal subgroup `SL₂(ℤ)²` sees only the diagonal of
+  `E`. The off-diagonal entry `e₀₁ ∈ ℤ[i]` is the coupling between the two factors. This is the
+  frame-side form of the split key fact (theta sees diagonal blocks, Hodge lives in the cross terms).
+  It runs parallel to S62, where the split part of the Garrett restriction is `{x = 0}` and the
+  τ-coupling sees only `x ≠ 0`. That is a parallel, not an identification. Matching `e₀₁` with S62's
+  `x` is the next thing to try.
+- **L2, the distance.** `trace_energy` together with the Cartan check gives `tr E = Σ 4 sinh² t_k`, the
+  genus-`g` form of `cosh_dist_I_smul`. In S45 the systole and the Epstein zeta are functions of the
+  same Cartan data.
+- **L3, Hecke operators.** Replacing `4` by `4m` (that is, `ADᵀ − BCᵀ = m`) gives the similitudes of
+  multiplier `m`, the double cosets of `Siegel/HeckeCosets`. Liouville's similitude
+  `(u, v) ↦ (u + v, u − v)` of §8.5 is the multiplier-2 case for the Hermitian lattice `ℤ[ρ]²`, where
+  `2` is inert. So the second step of Liouville's formula is a Hecke-type relation at an inert prime
+  (a parallel; not formalised).
+- **L4, Hermitian forms.** `E` ranges over positive semi-definite Hermitian `ℤ[i]`-matrices, the index
+  set of Fourier coefficients of degree-2 Hermitian modular forms over `ℚ(i)`. These are Braun's
+  Hermitian forms; their Eisenstein series were studied by Krieg (from memory; references still to be
+  checked). The S65 machinery (local densities, Kaufhold–Cohen) is the natural tool for `N(E)`.
+- **L5, the model in one line.** The pieces used so far are:
+  - integer polynomial Cayley coordinates;
+  - a unit of the CM order acting on residue classes (`ρ` on `𝔽₄`, `i` on `ℤ[i]/2`);
+  - one similitude of multiplier 2;
+  - one σ-identity from S56.
+  
+  From these come `SL₂(ℤ)` as Gaussian pairs, the frames at `i` and `ρ`, the vanishing of moments,
+  Liouville's formula, and `Sp(2g, ℤ)` with its energy. The Borwein identities (IIa) and (IIb) were not
+  needed.
 

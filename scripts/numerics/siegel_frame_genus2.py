@@ -7,7 +7,8 @@ We count frames N(E) = #{M : Q Q* = E} through the bijection and compare with th
 representation numbers r(E) = #{X in M_2(Z[i]) : X X* = E}.  Checks (asserted, exact integers):
   1. brute force over Sp(4,Z) with sum M^2 <= 4 + T agrees with the (P,Q) count by trace;
   2. N(0) = 32 (the stabiliser of iI_2) and the counts by trace up to 6;
-  3. the multiplicities N(E) / (r(E) r(4+E)) are printed for inspection (not asserted).
+  3. charpoly(MM^T)(x) = x^2 charpoly(E)(x + 1/x - 2) exactly (cartan_check);
+  4. the multiplicities N(E) / (r(E) r(4+E)) are printed for inspection (not asserted).
 """
 import itertools
 from collections import Counter, defaultdict
@@ -108,7 +109,38 @@ def rep(E):
                 c += 1
     return c
 
+def cartan_check(trials=60):
+    """Exact: charpoly(M M^T)(x) = x^2 * charpoly(E)(x + 1/x - 2), E = Q Q^*.
+
+    So the eigenvalues of E are s^2 + s^-2 - 2 = 4 sinh^2(t) over the singular values s = e^t of M:
+    the energy matrix is the Cartan (polar) projection of M, i.e. the vector-valued distance from
+    iI_2 to M(iI_2), and tr E = sum 4 sinh^2(t_k) generalises N(B) = 4 sinh^2(d/2)."""
+    import random
+    import sympy as sp
+    x = sp.symbols("x")
+    g = 2
+    J = sp.Matrix([[0, 0, -1, 0], [0, 0, 0, -1], [1, 0, 0, 0], [0, 1, 0, 0]])
+    gens = [sp.Matrix([[1, 0, 1, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]),
+            sp.Matrix([[1, 0, 0, 1], [0, 1, 1, 0], [0, 0, 1, 0], [0, 0, 0, 1]]),
+            sp.Matrix([[1, 1, 0, 0], [0, 1, 0, 0], [0, 0, 1, 0], [0, 0, -1, 1]]), J]
+    random.seed(1)
+    for _ in range(trials):
+        M = sp.eye(4)
+        for _ in range(random.randint(1, 7)):
+            h = random.choice(gens)
+            M = M * (h if random.random() < 0.5 else h.inv())
+        assert M * J * M.T == J
+        A, B, C, D = M[:2, :2], M[:2, 2:], M[2:, :2], M[2:, 2:]
+        Q = (A - D) - sp.I * (B + C)
+        E = sp.expand(Q * Q.H)
+        lhs = sp.expand((M * M.T).charpoly(x).as_expr())
+        rhs = sp.expand(x ** g * E.charpoly(x).as_expr().subs(x, x + 1 / x - 2))
+        assert sp.simplify(lhs - rhs) == 0
+    return True
+
 if __name__ == "__main__":
+    assert cartan_check()
+    print("charpoly(MM^T)(x) = x^2 charpoly(E)(x + 1/x - 2): checked exactly")
     N = frames_by_trace(T)
     bytr = Counter()
     for E, c in N.items():
