@@ -505,13 +505,22 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
        `p ≡ 5`: `∏(1 − g₁(α′)²g₂(−p)T²)`; `p ≡ 7`: `∏(1 − g₁(−p)g₂(β′)²T²)`; `p ≡ 11`:
        `(1 − g₁(−p)g₂(−p)T²)²` (`satakeP_one_mod_twelve` … `satakeP_eleven_mod_twelve`). Each is
        `∏_{𝔓 ∣ p}(1 − Φ₁(N₁𝔓)Φ₂(N₂𝔓)T^{f_𝔓})`, and `Φ₁(N₁π)Φ₂(N₂π) = ψ(π)` (`psi_split`).
-     - Not formalised: `L(ψ, s)` as a sum over the ideals of `ℤ[ζ₁₂]`, i.e. the decomposition of `p` in
-       `ℚ(i, ω)` and the norm pairs `(N₁𝔓, N₂𝔓)` of the primes above `p` used in layer 3. Mathlib
-       has the residue degrees (`IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd`) and Hecke
-       `L`-functions of idelic characters (`HeckeCharacter.LFunction`), but not `ℤ[ζ₁₂]` as a PID nor
-       `ψ` as an idelic character. With the stage-0 identity `L(ψ, s) = (1 + 27·9^{−s}) L(2s − 3, χ₋₄) D(s)`
-     (its good-prime part is 1(a); the factors at 2 and 3 are still to be done in Lean), this gives
-     `Λ(ψ, 4 − s) = W Λ(ψ, s)`.
+     - Layer 4, **`L(ψ, s)` over the ideals of `ℤ[ζ₁₂]`. Done 2 Dec 2026** (`S69/CycloTwelve`,
+       `S69/PsiIdeal`, 5c8ffca; `S69/PsiPrimes`, `S69/PsiLSeries`, e3f20c3; standard axioms only).
+       `𝓞(ℚ(ζ₁₂))` is a PID and `ψ` is a multiplicative function on its ideals (`psiHom`,
+       `psiArith`), defined on a generator by `Φ₁(N₁π)Φ₂(N₂π)` and independent of the choice. For
+       `p ≥ 5` the primes above `p` are the spans of the Galois conjugates of one coordinate, with
+       norm `p^f`, `f = ord(p mod 12)`, unramified (`conj_cover`, `absNorm_eq_of_mem`,
+       `emultiplicity_span`); Frobenius acts on `ζ` as `ζ^p` (`frob_eq`). The local identity
+       **`∏_{𝔓 ∣ p}(1 − ψ(𝔓)T^{f}) = S_p(T)`** holds in all four classes `p mod 12`
+       (`localIdentity`). Summing over norms, **`normCoeff ψ = rsCoeff`** exactly
+       (`normCoeff_psi_apply`): the coefficients at 2 and 3 agree with no correction factor, and
+       `ψ̄` gives the same coefficients (`LSeries_psi_star_eq`). With `|ψ(𝔞)| ≤ N𝔞^{3/2}`
+       (`norm_psiHom_le`), **`L_RS(t) = Σ_𝔞 ψ(𝔞) N𝔞^{−t}`** over the nonzero ideals for
+       `Re t > 5/2` (`LSeries_rsCoeff_eq_tsum_ideals`), the completion of the ideal sum is `Λ_RS`
+       (`completedRS_eq_psi`), and stage 6 becomes **`Λ(ψ, 4 − t) = tateW·Λ(ψ̄, t)` for the ideal
+       sum itself** (`functional_equation_psi`). Mathlib's `HeckeCharacter.LFunction` (idelic) is
+       not used; `ψ` stays a function on ideals, through TauCeti's `normCoeff`.
 6. **The sign. Done 2 Dec 2026** (`S69/RankinTate`, c899409; standard axioms only, no named inputs).
    Hecke's functional equation reads `Λ(ψ, 4 − t) = W·Λ(ψ̄, t)`, so two things are needed.
    - **`ψ̄` gives the same function.** The coefficients of `L_RS` are real: `aₙb̄ₙ = cₙ(g)bₙ ∈ ℤ`
@@ -526,8 +535,8 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
      in the other three conventions, `s = −i` and `χ̄_f` (`completedRS_four_sub_tateW_all`).
    So the `−1` found analytically, by unfolding the dual integral at the two cusp orbits of `Γ₀(144)`
    (5(c)), and the `−1` given by Tate's local constants (S68) are the same number, now as one Lean
-   statement. What remains between this and `L(ψ, s)` itself is the ideal-theoretic sum over `ℤ[ζ₁₂]`
-   and the factors at 2 and 3 (5(d), not formalised).
+   statement. Layer 4 of 5(d) carries it to `L(ψ, s)` itself, as a sum over the ideals of `ℤ[ζ₁₂]`,
+   with nothing left over at 2 and 3 (`functional_equation_psi`, e3f20c3).
 
 ## Hecke over `K`: the parallel route
 
