@@ -293,6 +293,24 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Kummer-type congruences of `κ_l` at `p = 13` (no `A(l)` up to 231 is divisible by 13), as a
     hands-on `p`-adic `L`-function on the rationals side.
 
+### 1.19 The frame count is the Bergman kernel at `i`: frames → Eisenstein × CM → central values (2 Dec 2026)
+- **Statement.**
+  - Under the Cayley transform the frame coordinates of `γ ∈ SL₂(ℤ)` are `2β̄` and `2α`.
+  - `Σ_γ ᾱ^{−k}` is the shifted convolution of `θ²` (σ-type) against the CM form
+    `θ_k = ¼Σ α^k q^{Nα}`.
+  - It equals `(8π/(k−1)) Σ_f |f(i)|²/⟨f,f⟩`.
+  - `f(i) ∈ ℚ·(ϖ/π)^k`, and `L(f × θ_k, k) = 2^{2k−2}π^{k+1}|f(i)|²/(k−1)!`.
+  - Both sides vanish for `k ≡ 2 (4)`.
+- **Status.**
+  - Lean: the count, the even-energy weighted sum and the vanishing of moments
+    (`Hub/FrameCount.lean`).
+  - Numerical at `k = 12, 16, 20`: the kernel identity, the Chowla–Selberg values and the central-value
+    formula (`scripts/numerics/frame_bergman_at_i.py`).
+  - Write-up: `CS-FRAMES.md`.
+- **Classical link.** Petersson's kernel; Zagier 1977; Chowla–Selberg; BDP.
+- **Could parallel.** The same chain at conductor 6 is CS-PADIC §8a–8b. The Maass version with
+  `|u_j(i)|²` is a third case of the sign pattern.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

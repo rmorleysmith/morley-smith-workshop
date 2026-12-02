@@ -235,4 +235,85 @@ theorem card_framesSL (n : ℕ) (h0 : n ≠ 0) :
     · rw [ite_eq_left h, card_frames_three_mod_four (n := (n : ℤ)) (by omega)]
       simp
 
+
+/-! ### Lattice moments and the weighted frame sum
+
+The weight-`k` Bergman kernel of `SL₂(ℤ)` at the CM point `i` is `Σ_γ ᾱ(γ)^{−k}`, where
+`2α = (a + d) + i(b − c)`. Its arithmetic side groups by frame energy. -/
+
+/-- The `k`-th moment `Σ_{u² + v² = N} (u + vi)^k`, the `N`-th coefficient of `4θ_k`. -/
+noncomputable def latticeMoment (k : ℕ) (N : ℤ) : ℂ :=
+  ∑ᶠ w ∈ twoSq N, ((w.1 : ℂ) + w.2 * Complex.I) ^ k
+
+theorem I_pow_ne_one {k : ℕ} (hk : ¬ 4 ∣ k) : Complex.I ^ k ≠ 1 := by
+  rw [← Nat.div_add_mod k 4, pow_add, pow_mul, Complex.I_pow_four, one_pow, one_mul]
+  have h4 : k % 4 < 4 := Nat.mod_lt _ (by norm_num)
+  have h0 : k % 4 ≠ 0 := fun h => hk (Nat.dvd_of_mod_eq_zero h)
+  generalize k % 4 = r at h4 h0
+  interval_cases r
+  · exact absurd rfl h0
+  all_goals norm_num [Complex.ext_iff, pow_succ]
+
+/-- **Moments vanish off `4 ∣ k`.** Multiplication by `i` permutes the representations of `N`, so
+the moment equals `i^k` times itself. This is the lattice side of `f(i) = 0` for `k ≡ 2 (mod 4)`. -/
+theorem latticeMoment_eq_zero {k : ℕ} (hk : ¬ 4 ∣ k) (N : ℤ) : latticeMoment k N = 0 := by
+  set S := latticeMoment k N with hS
+  have hrot : S = Complex.I ^ k * S := by
+    rw [hS, latticeMoment, mul_finsum_mem]
+    refine finsum_mem_eq_of_bijOn (fun w : ℤ × ℤ => (w.2, -w.1)) ⟨?_, ?_, ?_⟩ ?_
+    · rintro ⟨u, v⟩ h
+      simp only [twoSq, Set.mem_ofPred_eq] at h ⊢
+      linarith
+    · rintro ⟨u, v⟩ - ⟨u', v'⟩ - h
+      simp only [Prod.mk.injEq, neg_inj] at h
+      simp [h.1, h.2]
+    · rintro ⟨u, v⟩ h
+      refine ⟨(-v, u), ?_, by simp⟩
+      simp only [twoSq, Set.mem_ofPred_eq] at h ⊢
+      linarith
+    · rintro ⟨u, v⟩ -
+      have e : (u : ℂ) + v * Complex.I = Complex.I * ((v : ℂ) + ((-u : ℤ) : ℂ) * Complex.I) := by
+        push_cast
+        ring_nf
+        rw [Complex.I_sq]
+        ring
+      simp only
+      rw [e, mul_pow]
+  have : (1 - Complex.I ^ k) * S = 0 := by linear_combination hrot
+  rcases mul_eq_zero.1 this with h | h
+  · exact absurd (sub_eq_zero.1 h).symm (I_pow_ne_one hk)
+  · exact h
+
+/-- The frame map `(a, b, c, d) ↦ ((a − d, b + c), (a + d, b − c))` on the ambient type. -/
+def frameMap (g : ℤ × ℤ × ℤ × ℤ) : (ℤ × ℤ) × (ℤ × ℤ) :=
+  ((g.1 - g.2.2.2, g.2.1 + g.2.2.1), (g.1 + g.2.2.2, g.2.1 - g.2.2.1))
+
+theorem frameMap_bijOn (n : ℤ) : Set.BijOn frameMap (frames n) (matched n) := by
+  refine ⟨fun g hg => ((framesEquiv n) ⟨g, hg⟩).2, ?_, ?_⟩
+  · rintro ⟨a, b, c, d⟩ - ⟨a', b', c', d'⟩ - h
+    simp only [frameMap, Prod.mk.injEq] at h
+    simp only [Prod.mk.injEq]
+    omega
+  · intro w hw
+    exact ⟨((framesEquiv n).symm ⟨w, hw⟩).1, ((framesEquiv n).symm ⟨w, hw⟩).2,
+      congrArg Subtype.val ((framesEquiv n).apply_symm_apply ⟨w, hw⟩)⟩
+
+/-- **Weighted frame sum, even energy.** For even `n`, summing `(2α)^k = ((a + d) + (b − c)i)^k`
+over the matrices of frame energy `n` gives `r₂(n)` times the `k`-th moment at `n + 4`: one energy
+shell of the Bergman kernel at `i` is a product of an Eisenstein coefficient and a CM coefficient. -/
+theorem frame_moment_even {n : ℤ} (hn : Even n) (k : ℕ) :
+    ∑ᶠ g ∈ frames n, (((g.1 + g.2.2.2 : ℤ) : ℂ) + ((g.2.1 - g.2.2.1 : ℤ) : ℂ) * Complex.I) ^ k =
+      (Nat.card (twoSq n) : ℂ) * latticeMoment k (n + 4) := by
+  have hb := finsum_mem_eq_of_bijOn
+    (f := fun g : ℤ × ℤ × ℤ × ℤ => (((g.1 + g.2.2.2 : ℤ) : ℂ) + ((g.2.1 - g.2.2.1 : ℤ) : ℂ) * Complex.I) ^ k)
+    (g := fun w : (ℤ × ℤ) × (ℤ × ℤ) => ((w.2.1 : ℂ) + w.2.2 * Complex.I) ^ k)
+    frameMap (frameMap_bijOn n) (fun _ _ => rfl)
+  rw [hb, matched_eq_prod_of_even hn]
+  have h1 := twoSq_finite n
+  have h2 := twoSq_finite (n + 4)
+  rw [finsum_mem_eq_finite_toFinset_sum _ (h1.prod h2), latticeMoment,
+    finsum_mem_eq_finite_toFinset_sum _ h2, Nat.card_coe_set_eq, Set.ncard_eq_toFinset_card _ h1]
+  rw [show (h1.prod h2).toFinset = h1.toFinset ×ˢ h2.toFinset by ext; simp, Finset.sum_product]
+  simp [Finset.sum_const, nsmul_eq_mul]
+
 end TauTrack.Hub.FrameCount
