@@ -1,9 +1,33 @@
 name: check
 
+# The check builds only Workshop/ (the comparator results), so it runs only when those files,
+# the build configuration or the check scripts change. tau-track and docs are not built here.
 on:
   push:
+    paths:
+      - 'Workshop/**'
+      - 'Workshop.lean'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'lean-toolchain'
+      - 'scripts/check.sh'
+      - 'scripts/validate-yaml.py'
+      - '.github/workflows/check.yml'
   pull_request:
+    paths:
+      - 'Workshop/**'
+      - 'Workshop.lean'
+      - 'lakefile.toml'
+      - 'lake-manifest.json'
+      - 'lean-toolchain'
+      - 'scripts/check.sh'
+      - 'scripts/validate-yaml.py'
+      - '.github/workflows/check.yml'
   workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   check:
