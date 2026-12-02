@@ -382,7 +382,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - In genus-one Cayley terms, Liouville's map is the multiplier-2, energy-0 frame `P̃ = 2(1 − i)`.
 - **Status.** Lean: `Hub/LiouvilleZeta12.lean`, `SiegelLinks.liouville_frame` (90e7b76, a898c73).
 - **Classical link.** `2 = −i(1 + i)²` ramifies in `ℚ(i)` and is inert in `ℚ(√−3)`, so in `ℚ(ζ₁₂)`,
-  `2 = 𝔭²` with residue degree 2. This is the prime that S69's `L(ψ)` over ideals of `ℤ[ζ₁₂]` sees at 2.
+  `2 = 𝔭²` with residue degree 2. It is the unique prime above 2 of `ℤ[ζ₁₂]`, the ring over whose ideals S69 writes `L(ψ)`.
 - **Could parallel.**
   - The other quaternary forms of level 12 (`x² + 3y² + 3z² + 9w²`, …) through the primes above 3.
   - Hecke operators at inert primes for `U(2)` over `ℚ(√−3)`.
