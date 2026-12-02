@@ -476,9 +476,19 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
            `(1 + x)J₁ = −13824·144^s·144^{1−2s}·2L(2s − 1, η)Σ aₙ(g)b̄ₙ(4πn)^{−s−1}Γ(s + 1)`.
          - Together (`integral_dual_unfolded`, `Re s > 5/2`, axioms `propext`, `Classical.choice`,
            `Quot.sound`): `(1 + x)∫_{D₁₄₄} f₁f̄₂y²E'(144z, s)` is the sum of the two.
-       - (f) the constants, giving `W = −1`.
-   - **5(d) Assembly.** The dual Dirichlet series should come out as `W`, times Euler factors at 2
-     and 3, times `D̄`. With the stage-0 identity `L(ψ, s) = (1 + 27·9^{−s}) L(2s − 3, χ₋₄) D(s)`
+       - (f) **done 2 Dec 2026** (`S69/DualSign`, 41e2b1b): the constants, giving `W = −1`.
+         `cₙ(h)b̄ₙ = 0` for every `n` (`h` on `n ≡ 5 (12)`, `coeff_eta26Series_five`), so both orbit
+         sums are `Σ aₙb̄ₙ(…)`; with `12^{1−2s} = 12·144^{−s}`, `144^s·144^{1−2s} = 144·144^{−s}` and
+         `82944·12(1 + 3x) + 13824·144 = 144³(1 + x)`, and `1 + x ≠ 0` for `Re s > 1/2`:
+         **`∫ f₁f̄₂y²E'(144z, s) = −144^{3−s}·2L(2s − 1, η)Σ aₙb̄ₙ(4πn)^{−s−1}Γ(s + 1)`**
+         (`integral_dual_closed`). Hence `Λ_I(φ_η', s) = −144³·144^{−2s}Λ_I(φ_η, s)` for every `s`
+         (`shimuraΛ_symplFT_eta`, identity theorem), and the completed Rankin–Selberg function
+         `Λ_RS(s) = 144^{−s}Λ_I(φ_η, s) = 144^sπ^{−s}Γ(s)·2L(2s − 1, η)Σ aₙb̄ₙ(4πn)^{−(s+1)}Γ(s + 1)`
+         (`rsΛ_eq`, `Re s > 5/2`) is entire with **`Λ_RS(2 − s) = −Λ_RS(s)`** (`rsΛ_two_sub`).
+         Standard axioms only, no named inputs. This is the `W = −1` of the cusp-by-cusp check.
+   - **5(d) Assembly.** The FE of the Rankin–Selberg function is in Lean (`rsΛ_two_sub`, sign `−1`);
+     what remains is to identify `L(2s − 1, η)Σ aₙb̄ₙ n^{−s−1}` with `L(ψ, s + 1)` (Euler factors at 2
+     and 3). With the stage-0 identity `L(ψ, s) = (1 + 27·9^{−s}) L(2s − 3, χ₋₄) D(s)`
      (its good-prime part is 1(a); the factors at 2 and 3 are still to be done in Lean), this gives
      `Λ(ψ, 4 − s) = W Λ(ψ, s)`.
 6. **The sign.** Show that the `W` of stage 5 is `−1`, and that it equals Tate's `tateW` of
