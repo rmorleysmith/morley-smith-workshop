@@ -1068,4 +1068,129 @@ theorem tsum_Psi1_eq {s : ℂ} (hs : 3 / 2 < s.re) (u : ℍ) :
     scl 144 s * ((1 + scl 3 s) * ∑' w, psi1 w * tT u s w) by ring, hrec, hA]
   ring
 
+/-! ### The orbit of `1/36`: the unfolding -/
+
+open DualEtaIds in
+/-- `F″ = f₂ + 8i f₂(4u)`, with `A₁f₂(σu) = 2(36u + 1)³ F″(u)` (`shiftAvg_three_four_sigma`). -/
+noncomputable def fDual1 (u : ℍ) : ℂ := f2C u + 8 * I * f2C (4 * u)
+
+theorem denom_sigma36 (u : ℍ) : denom DualEtaIds.sigma36 u = 36 * (u : ℂ) + 1 := by
+  rw [ModularGroup.denom_apply]
+  simp [DualEtaIds.sigma36]
+
+/-- **The orbit-`1/36` integrand at `σu`**: the powers of `36u + 1` cancel,
+`D₁(σu) = −2i · 144^s · g(u) \overline{F″(u)} y² Σ Ψ₁ T`. -/
+theorem dualIntegrand_orbit1_sigma (s : ℂ) (u : ℍ) :
+    dualIntegrand f1G (shiftAvg 3 4 eta26Form) phi1 s (DualEtaIds.sigma36 • u) =
+      -2 * I * (144 : ℂ) ^ s *
+        (pairing 2 f1G fDual1 u * ((u.im : ℂ))⁻¹ * ∑' p, Psi1 p * tT u s p) := by
+  have hB : (36 * (u : ℂ) + 1) ≠ 0 := DualEtaIds.thirtysix_mul_add_one_ne_zero u.im_pos
+  have hcB : conj (36 * (u : ℂ) + 1) ≠ 0 := (map_ne_zero _).mpr hB
+  have hn : ((Complex.normSq (36 * (u : ℂ) + 1) : ℝ) : ℂ) =
+      (36 * (u : ℂ) + 1) * conj (36 * (u : ℂ) + 1) := (Complex.mul_conj _).symm
+  have hy : (u.im : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr u.im_pos.ne'
+  unfold dualIntegrand pairing
+  rw [wSeries_phi1_sigma, DualEtaIds.f1G_sigma, DualEtaIds.shiftAvg_three_four_sigma,
+    ModularGroup.im_smul_eq_div_normSq, denom_sigma36]
+  simp only [map_mul, map_pow, map_add, Complex.conj_I, map_ofNat, map_one, fDual1]
+  push_cast
+  rw [hn]
+  field_simp
+  simp only [map_add, map_mul, map_one, map_ofNat]
+  ring
+
+/-- **The orbit-`1/36` integral after `σ`**: for `Re s > 3/2`,
+`(1 + 3^{1−2s}) J₁ = −13824 · 144^s · 144^{1−2s} ∫_{D₁₄₄} g \overline{F″} y³ · y^{−1} E(u, s)`. -/
+theorem integral_orbit1_eq {s : ℂ} (hs : 3 / 2 < s.re) :
+    (1 + scl 3 s) * ∫ z in domainN 144, dualIntegrand f1G (shiftAvg 3 4 eta26Form) phi1 s z =
+      -13824 * (144 : ℂ) ^ s * scl 144 s *
+        ∫ u in domainN 144, pairing 2 f1G fDual1 u * ((u.im : ℂ))⁻¹ *
+          ∑' v, shimuraTerm u etaShimura s v := by
+  rw [← setIntegral_domainN_comp_Gamma0_12 DualEtaIds.sigma36_mem_Gamma0
+      (dualIntegrand_shiftAvg_invariant phi1_shear_eigen 3 4 s),
+    ← integral_const_mul, ← integral_const_mul]
+  refine integral_congr_ae (Filter.Eventually.of_forall fun u ↦ ?_)
+  simp only
+  rw [dualIntegrand_orbit1_sigma]
+  have h := tsum_Psi1_eq hs u
+  linear_combination (-2 * I * (144 : ℂ) ^ s * (pairing 2 f1G fDual1 u * ((u.im : ℂ))⁻¹)) * h +
+    13824 * (144 : ℂ) ^ s * scl 144 s * (pairing 2 f1G fDual1 u * ((u.im : ℂ))⁻¹) *
+      (∑' v, shimuraTerm u etaShimura s v) * I_sq
+
+/-- **Only `f₂` survives in `F″`**: the piece `8i f₂(4u)` carries the phase `i` under
+`u ↦ u + 1/4`. -/
+theorem integral_fDual1_shimura {s : ℂ} (hs : 3 / 2 < s.re) :
+    ∫ u in domainN 144, pairing 2 f1G fDual1 u * ((u.im : ℂ))⁻¹ *
+        ∑' v, shimuraTerm u etaShimura s v =
+      ∫ u in domainN 144, pairing 2 f1G eta26Form u * ((u.im : ℂ))⁻¹ *
+        ∑' v, shimuraTerm u etaShimura s v := by
+  have hpt : ∀ u, dualIntegrand f1G fDual1 etaPhi s u =
+      dualIntegrand f1G eta26Form etaPhi s u +
+        (-8 * I) * dualIntegrand f1G (f2s 4 (by norm_num)) etaPhi s u := by
+    intro u
+    simp only [dualIntegrand_etaPhi_eq, fDual1, f2s_apply, DualEtaIds.eta26Form_eq_f2C, map_add,
+      map_mul, Complex.conj_I, map_ofNat, Nat.cast_ofNat]
+    ring
+  have i1 := integrableOn_dualIntegrand f1G eta26Form norm_etaPhi_le hs
+  have i2 := integrableOn_dualIntegrand f1G (f2s 4 (by norm_num)) norm_etaPhi_le hs
+  have i2' : IntegrableOn (fun u ↦ (-8 * I) * dualIntegrand f1G (f2s 4 (by norm_num)) etaPhi s u)
+      (domainN 144) := i2.const_mul _
+  have z := integral_f2s_eq_zero f1G_mem_functionCharSpace 4 3 (by norm_num) (by norm_num)
+      (exp_ne_one (3 * 1) (by norm_num)) (f1G_vadd' 3) s
+  have hD : ∫ u in domainN 144, dualIntegrand f1G fDual1 etaPhi s u =
+      ∫ u in domainN 144, dualIntegrand f1G eta26Form etaPhi s u := by
+    rw [integral_congr_ae (Filter.Eventually.of_forall hpt), integral_add i1 i2',
+      integral_const_mul, z, mul_zero, add_zero]
+  simp_rw [shimura_eq_dual]
+  rw [integral_const_mul, integral_const_mul, hD]
+
+/-- **Shimura's unfolding for `(g, f₂)`** at level 144 with character `η`, `Re s > 5/2`. -/
+theorem integral_shimura_g_f2 {s : ℂ} (hs : 5 / 2 < s.re) :
+    ∫ z in domainN 144, pairing 2 f1G eta26Form z * ((z.im : ℂ))⁻¹ *
+        ∑' v, shimuraTerm z etaShimura s v =
+      2 * LSeries (fun m ↦ etaShimura m) (2 * s - 1) *
+        ∑' n : ℕ, (qExpansion 1 f1G).coeff n * conj ((qExpansion 1 eta26Form).coeff n) *
+          ((1 / (4 * π * n : ℝ) : ℂ) ^ (s + 1) * Gamma (s + 1)) := by
+  have e : s + ((2 : ℕ) : ℂ) - 1 = s + 1 := by push_cast; ring
+  have h := integral_shimura_eq (N := 144) (k := 2) f1G_mem_functionCharSpace
+    eta26Form_mem_functionCharSpace
+    (isQSeries_cuspForm (one_mem_strictPeriods (width_Gamma1 144)) f1G)
+    (isQSeries_cuspForm (one_mem_strictPeriods (width_Gamma1 12)) eta26Form)
+    (qExpansion_coeff_zero_cuspForm (one_mem_strictPeriods (width_Gamma1 144)) f1G)
+    etaShimura etaShimura_unit (by linarith)
+    (lintegral_shimuraG_ne_top_of_width (k := 2) (width_Gamma1 144) (width_Gamma1 12)
+      f1G eta26Form hs)
+    (summable_shimura_coeff (k := 2) (width_Gamma1 144) (width_Gamma1 12) f1G eta26Form hs)
+  rw [e] at h
+  exact h
+
+/-- **The orbit of `1/36`** (piece (e)): for `Re s > 5/2`,
+`(1 + 3^{1−2s}) J₁ = −13824 · 144^s · 144^{1−2s} · 2 L(2s − 1, η) Σ aₙ(g) b̄ₙ (4πn)^{−s−1} Γ(s + 1)`. -/
+theorem integral_orbit1 {s : ℂ} (hs : 5 / 2 < s.re) :
+    (1 + scl 3 s) * ∫ z in domainN 144, dualIntegrand f1G (shiftAvg 3 4 eta26Form) phi1 s z =
+      -13824 * (144 : ℂ) ^ s * scl 144 s *
+        (2 * LSeries (fun m ↦ etaShimura m) (2 * s - 1) *
+          ∑' n : ℕ, (qExpansion 1 f1G).coeff n * conj ((qExpansion 1 eta26Form).coeff n) *
+            ((1 / (4 * π * n : ℝ) : ℂ) ^ (s + 1) * Gamma (s + 1))) := by
+  rw [integral_orbit1_eq (by linarith), integral_fDual1_shimura (by linarith),
+    integral_shimura_g_f2 hs]
+
+/-! ### The dual integral -/
+
+/-- **The dual integral unfolded** (pieces (b)–(e)): for `Re s > 5/2`,
+`(1 + 3^{1−2s}) ∫_{D₁₄₄} f₁ f̄₂ y² E'(144z, s)` is the orbit-`0` term with `g + h` plus the
+orbit-`1/36` term with `g`, each `2 L(2s − 1, η)` times a Rankin–Selberg sum against `f₂`. -/
+theorem integral_dual_unfolded {s : ℂ} (hs : 5 / 2 < s.re) :
+    (1 + scl 3 s) * ∫ z in domainN 144, dualIntegrand f1Form eta26Form dualPhi s z =
+      -82944 * scl 12 s * (1 + 3 * scl 3 s) *
+          (2 * LSeries (fun m ↦ etaShimura m) (2 * s - 1) *
+            ∑' n : ℕ, (qExpansion 1 (f1G + f1H)).coeff n *
+              conj ((qExpansion 1 eta26Form).coeff n) *
+                ((1 / (4 * π * n : ℝ) : ℂ) ^ (s + 1) * Gamma (s + 1))) +
+        -13824 * (144 : ℂ) ^ s * scl 144 s *
+          (2 * LSeries (fun m ↦ etaShimura m) (2 * s - 1) *
+            ∑' n : ℕ, (qExpansion 1 f1G).coeff n * conj ((qExpansion 1 eta26Form).coeff n) *
+              ((1 / (4 * π * n : ℝ) : ℂ) ^ (s + 1) * Gamma (s + 1))) := by
+  rw [integral_dual_f1_orbits (by linarith), mul_add, integral_orbit0 hs, integral_orbit1 hs]
+
 end TauTrack.S69.DualUnfold
