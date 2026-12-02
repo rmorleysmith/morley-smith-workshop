@@ -432,3 +432,53 @@ Asserted in `scripts/numerics/siegel_count_norms.py` (PARI via cypari2). Not in 
   - A proof of the parity halving and of (B).
   - The explicit coset in `Cl(K)` and its multiplicity.
   - The generating function over all `E` as a sum of Hilbert-modular CM forms.
+
+### 11.6 The count over `ℚ(ζ₁₂)` and `ℚ(ζ₈)` (2 Dec 2026, night)
+Asserted in `scripts/numerics/siegel_count_cyclotomic.py`. Not in Lean.
+- **Which energies.** `F = ℚ(√3)` (so `K = ℚ(√3, i) = ℚ(ζ₁₂)`) comes from the spectra with
+  `D = 3f²`, and `F = ℚ(√2)` (so `K = ℚ(ζ₈)`) from `D = 2f²`. Here `ℤ[i][E]` is never the maximal
+  order: `ℤ[i, √3]` has index 2 in `ℤ[ζ₁₂]`.
+- **The exact count, by generators.**
+  - Let `𝔞O_K` and `𝔟_E = 𝔞O_K/c(𝔞O_K)` be as in §11.5, and `m = e(e + 4)`.
+  - A generator `w` of `𝔫𝔟_E` with `w·c(w) = m` gives back `𝒱(w) = (x y; y z)`, where `w = x + yγ` and
+    `βz = β̄x + (c − a)y`.
+  - Then `N(E)/32` is the number of such `w`, over the ideals `𝔫` with `𝔫c(𝔫) = (m)`, for which
+    `𝒱(w)` is Gaussian-integral with `𝒱(w) ≡ Ē (mod 2)`.
+  
+  Asserted for every Hermitian `E` with `D = 3f²`, `t ≤ 40` (3168 energies, 80 with `N > 0`), and
+  `D = 2f²`, `t ≤ 30` (2868 energies, 376 with `N > 0`), against a direct count of `𝒱`. This confirms
+  the bijection `𝒱 ↔ w` of §11.5 for non-maximal orders and with the parity condition.
+- **`ℚ(ζ₁₂)`: the prime above 2 decides.**
+  - Let `𝔭 = (1 + i)`, the unique prime of `ℤ[ζ₁₂]` above 2, with `𝔭² = (2)`. It is the prime of
+    Liouville's step (§11.3, L3).
+  - Each ideal `𝔫` carries 12 generators of exact norm `m`. The number that survive is:
+    - 0 when `𝔫` is prime to `𝔭` (3248 ideals);
+    - 0 or 4 when `v_𝔭(𝔫) = 2` (the four are `±w, ±iw`);
+    - all 12 when `v_𝔭(𝔫) = 5`.
+  - So only `m = e(e + 4)` divisible by `𝔭²` contributes, and the `ℚ(√3)` spectra are sparse.
+  - `D = 12` itself never contributes for `t ≤ 40`. The nonzero spectral sums `Σ N(E)/32` for
+    `t ≤ 40` are, as `(t, d): value`:
+    `(8, 4): 64`, `(20, 52): 128`, `(24, 36): 64`, `(32, 64): 192`, `(32, 148): 256`,
+    `(32, 244): 128`, `(40, 292): 128`.
+  - Example: at `(8, 4)` the energy has eigenvalue `e = 4 + 2√3`, and
+    `m = e(e + 4) = 4(11 + 6√3)` with `N_{F/ℚ}(11 + 6√3) = 13`. The two primes of `ℤ[ζ₁₂]` above
+    `11 + 6√3` give 24 generators, of which 8 survive: `N(E)/32 = 8`.
+- **`ℚ(ζ₈)`.** Here `2 = 𝔮⁴` is totally ramified and `μ = μ₈`. The surviving generators per ideal
+  are:
+  - 0 or 2 when `v_𝔮(𝔫) = 0`;
+  - 0, 2 or 4 when `v_𝔮(𝔫) = 2`;
+  - 4 or 8 when `v_𝔮(𝔫) = 4`;
+  - 8 when `v_𝔮(𝔫) = 11`.
+  
+  The survivors always form a subgroup orbit `{±1}`, `μ₄` or `μ₈`, growing with the power of the
+  prime above 2.
+- **Reading.**
+  - The parity condition (integrality of `S = MMᵀ`) is a congruence on the generator at the prime
+    above 2. So the count over `K` is an ideal count weighted by a function of the generator modulo
+    a power of that prime: a combination of Hecke characters of `K` of 2-power conductor.
+  - For `ℚ(ζ₁₂)` these are characters of `(ℤ[ζ₁₂]/𝔭^k)^×/μ₁₂`. The prime is S69's (the `L(ψ)` of
+    S69 runs over the ideals of `ℤ[ζ₁₂]`) and Liouville's.
+- **Open.**
+  - The exact congruence deciding 0 versus 4 (`ℚ(ζ₁₂)`) and 0/2/4 (`ℚ(ζ₈)`), i.e. the Hecke
+    characters.
+  - A proof of the bijection (§11.5 argument plus the parity translation).

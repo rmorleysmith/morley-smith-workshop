@@ -427,8 +427,11 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Genus one is `r₂(n(n + 4))`, the theta series of `ℤ[i]`.
 - **Could parallel.**
   - The hexagonal frame at `ρI₂` with `ℚ(√D, √−3)` and `e(e + 12)`.
-  - `D = 12` gives `ℚ(ζ₁₂)`, the S67/S69 field: the energies whose spectral field is `ℚ(√3)` count
-    ideals of `ℤ[ζ₁₂]`.
+  - `ℚ(√3)` gives `K = ℚ(ζ₁₂)`, the S67/S69 field (CS-FRAMES §11.6, asserted).
+    - The energies with spectral field `ℚ(√3)` count generators of ideals of `ℤ[ζ₁₂]` of relative
+      norm `e(e + 4)`, weighted by a congruence at `𝔭 = (1 + i)`.
+    - Ideals prime to `𝔭` never contribute, so `D = 12` itself is empty.
+    - `𝔭` is the prime of Liouville's step (1.23).
 
 ## 2. Index of earlier key facts
 
