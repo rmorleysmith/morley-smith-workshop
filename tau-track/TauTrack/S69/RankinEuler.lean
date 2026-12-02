@@ -152,11 +152,12 @@ noncomputable def cAB (p k : ℕ) : ℂ :=
 
 /-- **The Satake polynomial** `S_p(x) = 1 − e₁x + e₂x² − e₃x³ + e₄x⁴ = ∏ᵢⱼ(1 − αᵢβⱼx)`. -/
 noncomputable def satakeP (p : ℕ) (x : ℂ) : ℂ :=
-  let s := coeffA w24 w24_rel p
-  let P := (chi12 p : ℂ) * p
-  let σ := coeffB w24 w24_rel p
-  let Q := (chiM3 p : ℂ) * p ^ 2
-  1 - e₁ s σ * x + e₂ s P σ Q * x ^ 2 - e₃ s P σ Q * x ^ 3 + e₄ P Q * x ^ 4
+  1 - e₁ (coeffA w24 w24_rel p) (coeffB w24 w24_rel p) * x +
+    e₂ (coeffA w24 w24_rel p) ((chi12 p : ℂ) * p) (coeffB w24 w24_rel p) ((chiM3 p : ℂ) * p ^ 2) *
+      x ^ 2 -
+    e₃ (coeffA w24 w24_rel p) ((chi12 p : ℂ) * p) (coeffB w24 w24_rel p) ((chiM3 p : ℂ) * p ^ 2) *
+      x ^ 3 +
+    e₄ ((chi12 p : ℂ) * p) ((chiM3 p : ℂ) * p ^ 2) * x ^ 4
 
 /-- **The local identity at a point**: `S_p(x) · Σ a_{pᵏ}b_{pᵏ}xᵏ = 1 − χ₋₄(p)p³x²`. -/
 theorem satakeP_mul_tsum (p : ℕ) [Fact p.Prime] (h5 : 5 ≤ p) (x : ℂ)
