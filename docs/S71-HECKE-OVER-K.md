@@ -69,6 +69,46 @@ functional equation from upstream when it lands. Our own route remains as the ch
   series. What we are looking for is how far "every Hecke character of a biquadratic CM field
   is a Rankin–Selberg product" holds, and what measures the failure.
 
+**S71.3, refined (2 Dec 2026, worked by hand; elementary, to be checked against the literature).**
+
+*Notation.* `K = ℚ(ζ₁₂)`, `σ₁ = gal5` fixes `K₁ = ℚ(i)`, `σ₂ = gal7` fixes `K₂ = ℚ(ω)`, and
+`σ₁σ₂ = gal11 = c` is complex conjugation. For an ideal function `χ` of `K`, write
+`χ|_{Kⱼ}(𝔟) := χ(𝔟𝓞_K)`. Then `χ(𝔞)χ(σⱼ𝔞) = χ|_{Kⱼ}(N_{K/Kⱼ}𝔞)`, because
+`𝔞·σⱼ𝔞 = (N_{K/Kⱼ}𝔞)𝓞_K`.
+
+- **The square always splits.** Suppose `χχ^c = N^w`, i.e. `χ(c𝔞) = \overline{χ(𝔞)}` and
+  `|χ(𝔞)|² = N𝔞^w`. This holds for Jacobi-sum characters and for our `ψ`. Then `σ₂ = σ₁c` gives
+  `χ(σ₁𝔞)χ(σ₂𝔞) = N𝔞^w`, and so
+  **`χ(𝔞)² = χ|_{K₁}(N₁𝔞) · χ|_{K₂}(N₂𝔞) · N𝔞^{−w}`**.
+  - `χ²` is a product of pullbacks from `ℚ(i)` and `ℚ(ω)`, with explicit factors: the
+    restrictions of `χ` to the two subfields.
+  - So `L(χ², s)` is a Rankin–Selberg product for every such `χ`.
+- **The obstruction for `χ` itself is 2-torsion.** It is the class of `χ` in
+  `A / (A^{σ₁} · A^{σ₂})`, where `A` is the group of such characters, and the identity above shows
+  it is killed by 2.
+  - `σ`-invariant characters are norm pullbacks. For a cyclic `Gal(K/Kⱼ)` this uses
+    `Ĥ⁻¹(G, C_K) = 0` from class field theory.
+  - The condition `(1 − σ₁)(1 − σ₂)χ = 1` that one might expect as a test is just purity, so it is
+    automatic.
+- **What this changes.** The S69 route (Rankin–Selberg, finite unit groups only) reaches every
+  `χ²` and every factoring `χ`. Hecke over `K` is needed only for the 2-torsion residue.
+
+*Lean steps, on our own objects (no upstream functional equation needed):*
+- (a) **Generic local Mackey identity.** For multiplicative `a` on the ideals of `ℤ[i]` and `b` on
+  those of `ℤ[ω]`, and `p ≥ 5`:
+  `∏_{𝔓 ∣ p}(1 − a(N₁𝔓)b(N₂𝔓)T^{f}) = ∏_{α, β}(1 − αβT)` over the Satake roots of `a` and `b`
+  at `p`. This generalises `PsiPrimes.localIdentity` from `(Φ₁, Φ₂)` to every pair.
+- (b) `normCoeff(a∘N₁ · b∘N₂) = ` the Rankin–Selberg convolution of the coefficients, at every
+  `n` coprime to 6 (and at 2, 3 by the conductor). This generalises `normCoeff_psi_eq`.
+- (c) The square identity on the ideals of `ℤ[ζ₁₂]`, and `L(χ²)` as a Rankin–Selberg product for
+  every self-dual `χ`.
+- (d) Test cases: the Jacobi-sum characters `J(a, b)` of `F₁₂`. Decide which `J` factor
+  themselves, which is the 2-torsion class, by exact arithmetic.
+- (e) Further generalisations, as questions for now:
+  - `ℚ(ζ₈) = ℚ(i)ℚ(√−2)`, the other cyclotomic biquadratic CM field;
+  - multiquadratic CM fields, e.g. `ℚ(ζ₂₄)` with group `(ℤ/2)³`: is `χ^{2^{r−1}}` always a
+    product of pullbacks?
+
 **S71.4. Hecke's twisted theta inversion for imaginary quadratic and biquadratic `K`.**
 - Our `TwistTheta` (S69 stage 2) is the rank-2 lattice case with the linear harmonic factor
   `cz̄ + d`.
