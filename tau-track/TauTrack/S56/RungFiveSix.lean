@@ -17,7 +17,7 @@ Towards `Σ_{α ∈ 1 + 3ℤ[ω]} α⁵·q^{N(α)} = η(3z)²η(9z)²·(9E₄(9z
   Borweins' `a = Θ_hex`, `b = P³/P₃`, `c = 3x^{1/3}P₃³/P`: Jacobi's series `Σ(−1)^k k x^{k(k−1)/2}`
   sorted by `k mod 3`.
 
-S56 stage 1(c), `k = 5` (`docs/S56-PLAN.md`); the owner's request of 28 Nov 2026.
+S56 stage 1(c), `k = 5` (`docs/S56-PLAN.md`); the author's request of 28 Nov 2026.
 -/
 
 open PowerSeries Finset

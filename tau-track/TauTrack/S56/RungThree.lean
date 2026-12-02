@@ -22,7 +22,7 @@ exponent (`thetaD_ser`):
 
 Then `P²ψ = 2A₁`, `P²φ = A₂` and the Leibniz rule reduce the rung to `3P²` times the Wronskian.
 
-S56 stage 1(c), `k = 3` (`docs/S56-PLAN.md`); the owner's request of 28 Nov 2026.
+S56 stage 1(c), `k = 3` (`docs/S56-PLAN.md`); the author's request of 28 Nov 2026.
 -/
 
 open PowerSeries Finset

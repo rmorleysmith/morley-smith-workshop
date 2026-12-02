@@ -21,7 +21,7 @@ With `x = q³`, `a = Θ_hex(x)`, `P₃ = P(x³)`, and `B(f, g) = f·θg − θf�
 With `A₂ = P²φ`, `2A₁ = P²ψ` the Leibniz rule gives
 `F₄/q = 2P²P₃²·a + 24·P·P₃·B(P, P₃)·a = 2P²P₃²·a³` (`quartic_combination`).
 
-S56 stage 1(c), `k = 4` (`docs/S56-PLAN.md`); the owner's request of 28 Nov 2026.
+S56 stage 1(c), `k = 4` (`docs/S56-PLAN.md`); the author's request of 28 Nov 2026.
 -/
 
 open PowerSeries Finset

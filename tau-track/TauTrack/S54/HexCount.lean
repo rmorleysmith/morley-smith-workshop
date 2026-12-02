@@ -18,7 +18,7 @@ With `LambertHex.lean` (`P·L = −Σ (−1)^k k x^{k(3k−1)/2}` for the Lamber
 `L = Σ_{d ∣ N} χ₋₃(d) x^N`) this gives `Θ_hex = 1 + 6L`: the number of points of norm `N` of the
 hexagonal lattice is `6·Σ_{d ∣ N} χ₋₃(d)`.
 
-S56 direction 4 (`docs/S56-PLAN.md`); the owner's request of 27 Nov 2026.
+S56 direction 4 (`docs/S56-PLAN.md`); the author's request of 27 Nov 2026.
 -/
 
 open PowerSeries Finset

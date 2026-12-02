@@ -20,7 +20,7 @@ here `T = Σ (−1)^k x^{k(2k−1)}` with its linear weight `D₄`:
   `θ·φ = θ(x²)²` (`thetaS_mul_phi`: the points `(m, n)` with `m + n` even are the plane turned by
   45°, the others cancel under `m ↔ n`), and Jacobi's `P³` at `−x` (`pent_neg_cube`).
 
-S56 direction 4 at `i` (`docs/S56-PLAN.md`); the owner's request of 27 Nov 2026.
+S56 direction 4 at `i` (`docs/S56-PLAN.md`); the author's request of 27 Nov 2026.
 -/
 
 open PowerSeries Finset

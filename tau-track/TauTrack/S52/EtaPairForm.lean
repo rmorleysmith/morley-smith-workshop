@@ -25,7 +25,7 @@ modular.
 * `qExpansion_etaPairCuspForm_eleven`: at `(11, 2)` the `q`-expansion is that of S48's
   `eta11Form`, the newform of level 11.
 
-S52 step 7(d), completed on the owner's direction of 27 Nov 2026 (`docs/S52-PROGRESS.md`).
+S52 step 7(d), completed on the author's direction of 27 Nov 2026 (`docs/S52-PROGRESS.md`).
 -/
 
 open UpperHalfPlane hiding I

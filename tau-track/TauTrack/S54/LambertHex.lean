@@ -19,7 +19,7 @@ With `L = Σ_{N ≥ 1} (Σ_{d ∣ N} χ₋₃(d)) x^N = Σ_{n ≥ 1} χ₋₃(n)
 No modular form, no Sturm bound and no arithmetic of `ℤ[ω]` is used: the count of the lattice is
 compared with the divisor sum through the pentagonal numbers.
 
-S56 direction 4 (`docs/S56-PLAN.md`); the owner's request of 27 Nov 2026.
+S56 direction 4 (`docs/S56-PLAN.md`); the author's request of 27 Nov 2026.
 -/
 
 open PowerSeries Finset
