@@ -298,6 +298,54 @@ Reading (a) of §8 holds. Script `scripts/numerics/zeta12_cm_square_roots.py` as
   in Lean (`TauTrack/Hub/FrameCount.lean`, `card_framesSL`): `16·(1⋆χ₋₄)(n)·(1⋆χ₋₄)(n+4)` matrices
   for even `n`. See STRUCTURES 1.17.
 
+## 8b. The square roots in exact arithmetic (2 Dec 2026, night)
+Script `scripts/numerics/zeta12_cm_exact.py` (13 s). It replaces the 90-digit sum of §8a by polynomial
+arithmetic over `ℚ`.
+- **Coordinates on `X₀(12)`.** Two eta quotients do all the work:
+  - `θ₁ = η(2z)η(12z)⁶/(η(4z)²η(6z)³)` has weight 1 and character `χ₋₃`, with a double zero at `∞` and
+    no other zeros;
+  - `t = η(4z)⁴η(6z)²/(η(2z)²η(12z)⁴)` is a Hauptmodul with its pole at `∞`.
+
+  So every form of weight `w` is `θ₁^w P(t)` with `P` a polynomial. The script asserts, from
+  `q`-expansions:
+  - `f₂ = θ₁³·t(t²−1)(t²−9)`;
+  - **`D t = −f₂/θ₁`**: the derivative of the Hauptmodul is our form;
+  - `(D − E₂/12)θ₁ = θ₁³B(t)` and `E₄ = θ₁⁴C(t)`, with `B` and `C` explicit polynomials.
+- **Derivatives as a recursion.** Zagier's modified derivatives `f_[r] = θ₁^{3+2r}P_r(t)` satisfy
+  `P_{r+1} = (3+2r)B P_r − P₀P_r′ − r(r+2)/144·C P_{r−1}`. With `E₂*` they give `δ^j f₂`. The script
+  checks this against `q`-series at `i/6` to 10⁻¹⁰⁰; it also matched §8a at all four points to 10⁻⁶⁵.
+- **The CM orbit** (asserted at 400 digits):
+  - the four values `t(τ_𝔞)` are the roots of **`t⁴ − 6t² − 24t − 3`** (a `D₄` field of discriminant
+    `−2⁶3³`);
+  - `E₂*/θ₁² = −24(1 + 5t + 3t² + t³)`;
+  - the period factor `u = θ₁π/(w₂ψ_E(𝔞)ϖ)` satisfies **`u² = 1/(16t)`**.
+
+  So `S(l)(π/ϖ)^{l−2} = Π(X_l)`. Here `X_l = (16t)^{−(l−3)/2}R_{(l−5)/2}(t)` lies in `ℚ[t]/(t⁴−6t²−24t−3)`,
+  and `Π(g) = Σ_𝔞 ζ₂₄^{ν(𝔞)}u_𝔞 g(t_𝔞)` is a fixed linear functional.
+- **The theorem-shaped facts** (exact over `ℚ`, `l = 7, …, 231`):
+  - **`X_l = κ_l·(t² + 2t − 3)` for `l ≡ 3 (4)`** and **`X_l = κ_l·(t² − 6t − 3)` for `l ≡ 1 (4)`**, with
+    `κ_l ∈ ℚ`.
+  - `Π(t² − 6t − 3) = 0`. This is where the sign `−1` zeros come from.
+  - `|Π(t² + 2t − 3)|² = 24√2/3^{1/4}` (numerical).
+  - **`L(χ_l, ½) = c_l · π^{l−1} · (ϖ/π)^{2l−4} · (24√2/3^{1/4}) · κ_l²`**, and `Q(l) = 9720κ_l²` matches every
+    value in §8a.
+  - `κ_l = ±2^a3^b A(l)`, with A(l) = 1, 1, 1, 7, 187, 11, 39937, 257117, 82703, 1041580057, …
+- **Why a line** `[rec]`. The only Möbius map preserving the four roots is `t ↦ (3 − t)/(1 + t)`. This is
+  the Atkin–Lehner involution `W₄` on `t`, checked numerically. It pairs the four CM points, and its
+  fixed points `1` and `−3` are the roots of `t² + 2t − 3`. A proof of the line for every `l` would go
+  through `W₄` and Shimura reciprocity; it is not done here.
+- **Primes.** 13, 29 and 37 never divide `A(l)` for `l ≤ 231`. Primes `≡ 3 (4)` (7, 11, 19, 23, 31) divide
+  it periodically. 17 also does, but 17 sits in the normalisation of this sum.
+  `13 ∤ A(l)` is the CM-side picture of §2's unit Katz branch at `p = 13`. Note that 89 and 109
+  (`≡ 1 (4)`) do divide some `A(l)`.
+- **Classical link.** The method of Rodriguez-Villegas–Zagier: Taylor coefficients at a CM point from
+  the differential equation of a Hauptmodul. Zagier's "1-2-3", §5, for the `f_[r]` recursion.
+- **What is ours.** The level-12 coordinates, the orbit polynomial, `u² = 1/(16t)`, the line
+  structure, and the sequence `A(l)` for `ℚ(ζ₁₂)`.
+- **Lean target.** The recursion and the statement "`X_l` lies on the line, for `l ≤ L`" are finite
+  polynomial identities over `ℚ`, so `decide`/`norm_num` can check them in principle. The real target
+  is the identity for all `l`, through `W₄`.
+
 ## 9. Facts for a note to Do (the owner writes any message)
 - Prop. 6.6.6 assumes that `ξ₁` satisfies Lemma 6.6.2 (i)–(iv). Theorems 6.5.1, 6.7.1 and 6.8.1 use
   Prop. 6.6.6 in their proofs (6.8.1 via "the proof of Theorem 6.7.1"), but do not list these

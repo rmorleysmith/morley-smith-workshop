@@ -272,6 +272,27 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   at the CM point `i`. These are the trivial-character, maximal-order relatives of §1.16. The
   divisor-sum (σ-type) side and the period side are the two ends of the same expansion.
 
+### 1.18 The square roots are coefficients on a line in a quartic field (2 Dec 2026)
+- **Statement.**
+  - On `X₀(12)`, take `θ₁ = η(2z)η(12z)⁶/(η(4z)²η(6z)³)` and the Hauptmodul
+    `t = η(4z)⁴η(6z)²/(η(2z)²η(12z)⁴)`. Then `D t = −η(2z)³η(6z)³/θ₁`.
+  - At the four CM points of §1.16, `t⁴ − 6t² − 24t − 3 = 0`, and the period factor `u` has `u² = 1/(16t)`.
+  - The sum becomes `Π(X_l)` with `X_l ∈ ℚ(t)` built by a polynomial recursion over `ℚ`. `X_l` lies on
+    `ℚ(t² + 2t − 3)` or `ℚ(t² − 6t − 3)` according to `l mod 4`, and `Π(t² − 6t − 3) = 0`.
+  - So `√L(χ_l, ½)` is the rational number `κ_l`, up to the period `π^{(l−1)/2}(ϖ/π)^{l−2}`, a fixed
+    constant and an `l`-smooth factor.
+- **Status.**
+  - Exact over `ℚ` for `l ≤ 231`; the CM-orbit identities numerically at 400 digits.
+  - `scripts/numerics/zeta12_cm_exact.py`; `CS-PADIC.md` §8b.
+  - The line for all `l` is open. The expected route is the Atkin–Lehner `W₄: t ↦ (3−t)/(1+t)`, the only
+    Möbius map preserving the orbit.
+- **Classical link.** Rodriguez-Villegas–Zagier: the differential equation of a Hauptmodul gives
+  Taylor coefficients at CM points. Zagier's modified derivatives. Shimura reciprocity.
+- **Could parallel.**
+  - A Lean proof of the recursion and of the line for each fixed `l`.
+  - Kummer-type congruences of `κ_l` at `p = 13` (no `A(l)` up to 231 is divisible by 13), as a
+    hands-on `p`-adic `L`-function on the rationals side.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
