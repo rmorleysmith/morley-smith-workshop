@@ -328,7 +328,7 @@ All of these are in Lean with the standard axioms (commits a898c73, 90e7b76).
   `ρ`, the vanishing of moments, Liouville's formula, the stabiliser, the energy as Cartan projection,
   and the meeting point with S62's Plücker coordinates.
 - **Open.**
-  - A closed formula for `#Sym(E)` (§11.4): the norm equations over `ℚ(√D)(i)`, summed over classes.
+  - A closed formula for `#Sym(E)` (§11.4); the norm route is §11.5.
   - `E` as a function of `Z = M(iI)` written out (`Y + XY⁻¹X + Y⁻¹ − 2 + i(XY⁻¹ − Y⁻¹X)`, from
     `S = MMᵀ`; not in Lean).
   - The spectral side in genus 2.
@@ -381,3 +381,54 @@ In Lean with the standard axioms (`Hub/SiegelCount.lean`). Asserted for `tr E �
   - So S65's Siegel series are not the tool for generic `E`. The reduction points instead to norm
     equations over the CM fields `ℚ(√D, i)`, which is the Hilbert-modular side (real multiplication
     by `ℚ(√D)` on the orbit points).
+
+### 11.5 The norm route: `N(E)` as an ideal count in `K = ℚ(√D, i)` (2 Dec 2026, night)
+Asserted in `scripts/numerics/siegel_count_norms.py` (PARI via cypari2). Not in Lean.
+- **Setting.** Let `E` be Hermitian over `ℤ[i]` with distinct eigenvalues, `D = tr² − 4 det` not a
+  square. Put `F = ℚ(√D)` and `K = F(i)`, a CM field over `F`, with `c` the complex conjugation
+  (`i ↦ −i`, fixing `F`). Write `e` for the eigenvalue as an element of `F` and `m = e(e + 4)`, which
+  is totally positive.
+  - `ℤ[i]²` with `E` acting is a module over `ℤ[i][E] ⊂ K`. Sending `e₁ ↦ 1` and
+    `e₂ ↦ γ = (e − E₀₀)/E₁₀` identifies it with an ideal `𝔞` of `K` on which `E` is multiplication
+    by `e` (Latimer–MacDuffee).
+  - Put `𝔟_E = 𝔞/c(𝔞)`. Then `N_{K/F}(𝔟_E) = 1`.
+- **Why norms (argument; not in Lean).**
+  - `𝒱` gives the antilinear map `V(v) = 𝒱v̄`. The condition `E𝒱 = 𝒱Ē` says `V` commutes with `E`.
+    So `V(k) = w·c(k)` on `K`, with `w = 𝒱₀₀ + 𝒱₁₀γ`.
+  - `V² = 𝒱𝒱̄ = 𝒱𝒱ᴴ` (as `𝒱` is symmetric) is multiplication by `w·c(w)`. So `𝒱𝒱ᴴ = E(E + 4)` becomes
+    `N_{K/F}(w) = m`: the genus-one equation `|v|² = n(n + 4)`, moved from `ℚ(i)/ℚ` to `K/F`.
+  - Integrality `V(𝔞) ⊆ 𝔞` is `w ∈ 𝔟_E`. Symmetry of `𝒱` is automatic, because the standard form is
+    `Tr_{K/ℚ(i)}(λ k c(l))` with `λ ∈ F`.
+  - Then `w ↦ 𝔫 = w𝔟_E⁻¹` turns solutions into integral ideals with `𝔫·c(𝔫) = (m)` in the class
+    `[𝔟_E]⁻¹`. Each ideal carries `|μ_K|` generators of exact norm `m`, since the norm-one units of
+    `K` are the roots of unity.
+- **(A) Per energy, asserted.** For all 344 energies with `tr E ≤ 11` and `D ≡ 1 (4)` squarefree
+  (`D = 5, 13, 17, 21, 29, 41, 69, 77, 89, 101, 105`; `h(K)` from 1 to 8):
+  `#{𝒱 : 𝒱 sym., 𝒱𝒱ᴴ = E(E + 4), E𝒱 = 𝒱Ē} = |μ_K|·#{𝔫 ⊂ O_K : 𝔫c(𝔫) = (m), 𝔫𝔟_E = (w), w c(w) = m}`.
+  The parity condition `𝒱 ≡ Ē (2)` keeps exactly half, so
+  `N(E)/32 = ½|μ_K|·#{such 𝔫}`.
+  The halving is observed, not explained.
+- **(B) The energies of one spectrum, asserted.** For `t ≤ 40` and `D ≡ 1 (4)` squarefree (2122
+  spectra, 307 discriminants): `#{E Hermitian over ℤ[i] : tr E = t, det E = d} = 8·h(K)/h(F)`, eight
+  times the relative class number `h⁻(K)`.
+  - The classes `[𝔟_E]` fill a coset in `Cl(K)`, with the same number of `E` in each class (8, 16
+    or 32 in the cases computed).
+  - So the spectral sum `Σ_{tr, det fixed} N(E)/32` is a constant times the number of ideals of
+    relative norm `(m)` in that coset. This is the class-group bookkeeping behind the ratios 16/32
+    seen first.
+- **Reading.**
+  - In genus one at `i`, the count is a coefficient of the theta series of `ℤ[i]`, the CM form for
+    `ℚ(i)/ℚ`.
+  - In genus two at `iI₂`, each spectral type `F = ℚ(√D)` gives the partial theta series of `K/F` for
+    one ideal class: weight-one CM Hilbert modular forms over `F`, evaluated at `e(e + 4)`. Summing the
+    classes against characters of `Cl(K)` gives Hecke L-functions of `K`.
+  - The real quadratic field is the field of real multiplication of the pair (orbit point, `iI₂`);
+    the CM field `ℚ(√D, i)` is its composite with the CM field of `E_i`.
+  - `D = 12` gives `K = ℚ(ζ₁₂)`, and `D = 8` gives `K = ℚ(ζ₈)`. These are not yet tested (`D`
+    even), and `ℤ[i] ⊗ O_F` is not maximal there.
+- **Open.**
+  - `D` even, non-squarefree `D` (orders, ring class groups), and square `D` (split `F = ℚ × ℚ`:
+    integral eigenvalues, products of genus-one counts).
+  - A proof of the parity halving and of (B).
+  - The explicit coset in `Cl(K)` and its multiplicity.
+  - The generating function over all `E` as a sum of Hilbert-modular CM forms.

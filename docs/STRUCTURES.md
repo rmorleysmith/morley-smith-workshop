@@ -409,6 +409,27 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Scalar `E`: Siegel/Hermitian local densities (S65).
   - The hexagonal frame at `ρI_g` (`HexSiegel`) should give the same with `ℤ[√−3]` and `E(E + 12)`.
 
+### 1.25 Genus-two counts at `iI₂` are ideal counts in `ℚ(√D, i)` (2 Dec 2026, night)
+- **Statement.**
+  - For `E` with irrational eigenvalue `e ∈ F = ℚ(√D)` and `K = F(i)`:
+    `N(E)/32 = ½|μ_K|·#{𝔫 ⊂ O_K : 𝔫·c(𝔫) = (e(e + 4)), 𝔫 ∈ [𝔟_E]⁻¹}`, with
+    `𝔟_E = 𝔞/c(𝔞)` for the ideal `𝔞` that `ℤ[i]²` becomes under `E`.
+  - The number of `E` with a given spectrum is `8·h(K)/h(F)`.
+- **Status.**
+  - The bijection `𝒱 ↔ w ∈ 𝔟_E` with `N_{K/F}(w) = e(e + 4)` is argued in CS-FRAMES §11.5.
+  - Asserted: the identity for 344 energies (`tr ≤ 11`), and the count of `E` for 2122 spectra, both
+    for `D ≡ 1 (4)` squarefree (`scripts/numerics/siegel_count_norms.py`).
+  - The parity halving is observed only. `D` even, non-squarefree `D` and square `D` are open.
+- **Classical link.**
+  - Latimer–MacDuffee (matrices with given characteristic polynomial ↔ ideal classes).
+  - CM theta series of `K/F` and Hilbert modular forms of weight one.
+  - The relative class number `h⁻(K)`.
+  - Genus one is `r₂(n(n + 4))`, the theta series of `ℤ[i]`.
+- **Could parallel.**
+  - The hexagonal frame at `ρI₂` with `ℚ(√D, √−3)` and `e(e + 12)`.
+  - `D = 12` gives `ℚ(ζ₁₂)`, the S67/S69 field: the energies whose spectral field is `ℚ(√3)` count
+    ideals of `ℤ[ζ₁₂]`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
