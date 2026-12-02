@@ -269,14 +269,14 @@ theorem scaleVec_injective {m : ℤ} (hm : m ≠ 0) : Function.Injective (scaleV
   exact Prod.ext (mul_left_cancel₀ hm h.1) (mul_left_cancel₀ hm h.2)
 
 open Classical in
-/-- **Sorting by `3 ∣ d`.** If `ψ(3w) = −ψ(w) + 3ψ_A(w)` and every nonzero pair with `3 ∣ d` has
-`3 ∣ c`, then `(1 + 3^{1−2s}) Σ ψ T = (1 + 3 · 3^{1−2s}) Σ ψ_A T`. -/
-theorem tsum_recursion_three {ψ : ℤ × ℤ → ℂ} {B : ℝ} (hb : ∀ v, ‖ψ v‖ ≤ B)
+/-- **Sorting by `3 ∣ d`.** If `ψ(3w) = −ψ(w) + κψ_A(w)` and every nonzero pair with `3 ∣ d` has
+`3 ∣ c`, then `(1 + 3^{1−2s}) Σ ψ T = (1 + κ · 3^{1−2s}) Σ ψ_A T`. -/
+theorem tsum_recursion_three {ψ : ℤ × ℤ → ℂ} {B : ℝ} (hb : ∀ v, ‖ψ v‖ ≤ B) (κ : ℂ)
     (h2 : ∀ c d : ℤ, (3 : ℤ) ∣ d → ψ (c, d) ≠ 0 → (3 : ℤ) ∣ c)
-    (h3 : ∀ c d : ℤ, ψ (3 * c, 3 * d) = -ψ (c, d) + 3 * (if (3 : ℤ) ∣ d then 0 else ψ (c, d)))
+    (h3 : ∀ c d : ℤ, ψ (3 * c, 3 * d) = -ψ (c, d) + κ * (if (3 : ℤ) ∣ d then 0 else ψ (c, d)))
     {s : ℂ} (hs : 3 / 2 < s.re) (u : ℍ) :
     (1 + scl 3 s) * ∑' v, ψ v * tT u s v =
-      (1 + 3 * scl 3 s) * ∑' v, (if (3 : ℤ) ∣ v.2 then 0 else ψ v) * tT u s v := by
+      (1 + κ * scl 3 s) * ∑' v, (if (3 : ℤ) ∣ v.2 then 0 else ψ v) * tT u s v := by
   have hB0 : 0 ≤ B := (norm_nonneg _).trans (hb 0)
   set A : ℤ × ℤ → ℂ := fun v ↦ if (3 : ℤ) ∣ v.2 then 0 else ψ v with hA
   set Bv : ℤ × ℤ → ℂ := fun v ↦ if (3 : ℤ) ∣ v.2 then ψ v else 0 with hBv
@@ -308,7 +308,7 @@ theorem tsum_recursion_three {ψ : ℤ × ℤ → ℂ} {B : ℝ} (hb : ∀ v, �
     exact ⟨(c', d'), by simp only [scaleVec]; exact Prod.ext hc'.symm hd'.symm⟩
   have hre := (scaleVec_injective (by norm_num : (3 : ℤ) ≠ 0)).tsum_eq hsupp
   have hterm : ∀ w : ℤ × ℤ, Bv (scaleVec 3 w) * tT u s (scaleVec 3 w) =
-      scl 3 s * (-(ψ w * tT u s w) + 3 * (A w * tT u s w)) := by
+      scl 3 s * (-(ψ w * tT u s w) + κ * (A w * tT u s w)) := by
     intro w
     have h33 : (3 : ℤ) ∣ 3 * w.2 := dvd_mul_right 3 w.2
     have e3 := tT_scale 3 u s w
@@ -316,13 +316,13 @@ theorem tsum_recursion_three {ψ : ℤ × ℤ → ℂ} {B : ℝ} (hb : ∀ v, �
     simp only [hBv, hA, scaleVec, h33, ↓reduceIte, e3, h3]
     ring
   have hB : ∑' v, Bv v * tT u s v =
-      scl 3 s * (-(∑' v, ψ v * tT u s v) + 3 * ∑' v, A v * tT u s v) := by
-    rw [← hre, tsum_congr hterm, tsum_mul_left, sψ.neg.tsum_add (sA.mul_left 3), tsum_neg,
+      scl 3 s * (-(∑' v, ψ v * tT u s v) + κ * ∑' v, A v * tT u s v) := by
+    rw [← hre, tsum_congr hterm, tsum_mul_left, sψ.neg.tsum_add (sA.mul_left κ), tsum_neg,
       tsum_mul_left]
   have hE : ∑' v, ψ v * tT u s v = ∑' v, A v * tT u s v +
-      scl 3 s * (-(∑' v, ψ v * tT u s v) + 3 * ∑' v, A v * tT u s v) := by
+      scl 3 s * (-(∑' v, ψ v * tT u s v) + κ * ∑' v, A v * tT u s v) := by
     rw [← hB]; exact hsplit
-  change (1 + scl 3 s) * _ = (1 + 3 * scl 3 s) * ∑' v, A v * tT u s v
+  change (1 + scl 3 s) * _ = (1 + κ * scl 3 s) * ∑' v, A v * tT u s v
   linear_combination hE
 
 /-- **The Shimura series as a sum over `ℤ²`.** -/
@@ -352,7 +352,7 @@ theorem wSeries_psi0_eq {s : ℂ} (hs : 3 / 2 < s.re) (u : ℍ) :
     simp only [Nat.cast_ofNat] at e
     simp only [scaleVec, e, psi0']
     ring
-  have hrec := tsum_recursion_three norm_psi0'_le
+  have hrec := tsum_recursion_three norm_psi0'_le 3
     (fun c d h3 h ↦ three_dvd_of_psi0' h3 h) psi0'_three_mul hs u
   have hA : ∑' v, (if (3 : ℤ) ∣ v.2 then 0 else psi0' v) * tT u s v =
       -3456 * I * ∑' v, shimuraTerm u etaShimura s v := by
@@ -804,6 +804,268 @@ theorem integral_orbit0 {s : ℂ} (hs : 5 / 2 < s.re) :
             ((1 / (4 * π * n : ℝ) : ℂ) ^ (s + 1) * Gamma (s + 1))) := by
   rw [integral_orbit0_eq (by linarith), integral_fDual_shimura (by linarith),
     integral_shimura_gh_f2 hs]
+  ring
+
+/-! ### The orbit of `1/36`: the weight at `σu` -/
+
+theorem inZ3_sub_three_iff (x y : ℤ) : InZ3 x (y - 3 * x) ↔ InZ3 x y := by
+  have h := inZ3_iff_of_det (x := x) (y := y) (P := 1) (Q := 0) (R := -3) (T := 1) (by norm_num)
+    (by norm_num) (by norm_num) (by norm_num)
+  rw [show (1 : ℤ) * x + 0 * y = x by ring, show (-3 : ℤ) * x + 1 * y = y - 3 * x by ring] at h
+  exact h
+
+theorem inZ3_of_not_three_dvd (x : ℤ) {y : ℤ} (hy : ¬ (3 : ℤ) ∣ y) : InZ3 x y :=
+  ⟨x, y, hy, by ring⟩
+
+theorem inZ3_iff_of_not_three_dvd {x : ℤ} (hx : ¬ (3 : ℤ) ∣ x) (y : ℤ) :
+    InZ3 x y ↔ ¬ (3 : ℤ) ∣ y := by
+  refine ⟨fun ⟨m, n, hn, h⟩ h3 ↦ ?_, inZ3_of_not_three_dvd x⟩
+  have : (3 : ℤ) ∣ x * n := h ▸ dvd_mul_of_dvd_left h3 m
+  rcases Int.prime_three.dvd_or_dvd this with h' | h'
+  · exact hx h'
+  · exact hn h'
+
+/-- **The weight of the orbit of `1/36` read at `σu`**: `ψ₁(c, d) = φ₁(c − 36d, 144d)`. -/
+noncomputable def psi1 (v : ℤ × ℤ) : ℂ := phi1 (v.1 - 36 * v.2, 144 * v.2)
+
+theorem norm_psi1_le (v : ℤ × ℤ) : ‖psi1 v‖ ≤ dualBound := norm_phi1_le _
+
+theorem chiFour_sub_of_four_dvd {e : ℤ} (he : (4 : ℤ) ∣ e) (d : ℤ) :
+    chiFour ((e - 3 * d : ℤ) : ZMod 4) = chiFour (d : ZMod 4) := by
+  rw [chiFour_intCast_eq, chiFour_intCast_eq]
+  have h2 : ((e - 3 * d) % 2 = 0) ↔ d % 2 = 0 := by omega
+  have h4 : ((e - 3 * d) % 4 = 1) ↔ d % 4 = 1 := by omega
+  simp only [h2, h4]
+
+open Classical in
+/-- **`ψ₁` in closed form**: `−6912 i χ₋₄(d)` on `48 ∣ c`, `(c/12)/d ∉ ℤ₍₃₎`, `0` elsewhere. -/
+theorem psi1_eq (c d : ℤ) :
+    psi1 (c, d) = if (48 : ℤ) ∣ c ∧ ¬ InZ3 d (c / 12) then -6912 * I * chiFour (d : ZMod 4)
+      else 0 := by
+  have h144 : (144 * d) / 144 = d := Int.mul_ediv_cancel_left _ (by norm_num)
+  have hz : ((144 * d : ℤ) : ZMod 144) = 0 := by
+    push_cast; rw [show (144 : ZMod 144) = 0 from rfl, zero_mul]
+  simp only [psi1, phi1, Z1, h144]
+  rw [dualPhi_eq]
+  simp only [hz, ↓reduceIte]
+  by_cases h12 : (12 : ℤ) ∣ c
+  · obtain ⟨e, rfl⟩ := h12
+    have he : (12 * e - 36 * d) / 12 = e - 3 * d := by
+      rw [show 12 * e - 36 * d = 12 * (e - 3 * d) by ring, Int.mul_ediv_cancel_left _ (by norm_num)]
+    have he' : (12 * e) / 12 = e := Int.mul_ediv_cancel_left _ (by norm_num)
+    rw [he, he', show 12 * e - 36 * d = 12 * (e - 3 * d) by ring, gaussEta_twelve_int,
+      inZ3_sub_three_iff]
+    have hiff : ((4 : ℤ) ∣ e - 3 * d + 3 * d ∧ ¬ InZ3 d e) ↔ ((48 : ℤ) ∣ 12 * e ∧ ¬ InZ3 d e) := by
+      constructor
+      · rintro ⟨h1, h2⟩; exact ⟨by omega, h2⟩
+      · rintro ⟨h1, h2⟩; exact ⟨by omega, h2⟩
+    by_cases hC : (48 : ℤ) ∣ 12 * e ∧ ¬ InZ3 d e
+    · have hC' := hiff.mpr hC
+      have h3e : (3 : ℤ) ∣ e := by
+        by_contra h3
+        exact hC.2 (inZ3_of_not_three_dvd d h3)
+      have h3 : (3 : ℤ) ∣ e - 3 * d := dvd_sub h3e (dvd_mul_right 3 d)
+      have h4 : (4 : ℤ) ∣ e := by omega
+      simp only [hC.1, hC.2, hC'.1, not_false_eq_true, and_self, ↓reduceIte, h3,
+        chiFour_sub_of_four_dvd h4]
+      ring
+    · have hC' := mt hiff.mp hC
+      simp only [hC, hC', ↓reduceIte]
+  · have h48 : ¬ ((48 : ℤ) ∣ c ∧ ¬ InZ3 d (c / 12)) := fun h ↦ h12 (by omega)
+    have hG : gaussEta ((c - 36 * d : ℤ) : ZMod 144) = 0 := by
+      rw [gaussEta_intCast]
+      have : ¬ (12 : ℤ) ∣ c - 36 * d := fun h ↦ h12 (by omega)
+      simp [this]
+    simp only [h48, hG, mul_zero, ite_self, ↓reduceIte]
+
+open Classical in
+theorem psi1_A (c d : ℤ) :
+    (if (3 : ℤ) ∣ d then 0 else psi1 (c, d)) =
+      -6912 * I * (if (144 : ℤ) ∣ c then etaShimura (d : ZMod 144) else 0) := by
+  rw [psi1_eq, etaShimura_intCast]
+  by_cases h3 : (3 : ℤ) ∣ d
+  · simp [h3]
+  have hiff : ((48 : ℤ) ∣ c ∧ ¬ InZ3 d (c / 12)) ↔ (144 : ℤ) ∣ c := by
+    rw [inZ3_iff_of_not_three_dvd h3, not_not]
+    omega
+  simp only [h3, ↓reduceIte, hiff]
+  split_ifs <;> ring
+
+theorem psi1_three_mul (c d : ℤ) :
+    psi1 (3 * c, 3 * d) = -psi1 (c, d) + 0 * (if (3 : ℤ) ∣ d then 0 else psi1 (c, d)) := by
+  rw [zero_mul, add_zero, psi1_eq, psi1_eq]
+  have hchi : chiFour ((3 * d : ℤ) : ZMod 4) = -chiFour (d : ZMod 4) := by
+    rw [Int.cast_mul, map_mul, show ((3 : ℤ) : ZMod 4) = ((3 : ℤ) : ZMod 4) from rfl,
+      chiFour_intCast_eq]
+    norm_num
+  by_cases h48 : (48 : ℤ) ∣ c
+  · obtain ⟨m, rfl⟩ := h48
+    have e1 : 3 * (48 * m) / 12 = 3 * (4 * m) := by
+      rw [show 3 * (48 * m) = 12 * (3 * (4 * m)) by ring, Int.mul_ediv_cancel_left _ (by norm_num)]
+    have e2 : 48 * m / 12 = 4 * m := by
+      rw [show 48 * m = 12 * (4 * m) by ring, Int.mul_ediv_cancel_left _ (by norm_num)]
+    have hd : (48 : ℤ) ∣ 3 * (48 * m) := ⟨3 * m, by ring⟩
+    have hd' : (48 : ℤ) ∣ 48 * m := ⟨m, rfl⟩
+    rw [e1, e2, inZ3_mul_iff (by norm_num)]
+    simp only [hchi]
+    split_ifs <;> first | ring1 | (exfalso; tauto)
+  · have hL : ¬ ((48 : ℤ) ∣ 3 * c ∧ ¬ InZ3 (3 * d) (3 * c / 12)) := by
+      rintro ⟨h1, h2⟩
+      apply h2
+      refine inZ3_of_not_three_dvd _ ?_
+      omega
+    have hR : ¬ ((48 : ℤ) ∣ c ∧ ¬ InZ3 d (c / 12)) := fun h ↦ h48 h.1
+    simp only [hL, hR, ↓reduceIte, neg_zero]
+
+theorem three_dvd_of_psi1 {c d : ℤ} (_h3 : (3 : ℤ) ∣ d) (h : psi1 (c, d) ≠ 0) : (3 : ℤ) ∣ c := by
+  rw [psi1_eq] at h
+  by_cases hC : (48 : ℤ) ∣ c ∧ ¬ InZ3 d (c / 12)
+  · have h3' : (3 : ℤ) ∣ c / 12 := by
+      by_contra h'
+      exact hC.2 (inZ3_of_not_three_dvd d h')
+    omega
+  · simp [hC] at h
+
+/-! ### The orbit of `1/36`: the series at `144σu` -/
+
+open DualEtaIds in
+theorem coe_scalePt_sigma (u : ℍ) :
+    ((scalePt 144 (sigma36 • u) : ℍ) : ℂ) = 144 * u / (36 * u + 1) := by
+  change ((144 : ℕ) : ℂ) * ((sigma36 • u : ℍ) : ℂ) = _
+  rw [coe_sigma36_smul]
+  push_cast
+  ring
+
+open DualEtaIds in
+theorem lin_sigma (u : ℍ) (c d : ℤ) :
+    (c : ℂ) * ((scalePt 144 (sigma36 • u) : ℍ) : ℂ) + d =
+      (((144 * c + 36 * d : ℤ) : ℂ) * u + d) / (36 * u + 1) := by
+  have hB : (36 * (u : ℂ) + 1) ≠ 0 := thirtysix_mul_add_one_ne_zero u.im_pos
+  rw [coe_scalePt_sigma, eq_div_iff hB, add_mul, mul_assoc, div_mul_cancel₀ _ hB]
+  push_cast
+  ring
+
+theorem pf_sigma (u : ℍ) (c d : ℤ) :
+    pf (scalePt 144 (DualEtaIds.sigma36 • u)) c d =
+      pf u ((144 * c + 36 * d : ℤ) : ℝ) (d : ℝ) / conj (36 * (u : ℂ) + 1) := by
+  rw [pf_eq_conj, pf_eq_conj, lin_sigma, map_div₀]
+
+theorem im_scalePt_sigma (u : ℍ) :
+    (scalePt 144 (DualEtaIds.sigma36 • u)).im = 144 * u.im / Complex.normSq (36 * (u : ℂ) + 1) := by
+  change ((scalePt 144 (DualEtaIds.sigma36 • u) : ℍ) : ℂ).im = _
+  have hB : (36 * (u : ℂ) + 1) ≠ 0 := DualEtaIds.thirtysix_mul_add_one_ne_zero u.im_pos
+  rw [coe_scalePt_sigma, Complex.div_im]
+  simp only [Complex.mul_im, Complex.mul_re, Complex.add_re, Complex.add_im, Complex.re_ofNat,
+    Complex.im_ofNat, Complex.one_re, Complex.one_im, UpperHalfPlane.coe_im, UpperHalfPlane.coe_re]
+  rw [Complex.normSq_apply]
+  simp only [Complex.add_re, Complex.add_im, Complex.mul_re, Complex.mul_im, Complex.re_ofNat,
+    Complex.im_ofNat, Complex.one_re, Complex.one_im, UpperHalfPlane.coe_im, UpperHalfPlane.coe_re]
+  have hn : 0 < (36 * u.re + 1) * (36 * u.re + 1) + 36 * u.im * (36 * u.im) := by
+    nlinarith [u.im_pos]
+  field_simp
+  ring
+
+theorem qf_sigma (u : ℍ) (c d : ℤ) :
+    qf u ((144 * c + 36 * d : ℤ) : ℝ) (d : ℝ) =
+      144 * qf (scalePt 144 (DualEtaIds.sigma36 • u)) c d := by
+  have hB : (36 * (u : ℂ) + 1) ≠ 0 := DualEtaIds.thirtysix_mul_add_one_ne_zero u.im_pos
+  have hn : 0 < Complex.normSq (36 * (u : ℂ) + 1) := Complex.normSq_pos.mpr hB
+  have h1 := qf_eq_normSq u (144 * c + 36 * d) d
+  have h2 := qf_eq_normSq (scalePt 144 (DualEtaIds.sigma36 • u)) c d
+  push_cast at h1 h2 ⊢
+  rw [h1, h2, lin_sigma, Complex.normSq_div, im_scalePt_sigma]
+  push_cast
+  have hy := u.im_pos
+  field_simp
+
+/-- The map `(c, d) ↦ (144c + 36d, d)`. -/
+def jMap (p : ℤ × ℤ) : ℤ × ℤ := (144 * p.1 + 36 * p.2, p.2)
+
+theorem jMap_injective : Function.Injective jMap := by
+  intro p q h
+  simp only [jMap, Prod.mk.injEq] at h
+  exact Prod.ext (by omega) h.2
+
+open Classical in
+/-- **`φ₁` carried to the pairs at `u`**: `Ψ₁(144c + 36d, d) = φ₁(c, d)`. -/
+noncomputable def Psi1 (p : ℤ × ℤ) : ℂ :=
+  if (144 : ℤ) ∣ p.1 - 36 * p.2 then phi1 ((p.1 - 36 * p.2) / 144, p.2) else 0
+
+theorem Psi1_jMap (p : ℤ × ℤ) : Psi1 (jMap p) = phi1 p := by
+  have h : 144 * p.1 + 36 * p.2 - 36 * p.2 = 144 * p.1 := by ring
+  simp only [Psi1, jMap, h, dvd_mul_right, ↓reduceIte,
+    Int.mul_ediv_cancel_left _ (by norm_num : (144 : ℤ) ≠ 0)]
+
+/-- **The series of the orbit of `1/36` at `144σu`**:
+`E_{φ₁}(144σu, s) = \overline{(36u + 1)}^{−1} 144^s Σ Ψ₁(c, d)(cū + d) Q_u(c, d)^{−s}`. -/
+theorem wSeries_phi1_sigma (s : ℂ) (u : ℍ) :
+    wSeries phi1 (scalePt 144 (DualEtaIds.sigma36 • u)) s =
+      (conj (36 * (u : ℂ) + 1))⁻¹ * (144 : ℂ) ^ s * ∑' p, Psi1 p * tT u s p := by
+  have hsupp : Function.support (fun p ↦ Psi1 p * tT u s p) ⊆ Set.range jMap := by
+    intro p hp
+    have h := left_ne_zero_of_mul hp
+    simp only [Psi1] at h
+    split_ifs at h with h144
+    · obtain ⟨c, hc⟩ := h144
+      exact ⟨(c, p.2), Prod.ext (by simp only [jMap]; omega) rfl⟩
+    · exact absurd rfl h
+  have hB : conj (36 * (u : ℂ) + 1) ≠ 0 :=
+    (map_ne_zero _).mpr (DualEtaIds.thirtysix_mul_add_one_ne_zero u.im_pos)
+  have h144 : (144 : ℂ) ^ s ≠ 0 := Complex.cpow_ne_zero_iff.mpr (Or.inl (by norm_num))
+  rw [wSeries, ← jMap_injective.tsum_eq hsupp, ← tsum_mul_left]
+  refine tsum_congr fun p ↦ ?_
+  rw [Psi1_jMap, tT]
+  simp only [jMap]
+  rw [qf_sigma, pf_sigma, Complex.ofReal_mul, Complex.ofReal_mul_cpow (by norm_num)]
+  push_cast
+  field_simp
+
+theorem Psi1_scale (w : ℤ × ℤ) : Psi1 ((144 : ℤ) * w.1, (144 : ℤ) * w.2) = psi1 w := by
+  have h : 144 * w.1 - 36 * (144 * w.2) = 144 * (w.1 - 36 * w.2) := by ring
+  simp only [Psi1, h, dvd_mul_right, ↓reduceIte,
+    Int.mul_ediv_cancel_left _ (by norm_num : (144 : ℤ) ≠ 0), psi1]
+
+theorem Psi1_support {p : ℤ × ℤ} (h : Psi1 p ≠ 0) : ∃ w : ℤ × ℤ, p = scaleVec 144 w := by
+  simp only [Psi1] at h
+  split_ifs at h with h144
+  · have h' : dualPhi ((p.1 - 36 * p.2) / 144, p.2) ≠ 0 := by
+      intro h0; apply h; simp only [phi1, h0, ite_self]
+    obtain ⟨c₁, D, -, hcd⟩ := dualPhi_support h'
+    have h2 : p.2 = 144 * D := by have := congrArg Prod.snd hcd; simpa using this
+    have h1 : (p.1 - 36 * p.2) / 144 = 12 * c₁ := by have := congrArg Prod.fst hcd; simpa using this
+    obtain ⟨k, hk⟩ := h144
+    rw [hk, Int.mul_ediv_cancel_left _ (by norm_num)] at h1
+    exact ⟨(k + 36 * D, D), Prod.ext (by simp only [scaleVec]; omega) (by simp only [scaleVec]; omega)⟩
+  · exact absurd rfl h
+
+/-- **The series of the orbit of `1/36` at `u`**:
+`(1 + 3^{1−2s}) Σ Ψ₁ T = −6912 i · 144^{1−2s} Σ_{144 ∣ c} η(d)(cū + d) Q^{−s}`. -/
+theorem tsum_Psi1_eq {s : ℂ} (hs : 3 / 2 < s.re) (u : ℍ) :
+    (1 + scl 3 s) * ∑' p, Psi1 p * tT u s p =
+      scl 144 s * (-6912 * I) * ∑' v, shimuraTerm u etaShimura s v := by
+  have hsupp : Function.support (fun p ↦ Psi1 p * tT u s p) ⊆ Set.range (scaleVec 144) := by
+    intro p hp
+    obtain ⟨w, hw⟩ := Psi1_support (left_ne_zero_of_mul hp)
+    exact ⟨w, hw.symm⟩
+  have hre := (scaleVec_injective (by norm_num : (144 : ℤ) ≠ 0)).tsum_eq hsupp
+  have h144 : ∑' p, Psi1 p * tT u s p = scl 144 s * ∑' w, psi1 w * tT u s w := by
+    rw [← hre, ← tsum_mul_left]
+    refine tsum_congr fun w ↦ ?_
+    have e := tT_scale 144 u s w
+    simp only [Nat.cast_ofNat] at e
+    simp only [scaleVec, e, Psi1_scale]
+    ring
+  have hrec := tsum_recursion_three norm_psi1_le 0
+    (fun c d h3 h ↦ three_dvd_of_psi1 h3 h) psi1_three_mul hs u
+  have hA : ∑' v, (if (3 : ℤ) ∣ v.2 then 0 else psi1 v) * tT u s v =
+      -6912 * I * ∑' v, shimuraTerm u etaShimura s v := by
+    rw [tsum_shimuraTerm_prod, ← tsum_mul_left]
+    refine tsum_congr fun v ↦ ?_
+    obtain ⟨c, d⟩ := v
+    rw [psi1_A]
+    ring
+  rw [h144, show (1 + scl 3 s) * (scl 144 s * ∑' w, psi1 w * tT u s w) =
+    scl 144 s * ((1 + scl 3 s) * ∑' w, psi1 w * tT u s w) by ring, hrec, hA]
   ring
 
 end TauTrack.S69.DualUnfold
