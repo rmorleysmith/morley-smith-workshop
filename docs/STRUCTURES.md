@@ -157,6 +157,36 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The anticyclotomic `λ`-family is the variable of Do's Euler system itself: the twist that fixes
     the sign is a point of the family that the Euler system interpolates.
 
+### 1.11 The twist `λ` is Gauss's biquadratic character of 2, a choice among lattices (2 Dec 2026)
+- **Statement.**
+  - The conductor-8 ring class character `λ` of `ℚ(i)` satisfies `λ(π) = conj (2/π)₄`, and
+    `λ(π) = 1` exactly when `p = x² + 64y²`.
+  - So `32a2 ⊗ λ` (the curve `y² = x³ + 2x`, conductor 256) is the CM theta series re-weighted by
+    `μ₄` over the four binary forms of discriminant `−256`.
+  - Twisting a triple product by a ring class character is a weighting inside the monoid
+    (lattices, `⊕`) → (theta series, `×`).
+- **Status.** Exact, at all 211 primes `p ≡ 1 (4)` below 3000: `zeta12_do_matching.py`.
+- **Classical link.** Gauss's criterion for 2 to be a biquadratic residue (1828); the quartic twists
+  `y² = x³ + Dx`.
+- **Could parallel.**
+  - Böcherer's sums `Σ_{T ∈ Cl_K} Λ(T) a(T)` for Siegel forms (`SIEGEL-TRIPLE-TWISTS.md` §3).
+  - The lattice-point path (S56): Gauss's forms as the dial.
+
+### 1.12 The χ-branch sign alternates with the weight mod 4, and the Hida family picks `+1` (2 Dec 2026)
+- **Statement.**
+  - Along the g-family of `T_λ`, the χ-member `(νψ̄_E^{k₁−2})~Φ̃₂` has sign `−1` for `k₁ ≡ 1 (4)`.
+  - It has sign `+1`, with `L ≠ 0`, for `k₁ ≡ 3 (4)` and `k₁ ≥ 7`. At `k₁ = 3` (`P`, balanced) the
+    sign is `−1`.
+  - Since `4 | p − 1` for `p ≡ 1 (12)`, every classical unbalanced point of the family through
+    `P` has sign `+1`. That is Do's condition (4), so his Theorem 6.8.1 lower bound applies, modulo
+    Lemma 6.6.2.
+- **Status.** PARI, at `k₁ = 5, 7, 9, 11, 15` (and 17 in scratch): `zeta12_do_matching.py`;
+  `CS-DO-MATCHING.md` §4.
+- **Classical link.** Root numbers of `ψ^k` for a CM character: the archimedean factor `i^{k−1}`
+  (Rohrlich-type sign alternation).
+- **Could parallel.** The parity `(−1)^F` (S49, S53): the sign is a weight parity, and the balanced
+  point is where it flips relative to the family.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

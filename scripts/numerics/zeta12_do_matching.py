@@ -274,6 +274,22 @@ def ring_class(f, cvec):
 
 lam8, cyc8 = ring_class(8, (1, 0))
 print(f"lambda: ring class character of Q(i), conductor 8, ray class group {cyc8}, component (1, 0)")
+# lambda is Gauss's biquadratic character of 2: lambda(pi) = conj (2/pi)_4 for pi primary, and
+# lambda(pi) = 1 iff p = x^2 + 64 y^2 (Gauss 1828). Exact, all p = 1 (4) below 3000.
+cnt = 0
+for p in pari("primes([5, 3000])"):
+    p = int(p)
+    if p % 4 != 1:
+        continue
+    a, b = next((a, b) for a in range(1, 60) for b in range(1, 60) if a * a + b * b == p)
+    _, (A, B) = prim_k(a, b)
+    j = round(cmath.phase(lam8(A, B)) / (math.pi / 2)) % 4
+    iv = (-A * pow(B, -1, p)) % p                                      # i modulo pi = A + B i
+    jq = next(t for t in range(4) if pow(iv, t, p) == pow(2, (p - 1) // 4, p))
+    rep64 = any(math.isqrt(p - 64 * y * y) ** 2 == p - 64 * y * y for y in range(0, math.isqrt(p // 64) + 1))
+    assert j == (-jq) % 4 and (j == 0) == rep64, p
+    cnt += 1
+print(f"lambda = conj (2/pi)_4, and lambda(pi) = 1 iff p = x^2 + 64y^2, at all {cnt} primes p = 1 (4) < 3000")
 sq = lambda c: lam8(*normI(c)) ** 2
 twist = {
     "Q_lambda  (unbalanced (2,1,3))": identify("Q_lambda", lambda c: psiQ(c) * sq(c), 3, (3, 1), 144 * 8),
