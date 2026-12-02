@@ -482,4 +482,328 @@ theorem integral_orbit0_eq {s : ℂ} (hs : 3 / 2 < s.re) :
     576 * scl 12 s * (1 + 3 * scl 3 s) * (pairing 2 ghSum fDual u * ((u.im : ℂ))⁻¹) *
       (∑' v, shimuraTerm u etaShimura s v) * I_sq
 
+/-! ### The Shimura integrand as a dual integrand -/
+
+/-- The weight `(c, d) ↦ η(d)` of the Shimura series, read on `ℤ²`. -/
+noncomputable def etaPhi (p : ℤ × ℤ) : ℂ := etaShimura (p.2 : ZMod 144)
+
+theorem norm_etaPhi_le (p : ℤ × ℤ) : ‖etaPhi p‖ ≤ 1 := DirichletCharacter.norm_le_one _ _
+
+theorem etaShimura_sub_twelve_mul (x y : ℤ) :
+    etaShimura (((x - 12 * y : ℤ)) : ZMod 144) = etaShimura (x : ZMod 144) := by
+  rw [etaShimura_intCast, etaShimura_intCast]
+  have h3 : (3 : ℤ) ∣ x - 12 * y ↔ (3 : ℤ) ∣ x := by omega
+  have h4 : ((x - 12 * y : ℤ) : ZMod 4) = (x : ZMod 4) := by
+    push_cast
+    rw [show (12 : ZMod 4) = 0 from rfl]
+    ring
+  rw [h4]
+  simp only [h3]
+
+theorem etaPhi_shear (k : ℤ) (p : ℤ × ℤ) : etaPhi (p.1, p.2 - 12 * k * p.1) = etaPhi p := by
+  unfold etaPhi
+  rw [show p.2 - 12 * k * p.1 = p.2 - 12 * (k * p.1) by ring, etaShimura_sub_twelve_mul]
+
+/-- **`η` is an eigen-weight**: `χ₁₂(γ) ψ̄(γ) η((c, d)γ'^{−1}) = η(d)`. -/
+theorem etaPhi_eigen (γ : Gamma0 144) (u : ℤ × ℤ) :
+    chiAt chiF γ * conj (chiAt psi144 γ) * etaPhi (rowMul u (levelConj γ)⁻¹) = etaPhi u := by
+  have had := a_mul_d γ
+  rw [chiAt_mul_conj, rowMul_levelConj_inv, toHomUnits_val]
+  unfold etaPhi
+  have h2 : ((u.2 * (γ : SL(2, ℤ)) 0 0 - 144 * (γ : SL(2, ℤ)) 0 1 * u.1 : ℤ) : ZMod 144) =
+      (u.2 : ZMod 144) * (((γ : SL(2, ℤ)) 0 0 : ℤ) : ZMod 144) := by
+    push_cast
+    rw [show (144 : ZMod 144) = 0 from rfl]
+    ring
+  simp only [h2, map_mul]
+  rw [show etaShimura (((γ : SL(2, ℤ)) 1 1 : ℤ) : ZMod 144) *
+      (etaShimura (u.2 : ZMod 144) * etaShimura (((γ : SL(2, ℤ)) 0 0 : ℤ) : ZMod 144)) =
+      etaShimura (u.2 : ZMod 144) * etaShimura ((((γ : SL(2, ℤ)) 0 0 : ℤ) : ZMod 144) *
+        (((γ : SL(2, ℤ)) 1 1 : ℤ) : ZMod 144)) by rw [map_mul]; ring, had, map_one, mul_one]
+
+/-- **The Shimura integrand is `144^{−s}` times the dual integrand of `η`.** -/
+theorem shimura_eq_dual (F G : ℍ → ℂ) (s : ℂ) (u : ℍ) :
+    pairing 2 F G u * ((u.im : ℂ))⁻¹ * ∑' v, shimuraTerm u etaShimura s v =
+      ((144 : ℂ) ^ s)⁻¹ * dualIntegrand F G etaPhi s u := by
+  rw [tsum_shimuraTerm_eq_twistSeries, dualIntegrand]
+  change _ * (((((144 : ℕ) : ℂ)) ^ s)⁻¹ * wSeries etaPhi (scalePt 144 u) s) = _
+  push_cast
+  ring
+
+theorem dualIntegrand_etaPhi_invariant {F G : ℍ → ℂ}
+    (hF : F ∈ functionCharSpace ((2 : ℕ) : ℤ) chiF)
+    (hG : G ∈ functionCharSpace ((2 + 1 : ℕ) : ℤ) psi144) (s : ℂ) :
+    ∀ γ : SL(2, ℤ), γ ∈ Gamma0 144 → ∀ z : ℍ,
+      dualIntegrand F G etaPhi s (γ • z) = dualIntegrand F G etaPhi s z :=
+  fun γ hγ z ↦ dualIntegrand_smul hF hG etaPhi_eigen s ⟨γ, hγ⟩ z
+
+/-- The dual integrand of `η` at `u`, written out. -/
+theorem dualIntegrand_etaPhi_eq (F G : ℍ → ℂ) (s : ℂ) (u : ℍ) :
+    dualIntegrand F G etaPhi s u =
+      F u * conj (G u) * ((u.im ^ (2 + 1) : ℝ) : ℂ) * ((u.im : ℂ))⁻¹ *
+        wSeries etaPhi (scalePt 144 u) s := rfl
+
+/-- The dual integrand of `η` at `u + k/12`: the weight is unchanged by the shear. -/
+theorem dualIntegrand_etaPhi_vadd (F G : ℍ → ℂ) (s : ℂ) (k : ℤ) (u : ℍ) :
+    dualIntegrand F G etaPhi s (((k : ℝ) / 12) +ᵥ u) =
+      F (((k : ℝ) / 12) +ᵥ u) * conj (G (((k : ℝ) / 12) +ᵥ u)) * ((u.im ^ (2 + 1) : ℝ) : ℂ) *
+        ((u.im : ℂ))⁻¹ * wSeries etaPhi (scalePt 144 u) s := by
+  rw [dualIntegrand_vadd]
+  simp only [etaPhi_shear, pairing, UpperHalfPlane.vadd_im]
+
+/-! ### The phases -/
+
+theorem exp_twelve_ne_one {m : ℕ} (hm : ¬ 12 ∣ m) : cexp (2 * π * I * (m : ℂ) / 12) ≠ 1 := by
+  rw [Ne, Complex.exp_eq_one_iff]
+  rintro ⟨n, hn⟩
+  have h2 : (2 * π * I : ℂ) ≠ 0 := by simp [Real.pi_ne_zero, I_ne_zero]
+  have hm' : (m : ℂ) = 12 * n := by
+    have := hn
+    field_simp at this
+    linear_combination this
+  have : (m : ℤ) = 12 * n := by exact_mod_cast hm'
+  omega
+
+/-- **A phase `≠ 1` under a normalising translation kills the integral.** -/
+theorem integral_eq_zero_of_phase {F : ℍ → ℂ}
+    (hF : ∀ γ : SL(2, ℤ), γ ∈ Gamma0 144 → ∀ z : ℍ, F (γ • z) = F z) (k : ℤ) {c : ℂ} (hc : c ≠ 1)
+    (h : ∀ z, F (((k : ℝ) / 12) +ᵥ z) = c * F z) :
+    ∫ z in domainN 144, F z = 0 := by
+  have e := setIntegral_domainN_comp_vadd k hF
+  simp_rw [h] at e
+  rw [integral_const_mul] at e
+  have : (c - 1) * ∫ z in domainN 144, F z = 0 := by linear_combination e
+  exact (mul_eq_zero.mp this).resolve_left (sub_ne_zero.mpr hc)
+
+/-! ### `f₂(dz)` as cusp forms of level 144 -/
+
+/-- **`f₂(dz)`** as a cusp form on `Γ₁(144)` (TauCeti's `V_d`), for `12d ∣ 144`. -/
+noncomputable def f2s (d : ℕ) [NeZero d] (hd : d * 12 ∣ 144) :
+    CuspForm ((Gamma1 144).map (mapGL ℝ)) (3 : ℤ) :=
+  CuspForm.levelRaise d (Gamma1_map_le_conjAct_scaleGL_of_dvd hd) eta26Form
+
+open DualEtaIds in
+theorem f2s_apply (d : ℕ) [NeZero d] (hd : d * 12 ∣ 144) (u : ℍ) :
+    f2s d hd u = f2C ((d : ℂ) * u) := by
+  rw [f2s, CuspForm.levelRaise_apply, eta26Form_eq_f2C, coe_scaleGL_smul]
+
+theorem f2s_mem (d : ℕ) [NeZero d] (hd : d * 12 ∣ 144) :
+    ⇑(f2s d hd) ∈ functionCharSpace ((2 + 1 : ℕ) : ℤ) psi144 :=
+  (coe_mem_functionCharSpace_iff_mem_cuspFormCharSpace 3 psi144 (f2s d hd)).mpr
+    (CuspForm.levelRaise_mem_cuspFormCharSpace_of_dvd hd eta26Char eta26Form_mem_cuspFormCharSpace)
+
+open DualEtaIds in
+/-- `f₂(d(u + k/12)) = f₂(du)` when `dk = 12`. -/
+theorem f2s_vadd (d k : ℕ) [NeZero d] (hd : d * 12 ∣ 144) (hdk : d * k = 12) (u : ℍ) :
+    f2s d hd (((k : ℤ) : ℝ) / 12 +ᵥ u) = f2s d hd u := by
+  rw [f2s_apply, f2s_apply, UpperHalfPlane.coe_vadd]
+  have e : (d : ℂ) * (((((k : ℤ) : ℝ) / 12 : ℝ) : ℂ) + u) = (d : ℂ) * u + ((1 : ℤ) : ℂ) := by
+    have : ((d : ℂ) * k) = 12 := by exact_mod_cast hdk
+    push_cast
+    linear_combination this / 12
+  rw [e, f2C_add_int]
+
+/-- **The pieces `∫ g \overline{f₂(dz)}`, `∫ h \overline{f₂(dz)}` vanish** when `dk = 12` and the
+phase of `F` under `u ↦ u + k/12` is not 1. -/
+theorem integral_f2s_eq_zero {F : CuspForm ((Gamma1 144).map (mapGL ℝ)) (2 : ℤ)}
+    (hF : ⇑F ∈ functionCharSpace ((2 : ℕ) : ℤ) chiF) (d k : ℕ) [NeZero d] (hd : d * 12 ∣ 144)
+    (hdk : d * k = 12) {c : ℂ} (hc : c ≠ 1)
+    (hph : ∀ u, F (((k : ℤ) : ℝ) / 12 +ᵥ u) = c * F u) (s : ℂ) :
+    ∫ u in domainN 144, dualIntegrand F (f2s d hd) etaPhi s u = 0 := by
+  refine integral_eq_zero_of_phase (dualIntegrand_etaPhi_invariant hF (f2s_mem d hd) s) k hc
+    fun u ↦ ?_
+  rw [dualIntegrand_etaPhi_vadd, dualIntegrand_etaPhi_eq, hph, f2s_vadd d k hd hdk]
+  ring
+
+/-! ### The supports: only `−144 Q(u)` pairs with `g + h` -/
+
+/-- `F(u) \overline{G(u + k/12)} y³ y^{−1} E_η(144u)`. -/
+noncomputable def rShift (F G : ℍ → ℂ) (k : ℕ) (s : ℂ) (u : ℍ) : ℂ :=
+  F u * conj (G (((k : ℤ) : ℝ) / 12 +ᵥ u)) * ((u.im ^ (2 + 1) : ℝ) : ℂ) * ((u.im : ℂ))⁻¹ *
+    wSeries etaPhi (scalePt 144 u) s
+
+/-- **A shifted piece is a translate**: if `F(u + k/12) = e F(u)`, `e ≠ 0`, then
+`rShift F G k` is integrable and `∫ rShift F G k = e^{−1} ∫ F \overline{G} y² E_η`. -/
+theorem rShift_integral {Γ' : Subgroup (GL (Fin 2) ℝ)} [Γ'.IsArithmetic]
+    {F : CuspForm ((Gamma1 144).map (mapGL ℝ)) (2 : ℤ)} (hF : ⇑F ∈ functionCharSpace ((2 : ℕ) : ℤ) chiF)
+    {G : CuspForm Γ' (3 : ℤ)} (hG : ⇑G ∈ functionCharSpace ((2 + 1 : ℕ) : ℤ) psi144)
+    {s : ℂ} (hs : 3 / 2 < s.re) (k : ℕ) {e : ℂ} (he : e ≠ 0)
+    (hph : ∀ u, F (((k : ℤ) : ℝ) / 12 +ᵥ u) = e * F u) :
+    IntegrableOn (rShift F G k s) (domainN 144) ∧
+      ∫ u in domainN 144, rShift F G k s u =
+        e⁻¹ * ∫ u in domainN 144, dualIntegrand F G etaPhi s u := by
+  have hinv := dualIntegrand_etaPhi_invariant hF hG s
+  have hpt : rShift F G k s = fun u ↦ e⁻¹ * dualIntegrand F G etaPhi s (((k : ℤ) : ℝ) / 12 +ᵥ u) := by
+    funext u
+    rw [dualIntegrand_etaPhi_vadd, hph, rShift]
+    field_simp
+  rw [hpt]
+  refine ⟨(integrableOn_domainN_comp_vadd k hinv
+    (integrableOn_dualIntegrand F G norm_etaPhi_le hs)).const_mul _, ?_⟩
+  rw [integral_const_mul, setIntegral_domainN_comp_vadd k hinv]
+
+theorem f1G_vadd' (k : ℕ) (u : ℍ) :
+    f1G (((k : ℤ) : ℝ) / 12 +ᵥ u) = cexp (2 * π * I * ((k * 1 : ℕ) : ℂ) / 12) * f1G u := by
+  rw [Int.cast_natCast]; exact f1G_vadd k u
+
+theorem f1H_vadd' (k : ℕ) (u : ℍ) :
+    f1H (((k : ℤ) : ℝ) / 12 +ᵥ u) = cexp (2 * π * I * ((k * 5 : ℕ) : ℂ) / 12) * f1H u := by
+  rw [Int.cast_natCast]; exact f1H_vadd k u
+
+theorem exp_three_twelve : cexp (2 * π * I * ((3 * 1 : ℕ) : ℂ) / 12) = I := by
+  have e : 2 * π * I * ((3 * 1 : ℕ) : ℂ) / 12 = π / 2 * I := by push_cast; ring
+  rw [e, Complex.exp_pi_div_two_mul_I]
+
+theorem exp_fifteen_twelve : cexp (2 * π * I * ((3 * 5 : ℕ) : ℂ) / 12) = I := by
+  have e : 2 * π * I * ((3 * 5 : ℕ) : ℂ) / 12 = π / 2 * I + 2 * π * I := by push_cast; ring
+  rw [e, Complex.exp_add, Complex.exp_two_pi_mul_I, mul_one, Complex.exp_pi_div_two_mul_I]
+
+open DualEtaIds in
+/-- **`F′` pointwise**: the dual integrand of `(g + h, F′)` in terms of `f₂(12u)`, `f₂(4u)`,
+`f₂(3(u + 1/12))` and `f₂(u + 1/4)` (`Q(w) = −i f₂(w + 1/4)`). -/
+theorem dualIntegrand_fDual (s : ℂ) (u : ℍ) :
+    dualIntegrand ghSum fDual etaPhi s u =
+      10368 * (dualIntegrand f1G (f2s 12 (by norm_num)) etaPhi s u +
+          dualIntegrand f1H (f2s 12 (by norm_num)) etaPhi s u) +
+        1152 * (dualIntegrand f1G (f2s 4 (by norm_num)) etaPhi s u +
+          dualIntegrand f1H (f2s 4 (by norm_num)) etaPhi s u) +
+        1296 * I * (rShift f1G (f2s 3 (by norm_num)) 1 s u + rShift f1H (f2s 3 (by norm_num)) 1 s u) -
+        144 * I * (rShift f1G eta26Form 3 s u + rShift f1H eta26Form 3 s u) := by
+  simp only [dualIntegrand_etaPhi_eq, rShift, f2s_apply, eta26Form_vadd_eq, ghSum, fDual]
+  have h3 : 0 < ((3 : ℂ) * u).im := by
+    rw [Complex.mul_im]
+    simp only [Complex.re_ofNat, Complex.im_ofNat, zero_mul, add_zero, UpperHalfPlane.coe_im]
+    linarith [u.im_pos]
+  rw [qEta_eq h3, qEta_eq u.im_pos, UpperHalfPlane.coe_vadd]
+  have e1 : (((3 : ℕ) : ℂ) * ((((((1 : ℕ) : ℤ) : ℝ) / 12 : ℝ) : ℂ) + (u : ℂ))) = 3 * u + 1 / 4 := by
+    push_cast; ring
+  have e2 : (u : ℂ) + ((((((3 : ℕ) : ℤ) : ℝ) / 12 : ℝ)) : ℂ) = u + 1 / 4 := by push_cast; ring
+  rw [e1, e2]
+  simp only [map_add, map_sub, map_mul, Complex.conj_I, map_ofNat, map_neg, Nat.cast_ofNat]
+  ring
+
+theorem exp_ne_one (m : ℕ) (hm : ¬ 12 ∣ m) : cexp (2 * π * I * (m : ℂ) / 12) ≠ 1 :=
+  exp_twelve_ne_one hm
+
+/-- **Only `−144 Q(u)` survives**: `∫ (g + h) \overline{F′} y² E_η = −144 ∫ (g + h) f̄₂ y² E_η`.
+The pieces `f₂(12u)`, `f₂(4u)`, `f₂(3u + 1/4)` carry the phases `e(1/12)`, `e(5/12)`, `i`,
+`e(1/3)`, `e(5/3)` under `u ↦ u + 1/12, 1/4, 1/3` (`integral_f2s_eq_zero`), and
+`f₂(u + 1/4)` moves back to `f₂` with `(g + h)(u + 1/4) = i (g + h)(u)` (`rShift_integral`). -/
+theorem integral_dualIntegrand_fDual {s : ℂ} (hs : 3 / 2 < s.re) :
+    ∫ u in domainN 144, dualIntegrand ghSum fDual etaPhi s u =
+      -144 * ∫ u in domainN 144, dualIntegrand ghSum eta26Form etaPhi s u := by
+  have hG := f1G_mem_functionCharSpace
+  have hH := f1H_mem_functionCharSpace
+  have iA1 := integrableOn_dualIntegrand f1G (f2s 12 (by norm_num)) norm_etaPhi_le hs
+  have iA2 := integrableOn_dualIntegrand f1H (f2s 12 (by norm_num)) norm_etaPhi_le hs
+  have iA3 := integrableOn_dualIntegrand f1G (f2s 4 (by norm_num)) norm_etaPhi_le hs
+  have iA4 := integrableOn_dualIntegrand f1H (f2s 4 (by norm_num)) norm_etaPhi_le hs
+  have zA1 := integral_f2s_eq_zero hG 12 1 (by norm_num) (by norm_num)
+    (exp_ne_one (1 * 1) (by norm_num)) (f1G_vadd' 1) s
+  have zA2 := integral_f2s_eq_zero hH 12 1 (by norm_num) (by norm_num)
+    (exp_ne_one (1 * 5) (by norm_num)) (f1H_vadd' 1) s
+  have zA3 := integral_f2s_eq_zero hG 4 3 (by norm_num) (by norm_num)
+    (exp_ne_one (3 * 1) (by norm_num)) (f1G_vadd' 3) s
+  have zA4 := integral_f2s_eq_zero hH 4 3 (by norm_num) (by norm_num)
+    (exp_ne_one (3 * 5) (by norm_num)) (f1H_vadd' 3) s
+  have zB1 := integral_f2s_eq_zero hG 3 4 (by norm_num) (by norm_num)
+    (exp_ne_one (4 * 1) (by norm_num)) (f1G_vadd' 4) s
+  have zB2 := integral_f2s_eq_zero hH 3 4 (by norm_num) (by norm_num)
+    (exp_ne_one (4 * 5) (by norm_num)) (f1H_vadd' 4) s
+  obtain ⟨iR1, eR1⟩ := rShift_integral hG (f2s_mem 3 (by norm_num)) hs 1 (Complex.exp_ne_zero _)
+    (f1G_vadd' 1)
+  obtain ⟨iR2, eR2⟩ := rShift_integral hH (f2s_mem 3 (by norm_num)) hs 1 (Complex.exp_ne_zero _)
+    (f1H_vadd' 1)
+  obtain ⟨iR3, eR3⟩ := rShift_integral hG eta26Form_mem_functionCharSpace hs 3 I_ne_zero
+    (fun u ↦ by rw [f1G_vadd', exp_three_twelve])
+  obtain ⟨iR4, eR4⟩ := rShift_integral hH eta26Form_mem_functionCharSpace hs 3 I_ne_zero
+    (fun u ↦ by rw [f1H_vadd', exp_fifteen_twelve])
+  rw [integral_congr_ae (Filter.Eventually.of_forall (dualIntegrand_fDual s))]
+  set A1 := dualIntegrand f1G (f2s 12 (by norm_num)) etaPhi s
+  set A2 := dualIntegrand f1H (f2s 12 (by norm_num)) etaPhi s
+  set A3 := dualIntegrand f1G (f2s 4 (by norm_num)) etaPhi s
+  set A4 := dualIntegrand f1H (f2s 4 (by norm_num)) etaPhi s
+  set R1 := rShift f1G (f2s 3 (by norm_num)) 1 s
+  set R2 := rShift f1H (f2s 3 (by norm_num)) 1 s
+  set R3 := rShift f1G eta26Form 3 s
+  set R4 := rShift f1H eta26Form 3 s
+  have j1 : IntegrableOn (fun u ↦ 10368 * (A1 u + A2 u)) (domainN 144) := (iA1.add iA2).const_mul _
+  have j2 : IntegrableOn (fun u ↦ 1152 * (A3 u + A4 u)) (domainN 144) := (iA3.add iA4).const_mul _
+  have j3 : IntegrableOn (fun u ↦ 1296 * I * (R1 u + R2 u)) (domainN 144) :=
+    (iR1.add iR2).const_mul _
+  have j4 : IntegrableOn (fun u ↦ 144 * I * (R3 u + R4 u)) (domainN 144) :=
+    (iR3.add iR4).const_mul _
+  have j12 : IntegrableOn (fun u ↦ 10368 * (A1 u + A2 u) + 1152 * (A3 u + A4 u)) (domainN 144) :=
+    j1.add j2
+  have j123 : IntegrableOn (fun u ↦ 10368 * (A1 u + A2 u) + 1152 * (A3 u + A4 u) +
+      1296 * I * (R1 u + R2 u)) (domainN 144) := j12.add j3
+  rw [integral_sub j123 j4, integral_add j12 j3, integral_add j1 j2,
+    integral_const_mul, integral_const_mul, integral_const_mul, integral_const_mul,
+    integral_add iA1 iA2, integral_add iA3 iA4, integral_add iR1 iR2, integral_add iR3 iR4,
+    zA1, zA2, zA3, zA4, eR1, eR2, zB1, zB2, eR3, eR4]
+  have hsum : (fun u ↦ dualIntegrand ghSum eta26Form etaPhi s u) =
+      fun u ↦ dualIntegrand f1G eta26Form etaPhi s u + dualIntegrand f1H eta26Form etaPhi s u := by
+    funext u
+    simp only [dualIntegrand_etaPhi_eq, ghSum]
+    ring
+  rw [hsum, integral_add (integrableOn_dualIntegrand f1G eta26Form norm_etaPhi_le hs)
+    (integrableOn_dualIntegrand f1H eta26Form norm_etaPhi_le hs)]
+  field_simp
+  ring
+
+/-- **The same for the Shimura integrand.** -/
+theorem integral_fDual_shimura {s : ℂ} (hs : 3 / 2 < s.re) :
+    ∫ u in domainN 144, pairing 2 ghSum fDual u * ((u.im : ℂ))⁻¹ *
+        ∑' v, shimuraTerm u etaShimura s v =
+      -144 * ∫ u in domainN 144, pairing 2 ghSum eta26Form u * ((u.im : ℂ))⁻¹ *
+        ∑' v, shimuraTerm u etaShimura s v := by
+  simp_rw [shimura_eq_dual]
+  rw [integral_const_mul, integral_const_mul, integral_dualIntegrand_fDual hs]
+  ring
+
+/-! ### The orbit of `0`: the unfolding -/
+
+theorem ghSum_eq : ghSum = ⇑(f1G + f1H) := by
+  funext u
+  simp [ghSum]
+
+theorem gh_mem : ⇑(f1G + f1H) ∈ functionCharSpace ((2 : ℕ) : ℤ) chiF := by
+  rw [FunLike.coe_add]
+  exact Submodule.add_mem _ f1G_mem_functionCharSpace f1H_mem_functionCharSpace
+
+/-- **Shimura's unfolding for `(g + h, f₂)`** at level 144 with character `η`, `Re s > 5/2`. -/
+theorem integral_shimura_gh_f2 {s : ℂ} (hs : 5 / 2 < s.re) :
+    ∫ z in domainN 144, pairing 2 ghSum eta26Form z * ((z.im : ℂ))⁻¹ *
+        ∑' v, shimuraTerm z etaShimura s v =
+      2 * LSeries (fun m ↦ etaShimura m) (2 * s - 1) *
+        ∑' n : ℕ, (qExpansion 1 (f1G + f1H)).coeff n * conj ((qExpansion 1 eta26Form).coeff n) *
+          ((1 / (4 * π * n : ℝ) : ℂ) ^ (s + 1) * Gamma (s + 1)) := by
+  have e : s + ((2 : ℕ) : ℂ) - 1 = s + 1 := by push_cast; ring
+  have h := integral_shimura_eq (N := 144) (k := 2) gh_mem
+    eta26Form_mem_functionCharSpace
+    (isQSeries_cuspForm (one_mem_strictPeriods (width_Gamma1 144)) (f1G + f1H))
+    (isQSeries_cuspForm (one_mem_strictPeriods (width_Gamma1 12)) eta26Form)
+    (qExpansion_coeff_zero_cuspForm (one_mem_strictPeriods (width_Gamma1 144)) (f1G + f1H))
+    etaShimura etaShimura_unit (by linarith)
+    (lintegral_shimuraG_ne_top_of_width (k := 2) (width_Gamma1 144) (width_Gamma1 12)
+      (f1G + f1H) eta26Form hs)
+    (summable_shimura_coeff (k := 2) (width_Gamma1 144) (width_Gamma1 12) (f1G + f1H)
+      eta26Form hs)
+  rw [e] at h
+  rw [ghSum_eq]
+  exact h
+
+/-- **The orbit of `0`** (piece (e)): for `Re s > 5/2`,
+`(1 + 3^{1−2s}) J₀ = −82944 · 12^{1−2s}(1 + 3^{2−2s}) · 2 L(2s − 1, η) Σ cₙ b̄ₙ (4πn)^{−s−1} Γ(s + 1)`,
+with `cₙ` the coefficients of `g + h` and `bₙ` those of `f₂`. -/
+theorem integral_orbit0 {s : ℂ} (hs : 5 / 2 < s.re) :
+    (1 + scl 3 s) * ∫ z in domainN 144, dualIntegrand f1G (shiftAvg 1 12 eta26Form) phi0 s z =
+      -82944 * scl 12 s * (1 + 3 * scl 3 s) *
+        (2 * LSeries (fun m ↦ etaShimura m) (2 * s - 1) *
+          ∑' n : ℕ, (qExpansion 1 (f1G + f1H)).coeff n * conj ((qExpansion 1 eta26Form).coeff n) *
+            ((1 / (4 * π * n : ℝ) : ℂ) ^ (s + 1) * Gamma (s + 1))) := by
+  rw [integral_orbit0_eq (by linarith), integral_fDual_shimura (by linarith),
+    integral_shimura_gh_f2 hs]
+  ring
+
 end TauTrack.S69.DualUnfold
