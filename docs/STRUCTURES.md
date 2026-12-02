@@ -339,8 +339,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     Liouville's formula for `x² + y² + 3z² + 3w²`.
 - **Status.**
   - Lean: `Hub/HexCayley.lean`, `Hub/HexFrameCount.lean`, `Hub/HexSublattice.lean`.
-  - Asserted: the spectral side (`scripts/numerics/frame_bergman_at_rho.py`) and the remaining half of
-    Liouville, i.e. (II) = (IIa)·(IIb) (`scripts/numerics/hauptmodul12_sigma.py`).
+  - Lean (later, 99e9010): the whole of Liouville's formula, `Hub/LiouvilleTwelve.lean`
+    (`three_mul_ncard_Q`: classes in `𝔽₄²` plus the 2-neighbour isometry `(u, v) ↦ (u + v, u − v)`) and
+    `Hub/LiouvilleSigma.lean` (`liouville_twelve`, via S56 `thetaHex_sq`). (IIa), (IIb) were bypassed.
+  - Asserted: the spectral side (`scripts/numerics/frame_bergman_at_rho.py`).
   - Write-up: `CS-FRAMES.md` §8–§10.
 - **Classical link.** The Cayley transform at a CM point; Chowla–Selberg; Waldspurger and BDP;
   Liouville; the Borweins' cubic theta functions.

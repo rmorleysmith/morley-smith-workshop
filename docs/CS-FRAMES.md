@@ -77,8 +77,8 @@ of `Pic(ℤ[6i])` and the form `η(2z)³η(6z)³` in place of the level-one form
 - Hyperbolic lattice-point counting (Selberg, Patterson).
 
 ## 6. Open
-- Liouville's formula for `x² + y² + 3z² + 3w²` in Lean. Half done: (I) is in Lean (§8.3). What is left
-  is (II), i.e. the two weight-one identities (IIa), (IIb) of §8.3.
+- (Closed 2 Dec 2026.) Liouville's formula for `x² + y² + 3z² + 3w²` is in Lean (§8.5), by lattice
+  classes and the 2-neighbour isometry; (IIa) and (IIb) were not needed.
 - The constants `2^{2k−2}π^{k+1}/(k − 1)!` (at `i`) and `2^{2k+1}π^{k+1}y₀^k/(3^{5/2}(k − 1)!)` (at `ρ`) as
   theorems (Rankin–Selberg unfolding against `θ_k`); a uniform formula in the discriminant is not yet
   guessed from two points.
@@ -154,7 +154,37 @@ Proved:
   - **(IIb)** `a(q) − a(q²) = 6qψ(q³)³/ψ(q)`.
 - All of these are asserted to `q⁴⁰⁰` in `scripts/numerics/hauptmodul12_sigma.py`. (IIa) and (IIb) are
   cubic identities of the Borweins' kind (from memory; the exact source still to be checked). They are
-  not yet in Lean.
+  not in Lean, and §8.5 shows they are not needed: (II) is a lattice statement in its own right.
+
+### 8.5 Liouville's formula in Lean (`TauTrack/Hub/LiouvilleTwelve.lean`, `LiouvilleSigma.lean`)
+- **Statement** (`liouville_twelve`). For `n ≥ 1`,
+  `#{x² + y² + 3z² + 3w² = n} = 4σ(n) − 8σ(n/2) − 12σ(n/3) + 16σ(n/4) + 24σ(n/6) − 48σ(n/12)`.
+- **The lattice step** (`three_mul_ncard_Q`). Let `T(m)` be the pairs `(z₁, z₂) ∈ ℤ[ρ]²` with
+  `N(z₁) + N(z₂) = m`. Then
+  `3·#Q(n) + 2·#T(n/2) = #T(n) + 4·#T(n/4)`.
+  The proof is a count over the 16 classes of `(ℤ[ρ]/2)² = 𝔽₄²`.
+  - Multiplying either coordinate by `ρ` cycles the three non-zero classes of `𝔽₄`
+    (`F_rot_left`, `F_rot_right`), so a class count depends only on which coordinates are zero:
+    `#T(n) = F₀₀ + 3s₁ + 3s₂ + 9t` (`card_Tf`).
+  - `ℤ[√−3]²` is the classes in `𝔽₂²`: `#Q(n) = F₀₀ + s₁ + s₂ + t` (`card_even`, `ncard_Q`).
+  - The isotropic line `z₁ ≡ z₂ (mod 2)` has `F₀₀ + 3t` elements (`card_diag`). It is the image of `T(n/2)`
+    under the **2-neighbour isometry** `(u, v) ↦ (u + v, u − v)`, which doubles the norm
+    (`Nm_add_Nm_sub`, `card_diag_two_mul`); for odd `n` it is empty apart from `F₀₀ = 0`
+    (`card_diag_odd`).
+  - `F₀₀ = #T(n/4)` (both coordinates in `2ℤ[ρ]`, `F_zero_four_mul`).
+  - Eliminating `s₁ + s₂` and `t` gives the identity.
+- **The σ step** (`card_Tf_sigma`). `#T(m)` is the `m`-th coefficient of `a(q)²`, and S56 `thetaHex_sq`
+  gives `a² = 1 + 12S − 36S(x³)`, so `#T(m) = 12σ(m) − 36σ(m/3)`. Substituting at `n`, `n/2`, `n/4`
+  (`sig_comp`) gives the six terms.
+- **What this says.** Weight one (§8.3) used the cyclic action of `ρ` on `𝔽₄`. Weight two adds the one
+  further symmetry of `𝔽₄²` that preserves `N(z₁) + N(z₂)` up to the factor 2: the matrix
+  `[[1, 1], [1, −1]]`, i.e. `(1 + i)` acting on `ℤ[ρ] ⊗ ℤ[i]`. It is the genus-2 Cayley picture in the
+  smallest case: a `2 × 2` matrix over `ℤ[i]` with `HH* = 2I`, acting on the `ℤ[ρ]`-lattice `A₂ ⊕ A₂`.
+- **Classical links.** Liouville (1860s) found the formula; Alaca–Alaca–Williams gave modern proofs by
+  theta functions and by Ramanujan's level-12 identities. The 2-neighbour step is Kneser's neighbour
+  method in its simplest form (`A₂ ⊕ A₂` against its 2-neighbour). Our route reaches Liouville's formula
+  through S56's cubic identity `a² = 1 + 12S − 36S(x³)` (itself proved from the Borweins' `a³ = b³ + c³`
+  in our own way) and the class count; the Borwein identities (IIa), (IIb) are bypassed.
 
 ### 8.4 Spectral side at `ρ` (asserted, `scripts/numerics/frame_bergman_at_rho.py`)
 - **Bergman kernel**: `conj(2√−3)^k Σ_n ε(n) r(n) c_k(n + 3)/(4(n + 3))^k = (8π/(k − 1)) y₀^k Σ_f |f(ρ)|²/⟨f, f⟩`.
