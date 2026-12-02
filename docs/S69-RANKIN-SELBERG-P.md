@@ -486,9 +486,30 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
          `Λ_RS(s) = 144^{−s}Λ_I(φ_η, s) = 144^sπ^{−s}Γ(s)·2L(2s − 1, η)Σ aₙb̄ₙ(4πn)^{−(s+1)}Γ(s + 1)`
          (`rsΛ_eq`, `Re s > 5/2`) is entire with **`Λ_RS(2 − s) = −Λ_RS(s)`** (`rsΛ_two_sub`).
          Standard axioms only, no named inputs. This is the `W = −1` of the cusp-by-cusp check.
-   - **5(d) Assembly.** The FE of the Rankin–Selberg function is in Lean (`rsΛ_two_sub`, sign `−1`);
-     what remains is to identify `L(2s − 1, η)Σ aₙb̄ₙ n^{−s−1}` with `L(ψ, s + 1)` (Euler factors at 2
-     and 3). With the stage-0 identity `L(ψ, s) = (1 + 27·9^{−s}) L(2s − 3, χ₋₄) D(s)`
+   - **5(d) Assembly. Done 2 Dec 2026 in three layers** (standard axioms only, no named inputs).
+     - Layer 1 (`S69/RankinL`, 11dc27c): with `t = s + 1`, `L(2s − 1, η)Σ aₙb̄ₙ n^{−t}` is the one
+       Dirichlet series `L_RS(t) = Σ rsCoeff(N) N^{−t}`, `rsCoeff = sqEta ⍟ (aₙb̄ₙ)`,
+       `sqEta(m²) = η(m)m³` (`LSeries_rsCoeff`, Mathlib's `LSeries_convolution'`), absolutely
+       convergent for `Re t > 7/2`. `Λ_ψ(t) = Λ_RS(t − 1)` is entire with
+       **`Λ_ψ(4 − t) = −Λ_ψ(t)`** (`completedRS_four_sub`) and
+       `Λ_ψ(t) = 2·144^{t−1}π^{1−t}(4π)^{−t}Γ(t − 1)Γ(t)L_RS(t)` (`completedRS_eq`), which is
+       `144^tΓ_ℂ(t)Γ_ℂ(t − 1)L_RS(t)/576`: the stage-0 shape with `20736 = 144²`.
+     - Layer 2 (`S69/RankinEuler`, 3c1483c): `aₙb̄ₙ = aₙbₙ` with the Hecke theta coefficients for
+       every `n`, multiplicative, zero at `2^e`, `3^e` (`abCoeff_eq`, `abCoeff_mul`); the formal
+       identity `rankin_local_P` evaluated at `T = p^{−t}` (`satakeP_mul_tsum`); with Mathlib's Euler
+       products, **`L_RS(t) = ∏_{p ≥ 5} S_p(p^{−t})^{−1}`** for `Re t > 7/2` (`hasProd_rsLocal`), the
+       factors at 2 and 3 being 1. The factor `(1 + 27·9^{−s})` of stage 0 is the 3-factor of
+       `L(2s − 3, χ₋₄)` that `η = χ₋₄[3 ∤ ·]` leaves out.
+     - Layer 3 (`S69/RankinHecke`, 86e9620): `S_p` factored by `p mod 12` with the Hecke weights
+       `g₁ = Φ₁`, `g₂ = Φ₂`: `p ≡ 1`: `∏(1 − g₁(α′)g₂(β′)T)` over `α′ ∈ {α, ᾱ}`, `β′ ∈ {β, β̄}`;
+       `p ≡ 5`: `∏(1 − g₁(α′)²g₂(−p)T²)`; `p ≡ 7`: `∏(1 − g₁(−p)g₂(β′)²T²)`; `p ≡ 11`:
+       `(1 − g₁(−p)g₂(−p)T²)²` (`satakeP_one_mod_twelve` … `satakeP_eleven_mod_twelve`). Each is
+       `∏_{𝔓 ∣ p}(1 − Φ₁(N₁𝔓)Φ₂(N₂𝔓)T^{f_𝔓})`, and `Φ₁(N₁π)Φ₂(N₂π) = ψ(π)` (`psi_split`).
+     - Not formalised: `L(ψ, s)` as a sum over the ideals of `ℤ[ζ₁₂]`, i.e. the decomposition of `p` in
+       `ℚ(i, ω)` and the norm pairs `(N₁𝔓, N₂𝔓)` of the primes above `p` used in layer 3. Mathlib
+       has the residue degrees (`IsCyclotomicExtension.Rat.inertiaDeg_eq_of_not_dvd`) and Hecke
+       `L`-functions of idelic characters (`HeckeCharacter.LFunction`), but not `ℤ[ζ₁₂]` as a PID nor
+       `ψ` as an idelic character. With the stage-0 identity `L(ψ, s) = (1 + 27·9^{−s}) L(2s − 3, χ₋₄) D(s)`
      (its good-prime part is 1(a); the factors at 2 and 3 are still to be done in Lean), this gives
      `Λ(ψ, 4 − s) = W Λ(ψ, s)`.
 6. **The sign.** Show that the `W` of stage 5 is `−1`, and that it equals Tate's `tateW` of
