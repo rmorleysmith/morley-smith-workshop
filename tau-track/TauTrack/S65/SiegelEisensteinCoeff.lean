@@ -40,7 +40,7 @@ theorem hasSum_qexp_levelOne {k : ℤ} {F : Type*} [FunLike F ℍ ℂ] [ModularF
   congr 2; push_cast; ring
 
 /-- `(2n 0; 0 0)` in the two indexings. -/
-theorem fjMatrix_zero_eq_triMatrix (n : ℤ) : fjMatrix 0 n 0 = triMatrix (n, 0, 0) := by
+private theorem fjMatrix_zero_eq_triMatrix (n : ℤ) : fjMatrix 0 n 0 = triMatrix (n, 0, 0) := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [fjMatrix, triMatrix]
 
 /-- **`A(n, 0, 0) = e_k(n)`**: the coefficients along `Φ`. -/
@@ -87,7 +87,10 @@ noncomputable def garrettConst (k : ℕ) (F : Newform 1 (k : ℤ)) : ℂ :=
     CuspForm.peterssonInnerFd (levelOneNewformBasis _ F) (levelOneNewformBasis _ F)
 
 /-- **Garrett's sum rule**:
-`ζ(k)ζ(2k − 2) (Σ_r A(n, r, m) − e_k(n)e_k(m)) = Σ_F c_F a_F(n) a_F(m)`. -/
+`ζ(k)ζ(2k − 2) (Σ_r A(n, r, m) − e_k(n)e_k(m)) = Σ_F c_F a_F(n) a_F(m)`.
+
+The instance `[Fintype (Newform 1 k)]` is always available: TauCeti proves
+`Finite (Newform N k)` (`Newforms/OrthogonalBasis.lean`), and `Fintype.ofFinite` gives it. -/
 theorem garrett_sum_rule {k : ℕ} (hk : 6 < k) [Fintype (Newform 1 (k : ℤ))] (n m : ℕ) :
     riemannZeta k * riemannZeta (2 * k - 2) *
       (∑' r : ℤ, (siegelEisenstein2 k hk).coeff₂ (n, r, m) -

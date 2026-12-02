@@ -1,4 +1,7 @@
-# S65: the Fourier coefficients of `E⁽²⁾_k` by primes, and Siegel–Weil at weight 4
+# S65: the local factors of the singular series of `E⁽²⁾_k` by primes, and Siegel–Weil at weight 4
+
+(Title corrected 2 Dec 2026, review F6: the global formula `A(T) = c_k det T^{k−3/2} Σ_a S_T(a)a^{−k}`,
+stages F5–F6, is not in Lean; Lean has the local factors and the singular coefficients.)
 
 Owner, 30 Nov 2026: generalised rules for higher genus; Fourier first, then Siegel–Weil; arithmetic
 functions anchored by the primes to climb the tower; afterwards back to the Hodge structures and the

@@ -40,7 +40,7 @@ open scoped Real
 namespace TauTrack.Siegel
 
 /-- `cT = (cn, cr, cm)`. -/
-def scaleT (c : ℤ) (T : ℤ × ℤ × ℤ) : ℤ × ℤ × ℤ := (c * T.1, c * T.2.1, c * T.2.2)
+def scaleContent (c : ℤ) (T : ℤ × ℤ × ℤ) : ℤ × ℤ × ℤ := (c * T.1, c * T.2.1, c * T.2.2)
 
 /-- `c_T = Σ_K C_T(K) X^K`, `C_T(K) = Z(p^K, p^K)` the whole cone sum mod `p^K`. -/
 noncomputable def cSer (T : ℤ × ℤ × ℤ) (p : ℕ) [Fact p.Prime] : PowerSeries ℂ :=
@@ -83,35 +83,35 @@ theorem cSer_coeff (T : ℤ × ℤ × ℤ) (K : ℕ) : coeff K (cSer T p) = zSum
 
 /-! ### The content tower -/
 
-theorem zSum_scale_one (T : ℤ × ℤ × ℤ) : zSum (scaleT p T) p p = (p : ℂ) ^ 2 := by
-  rw [zSum_prime, scaleT, plSum_content_prime]; ring
+theorem zSum_scale_one (T : ℤ × ℤ × ℤ) : zSum (scaleContent p T) p p = (p : ℂ) ^ 2 := by
+  rw [zSum_prime, scaleContent, plSum_content_prime]; ring
 
 theorem zSum_scale_two (T : ℤ × ℤ × ℤ) :
-    zSum (scaleT p T) (p ^ 2) (p ^ 2) =
+    zSum (scaleContent p T) (p ^ 2) (p ^ 2) =
       (p : ℂ) ^ 2 * (zSum T p p - 1) + (p : ℂ) ^ 3 := by
   have h := zSum_content (p := p) T 0
   have h1 := hensSum_one (p := p) T
   have h2 := zSum_prime (p := p) T
   have h0 : zSum T (p ^ 0) (p ^ 0) = 1 := by simp only [pow_zero]; exact zSum_one_one T
   simp only [zero_add, pow_one, pow_zero] at h h1 h2 h0 ⊢
-  rw [scaleT, h, h1, h2, zSum_one_one]; ring
+  rw [scaleContent, h, h1, h2, zSum_one_one]; ring
 
 theorem zSum_scale_succ (T : ℤ × ℤ × ℤ) (j : ℕ) :
-    zSum (scaleT p T) (p ^ (j + 3)) (p ^ (j + 3)) =
+    zSum (scaleContent p T) (p ^ (j + 3)) (p ^ (j + 3)) =
       (p : ℂ) ^ 2 * (zSum T (p ^ (j + 2)) (p ^ (j + 2)) - zSum T (p ^ (j + 1)) (p ^ j)) +
         (p : ℂ) ^ 3 * zSum T (p ^ (j + 1)) (p ^ (j + 1)) := by
   have h := zSum_content (p := p) T (j + 1)
   have h2 := zSum_split (p := p) T j
   simp only [add_assoc, Nat.reduceAdd] at h h2 ⊢
-  rw [scaleT, h, h2]; ring
+  rw [scaleContent, h, h2]; ring
 
 theorem zSum_low_prim (T : ℤ × ℤ × ℤ) (hT : ¬ AllDvd p T.2.2 T.1 T.2.1) (j : ℕ) :
     zSum T (p ^ (j + 1)) (p ^ j) = 0 :=
   zSum_eq_zero_of_free_digit T (q' := p ^ j) (pow_succ' p j) dvd_rfl hT
 
 theorem zSum_low_scale (T : ℤ × ℤ × ℤ) (j : ℕ) :
-    zSum (scaleT p T) (p ^ (j + 1)) (p ^ j) = (p : ℂ) ^ 3 * zSum T (p ^ j) (p ^ j) := by
-  rw [scaleT]; exact zSum_content_low T j
+    zSum (scaleContent p T) (p ^ (j + 1)) (p ^ j) = (p : ℂ) ^ 3 * zSum T (p ^ j) (p ^ j) := by
+  rw [scaleContent]; exact zSum_content_low T j
 
 /-- Coefficients of `C a · X^k · f`. -/
 theorem coeff_CXf (a : ℂ) (k n : ℕ) (f : PowerSeries ℂ) :
@@ -128,7 +128,7 @@ theorem coeff_qSer (n : ℕ) :
 
 /-- **The content step, primitive `T`**: `c_{pT} = Q + (p²X + p³X²) c_T`. -/
 theorem cSer_content_prim (T : ℤ × ℤ × ℤ) (hT : ¬ AllDvd p T.2.2 T.1 T.2.1) :
-    cSer (scaleT p T) p = qSer p + C ((p : ℂ) ^ 2) * X ^ 1 * cSer T p +
+    cSer (scaleContent p T) p = qSer p + C ((p : ℂ) ^ 2) * X ^ 1 * cSer T p +
       C ((p : ℂ) ^ 3) * X ^ 2 * cSer T p := by
   ext n
   simp only [map_add, coeff_CXf, coeff_qSer, cSer_coeff]
@@ -144,8 +144,8 @@ theorem cSer_content_prim (T : ℤ × ℤ × ℤ) (hT : ¬ AllDvd p T.2.2 T.1 T.
 
 /-- **The content step, `T = pT'`**: `c_{pT} = Q + (p²X + p³X²) c_T − p⁵X³ c_{T'}`. -/
 theorem cSer_content_imprim (T : ℤ × ℤ × ℤ) :
-    cSer (scaleT p (scaleT p T)) p = qSer p + C ((p : ℂ) ^ 2) * X ^ 1 * cSer (scaleT p T) p +
-      C ((p : ℂ) ^ 3) * X ^ 2 * cSer (scaleT p T) p - C ((p : ℂ) ^ 5) * X ^ 3 * cSer T p := by
+    cSer (scaleContent p (scaleContent p T)) p = qSer p + C ((p : ℂ) ^ 2) * X ^ 1 * cSer (scaleContent p T) p +
+      C ((p : ℂ) ^ 3) * X ^ 2 * cSer (scaleContent p T) p - C ((p : ℂ) ^ 5) * X ^ 3 * cSer T p := by
   ext n
   simp only [map_add, map_sub, coeff_CXf, coeff_qSer, cSer_coeff]
   rcases n with _ | _ | _ | j
@@ -159,12 +159,12 @@ theorem cSer_content_imprim (T : ℤ × ℤ × ℤ) :
     ring
 
 omit hp in
-theorem scaleT_one (T : ℤ × ℤ × ℤ) : scaleT 1 T = T := by simp [scaleT]
+theorem scaleT_one (T : ℤ × ℤ × ℤ) : scaleContent 1 T = T := by simp [scaleContent]
 
 omit hp in
 theorem scaleT_pow_succ (T : ℤ × ℤ × ℤ) (α : ℕ) :
-    scaleT ((p : ℤ) ^ (α + 1)) T = scaleT p (scaleT ((p : ℤ) ^ α) T) := by
-  simp only [scaleT, Prod.mk.injEq]; refine ⟨by ring, by ring, by ring⟩
+    scaleContent ((p : ℤ) ^ (α + 1)) T = scaleContent p (scaleContent ((p : ℤ) ^ α) T) := by
+  simp only [scaleContent, Prod.mk.injEq]; refine ⟨by ring, by ring, by ring⟩
 
 /-- The divisor-sum shape `Σ_{i ≤ α} (p²X)^i c_{β+α−i}`. -/
 noncomputable def divSum (p : ℕ) (c : ℕ → PowerSeries ℂ) (β α : ℕ) : PowerSeries ℂ :=
@@ -187,9 +187,9 @@ theorem divSum_succ (c : ℕ → PowerSeries ℂ) (β α : ℕ) :
 theorem content_tower (T₀ : ℤ × ℤ × ℤ) (hT : ¬ AllDvd p T₀.2.2 T₀.1 T₀.2.1)
     (c : ℕ → PowerSeries ℂ) (hc : ∀ b, c (b + 1) = qSer p + C ((p : ℂ) ^ 3) * X ^ 2 * c b)
     (β : ℕ) (h0 : cSer T₀ p = c β) (α : ℕ) :
-    cSer (scaleT ((p : ℤ) ^ α) T₀) p = divSum p c β α := by
-  suffices H : ∀ α, cSer (scaleT ((p : ℤ) ^ α) T₀) p = divSum p c β α ∧
-      cSer (scaleT ((p : ℤ) ^ (α + 1)) T₀) p = divSum p c β (α + 1) from (H α).1
+    cSer (scaleContent ((p : ℤ) ^ α) T₀) p = divSum p c β α := by
+  suffices H : ∀ α, cSer (scaleContent ((p : ℤ) ^ α) T₀) p = divSum p c β α ∧
+      cSer (scaleContent ((p : ℤ) ^ (α + 1)) T₀) p = divSum p c β (α + 1) from (H α).1
   intro α
   induction α with
   | zero =>
@@ -427,7 +427,7 @@ theorem chain_mul (hp2 : p ≠ 2) (T : ℤ × ℤ × ℤ) (hn : ¬ (p : ℤ) ∣
 theorem kaufhold (hp2 : p ≠ 2) (T₀ : ℤ × ℤ × ℤ) (hT : ¬ AllDvd p T₀.2.2 T₀.1 T₀.2.1) (Δ₁ : ℤ)
     (β : ℕ) (hΔ : discT T₀ = (p : ℤ) ^ (2 * β) * Δ₁) (hΔ1 : ¬ (p : ℤ) ^ 2 ∣ Δ₁) (α : ℕ) :
     (1 - C ((quadraticChar (ZMod p) ((Δ₁ : ℤ) : ZMod p) : ℂ) * p) * X) *
-      locSer (scaleT ((p : ℤ) ^ α) T₀) p =
+      locSer (scaleContent ((p : ℤ) ^ α) T₀) p =
         (1 - X) * qSer p *
           (kaufF p (quadraticChar (ZMod p) ((Δ₁ : ℤ) : ZMod p) : ℂ) α (β + α) : PowerSeries ℂ) := by
   -- `T₁ = (1, r₀, n₀m₀ + (v² + v)Δ₁)` with `p^β = 2v + 1` has discriminant `Δ₁`.

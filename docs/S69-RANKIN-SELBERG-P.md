@@ -546,3 +546,31 @@ group, which has rank 1 for `K`; `ζ − 1` is a unit of infinite order. To use 
 harmonic weight `σ₁(α)²σ₁₁(α)σ₇(α)³` (equivalently `\overline{N₁α}·(N₂α)²`) and the finite
 character `χ_f`. This needs a TauCeti pin bump, which is the owner's decision. Keep it in reserve,
 or run it as a parallel session.
+
+## References
+
+Added 2 Dec 2026 (review F9). Each entry gives the work this batch follows or re-derives in Lean.
+
+- E. Hecke, *Eine neue Art von Zetafunktionen und ihre Beziehungen zur Verteilung der Primzahlen*,
+  I, Math. Z. 1 (1918), 357–376; II, Math. Z. 6 (1920), 11–51. Grössencharacters and the functional
+  equation of their L-functions; `functional_equation_psi` is this functional equation for `ψ`.
+- R. A. Rankin, *Contributions to the theory of Ramanujan's function τ(n) and similar arithmetical
+  functions*, I and II, Proc. Cambridge Philos. Soc. 35 (1939), 351–356 and 357–372.
+- A. Selberg, *Bemerkungen über eine Dirichletsche Reihe, die mit der Theorie der Modulformen nahe
+  verbunden ist*, Arch. Math. Naturvid. 43 (1940), 47–50.
+- G. Shimura, *The special values of the zeta functions associated with cusp forms*, Comm. Pure
+  Appl. Math. 29 (1976), 783–804. The Rankin–Selberg integral for two forms of different weights
+  against an Eisenstein series of the difference weight with character, as used at `Γ₀(144)` in
+  stages 4–5.
+- J. Tate, *Fourier analysis in number fields and Hecke's zeta-functions*, thesis, Princeton, 1950;
+  printed in J. W. S. Cassels and A. Fröhlich (eds.), *Algebraic Number Theory*, Academic Press,
+  1967, 305–347. The root number as a product of local constants (`Zeta12/TateGlobal.tateW`).
+- A. Weil, *Jacobi sums as "Grössencharaktere"*, Trans. Amer. Math. Soc. 73 (1952), 487–495. That
+  the Jacobi sums of `y¹² = x(1 − x)²` are the values of `ψ`, hence `L(P, s) = L(ψ, s)`; not in
+  Lean (checked at the twelve split primes below 300 in `Zeta12/JacobiHecke`).
+- M. Newman, *Construction and application of a class of modular functions*, Proc. London Math.
+  Soc. (3) 7 (1957), 334–350; II, ibid. 9 (1959), 373–387. With G. Ligozat, *Courbes modulaires de
+  genre 1*, Bull. Soc. Math. France, Mém. 43 (1975), 5–80: the criteria for an eta quotient to be a
+  modular form on `Γ₀(N)` (in TauCeti, used for `f₂ = η(2z)³η(6z)³` in `S69/Eta26Form`).
+- C. G. J. Jacobi, *Fundamenta nova theoriae functionum ellipticarum*, Königsberg, 1829: the triple
+  product identity, behind the lattice expressions of `f₁` and `f₂` (S54, S56).

@@ -6,7 +6,7 @@ import Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar
 import Mathlib.Tactic
 
 /-!
-# The singular series of `E⁽²⁾_k` as a multiplicative function (S65, stages F2–F3)
+# The local exponential sums `S_T(a)` of the genus-two singular series, multiplicative (S65, stages F2–F3)
 
 The Plücker points of `Sp₄(ℤ)` with `a = det C ≠ 0` are the triples `(b, c, x)` with `a ∣ bc − x²`
 and `(a, b, c, x, (bc − x²)/a)` primitive (`S65/PluckerRankTwo.lean`). Reduced modulo `a` they give
@@ -35,7 +35,9 @@ divide `b, c, x` and `d = (bc − x²)/a` together, and `ℓ ∣ d` is `aℓ ∣
 
 Done (30 Nov 2026): all of the above. Open: `S_T(p^j)` for `j ≥ 2` (the script finds
 `S_T(p²) = −χp` and `S_T(p^j) = 0` for `j ≥ 3` at `p ∤ 2N`, and Kaufhold's polynomials at the others),
-and the analytic side (`docs/S65-PLAN.md`, F5–F6).
+and the analytic side (`docs/S65-PLAN.md`, F5–F6). The global formula
+`A(T) = c_k det T^{k−3/2} Σ_a S_T(a)a^{−k}` linking these sums to the Fourier coefficients of `E⁽²⁾_k`
+is not in Lean; this file and its successors are the local factors only.
 -/
 
 open Complex

@@ -150,7 +150,7 @@ theorem locSer_good_witt (hp2 : p ≠ 2) (T : ℤ × ℤ × ℤ) (hD : ¬ (p : �
 theorem kaufhold_witt (hp2 : p ≠ 2) (T₀ : ℤ × ℤ × ℤ) (hT : ¬ AllDvd p T₀.2.2 T₀.1 T₀.2.1)
     (Δ₁ : ℤ) (β : ℕ) (hΔ : discT T₀ = (p : ℤ) ^ (2 * β) * Δ₁) (hΔ1 : ¬ (p : ℤ) ^ 2 ∣ Δ₁) (α : ℕ) :
     wittSeries (teichmuller ((quadraticChar (ZMod p) ((Δ₁ : ℤ) : ZMod p) : ℂ) * p)).coeff *
-        locSer (scaleT ((p : ℤ) ^ α) T₀) p =
+        locSer (scaleContent ((p : ℤ) ^ α) T₀) p =
       wittSeries (teichmuller 1 + teichmuller (p : ℂ) + teichmuller (-(p : ℂ))).coeff *
         (kaufF p (quadraticChar (ZMod p) ((Δ₁ : ℤ) : ZMod p) : ℂ) α (β + α) : PowerSeries ℂ) := by
   rw [wittSeries_teichmuller, kaufhold hp2 T₀ hT Δ₁ β hΔ hΔ1 α, add_assoc, wittSeries_add,

@@ -38,14 +38,15 @@ the generator `π`. It is also why Tate's formula does not depend on the choice 
 
 So `W = −1` in every convention.
 
+**In Lean elsewhere (S69, 2 Dec 2026).** This `W` is the sign of the functional equation
+`Λ(ψ, 4 − t) = W · Λ(ψ̄, t)` of the completed L-function of `ψ` over the ideals of `ℤ[ζ₁₂]`:
+`S69/RankinTate.completedRS_four_sub_tateW` and `S69/PsiLSeries.functional_equation_psi`, proved by
+the Rankin–Selberg unfolding (`S69/DualSign`), an independent computation of the same `−1`.
+
 **Not in Lean.**
-- That this `W` is the sign in `Λ(ψ, s) = W · Λ(ψ̄, 4 − s)`. That is Hecke's functional equation,
-  with Tate's local–global factorisation of the constant. Mathlib defines Hecke characters (on the
-  idèle class group) and their L-functions as Euler products (`NumberField.HeckeCharacter.LFunction`),
-  but it has no functional equation for them.
 - The Jacobi-sum formula at every prime (Weil), which `JacobiHecke` checks at the twelve split primes
   below `300`.
-- `L(P, s) = L(ψ, s)`.
+- `L(P, s) = L(ψ, s)`, which rests on it.
 -/
 
 namespace TauTrack.Zeta12.TateGlobal

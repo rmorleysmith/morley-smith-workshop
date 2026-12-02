@@ -121,7 +121,7 @@ theorem qexp_diagZ (t : ℤ × ℤ × ℤ) (z w : UpperHalfPlane) :
       cexp (2 * π * I * (t.1 * (z : ℂ))) * cexp (2 * π * I * (t.2.2 * (w : ℂ))) := by
   rw [qexp, diagZ_val, ← Complex.exp_add]; congr 1; simp; ring
 
-theorem SiegelModularForm.summable_norm_coeff₂ (F : SiegelModularForm (Fin 2) k)
+private theorem SiegelModularForm.summable_norm_coeff₂ (F : SiegelModularForm (Fin 2) k)
     (Z : SiegelUpperHalfSpace (Fin 2)) : Summable fun t ↦ ‖F.coeff₂ t * qexp t Z.1‖ := by
   have h := (F.summable_norm_fourier Z.2).comp_injective triMatrix_injective
   refine h.congr fun t ↦ ?_
