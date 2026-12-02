@@ -19,16 +19,32 @@ Here they become eta quotients, which the Fricke involution and `σ = (1, 0; 36,
 * **`f₂(z + 1/2) = −f₂(z)`** and **`f₂(z + 1/4) = i Q(z)`** with
   `Q = η(4z)⁹η(12z)⁹ / (η(2z)η(8z)η(6z)η(24z))³` (`qEta`), so **`A₁f₂ = 2(f₂ + Q)`**
   (`shiftAvg_three_four`).
+* **The coefficients.** `bₙ = 0` for even `n` (`f₂ = q·S(q²)`) and for `n ≡ 2 (3)`
+  (`a² + 3b² ≢ 2`), and **`b_{3m} = −3 bₘ`** (`coeff_eta26Series_three_mul`: `(a, b) ↦ (3b, a)`,
+  multiplication by `√−3`, carries the points of norm `m` onto those of norm `3m` and multiplies
+  `a² − 3b²` by `−3`). With the `q`-expansions of `f₂(dz + x)` (`hasSum_f2C`) this gives
+  **`A₀f₂ = 6(f₂ + Q) + 18(f₂(3z) − Q(3z))`** (`shiftAvg_one_twelve`), coefficient by coefficient.
+* **The Fricke duals.** `f₂ | W₁₂ = f₂` and `Q | W₂₄ = Q(·/2)` up to `24√3(−iτ)³`
+  (`f2C_fricke`, `qEta_fricke`), so at `Wu = −1/(144u)`:
+  **`A₀f₂(Wu) = 24√3 i u³ (10368 f₂(12u) + 1296 Q(3u) + 1152 f₂(4u) − 144 Q(u))`**
+  (`shiftAvg_one_twelve_frickePt`); and `g(Wu) = −48√3 u² (g + h)(u)`,
+  `(g + h)(Wu) = −144√3 u² g(u)` (`f1G_frickePt`, `f1G_add_f1H_frickePt`).
+* **`σ = (1, 0; 36, 1)`** (`sigma36 ∈ Γ₀(12)`) is `W₁₄₄ T^{−1/4} W₁₄₄`, so no Dedekind sums are
+  needed: **`f₂(σu) = (36u + 1)³ f₂(u)`**, **`Q(σu) = 8i (36u + 1)³ f₂(4u)`**, hence
+  **`A₁f₂(σu) = 2(36u + 1)³ (f₂(u) + 8i f₂(4u))`** (`shiftAvg_three_four_sigma`), and
+  **`g(σu) = −i (36u + 1)² g(u)`** (`f1G_sigma`).
+
+Standard axioms only.
 -/
 
 open Complex
 open UpperHalfPlane hiding I
 open TauCeti TauCeti.ModularForm CongruenceSubgroup ModularForm
-open scoped Real ModularForm
+open scoped Real ModularForm MatrixGroups
 
 namespace TauTrack.S69.DualEtaIds
 
-open TauTrack TauTrack.S69 Eta26Form EtaFricke DualOrbits
+open TauTrack TauTrack.S69 Eta26Form EtaFricke DualOrbits F1Form F1Shifts
 
 /-! ### `η(τ + 1/2)` -/
 
@@ -508,5 +524,324 @@ theorem shiftAvg_one_twelve (z : ℍ) :
   funext n
   rw [coeff_shiftAvg_one_twelve n]
   split_ifs <;> ring
+
+/-! ### The Fricke involution on `f₂`, `f₂(3·)`, `Q`, `Q(3·)` -/
+
+theorem f2C_eq_etaQuotient (w : ℂ) : f2C w = etaQuotient 12 r12 w := by
+  rw [etaQuotient_apply, divisors_12]
+  norm_num [r12, Finset.prod_insert, f2C]
+
+/-- **`f₂ | W₁₂`**: `f₂(−1/(12τ)) = 24√3 (−iτ)³ f₂(τ)`. -/
+theorem f2C_fricke {τ : ℂ} (hτ : 0 < τ.im) :
+    f2C (-1 / (12 * τ)) = ((24 * Real.sqrt 3 : ℝ) : ℂ) * (-I * τ) ^ 3 * f2C τ := by
+  rw [f2C_eq_etaQuotient, f2C_eq_etaQuotient, show (12 : ℂ) = ((12 : ℕ) : ℂ) by norm_num,
+    etaQuotient_fricke (by norm_num) r12 3 (by rw [r12_sum]; norm_num) hτ, frickeC_r12,
+    etaQuotient_apply, etaQuotient_apply,
+    Finset.prod_congr rfl fun δ hδ ↦ by
+      rw [show r12 (12 / δ) = r12 δ by rw [divisors_12] at hδ; revert δ; decide]]
+
+theorem rQ_sum : ∑ δ ∈ Nat.divisors 24, rQ δ = 2 * 3 := by rw [divisors_24]; decide
+
+theorem frickeC_rQ : frickeC 24 rQ = 24 * Real.sqrt 3 :=
+  frickeC_eq (by positivity) (by rw [sq_mul_sqrt_three, divisors_24]; norm_num [rQ, Finset.prod_insert])
+
+/-- **`Q | W₂₄`**: `Q(−1/(24τ)) = 24√3 (−iτ)³ Q(τ/2)`. -/
+theorem qEta_fricke {τ : ℂ} (hτ : 0 < τ.im) :
+    qEta (-1 / (24 * τ)) = ((24 * Real.sqrt 3 : ℝ) : ℂ) * (-I * τ) ^ 3 * qEta (τ / 2) := by
+  change etaQuotient 24 rQ (-1 / (24 * τ)) = _
+  rw [show (24 : ℂ) = ((24 : ℕ) : ℂ) by norm_num,
+    etaQuotient_fricke (by norm_num) rQ 3 (by rw [rQ_sum]; norm_num) hτ, frickeC_rQ, qEta_apply,
+    etaQuotient_apply, divisors_24]
+  norm_num [rQ, Finset.prod_insert, zpow_neg]
+  ring_nf
+  simp only [true_or]
+
+theorem im_frickePt_pos {u : ℂ} (hu : 0 < u.im) (a : ℝ) (ha : 0 < a) : 0 < ((a : ℂ) * u).im :=
+  im_mul_pos ha hu
+
+/-- `f₂(Wu) = 24√3 (−12iu)³ f₂(12u)`, `Wu = −1/(144u)`. -/
+theorem f2C_frickePt {u : ℂ} (hu : 0 < u.im) :
+    f2C (-1 / (144 * u)) = ((24 * Real.sqrt 3 : ℝ) : ℂ) * (-I * (12 * u)) ^ 3 * f2C (12 * u) := by
+  rw [← f2C_fricke (by exact_mod_cast im_mul_pos (a := 12) (by norm_num) hu)]
+  congr 1
+  ring
+
+/-- `f₂(3Wu) = 24√3 (−4iu)³ f₂(4u)`. -/
+theorem f2C_three_frickePt {u : ℂ} (hu : 0 < u.im) :
+    f2C (3 * (-1 / (144 * u))) = ((24 * Real.sqrt 3 : ℝ) : ℂ) * (-I * (4 * u)) ^ 3 * f2C (4 * u) := by
+  have hu0 : u ≠ 0 := fun h ↦ by simp [h] at hu
+  rw [← f2C_fricke (by exact_mod_cast im_mul_pos (a := 4) (by norm_num) hu)]
+  congr 1
+  field_simp
+  ring
+
+/-- `Q(Wu) = 24√3 (−6iu)³ Q(3u)`. -/
+theorem qEta_frickePt {u : ℂ} (hu : 0 < u.im) :
+    qEta (-1 / (144 * u)) = ((24 * Real.sqrt 3 : ℝ) : ℂ) * (-I * (6 * u)) ^ 3 * qEta (3 * u) := by
+  rw [show 3 * u = 6 * u / 2 by ring,
+    ← qEta_fricke (by exact_mod_cast im_mul_pos (a := 6) (by norm_num) hu)]
+  congr 1
+  ring
+
+/-- `Q(3Wu) = 24√3 (−2iu)³ Q(u)`. -/
+theorem qEta_three_frickePt {u : ℂ} (hu : 0 < u.im) :
+    qEta (3 * (-1 / (144 * u))) = ((24 * Real.sqrt 3 : ℝ) : ℂ) * (-I * (2 * u)) ^ 3 * qEta u := by
+  have hu0 : u ≠ 0 := fun h ↦ by simp [h] at hu
+  have h := qEta_fricke (τ := 2 * u) (by exact_mod_cast im_mul_pos (a := 2) (by norm_num) hu)
+  rw [show 2 * u / 2 = u by ring] at h
+  rw [show 3 * (-1 / (144 * u)) = -1 / (24 * (2 * u)) by field_simp; ring, h]
+
+/-- **`A₀f₂` at `W₁₄₄u`**: `A₀f₂(Wu) = 24√3 i u³ (10368 f₂(12u) + 1296 Q(3u) + 1152 f₂(4u) − 144 Q(u))`.
+Of the four, only `Q(u)` has coefficients on `n ≡ 1 (12)`. -/
+theorem shiftAvg_one_twelve_frickePt (u : ℍ) :
+    shiftAvg 1 12 eta26Form (EisensteinDual.negInvPt (ShimuraLink.scalePt 144 u)) =
+      ((24 * Real.sqrt 3 : ℝ) : ℂ) * I * (u : ℂ) ^ 3 *
+        (10368 * f2C (12 * u) + 1296 * qEta (3 * u) + 1152 * f2C (4 * u) - 144 * qEta u) := by
+  rw [shiftAvg_one_twelve, coe_frickePt]
+  push_cast
+  rw [f2C_frickePt u.im_pos, qEta_frickePt u.im_pos, f2C_three_frickePt u.im_pos,
+    qEta_three_frickePt u.im_pos]
+  ring_nf
+  rw [I_pow_three]
+  push_cast
+  ring
+
+/-! ### `σ = (1, 0; 36, 1)` -/
+
+/-- `σ = (1, 0; 36, 1) ∈ Γ₀(12)`, the matrix taking the cusp `∞` to `1/36`. -/
+def sigma36 : SL(2, ℤ) := ⟨!![1, 0; 36, 1], by norm_num [Matrix.det_fin_two]⟩
+
+theorem sigma36_mem_Gamma0 : sigma36 ∈ Gamma0 12 := by
+  rw [Gamma0_mem]
+  show ((36 : ℤ) : ZMod 12) = 0
+  decide
+
+theorem coe_sigma36_smul (u : ℍ) : ((sigma36 • u : ℍ) : ℂ) = u / (36 * u + 1) := by
+  rw [UpperHalfPlane.coe_specialLinearGroup_apply]
+  simp [sigma36]
+
+/-- `σu = W(Wu − 1/4)`: `σ = W₁₄₄ T^{−1/4} W₁₄₄`. -/
+theorem sigma_eq_fricke {u : ℂ} (hu : 0 < u.im) :
+    u / (36 * u + 1) = -1 / (144 * (-1 / (144 * u) - 1 / 4)) := by
+  have hu0 : u ≠ 0 := fun h ↦ by simp [h] at hu
+  have h1 : 36 * u + 1 ≠ 0 := fun h ↦ by
+    have := congrArg Complex.im h
+    simp at this
+    linarith
+  have e : 144 * (-1 / (144 * u) - 1 / 4) = -(36 * u + 1) / u := by
+    field_simp
+    ring
+  rw [e]
+  field_simp
+
+theorem im_sub_quarter_frickePt {u : ℂ} (hu : 0 < u.im) : 0 < (-1 / (144 * u) - 1 / 4).im := by
+  have h := (EisensteinDual.negInvPt (ShimuraLink.scalePt 144 ⟨u, hu⟩)).im_pos
+  rw [UpperHalfPlane.im, coe_frickePt] at h
+  simpa using h
+
+/-- **`f₂(w + n) = f₂(w)`** for every integer `n`. -/
+theorem f2C_add_int (w : ℂ) (n : ℤ) : f2C (w + n) = f2C w := by
+  have h2 := cexp_pi_I_twelve_mul (2 * n) (2 * w)
+  have h6 := cexp_pi_I_twelve_mul (6 * n) (6 * w)
+  push_cast at h2 h6
+  rw [f2C, f2C, show 2 * (w + n) = 2 * w + 2 * n by ring, show 6 * (w + n) = 6 * w + 6 * n by ring,
+    h2, h6]
+  have hc : cexp (π * I * (2 * n) / 12) ^ 3 * cexp (π * I * (6 * n) / 12) ^ 3 = 1 := by
+    rw [← Complex.exp_natCast_mul, ← Complex.exp_natCast_mul, ← Complex.exp_add,
+      Complex.exp_eq_one_iff]
+    exact ⟨n, by push_cast; ring⟩
+  linear_combination (η (2 * w) ^ 3 * η (6 * w) ^ 3) * hc
+
+theorem ne_zero_of_im_pos {u : ℂ} (hu : 0 < u.im) : u ≠ 0 := fun h ↦ by simp [h] at hu
+
+theorem thirtysix_mul_add_one_ne_zero {u : ℂ} (hu : 0 < u.im) : 36 * u + 1 ≠ 0 := fun h ↦ by
+  have := congrArg Complex.im h
+  simp at this
+  linarith
+
+theorem im_neg_one_div_pos {u : ℂ} (hu : 0 < u.im) (a : ℝ) (ha : 0 < a) :
+    0 < (-1 / ((a : ℂ) * u)).im := by
+  have h := (⟨(a : ℂ) * u, im_mul_pos ha hu⟩ : ℍ).im_inv_neg_coe_pos
+  rw [show (-1 / ((a : ℂ) * u)) = (-((a : ℂ) * u))⁻¹ by rw [neg_div, one_div, inv_neg]]
+  exact h
+
+theorem sqrt3_sq_C : ((24 * Real.sqrt 3 : ℝ) : ℂ) ^ 2 = 1728 := by
+  rw [← Complex.ofReal_pow, mul_pow, Real.sq_sqrt (by norm_num)]
+  norm_num
+
+theorem neg_I_pow_three_sq : ((-I) ^ 3) ^ 2 = -1 := by
+  rw [← pow_mul, show (-I) ^ (3 * 2) = ((-I) ^ 2) ^ 3 by ring, neg_sq, I_sq]
+  norm_num
+
+/-- **`f₂(σu) = (36u + 1)³ f₂(u)`**, `σ = (1, 0; 36, 1)`. -/
+theorem f2C_sigma {u : ℂ} (hu : 0 < u.im) : f2C (u / (36 * u + 1)) = (36 * u + 1) ^ 3 * f2C u := by
+  have hu0 := ne_zero_of_im_pos hu
+  have h36 := thirtysix_mul_add_one_ne_zero hu
+  have hw := im_neg_one_div_pos hu 12 (by norm_num)
+  push_cast at hw
+  have hv : 0 < (-1 / (12 * u) + ((-3 : ℤ) : ℂ)).im := by simpa using hw
+  have h1 : u / (36 * u + 1) = -1 / (12 * (-1 / (12 * u) + ((-3 : ℤ) : ℂ))) := by
+    have : -1 / (12 * u) + ((-3 : ℤ) : ℂ) = -(36 * u + 1) / (12 * u) := by
+      push_cast
+      field_simp
+      ring
+    rw [this]
+    field_simp
+  rw [h1, f2C_fricke hv, f2C_add_int, f2C_fricke hu]
+  have hau : (-1 / (12 * u) + ((-3 : ℤ) : ℂ)) * u = -(36 * u + 1) / 12 := by
+    push_cast
+    field_simp
+    ring
+  calc _ = ((24 * Real.sqrt 3 : ℝ) : ℂ) ^ 2 * ((-I) ^ 3) ^ 2 *
+        ((-1 / (12 * u) + ((-3 : ℤ) : ℂ)) * u) ^ 3 * f2C u := by ring
+    _ = _ := by
+      rw [sqrt3_sq_C, neg_I_pow_three_sq, hau]
+      ring
+
+/-- **`Q(σu) = 8i (36u + 1)³ f₂(4u)`**: the quotient `Q` at the cusp `1/36`. -/
+theorem qEta_sigma {u : ℂ} (hu : 0 < u.im) :
+    qEta (u / (36 * u + 1)) = 8 * I * (36 * u + 1) ^ 3 * f2C (4 * u) := by
+  have hu0 := ne_zero_of_im_pos hu
+  have h36 := thirtysix_mul_add_one_ne_zero hu
+  have hw := im_neg_one_div_pos hu 144 (by norm_num)
+  push_cast at hw
+  set w := -1 / (144 * u) with hw_def
+  have hv : 0 < (6 * (w - 1 / 4)).im := by
+    have : 0 < (w - 1 / 4).im := by simpa using hw
+    simpa using mul_pos (by norm_num : (0 : ℝ) < 6) this
+  have h3v : 0 < (6 * (w - 1 / 4) / 2).im := by
+    have : 0 < (w - 1 / 4).im := by simpa using hw
+    have h3 : (6 * (w - 1 / 4) / 2) = 3 * (w - 1 / 4) := by ring
+    rw [h3]
+    simpa using mul_pos (by norm_num : (0 : ℝ) < 3) this
+  have h1 : u / (36 * u + 1) = -1 / (24 * (6 * (w - 1 / 4))) := by
+    rw [show (24 : ℂ) * (6 * (w - 1 / 4)) = 144 * (w - 1 / 4) by ring, hw_def]
+    exact sigma_eq_fricke hu
+  rw [h1, qEta_fricke hv, qEta_eq h3v,
+    show 6 * (w - 1 / 4) / 2 + 1 / 4 = 3 * w - 1 / 2 by ring, f2C_sub_half, hw_def,
+    f2C_three_frickePt hu]
+  have hau : (6 * (-1 / (144 * u) - 1 / 4)) * (4 * u) = -(36 * u + 1) / 6 := by
+    field_simp
+    ring
+  calc _ = ((24 * Real.sqrt 3 : ℝ) : ℂ) ^ 2 * ((-I) ^ 3) ^ 2 * I *
+        ((6 * (-1 / (144 * u) - 1 / 4)) * (4 * u)) ^ 3 * f2C (4 * u) := by ring
+    _ = _ := by
+      rw [sqrt3_sq_C, neg_I_pow_three_sq, hau]
+      ring
+
+/-! #### The forms at `σ • u` -/
+
+theorem eta26Form_sigma (u : ℍ) :
+    eta26Form (sigma36 • u) = (36 * (u : ℂ) + 1) ^ 3 * eta26Form u := by
+  rw [eta26Form_eq_f2C, eta26Form_eq_f2C, coe_sigma36_smul, f2C_sigma u.im_pos]
+
+/-- **`A₁f₂` at `σu`**: `A₁f₂(σu) = 2(36u + 1)³ (f₂(u) + 8i f₂(4u))`. Only `f₂(u)` has
+coefficients prime to `4`. -/
+theorem shiftAvg_three_four_sigma (u : ℍ) :
+    shiftAvg 3 4 eta26Form (sigma36 • u) =
+      2 * (36 * (u : ℂ) + 1) ^ 3 * (f2C u + 8 * I * f2C (4 * u)) := by
+  rw [shiftAvg_three_four, coe_sigma36_smul, f2C_sigma u.im_pos, qEta_sigma u.im_pos]
+  ring
+
+/-- `σu = W₁₄₄ v` with `v = W₁₄₄u − 1/4`. -/
+noncomputable def sigmaMid (u : ℍ) : ℍ :=
+  ⟨(EisensteinDual.negInvPt (ShimuraLink.scalePt 144 u) : ℂ) - 1 / 4, by
+    have := (EisensteinDual.negInvPt (ShimuraLink.scalePt 144 u)).im_pos
+    simpa using this⟩
+
+theorem vadd_sigmaMid (u : ℍ) :
+    (((3 : ℕ) : ℝ) / 12) +ᵥ sigmaMid u = EisensteinDual.negInvPt (ShimuraLink.scalePt 144 u) := by
+  ext
+  rw [UpperHalfPlane.coe_vadd, sigmaMid]
+  change ((((3 : ℕ) : ℝ) / 12 : ℝ) : ℂ) + (((EisensteinDual.negInvPt
+    (ShimuraLink.scalePt 144 u) : ℍ) : ℂ) - 1 / 4) = _
+  push_cast
+  ring
+
+theorem sigma36_smul_eq (u : ℍ) :
+    sigma36 • u = EisensteinDual.negInvPt (ShimuraLink.scalePt 144 (sigmaMid u)) := by
+  ext
+  rw [coe_sigma36_smul, coe_frickePt]
+  change _ = -1 / (((144 : ℕ) : ℂ) * (((EisensteinDual.negInvPt
+    (ShimuraLink.scalePt 144 u) : ℍ) : ℂ) - 1 / 4))
+  rw [coe_frickePt]
+  push_cast
+  exact sigma_eq_fricke u.im_pos
+
+theorem f1G_apply' (z : ℍ) : f1G z = formF1 z + 2 * formF2 z := by
+  simp [f1G]
+
+theorem f1H_apply' (z : ℍ) :
+    f1H z = formF3 z - formF1 z + 2 * formF4 z - 2 * formF2 z := by
+  simp [f1H]
+
+theorem coe_sigmaMid_mul (u : ℍ) : ((sigmaMid u : ℍ) : ℂ) * u = -(36 * (u : ℂ) + 1) / 144 := by
+  have hu0 := ne_zero_of_im_pos u.im_pos
+  change (((EisensteinDual.negInvPt (ShimuraLink.scalePt 144 u) : ℍ) : ℂ) - 1 / 4) * u = _
+  rw [coe_frickePt]
+  push_cast
+  field_simp
+  ring
+
+/-- **`g(σu) = −i (36u + 1)² g(u)`**, `g = F₁ + 2F₂` the part of `f₁` on `n ≡ 1 (12)`:
+`σ = W₁₄₄ T^{−1/4} W₁₄₄`, with `g | W = −48√3 (g + h)`, `(g + h) | W = −144√3 g` and
+`(g + h)(z + 1/4) = i (g + h)(z)`. -/
+theorem f1G_sigma (u : ℍ) : f1G (sigma36 • u) = -I * (36 * (u : ℂ) + 1) ^ 2 * f1G u := by
+  have hG := f1G_vadd 3 (sigmaMid u)
+  have hH := f1H_vadd 3 (sigmaMid u)
+  rw [vadd_sigmaMid] at hG hH
+  have e3 : cexp (2 * π * I * ((3 * 1 : ℕ) : ℂ) / 12) = I := by
+    rw [show (2 * π * I * ((3 * 1 : ℕ) : ℂ) / 12) = π / 2 * I by push_cast; ring,
+      Complex.exp_pi_div_two_mul_I]
+  have e15 : cexp (2 * π * I * ((3 * 5 : ℕ) : ℂ) / 12) = I := by
+    rw [show (2 * π * I * ((3 * 5 : ℕ) : ℂ) / 12) = π / 2 * I + 2 * π * I by push_cast; ring,
+      Complex.exp_add, Complex.exp_pi_div_two_mul_I, Complex.exp_two_pi_mul_I, mul_one]
+  rw [e3] at hG
+  rw [e15] at hH
+  rw [f1G_apply', f1G_apply'] at hG
+  rw [f1H_apply', f1H_apply'] at hH
+  have hsum : formF3 (EisensteinDual.negInvPt (ShimuraLink.scalePt 144 u)) +
+      2 * formF4 (EisensteinDual.negInvPt (ShimuraLink.scalePt 144 u)) =
+      I * (formF3 (sigmaMid u) + 2 * formF4 (sigmaMid u)) := by
+    linear_combination hG + hH
+  have hv34 : formF3 (sigmaMid u) + 2 * formF4 (sigmaMid u) =
+      ((144 * Real.sqrt 3 : ℝ) : ℂ) * I * (u : ℂ) ^ 2 * (formF1 u + 2 * formF2 u) := by
+    have h' : formF3 (sigmaMid u) + 2 * formF4 (sigmaMid u) =
+        -I * (formF3 (EisensteinDual.negInvPt (ShimuraLink.scalePt 144 u)) +
+          2 * formF4 (EisensteinDual.negInvPt (ShimuraLink.scalePt 144 u))) := by
+      rw [hsum]
+      linear_combination (formF3 (sigmaMid u) + 2 * formF4 (sigmaMid u)) * I_sq
+    rw [h', formF3_fricke, formF4_fricke]
+    push_cast
+    ring
+  have hs : ((Real.sqrt 3 : ℝ) : ℂ) ^ 2 = 3 := by
+    rw [← Complex.ofReal_pow, Real.sq_sqrt (by norm_num)]; norm_num
+  rw [sigma36_smul_eq, f1G_apply', formF1_fricke, formF2_fricke, f1G_apply' u]
+  calc _ = -((48 * Real.sqrt 3 : ℝ) : ℂ) * ((sigmaMid u : ℍ) : ℂ) ^ 2 *
+        (formF3 (sigmaMid u) + 2 * formF4 (sigmaMid u)) := by push_cast; ring
+    _ = -(48 * 144) * ((Real.sqrt 3 : ℝ) : ℂ) ^ 2 * I * (((sigmaMid u : ℍ) : ℂ) * u) ^ 2 *
+        (formF1 u + 2 * formF2 u) := by rw [hv34]; push_cast; ring
+    _ = _ := by
+      rw [hs, coe_sigmaMid_mul]
+      ring
+
+/-! #### `g` and `g + h` under `W₁₄₄` -/
+
+/-- **`g(Wu) = −48√3 u² (g + h)(u)`**. -/
+theorem f1G_frickePt (u : ℍ) :
+    f1G (EisensteinDual.negInvPt (ShimuraLink.scalePt 144 u)) =
+      -((48 * Real.sqrt 3 : ℝ) : ℂ) * (u : ℂ) ^ 2 * (f1G u + f1H u) := by
+  rw [f1G_apply', f1G_apply', f1H_apply', formF1_fricke, formF2_fricke]
+  push_cast
+  ring
+
+/-- **`(g + h)(Wu) = −144√3 u² g(u)`**. -/
+theorem f1G_add_f1H_frickePt (u : ℍ) :
+    f1G (EisensteinDual.negInvPt (ShimuraLink.scalePt 144 u)) +
+        f1H (EisensteinDual.negInvPt (ShimuraLink.scalePt 144 u)) =
+      -((144 * Real.sqrt 3 : ℝ) : ℂ) * (u : ℂ) ^ 2 * f1G u := by
+  rw [f1G_apply', f1G_apply', f1H_apply', formF3_fricke, formF4_fricke]
+  push_cast
+  ring
 
 end TauTrack.S69.DualEtaIds
