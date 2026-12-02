@@ -187,6 +187,53 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** The parity `(−1)^F` (S49, S53): the sign is a weight parity, and the balanced
   point is where it flips relative to the family.
 
+### 1.13 One formula, two completions: `P`'s Jacobi sums are beta values at ∞ and `Γ_p`-quotients at `p` (2 Dec 2026)
+- **Statement.**
+  - `P`'s Frobenius at `𝔭 | p`, `p ≡ 1 (12)`, is `α₁α₂α₉` with `α_u = −J(χ^u, χ^{2u})`.
+  - At the complex place, the matching periods are the beta integrals
+    `B(u/12, 2u/12) = Γ(u/12)Γ(2u/12)/Γ(3u/12)` on `y¹² = x(1−x)²`.
+  - At `p`, embed `ζ ↦ Teich(r)`. Then each `α_u = (−p)^e Γ_p(f₁)Γ_p(f₂)/Γ_p(f₃)`, with
+    `f_i = {−iu/12}`, `e = f₁ + f₂ − f₃ ∈ {0, 1}`, and `Γ_p` Morita's `p`-adic Gamma.
+  - The four conjugates have valuations `(2, 0, 3, 1)`, equal to the infinity type. So Newton = Hodge,
+    and `P` is ordinary at every `p ≡ 1 (12)`.
+  - The unit root is `u_p(P) = ∏_{u ∈ {5, 10, 9}} Γ_p({−u/12})Γ_p({−2u/12})/Γ_p({−3u/12})`.
+- **Status.** Asserted exactly mod `p⁸` at `p = 13, 37, 61, 73, 97, 109`:
+  `scripts/numerics/zeta12_P_gross_koblitz.py` (b950066).
+- **Classical link.**
+  - Stickelberger (1890) gives the slopes.
+  - Gross–Koblitz (1979) gives the `Γ_p` formula.
+  - The parallel between `B(a, b)` at `∞` and `Γ_p`-quotients at `p` is Coleman's and Ogus's
+    `p`-adic Chowla–Selberg picture `[rec]`.
+  - **Link of ours:** the same `(u, 2u, 3u)` triples feed S68's harmonic volume
+    `R = ₃F₂/(B·B)`.
+- **Could parallel.**
+  - The unit root is the `p`-adic period of `P`. Do's `p`-adic `L`-function is normalised by
+    `Ω_p/Ω_∞` (his (6.27)). So this is the `p`-adic factor of the non-torsion test in
+    `CS-DO-MATCHING.md` §4.
+
+### 1.14 The balanced point is congruent to `l = p + 2`, where two small rationals decide non-torsion (2 Dec 2026)
+- **Statement.**
+  - Do's factorisation writes `(𝓛_p^g)²` for `T_λ` as `w ·` (Katz `ψ`-branch) `·` (Katz `χ`-branch).
+  - Each branch is integral in the weight variable, so its value at `l = 3` (`P`, balanced, outside
+    the range) is `≡` its value at `l = p + 2` (inside the range) mod `p`.
+  - At `p = 13`, normalised by the CM period of the dominant form's adjoint, the branch values are
+    `N_χ(15) = 1/2835` and `N_ψ(15) = 289/430080`. Both are 13-adic units.
+  - The Γ-factors are units, and no Euler factor at 13 is exceptional.
+  - At `l = 27`, both `N`'s gain exactly one 13 in the denominator, cancelled by `Γ(14)`, resp.
+    `Γ(15)`. The step ratio is `≡ 10 (mod 13)` on both branches.
+- **Status.** PARI at 150 digits (fits to `10⁻¹²⁰`) plus exact Euler data:
+  `scripts/numerics/zeta12_padic_branches.py`; `CS-PADIC.md`.
+  - The conclusion `dim Sel_BK(P) = 1` rests on the items in `CS-PADIC` §5: Lemma 6.6.2(i), and the
+    2,3-local constant being a 13-unit.
+- **Classical link.**
+  - Kummer congruences for Katz's measure; Shimura's Rankin–Selberg algebraicity; Damerell; Hida's
+    adjoint formula.
+  - **Link of ours:** the large primes of the Rankin–Selberg ratios cancel exactly against those of
+    the adjoint chain.
+- **Could parallel.**
+  - Bertolini–Darmon–Prasanna: the out-of-range `χ`-value at `l = 3` as a `p`-adic Abel–Jacobi image
+    of a cycle. That would be a `p`-adic twin of `C₁₂`'s Gross–Kudla–Schoen point.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

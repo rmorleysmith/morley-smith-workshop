@@ -181,6 +181,8 @@ Here `g₃ = θ_{νψ̄_E²λ}` has level `2304 = 2⁸3²` and nebentypus `χ₋
   - It can be computed with Lauder's overconvergent algorithm, at level 2304 and weight 3
     (`dim S₃(2304, χ₋₃)` is several hundred), for one `p ≡ 1 (12)`, say `p = 13`.
   - This is a substantial but finite computation. It is the next stage, not done here.
+- **Done at `p = 13` (2 Dec 2026), see `CS-PADIC.md`.** The two Katz branches at `l = p + 2 = 15`
+  are 13-adic units (`N_χ = 1/2835`, `N_ψ = 289/430080`), so `𝓛_p^g(2,3,3) ≠ 0` under `CS-PADIC` §5.
 - **A cheaper route through CM.** Prop. 6.6.6 writes the same value as a product of two Katz
   `p`-adic `L`-values of `K₀` (of `ψ`- and `χ`-type). The `χ` value sits at `P`'s own point, outside
   the interpolation range. It is a `p`-adic analogue of `L′(P, 2)`, and `P` is a Jacobi-sum

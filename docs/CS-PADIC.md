@@ -1,0 +1,165 @@
+# CS-PADIC: the `p`-adic side of `P`, and the non-torsion test at `p = 13`
+
+Construction sheet, 2 Dec 2026. It continues `CS-DO-MATCHING.md` §4 ("the non-torsion class that is
+still needed").
+
+Scripts:
+- `scripts/numerics/zeta12_P_gross_koblitz.py` (b950066)
+- `scripts/numerics/zeta12_padic_branches.py`
+
+Tags:
+- `[exact]` means exact arithmetic, asserted.
+- `[PARI]` means PARI L-values at 150 digits, with every L-function passing `lfuncheckfeq < −100`. A
+  rational fit counts only if its denominator is below 10⁴⁰ and it agrees to 10⁻¹²⁰.
+- `[Do]` means read in Do, arXiv:2610.28196, §6.6.
+- `[rec]` means recalled, to be checked before public use.
+
+## 0. Summary
+1. **`P` is ordinary at every `p ≡ 1 (12)`, and its unit root is a product of Morita `Γ_p`-values at
+   twelfths.**
+   - This is Stickelberger plus Gross–Koblitz, applied to `ψ(𝔭) = α₁α₂α₉` with
+     `α_u = −J(χ^u, χ^{2u})`.
+   - It is the `p`-adic twin of the beta integrals `B(u/12, 2u/12)` at `∞`.
+   - `[exact]`, mod `p⁸` at `p = 13, 37, 61, 73, 97, 109`. See §1.
+2. **The non-torsion question reduces to two rational numbers.**
+   - Do's Prop. 6.6.6 writes `(𝓛_p^g)²` for `T_λ` as `w ·` (Katz `ψ`-branch) `·` (Katz `χ`-branch).
+   - Each branch is an integral Iwasawa function. Its values at `l = 3` (the balanced point, `P`)
+     and at `l = p + 2 = 15` agree mod `p`.
+   - At `l = 15`, both branches sit inside Katz's interpolation range. Their algebraic parts,
+     normalised by the CM period, are
+     - **`N_χ(15) = 1/2835 = 1/(3⁴·5·7)`**;
+     - **`N_ψ(15) = 289/430080 = 17²/(2¹²·3·5·7)`**.
+   - **Both are 13-adic units.** The Γ-factors are units, and no Euler factor at 13 is exceptional.
+     `[PARI + exact]`, §2–§4.
+3. **Hence, under the hypotheses listed in §5, `𝓛_p^g(E₂₅₆, g₃, f₂)(2, 3, 3) ≠ 0` at `p = 13`.**
+   - So the bottom class `ᶜz_χ` is non-torsion (BSV reciprocity, Do Thm 6.1.1).
+   - So `dim Sel_BK(ℚ, V_P) = 1` (Do Thm 6.8.1 with Remark 6.8.2).
+   - This is the upper bound that was missing.
+   - We did not need Do's extra ring class twist (BHTY26): at `λ` itself the `ψ`-branch is already
+     a unit.
+
+## 1. Ordinarity and the unit root (Gross–Koblitz)
+- **Setting.**
+  - Take `p ≡ 1 (12)` and `𝔭 = (p, ζ − r)`.
+  - `χ` is the 12th-power residue symbol at `𝔭`, and `ψ(𝔭) = α₁α₂α₉` with `α_u = −J(χ^u, χ^{2u})`
+    (Weil; S68 `JacobiHecke`).
+  - Embed by `ζ ↦ Teich(r)`.
+- **Slopes.** The four conjugates `ψ(σ_s 𝔭)`, `s = 1, 5, 7, 11`, have valuations `(2, 0, 3, 1)`.
+  - These are the infinity type `(m₁, m₅, m₇, m₁₁)`.
+  - So Newton = Hodge, and `P` is ordinary at `p` (Stickelberger).
+- **Gross–Koblitz.**
+  - `α_u = (−p)^e Γ_p({−u/12}) Γ_p({−2u/12}) / Γ_p({−3u/12})`, with `e ∈ {0, 1}`.
+  - Sign convention: `J = −(−p)^e ΓΓ/Γ`, so `α_u = −J` carries the `+` sign. This was fixed by the
+    exact comparison: the ratio was `−1` at every factor before the correction.
+- **Unit root.** `u_p(P) = ∏_{u ∈ {5,10,9}} Γ_p({−u/12})Γ_p({−2u/12})/Γ_p({−3u/12})`.
+  - The same triples `(u, 2u, 3u)` give the beta integrals at `∞`, and the `₃F₂/(B·B)` of S68's
+    harmonic volume.
+  - Coleman's and Ogus's `p`-adic Chowla–Selberg puts the two side by side `[rec]`. See
+    `STRUCTURES.md` 1.13.
+
+## 2. The two branches along the Hida family
+- **The family.** `g_l = θ_{νψ̄_E^{l−1}λ}` has weight `l`, with `g₃` the form of `T_λ`.
+- **The two branches.** `g_l ⊗ E₂₅₆` splits into two pieces, using `λ^c = λ⁻¹` (ring class):
+  - **`χ`-branch:** `χ_l = (νψ̄_E^{l−2})~Φ̃₂`, of weight `l`. `λ` cancels.
+  - **`ψ`-branch:** `ψ_l = (νψ̄_E^{l}λ²)~Φ̃₂`, of weight `l + 2`.
+- **Do's transcendental parts** `[Do (6.28), (6.29)]`, with `(k₁′, k₁) = (2, l)`:
+  - `χ`: `π^{l−3}(Ω_p/Ω_∞)^{2l−4}`;
+  - `ψ`: `π^{l−1}(Ω_p/Ω_∞)^{2l}`.
+- **Katz types at `l = 15`.** Matching the types with `kΣ + κ(1−c)` gives `k = 1` on both branches:
+  - `χ`: `κ = (5, 7)`, Γ-factor `Γ(6)Γ(8)`;
+  - `ψ`: `κ = (6, 8)`, Γ-factor `Γ(7)Γ(9)`.
+  - All arguments are `< 13`, so the Γ-factors are units.
+- **Why `l = 15`.** `l = 3 + (p − 1)` is the first classical point congruent to the balanced point
+  mod `p − 1`. There `(1+p)^{l−3} − 1` has valuation 1, so the Iwasawa functions agree mod `p` at
+  `l = 3` and `l = 15`.
+- **Signs.** Both `χ₁₅` and `ψ₁₅` have root number `+1` `[PARI]` (STRUCTURES 1.12 for `χ`).
+
+## 3. Algebraic parts: Shimura's Rankin–Selberg normalisation
+- **Rankin–Selberg form.** Each branch is a Rankin–Selberg `L`-function `L(θ_φ ⊗ f₂)`:
+  - `φ = νψ̄_E^n` on `ℚ(i)`, with `n = l − 2` for `χ` and `n = l` (times `λ²`) for `ψ`;
+  - `θ_φ` dominant.
+- **Shimura's normalisation.** Divide by `⟨θ_φ, θ_φ⟩`, i.e. by `A(n) := L(φ^{1−c}, 1)`. That is the
+  unitary anticyclotomic character, of conductor `(3)` and infinity type `2n`. Note `λ^{2(1−c)} = 1`.
+- **Rational ratios** `[PARI]`:
+
+| `l` | `L(χ_l,½)/A(l−2)` | `L(ψ_l,½)/A(l)` |
+|---|---|---|
+| 7 | `5` | `21/160` |
+| 11 | `168/67` | `101871/165632` |
+| 15 | `3861/32359` | `271146447/1118285824` |
+| 27 | `58715297625600/124711726994551` | `2541530275052581554651/11650249698237193650176` |
+
+- **The adjoint chain.**
+  - `A(n+2)/A(n) ∈ ℚ · (ϖ²/π)²` for every step computed, with `ϖ = Γ(¼)²/(2√(2π))`.
+  - So `A(n) = κ·(ϖ²/π)^n·H(n)`, with `H` rational, `H(5) = 1`, and `κ` one fixed constant.
+  - **Calibration without `ν`:** `L((ψ̄_E/ψ_E)⁵, 1) = ϖ¹⁰/(120π⁴)` exactly.
+  - The conductor-3 twist `ν^{1−c}` carries the fixed algebraic factor in `κ`, made of a Gauss sum
+    and a quartic-twist period. This is why the direct period search on `L(χ_l)` failed.
+- **Normalised values** `N_χ(l) = r_χ(l)H(l−2)` and `N_ψ(l) = r_ψ(l)H(l)`. The large primes of the
+  Rankin–Selberg ratios (67, 647, 32359, 41·6659, …) cancel exactly against `H`:
+
+| `l` | `N_χ(l)` | `N_ψ(l)` |
+|---|---|---|
+| 7 | `5` | `5/32` |
+| 11 | `8/27` | `49/2304` |
+| 15 | `1/2835` | `289/430080` |
+| 27 | `512/4701776625` (one 13 in the denominator) | `35081541943/1314846187978752000` (one 13 in the denominator) |
+
+- **Observation.** On the `ψ`-branch, the large primes come squared: `17²` at `l = 15`, `70793²` at
+  `l = 27`, and `7²` at `l = 11`. That suggests a square-root (Waldspurger or Gross–Zagier type) value
+  behind it. On the `χ`-branch the numerators are tiny: `5, 2³, 1, 2⁹`.
+- **Katz's value differs from `N·Γ_Σ` by one constant.**
+  - `𝓛_Katz(l) = C · N(l) · Γ_Σ(l) · E_p(l) · (Ω_p/Ω_∞)^{period power}`.
+  - `C` is independent of `l`. It is `κ/π`, up to the 2- and 3-local constants of Thm 6.6.4.
+
+## 4. Euler factors at 13 and the Kummer check
+- **Euler factors** `[exact, ℚ(ζ₂₄)]`. 13 has four primes of residue degree 2 in `ℚ(ζ₂₄)`.
+  - The valuations of `χ₁₅(𝔓)` at them are `{0, 2, 13, 15}`; those of `ψ₁₅(𝔓)` are
+    `{0, 2, 15, 17}`.
+  - The central shifts are `(l+1)/2 = 8` and `(l+3)/2 = 9`.
+  - No input to an Euler term is a unit, so every term is `1 + O(13)`: nothing is exceptional.
+  - Aside: `χ₁₅(𝔓)/13²` and `/13¹³` are `≡ 1` mod the prime. At `l = 3` the shift is 2, so the
+    balanced point has a mod-`p` trivial Euler zero. It is not interpolated there and plays no role.
+- **Kummer check, `l = 15` against `l = 27`.**
+  - At `l = 27`, `Γ_Σ = Γ(12)Γ(14)` (resp. `Γ(13)Γ(15)`) carries one 13.
+  - `N(27)` carries exactly one 13 in its denominator on **both** branches. So `v₁₃(N·Γ_Σ) = 0` at
+    both points, as an integral Iwasawa function requires.
+  - The ratio `(N Γ_Σ)(27)/(N Γ_Σ)(15) ≡ 10 (mod 13)` on **both** branches. This is one common
+    period factor, as `(Ω_p/Ω_∞)^{24}` predicts, since both branches step by 24 in period power.
+  - Observation: `10 ≡ 6²`, with `6 ≡ 3 − 2i mod (3 + 2i)` the unit-root residue of `E_i` at 13. Not
+    explained yet.
+
+## 5. What the conclusion rests on
+1. **Lemma 6.6.2(i)** (the conductor of `ξ̄₁⁻` at split primes only) is needed for Prop. 6.6.6. It is
+   **open** for us (`CS-DO-MATCHING` §4); 2 is ramified in `ℚ(i)`.
+2. **The constant `C` is a 13-adic unit.**
+   - It is made of Gauss sums of conductor-3 characters, `Ω_∞/ϖ` for `y² = x³ − x` (good reduction
+     at 13), `|D_{K₃}| = 12`, `Im ϑ` and the unit index. Only 2 and 3 enter.
+   - Not yet written out factor by factor.
+3. **Integrality and `μ = 0`** of the Katz measures (Thm 6.6.4: in `O⟦Z(𝔠₀)⟧ ⊗ Ẑ_p^{ur}`).
+4. **Numerics.** The rational fits are PARI evaluations at 150 digits, not proofs.
+   - The Euler and Gross–Koblitz parts are exact.
+   - A proof of the ratios would be Shimura's Rankin–Selberg method with Damerell's formula.
+
+## 6. Classical links and what is ours
+- **Classical.**
+  - Stickelberger; Gross–Koblitz (1979).
+  - Shimura's algebraicity of Rankin–Selberg values; Damerell; Hida's adjoint formula
+    `[Do, HT93 Thm 7.1]`.
+  - Katz's measure; Kummer congruences.
+  - Do's factorisation (Prop. 6.6.6) and reciprocity (Thm 6.1.1, after BSV).
+- **Ours (links named).**
+  - The test point `l = p + 2` used as a mod-`p` proxy for the balanced point.
+  - The exact rational normalisations above, and the cancellation that makes `N_χ(15)` tiny.
+  - The common `≡ 10` ratio across the branches.
+  - The observation that `λ` already makes the `ψ`-branch a unit.
+- **Could parallel.**
+  - At `l = 3`, the `χ`-branch is `P` itself, outside the range. A Bertolini–Darmon–Prasanna-type
+    formula would express it as a `p`-adic Abel–Jacobi image squared `[rec]`. That is the `p`-adic
+    shadow of the `C₁₂` cycle (S68 C3).
+
+## 7. Next
+- Write `C` out and check it is a unit (item 5.2). Try Lemma 6.6.2(i) at the ramified prime 2
+  (item 5.1).
+- Repeat at `p = 37` (`l = 39`). This is heavier; the Gross–Koblitz part is already done there.
+- Look for a closed form for `N_χ(l)` and `N_ψ(l)` (Hurwitz-type numbers of `ℚ(i)` against `f₂`).
