@@ -234,6 +234,17 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Bertolini–Darmon–Prasanna: the out-of-range `χ`-value at `l = 3` as a `p`-adic Abel–Jacobi image
     of a cycle. That would be a `p`-adic twin of `C₁₂`'s Gross–Kudla–Schoen point.
 
+### 1.15 Branch values are squares up to `l`-smooth factors (2 Dec 2026)
+- **Statement.** The normalised Katz-branch values `N_χ(l)` and `N_ψ(l)` of `T_λ`, for
+  `l = 7, 11, …, 31`, all have the form (an `l`-smooth rational) × (a square integer). Examples are
+  `70793²` and `947²·121787²`.
+- **Status.** PARI at 150 digits, rational fits to `10⁻¹²⁰`. `CS-PADIC.md` §3.
+- **Classical link.** Waldspurger's formula: central values are squares of toric periods.
+  Tunnell's congruent-number theorem is the classical instance.
+- **Could parallel.** The square roots would be `p`-adically interpolable, giving a "square-root
+  `p`-adic `L`-function" in the style of Bertolini–Darmon. Compare the `C₁₂` cycle, whose height is
+  also a square-root object (S68).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

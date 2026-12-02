@@ -31,7 +31,7 @@ Tags:
      - **`N_ψ(15) = 289/430080 = 17²/(2¹²·3·5·7)`**.
    - **Both are 13-adic units.** The Γ-factors are units, and no Euler factor at 13 is exceptional.
      `[PARI + exact]`, §2–§4.
-3. **Hence, under the hypotheses listed in §5, `𝓛_p^g(E₂₅₆, g₃, f₂)(2, 3, 3) ≠ 0` at `p = 13`.**
+3. **Hence, under §5 (Lemma 6.6.2(i) fails as stated, but the point value does not use it; the constant is a 13-unit), `𝓛_p^g(E₂₅₆, g₃, f₂)(2, 3, 3) ≠ 0` at `p = 13`.**
    - So the bottom class `ᶜz_χ` is non-torsion (BSV reciprocity, Do Thm 6.1.1).
    - So `dim Sel_BK(ℚ, V_P) = 1` (Do Thm 6.8.1 with Remark 6.8.2).
    - This is the upper bound that was missing.
@@ -105,9 +105,23 @@ Tags:
 | 15 | `1/2835` | `289/430080` |
 | 27 | `512/4701776625` (one 13 in the denominator) | `35081541943/1314846187978752000` (one 13 in the denominator) |
 
-- **Observation.** On the `ψ`-branch, the large primes come squared: `17²` at `l = 15`, `70793²` at
-  `l = 27`, and `7²` at `l = 11`. That suggests a square-root (Waldspurger or Gross–Zagier type) value
-  behind it. On the `χ`-branch the numerators are tiny: `5, 2³, 1, 2⁹`.
+- **Observation: square numerators (both branches)** `[PARI]`. In every normalised value computed,
+  each numerator prime larger than `l` occurs to an even power:
+
+| `l` | `N_χ(l)` | `N_ψ(l)` |
+|---|---|---|
+| 19 | `2²/(3⁷·5)` | `53²·67²/(2¹⁶·3⁷·5²·7²)` |
+| 23 | `11·17²/(3¹¹·5²·7²)` | `13²·31²·67²/(2¹⁹·3⁸·5³·7²·11)` |
+| 27 | `2⁹/(3¹⁰·5³·7²·13)` | `7·70793²/(2²²·3¹³·5³·11²·13)` |
+| 31 | `39937²/(3¹⁶·5⁴·7³·11²·13²)` | `947²·121787²/(2²⁷·3¹⁶·5⁴·7²·11²·13²)` |
+
+  - The denominators are `l`-smooth, which is factorial type. That is the shape of Waldspurger's
+    formula: a central value is a square (a toric period or theta coefficient) times local factors.
+    Each branch is the central value of a self-dual character.
+  - The square roots (`17`, `70793`, `53·67`, `39937`, `947·121787`, …) are a candidate integer
+    sequence, not yet identified.
+  - At `l = 31`, `Γ_Σ = Γ(14)Γ(16)` contains `13²`, which cancels the `13⁻²`. That is again what
+    integrality requires.
 - **Katz's value differs from `N·Γ_Σ` by one constant.**
   - `𝓛_Katz(l) = C · N(l) · Γ_Σ(l) · E_p(l) · (Ω_p/Ω_∞)^{period power}`.
   - `C` is independent of `l`. It is `κ/π`, up to the 2- and 3-local constants of Thm 6.6.4.
@@ -129,17 +143,66 @@ Tags:
   - Observation: `10 ≡ 6²`, with `6 ≡ 3 − 2i mod (3 + 2i)` the unit-root residue of `E_i` at 13. Not
     explained yet.
 
-## 5. What the conclusion rests on
-1. **Lemma 6.6.2(i)** (the conductor of `ξ̄₁⁻` at split primes only) is needed for Prop. 6.6.6. It is
-   **open** for us (`CS-DO-MATCHING` §4); 2 is ramified in `ℚ(i)`.
-2. **The constant `C` is a 13-adic unit.**
-   - It is made of Gauss sums of conductor-3 characters, `Ω_∞/ϖ` for `y² = x³ − x` (good reduction
-     at 13), `|D_{K₃}| = 12`, `Im ϑ` and the unit index. Only 2 and 3 enter.
-   - Not yet written out factor by factor.
-3. **Integrality and `μ = 0`** of the Katz measures (Thm 6.6.4: in `O⟦Z(𝔠₀)⟧ ⊗ Ẑ_p^{ur}`).
-4. **Numerics.** The rational fits are PARI evaluations at 150 digits, not proofs.
-   - The Euler and Gross–Koblitz parts are exact.
+## 5. What the conclusion rests on (updated 2 Dec 2026, evening)
+
+### 5.1 Lemma 6.6.2(i): it fails as stated, and the point value does not need it
+- **The data** `[PARI]`.
+  - The g-family character is `ξ₁ = νψ̄_E^{l−1}λ`.
+  - Its anticyclotomic part `ξ₁^{1−c}` has conductor `(12)`, of norm 144, at `l = 3` and at
+    `l = 15`.
+  - `λ² = λ^{1−c}` brings in the ramified prime 2, and `ν^{1−c}` brings in the inert prime 3. Neither
+    is split, so **(i) fails at both 2 and 3**.
+- **What the lemma is for.**
+  - It makes the congruence-ideal generator `η_g` of the CM family equal to the Katz adjoint
+    `p`-adic `L`-function `L_adj`, up to a unit (ACR25a Prop. 4.6, after Hida–Tilouine). This is
+    Do's (6.25).
+  - Prop. 6.6.6 uses it only to absorb `(η_g/L_adj)²` into the unit `w`.
+- **Our reading: the point value does not need it.**
+  1. Without the lemma, comparing interpolation formulae on the Zariski-dense set `k₁ ≥ k₂ + k₁′`
+     still gives an identity in `Frac Λ`:
+     `(𝓛_p^g)² = w · (η_g/L_adj)² · L_ψ-branch · L_χ-branch`.
+  2. At `l = 3`, `η_g(3) ≠ 0`. It is the congruence number of the classical form `g₃`, and Hida's
+     Hecke algebra is reduced at classical points.
+  3. Also at `l = 3`, `L_adj(3)` is finite and non-zero. `k₁ = 3 ≥ 2` is inside its interpolation
+     range [Do, after (6.23)]. There it is a non-zero multiple of `L(ξ₁^{c−1}Ψ^{1−c}, 1)`, and a
+     non-trivial unitary Hecke `L`-function does not vanish at `s = 1`. Its Euler factors at `p` have
+     the form `1 − x` with `v(x) ≠ 0`.
+  4. So `𝓛_p^g(2, 3, 3) ≠ 0` exactly when both branch values at `l = 3` are non-zero. That is what the
+     congruence with `l = 15` gives.
+- **What the lemma is still needed for.** The integral statements: `w` and `𝓛_p^g` up to units, and
+  Do's §6.7 main conjecture. These are not needed for `dim Sel_BK = 1`.
+- **Checked against Do §5.1 and §6.1** `[Do]`.
+  - `C(g)` is principal, generated by a non-zero `η_g`, as soon as `ρ̄_g` is absolutely irreducible
+    and `p`-distinguished [Hid88, Wil95].
+  - Thm 5.3.1 and the reciprocity Thm 6.1.1 (BSV22) only "fix a generator `η_g`".
+  - Lemma 6.6.2 only identifies that generator with Katz's `L_adj`.
+  - For `g₃`, `ρ̄_g = Ind ξ̄₁` is irreducible: `ξ̄₁^{1−c}` is ramified at 3, of order dividing 8,
+    which is prime to 13. It is `p`-distinguished by 6.2(5).
+  - So everything used at the point `(2, 3, 3)` is available without Lemma 6.6.2(i).
+
+### 5.2 The constant `C` is a 13-adic unit
+- **The fixed constant of the adjoint chain:**
+  `A(5)·π⁴/ϖ¹⁰ = √2 / (405 · 3^{1/4})`.
+  - Its four Galois conjugates under `ν ↦ ν^j` agree. Its fourth power fits `4/(3¹⁷·5⁴)` exactly
+    `[PARI]`.
+  - The `3^{1/4}` is the quartic-twist period of the conductor-3 part. It is why the first period
+    searches failed.
+  - So `κ/π`, the `l`-independent factor between `N·Γ_Σ` and Katz's value, involves only 2, 3 and 5.
+- **The constants of Thm 6.6.4** involve only 2 and 3: `|D_{K₃}| = 12`, `Im ϑ`, the unit index
+  `[O_{K₀}^× : O_{K₃}^×]`, and `Ω_∞/ϖ` for `y² = x³ − x`. That curve has good reduction at 13, so the
+  Néron and real periods differ by 2-power factors.
+- **Branch conductors are the same at `l = 3` and `l = 15`:** `20736` (χ) and `331776` (ψ). So
+  Katz's imprimitive `L^{𝔠₀}` equals the primitive `L` at every weight. No bad-prime Euler factor
+  varies with `l`.
+
+### 5.3 Still assumed
+1. **Integrality of the Katz measures**, which gives the congruence `l = 3 ≡ l = 15`. Thm 6.6.4 places
+   them in `O⟦Z(𝔠₀)⟧ ⊗ Ẑ_p^{ur}`.
+2. **Numerics.** The rational fits are PARI evaluations at 150 digits, not proofs.
+   - The Euler, conductor and Gross–Koblitz parts are exact.
    - A proof of the ratios would be Shimura's Rankin–Selberg method with Damerell's formula.
+3. **`η_g(3) ≠ 0`** (§5.1 step 2). This is standard for Hida families, but we have not computed it for
+   `g₃`.
 
 ## 6. Classical links and what is ours
 - **Classical.**
@@ -162,4 +225,5 @@ Tags:
 - Write `C` out and check it is a unit (item 5.2). Try Lemma 6.6.2(i) at the ramified prime 2
   (item 5.1).
 - Repeat at `p = 37` (`l = 39`). This is heavier; the Gross–Koblitz part is already done there.
-- Look for a closed form for `N_χ(l)` and `N_ψ(l)` (Hurwitz-type numbers of `ℚ(i)` against `f₂`).
+- Identify the square roots in §3 (Waldspurger: a toric period or theta coefficient), and look for a
+  closed form for `N_χ(l)` and `N_ψ(l)` (Hurwitz-type numbers of `ℚ(i)` against `f₂`).

@@ -24,6 +24,8 @@ when the rational has denominator < 10^40 and agrees to 10^-120):
      the 13 in Gamma_Sigma(27), so v13(N Gamma_Sigma) = 0 at l = 15 and 27; and the ratio
      (N Gamma_Sigma)(27) / (N Gamma_Sigma)(15) = 10 mod 13 on BOTH branches (one common period factor,
      as Katz's (Omega_p/Omega_infinity)^{24} predicts; 10 = 6^2, 6 = (3 - 2i) mod (3 + 2i));
+  4b. the constant: A(5) pi^4 / varpi^10 = sqrt(2) / (405 * 3^(1/4)) (its 4th power fits 4/(3^17 5^4));
+     the g-adjoint has conductor (12), so Do's Lemma 6.6.2(i) fails as stated (see CS-PADIC section 5);
   5. Euler factors at 13 (exact, in Q(zeta_24)): the valuations of chi_15, psi_15 at the four primes
      above 13 are {0, 2, 13, 15} and {0, 2, 15, 17}; none equals the central shift (8, resp. 9) or its
      neighbours, so no Euler factor at 13 is exceptional.
@@ -135,6 +137,17 @@ for n in ns[1:]:
     prev = max(m for m in H if m < n)
     H[n] = H[prev] * rat(A[n] / A[prev] / step ** (n - prev))
 print("H(n) =", {n: str(H[n]) for n in ns})
+# the constant: x5 := A(5) pi^4 / varpi^10 has x5^4 = 4/(3^17 5^4), i.e. x5 = sqrt(2) / (405 * 3^(1/4)), a 13-unit
+x5 = A[5] * pari("Pi") ** 4 / varpi ** 10
+assert rat(x5 ** 4) == pari("4/(3^17*5^4)")
+print("A(5) pi^4 / varpi^10 = sqrt(2) / (405 * 3^(1/4))  [x^4 rational, exact fit]")
+
+# Lemma 6.6.2 data: the g-adjoint xi^{1-c}, xi = nu psiE-bar^{l-1} lambda, has conductor (12) (norm 144) at l = 3, 15
+for l in (3, 15):
+    def xi(a, b, n=l - 1): return nu(a, b) * psiE(a, b).conjugate() ** n * lam8(a, b)
+    Lg = fit_gchar(bi, prsI, genI, lambda ab: xi(*ab) / xi(ab[0], -ab[1]), 0, [[(2 * (l - 1),), (-2 * (l - 1),)]], [48, 96, 192])
+    assert int(pari.lfunparams(Lg)[0]) == 576
+print("g-adjoint conductor (12) at l = 3 and 15: ramified 2 and inert 3, so Do's Lemma 6.6.2(i) fails as stated")
 
 
 def v13(q): return int(pari.valuation(q, 13))
