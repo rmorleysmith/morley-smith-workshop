@@ -84,6 +84,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The derivative: certified,
     `scripts/numerics/zeta12_P_derivative_certified.py` (Arb; Mellin inversion is the named
     input).
+- **Also for `M`.** `L′(M, 2) = 5.68566690522 ± 2·10⁻¹²` is certified with the same script (mode
+  `M`, conductor `864²`). Its functional equation is a named input.
 - **Could parallel.** Every rank-one Hecke character in the `ℚ(ζ₁₂)` table: the script takes any
   `ψ` given in coordinates.
 

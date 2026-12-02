@@ -159,10 +159,21 @@ were read in the scan.
 
 ## 4. `M = f_{ψ_i} ⊗ f_{ψ_ρ²} ⊂ H³(E_i × E_ρ²)`
 - **Sign `−1`:** Lean, from local constants (`MixedSignLocal`).
-- **`L′(M, 2)`:** see §4.1.
+- **`L′(M, 2)`:** certified non-zero, `5.68566690522 ± 2·10⁻¹²` (§4.1).
 - **No cycle on hand.** No cyclic quotient of `F₁₂`, `F₂₄` or `F₃₆` carries `M` (Lean + exact
   traces). Its canonical relative on a curve is `P` (§1).
 - **Yuan–Zhang–Zhang on `X₀(864)`** would give a cycle, up to `log 2, log 3` terms (§2.5).
 
-### 4.1 Certificate for `M`
-Pending: the run is in progress.
+### 4.1 Certificate for `M` (2 Dec 2026)
+- `zeta12_P_derivative_certified.py M`:
+  - `ψ_M = ψ_i∘N₁ · ψ_ρ²∘N₂`, with `ψ_i` and `ψ_ρ` the primary characters of 32a2 and 27a3, matched
+    to `ellap`;
+  - conductor `864²`;
+  - `n ≤ 16000`.
+- The theta check `Θ(1/y) = −y⁴Θ(y)` holds to `10⁻¹⁶` at `y = 1.1, 1.25`. This confirms the
+  conductor, the gamma factor and the sign numerically.
+- **`Λ′(M, 2) = 2723.261990376 ± 7·10⁻¹⁰`, so `L′(M, 2) = 5.68566690522 ± 2·10⁻¹²`**, certified.
+- **Analytic rank of `M` is exactly 1**, given its functional equation with sign `−1`.
+  - The sign is in Lean (`MixedSignLocal`).
+  - The functional equation itself is classical (Hecke; Rankin–Selberg). For `M` it is a named
+    input, not a Lean theorem as it is for `P`.
