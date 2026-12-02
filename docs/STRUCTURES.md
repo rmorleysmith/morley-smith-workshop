@@ -119,7 +119,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Those characters have the shape `ψ₁ · ψ̃₁′^c · ψ̃₂ · N^{…}`: products of pullbacks.
   - His worked example is `ℚ(ζ₁₂)`.
   - Our `M` and `P` look like his "unconjugated" side, which is constructed there but not applied.
-- **Status.** Noted; conventions not yet matched (`S68-BB-WRAP-UP.md` §2.4).
+- **Status.** Matched up to PDF checks: `CS-DO-MATCHING.md` (PARI and exact). `M` is the
+  unconjugated side; `P` is the conjugated side of a twisted balanced triple (1.10).
 - **Could parallel.** Bloch–Kato upper bounds for every factorising row of the `ℚ(ζ₁₂)` table.
 
 ### 1.9 The split picks the geometric presentation (2 Dec 2026)
@@ -132,6 +133,29 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Status.** By hand (Saito–Tunnell at 2 and 3; unverified).
 - **Could parallel.** A second cycle for `P`. In rank 1, its AJ point should be proportional to the
   GKS point.
+
+### 1.10 Ring class twists move a triple's sign without moving the motive (2 Dec 2026)
+- **Statement.**
+  - Write a character as a conjugated side, `χ = ψ₁ψ₁′^c · ψ₂` (pullbacks to `K₁K₂`).
+  - For a ring class character `λ` of `K₁` (`λ|_ℚ = 1`), the substitution `(ψ₁′, ψ₁) ↦ (ψ₁′λ, ψ₁λ)`
+    fixes `χ` and every nebentypus. It multiplies the partner `ψ = ψ₁ψ₁′ψ₂` by `λ²`.
+  - The triple's root number is `ε(χ)ε(ψλ²)`. So the twist moves the sign between the finite places
+    and `∞` while the motive `χ` stays put.
+  - For `P`, conductor-8 `λ` does this, and odd conductors never do. The winning triple is
+    `(y² = x³ + 2x, θ_{νψ̄_E²λ}, η(2z)³η(6z)³)`, weights `(2, 3, 3)`, with sign set `{∞}`.
+  - Also: `Φ₁/ψ̄_E = ν` has finite order (in `μ₈`, `ν|_ℤ = χ₁₂`). So the S69 character `Φ₁` is
+    "`32a2` twisted by a weight-one dihedral character".
+- **Status.** PARI and exact: `scripts/numerics/zeta12_do_matching.py`; `CS-DO-MATCHING.md`.
+- **Classical link.**
+  - The choice of an auxiliary imaginary quadratic field satisfying the Heegner hypothesis in
+    Gross–Zagier, where `L(E/K) = L(E)L(Eᴷ)` and `L(Eᴷ, 1) ≠ 0` is the partner.
+  - Here the partner `L(ψλ², centre) ≠ 0` plays `L(Eᴷ, 1)`'s role.
+  - Prasad's dichotomy decides which quaternion algebra carries the cycle.
+- **Could parallel.**
+  - Every row of the `ℚ(ζ₁₂)` table with a factorisation (1.2): search `λ` until the sign set is
+    `{∞}`.
+  - The anticyclotomic `λ`-family is the variable of Do's Euler system itself: the twist that fixes
+    the sign is a point of the family that the Euler system interpolates.
 
 ## 2. Index of earlier key facts
 

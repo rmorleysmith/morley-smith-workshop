@@ -15,11 +15,12 @@ literature scan, dated and marked *read* or *recalled*, and ranks the trajectori
 
 | Claim | Status | Where |
 |---|---|---|
-| `L(P, s) = L(ψ, s) = L(f₁ ⊗ η(2z)³η(6z)³, s)` | **Lean** | S69 `PsiLSeries` (ideal sum equals the Rankin–Selberg sum) |
+| `L(ψ, s) = L(f₁ ⊗ η(2z)³η(6z)³, s)` | **Lean** | S69 `PsiLSeries` (ideal sum equals the Rankin–Selberg sum) |
+| `L(P, s) = L(ψ, s)` | Weil (1952), Jacobi sums: named input; checked at the 12 split primes below 300 (`JacobiHecke`) and, numerically, at 78 more prime ideals by PARI | `TateGlobal.lean` header; `zeta12_do_matching.py` |
 | `Λ` entire, `Λ(4 − s) = −Λ(s)`, Tate's sign | **Lean** | S69 `RankinL.completedRS_four_sub`, `RankinTate` |
-| `Λ(P, 2) = 0` | **Lean** | `PsiLSeries.completedRS_two_eq_zero` |
+| `Λ(ψ, 2) = 0` | **Lean** | `PsiLSeries.completedRS_two_eq_zero` |
 | `Λ′(P, 2) = 34.99385967511 ± 3·10⁻¹²`, so `L′(P, 2) = 2.630185233583 ± 5·10⁻¹³` | **certified** (Arb; named input: Mellin inversion of `Γ(s)Γ(s − 1)`) | `scripts/numerics/zeta12_P_derivative_certified.py` |
-| **Analytic rank of `P` is exactly 1** | Lean + certified | the three rows above |
+| **Analytic rank of `P` is exactly 1** | Lean + certified, with Weil's `L(P) = L(ψ)` as named input | the rows above |
 | The Gross–Kudla–Schoen cycle `Δ_e` of `C₁₂` is homologically trivial | Lean (Künneth model) + Gross–Schoen | `GKSCycle`, `GKSKunneth` |
 | Its Abel–Jacobi point in `J(P)` is not torsion of order `≤ 1000`, so `Δ_e` is not algebraically equivalent to zero | **certified** (named input: the iterated-integral formula for AJ) | CS-GKS-TRIPLE §C3b |
 | The point is non-torsion | numerical (PSLQ: not in `ℚ(√3)`, coefficients `≤ 10¹⁵`, 80 digits) | CS-GKS-TRIPLE §C3 |
@@ -104,7 +105,11 @@ were read in the scan.
   condition.
 - A second Euler system, for the unconjugated product `ψ₁ψ₁′`, is constructed but not applied. In
   the triple `E_i × E_ρ × E_ρ`, **`M = f_{ψ_i} ⊗ f_{ψ_ρ²}` looks like that unconjugated side**,
-  since `ψ_ρ · ψ_ρ = ψ_ρ²`. This is not yet checked against Do's conventions.
+  since `ψ_ρ · ψ_ρ = ψ_ρ²`.
+- **Matched 2 Dec 2026 (`CS-DO-MATCHING.md`).** `M` is the unconjugated side of
+  `(27a3, 27a3, 32a2)`. `P` is the conjugated side of the balanced triple
+  `(y² = x³ + 2x, θ_{νψ̄_E²λ}, η(2z)³η(6z)³)`, weights `(2, 3, 3)`, with `λ` a ring class character
+  of `ℚ(i)` of conductor 8. Its sign sits at `∞` alone, and its only central vanishing is `P`'s.
 
 ### 2.5 Other results checked
 - **Kerr–Li–Qiu–Yang** (arXiv:2407.20998) [read]: non-vanishing of Ceresa and GKS cycles for
@@ -134,6 +139,9 @@ were read in the scan.
    - Possible outcome: `dim Sel_BK(P) = 1`. That is Bloch–Kato's half of the rank equality, the
      upper bound we cannot reach otherwise.
    - Cost: read §§1–6 properly and match conventions.
+   - **Done 2 Dec 2026, up to the PDF checks:** `CS-DO-MATCHING.md`. Without a twist, `P`'s triple
+     has finite sign `−1`. A 2-adic ring class twist moves the sign to `∞` and makes every weight
+     `≥ 2`. Open: Do's §6.2 conditions for even levels, and non-torsion of the diagonal class.
 2. **A numerical Gross–Zagier test for `C₁₂` via Zhang's formula.**
    - Compute `ω_a²`, `φ` at `∞`, and `φ` at 2 and 3. The finite ones need the stable reduction of
      `C₁₂`; TauCeti has a `StableReduction` folder, and Fermat quotients have known models. The
