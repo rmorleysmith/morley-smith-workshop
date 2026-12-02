@@ -418,7 +418,22 @@ and 12. So the classical (Shimura) integral needs a weight-one Eisenstein series
          (`integral_dualIntegrand_f1H`), hence **`∫_{D₁₄₄} f₁ f̄₂ y² E'(144z, s) =
          ∫_{D₁₄₄} g f̄₂ y² E'(144z, s)`** for `Re s > 3/2` (`integral_dual_f1_eq_g`).
          Axioms: `propext`, `Classical.choice`, `Quot.sound`.
-       - (c) the reindexing of pairs;
+       - (c) the reindexing of pairs. **Done 2 Dec 2026** (`S69/DualOrbits`, c4c18f2). In the
+         coordinates of `z` the pairs of `φ_η'` are `(12c₁, D)` with `c₁` odd
+         (`dualPhi_support`). Base sets: `Z0`: `4 ∣ D` and `D/(3c₁) ∈ ℤ₍₃₎` (i.e.
+         `12·3^{v₃(c₁)} ∣ D`); `Z1`: `4 ∣ c₁ + 3D` and `D/c₁ ∉ ℤ₍₃₎`. Every pair lies in exactly
+         one of the twelve translates `D − kc₁ ∈ Z0` or the four `D − 3jc₁ ∈ Z1`
+         (`card_Z0_add_card_Z1`, residues mod 4 and 3 by `decide`), so
+         `φ_η' = Σ_k φ₀(shear k) + Σ_j φ₁(shear 3j)` (`dualPhi_eq_orbits`). Both bases are
+         `Γ₀(144)`-stable: `x/y ∈ ℤ₍₃₎` is carried by any integral matrix with `3 ∣ r`, `3 ∤ t`
+         (`inZ3_map`), and the action on `(D − kc₁, 3c₁)` is such a matrix of determinant 1
+         (`Z0_iff`, `Z1_iff`); so every translate is an eigen-weight (`phi0_shear_eigen`,
+         `phi1_shear_eigen`). Moving each translate back and using `g(z − k/12) = e(−k/12)g(z)`:
+         **`∫ f₁ f̄₂ y² E' = ∫ g conj(A₀f₂) y² E_{φ₀} + ∫ g conj(A₁f₂) y² E_{φ₁}`** for
+         `Re s > 3/2` (`integral_dual_f1_orbits`), with `A₀f₂ = Σ_{k<12} e(k/12) f₂(z − k/12)`
+         (12 × the part of `f₂` on `n ≡ 1 (12)`) and `A₁f₂ = Σ_{j<4} e(j/4) f₂(z − j/4)`
+         (4 × the part on `n ≡ 1 (4)`, i.e. `2(f₂ + Q)`) (`shiftAvg`). Next, (d): identify
+         `A₀f₂`, `A₁f₂` with eta quotients (`Q`, `f₂(3z)`, `Q(3z)`).
        - (d) the eta-quotient identities (`Q`, `f₂⁽¹⁾`, the Fricke duals, the `σ`-transforms, and
          the Atkin–Lehner signs `f₂ | W₁₂ = i f₂`, `f₂ | W₄ = f₂`, `f₂ | W₃ = −i f₂` if needed);
        - (e) the primitive unfolding with the supports;
