@@ -227,3 +227,44 @@ Tags:
 - Repeat at `p = 37` (`l = 39`). This is heavier; the Gross–Koblitz part is already done there.
 - Identify the square roots in §3 (Waldspurger: a toric period or theta coefficient), and look for a
   closed form for `N_χ(l)` and `N_ψ(l)` (Hurwitz-type numbers of `ℚ(i)` against `f₂`).
+
+## 8. The square roots: what they should be (2 Dec 2026, evening)
+- **The shape** (§3). Each `N(l)` is an `l`-smooth rational times a square. By Waldspurger, the square
+  root is a **toric period**. The `χ`-branch `L(θ_φ ⊗ f₂)` can be read with either torus.
+  - **(a) Torus `ℚ(i)`, form `f₂ = η(2z)³η(6z)³`.** The character `φ` is dominant, so this is the
+    Bertolini–Darmon–Prasanna regime. The candidate square root is
+    `Σ_{A ∈ Pic(O_c)} φ⁻¹(A) · (δ^{(l−5)/2} f₂)(A) / Ω_i^{l−2}`: Maass–Shimura derivatives of `f₂` at
+    CM points of `ℚ(i)`.
+    - `j = (l−5)/2` is an integer for odd `l`.
+    - The order is probably `ℤ[12i]` (`h = 8`), since 3 is inert and `ν` has 3 in its conductor.
+    - The factorial-type (`l`-smooth) denominators are what `δ^j` produces.
+  - **(b) Torus `ℚ(ρ)`, form `θ_φ`.** The form is dominant, so the setting is a definite quaternion
+    algebra. `B = (−1, −3)_ℚ`, ramified at `{3, ∞}` with class number 1, contains both `ℤ[i]` and
+    `ℤ[ρ]` (`√−3 = (3/2)i + (1/2)j`, at 30° to `i`). The square root would be a finite
+    harmonic-polynomial sum.
+- **Test so far** (negative). No single Legendre or Gegenbauer value, up to degree `l + 5` with
+  `α ≤ 11/2` at nine candidate angles, has large-prime part equal to `39937`, `70793`,
+  `947·121787`, `53·67`, `17` or `13·31·67`. So the period is a genuinely weighted sum, as in both
+  (a) and (b).
+- **Classical frame.** Rodriguez-Villegas–Zagier (1993) and Rodriguez-Villegas (1991), "square
+  roots of central values of Hecke `L`-series", give integer square-root sequences by recursions
+  for `ℚ(√−7)`. Ours would be the Rankin–Selberg analogue over `ℚ(ζ₁₂)` `[rec]`.
+- **Next.** Compute (a) exactly. Nearly holomorphic values at CM points divided by `Ω_i^{weight}` are
+  algebraic (Shimura), so the sum can be done in exact arithmetic through Ramanujan's `E₂, E₄, E₆`
+  at `i`.
+
+## 9. Facts for a note to Do (the owner writes any message)
+- Prop. 6.6.6 assumes that `ξ₁` satisfies Lemma 6.6.2 (i)–(iv). Theorems 6.5.1, 6.7.1 and 6.8.1 use
+  Prop. 6.6.6 in their proofs (6.8.1 via "the proof of Theorem 6.7.1"), but do not list these
+  conditions among their hypotheses.
+- The ring class twist `(ψ₁, ψ₁′) ↦ (ψ₁ϕ, ψ₁′ϕ)` does not remove a non-split prime from the conductor
+  of `ξ̄₁⁻`. In our example, 3 (inert) comes from a finite-order factor `ν` with `ν|_ℤ = χ₁₂`, and 2
+  (ramified) comes from `ϕ² = λ²`.
+- For the non-torsion conclusion at a single point (Thm 6.8.1 with Remark 6.8.2), the lemma can be
+  avoided. §5.1 says: a generator `η_g` exists once `ρ̄_g` is absolutely irreducible and
+  `p`-distinguished (Do §5.1, Hid88, Wil95), and `η_g/L_adj` is finite and non-zero at classical
+  points.
+- For the main-conjecture equality (Thm 6.7.1), an ideal identity, the identification `η_g ∼ L_adj`
+  is genuinely used. So there the conditions, or a replacement for non-split primes, belong in the
+  statement.
+- Our example: `T_λ = (E₂₅₆, θ_{νψ̄_E²λ}, η(2z)³η(6z)³)` over `ℚ(ζ₁₂)`, with `p = 13`.
