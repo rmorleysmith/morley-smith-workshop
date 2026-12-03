@@ -1213,8 +1213,9 @@ Lean: `TauTrack/Hub/GaussianE8.lean`, standard axioms only. Asserted:
     when its Gram matrix has an odd diagonal entry**. The direction "even ⟹ not realised" is in Lean.
   - **`g = 5`.** Both `ℤ^{10}` and `E₈ ⊕ ℤ²` are odd. A frame is realised exactly when `S` has `4g`
     vectors of norm 1; parity no longer decides.
-  - **`g ≥ 6`.** In rank 12, `D₁₂⁺` (odd, no vectors of norm 1) joins. Whether it carries a
-    `ℤ[i]`-structure, and so gives frames, is open here.
+  - **`g ≥ 6`.** In rank 12 the odd lattices are `ℤ^{12}`, `E₈ ⊕ ℤ⁴` and `D₁₂⁺` (no vectors of
+    norm 1). Whether `D₁₂⁺` carries a `ℤ[i]`-structure, and so gives frames, is open here. It does not
+    occur at `E = 2·I₆` (census below).
 - **Census for `E = 2·I_g`** (asserted).
   - `𝒱 = 2W` with `W` symmetric and `WWᴴ = 3`.
   - Odd genera have no frames: `|det W|² = 3^g`, and `3` is inert in `ℤ[i]`. Genus one has none
@@ -1225,10 +1226,15 @@ Lean: `TauTrack/Hub/GaussianE8.lean`, standard axioms only. Asserted:
     |---|---|---|---|
     | 2 | 32 | 32 | 0 |
     | 4 | 5760 | 4224 | 1536 |
+    | 6 | 1781760 | 1044480 | 737280 (`E₈ ⊕ ℤ⁴`) |
 
   - In genus four, every odd `S` has 8 orthonormal unit vectors (so `S ≅ ℤ⁸`). Every even `S` has none
     and 240 roots.
   - `N(2·I₄) = 4⁴·4!·4224 = 25 952 256`. The `E₈`-type frames are `4/15` of all frames of `2·I₄`.
+  - In genus six every `S` is odd. The realised ones (`ℤ^{12}`, 24 unit vectors) are `17/29` of all
+    frames, and the rest (`E₈ ⊕ ℤ⁴`, 8 unit vectors) are `12/29`. Parity no longer decides; the number
+    of unit vectors does. `N(2·I₆) = 4⁶·6!·1044480 = 3 080 296 857 600`. This is the script's
+    `--genus6` mode, about half an hour; unit vectors there are counted by PARI's `qfminim`.
   - `tr E = tr S − 2g`, and `E₈` has minimum 2, so `E₈`-type frames have `tr E ≥ 8` in genus four.
     Equality holds exactly for bases made of roots. 1820 random symplectic root bases gave 1369
     distinct energies of trace 8, all with diagonal `2`, so `2·I₄` is one of many.
@@ -1260,8 +1266,7 @@ Lean: `TauTrack/Hub/GaussianE8.lean`, standard axioms only. Asserted:
   - The bridge to TauCeti's `IntegralLattice`, giving `g ≤ 3` (every frame realised) and the exact
     genus-four criterion in Lean.
   - Whether the `ℤ[i]`-structure on `E₈` is unique up to isometry.
-  - Genus six: whether `D₁₂⁺` carries a `ℤ[i]`-structure. A census of `2·I₆` was running when this was
-    written.
+  - Genus six: whether `D₁₂⁺` carries a `ℤ[i]`-structure. It does not occur at `2·I₆`.
   - The period matrix `Z` of the `E₈`-polarized `E_i⁴`, and whether it is a Jacobian. The Schottky form
     of S44 vanishes exactly on Jacobians in genus four, so it can be evaluated there.
   - `#frames(E)` summed over polarizations as a Siegel–Weil-type average, with `N(E)` as the

@@ -13,7 +13,11 @@ Asserted here (exact integer arithmetic only):
  (c) census of the frames of E = 2 I_g, g = 1..5: V = 2W, W symmetric with W W^H = 3;
      counts 0, 32, 0, 5760, 0; in genus 4, 4224 frames have odd S with 8 orthonormal unit vectors (Z^8,
      realised) and 1536 have even S without unit vectors (E8, not realised).
+ (d) with --genus6 (about half an hour): the 1781760 frames of 2 I_6 are all odd; 1044480 have 24 unit
+     vectors (Z^12, realised) and 737280 have 8 (Z^4 + E8, not realised); no D12+ at this energy.
+     Unit vectors are counted with PARI's qfminim (Fincke-Pohst, exact).
 """
+import sys
 import itertools
 import numpy as np
 
@@ -143,3 +147,20 @@ for g in range(1, 6):
     assert types == expected[g], (g, types)
     print(f"(c) g={g}: frames of 2I = {sum(types.values())}; (even, #unit vectors): {types}")
 print("N(2 I_4) = 4^4 * 4! * 4224 =", 4 ** 4 * 24 * 4224)
+
+if "--genus6" in sys.argv:
+    import cypari2
+    pari = cypari2.Pari()
+    g = 6
+    types = {}
+    for W in enum(g):
+        Wr = np.array([[W[i][j][0] for j in range(g)] for i in range(g)])
+        Wi = np.array([[W[i][j][1] for j in range(g)] for i in range(g)])
+        Er = 2 * np.eye(g, dtype=int); Ei = np.zeros((g, g), int)
+        S = gram_from_frame(Er, Ei, 2 * Wr, 2 * Wi)
+        assert (S == S.T).all() and (S @ Jmat(g) @ S == Jmat(g)).all()
+        even = all(S[k, k] % 2 == 0 for k in range(2 * g))
+        units = int(pari.qfminim(pari.matrix(2 * g, 2 * g, [int(x) for x in S.flatten()]), 1, 0, 2)[0])
+        types[(even, units)] = types.get((even, units), 0) + 1
+    assert types == {(False, 24): 1044480, (False, 8): 737280}, types
+    print(f"(d) g=6: frames of 2I = {sum(types.values())}; (even, #unit vectors): {types}")
