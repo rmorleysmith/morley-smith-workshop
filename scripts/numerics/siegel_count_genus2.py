@@ -9,6 +9,8 @@ i.e. that every V in Sym(E) comes from some M (the classical input: a positive u
 integral form of rank 4 is the sum of four squares). N(E) is computed independently from the
 pairs (P, Q). Genus one: #{M in SL_2(Z) : |Q|^2 = n} = 4 * #{v in Z[i] : |v|^2 = n(n + 4), v = n mod 2},
 checked by brute force over SL_2(Z).
+Also: genus one as a Dirichlet coefficient of zeta_{Q(i)} (8 or 16 times (1*chi_4)), and the split energies
+N(diag(n1, n2)) = 2 N_1(n1) N_1(n2) for n1 != n2, with extra frames at n1 = n2.
 Integer arithmetic only. Inputs: TMAX = 11 (genus two), n <= 60 (genus one).
 """
 import itertools, math
@@ -107,3 +109,23 @@ def n1_formula(n):
 for n in range(61):
     assert n1_brute(n) == 4 * n1_formula(n), n
 print("genus 1: #{M in SL2(Z) : energy n} = 4 #{v : |v|^2 = n(n+4), v = n mod 2} for n <= 60")
+
+# --- genus one as a Dirichlet coefficient (side note of 3 Dec 2026) --------------------------
+# (1 * chi_4)(m) = r_2(m)/4 is the m-th coefficient of zeta_{Q(i)} = zeta L(chi_4). Parity and halving:
+#   #{M} = 8 (1*chi_4)(n(n+4)) for n odd,   #{M} = 16 (1*chi_4)(n'(n'+2)) for n = 2n' > 0.
+def one_chi4(m): return sum((1, 0, -1, 0)[(d - 1) % 4] if d % 2 else 0 for d in range(1, m + 1) if m % d == 0)
+for n in range(1, 61):
+    assert n1_brute(n) == (8 * one_chi4(n * (n + 4)) if n % 2 else 16 * one_chi4((n // 2) * (n // 2 + 2))), n
+print("genus 1: #{M} = 8 (1*chi4)(n(n+4)) (n odd), 16 (1*chi4)(n'(n'+2)) (n = 2n') for 1 <= n <= 60")
+
+# --- split energies: genus two restricted to the centre --------------------------------------
+# N(diag(n1, n2)) = 2 N_1(n1) N_1(n2) for n1 != n2 (2 = 32/(4*4), the ratio of stabilisers);
+# at n1 = n2 frames mixing the two factors appear.
+eq = {}
+for n1 in range(TMAX + 1):
+    for n2 in range(n1, TMAX + 1 - n1):
+        v = N.get((n1, (0, 0), n2), 0)
+        if n1 != n2: assert v == 2 * n1_brute(n1) * n1_brute(n2), (n1, n2, v)
+        else: eq[n1] = (v, 2 * n1_brute(n1) ** 2)
+print(f"genus 2: N(diag(n1,n2)) = 2 N_1(n1) N_1(n2) for n1 != n2, n1 + n2 <= {TMAX}; "
+      f"n1 = n2: (N, product) = {eq}")

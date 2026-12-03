@@ -15,6 +15,7 @@ For `M = (A B; C D) ∈ Sp(2g, ℤ)` with Cayley frame `P̃, Q̃` (`SiegelCayley
 * `Vt_halve`: **if `E = 2E'` then `𝒱 = 2𝒱'` with `𝒱'𝒱'ᴴ = E'(E' + 2)`**: the parity condition is used up;
 * `parity_criterion_two`: for `E = (a b; b̄ c)` in genus two, **`c·(b − b̄) ∈ 2·(b̄, c − a, b)`**, i.e.
   `c·Im b` lies in the Gaussian ideal `(b, b̄, c − a)`: a condition on `E` alone, necessary for `N(E) > 0`;
+* `energy_Vt_commutator`: **`E𝒱 − 𝒱E = −2i·𝒱·Im E`**;
 * `Pt_gram`, `Qt_gram`: for the Gram matrix `S = MMᵀ`, **`P̃(S) = E + 2` and `Q̃(S) = 𝒱`**. So `(E, 𝒱)` is the
   Cayley frame of `S`, and `S` is the point `M(iI_g)` written as a positive symplectic matrix;
 * `energy_Vt_eq_iff`: `(E, 𝒱)(M) = (E, 𝒱)(M')` exactly when `MMᵀ = M'M'ᵀ`;
@@ -193,6 +194,13 @@ theorem parity_criterion_two {A B C D : Matrix (Fin 2) (Fin 2) ℤ}
   refine ⟨W 0 0, W 1 0, W 1 1, ?_⟩
   rw [hV 0 0, hV 1 1, hsym, hV 1 0] at hc
   linear_combination hc
+
+/-- **The commutator of the pair `(E, 𝒱)`**: `E𝒱 − 𝒱E = −2i·𝒱·Im E`. It is controlled by the
+cross-coupling `Im E` alone. -/
+theorem energy_Vt_commutator {A B C D : Matrix n n ℤ} (hM : fromBlocks A B C D ∈ symplecticGroup n ℤ) :
+    Qt A B C D * (Qt A B C D)ᴴ * Vt A B C D - Vt A B C D * (Qt A B C D * (Qt A B C D)ᴴ) =
+      -((2 : GaussianInt) • (Vt A B C D * mk 0 ((Qt A B C D * (Qt A B C D)ᴴ).map Zsqrtd.im))) := by
+  rw [energy_mul_Vt hM, ← Matrix.mul_sub, ← neg_sub, Matrix.mul_neg, sub_map_star, Matrix.mul_smul]
 
 /-! ### `(E, 𝒱)` is the Cayley frame of the Gram matrix `S = MMᵀ` -/
 

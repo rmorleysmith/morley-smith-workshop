@@ -457,6 +457,26 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     theta series are CM forms of `K/F`.
   - At 2, `μ_K` absorbs the anticyclotomic group in every family tested.
 
+### 1.27 Frame counts at the centre are Dedekind-zeta coefficients (3 Dec 2026)
+- **Statement.**
+  - Genus one: `#{γ ∈ SL₂(ℤ) : Σ γ_{kl}² = n + 2}` is `8·(1 ⋆ χ₄)(n(n + 4))` for `n` odd and
+    `16·(1 ⋆ χ₄)(n'(n' + 2))` for `n = 2n'`.
+  - Genus two: `N(E)` is `32·w(E)` times a coefficient of `ζ_K/ζ_F` on one ideal class (1.25, 1.26).
+- **Status.**
+  - Genus one: asserted for `n ≤ 60` (`siegel_count_genus2.py`). The proof is the substitution
+    `u = (a + d) + i(b − c)`, `v = (a − d) + i(b + c)`.
+  - Split energies `N(diag(n₁, n₂)) = 2N₁(n₁)N₁(n₂)` (`n₁ ≠ n₂`): asserted for `tr ≤ 11`.
+  - `E𝒱 − 𝒱E = −2i·𝒱·Im E` in Lean (`energy_Vt_commutator`). CS-FRAMES §11.0.
+- **Classical link.**
+  - Jacobi's `r₂ = 4(1 ⋆ χ₄)`.
+  - Hyperbolic lattice-point counting at the point `i` (the energy is `2cosh d − 2`).
+  - Dedekind zeta quotients of CM extensions.
+- **Could parallel.**
+  - The June identity "`ζ ⋆ χ` counts lattice points", one rung up (`ℚ → F`, `ℚ(i) → K`).
+  - Additive clock (shells `n`) against multiplicative clock (the count on a shell), the Cauchy and
+    Dirichlet algebras of S25, with the Mellin transform between them.
+  - Scalar energies `nI` give quaternion-type counts (open).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

@@ -242,6 +242,47 @@ supplies those links:
 
 ## 11. Every genus, and the link-ups (2 Dec 2026, late)
 
+### 11.0 The top line: frame counts are Dedekind-zeta coefficients (3 Dec 2026)
+From the side note `docs/SIDE-NOTE-2026-12-03.md` (fork session), checked and asserted here.
+- **Genus one.**
+  - For `γ = (a b; c d) ∈ SL₂(ℤ)`, put `u = (a + d) + i(b − c)` and `v = (a − d) + i(b + c)`. Then
+    `|u|² = n + 4`, `|v|² = n` and `u ≡ v (mod 2)`, where `a² + b² + c² + d² = n + 2`;
+    `ad − bc = 1` is automatic.
+  - Hence, with `1 ⋆ χ₄ = r₂/4` the coefficients of `ζ_{ℚ(i)} = ζ·L(χ₄)` (Jacobi):
+    - `#{γ} = 8·(1 ⋆ χ₄)(n(n + 4))` for `n` odd;
+    - `#{γ} = 16·(1 ⋆ χ₄)(n'(n' + 2))` for `n = 2n'`.
+  - The two cases are the parity condition `v ≡ n (2)` and the halving `Vt_halve` (shift 4 → 2).
+  - Asserted for `n ≤ 60` (`scripts/numerics/siegel_count_genus2.py`).
+- **Genus two.**
+  - `N(E) = 32·[c·Im b ∈ (b, b̄, c − a)]·w(E)·#{𝔫 ⊂ O_K : 𝔫c(𝔫) = (e(e + 4)), class condition}`,
+    with `K = ℚ(√D, i)` and `F = ℚ(√D)` (§11.5–11.8).
+  - These are ideal counts of relative norm `e(e + 4)`, i.e. coefficients of
+    `ζ_K/ζ_F = L(χ_{K/F})` on one ideal class.
+  - The 2-part (parity, halving, the per-`E` criterion, the stabiliser weight `w(E)`) is the local
+    factor at 2. The ring class characters at odd `p | f/2` come from the conductor of `ℤ[i][e]`.
+- **One rung up.** `ℚ` becomes `F` and `ℚ(i)` becomes `K`. This is the June corpus's "`ζ ⋆ χ`
+  counts lattice points", one level up the tower.
+- **Split energies (asserted, `tr E ≤ 11`).**
+  - `N(diag(n₁, n₂)) = 2·N₁(n₁)·N₁(n₂)` for `n₁ ≠ n₂`. The factor 2 is `32/(4·4)`, the ratio of
+    stabilisers.
+  - At `n₁ = n₂` frames mixing the two factors appear:
+
+    | `n` | `N(nI)` | `2N₁(n)²` |
+    |---|---|---|
+    | 1 | 768 | 512 |
+    | 2 | 1024 | 0 |
+    | 3 | 1024 | 0 |
+    | 4 | 1152 | 512 |
+    | 5 | 2816 | 512 |
+
+    This is "the split" seen in the counts: maps between the factors appear only when they match.
+  - These spectra have `D = 0`, outside the norm route.
+- **The commutator (Lean, `energy_Vt_commutator`).** `E𝒱 − 𝒱E = −2i·𝒱·Im E`: the cross-coupling
+  `Im E` alone measures how far `E` and `𝒱` fail to commute.
+- **Open.** The scalar energies `E = nI` count symmetric `𝒱` with `𝒱𝒱ᴴ = n(n + 4)·I` and
+  `𝒱 ≡ n (2)`: `N(nI)/32 = 24, 32, 32, 36, 88` for `n = 1, …, 5`. This is a count of quaternion type,
+  with no closed form yet.
+
 ### 11.1 Coordinates (Lean, `TauTrack/Hub/SiegelCayley.lean`)
 For `M = (A B; C D)` with integer `g × g` blocks, put `P̃ = (A + D) + i(B − C)` and
 `Q̃ = (A − D) − i(B + C)`, Gaussian `g × g` matrices (twice the Cayley blocks at `iI_g`).
