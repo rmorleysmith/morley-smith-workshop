@@ -1265,9 +1265,155 @@ Lean: `TauTrack/Hub/GaussianE8.lean`, standard axioms only. Asserted:
 - **Open.**
   - The bridge to TauCeti's `IntegralLattice`, giving `g ≤ 3` (every frame realised) and the exact
     genus-four criterion in Lean.
-  - Whether the `ℤ[i]`-structure on `E₈` is unique up to isometry.
-  - Genus six: whether `D₁₂⁺` carries a `ℤ[i]`-structure. It does not occur at `2·I₆`.
-  - The period matrix `Z` of the `E₈`-polarized `E_i⁴`, and whether it is a Jacobian. The Schottky form
-    of S44 vanishes exactly on Jacobians in genus four, so it can be evaluated there.
+  - ~~Whether the `ℤ[i]`-structure on `E₈` is unique up to isometry.~~ Yes: classical (Carter 1972),
+    see §11.16.
+  - ~~Genus six: whether `D₁₂⁺` carries a `ℤ[i]`-structure.~~ Yes: Beauville's `Γ₁₂` (§11.16). It does
+    not occur at `2·I₆`.
+  - ~~The period matrix `Z` of the `E₈`-polarized `E_i⁴`, and whether it is a Jacobian.~~ Done in §11.16:
+    it is Varley's fourfold, not a Jacobian, and `J/f₄² = 35/81` there.
   - `#frames(E)` summed over polarizations as a Siegel–Weil-type average, with `N(E)` as the
     product-polarization part.
+
+### 11.16 The Jacobian test: Schottky's form at Varley's fourfold (3 Dec 2026)
+Lean: `TauTrack/Hub/FrameComplex.lean`, standard axioms only. Asserted:
+`scripts/numerics/frames_schottky.py`, 20 s (`--all`, every frame of `2·I₄`, about 25 min).
+- **The answer.**
+  - The `E₈` frame's abelian fourfold is **Varley's fourfold** (Varley 1986). Beauville obtained it the
+    same way, from `E₈` with an automorphism of square `−1`.
+  - It is not a Jacobian, and Schottky's form does not vanish there. Numerically `J/f₄² = 35/81`, to
+    15 digits; the value follows exactly from the pattern of theta constants below.
+  - At the realised frames, `J = 0`.
+- **Our frames are Beauville's Gaussian lattices.** Beauville, *Abelian varieties associated to
+  Gaussian lattices*, arXiv:1112.2843 (v2, January 2012):
+  - a unimodular lattice `Γ` with an automorphism `i`, `i² = −1`, gives `A_Γ = Γ_ℝ/Γ ≅ E_i^g`, with the
+    imaginary part of the Hermitian form as polarization;
+  - the polarization is principal exactly when `Γ` is unimodular, and `A_Γ` is indecomposable exactly
+    when `Γ` is indecomposable over `ℤ[i]`;
+  - for `g > 1`, `A_Γ` is never a Jacobian (§4.2, below);
+  - `Aut(A_Γ)` is the centraliser of `i` in `Aut(Γ)`, of order 46080 for `E₈`. For `E₈` the structure
+    `i` is unique up to conjugacy; Beauville calls this classical and cites Carter (1972);
+  - for even `Γ` there are `2^{g/2−1}(2^{g/2} − (−1)^{g/4})` vanishing even thetanulls: 10 for `E₈`,
+    Varley's example;
+  - Debarre (1987): Varley's fourfold is the only indecomposable principally polarized fourfold with 10
+    vanishing even thetanulls that is not a hyperelliptic Jacobian.
+
+  **A frame is Beauville's datum with a chosen symplectic basis:** `Γ = (ℤ^{2g}, S)` and `i = K = J·S`
+  (equal to `S⁻¹J`, since `SJS = J`). This answers two open items of §11.15:
+  - the `ℤ[i]`-structure on `E₈` is unique up to isometry (Carter);
+  - `D₁₂⁺` does carry one. It is Beauville's `Γ₁₂` (his Example 1, coordinate rotation), odd and
+    indecomposable. Its frames are at energies other than `2·I₆`.
+- **The complex structure in Lean** (`FrameComplex.lean`).
+  - `J_mul_mul_self`, `J_mul_transpose_mul`, `J_mul_mem_symplecticGroup`: for symmetric symplectic `S`
+    over any commutative ring, `K = J·S` has `K² = −1`, `KᵀSK = S` and `K ∈ Sp`.
+  - `frameGram_inj`: the Gram matrix determines the frame, given the parity `𝒱 ≡ E (2)`.
+  - `mem_realFrames_iff_conj`: **a frame is realised exactly when `P·K = J·P` for some
+    `P ∈ Sp(2g, ℤ)`**, that is, when its complex structure is the standard one in another symplectic
+    basis.
+    - Forwards, `P = Mᵀ`, since `MᵀJM = J`.
+    - Backwards, `P⁻¹ = −JPᵀJ` turns `P·J·S = J·P` into `S = PᵀP`. Then `M = Pᵀ` has `MMᵀ = S`, and
+      `frameGram_inj` gives `E = E(M)` and `𝒱 = 𝒱(M)`.
+  - `e8Gauss`, `e8Gauss_mul_self`, `e8Gauss_isometry`, `e8Gauss_eq`: the `E₈` frame's `K`, written on the
+    simple roots. It is an integer matrix with `K² = −1` and `KᵀCK = C`, where `C` is Mathlib's Cartan
+    matrix of `E₈`. So it is an element of the Weyl group squaring to `−1`.
+- **The period point.**
+  - With `Z = X + iY` and Hermitian form `H(u, v) = ūᵀY⁻¹v` on `ℂ^g/(Zℤ^g + ℤ^g)`, the real Gram matrix
+    in the coordinates `(x, y) ↦ Zx + y` is `S = (Y + XY⁻¹X, XY⁻¹; Y⁻¹X, Y⁻¹)`.
+  - So `Y = S₂₂⁻¹` and `X = S₁₂S₂₂⁻¹`. For a frame, `Z` lies in `M_g(ℚ(i))`.
+  - For the `E₈` frame:
+    `Z = (−½+i, ½, −1+i/2, i/2; ½, ½+i, −i/2, 1+i/2; −1+i/2, −i/2, −½+i, −½; i/2, 1+i/2, −½, ½+i)`.
+    `Im Z` has eigenvalues `1 ± 1/√2`, each twice.
+  - Every automorphism `t` fixes `Z` exactly, through `γ = J t J⁻¹` (asserted in `ℚ(i)`).
+- **Schottky's form.**
+  - `J = f₄² − f₈ = Θ_{E₈⊕E₈} − Θ_{D₁₆⁺}`, computed from the 136 even theta constants with S44's
+    formulas.
+  - Igusa (1981): on `A₄` it vanishes exactly on the closure of the Jacobian locus.
+  - Values (printed, never asserted):
+
+    | point | `J` | `f₄` | `J/f₄²` |
+    |---|---|---|---|
+    | `E₈` frame | `61.979154775459` | `11.976538418105` | `0.432098765432100` (`35/81 = 0.432098765432099`) |
+    | `i·I₄` | `3·10⁻¹⁴` | `4.491201906789` | `≈ 0` |
+
+  - Sample of 60 frames of `2·I₄`: 43 realised ones with `|J/f₄²| < 2·10⁻⁸`, and 17 `E₈`-type ones with
+    `J/f₄²` in `[0.432098765432099, 0.432098765432102]`. All 1536 `E₈`-type frames give one point of
+    `A₄` up to isomorphism, by Carter's uniqueness.
+- **The theta constants at Varley's point.**
+  - Exact: the automorphism group (generated by `K` and the complex reflections below) has three orbits
+    on the 136 even characteristics, of sizes 120, 10 and 6. `K` moves all 120 and fixes the other 16.
+  - Exact: `θ⁸` is constant on each orbit. Every automorphism fixes `Z`, and
+    `θ[γm](γZ)⁸ = det(CZ + D)⁴ θ[m](Z)⁸` with `det(CZ + D)⁴ = 1`: the group acts on the tangent space
+    through reflections of determinant `−1` and through `K = i·1`, of determinant `i⁴ = 1`.
+  - Numerically, `θ⁸` is `0` on the 10 (Beauville's vanishing thetanulls), `c` on the 6 and `c/16` on
+    the 120.
+  - These three values give, exactly,
+    `J/f₄² = 1 − 16·(6 + 120/16²)/(6 + 120/16)² = 1 − 46/81 = 35/81`.
+  - The ratio `1/16` is numerical, to 10 digits.
+- **Realised exactly when on the Jacobian locus** (by hand, with Beauville §4.2). Claim: a frame with
+  `E ≥ 0` is realised exactly when its abelian variety lies in the closure `J̄_g` of the Jacobian locus
+  in `A_g`.
+  - (⟹) A realised frame gives `E_i^g` with the product polarization: `g` elliptic curves, each a
+    Jacobian.
+  - (⟸) Points of `J̄_g` in `A_g` are products of Jacobians of smooth curves: Jacobians of curves of
+    compact type.
+    - The decomposition of a principally polarized abelian variety into indecomposable ones is unique
+      (classical; e.g. Birkenhake–Lange, *Complex Abelian Varieties*). `K` is an automorphism acting as
+      the scalar `i` on the tangent space. So it permutes the factors, preserves each factor's tangent
+      space, and hence maps each factor to itself.
+    - Each factor of dimension `h` is then itself a Gaussian principally polarized abelian variety.
+    - For `h ≥ 2` it is not a Jacobian (Beauville §4.2). By Torelli, an automorphism of a Jacobian that
+      acts as a scalar on `H⁰(Ω)` acts trivially on the canonical image. So it is the identity or the
+      hyperelliptic involution, and the scalar is `±1`, never `i`.
+    - So every factor has dimension 1, and the Gaussian lattice is an orthogonal sum of `g` lattices of
+      rank 2. The only unimodular positive lattice of rank 2 is `ℤ²`, so the sum is the standard
+      `ℤ[i]^g`, which is realised (§11.15).
+  - **In genus four, with Igusa: a frame is realised ⟺ Schottky's form vanishes at its period point ⟺
+    `S` has an odd diagonal entry.**
+  - The census of §11.15 reads: the 4224 realised frames of `2·I₄` sit at `E_i⁴` with the product
+    polarization, on `J̄₄`. The 1536 `E₈`-type frames all sit at Varley's fourfold, off it.
+  - In genus six, the `E₈ ⊕ ℤ⁴` frames give Varley's fourfold `× E_i²`, which is off `J̄₆` by the same
+    argument.
+- **Springer's regular elements and the Petrie projection** (the owner's corpus memory: figure 06 of
+  `Fugue/01-atlas/figure-atlas.md`, the 240 roots in the Coxeter, or Petrie, projection, 8 concentric
+  30-gons).
+  - That plane is an eigenplane of a Coxeter element `c`, of order `h = 30`.
+  - Springer (1974), *Regular elements of finite reflection groups*: for a regular number `d`,
+    - the regular elements of order `d` form one conjugacy class;
+    - their `ζ_d`-eigenspace has dimension `a(d)`, the number of degrees divisible by `d`;
+    - the centraliser acts on that eigenspace as a complex reflection group whose degrees are those
+      degrees.
+  - The degrees of `W(E₈)` are 2, 8, 12, 14, 18, 20, 24, 30.
+    - `d = 30`: the Coxeter element. Its eigenspace is a line, the Petrie plane, and its centraliser is
+      cyclic of order 30.
+    - `d = 4`: the degrees 8, 12, 20, 24, so `a(4) = 4`. A regular element of order 4 has a
+      4-dimensional `i`-eigenspace, so it squares to `−1`. By Carter's uniqueness it is our `K`, and its
+      `i`-eigenspace is the tangent space `ℂ⁴` of Varley's fourfold.
+    - The centraliser is the Shephard–Todd group `G₃₁`, of order `8·12·20·24 = 46080`, Beauville's
+      order. So **the automorphism group of Varley's fourfold is `G₃₁`, acting on its tangent space by
+      the reflection representation**.
+    - Its 60 reflections are `t_r = s_r s_{Kr}`, one for each `ℤ[i]`-line of roots (`240/4`). Asserted:
+      the 60 commute with `K`, preserve `S` and `J`, and with `K` generate exactly 46080 elements.
+    - `d = 3` and `d = 6`: the degrees 12, 18, 24, 30, giving `G₃₂` of order 155520. This is the
+      Eisenstein `E₈` and an indecomposable principal polarization on `E_ρ⁴`, the hexagonal parallel
+      (§8).
+  - So the Petrie plane and our tangent space come from the same theory: `d = 30` gives a line, `d = 4`
+    gives `ℂ⁴`.
+- **Links of ours to classical results.**
+  - Frames are Beauville's Gaussian lattices with a symplectic basis, and the frame `e8Frame` is
+    Varley's fourfold. The frame equations of §11.15 are reached from `Sp(2g, ℤ)` and the Cayley
+    transform, not from the lattice side.
+  - Realisation (an `Sp(2g, ℤ)` statement) is equivalent to lying on `J̄_g`. In genus four,
+    Schottky's form therefore decides realisation, and the frame census of `2·I₄` splits into
+    4224 Jacobian points and 1536 at Varley's fourfold.
+  - The value `J/f₄² = 35/81` at Varley's fourfold, from the orbit pattern `(0, c, c/16)`. It is not in
+    the sources read (Beauville's paper).
+  - The automorphism group `G₃₁`, through Springer, ties the Gaussian structure to the Petrie
+    projection of the June corpus.
+- **Open.**
+  - Prove `θ⁸(120-orbit)/θ⁸(6-orbit) = 1/16` exactly, which would make `J/f₄² = 35/81` a theorem. A
+    guess at the mechanism: `16` is the degree of the isogeny `[1 + i]` on a fourfold. Riemann's theta
+    relations are the other route.
+  - Lean: the period map `S ↦ Z(S)`, and Schottky's form vanishing at every realised period point. S44
+    has `J(i·I₄) = 0` (`schottkyForm_E8_D16_Ei4`); what is missing is the transformation along `Mᵀ`.
+  - Lean: the 60 complex reflections, and the order 46080.
+  - The Eisenstein `E₈` frame at `ρ`, and its fourfold with automorphism group `G₃₂`.
+  - A frame of Beauville's `Γ₁₂ = D₁₂⁺` in genus six, and its energy.

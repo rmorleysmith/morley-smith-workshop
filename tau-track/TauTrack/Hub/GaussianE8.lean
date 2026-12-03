@@ -20,8 +20,8 @@ lattice `(ℤ^{2g}, S)` then has the unit vectors `Mᵀ⁻¹e_k`, so it is odd. 
 
 The frame equations make `K = S⁻¹J` an integral complex structure, so `(ℤ^{2g}, S, J)` is a
 unimodular positive definite Hermitian lattice over `ℤ[i]` of rank `g`, and the frame is realised
-exactly when that lattice is the standard `ℤ[i]^g`. `E₈` with the complex structure `e8Frame` gives
-is the first one that is not.
+exactly when that lattice is the standard `ℤ[i]^g`. `E₈` with the complex structure of `e8Frame`
+is the first lattice that is not (it is Varley's fourfold, `Hub/FrameComplex.lean`).
 -/
 
 set_option linter.unusedSectionVars false
