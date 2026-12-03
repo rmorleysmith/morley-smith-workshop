@@ -478,7 +478,8 @@ Asserted in `scripts/numerics/siegel_count_norms.py` (PARI via cypari2). Not in 
 Asserted in `scripts/numerics/siegel_count_cyclotomic.py`. Not in Lean.
 - **Which energies.** `F = ℚ(√3)` (so `K = ℚ(√3, i) = ℚ(ζ₁₂)`) comes from the spectra with
   `D = 3f²`, and `F = ℚ(√2)` (so `K = ℚ(ζ₈)`) from `D = 2f²`. Here `ℤ[i][E]` is never the maximal
-  order: `ℤ[i, √3]` has index 2 in `ℤ[ζ₁₂]`.
+  order: `ℤ[i, √3]` has index 4 in `ℤ[ζ₁₂]` (discriminants `2304` and `144`; corrected 3 Dec 2026,
+  this line said index 2), and `ℤ[i, √2]` has index 2 in `ℤ[ζ₈]`.
 - **The exact count, by generators.**
   - Let `𝔞O_K` and `𝔟_E = 𝔞O_K/c(𝔞O_K)` be as in §11.5, and `m = e(e + 4)`.
   - A generator `w` of `𝔫𝔟_E` with `w·c(w) = m` gives back `𝒱(w) = (x y; y z)`, where `w = x + yγ` and
@@ -591,8 +592,11 @@ and `D ≡ 1 (4)` squarefree (`t ≤ 11`), 57 s.
   - Multiplying `w` by `e` is left multiplication of `𝒱` by `E`, since `w(E𝒱) = e·w(𝒱)` in the
     coordinates `w = x + yγ`. So a root of unity `ζ ∈ K` acts as `𝒱 ↦ ζ(E)𝒱`.
   - The good generators of a contributing ideal are `ζw`, with `ζ` ranging over the stabiliser
-    `{ζ : (ζ − 1)w₀ ∈ 2L_E}` of the parity coset `w₀ + 2L_E`. That group is the same for every good
-    `w₀`, so all contributing ideals of one `E` carry the same weight `w(E)`.
+    `{ζ : (ζ − 1)w₀ ∈ 2L_E}` of the parity coset `w₀ + 2L_E`. For `ζ` in the multiplier ring of `L_E`
+    (always for `μ₄`) the condition depends only on the coset, so it is the same for every good `w₀`.
+    For `ζ` outside it (`ζ₈`, `ζ₁₂` when the order is not maximal at 2) it depends on the generator
+    itself. The constancy of the weights 8 and 12 across ideals is then observed, not derived
+    (wording corrected 3 Dec 2026; §11.9).
   - `−1` always stabilises. `i` stabilises exactly when `(1 − i)𝒱 ∈ 2M₂(ℤ[i])`, i.e. `𝒱 ≡ 0`, i.e.
     **`E ≡ 0 (mod 1 + i)`**.
 - **Asserted: no character when the conductor of `ℤ[i][e]` is a power of 2.**
@@ -628,6 +632,159 @@ and `D ≡ 1 (4)` squarefree (`t ≤ 11`), 57 s.
     `ℤ[i][e]`).
 - **Open.**
   - A proof that every ideal contributes, i.e. that the local norm-one units at 2 are covered by
-    `μ_K` modulo `2L_E`.
+    `μ_K` modulo `2L_E`. Done in §11.9 when `ℤ[i][e]` is maximal at 2 (all odd `D`) and when the
+    multiplier ring of `𝔞` is maximal at 2; open for the non-maximal orders at 2.
   - The ring class characters at odd `p | f/2`.
   - A closed form for `w(E) = 8` versus `4` (`ℚ(ζ₈)`, `k = 2`) and `12` versus `4` (`ℚ(ζ₁₂)`).
+
+### 11.9 Every ideal counts: the proof at 2 (3 Dec 2026)
+Lean: `parity_class_relations`, `norm_mod_four` in `TauTrack/Hub/SiegelCount.lean` (every genus,
+standard axioms). Asserted: `scripts/numerics/siegel_count_two_adic.py` parts (e)–(h), 62 s.
+- **Theorem A (genus two, `ℤ[i][e]` maximal at 2).** Let `E` be Hermitian over `ℤ[i]` with distinct
+  eigenvalues, and suppose the parity criterion holds. Then every `w ∈ L_E` with `N_{K/F}(w) = m`
+  has a multiple `ζw`, `ζ ∈ μ_K`, in the good coset `w₀ + 2L_E`. The good multiples are `ζ'ζw` with
+  `ζ'` in the stabiliser. So every candidate ideal `𝔫` contributes, all with the same weight.
+- **Corollary (`D` odd).** The criterion always holds, and the stabiliser is `{±1}`. So
+  `N(E) = 32 · ½ · #{𝒱 ∈ Sym₂(ℤ[i]) : E𝒱 = 𝒱Ē, 𝒱𝒱ᴴ = E(E + 4)}`:
+  **parity keeps exactly half of the integral solutions.**
+  - For `D ≡ 1 (4)` squarefree this reads `N(E) = 64·#{𝔫 ⊂ O_K : 𝔫c(𝔫) = (m), 𝔫𝔟_E = (w), w c(w) = m}`.
+  - This proves §11.5 (A), including the halving that was only observed there. It assumes the
+    bijection `𝒱 ↔ w` of §11.5, which is argued by hand and asserted, not in Lean.
+  - Why the criterion is automatic: `D = (a − c)² + 4|b|²` is odd, so `c − a` is odd. The ideal
+    `(b, b̄, c − a) = (g)` is then prime to 2, and `g | b − b̄ = 2i·Im b` forces `g | Im b`.
+- **Proof.**
+  0. **The good set.** `w ↦ 𝒱(w)` is `ℤ[i]`-linear, and `𝒱(w)/2` is integral exactly when
+     `w ∈ 2L_E`. So the good `w` (those with `𝒱(w) ≡ E (2)`) form one coset `w₀ + 2L_E`. In field
+     terms, `w₀ ≡ e` and `w₀c(γ) ≡ eγ (mod 2𝔞)`: these are the columns of `𝒱 ≡ E` on the basis
+     `1, γ`.
+  1. **Mod 4 (Lean, `norm_mod_four`).**
+     - Every symmetric `𝒱 = E + 2W` with `E𝒱 = 𝒱Ē` has
+       `𝒱𝒱ᴴ = E² + 4(WE − W·JE − E·JE − E·JW + WWᴴ)`, where `JZ = i·Im Z`. So `𝒱𝒱ᴴ ≡ E(E + 4) (mod 4)`.
+     - The proof runs through `parity_class_relations`: `Wᵀ = W + JE` and `EW = WĒ − E·JE`. Then
+       `EWᴴ + WE = 2(…)`, and `noncomm_ring` does the rest.
+     - A polynomial in `E` is `≡ 0 (mod 4)` exactly when the element lies in `4(𝔞 : 𝔞)`. So every good
+       `w₀` has `N(w₀) ≡ m (mod 4)`.
+  2. **Localise at 2.**
+     - At odd primes `2L = L`, so only 2 matters.
+     - There `𝔞₂ = αO₂`, so `L₂ = βO₂` with `β = α/c(α)` and `N(β) = 1`. Put `u = w/β`. Then "good"
+       is `u ≡ u₀ (mod 2O₂)`, and `N(u) = N(w)`.
+     - `O₂ = ℤ₂[i] ⊗ O_{F,2}` is `ℤ₂[i] × ℤ₂[i]` when 2 splits in `F` (`D ≡ 1 mod 8`) and `ℤ₄[i]` when 2
+       is inert (`D ≡ 5 mod 8`). `c` acts on each factor by `i ↦ −i`.
+  3. **One unit factor.** `tr E` is odd, so in the split case exactly one component `e_j` of `e` is
+     even.
+     - There `v₂(m_j) ≥ 2`. Both `u` (as `N(u)_j = m_j`) and every good `u₀` (by step 1) then lie in
+       `2ℤ₂[i]`, so that factor imposes nothing.
+     - In the inert case `det E` is odd, so `m` is a unit.
+     - Either way it remains to treat one factor `R = ℤ_{2^f}[i]` on which `m` is a unit.
+  4. **Hensel (L2).**
+     - `N(1 + 2(x + iy)) = 1 + 4(x² + x + y²)`. Here `y²` runs over all of `𝔽_{2^f}` (Frobenius), and
+       `x` lifts by Hensel, since `2x + 1` is a unit. So `N(1 + 2R) ⊇ 1 + 4ℤ_{2^f}`.
+     - With step 1, `m/N(u₀) = N(r)` for some `r ∈ 1 + 2R`. Then `u_* = u₀r` is good and has
+       `N(u_*) = m`.
+  5. **Norm-one units mod 2 (L1).**
+     - A candidate `u₁` gives `λ = u₁/u_*` with `N(λ) = 1`. By Hilbert 90, `λ = δ/c(δ)`. Write
+       `δ = (1 + i)^k δ'` with `δ'` a unit.
+     - Then `(1 + i)/(1 − i) = i`, and
+       `δ'/c(δ') = δ'²/N(δ') ≡ (x² − y²)/(x² + y²) ≡ 1 (mod 2)`. So `λ ≡ i^k (mod 2)`.
+     - Hence `i^{−k}u₁ ≡ u_* ≡ u₀`, which is good.
+  6. **Weight.**
+     - `μ_K = μ₄ ⊂ O`, so the stabiliser `{ζ : (ζ − 1)u₀ ∈ 2R}` depends only on the coset.
+     - `−1` lies in it. `i` lies in it exactly when `E ≡ 0 (mod 1 + i)`, which is impossible for `D`
+       odd.
+     - So the weight is 2. ∎
+- **Genus two, `D` odd, with no fields (part (f), a proof by exhaustion).**
+  - Mod 4, over all 128 classes of `E` with `a − c` odd, every symmetric `𝒱` with `E𝒱 = 𝒱Ē` and
+    `𝒱𝒱ᴴ ≡ E(E + 4)` has `𝒱 ≡ E` or `𝒱 ≡ iE (mod 2)`, never both. There are 4096 solutions.
+  - `𝒱 ↦ i𝒱` preserves the equations and swaps the two classes, so the parity condition keeps
+    exactly half.
+  - This covers square `D` (split `F = ℚ × ℚ`) and odd conductors too.
+  - Part (h) checks `2·N(E)/32 = #{𝒱 integral}` directly for 2504 energies with `t ≤ 14`.
+- **Ramified 2: `ℚ(ζ₈)`, `ℚ(ζ₁₂)`.**
+  - Steps 0–2 and 6 stand, with `R` the multiplier ring of `𝔞` at 2. Here
+    `R = ℤ₂[i] + (1 + i)^j O_{K,2}`: for `D = 3f²` the order `ℤ[i][e]` has `j = 2v₂(f)`, and for
+    `D = 2f²` it has `j = 2v₂(f) − 1`.
+  - **`j = 0`, proved by an exact finite check (part (g)).** For `K₂ = ℚ₂(ζ₈)` and `ℚ₂(ζ₁₂)`: take any
+    `u_* ∈ O_K`, any `u₀` with `N(u₀) ≡ N(u_*) (mod 4)`, and any norm-one `λ`. Then some `ζλu_*` lies in
+    `u₀ + 2O_K`.
+    - Residues mod `2^P` decide this, with `P = 2 + ⌈j/2⌉`.
+    - The norm-one units mod `2^P` are the `δ/c(δ)`, and `π/c(π) ∈ μ_K`.
+    - So Theorem A holds whenever the multiplier ring of `𝔞` is maximal at 2.
+  - **`j ≥ 1`, open.** The same weak form fails: at `j = 1`, 640 residues over `ℚ₂(ζ₈)` and 64 over
+    `ℚ₂(ζ₁₂)`.
+    - A proof there has to use the parity class itself (step 0: `w₀ ≡ e`, `w₀c(γ) ≡ eγ`), not only
+      the congruence of step 1.
+    - The statement is asserted in §11.8 for `t ≤ 30` and `t ≤ 40`.
+    - When `j ≥ 1`, `ζ₈` and `ζ₁₂` lie outside `R`. So the weights 8 and 12 are generator-dependent
+      conditions, and their constancy is observed.
+- **Classical links.**
+  - Hensel's lemma and Hilbert 90 for the local field `ℚ₂(i)` (resp. `ℚ₄(i)`).
+  - `(1 + i)/(1 − i) = i`: the prime of Liouville's step (§11.3, L3) is the only source of the sign.
+  - Genus one is the same proof with `K = ℚ(i)`, `F = ℚ`: `v ≡ n (mod 2)` keeps half of
+    `{v : |v|² = n(n + 4)}` when `n` is odd.
+
+### 11.10 Every genus (3 Dec 2026)
+What holds for all `g`, what is proved, and where genus two is special.
+- **In Lean for every `g`.**
+  - The coordinates `P̃, Q̃` (§11.1).
+  - The relations `𝒱ᵀ = 𝒱`, `𝒱𝒱ᴴ = E(E + 4)` and `E𝒱 = 𝒱Ē`.
+  - Parity `𝒱 ≡ E (2)` and halving.
+  - `parity_class_relations`: the criterion in genus `g` is the solvability of the linear system
+    `Wᵀ = W + JE`, `EW = WĒ − E·JE` over `ℤ[i]`.
+  - `norm_mod_four`.
+  - The fibre `γ·U_g(ℤ[i])` (`fibre_eq_image`). `U_g(ℤ[i])` is the group of monomial matrices with
+    entries in `μ₄`, of order `4^g·g!`. The count is in Lean only for `g = 2` (32).
+- **Which solutions come from some `M` (by hand).**
+  - A parity solution `(E, 𝒱)` determines an integral, symmetric, positive, symplectic `S`. It comes
+    from `M ∈ Sp(2g, ℤ)` exactly when the lattice `(ℤ^{2g}, S)` is isometric to `ℤ^{2g}`.
+  - Proof: write `S = NNᵀ` with `N ∈ GL(2g, ℤ)`. Then `J' = N⁻¹JN⁻ᵀ` is integral, alternating and
+    orthogonal (`J'J'ᵀ = N⁻¹(JS⁻¹Jᵀ)N⁻ᵀ = N⁻¹SN⁻ᵀ = 1`, using `SJS = J`). So `J'` is a signed
+    fixed-point-free pairing, `J' = OJOᵀ` with `O` a signed permutation. Then `M = NO` lies in
+    `Sp(2g, ℤ)` and `MMᵀ = S`.
+  - Positive unimodular lattices of rank `≤ 7` are `ℤⁿ` (classical). So for `g ≤ 3`,
+    `N_g(E) = 4^g g!·#Sym_g(E)` exactly.
+  - From `g = 4` on, `S` may be of `E₈` type. In rank 8 the lattices are `ℤ⁸` and `E₈`; in ranks 9–11,
+    `ℤⁿ` and `E₈ ⊕ ℤ^{n−8}`; in rank 12, `D₁₂⁺` joins them. Such `S` are counted in `Sym_g(E)` but not
+    in `N_g(E)`, and they occur when the lattice carries an integral complex structure `J'`.
+    Parity does not exclude them: it is the integrality of `S`, and `E₈ ⊕ ℤ` is odd.
+- **The field in genus `g`.**
+  - Let `E` be non-derogatory with characteristic polynomial `p ∈ ℤ[x]` (its roots are real).
+    `F = ℚ[x]/(p)` is a totally real étale algebra of degree `g`, and `K = F(i)` is CM of degree `2g`.
+  - Latimer–MacDuffee over the principal ideal domain `ℤ[i]` gives `ℤ[i]^g ≅ 𝔞`, a fractional ideal
+    of `ℤ[i][e]`.
+  - Taussky–Zassenhaus: every `X` with `EX = XEᵀ` is symmetric, so symmetry of `𝒱` is automatic.
+  - `𝒱 ↔ w ∈ L = (𝔞 : c𝔞)` with `N_{K/F}(w) = m = e(e + 4)`, which is totally positive.
+  - The norm-one units of `K` are `μ_K` (Kronecker). So
+    `#Sym_g(E) = Σ_𝔫 #{ζ ∈ μ_K : ζw_𝔫 good}`, over the ideals `𝔫` with `𝔫c(𝔫) = (m)` and `𝔫𝔟_E`
+    principal with an exact-norm generator.
+  - Summed over a spectrum, these are coefficients of `ζ_K/ζ_F = L(s, χ_{K/F})` at `(m)`, the genus-`g`
+    form of §11.0, with the class bookkeeping of §11.5 (B). (B) is asserted only in genus two.
+- **At 2, `disc p` odd.**
+  - Then `F` is unramified at 2, `ℤ[i][e]` is maximal there, and
+    `O₂ = ∏_{𝔭 | 2} ℤ_{2^{f_𝔭}}[i]`. Steps 1–5 of §11.9 run factor by factor.
+  - Let `U(E) = {𝔭 | 2 : e ∉ 𝔭}`, the factors where `m` is a unit. A candidate counts exactly when
+    the signs `k_𝔭` of `λ ≡ i^{k_𝔭} (2)` agree mod 2 on `U(E)`.
+  - **`#U(E) ≤ 1`:** every candidate counts, all with the same weight, the stabiliser of the parity
+    coset in `μ_K`. When `μ_K = μ₄` the weight is 2, or 4 exactly when `E ≡ 0 (mod 1 + i)`; that case
+    forces `U(E) = ∅`.
+  - **Genus two always has `#U(E) ≤ 1`**, because `tr E` is odd. That is why genus two shows no
+    2-adic character.
+  - **`#U(E) ≥ 2`** is possible from genus three on, e.g. 2 split in `F` with `e ≡ (1, 1, 0)`.
+    - With `λ = δ/c(δ)` one has `k_𝔭 ≡ v_𝔓(δ) (mod 2)`, where `𝔓` is the prime of `K` over `𝔭`
+      (ramified in `K/F`, as 2 ramifies in `ℚ(i)`).
+    - So the condition is `(−1)^{v_𝔓(δ) − v_{𝔓'}(δ)} = 1` on `𝔫₁/𝔫 = (δ)/c(δ)`: a genus character
+      of `K/F` at the ramified primes over 2, as in Gauss's genus theory.
+    - **Prediction:** in genus three, the energies with `#U(E) ≥ 2` split their candidate ideals by
+      such a character. Not tested.
+- **Genus one inside every genus.**
+  - `det 𝒱` is a Gaussian integer with `|det 𝒱|² = det E · det(E + 4)` and `det 𝒱 ≡ det E (mod 2)`,
+    and `det(E + 4) ≡ det E (mod 4)`.
+  - So the determinant sends a genus-`g` frame to a genus-one frame for the pair
+    `(det E, det(E + 4))`; in genus one the pair is `(n, n + 4)`.
+  - In the field picture, `det 𝒱` is `N_{K/ℚ(i)}(w)` times a unit fixed by the basis of `𝔞`
+    (`b̄/b` in genus two).
+- **Open, in order.**
+  1. Genus-three counts through the field picture (cubic `F` with 2 split), to test the predicted
+     genus character.
+  2. The non-maximal orders at 2 (`j ≥ 1`), using step 0's description of the parity class.
+  3. `ncard` of the fibre (`4^g g!`) in Lean for every `g`.
+  4. The `E₈`-type solutions from `g = 4` on: count them, or show which energies they reach.

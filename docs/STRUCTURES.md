@@ -477,6 +477,33 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     Dirichlet algebras of S25, with the Mellin transform between them.
   - Scalar energies `nI` give quaternion-type counts (open).
 
+### 1.28 Every ideal counts at 2; genus characters wait for genus three (3 Dec 2026)
+- **Statement.**
+  - Genus two, `ℤ[i][e]` maximal at 2 (all odd `D`), criterion holding: every candidate ideal
+    contributes, all with the same weight.
+  - For odd `D`, parity keeps exactly half of the integral `𝒱`: `N(E) = 16·#{𝒱 integral}`. This
+    proves the halving of 1.25.
+  - In genus `g`, with `disc(charpoly E)` odd, the same holds when `e` is a unit at no more than one
+    prime of `F` above 2.
+  - When it is a unit at two or more such primes (possible from `g = 3`), a genus character of `K/F`
+    at the ramified primes over 2 decides which ideals count.
+- **Status.**
+  - Lean (every genus): `parity_class_relations` (the linear criterion) and `norm_mod_four`
+    (parity forces `𝒱𝒱ᴴ ≡ E(E + 4) (mod 4)`).
+  - By hand: Hensel and Hilbert 90 at 2 (CS-FRAMES §11.9). Finite checks of the local lemmas, of the
+    genus-two `D`-odd case mod 4, and of the ramified maximal case `ℚ₂(ζ₈)`, `ℚ₂(ζ₁₂)`
+    (`siegel_count_two_adic.py` (e)–(h)).
+  - Open: non-maximal orders at 2, and the genus-three prediction.
+- **Classical link.**
+  - Hensel's lemma; Hilbert 90; `(1 + i)/(1 − i) = i`.
+  - Gauss's genus theory, for the predicted character.
+  - Latimer–MacDuffee and Taussky–Zassenhaus for the field picture in every genus.
+  - Positive unimodular lattices of rank `≤ 7` are `ℤⁿ`: every parity solution comes from some `M`
+    for `g ≤ 3`, but not always from `g = 4` (`E₈`).
+- **Could parallel.**
+  - Genus one's `v ≡ n (2)` keeps half of `{v : |v|² = n(n + 4)}` for `n` odd, by the same proof.
+  - The determinant sends a genus-`g` frame to a genus-one frame for `(det E, det(E + 4))`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

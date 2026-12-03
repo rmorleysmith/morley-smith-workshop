@@ -16,6 +16,10 @@ For `M = (A B; C D) ∈ Sp(2g, ℤ)` with Cayley frame `P̃, Q̃` (`SiegelCayley
 * `parity_criterion_two`: for `E = (a b; b̄ c)` in genus two, **`c·(b − b̄) ∈ 2·(b̄, c − a, b)`**, i.e.
   `c·Im b` lies in the Gaussian ideal `(b, b̄, c − a)`: a condition on `E` alone, necessary for `N(E) > 0`;
 * `energy_Vt_commutator`: **`E𝒱 − 𝒱E = −2i·𝒱·Im E`**;
+* `parity_class_relations`: for `𝒱 = E + 2W` symmetric with `E𝒱 = 𝒱Ē`, **`Wᵀ = W + i·Im E` and
+  `EW = WĒ − iE·Im E`**: the parity criterion in every genus, linear in `W`;
+* `norm_mod_four`: for any symmetric `𝒱 = E + 2W` with `E𝒱 = 𝒱Ē`, **`𝒱𝒱ᴴ ≡ E² ≡ E(E + 4) (mod 4)`**,
+  with the quotient written out: parity forces the norm equation mod 4, in every genus;
 * `Pt_gram`, `Qt_gram`: for the Gram matrix `S = MMᵀ`, **`P̃(S) = E + 2` and `Q̃(S) = 𝒱`**. So `(E, 𝒱)` is the
   Cayley frame of `S`, and `S` is the point `M(iI_g)` written as a positive symplectic matrix;
 * `energy_Vt_eq_iff`: `(E, 𝒱)(M) = (E, 𝒱)(M')` exactly when `MMᵀ = M'M'ᵀ`;
@@ -212,6 +216,72 @@ def gramBlocks (A B C D : Matrix n n ℤ) :
 theorem two_smul_cancel {X Y : Matrix n n GaussianInt}
     (h : (2 : GaussianInt) • X = (2 : GaussianInt) • Y) : X = Y :=
   smul_right_injective _ (two_ne_zero : (2 : GaussianInt) ≠ 0) h
+
+/-- **The parity class in every genus.** Let `E` be Hermitian and `𝒱` symmetric with `E𝒱 = 𝒱Ē` and
+`𝒱 = E + 2W`. Then `Wᵀ = W + JE` and `EW = W(E − 2JE) − E·JE`, with `JZ = i·Im Z`. These are linear
+equations for `W` over `ℤ[i]` with coefficients from `E` alone: **the parity criterion in genus `g`**
+(in genus two it is `parity_criterion_two`). -/
+theorem parity_class_relations {E V W : Matrix n n GaussianInt} (hE : Eᴴ = E) (hV : Vᵀ = V)
+    (hc : E * V = V * E.map star) (hW : V - E = (2 : GaussianInt) • W) :
+    Wᵀ = W + mk 0 (E.map Zsqrtd.im) ∧
+      E * W = W * (E - (2 : GaussianInt) • mk 0 (E.map Zsqrtd.im)) - E * mk 0 (E.map Zsqrtd.im) := by
+  set JE := mk 0 (E.map Zsqrtd.im)
+  have hVE : V = E + (2 : GaussianInt) • W := by rw [← hW]; abel
+  have hEt : Eᵀ = E.map star := by rw [← map_star_conjTranspose, hE]
+  have hEbar : E.map star = E - (2 : GaussianInt) • JE := by rw [← sub_map_star]; abel
+  refine ⟨?_, ?_⟩
+  · apply two_smul_cancel
+    have h := hV
+    rw [hVE, transpose_add, transpose_smul, hEt, hEbar] at h
+    rw [smul_add]
+    calc (2 : GaussianInt) • Wᵀ = E + (2 : GaussianInt) • W - (E - (2 : GaussianInt) • JE) := by
+          rw [← h]; abel
+      _ = _ := by abel
+  · apply two_smul_cancel
+    have h := hc
+    rw [hVE, Matrix.mul_add, Matrix.add_mul, mul_smul_comm, smul_mul_assoc, hEbar,
+      Matrix.mul_sub E E, mul_smul_comm] at h
+    calc (2 : GaussianInt) • (E * W) = (E * E + (2 : GaussianInt) • (E * W)) - E * E := by abel
+      _ = _ := by rw [h, smul_sub]; abel
+
+/-- **Parity forces the norm equation mod 4** (every genus). Let `E` be Hermitian and `𝒱` symmetric with
+`E𝒱 = 𝒱Ē` and `𝒱 = E + 2W` (the parity class). Then
+`𝒱𝒱ᴴ = E² + 4(WE − W·JE − E·JE − E·JW + WWᴴ)`, with `JZ = i·Im Z`. So `𝒱𝒱ᴴ ≡ E² ≡ E(E + 4) (mod 4)`
+for **every** parity-compatible `𝒱`, not only for those of a frame. In the field picture
+(`CS-FRAMES` §11.9) this is `N(w₀) ≡ m (mod 4)` for every good `w₀`, the input for Hensel's lemma at 2. -/
+theorem norm_mod_four {E V W : Matrix n n GaussianInt} (hE : Eᴴ = E) (hV : Vᵀ = V)
+    (hc : E * V = V * E.map star) (hW : V - E = (2 : GaussianInt) • W) :
+    V * Vᴴ - E * E = (4 : GaussianInt) •
+      (W * E - W * mk 0 (E.map Zsqrtd.im) - E * mk 0 (E.map Zsqrtd.im) -
+        E * mk 0 (W.map Zsqrtd.im) + W * Wᴴ) := by
+  set JE := mk 0 (E.map Zsqrtd.im)
+  set JW := mk 0 (W.map Zsqrtd.im)
+  have hVE : V = E + (2 : GaussianInt) • W := by rw [← hW]; abel
+  have hEbar : E.map star = E - (2 : GaussianInt) • JE := by rw [← sub_map_star]; abel
+  obtain ⟨hWt, hEW⟩ := parity_class_relations hE hV hc hW
+  have hWbar : W.map star = W - (2 : GaussianInt) • JW := by rw [← sub_map_star]; abel
+  have hJE : JE.map star = -JE := by
+    simp only [JE, mk_map_star]
+    exact Matrix.ext fun i j => Zsqrtd.ext (by simp) (by simp)
+  -- `Wᴴ = W − 2·JW − JE`
+  have hWH : Wᴴ = W - (2 : GaussianInt) • JW - JE := by
+    have : Wᴴ = (Wᵀ).map star := Matrix.ext fun i j => by simp
+    rw [this, hWt, Matrix.map_add, hWbar, hJE]
+    · abel
+    · simp
+  have hVH : (E + (2 : GaussianInt) • W)ᴴ = E + (2 : GaussianInt) • Wᴴ := by
+    rw [conjTranspose_add, conjTranspose_smul, hE]; congr 1
+  rw [hVE, hVH, hWH]
+  have hEW0 : E * W - (W * (E - (2 : GaussianInt) • JE) - E * JE) = 0 := sub_eq_zero.mpr hEW
+  rw [← sub_eq_zero]
+  have key : (E + (2 : GaussianInt) • W) * (E + (2 : GaussianInt) •
+      (W - (2 : GaussianInt) • JW - JE)) - E * E -
+      (4 : GaussianInt) • (W * E - W * JE - E * JE - E * JW +
+        W * (W - (2 : GaussianInt) • JW - JE)) =
+      (2 : GaussianInt) • (E * W - (W * (E - (2 : GaussianInt) • JE) - E * JE)) := by
+    simp only [ofNat_smul_eq_nsmul GaussianInt]
+    noncomm_ring
+  rw [key, hEW0, smul_zero]
 
 section Gram
 
