@@ -22,8 +22,28 @@ Asserted (exact arithmetic only):
      thetanulls for an even lattice of rank 8: 2^{g/2-1}(2^{g/2} - (-1)^{g/4}) = 10);
  (d) if theta^8 is 0 on the orbit of 10, c on the orbit of 6 and c/16 on the orbit of 120, then
      J / f4^2 = 35/81 (Fraction arithmetic).
+ (e)-(g) the proof of that pattern (CS-FRAMES §11.17):
+ (e) magnitudes. Poisson summation in the difference of the two summation variables gives, for every even
+     characteristic m = [a, b] and every Z = X + iY,
+         |theta[a, b](Z)|^2 = (2^g det Y)^{-1/2} sum_{lambda = (u, v) in Z^{2g}} (-1)^{q_m(lambda)} e^{-(pi/2) S[lambda]},
+         q_m(u, v) = u.v + a.v + b.u  (mod 2),
+     a signed theta series of the lattice (Z^{2g}, S) at tau = i/2. For S = E8: the 256 classes of
+     E8 / 2 E8 are 0, 120 classes of roots (one pair +-r each) and 135 classes of norm-4 vectors (16 each),
+     asserted by enumeration; W(E8) is transitive on each kind, so the coset theta series are T0, T_R, T_F.
+     A_m = sum over root classes of (-1)^q_m, B_m = the same over the 135; asserted: 1 + A + B = 16, and
+     (A, B) = (8, 7), (40, -25), (-24, 39) on the orbits of 120, 6, 10;
+ (f) T0 = E4(2i), T0 + 120 T_R + 135 T_F = E4(i/2), T0 - 120 T_R + 135 T_F = E4((1+i)/2) (signs (-1)^{S/2}).
+     E4(2i) = 11/16 E4(i) from E4 = (th2^8 + th3^8 + th4^8)/2, th2(i)^4 = th4(i)^4 = th3(i)^4 / 2 (Jacobi and
+     tau -> -1/tau) and Landen's formulas, exactly in Q(sqrt 2); E4(i/2) = 16 E4(2i), E4((1+i)/2) =
+     (i-1)^4 E4(i) = -4 E4(i). So (T0, T_R, T_F) = (11/16, 1/16, 1/48) E4(i), det Y = 1/4, and
+     |theta_m|^2 = (E4(i)/2)(1 + A_m/24) = (2/3, 4/3, 0) E4(i) on the orbits of (120, 6, 10);
+ (g) phase. Riemann's theta formula at z = 0: 2^g theta_m^4 = sum_n (-1)^{a.b' + b.a'} theta_n^4. At m in the
+     orbit of 6, divided by theta_m^4: 16 = s6 + s * s120, with |s6| <= 6 an integer, s120 an integer and s a
+     square root of r = theta^8(120) / theta^8(6), |s| = 1/4 by (f). So s * s120 is real and >= 10, s is real
+     and r = s^2 = 1/16. Hence J / f4^2 = 35/81, |f4| = (8/3) E4(i)^4, |J| = (2240/729) E4(i)^8 exactly.
 Printed cross-checks (floats, never asserted): theta^8 on each orbit; J / f4^2 at the E8 point (35/81 =
-0.432098765...); J at i 1_4 and at realised frames (zero); J / f4^2 at other E8-type frames of energy 2 I_4.
+0.432098765...); J at i 1_4 and at realised frames (zero); J / f4^2 at other E8-type frames of energy 2 I_4;
+the identity of (e) at all 136 characteristics; E4 at 2i, i/2, (1+i)/2; Riemann's relation of (g).
 With --all, every one of the 5760 frames of 2 I_4 (about 25 minutes).
 """
 import itertools
@@ -193,6 +213,66 @@ ratio = 1 - (s16 / 16) / (s8 / 16) ** 2
 assert ratio == Fraction(35, 81)
 print("(d) theta^8 = (0, c, c/16) on the orbits (10, 6, 120) gives J / f4^2 = 35/81")
 
+# (e) magnitudes: classes of E8 / 2E8 and the signed sums
+norm4 = grid4 = None
+b4 = [int(np.floor(np.sqrt(4 * Sinv[i, i]) + 1e-9)) for i in range(8)]
+grid4 = np.array(np.meshgrid(*[np.arange(-b, b + 1) for b in b4], indexing='ij')).reshape(8, -1).T
+norm4 = grid4[np.einsum('ni,ij,nj->n', grid4, S, grid4) == 4]
+assert len(norm4) == 2160
+cls = lambda x: tuple(int(t) % 2 for t in x)
+root_cls = {}
+for r in roots:
+    root_cls.setdefault(cls(r), []).append(r)
+frame_cls = {}
+for x in norm4:
+    frame_cls.setdefault(cls(x), []).append(x)
+assert len(root_cls) == 120 and all(len(v) == 2 for v in root_cls.values())
+assert len(frame_cls) == 135 and all(len(v) == 16 for v in frame_cls.values())
+assert not (set(root_cls) & set(frame_cls)) and (0,) * 8 not in set(root_cls) | set(frame_cls)
+
+
+def qm(m, c):
+    a, b = np.array(m[0]), np.array(m[1])
+    u, v = np.array(c[:4]), np.array(c[4:])
+    return int(u @ v + a @ v + b @ u) % 2
+
+
+AB = []
+for o in orbits:
+    vals = {(sum((-1) ** qm(m, c) for c in root_cls), sum((-1) ** qm(m, c) for c in frame_cls)) for m in o}
+    assert len(vals) == 1
+    (A_, B_), = vals
+    assert 1 + A_ + B_ == 16
+    AB.append((len(o), A_, B_))
+assert AB == [(120, 8, 7), (10, -24, 39), (6, 40, -25)], AB
+print("(e) E8/2E8 = 1 + 120 root classes + 135 frame classes; (A, B) = (8, 7), (-24, 39), (40, -25) on 120, 10, 6")
+
+# (f) the coset theta series at tau = i/2, in units of E4(i)
+r2 = sp.sqrt(2)
+t3 = sp.Integer(1)                        # theta3(i)^2, as the unit
+t4 = t3 / r2                              # theta4(i)^2 = theta2(i)^2 = theta3(i)^2 / sqrt 2
+E4_i = sp.Rational(1, 2) * (t4 ** 4 + t3 ** 4 + t4 ** 4)
+E4_2i = sp.Rational(1, 2) * (((t3 - t4) / 2) ** 4 + ((t3 + t4) / 2) ** 4 + (sp.sqrt(t3 * t4) ** 2) ** 2)
+assert sp.nsimplify(sp.simplify(E4_2i / E4_i)) == sp.Rational(11, 16)
+assert sp.expand((sp.I - 1) ** 4) == -4
+T0, TR, TF = sp.symbols('T0 TR TF')
+sol = sp.solve([T0 - sp.Rational(11, 16), T0 + 120 * TR + 135 * TF - 16 * sp.Rational(11, 16),
+                T0 - 120 * TR + 135 * TF + 4], [T0, TR, TF])
+assert (sol[T0], sol[TR], sol[TF]) == (sp.Rational(11, 16), sp.Rational(1, 16), sp.Rational(1, 48))
+assert Y.det() == sp.Rational(1, 4)
+pref = (2 ** 4 * Y.det()) ** sp.Rational(-1, 2)
+mags = [pref * (sol[T0] + A_ * sol[TR] + B_ * sol[TF]) for (_, A_, B_) in AB]
+assert mags == [sp.Rational(2, 3), 0, sp.Rational(4, 3)]
+print("(f) (T0, T_R, T_F) = (11/16, 1/16, 1/48) E4(i); |theta|^2 = (2/3, 0, 4/3) E4(i) on 120, 10, 6")
+
+# (g) the phase from Riemann's relation: 16 = s6 + s * s120 with |s6| <= 6
+ratio_abs = (mags[0] / mags[2]) ** 4
+assert ratio_abs == sp.Rational(1, 16) and 16 - 6 >= 10 > 0
+print("(g) |r| = 1/16 and Riemann's relation at the orbit of 6 force r = +1/16; J/f4^2 = 35/81,"
+      " |f4| = (8/3) E4(i)^4, |J| = (2240/729) E4(i)^8")
+assert Fraction(27, 32) * Fraction(4, 3) ** 4 == Fraction(8, 3)
+assert Fraction(35, 81) * Fraction(8, 3) ** 2 == Fraction(2240, 729)
+
 # printed cross-checks
 Z = period(S)
 Jv, f4, th = schottky(Z)
@@ -201,6 +281,36 @@ for o in orbits:
     vals = sorted({round(abs(th[m]) ** 8 / cmax, 10) for m in o})
     print(f"    orbit of {len(o)}: theta^8 / c = {vals}")
 print(f"    E8 point: J = {Jv.real:.12f}, f4 = {f4.real:.12f}, J/f4^2 = {(Jv / f4 ** 2).real:.15f} (35/81 = {35 / 81:.15f})")
+# cross-checks of (e), (f), (g)
+R4 = 4
+pts = np.array(list(itertools.product(range(-R4, R4 + 1), repeat=8)))
+Qp = np.einsum('ni,ij,nj->n', pts, S, pts)
+pts, Qp = pts[Qp <= 48], Qp[Qp <= 48]
+wts = np.exp(-np.pi / 2 * Qp)
+err = 0.0
+for m, val in th.items():
+    a, b = np.array(m[0]), np.array(m[1])
+    sg = 1 - 2 * (((pts[:, :4] * pts[:, 4:]).sum(1) + pts[:, 4:] @ a + pts[:, :4] @ b) % 2)
+    err = max(err, abs(abs(val) ** 2 - 0.5 * np.sum(sg * wts)))
+print(f"    (e) |theta|^2 = signed theta series at i/2: max error over 136 characteristics {err:.1e}")
+
+
+def E4num(tau, N=60):
+    qq = np.exp(2j * np.pi * tau)
+    return 1 + 240 * sum(sum(d ** 3 for d in range(1, n + 1) if n % d == 0) * qq ** n for n in range(1, N))
+
+
+e4 = E4num(1j)
+print(f"    (f) E4(i) = {e4.real:.15f}; E4(2i)/E4(i) = {(E4num(2j) / e4).real:.15f}, E4(i/2)/E4(i) = "
+      f"{(E4num(0.5j, 200) / e4).real:.12f}, E4((1+i)/2)/E4(i) = {(E4num(0.5 + 0.5j, 200) / e4).real:.12f}")
+print(f"        |theta|^2 / E4(i) on the orbits: " + ", ".join(
+    f"{len(o)}: {abs(th[o[0]]) ** 2 / e4.real:.12f}" for o in orbits))
+rel = 0.0
+for m in th:
+    a, b = np.array(m[0]), np.array(m[1])
+    tot = sum((-1) ** int((a @ np.array(n[1]) + b @ np.array(n[0])) % 2) * v ** 4 for n, v in th.items())
+    rel = max(rel, abs(16 * th[m] ** 4 - tot) / cmax ** 0.5)
+print(f"    (g) Riemann's relation 16 theta_m^4 = sum (-1)^(a.b'+b.a') theta_n^4: max relative error {rel:.1e}")
 Jv0, f40, _ = schottky(1j * np.eye(4))
 print(f"    i 1_4:    J = {abs(Jv0):.2e}, f4 = {f40.real:.12f}")
 
