@@ -83,3 +83,50 @@ obstructions, a covolume of a lattice, local volumes and torsion.
 - Frame counts as coefficients of `ζ_K/ζ_F = L(s, χ_{K/F})` (§11.0) — the L-function side.
 - BSD for 11a3, 11a1, 27a3 (S52, S56): rank 0, `L(f,1) = Ω/9` for 27a3, `Ш[2] = Ш[3] = 0` in Lean —
   the elliptic column.
+
+## 7. Two charts: the cusp and the CM centre (3 Dec 2026)
+
+- **Points vs functions.** `SL₂(ℤ)\ℍ` parametrises complex elliptic curves (`τ ↦ ℂ/(ℤ + τℤ)`; `Δ(τ)`,
+  `j(τ)` are its discriminant and `j`-invariant). Modularity is different: a curve `E/ℚ` of conductor
+  `N` is one weight-2 newform on `Γ₀(N)` with rational coefficients. Level 1 holds no elliptic curve
+  (`dim S₂(SL₂(ℤ)) = 0`). Weight-2 newforms of level `≤ 200`: total newspace dimension 918, of which
+  281 rational newforms = isogeny classes of `E/ℚ` (PARI `mfsplit`, 3 Dec 2026); the rest are
+  higher-dimensional factors of `J₀(N)` (Eichler–Shimura).
+- **Totient vs τ.** Both multiplicative; `Σφ(n)n⁻ˢ = ζ(s−1)/ζ(s)` has degree-1 Euler factors (`𝔾_m`),
+  `L(Δ, s)` degree 2 (a 2-dimensional Galois representation, Deligne). Degree of the Euler factor is
+  the semantic invariant.
+- **Not a cylinder.** `SL₂(ℤ)\ℍ` has area `π/3`, orbifold Euler characteristic `−1/12` (`−1/6` for
+  `PSL₂`): a sphere with a cusp and cone points of orders 2 (at `i`) and 3 (at `ρ`). Only the cusp end
+  is a cylinder: `q = e^{2πiτ}` maps it to `ℂ^× = 𝔾_m(ℂ)`.
+- **The cusp is Dedekind's `𝔾_m`.** Over the cusp the curve degenerates to Tate's curve
+  `E_q = 𝔾_m/q^ℤ`. At a prime of multiplicative reduction, `v_p(q) = −v_p(j)` and the BSD Tamagawa
+  number is `c_p = v_p(q)` (split) or `2, 1` as `v_p(q)` is even, odd (non-split).
+  Asserted exactly (`scripts/numerics/tate_curve_tamagawa.py`): 11a1 (`c₁₁ = 5`), 11a3, 14a1, 15a1,
+  37a1. The CM curves 27a3 (at 3) and 32a = `E_i` (at 2) are additive, with integral `j = 0, 1728`:
+  no Tate curve, the opposite end.
+- **Two charts on one space.**
+
+| | Cusp (`τ → i∞`) | Cayley centre (`Z = iI_g`) |
+|---|---|---|
+| Coordinate | `q = e^{2πiτ}`; genus `g`: `e^{2πi tr(TZ)}` | `W = (Z − i)(Z + i)⁻¹`, `iI ↦ 0` |
+| Expansion | Fourier | Taylor |
+| Coefficients | `τ(n)`, `a(T)` of `E⁽²⁾_k` (S65) | frame counts `N(E)` (CS-FRAMES §11) |
+| Variety | degenerates: `E → 𝔾_m`; `A → 𝔾_m^g/lattice` (Mumford) | most symmetric: `E_i^g`, `Aut = μ₄ ≀ S_g` |
+| Group | unipotent translations `Z ↦ Z + B` | compact stabiliser `U_g`, order `w^g·g!` |
+| Arithmetic | `𝔾_m`, `η`-products, `c_p` via Tate | CM: `μ_K`, class groups, `ψ`, `ζ_K` |
+
+  Siegel's `Φ` (`Φ E⁽²⁾_k = E_k`, Lean) steps to the cusp; the modular law relates the two expansions.
+
+## 8. Lean targets (proposed, not yet checked against the corpus)
+
+1. `dim S₂(SL₂(ℤ)) = 0` (no elliptic curve at level 1) — likely via the corpus's valence/dimension work.
+2. Euler-factor degree: `Σφ(n)n⁻ˢ = ζ(s−1)/ζ(s)` beside `L(Δ,s)` with its degree-2 factor (corpus has
+   Hecke recurrence for `τ`).
+3. Tate's rule `c_p = v_p(q)` for split multiplicative reduction: at least the exact instances above
+   (11a1: `c₁₁ = 5 = −v₁₁(j)`), from Tate's algorithm on explicit Weierstrass models.
+4. The cusp as `𝔾_m`: `q`-coordinate identifies the cusp neighbourhood with a punctured disc
+   (`Function.Periodic`/`qParam` in Mathlib).
+5. Centre chart: Cayley transform `iI ↦ 0` with stabiliser `U_g` of order `w^g·g!` — done for `ℤ[i]`
+   (`ncard_unitary`); `ℤ` (`2^g g!`) and `ℤ[ρ]` (`6^g g!`) open.
+6. Class number formula / BSD dictionary entries that are already theorems (Dirichlet unit theorem,
+   class group finiteness are in Mathlib).
