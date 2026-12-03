@@ -13,6 +13,8 @@ For `M = (A B; C D) ∈ Sp(2g, ℤ)` with Cayley frame `P̃, Q̃` (`SiegelCayley
 * `Vt_sub_conj_energy`: **`𝒱 ≡ Ē (mod 2)`**; `Vt_sub_energy`: **`𝒱 ≡ E (mod 2)`** (as `E ≡ Ē`,
   `sub_map_star`), the genus-two form of `v ≡ n (mod 2)`;
 * `Vt_halve`: **if `E = 2E'` then `𝒱 = 2𝒱'` with `𝒱'𝒱'ᴴ = E'(E' + 2)`**: the parity condition is used up;
+* `parity_criterion_two`: for `E = (a b; b̄ c)` in genus two, **`c·(b − b̄) ∈ 2·(b̄, c − a, b)`**, i.e.
+  `c·Im b` lies in the Gaussian ideal `(b, b̄, c − a)`: a condition on `E` alone, necessary for `N(E) > 0`;
 * `Pt_gram`, `Qt_gram`: for the Gram matrix `S = MMᵀ`, **`P̃(S) = E + 2` and `Q̃(S) = 𝒱`**. So `(E, 𝒱)` is the
   Cayley frame of `S`, and `S` is the point `M(iI_g)` written as a positive symplectic matrix;
 * `energy_Vt_eq_iff`: `(E, 𝒱)(M) = (E, 𝒱)(M')` exactly when `MMᵀ = M'M'ᵀ`;
@@ -154,6 +156,43 @@ theorem Vt_halve {A B C D : Matrix n n ℤ} (hM : fromBlocks A B C D ∈ symplec
       _ = _ := h
       _ = (2 : GaussianInt) • (2 : GaussianInt) • (E' * (E' + 2)) := by
           rw [h4, ← smul_add, smul_mul_smul_comm, smul_smul]
+
+/-- **The parity criterion (genus two).** Write `E = (a b; b̄ c)`. For `M ∈ Sp(4, ℤ)`,
+`c·(b − b̄) = 2(b̄X + (c − a)Y − bZ)` for some Gaussian integers `X, Y, Z`: the `(0,1)` entry of
+`E𝒱 = 𝒱Ē` (`bz = b̄x + (c − a)y`) with `𝒱 = E + 2(X ⋆; Y Z)` (`Vt_sub_energy`, `Vt_transpose`). -/
+theorem parity_criterion_two {A B C D : Matrix (Fin 2) (Fin 2) ℤ}
+    (hM : fromBlocks A B C D ∈ symplecticGroup (Fin 2) ℤ) :
+    ∃ X Y Z : GaussianInt,
+      (Qt A B C D * (Qt A B C D)ᴴ) 1 1 *
+          ((Qt A B C D * (Qt A B C D)ᴴ) 0 1 - (Qt A B C D * (Qt A B C D)ᴴ) 1 0) =
+        2 * ((Qt A B C D * (Qt A B C D)ᴴ) 1 0 * X +
+          ((Qt A B C D * (Qt A B C D)ᴴ) 1 1 - (Qt A B C D * (Qt A B C D)ᴴ) 0 0) * Y -
+          (Qt A B C D * (Qt A B C D)ᴴ) 0 1 * Z) := by
+  set E := Qt A B C D * (Qt A B C D)ᴴ with hEdef
+  set V := Vt A B C D
+  set W := mk D (-C) * (Qt A B C D)ᵀ - mk 0 (E.map Zsqrtd.im)
+  have hpar : V - E = (2 : GaussianInt) • W := Vt_sub_energy A B C D
+  have hV : ∀ i j, V i j = E i j + 2 * W i j := by
+    intro i j
+    have := congrFun (congrFun hpar i) j
+    simp only [Matrix.sub_apply, Matrix.smul_apply, smul_eq_mul] at this
+    linear_combination this
+  have hsym : V 0 1 = V 1 0 := by
+    have := congrFun (congrFun (Vt_transpose hM) 1) 0
+    simpa [Matrix.transpose_apply] using this
+  have hH := energy_isHermitian A B C D
+  have h10 : star (E 0 1) = E 1 0 := by
+    have := congrFun (congrFun hH 1) 0
+    simpa [Matrix.conjTranspose_apply] using this
+  have h11 : star (E 1 1) = E 1 1 := by
+    have := congrFun (congrFun hH 1) 1
+    simpa [Matrix.conjTranspose_apply] using this
+  have hc : (E * V) 0 1 = (V * E.map star) 0 1 := congrFun (congrFun (energy_mul_Vt hM) 0) 1
+  rw [Matrix.mul_apply, Matrix.mul_apply, Fin.sum_univ_two, Fin.sum_univ_two, Matrix.map_apply,
+    Matrix.map_apply, h10, h11] at hc
+  refine ⟨W 0 0, W 1 0, W 1 1, ?_⟩
+  rw [hV 0 0, hV 1 1, hsym, hV 1 0] at hc
+  linear_combination hc
 
 /-! ### `(E, 𝒱)` is the Cayley frame of the Gram matrix `S = MMᵀ` -/
 

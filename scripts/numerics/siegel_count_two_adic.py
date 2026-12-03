@@ -1,4 +1,4 @@
-"""The 2-adic part of the genus-two count over Q(zeta_12)  (CS-FRAMES §11.7).
+"""The 2-adic part of the genus-two count over Q(zeta_12), Q(zeta_8) and D = 1 mod 4  (CS-FRAMES §11.7-11.8).
 
 Parity reads V = E (mod 2) (SiegelCount.Vt_sub_energy), and when E = 2E' it is used up:
 V = 2V' with V' V'^H = E'(E' + 2) (Vt_halve). For the family D = tr^2 - 4 det = 3 f^2
@@ -81,3 +81,60 @@ for t in range(2, TMAX + 1):
                     W[(v2d, w, oddpart > 1)] += 1
 print(f"(b) t <= {TMAX}: N(E) = 0 for all E with v_2(det E) = 0 or odd: {dict(sorted(zero.items()))}")
 print(f"(c) t <= {TMAX}: (v_2(det E), weight, odd prime | f/2) -> #ideals {dict(sorted(W.items()))}")
+
+# (d) Every family: Q(zeta_8) (D = 2f^2), Q(zeta_12) (D = 3f^2), D = 1 mod 4 squarefree.
+#   crit(E): c Im(b) lies in the Z[i]-ideal (b, conj b, c - a)  <=>  some integral V = E (2) with E V = V conj(E).
+#   Asserted: crit fails => N(E) = 0.  crit holds and f/2 a power of 2 (always for D = 1 mod 4) => every ideal
+#   n with n c(n) = (m) and an exact-norm generator of n b_E has the same weight w(E) > 0, with
+#   4 | w(E) exactly when E = 0 mod (1+i); w(E) in {2,4,8} (Q(zeta_8)), {2,4,12} (Q(zeta_12)), {2} (D = 1 mod 4).
+#   For Q(zeta_12), crit fails exactly when v_2(det E) = 0, so (a) is the criterion at work.
+def gmul(u, v): return (u[0]*v[0]-u[1]*v[1], u[0]*v[1]+u[1]*v[0])
+def gdivmod(u, v):
+    n = v[0]**2+v[1]**2; p = gmul(u, (v[0], -v[1])); q = (round(p[0]/n), round(p[1]/n))
+    return q, (u[0]-gmul(q, v)[0], u[1]-gmul(q, v)[1])
+def ggcd(u, v):
+    while v != (0, 0): _, r = gdivmod(u, v); u, v = v, r
+    return u
+def crit(a, b, c):
+    g = (0, 0)
+    for u in (b, (b[0], -b[1]), (c-a, 0)): g = ggcd(g, u) if g != (0, 0) else u
+    if g == (0, 0): return b[1]*c == 0
+    n = g[0]**2+g[1]**2; p = gmul((c*b[1], 0), (g[0], -g[1])); return p[0] % n == 0 and p[1] % n == 0
+def v1i(z):
+    if z == (0, 0): return 99
+    v = 0
+    while (z[0]+z[1]) % 2 == 0: z = ((z[0]+z[1])//2, (z[1]-z[0])//2); v += 1
+    return v
+def fam_spectra(fam, tmax):
+    for t in range(2, tmax+1):
+        if fam in (2, 3):
+            for f in range(1, t):
+                qd = t*t-fam*f*f
+                if qd > 0 and qd % 4 == 0:
+                    g = f//2; yield t, qd//4, (g >> ((g & -g).bit_length()-1)) if g else 1
+        else:
+            for d in range(1, t*t//4+1):
+                D = t*t-4*d
+                if D > 1 and D % 4 == 1 and all(D % (p*p) for p in range(2, int(D**.5)+1)): yield t, d, 1
+for fam, tmax, name in ((2, 30, 'Q(zeta_8)'), (3, 40, 'Q(zeta_12)'), (1, 11, 'D = 1 mod 4 squarefree')):
+    T = Counter(); vary = 0
+    for t, d, odd in fam_spectra(fam, tmax):
+        for a in range(t+1):
+            if a*(t-a)-d <= 0: continue
+            for b in BN[a*(t-a)-d]:
+                c = t-a; cr = crit(a, b, c)
+                if fam == 3: assert cr == ((d & -d).bit_length() - 1 > 0), (a, b, c)
+                LOG.clear(); g, ni, mu = gens_count(a, b, c)
+                ws = set(LOG)
+                if not cr:
+                    assert g == 0, (a, b, c); T['crit fails, N = 0'] += 1; continue
+                if odd == 1:
+                    assert len(ws) <= 1 and 0 not in ws, (a, b, c, LOG)
+                    if ws:
+                        w = ws.pop(); k = min(v1i((a, 0)), v1i((c, 0)), v1i(b))
+                        assert (w % 4 == 0) == (k >= 1), (a, b, c, w, k)
+                        assert w in ((2, 4, 8) if fam == 2 else (2, 4, 12) if fam == 3 else (2,)), (a, b, c, w)
+                        T[(min(k, 2), w)] += 1
+                else:
+                    vary += len(ws) > 1
+    print(f"(d) {name}: {dict(T)}; energies whose weights vary between ideals (odd prime | f/2): {vary}")

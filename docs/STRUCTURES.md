@@ -433,24 +433,29 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     - Ideals prime to `𝔭` never contribute, so `D = 12` itself is empty.
     - `𝔭` is the prime of Liouville's step (1.23).
 
-### 1.26 The parity condition is `𝒱 ≡ E (mod 2)`, and over `ℚ(ζ₁₂)` it carries no character (2 Dec 2026, night)
+### 1.26 The parity condition is `𝒱 ≡ E (mod 2)`, and at 2 it carries no character (2–3 Dec 2026)
 - **Statement.**
   - For every `M ∈ Sp(2g, ℤ)`, `𝒱 ≡ E (mod 2)`. If `E = 2E'`, then `𝒱 = 2𝒱'` with
     `𝒱'𝒱'ᴴ = E'(E' + 2)`.
-  - For spectra with `D = 3f²` (`K = ℚ(ζ₁₂)`), `N(E) > 0` forces `v₂(det E)` even and at least 2.
-    Each contributing ideal then counts 4 (`v₂ = 2`) or 12 (`v₂ ≥ 4`), or 0 because of odd primes
-    dividing `f/2`.
+  - In genus two, with `E = (a b; b̄ c)`, a parity-compatible frame needs `c·Im b ∈ (b, b̄, c − a)`.
+  - When this criterion holds and the conductor of `ℤ[i][e]` is a power of 2:
+    `N(E) = 32·w(E)·#{𝔫 : 𝔫c(𝔫) = (m), 𝔫𝔟_E has an exact-norm generator}`. The weight `w(E)` is
+    the stabiliser of the parity coset in `μ_K`, and `4 | w(E)` exactly when `E ≡ 0 (mod 1 + i)`.
+  - Over `ℚ(ζ₁₂)`: `N(E) > 0` forces `v₂(det E)` even and at least 2. The criterion fails exactly
+    when `v₂(det E) = 0`.
 - **Status.**
-  - Lean: `Vt_sub_energy`, `Vt_halve` (`Hub/SiegelCount.lean`).
-  - The case `v₂(det E) = 0` is proved by an exhaustive search mod 8.
-  - The rest is asserted for `t ≤ 56` (`scripts/numerics/siegel_count_two_adic.py`, CS-FRAMES §11.7).
+  - Lean: `Vt_sub_energy`, `Vt_halve`, `parity_criterion_two` (`Hub/SiegelCount.lean`).
+  - Proved by an exhaustive search mod 8: the case `v₂(det E) = 0`.
+  - The rest is asserted for `ℚ(ζ₈)`, `ℚ(ζ₁₂)` and `D ≡ 1 (4)` squarefree
+    (`scripts/numerics/siegel_count_two_adic.py`, CS-FRAMES §11.7–11.8).
 - **Classical link.**
   - Genus one: `v ≡ n (mod 2)` in `#{γ : N(B) = n} = 4·#{v : |v|² = n(n + 4), v ≡ n (2)}`.
-  - Ring class groups of orders (Gauss, Dedekind's conductor).
+  - Anticyclotomic (ring class) characters of CM extensions.
+  - Gauss and Dedekind on orders and conductors.
 - **Could parallel.**
-  - The ring-class weights at odd `p | f/2` should be ring class characters of `ℤ[i][e]`. Their
+  - At odd `p | f/2`, the weights vary between ideals: ring class characters of `ℤ[i][e]`, whose
     theta series are CM forms of `K/F`.
-  - `ℚ(ζ₈)` keeps a genuine 2-adic congruence (open).
+  - At 2, `μ_K` absorbs the anticyclotomic group in every family tested.
 
 ## 2. Index of earlier key facts
 

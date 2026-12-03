@@ -530,5 +530,63 @@ Lean: `Vt_sub_energy`, `Vt_halve` in `TauTrack/Hub/SiegelCount.lean` (standard a
 - **Open.**
   - The odd-`v₂` obstruction (b) as a proof.
   - The ring-class condition at odd `p | f/2`, stated through `Pic(ℤ[i][e])`.
-  - `ℚ(ζ₈)`. With `f = 4, 8, 16` (2-power conductor), weight 0 versus 2 still splits about 1 : 2 at
-    `v₂(det E) = 0`, so there a genuine 2-adic congruence remains.
+  - `ℚ(ζ₈)`: settled in §11.8. There is no 2-adic character there either. The 1 : 2 split is the
+    per-`E` parity criterion.
+
+### 11.8 No 2-adic character: the parity criterion and the stabiliser (3 Dec 2026)
+Lean: `parity_criterion_two` in `TauTrack/Hub/SiegelCount.lean` (standard axioms). Asserted:
+`scripts/numerics/siegel_count_two_adic.py` part (d), over `ℚ(ζ₈)` (`t ≤ 30`), `ℚ(ζ₁₂)` (`t ≤ 40`)
+and `D ≡ 1 (4)` squarefree (`t ≤ 11`), 57 s.
+- **The per-`E` criterion (Lean, necessary direction).**
+  - Write `E = (a b; b̄ c)`. The only non-trivial entry of `E𝒱 = 𝒱Ē` is `bz = b̄x + (c − a)y`.
+  - Put in `x = a + 2X`, `y = b̄ + 2Y`, `z = c + 2Z` (from `𝒱 ≡ E (2)`) and cancel 2:
+    `bZ = −i·c·Im b + b̄X + (c − a)Y`.
+  - So a parity-compatible integral `𝒱` exists, ignoring the norm equation, exactly when
+    **`c·Im b ∈ (b, b̄, c − a)`**, an ideal of `ℤ[i]`. The converse is the same computation read
+    backwards.
+  - The criterion depends on `E` itself, not only on its spectrum: it picks some of the `8h(K)/h(F)`
+    energies of a spectrum and discards the rest.
+- **The stabiliser.**
+  - Multiplying `w` by `e` is left multiplication of `𝒱` by `E`, since `w(E𝒱) = e·w(𝒱)` in the
+    coordinates `w = x + yγ`. So a root of unity `ζ ∈ K` acts as `𝒱 ↦ ζ(E)𝒱`.
+  - The good generators of a contributing ideal are `ζw`, with `ζ` ranging over the stabiliser
+    `{ζ : (ζ − 1)w₀ ∈ 2L_E}` of the parity coset `w₀ + 2L_E`. That group is the same for every good
+    `w₀`, so all contributing ideals of one `E` carry the same weight `w(E)`.
+  - `−1` always stabilises. `i` stabilises exactly when `(1 − i)𝒱 ∈ 2M₂(ℤ[i])`, i.e. `𝒱 ≡ 0`, i.e.
+    **`E ≡ 0 (mod 1 + i)`**.
+- **Asserted: no character when the conductor of `ℤ[i][e]` is a power of 2.**
+  - If the criterion fails, `N(E) = 0`. That is 524 energies over `ℚ(ζ₈)` and 1672 over `ℚ(ζ₁₂)`.
+  - For `ℚ(ζ₁₂)`, the criterion fails exactly when `v₂(det E) = 0`. So the mod-8 obstruction (a) of
+    §11.7 is this criterion at work.
+  - If the criterion holds and `f/2` is a power of 2, **every** ideal `𝔫` with `𝔫c(𝔫) = (m)` and an
+    exact-norm generator of `𝔫𝔟_E` contributes, all with the same weight `w(E) > 0`. So
+    `N(E) = 32·w(E)·#{𝔫}` with no congruence on `𝔫`. The weights (with `k = min(v_{1+i}(E), 2)`):
+
+    | field | `(k, w(E))`: energies |
+    |---|---|
+    | `ℚ(ζ₈)` | `(0, 2)`: 88, `(1, 4)`: 12, `(2, 4)`: 32, `(2, 8)`: 28 |
+    | `ℚ(ζ₁₂)` | `(2, 4)`: 24, `(2, 12)`: 8 |
+    | `D ≡ 1 (4)` squarefree | `(0, 2)`: 344 |
+
+    In every case `4 | w(E)` exactly when `E ≡ 0 (mod 1 + i)`. For `D ≡ 1 (4)` this recovers the
+    factor `½|μ_K| = 2` of §11.5.
+  - Weights differ between the ideals of one `E` only when an odd prime divides `f/2`: 120 energies
+    over `ℚ(ζ₈)` and 24 over `ℚ(ζ₁₂)`.
+- **Correction.** §11.6 guessed that the per-ideal weights are Hecke characters of 2-power conductor.
+  They are not. At 2 there are only:
+  - a linear condition on `E` (the criterion);
+  - a stabiliser size (`2`, `4`, `8` or `12`), constant over the ideals.
+
+  The anticyclotomic ray class group at 2 is exhausted by `μ_K` in all three families tested.
+- **Reading.**
+  - The whole 2-adic structure is the genus-two form of genus one's `v ≡ n (mod 2)`:
+    - `N(E)/32 = [criterion]·w(E)·#{𝔫}`;
+    - genus one is `4·#{v : |v|² = n(n + 4), v ≡ n (2)}`, where `v` is determined up to `±1`
+      (`n` odd) or `μ₄` (`n` even).
+  - Genuine characters come only from odd primes of the conductor (ring class characters of
+    `ℤ[i][e]`).
+- **Open.**
+  - A proof that every ideal contributes, i.e. that the local norm-one units at 2 are covered by
+    `μ_K` modulo `2L_E`.
+  - The ring class characters at odd `p | f/2`.
+  - A closed form for `w(E) = 8` versus `4` (`ℚ(ζ₈)`, `k = 2`) and `12` versus `4` (`ℚ(ζ₁₂)`).
