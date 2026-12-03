@@ -774,7 +774,7 @@ What holds for all `g`, what is proved, and where genus two is special.
     - So the condition is `(−1)^{v_𝔓(δ) − v_{𝔓'}(δ)} = 1` on `𝔫₁/𝔫 = (δ)/c(δ)`: a genus character
       of `K/F` at the ramified primes over 2, as in Gauss's genus theory.
     - **Prediction:** in genus three, the energies with `#U(E) ≥ 2` split their candidate ideals by
-      such a character. Not tested.
+      such a character. Confirmed in §11.11, where it is a character of the class group of `K`.
 - **Genus one inside every genus.**
   - `det 𝒱` is a Gaussian integer with `|det 𝒱|² = det E · det(E + 4)` and `det 𝒱 ≡ det E (mod 2)`,
     and `det(E + 4) ≡ det E (mod 4)`.
@@ -783,8 +783,82 @@ What holds for all `g`, what is proved, and where genus two is special.
   - In the field picture, `det 𝒱` is `N_{K/ℚ(i)}(w)` times a unit fixed by the basis of `𝔞`
     (`b̄/b` in genus two).
 - **Open, in order.**
-  1. Genus-three counts through the field picture (cubic `F` with 2 split), to test the predicted
-     genus character.
+  1. Genus-three counts, to test the predicted genus character: done in §11.11.
   2. The non-maximal orders at 2 (`j ≥ 1`), using step 0's description of the parity class.
   3. `ncard` of the fibre (`4^g g!`) in Lean for every `g`.
   4. The `E₈`-type solutions from `g = 4` on: count them, or show which energies they reach.
+
+### 11.11 Genus three: genus two inside, and a class-group character at 2 (3 Dec 2026)
+Asserted: `scripts/numerics/siegel_count_genus3.py`, 111 s. It covers `tr E ≤ 9`: 765 orbits under
+`U₃(ℤ[i])`, 48054 energies. Not in Lean.
+- **The count.**
+  - `N₃(E) = 384·#{good 𝒱}`. The fibres are `γ·U₃(ℤ[i])` with `384 = 4³·3!`, and every good `𝒱` comes
+    from `Sp(6, ℤ)`, since the positive unimodular lattices of rank 6 are `ℤ⁶` (§11.10).
+  - `𝒱` runs over the commutant lattice (PARI `matkerint`), enumerated by `qfminim` on one row of
+    `𝒱𝒱ᴴ` and filtered by the exact equation.
+- **Genus two sits inside genus three.**
+  - Let `E = E₂ ⊕ (n)` with `n` not an eigenvalue of `E₂`. The off-diagonal block `X` of `𝒱` satisfies
+    `E₂X = nX` (Sylvester), so `X = 0` and `Sym₃(E) = Sym₂(E₂) × Sym₁(n)`, parity included.
+  - Hence **`N₃(E₂ ⊕ n) = 3·N₂(E₂)·N₁(n)`**, with `3 = |U₃|/(|U₂||U₁|) = 4³·3!/(4²·2!·4)`. Asserted for
+    7020 block energies, against an independent genus-two count.
+  - The same argument gives `N_{a+b}(E_a ⊕ E_b) = C(a + b, a)·N_a(E_a)·N_b(E_b)` for disjoint spectra.
+    The binomial coefficient counts the ways to place the blocks.
+  - In the field picture `F = F₂ × ℚ` and `K = K₂ × ℚ(i)`. The roots of unity act on each factor
+    separately, so the 2-adic halvings multiply: `#good/#all = ¼` when both factors have a unit at 2
+    (216 energies).
+- **One unit factor at 2 (§11.9–11.10, asserted here).** If `disc(charpoly E)` is odd and the
+  characteristic polynomial mod 2 is `x³ + x + 1`, `x³ + x² + 1` or `x(x² + x + 1)`, then
+  `#good = ½·#all`. This holds for all 7680 energies with solutions: irreducible, block and glued.
+- **Two unit factors at 2: the prediction holds, as a class-group character.**
+  - `x³ + 1 = (x + 1)(x² + x + 1)` is the only squarefree cubic over `𝔽₂` with two factors other than
+    `x`. For it, 2 splits in `F` as `𝔭₁𝔭₂` (residue degrees 1 and 2), `e` is a unit at both, and both
+    ramify in `K`: `𝔭_jO_K = 𝔓_j²`.
+  - Observed ratios `#good/#all` for irreducible characteristic polynomial:
+    - `½` (960 energies);
+    - `0` (192 energies, `t = 8`), with the parity criterion holding and integral solutions present;
+    - `¼`, `⅓` and `⅙` in the shifted families `E₀ + 2kI`, which keep `F` and `𝔞` and move
+      `m = (e + 2k)(e + 2k + 4)`.
+  - **The class rule** (asserted for 24 energies, 16 of them with several candidate ideals; proof
+    below). Let `𝔫`, `𝔫'` be candidate ideals of one `E`. Their `μ₄`-orbits have the same parity
+    status exactly when the numerator of `𝔫'/𝔫` lies in `i(Cl(F))`. Otherwise it lies in
+    `[𝔓₁]·i(Cl(F))`.
+    - The fields with several candidates have discriminants 229 (`Cl(K) = ℤ/2 = ⟨[𝔓₁]⟩`) and 1765
+      (`Cl(K) = ℤ/10`, `[𝔓₁]` of order 2); both have `Cl(F) = 1`.
+  - So `N₃(E)/384 = 2·#{𝔫 : ψ(numerator of 𝔫/𝔫₀) = ψ₀(E)}`. Here `ψ` is a character of
+    `Cl(K)/i(Cl(F))` with `ψ(𝔓₁) = −1`, and `ψ₀(E) = ±1`.
+    - The count is half a partial zeta coefficient plus half a `ψ`-twisted one.
+    - It vanishes when every candidate falls in the wrong class.
+  - **Proof.**
+    1. Two candidate generators differ by `λ = w'/w` with `N(λ) = 1`. At each unit factor
+       `λ ≡ i^{k_j} (mod 2)` (§11.9, step 5). There is no other factor over 2, so the two orbits agree
+       exactly when `k₁ ≡ k₂`.
+    2. Hilbert 90, globally: `λ = δ/c(δ)` with `δ = 1 + λ`. Locally `δ = (1 + i)^v δ'` with `δ'` a
+       unit, so `k_j ≡ v_{𝔓_j}(δ) (mod 2)`.
+    3. `(λ) = 𝔡/c(𝔡)`, where `𝔡` is the numerator. It is supported on split primes, since `𝔫` and
+       `𝔫'` agree at inert and ramified primes.
+       - Then `(δ)𝔡⁻¹` is `c`-invariant: `(δ) = 𝔡·𝔠O_K·𝔓₁^{a₁}𝔓₂^{a₂}` with `𝔠` an ideal of `F`.
+       - So `k₁ + k₂ ≡ a₁ + a₂`.
+       - As `𝔓₁𝔓₂ = (1 + i)` and `𝔓₁² = 𝔭₁O_K`, we get `[𝔡] ≡ [𝔓₁]^{a₁+a₂} (mod i(Cl(F)))`.
+    4. `[𝔓₁] ∉ i(Cl(F))`. Otherwise `𝔓₁ = (π)𝔠O_K`, and `π/c(π)` is a norm-one unit, hence a root of
+       unity `i^k`. Its signs would be `(k₁, k₂) ≡ (1, 0)`, impossible for `i^k`. ∎
+  - **A genus character.** For `disc F = 229` the Hilbert class field of `K` is `K(√ε)`, where
+    `ε³ − 4ε + 1 = 0`; `ε` is a unit of `F` with signs `(−, +, +)`. So `ψ(𝔡)` is the quadratic residue
+    symbol of `ε` at the norm of `𝔡`: **a unit of the cubic field decides the sign of a frame count.**
+- **Why genus two cannot see it, and blocks cannot either.**
+  - In genus two `tr E` is odd, so one factor at 2 is even (§11.10).
+  - On blocks the roots of unity act on each factor separately.
+  - The character lives on the indecomposable energies whose characteristic polynomial is
+    `≡ x³ + 1 (mod 2)`.
+- **Classical links.**
+  - Sylvester's equation `AX = XB`.
+  - Hilbert 90.
+  - Genus theory: the ambiguous classes of `K/F` come from `i(Cl(F))` and the ramified primes
+    (Chevalley's ambiguous class number formula).
+  - The Hilbert class field.
+  - Gauss's genus characters, here relative to a cubic field.
+- **Open.**
+  - Glued energies (reducible but indecomposable) with two unit factors: ratios `¼` and `½`
+    (480 energies), not analysed.
+  - The class rule when `Cl(F) ≠ 1`, and in genus `g` with several unit factors.
+  - The generating function: `Σ_E N₃(E)` through `ψ`-twisted theta series of `K/F`.
+  - Lean: the block lemma (Sylvester, via Cayley–Hamilton).

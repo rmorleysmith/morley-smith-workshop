@@ -504,6 +504,28 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Genus one's `v ≡ n (2)` keeps half of `{v : |v|² = n(n + 4)}` for `n` odd, by the same proof.
   - The determinant sends a genus-`g` frame to a genus-one frame for `(det E, det(E + 4))`.
 
+### 1.29 Genus two sits inside genus three; genus three adds a class-group character at 2 (3 Dec 2026)
+- **Statement.**
+  - For disjoint spectra `N₃(E₂ ⊕ n) = 3·N₂(E₂)·N₁(n)`; in general `N_{a+b} = C(a + b, a)·N_a·N_b`.
+  - On indecomposable genus-three energies whose characteristic polynomial is `≡ x³ + 1 (mod 2)`,
+    the candidate ideals of `K = F(i)` split by a character `ψ` of `Cl(K)/i(Cl(F))` with
+    `ψ(𝔓₁) = −1`. `N₃(E)` can then vanish while integral solutions exist.
+- **Status.**
+  - Asserted (`siegel_count_genus3.py`, `tr E ≤ 9` and shifted families).
+  - The class rule is proved by hand (Hilbert 90, ambiguous classes; CS-FRAMES §11.11).
+  - Not in Lean.
+- **Classical link.**
+  - Sylvester's equation; Hilbert 90.
+  - Genus theory and Chevalley's ambiguous classes.
+  - For `disc F = 229`, `ψ` is the genus character of `K(√ε)/K`, with `ε` a unit of the cubic field.
+- **Could parallel.**
+  - Genus one, two and three as a tower: each genus adds the 2-adic structure the previous one cannot
+    see:
+    - genus one: `v ≡ n (2)`;
+    - genus two: the criterion and the stabiliser;
+    - genus three: an unramified class character.
+  - The sign is set by a unit of `F`, as the S68 root numbers are set by local constants.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
