@@ -786,7 +786,9 @@ What holds for all `g`, what is proved, and where genus two is special.
   1. Genus-three counts, to test the predicted genus character: done in §11.11.
   2. The non-maximal orders at 2 (`j ≥ 1`), using step 0's description of the parity class.
   3. `ncard` of the fibre (`4^g g!`) in Lean for every `g`: done in §11.12.
-  4. The `E₈`-type solutions from `g = 4` on: count them, or show which energies they reach.
+  4. The `E₈`-type solutions from `g = 4` on: count them, or show which energies they reach. Answered
+     in §11.15: they exist (Lean), first at `E = 2·I₄`, and in genus four they are exactly the frames
+     with even Gram matrix.
 
 ### 11.11 Genus three: genus two inside, and a class-group character at 2 (3 Dec 2026)
 Asserted: `scripts/numerics/siegel_count_genus3.py`, 111 s. It covers `tr E ≤ 9`: 765 orbits under
@@ -985,8 +987,8 @@ for every split `g = a + b`.
   - ~~Eichler's step in Lean~~ Done in §11.14 (`mem_realFrames_of_fromBlocks`).
   - ~~Finiteness of `{𝒱 : IsFrame E 𝒱}`, and `N(E) = 4^g g!·#realFrames(E)` as an `ncard` statement~~
     Done in §11.14 (`frames_finite`, `ncard_energyFibre`).
-  - Whether every frame is realised (`realFrames = frames`) in genus `≥ 4`. §11.10 has it for `g ≤ 3`.
-    The block count does not need it.
+  - ~~Whether every frame is realised in genus `≥ 4`~~ No: §11.15 (`exists_frame_not_mem_realFrames`).
+    §11.10 has it for `g ≤ 3`. The block count does not need it.
   - The class rule when `Cl(F) ≠ 1`. (Glued genus-three energies: §11.13.)
 
 ### 11.13 Glued energies: the glue is a ring class group (3 Dec 2026)
@@ -1155,5 +1157,112 @@ statement holds in every genus and for every split `g = a + b`. `N(E)` is the ca
   - The disjoint-spectra hypothesis is used only to split all frames (Sylvester's lemma, §11.12). The
     realised frames split by the lattice argument alone.
 - **Open.**
-  - Whether every frame is realised (`realFrames = frames`) in genus `≥ 4`.
+  - ~~Whether every frame is realised (`realFrames = frames`) in genus `≥ 4`~~ No, from genus four on:
+    §11.15.
   - The glued and iterated-glue counts of §11.13 in Lean.
+
+### 11.15 Which frames are realised: Hermitian lattices over `ℤ[i]` and the Gaussian `E₈` (3 Dec 2026)
+Lean: `TauTrack/Hub/GaussianE8.lean`, standard axioms only. Asserted:
+`scripts/numerics/frames_gaussian_e8.py`, 7 s.
+- **The answer.** Every frame with `E ≥ 0` is realised in genus `g ≤ 3`, and not in genus `g ≥ 4`.
+  - The first unrealised frame is in genus four: `E = 2·I₄`,
+    `𝒱 = 2·(0 A; Aᵀ 0)` with `A = (1 + i, 1; −1, 1 − i)` and `AAᴴ = 3`. Its Gram matrix is `E₈`.
+  - `g ≥ 4` is in Lean. `g ≤ 3` is by hand, from §11.10 and the classification of unimodular lattices
+    of rank `≤ 7`, which TauCeti has in Lean (below).
+- **The frame as a lattice** (`frameGram`, `frameGram_energyM_VtM`).
+  - A frame `(E, 𝒱)` determines the integer matrix `S = (A B; C D)`, given by `A + D = Re E + 2`,
+    `A − D = Re 𝒱`, `B − C = Im E` and `B + C = −Im 𝒱`. The parity `𝒱 ≡ E (2)` makes it integral.
+  - The frame equations make `S` symmetric and symplectic: `P̃(S) = E + 2`, `Q̃(S) = 𝒱`.
+  - `S` is positive definite when `E ≥ 0`. On each eigenspace of `E`, with eigenvalue `λ`,
+    `|Re vᵀ𝒱v| ≤ √(λ(λ + 4))·|v|² < (λ + 2)|v|²`.
+  - For a realised frame, `S = MMᵀ` (`frameGram_energyM_VtM`).
+  - `SJS = J` says that `K = S⁻¹J` satisfies `K² = −1`, and `K` is integral. So `ℤ^{2g}`, with `K`
+    acting as `i`, is a `ℤ[i]`-module. Its Hermitian form has real part `S` and imaginary part the
+    symplectic form `J`, and it is unimodular because `S` and `J` both are.
+  - **So frames with `E ≥ 0` are unimodular positive definite Hermitian `ℤ[i]`-lattices of rank `g`,
+    each with a chosen symplectic basis.**
+  - §11.10's argument (signed permutations) shows that a frame is realised exactly when its lattice is
+    the standard `ℤ[i]^g`, equivalently when `(ℤ^{2g}, S) ≅ ℤ^{2g}`.
+- **The parity obstruction** (`even_dotProduct_mulVec_of_diag`, `not_mem_realFrames_of_even`).
+  - For a realised frame, `S = MMᵀ` represents 1, at `x = M⁻ᵀe_k`.
+  - A symmetric form with even diagonal takes only even values. In `ℤ/2`, the terms `(k, l)` and
+    `(l, k)` cancel, and the diagonal terms vanish.
+  - So a frame whose `S` has even diagonal is never realised. In terms of the frame, this is
+    `E_kk + Re 𝒱_kk ≡ E_kk − Re 𝒱_kk ≡ 2 (mod 4)` for every `k`. It holds in every genus.
+- **The Gaussian `E₈`** (`isFrame_e8`, `e8Frame_not_mem_realFrames`, `frameGram_e8Frame`).
+  - `E₈` carries a `ℤ[i]`-structure. In the coordinates `D₈ ∪ (D₈ + (½)⁸)`, the rotation
+    `(x₁, x₂, …) ↦ (−x₂, x₁, −x₄, x₃, …)` preserves `E₈` and squares to `−1`.
+  - The frame above has Gram matrix `E₈`. `frameGram_e8Frame` gives an explicit `B ∈ GL₈(ℤ)` with
+    `BᵀSB` equal to Mathlib's Cartan matrix `CartanMatrix.E 8`, checked by `decide`.
+  - `E₈` is even, so the parity obstruction applies.
+- **Every genus from four on** (`exists_frame_not_mem_realFrames`).
+  - `2·I₄ ⊕ 0` has the frame `e8Frame ⊕ 0`.
+  - If that frame were realised, Eichler's step (§11.14, `mem_realFrames_of_fromBlocks`) would realise
+    `e8Frame`.
+  - The parity obstruction alone does not reach this case: the zero block gives odd diagonal entries.
+    Here the block count's converse is what carries the genus-four example upward.
+- **Genus by genus.**
+  - **`g ≤ 3`.** Unimodular lattices of rank `≤ 7` are `Iₙ` (Hermite's inequality for rank `≤ 5`, then
+    the splitting off of unit vectors). So every frame with `E ≥ 0` is realised and `N(E) = 4^g g!·#frames(E)`.
+    - TauCeti has the lattice statement in Lean:
+      `IntegralLattice.IsPosDef.subsingleton_of_vectorsOfNorm_one_eq_empty_of_finrank_le_seven` with
+      `IsPosDef.unitNormDecomposition`.
+    - The bridge from frames to TauCeti's `IntegralLattice` is not written.
+  - **`g = 4`.** Rank 8 has `I₈` and `E₈` (TauCeti:
+    `IsPosDef.nonempty_isometry_of_isUnimodular_of_finrank_le_nine`). So **a frame is realised exactly
+    when its Gram matrix has an odd diagonal entry**. The direction "even ⟹ not realised" is in Lean.
+  - **`g = 5`.** Both `ℤ^{10}` and `E₈ ⊕ ℤ²` are odd. A frame is realised exactly when `S` has `4g`
+    vectors of norm 1; parity no longer decides.
+  - **`g ≥ 6`.** In rank 12, `D₁₂⁺` (odd, no vectors of norm 1) joins. Whether it carries a
+    `ℤ[i]`-structure, and so gives frames, is open here.
+- **Census for `E = 2·I_g`** (asserted).
+  - `𝒱 = 2W` with `W` symmetric and `WWᴴ = 3`.
+  - Odd genera have no frames: `|det W|² = 3^g`, and `3` is inert in `ℤ[i]`. Genus one has none
+    since `3` is not a norm.
+  - Frame counts by genus:
+
+    | `g` | frames | realised (`S ≅ ℤ^{2g}`) | `E₈`-type |
+    |---|---|---|---|
+    | 2 | 32 | 32 | 0 |
+    | 4 | 5760 | 4224 | 1536 |
+
+  - In genus four, every odd `S` has 8 orthonormal unit vectors (so `S ≅ ℤ⁸`). Every even `S` has none
+    and 240 roots.
+  - `N(2·I₄) = 4⁴·4!·4224 = 25 952 256`. The `E₈`-type frames are `4/15` of all frames of `2·I₄`.
+  - `tr E = tr S − 2g`, and `E₈` has minimum 2, so `E₈`-type frames have `tr E ≥ 8` in genus four.
+    Equality holds exactly for bases made of roots. 1820 random symplectic root bases gave 1369
+    distinct energies of trace 8, all with diagonal `2`, so `2·I₄` is one of many.
+- **Classical links.**
+  - **Principal polarizations.**
+    - A frame with `E ≥ 0` is a point `Z ∈ ℍ_g` at which the complex structure `K` is integral. So
+      `ℂ^g/(ℤ^g + Zℤ^g)` has the automorphism `K` acting as `i`, and it is `E_i^g`, where `E_i` is
+      `y² = x³ − x`.
+    - The frame is a principal polarization on `E_i^g`. The realised frames, the orbit of `iI_g`, are
+      the product polarization.
+    - Principal polarizations on `E^g` with CM by `O_K` correspond to positive definite unimodular
+      Hermitian `O_K`-forms (Hayashida–Nishi 1965 for `g = 2`; Birkenhake–Lange, *Complex Abelian
+      Varieties*).
+    - So "every frame is realised" says that `E_i^g` has only the product principal polarization.
+      That holds for `g ≤ 3` and fails from `g = 4`, where the Gaussian `E₈` gives an indecomposable
+      one.
+  - **Fixed points.** `K ∈ Sp(2g, ℤ)` has `K² = −1` and fixes `Z`. Realised frames are those whose `K`
+    is `Sp(2g, ℤ)`-conjugate to `J` (`K = M⁻ᵀJMᵀ` when `S = MMᵀ`). For `Sp(4, ℤ)` the elliptic fixed
+    points were classified by Gottschling (1961).
+  - **Unimodular lattices.** Hermite (1850) for rank `≤ 5`; Mordell (1938), `E₈` is the only even one in
+    rank 8; Kneser (1957), neighbours; Conway–Sloane, Ch. 16.
+- **Links of ours to classical results.**
+  - The frame equations `𝒱ᵀ = 𝒱`, `E𝒱 = 𝒱Ē`, `𝒱𝒱ᴴ = E(E + 4)`, `𝒱 ≡ E (2)` are, coordinate by
+    coordinate, the arithmetic of principal polarizations on `E_i^g`.
+  - `N(E) = 4^g g!·#realFrames(E)` counts only the product polarization. `#frames(E)` sums over all of
+    them.
+  - Eichler's step (§11.14) turns the genus-four `E₈` into a counterexample in every higher genus.
+- **Open.**
+  - The bridge to TauCeti's `IntegralLattice`, giving `g ≤ 3` (every frame realised) and the exact
+    genus-four criterion in Lean.
+  - Whether the `ℤ[i]`-structure on `E₈` is unique up to isometry.
+  - Genus six: whether `D₁₂⁺` carries a `ℤ[i]`-structure. A census of `2·I₆` was running when this was
+    written.
+  - The period matrix `Z` of the `E₈`-polarized `E_i⁴`, and whether it is a Jacobian. The Schottky form
+    of S44 vanishes exactly on Jacobians in genus four, so it can be evaluated there.
+  - `#frames(E)` summed over polarizations as a Siegel–Weil-type average, with `N(E)` as the
+    product-polarization part.

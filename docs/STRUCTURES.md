@@ -629,6 +629,37 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - For glued energies, the realised frames are not products. The fibre-product order of 1.32 then
     replaces the binomial.
 
+### 1.34 Frames are principal polarizations on `E_i^g`; the Gaussian `E₈` (3 Dec 2026)
+- **Statement.**
+  - A frame `(E, 𝒱)` with `E ≥ 0` is a unimodular positive definite Hermitian `ℤ[i]`-lattice of rank
+    `g` with a symplectic basis. Equivalently, it is a principal polarization on `E_i^g`.
+    - Gram matrix: `S = frameGram E 𝒱`.
+    - Complex structure: `K = S⁻¹J`.
+  - It is realised by `Sp(2g, ℤ)` exactly when the lattice is the standard one: the product
+    polarization.
+  - Every frame is realised for `g ≤ 3`, but not from `g = 4` on. The first exception is the Gaussian
+    `E₈` at `E = 2·I₄`, `𝒱 = 2·(0 A; Aᵀ 0)` with `AAᴴ = 3`.
+  - In genus four, a frame is realised exactly when its Gram matrix has an odd diagonal entry.
+- **Status.**
+  - In Lean (`Hub/GaussianE8.lean`, standard axioms):
+    - the parity obstruction in every genus;
+    - the `E₈` frame, with a certificate against `CartanMatrix.E 8`;
+    - unrealised frames in every genus `≥ 4`, via Eichler's step;
+    - `frameGram = MMᵀ`.
+  - By hand: `g ≤ 3`. TauCeti has the rank `≤ 7` classification; the bridge is not written.
+  - Asserted: the census of `2·I_g` (`scripts/numerics/frames_gaussian_e8.py`).
+
+  Account in CS-FRAMES §11.15.
+- **Classical link.**
+  - Principal polarizations on `E^g` and unimodular Hermitian forms (Hayashida–Nishi 1965).
+  - Mordell's `E₈`.
+  - Elliptic fixed points of `Sp(2g, ℤ)` (Gottschling 1961 for `g = 2`).
+- **Could parallel.**
+  - Over `ℤ[ρ]` (the hexagonal frames), the same question is about principal polarizations on `E_ρ^g`.
+    `E₈` is also a `ℤ[ρ]`-lattice (the Eisenstein `E₈`), so the first exception there should be in
+    genus four as well.
+  - The Schottky form (S44) at the `E₈` point decides whether that polarized `E_i⁴` is a Jacobian.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
