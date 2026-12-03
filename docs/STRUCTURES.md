@@ -672,7 +672,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     - Its automorphism group is `G₃₁`, the centraliser of Springer's regular element of order 4 in
       `W(E₈)`.
     - Its even theta constants have `θ⁸ = (0, c, c/16)` on the orbits of sizes `(10, 6, 120)`.
-    - So `J/f₄² = 35/81` there; the ratio `1/16` is numerical.
+    - So `J/f₄² = 35/81` there. This is proved (CS-FRAMES §11.17): `|θ|²` is a signed theta series of
+      `E₈` at `τ = i/2`, the `E₄` values at `2i`, `i/2` and `(1+i)/2` give the magnitudes, and
+      Riemann's quartic relation fixes the phase.
 - **Status.**
   - In Lean (`Hub/FrameComplex.lean`, standard axioms):
     - `K² = −1`, `KᵀSK = S` and `K ∈ Sp`;
@@ -695,7 +697,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.**
   - The Eisenstein `E₈` at `ρ`: a fourfold with automorphism group `G₃₂`.
   - The Leech lattice with its `i` (Beauville, Example 2): a Gaussian polarization on `E_i^{12}`.
-  - An exact proof of the ratio `1/16`, by the isogeny `[1 + i]` of degree 16.
+  - Step 1 of CS-FRAMES §11.17 (`|θ_m|²` as a signed lattice theta series at `i/2`) works for every
+    frame. It should give the thetanulls of the Eisenstein `E₈` and of the genus-six frames the same
+    way.
 
 ## 2. Index of earlier key facts
 

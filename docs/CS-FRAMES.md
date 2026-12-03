@@ -1280,8 +1280,8 @@ Lean: `TauTrack/Hub/FrameComplex.lean`, standard axioms only. Asserted:
 - **The answer.**
   - The `E₈` frame's abelian fourfold is **Varley's fourfold** (Varley 1986). Beauville obtained it the
     same way, from `E₈` with an automorphism of square `−1`.
-  - It is not a Jacobian, and Schottky's form does not vanish there. Numerically `J/f₄² = 35/81`, to
-    15 digits; the value follows exactly from the pattern of theta constants below.
+  - It is not a Jacobian, and Schottky's form does not vanish there. `J/f₄² = 35/81` there, proved
+    in §11.17 (numerically to 15 digits).
   - At the realised frames, `J = 0`.
 - **Our frames are Beauville's Gaussian lattices.** Beauville, *Abelian varieties associated to
   Gaussian lattices*, arXiv:1112.2843 (v2, January 2012):
@@ -1347,7 +1347,7 @@ Lean: `TauTrack/Hub/FrameComplex.lean`, standard axioms only. Asserted:
     the 120.
   - These three values give, exactly,
     `J/f₄² = 1 − 16·(6 + 120/16²)/(6 + 120/16)² = 1 − 46/81 = 35/81`.
-  - The ratio `1/16` is numerical, to 10 digits.
+  - The ratio `1/16` is proved in §11.17.
 - **Realised exactly when on the Jacobian locus** (by hand, with Beauville §4.2). Claim: a frame with
   `E ≥ 0` is realised exactly when its abelian variety lies in the closure `J̄_g` of the Jacobian locus
   in `A_g`.
@@ -1409,11 +1409,84 @@ Lean: `TauTrack/Hub/FrameComplex.lean`, standard axioms only. Asserted:
   - The automorphism group `G₃₁`, through Springer, ties the Gaussian structure to the Petrie
     projection of the June corpus.
 - **Open.**
-  - Prove `θ⁸(120-orbit)/θ⁸(6-orbit) = 1/16` exactly, which would make `J/f₄² = 35/81` a theorem. A
-    guess at the mechanism: `16` is the degree of the isogeny `[1 + i]` on a fourfold. Riemann's theta
-    relations are the other route.
+  - ~~Prove `θ⁸(120-orbit)/θ⁸(6-orbit) = 1/16` exactly.~~ Done in §11.17, by Riemann's relation and a
+    signed theta series of `E₈`, not by the isogeny `[1 + i]`.
   - Lean: the period map `S ↦ Z(S)`, and Schottky's form vanishing at every realised period point. S44
     has `J(i·I₄) = 0` (`schottkyForm_E8_D16_Ei4`); what is missing is the transformation along `Mᵀ`.
   - Lean: the 60 complex reflections, and the order 46080.
   - The Eisenstein `E₈` frame at `ρ`, and its fourfold with automorphism group `G₃₂`.
   - A frame of Beauville's `Γ₁₂ = D₁₂⁺` in genus six, and its energy.
+
+### 11.17 Proof that `J/f₄² = 35/81` at Varley's fourfold (3 Dec 2026)
+Asserted (exact parts): `scripts/numerics/frames_schottky.py` (e)–(g), about 70 s. The owner asked for a
+proof of the ratio `1/16` of §11.16. Three steps: magnitudes, then the phase, then the value.
+- **Step 1: `|θ|²` is a signed theta series of the lattice.**
+  - Write `|θ[a, b](Z)|²` as a double sum over `p, p′ ∈ ℤ^g + a/2`. Pass to `s = p + p′` and
+    `d = p − p′`, which satisfy `s ≡ d + a (2)`.
+  - The `d`-sum runs over a coset of `2ℤ^g` with Gaussian weight `e^{−(π/2)dᵀYd}`. Apply Poisson
+    summation to it. The result, for even `[a, b]` and every `Z = X + iY`, is
+    `|θ[a, b](Z)|² = (2^g det Y)^{−1/2} Σ_{λ = (u, v) ∈ ℤ^{2g}} (−1)^{q(λ)} e^{−(π/2) S[λ]}`,
+    with `q(u, v) = u·v + a·v + b·u (mod 2)`.
+  - Here `S` is the lattice of §11.16 (`Y = S₂₂⁻¹`, `X = S₁₂S₂₂⁻¹`), and `q` is the quadratic form
+    on `Γ/2Γ` attached to the characteristic. So **a squared theta constant is the theta series of the
+    lattice at `τ = i/2`, signed by the characteristic.** Checked numerically at all 136
+    characteristics.
+- **Step 2: the coset theta series of `E₈`.**
+  - `E₈/2E₈` has `1 + 120 + 135` classes: zero, the classes `±r` of the roots, and the classes of
+    norm-4 frames (16 vectors each). This is classical (Conway–Sloane, ch. 4) and is asserted by
+    enumeration.
+  - `W(E₈)` is transitive on each kind of class, so only three coset series occur: `T₀`, `T_R` and
+    `T_F`.
+  - Sum over all classes, with and without the sign `(−1)^{S/2}` (which is `−1` exactly on root
+    classes), and take the zero class alone:
+    - `T₀ = E₄(2i)`;
+    - `T₀ + 120T_R + 135T_F = E₄(i/2)`;
+    - `T₀ − 120T_R + 135T_F = E₄((1+i)/2)`.
+  - The values of `E₄` at these points are classical:
+    - `E₄(2i) = (11/16)E₄(i)`, from `E₄ = ½(θ₂⁸ + θ₃⁸ + θ₄⁸)`. At `i`, `θ₂⁴ = θ₄⁴ = θ₃⁴/2` by
+      Jacobi's identity and `τ ↦ −1/τ`, and Landen's formulas carry this to `2i`. The arithmetic
+      happens in `ℚ(√2)` and is asserted exactly. Equivalently, `j(2i) = 66³`.
+    - `E₄(i/2) = 2⁴E₄(2i) = 11E₄(i)`.
+    - `E₄((1+i)/2) = (i − 1)⁴E₄(i) = −4E₄(i)`.
+  - So `(T₀, T_R, T_F) = (11/16, 1/16, 1/48)·E₄(i)`.
+  - Let `A_m` and `B_m` be the signed counts of root classes and frame classes. Then
+    `1 + A_m + B_m = 16`, since the Arf invariant is 0, and with `det Y = 1/4`:
+    `|θ_m|² = (E₄(i)/2)·(1 + A_m/24)`.
+  - Asserted exactly: `A_m` is constant on the three orbits.
+
+    | orbit | `A_m` | `B_m` | `|θ_m|²` |
+    |---|---|---|---|
+    | 120 | 8 | 7 | `(2/3)E₄(i)` |
+    | 6 | 40 | −25 | `(4/3)E₄(i)` |
+    | 10 | −24 | 39 | `0` |
+
+  - So `|θ⁸(120)|/|θ⁸(6)| = (1/2)⁴ = 1/16`. The ten vanishing thetanulls appear as the
+    characteristics with `A = −24`.
+- **Step 3: the phase.**
+  - Riemann's theta formula at `z = 0` gives `2^g θ_m⁴ = Σ_n (−1)^{a·b′ + b·a′} θ_n⁴`. This is checked
+    numerically at a random genus-two point and at Varley's point.
+  - Take `m` in the orbit of 6 and divide by `θ_m⁴ ≠ 0`. With `r = θ⁸(120)/θ⁸(6)` and `s` a square
+    root of `r`:
+    - each `n` in the orbit of 6 contributes `±1`;
+    - each `n` in the orbit of 120 contributes `±s`, where `|s| = 1/4`;
+    - the 10 vanishing characteristics and the odd ones contribute nothing.
+  - So `16 = s₆ + s·s₁₂₀` with integers `|s₆| ≤ 6` and `s₁₂₀`. Then `s·s₁₂₀ = 16 − s₆ ≥ 10` is real and
+    non-zero, so `s` is real and **`r = s² = +1/16`**.
+- **The value.**
+  - With `θ⁸ = (0, c, c/16)` on the orbits `(10, 6, 120)`, and `θ⁸` constant on orbits (§11.16):
+    `J/f₄² = 1 − 16·(6 + 120/16²)/(6 + 120/16)² = 35/81`. This is now a theorem.
+  - Exact absolute values in the basis of §11.16:
+    - `|f₄(Z)| = (27/32)·(4/3)⁴E₄(i)⁴ = (8/3)E₄(i)⁴`, against `f₄(i·I₄) = E₄(i)⁴` at the product point;
+    - `|J(Z)| = (2240/729)E₄(i)⁸`.
+- **Links of ours to classical results.**
+  - Step 1 turns theta constants of a Gaussian polarization back into theta series of the lattice `Γ`
+    itself. Vanishing thetanulls become signed lattice sums that cancel. For `E₈` this re-derives
+    Beauville's count of 10 by a different route: the characteristics with `A = −24`.
+  - The three numbers `11/16`, `11` and `−4` are `E₄` at the CM points `2i`, `i/2` and `(1+i)/2`. So
+    the Schottky value at Varley's fourfold comes down to `j(2i) = 66³` together with the counts of
+    `E₈` mod 2.
+- **Open.**
+  - The sign of `c` itself in the basis of §11.16 (numerically `θ⁸ > 0` there, so `f₄ = (8/3)E₄(i)⁴`
+    and `J = (2240/729)E₄(i)⁸`). This needs the phase of one theta constant, not only ratios.
+  - The same computation for the Eisenstein `E₈` (`T`-values at `ρ`-type points), and for the
+    `E₈ ⊕ ℤ⁴` frames in genus six.

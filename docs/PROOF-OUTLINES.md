@@ -6079,3 +6079,13 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
         of `IsFrame` and of the realised frame (`realFrames_subset`).
     - `e8Gauss`: `C·K·B` computed in Python with the `B`, `C = B⁻¹` of `frameGram_e8Frame`. The three
       `8 × 8` identities are by `decide`.
+23. `J/f₄² = 35/81` at Varley's fourfold (by hand and exact script, CS-FRAMES §11.17, 3 Dec 2026).
+    - `θ⁸` is constant on the orbits of the automorphism group. Every automorphism fixes `Z`, and
+      `det(CZ + D)⁴ = 1`.
+    - Poisson summation in `d = p − p′` gives
+      `|θ[a, b]|² = (2^g det Y)^{−1/2} Σ (−1)^{u·v + a·v + b·u} e^{−(π/2)S[λ]}`.
+    - `E₈/2E₈` splits as `1 + 120 + 135` classes; three equations in `T₀`, `T_R`, `T_F` from `E₄` at
+      `2i`, `i/2`, `(1+i)/2`.
+    - `|θ|² = (E₄(i)/2)(1 + A/24)` with `A = 8, 40, −24`.
+    - Riemann's relation at the orbit of 6: `16 = s₆ + s·s₁₂₀`, `|s₆| ≤ 6`, so `s` is real.
+    - Then the arithmetic of §11.16(d).
