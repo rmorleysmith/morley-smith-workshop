@@ -1489,4 +1489,113 @@ proof of the ratio `1/16` of §11.16. Three steps: magnitudes, then the phase, t
   - The sign of `c` itself in the basis of §11.16 (numerically `θ⁸ > 0` there, so `f₄ = (8/3)E₄(i)⁴`
     and `J = (2240/729)E₄(i)⁸`). This needs the phase of one theta constant, not only ratios.
   - The same computation for the Eisenstein `E₈` (`T`-values at `ρ`-type points), and for the
-    `E₈ ⊕ ℤ⁴` frames in genus six.
+    `E₈ ⊕ ℤ⁴` frames in genus six. At `ρ`, see §11.18: the Eisenstein `E₈` is not principal; the
+    computation is done there for the Coxeter–Todd sixfold.
+
+### 11.18 Frames at `ρ`: the Eisenstein `E₈` and the Coxeter–Todd sixfold (3 Dec 2026)
+Lean: `TauTrack/Hub/HexFrames.lean` (builds in 2.6 s, standard axioms only). Asserted:
+`scripts/numerics/frames_eisenstein.py` (about 70 s; floats printed, never asserted). The owner asked for
+"Eisenstein `E₈` at `ρ`". The answer has a correction in it: the Eisenstein `E₈` is not a principal
+frame at `ρ`. The first unrealised frame at `ρ` is the Coxeter–Todd lattice, in genus six.
+- **Frames at `ρ`.**
+  - At `ρ`, the base point `ρ·1` has real Gram matrix `S = G₀/√3`, with `G₀ = (2 −1; −1 2)`. The
+    integral object is therefore `G = √3·S`.
+  - A *hexagonal frame* is an integral symmetric `G` with `G J G = 3J` and `G ≡ J (mod 2)`. Then
+    `W = (JG − 1)/2` is integral, symplectic and an isometry of `G`, with `W² + W + 1 = 0`.
+    - So `(ℤ^{2g}, G, W)` is a unimodular Hermitian `ℤ[ω]`-lattice: `G = Tr h` and `J = Tr(h/√−3)`.
+    - Equivalently, it is a principal polarization on `E_ρ^g`.
+  - The realised frames are the `Sp(2g, ℤ)`-orbit `M G₀ Mᵀ`, i.e. the standard lattice `ℤ[ω]^g`.
+  - The period point is `Z = G₁₂G₂₂⁻¹ + i√3·G₂₂⁻¹ ∈ M_g(ℚ(√−3))`. At `i` it was in `M_g(ℚ(i))`.
+  - In Lean: `IsHexFrame`, `hexRealFrames`, `IsHexFrame.conj` (the orbit consists of frames), and
+    `exists_norm_two_of_mem_hexRealFrames`. The last says a realised frame has a vector of norm `2`:
+    `x = J M J e` gives `xᵀGx = G₀(e, e) = 2`. That vector is an elliptic factor `E_ρ`.
+- **Correction: the Eisenstein `E₈` is not principal at `ρ`.**
+  - STRUCTURES 1.34 predicted that the first exception at `ρ` would again be `E₈` in genus four. That
+    was wrong.
+  - A hexagonal frame has `(det G)² = 3^{2g}`. A unimodular Gram matrix is never one: from `HG = 1`,
+    `J = 3·HJH`, but `J` has an entry `−1`. So no basis of `E₈` is a frame at `ρ`. In Lean:
+    `not_isHexFrame_of_mul_eq_one` and `e8_not_isHexFrame`.
+  - What `E₈` does carry is the following. Take `W` to be the product of the Coxeter elements of four
+    orthogonal `A₂`'s, written on the simple roots (`e8Eis`). Then `W² + W + 1 = 0` and `WᵀCW = C`.
+  - The Riemann form `C(2W + 1) = C·θ` then has elementary divisors `(1, 1, 3, 3)` (`e8EisForm_normal`,
+    by an explicit unimodular basis). **The Eisenstein `E₈` is a `(1, 1, 3, 3)`-polarized `E_ρ⁴`.**
+  - Its automorphism group `Aut(E₈, ω)` has order 155520. This is the Shephard–Todd group `G₃₂`.
+  - Its principal neighbours are standard.
+    - `E₈/θE₈ = 𝔽₃⁴` has 80 nonzero classes, and each holds exactly 3 roots: `r`, `ωr` and `ω²r`.
+    - So each of the 40 principal `ℤ[ω]`-overlattices `E₈ + θ⁻¹U` (`U` a Lagrangian plane) contains a
+      vector `θ⁻¹r` of norm 1.
+    - It therefore splits off a `ℤ[ω]` and is `ℤ[ω]⁴`.
+- **No exception before genus six.**
+  - A unimodular Hermitian `ℤ[ω]`-lattice with no vector of norm 1 has a trace form of determinant
+    `3^g` and minimum `≥ 4`. That needs `γ_{2g} ≥ 4/√3`.
+  - Hermite's constants are smaller for `2g ≤ 8`: `γ^{2g} = 4/3, 4, 64/3, 256` against `(16/3)^g`.
+  - So every frame at `ρ` is realised for `g ≤ 4`, by an elementary argument.
+  - For `g = 5` we rely on Feit's classification (*Some lattices over `ℚ(√−3)`*, J. Algebra 52, 1978):
+    all unimodular Hermitian `ℤ[ω]`-lattices of rank `≤ 5` are standard.
+- **The Coxeter–Todd frame (genus six).**
+  - The lattice: `K₁₂ = {y ∈ ℤ[ω]⁶ : all y_i congruent mod θ, Σ y_i ≡ 0 (mod 3)}` with `h = h_std/3`.
+    It has determinant `3⁶`, `E`-determinant 1, and 756 minimal vectors of norm 4.
+  - The frame `k12Frame` comes from a symplectic basis made of minimal vectors. Its diagonal is all
+    `4`, and `3G = BᵀG₀B` for the coordinate matrix `B`.
+  - **It is not realised** (`k12Frame_not_mem_hexRealFrames`). A vector of norm `2` would have
+    `Σ |y_i|² = 3`, and both shapes are excluded:
+    - if `θ ∤ y_i`, every `|y_i|² ≡ 1 (mod 3)` and the sum is `≥ 6`;
+    - if `θ ∣ y_i`, a single `|y_i|² = 3` is forbidden by `Σ y_i ≡ 0 (mod 3)`.
+
+    In Lean this is `eisNorm_sum_ne_three`, using `N(a + bω) ≡ (a + b)² (mod 3)`, together with the
+    identity `3·xᵀGx = 2·Σ N(y_i)` (`three_mul_k12Frame_norm`).
+  - `U(K₁₂) = Aut(G, J)` has order 39191040. This is Mitchell's group `G₃₄ = 6·PSU₄(3)·2` (Mitchell
+    1914; Conway–Sloane 1983). `Aut(G)` has order 78382080. Every generator, and `ω`, fixes `Z` exactly.
+  - Classical: this principally polarized sixfold is Grushevsky's **Coxeter–Todd abelian sixfold**
+    (arXiv:2611.02013, 1 Nov 2026), written there as `E_ρ⁶/(ℤ/3)⁶`.
+    - He proves it is indecomposable and not a Jacobian (`Sing Θ` is 252 ordinary double points in
+      `A[3]`).
+    - He proves that **no even theta constant vanishes**.
+    - He uses it against the strong `Γ₀₀` conjecture and the big Schottky conjecture.
+  - So the "Jacobian test" at `ρ` has been done, by him.
+  - Our frame is the same lattice, Feit's `U₆`, with a symplectic basis, and the same is true of the
+    non-realisation.
+  - At `i` the analogue was Varley's fourfold, which has ten vanishing thetanulls. At `ρ` none vanish.
+- **Theta constants at the Coxeter–Todd point (ours; we did not find these in the parts of
+  arXiv:2611.02013 we could read).**
+  - The orbits of `U(K₁₂)` on the 2080 even characteristics have sizes 1, 378 and 1701. `ω` fixes only
+    the zero characteristic. In this basis the zero characteristic is `h mod 2`, since every
+    `G_ii ≡ 0 (mod 4)`.
+  - Numerically, `|θ|² = (1, 1/3, 1/9)·|θ₀|²` on these orbits, to 15 digits, with no zeros. This
+    agrees with Grushevsky's theorem.
+  - Step 1 of §11.17 carries over with `S = G/√3`. `|θ_m|²` is the theta series of `K₁₂` at the
+    self-dual point `τ* = i/(2√3)`, signed by `q_m`.
+  - The classes are `K₁₂/2K₁₂ = 1 + 378 + 2016 + 1701`: norms 0, 4, 6, 8, with 1, 2, 2, 12 vectors of
+    least norm. The signed counts `(n₄, n₆, n₈)` are:
+    - `(378, −2016, 1701)` on the orbit of 1;
+    - `(58, 32, −27)` on the orbit of 378;
+    - `(−6, 32, 37)` on the orbit of 1701.
+  - `K₁₂` is 3-modular (`K₁₂* = θ⁻¹K₁₂`). So Poisson summation at `τ*` makes the coset vector
+    `(T₀, T₄, T₆, T₈)` a Hadamard eigenvector with eigenvalue 64: `T₀ = 6T₄ + 32T₆ + 27T₈`. This is
+    the same relation as the vanishing of the odd thetanulls.
+  - The vector `(711, 39, 9, 7)` satisfies it and gives `|θ|² ∝ 9216 : 3072 : 1024 = 1 : 1/3 : 1/9`.
+    The numerically extracted `T/T₀` agree with it to 8 digits.
+  - The modular input is `Θ_{K₁₂} = a⁶ − (4/3)a³c³ + (4/3)c⁶` (Borwein's cubic `a`, `c`; Sturm bound 2;
+    checked to `q⁹`).
+    - `a` vanishes at the elliptic point `τ₀ = τ* + 1/2 = (3 + √−3)/6` of `Γ₀(3)`.
+    - `Θ(τ*)/Θ(4τ*) = 64` (self-duality).
+    - `Θ(τ₀)/Θ(4τ*) = 1024/79`, to 40 digits.
+- **Genus eight.**
+  - `E₈ ⊗ ℤ[ω]` gives the frame `G = (2C −1; −1 2C⁻¹)`. It has no vector of norm 2, and its 720
+    vectors of norm 4 are root ⊗ unit.
+  - `h(u + vω) = ½(|u|² + |v|² + |u − v|²)`, so its minimum is 2. This is "`E₈` at `ρ`" in the tensor
+    sense: `E_ρ ⊗ E₈`.
+- **Links of ours to classical results.**
+  - The frame language identifies Varley's fourfold (at `i`) and Grushevsky's Coxeter–Todd sixfold
+    (at `ρ`) as the first unrealised frames. In both cases non-realisation is one congruence argument
+    on a single vector.
+  - The Poisson step turns Grushevsky's "no even thetanull vanishes" into signed class sums of
+    `K₁₂/2K₁₂`. The magnitudes come out as powers of 3, `3^{−h(d)/2}`, where `h(d) = 0, 2, 4` is the
+    least norm in the class `d` attached to the characteristic.
+- **Open.**
+  - A proof of `1 : 1/3 : 1/9`. The Hadamard relation is proved, but two further relations are
+    needed: two CM values, e.g. `Θ(τ₀)/Θ(4τ*) = 1024/79` and one more. The likely route is the
+    isogeny `K₁₂ ⊂ ℤ[ω]⁶` (degree `3⁶`), which reduces every coset series to the cubic theta
+    functions `a`, `b`, `c`.
+  - The phases of the theta constants, and the second-order theta constants (Grushevsky's `T_g`).
+  - In Lean: the period map, the group `G₃₄`, and `E₈ ⊗ ℤ[ω]` (positivity of `E₈` needed).

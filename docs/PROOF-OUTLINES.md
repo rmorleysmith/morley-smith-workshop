@@ -6089,3 +6089,30 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
     - `|θ|² = (E₄(i)/2)(1 + A/24)` with `A = 8, 40, −24`.
     - Riemann's relation at the orbit of 6: `16 = s₆ + s·s₁₂₀`, `|s₆| ≤ 6`, so `s` is real.
     - Then the arithmetic of §11.16(d).
+24. Frames at `ρ` (`Hub/HexFrames.lean`, CS-FRAMES §11.18, 3 Dec 2026).
+    - `IsHexFrame.conj`: `(MGMᵀ)J(MGMᵀ) = MG(MᵀJM)GMᵀ` (`SymplecticGroup.mem_iff'`), then
+      `MJMᵀ = J` (`mem_iff`). Parity: `MGMᵀ − J = M(G − J)Mᵀ`.
+    - Base point: `fromBlocks_multiply`, then `congr 1 <;> simp <;> norm_num`. Parity by `fromBlocks_add`
+      and `fromBlocks_neg`.
+    - Norm-2 vector: `y = JMJe` has `Mᵀy = −e` (`mulVec_mulVec`, `J_squared`). Then
+      `y·(MG₀Mᵀ)y = (Mᵀy)·G₀(Mᵀy)` by `← mulVec_mulVec`, `dotProduct_mulVec` and `← mulVec_transpose`,
+      after `generalize` of `y`. The entry `G₀(e, e) = 2` needs a separate `simp [Matrix.ofNat_apply]`.
+    - Unimodular obstruction: `J = (HG)J(GH) = H(GJG)H = 3·HJH`. At the entry `(inl i, inr i)` this is
+      `−1 = 3·…`, then `omega`. `GH = 1` comes from `mul_eq_one_comm`.
+    - `E₈`: an explicit `C⁻¹` (`decide`), then `submatrix_mul_equiv` and `submatrix_one_equiv` through
+      `reindex`.
+    - `(1, 1, 3, 3)`: `W` is the product of the Coxeter elements `s_α s_β` of four orthogonal `A₂`'s,
+      found by root search. The symplectic basis comes from a reduction that splits off `e, f` with
+      `A(e, f) = −d`, `d` the least nonzero value. Everything is checked by `decide`.
+    - `eisNorm_facts`:
+      - `4N = (2a − b)² + 3b²` (`nlinarith`);
+      - mod 3 via `ZMod 3` and `decide` on `x + y = 0 → N = 0` and `x + y ≠ 0 → N = 1`, with
+        `ZMod.intCast_zmod_eq_zero_iff_dvd` and `ZMod.intCast_eq_intCast_iff'`.
+    - `eisNorm_sum_ne_three`: one big `omega` with 12 implications timed out. Finset reasoning instead:
+      - if all `3 ∣ N_i`, pick `k` with `N_k ≠ 0` (`Finset.sum_pair`,
+        `sum_le_sum_of_subset_of_nonneg`); the other coordinates are 0, and
+        `Finset.sum_eq_single` gives `3 ∣ a_k, b_k`, hence `9 ∣ N_k = 3`;
+      - otherwise each `N_i ≥ 1` (`Finset.sum_le_sum`).
+    - `k12Frame`: `isHexFrame` by `decide` (12 × 12). `three_mul_k12Frame_norm` by `simp [dotProduct,
+      mulVec, Fintype.sum_sum_type, Fin.sum_univ_six, …]; ring`; the congruences by `fin_cases` and
+      `omega`.

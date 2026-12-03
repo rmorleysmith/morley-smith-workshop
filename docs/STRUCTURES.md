@@ -656,8 +656,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Elliptic fixed points of `Sp(2g, ℤ)` (Gottschling 1961 for `g = 2`).
 - **Could parallel.**
   - Over `ℤ[ρ]` (the hexagonal frames), the same question is about principal polarizations on `E_ρ^g`.
-    `E₈` is also a `ℤ[ρ]`-lattice (the Eisenstein `E₈`), so the first exception there should be in
-    genus four as well.
+    The prediction made here, that the Eisenstein `E₈` would give the first exception in genus four, was
+    wrong. The Eisenstein `E₈` carries a `(1, 1, 3, 3)` polarization, not a principal one. The first
+    exception at `ρ` is the Coxeter–Todd lattice in genus six (1.36).
   - The Schottky form (S44) at the `E₈` point decides whether that polarized `E_i⁴` is a Jacobian.
     Done in 1.35: it is Varley's fourfold, not a Jacobian.
 
@@ -695,11 +696,64 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `d = 4` is our tangent space `ℂ⁴`.
   - Shephard–Todd, `G₃₁` and `G₃₂`.
 - **Could parallel.**
-  - The Eisenstein `E₈` at `ρ`: a fourfold with automorphism group `G₃₂`.
+  - The Eisenstein `E₈` at `ρ`: a fourfold with automorphism group `G₃₂`, but `(1, 1, 3, 3)`-polarized.
+    The principal analogue at `ρ` is the Coxeter–Todd sixfold (1.36).
   - The Leech lattice with its `i` (Beauville, Example 2): a Gaussian polarization on `E_i^{12}`.
   - Step 1 of CS-FRAMES §11.17 (`|θ_m|²` as a signed lattice theta series at `i/2`) works for every
     frame. It should give the thetanulls of the Eisenstein `E₈` and of the genus-six frames the same
     way.
+
+### 1.36 Frames at `ρ`: the Eisenstein `E₈` is not principal; the Coxeter–Todd sixfold (3 Dec 2026)
+- **Statement.**
+  - A hexagonal frame is an integral symmetric `G` with `G J G = 3J` and `G ≡ J (mod 2)`.
+    - Equivalently, it is a principal polarization on `E_ρ^g`: a unimodular Hermitian `ℤ[ω]`-lattice
+      with a symplectic basis.
+    - The real Gram matrix is `S = G/√3`.
+    - The realised frames are `M G₀ Mᵀ` with `G₀ = (2 −1; −1 2)`, the base point `ρ·1`.
+  - A realised frame has a vector of norm `2`. A unimodular `G` is never a frame, since a frame has
+    `det G = ±3^g`.
+  - The Eisenstein `E₈` (`E₈` with a fixed-point-free `ω`) is a `(1, 1, 3, 3)`-polarized `E_ρ⁴`, with
+    automorphism group `G₃₂`. Its principal neighbours are all `ℤ[ω]⁴`.
+  - Every frame at `ρ` is realised for `g ≤ 5`: for `g ≤ 4` by Hermite's constants, for `g = 5` by
+    Feit.
+  - The first unrealised frame is the Coxeter–Todd lattice `K₁₂` in genus six.
+    - Its automorphism group is `G₃₄` (order 39191040).
+    - The period point lies in `M₆(ℚ(√−3))`.
+    - No thetanull vanishes there. Numerically `|θ|² = 1 : 1/3 : 1/9` on the orbits of sizes 1, 378 and
+      1701 of the even characteristics.
+  - `E₈ ⊗ ℤ[ω]` is an unrealised frame in genus eight.
+- **Status.**
+  - In Lean (`Hub/HexFrames.lean`, standard axioms):
+    - the definitions, and the action of `Sp(2g, ℤ)`;
+    - the norm-2 vector of realised frames;
+    - the unimodular obstruction and `E₈`;
+    - the certificate for `(1, 1, 3, 3)`;
+    - `k12Frame` as a frame, and its non-realisation.
+  - Asserted (`scripts/numerics/frames_eisenstein.py`):
+    - the group orders;
+    - `Z` exact;
+    - the orbits;
+    - the class sums of `K₁₂/2K₁₂`;
+    - the Hadamard relation `T₀ = 6T₄ + 32T₆ + 27T₈`;
+    - `Θ_{K₁₂} = a⁶ − (4/3)a³c³ + (4/3)c⁶`.
+  - Printed only: the theta constants and `Θ(τ₀)/Θ(4τ*) = 1024/79`.
+  - Open: a proof of `1 : 1/3 : 1/9` (two CM values).
+
+  Account in CS-FRAMES §11.18.
+- **Classical link.**
+  - Grushevsky, *The Coxeter–Todd abelian sixfold, `Γ₀₀`, and big Schottky* (arXiv:2611.02013,
+    1 Nov 2026): this sixfold, not a Jacobian, no even thetanull vanishing.
+  - Feit (1978): unimodular Hermitian `ℤ[ω]`-lattices up to rank 12, where this lattice is `U₆`.
+  - Coxeter–Todd (1953).
+  - Mitchell (1914); Conway–Sloane (1983), `6·PSU₄(3)·2`.
+  - Shephard–Todd, `G₃₂` and `G₃₄`.
+  - Hermite's constants up to dimension 8 (Blichfeldt).
+- **Could parallel.**
+  - The isogeny `K₁₂ ⊂ ℤ[ω]⁶` of degree `3⁶` against the cubic theta functions of S54/S56 (`a`, `b`,
+    `c`, the hexagonal rungs). This should prove `1 : 1/3 : 1/9`.
+  - The pair Varley (`i`, genus 4, `G₃₁`) and Coxeter–Todd (`ρ`, genus 6, `G₃₄`) as the first
+    unrealised frames of the two CM points.
+  - The Leech lattice over `ℤ[ω]` (rank 12) as a frame in genus 12.
 
 ## 2. Index of earlier key facts
 
