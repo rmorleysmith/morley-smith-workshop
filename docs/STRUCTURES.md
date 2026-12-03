@@ -577,6 +577,30 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   formula.
 - **Could parallel.** Frame counts weighted by `μ_K` and classes (`ψ`) as a mass formula for `U_g`.
 
+### 1.32 Glued energies: the glue is a ring class group (3 Dec 2026)
+- **Statement.**
+  - A glued energy, with characteristic polynomial `(x − n)q(x)` and not a block sum, is genus one and a
+    rank-two piece glued along `ℤ[i]/c`, where `c = uᴴu` for the eigenvector `u`.
+  - Every frame restricts on the eigenline to a genus-one frame (`|α|² = n(n + 4)`, every genus).
+  - The glue removes the units `(i, 1)`: scalars on the pieces agree modulo `c`.
+  - The parity of frame orbits is then a character of `Pic` of the fibre-product order. Its new part is
+    `Pic(ℤ[ci])`, the forms `x² + c²y²`, and the prime over 2 flips the parity.
+- **Status.** Asserted for `tr E ≤ 15` (`scripts/numerics/siegel_count_glued.py`). In Lean:
+  - `IsFrame.eigen_norm`;
+  - `frame_eigen_dotProduct`;
+  - `glue_dvd_sub`, `glued_unit_scalar`;
+  - `one_add_I_not_glued` (`Hub/GluedFrames.lean`).
+
+  The rule is proved by hand in CS-FRAMES §11.13.
+- **Classical link.**
+  - Lattice gluing (Nikulin, Conway–Sloane).
+  - Milnor squares for `Pic`.
+  - Ring class groups (Gauss, Cox).
+  - Quartic residue symbols: for `c = 7` the flip is `(d/7)₄`, since `(2/7) = +1`.
+- **Could parallel.**
+  - Iterated glues in higher genus (chains of eigenlines).
+  - The 2-part of `h(ℤ[ci])` (Rédei-type questions) as the order of the parity character.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

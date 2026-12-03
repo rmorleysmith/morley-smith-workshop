@@ -858,7 +858,7 @@ Asserted: `scripts/numerics/siegel_count_genus3.py`, 111 s. It covers `tr E ≤ 
   - Gauss's genus characters, here relative to a cubic field.
 - **Open.**
   - Glued energies (reducible but indecomposable) with two unit factors: ratios `¼` and `½`
-    (480 energies), not analysed.
+    (480 energies). Done in §11.13: the glue is a ring class group.
   - The class rule when `Cl(F) ≠ 1`, and in genus `g` with several unit factors.
   - The generating function: `Σ_E N₃(E)` through `ψ`-twisted theta series of `K/F`.
   - Lean: the block lemma (Sylvester, via Cayley–Hamilton): done in §11.12, for every split `a + b`.
@@ -983,4 +983,109 @@ for every split `g = a + b`.
 - **Open.**
   - Eichler's step in Lean, or the rank `≤ 7` classification, to close `realFrames = frames` on blocks.
   - Finiteness of `{𝒱 : IsFrame E 𝒱}`, and `N(E) = 4^g g!·#realFrames(E)` as an `ncard` statement.
-  - Glued genus-three energies, and the class rule when `Cl(F) ≠ 1`.
+  - The class rule when `Cl(F) ≠ 1`. (Glued genus-three energies: §11.13.)
+
+### 11.13 Glued energies: the glue is a ring class group (3 Dec 2026)
+Asserted: `scripts/numerics/siegel_count_glued.py`, 55 s. It covers `tr E ≤ 15`: 805 glued orbits,
+77280 energies, 202 frame orbits. Lean: `TauTrack/Hub/GluedFrames.lean`, standard axioms only, every
+genus where it says so.
+- **What glued means.**
+  - Let `E` have characteristic polynomial `(x − n)q(x)` with `q` irreducible, and let `E` not be a block
+    sum. As in §11.11, take `disc` odd and `charpoly ≡ x³ + 1 (mod 2)`: `n` is odd and `q ≡ x² + x + 1`.
+  - Let `u` be a primitive eigenvector, `Eu = nu`, and `c = uᴴu`. The lattice `ℤ[i]³` contains
+    `ℤ[i]u ⊕ u^⊥`, and the quotient is `ℤ[i]/c`: the map `x ↦ uᴴx` is onto because `u` is primitive.
+  - `c = 1` is a block sum along `u`. A glued energy is a genus-one piece `(n)` and a rank-two piece
+    `u^⊥`, glued along `ℤ[i]/c`, as in the gluing of lattices along discriminant groups.
+  - `E` acts on the glue `ℤ[i]/c` both as `n` (from the line) and through `q` (from the plane), so
+    `q(n)`, the resultant of `x − n` and `q`, kills it: `c ∣ q(n)`. Asserted: `c = |q(n)|` for 70368
+    energies, and `c` is a proper divisor for 6912.
+- **Genus one inside every eigenline (Lean, every genus).**
+  - `IsFrame.mulVec_eigen`: for a frame `𝒱` of `E` and `Eu = nu` with `n ∈ ℤ`, `𝒱ū` is again an
+    `n`-eigenvector (`E𝒱ū = 𝒱Ēū = n𝒱ū`). When the eigenspace is `ℤ[i]u`, `𝒱ū = αu`
+    (`exists_frame_eigen`).
+  - `IsFrame.eigen_norm`: **`αᾱ = n(n + 4)`**. So every frame restricts on each integral eigenline to a
+    genus-one frame of the eigenvalue: `𝒱𝒱ᴴu = |α|²u` and `E(E + 4)u = n(n + 4)u`.
+  - `frame_eigen_dotProduct`: `uᴴ(𝒱y) = α·(uᵀy)`, so `𝒱` carries the conjugate of `u^⊥` into `u^⊥`. On
+    that plane `𝒱` is `w₂ ∈ K₂ = ℚ(i)(θ)`, `q(θ) = 0` (asserted).
+  - On blocks this is the earlier splitting. On glued energies it is new: `α` is a Gaussian integer of
+    norm `n(n + 4)`, as for `SL₂(ℤ)` in genus one.
+- **The glue congruence (asserted).**
+  - Let `φ: ℤ[i][θ] → ℤ[i]/c` send `θ ↦ n`. Then `α ≡ κ·φ(w₂) (mod c)`, with `κ` fixed by `E` up to
+    `μ₄`. This holds for all 6144 energies where `α` and `w₂` are units at `c`.
+  - So the frames of a glued energy are the pairs (genus-one frame, frame of the plane) that agree on
+    the glue.
+- **The glue removes units.**
+  - On a block sum the unit `(i, 1, 1)` commutes with `E`. It turns the parity of one factor and not
+    the other, so every candidate keeps `¼` of its orbit: the block ratio `¼` of §11.11.
+  - `glue_dvd_sub` (Lean, every genus): **if `U` acts by the scalar `ζ₁` on `u` and by `ζ₂` on `u^⊥`, and
+    `u` is primitive, then `uᴴu ∣ ζ₁ − ζ₂`**. Scalars on the two pieces agree modulo the glue.
+  - `glued_unit_scalar`: for `uᴴu ≥ 3` and `ζ₁, ζ₂ ∈ μ₄`, this forces `ζ₁ = ζ₂`. Two units of `ℤ[i]`
+    differ by something of norm 2 or 4.
+  - Asserted: **the unitary matrices commuting with a glued `E` are exactly the scalars `μ₄`**, for all
+    805 orbits.
+  - So glued energies behave like irreducible ones. Observed `#good/#all`: `½` (4512 energies),
+    `0` (2400), `¼` (2016), `⅓` (480), `⅙` (288). The glued `¼` is half the candidate orbits in the good
+    class, not the block `¼`.
+- **The class rule with the glued order.**
+  - The commutant of `E` is the ring of pairs (scalar on the line, endomorphism of the plane) that
+    agree on the glue. When `ℤ[θ]` is maximal (all orbits with frames except six, `disc q = 45, 117`),
+    it is the fibre product `Λ = ℤ[i] ×_{ℤ[i]/c} O_{K₂}`: pairs `(a, b)` with `a ≡ φ(b) (mod c)`. Its roots
+    of unity are the diagonal `μ₄`.
+  - Milnor's Mayer–Vietoris sequence for a fibre product gives
+    `1 → (ℤ[i]/c)^× / (μ₄·φ(O_{K₂}^×)) → Pic(Λ) → Cl(K₂) → 1`.
+  - Modulo the classes from `F`, the new part is
+    `G = (ℤ[i]/c)^×/((ℤ/c)^×·μ₄) = Pic(ℤ[ci])`: the class group of the order of conductor `c` in
+    `ℚ(i)`. Its classes are the forms of discriminant `−4c²`, Gauss's `x² + c²y²`.
+  - Asserted: `φ(O_{K₂}^×) ⊂ (ℤ/c)^×μ₄`, and `|G| = h(ℤ[ci]) = (c/2)∏_{p | c}(1 − χ₋₄(p)/p)` for
+    `c = 3, 5, 7, 11, 15, 17, 19, 29, 41`.
+  - **The rule.** Take two frame orbits with ratio `w′/w`. Let `d₁ ∈ ℤ[i]` and `d₂O_{K₂}` be the
+    numerators of its two components, prime to `c`, and put `g = d₁/φ(d₂) ∈ G`.
+    - The parity statuses agree exactly when `g = 1`.
+    - They differ exactly when `g = [1 + i]`, the class of the prime over 2.
+    - Asserted on 75 pairs: 31 agree, 44 differ.
+    - Not tested: 20 pairs whose numerator meets `c` (`gcd(n(n + 4), c) = 5`), and 6 pairs where
+      `ℤ[θ]` is not maximal at `c` (`disc q = 117`, `c = 3`).
+  - So `N₃(E)/384 = 2·#{𝔫 : ψ(𝔫/𝔫₀) = ψ₀(E)}`, with `ψ` a character of `Pic(Λ)/i(Pic(Λ_F))` and
+    `ψ(1 + i) = −1`: the formula of §11.11, with `Λ` in place of `O_K`.
+  - **Proof.**
+    1. Steps 1–3 of §11.11 run unchanged with `Λ` in place of `O_K`:
+       - `Λ` is maximal at 2, since `disc` is odd.
+       - At the primes over `c` there are no new ambiguous classes. There `ℤ_ℓ[i]/ℤ_ℓ` is unramified or
+         split, so a norm-one unit of `Λ_ℓ` is `y/c(y)` with `y ∈ Λ_ℓ^×`.
+       - Write `λ₁ = y₁/ȳ₁` and `λ₂ = y₂/c(y₂)`. The glue gives `y₁ ≡ rφ(y₂)` with `r ∈ (ℤ/c)^×`; replace
+         `y₂` by `ry₂`.
+    2. Step 4: `[𝔓₁] ∉ i(Pic(Λ_F))`. Otherwise `π/c(π)` is a norm-one unit of `Λ`, hence diagonal
+       (`glued_unit_scalar`), with signs `(k, k)`. But its signs are `(1, 0)`.
+    3. In `G` the class of `𝔓₁` is that of `1 + i`. `one_add_I_not_glued` (Lean): for `c ≥ 2`,
+       `1 + i ≢ rζ (mod c)` for every `r ∈ ℤ` and `ζ ∈ μ₄`, because one coordinate of `1 + i − rζ` is 1. ∎
+- **Which residue symbol decides.**
+  - `(1 + i)² = 2i` lies in `(ℤ/c)^×μ₄`, so `[1 + i]` has order 2 in `G`. A character with
+    `ψ(1 + i) = −1` sees the 2-part of `Pic(ℤ[ci])`.
+  - For a prime `c = ℓ ≡ 3 (mod 4)`, `G = 𝔽_{ℓ²}^×/(𝔽_ℓ^×μ₄)` is cyclic of order `(ℓ + 1)/2`.
+    - **`ℓ ≡ 3 (mod 8)`**: `ψ(d) = (N d/ℓ)`, the Legendre symbol of the norm, and `(2/ℓ) = −1`. For
+      `ℓ = 3` the ring class field of `ℤ[3i]` is `ℚ(ζ₁₂)`; for `c = 5` (split) it is `ℚ(i, √5)`, with
+      `ψ(d) = (N d/5)` again.
+    - **`ℓ ≡ 7 (mod 8)`**: `(2/ℓ) = +1`, so no quadratic character sees the flip. For `ℓ = 7`,
+      `G = ℤ/4` and `ψ(d) = d^{12} = (d/7)₄`, the quartic residue symbol in `ℤ[i]`:
+      `(1 + i)^{12} = (2i)⁶ = −64 ≡ −1 (mod 7)`.
+    - In general the smallest such `ψ` has order the 2-part of `(ℓ + 1)/2`: `[1 + i]` is the element of
+      order 2 in the cyclic group `G`. For `ℓ = 31` that order is 16.
+  - **The parity of a glued frame count is read by a residue symbol of `ℤ[i]` at the glue modulus.**
+    Which symbol it is depends on how much of 2 divides `h(ℤ[ci])`.
+- **Classical links.**
+  - Gluing of lattices along discriminant groups (Witt; Nikulin 1979; Conway–Sloane).
+  - Fibre products of orders and Milnor's Mayer–Vietoris sequence for `Pic` (Milnor 1971).
+  - Ring class groups and forms of discriminant `−4c²` (Gauss; Cox, *Primes of the form x² + ny²*).
+  - Quadratic and quartic (biquadratic) residue symbols in `ℤ[i]` (Gauss 1828–32).
+  - The genus-one restriction is §11.0's `ℚ(i)` count, now inside every eigenline.
+- **Links of ours to classical results.**
+  - The parity ratios of §11.11 are reached by the class group of `ℤ[ci]`.
+  - The block/glued/irreducible trichotomy is the question whether `(i, 1)` lies in the commutant
+    order.
+- **Open.**
+  - Frames whose numerator meets `c` (`gcd(n(n + 4), c) > 1`). This needs the local structure of `Λ` at
+    the glue.
+  - Glue moduli where `ℤ[θ]` is not maximal.
+  - The glue congruence in Lean (the frame on `ℤ[i]/c`).
+  - The same analysis in genus `g` with several eigenlines: an iterated fibre product, and `Pic` of a
+    chain of glues.
