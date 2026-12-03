@@ -565,7 +565,14 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Tamagawa number conjecture: `h ↔ #Ш` (locally trivial torsors, `H¹`), `R_K ↔ R_A`, `w ↔ torsion of A
   and Â`, `r₁ + r₂ − 1 ↔ rank`. The `1/w` is a `1/#Aut` weight; in genus `g` it becomes
   `#U_g(O_K) = w^g·g!`.
-- **Status.** Classical; dictionary in docs/TAMAGAWA-DICTIONARY.md. `4^g·g!` in Lean (`ncard_unitary`).
+- **Status.** Classical; dictionary in docs/TAMAGAWA-DICTIONARY.md. In Lean (3 Dec 2026): `#U_g = w^g·g!`
+  for every ring with natural norms (`ncard_unitary_of_norm`), with `ℤ` (`2^g·g!`), `ℤ[i]` (`4^g·g!`,
+  `ncard_unitary`) and `ℤ[ρ]` (`6^g·g!`, `ncard_unitary_eisenstein`); `S₂(SL₂(ℤ)) = 0`
+  (`cuspForm_two_levelOne_eq_zero`, from Mathlib); `φ`'s degree-one Bell factor beside `τ`'s degree-two
+  one (`euler_factors_totient_tau`); the cusp as `𝔾_m` (`qParam_eq_qParam_iff`, `exists_qParam_eq`,
+  `qParam_image_halfPlane`); Tate's rule for 11a1, `c₁₁ = 5 = −v₁₁(j)` (`tate_rule_curve11a2`).
+  Already present before: Mathlib's dimension formula, TauCeti's `LSeries_totient`, the corpus's
+  `bell_tauAF` and `tamagawaNumberAt_curve11a2_primeEleven` (S48).
 - **Classical link.** Weil and Ono (Tamagawa numbers, tori); Bloch 1980; Bloch–Kato 1990; Siegel's mass
   formula.
 - **Could parallel.** Frame counts weighted by `μ_K` and classes (`ψ`) as a mass formula for `U_g`.
