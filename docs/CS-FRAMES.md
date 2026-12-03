@@ -909,8 +909,9 @@ for every split `g = a + b`.
     (genus two, `D` odd, §11.9).
 - **What this gives.**
   - `N_{a+b}(E_a ⊕ E_b) = C(a + b, a)·N_a(E_a)·N_b(E_b)` for disjoint spectra.
-  - It is in Lean up to two steps by hand. First, the fibres partition `{M : E(M) = E}`. Second, every
-    frame of each block is realised.
+  - This is now fully in Lean (§11.14, `ncard_energyFibre_fromBlocks`). Below is the route by hand that
+    was planned first. Its two steps were: the fibres partition `{M : E(M) = E}`, and every realised frame
+    of `E_a ⊕ E_b` has realised blocks.
   - The second step holds for `g ≤ 3` (§11.10). In every genus it follows from Eichler's theorem (1952):
     a positive definite lattice decomposes uniquely into indecomposable lattices.
     - A block frame gives `S = S_a ⊕ S_b` after reordering coordinates.
@@ -981,8 +982,11 @@ for every split `g = a + b`.
     - S66's `φ₁₀,₁ = η¹⁸ϑ₁²` shows this in the first Fourier–Jacobi coefficient: `ϑ₁(τ, z)²` vanishes to
       order 2 at `z = 0`.
 - **Open.**
-  - Eichler's step in Lean, or the rank `≤ 7` classification, to close `realFrames = frames` on blocks.
-  - Finiteness of `{𝒱 : IsFrame E 𝒱}`, and `N(E) = 4^g g!·#realFrames(E)` as an `ncard` statement.
+  - ~~Eichler's step in Lean~~ Done in §11.14 (`mem_realFrames_of_fromBlocks`).
+  - ~~Finiteness of `{𝒱 : IsFrame E 𝒱}`, and `N(E) = 4^g g!·#realFrames(E)` as an `ncard` statement~~
+    Done in §11.14 (`frames_finite`, `ncard_energyFibre`).
+  - Whether every frame is realised (`realFrames = frames`) in genus `≥ 4`. §11.10 has it for `g ≤ 3`.
+    The block count does not need it.
   - The class rule when `Cl(F) ≠ 1`. (Glued genus-three energies: §11.13.)
 
 ### 11.13 Glued energies: the glue is a ring class group (3 Dec 2026)
@@ -1089,3 +1093,67 @@ genus where it says so.
   - The glue congruence in Lean (the frame on `ℤ[i]/c`).
   - The same analysis in genus `g` with several eigenlines: an iterated fibre product, and `Pic` of a
     chain of glues.
+
+### 11.14 The full count `N(E)` in Lean (3 Dec 2026)
+Lean: `TauTrack/Hub/EnergyCount.lean`, `TauTrack/Hub/BlockRealise.lean`; standard axioms only. Every
+statement holds in every genus and for every split `g = a + b`. `N(E)` is the cardinality of
+`energyFibre E = {M ∈ Sp(2g, ℤ) : E(M) = E}`.
+- **Finiteness.**
+  - `sq_le_trace_energy`: every entry of `M ∈ Sp(2g, ℤ)` has `M_{kl}² ≤ tr E + 2g`. This is
+    `trace_energy` (`tr E = Σ M_{kl}² − 2g`) with all but one square dropped.
+  - `energyFibre_finite`: finitely many `M` have a given energy. Hence `realFrames_finite`.
+  - `normSq_le_of_isFrame`: every entry of a frame has `|𝒱_{ij}|² ≤ tr E(E + 4)`, the trace of
+    `𝒱𝒱ᴴ = E(E + 4)`.
+  - `frames_finite`: finitely many frames have a given energy, realised or not.
+- **The count in every genus.**
+  - `ncard_energyFibre`: `N(E) = 4^g·g!·#realFrames(E)`.
+  - `realFrames_eq_image`: the realised frames are the image of the energy fibre under `M ↦ 𝒱(M)`.
+  - The fibres of that map are cosets of the stabiliser, each of size `4^g·g!` (`ncard_fibre`), and they
+    partition the energy fibre.
+- **Eichler's step for `ℤ^{2g}`** (`mem_realFrames_of_fromBlocks`).
+  - If `𝒱_a ⊕ 𝒱_b` is a realised frame of `E_a ⊕ E_b`, then `𝒱_a` is a realised frame of `E_a` and
+    `𝒱_b` one of `E_b`. There is no hypothesis on the spectra.
+  - Proof, in six steps.
+    1. **The Gram matrix splits** (`gram_side`). `P̃ = E + 2` and `Q̃ = 𝒱` are block diagonal
+       (`Pt_gram`, `Qt_gram`). The real and imaginary parts of `P̃` and `Q̃` are sums and differences of
+       the four blocks of `S = MMᵀ`, so all four blocks vanish between the two parts.
+    2. **The columns split** (`col_split`). The rows of `M` are a basis of `ℤ^{2g}`, split into two
+       orthogonal families. Write the unit vector `e_j = x_a + x_b`, with `x_a` in the span of the
+       first family and `x_b` in the span of the second. Then `1 = |x_a|² + |x_b|²` with both terms
+       nonnegative integers, so one of them is `0`. Hence column `j` of `M` vanishes on one family of
+       rows.
+    3. **Pairs stay together** (`J_eq_zero_of_types`). `MᵀJM = J`, and `J` couples only indices on the
+       same side. So if column `j` belongs to one part and column `j′` to the other, then `J_{jj′} = 0`.
+       Since `J` pairs `x_j` with `y_j`, each pair `(x_j, y_j)` lies on one side.
+    4. **The sides have the right sizes** (`card_le_of_split`). The rows of the first family are
+       supported on the columns of the first part. Since `MN = 1`, that submatrix has a right inverse,
+       so by rank there are at most as many rows as columns. The same holds for the second family. Both
+       totals are `2g`, so the first part has exactly `2a` columns, in `a` pairs.
+    5. **A permutation makes `M` a block sum** (`exists_side_diagonal`, `exists_blocks_of_side`). A
+       permutation `σ` of `{1, …, g}`, applied to both halves, moves those `a` pairs to the first `a`
+       places. It lies in `Sp(2g, ℤ) ∩ O(2g)`, which is inside the stabiliser. So `Mσ` is symplectic
+       with the same Gram matrix, and therefore (`energyM_VtM_eq_iff`) it has the same energy and frame.
+       After this permutation the matrix does not couple the two parts.
+    6. **Each summand is symplectic** (`mem_symplecticGroup_blocks_iff`). A block sum is symplectic
+       exactly when both summands are. `energy_blocks`, `Vt_blocks` and `fromBlocks_inj` then read off
+       the energy and frame of each summand.
+- **The block count.**
+  - `realFrames_fromBlocks`: if `det χ_{E_a}(Ē_b) ≠ 0`, then
+    `realFrames(E_a ⊕ E_b) = realFrames(E_a) × realFrames(E_b)`.
+  - `ncard_energyFibre_fromBlocks`: **`N(E_a ⊕ E_b) = C(a + b, a)·N(E_a)·N(E_b)`**.
+  - Nothing is left to be done by hand. The proof does not use §11.10's "every frame is realised": the
+    count is stated for realised frames, and step 2 proves Eichler's step for them directly.
+- **Classical links.**
+  - Eichler (1952): a positive definite lattice decomposes uniquely into indecomposable lattices.
+    - The indecomposable summands of `ℤⁿ` are its `n` coordinate lines.
+    - Step 2 is the standard argument for this: a unit vector lies wholly in one of two orthogonal
+      summands.
+  - The binomial `C(a + b, a)` counts the choices of the `a` coordinates that carry the first part. This
+    is `ncard_unitary_sum`, `#U_{a+b} = C(a + b, a)·#U_a·#U_b`, seen on the group side.
+- **Links of ours to classical results.**
+  - Through frames, the block count is the `ℤ^{2g}` case of Eichler's unique decomposition.
+  - The disjoint-spectra hypothesis is used only to split all frames (Sylvester's lemma, §11.12). The
+    realised frames split by the lattice argument alone.
+- **Open.**
+  - Whether every frame is realised (`realFrames = frames`) in genus `≥ 4`.
+  - The glued and iterated-glue counts of §11.13 in Lean.

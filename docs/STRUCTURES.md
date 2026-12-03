@@ -601,6 +601,34 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Iterated glues in higher genus (chains of eigenlines).
   - The 2-part of `h(ℤ[ci])` (Rédei-type questions) as the order of the parity character.
 
+### 1.33 The full count `N(E)`: Eichler's step on `ℤ^{2g}` (3 Dec 2026)
+- **Statement.**
+  - In every genus, `N(E) = 4^g·g!·#realFrames(E)`. Finitely many `M` and finitely many frames have a
+    given energy.
+  - A realised block frame `𝒱_a ⊕ 𝒱_b` of `E_a ⊕ E_b` has realised blocks. Hence, for disjoint spectra,
+    `N(E_a ⊕ E_b) = C(a + b, a)·N(E_a)·N(E_b)`.
+  - Mechanism:
+    - The Gram matrix `MMᵀ` splits.
+    - Each unit vector of `ℤ^{2g}` lies wholly in one of the two orthogonal row spans, so the columns
+      split.
+    - `MᵀJM = J` keeps each column pair `(x_j, y_j)` on one side.
+    - A rank count fixes the sizes.
+    - A permutation in the stabiliser makes `M` a block sum.
+- **Status.** In Lean, standard axioms:
+  - `ncard_energyFibre`, `frames_finite` (`Hub/EnergyCount.lean`);
+  - `mem_realFrames_of_fromBlocks`, `realFrames_fromBlocks`, `ncard_energyFibre_fromBlocks`
+    (`Hub/BlockRealise.lean`).
+
+  Account in CS-FRAMES §11.14.
+- **Classical link.**
+  - Eichler (1952): positive definite lattices decompose uniquely, and for `ℤⁿ` the indecomposables
+    are the coordinate lines. The binomial is `#U_{a+b}/(#U_a·#U_b)`.
+- **Could parallel.**
+  - For `ℤ[ρ]` (hexagonal frames), the same argument with `μ₆` should give `6^g·g!` in place of
+    `4^g·g!`.
+  - For glued energies, the realised frames are not products. The fibre-product order of 1.32 then
+    replaces the binomial.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
