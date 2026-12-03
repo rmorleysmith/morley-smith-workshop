@@ -732,7 +732,7 @@ What holds for all `g`, what is proved, and where genus two is special.
     `Wᵀ = W + JE`, `EW = WĒ − E·JE` over `ℤ[i]`.
   - `norm_mod_four`.
   - The fibre `γ·U_g(ℤ[i])` (`fibre_eq_image`). `U_g(ℤ[i])` is the group of monomial matrices with
-    entries in `μ₄`, of order `4^g·g!`. The count is in Lean only for `g = 2` (32).
+    entries in `μ₄`, of order `4^g·g!`; in Lean for every `g` (`ncard_fibre`, §11.12).
 - **Which solutions come from some `M` (by hand).**
   - A parity solution `(E, 𝒱)` determines an integral, symmetric, positive, symplectic `S`. It comes
     from `M ∈ Sp(2g, ℤ)` exactly when the lattice `(ℤ^{2g}, S)` is isometric to `ℤ^{2g}`.
@@ -785,7 +785,7 @@ What holds for all `g`, what is proved, and where genus two is special.
 - **Open, in order.**
   1. Genus-three counts, to test the predicted genus character: done in §11.11.
   2. The non-maximal orders at 2 (`j ≥ 1`), using step 0's description of the parity class.
-  3. `ncard` of the fibre (`4^g g!`) in Lean for every `g`.
+  3. `ncard` of the fibre (`4^g g!`) in Lean for every `g`: done in §11.12.
   4. The `E₈`-type solutions from `g = 4` on: count them, or show which energies they reach.
 
 ### 11.11 Genus three: genus two inside, and a class-group character at 2 (3 Dec 2026)
@@ -861,4 +861,126 @@ Asserted: `scripts/numerics/siegel_count_genus3.py`, 111 s. It covers `tr E ≤ 
     (480 energies), not analysed.
   - The class rule when `Cl(F) ≠ 1`, and in genus `g` with several unit factors.
   - The generating function: `Σ_E N₃(E)` through `ψ`-twisted theta series of `K/F`.
-  - Lean: the block lemma (Sylvester, via Cayley–Hamilton).
+  - Lean: the block lemma (Sylvester, via Cayley–Hamilton): done in §11.12, for every split `a + b`.
+
+### 11.12 Every genus in Lean, and the commutative algebra behind it (3 Dec 2026)
+Lean: `TauTrack/Hub/FrameBlocks.lean`, `TauTrack/Hub/UnitaryCount.lean`; standard axioms only. Every
+statement is for an arbitrary finite index type, so it holds in every genus, and the block statements hold
+for every split `g = a + b`.
+- **Frames as a predicate.**
+  - `IsFrame E 𝒱` means `𝒱ᵀ = 𝒱`, `E𝒱 = 𝒱Ē`, `𝒱𝒱ᴴ = E(E + 4)` and `𝒱 ≡ E (mod 2)`.
+  - `isFrame_Vt`: every `M ∈ Sp(2g, ℤ)` gives a frame of its energy.
+  - `realFrames E` is the set of `𝒱(M)` with `E(M) = E`, and `realFrames_subset` puts it inside the
+    frames.
+- **Sylvester's lemma, over any commutative domain.**
+  - `aeval_mul_of_intertwine`: `AX = XB` implies `p(A)X = Xp(B)` for every polynomial `p`.
+  - `intertwine_eq_zero`: `AX = XB` and `det χ_A(B) ≠ 0` imply `X = 0`.
+  - Proof: Cayley–Hamilton gives `X·χ_A(B) = 0`. Multiplying by the adjugate gives
+    `det χ_A(B)·X = 0`.
+  - `det χ_A(B) = ±Res(χ_A, χ_B)`, which is nonzero exactly when `A` and `B` share no eigenvalue.
+  - For Hermitian `E_b`, `Ē_b = E_bᵀ` has the characteristic polynomial of `E_b`.
+- **Block energies.**
+  - `isFrame_fromBlocks_iff`: `𝒱_a ⊕ 𝒱_b` is a frame of `E_a ⊕ E_b` exactly when each block is a frame
+    of its energy.
+  - `isFrame_eq_fromBlocks`: if `det χ_{E_a}(Ē_b) ≠ 0`, every frame of `E_a ⊕ E_b` is block diagonal.
+    The upper off-diagonal block intertwines `E_a` with `Ē_b`; the lower one is its transpose.
+  - `frames_fromBlocks`, `ncard_frames_fromBlocks`: the frames of `E_a ⊕ E_b` are the products, and
+    `#𝒱(E_a ⊕ E_b) = #𝒱(E_a)·#𝒱(E_b)`.
+  - `ncard_frames_fromBlocks_scalar`: the case `E_b = k·1` with `χ_{E_a}(k) ≠ 0`. This is genus `g + 1`
+    from genus `g`, and §11.11's `E₂ ⊕ (n)`.
+- **The group side.**
+  - `mem_symplecticGroup_blocks`, `Pt_blocks`, `Qt_blocks`, `energy_blocks`, `Vt_blocks`: the block
+    embedding `Sp(2a, ℤ) × Sp(2b, ℤ) → Sp(2(a + b), ℤ)` carries `P̃`, `Q̃`, `E` and `𝒱` to block sums.
+  - `realFrames_fromBlocks_between`: for disjoint spectra,
+    `realFrames(E_a) × realFrames(E_b) ⊆ realFrames(E_a ⊕ E_b) ⊆ frames(E_a) × frames(E_b)`.
+- **Fibres in every genus.**
+  - `row_unit`, `unitary_eq_monomialU`: a unitary `U ∈ M_g(ℤ[i])` is monomial with entries in `μ₄`.
+    The norms along a row are nonnegative integers with sum 1.
+  - `ncard_unitary`: `#U_g(ℤ[i]) = 4^g·g!`.
+  - `ncard_stabiliser`, `ncard_fibre`: every fibre of `M ↦ (E, 𝒱)` on `Sp(2g, ℤ)` has `4^g·g!`
+    elements.
+  - `ncard_unitary_sum`: `#U_{a+b} = C(a + b, a)·#U_a·#U_b`.
+- **Units and parity.**
+  - `unit_smul_frame_eqs`: `u ∈ μ₄` preserves the first three frame equations.
+  - `parity_unit_orbit`: if `𝒱` and `i𝒱` both satisfy the parity, then `E = (1 + i)(iW − W′)`.
+  - `parity_unit_orbit_diag`: in that case every real diagonal entry of `E` is even.
+  - So when `E` has an odd diagonal entry, the parity keeps exactly `±𝒱` from each orbit `μ₄𝒱`. That is
+    at most half of the integral solutions, and exactly half when every orbit meets the parity class
+    (genus two, `D` odd, §11.9).
+- **What this gives.**
+  - `N_{a+b}(E_a ⊕ E_b) = C(a + b, a)·N_a(E_a)·N_b(E_b)` for disjoint spectra.
+  - It is in Lean up to two steps by hand. First, the fibres partition `{M : E(M) = E}`. Second, every
+    frame of each block is realised.
+  - The second step holds for `g ≤ 3` (§11.10). In every genus it follows from Eichler's theorem (1952):
+    a positive definite lattice decomposes uniquely into indecomposable lattices.
+    - A block frame gives `S = S_a ⊕ S_b` after reordering coordinates.
+    - If `S ≅ ℤ^{2g}`, then `S_a ≅ ℤ^{2a}`, since the indecomposable summands of `ℤⁿ` are its `n` lines.
+    - Then §11.10's converse gives `M_a ∈ Sp(2a, ℤ)` with `M_aM_aᵀ = S_a`, and `energy_Vt_eq_iff`
+      identifies its frame as `(E_a, 𝒱_a)`.
+- **The commutative algebra behind it.**
+  - Let `R = ℤ[i][x]`. The energy makes `ℤ[i]^g` an `R`-module `M_E`, with `x` acting by `E`.
+  - Since `Ē = Eᵀ`, `M_Ē` is the `ℤ[i]`-dual `M_E^∨` with the transposed action.
+  - So a frame is an `R`-linear map `M_E^∨ → M_E` (this is `E𝒱 = 𝒱Ē`). It is symmetric (`𝒱ᵀ = 𝒱`), and
+    it satisfies a norm equation and a parity condition.
+  - In this language the classical names line up as follows.
+  - **Hilbert's basis theorem (1890).**
+    - `R` is Noetherian, as a polynomial ring over a Noetherian ring, so every module of frames is
+      finitely generated.
+    - Hilbert proved the theorem in order to show that rings of invariants are finitely generated.
+    - The example nearest to us is Igusa's (1962, 1964): the ring of Siegel modular forms of degree two
+      is generated by `ψ₄, ψ₆, χ₁₀, χ₁₂, χ₃₅`. `χ₁₀` and `χ₁₂` are in Lean (S66).
+  - **Hilbert's syzygy theorem (1890).**
+    - Over a polynomial ring, every finitely generated module has a finite free resolution.
+    - For `M_E` the resolution is the characteristic matrix,
+      `0 → R^g --(x − E)--> R^g → M_E → 0` (Mathlib's `Matrix.charmatrix`).
+    - The determinant `χ_E` generates the Fitting ideal, and Cayley–Hamilton says that `χ_E` kills
+      `M_E`. The proof of Sylvester's lemma above uses exactly this: `χ_{E_a}` kills `M_{E_a}`, and on
+      `M_{Ē_b}` it acts with determinant `±Res(χ_{E_a}, χ_{E_b})`.
+    - For Igusa's ring, the one relation (`χ₃₅²` is a polynomial in the other four) is a syzygy. It gives
+      the Hilbert series `(1 + T³⁵)/((1 − T⁴)(1 − T⁶)(1 − T¹⁰)(1 − T¹²))`.
+  - **Krull–Remak–Schmidt** (Wedderburn, Remak, Krull, Schmidt, 1909–1928). This is the Krull that fits
+    here.
+    - Decomposition into indecomposables is unique for modules of finite length. It is also unique for
+      finitely generated modules over a complete local ring.
+    - A block energy is a decomposition `M_{E_a ⊕ E_b} = M_{E_a} ⊕ M_{E_b}`.
+    - Sylvester's lemma is the vanishing of `Hom_R` between summands whose annihilators `(χ_{E_a})` and
+      `(χ_{E_b})` are coprime over `ℚ(i)`. That is why frames split (`isFrame_eq_fromBlocks`).
+  - **Krull's intersection theorem (1938) and Artin–Rees (1956).**
+    - Let `I` be an ideal of a Noetherian ring and `N ⊆ M` finitely generated modules. Artin–Rees: the
+      `I`-adic topology of `M` induces that of `N`. Hence completion is exact. Krull: in the local
+      case, `⋂ IᵏM = 0`.
+    - With `I = (2)`, this lets §11.9 work over `O₂ = ℤ[i][e] ⊗ ℤ₂`: congruences mod `2^k` for all `k`
+      are a statement over the completion.
+    - Over the complete ring, Hensel lifts the factorisation of `χ_E mod 2`, and Krull–Schmidt holds
+      again. So `M_E ⊗ ℤ₂` splits along those factors, and `U(E)` lists the factors on which `E` is
+      invertible.
+  - **One engine.**
+    - Artin–Rees is Hilbert's basis theorem applied to the Rees algebra `⊕ Iᵏtᵏ`.
+    - Krull's intersection theorem is Artin–Rees plus Nakayama.
+    - The syzygy theorem and the rationality of Hilbert series come from the same Noetherian induction.
+    - The names rhyme because they belong to one theory: finitely generated modules over Noetherian
+      rings and their completions.
+  - **Where the rhyme breaks: class groups.**
+    - Over a Dedekind domain with nontrivial class group, Krull–Schmidt fails for lattices:
+      `𝔞 ⊕ 𝔟 ≅ O ⊕ 𝔞𝔟` (Steinitz, 1911–12).
+    - Locally everything decomposes uniquely; globally the pieces are determined only up to class.
+    - Latimer–MacDuffee (1933) is this statement for `M_E`: the energies with a given irreducible
+      characteristic polynomial correspond to ideal classes.
+    - The character `ψ` of §11.11 lives in this gap. At 2 the module splits into its unit factors,
+      each with its own `μ₄`, recorded by the signs `k_𝔭`. Globally only the diagonal `μ_K` acts.
+    - Whether a candidate's local signs can be matched is decided by its class in `Cl(K)/i(Cl(F))`.
+- **Genus `a` inside genus `a + b`, three ways.**
+  - Lattices: `E_a ⊕ E_b`. Frames split and fibres scale by `C(a + b, a)` (Lean).
+  - Groups: `Sp(2a) × Sp(2b) ⊂ Sp(2(a + b))`, fixing `iI_a × iI_b` (Lean, `mem_symplecticGroup_blocks`).
+  - Modular forms:
+    - Witt's operator restricts a Siegel form to the diagonal `diag(Z_a, Z_b)`. For Eisenstein series,
+      this is Garrett's pullback (S62, `GarrettPullback.lean`).
+    - Siegel's `Φ` goes down at the boundary instead (`Φ E⁽²⁾_k = E_k`, `SiegelEisenstein.lean`).
+    - In degree two, the `Sp(4, ℤ)`-orbit of the diagonal is the zero locus of `χ₁₀`, of order 2: the
+      products of elliptic curves (Igusa).
+    - S66's `φ₁₀,₁ = η¹⁸ϑ₁²` shows this in the first Fourier–Jacobi coefficient: `ϑ₁(τ, z)²` vanishes to
+      order 2 at `z = 0`.
+- **Open.**
+  - Eichler's step in Lean, or the rank `≤ 7` classification, to close `realFrames = frames` on blocks.
+  - Finiteness of `{𝒱 : IsFrame E 𝒱}`, and `N(E) = 4^g g!·#realFrames(E)` as an `ncard` statement.
+  - Glued genus-three energies, and the class rule when `Cl(F) ≠ 1`.

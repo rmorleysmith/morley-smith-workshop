@@ -513,7 +513,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Status.**
   - Asserted (`siegel_count_genus3.py`, `tr E ≤ 9` and shifted families).
   - The class rule is proved by hand (Hilbert 90, ambiguous classes; CS-FRAMES §11.11).
-  - Not in Lean.
+  - The block part is in Lean for every split `a + b` (1.30); the class rule is not.
 - **Classical link.**
   - Sylvester's equation; Hilbert 90.
   - Genus theory and Chevalley's ambiguous classes.
@@ -525,6 +525,40 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     - genus two: the criterion and the stabiliser;
     - genus three: an unramified class character.
   - The sign is set by a unit of `F`, as the S68 root numbers are set by local constants.
+
+### 1.30 Frames as module maps: blocks split in every genus (3 Dec 2026)
+- **Statement.**
+  - An energy `E` makes `ℤ[i]^g` a module `M_E` over `R = ℤ[i][x]`, and a frame is a symmetric
+    `R`-linear map `M_E^∨ → M_E` with a norm equation and a parity condition.
+  - Sylvester: if `E_a` and `E_b` share no eigenvalue, `Hom_R` between their modules vanishes. Every
+    frame of `E_a ⊕ E_b` is then a product of frames, and `#𝒱(E_a ⊕ E_b) = #𝒱(E_a)·#𝒱(E_b)`.
+  - `#U_g(ℤ[i]) = 4^g·g!` in every genus, so every fibre of `M ↦ (E, 𝒱)` has `4^g·g!` elements, and
+    `#U_{a+b} = C(a + b, a)·#U_a·#U_b`.
+  - The block embedding `Sp(2a, ℤ) × Sp(2b, ℤ) → Sp(2(a + b), ℤ)` carries energies and frames to block
+    sums.
+  - If `𝒱` and `i𝒱` both satisfy the parity, then `E ≡ 0 (mod 1 + i)`.
+- **Status.**
+  - Lean, every genus and every split: `Hub/FrameBlocks.lean`, `Hub/UnitaryCount.lean` (CS-FRAMES
+    §11.12).
+  - By hand: Eichler's unique decomposition gives "every frame of each block is realised" in every genus,
+    hence `N_{a+b}(E_a ⊕ E_b) = C(a + b, a)·N_a·N_b`. The rank `≤ 7` classification already gives it for
+    `g ≤ 3`.
+- **Classical link.**
+  - Sylvester's equation (1884), via Cayley–Hamilton; `det χ_A(B) = ±Res(χ_A, χ_B)`.
+  - Hilbert's syzygy theorem: `M_E` has the free resolution `x − E` (the characteristic matrix).
+  - Krull–Remak–Schmidt: block energies are direct-sum decompositions, unique over the 2-adic completion.
+    Krull's intersection theorem and Artin–Rees make the 2-adic completion faithful.
+  - Steinitz and Latimer–MacDuffee: globally the pieces are known only up to ideal class, which is where
+    the genus-three character `ψ` (1.29) lives.
+  - Eichler (1952): unique decomposition of positive definite lattices.
+  - Witt's restriction and Garrett's pullback (S62) on the modular-forms side. The diagonal of `ℍ₂` is
+    the zero locus of `χ₁₀` (Igusa), seen in `φ₁₀,₁ = η¹⁸ϑ₁²` (S66).
+- **Could parallel.**
+  - Hilbert's basis theorem for the ring of Siegel modular forms (Igusa's generators; `χ₃₅²` as the
+    syzygy) beside the module `M_E` of one energy. Both are finitely generated over a Noetherian ring.
+  - Artin–Rees is Hilbert's basis theorem for the Rees algebra. So the basis theorem, the syzygy theorem,
+    Krull and Artin–Rees are one engine, and class groups mark where local decomposition stops being
+    global.
 
 ## 2. Index of earlier key facts
 
