@@ -560,6 +560,16 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     Krull and Artin–Rees are one engine, and class groups mark where local decomposition stops being
     global.
 
+### 1.31 The class number formula is BSD for `𝔾_m` (3 Dec 2026)
+- **Statement.** Dedekind's formula and BSD are the weight-0 and weight-1 cases of the Bloch–Kato
+  Tamagawa number conjecture: `h ↔ #Ш` (locally trivial torsors, `H¹`), `R_K ↔ R_A`, `w ↔ torsion of A
+  and Â`, `r₁ + r₂ − 1 ↔ rank`. The `1/w` is a `1/#Aut` weight; in genus `g` it becomes
+  `#U_g(O_K) = w^g·g!`.
+- **Status.** Classical; dictionary in docs/TAMAGAWA-DICTIONARY.md. `4^g·g!` in Lean (`ncard_unitary`).
+- **Classical link.** Weil and Ono (Tamagawa numbers, tori); Bloch 1980; Bloch–Kato 1990; Siegel's mass
+  formula.
+- **Could parallel.** Frame counts weighted by `μ_K` and classes (`ψ`) as a mass formula for `U_g`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
