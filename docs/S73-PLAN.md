@@ -128,3 +128,63 @@ knot in `S³`), on which the geodesic flow of this file lives and where vortex s
    Ramanujan's `ζ(w)ζ(w−a)ζ(w−b)ζ(w−a−b)/ζ(2w−a−b)` (1916), so moment finiteness is an abscissa
    (criterion (i) of §5).
 4. The geodesic flow on `SL(2, ℤ)\SL(2, ℝ)` as the 3D frame for stage (a).
+
+## 7. Round 3: genus two, where the depth and the singularities are (4 Dec 2026)
+
+The owner's correction: the 2D orbifold cannot carry blow-up. The June step that gave depth was
+genus two, with `E₈ × E₈` heterotic as the model, the Gaussian and Eisenstein fields together as
+the setup, and the newform 11.4.a.a.
+
+**What the June files did (read 4 Dec 2026).** `PythonAndVisualizations/hsln_genus2.py`: the state is
+the period matrix `Z = diag(τ₁, τ₂)` on the diagonal slice of `ℍ₂`, with `F(Z) = F_A(τ₁)F_B(τ₂)`, so the
+gradient flow decouples (two tasks, no cross-talk). `siegel.py`: the genus-2 Siegel theta of `E₈` by
+representation numbers `r₂(T)`. Fugue `architecture.md`: "the off-diagonal opens a third dimension".
+`dna.py` / Fugue `05-repro/newform114_eisenstein_congruence.py`: the DNA is LMFDB 11.4.a.a, `T₂`
+polynomial `x² − 2x − 2`, coefficients in `ℚ(√3)`, and `a(n) ≡ σ₃(n) − σ₃(n/11) (mod 𝔭)`,
+`𝔭 = (61, √3 − 8)`.
+
+**The key fact.** The June diagonal `z = Z₁₂ = 0` is exactly the zero divisor of Igusa's `χ₁₀`: the
+Humbert surface `H₁` of products `E_τ × E_τ′`, the separating degeneration of a genus-2 curve.
+- Already in Lean: `S52/DiagonalVanishing.lean`, `apply_diag_eq_zero` (every degree-2 cusp form of
+  weight `< 12` vanishes on the diagonal); `S52/DiagonalTwelve.lean`, `exists_apply_diag_eq`
+  (weight 12 restricts to `c·Δ(τ)Δ(τ′)`); `Siegel/PhiTenForm.lean`, `chiTen` (Maass lift of
+  `φ_{10,1} = −η¹⁸ϑ₁²`, `A(1,1,1) = 1`). So `chiTen` vanishes on the June diagonal, in Lean now.
+- So the June genus-2 model ran on the singular locus itself; the off-diagonal `z` is the transverse
+  (third complex) direction, and the coupling between the two tasks is the distance from the
+  singularity.
+- Classical (from memory, to check against sources): `χ₁₀(τ, z, τ′) = −4π²·Δ(τ)Δ(τ′)·z² + O(z⁴)`
+  with Igusa's normalisation, so `1/χ₁₀` has a double pole along `H₁` with coefficient
+  `1/(Δ(τ)Δ(τ′))`. `1/χ₁₀` is the genus-2 chiral measure of the bosonic string (Belavin–Knizhnik
+  1986; Moore 1986) and the same `Ψ₁₀` sits in the denominator of the heterotic and superstring
+  two-loop measures (D'Hoker–Phong 2002). In the `N = 4` string it generates quarter-BPS dyon
+  degeneracies (Dijkgraaf–Verlinde–Verlinde 1997), and its double pole on `H₁` is a wall of marginal
+  stability, where a bound state splits into two halves: the decoupled June tasks.
+- `E₈ × E₈`: the genus-2 theta series of `E₈ ⊕ E₈` and `D₁₆⁺` agree (they first differ in genus 4, S72
+  `J⁽⁴⁾ ≠ 0`), so at genus two the two heterotic lattices give the same measure.
+
+**The field (terminology).** The "Gaussian and Eisenstein" setup is the biquadratic field
+`ℚ(i, √−3) = ℚ(ζ₁₂)` (degree 4, not quadratic): the compositum of the Gaussian field `ℚ(i)` and the
+Eisenstein field `ℚ(√−3)`, the S67 table. Its third quadratic subfield is `ℚ(√3)`
+(`√3 = −i·√−3`), which is the coefficient field of 11.4.a.a. The congruence prime 61 is `≡ 1 (mod 12)`,
+so it splits completely in `ℚ(ζ₁₂)`: mod 61, `i ≡ 11`, `√3 ≡ 8`, `√−3 ≡ 27`.
+
+**Blow-up in this frame (modelling).** The singularity is transverse: a field built from `1/χ₁₀`
+behaves like `z^{−2}` across `H₁`, and `χ₅` (the Gritsenko–Nikulin form with character, `χ₅² = χ₁₀`)
+like `z^{−1}`. In the two real transverse dimensions, `∫|z|^{−2}` over a disc diverges
+logarithmically: the `χ₅` field is exactly critical, the analogue of Leray's scaling. Conjecture
+(PHYSICS-LINKS C8): the June two-task flow, driven off the diagonal, is a toy for a cascade into a
+codimension-one singular locus with bounded energy in the tangential directions.
+
+**Lean targets, in order.**
+1. **Order two and the coefficient.** For a Jacobi form `φ` of weight `k`, even in `z`, with `φ(τ, 0) = 0`,
+   `∂_z²φ(τ, 0)` has weight `k + 2` (differentiate the Jacobi law twice at `z = 0`; the factor
+   `e(cmz²/(cτ + d))` contributes only against `φ(τ, 0) = 0`). For `χ₁₀`, each Fourier–Jacobi coefficient
+   gives a weight-12 cusp form, so `∂_z²χ₁₀(diag(τ, τ′)) = c·Δ(τ)Δ(τ′)` (as in `DiagonalTwelve`), and
+   `c ≠ 0` from `c(1, ±1) = 1` of `φ_{10,1}`. Consequence: `chiTen` vanishes to order exactly 2 on the
+   June diagonal.
+2. **Noether in genus two.** The charges of a free particle on `ℍ₂` (the moment map to
+   `sp(4, ℝ)* ≅ so(3, 2)`, the genus-two-is-orthogonal key fact), their two Casimirs, and the
+   involution `z ↦ −z` fixing `H₁`: the transverse parity is conserved.
+3. **11.4.a.a on the genus-2 side.** Find, with sources, which genus-2 object 11.4.a.a feeds
+   (candidate: a paramodular lift of level 11; to be checked, not assumed), and state the mod-61
+   congruence in Lean by Sturm (Sturm's bound is in the corpus, S55 toolkit).
