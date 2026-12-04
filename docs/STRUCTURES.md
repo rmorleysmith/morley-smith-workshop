@@ -971,6 +971,30 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Genus 3: the hyperelliptic involution and `χ₁₈`, as the next rung (not checked).
   - Account: `docs/GENUS-TWO-GOALS.md` §3.
 
+### 1.42 Half-integral weight carried by `θ` alone: `h·θ = φ(4τ, 0) + q·φ(4τ, 2τ)` (4 Dec 2026)
+
+- **Status.** Lean, `Siegel/PlusSpace.lean` (GENUS-TWO-GOALS P2 stage 1), standard axioms: `plusP_modular`,
+  `qser_discPart_mul_theta`, `differentiableOn_qser_discPart`, `qser_discPart_smul`, `qser_phiC0_smul`. Cusp
+  conditions, the converse map and Kohnen's isomorphism are not done.
+- **Statement.**
+  - For `φ ∈ J_{k,1}` with coefficients `c(4n − r²)`, let `h = Σ_{N ≡ 0, 3 (4)} c(N)q^N` and `θ = Σ q^{s²}`.
+  - `P(τ) = φ(4τ, 0) + q·φ(4τ, 2τ)` has integral weight `k` on `Γ₀(4)`: the values of `φ` at `z = 0` and at
+    the 2-torsion point `z = τ′/2` of `τ′ = 4τ`, moved by the modular and elliptic laws.
+  - `hθ = P`: the pairs `(N, s)` with `N ≡ −s² (mod 4)` come from the first term, those with
+    `N ≡ −(s − 1)²` from the second.
+  - So the half-integral weight sits entirely in `θ`: `h = P/θ`, and the square law `j² = χ₋₄(d)(cz + d)`
+    gives `h(γz) = j^{2k−1}h(z)` for even `k`.
+- **Classical link.** Eichler–Zagier (1985), Theorem 5.4 and §5 (the theta decomposition and
+  `J_{k,1} ≅ M⁺_{k−1/2}`); Kohnen (1980) for the plus space. The theta multiplier and its square law are
+  Tau Ceti's (Shimura 1973, (1.9)–(1.11)). Our link reaching the classical transformation law: it comes from
+  `φ` at two points and the square law only, with no square-root branch and no generators of `Γ₀(4)`.
+- **Could parallel.**
+  - Level `4N`: the same two evaluations should give weight 3/2 forms from index-`N` data (BSD option D,
+    HODGE-STATUS J).
+  - The parity: `z = 0` and `z = τ′/2` are two of the four points of `E_{τ′}` fixed by `[−1]`; the other two,
+    `1/2` and `(τ′ + 1)/2`, may give the other theta characteristics (1.41's ladder; not checked).
+  - Account: `docs/GENUS-TWO-GOALS.md` §4, P2.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

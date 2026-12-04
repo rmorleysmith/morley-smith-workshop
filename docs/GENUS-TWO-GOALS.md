@@ -13,7 +13,7 @@ It reaches Hodge only as a map of where classes appear (Humbert surfaces). Abeli
 
 Proposed order (not agreed), from §4:
 1. P1, the parity in genus two in Lean (small);
-2. P2, half-integral weight and the theta decomposition (one investment, four open items);
+2. P2, half-integral weight and the theta decomposition (one investment, four open items); stage 1 done 4 Dec 2026;
 3. P3 or P4, if wanted.
 
 ## 1. What genus two has now
@@ -90,7 +90,17 @@ Here "odd" means odd under the parity, and "normal derivative" means the derivat
   - The 16 theta characteristics of genus two split 10 even and 6 odd, and the parity of a characteristic is its Arf invariant (by `decide`).
   - `∂_z(η⁹ϑ)(τ, 0) = −2πη¹²` and `−(η⁹ϑ)² = φ_{10,1}`, both one line from today's file.
   - This gives the planned introduction a worked genus-two instance in which every statement except `χ₅` itself is in Lean.
-- **P2 — half-integral weight and the theta decomposition (medium to large; infrastructure).**
+- **P2 — half-integral weight and the theta decomposition (medium to large; infrastructure). Stage 1 done 4 Dec 2026: `Siegel/PlusSpace.lean`, standard axioms.**
+  - Stage 1 (done). For `φ ∈ J_{k,1}` with coefficients `c(4n − r²)`, put `h = Σ c(N)q^N` over `N ≡ 0, 3 (mod 4)` (`qser (discPart c₀)`).
+    - `plusP φ τ = φ(4τ, 0) + q·φ(4τ, 2τ)` has integral weight `k` on `Γ₀(4)` (`plusP_modular`), from the modular and elliptic laws of `φ` alone; the second term is `φ` at the 2-torsion point `z = τ′/2` of `τ′ = 4τ`.
+    - `h(τ)θ(τ) = plusP φ τ` with `θ = Σ q^{s²}` (`qser_discPart_mul_theta`), by the bijection `(n, r) ↦ (4n − r², r) ⊔ (4n − r², r + 1)` onto the pairs `(N, s)` with `N ≡ 0, 3 (mod 4)`.
+    - `h` is holomorphic on `ℍ` (`differentiableOn_qser_discPart`), with no growth hypothesis on `c`.
+    - For even `k` and `γ ∈ Γ₀(4)`: `h(γz) = j(γ, z)^{2k−1} h(z)`, with Tau Ceti's `j = θ(γz)/θ(z)` (`qser_discPart_smul`). Only the square law `j² = χ₋₄(d)(cz + d)` is used, so no square-root branch and no generators of `Γ₀(4)` appear.
+    - Example: `φ_{10,1}` gives `h = q³ + ⋯` of weight `19/2` (`qser_phiC0_smul`).
+  - Stage 2: the cusp conditions at the three cusps of `Γ₀(4)`, and a structure for `M⁺_{k−1/2}(Γ₀(4))` (none exists in the libraries; listing below).
+  - Stage 3: the converse, `h ↦ φ = h₀(τ)θ₀(τ, z) + h₁(τ)θ₁(τ, z)`, so `J_{k,1} ≅ M⁺_{k−1/2}` and the dimension equality G5 needs.
+  - Stage 4: level `4N` with a character (weight 3/2 for BSD option D and HODGE-STATUS J). `plusP_modular` should generalise with the same two laws.
+  - Stage 5: Kohnen's `S⁺_{k−1/2} ≅ S_{2k−2}` (large).
   - Modular forms of weight `k − 1/2` on `Γ₀(4)`, built on Tau Ceti's theta multiplier (`TauCeti/NumberTheory/ModularForms/JacobiTheta/Multiplier.lean`: `thetaAutomorphy`, its explicit formula and square law).
   - The theta decomposition of index-one Jacobi forms.
   - The map `J_{k,1} → M⁺_{k−1/2}`, `φ ↦ Σ c(N)q^N`.

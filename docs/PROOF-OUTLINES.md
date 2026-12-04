@@ -6317,6 +6317,23 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
       `charForm m x = q₀(x + m) + e(m)` with `q₀(x) = x′·x″` of Arf invariant 0, which is why the counts
       are 10 and 6.
     - Ladder: `deriv_const_mul` and `deriv_thetaOne_zero`; `phiTen_eq_neg_sq` by `ring`.
+34. Jacobi forms of index one to the plus space, the weight `k − ½` law (`Siegel/PlusSpace.lean`; 4 Dec 2026;
+    GENUS-TWO-GOALS P2 stage 1, STRUCTURES 1.42).
+    - `plusP_modular`: write `c = 4c′`. Then `4γτ = γ′(4τ)` with `γ′ = (a, 4b; c′, d)`; `φ.modular` at `z = 0`
+      gives the first term. At `z = 2(aτ + b)`, `a = 2l + 1` is odd (from `ad − 4bc′ = 1`), so
+      `2(aτ + b) = 4τ/2 + l·4τ + 2b` and `φ.elliptic` moves it to `4τ/2`. The exponents collapse by
+      `(aτ + b)/D + 4c′(aτ + b)²/D − (a² − 1)τ = τ + ab`, which is `1 + 4c′(aτ + b) = aD`.
+    - `qser_discPart_mul_theta`: `HasSum.sum` of `φ(4τ, 0)` and `q·φ(4τ, 2τ)` over `(ℤ × ℤ) ⊕ (ℤ × ℤ)`,
+      pushed through the injective `plusMap` (`Function.Injective.hasSum_iff`; off the range the term is 0 by
+      parity of `s` and `N mod 4`). Then `HasSum.mul` of `h` and `θ` and uniqueness. Absolute summability of `h`
+      comes from the `s = 0` slice of the plus family (`summable_norm_iff`, `Summable.comp_injective`).
+      Pitfall: `summable_mul_of_summable_norm hsN hθN` times out at `whnf`; give `R`, `f`, `g` explicitly.
+    - `differentiableOn_qser_discPart`: `h = plusP/θ` near each point; `φ.holo` composed with
+      `w ↦ (4w, 0)`, `(4w, 2w)` (state the composite with `have := …; exact this`).
+    - `qser_discPart_smul`: `j⁴ = (cz + d)²` from `thetaAutomorphy_sq_eq_kroneckerSym_mul` and
+      `kroneckerSym(−1, d)² = 1`; with `k = 2m`, `(cz + d)^k = j^{2k}`. Then `h(γz)·j·θ(z) = j^{2k}h(z)θ(z)`;
+      cancel `jθ(z) ≠ 0`.
+    - Build note: Tau Ceti's `JacobiTheta/Multiplier` had no `.olean`; `lake build` of that module first.
 
 ## S73 (b): dyadic shell model — energy identity and the moment blow-up step (4 Dec 2026)
 
