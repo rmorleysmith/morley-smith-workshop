@@ -6430,3 +6430,36 @@ normed algebra), so `HasDerivAt.mul` and `hasDerivAt_exp_smul_const` apply.
     form `J_{Z(t)}` with `X = 0`, `Y = R·diag(e^{at}, e^{bt})·Rᵀ` (step 10). If its transverse charge
     vanished, step 10 would keep it on `H₁`, against step 11 at `t = 1`. Done 4 Dec 2026 (standard
     axioms).
+
+### S73 target 3: `11.4.a.a ≡ E₄` modulo the prime `(61, √3 − 8)` (4 Dec 2026)
+
+Setting: `g = η(z)²η(11z)² = q − 2q² − q³ + 2q⁴ + …` (`eta11Form`, weight 2), `E₂* = E₂(z) − 11E₂(11z)
+= −10 − 24∑σ*(n)qⁿ` with `σ*(n) = σ(n) − 11σ(n/11)` (TauCeti's `correctedE2 11`), `E₄(z)`, `E₄(11z)`
+(Mathlib's `E₄`, TauCeti's `levelRaise`). All on `Γ₀(11)`; Sturm's bound for weight 4 is
+`4·12/12 = 4` (TauCeti's `eq_of_sturm_bound`, used as in `LevelEleven/Dimension.lean`).
+Numerics: `scripts/numerics/s73_eleven_four_mod61.py` (integer asserts to `n = 400`).
+1. **The weight-4 identity.** `61·E₂*² = 50·E₄(z) + 6050·E₄(11z) + 8064·g² − 1728·g·E₂*`.
+   Both sides lie in `M₄(Γ₀(11))`; compare `q⁰, …, q⁴` (products by `PowerSeries.coeff_mul`).
+2. **Integer coefficients.** With `G₂(n)`, `GE(n)`, `EE(n)` the integer convolutions of the
+   coefficients of `g·g`, `g·E₂*`, `E₂*·E₂*`, step 1 reads, for `n ≥ 1`,
+   `61·EE(n) = 12000σ₃(n) + 1452000σ₃(n/11) + 8064G₂(n) − 1728GE(n)`.
+3. **An integral basis from the mod-5 congruence.** `h = (6g² − gE₂*)/10` has integer
+   coefficients: `6G₂ − GE = 6G₂ + 10g + 24·(g ⋆ σ*)` is even, and modulo 5 it is
+   `G₂ − g ⋆ σ* = g ⋆ (g − σ*) ≡ 0`, by `a_n(g) ≡ σ*(n) (mod 5)` (`newform11_modEq_sigmaStar`,
+   `ElevenFive/Congruence.lean`). So the weight-2 Eisenstein congruence of `11a` makes the weight-4
+   lattice integral. `h = q + q² − q³ − 4q⁴ + q⁵ − 13q⁶ + …`.
+4. **The newform.** `f = h + √3·g² = q + (1 + √3)q² + (−1 − 4√3)q³ + …` (LMFDB 11.4.a.a, one
+   embedding; `S₄(Γ₀(11))` is the Galois orbit `{f, f^σ}`, `T₂` has `λ² − 2λ − 2`).
+5. **The congruence.** Reduce `ℤ[√3] → 𝔽₆₁`, `√3 ↦ 8` (`8² = 64 ≡ 3`). Then
+   `17280·(h(n) + 8G₂(n)) = 61·(EE(n) + 2304G₂(n)) − 12000σ₃(n) − 1452000σ₃(n/11)` by steps 2–3,
+   and modulo 61 (`17280 ≡ 17 ≡ −12000`, `1452000 ≡ −17`, and `121 ≡ −1`):
+   `a_n(f) ↦ h(n) + 8G₂(n) ≡ σ₃(n) − σ₃(n/11) (mod 61)` for every `n ≥ 1`.
+   Classical reading: the Eisenstein series `E₄(z) − E₄(11z)` has `U₁₁`-eigenvalue `11³ ≡ −11`, and
+   `61 = (11⁴ − 1)/240 = (11⁴ − 1)·|B₄|/8`; at weight 2 the same expression `(11² − 1)/24 = 5` is
+   Mazur's Eisenstein prime for `11a` (sources in `docs/S73-PLAN.md` §7.5).
+   Since `a₁₁(f) = −11·ε₁₁` must be `≡ −11`, the Atkin–Lehner sign is `ε₁₁ = +1`, the root number is
+   `+1`.
+6. **Eigenform.** `T₂f = (1 + √3)f` by Sturm (coefficients up to `q⁸`); every `T_n` commutes with
+   `T₂`, and the `(1 + √3)`-eigenspace of `T₂` is a line once `dim S₄(Γ₀(11)) = 2`; that dimension by
+   division: a cusp form `F` of weight 4 over `g` (no zeros in `ℍ`, order one step at each cusp) is
+   in `M₂(Γ₀(11)) = ℂE₂* ⊕ ℂg`, the S52 `EtaPairEigen` argument with weights `4 − 2`.
