@@ -188,3 +188,23 @@ codimension-one singular locus with bounded energy in the tangential directions.
 3. **11.4.a.a on the genus-2 side.** Find, with sources, which genus-2 object 11.4.a.a feeds
    (candidate: a paramodular lift of level 11; to be checked, not assumed), and state the mod-61
    congruence in Lean by Sturm (Sturm's bound is in the corpus, S55 toolkit).
+
+### 7.1 Target 1 done for the index-one slice (4 Dec 2026)
+
+`tau-track/TauTrack/S73/DiagonalOrderTwo.lean` (standard axioms, no sorry; outline in
+`docs/PROOF-OUTLINES.md`, "S73 round 3, target 1"):
+- `hasSum_deriv2_fjCoeff`: `∂_z²φ_c(τ, z)` termwise, for every degree-2 Siegel form;
+- `psi_modular`, `psiCusp`: if `φ_c(·, 0) = 0`, then `ψ_c = ∂_z²φ_c(·, 0)` is a level-one form of weight
+  `k + 2`, a cusp form when `F` is; `deriv_fjCoeff_zero`: `∂_zφ_c(τ, 0) = 0` for even `k`;
+- `chiTen_isCusp`: `χ₁₀` (the Maass lift `chiTen`) is a cusp form;
+- `psi_chiTen_two`, `orderTwo_chiTen`: **`∂_z²φ_{10,1}(τ, 0) = −8π²Δ(τ)`**, so
+  `φ_{10,1}(τ, z) = −4π²Δ(τ)z² + O(z⁴)`, with `−8π²Δ(τ) ≠ 0` on `ℍ`.
+
+So the index-one Fourier–Jacobi coefficient of `χ₁₀` vanishes on the June diagonal to order exactly
+two, with the transverse coefficient `Δ`. The constant `−8π²` comes from `A(1, ±1, 1) = 1` alone:
+`(2πi)²·(1 + 1)`.
+
+**Open (next):** the whole form, `∂_z²χ₁₀(diag(τ, τ′)) = −8π²Δ(τ)Δ(τ′)`. Each `ψ_c` is `λ_cΔ` already
+(weight 12); what remains is the termwise `z`-derivative of the full expansion
+`Σ_c φ_c(τ, z)e^{πicτ′}` and the swap `τ ↔ τ′` (as in `S52/DiagonalTwelve.exists_apply_diag_eq`) to show
+`Σ_c λ_c e^{πicτ′} = −8π²Δ(τ′)`.

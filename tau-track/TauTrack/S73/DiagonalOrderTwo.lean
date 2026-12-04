@@ -326,4 +326,318 @@ theorem deriv_fjCoeff_zero (hk : Even k) {τ : ℂ} (hτ : 0 < τ.im) :
   rw [e, neg_zero] at h
   linear_combination h / 2
 
+/-! ## `ψ_c` is a cusp form of weight `k + 2` -/
+
+/-- The series of `ψ_c`. -/
+noncomputable def psiSeries (τ : ℂ) : ℂ :=
+  ∑' M : {M : Matrix (Fin 2) (Fin 2) ℤ // M 1 1 = c}, F.coeff M.1 * (bC M.1 ^ 2 * fjTerm M.1 τ 0)
+
+theorem psi_eq_psiSeries {τ : ℂ} (hτ : 0 < τ.im) : psi F c τ = psiSeries F c τ :=
+  (hasSum_deriv2_fjCoeff F c hτ 0).tsum_eq.symm
+
+theorem coeff_zero_le (M : Matrix (Fin 2) (Fin 2) ℤ) (h : F.coeff M ≠ 0) : (0 : ℝ) ≤ M 0 0 := by
+  have := (F.posSemidef_of_coeff_ne_zero h).diag_nonneg (i := 0)
+  simpa [Matrix.map_apply] using this
+
+theorem norm_psiTerm (M : Matrix (Fin 2) (Fin 2) ℤ) (τ : ℂ) :
+    ‖F.coeff M * (bC M ^ 2 * fjTerm M τ 0)‖ =
+      ‖F.coeff M‖ * (π * |bR M|) ^ 2 * Real.exp (-(π * M 0 0 * τ.im)) := by
+  rw [norm_mul, norm_mul, norm_pow, norm_bC, norm_fjTerm_zero]; ring
+
+theorem differentiableOn_psiSeries {T : ℝ} (hT : 0 < T) :
+    DifferentiableOn ℂ (psiSeries F c) {τ | T < τ.im} := by
+  have hTI : 0 < ((T : ℂ) * I).im := by simpa using hT
+  have hs := summable_bound F c hTI 0 (j := 2) le_rfl
+  refine differentiableOn_tsum_of_summable_norm hs (fun M τ _ => ?_)
+    (isOpen_lt continuous_const Complex.continuous_im) (fun M τ hτ => ?_)
+  · unfold fjTerm
+    fun_prop
+  · rw [norm_psiTerm]
+    have hTi : ((T : ℂ) * I).im = T := by simp
+    rw [hTi, mul_zero, Real.exp_zero, mul_one]
+    by_cases ha : F.coeff M.1 = 0
+    · rw [ha, norm_zero, zero_mul, zero_mul, zero_mul]
+    · have h0 := coeff_zero_le F M.1 ha
+      have hτ' : T < τ.im := hτ
+      refine mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr ?_) (by positivity)
+      nlinarith [Real.pi_pos, mul_nonneg h0 (sub_nonneg.mpr hτ'.le)]
+
+/-- `ψ_c` is holomorphic on `ℍ`. -/
+theorem differentiableAt_psi {w : ℂ} (hw : 0 < w.im) : DifferentiableAt ℂ (psi F c) w := by
+  have hT : 0 < w.im / 2 := half_pos hw
+  have hU : {τ : ℂ | w.im / 2 < τ.im} ∈ 𝓝 w :=
+    (isOpen_lt continuous_const Complex.continuous_im).mem_nhds (by change w.im / 2 < w.im; linarith)
+  have hd := (differentiableOn_psiSeries F c hT).differentiableAt hU
+  refine hd.congr_of_eventuallyEq ?_
+  filter_upwards [hU] with τ hτ
+  exact psi_eq_psiSeries F c (lt_trans hT hτ)
+
+/-- **Decay of `ψ_c` for a cusp form.** -/
+theorem norm_psi_le (hF : F.IsCusp) {τ : ℂ} (hτ : 1 ≤ τ.im) :
+    ‖psi F c τ‖ ≤ Real.exp (-(π * (τ.im - 1))) *
+      ∑' M : {M : Matrix (Fin 2) (Fin 2) ℤ // M 1 1 = c},
+        ‖F.coeff M.1 * (bC M.1 ^ 2 * fjTerm M.1 I 0)‖ := by
+  have hτ0 : 0 < τ.im := by linarith
+  have h1 := (summable_norm_iff.mpr (hasSum_deriv2_fjCoeff F c hτ0 0).summable)
+  have h2 := (summable_norm_iff.mpr (hasSum_deriv2_fjCoeff F c (by simp : (0 : ℝ) < I.im) 0).summable)
+  rw [psi_eq_psiSeries F c hτ0, psiSeries, ← tsum_mul_left]
+  refine (norm_tsum_le_tsum_norm h1).trans (h1.tsum_le_tsum (fun M => ?_) (h2.mul_left _))
+  rw [norm_psiTerm, norm_psiTerm]
+  by_cases ha : F.coeff M.1 = 0
+  · rw [ha, norm_zero]; simp
+  · have hpos : (M.1.map (Int.cast : ℤ → ℝ)).PosDef := by
+      by_contra hn
+      exact ha (hF M.1 hn)
+    have h00 : (1 : ℝ) ≤ (M.1 0 0 : ℝ) := by
+      have h := hpos.diag_pos (i := 0)
+      simp only [Matrix.map_apply] at h
+      have hi : (0 : ℤ) < M.1 0 0 := by exact_mod_cast h
+      exact_mod_cast hi
+    have hI : (I : ℂ).im = 1 := Complex.I_im
+    rw [hI]
+    have key : Real.exp (-(π * M.1 0 0 * τ.im)) ≤
+        Real.exp (-(π * (τ.im - 1))) * Real.exp (-(π * M.1 0 0 * 1)) := by
+      rw [← Real.exp_add]
+      refine Real.exp_le_exp.mpr ?_
+      nlinarith [Real.pi_pos, mul_nonneg (sub_nonneg.mpr h00) (sub_nonneg.mpr hτ)]
+    calc ‖F.coeff M.1‖ * (π * |bR M.1|) ^ 2 * Real.exp (-(π * M.1 0 0 * τ.im))
+        ≤ ‖F.coeff M.1‖ * (π * |bR M.1|) ^ 2 *
+            (Real.exp (-(π * (τ.im - 1))) * Real.exp (-(π * M.1 0 0 * 1))) :=
+          mul_le_mul_of_nonneg_left key (by positivity)
+      _ = _ := by ring
+
+theorem isZeroAtImInfty_psi (hF : F.IsCusp) :
+    UpperHalfPlane.IsZeroAtImInfty (fun z : ℍ => psi F c z) := by
+  set S := ∑' M : {M : Matrix (Fin 2) (Fin 2) ℤ // M 1 1 = c},
+    ‖F.coeff M.1 * (bC M.1 ^ 2 * fjTerm M.1 I 0)‖
+  have hlim : Tendsto (fun z : ℍ ↦ Real.exp (-(π * (z.im - 1))) * S)
+      UpperHalfPlane.atImInfty (𝓝 0) := by
+    have h1 : Tendsto (fun t : ℝ ↦ Real.exp (-(π * (t - 1))) * S) atTop (𝓝 (0 * S)) := by
+      refine Tendsto.mul_const S (Real.tendsto_exp_atBot.comp ?_)
+      have h2 : Tendsto (fun t : ℝ ↦ π * (t - 1)) atTop atTop :=
+        (tendsto_atTop_add_const_right atTop (-1) tendsto_id).const_mul_atTop Real.pi_pos
+      exact tendsto_neg_atTop_atBot.comp h2
+    rw [zero_mul] at h1
+    exact h1.comp tendsto_comap
+  have hev : ∀ᶠ z : ℍ in UpperHalfPlane.atImInfty,
+      ‖psi F c z‖ ≤ Real.exp (-(π * (z.im - 1))) * S :=
+    (tendsto_comap.eventually (eventually_ge_atTop (1 : ℝ))).mono fun z hz ↦
+      norm_psi_le F c hF hz
+  exact squeeze_zero_norm' hev hlim
+
+theorem psi_slash (h0 : ∀ τ : ℂ, 0 < τ.im → fjCoeff F c τ 0 = 0) (γ : SL(2, ℤ)) :
+    (fun z : ℍ => psi F c z) ∣[k + 2] γ = fun z : ℍ => psi F c z := by
+  funext z
+  rw [SL_slash_apply, psi_modular F c h0 γ z, mul_right_comm,
+    ← zpow_add₀ (UpperHalfPlane.denom_ne_zero γ z)]
+  simp
+
+/-- **`ψ_c = ∂_z²φ_c(·, 0)` is a cusp form of weight `k + 2` and level one**, for a cusp form `F`
+whose Fourier–Jacobi coefficients vanish on `z = 0`. -/
+noncomputable def psiCusp (hF : F.IsCusp) (h0 : ∀ τ : ℂ, 0 < τ.im → fjCoeff F c τ 0 = 0) :
+    CuspForm 𝒮ℒ (k + 2) where
+  toFun := fun z : ℍ => psi F c z
+  slash_action_eq' := by
+    rintro g ⟨γ, rfl⟩
+    exact psi_slash F c h0 γ
+  holo' := by
+    rw [UpperHalfPlane.mdifferentiable_iff]
+    intro w hw
+    refine (differentiableAt_psi F c hw).differentiableWithinAt.congr (fun v hv => ?_) ?_
+    · simp only [Function.comp_apply]
+      rw [UpperHalfPlane.ofComplex_apply_of_im_pos hv]
+      rfl
+    · simp only [Function.comp_apply]
+      rw [UpperHalfPlane.ofComplex_apply_of_im_pos hw]
+      rfl
+  zero_at_cusps' := by
+    intro cc hc
+    rw [OnePoint.isZeroAt_iff_forall_SL2Z hc]
+    intro γ _
+    rw [psi_slash F c h0 γ]
+    exact isZeroAtImInfty_psi F c hF
+
+/-- `psiCusp` at a weight `w` equal to `k + 2`. -/
+noncomputable def psiCuspW (w : ℤ) (hw : k + 2 = w) (hF : F.IsCusp)
+    (h0 : ∀ τ : ℂ, 0 < τ.im → fjCoeff F c τ 0 = 0) : CuspForm 𝒮ℒ w :=
+  hw ▸ psiCusp F c hF h0
+
+theorem psiCuspW_apply (w : ℤ) (hw : k + 2 = w) (hF : F.IsCusp)
+    (h0 : ∀ τ : ℂ, 0 < τ.im → fjCoeff F c τ 0 = 0) (z : ℍ) :
+    psiCuspW F c w hw hF h0 z = psi F c z := by
+  subst hw; rfl
+
+theorem psiCusp_apply (hF : F.IsCusp) (h0 : ∀ τ : ℂ, 0 < τ.im → fjCoeff F c τ 0 = 0) (z : ℍ) :
+    psiCusp F c hF h0 z = psi F c z := rfl
+
+/-! ## `χ₁₀`: the index-one coefficient vanishes to order exactly two -/
+
+theorem discPart_phiC0_nonpos : ∀ N ≤ 0, discPart phiC0 N = 0 := by
+  intro N hN
+  unfold discPart
+  split_ifs
+  · exact phiC0_nonpos N hN
+  · rfl
+
+/-- **`χ₁₀` is a cusp form**: its coefficients vanish unless `n > 0` and `4nm − r² > 0`. -/
+theorem chiTen_isCusp : chiTen.IsCusp := by
+  intro M hM
+  by_contra hne
+  obtain ⟨t, rfl⟩ := mem_range_triMatrix (chiTen.isSymm_of_coeff_ne_zero hne)
+    (chiTen.even_of_coeff_ne_zero hne 0) (chiTen.even_of_coeff_ne_zero hne 1)
+  have hc : chiTen.coeff₂ t ≠ 0 := hne
+  rw [coeff₂_chiTen, maassG] at hc
+  split_ifs at hc with ht
+  · have hd : 0 < disc3 t := by
+      by_contra hd
+      exact hc (maassA_eq_zero_of_disc_nonpos 10 discPart_phiC0_nonpos (not_lt.mp hd))
+    apply hM
+    have e : (triMatrix t).map (Int.cast : ℤ → ℝ) =
+        !![((2 * t.1 : ℤ) : ℝ), (t.2.1 : ℝ); (t.2.1 : ℝ), ((2 * t.2.2 : ℤ) : ℝ)] := by
+      ext i j; fin_cases i <;> fin_cases j <;> simp [triMatrix]
+    rw [e]
+    have h2t : (0 : ℤ) < 2 * t.1 := by omega
+    refine posDef_two (by exact_mod_cast h2t) ?_
+    have : ((t.2.1 ^ 2 : ℤ) : ℝ) < ((2 * t.1 * (2 * t.2.2) : ℤ) : ℝ) := by
+      unfold disc3 at hd; exact_mod_cast (by nlinarith : t.2.1 ^ 2 < 2 * t.1 * (2 * t.2.2))
+    push_cast at this ⊢
+    linarith
+  · exact hc rfl
+
+theorem chiTen_fj_zero (c : ℤ) {τ : ℂ} (hτ : 0 < τ.im) : fjCoeff chiTen c τ 0 = 0 :=
+  fjCoeff_zero_right_eq_zero chiTen chiTen_isCusp (by norm_num) c hτ
+
+/-- The index-one coefficients `A(1, r, 1)`: `1` at `r = ±1`, `0` for `|r| ≥ 2`. -/
+theorem coeff₂_chiTen_one_neg : chiTen.coeff₂ (1, -1, 1) = 1 := by
+  rw [coeff₂_chiTen]
+  simp [maassG, maassA, cont3, disc3, discPart, phiC0_three]
+
+theorem coeff₂_chiTen_one_of_two_le {r : ℤ} (hr : 2 ≤ |r|) : chiTen.coeff₂ (1, r, 1) = 0 := by
+  rw [coeff₂_chiTen, maassG]
+  simp only [zero_lt_one, ↓reduceIte]
+  refine maassA_eq_zero_of_disc_nonpos 10 discPart_phiC0_nonpos ?_
+  unfold disc3
+  have : 4 ≤ r ^ 2 := by nlinarith [sq_abs r, abs_nonneg r]
+  simp only
+  linarith
+
+/-- The `q`-coefficients of `ψ₂` for `χ₁₀`. -/
+noncomputable def alpha (n : ℕ) : ℂ :=
+  ∑' r : ℤ, chiTen.coeff₂ ((n : ℤ), r, 1) * bC (triMatrix ((n : ℤ), r, 1)) ^ 2
+
+theorem bC_triMatrix (t : ℤ × ℤ × ℤ) : bC (triMatrix t) = π * I * (2 * t.2.1) := by
+  simp [bC, triMatrix]; ring
+
+theorem alpha_one : alpha 1 = -8 * π ^ 2 := by
+  have hs : ∀ r ∉ ({-1, 1} : Finset ℤ),
+      chiTen.coeff₂ (((1 : ℕ) : ℤ), r, 1) * bC (triMatrix (((1 : ℕ) : ℤ), r, 1)) ^ 2 = 0 := by
+    intro r hr
+    simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hr
+    rcases eq_or_ne r 0 with h0 | h0
+    · rw [bC_triMatrix, h0]; simp
+    · have h2 : 2 ≤ |r| := by
+        rcases le_or_gt 0 r with h | h
+        · rw [abs_of_nonneg h]; omega
+        · rw [abs_of_neg h]; omega
+      rw [Nat.cast_one, coeff₂_chiTen_one_of_two_le h2, zero_mul]
+  rw [alpha, tsum_eq_sum hs, Finset.sum_pair (by norm_num), Nat.cast_one, coeff₂_chiTen_one_neg,
+    coeff₂_chiTen_one, bC_triMatrix, bC_triMatrix]
+  push_cast
+  ring_nf
+  rw [I_sq]
+  ring
+
+/-- The index map `(n, r) ↦ (2n r; r 2)`. -/
+def idxTwo (p : ℕ × ℤ) : {M : Matrix (Fin 2) (Fin 2) ℤ // M 1 1 = 2} :=
+  ⟨triMatrix ((p.1 : ℤ), p.2, 1), by simp [triMatrix]⟩
+
+theorem idxTwo_injective : Function.Injective idxTwo := by
+  rintro ⟨n, r⟩ ⟨n', r'⟩ h
+  have h1 := triMatrix_injective (congrArg Subtype.val h)
+  simp only [Prod.mk.injEq, Nat.cast_inj] at h1
+  obtain ⟨rfl, rfl, -⟩ := h1
+  rfl
+
+theorem fjTerm_triMatrix (n : ℕ) (r : ℤ) (τ : ℍ) :
+    fjTerm (triMatrix ((n : ℤ), r, 1)) τ 0 = Function.Periodic.qParam 1 τ ^ n := by
+  rw [fjTerm, Function.Periodic.qParam, ← Complex.exp_natCast_mul]
+  congr 1
+  simp [triMatrix]
+  ring
+
+/-- **The `q`-expansion of `ψ₂` for `χ₁₀`**: `ψ₂(τ) = Σ_n α(n) qⁿ`. -/
+theorem hasSum_psi_chiTen_two (τ : ℍ) :
+    HasSum (fun n : ℕ => alpha n • Function.Periodic.qParam 1 τ ^ n) (psi chiTen 2 τ) := by
+  have h := hasSum_deriv2_fjCoeff chiTen 2 τ.im_pos 0
+  have hz : ∀ M ∉ Set.range idxTwo,
+      chiTen.coeff M.1 * (bC M.1 ^ 2 * fjTerm M.1 τ 0) = 0 := by
+    intro M hM
+    by_contra hne
+    have hc : chiTen.coeff M.1 ≠ 0 := left_ne_zero_of_mul hne
+    obtain ⟨t, ht⟩ := mem_range_triMatrix (chiTen.isSymm_of_coeff_ne_zero hc)
+      (chiTen.even_of_coeff_ne_zero hc 0) (chiTen.even_of_coeff_ne_zero hc 1)
+    have h11 : t.2.2 = 1 := by
+      have := M.2; rw [← ht] at this; simp [triMatrix] at this; omega
+    have h00 : 0 ≤ t.1 := by
+      have := coeff_zero_le chiTen M.1 hc; rw [← ht] at this; simp [triMatrix] at this
+      exact_mod_cast this
+    apply hM
+    refine ⟨(t.1.toNat, t.2.1), Subtype.ext ?_⟩
+    rw [← ht, idxTwo]
+    simp only [Int.toNat_of_nonneg h00, ← h11]
+  have hg := (idxTwo_injective.hasSum_iff hz).mpr h
+  have hsn : Summable fun p : ℕ × ℤ => ‖(fun M : {M : Matrix (Fin 2) (Fin 2) ℤ // M 1 1 = 2} =>
+      chiTen.coeff M.1 * (bC M.1 ^ 2 * fjTerm M.1 τ 0)) (idxTwo p)‖ :=
+    summable_norm_iff.mpr hg.summable
+  have hfib := hg.prod_fiberwise fun n => (hg.summable.prod_factor n).hasSum
+  convert hfib using 1
+  · funext n
+    simp only [Function.comp_apply, idxTwo, smul_eq_mul, fjTerm_triMatrix]
+    rw [alpha, ← tsum_mul_right]
+    refine tsum_congr fun r => ?_
+    rw [SiegelModularForm.coeff₂]
+    ring
+  · rfl
+
+/-- **`∂_z²φ_{10,1}(τ, 0) = −8π²Δ(τ)`.** -/
+theorem psi_chiTen_two (τ : ℍ) : psi chiTen 2 τ = -8 * π ^ 2 * CuspForm.discriminant τ := by
+  have h0 : ∀ τ : ℂ, 0 < τ.im → fjCoeff chiTen 2 τ 0 = 0 := fun τ hτ => chiTen_fj_zero 2 hτ
+  let P : CuspForm 𝒮ℒ 12 := psiCuspW chiTen 2 12 rfl chiTen_isCusp h0
+  obtain ⟨l, hl⟩ := CuspForm.exists_smul_discriminant_of_weight_eq_twelve P
+  have hP : ∀ τ : ℍ, P τ = l * CuspForm.discriminant τ := fun τ => by
+    rw [← hl]; rfl
+  -- the two `q`-expansions of `P`
+  have e1 : ∀ m, alpha m = (UpperHalfPlane.qExpansion 1 P).coeff m :=
+    ModularFormClass.qExpansion_coeff_unique one_pos one_mem_strictPeriods_SL
+      (fun τ => hasSum_psi_chiTen_two τ)
+  have e2 : ∀ m, l * (ramanujanTau m : ℂ) = (UpperHalfPlane.qExpansion 1 P).coeff m := by
+    refine ModularFormClass.qExpansion_coeff_unique one_pos one_mem_strictPeriods_SL
+      (fun τ => ?_)
+    have h := (ModularForm.hasSum_qExpansion (f := CuspForm.discriminant) one_pos
+      one_mem_strictPeriods_SL τ).mul_left l
+    rw [hP τ]
+    convert h using 1
+    funext m
+    rw [smul_eq_mul, CuspForm.coe_discriminant, TauTrack.ramanujanTau_spec]
+    ring
+  have hl1 : l = -8 * π ^ 2 := by
+    have := (e1 1).trans (e2 1).symm
+    rw [alpha_one, ramanujanTau_one] at this
+    simpa using this.symm
+  have := hP τ
+  rw [hl1, psiCuspW_apply] at this
+  exact this
+
+/-- **The index-one Fourier–Jacobi coefficient of `χ₁₀` vanishes to order exactly two on the
+diagonal**: `φ_{10,1}(τ, 0) = 0`, `∂_zφ_{10,1}(τ, 0) = 0`, `∂_z²φ_{10,1}(τ, 0) = −8π²Δ(τ) ≠ 0`. -/
+theorem orderTwo_chiTen (τ : ℍ) :
+    fjCoeff chiTen 2 τ 0 = 0 ∧ deriv (fun w => fjCoeff chiTen 2 τ w) 0 = 0 ∧
+      deriv (deriv fun w => fjCoeff chiTen 2 τ w) 0 = -8 * π ^ 2 * CuspForm.discriminant τ ∧
+      -8 * π ^ 2 * CuspForm.discriminant τ ≠ 0 := by
+  refine ⟨chiTen_fj_zero 2 τ.im_pos, deriv_fjCoeff_zero chiTen 2 (by decide) τ.im_pos,
+    psi_chiTen_two τ, ?_⟩
+  have hΔ : CuspForm.discriminant τ ≠ 0 := discriminant_ne_zero τ
+  have hπ : (π : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr Real.pi_ne_zero
+  exact mul_ne_zero (mul_ne_zero (by norm_num) (pow_ne_zero 2 hπ)) hΔ
+
 end TauTrack.S73.DiagonalOrderTwo
