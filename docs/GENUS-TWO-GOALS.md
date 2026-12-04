@@ -1,0 +1,114 @@
+# Genus two against the goals (4 Dec 2026)
+
+## Verdict
+
+Genus two helps the structural goals most:
+- the parity as the top abstraction (S49, the planned introduction);
+- the split and the central object;
+- L-functions beyond `GL₂`.
+
+It reaches BSD for elliptic curves through one piece of shared infrastructure: half-integral weight and the theta decomposition of Jacobi forms. That same piece also unblocks the open parts of G5, BSD option D, HODGE-STATUS J and wall W7.
+
+It reaches Hodge only as a map of where classes appear (Humbert surfaces). Abelian surfaces satisfy the Hodge conjecture already (Lefschetz (1,1)), and the walls W1–W6 live on fourfolds.
+
+Proposed order (not agreed), from §4:
+1. P1, the parity in genus two in Lean (small);
+2. P2, half-integral weight and the theta decomposition (one investment, four open items);
+3. P3 or P4, if wanted.
+
+## 1. What genus two has now
+
+These are in Lean, with standard axioms unless marked. The inventory comes from the folders `Siegel/`, `S41`, `S42`, `S52`, `S62`, `S65`, `S66`, `S73` and `Hub/`.
+
+- **Expansions and Φ.** Degree-two Fourier and Fourier–Jacobi expansions (`hasSum_fourierJacobi`, `fjCoeff_modular`), and the Siegel Φ operator (`isCusp_iff_siegelPhi_eq_zero`).
+- **Siegel Eisenstein series** `E⁽²⁾_k`, `k > 6`:
+  - the Garrett restriction and pullback;
+  - singular coefficients and the sum rule;
+  - local factors by Plücker root counts, Kaufhold–Cohen (S62, S65).
+- **Hecke on `Sp(4, ℤ)`.** The action on coefficients (`coeff₂_hecke`); Maass forms are eigenforms (`hecke_eq_smul_of_maass`).
+- **Jacobi forms of index one and the Maass lift.**
+  - `maassLift`, `maassLiftOfCusp`.
+  - The dimension bound in every weight (`finrank_jacobiCuspCoeffs_le`).
+  - A line of Jacobi cusp forms lifts to an eigenform (`hecke_maassLiftOfCusp_eigen_of_line`).
+  - `χ₁₀`, `χ₁₂`, `χ₁₄` are Hecke eigenforms at every prime.
+  - The eigenvalues `λ₂` are by script.
+- **The product locus `H₁`** (S73).
+  - `χ₁₀` vanishes there to order exactly two: `∂_z²χ₁₀(diag(τ, τ′)) = −8π²Δ(τ)Δ(τ′)` (`orderTwo_chiTen_diag`).
+  - Its index-one slice is `φ_{10,1} = −η¹⁸ϑ²` (`fjCoeff_chiTen_two_eq_phiTen`).
+  - Hence `ϑ′(τ, 0) = −2πη(τ)³` (`deriv_thetaOne_zero`, Jacobi 1829).
+- **Geometry of `ℍ₂`.**
+  - `Sp(4)` on `Λ²`, signature `(2, 3)` (S41 `SymplecticOrthogonal`).
+  - Noether charges of geodesics in `sp(4)`; parities commuting with the motion; the June diagonal is totally geodesic (S73 `NoetherGenusTwo`).
+- **Level 11, weight 4.**
+  - 11.4.a.a is congruent to `E₄` modulo `(61, √3 − 8)`, it is a Hecke eigenform, and its Fricke sign and root number are `+1` (S73 `ElevenFour*`).
+  - Its genus-two home, a Yoshida lift, is from the literature. Nothing paramodular or Yoshida is in Lean.
+- **Partly by script.**
+  - The weight-20 non-lift's `λ(2)`, `λ(3)` are inputs to `Hub/SpinorFactor`. Lean proves only RH for the polynomials, or its failure for Saito–Kurokawa (`saitoKurokawa_not_rh`).
+  - The genus-two curve counts.
+
+## 2. Goal by goal
+
+| Goal (source) | What genus two gives | In Lean / classical | Next step |
+|---|---|---|---|
+| **The parity as the top abstraction** (owner, 2 Dec; ROADMAP S49 (b), (f); PHYSICS-LINKS A25) | The first case where a partial parity `(−1)^{F_{E′}}` is a symmetry of the period point: `ι = diag(1, −1, 1, −1)`, `z ↦ −z`. Its fixed divisor is `H₁`, its character is the odd form `χ₅`, and its eigenspaces on `H²` are the split. In the orthogonal picture it is a reflection (§3.1). The genus-one shadow is the odd theta function and Jacobi's formula (§3.2). | Order two on `H₁`, Jacobi's formula, `sp(4)` charges, the `(2, 3)` form: Lean. `χ₅`, its oddness, `η⁹ϑ` as its slice: classical (Igusa; Gritsenko–Nikulin), not in Lean. | P1 |
+| **The split and the central object** (key facts 25 and 29 Nov; REVIEW §3.2) | On `H₁` the standard (degree-5) representation of `SO(3, 2)` restricts to `1 ⊕ H¹(E) ⊗ H¹(E′)`. The cross term is the degree-4 part of `L(H²(E × E′))`. For `E_i × E_ρ` it is the mixed `L(ψ_i ⊗ ψ_ρ)`, listed in REVIEW §3.2 as not in Lean. | Representation theory and Künneth: by hand. The S69 Rankin–Selberg work is the analytic side; its relation to `ψ_i ⊗ ψ_ρ` is to be checked against `S69/PsiLSeries`. | State the restriction `5 = 1 ⊕ 4` on S41's objects (part of P1). |
+| **L-functions of Galois representations** (focus shift 24 Nov; ROADMAP S40; SIEGEL-EIGEN-ROUTE) | The first genuinely degree-4 (`GSp₄`) L-function: the non-lift at weight 20. Saito–Kurokawa lifts are the degenerate case, and `saitoKurokawa_not_rh` shows it. | Eigenvalues by script only. | P3 |
+| **BSD** (BSD-ALL-GENERA §6: C chosen, D the alternative; CS-L37) | (a) Kohnen–Zagier and Waldspurger: the square of the `|D|`-th coefficient of the plus-space form is proportional to the central value of the `D`-twist. Our level-one lifts give this for weights `18, 22, 26`, not for elliptic curves. (b) For elliptic curves the same machinery at level `N`: Gross–Kohnen–Zagier (Heegner points as coefficients of a Jacobi form of weight 2 and index `N`; 37a), and Tunnell (weight 3/2, option D). (c) Gross–Kudla: Garrett's pullback from genus 3 to `ℍ³` gives the triple product, the analytic side of the GKS cycle (option C2). Our genus-two pullback is the first rung. | Classical (`[memory]` for the exact normalisations). In Lean: Jacobi coefficients depend only on `4n − r²` (`discPart`), which are the plus-space coefficients; the genus-two Garrett pullback. | P2 for (a)–(b), P4 for (c) |
+| **Hodge** (HODGE-STATUS §4, §6; S47-LIMITS W1–W7) | The Hodge loci of `A₂` are Humbert surfaces. `H₁` is the locus where the norm `−2` vector `v = [E × pt] − [pt × E′]` of `ω^⊥` stays algebraic. CM products such as `E_i × E_i` (Picard number 4) lie on many of them. This organises where the classes of S43–S51 live. It does not attack W1–W6, which concern fourfolds and beyond. W7 is shortened in degree 2 already. | `H¹`/`H²` linear algebra on S41's objects: Lean-ready. Humbert surfaces as divisors of Borcherds products: classical (Humbert; Gritsenko–Nikulin; van der Geer). | Part of P1 (the vector `v`); otherwise none now |
+| **The `E₈`/Siegel base** (REVIEW §7.1, §4.2) | The open parts of G5 (dimension equality, the lift of every newform) need `J_{k,1} ≅ M⁺_{k−1/2}` (Eichler–Zagier 5.4) and Kohnen. B6 is genus three. | Open. | P2 |
+| **de Rham** (REVIEW §5, D1–D3) | `ℍ₂` is the domain of Riemann's bilinear relations for genus-two periods; Legendre's relation (D3) is the genus-one case. | None now. | None |
+| **Physics** (S73 §6–7, PHYSICS-LINKS C8–C10, A22–A25) | Noether charges on `ℍ₂`; the double pole of `1/χ₁₀` on `H₁` as a wall (Dijkgraaf–Verlinde–Verlinde). Modelling only. | Lean for the charges. | Only as it serves P1 (A25: even and odd theta characteristics as the two parity sectors) |
+
+## 3. Two structural points
+
+### 3.1 The parity is a reflection
+
+Let `V = H¹(E) ⊕ H¹(E′)`, polarised by `ω = ω₁ + ω₂`. Then:
+- `Sp(V)` acts on the five-dimensional `ω^⊥ ⊂ Λ²V`, of signature `(2, 3)`. This is `Sp(4) → SO(3, 2)`, with kernel `±1`.
+- In `Λ²V = Λ²H¹(E) ⊕ Λ²H¹(E′) ⊕ H¹(E) ⊗ H¹(E′)`, the vector `v = ω₁ − ω₂` spans `ω^⊥ ∩ (Λ²H¹(E) ⊕ Λ²H¹(E′))`, with `v·v = −2`.
+- So `ω^⊥ = ℤv ⊕ (H¹(E) ⊗ H¹(E′))`, with lattice `⟨−2⟩ ⊕ 2U`.
+- `ι` acts as `+1` on `v` and `−1` on the cross term, so `ι ↦ −s_v`, where `s_v` is the reflection in `v`.
+- The stabiliser of `v` is `O(2, 2)`, locally `SL₂ × SL₂`. Its symmetric space is `ℍ × ℍ = H₁`.
+
+So the product locus is the mirror of a `−2` reflection, and the parity's eigenspaces are `ℤv` (where theta lives: the diagonal blocks) and its complement (where `Hom(E, E′)` lives: the cross term). That is the split again, now as one reflection.
+
+Classical link (`[memory]`, to be source-checked): `2U ⊕ ⟨−2⟩` is the lattice of Gritsenko–Nikulin for `Sp(4, ℤ)`. `χ₅` is the reflective modular form whose divisor is the mirror `H₁`: a Borcherds product, and the square root of Igusa's `χ₁₀`.
+
+### 3.2 The parity ladder
+
+Here "odd" means odd under the parity, and "normal derivative" means the derivative across the parity's fixed locus.
+
+- **Genus 1.** The parity `[−1]` on `E_τ`, `z ↦ −z`, fixes `z = 0`. The odd theta function `ϑ` vanishes there simply, and its normal derivative is `ϑ′(τ, 0) = −2πη(τ)³`. This is in Lean today (`deriv_thetaOne_zero`).
+- **Genus 2.** The parity `ι` on `ℍ₂` is `[−1]` on the elliptic variable of the Fourier–Jacobi coefficients. The odd form `χ₅` vanishes simply on `H₁`, and its index-½ slice is `η⁹ϑ`. By the genus-one step, `∂_z(η⁹ϑ)(τ, 0) = −2πη(τ)¹²`, so the normal derivative of `χ₅` along `H₁` is proportional to `η(τ)¹²η(τ′)¹²`.
+  - Its square is S73's `∂_z²χ₁₀ = −8π²Δ(τ)Δ(τ′)` (in Lean). The square in the index-one slice is exactly the proof of `deriv_thetaOne_zero_sq`.
+  - The factor `η¹² = Δ^{1/2}` appears once per factor of the product: the split again.
+
+## 4. Proposed next steps (not agreed)
+
+- **P1 — the parity in genus two, in Lean (small).** Its shape is fixed by `ι` on S41's objects.
+  - `ι ↦ −s_v` on `ω^⊥ ⊂ Λ²ℚ⁴`, with `v·v = −2` and `5 = 1 ⊕ 4` at the product point.
+  - The 16 theta characteristics of genus two split 10 even and 6 odd, and the parity of a characteristic is its Arf invariant (by `decide`).
+  - `∂_z(η⁹ϑ)(τ, 0) = −2πη¹²` and `−(η⁹ϑ)² = φ_{10,1}`, both one line from today's file.
+  - This gives the planned introduction a worked genus-two instance in which every statement except `χ₅` itself is in Lean.
+- **P2 — half-integral weight and the theta decomposition (medium to large; infrastructure).**
+  - Modular forms of weight `k − 1/2` on `Γ₀(4)`, built on Tau Ceti's theta multiplier (`TauCeti/NumberTheory/ModularForms/JacobiTheta/Multiplier.lean`: `thetaAutomorphy`, its explicit formula and square law).
+  - The theta decomposition of index-one Jacobi forms.
+  - The map `J_{k,1} → M⁺_{k−1/2}`, `φ ↦ Σ c(N)q^N`.
+  - Uses: G5 (dimension equality, every newform with Kohnen), BSD option D (ternary theta series in weight 3/2), HODGE-STATUS J (weight 3/2 for 37), W7.
+  - Library listing, 4 Dec 2026:
+    - `ls` of Tau Ceti `ModularForms/` (63 entries), `ThetaLift/` (the GRH theta-chain bounds, not Shimura) and `ThetaSeries/`;
+    - a grep for `halfIntegral|HalfIntegral|half-integral|plusSpace|PlusSpace|shimuraLift|thetaMultiplier` over Mathlib, Tau Ceti and TauTrack;
+    - an octo query ("modular forms of half-integral weight theta multiplier Gamma0(4)").
+    - No type of half-integral-weight modular forms was found; the multiplier exists.
+- **P3 — the first non-lift (large).**
+  - `dim S₂₀(Γ₂) = 3` and the non-lift's `λ(2)` as a theorem (SIEGEL-EIGEN-ROUTE: D, then C).
+  - This gives the first degree-4 L-function in Lean.
+- **P4 — later.**
+  - Garrett's pullback in genus three, restricted to `ℍ³` (the analytic side of Gross–Kudla, for BSD option C2).
+  - Paramodular forms (S59 (c)).
+
+Not recommended now: further physics modelling in genus two, and genus three and four of the theta ladder (B6 is parked).
+
+## 5. Out of date elsewhere
+
+`S73-PLAN.md` lines 233–234 still say that `fjCoeff chiTen 2 = phiTen` is not formalised. It is now `Siegel/ThetaOneDerivative.lean`. That file belongs to the S73 session, so it is left as it is.

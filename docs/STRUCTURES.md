@@ -939,6 +939,35 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Physics (S73-PLAN §7, PHYSICS-LINKS C8): the double pole of `1/χ₁₀` on `H₁` as a wall of marginal stability
     (Dijkgraaf–Verlinde–Verlinde).
 
+### 1.41 The parity as a reflection, and the parity ladder (4 Dec 2026)
+
+- **Status.**
+  - Lean: genus one, `ϑ′(τ, 0) = −2πη(τ)³` (`Siegel/ThetaOneDerivative.lean`, `deriv_thetaOne_zero`). Genus two,
+    the square: `∂_z²χ₁₀ = −8π²Δ(τ)Δ(τ′)` (S73 `orderTwo_chiTen_diag`).
+  - By hand: the reflection below, on S41's `ω^⊥ ⊂ Λ²` (a small Lean target, GENUS-TWO-GOALS P1).
+  - Classical, not in Lean: `χ₅` and its slice `η⁹ϑ`.
+- **Statement.**
+  - For `V = H¹(E) ⊕ H¹(E′)` with `ω = ω₁ + ω₂`, `ω^⊥ = ℤv ⊕ (H¹(E) ⊗ H¹(E′)) ≅ ⟨−2⟩ ⊕ 2U`, where
+    `v = ω₁ − ω₂`.
+  - `ι = diag(1, −1, 1, −1)` acts there as `−s_v`: `+1` on `v` (the diagonal blocks, where theta lives) and `−1`
+    on the cross term (where `Hom(E, E′)` lives).
+  - The product locus `H₁` is the mirror of `v`, the symmetric space of `O(2, 2) = Stab(v)`. The split
+    (25 Nov 2026) is the eigenspace decomposition of one reflection.
+  - Ladder: the normal derivative of the odd form across the parity's fixed locus is an eta power.
+    - Genus 1: `[−1]` on `E_τ`; `ϑ′(τ, 0) = −2πη³`.
+    - Genus 2: `ι` on `ℍ₂`, which is `[−1]` on the elliptic variable of the Fourier–Jacobi coefficients;
+      `∂_z(η⁹ϑ)(τ, 0) = −2πη¹²`, so `∂_zχ₅|_{H₁} ∝ η(τ)¹²η(τ′)¹²`. Its square is S73's result.
+- **Classical link.** Gritsenko–Nikulin (1997): `2U ⊕ ⟨−2⟩` and `χ₅` as the reflective Borcherds product with
+  divisor `H₁` (`[memory]`, to be source-checked). Humbert (1899): `H₁` as the discriminant-1 Humbert surface.
+  Our link reaching a classical result: the genus-one rung is Jacobi's derivative formula, obtained here from
+  the genus-two rung (`S₁₂ = ℂΔ`), not the other way round.
+- **Could parallel.**
+  - The 16 genus-two characteristics, 10 even and 6 odd, as the two parity sectors (PHYSICS-LINKS A25).
+  - Other Humbert surfaces `H_Δ` as Hodge loci of `A₂`, divisors of other Borcherds products; CM products sit
+    on their intersections.
+  - Genus 3: the hyperelliptic involution and `χ₁₈`, as the next rung (not checked).
+  - Account: `docs/GENUS-TWO-GOALS.md` §3.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
