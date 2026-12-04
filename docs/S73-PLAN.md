@@ -402,3 +402,41 @@ Proposition 9.4, and for level 5 the root number `+1` is proved here in Lean
 `M_{0,0}(K̂(385))`, and 55.4.a.a, 55.4.a.b do. Theorems 11.5 and 11.6 are not affected: there 11.4.a.a and
 5.4.a.a enter Yoshida lifts (Proposition 9.1), which carry no sign condition. Read: arXiv:2112.03797v1
 (the only arXiv version); a journal version, if any, not checked.
+
+### 7.6 The Galois side: `ρ̄^{ss} ≅ 1 ⊕ χ̄³` at levels 5 and 11 (4 Dec 2026)
+
+The congruences of §7.4–7.5 say `a_q(f) ≡ 1 + q³` at the good primes. On the Galois side this is
+the classical statement that the residual representation of `f` has the semisimplification of
+`1 ⊕ χ̄³`, `χ̄` the mod-`ℓ` cyclotomic character: Swinnerton-Dyer, LNM 350 (1973), for `τ` and the
+primes `2, 3, 5, 7, 23, 691`; Ribet, Invent. Math. 34 (1976), for the weight-`k` Eisenstein
+congruence behind Herbrand's converse. The deduction is Chebotarev plus Brauer–Nesbitt. Both are in
+TauCeti, so it runs in Lean (`S73/EisensteinGalois.lean`, standard axioms only).
+
+**Setting.** `L/ℚ` finite Galois containing a primitive `ℓ`-th root of unity `ζ`, `χ̄ = hζ.autToPow ℚ`,
+`E = 1 ⊕ χ̄³` (`eisRep`, a product of TauCeti's lines `ofLinearCharacter`, hence semisimple), and
+`ρ` any representation of `Gal(L/ℚ)` on a finite-dimensional `𝔽_ℓ`-space. `FrobCondition L ρ a S`:
+at every prime `q ∉ S` unramified in `L`, every arithmetic Frobenius above `q` acts with
+characteristic polynomial `X² − ā_q X + q³`. Deligne's `ρ̄_f` (Sém. Bourbaki 355, 1969) factors
+through such an `L` and satisfies the condition with `S = {ℓ, N}` (Eichler–Shimura); that existence is
+cited, not formalised. Neither Mathlib nor TauCeti attaches Galois representations to modular forms
+(octo and grep, 4 Dec 2026).
+
+**Proved.**
+
+- `charpoly_eq_of_frobCondition`: under `ā_q = 1 + q³` (`q ∉ S`, `ℓ ∈ S`), **every** `g` acts on `ρ`
+  with `charpoly = (X − 1)(X − χ̄(g)³)`. Chebotarev (`infinite_frobeniusPrimeSet`) puts `g` at a
+  Frobenius above a prime outside `S`; there `χ̄(Frob_q) = q` (`autToPow_eq_absNorm`), and the
+  Hecke polynomial factors (`heckePoly_eq`).
+- `frobCondition_iff`: under the same congruence, **`FrobCondition L ρ a S ↔ ρ^{ss} ≅ 1 ⊕ χ̄³`**
+  (Brauer–Nesbitt, `nonempty_equiv_semisimplification_iff_charpoly_eq`, and `E^{ss} ≅ E`). The
+  converse direction makes `frobCondition_eisRep` (`E` itself satisfies the condition) the witness.
+- `five_four_galois`: `ℓ = 13`, `a = a_n(5.4.a.a)`, `S ∋ 5, 13`, from `congruence13`.
+- `eleven_four_galois`: `ℓ = 61`, `ā_n = h(n) + 8G₂(n)`, the reduction of
+  `a_n(11.4.a.a) = h(n) + √3G₂(n)` modulo `(61, √3 − 8)` (residue field `𝔽₆₁`), `S ∋ 11, 61`, from
+  `congruence61`.
+- `heckePoly_five`, `heckePoly_eleven`: `X² − ā_q X + q³ = (X − 1)(X − q³)` at the good primes.
+
+**Open.** Ribet's lemma: a suitable lattice makes `ρ̄_f` a non-split extension of `1` by `χ̄³` (or
+the reverse). Dummigan–Fretwell (JNT 143, 2014) call these congruences of *local origin*: the modulus
+divides the Euler factor `p⁴ − 1` at `p`, not a Bernoulli number. What the extension class is here,
+and the lattice argument, are not formalised.

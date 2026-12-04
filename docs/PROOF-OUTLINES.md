@@ -6576,3 +6576,35 @@ Numerics: `scripts/numerics/s73_five_four_mod13.py` (integer asserts to `n = 400
    normalized Fricke operator (`5^{−1}` times the weight-4 slash) fixes `f`; `Λ₅(4 − s) = i⁴Λ₅(s)`,
    root number `+1` (consistent with `a₅ = −5 = −5^{k/2−1}·ε₅`). Done 4 Dec 2026
    (`S73/FiveFourFricke.lean`).
+
+### S73 target 3, Galois side: `ρ̄^{ss} ≅ 1 ⊕ χ̄³` at levels 5 and 11 (4 Dec 2026)
+
+Setting: a finite Galois `L/ℚ` containing a primitive `ℓ`-th root of unity `ζ`; `χ̄ : Gal(L/ℚ) → 𝔽_ℓˣ`
+by `g(ζ) = ζ^{χ̄(g)}` (Mathlib's `IsPrimitiveRoot.autToPow`); `E = 1 ⊕ χ̄³` on `𝔽_ℓ²`, the diagonal
+matrices `diag(1, χ̄(g)³)`. A representation `ρ` of `Gal(L/ℚ)` on a finite-dimensional `𝔽_ℓ`-space
+satisfies the **Frobenius condition** for `(a, S)` if at every prime `𝔭` of `ℚ` with norm `q ∉ S`,
+unramified in `L`, every arithmetic Frobenius `σ` at a prime above `𝔭` has
+`charpoly ρ(σ) = X² − ā_q X + q³`. (Deligne's `ρ̄_f` for `f` of weight 4, reduced at `λ`, factors
+through such an `L` and satisfies it with `S = {ℓ, N}`; that existence is cited, not formalised.)
+1. **Frobenius on `ζ`.** At `𝔭 ∤ ℓ`, a Frobenius `σ` has `χ̄(σ) = q` (TauCeti's
+   `IsArithFrobAt.autToPow_eq_absNorm`); the norm of a prime of `𝓞 ℚ` is a rational prime
+   (`Rat.HeightOneSpectrum.prime_absNorm_asIdeal`).
+2. **The Eisenstein shape.** If `ā_q = 1 + q³` (the congruences `congruence13`, `congruence61` at
+   `n = q` prime, `σ₃(q) = 1 + q³`), then `X² − ā_q X + q³ = (X − 1)(X − χ̄(σ)³)`.
+3. **Chebotarev.** For any `g`, the primes whose Frobenius class is `[g]` form an infinite set
+   (TauCeti's `infinite_frobeniusPrimeSet`); remove the finitely many with norm in `S` (the norm is
+   injective on the primes of `𝓞 ℚ`, `Rat.HeightOneSpectrum.absNorm_asIdeal_injective`) and take `𝔭`
+   in what remains, with `g` itself a Frobenius at some `Q | 𝔭`
+   (`exists_isArithFrobAt_of_mem_frobeniusPrimeSet_mk`). By 1–2,
+   `charpoly ρ(g) = (X − 1)(X − χ̄(g)³) = charpoly E(g)` for **every** `g`.
+4. **Brauer–Nesbitt.** Equal characteristic polynomials at every element give `ρ^{ss} ≅ E^{ss}`
+   (TauCeti's `nonempty_equiv_semisimplification_iff_charpoly_eq`, any field). `E` is a sum of two
+   lines (TauCeti's `ofLinearCharacter`), so it is semisimple and `E^{ss} ≅ E`: **`ρ^{ss} ≅ E`**.
+5. **Witness and converse.** `E` itself satisfies the Frobenius condition (steps 1–2). Conversely, if
+   `ρ^{ss} ≅ E` then `ρ` has the characteristic polynomials of `E` everywhere, so it satisfies the
+   condition. Under the congruence, the Frobenius condition is **equivalent** to `ρ^{ss} ≅ 1 ⊕ χ̄³`.
+
+Done in Lean, standard axioms only (`S73/EisensteinGalois.lean`): `charpoly_eq_of_frobCondition`
+(steps 1–3), `frobCondition_eisRep` (witness), `frobCondition_iff` (steps 4–5), `heckePoly_five`,
+`heckePoly_eleven`, and the two instances `five_four_galois` (`ℓ = 13`, `S ∋ 5, 13`) and
+`eleven_four_galois` (`ℓ = 61`, `ā_n = h(n) + 8G₂(n)`, `S ∋ 11, 61`).
