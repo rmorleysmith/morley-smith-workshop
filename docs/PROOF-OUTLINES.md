@@ -6142,4 +6142,28 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
       `linear_combination (2·charExp − 2s + 4W)·I_sq`, then `Int.negOnePow_add`, `negOnePow_two_mul`.
     - The final sums: `Function.Injective.tsum_eq` along `hexMap` (support inside its range), then
       the factorisation and `A² = −3B²` by `linear_combination`.
-
+26. Poisson for `|θ[a, b](Z)|²` in genus `g`, and the Coxeter–Todd theta constants
+    (`Hub/ThetaPoisson.lean`, `Hub/K12ThetaConst.lean`, CS-FRAMES §11.19 step 6, 4 Dec 2026).
+    - Lattices: `ℤ^g` inside `PiLp 2` as `piLattice (span ℤ {1})` (our `TauTrack.Siegel`), its image
+      under `mix R` as `ZLattice.comap` along `mixEquiv`; dual by `dual_comap_continuousLinearEquiv`
+      and `dual_piLattice`, covolume by `covolume_comap_continuousLinearEquiv` and unimodularity.
+    - Gaussian with phase: `SchwartzMap.smulLeftCLM` of `Complex.exp(2πi⟨y, ·⟩)` (temperate growth)
+      applied to Tau Ceti's `SchwartzMap.gaussian`; Fourier transform by Mathlib's
+      `fourier_gaussian_innerProductSpace'`; then `SchwartzMap.tsum_eq_tsum_dual_fourier`
+      (`tsum_cexp_gauss_phase`).
+    - One term of `θ·θ̄` at `(w + k, k)` is the sign `(−1)^{w·b}`, the weight `e^{−(π/2)wᵀYw}`, and a
+      Gaussian in `2Rk` with phase `⟨Sᵀ(Xw/2), ·⟩` (`thetaNullTerm_mul_conj`, by completing the
+      square; the phases combine into `cexp(πi·m)` with `m` an integer).
+    - Assembly: `tsum_mul_tsum_of_summable_norm`, reindex by the `Equiv` `(w, k) ↦ (w + k, k)`,
+      `Summable.tsum_prod`, Poisson in `k`, and back to `ℤ^{2g}` by `Equiv.sumArrowEquivProdArrow`.
+      Summability over `ℤ^{2g}` from the block-triangular change of variables
+      `K = (R, 0; −SᵀX, Sᵀ)` with explicit inverse.
+    - `Y = Rᵀ R` for positive definite `Y`: `R = CFC.sqrt Y` (`open scoped MatrixOrder`),
+      `det R = √det Y` by `PosSemidef.det_sqrt`.
+    - Frames: `poissonForm_eq_fromBlocks` (`fromBlocks_mulVec`, `sumElim_dotProduct_sumElim`) and
+      `poissonForm_frame` (three block identities, then `fromBlocks_smul`).
+    - Coxeter–Todd: integer certificates by `decide`, cast to `ℝ` with `Matrix.map_mul`,
+      `transpose_map`; scalar `√3` bookkeeping by `field_simp` and the `module` tactic. Positivity of
+      `Y` from `posSemidef_conjTranspose_mul_self` and `PosSemidef.posDef_iff_isUnit`.
+    - Pitfall: `0 < k12Y.det` as a hypothesis or a term-mode goal sends unification into `whnf` of
+      the concrete matrix; a generic lemma (`poissonConst_inv_ne_zero`) applied with `have` avoids it.

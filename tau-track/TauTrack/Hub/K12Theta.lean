@@ -35,8 +35,9 @@ This file proves the ratios for the right-hand sums `frameCharSum m` (`k12_theta
   `T(τ₀) = (1 + √−3)·T(2i/√3)` (`eisTheta_tauZero`). So `3B = √−3·A` and `A² = −3B²` (`cosetA_sq`).
 * **The ratios.** Then `3F₄ = F₀`, `9F₈ = F₀` and `F₀ = (16/3)A⁶ ≠ 0`, with `A ≥ 1` real.
 
-Not formalised here: the genus-six Poisson identity above, and the orbit decomposition of the even
-characteristics (the classes `d + 2K₁₂` have minimal norms `0`, `4`, `8`; `k12Char4` is itself of norm
+The genus-six Poisson identity above is proved in `TauTrack.Hub.K12ThetaConst`
+(`k12_thetaNull_ratios`), from the genus-`g` identity of `TauTrack.Hub.ThetaPoisson`. Not formalised:
+the orbit decomposition of the even characteristics (the classes `d + 2K₁₂` have minimal norms `0`, `4`, `8`; `k12Char4` is itself of norm
 `4` and `k12Char8 ≡ k12Rep8` of norm `8`); both are computed in `scripts/numerics/frames_eisenstein.py`.
 
 Classical: the hexacode model of `K₁₂` is Construction A over the Eisenstein integers at the prime `2`
@@ -818,7 +819,8 @@ noncomputable def frameTerm (m l : Fin 6 ⊕ Fin 6 → ℤ) : ℂ :=
 
 /-- **The signed theta sum of the Coxeter–Todd frame at the characteristic `m`**:
 `Σ_{λ ∈ ℤ¹²} (−1)^{λ'·λ'' + m'·λ'' + m''·λ'} e^{−(π/2) λᵀ S λ}` with `S = G/√3`. By Poisson summation it
-is `(2⁶ det Y)^{1/2} |θ[m](Z)|²` at the period point `Z` of the frame (not formalised here). -/
+is `(2⁶ det Y)^{1/2} |θ[m](Z)|²` at the period point `Z` of the frame
+(`TauTrack.Hub.K12ThetaConst.k12_thetaNull_mul_conj`). -/
 noncomputable def frameCharSum (m : Fin 6 ⊕ Fin 6 → ℤ) : ℂ := ∑' l, frameTerm m l
 
 theorem frameTerm_eq_prod (m v : Fin 6 ⊕ Fin 6 → ℤ) (S : Finset (Fin 6))

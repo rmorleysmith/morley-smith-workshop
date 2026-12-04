@@ -550,4 +550,45 @@ theorem thetaNullChar_mul_conj {X Y : Matrix ι ι ℝ} (hX : Xᵀ = X) (hY : Y.
   rw [thetaNullChar_mul_conj_of_eq hX (R := R) (S := R⁻¹) (by rw [hRt, hRR])
     (mul_nonsing_inv R hu) (nonsing_inv_mul R hu) a b, abs_of_pos hdetpos, hdet]
 
+/-! ## The quadratic form as a block matrix, and period points of frames -/
+
+theorem dot_transpose_mulVec (M : Matrix ι ι ℝ) (x v : ι → ℝ) :
+    x ⬝ᵥ (Mᵀ *ᵥ v) = (M *ᵥ x) ⬝ᵥ v := by
+  rw [dotProduct_mulVec, vecMul_transpose]
+
+/-- `poissonForm X Y W` is the quadratic form of `(Y + Xᵀ W X, −Xᵀ W; −W X, W)`. -/
+theorem poissonForm_eq_fromBlocks (X Y W : Matrix ι ι ℝ) (p : ι ⊕ ι → ℤ) :
+    poissonForm X Y W p = (fun j => (p j : ℝ)) ⬝ᵥ
+      (fromBlocks (Y + Xᵀ * W * X) (-(Xᵀ * W)) (-(W * X)) W *ᵥ fun j => (p j : ℝ)) := by
+  set w : ι → ℝ := fun i => (p (.inl i) : ℝ)
+  set d : ι → ℝ := fun i => (p (.inr i) : ℝ)
+  have hp : (fun j => (p j : ℝ)) = Sum.elim w d := by
+    funext j; cases j <;> rfl
+  rw [hp, fromBlocks_mulVec, sumElim_dotProduct_sumElim]
+  simp only [Sum.elim_comp_inl, Sum.elim_comp_inr, poissonForm]
+  change w ⬝ᵥ (Y *ᵥ w) + (d - X *ᵥ w) ⬝ᵥ (W *ᵥ (d - X *ᵥ w)) = _
+  simp only [add_mulVec, neg_mulVec, ← mulVec_mulVec, mulVec_sub, dotProduct_add, dotProduct_sub,
+    sub_dotProduct, dotProduct_neg, dot_transpose_mulVec]
+  ring
+
+/-- **The period point of a frame.** If `G = (A, B; Bᵀ, D)` and `Z = X + iY` satisfy `c Y⁻¹ = D`,
+`D X = −Bᵀ` and `c Y + Xᵀ D X = A`, then `λᵀ S_Z λ = λᵀ G λ / c`. -/
+theorem poissonForm_frame {X Y A B D : Matrix ι ι ℝ} {c : ℝ} (hc : c ≠ 0) (hD : Dᵀ = D)
+    (hYD : Y * (c⁻¹ • D) = 1) (hDX : D * X = -Bᵀ) (hA : c • Y + Xᵀ * D * X = A)
+    (p : ι ⊕ ι → ℤ) :
+    poissonForm X Y Y⁻¹ p = c⁻¹ * ((fun j => (p j : ℝ)) ⬝ᵥ
+      (fromBlocks A B Bᵀ D *ᵥ fun j => (p j : ℝ))) := by
+  have hinv : Y⁻¹ = c⁻¹ • D := Matrix.inv_eq_right_inv hYD
+  have hXD : Xᵀ * D = -B := by
+    rw [← hD, ← transpose_mul, hDX, transpose_neg, transpose_transpose]
+  have h1 : Y + Xᵀ * (c⁻¹ • D) * X = c⁻¹ • A := by
+    rw [← hA, smul_add, smul_smul, inv_mul_cancel₀ hc, one_smul, Matrix.mul_smul,
+      Matrix.smul_mul]
+  have h2 : -(Xᵀ * (c⁻¹ • D)) = c⁻¹ • B := by
+    rw [Matrix.mul_smul, hXD, smul_neg, neg_neg]
+  have h3 : -((c⁻¹ • D) * X) = c⁻¹ • Bᵀ := by
+    rw [Matrix.smul_mul, hDX, smul_neg, neg_neg]
+  rw [poissonForm_eq_fromBlocks, hinv, h1, h2, h3, ← fromBlocks_smul, smul_mulVec,
+    dotProduct_smul, smul_eq_mul]
+
 end TauTrack.Hub.ThetaPoisson

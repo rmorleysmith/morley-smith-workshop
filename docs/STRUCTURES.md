@@ -739,8 +739,11 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     - `Θ_{K₁₂} = a⁶ − (4/3)a³c³ + (4/3)c⁶`.
   - Printed only: the theta constants and `Θ(τ₀)/Θ(4τ*) = 1024/79`.
   - In Lean (`Hub/K12Theta.lean`, 4 Dec 2026, standard axioms): `k12_theta_ratios`, the ratios
-    `3F₄ = F₀`, `9F₈ = F₀`, `F₀ = (16/3)A⁶ ≠ 0` for the signed lattice sums `F_m`. Not in Lean: the
-    genus-six Poisson identity `|θ[m]|² ∝ F_m` and the orbit decomposition.
+    `3F₄ = F₀`, `9F₈ = F₀`, `F₀ = (16/3)A⁶ ≠ 0` for the signed lattice sums `F_m`.
+  - In Lean (`Hub/ThetaPoisson.lean`, `Hub/K12ThetaConst.lean`, 4 Dec 2026, standard axioms): the
+    Poisson identity for `|θ[a, b](Z)|²` in every genus, the period point of a frame
+    (`S_Z = G/c`), and `k12_thetaNull_ratios`: `3|θ[m₄]|² = |θ[0]|²`, `9|θ[m₈]|² = |θ[0]|²`,
+    `θ[0] ≠ 0` at the Coxeter–Todd point. Not in Lean: the orbit decomposition.
 
   Account in CS-FRAMES §11.18 and §11.19.
 - **Classical link.**

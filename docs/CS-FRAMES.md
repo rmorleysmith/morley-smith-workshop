@@ -1600,7 +1600,9 @@ frame at `ρ`. The first unrealised frame at `ρ` is the Coxeter–Todd lattice,
   - In Lean: the period map, the group `G₃₄`, and `E₈ ⊗ ℤ[ω]` (positivity of `E₈` needed).
 
 ### 11.19 Proof of `1 : 1/3 : 1/9` at the Coxeter–Todd point (4 Dec 2026)
-Lean: `TauTrack/Hub/K12Theta.lean` (standard axioms). Script: `scripts/numerics/frames_eisenstein.py` (g).
+Lean: `TauTrack/Hub/K12Theta.lean` (the frame sums), `TauTrack/Hub/ThetaPoisson.lean` (the Poisson
+identity in genus `g`) and `TauTrack/Hub/K12ThetaConst.lean` (the theta constants), all with standard
+axioms. Script: `scripts/numerics/frames_eisenstein.py` (g).
 
 - **Statement.** For an even characteristic `m = (m′, m″)` of the Coxeter–Todd frame `G = k12Frame` put
   `F_m = Σ_{λ ∈ ℤ¹²} (−1)^{λ′·λ″ + m′·λ″ + m″·λ′} e^{−π G[λ]/(2√3)}` (`frameCharSum`). By step 1 of
@@ -1609,8 +1611,9 @@ Lean: `TauTrack/Hub/K12Theta.lean` (standard axioms). Script: `scripts/numerics/
     `m₈ = (1,1,1,0,0,0 | 1,0,1,1,0,0)` (`k12Char8`, orbit of 1701);
   - `F₀ = (16/3)·A⁶ ≠ 0`, with `A = Σ_{x ∈ ℤ[ω]} e^{−2π|x|²/√3} ≥ 1`.
 
-  So `|θ|² = 1 : 1/3 : 1/9` on the three orbits, given the Poisson step and the orbit decomposition,
-  which are in the script and not in Lean.
+  Step 6 (Lean, `k12_thetaNull_ratios`) turns these into the theta constants themselves:
+  `3|θ[m₄](Z)|² = |θ[0](Z)|²`, `9|θ[m₈](Z)|² = |θ[0](Z)|²`, `θ[0](Z) ≠ 0`. So `|θ|² = 1 : 1/3 : 1/9`
+  on the three orbits, given the orbit decomposition, which is in the script and not in Lean.
 - **Step 1: hexacode coordinates (Construction A at 2).**
   - `K₁₂ ≅ {x ∈ ℤ[ω]⁶ : x mod 2 ∈ H₆}` with norm `Σ|x_i|²`, where `H₆ ⊂ 𝔽₄⁶` is Conway's hexacode
     (weights `1 + 45y⁴ + 18y⁶`).
@@ -1642,6 +1645,22 @@ Lean: `TauTrack/Hub/K12Theta.lean` (standard axioms). Script: `scripts/numerics/
   - So `3B = √−3·A` and `A² = −3B²` (`cosetA_sq`).
 - **Step 5.** With `A² = −3B²` the enumerators are `−144B⁶`, `−48B⁶`, `−16B⁶`: the ratios `1 : 1/3 : 1/9`,
   and `F₀ = −144B⁶ = (16/3)A⁶ ≠ 0` since `A` is real and `≥ 1`.
+- **Step 6: Poisson in genus `g`, and the period point.**
+  - `ThetaPoisson.thetaNullChar_mul_conj`: for every `Z = X + iY` with `Y` positive definite and every
+    `a, b ∈ ℤ^g` (no parity assumption),
+    `|θ[a, b](Z)|² = (2^g det Y)^{−1/2} Σ_{λ ∈ ℤ^{2g}} (−1)^{λ′·λ″ + a·λ″ + b·λ′} e^{−(π/2) λᵀS_Zλ}`,
+    `S_Z = (Y + XY⁻¹X, −XY⁻¹; −Y⁻¹X, Y⁻¹)`. This is step 1 of §11.17, for all characteristics.
+  - Proof: write `Y = RᵀR` (`R = √Y`), `S = R⁻¹`; put `n = w + k`, `n′ = k` in the double sum and sum
+    over `k` first. That sum is a Gaussian with a linear phase over the lattice `2Rℤ^g`; Tau Ceti's
+    Poisson formula (`SchwartzMap.tsum_eq_tsum_dual_fourier`, dual lattice `Sᵀℤ^g/2`, covolume
+    `2^g|det R|`) gives a sum over `d ∈ ℤ^g`, and `λ = (w, d)`.
+  - `ThetaPoisson.poissonForm_frame`: if `G = (A, B; Bᵀ, D)`, `Y·(D/c) = 1`, `DX = −Bᵀ` and
+    `cY + XᵀDX = A`, then `S_Z = G/c`. For `k12Frame` (`c = √3`): `Y = √3D⁻¹`, `X = −D⁻¹Bᵀ`, with
+    `12D⁻¹` integral and `144A = 36(12D⁻¹) + (12D⁻¹Bᵀ)D(12D⁻¹Bᵀ)` by `decide`. `Y` is positive
+    definite since `D/2` is the Gram matrix of six vectors of `ℤ⁸` (`k12Root`).
+  - The sign of `X` differs from the `X = S₁₂S₂₂⁻¹` of §11.16: Lean's point is `−Z̄` of that one.
+    `|θ[m]|²` takes the same values at both.
+  - Constant: `|θ[0](Z)|² = (2⁶ det Y)^{−1/2}·(16/3)·A⁶`.
 - **What reached a classical result.**
   - Construction A over `ℤ[ω]` at `2` with the hexacode is the classical model of `K₁₂`
     (Conway–Sloane, *SPLAG*, Ch. 7). Theta series of such lattices are weight enumerators in coset
@@ -1655,10 +1674,10 @@ Lean: `TauTrack/Hub/K12Theta.lean` (standard axioms). Script: `scripts/numerics/
     the orbits costs a factor `|√−3|² = 3` in `|θ|²`. This is the `3^{−h(d)/2}` of §11.18 in closed
     form.
 - **Not formalised.**
-  - The genus-six Poisson identity linking `F_m` to `|θ[m](Z)|²` (§11.17 step 1).
+  - ~~The genus-six Poisson identity linking `F_m` to `|θ[m](Z)|²` (§11.17 step 1).~~ In Lean, step 6.
   - The orbit decomposition `1 + 378 + 1701` of the even characteristics. The script asserts that
     `k12Char4` and `k12Char8` lie in the orbits of 378 and 1701.
 - **Open.**
-  - Lean: the Poisson identity in genus `g` (it would serve Varley's fourfold too), and the orbits
-    (the group `G₃₄`).
+  - ~~Lean: the Poisson identity in genus `g`~~ (done, step 6; it serves Varley's fourfold too). Lean:
+    the orbits (the group `G₃₄`).
   - The phases of the theta constants.
