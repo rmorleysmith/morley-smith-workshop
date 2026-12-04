@@ -1827,3 +1827,38 @@ to `Θ_Λ = (65520/691)(σ₁₁ − τ)`-type formulas and Jacobi's thetas.
     - `Θ_Λ(τ₀) = 15Θ_{K₁₂}(τ₀)²`, which needs `E₄(τ₀) = 0` and the Borweins' identities.
   - (b) On the `i` side: the route of §11.20. The `2²⁴` cosets are too many for `decide`, so it needs a
     structural argument: the Golay code over `ℤ[i]/(1 + i)^k` and its weight enumerators.
+
+### 11.22 Quaternions on the frames: Leech versus `E₈` (4 Dec 2026)
+
+PARI checks: `qfauto` and `qfisom` with extra skew forms `G·X`. The scripts are in a session scratchpad and
+are not yet in `scripts/numerics/`. They follow the method of `frames_leech.py`. All results are exact
+integer-matrix identities. Floats are not used.
+
+- **Leech lattice, with Beauville's `i`.**
+  - `qfisom((G, G·i), (G, −G·i))` gives a `j` with `ji = −ij`, `j² = −1`, and `k = ij`. So the Lipschitz
+    order `ℤ⟨i, j, k⟩` acts on `Λ`.
+  - An automorphism `W` with `W i W⁻¹ = j` and `W j W⁻¹ = k` exists. It does not have order 3.
+  - The commutant `C(i, j)` in `Aut(Λ)` has order 24 192 = 2 · 12 096, and 12 096 = `|G₂(2)|`. The
+    structure is not identified.
+  - `C(i, j)` contains no `c` with `c² = −1`, and 632 involutions.
+  - `(−1 + i + j + k)/2` is not integral for `j`, and not for `j·c` with `c` any involution of `C(i, j)`.
+  - Open: values of `j` outside this coset. The `Co₀` class of Beauville's `i` against the units of Wilson's
+    quaternionic Leech lattice (group `2·G₂(4)`) is not settled.
+- **`E₈`.**
+  - Hurwitz: `ω = (−1 + i + j + k)/2` is integral for a `j` found by the same method.
+  - The commutant `C(i, j)` has order 1920. The order equals `|W(D₅)|`; the group is not identified.
+  - `C(i, j)` contains 140 elements with `c² = −1`, so `E₈` carries a biquaternion structure
+    `ℍ ⊗ ℂ = M₂(ℂ)`.
+  - `C(i, j)` contains 10 elements with `c² = +1` other than `±1`, giving split structures.
+- **`E₈ ⊕ E₈`, with the quaternions put diagonally.**
+  - The commutant has order 7 372 800 = 1920² · 2. Each summand contributes its own commutant, and the
+    swap of the summands contributes the factor 2.
+  - The swap squares to `+1`. This gives the split-biquaternion algebra `ℍ ⊕ ℍ`.
+- **Reading.**
+  - `E₈` and `E₈ⁿ` are the untwisted quaternionic objects. The Leech gluing breaks the extra commuting
+    structure.
+  - The finite `G₂(q)` are the octonion automorphism groups over `𝔽_q`. `2·G₂(4)` comes from
+    `ℤ[ω]/2 = 𝔽₄`. That 12 096 comes in the same way from `ℤ[i]/(1+i) = 𝔽₂` is a guess.
+  - Owner's direction (4 Dec 2026): lean on `E₈`, `E₈ ⊕ E₈` and the Siegel side, not further into the
+    Leech lattice.
+

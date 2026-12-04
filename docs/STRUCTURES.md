@@ -807,6 +807,26 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - `Θ_Λ/Δ = j − 720` gives `−720` at `ρ` and `1008` at `i`. The `τ`-side constants of the Leech lattice
     (65520, 691) are what the frame points see.
 
+### 1.38 Quaternions on `E₈` and `E₈ ⊕ E₈`; the Leech lattice only Lipschitz (4 Dec 2026)
+
+- **Status.** PARI checks with exact integer matrices (CS-FRAMES §11.22). Not in Lean.
+- **Statement.**
+  - `E₈` carries Hurwitz quaternions. Their commutant has order 1920. It contains 140 commuting
+    square roots of `−1`, which give `ℍ ⊗ ℂ`, and 10 commuting square roots of `+1`.
+  - On `E₈ ⊕ E₈` the commutant is the commutant on `E₈`, squared, extended by the swap of the summands. The
+    swap gives the split-biquaternion algebra `ℍ ⊕ ℍ`.
+  - On the Leech lattice with Beauville's `i`, only the Lipschitz order is found. The commutant has order
+    24 192 = 2·|G₂(2)|. It has no commuting square root of `−1`.
+- **Classical link.** The Hurwitz order and `E₈` (Coxeter; Conway–Sloane, *SPLAG*). Wilson's quaternionic
+  Leech lattice, with group `2·G₂(4)`. `G₂` is the automorphism group of the octonions.
+- **Could parallel.**
+  - Left and right quaternion multiplication generate `ℍ ⊗ ℍ^op ≅ M₄(ℝ)`, which corresponds to
+    `SO(4) = SU(2) × SU(2)`.
+  - The same splitting gives self-dual and anti-self-dual 2-forms. TauCeti has `Riemannian/SelfDual/`.
+  - `G₂` manifolds: `G₂` is the stabiliser of a spinor of `Spin(7)`, and of the 3-form `φ` and its dual
+    4-form `∗φ`.
+  - `E₈ ⊕ E₈` versus `D₁₆⁺`: the two lattices are first separated in genus 4, by Schottky's `J` (S44).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
