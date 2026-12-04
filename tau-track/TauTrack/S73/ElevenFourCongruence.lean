@@ -5,7 +5,7 @@ import TauTrack.RankinSelberg.SymSquare11
 /-!
 # `11.4.a.a ≡ E₄` modulo the prime `(61, √3 − 8)`
 
-S73 round 3, target 3 (`docs/S73-PLAN.md` §7.5). On `Γ₀(11)` take `g = η(z)²η(11z)²`
+S73 round 3, target 3 (`docs/S73-PLAN.md` §7.4). On `Γ₀(11)` take `g = η(z)²η(11z)²`
 (`eta11Form`, weight 2), `E₂* = E₂(z) − 11E₂(11z) = −10 − 24∑σ*(n)qⁿ` (TauCeti's
 `correctedE2 11`), and `E₄(z)`, `E₄(11z)` (Mathlib's `E₄`, restricted and level-raised).
 

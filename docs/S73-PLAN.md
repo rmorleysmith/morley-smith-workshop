@@ -271,3 +271,64 @@ PHYSICS-LINKS C9.
 the cone points of `Sp(4, ℤ)\ℍ₂` (for example `Z = i·1`, fixed by `P_ε`, the swap and `Ĵ`), and the
 count of integral charges `K = Ĵμ` with given Casimirs up to `Sp(4, ℤ)`, the genus-two analogue of
 round 2's target 2 (Hurwitz class numbers).
+
+### 7.4 Target 3 done: 11.4.a.a, the prime 61, and its genus-two home (4 Dec 2026)
+
+Lean, standard axioms, no sorry (outline in `docs/PROOF-OUTLINES.md`, "S73 target 3"; numerics
+`scripts/numerics/s73_eleven_four_mod61.py`, integer asserts to `n = 400`). Notation:
+`g = η(z)²η(11z)²`, `E₂* = E₂(z) − 11E₂(11z)`, all on `Γ₀(11)`.
+- `S73/ElevenFourCongruence.lean`. `weight4_identity`:
+  **`61·E₂*² = 50·E₄(z) + 6050·E₄(11z) + 8064·g² − 1728·g·E₂*`**, by Sturm's bound (`q⁰…q⁴`).
+  `ten_dvd`: `h = (6g² − gE₂*)/10` has integer coefficients, and the step modulo 5 is the
+  weight-2 congruence `a_n(g) ≡ σ*(n) (mod 5)` of 11a (`ElevenFive`). `congruence61`:
+  **`h(n) + 8G₂(n) ≡ σ₃(n) − σ₃(n/11) (mod 61)`** for all `n ≥ 1`, where `G₂(n)` are the coefficients
+  of `g²`. `fPlus_low`: `f = h + √3·g² = q + (1 + √3)q² + (−1 − 4√3)q³ + (−4 + 2√3)q⁴ + ⋯`, with
+  `a₁₁ = −11`, as LMFDB 11.4.a.a.
+- `S73/ElevenFourEigen.lean`. `cuspForm_span`: **`S₄(Γ₀(11)) = ℂg² + ℂgE₂*`**, by dividing a
+  weight-4 cusp form by `g` (no zeros in `ℍ`, one step of vanishing at each cusp: the S52
+  `EtaPairEigen` argument with weights `4 − 2`) into `M₂(Γ₀(11)) = ℂE₂* ⊕ ℂg`. `hk`, `coeff_hk`,
+  `hk_comm`: the Hecke operators on `S₄(Γ₀(11))` (TauCeti), their coefficient formula with `d³`, and
+  commutativity (TauCeti's Atkin–Lehner anti-involution). `hk_two_fS`: `T₂f_s = (1 + s)f_s` for
+  `f_s = (6/10 + s)g² − (1/10)gE₂*`, `s² = 3`, by Sturm. `hk_fS`: **`Tₙf_s = a_n(f_s)f_s` for every
+  `n ≥ 1`**: `Tₙf_s` lies in the `(1 + s)`-eigenspace of `T₂`, which is the line `ℂf_s`.
+  Headline `eleven_four_eisenstein_61`: **the newform `f = f_{√3}` (11.4.a.a) has
+  `a_n(f) = h(n) + √3·G₂(n)` and reduces, under `ℤ[√3] → 𝔽₆₁`, `√3 ↦ 8`, to `E₄(z) − E₄(11z)`**:
+  `a_n(f) ≡ σ₃(n) − σ₃(n/11)` modulo `𝔭 = (61, √3 − 8)`. This is the June `dna.py` congruence.
+- `S73/ElevenFourFricke.lean`. `correctedE2_fricke`: `E₂*(−1/(11z)) = −11z²·E₂*(z)`, the same law as
+  `g` (the correction terms of `E₂` cancel). `normalizedFrickeOperatorCusp_fS`: **the Fricke
+  eigenvalue of 11.4.a.a is `+1`**; `frickeCompletedL_fS_four_sub`: **`Λ₁₁(4 − s) = Λ₁₁(s)`**, root
+  number `+1` (TauCeti's functional equation for Fricke eigenvectors).
+
+**The prime.** `61 = (11⁴ − 1)/240 = (11⁴ − 1)·|B₄|/8`. Dummigan–Fretwell (J. Number Theory 143
+(2014), Theorem 1.1) prove that for `ℓ > 3` with `ord_ℓ((p^k − 1)B_k/2k) > 0` there is a normalised
+eigenform in `S_k(Γ₀(p))` with `a_q ≡ 1 + q^{k−1} (mod λ)` for all primes `q ≠ p`; `(p, k, ℓ) =
+(11, 4, 61)` is a case, and 11.4.a.a is the only candidate. At weight 2 the same expression
+`(11² − 1)/24 = 5` is Mazur's prime for 11a, and the Lean proof uses the weight-2 congruence to make the
+weight-4 lattice integral.
+
+**The genus-two home (sources read 4 Dec 2026).** The candidate of target 3, a paramodular lift of
+level 11, does not exist holomorphically. Berger–Klosin (arXiv:2003.11822, §4.2, citing Schmidt,
+J. Reine Angew. Math. 604 (2007)): for `f` of weight `2k − 2` a holomorphic Saito–Kurokawa lift
+exists on `Γ₀⁽²⁾(N)` only for `k` even and on `K(N)` only when the sign of `f` is `−1`. Here `k = 3`
+and the sign is `+1` (proved above). For the generic (non-holomorphic) member of the packet the
+conditions are reversed (Berger–Klosin, same paragraph),
+and 11.4.a.a meets both. (Ibukiyama's weight-3 dimension formulas give `S₃(K(11)) = S₃(Γ₀⁽²⁾(11)) = 0`,
+as reported by the 4 Dec source search; not re-read.)
+
+Where 11.4.a.a does enter genus two: Dummigan–Pacetti–Rama–Tornaría, *Quinary forms and paramodular
+forms* (arXiv:2112.03797). Example 9.5 lists it in `S₄^{new,+}(11)` (sign `+1`) among
+the forms contributing to the quinary/paramodular space `M_{0,0}(K̂(385))`. Example 9.2 lists the
+rational Yoshida lifts `(35.2.a.a, 11.4.a.a)` and `(35.2.a.b, 11.4.a.a)`. Theorem 11.5 is a Harder-type
+congruence modulo a prime above 61 for a paramodular `F ∈ S_{7,2}(P(5))` and `g = 5.14.a.b`. Its proof
+builds the Yoshida lift from 11.4.a.a and notes `11⁴ ≡ 1 (mod 61)`. So 11.4.a.a feeds a Yoshida lift,
+and it stands in for the Eisenstein series exactly because of the congruence proved here: their
+level-raising condition (Question 11.4, `q^{j+2} ≡ 1 (mod ℓ)` with `q = 11`, `j = 2`) is `61 ∣ 11⁴ − 1`,
+the Dummigan–Fretwell condition at `(11, 4)`.
+
+**Reading for the probe.** A Yoshida lift is endoscopic: its spinor `L`-function is the product of two
+`GL₂` `L`-functions. In genus two it is the arithmetic form of the June decoupling `F(Z) = F_A(τ₁)F_B(τ₂)`
+on the diagonal, the two-task model (PHYSICS-LINKS C10).
+
+**Next.** Possible: the Hecke eigenvalue table of `f` modulo `𝔭` as a Galois statement
+(`ρ̄_f^{ss} ≅ 1 ⊕ χ₆₁³`), the second embedding `f_{−√3}` (it reduces to `E₄` modulo `(61, √3 + 8)`), and
+the analogous congruence for the S52 `η`-pairs at weight 4 (level 5, `(5⁴ − 1)/240 = 13/5`).

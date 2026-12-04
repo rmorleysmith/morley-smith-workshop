@@ -6456,10 +6456,19 @@ Numerics: `scripts/numerics/s73_eleven_four_mod61.py` (integer asserts to `n = 4
    `a_n(f) ↦ h(n) + 8G₂(n) ≡ σ₃(n) − σ₃(n/11) (mod 61)` for every `n ≥ 1`.
    Classical reading: the Eisenstein series `E₄(z) − E₄(11z)` has `U₁₁`-eigenvalue `11³ ≡ −11`, and
    `61 = (11⁴ − 1)/240 = (11⁴ − 1)·|B₄|/8`; at weight 2 the same expression `(11² − 1)/24 = 5` is
-   Mazur's Eisenstein prime for `11a` (sources in `docs/S73-PLAN.md` §7.5).
+   Mazur's Eisenstein prime for `11a` (sources in `docs/S73-PLAN.md` §7.4).
    Since `a₁₁(f) = −11·ε₁₁` must be `≡ −11`, the Atkin–Lehner sign is `ε₁₁ = +1`, the root number is
    `+1`.
 6. **Eigenform.** `T₂f = (1 + √3)f` by Sturm (coefficients up to `q⁸`); every `T_n` commutes with
    `T₂`, and the `(1 + √3)`-eigenspace of `T₂` is a line once `dim S₄(Γ₀(11)) = 2`; that dimension by
    division: a cusp form `F` of weight 4 over `g` (no zeros in `ℍ`, order one step at each cusp) is
-   in `M₂(Γ₀(11)) = ℂE₂* ⊕ ℂg`, the S52 `EtaPairEigen` argument with weights `4 − 2`.
+   in `M₂(Γ₀(11)) = ℂE₂* ⊕ ℂg`, the S52 `EtaPairEigen` argument with weights `4 − 2`. Write
+   `Tₙf = x f + y f^σ` (`f^σ = f_{−√3}`); applying `T₂` gives `y(1 − √3 − (1 + √3)) = 0`, so `y = 0`,
+   and `x = a₁(Tₙf) = a_n(f)`. Done 4 Dec 2026 (`S73/ElevenFourEigen.lean`).
+7. **Fricke sign and root number.** `E₂(−1/u) = u²E₂(u) − (πi/ζ(2))u` (Mathlib, `E2_slash_action` at
+   `S`); in `E₂*(−1/(11z)) = E₂(−1/(11z)) − 11E₂(−1/z)` the linear terms cancel:
+   `E₂*(−1/(11z)) = −11z²E₂*(z)`, the law of `g` (`eta11_frickeGL_smul`). So every `F ∈ S₄(Γ₀(11))`
+   has `F(−1/(11z)) = 121z⁴F(z)`, the normalized Fricke operator (`11^{−1}` times the weight-4 slash
+   by `(0 −1; 11 0)`) fixes `F`, and TauCeti's functional equation gives `Λ₁₁(4 − s) = i⁴Λ₁₁(s)`.
+   Done 4 Dec 2026 (`S73/ElevenFourFricke.lean`). With `k = 3` odd and sign `+1`, neither holomorphic
+   Saito–Kurokawa lift exists at level 11 (Schmidt 2007, via Berger–Klosin §4.2).

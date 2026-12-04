@@ -564,6 +564,17 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   `½|⟨Γ₁, Γ₂⟩|` (Denef 2000). Conjecture (modelling): the transverse charge is the toy counterpart of
   that angular momentum. The two June tasks exchange energy only through it, and a cascade toward the
   double pole of `1/χ₁₀` needs it to be non-zero.
+- **C10 (genus two: 11.4.a.a, the prime 61, decoupling).** Lean: S73 `ElevenFourCongruence`,
+  `ElevenFourEigen`, `ElevenFourFricke`. The newform 11.4.a.a is congruent to `E₄(z) − E₄(11z)` modulo
+  `(61, √3 − 8)` (`eleven_four_eisenstein_61`), with Fricke sign `+1` and root number `+1`, so it has no
+  holomorphic Saito–Kurokawa lift at level 11 (Berger–Klosin §4.2, after Schmidt 2007). In genus two it
+  enters as half of a Yoshida lift (Dummigan–Pacetti–Rama–Tornaría, Theorem 11.5, the congruence
+  modulo 61 at paramodular level 5), whose spinor `L`-function is the product `L(f)L(g)`. Parallel: a
+  Yoshida lift is the arithmetic form of the decoupled June state `F(Z) = F_A(τ₁)F_B(τ₂)` on `H₁`. The
+  Eisenstein congruence says that modulo 61 the cuspidal `f` cannot be told from `1 ⊕ χ³`, a sum of two
+  characters: a bound state that, modulo `ℓ`, looks like two free particles. Conjecture (modelling):
+  the June "DNA" congruence marks the toy's threshold where the coupled sector meets the decoupled
+  one, the arithmetic counterpart of the wall in C9.
 
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
