@@ -169,6 +169,9 @@ and any Weierstrass curve, so it serves any later twist family.
 - The BSD statements for all twists at once are lattice-point counts of ternary forms. That is
   the S56 lattice-point path and the open weight-3/2 item of S57.
 - Lean targets: the ternary theta series as modular forms, and Tunnell's counts for given `n`.
+  Status (4 Dec 2026): the transformation laws of Tunnell's four forms (the two ternary theta series and
+  `η(8z)η(16z)θ(2z)`, `η(8z)η(16z)θ(4z)`) are in Lean (`Siegel/HalfIntegralLaw.lean`, STRUCTURES 1.43). Not yet:
+  the cusp conditions, the series identity between them, and the counts.
   The theorem `n` congruent ⇒ counts equal (Coates–Wiles direction) is far.
 - Value: the classical "all `n`" BSD statement, in our own lattice language.
 

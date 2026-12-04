@@ -980,6 +980,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   there (`toPlusCuspForm`), injectively. Stage 3 (`Siegel/PlusSpaceConverse.lean`): the converse
   `h ↦ h₀θ_{1,0} + h₁θ_{1,1}` (`PlusCuspForm.toJacobiForm`), with both round trips the identity, so
   `J^cusp_{k,1} ≅ S⁺_{k−½}(Γ₀(4))` for even `k ≥ 4`. Kohnen's isomorphism and the non-cusp `M⁺` are not done.
+  Stage 4 (`Siegel/PlusSpaceLevel.lean`): level `4N` for every index `N`, with `P_N = Σ_{j mod 2N} e(j²τ)φ(4Nτ, 2jτ)`
+  and `h·θ = P_N` (1.43).
 - **Statement.**
   - For `φ ∈ J_{k,1}` with coefficients `c(4n − r²)`, let `h = Σ_{N ≡ 0, 3 (4)} c(N)q^N` and `θ = Σ q^{s²}`.
   - `P(τ) = φ(4τ, 0) + q·φ(4τ, 2τ)` has integral weight `k` on `Γ₀(4)`: the values of `φ` at `z = 0` and at
@@ -993,8 +995,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Tau Ceti's (Shimura 1973, (1.9)–(1.11)). Our link reaching the classical transformation law: it comes from
   `φ` at two points and the square law only, with no square-root branch and no generators of `Γ₀(4)`.
 - **Could parallel.**
-  - Level `4N`: the same two evaluations should give weight 3/2 forms from index-`N` data (BSD option D,
-    HODGE-STATUS J).
+  - Level `4N` (done, stage 4): the evaluations at the `2N` points `z = jτ′/2N`, `j mod 2N`, of `E_{τ′}` give
+    weight `k − ½` on `Γ₀(4N)`; see 1.43.
   - The parity: `z = 0` and `z = τ′/2` are two of the four points of `E_{τ′}` fixed by `[−1]`; the other two,
     `1/2` and `(τ′ + 1)/2`, may give the other theta characteristics (1.41's ladder; not checked).
   - The cusp condition without square roots: `|h|γ|²` is `‖h(γz)‖²/|cz + d|^{2k−1}`, and `|j(γ′, w)|² = |c′w + d′|`
@@ -1006,6 +1008,45 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     lattice `⟨2⟩` and its dual (Eichler–Zagier §5; normalisations from memory, not source-checked). The same
     two-element argument should work at level `4N` with the discriminant group `ℤ/2N` (stage 4).
   - Account: `docs/GENUS-TWO-GOALS.md` §4, P2.
+
+### 1.43 Laws of half-integral weight form a graded monoid: theta, eta and Jacobi data together (4 Dec 2026)
+
+- **Status.** Lean, standard axioms. `Siegel/PlusSpaceLevel.lean`: `plusPN_modular`, `qser_cStar_mul_theta`,
+  `qser_cStar_smul`, `cStar_eq_zero`, `qser_cStar_fourierJacobi_smul`. `Siegel/HalfIntegralLaw.lean`:
+  `HalfIntegralLaw` and its monoid laws, `thetaScaled_smul`, `halfIntegralLaw_of_integral`,
+  `halfIntegralLaw_etaQuotient`, `halfIntegralLaw_chiTen`, Tunnell's four forms (GENUS-TWO-GOALS P2 stage 4).
+- **Statement.**
+  - `HalfIntegralLaw L n χ f`: `f(γz) = χ(d) j(γ, z)^n f(z)` on `Γ₀(L)`, with `j` the theta multiplier. Weight is
+    `n/2`. Exponents add and characters multiply; sums with the same `(L, n, χ)` stay; `L ∣ L′` passes to `Γ₀(L′)`.
+  - Generators: `θ(mz)` is `(4m, 1, (m/·))`. An integral weight `k` form with character `χ` on `4 ∣ L` is
+    `(L, 2k, χ·(−1/·)^k)`, since `j² = (−1/d)(cz + d)`. So every eta quotient of level `4 ∣ N` is a member,
+    with character `∏_δ (δ/·)^{r_δ}`.
+  - From Jacobi forms: for `φ ∈ J_{k,N}`, `k` even, `h = Σ c*(D)q^D` is `(4N, 2k − 1, 1)`. The torsion values
+    `e(j²τ)φ(4Nτ, 2jτ)` are permuted by `Γ₀(4N)` through `j ↦ ja`, so their sum `P_N = hθ` has weight `k`.
+  - Tunnell's forms: `θ(z)θ(2z)θ(8z)` is `(32, 3, 1)`, `θ(z)θ(2z)θ(32z)` is `(128, 3, 1)`, `η(8z)η(16z)θ(2z)` is
+    `(128, 3, 1)` and `η(8z)η(16z)θ(4z)` is `(128, 3, (2/·))`. In the third, the eta part `(128, 2, (8/·)(16/·))`
+    and `θ(2z)` combine: `(2·8·16/d) = (2⁸/d) = 1`.
+- **Classical link.** Shimura (1973) for forms of weight `k/2` with character; Eichler–Zagier (1985) §5 for the
+  theta decomposition at index `N`; Tunnell (1983) for the four forms at level 128 (in Koblitz's book, Ch. IV
+  `[memory]`). Our links reaching classical results:
+  - the level-`4N` law from `2N` torsion values of `φ` and the square law, with no Weil representation;
+  - Tunnell's laws from the eta-quotient monoid (S69 `EtaCharMul`, `docs/ETA-MONOID.md`) and the theta monoid, joined by
+    `j² = (−1/d)(cz + d)`.
+  - Calibration (exact integers): `η(8z)η(16z)θ(2z) = (θ(z) − θ(4z))θ(2z)(θ(32z) − ½θ(8z))` up to `q⁴⁰⁰`, and its
+    Shimura lift (`t = 1`) is `η(4z)²η(8z)²` for `n < 40`. That is S54's form of `E_i: y² = x³ − x`, so
+    Tunnell's form sits over our level-32 CM triangle.
+- **Could parallel.**
+  - The monoid is the half-integral analogue of the eta monoid (key fact, 1 Dec 2026). Integral weight is the
+    sub-monoid of even `n`. The square law is the map `n ↦ n + 2` given by multiplying by `θ²`, which is
+    `(4, 2, (−1/·))`.
+  - The series identity in Lean: multiply by `θ` to reach weight 2 on `Γ₀(128)` and use a Sturm bound. That needs
+    the cusp conditions.
+  - Gross's ternary forms for level 37 (HODGE-STATUS J) are `(148, 3, 1)` members once a general ternary theta law
+    is proved (Poisson in three variables; `K12ThetaConst` has genus-`g` Poisson). The `h` of a Jacobi form of
+    weight 2 and index 37 would be a member too (Gross–Kohnen–Zagier).
+  - The `2N` torsion points `jτ′/2N` are the `ℤ/2N` of the index-`N` lattice `⟨2N⟩`. The converse at level `4N` is
+    the Weil representation of `ℤ/2N`, as `ℤ/2` was at index 1 (1.42).
+  - Account: `docs/GENUS-TWO-GOALS.md` §4, P2 stage 4.
 
 ## 2. Index of earlier key facts
 

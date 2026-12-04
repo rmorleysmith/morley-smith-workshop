@@ -160,6 +160,9 @@ Swinnerton-Dyer in tandem with this thread, and proposal E (integral classes in 
   `mem_piece_iff_circle_fixed` to our classes.
 - **J. The form of weight 3/2** (CS4): the two ternary forms for level 37, then `c(d) = b(d)` coefficient by
   coefficient.
+  Status (4 Dec 2026): the target law `HalfIntegralLaw 148 3 1` and the map from Jacobi forms of index 37 to it
+  are in Lean (`Siegel/PlusSpaceLevel.lean`, `Siegel/HalfIntegralLaw.lean`). The ternary forms and a Jacobi form
+  of weight 2 and index 37 are not.
 - **K. Schoen's surfaces in coordinates** (CS1): the classes of the three lifts of the canonical `ℙ²` as vectors of
   `Λ⁴H₁` of a Prym fourfold.
 - **H. The leads** (`S47-LIMITS.md` §3 and `docs/S48-PROGRESS.md`, "Leads", `[speculation]`).

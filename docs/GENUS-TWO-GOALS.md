@@ -114,7 +114,23 @@ Here "odd" means odd under the parity, and "normal derivative" means the derivat
     - Both round trips are the identity: `h ↦ φ ↦ h` on coefficients (`toPlusCuspForm_toJacobiForm_coeff`) and `φ ↦ h ↦ φ` on `ℍ × ℂ` (`toJacobiForm_toPlusCuspForm`).
     - Example: `φ_{10,1}` is recovered from its `h = q³ + ⋯` (`phiTenPlus_toJacobiForm`).
     - Not done: the maps as linear equivalences (both are linear on coefficients, but this is not stated), and the non-cusp `M⁺` (stage 2's gap). The dimension equality G5 needs is `dim J^cusp_{k,1} = dim S_{2k−2}`, so it needs stage 5 as well.
-  - Stage 4: level `4N` with a character (weight 3/2 for BSD option D and HODGE-STATUS J). `plusP_modular` should generalise with the same two laws.
+  - Stage 4 (done). Level `4N` (`Siegel/PlusSpaceLevel.lean`) and characters (`Siegel/HalfIntegralLaw.lean`).
+    - For `φ ∈ J_{k,N}` the torsion values `T_j(τ) = e(j²τ)φ(4Nτ, 2jτ)` depend only on `j mod 2N` (elliptic law, `torsionTerm_congr`). On `Γ₀(4N)` they satisfy `T_j(γτ) = (cτ + d)^k T_{ja}(τ)` (`torsionTerm_modular`), by the modular law at `(a, 4Nb; c/4N, d)` with `w = 2j(aτ + b)`. Since `a` is a unit mod `2N`, `P_N = Σ_{j mod 2N} T_j` has weight `k` on `Γ₀(4N)` with trivial character (`plusPN_modular`). Stage 1's `P` is `N = 1`, with the same two laws.
+    - With `c*(D) = Σ_{μ mod 2N, μ² ≡ −D (4N)} c((D + μ²)/4N, μ)` and `h = Σ c*(D)q^D`, we get `h·θ = P_N` (`qser_cStar_mul_theta`). The proof sorts `(n, r)` by `r mod 2N` and uses the injective maps `(n, r) ↦ (4Nn − r², r + j)` (`torsionIdx`). So `h` is holomorphic (`differentiableOn_qser_cStar`), and `h(γz) = j^{2k−1}h(z)` on `Γ₀(4N)` for even `k` (`qser_cStar_smul`). The plus condition at level `4N` (`cStar_eq_zero`): `c*(D) = 0` unless `−D` is a square mod `4N`.
+    - This applies to every Fourier–Jacobi coefficient of a degree-two Siegel form of even weight (`qser_cStar_fourierJacobi_smul`). For `χ₁₀` it gives weight `19/2` on `Γ₀(4N)` for every `N` (`halfIntegralLaw_chiTen`).
+    - Characters. `HalfIntegralLaw L n χ f` means `f(γz) = χ(d) j(γ, z)^n f(z)` on `Γ₀(L)`. Exponents add and characters multiply (`HalfIntegralLaw.mul`). The members:
+      - `θ(mz)`, with `n = 1` and character `(m/·)` on `Γ₀(4m)` (`thetaScaled_smul`). The matrix `(a, mb; c/m, d)` is Tau Ceti's `conjScale`, and the Kronecker symbol is multiplicative in the numerator.
+      - Integral weight `k` with character `χ` on `4 ∣ L` becomes `n = 2k` with `χ·(−1/·)^k` (`halfIntegralLaw_of_integral`). So every eta quotient of level `4 ∣ N` is a member, with character `∏_δ (δ/·)^{r_δ}` (`halfIntegralLaw_etaQuotient`, from Tau Ceti's Newman–Ligozat law).
+      - Our `h` at level `4N`.
+    - Tunnell's forms (BSD option D). `θ(z)θ(2z)θ(8z)` and `θ(z)θ(2z)θ(32z)` have `n = 3` with trivial character on `Γ₀(32)` and `Γ₀(128)`. `η(8z)η(16z)θ(2z)` has trivial character on `Γ₀(128)`, and `η(8z)η(16z)θ(4z)` has character `(2/·)` (`halfIntegralLaw_tunnellEta₂`, `halfIntegralLaw_tunnellEta₄`).
+    - Calibration with exact integers (`scripts/numerics/s72_tunnell_weight_three_halves.py`):
+      - `η(8z)η(16z)θ(2z) = Σ_{n odd} (B(n) − A(n)/2)qⁿ`, where `A`, `B` count `2x² + y² + 8z²` and `2x² + y² + 32z²`. This holds for `n < 400`, and as series `η(8z)η(16z)θ(2z) = (θ(z) − θ(4z))θ(2z)(θ(32z) − ½θ(8z))` up to `q⁴⁰⁰`.
+      - Its Shimura lift with `t = 1` is `η(4z)²η(8z)²` for `n < 40`. That is S54's form of `y² = x³ − x` (`modularity_curve32`). The lift formula is from memory.
+    - Not done:
+      - (i) The converse `h ↦ φ` at level `4N`. For `N > 1`, `c*(D)` sums over all square roots `μ` of `−D` mod `4N`. For `N` prime these are `±μ₀`, and `c(D, μ₀) = c(D, −μ₀)` for even `k`, so `h` determines `φ`. For composite `N` it does not. This is Eichler–Zagier's restriction to `N = 1` or prime `[memory]`.
+      - (ii) Cusp conditions at level `4N` and `128`.
+      - (iii) The identity above in Lean. It needs a uniqueness (Sturm) argument for half-integral weight at level 128, for example after multiplying by `θ` to reach weight 2.
+      - (iv) A Jacobi form of weight 2 and index 37 (HODGE-STATUS J). Its `h` would satisfy `HalfIntegralLaw 148 3 1`, the law of Gross's ternary theta differences, but no such `φ` is constructed.
   - Stage 5: Kohnen's `S⁺_{k−1/2} ≅ S_{2k−2}` (large).
   - Modular forms of weight `k − 1/2` on `Γ₀(4)`, built on Tau Ceti's theta multiplier (`TauCeti/NumberTheory/ModularForms/JacobiTheta/Multiplier.lean`: `thetaAutomorphy`, its explicit formula and square law).
   - The theta decomposition of index-one Jacobi forms.

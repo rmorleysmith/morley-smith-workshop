@@ -6382,6 +6382,48 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
       `HasSum.unique` for `φ ↦ h ↦ φ`. Use `show discPart H.coeff N = H.coeff N` instead of
       `rw [toPlusCuspForm_coeff]`, which fails on the `Even k` proof term.
 
+37. Level `4N` and characters (`Siegel/PlusSpaceLevel.lean`, `Siegel/HalfIntegralLaw.lean`; 4 Dec 2026;
+    GENUS-TWO-GOALS P2 stage 4, STRUCTURES 1.43).
+    - `torsionTerm_add`: the elliptic law with `l = t` at `z = 2jτ`, `τ′ = 4Nτ`. The exponent identity closes by `ring`.
+      `torsionTerm_congr` writes `j′ = j + 2N(−t)` by `linarith`.
+    - `torsionTerm_modular`: apply `φ.modular` at `(a, 4Nb; c′, d)` with `c = 4Nc′` and `w = 2j(aτ + b)`. The
+      exponent identity `j²(aτ + b)/D + Nc′(2j(aτ + b))²/D = (ja)²τ + j²ab` uses `ad − 4Nbc′ = 1`.
+    - `plusPN_modular`: `a` is a unit mod `2N` (`⟨a, d, hu, (mul_comm _ _).trans hu⟩`), so
+      `Equiv.sum_comp (Units.mulRight u)` reindexes. First prove the reindexed sum as a `have`, then
+      `rw [← Finset.mul_sum, hs]`; `congr 1` times out.
+    - `hasSum_starTerm_slice`: for each `x mod 2N`, transport `φ`'s expansion along the injective
+      `torsionIdx j`. The slice indicator is `[(s : ZMod 2N) − μ = x]`; use `simp only [hx', ↓reduceIte]`, not
+      `if_pos` (motive problem). Give the value with `have hT : torsionTerm … = … := rfl` before `convert`.
+    - `hasSum_starTerm`: `hasSum_sum` over `x`, then `Finset.sum_ite_eq`. `hasSum_cStar_term`:
+      `HasSum.prod_fiberwise` with `hasSum_fintype` on each fibre, then `Finset.sum_mul`.
+    - `qser_cStar_mul_theta`: the `s = 0` slice gives norm summability (`comp_injective` along `D ↦ (D, 0)`). Then
+      `HasSum.mul` and `summable_mul_of_summable_norm (R := ℂ)` as in stage 1, and `HasSum.unique`.
+    - Holomorphy of `P_N`: one lemma per term (`differentiableAt_torsionTerm`: `φ.holo` composed with
+      `w ↦ (4Nw, 2jw)`), then `DifferentiableAt.sum` after `funext; simp only [plusPN, Finset.sum_apply]`. A
+      one-shot `fun_prop` proof timed out.
+    - `qser_cStar_smul`: as stage 1, with `Γ₀(4N) ⊆ Γ₀(4)` from `mem_Gamma0_iff_dvd`.
+    - Fourier–Jacobi corollary: pass `(c := fun n r ↦ F.coeff (fjMatrix N n r))` explicitly, and the expansion
+      as `by exact hasSum_fjCoeff F N hτ z`. Without them, elaboration times out at `whnf`.
+    - `thetaScaled_smul`: `jacobiTheta_two_mul_smul_of_mem_Gamma0` at `conjScale m γ (4c) hc` and
+      `scaleGL m • z`, with `conjScale_smul_scaleGL_smul` and `coe_scaleGL_smul`. The explicit formula
+      `thetaAutomorphy_eq_of_mem_Gamma0` is on both sides. Then:
+      - `(m·4c / d) = (m/d)(4c/d)` (`kroneckerSym_natCast_mul_left`; the case `c = 0` forces `d = ±1`);
+      - `(m/d)² = 1` (`sq_intCast_kroneckerSym_eq_one`, with coprimality from `γ.isCoprime_row 1`);
+      - `linear_combination`.
+    - `halfIntegralLaw_of_integral`: `cz + d = (−1/d) j²` from the square law, then `mul_zpow`, `zpow_mul`,
+      `zpow_ofNat`. For eta quotients:
+      - `ModularForm.SL_slash_apply` and `ModularGroup.denom_apply` on Tau Ceti's `etaQuotient_slash_eq_smul`;
+      - `div_eq_iff`;
+      - the two `(−1/d)^k` factors cancel since `(−1/d)² = 1`.
+    - Tunnell: `Nat.divisors 128 = {1, 2, 4, 8, 16, 32, 64, 128}` by `decide`. Newman's sums by `decide`, and the
+      eta quotient as `η(8z)η(16z)` by `simp`. Characters:
+      - `Odd d` from `odd_apply_one_one_of_mem_Gamma0`;
+      - products of Kronecker symbols by `kroneckerSym_mul_left`;
+      - `(2^{2e}/d) = 1` by `kroneckerSym_eq_one_of_isSquare` with `Int.isCoprime_two_left`.
+      Exponents are matched by `of_exp_eq (by norm_num)`.
+    - Files open `scoped Real`. Without it `π` becomes an auto-bound variable, and the expansion hypothesis fails
+      to unify (a `whnf` timeout, not a type error).
+
 ## S73 (b): dyadic shell model — energy identity and the moment blow-up step (4 Dec 2026)
 
 File `tau-track/TauTrack/S73/DyadicShell.lean`. Model (Desnyansky–Novikov / Katz–Pavlović /

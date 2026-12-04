@@ -190,6 +190,14 @@ theorem halfIntegralLaw_etaQuotient {N : ℕ} [NeZero N] (h4 : 4 ∣ N) {r : ℕ
       rw [← mul_zpow, ← sq, hκ, one_zpow]
     linear_combination (∏ δ ∈ N.divisors, (kroneckerSym δ (γ 1 1) : ℂ) ^ r δ) * this
 
+/-- **Example: Igusa's `χ₁₀`.** For every index `N ≥ 1`, the `h` of the `N`-th Fourier–Jacobi
+coefficient of `χ₁₀` has weight `19/2` on `Γ₀(4N)` with trivial character. -/
+theorem halfIntegralLaw_chiTen (N : ℕ) [NeZero N] :
+    HalfIntegralLaw (4 * N) 19 1 (qser (cStar N fun n r ↦ chiTen.coeff (fjMatrix N n r))) :=
+  (halfIntegralLaw_qser_cStar N (chiTen.fourierJacobi N)
+    (c := fun n r ↦ chiTen.coeff (fjMatrix N n r)) (fun _ hτ z ↦ by exact hasSum_fjCoeff chiTen N hτ z)
+    ⟨5, rfl⟩).of_exp_eq (by norm_num)
+
 /-! ### Tunnell's forms of weight `3/2` -/
 
 /-- `(2^{2e} / d) = 1` for odd `d`. -/

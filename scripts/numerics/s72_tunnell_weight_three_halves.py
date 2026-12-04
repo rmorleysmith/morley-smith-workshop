@@ -87,3 +87,27 @@ for n in range(1, 50, 2):
     if squarefree(n):
         print(n, A[n], Bq[n], A[n] == 2 * Bq[n], g1[n], "(congruent)" if n in congruent_known else "")
 print("g2 = eta(8z)eta(16z)theta(4z), exponents = 1 mod 4, first terms:", [(n, g2[n]) for n in range(0, 40) if g2[n]])
+
+# Shimura lift with t = 1 (weight 3/2, lambda = 1, trivial character), from memory of Shimura (1973):
+# A(n) = sum_{d | n} (-1/d) a1(n^2/d^2). Compare with eta(4z)^2 eta(8z)^2 (y^2 = x^3 - x, S54).
+BIG = 40 * 40 + 1
+e_big = [0] * BIG
+e_big[1] = 1
+for d, pw in ((4, 2), (8, 2)):
+    for _ in range(pw):
+        n = 1
+        while d * n < BIG:
+            new = e_big[:]
+            for i in range(BIG - d * n):
+                new[i + d * n] -= e_big[i]
+            e_big = new
+            n += 1
+g1_big = mul(eta_prod(BIG), theta(2, BIG), BIG)
+def chi4(d):
+    return 0 if d % 2 == 0 else (1 if d % 4 == 1 else -1)
+shim = {}
+for n in range(1, 40):
+    shim[n] = sum(chi4(d) * g1_big[(n // d) ** 2] for d in range(1, n + 1) if n % d == 0)
+print("Shimura lift (t = 1) of g1 vs eta(4z)^2 eta(8z)^2, n < 40:",
+      all(shim[n] == e_big[n] for n in range(1, 40)))
+print("first terms:", [(n, shim[n], e_big[n]) for n in range(1, 20) if shim[n] or e_big[n]])
