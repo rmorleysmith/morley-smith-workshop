@@ -1681,3 +1681,55 @@ axioms. Script: `scripts/numerics/frames_eisenstein.py` (g).
   - ~~Lean: the Poisson identity in genus `g`~~ (done, step 6; it serves Varley's fourfold too). Lean:
     the orbits (the group `G₃₄`).
   - The phases of the theta constants.
+
+### 11.20 Over `ℤ[i]`: Varley's magnitudes by codes (4 Dec 2026)
+Script: `scripts/numerics/frames_schottky.py` (h). Lean: not yet (plan below).
+
+The owner asked for "the same over `ℤ[i]`": the proof of §11.19, run at Varley's fourfold (§11.16–§11.17).
+- **The sign step of §11.19 does not transfer.** It needs `G ≡ J (mod 2)`. Then `(−1)^{G[λ]/2}` and
+  `(−1)^{charExp_m(λ)}` differ by a linear character, which the code sees one coordinate at a time.
+  - The condition is `Sp(2g, ℤ)`-invariant: if `M` is symplectic, `MᵀGM ≡ J` forces `G ≡ J`.
+  - Hexagonal frames satisfy it by definition (§11.18). Gaussian frames do not in general:
+    `K = J·G` with `K² = −1` gives `G = −J·K`, so `G ≡ J·K (mod 2)`, and for the `E₈` frame `K ≢ 1 (mod 2)`.
+- **What replaces it.** An explicit `P` (asserted) with `PᵀP = 2S` and `P·K = i·P` carries
+  `(ℤ⁸, S, K)` onto `L = {x ∈ ℤ[i]⁴ : x mod 2 ∈ C}` with norm `|x|²/2`.
+  - Here `C` is a `ℤ[i]/2`-code with 16 words; as a binary code it is the extended Hamming code. `R = 2P⁻¹`
+    is integral.
+  - The symplectic form becomes the imaginary part of the Hermitian form, coordinate by coordinate.
+  - Every even characteristic sign factors over the four `ℤ[i]`-coordinates, with eighth roots of unity
+    depending on `x_j mod 4`: `4q_m(λ) ≡ c_m + Σ_j f_j(x_j) (mod 8)`. This is asserted for `m = 0` (orbit
+    of 120) and for one characteristic in each of the orbits of 10 and 6, at all `4⁸` classes.
+  - The `f_j` involve the cross term `Re x_j · Im x_j`. No ±1-valued factorisation exists. No phase
+    factorisation is separable in `(Re x_j, Im x_j)`: checked for this `P`, and in a random search over the
+    unitary group (order 46080) and over `Aut(E₈)` with real coordinates.
+- **Coset sums and enumerators (printed).**
+  - `ψ_j(c) = Σ_{y ≡ c (2)} ζ₈^{f_j(y)} e^{−π|y|²/4}` is 0, or an eighth root of unity times `θ₃(i)θ₄(i)`,
+    `θ₄(i)²` or `θ₃(i)²`.
+  - The signed enumerators are `F = 2θ₃⁴θ₄⁴, 0, 2θ₃⁸` on the orbits of 120, 10, 6. Then `|θ|² = F/2`, since
+    `2⁴ det Y = 4`.
+- **Reading.** Given the coset sums, `F₆/F₁₂₀ = θ₃(i)⁴/θ₄(i)⁴ = 2`. This is the lemniscatic value: Jacobi's
+  `θ₃⁴ = θ₂⁴ + θ₄⁴` together with `θ₂(i) = θ₄(i)` from `τ ↦ −1/τ`.
+  - So the step between the two non-vanishing orbits is `|1 + i|² = 2`, the norm of the ramified prime
+    above 2. At `ρ` each step was `|√−3|² = 3`, the norm of the ramified prime above 3 (§11.19).
+  - In both cases one CM value at the base point (`2i/√3` at `ρ`, `i` at `i`) sets the ratios.
+  - The new feature at `i` is the orbit of 10, where the enumerator vanishes: Varley's ten vanishing
+    thetanulls.
+- **What reached a classical result.**
+  - The orbit pattern and `J/f₄² = 35/81` are §11.17, through `E₄` at `2i`, `i/2`, `(1+i)/2`, Riemann's
+    relation, and an enumeration standing in for the transitivity of `W(E₈)` on root and frame classes.
+  - The code route replaces the `E₄` values and the transitivity by the Hamming code over `ℤ[i]` and the
+    lemniscatic constant.
+  - Construction A with the Hamming code is classical (Conway–Sloane, *SPLAG*, Ch. 7). The lemniscatic
+    values are Jacobi's and Gauss's.
+- **Lean plan.**
+  1. The model `P`, `R` and the code by `decide`, as in `K12Theta`.
+  2. The factorisation as a quadratic identity mod 8 on `ℤ⁸`, by `decide` on matrices.
+  3. The coset sums. Rotate each coordinate by `1 + i`, so `u = a + b`, `v = a − b`; the cross term
+     `ab = (u² − v²)/4` separates. This leaves one-variable theta sums, which reduce to `θ₃(i)`, `θ₄(i)`
+     through Mathlib's `jacobiTheta₂_functional_equation`, integer shifts, and Landen's two-squares
+     identities (lattice bijections on `ℤ²`).
+  4. Jacobi's quartic at `i`, from the same Landen identities and `θ₂(i) = θ₄(i)`.
+  5. Then `ThetaPoisson.poissonForm_frame` with `c = 1` turns the enumerators into theta constants.
+
+  Size: comparable to `K12Theta` or larger.
+
