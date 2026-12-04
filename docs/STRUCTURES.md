@@ -888,8 +888,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Status.**
   - Lean (S73, `S73/DiagonalOrderTwo.lean`, 43d390a): the index-one Fourier–Jacobi slice of `χ₁₀` vanishes on
     `z = 0` to order exactly two, `∂_z²φ_{10,1}(τ, 0) = −8π²Δ(τ)` (`orderTwo_chiTen`); `χ₁₀` vanishes on the
-    block-diagonal locus (`S52/DiagonalVanishing`, `apply_diag_eq_zero`). Open: the whole form,
-    `∂_z²χ₁₀(diag(τ, τ′)) = −8π²Δ(τ)Δ(τ′)` (S73-PLAN §7.1).
+    block-diagonal locus (`S52/DiagonalVanishing`, `apply_diag_eq_zero`). The whole form,
+    `∂_z²χ₁₀(diag(τ, τ′)) = −8π²Δ(τ)Δ(τ′)`, is S73's `orderTwo_chiTen_diag` (`S73/DiagonalOrderTwoFull.lean`,
+    a6eec70).
   - The same in G5's language (`Siegel/JacobiDimBound.lean`, 9621d36): the Taylor map
     `d ↦ (χ₀, χ₂) = (φ(·, 0), ∂_z²φ(·, 0)) ∈ S_k × S_{k+2}` is the 2-jet of the index-one slice across `z = 0`,
     and it is injective in every weight. Vanishing on `z = 0` is forced exactly when `S_k = 0`; among the
@@ -919,9 +920,13 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     locus. Mumford (1983): `10λ = δ₀ + 2δ₁`. Gritsenko–Nikulin (1997): `χ₅` as a Borcherds product with first
     Fourier–Jacobi coefficient `η⁹ϑ₁` (`[memory]`).
   - Our link reaching a classical result: S73's constant `−8π²` comes from `S₁₂ = ℂΔ` and `A(1, ±1, 1) = 1`
-    only. With `φ_{10,1} = −η¹⁸ϑ₁²` and `ϑ₁(τ, 0) = 0` it gives `−2η¹⁸ϑ₁′(0)² = −8π²η²⁴`, that is
-    `ϑ₁′(0) = ±2πη³`, Jacobi's derivative formula (1829), from a dimension count. Not formalised: it needs
-    `fjCoeff χ₁₀ 2 = phiTen` (uniqueness of the expansion) and the `z`-derivative of `thetaOne`.
+    only. With `φ_{10,1} = −η¹⁸ϑ²` (`ϑ = thetaOne`) and `ϑ(τ, 0) = 0` it gives `−2η¹⁸ϑ′(0)² = −8π²η²⁴`,
+    that is `ϑ′(0)² = 4π²η⁶`: Jacobi's derivative formula (1829), squared, from a dimension count. The sign
+    is read off at the cusp: **`ϑ′(τ, 0) = −2πη(τ)³`**. Since `ϑ = −θ₁` for the classical
+    `θ₁(τ, z) = 2q^{1/8} sin πz − ⋯`, this is `θ₁′(0) = 2πη³`. In Lean, standard axioms
+    (`Siegel/ThetaOneDerivative.lean`, 4 Dec 2026: `fjCoeff_chiTen_two_eq_phiTen`,
+    `deriv_thetaOne_zero_sq`, `deriv_thetaOne_zero`; PROOF-OUTLINES 32). No product formula is used:
+    the square comes from `S₁₂ = ℂΔ` and `A(1, ±1, 1) = 1`, the sign from the leading terms at `i∞`.
 - **Could parallel.**
   - A ladder of theta-constant products, each detecting a special locus: `Δ` (three even characteristics,
     genus 1, the node), `χ₁₀` (ten, genus 2, products), `χ₁₈` (thirty-six, genus 3, the hyperelliptic locus,

@@ -6286,6 +6286,23 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
       (`levelOneDimS 14 = 0`, `levelOneDimS 16 = 1` by `decide`) and `kohnenShift_discPart_three`.
     - Script: `φ_{10,1} = η¹⁸ϑ₁²` coefficients in integers, `c₁₄(12) = 4048`, `a₂ = 4048 − 2¹² = −48` for
       `ΔE₄²E₆`, `λ₂ = 12240`.
+32. Jacobi's derivative formula from the Maass lift of `φ_{10,1}` (`Siegel/ThetaOneDerivative.lean`;
+    4 Dec 2026; input S73's `psi_chiTen_two`).
+    - Slice (`coeff_chiTen_fjMatrix_one`): at `(n, r, 1)` the content is 1, so the coefficient of `χ₁₀` is
+      `c(4n − r²) = jc phiC0 n r`, and 0 when `4n − r² ≤ 0` (`discPart_neg`). Then
+      `fjCoeff_chiTen_two_eq_phiTen` by uniqueness of sums (`hasSum_fjCoeff`, `hasSum_jc_phiC0`).
+    - Zero: S73's `chiTen_fj_zero` and `η ≠ 0` give `ϑ(τ, 0) = 0` (`thetaOne_zero_right`).
+    - Square: `∂_z²(−η¹⁸ϑ²)(τ, 0) = −2η¹⁸ϑ′(τ, 0)²` from `HasDerivAt.pow`, `HasDerivAt.mul` (the term with
+      `ϑ(τ, 0)` drops out). With `psi_chiTen_two` (`−8π²Δ`, `Δ = η²⁴` by `rfl`), cancel `η¹⁸`:
+      `ϑ′(τ, 0)² = 4π²η⁶` (`deriv_thetaOne_zero_sq`).
+    - Sign (`deriv_thetaOne_zero`): `thetaOne_eq` and `hasDerivAt_jacobiTheta₂_fst` give
+      `ϑ′(τ, 0) = e^{πiτ/4}·i·θ₂′(½ + τ/2, τ)`. The terms of `θ₂′` there are `2πin(−1)ⁿe^{πin(n+1)τ}`, of
+      norm `2π|n|e^{−πn(n+1)Im τ}`, bounded for `Im τ ≥ 1` by Mathlib's summable `|n|e^{−π(n² − |n|)}`.
+      Only `n = −1` survives at `i∞`, so `θ₂′(½ + τ/2, τ) → 2πi` (`tendsto_tsum_of_dominated_convergence`).
+      `η = q^{1/24}∏(1 − qⁿ)` and `tendsto_tprod_one_sub_pow` give `e^{−πiτ/4}η³ → 1`.
+      `IsPreconnected.eq_or_eq_neg_of_sq_eq` on the convex `{Im τ > 0}` leaves two global branches; the `+`
+      branch would force `i·2πi = 2π`. Pitfall: Mathlib's bound has `↑|n|`, not `|↑n|`; rewrite with
+      `Int.cast_abs` (otherwise whnf times out).
 
 ## S73 (b): dyadic shell model — energy identity and the moment blow-up step (4 Dec 2026)
 
