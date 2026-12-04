@@ -1,0 +1,89 @@
+"""S72 P2 stage 4, calibration (exact integers): Tunnell's weight-3/2 forms at level 128.
+
+g1 = eta(8z) eta(16z) theta(2z),  g2 = eta(8z) eta(16z) theta(4z),  theta(z) = sum q^{s^2}.
+A(n) = #{2x^2 + y^2 + 8z^2 = n},  B(n) = #{2x^2 + y^2 + 32z^2 = n}  (ternary theta series).
+Checks, for odd n < BOUND, which integer relation a1(n) = alpha*A(n) + beta*B(n) holds,
+and the series identity g1 = (theta(z) - theta(4z)) theta(2z) (theta(8z) - c theta(32z)).
+Calibration only: these are Tunnell's (1983) forms; nothing here is a new result.
+"""
+import itertools, sys
+from fractions import Fraction
+
+BOUND = 400
+
+def theta(m, B=BOUND):
+    t = [0] * B
+    s = 0
+    while m * s * s < B:
+        t[m * s * s] += 1 if s == 0 else 2
+        s += 1
+    return t
+
+def mul(a, b, B=BOUND):
+    c = [0] * B
+    for i, x in enumerate(a):
+        if x:
+            for j, y in enumerate(b[: B - i]):
+                if y:
+                    c[i + j] += x * y
+    return c
+
+def eta_prod(B=BOUND):
+    # q * prod (1 - q^{8n}) (1 - q^{16n})
+    p = [0] * B
+    p[1] = 1
+    for d in (8, 16):
+        n = 1
+        while d * n < B:
+            new = p[:]
+            for i in range(B - d * n):
+                new[i + d * n] -= p[i]
+            p = new
+            n += 1
+    return p
+
+def count(form, n):
+    a, b, c = form
+    r = int(n ** 0.5) + 1
+    return sum(1 for x in range(-r, r + 1) for y in range(-r, r + 1) for z in range(-r, r + 1)
+               if a * x * x + b * y * y + c * z * z == n)
+
+e = eta_prod()
+g1 = mul(e, theta(2))
+g2 = mul(e, theta(4))
+A = mul(mul(theta(1), theta(2)), theta(8))
+Bq = mul(mul(theta(1), theta(2)), theta(32))
+for n in range(1, 60):
+    assert A[n] == count((2, 1, 8), n) and Bq[n] == count((2, 1, 32), n)
+assert all(g1[n] == 0 for n in range(0, BOUND, 2)), "g1 has only odd exponents"
+
+# solve a1(n) = alpha A(n) + beta B(n) on odd n
+odd = [n for n in range(1, BOUND, 2)]
+sol = None
+for n1, n2 in itertools.combinations(odd, 2):
+    det = A[n1] * Bq[n2] - A[n2] * Bq[n1]
+    if det:
+        alpha = Fraction(g1[n1] * Bq[n2] - g1[n2] * Bq[n1], det)
+        beta = Fraction(A[n1] * g1[n2] - A[n2] * g1[n1], det)
+        sol = (alpha, beta)
+        break
+alpha, beta = sol
+ok = all(g1[n] == alpha * A[n] + beta * Bq[n] for n in odd)
+print(f"a1(n) = {alpha} A(n) + {beta} B(n) for all odd n < {BOUND}: {ok}")
+
+# the same identity as a product of theta series: y odd <=> n odd, so the odd part of
+# theta(z)theta(2z)theta(m z) is (theta(z) - theta(4z)) theta(2z) theta(m z)
+odd_theta = [x - y for x, y in zip(theta(1), theta(4))]
+rhs = mul(mul(odd_theta, theta(2)), [Fraction(y) - Fraction(x, 2) for x, y in zip(theta(8), theta(32))])
+print(f"g1 == (theta(z) - theta(4z)) theta(2z) (theta(32z) - theta(8z)/2) up to q^{BOUND}: "
+      f"{all(g1[n] == rhs[n] for n in range(BOUND))}")
+
+# Tunnell's criterion data for small odd squarefree n
+def squarefree(n):
+    return all(n % (p * p) for p in range(2, int(n ** 0.5) + 1))
+congruent_known = {5, 7, 13, 15, 21, 23, 29, 31, 37, 39, 41, 47}
+print("n  A(n)  B(n)  A == 2B  a1(n)")
+for n in range(1, 50, 2):
+    if squarefree(n):
+        print(n, A[n], Bq[n], A[n] == 2 * Bq[n], g1[n], "(congruent)" if n in congruent_known else "")
+print("g2 = eta(8z)eta(16z)theta(4z), exponents = 1 mod 4, first terms:", [(n, g2[n]) for n in range(0, 40) if g2[n]])
