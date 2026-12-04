@@ -3,6 +3,7 @@ import TauCeti.NumberTheory.ModularForms.ThetaSeries.Inversion
 import TauCeti.NumberTheory.ModularForms.ThetaSeries.Functoriality
 import TauCeti.NumberTheory.ModularForms.ThetaSeries.Cusp
 import TauCeti.Analysis.Normed.Ring.InfiniteSum
+import TauTrack.Hub.CodeTheta
 import Mathlib.Analysis.Complex.Isometry
 
 /-!
@@ -541,22 +542,12 @@ theorem enum_two (A B : ℂ) :
 /-! ### Factorising a lattice sum over the hexacode -/
 
 /-- **A lattice sum over `K₁₂` whose terms factor over the six coordinates is a sum over the hexacode
-of products of coset sums.** -/
+of products of coset sums.** The case `C = H₆` of `CodeTheta.tsum_code_factor`, which holds for every
+code. -/
 theorem tsum_hexacode_factor (f : Fin 6 → (Fin 2 → ℤ) → ℂ) (hf : ∀ i, Summable fun p => ‖f i p‖) :
     ∑' x : Fin 6 → Fin 2 → ℤ, (if redHex x ∈ hexacode then ∏ i, f i (x i) else 0) =
-      ∑ c ∈ hexacode, ∏ i, ∑' p, (if redTwo p = c i then f i p else 0) := by
-  have hg : ∀ (c : Fin 6 → Fin 2 → ZMod 2) i,
-      Summable fun p => ‖if redTwo p = c i then f i p else 0‖ :=
-    fun c i => (hf i).of_nonneg_of_le (fun _ => norm_nonneg _) fun p => by split_ifs <;> simp
-  rw [Finset.sum_congr rfl fun c _ => TauCeti.prod_tsum_of_summable_norm (hg c),
-    ← Summable.tsum_finsetSum fun c _ =>
-      (TauCeti.summable_norm_prod_of_summable_norm (hg c)).of_norm]
-  refine tsum_congr fun x => ?_
-  simp_rw [Fintype.prod_ite_zero]
-  have hx : ∀ c : Fin 6 → Fin 2 → ZMod 2, (∀ i, redTwo (x i) = c i) ↔ redHex x = c :=
-    fun c => by rw [funext_iff]; rfl
-  simp_rw [hx]
-  rw [Finset.sum_ite_eq]
+      ∑ c ∈ hexacode, ∏ i, ∑' p, (if redTwo p = c i then f i p else 0) :=
+  TauTrack.Hub.CodeTheta.tsum_code_factor redTwo hexacode f hf
 
 /-! ## From the frame basis to hexacode coordinates -/
 
