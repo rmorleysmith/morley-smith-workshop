@@ -6393,3 +6393,40 @@ File `tau-track/TauTrack/S73/DiagonalOrderTwoFull.lean`.
    `m₂ = −8π²` from `psi_chiTen_two`.
 10. **Every index.** The same comparison gives `m_{2n} = Kτ(n)` for every `n` (`mC_even`), so
     `∂_z²φ_{10,n}(τ, 0) = −8π²τ(n)Δ(τ)` (`psi_chiTen_even`). Done 4 Dec 2026 (standard axioms).
+
+### S73 target 2: Noether in genus two (4 Dec 2026)
+
+File `tau-track/TauTrack/S73/NoetherGenusTwo.lean`. Model: a point `Z = X + iY` of `ℍ₂` is its complex
+structure `J_Z` (`Siegel/ComplexStructure.lean`: `J_Z² = −1`, `J_Zᵀ Ĵ J_Z = Ĵ`), so `ℍ₂` is the space of
+complex structures on `ℝ⁴` compatible with `ω`, the symmetric space `Sp(4, ℝ)/U(2)` (Siegel 1943). A
+particle is a curve `J(t)` with velocity `V(t)`; matrices carry the `ℓ∞`-operator norm (a complete
+normed algebra), so `HasDerivAt.mul` and `hasDerivAt_exp_smul_const` apply.
+1. **Geodesic equation.** `J² = −1`, `J̇ = V`, `V̇ = JV²`. Classical: the geodesics through `J₀` are
+   `exp(tη)J₀exp(−tη)` with `ηJ₀ = −J₀η` (Helgason, Ch. IV); steps 4–5 show these are exactly the
+   solutions.
+2. **Tangency.** Differentiate `J² = −1`: `VJ + JV = 0`.
+3. **Noether.** `μ = JV`; `μ̇ = V² + J(JV²) = V² − V² = 0`, so `μ` is constant.
+4. **The charge solves the motion.** `JV = μ₀` gives `V = J(−μ₀)`; then
+   `d/dt[J(t)exp(tμ₀)] = (V + Jμ₀)exp(tμ₀) = 0`, so `J(t) = J₀exp(−tμ₀)`.
+5. **Witnesses.** If `J₀² = −1` and `ξJ₀ = −J₀ξ`, then `exp(tξ)J₀ = J₀exp(−tξ)` (`Matrix.exp_conj` with
+   `J₀⁻¹ = −J₀`), so `J(t) = J₀exp(tξ)` has `J² = −1`, `ξJ = −Jξ`, `V = Jξ`, `V̇ = Jξ² = JV²`; charge `−ξ`.
+6. **Symmetry.** For a unit `g`, `gJg⁻¹` is a geodesic with velocity `gVg⁻¹` and charge `gμg⁻¹`.
+7. **Casimirs.** `μ² = JVJV = V²`; `tr μ²`, `tr μ⁴` are constant and invariant under conjugation
+   (`trace_mul_comm`). On `sp(4)` the odd traces vanish and these two generate the invariants.
+8. **The charge is a quaternary quadratic form.** `J(t) ∈ sp(4)` for every `t` (true for `J_Z`) gives
+   `V ∈ sp(4)` (differentiate the linear condition `MᵀĴ + ĴM = 0` through a continuous linear map),
+   hence `μ ∈ sp(4)`: `μ = hamiltonianField(Ĵμ)` with `Ĵμ` symmetric (`Siegel/Hamiltonian.lean`).
+9. **Parity.** If `P` commutes with `J₀` and `μ₀`, it commutes with `J₀exp(−tμ₀)` (`Commute.exp_right`).
+   Conversely, if `P` commutes with `J(t)` for all `t`, differentiate `PJ − JP = 0` to get `PV = VP`.
+10. **The June diagonal.** `J_{UZUᵀ} = diag(U, U⁻ᵀ)·J_Z·diag(U⁻¹, Uᵀ)`; `Z ↦ J_Z` is injective (the
+    blocks `Y⁻¹` and `Y⁻¹X`). With `ε = diag(1, −1)` and `P_ε = diag(ε, ε)`: `J_Z` commutes with `P_ε`
+    iff `z = Z₁₂ = 0`. So a geodesic through `H₁` stays in `H₁` iff its transverse charge
+    `μ − P_εμP_ε` vanishes.
+11. **Examples.** The June flat `Z(t) = i·diag(e^{at}, e^{bt})`: `J = Ĵexp(tξ)`, `ξ = diag(−D, D)`,
+    `D = diag(a, b)`; charge `diag(D, −D)`, transverse charge 0, `tr μ² = 2(a² + b²)`,
+    `tr μ⁴ = 2(a⁴ + b⁴)`. Rotated by `R = (1 −1; 1 1)`: it starts on `H₁` (`Y(0) = 2`) and has
+    off-diagonal `e^{at} − e^{bt} ≠ 0` for `t ≠ 0` when `a ≠ b`.
+12. **Transverse charge of the rotated flat.** It is a geodesic by step 6 (`g = diag(R, R⁻ᵀ)`), of the
+    form `J_{Z(t)}` with `X = 0`, `Y = R·diag(e^{at}, e^{bt})·Rᵀ` (step 10). If its transverse charge
+    vanished, step 10 would keep it on `H₁`, against step 11 at `t = 1`. Done 4 Dec 2026 (standard
+    axioms).

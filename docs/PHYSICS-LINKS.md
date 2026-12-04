@@ -555,6 +555,16 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   polar divisor `2H₁` of `1/χ₁₀`, with `1/χ₁₀ ~ z^{−2}/(Δ(τ)Δ(τ′))` the blow-up profile and `χ₅ ~ z` the critical
   (log-divergent) field; the dyon wall-crossing of `1/χ₁₀` (DVV 1997) is the physical reading.
 
+- **C9 (genus two: the transverse charge).** Lean: S73 `NoetherGenusTwo`. A particle on `ℍ₂` has the
+  Noether charge `μ = JJ̇ ∈ sp(4)`, a quaternary quadratic form. The June diagonal `H₁` is totally
+  geodesic, and a particle stays on it exactly when its transverse charge (the part of `μ` odd under
+  `z ↦ −z`) vanishes (`stays_on_diagonal_iff`). Parallel: in `1/Φ₁₀ = Σ d(m, n, ℓ)pᵐqⁿyˡ`,
+  `y = e^{2πiz}`, the variable conjugate to `z` is `ℓ = Q·P`. Across the wall at `z = 0` the
+  degeneracies jump by the two-centred bound states (Sen 2007). Their intrinsic angular momentum is
+  `½|⟨Γ₁, Γ₂⟩|` (Denef 2000). Conjecture (modelling): the transverse charge is the toy counterpart of
+  that angular momentum. The two June tasks exchange energy only through it, and a cascade toward the
+  double pole of `1/χ₁₀` needs it to be non-zero.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691

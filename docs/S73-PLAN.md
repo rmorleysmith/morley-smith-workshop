@@ -232,3 +232,42 @@ slice; the `τ ↔ τ′` swap and `qExpansion_coeff_unique` spread it to every 
 - The constant `−8π²` uses only `S₁₂ = ℂΔ` and `A(1,±1,1) = 1`. Combined with
   `φ_{10,1} = −η¹⁸ϑ₁²` it gives `ϑ₁′(0)² = 4π²η⁶`, Jacobi's derivative formula up to sign
   (classical link). Not formalised: it needs `fjCoeff chiTen 2 = phiTen`.
+
+### 7.3 Target 2 done: Noether in genus two (4 Dec 2026)
+
+`tau-track/TauTrack/S73/NoetherGenusTwo.lean` (standard axioms, no sorry; outline in
+`docs/PROOF-OUTLINES.md`, "S73 target 2"). The model: a point `Z` of `ℍ₂` is its complex structure `J_Z`
+(`Siegel/ComplexStructure.lean`), a particle is a curve `J(t)` with velocity `V`, and the geodesic
+equation is `V̇ = JV²` (`IsCSGeodesic`).
+- `charge_const`: **Noether**: the charge `μ = JV` is conserved. `eq_mul_exp`: it solves the motion,
+  `J(t) = J₀exp(−tμ)`. `isCSGeodesic_mul_exp`: conversely every `J₀exp(tξ)` with `ξJ₀ = −J₀ξ` is a
+  geodesic, so the solutions are exactly the classical geodesics of `Sp(4, ℝ)/U(2)` (Helgason, Ch. IV).
+- `conj`, `charge_conj`: equivariance, `μ ↦ gμg⁻¹`.
+- **The two Casimirs**: `charge_mul_self` (`μ² = V²`, the energy), `trace_charge_pow_const`,
+  `trace_conj_pow`: `tr μ²` and `tr μ⁴` are conserved and invariant under the action.
+- `charge_mem_sp`, `charge_eq_hamiltonianField`: `μ ∈ sp(4)`, and `μ` is the quadratic Hamiltonian of
+  the symmetric matrix `K = Ĵμ`. **The charge of a particle on `ℍ₂` is a quaternary quadratic form**, with
+  `Sp(4, ℤ)` acting by congruence on the orbifold. Round 2's genus-one charge `(N, A, X)` is the binary
+  case, Gauss's forms.
+- `commute_Peps_iff`: `J_Z` commutes with `P_ε = diag(ε, ε)`, `ε = diag(1, −1)`, exactly when `z = 0`.
+- `stays_on_diagonal_iff`: **a particle through the June diagonal `H₁` stays on it for all time exactly
+  when its transverse charge `μ − P_εμP_ε` vanishes.** So the zero divisor of `χ₁₀` is totally
+  geodesic, and the transverse charge is the conserved quantity that couples the two June tasks.
+- Examples: the June flat `Z(t) = i·diag(e^{at}, e^{bt})` (`flat_eq`) has transverse charge `0` and
+  Casimirs `2(a² + b²)`, `2(a⁴ + b⁴)` (`trace_charge_flat_sq`, `trace_charge_flat_four`). Rotated by
+  `R = (1 −1; 1 1)` it starts on `H₁`, leaves at once when `a ≠ b` (`rotated_leaves`), and so carries
+  transverse charge (`transverseCharge_rotated_ne_zero`).
+
+Classical: Siegel (*Symplectic geometry*, 1943) for `ℍ₂` as a symmetric space; the fixed set of an
+isometry is totally geodesic. Not in Lean: the Siegel-coordinate form `Z̈ = −iŻY⁻¹Ż` of the geodesic
+equation, and the fact that every compatible complex structure is some `J_Z`.
+
+**Reading for the probe.** With target 1: a particle with no transverse charge stays inside the zero
+divisor of `χ₁₀` forever, so the June two-task model is a closed sector. A particle with transverse
+charge leaves it into `χ₁₀ ≠ 0`, where near `H₁` `χ₁₀ ≈ −4π²Δ(τ)Δ(τ′)z²`. The physical parallel is in
+PHYSICS-LINKS C9.
+
+**Next.** Target 3 (11.4.a.a on the genus-2 side). Possible extensions: the angular momentum about
+the cone points of `Sp(4, ℤ)\ℍ₂` (for example `Z = i·1`, fixed by `P_ε`, the swap and `Ĵ`), and the
+count of integral charges `K = Ĵμ` with given Casimirs up to `Sp(4, ℤ)`, the genus-two analogue of
+round 2's target 2 (Hurwitz class numbers).
