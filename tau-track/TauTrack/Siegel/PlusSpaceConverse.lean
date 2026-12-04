@@ -428,4 +428,244 @@ theorem cpow_half_mul_one_add_I {τ : ℂ} (hτ : 0 < τ.im) :
     simp only [add_re, zero_re] at this
     linarith
 
+/-! ## The index map of the theta decomposition -/
+
+/-- `(M, s) ↦ (M + s², 2s)` from `h₀ θ_{1,0}` and `(M, s) ↦ (M + s² + s + 1, 2s + 1)` from
+`h₁ θ_{1,1}`: a bijection onto `ℤ²`, with `4n − r² = 4M` and `4M + 3`. -/
+def thetaIdx : (ℤ × ℤ) ⊕ (ℤ × ℤ) → ℤ × ℤ
+  | Sum.inl Ms => (Ms.1 + Ms.2 ^ 2, 2 * Ms.2)
+  | Sum.inr Ms => (Ms.1 + Ms.2 ^ 2 + Ms.2 + 1, 2 * Ms.2 + 1)
+
+theorem thetaIdx_injective : Function.Injective thetaIdx := by
+  rintro (⟨M, s⟩ | ⟨M, s⟩) (⟨M', s'⟩ | ⟨M', s'⟩) h <;>
+    simp only [thetaIdx, Prod.mk.injEq] at h <;> obtain ⟨h1, h2⟩ := h
+  · have hs : s = s' := by omega
+    subst hs
+    have : M = M' := by linarith
+    rw [this]
+  · omega
+  · omega
+  · have hs : s = s' := by omega
+    subst hs
+    have : M = M' := by linarith
+    rw [this]
+
+theorem thetaIdx_surjective : Function.Surjective thetaIdx := by
+  rintro ⟨n, r⟩
+  obtain ⟨s, rfl | rfl⟩ := Int.even_or_odd' r
+  · exact ⟨Sum.inl (n - s ^ 2, s), by simp [thetaIdx]⟩
+  · exact ⟨Sum.inr (n - s ^ 2 - s - 1, s), by simp [thetaIdx]; ring⟩
+
+namespace PlusCuspForm
+
+variable {k : ℤ} (H : PlusCuspForm k)
+
+/-- **The Jacobi form of `h`**: `φ(τ, z) = h₀(τ) θ_{1,0}(τ, z) + h₁(τ) θ_{1,1}(τ, z)`. -/
+noncomputable def jacobiFun (τ z : ℂ) : ℂ := H.hMu0 τ * thetaMu0 τ z + H.hMu1 τ * thetaMu1 τ z
+
+theorem jacobiFun_S (hk : Even k) {τ : ℂ} (hτ : 0 < τ.im) (z : ℂ) :
+    H.jacobiFun (-1 / τ) (z / τ) =
+      τ ^ k * cexp (2 * π * I * ((1 : ℤ) : ℂ) * (z ^ 2 / τ)) * H.jacobiFun τ z := by
+  have hτ0 : τ ≠ 0 := fun h ↦ by simp [h] at hτ
+  have hs0 : Complex.sqrt τ ≠ 0 := fun h ↦ hτ0 (by rw [← csqrt_sq' hτ0, h]; ring)
+  have hbr := cpow_half_mul_one_add_I hτ
+  have hpow : Complex.sqrt τ ^ (2 * k - 1) * Complex.sqrt τ = τ ^ k := by
+    rw [← zpow_add_one₀ hs0, show 2 * k - 1 + 1 = 2 * k by ring, zpow_mul, zpow_two,
+      ← sq, csqrt_sq' hτ0]
+  unfold jacobiFun
+  rw [H.hMu0_S hk hτ, H.hMu1_S hk hτ, thetaMu0_S hτ, thetaMu1_S hτ, Int.cast_one, mul_one]
+  linear_combination (Complex.sqrt τ ^ (2 * k - 1) * cexp (2 * π * I * (z ^ 2 / τ)) *
+      (H.hMu0 τ * thetaMu0 τ z + H.hMu1 τ * thetaMu1 τ z)) * hbr +
+    (cexp (2 * π * I * (z ^ 2 / τ)) * (H.hMu0 τ * thetaMu0 τ z + H.hMu1 τ * thetaMu1 τ z)) * hpow
+
+theorem hMu0_T (τ : ℂ) : H.hMu0 (τ + 1) = H.hMu0 τ := by
+  unfold hMu0
+  rw [show (τ + 1) / 4 = τ / 4 + ((1 : ℕ) : ℂ) / 4 by push_cast; ring,
+    qser_add_quarter (ρ := 0) (fun N h ↦ by simpa using resPart_ne_zero h)]
+  simp
+
+theorem hMu1_T (τ : ℂ) : H.hMu1 (τ + 1) = -I * H.hMu1 τ := by
+  unfold hMu1
+  rw [show (τ + 1) / 4 = τ / 4 + ((1 : ℕ) : ℂ) / 4 by push_cast; ring,
+    qser_add_quarter (ρ := 3) (fun N h ↦ by simpa using resPart_ne_zero h), I_pow_three_mul_one]
+
+theorem jacobiFun_T (τ z : ℂ) : H.jacobiFun (τ + 1) z = H.jacobiFun τ z := by
+  unfold jacobiFun
+  rw [H.hMu0_T, H.hMu1_T, thetaMu0_T, thetaMu1_T]
+  linear_combination (-(H.hMu1 τ * thetaMu1 τ z)) * I_sq
+
+theorem jacobiFun_elliptic (l n : ℤ) (τ z : ℂ) :
+    H.jacobiFun τ (z + l * τ + n) =
+      cexp (-(2 * π * I * ((1 : ℤ) : ℂ) * ((l : ℂ) ^ 2 * τ + 2 * l * z))) * H.jacobiFun τ z := by
+  unfold jacobiFun
+  rw [thetaMu0_elliptic, thetaMu1_elliptic, Int.cast_one, mul_one]
+  ring
+
+theorem differentiableAt_jacobiFun (p : ℂ × ℂ) (hp : 0 < p.1.im) :
+    DifferentiableAt ℂ (fun p : ℂ × ℂ ↦ H.jacobiFun p.1 p.2) p := by
+  have h4 : 0 < (p.1 / 4).im := by simp; linarith
+  have h2 : 0 < (2 * p.1).im := by simp; linarith
+  have hq : ∀ ρ, DifferentiableAt ℂ (fun p : ℂ × ℂ ↦ qser (resPart H.coeff ρ) (p.1 / 4)) p := by
+    intro ρ
+    have hD := differentiableOn_qser (qsummable_resPart H.qsummable ρ)
+      (resPart_nonpos H.coeff_nonpos ρ)
+    have hU : {τ : ℂ | 0 < τ.im} ∈ nhds (p.1 / 4) :=
+      (isOpen_lt continuous_const Complex.continuous_im).mem_nhds h4
+    have := (hD.differentiableAt hU).comp p
+      (by fun_prop : DifferentiableAt ℂ (fun p : ℂ × ℂ ↦ p.1 / 4) p)
+    exact this
+  have hJ0 : DifferentiableAt ℂ (fun p : ℂ × ℂ ↦ thetaMu0 p.1 p.2) p := by
+    have hJ : DifferentiableAt ℂ (fun q : ℂ × ℂ ↦ jacobiTheta₂ q.1 q.2) (2 * p.2, 2 * p.1) :=
+      (hasFDerivAt_jacobiTheta₂ _ h2).differentiableAt
+    have hmap : DifferentiableAt ℂ (fun p : ℂ × ℂ ↦ (2 * p.2, 2 * p.1)) p := by fun_prop
+    exact hJ.comp p hmap
+  have hJ1 : DifferentiableAt ℂ (fun p : ℂ × ℂ ↦ thetaMu1 p.1 p.2) p := by
+    have hJ : DifferentiableAt ℂ (fun q : ℂ × ℂ ↦ jacobiTheta₂ q.1 q.2) (2 * p.2 + p.1, 2 * p.1) :=
+      (hasFDerivAt_jacobiTheta₂ _ h2).differentiableAt
+    have hmap : DifferentiableAt ℂ (fun p : ℂ × ℂ ↦ (2 * p.2 + p.1, 2 * p.1)) p := by fun_prop
+    have hE : DifferentiableAt ℂ (fun p : ℂ × ℂ ↦ cexp (2 * π * I * (p.1 / 4 + p.2))) p := by
+      fun_prop
+    have h3 := hJ.comp p hmap
+    exact hE.mul h3
+  exact ((hq 0).mul hJ0).add ((hq 3).mul hJ1)
+
+/-- `h₀(τ) = Σ_M c(4M) qᴹ`. -/
+theorem hasSum_hMu0 {τ : ℂ} (hτ : 0 < τ.im) :
+    HasSum (fun M : ℤ ↦ H.coeff (4 * M) * cexp (2 * π * I * (M * τ))) (H.hMu0 τ) := by
+  have h4 : 0 < (τ / 4).im := by simp; linarith
+  have hq := hasSum_qser (qsummable_resPart H.qsummable 0) (resPart_nonpos H.coeff_nonpos 0) h4
+  have hg : Function.Injective (fun M : ℤ ↦ 4 * M) := fun a b h ↦ by simp only at h; omega
+  have hf : ∀ N ∉ Set.range (fun M : ℤ ↦ 4 * M),
+      resPart H.coeff 0 N * cexp (2 * π * I * (N * (τ / 4))) = 0 := by
+    intro N hN
+    have : resPart H.coeff 0 N = 0 := by
+      by_contra h
+      have h0 := resPart_ne_zero h
+      exact hN ⟨N / 4, by simp only; omega⟩
+    rw [this, zero_mul]
+  show HasSum _ (qser (resPart H.coeff 0) (τ / 4))
+  convert (hg.hasSum_iff hf).mpr hq using 1
+  funext M
+  simp only [Function.comp_apply, resPart, show (4 * M) % 4 = 0 by omega, ↓reduceIte]
+  congr 2
+  push_cast
+  ring
+
+/-- `h₁(τ) = Σ_M c(4M + 3) q^{M + 3/4}`. -/
+theorem hasSum_hMu1 {τ : ℂ} (hτ : 0 < τ.im) :
+    HasSum (fun M : ℤ ↦ H.coeff (4 * M + 3) * cexp (2 * π * I * (((4 * M + 3 : ℤ) : ℂ) * (τ / 4))))
+      (H.hMu1 τ) := by
+  have h4 : 0 < (τ / 4).im := by simp; linarith
+  have hq := hasSum_qser (qsummable_resPart H.qsummable 3) (resPart_nonpos H.coeff_nonpos 3) h4
+  have hg : Function.Injective (fun M : ℤ ↦ 4 * M + 3) := fun a b h ↦ by simp only at h; omega
+  have hf : ∀ N ∉ Set.range (fun M : ℤ ↦ 4 * M + 3),
+      resPart H.coeff 3 N * cexp (2 * π * I * (N * (τ / 4))) = 0 := by
+    intro N hN
+    have : resPart H.coeff 3 N = 0 := by
+      by_contra h
+      have h0 := resPart_ne_zero h
+      exact hN ⟨N / 4, by simp only; omega⟩
+    rw [this, zero_mul]
+  show HasSum _ (qser (resPart H.coeff 3) (τ / 4))
+  convert (hg.hasSum_iff hf).mpr hq using 1
+  funext M
+  simp only [Function.comp_apply, resPart, show (4 * M + 3) % 4 = 3 by omega, ↓reduceIte]
+
+/-- **The expansion**: `φ(τ, z) = Σ_{n, r} c(4n − r²) qⁿ ζʳ`. -/
+theorem hasSum_jacobiFun {τ : ℂ} (hτ : 0 < τ.im) (z : ℂ) :
+    HasSum (fun nr : ℤ × ℤ ↦ jc H.coeff nr.1 nr.2 * cexp (2 * π * I * (nr.1 * τ + nr.2 * z)))
+      (H.jacobiFun τ z) := by
+  have h2 : 0 < (2 * τ).im := by simp; linarith
+  have hA := H.hasSum_hMu0 hτ
+  have hB := H.hasSum_hMu1 hτ
+  have hθ0 : HasSum (fun s : ℤ ↦ jacobiTheta₂_term s (2 * z) (2 * τ)) (thetaMu0 τ z) :=
+    hasSum_jacobiTheta₂_term (2 * z) h2
+  have hθ1 : HasSum (fun s : ℤ ↦ cexp (2 * π * I * (τ / 4 + z)) *
+      jacobiTheta₂_term s (2 * z + τ) (2 * τ)) (thetaMu1 τ z) :=
+    (hasSum_jacobiTheta₂_term (2 * z + τ) h2).mul_left _
+  have hP0 := HasSum.mul (f := fun M : ℤ ↦ H.coeff (4 * M) * cexp (2 * π * I * (M * τ)))
+    (g := fun s : ℤ ↦ jacobiTheta₂_term s (2 * z) (2 * τ)) hA hθ0
+    (summable_mul_of_summable_norm (R := ℂ)
+      (f := fun M : ℤ ↦ H.coeff (4 * M) * cexp (2 * π * I * (M * τ)))
+      (g := fun s : ℤ ↦ jacobiTheta₂_term s (2 * z) (2 * τ))
+      (summable_norm_iff.mpr hA.summable) (summable_norm_iff.mpr hθ0.summable))
+  have hP1 := HasSum.mul
+    (f := fun M : ℤ ↦ H.coeff (4 * M + 3) * cexp (2 * π * I * (((4 * M + 3 : ℤ) : ℂ) * (τ / 4))))
+    (g := fun s : ℤ ↦ cexp (2 * π * I * (τ / 4 + z)) * jacobiTheta₂_term s (2 * z + τ) (2 * τ))
+    hB hθ1
+    (summable_mul_of_summable_norm (R := ℂ)
+      (f := fun M : ℤ ↦ H.coeff (4 * M + 3) *
+        cexp (2 * π * I * (((4 * M + 3 : ℤ) : ℂ) * (τ / 4))))
+      (g := fun s : ℤ ↦ cexp (2 * π * I * (τ / 4 + z)) * jacobiTheta₂_term s (2 * z + τ) (2 * τ))
+      (summable_norm_iff.mpr hB.summable) (summable_norm_iff.mpr hθ1.summable))
+  let F : ℤ × ℤ → ℂ := fun nr ↦ jc H.coeff nr.1 nr.2 * cexp (2 * π * I * (nr.1 * τ + nr.2 * z))
+  have hE : HasSum ((F ∘ thetaIdx) ∘ Sum.inl) (H.hMu0 τ * thetaMu0 τ z) := by
+    convert hP0 using 1
+    funext ⟨M, s⟩
+    simp only [F, Function.comp_apply, thetaIdx, jc, jacobiTheta₂_term]
+    rw [show 4 * (M + s ^ 2) - (2 * s) ^ 2 = 4 * M by ring, mul_assoc (H.coeff _),
+      ← Complex.exp_add]
+    congr 2
+    push_cast
+    ring
+  have hO : HasSum ((F ∘ thetaIdx) ∘ Sum.inr) (H.hMu1 τ * thetaMu1 τ z) := by
+    convert hP1 using 1
+    funext ⟨M, s⟩
+    simp only [F, Function.comp_apply, thetaIdx, jc, jacobiTheta₂_term]
+    rw [show 4 * (M + s ^ 2 + s + 1) - (2 * s + 1) ^ 2 = 4 * M + 3 by ring,
+      mul_assoc (H.coeff _), ← Complex.exp_add, ← Complex.exp_add]
+    congr 2
+    push_cast
+    ring
+  exact (thetaIdx_injective.hasSum_iff (fun x hx ↦ absurd (thetaIdx_surjective x) hx)).mp
+    (hE.sum hO)
+
+/-- **`h ↦ φ`**: a plus cusp form of even weight `k` gives a Jacobi cusp form of weight `k` and
+index 1 with coefficients `c(4n − r²)` (Eichler–Zagier, Theorem 5.4, `M⁺_{k−1/2} → J_{k,1}`). -/
+noncomputable def toJacobiForm (hk : Even k) : JacobiForm k 1 where
+  toFun := H.jacobiFun
+  holo := H.differentiableAt_jacobiFun
+  modular := modular_of_S_T (fun τ hτ z ↦ H.jacobiFun_S hk hτ z) (fun τ _ z ↦ H.jacobiFun_T τ z)
+  elliptic := H.jacobiFun_elliptic
+  expansion := ⟨fun n r ↦ jc H.coeff n r, fun n r h ↦ by
+    by_contra hlt
+    push Not at hlt
+    exact h (H.coeff_nonpos _ (by linarith)), fun _ hτ z ↦ H.hasSum_jacobiFun hτ z⟩
+
+theorem toJacobiForm_toFun (hk : Even k) : (H.toJacobiForm hk).toFun = H.jacobiFun := rfl
+
+end PlusCuspForm
+
+/-! ## The isomorphism `J^cusp_{k,1} ≅ S⁺_{k−1/2}(Γ₀(4))` -/
+
+/-- **`h ↦ φ ↦ h` is the identity.** -/
+theorem toPlusCuspForm_toJacobiForm_coeff {k : ℤ} {m : ℕ} (hkm : k = 2 * m) (hm : 2 ≤ m)
+    (H : PlusCuspForm k) :
+    (toPlusCuspForm hkm hm H.coeff_nonpos (H.toJacobiForm ⟨m, by omega⟩)
+      (fun _ hτ z ↦ H.hasSum_jacobiFun hτ z)).coeff = H.coeff := by
+  funext N
+  show discPart H.coeff N = H.coeff N
+  unfold discPart
+  split_ifs with h
+  · rfl
+  · exact (not_imp_comm.mp (H.coeff_plus N) h).symm
+
+/-- **`φ ↦ h ↦ φ` is the identity on `ℍ × ℂ`.** -/
+theorem toJacobiForm_toPlusCuspForm {k : ℤ} {m : ℕ} (hkm : k = 2 * m) (hm : 2 ≤ m)
+    {c₀ : ℤ → ℂ} (hneg : ∀ N ≤ 0, c₀ N = 0) (φ : JacobiForm k 1)
+    (hφ : ∀ τ : ℂ, 0 < τ.im → ∀ z : ℂ,
+      HasSum (fun nr : ℤ × ℤ ↦ jc c₀ nr.1 nr.2 * cexp (2 * π * I * (nr.1 * τ + nr.2 * z)))
+        (φ.toFun τ z))
+    {τ : ℂ} (hτ : 0 < τ.im) (z : ℂ) :
+    ((toPlusCuspForm hkm hm hneg φ hφ).toJacobiForm ⟨m, by omega⟩).toFun τ z = φ.toFun τ z := by
+  have h1 := (toPlusCuspForm hkm hm hneg φ hφ).hasSum_jacobiFun hτ z
+  simp only [toPlusCuspForm_coeff, jc_discPart] at h1
+  exact h1.unique (hφ τ hτ z)
+
+/-- **The example**: `φ_{10,1}` is recovered from its `h = q³ + ⋯` as `h₀ θ_{1,0} + h₁ θ_{1,1}`. -/
+theorem phiTenPlus_toJacobiForm {τ : ℂ} (hτ : 0 < τ.im) (z : ℂ) :
+    (phiTenPlus.toJacobiForm ⟨5, rfl⟩).toFun τ z = phiTenForm.toFun τ z :=
+  toJacobiForm_toPlusCuspForm (m := 5) (by norm_num) (by norm_num) phiC0_nonpos phiTenForm
+    hasSum_jc_phiC0 hτ z
+
 end TauTrack.Siegel.PlusSpace
