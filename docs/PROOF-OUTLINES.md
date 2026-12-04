@@ -6334,6 +6334,23 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
       `kroneckerSym(−1, d)² = 1`; with `k = 2m`, `(cz + d)^k = j^{2k}`. Then `h(γz)·j·θ(z) = j^{2k}h(z)θ(z)`;
       cancel `jθ(z) ≠ 0`.
     - Build note: Tau Ceti's `JacobiTheta/Multiplier` had no `.olean`; `lake build` of that module first.
+35. Kohnen's plus space of cusp forms and the map from Jacobi cusp forms (`Siegel/PlusSpaceCusps.lean`;
+    4 Dec 2026; GENUS-TWO-GOALS P2 stage 2, STRUCTURES 1.42).
+    - Growth (`norm_qser_le`): `pow_mul_exp_le` at `nv` gives `N^m e^{−2πNv} ≤ m!(2/π)^m v^{−m} r^N` with
+      `r = e^{−3πv/2}`. Split the `ℤ`-sum (`tsum_of_nat_of_neg_add_one`; the negative half is 0) and sum the
+      geometric series. Then `(1 − r)^{−1} ≤ 1 + v^{−1}` from `r(1 + v) ≤ 1`, by `1 + v ≤ 1 + 3πv/2 ≤ e^{3πv/2}`.
+    - Hecke on `h` (`exists_norm_discPart_le`): `norm_jc_le` at `(n, r) = (N/4, 0)` or `((N + 1)/4, 1)`, with
+      `N^{k/2} = N^m` (`Real.rpow_natCast`).
+    - Norm law: `|j|² = |j²| = |κ(cz + d)| = |cz + d|`, with `κ = (−1/d)` and `κ² = 1`.
+    - Period 4 (`normSlashSq_T_four_mul_smul`): `γ′ = γT^{4n}γ⁻¹` has bottom row `(−4nc², 1 + 4nac)`; compute the
+      entries after rewriting the coercion to `γ·!![1, 4n; 0, 1]·adj γ`. A plain `simp` with `coe_inv` goes through
+      `trace` and fails. Then `γ′(γz) = γ(z + 4n)` by `mul_smul`, and
+      `(c′·γz + d′)(cz + d) = c(z + 4n) + d`, which is `4nc(ad − bc − 1) = 0`.
+    - Strip (`normSlashSq_le_of_strip`): with `R = |cz + d| ≤ (3|c| + |d|)y` and `X = (Im γz)^{−1} = R²/y`,
+      `R^{4m} = X^{2m}y^{2m}`, so `normSlashSq ≤ K²(1 + X)²R/y^{2m} ≤ M y³/y^{2m} ≤ M/y` (needs `2m ≥ 4`).
+      Pitfall: `gcongr` on `y³/y^{2m} ≤ 1/y` splits into the wrong goals; use `div_le_div_iff₀`.
+    - Decay (`tendsto_normSlashSq`): translate by `T^{−4⌊(x + 2)/4⌋}` into the strip; squeeze with `M/Im z`.
+    - Injectivity: `coef_eq_of_hasSum_one` on the two `q`-expansions, then `jc_discPart` and `HasSum.unique`.
 
 ## S73 (b): dyadic shell model — energy identity and the moment blow-up step (4 Dec 2026)
 

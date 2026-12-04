@@ -974,8 +974,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 ### 1.42 Half-integral weight carried by `θ` alone: `h·θ = φ(4τ, 0) + q·φ(4τ, 2τ)` (4 Dec 2026)
 
 - **Status.** Lean, `Siegel/PlusSpace.lean` (GENUS-TWO-GOALS P2 stage 1), standard axioms: `plusP_modular`,
-  `qser_discPart_mul_theta`, `differentiableOn_qser_discPart`, `qser_discPart_smul`, `qser_phiC0_smul`. Cusp
-  conditions, the converse map and Kohnen's isomorphism are not done.
+  `qser_discPart_mul_theta`, `differentiableOn_qser_discPart`, `qser_discPart_smul`, `qser_phiC0_smul`.
+  Stage 2 (`Siegel/PlusSpaceCusps.lean`): the structure `PlusCuspForm k` for `S⁺_{k−½}(Γ₀(4))`, with vanishing
+  at every cusp in the norm form `‖h(γz)‖²/|cz + d|^{2k−1} → 0`; Jacobi cusp forms of weight `k = 2m ≥ 4` land
+  there (`toPlusCuspForm`), injectively. The converse map and Kohnen's isomorphism are not done.
 - **Statement.**
   - For `φ ∈ J_{k,1}` with coefficients `c(4n − r²)`, let `h = Σ_{N ≡ 0, 3 (4)} c(N)q^N` and `θ = Σ q^{s²}`.
   - `P(τ) = φ(4τ, 0) + q·φ(4τ, 2τ)` has integral weight `k` on `Γ₀(4)`: the values of `φ` at `z = 0` and at
@@ -993,6 +995,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     HODGE-STATUS J).
   - The parity: `z = 0` and `z = τ′/2` are two of the four points of `E_{τ′}` fixed by `[−1]`; the other two,
     `1/2` and `(τ′ + 1)/2`, may give the other theta characteristics (1.41's ladder; not checked).
+  - The cusp condition without square roots: `|h|γ|²` is `‖h(γz)‖²/|cz + d|^{2k−1}`, and `|j(γ′, w)|² = |c′w + d′|`
+    on `Γ₀(4)` makes it 4-periodic for every `γ`. The same device should handle any multiplier of modulus 1.
   - Account: `docs/GENUS-TWO-GOALS.md` §4, P2.
 
 ## 2. Index of earlier key facts
