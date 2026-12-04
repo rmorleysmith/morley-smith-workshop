@@ -6356,3 +6356,23 @@ File `tau-track/TauTrack/S73/DiagonalOrderTwo.lean`. Notation: `φ_c(τ, z) = fj
    (`A(1, ±1, 1) = c₀(3) = 1`, `A(1, r, 1) = 0` for `|r| ≥ 2`). Uniqueness of `q`-expansions
    (`qExpansion_coeff_unique`) and `τ(1) = 1` give `λ₂ = −8π²`. So
    `φ_{10,1}(τ, 0) = 0`, `∂_zφ_{10,1}(τ, 0) = 0`, `∂_z²φ_{10,1}(τ, 0) = −8π²Δ(τ) ≠ 0`.
+
+### S73 target 1, whole form: `∂_z²χ₁₀(diag(τ, τ′)) = −8π²Δ(τ)Δ(τ′)` (4 Dec 2026)
+
+File `tau-track/TauTrack/S73/DiagonalOrderTwoFull.lean`.
+6. **The slice as a series.** `slice F τ τ′ w = Σ_M a(M) fjTerm M τ w e^{πiM₁₁τ′}`, equal to
+   `F(τ, w, τ′)` whenever that point is in `ℍ₂` (`hasSum_fourier`, `cexp_fpair_two`).
+7. **Termwise on a small strip.** With `ε = min(Im τ, Im τ′)/4` and `|Im w| < ε`, each `j`-th derivative
+   term is bounded by `ε^{−j}(‖term at w = 3εi‖ + ‖term at w = −3εi‖)` (from `x^j e^{xε} ≤ ε^{−j}e^{3εx}`),
+   and `(τ, ±3εi; ±3εi, τ′) ∈ ℍ₂` since `9ε² < Im τ Im τ′`. `hasSum_deriv_of_summable_norm` on the strip,
+   and `EventuallyEq.deriv_eq` to pass from the strip to the germ at 0.
+8. **Regroup by `M₁₁ = c`** (`Equiv.sigmaFiberEquiv`, `HasSum.sigma`): the `j`-th derivative at 0 is
+   `Σ_c (∂_z^jφ_c)(τ, 0) e^{πicτ′}`. For `j = 1` every term is 0 (even weight); for `j = 2` it is
+   `Σ_c ψ_c(τ)e^{πicτ′}`.
+9. **χ₁₀.** `ψ_c = m_c Δ` (weight 12), so `D₂(τ, τ′) := ∂_z² slice = Δ(τ)G(τ′)` with
+   `G(τ′) = Σ_c m_c e^{πicτ′}`. Swap (`swap_two`, weight 10 even) makes the slice symmetric near 0, so
+   `D₂(τ, τ′) = D₂(τ′, τ)`, hence `G = KΔ`. Reindex `c = 2n` (`m_c = 0` for odd or negative `c`, since
+   `φ_c ≡ 0`), compare `q′`-expansions of `KΔ` (`qExpansion_coeff_unique`): `m₂ = K·τ(1) = K`, and
+   `m₂ = −8π²` from `psi_chiTen_two`.
+10. **Every index.** The same comparison gives `m_{2n} = Kτ(n)` for every `n` (`mC_even`), so
+    `∂_z²φ_{10,n}(τ, 0) = −8π²τ(n)Δ(τ)` (`psi_chiTen_even`). Done 4 Dec 2026 (standard axioms).

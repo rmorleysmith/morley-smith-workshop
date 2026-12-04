@@ -204,10 +204,24 @@ So the index-one Fourier–Jacobi coefficient of `χ₁₀` vanishes on the June
 two, with the transverse coefficient `Δ`. The constant `−8π²` comes from `A(1, ±1, 1) = 1` alone:
 `(2πi)²·(1 + 1)`.
 
-**Open (next):** the whole form, `∂_z²χ₁₀(diag(τ, τ′)) = −8π²Δ(τ)Δ(τ′)`. Each `ψ_c` is `λ_cΔ` already
-(weight 12); what remains is the termwise `z`-derivative of the full expansion
-`Σ_c φ_c(τ, z)e^{πicτ′}` and the swap `τ ↔ τ′` (as in `S52/DiagonalTwelve.exists_apply_diag_eq`) to show
-`Σ_c λ_c e^{πicτ′} = −8π²Δ(τ′)`.
+**Whole form done (4 Dec 2026, evening).** `tau-track/TauTrack/S73/DiagonalOrderTwoFull.lean` (standard
+axioms, no sorry; outline steps 6–10 in `docs/PROOF-OUTLINES.md`):
+- `slice_eq`, `hasSum_deriv_slice_one`, `hasSum_deriv_slice_two`: for every degree-2 Siegel form,
+  `∂_z^jF(τ, 0, τ′) = Σ_c ∂_z^jφ_c(τ, 0)e^{πicτ′}` (`j = 1, 2`), termwise on the strip
+  `|Im w| < min(Im τ, Im τ′)/4`;
+- `D2_swap`, `D2_eq_K`: the swap `τ ↔ τ′` of `χ₁₀` makes `∂_z²χ₁₀(τ, 0, τ′) = KΔ(τ)Δ(τ′)`;
+- `mC_even`, `psi_chiTen_even`: **every index at once**, `∂_z²φ_{10,n}(τ, 0) = −8π²τ(n)Δ(τ)`;
+- `orderTwo_chiTen_diag`: **`χ₁₀(τ, 0, τ′) = 0`, `∂_zχ₁₀(τ, 0, τ′) = 0`,
+  `∂_z²χ₁₀(τ, 0, τ′) = −8π²Δ(τ)Δ(τ′) ≠ 0`** at every point of the diagonal.
+
+So `χ₁₀ = −4π²Δ(τ)Δ(τ′)z² + O(z³)` near `H₁` (the `z³` term vanishes too, since each `φ_c` is even
+in `z`; that last step is not stated in Lean), and `1/χ₁₀` has a pole of order exactly two along the
+whole June diagonal, with leading coefficient `−1/(4π²Δ(τ)Δ(τ′))`. This is the classical factorisation
+of `χ₁₀` along `H₁` (Igusa 1962; Gritsenko–Nikulin 1997; the double pole of `1/Φ₁₀` in
+Dabholkar–Murthy–Zagier). Our route: the Maass-lift coefficients `A(1, ±1, 1) = 1` give the index-one
+slice; the `τ ↔ τ′` swap and `qExpansion_coeff_unique` spread it to every index. The corollary
+`psi_chiTen_even` reads as a product formula for the `z²` Taylor coefficients,
+`[z²qⁿp^m]χ₁₀ = −4π²τ(n)τ(m)`.
 
 ### 7.2 Cross-checks from the main roadmap session (4 Dec 2026, STRUCTURES 1.40)
 
