@@ -977,7 +977,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `qser_discPart_mul_theta`, `differentiableOn_qser_discPart`, `qser_discPart_smul`, `qser_phiC0_smul`.
   Stage 2 (`Siegel/PlusSpaceCusps.lean`): the structure `PlusCuspForm k` for `S⁺_{k−½}(Γ₀(4))`, with vanishing
   at every cusp in the norm form `‖h(γz)‖²/|cz + d|^{2k−1} → 0`; Jacobi cusp forms of weight `k = 2m ≥ 4` land
-  there (`toPlusCuspForm`), injectively. The converse map and Kohnen's isomorphism are not done.
+  there (`toPlusCuspForm`), injectively. Stage 3 (`Siegel/PlusSpaceConverse.lean`): the converse
+  `h ↦ h₀θ_{1,0} + h₁θ_{1,1}` (`PlusCuspForm.toJacobiForm`), with both round trips the identity, so
+  `J^cusp_{k,1} ≅ S⁺_{k−½}(Γ₀(4))` for even `k ≥ 4`. Kohnen's isomorphism and the non-cusp `M⁺` are not done.
 - **Statement.**
   - For `φ ∈ J_{k,1}` with coefficients `c(4n − r²)`, let `h = Σ_{N ≡ 0, 3 (4)} c(N)q^N` and `θ = Σ q^{s²}`.
   - `P(τ) = φ(4τ, 0) + q·φ(4τ, 2τ)` has integral weight `k` on `Γ₀(4)`: the values of `φ` at `z = 0` and at
@@ -997,6 +999,12 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `1/2` and `(τ′ + 1)/2`, may give the other theta characteristics (1.41's ladder; not checked).
   - The cusp condition without square roots: `|h|γ|²` is `‖h(γz)‖²/|cz + d|^{2k−1}`, and `|j(γ′, w)|² = |c′w + d′|`
     on `Γ₀(4)` makes it 4-periodic for every `γ`. The same device should handle any multiplier of modulus 1.
+  - The converse runs on two elements of `Γ₀(4)` only: `(1 0; 4 1)` and `(3 2; 4 3)` carry `(τ − d)/4` to
+    `−1/(4τ) + d/4`, and the plus condition turns the two laws into the `2 × 2` `S`-matrix
+    `√τ^{2k−1}·(1 + i)/2·(1 1; 1 −1)` of `(h₀, h₁)`. The thetas carry `√τ·(1 − i)/2·(1 1; 1 −1)`, the
+    conjugate matrix. These are the Weil representation of the discriminant group `ℤ/2` of the index-one
+    lattice `⟨2⟩` and its dual (Eichler–Zagier §5; normalisations from memory, not source-checked). The same
+    two-element argument should work at level `4N` with the discriminant group `ℤ/2N` (stage 4).
   - Account: `docs/GENUS-TWO-GOALS.md` §4, P2.
 
 ## 2. Index of earlier key facts

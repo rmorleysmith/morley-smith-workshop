@@ -13,7 +13,7 @@ It reaches Hodge only as a map of where classes appear (Humbert surfaces). Abeli
 
 Proposed order (not agreed), from §4:
 1. P1, the parity in genus two in Lean (small);
-2. P2, half-integral weight and the theta decomposition (one investment, four open items); stages 1–2 done 4 Dec 2026;
+2. P2, half-integral weight and the theta decomposition (one investment, four open items); stages 1–3 done 4 Dec 2026;
 3. P3 or P4, if wanted.
 
 ## 1. What genus two has now
@@ -90,7 +90,7 @@ Here "odd" means odd under the parity, and "normal derivative" means the derivat
   - The 16 theta characteristics of genus two split 10 even and 6 odd, and the parity of a characteristic is its Arf invariant (by `decide`).
   - `∂_z(η⁹ϑ)(τ, 0) = −2πη¹²` and `−(η⁹ϑ)² = φ_{10,1}`, both one line from today's file.
   - This gives the planned introduction a worked genus-two instance in which every statement except `χ₅` itself is in Lean.
-- **P2 — half-integral weight and the theta decomposition (medium to large; infrastructure). Stages 1–2 done 4 Dec 2026: `Siegel/PlusSpace.lean`, `Siegel/PlusSpaceCusps.lean`, standard axioms.**
+- **P2 — half-integral weight and the theta decomposition (medium to large; infrastructure). Stages 1–3 done 4 Dec 2026: `Siegel/PlusSpace.lean`, `Siegel/PlusSpaceCusps.lean`, `Siegel/PlusSpaceConverse.lean`, standard axioms.**
   - Stage 1 (done). For `φ ∈ J_{k,1}` with coefficients `c(4n − r²)`, put `h = Σ c(N)q^N` over `N ≡ 0, 3 (mod 4)` (`qser (discPart c₀)`).
     - `plusP φ τ = φ(4τ, 0) + q·φ(4τ, 2τ)` has integral weight `k` on `Γ₀(4)` (`plusP_modular`), from the modular and elliptic laws of `φ` alone; the second term is `φ` at the 2-torsion point `z = τ′/2` of `τ′ = 4τ`.
     - `h(τ)θ(τ) = plusP φ τ` with `θ = Σ q^{s²}` (`qser_discPart_mul_theta`), by the bijection `(n, r) ↦ (4n − r², r) ⊔ (4n − r², r + 1)` onto the pairs `(N, s)` with `N ≡ 0, 3 (mod 4)`.
@@ -105,7 +105,15 @@ Here "odd" means odd under the parity, and "normal derivative" means the derivat
     - `φ ↦ h` is injective (`toFun_eq_of_qser_discPart_eq`).
     - Example: `phiTenPlus ∈ S⁺_{19/2}`, with `c(3) = 1`.
     - Not done: the non-cusp space `M⁺`, which needs a growth bound for Jacobi forms that are not cusp forms. The corpus has Hecke's bound only for cusp forms.
-  - Stage 3: the converse, `h ↦ φ = h₀(τ)θ₀(τ, z) + h₁(τ)θ₁(τ, z)`, so `J_{k,1} ≅ M⁺_{k−1/2}` and the dimension equality G5 needs.
+  - Stage 3 (done). The converse `h ↦ φ` (`PlusCuspForm.toJacobiForm`), so `J^cusp_{k,1} ≅ S⁺_{k−1/2}(Γ₀(4))` for even `k ≥ 4` (Eichler–Zagier, Theorem 5.4, for cusp forms).
+    - Split `c` by `N mod 4`: `h_μ(τ) = Σ_{N ≡ −μ² (4)} c(N) e^{2πiNτ/4}` for `μ = 0, 1` (`hMu0`, `hMu1`).
+    - The `S`-law of `(h₀, h₁)` from two elements of `Γ₀(4)`: `γ₁ = (1 0; 4 1)` sends `(τ − 1)/4` to `−1/(4τ) + ¼`, and `γ₃ = (3 2; 4 3)` sends `(τ − 3)/4` to `−1/(4τ) + ¾`. A shift by a quarter multiplies the two classes by `1` and `i^{3j}` (`qser_add_quarter`), so the two laws are two linear equations. They give `h₀(−1/τ) = √τ^{2k−1} (1 + i)/2 · (h₀ + h₁)(τ)` and `h₁(−1/τ) = √τ^{2k−1} (1 + i)/2 · (h₀ − h₁)(τ)` (`hMu0_S`, `hMu1_S`). The plus condition is what makes two equations enough. The multipliers at `γ₁`, `γ₃` are Tau Ceti's explicit formula: `j = √τ` and `j = −i√τ`.
+    - `θ_{1,0}(τ, z) = ϑ(2z, 2τ)` and `θ_{1,1}(τ, z) = e^{2πi(τ/4 + z)}ϑ(2z + τ, 2τ)` are the even and odd halves of `ϑ(z, τ/2)` (`jacobiTheta₂_half`). Their `S`-laws come from Mathlib's functional equation at `τ/2` and at `z − ½`: `θ_{1,μ}(−1/τ, z/τ) = (−iτ/2)^{1/2} e^{2πiz²/τ} Σ_ν (−1)^{μν} θ_{1,ν}(τ, z)`.
+    - The branch: `(−iτ/2)^{1/2}(1 + i) = √τ` on `ℍ` (`cpow_half_mul_one_add_I`): both square to `τ` and both have positive real part. So the `S`-law of `φ = h₀θ_{1,0} + h₁θ_{1,1}` has factor `√τ^{2k−1}·√τ = τ^k`. The `T`-law is `(−i)(i) = 1`. The full modular law follows from the corpus's `modular_of_S_T`.
+    - The elliptic law is the quasi-periodicity of `ϑ` (`jacobiTheta₂_add_int_mul_add_int`). The expansion `φ = Σ c(4n − r²)qⁿζʳ` comes from the bijection `(M, s) ↦ (M + s², 2s) ⊔ (M + s² + s + 1, 2s + 1)` onto `ℤ²` (`thetaIdx`).
+    - Both round trips are the identity: `h ↦ φ ↦ h` on coefficients (`toPlusCuspForm_toJacobiForm_coeff`) and `φ ↦ h ↦ φ` on `ℍ × ℂ` (`toJacobiForm_toPlusCuspForm`).
+    - Example: `φ_{10,1}` is recovered from its `h = q³ + ⋯` (`phiTenPlus_toJacobiForm`).
+    - Not done: the maps as linear equivalences (both are linear on coefficients, but this is not stated), and the non-cusp `M⁺` (stage 2's gap). The dimension equality G5 needs is `dim J^cusp_{k,1} = dim S_{2k−2}`, so it needs stage 5 as well.
   - Stage 4: level `4N` with a character (weight 3/2 for BSD option D and HODGE-STATUS J). `plusP_modular` should generalise with the same two laws.
   - Stage 5: Kohnen's `S⁺_{k−1/2} ≅ S_{2k−2}` (large).
   - Modular forms of weight `k − 1/2` on `Γ₀(4)`, built on Tau Ceti's theta multiplier (`TauCeti/NumberTheory/ModularForms/JacobiTheta/Multiplier.lean`: `thetaAutomorphy`, its explicit formula and square law).

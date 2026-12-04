@@ -6351,6 +6351,36 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
       Pitfall: `gcongr` on `y³/y^{2m} ≤ 1/y` splits into the wrong goals; use `div_le_div_iff₀`.
     - Decay (`tendsto_normSlashSq`): translate by `T^{−4⌊(x + 2)/4⌋}` into the strip; squeeze with `M/Im z`.
     - Injectivity: `coef_eq_of_hasSum_one` on the two `q`-expansions, then `jc_discPart` and `HasSum.unique`.
+36. From the plus space back to Jacobi forms (`Siegel/PlusSpaceConverse.lean`; 4 Dec 2026; GENUS-TWO-GOALS P2
+    stage 3, STRUCTURES 1.42).
+    - Quarter shifts (`qser_add_quarter`): for `N = ρ + 4(N/4)` (`Int.emod_add_mul_ediv`),
+      `2πiN(w + j/4) = 2πiNw + (N/4)j·2πi + ρj·(π/2)i`, by `linear_combination (πij/2)·hd`; then
+      `exp_int_mul_two_pi_mul_I`, `exp_natCast_mul`, `exp_pi_div_two_mul_I`.
+    - `S`-law of `(h₀, h₁)`: apply `H.transform` at `⟨(τ − 1)/4, _⟩ : ℍ` with `γ₁`, and at `(τ − 3)/4` with `γ₃`.
+      `coe_SL_smul`, then `4w + d = τ` by `ring`. `thetaAutomorphy_eq_of_mem_Gamma0` with `kroneckerSym_one_right`,
+      and `kroneckerSym_sq_one` for `(4/3) = (2²/3)`. The right side is moved to `τ/4 + 3/4` or `τ/4 + 1/4` by
+      `← qser_add_one`. `(−i)^{2k−1} = i` for even `k` by `zpow_sub₀` and `zpow_mul`. Solving the pair needs
+      `linear_combination … + c·I_sq` with `c` the leftover coefficient of `(i² + 1)`.
+    - Parity split (`jacobiTheta₂_half`): `HasSum.sum` over `ℤ ⊕ ℤ` along `Sum.elim (2·) (2· + 1)`, which is
+      injective (`Function.Injective.sumElim`) with every `n` in the range (`Int.even_or_odd'`). Give
+      `(f := (fun n ↦ term n) ∘ g)` explicitly.
+    - `S`-laws of `θ_{1,μ}`: the functional equation solved for the value at `−1/τ` (`jacobiTheta₂_S`, the
+      `thetaOne_S` template), at `τ/2` with `w = z` and `w = z − ½`. `jacobiTheta₂_add_left` turns `z − ½` into
+      `z + ½`, and `θ_{1,0}(z + ½) = θ_{1,0}`, `θ_{1,1}(z + ½) = −θ_{1,1}` give `θ_{1,0} − θ_{1,1}`.
+    - Branch (`cpow_half_mul_one_add_I`): `cpow_inv_two_re` and `abs_cpow_inv_two_im` give `Re u^{1/2} > |Im u^{1/2}|`
+      for `Re u > 0`, so `Re(u^{1/2}(1 + i)) > 0`; `Re √τ > 0` from `abs_re_lt_norm`. Equal squares and
+      `(a − b)(a + b) = 0` finish it.
+    - `S`-law of `φ`: `linear_combination (√τ^{2k−1}e(z²/τ)φ)·hbr + (e(z²/τ)φ)·hpow`, with
+      `hpow : √τ^{2k−1}√τ = τ^k` from `zpow_add_one₀`, `zpow_mul` and `csqrt_sq'`.
+    - Elliptic law: `ϑ(w + lτ + n, τ)` by reindexing with `Equiv.addRight l` (the `thetaOne_sq_elliptic`
+      template). For `θ_{1,1}` the prefactor carries `e^{2πi(lτ + n)}`, with `e^{2πin} = 1`.
+    - Expansion: `h₀ = Σ_M c(4M)q^M` by `Function.Injective.hasSum_iff` along `M ↦ 4M` (the terms off the
+      range vanish by `resPart_ne_zero`). Products by `HasSum.mul` and `summable_mul_of_summable_norm`; in `ℂ`,
+      norm summability is `summable_norm_iff.mpr` of summability. Then `thetaIdx` is a bijection; rewrite each
+      term with `mul_assoc (H.coeff _)`, since a bare `mul_assoc` rewrites inside the exponent.
+    - Round trips: `discPart H.coeff = H.coeff` by `coeff_plus` (`not_imp_comm`); `jc_discPart` and
+      `HasSum.unique` for `φ ↦ h ↦ φ`. Use `show discPart H.coeff N = H.coeff N` instead of
+      `rw [toPlusCuspForm_coeff]`, which fails on the `Even k` proof term.
 
 ## S73 (b): dyadic shell model — energy identity and the moment blow-up step (4 Dec 2026)
 
