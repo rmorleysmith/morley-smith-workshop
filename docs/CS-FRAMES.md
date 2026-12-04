@@ -1733,6 +1733,10 @@ The owner asked for "the same over `ℤ[i]`": the proof of §11.19, run at Varle
   5. Then `ThetaPoisson.poissonForm_frame` with `c = 1` turns the enumerators into theta constants.
 
   Size: comparable to `K12Theta` or larger.
+  - Available since 4 Dec 2026 (REVIEW G2): `Hub/CodeTheta.tsum_code_factor` factors a sum over
+    `{x : red ∘ x ∈ C}` for any finite code `C` and any reduction map, with coordinate weights `fᵢ` that may be
+    phases. Once step 2 is in place it gives the code sum of step 3 for the `ℤ[i]/2` code; the genus-1
+    Hamming case is `E₄_eq_hamming8_enum`.
 
 
 ### 11.21 The Leech lattice: `(1⁶, 3⁶)` at `ρ`, principal at `i` (4 Dec 2026)

@@ -6238,6 +6238,55 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
     - Close: `E₈` embeds in `E₈ ⊕ E₈` as `x ↦ (x, 0)` (`repNumber_le_orthSum`, finiteness from
       `finite_gramL_fiber`), so `3628800 ≤ r(E₈ ⊕ E₈, D₄) = r(D₁₆⁺, D₄) = 2096640`, a contradiction.
 
+30. Theta series of binary Construction A as a weight enumerator; `E₄` from the Hamming code
+    (`Hub/CodeTheta.lean`, 4 Dec 2026; REVIEW-2026-12-04 G2).
+    - `tsum_code_factor`: for a finite set `C ⊂ R^ι` and a reduction `red : P → R`, the sum over `x ∈ P^ι` with
+      `red ∘ x ∈ C` of `∏ fᵢ(xᵢ)` is `Σ_{c∈C} ∏ᵢ Σ'_{p : red p = cᵢ} fᵢ(p)`. Proof: each product of
+      one-variable sums is one sum over `P^ι` (TauCeti `prod_tsum_of_summable_norm`, absolutely summable by
+      `summable_norm_prod_of_summable_norm`); swap the finite sum over `C` inside (`Summable.tsum_finsetSum`);
+      termwise, `∏ᵢ (if red xᵢ = cᵢ then fᵢ xᵢ else 0)` is `if red ∘ x = c then ∏ fᵢ xᵢ else 0`
+      (`Fintype.prod_ite_zero`), and `Finset.sum_ite_eq` picks out `c = red ∘ x`.
+      `K12Theta`'s hexacode factorisation is now this lemma.
+    - `thetaSeries_constructionA`: `ZLattice.thetaSeries` of TauCeti's `ConstructionA.integralLattice 2 C`
+      in its real model is `Σ_{c∈C} ∏ᵢ θ_{cᵢ}(τ)`, with `θ_a(τ) = Σ_{p ≡ a (2)} e^{πi p²τ/2}`
+      (`cosetTheta`; `θ₀ = θ₃(2τ)`, `θ₁ = θ₂(2τ)`). The lattice is `{x ∈ ℤⁿ : x mod 2 ∈ C}` scaled by `1/√2`;
+      `intEquiv` identifies its carrier with those integer vectors, and the norm is `Σ xᵢ²/2`.
+    - Grouping `C` by weight gives `Σ A^{n−wt c} B^{wt c}` (`thetaSeries_constructionA_eq_enum`).
+    - Hamming `[8,4,4]`: `hamming8 = ker H` for the four rows of RM(1,3); the kernel is the span of the rows
+      (`decide +kernel` over the 16 combinations), self-dual and doubly even (`isTypeII_hamming8`), weight
+      enumerator `A⁸ + 14A⁴B⁴ + B⁸` (`hamming8_enum`, by `decide` on the 16 words). Type II makes the lattice
+      even unimodular of rank 8 (TauCeti `Coding.Binary.TypeII`), and TauCeti's
+      `ZLattice.IsEven.thetaSeries_eq_E₄` closes `E₄_eq_hamming8_enum` (Broué–Enguehard 1972).
+31. The Jacobi dimension bound in every weight; a line lifts to a Hecke eigenform; `χ₁₄`
+    (`Siegel/JacobiDimBound.lean`, `Siegel/PhiFourteen.lean`, `scripts/numerics/chi14_eigen_check.py`;
+    4 Dec 2026; REVIEW-2026-12-04 G5).
+    - Sharp vanishing (`modularForm_eq_zero_of_dimM_le`): order `≥ dim M_k` at `i∞` forces `f = 0`. For
+      `k ≢ 2 (12)` this is Mathlib's `sturm_bound_levelOne_nat`. For `k ≡ 2` strong induction: `k = 2` is
+      `M₂ = 0`; otherwise order `≥ 1` makes `f` a cusp form, `discriminantEquiv` gives `g ∈ M_{k−12}` with
+      `qExp f = qExp Δ · qExp g`, and order drops by exactly one (`discriminant_qExpansion_order`).
+    - `qser_coeff_eq_zero_of_low`: build `cuspFormOfQSeries`, identify its `q`-expansion with `b` by uniqueness
+      of coefficients (`qser_coeff_eq_qExpansion`, from `coef_eq_of_hasSum_one`), then the sharp vanishing.
+    - `jacobi_one_eq_zero_of_low`: as at weight 10, with the two vanishing statements replaced by the sharp one
+      at weights `k` (for `χ₀`) and `k + 2` (for `χ₂`, via `chi2_S`), then `d_eq_zero_of_AB`.
+    - Dimension: `jacobiCuspCoeffs k` is a submodule of `ℤ → ℂ` (closed under sums and scalars because the
+      expansion and the `S`-law are). `jAcoef`, `jBcoef` are finite sums over `|r| ≤ 2n` when `d` vanishes on
+      `N ≤ 0` (`jAfin`, `jBfin`), so the Taylor map to `ℂ^{dim S_k} × ℂ^{dim S_{k+2}}` is linear; it is
+      injective on the space by the previous step and `DiscSupported`. `finrank_le_finrank_of_injective`.
+    - `levelOneDimS_add_eq_one_iff`: write `k = 2j`, unfold, `split_ifs <;> omega`.
+    - Line ⇒ eigenform (`hecke_maassLiftOfCusp_eigen_of_line`): the coefficients of `T(p)F` at `(n, r, 1)` are
+      `kohnenShift k c p (4n − r²)` (`heckeRHS_maassG_one`, `heckeRHS_maassA_one`, both weight-free). They are
+      the coefficients of the Jacobi form `(T(p)F).fourierJacobi 1`, so lie on the line: `= λ c₀` on
+      `N ≡ 0, 3`. That is `KohnenEigen` with `λ − p^{k−1} − p^{k−2}`, and `hecke_maassLiftOfCusp` closes.
+    - `φ_{14,1} = φ_{10,1}E₄`: `e4C = E₄ ∘ ofComplex` (holomorphic by `mdifferentiable_iff`; modular by
+      `slash_action_eqn'` through `E₄_smul_SL`). Expansion: `HasSum.mul` of the two absolutely summable series
+      (`summable_norm_iff` in `ℂ`), the shear `((N, R), m) ↦ ((N − m, R), m)` (`shearNat`), then
+      `HasSum.prod_fiberwise`; each fibre is a finite sum (`summable_phiC14_terms`). Give the fibre sum its
+      argument `4N − R²` explicitly: leaving it to unification times out.
+    - `χ₁₄ = maassLiftOfCusp` of `φ_{14,1}`; `A(1,1,1) = c₁₄(3) = 1`; eigenvalue from the line at weight 14
+      (`levelOneDimS 14 = 0`, `levelOneDimS 16 = 1` by `decide`) and `kohnenShift_discPart_three`.
+    - Script: `φ_{10,1} = η¹⁸ϑ₁²` coefficients in integers, `c₁₄(12) = 4048`, `a₂ = 4048 − 2¹² = −48` for
+      `ΔE₄²E₆`, `λ₂ = 12240`.
+
 ## S73 (b): dyadic shell model — energy identity and the moment blow-up step (4 Dec 2026)
 
 File `tau-track/TauTrack/S73/DyadicShell.lean`. Model (Desnyansky–Novikov / Katz–Pavlović /

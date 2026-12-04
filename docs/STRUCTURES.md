@@ -843,6 +843,13 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Step B5, same day: `J⁽⁴⁾ ≠ 0` with no input (`Hub/SchottkyCount.lean`, `schottky_four_ne_zero`), so the two
   tensor products `A ⊗ (E₈ ⊕ E₈)` and `A ⊗ D₁₆⁺` have different thetanulls for some fourfold `A`. The witness
   is the `D₄` coefficient, by kernel counts of root configurations (`Hub/D4Count.lean`).
+  Step B7, same day (REVIEW-2026-12-04 G2, G5):
+  - `Hub/CodeTheta.lean`: in genus 1 the theta series of binary Construction A is the weight enumerator in
+    `θ₃(2τ)`, `θ₂(2τ)` (`thetaSeries_constructionA`), so `E₄ = W_{H₈}` (`E₄_eq_hamming8_enum`); `⊕` of codes is
+    `⊕` of lattices and the product of enumerators, the monoidal law at the level of codes. Classical:
+    Broué–Enguehard (1972); the genus-`g` version (Runge 1996) is not formalised.
+  - `Siegel/JacobiDimBound.lean`, `Siegel/PhiFourteen.lean`: `dim J^cusp_{k,1} ≤ dim S_k + dim S_{k+2}` in every
+    weight; a line lifts to a Hecke eigenform; `χ₁₄` (Eichler–Zagier 1985, Maass 1979, Kohnen 1980).
 - **Statement.**
   - Let `L` have Gram matrix `G` (rank `r`) and let `Z ∈ ℍ_h`. Then `Z ⊗ G ∈ ℍ_{rh}`, and
     `Θ_L^{(h)}(Z) = θ(Z ⊗ G)`: the degree-`h` Siegel theta series of `L` is the Riemann thetanull at the
