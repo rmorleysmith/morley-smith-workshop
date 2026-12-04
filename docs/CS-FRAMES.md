@@ -1733,3 +1733,97 @@ The owner asked for "the same over `ℤ[i]`": the proof of §11.19, run at Varle
 
   Size: comparable to `K12Theta` or larger.
 
+
+### 11.21 The Leech lattice: `(1⁶, 3⁶)` at `ρ`, principal at `i` (4 Dec 2026)
+Script: `scripts/numerics/frames_leech.py` (about 4 minutes). Lean: not yet.
+
+The owner asked for the genus-12 Leech lattice by the route of §11.19, with the Golay code in mind, and pointed
+to `Θ_Λ = (65520/691)(σ₁₁ − τ)`-type formulas and Jacobi's thetas.
+
+**At `ρ` the Leech lattice is not a frame.** This corrects STRUCTURES 1.36, which listed it as one.
+- A hexagonal frame has `det G = 3^g` (§11.18), and the Leech lattice is unimodular. The obstruction is the one
+  that makes the Eisenstein `E₈` of type `(1, 1, 3, 3)`.
+- The model (asserted):
+  - `N₀ = {x ∈ ℤ[ω]¹² : x mod θ ∈ C₁₂}`, with `C₁₂` the ternary Golay code and norm `(2/3)|x|²`, is the
+    Niemeier lattice `A₂¹²`.
+  - Its `θ`-neighbour along `w = (−2, −2, 1¹⁰)` is the Leech lattice `Λ`, with `ω` acting without fixed points.
+  - `Aut(Λ, ω)` has order `6·|Suz|`.
+  - `E(x, y) = B(θx, y)` has elementary divisors `1¹² 3¹²`: a polarization of type `(1⁶, 3⁶)` on `E_ρ¹²`.
+  - The 196560 minimal vectors fill 65520 classes of `Λ/θΛ ≅ 𝔽₃¹²`, three to a class (`v, ωv, ω²v`).
+- **Principal neighbours.**
+  - For a Lagrangian `C` of `(Λ/θΛ, E mod 3)`, `M_C = θΛ + C` is a hexagonal frame: `E/3` is unimodular on it.
+  - `M_C ⊂ Λ` has no vector of norm 2, so no `M_C` is realised (§11.18: realised frames have one).
+  - The Golay coordinates give one: `C` is the image of `Λ ∩ θℤ[ω]¹²`. It has 1188 vectors of norm 4 and
+    `|U| = 169707392870400 = 2¹¹ 3¹⁶ 5² 7 · 11`.
+  - Another is `K₁₂ ⊕ K₁₂`. Two Coxeter–Todd lattices glued along an anti-isometry of `K₁₂*/K₁₂ ≅ 𝔽₃⁶` give an
+    even unimodular lattice with 196560 minimal vectors and no roots: the Leech lattice.
+    - So the Leech torus is the square of the Coxeter–Todd sixfold divided by an `𝔽₃⁶`.
+    - On this frame the method of §11.19 only multiplies genus-6 theta constants. The `(odd, odd)` products
+      vanish.
+  - No `M_C` has minimum 6: no unimodular Hermitian `ℤ[ω]`-lattice of rank 12 has trace minimum 6 (Feit 1978,
+    as cited by Nebe, arXiv:1910.06587, §8).
+- **The `τ` side at the frame point.**
+  - The Borweins' identities `a³ = b³ + c³` and `E₄ = a⁴ + 8ac³` hold, and `b⁹c³ = 27Δ` by the eta quotients
+    (asserted to `q³⁰`). So `Θ_Λ = E₄³ − 720Δ = (a⁴ + 8ac³)³ − (80/3)b⁹c³`.
+  - At `τ₀ = 1/2 + i/(2√3)`, `a(τ₀) = 0` (§11.19). Hence `Θ_Λ(τ₀) = −720Δ(τ₀) = (80/3)c¹²`, while
+    `Θ_{K₁₂}(τ₀) = (4/3)c⁶`.
+  - So **`Θ_Λ(τ₀) = 15·Θ_{K₁₂}(τ₀)²`**. Through the glue, `Θ_Λ` is `Θ_{K₁₂}²` plus 728 products of coset
+    thetas, and at `τ₀` those add `14·Θ_{K₁₂}²`.
+
+**At `i` the Leech lattice is a frame (Beauville, Example 2).**
+- **The model** (asserted):
+  - `i = ε_S·π`. Here `π ∈ M₂₄` is a fixed-point-free involution (cycle type `2¹²`) and `S` is a dodecad with
+    `π(S)` its complement. The map changes signs along `S`, then permutes by `π`.
+  - In the coordinates `z = y_j + i·y_{π(j)}` (`j ∈ S`) it is multiplication by `i`.
+  - `K² = −1`, and `E(x, y) = B(Kx, y)` is unimodular, so this is a principal Gaussian frame in genus 12.
+  - `U(Λ, i) = Aut(G, E)` has order `2012774400 = 8|G₂(4)|`. `G₂(4)` is the group of the quaternionic Leech
+    lattice; the structure of `U` was not checked.
+- **Theta constants.**
+  - Poisson (§11.19, `c = 1`): `|θ[q](Z)|² = (2¹² det Y)^{−1/2} F(q)`, where `F(q) = Σ_{λ∈Λ} (−1)^{q(λ)} e^{−πN(λ)/2}`
+    and `q` runs over the quadratic refinements of `E mod 2`.
+  - `G ≢ J (mod 2)` here (§11.20), so the signs are not `(−1)^{N/2}` times a character. They are handled as at
+    Varley's fourfold.
+    - `Λ` is split into the `2²⁴` cosets of the product lattice `√2(1 + i)ℤ[i]¹²`.
+    - On that lattice `q` is linear.
+    - Each coset sum is a product of twelve two-variable sums with eighth-root phases.
+  - Orbits of `U` on the `2²⁴` refinements (asserted) and `F` (printed, agreement to `10⁻¹⁵`):
+
+    | orbit | parity | `F/F₁` |
+    |---|---|---|
+    | 262080 = 4·65520 | even | 2 |
+    | 1965600 = 30·65520 | even | 1 |
+    | 2016 | even | 1 |
+    | 4193280 = 64·65520 | even | 1/2 |
+    | 1965600 = 30·65520 | even | 0 |
+    | 2080 | even | 0 |
+    | 8386560 = 128·65520 | odd | 0 |
+
+  - The odd sums vanish, as they must; this checks the phases.
+  - **1967680 even thetanulls vanish.** The non-zero steps are `|1 + i|² = 2`, as at Varley's fourfold
+    (`2 : 1 : 0`, §11.20).
+  - The orbits of 2016 and 2080 are the `2¹² = 4096` refinements fixed by `i`. They split as the odd and even
+    characteristics of genus 6 do, and carry the values 1 and 0.
+  - Normalisation: summing `F` over all refinements keeps only `λ ∈ 2Λ`, so `Σ_q F(q) = 2²⁴ Θ_Λ(2i)`. Hence
+    `F₁ = 2²⁴ Θ_Λ(2i)/4588416`, with `4588416 = 2·262080 + 1967616 + 4193280/2`.
+- **Jacobi's thetas.**
+  - `Θ_Λ = (1/8)(θ₂⁸ + θ₃⁸ + θ₄⁸)³ − (45/16)(θ₂θ₃θ₄)⁸`, at `θ₂(i) = θ₄(i)`, `θ₃(i)⁴ = 2θ₄(i)⁴`, gives
+    `Θ_Λ(i) = (63/4)θ₄(i)²⁴ = 1008Δ(i)`.
+  - In one line, `Θ_Λ/Δ = j − 720`: `−720` at the frame point of `ρ` (`j = 0`) and `1008` at `i` (`j = 1728`).
+    Printed.
+  - The `τ`-side numbers of the Leech lattice reappear in the orbits: 65520 counts the classes of minimal
+    vectors mod `θ` at `ρ`, and divides every orbit at `i` that is not fixed by `i`.
+- **What reached a classical result.**
+  - The complex Leech lattice from the ternary Golay code and `6·Suz` are classical (Conway–Sloane, *SPLAG*;
+    Wilson 1983).
+  - Beauville's Example 2 is the Gaussian frame.
+  - `Θ_Λ = E₄³ − 720Δ`; the Borweins' cubic identities; Jacobi's values at `i`.
+  - The gluing `K₁₂ ⊕ K₁₂ ⊂ Λ` is standard discriminant-form theory (Nikulin). We have not searched whether
+    this instance is recorded.
+  - Ours, by these routes, literature not searched: the identity `Θ_Λ(τ₀) = 15Θ_{K₁₂}(τ₀)²` and the
+    theta-constant table at Beauville's point.
+- **Lean, not started.**
+  - (a) On the `ρ` side:
+    - `K₁₂ ⊕ K₁₂` inside Tau Ceti's `leechLattice`, by an explicit certificate;
+    - `Θ_Λ(τ₀) = 15Θ_{K₁₂}(τ₀)²`, which needs `E₄(τ₀) = 0` and the Borweins' identities.
+  - (b) On the `i` side: the route of §11.20. The `2²⁴` cosets are too many for `decide`, so it needs a
+    structural argument: the Golay code over `ℤ[i]/(1 + i)^k` and its weight enumerators.

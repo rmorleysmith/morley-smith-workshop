@@ -701,7 +701,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.**
   - The Eisenstein `E₈` at `ρ`: a fourfold with automorphism group `G₃₂`, but `(1, 1, 3, 3)`-polarized.
     The principal analogue at `ρ` is the Coxeter–Todd sixfold (1.36).
-  - The Leech lattice with its `i` (Beauville, Example 2): a Gaussian polarization on `E_i^{12}`.
+  - The Leech lattice with its `i` (Beauville, Example 2): a Gaussian polarization on `E_i^{12}`; its
+    theta constants are in 1.37.
   - Step 1 of CS-FRAMES §11.17 (`|θ_m|²` as a signed lattice theta series at `i/2`) works for every
     frame. It should give the thetanulls of the Eisenstein `E₈` and of the genus-six frames the same
     way.
@@ -760,8 +761,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.**
   - The prime `2`, not the isogeny of degree `3⁶`, proved `1 : 1/3 : 1/9`: the hexacode turns the
     genus-six sums into weight enumerators in two coset sums `A`, `B`, and `A/B = ±√−3`. The same
-    move should work for any Construction-A frame (`E₈` at `i` from the Hamming code, the Leech
-    lattice over `ℤ[ω]`).
+    move should work for any Construction-A frame (`E₈` at `i` from the Hamming code). It does not
+    reach the Leech lattice over `ℤ[ω]`, which is not principal (1.37).
   - The pair Varley (`i`, genus 4, `G₃₁`) and Coxeter–Todd (`ρ`, genus 6, `G₃₄`) as the first
     unrealised frames of the two CM points.
   - The step between orbits of `|θ|²` is the norm of the ramified prime: `|√−3|² = 3` at `ρ` and
@@ -769,7 +770,42 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Why the code proof is cleaner at `ρ`: hexagonal frames have `G ≡ J (mod 2)`, an `Sp(2g, ℤ)`-invariant
     condition. Gaussian frames have `G ≡ J·K`, so at `i` the signs need eighth roots of unity and
     two-variable coset sums.
-  - The Leech lattice over `ℤ[ω]` (rank 12) as a frame in genus 12.
+  - ~~The Leech lattice over `ℤ[ω]` (rank 12) as a frame in genus 12.~~ Corrected 4 Dec 2026 (1.37): it
+    is unimodular, so it is `(1⁶, 3⁶)`-polarized, like the Eisenstein `E₈`. The genus-12 Leech frame lives
+    at `i`.
+
+### 1.37 The Leech lattice: `(1⁶, 3⁶)` at `ρ`, principal at `i` (4 Dec 2026)
+- **Statement.**
+  - At `ρ`, the complex Leech lattice `Λ` (built from the ternary Golay code, automorphism group `6·Suz`)
+    has Riemann form of type `(1⁶, 3⁶)`. The obstruction is `det G = 1 ≠ 3¹²`, the same as for the
+    Eisenstein `E₈`.
+    - Its principal neighbours are `θΛ + C` with `C` a Lagrangian of `Λ/θΛ ≅ 𝔽₃¹²`. None has a vector of
+      norm 2, so none is realised.
+    - One of them is `K₁₂ ⊕ K₁₂`: the Leech lattice is two Coxeter–Todd lattices glued along `𝔽₃⁶`.
+    - The Golay coordinates give an indecomposable one, with 1188 vectors of norm 4.
+  - The 196560 minimal vectors fill 65520 classes of `Λ/θΛ`, three to a class.
+  - `Θ_Λ(τ₀) = 15·Θ_{K₁₂}(τ₀)²` at the Coxeter–Todd frame point `τ₀ = 1/2 + i/(2√3)`. This follows from
+    the Borweins' `E₄ = a⁴ + 8ac³`, `Δ = b⁹c³/27` and `a(τ₀) = 0`.
+  - At `i`, the Leech lattice with `i = ε_S·π` is a principal frame in genus 12 (Beauville).
+    - `π` is a fixed-point-free involution in `M₂₄`, and `S` a dodecad swapped with its complement.
+    - `|U(Λ, i)| = 2012774400 = 8|G₂(4)|`.
+    - The 8390656 even theta constants fall into six orbits, of sizes 262080, 1965600, 2016, 4193280,
+      1965600 and 2080. On them `|θ|²` is in the ratio `2 : 1 : 1 : 1/2 : 0 : 0` (numerics).
+    - So 1967680 even thetanulls vanish, and the steps are again `|1 + i|² = 2`.
+- **Status.** Script `scripts/numerics/frames_leech.py`: all of the above is asserted exactly except the
+  `|θ|²` ratios, which are printed. No Lean yet. Account in CS-FRAMES §11.21.
+- **Classical link.**
+  - Complex Leech lattice: Conway–Sloane, *SPLAG*; Wilson (1983), `6·Suz`.
+  - Beauville (arXiv:1112.2843), Example 2.
+  - The Borweins' cubic theta functions (Borwein–Borwein–Garvan); `Θ_Λ = E₄³ − 720Δ`.
+  - No unimodular Hermitian `ℤ[ω]`-lattice of rank 12 has trace minimum 6: Feit (1978), as cited by Nebe
+    (arXiv:1910.06587, §8).
+- **Could parallel.**
+  - The ladder by codes: hexacode → `K₁₂` at `ρ`; Hamming → `E₈` (Varley) at `i`; Golay → Leech at `i`.
+  - The `i`-fixed characteristics: 4096 = 2080 + 2016, the split of genus-6 characteristics. There the
+    theta constants are 0 and 1.
+  - `Θ_Λ/Δ = j − 720` gives `−720` at `ρ` and `1008` at `i`. The `τ`-side constants of the Leech lattice
+    (65520, 691) are what the frame points see.
 
 ## 2. Index of earlier key facts
 
