@@ -870,6 +870,11 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.**
   - The monoidal functor lattices → Siegel points, under the frames of CS-FRAMES (a frame is the case `h = 1`).
   - Siegel–Weil: `Θ_{E₈}^{(g)}` as an Eisenstein series, since `E₈` is alone in its genus.
+  - Physical reading (analogy; `PHYSICS-LINKS.md` B1). `E₈ ⊕ E₈` and `D₁₆⁺` are the lattices of the two heterotic
+    strings, and `Θ⁽ᵍ⁾` is the lattice part of the genus-`g` partition function. B5 (`schottky_four_ne_zero`) is then
+    the statement that the two partition functions first differ at genus 4. Nearby: the corpus's `χ₁₀`
+    (`KohnenTen`) is Igusa's `Φ₁₀`, whose inverse counts dyon microstates (Dijkgraaf–Verlinde–Verlinde;
+    PHYSICS-LINKS A23 item 5).
 
 ## 2. Index of earlier key facts
 

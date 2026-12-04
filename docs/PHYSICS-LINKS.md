@@ -534,6 +534,13 @@ do meet: the spinor of ten dimensions has 16 real components, and in four dimens
   - The congruence is Ramanujan's `Δ ≡ E₁₂ (mod 691)`, carried to genus 4: genus-1 data of the bosonic string's `Δ`
     controls how far the genus-4 ensemble average sits from a single heterotic lattice.
   - The ensemble probability `405/691` is computed twice: from automorphism groups, and from weight-13/2 forms.
+- **In Lean, 4 Dec 2026** (S72 B5, `Hub/SchottkyCount.lean`): `J⁽⁴⁾ ≠ 0` with no named input, at the `D₄` coefficient
+  (`r(E₈, D₄) = 3628800 > 2096640 = r(D₁₆⁺, D₄)`, kernel counts). Read physically: the two heterotic lattice partition
+  functions are distinguished at genus 4. That they agree at genus `≤ 3` is still a named input (Igusa; Kneser).
+- **Terms** (agreed with the owner, 4 Dec 2026). The "mass" of the Siegel mass formula, `Σ 1/|Aut L|`, is a volume
+  (a Tamagawa volume), not a physical mass. Working dictionary: volume ↔ counting of states (Weyl's law, the Gauss
+  circle problem); minimal norm or first eigenvalue ↔ mass gap (Selberg's `3/16`); the theta series is the partition
+  function that holds both.
 
 ### B2. Eta products, `M₂₄` and K3
 
