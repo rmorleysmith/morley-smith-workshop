@@ -547,11 +547,11 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   dimensions it forbids blow-up. The orbifold models the conservation; any blow-up model needs the
   three-dimensional `SL(2, ℤ)\SL(2, ℝ)`, the trefoil complement.
 
-- **C8 (genus two: the June diagonal is the singular divisor).** The June genus-2 model ran on
+- **C8 (genus two: the June diagonal is the zero divisor of `χ₁₀`).** The June genus-2 model ran on
   `Z = diag(τ₁, τ₂)`, the zero divisor `H₁` of `χ₁₀` (Lean: S52 `apply_diag_eq_zero`, S66 `chiTen`; S73 `orderTwo_chiTen`: the index-one slice
   vanishes to order exactly two, `φ_{10,1} = −4π²Δ(τ)z² + O(z⁴)`).
   Conjecture: driving the two tasks off the diagonal is a toy for a cascade into a codimension-one
-  singular locus, with `1/χ₁₀ ~ z^{−2}/(Δ(τ)Δ(τ′))` the blow-up profile and `χ₅ ~ z` the critical
+  polar divisor `2H₁` of `1/χ₁₀`, with `1/χ₁₀ ~ z^{−2}/(Δ(τ)Δ(τ′))` the blow-up profile and `χ₅ ~ z` the critical
   (log-divergent) field; the dyon wall-crossing of `1/χ₁₀` (DVV 1997) is the physical reading.
 
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)

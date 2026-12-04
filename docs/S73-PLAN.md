@@ -149,7 +149,7 @@ Humbert surface `H₁` of products `E_τ × E_τ′`, the separating degeneratio
   weight `< 12` vanishes on the diagonal); `S52/DiagonalTwelve.lean`, `exists_apply_diag_eq`
   (weight 12 restricts to `c·Δ(τ)Δ(τ′)`); `Siegel/PhiTenForm.lean`, `chiTen` (Maass lift of
   `φ_{10,1} = −η¹⁸ϑ₁²`, `A(1,1,1) = 1`). So `chiTen` vanishes on the June diagonal, in Lean now.
-- So the June genus-2 model ran on the singular locus itself; the off-diagonal `z` is the transverse
+- So the June genus-2 model ran on the zero divisor of `χ₁₀` itself (the divisor is `2H₁`, Mumford's `10λ = δ₀ + 2δ₁` on `M̄₂`; "diagonal" here means block-diagonal `Z`, `z = 0`, not the curve `Δ ⊂ E × E`); the off-diagonal `z` is the transverse
   (third complex) direction, and the coupling between the two tasks is the distance from the
   singularity.
 - Classical (from memory, to check against sources): `χ₁₀(τ, z, τ′) = −4π²·Δ(τ)Δ(τ′)·z² + O(z⁴)`
@@ -173,7 +173,7 @@ behaves like `z^{−2}` across `H₁`, and `χ₅` (the Gritsenko–Nikulin form
 like `z^{−1}`. In the two real transverse dimensions, `∫|z|^{−2}` over a disc diverges
 logarithmically: the `χ₅` field is exactly critical, the analogue of Leray's scaling. Conjecture
 (PHYSICS-LINKS C8): the June two-task flow, driven off the diagonal, is a toy for a cascade into a
-codimension-one singular locus with bounded energy in the tangential directions.
+codimension-one polar divisor (`2H₁` for `1/χ₁₀`) with bounded energy in the tangential directions.
 
 **Lean targets, in order.**
 1. **Order two and the coefficient.** For a Jacobi form `φ` of weight `k`, even in `z`, with `φ(τ, 0) = 0`,
@@ -208,3 +208,13 @@ two, with the transverse coefficient `Δ`. The constant `−8π²` comes from `A
 (weight 12); what remains is the termwise `z`-derivative of the full expansion
 `Σ_c φ_c(τ, z)e^{πicτ′}` and the swap `τ ↔ τ′` (as in `S52/DiagonalTwelve.exists_apply_diag_eq`) to show
 `Σ_c λ_c e^{πicτ′} = −8π²Δ(τ′)`.
+
+### 7.2 Cross-checks from the main roadmap session (4 Dec 2026, STRUCTURES 1.40)
+
+- G5 (`Siegel/JacobiDimBound.lean`): the Taylor map `φ ↦ (φ(·,0), ∂_z²φ(·,0)) ∈ S_k × S_{k+2}`
+  is injective in every weight, so vanishing on `z = 0` is forced exactly when `S_k = 0`: at
+  `k = 10, 14`, not at `12` (`φ_{12,1}(τ,0) = 12Δ`). With `φ_{14,1} = φ_{10,1}E₄`
+  (`Siegel/PhiFourteen.lean`) the weight-14 transverse coefficient is `−8π²ΔE₄`.
+- The constant `−8π²` uses only `S₁₂ = ℂΔ` and `A(1,±1,1) = 1`. Combined with
+  `φ_{10,1} = −η¹⁸ϑ₁²` it gives `ϑ₁′(0)² = 4π²η⁶`, Jacobi's derivative formula up to sign
+  (classical link). Not formalised: it needs `fjCoeff chiTen 2 = phiTen`.
