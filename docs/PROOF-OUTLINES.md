@@ -6237,3 +6237,21 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
       `filterMap`; a dropped entry would make the coverage check fail.
     - Close: `E₈` embeds in `E₈ ⊕ E₈` as `x ↦ (x, 0)` (`repNumber_le_orthSum`, finiteness from
       `finite_gramL_fiber`), so `3628800 ≤ r(E₈ ⊕ E₈, D₄) = r(D₁₆⁺, D₄) = 2096640`, a contradiction.
+
+## S73 (b): dyadic shell model — energy identity and the moment blow-up step (4 Dec 2026)
+
+File `tau-track/TauTrack/S73/DyadicShell.lean`. Model (Desnyansky–Novikov / Katz–Pavlović /
+Cheskidov type, inviscid): `a_j' = λ^{j−1} a_{j−1}² − λ^j a_j a_{j+1}`, truncated at shell `N`.
+
+1. **Flux telescoping (algebra).** With `Φ_j = λ^j a_j² a_{j+1}`, `a_j·F_j = Φ_{j−1} − Φ_j`; summing
+   over `j ≤ N` (no inflow at `j = 0`, no outflow at `j = N`) gives `∑ a_j F_j = 0`
+   (`sum_mul_field_eq_zero`, via `Finset.sum_range_succ'`).
+2. **Energy conservation.** `E(t) = ∑ a_j(t)²` has derivative `2∑ a_j F_j = 0`, so `E` is constant
+   (`energy_const`); hence every shell obeys `a_j(t)² ≤ E(0)` (`shell_sq_le_energy`).
+3. **Blow-up comparison (Riccati step).** If `M' ≥ c M²` on `[0, T)`, `c > 0`, `M(0) > 0`, then
+   `M` is nondecreasing, so positive; `h = −1/M − c t` has `h' = M'/M² − c ≥ 0`, so
+   `−1/M(t) ≥ −1/M(0) + c t`; since the left side is negative, `t < 1/(c M(0))`, i.e.
+   `T ≤ 1/(c M(0))` (`lifespan_le_of_riccati`).
+4. **Not formalised (named gap, the analytic heart).** The Katz–Pavlović / Cheskidov estimate
+   that a weighted moment of the infinite system satisfies a superlinear differential
+   inequality for positive data. Step 3 is the ODE half of that argument only.

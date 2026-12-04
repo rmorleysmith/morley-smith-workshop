@@ -511,6 +511,26 @@ do meet: the spinor of ten dimensions has 16 real components, and in four dimens
   restores it (`twist_twist`). Physics parallel: a spinor returns to itself only after a `4π` rotation,
   and the graded trace `Tr (−1)^F` sees only the fermionic sector. A parallel only.
 
+### A29. Blow-up as a cascade: bridges from the dyadic shell model (S73 (d), 4 Dec 2026; conjectures)
+
+Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping flux, the Riccati lifespan bound).
+
+- **C1 (orbifold singularities).** The elliptic points `i`, `ρ` of `SL(2,ℤ)\ℍ` (S30, S34) are where the local
+  uniformiser is `q^{1/2}`, `q^{1/3}`: a finite cone. Conjecture-as-analogy: the scale `λ` of a shell model plays
+  the role of a cone angle, and the self-similar profile `a_j ∝ λ^{−αj}` is a conical singularity in the
+  `log`-scale variable `j`; the integer `j` ladder is the orbifold's cusp ladder `q = e^{2πiτ}`.
+- **C2 (arithmetic derivative).** With shell energies as Dirichlet coefficients `e_n` supported on `n = λ^j`, the
+  moment `∑ n^{2s} e_n` is a Dirichlet series at `−2s`, and `D_log = −d/ds` (S57) raises the moment order by one
+  log-step. Conjecture: the flux `Φ_j` is the image of a derivation `D_ℓ` with `ℓ` additive on the shell index,
+  so energy conservation is a Leibniz rule.
+- **C3 (four curves).** `E×0, 0×E, Δ, Γ_i` span the Hodge classes on `E_i×E_i` with a two-term cross part. Conjecture:
+  a two-shell exchange (`a_j, a_{j+1}`, the only coupling in the dyadic model) is the cross term `Hom`, and
+  the diagonal blocks are the conserved energy; the split (theta sees diagonals, Hodge lives in cross terms)
+  becomes "energy sees diagonals, flux lives in cross terms".
+- **C4 (discrete self-similarity).** A backward discretely self-similar profile (Alpöge–Buckmaster claim,
+  unverified) is log-periodic, so its Mellin transform has poles on a vertical arithmetic progression
+  `s₀ + 2πik/log λ` — the complex dimensions of the cascade.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691
