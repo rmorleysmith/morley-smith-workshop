@@ -226,4 +226,206 @@ theorem hMu1_S (hk : Even k) {τ : ℂ} (hτ : 0 < τ.im) :
 
 end PlusCuspForm
 
+/-! ## The theta functions `θ_{1,0}`, `θ_{1,1}` -/
+
+/-- `θ_{1,0}(τ, z) = Σ_{r even} q^{r²/4} ζ^r = ϑ(2z, 2τ)`. -/
+noncomputable def thetaMu0 (τ z : ℂ) : ℂ := jacobiTheta₂ (2 * z) (2 * τ)
+
+/-- `θ_{1,1}(τ, z) = Σ_{r odd} q^{r²/4} ζ^r = e^{2πi(τ/4 + z)} ϑ(2z + τ, 2τ)`. -/
+noncomputable def thetaMu1 (τ z : ℂ) : ℂ :=
+  cexp (2 * π * I * (τ / 4 + z)) * jacobiTheta₂ (2 * z + τ) (2 * τ)
+
+theorem jacobiTheta₂_term_two_mul (s : ℤ) (z τ : ℂ) :
+    jacobiTheta₂_term (2 * s) z (τ / 2) = jacobiTheta₂_term s (2 * z) (2 * τ) := by
+  unfold jacobiTheta₂_term; congr 1; push_cast; ring
+
+theorem jacobiTheta₂_term_two_mul_add_one (s : ℤ) (z τ : ℂ) :
+    jacobiTheta₂_term (2 * s + 1) z (τ / 2) =
+      cexp (2 * π * I * (τ / 4 + z)) * jacobiTheta₂_term s (2 * z + τ) (2 * τ) := by
+  unfold jacobiTheta₂_term; rw [← Complex.exp_add]; congr 1; push_cast; ring
+
+/-- **Parity split**: `ϑ(z, τ/2) = θ_{1,0}(τ, z) + θ_{1,1}(τ, z)`, the sum over `r` split into even
+and odd `r`. -/
+theorem jacobiTheta₂_half {τ : ℂ} (hτ : 0 < τ.im) (z : ℂ) :
+    jacobiTheta₂ z (τ / 2) = thetaMu0 τ z + thetaMu1 τ z := by
+  have h2 : 0 < (2 * τ).im := by simp; linarith
+  have hh : 0 < (τ / 2).im := by simp; linarith
+  have he : HasSum (fun s : ℤ ↦ jacobiTheta₂_term (2 * s) z (τ / 2)) (thetaMu0 τ z) := by
+    simp_rw [jacobiTheta₂_term_two_mul]; exact hasSum_jacobiTheta₂_term (2 * z) h2
+  have ho : HasSum (fun s : ℤ ↦ jacobiTheta₂_term (2 * s + 1) z (τ / 2)) (thetaMu1 τ z) := by
+    simp_rw [jacobiTheta₂_term_two_mul_add_one]
+    exact (hasSum_jacobiTheta₂_term (2 * z + τ) h2).mul_left _
+  let g : ℤ ⊕ ℤ → ℤ := Sum.elim (fun s ↦ 2 * s) (fun s ↦ 2 * s + 1)
+  have hg : Function.Injective g :=
+    Function.Injective.sumElim (fun a b h ↦ by simpa using h) (fun a b h ↦ by simpa using h)
+      (fun a b h ↦ by omega)
+  have hrange : ∀ n ∉ Set.range g, jacobiTheta₂_term n z (τ / 2) = 0 := by
+    intro n hn
+    exfalso
+    obtain ⟨s, rfl | rfl⟩ := Int.even_or_odd' n
+    · exact hn ⟨Sum.inl s, rfl⟩
+    · exact hn ⟨Sum.inr s, rfl⟩
+  have hc := (hg.hasSum_iff hrange).mp
+    (HasSum.sum (f := (fun n ↦ jacobiTheta₂_term n z (τ / 2)) ∘ g) he ho)
+  exact (hasSum_jacobiTheta₂_term z hh).unique hc
+
+theorem thetaMu0_add_half (τ z : ℂ) : thetaMu0 τ (z + 1 / 2) = thetaMu0 τ z := by
+  unfold thetaMu0
+  rw [show 2 * (z + 1 / 2) = 2 * z + 1 by ring, jacobiTheta₂_add_left]
+
+theorem thetaMu1_add_half (τ z : ℂ) : thetaMu1 τ (z + 1 / 2) = -thetaMu1 τ z := by
+  unfold thetaMu1
+  rw [show 2 * (z + 1 / 2) + τ = 2 * z + τ + 1 by ring, jacobiTheta₂_add_left,
+    show 2 * π * I * (τ / 4 + (z + 1 / 2)) = 2 * π * I * (τ / 4 + z) + π * I by ring,
+    Complex.exp_add, Complex.exp_pi_mul_I]
+  ring
+
+/-- `ϑ(z + ½, τ/2) = θ_{1,0}(τ, z) − θ_{1,1}(τ, z)`. -/
+theorem jacobiTheta₂_add_half_half {τ : ℂ} (hτ : 0 < τ.im) (z : ℂ) :
+    jacobiTheta₂ (z + 1 / 2) (τ / 2) = thetaMu0 τ z - thetaMu1 τ z := by
+  rw [jacobiTheta₂_half hτ, thetaMu0_add_half, thetaMu1_add_half, sub_eq_add_neg]
+
+/-- The functional equation solved for the value at `−1/τ`:
+`ϑ(w/τ, −1/τ) = (−iτ)^{1/2} e^{πiw²/τ} ϑ(w, τ)`. -/
+theorem jacobiTheta₂_S {τ : ℂ} (hτ : 0 < τ.im) (w : ℂ) :
+    jacobiTheta₂ (w / τ) (-1 / τ) =
+      (-I * τ) ^ (1 / 2 : ℂ) * cexp (π * I * w ^ 2 / τ) * jacobiTheta₂ w τ := by
+  have hτ0 : τ ≠ 0 := fun h ↦ by simp [h] at hτ
+  have hc : (-I * τ) ^ (1 / 2 : ℂ) ≠ 0 := by
+    rw [Ne, Complex.cpow_eq_zero_iff]
+    exact fun h ↦ hτ0 (by simpa using h.1)
+  have he : cexp (π * I * w ^ 2 / τ) * cexp (-π * I * w ^ 2 / τ) = 1 := by
+    rw [← Complex.exp_add, show π * I * w ^ 2 / τ + -π * I * w ^ 2 / τ = 0 by ring,
+      Complex.exp_zero]
+  calc jacobiTheta₂ (w / τ) (-1 / τ)
+      = ((-I * τ) ^ (1 / 2 : ℂ) * (1 / (-I * τ) ^ (1 / 2 : ℂ))) *
+        (cexp (π * I * w ^ 2 / τ) * cexp (-π * I * w ^ 2 / τ)) * jacobiTheta₂ (w / τ) (-1 / τ) := by
+        rw [mul_one_div_cancel hc, he]; ring
+    _ = (-I * τ) ^ (1 / 2 : ℂ) * cexp (π * I * w ^ 2 / τ) * (1 / (-I * τ) ^ (1 / 2 : ℂ) *
+        cexp (-π * I * w ^ 2 / τ) * jacobiTheta₂ (w / τ) (-1 / τ)) := by ring
+    _ = _ := by rw [← jacobiTheta₂_functional_equation]
+
+/-- **`θ_{1,0}(−1/τ, z/τ) = (−iτ/2)^{1/2} e^{2πiz²/τ} (θ_{1,0} + θ_{1,1})(τ, z)`.** -/
+theorem thetaMu0_S {τ : ℂ} (hτ : 0 < τ.im) (z : ℂ) :
+    thetaMu0 (-1 / τ) (z / τ) = (-I * (τ / 2)) ^ (1 / 2 : ℂ) * cexp (2 * π * I * (z ^ 2 / τ)) *
+      (thetaMu0 τ z + thetaMu1 τ z) := by
+  have hτ0 : τ ≠ 0 := fun h ↦ by simp [h] at hτ
+  have hh : 0 < (τ / 2).im := by simp; linarith
+  unfold thetaMu0
+  rw [show 2 * (z / τ) = z / (τ / 2) by field_simp, show 2 * (-1 / τ) = -1 / (τ / 2) by field_simp,
+    jacobiTheta₂_S hh, jacobiTheta₂_half hτ, show π * I * z ^ 2 / (τ / 2) = 2 * π * I * (z ^ 2 / τ)
+      by field_simp]
+  rfl
+
+/-- **`θ_{1,1}(−1/τ, z/τ) = (−iτ/2)^{1/2} e^{2πiz²/τ} (θ_{1,0} − θ_{1,1})(τ, z)`.** -/
+theorem thetaMu1_S {τ : ℂ} (hτ : 0 < τ.im) (z : ℂ) :
+    thetaMu1 (-1 / τ) (z / τ) = (-I * (τ / 2)) ^ (1 / 2 : ℂ) * cexp (2 * π * I * (z ^ 2 / τ)) *
+      (thetaMu0 τ z - thetaMu1 τ z) := by
+  have hτ0 : τ ≠ 0 := fun h ↦ by simp [h] at hτ
+  have hh : 0 < (τ / 2).im := by simp; linarith
+  have hJ : jacobiTheta₂ (z - 1 / 2) (τ / 2) = jacobiTheta₂ (z + 1 / 2) (τ / 2) := by
+    rw [← jacobiTheta₂_add_left (z - 1 / 2)]; congr 1; ring
+  unfold thetaMu1
+  rw [show 2 * (z / τ) + -1 / τ = (z - 1 / 2) / (τ / 2) by field_simp; ring,
+    show 2 * (-1 / τ) = -1 / (τ / 2) by field_simp, jacobiTheta₂_S hh, hJ,
+    jacobiTheta₂_add_half_half hτ]
+  have hexp : cexp (2 * π * I * (-1 / τ / 4 + z / τ)) * cexp (π * I * (z - 1 / 2) ^ 2 / (τ / 2)) =
+      cexp (2 * π * I * (z ^ 2 / τ)) := by
+    rw [← Complex.exp_add]
+    congr 1
+    field_simp
+    ring
+  unfold thetaMu0 thetaMu1
+  linear_combination (-I * (τ / 2)) ^ (1 / 2 : ℂ) * (jacobiTheta₂ (2 * z) (2 * τ) -
+    cexp (2 * π * I * (τ / 4 + z)) * jacobiTheta₂ (2 * z + τ) (2 * τ)) * hexp
+
+theorem thetaMu0_T (τ z : ℂ) : thetaMu0 (τ + 1) z = thetaMu0 τ z := by
+  unfold thetaMu0
+  rw [show 2 * (τ + 1) = 2 * τ + 2 by ring, jacobiTheta₂_add_right]
+
+theorem thetaMu1_T (τ z : ℂ) : thetaMu1 (τ + 1) z = I * thetaMu1 τ z := by
+  unfold thetaMu1
+  rw [show 2 * (τ + 1) = 2 * τ + 2 by ring, jacobiTheta₂_add_right,
+    show 2 * z + (τ + 1) = 2 * z + τ + 1 by ring, jacobiTheta₂_add_left,
+    show 2 * π * I * ((τ + 1) / 4 + z) = 2 * π * I * (τ / 4 + z) + π / 2 * I by ring,
+    Complex.exp_add, Complex.exp_pi_div_two_mul_I]
+  ring
+
+/-- **Quasi-periodicity**: `ϑ(w + lτ + n, τ) = e^{−πi(l²τ + 2lw)} ϑ(w, τ)` for `l, n ∈ ℤ`. -/
+theorem jacobiTheta₂_add_int_mul_add_int (w τ : ℂ) (l n : ℤ) :
+    jacobiTheta₂ (w + l * τ + n) τ =
+      cexp (-(π * I * ((l : ℂ) ^ 2 * τ + 2 * l * w))) * jacobiTheta₂ w τ := by
+  rw [jacobiTheta₂, jacobiTheta₂]
+  conv_rhs => rw [← tsum_mul_left, ← (Equiv.addRight l).tsum_eq]
+  refine tsum_congr fun j ↦ ?_
+  simp only [Equiv.coe_addRight, jacobiTheta₂_term, Int.cast_add]
+  rw [← Complex.exp_add]
+  have e : 2 * π * I * j * (w + l * τ + n) + π * I * (j : ℂ) ^ 2 * τ =
+      ((j * n : ℤ) : ℂ) * (2 * π * I) + (-(π * I * ((l : ℂ) ^ 2 * τ + 2 * l * w)) +
+        (2 * π * I * ((j : ℂ) + l) * w + π * I * ((j : ℂ) + l) ^ 2 * τ)) := by
+    push_cast; ring
+  rw [e, Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, one_mul]
+
+theorem thetaMu0_elliptic (l n : ℤ) (τ z : ℂ) :
+    thetaMu0 τ (z + l * τ + n) = cexp (-(2 * π * I * ((l : ℂ) ^ 2 * τ + 2 * l * z))) * thetaMu0 τ z := by
+  unfold thetaMu0
+  rw [show 2 * (z + l * τ + n) = 2 * z + l * (2 * τ) + ((2 * n : ℤ) : ℂ) by push_cast; ring,
+    jacobiTheta₂_add_int_mul_add_int]
+  congr 2
+  ring
+
+theorem thetaMu1_elliptic (l n : ℤ) (τ z : ℂ) :
+    thetaMu1 τ (z + l * τ + n) = cexp (-(2 * π * I * ((l : ℂ) ^ 2 * τ + 2 * l * z))) * thetaMu1 τ z := by
+  unfold thetaMu1
+  rw [show 2 * (z + l * τ + n) + τ = (2 * z + τ) + l * (2 * τ) + ((2 * n : ℤ) : ℂ) by push_cast; ring,
+    jacobiTheta₂_add_int_mul_add_int,
+    show 2 * π * I * (τ / 4 + (z + l * τ + n)) = ((n : ℤ) : ℂ) * (2 * π * I) +
+      (2 * π * I * (τ / 4 + z) + 2 * π * I * (l * τ)) by ring,
+    Complex.exp_add, Complex.exp_int_mul_two_pi_mul_I, one_mul, Complex.exp_add]
+  have e : cexp (2 * π * I * (l * τ)) * cexp (-(π * I * ((l : ℂ) ^ 2 * (2 * τ) + 2 * l * (2 * z + τ)))) =
+      cexp (-(2 * π * I * ((l : ℂ) ^ 2 * τ + 2 * l * z))) := by
+    rw [← Complex.exp_add]; congr 1; ring
+  linear_combination cexp (2 * π * I * (τ / 4 + z)) * jacobiTheta₂ (2 * z + τ) (2 * τ) * e
+
+/-- **The branch**: `(−iτ/2)^{1/2} (1 + i) = √τ` on `ℍ` (both square to `τ` and have positive real
+part). -/
+theorem cpow_half_mul_one_add_I {τ : ℂ} (hτ : 0 < τ.im) :
+    (-I * (τ / 2)) ^ (1 / 2 : ℂ) * (1 + I) = Complex.sqrt τ := by
+  have hτ0 : τ ≠ 0 := fun h ↦ by simp [h] at hτ
+  set u := -I * (τ / 2) with hu
+  set a := u ^ (1 / 2 : ℂ) * (1 + I) with ha
+  have hsq : (u ^ (1 / 2 : ℂ)) ^ 2 = u := by rw [one_div, Complex.cpow_ofNat_inv_pow]
+  have ha2 : a ^ 2 = τ := by
+    rw [ha, mul_pow, hsq, hu]
+    linear_combination (-τ - I * τ / 2) * I_sq
+  have hb2 : Complex.sqrt τ ^ 2 = τ := csqrt_sq' hτ0
+  have hure : 0 < u.re := by simp [hu]; linarith
+  have hare : 0 < a.re := by
+    have h1 := cpow_inv_two_re u
+    have h2 := abs_cpow_inv_two_im u
+    rw [one_div] at ha
+    have hlt : √((‖u‖ - u.re) / 2) < √((‖u‖ + u.re) / 2) := by
+      apply Real.sqrt_lt_sqrt
+      · have := Complex.re_le_norm u; linarith
+      · linarith
+    have hre : a.re = (u ^ (2⁻¹ : ℂ)).re - (u ^ (2⁻¹ : ℂ)).im := by simp [ha]
+    rw [hre, h1]
+    have := neg_abs_le (u ^ (2⁻¹ : ℂ)).im
+    have := le_abs_self (u ^ (2⁻¹ : ℂ)).im
+    linarith
+  have hbre : 0 < (Complex.sqrt τ).re := by
+    rw [Complex.sqrt, cpow_inv_two_re]
+    apply Real.sqrt_pos.mpr
+    have := Complex.abs_re_lt_norm.mpr hτ.ne'
+    have := neg_abs_le τ.re
+    linarith
+  have hprod : (a - Complex.sqrt τ) * (a + Complex.sqrt τ) = 0 := by
+    linear_combination ha2 - hb2
+  rcases mul_eq_zero.mp hprod with h | h
+  · exact sub_eq_zero.mp h
+  · exfalso
+    have := congrArg Complex.re h
+    simp only [add_re, zero_re] at this
+    linarith
+
 end TauTrack.Siegel.PlusSpace
