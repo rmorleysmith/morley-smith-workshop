@@ -883,6 +883,57 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     (`KohnenTen`) is Igusa's `Φ₁₀`, whose inverse counts dyon microstates (Dijkgraaf–Verlinde–Verlinde;
     PHYSICS-LINKS A23 item 5).
 
+### 1.40 The discriminant along the product locus: `χ₁₀ = z²·(Δ ⊠ Δ) + O(z⁴)`, and the parity that fixes it (4 Dec 2026)
+
+- **Status.**
+  - Lean (S73, `S73/DiagonalOrderTwo.lean`, 43d390a): the index-one Fourier–Jacobi slice of `χ₁₀` vanishes on
+    `z = 0` to order exactly two, `∂_z²φ_{10,1}(τ, 0) = −8π²Δ(τ)` (`orderTwo_chiTen`); `χ₁₀` vanishes on the
+    block-diagonal locus (`S52/DiagonalVanishing`, `apply_diag_eq_zero`). Open: the whole form,
+    `∂_z²χ₁₀(diag(τ, τ′)) = −8π²Δ(τ)Δ(τ′)` (S73-PLAN §7.1).
+  - The same in G5's language (`Siegel/JacobiDimBound.lean`, 9621d36): the Taylor map
+    `d ↦ (χ₀, χ₂) = (φ(·, 0), ∂_z²φ(·, 0)) ∈ S_k × S_{k+2}` is the 2-jet of the index-one slice across `z = 0`,
+    and it is injective in every weight. Vanishing on `z = 0` is forced exactly when `S_k = 0`; among the
+    weights where the jet space is a line (`k = 10, 12, 14`) that is `k = 10, 14`. By hand: `φ_{14,1} = φ_{10,1}E₄`
+    gives the transverse coefficient `−8π²ΔE₄` at weight 14, while `φ_{12,1}(τ, 0) = 12Δ ≠ 0`
+    (`JacobiDimTwelve`), so `χ₁₂` does not vanish there.
+- **Statement.**
+  - Genus 1: `Δ` has a simple zero at the cusp, the non-separating node (the Tate curve, DICTIONARY §9 "the
+    node"): `12λ = δ₀` on `M̄_{1,1}`.
+  - Genus 2: `χ₁₀` vanishes to order 1 along `δ₀` and to order 2 along `δ₁`, whose image in `A₂` is the
+    product locus `H₁ = {E_τ × E_τ′}` (the separating node, the composition of the modular operad, §9):
+    Mumford's `10λ = δ₀ + 2δ₁` on `M̄₂`. The leading transverse coefficient is `Δ(τ)Δ(τ′)`: the discriminant
+    is multiplicative across the composition, up to the square of the normal coordinate `z`.
+  - The square root: `χ₅`, weight 5 with the non-trivial character of `Sp(4, ℤ)` (through
+    `Sp(4, 𝔽₂) ≅ S₆`, the sign), `χ₅² = χ₁₀`, vanishing to order 1 on `H₁`. Under
+    `ι = diag(1, −1, 1, −1)`, `z ↦ −z`, a form of weight `k` with trivial character is multiplied by
+    `det(D)^k = (−1)^k`, and `ι ≡ 1 (mod 2)` is in the kernel of the character, so `χ₅` is odd in `z` and every
+    even-weight form is even (S73 `deriv_fjCoeff_zero`). Index-½ slice of `χ₅`: `η⁹ϑ₁`, and
+    `φ_{10,1} = −(η⁹ϑ₁)²` in the corpus's normalisation (`phiTen`).
+  - `ι` acts on `H¹(E × E′) = H¹(E) ⊕ H¹(E′)` as `(+1, −1)`, so on `H²` as `+1` on the diagonal blocks and `−1`
+    on the cross term `H¹(E) ⊗ H¹(E′)`: its eigenspaces are the split (key fact, 25 Nov 2026), and the
+    coordinate `z` is the cross term's. On `ΛH¹(E × E′) = ΛH¹(E) ⊗̂ ΛH¹(E′)` it is the partial parity
+    `(−1)^{F_{E′}}`, and `(−1)^F = (−1)^{F_E}(−1)^{F_{E′}}` (the Koszul sign: the parity is monoidal). The
+    product locus is where a partial parity is realised by a symmetry of the period point.
+- **Classical link.**
+  - Igusa (1962, 1964): `χ₁₀`, `χ₅` as products of the ten even theta constants, vanishing on the reducible
+    locus. Mumford (1983): `10λ = δ₀ + 2δ₁`. Gritsenko–Nikulin (1997): `χ₅` as a Borcherds product with first
+    Fourier–Jacobi coefficient `η⁹ϑ₁` (`[memory]`).
+  - Our link reaching a classical result: S73's constant `−8π²` comes from `S₁₂ = ℂΔ` and `A(1, ±1, 1) = 1`
+    only. With `φ_{10,1} = −η¹⁸ϑ₁²` and `ϑ₁(τ, 0) = 0` it gives `−2η¹⁸ϑ₁′(0)² = −8π²η²⁴`, that is
+    `ϑ₁′(0) = ±2πη³`, Jacobi's derivative formula (1829), from a dimension count. Not formalised: it needs
+    `fjCoeff χ₁₀ 2 = phiTen` (uniqueness of the expansion) and the `z`-derivative of `thetaOne`.
+- **Could parallel.**
+  - A ladder of theta-constant products, each detecting a special locus: `Δ` (three even characteristics,
+    genus 1, the node), `χ₁₀` (ten, genus 2, products), `χ₁₈` (thirty-six, genus 3, the hyperelliptic locus,
+    `[memory]`), Schottky's `J⁽⁴⁾` (genus 4, the Jacobian locus; S72 B5 in Lean).
+  - Values on the divisor: the CM products of the corpus (`E_i × E_i`, `E_i × E_ρ` over `ℚ(ζ₁₂)`, S67) lie on
+    `H₁`, so `χ₁₀` is zero there and its transverse coefficient `Δ(i)Δ(ρ)` is what remains: products of
+    Chowla–Selberg periods, with `log|Δ|` given by the Kronecker limit formula (S54 K1). This is where the
+    divisor meets L-functions: `L′/L(0, χ_{−4})`, `L′/L(0, χ_{−3})`, not the spinor L-function of `χ₁₀`
+    (which is `ζ(s − 9)ζ(s − 8)L(f₁₈, s)` and is not seen on `H₁`).
+  - Physics (S73-PLAN §7, PHYSICS-LINKS C8): the double pole of `1/χ₁₀` on `H₁` as a wall of marginal stability
+    (Dijkgraaf–Verlinde–Verlinde).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
