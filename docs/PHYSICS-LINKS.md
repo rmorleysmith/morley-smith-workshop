@@ -574,7 +574,10 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   Eisenstein congruence says that modulo 61 the cuspidal `f` cannot be told from `1 ⊕ χ³`, a sum of two
   characters: a bound state that, modulo `ℓ`, looks like two free particles. Conjecture (modelling):
   the June "DNA" congruence marks the toy's threshold where the coupled sector meets the decoupled
-  one, the arithmetic counterpart of the wall in C9.
+  one, the arithmetic counterpart of the wall in C9. Level 5 (S73 `FiveFourCongruence`, `FiveFourFricke`):
+  5.4.a.a `= η⁴(z)η⁴(5z)` is congruent to `E₄(z) − E₄(5z)` modulo 13, Fricke sign and root number `+1`,
+  and it is the form DPRT use for the Yoshida lift of their Theorem 11.6 (modulo 13, `5⁴ ≡ 1`). The two
+  thresholds sit at `ℓ ∣ p² + 1`: `13 ∣ 26`, `61 ∣ 122`.
 
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 

@@ -6486,3 +6486,29 @@ Numerics: `scripts/numerics/s73_eleven_four_mod61.py` (integer asserts to `n = 4
    by `(0 −1; 11 0)`) fixes `F`, and TauCeti's functional equation gives `Λ₁₁(4 − s) = i⁴Λ₁₁(s)`.
    Done 4 Dec 2026 (`S73/ElevenFourFricke.lean`). With `k = 3` odd and sign `+1`, neither holomorphic
    Saito–Kurokawa lift exists at level 11 (Schmidt 2007, via Berger–Klosin §4.2).
+
+### S73 target 3, level 5: `5.4.a.a ≡ E₄` modulo 13 (4 Dec 2026)
+
+Setting: `f = η(z)⁴η(5z)⁴ = q − 4q² + 2q³ + 8q⁴ − 5q⁵ − …` (S52's `etaPairCuspForm 5 4`, LMFDB
+5.4.a.a), `E₂* = E₂(z) − 5E₂(5z) = −4 − 24∑σ*(n)qⁿ` with `σ*(n) = σ(n) − 5σ(n/5)` (TauCeti's
+`correctedE2 5`), `E₄(z)`, `E₄(5z)`. All on `Γ₀(5)` (index 6); Sturm's bound for weight 4 is
+`4·6/12 = 2`, so `q⁰, q¹, q²` decide every identity. `dim M₄(Γ₀(5)) = 3`, `dim S₄(Γ₀(5)) = 1`
+(S52's `finrank_cuspForm_etaPair`), so here no integral-basis step is needed.
+Numerics: `scripts/numerics/s73_five_four_mod13.py` (integer asserts to `n = 400`).
+1. **The character is trivial.** The character of `η⁴(z)η⁴(5z)` on `Γ₀(5)` is
+   `d ↦ (−1/d)⁴(5/d)⁴ = 1` (S52's `etaPairChar_apply`; each Kronecker symbol is `±1` for `d`
+   prime to 5), so `f ∈ S₄(Γ₀(5))` (TauCeti's `cuspFormCharSpaceOneEquiv`).
+2. **The weight-4 identity.** `13·E₂*² = 8·E₄(z) + 200·E₄(5z) + 576·f`: compare `q⁰` (`208 = 8 + 200`),
+   `q¹` (`13·192 = 1920 + 576`), `q²` (`13·1152 = 17280 − 2304`).
+3. **The congruence.** For `n ≥ 1`, `576·a_n(f) = 13·EE(n) − 1920σ₃(n) − 48000σ₃(n/5)`; modulo 13
+   (`576 ≡ 4`, `−1920 ≡ 4`, `−48000 ≡ −4`, and 4 is a unit): `a_n(f) ≡ σ₃(n) − σ₃(n/5) (mod 13)`.
+   Classical reading: `13 = numerator of (5⁴ − 1)/240 = 13/5`, Dummigan–Fretwell's `(p, k) = (5, 4)`;
+   `25 ≡ −1 (mod 13)` as `121 ≡ −1 (mod 61)` at level 11, and `a₅(f) = −5 ≡ 5³ (mod 13)`.
+   Steps 1–3 done 4 Dec 2026 (`S73/FiveFourCongruence.lean`, `congruence13`).
+4. **Eigenform.** Every Hecke operator preserves the line `S₄(Γ₀(5)) = ℂf` (S52's
+   `heckeT_prime_etaPairCuspForm`).
+5. **Fricke sign and root number.** `η(−1/u)² = −iuη(u)²` at `u = 5z` and `u = z` gives
+   `η²(z)η²(5z)` at `−1/(5z)` equal to `−5z²·η²(z)η²(5z)`; squaring, `f(−1/(5z)) = 25z⁴f(z)`. The
+   normalized Fricke operator (`5^{−1}` times the weight-4 slash) fixes `f`; `Λ₅(4 − s) = i⁴Λ₅(s)`,
+   root number `+1` (consistent with `a₅ = −5 = −5^{k/2−1}·ε₅`). Done 4 Dec 2026
+   (`S73/FiveFourFricke.lean`).

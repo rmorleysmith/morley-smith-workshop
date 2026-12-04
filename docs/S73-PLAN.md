@@ -331,4 +331,51 @@ on the diagonal, the two-task model (PHYSICS-LINKS C10).
 
 **Next.** Possible: the Hecke eigenvalue table of `f` modulo `𝔭` as a Galois statement
 (`ρ̄_f^{ss} ≅ 1 ⊕ χ₆₁³`), the second embedding `f_{−√3}` (it reduces to `E₄` modulo `(61, √3 + 8)`), and
-the analogous congruence for the S52 `η`-pairs at weight 4 (level 5, `(5⁴ − 1)/240 = 13/5`).
+the analogous congruence for the S52 `η`-pairs at weight 4 (level 5, `(5⁴ − 1)/240 = 13/5`;
+done, §7.5).
+
+### 7.5 Level 5: 5.4.a.a ≡ E₄ modulo 13 (4 Dec 2026)
+
+The S52 `η`-pair `f = η(z)⁴η(5z)⁴ = q − 4q² + 2q³ + 8q⁴ − 5q⁵ + ⋯` is the newform 5.4.a.a
+(`dim S₄(Γ₀(5)) = 1`, S52's `finrank_cuspForm_etaPair`). Proved in Lean (standard axioms only):
+
+- `S73/FiveFourCongruence.lean`. `etaPairChar_five`: the character `d ↦ (−1/d)⁴(5/d)⁴` is trivial, so
+  `f ∈ S₄(Γ₀(5))`. `weight4_identity`: **`13·E₂*² = 8·E₄(z) + 200·E₄(5z) + 576·f`** with
+  `E₂* = E₂(z) − 5E₂(5z)`, by Sturm's bound (`4·6/12 = 2`: compare `q⁰, q¹, q²`). `congruence13`:
+  **`a_n(f) ≡ σ₃(n) − σ₃(n/5) (mod 13)`** for every `n ≥ 1`. `newform5_vals`: `a₁, …, a₅`.
+- `S73/FiveFourFricke.lean`. `f5_fricke`: `f(−1/(5z)) = 25z⁴f(z)` (from `η(−1/u)² = −iuη(u)²` at
+  `u = 5z` and `u = z`); `normalizedFrickeOperatorCusp_f5`: **Fricke eigenvalue `+1`**;
+  `frickeCompletedL_f5_four_sub`: **`Λ₅(4 − s) = Λ₅(s)`**, root number `+1`.
+- Numerics: `scripts/numerics/s73_five_four_mod13.py` (integer asserts to `n = 400`, with the Hecke
+  recursions). A split-point evaluation of `Λ₅` (scratch, floats not asserted) agrees: only `w = +1`
+  makes `Λ₅` independent of the split point, and `Λ₅(2) ≈ 0.052`, so `L(f, 2) ≠ 0`.
+
+**The two levels side by side.**
+
+| | level 5 | level 11 |
+|---|---|---|
+| newform | 5.4.a.a, coefficients in `ℚ` | 11.4.a.a, coefficients in `ℚ(√3)` |
+| `dim S₄(Γ₀(p))` | 1 | 2 |
+| `(p⁴ − 1)/240` | `13/5` | `61` |
+| prime | `13` | `(61, √3 − 8)` |
+| `p² mod ℓ` | `25 ≡ −1` | `121 ≡ −1` |
+| identity | `13E₂*² = 8E₄ + 200E₄(5z) + 576f` | `61E₂*² = 50E₄ + 6050E₄(11z) + 8064g² − 1728gE₂*` |
+| weight-2 input | none (`S₂(Γ₀(5)) = 0`) | Mazur's 5 for 11a makes `h` integral |
+| `a_p` | `−5 ≡ 5³` | `−11 ≡ 11³` |
+| Fricke sign, root number | `+1`, `+1` | `+1`, `+1` |
+| genus two (DPRT) | Theorem 11.6, `5⁴ ≡ 1 (mod 13)` | Theorem 11.5, `11⁴ ≡ 1 (mod 61)` |
+
+In both columns `ℓ ∣ p² + 1`: `ℓ` divides `p⁴ − 1 = (p² − 1)(p² + 1)` but not `p² − 1` (`24`, `120`),
+so `p` has order exactly 4 modulo `ℓ`.
+
+**Genus two.** Dummigan–Pacetti–Rama–Tornaría (arXiv:2112.03797), Theorem 11.6 (`N = 42`, `k = 3`,
+`j = 2`, `ℓ = 13`, `g = 42.6.a.d`): `λ_F(p) ≡ a_p(g) + p + p⁴ (mod 13)` for the paramodular
+`F ∈ S_{3,2}(P(42))`, proved with the Yoshida lift built from 5.4.a.a at paramodular level `5·42`; the
+level-raising condition `q^{j+2} ≡ 1 (mod ℓ)` (their Question 11.4) is `5⁴ ≡ 1 (mod 13)`. So the two
+Eisenstein congruences proved in S73 are exactly the inputs of their Theorems 11.5 and 11.6.
+
+**A sign label to check.** DPRT Example 9.5 lists `S₄^{new,−}(5) = {5.4.a.a}` (case `D₋ = 5`,
+`d₋ = 1`), where the sign `−(−1)^{ω(d₋)}` is described as the global sign of the functional equation.
+The `GL₂` root number proved here is `+1`. The label presumably carries the local change of sign at the
+prime 5, where the quaternion algebra ramifies (Jacquet–Langlands); not yet traced in the paper. Their
+`+` label for 11.4.a.a (level prime to 5) matches the sign proved in §7.4.
