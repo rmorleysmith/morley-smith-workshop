@@ -17,7 +17,9 @@ matrix `J`:
 * `e8Quat_mem_hurwitzOrder`, `e8Hurwitz`, `toQ_e8Hurwitz`: **`𝒪` acts on `E₈` by integer
   matrices**, as a ring map `𝒪 → M₈(ℤ)`.
 * `transpose_e8Quat_mul`: **`ρ(x)ᵀ C = C ρ(x̄)`**. The adjoint for the `E₈` form is the canonical
-  involution, so for `E ⊗ E₈` the Rosati involution restricts to it on `ℍ`: Albert's type III.
+  involution, so for `E ⊗ E₈` the Rosati involution restricts to it on `ℍ`: Albert's type III
+  (`E ⊗ E₈` lies on a 6-dimensional type III family of eightfolds;
+  `docs/REVIEW-2026-12-04.md` §4.3).
 * `e8Quat_similitude`, `e8Quat_isometry`: `ρ(x)ᵀ C ρ(x) = N(x) C`; the units act by isometries.
 * `e8HurwitzFrame_mul_inv`: **`E₈ = 𝒪e₁ ⊕ 𝒪e₂`** for two roots `e₁, e₂`: the eight vectors `q eₛ`
   (`q = ω, i, j, k`) are a `ℤ`-basis.
@@ -30,11 +32,16 @@ matrix `J`:
 
 The commutant of `ρ(𝒪)` in `Aut(E₈)` has order 1920, with 140 square roots of `−1` and 12 of `+1`
 (including `±1`): `scripts/numerics/e8_hurwitz.py` (exact; not in Lean). `I` and `J` were found by a
-search over the roots (CS-FRAMES §11.22 has the same facts by PARI).
+search over the roots (CS-FRAMES §11.22 has the same facts by PARI). The commutant is the Hermitian
+automorphism group `2^{1+4}_−.Alt₅` of `E₈` over `𝒪` (Nebe's lattice catalogue, entry E8H).
 
-Classical: the Hurwitz order and `E₈` (Hurwitz 1919; Coxeter; Conway–Sloane, *SPLAG*); `E₈` as a
-unimodular Hermitian lattice of rank 2 over the Hurwitz order (Quebbemann; Bachoc–Nebe); Albert's
-classification and type III (Mumford, *Abelian varieties*, §21).
+`E₈ = 𝒪e₁ ⊕ 𝒪e₂` is an isomorphism of `𝒪`-modules, not of Hermitian lattices: `E₈` is the unique
+`P`-modular Hermitian `𝒪`-lattice of rank 2, `P = (1 + i)𝒪` (Bachoc–Nebe, Exp. Math. 6 (1997), §3),
+while `𝒪 ⊥ 𝒪` is `D₄ ⊕ D₄`.
+
+Classical: the Hurwitz order and `E₈` (Hurwitz 1919; Coxeter; Conway–Sloane, *SPLAG*);
+Bachoc–Nebe for the Hermitian structure; Albert's classification and type III (Mumford,
+*Abelian varieties*, §21).
 -/
 
 set_option linter.unusedSectionVars false

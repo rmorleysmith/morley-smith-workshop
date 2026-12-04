@@ -1865,7 +1865,9 @@ integer-matrix identities. Floats are not used.
     quaternionic Leech lattice (group `2·G₂(4)`) is not settled.
 - **`E₈`.**
   - Hurwitz: `ω = (−1 + i + j + k)/2` is integral for a `j` found by the same method.
-  - The commutant `C(i, j)` has order 1920. The order equals `|W(D₅)|`; the group is not identified.
+  - The commutant `C(i, j)` has order 1920. The group is the Hermitian automorphism group `2^{1+4}_−.Alt₅` of
+    `E₈` over the Hurwitz order (Nebe's catalogue, entry E8H; identified 4 Dec 2026). It is not `W(D₅)`, which
+    has the same order but a trivial centre, whereas `−1` lies in `C(i, j)`.
   - `C(i, j)` contains 140 elements with `c² = −1`, so `E₈` carries a biquaternion structure
     `ℍ ⊗ ℂ = M₂(ℂ)`.
   - `C(i, j)` contains 10 elements with `c² = +1` other than `±1`, giving split structures.

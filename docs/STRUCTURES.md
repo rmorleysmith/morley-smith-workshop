@@ -836,7 +836,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
 ### 1.39 The Serre point: Siegel theta series are thetanulls of tensor products (4 Dec 2026)
 
-- **Status.** By hand, not in Lean (proposed step B3 of `REVIEW-2026-12-04` §4.2).
+- **Status.** In Lean, 4 Dec 2026 (`Hub/SerrePoint.lean`, steps B3 and B4 of `REVIEW-2026-12-04` §4.2):
+  `siegelTheta_eq_thetaNullChar` (`Θ_L(Z) = θ(Z ⊗ G)` for any basis of `L`), `siegelTheta_e8`
+  (`Θ_{E₈}(Z) = θ(Z ⊗ C₈)` in the simple-root basis), `schottky_eq_serrePoint`
+  (`J⁽ⁿ⁾(Z) = θ(Z ⊗ (C₈ ⊕ C₈)) − θ(Z ⊗ G_{D₁₆⁺})`). Lattice isometries to `Sp(2rh, ℤ)`: by hand.
 - **Statement.**
   - Let `L` have Gram matrix `G` (rank `r`) and let `Z ∈ ℍ_h`. Then `Z ⊗ G ∈ ℍ_{rh}`, and
     `Θ_L^{(h)}(Z) = θ(Z ⊗ G)`: the degree-`h` Siegel theta series of `L` is the Riemann thetanull at the
@@ -846,13 +849,21 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     for thetanulls at block-diagonal points. Lattice isometries go to `Sp(2rh, ℤ)`.
   - Schottky's `J⁽⁴⁾(Z) = θ(Z ⊗ G_{E₈⊕E₈}) − θ(Z ⊗ G_{D₁₆⁺})`: the two tensor products `A ⊗ (E₈ ⊕ E₈)` and
     `A ⊗ D₁₆⁺` of a fourfold `A` have the same thetanull up to genus 3 and differ at genus 4.
-- **Reading for Hodge** (to check against Murty and Moonen–Zarhin before any Lean).
-  - `E ⊗ E₈ ≅ (E ⊗ 𝒪_Hur)²`, which is `E⁸` as a variety, so at the point every Hodge class is a product of
-    divisors.
-  - With the Hurwitz action it is a CM point of the Albert type III family. The generic member of that family
-    carries Murty's exceptional classes (S47-SOURCES, "Type III failure").
+- **Reading for Hodge** (source-checked 4 Dec 2026; `REVIEW-2026-12-04` §4.3 has the sources).
+  - `E ⊗ E₈` is `E⁸` as a variety, so at the point every Hodge class is a product of divisors, for every `E`.
+  - The fourfold `E ⊗ 𝒪_Hur` is **not** on a type III family. Its form has square discriminant, which is
+    Shimura's exceptional case `m = 2`. Its PEL curve is `{E′ ⊗ 𝒪 ≅ E′⁴}`.
+  - The eightfold `E ⊗ E₈` (`m = 4`) is on a 6-dimensional type III family, whose generic member is simple
+    with `End⁰ = D`. That member carries Murty's exceptional classes in `H⁸` (S47-SOURCES, "Type III
+    failure"), and at `E ⊗ E₈` they are intersections of divisors.
+  - The discriminant is again a square: Abdulali's `m = 4` case, `Spin(6,2)` by triality.
+  - `E₈ ≅ 𝒪²` holds as modules only. As a Hermitian lattice, `E₈` is the `P`-modular one (Bachoc–Nebe), not
+    `𝒪 ⊥ 𝒪 = D₄ ⊕ D₄`.
 - **Classical link.** Serre's tensor construction; the theta series of a lattice as a thetanull (Igusa;
-  Freitag); Schottky (1888) and Igusa (1981) for `J`; Albert's classification; Murty (1984), Milne (1999).
+  Freitag); Schottky (1888) and Igusa (1981) for `J`; Albert's classification; Shimura (1963) for the
+  exceptional cases; Murty (1984), Milne (1999); Abdulali (2002); Bachoc–Nebe (1997).
+  - Our link reaching a classical result: B1's commutant of order 1920 (`e8_hurwitz.py`) is the Hermitian
+    automorphism group `2^{1+4}_−.Alt₅` of `E₈` over the Hurwitz order (Nebe's catalogue, E8H).
 - **Could parallel.**
   - The monoidal functor lattices → Siegel points, under the frames of CS-FRAMES (a frame is the case `h = 1`).
   - Siegel–Weil: `Θ_{E₈}^{(g)}` as an Eisenstein series, since `E₈` is alone in its genus.

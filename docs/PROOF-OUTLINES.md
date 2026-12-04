@@ -6186,3 +6186,24 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
       Then `ρ(x)ᵀCρ(x) = Cρ(x̄x)`, and `x̄x = N(x)` by `QuaternionAlgebra.star_mul_eq_coe` and
       `(star x * x).re = N(x)` by `simp; ring`.
     - The swap: generic in the ring and the block, by `simp [fromBlocks_multiply]`.
+28. The Serre point `Θ_L(Z) = θ(Z ⊗ G)` and the Schottky form as two tensor products
+    (`Hub/SerrePoint.lean`, 4 Dec 2026; S72 steps B3–B4; STRUCTURES 1.39).
+    - Coordinates: `coordEquiv b : ℤ^{n × κ} ≃ Lⁿ`, `v ↦ (Σₖ v(a,k) bₖ)ₐ` (`Equiv.curry`, then
+      `b.equivFun.symm` in each slot). Rewrite `siegelTheta` along it (`Equiv.tsum_eq`); the
+      characteristic-zero `thetaNullTerm` has the same summand once the exponents agree.
+    - Exponent: `tr(cx(G(x)) Z) = vᵀ (Z ⊗ G) v`. Expand both sides to four-fold sums (`sum_inner`,
+      `inner_sum`, `real_inner_smul_left/right`, `kroneckerMap_apply`, `Fintype.sum_prod_type`),
+      distribute (`Finset.sum_mul`, `Finset.mul_sum`), swap the outer pair and the middle pair of sums
+      (`Finset.sum_comm` twice, each followed by `Finset.sum_congr`), and close with `G k l = G l k`
+      (`real_inner_comm`). Only the symmetry of `G` is used; the trace pairs `Z b a` with the term the
+      quadratic form pairs with `Z a b`.
+    - Bases: `orthSumBasis = (b.prod b').map (orthSumEquivProd L M).symm`, Gram matrix by
+      `ext (i | i) (j | j) <;> simp [WithLp.prod_inner_apply]`. For Tau Ceti's `ofGramMatrix b G`,
+      `gramRealBasis` maps `ofGramMatrix.basis` through `realModelCarrierEquiv`; its Gram matrix is `G` by
+      `inner_realModelMap`, `← integralForm_cast`, `integralForm_ofGramMatrix_apply`.
+    - Pitfall: stating the `E₈` basis directly as `(ofGramMatrix.basis …).map
+      (realModelCarrierEquiv typeE₈RootLattice …)` is type-correct only up to unfolding
+      `typeE₈RootLattice`, and `rw`/`simp` then fail ("not type-correct under implicit transparency").
+      Prove the generic lemma for `ofGramMatrix b G hG` and instantiate it (`e8RootBasis`).
+    - Schottky: `schottky_apply`, then `schottkyForm_eq_orthSum` (S44) and the two instances of the main
+      theorem.
