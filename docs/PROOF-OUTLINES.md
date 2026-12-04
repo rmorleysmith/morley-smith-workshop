@@ -6328,3 +6328,31 @@ follows the geodesic equations `ẍ = 2ẋẏ/y`, `ÿ = (ẏ² − ẋ²)/y`. Th
 6. **Angular momentum at the elliptic points** (`angMomI_S`, `angMomRho_ST`): `J_i = N + X` is fixed by
    `S` (order 2 at `i`), `J_ρ = N + A + X` by `ST` (order 3 at `ρ`), from 5 by `ring`. The discriminant
    is fixed by both (`casimir_T`, `casimir_S`).
+
+## S73 round 3, target 1: `χ₁₀` vanishes to order exactly two on the diagonal (4 Dec 2026)
+
+File `tau-track/TauTrack/S73/DiagonalOrderTwo.lean`. Notation: `φ_c(τ, z) = fjCoeff F c τ z`,
+`b(M) = πi(M₀₁ + M₁₀)`, so `∂_z fjTerm = b·fjTerm`.
+
+1. **Termwise derivatives in `z`.** On `|Im w| < R` each term is bounded by
+   `|a(M)|·|b|^j·e^{−πM₀₀ Im τ}·e^{π|M₀₁+M₁₀|R}`, summable for `j ≤ 2` because
+   `x^j e^{xR} ≤ e^{x(R+2)} ≤ e^{x(R+2)} + e^{−x(R+2)}` and the right side is the norm of the series at
+   `z = ±(R+2)i` (`summable_fjCoeff`). Mathlib's `hasSum_deriv_of_summable_norm` twice gives
+   `∂_z²φ_c(τ, z) = Σ a(M) b(M)² fjTerm M τ z`; `differentiableOn_tsum_of_summable_norm` gives that
+   `φ_c(τ, ·)` and `∂_zφ_c(τ, ·)` are entire.
+2. **Weight `k + 2`.** Put `ψ_c(τ) = ∂_z²φ_c(τ, 0)`. If `φ_c(·, 0) = 0`, differentiate the Jacobi law
+   `φ_c(γτ, z/D) = D^k e^{πic·rz²/D} φ_c(τ, z)` (`D = rτ + s`) twice at `z = 0`: the left side gives
+   `ψ_c(γτ)/D²`; on the right `E = e^{πic·rz²/D}` has `E(0) = 1`, `E′(0) = 0`, so only `D^k ψ_c(τ)`
+   survives (the term `κ·φ_c(τ, 0)` vanishes). So `ψ_c(γτ) = D^{k+2} ψ_c(τ)`.
+3. **Evenness.** `γ = −I` gives `φ_c(τ, −z) = (−1)^k φ_c(τ, z)`; for even `k` the first derivative at
+   `z = 0` vanishes.
+4. **Holomorphy and decay of `ψ_c`.** `ψ_c(τ) = Σ a(M) b² e^{πiM₀₀τ}`; on `Im τ > T` the terms are
+   bounded by their values at `Im τ = T` (`M₀₀ ≥ 0` when `a(M) ≠ 0`), so `ψ_c` is holomorphic; for a cusp
+   form `M₀₀ ≥ 1`, so `|ψ_c(τ)| ≤ e^{−π(Im τ − 1)}·S` and `ψ_c → 0` at `i∞`. Hence
+   `ψ_c ∈ S_{k+2}(SL₂(ℤ))` (`psiCusp`).
+5. **`χ₁₀`.** `chiTen` is a cusp form (`chiTen_isCusp`: coefficients vanish unless `n > 0` and
+   `4nm − r² > 0`). With `k = 10`, `ψ_c = λ_c Δ`. For `c = 2` (index 1, `φ_{10,1}`): regroup the series as
+   `Σ_n (Σ_r A(n, r, 1)(2πir)²) qⁿ`; the `q¹` coefficient is `−4π²(A(1,1,1) + A(1,−1,1)) = −8π²`
+   (`A(1, ±1, 1) = c₀(3) = 1`, `A(1, r, 1) = 0` for `|r| ≥ 2`). Uniqueness of `q`-expansions
+   (`qExpansion_coeff_unique`) and `τ(1) = 1` give `λ₂ = −8π²`. So
+   `φ_{10,1}(τ, 0) = 0`, `∂_zφ_{10,1}(τ, 0) = 0`, `∂_z²φ_{10,1}(τ, 0) = −8π²Δ(τ) ≠ 0`.
