@@ -374,8 +374,31 @@ so `p` has order exactly 4 modulo `ℓ`.
 level-raising condition `q^{j+2} ≡ 1 (mod ℓ)` (their Question 11.4) is `5⁴ ≡ 1 (mod 13)`. So the two
 Eisenstein congruences proved in S73 are exactly the inputs of their Theorems 11.5 and 11.6.
 
-**A sign label to check.** DPRT Example 9.5 lists `S₄^{new,−}(5) = {5.4.a.a}` (case `D₋ = 5`,
-`d₋ = 1`), where the sign `−(−1)^{ω(d₋)}` is described as the global sign of the functional equation.
-The `GL₂` root number proved here is `+1`. The label presumably carries the local change of sign at the
-prime 5, where the quaternion algebra ramifies (Jacquet–Langlands); not yet traced in the paper. Their
-`+` label for 11.4.a.a (level prime to 5) matches the sign proved in §7.4.
+**The sign label, traced (4 Dec 2026).** DPRT Example 9.5 lists `S₄^{new,−}(5) = {5.4.a.a}` (case
+`D₋ = 5`, `D₊ = 77`, `d₋ = 1`). The label is defined in their Proposition 9.4: a Saito–Kurokawa lift
+`ι_{d₋}(g)` into `M_{b,b}(K̂(D))` comes from a newform `g` whose **global root number** (the `GL₂` sign of
+the functional equation of `L(g, s)`) is `−(−1)^{ω(d₋)}`, so `−1` for `d₋ = 1` and `+1` for `d₋ = 5`. The
+same convention is used in their §11.1 (`N = 61`: sign `ε₆₁ = −1`, so the lift is `ι₁(g)`), and it is
+the paramodular rule of Schmidt (holomorphic lift to `K(N)` iff sign `−1`). It is not a local
+Jacquet–Langlands sign. Those appear separately in their Lemma 10.1 (`e_p = −ε_p` at `p | D₋/d₋`) and
+do not enter the label.
+
+Against that rule, every newform of weight 4 and level dividing 385 (`scripts/numerics/
+s73_dprt_example95_signs.py`: Atkin–Lehner signs exactly from PARI; LMFDB's API returned the same signs,
+with analytic rank 1 exactly where the root number is `−1`):
+
+| `N` | label | rule gives | Example 9.5 prints |
+|---|---|---|---|
+| 1, 7, 11, 77 | `+` (`d₋ = 5`) | `∅`, `{7.4.a.a}`, `{11.4.a.a}`, `{77.4.a.a, d, e}` | the same |
+| 35 | `−` (`d₋ = 1`) | `{35.4.a.a}` | the same |
+| 385 | `−` | `{385.4.a.b, e, h, i, j, l}` | the same |
+| 5 | `−` | `∅` (5.4.a.a has root number `+1`) | `{5.4.a.a}` |
+| 55 | `−` | `{55.4.a.a, 55.4.a.b}` (root number `−1`, rank 1) | `∅` |
+
+No single sign convention reproduces all eight printed lines. The root-number rule reproduces six,
+including the fourteen-orbit level 385 exactly. The lines for levels 5 and 55 do not match
+Proposition 9.4, and for level 5 the root number `+1` is proved here in Lean
+(`frickeCompletedL_f5_four_sub`). Read with Proposition 9.4, 5.4.a.a gives no Saito–Kurokawa lift into
+`M_{0,0}(K̂(385))`, and 55.4.a.a, 55.4.a.b do. Theorems 11.5 and 11.6 are not affected: there 11.4.a.a and
+5.4.a.a enter Yoshida lifts (Proposition 9.1), which carry no sign condition. Read: arXiv:2112.03797v1
+(the only arXiv version); a journal version, if any, not checked.
