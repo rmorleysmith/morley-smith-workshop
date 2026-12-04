@@ -1593,9 +1593,72 @@ frame at `ρ`. The first unrealised frame at `ρ` is the Coxeter–Todd lattice,
     `K₁₂/2K₁₂`. The magnitudes come out as powers of 3, `3^{−h(d)/2}`, where `h(d) = 0, 2, 4` is the
     least norm in the class `d` attached to the characteristic.
 - **Open.**
-  - A proof of `1 : 1/3 : 1/9`. The Hadamard relation is proved, but two further relations are
-    needed: two CM values, e.g. `Θ(τ₀)/Θ(4τ*) = 1024/79` and one more. The likely route is the
-    isogeny `K₁₂ ⊂ ℤ[ω]⁶` (degree `3⁶`), which reduces every coset series to the cubic theta
-    functions `a`, `b`, `c`.
+  - ~~A proof of `1 : 1/3 : 1/9`.~~ Proved, in Lean, in §11.19 (4 Dec 2026). The route there is the
+    prime `2` (the hexacode), not the isogeny of degree `3⁶` guessed here, and it needs one CM value,
+    not two.
   - The phases of the theta constants, and the second-order theta constants (Grushevsky's `T_g`).
   - In Lean: the period map, the group `G₃₄`, and `E₈ ⊗ ℤ[ω]` (positivity of `E₈` needed).
+
+### 11.19 Proof of `1 : 1/3 : 1/9` at the Coxeter–Todd point (4 Dec 2026)
+Lean: `TauTrack/Hub/K12Theta.lean` (standard axioms). Script: `scripts/numerics/frames_eisenstein.py` (g).
+
+- **Statement.** For an even characteristic `m = (m′, m″)` of the Coxeter–Todd frame `G = k12Frame` put
+  `F_m = Σ_{λ ∈ ℤ¹²} (−1)^{λ′·λ″ + m′·λ″ + m″·λ′} e^{−π G[λ]/(2√3)}` (`frameCharSum`). By step 1 of
+  §11.17 with `S = G/√3`, `|θ[m](Z)|² = (2⁶ det Y)^{−1/2} F_m`. Lean proves (`k12_theta_ratios`)
+  - `3F_{m₄} = F₀` and `9F_{m₈} = F₀` for `m₄ = e″₆` (`k12Char4`, orbit of 378) and
+    `m₈ = (1,1,1,0,0,0 | 1,0,1,1,0,0)` (`k12Char8`, orbit of 1701);
+  - `F₀ = (16/3)·A⁶ ≠ 0`, with `A = Σ_{x ∈ ℤ[ω]} e^{−2π|x|²/√3} ≥ 1`.
+
+  So `|θ|² = 1 : 1/3 : 1/9` on the three orbits, given the Poisson step and the orbit decomposition,
+  which are in the script and not in Lean.
+- **Step 1: hexacode coordinates (Construction A at 2).**
+  - `K₁₂ ≅ {x ∈ ℤ[ω]⁶ : x mod 2 ∈ H₆}` with norm `Σ|x_i|²`, where `H₆ ⊂ 𝔽₄⁶` is Conway's hexacode
+    (weights `1 + 45y⁴ + 18y⁶`).
+  - An explicit `P : ℤ¹² → ℤ[ω]⁶` with `PᵀMP = 2G` (`M` = the doubled norm form) and `R = 2P⁻¹`
+    integral; `P ≡ Gen·T` and `R·Gen ≡ 0 (mod 2)`. These give the bijection of `ℤ¹²` with the
+    Construction-A set (`hexMap_injective`, `exists_hexMap_eq`). Found by `qfisom`, certified by
+    `decide`.
+- **Step 2: the sign is a product over coordinates.** At `τ₀ = 1/2 + i/(2√3)`,
+  `e^{πiτ₀Q} = i^Q·e^{−πQ/(2√3)}` with `Q = Σ|x_i|² = G[λ]` even. A parity certificate `D` (with
+  `(G − 2J′) + (G − 2J′)ᵀ = 4D + 4Dᵀ`) and a vector `v_m` with `Pᵀu_S − Swapᵀm = 2v_m` give
+  `Q/2 ≡ charExp_m(λ) + Σ_{i ∈ S} b_i (mod 2)`, where `x_i = a_i + b_iω` and `S = ∅, {1}, {1, 2}`
+  for `m = 0, m₄, m₈`. So
+  `(−1)^{charExp} e^{−πQ/(2√3)} = ∏_i ε_i(x_i) e^{πiτ₀|x_i|²}`, `ε_i = (−1)^{b_i}` on `S` and `1` off it.
+- **Step 3: factor over the code.** Summing over `x ≡ c (mod 2)` coordinate by coordinate,
+  `F_m = Σ_{c ∈ H₆} ∏_i ψ_{S,i}(c_i)`, with `ψ(0) = A` and `ψ(c) = ±B` on the three nonzero classes;
+  `ω` permutes those classes and preserves the norm, so all three sums are equal (`cosetSum_rotF4`).
+  The signed weight enumerators come out as
+  - `F₀ = A⁶ + 45A²B⁴ + 18B⁶`;
+  - `F_{m₄} = A⁶ + 5A²B⁴ − 6B⁶`;
+  - `F_{m₈} = A⁶ − 3A²B⁴ + 2B⁶`.
+- **Step 4: one identity in genus one.** `T(τ) = Σ_{x ∈ ℤ[ω]} e^{πiτ|x|²}` is the Borweins' cubic theta
+  function, `T(τ) = a(τ/2)`. Then `A = T(4τ₀) = T(2i/√3)` and `A + 3B = T(τ₀)`.
+  - Tau Ceti's inversion law for lattice theta series, with the dual of `ℤ[ω]` computed as
+    `(2/√−3)·ℤ[ω]` (`dual_eisLattice`), gives the Fricke law
+    `T(−1/σ) = covol⁻¹·(−iσ)·T(4σ/3)` (`eisTheta_fricke`).
+  - At `σ₁ = i√3/2` it is the fixed-point statement that pins the constant at `2i/√3`. At
+    `σ₂ = −3/2 + i√3/2` (so `−1/σ₂ = τ₀` and `4σ₂/3 = 2i/√3 − 2`) it gives
+    `T(τ₀) = (1 + √−3)·T(2i/√3)` (`eisTheta_tauZero`).
+  - So `3B = √−3·A` and `A² = −3B²` (`cosetA_sq`).
+- **Step 5.** With `A² = −3B²` the enumerators are `−144B⁶`, `−48B⁶`, `−16B⁶`: the ratios `1 : 1/3 : 1/9`,
+  and `F₀ = −144B⁶ = (16/3)A⁶ ≠ 0` since `A` is real and `≥ 1`.
+- **What reached a classical result.**
+  - Construction A over `ℤ[ω]` at `2` with the hexacode is the classical model of `K₁₂`
+    (Conway–Sloane, *SPLAG*, Ch. 7). Theta series of such lattices are weight enumerators in coset
+    theta functions; our step 3 is that principle with characteristic signs.
+  - The Fricke law of the cubic theta function is the Borweins' (J. M. and P. B. Borwein, *A cubic
+    counterpart of Jacobi's identity and the AGM*, 1991). Our proof of it in Lean goes through the dual
+    lattice and Tau Ceti's Poisson inversion.
+  - The CM value `T(τ₀) = (1 + √−3)·T(2i/√3)` is ours by this route. We did not search the literature
+    for it.
+  - The frame language links the two: the ratio `A/B = ±√−3` is the prime above `3`, so each step down
+    the orbits costs a factor `|√−3|² = 3` in `|θ|²`. This is the `3^{−h(d)/2}` of §11.18 in closed
+    form.
+- **Not formalised.**
+  - The genus-six Poisson identity linking `F_m` to `|θ[m](Z)|²` (§11.17 step 1).
+  - The orbit decomposition `1 + 378 + 1701` of the even characteristics. The script asserts that
+    `k12Char4` and `k12Char8` lie in the orbits of 378 and 1701.
+- **Open.**
+  - Lean: the Poisson identity in genus `g` (it would serve Varley's fourfold too), and the orbits
+    (the group `G₃₄`).
+  - The phases of the theta constants.

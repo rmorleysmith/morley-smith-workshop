@@ -719,8 +719,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The first unrealised frame is the Coxeter–Todd lattice `K₁₂` in genus six.
     - Its automorphism group is `G₃₄` (order 39191040).
     - The period point lies in `M₆(ℚ(√−3))`.
-    - No thetanull vanishes there. Numerically `|θ|² = 1 : 1/3 : 1/9` on the orbits of sizes 1, 378 and
-      1701 of the even characteristics.
+    - No thetanull vanishes there. `|θ|² = 1 : 1/3 : 1/9` on the orbits of sizes 1, 378 and 1701 of
+      the even characteristics: proved (4 Dec 2026) from the hexacode and one CM value of the cubic
+      theta function, `T(τ₀) = (1 + √−3)·T(2i/√3)`.
   - `E₈ ⊗ ℤ[ω]` is an unrealised frame in genus eight.
 - **Status.**
   - In Lean (`Hub/HexFrames.lean`, standard axioms):
@@ -737,9 +738,11 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     - the Hadamard relation `T₀ = 6T₄ + 32T₆ + 27T₈`;
     - `Θ_{K₁₂} = a⁶ − (4/3)a³c³ + (4/3)c⁶`.
   - Printed only: the theta constants and `Θ(τ₀)/Θ(4τ*) = 1024/79`.
-  - Open: a proof of `1 : 1/3 : 1/9` (two CM values).
+  - In Lean (`Hub/K12Theta.lean`, 4 Dec 2026, standard axioms): `k12_theta_ratios`, the ratios
+    `3F₄ = F₀`, `9F₈ = F₀`, `F₀ = (16/3)A⁶ ≠ 0` for the signed lattice sums `F_m`. Not in Lean: the
+    genus-six Poisson identity `|θ[m]|² ∝ F_m` and the orbit decomposition.
 
-  Account in CS-FRAMES §11.18.
+  Account in CS-FRAMES §11.18 and §11.19.
 - **Classical link.**
   - Grushevsky, *The Coxeter–Todd abelian sixfold, `Γ₀₀`, and big Schottky* (arXiv:2611.02013,
     1 Nov 2026): this sixfold, not a Jacobian, no even thetanull vanishing.
@@ -749,8 +752,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Shephard–Todd, `G₃₂` and `G₃₄`.
   - Hermite's constants up to dimension 8 (Blichfeldt).
 - **Could parallel.**
-  - The isogeny `K₁₂ ⊂ ℤ[ω]⁶` of degree `3⁶` against the cubic theta functions of S54/S56 (`a`, `b`,
-    `c`, the hexagonal rungs). This should prove `1 : 1/3 : 1/9`.
+  - The prime `2`, not the isogeny of degree `3⁶`, proved `1 : 1/3 : 1/9`: the hexacode turns the
+    genus-six sums into weight enumerators in two coset sums `A`, `B`, and `A/B = ±√−3`. The same
+    move should work for any Construction-A frame (`E₈` at `i` from the Hamming code, the Leech
+    lattice over `ℤ[ω]`).
   - The pair Varley (`i`, genus 4, `G₃₁`) and Coxeter–Todd (`ρ`, genus 6, `G₃₄`) as the first
     unrealised frames of the two CM points.
   - The Leech lattice over `ℤ[ω]` (rank 12) as a frame in genus 12.

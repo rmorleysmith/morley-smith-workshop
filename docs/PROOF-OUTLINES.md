@@ -6116,3 +6116,30 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
     - `k12Frame`: `isHexFrame` by `decide` (12 × 12). `three_mul_k12Frame_norm` by `simp [dotProduct,
       mulVec, Fintype.sum_sum_type, Fin.sum_univ_six, …]; ring`; the congruences by `fin_cases` and
       `omega`.
+25. `1 : 1/3 : 1/9` at the Coxeter–Todd point (`Hub/K12Theta.lean`, CS-FRAMES §11.19, 4 Dec 2026).
+    - `ℤ[ω]` as a `ZLattice` in `ℂ`: basis `1, ω` (`basisOfLinearIndependentOfCardEqFinrank`),
+      `‖a + bω‖² = a² − ab + b²` (`norm_sq_eisCoords`), so `thetaSeries eisLattice = eisTheta`.
+    - Dual lattice: `⟪x, y⟫ = Re x Re y + Im x Im y`; membership in the dual is two integrality
+      conditions, solved by `linear_combination`; the dual is `(2/√3)·(i·ℤ[ω])`, written with
+      `ZLattice.comap` along the rotation by `i`. Then Tau Ceti's `thetaSeries_smul`, `thetaSeries_comap`
+      and its inversion law give `eisTheta_fricke`.
+    - The CM value: apply the Fricke law at `σ₁ = i√3/2` and `σ₂ = −3/2 + i√3/2`; the four point
+      identities are `push_cast; field_simp; linear_combination` with coefficients read off from the
+      residuals; `eisTheta (τ + 2n) = eisTheta τ` because the norms are integers.
+    - Coset sums: `cosetSum c = Σ' p, if redTwo p = c then …`; rotation by `ω` (`rotOmega`, an `Equiv`
+      of `ℤ²`) permutes the nonzero classes (`rotF4`, `decide`), so `Equiv.tsum_eq` makes them equal.
+      Their sum with the zero class is `eisTheta tauZero` by `tsum_add`/`Finset.sum` over the four
+      classes.
+    - Hexacode: a systematic `12 × 6` generator over `ZMod 2`, image of `𝔽₂⁶`; the 64 codewords'
+      signed enumerators by `decide` on 21 coefficients.
+    - Factorisation (`tsum_hexacode_factor`): Tau Ceti's `prod_tsum_of_summable_norm` turns each
+      product of six coset sums into one sum over `(ℤ²)⁶`; `Summable.tsum_finsetSum` swaps with the
+      code sum; `Fintype.prod_ite_zero` and `Finset.sum_ite_eq` collapse the indicator.
+    - Frame map: `decide` on `PᵀMP = 2G`, `RP = PR = 2`, `P ≡ Gen·T`, `R·Gen ≡ 0`, the parity
+      certificate and `Pᵀu_S − Swapᵀm = 2v`. Surjectivity onto Construction A: `R x ≡ 0 (mod 2)` by
+      `RingHom.map_mulVec`, so `λ = Rx/2` and `Pλ = x` by cancelling `2`.
+    - Signs: `Int.negOnePow` throughout; `exp(πiτ₀Q) = (−1)^{charExp − s + 2W}·e^{−πQ/(2√3)}` by
+      `linear_combination (2·charExp − 2s + 4W)·I_sq`, then `Int.negOnePow_add`, `negOnePow_two_mul`.
+    - The final sums: `Function.Injective.tsum_eq` along `hexMap` (support inside its range), then
+      the factorisation and `A² = −3B²` by `linear_combination`.
+

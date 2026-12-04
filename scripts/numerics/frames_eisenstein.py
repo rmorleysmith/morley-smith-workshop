@@ -32,9 +32,16 @@ Asserted (exact arithmetic only):
      Theta_K12 = a^6 - (4/3) a^3 c^3 + (4/3) c^6 (Borwein's cubic a, c; Sturm bound 2, checked to q^9);
  (f) E8 (x) Z[w] in genus 8: G = (2C -1; -1 2C^{-1}) is a hexagonal frame with no vector of norm 2 and
      720 = 240 * 6 / 2 of norm 4 (root (x) unit).
+ (g) the proof of 1 : 1/3 : 1/9 (Lean Hub/K12Theta.lean, CS-FRAMES §11.19): the Lean literals P, R = 2P^{-1}, Gen,
+     T, D satisfy P^T M P = 2G (M = norm form of Z[w]^6), RP = PR = 2, P = Gen T and R Gen = 0 (mod 2), the parity
+     certificate (G - 2J') + (G - 2J')^T = 4D + 4D^T; Gen spans Conway's hexacode; the signed weight enumerators
+     are A^6 + 45A^2B^4 + 18B^6, A^6 + 5A^2B^4 - 6B^6, A^6 - 3A^2B^4 + 2B^6 and become -144, -48, -16 B^6 under
+     A^2 = -3B^2; the Lean characteristics k12Char4, k12Char8 lie in the orbits 378, 1701; the sign identity
+     behind frameTerm_eq_prod holds on 500 random vectors.
 Printed cross-checks (floats, never asserted): the 2080 even theta constants at Z (about 50 s): no zeros,
 |theta|^2 = (1, 1/3, 1/9) K on the orbits; the coset values T from them against (711, 39, 9, 7)/711;
-Theta(tau* + 1/2)/Theta(4 tau*) = 1024/79 and Theta(tau*)/Theta(4 tau*) = 64 to 40 digits; a(tau0) = 0.
+Theta(tau* + 1/2)/Theta(4 tau*) = 1024/79 and Theta(tau*)/Theta(4 tau*) = 64 to 40 digits; a(tau0) = 0;
+the cosets A, B at tau0 = 1/2 + i/(2 sqrt3): A^2 + 3B^2 = 0 and T(tau0)/T(2i/sqrt3) = 1 + sqrt(-3) to 40 digits.
 """
 import itertools
 import time
@@ -333,6 +340,141 @@ assert (G16.dot(J16).dot(G16) == 3 * J16).all() and ((G16 - J16) % 2 == 0).all()
 assert int(pari.qfminim(topari(G16), 2)[0]) == 0 and int(pari.qfminim(topari(G16), 4)[0]) == 240 * 6 // 2
 print("(f) E8 (x) Z[w]: a hexagonal frame in genus 8 with no vector of norm 2 (720 = 240 * 6 / 2 of norm 4)")
 
+# ---------------- (g) the proof of 1 : 1/3 : 1/9 (Lean Hub/K12Theta.lean) ----------------
+# P: Z^12 -> Z[w]^6 (row (i, j) = coefficient of w^j in x_i, flattened 2i + j), R = 2 P^{-1}; hexGen = Gen (12 x 6, F_2),
+# P = Gen T (mod 2); D = parity certificate; the same literals as hexP12, hexR12, hexGen12, hexT12, hexD12.
+hxP = np.array([
+    [0, 0, 1, 0, 0, -1, 0, 1, 0, -1, -1, 2],
+    [0, 0, 0, 0, 0, -1, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -1, 0],
+    [1, 0, -1, 1, 2, 1, 1, 1, -1, 0, 0, 0],
+    [-1, 0, 1, 0, 0, 0, 0, 0, 0, 0, -1, 0],
+    [-1, 0, 1, -1, 0, 0, -1, 0, 1, 0, 0, 0],
+    [-1, -2, 0, 0, 0, 1, 0, -1, 0, -1, -1, 0],
+    [0, 0, 0, 0, 0, 0, 0, -1, 0, 0, 0, 0],
+    [0, 0, 1, -1, 0, -1, -1, 0, -1, -1, 0, 0],
+    [0, 0, 1, 0, 0, 0, 0, 0, 0, -1, 0, 0],
+    [0, 0, 0, -1, 0, 0, 1, -1, 1, 0, 0, 0],
+    [-1, 0, 0, -1, 0, 0, 1, -1, 1, -1, 0, 0]], dtype=object)
+hxR = np.array([
+    [0, 0, 1, 0, -1, 0, 0, 0, 0, 1, 1, -1],
+    [0, -1, 1, 0, 0, 0, -1, 1, 0, 0, -1, 1],
+    [0, 0, -1, 0, 1, 0, 0, 0, 0, 1, 1, -1],
+    [0, 1, 0, 0, 0, 0, 0, 1, -1, 1, -1, 0],
+    [0, 1, 0, 1, 0, 1, 0, 1, 0, 0, 0, 0],
+    [0, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [0, 0, -1, 0, 1, -1, 0, -1, 0, 0, 1, 0],
+    [0, 0, 0, 0, 0, 0, 0, -2, 0, 0, 0, 0],
+    [0, 1, 1, 0, -1, 1, 0, 0, -1, 1, 0, 0],
+    [0, 0, -1, 0, 1, 0, 0, 0, 0, -1, 1, -1],
+    [0, 0, -2, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+    [1, -1, -1, 0, 0, 0, 0, 1, 0, -1, 0, 0]], dtype=object)
+hxGen = np.array([
+    [1, 0, 0, 0, 0, 0],
+    [0, 1, 0, 0, 0, 0],
+    [0, 0, 1, 0, 0, 0],
+    [0, 0, 0, 1, 0, 0],
+    [0, 0, 0, 0, 1, 0],
+    [0, 0, 0, 0, 0, 1],
+    [1, 0, 1, 0, 1, 0],
+    [0, 1, 0, 1, 0, 1],
+    [1, 1, 0, 1, 1, 0],
+    [1, 0, 1, 1, 0, 1],
+    [0, 1, 1, 1, 1, 0],
+    [1, 1, 1, 0, 0, 1]], dtype=object)
+hxT = np.array([
+    [0, 0, 1, 0, 0, 1, 0, 1, 0, 1, 1, 0],
+    [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+    [1, 0, 1, 1, 0, 1, 1, 1, 1, 0, 0, 0],
+    [1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0],
+    [1, 0, 1, 1, 0, 0, 1, 0, 1, 0, 0, 0]], dtype=object)
+hxD = np.array([
+    [1, 1, -1, 1, 1, 0, 0, 1, -1, 1, 1, 0],
+    [0, 1, 0, 0, 0, -1, 0, 0, 0, 1, 1, 0],
+    [0, 0, 1, -1, -1, -1, -1, 0, 0, -1, -1, 1],
+    [0, 0, 0, 1, 1, 1, 1, 1, -1, 0, 0, 0],
+    [0, 0, 0, 0, 1, 1, 1, 1, -1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, -1],
+    [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 1, -1, 0, 0, 1],
+    [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, -1],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, -1],
+    [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]], dtype=object)
+hxM = np.zeros((12, 12), dtype=object)
+for i in range(6):
+    hxM[2 * i:2 * i + 2, 2 * i:2 * i + 2] = [[2, -1], [-1, 2]]
+hxJ = np.zeros((12, 12), dtype=object); hxJ[:6, 6:] = I12[:6, :6]          # charJ = fromBlocks 0 1 0 0
+hxSw = hxJ + hxJ.T                                                         # charSwap
+assert (hxP.T.dot(hxM).dot(hxP) == 2 * Gs).all()                          # hexP_gram
+assert (hxR.dot(hxP) == 2 * I12).all() and (hxP.dot(hxR) == 2 * I12).all() # hexR_mul_hexP, hexP_mul_hexR
+assert ((hxP - hxGen.dot(hxT)) % 2 == 0).all() and (hxR.dot(hxGen) % 2 == 0).all()
+assert ((Gs - 2 * hxJ) + (Gs - 2 * hxJ).T == 4 * hxD + (4 * hxD).T).all()  # k12Frame_parity_cert
+
+
+def f4mul(x, y):  # F_4 = Z[w]/2, (a + bw)(c + dw), w^2 = 1 + w
+    return ((x[0] * y[0] + x[1] * y[1]) % 2, (x[0] * y[1] + x[1] * y[0] + x[1] * y[1]) % 2)
+
+
+o_, z_, w_, w2_ = (1, 0), (0, 0), (0, 1), (1, 1)
+conway = [[o_, z_, z_, o_, w2_, w_], [z_, o_, z_, o_, w_, w2_], [z_, z_, o_, o_, o_, o_]]   # Conway's hexacode
+H6 = set()
+for cs in itertools.product([z_, o_, w_, w2_], repeat=3):
+    v = [z_] * 6
+    for c, row in zip(cs, conway):
+        v = [((p[0] + q[0]) % 2, (p[1] + q[1]) % 2) for p, q in zip(v, [f4mul(c, r) for r in row])]
+    H6.add(tuple(b for x in v for b in x))
+assert H6 == {tuple(int(x) for x in hxGen.dot(np.array(s)) % 2) for s in itertools.product((0, 1), repeat=6)}
+assert len(H6) == 64
+
+
+def enum(supp):  # signed weight enumerator: (number of zero coordinates) -> signed count
+    e = {}
+    for c in H6:
+        k = sum(1 for i in range(6) if c[2 * i] == c[2 * i + 1] == 0)
+        e[k] = e.get(k, 0) + (-1) ** sum(c[2 * i + 1] for i in supp)
+    return e
+
+
+assert enum([]) == {6: 1, 2: 45, 0: 18} and enum([0]) == {6: 1, 2: 5, 0: -6} and enum([0, 1]) == {6: 1, 2: -3, 0: 2}
+hxm4 = np.array([0] * 11 + [1], dtype=object)
+hxm8 = np.array([1, 1, 1, 0, 0, 0, 1, 0, 1, 1, 0, 0], dtype=object)
+hxr8 = np.array([1, 1, -1, 0, 0, 0, -1, 0, 1, -1, -2, 0], dtype=object)
+assert hxm4.dot(Gs).dot(hxm4) == 4 and hxr8.dot(Gs).dot(hxr8) == 8 and ((hxr8 - hxm8) % 2 == 0).all()
+assert hxm4[:6].dot(hxm4[6:]) == 0 and hxm8[:6].dot(hxm8[6:]) == 2
+ch = lambda m: (tuple(int(x) for x in m[:6]), tuple(int(x) for x in m[6:]))
+assert ch(hxm4) in orbits[1] and ch(hxm8) in orbits[2]
+
+
+def hxU(supp):
+    u = np.zeros(12, dtype=object)
+    for i in supp:
+        u[2 * i + 1] = 1
+    return u
+
+
+hxv = {}
+for nm, m, supp in (('0', np.zeros(12, dtype=object), []), ('4', hxm4, [0]), ('8', hxm8, [0, 1])):
+    w = hxP.T.dot(hxU(supp)) - hxSw.T.dot(m)
+    assert (w % 2 == 0).all(); hxv[nm] = w // 2                             # k12Cert0, k12Cert4, k12Cert8
+assert list(hxv['4']) == [0, 0, 0, 0, 0, -1] + [0] * 6 and list(hxv['8']) == [0, 0, -1, 0, 1, 0, 0, 0, -1, 0, 0, 0]
+rng = np.random.default_rng(1)
+for _ in range(500):   # sum |x_i|^2 = G[l], and (-1)^(sum |x_i|^2 / 2 - charExp + sum_{i in S} b_i) = 1
+    l = rng.integers(-4, 5, 12).astype(object); x = hxP.dot(l)
+    Q = sum(x[2 * i] ** 2 - x[2 * i] * x[2 * i + 1] + x[2 * i + 1] ** 2 for i in range(6))
+    assert Q == l.dot(Gs).dot(l)
+    for nm, m, supp in (('0', np.zeros(12, dtype=object), []), ('4', hxm4, [0]), ('8', hxm8, [0, 1])):
+        ce = l[:6].dot(l[6:]) + m[:6].dot(l[6:]) + m[6:].dot(l[:6])
+        assert Q - 2 * ce + 2 * sum(x[2 * i + 1] for i in supp) == 4 * (l.dot(hxD).dot(l) + hxv[nm].dot(l))
+sA, sB = sp.symbols('A B')
+hxF = [sum(n * sA ** k * sB ** (6 - k) for k, n in enum(s).items()) for s in ([], [0], [0, 1])]
+hxF = [sp.expand(f.subs(sA ** 6, -27 * sB ** 6).subs(sA ** 2, -3 * sB ** 2)) for f in hxF]   # A^2 = -3 B^2
+assert hxF == [-144 * sB ** 6, -48 * sB ** 6, -16 * sB ** 6]
+print("(g) hexacode model of K12 (Lean certificates hexP_gram, hexR_mul_hexP, hexP_mod_two, k12Frame_parity_cert,")
+print("    k12Cert0/4/8 agree); signed enumerators A^6 + 45A^2B^4 + 18B^6, A^6 + 5A^2B^4 - 6B^6, A^6 - 3A^2B^4 + 2B^6;")
+print("    with A^2 = -3B^2 they are -144, -48, -16 B^6: 1 : 1/3 : 1/9; Lean characteristics in the orbits 378, 1701")
+
 # ---------------- printed cross-checks ----------------
 Gf = Gs.astype(float)
 Y = np.sqrt(3) * np.linalg.inv(Gf[6:, 6:]); X = Gf[:6, 6:] @ np.linalg.inv(Gf[6:, 6:]); Z = X + 1j * Y
@@ -387,3 +529,23 @@ r1 = thK(ts + mp.mpf(1) / 2)[0] / thK(4 * ts)[0]
 r2 = thK(ts)[0] / thK(4 * ts)[0]
 print(f"    Theta(tau*+1/2)/Theta(4tau*) = {mp.nstr(r1.real, 35)} (1024/79 = {mp.nstr(mp.mpf(1024) / 79, 35)})")
 print(f"    Theta(tau*)/Theta(4tau*) = {mp.nstr(r2.real, 35)};  |a(tau0)^3| = {mp.nstr(abs(thK(ts + mp.mpf(1) / 2)[1]), 3)}")
+
+
+def cosets(t, n=40):   # T(t) = sum over Z[w] of exp(pi i t |x|^2), split by x mod 2: zero coset and the rest
+    a0 = b0 = 0
+    for m in range(-n, n + 1):
+        for k in range(-n, n + 1):
+            e = mp.exp(mp.pi * 1j * t * (m * m - m * k + k * k))
+            if m % 2 == 0 and k % 2 == 0:
+                a0 += e
+            else:
+                b0 += e
+    return a0, b0
+
+
+tau0 = mp.mpf(1) / 2 + 1j / (2 * mp.sqrt(3))
+A0, rest = cosets(tau0)
+B0 = rest / 3
+T1 = sum(cosets(2j / mp.sqrt(3)))
+print(f"    A = {mp.nstr(A0, 20)}, B = {mp.nstr(B0, 20)}, |A^2 + 3B^2| = {mp.nstr(abs(A0 ** 2 + 3 * B0 ** 2), 3)};"
+      f" A - T(2i/sqrt3) = {mp.nstr(abs(A0 - T1), 3)}; T(tau0)/T(2i/sqrt3) = {mp.nstr((A0 + 3 * B0) / T1, 20)}")
