@@ -258,6 +258,9 @@ have to supply.
       (`CuspForm.rank_eq_zero_of_weight_lt_twelve`).
     - `J⁽⁴⁾ ≠ 0` is `[script]` (`schottky_birth.py`: the coefficient `5160960` at `D₄`), and `dim S₈(Γ₄) = 1`
       (Poor–Yuen) is `[source, P]`. Lean has no Fourier coefficient of a degree-4 theta series at a given Gram matrix.
+      *Update 4 Dec 2026:* `J⁽⁴⁾ ≠ 0` is now in Lean with no input (`Hub/SchottkyCount.lean`,
+      `schottky_four_ne_zero`, by the `D₄` coefficient: `r(E₈, D₄) = 3628800 > 2096640 = r(D₁₆⁺, D₄)`, kernel
+      counts). `dim S₈(Γ₄) = 1` stays `[source, P]`.
   - *What would be needed.* Either Igusa's generators and Φ's image in degree 2 and 3 (heavy), or a direct proof of
     `Θ⁽³⁾_{E₈⊕E₈} = Θ⁽³⁾_{D₁₆⁺}` (Kneser's neighbour method; S44's named `SchottkyVanishes … (Fin 3)`), plus a
     Lean evaluation of one Fourier coefficient of `J⁽⁴⁾` (a finite count of root quadruples).
@@ -1164,7 +1167,8 @@ Sixfolds not of Weil type, and Mumford's `X²`, are not surveyed further (ledger
    named degree-3 theta identity (Witt, Igusa, Kneser); now the input is a statement about spaces of forms, not about
    lattices.
 4. `isCusp_schottky_birth`, `not_noCuspForms_of_birth`, `not_noCuspForms_four`: **where `J` is born there is a non-zero
-   cusp form of weight 8**: if `J⁽ᵐ⁾ = 0` and `J⁽ᵐ⁺¹⁾ ≠ 0`, then `S₈(Γ_{m+1}) ≠ 0`. With `J⁽⁴⁾ ≠ 0` (`[script]`) and
+   cusp form of weight 8**: if `J⁽ᵐ⁾ = 0` and `J⁽ᵐ⁺¹⁾ ≠ 0`, then `S₈(Γ_{m+1}) ≠ 0`. With `J⁽⁴⁾ ≠ 0` (`[script]`; in Lean
+   since 4 Dec 2026, `Hub/SchottkyCount.lean`) and
    `dim S₈(Γ₄) = 1` (Poor–Yuen 1996, Thm 2.6, `[source, P]`), `J⁽⁴⁾` spans `S₈(Γ₄)`.
 
 **What it means.**

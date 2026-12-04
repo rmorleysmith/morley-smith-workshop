@@ -840,6 +840,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `siegelTheta_eq_thetaNullChar` (`Θ_L(Z) = θ(Z ⊗ G)` for any basis of `L`), `siegelTheta_e8`
   (`Θ_{E₈}(Z) = θ(Z ⊗ C₈)` in the simple-root basis), `schottky_eq_serrePoint`
   (`J⁽ⁿ⁾(Z) = θ(Z ⊗ (C₈ ⊕ C₈)) − θ(Z ⊗ G_{D₁₆⁺})`). Lattice isometries to `Sp(2rh, ℤ)`: by hand.
+  Step B5, same day: `J⁽⁴⁾ ≠ 0` with no input (`Hub/SchottkyCount.lean`, `schottky_four_ne_zero`), so the two
+  tensor products `A ⊗ (E₈ ⊕ E₈)` and `A ⊗ D₁₆⁺` have different thetanulls for some fourfold `A`. The witness
+  is the `D₄` coefficient, by kernel counts of root configurations (`Hub/D4Count.lean`).
 - **Statement.**
   - Let `L` have Gram matrix `G` (rank `r`) and let `Z ∈ ℍ_h`. Then `Z ⊗ G ∈ ℍ_{rh}`, and
     `Θ_L^{(h)}(Z) = θ(Z ⊗ G)`: the degree-`h` Siegel theta series of `L` is the Riemann thetanull at the

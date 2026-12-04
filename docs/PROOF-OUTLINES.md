@@ -6207,3 +6207,33 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
       Prove the generic lemma for `ofGramMatrix b G hG` and instantiate it (`e8RootBasis`).
     - Schottky: `schottky_apply`, then `schottkyForm_eq_orthSum` (S44) and the two instances of the main
       theorem.
+29. `J⁽⁴⁾ ≠ 0` by the `D₄` coefficient (`Hub/SchottkyCount.lean`, `Hub/D4Count.lean`, `Hub/RootConfig.lean`,
+    `Hub/CheckerboardRoots.lean`, data `Hub/D4Certs.lean`, script `schottky_d4_certs.py`; 4 Dec 2026; S72 step B5).
+    - If `J⁽⁴⁾ = 0` then `Θ_{E₈⊕E₈} = Θ_{D₁₆⁺}` (`thetaE8E8_eq`, `siegelTheta_orthSum`), and the coefficients agree:
+      `coeff_thetaModularForm` gives `repNumber L T = #{x ∈ L⁴ : G(x) = T}`. Take `T = D₄` (Mathlib's
+      `CartanMatrix.D 4`, centre `1`).
+    - Real model to lattice: `repNumber_realModel` turns `repNumber (M.realModel hM)` into the count of
+      `Config M T` (tuples in `M.carrier` with `M.form` Gram matrix `T`), through `realModelCarrierEquiv` and
+      `inner_realModelMap`. `card_config_congr` moves along `typeE₈IsometryD8Plus` from `typeE₈RootLattice` to
+      `D₈⁺`.
+    - Roots by codes: `RootCoding` (injective, onto the norm-2 vectors). For `D_m⁺` in doubled coordinates
+      `ρ₂ = 2x`: integral codes `(i < j, s, t)` and, for `m = 8`, half codes (sign vectors with an even number of
+      minus signs). Surjectivity: a norm-2 vector of `D_m` has two entries `±1` (`exists_intCode`); a norm-2 spinor
+      vector of `D₈⁺` is `(±½)⁸` (`exists_halfCode`, from `Σ (2w+1)² = 8` and `w(w+1) ≥ 0`). For `m = 16` the
+      spinor vectors have norm 4, so all roots are integral (TauCeti's
+      `mem_checkerboardLattice_carrier_of_mem_vectorsOfNorm_two`).
+    - Count = `#roots × fibre`: the fibre over position `o` at code `c` has the same size at `c` and at its
+      reflection `s_r(c)`, since `s_r` is an isometry permuting the roots (`card_fiber_refl`). A certificate
+      `(k, p, r)` (each `p` seen before, `ρk = s_{ρr}(ρp)`) reaches every root (`card_fiber_of_cert`), so all fibres
+      agree (`card_codeConfig_of_cert`).
+    - The `D₄` fibre at the centre `c₀ = e₀ − e₁` is `count3`: ordered triples of neighbours (`⟨c₀, a⟩ = −1`)
+      that are pairwise orthogonal (`card_fiber_D4`; equivalence with `![a, c₀, b, d]`, entries by `fin_cases`).
+    - Kernel checks (`decide +kernel`, `maxRecDepth 100000`): certificate order, the integer identities
+      `4ρ₂k = 4ρ₂p − ⟨ρ₂p, ρ₂r⟩ρ₂r` at every coordinate (`half_eq_reflect` converts them), coverage,
+      `#IntCode 16 = 480`, `#E8Code = 240`, `count3 = 4368` and `15120`. About 45 s for the file. Keep the
+      inner products to two or eight explicit terms (`ip4I`, `ipE` with `Fin.sum_univ_eight`); a flat
+      `56³` filter times out, the nested sum does not.
+    - Raw data: `RawInt = ℕ × ℕ × Bool × Bool` (no `Fin (8 * 2)` numerals), read by `toIntCode` with
+      `filterMap`; a dropped entry would make the coverage check fail.
+    - Close: `E₈` embeds in `E₈ ⊕ E₈` as `x ↦ (x, 0)` (`repNumber_le_orthSum`, finiteness from
+      `finite_gramL_fiber`), so `3628800 ≤ r(E₈ ⊕ E₈, D₄) = r(D₁₆⁺, D₄) = 2096640`, a contradiction.
