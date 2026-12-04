@@ -793,7 +793,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
       1965600 and 2080. On them `|θ|²` is in the ratio `2 : 1 : 1 : 1/2 : 0 : 0` (numerics).
     - So 1967680 even thetanulls vanish, and the steps are again `|1 + i|² = 2`.
 - **Status.** Script `scripts/numerics/frames_leech.py`: all of the above is asserted exactly except the
-  `|θ|²` ratios, which are printed. No Lean yet. Account in CS-FRAMES §11.21.
+  `|θ|²` ratios, which are printed. Account in CS-FRAMES §11.21.
+  - Lean at `i`, parked 4 Dec 2026: `Hub/LeechFrame.lean` (integer certificates) and
+    `Hub/LeechGolay.lean` (the 4096 Golay words give `128 : 64 : 32 : 0` at four characteristics) are
+    built. The analytic step to `|θ|² = 4 : 2 : 1 : 0` is a draft in `tau-track/parked/LeechTheta.lean`.
 - **Classical link.**
   - Complex Leech lattice: Conway–Sloane, *SPLAG*; Wilson (1983), `6·Suz`.
   - Beauville (arXiv:1112.2843), Example 2.
