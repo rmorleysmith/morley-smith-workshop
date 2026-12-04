@@ -1873,6 +1873,16 @@ integer-matrix identities. Floats are not used.
   - The commutant has order 7 372 800 = 1920² · 2. Each summand contributes its own commutant, and the
     swap of the summands contributes the factor 2.
   - The swap squares to `+1`. This gives the split-biquaternion algebra `ℍ ⊕ ℍ`.
+- **Lean (4 Dec 2026, `Hub/E8Hurwitz.lean`; script `scripts/numerics/e8_hurwitz.py`).** On the simple roots
+  (Mathlib's `CartanMatrix.E 8`) with `I = e8Gauss`:
+  - `e8Hurwitz : hurwitzOrder →+* M₈(ℤ)` (Tau Ceti's Hurwitz order) lifting `e8Quat : ℍ[ℚ] →ₐ M₈(ℚ)`;
+  - `transpose_e8Quat_mul`: `ρ(x)ᵀC = Cρ(x̄)`, so the adjoint is the canonical involution;
+  - `e8Quat_similitude`: `ρ(x)ᵀCρ(x) = N(x)C`;
+  - `e8HurwitzFrame_mul_inv`: `E₈ = 𝒪e₁ ⊕ 𝒪e₂` for two roots;
+  - `e8Biq`: a commuting `c` with `c² = −1`, an isometry (`e8Biq_comm_e8Quat`);
+  - `swapBlocks_*`: the swap on `E₈ ⊕ E₈`, an isometry with square `+1` commuting with the diagonal.
+  - The counts are asserted by the script, exactly: 144 `J` anticommuting with `I`, 24 of them
+    Hurwitz-integral; commutant of order 1920 with 140 square roots of `−1` and 12 of `+1`. Not in Lean.
 - **Reading.**
   - `E₈` and `E₈ⁿ` are the untwisted quaternionic objects. The Leech gluing breaks the extra commuting
     structure.

@@ -813,7 +813,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
 ### 1.38 Quaternions on `E₈` and `E₈ ⊕ E₈`; the Leech lattice only Lipschitz (4 Dec 2026)
 
-- **Status.** PARI checks with exact integer matrices (CS-FRAMES §11.22). Not in Lean.
+- **Status.** PARI checks with exact integer matrices (CS-FRAMES §11.22). In Lean 4 Dec 2026
+  (`Hub/E8Hurwitz.lean`): the Hurwitz action `e8Hurwitz`, the similitude law, `E₈ = 𝒪e₁ ⊕ 𝒪e₂`, a
+  commuting `c` with `c² = −1`, and the swap on `E₈ ⊕ E₈`. The commutant counts are asserted by
+  `scripts/numerics/e8_hurwitz.py`, not in Lean.
 - **Statement.**
   - `E₈` carries Hurwitz quaternions. Their commutant has order 1920. It contains 140 commuting
     square roots of `−1`, which give `ℍ ⊗ ℂ`, and 10 commuting square roots of `+1`.

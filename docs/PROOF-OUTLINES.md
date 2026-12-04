@@ -6167,3 +6167,22 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
       `Y` from `posSemidef_conjTranspose_mul_self` and `PosSemidef.posDef_iff_isUnit`.
     - Pitfall: `0 < k12Y.det` as a hypothesis or a term-mode goal sends unification into `whnf` of
       the concrete matrix; a generic lemma (`poissonConst_inv_ne_zero`) applied with `have` avoids it.
+27. Hurwitz quaternions on `E₈`, the commuting `c`, and the swap on `E₈ ⊕ E₈` (`Hub/E8Hurwitz.lean`,
+    script `e8_hurwitz.py`, CS-FRAMES §11.22, 4 Dec 2026; S72 steps B1–B2).
+    - `I` is the frame's `e8Gauss`. `J` was found by fixing a `ℤ[I]`-basis of four roots and searching
+      their images among the 240 roots (an antilinear isometry sends roots to roots, so the search is
+      complete: 144 such `J`, 24 Hurwitz-integral).
+    - Certificates by `decide` on `8 × 8` integer matrices: `J² = −1`, `JI = −K`, `Jᵀ C J = C`,
+      `2W = 1 + I + J + K`, `Xᵀ C = −C X` for `X = I, J, K`, the `𝒪`-frame and its inverse, and the
+      relations for `c`.
+    - `QuaternionAlgebra.Basis` over `ℚ` with `i = toQ I` etc., where `toQ = (Int.castRingHom ℚ).mapMatrix`.
+      The axioms reduce to the integer certificates through `← map_mul`, `map_neg`, `map_one`.
+      `liftHom` gives `e8Quat`, and `e8Quat_apply` unfolds `Basis.lift`.
+    - Integrality on Tau Ceti's `hurwitzOrder`: `mem_hurwitzOrder_iff_exists` gives
+      `x = ⟨a/2, a/2 + b, a/2 + c, a/2 + d⟩`. The image is `aW + bI + cJ + dK`, by `toQ_e8W` and the
+      `module` tactic. The ring map `e8Hurwitz` takes `Classical.choose` and proves each axiom through
+      `toQ_injective`; name the membership proof explicitly (`(x * y).2`), or `rw` leaves a side goal.
+    - Similitude: `ρ(x)ᵀC = Cρ(x̄)` is linear in `x` (simp the transposes and products, then `module`).
+      Then `ρ(x)ᵀCρ(x) = Cρ(x̄x)`, and `x̄x = N(x)` by `QuaternionAlgebra.star_mul_eq_coe` and
+      `(star x * x).re = N(x)` by `simp; ring`.
+    - The swap: generic in the ring and the block, by `simp [fromBlocks_multiply]`.
