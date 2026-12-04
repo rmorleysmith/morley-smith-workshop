@@ -1,5 +1,8 @@
 # BSD across the ℚ(ζ₁₂) table: general statements and ways forward
 
+> **4 Dec 2026.** Parts of this file are out of date. `docs/REVIEW-2026-12-04.md` §1 and §3 carry the current
+> state of the gains, the walls and the central objects. The text below is unchanged.
+
 30 Nov 2026. Written after the twist batch (S67), to choose the next BSD direction. The all-genera
 theorem for Hodge classes (`Zeta12/AllGenera.lean`) is the model: one statement about
 `E_i^a × E_ρ^b` in every codimension, read row by row over the four characters `1, χ₋₄, χ₋₃, χ₁₂`

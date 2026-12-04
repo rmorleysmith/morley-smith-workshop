@@ -1,5 +1,8 @@
 # The central object: a null cone, a linear form, and their local factors
 
+> **4 Dec 2026.** Parts of this file are out of date. `docs/REVIEW-2026-12-04.md` §1 and §3 carry the current
+> state of the gains, the walls and the central objects. The text below is unchanged.
+
 30 November 2026. This note follows the review (`docs/REVIEW-2026-11-30.md`) and the owner's request for
 consolidation: one central object and one geometric picture under the strands of the tree. The strands
 covered are:

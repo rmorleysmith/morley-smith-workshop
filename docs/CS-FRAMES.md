@@ -1474,7 +1474,8 @@ proof of the ratio `1/16` of §11.16. Three steps: magnitudes, then the phase, t
     non-zero, so `s` is real and **`r = s² = +1/16`**.
 - **The value.**
   - With `θ⁸ = (0, c, c/16)` on the orbits `(10, 6, 120)`, and `θ⁸` constant on orbits (§11.16):
-    `J/f₄² = 1 − 16·(6 + 120/16²)/(6 + 120/16)² = 35/81`. This is now a theorem.
+    `J/f₄² = 1 − 16·(6 + 120/16²)/(6 + 120/16)² = 35/81`. This is now proved, by hand with exact script
+    parts; it is not in Lean.
   - Exact absolute values in the basis of §11.16:
     - `|f₄(Z)| = (27/32)·(4/3)⁴E₄(i)⁴ = (8/3)E₄(i)⁴`, against `f₄(i·I₄) = E₄(i)⁴` at the product point;
     - `|J(Z)| = (2240/729)E₄(i)⁸`.

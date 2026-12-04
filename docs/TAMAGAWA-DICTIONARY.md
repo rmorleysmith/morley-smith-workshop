@@ -1,5 +1,8 @@
 # The class number formula and BSD: one statement for two groups (3 Dec 2026)
 
+> **4 Dec 2026.** Parts of this file are out of date. `docs/REVIEW-2026-12-04.md` §1 and §3 carry the current
+> state of the gains, the walls and the central objects. The text below is unchanged.
+
 Dedekind's class number formula is the Birch–Swinnerton-Dyer formula for the multiplicative group `𝔾_m`.
 Both are cases of the Tamagawa number conjecture of Bloch and Kato (1990): the leading coefficient of an
 L-function is the volume of the global points inside the adelic points, broken into a count of

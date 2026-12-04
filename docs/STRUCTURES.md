@@ -80,7 +80,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Statement.** `Λ(P, 2) = 0` and `Λ′(P, 2) = 34.99385967511… > 0`, so
   `L′(P, 2) = 2.630185233583 ± 5·10⁻¹³`.
 - **Status.**
-  - `Λ(P, 2) = 0`: Lean, `completedRS_two_eq_zero`.
+  - `Λ(ψ, 2) = 0`: Lean, `completedRS_two_eq_zero`. `L(P) = L(ψ)` is Weil's theorem (1952), a named input
+    (checked at twelve split primes in `JacobiHecke`). Corrected 4 Dec 2026 (`REVIEW-2026-12-04` §3.3).
   - The derivative: certified,
     `scripts/numerics/zeta12_P_derivative_certified.py` (Arb; Mellin inversion is the named
     input).
@@ -830,6 +831,29 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     4-form `∗φ`.
   - `E₈ ⊕ E₈` versus `D₁₆⁺`: the two lattices are first separated in genus 4, by Schottky's `J` (S44).
 
+### 1.39 The Serre point: Siegel theta series are thetanulls of tensor products (4 Dec 2026)
+
+- **Status.** By hand, not in Lean (proposed step B3 of `REVIEW-2026-12-04` §4.2).
+- **Statement.**
+  - Let `L` have Gram matrix `G` (rank `r`) and let `Z ∈ ℍ_h`. Then `Z ⊗ G ∈ ℍ_{rh}`, and
+    `Θ_L^{(h)}(Z) = θ(Z ⊗ G)`: the degree-`h` Siegel theta series of `L` is the Riemann thetanull at the
+    period matrix of `A_Z ⊗ L` (Serre's tensor construction).
+    - Write `x ∈ Lʰ` as an integer `r × h` matrix `N`. Then `tr(NᵀGN·Z) = vec(N)ᵀ(Z ⊗ G)vec(N)`.
+  - `⊕` of lattices goes to block sums, so `Θ_{L⊕M} = Θ_L Θ_M` (`siegelTheta_orthSum`) is the product rule
+    for thetanulls at block-diagonal points. Lattice isometries go to `Sp(2rh, ℤ)`.
+  - Schottky's `J⁽⁴⁾(Z) = θ(Z ⊗ G_{E₈⊕E₈}) − θ(Z ⊗ G_{D₁₆⁺})`: the two tensor products `A ⊗ (E₈ ⊕ E₈)` and
+    `A ⊗ D₁₆⁺` of a fourfold `A` have the same thetanull up to genus 3 and differ at genus 4.
+- **Reading for Hodge** (to check against Murty and Moonen–Zarhin before any Lean).
+  - `E ⊗ E₈ ≅ (E ⊗ 𝒪_Hur)²`, which is `E⁸` as a variety, so at the point every Hodge class is a product of
+    divisors.
+  - With the Hurwitz action it is a CM point of the Albert type III family. The generic member of that family
+    carries Murty's exceptional classes (S47-SOURCES, "Type III failure").
+- **Classical link.** Serre's tensor construction; the theta series of a lattice as a thetanull (Igusa;
+  Freitag); Schottky (1888) and Igusa (1981) for `J`; Albert's classification; Murty (1984), Milne (1999).
+- **Could parallel.**
+  - The monoidal functor lattices → Siegel points, under the frames of CS-FRAMES (a frame is the case `h = 1`).
+  - Siegel–Weil: `Θ_{E₈}^{(g)}` as an Eisenstein series, since `E₈` is alone in its genus.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
@@ -842,4 +866,4 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 | Derivations of the Dirichlet algebra: `D_log = −d/ds`, `D_{v_p} = θ` under Bell | 30 Nov 2026 | `DICTIONARY.md` §14 |
 | Eta quotients form a graded monoid (exponents, orders, characters add) | 1 Dec 2026 | `ETA-MONOID.md`; `S69/EtaCharMul` |
 | The palindrome: torsion from symmetry; the cycle is the non-palindromic Lévy area | 1 Dec 2026 | `CS-GKS-TRIPLE.md` §C3; `HarmonicPalindrome` |
-| `ψ = Φ₁∘N₁ · Φ₂∘N₂`, so `L(P) = L(f₁ ⊗ η(2z)³η(6z)³)` | 1 Dec 2026 | S69, `PsiLSeries` |
+| `ψ = Φ₁∘N₁ · Φ₂∘N₂`, so `L(ψ) = L(f₁ ⊗ η(2z)³η(6z)³)`; `L(P) = L(ψ)` by Weil (named input) | 1 Dec 2026 | S69, `PsiLSeries` |

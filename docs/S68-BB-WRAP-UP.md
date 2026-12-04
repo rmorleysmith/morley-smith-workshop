@@ -1,5 +1,8 @@
 # S68 wrap-up: Beilinson–Bloch for `P` and `M`, and the cycle/height side
 
+> **4 Dec 2026.** Parts of this file are out of date. `docs/REVIEW-2026-12-04.md` §1 and §3 carry the current
+> state of the gains, the walls and the central objects. The text below is unchanged.
+
 2 Dec 2026. The owner asked for two things: wrap up Beilinson–Bloch where we can, and do due
 diligence on the algebraic side (cycles and height formulas), to see whether our machinery helps or
 opens another trajectory.

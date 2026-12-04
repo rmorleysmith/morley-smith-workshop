@@ -1,5 +1,8 @@
 # Status: the Hodge thread (27 November 2026, after S51)
 
+> **4 Dec 2026.** Parts of this file are out of date. `docs/REVIEW-2026-12-04.md` §1 and §3 carry the current
+> state of the gains, the walls and the central objects. The text below is unchanged.
+
 Where the workshop stands on the Hodge conjecture after rows S41–S48 and S51, what our own machinery can and cannot express,
 and the next batch. Grades as in the progress files: `[Lean]`, `[script]`, `[source, P]`, `[source, S]`, `[memory]`,
 `[hand]`. Claims by others that are unrefereed are marked *claimed*. Nothing here is a claim of progress on the

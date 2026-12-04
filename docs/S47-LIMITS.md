@@ -1,5 +1,8 @@
 # S47: the walls of the frontier, in our coordinates (26 Nov 2026)
 
+> **4 Dec 2026.** Parts of this file are out of date. `docs/REVIEW-2026-12-04.md` §1 and §3 carry the current
+> state of the gains, the walls and the central objects. The text below is unchanged.
+
 For the owner. S47 built the linear side of a cycle class map for abelian varieties in Lean, and then walked it to the
 walls. This file collects the walls: for each, what our framework expresses (with the Lean names), where exactly it
 stops, and what a new construction or link would have to supply. The leads noticed along the way are collected in §3,
