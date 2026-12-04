@@ -85,7 +85,7 @@ Here "odd" means odd under the parity, and "normal derivative" means the derivat
 
 ## 4. Proposed next steps (not agreed)
 
-- **P1 — the parity in genus two, in Lean (small).** Its shape is fixed by `ι` on S41's objects.
+- **P1 — the parity in genus two, in Lean (small). Done 4 Dec 2026: `Siegel/ParityGenusTwo.lean`, standard axioms.** Its shape is fixed by `ι` on S41's objects.
   - `ι ↦ −s_v` on `ω^⊥ ⊂ Λ²ℚ⁴`, with `v·v = −2` and `5 = 1 ⊕ 4` at the product point.
   - The 16 theta characteristics of genus two split 10 even and 6 odd, and the parity of a characteristic is its Arf invariant (by `decide`).
   - `∂_z(η⁹ϑ)(τ, 0) = −2πη¹²` and `−(η⁹ϑ)² = φ_{10,1}`, both one line from today's file.

@@ -944,7 +944,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Status.**
   - Lean: genus one, `ϑ′(τ, 0) = −2πη(τ)³` (`Siegel/ThetaOneDerivative.lean`, `deriv_thetaOne_zero`). Genus two,
     the square: `∂_z²χ₁₀ = −8π²Δ(τ)Δ(τ′)` (S73 `orderTwo_chiTen_diag`).
-  - By hand: the reflection below, on S41's `ω^⊥ ⊂ Λ²` (a small Lean target, GENUS-TWO-GOALS P1).
+  - Lean (`Siegel/ParityGenusTwo.lean`, P1): `ι` acts as `−s_v` on `ω^⊥` (`act_iota_eq_neg_reflect`); `ω^⊥ = ℤv ⊕
+    cross`, cross term of signature `(2, 2)`; the 2-plane of a symmetric `Z` is orthogonal to `v` iff `Z` is
+    block-diagonal (`plane_perp_parityVec_iff`); 10 even and 6 odd characteristics, parity = Arf invariant
+    (`card_charForm_zero`); `∂_z(η⁹ϑ)(τ, 0) = −2πη¹²` (`deriv_eta_nine_thetaOne_zero`).
   - Classical, not in Lean: `χ₅` and its slice `η⁹ϑ`.
 - **Statement.**
   - For `V = H¹(E) ⊕ H¹(E′)` with `ω = ω₁ + ω₂`, `ω^⊥ = ℤv ⊕ (H¹(E) ⊗ H¹(E′)) ≅ ⟨−2⟩ ⊕ 2U`, where

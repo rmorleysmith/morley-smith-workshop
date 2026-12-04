@@ -6303,6 +6303,20 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
       `IsPreconnected.eq_or_eq_neg_of_sq_eq` on the convex `{Im τ > 0}` leaves two global branches; the `+`
       branch would force `i·2πi = 2π`. Pitfall: Mathlib's bound has `↑|n|`, not `|↑n|`; rewrite with
       `Int.cast_abs` (otherwise whnf times out).
+33. The parity in genus two (`Siegel/ParityGenusTwo.lean`; 4 Dec 2026; GENUS-TWO-GOALS P1, STRUCTURES 1.41).
+    - On S41's `Λ²` model: `act iotaMat a = ![−a₀, a₁, −a₂, −a₃, a₄, −a₅]` (`act_iota`, by `fin_cases`,
+      `simp`). With `v = parityVec = ![0, −1, 0, 0, 1, 0]`, `pfPair a v = a₄ − a₁` and `Pf(v) = 1`, so the
+      reflection needs no division: `s_v(a) = a − pfPair(a, v)·v`. On `ω^⊥` (`a₁ + a₄ = 0`) both sides of
+      `act_iota_eq_neg_reflect` agree coordinatewise after substituting `a₄ = −a₁`.
+    - `S41.Wedge.act` must be written in full: inside `TauTrack.Siegel`, `act` resolves to the Siegel action.
+    - `ω^⊥ = ℤv ⊕ cross` with explicit coefficient `a₄`; `crossBasis` is S41's `perpBasis` without its fifth
+      vector (which is `−v`), so the cross term has signature `(2, 2)`.
+    - Mirror: `pfPair (plucker Z) v = z₂₁ + z₁₂`, so for symmetric `Z` it is `2z₁₂`; the real and imaginary
+      parts give the plane statement.
+    - Characteristics: `decide +kernel` on `(Fin 2 → ZMod 2)²` (16 or 256 cases); no `ofReduceBool` axiom.
+      `charForm m x = q₀(x + m) + e(m)` with `q₀(x) = x′·x″` of Arf invariant 0, which is why the counts
+      are 10 and 6.
+    - Ladder: `deriv_const_mul` and `deriv_thetaOne_zero`; `phiTen_eq_neg_sq` by `ring`.
 
 ## S73 (b): dyadic shell model — energy identity and the moment blow-up step (4 Dec 2026)
 
