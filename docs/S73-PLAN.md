@@ -71,3 +71,60 @@ Dirichlet series built from the shells, with the energy as the value at `s = 0`;
 Cheskidov inequality, rather than restating it; or (iii) the log-periodic poles of a discretely
 self-similar profile computed for an explicit shell model and matched to its numerics. If after (c) the
 Dirichlet language only renames sums, stop.
+
+## 6. Round 2: particles on the orbifold, Noether charges (4 Dec 2026)
+
+The owner asked to model the flow of particles on the orbifold itself, as the June corpus's
+reservoir did, using the moments and Eisenstein series already in the workshop, and to bring in
+Noether's theorem (angular momentum). Earlier work found: IDEAS-LOG 19 Nov 2026 (Noether: the
+functional equation is a discrete symmetry with a conserved sign, the continuous symmetry is dilation,
+Satake angles as rotations); S42 stage 3 (`θ_n` as the heat kernel of `ℂ/ℤ[i]` in angular-momentum
+channel `n`, `gaussTheta_eq_zero`: only `4 ∣ n` survives); `Zeros/Eisenstein.lean` (`E₄_ρ`, `E₆_I`, the
+zero sets are the orbits of `ρ`, `i`); `Zeros/EisensteinValues.lean` (`E*(i, s) = 4ζ(s)L(s, χ₄)`,
+`E*(ρ, s) = 6(√3/2)^s ζ(s)L(s, χ₋₃)`); the June reservoir (Fugue `02-threads/architecture.md`:
+gradient flow of `|F|²` on `ℍ`).
+
+**Lean** (`tau-track/TauTrack/S73/NoetherOrbifold.lean`, standard axioms, outline in
+`docs/PROOF-OUTLINES.md`). A free particle on `ℍ` with its three Noether charges
+`N = ẋ/y²`, `A = (xẋ + yẏ)/y²`, `X = ((x² − y²)ẋ + 2xyẏ)/y²` (translation, dilation, parabolic):
+- `chargeN_const`, `chargeA_const`, `chargeX_const`: conserved along every geodesic
+  (`isGeodesic_vertical` is a witness that the hypothesis is satisfiable);
+- `charge_form_eq_zero`: the particle lies on `N(x² + y²) − 2Ax + X = 0`; its path is the semicircle
+  whose endpoints are the roots of the binary quadratic form `Q = Nτ² − 2Aτ + X`;
+- `casimir_eq`: `A² − NX = (ẋ² + ẏ²)/y²`: the discriminant of the conserved form is the energy;
+- `height_bound`: `N₀² y(t)² ≤ A₀² − N₀X₀` for all time: with bounded energy the height (the cusp
+  moment) stays bounded unless `N = 0`, the run into the cusp;
+- `charges_T`, `charges_S`, `casimir_T`, `casimir_S`: on the orbifold the charge is a binary quadratic
+  form up to Gauss's `SL(2, ℤ)` action, and the energy (discriminant) is a true invariant;
+- `angMomI_S`, `angMomRho_ST`: the angular momenta about the cone points, `J_i = N + X` and
+  `J_ρ = N + A + X`, are fixed by the order-2 rotation at `i` and the order-3 rotation at `ρ`.
+
+**What this gives the probe.** The sign of the Casimir sorts the charges into the three kinds of
+element of `SL(2, ℝ)`: positive discriminant are moving particles (geodesics; closed ones on the
+orbifold ↔ classes of integral indefinite forms, Gauss, Sarnak 1982); zero are runs into the cusp;
+negative are rotations about a point (the CM points; integral ones counted with weight
+`1/|stabiliser|` by Hurwitz's class number `H(n)`, the coefficients of Zagier's weight-3/2 Eisenstein
+series, which S66's `H(n₀f²) = (2h/w)(μχ ⋆ σ₁)(f)` already computes). The discrete Noether rule at
+the cone points is the same as the Eisenstein selection rule: a weight-`k` form at `i` is multiplied
+by `i^k` under the rotation, so `E_k(i) = 0` unless `4 ∣ k` (`E₆_I`); at `ρ`, `E_k(ρ) = 0` unless
+`6 ∣ k` (`E₄_ρ`).
+
+**Honest limit, and where blow-up could live.** In two dimensions incompressible flow does not blow
+up: vorticity is carried by the particles (Kelvin's theorem, which is Noether's theorem for the
+relabelling symmetry of the particles; Arnold 1966, Salmon 1988), and smooth solutions are global
+(Wolibner 1933, Yudovich 1963; Ladyzhenskaya for 2D Navier–Stokes). The orbifold `SL(2, ℤ)\ℍ` is two
+dimensional, so it is a model for the conservation laws, not for blow-up. The natural
+three-dimensional home is its unit tangent bundle `SL(2, ℤ)\SL(2, ℝ)` (Milnor: the complement of the trefoil
+knot in `S³`), on which the geodesic flow of this file lives and where vortex stretching is possible.
+
+**Next targets.**
+1. Lean: the Hamiltonian (area-preserving) flow of a stream function `ψ` on `ℍ` for the hyperbolic area
+   `dx dy/y²` is divergence-free, and `ψ = |F|²` for a modular `F` gives the June reservoir rotated by
+   90°: particles circulate on the level sets of `|F|²` instead of sliding down to its zeros.
+2. Lean: integral charges `(N, −2A, X) ∈ ℤ³` of discriminant `−n` modulo `SL(2, ℤ)`, weighted, equal
+   `H(n)`; then the energy-level generating function is the weight-3/2 Eisenstein series of S66.
+3. Moments: the Fourier coefficients of the non-holomorphic `E(z, s)` at the cusp are
+   `|n|^{s−1/2}σ_{1−2s}(|n|)`, divisor moments; their Sobolev moments `∑ n^{2σ}|σ_a(n)|²n^{−w}` are
+   Ramanujan's `ζ(w)ζ(w−a)ζ(w−b)ζ(w−a−b)/ζ(2w−a−b)` (1916), so moment finiteness is an abscissa
+   (criterion (i) of §5).
+4. The geodesic flow on `SL(2, ℤ)\SL(2, ℝ)` as the 3D frame for stage (a).

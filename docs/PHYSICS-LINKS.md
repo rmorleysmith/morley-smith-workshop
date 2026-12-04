@@ -531,6 +531,22 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   unverified) is log-periodic, so its Mellin transform has poles on a vertical arithmetic progression
   `s₀ + 2πik/log λ` — the complex dimensions of the cascade.
 
+- **C5 (Noether on the orbifold; Lean `S73/NoetherOrbifold.lean`).** A free particle on `ℍ` carries
+  the conserved charge `(N, A, X)`, a binary quadratic form whose roots are the ends of its path and
+  whose discriminant is its energy; on the orbifold only the form's `SL(2, ℤ)` class and the energy
+  survive, and at the cone points only the angular momenta `J_i`, `J_ρ` survive, mod the rotations of
+  order 2 and 3. Conjecture: the Eisenstein selection rules (`E_k(i) = 0` unless `4 ∣ k`, `E_k(ρ) = 0`
+  unless `6 ∣ k`) and the S42 rule (`θ_n = 0` unless `4 ∣ n`) are the same discrete Noether law, and a
+  fluid on the orbifold carries angular momentum about `i` and `ρ` only modulo 4 and 6.
+- **C6 (energy levels are class numbers).** Integral charges of energy `−n` (rotations, CM points) are
+  counted by Hurwitz's `H(n)`, the weight-3/2 Eisenstein series (Zagier 1975; S66); positive energies
+  (closed geodesics) by class numbers of indefinite forms with lengths `log ε_D` (Sarnak 1982).
+  Conjecture: the S73 shell energies, taken as integral charges, have the weight-3/2 Eisenstein
+  series as their partition function.
+- **C7 (dimension).** Kelvin's theorem is Noether's theorem for relabelling the fluid particles; in two
+  dimensions it forbids blow-up. The orbifold models the conservation; any blow-up model needs the
+  three-dimensional `SL(2, ℤ)\SL(2, ℝ)`, the trefoil complement.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691

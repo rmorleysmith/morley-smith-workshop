@@ -6304,3 +6304,27 @@ Cheskidov type, inviscid): `a_j' = λ^{j−1} a_{j−1}² − λ^j a_j a_{j+1}`,
 4. **Not formalised (named gap, the analytic heart).** The Katz–Pavlović / Cheskidov estimate
    that a weighted moment of the infinite system satisfies a superlinear differential
    inequality for positive data. Step 3 is the ODE half of that argument only.
+
+## S73 round 2: Noether charges of particles on `ℍ` and on the orbifold (4 Dec 2026)
+
+File `tau-track/TauTrack/S73/NoetherOrbifold.lean`. A free particle on `ℍ` (metric `(dx² + dy²)/y²`)
+follows the geodesic equations `ẍ = 2ẋẏ/y`, `ÿ = (ẏ² − ẋ²)/y`. The three one-parameter isometry groups
+(translation `τ + b`, dilation `λτ`, the third parabolic `τ/(1 − bτ)`) give Noether charges
+`N = ẋ/y²`, `A = (xẋ + yẏ)/y²`, `X = ((x² − y²)ẋ + 2xyẏ)/y²` (the moment map of `SL(2, ℝ)`).
+
+1. **Conservation** (`hasDerivAt_chargeN/A/X`, `charges_const`): differentiate the quotient, substitute
+   the geodesic equations, `field_simp; ring`; constant by `is_const_of_deriv_eq_zero`.
+2. **The orbit lies on the charge's quadratic form** (`charge_form_eq_zero`): `N(x² + y²) − 2Ax + X = 0`
+   identically (pure algebra, the `xyẏ` and `x²ẋ` terms cancel). So the path is the semicircle with
+   endpoints the roots of `Q(τ) = Nτ² − 2Aτ + X`: Noether gives "geodesics are semicircles".
+3. **Casimir = energy** (`casimir_eq`): `A² − NX = (ẋ² + ẏ²)/y²`, twice the kinetic energy; the
+   discriminant of `Q` is `4(A² − NX)`.
+4. **Height bound** (`height_sq_mul_le`): from 2, `N²y² = (A² − NX) − (Nx − A)² ≤ A² − NX`. The height
+   (the cusp moment) is bounded by `energy / N²`; it is unbounded only when `N = 0` (a vertical geodesic,
+   a run into the cusp).
+5. **Orbifold covariance** (`charges_T`, `charges_S`): under `T` the charges move as the form
+   `Q(τ + 1)`: `(N, A + N, X + 2A + N)`; under `S` (`τ ↦ −1/τ`, `v ↦ v/τ²`), `(X, −A, N)`. Proof:
+   write the images in real coordinates, `field_simp; ring`, using `x² + y² ≠ 0`.
+6. **Angular momentum at the elliptic points** (`angMomI_S`, `angMomRho_ST`): `J_i = N + X` is fixed by
+   `S` (order 2 at `i`), `J_ρ = N + A + X` by `ST` (order 3 at `ρ`), from 5 by `ring`. The discriminant
+   is fixed by both (`casimir_T`, `casimir_S`).
