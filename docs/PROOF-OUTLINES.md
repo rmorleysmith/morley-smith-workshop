@@ -6679,3 +6679,38 @@ Done in Lean, standard axioms only (`S73/EisensteinGalois.lean`): `charpoly_eq_o
 (steps 1–3), `frobCondition_eisRep` (witness), `frobCondition_iff` (steps 4–5), `heckePoly_five`,
 `heckePoly_eleven`, and the two instances `five_four_galois` (`ℓ = 13`, `S ∋ 5, 13`) and
 `eleven_four_galois` (`ℓ = 61`, `ā_n = h(n) + 8G₂(n)`, `S ∋ 11, 61`).
+
+### S73: Ribet's lemma by the lattice walk (5 Dec 2026)
+
+TauCeti already proves Ribet's lemma in Ribet's form (`TauCeti.exists_stable_lattice_nonsplit_reduction`,
+Invent. Math. 34 (1976) Prop. 2.1): distinct residual characters, a compact group, a henselian
+coefficient ring, and a proof that diagonalises one `ρ(g₀)` with `χ(g₀) ≠ ψ(g₀)` by Hensel's lemma.
+The route here walks along the lattices instead, as in Bellaïche's generalisation (Rend. Sem. Mat.
+Univ. Padova 109 (2003)). It needs no second character value, no topology and no completeness.
+
+Setting: `O` a DVR with uniformiser `ϖ`, `G` a monoid, `ρ : G → M₂(O)` multiplicative with
+`ϖ | c_g` (the reduction is upper triangular, `ρ̄ = (ā b̄; 0 d̄)`), and `b·E₀₁ ∈ O-span ρ(G)` for some
+`b ≠ 0` (true when `K[ρ(G)] = M₂(K)`, that is, `ρ ⊗ K` absolutely irreducible).
+1. **The defect quadratic.** `Q_g(Y) = b_g + Y(a_g − d_g) − c_g Y²`. The line `(Y, 1)` is stable under
+   `ρ(g)` iff `Q_g(Y) = 0`. `Q` is `O`-linear in the matrix, and `Q_{E₀₁} = 1`.
+2. **The lattices `P_{n,Y} = (ϖⁿ Y; 0 1)`.** `P⁻¹ρ(g)P = (a − Yc, Q_g(Y)/ϖⁿ; ϖⁿc, cY + d)`. It is
+   integral iff `ϖⁿ | Q_g(Y)` for every `g` ("`Y` is good at depth `n`"). Its reduction is upper
+   triangular with the same diagonal `ā, d̄`, since `ϖ | c`.
+3. **Split ⇒ go one step deeper.** The reduction `(ā β̄; 0 d̄)` is split iff `β̄ = x̄(d̄ − ā)` for one
+   `x̄ ∈ k` (conjugate by `(1 x̄; 0 1)`). Then `Q_g(Y + ϖⁿx) = ϖⁿ(β_g + x(a′ − d′)_g − ϖⁿc_g x²)`, which
+   is divisible by `ϖⁿ⁺¹`. So `Y + ϖⁿx` is good at depth `n + 1`.
+4. **The walk stops.** If `Y` is good at depth `n`, then `ϖⁿ | Q_M(Y)` for all `M` in the `O`-span of
+   `ρ(G)` (the condition defines a submodule). Hence `ϖⁿ | Q_{bE₀₁}(Y) = b`. Since `b ≠ 0`, depth
+   `v(b) + 1` is never reached, so some lattice `P_{n,Y}` has non-split reduction.
+5. **The other order.** `P₀ = (0 1; ϖ 0)` turns `ρ` into `(d, c/ϖ; ϖb, a)`, still upper triangular
+   mod `ϖ`, with the diagonal swapped. The span condition transfers through `M ↦ adj(P₀)·M·P₀`
+   (`E₁₀ ↦ −E₀₁`), so step 4 applies with `b·E₁₀` in place of `b·E₀₁`.
+6. **Witnesses.** The Iwahori monoid `{M : ϖ | M₁₀}` satisfies every hypothesis. The principal
+   congruence monoid `{M ≡ 1 mod ϖ}` does too, and there both residual characters are trivial, so
+   it is a case Ribet's form does not cover.
+
+Done in Lean, standard axioms only (`S73/RibetWalk.lean`): `defect_eq_zero_iff` (1), `conj_walkRep`
+(2), `good_succ` (3), `pow_dvd_of_good`, `exists_good_not_split` (4), `ribet_lemma`, `ribet_lemma_swap`
+(5), `ribet_lemma_both`, `exists_smul_mem_span_of_span_eq_top`, `ribet_lemma_of_span_eq_top`,
+`resSplit_iff`, `iwahori_hyps`, `principal_hyps`, `principal_ribet` (6). Bellaïche's paper is
+Rend. Sem. Mat. Univ. Padova 109 (2003), 45–62 (checked on Numdam, 5 Dec 2026).

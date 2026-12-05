@@ -436,7 +436,60 @@ cited, not formalised. Neither Mathlib nor TauCeti attaches Galois representatio
   `congruence61`.
 - `heckePoly_five`, `heckePoly_eleven`: `X² − ā_q X + q³ = (X − 1)(X − q³)` at the good primes.
 
-**Open.** Ribet's lemma: a suitable lattice makes `ρ̄_f` a non-split extension of `1` by `χ̄³` (or
+**Next.** Ribet's lemma: a suitable lattice makes `ρ̄_f` a non-split extension of `1` by `χ̄³` (or
 the reverse). Dummigan–Fretwell (JNT 143, 2014) call these congruences of *local origin*: the modulus
-divides the Euler factor `p⁴ − 1` at `p`, not a Bernoulli number. What the extension class is here,
-and the lattice argument, are not formalised.
+divides the Euler factor `p⁴ − 1` at `p`, not a Bernoulli number. The lattice argument is in TauCeti
+and, without its hypothesis of distinct characters, in §7.7. What the extension class is here is not
+formalised.
+
+### 7.7 Ribet's lemma by the lattice walk (5 Dec 2026)
+
+**What exists.** TauCeti proves Ribet's lemma in Ribet's form
+(`TauCeti.exists_stable_lattice_nonsplit_reduction`, `RepresentationTheory/Continuous/RibetLattice.lean`):
+`ρ : G → GL₂(K)` continuous and irreducible, `G` compact, `A` henselian with `K`'s unit ball as image,
+characteristic polynomials reducing to `(X − χ)(X − ψ)` with **`χ ≠ ψ`**. Its proof diagonalises one
+`ρ(g₀)` with `χ(g₀) ≠ ψ(g₀)` by Hensel's lemma. TauCeti also has Bellaïche–Chenevier's reducibility
+ideals (`RingTheory/GeneralizedMatrixAlgebra/Reducibility.lean`) and the machinery of Ribet's method
+(`RibetElement`, `Cocycle/Ribet`). Searched 5 Dec 2026: octo over Mathlib, grep over TauCeti and
+the corpus for `Ribet`, `nonsplit`, `stable lattice`, `Bellaïche`.
+
+For S73 the characters are `1` and `χ̄³`, distinct for `ℓ = 13, 61` (`χ̄` is onto `𝔽_ℓˣ`, and
+`ℓ − 1 ∤ 3`). So TauCeti's lemma already covers our case once `ρ_f` is given.
+
+**Our route** (`S73/RibetWalk.lean`, standard axioms only). This is Bellaïche's tree argument
+(Rend. Sem. Mat. Univ. Padova 109 (2003), via the Bruhat–Tits building) in rank two, written in
+matrices. `O` is any DVR with uniformiser `ϖ`; `G` is any monoid; `ρ : G → M₂(O)` has
+upper-triangular reduction. There is no topology, no completeness and no condition on the
+characters.
+
+- **The defect quadratic** `Q_g(Y) = b_g + Y(a_g − d_g) − c_g Y²` (`defect`, linear in the matrix).
+  `Q_g(Y) = 0` iff the line `(Y, 1)` is `ρ(g)`-stable (`defect_eq_zero_iff`), iff `Y` is a fixed
+  point of the Möbius map `Y ↦ (aY + b)/(cY + d)`.
+- **The walk.** The lattice `P_{n,Y}O²`, `P_{n,Y} = (ϖⁿ Y; 0 1)`, is stable iff `ϖⁿ ∣ Q_g(Y)` for every
+  `g` (`Good`, `walkRep`, `conj_walkRep`). These lattices are the vertices at distance `n` along the
+  ray of the Bruhat–Tits tree towards the end `Y`. A good `Y` is a common fixed point of all `ρ(g)` to
+  precision `ϖⁿ`.
+- `good_succ`: if the reduction at depth `n` splits (`β̄ = x̄(d̄ − ā)`), then `Y + ϖⁿx` is good at depth
+  `n + 1`. `pow_dvd_of_good`: depth `n` forces `ϖⁿ ∣ b` whenever `b·E₀₁ ∈ O-span ρ(G)`, since
+  `Q_{E₀₁} = 1`. So the walk stops.
+- `ribet_lemma`: a lattice with non-split upper-triangular reduction and the same diagonal `ā, d̄`.
+  `ribet_lemma_swap`: the other order, through `P₀ = (0 1; ϖ 0)`. `ribet_lemma_both`: both orders.
+  `ribet_lemma_of_span_eq_top`: both, from `K[ρ(G)] = M₂(K)` (clearing denominators,
+  `exists_smul_mem_span_of_span_eq_top`).
+- `resSplit_iff`: "split" means the reduced matrices share an eigenvector `(x̄, 1)` off `k e₀`. So
+  "non-split" means `k e₀` is the only stable line of the reduction.
+- **Witnesses.** The Iwahori monoid (`iwahori_hyps`) and the principal congruence monoid
+  (`principal_hyps`) satisfy every hypothesis. In the second both residual characters are trivial.
+  `principal_ribet` is then a non-split extension of `1` by `1`, a case Ribet's form excludes.
+
+**Relation to the two forms.** Our hypothesis `b·E₀₁ ∈ O-span ρ(G)` (equivalently
+`E₀₁ ∈ K[ρ(G)]`) is weaker than absolute irreducibility, but we assume an integral model with triangular reduction is given. TauCeti derives
+that model from compactness and Hensel. For `ρ_f` the chain would be:
+1. Deligne's `ρ_f` (cited);
+2. a stable lattice (TauCeti's `StableLattice`);
+3. `ρ̄^{ss} ≅ 1 ⊕ χ̄³` (§7.6);
+4. a basis with triangular reduction (not formalised);
+5. `ribet_lemma_both`, which gives a non-split extension of `χ̄³` by `1` and one of `1` by `χ̄³`.
+
+Not read: arXiv:2111.01559 (Ribet's lemma for `GL₂` modulo prime powers) and arXiv:2610.19434
+(symplectic extension graphs and Ribet's lemma).

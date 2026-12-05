@@ -1056,6 +1056,33 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     the Weil representation of `ℤ/2N`, as `ℤ/2` was at index 1 (1.42).
   - Account: `docs/GENUS-TWO-GOALS.md` §4, P2 stage 4.
 
+### 1.44 Stable lattices as approximate common fixed points: the defect quadratic (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/RibetWalk.lean`: `defect`, `defect_eq_zero_iff`, `Good`,
+  `walkRep`, `good_succ`, `pow_dvd_of_good`, `ribet_lemma`, `ribet_lemma_swap`, `ribet_lemma_both`,
+  `ribet_lemma_of_span_eq_top`, `resSplit_iff`, `principal_ribet` (S73-PLAN §7.7).
+- **Statement.**
+  - For `M = (a b; c d)`, `Q_M(Y) = b + Y(a − d) − cY²` vanishes iff `(Y, 1)` is an eigenvector, iff
+    `Y` is a fixed point of `Y ↦ (aY + b)/(cY + d)`. It is linear in `M`, and `Q_{E₀₁} = 1`.
+  - The lattice spanned by `ϖⁿe₀` and `Ye₀ + e₁` is `ρ(G)`-stable iff `ϖⁿ ∣ Q_g(Y)` for every `g`. So the
+    stable lattices along a ray of the tree are the common fixed points of `ρ(G)` on `ℙ¹`, known to
+    precision `ϖⁿ`.
+  - A split reduction lets the approximation go one step deeper. A nonzero `b` with `b·E₀₁` in the span
+    bounds the depth by `v(b)`, because `Q` vanishes to order `n` on the whole span. Ribet's lemma
+    follows, with no condition on the residual characters.
+- **Classical link.** Ribet, Invent. Math. 34 (1976), Prop. 2.1 (distinct characters; in TauCeti).
+  Bellaïche, Rend. Sem. Mat. Univ. Padova 109 (2003), 45–62 (any `n`, via the Bruhat–Tits building).
+  Serre, *Trees*, for the tree. Our link reaching the classical result: the walk is carried by one
+  quadratic per group element, and the bound comes from linearity of `Q` in the matrix, not from
+  compactness or completeness.
+- **Could parallel.**
+  - `Q_g` is the Möbius fixed-point equation. The same equation over `ℍ` gives the fixed points of
+    elliptic and hyperbolic elements (S30, S56 orbifold points). Over `ℚ_p` its approximate roots are
+    the tree's ends.
+  - In genus two (`Sp(4)`, S41/S42), the analogue for Lagrangian lattices would use the Plücker
+    coordinates of the line `(Y, 1)`: the fixed-point equation of `Z ↦ (AZ + B)(CZ + D)⁻¹`. That
+    would be a symplectic Ribet lemma, the subject of arXiv:2610.19434 (not read).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
