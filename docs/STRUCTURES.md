@@ -1129,10 +1129,45 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Over `ℍ₂` the same equation gives the fixed points of `Sp₄(ℤ)` elements, and so the orbifold
     points of the Siegel threefold (S41, S58). Over `ℚ_p` its approximate solutions are the ends of
     the building seen from one apartment.
-  - The Klingen parabolic (`1 + 2 + 1`, Saito–Kurokawa shape) would need three blocks and two
-    coupled Riccati coordinates.
+  - The Klingen parabolic (`1 + 2 + 1`, Saito–Kurokawa shape): done in 1.46. It needs no third
+    block: the walk for the line is the two-block walk, and its lattices are paramodular.
   - The Lagrangian Plücker points of the key fact "genus two is orthogonal" (S41
     `SymplecticOrthogonal`, S42 `WeightTwoPlucker`) are, on the open cell, the graphs with `Y = Yᵀ`.
+
+### 1.46 Ribet's walk for an isotropic line runs through paramodular lattices (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/KlingenWalk.lean`: `latMat_gram`, `corr_gram`,
+  `paraLat_gram`, `para_shape`, `resSplit_iff_decouple`, `klingen_ribet`,
+  `klingen_ribet_of_span_eq_top`, `klingen_ribet_witness_genusTwo` (S73-PLAN §7.9).
+- **Statement.**
+  - For a symplectic form `(0 E; −Eᵀ J₁)` adapted to an isotropic line `L`, the walk lattice
+    `(ϖᵉ Y; 0 1)` of 1.45 has Gram matrix `(0 ϖᵉE; −ϖᵉEᵀ J₁ + YᵀE − EᵀY)`.
+  - For a line, a unipotent change of basis fixing `E` removes `YᵀE − EᵀY`, for **every** `Y`. So the
+    lattice is `ϖᵉL ⊕ M₀ ⊕ L′`, paramodular of level `ϖᵉ`. Here `L′` is the orthogonal of the
+    approximate complement, always isotropic since it is a line.
+  - So Ribet's lemma for the Klingen parabolic holds with no `2 ≠ 0` and no condition on `Y`. It
+    ends at a paramodular lattice with the same multiplier and non-split reduction.
+  - For `e ≥ 1` the reduced form is degenerate with stable radical `⟨e₀, e_∞⟩`. The reduction is then
+    `(χ₁ a b; 0 ρ₂ 0; 0 0 χ₃)`, and **`a` or `b` is non-split** (the Sylvester equation decouples).
+- **Classical link.**
+  - Paramodular groups: Roberts–Schmidt, LNM 1918 (2007). The entry pattern was compared, the book
+    not re-read.
+  - Saito–Kurokawa congruences and Bloch–Kato classes: Brown, Compositio 143 (2007) (abstract read).
+  - Klingen–Eisenstein congruences and adjoint Selmer groups: Urban, Duke 106 (2001) (abstract read).
+  - The dual group swaps the Siegel and Klingen parabolics. So the automorphic Klingen family meets
+    the Galois Siegel shape (1.45), and Saito–Kurokawa lifts meet the Galois Klingen shape (this
+    entry).
+  - Our link reaching the classical result: the walk of 1.45, read for a line, already is the
+    Klingen walk. The symplectic structure only identifies its lattices: a hyperplane's orthogonal
+    is a line, and every line is isotropic.
+- **Could parallel.**
+  - DPRT's Harder-type congruences of S73 §7.4–§7.5 (`λ_F(p) ≡ a_p(g) + p + p⁴ (mod 13)` for a
+    paramodular `F`) have the Galois Klingen shape `ε ⊕ ρ_g ⊕ ε⁴`. The corner class `b` is then of
+    the rank-one type of 1.44 (twisted `1 ⊕ χ̄³`), and `a` is the Harder/Bloch–Kato class.
+  - The automorphic paramodular level of `F` and the Galois-side paramodular lattice are different
+    objects; their relation is not claimed.
+  - A general isotropic `r`-plane interpolates between 1.46 (`r = 1`) and 1.45 (`r = l`). Its
+    correction needs the `r × r` corner of `Y` symmetric, so averaging and `2 ≠ 0` return.
 
 ## 2. Index of earlier key facts
 

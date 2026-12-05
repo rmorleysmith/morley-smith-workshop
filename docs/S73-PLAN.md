@@ -559,5 +559,128 @@ Lagrangian and the reduction lies in the Siegel parabolic.
     `SymplecticGroup.fromBlocks_mem_iff`).
 
 **Next shapes.** The Klingen parabolic stabilises an isotropic line, so the residual shape there is
-`1 + 2 + 1` and the walk would carry three blocks. That shape is the one met by Saito–Kurokawa-type
-congruences. Which parabolic carries the genus-two side of §7.4–§7.5 is not settled here.
+`1 + 2 + 1`, the shape met by Saito–Kurokawa-type congruences. It is done in §7.9: the walk stays
+two-block (the line against the rest), and its lattices are paramodular. §7.9 also settles which
+parabolic carries the genus-two side of §7.4–§7.5: the Klingen shape.
+
+### 7.9 Genus two: the Klingen parabolic and paramodular lattices (5 Dec 2026)
+
+Lean: `TauTrack/S73/KlingenWalk.lean`, standard axioms only (`klingen_ribet`,
+`klingen_ribet_of_span_eq_top`, `klingen_ribet_witness_genusTwo`, `paraLat_gram`, `para_shape`,
+`resSplit_iff_decouple`).
+
+**Setting.**
+- Coordinates are `(e₀ | W | e_∞)`: the line, the middle, the dual line. The Klingen form is
+  `kForm J₀ t = (0 tE; −tEᵀ J₁)` with `E = (0 ⋯ 0 1)` and `J₁ = (J₀ 0; 0 0)`, so `⟨e₀, e_∞⟩ = t`
+  and `J₀` (alternating, unimodular) sits on the middle. For genus two, `W = Fin 2` and
+  `J₀ = (0 1; −1 0)` (`genusTwo_J₀`).
+- The Klingen parabolic is the stabiliser of the isotropic line `k·e₀`, hence also of `e₀^⊥`. A
+  residually Klingen `ρ` is the two-block case of §7.8 with `n = {e₀}` and `m = W ⊕ {e_∞}`. The walk is
+  `block_ribet`'s, unchanged. What is new is what its lattices are.
+
+**The lattices are paramodular.**
+- `latMat_gram`: the lattice `(ϖᵉ Y; 0 1)` has Gram matrix `(0 ϖᵉE; −ϖᵉEᵀ J₁ + YᵀE − EᵀY)`.
+- For a line, `Y = (x, z)` and `YᵀE − EᵀY = (0 xᵀ; −x 0)`. The unipotent `(1 v; 0 1)` with
+  `v = −J₀⁻¹xᵀ` fixes `E` and removes it, because `vᵀJ₀v = 0` (`corr_gram`, `alt_quad`).
+- Hence `paraLat_gram`, **for every `Y`**: in the adapted basis the lattice has Gram matrix
+  `kForm J₀ ϖᵉ`, and `det P = ϖᵉ`. Geometrically the lattice is `ϖᵉL ⊕ M₀ ⊕ L′`. Here `L′` is the
+  orthogonal of the approximate complement `graph Y` (a line, so always isotropic), and
+  `M₀ = (L + L′)^⊥`.
+- After `e_∞ ↦ ϖ^{−e}e_∞`, the integral similitudes of `kForm J₀ ϖᵉ` with unit multiplier are the
+  stabiliser of `O e₀ ⊕ O^W ⊕ ϖᵉO e_∞` for the unimodular form. In genus two that is the paramodular
+  group of level `ϖᵉ`. (Its entry pattern was compared with the standard matrix description;
+  Roberts–Schmidt, *Local newforms for GSp(4)*, LNM 1918 (2007), was not re-read.)
+- Contrast with §7.8. There only symmetric `Y` gave self-dual lattices, and `2 ≠ 0` was needed to
+  keep `Y` symmetric. Here neither condition arises.
+- Why not self-dual lattices. A diagonal similitude that is scalar on the middle has the shape
+  `diag(ϖ^{2q}, ϖ^q, ϖ^q, 1)`. A walk through self-dual lattices would therefore move the corner two
+  steps for each step in the middle. The paramodular lattices take single steps.
+
+**The residual shape** (`para_shape`).
+- On the paramodular lattice, `d̄ = 0` (the dual line is stable modulo the line) and `ᾱδ̄ = ν̄`. The
+  second follows by cancelling `ϖᵉ` in the `(e₀, ·)` row of `σᵀ J_e σ = ν J_e`.
+- For `e ≥ 1` also `c̄ = 0`. The reduced form `(0 0 0; 0 J̄₀ 0; 0 0 0)` is degenerate, its radical
+  `⟨e₀, e_∞⟩` must be stable, and `D̄₀ᵀJ̄₀c̄ = 0` with `D̄₀` invertible.
+- So for `e ≥ 1` the reduction is `(χ₁ a b; 0 ρ₂ 0; 0 0 χ₃)`: the sum over the line of the two
+  extensions `(χ₁ a; 0 ρ₂)` and `(χ₁ b; 0 χ₃)`.
+- `resSplit_iff_decouple`: with a block-diagonal quotient the Sylvester equation splits by columns.
+  So "no stable complement to the line" means that **`a` is non-split or `b` is non-split**.
+
+**Theorem** (`klingen_ribet`, conclusion `KlingenRibet`).
+- **Hypotheses.** `ρ : G → GSp(kForm J₀ 1)(O)` with multiplier `ν`, reduction stabilising `k·e₀`,
+  and `b·(0 E_{0j}; 0 0)` in the `O`-span with `b ≠ 0`.
+- **Conclusion.** There are `e` and `P` such that:
+  - `det P = ϖᵉ` and `PᵀJP = kForm J₀ ϖᵉ`;
+  - `σ = P⁻¹ρP` is a similitude of `kForm J₀ ϖᵉ` with the same `ν`;
+  - the reduction keeps the line and its character, with `d̄ = 0` and `ᾱδ̄ = ν̄`, and has no stable
+    complement to the line;
+  - for `e ≥ 1`, `c̄ = 0` and the dichotomy holds.
+- **Variants.**
+  - `klingen_ribet_of_span_eq_top`: from `K[ρ(G)] = M(K)`.
+  - `klingenMonoid`, `klingenMonoid_hyps`: the Klingen congruence monoid `{M ∈ Sp(J)(O) : C̄ = 0}`
+    contains the transvection `(1 E; 0 1)` (`transvection_symplectic`, valid for every `J₀`).
+  - `klingen_ribet_witness`, `klingen_ribet_witness_genusTwo`: that monoid satisfies every
+    hypothesis.
+
+**The genus-two side of §7.4–§7.5 has the Klingen shape.**
+- DPRT Theorem 11.6 reads `λ_F(p) ≡ a_p(g) + p + p⁴ (mod 13)` for `F ∈ S_{3,2}(P(42))` and
+  `g = 42.6.a.d`. So the reduction of the 4-dimensional representation of `F` has
+  semisimplification `ε̄ ⊕ ρ̄_g ⊕ ε̄⁴`. The two characters multiply to `ε⁵`, the multiplier for
+  `(k, j) = (3, 2)`.
+- This is the Klingen shape `1 + 2 + 1`, not the Siegel shape `2 + 2` of §7.8.
+- Theorem 11.5 is of Harder type for `(k, j) = (7, 2)`. Harder's form
+  `a_p(g) + p^{k−2} + p^{j+k−1}` gives `p⁵ + p⁸` there. That was obtained by applying the formula,
+  not re-read in DPRT.
+- In both, the two characters are `ε^{k−2}·(1 ⊕ ε³)`: the residual `1 ⊕ χ̄³` of 11.4.a.a and 5.4.a.a
+  (§7.6), shifted by `ε^{k−2}`. This is consistent with DPRT's proofs, which build the Yoshida lift
+  from the weight-4 form.
+- **Reading of the dichotomy here.**
+  - The corner class `b` is an extension between `ε^{k−2}` and `ε^{k+1}`. It is of the same type as a
+    twist of the rank-one class that §7.7's walk gives for the weight-4 congruence.
+  - The middle class `a` is an extension of `ρ̄_g` by a character, the Bloch–Kato type class that
+    Harder's congruence predicts.
+  - This is a reading of shapes. The Galois representation of `F` is not in Lean, and the
+    paramodular level `P(42)` or `P(5)` of `F` is automorphic: it is not claimed to be the level of
+    the Galois-side lattice.
+
+**Relation to the literature.**
+- **Saito–Kurokawa lifts have the same Galois shape.** Their spinor representation is `ρ_f` between
+  two characters whose product is the multiplier.
+  - Brown, *Saito–Kurokawa lifts and applications to the Bloch–Kato conjecture*, Compositio Math.
+    143 (2007), 290–322 (arXiv:math/0512279; abstract and summary read, body not read).
+  - It proves a congruence between the Saito–Kurokawa lift of `f` and a non-lift `F`. It then
+    produces a non-zero element of `H¹_f(ℚ, W_f(1 − k))`.
+  - If local conditions exclude the corner class `b`, the dichotomy leaves `a`, a class of that
+    type. Whether Brown's argument runs through such a dichotomy is not checked.
+- **Klingen–Eisenstein congruences have the Galois shape of §7.8.** The automorphic Klingen
+  parabolic gives Eisenstein series whose spinor representation is a sum of two twists of `ρ_f`:
+  the shape `2 + 2`.
+  - Urban, *Selmer groups and the Eisenstein–Klingen ideal*, Duke Math. J. 106 (2001)
+    (arXiv:math/9803171; abstract read).
+  - It uses such congruences towards the adjoint Selmer group.
+- **Why the shapes swap.** The dual group of `GSp₄` is `GSp₄`, with the Siegel and Klingen
+  parabolics exchanged. Saito–Kurokawa lifts are CAP for the Siegel parabolic and meet the Galois
+  Klingen shape. Klingen–Eisenstein series meet the Galois Siegel shape. (The CAP description is the
+  standard one for Piatetski-Shapiro, *On the Saito–Kurokawa lifting*, Invent. Math. 71 (1983),
+  309–338; the paper was not read.)
+- Sudarshan (arXiv:2610.19434, abstract read) works through the building of `GSp₂ₙ(ℚ_p)`.
+  - For `e = 1` the paramodular lattice is a vertex of that building. In genus two it is the
+    non-special one, and its stabiliser `K(ϖ)` is maximal compact.
+  - For `e ≥ 2` the lattice is not a vertex, and the walk leaves the vertex set.
+
+**What exists.** Searched 5 Dec 2026:
+- grep for `paramodular` and `Klingen` over TauCeti, `tau-track/TauTrack` and `docs/`. The hits are
+  prose only: `ElevenFourFricke` (Schmidt's rule), `Siegel/FundamentalDomain` (Klingen's book),
+  `S62/SiegelEisenstein`, TauCeti `QuadraticCompanion` (the Klingen operator), and S73-PLAN,
+  GENUS-TWO-GOALS, STRUCTURES.
+- octo over Mathlib for "paramodular group stabilizer of a lattice" and "Klingen parabolic"; top hits
+  `ModularGroup.stabilizer_I` and `PSL.iwasawaT`, neither relevant.
+- No Lean statement on paramodular lattices or a Klingen Ribet lemma was found.
+
+**Open.**
+- Ribet's lemma for a general isotropic `r`-plane (`r + (2l − 2r) + r`). The correction needs the
+  `r × r` corner of `Y` to be symmetric, so averaging returns (`2 ≠ 0`). The Siegel case is `r = l`
+  and the Klingen case `r = 1`.
+- The Galois representation of `F` and the classes `a`, `b` for DPRT's `F`. They need the
+  four-dimensional representations of genus-two forms (Taylor, Laumon, Weissauer), which are not in
+  Lean.

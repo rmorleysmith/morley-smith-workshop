@@ -6823,3 +6823,41 @@ Done in Lean, standard axioms only (`S73/SiegelWalk.lean`):
 
 Sudarshan (arXiv:2610.19434, abstract read) treats `GSp₂ₙ(ℤ_p)`, `p` odd, through the building, with
 extension graphs among multiplicity-free residual factors.
+
+### S73: Ribet's lemma for the Klingen parabolic (5 Dec 2026)
+
+The walk of the Siegel section for a line, with the lattices identified. Setting: coordinates
+`(e₀ | W | e_∞)` and the form `J = kForm J₀ 1 = (0 E; −Eᵀ J₁)`, with `E = (0 ⋯ 0 1)`,
+`J₁ = (J₀ 0; 0 0)` and `J₀` alternating and unimodular. `ρᵀJρ = νJ`, and the reduction stabilises
+`k·e₀`. No `2 ≠ 0` is needed.
+1. **The walk is unchanged.** Take `n = {e₀}` and `m = W ⊕ {e_∞}` in `block_ribet`. It gives `e` and
+   `Y = (x, z)` with `P = (ϖᵉ Y; 0 1)`, and the walk `τ = P⁻¹ρP` has non-split reduction.
+2. **Gram matrix.** `PᵀJP = (0 ϖᵉE; −ϖᵉEᵀ J₁ + YᵀE − EᵀY)`, and `YᵀE − EᵀY = (0 xᵀ; −x 0)`.
+3. **Correction.** Let `N = (1 v; 0 1)` with `J₀v = −xᵀ`. Then `EN = E`, `vᵀJ₀ = x` (transpose and use
+   `J₀ᵀ = −J₀`), and `xv = vᵀJ₀v = 0` (the diagonal of `J₀` is zero: pair the terms `(i, j)` and
+   `(j, i)`). Multiplying out, `Nᵀ(J₁ + YᵀE − EᵀY)N = J₁`. So `P′ = P·(1 0; 0 N)` has
+   `P′ᵀJP′ = kForm J₀ ϖᵉ` and `det P′ = ϖᵉ`.
+4. **Transport.** `σ = (1 0; 0 N⁻¹) τ (1 0; 0 N)` satisfies `ρP′ = P′σ`. Its Gram relation
+   `σᵀ(P′ᵀJP′)σ = ν(P′ᵀJP′)` is formal. A splitting `X̄` for `σ` gives the splitting `X̄N̄⁻¹` for `τ`.
+5. **Shape.**
+   - The lower-left block of `σ` is `ϖᵉC′` with `C̄′ = 0`.
+   - In the `(e₀, ·)` row of `σᵀJ_eσ = νJ_e` every term carries `ϖᵉ`. Cancel it and reduce:
+     `ᾱ(ĒD̄) = ν̄Ē`, so `d̄ = 0` and `ᾱδ̄ = ν̄`.
+   - For `e ≥ 1` the `(m, m)` block reduces to `D̄ᵀJ̄₁D̄ = ν̄J̄₁`. Its blocks give
+     `D̄₀ᵀJ̄₀D̄₀ = ν̄J̄₀`, so `D̄₀ᵀJ̄₀` is invertible, and `D̄₀ᵀJ̄₀c̄ = 0` gives `c̄ = 0`.
+6. **Decoupling.** If `D̄ = (D̄₀ 0; 0 δ̄)`, then `β̄ + ᾱX̄ − X̄D̄` with `X̄ = (x̄, z̄)` is
+   `(ā + ᾱx̄ − x̄D̄₀, b̄ + ᾱz̄ − z̄δ̄)`. So a split needs both column blocks split.
+7. **Witness.** The transvection `(1 E; 0 1)` is the lattice matrix of step 2 with `ϖ = 1`,
+   `e = 0` and `Y = E`. There `YᵀE − EᵀY = 0`, so it is symplectic for every `J₀`, and the Klingen
+   congruence monoid gives `b = 1`, `ν = 1`.
+
+Done in Lean, standard axioms only (`S73/KlingenWalk.lean`):
+- step 2: `latMat_gram`;
+- step 3: `alt_quad`, `corr_gram`, `paraLat_gram`, `det_paraLat`;
+- step 4: `bdiag_conj`, `conj_paraFun`, `similitude_of_conj`, `resSplit_of_bdiag_conj`;
+- step 5: `paraFun_blocks`, `kE_row`, `kJ₁_rel`, `para_shape`;
+- step 6: `resSplit_iff_decouple`;
+- the theorem: `klingen_ribet` (conclusion `KlingenRibet`), `klingen_ribet_of_span_eq_top`;
+- step 7: `transvection_symplectic`, `klingenMonoid_hyps`, `klingen_ribet_witness`,
+  `genusTwo_J₀`, `klingen_ribet_witness_genusTwo`.
+
