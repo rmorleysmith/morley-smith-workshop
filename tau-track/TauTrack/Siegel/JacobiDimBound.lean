@@ -33,8 +33,8 @@ import TauTrack.Siegel.JacobiDimTwelve
 
 Classical: Eichler–Zagier (1985), §3 (the Taylor development `J_{k,1} ↪ M_k ⊕ S_{k+2}`) and
 Theorem 9.3 (equality); Maass (1979), Kohnen (1980) for the Hecke relation. Here only the
-inequality, by our own coefficient argument; the dimension formula `= dim M_k + dim S_{k+2}` (and the
-lift of every newform of weight `2k − 2`) is not formalised.
+inequality, by our own coefficient argument; the equality `= dim S_k + dim S_{k+2} = dim S_{2k−2}` is
+`JacobiDimEq.lean`. The lift of every newform of weight `2k − 2` is not formalised.
 -/
 
 open Complex ModularForm Filter Topology

@@ -1034,6 +1034,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `sDefectOf_eq_zero`, `SepProperty`, `toFun_eq_of_cStar_eq_of_sep`), `Siegel/PlusSpaceFricke.lean` (`frickeComp`,
   `frickeComp_add_one`, `hasSum_frickeFamily`, `frickeComp_eq_qser`), `Siegel/PlusSpaceLevelFour.lean`
   (`sepProperty_four`, `exists_jacobiForm_of_plusCuspFormLevel_four`, `toJacobiForm_toPlusCuspFormLevel_four`).
+  Kohnen's count (5 Dec 2026): `Siegel/JacobiDimEq.lean` (`jmul`, `hasSum_jmul`, `jmul_mem`, `jacobiPair`,
+  `jacobiPair_injective`, `jacobiPair_bijective`, `finrank_jacobiCuspCoeffs`, `finrank_jacobiCuspCoeffs_eq_cuspForm`),
+  `Siegel/KohnenPlusDimension.lean` (`discComp`, `discComp_sLaw`, `exists_jacobiForm_of_mem`,
+  `mem_jacobiCuspCoeffs_iff_plus`, `finrank_plusCuspCoeffs`).
 - **Statement.**
   - `HalfIntegralLaw L n χ f`: `f(γz) = χ(d) j(γ, z)^n f(z)` on `Γ₀(L)`, with `j` the theta multiplier. Weight is
     `n/2`. Exponents add and characters multiply; sums with the same `(L, n, χ)` stay; `L ∣ L′` passes to `Γ₀(L′)`.
@@ -1104,6 +1108,13 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `γ = (−1 0; 4N −1)` and `τ = i`, through our identity `(−2Niτ)^{1/2} = gauss(−a)·j` from `θ`'s index-`N`
     decomposition. Theta-function proofs of the sign go back to Cauchy and Kronecker `[memory, not source-checked]`;
     here the sign comes from the multiplier's `ε_{−1} = i` and `√i = e(1/8)`.
+  - Kohnen's count (Lean, 5 Dec 2026): `dim S⁺_{k−½}(Γ₀(4)) = dim J^cusp_{k,1} = dim S_{2k−2}(SL₂(ℤ))` for even `k`,
+    and `J^cusp_{k,1} = M_{k−12}φ_{12,1} ⊕ M_{k−10}φ_{10,1}`. These are Eichler–Zagier's Theorem 3.5 and §9, and the
+    dimension part of Kohnen (1980), `M⁺_{k+½}(Γ₀(4)) ≅ M_{2k}` as Hecke modules `[memory]`. Our links: injectivity
+    of `(g, g′) ↦ gφ₁₂ + g′φ₁₀` by the Taylor coefficients `χ₀`, `χ₂` at `z = 0` with a leading-term induction
+    (`χ₀(φ₁₀) = 0` because `ϑ(τ, 0) = 0`); the upper bound from our own coefficient argument (`JacobiDimBound`); the
+    plus space reached through theta components. The Hecke equivariance and Shimura's correspondence of eigenvalues
+    are not formalised (GENUS-TWO-GOALS stage 5 (b), (c)).
 - **Could parallel.**
   - The monoid is the half-integral analogue of the eta monoid (key fact, 1 Dec 2026). Integral weight is the
     sub-monoid of even `n`. The square law is the map `n ↦ n + 2` given by multiplying by `θ²`, which is

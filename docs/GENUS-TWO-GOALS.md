@@ -113,7 +113,7 @@ Here "odd" means odd under the parity, and "normal derivative" means the derivat
     - The elliptic law is the quasi-periodicity of `ϑ` (`jacobiTheta₂_add_int_mul_add_int`). The expansion `φ = Σ c(4n − r²)qⁿζʳ` comes from the bijection `(M, s) ↦ (M + s², 2s) ⊔ (M + s² + s + 1, 2s + 1)` onto `ℤ²` (`thetaIdx`).
     - Both round trips are the identity: `h ↦ φ ↦ h` on coefficients (`toPlusCuspForm_toJacobiForm_coeff`) and `φ ↦ h ↦ φ` on `ℍ × ℂ` (`toJacobiForm_toPlusCuspForm`).
     - Example: `φ_{10,1}` is recovered from its `h = q³ + ⋯` (`phiTenPlus_toJacobiForm`).
-    - Not done: the maps as linear equivalences (both are linear on coefficients, but this is not stated), and the non-cusp `M⁺` (stage 2's gap). The dimension equality G5 needs is `dim J^cusp_{k,1} = dim S_{2k−2}`, so it needs stage 5 as well.
+    - Not done: the maps as linear equivalences (both are linear on coefficients, but this is not stated), and the non-cusp `M⁺` (stage 2's gap). The dimension equality G5 needs is `dim J^cusp_{k,1} = dim S_{2k−2}`; done 5 Dec 2026 in stage 5 (a).
   - Stage 4 (done). Level `4N` (`Siegel/PlusSpaceLevel.lean`) and characters (`Siegel/HalfIntegralLaw.lean`).
     - For `φ ∈ J_{k,N}` the torsion values `T_j(τ) = e(j²τ)φ(4Nτ, 2jτ)` depend only on `j mod 2N` (elliptic law, `torsionTerm_congr`). On `Γ₀(4N)` they satisfy `T_j(γτ) = (cτ + d)^k T_{ja}(τ)` (`torsionTerm_modular`), by the modular law at `(a, 4Nb; c/4N, d)` with `w = 2j(aτ + b)`. Since `a` is a unit mod `2N`, `P_N = Σ_{j mod 2N} T_j` has weight `k` on `Γ₀(4N)` with trivial character (`plusPN_modular`). Stage 1's `P` is `N = 1`, with the same two laws.
     - With `c*(D) = Σ_{μ mod 2N, μ² ≡ −D (4N)} c((D + μ²)/4N, μ)` and `h = Σ c*(D)q^D`, we get `h·θ = P_N` (`qser_cStar_mul_theta`). The proof sorts `(n, r)` by `r mod 2N` and uses the injective maps `(n, r) ↦ (4Nn − r², r + j)` (`torsionIdx`). So `h` is holomorphic (`differentiableOn_qser_cStar`), and `h(γz) = j^{2k−1}h(z)` on `Γ₀(4N)` for even `k` (`qser_cStar_smul`). The plus condition at level `4N` (`cStar_eq_zero`): `c*(D) = 0` unless `−D` is a square mod `4N`.
@@ -170,7 +170,13 @@ Here "odd" means odd under the parity, and "normal derivative" means the derivat
         - The counts: for odd `n`, `2cₙ = 2·#{x² + 2my² + 32z² = n} − #{x² + 2my² + 8z² = n}` on `ℤ³` (`two_mul_coeff_tunnellSeries`), so `cₙ = 0` exactly when Tunnell's condition holds (`coeff_tunnellSeries_eq_zero_iff`). For odd squarefree `n`, `m = 1` is the case of `n` and `m = 2` the case of `2n`.
         - Not here: Waldspurger (`cₙ²` against `L(Eₙ, 1)`) and Coates–Wiles. So the analytic side of Tunnell's criterion is in Lean, and the bridge to congruent numbers is not.
       - (iv) A Jacobi form of weight 2 and index 37 (HODGE-STATUS J). Its `h` would satisfy `HalfIntegralLaw 148 3 1`, the law of Gross's ternary theta differences, but no such `φ` is constructed.
-  - Stage 5: Kohnen's `S⁺_{k−1/2} ≅ S_{2k−2}` (large).
+  - Stage 5: Kohnen's `S⁺_{k−1/2} ≅ S_{2k−2}` (large). Owner (5 Dec 2026) left the choice between this and index 9; chosen for G5, BSD (Kohnen–Zagier) and HODGE J. Three layers:
+    - (a) The count. Done 5 Dec 2026 (`Siegel/JacobiDimEq.lean`, `Siegel/KohnenPlusDimension.lean`; PROOF-OUTLINES 47).
+      - `dim J^cusp_{k,1} = dim S_k + dim S_{k+2} = dim S_{2k−2}(SL₂(ℤ))` for every even `k` (`finrank_jacobiCuspCoeffs`, `finrank_jacobiCuspCoeffs_eq_cuspForm`), with Mathlib's level-one dimension formula (Birkbeck, `ModularForm.dimension_level_one`, `CuspForm.discriminantEquiv`).
+      - Every Jacobi cusp form of index 1 is `g·φ_{12,1} + g′·φ_{10,1}` with unique `g ∈ M_{k−12}`, `g′ ∈ M_{k−10}` (`jacobiPair_bijective`).
+      - The coefficient space of `S⁺_{k−½}(Γ₀(4))` is that of `J^cusp_{k,1}` (`mem_jacobiCuspCoeffs_iff_plus`), so it has dimension `dim S_{2k−2}` (`finrank_plusCuspCoeffs`): Kohnen's count.
+    - (b) Hecke on both sides, on coefficients: the Jacobi `T_p` (Eichler–Zagier Theorem 4.5) is Kohnen's `T_{p²}` on `h`, `c(p²D) + (−D/p)p^{k−2}c(D) + p^{2k−3}c(D/p²)`. The corpus has this formula in the Maass-lift work (`kohnenShift`, `KohnenTen`). Small.
+    - (c) The Shimura correspondence: for a Hecke eigenform `h ∈ S⁺_{k−½}` there is `f ∈ S_{2k−2}` with the same eigenvalues. This needs a lift whose image is modular (Shimura's `S_D`, the Niwa–Shintani theta lift, or Zagier's kernel), which the count alone does not give. Open; the route needs the owner's view.
   - Modular forms of weight `k − 1/2` on `Γ₀(4)`, built on Tau Ceti's theta multiplier (`TauCeti/NumberTheory/ModularForms/JacobiTheta/Multiplier.lean`: `thetaAutomorphy`, its explicit formula and square law).
   - The theta decomposition of index-one Jacobi forms.
   - The map `J_{k,1} → M⁺_{k−1/2}`, `φ ↦ Σ c(N)q^N`.

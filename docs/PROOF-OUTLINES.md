@@ -6748,6 +6748,45 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
       - `field_simp` left mismatched normal forms in the norm identities; `div_mul_cancel₀`, `mul_right_cancel₀` and
         `eq_div_iff` by hand.
 
+47. Kohnen's count: `dim J^cusp_{k,1} = dim S_{2k−2}` and `dim S⁺_{k−½}(Γ₀(4)) = dim S_{2k−2}` (`Siegel/JacobiDimEq.lean`,
+    `Siegel/KohnenPlusDimension.lean`, 5 Dec 2026). Stage 5 (a) of GENUS-TWO-GOALS.
+    - Product with a level-one form (`jmul`, `hasSum_jmul`, `jmul_mem`): for `g = Σ a(m)qᵐ ∈ M_j` and `d` in
+      `jacobiCuspCoeffs k`, `g·φ` has coefficient `d′(N) = Σ_{m ≤ N} a(m)·d(N − 4m)`, since `qᵐ·q^{n}ζʳ` keeps
+      `4n − r²` shifted by `4m`. Cauchy product of two absolutely summable families (`summable_mul_of_summable_norm`,
+      `HasSum.mul`), reindexed by `((n, r), m) ↦ (m, (n − m, r))`, then summed on fibres (`HasSum.prod_fiberwise`);
+      the fibre sum is finite because `d` vanishes at `D ≤ 0`. The `S`-law of `g·φ` is the product of the two
+      `S`-laws (`modularForm_ofComplex_S`). So `(g, g′) ↦ gφ_{12,1} + g′φ_{10,1}` is a linear map
+      `M_{k−12} × M_{k−10} → jacobiCuspCoeffs k` (`jacobiPair`).
+    - Injectivity by Taylor coefficients at `z = 0` (`jAfin`, `jBfin` = `χ₀`, `χ₂`): both are multiplicative,
+      `χ(gφ) = g·χ(φ)` as Cauchy products (`jAfin_jmul`). Leading terms: `χ₀(φ₁₂) = 12q + …` (from `d(3) = 1`,
+      `d(4) = 10`); `χ₀(φ₁₀) = 0` because `ϑ(τ, 0) = 0` (terms `n` and `−1 − n` cancel); `χ₂(φ₁₀) = −8π²q + …`.
+      If `gφ₁₂ + g′φ₁₀ = 0`, then `χ₀` gives `g·χ₀(φ₁₂) = 0`, so `g = 0` by a leading-term induction
+      (`eq_zero_of_conv_eq_zero`: `A(n) = 0` for `n ≤ 0`, `A(1) ≠ 0`, every convolution zero, so every `a(m) = 0`);
+      then `χ₂` gives `g′ = 0` the same way.
+    - Dimension: the upper bound `dim J^cusp_{k,1} ≤ dim S_k + dim S_{k+2}` was `JacobiDimBound.lean`; injectivity
+      gives `≥`, with `dim M_{k−12} = dim S_k` and `dim M_{k−10} = dim S_{k+2}` from Mathlib's level-one formula
+      (`ModularForm.dimension_level_one`, `levelOne_neg_weight_rank_zero`, `CuspForm.discriminantEquiv`). Then
+      `dim S_k + dim S_{k+2} = dim S_{2k−2}` by the explicit level-one count (`finrank_jacobiCuspCoeffs_eq_cuspForm`).
+      Equal dimensions make `jacobiPair` bijective: the structure theorem.
+    - Plus space (`KohnenPlusDimension.lean`): for `d ∈ jacobiCuspCoeffs k`, the theta components
+      `b_μ(D) = d(D)` (`D ≡ −μ² mod 4`) form a `CompData 1` (`discComp`), whose `S`-law follows from the `S`-law of
+      the function by independence of `θ_{1,0}`, `θ_{1,1}` (`discComp_sLaw`); `CompData.toJacobiForm` then gives a
+      `JacobiForm k 1`, and stage 2's `toPlusCuspForm` a plus cusp form with coefficient `d`. Conversely stage 2's
+      `discPart_mem_jacobiCuspCoeffs`. So `jacobiCuspCoeffs k` is the coefficient space of `S⁺_{k−½}(Γ₀(4))`
+      (`mem_jacobiCuspCoeffs_iff_plus`, `k = 2m ≥ 4`), of dimension `dim S_{2k−2}` (`finrank_plusCuspCoeffs`).
+    - Classical: Eichler–Zagier Theorem 3.5 and §9 (the structure theorem, `J_{k,1} ≅ M⁺_{k−½}`); Kohnen (1980)
+      (`M⁺_{k+½}(Γ₀(4)) ≅ M_{2k}` as Hecke modules) `[memory]`. Our links: the count by Taylor coefficients `χ₀`,
+      `χ₂` and the leading-term induction, and the plus space reached through theta components (stages 2–3).
+      Not here: Hecke equivariance (stage 5 (b)) and Shimura's correspondence of eigenvalues (5 (c)).
+    - Pitfalls:
+      - `hG.mul hF (summable_mul_of_summable_norm …)` hit a `whnf` timeout; `set` the two families and pass
+        `(f := …) (g := …)` explicitly.
+      - `convert hasSum_sum_of_ne_finset_zero …` leaves `(SummationFilter.unconditional ℕ).LeAtTop`; `infer_instance`.
+      - `ring` silently falls back to `ring_nf` (an info message with no location); find it by replacing `ring` with
+        `ring1` in a scratch copy, then rewrite the exponent explicitly.
+      - Theorems named `CompData.X` make `jc` resolve to `CompData.jc`; use names outside the namespace (`discComp`).
+      - `ModularGroup.denom_S` (not `denom_S`); `Complex.exp_natCast_mul` (not the deprecated `exp_nat_mul`).
+
 ## S73 (b): dyadic shell model — energy identity and the moment blow-up step (4 Dec 2026)
 
 File `tau-track/TauTrack/S73/DyadicShell.lean`. Model (Desnyansky–Novikov / Katz–Pavlović /
