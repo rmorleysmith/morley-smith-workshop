@@ -7372,6 +7372,41 @@ Done in Lean: all of the above, named in STRUCTURES 1.51.
 
 Done in Lean: all of the above, named in STRUCTURES 1.52.
 
+## S73 round 4: `Ext¹` by the cobar complex; power sums, Adams, group `H¹` (5 Dec 2026)
+
+`S73/CobarExt.lean`, `S73/LambdaExt.lean`, `S73/GroupExt.lean`; S73-PLAN §8.8, STRUCTURES 1.53.
+
+1. **`d¹d⁰ = 0`.** `d¹(g − h) = g ⊗ (g − h) − (g ⊗ g − h ⊗ h) + (g − h) ⊗ h = 0` for grouplike
+   `g, h` (`abel`).
+2. **Cocycles are skew-primitives.** `d¹x = 0` iff `Δx = g ⊗ x + x ⊗ h`. Mathlib's
+   `isSkewPrimitiveElem_iff_comul_eq_tmul_add_tmul` supplies `εx = 0` from `εg = εh = 1`.
+3. **`Ext¹` and its functoriality.** A quotient of the cocycles by `R(g − h)` (`comap` along the
+   inclusion), and `Submodule.mapQ` along a coalgebra map. In a bialgebra `1 − 1 = 0`, so the
+   quotient is by `⊥` (`quotEquivOfEqBot`).
+4. **Primitives of `Λ_ℚ`.** `T = μ ∘ Δ` is an algebra map. On generators `T(p_n) = 2p_n`, so
+   `T ∘ psumAlgEquiv = psumAlgEquiv ∘ aeval(2X)`. A primitive `x = psumAlgEquiv P` has
+   `Tx = 2x`, so `P(2X) = 2P`. Take homogeneous components (`IsHomogeneous.aeval_smul`):
+   `2ⁿ P_n = 2 P_n`, so `P_n = 0` for `n ≠ 1`, and `P = P_1` lies in
+   `homogeneousSubmodule 1 = span (range X)` (Mathlib). Map back.
+5. **Basis.** `linearIndependent_X` transported by the linear equivalence `psumAlgEquiv`, then
+   `Basis.span` and the two equivalences.
+6. **Adams operations.** `ψⁿ = psumAlgEquiv ∘ rename(r ↦ n(r + 1) − 1) ∘ psumAlgEquiv⁻¹`. The
+   counit and comultiplication squares are algebra maps, checked on power sums
+   (`algHom_ext_of_stablePsum`); then `BialgHom.ofAlgHom`. Composition: `n(r + 1) − 1 + 1 =
+   n(r + 1)` for `n ≠ 0`.
+7. **`𝒪(G)`.** Finite group: factorisations `(a, a⁻¹m)`. The functional `ev2 a b` (`x ⊗ y ↦
+   x(a)y(b)`) satisfies `ev2 a b (Δf) = f(ab)`, checked on the basis: `∑_c [c = a][c⁻¹m = b] =
+   [m = ab]`. Tensors are separated by the `ev2 a b` through Mathlib's
+   `finsuppTensorFinsupp'`.
+8. **Cocycles, coboundaries, `H¹`.** Apply `ev2 a b` to `Δc = ψ ⊗ c + c ⊗ 1` for one direction
+   and separation for the other. `d₀₁x = (ψ − 1)x`. `H1π` and the `Ext¹` class map are both
+   surjective from the cocycles with the same kernel, so `quotKerEquivOfSurjective` twice gives
+   `H¹ ≅ Ext¹`.
+9. **Ribet.** `ribet_class` gives a cocycle with `H1π z ≠ 0`. Step 8 turns it into a nonzero
+   `Ext¹` class.
+
+Done in Lean: all of the above, named in STRUCTURES 1.53.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

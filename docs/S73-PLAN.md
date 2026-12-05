@@ -1384,3 +1384,87 @@ isogeny.
    between pairs of strands, each chord one of the four curves. This is the precise form of
    "four curves give everything" for `n` strands.
 
+
+### 8.8 `Ext¹` by the cobar complex: power sums, Adams operations, Ribet classes (5 Dec 2026)
+
+Handover from the S74 session (5 Dec 2026): on the owner's word, the Hopf-algebra and `Ext¹` work
+of the corpus is done here. Lean, standard axioms, no `sorry`; three files.
+
+**1. `S73/CobarExt.lean`: the cobar complex in low degree.** For grouplike `g, h` in a coalgebra
+`C`, `R --d⁰--> C --d¹--> C ⊗ C` with `d⁰r = r(g − h)` and `d¹x = g ⊗ x − Δx + x ⊗ h`.
+- `cobarD1_comp_cobarD0`: `d¹d⁰ = 0`. `ker_cobarD1`: the cocycles are Mathlib's
+  `(g, h)`-skew-primitives. `sub_mem_skewPrimitive`: `g − h` is one.
+- `Ext1 R g h` = cocycles modulo `R(g − h)` = `Ext¹_C(R_h, R_g)`: an extension with coaction
+  `e₂ ↦ e₂ ⊗ h + e₁ ⊗ a` is coassociative iff `a` is `(g, h)`-skew-primitive, and a change of
+  basis moves `a` by a multiple of `g − h`. This is the TODO of Mathlib's
+  `RingTheory/Coalgebra/Primitive.lean`.
+- `Ext1.map`, `Ext1.map_comp`, `Ext1.map_id`: functoriality along coalgebra maps.
+- `ext1OneEquiv`: in a bialgebra `g = h = 1`, so `Ext¹(R, R) = Prim(B)`.
+
+**2. `S73/LambdaExt.lean`: the symmetric functions.**
+- `skewPrimitive_one_eq_span`: **the primitives of `Λ_ℚ` are the span of the power sums.** The
+  proof uses `μ ∘ Δ`, an algebra map doubling each `p_n`. In `Λ_ℚ = ℚ[p₁, p₂, …]` it is
+  `P ↦ P(2p)`, which multiplies the part of degree `d` in the `p`'s by `2^d`. A primitive has
+  `μΔx = 2x`, so only `d = 1` survives.
+- `ext1BasisPsum`: `Ext¹_Λ(ℚ, ℚ)` has basis `p₁, p₂, …`.
+- `adams`, `adamsBialgHom`, `adams_one`, `adams_comp`: the Adams operation `ψⁿ`
+  (`p_k ↦ p_{nk}`) is a bialgebra map, `ψ¹ = id`, `ψᵐψⁿ = ψ^{mn}`. `ext1_adams_basis`: on
+  `Ext¹` it sends `[p_k]` to `[p_{nk}]`.
+
+**3. `S73/GroupExt.lean`: group cohomology as comodule `Ext¹`.** For a finite group `G` the
+decomposition coalgebra of §8.6 (`Δe_m = ∑_{ab = m} e_a ⊗ e_b`) is `𝒪(G)`, the functions on `G`:
+`ev2_comul` says `(Δf)(a, b) = f(ab)`. The construction that gave the Dirichlet algebra for `ℕ+`
+gives `𝒪(G)` for a finite group.
+- `isGroupLike_charElem`: characters `ψ : G →* κ` are grouplike.
+- `mem_cocycles₁_iff_mem_skewPrimitive`: Mathlib's 1-cocycles of `κ(ψ)` (S74's `charRep ψ`) are
+  the `(ψ, 1)`-skew-primitives. The cocycle law `c(ab) = ψ(a)c(b) + c(a)` is `Δc = ψ ⊗ c + c ⊗ 1`
+  in coordinates. `mem_coboundaries₁_iff`: the coboundaries are `κ(ψ − 1)`.
+- `h1EquivExt1`, `h1EquivExt1_H1π`: `H¹(G, κ(ψ)) ≅ Ext¹_{𝒪(G)}(κ, κ_ψ)`.
+- `ribet_ext1`: for finite `G`, S74's Ribet class (`GaloisSelmer/RibetClass.lean`, imported
+  read-only) is a nonzero comodule `Ext¹` class: the reduction of the walk lattice is a non-split
+  extension of `𝒪(G)`-comodules.
+
+**Reading.**
+- *Characters and primitives of `Λ`.* A character of `Λ` is an Euler factor (§8.7), and a
+  primitive is an infinitesimal character, a derivation at the counit. On the Euler factor with
+  Satake parameters `α, β`, `p_n ↦ αⁿ + βⁿ`, the coefficient of `Xⁿ/n` in
+  `log 1/((1 − αX)(1 − βX))`. So `Ext¹_Λ(ℚ, ℚ)` has the von Mangoldt coordinates as basis:
+  `−L′/L = ∑ Λ_f(n)n^{−s}` with `Λ_f(pⁿ) = (αⁿ + βⁿ) log p`, `Λ = μ ⋆ D_log ζ` of DICTIONARY §14.
+  Newton's identity `log H(X) = ∑ p_n Xⁿ/n` is the logarithm from characters to primitives.
+- *Adams operations.* On characters `ψⁿ` raises the Satake parameters to the `n`-th power. This is
+  the Euler factor at a prime of residue degree `n` over the base, Frobenius `F_n` on the big Witt
+  vectors. Witt.lean's Verschiebung `V_n` is the other half, induction from degree `n`, with
+  `F_nV_n = n`.
+- *Tannakian reading.* For a finite quotient `G` of `Gal(ℚ̄/ℚ)` through which `ρ̄` factors,
+  representations of `G` are `𝒪(G)`-comodules, and `H¹` is comodule `Ext¹`. Restriction to a
+  decomposition or inertia group is `Ext1.map` along `𝒪(G) → 𝒪(H)`. The cycle class map is a
+  realisation functor of the same kind, and mixed Tate motives are comodules over a graded Hopf
+  algebra (Deligne–Goncharov 2005, Brown 2012), whose `Ext¹` holds the classes of `K`-theory. For
+  `V_f` of weight 4 the motivic side is conjectural (Bloch–Kato, Beilinson).
+
+**Links that reached classical results.**
+- The §8.6 coalgebra, specialised to a finite group, gave `H¹ = Ext¹_{𝒪(G)}` (Jantzen I.4
+  `[memory]`).
+- The doubling map `μΔ` gave "the primitives of `Λ_ℚ` are the power sums" (Geissinger 1977,
+  Zelevinsky 1981, Macdonald I.5 `[memory]`).
+- The power-sum presentation gave the Adams operations and their composition law (Adams 1962;
+  on `Λ`, Hazewinkel `[memory]`).
+
+**Not done.**
+- Profinite `G`: S74's `extFun_eq_of_dvd` inflates the Ribet class from the finite image in
+  `GL₂(O/ϖ det P)`, but `ribet_ext1` is stated for finite `G`, and inflation is not formalised.
+- Higher `Ext` (cobar `d²`), and the coalgebra map `𝒪(G) → 𝒪(H)` of a group map `H → G`.
+
+**Proposed next (5 Dec 2026, not agreed).**
+- **(A) Hopf invariant one by Adams operations** (handover item 4). `X = S^{2n} ∪_f e^{4n}`, where
+  `f` is the attaching map; the Hopf fibrations give `n = 1, 2, 4`. `K̃(X)` has basis `x, y` with
+  `x² = hy` (`h` the Hopf invariant), `ψᵏx = kⁿx + μ_k y` and `ψᵏy = k^{2n}y`. Then
+  `ψ²ψ³ = ψ³ψ²` and `ψ²x ≡ x² mod 2` force `n ∈ {1, 2, 4}` when `h` is odd (Adams–Atiyah 1966).
+  The step is algebra, and `adams_comp` is the `Λ` form of the commutation used.
+  `K⁰(BU) ↔ Λ` (`H_*(BU; ℤ) ≅ Λ` as Hopf algebras) is the classical bridge, cited.
+- **(B) Restriction and local conditions.** `𝒪(G) → 𝒪(H)` for `H → G`, inflation from a finite
+  quotient, and S74's local conditions (`res_D`, `res_I`) as `Ext1.map`.
+- **(C) Adams' `h_i`.** `Ext¹` over the dual Steenrod algebra `A_*` is spanned by the classes of
+  the primitives `ξ₁^{2^i}`, and Adams (1960) showed that `h_i` survives only for `i ≤ 3`. This
+  needs Milnor's `A_*` as a Hopf algebra, which is not yet in our libraries (to be checked by
+  listing).
