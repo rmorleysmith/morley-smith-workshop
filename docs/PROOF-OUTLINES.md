@@ -7720,7 +7720,25 @@ Done in Lean: all of the above, named in STRUCTURES 1.58–1.59.
     `galEquivZMod⁻¹(−1)` (`j` odd); `F₀ ≤ ℚ_S` by `le_maxUnramifiedOutside_iff` and `isUnramifiedAt_of_natCast_notMem`.
     Local orders transported by `natCard_H1_charMod_congr` (`subst`). Equality: `ℓ • c = 0` in `H¹` (`CharP.cast_eq_zero`
     on the cocycle), so `addOrderOf c = ℓ` divides `#Sel ≤ ℓ`.
+47. **Any residue field** (5 Dec 2026). The examples take `κ` with `[CharP κ ℓ]`, `#κ = ℓ`. Herbrand's hypothesis for
+    `κ`-valued maps: `stickelbergerScalar_map` along `φ = ZMod.castHom (dvd_refl ℓ) κ`, then `ZMod.castHom_injective`.
+    `δ`: `Ring.neg_one_ne_one_of_char_ne_two` with `ringChar.eq κ ℓ`.
+48. **Trace and determinant** (`RibetSelmerOrder.lean`). `(a − 1)(d − 1) = ad − (a + d) + 1 = 0` by `linear_combination`.
+    If `a x ≠ 1` and `d y ≠ 1` then `d x = 1` and `a y = 1`; at `xy` one of `a(xy) = a x`, `d(xy) = d y` is not `1`.
+    Then `a = χ ∧ d = 1` or the reverse by cancelling in the trace.
+49. **The join.** `extChar (res g) = ā(g) d̄(g)⁻¹` (`extChar_apply`, `galRepS_resS`). With `ā = ω^j`, `d̄ = 1`: the walk's
+    `ψ` is `ω^j` on `G_ℚ`, so the bound applies to `extChar`, and `natCard_eq_of_le_of_ne_zero` with the nonzero Ribet
+    class gives `#H¹ = ℓ`. With `ā = 1`, `d̄ = ω^j`: `ψ = ω^{j′}`, `j + j′ = ℓ − 1`
+    (`ZMod.units_pow_card_sub_one_eq_one`). `ribet_class_mem_selmerH1` with `L = strictAtCond` (`⊥` at `ℓ`, `⊤` elsewhere;
+    `hord` at `ℓ`, `ite_eq_right` elsewhere) and `natCard_selmerH1_eq_of_mem`.
+50. **Whole `H¹`.** `ω³`: the Selmer bound with `L = ⊤`, then `selmerH1_top`, `AddSubgroup.card_top`. `ω⁻³`:
+    `natCard_selmerH1_le (L := strictAtCond) (L' := ⊤) v₀`; away from `v₀`, `⊤ ≤ L v` by `ite_eq_right` and
+    `natGenerator_injective`; the local factor is `ℓ` by `natCard_H1_charMod_congr` and `natCard_H1_ell13_cycloPow`.
 - Pitfalls:
+  - `obtain ⟨…⟩ := ribet_class_mem_selmerH1 …` needs about 300 000 heartbeats at `whnf`; `have h := …` is fast.
+    A type mismatch inside a hypothesis lambda (`le_top` for `⊤ ≤ L v`) also surfaced as a `whnf` timeout at the
+    declaration. Bisect with `sorry`, and pass `(ψ := ψ)` explicitly to `natCard_selmerH1_le` and `strictAtCond`.
+  - `if_pos`/`if_neg` are deprecated at this toolchain: `ite_eq_left`/`ite_eq_right`.
   - `natCard_H1_eq_mul` wants `Kv : Type`, `[FinitePadicExtension Kv p]`; the completions of `ℚ` get it from TauCeti's
     `instFinitePadicExtensionAdicCompletion` with `p = natGenerator v`.
   - `padicEquiv` needs the `Algebra ℚ` instance pinned: `let : Algebra ℚ (v.adicCompletion ℚ) :=

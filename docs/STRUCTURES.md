@@ -1386,6 +1386,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `GaloisSelmer/HerbrandSelmer.lean` (`cocycleField`, `isAdmissibleModulus_one_of_locallyTrivial`,
     `H1_eq_zero_of_locallyTrivial`, `natCard_selmerH1_le_of_herbrand`, `natCard_selmerH1_le_cycloPow`,
     `natCard_selmerH1_five_four_three`, `_five_four_nine`, `_eleven_four_three`, `_eleven_four_fiftySeven`).
+  - The join (5 Dec 2026): `GaloisSelmer/RibetSelmerOrder.lean` (`diag_eq_or_eq_of_trace_det`, `ribet_natCard_H1_eq`,
+    `ribet_natCard_selmerH1_eq`, `natCard_H1_five_four_three_le`, `natCard_H1_five_four_nine_le`, `ribet_five_four`,
+    `ribet_eleven_four` and siblings; cab2f7c, 896ed30).
 - **Statement.**
   - For `σ` with reduction `(ā b̄; 0 d̄)`, `b̄(gh) = ā(g)b̄(h) + b̄(g)d̄(h)`, so `c = b̄/d̄` is a 1-cocycle of `k(ā/d̄)`. It is a
     coboundary `ψx − x` exactly when `b̄ = −x(d̄ − ā)`, which is S73's `ResSplit` (1.44).
@@ -1435,6 +1438,11 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     nonzero. So the strict Selmer group is zero, and relaxing one place gives `#Sel ≤ #H¹(ℚ_{v₀}) = ℓ`. For both examples
     and both twists the Selmer group of the Ribet class is a line (S74 §3g). The order of the full `H¹(G_{ℚ,S})` is not
     needed for this.
+  - Trace and determinant alone fix the twist: `(ā − 1)(d̄ − 1) = 0` pointwise, and a group is not a union of two proper
+    subgroups. So `ψ = ā/d̄` is `χ` or `χ⁻¹`, with no reducibility argument. For `ψ = ω³` the local `H¹` at `q` vanishes,
+    so relaxing everywhere loses nothing, and the same bound gives the whole `H¹(G_{ℚ,S}, k(ω³))`: a line, the value from
+    Tate's global Euler characteristic, here without it. For `ω⁻³` one more relaxed place gives `≤ ℓ²`, the upper half
+    of the expected plane (S74 §3h).
 - **Classical link.** The passage from a non-split extension to `H¹` and the unramified condition away from `ℓN` are
   Ribet (1976) and standard since `[memory]`; see Bellaïche–Chenevier (2009) for higher rank. A link that reached a
   classical result: the Frobenius criterion plus FL and Herbrand gives the necessity half of Billerey–Menares' Theorem 1
@@ -1446,7 +1454,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   are Bloch–Kato's and Mazur–Rubin's; `#H¹_ur = #H⁰` is classical (Serre, *Galois cohomology* II.5.5 `[memory]`) and is
   TauCeti's theorem here. The step from a vanishing eigenspace to a vanishing Selmer group is Herbrand's half of Herbrand–Ribet read
   cohomologically (Washington §6.3 `[memory]`); the Selmer lines are the Greenberg–Wiles prediction. Our link reaches the
-  exact order with one relaxed place and no Poitou–Tate.
+  exact order with one relaxed place and no Poitou–Tate. It also reaches the global value `dim H¹(G_{ℚ,S}, k(ω³)) = 1`
+  (Tate's global Euler characteristic with `H² = 0`) this way.
 - **Could parallel.**
   - The same reading for the `GSp₄` walks (1.45–1.48): the off-diagonal block of a non-split Klingen or Siegel lattice
     should be a cocycle with values in `Hom` between the Levi blocks. That is the shape of the genus-two Selmer classes of

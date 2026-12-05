@@ -186,6 +186,9 @@ Here "odd" means odd under the parity, and "normal derivative" means the derivat
     - a grep for `halfIntegral|HalfIntegral|half-integral|plusSpace|PlusSpace|shimuraLift|thetaMultiplier` over Mathlib, Tau Ceti and TauTrack;
     - an octo query ("modular forms of half-integral weight theta multiplier Gamma0(4)").
     - No type of half-integral-weight modular forms was found; the multiplier exists.
+    - 5 Dec 2026, outside our dependencies: DeepMind's PaperLib has `HalfIntegralCuspForm` on `Γ₀(4N)` with a Fricke
+      functional equation, and Eichler–Zagier's theta decomposition. It has no plus space, no Shimura map, no
+      Waldspurger and no Yoshida lift. Its Gritsenko lift is on coefficients (`docs/PAPERLIB-SCAN-2026-12-05.md` §4).
 - **P3 — the first non-lift (large).**
   - `dim S₂₀(Γ₂) = 3` and the non-lift's `λ(2)` as a theorem (SIEGEL-EIGEN-ROUTE: D, then C).
   - This gives the first degree-4 L-function in Lean.

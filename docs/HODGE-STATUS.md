@@ -105,6 +105,9 @@ None of these is connected to our lattice Hodge structures, and the first two ar
    - Still missing: a map `CH^p(A) → H^{2p}(A, ℤ)`, and the analytic uniformisation `A(ℂ) = V/Λ` linking TauCeti's
      algebraic `AbelianVariety` to our lattices. That a complex subtorus is an abelian subvariety is `[source, S]`
      (`docs/S47-LIMITS.md`, W6).
+   - 5 Dec 2026: neither TauCeti (301 `cycleClass` hits) nor DeepMind's PaperLib constructs one. PaperLib's
+     `CycleClassAssignment` is a structure field defined on cycles. Its `ComplexTorus/*` is the analytic side with no
+     link to algebraic abelian varieties (`docs/PAPERLIB-SCAN-2026-12-05.md` §2).
 2. **Exterior powers** (narrowed). S47 works with Mathlib's functorial `exteriorPower.map` on `ℝ^{2g}` in every
    dimension. Open: the comparison of circle-invariance with TauCeti's type decomposition; Künneth as a functor.
    S48: on any TauCeti Hodge structure of weight `2k`, fixed by the circle is type `(k, k)`
@@ -120,7 +123,9 @@ None of these is connected to our lattice Hodge structures, and the first two ar
    for one `K`-rational polarisation of every member (`IsKRational`, `IsPolarisedBy`). Without it the input was false:
    S47's family contains non-algebraic tori (stage 15(b), finding F5).
 5. **Degenerations** (narrowed). Monodromy invariance of subtorus classes is Lean; the limiting mixed Hodge structure
-   and the theorem of the fixed part are not (`S47-LIMITS.md`, W3).
+   and the theorem of the fixed part are not (`S47-LIMITS.md`, W3). PaperLib proves Deligne's monodromy weight filtration
+   over any ring (`existsUnique_isMonodromyWeightFiltration`). Its LMHS is a predicate, with no Schmid limit and no fixed
+   part (`docs/PAPERLIB-SCAN-2026-12-05.md` §3).
 6. **The Schottky thread** (two of three closed).
    - `J⁽³⁾ = 0` now follows from the dimension fact `S₈(Γ₃) = 0` (Igusa, a named input) instead of a theta identity.
    - `J`'s coefficient ratios `1, −1, 2, 6, −12, 40` are explained by Kohnen's formula (`[script]`, S47 stage 9(b)).

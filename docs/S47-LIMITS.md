@@ -158,6 +158,13 @@ below is a place where that linear picture stops: either a class it cannot reach
     uniformisation `A(ℂ) = V/Λ` linking TauCeti's abelian varieties to our lattices.
   - Two external Lean projects have cycle class maps (Paul-Lez/HodgeConjecture; AxiomMath/MMP, into singular
     homology), on older Lean versions and not connected to lattice Hodge structures.
+  - Rechecked 5 Dec 2026 (`docs/PAPERLIB-SCAN-2026-12-05.md` §2):
+    - TauCeti at `0ebf08ec8a` has 301 `cycleClass` hits. None lands in Betti, Hodge, de Rham or étale cohomology.
+    - DeepMind's PaperLib has `CycleClassAssignment.cycleClassMap` (`HodgeStructure/CattaniDeligneKaplan.lean`). It is a
+      structure field defined on cycles, and its only instance is the trivial Hodge–Tate family.
+    - PaperLib's `ComplexTorus/*` has the analytic side (subtori, Appell–Humbert `NS`, Picard numbers, Poincaré
+      reducibility) with no link to TauCeti's `AbelianVariety`.
+    - No uniformisation beyond genus-one surfaces was found anywhere. The wall stands.
 - **What a new construction must supply.** The analytic uniformisation; a cycle class map `CH^p(A) → H^{2p}(A, ℤ)`;
   and its compatibility with Plücker vectors on abelian subvarieties. Then `abCycles ⊆ image of the cycle class map`
   would be a theorem, and `hAlgHodge` would be discharged for every cycle, not only the linear ones.
@@ -181,6 +188,13 @@ below is a place where that linear picture stops: either a class it cannot reach
 - **What a new construction must supply.** Igusa's generators (heavy) or a Lean proof of
   `Θ⁽³⁾_{E₈⊕E₈} = Θ⁽³⁾_{D₁₆⁺}` (Kneser's neighbour method); a Lean evaluation of one Fourier coefficient of `J⁽⁴⁾` (a
   finite count of root quadruples); half-integral weight forms with the plus space, for the lift.
+- **PaperLib, 5 Dec 2026** (`docs/PAPERLIB-SCAN-2026-12-05.md` §3).
+  - Proved: the explicit Kneser 2-neighbour step from `D₁₆⁺` to `E₈ ⊕ E₈` (`IntegralLattice/NeighborWalk.lean`),
+    but no theta series of degree `> 1`.
+  - Proved: a type of half-integral weight cusp forms on `Γ₀(4N)` (`ModularForms/HalfIntegral/*`), with no plus space
+    and no Shimura map.
+  - Siegel forms are definitions with no dimension theorems, and the Igusa ring is monomial counts only.
+  - TauCeti at our pin has the degree-1 identity `θ_{E₈⊕E₈} = θ_{D₁₆⁺}` (`ThetaSeries/RankSixteen.lean`).
 
 ### Pointer: the arithmetic walls (S48)
 
@@ -188,7 +202,8 @@ The Birch–Swinnerton-Dyer conjecture is row S48 (proposed). Its walls are arit
 (no construction of points, as no construction of cycles in W1); the finiteness of Ш in general; the leading-term
 formula in rank `≥ 2`. S47 hands S48 the torsion of 11a1 (stage 7(a)), `c₁₁ = 5` from the Tate curve (stage 7(e)), and
 the check `L(E, 1)/Ω = 1/5 = 1·5/5²`. TauCeti already states BSD (`TauCeti.BirchSwinnertonDyerConjecture`), so S48 maps
-our pieces onto it.
+our pieces onto it. PaperLib (5 Dec 2026) has Gross–Zagier–Kolyvagin only as a megatheorem (`gross_zagier_kolyvagin`),
+and its Kolyvagin derivatives are on cyclotomic units, not Heegner points (`docs/PAPERLIB-SCAN-2026-12-05.md` §4).
 
 ## 3. The leads, collected (`[speculation]`; the owner decides)
 

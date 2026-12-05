@@ -299,7 +299,7 @@ the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axi
     By §3a (given cited FL and Herbrand) the class satisfies neither.
   - The `χ̄³` class lies in the group that is strict at `q` (Frobenius criterion) and relaxed at `ℓ`.
 
-## 3f. Step 3 (d″): local orders of `H¹`. Done 5 Dec 2026; Selmer orders in §3g; global `H¹` orders expected, not formalised
+## 3f. Step 3 (d″): local orders of `H¹`. Done 5 Dec 2026; Selmer orders in §3g; global `H¹` orders in §3h
 
 `GaloisSelmer/LocalOrder.lean`, on TauCeti's Tate local Euler characteristic (`natCard_H1_eq_mul`) and local duality
 (`natCard_H2_eq_natCard_H0_internalHom`), with Mathlib's `modularCyclotomicCharacter`. Standard axioms, no `sorry`.
@@ -346,7 +346,8 @@ the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axi
   - What a proof needs beyond this file: the Ribet class gives `≥ ℓ`. `natCard_selmerH1_le` reduces `≤ ℓ` to the vanishing
     of everywhere-unramified `ω³` and `ω⁻³` classes, which is Herbrand's theorem for `B_10` and `B_4` at `ℓ = 13`. It is also
     the class number of the cyclic quartic field of conductor 13, whose Minkowski bound is about 7. **Done in §3g** for the
-    Selmer groups (by Stickelberger and Artin reciprocity, not Poitou–Tate); the orders of the full `H¹(G_{ℚ,S})` stay open.
+    Selmer groups (by Stickelberger and Artin reciprocity, not Poitou–Tate). For the full `H¹(G_{ℚ,S})` see §3h: the `ω³`
+    line is proved, and the `ω⁻³` group has at most `ℓ²` elements.
   - In TauCeti (listed 5 Dec 2026): no Poitou–Tate or global Euler characteristic. `grep -rli poitou` finds only mentions,
     in RootDiscr, WeilPairing/Unramified, Selmer/Isogeny/{Unramified, Comparison, Reciprocity} and MatlisGenerator.
     Present:
@@ -405,13 +406,51 @@ the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axi
   closure (9 modules) has no `megatheorem` or `sorry` by grep; not built here, `#print axioms` not run. With
   `13 ∤ B₁₀, B₄` and `61 ∤ B₅₈, B₄` its `herbrand_theorem` gives the same vanishing as `Herbrand.lean`, which we prove
   directly from TauCeti's Stickelberger relation.
-- **Not yet joined.** The examples take `ψ = ω^j` with values in `ZMod ℓ`. The Ribet class of §3e has values in the residue
-  field of `O`, through `extChar`. The identification `k ≅ 𝔽_ℓ`, with `extChar = ω^{±3}`, is §4 (e).
+- **Joined in §3h.** The examples (and the local orders of §3f) take coefficients in any field `κ` of characteristic `ℓ`
+  with `#κ = ℓ`, such as the residue field of `O`. The Stickelberger scalar is computed in `𝔽_ℓ` and passed along
+  `𝔽_ℓ ↪ κ` (`stickelbergerScalar_map`).
 - **Pitfalls met** (also in PROOF-OUTLINES):
   - `Algebra ℚ (v.adicCompletion ℚ)` has two instances: `DivisionRing.toRatAlgebra` and TauCeti's
     `instAlgebraAdicCompletion`. Stating the decomposition maps for a generic number field `K` (`SepClosureEmb`,
     `sepClosureEmbMap`) and specialising avoids the clash;
   - `IsLocallyConstant` of a cocycle needs the discrete topology of `CharMod ψ`, not of `κ`.
+
+## 3h. Step 3 (d⁗): the Ribet class pins the orders. Done 5 Dec 2026
+
+`GaloisSelmer/RibetSelmerOrder.lean` (cab2f7c, 896ed30). Standard axioms, no `sorry`.
+
+- **Trace and determinant fix the diagonal** (`eq_one_or_eq_one_of_trace_det`, `diag_eq_or_eq_of_trace_det`). Let `a`, `d`
+  be multiplicative with `a + d = 1 + χ` and `a d = χ`. Then `(a − 1)(d − 1) = 0` pointwise. A group is not the union of two
+  proper subgroups, so `a ≡ 1` or `d ≡ 1`. Hence `(ā, d̄) = (ω³, 1)` or `(1, ω³)` for the walk's diagonal residues. The
+  walk's character on `G_ℚ` is `ψ = ā/d̄` (`extChar_galRepS_restrictionS`), so `ψ = ω³` or `ψ = ω⁻³ = ω^{ℓ−1−3}`
+  (`cycloPow_mul_cycloPow_eq_one`).
+- **`ω³`: the whole `H¹` is a line.** `H¹(ℚ_q, ω³) = 0` (§3f), so the Selmer group relaxed everywhere is all of
+  `H¹(G_{ℚ,S}, k(ω³))` (`selmerH1_top`). §3g then bounds the whole group:
+  - `natCard_H1_five_four_three_le` and `natCard_H1_eleven_four_three_le` give `#H¹(G_{ℚ,S}, k(ω³)) ≤ ℓ`;
+  - with the Ribet class, `#H¹ = ℓ` (`ribet_natCard_H1_five_four_three`, `ribet_natCard_H1_eleven_four_three`).
+
+  This is the line that §3f expected from Poitou–Tate. It is reached here without Poitou–Tate.
+- **`ω⁻³`: the Selmer group strict at `ℓ` is a line.** Given an ordinary line at `ℓ`, the Ribet class lies in the Selmer
+  group strict at `ℓ` and relaxed at `q`. That group has exactly `ℓ` elements (`ribet_natCard_selmerH1_five_four_nine`,
+  `ribet_natCard_selmerH1_eleven_four_fiftySeven`). Relaxing at `ℓ` costs at most `#H¹(ℚ_ℓ, ω⁻³) = ℓ`, so the whole
+  `H¹(G_{ℚ,S}, k(ω⁻³))` has at most `ℓ²` elements (`natCard_H1_five_four_nine_le`, `natCard_H1_eleven_four_fiftySeven_le`).
+  Poitou–Tate predicts exactly `ℓ²`. The missing class is Kummer: the `ω⁴` part of the `q`-units of `ℚ(μ_ℓ)` (§3f).
+- **Together** (`ribet_five_four`, `ribet_eleven_four`). From the trace `1 + ω³` and determinant `ω³` of `ρ` mod `ϖ`, one
+  of the two conclusions holds, according to the order of the diagonal. The general forms, for any `ℓ`, `j` and any bound
+  on the target group, are `ribet_natCard_H1_eq` and `ribet_natCard_selmerH1_eq`.
+- **Hypotheses on `ρ`.** `ρ : G_ℚ → GL₂(O)` is a hypothesis, with these properties:
+  - continuity: congruence subgroups are open (`hU`);
+  - unramified outside `S` (`hSρ`);
+  - lower-left entry in `(ϖ)` (`hc`);
+  - the Eisenstein congruence, as trace and determinant mod `ϖ`;
+  - `K[ρ(G)] ∋ b·E₁₂` (`hspan`, Ribet 1977);
+  - for `ω⁻³`, an ordinary line at `ℓ` (`hord`, Wiles 1988).
+
+  All of these hold for Deligne's `ρ_f` on a suitable lattice. That is the cited bridge of §4 (e).
+- **Pitfall.** `obtain` on the `∃`-chain of `ribet_class_mem_selmerH1` needs about 300 000 heartbeats at `whnf`, whereas
+  `have h := …` alone is fast. A wrong-direction hypothesis passed to `natCard_selmerH1_le` (`le_top` where `⊤ ≤ L v` was
+  needed) also showed up as a `whnf` timeout, not as a type error. To find it, cut the proof with `sorry` and add
+  `(ψ := ψ)` explicitly.
 
 ## 4. Still open in step 3
 
@@ -424,25 +463,57 @@ the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axi
     - higher rank and exactness, which need the wild part of `O_{K̄}/p` (or `A_cris/ℓ`);
     - the comparison of the tame period with `O_{K̄}/p` as `G_{ℚ_p}`-modules.
 
-    TauCeti's `SerreWeight.lean` is combinatorial (no Galois input);
+    TauCeti's `SerreWeight.lean` is combinatorial (no Galois input). PaperLib (scan of 5 Dec 2026) has the module side:
+    - `GaloisDeformation/FontaineLaffaille/{Defs, FilteredPhiModule, CrystallineTangentDim, ExtensionCocycle}.lean` give the
+      `FLModule` category, strictness, duals and Mazur's inequality, proved;
+    - θ with principal kernel, the Galois-equivariant tilt, `B_dR⁺` and Breuil–Kisin modules are proved.
+
+    PaperLib has no realization functor to `G_{ℚ_p}`-representations and no `A_cris`, so this wall stands;
   - the local condition for the `χ̄³` class (peu ramifié or not).
 - **(d) Continuous cohomology.** Done (§3d): the class is a nonzero continuous class of `G_{K,S}`, and of `G_K` by inflation,
   in a finite group. The Selmer subgroup cut out by the local conditions of §3a–§3b is done (§3e), with the class in it. Still
   open:
   - the local orders are done (§3f), and the Selmer orders (lines, `#Sel = ℓ`) by Herbrand plus the index bound (§3g).
-    The order of the full `H¹(G_{ℚ,S}, k(ψ))` is still open: a line for `ω³`, a plane for `ω⁻³` expected (§3f), by
-    Poitou–Tate or a Kummer-theoretic count of `S`-units;
+    The full `H¹(G_{ℚ,S}, k(ψ))` is a line for `ω³` (§3h, proved). For `ω⁻³` it has at most `ℓ²` elements (§3h); the
+    lower bound `ℓ²` (a plane) is open. It needs a second class: the Kummer class of the `ω⁴` part of the `q`-units.
+    - PaperLib's `NumberTheory/GaloisCohomology/KummerSelmerCard.lean` (checked 5 Dec 2026, formal-papers `642cfe616ff9`)
+      proves `natCard_unramifiedOutsideKummerCohomology`, the Kummer count
+      `#H¹_{ur∉S}(G_F, μ_n) = #μ_n(F) · n^{|S|+#∞−1} · #Cl_S(F)[n]`. Its closure is that one file, all 8 imports exist at
+      our TauCeti pin, and a grep finds no `megatheorem` or `sorry` in it. For `k(ω⁻³)` it still needs:
+      - the `ω`-eigenspace step over `ℚ(μ_ℓ)`;
+      - inflation–restriction to `ℚ`, which is exact because `[ℚ(μ_ℓ):ℚ]` is prime to `ℓ`.
+
+      This is the nearest route to the plane.
     - DeepMind's PaperLib (`google-deepmind/formal-papers`, on Mathlib + TauCeti; read 5 Dec 2026, not built here) has an
       abstract Greenberg–Wiles formula, `Iwasawa.greenbergWiles_natCard_relax_zmod` and `_comparison_zmod` in
       `PaperLib/NumberTheory/Iwasawa/PoitouTatePairing.lean`. Global reciprocity (`SatisfiesGlobalReciprocity`) and
       Poitou–Tate exactness are hypotheses there, not theorems about `G_{ℚ,S}`. Its import closure within PaperLib (4
       modules) has no `megatheorem` or `sorry` by grep. `PaperLib/NumberTheory/Iwasawa/PoitouTate.lean` is Iwasawa-module
       algebra (characteristic ideals along exact sequences), not Galois cohomology;
+    - the wider PaperLib scan (5 Dec 2026) found the same pattern in `Iwasawa/PoitouTateEtaleGreenbergDuality/
+      {GlobalEulerPoincare, PoitouTateDuality}.lean` and `AuxiliaryPrimeSystem/GreenbergWilesDuality.lean`:
+      - `shaOneS`, `shaTwoS`, local duality and the local Euler characteristic for Tate twists are proved;
+      - Tate's global Euler characteristic is a hypothesis (`heuler`);
+      - Poitou–Tate exactness is a structure field (`range_locDual_eq_orthogonal`).
   - the local condition at `ℓ` for the `χ̄³` class (§4 (c)).
 - **(e) The examples.**
   - The S73 congruences give `ρ̄^{ss}` over `𝔽_ℓ`, while the walk needs an integral `ρ` over `O`.
   - The bridge is `ρ_f` with values in `O_{f,λ}`, cited, with `K[ρ_f(G_ℚ)] = M₂(K)` by irreducibility (Ribet 1977,
-    cited).
+    cited). §3h states the join with `ρ` as a hypothesis carrying exactly these properties.
+  - PaperLib (scan of 5 Dec 2026):
+    - `GaloisDeformation/ModularGaloisRep.lean` has `exists_galoisRep_adicCompletion` for a general newform, but as a
+      **megatheorem** (trace, determinant, unramified outside `Np`, odd, irreducible). It says nothing about the local
+      shape at `p` or at `q ∣ N`.
+    - `GaloisRepresentation/ModularNewform/NewformGaloisAssembly.lean` constructs `ρ` only in weight 2, from the Tate
+      module of an elliptic curve (`_of_ellipticCurve`), with Ribet irreducibility and an integral lattice; it is proved
+      and clean.
+    - The general weight is hypothesis-driven (`HasAlgModelAndIgusa`).
+
+    So for weight 4 (`5.4.a.a`, `11.4.a.a`) `ρ_f` stays a cited input. Using the megatheorem would only rename the hypothesis
+    and would still lack `hord`.
+
+The full PaperLib record for these walls (5 Dec 2026, both scans, absences listed) is
+`docs/PAPERLIB-SCAN-2026-12-05.md`.
 
 ## 5. Other open items, carried over from the handover (§4)
 
@@ -482,3 +553,8 @@ the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axi
     category through a ring-theoretic tame period `k[π]/(π^{p−1})`, without `A_cris` (§3c).
   - the exact Selmer orders (§3g) come from the one-place-relaxed index bound plus Stickelberger and Artin reciprocity,
     with no global Euler characteristic or Poitou–Tate; the result is the classical Greenberg–Wiles prediction.
+  - the same bound, relaxed at every place, gives the whole `H¹(G_{ℚ,S}, k(ω³))` (§3h). The result, a line, is the
+    classical value from Tate's global Euler characteristic and Poitou–Tate. For `ω⁻³` it gives the upper half (`≤ ℓ²`) of
+    the classical plane;
+  - the twist (`ω³` or `ω⁻³`) is read off from the trace and determinant alone by "a group is not a union of two proper
+    subgroups" (§3h). This is the elementary form of Ribet's choice of orientation.
