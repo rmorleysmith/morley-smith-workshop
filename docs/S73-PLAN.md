@@ -1697,6 +1697,112 @@ The owner chose proposal (A‴) of §8.10 on 5 Dec 2026.
 
 **Proposed next (not agreed).**
 - **(A⁗)** `K(ℍPⁿ) ⊂ K(ℂP^{2n+1})` for every `n`: `y^{n+1} = 0`, ψᵏ by the same Chebyshev
-  recursion, `λ_t(y) = 1 + yt/(1 + t)²` unchanged, and the basis `1, y, …, yⁿ`.
+  recursion, `λ_t(y) = 1 + yt/(1 + t)²` unchanged, and the basis `1, y, …, yⁿ`. Taken 5 Dec
+  2026: §8.12.
 - **(A″)** of §8.9, **(B)**, **(C)** of §8.8, and the four-curves choice of §8.7, are still
   open.
+
+### 8.12 `K(ℍPⁿ)` inside `K(ℂP^{2n+1})` for every `n`: the conjugation invariants (5 Dec 2026)
+
+The owner chose (A⁗) of §8.11 on 5 Dec 2026 ("continue for all n").
+
+**Scan (5 Dec 2026, listed).**
+- TauCeti `RingTheory/LambdaRing/Basic.lean`: `IsLambdaSubring`, `restrict`,
+  `PreLambdaHom.ofClosure`, `map_totalSeries_eq_of_closure`. There is nothing on fixed points of
+  an involution or descent. `Adams.lean` defines `ψ_t = −t λ_{−t}′/λ_{−t}`, a logarithmic
+  derivative, with Newton's identity; `ψᵏψˡ = ψᵏˡ` is left to special λ-rings.
+- Mathlib: `Polynomial.Chebyshev.C` (Vieta–Lucas: `C₀ = 2`, `C₁ = X`, `C_{n+2} = XC_{n+1} − C_n`)
+  with `C_mul : C_{mn} = C_m ∘ C_n`; `RingHom.eqLocus`; `mul_neg_geom_sum`;
+  `Fintype.linearIndependent_iff`.
+- grep `Chebyshev` in TauCeti: only Chebyshev's inequality (measure theory). In the corpus:
+  `ProjectiveK` (§8.11) and the "Chebyshev weight" `P₁₂(t, p)` of `Hub/TauTermByTerm.lean`
+  (read only).
+
+**Lean: `S73/QuaternionicK.lean`** (standard axioms, no `sorry`).
+- *`L⁻¹` in `K(ℂPᵐ)`*: `v m = ∑_{j ≤ m} (−x)ʲ` (`u_mul_v`), a line by twisting (`isLine_v`,
+  `isLine_v_pow`).
+- *The socle*: `xᵐ L⁻ʲ = xᵐ` (`x_pow_mul_v_pow`), and `c xᵐ = 0` forces `c = 0`
+  (`eq_zero_of_zsmul_x_pow`).
+- *`y = L + L⁻¹ − 2 = x² L⁻¹`* in `K(ℂP^{2n+1})` (`y_eq_mul`), so `y^{n+1} = 0` (`y_pow_succ`).
+  - `λ_t(y) = 1 + yt/(1 + t)²` (`totalSeries_y`).
+  - Hence `λ^{i+1}y = (−1)ⁱ(i + 1)y` (`lambda_succ_y`) and `ψ²y − y² = 4y` (`adams_two_y`), for
+    every `n`.
+- *Chebyshev.* `cheb k ∈ ℤ[Y]` satisfies `aᵏ + bᵏ = 2 + cheb k (a + b − 2)` whenever `ab = 1`
+  (`pow_add_pow_eq_cheb`). It is Mathlib's `C_k(Y + 2) − 2` (`cheb_eq_chebyshevC`), and
+  `ψᵏy = cheb k (y)` (`adams_y`).
+  - The coefficients are explicit (`coeff_cheb`): `Y^{j+1}` has coefficient
+    `C(k + j + 1, 2j + 2) + C(k + j, 2j + 2)`. The proof applies Pascal twice (`choose_two_step`)
+    in a two-step induction.
+  - The leading coefficient is `1`, in degree `k` (`coeff_cheb_self`). The first two
+    coefficients are `k²` and `gen 2 k` (`cheb_eq`, `adams_y_eq_gen`).
+  - `ψᵏ yʲ = k^{2j} yʲ + y^{j+1} Q(y)` (`adams_y_pow_triangular`): the Adams eigenvalue `k^{2j}`
+    on the `4j`-cell.
+- *The embedding* `ofAdjH : ℤ[Y]/(Y^{n+1}) → K(ℂP^{2n+1})`, `Y ↦ y`, is injective
+  (`ofAdjH_injective`). The proof is `linearIndependent_y`, a socle argument: multiplying by
+  `x^{2(n−i)+1}` kills `y^{i′}` for `i′ > i` and sends `yⁱ` to `x^{2n+1}`.
+- *Conjugation* `conj m : L ↦ L⁻¹` is an involution (`conj_conj`) and a λ-ring endomorphism
+  (`conjHom`, by `PreLambdaHom.ofClosure`: it sends the line `Lᵃ` to the line `L⁻ᵃ`).
+  - Its fixed subring is a λ-subring (`isLambdaSubring_fixedConj`) and equals `ℤ[y]`
+    (`fixedConj_eq_range`).
+  - So `ℤ[y]` is a λ-subring (`isLambdaSubring_range`) and every `λⁱ(yʲ)` is a polynomial in `y`
+    (`lambda_y_pow_mem`).
+  - `K(ℍPⁿ)` carries TauCeti's restricted structure (`lamH`), and
+    `equivH : ℤ[Y]/(Y^{n+1}) ≃+* ℤ[y]`.
+  - Proof of `fixedConj_eq_range`, by descending induction on the `x`-adic order `a` of an
+    invariant `z = xᵃ(c + xw)`. Conjugation sends `x` to `−xL⁻¹`, so `σz = xᵃ((−1)ᵃc + x(…))`.
+    - Odd `a`: multiplying `σz = z` by `x^{2n+1−a}` gives `2c x^{2n+1} = 0`, so `c = 0`
+      (`int_eq_zero_of_conj`).
+    - Even `a = 2b`: `z − c yᵇ` is invariant of order greater than `a`.
+
+**Reading.**
+- *Weyl group.* Conjugation is the Weyl group `ℤ/2` of `SU(2)` acting on its torus.
+  - The untruncated statement is `R(SU(2)) = R(T)^W = ℤ[L + L⁻¹]`.
+  - Atiyah–Segal (1969) gives `K(BG) = R(G)^∧`, with `BU(1) = ℂP^∞` and `BSU(2) = ℍP^∞`
+    `[memory]`.
+  - `fixedConj_eq_range` is the same statement at every finite stage.
+- *Parity.* On the associated graded `xᵃ/x^{a+1}`, conjugation acts by `(−1)ᵃ`, and `K(ℍPⁿ)` is
+  the even part. This has the shape of S49's `(−1)^F`.
+- *Hecke.* Put `L = e^{iθ_p}`, the unitary Satake parameter `α_p/p^{(k−1)/2}` of a weight-`k`
+  eigenform.
+  - Then `y + 2 = a_p/p^{(k−1)/2}`, and `ψʲ(y + 2) = 2cos jθ_p`: power sums, the coefficients of
+    `−L′/L`.
+  - `λ_{−t}(y + 2) = 1 − a_p p^{−(k−1)/2}t + t²` is the inverse local factor.
+  - The Eichler–Selberg weight `P_k(t, p)` of `Hub/TauTermByTerm.lean` is `h_{k−2}(α, β)` with
+    `α + β = t`, `αβ = p`: a symmetric power of the same two-line class.
+  - `SU(2)` is the Sato–Tate group of a non-CM curve `[memory]`.
+- *ζ-values.* §8.9's groups are `ℤ/12` and `ℤ/240`, and `12 = −1/ζ(−1)`, `240 = 2/ζ(−3)`. The
+  latter is the coefficient in `E₄ = Θ_{E₈}`. Adams (*On the groups J(X)* IV, 1966) ties the
+  e-invariant on the image of `J` to Bernoulli denominators `[memory]`.
+- *Composition.* On `y + 2`, `ψᵏψˡ = ψᵏˡ` is Mathlib's `C_mul`.
+
+**Not done.**
+- `𝕆P²`.
+- The map `ℂP^{2n+1} → ℍPⁿ`, and that `ℤ[y]` is all of `K(ℍPⁿ)`: both need topology.
+- The special λ-ring axioms.
+- The untruncated `R(SU(2))`.
+
+**How this enters the central objects (proposal, 5 Dec 2026, not agreed).**
+- **P1, the Witt reading of the Bell hub.** `λ_t : (R, +) → (1 + tR⟦t⟧, ×)` sends sums to
+  products, like `r ↦ η^r` (ETA-MONOID), `L ↦ Θ_L` on `⊕`, and Euler products. TauCeti's `ψ_t` is
+  the logarithmic derivative, the λ-ring form of `Λ = μ ⋆ D_log ζ` (DICTIONARY §14).
+  - Lean target: for two lines `α, β` in TauCeti's line-monomial ring, `λ_{−t}(α + β)` is the
+    inverse Euler factor, and `ψʲ(α + β) = αʲ + βʲ` are the coefficients of `−t d/dt log`.
+  - Tie these to `EulerHopf` (§8.7) and `CauchyDirichlet/LogDerivation`.
+- **P2, `H² = λ²(V ⊕ V)` for the central object.** Over `ℚ(i)`, `H¹(E_i) = φ + φ̄` (two lines).
+  - Then `λ²(2φ + 2φ̄) = φ² + φ̄² + 4φφ̄`, and with `φφ̄ = N` this is the factorisation of
+    `LH2Gauss`: `ζ_{ℚ(i)}(s − 1)⁴ L(ψ, s) L(ψ̄, s)` with `ψ = φ²`.
+  - The `4` is the multiplicity of the line `N`: rank NS, the four curves.
+  - Lean target: the `λ²` identity in a line-generated ring, then the Euler factors against
+    `LH2Gauss_eq`.
+- **P3, swap = Rosati = Galois = Weyl.** `σ : φ ↔ φ̄` (`φ̄ = Nφ⁻¹`) is conjugation `L ↦ L⁻¹` up to
+  the norm twist. Descent from `ℚ(i)` to `ℚ` is `fixedConj_eq_range` in that ring.
+  - This is the four-curves choice of §8.7, now with a Lean template: `conjHom`,
+    `isLambdaSubring_fixedConj`.
+- **P4, parity.** Record `σ = (−1)ᵃ` on the associated graded as a STRUCTURES parity instance
+  next to S49.
+- **P5, ζ-values.** A Lean bridge `HopfEInvariant.m 2 = −1/ζ(−1)` and `m 4 = 2/ζ(−3)`, by
+  Mathlib's `riemannZeta_neg_nat_eq_bernoulli`. It links §8.9 to the Eisenstein table and the
+  `E₈` base.
+- **Home.** The generic lemmas could move into one reusable file outside `Hub/`: twisting,
+  `(ℓ − 1)ᴺ` λ-ideals, line-generated `ψ`, morphisms from lines, and fixed λ-subrings of a
+  λ-involution. They are candidates for promotion.

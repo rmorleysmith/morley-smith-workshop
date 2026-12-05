@@ -1635,6 +1635,42 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - `λ_t(x) = (1 + Lt)/(1 + t)` and `λ_t(y) = 1 + yt/(1 + t)²`: the complex and quaternionic
     classes have total operations with poles of order one and two at `t = −1`.
 
+### 1.57 `K(ℍPⁿ)` = conjugation invariants of `K(ℂP^{2n+1})`, for every `n` (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/QuaternionicK.lean` (S73-PLAN §8.12):
+  - `u_mul_v`, `isLine_v`, `x_pow_mul_v_pow`, `eq_zero_of_zsmul_x_pow`;
+  - `y_eq_mul`, `y_pow_succ`, `totalSeries_y`, `lambda_succ_y`, `adams_two_y`;
+  - `pow_add_pow_eq_cheb`, `cheb_eq_chebyshevC`, `coeff_cheb`, `coeff_cheb_self`, `adams_y`,
+    `adams_y_pow_triangular`;
+  - `linearIndependent_y`, `ofAdjH_injective`, `equivH`;
+  - `conj_conj`, `conjHom`, `isLambdaSubring_fixedConj`, `fixedConj_eq_range`,
+    `isLambdaSubring_range`, `lambda_y_pow_mem`, `lamH`.
+
+  Uses TauCeti's λ-subrings, `PreLambdaHom.ofClosure` and Adams operations, and Mathlib's
+  `Chebyshev.C`.
+- **Statement.**
+  - In `K(ℂP^{2n+1}) = ℤ[x]/(x^{2n+2})`, `L ↦ L⁻¹` is an involutive λ-endomorphism. Its fixed
+    λ-subring is exactly `ℤ[y] ≅ ℤ[Y]/(Y^{n+1})`, with `y = L + L⁻¹ − 2`.
+  - `λ_t(y) = 1 + yt/(1 + t)²`.
+  - `ψᵏy = C_k(y + 2) − 2 = ∑_j (C(k + j + 1, 2j + 2) + C(k + j, 2j + 2)) y^{j+1}`, triangular on
+    `yʲ` with diagonal `k^{2j}`.
+- **Classical link.** Our links reaching classical results:
+  - Adams (1962) and Atiyah (1967): `K(ℍPⁿ) = ℤ[y]/(y^{n+1})` and `ψᵏ` on it `[memory]`.
+  - `R(SU(2)) = R(T)^W`, and Atiyah–Segal (1969) `K(BSU(2)) = K(ℍP^∞)` `[memory]`.
+  - Lucas/Chebyshev `C_k(L + L⁻¹) = Lᵏ + L⁻ᵏ` (Mathlib `Chebyshev.C`).
+  - Our route: twisting (1.56) makes `L⁻¹` a line. Conjugation is then a λ-map by
+    `ofClosure`, and a socle and `x`-adic-order argument identifies its invariants.
+- **Could parallel.**
+  - *Parity:* conjugation is `(−1)ᵃ` on `xᵃ/x^{a+1}`, and `K(ℍPⁿ)` is the even part (S49
+    `(−1)^F`).
+  - *Hecke:* `L = e^{iθ_p}`, `y + 2 = a_p/p^{(k−1)/2}`, `ψʲ` = power sums = coefficients of
+    `−L′/L`, and SU(2) = Sato–Tate. The Eichler–Selberg weight `P_k(t, p) = h_{k−2}(α, β)` in
+    `Hub/TauTermByTerm` is a symmetric power of the same class.
+  - *Descent:* `φ ↔ φ̄` on `H¹(E_i)/ℚ(i)` is the same involution up to the norm twist. Then
+    `λ²(2φ + 2φ̄) = φ² + φ̄² + 4φφ̄` is `LH2Gauss`'s `ζ_{ℚ(i)}(s − 1)⁴ L(ψ) L(ψ̄)`, with the `4`
+    being rank NS (proposal P2–P3, S73-PLAN §8.12).
+  - *ζ-values:* §8.9's `ℤ/12`, `ℤ/240` with `12 = −1/ζ(−1)`, `240 = 2/ζ(−3)`, and `Θ_{E₈} = E₄`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

@@ -7491,6 +7491,41 @@ Done in Lean: all of the above, named in STRUCTURES 1.55.
 
 Done in Lean: all of the above, named in STRUCTURES 1.56.
 
+## S73 round 4: `K(ℍPⁿ)` inside `K(ℂP^{2n+1})` for every `n` (5 Dec 2026)
+
+`S73/QuaternionicK.lean`, S73-PLAN §8.12, STRUCTURES 1.57.
+
+1. **`L⁻¹`.** `(1 + x)∑_{j ≤ m}(−x)ʲ = 1 − (−x)^{m+1} = 1` (`mul_neg_geom_sum`); a line by
+   1.56's twisting. From `L⁻¹ = 1 − xL⁻¹`: `xᵐL⁻¹ = xᵐ − x^{m+1}L⁻¹ = xᵐ`.
+2. **Socle.** `c xᵐ = 0 ⇒ c = 0`: apply the `m`-th coordinate of `basisP m`.
+3. **`y`.** `L + L⁻¹ − 2 = x²L⁻¹` (`linear_combination (1 − x)·(uL⁻¹ = 1)`), so
+   `yʲ = x^{2j}L⁻ʲ` and `y^{n+1} = x^{2n+2}(…) = 0`. `λ_t(y)` and `λ^{i+1}y` exactly as in 1.56,
+   with `5` replaced by `2n + 1`.
+4. **Chebyshev.** `cheb (k + 2) = (Y + 2) cheb (k + 1) − cheb k + 2Y`, matched against
+   `a^{k+2} + b^{k+2} = (a + b)(a^{k+1} + b^{k+1}) − (aᵏ + bᵏ)`. Shape
+   `k²Y + gen 2 k·Y² + Y³Q` by the same induction with `gen_two_rec`. The coefficient
+   `C(k+j+1, 2j+2) + C(k+j, 2j+2)` follows from `C(N+2, r+2) = C(N, r) + 2C(N+1, r+2) − C(N, r+2)`,
+   which is Pascal twice, applied at `N = k + i + 2` and `k + i + 1`. The `Y¹` case uses
+   `C(·, 0) = 1` and the `+2Y` term. Mathlib's `C_add_two` gives `cheb k = C_k(Y + 2) − 2`.
+5. **Triangular.** `cheb k = Y(k² + YR)`, and `(k² + YR)ʲ − k^{2j}` is divisible by `YR`.
+6. **Injectivity.** Given `∑ cᵢ yⁱ = 0`, use strong induction on `i`. Multiply by
+   `x^{2(n−i)+1}`: terms `i′ < i` vanish by induction, `i′ > i` give `x^{≥ 2n+3} = 0`, and `i`
+   gives `cᵢ x^{2n+1}L⁻ⁱ = cᵢ x^{2n+1}`. Step 2 gives `cᵢ = 0`. Then use the power basis of
+   `ℤ[Y]/(Y^{n+1})`.
+7. **Conjugation.** `L ↦ L⁻¹` kills `(L − 1)^{m+1}`, since `L⁻¹ − 1 = −xL⁻¹`. `σ(L⁻¹) = L` from
+   `σ(L)σ(L⁻¹) = 1`. `σσ = id` by closure induction on lines. On the generating lines
+   `λ_t(σLᵃ) = 1 + L⁻ᵃt = σ(λ_t Lᵃ)`, so `ofClosure` makes `σ` a λ-map. Fixed points are
+   closed under `λⁱ` because `σλⁱ = λⁱσ`.
+8. **Invariants.** Descending induction on `a` (from `x^{2n+2} = 0`): every invariant
+   `z = xᵃ w` lies in `ℤ[y]`. Write `w = c + xw′` (closure induction on lines:
+   `(1 + x)ᵃ = 1 + x(…)`).
+   - `a` odd: put `e = 2n + 1 − a`. Since `σx = −xL⁻¹` and `x^{2n+1}L⁻ʲ = x^{2n+1}`, we get
+     `σz·xᵉ = −c x^{2n+1}` and `z·xᵉ = c x^{2n+1}`. So `2c x^{2n+1} = 0` (one
+     `linear_combination` with `hx`, `hv`, `x^{2n+2} = 0`), and `c = 0`.
+   - `a = 2b`: `z − c yᵇ = x^{2b+1}(w′ − cs)` with `L⁻ᵇ = 1 + xs`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.57.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
