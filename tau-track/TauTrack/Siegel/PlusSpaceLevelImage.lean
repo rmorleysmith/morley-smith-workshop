@@ -1,17 +1,20 @@
-import TauTrack.Siegel.PlusSpaceLevelRank
+import TauTrack.Siegel.PlusSpaceLevelSqfree
 import TauTrack.Siegel.PlusSpaceLevelCusps
 
 /-!
-# The image at prime index: `S⁺_{k−½}(Γ₀(4N)) → J^cusp_{k,N}`
+# The image at prime and odd squarefree index: `S⁺_{k−½}(Γ₀(4N)) → J^cusp_{k,N}`
 
 Stage 4, open item (i) of `docs/GENUS-TWO-GOALS.md` P2: the converse of `toPlusCuspFormLevel`
-(stage 4 and `PlusSpaceLevelCusps.lean`) for `N` prime.
+(stage 4 and `PlusSpaceLevelCusps.lean`) for `N = 2` and for `N` odd and squarefree (every prime `N`).
 
 Let `h = Σ c(D) q^D` have weight `k − ½` on `Γ₀(4N)` with the theta multiplier (`k` even), vanish at the
 cusps, and satisfy the plus condition `c(D) = 0` unless `−D` is a square mod `4N`. Put
-`h_μ(τ) = Σ_{D ≡ −μ² (4N)} c(D)/m(μ) e(Dτ/4N)` for `μ mod 2N` (`m(μ) = 1` if `N ∣ μ`, else `2`) and
-`θ_μ(τ, z) = Σ_{r ≡ μ (2N)} e(r²τ/4N + rz)`. Then `φ = Σ_μ h_μ θ_μ` is a Jacobi cusp form of weight `k`
-and index `N` with coefficients `c(4Nn − r²)/m(r)`, and `φ ↦ h` and `h ↦ φ` are mutually inverse.
+`h_μ(τ) = Σ_{D ≡ −μ² (4N)} c(D)/m(μ) e(Dτ/4N)` for `μ mod 2N`, with `m(μ) = #{ν mod 2N : ν² ≡ μ² (4N)}`
+(`rootCount`; `1` or `2` at prime `N`), and `θ_μ(τ, z) = Σ_{r ≡ μ (2N)} e(r²τ/4N + rz)`. Then
+`φ = Σ_μ h_μ θ_μ` is a Jacobi cusp form of weight `k` and index `N` with coefficients
+`c(4Nn − r²)/m(r)`, which depend only on the discriminant (`jcLevel_disc`); `h ↦ φ ↦ h` is the identity,
+and `φ ↦ h ↦ φ` is the identity on forms whose coefficients depend only on the discriminant (all forms
+at prime `N`). For squarefree `N` those are the forms fixed by the Atkin–Lehner involutions `W_d`.
 
 **The `S`-law of `(h_μ)`** is the whole content:
 `h_μ(−1/τ) = τ^k (−2Niτ)^{−1/2} Σ_ν e(μν/2N) h_ν(τ)`. It comes from `Γ₀(4N)` alone:
@@ -21,11 +24,18 @@ and index `N` with coefficients `c(4Nn − r²)/m(r)`, and `φ ↦ h` and `h ↦
 * the constant is read off from `θ(τ) = Σ q^{r²}` at the same `γ`: its own index-`N` decomposition
   and Poisson summation give `(−2Niτ)^{1/2} = gauss(−a)·j`, with `θ ≠ 0` on `ℍ`. No Gauss sum is
   evaluated;
-* for `N` odd the rank lemma (`PlusSpaceLevelRank.lean`) turns the relations into the `S`-law;
+* for `N` an odd prime the rank lemma (`PlusSpaceLevelRank.lean`) turns the relations into the
+  `S`-law; for `N` odd and squarefree its analogue (`PlusSpaceLevelSqfree.lean`) does, once the defect
+  is shown to depend only on `μ² mod 4N` (`sDefect_congr`, by `ν ↦ εν` with `ε² ≡ 1 (4N)`);
 * for `N = 2` the rank lemma is false: the relations give the `S`-laws of `h₁` and `u = h₀ − h₂` only.
   The `T`-laws `u(τ + 1) = g(τ)` (`g = h₀ + h₂`), `h₁(τ − 1) = e(1/8)h₁(τ)` and
   `−1/τ + 1 = −1/x`, `x = −1/(τ − 1) − 1`, give `g(−1/τ)` from `u(−1/x)`, and a branch identity
   for `(−4iτ)^{1/2}` closes it (`hComp_two_S_add`).
+
+Not here: even composite `N` (`6, 10, …`: the `N = 2` gap appears at the prime `2`) and non-squarefree
+`N` (`4, 8, 9, 12`: the inverse of `φ ↦ h` must separate `μ` in one class of `μ² mod 4N` through the
+`S`-law). Exact numerics (`scripts/numerics/s72_plus_space_composite.py`) give
+`dim J^{W,cusp}_{k,N} = dim S⁺_{k−½}(Γ₀(4N))` with `φ ↦ h` onto, for `N = 4, 6, 8, 9, 10, 12, 15`.
 
 The classical statement is Eichler–Zagier (1985), Theorem 5.6, proved there by dimension formulas;
 the `Γ₀(4N)` argument is C. H. Kim (Bull. LMS 2006) and Cho–Choie (arXiv:1002.1528, §3). Using `θ` to
@@ -255,18 +265,9 @@ theorem eq_neg_iff_dvd_val [NeZero N] (μ : ZMod (2 * N)) : μ = -μ ↔ (N : �
 
 theorem rootCount_neg_val [NeZero N] (μ : ZMod (2 * N)) :
     rootCount N (-μ).val = rootCount N μ.val := by
-  have hd : (N : ℤ) ∣ ((-μ).val : ℤ) - (-(μ.val : ℤ)) :=
-    dvd_trans ⟨2, by ring⟩ (two_mul_dvd_val_sub N (neg_val_cast N μ))
-  unfold rootCount
-  have : (N : ℤ) ∣ ((-μ).val : ℤ) ↔ (N : ℤ) ∣ (μ.val : ℤ) := by
-    constructor
-    · intro h
-      have := dvd_sub h hd
-      simpa using this
-    · intro h
-      have := dvd_add hd (dvd_neg.mpr h)
-      simpa using this
-  simp only [this]
+  have h4 := four_mul_dvd_sq_sub_sq N (two_mul_dvd_val_sub N (neg_val_cast N μ))
+  rw [neg_sq] at h4
+  exact rootCount_congr N h4
 
 theorem emod_add_neg_val_sq [NeZero N] (D : ℤ) (μ : ZMod (2 * N)) :
     (D + ((-μ).val : ℤ) ^ 2) % (4 * N) = (D + (μ.val : ℤ) ^ 2) % (4 * N) := by
@@ -277,65 +278,37 @@ theorem emod_add_neg_val_sq [NeZero N] (D : ℤ) (μ : ZMod (2 * N)) :
     -(((-μ).val : ℤ) ^ 2 - (μ.val : ℤ) ^ 2) by ring]
   exact dvd_neg.mpr h4
 
-/-- **Each square class is hit `m(μ)` times**: if `−D ≡ μ₀² (4N)` and `N` is `1` or prime, then
-`Σ_{μ mod 2N, μ² ≡ −D} 1/m(μ) = 1`. -/
-theorem sum_inv_rootCount [NeZero N] (hN : N = 1 ∨ N.Prime) {D : ℤ} {μ₀ : ZMod (2 * N)}
+/-- **Each square class is hit `m(μ)` times**: if `−D ≡ μ₀² (4N)` then
+`Σ_{μ mod 2N, μ² ≡ −D} 1/m(μ) = 1`, since every `μ` in the class has `m(μ) = m(μ₀)`, the size of the
+class. -/
+theorem sum_inv_rootCount [NeZero N] {D : ℤ} {μ₀ : ZMod (2 * N)}
     (h0 : (D + (μ₀.val : ℤ) ^ 2) % (4 * N) = 0) :
     ∑ μ : ZMod (2 * N), (if (D + (μ.val : ℤ) ^ 2) % (4 * N) = 0 then 1 / rootCount N μ.val else 0) =
       1 := by
-  classical
-  have hiff : ∀ μ : ZMod (2 * N), (D + (μ.val : ℤ) ^ 2) % (4 * N) = 0 ↔ μ = μ₀ ∨ μ = -μ₀ := by
+  have hcls : ∀ μ : ZMod (2 * N), (D + (μ.val : ℤ) ^ 2) % (4 * N) = 0 ↔
+      (4 * N : ℤ) ∣ (μ.val : ℤ) ^ 2 - (μ₀.val : ℤ) ^ 2 := by
     intro μ
     constructor
     · intro h
-      have h3 : (4 * N : ℤ) ∣ (μ.val : ℤ) ^ 2 - (μ₀.val : ℤ) ^ 2 := by
-        have := dvd_sub (Int.dvd_of_emod_eq_zero h) (Int.dvd_of_emod_eq_zero h0)
-        convert this using 1
-        ring
-      rcases dvd_sub_or_dvd_add_of_sq hN h3 with h' | h'
-      · exact Or.inl (eq_of_two_mul_dvd_sub N h')
-      · exact Or.inr (eq_neg_of_two_mul_dvd_add N h')
-    · rintro (rfl | rfl)
-      · exact h0
-      · rw [emod_add_neg_val_sq]
-        exact h0
+      have := dvd_sub (Int.dvd_of_emod_eq_zero h) (Int.dvd_of_emod_eq_zero h0)
+      convert this using 1
+      ring
+    · intro h
+      apply Int.emod_eq_zero_of_dvd
+      have := dvd_add (Int.dvd_of_emod_eq_zero h0) h
+      convert this using 1
+      ring
   have hterm : ∀ μ : ZMod (2 * N),
       (if (D + (μ.val : ℤ) ^ 2) % (4 * N) = 0 then 1 / rootCount N μ.val else 0) =
-        if μ = μ₀ ∨ μ = -μ₀ then 1 / rootCount N μ₀.val else 0 := by
+        (if (4 * N : ℤ) ∣ (μ.val : ℤ) ^ 2 - (μ₀.val : ℤ) ^ 2 then 1 else 0) *
+          (1 / rootCount N μ₀.val) := by
     intro μ
-    by_cases h : μ = μ₀ ∨ μ = -μ₀
-    · rw [ite_eq_left_iff.mpr (fun h' ↦ absurd ((hiff μ).mpr h) h'), ite_eq_left_iff.mpr
-        (fun h' ↦ absurd h h')]
-      rcases h with rfl | rfl
-      · rfl
-      · rw [rootCount_neg_val]
-    · rw [ite_eq_right_iff.mpr (fun h' ↦ absurd ((hiff μ).mp h') h), ite_eq_right_iff.mpr
-        (fun h' ↦ absurd h' h)]
-  rw [Finset.sum_congr rfl fun μ _ ↦ hterm μ]
-  by_cases hb : μ₀ = -μ₀
-  · have h1 : rootCount N μ₀.val = 1 := by
-      unfold rootCount
-      rw [ite_eq_left_iff.mpr fun h ↦ absurd ((eq_neg_iff_dvd_val N μ₀).mp hb) h]
-    rw [← hb, h1]
-    simp
-  · have h2 : rootCount N μ₀.val = 2 := by
-      unfold rootCount
-      rw [ite_eq_right_iff.mpr fun h ↦ absurd ((eq_neg_iff_dvd_val N μ₀).mpr h) hb]
-    have hsplit : ∀ μ : ZMod (2 * N), (if μ = μ₀ ∨ μ = -μ₀ then 1 / rootCount N μ₀.val else 0) =
-        (if μ = μ₀ then (1 / 2 : ℂ) else 0) + (if μ = -μ₀ then (1 / 2 : ℂ) else 0) := by
-      intro μ
-      rw [h2]
-      by_cases h1 : μ = μ₀
-      · subst h1
-        simp [hb]
-      · by_cases h3 : μ = -μ₀
-        · subst h3
-          simp [h1]
-        · simp [h1, h3]
-    rw [Finset.sum_congr rfl fun μ _ ↦ hsplit μ, Finset.sum_add_distrib, Finset.sum_ite_eq',
-      Finset.sum_ite_eq']
-    simp only [Finset.mem_univ, ↓reduceIte]
-    norm_num
+    by_cases hμ : (4 * N : ℤ) ∣ (μ.val : ℤ) ^ 2 - (μ₀.val : ℤ) ^ 2
+    · simp only [(hcls μ).mpr hμ, hμ, ↓reduceIte, one_mul, rootCount_congr N hμ]
+    · simp only [show ¬ (D + (μ.val : ℤ) ^ 2) % (4 * N) = 0 from fun h ↦ hμ ((hcls μ).mp h), hμ,
+        ↓reduceIte, zero_mul]
+  rw [Finset.sum_congr rfl fun μ _ ↦ hterm μ, ← Finset.sum_mul]
+  exact mul_one_div_cancel (rootCount_ne_zero N _)
 
 /-! ## The components `h_μ` -/
 
@@ -345,11 +318,10 @@ noncomputable def levelPart [NeZero N] (b : ℤ → ℂ) (μ : ZMod (2 * N)) (D 
 
 theorem norm_levelPart_le [NeZero N] (b : ℤ → ℂ) (μ : ZMod (2 * N)) (D : ℤ) :
     ‖levelPart N b μ D‖ ≤ ‖b D‖ := by
-  unfold levelPart rootCount
+  unfold levelPart
   split_ifs
-  · rw [div_one]
-  · rw [norm_div, Complex.norm_two]
-    linarith [norm_nonneg (b D)]
+  · rw [norm_div]
+    exact div_le_self (norm_nonneg _) (one_le_norm_rootCount N _)
   · simp
 
 theorem qsummable_levelPart [NeZero N] {b : ℤ → ℂ} (hb : QSummable b) (μ : ZMod (2 * N)) :
@@ -366,6 +338,25 @@ theorem levelPart_neg [NeZero N] (b : ℤ → ℂ) (μ : ZMod (2 * N)) :
   funext D
   unfold levelPart
   rw [emod_add_neg_val_sq, rootCount_neg_val]
+
+/-- `h_μ` depends only on `μ² mod 4N`. -/
+theorem levelPart_congr [NeZero N] (b : ℤ → ℂ) {μ ν : ZMod (2 * N)}
+    (h : (4 * N : ℤ) ∣ (μ.val : ℤ) ^ 2 - (ν.val : ℤ) ^ 2) : levelPart N b μ = levelPart N b ν := by
+  funext D
+  unfold levelPart
+  have hiff : (D + (μ.val : ℤ) ^ 2) % (4 * N) = 0 ↔ (D + (ν.val : ℤ) ^ 2) % (4 * N) = 0 := by
+    constructor
+    · intro h0
+      apply Int.emod_eq_zero_of_dvd
+      have := dvd_sub (Int.dvd_of_emod_eq_zero h0) h
+      convert this using 1
+      ring
+    · intro h0
+      apply Int.emod_eq_zero_of_dvd
+      have := dvd_add (Int.dvd_of_emod_eq_zero h0) h
+      convert this using 1
+      ring
+  simp only [hiff, rootCount_congr N h]
 
 theorem im_div_four_mul_pos [NeZero N] {x : ℂ} (hx : 0 < x.im) : 0 < (x / (4 * N)).im := by
   have hN' : (0 : ℝ) < N := by exact_mod_cast Nat.pos_of_ne_zero (NeZero.ne N)
@@ -499,9 +490,15 @@ theorem hComp_neg (μ : ZMod (2 * N)) : H.hComp (-μ) = H.hComp μ := by
   unfold hComp
   rw [levelPart_neg]
 
-/-- **`h((x + t)/4N) = Σ_{μ mod 2N} e(−tμ²/4N) h_μ(x)`**, for `N = 1` or prime: each `D` with
-`c(D) ≠ 0` lies in the class of `−μ²` for exactly the `m(μ)` values `±μ`. -/
-theorem qser_add_div (hN : N = 1 ∨ N.Prime) {x : ℂ} (hx : 0 < x.im) (t : ℤ) :
+theorem hComp_congr {μ ν : ZMod (2 * N)} (h : (4 * N : ℤ) ∣ (μ.val : ℤ) ^ 2 - (ν.val : ℤ) ^ 2) :
+    H.hComp μ = H.hComp ν := by
+  funext τ
+  unfold hComp
+  rw [levelPart_congr N _ h]
+
+/-- **`h((x + t)/4N) = Σ_{μ mod 2N} e(−tμ²/4N) h_μ(x)`**: each `D` with `c(D) ≠ 0` lies in the class
+of `−μ²` for exactly `m(μ)` values of `μ`. -/
+theorem qser_add_div {x : ℂ} (hx : 0 < x.im) (t : ℤ) :
     qser H.coeff ((x + t) / (4 * N)) =
       ∑ μ : ZMod (2 * N), phase4N N (-t * (μ.val : ℤ) ^ 2) * H.hComp μ x := by
   have hx4 := im_div_four_mul_pos N hx
@@ -537,7 +534,7 @@ theorem qser_add_div (hN : N = 1 ∨ N.Prime) {x : ℂ} (hx : 0 < x.im) (t : ℤ
           ring
         linear_combination (H.coeff D / rootCount N μ.val) * e
       · ring
-    rw [Finset.sum_congr rfl fun μ _ ↦ hterm μ, ← Finset.mul_sum, sum_inv_rootCount N hN h0, mul_one]
+    rw [Finset.sum_congr rfl fun μ _ ↦ hterm μ, ← Finset.mul_sum, sum_inv_rootCount N h0, mul_one]
   · rfl
 
 theorem cpow_ne_zero_level {τ : ℂ} (hτ : 0 < τ.im) : (-I * (2 * N * τ)) ^ (1 / 2 : ℂ) ≠ 0 := by
@@ -574,7 +571,7 @@ theorem sDefect_neg (τ : ℂ) (μ : ZMod (2 * N)) : H.sDefect τ (-μ) = H.sDef
   rw [hComp_neg, hsum_neg]
 
 /-- **The relations from `Γ₀(4N)`**: `Σ_μ e(−aμ²/4N) X_μ(τ) = 0` for every `a` prime to `4N`. -/
-theorem sum_phase4N_sDefect (hN : N.Prime) (hk : Even k) {τ : ℂ} (hτ : 0 < τ.im) (a : ℤ)
+theorem sum_phase4N_sDefect (hk : Even k) {τ : ℂ} (hτ : 0 < τ.im) (a : ℤ)
     (ha : IsCoprime a (4 * N)) :
     ∑ μ : ZMod (2 * N), phase4N N (-a * (μ.val : ℤ) ^ 2) * H.sDefect τ μ = 0 := by
   unfold sDefect
@@ -595,8 +592,8 @@ theorem sum_phase4N_sDefect (hN : N.Prime) (hk : Even k) {τ : ℂ} (hτ : 0 < �
   have hT := H.transform (gammaLevel N h) (gammaLevel_mem N h) (wPoint N hτ u)
   rw [coe_gammaLevel_smul N h hτ, ← hjdef] at hT
   rw [show ((wPoint N hτ u : ℍ) : ℂ) = (τ + ((-u : ℤ) : ℂ)) / (4 * N) from rfl,
-    H.qser_add_div (Or.inr hN) (im_neg_inv_pos_level hτ) a,
-    H.qser_add_div (Or.inr hN) hτ (-u)] at hT
+    H.qser_add_div (im_neg_inv_pos_level hτ) a,
+    H.qser_add_div hτ (-u)] at hT
   have hsq : ∀ ν : ZMod (2 * N), ∑ μ : ZMod (2 * N),
       phase4N N (-a * (μ.val : ℤ) ^ 2) * phase4N N (2 * μ.val * ν.val) =
       phase4N N (u * (ν.val : ℤ) ^ 2) * gauss4N N (-a) := by
@@ -626,21 +623,69 @@ theorem sum_phase4N_sDefect (hN : N.Prime) (hk : Even k) {τ : ℂ} (hτ : 0 < �
 theorem sDefect_eq_zero_of_ne_two (hN : N.Prime) (hN2 : N ≠ 2) (hk : Even k) {τ : ℂ}
     (hτ : 0 < τ.im) (μ : ZMod (2 * N)) : H.sDefect τ μ = 0 :=
   eq_zero_of_sum_phase4N N hN hN2 (X := H.sDefect τ) (fun μ ↦ H.sDefect_neg τ μ)
-    (fun a ha ↦ H.sum_phase4N_sDefect hN hk hτ a ha) μ
+    (fun a ha ↦ H.sum_phase4N_sDefect hk hτ a ha) μ
+
+/-- **The defect depends only on `μ² mod 4N`** at odd squarefree `N`: if `μ' ≡ εμ (2N)` with
+`ε² ≡ 1 (4N)` (`exists_sq_one_of_sq_eq`), substitute `ν ↦ εν`. -/
+theorem sDefect_congr (hsq : Squarefree N) (hodd : Odd N) (τ : ℂ) {μ μ' : ZMod (2 * N)}
+    (h : (4 * N : ℤ) ∣ (μ'.val : ℤ) ^ 2 - (μ.val : ℤ) ^ 2) : H.sDefect τ μ' = H.sDefect τ μ := by
+  obtain ⟨ε, hε1, hε2⟩ := exists_sq_one_of_sq_eq hsq hodd h
+  have hεε : (ε : ZMod (2 * N)) * ε = 1 := by
+    have h0 : ((ε * ε - 1 : ℤ) : ZMod (2 * N)) = 0 := by
+      rw [ZMod.intCast_zmod_eq_zero_iff_dvd]
+      push_cast
+      exact dvd_trans (⟨2, by ring⟩ : (2 * N : ℤ) ∣ 4 * N) (by convert hε1 using 1; ring)
+    push_cast at h0
+    linear_combination h0
+  let u : (ZMod (2 * N))ˣ := ⟨ε, ε, hεε, hεε⟩
+  have hsum : ∑ ν : ZMod (2 * N), phase4N N (2 * μ'.val * ν.val) * H.hComp ν τ =
+      ∑ ν : ZMod (2 * N), phase4N N (2 * μ.val * ν.val) * H.hComp ν τ := by
+    rw [← Equiv.sum_comp u.mulLeft (fun ν ↦ phase4N N (2 * μ'.val * ν.val) * H.hComp ν τ)]
+    refine Finset.sum_congr rfl fun ν _ ↦ ?_
+    have hu : u.mulLeft ν = (ε : ZMod (2 * N)) * ν := rfl
+    rw [hu]
+    have hcast : ((ε * ν.val : ℤ) : ZMod (2 * N)) = (ε : ZMod (2 * N)) * ν := by
+      push_cast
+      rw [ZMod.natCast_zmod_val]
+    obtain ⟨A, hA⟩ := two_mul_dvd_val_sub N hcast
+    obtain ⟨B, hB⟩ := hε1
+    obtain ⟨C, hC⟩ := hε2
+    set x : ℤ := (((ε : ZMod (2 * N)) * ν).val : ℤ) with hx
+    have hcomp : (4 * N : ℤ) ∣ x ^ 2 - (ν.val : ℤ) ^ 2 :=
+      ⟨B * (ν.val : ℤ) ^ 2 + A * ε * ν.val + N * A ^ 2, by
+        linear_combination (x + ε * ν.val + 2 * N * A) * hA + (ν.val : ℤ) ^ 2 * hB⟩
+    rw [H.hComp_congr hcomp]
+    congr 1
+    apply phase4N_congr
+    exact ⟨2 * B * μ.val * ν.val + ε * μ.val * A + ε * ν.val * C + 2 * N * A * C, by
+      linear_combination 2 * x * hC + 2 * (ε * μ.val + 2 * N * C) * hA +
+        2 * (μ.val : ℤ) * ν.val * hB⟩
+  unfold sDefect
+  rw [H.hComp_congr h, hsum]
+
+/-- At odd squarefree `N` the rank lemma (`eq_zero_of_sum_phase4N_sqfree`) kills the defect. -/
+theorem sDefect_eq_zero_sqfree (hsq : Squarefree N) (hodd : Odd N) (hk : Even k) {τ : ℂ}
+    (hτ : 0 < τ.im) (μ : ZMod (2 * N)) : H.sDefect τ μ = 0 :=
+  eq_zero_of_sum_phase4N_sqfree hsq hodd (X := H.sDefect τ)
+    (fun _ _ h ↦ H.sDefect_congr hsq hodd τ h)
+    (fun a ha ↦ H.sum_phase4N_sDefect hk hτ a ha) μ
 
 end PlusCuspFormLevel
 
 /-! ## The Jacobi form `φ = Σ_μ h_μ θ_μ` -/
 
 /-- The coefficients `c(4Nn − r²)/m(r)` of `φ`. -/
-noncomputable def jcLevel (b : ℤ → ℂ) (n r : ℤ) : ℂ := b (4 * N * n - r ^ 2) / rootCount N r
+noncomputable def jcLevel [NeZero N] (b : ℤ → ℂ) (n r : ℤ) : ℂ :=
+  b (4 * N * n - r ^ 2) / rootCount N r
 
-theorem rootCount_add_two_mul (r s : ℤ) : rootCount N (r + 2 * N * s) = rootCount N r := by
-  unfold rootCount
-  have : (N : ℤ) ∣ r + 2 * N * s ↔ (N : ℤ) ∣ r := by
-    rw [show r + 2 * N * s = r + N * (2 * s) by ring]
-    exact dvd_add_left (dvd_mul_right _ _)
-  simp only [this]
+/-- **The coefficients `c(4Nn − r²)/m(r)` depend only on the discriminant `4Nn − r²`.** -/
+theorem jcLevel_disc [NeZero N] (b : ℤ → ℂ) {n r n' r' : ℤ}
+    (h : 4 * N * n - r ^ 2 = 4 * N * n' - r' ^ 2) : jcLevel N b n r = jcLevel N b n' r' := by
+  unfold jcLevel
+  rw [h, rootCount_congr N (r := r) (s := r') ⟨n - n', by linear_combination -h⟩]
+
+theorem rootCount_add_two_mul [NeZero N] (r s : ℤ) : rootCount N (r + 2 * N * s) = rootCount N r :=
+  rootCount_congr N ⟨r * s + N * s ^ 2, by ring⟩
 
 /-- For fixed `μ`: `(M, s) ↦ (M + μs + Ns², μ + 2Ns)`. -/
 def thetaIdxLevel [NeZero N] (μ : ZMod (2 * N)) (Ms : ℤ × ℤ) : ℤ × ℤ :=
@@ -918,8 +963,8 @@ theorem sDefect_two_rel (H₂ : PlusCuspFormLevel 2 k) (hk : Even k) {σ : ℂ} 
     rw [show (3 : ZMod (2 * 2)) = -1 from rfl, sDefect_neg]
   have hω4 := phase4N_two_one_pow_four
   have hω0 : phase4N 2 1 ≠ 0 := phase4N_ne_zero 2 1
-  have h1 := H₂.sum_phase4N_sDefect Nat.prime_two hk hσ 1 isCoprime_one_left
-  have h5 := H₂.sum_phase4N_sDefect Nat.prime_two hk hσ 5
+  have h1 := H₂.sum_phase4N_sDefect hk hσ 1 isCoprime_one_left
+  have h5 := H₂.sum_phase4N_sDefect hk hσ 5
     (Int.isCoprime_iff_gcd_eq_one.mpr (by norm_num))
   rw [sum_zmod_two_mul_two] at h1 h5
   simp only [v0, v1, v2, v3] at h1 h5
@@ -1016,17 +1061,17 @@ theorem sDefect_eq_zero_two (H₂ : PlusCuspFormLevel 2 k) (hk : Even k) {τ : �
   · linear_combination hadd / 2 - h02 / 2
   · rw [h3, h1]
 
-/-- **The defect vanishes** for `N` prime and `k` even. -/
-theorem sDefect_eq_zero (hN : N.Prime) (hk : Even k) {τ : ℂ} (hτ : 0 < τ.im) (μ : ZMod (2 * N)) :
-    H.sDefect τ μ = 0 := by
-  by_cases hN2 : N = 2
-  · subst hN2
-    exact sDefect_eq_zero_two H hk hτ μ
-  · exact H.sDefect_eq_zero_of_ne_two hN hN2 hk hτ μ
+/-- **The defect vanishes** for `N = 2` or `N` odd and squarefree, and `k` even. -/
+theorem sDefect_eq_zero (hN : N = 2 ∨ (Odd N ∧ Squarefree N)) (hk : Even k) {τ : ℂ}
+    (hτ : 0 < τ.im) (μ : ZMod (2 * N)) : H.sDefect τ μ = 0 := by
+  rcases hN with rfl | ⟨hodd, hsq⟩
+  · exact sDefect_eq_zero_two H hk hτ μ
+  · exact H.sDefect_eq_zero_sqfree hsq hodd hk hτ μ
 
-/-- **The `S`-law of the components**, for `N` prime and even `k`:
+/-- **The `S`-law of the components**, for `N = 2` or `N` odd and squarefree, and even `k`:
 `h_μ(−1/τ) = τ^k (−2Niτ)^{−1/2} Σ_{ν mod 2N} e(μν/2N) h_ν(τ)`. -/
-theorem hComp_S (hN : N.Prime) (hk : Even k) {τ : ℂ} (hτ : 0 < τ.im) (μ : ZMod (2 * N)) :
+theorem hComp_S (hN : N = 2 ∨ (Odd N ∧ Squarefree N)) (hk : Even k) {τ : ℂ} (hτ : 0 < τ.im)
+    (μ : ZMod (2 * N)) :
     H.hComp μ (-1 / τ) = τ ^ k / (-I * (2 * N * τ)) ^ (1 / 2 : ℂ) *
       ∑ ν : ZMod (2 * N), phase4N N (2 * μ.val * ν.val) * H.hComp ν τ :=
   sub_eq_zero.mp (H.sDefect_eq_zero hN hk hτ μ)
@@ -1084,8 +1129,9 @@ theorem hasSum_jacobiFun {τ : ℂ} (hτ : 0 < τ.im) (z : ℂ) :
   · simp
   · rfl
 
-/-- **The S-law of `φ`** at prime `N`: `φ(−1/τ, z/τ) = τᵏ e(Nz²/τ) φ(τ, z)`. -/
-theorem jacobiFun_S (hN : N.Prime) (hk : Even k) {τ : ℂ} (hτ : 0 < τ.im) (z : ℂ) :
+/-- **The S-law of `φ`** for `N = 2` or `N` odd and squarefree: `φ(−1/τ, z/τ) = τᵏ e(Nz²/τ) φ(τ, z)`. -/
+theorem jacobiFun_S (hN : N = 2 ∨ (Odd N ∧ Squarefree N)) (hk : Even k) {τ : ℂ} (hτ : 0 < τ.im)
+    (z : ℂ) :
     H.jacobiFun (-1 / τ) (z / τ) =
       τ ^ k * cexp (2 * π * I * ((N : ℤ) : ℂ) * (z ^ 2 / τ)) * H.jacobiFun τ z := by
   set A := (-I * (2 * N * τ)) ^ (1 / 2 : ℂ) with hAdef
@@ -1152,7 +1198,8 @@ theorem jcLevel_eq_zero {n r : ℤ} (h : 4 * N * n - r ^ 2 ≤ 0) : jcLevel N H.
 
 /-- **`h ↦ φ` at prime level**: a plus cusp form of weight `k − ½` on `Γ₀(4N)` gives a Jacobi
 cusp form of weight `k` and index `N` with coefficients `c(4Nn − r²)/m(r)`. -/
-noncomputable def toJacobiForm (hN : N.Prime) (hk : Even k) : JacobiForm k N where
+noncomputable def toJacobiForm (hN : N = 2 ∨ (Odd N ∧ Squarefree N)) (hk : Even k) :
+    JacobiForm k N where
   toFun := H.jacobiFun
   holo := H.differentiableAt_jacobiFun
   modular := modular_of_S_T (fun τ hτ z ↦ H.jacobiFun_S hN hk hτ z)
@@ -1163,14 +1210,14 @@ noncomputable def toJacobiForm (hN : N.Prime) (hk : Even k) : JacobiForm k N whe
     push Not at hlt
     exact h (H.jcLevel_eq_zero (by linarith)), fun _ hτ z ↦ H.hasSum_jacobiFun hτ z⟩
 
-theorem toJacobiForm_toFun (hN : N.Prime) (hk : Even k) :
+theorem toJacobiForm_toFun (hN : N = 2 ∨ (Odd N ∧ Squarefree N)) (hk : Even k) :
     (H.toJacobiForm hN hk).toFun = H.jacobiFun := rfl
 
 /-- `c*` of the coefficients `c(4Nn − r²)/m(r)` gives back `c`. -/
-theorem cStar_jcLevel (hN : N = 1 ∨ N.Prime) (D : ℤ) : cStar N (jcLevel N H.coeff) D = H.coeff D := by
+theorem cStar_jcLevel (D : ℤ) : cStar N (jcLevel N H.coeff) D = H.coeff D := by
   by_cases hD : ∃ μ₀ : ZMod (2 * N), (D + (μ₀.val : ℤ) ^ 2) % (4 * N) = 0
   · obtain ⟨μ₀, h0⟩ := hD
-    have h1 := sum_inv_rootCount N hN h0
+    have h1 := sum_inv_rootCount N h0
     unfold cStar
     calc ∑ μ : ZMod (2 * N), (if (D + (μ.val : ℤ) ^ 2) % (4 * N) = 0 then
           jcLevel N H.coeff ((D + (μ.val : ℤ) ^ 2) / (4 * N)) μ.val else 0)
@@ -1192,16 +1239,19 @@ theorem cStar_jcLevel (hN : N = 1 ∨ N.Prime) (D : ℤ) : cStar N (jcLevel N H.
 
 end PlusCuspFormLevel
 
-/-! ## The isomorphism `J^cusp_{k,N} ≅ S⁺_{k−1/2}(Γ₀(4N))` at prime `N` -/
+/-! ## The isomorphism `J^cusp_{k,N} ≅ S⁺_{k−1/2}(Γ₀(4N))` -/
 
-/-- **`h ↦ φ ↦ h` is the identity** at prime `N`. -/
-theorem toPlusCuspFormLevel_toJacobiForm_coeff [NeZero N] (hN : N.Prime) {m : ℕ}
-    (hkm : k = 2 * m) (hm : 2 ≤ m) (H : PlusCuspFormLevel N k) :
+theorem two_or_odd_sqfree_of_prime {N : ℕ} (hN : N.Prime) : N = 2 ∨ (Odd N ∧ Squarefree N) :=
+  hN.eq_two_or_odd'.imp id fun h ↦ ⟨h, hN.squarefree⟩
+
+/-- **`h ↦ φ ↦ h` is the identity** for `N = 2` or `N` odd and squarefree. -/
+theorem toPlusCuspFormLevel_toJacobiForm_coeff [NeZero N] (hN : N = 2 ∨ (Odd N ∧ Squarefree N))
+    {m : ℕ} (hkm : k = 2 * m) (hm : 2 ≤ m) (H : PlusCuspFormLevel N k) :
     (toPlusCuspFormLevel N hkm hm (H.toJacobiForm hN ⟨m, by omega⟩)
       (fun _ hτ z ↦ H.hasSum_jacobiFun hτ z) (fun _ _ h ↦ H.jcLevel_eq_zero h)).coeff =
       H.coeff := by
   funext D
-  exact H.cStar_jcLevel (Or.inr hN) D
+  exact H.cStar_jcLevel D
 
 /-- **`φ ↦ h ↦ φ` is the identity on `ℍ × ℂ`** at prime `N`. -/
 theorem toJacobiForm_toPlusCuspFormLevel [NeZero N] (hN : N.Prime) {m : ℕ}
@@ -1210,26 +1260,48 @@ theorem toJacobiForm_toPlusCuspFormLevel [NeZero N] (hN : N.Prime) {m : ℕ}
       HasSum (fun nr : ℤ × ℤ ↦ c nr.1 nr.2 * cexp (2 * π * I * (nr.1 * τ + nr.2 * z)))
         (φ.toFun τ z))
     (hcusp : ∀ n r : ℤ, 4 * N * n - r ^ 2 ≤ 0 → c n r = 0) {τ : ℂ} (hτ : 0 < τ.im) (z : ℂ) :
-    ((toPlusCuspFormLevel N hkm hm φ hc hcusp).toJacobiForm hN ⟨m, by omega⟩).toFun τ z =
-      φ.toFun τ z := by
+    ((toPlusCuspFormLevel N hkm hm φ hc hcusp).toJacobiForm (two_or_odd_sqfree_of_prime hN)
+      ⟨m, by omega⟩).toFun τ z = φ.toFun τ z := by
   set H := toPlusCuspFormLevel N hkm hm φ hc hcusp
   refine toFun_eq_of_cStar_eq N (Or.inr hN) _ φ ⟨m, by omega⟩
     (fun _ hτ' z' ↦ H.hasSum_jacobiFun hτ' z') hc (fun D ↦ ?_) τ hτ z
-  rw [H.cStar_jcLevel (Or.inr hN) D]
+  rw [H.cStar_jcLevel D]
   rfl
 
-/-- **The image at prime `N`** (Eichler–Zagier, Theorem 5.6, for `N` prime): every plus
-cusp form of weight `k − ½` on `Γ₀(4N)` is the `h` of a Jacobi cusp form of weight `k` and index
-`N`. -/
-theorem exists_jacobiForm_of_plusCuspFormLevel [NeZero N] (hN : N.Prime) {m : ℕ}
-    (hkm : k = 2 * m) (hm : 2 ≤ m) (H : PlusCuspFormLevel N k) :
+/-- **`φ ↦ h ↦ φ` is the identity on forms whose coefficients depend only on the discriminant**,
+for `N = 2` or `N` odd and squarefree. For squarefree `N` these are the forms invariant under the
+Atkin–Lehner involutions `W_d` on `ℤ/2N`. -/
+theorem toJacobiForm_toPlusCuspFormLevel_of_disc [NeZero N]
+    (hN : N = 2 ∨ (Odd N ∧ Squarefree N)) {m : ℕ}
+    (hkm : k = 2 * m) (hm : 2 ≤ m) (φ : JacobiForm k N) {c : ℤ → ℤ → ℂ}
+    (hc : ∀ τ : ℂ, 0 < τ.im → ∀ z : ℂ,
+      HasSum (fun nr : ℤ × ℤ ↦ c nr.1 nr.2 * cexp (2 * π * I * (nr.1 * τ + nr.2 * z)))
+        (φ.toFun τ z))
+    (hcusp : ∀ n r : ℤ, 4 * N * n - r ^ 2 ≤ 0 → c n r = 0)
+    (hD : ∀ n r n' r' : ℤ, 4 * N * n - r ^ 2 = 4 * N * n' - r' ^ 2 → c n r = c n' r')
+    {τ : ℂ} (hτ : 0 < τ.im) (z : ℂ) :
+    ((toPlusCuspFormLevel N hkm hm φ hc hcusp).toJacobiForm hN ⟨m, by omega⟩).toFun τ z =
+      φ.toFun τ z := by
+  set H := toPlusCuspFormLevel N hkm hm φ hc hcusp
+  refine toFun_eq_of_cStar_eq_of_disc N _ φ (fun _ hτ' z' ↦ H.hasSum_jacobiFun hτ' z') hc
+    (fun _ _ _ _ h ↦ jcLevel_disc N H.coeff h) hD (fun D ↦ ?_) τ hτ z
+  rw [H.cStar_jcLevel D]
+  rfl
+
+/-- **The image** (Eichler–Zagier, Theorem 5.6, at prime `N`), for `N = 2` or `N` odd and
+squarefree: every plus cusp form of weight `k − ½` on `Γ₀(4N)` is the `h` of a Jacobi cusp form of
+weight `k` and index `N` whose coefficients depend only on the discriminant. -/
+theorem exists_jacobiForm_of_plusCuspFormLevel [NeZero N] (hN : N = 2 ∨ (Odd N ∧ Squarefree N))
+    {m : ℕ} (hkm : k = 2 * m) (hm : 2 ≤ m) (H : PlusCuspFormLevel N k) :
     ∃ (φ : JacobiForm k N) (c : ℤ → ℤ → ℂ)
       (hc : ∀ τ : ℂ, 0 < τ.im → ∀ z : ℂ,
         HasSum (fun nr : ℤ × ℤ ↦ c nr.1 nr.2 * cexp (2 * π * I * (nr.1 * τ + nr.2 * z)))
           (φ.toFun τ z))
       (hcusp : ∀ n r : ℤ, 4 * N * n - r ^ 2 ≤ 0 → c n r = 0),
+      (∀ n r n' r' : ℤ, 4 * N * n - r ^ 2 = 4 * N * n' - r' ^ 2 → c n r = c n' r') ∧
       (toPlusCuspFormLevel N hkm hm φ hc hcusp).coeff = H.coeff :=
   ⟨H.toJacobiForm hN ⟨m, by omega⟩, jcLevel N H.coeff, fun _ hτ z ↦ H.hasSum_jacobiFun hτ z,
-    fun _ _ h ↦ H.jcLevel_eq_zero h, toPlusCuspFormLevel_toJacobiForm_coeff N hN hkm hm H⟩
+    fun _ _ h ↦ H.jcLevel_eq_zero h, fun _ _ _ _ h ↦ jcLevel_disc N H.coeff h,
+    toPlusCuspFormLevel_toJacobiForm_coeff N hN hkm hm H⟩
 
 end TauTrack.Siegel.PlusSpace

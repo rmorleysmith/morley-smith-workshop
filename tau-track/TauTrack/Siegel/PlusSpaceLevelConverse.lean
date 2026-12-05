@@ -14,7 +14,8 @@ For a Jacobi form `φ` of even weight `k` and index `N` with coefficients `c(n, 
   uniqueness of coefficients (`JacobiUnique.lean`).
 * **`cStar_eq_rootCount_mul`**: `c*(4Nn − r²) = m(r)·c(n, r)`, with `m(r) = 1` if `N ∣ r` and `2`
   otherwise. Each `μ ≡ ±r` contributes `c(n, r)` by the elliptic law on coefficients (`coef_shift_index`)
-  and the evenness; no other `μ` occurs.
+  and the evenness; no other `μ` occurs. Here `m(r) = #{ν mod 2N : ν² ≡ r² (4N)}` (`rootCount`), which
+  is `1` or `2` at prime `N` (`rootCount_of_prime`).
 * **`hasSum_cStar_div`**: the reconstruction `φ(τ, z) = Σ_{n, r} c*(4Nn − r²)/m(r)·qⁿζʳ`, and
   **`toFun_eq_of_cStar_eq`**: `φ ↦ h` is injective.
 * `coeff_fjMatrix_eq_cStar_div`: for a Siegel form `F` of degree two and even weight, and `N` prime, the
@@ -22,7 +23,9 @@ For a Jacobi form `φ` of even weight `k` and index `N` with coefficients `c(n, 
   `N ∣ r`.
 
 For composite `N` the first step fails (`μ = 0, 4` are both square roots of `0` mod 16 for `N = 4`), and
-`c*` mixes coefficients from different classes. The classical source is Eichler–Zagier (1985) §5, where
+`c*` mixes coefficients from different classes. At any index, `c*(4Nn − r²) = m(r)·c(n, r)` still holds
+when `c(n, r)` depends only on `4Nn − r²` (`cStar_eq_rootCount_mul_of_disc`), and `φ ↦ h` is injective
+on such forms (`toFun_eq_of_cStar_eq_of_disc`). The classical source is Eichler–Zagier (1985) §5, where
 `N = 1` or prime is the case treated `[memory]`. Not here: which `h` arise (the image), i.e. that every
 form of weight `k − ½` on `Γ₀(4N)` with the plus condition comes from a Jacobi form; at `N = 1` that is
 stage 3 (`PlusSpaceConverse.lean`).
@@ -109,11 +112,96 @@ theorem dvd_sub_or_dvd_add_of_sq {N : ℕ} (hN : N = 1 ∨ N.Prime) {μ ν : ℤ
 
 /-! ### `c*(D)` is a multiple of one coefficient -/
 
-/-- The number of `μ mod 2N` with `μ ≡ ±r`: `1` if `N ∣ r`, else `2`. -/
-noncomputable def rootCount (N : ℕ) (r : ℤ) : ℂ := if (N : ℤ) ∣ r then 1 else 2
+/-- **The root count** `m(r) = #{ν mod 2N : ν² ≡ r² (4N)}`, the number of `μ mod 2N` that `c*` collects
+into the class of `D = 4Nn − r²`. For `N = 1` or `N` prime it is `1` if `N ∣ r` and `2` otherwise
+(`rootCount_of_prime`). -/
+noncomputable def rootCount (N : ℕ) [NeZero N] (r : ℤ) : ℂ :=
+  ∑ ν : ZMod (2 * N), if (4 * N : ℤ) ∣ (ν.val : ℤ) ^ 2 - r ^ 2 then 1 else 0
 
-theorem rootCount_ne_zero (N : ℕ) (r : ℤ) : rootCount N r ≠ 0 := by
-  unfold rootCount; split_ifs <;> norm_num
+theorem rootCount_eq_card (N : ℕ) [NeZero N] (r : ℤ) :
+    rootCount N r = ((Finset.univ.filter fun ν : ZMod (2 * N) ↦
+      (4 * N : ℤ) ∣ (ν.val : ℤ) ^ 2 - r ^ 2).card : ℂ) := by
+  rw [rootCount, Finset.sum_boole]
+
+/-- `r mod 2N` is a square root of `r² mod 4N`. -/
+theorem dvd_val_intCast_sq_sub (N : ℕ) [NeZero N] (r : ℤ) :
+    (4 * N : ℤ) ∣ (((r : ZMod (2 * N)).val : ℤ)) ^ 2 - r ^ 2 := by
+  rw [ZMod.val_intCast]
+  push_cast
+  refine ⟨-(r / (2 * N)) * (r % (2 * N)) - N * (r / (2 * N)) ^ 2, ?_⟩
+  have h := Int.emod_def r (2 * N)
+  linear_combination (r % (2 * N) + r + 2 * N * (r / (2 * N))) * h
+
+theorem card_rootCount_ne_zero (N : ℕ) [NeZero N] (r : ℤ) :
+    (Finset.univ.filter fun ν : ZMod (2 * N) ↦ (4 * N : ℤ) ∣ (ν.val : ℤ) ^ 2 - r ^ 2).card ≠ 0 :=
+  Finset.card_ne_zero_of_mem (Finset.mem_filter.mpr ⟨Finset.mem_univ (r : ZMod (2 * N)),
+    dvd_val_intCast_sq_sub N r⟩)
+
+theorem rootCount_ne_zero (N : ℕ) [NeZero N] (r : ℤ) : rootCount N r ≠ 0 := by
+  rw [rootCount_eq_card]
+  exact Nat.cast_ne_zero.mpr (card_rootCount_ne_zero N r)
+
+theorem one_le_norm_rootCount (N : ℕ) [NeZero N] (r : ℤ) : 1 ≤ ‖rootCount N r‖ := by
+  rw [rootCount_eq_card, Complex.norm_natCast]
+  exact_mod_cast Nat.one_le_iff_ne_zero.mpr (card_rootCount_ne_zero N r)
+
+/-- `m(r)` depends only on `r² mod 4N`. -/
+theorem rootCount_congr (N : ℕ) [NeZero N] {r s : ℤ} (h : (4 * N : ℤ) ∣ r ^ 2 - s ^ 2) :
+    rootCount N r = rootCount N s := by
+  unfold rootCount
+  refine Finset.sum_congr rfl fun ν _ ↦ ?_
+  have hiff : (4 * N : ℤ) ∣ (ν.val : ℤ) ^ 2 - r ^ 2 ↔ (4 * N : ℤ) ∣ (ν.val : ℤ) ^ 2 - s ^ 2 := by
+    constructor
+    · intro h'
+      have := dvd_add h' h
+      convert this using 1
+      ring
+    · intro h'
+      have := dvd_sub h' h
+      convert this using 1
+      ring
+  simp only [hiff]
+
+/-- **For `N = 1` or `N` prime, `m(r) = 1` if `N ∣ r` and `2` otherwise**: the roots are `±r`. -/
+theorem rootCount_of_prime (N : ℕ) [NeZero N] (hN : N = 1 ∨ N.Prime) (r : ℤ) :
+    rootCount N r = if (N : ℤ) ∣ r then 1 else 2 := by
+  rw [rootCount_eq_card]
+  have hfilt : (Finset.univ.filter fun ν : ZMod (2 * N) ↦ (4 * N : ℤ) ∣ (ν.val : ℤ) ^ 2 - r ^ 2) =
+      {(r : ZMod (2 * N)), ((-r : ℤ) : ZMod (2 * N))} := by
+    ext ν
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and, Finset.mem_insert,
+      Finset.mem_singleton]
+    have hv : (((ν.val : ℤ)) : ZMod (2 * N)) = ν := by simp
+    constructor
+    · intro h
+      rcases dvd_sub_or_dvd_add_of_sq hN h with ⟨l, hl⟩ | ⟨l, hl⟩
+      · left
+        rw [← hv, ZMod.intCast_eq_intCast_iff_dvd_sub]
+        exact ⟨-l, by push_cast; linarith⟩
+      · right
+        rw [← hv, ZMod.intCast_eq_intCast_iff_dvd_sub]
+        exact ⟨-l, by push_cast; linarith⟩
+    · rintro (rfl | rfl)
+      · exact dvd_val_intCast_sq_sub N r
+      · have := dvd_val_intCast_sq_sub N (-r)
+        rwa [neg_sq] at this
+  rw [hfilt]
+  by_cases hr : (N : ℤ) ∣ r
+  · have hab : ((r : ℤ) : ZMod (2 * N)) = ((-r : ℤ) : ZMod (2 * N)) := by
+      rw [ZMod.intCast_eq_intCast_iff_dvd_sub]
+      obtain ⟨l, hl⟩ := hr
+      exact ⟨-l, by push_cast; linarith⟩
+    rw [hab, Finset.insert_eq_of_mem (Finset.mem_singleton_self _), Finset.card_singleton]
+    simp only [hr, ↓reduceIte, Nat.cast_one]
+  · have hab : ((r : ℤ) : ZMod (2 * N)) ≠ ((-r : ℤ) : ZMod (2 * N)) := by
+      intro h
+      rw [ZMod.intCast_eq_intCast_iff_dvd_sub] at h
+      obtain ⟨l, hl⟩ := h
+      push_cast at hl
+      exact hr ⟨-l, by linarith⟩
+    rw [Finset.card_pair hab]
+    simp only [hr, ↓reduceIte]
+    norm_num
 
 /-- **`c*(4Nn − r²) = m(r)·c(n, r)` for `N = 1` or `N` prime and even weight**, with `m(r) = 1` if
 `N ∣ r` and `2` otherwise: the `μ mod 2N` in `c*` are `±r`, and each contributes `c(n, r)` by the
@@ -179,8 +267,8 @@ theorem cStar_eq_rootCount_mul (N : ℕ) [NeZero N] (hN : N = 1 ∨ N.Prime) (φ
       rw [ZMod.intCast_eq_intCast_iff_dvd_sub]
       obtain ⟨l, hl⟩ := hr
       exact ⟨-l, by push_cast; linarith⟩
-    simp only [hab, or_self, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, rootCount, hr,
-      one_mul]
+    simp only [hab, or_self, Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte,
+      rootCount_of_prime N hN, hr, one_mul]
   · have hab : ((r : ℤ) : ZMod (2 * N)) ≠ ((-r : ℤ) : ZMod (2 * N)) := by
       intro h
       rw [ZMod.intCast_eq_intCast_iff_dvd_sub] at h
@@ -201,7 +289,7 @@ theorem cStar_eq_rootCount_mul (N : ℕ) [NeZero N] (hN : N = 1 ∨ N.Prime) (φ
         · simp only [h1, h2, or_self, ↓reduceIte, add_zero]
     rw [Finset.sum_congr rfl fun μ _ ↦ hsplit μ, Finset.sum_add_distrib, Finset.sum_ite_eq',
       Finset.sum_ite_eq']
-    simp only [Finset.mem_univ, ↓reduceIte, rootCount, hr]
+    simp only [Finset.mem_univ, ↓reduceIte, rootCount_of_prime N hN, hr]
     ring
 
 /-! ### `h` determines `φ` -/
@@ -244,5 +332,57 @@ theorem coeff_fjMatrix_eq_cStar_div (N : ℕ) [NeZero N] (hN : N = 1 ∨ N.Prime
       cStar N (fun n r ↦ F.coeff (fjMatrix N n r)) (4 * N * n - r ^ 2) / rootCount N r := by
   rw [cStar_eq_rootCount_mul N hN (F.fourierJacobi N) hk
     (fun _ hτ z ↦ by exact hasSum_fjCoeff F N hτ z), mul_div_cancel_left₀ _ (rootCount_ne_zero N _)]
+
+/-! ### Coefficients that depend only on the discriminant, at any index -/
+
+/-- **`c*(4Nn − r²) = m(r)·c(n, r)` when `c(n, r)` depends only on `4Nn − r²`**, at any index `N`:
+every `μ` in `c*` has `μ² ≡ r² (4N)` and contributes the same coefficient. -/
+theorem cStar_eq_rootCount_mul_of_disc (N : ℕ) [NeZero N] {c : ℤ → ℤ → ℂ}
+    (hD : ∀ n r n' r' : ℤ, 4 * N * n - r ^ 2 = 4 * N * n' - r' ^ 2 → c n r = c n' r') (n r : ℤ) :
+    cStar N c (4 * N * n - r ^ 2) = rootCount N r * c n r := by
+  unfold cStar rootCount
+  rw [Finset.sum_mul]
+  refine Finset.sum_congr rfl fun μ _ ↦ ?_
+  have hiff : (4 * N * n - r ^ 2 + (μ.val : ℤ) ^ 2) % (4 * N) = 0 ↔
+      (4 * N : ℤ) ∣ (μ.val : ℤ) ^ 2 - r ^ 2 := by
+    constructor
+    · intro h
+      have := dvd_sub (Int.dvd_of_emod_eq_zero h) (dvd_mul_right (4 * N : ℤ) n)
+      convert this using 1
+      ring
+    · intro h
+      apply Int.emod_eq_zero_of_dvd
+      have := dvd_add h (dvd_mul_right (4 * N : ℤ) n)
+      convert this using 1
+      ring
+  by_cases hμ : (4 * N : ℤ) ∣ (μ.val : ℤ) ^ 2 - r ^ 2
+  · simp only [hiff.mpr hμ, hμ, ↓reduceIte, one_mul]
+    apply hD
+    rw [Int.mul_ediv_cancel' (Int.dvd_of_emod_eq_zero (hiff.mpr hμ))]
+    ring
+  · simp only [show ¬ (4 * N * n - r ^ 2 + (μ.val : ℤ) ^ 2) % (4 * N) = 0 from
+      fun h ↦ hμ (hiff.mp h), hμ, ↓reduceIte, zero_mul]
+
+/-- **`φ ↦ h` is injective on forms whose coefficients depend only on the discriminant**, at any
+index `N`. For squarefree `N` these are the forms invariant under the Atkin–Lehner involutions
+`W_d` on `ℤ/2N`. -/
+theorem toFun_eq_of_cStar_eq_of_disc (N : ℕ) [NeZero N] (φ φ' : JacobiForm k N)
+    {c c' : ℤ → ℤ → ℂ}
+    (hc : ∀ τ : ℂ, 0 < τ.im → ∀ z : ℂ,
+      HasSum (fun nr : ℤ × ℤ ↦ c nr.1 nr.2 * cexp (2 * π * I * (nr.1 * τ + nr.2 * z)))
+        (φ.toFun τ z))
+    (hc' : ∀ τ : ℂ, 0 < τ.im → ∀ z : ℂ,
+      HasSum (fun nr : ℤ × ℤ ↦ c' nr.1 nr.2 * cexp (2 * π * I * (nr.1 * τ + nr.2 * z)))
+        (φ'.toFun τ z))
+    (hD : ∀ n r n' r' : ℤ, 4 * N * n - r ^ 2 = 4 * N * n' - r' ^ 2 → c n r = c n' r')
+    (hD' : ∀ n r n' r' : ℤ, 4 * N * n - r ^ 2 = 4 * N * n' - r' ^ 2 → c' n r = c' n' r')
+    (h : ∀ D : ℤ, cStar N c D = cStar N c' D) (τ : ℂ) (hτ : 0 < τ.im) (z : ℂ) :
+    φ.toFun τ z = φ'.toFun τ z := by
+  have e : ∀ n r : ℤ, c' n r = c n r := fun n r ↦
+    mul_left_cancel₀ (rootCount_ne_zero N r) ((cStar_eq_rootCount_mul_of_disc N hD' n r).symm.trans
+      ((h _).symm.trans (cStar_eq_rootCount_mul_of_disc N hD n r)))
+  have h' := hc' τ hτ z
+  simp only [e] at h'
+  exact (hc τ hτ z).unique h'
 
 end TauTrack.Siegel.PlusSpace
