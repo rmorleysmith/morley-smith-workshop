@@ -1022,6 +1022,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `toFun_eq_of_cStar_eq`, `coeff_fjMatrix_eq_cStar_div`.
   `Siegel/JacobiBoundIndex.lean`, `Siegel/PlusSpaceLevelCusps.lean` (5 Dec 2026): `norm_coef_le_index`,
   `tendsto_normSlashSq_cStar`, `tendsto_normSlashSq_fourierJacobi`.
+  `Siegel/PlusSpaceLevelRank.lean`, `Siegel/PlusSpaceLevelImage.lean` (5 Dec 2026): `eq_zero_of_sum_phase4N`,
+  `cpow_eq_gauss4N_mul_thetaAutomorphy`, `hComp_S`, `toJacobiForm`, `exists_jacobiForm_of_plusCuspFormLevel`,
+  `toPlusCuspFormLevel_toJacobiForm_coeff`, `toJacobiForm_toPlusCuspFormLevel`.
 - **Statement.**
   - `HalfIntegralLaw L n χ f`: `f(γz) = χ(d) j(γ, z)^n f(z)` on `Γ₀(L)`, with `j` the theta multiplier. Weight is
     `n/2`. Exponents add and characters multiply; sums with the same `(L, n, χ)` stay; `L ∣ L′` passes to `Γ₀(L′)`.
@@ -1059,6 +1062,12 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     index one's with `N` in the exponent: `4N(n + rα + Nα²) = (2Nα + r)² + (4Nn − r²)`. Then `c*(D)` is a sum of `2N`
     coefficients of discriminant `D`, and stage 2's strip argument runs with period `4N`. This reaches
     Eichler–Zagier's Theorem 5.4 for cusp forms at every index, the image's cusp condition `[memory]`.
+  - The image at odd prime index (Lean, 5 Dec 2026): `J^cusp_{k,N} ≅ S⁺_{k−½}(Γ₀(4N))` for `N` an odd prime and even
+    `k ≥ 4`. This reaches Eichler–Zagier's Theorem 5.6 there, proved in the book by dimension formulas; the
+    `Γ₀(4N)` argument is C. H. Kim (2006) and Cho–Choie (arXiv:1002.1528, §3, Lemma 4 with Ramanujan sums).
+    Our route: the Gauss-sum constant is read off from `θ` (its index-`N` decomposition, Poisson, and `θ ≠ 0`), so
+    no Gauss sum is evaluated; the rank lemma counts square classes mod `N` with one missing relation supplied by a
+    nonsquare. For `N = 2` the rank lemma is false.
 - **Could parallel.**
   - The monoid is the half-integral analogue of the eta monoid (key fact, 1 Dec 2026). Integral weight is the
     sub-monoid of even `n`. The square law is the map `n ↦ n + 2` given by multiplying by `θ²`, which is
@@ -1070,7 +1079,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     is proved (Poisson in three variables; `K12ThetaConst` has genus-`g` Poisson). The `h` of a Jacobi form of
     weight 2 and index 37 would be a member too (Gross–Kohnen–Zagier).
   - The `2N` torsion points `jτ′/2N` are the `ℤ/2N` of the index-`N` lattice `⟨2N⟩`. Injectivity at prime `N` needed
-    only `±μ`. The image at level `4N` should be the Weil representation of `ℤ/2N`, as `ℤ/2` was at index 1 (1.42).
+    only `±μ`. At odd prime `N` the image is the Weil representation of `ℤ/2N`, as `ℤ/2` was at index 1 (1.42): the
+    `S`-matrix `(−2Niτ)^{−1/2}·e(μν/2N)` of `(h_μ)` is dual to the twisted `S`-law of `(θ_μ)`. We never built the
+    representation; `Γ₀(4N)` and the rank lemma forced the `S`-matrix. At `N = 2` the relations from `Γ₀(8)` leave
+    `μ = 0` and `μ = 2` unseparated, which is where the representation itself would have to be used.
   - Account: `docs/GENUS-TWO-GOALS.md` §4, P2 stage 4.
 
 ### 1.44 Stable lattices as approximate common fixed points: the defect quadratic (5 Dec 2026)

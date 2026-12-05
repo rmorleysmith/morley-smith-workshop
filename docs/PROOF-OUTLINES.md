@@ -6516,6 +6516,44 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
          `PosDef.det_pos` with `det = 4Nn − r²`.
     - Pitfalls: none beyond index one's; both files compiled on the first full check.
 
+42. The image at odd prime index, `S⁺_{k−½}(Γ₀(4N)) ≅ J^cusp_{k,N}` (`Siegel/PlusSpaceLevelRank.lean`,
+    `Siegel/PlusSpaceLevelImage.lean`; 5 Dec 2026; GENUS-TWO-GOALS P2 stage 4 (i), STRUCTURES 1.43).
+    - Plan: get the `S`-law of `(h_μ)` from `Γ₀(4N)` and a rank lemma; then `φ = Σ h_μ θ_μ` by `modular_of_S_T`.
+      1. Phases: `phase4N N x = e(x/4N)`, periodic mod `4N`; `μ² mod 4N` depends on `μ mod 2N`
+         (`four_mul_dvd_sq_sub_sq`). Completing the square: if `4N ∣ uv − 1`,
+         `Σ_μ e((−uμ² + 2μν)/4N) = e(vν²/4N)·g(−u)` (`sum_phase4N_complete`, reindex `μ ↦ μ − vν`); and
+         `g(−d) = g(−a)` when `4N ∣ ad − 1` (reindex by the unit `d`).
+      2. Rank lemma (`eq_zero_of_sum_phase4N`), `N` odd prime, `X` even on `ℤ/2N`:
+         - parity: `e(−2Nμ²/4N) = (−1)^μ`, so the relations at `a` and `a + 2N` give each parity class separately;
+         - `sum_sqClass_eq_zero`: sum the relations at `a = 4t + 1`, `t ∈ range N`, against `e(ts/N)`; orthogonality
+           (`sum_range_exp_mul`) leaves `N·Σ_{μ² ≡ s (N)} e(−μ²/4N) X_μ` minus the term of the missing `t₀`
+           (`N ∣ 4t₀ + 1`). That term does not depend on `s`; at a nonsquare `s` the left side is `0`, so it is `0`;
+         - on one parity class, `μ² ≡ β² (N)` means `μ ≡ ±β (N)`, and with parity `μ ≡ ±β (2N)`; evenness of `X`.
+      3. θ by residues (`thetaIndex`): `θ_μ = e(μ²τ/4N + μz)·ϑ(μτ + 2Nz, 2Nτ)`, `hasSum_thetaIndex`. Twisted sum
+         `Σ_μ e(μν/2N) θ_μ(τ, z) = ϑ(z + ν/2N, τ/2N)` by splitting `ℤ` as `ℤ/2N × ℤ` (`eq_sum_zmod_of_hasSum`); with
+         `jacobiTheta₂_S` this gives the twisted S-law `sum_thetaIndex_S`.
+      4. Gauss constant from θ (`cpow_eq_gauss4N_mul_thetaAutomorphy`): at `w = (τ − d)/4N`, split `θ(w)` by residues,
+         apply step 3's S-law at `z = 0` and complete the square (step 1); this gives
+         `(−2Niτ)^{1/2}θ(w) = g(−d)θ((−1/τ + a)/4N) = g(−a)·θ(γw) = g(−a)·j(γ, w)θ(w)`. Cancel `θ(w) ≠ 0`
+         (`jacobiTheta_two_mul_ne_zero`). Then `j^{2k} = τᵏ` for even `k` (`thetaAutomorphy_gammaLevel_zpow`).
+      5. `hComp_S`: `qser_add_div` splits `h((x + t)/4N) = Σ_μ e(−tμ²/4N) h_μ(x)`; the transform law at `gammaLevel`
+         and `wPoint` gives `Σ_μ e(−aμ²/4N) X_μ = 0` with `X_μ = h_μ(−1/τ) − C Σ_ν e(μν/2N) h_ν(τ)`; `X` is even by
+         `hComp_neg`; step 2.
+      6. Expansion: slice `r ≡ μ (2N)` of `Σ c(4Nn − r²)/m(r) qⁿζʳ` is `h_μ θ_μ` via `(M, s) ↦ (M + μs + Ns², μ + 2Ns)`
+         (`thetaIdxLevel_injective`, `hasSum_prod_mul_level`); sum the slices. T-law by uniqueness of the expansion;
+         elliptic law from `jacobiTheta₂_add_int_mul_add_int`; S-law from steps 3 and 5.
+      7. Round trips: `c*(c(4Nn − r²)/m(r)) = c` because `Σ_{μ² ≡ −D} 1/m(μ) = 1` (`sum_inv_rootCount`); the other
+         way is `toFun_eq_of_cStar_eq` (entry 40).
+    - Pitfalls:
+      - `HasSum.mul` with `summable_mul_of_summable_norm` inferred inline timed out at `whnf`; a standalone helper
+        with explicit `f`, `g` (`hasSum_prod_mul_level`) compiles at once.
+      - `if_pos hc` failed after `simp only [thetaIdxLevel]`: the `Decidable` instance still mentions the old term;
+        `simp only [hc, ↓reduceIte]` works.
+      - Definitions after `variable {N}` inside a namespace take `N` implicitly; keep index helpers (`jcLevel`,
+        `thetaIdxLevel`) outside.
+      - `DifferentiableAt.sum` is stated for `∑ i, A i` as a function; use `DifferentiableAt.fun_sum`.
+      - `congr 2` on large sums timed out; restate with `show` and a helper lemma.
+
 ## S73 (b): dyadic shell model — energy identity and the moment blow-up step (4 Dec 2026)
 
 File `tau-track/TauTrack/S73/DyadicShell.lean`. Model (Desnyansky–Novikov / Katz–Pavlović /
