@@ -1592,6 +1592,42 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The λ-ideal proof is the vanishing of a third finite difference of `m ↦ log(1 + uᵐs)`. For
     `ℂPⁿ` the order would be `n + 1` (S73-PLAN §8.10, proposal A‴).
 
+### 1.56 `K(ℂPⁿ)` for every `n`; `K(ℍP²)` in `K(ℂP⁵)`, `ψᵏy = k²y + gen 2 k · y²` (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/ProjectiveK.lean` (S73-PLAN §8.11):
+  - `IsLineGenerating.totalSeries_mul`, `IsLineGenerating.isLine_inv`,
+    `IsLineGenerating.quotient`;
+  - `isLambdaIdeal_span_mul`, `isLambdaIdeal_span_pow`, `isLambdaIdeal_P`;
+  - `adams_x`, `adams_x_pow_triangular`, `lambda_succ_x`, `equivAdj`, `basisP_apply`;
+  - `isLine_uInv`, `y_cube`, `adams_y`, `adams_y_sq`, `lambda_succ_y`, `adams_two_y`;
+  - `eH_injective`, `eH_mul`, `adams_eH`, `isPsiCocycle_gen_two_of_lambda`.
+
+  Uses TauCeti's pre-λ structures, line-monomial structure, λ-ideals, quotients and Adams
+  operations, and Mathlib's `AdjoinRoot.powerBasis'`.
+- **Statement.**
+  - In a line-generated pre-λ ring, `λ_t(ℓz) = λ_{ℓt}(z)` for a generating line `ℓ`. If `I` is a
+    λ-ideal, so is `(ℓ − 1)I`; hence `(ℓ − 1)ᴺ` generates a λ-ideal for every `N`.
+  - `K(ℂPⁿ) = ℤ[L]/((L − 1)^{n+1}) ≅ ℤ[x]/(x^{n+1})`, with `ψᵏx = (1 + x)ᵏ − 1`, `ψᵏ` triangular
+    with diagonal `kʲ`, and `λ^{i+1}x = (−1)ⁱx`.
+  - In `K(ℂP⁵)`, `L⁻¹` is a line and `y = L + L⁻¹ − 2` has `y³ = 0`,
+    `ψᵏy = k²y + (k²(k² − 1)/12)y²` and `λ^{i+1}y = (−1)ⁱ(i + 1)y`. The span of `y, y²` with
+    TauCeti's `ψᵏ` is the two-cell ψ-ring `TwoCell 1` of weight 2 with `b_k = gen 2 k`.
+- **Classical link.** Atiyah, *K-theory* (1967), `K(ℂPⁿ)`; Adams (1962) and Adams–Atiyah (1966),
+  Adams operations and Hopf invariant one; the pullback of the quaternionic line along
+  `ℂP⁵ → ℍP²` is `L ⊕ L̄` `[memory]`. Our links reaching these:
+  - the twisting lemma, from line generation alone, gives the λ-ideals `((L − 1)^{n+1})`, so
+    TauCeti's line-monomial λ-ring has `K(ℂPⁿ)` as a quotient for every `n`;
+  - the Chebyshev recursion for `Lᵏ + L⁻ᵏ` gives §8.9's `r = 2` witness `k²(k² − 1)/12` from
+    TauCeti's Adams operations.
+- **Could parallel.**
+  - The e-invariants are Chern-character corrections: `x = e^c − 1 = c + c²/2 + …` gives `1/2`,
+    and `y = 2cosh c − 2 = c² + c⁴/12 + …` gives `1/12` (exact series by sympy).
+  - For `r = 4`, `c⁴ = x⁴ − 2x⁵ + (17/6)x⁶ − …` in `K(ℂPⁿ) ⊗ ℚ` and `c⁴ = y² − y³/6 + …` in
+    `ℤ[y] ⊗ ℚ`: a factor `6` that line bundles do not remove. Expected, not proved: `𝕆P²` needs
+    a λ-ring beyond line bundles.
+  - `λ_t(x) = (1 + Lt)/(1 + t)` and `λ_t(y) = 1 + yt/(1 + t)²`: the complex and quaternionic
+    classes have total operations with poles of order one and two at `t = −1`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

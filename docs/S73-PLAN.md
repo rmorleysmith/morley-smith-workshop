@@ -1604,6 +1604,99 @@ None of these files has a K-group of a space, or the laws `ψᵏψˡ = ψᵏˡ` 
 - Special λ-ring axioms for `lam`: only the pre-λ structure is used.
 
 **Proposed next (not agreed).**
-- **(A‴)** `K(ℂPⁿ)` for all `n` by the finite-difference identity, then `ℍP²` inside `K(ℂP⁵)`.
-  This would give the `r = 2` witness `gen 2 k = k²(k² − 1)/12` from TauCeti's Adams operations.
+- **(A‴, taken 5 Dec 2026: §8.11)** `K(ℂPⁿ)` for all `n` by the finite-difference identity, then
+  `ℍP²` inside `K(ℂP⁵)`. This would give the `r = 2` witness `gen 2 k = k²(k² − 1)/12` from
+  TauCeti's Adams operations.
 - **(B)**, **(C)** of §8.8, and the four-curves choice of §8.7, are still open.
+
+### 8.11 `K(ℂPⁿ)` for all `n`, and `K(ℍP²)` inside `K(ℂP⁵)`: the `r = 2` witness (5 Dec 2026)
+
+The owner chose proposal (A‴) of §8.10 on 5 Dec 2026.
+
+**Scan (5 Dec 2026, listed).**
+- TauCeti `RingTheory/LambdaRing/` (the six files listed in §8.10) has no K-group of `ℂPⁿ` or
+  `ℍPⁿ`. It uses `rescale` only in two places:
+  - `MonoidAlgebra.lean`: the total operation of `c[m]` is the binomial series rescaled by `[m]`;
+  - `Adams.lean`: `rescale (−1)`.
+
+  There is no general `λ_t(ℓz) = λ_{ℓt}(z)`.
+- Mathlib (octo, then grep): `AdjoinRoot.powerBasis'` (the power basis of `R[X]/(g)` for monic
+  `g`), `PowerSeries.rescale`, `rescale_rescale`, `coeff_rescale`, `Ideal.mem_span_singleton_mul`,
+  `sub_one_dvd_pow_sub_one`.
+- Our corpus: `ℍP` and `ℂPⁿ` appear only in S73 docs and in comments of `HopfEInvariant` and
+  `HopfFlow`.
+
+**Lean: `S73/ProjectiveK.lean`** (standard axioms, no `sorry`).
+- *Twisting by a line* (`IsLineGenerating.totalSeries_mul`). In a line-generated pre-λ ring,
+  `λ_t(ℓz) = λ_{ℓt}(z)` for a generating line `ℓ` and every `z`.
+  - Proof: on a line `a`, both sides are `1 + ℓa t`, and both sides turn sums into products.
+  - Consequence (`IsLineGenerating.isLine_inv`): if `ℓℓ′ = 1`, then `ℓ′` is a line. Rescale
+    `λ_t(ℓℓ′) = 1 + t` by `ℓ′`.
+- *Powers of `ℓ − 1`* (`isLambdaIdeal_span_mul`, `isLambdaIdeal_span_pow`). If `I` is a λ-ideal,
+  so is `(ℓ − 1)I`.
+  - For `y = (ℓ − 1)z` with `z ∈ I` we have `λ_t(y) λ_t(z) = λ_t(ℓz) = λ_{ℓt}(z)`.
+  - The `k`-th coefficients of `λ_{ℓt}(z)` and `λ_t(z)` differ by `(ℓᵏ − 1)λᵏz`, which lies in
+    `(ℓ − 1)I`.
+  - Cancel the unit `λ_t(z)`. Induction from `I = ⊤` then gives `(ℓ − 1)ᴺ` for every `N`.
+  - This replaces the finite-difference identity proposed in §8.10: each factor `ℓ − 1` takes
+    one difference.
+- *Quotients* (`IsLineGenerating.quotient`). Line generation passes to the quotient by any
+  λ-ideal.
+- *`K(ℂPⁿ) = ℤ[L]/((L − 1)^{n+1})`* (`KP n`, with `lam n` TauCeti's quotient structure), for
+  every `n`. With `x = L − 1`:
+  - `ψᵏ` is a ring map (`adamsRingHom`), and `ψᵏψˡ = ψᵏˡ` (`adams_adams`);
+  - `ψᵏ x = (1 + x)ᵏ − 1` (`adams_x`), and `ψᵏ xʲ = ((1 + x)ᵏ − 1)ʲ` (`adams_x_pow`);
+  - `ψᵏ xʲ = kʲ xʲ + x^{j+1}w` (`adams_x_pow_triangular`): the eigenvalue `kʲ` on the `2j`-cell;
+  - `λ^{i+1} x = (−1)ⁱ x` (`lambda_succ_x`), from `λ_t(x) = (1 + Lt)/(1 + t)`.
+- *The basis.* `K(ℂPⁿ) ≅ ℤ[X]/(X^{n+1})` as rings, with `L ↦ 1 + X` (`equivAdj`). Mathlib's
+  power basis of a monic polynomial then gives the basis `1, x, …, xⁿ` (`basisP`,
+  `basisP_apply`). This replaces the `3 × 3` matrices of §8.10.
+- *`K(ℍP²)` inside `K(ℂP⁵)`.*
+  - `L` is a unit with `L⁻¹ = 1 − x + x² − x³ + x⁴ − x⁵` (`uInv`, `u_mul_uInv`). The inverse is a
+    line by twisting (`isLine_uInv`), so no Laurent ring is needed.
+  - `y = L + L⁻¹ − 2 = x² − x³ + x⁴ − x⁵`, with `y² = x⁴ − 2x⁵` and `y³ = 0` (`y_eq`, `y_sq_eq`,
+    `y_cube`).
+  - `ψᵏ y = k² y + gen 2 k · y²`, with `gen 2 k = k²(k² − 1)/12` (`adams_y`). The proof is the
+    Chebyshev recursion `aᵏ⁺² + bᵏ⁺² = (a + b)(aᵏ⁺¹ + bᵏ⁺¹) − (aᵏ + bᵏ)` for `ab = 1`
+    (`pow_add_pow_of_mul_eq_one`). The second difference of `k²(k² − 1)/12` is `k²`
+    (`gen_two_rec`).
+  - `ψᵏ y² = k⁴ y²` (`adams_y_sq`).
+  - `λ_t(y) = 1 + yt/(1 + t)²` (`totalSeries_y`), so `λ^{i+1} y = (−1)ⁱ(i + 1) y`
+    (`lambda_succ_y`).
+  - TauCeti's `adams_two` gives `ψ² y − y² = −2λ² y = 4y` (`adams_two_y`), which is the Hopf
+    invariant one congruence for `ℍP²`.
+- *`K̃(ℍP²)` is the two-cell ψ-ring of weight 2.* `eH : TwoCell 1 → K(ℂP⁵)` sends
+  `(a, c) ↦ a y + c y²`.
+  - It is injective by the basis (`eH_injective`) and multiplicative (`eH_mul`).
+  - TauCeti's `ψᵏ` restricts to `TwoCell.psi 2 k (gen 2 k)` (`adams_eH`).
+  - So the `r = 2` witness of `adamsAtiyah_hypotheses_iff` (§8.9) is the Adams operations of
+    `K(ℂP⁵)`. Its cocycle law follows from `ψᵏψˡ = ψᵏˡ` (`isPsiCocycle_gen_two_of_lambda`).
+
+**Reading.**
+- Topologically, `y` is the class of the quaternionic line bundle pulled back along
+  `ℂP⁵ → ℍP²`, where it splits as `L ⊕ L̄` `[memory]`. The map is not in Lean; `ℤy + ℤy²` is its
+  algebraic image.
+- The e-invariants are read off the Chern character (exact series by sympy, not in Lean):
+  - `ℂP²`: with `c = log L`, `x = e^c − 1 = c + c²/2 + …`, so `e = 1/2`.
+  - `ℍP²`: `y = e^c + e^{−c} − 2 = c² + c⁴/12 + …`, and `c² = y − y²/12 + y³/90`. So
+    `e = 1/12 = 2/4!`, matching `eInv 2 (gen 2) = gen 2 2 / m(2)` of §8.9.
+- Where `𝕆P²` would sit: in `K(ℂPⁿ) ⊗ ℚ`, a class with ψ-weights 4 and 8 only is
+  `αc⁴ + βc⁸`. Since `c⁴ = x⁴ − 2x⁵ + (17/6)x⁶ − …` and `c⁸` starts at `x⁸`, integrality forces
+  `6 ∣ α`. In `ℤ[y]`, `c⁴ = y² − y³/6 + …` has the same `6`. We expect, without proof, that no
+  weight-4 two-cell piece with Hopf invariant one sits inside these rings.
+- The ideal argument is the multiplicative form of the finite difference of §8.10: twisting by
+  `ℓ` shifts `m ↦ m + 1` in `λ_t(Lᵐ) = 1 + Lᵐt`, and each factor `ℓ − 1` differences once.
+
+**Not done.**
+- `𝕆P²` (`r = 4`): if the expectation in the reading holds, it needs a λ-ring beyond line
+  bundles, for example from representations of `Spin(9)` and `F₄`, as `𝕆P² = F₄/Spin(9)`
+  `[memory]`.
+- `K(ℍPⁿ)` for general `n`.
+- The map `ℂP⁵ → ℍP²`, and that `ℤ[y]` is all of `K(ℍP²)`; both need topology.
+- The special λ-ring axioms for `lam n`: only the pre-λ structure is used.
+
+**Proposed next (not agreed).**
+- **(A⁗)** `K(ℍPⁿ) ⊂ K(ℂP^{2n+1})` for every `n`: `y^{n+1} = 0`, ψᵏ by the same Chebyshev
+  recursion, `λ_t(y) = 1 + yt/(1 + t)²` unchanged, and the basis `1, y, …, yⁿ`.
+- **(A″)** of §8.9, **(B)**, **(C)** of §8.8, and the four-curves choice of §8.7, are still
+  open.

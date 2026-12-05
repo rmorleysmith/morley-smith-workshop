@@ -7461,6 +7461,36 @@ Done in Lean: all of the above, named in STRUCTURES 1.54.
 
 Done in Lean: all of the above, named in STRUCTURES 1.55.
 
+## S73 round 4: `K(ℂPⁿ)` and `K(ℍP²)` as λ-rings (5 Dec 2026)
+
+`S73/ProjectiveK.lean`, S73-PLAN §8.11, STRUCTURES 1.56.
+
+1. **Twisting.** `λ_t(ℓz) = rescale ℓ (λ_t z)` by closure induction on `z`: on a line `a` both
+   sides are `1 + ℓa t`; sums go to products on both sides; for `−a`, both sides are inverses
+   of the same unit. With `ℓℓ′ = 1`, rescaling `1 + t = λ_{ℓt}(ℓ′)` by `ℓ′` shows `ℓ′` is a line.
+2. **λ-ideals.** For `y = (ℓ − 1)z`, `z ∈ I`: `λ_t(y)λ_t(z) = λ_{ℓt}(z)`. Modulo `J = (ℓ − 1)I`,
+   `ℓᵏλᵏz − λᵏz = (ℓᵏ − 1)λᵏz ∈ J` for `k ≥ 1`, so `λ_{ℓt}(z) ≡ λ_t(z)`. Cancel the unit; read
+   off coefficient `n ≥ 1`. Induct on `N` from `⊤`, using `(ℓ − 1)^{N+1} = (ℓ − 1)(ℓ − 1)ᴺ`.
+3. **`K(ℂPⁿ)`.** Line generation descends to quotients, so step 1 of §8.10's outline gives
+   multiplicative `ψᵏ` with `ψᵏψˡ = ψᵏˡ`. `ψᵏx = (1 + x)ᵏ − 1` from `ψᵏL = Lᵏ`. Triangularity:
+   `(1 + x)ᵏ − 1 = x(k + xw)` and `(k + xw)ʲ − kʲ` is divisible by `xw`. For `λ_t(x)`, multiply
+   `1 + Lt` by `λ_t(−1) = ∑(−1)ⁱtⁱ` and read coefficient `i + 1`.
+4. **Basis.** `ℤ[L] → ℤ[X]/(X^{n+1})`, `L ↦ 1 + X`, kills `(L − 1)^{n+1}`; `X ↦ x` back. The two
+   composites are identities: on `K(ℂPⁿ)` by closure induction on the classes of `Lᵐ`; on
+   `AdjoinRoot` through `mk_surjective`, `hom_eval₂` and `aeval_eq`. Transport
+   `AdjoinRoot.powerBasis'`, reindexed by `natDegree (X^{n+1}) = n + 1`.
+5. **`ℍP²`.** `(1 + x)(1 − x + x² − x³ + x⁴ − x⁵) = 1 − x⁶ = 0`, so `L⁻¹` is explicit and a line
+   by step 1. Then `ψᵏy = Lᵏ + L⁻ᵏ − 2`, and the two-step induction
+   `aᵏ⁺² + bᵏ⁺² = (y + 2)(aᵏ⁺¹ + bᵏ⁺¹) − (aᵏ + bᵏ)` with `y³ = 0` closes against
+   `gen 2 (k + 2) = 2 gen 2 (k + 1) − gen 2 k + (k + 1)²` (multiply by 12, use `mul_gen`).
+6. **`λ_t(y)`.** `λ_t(L)λ_t(L⁻¹) = 1 + (L + L⁻¹)t + t² = (1 + t)² + yt`, and
+   `λ_t(−2) = (1 + t)⁻²` has coefficients `(−1)ⁱ(i + 1)` (count the antidiagonal).
+7. **Two-cell comparison.** `eH(a, c) = ay + cy²`. Injective: `ay + cy²` has coordinates
+   `a` at `x²` and `a + c` at `x⁴` in `basisP 5`. Multiplicative by `y³ = 0`. `adams_eH` from
+   step 5 and `ψᵏy² = (ψᵏy)²`; the cocycle law from injectivity and `adams_adams`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.56.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
