@@ -7347,7 +7347,23 @@ Done in Lean: `hopf_mul`, `normSq_hopf`, `hopf_eq_iff`, `trefoilInv_mul`, `trefo
    `ker_restrictionS_eq_inertiaOutsideSubgroup` identifies the kernel of `G_K → G_{K,S}`. The descended `ρ_S` has the same
    range, so the span hypothesis transfers, and step 4 runs on `G_{K,S}`.
    - From local inertia: `inertiaOutsideSubgroup_le_iff_of_isClosed` with `H = ker ρ`.
+8. **At `q ∣ N`: the Frobenius criterion** (`RibetLocal.lean`).
+   - For `ψ(t) = 1`, the cocycle identity gives `c(tt′) = c(t) + c(t′)` and `c(tⁿ) = n c(t)`.
+   - Expanding `c((Ft)F⁻¹)` and `0 = c(FF⁻¹)` gives `c(FtF⁻¹) = ψ(F)c(t)`.
+   - If `c(FtF⁻¹) = c(t^q)`, then `(ψ(F) − q)c(t) = 0`.
+9. **Unipotent inertia.**
+   - `(M − 1)² = 0` has `(0,0)` entry `(a − 1)² + bc` and `(1,1)` entry `cb + (d − 1)²`. Reducing with `ϖ ∣ c` gives
+     `(ā − 1)² = 0 = (d̄ − 1)²`, so `ψ = 1` on unipotent elements.
+   - `ρ(x) = ρ(y)` gives `σ(x) = σ(y)` by `cancel_left`, so `ρ(FtF⁻¹) = ρ(t)^q` becomes `c(FtF⁻¹) = c(t^q)`.
+10. **The tame relation** (`RibetLocalGalois.lean`).
+    - TauCeti's `toTameQuotient_mul_toTameQuotient_mul_inv` gives `σ τ σ⁻¹ = τ^q` in `G/P`.
+    - `eq_of_map_eq` along `toTameQuotient` (kernel `P`, killed by `ρ`) gives `ρ(στσ⁻¹) = ρ(τ^q)`.
+    - The decomposition map is `absoluteGaloisGroupMap τ ∘ absoluteGaloisGroupRestrictEquiv`. Its domain is
+      `Field.absoluteGaloisGroup` (algebraic closure), where TauCeti's tame theory lives.
+11. **Numbers.** In characteristic `ℓ`, `q³ = q` iff `ℓ ∣ q³ − q` (`CharP.intCast_eq_zero_iff`). Also `(q³)⁻¹ = q` iff
+    `q⁴ = 1`. `norm_num` checks `13 ∤ 120`, `13 ∣ 624`, `61 ∤ 1320` and `61 ∣ 14640`.
 - Pitfalls:
+  - `𝓀[K]` for TauCeti's local fields is the scoped notation of `ValuativeRel` (`open ValuativeRel`), not the `Valued` one.
   - Mathlib's `groupCohomology` needs `k` and `G` in one universe. Put `O` and `G` in `Type u`, and write `charRep.{u}` in
     statements, or elaboration gets stuck on `max` constraints.
   - `charRep` must be an `abbrev`. Otherwise `extFun σ : G → k` does not typecheck as an element of `G → charRep ψ`.

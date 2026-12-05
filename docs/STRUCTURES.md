@@ -1362,6 +1362,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `extFun_mul_of_mem_congrSubgroup`, `isLocallyConstant_extFun`.
   - `GaloisSelmer/RibetUnramified.lean`: `descend`, `galRepS`, `ribet_class_unramifiedOutside`,
     `trivial_on_inertiaOutside_of_local`.
+  - At `q ∣ N` (5 Dec 2026): `GaloisSelmer/RibetLocal.lean` (`law_conj`, `law_eq_zero_of_frob`,
+    `res_diag_eq_one_of_unipotent`, `ribet_class_unramified_at`) and `GaloisSelmer/RibetLocalGalois.lean`
+    (`map_frob_conj_eq_pow`, `ribet_class_unramified_at_place`, `examples_at_level`, `ribet_class_unramified_outside_and_at`).
 - **Statement.**
   - For `σ` with reduction `(ā b̄; 0 d̄)`, `b̄(gh) = ā(g)b̄(h) + b̄(g)d̄(h)`, so `c = b̄/d̄` is a 1-cocycle of `k(ā/d̄)`. It is a
     coboundary `ψx − x` exactly when `b̄ = −x(d̄ − ā)`, which is S73's `ResSplit` (1.44).
@@ -1371,6 +1374,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Hence three conditions come from one lemma: it vanishes where `ρ` is trivial (unramified outside `S`); it lives on `G_{K,S}`
     (TauCeti's `inertiaOutsideSubgroup` is the kernel of `G_K → G_{K,S}`); it is locally constant when the congruence
     subgroup is open.
+  - At a prime of the level where `ρ` is tame and unipotent on inertia, the cocycle restricted to inertia is additive, and
+    Frobenius acts on it by `ψ(F)` (cocycle identity) and by `q` (tame relation). So it vanishes unless `ψ(Frob_q) = q`.
+    For `1 ⊕ χ̄^{k−1}` at prime level `q`, with `ψ = χ̄^{−(k−1)}`, the exceptional case `q^{−(k−1)} = q` is `q^k ≡ 1`. That is
+    Billerey–Menares' condition for the congruence to exist at level `q`.
 - **Classical link.** The passage from a non-split extension to `H¹` and the unramified condition away from `ℓN` are
   Ribet (1976) and standard since `[memory]`; see Bellaïche–Chenevier (2009) for higher rank. Our link: the walk's lattice
   (1.44) gives the class with an explicit depth `n = v(det P)`. So the field cut out by the class sits inside the field of
