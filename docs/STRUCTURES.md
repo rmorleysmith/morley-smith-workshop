@@ -1016,7 +1016,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `HalfIntegralLaw` and its monoid laws, `thetaScaled_smul`, `halfIntegralLaw_of_integral`,
   `halfIntegralLaw_etaQuotient`, `halfIntegralLaw_chiTen`, Tunnell's four forms (GENUS-TWO-GOALS P2 stage 4).
   `Siegel/TunnellSeries.lean` (5 Dec 2026): `eta_eight_mul_eta_sixteen`, `tunnell_eq_theta`,
-  `two_mul_coeff_tunnellSeries`, `coeff_tunnellSeries_eq_zero_iff`.
+  `two_mul_coeff_tunnellSeries`, `coeff_tunnellSeries_eq_zero_iff`. `Siegel/TunnellCusps.lean` (5 Dec 2026):
+  `tendsto_normSlashSq_tunnellEta₂`, `_₄`, `exists_normSlashSq_tunnellTheta₈_le`, `_₃₂_le`.
+  `Siegel/PlusSpaceLevelConverse.lean` (5 Dec 2026): `cStar_eq_rootCount_mul`, `hasSum_cStar_div`,
+  `toFun_eq_of_cStar_eq`, `coeff_fjMatrix_eq_cStar_div`.
 - **Statement.**
   - `HalfIntegralLaw L n χ f`: `f(γz) = χ(d) j(γ, z)^n f(z)` on `Γ₀(L)`, with `j` the theta multiplier. Weight is
     `n/2`. Exponents add and characters multiply; sums with the same `(L, n, χ)` stay; `L ∣ L′` passes to `Γ₀(L′)`.
@@ -1042,6 +1045,14 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Calibration (exact integers): the Shimura lift (`t = 1`) of `η(8z)η(16z)θ(2z)` is `η(4z)²η(8z)²` for `n < 40`.
     That is S54's form of `E_i: y² = x³ − x`, so Tunnell's form sits over our level-32 CM triangle. The lift
     formula is from memory.
+  - Tunnell's cusp conditions from the eta monoid (Lean, 5 Dec 2026). The square of each form is an eta quotient of
+    weight 3, by `θ(mz) = η(2mz)⁵/(η(mz)²η(4mz)²)`. The two forms with `η(8z)η(16z)` square to cusp forms on `Γ₁(128)`,
+    and the ternary thetas square to holomorphic forms. Since `‖g(γz)‖²/|cz + d|³ = |(g²|₃γ)(z)|`, the conditions in
+    weight `3/2` need no square root of `cz + d`.
+  - `h` determines `φ` at prime index (Lean, 5 Dec 2026). For `N = 1` or prime, the square roots of a residue mod
+    `4N` are `±μ` mod `2N`, and `c(n, −r) = c(n, r)` in even weight. So `c*(4Nn − r²) = m(r)c(n, r)` with
+    `m(r) ∈ {1, 2}`, and `φ` is rebuilt from `h` by dividing. This reaches Eichler–Zagier's injectivity at prime
+    index (§5 `[memory]`) with no Weil representation.
 - **Could parallel.**
   - The monoid is the half-integral analogue of the eta monoid (key fact, 1 Dec 2026). Integral weight is the
     sub-monoid of even `n`. The square law is the map `n ↦ n + 2` given by multiplying by `θ²`, which is
@@ -1052,8 +1063,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Gross's ternary forms for level 37 (HODGE-STATUS J) are `(148, 3, 1)` members once a general ternary theta law
     is proved (Poisson in three variables; `K12ThetaConst` has genus-`g` Poisson). The `h` of a Jacobi form of
     weight 2 and index 37 would be a member too (Gross–Kohnen–Zagier).
-  - The `2N` torsion points `jτ′/2N` are the `ℤ/2N` of the index-`N` lattice `⟨2N⟩`. The converse at level `4N` is
-    the Weil representation of `ℤ/2N`, as `ℤ/2` was at index 1 (1.42).
+  - The `2N` torsion points `jτ′/2N` are the `ℤ/2N` of the index-`N` lattice `⟨2N⟩`. Injectivity at prime `N` needed
+    only `±μ`. The image at level `4N` should be the Weil representation of `ℤ/2N`, as `ℤ/2` was at index 1 (1.42).
   - Account: `docs/GENUS-TWO-GOALS.md` §4, P2 stage 4.
 
 ### 1.44 Stable lattices as approximate common fixed points: the defect quadratic (5 Dec 2026)

@@ -6453,6 +6453,48 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
       - `etaQuotient` needs `open TauCeti.ModularForm`. `rep_add`/`rep_const` live in
         `S56/CentralValue27FermatSeries.lean`, so import it.
 
+39. Tunnell's forms at the cusps (`Siegel/TunnellCusps.lean`; 5 Dec 2026; GENUS-TWO-GOALS P2 stage 4 (ii),
+    STRUCTURES 1.43, BSD-ALL-GENERA D).
+    - Plan: square the forms so that the weight is integral, then use Tau Ceti's eta-quotient criteria.
+      1. `thetaScaled_mul_eta`: `θ(mτ)η(mτ)²η(4mτ)² = η(2mτ)⁵`, from S56 `jacobiTheta_mul_eta` at `mτ`.
+      2. `tunnellSqForm₂`, `_₄`: exponent tables (2:−4, 4:10, 8:−2, 16:2) and (4:−4, 8:12, 16:−2). Then
+         `etaQuotientCuspForm 128 … 3`: the three side conditions by `decide` after `divisors_one_two_eight`, the
+         orders at the eight cusps `1/d` by `etaQuotientOrder_def` and `norm_num`.
+      3. `_apply`: `F τ = g(τ)²`. Unfold with `etaQuotient_apply`, `norm_num [Finset.prod_insert]`, `set` each eta
+         and theta to an atom, `field_simp`, then `linear_combination` with step 1.
+      4. `normSlashSq_eq_norm_slash`: `‖g(γz)‖²/|cz + d|³ = ‖(F|₃γ)(z)‖`, by `SL_slash_apply` and `norm_zpow`.
+      5. Vanishing: `CuspFormClass.zero_at_infty_slash F γ`, take norms, rewrite by step 4.
+      6. The ternary thetas: exponent tables for `(θ(z)θ(2z)θ(8z))²` on `Γ₁(32)` and `(θ(z)θ(2z)θ(32z))²` on
+         `Γ₁(128)`, all orders `≥ 0`, so `etaQuotientModularForm`. Boundedness from
+         `ModularFormClass.bdd_at_infty_slash` and `IsBigO.bound`.
+    - Pitfalls:
+      - `mapGL` needs `open Matrix.SpecialLinearGroup`.
+      - `norm_num` reorders the eta products, so `field_simp` could not clear `η(8τ)⁻¹` until the etas were `set`
+        to atoms.
+      - The `_apply` lemma for the ternary thetas needs each `θ(mτ)` rewritten as `η(2mτ)⁵/(η(mτ)²η(4mτ)²)` first
+        (`field_simp; linear_combination` with step 1).
+
+40. `h` determines `φ` at prime index (`Siegel/PlusSpaceLevelConverse.lean`; 5 Dec 2026; GENUS-TWO-GOALS P2
+    stage 4 (i), STRUCTURES 1.43).
+    - Plan: show `c*` is a fixed multiple of one coefficient, then divide.
+      1. `coef_neg_of_even`: `φ.modular (−1) 0 0 (−1)` gives `φ(τ, −z) = φ(τ, z)` for even `k`
+         (`Even.neg_one_zpow`). Reindex `r ↦ −r` with `Equiv.prodCongr` (`hasSum_neg_index`) and use uniqueness,
+         `coef_eq_of_hasSum_two (c := fun n r ↦ c n (−r))`.
+      2. `dvd_sub_or_dvd_add_of_sq`: if `4N ∣ μ² − ν²` then `μ − ν` is even (else `(μ − ν)(μ + ν)` is odd). Write
+         `μ = 2a + ν`, so `μ² − ν² = 4a(a + ν)` and `N ∣ a(a + ν)`. For `N` prime, `N ∣ a` or `N ∣ a + ν`, which is
+         `2N ∣ μ − ν` or `2N ∣ μ + ν`.
+      3. `cStar_eq_rootCount_mul`: in the sum over `μ ∈ ℤ/2N`, a term is nonzero only if `4N ∣ μ² − r²`, so only
+         for `μ = ±r` (step 2). For `μ.val = εr + 2Nl`, `D + μ² = 4N(n + εlr + Nl²)`, and the term is
+         `c(n + εlr + Nl², εr + 2Nl) = c(n, r)` by `coef_shift_index` (and step 1 when `ε = −1`). If `N ∣ r` then
+         `r ≡ −r` mod `2N` and there is one term; otherwise two (`Finset.sum_ite_eq'`).
+      4. `hasSum_cStar_div`: rewrite each coefficient as `c*/m` (`mul_div_cancel_left₀`). Injectivity by
+         `HasSum.unique`. The Siegel corollary applies step 3 to `F.fourierJacobi N` with `hasSum_fjCoeff`.
+    - Pitfalls:
+      - `if_pos`/`if_neg` are deprecated in this toolchain; use `ite_eq_left`/`ite_eq_right`.
+      - `simp` turns `↑(−r)` into `−↑r`, which breaks matching the two residues; `subst` the residue and use
+        `simp only` with `hab`/`hab.symm`.
+      - `coef_eq_of_hasSum_two` needs the twisted coefficients given explicitly (`c :=`).
+
 ## S73 (b): dyadic shell model — energy identity and the moment blow-up step (4 Dec 2026)
 
 File `tau-track/TauTrack/S73/DyadicShell.lean`. Model (Desnyansky–Novikov / Katz–Pavlović /

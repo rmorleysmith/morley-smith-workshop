@@ -127,8 +127,19 @@ Here "odd" means odd under the parity, and "normal derivative" means the derivat
       - `η(8z)η(16z)θ(2z) = Σ_{n odd} (B(n) − A(n)/2)qⁿ`, where `A`, `B` count `2x² + y² + 8z²` and `2x² + y² + 32z²`. This holds for `n < 400`, and as series `η(8z)η(16z)θ(2z) = (θ(z) − θ(4z))θ(2z)(θ(32z) − ½θ(8z))` up to `q⁴⁰⁰`.
       - Its Shimura lift with `t = 1` is `η(4z)²η(8z)²` for `n < 40`. That is S54's form of `y² = x³ − x` (`modularity_curve32`). The lift formula is from memory.
     - Not done:
-      - (i) The converse `h ↦ φ` at level `4N`. For `N > 1`, `c*(D)` sums over all square roots `μ` of `−D` mod `4N`. For `N` prime these are `±μ₀`, and `c(D, μ₀) = c(D, −μ₀)` for even `k`, so `h` determines `φ`. For composite `N` it does not. This is Eichler–Zagier's restriction to `N = 1` or prime `[memory]`.
-      - (ii) Cusp conditions at level `4N` and `128`.
+      - (i) Done 5 Dec 2026 for `N = 1` or prime (`Siegel/PlusSpaceLevelConverse.lean`, pushed 6b9b227): `h` determines `φ`.
+        - For even `k`, `c(n, −r) = c(n, r)`, from the modular law at `−I` (`coef_neg_of_even`).
+        - For `N = 1` or prime, the square roots of `−D` mod `4N` are `±μ` mod `2N` (`dvd_sub_or_dvd_add_of_sq`). So `c*(4Nn − r²) = m(r)·c(n, r)`, with `m(r) = 1` if `N ∣ r` and `2` otherwise (`cStar_eq_rootCount_mul`).
+        - Hence `φ = Σ c*(4Nn − r²)/m(r)·qⁿζʳ` (`hasSum_cStar_div`), and `φ ↦ h` is injective (`toFun_eq_of_cStar_eq`).
+        - For a Siegel form `F` of degree two and even weight, the coefficient at `(n, r/2; r/2, N)` is `c*(4Nn − r²)/m(r)` (`coeff_fjMatrix_eq_cStar_div`). It depends only on `4Nn − r²` and on whether `N ∣ r`.
+        - Composite `N` fails: for `N = 4`, `μ = 0` and `μ = 4` are both square roots of `0` mod 16, and they are not `±` each other mod 8. This is Eichler–Zagier's restriction to `N = 1` or prime `[memory]`.
+        - Not done: the image, i.e. that every `h` of weight `k − ½` on `Γ₀(4N)` with the plus condition comes from a Jacobi form. At `N = 1` this is stage 3.
+      - (ii) Cusp conditions. Done 5 Dec 2026 at level 128 (`Siegel/TunnellCusps.lean`, pushed 102c0a8); open at level `4N`.
+        - In stage 2's form, `‖g(γz)‖²/|cz + d|³ = |(g²|₃γ)(z)|` (`normSlashSq_eq_norm_slash`). So it is enough that `g²` be a form of weight 3.
+        - With `θ(mz) = η(2mz)⁵/(η(mz)²η(4mz)²)` (`thetaScaled_mul_eta`), the squares of Tunnell's two forms are eta quotients with positive orders at every cusp. So they are cusp forms of weight 3 on `Γ₁(128)` (Tau Ceti's `etaQuotientCuspForm`), and Tunnell's forms vanish at every cusp (`tendsto_normSlashSq_tunnellEta₂`, `_₄`).
+        - The squares of the ternary thetas are eta quotients with orders `≥ 0`. So the ternary thetas are bounded at every cusp (`exists_normSlashSq_tunnellTheta₈_le`, `_₃₂_le`).
+        - With the laws of stage 4, `η(8z)η(16z)θ(2z)` is a cusp form of weight `3/2` on `Γ₀(128)` with trivial character, and `η(8z)η(16z)θ(4z)` one with character `(2/·)`, in the sense of stage 2.
+        - Open: the cusp condition for `h` at level `4N` from a Jacobi cusp form. Stage 2's proof uses Hecke's bound at index 1 (`JacobiBound.lean`) and the period 4 of `Γ₀(4)`. It needs Hecke's bound at index `N` and a strip of width `4N`.
       - (iii) Done 5 Dec 2026, with no Sturm bound (`Siegel/TunnellSeries.lean`, pushed fdf418b). `η(8τ)η(16τ) = (θ(τ) − θ(4τ))(θ(32τ) − θ(8τ)/2)` (`eta_eight_mul_eta_sixteen`). In series form it is `ψ(x)φ(−x) = P(x)P(x²)` at `x = q⁸`, the product of Gauss's two identities already in the corpus: `ψ(x)P(x) = P(x²)²` (S56 `psiT_mul_pent`) and `P(x)² = P(x²)φ(−x)` (S54 `pent_sq_eq_thetaS`). Two lattice embeddings turn `ψ` and `φ(−x)` into thetas: odd squares, `φ(x) − φ(x⁴) = 2xψ(x⁸)`, and the sign twist, `2φ(x⁴) − φ(x) = φ(−x)`. Then:
         - Tunnell's forms are theta products: `η(8τ)η(16τ)θ(2mτ) = (θ(τ) − θ(4τ))θ(2mτ)(θ(32τ) − θ(8τ)/2)` (`tunnell_eq_theta`), with integer `q`-expansions (`hasSum_tunnellSeries`).
         - The counts: for odd `n`, `2cₙ = 2·#{x² + 2my² + 32z² = n} − #{x² + 2my² + 8z² = n}` on `ℤ³` (`two_mul_coeff_tunnellSeries`), so `cₙ = 0` exactly when Tunnell's condition holds (`coeff_tunnellSeries_eq_zero_iff`). For odd squarefree `n`, `m = 1` is the case of `n` and `m = 2` the case of `2n`.
