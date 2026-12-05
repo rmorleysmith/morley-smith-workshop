@@ -1468,3 +1468,80 @@ gives `𝒪(G)` for a finite group.
   the primitives `ξ₁^{2^i}`, and Adams (1960) showed that `h_i` survives only for `i ≤ 3`. This
   needs Milnor's `A_*` as a Hopf algebra, which is not yet in our libraries (to be checked by
   listing).
+
+### 8.9 The attaching map as an extension: ψ-cocycles, the e-invariant, Hopf invariant one (5 Dec 2026)
+
+The owner chose proposal (A) of §8.8 on 5 Dec 2026.
+
+**Scan (5 Dec 2026, listed).** Octo found nothing for "Hopf invariant" or "Adams operations".
+A grep of TauCeti found the following:
+- `AlgebraicTopology/HopfInvariant/AdamsOperation.lean`: the Adams–Atiyah test
+  `eq_one_or_eq_two_or_eq_four_of_adamsOperation`, from `ψ²`, `ψ³` on a basis `x, y` with
+  `x² = hy`.
+- `HopfInvariant/PowerDivisibility.lean` and `NumberTheory/Multiplicity.lean`:
+  `2ʳ ∣ 3ʳ − 1 ⟺ r ∈ {0, 1, 2, 4}`.
+- `RingTheory/LambdaRing/Adams.lean`: pre-λ structures and their Adams operations, with
+  `ψ²x = x² − 2λ²x`.
+- `Topology/Constructions/HopfConstruction.lean`: the Hopf maps `S³ → S²` and `S⁷ → S⁴`.
+
+Mathlib has none of these. The test itself is therefore not re-proved here; we use it.
+
+**Lean: `S73/HopfEInvariant.lean`** (standard axioms, no `sorry`).
+- *ψ-cocycles.* For `X = S^{2r} ∪_f e^{4r}`, `K̃(X)` is an extension of ψ-modules
+  `0 → ℤ(2r) → K̃(X) → ℤ(r) → 0` with `ψᵏx = kʳx + b_k y`. Then `ψᵏψˡ = ψᵏˡ` on `x` is the
+  cocycle law `b(kl) = lʳb(k) + k²ʳb(l)` (`IsPsiCocycle`, `TwoCell.isPsiCocycle_of_comp`). A
+  change of basis `x ↦ x + cy` adds `c(k²ʳ − kʳ)` (`cob`).
+- *The e-invariant.* Every cocycle of weight `r ≥ 1` is `b(k) = e(k²ʳ − kʳ)`, with one rational
+  `e = b(2)/m(r)` and `m(r) = 2ʳ(2ʳ − 1)` (`cocycle_eq_eInv`). It is a coboundary iff `e ∈ ℤ`
+  (`isCoboundary_iff`, `eInv_add_cob`). So `e mod ℤ` is the class of the extension, the unstable
+  form of Adams' e-invariant.
+- *Non-split.* If `b(2)` is odd, the extension is non-split (`not_isCoboundary_of_odd`). By
+  `ψ²x ≡ x²`, `b(2) ≡ h (mod 2)`, so an odd Hopf invariant makes the ψ-extension non-split.
+- *Classification.* For `r ≥ 1`, a cocycle with `b(2)` odd exists iff `r ∈ {1, 2, 4}`
+  (`exists_odd_cocycle_iff`). One direction is TauCeti's arithmetic. The other is
+  `gen r k = kʳ(kʳ − 1)/m(r)`, which is integral because `m(r) ∣ kʳ(kʳ − 1)` for every `k`
+  (`m = 2, 12, 240`; `m_dvd`, checked in `ZMod m` by `decide +kernel`).
+- *The extension group.* For `r ∈ {1, 2, 4}` the e-invariants are exactly `(1/m(r))ℤ`
+  (`exists_cocycle_eInv_iff`). So these ψ-extensions (split over `ℤ`) form `ℤ/2`, `ℤ/12`,
+  `ℤ/240`. For `r = 3` the group is smaller: `1/56` is not attained
+  (`not_exists_cocycle_three`).
+- *Two-cell ψ-rings and sharpness.* `TwoCell h` is `ℤx ⊕ ℤy` with `x² = hy` and `xy = y² = 0`.
+  On it, `psi` is multiplicative (`psi_mul`) and satisfies `ψᵏψˡ = ψᵏˡ` for a cocycle
+  (`psi_comp`). **`adamsAtiyah_hypotheses_iff`**: the hypotheses of TauCeti's test can be met
+  with odd `h` iff `r ∈ {1, 2, 4}`, so the test is sharp. For `r = 1`, `gen 1 k = C(k, 2)`
+  (`gen_one`) is exactly `K̃(ℂP²)`, since `ψᵏL = Lᵏ` and `x = L − 1`.
+
+**Reading.**
+- *The attaching map as a non-split extension* (handover item 4). `f` determines the class
+  `e(f) ∈ ℚ/ℤ` of the ψ-module `K̃(C_f)`. This runs parallel to Ribet (§8.8, S74):
+  - Ribet: a congruence gives a non-split lattice, and so a nonzero `Ext¹`.
+  - Here: an odd Hopf invariant gives an odd `b(2)`, and so a non-split ψ-extension with
+    `v₂(e) = −r`.
+- *The same skew-primitive law.* Write `χ_w(k) = kʷ` for the characters of the multiplicative
+  monoid. Then `b(kl) = k²ʳb(l) + b(k)lʳ` is the `(χ_{2r}, χ_r)`-skew-primitive law of
+  `GroupExt.mem_skewPrimitive_iff`, with coboundary `χ_{2r} − χ_r = g − h` as in
+  `CobarExt.sub_mem_skewPrimitive`. So an e-invariant cocycle is a cobar `Ext¹` class for the
+  divisor coalgebra of `ℕ+` (§8.6), completed, since `b` has infinite support.
+  - In the corpus's language, `b = e(χ_{2r} − χ_r)` has Dirichlet series
+    `e(ζ(s − 2r) − ζ(s − r))`.
+  - In weight 0 the cocycles are the additive functions `ℓ(kl) = ℓ(k) + ℓ(l)` (`log`, `v_p`), the
+    data of the derivations `D_ℓ` (DICTIONARY §14).
+  - In weight `r ≥ 1` every cocycle is a rational coboundary. The topology is the integrality
+    defect `e mod ℤ`.
+- *The numbers.* `m(4) = 240` is the order of `π₇ˢ` (all image of `J`, Adams) and the constant of
+  `E₄ = 1 + 240∑σ₃(n)qⁿ`, with `240 = −8/B₄`. `m(2) = 12` is half of `|π₃ˢ| = 24`, and the real
+  refinement accounts for the factor 2 (Adams, *J(X) IV*). Both are recorded `[memory]` as
+  parallels. Only the unstable ψ-module computation is a theorem here.
+
+**Not done.**
+- `K(X)` of a CW complex is cited, not constructed. TauCeti's Hopf construction gives the maps but
+  no K-theory.
+- The octonionic map `S¹⁵ → S⁸` is not in TauCeti's construction, which covers `ℂ` and `ℍ`.
+
+**Proposed next (not agreed).**
+- **(A′)** Build `K(ℂP²) = ℤ[x]/(x³)` as a pre-λ ring from TauCeti's monoid-algebra λ-structure
+  (`ψᵏ[m] = [m]ᵏ`). Derive `ψᵏx = kx + C(k, 2)x²` from TauCeti's `adams`, so the `r = 1` witness
+  comes from λ-ring theory rather than by hand.
+- **(A″)** The stable e-invariant: the real refinement (`m(2) = 12` against 24), and the link of
+  the denominators of `ζ(1 − 2s)` to the image of `J`, as conjectures and parallels for PHYSICS-LINKS
+  or a note.

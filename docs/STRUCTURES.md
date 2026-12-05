@@ -1522,6 +1522,35 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Mixed Tate motives as comodules (Deligne–Goncharov, Brown): `Ext¹` of a motivic Hopf
     algebra. Conjectural for `V_f` of weight 4.
 
+### 1.54 The attaching map as a ψ-extension: the e-invariant, and Hopf invariant one is sharp (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/HopfEInvariant.lean` (S73-PLAN §8.9): `IsPsiCocycle`,
+  `cocycle_eq_eInv`, `isCoboundary_iff`, `eInv_add_cob`, `not_isCoboundary_of_odd`, `m_dvd`,
+  `exists_odd_cocycle_iff`, `exists_cocycle_eInv_iff`, `not_exists_cocycle_three`, `gen_one`,
+  `TwoCell.psi_comp`, `TwoCell.psi_mul`, `TwoCell.isPsiCocycle_of_comp`,
+  `adamsAtiyah_hypotheses_iff`. Uses TauCeti's Adams–Atiyah test and its arithmetic.
+- **Statement.**
+  - The Adams operations on `K̃(S^{2r} ∪_f e^{4r})` are given by a cocycle
+    `b(kl) = lʳb(k) + k²ʳb(l)`, and every such cocycle (`r ≥ 1`) is `e(k²ʳ − kʳ)` for one
+    rational `e`. It is split iff `e ∈ ℤ`.
+  - An odd `b(2)` (odd Hopf invariant) occurs iff `r ∈ {1, 2, 4}`. In those weights the
+    extension group is `ℤ/m(r)`, `m(r) = 2ʳ(2ʳ − 1) = 2, 12, 240`.
+  - The hypotheses of the Adams–Atiyah test hold on a two-cell ψ-ring with odd `h` exactly when
+    `r ∈ {1, 2, 4}`. The `r = 1` witness is `K̃(ℂP²)`, `b_k = C(k, 2)`.
+- **Classical link.** Hopf invariant one: Adams 1960, Adams–Atiyah 1966; the e-invariant: Adams,
+  *J(X) IV*, 1966 `[memory]`. TauCeti has the test. Our links reaching these:
+  - the cocycle is the `(χ_{2r}, χ_r)`-skew-primitive law of 1.53, with the coboundary
+    `χ_{2r} − χ_r = g − h` of the cobar complex;
+  - the classification adds the converse (witnesses) to TauCeti's direction.
+- **Could parallel.**
+  - Dirichlet series: `b = e(χ_{2r} − χ_r)` gives `e(ζ(s − 2r) − ζ(s − r))`. In weight 0 the
+    cocycles are the additive functions behind the derivations `D_ℓ` (DICTIONARY §14).
+  - `m(4) = 240 = |π₇ˢ|`, the constant of `E₄` and `−8/B₄`; `m(2) = 12 = |π₃ˢ|/2`, the factor
+    2 being the real refinement (Adams) `[memory]`. These are parallels; the unstable ψ-module
+    group is the theorem.
+  - Ribet's lattice (S74) and the two-cell complex are both non-split extensions forced by a
+    congruence: `a_ℓ ≡ 1 + ℓ³` there, `b(2) ≡ h (mod 2)` here.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

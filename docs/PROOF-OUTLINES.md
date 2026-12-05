@@ -7407,6 +7407,29 @@ Done in Lean: all of the above, named in STRUCTURES 1.52.
 
 Done in Lean: all of the above, named in STRUCTURES 1.53.
 
+## S73 round 4: the e-invariant and the sharpness of Hopf invariant one (5 Dec 2026)
+
+`S73/HopfEInvariant.lean`, S73-PLAN §8.9, STRUCTURES 1.54.
+
+1. **Cocycle law.** `ψᵏψˡx = ψᵏ(lʳx + b_l y) = (kl)ʳx + (lʳb_k + k²ʳb_l)y`. Compare it with
+   `ψᵏˡx` on the `y`-coordinate (`isPsiCocycle_of_comp`; conversely `psi_comp`).
+2. **Symmetry.** `kl = lk` gives `(k²ʳ − kʳ)b(l) = (l²ʳ − lʳ)b(k)` (`linear_combination`).
+3. **e-invariant.** Put `l = 2`: `m(r) b(k) = (k²ʳ − kʳ) b(2)`, then divide in `ℚ`. Coboundary
+   iff `e ∈ ℤ`: one direction reads `k = 2`, the other casts back.
+4. **Odd is non-split.** A coboundary has `b(2) = c(4ʳ − 2ʳ)`, which is even.
+5. **Classification.** `(2, 3)` in step 2 is TauCeti's equation, which with `b(2)` odd gives
+   `r ∈ {1, 2, 4}`. Conversely, `m(r) ∣ kʳ(kʳ − 1)` is a statement in `ZMod m` (`decide +kernel`).
+   Then `m · gen` satisfies the law by `linear_combination`, and we cancel `m`. `gen r 2 = 1`.
+6. **Extension group.** `e = b(2)/m` always. For `r ∈ {1, 2, 4}`, `n · gen` attains `n/m`. For
+   `r = 3`, `e = 1/56` would force `28 b(3) = 351`, which is impossible by parity (`omega`).
+7. **Two-cell ψ-ring.** A type synonym for `ℤ × ℤ`, with the coordinates as additive maps so that
+   `zsmul` passes through (`map_zsmul`). `psi_mul` and `psi_comp` are coordinate identities.
+8. **Sharpness.** TauCeti's test gives one direction. For the other take `h = 1`,
+   `ψ₂ = psi 2 (gen 2)` and `ψ₃ = psi 3 (gen 3)`. Commutation is `psi_comp` at `(2, 3)` and
+   `(3, 2)`, and the congruence is `ψ₂x − x² = 2 · 2^{r−1}x` since `gen r 2 = 1`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.54.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
