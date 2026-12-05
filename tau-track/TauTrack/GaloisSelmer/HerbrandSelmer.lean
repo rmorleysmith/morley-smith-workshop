@@ -429,4 +429,115 @@ theorem isAdmissibleModulus_one_of_locallyTrivial [IsGalois F₀ L₀] [IsTotall
 
 end Unramified
 
+/-! ## Herbrand kills the locally trivial classes -/
+
+section Vanishing
+
+local notation "Ω" => SeparableClosure ℚ
+
+variable {F₀ : IntermediateField ℚ Ω} [IsGalois ℚ F₀] [NumberField F₀]
+  {κ : Type} [Field κ] {χ : (F₀ ≃ₐ[ℚ] F₀) →* κˣ} {z : AbsoluteGaloisGroup ℚ → κ}
+
+/-- **Class field theory and Herbrand: a locally trivial cocycle vanishes on `Gal(ℚˢ/F₀)`.**
+Suppose the `χ`-part of `Cl(F₀)` vanishes (`hHerb`), `F₀` is totally complex and unramified
+outside `S`, and the cocycle `z` (for `g ↦ χ(g|_{F₀})`) is inflated from `G_{ℚ,S}` and is a
+coboundary on the decomposition groups at `v ∈ S`. Then `z = 0` on `Gal(ℚˢ/F₀)`: the field `L₀` it
+cuts out is an abelian extension of `F₀` unramified everywhere, and its Artin map turns `z` into a
+`χ`-equivariant map on `Cl(F₀)`. -/
+theorem eq_zero_of_mem_fixingSubgroup_of_locallyTrivial [IsTotallyComplex F₀]
+    (hHerb : ∀ f : Additive (ClassGroup (𝓞 F₀)) →+ κ,
+      (∀ (σ : F₀ ≃ₐ[ℚ] F₀) (I : (Ideal (𝓞 F₀))⁰),
+        f (Additive.ofMul (ClassGroup.mk0 ⟨σ • I.1, smul_mem_nonZeroDivisors_ringOfIntegers σ I.2⟩)) =
+          χ σ * f (Additive.ofMul (ClassGroup.mk0 I))) → f = 0)
+    (hz : ∀ g h, z (g * h) = z g + inflChar F₀ χ g * z h) (hlc : IsLocallyConstant z)
+    (S : Set (HeightOneSpectrum (𝓞 ℚ))) (hF₀S : F₀ ≤ maxUnramifiedOutside ℚ Ω S)
+    (hzS : ∀ g ∈ (maxUnramifiedOutside ℚ Ω S).fixingSubgroup, z g = 0)
+    (hloc : ∀ v ∈ S, ∃ τ : SepClosureEmb ℚ v, ∃ x : κ,
+      ∀ d, z (sepClosureEmbMap τ d) = inflChar F₀ χ (sepClosureEmbMap τ d) * x - x)
+    {n : AbsoluteGaloisGroup ℚ} (hn : n ∈ F₀.fixingSubgroup) : z n = 0 := by
+  have hfix := fixingSubgroup_cocycleField hz hlc
+  have : FiniteDimensional ℚ (cocycleField F₀ χ hz) := finiteDimensional_cocycleField hz hlc
+  have : IsGalois ℚ (cocycleField F₀ χ hz) := isGalois_cocycleField hz hlc
+  have : NumberField (cocycleField F₀ χ hz) := NumberField.mk
+  let : Algebra F₀ (cocycleField F₀ χ hz) :=
+    (IntermediateField.inclusion (le_cocycleField hz)).toRingHom.toAlgebra
+  have halg : ∀ x : F₀,
+      ((algebraMap F₀ (cocycleField F₀ χ hz) x : cocycleField F₀ χ hz) : Ω) = x := fun _ ↦ rfl
+  have : IsGalois F₀ (cocycleField F₀ χ hz) := IsGalois.tower_top_of_isGalois ℚ F₀ _
+  have : IsAbelianGalois F₀ (cocycleField F₀ χ hz) :=
+    { toIsMulCommutative := isMulCommutative_cocycleField hz hfix halg }
+  have hS : (maxUnramifiedOutside ℚ Ω S).fixingSubgroup ≤ cocycleKer F₀ χ hz :=
+    fun g hg ↦ ⟨IntermediateField.fixingSubgroup_le hF₀S hg, hzS g hg⟩
+  have hadm := isAdmissibleModulus_one_of_locallyTrivial hz hfix halg S hS hloc
+  have key := cocycle_eq_zero_of_classGroup_eigen hadm χ (descendCocycle _ z)
+    (descendCocycle_mul hz hfix.le halg) hHerb
+  let a : cocycleField F₀ χ hz ≃ₐ[F₀] cocycleField F₀ χ hz :=
+    AlgEquiv.ofRingEquiv (f := (n.restrictNormal (cocycleField F₀ χ hz)).toRingEquiv) fun r ↦
+      Subtype.ext ((AlgEquiv.restrictNormal_apply _ n _).trans
+        ((IntermediateField.mem_fixingSubgroup_iff F₀ n).1 hn r r.2))
+  have ha : a.restrictScalars ℚ = n.restrictNormal (cocycleField F₀ χ hz) :=
+    AlgEquiv.ext fun _ ↦ rfl
+  rw [← descendCocycle_restrictNormal hz hfix.le n, ← ha]
+  exact key a
+
+omit [NumberField F₀] in
+/-- Commutators of `G_ℚ` fix an abelian `F₀`. -/
+theorem mem_fixingSubgroup_commutator [IsMulCommutative (F₀ ≃ₐ[ℚ] F₀)]
+    (a b : AbsoluteGaloisGroup ℚ) : (a * b)⁻¹ * (b * a) ∈ F₀.fixingSubgroup := by
+  rw [IntermediateField.mem_fixingSubgroup_iff, ← AlgEquiv.restrictNormal_eq_one_iff]
+  change AlgEquiv.restrictNormalHom F₀ ((a * b)⁻¹ * (b * a)) = 1
+  have hc (x y : F₀ ≃ₐ[ℚ] F₀) : x * y = y * x :=
+    (IsMulCommutative.is_comm (M := F₀ ≃ₐ[ℚ] F₀)).comm x y
+  rw [map_mul, map_inv, map_mul, map_mul, hc (AlgEquiv.restrictNormalHom F₀ b), inv_mul_cancel]
+
+variable (S : Set (HeightOneSpectrum (𝓞 ℚ)))
+
+local notation "G_S" => galoisGroupS ℚ (SeparableClosure ℚ) S
+
+/-- **A class of `G_{ℚ,S}` that is locally trivial at every place of `S` is zero**, when the
+`χ`-part of `Cl(F₀)` vanishes and `χ` is nontrivial. -/
+theorem H1_eq_zero_of_locallyTrivial [IsTotallyComplex F₀] [IsMulCommutative (F₀ ≃ₐ[ℚ] F₀)]
+    (hHerb : ∀ f : Additive (ClassGroup (𝓞 F₀)) →+ κ,
+      (∀ (σ : F₀ ≃ₐ[ℚ] F₀) (I : (Ideal (𝓞 F₀))⁰),
+        f (Additive.ofMul (ClassGroup.mk0 ⟨σ • I.1, smul_mem_nonZeroDivisors_ringOfIntegers σ I.2⟩)) =
+          χ σ * f (Additive.ofMul (ClassGroup.mk0 I))) → f = 0)
+    (hF₀S : F₀ ≤ maxUnramifiedOutside ℚ Ω S) {ψ : G_S →* κ} [ContinuousSMul G_S (CharMod ψ)]
+    (hψ : ∀ g, ψ (restrictionS ℚ Ω S g) = inflChar F₀ χ g) {δ : AbsoluteGaloisGroup ℚ}
+    (hδ : inflChar F₀ χ δ ≠ 1) (τ : ∀ v, SepClosureEmb ℚ v) {c : H1 G_S (CharMod ψ)}
+    (hc : ∀ v ∈ S, charLocalRes ψ (localToGaloisGroupS ℚ S v (τ v)) c = 0) : c = 0 := by
+  obtain ⟨z, rfl⟩ := QuotientAddGroup.mk_surjective c
+  have hZ := mem_Z1_iff.1 z.2
+  set z' : AbsoluteGaloisGroup ℚ → κ := fun g ↦ z.1 (restrictionS ℚ Ω S g) with hz'
+  have hz : ∀ g h, z' (g * h) = z' g + inflChar F₀ χ g * z' h := by
+    intro g h
+    simp only [z', map_mul]
+    rw [hZ.2, CharMod.smul_def, hψ]
+    exact add_comm _ _
+  have hlc : IsLocallyConstant z' := by
+    have h1 : IsLocallyConstant (fun h : G_S ↦ (z.1 h : CharMod ψ)) :=
+      (IsLocallyConstant.iff_continuous _).2 hZ.1
+    exact h1.comp_continuous (restrictionS ℚ Ω S).continuous
+  have hzS : ∀ g ∈ (maxUnramifiedOutside ℚ Ω S).fixingSubgroup, z' g = 0 := fun g hg ↦ by
+    simp only [z', (restrictionS_eq_one_iff ℚ Ω S).2 hg]
+    exact map_one_of_mem_Z1 (M := CharMod ψ) z.2
+  have hloc : ∀ v ∈ S, ∃ τ : SepClosureEmb ℚ v, ∃ x : κ,
+      ∀ d, z' (sepClosureEmbMap τ d) = inflChar F₀ χ (sepClosureEmbMap τ d) * x - x := by
+    intro v hv
+    obtain ⟨x, hx⟩ := (charLocalRes_mk_eq_zero_iff _ z).1 (hc v hv)
+    refine ⟨τ v, x, fun d ↦ ?_⟩
+    have h1 := hx d
+    rw [localToGaloisGroupS_eq_restrictionS, hψ] at h1
+    exact h1
+  have hN : ∀ n ∈ F₀.fixingSubgroup, z' n = 0 := fun n hn ↦
+    eq_zero_of_mem_fixingSubgroup_of_locallyTrivial hHerb hz hlc S hF₀S hzS hloc hn
+  obtain ⟨x, hx⟩ := exists_eq_coboundary_of_eq_zero hz hN mem_fixingSubgroup_commutator hδ
+  rw [H1pi_eq_zero_iff, mem_B1_iff]
+  refine ⟨x, fun h ↦ ?_⟩
+  obtain ⟨g, rfl⟩ := restrictionS_surjective ℚ Ω S h
+  show ψ (restrictionS ℚ Ω S g) * x - x = z.1 (restrictionS ℚ Ω S g)
+  rw [hψ]
+  exact (hx g).symm
+
+end Vanishing
+
 end TauTrack.GaloisSelmer
