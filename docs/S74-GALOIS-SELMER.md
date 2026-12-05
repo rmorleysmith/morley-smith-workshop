@@ -400,6 +400,11 @@ the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axi
 
   These are the Selmer structures of §3e (the `χ̄³` class relaxed at `ℓ`; the `χ̄⁻³` class strict at `ℓ`, relaxed at `q`).
   So both Selmer groups are lines, spanned by the Ribet class once it is there, as Greenberg–Wiles predicted (§3f).
+- **Elsewhere.** PaperLib's `PaperLib/NumberTheory/ModularityLifting/HerbrandRibet.lean` proves `Iwasawa.herbrand_ribet_iff`
+  on `CyclotomicField p ℚ` (Herbrand by Stickelberger, Ribet's converse by Rubin's Euler-system bound). Its PaperLib import
+  closure (9 modules) has no `megatheorem` or `sorry` by grep; not built here, `#print axioms` not run. With
+  `13 ∤ B₁₀, B₄` and `61 ∤ B₅₈, B₄` its `herbrand_theorem` gives the same vanishing as `Herbrand.lean`, which we prove
+  directly from TauCeti's Stickelberger relation.
 - **Not yet joined.** The examples take `ψ = ω^j` with values in `ZMod ℓ`. The Ribet class of §3e has values in the residue
   field of `O`, through `extChar`. The identification `k ≅ 𝔽_ℓ`, with `extChar = ω^{±3}`, is §4 (e).
 - **Pitfalls met** (also in PROOF-OUTLINES):
@@ -427,6 +432,12 @@ the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axi
   - the local orders are done (§3f), and the Selmer orders (lines, `#Sel = ℓ`) by Herbrand plus the index bound (§3g).
     The order of the full `H¹(G_{ℚ,S}, k(ψ))` is still open: a line for `ω³`, a plane for `ω⁻³` expected (§3f), by
     Poitou–Tate or a Kummer-theoretic count of `S`-units;
+    - DeepMind's PaperLib (`google-deepmind/formal-papers`, on Mathlib + TauCeti; read 5 Dec 2026, not built here) has an
+      abstract Greenberg–Wiles formula, `Iwasawa.greenbergWiles_natCard_relax_zmod` and `_comparison_zmod` in
+      `PaperLib/NumberTheory/Iwasawa/PoitouTatePairing.lean`. Global reciprocity (`SatisfiesGlobalReciprocity`) and
+      Poitou–Tate exactness are hypotheses there, not theorems about `G_{ℚ,S}`. Its import closure within PaperLib (4
+      modules) has no `megatheorem` or `sorry` by grep. `PaperLib/NumberTheory/Iwasawa/PoitouTate.lean` is Iwasawa-module
+      algebra (characteristic ideals along exact sequences), not Galois cohomology;
   - the local condition at `ℓ` for the `χ̄³` class (§4 (c)).
 - **(e) The examples.**
   - The S73 congruences give `ρ̄^{ss}` over `𝔽_ℓ`, while the walk needs an integral `ρ` over `O`.
