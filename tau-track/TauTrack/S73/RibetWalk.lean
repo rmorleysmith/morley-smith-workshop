@@ -34,6 +34,9 @@ quadratic per group element:
 * `exists_smul_mem_span_of_span_eq_top`, `ribet_lemma_of_span_eq_top`: the full-rank hypothesis
   follows from `K[ρ(G)] = M₂(K)` (clearing denominators), so both orders hold for `ρ ⊗ K`
   absolutely irreducible.
+* `exists_triangular`, `ribet_lemma_of_stable_line`: the usual hypothesis. If `ρ̄` fixes a line with
+  character `χ`, a change of basis in `GL₂(O)` makes it triangular, and both non-split orders
+  follow: `χ` as sub, and `χ` as quotient.
 * `resSplit_iff`: `ResSplit σ` says the reduced matrices share an eigenvector `(x̄, 1)` off `k e₀`;
   so "not split" means `k e₀` is the only stable line of the reduction.
 * `iwahori`, `principal`: witnesses. The Iwahori monoid `{M : ϖ ∣ M₁₀}` and the principal congruence
@@ -397,6 +400,104 @@ theorem ribet_lemma_of_span_eq_top (hϖ : Irreducible ϖ) (K : Type*) [Field K] 
         residue O (σ g 1 1) = residue O (ρ g 0 0)) ∧ ¬ ResSplit σ) := by
   obtain ⟨b, hb, hspan⟩ := exists_smul_mem_span_of_span_eq_top K ρ h
   exact ribet_lemma_both hϖ ρ hc hb hspan
+
+/-! ## From a residual stable line -/
+
+omit [IsDomain O] [IsDiscreteValuationRing O] in
+/-- Full rank of the span transfers along a change of lattice, with `b ↦ b·det(P)²`. -/
+theorem fullRank_conj {ρ σ : G →* M₂} {P : M₂} (h : ∀ g, ρ g * P = P * σ g) {b : O}
+    (hspan : ∀ M : M₂, b • M ∈ Submodule.span O (Set.range ρ)) (M : M₂) :
+    (b * P.det ^ 2) • M ∈ Submodule.span O (Set.range σ) := by
+  have := conjLin_mem_span h (hspan (P * M * P.adjugate))
+  have e : P.adjugate * (P * M * P.adjugate * P) = P.det ^ 2 • M := by
+    calc P.adjugate * (P * M * P.adjugate * P)
+        = (P.adjugate * P) * M * (P.adjugate * P) := by simp only [Matrix.mul_assoc]
+      _ = P.det ^ 2 • M := by
+        rw [adjugate_mul]
+        simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one, smul_smul,
+          pow_two]
+  convert this using 1
+  rw [conjLin_apply, Matrix.smul_mul, Matrix.mul_smul, e, smul_smul]
+
+/-- The matrix `(1 0; y 1)`. -/
+def lowerMat (y : O) : M₂ := !![1, 0; y, 1]
+
+/-- The matrix `(0 1; 1 0)`. -/
+def flipMat : M₂ := !![0, 1; 1, 0]
+
+/-- **Triangular reduction from a stable line.** If the reduction of `ρ` has an eigenvector
+`v ≠ 0` with eigenvalue `χ g`, a change of basis in `GL₂(O)` makes the reduction upper triangular
+with `χ` in the corner: `ρ g · P = P · τ g`, `det P` a unit, `ϖ ∣ τ_{10}`, `τ̄_{00} = χ`. -/
+theorem exists_triangular (hϖ : Irreducible ϖ) (ρ : G →* M₂) {v : Fin 2 → ResidueField O}
+    (hv : v ≠ 0) (χ : G → ResidueField O)
+    (hχ : ∀ g, (ρ g).map (residue O) *ᵥ v = χ g • v) :
+    ∃ (P : M₂) (τ : G →* M₂), IsUnit P.det ∧ (∀ g, ρ g * P = P * τ g) ∧
+      ∀ g, ϖ ∣ τ g 1 0 ∧ residue O (τ g 0 0) = χ g := by
+  have hχ0 : ∀ g, residue O (ρ g 0 0) * v 0 + residue O (ρ g 0 1) * v 1 = χ g * v 0 := fun g => by
+    have := congrFun (hχ g) 0
+    simpa [mulVec, dotProduct, Fin.sum_univ_two] using this
+  have hχ1 : ∀ g, residue O (ρ g 1 0) * v 0 + residue O (ρ g 1 1) * v 1 = χ g * v 1 := fun g => by
+    have := congrFun (hχ g) 1
+    simpa [mulVec, dotProduct, Fin.sum_univ_two] using this
+  by_cases h0 : v 0 = 0
+  · -- the line is `k e₁`: swap the basis
+    have h1 : v 1 ≠ 0 := fun h1 => hv (by ext i; fin_cases i <;> simp [h0, h1])
+    have hdet : (flipMat : M₂).det ≠ 0 := by simp [flipMat, det_fin_two_of]
+    let τ := conjHom ρ hdet (fun g => !![ρ g 1 1, ρ g 1 0; ρ g 0 1, ρ g 0 0]) fun g => by
+      ext i j; fin_cases i <;> fin_cases j <;> simp [flipMat, Matrix.mul_apply, Fin.sum_univ_two]
+    refine ⟨flipMat, τ, by simp [flipMat, det_fin_two_of], fun g => ?_, fun g => ⟨?_, ?_⟩⟩
+    · ext i j; fin_cases i <;> fin_cases j <;> simp [τ, flipMat, Matrix.mul_apply, Fin.sum_univ_two]
+    · apply dvd_of_residue_eq_zero hϖ
+      have := hχ0 g
+      simp only [h0, mul_zero, zero_add] at this
+      simpa [τ] using (mul_eq_zero.mp this).resolve_right h1
+    · have := hχ1 g
+      simp only [h0, mul_zero, zero_add] at this
+      simpa [τ] using mul_right_cancel₀ h1 this
+  · -- the line is `k(1, ȳ)`: shear
+    obtain ⟨y, hy⟩ := residue_surjective (v 1 * (v 0)⁻¹)
+    have hyv : residue O y * v 0 = v 1 := by rw [hy, mul_assoc, inv_mul_cancel₀ h0, mul_one]
+    have hdet : (lowerMat y : M₂).det ≠ 0 := by simp [lowerMat, det_fin_two_of]
+    let τ := conjHom ρ hdet (fun g => !![ρ g 0 0 + ρ g 0 1 * y, ρ g 0 1;
+        ρ g 1 0 + ρ g 1 1 * y - y * (ρ g 0 0 + ρ g 0 1 * y), ρ g 1 1 - y * ρ g 0 1]) fun g => by
+      ext i j; fin_cases i <;> fin_cases j <;>
+        simp [lowerMat, Matrix.mul_apply, Fin.sum_univ_two]
+    have hcorner : ∀ g, residue O (ρ g 0 0) + residue O (ρ g 0 1) * residue O y = χ g := fun g =>
+      mul_right_cancel₀ h0 (by linear_combination hχ0 g + residue O (ρ g 0 1) * hyv)
+    refine ⟨lowerMat y, τ, by simp [lowerMat, det_fin_two_of], fun g => ?_, fun g => ⟨?_, ?_⟩⟩
+    · ext i j; fin_cases i <;> fin_cases j <;>
+        simp [τ, lowerMat, Matrix.mul_apply, Fin.sum_univ_two]
+    · apply dvd_of_residue_eq_zero hϖ
+      simp only [τ, conjHom_apply, of_apply, cons_val', cons_val_zero, cons_val_one,
+        empty_val', cons_val_fin_one, map_sub, map_add, map_mul, hcorner g]
+      refine mul_right_cancel₀ h0 ?_
+      linear_combination hχ1 g + (residue O (ρ g 1 1) - χ g) * hyv
+    · simpa [τ] using hcorner g
+
+/-- **Ribet's lemma from a residual stable line.** Let `ρ : G → M₂(O)` with `K[ρ(G)] = M₂(K)`, and
+let the reduction `ρ̄` fix a line `k v` with character `χ`. Then some lattice has non-split
+upper-triangular reduction with `χ` as sub, and some lattice has non-split upper-triangular
+reduction with `χ` as quotient. -/
+theorem ribet_lemma_of_stable_line (hϖ : Irreducible ϖ) (K : Type*) [Field K] [Algebra O K]
+    [IsFractionRing O K] (ρ : G →* M₂)
+    (h : Submodule.span K (Set.range fun g => (ρ g).map (algebraMap O K)) = ⊤)
+    {v : Fin 2 → ResidueField O} (hv : v ≠ 0) (χ : G → ResidueField O)
+    (hχ : ∀ g, (ρ g).map (residue O) *ᵥ v = χ g • v) :
+    (∃ (P : M₂) (σ : G →* M₂), P.det ≠ 0 ∧ (∀ g, ρ g * P = P * σ g) ∧
+      (∀ g, ϖ ∣ σ g 1 0 ∧ residue O (σ g 0 0) = χ g) ∧ ¬ ResSplit σ) ∧
+    (∃ (P : M₂) (σ : G →* M₂), P.det ≠ 0 ∧ (∀ g, ρ g * P = P * σ g) ∧
+      (∀ g, ϖ ∣ σ g 1 0 ∧ residue O (σ g 1 1) = χ g) ∧ ¬ ResSplit σ) := by
+  obtain ⟨P₁, τ, hP₁, hρτ, hτ⟩ := exists_triangular hϖ ρ hv χ hχ
+  obtain ⟨b, hb, hspan⟩ := exists_smul_mem_span_of_span_eq_top K ρ h
+  have hb' : b * P₁.det ^ 2 ≠ 0 := mul_ne_zero hb (pow_ne_zero 2 hP₁.ne_zero)
+  obtain ⟨⟨P, σ, hP, hτσ, hσ, hns⟩, ⟨P', σ', hP', hτσ', hσ', hns'⟩⟩ :=
+    ribet_lemma_both hϖ τ (fun g => (hτ g).1) hb' (fullRank_conj hρτ hspan)
+  refine ⟨⟨P₁ * P, σ, by rw [det_mul]; exact mul_ne_zero hP₁.ne_zero hP, fun g => ?_,
+      fun g => ⟨(hσ g).1, (hσ g).2.1.trans (hτ g).2⟩, hns⟩,
+    ⟨P₁ * P', σ', by rw [det_mul]; exact mul_ne_zero hP₁.ne_zero hP', fun g => ?_,
+      fun g => ⟨(hσ' g).1, (hσ' g).2.2.trans (hτ g).2⟩, hns'⟩⟩
+  · rw [← Matrix.mul_assoc, hρτ, Matrix.mul_assoc, hτσ, Matrix.mul_assoc]
+  · rw [← Matrix.mul_assoc, hρτ, Matrix.mul_assoc, hτσ', Matrix.mul_assoc]
 
 /-! ## Witnesses -/
 

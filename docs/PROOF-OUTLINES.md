@@ -6712,5 +6712,9 @@ Setting: `O` a DVR with uniformiser `ϖ`, `G` a monoid, `ρ : G → M₂(O)` mul
 Done in Lean, standard axioms only (`S73/RibetWalk.lean`): `defect_eq_zero_iff` (1), `conj_walkRep`
 (2), `good_succ` (3), `pow_dvd_of_good`, `exists_good_not_split` (4), `ribet_lemma`, `ribet_lemma_swap`
 (5), `ribet_lemma_both`, `exists_smul_mem_span_of_span_eq_top`, `ribet_lemma_of_span_eq_top`,
-`resSplit_iff`, `iwahori_hyps`, `principal_hyps`, `principal_ribet` (6). Bellaïche's paper is
+`resSplit_iff`, `iwahori_hyps`, `principal_hyps`, `principal_ribet` (6). From a residual stable line
+`k v` with character `χ`: a shear `(1 0; y 1)` (`ȳ = v₁/v₀`) or the flip `(0 1; 1 0)` (`v₀ = 0`) gives
+triangular reduction with `χ` in the corner (`exists_triangular`). Full rank transfers with
+`b ↦ b·det(P)²` (`fullRank_conj`, through `adj(P)·P M adj(P)·P = det(P)²M`). Then
+`ribet_lemma_of_stable_line` gives both orders. Bellaïche's paper is
 Rend. Sem. Mat. Univ. Padova 109 (2003), 45–62 (checked on Numdam, 5 Dec 2026).

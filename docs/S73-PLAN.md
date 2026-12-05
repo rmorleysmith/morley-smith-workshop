@@ -476,6 +476,10 @@ characters.
   `ribet_lemma_swap`: the other order, through `P₀ = (0 1; ϖ 0)`. `ribet_lemma_both`: both orders.
   `ribet_lemma_of_span_eq_top`: both, from `K[ρ(G)] = M₂(K)` (clearing denominators,
   `exists_smul_mem_span_of_span_eq_top`).
+- `exists_triangular`, `ribet_lemma_of_stable_line`: the usual hypothesis. If `ρ̄` fixes a line `k v`
+  with character `χ`, a shear `(1 0; y 1)` or the flip `(0 1; 1 0)` in `GL₂(O)` makes the reduction
+  triangular with `χ` in the corner. With `K[ρ(G)] = M₂(K)`, a non-split lattice then exists with `χ`
+  as sub, and another with `χ` as quotient (`fullRank_conj` carries the span hypothesis across).
 - `resSplit_iff`: "split" means the reduced matrices share an eigenvector `(x̄, 1)` off `k e₀`. So
   "non-split" means `k e₀` is the only stable line of the reduction.
 - **Witnesses.** The Iwahori monoid (`iwahori_hyps`) and the principal congruence monoid
@@ -488,8 +492,11 @@ that model from compactness and Hensel. For `ρ_f` the chain would be:
 1. Deligne's `ρ_f` (cited);
 2. a stable lattice (TauCeti's `StableLattice`);
 3. `ρ̄^{ss} ≅ 1 ⊕ χ̄³` (§7.6);
-4. a basis with triangular reduction (not formalised);
-5. `ribet_lemma_both`, which gives a non-split extension of `χ̄³` by `1` and one of `1` by `χ̄³`.
+4. a basis with triangular reduction (`exists_triangular`);
+5. `ribet_lemma_of_stable_line`, which gives a non-split extension of `χ̄³` by `1` and one of `1` by
+   `χ̄³`.
+
+Only steps 1 and 2 (and the profinite bookkeeping between them and §7.6) are outside this file.
 
 Not read: arXiv:2111.01559 (Ribet's lemma for `GL₂` modulo prime powers) and arXiv:2610.19434
 (symplectic extension graphs and Ribet's lemma).

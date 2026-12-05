@@ -1060,7 +1060,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
 - **Status.** Lean, standard axioms. `S73/RibetWalk.lean`: `defect`, `defect_eq_zero_iff`, `Good`,
   `walkRep`, `good_succ`, `pow_dvd_of_good`, `ribet_lemma`, `ribet_lemma_swap`, `ribet_lemma_both`,
-  `ribet_lemma_of_span_eq_top`, `resSplit_iff`, `principal_ribet` (S73-PLAN §7.7).
+  `ribet_lemma_of_span_eq_top`, `exists_triangular`, `ribet_lemma_of_stable_line`, `resSplit_iff`,
+  `principal_ribet` (S73-PLAN §7.7).
 - **Statement.**
   - For `M = (a b; c d)`, `Q_M(Y) = b + Y(a − d) − cY²` vanishes iff `(Y, 1)` is an eigenvector, iff
     `Y` is a fixed point of `Y ↦ (aY + b)/(cY + d)`. It is linear in `M`, and `Q_{E₀₁} = 1`.
