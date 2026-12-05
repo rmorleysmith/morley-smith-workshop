@@ -299,7 +299,7 @@ the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axi
     By §3a (given cited FL and Herbrand) the class satisfies neither.
   - The `χ̄³` class lies in the group that is strict at `q` (Frobenius criterion) and relaxed at `ℓ`.
 
-## 3f. Step 3 (d″): local orders of `H¹`. Done 5 Dec 2026; global orders expected, not formalised
+## 3f. Step 3 (d″): local orders of `H¹`. Done 5 Dec 2026; Selmer orders in §3g; global `H¹` orders expected, not formalised
 
 `GaloisSelmer/LocalOrder.lean`, on TauCeti's Tate local Euler characteristic (`natCard_H1_eq_mul`) and local duality
 (`natCard_H2_eq_natCard_H0_internalHom`), with Mathlib's `modularCyclotomicCharacter`. Standard axioms, no `sorry`.
@@ -345,7 +345,8 @@ the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axi
     groups are `ω⁴` classes unramified outside `ℓ` and `ω⁻²` classes unramified everywhere, and both vanish for `ℓ = 13, 61`.
   - What a proof needs beyond this file: the Ribet class gives `≥ ℓ`. `natCard_selmerH1_le` reduces `≤ ℓ` to the vanishing
     of everywhere-unramified `ω³` and `ω⁻³` classes, which is Herbrand's theorem for `B_10` and `B_4` at `ℓ = 13`. It is also
-    the class number of the cyclic quartic field of conductor 13, whose Minkowski bound is about 7.
+    the class number of the cyclic quartic field of conductor 13, whose Minkowski bound is about 7. **Done in §3g** for the
+    Selmer groups (by Stickelberger and Artin reciprocity, not Poitou–Tate); the orders of the full `H¹(G_{ℚ,S})` stay open.
   - In TauCeti (listed 5 Dec 2026): no Poitou–Tate or global Euler characteristic. `grep -rli poitou` finds only mentions,
     in RootDiscr, WeilPairing/Unramified, Selmer/Isogeny/{Unramified, Comparison, Reciprocity} and MatlisGenerator.
     Present:
@@ -355,6 +356,57 @@ the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axi
     - the Galois action on the cyclotomic class group (`Cyclotomic/ClassGroupAction.lean`).
 
     Stickelberger's annihilation theorem is not stated there (`grep` for `annihil` near `stickelberger`).
+
+## 3g. Step 3 (d‴): Herbrand and the exact Selmer orders. Done 5 Dec 2026
+
+`GaloisSelmer/Herbrand.lean`, `ClassArtin.lean`, `HerbrandSelmer.lean`. Standard axioms, no `sorry`. The upper bound
+`#Sel ≤ ℓ` is proved; with the Ribet class (§3e) it gives `#Sel = ℓ`.
+
+- **Stickelberger kills the eigenspaces** (`Herbrand.lean`). For `f : Cl(ℚ(μ_m)) → κ` additive and `χ`-equivariant, TauCeti's
+  Stickelberger relation (the ideal `∏_σ (σ⁻¹𝔞)^{⌊b c(σ)/m⌋}` is principal) gives `(∑_σ ⌊b c(σ)/m⌋ χ(σ)⁻¹) · f = 0`
+  (`eq_zero_of_stickelbergerScalar_ne_zero`). The scalar at `b = 2` is computed by `decide +kernel` and is nonzero for
+  `ω³, ω⁹` mod 13 and `ω³, ω⁵⁷` mod 61 (`cyclotomic13_eigen_eq_zero`, `cyclotomic61_eigen_eq_zero`). Herbrand's theorem gets
+  the same from `13 ∤ B₁₀, B₄` and `61 ∤ B₅₈, B₄`.
+- **The Artin map is equivariant** (`ClassArtin.lean`). For `L/F` abelian with the trivial modulus admissible and `F/ℚ`
+  Galois, TauCeti's ray-class Artin map at modulus `1` is a surjection `Cl(F) ↠ Gal(L/F)` with `Art([σ𝔞]) = τ Art([𝔞]) τ⁻¹`
+  (`classArtin_mk0_smul`), proved on primes by uniqueness of Frobenius at unramified primes, then by factorisation. So a
+  cocycle of `Gal(L/ℚ)` in `κ(χ)` restricts on `Gal(L/F)` to a `χ`-equivariant map `Cl(F) → κ`, zero when the `χ`-part
+  vanishes (`cocycle_eq_zero_of_classGroup_eigen`).
+- **Locally trivial classes vanish** (`HerbrandSelmer.lean`, `H1_eq_zero_of_locallyTrivial`). Let `F₀ ⊆ ℚ_S` be abelian and
+  totally complex, and `ψ` on `G_{ℚ,S}` inflated from `χ` on `Gal(F₀/ℚ)`, with some `ψ(δ) ≠ 1`. A class locally trivial
+  at every `v ∈ S` is zero when the `χ`-part of `Cl(F₀)` vanishes. The steps:
+  1. Inflate the cocycle to `G_ℚ`. On `N = Gal(ℚˢ/F₀)` it is a homomorphism, `ψ`-equivariant under conjugation.
+  2. Its kernel is open and normal; the fixed field `L₀` (`cocycleField`) is finite Galois over `ℚ`, contains `F₀`, and
+     `Gal(L₀/F₀)` is abelian.
+  3. `L₀/F₀` is unramified everywhere. At `v ∉ S` this holds because `L₀ ⊆ ℚ_S`. At `v ∈ S`, local triviality makes the
+     decomposition group trivial, through TauCeti's stabiliser lemma for `absoluteGaloisGroupMap`. At infinity it holds
+     because `F₀` is totally complex.
+  4. Descend the cocycle to `Gal(L₀/ℚ)` (`descendCocycle`), apply `ClassArtin`: `z = 0` on `N`.
+  5. A cocycle vanishing on a normal subgroup containing all commutators, with `ψ(δ) ≠ 1`, is the coboundary of
+     `z(δ)/(ψ(δ) − 1)` (`exists_eq_coboundary_of_eq_zero`).
+- **The index bound** (`natCard_selmerH1_le_of_herbrand`). With the strict Selmer group zero, `natCard_selmerH1_le` (§3f)
+  gives `#Sel ≤ #H¹(ℚ_{v₀}, κ(ψ))` for a Selmer group strict at every place of `S` but `v₀`. The cyclotomic case
+  (`natCard_selmerH1_le_cycloPow`) takes `F₀ = ℚ(μ_ℓ)`, `ψ = ω^j` with `j` odd (`δ` = complex conjugation), and transports the
+  local order along `ψ ∘ ι_v = ω^j` on `G_{ℚ_v}` (`comp_localToGaloisGroupS_eq_cycloPow`). A nonzero class pins the order,
+  since `H¹` is killed by `ℓ` (`natCard_selmerH1_eq_of_mem`).
+- **The examples** (`S = {q, ℓ}`, `ψ = ω^j` on `G_{ℚ,S}`, any `τ_v`):
+
+  | theorem | coefficients | local conditions | `#Sel` |
+  |---|---|---|---|
+  | `natCard_selmerH1_five_four_three` | `𝔽₁₃(ω³)` | any (at 5 forced to 0) | `≤ 13`, `= 13` with a nonzero class |
+  | `natCard_selmerH1_five_four_nine` | `𝔽₁₃(ω⁹) = 𝔽₁₃(ω⁻³)` | strict at 13 | `≤ 13`, `= 13` with a nonzero class |
+  | `natCard_selmerH1_eleven_four_three` | `𝔽₆₁(ω³)` | any (at 11 forced to 0) | `≤ 61`, `= 61` with a nonzero class |
+  | `natCard_selmerH1_eleven_four_fiftySeven` | `𝔽₆₁(ω⁵⁷) = 𝔽₆₁(ω⁻³)` | strict at 61 | `≤ 61`, `= 61` with a nonzero class |
+
+  These are the Selmer structures of §3e (the `χ̄³` class relaxed at `ℓ`; the `χ̄⁻³` class strict at `ℓ`, relaxed at `q`).
+  So both Selmer groups are lines, spanned by the Ribet class once it is there, as Greenberg–Wiles predicted (§3f).
+- **Not yet joined.** The examples take `ψ = ω^j` with values in `ZMod ℓ`. The Ribet class of §3e has values in the residue
+  field of `O`, through `extChar`. The identification `k ≅ 𝔽_ℓ`, with `extChar = ω^{±3}`, is §4 (e).
+- **Pitfalls met** (also in PROOF-OUTLINES):
+  - `Algebra ℚ (v.adicCompletion ℚ)` has two instances: `DivisionRing.toRatAlgebra` and TauCeti's
+    `instAlgebraAdicCompletion`. Stating the decomposition maps for a generic number field `K` (`SepClosureEmb`,
+    `sepClosureEmbMap`) and specialising avoids the clash;
+  - `IsLocallyConstant` of a cocycle needs the discrete topology of `CharMod ψ`, not of `κ`.
 
 ## 4. Still open in step 3
 
@@ -372,10 +424,9 @@ the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axi
 - **(d) Continuous cohomology.** Done (§3d): the class is a nonzero continuous class of `G_{K,S}`, and of `G_K` by inflation,
   in a finite group. The Selmer subgroup cut out by the local conditions of §3a–§3b is done (§3e), with the class in it. Still
   open:
-  - the local orders are done (§3f). The global order of `H¹(G_{K,S}, k(ψ))` and of the Selmer groups is still open.
-    The expected answer is a line for `ω³`, a plane for `ω⁻³`, and lines for both Selmer groups (§3f). Routes: Herbrand's
-    theorem plus `natCard_selmerH1_le`; the Greenberg–Wiles inequality adapted from TauCeti's isogeny orthogonality; or
-    Poitou–Tate;
+  - the local orders are done (§3f), and the Selmer orders (lines, `#Sel = ℓ`) by Herbrand plus the index bound (§3g).
+    The order of the full `H¹(G_{ℚ,S}, k(ψ))` is still open: a line for `ω³`, a plane for `ω⁻³` expected (§3f), by
+    Poitou–Tate or a Kummer-theoretic count of `S`-units;
   - the local condition at `ℓ` for the `χ̄³` class (§4 (c)).
 - **(e) The examples.**
   - The S73 congruences give `ρ̄^{ss}` over `𝔽_ℓ`, while the walk needs an integral `ρ` over `O`.
@@ -403,6 +454,10 @@ the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axi
   7.3.1), here from TauCeti; surjectivity of the cyclotomic character of `ℚ_ℓ` (Serre, *Local fields* IV §4). Global:
   Tate's global Euler characteristic and Poitou–Tate (Milne, ADT I.5.1, I.4.10), Greenberg–Wiles (Wiles 1995, Prop. 1.6),
   Kummer's regularity criterion and Herbrand (1932). `[memory]` for the section numbers.
+- Selmer orders (§3g): Stickelberger (1890) and Herbrand (1932) for the eigenspaces (Washington, *Cyclotomic fields*,
+  §6.2–6.3), here from TauCeti's Stickelberger relation; Artin reciprocity from TauCeti's ray-class Artin map; the
+  "locally trivial cocycle cuts out an unramified abelian extension" argument is the standard proof of Herbrand's half of
+  Herbrand–Ribet in cohomological form (Washington §6.3; Ribet 1976, §1) `[memory]`.
 - Our links:
   - the class is read off the walk's lattice, with no topology;
   - the Frobenius criterion is the local step of a Galois-cohomology route to the necessity half of Billerey–Menares'
@@ -414,3 +469,5 @@ the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axi
     class from the walk is in the Selmer group without choosing lattices place by place (§3e);
   - the rank-one value of the Fontaine–Laffaille functor (jump `j` ↦ `ω^j ⊗ unr((−1)^j u)`, classical) is reached on TauCeti's
     category through a ring-theoretic tame period `k[π]/(π^{p−1})`, without `A_cris` (§3c).
+  - the exact Selmer orders (§3g) come from the one-place-relaxed index bound plus Stickelberger and Artin reciprocity,
+    with no global Euler characteristic or Poitou–Tate; the result is the classical Greenberg–Wiles prediction.

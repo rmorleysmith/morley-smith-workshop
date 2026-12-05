@@ -1380,6 +1380,12 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The Selmer subgroup (5 Dec 2026): `GaloisSelmer/Selmer.lean` (`charLocalRes`, `selmerH1`, `unramifiedH1_charMod_eq_bot`,
     `charLocalRes_mem_unramifiedH1_of_not_mem`, `HasOrdinaryLine`, `FrobCriterion`, `resSplit_comp_of_hasOrdinaryLine`,
     `resSplit_comp_of_frobCriterion`, `ribet_class_selmer`, `ribet_class_mem_selmerH1`, `finite_selmerH1_galoisGroupS`).
+  - Exact Selmer orders (5 Dec 2026): `GaloisSelmer/Herbrand.lean` (`stickelbergerScalar`,
+    `eq_zero_of_stickelbergerScalar_ne_zero`, `cyclotomic13_eigen_eq_zero`, `cyclotomic61_eigen_eq_zero`),
+    `GaloisSelmer/ClassArtin.lean` (`classArtin`, `classArtin_mk0_smul`, `cocycle_eq_zero_of_classGroup_eigen`),
+    `GaloisSelmer/HerbrandSelmer.lean` (`cocycleField`, `isAdmissibleModulus_one_of_locallyTrivial`,
+    `H1_eq_zero_of_locallyTrivial`, `natCard_selmerH1_le_of_herbrand`, `natCard_selmerH1_le_cycloPow`,
+    `natCard_selmerH1_five_four_three`, `_five_four_nine`, `_eleven_four_three`, `_eleven_four_fiftySeven`).
 - **Statement.**
   - For `σ` with reduction `(ā b̄; 0 d̄)`, `b̄(gh) = ā(g)b̄(h) + b̄(g)d̄(h)`, so `c = b̄/d̄` is a 1-cocycle of `k(ā/d̄)`. It is a
     coboundary `ψx − x` exactly when `b̄ = −x(d̄ − ā)`, which is S73's `ResSplit` (1.44).
@@ -1423,6 +1429,12 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     (Billerey–Menares' level condition) is also the exponent that makes the dual `ω⁴` trivial at `q`, so `H²(ℚ_q, ω⁻³) ≠ 0`.
     The congruence condition and the local Euler characteristic count the same thing. Relaxing one place multiplies a Selmer
     group by at most the local order (S74 §3f).
+  - A class locally trivial at every place of `S` cuts out, on `Gal(ℚˢ/ℚ(μ_ℓ))`, an abelian extension of `ℚ(μ_ℓ)`
+    unramified everywhere, on which `Gal(ℚ(μ_ℓ)/ℚ)` acts through `ψ`. The Artin map is Galois-equivariant, so the class
+    becomes a `ψ`-eigenvector of `Cl(ℚ(μ_ℓ)) ⊗ 𝔽_ℓ`, which Stickelberger kills when its scalar `∑ ⌊2c(σ)/ℓ⌋ψ(σ)⁻¹` is
+    nonzero. So the strict Selmer group is zero, and relaxing one place gives `#Sel ≤ #H¹(ℚ_{v₀}) = ℓ`. For both examples
+    and both twists the Selmer group of the Ribet class is a line (S74 §3g). The order of the full `H¹(G_{ℚ,S})` is not
+    needed for this.
 - **Classical link.** The passage from a non-split extension to `H¹` and the unramified condition away from `ℓN` are
   Ribet (1976) and standard since `[memory]`; see Bellaïche–Chenevier (2009) for higher rank. A link that reached a
   classical result: the Frobenius criterion plus FL and Herbrand gives the necessity half of Billerey–Menares' Theorem 1
@@ -1432,7 +1444,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Fontaine–Laffaille functor is theirs (1982); `ω` through `(−p)^{1/(p−1)}` is Serre's fundamental character of level 1
   (1972). Our link reaches it on TauCeti's category through the tame period alone, with no `A_cris`. Selmer structures
   are Bloch–Kato's and Mazur–Rubin's; `#H¹_ur = #H⁰` is classical (Serre, *Galois cohomology* II.5.5 `[memory]`) and is
-  TauCeti's theorem here.
+  TauCeti's theorem here. The step from a vanishing eigenspace to a vanishing Selmer group is Herbrand's half of Herbrand–Ribet read
+  cohomologically (Washington §6.3 `[memory]`); the Selmer lines are the Greenberg–Wiles prediction. Our link reaches the
+  exact order with one relaxed place and no Poitou–Tate.
 - **Could parallel.**
   - The same reading for the `GSp₄` walks (1.45–1.48): the off-diagonal block of a non-split Klingen or Siegel lattice
     should be a cocycle with values in `Hom` between the Levi blocks. That is the shape of the genus-two Selmer classes of

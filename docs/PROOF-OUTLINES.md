@@ -7656,6 +7656,35 @@ Done in Lean: all of the above, named in STRUCTURES 1.57.
     `ω^n = 1` everywhere iff `ℓ − 1 ∣ n` by surjectivity and `IsCyclic.exponent_eq_card`.
 40. **Selmer index.** `f : H¹_{L′} → H¹(D_{v₀})` the local restriction. `ker f` injects into `H¹_L`, since all other
     conditions hold. `#H¹_{L′} = #ker f · #range f` (`AddSubgroup.card_ker_mul_card_range`).
+41. **Stickelberger kills an eigenvector** (`Herbrand.lean`). Apply `f` to TauCeti's principal ideal
+    `∏_σ (σ⁻¹ • I) ^ ⌊b c(σ)/m⌋` (`Ideal.isPrincipal_prod_inv_smul_pow_mul_div`); equivariance turns `f([σ⁻¹ I])` into
+    `χ(σ)⁻¹ f([I])`; the scalar is a sum over `(ℤ/m)ˣ` (`Fintype.sum_equiv` along `galEquivZMod`), nonzero by
+    `decide +kernel` at `b = 2`.
+42. **Equivariant Artin map** (`ClassArtin.lean`). `classArtin` is TauCeti's ray-class Artin map at `Modulus.one` through
+    `oneEquivClassGroup`. For a prime `P` of `F` and `Q` over it, `conjAut τ (Art P)` is a Frobenius at `τ • Q`
+    (`isArithFrobAt_conjAut`), and `τ • Q` lies over `σ • P`; uniqueness at unramified primes gives
+    `Art([σP]) = τ Art([P]) τ⁻¹`. Nonzero ideals by `UniqueFactorizationMonoid.induction_on_prime`.
+43. **The cocycle field** (`HerbrandSelmer.lean`). `ψ̃ = inflChar F₀ χ`. On `F₀.fixingSubgroup`, `ψ̃ = 1`, so
+    `z(nm) = z n + z m` and `z(gng⁻¹) = ψ̃(g) z n` (`cocycle_conj_of_eq_one`). `cocycleKer` is open (contains the open
+    `fixingSubgroup` of a finite field meeting the kernel of the locally constant `z`) and normal; `cocycleField` is its
+    fixed field, finite and Galois by `InfiniteGalois.isOpen_iff_finite`, `normal_iff_isGalois`. Descend `z` along
+    `liftNormal` (`descendCocycle`) and check it is a cocycle of `Gal(L₀/ℚ)` (`descendCocycle_mul`).
+44. **Unramified everywhere.** At `v ∉ S`: `L₀.fixingSubgroup ⊇ (maxUnramifiedOutside).fixingSubgroup`
+    (`le_maxUnramifiedOutside_of_fixingSubgroup_le`). At `v ∈ S`: an element of the stabiliser of `w` comes from
+    `G_{ℚ_v}` (TauCeti's `AlgHom.exists_absoluteGaloisGroupMap_apply_eq_of_mem_stabilizer`, after changing the embedding by
+    conjugation, `exists_sepClosureEmbMap_eq_conj`); local triviality `z(ι d) = ψ(ι d) x − x` and `ψ̃ = 1` on `N` give
+    `z = 0` there, so it fixes `L₀` (`eq_one_of_mem_stabilizer`). Inertia `≤` stabiliser gives `IsUnramifiedAt`; infinite
+    places from `IsTotallyComplex`. Then `isAdmissibleModulus_of_isUnramifiedAt`.
+45. **Vanishing and the coboundary.** `cocycle_eq_zero_of_classGroup_eigen` on `Gal(L₀/ℚ)` gives `z = 0` on `N`; the
+    commutator `(ab)⁻¹(ba)` restricts to `1` on the abelian `F₀` (`mem_fixingSubgroup_commutator`), so
+    `exists_eq_coboundary_of_eq_zero` with `x = z(δ)/(ψ(δ) − 1)`. For the class in `H1 G_S`, lift along the surjective
+    `restrictionS` and `mem_B1_iff`.
+46. **Index bound and the examples.** `L₁ v = ⊥` on `S`, `⊤` off it; `natCard_selmerH1_le (L := L₁)`; `Sel(L₁) = ⊥` by
+    step 45, `AddSubgroup.card_bot`. Cyclotomic case: `F₀ = ℚ⟮ζ⟯` (`intermediateField_adjoin_isCyclotomicExtension`),
+    `χ = cycloGalPow`, `inflChar = cycloPow` by `cycloCharMod_eq_galEquivZMod`, `ZMod.natCast_zmod_val` and `simp`; `δ` lifts
+    `galEquivZMod⁻¹(−1)` (`j` odd); `F₀ ≤ ℚ_S` by `le_maxUnramifiedOutside_iff` and `isUnramifiedAt_of_natCast_notMem`.
+    Local orders transported by `natCard_H1_charMod_congr` (`subst`). Equality: `ℓ • c = 0` in `H¹` (`CharP.cast_eq_zero`
+    on the cocycle), so `addOrderOf c = ℓ` divides `#Sel ≤ ℓ`.
 - Pitfalls:
   - `natCard_H1_eq_mul` wants `Kv : Type`, `[FinitePadicExtension Kv p]`; the completions of `ℚ` get it from TauCeti's
     `instFinitePadicExtensionAdicCompletion` with `p = natGenerator v`.
@@ -7703,4 +7732,15 @@ Done in Lean: all of the above, named in STRUCTURES 1.57.
   - A `def` in a section with `[IsDomain O] [IsDiscreteValuationRing O]` takes both, so lemmas about it cannot `omit` them.
   - `v.adicCompletion K` is a nonarchimedean local field by TauCeti's instance (`isNonarchimedeanLocalField_adicCompletion`,
     finite residue ring found automatically for `𝓞 K`), so `unramifiedH1 (v.adicCompletion K) M` elaborates directly.
+  - **The `ℚ_v` instance diamond.** For `K = ℚ`, `Algebra ℚ (v.adicCompletion ℚ)` synthesises as
+    `DivisionRing.toRatAlgebra`, while TauCeti's decomposition maps use `instAlgebraAdicCompletion`; lemmas stated at
+    `K = ℚ` then fail to apply. State them for a generic number field `K` (`SepClosureEmb K v`, `sepClosureEmbMap`) and
+    specialise.
+  - A section with `local notation "Ω" => SeparableClosure ℚ` breaks named arguments `(Ω := …)`: the notation fires inside
+    the binder name. Give the expected type instead.
+  - `IsLocallyConstant z` for `z : G_S → κ` needs a topology on `κ`; state it for `fun h ↦ (z h : CharMod ψ)` and use
+    `IsLocallyConstant.iff_continuous`.
+  - `nsmul_eq_mul` does not fire on `ℓ • (x : CharMod ψ)`: prove `∀ x : κ, ℓ • x = 0` and apply it by defeq.
+  - `rw [← h]` with `h : Nat.card … = 13` fails (the `13` also sits in `Fact (Nat.Prime 13)`): use `(…).trans h.le`.
+  - `local instance` declares a global name: `factPrimeThirteen` already exists in `LocalOrder`; use a fresh name.
 
