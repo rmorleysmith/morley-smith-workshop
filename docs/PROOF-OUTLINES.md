@@ -7352,6 +7352,26 @@ Done in Lean: `hopf_mul`, `normSq_hopf`, `hopf_eq_iff`, `trefoilInv_mul`, `trefo
 
 Done in Lean: all of the above, named in STRUCTURES 1.51.
 
+## S73 round 4: Euler factors as characters of `Λ` (5 Dec 2026)
+
+`S73/EulerHopf.lean`, S73-PLAN §8.7, STRUCTURES 1.52.
+
+1. **`e_k ↦ h_k` is a coalgebra map.** Counit: `ε(h_0) = ε(1) = 1` and `ε(h_n) = 0` for `n > 0`
+   (TauCeti's `counit_of_ne_zero`). Comultiplication: TauCeti's `comul_of_stableHsymm`, after
+   re-indexing the factorisations in `Multiplicative ℕ` by `antidiagonal` (`sum_nbij'`).
+2. **The `h`-series.** Compose the dual of step 1 (`CoalgHom.convPrecomp`, an algebra map) with
+   `cauchyEquiv` (1.51). The coefficient of `Xⁿ` is `f(h_n)`.
+3. **Antipode.** Mathlib's `antipode_mul_id` says `S ⋆ id = 1` in the convolution algebra of `Λ`
+   with values in `Λ`. Post-composing with `χ` (`AlgHom.convPostcomp`, an algebra map) gives
+   `(χ ∘ S) ⋆ χ = 1`. Apply the ring map of step 2. TauCeti's `S(h_n) = (−1)ⁿe_n` gives the
+   coefficients.
+4. **Hecke character.** Define it on the free generators `e_{r+1}` (TauCeti's `esymmAlgEquiv`).
+   Its antipode series is `1 − aX + cX²`, checked coefficientwise at `n = 0, 1, 2` and `n ≥ 3`.
+5. **Satake.** If `B · P = 1` and `H · P = 1` in the commutative ring `A⟦X⟧`, then
+   `B = B(HP) = (BP)H = H`. Compare coefficients (`coeff_bell`).
+
+Done in Lean: all of the above, named in STRUCTURES 1.52.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
