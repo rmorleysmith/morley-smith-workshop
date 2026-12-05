@@ -247,20 +247,21 @@ theorem resSplitCo_of_decouple {e : ℕ} (ht : residue O (ϖ ^ e) = 0) {J₀ : M
 /-! ## Ribet's lemma for an isotropic plane, every residue characteristic -/
 
 /-- **The conclusion of Ribet's lemma for an isotropic plane, in every residue characteristic**
-(`isotropic_ribet_co`): there are `e` and a lattice `P O^{2l}` of polarisation type
-`(1, …, 1, ϖᵉ, …, ϖᵉ)` on which `ρ` acts (`σ`) by similitudes with the same multiplier, with
-reduction stabilising the plane with the same action on it, and **no coisotropic stable
-complement** to the plane. For `e ≥ 1`, the middle link is non-split or the corner link has no
-symmetric splitting. -/
-def IsotropicRibetCo (ϖ : O) (J₀ : Matrix W W O)
-    (ρ : G →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O) (ν : G → Oˣ) : Prop :=
-  ∃ (e : ℕ) (P : Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O)
-    (σ : G →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O),
+(`isotropic_ribet_co`), at depth `e`: the lattice `P O^{2l}` has polarisation type
+`(1, …, 1, ϖᵉ, …, ϖᵉ)`, `ρ` acts on it (`σ`) by similitudes with the same multiplier, the lower-left
+block of `σ` is `ϖᵉ⁺¹`-divisible (so the reduction stabilises the plane, with the same action on
+it), and there is **no coisotropic stable complement** to the plane. For `e ≥ 1`, the middle link
+is non-split or the corner link has no symmetric splitting. -/
+def IsotropicRibetCoAt (ϖ : O) (J₀ : Matrix W W O)
+    (ρ : G →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O) (ν : G → Oˣ) (e : ℕ)
+    (P : Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O)
+    (σ : G →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O) : Prop :=
     P.det = (ϖ ^ e) ^ Fintype.card I ∧ Pᵀ * iForm J₀ 1 * P = iForm J₀ (ϖ ^ e) ∧
     (∀ g, ρ g * P = P * σ g) ∧
     (∀ g, (σ g)ᵀ * iForm J₀ (ϖ ^ e) * σ g = (ν g : O) • iForm J₀ (ϖ ^ e)) ∧
     (∀ g, (σ g).toBlocks₂₁.map (residue O) = 0 ∧
-      (σ g).toBlocks₁₁.map (residue O) = (ρ g).toBlocks₁₁.map (residue O)) ∧
+      (σ g).toBlocks₁₁.map (residue O) = (ρ g).toBlocks₁₁.map (residue O) ∧
+      ∃ C' : Matrix (W ⊕ I) I O, (σ g).toBlocks₂₁ = ϖ ^ e • C' ∧ C'.map (residue O) = 0) ∧
     ¬ ResSplitCo ϖ e J₀ σ ∧
     (1 ≤ e →
       (¬ ∃ x : Matrix I W (ResidueField O), ∀ g,
@@ -269,6 +270,12 @@ def IsotropicRibetCo (ϖ : O) (J₀ : Matrix W W O)
       (¬ ∃ z : Matrix I I (ResidueField O), zᵀ = z ∧ ∀ g,
         ((σ g).toBlocks₁₂.map (residue O)).toCols₂ + (σ g).toBlocks₁₁.map (residue O) * z -
           z * ((σ g).toBlocks₂₂.map (residue O)).toBlocks₂₂ = 0))
+
+/-- `IsotropicRibetCoAt` for some depth `e`, lattice `P` and action `σ`. -/
+def IsotropicRibetCo (ϖ : O) (J₀ : Matrix W W O)
+    (ρ : G →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O) (ν : G → Oˣ) : Prop :=
+  ∃ (e : ℕ) (P : Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O)
+    (σ : G →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O), IsotropicRibetCoAt ϖ J₀ ρ ν e P σ
 
 /-- **Ribet's lemma for the parabolic of an isotropic `r`-plane, every residue characteristic.**
 The hypotheses of `isotropic_ribet` without `2 ≠ 0`, with `J₀` alternating (zero diagonal) and the
@@ -304,7 +311,7 @@ theorem isotropic_ribet_co (hϖ : Irreducible ϖ) [LinearOrder I] {J₀ : Matrix
     fun he => ?_⟩
   · obtain ⟨h21, h11⟩ := paraFun_blocks J₀ ρ hY g
     have hw := walkFun_blocks hϖ ρ hc hY g
-    refine ⟨?_, ?_⟩
+    refine ⟨?_, ?_, corrInv J₀ Y * (ρ g).toBlocks₂₁, h21, hC' g⟩
     · change (paraFun J₀ ρ hY g).toBlocks₂₁.map (residue O) = 0
       obtain ⟨C₀, hC₀⟩ := exists_smul_of_map_eq_zero hϖ (hc g)
       rw [h21, hC₀, Matrix.mul_smul, smul_comm]

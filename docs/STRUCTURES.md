@@ -1245,8 +1245,11 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Status.** Lean, standard axioms. `S73/CoisoWalk.lean`: `inv_diag_of_alt`,
   `upperPart_sub_transpose`, `co_step`, `exists_good_not`, `isotropic_ribet_co`,
   `isotropic_ribet_co_witness_genusThree` (S73-PLAN §7.12); `S73/SiegelCharTwo.lean`:
-  `exFun_symplectic`, `exRep_not_symSplit`, `exRep_symSplit`, `siegel_charTwo_padic`. The walk also keeps the reductions on
-  the plane, the middle and the dual plane (`isotropic_ribet_keeps`, §7.11).
+  `exFun_symplectic`, `exRep_not_symSplit`, `exRep_symSplit`, `siegel_charTwo_padic`;
+  `S73/OddOrder.lean`: `exists_equivariant_sub_transpose`, `resSplitCo_of_resSplit`,
+  `isotropic_ribet_of_card`, `isotropic_ribet_of_odd`, `isotropic_ribet_of_card_witness_genusThree`
+  (§7.13). The walk also keeps the reductions on the plane, the middle and the dual plane
+  (`isotropic_ribet_keeps`, §7.11).
 - **Statement.**
   - The walk of 1.47 needs `½` only to make a residual stable complement coisotropic. The lift
     needs none: the alternating defect, which is `0` modulo `ϖ`, is `U − Uᵀ` for its strictly
@@ -1259,12 +1262,21 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `σ(A) = (A, E₁₂adj(A)ᵀ − AE₁₂; 0, adj(A)ᵀ)`, splits in every characteristic. It has a
     symmetric splitting iff `2 ≠ 0` in `k` (`exRep_not_symSplit`, `exRep_symSplit`, over `ℤ₂`:
     `siegel_charTwo_padic`).
+  - **The odd-order criterion.** If the residual action on the plane, with the multiplier,
+    factors through a finite group `Γ` of order invertible in `k` (odd order when `2 = 0`), the
+    final lattice is **non-split** (`isotropic_ribet_of_card`). The two stable complements
+    `(ξ ζ)` and `(ξ ζᵀ + ϖ̄ᵉq)` differ by an alternating `Δ` with `ᾱΔᾱᵀ = ν̄Δ`. Averaging the
+    strictly upper part of `Δ` over `Γ`, twisted by `μ⁻¹`, gives `Y` with `Y − Yᵀ = Δ`, and
+    `(ξ ζ − Y)` is coisotropic. Only the plane and the multiplier enter `Γ`. For a line,
+    `Δ` is `1 × 1` and so `0`, which is why the Klingen walk needs no condition on `2`.
 - **Classical link.** The obstruction is the cokernel of `Δ ↦ Δ − Δᵀ` on equivariant tensors. The
   docstring of TauCeti's
   `finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms_of_invertible` states that
-  this map is onto when `|G|` is invertible in `k`, in every characteristic. So the obstruction
+  this map is onto when `|G|` is invertible in `k`, in every characteristic, by averaging (TauCeti's
+  `Representation.exists_mem_invariantForms_sub_flip_eq`, Maschke's argument). So the obstruction
   needs an image of even order. Our link reaching the classical fact: the walk's continuation
-  condition is that surjectivity, applied to the corner extension.
+  condition is that surjectivity, applied to the corner extension. `OddOrder.lean` proves the
+  version twisted by the multiplier, for matrices, without `½`.
 - **Could parallel.** Polarised `2`-adic Galois representations (abelian varieties at `p = 2`),
   where symmetric versus alternating is the usual characteristic-2 subtlety of quadratic and
   symplectic forms. Not formalised.

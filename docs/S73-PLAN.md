@@ -873,8 +873,8 @@ the walk can only be continued along coisotropic complements, and the conclusion
   (`RepresentationTheory/InvariantForm.lean`) states in its docstring that this map is onto when
   `|G|` is invertible in `k`, by averaging over `G`, in every characteristic. So the obstruction
   needs an image of even order. In the Lean example `s̄` has order `2`; an image of order 3
-  (checked by hand) splits coisotropically. The odd-order criterion is not formalised for the
-  twisted action.
+  (checked by hand) splits coisotropically. The odd-order criterion, for the action twisted by the
+  multiplier, is now in Lean (§7.13).
 
 **Theorem (Lean, `TauTrack/S73/CoisoWalk.lean`, standard axioms, no `sorry`).**
 `isotropic_ribet_co` takes the hypotheses of `isotropic_ribet` without `2 ≠ 0`, with `J₀`
@@ -905,6 +905,63 @@ Also in the file:
   invariant-forms result above, and unrelated alternating-group and alternating-map files.
 
 **Open.**
-- The characteristic-2 example is formalised (`SiegelCharTwo.lean`, above). Open: the odd-order
-  criterion (no obstruction when the residual image has odd order), using TauCeti's invariant
-  forms.
+- The characteristic-2 example is formalised (`SiegelCharTwo.lean`, above). The odd-order
+  criterion is done in §7.13.
+
+### 7.13 The odd-order criterion (5 Dec 2026)
+
+**Theorem (Lean, `TauTrack/S73/OddOrder.lean`, standard axioms, no `sorry`).**
+`isotropic_ribet_of_card`. Take the hypotheses of `isotropic_ribet_co` (every residue
+characteristic). Suppose the residual action on the plane and the residual multiplier factor
+through a finite group `Γ` of order invertible in `k`:
+- `ρ̄₁₁(g) = α(π g)` and `ν̄(g) = μ(π g)`;
+- `π : G → Γ` is onto, and `α : Γ → M_r(k)`, `μ : Γ → k^×` are homomorphisms.
+
+Then the lattice of `isotropic_ribet_co` has **non-split** reduction (`¬ ResSplit σ`). When
+`2 = 0` in `k`, this asks for `Γ` of odd order (`isotropic_ribet_of_odd`).
+
+**Why.** If `(ξ ζ)` is a stable complement on the final lattice:
+- `corner_step` gives a second one, `(ξ ζᵀ + ϖ̄ᵉq)` with `q = ξJ̄₀⁻¹ξᵀ`.
+- Their plane columns differ by `Δ = ζ − ζᵀ − ϖ̄ᵉq`. Subtracting the two splitting equations
+  gives `ᾱΔ = Δδ̄`. With `ᾱᵀδ̄ = ν̄` (`para_rel`), this is `ᾱΔᾱᵀ = ν̄Δ`.
+- `Δ` is alternating: it is skew, and its diagonal is `−ϖ̄ᵉqᵢᵢ = 0` (`diag_quad_alt`).
+- Averaging with a multiplier (`exists_equivariant_sub_transpose`). Write `Δ = U − Uᵀ`, with `U`
+  the strictly upper part, and set `Y = |Γ|⁻¹ Σ_γ μ(γ)⁻¹α(γ)Uα(γ)ᵀ`.
+  - Re-indexing `γ ↦ gγ` gives `α(g)Yα(g)ᵀ = μ(g)Y`.
+  - `Y − Yᵀ = |Γ|⁻¹ Σ_γ μ(γ)⁻¹μ(γ)Δ = Δ`.
+  - Neither `½` nor any inverse of `α(γ)` is used.
+- Then `ᾱY = Yδ̄`. So `(ξ ζ − Y)` is still a stable complement, with
+  `(ζ − Y) − (ζ − Y)ᵀ = ϖ̄ᵉq`: it is coisotropic. This contradicts `¬ ResSplitCo`
+  (`resSplitCo_of_resSplit`, with the field step in `exists_co_of_two`).
+
+**What enters `Γ`.** Only the action on the plane and the multiplier. The middle block `D̄₀` and the
+corner do not appear in the equation for `Δ`.
+- Witness: `isoMonoidOne`, the congruence monoid with `ρ̄₁₁ = 1`, with `Γ` trivial
+  (`isotropic_ribet_of_card_witness`, `…_genusThree`). Its residual image contains `Sp(W)(k)` and
+  the unipotent radical, which have even order in characteristic 2.
+- The example of §7.12 is consistent with the criterion: its plane action is all of `GL₂(k)`,
+  which has even order when `2 = 0`.
+- For a line (`r = 1`, Klingen) `Δ` is a `1 × 1` alternating matrix, so `Δ = 0` with no averaging.
+  This is why `klingen_ribet` (§7.9) needed no condition on `2`.
+
+**Classical link.** The obstruction is the cokernel of `Y ↦ Y − Yᵀ` from `Γ`-equivariant matrices
+to equivariant alternating ones. Averaging kills it when `|Γ|` is invertible, as in Maschke's
+theorem. Without the multiplier this is TauCeti's `Representation.exists_mem_invariantForms_sub_flip_eq`
+(bilinear forms). Mathlib's `Representation.averageMap` is the general averaging operator. The
+twist by `μ` is what the similitude multiplier needs. Our walk reached this classical vanishing
+through the corner link of §7.12.
+
+**Also changed.** `CoisoWalk.lean`: `IsotropicRibetCo` is now `∃ e P σ, IsotropicRibetCoAt …`.
+The per-`g` clause adds `σ₂₁ = ϖᵉC'` with `C̄' = 0`, which the corner step needs.
+
+**Search (5 Dec 2026).**
+- octo, averaging over a finite group: Mathlib `Representation.averageMap`,
+  `averageMap_invariant`, `GroupAlgebra.average`. These are for linear representations, with no
+  multiplier and no matrix action `Y ↦ αYαᵀ`.
+- octo, "alternating = `B − B.flip`": only the `IsAlt` lemmas.
+- grep in TauCeti: `exists_mem_invariantForms_sub_flip_eq` (untwisted, above).
+- grep in `tau-track/TauTrack` for `averageMap` and `Equiv.mulLeft`: only `Zeta12/Twists.lean`,
+  which uses it for character sums, unrelated.
+
+**Open.**
+- The chaining corollaries stay paused (§7.11).

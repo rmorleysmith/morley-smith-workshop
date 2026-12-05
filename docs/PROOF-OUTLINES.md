@@ -7127,3 +7127,23 @@ Done in Lean, standard axioms only (`S73/CoisoWalk.lean`):
    Done in Lean: `mul_sS`, `exFun_mul`, `exFun_symplectic`, `exRep_symplectic`, `exRep_resSplit`,
    `exRep_not_symSplit`, `exRep_symSplit`, `siegel_charTwo_padic`.
 
+9. **The odd-order criterion** (`S73/OddOrder.lean`, S73-PLAN §7.13). Suppose the residual plane
+   action `ᾱ` and multiplier `ν̄` factor through a finite group `Γ` with `|Γ|` invertible in `k`.
+   - **Averaging with a multiplier.** An alternating `Δ` with `α(γ)Δα(γ)ᵀ = μ(γ)Δ` is `Y − Yᵀ`
+     for an equivariant `Y`. Take `Y = |Γ|⁻¹ Σ_γ μ(γ)⁻¹α(γ)Uα(γ)ᵀ`, `U` the strictly upper part
+     of `Δ`. Re-index `γ ↦ gγ` for equivariance. For `Y − Yᵀ`, each term is `μ(γ)⁻¹μ(γ)Δ = Δ`.
+   - **Two complements.** A stable complement `(ξ ζ)` gives a second, `(ξ ζᵀ + ϖ̄ᵉq)`, by
+     `corner_step`. In the splitting expression, the plane columns read
+     `β₂ + ᾱZ − ξD₁₂ − Zδ̄`, so the difference `Δ = ζ − ζᵀ − ϖ̄ᵉq` has `ᾱΔ = Δδ̄`. With
+     `ᾱᵀδ̄ = ν̄`, that is `ᾱΔᾱᵀ = ν̄Δ`. `Δ` is alternating by step 1.
+   - **Correct.** Averaging gives `Y`. Multiply `ᾱYᾱᵀ = ν̄Y` on the right by `δ̄` to get
+     `ᾱY = Yδ̄`. Then `(ξ ζ − Y)` is stable (the `W`-columns do not see `Z`, since `d̄ = 0`) and
+     coisotropic.
+   - **Conclusion.** The final lattice of step 6 has no coisotropic complement, so none at all. In
+     characteristic 2, `|Γ|` odd is enough (`(2m + 1 : k) = 1`).
+   - **Witness.** `ρ̄₁₁ = 1` and `ν = 1`, with `Γ` trivial.
+
+   Done in Lean: `exists_equivariant_sub_transpose`, `sylvester_cols`, `exists_co_of_two`,
+   `resSplitCo_of_resSplit`, `isotropic_ribet_of_card`, `isotropic_ribet_of_odd`, `isoMonoidOne`,
+   `isotropic_ribet_of_card_witness`, `isotropic_ribet_of_card_witness_genusThree`.
+
