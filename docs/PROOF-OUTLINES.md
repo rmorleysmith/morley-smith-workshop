@@ -7324,3 +7324,34 @@ Done in Lean: `hopf_mul`, `normSq_hopf`, `hopf_eq_iff`, `trefoilInv_mul`, `trefo
 `stab_w_zero`, `stab_z_zero`, `E₄_E₆_smul`, `lattice_I_exceptional`, `lattice_ρ_exceptional`,
 `ip_rot_skew`, `ip_rot_self`, `hasDerivAt_rot_along`, `pres_eq`, `hasDerivAt_pres`, `steady_euler`,
 `hasDerivAt_flow`, `flow_two_three`, `hopf_flow_one_one`, `rot_one_one_rot`.
+
+## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
+
+`TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
+
+1. **Characters.** With `ϖ ∣ σ₁₀`, the residues `ā = σ̄₀₀` and `d̄ = σ̄₁₁` are multiplicative: in `(σ_gσ_h)₀₀` and `(σ_gσ_h)₁₁`
+   the cross terms carry `σ₁₀`. On a group they are nonzero (`d̄(g)d̄(g⁻¹) = 1`).
+2. **Cocycle.** `(σ_gσ_h)₀₁ = σ_g,₀₀σ_h,₀₁ + σ_g,₀₁σ_h,₁₁` gives `b̄(gh) = ā(g)b̄(h) + b̄(g)d̄(h)`. Divide by `d̄(g)d̄(h)`
+   (`field_simp`) to get `c(gh) = ψ(g)c(h) + c(g)`, `ψ = ā/d̄`.
+3. **Coboundary iff split.** `c = ψx − x` iff `b̄ = x(ā − d̄)`, and `ResSplit` is `b̄ = x(d̄ − ā)`, so take `x ↦ −x`. Mathlib's
+   `H1π_eq_zero_iff` turns this into the vanishing of the class.
+4. **Ribet's lemma in `H¹`.** `ribet_lemma` gives `P`, `σ` with the same residual diagonal as `ρ` and `¬ ResSplit σ`. So
+   `c_σ` is a cocycle for the character of `ρ` itself, with nonzero class. The swap uses `ribet_lemma_swap`, whose diagonal is
+   reversed, so the character is `d̄/ā`.
+5. **Modulo `ϖ det P`.** `P(σ_g − σ_{g′}) = (ρ_g − ρ_{g′})P`. Multiply by `adj P`: `det P·(σ_g − σ_{g′}) = adj P (ρ_g − ρ_{g′}) P`.
+   If `ρ_g − ρ_{g′} = ϖ det P·M`, cancel `det P` (a domain). Residues mod `ϖ` then agree, so `c(g) = c(g′)`.
+6. **Inflation and continuity.** `ρ(n) = 1` gives `Pσ(n) = P`, so `σ(n) = 1` (`cancel_left`) and `c(gn) = c(g)`. The congruence
+   subgroup `{ρ ≡ 1 mod m}` is a subgroup, by `ρ(gh) − 1 = (ρg − 1)ρh + (ρh − 1)` and `ρ(g⁻¹) − 1 = −ρ(g⁻¹)(ρg − 1)`. Step 5
+   makes `c` constant on its cosets, so `c` is locally constant when the subgroup is open (cosets `g • U` are open).
+7. **`G_{K,S}`.** A hom trivial on the kernel of a surjection descends (`surjInv`; well defined since `ρ(xy⁻¹) = 1`). TauCeti's
+   `ker_restrictionS_eq_inertiaOutsideSubgroup` identifies the kernel of `G_K → G_{K,S}`. The descended `ρ_S` has the same
+   range, so the span hypothesis transfers, and step 4 runs on `G_{K,S}`.
+   - From local inertia: `inertiaOutsideSubgroup_le_iff_of_isClosed` with `H = ker ρ`.
+- Pitfalls:
+  - Mathlib's `groupCohomology` needs `k` and `G` in one universe. Put `O` and `G` in `Type u`, and write `charRep.{u}` in
+    statements, or elaboration gets stuck on `max` constraints.
+  - `charRep` must be an `abbrev`. Otherwise `extFun σ : G → k` does not typecheck as an element of `G → charRep ψ`.
+  - `AbsoluteGaloisGroup` is TauCeti's (`open TauCeti`), not Mathlib's.
+  - `g • U` needs `open scoped Pointwise`. The coset element is `(fun x ↦ g • x) n`; use `show … (g * n) …`, not
+    `rw [smul_eq_mul]`.
+

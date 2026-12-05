@@ -85,3 +85,7 @@ and Skinner–Urban (2014).
   source of congruences in Urban's and Skinner–Urban's work.
 - **S72 P2 (plus space, Waldspurger):** central values of twists, the L-value side of step 1 for
   BSD-type statements.
+
+## 6. Status in the main session
+
+Taken over 5 Dec 2026 as ROADMAP row S74, with account `docs/S74-GALOIS-SELMER.md`. Step 3 (a) is done in Lean: the class in `H¹`, and its condition away from `S` (`TauTrack/GaloisSelmer/`).

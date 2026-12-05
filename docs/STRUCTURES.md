@@ -1353,6 +1353,35 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `q = −1` on `ℤ/2`, and lattice discriminant forms carry the theta transformation as their
     `S`, `T` (S73-PLAN §8.3).
 
+### 1.50 The Ribet class: a non-split lattice is a cocycle, cut out by `ρ` modulo `ϖ · det P` (5 Dec 2026)
+
+- **Status.** Lean, standard axioms (S74, `docs/S74-GALOIS-SELMER.md`).
+  - `GaloisSelmer/RibetClass.lean`: `charRep`, `extChar`, `extCharSwap`, `extFun`, `extFun_mem_cocycles₁`,
+    `extFun_mem_coboundaries₁_iff`, `H1π_extCocycle_eq_zero_iff`, `ribet_class`, `ribet_class_swap`, `ribet_class_both`,
+    `dvd_sub_of_conj`, `extFun_eq_of_dvd`, `conj_eq_one`, `extFun_mul_of_eq_one`, `congrSubgroup`,
+    `extFun_mul_of_mem_congrSubgroup`, `isLocallyConstant_extFun`.
+  - `GaloisSelmer/RibetUnramified.lean`: `descend`, `galRepS`, `ribet_class_unramifiedOutside`,
+    `trivial_on_inertiaOutside_of_local`.
+- **Statement.**
+  - For `σ` with reduction `(ā b̄; 0 d̄)`, `b̄(gh) = ā(g)b̄(h) + b̄(g)d̄(h)`, so `c = b̄/d̄` is a 1-cocycle of `k(ā/d̄)`. It is a
+    coboundary `ψx − x` exactly when `b̄ = −x(d̄ − ā)`, which is S73's `ResSplit` (1.44).
+  - So Ribet's walk produces a nonzero class in `H¹(G, k(ā/d̄))`, and the swapped walk one in `H¹(G, k(d̄/ā))`.
+  - The class of the lattice `P O²` depends on `ρ` only modulo `ϖ · det P`. From `det P·σ = adj P·ρ·P`, a congruence of `ρ`
+    modulo `ϖ det P` is a congruence of `σ` modulo `ϖ`.
+  - Hence three conditions come from one lemma: it vanishes where `ρ` is trivial (unramified outside `S`); it lives on `G_{K,S}`
+    (TauCeti's `inertiaOutsideSubgroup` is the kernel of `G_K → G_{K,S}`); it is locally constant when the congruence
+    subgroup is open.
+- **Classical link.** The passage from a non-split extension to `H¹` and the unramified condition away from `ℓN` are
+  Ribet (1976) and standard since `[memory]`; see Bellaïche–Chenevier (2009) for higher rank. Our link: the walk's lattice
+  (1.44) gives the class with an explicit depth `n = v(det P)`. So the field cut out by the class sits inside the field of
+  `ρ mod ϖ^{n+1}`, a finite level read off from the walk rather than from compactness.
+- **Could parallel.**
+  - The same reading for the `GSp₄` walks (1.45–1.48): the off-diagonal block of a non-split Klingen or Siegel lattice
+    should be a cocycle with values in `Hom` between the Levi blocks. That is the shape of the genus-two Selmer classes of
+    Urban and Skinner–Urban. Not checked in Lean.
+  - The depth bound `n ≤ v(b)` (1.44) bounds the level `ϖ^{n+1}` of the class's field by the congruence modulus, an
+    effective version of the usual statement.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
