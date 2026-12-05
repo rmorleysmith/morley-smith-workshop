@@ -117,7 +117,7 @@ In `GaloisSelmer/RibetLocalTrivial.lean`, standard axioms, no `sorry`.
     and `H¹(ℚ_q, μ_ℓ) = ℚ_q^×/ℓ` is the line of the Kummer class of `q`, since `ℓ ∤ q − 1`. That line is ramified.
 - **It is ramified at `q`** (argument; the inputs FL and Herbrand are cited, not in Lean).
   1. Suppose not. Then the class is unramified outside `ℓ` (§2 and the assumption).
-  2. At `ℓ`: `ρ_f` is crystalline with Hodge–Tate weights `0, 3` (`ℓ ∤ N`, Faltings; cited), and `3 ≤ ℓ − 2`, so the reduction
+  2. At `ℓ` (Lean side in §3b): `ρ_f` is crystalline with Hodge–Tate weights `0, 3` (`ℓ ∤ N`, Faltings; cited), and `3 ≤ ℓ − 2`, so the reduction
      of the lattice is a Fontaine–Laffaille module. In the FL category the extension of the weight-`0` piece by the weight-`3`
      piece is split (one parameter, killed by a change of basis), the analogue of `H¹_f(ℚ_ℓ, ℚ_ℓ(−3)) = 0`. So the class
      restricted to `G_{ℚ_ℓ}` is zero. (Check: in the other orientation the same computation leaves one parameter, the
@@ -145,14 +145,49 @@ In `GaloisSelmer/RibetLocalTrivial.lean`, standard axioms, no `sorry`.
   - For `k = 4` no prime `ℓ ≥ 7` divides `B₄`, so `1 ⊕ χ̄³` at prime level `q` forces `q⁴ ≡ 1`, and then the `χ̄⁻³` class is
     ramified at `q`.
 
+## 3b. Step 3 (c): at `ℓ`. Done 5 Dec 2026 for the `χ̄⁻³` class, under cited local shapes
+
+Two routes, both in Lean on our side, each with one cited input.
+
+- **The ordinary route** (`GaloisSelmer/RibetOrdinary.lean`, `GaloisSelmer/OrdinaryExamples.lean`).
+  - `resSplit_of_eigenvector`: if `σ̄ = (ā b̄; 0 d̄)` has an eigenvector `(u, v)` with eigencharacter `ε̄`, and `ε̄(t) ≠ ā(t)` for
+    some `t`, then `v ≠ 0`, `ε̄ = d̄`, and `b̄ = (u/v)(d̄ − ā)`: the reduction splits.
+  - The eigenline of `ρ` is carried to the walk's lattice `P O²` by `adj P` (`adj P · ρ = σ · adj P`), then made primitive
+    (`exists_eq_pow_smul_primitive`).
+  - `ribet_class_res_eq_zero_of_eigenline`: for `ι : H → G` and an eigenvector of `ρ ∘ ι` whose residual character differs
+    from `ā` somewhere, the nonzero Ribet class restricts to zero in `H¹(H, k(ψ ∘ ι))`.
+  - Cited input: for `f` ordinary at `ℓ`, `ρ_f|_{D_ℓ}` stabilises a line on which inertia acts by `χ^{k−1}` (Wiles 1988,
+    Thm 2.1.4, `[memory]`). Its reduction `ω^{k−1}` is not `1` on inertia (`ℓ − 1 ∤ k − 1`), while the `χ̄^{1−k}` lattice has
+    sub character `1`. So the `χ̄^{1−k}` class is zero on `D_ℓ`.
+  - **Both examples are ordinary** (`five_four_ordinary`, `eleven_four_ordinary`). S73's congruences hold at every `n ≥ 1`,
+    so at `n = ℓ`: `a_ℓ ≡ σ₃(ℓ) = 1 + ℓ³ ≡ 1`. Values (cypari2): `a₁₃(5.4.a.a) = −38`, `a₆₁(11.4.a.a) = 420 + 184√3`, and
+    `420 + 184·8 = 1892 = 31·61 + 1`.
+- **The Fontaine–Laffaille route** (`GaloisSelmer/FLSplit.lean`, on TauCeti's `FilteredFrobeniusModule`).
+  - `exists_comp_eq_id_of_ker_le_fil`: over `(W, id, ϖ)`, on `E` killed by `ϖ`, a morphism `p` onto a jump-`b` object
+    (`concentrated ϖ ψ b`, `ψ` bijective), strict in degree `b`, with kernel in `Fil^{b+1} E`, has a section. Lift linearly
+    by `s₀`; the defect `δ = φ^b s₀ − s₀ ψ` lies in `ker p ⊆ Fil^{b+1}`, where `φ^b = ϖ φ^{b+1} = 0`; take `s = s₀ + δ ψ⁻¹`.
+  - `not_exists_comp_eq_id_peu`: the other orientation does not split. On `W²`, `Fil^1 = W e₂`, `φ^0(x, z) = (x, 0)`,
+    `φ^1(z e₂) = z(y e₁ + e₂)`: no section for `y ≠ 0`. The kernel `W e₁` has jump `0`.
+  - Cited input: the Fontaine–Laffaille functor (1982), exact and fully faithful on weights in `[0, ℓ − 2]`, contravariant
+    (FL sub ↔ Galois quotient), with jump `j` ↔ `ω^j`. Through it, an extension with Galois sub `1` and quotient `ω^j`,
+    `1 ≤ j ≤ ℓ − 2`, from a crystalline lattice splits; one with sub `ω` and quotient `1` need not (the peu ramifié line).
+    The functor is not in TauCeti (checked 5 Dec 2026: `FilteredFrobeniusModule/` has `Basic`, `Biprod`, `Concentrated`,
+    `Twist`; no realization functor, no `A_cris`).
+  - This is the route for the general necessity argument of §3a (any `f`, not only ordinary ones).
+- **Consequence.** For `5.4.a.a` mod 13 and `11.4.a.a` mod 61, step 2 of §3a now has its Galois-side content in Lean, from
+  the cited ordinary shape. The `χ̄⁻³` class: unramified outside `{q, ℓ}`, zero on `D_ℓ`, and (by §3a) ramified at `q`.
+- **The `χ̄³` class at `ℓ`** is not constrained by either route: its sub character agrees with the ordinary line on inertia, and
+  its FL orientation is the non-split one.
+
 ## 4. Still open in step 3
 
 - **(b′) The `χ̄⁻³` class at `q`.** Settled in §3a: locally trivial iff unramified (Lean), and ramified (from cited FL and
   Herbrand). So the Selmer structure for that twist is relaxed at `q`, as for Mazur's Eisenstein ideal at prime level. Still
   open: the FL step in Lean (part of (c)), and identifying the class with the Kummer class of §3a.
-- **(c) At `ℓ`.**
-  - The crystalline or Fontaine–Laffaille condition (`ℓ = 13 > 4`, `ℓ = 61`). This is the deep part.
-  - Read TauCeti `NumberTheory/SerreWeight.lean` first.
+- **(c) At `ℓ`.** Done for the `χ̄⁻³` class (§3b), under the cited ordinary shape or the cited FL functor. Still open:
+  - the FL realization functor itself (rank one first: `concentrated` of jump `j` ↦ `ω^j`), which needs `A_cris/ℓ` or a
+    substitute; TauCeti's `SerreWeight.lean` is combinatorial (no Galois input);
+  - the local condition for the `χ̄³` class (peu ramifié or not).
 - **(d) Continuous cohomology.**
   - Put the class into TauCeti's `ContinuousCohomology`, so that `finite_H1_galoisGroupS` applies.
 - **(e) The examples.**

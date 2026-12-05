@@ -7422,6 +7422,23 @@ Done in Lean: all of the above, named in STRUCTURES 1.52.
     constant on its cosets. The cocycle uses `isLocallyConstant_extFun` for `ρ ∘ ι`, `σ ∘ ι`. Both need only
     `IsOpen (congrSubgroup (ρ ∘ ι) m)` for `m ≠ 0`.
 15. **`B₄`.** `bernoulli_four` and `norm_num` give `num(B₄) = −1`; a prime dividing `−1` would be a unit.
+16. **Primitive vectors** (`RibetOrdinary.lean`). For `w ≠ 0`, some `w i = uϖ^m` (`eq_unit_mul_pow_irreducible`), so
+    `ϖ^{m+1}` does not divide both entries. `Nat.find` gives the least such exponent `N = m + 1`; `ϖ^m` divides both,
+    and the quotient `w'` is primitive.
+17. **Eigenline to lattice.** `det P • (adj P · ρ) = adj P ρ (P adj P) = adj P P σ adj P = det P • (σ · adj P)`; cancel
+    `det P` (`smul_right_injective`). So `σ (adj P w) = ε (adj P w)`; it is nonzero since `P (adj P w) = det P • w`. Divide
+    by `ϖ^n` the same way.
+18. **Second eigenline splits.** Entries of `σ w = ε w` mod `ϖ`: `āu + b̄v = ε̄u`, `d̄v = ε̄v`. If `v = 0` then `u ≠ 0`
+    (primitive) and `ε̄ = ā` everywhere. Otherwise `ε̄ = d̄` and `b̄v = (d̄ − ā)u`; `field_simp` and `linear_combination`.
+    The restricted cocycle is `extCocycle` of `σ ∘ ι` by `rfl`, so `H1π_extCocycle_eq_zero_iff` finishes.
+19. **Ordinarity of the examples** (`OrdinaryExamples.lean`). `congruence13` and `congruence61` at `n = ℓ`;
+    `σ₃(p) = 1 + p³` from `Nat.Prime.sum_divisors`; `decide` on the residues.
+20. **FL splitting** (`FLSplit.lean`). `LinearMap.exists_rightInverse_of_surjective` (projective `V`) lifts `V` into
+    `Fil^b E`. `δ = φ^b s₀ − s₀ψ` has `p δ = ψ − ψ = 0` (`hom_phi`, `concentrated_phi_self`), so `δ ∈ Fil^{b+1}` and
+    `φ^b δ = ϖ φ^{b+1} δ = 0`. The section `s = s₀ + δψ⁻¹` (`LinearEquiv.ofBijective`) is checked in degrees `< b`
+    (both sides `ϖ • _ = 0`), `= b`, and `> b` (`x = 0`).
+21. **Peu ramifié witness.** A section `s` sends `1` into `Fil^1 = W e₂` with second entry `1`, so `s 1 = e₂`;
+    `hom_phi` in degree `1` gives `s 1 = φ^1(s 1) = y e₁ + e₂`, so `y = 0`.
 - Pitfalls:
   - `𝓀[K]` for TauCeti's local fields is the scoped notation of `ValuativeRel` (`open ValuativeRel`), not the `Valued` one.
   - Mathlib's `groupCohomology` needs `k` and `G` in one universe. Put `O` and `G` in `Type u`, and write `charRep.{u}` in
@@ -7433,4 +7450,10 @@ Done in Lean: all of the above, named in STRUCTURES 1.52.
   - `IsLocallyConstant` is a plain `def` (preimages open), with no `.congr`. Rewrite the function by `funext` first.
   - `lawKernel (law_sub_coboundary hc x)` does not elaborate: give the function, `lawKernel (c := fun g ↦ c g - (ψ g * x - x))`.
   - `((-30⁻¹ : ℚ)).num = -1` is not `rfl`; `norm_num` or `decide +kernel` proves it.
+  - TauCeti's `FilteredFrobeniusModule` files need their oleans built first
+    (`lake build TauCeti.Algebra.Category.FilteredFrobeniusModule.Concentrated`).
+  - An element `x` of a `ModuleCat.of W (W × W)` object has no `.2` by field notation; state helper lemmas with
+    `x : W × W` and apply them by defeq.
+  - Rewriting `s 0 = 0` under `E.phi i ⟨s 0, _⟩` hits the membership proof (motive error). Prove
+    `∀ hm, E.phi i ⟨s 0, hm⟩ = 0` first and rewrite with that.
 

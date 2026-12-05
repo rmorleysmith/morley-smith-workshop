@@ -1368,6 +1368,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Locally trivial iff unramified (5 Dec 2026): `GaloisSelmer/RibetLocalTrivial.lean` (`lawKernel`,
     `law_vanish_inertia_iff_coboundary`, `resCocycle`, `ribet_class_res_eq_zero_iff_unramified`,
     `ribet_class_res_eq_zero_at_place`, `not_dvd_bernoulli_four_num`).
+  - At `ℓ` (5 Dec 2026): `GaloisSelmer/RibetOrdinary.lean` (`exists_eq_pow_smul_primitive`, `resSplit_of_eigenvector`,
+    `ribet_class_res_eq_zero_of_eigenline`), `GaloisSelmer/OrdinaryExamples.lean` (`five_four_ordinary`,
+    `eleven_four_ordinary`), `GaloisSelmer/FLSplit.lean` (`exists_comp_eq_id_of_ker_le_fil`, `not_exists_comp_eq_id_peu`).
 - **Statement.**
   - For `σ` with reduction `(ā b̄; 0 d̄)`, `b̄(gh) = ā(g)b̄(h) + b̄(g)d̄(h)`, so `c = b̄/d̄` is a 1-cocycle of `k(ā/d̄)`. It is a
     coboundary `ψx − x` exactly when `b̄ = −x(d̄ − ā)`, which is S73's `ResSplit` (1.44).
@@ -1387,6 +1390,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `A(ω^{1−k}) ≠ 0`, so `ℓ ∣ B_k`. Hence: if `q^k ≢ 1` then `ℓ ∣ B_k`. With local matching at `q` this is the necessity half
     of Billerey–Menares' theorem, by Ribet's 1976 argument at prime level (`docs/S74-GALOIS-SELMER.md` §3a). For `k = 4`,
     `ℓ ∤ B₄`, so the `χ̄⁻³` class of `5.4.a.a` mod 13 and `11.4.a.a` mod 61 is ramified at `q`.
+  - At `ℓ`, two eigenlines split the reduction: an eigenvector of `σ̄ = (ā b̄; 0 d̄)` off the sub line forces
+    `b̄ = x(d̄ − ā)`. The ordinary line of `ρ` (inertia by `χ^{k−1}`) is carried to the walk's lattice by `adj P`. On the
+    Fontaine–Laffaille side the same asymmetry is a jump count: an extension whose kernel has all jumps above the quotient's
+    splits (the defect lands where `φ^b = ϖφ^{b+1}` vanishes), and the other orientation carries the peu ramifié line.
 - **Classical link.** The passage from a non-split extension to `H¹` and the unramified condition away from `ℓN` are
   Ribet (1976) and standard since `[memory]`; see Bellaïche–Chenevier (2009) for higher rank. A link that reached a
   classical result: the Frobenius criterion plus FL and Herbrand gives the necessity half of Billerey–Menares' Theorem 1
