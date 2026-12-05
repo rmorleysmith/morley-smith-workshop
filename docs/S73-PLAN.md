@@ -678,9 +678,120 @@ Lean: `TauTrack/S73/KlingenWalk.lean`, standard axioms only (`klingen_ribet`,
 - No Lean statement on paramodular lattices or a Klingen Ribet lemma was found.
 
 **Open.**
-- Ribet's lemma for a general isotropic `r`-plane (`r + (2l − 2r) + r`). The correction needs the
-  `r × r` corner of `Y` to be symmetric, so averaging returns (`2 ≠ 0`). The Siegel case is `r = l`
-  and the Klingen case `r = 1`.
+- Ribet's lemma for a general isotropic `r`-plane (`r + (2l − 2r) + r`). Done in §7.10: the
+  condition on `Y` is `z − zᵀ = xJ₀⁻¹xᵀ` for the `r × r` corner `z`, not symmetry of `z`, and
+  averaging returns (`2 ≠ 0`). The Siegel case is `r = l` and the Klingen case `r = 1`.
 - The Galois representation of `F` and the classes `a`, `b` for DPRT's `F`. They need the
   four-dimensional representations of genus-two forms (Taylor, Laumon, Weissauer), which are not in
   Lean.
+
+### 7.10 Any isotropic plane: lattices of polarisation type `(1, …, 1, ϖᵉ, …, ϖᵉ)` (5 Dec 2026)
+
+Lean: `TauTrack/S73/IsotropicWalk.lean`, standard axioms only (`isotropic_ribet`,
+`isotropic_ribet_of_span_eq_top`, `isotropic_ribet_witness`, `isotropic_ribet_witness_genusThree`,
+`paraLat_gram_iff`, `coiso_step`, `para_rel`, `corner_solves`, `iso_step`).
+
+**Setting.**
+- Coordinates are `(L | W | L′)`: an isotropic plane `L` of rank `r`, the middle `W` of rank
+  `2l − 2r`, the dual plane `L′`. The form is `iForm J₀ t = (0 tE; −tEᵀ J₁)` with `E = (0 1)` and
+  `J₁ = (J₀ 0; 0 0)`, so `⟨eᵢ, e′ⱼ⟩ = tδᵢⱼ` and `J₀` (alternating, unimodular) sits on `W`.
+- `r = 1` is §7.9 (Klingen); `W = ∅` is §7.8 (Siegel). The walk is again `block_ribet`'s for the
+  two blocks `L` against `W ⊕ L′`.
+
+**Which lattices have the right type** (`paraLat_gram_iff`).
+- The same unipotent correction as §7.9, `(1 v; 0 1)` with `v = −J₀⁻¹xᵀ` for `Y = (x z)`, clears
+  the cross terms of the Gram matrix.
+- What is left is one `r × r` alternating block on `L′`: the **coisotropy defect**
+  `coiso Y = z − zᵀ − xJ₀⁻¹xᵀ`. The walk lattice has Gram matrix `iForm J₀ ϖᵉ`, i.e. elementary
+  divisors `(1^{2l−2r}, (ϖᵉ)^{2r})`, **iff** `coiso Y = 0`.
+- For `r = 1` the defect is `0` automatically (a `1 × 1` alternating matrix with zero diagonal),
+  which is why §7.9 needed no condition. For `x = 0` the condition is `zᵀ = z`, the symmetry of
+  §7.8. Geometrically, `coiso Y = 0` says that the approximate complement `graph Y` corrected by
+  `v` is isotropic.
+
+**The step** (`coiso_step`, `iso_step`).
+- A step `Y ↦ Y + ϖᵉ(ξ ζ)·corr⁻¹` changes the defect by `ϖᵉ(ζ − ζᵀ − ϖᵉξJ₀⁻¹ξᵀ)`; the cross terms
+  in `x` cancel because `v` was chosen to absorb them.
+- **Corner lemma** (`corner_solves`). If `(ξ ζ)` is a residual stable complement, so is
+  `(ξ ζᵀ + ϖ̄ᵉξJ̄₀⁻¹ξᵀ)`. The proof: the relations of `para_rel` give
+  `c₁ = D₀J₀⁻¹ξᵀ − J₀⁻¹ξᵀδ` and the identity `δᵀξc₁ − c₁ᵀξᵀδ − c₁ᵀJ₀c₁ = νq − δᵀqδ`
+  (`q = ξJ₀⁻¹ξᵀ`). The corner relation then says that the difference `Δ` of the two candidates
+  satisfies `δᵀΔδ = νΔ`, hence `αΔ = Δδ`. This is the `r`-plane form of `transpose_solves` (§7.8),
+  where the orthogonal of a stable complement is again one.
+- Averaging the two solutions (`2 ≠ 0`) and lifting with `½ ∈ O` gives an exact
+  `ζ − ζᵀ = ϖᵉξJ₀⁻¹ξᵀ` in `O`, so the walk stays at `coiso = 0`.
+
+**The relations on such a lattice** (`para_rel`). Writing the walk as
+`(α (a b); · (D₀ c; d δ))`:
+- `d̄ = 0` (the dual plane is stable modulo the plane), `ᾱᵀδ̄ = ν̄`, and `D̄₀ ∈ GSp(J̄₀)` with
+  multiplier `ν̄`.
+- `c = ϖᵉc₁` in `O`, with `D̄₀ᵀJ̄₀c̄₁ = −āᵀδ̄` and `b̄ᵀδ̄ − δ̄ᵀb̄ + ϖ̄ᵉc̄₁ᵀJ̄₀c̄₁ = 0`.
+- For `e ≥ 1`: `c̄ = 0`, and `b̄ᵀδ̄ = δ̄ᵀb̄`. **The corner extension is of Siegel type**: it obeys
+  the relation `D̄ᵀβ̄ = β̄ᵀD̄` of §7.8 for the Lagrangian `L ⊂ L ⊕ L′`.
+
+**Theorem** (`isotropic_ribet`, conclusion `IsotropicRibet`).
+- **Hypotheses.** `ρ : G → GSp(iForm J₀ 1)(O)` with multiplier `ν`, reduction stabilising `L`,
+  `b·(0 E_{i₀j₀}; 0 0)` in the `O`-span with `b ≠ 0`, and `2 ≠ 0` in `k`.
+- **Conclusion.** There are `e` and `P` with `det P = ϖ^{re}` and `PᵀJP = iForm J₀ ϖᵉ`; `σ = P⁻¹ρP`
+  is a similitude of that form with the same `ν`; its reduction keeps `L` with the same action and
+  has the relations above and **no stable complement to `L`**; for `e ≥ 1` the non-split class
+  decouples into the middle (`a`) or the corner (`b`, of Siegel type).
+- **Variants.** `isotropic_ribet_of_span_eq_top` (from `K[ρ(G)] = M(K)`); `isoMonoid`,
+  `isoMonoid_hyps`, `isotropic_ribet_witness` (the congruence monoid `{M ∈ Sp(J)(O) : C̄ = 0}`,
+  with the transvection `e′ᵢ₀ ↦ e′ᵢ₀ + eᵢ₀`); `isotropic_ribet_witness_genusThree` (`GSp₆`, `r = 2`,
+  the parabolic that is neither Siegel nor Klingen).
+
+**Readings.**
+- **Vertices of the building.** For `e = 1` the lattice `Λ` satisfies `ϖΛ^∨ ⊂ Λ ⊂ Λ^∨` with
+  `Λ^∨/Λ ≅ k^{2r}`. These are the lattices that give the vertices of the Bruhat–Tits building of
+  `Sp₂ₗ` (the standard description; no source re-read for this run). So `r` is the vertex type:
+  `r = l` hyperspecial up to similitude (§7.8), `r = 1` in genus two the paramodular vertex (§7.9).
+  For `e ≥ 2` the walk leaves the vertex set, as in §7.9.
+- **Isogenies.** For the Tate module of an abelian variety with its Weil pairing, stable lattices
+  are `p`-power isogenies and the Gram type is the `p`-part of the induced polarisation. In that
+  reading the theorem gives an isogenous abelian variety whose polarisation has `p`-type
+  `(1^{l−r}, (pᵉ)^r)`, with a non-split reduction along the plane. This is a reading of the
+  statement; nothing about abelian varieties is formalised.
+- **Which representations.** For `l ≥ 3` the dual group of `GSp₂ₗ` is `GSpin₂ₗ₊₁`, so the Galois
+  representations attached to Siegel forms of genus `l` are spin-valued, not `GSp₂ₗ`-valued.
+  Symplectic `2l`-dimensional ones come from abelian varieties and from forms on `SO₂ₗ₊₁` (dual
+  group `Sp₂ₗ`). In genus two `GSp₄` is its own dual, which is why
+  §7.8–§7.9 could read DPRT's congruences directly.
+
+**Relation to the literature.**
+- Sudarshan, arXiv:2610.19434 (abstract read 5 Dec 2026, §7.8) treats `GSp₂ₙ(ℤ_p)`, `p` odd,
+  residually multiplicity-free, by paths in the building. Its edges are non-split extensions
+  realised by stable symplectic lattices. §7.10 is one parabolic shape written in matrices, over
+  any DVR with `2 ≠ 0`, with blocks of any size and no multiplicity condition. Whether its lattices
+  are the vertices of Sudarshan's paths was not checked.
+- Ribet's lemma for representations with a pairing is classical in several forms. In particular
+  Bellaïche–Chenevier, *Families of Galois representations and Selmer groups*, Astérisque 324
+  (2009), work with generalized matrix algebras, including the polarised (conjugate self-dual)
+  setting. That book was not re-read for this run.
+- TauCeti has Ribet's `GL₂` form (`RibetLattice.lean`, recorded in §7.7) and no statement with a
+  pairing.
+
+**What exists.** Searched 5 Dec 2026:
+- octo over Mathlib for "isotropic subspace of a symplectic form, stabiliser parabolic subgroup",
+  "lattice of polarization type, elementary divisors of alternating form" and "Ribet lemma
+  residually reducible Galois representation lattice non-split extension". The top hits were
+  `PSL.iwasawaT`, `RootPairing.PolarizationEquiv` and `IsInertiaField.rank_left`, none of them
+  relevant.
+- grep over TauCeti and `tau-track/TauTrack` for `isotropic`, `Isotropic`, `coisotrop`,
+  `polari[sz]ation type`, `parahoric` and `Ribet`.
+  - The `isotropic`/`coisotrop` hits are quadratic forms and symplectic geometry
+    (`Geometry/Symplectic/LinearReduction`, `QuadraticForm/OrthogonalGroup`), with no lattices.
+  - `polarisation type` hits only `Hub/HexFrames` (a different notion).
+  - The `parahoric` hits are `ThetaLift/FrobeniusCycle/Parahoric` and `GeneralLinearGroup/Block`
+    (for `GL`).
+  - The `Ribet` hits are the `GL₂` files (`RibetLattice`, `RibetElement`) and reduced-level
+    statements.
+- grep over `docs/` for "isotropic plane" and "polarisation type": only `S65-TOWER-NOTE.md`, on
+  another subject.
+- No Lean statement of a Ribet lemma for an isotropic plane of a symplectic form was found.
+
+**Open.**
+- The multiplicity-free graph of Sudarshan in matrices: chaining walks for several planes.
+- The case `2 = 0` in `k`. The corner averaging needs `½`. For `r = 1` it is not needed (§7.9), and
+  for `r ≥ 2` a different representative of the alternating defect (its strictly upper part) may
+  replace the average. Not attempted.

@@ -6899,3 +6899,56 @@ Done in Lean, standard axioms only (`S73/KlingenWalk.lean`):
 - step 7: `transvection_symplectic`, `klingenMonoid_hyps`, `klingen_ribet_witness`,
   `genusTwo_J₀`, `klingen_ribet_witness_genusTwo`.
 
+### S73: Ribet's lemma for an isotropic `r`-plane (5 Dec 2026)
+
+The Klingen section for a plane `L` of rank `r`. Setting: coordinates `(L | W | L′)` and the form
+`J = iForm J₀ 1 = (0 E; −Eᵀ J₁)`, with `E = (0 1)`, `J₁ = (J₀ 0; 0 0)` and `J₀` alternating and
+unimodular. `ρᵀJρ = νJ`, the reduction stabilises `L`, and `2 ≠ 0` in `k`.
+1. **Gram matrix and defect.** For `Y = (x z)` and `N = (1 v; 0 1)` with `v = −J₀⁻¹xᵀ`,
+   `Nᵀ(J₁ + YᵀE − EᵀY)N = (J₀ 0; 0 −coiso Y)` with `coiso Y = z − zᵀ − xJ₀⁻¹xᵀ`. (As in the Klingen
+   section, `J₀v = −xᵀ` and `vᵀJ₀ = x`. Now also `vᵀ = xJ₀⁻¹`, since `J₀⁻¹` is alternating, so the
+   corner is `zᵀ − z + vᵀxᵀ = zᵀ − z + xJ₀⁻¹xᵀ`.) So `P′ᵀJP′ = iForm J₀ ϖᵉ` iff `coiso Y = 0`.
+2. **Moving the defect.** For `X = (ξ ζ)`, `X·N⁻¹ = (ξ, ζ − ξv)`. Expanding
+   `coiso(Y + ϖᵉXN⁻¹)`, the terms linear in `x` are `ϖᵉ(ξJ₀⁻¹xᵀ + xJ₀⁻¹ξᵀ)` from `−ξv + vᵀξᵀ`
+   and `−ϖᵉ(xJ₀⁻¹ξᵀ + ξJ₀⁻¹xᵀ)` from the quadratic term; they cancel. What is left is
+   `ϖᵉ(ζ − ζᵀ − ϖᵉξJ₀⁻¹ξᵀ)`.
+3. **Relations at a lattice of the right type.** Let `σ = (α (a b); ϖᵉC′ (D₀ c; d δ))`, a similitude
+   of `iForm J₀ ϖᵉ` with `C̄′ = 0`.
+   - The `(L, ·)` row, divided by `ϖᵉ` and reduced, gives `ᾱᵀ(d̄ δ̄) = ν̄(0 1)`. So `ᾱᵀδ̄ = ν̄`, and
+     `d̄ = 0` since `ᾱᵀ` is invertible.
+   - The `(W ⊕ L′)²` block is `ϖᵉ(βᵀED − DᵀEᵀβ) + DᵀJ₁D = νJ₁`. Its `WW` part reduces to
+     `D̄₀ᵀJ̄₀D̄₀ = ν̄J̄₀`. So `D₀ᵀJ₀` has unit determinant in `O`.
+   - Its `WL′` part is `ϖᵉ(aᵀδ − dᵀb) + D₀ᵀJ₀c = 0`. So `c = ϖᵉc₁` with
+     `c₁ = −(D₀ᵀJ₀)⁻¹(aᵀδ − dᵀb)`.
+   - Its `L′L′` part is `ϖᵉ(bᵀδ − δᵀb) + ϖ²ᵉc₁ᵀJ₀c₁ = 0`. Divide by `ϖᵉ` and reduce:
+     `b̄ᵀδ̄ − δ̄ᵀb̄ + ϖ̄ᵉc̄₁ᵀJ̄₀c̄₁ = 0`.
+4. **Corner lemma** (over `k`, bars dropped). Let `(ξ ζ)` solve `β + αX − XD = 0`. Its `W` columns
+   give `a = ξD₀ − αξ`, and its `L′` columns give `b = ϖᵉξc₁ + ζδ − αζ`.
+   - From `D₀ᵀJ₀c₁ = −aᵀδ`: `(D₀ᵀJ₀)⁻¹ = ν⁻¹D₀J₀⁻¹` and `D₀J₀⁻¹D₀ᵀ = νJ₀⁻¹`, so
+     `c₁ = D₀J₀⁻¹ξᵀ − J₀⁻¹ξᵀδ`.
+   - Expanding with `q = ξJ₀⁻¹ξᵀ`: `δᵀξc₁ − c₁ᵀξᵀδ − c₁ᵀJ₀c₁ = νq − δᵀqδ`.
+   - Substitute `b` into the corner relation of step 3 and use `αᵀδ = δᵀα = ν`. With
+     `Δ = ζᵀ + ϖᵉq − ζ` it becomes `δᵀΔδ = νΔ`.
+   - From `αδᵀ = ν`, `Δδ = ν⁻¹αδᵀΔδ = αΔ`. So `(ξ, ζᵀ + ϖᵉq)` is again a solution, because its
+     `L′` columns differ from those of `(ξ ζ)` by `αΔ − Δδ = 0`.
+5. **Step.** Average the two solutions and lift: `ξ = lift ξ̄`, `ζ = ½(Z + Zᵀ + ϖᵉξJ₀⁻¹ξᵀ)` with
+   `Z = lift ζ̄`. Then `ζ − ζᵀ = ϖᵉξJ₀⁻¹ξᵀ` exactly, since `ξJ₀⁻¹ξᵀ` is alternating, so by step 2
+   `coiso` stays `0`. The reduction of `(ξ ζ)` is the average, which solves for `σ`, so `(ξ ζ)N⁻¹`
+   solves for the walk (step 4 of the Klingen section). `good_succ_of` continues the walk.
+6. **Theorem.** Run `exists_good_not_split` with the invariant `coiso Y = 0`, true at `Y = 0`.
+   Steps 1 and 3 give the shape. For `e ≥ 1`, `ϖ̄ᵉ = 0`, so `c̄ = 0` and `b̄ᵀδ̄ = δ̄ᵀb̄`, and the
+   decoupling of the Klingen section applies.
+7. **Witness.** The transvection `(1 E_{i₀,i₀′}; 0 1)` has `Y = (0, E_{i₀i₀})`, so `coiso Y = 0` and
+   `YᵀE − EᵀY = 0`. It is symplectic, and the congruence monoid gives `b = 1`, `ν = 1`.
+
+Done in Lean, standard axioms only (`S73/IsotropicWalk.lean`):
+- step 1: `iJ₁_add`, `inv_transpose_of_alt`, `corr_gram`, `paraLat_gram'`, `paraLat_gram_iff`,
+  `det_paraLat`;
+- step 2: `coiso_step`;
+- step 3: `iE_mul`, `gram_iJ₁`, `iE_row`, `para_rel`;
+- step 4: `c₁_eq`, `corner_identity`, `corner_solves`, `corner_step`;
+- step 5: `average_cols`, `sylvester_paraFun`, `walkFun_eq`, `iso_step`;
+- step 6: `isotropic_ribet` (conclusion `IsotropicRibet`), `isotropic_ribet_of_span_eq_top`;
+- step 7: `transvection_symplectic`, `isoMonoid_hyps`, `isotropic_ribet_witness`,
+  `isotropic_ribet_witness_genusThree` (`GSp₆`, `r = 2`).
+

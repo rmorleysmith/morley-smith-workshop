@@ -1178,8 +1178,41 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     the rank-one type of 1.44 (twisted `1 ⊕ χ̄³`), and `a` is the Harder/Bloch–Kato class.
   - The automorphic paramodular level of `F` and the Galois-side paramodular lattice are different
     objects; their relation is not claimed.
-  - A general isotropic `r`-plane interpolates between 1.46 (`r = 1`) and 1.45 (`r = l`). Its
-    correction needs the `r × r` corner of `Y` symmetric, so averaging and `2 ≠ 0` return.
+  - A general isotropic `r`-plane interpolates between 1.46 (`r = 1`) and 1.45 (`r = l`): done in
+    1.47. The condition on `Y` is `z − zᵀ = xJ₀⁻¹xᵀ`, and averaging and `2 ≠ 0` return.
+
+### 1.47 Ribet's walk for an isotropic plane: the coisotropy defect (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/IsotropicWalk.lean`: `paraLat_gram_iff`, `coiso_step`,
+  `para_rel`, `corner_solves`, `iso_step`, `isotropic_ribet`, `isotropic_ribet_of_span_eq_top`,
+  `isotropic_ribet_witness_genusThree` (S73-PLAN §7.10).
+- **Statement.**
+  - For the parabolic of an isotropic plane `L` of rank `r`, the walk lattice of 1.45, corrected
+    as in 1.46, has Gram matrix `(0 ϖᵉE; −ϖᵉEᵀ (J₀ 0; 0 −coiso Y))`. The **coisotropy defect**
+    `coiso Y = z − zᵀ − xJ₀⁻¹xᵀ` is one `r × r` alternating matrix. The lattice has polarisation
+    type `(1, …, 1, ϖᵉ, …, ϖᵉ)` iff the defect vanishes.
+  - One rule covers all three cases: the defect is identically `0` for a line (1.46), and is
+    `z − zᵀ` when `W = ∅` (1.45).
+  - A step moves the defect by `ϖᵉ(ζ − ζᵀ − ϖᵉξJ₀⁻¹ξᵀ)`, and a corner lemma (the plane form of
+    `transpose_solves`) lets averaging keep it at `0`. So Ribet's lemma holds for every isotropic
+    plane when `2 ≠ 0`, with the same multiplier and non-split reduction.
+  - For `e ≥ 1` the middle does not reach `L′`, the corner extension obeys the Siegel relation
+    `b̄ᵀδ̄ = δ̄ᵀb̄`, and the non-split class decouples into middle or corner.
+- **Classical link.**
+  - For `e = 1` the lattices are the vertex lattices `ϖΛ^∨ ⊂ Λ ⊂ Λ^∨` of the building of `Sp₂ₗ`,
+    and `r` is the vertex type (standard; not re-read).
+  - Sudarshan, arXiv:2610.19434 (abstract read): paths in the building for `GSp₂ₙ(ℤ_p)`,
+    residually multiplicity-free. Bellaïche–Chenevier, Astérisque 324 (2009): generalized matrix
+    algebras, including the polarised setting (not re-read).
+  - Our link reaching the classical result: the defect `coiso` unifies the self-duality condition
+    of 1.45 (symmetric `Y`) and the automatic paramodularity of 1.46 as one alternating `r × r`
+    matrix.
+- **Could parallel.**
+  - Tate modules of abelian varieties with a stable isotropic subspace modulo `p`. In that reading
+    the lattice is an isogenous abelian variety with polarisation of `p`-type
+    `(1^{l−r}, (pᵉ)^r)`. Not formalised.
+  - For `l ≥ 3`, Siegel forms give `GSpin₂ₗ₊₁`-valued representations, so the symplectic shape
+    belongs to abelian varieties and to `SO₂ₗ₊₁`-forms, not to Siegel forms.
 
 ## 2. Index of earlier key facts
 
