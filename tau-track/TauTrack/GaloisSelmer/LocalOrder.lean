@@ -530,100 +530,106 @@ variable (v : HeightOneSpectrum (𝓞 ℚ))
 /-- **`5.4.a.a` mod 13 at `q = 5`, the `χ̄³` side**: `H¹(ℚ_5, 𝔽₁₃(ω³)) = 0`, since
 `5³ ≡ 8` and `5² ≡ 12 (mod 13)`. A class of `G_{ℚ,S}` with these coefficients is automatically
 locally trivial at `5`. -/
-theorem natCard_H1_q5_cycloPow_three (hv : natGenerator v = 5) :
+theorem natCard_H1_q5_cycloPow_three (κ : Type) [Field κ] [CharP κ 13] [Finite κ]
+    (hv : natGenerator v = 5) :
     Nat.card (H1 (AbsoluteGaloisGroup (v.adicCompletion ℚ))
-      (CharMod (cycloPow (v.adicCompletion ℚ) 13 (ZMod 13) 3))) = 1 := by
+      (CharMod (cycloPow (v.adicCompletion ℚ) 13 κ 3))) = 1 := by
   have hℓ := coprime_ringChar_residueField_rat v (ℓ := 13) (by rw [hv]; norm_num)
   have h3 : ((5 : ℕ) : ZMod 13) ^ (2 + 1) ≠ 1 := by decide
   have h2 : ((5 : ℕ) : ZMod 13) ^ 2 ≠ 1 := by decide
-  rw [natCard_H1_cycloPow (ZMod 13) (natGenerator v) hℓ (by rw [hv]; norm_num) 2,
+  rw [natCard_H1_cycloPow κ (natGenerator v) hℓ (by rw [hv]; norm_num) 2,
     natCard_residueField_rat, hv]
   simp only [h3, h2, ↓reduceIte, add_zero, pow_zero]
 
 /-- **`5.4.a.a` mod 13 at `q = 5`, the `χ̄⁻³` side**: `ω⁻³ = ω⁹`, and `H¹(ℚ_5, 𝔽₁₃(ω⁹))` is a line
 (`5⁹ ≡ 5`, `5⁸ ≡ 1 (mod 13)`) with no unramified classes: every nonzero local class at `5` is
 ramified. -/
-theorem natCard_H1_q5_cycloPow_nine (hv : natGenerator v = 5) :
+theorem natCard_H1_q5_cycloPow_nine (κ : Type) [Field κ] [CharP κ 13] [Finite κ]
+    (hv : natGenerator v = 5) :
     Nat.card (H1 (AbsoluteGaloisGroup (v.adicCompletion ℚ))
-      (CharMod (cycloPow (v.adicCompletion ℚ) 13 (ZMod 13) 9))) = 13 ∧
-    unramifiedH1 (v.adicCompletion ℚ) (CharMod (cycloPow (v.adicCompletion ℚ) 13 (ZMod 13) 9)) =
+      (CharMod (cycloPow (v.adicCompletion ℚ) 13 κ 9))) = Nat.card κ ∧
+    unramifiedH1 (v.adicCompletion ℚ) (CharMod (cycloPow (v.adicCompletion ℚ) 13 κ 9)) =
       ⊥ := by
   have hℓ := coprime_ringChar_residueField_rat v (ℓ := 13) (by rw [hv]; norm_num)
   have h9 : ((5 : ℕ) : ZMod 13) ^ (8 + 1) ≠ 1 := by decide
   have h8 : ((5 : ℕ) : ZMod 13) ^ 8 = 1 := by decide
   refine ⟨?_, unramifiedH1_charMod_eq_bot ?_⟩
-  · rw [natCard_H1_cycloPow (ZMod 13) (natGenerator v) hℓ (by rw [hv]; norm_num) 8,
+  · rw [natCard_H1_cycloPow κ (natGenerator v) hℓ (by rw [hv]; norm_num) 8,
       natCard_residueField_rat, hv]
-    simp only [h9, h8, ↓reduceIte, zero_add, pow_one, Nat.card_zmod]
+    simp only [h9, h8, ↓reduceIte, zero_add, pow_one]
   · by_contra h
     push Not at h
     exact h9 (by rw [← hv, ← natCard_residueField_rat v]; exact
-      (forall_cycloPow_eq_one_iff (ZMod 13) hℓ 9).1 h)
+      (forall_cycloPow_eq_one_iff κ hℓ 9).1 h)
 
 /-- **`11.4.a.a` mod `(61, √3 − 8)` at `q = 11`, the `χ̄³` side**: `H¹(ℚ₁₁, 𝔽₆₁(ω³)) = 0`
 (`11³ ≡ 50`, `11² ≡ 60 (mod 61)`). -/
-theorem natCard_H1_q11_cycloPow_three (hv : natGenerator v = 11) :
+theorem natCard_H1_q11_cycloPow_three (κ : Type) [Field κ] [CharP κ 61] [Finite κ]
+    (hv : natGenerator v = 11) :
     Nat.card (H1 (AbsoluteGaloisGroup (v.adicCompletion ℚ))
-      (CharMod (cycloPow (v.adicCompletion ℚ) 61 (ZMod 61) 3))) = 1 := by
+      (CharMod (cycloPow (v.adicCompletion ℚ) 61 κ 3))) = 1 := by
   have hℓ := coprime_ringChar_residueField_rat v (ℓ := 61) (by rw [hv]; norm_num)
   have h3 : ((11 : ℕ) : ZMod 61) ^ (2 + 1) ≠ 1 := by decide
   have h2 : ((11 : ℕ) : ZMod 61) ^ 2 ≠ 1 := by decide
-  rw [natCard_H1_cycloPow (ZMod 61) (natGenerator v) hℓ (by rw [hv]; norm_num) 2,
+  rw [natCard_H1_cycloPow κ (natGenerator v) hℓ (by rw [hv]; norm_num) 2,
     natCard_residueField_rat, hv]
   simp only [h3, h2, ↓reduceIte, add_zero, pow_zero]
 
 /-- **`11.4.a.a` mod `(61, √3 − 8)` at `q = 11`, the `χ̄⁻³` side**: `ω⁻³ = ω⁵⁷`, and
 `H¹(ℚ₁₁, 𝔽₆₁(ω⁵⁷))` is a line (`11⁵⁷ ≡ 11`, `11⁵⁶ ≡ 1 (mod 61)`) with no unramified classes. -/
-theorem natCard_H1_q11_cycloPow_fiftySeven (hv : natGenerator v = 11) :
+theorem natCard_H1_q11_cycloPow_fiftySeven (κ : Type) [Field κ] [CharP κ 61] [Finite κ]
+    (hv : natGenerator v = 11) :
     Nat.card (H1 (AbsoluteGaloisGroup (v.adicCompletion ℚ))
-      (CharMod (cycloPow (v.adicCompletion ℚ) 61 (ZMod 61) 57))) = 61 ∧
-    unramifiedH1 (v.adicCompletion ℚ) (CharMod (cycloPow (v.adicCompletion ℚ) 61 (ZMod 61) 57)) =
+      (CharMod (cycloPow (v.adicCompletion ℚ) 61 κ 57))) = Nat.card κ ∧
+    unramifiedH1 (v.adicCompletion ℚ) (CharMod (cycloPow (v.adicCompletion ℚ) 61 κ 57)) =
       ⊥ := by
   have hℓ := coprime_ringChar_residueField_rat v (ℓ := 61) (by rw [hv]; norm_num)
   have h57 : ((11 : ℕ) : ZMod 61) ^ (56 + 1) ≠ 1 := by decide
   have h56 : ((11 : ℕ) : ZMod 61) ^ 56 = 1 := by decide
   refine ⟨?_, unramifiedH1_charMod_eq_bot ?_⟩
-  · rw [natCard_H1_cycloPow (ZMod 61) (natGenerator v) hℓ (by rw [hv]; norm_num) 56,
+  · rw [natCard_H1_cycloPow κ (natGenerator v) hℓ (by rw [hv]; norm_num) 56,
       natCard_residueField_rat, hv]
-    simp only [h57, h56, ↓reduceIte, zero_add, pow_one, Nat.card_zmod]
+    simp only [h57, h56, ↓reduceIte, zero_add, pow_one]
   · by_contra h
     push Not at h
     exact h57 (by rw [← hv, ← natCard_residueField_rat v]; exact
-      (forall_cycloPow_eq_one_iff (ZMod 61) hℓ 57).1 h)
+      (forall_cycloPow_eq_one_iff κ hℓ 57).1 h)
 
 /-- **`5.4.a.a` mod 13 at `ℓ = 13`**: `H¹(ℚ₁₃, 𝔽₁₃(ω³))` and `H¹(ℚ₁₃, 𝔽₁₃(ω⁹))` are lines
 (`12 ∤ 3, 2` and `12 ∤ 9, 8`; `[ℚ₁₃ : ℚ₁₃] = 1`), so a strict condition at `13` has index at
 most `13` in the relaxed one. -/
-theorem natCard_H1_ell13_cycloPow (hv : natGenerator v = 13) :
+theorem natCard_H1_ell13_cycloPow (κ : Type) [Field κ] [CharP κ 13] [Finite κ]
+    (hv : natGenerator v = 13) :
     Nat.card (H1 (AbsoluteGaloisGroup (v.adicCompletion ℚ))
-      (CharMod (cycloPow (v.adicCompletion ℚ) 13 (ZMod 13) 3))) = 13 ∧
+      (CharMod (cycloPow (v.adicCompletion ℚ) 13 κ 3))) = Nat.card κ ∧
     Nat.card (H1 (AbsoluteGaloisGroup (v.adicCompletion ℚ))
-      (CharMod (cycloPow (v.adicCompletion ℚ) 13 (ZMod 13) 9))) = 13 := by
+      (CharMod (cycloPow (v.adicCompletion ℚ) 13 κ 9))) = Nat.card κ := by
   have hirr := irreducible_cyclotomic_adicCompletion_rat v
   rw [hv] at hirr
   have hs := cycloCharMod_surjective (Kv := v.adicCompletion ℚ) hirr
   have hf := finrank_adicCompletion_rat v
   refine ⟨?_, ?_⟩
-  · rw [natCard_H1_cycloPow_of_surjective (ZMod 13) (natGenerator v) hs 2, hf]
+  · rw [natCard_H1_cycloPow_of_surjective κ (natGenerator v) hs 2, hf]
     simp [hv]
-  · rw [natCard_H1_cycloPow_of_surjective (ZMod 13) (natGenerator v) hs 8, hf]
+  · rw [natCard_H1_cycloPow_of_surjective κ (natGenerator v) hs 8, hf]
     simp [hv]
 
 /-- **`11.4.a.a` mod `(61, √3 − 8)` at `ℓ = 61`**: `H¹(ℚ₆₁, 𝔽₆₁(ω³))` and
 `H¹(ℚ₆₁, 𝔽₆₁(ω⁵⁷))` are lines. -/
-theorem natCard_H1_ell61_cycloPow (hv : natGenerator v = 61) :
+theorem natCard_H1_ell61_cycloPow (κ : Type) [Field κ] [CharP κ 61] [Finite κ]
+    (hv : natGenerator v = 61) :
     Nat.card (H1 (AbsoluteGaloisGroup (v.adicCompletion ℚ))
-      (CharMod (cycloPow (v.adicCompletion ℚ) 61 (ZMod 61) 3))) = 61 ∧
+      (CharMod (cycloPow (v.adicCompletion ℚ) 61 κ 3))) = Nat.card κ ∧
     Nat.card (H1 (AbsoluteGaloisGroup (v.adicCompletion ℚ))
-      (CharMod (cycloPow (v.adicCompletion ℚ) 61 (ZMod 61) 57))) = 61 := by
+      (CharMod (cycloPow (v.adicCompletion ℚ) 61 κ 57))) = Nat.card κ := by
   have hirr := irreducible_cyclotomic_adicCompletion_rat v
   rw [hv] at hirr
   have hs := cycloCharMod_surjective (Kv := v.adicCompletion ℚ) hirr
   have hf := finrank_adicCompletion_rat v
   refine ⟨?_, ?_⟩
-  · rw [natCard_H1_cycloPow_of_surjective (ZMod 61) (natGenerator v) hs 2, hf]
+  · rw [natCard_H1_cycloPow_of_surjective κ (natGenerator v) hs 2, hf]
     simp [hv]
-  · rw [natCard_H1_cycloPow_of_surjective (ZMod 61) (natGenerator v) hs 56, hf]
+  · rw [natCard_H1_cycloPow_of_surjective κ (natGenerator v) hs 56, hf]
     simp [hv]
 
 end examples
