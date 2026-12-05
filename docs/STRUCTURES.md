@@ -1030,6 +1030,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `toFun_eq_of_cStar_eq_of_disc`, `sDefect_congr`, `jcLevel_disc`, `toJacobiForm_toPlusCuspFormLevel_of_disc`.
   Even squarefree `N` (5 Dec 2026): `exists_sq_one_of_sq_eq_sqfree`, `rank_two_mul`, `gauss4N_one`,
   `cpow_half_mul_cpow_half_level`, `sDefect_add_shift_eq_zero`, `sDefect_eq_zero_two_mul`.
+  Index four (5 Dec 2026): `Siegel/PlusSpaceComponents.lean` (`CompData`, `toJacobiForm`, `sDefectOf_neg_inv`,
+  `sDefectOf_eq_zero`, `SepProperty`, `toFun_eq_of_cStar_eq_of_sep`), `Siegel/PlusSpaceFricke.lean` (`frickeComp`,
+  `frickeComp_add_one`, `hasSum_frickeFamily`, `frickeComp_eq_qser`), `Siegel/PlusSpaceLevelFour.lean`
+  (`sepProperty_four`, `exists_jacobiForm_of_plusCuspFormLevel_four`, `toJacobiForm_toPlusCuspFormLevel_four`).
 - **Statement.**
   - `HalfIntegralLaw L n χ f`: `f(γz) = χ(d) j(γ, z)^n f(z)` on `Γ₀(L)`, with `j` the theta multiplier. Weight is
     `n/2`. Exponents add and characters multiply; sums with the same `(L, n, χ)` stay; `L ∣ L′` passes to `Γ₀(L′)`.
@@ -1085,7 +1089,15 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     differ by a unit `ε` with `ε² ≡ 1`, which is the Atkin–Lehner involution `W_a`, `a = gcd(μ' − μ, N)`. At
     `N = 2M` the relations leave the `N = 2` gap, `X(μ + N) = X(μ)` on even `μ`, and the `N = 2` `T`-trick closes
     it with the Gauss sum over odd residues as the only new input. Exact numerics show the isomorphism also at
-    `N = 4, 8, 9, 12` (not squarefree, not in Lean).
+    `N = 4, 8, 9, 12` (not squarefree; `N = 4` now in Lean, below).
+  - The image at index four (Lean, 5 Dec 2026): `J^cusp_{k,4} ≅ S⁺_{k−½}(Γ₀(16))`, the first non-squarefree case
+    of Eichler–Zagier's Theorem 5.6 `[memory]`. The class `{0, 4}` of `μ² mod 16` holds two `±`-orbits, and `h`
+    sees only `F₀ + F₄`. Our links: `F₀` is read off from `h` through the Fricke involution `τ ↦ −1/4Nτ` of
+    `Γ₀(4N)` (classical as an operator on half-integral weight forms, Kohnen 1982 `[memory, not source-checked]`),
+    as `F₀(σ) = h(−1/4Nσ)/(2N·C(σ))`; and the `S`-law is proved by an `S²` argument: the defect of any even family
+    satisfies `X(−1/σ) = −C(−1/σ)·SX(σ)`, so vanishing class sums of `X` at `σ` and `−1/σ` force vanishing class
+    sums of `SX`, and a finite separation property of `ℤ/2N` (`SepProperty N`, proved at `N = 4`; by scratch float checks
+    true at the prime powers `8, 9, 16, 25, 27`, false at `36` even on `W`-invariant vectors) gives `X = 0`. Under `SepProperty N`, `φ ↦ h` is injective on all of `J^cusp_{k,N}`.
   - The quadratic Gauss sum (Lean, 5 Dec 2026): `Σ_{μ mod 2N} e(μ²/4N) = (1 + i)√N`, which is Gauss's
     `Σ_{n mod c} e(n²/c) = (1 + i)√c` for `4 ∣ c` (Gauss 1805, the sign included) `[memory]`. Our link: it is read
     off from Shimura's theta multiplier `ε_d⁻¹(c/d)√(cz + d)` (TauCeti, from eta quotients) at

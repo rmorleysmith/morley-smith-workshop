@@ -35,9 +35,11 @@ at prime `N`). For squarefree `N` those are the forms fixed by the Atkin–Lehne
   off from Shimura's theta multiplier (TauCeti's `thetaAutomorphy_eq_of_mem_Gamma0`) at
   `γ = (−1 0; 4N −1)`. At `N = 2` this was done by hand first (`hComp_two_S_add`).
 
-Not here: non-squarefree `N` (`4, 8, 9, 12`: the inverse of `φ ↦ h` must separate `μ` in one class of
-`μ² mod 4N` through the `S`-law). Exact numerics (`scripts/numerics/s72_plus_space_composite.py`) give
-`dim J^{W,cusp}_{k,N} = dim S⁺_{k−½}(Γ₀(4N))` with `φ ↦ h` onto, for `N = 4, 6, 8, 9, 10, 12, 15`.
+Not here: non-squarefree `N`, where the inverse of `φ ↦ h` must separate `μ` in one class of
+`μ² mod 4N` through the `S`-law. `N = 4` is done in `PlusSpaceLevelFour.lean` (the Fricke component and
+the `S²` argument of `PlusSpaceComponents.lean`); `N = 8, 9, 12, …` are open. Exact numerics
+(`scripts/numerics/s72_plus_space_composite.py`) give `dim J^{W,cusp}_{k,N} = dim S⁺_{k−½}(Γ₀(4N))` with
+`φ ↦ h` onto, for `N = 4, 6, 8, 9, 10, 12, 15`.
 
 The classical statement is Eichler–Zagier (1985), Theorem 5.6, proved there by dimension formulas;
 the `Γ₀(4N)` argument is C. H. Kim (Bull. LMS 2006) and Cho–Choie (arXiv:1002.1528, §3). Using `θ` to

@@ -6680,6 +6680,74 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
       - A `set C := sFactorLevel N k` blocks `rw` with lemmas about `sFactorLevel N k τ`; state the needed
         equation as a `have` about `C τ` (accepted by defeq).
 
+46. The image at index four, and a framework for non-squarefree index (`Siegel/PlusSpaceComponents.lean`,
+    `Siegel/PlusSpaceFricke.lean`, `Siegel/PlusSpaceLevelFour.lean`; 5 Dec 2026; GENUS-TWO-GOALS P2 stage 4 (i),
+    STRUCTURES 1.43). `J^cusp_{k,4} ≅ S⁺_{k−½}(Γ₀(16))` for even `k ≥ 4`; at `N = 4` the only involution is
+    `μ ↦ −μ`, so this is all of `J^cusp`.
+    - Why entries 44–45 stop: mod 16 the squares of `μ mod 8` form the classes `{0, 4}`, `{±1}`, `{±2}`, `{±3}`.
+      The class `{0, 4}` holds two `±`-orbits, so `h` gives only `F₀ + F₄` and the inverse cannot be `c(D)/m`.
+    - Plan: build `φ` from any even family of components with the right class sums, and prove its `S`-law by
+      an `S²` argument that needs only class sums of the defect, plus one finite separation property of `ℤ/2N`.
+      1. Components (`CompData N`, `comp`, `jacobiFun`, `toJacobiForm`): an even family `b_μ(D)` on `ZMod (2N)`
+         supported on `D ≡ −μ² (4N)`, `D > 0`, gives `F_μ(σ) = Σ_D b_μ(D)e(Dσ/4N)` and `φ = Σ_μ F_μθ_μ`; the
+         `T`-law and elliptic law come from the support, the `S`-law (`SLaw`) is the hypothesis
+         `F_μ(−1/σ) = C(σ)Σ_ν e(μν/2N)F_ν(σ)`, `C(σ) = σ^k(−2Niσ)^{−1/2}` (`jacobiFun_S`). Then
+         `c*(φ)(D) = Σ_{μ² ≡ −D} b_μ(D)` (`cStar_jc`). Conversely every Jacobi cusp form is `toJacobiForm` of its
+         own components (`CompData.ofJacobi`, `CompData.sLaw_ofJacobi`).
+      2. `S² = −1` on defects (`sDefectOf_neg_inv`): for an even family `G`, the defect
+         `X(σ) = G(−1/σ) − C(σ)·SG(σ)` (`sDefectOf`, `S = zFourier N` the finite Fourier transform with
+         `S² = 2N·(μ ↦ −μ)`, `sum_phase4N_mul_phase4N`) satisfies `X(−1/σ) = −C(−1/σ)·SX(σ)`, since
+         `C(σ)C(−1/σ)·2N = 1` (`sFactorLevel_mul_neg_inv`, from the branch identity
+         `(−2Niσ)^{1/2}(−2Ni(−1/σ))^{1/2} = 2N`, `cpow_half_mul_cpow_half_neg_inv`).
+      3. The `S²` argument (`eq_zero_of_classSum_of_fourier`, `sDefectOf_eq_zero`): if the class sums
+         `Σ_{μ² ≡ μ₀² (4N)} X_μ(σ)` (`sqClassSum`) vanish at every `σ`, then at `−1/σ` they vanish too, so the class
+         sums of `SX(σ)` vanish. `SepProperty N` (an even vector with vanishing class sums and vanishing transformed
+         class sums is zero) then gives `X = 0`.
+      4. Class sums of the defect (`sum_phase4N_sDefectOf_eq`, `sum_sDefectOf`): the twisted sums
+         `Σ_μ e(−aμ²/4N)G_μ` are those of `h` (they read off `qser h` at `(σ + t)/4N`, `qser_cStar_add_div`), so for
+         `a` prime to `4N` the defect relations transfer from `h`'s `Γ₀(4N)` law as in entry 42. The `a = 0`
+         relation `Σ_μ X_μ = 0` is not in `Γ₀(4N)`; it holds when `G₀(−1/σ) = C(σ)Σ_ν G_ν(σ)`, which is where the
+         Fricke component comes in.
+      5. The Fricke component (`PlusSpaceFricke.lean`, every `N`): `F₀(σ) = h(−1/4Nσ)/(2N·C(σ))`
+         (`frickeComp`). It has period 1 (`frickeComp_add_one`: the law of `h` at `γ = (−1 0; 4N −1)` (via
+         `gammaLevel`) evaluated at `−1/σ − 1`, with `sFactorLevel_mul`), it decays at `i∞` (`tendsto_frickeComp`:
+         `‖F₀(σ)‖²` is a constant times `h`'s cusp quantity at `S` evaluated at `4Nσ`, `norm_frickeComp_sq`), so it has a
+         `q`-expansion with zero constant term (`frickeCoeff`, `hasSum_frickeCoeff`, `frickeCoeff_zero`, from
+         Mathlib's `UpperHalfPlane.hasSum_qExpansion`). In the `D`-grading its coefficients sit at `D ≡ 0 (4N)`
+         (`frickeFamily`, `frickeComp_eq_qser`). If `φ` exists, this is its `F₀` (the `S`-law at `μ = 0` and
+         `Σ_ν F_ν(σ) = h(σ/4N)`).
+      6. `N = 4` (`PlusSpaceLevelFour.lean`): the family `F₀ = ` Fricke, `F₄ = 2h₀ − F₀`, `F_μ = h_μ` otherwise
+         (`fourFamily`, `fourComp`) has the class sums of `h` (`cStar_fourComp`). The relations at `a = 1, 9, 3, 11`,
+         `Σ_μ e(−aμ²/16)X_μ = (X₀ + X₄) + 2e(−4a/16)X₂ + 2e(−a/16)(X₁ − X₃)` (`sum_phase4N_four_odd`), and `Σ_μ X_μ = 0`
+         give `X₀ + X₄ = X₁ = X₂ = X₃ = 0` (`classSums_four`), i.e. every class sum vanishes.
+      7. `SepProperty 4` (`sepProperty_four`): vanishing class sums leave `x = (x₀, 0, 0, 0, −x₀, 0, 0, 0)`, whose
+         transform is `x₀(1 − (−1)^ν)`, with class sum `4x₀` on `{±1}`. So `x = 0`.
+      8. Injectivity at any `N` with `SepProperty N` (`CompData.comp_eq_of_cStar_eq`, `toFun_eq_of_cStar_eq_of_sep`):
+         two Jacobi cusp forms with the same `h` have component differences with vanishing class sums that satisfy
+         the `S`-law, so the core of step 3 applies to the difference. With `sepProperty_four`:
+         `toFun_eq_of_cStar_eq_four`, and the round trips `toPlusCuspFormLevel_fourComp_coeff`,
+         `toJacobiForm_toPlusCuspFormLevel_four`, `exists_jacobiForm_of_plusCuspFormLevel_four`.
+    - Calibration: `scripts/numerics/s72_plus_space_composite.py` (`dim J^cusp_{10,4} = dim S⁺_{19/2}(Γ₀(16)) = 2`,
+      `φ ↦ h` onto). Scratch float checks (not committed, nothing asserted), on even vectors of `ℤ/2N`:
+      - `SepProperty N` holds at `N = 1, …, 5, 8, 9, 16, 25, 27` and fails at `N = 6, 12, 18, 36` (the
+        `W`-anti-invariant vectors survive). Restricted to `W`-invariant vectors it holds at `N = 6, 12, 18, 20` and
+        fails at `N = 36, 72, 100`.
+      - The class sums of the defect: at `N = 4` the unit relations leave `X₁ = X₃` free, and the `a = 0` relation
+        closes it (step 6). At `N = 8, 9, 12, 25, 27, 36` the unit relations and `a = 0` still leave `2, 1, 1, 3, 5, 6`
+        class sums free, so those indices need more relations (other cusps of `Γ₀(4N)`).
+    - Open: `N = 9`, `p²`, `8`, `12`, … (more relations from the other cusps, and Fricke-type components for the
+      classes with several orbits; `SepProperty` holds at prime powers checked, and in a `W`-invariant form at
+      `12, 18, 20`); `N = 36, 72, 100` (the `S²` argument alone does not reach them).
+    - Pitfalls:
+      - Inline `⟨m, by omega⟩` proofs of `Even k` inside a big term hit `whnf` timeouts; take `hk : Even k` as an
+        explicit argument.
+      - `simp` does not evaluate membership in `ZMod` finsets; `rw [show Finset.univ = {0, …, 7} by decide]` and a
+        chain of `Finset.sum_insert (by decide)`.
+      - `open UpperHalfPlane` makes `I` ambiguous; qualify `UpperHalfPlane.atImInfty`, `UpperHalfPlane.ofComplex`.
+      - `DifferentiableAt.comp` needs `(g := qser H.coeff) (f := …)` explicitly.
+      - `field_simp` left mismatched normal forms in the norm identities; `div_mul_cancel₀`, `mul_right_cancel₀` and
+        `eq_div_iff` by hand.
+
 ## S73 (b): dyadic shell model — energy identity and the moment blow-up step (4 Dec 2026)
 
 File `tau-track/TauTrack/S73/DyadicShell.lean`. Model (Desnyansky–Novikov / Katz–Pavlović /
