@@ -14,11 +14,11 @@ M_*[φ₋₂,₁, φ₀,₁], Eichler–Zagier Theorem 9.3 [memory, not source-c
 4Nn − r² ≤ 0 on n ≤ Q; Q ≥ N/4 reaches every class. Coefficients of h are compared for
 D ≤ 4NQ − N², where every class has a representative with n ≤ Q, beyond the Sturm bound.
 
-Calibration for the Lean proof at odd squarefree N (Siegel/PlusSpaceLevelImage.lean,
-`exists_jacobiForm_of_plusCuspFormLevel`, `toJacobiForm_toPlusCuspFormLevel_of_disc`); for squarefree N
-the W-invariant forms are those with c(n, r) depending only on 4Nn − r². N = 6, 10 (even) and
-N = 4, 8, 9, 12 (not squarefree) are the cases the Lean proof does not cover. Exact arithmetic only;
-nothing is a float. Runtime under a minute.
+Calibration for the Lean proof at squarefree N (Siegel/PlusSpaceLevelImage.lean,
+`exists_jacobiForm_of_plusCuspFormLevel`, `toJacobiForm_toPlusCuspFormLevel_of_disc`): odd squarefree N
+(15 here) and even squarefree N = 2M (6, 10 here). For squarefree N the W-invariant forms are those with
+c(n, r) depending only on 4Nn − r². N = 4, 8, 9, 12 (not squarefree) are the cases the Lean proof does
+not cover. Exact arithmetic only; nothing is a float. Runtime under a minute.
 """
 from fractions import Fraction
 from math import gcd
