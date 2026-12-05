@@ -1,0 +1,432 @@
+import TauTrack.GaloisSelmer.ClassArtin
+import TauTrack.GaloisSelmer.Herbrand
+import TauTrack.GaloisSelmer.LocalOrder
+import TauCeti.NumberTheory.NumberField.RestrictedRamification.Inertia
+import TauCeti.NumberTheory.NumberField.LocalGlobal.AbsoluteGaloisGroup
+import TauCeti.NumberTheory.NumberField.Cyclotomic.Ramification
+import TauCeti.NumberTheory.NumberField.InfinitePlace.Basic
+import TauCeti.NumberTheory.NumberField.Frobenius.DecompositionGroup
+import TauCeti.FieldTheory.Galois.Restriction
+
+/-!
+# Herbrand bounds the Selmer groups (S74 §3g)
+-/
+
+open NumberField TauCeti TauCeti.ClassFieldTheory TauCeti.RestrictedRamification
+  TauCeti.ContCohomology TauCeti.GlobalNumberFields IsDedekindDomain IsCyclotomicExtension.Rat
+open scoped Pointwise nonZeroDivisors
+
+namespace TauTrack.GaloisSelmer
+
+/-! ## Cocycles on the kernel of the character -/
+
+section CocycleGroup
+
+variable {G : Type*} [Group G] {κ : Type*} [Field κ] {ψ : G →* κ} {z : G → κ}
+
+theorem cocycle_one_eq_zero (hz : ∀ g h, z (g * h) = z g + ψ g * z h) : z 1 = 0 := by
+  have h := hz 1 1
+  rwa [mul_one, map_one, one_mul, left_eq_add] at h
+
+/-- On the kernel of `ψ` a cocycle is additive. -/
+theorem cocycle_mul_of_eq_one (hz : ∀ g h, z (g * h) = z g + ψ g * z h) {n : G} (hn : ψ n = 1)
+    (m : G) : z (n * m) = z n + z m := by
+  rw [hz, hn, one_mul]
+
+/-- On the kernel of `ψ` a cocycle is odd. -/
+theorem cocycle_inv_of_eq_one (hz : ∀ g h, z (g * h) = z g + ψ g * z h) {n : G} (hn : ψ n = 1) :
+    z n⁻¹ = -z n := by
+  have h := cocycle_mul_of_eq_one hz hn n⁻¹
+  rw [mul_inv_cancel, cocycle_one_eq_zero hz] at h
+  linear_combination -h
+
+/-- On the kernel of `ψ` a cocycle is `ψ`-equivariant under conjugation. -/
+theorem cocycle_conj_of_eq_one (hz : ∀ g h, z (g * h) = z g + ψ g * z h) {n : G} (hn : ψ n = 1)
+    (g : G) : z (g * n * g⁻¹) = ψ g * z n := by
+  have h1 : z (g * g⁻¹) = 0 := by rw [mul_inv_cancel]; exact cocycle_one_eq_zero hz
+  rw [hz g g⁻¹] at h1
+  rw [mul_assoc, hz, hz n, hn]
+  linear_combination h1
+
+/-- **The cocycle trick.** A cocycle vanishing on a subgroup `N` that contains all commutators is a
+coboundary as soon as `ψ` is nontrivial: `z(g) = (ψ(g) − 1) z(δ) / (ψ(δ) − 1)` for any `δ` with
+`ψ(δ) ≠ 1`. -/
+theorem exists_eq_coboundary_of_eq_zero (hz : ∀ g h, z (g * h) = z g + ψ g * z h)
+    {N : Subgroup G} (hzN : ∀ n ∈ N, z n = 0) (hcomm : ∀ a b : G, (a * b)⁻¹ * (b * a) ∈ N)
+    {δ : G} (hδ : ψ δ ≠ 1) : ∃ x : κ, ∀ g, z g = ψ g * x - x := by
+  have hsub : ψ δ - 1 ≠ 0 := sub_ne_zero.2 hδ
+  refine ⟨z δ / (ψ δ - 1), fun g ↦ ?_⟩
+  have key : z (δ * g) = z (g * δ) := by
+    have h : δ * g = g * δ * ((g * δ)⁻¹ * (δ * g)) := by group
+    rw [h, hz (g * δ), hzN _ (hcomm g δ), mul_zero, add_zero]
+  rw [hz, hz] at key
+  field_simp
+  linear_combination key
+
+end CocycleGroup
+
+/-- TauCeti's embeddings `Kˢ → K_vˢ` over `K`. Stated for a general number field, so that for
+`K = ℚ` the `ℚ`-algebra structure on `ℚ_vˢ` is the one through the completion, as in
+`localToGaloisGroupS`, and not `DivisionRing.toRatAlgebra`. -/
+abbrev SepClosureEmb (K : Type) [Field K] [NumberField K] (v : HeightOneSpectrum (𝓞 K)) : Type :=
+  SeparableClosure K →ₐ[K] SeparableClosure (v.adicCompletion K)
+
+section SepClosureEmb
+
+variable {K : Type} [Field K] [NumberField K] {v : HeightOneSpectrum (𝓞 K)}
+
+/-- The decomposition map `G_{K_v} → G_K` along `τ` (TauCeti's `absoluteGaloisGroupMap`), with the
+completion's `K`-algebra structure. -/
+noncomputable abbrev sepClosureEmbMap (τ : SepClosureEmb K v) :
+    AbsoluteGaloisGroup (v.adicCompletion K) →ₜ* AbsoluteGaloisGroup K :=
+  absoluteGaloisGroupMap τ
+
+/-- **Changing the embedding conjugates the decomposition map.** -/
+theorem exists_sepClosureEmbMap_eq_conj (τ τ' : SepClosureEmb K v) :
+    ∃ ρ : AbsoluteGaloisGroup K, ∀ d,
+      sepClosureEmbMap τ' d = ρ⁻¹ * sepClosureEmbMap τ d * ρ := by
+  obtain ⟨ρ, rfl⟩ := τ.exists_comp_eq_of_normal τ'
+  exact ⟨ρ, fun d ↦ absoluteGaloisGroupMap_comp τ ρ d⟩
+
+theorem localToGaloisGroupS_eq_restrictionS (S : Set (HeightOneSpectrum (𝓞 K)))
+    (τ : SepClosureEmb K v) (d : AbsoluteGaloisGroup (v.adicCompletion K)) :
+    localToGaloisGroupS K S v τ d = restrictionS K (SeparableClosure K) S (sepClosureEmbMap τ d) :=
+  rfl
+
+end SepClosureEmb
+
+/-! ## The cyclotomic character of `G_ℚ` read on `ℚ(μ_ℓ) ⊂ ℚˢ` -/
+
+section Cyclo
+
+local notation "Ω" => SeparableClosure ℚ
+
+variable {ℓ : ℕ} [NeZero ℓ] (F₀ : IntermediateField ℚ Ω) [IsCyclotomicExtension {ℓ} ℚ F₀]
+
+/-- Every `ℓ`-th root of unity of `ℚˢ` lies in `ℚ(μ_ℓ)`. -/
+theorem mem_of_pow_eq_one {x : Ω} (hx : x ^ ℓ = 1) : x ∈ F₀ := by
+  have hζ := (IsCyclotomicExtension.zeta_spec ℓ ℚ F₀).map_of_injective
+    (f := F₀.val) F₀.val.injective
+  obtain ⟨i, -, rfl⟩ := hζ.eq_pow_of_pow_eq_one hx
+  exact pow_mem (IsCyclotomicExtension.zeta ℓ ℚ F₀).2 i
+
+variable [NumberField F₀] [IsGalois ℚ F₀]
+
+/-- **`ω` on `G_ℚ` is `galEquivZMod` on `Gal(ℚ(μ_ℓ)/ℚ)`.** -/
+theorem cycloCharMod_eq_galEquivZMod (g : AbsoluteGaloisGroup ℚ) :
+    cycloCharMod ℚ ℓ g = galEquivZMod ℓ F₀ (g.restrictNormal F₀) := by
+  refine Units.ext ?_
+  rw [cycloCharMod_eq_of_forall (m := (galEquivZMod ℓ F₀ (g.restrictNormal F₀) : ZMod ℓ).val),
+    ZMod.natCast_zmod_val]
+  intro x hx
+  have hxF := mem_of_pow_eq_one F₀ hx
+  have h := galEquivZMod_apply_of_pow_eq ℓ F₀ (g.restrictNormal F₀) (x := ⟨x, hxF⟩)
+    (Subtype.ext (by simpa using hx))
+  have h' := congrArg Subtype.val h
+  rw [AlgEquiv.restrictNormal_apply] at h'
+  simpa using h'
+
+end Cyclo
+
+/-! ## The field cut out by a cocycle -/
+
+section CocycleField
+
+local notation "Ω" => SeparableClosure ℚ
+
+variable (F₀ : IntermediateField ℚ Ω) [IsGalois ℚ F₀] {κ : Type} [Field κ]
+  (χ : (F₀ ≃ₐ[ℚ] F₀) →* κˣ)
+
+/-- The character `g ↦ χ(g|_{F₀})` of `G_ℚ`, with values in `κ`. -/
+noncomputable def inflChar : AbsoluteGaloisGroup ℚ →* κ :=
+  (Units.coeHom κ).comp (χ.comp (AlgEquiv.restrictNormalHom F₀))
+
+theorem inflChar_apply (g : AbsoluteGaloisGroup ℚ) :
+    inflChar F₀ χ g = (χ (g.restrictNormal F₀) : κ) := rfl
+
+theorem restrictNormal_eq_one_of_mem {n : AbsoluteGaloisGroup ℚ} (hn : n ∈ F₀.fixingSubgroup) :
+    n.restrictNormal F₀ = 1 :=
+  (AlgEquiv.restrictNormal_eq_one_iff F₀ n).2 ((IntermediateField.mem_fixingSubgroup_iff F₀ n).1 hn)
+
+theorem inflChar_eq_one_of_mem {n : AbsoluteGaloisGroup ℚ} (hn : n ∈ F₀.fixingSubgroup) :
+    inflChar F₀ χ n = 1 := by
+  rw [inflChar_apply, restrictNormal_eq_one_of_mem F₀ hn, map_one, Units.val_one]
+
+variable {F₀ χ} {z : AbsoluteGaloisGroup ℚ → κ}
+
+variable (F₀ χ) in
+/-- **The kernel of a cocycle on `Gal(ℚˢ/F₀)`**, where `ψ` is trivial and the cocycle is a
+homomorphism. -/
+def cocycleKer (hz : ∀ g h, z (g * h) = z g + inflChar F₀ χ g * z h) :
+    Subgroup (AbsoluteGaloisGroup ℚ) where
+  carrier := {g | g ∈ F₀.fixingSubgroup ∧ z g = 0}
+  one_mem' := ⟨one_mem _, cocycle_one_eq_zero hz⟩
+  mul_mem' := by
+    rintro a b ⟨ha, ha'⟩ ⟨hb, hb'⟩
+    exact ⟨mul_mem ha hb, by
+      rw [cocycle_mul_of_eq_one hz (inflChar_eq_one_of_mem F₀ χ ha), ha', hb', add_zero]⟩
+  inv_mem' := by
+    rintro a ⟨ha, ha'⟩
+    refine ⟨inv_mem ha, ?_⟩
+    have h := cocycle_mul_of_eq_one hz (inflChar_eq_one_of_mem F₀ χ ha) a⁻¹
+    rwa [mul_inv_cancel, cocycle_one_eq_zero hz, ha', zero_add, eq_comm] at h
+
+variable (hz : ∀ g h, z (g * h) = z g + inflChar F₀ χ g * z h)
+
+include hz in
+theorem mem_cocycleKer {g : AbsoluteGaloisGroup ℚ} :
+    g ∈ cocycleKer F₀ χ hz ↔ g ∈ F₀.fixingSubgroup ∧ z g = 0 := Iff.rfl
+
+theorem cocycleKer_normal : (cocycleKer F₀ χ hz).Normal := by
+  have hN : F₀.fixingSubgroup.Normal := (InfiniteGalois.normal_iff_isGalois F₀).2 inferInstance
+  refine ⟨fun n ⟨hn, hn'⟩ g ↦ ⟨hN.conj_mem n hn g, ?_⟩⟩
+  rw [cocycle_conj_of_eq_one hz (inflChar_eq_one_of_mem F₀ χ hn), hn', mul_zero]
+
+theorem isOpen_cocycleKer [FiniteDimensional ℚ F₀] (hlc : IsLocallyConstant z) :
+    IsOpen (cocycleKer F₀ χ hz : Set (AbsoluteGaloisGroup ℚ)) :=
+  F₀.fixingSubgroup_isOpen.inter (hlc.isOpen_fiber 0)
+
+variable (F₀ χ) in
+/-- **The field cut out by the cocycle**: the fixed field of `cocycleKer`. -/
+noncomputable def cocycleField : IntermediateField ℚ Ω :=
+  IntermediateField.fixedField (cocycleKer F₀ χ hz)
+
+theorem le_cocycleField : F₀ ≤ cocycleField F₀ χ hz :=
+  (IntermediateField.le_fixedField_iff_le_fixingSubgroup _ _).2 fun _ h ↦ h.1
+
+variable [FiniteDimensional ℚ F₀] (hlc : IsLocallyConstant z)
+
+include hlc in
+theorem fixingSubgroup_cocycleField :
+    (cocycleField F₀ χ hz).fixingSubgroup = cocycleKer F₀ χ hz :=
+  InfiniteGalois.fixingSubgroup_fixedField
+    ⟨cocycleKer F₀ χ hz, Subgroup.isClosed_of_isOpen _ (isOpen_cocycleKer hz hlc)⟩
+
+include hlc in
+theorem finiteDimensional_cocycleField : FiniteDimensional ℚ (cocycleField F₀ χ hz) := by
+  refine (InfiniteGalois.isOpen_iff_finite _).1 ?_
+  have h := isOpen_cocycleKer hz hlc
+  rw [← fixingSubgroup_cocycleField hz hlc] at h
+  exact h
+
+include hlc in
+theorem isGalois_cocycleField : IsGalois ℚ (cocycleField F₀ χ hz) := by
+  refine (InfiniteGalois.normal_iff_isGalois _).1 ?_
+  rw [fixingSubgroup_cocycleField hz hlc]
+  exact cocycleKer_normal hz
+
+end CocycleField
+
+/-! ## Descent to `Gal(L₀/ℚ)` -/
+
+section Descent
+
+local notation "Ω" => SeparableClosure ℚ
+
+variable {F₀ : IntermediateField ℚ Ω} [IsGalois ℚ F₀] {κ : Type} [Field κ]
+  {χ : (F₀ ≃ₐ[ℚ] F₀) →* κˣ} {z : AbsoluteGaloisGroup ℚ → κ}
+  (hz : ∀ g h, z (g * h) = z g + inflChar F₀ χ g * z h)
+  (L₀ : IntermediateField ℚ Ω) [IsGalois ℚ L₀]
+
+/-- The cocycle on `Gal(L₀/ℚ)`, through a lift to `G_ℚ`. -/
+noncomputable def descendCocycle (z : AbsoluteGaloisGroup ℚ → κ) (b : L₀ ≃ₐ[ℚ] L₀) : κ :=
+  z (b.liftNormal Ω)
+
+variable {L₀}
+
+theorem mem_fixingSubgroup_of_restrictNormal_eq {g g' : AbsoluteGaloisGroup ℚ}
+    (h : g.restrictNormal L₀ = g'.restrictNormal L₀) : g⁻¹ * g' ∈ L₀.fixingSubgroup := by
+  rw [IntermediateField.mem_fixingSubgroup_iff]
+  intro x hx
+  have h' := congrArg (fun b ↦ ((b ⟨x, hx⟩ : L₀) : Ω)) h
+  simp only [AlgEquiv.restrictNormal_apply] at h'
+  rw [AlgEquiv.mul_apply, ← h']
+  exact g.symm_apply_apply x
+
+variable (hfix : L₀.fixingSubgroup ≤ cocycleKer F₀ χ hz)
+
+include hfix in
+theorem descendCocycle_restrictNormal (g : AbsoluteGaloisGroup ℚ) :
+    descendCocycle L₀ z (g.restrictNormal L₀) = z g := by
+  have hmem := hfix (mem_fixingSubgroup_of_restrictNormal_eq (g := g)
+    (g' := (g.restrictNormal L₀).liftNormal Ω) (AlgEquiv.restrict_liftNormal _ _).symm)
+  have h : (g.restrictNormal L₀).liftNormal Ω = g * (g⁻¹ * (g.restrictNormal L₀).liftNormal Ω) := by
+    group
+  unfold descendCocycle
+  rw [h, hz, hmem.2, mul_zero, add_zero]
+
+theorem restrictNormal_restrictNormal_eq [Algebra F₀ L₀]
+    (halg : ∀ x : F₀, ((algebraMap F₀ L₀ x : L₀) : Ω) = x) (g : AbsoluteGaloisGroup ℚ) :
+    (g.restrictNormal L₀).restrictNormal F₀ = g.restrictNormal F₀ := by
+  refine AlgEquiv.ext fun x ↦ Subtype.ext ?_
+  have h1 := congrArg Subtype.val (AlgEquiv.restrictNormal_commutes (g.restrictNormal L₀) F₀ x)
+  rw [halg, AlgEquiv.restrictNormal_apply, halg] at h1
+  rw [h1, AlgEquiv.restrictNormal_apply]
+
+include hfix in
+/-- The descended map is a cocycle for `b ↦ χ(b|_{F₀})`. -/
+theorem descendCocycle_mul [Algebra F₀ L₀] (halg : ∀ x : F₀, ((algebraMap F₀ L₀ x : L₀) : Ω) = x)
+    (b c : L₀ ≃ₐ[ℚ] L₀) :
+    descendCocycle L₀ z (b * c) =
+      descendCocycle L₀ z b + (χ (b.restrictNormal F₀) : κ) * descendCocycle L₀ z c := by
+  obtain ⟨g, rfl⟩ : ∃ g : AbsoluteGaloisGroup ℚ, g.restrictNormal L₀ = b :=
+    ⟨_, b.restrict_liftNormal Ω⟩
+  obtain ⟨h, rfl⟩ : ∃ h : AbsoluteGaloisGroup ℚ, h.restrictNormal L₀ = c :=
+    ⟨_, c.restrict_liftNormal Ω⟩
+  have hmul : (g * h).restrictNormal L₀ = g.restrictNormal L₀ * h.restrictNormal L₀ :=
+    map_mul (AlgEquiv.restrictNormalHom L₀) g h
+  rw [← hmul, descendCocycle_restrictNormal hz hfix, descendCocycle_restrictNormal hz hfix,
+    descendCocycle_restrictNormal hz hfix, restrictNormal_restrictNormal_eq halg, hz, inflChar_apply]
+
+end Descent
+
+/-! ## The cut-out field is unramified over `F₀` -/
+
+section Unramified
+
+local notation "Ω" => SeparableClosure ℚ
+
+variable {F₀ : IntermediateField ℚ Ω} [IsGalois ℚ F₀] {κ : Type} [Field κ]
+  {χ : (F₀ ≃ₐ[ℚ] F₀) →* κˣ} {z : AbsoluteGaloisGroup ℚ → κ}
+  (hz : ∀ g h, z (g * h) = z g + inflChar F₀ χ g * z h)
+  {L₀ : IntermediateField ℚ Ω} (hfix : L₀.fixingSubgroup = cocycleKer F₀ χ hz)
+
+omit [IsGalois ℚ F₀] in
+theorem restrictNormal_eq_of_mem_fixingSubgroup [Normal ℚ L₀] {g g' : AbsoluteGaloisGroup ℚ}
+    (h : g⁻¹ * g' ∈ L₀.fixingSubgroup) : g.restrictNormal L₀ = g'.restrictNormal L₀ := by
+  refine AlgEquiv.ext fun x ↦ Subtype.ext ?_
+  rw [AlgEquiv.restrictNormal_apply, AlgEquiv.restrictNormal_apply]
+  have h' := (IntermediateField.mem_fixingSubgroup_iff _ _).1 h x x.2
+  rw [AlgEquiv.mul_apply] at h'
+  calc g x = g (g⁻¹ (g' x)) := by rw [h']
+    _ = g' x := g.apply_symm_apply _
+
+omit [IsGalois ℚ F₀] in
+theorem le_maxUnramifiedOutside_of_fixingSubgroup_le [IsGalois ℚ L₀]
+    {S : Set (HeightOneSpectrum (𝓞 ℚ))}
+    (h : (maxUnramifiedOutside ℚ Ω S).fixingSubgroup ≤ L₀.fixingSubgroup) :
+    L₀ ≤ maxUnramifiedOutside ℚ Ω S := by
+  rw [← InfiniteGalois.fixedField_fixingSubgroup L₀,
+    ← InfiniteGalois.fixedField_fixingSubgroup (maxUnramifiedOutside ℚ Ω S)]
+  exact IntermediateField.fixedField_le h
+
+variable [NumberField F₀] [NumberField L₀] [IsGalois ℚ L₀] [Algebra F₀ L₀]
+  (halg : ∀ x : F₀, ((algebraMap F₀ L₀ x : L₀) : Ω) = x)
+
+include halg in
+omit [IsGalois ℚ F₀] [NumberField F₀] [NumberField L₀] in
+theorem mem_fixingSubgroup_of_restrictNormal_eq_restrictScalars (c : L₀ ≃ₐ[F₀] L₀)
+    {g : AbsoluteGaloisGroup ℚ} (hg : g.restrictNormal L₀ = c.restrictScalars ℚ) :
+    g ∈ F₀.fixingSubgroup := by
+  rw [IntermediateField.mem_fixingSubgroup_iff]
+  intro y hy
+  have h1 := congrArg (fun e : L₀ ≃ₐ[ℚ] L₀ ↦ ((e (algebraMap F₀ L₀ ⟨y, hy⟩) : L₀) : Ω)) hg
+  simp only [AlgEquiv.restrictNormal_apply, AlgEquiv.restrictScalars_apply, AlgEquiv.commutes,
+    halg] at h1
+  exact h1
+
+include hfix halg in
+omit [NumberField F₀] [NumberField L₀] in
+/-- **`L₀/F₀` is abelian**: on `Gal(ℚˢ/F₀)` the cocycle is a homomorphism with kernel
+`Gal(ℚˢ/L₀)`. -/
+theorem isMulCommutative_cocycleField : IsMulCommutative (L₀ ≃ₐ[F₀] L₀) := by
+  refine ⟨⟨fun a b ↦ ?_⟩⟩
+  obtain ⟨ga, hga⟩ : ∃ g : AbsoluteGaloisGroup ℚ, g.restrictNormal L₀ = a.restrictScalars ℚ :=
+    ⟨_, (a.restrictScalars ℚ).restrict_liftNormal Ω⟩
+  obtain ⟨gb, hgb⟩ : ∃ g : AbsoluteGaloisGroup ℚ, g.restrictNormal L₀ = b.restrictScalars ℚ :=
+    ⟨_, (b.restrictScalars ℚ).restrict_liftNormal Ω⟩
+  have ha := mem_fixingSubgroup_of_restrictNormal_eq_restrictScalars halg a hga
+  have hb := mem_fixingSubgroup_of_restrictNormal_eq_restrictScalars halg b hgb
+  have hba : gb * ga ∈ F₀.fixingSubgroup := mul_mem hb ha
+  have hcomm : (gb * ga)⁻¹ * (ga * gb) ∈ L₀.fixingSubgroup := by
+    rw [hfix]
+    refine ⟨mul_mem (inv_mem hba) (mul_mem ha hb), ?_⟩
+    rw [cocycle_mul_of_eq_one hz (inflChar_eq_one_of_mem F₀ χ (inv_mem hba)),
+      cocycle_inv_of_eq_one hz (inflChar_eq_one_of_mem F₀ χ hba),
+      cocycle_mul_of_eq_one hz (inflChar_eq_one_of_mem F₀ χ ha),
+      cocycle_mul_of_eq_one hz (inflChar_eq_one_of_mem F₀ χ hb)]
+    ring
+  have e (c d : L₀ ≃ₐ[F₀] L₀) :
+      (c * d).restrictScalars ℚ = c.restrictScalars ℚ * d.restrictScalars ℚ :=
+    AlgEquiv.ext fun _ ↦ rfl
+  have hm (g h : AbsoluteGaloisGroup ℚ) :
+      (g * h).restrictNormal L₀ = g.restrictNormal L₀ * h.restrictNormal L₀ :=
+    map_mul (AlgEquiv.restrictNormalHom L₀) g h
+  apply AlgEquiv.restrictScalars_injective ℚ
+  rw [e, e, ← hga, ← hgb, ← hm, ← hm]
+  exact (restrictNormal_eq_of_mem_fixingSubgroup hcomm).symm
+
+include hz hfix halg in
+omit [IsGalois ℚ L₀] in
+/-- **Local triviality kills the decomposition group.** If the cocycle is a coboundary on the
+image of `G_{ℚ_v}` along some embedding `τ`, every element of `Gal(L₀/F₀)` fixing a prime `w` of
+`L₀` over `v` is trivial. -/
+theorem eq_one_of_mem_stabilizer (w : HeightOneSpectrum (𝓞 L₀)) {v : HeightOneSpectrum (𝓞 ℚ)}
+    {u : HeightOneSpectrum (𝓞 F₀)} [u.asIdeal.LiesOver v.asIdeal] [w.asIdeal.LiesOver u.asIdeal]
+    (τ : SepClosureEmb ℚ v) (x : κ)
+    (hx : ∀ d, z (sepClosureEmbMap τ d) = inflChar F₀ χ (sepClosureEmbMap τ d) * x - x)
+    (σ : L₀ ≃ₐ[F₀] L₀) (hσ : σ ∈ MulAction.stabilizer (L₀ ≃ₐ[F₀] L₀) w.asIdeal) : σ = 1 := by
+  obtain ⟨τ₀, hτ₀⟩ := AlgHom.exists_absoluteGaloisGroupMap_apply_eq_of_mem_stabilizer
+    (K := ℚ) (F := F₀) (E := L₀) L₀.val (v := v) (u := u) w
+  obtain ⟨g, hg⟩ := hτ₀ σ hσ
+  obtain ⟨ρ, hρ⟩ := exists_sepClosureEmbMap_eq_conj τ τ₀
+  have hN : sepClosureEmbMap τ₀ g ∈ F₀.fixingSubgroup := by
+    rw [IntermediateField.mem_fixingSubgroup_iff]
+    intro y hy
+    have h1 := hg (algebraMap F₀ L₀ ⟨y, hy⟩)
+    rw [AlgEquiv.commutes] at h1
+    simpa [halg] using h1
+  have hconj : sepClosureEmbMap τ₀ g = ρ⁻¹ * sepClosureEmbMap τ g * ρ := hρ g
+  have hN' : sepClosureEmbMap τ g ∈ F₀.fixingSubgroup := by
+    have hnorm : F₀.fixingSubgroup.Normal :=
+      (InfiniteGalois.normal_iff_isGalois F₀).2 inferInstance
+    have h2 : sepClosureEmbMap τ g = ρ * sepClosureEmbMap τ₀ g * ρ⁻¹ := by
+      rw [hconj]; group
+    rw [h2]
+    exact hnorm.conj_mem _ hN ρ
+  have hz' : z (sepClosureEmbMap τ g) = 0 := by
+    rw [hx g, inflChar_eq_one_of_mem F₀ χ hN', one_mul, sub_self]
+  have hzh : z (sepClosureEmbMap τ₀ g) = 0 := by
+    have h3 := cocycle_conj_of_eq_one hz (inflChar_eq_one_of_mem F₀ χ hN') ρ⁻¹
+    rw [inv_inv, ← hconj] at h3
+    rw [h3, hz', mul_zero]
+  have hK : sepClosureEmbMap τ₀ g ∈ L₀.fixingSubgroup := hfix ▸ ⟨hN, hzh⟩
+  refine AlgEquiv.ext fun y ↦ Subtype.ext ?_
+  have h5 := (IntermediateField.mem_fixingSubgroup_iff _ _).1 hK _ y.2
+  exact (hg y).symm.trans h5
+
+include hz hfix halg in
+/-- **`L₀/F₀` is unramified everywhere.** At a finite place over `v ∈ S` the decomposition group is
+trivial (`eq_one_of_mem_stabilizer`); at `v ∉ S` the field `L₀` lies in `ℚ_S`; `F₀` is totally
+complex. So the modulus `1` is admissible for `L₀/F₀`. -/
+theorem isAdmissibleModulus_one_of_locallyTrivial [IsGalois F₀ L₀] [IsTotallyComplex F₀]
+    (S : Set (HeightOneSpectrum (𝓞 ℚ)))
+    (hS : (maxUnramifiedOutside ℚ Ω S).fixingSubgroup ≤ cocycleKer F₀ χ hz)
+    (hloc : ∀ v ∈ S, ∃ τ : SepClosureEmb ℚ v, ∃ x : κ,
+      ∀ d, z (sepClosureEmbMap τ d) = inflChar F₀ χ (sepClosureEmbMap τ d) * x - x) :
+    IsAdmissibleModulus F₀ L₀ (Modulus.one F₀) := by
+  refine isAdmissibleModulus_of_isUnramifiedAt (fun w ↦ ?_) (fun v _ w _ ↦ ?_)
+  · let u : HeightOneSpectrum (𝓞 F₀) := w.under (𝓞 F₀)
+    let v : HeightOneSpectrum (𝓞 ℚ) := u.under (𝓞 ℚ)
+    have hwu : w.asIdeal.LiesOver u.asIdeal :=
+      inferInstanceAs (w.asIdeal.LiesOver (w.asIdeal.under (𝓞 F₀)))
+    have huv : u.asIdeal.LiesOver v.asIdeal :=
+      inferInstanceAs (u.asIdeal.LiesOver (u.asIdeal.under (𝓞 ℚ)))
+    by_cases hv : v ∈ S
+    · obtain ⟨τ, x, hx⟩ := hloc v hv
+      refine (Ideal.isUnramifiedAt_iff_inertia_eq_bot (K := F₀) (L := L₀) w.asIdeal).2 ?_
+      exact eq_bot_iff.2 fun σ hσ ↦ Subgroup.mem_bot.2
+        (eq_one_of_mem_stabilizer hz hfix halg w (u := u) τ x hx σ (Ideal.inertia_le_stabilizer _ hσ))
+    · have hwv : w.asIdeal.LiesOver v.asIdeal :=
+        Ideal.LiesOver.trans (𝔓 := w.asIdeal) (P := u.asIdeal) (p := v.asIdeal)
+      have hL : L₀ ≤ maxUnramifiedOutside ℚ Ω S :=
+        le_maxUnramifiedOutside_of_fixingSubgroup_le (hfix ▸ hS)
+      have h1 : Algebra.IsUnramifiedAt (𝓞 ℚ) w.asIdeal :=
+        le_maxUnramifiedOutside_iff.1 hL v hv w.asIdeal w.isPrime hwv
+      exact Algebra.IsUnramifiedAt.of_restrictScalars (𝓞 ℚ) w.asIdeal
+  · have := IsTotallyComplex.isUnramifiedAtInfinitePlaces (k := F₀) (K := L₀)
+    exact InfinitePlace.isUnramified F₀ w
+
+end Unramified
+
+end TauTrack.GaloisSelmer
