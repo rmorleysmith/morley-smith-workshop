@@ -252,7 +252,8 @@ comparison `explicitH1AddEquivContinuousCohomology` with Mathlib's `continuousCo
   - Finiteness is TauCeti's `finite_H1_galoisGroupS`, through Hermite's theorem (Milne, ADT I.4.9).
   - For the examples this is the group `H¹(G_{ℚ,{q,ℓ}}, 𝔽_ℓ(χ̄^{±3}))` in which the classes of §3a–§3b live.
 - **Not here.** Two things are not formalised:
-  - the cardinality of that group, which would need the global Euler characteristic (Tate) or class-field theory;
+  - the cardinality of that group, which would need the global Euler characteristic (Tate) or class-field theory (local
+    orders: §3f);
   - continuity of `ρ_f` itself, which is cited with `ρ_f` (§4 (e)).
 
 ## 3e. Step 3 (d′): the Selmer subgroup. Done 5 Dec 2026
@@ -298,6 +299,63 @@ the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axi
     By §3a (given cited FL and Herbrand) the class satisfies neither.
   - The `χ̄³` class lies in the group that is strict at `q` (Frobenius criterion) and relaxed at `ℓ`.
 
+## 3f. Step 3 (d″): local orders of `H¹`. Done 5 Dec 2026; global orders expected, not formalised
+
+`GaloisSelmer/LocalOrder.lean`, on TauCeti's Tate local Euler characteristic (`natCard_H1_eq_mul`) and local duality
+(`natCard_H2_eq_natCard_H0_internalHom`), with Mathlib's `modularCyclotomicCharacter`. Standard axioms, no `sorry`.
+
+- **The cyclotomic character** (`cycloCharMod`, `cycloCharIn`, `cycloPow`). `ω : G_{K_v} → (ℤ/ℓ)ˣ` on the `ℓ`-th roots of
+  unity of `K_vˢ`; its image in `κ`; and `ω^n`. The Tate twist `μ_ℓ` is `k(ω)` (`smul_kummerCoeff_eq`).
+- **The Tate dual of `κ(ψ)`** (`natCard_internalHom_charMod`, `H0_tateDual_charMod_eq_top/bot`). `Hom(κ(ψ), μ_ℓ)` has
+  `#κ` elements, and its invariants are everything when `ψ = ω` and zero otherwise.
+- **The local order** (`natCard_H1_charMod_eq_pow`). For a `p`-adic field `K_v` with `ℓ ≠ char`:
+
+  `#H¹(K_v, κ(ψ)) = #κ ^ ([ψ = 1] + [ψ = ω] + [p = ℓ]·[K_v : ℚ_p])`.
+
+  The three terms are `H⁰`, `H²` (dual to `H⁰` of the Tate dual) and Tate's `p`-adic factor.
+- **Frobenius and inertia** (`cycloCharMod_frob`, `cycloCharMod_inertia`, `cycloCharMod_pow_eq_one_iff`). At `v ∤ ℓ`,
+  `ω` is unramified with `ω(Frob) = q = #𝓀_v`. A power `ω^j` is trivial iff `q^j = 1` in `ℤ/ℓ`. The proof is that the kernel
+  of `ω^j` is closed and contains `⟨Frob⟩ ⊔ I_v`, whose closure is everything.
+- **For `ψ = ω^{a+1}`** (`natCard_H1_cycloPow`). At `v ∤ ℓ`: `#H¹ = #κ ^ ([q^{a+1} = 1] + [q^a = 1])`.
+- **At `v = ℓ` over `ℚ`** (`natCard_H1_cycloPow_of_surjective`, `irreducible_cyclotomic_adicCompletion_rat`). `Φ_ℓ` is
+  irreducible over `ℚ_ℓ`, transported from TauCeti's `ℚ_[ℓ]` to the completion `ℚ_v`, so `ω` is onto. Then
+  `#H¹ = #κ ^ ([ℓ−1 ∣ a+1] + [ℓ−1 ∣ a] + 1)`.
+- **The examples** (`5.4.a.a` mod 13, `11.4.a.a` mod 61; `χ̄ = ω`):
+
+  | place | `H¹(ℚ_v, 𝔽_ℓ(ω³))` | `H¹(ℚ_v, 𝔽_ℓ(ω⁻³))` | reason |
+  |---|---|---|---|
+  | `q = 5`, `ℓ = 13` | `0` | line, no unramified class | `5³ ≢ 1`, `5² ≢ 1`; `5⁴ ≡ 1 (mod 13)` |
+  | `q = 11`, `ℓ = 61` | `0` | line, no unramified class | `11² ≡ −1`, `11⁴ ≡ 1 (mod 61)` |
+  | `ℓ = 13` | line | line | Tate's factor `[ℚ_ℓ : ℚ_ℓ] = 1` |
+  | `ℓ = 61` | line | line | same |
+
+  (`natCard_H1_q5_cycloPow_three`, `_nine`, `natCard_H1_q11_cycloPow_three`, `_fiftySeven`, `natCard_H1_ell13_cycloPow`,
+  `natCard_H1_ell61_cycloPow`.) So the condition at `q` on the `χ̄³` class is automatic. At `q` the `χ̄⁻³` class lives in a
+  line of ramified classes; by §3a it is that line.
+- **Selmer indices** (`natCard_selmerH1_le`, `selmerH1_eq_of_subsingleton`). Relaxing the condition at one place multiplies
+  `#H¹_L` by at most `#H¹(K_v, κ(ψ))`. A place with `H¹(K_v, κ(ψ)) = 0` imposes no condition.
+- **Expected global orders, not formalised.** Tate's global Euler characteristic over `ℚ` gives
+  `dim H¹(G_{ℚ,S}, κ(ψ)) = dim H⁰ + dim H² + 1` for odd `ψ`, and `ω^{±3}` are odd. Poitou–Tate gives
+  `H²(G_{ℚ,S}, κ(ψ))` from the local `H²(ℚ_v) = H⁰(ℚ_v, ψ⁻¹ω)^∨` and `Ш²`. `Ш²` vanishes for the regular primes 13 and 61.
+  - `ψ = ω³`: `ψ⁻¹ω = ω⁻²` is nontrivial at `q` and at `ℓ`, so `H² = 0` and `H¹(G_{ℚ,{q,ℓ}}, 𝔽_ℓ(ω³))` is a line.
+    In Kummer terms it is the `ω⁻²` eigenspace of the cyclotomic units of `ℚ(μ_ℓ)`.
+  - `ψ = ω⁻³`: `ψ⁻¹ω = ω⁴` is trivial at `q` (`q⁴ ≡ 1`), so `H²` is a line and `H¹` is a plane. In Kummer terms it is the
+    `ω⁴` unit plus the `ω⁴` part of the `q`-units (`q` has order 4 mod `ℓ`).
+  - Greenberg–Wiles then predicts that both Selmer groups of §3e are lines, spanned by the Ribet classes. The dual Selmer
+    groups are `ω⁴` classes unramified outside `ℓ` and `ω⁻²` classes unramified everywhere, and both vanish for `ℓ = 13, 61`.
+  - What a proof needs beyond this file: the Ribet class gives `≥ ℓ`. `natCard_selmerH1_le` reduces `≤ ℓ` to the vanishing
+    of everywhere-unramified `ω³` and `ω⁻³` classes, which is Herbrand's theorem for `B_10` and `B_4` at `ℓ = 13`. It is also
+    the class number of the cyclic quartic field of conductor 13, whose Minkowski bound is about 7.
+  - In TauCeti (listed 5 Dec 2026): no Poitou–Tate or global Euler characteristic. `grep -rli poitou` finds only mentions,
+    in RootDiscr, WeilPairing/Unramified, Selmer/Isogeny/{Unramified, Comparison, Reciprocity} and MatlisGenerator.
+    Present:
+    - the orthogonality half of Poitou–Tate for isogeny Selmer groups (`relIndex_selmerGroup_relaxedAt_mul_relIndex_strictAt_dual_le`);
+    - Stickelberger's relation (`StickelbergerPhi/Relation.lean`);
+    - the Stickelberger ideal (`Cyclotomic/Stickelberger/Ideal.lean`);
+    - the Galois action on the cyclotomic class group (`Cyclotomic/ClassGroupAction.lean`).
+
+    Stickelberger's annihilation theorem is not stated there (`grep` for `annihil` near `stickelberger`).
+
 ## 4. Still open in step 3
 
 - **(b′) The `χ̄⁻³` class at `q`.** Settled in §3a: locally trivial iff unramified (Lean), and ramified (from cited FL and
@@ -314,7 +372,10 @@ the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axi
 - **(d) Continuous cohomology.** Done (§3d): the class is a nonzero continuous class of `G_{K,S}`, and of `G_K` by inflation,
   in a finite group. The Selmer subgroup cut out by the local conditions of §3a–§3b is done (§3e), with the class in it. Still
   open:
-  - the order of `H¹(G_{K,S}, k(ψ))` and of the Selmer groups (global Euler characteristic, or Greenberg–Wiles);
+  - the local orders are done (§3f). The global order of `H¹(G_{K,S}, k(ψ))` and of the Selmer groups is still open.
+    The expected answer is a line for `ω³`, a plane for `ω⁻³`, and lines for both Selmer groups (§3f). Routes: Herbrand's
+    theorem plus `natCard_selmerH1_le`; the Greenberg–Wiles inequality adapted from TauCeti's isogeny orthogonality; or
+    Poitou–Tate;
   - the local condition at `ℓ` for the `χ̄³` class (§4 (c)).
 - **(e) The examples.**
   - The S73 congruences give `ρ̄^{ss}` over `𝔽_ℓ`, while the walk needs an integral `ρ` over `O`.
@@ -338,6 +399,10 @@ the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axi
 - Fontaine–Laffaille (1982), Herbrand (1932), Billerey–Menares (arXiv:1309.3717), Serre (1972, fundamental characters).
 - Selmer structures: Bloch–Kato (1990), Mazur–Rubin (*Kolyvagin systems*, 2004); `#H¹_ur = #H⁰` (Serre, *Galois cohomology*,
   II.5.5). `[memory]` for the section numbers.
+- Local orders: Tate's local Euler characteristic and local duality (Tate 1962; Milne, ADT I.2.8; Neukirch–Schmidt–Wingberg
+  7.3.1), here from TauCeti; surjectivity of the cyclotomic character of `ℚ_ℓ` (Serre, *Local fields* IV §4). Global:
+  Tate's global Euler characteristic and Poitou–Tate (Milne, ADT I.5.1, I.4.10), Greenberg–Wiles (Wiles 1995, Prop. 1.6),
+  Kummer's regularity criterion and Herbrand (1932). `[memory]` for the section numbers.
 - Our links:
   - the class is read off the walk's lattice, with no topology;
   - the Frobenius criterion is the local step of a Galois-cohomology route to the necessity half of Billerey–Menares'

@@ -7607,7 +7607,32 @@ Done in Lean: all of the above, named in STRUCTURES 1.56.
     by `rfl`. At TauCeti's `G_{K_v}`, the Frobenius criterion is applied to `ι ∘ e` with
     `e = absoluteGaloisGroupRestrictEquiv` (Mathlib's `G_{K_v}` ≃ TauCeti's), and `resSplit_comp_of_surjective` along `e`
     brings the splitting back.
+37. **Local order** (`LocalOrder.lean`). `natCard_H1_eq_mul p Kv (CharMod ψ)`, then
+    `natCard_H2_eq_natCard_H0_internalHom` with `ℓ • x = 0` on `CharMod ψ` (`CharP.cast_eq_zero`). `H⁰` is `⊤` or `⊥`
+    by `ψ g = 1`. For the dual, `φ((ψ g − m)x) = 0` with `m = ω(g).val`, then invert `ψ g − m`. `#Hom(κ, μ_ℓ) = #κ` by
+    `kummerCoeffAddEquivZMod` and `natCard_addMonoidHom_zmod`. `p^{d·v_p(#κ)}` is `#κ^d` or `1` by
+    `FiniteField.card` and `Nat.multiplicity_prime_pow`.
+38. **`ω` at `v ∤ ℓ`.** `ω(restrict σ) = q` from `hσ.apply_of_pow_eq_one` and `modularCyclotomicCharacter.unique`;
+    `ω = 1` on inertia from `apply_eq_self_of_mem_inertiaSubgroup_of_pow_eq_one`. For `ω^j = 1` everywhere: the kernel of
+    `(powMonoidHom j) ∘ ω ∘ restrict` is open (contains the fixing group of `Kv(ζ)`), hence closed. It contains
+    `zpowers σ ⊔ I`, so contains its closure, which is `⊤` (`topologicalClosure_zpowers_sup_inertiaSubgroup`).
+39. **`ω` at `v = ℓ` over `ℚ`.** `Φ_ℓ` irreducible over `ℚ_[ℓ]` (TauCeti), carried to `v.adicCompletion ℚ` by
+    `padicEquiv` (`Polynomial.mapEquiv`, `map_cyclotomic`), then `modularCyclotomicCharacter_surjective_of_irreducible`.
+    `ω^n = 1` everywhere iff `ℓ − 1 ∣ n` by surjectivity and `IsCyclic.exponent_eq_card`.
+40. **Selmer index.** `f : H¹_{L′} → H¹(D_{v₀})` the local restriction. `ker f` injects into `H¹_L`, since all other
+    conditions hold. `#H¹_{L′} = #ker f · #range f` (`AddSubgroup.card_ker_mul_card_range`).
 - Pitfalls:
+  - `natCard_H1_eq_mul` wants `Kv : Type`, `[FinitePadicExtension Kv p]`; the completions of `ℚ` get it from TauCeti's
+    `instFinitePadicExtensionAdicCompletion` with `p = natGenerator v`.
+  - `padicEquiv` needs the `Algebra ℚ` instance pinned: `let : Algebra ℚ (v.adicCompletion ℚ) :=
+    HeightOneSpectrum.instAlgebraAdicCompletion _ ℚ v`. `DivisionRing.toRatAlgebra` is a different instance.
+  - `Field.absoluteGaloisGroup Kv` (Mathlib, `AlgebraicClosure`) has no function coercion by itself; write
+    `DFunLike.coe (F := Gal(AlgebraicClosure Kv/Kv)) g x`. Bridge to TauCeti's `SeparableClosure` version by
+    `coe_absoluteGaloisGroupRestrictEquiv_apply` used with `.trans`, not `rw`.
+  - `((x : ZMod ℓ) : κ)` does not coerce; go through `ZMod.castHom (dvd_refl ℓ) κ` and `ZMod.cast_eq_val`.
+  - `Nontrivial ℚ_[p]` and `StrongRankCondition ℚ_[p]` time out by search for `p = natGenerator v`; give them by
+    `DivisionRing.toNontrivial` and `commRing_strongRankCondition`.
+  - `padicValNat.prime_pow` and friends are deprecated; use `Nat.padicValNat_def` with `Nat.multiplicity_prime_pow`.
   - `𝓀[K]` for TauCeti's local fields is the scoped notation of `ValuativeRel` (`open ValuativeRel`), not the `Valued` one.
   - Mathlib's `groupCohomology` needs `k` and `G` in one universe. Put `O` and `G` in `Type u`, and write `charRep.{u}` in
     statements, or elaboration gets stuck on `max` constraints.

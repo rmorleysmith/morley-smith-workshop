@@ -1416,6 +1416,13 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     lattice, chosen before any place, satisfies all of them at once, and the class lies in the Selmer group
     `⋂_v res_v⁻¹(L_v)` of `H¹(G_{K,S}, k(ψ))`. At `q` with `ψ|_{G_q} ≠ 1`, "unramified" and "strict" coincide, since
     `#H¹_ur = #H⁰ = 1`.
+  - The local groups have order `#k^{[ψ = 1] + [ψ = ω] + [p = ℓ][K_v : ℚ_p]}` (Tate's local Euler characteristic and
+    duality, TauCeti's). For `ψ = ω^{a+1}` at `v ∤ ℓ` the brackets are `q^{a+1} ≡ 1` and `q^a ≡ 1`, since the kernel of
+    `ω^j` is closed and contains `⟨Frob⟩ ⊔ I`. For the examples `H¹(ℚ_q, ω³) = 0` (the condition at `q` is empty) and
+    `H¹(ℚ_q, ω⁻³)` is a line of ramified classes, because `q⁴ ≡ 1 (mod ℓ)`. The exponent `4 = k` that makes `q^k ≡ 1`
+    (Billerey–Menares' level condition) is also the exponent that makes the dual `ω⁴` trivial at `q`, so `H²(ℚ_q, ω⁻³) ≠ 0`.
+    The congruence condition and the local Euler characteristic count the same thing. Relaxing one place multiplies a Selmer
+    group by at most the local order (S74 §3f).
 - **Classical link.** The passage from a non-split extension to `H¹` and the unramified condition away from `ℓN` are
   Ribet (1976) and standard since `[memory]`; see Bellaïche–Chenevier (2009) for higher rank. A link that reached a
   classical result: the Frobenius criterion plus FL and Herbrand gives the necessity half of Billerey–Menares' Theorem 1
