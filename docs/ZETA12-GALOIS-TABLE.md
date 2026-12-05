@@ -67,8 +67,10 @@ Each NS class sits on one row, and that row's fixed field is where the class bec
   the odd-order criterion of `S73/OddOrder.lean` applies to CM plane actions. `χ_D(ℓ) = ±1`
   (split or inert) gives a torus, of order prime to `ℓ`; `χ_D(ℓ) = 0` (ramified) can give an
   `ℓ`-part. At `ℓ = 2`: `E_i[2]` is trivial over `ℚ`. `E_ρ[2]` has image `GL₂(𝔽₂) ≅ S₃` over `ℚ`,
-  of even order, and `𝔽₄ˣ ≅ C₃` over the `χ₋₃` field `ℚ(√−3)` (`isotropic_ribet_field`). Not
-  formalised: the Galois images themselves.
+  of even order, and `𝔽₄ˣ ≅ C₃` over the `χ₋₃` field `ℚ(√−3)` (`isotropic_ribet_field`). In Lean
+  since 5 Dec 2026 (`S73/RhoTwoTorsion.lean`, S73-PLAN §7.15): both Galois groups, the CM matrix
+  `[[0, 1], [1, 1]]` of `[η]` on `E_ρ[2]` (the map `cmRho` of `GaloisRho.lean`), and
+  `isotropic_ribet_cm_two`. The sign of the `S₃` is `χ₋₃` itself (discriminant `−27/16`).
 
 ## Status
 

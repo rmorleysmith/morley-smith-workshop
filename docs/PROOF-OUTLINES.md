@@ -7233,3 +7233,25 @@ Done in Lean, standard axioms only (`S73/CoisoWalk.lean`):
     `isotropic_ribet_diagonal`, `isotropic_ribet_field`, `resSplitCo_of_resSplit_subsingleton`,
     `isotropic_ribet_subsingleton`.
 
+11. **The `2`-torsion of `E_ρ`, and Ribet's lemma at `2` for a CM plane**
+    (`S73/RhoTwoTorsion.lean`, S73-PLAN §7.15).
+    - **Order two.** `4x³ + 1 = (2y + 1)²` on `y² + y = x³`, and `−(x, y) = (x, −y − 1)`, so
+      `2P = 0` iff `4x³ + 1 = 0`.
+    - **`S₃` over `ℚ`.** `v₂(−1/4) = −2` is prime to `3`, so `X³ + 1/4` is irreducible. One real
+      root and two non-real ones make the image all of `S₃` (Mathlib's prime-degree criterion).
+    - **`C₃` over `ℚ(ζ₃)`.** A cube root of `−1/4` in `ℚ(ζ₃)` would have norm a rational cube root
+      of `1/16` (`v₂ = −4`). So the cubic stays irreducible, and Kummer theory gives `ℤ/3`, acting
+      by one cube root of unity `η` on all roots.
+    - **CM matrix.** Chord through `(x, −½)` and `(ηx, −½)`: slope `0`, third point
+      `x₃ = −x − ηx = η²x`. So `[η]` has matrix `c = [[0, 1], [1, 1]]` in the basis `(P, [η]P)`.
+      Its commutant is `{a + bc}`.
+    - **No involutions.** In characteristic `2`, `M = a + bc` and `M² = 1` give `b² = 0` and
+      `(a − 1)² = 0`. Likewise `m² = 1` in `kˣ` gives `m = 1`. By Cauchy the image of the plane
+      and the multiplier has odd order. Step 10's Galois form then gives non-split.
+
+    Done in Lean: `four_cube_add_one`, `neg_some_eq_self_iff`, `two_y_add_one`, `not_cube_rat`,
+    `irreducible_twoCubic`, `galActionHom_twoCubic_bijective`, `card_gal_twoCubic`,
+    `not_cube_K3`, `galK3Equiv`, `card_gal_twoCubic_K3`, `gal_K3_root`, `equation_cm`, `add_cm`,
+    `cMat_mul_self`, `cMat_pow_three`, `mul_cMat_comm_iff`, `eq_one_of_comm_cMat`,
+    `units_eq_one_of_mul_self`, `not_two_dvd_card`, `isotropic_ribet_cm_two`.
+

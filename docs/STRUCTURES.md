@@ -1288,7 +1288,12 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - **Link with the `ℚ(ζ₁₂)` table.** `χ₋₄(ℓ)`, `χ₋₃(ℓ)` decide split / inert / ramified, hence
     whether a CM plane action is a torus. At `ℓ = 2`, `E_ρ[2]` has image `GL₂(𝔽₂) ≅ S₃` over `ℚ`
     (the §7.12 group), and `𝔽₄ˣ ≅ C₃` over the `χ₋₃` field `ℚ(√−3)`, where the full conclusion
-    returns. Not formalised (Galois images of the CM curves).
+    returns. In Lean (`S73/RhoTwoTorsion.lean`, §7.15): `card_gal_twoCubic` (`6`),
+    `card_gal_twoCubic_K3` (`3`), `gal_K3_root` (Galois acts by one cube root of unity), `add_cm`
+    (`[η]` has matrix `c = [[0, 1], [1, 1]]` on `E_ρ[2]`), and `isotropic_ribet_cm_two`: a plane
+    action commuting with `c` in characteristic `2` gives non-split, since the commutant `k[c]`
+    and `kˣ` have no involutions. The sign character of `S₃` is `χ₋₃` (discriminant `−27/16`),
+    so the obstruction at `2` is the table's own row.
 - **Classical link.** The obstruction is the cokernel of `Δ ↦ Δ − Δᵀ` on equivariant tensors. The
   docstring of TauCeti's
   `finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms_of_invertible` states that
