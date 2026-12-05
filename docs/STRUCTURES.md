@@ -1374,6 +1374,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The FL functor in rank one (5 Dec 2026): `GaloisSelmer/FLRankOne.lean` (`flPeriod`, `flPeriodHom`, `homRankOneEquiv`,
     `IsTamePeriod.mem_rankOne_iff`, `hom_rankOne_inertia`, `hom_rankOne_frob`, `hom_rankOne_eq_smul`,
     `isTamePeriod_adjoinRoot`, `flRankOne_adjoinRoot`, `exists_hom_rankOne_zmod`).
+  - Continuous cohomology (5 Dec 2026): `GaloisSelmer/RibetContinuous.lean` (`CharMod`, `continuousSMul_charMod`,
+    `extFun_mem_Z1`, `H1pi_contExtCocycle_eq_zero_iff`, `isOpen_congrSubgroup_galRepS`, `ribet_class_continuous`,
+    `ribet_class_continuous_inflation`, `finite_H1_charMod`, `ribet_class_continuous_finite`).
 - **Statement.**
   - For `σ` with reduction `(ā b̄; 0 d̄)`, `b̄(gh) = ā(g)b̄(h) + b̄(g)d̄(h)`, so `c = b̄/d̄` is a 1-cocycle of `k(ā/d̄)`. It is a
     coboundary `ψx − x` exactly when `b̄ = −x(d̄ − ā)`, which is S73's `ResSplit` (1.44).
@@ -1383,6 +1386,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Hence three conditions come from one lemma: it vanishes where `ρ` is trivial (unramified outside `S`); it lives on `G_{K,S}`
     (TauCeti's `inertiaOutsideSubgroup` is the kernel of `G_K → G_{K,S}`); it is locally constant when the congruence
     subgroup is open.
+  - So the class is a continuous class of `G_{K,S}` with values in the discrete `k(ā/d̄)`, nonzero. Continuity changes
+    neither cocycles nor coboundaries in degree one, only which functions are allowed. It therefore sits in a finite group
+    when `S` and `k` are finite (TauCeti's `finite_H1_galoisGroupS`, Hermite).
   - At a prime of the level where `ρ` is tame and unipotent on inertia, the cocycle restricted to inertia is additive, and
     Frobenius acts on it by `ψ(F)` (cocycle identity) and by `q` (tame relation). So it vanishes unless `ψ(Frob_q) = q`.
     For `1 ⊕ χ̄^{k−1}` at prime level `q`, with `ψ = χ̄^{−(k−1)}`, the exceptional case `q^{−(k−1)} = q` is `q^k ≡ 1`. That is

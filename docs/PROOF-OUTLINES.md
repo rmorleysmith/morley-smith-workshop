@@ -7491,6 +7491,18 @@ Done in Lean: all of the above, named in STRUCTURES 1.53.
 27. **The model.** `AdjoinRoot (X^{p−1})`: `root^{p−1} = mk(X^{p−1}) = 0` (`mk_self`); `g = X·divX g + C(g₀)`
     (`X_mul_divX_add`); `X^{p−1} ∣ C a · X^{p−2}` forces `a = 0` (`X_pow_dvd_iff`, `coeff_C_mul_X_pow`). Inertia and
     Frobenius by `AdjoinRoot.lift` (`eval₂_X_pow`, then `root^{p−1} = 0`). `CharP` via `of.injective_of_degree_ne_zero`.
+28. **Continuous coefficients** (`RibetContinuous.lean`). `CharMod ψ := κ` with `⊥` topology and `g • x = ψ(g)x`.
+    `ContinuousSMul` from `IsLocallyConstant.iff_exists_open` on `g ker ψ ×ˢ {x}`. `ker(ā/d̄)` open by
+    `Subgroup.isOpen_mono` from `congrSubgroup ρ ϖ` (`extChar_eq_one_of_mem_congrSubgroup`).
+29. **Cocycles transfer.** `mem_Z1_iff` is `Continuous ∧ IsCocycle₁`; `IsCocycle₁` in `CharMod ψ` matches
+    `mem_cocycles₁_iff` after `charRep_ρ_apply` (defeq); `IsCoboundary₁` matches `coboundaries₁ = range d₀₁`.
+    `H1pi_eq_zero_iff`, `mem_B1_iff`, then `extFun_mem_coboundaries₁_iff`.
+30. **Descent.** `resS ⁻¹' congrSubgroup ρ_S m = congrSubgroup ρ m` by `galRepS_resS`; open by
+    `isQuotientMap_restrictionS … |>.isOpen_preimage`. The walk on `ρ_S` (`ribet_lemma`) gives `P`, `σ`, `hdiag`,
+    non-split; `isLocallyConstant_extFun` at `ϖ det P ≠ 0`.
+31. **Inflation and finiteness.** On `G_K` use `σ ∘ res` (`ρ g P = P σ(res g)` from `galRepS_resS`); a splitting of
+    `σ ∘ res` splits `σ` (surjectivity). Finite: `finite_H1_galoisGroupS` and `Finite.of_equiv` along
+    `explicitH1AddEquivContinuousCohomology`.
 - Pitfalls:
   - `𝓀[K]` for TauCeti's local fields is the scoped notation of `ValuativeRel` (`open ValuativeRel`), not the `Valued` one.
   - Mathlib's `groupCohomology` needs `k` and `G` in one universe. Put `O` and `G` in `Type u`, and write `charRep.{u}` in
@@ -7516,4 +7528,10 @@ Done in Lean: all of the above, named in STRUCTURES 1.53.
     `k R : Type`.
   - `Subfield.mem_bot_iff_pow_eq_self` takes `F` and `p` explicitly and needs `CharP F p`. Get that from
     `charP_of_injective_algebraMap (algebraMap (ZMod p) k).injective p`.
+  - A type synonym `CharMod ψ := κ`: `ψ g * x` with `x : CharMod ψ` has no `HMul`; write `(show κ from x)`. But
+    `show … from f` inside a statement leaves a `have` that `rw` cannot see through; use a named cast
+    (`CharMod.ofFun ψ f`) instead.
+  - `cocycles₁ (charRep ψ)` in a statement needs `charRep.{u}`, or universe unification gets stuck.
+  - `(z : H1 G _)` with the module as `_` leaves a metavariable; spell the module out.
+  - TauCeti's `RestrictedRamification.Cohomology` needs its oleans built first (about 9800 jobs).
 

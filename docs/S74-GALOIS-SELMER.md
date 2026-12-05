@@ -222,6 +222,39 @@ ring theory alone and compute `T*` on every rank-one object.
 - **Link.** The FL splitting lemma (§3b) is stated in jumps. Its Galois reading (sub `1`, quotient `ω^j`) used the cited rule
   "jump `j` ↔ `ω^j`". That rule is now a theorem on our period object; only the comparison with `A_cris` is still cited.
 
+## 3d. Step 3 (d): continuous cohomology. Done 5 Dec 2026
+
+`GaloisSelmer/RibetContinuous.lean`, on TauCeti's explicit continuous cohomology (`ContCohomology.Z1`, `B1`, `H1`) and its
+comparison `explicitH1AddEquivContinuousCohomology` with Mathlib's `continuousCohomology 1` of the discrete module.
+
+- **The coefficients** (`CharMod ψ`). This is the residue field with `G` acting by `g · x = ψ(g) x`, given the discrete
+  topology. It is a continuous module once `ker ψ` is open (`continuousSMul_charMod`): `(g, x) ↦ ψ(g)x` is constant on
+  `g ker ψ × {x}`. For `ψ = ā/d̄` the kernel contains the congruence subgroup mod `ϖ` (`isOpen_ker_extChar`).
+- **Same cocycles, same coboundaries.** The unbundled conditions in `CharMod ψ` are Mathlib's `cocycles₁` and
+  `coboundaries₁` of `charRep ψ` (`isCocycle₁_charMod_iff`, `isCoboundary₁_charMod_iff`). Continuity only restricts which
+  functions are allowed. So:
+  - `extFun_mem_Z1`: the walk's extension function is a continuous cocycle once it is locally constant, which is
+    `isLocallyConstant_extFun` from §2;
+  - `H1pi_contExtCocycle_eq_zero_iff`: its continuous class vanishes iff the reduction splits.
+- **Descent of continuity** (`isOpen_congrSubgroup_galRepS`). The congruence subgroup of `ρ_S` on `G_{K,S}` pulls back to
+  that of `ρ` on `G_K`, and restriction is a quotient map (TauCeti's `isQuotientMap_restrictionS`).
+- **`ribet_class_continuous`.** Assume:
+  - `ρ : G_K → GL₂(O)` is unramified outside `S`;
+  - `ρ` is continuous: every congruence subgroup `{ρ ≡ 1 mod m}`, `m ≠ 0`, is open;
+  - `ρ` has upper-triangular reduction, and `b E₀₁` lies in the `O`-span of `ρ(G_K)`.
+
+  Then `k(ā/d̄)` of `ρ_S` is a continuous `G_{K,S}`-module, and the walk's lattice gives a continuous cocycle of `G_{K,S}`.
+  Its class is nonzero in the explicit `H¹` and in `continuousCohomology 1`.
+- **`ribet_class_continuous_inflation`.** The same lattice on `G_K` (`σ ∘ res`) gives the cocycle `c ∘ res`. It is
+  continuous and its class in `H¹(G_K, k(ā/d̄))` is nonzero: a splitting of `σ ∘ res` splits `σ`, since `res` is onto.
+- **`ribet_class_continuous_finite`.** With `S` finite and `k` finite, `H¹(G_{K,S}, k(ā/d̄))` is finite (`finite_H1_charMod`)
+  and nonzero.
+  - Finiteness is TauCeti's `finite_H1_galoisGroupS`, through Hermite's theorem (Milne, ADT I.4.9).
+  - For the examples this is the group `H¹(G_{ℚ,{q,ℓ}}, 𝔽_ℓ(χ̄^{±3}))` in which the classes of §3a–§3b live.
+- **Not here.** Two things are not formalised:
+  - the cardinality of that group, which would need the global Euler characteristic (Tate) or class-field theory;
+  - continuity of `ρ_f` itself, which is cited with `ρ_f` (§4 (e)).
+
 ## 4. Still open in step 3
 
 - **(b′) The `χ̄⁻³` class at `q`.** Settled in §3a: locally trivial iff unramified (Lean), and ramified (from cited FL and
@@ -235,8 +268,9 @@ ring theory alone and compute `T*` on every rank-one object.
 
     TauCeti's `SerreWeight.lean` is combinatorial (no Galois input);
   - the local condition for the `χ̄³` class (peu ramifié or not).
-- **(d) Continuous cohomology.**
-  - Put the class into TauCeti's `ContinuousCohomology`, so that `finite_H1_galoisGroupS` applies.
+- **(d) Continuous cohomology.** Done (§3d): the class is a nonzero continuous class of `G_{K,S}`, and of `G_K` by inflation,
+  in a finite group. Still open: the order of `H¹(G_{K,S}, k(ψ))`, and the Selmer subgroup cut out by the local conditions
+  of §3a–§3c inside it.
 - **(e) The examples.**
   - The S73 congruences give `ρ̄^{ss}` over `𝔽_ℓ`, while the walk needs an integral `ρ` over `O`.
   - The bridge is `ρ_f` with values in `O_{f,λ}`, cited, with `K[ρ_f(G_ℚ)] = M₂(K)` by irreducibility (Ribet 1977,
@@ -262,5 +296,7 @@ ring theory alone and compute `T*` on every rank-one object.
   - the Frobenius criterion is the local step of a Galois-cohomology route to the necessity half of Billerey–Menares'
     theorem (§3a);
   - the "sees `ρ` modulo `ϖ det P`" lemma replaces the usual compactness argument for continuity and for unramifiedness.
+  - the class lands in TauCeti's continuous `H¹` with no new topology: the walk's congruence subgroups give continuity, and
+    restriction to `G_{K,S}` being a quotient map carries it down (§3d);
   - the rank-one value of the Fontaine–Laffaille functor (jump `j` ↦ `ω^j ⊗ unr((−1)^j u)`, classical) is reached on TauCeti's
     category through a ring-theoretic tame period `k[π]/(π^{p−1})`, without `A_cris` (§3c).
