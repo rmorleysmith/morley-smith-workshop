@@ -111,3 +111,15 @@ for n in range(1, 40):
 print("Shimura lift (t = 1) of g1 vs eta(4z)^2 eta(8z)^2, n < 40:",
       all(shim[n] == e_big[n] for n in range(1, 40)))
 print("first terms:", [(n, shim[n], e_big[n]) for n in range(1, 20) if shim[n] or e_big[n]])
+
+# The forms proved in Lean (Siegel/TunnellSeries.lean): the weight-one identity
+#   eta(8z)eta(16z) = (theta(z) - theta(4z)) (theta(32z) - theta(8z)/2)
+# and, for odd n and m = 1, 2, 2 c_m(n) = 2 #{x^2 + 2m y^2 + 32 z^2 = n} - #{x^2 + 2m y^2 + 8 z^2 = n},
+# c_m the coefficients of eta(8z)eta(16z)theta(2mz).
+half = [Fraction(y) - Fraction(x, 2) for x, y in zip(theta(8), theta(32))]
+assert all(e[n] == v for n, v in enumerate(mul(odd_theta, half))), "weight-one identity"
+for m, g in ((1, g1), (2, g2)):
+    T8 = mul(mul(theta(1), theta(2 * m)), theta(8))
+    T32 = mul(mul(theta(1), theta(2 * m)), theta(32))
+    assert all(2 * g[n] == 2 * T32[n] - T8[n] for n in range(1, BOUND, 2)), m
+print(f"weight-one identity and the Lean coefficient statements for m = 1, 2 hold up to q^{BOUND}")
