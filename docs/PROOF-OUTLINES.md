@@ -6554,6 +6554,36 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
       - `DifferentiableAt.sum` is stated for `∑ i, A i` as a function; use `DifferentiableAt.fun_sum`.
       - `congr 2` on large sums timed out; restate with `show` and a helper lemma.
 
+43. The image at `N = 2` (`Siegel/PlusSpaceLevelImage.lean`; 5 Dec 2026; GENUS-TWO-GOALS P2 stage 4 (i),
+    STRUCTURES 1.43).
+    - Plan: get the `S`-law of `g = h₀ + h₂` from those of `h₁` and `u = h₀ − h₂` and the `T`-laws.
+      1. Refactor: the defect `sDefect H τ μ = h_μ(−1/τ) − C Σ_ν e(μν/2N)h_ν(τ)`, its evenness (`sDefect_neg`), and
+         the relations `Σ_μ e(−aμ²/4N) X_μ = 0` (`sum_phase4N_sDefect`) for every prime `N`. Odd `N`: rank lemma
+         (`sDefect_eq_zero_of_ne_two`). `N = 2`: below. `sDefect_eq_zero` splits on `N = 2` with `subst`.
+      2. `T`-law of the components (`hComp_add_int`): `h_μ(τ + t) = e(−tμ²/4N)h_μ(τ)`, by uniqueness of the
+         `q`-series (`hasSum_hComp`) and `e(Mt) = 1`.
+      3. Expansions at `N = 2` (`sDefect_two_zero`, `_one`, `_two`): `∑` over `ZMod (2 * 2)` is `Fin.sum_univ_four`;
+         `ZMod.val` of the numerals is `rfl`; `push_cast` evaluates the phase arguments; `phase4N_two_eq` turns
+         `e(x/8)` into `ω^n` when `8 ∣ x − n`; `linear_combination` with `ω⁴ = −1`.
+      4. `sDefect_two_rel`: the relations at `a = 1` and `a = 5` differ by `2(ω³ − ω⁷)X₁`, and `ω⁷ = −ω³`, so
+         `4ω³X₁ = 0`; then `X₀ = X₂`.
+      5. `hComp_two_S_add`: `w = τ − 1`, `y = −1/w`, `x = y − 1`; `x·w = −τ` and `−1/x = −1/τ + 1` (`field_simp`).
+         Chain: `T`-law at `−1/τ` (`t = 1`), the `u`-law at `x`, the `h₁` `T`-law at `y` (`t = −1`), the `h₁`-law
+         at `w`, the `T`-law at `τ` (`t = −1`), then `sFactorTwo_mul`.
+      6. Branch (`cpow_half_mul_cpow_half_two`): `a = (−4ix)^{1/2}(−4iw)^{1/2}`, `b = 2ω(−4iτ)^{1/2}`, both square to
+         `16τ`. `Re a > 0` from `|Im p| < Re p` for principal square roots of right-half-plane numbers
+         (`cpow_inv_two_re`, `abs_cpow_inv_two_im`); `Re b = √2(Re s − Im s) > 0` with `ω = (√2/2)(1 + i)`
+         (`exp_ofReal_mul_I_re`, `Real.cos_pi_div_four`). Then `(a − b)(a + b) = 0`.
+      7. `sDefect_eq_zero_two`: `X₀ + X₂ = 0` from step 5, `X₀ = X₂`, `X₁ = 0`, `X₃ = X₁`; cases on `ZMod (2 * 2)`
+         by `decide`.
+    - Calibration: `scripts/numerics/s72_plus_space_level8_dims.py` (exact; `dim M⁺_{k−½}(Γ₀(8)) = dim J_{k,2}`,
+      `k ≤ 20`), run before the proof to confirm that the statement is true at `N = 2`.
+    - Pitfalls:
+      - `four_ne_zero` in `ℂ` failed to find `NeZero 4`; `by norm_num` works.
+      - `cpow_ne_zero_level` lives in `namespace PlusCuspFormLevel`; outside it, use the full name.
+      - `linarith` for `Re(pq) > 0` needs the upper bound `p.im·q.im ≤ |p.im|·|q.im|` (`le_abs_self`), not
+        `neg_abs_le`.
+
 ## S73 (b): dyadic shell model — energy identity and the moment blow-up step (4 Dec 2026)
 
 File `tau-track/TauTrack/S73/DyadicShell.lean`. Model (Desnyansky–Novikov / Katz–Pavlović /
