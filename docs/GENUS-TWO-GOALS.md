@@ -129,7 +129,10 @@ Here "odd" means odd under the parity, and "normal derivative" means the derivat
     - Not done:
       - (i) The converse `h ↦ φ` at level `4N`. For `N > 1`, `c*(D)` sums over all square roots `μ` of `−D` mod `4N`. For `N` prime these are `±μ₀`, and `c(D, μ₀) = c(D, −μ₀)` for even `k`, so `h` determines `φ`. For composite `N` it does not. This is Eichler–Zagier's restriction to `N = 1` or prime `[memory]`.
       - (ii) Cusp conditions at level `4N` and `128`.
-      - (iii) The identity above in Lean. It needs a uniqueness (Sturm) argument for half-integral weight at level 128, for example after multiplying by `θ` to reach weight 2.
+      - (iii) Done 5 Dec 2026, with no Sturm bound (`Siegel/TunnellSeries.lean`, pushed fdf418b). `η(8τ)η(16τ) = (θ(τ) − θ(4τ))(θ(32τ) − θ(8τ)/2)` (`eta_eight_mul_eta_sixteen`). In series form it is `ψ(x)φ(−x) = P(x)P(x²)` at `x = q⁸`, the product of Gauss's two identities already in the corpus: `ψ(x)P(x) = P(x²)²` (S56 `psiT_mul_pent`) and `P(x)² = P(x²)φ(−x)` (S54 `pent_sq_eq_thetaS`). Two lattice embeddings turn `ψ` and `φ(−x)` into thetas: odd squares, `φ(x) − φ(x⁴) = 2xψ(x⁸)`, and the sign twist, `2φ(x⁴) − φ(x) = φ(−x)`. Then:
+        - Tunnell's forms are theta products: `η(8τ)η(16τ)θ(2mτ) = (θ(τ) − θ(4τ))θ(2mτ)(θ(32τ) − θ(8τ)/2)` (`tunnell_eq_theta`), with integer `q`-expansions (`hasSum_tunnellSeries`).
+        - The counts: for odd `n`, `2cₙ = 2·#{x² + 2my² + 32z² = n} − #{x² + 2my² + 8z² = n}` on `ℤ³` (`two_mul_coeff_tunnellSeries`), so `cₙ = 0` exactly when Tunnell's condition holds (`coeff_tunnellSeries_eq_zero_iff`). For odd squarefree `n`, `m = 1` is the case of `n` and `m = 2` the case of `2n`.
+        - Not here: Waldspurger (`cₙ²` against `L(Eₙ, 1)`) and Coates–Wiles. So the analytic side of Tunnell's criterion is in Lean, and the bridge to congruent numbers is not.
       - (iv) A Jacobi form of weight 2 and index 37 (HODGE-STATUS J). Its `h` would satisfy `HalfIntegralLaw 148 3 1`, the law of Gross's ternary theta differences, but no such `φ` is constructed.
   - Stage 5: Kohnen's `S⁺_{k−1/2} ≅ S_{2k−2}` (large).
   - Modular forms of weight `k − 1/2` on `Γ₀(4)`, built on Tau Ceti's theta multiplier (`TauCeti/NumberTheory/ModularForms/JacobiTheta/Multiplier.lean`: `thetaAutomorphy`, its explicit formula and square law).

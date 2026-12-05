@@ -6424,6 +6424,35 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
     - Files open `scoped Real`. Without it `π` becomes an auto-bound variable, and the expansion hypothesis fails
       to unify (a `whnf` timeout, not a type error).
 
+38. Tunnell's forms as theta products (`Siegel/TunnellSeries.lean`; 5 Dec 2026; GENUS-TWO-GOALS P2 stage 4 (iii),
+    STRUCTURES 1.43, BSD-ALL-GENERA D).
+    - Plan: no Sturm bound. Write both sides as integer power series and use Gauss's two product identities.
+      1. `psiT_mul_thetaS`: `ψ(x)φ(−x) = P(x)P(x²)`. Cancel `P` (`pentagonalSeries_ne_zero`) and
+         `linear_combination thetaS * psiT_mul_pent - expand 2 P * pent_sq_eq_thetaS`.
+      2. `expand_four_phi`: `φ(x⁴) = ser sq [t even]`, by `ser_embed` along `t ↦ 2t` (S69 `F1Lattice`).
+      3. `phi_sub_expand_four`: `φ(x) − φ(x⁴) = X·expand 4 psi`, by `ser_sub` and `ser_embed` along
+         `u ↦ 2u + 1`; the fibres of `1 + 4u(u + 1)` are finite via `finFib_mul … (N − 1)`.
+      4. `two_expand_four_phi_sub`: `2φ(x⁴) − φ(x) = thetaS`, weights `2[t even] − 1 = (−1)^t` by
+         `Int.negOnePow_even`/`_odd`.
+      5. `tunnell_series`: `(φ − φ(x⁴))(2φ(x³²) − φ(x⁸)) = 2X·P(x⁸)P(x¹⁶)`. Use `psi_eq_two_psiTwo`,
+         `expand_mul` for `expand 4 ∘ expand 2 = expand 8` and `expand 16 = expand 8 ∘ expand 2`, `expand_C`,
+         then `linear_combination (C 2 * X) * (expand 8 of step 1)`.
+      6. On the disc: `Rep` for each factor (`rep_phi`, `rep_expand`, `Rep.euler`, `Rep.var`, `rep_const`, and a
+         local `rep_sub` from `rep_add` and `C (−1)`), then `rep_eq_of_eq`.
+      7. On `ℍ`: `phiFun (q^m) = θ(mτ)` from `phiFun_qParam` at `mτ`; `η(8τ)η(16τ) = q∏∏` from
+         `eta_natCast_mul` and `qParam 24 (8τ)·qParam 24 (16τ) = q`.
+      8. Counts: `2·tunnellSeries m = 2φ·φ(x^{2m})φ(x³²) − φ·φ(x^{2m})φ(x⁸) − expand 2 (…)` (from step 5
+         and the `expand_mul` splittings). At odd `n` the last term has coefficient 0
+         (`coeff_expand_of_not_dvd`). The first two are ternary counts by `ser_mul` twice and `coeff_ser`
+         (`coeff_phi_mul_expand_mul_expand`).
+    - Pitfalls:
+      - `constantCoeff_pent` is ambiguous between `S56` and `Lattice`, so name it.
+      - In the second `ser_mul`, give the pair exponent `fun p : ℤ × ℤ ↦ a·sq p.1 + b·sq p.2` explicitly;
+        otherwise higher-order unification puts metavariables in place of `p.1`, `p.2`.
+      - `rw [← pow_one q]` rewrites every `q`. Prove `phiFun q = θ(τ)` separately with `simpa`.
+      - `etaQuotient` needs `open TauCeti.ModularForm`. `rep_add`/`rep_const` live in
+        `S56/CentralValue27FermatSeries.lean`, so import it.
+
 ## S73 (b): dyadic shell model — energy identity and the moment blow-up step (4 Dec 2026)
 
 File `tau-track/TauTrack/S73/DyadicShell.lean`. Model (Desnyansky–Novikov / Katz–Pavlović /

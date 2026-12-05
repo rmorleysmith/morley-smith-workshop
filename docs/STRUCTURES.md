@@ -1015,6 +1015,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `qser_cStar_smul`, `cStar_eq_zero`, `qser_cStar_fourierJacobi_smul`. `Siegel/HalfIntegralLaw.lean`:
   `HalfIntegralLaw` and its monoid laws, `thetaScaled_smul`, `halfIntegralLaw_of_integral`,
   `halfIntegralLaw_etaQuotient`, `halfIntegralLaw_chiTen`, Tunnell's four forms (GENUS-TWO-GOALS P2 stage 4).
+  `Siegel/TunnellSeries.lean` (5 Dec 2026): `eta_eight_mul_eta_sixteen`, `tunnell_eq_theta`,
+  `two_mul_coeff_tunnellSeries`, `coeff_tunnellSeries_eq_zero_iff`.
 - **Statement.**
   - `HalfIntegralLaw L n χ f`: `f(γz) = χ(d) j(γ, z)^n f(z)` on `Γ₀(L)`, with `j` the theta multiplier. Weight is
     `n/2`. Exponents add and characters multiply; sums with the same `(L, n, χ)` stay; `L ∣ L′` passes to `Γ₀(L′)`.
@@ -1032,15 +1034,21 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - the level-`4N` law from `2N` torsion values of `φ` and the square law, with no Weil representation;
   - Tunnell's laws from the eta-quotient monoid (S69 `EtaCharMul`, `docs/ETA-MONOID.md`) and the theta monoid, joined by
     `j² = (−1/d)(cz + d)`.
-  - Calibration (exact integers): `η(8z)η(16z)θ(2z) = (θ(z) − θ(4z))θ(2z)(θ(32z) − ½θ(8z))` up to `q⁴⁰⁰`, and its
-    Shimura lift (`t = 1`) is `η(4z)²η(8z)²` for `n < 40`. That is S54's form of `E_i: y² = x³ − x`, so
-    Tunnell's form sits over our level-32 CM triangle.
+  - Tunnell's forms are theta products, with no Sturm bound (Lean, 5 Dec 2026): `η(8τ)η(16τ) =
+    (θ(τ) − θ(4τ))(θ(32τ) − θ(8τ)/2)` is Gauss's `ψ(x)P(x) = P(x²)²` times Gauss's `P(x)² = P(x²)φ(−x)`, at
+    `x = q⁸`. The weight-one form of level 128 is then the signed binary theta series
+    `½Σ_{x odd, y} (−1)^y q^{x² + 8y²}`. Tunnell's counts follow: for odd `n`, `2cₙ = 2·#{x² + 2my² + 32z² = n} −
+    #{x² + 2my² + 8z² = n}`.
+  - Calibration (exact integers): the Shimura lift (`t = 1`) of `η(8z)η(16z)θ(2z)` is `η(4z)²η(8z)²` for `n < 40`.
+    That is S54's form of `E_i: y² = x³ − x`, so Tunnell's form sits over our level-32 CM triangle. The lift
+    formula is from memory.
 - **Could parallel.**
   - The monoid is the half-integral analogue of the eta monoid (key fact, 1 Dec 2026). Integral weight is the
     sub-monoid of even `n`. The square law is the map `n ↦ n + 2` given by multiplying by `θ²`, which is
     `(4, 2, (−1/·))`.
-  - The series identity in Lean: multiply by `θ` to reach weight 2 on `Γ₀(128)` and use a Sturm bound. That needs
-    the cusp conditions.
+  - `η(4z)η(8z)` is the weight-one form at `z/2`, so S54's `η(4z)²η(8z)²` is its square: the sign-weighted
+    quaternary theta series `¼Σ (−1)^{y+y′} q^{(x² + x′² + 8y² + 8y′²)/2}`, `x, x′` odd. This follows from the Lean
+    identity by `τ ↦ τ/2`; it is not stated in Lean, and not checked against the literature.
   - Gross's ternary forms for level 37 (HODGE-STATUS J) are `(148, 3, 1)` members once a general ternary theta law
     is proved (Poisson in three variables; `K12ThetaConst` has genus-`g` Poisson). The `h` of a Jacobi form of
     weight 2 and index 37 would be a member too (Gross–Kohnen–Zagier).
