@@ -1982,12 +1982,62 @@ The owner chose the genus-two option of §8.13 on 5 Dec 2026.
 - `σ` a ring map for a general λ-ring (only `ℤ[S]`, through Teichmüller vectors).
 - Symplectic against orthogonal is not visible in eigenvalue classes alone (both pair
   eigenvalues to the multiplier); S41's forms carry it. Only the diagonal torus is bridged, not
-  `Λ²g` for a general similitude `g`.
+  `Λ²g` for a general similitude `g` (done in §8.15).
 - No Siegel eigenform's Hecke eigenvalues are fed in: S66's `χ₁₀` is a Saito–Kurokawa lift, but
   Hub is not imported.
 
 **Next (proposal, not agreed).**
 - `Λ²g ω = ν(g)ω` for every similitude (`gᵀJ₄g = νJ₄`), extending S41's `act_omega`, so the
-  split `[q] + W` holds off the torus.
+  split `[q] + W` holds off the torus. Taken: §8.15.
+- With the owner's leave to import Hub, `eulerFactor_standard_sk` at `χ₁₀`.
+- P4 (parity), P5 (ζ-values) and Home from §8.12.
+
+### 8.15 Genus two off the torus: `Λ²g = [ν] + W` for every similitude (5 Dec 2026)
+
+The owner chose "split off the torus" from §8.14's Next on 5 Dec 2026.
+
+**Scan.** S41 `SymplecticOrthogonal.lean` (read): `mul_J4_mul_transpose`, `act_omega`,
+`det_eq_one_of_isSp`, `pf_act_of_isSp`, `pfPair_act_of_isSp`, `pfPair_act_omega`, all for
+`ν = 1`, through `mul_eq_one_comm`. Mathlib: `mul_adjugate`, `det_succ_row`,
+`charpoly_mul_comm`, `charpoly_diagonal`, `Monic.isRegular`,
+`mul_right_mem_nonZeroDivisors_eq_zero_iff`.
+
+**Lean: `S73/GenusTwoSplit.lean`** (standard axioms, no `sorry`). `IsGSp g ν` is `gᵀJ₄g = νJ₄`;
+`ν` is a non-zero-divisor where stated.
+- *Determinant*: `det_eq_sq_of_isGSp`, `det g = ν²`, from `Pf(gᵀJ₄g) = det g · Pf(J₄)`, with no
+  hypothesis on `ν`.
+- *Transpose*: `mul_J4_mul_transpose_of_isGSp`, `IsGSp.transpose`, `gJ₄gᵀ = νJ₄`. With
+  `B = −J₄gᵀJ₄`, `Bg = ν`; then `(gB − ν)g = 0`, multiply by the adjugate, and cancel
+  `det g = ν²`.
+- *The line*: `act_omega_of_isGSp`, `wedge2_mulVec_omega_of_isGSp`, **`Λ²g ω = νω`**.
+- *The form*: `pf_act_of_isGSp`, `pfPair_act_of_isGSp`, `Pf(Λ²g a) = ν²Pf(a)`.
+- *The quotient*: `pfPair_act_omega_of_isGSp`, `Pf(Λ²g a, ω) = νPf(a, ω)`;
+  `act_mem_perp_of_isGSp`, `ω^⊥` is stable.
+- *Characteristic polynomial*: `adapted`, `adaptedInv` (unimodular; columns `e₀, e₂, e₃, e₅,
+  e₁ − e₄` spanning `ω^⊥`, then `e₁`); `wedge2Perp g`, `Λ²g` on `ω^⊥`; `wedge2Adapted_last`, the
+  last row in that basis is `(0, …, 0, ν)`; **`charpoly_wedge2_of_isGSp`,
+  `χ(Λ²g) = (X − ν)χ(W)`**, over any commutative ring.
+- *Torus*: `charpoly_wedge2Perp_diagonal`, `χ(W)` has the roots `q, d₀d₁, d₀d₃, d₁d₂, d₂d₃`.
+- *Witness*: `isGSp_parabolic`, `[[1, S], [0, ν]]` with `S` symmetric is a similitude of
+  multiplier `ν`, not diagonal; an `example` checks `Λ²g ω = 2ω` over `ℤ` for one of them.
+
+**Reading.**
+- The split `λ²V = [q] + W` of §8.14 holds for every symplectic similitude, not only on the torus:
+  `ω` spans the line `[ν]`, `ω^⊥` carries the 5, and the 5 is an orthogonal similitude of
+  `(ω^⊥, Pf)` with multiplier `ν²`. This is `GSp(4) → GO(3, 2)`, the "genus two is orthogonal"
+  key fact for the whole group.
+- Over `ℤ`, with `ν = p` the multiplier of a Frobenius, the split is a filtration
+  `0 → ω^⊥ → Λ² → ℤ(ν) → 0`. The characteristic polynomial still factors, but `ω` maps to
+  `Pf(ω, ω) = −2` in the quotient, so `Λ² = ℤω ⊕ ω^⊥` holds only after inverting `2`. This is the
+  same `2` as in `eq_sum_perpBasis`.
+- *Classical.* `Λ²(4) = 1 ⊕ 5` for `GSp(4)` and `GSp(4) → GO(5)` (É. Cartan) `[memory]`; the
+  Pfaffian identity `det g = ν²` for similitudes `[memory]`.
+
+**Not done.**
+- The general fact that `χ(Λ²g)` is `λ²` of `χ(g)` for every `g` (here the torus and the
+  factor `X − ν`).
+- The spin double cover `GSpin(3, 2) → GSO(3, 2)`.
+
+**Next (proposal, not agreed).**
 - With the owner's leave to import Hub, `eulerFactor_standard_sk` at `χ₁₀`.
 - P4 (parity), P5 (ζ-values) and Home from §8.12.

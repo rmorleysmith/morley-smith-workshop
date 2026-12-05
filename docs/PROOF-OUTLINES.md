@@ -7592,6 +7592,33 @@ Done in Lean: all of the above, named in STRUCTURES 1.58–1.59.
 
 Done in Lean: all of the above, named in STRUCTURES 1.60.
 
+## S73 round 4: `Λ²g = [ν] + W` for every symplectic similitude (5 Dec 2026)
+
+`S73/GenusTwoSplit.lean`, S73-PLAN §8.15, STRUCTURES 1.61.
+
+1. **`det g = ν²`.** `act gᵀ ω = coords(gᵀJ₄g) = νω`, so S41's `pf_act` at `gᵀ` gives
+   `−det g = Pf(νω) = −ν²`.
+2. **`gJ₄gᵀ = νJ₄`.** `B = −J₄gᵀJ₄` has `Bg = ν` (use `J₄² = −1`). Then `(gB − ν)g = 0`;
+   multiplying by `adj g` gives `det g · (gB − ν) = 0`, and `det g = ν²` is a non-zero-divisor.
+   From `gB = ν`, `gJ₄gᵀJ₄ = −ν`; multiply by `−J₄`.
+3. **`Λ²g ω = νω`.** Step 2 is `IsGSp gᵀ ν`; apply step 1's first equation to `gᵀ`.
+4. **The form and the quotient.** Polarise `Pf(Λ²g a) = ν²Pf(a)`. Then
+   `ν·Pf(Λ²g a, ω) = Pf(Λ²g a, Λ²g ω) = ν²Pf(a, ω)`; cancel `ν`.
+5. **Adapted basis.** `a = a₀e₀ + a₂e₂ + a₃e₃ + a₅e₅ − a₄(e₁ − e₄) + (a₁ + a₄)e₁`, and
+   `a₁ + a₄ = Pf(a, ω)`. Both matrices have entries `0, ±1`; one product is checked entry by
+   entry, the other follows by `mul_eq_one_comm`.
+6. **Last row.** Row `5` of `adaptedInv · Λ²g · adapted` at column `j` is `Pf(Λ²g vⱼ, ω)` for the
+   column `vⱼ`; by step 4 it is `ν(vⱼ₁ + vⱼ₄)`, which is `ν` at `j = 5` and `0` otherwise.
+7. **`χ`.** Conjugation keeps `χ` (`charpoly_mul_comm`). Expand `det(X − T)` along the last row
+   (`det_succ_row`): only `(X − ν)` times the upper-left `5 × 5` minor survives, and that minor is
+   `charmatrix` of the submatrix.
+8. **Torus.** `χ(Λ²diag d) = ∏(X − d_{pI}d_{pJ})` with `d₀d₂ = d₁d₃ = q`; cancel the monic
+   `X − q`.
+9. **Witness.** `[[1, S], [0, ν]]ᵀ J₄ [[1, S], [0, ν]] = [[0, −ν], [ν, ν(S − Sᵀ)]] = νJ₄` for
+   symmetric `S`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.61.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

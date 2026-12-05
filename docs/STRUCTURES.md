@@ -1809,6 +1809,31 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *S66*: `χ₁₀` is a Saito–Kurokawa lift; its standard factor would be
     `eulerFactor_standard_sk`.
 
+### 1.61 `Λ²g = [ν] + W` for every symplectic similitude: `GSp(4) → GO(3, 2)` (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/GenusTwoSplit.lean` (S73-PLAN §8.15):
+  - `IsGSp`, `det_eq_sq_of_isGSp`, `mul_J4_mul_transpose_of_isGSp`, `IsGSp.transpose`;
+  - `act_omega_of_isGSp`, `wedge2_mulVec_omega_of_isGSp`, `pf_act_of_isGSp`,
+    `pfPair_act_of_isGSp`, `pfPair_act_omega_of_isGSp`, `act_mem_perp_of_isGSp`;
+  - `adapted`, `adaptedInv`, `wedge2Adapted`, `wedge2Perp`, `wedge2Adapted_last`,
+    `charpoly_wedge2_of_isGSp`, `charpoly_wedge2Perp_diagonal`;
+  - `isGSp_parabolic` (witness).
+- **Statement.** If `gᵀJ₄g = νJ₄` then `det g = ν²`. If moreover `ν` is a non-zero-divisor (`ν = p`
+  over `ℤ` is allowed): `gJ₄gᵀ = νJ₄`, `Λ²g ω = νω`, `Pf(Λ²g a, Λ²g b) = ν²Pf(a, b)`,
+  `Pf(Λ²g a, ω) = νPf(a, ω)`, and `χ(Λ²g) = (X − ν)χ(Λ²g|_{ω^⊥})`. On the torus
+  `χ(Λ²g|_{ω^⊥})` has the roots `q` and `V₁V₂`.
+- **Classical link.** Our links reaching classical results:
+  - `Λ²(4) = 1 ⊕ 5` and `GSp(4) → GO(5)` (É. Cartan) `[memory]`, for the whole group.
+  - `det g = ν²` for symplectic similitudes, by the Pfaffian `[memory]`.
+  - Our route: S41's Plücker coordinates, with the adjugate in place of an inverse, and a
+    unimodular basis adapted to `ω^⊥`, so the factorisation holds over `ℤ`.
+- **Could parallel.**
+  - *Genus two is orthogonal* (key fact), now for all of `GSp(4)`, not only its torus (1.60).
+  - *The `2`*: over `ℤ` the split is a filtration with quotient `ℤ(ν)`, and `ω ↦ −2`. This is
+    the same `2` that `eq_sum_perpBasis` divides by, and the index of `ℤω ⊕ ω^⊥` in `Λ²ℤ⁴`.
+  - *Frobenius*: for an abelian surface over `𝔽_p`, `g = Frob` on `H¹` has `ν = p`, and the
+    theorem gives `det(1 − Frob X | H²) = (1 − pX)·det(1 − Frob X | W)` integrally.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
