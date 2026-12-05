@@ -10,6 +10,50 @@ import TauCeti.FieldTheory.Galois.Restriction
 
 /-!
 # Herbrand bounds the Selmer groups (S74 §3g)
+
+Let `F₀ / ℚ` be abelian, totally complex, inside `ℚˢ = SeparableClosure ℚ`, and `χ` a character of
+`Gal(F₀/ℚ)` with values in a field `κ`. Inflate it to `ψ̃ = χ ∘ res` on `G_ℚ`. A continuous cocycle
+`z` of `G_{ℚ,S}` with coefficients `κ(ψ)`, `ψ` lifting `ψ̃`, that is **locally trivial at every place
+of `S`** is a coboundary, provided the `χ`-part of the class group of `F₀` vanishes
+(`H1_eq_zero_of_locallyTrivial`). The proof:
+
+1. On `N = Gal(ℚˢ/F₀)` the character is trivial, so `z` is a homomorphism there, and it is
+   `ψ̃`-equivariant under conjugation (`cocycle_conj_of_eq_one`).
+2. Its kernel `cocycleKer` is open and normal in `G_ℚ`; the fixed field `L₀ = cocycleField` is finite
+   Galois over `ℚ`, contains `F₀`, and `Gal(L₀/F₀)` is abelian (`isMulCommutative_cocycleField`).
+3. `L₀ / F₀` is unramified everywhere: at `v ∉ S` because `L₀ ⊆ ℚ_S`; at `v ∈ S` because local
+   triviality makes the decomposition group trivial (`eq_one_of_mem_stabilizer`, through TauCeti's
+   description of the stabiliser by `absoluteGaloisGroupMap`); at the infinite places because `F₀` is
+   totally complex. So the modulus `1` is admissible (`isAdmissibleModulus_one_of_locallyTrivial`).
+4. The Artin map `Cl(F₀) ↠ Gal(L₀/F₀)` turns `z|_N` into a `χ`-equivariant additive map
+   `Cl(F₀) → κ` (`ClassArtin`), which is zero by hypothesis. So `z = 0` on `N`
+   (`eq_zero_of_mem_fixingSubgroup_of_locallyTrivial`).
+5. A cocycle vanishing on a normal subgroup containing all commutators, with `ψ(δ) ≠ 1` for some
+   `δ`, is the coboundary of `z(δ)/(ψ(δ) − 1)` (`exists_eq_coboundary_of_eq_zero`).
+
+**The index bound** (`natCard_selmerH1_le_of_herbrand`). Relaxing the strict condition at one place
+`v₀` of `S` costs at most `#H¹(ℚ_{v₀}, κ(ψ))` (`natCard_selmerH1_le` in `LocalOrder`), so
+
+  `#Sel ≤ #Sel_{strict at S} · #H¹(ℚ_{v₀}) = #H¹(ℚ_{v₀})`.
+
+`natCard_selmerH1_le_cycloPow` specialises to `ψ = ω^j`, `j` odd, `F₀ = ℚ(μ_ℓ)`, using the local
+compatibility `ψ ∘ ι_v = ω^j` on `G_{ℚ_v}` (`comp_localToGaloisGroupS_eq_cycloPow`). A nonzero class
+then pins the order: `H¹` is killed by `ℓ`, so `#Sel = ℓ` (`natCard_selmerH1_eq_of_mem`).
+
+**Examples** (`S = {q, ℓ}`; the Ribet classes of `5.4.a.a` mod 13 and `11.4.a.a` mod 61):
+
+* `natCard_selmerH1_five_four_three`: `𝔽₁₃(ω³)`, relaxed at 13; at 5 the local `H¹` is zero.
+* `natCard_selmerH1_five_four_nine`: `𝔽₁₃(ω⁹) = 𝔽₁₃(ω⁻³)`, strict at 13, relaxed at 5.
+* `natCard_selmerH1_eleven_four_three`: `𝔽₆₁(ω³)`, relaxed at 61; at 11 the local `H¹` is zero.
+* `natCard_selmerH1_eleven_four_fiftySeven`: `𝔽₆₁(ω⁵⁷) = 𝔽₆₁(ω⁻³)`, strict at 61, relaxed at 11.
+
+Each Selmer group has at most `ℓ` elements, and exactly `ℓ` once it contains a nonzero class. The
+class-group input is `Herbrand.lean` (Stickelberger kills the `ω^{±3}` eigenspaces).
+
+Classical: Herbrand (1932) and Ribet (1976) for the eigenspaces and the converse; Washington,
+*Cyclotomic fields*, §6.2–6.3 `[memory]`; the Selmer-group comparison is the Greenberg–Wiles
+pattern (Wiles 1995, Prop. 1.6; Darmon–Diamond–Taylor Thm 2.19 `[memory]`), here only in the
+one-place-relaxed inequality form. Artin reciprocity for `L₀ / F₀` is TauCeti's.
 -/
 
 open NumberField TauCeti TauCeti.ClassFieldTheory TauCeti.RestrictedRamification
@@ -669,5 +713,267 @@ theorem natCard_selmerH1_le_of_herbrand
   exact hle
 
 end SelmerOrder
+
+/-! ## Exact orders: `5.4.a.a` mod 13 and `11.4.a.a` mod 61 -/
+
+section CycloSelmer
+
+local notation "Ω" => SeparableClosure ℚ
+
+/-- `#H¹(D, κ(ψ))` depends only on `ψ`. -/
+theorem natCard_H1_charMod_congr {D : Type} [Group D] [TopologicalSpace D] {κ : Type} [Field κ]
+    {ψ₁ ψ₂ : D →* κ} [ContinuousSMul D (CharMod ψ₁)] [ContinuousSMul D (CharMod ψ₂)]
+    (h : ψ₁ = ψ₂) : Nat.card (H1 D (CharMod ψ₁)) = Nat.card (H1 D (CharMod ψ₂)) := by
+  subst h
+  rfl
+
+/-- `H¹(G, κ(ψ))` is killed by the characteristic `ℓ` of `κ`. -/
+theorem nsmul_H1_charMod_eq_zero {G : Type} [Group G] [TopologicalSpace G] {κ : Type} [Field κ]
+    (ℓ : ℕ) [CharP κ ℓ] {ψ : G →* κ} [ContinuousSMul G (CharMod ψ)] (c : H1 G (CharMod ψ)) :
+    ℓ • c = 0 := by
+  obtain ⟨z, rfl⟩ := QuotientAddGroup.mk_surjective c
+  have hz : ℓ • z = 0 := by
+    refine Subtype.ext (funext fun g ↦ ?_)
+    have key (x : κ) : ℓ • x = 0 := by rw [nsmul_eq_mul, CharP.cast_eq_zero, zero_mul]
+    exact key (z.1 g)
+  rw [← QuotientAddGroup.mk_nsmul, hz, QuotientAddGroup.mk_zero]
+
+/-- A finite group of prime exponent `ℓ` with a nonzero element and at most `ℓ` elements has
+exactly `ℓ`. -/
+theorem natCard_eq_of_le_of_ne_zero {A : Type*} [AddGroup A] [Finite A] {ℓ : ℕ} (hℓ : ℓ.Prime)
+    (hexp : ∀ a : A, ℓ • a = 0) (hle : Nat.card A ≤ ℓ) {a : A} (ha : a ≠ 0) : Nat.card A = ℓ := by
+  have hord : addOrderOf a = ℓ :=
+    (hℓ.eq_one_or_self_of_dvd _ (addOrderOf_dvd_of_nsmul_eq_zero (hexp a))).resolve_left
+      fun h ↦ ha (AddMonoid.addOrderOf_eq_one_iff.1 h)
+  have hdvd : ℓ ∣ Nat.card A := hord ▸ addOrderOf_dvd_natCard a
+  exact le_antisymm hle (Nat.le_of_dvd Nat.card_pos hdvd)
+
+/-- **A nonzero class pins the order.** If a Selmer group with `𝔽_ℓ` coefficients has at most `ℓ`
+elements and contains a nonzero class, it has exactly `ℓ`. -/
+theorem natCard_selmerH1_eq_of_mem {G : Type} [Group G] [TopologicalSpace G] {ℓ : ℕ}
+    [Fact ℓ.Prime] {ψ : G →* ZMod ℓ} [ContinuousSMul G (CharMod ψ)] [Finite (H1 G (CharMod ψ))]
+    {V : Type*} {Dv : V → Type} [∀ v, Group (Dv v)] [∀ v, TopologicalSpace (Dv v)]
+    {ι : ∀ v, Dv v →ₜ* G} {L : ∀ v, AddSubgroup (H1 (Dv v) (CharMod (ψ.comp (ι v : Dv v →* G))))}
+    (hle : Nat.card (selmerH1 ψ ι L) ≤ ℓ) {c : H1 G (CharMod ψ)} (hc : c ∈ selmerH1 ψ ι L)
+    (hc0 : c ≠ 0) : Nat.card (selmerH1 ψ ι L) = ℓ :=
+  natCard_eq_of_le_of_ne_zero Fact.out (fun a ↦ Subtype.ext (nsmul_H1_charMod_eq_zero (κ := ZMod ℓ) ℓ a.1)) hle
+    (a := ⟨c, hc⟩) fun h ↦ hc0 (congrArg Subtype.val h)
+
+/-- Every rational prime is the generator of a height-one prime of `𝓞 ℚ`. -/
+theorem exists_natGenerator_eq {p : ℕ} (hp : p.Prime) :
+    ∃ v : HeightOneSpectrum (𝓞 ℚ), Rat.HeightOneSpectrum.natGenerator v = p :=
+  ⟨Rat.HeightOneSpectrum.primesEquiv.symm ⟨p, hp⟩,
+    Rat.HeightOneSpectrum.natGenerator_primesEquiv_symm _⟩
+
+/-- `S = {q, ℓ}` is finite. -/
+theorem finite_of_forall_natGenerator {S : Set (HeightOneSpectrum (𝓞 ℚ))} {q ℓ : ℕ}
+    (hS : ∀ v, v ∈ S ↔ Rat.HeightOneSpectrum.natGenerator v = q ∨
+      Rat.HeightOneSpectrum.natGenerator v = ℓ) : S.Finite :=
+  ((Set.toFinite ({q, ℓ} : Set ℕ)).preimage
+    Rat.HeightOneSpectrum.natGenerator_injective.injOn).subset fun v hv ↦ by
+      simpa using (hS v).1 hv
+
+variable (S : Set (HeightOneSpectrum (𝓞 ℚ)))
+
+local notation "G_S" => galoisGroupS ℚ (SeparableClosure ℚ) S
+
+/-- **The cyclotomic case of the index bound.** Let `ψ = ω^j` on `G_{ℚ,S}` with `j` odd, `ℓ > 2`
+prime and `ℓ ∈ S`. If the `ω^j`-part of the class group of `ℚ(μ_ℓ)` vanishes, then a Selmer group
+strict at every place of `S` other than `v₀` has at most `#H¹(ℚ_{v₀}, 𝔽_ℓ(ω^j))` elements. -/
+theorem natCard_selmerH1_le_cycloPow {ℓ : ℕ} [hℓp : Fact ℓ.Prime] (hℓ : 2 < ℓ) {j : ℕ}
+    (hj : Odd j)
+    (hHerb : ∀ (K : Type) [Field K] [NumberField K] [IsCyclotomicExtension {ℓ} ℚ K]
+      (f : Additive (ClassGroup (𝓞 K)) →+ ZMod ℓ),
+      (∀ (σ : K ≃ₐ[ℚ] K) (I : (Ideal (𝓞 K))⁰),
+        f (Additive.ofMul (ClassGroup.mk0 ⟨σ • I.1, smul_mem_nonZeroDivisors_ideal σ I.2⟩)) =
+          cycloGalPow ℓ K j σ * f (Additive.ofMul (ClassGroup.mk0 I))) → f = 0)
+    (hSfin : S.Finite) (hℓS : ∀ v, v ∉ S → Rat.HeightOneSpectrum.natGenerator v ≠ ℓ)
+    {ψ : G_S →* ZMod ℓ} [ContinuousSMul G_S (CharMod ψ)]
+    (hψ : ∀ g, ψ (restrictionS ℚ Ω S g) = cycloPow ℚ ℓ (ZMod ℓ) j g)
+    (τ : ∀ v, SepClosureEmb ℚ v)
+    (L : ∀ v, AddSubgroup (H1 (AbsoluteGaloisGroup (v.adicCompletion ℚ))
+      (CharMod (ψ.comp (localToGaloisGroupS ℚ S v (τ v) :
+        AbsoluteGaloisGroup (v.adicCompletion ℚ) →* G_S)))))
+    (v₀ : HeightOneSpectrum (𝓞 ℚ)) (hL : ∀ v ∈ S, v ≠ v₀ → L v = ⊥)
+    (h₀ : Nat.card (H1 (AbsoluteGaloisGroup (v₀.adicCompletion ℚ))
+      (CharMod (cycloPow (v₀.adicCompletion ℚ) ℓ (ZMod ℓ) j))) ≠ 0) :
+    Nat.card (selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L) ≤
+      Nat.card (H1 (AbsoluteGaloisGroup (v₀.adicCompletion ℚ))
+        (CharMod (cycloPow (v₀.adicCompletion ℚ) ℓ (ZMod ℓ) j))) := by
+  classical
+  have : NeZero ℓ := ⟨hℓp.out.ne_zero⟩
+  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot Ω ℓ
+  let F₀ : IntermediateField ℚ Ω := IntermediateField.adjoin ℚ {ζ}
+  have : IsCyclotomicExtension {ℓ} ℚ F₀ := hζ.intermediateField_adjoin_isCyclotomicExtension ℚ
+  have : NumberField F₀ := IsCyclotomicExtension.numberField {ℓ} ℚ F₀
+  have : IsGalois ℚ F₀ := IsCyclotomicExtension.isGalois {ℓ} ℚ F₀
+  have : IsTotallyComplex F₀ := IsCyclotomicExtension.Rat.isTotallyComplex F₀ hℓ
+  have : IsMulCommutative (F₀ ≃ₐ[ℚ] F₀) := IsCyclotomicExtension.isMulCommutative {ℓ} ℚ F₀
+  let χ := cycloGalPow ℓ F₀ j
+  have hinfl (g : AbsoluteGaloisGroup ℚ) : inflChar F₀ χ g = cycloPow ℚ ℓ (ZMod ℓ) j g := by
+    rw [inflChar_apply, cycloPow_apply, cycloCharIn_apply, cycloCharMod_eq_galEquivZMod F₀,
+      ZMod.natCast_zmod_val]
+    simp [χ, cycloGalPow]
+  have hψ' (g : AbsoluteGaloisGroup ℚ) : ψ (restrictionS ℚ Ω S g) = inflChar F₀ χ g :=
+    (hψ g).trans (hinfl g).symm
+  obtain ⟨σ, hσ⟩ := (galEquivZMod ℓ F₀).surjective (-1)
+  have hδ : inflChar F₀ χ (σ.liftNormal Ω) ≠ 1 := by
+    have : Fact (2 < ℓ) := ⟨hℓ⟩
+    rw [inflChar_apply, σ.restrict_liftNormal Ω]
+    simpa [χ, cycloGalPow, hσ, hj.neg_one_pow] using ZMod.neg_one_ne_one
+  have hF₀S : F₀ ≤ maxUnramifiedOutside ℚ Ω S :=
+    le_maxUnramifiedOutside_iff.2 fun v hv Q _ _ ↦
+      IsCyclotomicExtension.isUnramifiedAt_of_natCast_notMem F₀ ℓ
+        (natCast_notMem_asIdeal_rat hℓp.out (hℓS v hv)) Q
+  have := finite_H1_charMod_rat S hSfin ψ
+  have hcard := natCard_H1_charMod_congr (comp_localToGaloisGroupS_eq_cycloPow S hψ v₀ (τ v₀))
+  have : Finite (H1 (AbsoluteGaloisGroup (v₀.adicCompletion ℚ))
+      (CharMod (ψ.comp (localToGaloisGroupS ℚ S v₀ (τ v₀) :
+        AbsoluteGaloisGroup (v₀.adicCompletion ℚ) →* G_S)))) :=
+    Nat.finite_of_card_ne_zero (hcard ▸ h₀)
+  rw [← hcard]
+  exact natCard_selmerH1_le_of_herbrand S (χ := χ) (fun f hf ↦ hHerb F₀ f hf) hF₀S hψ' hδ τ L v₀ hL
+
+end CycloSelmer
+
+/-! ### The four examples -/
+
+section Examples
+
+local notation "Ω" => SeparableClosure ℚ
+
+local notation "natGen" => Rat.HeightOneSpectrum.natGenerator
+
+local instance factPrimeThirteenSelmer : Fact (Nat.Prime 13) := ⟨by norm_num⟩
+local instance factPrimeSixtyOneSelmer : Fact (Nat.Prime 61) := ⟨by norm_num⟩
+
+variable (S : Set (HeightOneSpectrum (𝓞 ℚ)))
+
+local notation "G_S" => galoisGroupS ℚ (SeparableClosure ℚ) S
+
+/-- A local condition at a place where `H¹` has one element is `⊥`. -/
+theorem eq_bot_of_natCard_H1_eq_one {ℓ : ℕ} [Fact ℓ.Prime] {ψ : G_S →* ZMod ℓ}
+    [ContinuousSMul G_S (CharMod ψ)] {j : ℕ} (hψ : ∀ g, ψ (restrictionS ℚ Ω S g) = cycloPow ℚ ℓ (ZMod ℓ) j g)
+    (v : HeightOneSpectrum (𝓞 ℚ)) (τ : SepClosureEmb ℚ v)
+    (h1 : Nat.card (H1 (AbsoluteGaloisGroup (v.adicCompletion ℚ))
+      (CharMod (cycloPow (v.adicCompletion ℚ) ℓ (ZMod ℓ) j))) = 1)
+    (L : AddSubgroup (H1 (AbsoluteGaloisGroup (v.adicCompletion ℚ))
+      (CharMod (ψ.comp (localToGaloisGroupS ℚ S v τ :
+        AbsoluteGaloisGroup (v.adicCompletion ℚ) →* G_S))))) : L = ⊥ := by
+  have hc := (natCard_H1_charMod_congr (comp_localToGaloisGroupS_eq_cycloPow S hψ v τ)).trans h1
+  have : Subsingleton (H1 (AbsoluteGaloisGroup (v.adicCompletion ℚ))
+      (CharMod (ψ.comp (localToGaloisGroupS ℚ S v τ :
+        AbsoluteGaloisGroup (v.adicCompletion ℚ) →* G_S)))) :=
+    (Nat.card_eq_one_iff_unique.1 hc).1
+  exact AddSubgroup.eq_bot_of_subsingleton L
+
+/-- **`5.4.a.a` mod 13, the `χ̄³ = ω³` side.** With `S = {5, 13}` and any local conditions (at `5`
+they are forced to be zero), the Selmer group of `𝔽₁₃(ω³)` has at most `13` elements, and exactly
+`13` once it contains a nonzero class (the Ribet class). -/
+theorem natCard_selmerH1_five_four_three
+    (hS : ∀ v, v ∈ S ↔ natGen v = 5 ∨ natGen v = 13) {ψ : G_S →* ZMod 13}
+    [ContinuousSMul G_S (CharMod ψ)]
+    (hψ : ∀ g, ψ (restrictionS ℚ Ω S g) = cycloPow ℚ 13 (ZMod 13) 3 g) (τ : ∀ v, SepClosureEmb ℚ v)
+    (L : ∀ v, AddSubgroup (H1 (AbsoluteGaloisGroup (v.adicCompletion ℚ))
+      (CharMod (ψ.comp (localToGaloisGroupS ℚ S v (τ v) :
+        AbsoluteGaloisGroup (v.adicCompletion ℚ) →* G_S))))) :
+    Nat.card (selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L) ≤ 13 ∧
+      ∀ c ∈ selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L, c ≠ 0 →
+        Nat.card (selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L) = 13 := by
+  have hSfin := finite_of_forall_natGenerator hS
+  have := finite_H1_charMod_rat S hSfin ψ
+  obtain ⟨v₀, hv₀⟩ := exists_natGenerator_eq (p := 13) (by norm_num)
+  have h13 := (natCard_H1_ell13_cycloPow v₀ hv₀).1
+  have hle : Nat.card (selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L) ≤ 13 := by
+    refine (natCard_selmerH1_le_cycloPow S (by norm_num) (by decide)
+      (fun K _ _ _ f hf ↦ cyclotomic13_eigen_eq_zero (Or.inl rfl) f hf) hSfin
+      (fun v hv h ↦ hv ((hS v).2 (Or.inr h))) hψ τ L v₀ (fun v hv hne ↦ ?_) (by rw [h13]; norm_num)).trans h13.le
+    have h5 : natGen v = 5 := ((hS v).1 hv).resolve_right fun h ↦
+      hne (Rat.HeightOneSpectrum.natGenerator_injective (h.trans hv₀.symm))
+    exact eq_bot_of_natCard_H1_eq_one S hψ v (τ v) (natCard_H1_q5_cycloPow_three v h5) (L v)
+  exact ⟨hle, fun c hc hc0 ↦ natCard_selmerH1_eq_of_mem hle hc hc0⟩
+
+/-- **`5.4.a.a` mod 13, the `χ̄⁻³ = ω⁹` side.** With `S = {5, 13}` and local conditions strict at
+`13`, the Selmer group of `𝔽₁₃(ω⁹)` has at most `13` elements, and exactly `13` once it contains a
+nonzero class. -/
+theorem natCard_selmerH1_five_four_nine
+    (hS : ∀ v, v ∈ S ↔ natGen v = 5 ∨ natGen v = 13) {ψ : G_S →* ZMod 13}
+    [ContinuousSMul G_S (CharMod ψ)]
+    (hψ : ∀ g, ψ (restrictionS ℚ Ω S g) = cycloPow ℚ 13 (ZMod 13) 9 g) (τ : ∀ v, SepClosureEmb ℚ v)
+    (L : ∀ v, AddSubgroup (H1 (AbsoluteGaloisGroup (v.adicCompletion ℚ))
+      (CharMod (ψ.comp (localToGaloisGroupS ℚ S v (τ v) :
+        AbsoluteGaloisGroup (v.adicCompletion ℚ) →* G_S)))))
+    (hL : ∀ v, natGen v = 13 → L v = ⊥) :
+    Nat.card (selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L) ≤ 13 ∧
+      ∀ c ∈ selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L, c ≠ 0 →
+        Nat.card (selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L) = 13 := by
+  have hSfin := finite_of_forall_natGenerator hS
+  have := finite_H1_charMod_rat S hSfin ψ
+  obtain ⟨v₀, hv₀⟩ := exists_natGenerator_eq (p := 5) (by norm_num)
+  have h5 := (natCard_H1_q5_cycloPow_nine v₀ hv₀).1
+  have hle : Nat.card (selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L) ≤ 13 := by
+    exact (natCard_selmerH1_le_cycloPow S (by norm_num) (by decide)
+      (fun K _ _ _ f hf ↦ cyclotomic13_eigen_eq_zero (Or.inr rfl) f hf) hSfin
+      (fun v hv h ↦ hv ((hS v).2 (Or.inr h))) hψ τ L v₀
+      (fun v hv hne ↦ hL v (((hS v).1 hv).resolve_left fun h ↦
+        hne (Rat.HeightOneSpectrum.natGenerator_injective (h.trans hv₀.symm))))
+      (by rw [h5]; norm_num)).trans h5.le
+  exact ⟨hle, fun c hc hc0 ↦ natCard_selmerH1_eq_of_mem hle hc hc0⟩
+
+/-- **`11.4.a.a` mod `(61, √3 − 8)`, the `χ̄³ = ω³` side.** With `S = {11, 61}` and any local
+conditions (at `11` they are forced to be zero), the Selmer group of `𝔽₆₁(ω³)` has at most `61`
+elements, and exactly `61` once it contains a nonzero class. -/
+theorem natCard_selmerH1_eleven_four_three
+    (hS : ∀ v, v ∈ S ↔ natGen v = 11 ∨ natGen v = 61) {ψ : G_S →* ZMod 61}
+    [ContinuousSMul G_S (CharMod ψ)]
+    (hψ : ∀ g, ψ (restrictionS ℚ Ω S g) = cycloPow ℚ 61 (ZMod 61) 3 g) (τ : ∀ v, SepClosureEmb ℚ v)
+    (L : ∀ v, AddSubgroup (H1 (AbsoluteGaloisGroup (v.adicCompletion ℚ))
+      (CharMod (ψ.comp (localToGaloisGroupS ℚ S v (τ v) :
+        AbsoluteGaloisGroup (v.adicCompletion ℚ) →* G_S))))) :
+    Nat.card (selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L) ≤ 61 ∧
+      ∀ c ∈ selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L, c ≠ 0 →
+        Nat.card (selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L) = 61 := by
+  have hSfin := finite_of_forall_natGenerator hS
+  have := finite_H1_charMod_rat S hSfin ψ
+  obtain ⟨v₀, hv₀⟩ := exists_natGenerator_eq (p := 61) (by norm_num)
+  have h61 := (natCard_H1_ell61_cycloPow v₀ hv₀).1
+  have hle : Nat.card (selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L) ≤ 61 := by
+    refine (natCard_selmerH1_le_cycloPow S (by norm_num) (by decide)
+      (fun K _ _ _ f hf ↦ cyclotomic61_eigen_eq_zero (Or.inl rfl) f hf) hSfin
+      (fun v hv h ↦ hv ((hS v).2 (Or.inr h))) hψ τ L v₀ (fun v hv hne ↦ ?_) (by rw [h61]; norm_num)).trans h61.le
+    have h11 : natGen v = 11 := ((hS v).1 hv).resolve_right fun h ↦
+      hne (Rat.HeightOneSpectrum.natGenerator_injective (h.trans hv₀.symm))
+    exact eq_bot_of_natCard_H1_eq_one S hψ v (τ v) (natCard_H1_q11_cycloPow_three v h11) (L v)
+  exact ⟨hle, fun c hc hc0 ↦ natCard_selmerH1_eq_of_mem hle hc hc0⟩
+
+/-- **`11.4.a.a` mod `(61, √3 − 8)`, the `χ̄⁻³ = ω⁵⁷` side.** With `S = {11, 61}` and local
+conditions strict at `61`, the Selmer group of `𝔽₆₁(ω⁵⁷)` has at most `61` elements, and exactly
+`61` once it contains a nonzero class. -/
+theorem natCard_selmerH1_eleven_four_fiftySeven
+    (hS : ∀ v, v ∈ S ↔ natGen v = 11 ∨ natGen v = 61) {ψ : G_S →* ZMod 61}
+    [ContinuousSMul G_S (CharMod ψ)]
+    (hψ : ∀ g, ψ (restrictionS ℚ Ω S g) = cycloPow ℚ 61 (ZMod 61) 57 g)
+    (τ : ∀ v, SepClosureEmb ℚ v)
+    (L : ∀ v, AddSubgroup (H1 (AbsoluteGaloisGroup (v.adicCompletion ℚ))
+      (CharMod (ψ.comp (localToGaloisGroupS ℚ S v (τ v) :
+        AbsoluteGaloisGroup (v.adicCompletion ℚ) →* G_S)))))
+    (hL : ∀ v, natGen v = 61 → L v = ⊥) :
+    Nat.card (selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L) ≤ 61 ∧
+      ∀ c ∈ selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L, c ≠ 0 →
+        Nat.card (selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L) = 61 := by
+  have hSfin := finite_of_forall_natGenerator hS
+  have := finite_H1_charMod_rat S hSfin ψ
+  obtain ⟨v₀, hv₀⟩ := exists_natGenerator_eq (p := 11) (by norm_num)
+  have h11 := (natCard_H1_q11_cycloPow_fiftySeven v₀ hv₀).1
+  have hle : Nat.card (selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L) ≤ 61 := by
+    exact (natCard_selmerH1_le_cycloPow S (by norm_num) (by decide)
+      (fun K _ _ _ f hf ↦ cyclotomic61_eigen_eq_zero (Or.inr rfl) f hf) hSfin
+      (fun v hv h ↦ hv ((hS v).2 (Or.inr h))) hψ τ L v₀
+      (fun v hv hne ↦ hL v (((hS v).1 hv).resolve_left fun h ↦
+        hne (Rat.HeightOneSpectrum.natGenerator_injective (h.trans hv₀.symm))))
+      (by rw [h11]; norm_num)).trans h11.le
+  exact ⟨hle, fun c hc hc0 ↦ natCard_selmerH1_eq_of_mem hle hc hc0⟩
+
+end Examples
 
 end TauTrack.GaloisSelmer
