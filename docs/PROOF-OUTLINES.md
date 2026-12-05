@@ -7557,6 +7557,26 @@ Done in Lean: all of the above, named in STRUCTURES 1.55.
 31. **Inflation and finiteness.** On `G_K` use `σ ∘ res` (`ρ g P = P σ(res g)` from `galRepS_resS`); a splitting of
     `σ ∘ res` splits `σ` (surjectivity). Finite: `finite_H1_galoisGroupS` and `Finite.of_equiv` along
     `explicitH1AddEquivContinuousCohomology`.
+32. **Local restriction** (`Selmer.lean`). `charLocalRes ψ ι := explicitMap1 … ι (AddMonoidHom.id κ)`; the compatibility
+    `f(ι d • m) = d • f m` is `rfl`. `ContinuousSMul D (CharMod (ψ.comp ι))`: compose `continuous_smul` with
+    `ι.continuous.prodMap continuous_id`, and pass between the two synonyms by `id`, continuous because both are discrete.
+    Vanishing: `explicitMap1_mk`, `H1pi_eq_zero_iff`, `mem_B1_iff`, then flip the equations.
+33. **Selmer group.** `⨅ v, (L v).comap (charLocalRes ψ (ι v))`; membership by `AddSubgroup.mem_iInf` and `rfl`; finite
+    by `Subtype.finite` inside `finite_H1_charMod`.
+34. **`H¹_ur = 0`.** `H0 = FixedPoints.addSubgroup`; `ψ(g)x = x` with `ψ g ≠ 1` gives `x = 0`. Then
+    `natCard_unramifiedH1_eq_natCard_H0`, `AddSubgroup.card_bot`, `AddSubgroup.eq_bot_of_card_eq`. Outside `S`:
+    `mem_unramifiedH1_iff`, `explicitRes1_mk`, coboundary of `0`, `localToGaloisGroupS_eq_one_of_mem_inertia`,
+    `map_one_of_mem_Z1`.
+35. **Criteria on any lattice.** Ordinary line: the proof of `ribet_class_res_eq_zero_of_eigenline` with the lattice as
+    input (`adjugate_mulVec_eigen`, `exists_eq_pow_smul_primitive`, `resSplit_of_eigenvector`). Frobenius: rewrite the goal
+    `ResSplit (σ ∘ ι)` as `extFun (σ ∘ ι) ∈ coboundaries₁` (`extFun_mem_coboundaries₁_iff`), unbundle
+    (`mem_coboundaries₁_charRep_iff`), then `law_vanish_inertia_iff_coboundary` and `law_eq_zero_of_frob` with
+    `conj_eq_of_eq` on `ρ ∘ ι`, `σ ∘ ι`.
+36. **One lattice.** `ribet_lemma` on `ρ_S`; the cocycle is `contExtCocycle`; `charLocalRes … = 0 ↔ ResSplit (σ ∘ ι)` by
+    `charLocalRes_mk_eq_zero_iff`, `extFun_mem_coboundaries₁_iff` (backwards) and `mem_coboundaries₁_charRep_iff`, closed
+    by `rfl`. At TauCeti's `G_{K_v}`, the Frobenius criterion is applied to `ι ∘ e` with
+    `e = absoluteGaloisGroupRestrictEquiv` (Mathlib's `G_{K_v}` ≃ TauCeti's), and `resSplit_comp_of_surjective` along `e`
+    brings the splitting back.
 - Pitfalls:
   - `𝓀[K]` for TauCeti's local fields is the scoped notation of `ValuativeRel` (`open ValuativeRel`), not the `Valued` one.
   - Mathlib's `groupCohomology` needs `k` and `G` in one universe. Put `O` and `G` in `Type u`, and write `charRep.{u}` in
@@ -7588,4 +7608,9 @@ Done in Lean: all of the above, named in STRUCTURES 1.55.
   - `cocycles₁ (charRep ψ)` in a statement needs `charRep.{u}`, or universe unification gets stuck.
   - `(z : H1 G _)` with the module as `_` leaves a metavariable; spell the module out.
   - TauCeti's `RestrictedRamification.Cohomology` needs its oleans built first (about 9800 jobs).
+  - `(show κ from x : CharMod ψ)` still has type `κ`, so it does not give a map between two `CharMod` synonyms. Use
+    `(id : CharMod ψ₁ → CharMod ψ₂)`.
+  - A `def` in a section with `[IsDomain O] [IsDiscreteValuationRing O]` takes both, so lemmas about it cannot `omit` them.
+  - `v.adicCompletion K` is a nonarchimedean local field by TauCeti's instance (`isNonarchimedeanLocalField_adicCompletion`,
+    finite residue ring found automatically for `𝓞 K`), so `unramifiedH1 (v.adicCompletion K) M` elaborates directly.
 

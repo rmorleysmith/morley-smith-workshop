@@ -1377,6 +1377,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Continuous cohomology (5 Dec 2026): `GaloisSelmer/RibetContinuous.lean` (`CharMod`, `continuousSMul_charMod`,
     `extFun_mem_Z1`, `H1pi_contExtCocycle_eq_zero_iff`, `isOpen_congrSubgroup_galRepS`, `ribet_class_continuous`,
     `ribet_class_continuous_inflation`, `finite_H1_charMod`, `ribet_class_continuous_finite`).
+  - The Selmer subgroup (5 Dec 2026): `GaloisSelmer/Selmer.lean` (`charLocalRes`, `selmerH1`, `unramifiedH1_charMod_eq_bot`,
+    `charLocalRes_mem_unramifiedH1_of_not_mem`, `HasOrdinaryLine`, `FrobCriterion`, `resSplit_comp_of_hasOrdinaryLine`,
+    `resSplit_comp_of_frobCriterion`, `ribet_class_selmer`, `ribet_class_mem_selmerH1`, `finite_selmerH1_galoisGroupS`).
 - **Statement.**
   - For `σ` with reduction `(ā b̄; 0 d̄)`, `b̄(gh) = ā(g)b̄(h) + b̄(g)d̄(h)`, so `c = b̄/d̄` is a 1-cocycle of `k(ā/d̄)`. It is a
     coboundary `ψx − x` exactly when `b̄ = −x(d̄ − ā)`, which is S73's `ResSplit` (1.44).
@@ -1408,6 +1411,11 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     with `φ^j = u`, `Hom` is `{c π^j : c^p = (−1)^j u c}`, a line over `𝔽_p`. Inertia `π ↦ ζπ` acts by `ζ^j` and Frobenius
     by `(−1)^j u`. So the rule "jump `j` ↔ `ω^j`" used in the previous bullet is a theorem on the tame period
     `k[π]/(π^{p−1})`; its comparison with `A_cris` and with `O_{K̄}/p` is cited.
+  - The local conditions are properties of `ρ`, not of the lattice. An ordinary line, or unipotent inertia with
+    `ψ(Frob) ∉ {1, q}`, splits the reduction of every lattice `P⁻¹ρP` with the same diagonal reduction. So the walk's one
+    lattice, chosen before any place, satisfies all of them at once, and the class lies in the Selmer group
+    `⋂_v res_v⁻¹(L_v)` of `H¹(G_{K,S}, k(ψ))`. At `q` with `ψ|_{G_q} ≠ 1`, "unramified" and "strict" coincide, since
+    `#H¹_ur = #H⁰ = 1`.
 - **Classical link.** The passage from a non-split extension to `H¹` and the unramified condition away from `ℓN` are
   Ribet (1976) and standard since `[memory]`; see Bellaïche–Chenevier (2009) for higher rank. A link that reached a
   classical result: the Frobenius criterion plus FL and Herbrand gives the necessity half of Billerey–Menares' Theorem 1
@@ -1415,7 +1423,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   (1.44) gives the class with an explicit depth `n = v(det P)`. So the field cut out by the class sits inside the field of
   `ρ mod ϖ^{n+1}`, a finite level read off from the walk rather than from compactness. The rank-one value of the
   Fontaine–Laffaille functor is theirs (1982); `ω` through `(−p)^{1/(p−1)}` is Serre's fundamental character of level 1
-  (1972). Our link reaches it on TauCeti's category through the tame period alone, with no `A_cris`.
+  (1972). Our link reaches it on TauCeti's category through the tame period alone, with no `A_cris`. Selmer structures
+  are Bloch–Kato's and Mazur–Rubin's; `#H¹_ur = #H⁰` is classical (Serre, *Galois cohomology* II.5.5 `[memory]`) and is
+  TauCeti's theorem here.
 - **Could parallel.**
   - The same reading for the `GSp₄` walks (1.45–1.48): the off-diagonal block of a non-split Klingen or Siegel lattice
     should be a cocycle with values in `Hom` between the Levi blocks. That is the shape of the genus-two Selmer classes of

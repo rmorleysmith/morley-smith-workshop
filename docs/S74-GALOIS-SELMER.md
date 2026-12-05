@@ -255,6 +255,49 @@ comparison `explicitH1AddEquivContinuousCohomology` with Mathlib's `continuousCo
   - the cardinality of that group, which would need the global Euler characteristic (Tate) or class-field theory;
   - continuity of `ρ_f` itself, which is cited with `ρ_f` (§4 (e)).
 
+## 3e. Step 3 (d′): the Selmer subgroup. Done 5 Dec 2026
+
+`GaloisSelmer/Selmer.lean`, on TauCeti's explicit `H¹`, its pullback `explicitMap1`, its unramified classes `unramifiedH1` and
+the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axioms, no `sorry`.
+
+- **Local restriction** (`charLocalRes ψ ι`). For a continuous `ι : D → G` the map is `H¹(G, κ(ψ)) → H¹(D, κ(ψ ∘ ι))`.
+  `κ(ψ ∘ ι)` is again continuous (`continuousSMul_charMod_comp`). A class restricts to zero iff `z(ι d) = ψ(ι d)x − x`
+  for some `x` (`charLocalRes_mk_eq_zero_iff`).
+- **The Selmer group** (`selmerH1 ψ ι L`). Fix a family of local maps `ι_v` and subgroups `L_v ⊆ H¹(D_v, κ(ψ ∘ ι_v))`. The
+  Selmer group is `⋂_v res_v⁻¹(L_v)`.
+  - It is monotone in `L` (`selmerH1_mono`), and is everything for relaxed conditions (`selmerH1_top`).
+  - It is finite for finite `S` and `k` (`finite_selmerH1_galoisGroupS`).
+- **Unramified and strict agree when `ψ|_{G_{K_v}} ≠ 1`** (`unramifiedH1_charMod_eq_bot`,
+  `mem_unramifiedH1_charMod_iff`). `H⁰(G, κ(ψ)) = 0` for nontrivial `ψ`, and TauCeti's `natCard_unramifiedH1_eq_natCard_H0`
+  gives `#H¹_ur = #H⁰` for finite modules. This is the clean form of `law_vanish_inertia_iff_coboundary` (§3a). It does
+  not need `ψ` unramified: if `ψ` is ramified, `κ(ψ)^{I} = 0` already.
+- **Unramified outside `S`** (`charLocalRes_mem_unramifiedH1_of_not_mem`). At `v ∉ S` the decomposition map kills inertia
+  (TauCeti's `localToGaloisGroupS_eq_one_of_mem_inertia`). So every class of `G_{K,S}` restricts into `H¹_ur(K_v, κ(ψ))`.
+- **Local criteria on a fixed lattice.** The earlier local theorems each called Ribet's lemma and so picked their own
+  lattice. Here the criteria are stated for any `σ = P⁻¹ρP` with the diagonal reduction of `ρ`:
+  - `resSplit_comp_of_hasOrdinaryLine`: an ordinary line of `ρ ∘ ι` (`HasOrdinaryLine`, §3b) splits `σ ∘ ι`;
+  - `resSplit_comp_of_frobCriterion`: wild inertia killed, unipotent inertia and `ψ(Frob) ∉ {1, q}` (`FrobCriterion`, §3)
+    split `σ ∘ ι`.
+
+  The cocycle vanishes on inertia, hence is a coboundary on `G_{K_v}`.
+  Witnesses: a lower-triangular local shape with distinct residual diagonal characters (`hasOrdinaryLine_of_lower`), and an
+  unramified shape with `ψ(Frob) ∉ {1, q}` (`frobCriterion_of_unramified`).
+- **One lattice for every place** (`ribet_class_selmer`). Ribet's lemma for `ρ_S` picks `P` and `σ` before any place is
+  looked at. Along every local map `ι`, the class restricts to zero iff the reduction of `σ ∘ ι` splits.
+- **`ribet_class_mem_selmerH1`.** Take TauCeti's decomposition maps `ι_v` and local conditions `L_v`, and suppose that at
+  each finite place one of the following holds:
+  - the condition is relaxed;
+  - `v ∉ S` and `L_v ⊇ H¹_ur`;
+  - `ρ_S ∘ ι_v` has an ordinary line;
+  - the Frobenius criterion holds on Mathlib's `G_{K_v}`, through TauCeti's `absoluteGaloisGroupRestrictEquiv`.
+
+  Then the nonzero Ribet class lies in the Selmer group `H¹_L(G_{K,S}, k(ψ))`.
+- **For the examples** (`S = {q, ℓ}`, once `ρ_f` is supplied, §4 (e)):
+  - The `χ̄⁻³` class lies in the group that is strict at `ℓ` (ordinary line) and relaxed at `q`.
+  - At `q`, `ψ(Frob_q) = q⁻³ ≠ 1` (`examples_frob_ne_one`), so "unramified at `q`" and "strict at `q`" are one condition.
+    By §3a (given cited FL and Herbrand) the class satisfies neither.
+  - The `χ̄³` class lies in the group that is strict at `q` (Frobenius criterion) and relaxed at `ℓ`.
+
 ## 4. Still open in step 3
 
 - **(b′) The `χ̄⁻³` class at `q`.** Settled in §3a: locally trivial iff unramified (Lean), and ramified (from cited FL and
@@ -269,8 +312,10 @@ comparison `explicitH1AddEquivContinuousCohomology` with Mathlib's `continuousCo
     TauCeti's `SerreWeight.lean` is combinatorial (no Galois input);
   - the local condition for the `χ̄³` class (peu ramifié or not).
 - **(d) Continuous cohomology.** Done (§3d): the class is a nonzero continuous class of `G_{K,S}`, and of `G_K` by inflation,
-  in a finite group. Still open: the order of `H¹(G_{K,S}, k(ψ))`, and the Selmer subgroup cut out by the local conditions
-  of §3a–§3c inside it.
+  in a finite group. The Selmer subgroup cut out by the local conditions of §3a–§3b is done (§3e), with the class in it. Still
+  open:
+  - the order of `H¹(G_{K,S}, k(ψ))` and of the Selmer groups (global Euler characteristic, or Greenberg–Wiles);
+  - the local condition at `ℓ` for the `χ̄³` class (§4 (c)).
 - **(e) The examples.**
   - The S73 congruences give `ρ̄^{ss}` over `𝔽_ℓ`, while the walk needs an integral `ρ` over `O`.
   - The bridge is `ρ_f` with values in `O_{f,λ}`, cited, with `K[ρ_f(G_ℚ)] = M₂(K)` by irreducibility (Ribet 1977,
@@ -291,6 +336,8 @@ comparison `explicitH1AddEquivContinuousCohomology` with Mathlib's `continuousCo
 - Urban (2001), Bellaïche–Chenevier (2009), Skinner–Urban (2014).
 - `[memory]` for the section numbers.
 - Fontaine–Laffaille (1982), Herbrand (1932), Billerey–Menares (arXiv:1309.3717), Serre (1972, fundamental characters).
+- Selmer structures: Bloch–Kato (1990), Mazur–Rubin (*Kolyvagin systems*, 2004); `#H¹_ur = #H⁰` (Serre, *Galois cohomology*,
+  II.5.5). `[memory]` for the section numbers.
 - Our links:
   - the class is read off the walk's lattice, with no topology;
   - the Frobenius criterion is the local step of a Galois-cohomology route to the necessity half of Billerey–Menares'
@@ -298,5 +345,7 @@ comparison `explicitH1AddEquivContinuousCohomology` with Mathlib's `continuousCo
   - the "sees `ρ` modulo `ϖ det P`" lemma replaces the usual compactness argument for continuity and for unramifiedness.
   - the class lands in TauCeti's continuous `H¹` with no new topology: the walk's congruence subgroups give continuity, and
     restriction to `G_{K,S}` being a quotient map carries it down (§3d);
+  - one lattice serves every place: the local criteria hold for every lattice with the given diagonal reduction, so the
+    class from the walk is in the Selmer group without choosing lattices place by place (§3e);
   - the rank-one value of the Fontaine–Laffaille functor (jump `j` ↦ `ω^j ⊗ unr((−1)^j u)`, classical) is reached on TauCeti's
     category through a ring-theoretic tame period `k[π]/(π^{p−1})`, without `A_cris` (§3c).
