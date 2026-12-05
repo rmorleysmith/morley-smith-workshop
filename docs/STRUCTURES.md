@@ -1389,6 +1389,39 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The depth bound `n ≤ v(b)` (1.44) bounds the level `ϖ^{n+1}` of the class's field by the congruence modulus, an
     effective version of the usual statement.
 
+### 1.51 The two clocks are dual to one coalgebra; the Bell map is dual to `k ↦ p^k` (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/DirichletCoalgebra.lean` (S73-PLAN §8.6):
+  `instHasMulAntidiagonalPNat`, `sum_mulAntidiagonal_pnat`, `DecompCoalg`, `instCoalgebra`,
+  `convEquiv`, `arithmeticEquiv`, `dirichletEquiv`, `powerSeriesEquiv`, `cauchyEquiv`,
+  `mapCoalgHom`, `powHom_factorClosed`, `bellCoalgHom`, `bell_eq_cauchyEquiv_convPrecomp`.
+- **Statement.**
+  - For a monoid `M` with finitely many factorisations of each element,
+    `Δe_m = ∑_{ab = m} e_a ⊗ e_b`, `εe_m = [m = 1]` is a coalgebra over any commutative semiring. Its convolution algebra is the
+    total algebra of `M`.
+  - `M = (ℕ, +)` gives the Cauchy coalgebra, with convolution algebra the power series `A⟦X⟧`.
+  - `M = (ℕ⁺, ×)` gives the divisor coalgebra, with convolution algebra the arithmetic functions
+    under Dirichlet convolution.
+  - An injective monoid map whose image is closed under taking factors is a coalgebra map.
+    `k ↦ p^k` is one, by unique factorisation, and its dual is the Bell map. So the Bell map is a
+    ring map because the powers of `p` are closed under taking factors.
+- **Classical link.** Coalgebras of monoids with finite decomposition go back to Cartier; the
+  divisor ("Dirichlet") coalgebra is an example in Joni–Rota (1979) `[memory]`. The Bell series is
+  Bell's (1915). Mathlib supplied the convolution algebra (`LinearMap.convMul`), the total monoid
+  algebra and `CoalgHom.convPrecomp`. Our links reaching the classical results:
+  - the corpus's Cauchy and Dirichlet algebras (the "two clocks", SIDE-NOTE-2026-12-03 §3) are one
+    construction for two monoids;
+  - the Bell map is the restriction along a coalgebra map, and that is why it is multiplicative;
+  - `ℕ⁺` received the `HasMulAntidiagonal` instance listed as a TODO in Mathlib.
+- **Could parallel.**
+  - Any factor-closed submonoid gives a ring map on Dirichlet series by restriction. The
+    integers prime to `N` give the removal of the Euler factors at `p ∣ N`; the `N`-smooth
+    integers give the finite Euler product.
+  - The divisor coproduct with the divided-power product `∏_p (a_p+b_p choose a_p)` is a Hopf
+    algebra with antipode `e_n ↦ λ(n)e_n` (Liouville). By hand only.
+  - Characters of the Hopf algebra of symmetric functions are the local factors (Witt vectors,
+    `CauchyDirichlet/Witt.lean`); its antipode is the Dirichlet inverse. Proposed in S73-PLAN §8.6.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

@@ -7325,6 +7325,33 @@ Done in Lean: `hopf_mul`, `normSq_hopf`, `hopf_eq_iff`, `trefoilInv_mul`, `trefo
 `ip_rot_skew`, `ip_rot_self`, `hasDerivAt_rot_along`, `pres_eq`, `hasDerivAt_pres`, `steady_euler`,
 `hasDerivAt_flow`, `flow_two_three`, `hopf_flow_one_one`, `rot_one_one_rot`.
 
+## S73 round 4, stage 3: the divisor coalgebra and the Bell map (5 Dec 2026)
+
+`S73/DirichletCoalgebra.lean`, S73-PLAN §8.6, STRUCTURES 1.51.
+
+1. **Type synonym.** `DecompCoalg M R := M →₀ R`, because `M →₀ R` already carries Mathlib's
+   grouplike coalgebra. Linear maps out of it are `Finsupp.linearCombination`, and two agree when
+   they agree on each `e_m` (`Finsupp.lhom_ext'`, `LinearMap.ext_ring`).
+2. **Coassociativity.** On `e_m`, both sides are double sums over pairs of factorisations. Mathlib's
+   bijection for associativity of the total algebra, `⟨(ab, c), (a, b)⟩ ↦ ⟨(a, bc), (b, c)⟩`,
+   matches the terms (`sum_sigma'`, `sum_bij`, `simp_all`, `grind`).
+3. **Counit.** In `∑_{ab = m} ε(e_a) e_b` only `(1, m)` survives, since `a = 1` forces `b = m`
+   (`sum_eq_single`). The other side uses `(m, 1)`.
+4. **Convolution algebra.** `f ↦ (m ↦ f(e_m))`. Mathlib's `convMul_apply` with `Δe_m` gives
+   `∑_{ab = m} f(e_a)g(e_b)`, which is `TotalMonoidAlgebra.coeff_mul`.
+5. **Divisors in `ℕ⁺`.** The instance copies Mellendijk's map from `Nat.divisorsAntidiagonal`.
+   Sums over it equal sums over `Nat.divisorsAntidiagonal n` by `sum_nbij'` with `toPNat'`, which
+   identifies the total algebra of `ℕ⁺` with `ArithmeticFunction` (`mul_apply`).
+6. **Powers.** For `Multiplicative ℕ`, Mathlib's antidiagonal is the image of `antidiagonal n`, and
+   `sum_nbij'` with `toAdd`, `ofAdd` gives `PowerSeries.coeff_mul`.
+7. **Coalgebra maps.** `e_m ↦ e_{φ m}`. Counit: `φ m = 1 ↔ m = 1` by injectivity. Comultiplication:
+   `(a, b) ↦ (φa, φb)` is a bijection of factorisations; it is onto because factors of `φ m` lie
+   in the image and `φ(cd) = φ(m)` forces `cd = m`.
+8. **Bell.** Factors of `p^k` are `p^i` (`Nat.dvd_prime_pow`). Then the coefficient of `X^k` on
+   both sides is `f(e_{p^k})` (`coeff_bell`, `CoalgHom.convPrecomp_apply_ofConv`).
+
+Done in Lean: all of the above, named in STRUCTURES 1.51.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

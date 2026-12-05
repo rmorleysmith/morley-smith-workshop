@@ -1173,15 +1173,17 @@ The owner's direction, paraphrased.
     `Δ(n) = ∑_{de = n} d ⊗ e` on `k[ℕ⁺]`, with convolution product Mathlib's
     `LinearMap.convMul` (`RingTheory/Coalgebra/Convolution.lean`). S25(b) left the coalgebra
     itself undone.
-  - The characters (algebra maps) are the completely multiplicative functions: `n^{−s}`, Dirichlet
-    characters.
+  - The completely multiplicative functions (`n^{−s}`, Dirichlet characters) are the algebra maps
+    `k[ℕ⁺] → k` for the monoid product, i.e. the characters of the grouplike bialgebra below.
   - The additive functions `ℓ` (`ℓ(de) = ℓ(d) + ℓ(e)`) give the derivations `D_ℓ` of the key fact
     of 30 Nov 2026. `n^{−s} = exp(−s log n)` is the one-parameter group of characters generated
     by `D_log`.
   - The Euler product is the tensor factorisation `k[ℕ⁺] = ⊗_p k[p^ℕ]`, and the Bell map is the
     projection to one factor.
-  - `k[ℕ⁺]` is a bialgebra, not a Hopf algebra. Its group completion `k[ℚ⁺ˣ]` (Laurent
-    polynomials in the primes) is a Hopf algebra, with antipode `n ↦ 1/n`.
+  - With the grouplike coproduct `Δn = n ⊗ n`, `k[ℕ⁺]` is a bialgebra, not a Hopf algebra. Its
+    group completion `k[ℚ⁺ˣ]` (Laurent polynomials in the primes) is a Hopf algebra, with
+    antipode `n ↦ 1/n`. **Correction (§8.6):** the divisor coproduct and the monoid product do
+    not form a bialgebra.
 - **(H2) Braidings are quadratic forms.**
   - For a finite abelian group `A`, the braided monoidal structures on `A`-graded vector spaces
     are classified by quadratic forms `q : A → kˣ` (Joyal–Street 1993; Eilenberg–MacLane
@@ -1237,9 +1239,89 @@ The owner's direction, paraphrased.
    - every weighted rotation is a steady Euler flow in `ℝ⁴` with `P = ½|X|²`, tangent to `S³`;
      the Hopf field is geodesic.
 2. **Lean:** the stereographic Hopfion: pushforward `½w`, `u` divergence free.
-3. **Lean:** the divisor coalgebra and Dirichlet convolution as `convMul` (completes S25(b)):
-   characters, additive functions, `D_log`.
+3. **Lean. Done 5 Dec 2026** (`S73/DirichletCoalgebra.lean`, §8.6, STRUCTURES 1.51): the
+   divisor and Cauchy coalgebras, Dirichlet convolution and the Cauchy product as `convMul`, and
+   the Bell map as the dual of a coalgebra map (completes S25(b)). Characters, additive
+   functions and `D_log` move to the Hopf-algebra stage proposed in §8.6.
 4. **Lean:** a quadratic form on a finite abelian group gives a braiding (one direction of
    Joyal–Street) on TauCeti's braided API, with the parity `ℤ/2, q = −1` as the first instance.
 5. **Script, then Lean:** Ghys's linking numbers against the corpus's `Φ`.
 6. **Script:** the helicity of the Hopfion field `u`, against the linking number.
+
+### 8.6 Stage 3: the two clocks as convolution algebras of one coalgebra (5 Dec 2026)
+
+**Done in Lean** (`S73/DirichletCoalgebra.lean`, standard axioms, STRUCTURES 1.51).
+
+- **One coalgebra for both clocks.** For a monoid `M` in which every element has finitely many
+  factorisations (Mathlib's `Finset.HasMulAntidiagonal`), the free module on `M` with
+  `Δe_m = ∑_{ab = m} e_a ⊗ e_b` and `εe_m = [m = 1]` is a coalgebra over any commutative semiring
+  (`DecompCoalg`, `instCoalgebra`). Coassociativity is the associativity of `M`, and the counit
+  axioms are `1·m = m = m·1`. Its convolution algebra is the total algebra of `M`, Mathlib's
+  `TotalMonoidAlgebra` (`convEquiv`).
+  - Additive clock, `M = (ℕ, +)`: the Cauchy coalgebra. Its convolution algebra is `A⟦X⟧` with
+    the Cauchy product (`cauchyEquiv`).
+  - Multiplicative clock, `M = (ℕ⁺, ×)`: the divisor coalgebra. Its convolution algebra is
+    `ArithmeticFunction A` with Dirichlet convolution (`dirichletEquiv`). For this `ℕ⁺` needed the
+    instance `HasMulAntidiagonal ℕ+`, which Mathlib lists as a TODO.
+- **Factor-closed submonoids are coalgebra maps** (`mapCoalgHom`): an injective `φ : M →* N`
+  whose image contains every factor of its elements sends `Δ` to `Δ`. Restriction along a
+  coalgebra map is an algebra map of convolution algebras (Mathlib's `CoalgHom.convPrecomp`).
+- **The Bell map is the dual of `k ↦ p^k`** (`bell_eq_cauchyEquiv_convPrecomp`). The powers of a
+  prime are factor-closed by unique factorisation (`powHom_factorClosed`), so the Bell map
+  `f ↦ ∑ f(p^k)X^k` of `CauchyDirichlet/Bell.lean` is the restriction along the coalgebra map
+  `e_k ↦ e_{p^k}`. That `bell` is a ring map is now a consequence of `{p^k}` being closed under
+  taking factors.
+
+**Corrections to §8.3 (H1).**
+- The divisor coproduct and the monoid product `e_m e_n = e_{mn}` do not form a bialgebra:
+  `Δ(e₂e₂) = Δe₄ = e₁⊗e₄ + e₂⊗e₂ + e₄⊗e₁`, while `Δe₂·Δe₂ = e₁⊗e₄ + 2e₂⊗e₂ + e₄⊗e₁`. The
+  discrepancy is a binomial coefficient. The product that does make the Cauchy coalgebra a
+  bialgebra is the divided-power product `e_a e_b = (a+b choose a) e_{a+b}`, with antipode
+  `e_n ↦ (−1)^n e_n`. Over the primes, its antipode on the divisor coalgebra is `e_n ↦ λ(n)e_n`,
+  Liouville's function. This is a hand computation, not in Lean.
+- The completely multiplicative functions are the characters of the grouplike bialgebra
+  `Δn = n ⊗ n`, a different coproduct on the same module.
+
+**The braiding as the genera climb (refinement of the owner's 5 Dec reading).** A braiding is
+local data: a quadratic form `q` on the grading group (H2). What changes from genus to genus is the
+group that carries the form and the number of strands acting on it.
+- **Strands.** A hyperelliptic curve of genus `g` is a double cover branched at `2g + 2` points.
+  Moving the branch points around each other is the braid group `B_{2g+2}`, and it acts on `H¹`
+  through `Sp(2g, ℤ)`. A half-twist acts by a transvection, the Picard–Lefschetz formula of
+  DICTIONARY §9. This is A'Campo's (1979) monodromy of the hyperelliptic family; Birman–Hilden
+  for the mapping class group (from memory).
+- **Quadratic forms.** Theta characteristics of a curve of genus `g` are the quadratic forms on
+  `J[2] = (ℤ/2)^{2g}` that refine the Weil pairing. Their parity, even or odd, is the Arf
+  invariant, and the theta constant `θ[q](0)` vanishes for the odd ones. There are
+  `2^{g−1}(2^g + 1)` even and `2^{g−1}(2^g − 1)` odd ones:
+  - genus 1: 3 even and 1 odd. The odd one is `ϑ₁`, whose derivative `ϑ₁′(0) = −2πη³` is in
+    Lean (94966c8);
+  - genus 2: 10 even and 6 odd. `χ₁₀` is a constant times the product of the squares of the 10
+    even theta constants (Igusa, from memory).
+  `Sp(2g, 𝔽₂)` permutes the quadratic forms preserving the Arf invariant, with the even and the odd
+  ones as its two orbits.
+- **So:** at genus `g`, the braid group on `2g + 2` strands acts, through `Sp(2g)`, on a space of
+  quadratic forms whose `ℤ/2`-valued invariant is the parity of S49. The genus-`g` theta
+  transformation is the Weil representation of `Sp(2g)` on `ℂ[A]^{⊗g}` (H3). The braiding is the
+  same at every rung. What climbs is the rope: more strands, and a bigger group carrying the form.
+
+**Proposed next stage (not agreed): the Hopf algebra of Euler factors.**
+- TauCeti has the Hopf algebra of symmetric functions `Λ`
+  (`RingTheory/MvPolynomial/Symmetric/Stable/HopfAlgebra.lean`): `p_n` primitive, antipode
+  `h_n ↦ (−1)^n e_n`. The corpus has the big Witt vectors as local factors
+  (`CauchyDirichlet/Witt.lean`): Witt addition is the product of local factors, and the Witt
+  product is the Rankin–Selberg product.
+- Listing of 5 Dec 2026: TauCeti's `RingTheory/WittVector/` does not mention `SymmetricFunction`,
+  and its `RingTheory/MvPolynomial/` does not mention `BigWittVector`. So the classical
+  `Hom_alg(Λ, A) ≅ W(A) ≅ (1 + XA⟦X⟧, ×)` is not there.
+- Proposed: prove that isomorphism on our objects, `χ ↦ ∑ χ(h_n)Xⁿ`. Then:
+  - multiplicative functions under Dirichlet convolution = characters of `⊗_p Λ`;
+  - the antipode is the Dirichlet inverse: `∑ h_n(α, β)Xⁿ = 1/(1 − aX + cX²)` and
+    `∑ (−1)ⁿ e_n(α, β)Xⁿ = 1 − aX + cX²`, Bell.lean's "fermionic inverse", and `μ = ζ ∘ S`;
+  - the primitives `p_n` are the ghost components, the logarithmic derivative `D_log`, hence von
+    Mangoldt;
+  - a Hecke eigenform at `p` is a character that factors through `Λ₂ = Sym(α, β)`, its Satake
+    parameters;
+  - the parity braiding (super vector spaces) exchanges `h_n` and `e_n`, symmetric and exterior
+    powers.
+
