@@ -88,6 +88,11 @@ theorem exists_sepClosureEmbMap_eq_conj (τ τ' : SepClosureEmb K v) :
   obtain ⟨ρ, rfl⟩ := τ.exists_comp_eq_of_normal τ'
   exact ⟨ρ, fun d ↦ absoluteGaloisGroupMap_comp τ ρ d⟩
 
+theorem sepClosureEmbMap_commutes (τ : SepClosureEmb K v)
+    (d : AbsoluteGaloisGroup (v.adicCompletion K)) (x : SeparableClosure K) :
+    τ (sepClosureEmbMap τ d x) = d (τ x) :=
+  absoluteGaloisGroupMap_commutes τ d x
+
 theorem localToGaloisGroupS_eq_restrictionS (S : Set (HeightOneSpectrum (𝓞 K)))
     (τ : SepClosureEmb K v) (d : AbsoluteGaloisGroup (v.adicCompletion K)) :
     localToGaloisGroupS K S v τ d = restrictionS K (SeparableClosure K) S (sepClosureEmbMap τ d) :=
@@ -539,5 +544,130 @@ theorem H1_eq_zero_of_locallyTrivial [IsTotallyComplex F₀] [IsMulCommutative (
   exact (hx g).symm
 
 end Vanishing
+
+/-! ## The cyclotomic character on decomposition groups -/
+
+section CycloLocal
+
+/-- `g ∈ G_K` raises `ℓ`-th roots of unity of `Kˢ` to the power `ω(g)`. -/
+theorem apply_eq_pow_cycloCharMod (Kv : Type) [Field Kv] (ℓ : ℕ) [NeZero ℓ] [NeZero (ℓ : Kv)]
+    (g : AbsoluteGaloisGroup Kv) {y : SeparableClosure Kv} (hy : y ^ ℓ = 1) :
+    g y = y ^ (cycloCharMod Kv ℓ g : ZMod ℓ).val := by
+  have hy0 : y ≠ 0 := by
+    rintro rfl
+    rw [zero_pow (NeZero.ne ℓ)] at hy
+    exact zero_ne_one hy
+  have ht : Units.mk0 y hy0 ∈ rootsOfUnity ℓ (SeparableClosure Kv) := by
+    rw [mem_rootsOfUnity]
+    exact Units.ext (by simpa using hy)
+  exact modularCyclotomicCharacter.spec (SeparableClosure Kv)
+    (natCard_rootsOfUnity_separableClosure Kv ℓ)
+    (MulSemiringAction.toRingAut (AbsoluteGaloisGroup Kv) (SeparableClosure Kv) g) ht
+
+/-- **`ω` commutes with the decomposition maps**: `ω_ℚ(ι_τ(d)) = ω_{ℚ_v}(d)`. -/
+theorem cycloCharMod_sepClosureEmbMap {v : HeightOneSpectrum (𝓞 ℚ)} (ℓ : ℕ) [NeZero ℓ]
+    (τ : SepClosureEmb ℚ v) (d : AbsoluteGaloisGroup (v.adicCompletion ℚ)) :
+    cycloCharMod (v.adicCompletion ℚ) ℓ d = cycloCharMod ℚ ℓ (sepClosureEmbMap τ d) := by
+  refine Units.ext ?_
+  rw [cycloCharMod_eq_of_forall (m := (cycloCharMod ℚ ℓ (sepClosureEmbMap τ d) : ZMod ℓ).val),
+    ZMod.natCast_zmod_val]
+  intro x hx
+  obtain ⟨ζ, hζ⟩ := HasEnoughRootsOfUnity.exists_isPrimitiveRoot (SeparableClosure ℚ) ℓ
+  have hτζ := hζ.map_of_injective (f := τ) τ.injective
+  obtain ⟨i, -, rfl⟩ := hτζ.eq_pow_of_pow_eq_one hx
+  have hy : (ζ ^ i) ^ ℓ = 1 := by rw [← pow_mul, mul_comm, pow_mul, hζ.pow_eq_one, one_pow]
+  rw [← map_pow, ← sepClosureEmbMap_commutes τ d, apply_eq_pow_cycloCharMod ℚ ℓ _ hy, map_pow]
+
+/-- A rational prime `ℓ` lies outside every height-one prime of `𝓞 ℚ` other than `(ℓ)`. -/
+theorem natCast_notMem_asIdeal_rat {v : HeightOneSpectrum (𝓞 ℚ)} {ℓ : ℕ} (hℓ : ℓ.Prime)
+    (hv : Rat.HeightOneSpectrum.natGenerator v ≠ ℓ) : (ℓ : 𝓞 ℚ) ∉ v.asIdeal := by
+  rw [Rat.HeightOneSpectrum.asIdeal_eq_span_natGenerator, Ideal.mem_span_singleton]
+  intro h
+  have h' := map_dvd Rat.ringOfIntegersEquiv h
+  rw [map_natCast, map_natCast, Int.natCast_dvd_natCast] at h'
+  exact hv ((Nat.prime_dvd_prime_iff_eq Fact.out hℓ).1 h')
+
+variable (S : Set (HeightOneSpectrum (𝓞 ℚ)))
+
+local notation "G_S" => galoisGroupS ℚ (SeparableClosure ℚ) S
+
+/-- **`ψ = ω^j` on `G_{ℚ,S}` restricts to `ω^j` on every decomposition group.** -/
+theorem comp_localToGaloisGroupS_eq_cycloPow {ℓ : ℕ} [Fact ℓ.Prime] {κ : Type} [Field κ] [CharP κ ℓ]
+    {ψ : G_S →* κ} {j : ℕ}
+    (hψ : ∀ g, ψ (restrictionS ℚ (SeparableClosure ℚ) S g) = cycloPow ℚ ℓ κ j g)
+    (v : HeightOneSpectrum (𝓞 ℚ)) (τ : SepClosureEmb ℚ v) :
+    ψ.comp (localToGaloisGroupS ℚ S v τ : AbsoluteGaloisGroup (v.adicCompletion ℚ) →* G_S) =
+      cycloPow (v.adicCompletion ℚ) ℓ κ j := by
+  ext d
+  show ψ (localToGaloisGroupS ℚ S v τ d) = _
+  rw [localToGaloisGroupS_eq_restrictionS, hψ, cycloPow_apply, cycloPow_apply, cycloCharIn_apply,
+    cycloCharIn_apply, cycloCharMod_sepClosureEmbMap ℓ τ d]
+
+end CycloLocal
+
+/-! ## The Selmer index bound -/
+
+section SelmerOrder
+
+local notation "Ω" => SeparableClosure ℚ
+
+variable (S : Set (HeightOneSpectrum (𝓞 ℚ)))
+
+local notation "G_S" => galoisGroupS ℚ (SeparableClosure ℚ) S
+
+/-- `H¹(G_{ℚ,S}, κ(ψ))` is finite for finite `S` and finite `κ`. -/
+theorem finite_H1_charMod_rat (hSfin : S.Finite) {κ : Type} [Field κ] [Finite κ] (ψ : G_S →* κ)
+    [ContinuousSMul G_S (CharMod ψ)] : Finite (H1 G_S (CharMod ψ)) := by
+  have : Finite (continuousCohomology 1 (ofDiscreteModule ℤ G_S (CharMod ψ))) :=
+    finite_H1_galoisGroupS S hSfin (CharMod ψ)
+  exact Finite.of_equiv _ (explicitH1AddEquivContinuousCohomology G_S (CharMod ψ)).symm.toEquiv
+
+variable {F₀ : IntermediateField ℚ Ω} [IsGalois ℚ F₀] [NumberField F₀] [IsTotallyComplex F₀]
+  [IsMulCommutative (F₀ ≃ₐ[ℚ] F₀)] {κ : Type} [Field κ] {χ : (F₀ ≃ₐ[ℚ] F₀) →* κˣ}
+
+/-- **Herbrand plus the index bound.** If the `χ`-part of `Cl(F₀)` vanishes, then a Selmer group of
+`G_{ℚ,S}` that is strict at every place of `S` except `v₀` has at most `#H¹(ℚ_{v₀}, κ(ψ))`
+elements: the subgroup strict at all of `S` is zero (`H1_eq_zero_of_locallyTrivial`), and relaxing
+one place costs at most the local `H¹` (`natCard_selmerH1_le`). -/
+theorem natCard_selmerH1_le_of_herbrand
+    (hHerb : ∀ f : Additive (ClassGroup (𝓞 F₀)) →+ κ,
+      (∀ (σ : F₀ ≃ₐ[ℚ] F₀) (I : (Ideal (𝓞 F₀))⁰),
+        f (Additive.ofMul (ClassGroup.mk0 ⟨σ • I.1, smul_mem_nonZeroDivisors_ringOfIntegers σ I.2⟩)) =
+          χ σ * f (Additive.ofMul (ClassGroup.mk0 I))) → f = 0)
+    (hF₀S : F₀ ≤ maxUnramifiedOutside ℚ Ω S) {ψ : G_S →* κ} [ContinuousSMul G_S (CharMod ψ)]
+    (hψ : ∀ g, ψ (restrictionS ℚ Ω S g) = inflChar F₀ χ g) {δ : AbsoluteGaloisGroup ℚ}
+    (hδ : inflChar F₀ χ δ ≠ 1) (τ : ∀ v, SepClosureEmb ℚ v)
+    (L : ∀ v, AddSubgroup (H1 (AbsoluteGaloisGroup (v.adicCompletion ℚ))
+      (CharMod (ψ.comp (localToGaloisGroupS ℚ S v (τ v) :
+        AbsoluteGaloisGroup (v.adicCompletion ℚ) →* G_S)))))
+    (v₀ : HeightOneSpectrum (𝓞 ℚ)) (hL : ∀ v ∈ S, v ≠ v₀ → L v = ⊥)
+    [Finite (H1 G_S (CharMod ψ))]
+    [Finite (H1 (AbsoluteGaloisGroup (v₀.adicCompletion ℚ))
+      (CharMod (ψ.comp (localToGaloisGroupS ℚ S v₀ (τ v₀) :
+        AbsoluteGaloisGroup (v₀.adicCompletion ℚ) →* G_S))))] :
+    Nat.card (selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L) ≤
+      Nat.card (H1 (AbsoluteGaloisGroup (v₀.adicCompletion ℚ))
+        (CharMod (ψ.comp (localToGaloisGroupS ℚ S v₀ (τ v₀) :
+          AbsoluteGaloisGroup (v₀.adicCompletion ℚ) →* G_S)))) := by
+  classical
+  let L₁ : ∀ v, AddSubgroup (H1 (AbsoluteGaloisGroup (v.adicCompletion ℚ))
+      (CharMod (ψ.comp (localToGaloisGroupS ℚ S v (τ v) :
+        AbsoluteGaloisGroup (v.adicCompletion ℚ) →* G_S)))) := fun v ↦ if v ∈ S then ⊥ else ⊤
+  have hle := natCard_selmerH1_le (L := L₁) (L' := L) v₀ fun v hv ↦ by
+    by_cases hvS : v ∈ S
+    · simp only [L₁, hvS, ↓reduceIte]
+      exact (hL v hvS hv).le
+    · simp only [L₁, hvS, ↓reduceIte]
+      exact le_top
+  have h0 : selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L₁ = ⊥ := by
+    refine eq_bot_iff.2 fun c hc ↦ (AddSubgroup.mem_bot).2 ?_
+    refine H1_eq_zero_of_locallyTrivial S hHerb hF₀S hψ hδ τ fun v hv ↦ ?_
+    have h1 := mem_selmerH1_iff.1 hc v
+    simp only [L₁, hv, ↓reduceIte, AddSubgroup.mem_bot] at h1
+    exact h1
+  rw [h0, AddSubgroup.card_bot, one_mul] at hle
+  exact hle
+
+end SelmerOrder
 
 end TauTrack.GaloisSelmer
