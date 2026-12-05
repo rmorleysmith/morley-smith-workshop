@@ -297,3 +297,5 @@ theorem hasSum_tunnellSeries (m : ℕ) [NeZero m] (τ : ℍ) :
   exact hs.of_norm.hasSum
 
 end Functions
+
+end TauTrack.Siegel.Tunnell
