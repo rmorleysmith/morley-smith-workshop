@@ -7526,6 +7526,41 @@ Done in Lean: all of the above, named in STRUCTURES 1.56.
 
 Done in Lean: all of the above, named in STRUCTURES 1.57.
 
+## S73 round 4: λ-rings to Witt vectors; `H² = λ²(H¹ ⊕ H¹)` and its descent (5 Dec 2026)
+
+`S73/LambdaWitt.lean`, `S73/LambdaH2.lean`, S73-PLAN §8.13, STRUCTURES 1.58–1.59.
+
+1. **Coordinates.** `approx F (n + 1)` updates `approx F n` at `n + 1` to
+   `[X^{n+1}]wittProd(approx F n, n) − F_{n+1}`; earlier coordinates never change
+   (`approx_stable`). Then `coeff_wittSeries_succ` gives `[X^{n+1}]E(x) = F_{n+1}`.
+2. **`σ`.** `ofSeries(λ_{−X}z)`. Additive because `E` is injective and
+   `E(x + y) = E(x)E(y)`, `λ_t(z + w) = λ_t(z)λ_t(w)`.
+3. **Ghost = Adams.** `θE(σz) = −g·E(σz)` (corpus) and `θλ_{−X}z = −ψ_X·λ_{−X}z` (TauCeti,
+   with `θ = X d/dX`); cancel the unit `λ_{−X}z`.
+4. **Bell.** `θ(Bell f · E) = θ1 = 0` gives `θBell f = ψ·Bell f`. Then
+   `Bell(g ⋆ D_{v_p} f) = Bell g · θBell f = ψ·Bell(g ⋆ f) = ψ`. Hecke: `E = E([α] + [β])`,
+   ghost `αⁿ + βⁿ` (`ghostPolynomial_teichmuller`). `ζ`: `α = 1`, `β = 0`, `μ ⋆ ζ = 1`.
+5. **Hodge.** `λᵏ(x + y) = Σ λⁱx λʲy` (the axiom), `λⁱ(n[a]) = C(n,i)[aⁱ]`
+   (`lineMonomial_lambda_single`), `[aⁱ][bʲ] = [aⁱbʲ]`. For `k = 2`: expand the antidiagonal.
+6. **Euler factor of `H²`.** `E` is additive-to-multiplicative and `E([s]) = 1 − sX`, so
+   `E(H²) = (1 − a²X)(1 − b²X)(1 − abX)⁴`, which is `h2CharPoly_eq_prod`. Against `h2Fun`: map
+   `bell_h2Fun_mul_h2CharPoly` to `ℂ` (`map_h2CharPoly`).
+7. **Extension principle.** For `F`, `G` additive-to-multiplicative with constant term `1`,
+   `z ↦ ofSeries(F z)` and `z ↦ ofSeries(G z)` are additive maps `ℤ[S] → W(S)`. They agree on
+   `[s]`, hence everywhere (`MonoidAlgebra.induction_on`; the `ℤ`-smul case by
+   `Int.cast_smul_eq_zsmul` and `map_zsmul`). Apply `E`.
+8. **Graeffe.** Generators: `(1 − sX)(1 + sX) = 1 − s²X² = V₂(1 − s²X)`, with `ψ²[s] = [s²]`
+   (`IsLine.adams_eq_pow`) and `V₂(1 − aX) = E(V₂[a])` (`wittSeries_versch_teichmuller`).
+   Twist: `1 + sX = (1 − sX)(−X)`.
+9. **Split and inert.** `Bell_p(χ₋₄ · f) = rescale(χ₋₄(p))(Bell_p f)` (`bell_pmul_chiA`).
+   - Split: `rescale 1 = id`, and `H2_comm` swaps the factors at `𝔭` and `𝔭̄`.
+   - Inert: rescale step 6 by `−1`, rewrite it with the twist, and multiply by step 6. Step 8
+     with `ψ²H²(α, β) = H²(α², β²)` gives the `V₂` factor.
+10. **Swap.** `lineMonomialMapDomain σ` sends `[m] ↦ [σm]`. With `σ = conj`,
+    `H²(π, π̄) ↦ H²(π̄, π) = H²(π, π̄)`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.58–1.59.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

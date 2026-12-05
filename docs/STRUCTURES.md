@@ -1674,6 +1674,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Lucas/Chebyshev `C_k(L + L⁻¹) = Lᵏ + L⁻ᵏ` (Mathlib `Chebyshev.C`).
   - Our route: twisting (1.56) makes `L⁻¹` a line. Conjugation is then a λ-map by
     `ofClosure`, and a socle and `x`-adic-order argument identifies its invariants.
+  - Parallel formalisation: DeepMind PaperLib has the untruncated `R(T)^W` on its own
+    `PreLambdaRing` class (`laurentInvFixed`, `chebyshevFixedEquiv`, `chebyshev_adamsOp_X` with
+    Dickson polynomials; read 5 Dec 2026, S73-PLAN §8.12 scan).
 - **Could parallel.**
   - *Parity:* conjugation is `(−1)ᵃ` on `xᵃ/x^{a+1}`, and `K(ℍPⁿ)` is the even part (S49
     `(−1)^F`).
@@ -1684,6 +1687,73 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `λ²(2φ + 2φ̄) = φ² + φ̄² + 4φφ̄` is `LH2Gauss`'s `ζ_{ℚ(i)}(s − 1)⁴ L(ψ) L(ψ̄)`, with the `4`
     being rank NS (proposal P2–P3, S73-PLAN §8.12).
   - *ζ-values:* §8.9's `ℤ/12`, `ℤ/240` with `12 = −1/ζ(−1)`, `240 = 2/ζ(−3)`, and `Θ_{E₈} = E₄`.
+
+### 1.58 λ-rings map to big Witt vectors; ghost = Adams = log-derivative of the Euler factor (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/LambdaWitt.lean` (S73-PLAN §8.13):
+  - `wittCoord_succ`, `wittSeries_ofSeries`, `ofSeries_wittSeries`, `oneSeriesEquiv`;
+  - `toWitt`, `wittSeries_toWitt`, `toWitt_of_isLine`, `toWitt_add_of_isLine`,
+    `ghostSeries_toWitt`, `ghostMap_toWitt`, `map_toWitt`, `toWitt_lineMonomial_of`;
+  - `bell_logDeriv_eq`, `bell_logDeriv_lambda`, `logDeriv_apply_prime_pow`,
+    `bell_logDeriv_witt`, `logDeriv_heckePoly`, `logDeriv_zeta`.
+
+  Uses the corpus's `wittSeries` and `bell`, and TauCeti's `PreLambdaStructure`, `adamsSeries`.
+- **Statement.**
+  - `W(R) ≅ (1 + XR⟦X⟧, ×)` by `x ↦ ∏(1 − x_nXⁿ)`.
+  - Every pre-λ structure gives an additive `σ : R → W(R)` with `E(σz) = λ_{−X}(z)`. Lines go to
+    Teichmüller vectors, and the ghost components are the Adams operations, `w_n(σz) = ψⁿz`.
+  - If the Euler factor of `f` at `p` is `1/ε(λ_{−X}z)`, then
+    `(f⁻¹ ⋆ D_{v_p} f)(pⁿ) = ε(ψⁿz)`: Hecke `αⁿ + βⁿ`, and `ζ` gives `Λ(pⁿ)/log p = 1`.
+- **Classical link.** Our links reaching classical results:
+  - Grothendieck (1958), Atiyah–Tall (1969): `λ`-rings map to `W`, ghost `= ψ` `[memory]`.
+  - Witt (1937), Cartier: `W(A) ≅ 1 + tA⟦t⟧` (already in the corpus's `Witt.lean` header).
+  - von Mangoldt `Λ = μ ⋆ log`, and `L′/L` as traces of Frobenius powers.
+  - Parallel formalisation: PaperLib's `oppositeSeries`, `ghostComponent_oppositeSeries`, on its
+    own `PreLambdaRing` class.
+  - Our route: an explicit recursion for the coordinates, then the ghost identity by cancelling
+    the unit `λ_{−X}` between the corpus's `θE = −gE` and TauCeti's generating identity.
+- **Could parallel.**
+  - *ETA-MONOID:* `r ↦ η^r` sends sums to products, like `λ_t`; the η-quotient monoid may map to
+    `W` the same way.
+  - *Bell hub* (REVIEW 30 Nov, S66): the hub's local factors are now `σ` of λ-ring elements, and
+    the Witt product (`wittSeries_rankinSelberg`) is the λ-ring product when that is special.
+  - *DICTIONARY §14:* `D_log` is the ghost map.
+
+### 1.59 `H² = λ²(H¹ ⊕ H¹)`, Hodge numbers of `Eⁿ`, and descent by root-squaring (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/LambdaH2.lean` (S73-PLAN §8.13):
+  - `lambda_hodge`, `lambda_two_E`, `lambda_two_H1`, `H2_eq`;
+  - `eulerFactor_add`, `eulerFactor_of`, `eulerFactor_H2`, `eulerFactor_H2_eq_h2CharPoly`,
+    `adams_two_H2`, `ev_adams_H2`;
+  - `exists_add_mul_eq`, `bell_h2Fun_mul_eulerFactor`;
+  - `eq_of_eq_on_of`, `teichmuller_add_teichmuller_neg`, `graeffe`, `eulerFactor_twist`,
+    `bell_h2_split`, `bell_h2_inert`;
+  - `H2_comm`, `lineMonomialMapDomain_H2`, `conj_H2`.
+- **Statement.**
+  - In TauCeti's line-monomial `ℤ[M]`: `λᵏ(n([a] + [b])) = Σ_{i+j=k} C(n,i)C(n,j)[aⁱbʲ]`, so
+    `λ²(2([a] + [b])) = [a²] + [b²] + 4[ab]`.
+  - Its Euler factor is S62's `h2CharPoly(α + β, αβ)`, the inverse Bell series of `h2Fun` at every
+    odd `p` when `α + β = a_p(E)` and `αβ = p`.
+  - `E(z)·E([−1]z) = V₂E(ψ²z)` for every `z ∈ ℤ[S]`, and `E([−1]z)(X) = E(z)(−X)`. So at an inert
+    prime `Bell_p(h2Fun)·Bell_p(h2TwFun) = 1/V₂E(H²(α², β²))`, and at a split prime it is the
+    product of the factors at `𝔭` and `𝔭̄`, whose parameters are swapped.
+- **Classical link.** Our links reaching classical results:
+  - Hodge numbers `h^{i,j}(Eⁿ) = C(n,i)C(n,j)` (exterior algebra on `H¹`) `[memory]`.
+  - Künneth for `H²(E × E)` (S62, by hand) is now a λ-ring identity.
+  - Graeffe's root-squaring `det(1 − FX)det(1 + FX) = det(1 − F²X²)` (Dandelin 1826,
+    Lobachevsky 1834, Graeffe 1837) `[memory]`, here as the local Artin formalism
+    `L_p(ρ)L_p(ρ ⊗ χ₋₄) = L_{(p)}(ρ|_{G_{ℚ(i)}})` (Artin 1923, 1930) `[memory]`.
+  - The global identity is S62's `LH2Gauss_mul_eq`.
+  - Our route: the extension principle `eq_of_eq_on_of` reduces every such identity to one
+    eigenvalue, through `W`.
+- **Could parallel.**
+  - *Four curves* (key fact): the `4` is `C(2,1)²`, and in `Eⁿ` the Tate lines over `ℚ(i)` in
+    degree `2i` number `C(n,i)²`.
+  - *Parity* (S49): the twist by `[−1]` is `X ↦ −X`, a grading sign.
+  - *Genus two is orthogonal* (key fact): `λ²` of the four lines of an abelian surface splits
+    off the polarisation line and leaves the `5` of `Spin(3, 2)`.
+  - *§8.12:* complex conjugation on eigenvalues and `L ↦ L⁻¹` on `K(ℂP^{2n+1})` are the same
+    λ-involution, in arithmetic and unitary normalisation.
 
 ## 2. Index of earlier key facts
 

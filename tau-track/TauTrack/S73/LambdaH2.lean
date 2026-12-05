@@ -33,6 +33,8 @@ a virtual sum `z` of eigenvalues, `ε(λ_{−X}(z)) = det(1 − Frob·X)` (`eule
 * `eulerFactor_twist`: twisting by `χ₋₄(p) = −1` is `X ↦ −X`.
 * `H2_comm`: `H²(a, b) = H²(b, a)`; at a split prime the two primes `𝔭, 𝔭̄` carry the swapped
   parameters and the same factor.
+* `lineMonomialMapDomain_H2`, `conj_H2`: a map of eigenvalues acts as a λ-ring map (TauCeti's
+  `lineMonomialMapDomain`), and complex conjugation fixes `H²(π, π̄)`: the class descends.
 * `bell_h2_split`, `bell_h2_inert`: the Bell series of `h2Fun · h2TwFun` (S62's `L(H²/ℚ)` and
   its `χ₋₄` twist) at a split prime is the product of the factors at `𝔭` and `𝔭̄`, and at an inert
   prime it is `1/V₂ ε λ_{−X}(H²(α², β²))`, the factor of the one prime `(p)` of `ℤ[i]`. Globally
@@ -244,6 +246,23 @@ theorem H2_eq (a b : S) : H2 a b = of ℤ S (a ^ 2) + of ℤ S (b ^ 2) + 4 • o
 theorem H2_comm (a b : S) : H2 a b = H2 b a := by
   rw [H2, H2, add_comm]
 
+/-- **A map of eigenvalues is a λ-ring map**: a monoid map `σ` gives TauCeti's morphism
+`lineMonomialMapDomain σ`, and `σ H²(a, b) = H²(σa, σb)`. -/
+theorem lineMonomialMapDomain_H2 {T : Type*} [CommRing T] (σ : S →* T) (a b : S) :
+    lineMonomialMapDomain σ (H2 a b) = H2 (σ a) (σ b) := by
+  have hof : ∀ m, lineMonomialMapDomain σ (of ℤ S m) = of ℤ T (σ m) := fun m => by
+    simp [of_apply]
+  rw [H2_eq, H2_eq, map_add, map_add, map_nsmul, hof, hof, hof, map_pow σ, map_pow σ, map_mul σ]
+
+/-- **Galois descent of `H²`**: complex conjugation, acting on eigenvalues as a λ-ring map, fixes
+`H²(π, π̄)`, because it swaps the two eigenvalues. -/
+theorem conj_H2 (π : ℂ) :
+    lineMonomialMapDomain (starRingEnd ℂ : ℂ →* ℂ) (H2 π (starRingEnd ℂ π)) =
+      H2 π (starRingEnd ℂ π) := by
+  rw [lineMonomialMapDomain_H2]
+  simp only [MonoidHom.coe_ofClass, Complex.conj_conj]
+  exact H2_comm _ _
+
 /-- **The six eigenvalues on `H²`**: `α², β²` and `αβ` four times. -/
 theorem eulerFactor_H2 (α β : S) :
     eulerFactor (H2 α β) =
@@ -316,7 +335,8 @@ theorem bell_h2Fun_mul_eulerFactor (p : ℕ) [Fact p.Prime] (hp2 : p ≠ 2) {α 
     (hsum : α + β = ((curve32 (ZMod p)).frobeniusTrace : ℂ)) (hprod : α * β = p) :
     PowerSeries.map (Int.castRingHom ℂ) (TauTrack.bell p h2Fun) * eulerFactor (H2 α β) = 1 := by
   rw [eulerFactor_H2_eq_h2CharPoly, hsum, hprod,
-    show (p : ℂ) = ((p : ℤ) : ℂ) from (Int.cast_natCast p).symm, ← map_h2CharPoly, ← map_mul, bell_h2Fun_mul_h2CharPoly p hp2, map_one]
+    show (p : ℂ) = ((p : ℤ) : ℂ) from (Int.cast_natCast p).symm, ← map_h2CharPoly, ← map_mul,
+    bell_h2Fun_mul_h2CharPoly p hp2, map_one]
 
 /-- **A split prime**: `χ₋₄(p) = 1`, and the Bell series of `L(H²/ℚ) · L(H²/ℚ ⊗ χ₋₄)` is the
 product of the factors at `𝔭` and at `𝔭̄`, which carry the swapped parameters `(α, β)`, `(β, α)`. -/

@@ -1717,6 +1717,13 @@ The owner chose (A⁗) of §8.11 on 5 Dec 2026 ("continue for all n").
 - grep `Chebyshev` in TauCeti: only Chebyshev's inequality (measure theory). In the corpus:
   `ProjectiveK` (§8.11) and the "Chebyshev weight" `P₁₂(t, p)` of `Hub/TauTermByTerm.lean`
   (read only).
+- DeepMind PaperLib (`google-deepmind/formal-papers`, read 5 Dec 2026, after the Lean below was
+  written): `RingTheory/WittVector/LambdaRing/Basic.lean` has the untruncated statement on
+  PaperLib's own `PreLambdaRing` class. The fixed subring `laurentInvFixed` of `T ↦ T⁻¹` on
+  `ℤ[T, T⁻¹]` is a λ-subring, `chebyshevFixedEquiv : ℤ[X] ≃+* laurentInvFixed` sends
+  `X ↦ T + T⁻¹`, and `chebyshev_adamsOp_X` gives `ψᵐX = D_m(X, 1)` (Dickson). That is
+  `R(SU(2)) = R(T)^W` with Adams operations; `QuaternionicK` is the truncated statement at every
+  `n`, on TauCeti's structure, with the socle argument for the invariants.
 
 **Lean: `S73/QuaternionicK.lean`** (standard axioms, no `sorry`).
 - *`L⁻¹` in `K(ℂPᵐ)`*: `v m = ∑_{j ≤ m} (−x)ʲ` (`u_mul_v`), a line by twisting (`isLine_v`,
@@ -1781,7 +1788,8 @@ The owner chose (A⁗) of §8.11 on 5 Dec 2026 ("continue for all n").
 - The special λ-ring axioms.
 - The untruncated `R(SU(2))`.
 
-**How this enters the central objects (proposal, 5 Dec 2026, not agreed).**
+**How this enters the central objects (proposal, 5 Dec 2026; P1–P3 taken at the owner's request,
+5 Dec 2026: §8.13).**
 - **P1, the Witt reading of the Bell hub.** `λ_t : (R, +) → (1 + tR⟦t⟧, ×)` sends sums to
   products, like `r ↦ η^r` (ETA-MONOID), `L ↦ Θ_L` on `⊕`, and Euler products. TauCeti's `ψ_t` is
   the logarithmic derivative, the λ-ring form of `Λ = μ ⋆ D_log ζ` (DICTIONARY §14).
@@ -1806,3 +1814,96 @@ The owner chose (A⁗) of §8.11 on 5 Dec 2026 ("continue for all n").
 - **Home.** The generic lemmas could move into one reusable file outside `Hub/`: twisting,
   `(ℓ − 1)ᴺ` λ-ideals, line-generated `ψ`, morphisms from lines, and fixed λ-subrings of a
   λ-involution. They are candidates for promotion.
+
+### 8.13 The Witt reading, `H² = λ²(H¹ ⊕ H¹)`, and descent by root-squaring (5 Dec 2026)
+
+The owner asked for P1–P3 of §8.12 on 5 Dec 2026, in an order of our choosing: P1 first, since it
+is the tool, then P2 and P3 together.
+
+**Scan (5 Dec 2026, listed).**
+- TauCeti `RingTheory/WittVector/` (listed): `Big/` has the big Witt ring by coordinates with its
+  ghost map (`BigWittVector`, `ghostMap`, `mk'`, `map`). grep `PowerSeries` in `Big/`: no hits, so
+  there is no series model and no map from λ-rings. `LambdaRing/MonoidAlgebra.lean`:
+  `lineMonomial`, `lineMonomial_lambda_single`, `lineMonomialMapDomain`.
+- Corpus: `CauchyDirichlet/Witt.lean` (`wittSeries`, `theta_wittSeries`, `wittSeries_add`,
+  `wittSeries_injective`, `teichmuller`, `versch`, `heckePoly_eq_wittSeries`); grep
+  `surject|exists` there: no hits, so no surjectivity. `CauchyDirichlet/Bell.lean`,
+  `LogDerivation.lean` (`bell_valDerivation`). S62: `h2Fun`, `h2TwFun`, `h2CharPoly_eq_prod`,
+  `bell_h2Fun_mul_h2CharPoly`, `LH2Gauss_mul_eq`.
+- PaperLib `RingTheory/WittVector/LambdaRing/` (four files read): `SpecialLambdaRing.lean` has
+  `oppositeSeries : R →+ W(R)` with ghost components the Adams operations
+  (`ghostComponent_oppositeSeries`) and lines going to Teichmüller vectors; `BigWittVector.lean`
+  defines `W(A)` as `1 + tA⟦t⟧`. Both sit on PaperLib's own `PreLambdaRing` class. No megatheorem
+  and no `sorry` in these files. P1 below is the same map on TauCeti's structure and the corpus's
+  coordinates, so that it meets the Bell series; PaperLib is credited in the file header.
+
+**Lean: `S73/LambdaWitt.lean` (P1)** (standard axioms, no `sorry`).
+- *Every series with constant term `1` is a Witt vector.* The coordinates come one at a time,
+  `x_{n+1} = [X^{n+1}]∏_{k ≤ n}(1 − x_kXᵏ) − F_{n+1}` (`wittCoord_succ`). So
+  `wittSeries_ofSeries`, `ofSeries_wittSeries`, and
+  `oneSeriesEquiv : Multiplicative W(R) ≃* oneSeries R`.
+- *`σ = toWitt Λ : R →+ W(R)`* with `E(σz) = λ_{−X}(z)` (`wittSeries_toWitt`). A line goes to its
+  Teichmüller vector (`toWitt_of_isLine`), so `σ(a + b) = [a] + [b]` for lines
+  (`toWitt_add_of_isLine`), the Witt vector of the Hecke polynomial.
+- *Ghost = Adams*: `ghostSeries_toWitt`, `ghostMap_toWitt`, `w_n(σz) = ψⁿz`. The corpus gives
+  `θE = −(ghost)·E`, TauCeti gives `θλ_{−X} = −ψ_X·λ_{−X}`, and `λ_{−X}` is a unit.
+- *Naturality*: `map_toWitt`.
+- *Bell series*: `bell_logDeriv_eq`. If `Bell_p f = 1/E`, `θE = −ψE` and `g ⋆ f = 1`, then
+  `Bell_p(g ⋆ D_{v_p} f) = ψ`. Readings:
+  - λ-ring: `logDeriv_apply_prime_pow`, `(f⁻¹ ⋆ D_{v_p} f)(pⁿ) = ε(ψⁿz)`;
+  - Witt: `bell_logDeriv_witt`, the ghost series;
+  - Hecke: `logDeriv_heckePoly`, `αⁿ + βⁿ`;
+  - ζ: `logDeriv_zeta`, `(μ ⋆ D_{v_p}ζ)(pⁿ) = 1`, von Mangoldt's `Λ(pⁿ) = log p`.
+
+**Lean: `S73/LambdaH2.lean` (P2, P3)** (standard axioms, no `sorry`).
+- *Hodge numbers*: `lambda_hodge`, `λᵏ(n([a] + [b])) = Σ_{i+j=k} C(n,i)C(n,j)[aⁱbʲ]`;
+  `lambda_two_E`, `λ²([a] + [b]) = [ab]`; `H2_eq`, `λ²(2([a] + [b])) = [a²] + [b²] + 4[ab]`.
+- *Euler factor*: `eulerFactor z = ε(λ_{−X}z)` with `ε : ℤ[S] → S`, `[s] ↦ s`.
+  `eulerFactor_H2_eq_h2CharPoly`: it is S62's Künneth polynomial. `ev_adams_H2`: the traces
+  `α²ⁿ + β²ⁿ + 4(αβ)ⁿ`.
+- *Against `h2Fun`*: `bell_h2Fun_mul_eulerFactor` at every odd `p`, with `α + β = a_p(E)` and
+  `αβ = p` (witness `exists_add_mul_eq`).
+- *Extension principle*: `eq_of_eq_on_of`. Two families of Euler factors that turn sums into
+  products agree on `ℤ[S]` once they agree on each `[s]`; proof through `ofSeries`, since both
+  become additive maps to `W(S)`.
+- *Descent*: `teichmuller_add_teichmuller_neg`, `[a] + [−a] = V₂[a²]`; `graeffe`,
+  `E(z)·E([−1]z) = V₂E(ψ²z)`; `eulerFactor_twist`, the twist by `[−1]` is `X ↦ −X`;
+  `bell_h2_split` and `bell_h2_inert` for `h2Fun · h2TwFun`.
+- *Swap*: `H2_comm`; `lineMonomialMapDomain_H2`, a map of eigenvalues is a λ-ring map (TauCeti's
+  `lineMonomialMapDomain`); `conj_H2`, complex conjugation fixes `H²(π, π̄)`.
+
+**Reading.**
+- *P1.* A pre-λ structure is an additive map to `W`; its ghost components are the Adams
+  operations. On the Dirichlet side the ghost series is the logarithmic derivative of the Euler
+  factor, `f⁻¹ ⋆ D_{v_p} f`, whose value at `pⁿ` is the trace of `Frobⁿ`. `Λ = μ ⋆ D_log ζ`
+  (DICTIONARY §14) is the case `z = [1]`. The Bell hub's `E(x)` (S57) and TauCeti's λ-rings meet
+  at `σ`.
+- *P2.* The factorisation of `L(H²)` is a λ-ring identity: `H² = λ²(H¹ ⊕ H¹)`, and the four Tate
+  lines are the coefficient `C(2,1)² = 4` of `[ab]`. In `λ^{2i}(n(φ + φ̄))` the line `(φφ̄)ⁱ = Nⁱ`
+  has multiplicity `C(n,i)²`. For `E = E_i` these are the Galois-invariant classes over `ℚ(i)` in
+  `H^{2i}(Eⁿ)`, because `φᵃφ̄ᵇ = Nⁱ` forces `a = b = i`.
+- *P3.* Descent from `ℚ(i)` to `ℚ` is the local Artin formalism. At a split prime there are two
+  copies with swapped parameters (`H2_comm`, `conj_H2`). At an inert prime the product of the
+  factor and its twist is `V₂` of the `Frob²`-factor (`graeffe`), and `V₂` is induction from
+  residue degree `2` (`wittSeries_versch`). The Witt form is `x + [−1]x = V₂F₂x`, here on
+  Teichmüller sums. The global identity is S62's `(1 − 2^{1−s})·LH2Gauss = LH2·LH2tw`. At `2`,
+  three Tate classes are unramified over `ℚ` (`bell_h2Fun_two`) and four over `ℚ(i)`.
+- *§8.12's conjugation.* `L ↦ L⁻¹` on `K(ℂP^{2n+1})` is the unitary form of `π ↦ π̄ = pπ⁻¹`; both
+  are λ-ring maps, and the invariants are the descended objects.
+- *Classical.* Grothendieck (1958) and Atiyah–Tall (1969) for `λ → W` with ghost `= ψ`;
+  Cartier/Witt for `W ≅ 1 + tA⟦t⟧`; Graeffe's root-squaring (Dandelin 1826, Lobachevsky 1834,
+  Graeffe 1837) `[memory]`; Artin's induction formalism (1923, 1930) `[memory]`; Hodge numbers of abelian varieties as
+  an exterior algebra `[memory]`.
+
+**Not done.**
+- The `ℚ(i)` arithmetic function `(idA ⋆ chiIdA)⁴ ⋆ c²` and its `LSeries = LH2Gauss`. Note
+  `h2Fun ⋆ h2TwFun ⋆ idA = (idA ⋆ chiIdA)⁴ ⋆ c² ⋆ chi0IdA` is ring algebra from `h2TwFun_eq`.
+- λ-ring axioms for products, which would make `σ` a ring map.
+- `x + [−1]x = V₂F₂x` for every `x ∈ W` (needs the Frobenius `F₂`).
+- Inertia at `2` in λ-terms (`λ²(V)^I = 3[2]` over `ℚ`, `4[2]` over `ℚ(i)`): stated by S62, not
+  derived.
+
+**Next (proposal, not agreed).** P4 (parity), P5 (ζ-values) and Home from §8.12 remain. A new
+option: genus two. `λ²` of the four Frobenius lines of an abelian surface splits off the
+polarisation line, leaving the five-dimensional piece of `Sp(4) ≅ Spin(3, 2)`, the "genus two is
+orthogonal" key fact, as a λ-ring identity.
