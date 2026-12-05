@@ -1092,3 +1092,154 @@ while a unipotent or ramified part can carry a `p`-part. The example of §7.12 h
   of `X³ + 1/4` and on the group law separately.
 - A witness of `isotropic_ribet_cm_two` with `K[ρ(H)] = M(K)` (as for the other Galois forms,
   §7.14).
+
+## 8. Round 4: Hopf fibrations as flows, Hopf algebras, braidings (5 Dec 2026)
+
+The owner's direction, paraphrased.
+- S73 returns to the flow probe: speculative, exploratory, and formal where possible. The Galois
+  strand of §7.4–§7.15 moves to the main session (`docs/S73-GALOIS-HANDOVER.md`).
+- Treat the Hopf fibration as a vector field: a fluid moving along the fibres, seen in `ℝ³`
+  through stereographic projection.
+- Unify the central structure as a Hopf algebra, with its braiding.
+- Climbing the genera might chain fibrations together. The picture is rope: a braid of smaller
+  braided rope, itself braided from finer twine, the same at every scale.
+
+### 8.1 Terms
+
+- **Hopf fibration and Hopf algebra** are different objects with one source: a multiplication on a
+  sphere.
+  - The unit spheres `S⁰, S¹, S³, S⁷` of `ℝ, ℂ, ℍ, 𝕆` carry products. Hopf's construction turns a
+    product `Sⁿ × Sⁿ → Sⁿ` into a map `S²ⁿ⁺¹ → Sⁿ⁺¹`: the fibrations `S³ → S²`, `S⁷ → S⁴`,
+    `S¹⁵ → S⁸` (Hopf 1931, 1935). TauCeti has the construction (`Topology/Sphere/HopfConstruction`).
+  - A product `μ` on a space makes its cohomology a Hopf algebra through `μ*`. Hopf (1941) found
+    this for compact Lie groups, and the algebras are named after that.
+  - The complex Hopf fibration `S¹ → S²ⁿ⁺¹ → ℂPⁿ` exists in every dimension. TauCeti has it as a
+    locally trivial bundle (`Topology/ComplexProjectiveSpace/Hopf/`).
+- **Braided versus symmetric.** The corpus's algebras are commutative, so their categories of
+  graded modules are **symmetric** monoidal: the braiding squared is the identity.
+  - The parity of S49 makes them super (the Koszul sign): still symmetric, with a nontrivial
+    symmetry.
+  - A braiding whose square is not the identity comes from a quadratic form with values other
+    than `±1` (§8.3).
+- **The rope** is cabling. It is made precise in §8.4.
+
+### 8.2 The flows: what is exact
+
+- **(a) The Hopf field on the round `S³`.** `X(z, w) = (iz, iw)` on `S³ ⊂ ℂ²`.
+  - It has unit length, and its orbits are great circles, which are the Hopf fibres.
+  - It is a Killing field and a Beltrami field (`curl X = 2X`, classical; Arnold–Khesin,
+    *Topological methods in hydrodynamics*).
+  - It is an exact steady Euler flow with constant pressure.
+  - Under Navier–Stokes it decays like `e^{−4νt}` with the Hodge Laplacian. It is steady with the
+    deformation Laplacian, since a Killing field does not dissipate. Which Laplacian is "the"
+    viscous term on a curved space is a real choice (from memory: Chan–Czubak–Disconzi 2017).
+- **(b) Weighted rotations.** `X_{p,q}(z, w) = (p iz, q iw)`.
+  - Every rotation of `ℝ⁴ = ℂ²` is a steady Euler flow with pressure `P = ½|X|²`: two of
+    TauCeti's circular flows (`Incompressible/CircularFlow`) side by side.
+  - On `S³` its orbits are `(p, q)` torus knots (TauCeti `KnotTheory/TorusKnot`), and the `(2, 3)`
+    case is the trefoil. The two exceptional orbits are the circles `z = 0` and `w = 0`.
+- **(c) The lattice flow.** Rotating a lattice `Λ ↦ e^{iθ}Λ` acts on `(g₂, g₃)`, or on `(E₄, E₆)`,
+  with weights `(4, 6)`, an effective `(2, 3)` action.
+  - `Orbifold/WeightedHopf.lean` (17 Nov 2026) has `j` as the coordinate of the quotient.
+  - The discriminant `Δ = 0`, the cusp curve `a³ = b²`, meets `S³` in one trefoil orbit.
+  - The two exceptional orbits are `E₆ = 0` (`τ = i`, `E_i`, stabiliser `μ₄`) and `E₄ = 0`
+    (`τ = ρ`, `E_ρ`, stabiliser `μ₆`).
+  - So **in the flow on the space of lattices every streamline is a trefoil except two, and those
+    two are the corpus's CM curves.** The base is the orbifold with cone points of orders 2 and 3.
+    `SL(2, ℤ)\SL(2, ℝ) ≅ S³ ∖ trefoil` (Milnor, after Quillen; ROADMAP S30(h)).
+- **(d) In `ℝ³`.**
+  - Stereographic projection from `(0, 0, 0, 1)` pushes the Hopf field to `½w`, with
+    `w = (2(xz − y), 2(yz + x), 1 − x² − y² + z²)` (sympy, exact).
+  - `u = w/(1 + r²)³` is divergence free (sympy, exact; exponent 2 is not). Its streamlines are
+    the projected fibres: circles, any two linked once, with the `z`-axis as one of them. This is
+    Kamchatnov's Hopfion field (1982).
+  - `u` is **not** a steady Euler flow in `ℝ³`, since `curl(ω × u) ≠ 0` (sympy). The equilibrium
+    lives on the round `S³`, and the conformal factor of the projection breaks it.
+  - Helicity `∫ u · ω` measures the linking of the streamlines (Moffatt 1969; Arnold). At the
+    origin `u · ω = 4`.
+- **(e) Ghys's modular knots.** The geodesic flow of the modular orbifold lives on
+  `SL(2, ℤ)\SL(2, ℝ) = S³ ∖ trefoil`. Its periodic orbits are the Lorenz knots, and the linking
+  number of the orbit of a hyperbolic `A` with the trefoil is Rademacher's function of `A` (Ghys,
+  ICM 2006). The corpus has Rademacher's `Φ` from the eta multiplier (`S54/Rademacher.lean`).
+  - The Lorenz system is a three-mode Galerkin truncation of Rayleigh–Bénard convection (Saltzman
+    1962, Lorenz 1963).
+  - So this classical result joins a Galerkin truncation of a fluid equation (stage (a) of S73) to
+    the eta multiplier.
+
+### 8.3 Hopf algebras and braidings for the central structure
+
+- **(H1) The Dirichlet algebra is a convolution algebra.**
+  - Arithmetic functions under Dirichlet convolution are `Hom(C, k)` for the divisor coalgebra
+    `Δ(n) = ∑_{de = n} d ⊗ e` on `k[ℕ⁺]`, with convolution product Mathlib's
+    `LinearMap.convMul` (`RingTheory/Coalgebra/Convolution.lean`). S25(b) left the coalgebra
+    itself undone.
+  - The characters (algebra maps) are the completely multiplicative functions: `n^{−s}`, Dirichlet
+    characters.
+  - The additive functions `ℓ` (`ℓ(de) = ℓ(d) + ℓ(e)`) give the derivations `D_ℓ` of the key fact
+    of 30 Nov 2026. `n^{−s} = exp(−s log n)` is the one-parameter group of characters generated
+    by `D_log`.
+  - The Euler product is the tensor factorisation `k[ℕ⁺] = ⊗_p k[p^ℕ]`, and the Bell map is the
+    projection to one factor.
+  - `k[ℕ⁺]` is a bialgebra, not a Hopf algebra. Its group completion `k[ℚ⁺ˣ]` (Laurent
+    polynomials in the primes) is a Hopf algebra, with antipode `n ↦ 1/n`.
+- **(H2) Braidings are quadratic forms.**
+  - For a finite abelian group `A`, the braided monoidal structures on `A`-graded vector spaces
+    are classified by quadratic forms `q : A → kˣ` (Joyal–Street 1993; Eilenberg–MacLane
+    `H³_ab(A, kˣ) ≅ Quad(A, kˣ)`). The braiding is symmetric iff `q² = 1`.
+  - `A = ℤ/2` with `q(1) = −1` is super vector spaces: **the parity of S49 is this quadratic
+    form.**
+  - For an even lattice `L`, the discriminant form `A = L^∨/L` with `q(x) = e^{πi⟨x, x⟩}` gives a
+    braided category whose `S` and `T` are the Weil representation by which theta series
+    transform:
+    - `E₈` is unimodular, so its category is trivial;
+    - `A₂` gives `ℤ/3` with `q = e^{2πi/3}`;
+    - Milgram's formula `∑_A q = √|A| e^{2πiσ/8}` is the Gauss sum of Shimura's multiplier
+      (`(1 + i)√N`, P2 stage 4).
+  - Listing of 5 Dec 2026: grep of TauCeti and Mathlib for `premetric`, `Joyal–Street`,
+    `abelian 3-cocycle`, `super vector space` found no classification of braidings by quadratic
+    forms. The `Joyal` hits are their planar-diagram conventions. TauCeti has braided, balanced and
+    ribbon categories (`CategoryTheory/Monoidal/Braided/`), Picard groupoids, grading characters,
+    and `U_q(sl₂)`.
+- **(H3) The Hopf link is the `S`-matrix.** In such a category, two linked Hopf fibres coloured
+  `a, b` evaluate to the bicharacter `q(a + b)/q(a)q(b) = e^{2πi⟨a, b⟩}`, the kernel of theta
+  inversion `τ ↦ −1/τ`. In genus `g`, `Sp(2g, ℤ)` acts on `ℂ[A]^{⊗g}`, which is the transformation
+  of genus-`g` theta series (classical: abelian Chern–Simons theory; Murakami–Ohtsuki–Okada and
+  Deloup for the 3-manifold invariants as Gauss sums). This is the sense in which climbing the
+  genera keeps the same braided data.
+
+### 8.4 The rope, made precise
+
+- **Full twists.** In the braid group `B_n` the full twist `Δ² = (σ₁ ⋯ σ_{n−1})ⁿ` generates the
+  centre (`n ≥ 3`). Its closure is the torus link `T(n, n)`: `n` fibres of the Hopf fibration.
+  So any `n` Hopf fibres form one full twist.
+- **Cabling** replaces a strand by a braid on `k` strands. This is composition in the braid operad
+  (the little-discs operad `E₂`), and its algebras are braided monoidal categories. The ladder
+  `E₁` (monoidal), `E₂` (braided), `E₃`, …, `E_∞` (symmetric) is where commutativity is gained one
+  dimension at a time (Baez–Dolan; from memory).
+- **Rope from rope: links of singularities.**
+  - The trefoil is the link of the cusp `y² = x³`, which is `Δ = 0`.
+  - The link of a plane curve singularity is an iterated cable of torus knots, one cabling per
+    Puiseux pair (Brauner, Zariski; Milnor 1968, *Singular points of complex hypersurfaces*).
+  - So the self-similar rope is the link of a singularity, cabled once per level of its Puiseux
+    expansion. This joins the round to the original S73 theme, behaviour near singularities.
+- **Genera (question, not a claim).** At genus one the circle bundle of the Hodge line `ω` over
+  `A₁` is `SL(2, ℤ)\SL(2, ℝ) → ` orbifold, and the cusp is the trefoil. At genus two, `χ₁₀` is a
+  section of `ω^{10}` and vanishes to order exactly two on `H₁` (§7.1). Is the link of `χ₁₀ = 0`
+  in the unit circle bundle the next rung of the rope? To be modelled, not asserted.
+
+### 8.5 Stages (proposed 5 Dec 2026, not agreed)
+
+1. **Lean. Done 5 Dec 2026** (`S73/HopfFlow.lean`, standard axioms; the names are in
+   PROOF-OUTLINES "S73 round 4" and STRUCTURES 1.49):
+   - the Hopf map in coordinates, its invariance, `|h| = |z|² + |w|²`, fibres equal circles;
+   - the `(2, 3)` action with its invariant `z³w̄²`, fibres equal orbits, and the discriminant
+     curve as one trefoil orbit;
+   - every weighted rotation is a steady Euler flow in `ℝ⁴` with `P = ½|X|²`, tangent to `S³`;
+     the Hopf field is geodesic.
+2. **Lean:** the stereographic Hopfion: pushforward `½w`, `u` divergence free.
+3. **Lean:** the divisor coalgebra and Dirichlet convolution as `convMul` (completes S25(b)):
+   characters, additive functions, `D_log`.
+4. **Lean:** a quadratic form on a finite abelian group gives a braiding (one direction of
+   Joyal–Street) on TauCeti's braided API, with the parity `ℤ/2, q = −1` as the first instance.
+5. **Script, then Lean:** Ghys's linking numbers against the corpus's `Φ`.
+6. **Script:** the helicity of the Hopfion field `u`, against the linking number.

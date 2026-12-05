@@ -7294,3 +7294,33 @@ Done in Lean, standard axioms only (`S73/CoisoWalk.lean`):
     `cMat_mul_self`, `cMat_pow_three`, `mul_cMat_comm_iff`, `eq_one_of_comm_cMat`,
     `units_eq_one_of_mul_self`, `not_two_dvd_card`, `isotropic_ribet_cm_two`.
 
+## S73 round 4: the Hopf fibration as a flow; the trefoil flow on lattices (5 Dec 2026)
+
+`S73/HopfFlow.lean`, S73-PLAN §8.
+
+1. **Hopf fibres are circles.** `h(z, w) = (2zw̄, |z|² − |w|²)` has `|h|² = (|z|² + |w|²)²`, so
+   `h` fixes `|z|² + |w|²`, and the second coordinate then fixes `|z|`, `|w|`. If `w ≠ 0`, put
+   `c = w'/w`. The first coordinate gives `(z'c̄ − z)w̄ = 0`, so `z' = cz`. If `w = 0`, put
+   `c = z'/z`.
+2. **The `(2, 3)` orbits.** Write `z' = αz`, `w' = βw` with `|α| = |β| = 1`. Equal invariants
+   `z³w̄²` give `α³β̄² = 1`, i.e. `α³ = β²`. Then `c = β/α` has `c² = α` and `c³ = β`.
+3. **The cusp is one orbit.** `z³ = w²` gives `s³ = t²` for `s = |z|²`, `t = |w|²`, and `s + t = 1`.
+   Comparing two solutions: if `s > s₀` then `t < t₀`, and `s³ > s₀³ = t₀² > t²`, a
+   contradiction. So `(s, t)` is fixed and step 2 applies. Witness: `a = u²`, `b = u³` with
+   `u⁴ + u⁶ = 1` (intermediate value theorem).
+4. **Exceptional orbits.** `c²z = z` and `c³w = w` with `zw ≠ 0` give `c = c³ − c(c² − 1) = 1`. On
+   `w = 0` only `c² = 1` is left; on `z = 0` only `c³ = 1`. `E₆(i) = 0`, `E₄(ρ) = 0` (TauCeti),
+   and `(E₄, E₆)` never vanishes, which places `i` and `ρ` on them.
+5. **Rotations are Euler flows.** `X(z, w) = (piz, qiw)` is real-linear, so its convective
+   derivative is `X(Xv) = (−p²z, −q²w)`. `P(v + th) = P(v) + tB + t²P(h)` with
+   `B = p²Re(z̄h₁) + q²Re(w̄h₂) = −⟨X(Xv), h⟩`. Skewness `⟨a, Xh⟩ = −⟨Xa, h⟩` gives zero
+   divergence and tangency to spheres.
+6. **The flows.** `d/dt (e^{ipt}z) = ip·e^{ipt}z` (`HasDerivAt.cexp`). At `(2, 3)`,
+   `e^{2it} = (e^{it})²`, so the flow is the `(2, 3)` action. At `(1, 1)` it is
+   `(z, w) ↦ (cz, cw)`, which preserves `h`.
+
+Done in Lean: `hopf_mul`, `normSq_hopf`, `hopf_eq_iff`, `trefoilInv_mul`, `trefoil_fibre`,
+`le_of_cube_eq_sq`, `disc_orbit`, `exists_disc_point`, `disc_one_orbit`, `stab_generic`,
+`stab_w_zero`, `stab_z_zero`, `E₄_E₆_smul`, `lattice_I_exceptional`, `lattice_ρ_exceptional`,
+`ip_rot_skew`, `ip_rot_self`, `hasDerivAt_rot_along`, `pres_eq`, `hasDerivAt_pres`, `steady_euler`,
+`hasDerivAt_flow`, `flow_two_three`, `hopf_flow_one_one`, `rot_one_one_rot`.

@@ -1317,6 +1317,42 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   where symmetric versus alternating is the usual characteristic-2 subtlety of quadratic and
   symplectic forms. Not formalised.
 
+### 1.49 The lattice flow: every streamline a trefoil except two, and those two are `E_i` and `E_ρ` (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/HopfFlow.lean` (S73-PLAN §8): `hopf_eq_iff`,
+  `trefoil_fibre`, `disc_orbit`, `exists_disc_point`, `disc_one_orbit`, `stab_generic`,
+  `stab_w_zero`, `stab_z_zero`, `E₄_E₆_smul`, `lattice_I_exceptional`, `lattice_ρ_exceptional`,
+  `steady_euler`, `hasDerivAt_flow`, `flow_two_three`, `hopf_flow_one_one`, `rot_one_one_rot`.
+  It builds on `Orbifold/WeightedHopf.lean` (17 Nov 2026).
+- **Statement.**
+  - **The flow.** Rotating a lattice acts on `(E₄, E₆)` as the `(2, 3)` action
+    `(z, w) ↦ (c²z, c³w)` after `c ↦ c²`. This is the flow of the rotation
+    `X_{2,3}(z, w) = (2iz, 3iw)` of `ℂ² = ℝ⁴`, an exact steady Euler flow with pressure
+    `½|X|²`.
+  - **Generic streamlines.** On `S³` they are the level sets of `(|z|, |w|, z³w̄²)`: trefoils.
+  - **The cusp.** The cusp `Δ = 0`, i.e. `z³ = w²`, is one of them.
+  - **The two exceptional streamlines** are `w = 0` (stabiliser of order 2) and `z = 0`
+    (stabiliser of order 3). They hold the lattices of `i` (`E₆(i) = 0`) and `ρ` (`E₄(ρ) = 0`),
+    the curves `E_i` and `E_ρ`. The quotient is the orbifold with cone points of orders 2 and 3.
+  - **The Hopf case.** With weights `(1, 1)` the field `X_{1,1}` is the Hopf field, with unit
+    length on `S³`. Its streamlines are the Hopf fibres, exactly the circles (`hopf_eq_iff`), and
+    they are geodesics (`X(Xv) = −v`).
+- **Classical link.** Milnor (after Quillen): `SL(2, ℤ)\SL(2, ℝ) ≅ S³ ∖ trefoil`, the Seifert
+  fibration with exceptional fibres of orders 2 and 3. Ghys (ICM 2006): the periodic orbits of the
+  modular geodesic flow are Lorenz knots, linking the trefoil by Rademacher's function. Our links
+  reaching these:
+  - the exceptional fibres are identified with the zeros `E₆(i) = 0` and `E₄(ρ) = 0`, i.e. with
+    the corpus's two CM curves;
+  - the cusp orbit is identified as one orbit by the invariant `z³w̄²`;
+  - the whole fibration is realised as an exact Euler flow.
+- **Could parallel.**
+  - Rademacher's `Φ` is in the corpus (`S54/Rademacher.lean`), so Ghys's linking numbers are one
+    step away. The Lorenz system is a Galerkin truncation of convection, and that is the bridge
+    to the flow probe.
+  - Braided structures on graded spaces are quadratic forms (Joyal–Street). The parity of S49 is
+    `q = −1` on `ℤ/2`, and lattice discriminant forms carry the theta transformation as their
+    `S`, `T` (S73-PLAN §8.3).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

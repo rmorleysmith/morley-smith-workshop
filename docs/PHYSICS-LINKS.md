@@ -579,6 +579,23 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   and it is the form DPRT use for the Yoshida lift of their Theorem 11.6 (modulo 13, `5⁴ ≡ 1`). The two
   thresholds sit at `ℓ ∣ p² + 1`: `13 ∣ 26`, `61 ∣ 122`.
 
+### A30. Fluids along Hopf fibres: Hopfions, helicity and modular knots (S73 §8, 5 Dec 2026)
+
+- **On the round `S³`** the Hopf field is a Beltrami field (`curl X = 2X`) and an exact steady
+  Euler flow. In the lattice flow every streamline is a trefoil except the two CM fibres
+  (STRUCTURES 1.49; Lean `S73/HopfFlow`).
+- **In `ℝ³`** stereographic projection gives Kamchatnov's Hopfion field `u = w/(1 + r²)³`. It is
+  divergence free, with linked circular streamlines, but it is not an Euler equilibrium in flat
+  space (sympy). Its helicity measures the linking (Moffatt 1969).
+- **Modular knots** (Ghys): the Lorenz system, a Galerkin truncation of convection, has periodic
+  orbits that are the modular knots in `S³ ∖ trefoil`, linking the trefoil by Rademacher's
+  function, which is the eta multiplier (`S54/Rademacher.lean`).
+- **Conjecture-level.**
+  - Blow-up scenarios that concentrate helicity would be read as linking numbers, i.e. as values
+    of Rademacher's function along closed geodesics.
+  - The genus-two analogue would replace the trefoil by the link of `χ₁₀ = 0` in the circle
+    bundle of the Hodge line (S73-PLAN §8.4).
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691
