@@ -7430,6 +7430,37 @@ Done in Lean: all of the above, named in STRUCTURES 1.53.
 
 Done in Lean: all of the above, named in STRUCTURES 1.54.
 
+## S73 round 4: `K(ℂP²)` as a λ-ring (5 Dec 2026)
+
+`S73/ComplexProjectiveK.lean`, S73-PLAN §8.10, STRUCTURES 1.55.
+
+1. **Line-generated laws.** On a line `a`: `ψᵏψˡa = (aˡ)ᵏ = a^{kl}`, using that `aˡ` is again a
+   line. Both sides are additive, so `AddSubgroup.closure_induction` finishes. Multiplicativity
+   is the same argument with two nested inductions.
+2. **λ-ideal.** Elements of the ideal are `r(L − 1)³`, and `r` runs over the additive closure of
+   the monomials. Then:
+   - The set `{y : λ_t(y) ≡ 1}` is an additive subgroup, because `λ_t` turns sums into products.
+   - For a monomial `[m]`: `[m](L − 1)³ = A − B` with `A = [m+3] + 3[m+1]` and
+     `B = 3[m+2] + [m]`. Here `λ_t A ≡ λ_t B` by `key_identity`, with `s = [m]t` and `u = L`.
+     Cancel the unit `λ_t B`.
+   - Read off coefficients `n ≥ 1`.
+3. **`ψᵏ x`.** Here `ψᵏL = Lᵏ` and `ψᵏ1 = 1` (lines), so `ψᵏ x = (1 + x)ᵏ − 1`, which expands by
+   induction using `x³ = 0` and `C(k + 1, 2) = k + C(k, 2)`. Then `ψᵏ x² = (ψᵏ x)²` by step 1.
+4. **`λ² x`.** `λ²(L + (−1))` is a sum over the antidiagonal. Lines give `λ²L = 0` and
+   `λʲ(−1) = (−1)ʲ`, so the sum is `1 − L`.
+5. **Basis.** The lift `ℤ[L] → M₃(ℤ)`, `L ↦ 1 + N`, kills `(L − 1)³` because `N³ = 0`. Then
+   `a + bx + cx²` maps to the upper-triangular Toeplitz matrix with first row `(a, b, c)`.
+   Spanning is by closure induction, since `Lᵐ = 1 + m x + C(m, 2) x²`.
+6. **Two-cell comparison.** Define `e(a, c) = a x + c x²`. Then:
+   - injectivity follows from step 5;
+   - `e_mul` follows from `x³ = 0`;
+   - the image is the kernel of the rank, by step 5;
+   - `adams_e` is steps 3–4 plus `gen_one`;
+   - the cocycle law follows from injectivity of `e` and `adams_adams`, through
+     `TwoCell.isPsiCocycle_of_comp`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.55.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
