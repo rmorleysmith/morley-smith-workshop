@@ -791,7 +791,44 @@ Lean: `TauTrack/S73/IsotropicWalk.lean`, standard axioms only (`isotropic_ribet`
 - No Lean statement of a Ribet lemma for an isotropic plane of a symplectic form was found.
 
 **Open.**
-- The multiplicity-free graph of Sudarshan in matrices: chaining walks for several planes.
+- The multiplicity-free graph of Sudarshan in matrices: chaining walks for several planes. Begun in
+  §7.11.
 - The case `2 = 0` in `k`. The corner averaging needs `½`. For `r = 1` it is not needed (§7.9), and
   for `r ≥ 2` a different representative of the alternating defect (its strictly upper part) may
   replace the average. Not attempted.
+
+### 7.11 What a walk keeps, towards chaining (5 Dec 2026)
+
+**Done (Lean, `TauTrack/S73/IsotropicWalk.lean`, standard axioms, no `sorry`).**
+- `IsotropicRibetAt ϖ J₀ ρ ν e P σ` is the conclusion of §7.10 for one lattice `P` at depth `e`.
+  `IsotropicRibet` is now `∃ e P σ, IsotropicRibetAt …`, so later results can add facts about the
+  same lattice.
+- `unip_conj_blocks`: conjugating `D` on `W ⊕ I` by `(1 v; 0 1)` keeps `D₂₁` and moves the diagonal
+  blocks only by `v·D₂₁` and `D₂₁·v`.
+- `isotropic_ribet_keeps`: the lattice of `isotropic_ribet` also has `(σ̄₂₂)₁₁ = (ρ̄₂₂)₁₁` (middle) and
+  `(σ̄₂₂)₂₂ = (ρ̄₂₂)₂₂` (dual plane). With `σ̄₁₁ = ρ̄₁₁` from §7.10, every diagonal block of the
+  reduction is that of the starting lattice; only the links that cross the plane move.
+  - Proof: `σ̄₂₂ = corr̄⁻¹ ρ̄₂₂ corr̄` (`walkFun_blocks`).
+  - The conjugation keeps the lower-left block, so `ρ̄₂₂` has `d̄ = 0` because `σ̄₂₂` does
+    (`para_rel`).
+  - Then `unip_conj_blocks` gives both diagonal blocks.
+  - `isotropic_ribet` is now a corollary.
+
+**Reading.** A link inside the plane, or inside the middle, survives the walk for the plane. A
+lattice can therefore carry the non-split link across the plane together with a non-split link that
+was already present inside it. This is the step needed to realise several edges of Sudarshan's
+directed graph (arXiv:2610.19434, Definition 1.3) in a single lattice. Sudarshan, and Bellaïche for
+`GLₙ` (2003, as reported in Sudarshan §1.1), realise each edge by some lattice.
+
+**Not done.** The corollaries for two links in one lattice (inside the plane; inside the middle) and
+their witnesses (the congruence monoids of the flags `L₁ ⊂ L` and `L ⊕ U`).
+
+**Session note (5 Dec 2026).** Work on these corollaries stopped because an automated safety
+classifier halted two of the assistant's replies.
+- The first stop came while the assistant was reading the walk files. The second came while it was
+  writing a new file, `ChainWalk.lean`, for the corollaries.
+- Neither was a tool or build error, and no reason was given.
+- The material is the mathematics of this section: lattices, symplectic forms and Ribet's lemma. The
+  project has no biological or cryptographic aim.
+- The halted write left a partial file. It was deleted, and nothing from it was committed.
+- The keeps theorem above was written and compiled before the second stop.

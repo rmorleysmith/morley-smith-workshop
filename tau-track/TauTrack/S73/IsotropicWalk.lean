@@ -25,6 +25,9 @@ S73 (`docs/S73-PLAN.md` §7.10, `docs/PROOF-OUTLINES.md`), after `KlingenWalk.le
   `r`-plane**. The lattice has type `(1, …, 1, ϖᵉ, …, ϖᵉ)`, the multiplier is unchanged, and the
   reduction has no stable complement to the plane. For `e ≥ 1`, `c̄ = 0`, the corner extension is of
   Siegel type (`b̄ᵀδ̄ = δ̄ᵀb̄`), and the non-split class decouples into middle and corner.
+* `isotropic_ribet_keeps` (§7.11): the same lattice also keeps the reductions of the middle and of
+  the dual plane (`unip_conj_blocks`), so only the links that cross the plane move.
+  `IsotropicRibetAt` is the conclusion at one lattice.
 * `isotropic_ribet_of_span_eq_top`: the same from `K[ρ(G)] = M(K)`.
 * `isoMonoid`, `isoMonoid_hyps`, `isotropic_ribet_witness`, `isotropic_ribet_witness_genusThree`:
   the congruence monoid `{M ∈ Sp(J)(O) : C̄ = 0}` satisfies every hypothesis; in genus three with
@@ -138,6 +141,18 @@ noncomputable def corr (J₀ : Matrix W W O) (Y : Matrix I (W ⊕ I) O) :
 noncomputable def corrInv (J₀ : Matrix W W O) (Y : Matrix I (W ⊕ I) O) :
     Matrix (W ⊕ I) (W ⊕ I) O :=
   fromBlocks 1 (-corrV J₀ Y) 0 1
+
+/-- **The correction keeps the diagonal blocks.** Conjugating `D` on `W ⊕ I` by `(1 v; 0 1)` keeps
+its lower-left block, and moves its diagonal blocks only by `v·D₂₁` and `D₂₁·v`. -/
+theorem unip_conj_blocks {R : Type*} [CommRing R] (D : Matrix (W ⊕ I) (W ⊕ I) R)
+    (v : Matrix W I R) :
+    (fromBlocks 1 (-v) 0 1 * D * fromBlocks 1 v 0 1).toBlocks₂₁ = D.toBlocks₂₁ ∧
+    (fromBlocks 1 (-v) 0 1 * D * fromBlocks 1 v 0 1).toBlocks₁₁ =
+      D.toBlocks₁₁ - v * D.toBlocks₂₁ ∧
+    (fromBlocks 1 (-v) 0 1 * D * fromBlocks 1 v 0 1).toBlocks₂₂ =
+      D.toBlocks₂₁ * v + D.toBlocks₂₂ := by
+  rw [← fromBlocks_toBlocks D, fromBlocks_multiply, fromBlocks_multiply]
+  simp [sub_eq_add_neg]
 
 omit [IsDomain O] [IsDiscreteValuationRing O] in
 theorem corr_mul_corrInv (J₀ : Matrix W W O) (Y : Matrix I (W ⊕ I) O) :
@@ -689,8 +704,8 @@ theorem iso_step (hϖ : Irreducible ϖ) (h2 : (2 : ResidueField O) ≠ 0) {J₀ 
 
 /-! ## Ribet's lemma for an isotropic plane -/
 
-/-- **The conclusion of Ribet's lemma for the parabolic of an isotropic plane**
-(`isotropic_ribet`): there are `e` and a lattice `P O^{2l}` with
+/-- **The conclusion of Ribet's lemma for the parabolic of an isotropic plane, at a given lattice**
+(`isotropic_ribet`): the lattice `P O^{2l}`, at depth `e`, with `ρ` acting on it by `σ`, has
 
 * `det P = ϖ^{re}` and `PᵀJP = iForm J₀ ϖᵉ`: the lattice has **polarisation type
   `(1, …, 1, ϖᵉ, …, ϖᵉ)`**, and `ρ` acts on it (`σ`) through the similitudes of that form, with the
@@ -701,10 +716,10 @@ theorem iso_step (hϖ : Irreducible ϖ) (h2 : (2 : ResidueField O) ≠ 0) {J₀ 
 * for `e ≥ 1` the middle block does not reach the dual plane (`c̄ = 0`), the corner extension is of
   **Siegel type** (`b̄ᵀδ̄ = δ̄ᵀb̄`), and the non-split class **decouples**: the extension of the
   middle by the plane is non-split, or the extension of the dual plane by the plane is non-split. -/
-def IsotropicRibet (ϖ : O) (J₀ : Matrix W W O)
-    (ρ : G →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O) (ν : G → Oˣ) : Prop :=
-  ∃ (e : ℕ) (P : Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O)
-    (σ : G →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O),
+def IsotropicRibetAt (ϖ : O) (J₀ : Matrix W W O)
+    (ρ : G →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O) (ν : G → Oˣ) (e : ℕ)
+    (P : Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O)
+    (σ : G →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O) : Prop :=
     P.det = (ϖ ^ e) ^ Fintype.card I ∧ Pᵀ * iForm J₀ 1 * P = iForm J₀ (ϖ ^ e) ∧
     (∀ g, ρ g * P = P * σ g) ∧
     (∀ g, (σ g)ᵀ * iForm J₀ (ϖ ^ e) * σ g = (ν g : O) • iForm J₀ (ϖ ^ e)) ∧
@@ -729,20 +744,31 @@ def IsotropicRibet (ϖ : O) (J₀ : Matrix W W O)
         ((σ g).toBlocks₁₂.map (residue O)).toCols₂ + (σ g).toBlocks₁₁.map (residue O) * z -
           z * ((σ g).toBlocks₂₂.map (residue O)).toBlocks₂₂ = 0))
 
-/-- **Ribet's lemma for the parabolic of an isotropic `r`-plane.** Let `ρ : G → GSp(J)(O)` for
-`J = iForm J₀ 1` (`J₀` alternating and unimodular, `ρᵀJρ = ν·J`), with reduction stabilising the
-isotropic plane `L` (`C̄ = 0`), let `b • (0 E_{i₀j₀}; 0 0)` lie in the `O`-span of `ρ(G)` for some
-`b ≠ 0`, and let `2 ≠ 0` in `k`. Then `IsotropicRibet ϖ J₀ ρ ν`: the walk of `block_ribet` for
-`L`, kept coisotropic, ends at a lattice of polarisation type `(1, …, 1, ϖᵉ, …, ϖᵉ)` with the same
-multiplier and a non-split reduction. -/
-theorem isotropic_ribet (hϖ : Irreducible ϖ) (h2 : (2 : ResidueField O) ≠ 0)
+/-- **The conclusion of Ribet's lemma for the parabolic of an isotropic plane**: some lattice
+satisfies `IsotropicRibetAt`. -/
+def IsotropicRibet (ϖ : O) (J₀ : Matrix W W O)
+    (ρ : G →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O) (ν : G → Oˣ) : Prop :=
+  ∃ (e : ℕ) (P : Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O)
+    (σ : G →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O), IsotropicRibetAt ϖ J₀ ρ ν e P σ
+
+/-- **What the walk keeps.** Under the hypotheses of `isotropic_ribet`, the lattice it produces
+also keeps the reduction of the **middle block** and of the **dual plane**: only the links that
+cross the plane move. With `IsotropicRibetAt` (which keeps the action on the plane itself), every
+diagonal block of the reduction, and every link inside the plane or inside the middle, is the
+same as on the starting lattice. -/
+theorem isotropic_ribet_keeps (hϖ : Irreducible ϖ) (h2 : (2 : ResidueField O) ≠ 0)
     {J₀ : Matrix W W O} (hJ₀ : IsUnit J₀.det) (hJt : J₀ᵀ = -J₀)
     (ρ : G →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O) (ν : G → Oˣ)
     (hsym : ∀ g, (ρ g)ᵀ * iForm J₀ 1 * ρ g = (ν g : O) • iForm J₀ 1)
     (hc : ∀ g, (ρ g).toBlocks₂₁.map (residue O) = 0) {b : O} (hb : b ≠ 0) (i₀ : I)
     (j₀ : W ⊕ I)
     (hspan : b • fromBlocks 0 (single i₀ j₀ 1) 0 0 ∈ Submodule.span O (Set.range ρ)) :
-    IsotropicRibet ϖ J₀ ρ ν := by
+    ∃ (e : ℕ) (P : Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O)
+      (σ : G →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O), IsotropicRibetAt ϖ J₀ ρ ν e P σ ∧
+      ∀ g, ((σ g).toBlocks₂₂.map (residue O)).toBlocks₁₁ =
+          ((ρ g).toBlocks₂₂.map (residue O)).toBlocks₁₁ ∧
+        ((σ g).toBlocks₂₂.map (residue O)).toBlocks₂₂ =
+          ((ρ g).toBlocks₂₂.map (residue O)).toBlocks₂₂ := by
   obtain ⟨e, Y, hQ, hY, hns⟩ := exists_good_not_split hϖ ρ (Q := fun Y => coiso J₀ Y = 0)
     (coiso_zero J₀) (fun e Y hQ hY hs => iso_step hϖ h2 hJ₀ hJt ρ ν hsym hc hQ hY hs) hb i₀ j₀
     hspan
@@ -774,8 +800,8 @@ theorem isotropic_ribet (hϖ : Irreducible ϖ) (h2 : (2 : ResidueField O) ≠ 0)
       exact hII
   have hns' : ¬ ResSplit σ := fun hs =>
     hns (resSplit_of_bdiag_conj (corr_mul_corrInv J₀ Y) (walkFun ρ hY) hs)
-  refine ⟨e, paraLat J₀ ϖ e Y, σ, hdet, hgram, conj_paraFun J₀ ρ hY, hsσ, fun g => ?_, hns',
-    fun he => ?_⟩
+  refine ⟨e, paraLat J₀ ϖ e Y, σ, ⟨hdet, hgram, conj_paraFun J₀ ρ hY, hsσ, fun g => ?_, hns',
+    fun he => ?_⟩, fun g => ?_⟩
   · obtain ⟨h21, h11⟩ := paraFun_blocks J₀ ρ hY g
     obtain ⟨-, hαδ, hD₀, -⟩ := hrel g
     have hw := walkFun_blocks hϖ ρ hc hY g
@@ -792,6 +818,48 @@ theorem isotropic_ribet (hϖ : Irreducible ϖ) (h2 : (2 : ResidueField O) ≠ 0)
       ⟨((hshape g).2 he).1, (hshape g).1⟩
     rw [← not_and_or, ← resSplit_iff_decouple σ hD]
     exact hns'
+  · -- the middle and the dual plane: `σ̄₂₂ = corr̄⁻¹ ρ̄₂₂ corr̄`, and `ρ̄₂₂` has `d̄ = 0`
+    have hw := walkFun_blocks hϖ ρ hc hY g
+    have hci : (corrInv J₀ Y).map (residue O) =
+        fromBlocks 1 (-(corrV J₀ Y).map (residue O)) 0 1 := by
+      rw [corrInv, fromBlocks_map, Matrix.map_one _ (map_zero _) (map_one _),
+        Matrix.map_one _ (map_zero _) (map_one _), Matrix.map_zero _ (map_zero _),
+        Matrix.map_neg _ (map_neg _)]
+    have hcm : (corr J₀ Y).map (residue O) = fromBlocks 1 ((corrV J₀ Y).map (residue O)) 0 1 := by
+      rw [corr, fromBlocks_map, Matrix.map_one _ (map_zero _) (map_one _),
+        Matrix.map_one _ (map_zero _) (map_one _), Matrix.map_zero _ (map_zero _)]
+    have hσ22 : (σ g).toBlocks₂₂.map (residue O) =
+        fromBlocks 1 (-(corrV J₀ Y).map (residue O)) 0 1 * (ρ g).toBlocks₂₂.map (residue O) *
+          fromBlocks 1 ((corrV J₀ Y).map (residue O)) 0 1 := by
+      change (paraFun J₀ ρ hY g).toBlocks₂₂.map (residue O) = _
+      rw [paraFun, bdiag_conj, toBlocks_fromBlocks₂₂, Matrix.map_mul, Matrix.map_mul, hw.2.2,
+        hci, hcm]
+    obtain ⟨h21, h11, h22⟩ :=
+      unip_conj_blocks ((ρ g).toBlocks₂₂.map (residue O)) ((corrV J₀ Y).map (residue O))
+    rw [← hσ22] at h21 h11 h22
+    have hd : ((ρ g).toBlocks₂₂.map (residue O)).toBlocks₂₁ = 0 := by
+      rw [← h21]
+      exact (hshape g).1
+    rw [h11, h22, hd, Matrix.mul_zero, sub_zero, Matrix.zero_mul, zero_add]
+    exact ⟨rfl, rfl⟩
+
+/-- **Ribet's lemma for the parabolic of an isotropic `r`-plane.** Let `ρ : G → GSp(J)(O)` for
+`J = iForm J₀ 1` (`J₀` alternating and unimodular, `ρᵀJρ = ν·J`), with reduction stabilising the
+isotropic plane `L` (`C̄ = 0`), let `b • (0 E_{i₀j₀}; 0 0)` lie in the `O`-span of `ρ(G)` for some
+`b ≠ 0`, and let `2 ≠ 0` in `k`. Then `IsotropicRibet ϖ J₀ ρ ν`: the walk of `block_ribet` for
+`L`, kept coisotropic, ends at a lattice of polarisation type `(1, …, 1, ϖᵉ, …, ϖᵉ)` with the same
+multiplier and a non-split reduction. -/
+theorem isotropic_ribet (hϖ : Irreducible ϖ) (h2 : (2 : ResidueField O) ≠ 0)
+    {J₀ : Matrix W W O} (hJ₀ : IsUnit J₀.det) (hJt : J₀ᵀ = -J₀)
+    (ρ : G →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O) (ν : G → Oˣ)
+    (hsym : ∀ g, (ρ g)ᵀ * iForm J₀ 1 * ρ g = (ν g : O) • iForm J₀ 1)
+    (hc : ∀ g, (ρ g).toBlocks₂₁.map (residue O) = 0) {b : O} (hb : b ≠ 0) (i₀ : I)
+    (j₀ : W ⊕ I)
+    (hspan : b • fromBlocks 0 (single i₀ j₀ 1) 0 0 ∈ Submodule.span O (Set.range ρ)) :
+    IsotropicRibet ϖ J₀ ρ ν := by
+  obtain ⟨e, P, σ, h, -⟩ :=
+    isotropic_ribet_keeps hϖ h2 hJ₀ hJt ρ ν hsym hc hb i₀ j₀ hspan
+  exact ⟨e, P, σ, h⟩
 
 /-- **Ribet's lemma for an isotropic plane, `K[ρ(G)] = M₂ₗ(K)`** (`ρ ⊗ K` absolutely
 irreducible): the conclusion of `isotropic_ribet` holds with no span hypothesis. -/
