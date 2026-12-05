@@ -1020,6 +1020,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `tendsto_normSlashSq_tunnellEta₂`, `_₄`, `exists_normSlashSq_tunnellTheta₈_le`, `_₃₂_le`.
   `Siegel/PlusSpaceLevelConverse.lean` (5 Dec 2026): `cStar_eq_rootCount_mul`, `hasSum_cStar_div`,
   `toFun_eq_of_cStar_eq`, `coeff_fjMatrix_eq_cStar_div`.
+  `Siegel/JacobiBoundIndex.lean`, `Siegel/PlusSpaceLevelCusps.lean` (5 Dec 2026): `norm_coef_le_index`,
+  `tendsto_normSlashSq_cStar`, `tendsto_normSlashSq_fourierJacobi`.
 - **Statement.**
   - `HalfIntegralLaw L n χ f`: `f(γz) = χ(d) j(γ, z)^n f(z)` on `Γ₀(L)`, with `j` the theta multiplier. Weight is
     `n/2`. Exponents add and characters multiply; sums with the same `(L, n, χ)` stay; `L ∣ L′` passes to `Γ₀(L′)`.
@@ -1053,6 +1055,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `4N` are `±μ` mod `2N`, and `c(n, −r) = c(n, r)` in even weight. So `c*(4Nn − r²) = m(r)c(n, r)` with
     `m(r) ∈ {1, 2}`, and `φ` is rebuilt from `h` by dividing. This reaches Eichler–Zagier's injectivity at prime
     index (§5 `[memory]`) with no Weil representation.
+  - `h` vanishes at every cusp of `Γ₀(4N)` (Lean, 5 Dec 2026), for every `N ≥ 1`. Hecke's bound at index `N` is
+    index one's with `N` in the exponent: `4N(n + rα + Nα²) = (2Nα + r)² + (4Nn − r²)`. Then `c*(D)` is a sum of `2N`
+    coefficients of discriminant `D`, and stage 2's strip argument runs with period `4N`. This reaches
+    Eichler–Zagier's Theorem 5.4 for cusp forms at every index, the image's cusp condition `[memory]`.
 - **Could parallel.**
   - The monoid is the half-integral analogue of the eta monoid (key fact, 1 Dec 2026). Integral weight is the
     sub-monoid of even `n`. The square law is the map `n ↦ n + 2` given by multiplying by `θ²`, which is

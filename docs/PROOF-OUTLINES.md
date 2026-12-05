@@ -6495,6 +6495,27 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
         `simp only` with `hab`/`hab.symm`.
       - `coef_eq_of_hasSum_two` needs the twisted coefficients given explicitly (`c :=`).
 
+41. Hecke's bound at index `N`, and `h` at the cusps of `Γ₀(4N)` (`Siegel/JacobiBoundIndex.lean`,
+    `Siegel/PlusSpaceLevelCusps.lean`; 5 Dec 2026; GENUS-TWO-GOALS P2 stage 4 (ii), STRUCTURES 1.43).
+    - Plan: copy index one (`JacobiBound.lean`) with `N` in every exponent and
+      arbitrary coefficients `c(n, r)` with the cusp hypothesis `4Nn − r² ≤ 0 → c(n, r) = 0`.
+      1. `jphiIndex_elliptic`, `jphiIndex_modular`: index one's identities times `N`. In the modular law, rewrite
+         `2πI·N·(rz²/w)` as `((2πN : ℝ) : ℂ)·I·(rz²/w)` before taking real parts.
+      2. `exists_jphiIndex_le_region`: `Q = n + rα + Nα²` with `1 ≤ 4NQ` (`nlinarith [sq_nonneg (2Nα + r)]`).
+         Then `(v − ½)/N/2 + Q ≤ 2vQ` from `(2v − 1)·1 ≤ (2v − 1)·4NQ`, and `Q ≥ n + min(0, r)` as before.
+         The power of `v`: `v^K e^{−π(v/N)/2} ≤ N^K K!(2/π)^K` (`pow_mul_exp_index_le`, from `pow_mul_exp_le` at `v/N`).
+      3. `norm_coef_le_index`: `v = 1/D`, `y = −r/(2ND)`, so `2π(Ny²/v + nv + ry) = π/(2N)`; then
+         `norm_coef_mul_exp_le` as at index one.
+      4. `exists_norm_cStar_le`: each nonzero term of `c*(D)` is `c(q, μ)` with `4Nq = D + μ²`
+         (`Int.mul_ediv_cancel'`), discriminant `D`; sum over `ZMod (2N)` with `Finset.sum_const`, `ZMod.card`.
+      5. `tendsto_normSlashSq_level`: stage 2's proof with `T^{Ln}` and the strip `|Re z| ≤ L`
+         (`n = ⌊Re z / L⌋`); the strip lemma takes `C₁ = (A + 1)|c| + |d|`.
+      6. `tendsto_normSlashSq_cStar`: `norm_qser_le` for the growth bound, `qser_cStar_smul` and
+         `thetaAutomorphy_sq_eq_kroneckerSym_mul` for the norm law, then step 5 at `L = 4N`.
+      7. Siegel corollary: `IsCusp` gives `F.coeff (fjMatrix N n r) = 0` unless the matrix is positive definite, and
+         `PosDef.det_pos` with `det = 4Nn − r²`.
+    - Pitfalls: none beyond index one's; both files compiled on the first full check.
+
 ## S73 (b): dyadic shell model — energy identity and the moment blow-up step (4 Dec 2026)
 
 File `tau-track/TauTrack/S73/DyadicShell.lean`. Model (Desnyansky–Novikov / Katz–Pavlović /
