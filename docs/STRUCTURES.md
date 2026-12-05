@@ -1028,6 +1028,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `toJacobiForm_toPlusCuspFormLevel`. `Siegel/PlusSpaceLevelSqfree.lean` (5 Dec 2026): `eq_zero_of_sum_exp_coprime`,
   `exists_sq_one_of_sq_eq`, `eq_zero_of_sum_phase4N_sqfree`; with `rootCount_of_prime`,
   `toFun_eq_of_cStar_eq_of_disc`, `sDefect_congr`, `jcLevel_disc`, `toJacobiForm_toPlusCuspFormLevel_of_disc`.
+  Even squarefree `N` (5 Dec 2026): `exists_sq_one_of_sq_eq_sqfree`, `rank_two_mul`, `gauss4N_one`,
+  `cpow_half_mul_cpow_half_level`, `sDefect_add_shift_eq_zero`, `sDefect_eq_zero_two_mul`.
 - **Statement.**
   - `HalfIntegralLaw L n χ f`: `f(γz) = χ(d) j(γ, z)^n f(z)` on `Γ₀(L)`, with `j` the theta multiplier. Weight is
     `n/2`. Exponents add and characters multiply; sums with the same `(L, n, χ)` stay; `L ∣ L′` passes to `Γ₀(L′)`.
@@ -1073,15 +1075,23 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     supplied by a nonsquare. At `N = 2` the rank lemma is false and the `T`-laws supply the missing `S`-law of
     `h₀ + h₂`, through `TST⁻¹ ∈ Γ⁰(2)` and a branch identity for `(−4iτ)^{1/2}`. We have not checked whether Kim or
     Cho–Choie treat `N = 2`.
-  - The image at odd squarefree index (Lean, 5 Dec 2026): `J^{W,cusp}_{k,N} ≅ S⁺_{k−½}(Γ₀(4N))`, `W` the forms with
+  - The image at squarefree index (Lean, 5 Dec 2026; odd `N` first, then even): `J^{W,cusp}_{k,N} ≅ S⁺_{k−½}(Γ₀(4N))`, `W` the forms with
     discriminant-only coefficients (for squarefree `N`, the forms fixed by the involutions `W_d`, `d ‖ N`, of
     Eichler–Zagier §5 and Skoruppa–Zagier (1988) `[memory]`). We have not located this exact statement in the
     literature; it sits beside Skoruppa–Zagier's `J_{k,m} ≅ M⁻_{2k−2}(m)` and Kohnen's plus space at level `4N`
     (1982), whose plus condition is only at `2` `[memory, not source-checked]`. Our links: the rank lemma at
     squarefree `N` is the prime case over each prime factor, done by induction with the same missing-relation
     trick (no tensor products, no Ramanujan sums); the defect is a class function because square roots mod `4N`
-    differ by a unit `ε` with `ε² ≡ 1`, which is the Atkin–Lehner involution `W_a`, `a = gcd(μ' − μ, N)`. Exact
-    numerics show the isomorphism also at `N = 4, 6, 8, 9, 10, 12` (not in Lean).
+    differ by a unit `ε` with `ε² ≡ 1`, which is the Atkin–Lehner involution `W_a`, `a = gcd(μ' − μ, N)`. At
+    `N = 2M` the relations leave the `N = 2` gap, `X(μ + N) = X(μ)` on even `μ`, and the `N = 2` `T`-trick closes
+    it with the Gauss sum over odd residues as the only new input. Exact numerics show the isomorphism also at
+    `N = 4, 8, 9, 12` (not squarefree, not in Lean).
+  - The quadratic Gauss sum (Lean, 5 Dec 2026): `Σ_{μ mod 2N} e(μ²/4N) = (1 + i)√N`, which is Gauss's
+    `Σ_{n mod c} e(n²/c) = (1 + i)√c` for `4 ∣ c` (Gauss 1805, the sign included) `[memory]`. Our link: it is read
+    off from Shimura's theta multiplier `ε_d⁻¹(c/d)√(cz + d)` (TauCeti, from eta quotients) at
+    `γ = (−1 0; 4N −1)` and `τ = i`, through our identity `(−2Niτ)^{1/2} = gauss(−a)·j` from `θ`'s index-`N`
+    decomposition. Theta-function proofs of the sign go back to Cauchy and Kronecker `[memory, not source-checked]`;
+    here the sign comes from the multiplier's `ε_{−1} = i` and `√i = e(1/8)`.
 - **Could parallel.**
   - The monoid is the half-integral analogue of the eta monoid (key fact, 1 Dec 2026). Integral weight is the
     sub-monoid of even `n`. The square law is the map `n ↦ n + 2` given by multiplying by `θ²`, which is
@@ -1097,7 +1107,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `S`-matrix `(−2Niτ)^{−1/2}·e(μν/2N)` of `(h_μ)` is dual to the twisted `S`-law of `(θ_μ)`. We never built the
     representation; `Γ₀(4N)` and the rank lemma forced the `S`-matrix. At `N = 2` the relations from `Γ₀(8)` leave
     `μ = 0` and `μ = 2` unseparated, and the `T`-matrix `diag(e(−μ²/8))` separates them: this is the representation
-    used once, through `TST⁻¹ ∈ Γ⁰(2)`. The 2-part of the discriminant group needs `T` as well as `Γ₀`.
+    used once, through `TST⁻¹ ∈ Γ⁰(2)`. The 2-part of the discriminant group needs `T` as well as `Γ₀`. At
+    `N = 2M` the same single use of `T` suffices: the odd part rides along inside one Gauss sum.
   - Account: `docs/GENUS-TWO-GOALS.md` §4, P2 stage 4.
 
 ### 1.44 Stable lattices as approximate common fixed points: the defect quadratic (5 Dec 2026)

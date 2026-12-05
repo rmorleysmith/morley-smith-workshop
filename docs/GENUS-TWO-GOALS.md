@@ -145,7 +145,12 @@ Here "odd" means odd under the parity, and "normal derivative" means the derivat
             - The rank lemma at odd squarefree `N` (`eq_zero_of_sum_phase4N_sqfree`) for an `X` depending only on `μ² mod 4N`: by induction over the primes of `N = pM` (`eq_zero_of_sum_exp_coprime`), each step with one missing relation supplied by a nonsquare mod `p`, as at prime `N`.
             - The defect depends only on `μ² mod 4N` (`sDefect_congr`): square roots mod `4N` differ by `ε` with `ε² ≡ 1 (4N)` (`exists_sq_one_of_sq_eq`, `ε ≡ 1 (2a)`, `ε ≡ −1 (b)`, `a = gcd(μ' − μ, N)`), the Atkin–Lehner involutions on `ℤ/2N`.
             - Calibration (exact, `scripts/numerics/s72_plus_space_composite.py`): `dim J^{W,cusp}_{k,N} = dim S⁺_{k−½}(Γ₀(4N))` with `φ ↦ h` onto and killing the `W`-anti-invariant part, for `N = 4, 6, 8, 9, 10, 12, 15`. So the statement is true beyond the Lean range.
-          - Open: even composite `N` (`6, 10, 14, …`), where the `N = 2` gap reappears at the prime `2`; non-squarefree `N` (`4, 8, 9, 12, …`), where one class of `μ² mod 4N` holds several `W`-orbits and the inverse of `φ ↦ h` is not `c(D)/m`. Routes in PROOF-OUTLINES 44.
+          - Even squarefree `N = 2M` (5 Dec 2026, pushed b7fd1c1): the image theorem now holds for every squarefree `N` (chain hypothesis `Squarefree N`).
+            - The relations give only `X_μ = 0` for odd `μ` and `X_{μ+N} = X_μ` (`rank_two_mul`), the `N = 2` gap with `μ, μ + N` for `0, 2`.
+            - The `N = 2` route runs unchanged (`sDefect_add_shift_eq_zero`). The double sum collapses to the Gauss sum over odd residues, and the constant is `(1 + i)√N` (`cpow_half_mul_cpow_half_level`). No Weil matrices of the odd part were needed.
+            - `Σ_{μ mod 2N} e(μ²/4N) = (1 + i)√N` (`gauss4N_one`) is read off from Shimura's theta multiplier (TauCeti) at `γ = (−1 0; 4N −1)`.
+            - Details in PROOF-OUTLINES 45.
+          - Open: non-squarefree `N` (`4, 8, 9, 12, …`), where one class of `μ² mod 4N` holds several `W`-orbits and the inverse of `φ ↦ h` is not `c(D)/m`. Routes in PROOF-OUTLINES 44.
       - (ii) Cusp conditions. Done 5 Dec 2026 at level 128 (`Siegel/TunnellCusps.lean`, pushed 102c0a8) and at level `4N` (`Siegel/JacobiBoundIndex.lean`, `Siegel/PlusSpaceLevelCusps.lean`, pushed cecbf27).
         - In stage 2's form, `‖g(γz)‖²/|cz + d|³ = |(g²|₃γ)(z)|` (`normSlashSq_eq_norm_slash`). So it is enough that `g²` be a form of weight 3.
         - With `θ(mz) = η(2mz)⁵/(η(mz)²η(4mz)²)` (`thetaScaled_mul_eta`), the squares of Tunnell's two forms are eta quotients with positive orders at every cusp. So they are cusp forms of weight 3 on `Γ₁(128)` (Tau Ceti's `etaQuotientCuspForm`), and Tunnell's forms vanish at every cusp (`tendsto_normSlashSq_tunnellEta₂`, `_₄`).

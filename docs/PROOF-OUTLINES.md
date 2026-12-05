@@ -6619,8 +6619,9 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
       the coefficient window (`D` up to `4N(Q − 1)` needs `n ≤ Q − 1 + N/4`) and showed false mismatches at
       `N = 9, 10, 12`; the window `D ≤ 4NQ − N²` fixed it.
     - Open: even composite `N` (the `N = 2` gap sits at the prime `2`, tensored with the odd part; the `T`-trick
-      would need the odd part's Weil matrices); non-squarefree `N` (a class of `μ² mod 4N` holds several
-      `W`-orbits, e.g. `{3, 15}` and `{9}` at `N = 9`, and the inverse must separate them through the `S`-law).
+      would need the odd part's Weil matrices; done in entry 45 without them); non-squarefree `N` (a class of
+      `μ² mod 4N` holds several `W`-orbits, e.g. `{3, 15}` and `{9}` at `N = 9`, and the inverse must separate
+      them through the `S`-law).
     - Pitfalls:
       - `rw` of a divisibility inside `if` fails on the `Decidable` instance (motive not type correct);
         `simp only [the iff]` works.
@@ -6629,6 +6630,55 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
       - `Int.dvd_sub_of_emod_eq` is not in this Mathlib; `⟨x / N, by rw [Int.emod_def]; ring⟩`.
       - `(⟨2, by ring⟩ : a ∣ b).trans` fails (`Exists.trans`); use `dvd_trans ⟨2, by ring⟩ h`.
       - `congr 2` on the unfolded defect timed out; prove the sum equality as a `have` and `rw` it.
+
+45. The image at even squarefree index (`Siegel/PlusSpaceLevelSqfree.lean`, `Siegel/PlusSpaceLevelImage.lean`;
+    5 Dec 2026, pushed b7fd1c1; GENUS-TWO-GOALS P2 stage 4 (i), STRUCTURES 1.43). With entry 44 this gives
+    `J^{W,cusp}_{k,N} ≅ S⁺_{k−½}(Γ₀(4N))` for every squarefree `N`; the chain hypothesis is `Squarefree N`.
+    - Plan: at `N = 2M`, `M` odd, find what the relations give, then run the `N = 2` `T`-trick of entry 43 with
+      `μ` and `μ + N` in place of `0` and `2`. No Weil matrices of the odd part are needed: the double sum of the
+      route collapses to one Gauss sum.
+      1. Unit lemma at `8M` (`exists_sq_one_of_sq_eq_two_mul`): the odd lemma at `4M` gives `ε₁`; `8 ∣ μ'² − μ²`
+         gives `s = ±1` with `μ' ≡ sμ (4)` (a `decide` over `ZMod 8`); `ε = 4uε₁ + sMv` from `4u + Mv = 1`, so
+         `ε ≡ ε₁ (M)`, `ε ≡ s (4)`, and `ε` odd gives `8 ∣ ε² − 1`. With entry 44's, every squarefree `N`
+         (`exists_sq_one_of_sq_eq_sqfree`, via `exists_odd_sqfree_of_even`), so `sDefect_congr` needs only
+         `Squarefree N`.
+      2. Class sums (`classSum_eq_zero_two_mul`): for `b` odd and `v` prime to `M`, `a = Mb − 8v` is prime to `8M`
+         and `e(−aμ²/8M) = e(−bMμ²/8M)·e(vμ²/M)`; so `F_b(s) = Σ_{μ² ≡ s (M)} e(−bMμ²/8M) X(μ)` satisfies the
+         hypothesis of entry 44 step 2 at `M`, and vanishes.
+      3. Rank lemma (`rank_two_mul`): `e(−5Mμ²/8M) = (−1)^μ e(−Mμ²/8M)`, so `F₁ ∓ F₅` keep the odd or the even
+         `μ`. Odd `β`: every odd `μ` with `M ∣ μ² − β²` has `8M ∣ μ² − β²` (odd squares), so `X(β) = 0` by the
+         count. Even `β`: reindex `F₁ + F₅` by `μ ↦ μ + N` and add; the terms become `[M ∣ μ² − β²]·2Q(μ)` with
+         `Q(μ) = e(−Mμ²/8M)(X(μ) − X(μ + N))`, using `e(−M(μ + N)²/8M) = −(−1)^μ e(−Mμ²/8M)`
+         (`phase4N_val_add_natCast`). `Q` is constant on even `μ` of the class: `Q(μ + N) = Q(μ)`, and `μ ≡ β (4)`
+         gives `X(μ) = X(β)`, `X(μ + N) = X(β + N)`. So `Q(β) = 0`. This is all: `X` vanishing on odd `μ` with
+         `X(μ + N) = X(μ)` satisfies every relation (pairs cancel); checked over `𝔽_p` for `M = 3, 5, 15, 21`.
+      4. The Gauss sum (`gauss4N_one`): `Σ_{μ mod 2N} e(μ²/4N) = (1 + i)√N` at every `N`, from
+         `cpow_eq_gauss4N_mul_thetaAutomorphy` at `γ = (−1 0; 4N −1)`, `τ = i`, and TauCeti's Shimura formula
+         `j = ε_d⁻¹ (c/d) √(cz + d)` (`thetaAutomorphy_eq_of_mem_Gamma0`): `ε_{−1} = i`, `(4N/−1) = 1`,
+         `cz + d = i`, `√i = e(1/8)` (`sqrt_I_eq_exp`).
+      5. Branch (`cpow_half_mul_cpow_half_level`): `(−2Nix)^{1/2}(−2Niw)^{1/2} = (1 + i)√N(−2Niτ)^{1/2}` for
+         `xw = −τ`; both square to `4N²τ`, both have positive real part (`Re = √N(Re s − Im s)` on the right).
+         Then `sFactorLevel_mul`: `(1 + i)√N C(x)C(w) = C(τ)`.
+      6. The odd-class Gauss sum (`sum_one_sub_neg_one_pow_phase4N`): `Σ_ρ (1 − (−1)^ρ)e((ρ² + 2ρc)/4N) =
+         e(−c²/4N)(1 + i)√N(1 + (−1)^c)`, by completing the square twice (`(−1)^ρ = e(−2Nρ/4N)` shifts `c` to
+         `c − N`) and `e(−N²/4N) = −1` for `N ≡ 2 (4)`.
+      7. `T`-trick (`sDefect_add_shift_eq_zero`), from `X(odd) = 0` and `X(μ + N) = X(μ)` at every point: the
+         `u`-law `(h_μ − h_{μ+N})(−1/σ) = C(σ)Σ_κ e(2μκ/4N)(1 − (−1)^κ)h_κ(σ)` and the odd `h_ρ`-law (as
+         `(1 − (−1)^ρ)h_ρ(−1/σ) = (1 − (−1)^ρ)C(σ)Σ…`). Route of entry 43: `w = τ − 1`, `y = −1/w`, `x = y − 1`;
+         `T` at `−1/τ` (`e(−(μ + N)²/4N) = −e(−μ²/4N)` for even `μ`), the `u`-law at `x`, `T` at `y`, the odd law at
+         `w`, `T` at `τ`; swap the sums; step 6 with `c = μ + κ` kills odd `κ`; step 5 gives `C(τ)`; reindex
+         `κ ↦ −κ` (`hComp_neg`, `neg_one_pow_val_neg`) turns `e(−2μκ/4N)` into `e(2μκ/4N)`. Result:
+         `X_μ + X_{μ+N} = 0` for even `μ`; with `X_{μ+N} = X_μ`, all defects vanish (`sDefect_eq_zero_two_mul`).
+    - Calibration: before the proof, a float check of steps 4 and 6 (`N ≤ 12`, `M ∈ {1, 3, 5, 7, 15}`) and an exact
+      check over `𝔽_p` that the relations' kernel on class functions has the dimension of step 3, scratch only;
+      the isomorphism at `N = 6, 10` is in `scripts/numerics/s72_plus_space_composite.py`.
+    - Pitfalls:
+      - `rw [hNM]` (`N = 2 * M`) fails in goals containing `μ.val` for `μ : ZMod (2 * N)` (motive not type
+        correct); rewrite the cast `(N : ℤ) = 2 * M` instead.
+      - `omega` rejects `M * t`; `generalize (m : ℤ) + M * t = w at e` first.
+      - `rw [← Finset.mul_sum]` before `Finset.sum_comm`: pull the constant out of the outer sum first, then swap.
+      - A `set C := sFactorLevel N k` blocks `rw` with lemmas about `sFactorLevel N k τ`; state the needed
+        equation as a `have` about `C τ` (accepted by defeq).
 
 ## S73 (b): dyadic shell model — energy identity and the moment blow-up step (4 Dec 2026)
 
