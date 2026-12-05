@@ -7078,3 +7078,38 @@ Done in Lean, standard axioms only (`S73/IsotropicWalk.lean`):
 - step 7: `transvection_symplectic`, `isoMonoid_hyps`, `isotropic_ribet_witness`,
   `isotropic_ribet_witness_genusThree` (`GSp₆`, `r = 2`).
 
+## S73: Ribet's lemma for an isotropic plane in every residue characteristic (5 Dec 2026)
+
+Goal: `isotropic_ribet` without `2 ≠ 0` in `k` (S73-PLAN §7.12). The only use of `½` was the
+averaging in step 5 of the previous section.
+
+1. **Alternating without `½`.** For `K` skew with zero diagonal, `vᵀKv = 0`: the involution
+   `(a, b) ↦ (b, a)` pairs the terms with sum `0`, and fixes only diagonal terms, which vanish. So
+   `ξKξᵀ` has zero diagonal. `J₀⁻¹` is alternating: `(J₀⁻¹)ᵢᵢ = (J₀⁻¹J₀J₀⁻¹)ᵢᵢ`, and
+   `(J₀⁻¹)ᵀ = −J₀⁻¹` makes this `−(vᵀJ₀v)` with `v` the `i`-th row of `J₀⁻¹`.
+2. **Upper part.** An alternating `A` is `U − Uᵀ` for its strictly upper part `U` (any linear
+   order on the index), and `U` commutes with reduction.
+3. **Coisotropic splitting.** `ResSplitCo`: a residual stable complement `(ξ̄ ζ̄)` with
+   `ζ̄ − ζ̄ᵀ = ϖ̄ᵉξ̄J̄₀⁻¹ξ̄ᵀ`. It implies `ResSplit`.
+4. **Step.** Lift `ξ = lift ξ̄`, `N = lift ζ̄`. The defect `A = ϖᵉξJ₀⁻¹ξᵀ − (N − Nᵀ)` is alternating
+   (step 1) and reduces to `0` (step 3). Put `ζ = N − Uᵀ`. Then `ζ − ζᵀ = ϖᵉξJ₀⁻¹ξᵀ` and the
+   reduction of `(ξ ζ)` is `(ξ̄ ζ̄)`, so `coiso` stays `0` (`coiso_step`) and `good_succ_of`
+   continues the walk.
+5. **Stopping.** The argument of `exists_good_not_split` works for any continuation predicate. Run
+   it with `coiso Y = 0` and `ResSplitCo` of the adapted walk.
+6. **Theorem.** The shape comes from `para_rel` as before (no `2` is used there). For `e ≥ 1`,
+   `c̄ = d̄ = 0` and `ϖ̄ᵉ = 0`, so a middle solution `x` and a symmetric corner solution `z` give the
+   coisotropic complement `(x z)`. Hence the middle link is non-split, or the corner has no
+   symmetric splitting.
+7. **Witness.** The congruence monoid of §7.10 with alternating `J₀`, for example `GSp₆` with
+   `r = 2`; `2` may vanish in `k`.
+
+Done in Lean, standard axioms only (`S73/CoisoWalk.lean`):
+- step 1: `quad_alt`, `diag_quad_alt`, `inv_diag_of_alt`;
+- step 2: `upperPart`, `upperPart_sub_transpose`, `upperPart_map`, `upperPart_zero`;
+- step 3: `ResSplitCo`, `resSplit_of_resSplitCo`;
+- step 4: `co_step`;
+- step 5: `exists_good_not`;
+- step 6: `resSplitCo_of_decouple`, `isotropic_ribet_co` (conclusion `IsotropicRibetCo`);
+- step 7: `isotropic_ribet_co_witness`, `isotropic_ribet_co_witness_genusThree`.
+

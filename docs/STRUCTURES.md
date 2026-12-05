@@ -1240,6 +1240,31 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - For `l ≥ 3`, Siegel forms give `GSpin₂ₗ₊₁`-valued representations, so the symplectic shape
     belongs to abelian varieties and to `SO₂ₗ₊₁`-forms, not to Siegel forms.
 
+### 1.48 Ribet's walk for an isotropic plane in characteristic 2: coisotropic splitting (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/CoisoWalk.lean`: `inv_diag_of_alt`,
+  `upperPart_sub_transpose`, `co_step`, `exists_good_not`, `isotropic_ribet_co`,
+  `isotropic_ribet_co_witness_genusThree` (S73-PLAN §7.12). The walk also keeps the reductions on
+  the plane, the middle and the dual plane (`isotropic_ribet_keeps`, §7.11).
+- **Statement.**
+  - The walk of 1.47 needs `½` only to make a residual stable complement coisotropic. The lift
+    needs none: the alternating defect, which is `0` modulo `ϖ`, is `U − Uᵀ` for its strictly
+    upper part `U`.
+  - In every residue characteristic the walk ends at a lattice of the same type with **no
+    coisotropic stable complement** to the plane. For `e ≥ 1`, the middle link is non-split or
+    the corner has **no symmetric splitting**.
+  - In characteristic 2 this is weaker than "non-split", and must be: over `𝔽₂` with image
+    `GL₂(𝔽₂)`, a Siegel residual can split with no symmetric splitting (by hand, §7.12).
+- **Classical link.** The obstruction is the cokernel of `Δ ↦ Δ − Δᵀ` on equivariant tensors. The
+  docstring of TauCeti's
+  `finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms_of_invertible` states that
+  this map is onto when `|G|` is invertible in `k`, in every characteristic. So the obstruction
+  needs an image of even order. Our link reaching the classical fact: the walk's continuation
+  condition is that surjectivity, applied to the corner extension.
+- **Could parallel.** Polarised `2`-adic Galois representations (abelian varieties at `p = 2`),
+  where symmetric versus alternating is the usual characteristic-2 subtlety of quadratic and
+  symplectic forms. Not formalised.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

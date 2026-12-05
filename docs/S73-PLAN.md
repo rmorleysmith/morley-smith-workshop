@@ -795,7 +795,7 @@ Lean: `TauTrack/S73/IsotropicWalk.lean`, standard axioms only (`isotropic_ribet`
   §7.11.
 - The case `2 = 0` in `k`. The corner averaging needs `½`. For `r = 1` it is not needed (§7.9), and
   for `r ≥ 2` a different representative of the alternating defect (its strictly upper part) may
-  replace the average. Not attempted.
+  replace the average. Done in §7.12, with a weaker conclusion that is the right one there.
 
 ### 7.11 What a walk keeps, towards chaining (5 Dec 2026)
 
@@ -832,3 +832,65 @@ classifier halted two of the assistant's replies.
   project has no biological or cryptographic aim.
 - The halted write left a partial file. It was deleted, and nothing from it was committed.
 - The keeps theorem above was written and compiled before the second stop.
+
+### 7.12 Every residue characteristic: the walk without `½` (5 Dec 2026)
+
+**Where `2` was used.** §7.10 uses `2 ≠ 0` in `k` once: to average two residual stable complements
+into a **coisotropic** one, `ζ̄ − ζ̄ᵀ = ϖ̄ᵉ ξ̄J̄₀⁻¹ξ̄ᵀ`. The lift to `O` does not need `½`.
+
+**The lift without `½`** (`co_step`).
+- Lift `ξ = lift ξ̄`, `N = lift ζ̄`, and set `A = ϖᵉξJ₀⁻¹ξᵀ − (N − Nᵀ)`.
+- `A` is alternating: it is skew, and its diagonal vanishes because `J₀⁻¹` is alternating
+  (`inv_diag_of_alt`: `(J⁻¹)ᵢᵢ = (J⁻¹JJ⁻¹)ᵢᵢ = −(J⁻¹J(J⁻¹)ᵀ)ᵢᵢ`, and `vᵀJv = 0` by pairing the
+  terms `(a, b)` and `(b, a)`, `quad_alt`).
+- `A ≡ 0` modulo `ϖ`, by the coisotropy of `(ξ̄ ζ̄)`.
+- With `U` the strictly upper part of `A`, `A = U − Uᵀ` (`upperPart_sub_transpose`). Then
+  `ζ = N − Uᵀ` has `ζ − ζᵀ = ϖᵉξJ₀⁻¹ξᵀ` exactly and `ζ ≡ N`, so `coiso` stays `0` (`coiso_step`).
+
+**What characteristic 2 changes.** A residual stable complement need not give a coisotropic one, so
+the walk can only be continued along coisotropic complements, and the conclusion is about those.
+- Example (by hand, not formalised): the Siegel case with `L = 𝔽₂²`, `G = GL₂(𝔽₂) ≅ S₃` acting by
+  `ᾱ`, `ν̄ = det ᾱ = 1`, `δ̄ = ᾱ^{−ᵀ}`, and corner `B̄ = E₁₂δ̄ − ᾱE₁₂`, which satisfies the Siegel
+  relation `B̄ᵀδ̄ = δ̄ᵀB̄`.
+  - The stable complements are `E₁₂ + H`, with `H = {Δ : ᾱΔᾱᵀ = Δ}`.
+  - `G` is simply transitive on ordered bases, so `H = 𝔽₂J`.
+  - No element of `E₁₂ + 𝔽₂J` is symmetric. So the reduction splits, but has no coisotropic
+    stable complement.
+- The obstruction is the cokernel of `Δ ↦ Δ − Δᵀ` from equivariant tensors to equivariant
+  alternating ones. TauCeti's `finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms_of_invertible`
+  (`RepresentationTheory/InvariantForm.lean`) states in its docstring that this map is onto when
+  `|G|` is invertible in `k`, by averaging over `G`, in every characteristic. So the obstruction
+  needs an image of even order. The example has order 6; an image of order 3 (checked by hand)
+  splits coisotropically. Not formalised for the twisted action.
+
+**Theorem (Lean, `TauTrack/S73/CoisoWalk.lean`, standard axioms, no `sorry`).**
+`isotropic_ribet_co` takes the hypotheses of `isotropic_ribet` without `2 ≠ 0`, with `J₀`
+alternating (zero diagonal) and the plane's index linearly ordered. It gives `IsotropicRibetCo`:
+- a lattice of polarisation type `(1, …, 1, ϖᵉ, …, ϖᵉ)`, the same multiplier, and the plane stable
+  modulo `ϖ` with the same action on it;
+- **no coisotropic stable complement** to the plane (`¬ ResSplitCo`);
+- for `e ≥ 1`: the middle link is non-split, or the corner link has **no symmetric splitting**
+  (`resSplitCo_of_decouple`).
+
+Also in the file:
+- `exists_good_not`: the stopping argument of `exists_good_not_split` for any continuation predicate.
+- `resSplit_of_resSplitCo`: coisotropic splitting implies splitting, so the conclusion of §7.10 is
+  the stronger one when `2 ≠ 0`. There the averaging in `iso_step` turns any residual complement
+  into a coisotropic one, so the two conclusions agree. This is shown in the proof of `iso_step`,
+  not as a separate lemma.
+- Witnesses with no condition on `2`: `isotropic_ribet_co_witness` (the congruence monoid of any
+  isotropic plane, `J₀` alternating) and `isotropic_ribet_co_witness_genusThree` (`GSp₆`, `r = 2`,
+  including the `2`-adic case).
+
+**Search (5 Dec 2026).**
+- octo over Mathlib, two queries. For the quadratic form of an alternating matrix it found only
+  `LinearMap.BilinForm.IsAlt.self_eq_zero` (bilinear forms, not matrices). For the inverse of an
+  alternating matrix it found nothing, only transpose and invertibility lemmas.
+- grep for `upperPart`, `IsAlt` in Mathlib's `LinearAlgebra/Matrix` and in `tau-track/TauTrack`:
+  nothing.
+- grep for `IsAlt`, `upperPart`, `strictUpper`, `alternating` and `inv…alt` in TauCeti: the
+  invariant-forms result above, and unrelated alternating-group and alternating-map files.
+
+**Open.**
+- Formalise the characteristic-2 example and the odd-order criterion, using TauCeti's invariant
+  forms.
