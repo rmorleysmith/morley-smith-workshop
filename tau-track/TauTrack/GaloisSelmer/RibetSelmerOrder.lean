@@ -21,7 +21,10 @@ The Ribet class is nonzero, so `#H¹ = ℓ` (`ribet_natCard_H1_five_four_three`,
 **The `ω⁻³` twist: the Selmer group strict at `ℓ` is a line.** With an ordinary line at `ℓ` (a cited
 input, Wiles's shape), the Ribet class lies in the Selmer group strict at `ℓ` and relaxed at `q`,
 which has at most `ℓ` elements, so exactly `ℓ` (`ribet_natCard_selmerH1_five_four_nine`,
-`ribet_natCard_selmerH1_eleven_four_fiftySeven`).
+`ribet_natCard_selmerH1_eleven_four_fiftySeven`). Relaxing at `ℓ` costs at most `#H¹(ℚ_ℓ, ω⁻³) = ℓ`, so
+the whole `H¹(G_{ℚ,S}, k(ω⁻³))` has at most `ℓ²` elements (`natCard_H1_five_four_nine_le`,
+`natCard_H1_eleven_four_fiftySeven_le`). Poitou–Tate predicts exactly `ℓ²`: the second class is
+Kummer, from the `ω⁴` part of the `q`-units of `ℚ(μ_ℓ)`; it is not constructed here.
 
 **Together** (`ribet_five_four`, `ribet_eleven_four`): from the trace and determinant of `ρ` modulo `ϖ`
 alone, one of the two conclusions holds, according to the order of the diagonal.
@@ -153,6 +156,53 @@ noncomputable def strictAtCond (ℓ : ℕ) {κ : Type} [Field κ] {ψ : G_S →*
       (CharMod (ψ.comp (localToGaloisGroupS ℚ S v (τ v) :
         AbsoluteGaloisGroup (v.adicCompletion ℚ) →* G_S)))) :=
   if natGen v = ℓ then ⊥ else ⊤
+
+/-- **`H¹(G_{ℚ,{5,13}}, k(ω⁻³))` has at most `13²` elements.** The Selmer group strict at 13 has at
+most 13 (`natCard_selmerH1_five_four_nine`); relaxing it at 13 costs at most `#H¹(ℚ₁₃, ω⁹) = 13`. -/
+theorem natCard_H1_five_four_nine_le {κ : Type} [Field κ] [CharP κ 13] [Finite κ]
+    (hκ : Nat.card κ = 13) (hS : ∀ v, v ∈ S ↔ natGen v = 5 ∨ natGen v = 13) {ψ : G_S →* κ}
+    [ContinuousSMul G_S (CharMod ψ)]
+    (hψ : ∀ g, ψ (restrictionS ℚ Ω S g) = cycloPow ℚ 13 κ 9 g) :
+    Nat.card (H1 G_S (CharMod ψ)) ≤ 13 ^ 2 := by
+  have := finite_H1_charMod_rat S (finite_of_forall_natGenerator hS) ψ
+  obtain ⟨v₀, hv₀⟩ := exists_natGenerator_eq (p := 13) (by norm_num)
+  let τ : ∀ v, SepClosureEmb ℚ v := fun v ↦ sepClosureEmbDefault ℚ v
+  have hloc := (natCard_H1_charMod_congr (comp_localToGaloisGroupS_eq_cycloPow S hψ v₀ (τ v₀))).trans
+    (((natCard_H1_ell13_cycloPow v₀ κ hv₀).2).trans hκ)
+  have : Finite (H1 (AbsoluteGaloisGroup (v₀.adicCompletion ℚ))
+      (CharMod (ψ.comp (localToGaloisGroupS ℚ S v₀ (τ v₀) :
+        AbsoluteGaloisGroup (v₀.adicCompletion ℚ) →* G_S)))) :=
+    Nat.finite_of_card_ne_zero (by rw [hloc]; norm_num)
+  have h1 := (natCard_selmerH1_five_four_nine S hκ hS hψ τ (strictAtCond S 13 τ)
+    fun _ hv ↦ ite_eq_left hv).1
+  have h2 := natCard_selmerH1_le (ψ := ψ) (ι := fun v ↦ localToGaloisGroupS ℚ S v (τ v))
+    (L := strictAtCond S 13 (ψ := ψ) τ) (L' := fun _ ↦ ⊤) v₀ fun _ hne ↦
+      (ite_eq_right fun h ↦ hne (Rat.HeightOneSpectrum.natGenerator_injective (h.trans hv₀.symm))).ge
+  rw [selmerH1_top, AddSubgroup.card_top, hloc] at h2
+  exact h2.trans (Nat.mul_le_mul_right _ h1)
+
+/-- **`H¹(G_{ℚ,{11,61}}, k(ω⁻³))` has at most `61²` elements.** As for 13. -/
+theorem natCard_H1_eleven_four_fiftySeven_le {κ : Type} [Field κ] [CharP κ 61] [Finite κ]
+    (hκ : Nat.card κ = 61) (hS : ∀ v, v ∈ S ↔ natGen v = 11 ∨ natGen v = 61) {ψ : G_S →* κ}
+    [ContinuousSMul G_S (CharMod ψ)]
+    (hψ : ∀ g, ψ (restrictionS ℚ Ω S g) = cycloPow ℚ 61 κ 57 g) :
+    Nat.card (H1 G_S (CharMod ψ)) ≤ 61 ^ 2 := by
+  have := finite_H1_charMod_rat S (finite_of_forall_natGenerator hS) ψ
+  obtain ⟨v₀, hv₀⟩ := exists_natGenerator_eq (p := 61) (by norm_num)
+  let τ : ∀ v, SepClosureEmb ℚ v := fun v ↦ sepClosureEmbDefault ℚ v
+  have hloc := (natCard_H1_charMod_congr (comp_localToGaloisGroupS_eq_cycloPow S hψ v₀ (τ v₀))).trans
+    (((natCard_H1_ell61_cycloPow v₀ κ hv₀).2).trans hκ)
+  have : Finite (H1 (AbsoluteGaloisGroup (v₀.adicCompletion ℚ))
+      (CharMod (ψ.comp (localToGaloisGroupS ℚ S v₀ (τ v₀) :
+        AbsoluteGaloisGroup (v₀.adicCompletion ℚ) →* G_S)))) :=
+    Nat.finite_of_card_ne_zero (by rw [hloc]; norm_num)
+  have h1 := (natCard_selmerH1_eleven_four_fiftySeven S hκ hS hψ τ (strictAtCond S 61 τ)
+    fun _ hv ↦ ite_eq_left hv).1
+  have h2 := natCard_selmerH1_le (ψ := ψ) (ι := fun v ↦ localToGaloisGroupS ℚ S v (τ v))
+    (L := strictAtCond S 61 (ψ := ψ) τ) (L' := fun _ ↦ ⊤) v₀ fun _ hne ↦
+      (ite_eq_right fun h ↦ hne (Rat.HeightOneSpectrum.natGenerator_injective (h.trans hv₀.symm))).ge
+  rw [selmerH1_top, AddSubgroup.card_top, hloc] at h2
+  exact h2.trans (Nat.mul_le_mul_right _ h1)
 
 variable {O : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] {ϖ : O}
 
