@@ -109,7 +109,7 @@ TauCeti at our pin already has the degree-1 identity `θ_{E₈⊕E₈} = θ_{D�
 | W2, W5, Weil classes | partly: the Weil discriminant and the Hodge–Weil plane as linear algebra; nothing on Hodge or algebraic |
 | S74 §4 (c), FL in higher rank, `A_cris/ℓ` | not: module side and `θ`, tilt, `B_dR⁺` only |
 | S74 §4 (c), peu ramifié condition for `χ̄³` | not |
-| S74 §4 (d), the `ω⁻³` plane | partly: the Kummer count is proved and portable; the eigenspace step is ours to add |
+| S74 §4 (d), the `ω⁻³` plane | partly: the Kummer count is proved and portable. Not needed: the plane was proved the same day by explicit Kummer classes (S74 §3i) |
 | S74 §4 (e), integral `ρ_f` in weight 4 | not: a megatheorem, with no local shapes. The weight-2 elliptic case is proved |
 | GENUS-TWO, Waldspurger, Shimura correspondence, Kohnen–Zagier, Yoshida, paramodular | not |
 | S58, `Sp_{2g}(ℤ) → Sp_{2g}(𝔽_p)` | unblocked by route, after a port |
@@ -156,7 +156,8 @@ Arithmetic searches:
 ## 7. What to take, in order of yield (proposals; the owner decides)
 
 1. **The Kummer count** (`KummerSelmerCard.lean`, one file, imports at our pin). With an `ω`-eigenspace step over
-   `ℚ(μ_ℓ)`, this is the route to the lower bound `#H¹(G_{ℚ,S}, k(ω⁻³)) ≥ ℓ²` (S74 §3h).
+   `ℚ(μ_ℓ)`, this is the route to the lower bound `#H¹(G_{ℚ,S}, k(ω⁻³)) ≥ ℓ²` (S74 §3h). Superseded 5 Dec 2026: the
+   lower bound is proved by two explicit Kummer classes (S74 §3i); the general count remains useful for other `ℓ`.
 2. **`Sp(ℤ) ↠ Sp(𝔽_p)`** from Kopeiko's elementary generation (15 modules, 2 imports to fix). This closes S58's open
    reduction map.
 3. **Kneser's `D₁₆⁺ ↔ E₈ ⊕ E₈` neighbour step** (`NeighborWalk.lean`), for the degree-3 theta identity of W7.

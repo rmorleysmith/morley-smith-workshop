@@ -452,6 +452,52 @@ the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axi
   needed) also showed up as a `whnf` timeout, not as a type error. To find it, cut the proof with `sorry` and add
   `(ψ := ψ)` explicitly.
 
+## 3i. Step 3 (d⁵): the `ω⁻³` plane by Kummer classes. Done 5 Dec 2026
+
+`TauTrack/GaloisSelmer/KummerPlane.lean` (builds; axioms `propext`, `Classical.choice`, `Quot.sound`):
+
+- `natCard_H1_five_four_nine`: `#H¹(G_{ℚ,{5,13}}, κ(ω⁹)) = 13²` for `κ ≅ 𝔽₁₃` (`5.4.a.a` mod 13);
+- `natCard_H1_eleven_four_fiftySeven`: `#H¹(G_{ℚ,{11,61}}, κ(ω⁵⁷)) = 61²` for `κ ≅ 𝔽₆₁` (`11.4.a.a` mod 61).
+
+Both are unconditional. The upper bounds are §3h's `natCard_H1_*_le`. The lower bound is the generic
+`le_natCard_H1_of_kummerPlane`: two `S`-units of `F₀ = ℚ(μ_ℓ)`, projected to the `ω⁴` eigenspace, whose Kummer classes
+are independent, give `ℓ² ≤ #H¹(G_{ℚ,S}, κ(ω^j))` with `4 + j = ℓ`. The Kummer class of an `ω⁴`-eigen unit lives in
+`μ_ℓ ⊗ ω⁻⁴ = κ(ω⁻³)`.
+
+- **(P1) Equivariant hom to cocycle** (`extendCocycle`, `extendCocycle_mul`). `N = ker ω`, `ψ` trivial on `N`. An
+  additive `f : N → κ` with `f(g n g⁻¹) = ψ(g) f(n)` that is `ℓ`-torsion extends to a cocycle `z(g) = f(g g₁^i)` with
+  `g g₁^i ∈ N`. Take `g₁ = g₀^ℓ`, `ω(g₀)` a generator of `(ℤ/ℓ)ˣ`. No Schur–Zassenhaus.
+- **(P2) Kummer homs** (`kummerLog`, `kummerLog_mul`, `kummerLog_conj_of_eigen`, `exists_kummerCocycle`). For `X` with
+  `X^ℓ = W ∈ F₀`: `K_X(h) = dlog_ζ(hX/X)` on `N`, additive in `h` and multiplicative in `X`. If `σ(W) ≡ W^{ω(σ)^a}`
+  modulo `ℓ`-th powers, `K_X` is `ω^j`-equivariant, `a + j = ℓ`. Locally constant through `ℚ(X)`.
+- **(P3) Descent to `G_S`** (`mem_maxUnramifiedOutside_of_pow_eq_tower`, `exists_Z1_of_cocycle`). `F₀(X)/F₀` is
+  unramified outside `S` by TauCeti's Kummer criterion (`isUnramifiedIn_adjoin_simple_of_pow_eq_of_valuation_eq_one`);
+  `IsUnramifiedAt.comp` gives the tower over `ℚ`; the cocycle factors through `restrictionS` by `Function.surjInv`, and is
+  continuous because `restrictionS` is a quotient map.
+- **(P4) The units** (`kummerW`, `kummerW_eigen`, `evalSparse_mul_of_forall`). `kummerW ℓ a P ζ = ∏_c P(ζ^c)^{c^{-a}}` is
+  in the `ω^a` eigenspace modulo `ℓ`-th powers. It is an `S`-unit when `P(x)B(x) = N` at every primitive `ℓ`-th root, `N`
+  an `S`-integer (checked by `linear_combination` modulo `x^ℓ − 1` and `Φ_ℓ`).
+  - `ℓ = 13`: `1 + ζ` (`N = 1`) and `π = 2 + ζ² + ζ³ + ζ¹⁰ + ζ¹¹ = 2 + η`, `η` the Gauss period of `{±1, ±5}` at `2`,
+    in the cubic subfield (`N = 5`).
+  - `ℓ = 61`: `1 + ζ` (`N = 1`) and `η₀ − 1 = −1 + ζ + ζ¹¹ + ζ⁵⁰ + ζ⁶⁰`, `η₀` the Gauss period of
+    `⟨11⟩ = {±1, ±11}`, in the degree-15 subfield (`N = 11`).
+- **(P5) Independence** (`pow_mul_pow_eq_one_of_testPrime`, `thirteen_indep`, `sixtyOne_indep`). If `A c₁ + B c₂ = 0`
+  on `N`, the generator `X₁^A X₂^B` is fixed by `N`, so it lies in `F₀` (`InfiniteGalois.fixedField_fixingSubgroup`) and
+  `W₁^A W₂^B` is an `ℓ`-th power in `𝓞 F₀`. Reduce along `𝓞 F₀ → 𝔽_p`, `ζ ↦ r`, `ℓ m = p − 1`, raise to `m`:
+  `(w₁^m)^A (w₂^m)^B = 1`. Test primes (all values by kernel `decide`):
+
+  | `ℓ` | `(p, r, m)` | `w₁^m` | `w₂^m` | forces |
+  |---|---|---|---|---|
+  | 13 | `(131, 107, 10)` | 1 | 84 | `13 ∣ B` |
+  | 13 | `(859, 773, 66)` | 551 | 1 | `13 ∣ A` |
+  | 61 | `(8053, 6694, 132)` | 1 | 6509 | `61 ∣ B` |
+  | 61 | `(6833, 1917, 112)` | 1506 | 1 | `61 ∣ A` |
+- **(Count)** `le_natCard_H1_of_independent`: two cocycles independent on a subgroup where `ψ = 1` give `ℓ²` classes.
+
+So for both examples `H¹(G_{ℚ,S}, κ(ω³))` is a line (§3h) and `H¹(G_{ℚ,S}, κ(ω⁻³))` is a plane. The second dimension
+comes from the prime `q ∈ S`, `q ≠ ℓ`: it splits in the subfield cut out by `{±1, ±q}`, and the unit above it has a
+nonzero `ω⁴` projection.
+
 ## 4. Still open in step 3
 
 - **(b′) The `χ̄⁻³` class at `q`.** Settled in §3a: locally trivial iff unramified (Lean), and ramified (from cited FL and
@@ -474,27 +520,10 @@ the decomposition maps `localToGaloisGroupS : G_{K_v} → G_{K,S}`. Standard axi
   in a finite group. The Selmer subgroup cut out by the local conditions of §3a–§3b is done (§3e), with the class in it. Still
   open:
   - the local orders are done (§3f), and the Selmer orders (lines, `#Sel = ℓ`) by Herbrand plus the index bound (§3g).
-    The full `H¹(G_{ℚ,S}, k(ψ))` is a line for `ω³` (§3h, proved). For `ω⁻³` it has at most `ℓ²` elements (§3h); the
-    lower bound `ℓ²` (a plane) is open. It needs a second class: the Kummer class of the `ω⁴` part of the `q`-units.
-    - PaperLib's `NumberTheory/GaloisCohomology/KummerSelmerCard.lean` (checked 5 Dec 2026, formal-papers `642cfe616ff9`)
-      proves `natCard_unramifiedOutsideKummerCohomology`, the Kummer count
-      `#H¹_{ur∉S}(G_F, μ_n) = #μ_n(F) · n^{|S|+#∞−1} · #Cl_S(F)[n]`. Its closure is that one file, all 8 imports exist at
-      our TauCeti pin, and a grep finds no `megatheorem` or `sorry` in it. For `k(ω⁻³)` it still needs:
-      - the `ω`-eigenspace step over `ℚ(μ_ℓ)`;
-      - inflation–restriction to `ℚ`, which is exact because `[ℚ(μ_ℓ):ℚ]` is prime to `ℓ`.
-
-      This is the nearest route to the plane.
-    - DeepMind's PaperLib (`google-deepmind/formal-papers`, on Mathlib + TauCeti; read 5 Dec 2026, not built here) has an
-      abstract Greenberg–Wiles formula, `Iwasawa.greenbergWiles_natCard_relax_zmod` and `_comparison_zmod` in
-      `PaperLib/NumberTheory/Iwasawa/PoitouTatePairing.lean`. Global reciprocity (`SatisfiesGlobalReciprocity`) and
-      Poitou–Tate exactness are hypotheses there, not theorems about `G_{ℚ,S}`. Its import closure within PaperLib (4
-      modules) has no `megatheorem` or `sorry` by grep. `PaperLib/NumberTheory/Iwasawa/PoitouTate.lean` is Iwasawa-module
-      algebra (characteristic ideals along exact sequences), not Galois cohomology;
-    - the wider PaperLib scan (5 Dec 2026) found the same pattern in `Iwasawa/PoitouTateEtaleGreenbergDuality/
-      {GlobalEulerPoincare, PoitouTateDuality}.lean` and `AuxiliaryPrimeSystem/GreenbergWilesDuality.lean`:
-      - `shaOneS`, `shaTwoS`, local duality and the local Euler characteristic for Tate twists are proved;
-      - Tate's global Euler characteristic is a hypothesis (`heuler`);
-      - Poitou–Tate exactness is a structure field (`range_locDual_eq_orthogonal`).
+    The full `H¹(G_{ℚ,S}, k(ψ))` is a line for `ω³` (§3h, proved) and a plane for `ω⁻³` (§3i, proved: `≤ ℓ²` from
+    §3h, `≥ ℓ²` by two Kummer classes of `S`-units). The PaperLib leads recorded on 5 Dec 2026 (the Kummer count
+    `KummerSelmerCard.lean`, the abstract Greenberg–Wiles formula in `Iwasawa/PoitouTatePairing.lean`, Poitou–Tate as
+    hypotheses) were not needed; they are in `docs/PAPERLIB-SCAN-2026-12-05.md`.
   - the local condition at `ℓ` for the `χ̄³` class (§4 (c)).
 - **(e) The examples.**
   - The S73 congruences give `ρ̄^{ss}` over `𝔽_ℓ`, while the walk needs an integral `ρ` over `O`.

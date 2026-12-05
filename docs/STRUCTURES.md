@@ -1443,6 +1443,14 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     so relaxing everywhere loses nothing, and the same bound gives the whole `H¹(G_{ℚ,S}, k(ω³))`: a line, the value from
     Tate's global Euler characteristic, here without it. For `ω⁻³` one more relaxed place gives `≤ ℓ²`, the upper half
     of the expected plane (S74 §3h).
+  - The lower half comes from units. An `S`-unit `W` of `ℚ(μ_ℓ)` in the `ω^a` eigenspace modulo `ℓ`-th powers gives a
+    Kummer homomorphism `n ↦ dlog_ζ(n W^{1/ℓ} / W^{1/ℓ})` on `ker ω` that transforms by `ω^{ℓ−a}`. An equivariant,
+    `ℓ`-torsion homomorphism on a normal subgroup with cyclic quotient extends to a cocycle along the powers of one
+    element, `g₀^ℓ` with `ω(g₀)` a generator; no splitting of `1 → ker ω → G → (ℤ/ℓ)ˣ → 1` is needed. The `ω⁴`
+    projections of `1 + ζ` and of a unit above `q` are independent modulo `ℓ`-th powers, as two test primes show by
+    reduction. So `H¹(G_{ℚ,S}, k(ω⁻³))` is a plane for both examples: one dimension from the cyclotomic units, one from
+    the prime `q` (S74 §3i). The `ω³` side is a line and the `ω⁻³` side a plane, and the difference is the one prime `q`
+    with `q⁴ ≡ 1`.
 - **Classical link.** The passage from a non-split extension to `H¹` and the unramified condition away from `ℓN` are
   Ribet (1976) and standard since `[memory]`; see Bellaïche–Chenevier (2009) for higher rank. A link that reached a
   classical result: the Frobenius criterion plus FL and Herbrand gives the necessity half of Billerey–Menares' Theorem 1
@@ -1455,7 +1463,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   TauCeti's theorem here. The step from a vanishing eigenspace to a vanishing Selmer group is Herbrand's half of Herbrand–Ribet read
   cohomologically (Washington §6.3 `[memory]`); the Selmer lines are the Greenberg–Wiles prediction. Our link reaches the
   exact order with one relaxed place and no Poitou–Tate. It also reaches the global value `dim H¹(G_{ℚ,S}, k(ω³)) = 1`
-  (Tate's global Euler characteristic with `H² = 0`) this way.
+  (Tate's global Euler characteristic with `H² = 0`) this way. The plane is Kummer theory over `ℚ(μ_ℓ)` with the
+  `ω`-eigenspace decomposition of the `S`-units mod `ℓ`-th powers (Washington §6, §10 `[memory]`); Tate's global Euler
+  characteristic predicts `dim H¹(G_{ℚ,S}, k(ω⁻³)) = 1 + dim H²`, and our link reaches the value `2` from explicit units and
+  the local count, with no Poitou–Tate.
 - **Could parallel.**
   - The same reading for the `GSp₄` walks (1.45–1.48): the off-diagonal block of a non-split Klingen or Siegel lattice
     should be a cocycle with values in `Hom` between the Levi blocks. That is the shape of the genus-two Selmer classes of

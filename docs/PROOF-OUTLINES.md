@@ -7792,6 +7792,28 @@ Done in Lean: all of the above, named in STRUCTURES 1.61.
 50. **Whole `H¹`.** `ω³`: the Selmer bound with `L = ⊤`, then `selmerH1_top`, `AddSubgroup.card_top`. `ω⁻³`:
     `natCard_selmerH1_le (L := strictAtCond) (L' := ⊤) v₀`; away from `v₀`, `⊤ ≤ L v` by `ite_eq_right` and
     `natGenerator_injective`; the local factor is `ℓ` by `natCard_H1_charMod_congr` and `natCard_H1_ell13_cycloPow`.
+51. **Cocycle from an equivariant hom** (`KummerPlane.lean`, `extendCocycle_mul`). `z(g) = f(g g₁^{i(g)})` with
+    `g g₁^{i(g)} ∈ N` (`Classical.choose`). Any other `i` gives the same value: the two differ by `g₁^d ∈ N`, and
+    `f(g₁^d) = 0` (`extendCocycle_eq`). Then `g h g₁^{i+j} = (g g₁^i) · g₁^{−i}(h g₁^j)g₁^{i}`, the second factor is in
+    `N` by normality, and `ψ(g) = ψ(g₁^{−i})`. With `g₁ = g₀^ℓ`: `u^ℓ = u` in `(ℤ/ℓ)ˣ`, so `g₁^d ∈ N` iff `g₀^d ∈ N`,
+    and `f(g₁^d) = ℓ f(g₀^d) = 0`.
+52. **Kummer equivariance** (`kummerLog_conj_of_eigen`). `K_X(g n g⁻¹) = ω(g) K_{g⁻¹X}(n)` (`kummerLog_conj`), and
+    `σ(X^ℓ)γ^ℓ = (X^ℓ)^E` gives `K_{σX} = E K_X` (`kummerLog_apply_of_eigen`). With `E = ω(σ)^a`, Fermat
+    `u · u⁻¹^a = u^j` for `a + j = ℓ` (`units_zmod_mul_inv_pow`).
+53. **Unramified tower** (`mem_maxUnramifiedOutside_of_pow_eq_tower`). `E = F₀⟮X⟯`, `L = E.restrictScalars ℚ` with an
+    explicit `RingEquiv` and `AlgEquiv.ofRingEquiv`; `RingOfIntegers.mapAlgEquiv … |>.isUnramifiedIn_iff` transports.
+    Upper layer: TauCeti's `isUnramifiedIn_adjoin_simple_of_pow_eq_of_valuation_eq_one`; lower: `IsUnramifiedAt.comp`.
+54. **Eigen units** (`kummerW_eigen`). `σ(kummerW) = ∏_c P(ζ^{ec})^{c^{−a}}`; reindex `c ↦ e c`
+    (`prod_units_eigen`); exponents agree modulo `ℓ`, so the ratio is an `ℓ`-th power in `F₀`. `S`-unit: the cofactor
+    identity `P(x)B(x) = N` at every `t^c` (`evalSparse_mul_of_forall`, from `pow_of_coprime` and `geom_sum_eq_zero`),
+    each a `linear_combination` of `x^ℓ − 1` and `Φ_ℓ(x)`.
+55. **Independence** (`pow_mul_pow_eq_one_of_testPrime`). `minpoly ℤ (integralPowerBasis.gen) = Φ_ℓ`
+    (`cyclotomic_eq_minpoly`), so `PowerBasis.lift r` with `Φ_ℓ(r) = 0` is a ring map `𝓞 F₀ → 𝔽_p`, `ζ ↦ r`
+    (`map_kummerW`). Apply it to `y^ℓ = W₁^A W₂^B`, raise to `m`, `ZMod.pow_card_sub_one_eq_one`. Then `orderOf_eq_prime`.
+    The `ℓ = 61` values need `decide +kernel` (the elaborator's `decide` hits `maxRecDepth`); about 8 s each.
+56. **Count and examples.** `le_natCard_H1_of_independent`: the map `(A, B) ↦ [A c₁ + B c₂]` from `(ℤ/ℓ)²` is injective
+    because a coboundary vanishes on `T` where `ψ = 1`. `natCard_H1_five_four_nine`: `le_antisymm` with §3h's bound; `F₀ =
+    ℚ(ζ)` inside `Ω`, `t = (zeta_spec 13 ℚ F₀).toInteger`, `S`-integrality of `5` by `natCast_notMem_asIdeal_rat`.
 - Pitfalls:
   - `obtain ⟨…⟩ := ribet_class_mem_selmerH1 …` needs about 300 000 heartbeats at `whnf`; `have h := …` is fast.
     A type mismatch inside a hypothesis lambda (`le_top` for `⊤ ≤ L v`) also surfaced as a `whnf` timeout at the
