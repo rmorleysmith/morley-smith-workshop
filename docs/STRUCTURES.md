@@ -1269,6 +1269,14 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     strictly upper part of `Δ` over `Γ`, twisted by `μ⁻¹`, gives `Y` with `Y − Yᵀ = Δ`, and
     `(ξ ζ − Y)` is coisotropic. Only the plane and the multiplier enter `Γ`. For a line,
     `Δ` is `1 × 1` and so `0`, which is why the Klingen walk needs no condition on `2`.
+  - **Corollaries (§7.14).** Galois form (`isotropic_ribet_galois`: finite `k`,
+    `p ∤ |image of plane and multiplier|`); a diagonal plane (`isotropic_ribet_diagonal`) or a
+    plane that is a line over a finite field `k'` (`isotropic_ribet_field`, a nonsplit Cartan)
+    needs no condition at all. Tori have order prime to `p`.
+  - **Link with the `ℚ(ζ₁₂)` table.** `χ₋₄(ℓ)`, `χ₋₃(ℓ)` decide split / inert / ramified, hence
+    whether a CM plane action is a torus. At `ℓ = 2`, `E_ρ[2]` has image `GL₂(𝔽₂) ≅ S₃` over `ℚ`
+    (the §7.12 group), and `𝔽₄ˣ ≅ C₃` over the `χ₋₃` field `ℚ(√−3)`, where the full conclusion
+    returns. Not formalised (Galois images of the CM curves).
 - **Classical link.** The obstruction is the cokernel of `Δ ↦ Δ − Δᵀ` on equivariant tensors. The
   docstring of TauCeti's
   `finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms_of_invertible` states that

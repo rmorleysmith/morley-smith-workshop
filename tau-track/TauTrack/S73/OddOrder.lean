@@ -25,6 +25,21 @@ any stable complement into a coisotropic one.
   the congruence monoid with trivial reduction on the plane satisfies every hypothesis (`Γ`
   trivial), in every residue characteristic. Only the plane and the multiplier enter `Γ`; the
   reduction may act on the middle by a group of even order.
+* `isotropic_ribet_of_hom`: the same through any homomorphism to a finite group; only the order of
+  the **image** matters.
+* `planeRes`, `planeImage`, `isotropic_ribet_galois`: **Galois form.** For a group `H`, `ρ ⊗ K`
+  absolutely irreducible, a finite residue field and a multiplier character, the lattice is
+  non-split as soon as `p` does not divide the order of the residual image of the plane and the
+  multiplier.
+* `isotropic_ribet_diagonal`: if the residual action on the plane is **diagonal** (a sum of
+  characters), there is no condition at all: characters land in `kˣ`, of order `q − 1` prime to
+  `p` (`natCast_card_diag_ne_zero`).
+* `isotropic_ribet_field`: if the plane is a line over a finite field `k'` and the residual action
+  is a character to `k'ˣ` (complex multiplication at an inert prime: a nonsplit Cartan), again no
+  condition: `(q' − 1)(q − 1)` is `1` in `k`.
+* `resSplitCo_of_resSplit_subsingleton`, `isotropic_ribet_subsingleton`: for a **line**, every
+  stable complement is coisotropic (`1 × 1` alternating matrices vanish), so the conclusion is
+  non-split over any residue field; this is why `klingen_ribet` needed no condition on `2`.
 
 Without the multiplier, the averaging is TauCeti's
 `Representation.exists_mem_invariantForms_sub_flip_eq` (an invariant form `B₀ − B₀.flip` is
@@ -314,5 +329,236 @@ theorem isotropic_ribet_of_card_witness_genusThree (hϖ : Irreducible ϖ) :
         e P σ ∧ ¬ ResSplit σ :=
   isotropic_ribet_of_card_witness hϖ KlingenWalk.genusTwo_J₀.1 KlingenWalk.genusTwo_J₀.2.1
     (fun i => by fin_cases i <;> rfl) 0
+
+/-! ## Corollaries: groups, Galois images, diagonal planes, lines -/
+
+section Corollaries
+
+variable {H : Type*} [Group H]
+
+/-- If `n ∣ N` and `N ≠ 0` in `k`, then `n ≠ 0` in `k`. For the order of an image. -/
+theorem natCast_card_range_ne_zero {k : Type*} [Field k] {Γ : Type*} [Group Γ] [Finite Γ]
+    (φ : H →* Γ) (h : (Nat.card Γ : k) ≠ 0) : (Nat.card φ.range : k) ≠ 0 := by
+  obtain ⟨t, ht⟩ := Subgroup.card_subgroup_dvd_card φ.range
+  intro h0
+  apply h
+  rw [ht, Nat.cast_mul, h0, zero_mul]
+
+/-- **The odd-order criterion through a homomorphism.** If the residual plane action and the
+residual multiplier factor through a homomorphism `φ` of groups to a finite group, it is enough
+that the **image** of `φ` has order invertible in `k`. -/
+theorem isotropic_ribet_of_hom (hϖ : Irreducible ϖ) [LinearOrder I] {J₀ : Matrix W W O}
+    (hJ₀ : IsUnit J₀.det) (hJt : J₀ᵀ = -J₀) (hJd : ∀ i, J₀ i i = 0)
+    (ρ : H →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O) (ν : H → Oˣ)
+    (hsym : ∀ g, (ρ g)ᵀ * iForm J₀ 1 * ρ g = (ν g : O) • iForm J₀ 1)
+    (hc : ∀ g, (ρ g).toBlocks₂₁.map (residue O) = 0) {b : O} (hb : b ≠ 0) (i₀ : I)
+    (j₀ : W ⊕ I)
+    (hspan : b • fromBlocks 0 (single i₀ j₀ 1) 0 0 ∈ Submodule.span O (Set.range ρ))
+    {Γ : Type*} [Group Γ] [Finite Γ] (φ : H →* Γ)
+    (hΓ : (Nat.card φ.range : ResidueField O) ≠ 0) (α : Γ →* Matrix I I (ResidueField O))
+    (μ : Γ →* (ResidueField O)ˣ) (hα : ∀ g, (ρ g).toBlocks₁₁.map (residue O) = α (φ g))
+    (hμ : ∀ g, residue O (ν g : O) = μ (φ g)) :
+    ∃ (e : ℕ) (P : Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O)
+      (σ : H →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O),
+      IsotropicRibetCoAt ϖ J₀ ρ ν e P σ ∧ ¬ ResSplit σ := by
+  have : Fintype φ.range := Fintype.ofFinite _
+  exact isotropic_ribet_of_card hϖ hJ₀ hJt hJd ρ ν hsym hc hb i₀ j₀ hspan
+    (by rwa [Fintype.card_eq_nat_card]) φ.rangeRestrict_surjective (α.comp φ.range.subtype)
+    (μ.comp φ.range.subtype) (fun g => by simp [hα g]) (fun g => by simp [hμ g])
+
+variable (O) in
+/-- **The residual action on the plane**, `g ↦ ρ̄₁₁(g)`: multiplicative because `C̄ = 0`. -/
+def planeRes (ρ : G →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O)
+    (hc : ∀ g, (ρ g).toBlocks₂₁.map (residue O) = 0) : G →* Matrix I I (ResidueField O) where
+  toFun g := (ρ g).toBlocks₁₁.map (residue O)
+  map_one' := by
+    rw [map_one, ← fromBlocks_one, toBlocks_fromBlocks₁₁,
+      Matrix.map_one _ (map_zero _) (map_one _)]
+  map_mul' g h := by
+    have e : (ρ g * ρ h).toBlocks₁₁ =
+        (ρ g).toBlocks₁₁ * (ρ h).toBlocks₁₁ + (ρ g).toBlocks₁₂ * (ρ h).toBlocks₂₁ := by
+      conv_lhs => rw [← fromBlocks_toBlocks (ρ g), ← fromBlocks_toBlocks (ρ h)]
+      rw [fromBlocks_multiply, toBlocks_fromBlocks₁₁]
+    rw [map_mul, e, Matrix.map_add _ (map_add _), Matrix.map_mul, Matrix.map_mul, hc h,
+      Matrix.mul_zero, add_zero]
+
+/-- **The residual image of the plane and the multiplier**, `g ↦ (ρ̄₁₁(g), ν̄(g))` in
+`GL_I(k) × kˣ`. -/
+noncomputable def planeImage (ρ : H →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O) (ν : H →* Oˣ)
+    (hc : ∀ g, (ρ g).toBlocks₂₁.map (residue O) = 0) :
+    H →* (Matrix I I (ResidueField O))ˣ × (ResidueField O)ˣ :=
+  (planeRes O ρ hc).toHomUnits.prod ((Units.map (residue O).toMonoidHom).comp ν)
+
+/-- **Ribet's lemma for an isotropic plane, Galois form.** Let `H` be a group (a Galois group),
+`ρ : H → GSp(O)` with `ρ ⊗ K` absolutely irreducible (`K[ρ(H)] = M(K)`), multiplier a character
+`ν`, and reduction stabilising an isotropic plane. If the residue field is finite and its
+characteristic does not divide the order of the residual image of the plane and the multiplier
+(`planeImage`), then there is a lattice of type `(1, …, 1, ϖᵉ, …, ϖᵉ)`, with the same
+multiplier, whose reduction is a **non-split** extension. This holds in every residue
+characteristic, `2` included; the residual image is automatically finite. -/
+theorem isotropic_ribet_galois (hϖ : Irreducible ϖ) [Finite (ResidueField O)]
+    (K : Type*) [Field K] [Algebra O K] [IsFractionRing O K] [Nonempty I] [LinearOrder I]
+    {J₀ : Matrix W W O} (hJ₀ : IsUnit J₀.det) (hJt : J₀ᵀ = -J₀) (hJd : ∀ i, J₀ i i = 0)
+    (ρ : H →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O) (ν : H →* Oˣ)
+    (hsym : ∀ g, (ρ g)ᵀ * iForm J₀ 1 * ρ g = (ν g : O) • iForm J₀ 1)
+    (hc : ∀ g, (ρ g).toBlocks₂₁.map (residue O) = 0)
+    (h : Submodule.span K (Set.range fun g => (ρ g).map (algebraMap O K)) = ⊤)
+    (hp : ¬ ringChar (ResidueField O) ∣ Nat.card (planeImage ρ ν hc).range) :
+    ∃ (e : ℕ) (P : Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O)
+      (σ : H →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O),
+      IsotropicRibetCoAt ϖ J₀ ρ ν e P σ ∧ ¬ ResSplit σ := by
+  obtain ⟨b, hb, hspan⟩ := exists_smul_mem_span_of_span_eq_top K ρ h
+  obtain ⟨i⟩ := ‹Nonempty I›
+  exact isotropic_ribet_of_hom hϖ hJ₀ hJt hJd ρ ν hsym hc hb i (Sum.inr i) (hspan _)
+    (planeImage ρ ν hc) ((CharP.cast_eq_zero_iff _ (ringChar _) _).not.mpr hp)
+    ((Units.coeHom _).comp (MonoidHom.fst _ _)) (MonoidHom.snd _ _) (fun _ => rfl)
+    (fun _ => rfl)
+
+omit [DecidableEq I] in
+/-- In a finite field `k`, `|(kˣ)^I × kˣ| = (q − 1)^{|I| + 1}` is `±1` in `k`, so not `0`. -/
+theorem natCast_card_diag_ne_zero {k : Type*} [Field k] [Finite k] :
+    (Nat.card ((I → kˣ) × kˣ) : k) ≠ 0 := by
+  have hq : (Nat.card k : k) = 0 := by
+    have := Fintype.ofFinite k
+    rw [Nat.card_eq_fintype_card]
+    simp
+  have hk : ((Nat.card kˣ : ℕ) : k) = -1 := by
+    rw [Nat.card_units, Nat.cast_sub Nat.card_pos, Nat.cast_one, hq, zero_sub]
+  rw [Nat.card_prod, Nat.card_pi, Finset.prod_const, Finset.card_univ, Nat.cast_mul, Nat.cast_pow,
+    hk]
+  simp
+
+variable (O) in
+/-- The diagonal entries of a diagonal residual plane action, each a character to `kˣ`. -/
+noncomputable def diagUnits (ρ : H →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O)
+    (hc : ∀ g, (ρ g).toBlocks₂₁.map (residue O) = 0)
+    (hdiag : ∀ g i j, i ≠ j → residue O ((ρ g).toBlocks₁₁ i j) = 0) (i : I) :
+    H →* (ResidueField O)ˣ :=
+  MonoidHom.toHomUnits
+    { toFun := fun g => planeRes O ρ hc g i i
+      map_one' := by rw [map_one, one_apply_eq]
+      map_mul' := fun g h => by
+        rw [map_mul, Matrix.mul_apply, Finset.sum_eq_single i]
+        · intro j _ hj
+          change residue O ((ρ g).toBlocks₁₁ i j) * _ = 0
+          rw [hdiag g i j (Ne.symm hj), zero_mul]
+        · intro hi
+          exact absurd (Finset.mem_univ i) hi }
+
+/-- `(d, c) ↦ diag(d)`, from `(kˣ)^I × kˣ` to `M_I(k)`. -/
+def diagMat {k : Type*} [Field k] : (I → kˣ) × kˣ →* Matrix I I k where
+  toFun x := diagonal fun i => (x.1 i : k)
+  map_one' := by simp
+  map_mul' x y := by simp [diagonal_mul_diagonal]
+
+/-- **Ribet's lemma for an isotropic plane on which the reduction is diagonal**, Galois form.
+If the residue field is finite and the residual action on the plane is diagonal (a sum of
+characters), the lattice of `isotropic_ribet_co` has **non-split** reduction, in **every**
+residue characteristic with no further condition: the plane characters and the multiplier take
+values in `kˣ`, of order `q − 1` prime to `p`. -/
+theorem isotropic_ribet_diagonal (hϖ : Irreducible ϖ) [Finite (ResidueField O)]
+    (K : Type*) [Field K] [Algebra O K] [IsFractionRing O K] [Nonempty I] [LinearOrder I]
+    {J₀ : Matrix W W O} (hJ₀ : IsUnit J₀.det) (hJt : J₀ᵀ = -J₀) (hJd : ∀ i, J₀ i i = 0)
+    (ρ : H →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O) (ν : H →* Oˣ)
+    (hsym : ∀ g, (ρ g)ᵀ * iForm J₀ 1 * ρ g = (ν g : O) • iForm J₀ 1)
+    (hc : ∀ g, (ρ g).toBlocks₂₁.map (residue O) = 0)
+    (h : Submodule.span K (Set.range fun g => (ρ g).map (algebraMap O K)) = ⊤)
+    (hdiag : ∀ g i j, i ≠ j → residue O ((ρ g).toBlocks₁₁ i j) = 0) :
+    ∃ (e : ℕ) (P : Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O)
+      (σ : H →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O),
+      IsotropicRibetCoAt ϖ J₀ ρ ν e P σ ∧ ¬ ResSplit σ := by
+  obtain ⟨b, hb, hspan⟩ := exists_smul_mem_span_of_span_eq_top K ρ h
+  obtain ⟨i₀⟩ := ‹Nonempty I›
+  set φ : H →* (I → (ResidueField O)ˣ) × (ResidueField O)ˣ :=
+    (MonoidHom.pi (diagUnits O ρ hc hdiag)).prod ((Units.map (residue O).toMonoidHom).comp ν)
+  refine isotropic_ribet_of_hom hϖ hJ₀ hJt hJd ρ ν hsym hc hb i₀ (Sum.inr i₀) (hspan _) φ
+    (natCast_card_range_ne_zero φ natCast_card_diag_ne_zero) diagMat (MonoidHom.snd _ _)
+    (fun g => ?_) (fun _ => rfl)
+  change _ = diagonal fun i => planeRes O ρ hc g i i
+  ext i j
+  by_cases hij : i = j
+  · subst hij
+    rw [diagonal_apply_eq]
+    rfl
+  · rw [diagonal_apply_ne _ hij, map_apply]
+    exact hdiag g i j hij
+
+/-- **Ribet's lemma when the plane is a line over a finite field `k'`** (the shape of complex
+multiplication at an inert prime: a nonsplit Cartan), Galois form. Let `k'` be a finite field
+acting on the plane through `ι : k' → M_I(k)`, and let the residual plane action be `ι ∘ χ` for a
+character `χ : H → k'ˣ`. Then the lattice of `isotropic_ribet_co` has **non-split** reduction, in
+every residue characteristic: `|k'ˣ × kˣ| = (q' − 1)(q − 1)` is `1` in `k`. -/
+theorem isotropic_ribet_field (hϖ : Irreducible ϖ) [Finite (ResidueField O)]
+    (K : Type*) [Field K] [Algebra O K] [IsFractionRing O K] [Nonempty I] [LinearOrder I]
+    {J₀ : Matrix W W O} (hJ₀ : IsUnit J₀.det) (hJt : J₀ᵀ = -J₀) (hJd : ∀ i, J₀ i i = 0)
+    (ρ : H →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O) (ν : H →* Oˣ)
+    (hsym : ∀ g, (ρ g)ᵀ * iForm J₀ 1 * ρ g = (ν g : O) • iForm J₀ 1)
+    (hc : ∀ g, (ρ g).toBlocks₂₁.map (residue O) = 0)
+    (h : Submodule.span K (Set.range fun g => (ρ g).map (algebraMap O K)) = ⊤)
+    {k' : Type*} [Field k'] [Finite k'] (ι : k' →+* Matrix I I (ResidueField O))
+    (χ : H →* k'ˣ) (hχ : ∀ g, (ρ g).toBlocks₁₁.map (residue O) = ι (χ g)) :
+    ∃ (e : ℕ) (P : Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O)
+      (σ : H →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O),
+      IsotropicRibetCoAt ϖ J₀ ρ ν e P σ ∧ ¬ ResSplit σ := by
+  obtain ⟨b, hb, hspan⟩ := exists_smul_mem_span_of_span_eq_top K ρ h
+  obtain ⟨i₀⟩ := ‹Nonempty I›
+  -- `|k'|` and `|k|` vanish in `k`
+  have hq' : (Nat.card k' : k') = 0 := by
+    have := Fintype.ofFinite k'
+    rw [Nat.card_eq_fintype_card]
+    simp
+  have hq'k : (Nat.card k' : ResidueField O) = 0 := by
+    have e := congrArg (fun M : Matrix I I (ResidueField O) => M i₀ i₀)
+      (map_natCast ι (Nat.card k'))
+    simp only [hq', map_zero, Matrix.zero_apply] at e
+    rw [e.trans (Matrix.natCast_apply ..)]
+    simp
+  have hq : (Nat.card (ResidueField O) : ResidueField O) = 0 := by
+    have := Fintype.ofFinite (ResidueField O)
+    rw [Nat.card_eq_fintype_card]
+    simp
+  have hcard : (Nat.card (k'ˣ × (ResidueField O)ˣ) : ResidueField O) ≠ 0 := by
+    rw [Nat.card_prod, Nat.card_units, Nat.card_units, Nat.cast_mul, Nat.cast_sub Nat.card_pos,
+      Nat.cast_sub Nat.card_pos, hq'k, hq]
+    simp
+  exact isotropic_ribet_of_hom hϖ hJ₀ hJt hJd ρ ν hsym hc hb i₀ (Sum.inr i₀) (hspan _)
+    (χ.prod ((Units.map (residue O).toMonoidHom).comp ν)) (natCast_card_range_ne_zero _ hcard)
+    ((ι.toMonoidHom.comp (Units.coeHom k')).comp (MonoidHom.fst _ _)) (MonoidHom.snd _ _)
+    (fun g => hχ g) (fun _ => rfl)
+
+end Corollaries
+
+omit [Monoid G] [DecidableEq I] in
+/-- **For a line every stable complement is coisotropic**: with one plane index, `ζ − ζᵀ = 0`
+and `ξJ̄₀⁻¹ξᵀ` has zero diagonal. -/
+theorem resSplitCo_of_resSplit_subsingleton [Subsingleton I] {J₀ : Matrix W W O}
+    (hJ₀ : IsUnit J₀.det) (hJt : J₀ᵀ = -J₀) (hJd : ∀ i, J₀ i i = 0) {e : ℕ}
+    {σ : G → Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O} (hs : ResSplit σ) : ResSplitCo ϖ e J₀ σ := by
+  obtain ⟨X, hX⟩ := hs
+  have hKt : (J₀⁻¹.map (residue O))ᵀ = -J₀⁻¹.map (residue O) := by
+    rw [← transpose_map, inv_transpose_of_alt hJ₀ hJt, Matrix.map_neg _ (map_neg _)]
+  have hKd : ∀ i, J₀⁻¹.map (residue O) i i = 0 := fun i => by
+    rw [map_apply, inv_diag_of_alt hJ₀ hJt hJd i, map_zero]
+  refine ⟨X, hX, ?_⟩
+  ext i j
+  obtain rfl := Subsingleton.elim i j
+  rw [Matrix.sub_apply, Matrix.sub_apply, transpose_apply, sub_self, Matrix.smul_apply,
+    diag_quad_alt hKt hKd, smul_zero, sub_zero, Matrix.zero_apply]
+
+/-- **Ribet's lemma for an isotropic line, in every residue characteristic, from the isotropic
+walk**: the lattice of `isotropic_ribet_co` has non-split reduction when the plane is a line.
+This is the shape of `klingen_ribet`, which needed no condition on `2` for this reason. -/
+theorem isotropic_ribet_subsingleton (hϖ : Irreducible ϖ) [LinearOrder I] [Subsingleton I]
+    {J₀ : Matrix W W O} (hJ₀ : IsUnit J₀.det) (hJt : J₀ᵀ = -J₀) (hJd : ∀ i, J₀ i i = 0)
+    (ρ : G →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O) (ν : G → Oˣ)
+    (hsym : ∀ g, (ρ g)ᵀ * iForm J₀ 1 * ρ g = (ν g : O) • iForm J₀ 1)
+    (hc : ∀ g, (ρ g).toBlocks₂₁.map (residue O) = 0) {b : O} (hb : b ≠ 0) (i₀ : I)
+    (j₀ : W ⊕ I)
+    (hspan : b • fromBlocks 0 (single i₀ j₀ 1) 0 0 ∈ Submodule.span O (Set.range ρ)) :
+    ∃ (e : ℕ) (P : Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O)
+      (σ : G →* Matrix (I ⊕ (W ⊕ I)) (I ⊕ (W ⊕ I)) O),
+      IsotropicRibetCoAt ϖ J₀ ρ ν e P σ ∧ ¬ ResSplit σ := by
+  obtain ⟨e, P, σ, h⟩ := isotropic_ribet_co hϖ hJ₀ hJt hJd ρ ν hsym hc hb i₀ j₀ hspan
+  exact ⟨e, P, σ, h, fun hs => h.2.2.2.2.2.1 (resSplitCo_of_resSplit_subsingleton hJ₀ hJt hJd hs)⟩
 
 end TauTrack.S73.OddOrder

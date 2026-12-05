@@ -965,3 +965,65 @@ The per-`g` clause adds `σ₂₁ = ϖᵉC'` with `C̄' = 0`, which the corner s
 
 **Open.**
 - The chaining corollaries stay paused (§7.11).
+
+### 7.14 Corollaries: Galois form, diagonal and CM planes, lines; the link with `ℚ(ζ₁₂)` (5 Dec 2026)
+
+**Lean (`TauTrack/S73/OddOrder.lean`, standard axioms, no `sorry`).** `H` is a group (a Galois
+group), `ν : H → Oˣ` a character, and in the Galois forms `K[ρ(H)] = M(K)`.
+- `isotropic_ribet_of_hom`: the criterion through any homomorphism `φ : H → Γ'` to a finite
+  group. Only the order of the **image** of `φ` has to be invertible in `k`.
+- `planeRes`, `planeImage`: the residual plane action is multiplicative because `C̄ = 0`. So
+  `g ↦ (ρ̄₁₁(g), ν̄(g))` is a homomorphism to `GL_I(k) × kˣ`.
+- `isotropic_ribet_galois`: **Galois form.** Suppose the residue field is finite, so the residual
+  image is automatically finite, and `p = char k` does not divide the order of the image of the
+  plane and the multiplier. Then the final lattice is **non-split**, `p = 2` included.
+- `isotropic_ribet_diagonal`: if the residual action on the plane is **diagonal** (a sum of
+  characters), there is no condition at all. Characters land in `kˣ`, and
+  `|(kˣ)^r × kˣ| = (q − 1)^{r+1}` is `±1` in `k` (`natCast_card_diag_ne_zero`).
+- `isotropic_ribet_field`: if the plane is a line over a finite field `k'` (`ι : k' → M_r(k)`) and
+  the residual action is a character `H → k'ˣ`, there is again no condition: `(q' − 1)(q − 1)` is
+  `1` in `k`. This is the shape of complex multiplication at an inert prime (a nonsplit Cartan).
+- `resSplitCo_of_resSplit_subsingleton`, `isotropic_ribet_subsingleton`: for a **line** every
+  stable complement is already coisotropic. `ζ − ζᵀ = 0`, and `ξJ̄₀⁻¹ξᵀ` has zero diagonal. So the
+  conclusion is non-split over any residue field, finite or not; this is the reason inside
+  `klingen_ribet` (§7.9).
+
+**Reading.** The criterion only matters at `p = 2`; for odd `p`, §7.10 already gives non-split. A
+plane action through a torus (split or nonsplit Cartan) always has image of order prime to `p`,
+while a unipotent or ramified part can carry a `p`-part. The example of §7.12 has plane image
+`GL₂(𝔽₂) ≅ S₃`, of order 6, and is exactly where the conclusion must stay weaker.
+
+**The link with the `ℚ(ζ₁₂)` table** (`docs/ZETA12-GALOIS-TABLE.md`; not formalised).
+- In the table, `χ₋₄(ℓ)` and `χ₋₃(ℓ)` record how `ℓ` splits in the two CM fields: `+1` split,
+  `−1` inert, `0` ramified.
+- Over its CM field, the residual representation of a CM curve lands in `(O_K/ℓ)ˣ`, since Galois
+  commutes with the CM action.
+  - Split `ℓ` gives a diagonal plane (`isotropic_ribet_diagonal`).
+  - Inert `ℓ` gives a line over `𝔽_{ℓ²}` (`isotropic_ribet_field`).
+  - Ramified `ℓ` gives `(𝔽_ℓ[ε]/ε²)ˣ`, of order `ℓ(ℓ − 1)`, which has an `ℓ`-part.
+
+  | `ℓ` | `E_i` (`ℚ(i)`, `χ₋₄`) | `E_ρ` (`ℚ(√−3)`, `χ₋₃`) |
+  |---|---|---|
+  | 2 | ramified: `(ℤ[i]/2)ˣ` has order 2, but `E_i[2]` is trivial (`x³ − x = x(x − 1)(x + 1)`) | inert: `𝔽₄ˣ`, order 3, **odd** |
+  | 3 | inert: `𝔽₉ˣ`, order 8, prime to 3 | ramified: order 6, divisible by 3 |
+
+- At `ℓ = 2`, the one prime where the criterion adds anything, both CM curves give plane images of
+  odd order over their CM fields.
+  - `E_i[2]` is trivial already over `ℚ`.
+  - `E_ρ[2]` (27a3, `y = −1/2`, `4x³ + 1 = 0`) has image `GL₂(𝔽₂) ≅ S₃` over `ℚ`. That is the same
+    group as in the §7.12 example, where the conclusion cannot be strengthened.
+  - Over the `χ₋₃` field `ℚ(√−3)`, `x³ + 1/4` stays irreducible (checked with sympy), so the image
+    is `𝔽₄ˣ ≅ C₃`. `isotropic_ribet_field` (with `k' = 𝔽₄`, `k = 𝔽₂`) then applies.
+- So base change along a row of the table removes exactly the even part that blocks the stronger
+  conclusion at `2`. This is a structural statement about residual plane actions. It asserts no
+  particular congruence of Galois representations.
+- Over `ℚ`, `H¹(E_i) ⊕ H¹(E_ρ)` has no stable isotropic plane (each summand is non-degenerate).
+  Over `ℚ(ζ₁₂)`, both summands split into Hecke characters, and one eigenline from each spans a
+  Lagrangian with diagonal action `(ψ_i, ψ_ρ)`. `ℚ(ζ₁₂)` is the smallest field of the table where
+  that happens.
+
+**Not formalised.**
+- Galois images of `E_i[ℓ]` and `E_ρ[ℓ]`. The corpus's Frobenius on `E_ρ × E_ρ` is modelled
+  (`GaloisRho.frobClassRho`).
+- A witness for the Galois forms: a group with `K[ρ(H)] = M(K)` whose reduction has the required
+  shape. The hom and card forms have the witnesses of §7.13.

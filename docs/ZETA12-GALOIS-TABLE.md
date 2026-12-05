@@ -63,6 +63,12 @@ Each NS class sits on one row, and that row's fixed field is where the class bec
   - Root numbers and ranks of the twists by 12-adic characters are a natural next batch, alongside
     the S51 ladders and the S56 BSD for 27a3.
   - Done 30 Nov 2026: every twist has rank 0, and Ш_an = 1 exactly; see Status.
+- **Ribet's lemma at `ℓ = 2` (S73, 5 Dec 2026; `docs/S73-PLAN.md` §7.14).** The rows decide where
+  the odd-order criterion of `S73/OddOrder.lean` applies to CM plane actions. `χ_D(ℓ) = ±1`
+  (split or inert) gives a torus, of order prime to `ℓ`; `χ_D(ℓ) = 0` (ramified) can give an
+  `ℓ`-part. At `ℓ = 2`: `E_i[2]` is trivial over `ℚ`. `E_ρ[2]` has image `GL₂(𝔽₂) ≅ S₃` over `ℚ`,
+  of even order, and `𝔽₄ˣ ≅ C₃` over the `χ₋₃` field `ℚ(√−3)` (`isotropic_ribet_field`). Not
+  formalised: the Galois images themselves.
 
 ## Status
 

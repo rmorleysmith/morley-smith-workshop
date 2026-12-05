@@ -7147,3 +7147,21 @@ Done in Lean, standard axioms only (`S73/CoisoWalk.lean`):
    `resSplitCo_of_resSplit`, `isotropic_ribet_of_card`, `isotropic_ribet_of_odd`, `isoMonoidOne`,
    `isotropic_ribet_of_card_witness`, `isotropic_ribet_of_card_witness_genusThree`.
 
+10. **Corollaries** (`S73/OddOrder.lean`, S73-PLAN §7.14).
+    - **Through a homomorphism.** Replace `Γ` by the image of `φ : H → Γ'` (`rangeRestrict` is
+      onto). `|image|` divides `|Γ'|`, so `|Γ'| ≠ 0` in `k` is enough.
+    - **Galois form.** `ρ̄₁₁` is multiplicative because `C̄ = 0` (block product,
+      `(ρ(gh))₁₁ = ρ₁₁ρ₁₁ + ρ₁₂ρ₂₁`). For a group it lands in units, `toHomUnits`. Pair it with
+      `ν̄`. The hypothesis becomes `p ∤ |image|`, by `CharP.cast_eq_zero_iff`.
+    - **Diagonal plane.** The diagonal entries are characters (`Finset.sum_eq_single`). Map
+      `(kˣ)^r × kˣ → M_r(k)` by `diag`. Its order `(q − 1)^{r+1}` is `±1` in `k`, since
+      `(q : k) = 0`.
+    - **Plane = line over `k'`.** `(|k'| : k) = 0`, read off a diagonal entry of
+      `ι(|k'|) = |k'|·1`. So `|k'ˣ × kˣ| = (q' − 1)(q − 1)` is `1` in `k`.
+    - **Line.** With one plane index, `ζ − ζᵀ = 0` and `qᵢᵢ = 0`, so `X` itself is coisotropic.
+
+    Done in Lean: `natCast_card_range_ne_zero`, `isotropic_ribet_of_hom`, `planeRes`, `planeImage`,
+    `isotropic_ribet_galois`, `natCast_card_diag_ne_zero`, `diagUnits`, `diagMat`,
+    `isotropic_ribet_diagonal`, `isotropic_ribet_field`, `resSplitCo_of_resSplit_subsingleton`,
+    `isotropic_ribet_subsingleton`.
+
