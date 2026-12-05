@@ -7389,6 +7389,19 @@ Done in Lean: all of the above, named in STRUCTURES 1.51.
       `Field.absoluteGaloisGroup` (algebraic closure), where TauCeti's tame theory lives.
 11. **Numbers.** In characteristic `ℓ`, `q³ = q` iff `ℓ ∣ q³ − q` (`CharP.intCast_eq_zero_iff`). Also `(q³)⁻¹ = q` iff
     `q⁴ = 1`. `norm_num` checks `13 ∤ 120`, `13 ∣ 624`, `61 ∤ 1320` and `61 ∣ 14640`.
+12. **`H¹_ur = 0` when `ψ(F) ≠ 1`** (`RibetLocalTrivial.lean`).
+    - `c(a⁻¹) = −ψ(a⁻¹)c(a)` from `c(a⁻¹a) = 0`, so `{c = 0}` is a subgroup (`lawKernel`).
+    - `c − d x` is again a cocycle; with `x = c(F)/(ψ(F) − 1)` it vanishes at `F` (`ψ(F)x − x = (ψ(F) − 1)x`) and on `J`
+      (`ψ = 1`, `c = 0`). `sup_le` and `Subgroup.zpowers_le` give `⟨F⟩ ⊔ J ≤ lawKernel`.
+    - `{c = d x}` is closed (`IsLocallyConstant.comp₂`, `isClosed_fiber`); `closure_minimal` and
+      `Subgroup.topologicalClosure_coe` extend it to the closure, which is `⊤` by TauCeti's
+      `topologicalClosure_zpowers_sup_inertiaSubgroup`.
+13. **Restriction.** `resCocycle ι z = z ∘ ι` (`mem_cocycles₁_iff`); `H1π_eq_zero_iff`, `coboundaries₁` as a range and
+    `d₀₁_hom_apply` turn the vanishing of its class into `∃ x, z(ι h) = ψ(ι h)x − x`.
+14. **Local constancy on `G_{K_v}`.** `ψ = ā/d̄` is `1` on the congruence subgroup mod `ϖ` (residues of the diagonal are `1`), so
+    constant on its cosets. The cocycle uses `isLocallyConstant_extFun` for `ρ ∘ ι`, `σ ∘ ι`. Both need only
+    `IsOpen (congrSubgroup (ρ ∘ ι) m)` for `m ≠ 0`.
+15. **`B₄`.** `bernoulli_four` and `norm_num` give `num(B₄) = −1`; a prime dividing `−1` would be a unit.
 - Pitfalls:
   - `𝓀[K]` for TauCeti's local fields is the scoped notation of `ValuativeRel` (`open ValuativeRel`), not the `Valued` one.
   - Mathlib's `groupCohomology` needs `k` and `G` in one universe. Put `O` and `G` in `Type u`, and write `charRep.{u}` in
@@ -7397,4 +7410,7 @@ Done in Lean: all of the above, named in STRUCTURES 1.51.
   - `AbsoluteGaloisGroup` is TauCeti's (`open TauCeti`), not Mathlib's.
   - `g • U` needs `open scoped Pointwise`. The coset element is `(fun x ↦ g • x) n`; use `show … (g * n) …`, not
     `rw [smul_eq_mul]`.
+  - `IsLocallyConstant` is a plain `def` (preimages open), with no `.congr`. Rewrite the function by `funext` first.
+  - `lawKernel (law_sub_coboundary hc x)` does not elaborate: give the function, `lawKernel (c := fun g ↦ c g - (ψ g * x - x))`.
+  - `((-30⁻¹ : ℚ)).num = -1` is not `rfl`; `norm_num` or `decide +kernel` proves it.
 

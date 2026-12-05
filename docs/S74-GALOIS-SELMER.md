@@ -91,13 +91,65 @@ In `GaloisSelmer/RibetLocal.lean` and `GaloisSelmer/RibetLocalGalois.lean`, stan
   - For the `χ̄⁻³` twist, `ψ(Frob_q) = q⁻³ = q` exactly when `q⁴ ≡ 1 mod ℓ`. That is Billerey–Menares' condition `N^k ≡ 1`
     for `1 ⊕ χ̄^{k−1}` to arise at prime level `N` (arXiv:1309.3717, abstract).
   - So the criterion is silent for the `χ̄⁻³` class exactly when the congruence exists. There the local `H¹` is the Kummer
-    line of `q`, and the class may be ramified at `q`. Which it is, is not decided here.
+    line of `q`, and the class may be ramified at `q`. §3a decides it.
+
+## 3a. Step 3 (b′): the `χ̄⁻³` class at `q`. Local part done 5 Dec 2026; ramification conditional on cited inputs
+
+In `GaloisSelmer/RibetLocalTrivial.lean`, standard axioms, no `sorry`.
+
+- **`H¹_ur = 0` when `ψ(Frob) ≠ 1`** (`law_vanish_inertia_iff_coboundary`).
+  - The zero set of a cocycle is a subgroup (`lawKernel`): `c(ab) = ψ(a)c(b) + c(a)`, `c(a⁻¹) = −ψ(a⁻¹)c(a)`.
+  - If `c = 0` on a subgroup `J` with `ψ = 1` there, and `ψ(F) ≠ 1`, then `c − d x` with `x = c(F)/(ψ(F) − 1)` is a cocycle
+    vanishing on `F` and on `J`, so `c = d x` on `⟨F⟩ ⊔ J` (`law_eq_coboundary_of_mem_sup`).
+  - For locally constant `c` and `ψ`, the set `{c = d x}` is closed, so it contains the closure of `⟨F⟩ ⊔ J`
+    (`law_vanish_iff_coboundary`). TauCeti's `topologicalClosure_zpowers_sup_inertiaSubgroup` says a Frobenius lift and inertia
+    generate `G_{K_v}` topologically.
+- **Restriction** (`resCocycle`, `H1π_resCocycle_eq_zero_iff`): `z ∘ ι` is a cocycle of `k(ψ ∘ ι)`, and its class vanishes iff
+  `z(ι h) = ψ(ι h)x − x` for some `x`.
+- **Result.**
+  - `ribet_class_res_eq_zero_iff_unramified`: with `ρ ∘ ι` continuous (congruence subgroups open), unipotent on inertia, and
+    `ψ(ι σ_F) ≠ 1`, the nonzero Ribet class restricts to zero in `H¹(G_{K_v}, k(ψ))` iff it vanishes on `ι(I_v)`.
+    (`isLocallyConstant_extChar` gives the local constancy of `ψ`.)
+  - `ribet_class_res_eq_zero_at_place`: if also `ψ(ι σ_F) ≠ q` and wild inertia is killed, the restriction is zero.
+- **The examples** (`examples_frob_ne_one`): `13 ∤ 5³ − 1` and `61 ∤ 11³ − 1`, so `ψ(Frob_q) ≠ 1` for both twists.
+  - The `χ̄³` class is locally trivial at `q`: it is unramified there (§3) and `H¹_ur = 0`.
+  - The `χ̄⁻³` class is locally trivial at `q` iff it is unramified at `q`. Locally `ψ = ω` on `G_{ℚ_q}` (both unramified, `Frob ↦ q`),
+    and `H¹(ℚ_q, μ_ℓ) = ℚ_q^×/ℓ` is the line of the Kummer class of `q`, since `ℓ ∤ q − 1`. That line is ramified.
+- **It is ramified at `q`** (argument; the inputs FL and Herbrand are cited, not in Lean).
+  1. Suppose not. Then the class is unramified outside `ℓ` (§2 and the assumption).
+  2. At `ℓ`: `ρ_f` is crystalline with Hodge–Tate weights `0, 3` (`ℓ ∤ N`, Faltings; cited), and `3 ≤ ℓ − 2`, so the reduction
+     of the lattice is a Fontaine–Laffaille module. In the FL category the extension of the weight-`0` piece by the weight-`3`
+     piece is split (one parameter, killed by a change of basis), the analogue of `H¹_f(ℚ_ℓ, ℚ_ℓ(−3)) = 0`. So the class
+     restricted to `G_{ℚ_ℓ}` is zero. (Check: in the other orientation the same computation leaves one parameter, the
+     peu ramifié line of `H¹(ℚ_ℓ, μ_ℓ)`.)
+  3. Restrict to `G_K`, `K = ℚ(μ_ℓ)`. Since `ψ = 1` on `G_K` the class is a homomorphism, unramified everywhere (split at `ℓ`
+     by 2), on which `Δ = Gal(K/ℚ)` acts by `ψ = ω⁻³ = ω^{1−4}`. It is nonzero, by inflation–restriction (`ℓ ∤ |Δ|`).
+  4. So `A(ω^{1−4}) ≠ 0` in the class group of `K`. Herbrand's theorem (Washington Thm 6.17 `[memory]`, `i = ℓ − 4` odd,
+     `3 ≤ i ≤ ℓ − 2`) gives `ℓ ∣ B₄ = −1/30`. False for `ℓ ≥ 7` (`not_dvd_bernoulli_four_num`).
+- **Local picture.** The `G_{ℚ_q}`-stable lattices form a ray, indexed by `m ≥ 0` with `N(T) = ϖ^m(T ∩ L)`, `L` the Steinberg
+  line. Inertia acts nontrivially mod `ϖ` iff `m = 0`. The `χ̄³` lattice has `m ≥ 1` (its class is unramified, §3); by the
+  argument above the `χ̄⁻³` lattice is at the end `m = 0` of the ray.
+- **Expected class.** The `ω⁴`-part of the `q`-units of `K` (Kummer theory, `𝔽(ω⁻³) = μ_ℓ ⊗ ω⁻⁴`). The `q`-units form
+  `Ind_{⟨q⟩}^{Δ} 1` modulo units, which contains `ω^{±4}` iff `q⁴ ≡ 1 (mod ℓ)`. Not checked further (in particular, not the
+  condition at `ℓ`).
+- **Link to Billerey–Menares (necessity).** The same steps work for any even `k` with `ℓ > k + 1` at prime level `q`.
+  - If `q^k ≢ 1 (mod ℓ)`, the Frobenius criterion (§3, Lean) makes the `χ̄^{1−k}` class unramified at `q`. Steps 2–4 then give
+    `ℓ ∣ B_k`.
+  - Local matching at `q` (the Steinberg characters `μχ^{k/2}`, `μχ^{k/2−1}` against `{1, χ̄^{k−1}}`, cited) gives `q^k ≡ 1` or
+    `q^{k−2} ≡ 1`.
+  - Together: `q^k ≡ 1`, or `q^{k−2} ≡ 1` and `ℓ ∣ B_k`. That is the necessity half of Billerey–Menares' Theorem 1 (with
+    `ℓ ∣ num(B_k) ⟺ ℓ ∣ num(B_k/k)`, as `ℓ > k + 1`).
+  - Their own proof of necessity uses local characters and a constant-term computation (from a summary of the paper, not
+    checked against it). The route here is Ribet's 1976 argument at prime level, with Herbrand's theorem in place of the
+    constant term. We do not know whether it is written down; the link is that our Lean criterion is its local step.
+  - For `k = 4` no prime `ℓ ≥ 7` divides `B₄`, so `1 ⊕ χ̄³` at prime level `q` forces `q⁴ ≡ 1`, and then the `χ̄⁻³` class is
+    ramified at `q`.
 
 ## 4. Still open in step 3
 
-- **(b′) The `χ̄⁻³` class at `q`.** Decide whether it is ramified at `q`. That needs the position of the walk's line
-  relative to the Steinberg line. If ramified, the Selmer structure for that twist is relaxed at `q`, as for Mazur's Eisenstein
-  ideal at prime level.
+- **(b′) The `χ̄⁻³` class at `q`.** Settled in §3a: locally trivial iff unramified (Lean), and ramified (from cited FL and
+  Herbrand). So the Selmer structure for that twist is relaxed at `q`, as for Mazur's Eisenstein ideal at prime level. Still
+  open: the FL step in Lean (part of (c)), and identifying the class with the Kummer class of §3a.
 - **(c) At `ℓ`.**
   - The crystalline or Fontaine–Laffaille condition (`ℓ = 13 > 4`, `ℓ = 61`). This is the deep part.
   - Read TauCeti `NumberTheory/SerreWeight.lean` first.
@@ -122,6 +174,9 @@ In `GaloisSelmer/RibetLocal.lean` and `GaloisSelmer/RibetLocalGalois.lean`, stan
 - Harder: congruences of Eisenstein type in genus two.
 - Urban (2001), Bellaïche–Chenevier (2009), Skinner–Urban (2014).
 - `[memory]` for the section numbers.
+- Fontaine–Laffaille (1982), Herbrand (1932), Billerey–Menares (arXiv:1309.3717).
 - Our links:
   - the class is read off the walk's lattice, with no topology;
+  - the Frobenius criterion is the local step of a Galois-cohomology route to the necessity half of Billerey–Menares'
+    theorem (§3a);
   - the "sees `ρ` modulo `ϖ det P`" lemma replaces the usual compactness argument for continuity and for unramifiedness.

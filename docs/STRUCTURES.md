@@ -1365,6 +1365,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - At `q ∣ N` (5 Dec 2026): `GaloisSelmer/RibetLocal.lean` (`law_conj`, `law_eq_zero_of_frob`,
     `res_diag_eq_one_of_unipotent`, `ribet_class_unramified_at`) and `GaloisSelmer/RibetLocalGalois.lean`
     (`map_frob_conj_eq_pow`, `ribet_class_unramified_at_place`, `examples_at_level`, `ribet_class_unramified_outside_and_at`).
+  - Locally trivial iff unramified (5 Dec 2026): `GaloisSelmer/RibetLocalTrivial.lean` (`lawKernel`,
+    `law_vanish_inertia_iff_coboundary`, `resCocycle`, `ribet_class_res_eq_zero_iff_unramified`,
+    `ribet_class_res_eq_zero_at_place`, `not_dvd_bernoulli_four_num`).
 - **Statement.**
   - For `σ` with reduction `(ā b̄; 0 d̄)`, `b̄(gh) = ā(g)b̄(h) + b̄(g)d̄(h)`, so `c = b̄/d̄` is a 1-cocycle of `k(ā/d̄)`. It is a
     coboundary `ψx − x` exactly when `b̄ = −x(d̄ − ā)`, which is S73's `ResSplit` (1.44).
@@ -1378,8 +1381,16 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     Frobenius acts on it by `ψ(F)` (cocycle identity) and by `q` (tame relation). So it vanishes unless `ψ(Frob_q) = q`.
     For `1 ⊕ χ̄^{k−1}` at prime level `q`, with `ψ = χ̄^{−(k−1)}`, the exceptional case `q^{−(k−1)} = q` is `q^k ≡ 1`. That is
     Billerey–Menares' condition for the congruence to exist at level `q`.
+  - When `ψ(Frob_q) ≠ 1`, `H¹_ur(G_q, k(ψ)) = 0`: a cocycle vanishing on inertia is `d x` with `x = c(F)/(ψ(F) − 1)` on
+    `⟨F⟩ ⊔ I`, hence on its closure, which is `G_q`. So the restriction to `G_q` is zero iff the class is unramified at `q`.
+  - With Fontaine–Laffaille at `ℓ` and Herbrand's theorem (cited), the `χ̄^{1−k}` class unramified at `q` would give
+    `A(ω^{1−k}) ≠ 0`, so `ℓ ∣ B_k`. Hence: if `q^k ≢ 1` then `ℓ ∣ B_k`. With local matching at `q` this is the necessity half
+    of Billerey–Menares' theorem, by Ribet's 1976 argument at prime level (`docs/S74-GALOIS-SELMER.md` §3a). For `k = 4`,
+    `ℓ ∤ B₄`, so the `χ̄⁻³` class of `5.4.a.a` mod 13 and `11.4.a.a` mod 61 is ramified at `q`.
 - **Classical link.** The passage from a non-split extension to `H¹` and the unramified condition away from `ℓN` are
-  Ribet (1976) and standard since `[memory]`; see Bellaïche–Chenevier (2009) for higher rank. Our link: the walk's lattice
+  Ribet (1976) and standard since `[memory]`; see Bellaïche–Chenevier (2009) for higher rank. A link that reached a
+  classical result: the Frobenius criterion plus FL and Herbrand gives the necessity half of Billerey–Menares' Theorem 1
+  (their proof uses a constant term instead; whether this route is in the literature is not known to us). Our link: the walk's lattice
   (1.44) gives the class with an explicit depth `n = v(det P)`. So the field cut out by the class sits inside the field of
   `ρ mod ϖ^{n+1}`, a finite level read off from the walk rather than from compactness.
 - **Could parallel.**
