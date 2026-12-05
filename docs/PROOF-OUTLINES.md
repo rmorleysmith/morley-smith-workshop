@@ -6781,3 +6781,45 @@ triangular reduction with `χ` in the corner (`exists_triangular`). Full rank tr
 `b ↦ b·det(P)²` (`fullRank_conj`, through `adj(P)·P M adj(P)·P = det(P)²M`). Then
 `ribet_lemma_of_stable_line` gives both orders. Bellaïche's paper is
 Rend. Sem. Mat. Univ. Padova 109 (2003), 45–62 (checked on Numdam, 5 Dec 2026).
+
+### S73: Ribet's lemma for the Siegel parabolic (5 Dec 2026)
+
+The walk of the previous section, with matrices in place of numbers. Setting: `O` a DVR, `G` a
+monoid, `ρ : G → M_{n⊕m}(O)` with blocks `(A B; C D)` and `C̄ = 0`. For the symplectic case
+`n = m = l`, `ρᵀJρ = νJ` with `ν` unit valued, and `2 ≠ 0` in `k`.
+1. **The Riccati defect.** `R_M(Y) = B + AY − YD − YCY`. The graph of `Y` is `M`-stable iff
+   `R_M(Y) = 0`, the fixed-point equation of `Z ↦ (AZ + B)(CZ + D)⁻¹`. `R` is linear in `M`, and
+   `R_{(0 E; 0 0)} = E`.
+2. **The lattices `P = (ϖᵉ·1 Y; 0 1)`.** `P⁻¹MP = (A − YC, R/ϖᵉ; ϖᵉC, CY + D)`. It is integral iff
+   `ϖᵉ ∣ R_g(Y)` for every `g`. Its reduction keeps `C̄ = 0` and the diagonal blocks `Ā, D̄`.
+3. **Split ⇒ one step deeper.** Every complement of `kⁿ ⊕ 0` is a graph `graph X̄`. It is stable iff
+   `β̄ + Ā′X̄ − X̄D̄′ = 0` (a Sylvester equation). Then
+   `R(Y + ϖᵉX) = ϖᵉ(β + A′X − XD′) − ϖ²ᵉXCX`, which is divisible by `ϖᵉ⁺¹` since `ϖ ∣ C`.
+4. **The walk stops.** `ϖᵉ ∣ R_M(Y)` on the whole `O`-span of `ρ(G)`, so `ϖᵉ ∣ b` when
+   `b·(0 E_{ij}; 0 0)` lies in it. This is Ribet's lemma in block form.
+5. **Symplectic.**
+   - `PᵀJP = ϖᵉJ` iff `Yᵀ = Y`. Then `σ = P⁻¹ρP` satisfies `σᵀJσ = νJ`: cancel `ϖᵉ` in
+     `ϖᵉ·σᵀJσ = (Pσ)ᵀJ(Pσ) = (ρP)ᵀJ(ρP) = ν·ϖᵉJ`.
+   - The reduction satisfies `ĀᵀD̄ = D̄ᵀĀ = ν̄` and `D̄ᵀβ̄ = β̄ᵀD̄`. So if `X̄` solves step 3's equation,
+     so does `X̄ᵀ`: multiply `β̄ + ĀX̄ᵀ − X̄ᵀD̄` on the left by `D̄ᵀ` and use `β̄ᵀ = D̄ᵀX̄ᵀ − X̄ᵀĀᵀ`; `D̄ᵀ`
+     is invertible because `ν̄ ≠ 0`.
+   - `(X̄ + X̄ᵀ)/2` is then a symmetric solution. A fixed section of `O → k` lifts it to a symmetric
+     `X`, so `Y + ϖᵉX` stays symmetric.
+   - The walk through symmetric `Y` therefore stops only where no complement is stable at all.
+6. **Witness.** The Siegel congruence monoid `{M ∈ Sp₂ₗ(O) : C̄ = 0}` contains `1` and
+   `(1 E_{ii}; 0 1)`, so `b = 1` and `ν = 1`.
+
+Done in Lean, standard axioms only (`S73/SiegelWalk.lean`):
+- step 1: `riccati_eq_zero_iff`, `riccati_single`;
+- step 2: `conj_walkFun`, `walkRep`, `walkFun_blocks`;
+- step 3: `good_succ_of`, `good_succ`;
+- step 4: `pow_dvd_of_good`, `exists_good_not_split` (with a property `Q` carried along the walk),
+  `block_ribet`;
+- step 5: `latMat_symplectic`, `latMat_symplectic_iff`, `symplectic_of_conj`, `symplectic_blocks`,
+  `walkFun_reduced`, `transpose_solves`, `average_solves`, `symplectic_step`, `siegel_ribet`;
+- the span hypothesis from `K[ρ(G)] = M(K)`: `exists_smul_mem_span_of_span_eq_top` (any size),
+  `block_ribet_of_span_eq_top`, `siegel_ribet_of_span_eq_top`;
+- step 6: `siegelMonoid_hyps`, `siegel_ribet_witness`.
+
+Sudarshan (arXiv:2610.19434, abstract read) treats `GSp₂ₙ(ℤ_p)`, `p` odd, through the building, with
+extension graphs among multiplicity-free residual factors.

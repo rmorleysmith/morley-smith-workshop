@@ -1097,9 +1097,42 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - `Q_g` is the Möbius fixed-point equation. The same equation over `ℍ` gives the fixed points of
     elliptic and hyperbolic elements (S30, S56 orbifold points). Over `ℚ_p` its approximate roots are
     the tree's ends.
-  - In genus two (`Sp(4)`, S41/S42), the analogue for Lagrangian lattices would use the Plücker
-    coordinates of the line `(Y, 1)`: the fixed-point equation of `Z ↦ (AZ + B)(CZ + D)⁻¹`. That
-    would be a symplectic Ribet lemma, the subject of arXiv:2610.19434 (not read).
+  - In genus two (`Sp(4)`, S41/S42), the analogue for Lagrangian lattices uses the fixed-point
+    equation of `Z ↦ (AZ + B)(CZ + D)⁻¹`. Done in Lean: 1.45.
+
+### 1.45 The matrix Riccati defect: Ribet's walk for the Siegel parabolic (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/SiegelWalk.lean`: `riccati`, `riccati_eq_zero_iff`,
+  `block_ribet`, `latMat_symplectic`, `symplectic_of_conj`, `transpose_solves`, `symplectic_step`,
+  `siegel_ribet`, `siegel_ribet_of_span_eq_top`, `siegel_ribet_witness` (S73-PLAN §7.8).
+- **Statement.**
+  - For `M = (A B; C D)`, `R_M(Y) = B + AY − YD − YCY` vanishes iff the graph of `Y` is `M`-stable,
+    iff `Y` is a fixed point of Siegel's `Z ↦ (AZ + B)(CZ + D)⁻¹`. It is linear in `M`, and
+    `R_{(0 E; 0 0)} = E`. This is 1.44's defect quadratic with matrices in place of numbers.
+  - The lattice of `(ϖᵉ Y; 0 1)` is stable iff `ϖᵉ` divides every `R_g(Y)`. A split reduction (a
+    Sylvester equation) lets the approximation go one step deeper. A nonzero `b` with
+    `b·(0 E; 0 0)` in the span bounds the depth.
+  - In `GSp₂ₗ` the lattice is self-dual up to `ϖᵉ` iff `Y` is symmetric. Transposition of the
+    Sylvester equation is the symplectic orthogonal of a complement. With `2 ≠ 0` a complement can
+    be averaged to a Lagrangian one, so the walk stays among symmetric `Y`. It stops at a non-split
+    extension with the same Lagrangian sub and the same similitude factor.
+- **Classical link.**
+  - Siegel, *Symplectic geometry*, Amer. J. Math. 65 (1943): Lagrangian graphs and the Möbius
+    action.
+  - Bellaïche (2003): `GLₙ` through the building.
+  - Sudarshan, arXiv:2610.19434 (abstract read): `GSp₂ₙ(ℤ_p)`, `p` odd, extension graphs through the
+    building of `GSp₂ₙ(ℚ_p)`.
+  - Our link reaching the classical result: one matrix Riccati equation per group element carries
+    the walk. The symplectic condition enters only through `Yᵀ = Y` and the transpose symmetry of
+    the residual Sylvester equation.
+- **Could parallel.**
+  - Over `ℍ₂` the same equation gives the fixed points of `Sp₄(ℤ)` elements, and so the orbifold
+    points of the Siegel threefold (S41, S58). Over `ℚ_p` its approximate solutions are the ends of
+    the building seen from one apartment.
+  - The Klingen parabolic (`1 + 2 + 1`, Saito–Kurokawa shape) would need three blocks and two
+    coupled Riccati coordinates.
+  - The Lagrangian Plücker points of the key fact "genus two is orthogonal" (S41
+    `SymplecticOrthogonal`, S42 `WeightTwoPlucker`) are, on the open cell, the graphs with `Y = Yᵀ`.
 
 ## 2. Index of earlier key facts
 

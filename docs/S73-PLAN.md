@@ -498,5 +498,66 @@ that model from compactness and Hensel. For `ρ_f` the chain would be:
 
 Only steps 1 and 2 (and the profinite bookkeeping between them and §7.6) are outside this file.
 
-Not read: arXiv:2111.01559 (Ribet's lemma for `GL₂` modulo prime powers) and arXiv:2610.19434
-(symplectic extension graphs and Ribet's lemma).
+Abstracts read 5 Dec 2026, bodies not read: Ophir–Weiss, arXiv:2111.01559 (Res. Math. Sci. 11
+(2024), art. 9), an optimal Ribet lemma for `GL₂` modulo prime powers; Sudarshan, arXiv:2610.19434
+(§7.8).
+
+### 7.8 Genus two: Ribet's lemma for the Siegel parabolic (5 Dec 2026)
+
+`S73/SiegelWalk.lean`, standard axioms only. The walk of §7.7 with matrices in place of numbers.
+Blocks are taken over `n ⊕ m`, `M = (A B; C D)`, and the reduction is block upper triangular
+(`C̄ = 0`), so it has a sub of rank `|n|`. For `GSp₂ₗ` (`n = m = l`, `ρᵀJρ = νJ`) that sub is
+Lagrangian and the reduction lies in the Siegel parabolic.
+
+- **The Riccati defect** `R_M(Y) = B + AY − YD − YCY` (`riccati`). The graph of `Y`, the column span
+  of `(Y; 1)`, is `M`-stable iff `R_M(Y) = 0` (`riccati_eq_zero_iff`). Equivalently, `Y` is a fixed
+  point of Siegel's Möbius action `Z ↦ (AZ + B)(CZ + D)⁻¹`. `R` is linear in `M` and quadratic in `Y`
+  (a matrix Riccati equation). For `|n| = |m| = 1` it is the defect quadratic of §7.7, and
+  `R_{(0 E; 0 0)} = E` for every `Y`.
+- **The walk.** For `P = (ϖᵉ·1 Y; 0 1)` we have `P⁻¹MP = (A − YC, R/ϖᵉ; ϖᵉC, CY + D)`. The lattice
+  `P·O^{n⊕m}` is stable iff `ϖᵉ ∣ R_g(Y)` for every `g` (`Good`, `walkRep`, `conj_walkFun`).
+  - The reduction there splits iff some complement of the sub is stable. Every complement is a graph
+    `graph X̄`, and stability is the Sylvester equation `β̄ + Ā′X̄ − X̄D̄′ = 0` (`ResSplit`).
+  - If it splits, `R(Y + ϖᵉX) = ϖᵉ(β + A′X − XD′) − ϖ²ᵉXCX ≡ 0 (mod ϖᵉ⁺¹)`, using `C = ϖC₀`
+    (`good_succ_of`, `good_succ`).
+  - Linearity bounds the depth: `ϖᵉ ∣ b` whenever `b·(0 E_{ij}; 0 0)` lies in the `O`-span
+    (`pow_dvd_of_good`).
+  - Hence `block_ribet`: a non-split reduction with the same diagonal blocks.
+  - `block_ribet_of_span_eq_top` gets the span hypothesis from `K[ρ(G)] = M(K)`.
+- **Symplectic.** `P` is a similitude, with factor `ϖᵉ`, iff `Yᵀ = Y` (`latMat_symplectic`,
+  `latMat_symplectic_iff`; Lagrangian graphs are the symmetric matrices, as in Siegel's *Symplectic
+  geometry*, Amer. J. Math. 65 (1943)). Then the walk stays in `GSp₂ₗ(O)` with the same `ν` (`symplectic_of_conj`).
+  - The reduced walk satisfies `ĀᵀD̄ = D̄ᵀĀ = ν̄` and `D̄ᵀβ̄ = β̄ᵀD̄` (`walkFun_reduced`). These relations
+    make the Sylvester equation transpose invariant (`transpose_solves`): `graph X̄ᵀ` is the symplectic
+    orthogonal of `graph X̄`.
+  - For `2 ≠ 0` in `k`, the average `(X̄ + X̄ᵀ)/2` is a symmetric solution, that is, a Lagrangian stable
+    complement. It lifts to a symmetric matrix through a fixed section of `O → k` (`lift`,
+    `lift_transpose`).
+  - So the walk through symmetric `Y` continues while any complement is stable (`symplectic_step`).
+    It stops at a lattice that is self-dual up to `ϖᵉ`. There the reduction is a non-split
+    extension of the quotient (the `ν̄`-twisted dual of the sub) by the Lagrangian sub
+    (`siegel_ribet`, and `siegel_ribet_of_span_eq_top` for `ρ ⊗ K` absolutely irreducible).
+- **Witness.** The Siegel congruence monoid `{M ∈ Sp₂ₗ(O) : C̄ = 0}`, the monoid behind `Γ₀⁽ˡ⁾(ϖ)`,
+  satisfies every hypothesis with `ν = 1` and `b = 1`, since `(1 E_{ii}; 0 1)` lies in it
+  (`siegelMonoid_hyps`, `siegel_ribet_witness`).
+
+**Relation to the literature.**
+- Sudarshan, *Symplectic extension graphs and Ribet's lemma*, arXiv:2610.19434 (Oct 2026; abstract
+  read 5 Dec 2026, body not read). It treats `ρ : G → GSp₂ₙ(ℤ_p)` for `p` odd, irreducible and
+  residually multiplicity-free. Its graph has the residual factors as vertices and non-split
+  extensions realised by stable symplectic lattices as edges, and it finds paths in that graph
+  through the Bruhat–Tits building of `GSp₂ₙ(ℚ_p)`.
+- §7.8 is the two-block (Siegel) case written in matrices. It works over any DVR with `2 ≠ 0` in
+  `k` (the analogue of `p` odd), for any monoid, with no multiplicity condition, but for one
+  Lagrangian sub only.
+- Bellaïche (2003) is the `GLₙ` building argument (§7.7).
+- What exists: TauCeti has Ribet's `GL₂` form (`RibetLattice.lean`), `SymplecticMultiplier.lean`,
+  `SiegelTransvection.lean` and `TauCeti.GSp`, but no stable-lattice statement for `GSp`.
+  - Searched 5 Dec 2026: grep over TauCeti for `Ribet`, `Lagrangian`, `Riccati`, `Klingen`, `GSp` and
+    `Siegel parabolic`, and the `TauCeti/LinearAlgebra/Matrix/` listing.
+  - Also octo over Mathlib for a block or symplectic Ribet lemma (top hit
+    `SymplecticGroup.fromBlocks_mem_iff`).
+
+**Next shapes.** The Klingen parabolic stabilises an isotropic line, so the residual shape there is
+`1 + 2 + 1` and the walk would carry three blocks. That shape is the one met by Saito–Kurokawa-type
+congruences. Which parabolic carries the genus-two side of §7.4–§7.5 is not settled here.
