@@ -1898,7 +1898,7 @@ is the tool, then P2 and P3 together.
 **Not done.**
 - The `ℚ(i)` arithmetic function `(idA ⋆ chiIdA)⁴ ⋆ c²` and its `LSeries = LH2Gauss`. Note
   `h2Fun ⋆ h2TwFun ⋆ idA = (idA ⋆ chiIdA)⁴ ⋆ c² ⋆ chi0IdA` is ring algebra from `h2TwFun_eq`.
-- λ-ring axioms for products, which would make `σ` a ring map.
+- λ-ring axioms for products, which would make `σ` a ring map (on `ℤ[S]`: §8.14, `sigma`).
 - `x + [−1]x = V₂F₂x` for every `x ∈ W` (needs the Frobenius `F₂`).
 - Inertia at `2` in λ-terms (`λ²(V)^I = 3[2]` over `ℚ`, `4[2]` over `ℚ(i)`): stated by S62, not
   derived.
@@ -1907,3 +1907,87 @@ is the tool, then P2 and P3 together.
 option: genus two. `λ²` of the four Frobenius lines of an abelian surface splits off the
 polarisation line, leaving the five-dimensional piece of `Sp(4) ≅ Spin(3, 2)`, the "genus two is
 orthogonal" key fact, as a λ-ring identity.
+
+### 8.14 Genus two through `λ²`: `Sp(4)` against `SO(5)` in the line-monomial λ-ring (5 Dec 2026)
+
+The owner chose the genus-two option of §8.13 on 5 Dec 2026.
+
+**Scan (5 Dec 2026, listed).**
+- TauCeti `RingTheory/LambdaRing/` (listed: `Adams`, `Basic`, `Binomial`, `Gamma`,
+  `LocallyConstant`, `MonoidAlgebra`): `lambda_add`, `lambda_add_eq_add_sum`, `IsLine`,
+  `IsLine.lambda_eq_zero`, `IsLine.totalSeries_eq`, `coeff_totalSeries`. No lemma for `λ²(x + y)`
+  and nothing on `Sp(4)`, `GSp(4)` or exterior squares (grep `exterior|lambda 2`). Octo, "second
+  lambda operation of a sum": no relevant hit.
+- Corpus: grep `GSp4|Sp4|wedge2|exterior2` over `tau-track/` and `docs/` finds only
+  `S41/SymplecticOrthogonal.lean` (`wedge2`, `pI`, `pJ`, `J4`, `omega`, `IsSp`, `pf_act`,
+  `perpBasis`) and its docs. `S69/LocalRankin.lean`: `satake_product`. Hub is not read or imported.
+- PaperLib `NumberTheory/Automorphic/ExteriorStdPol4.lean` (read; no `sorry`, no axiom): the
+  matrix version on a field, `GSp4SatakeParam`, `similitudeChar`, `exterior2DiagMatrix`,
+  `standardEulerPoly`, `twistedExterior2Poly_eq_mul_standardEulerPoly`,
+  `boecherer_schmidt_standard_poly_eq`, `yoshida_standard_poly_factorization`,
+  `rankinSelbergPoly2`, `saitoKurokawaSatake`. Credited in the file header; the λ-ring and Witt
+  route below is ours.
+
+**Lean: `S73/GenusTwoLambda.lean`** (standard axioms, no `sorry`). `V = V₁ + V₂`,
+`V₁ = [a] + [a′]`, `V₂ = [b] + [b′]` with `aa′ = bb′ = q` (`spinor`); `W = [q] + V₁V₂`
+(`standard`).
+- *λ of a sum*: `lambda_two_add`, `λ²(x + y) = λ²x + xy + λ²y`, in any pre-λ-ring;
+  `lambda_succ_add_of_isLine`, `λᵏ⁺¹(l + y) = λᵏ⁺¹y + l·λᵏy`.
+- *The 4*: `lambda_two_spinor`, **`λ²V = [q] + W`**; `lambda_three_spinor`, `λ³V = [q]V`;
+  `lambda_four_spinor`, `λ⁴V = [q²]`; `lambda_spinor_of_five_le`, `λᵏV = 0` for `k ≥ 5`.
+- *The 5*: `lambda_two_standard`, **`λ²W = [q](V² − λ²V)`**; `standard_eq_spinor`, the four
+  eigenvalues `ab, a′b′, ab′, a′b` of `V₁V₂` pair off with products `q²`; so
+  `lambda_four_standard`, `λ⁴W = [q³]W`; `lambda_five_standard`, `λ⁵W = [q⁵]`;
+  `lambda_standard_of_six_le`.
+- *Euler factors*: `eulerFactor_spinor_eq`, `1 − a₁X + a₂X² − qa₁X³ + q²X⁴`;
+  `eulerFactor_standard_eq`, **`(1 − qX)(1 − (a₂ − 2q)X + (q(a₁² − 2a₂) + 2q²)X² − q²(a₂ − 2q)X³
+  + q⁴X⁴)`**; `eulerFactor_lambda_two_spinor`, `eulerFactor_lambda_two_spinor_eq`.
+- *Witt product*: `teichmuller_one`, `teichmullerHom`, **`sigma : ℤ[S] →+* W(S)`**,
+  `wittSeries_sigma`; `sigma_eq_map_toWitt`, `σ = ε ∘ λ_t`; `map_toWitt_mul`; `eulerFactor_mul`,
+  the Euler factor of a product is the Witt product; `eulerFactor_pair_mul` (through
+  `wittSeries_rankinSelberg`) and `eulerFactor_pair_mul_eq` (S69's `satake_product`).
+- *Lifts*: `eulerFactor_of_mul`, a line twist rescales `X`; `eulerFactor_standard_sk`
+  (Saito–Kurokawa); `eulerFactor_standard_eq_mul` (Yoshida); `H2_eq_genus_two` (P2 is
+  `V₁ = V₂`).
+- *Plücker (S41)*: `wedge2_diagonal`; `sum_of_wedge2_diagonal`, the eigenvalue class of `Λ²g` is
+  `λ²` of that of `g`; `trace_wedge2_diagonal`; `transpose_mul_J4_mul_diagonal`, `diag(d)` has
+  `dᵀJ₄d = qJ₄` iff `d₀d₂ = d₁d₃ = q`, the witness that the hypotheses describe the torus of
+  `GSp(4)`; `wedge2_diagonal_mulVec_omega`, `Λ²g ω = qω`.
+
+**Reading.**
+- *Genus two is orthogonal* (key fact), as λ-ring identities. The 4 of `Sp(4)` is the spinor of
+  `Spin(3, 2)`; `λ²` of it is the polarisation line `[q]`, which is S41's `ω`, plus the vector
+  representation `W` of `SO(3, 2)`. `λ³V = [q]V` is `V ≅ V^∨ ⊗ ν` (symplectic), `λ⁴W = [q³]W`
+  is `W ≅ W^∨ ⊗ ν²` (orthogonal), and the determinants are `ν²` and `ν⁵`.
+- *`B₂ = C₂`.* `λ²W = ν·Sym²V`: the adjoint of `so(5)` is the adjoint of `sp(4)`, ten
+  eigenvalues on each side.
+- *L-functions.* Andrianov's spinor factor is `E(V)`; the standard factor `E(W)` is a polynomial
+  in its coefficients `a₁, a₂, q` (classical, the formula PaperLib attributes to
+  Böcherer–Schmidt). For a Saito–Kurokawa lift of `f`, `V₁ = [p^{k−1}] + [p^{k−2}]` and
+  `E(W) = (1 − qX)L_p(f, p^{k−1}X)L_p(f, p^{k−2}X)`; for a Yoshida lift `E(W) = (1 − qX)RS(f × g)`.
+  These are in the arithmetic normalisation; divide the eigenvalues by `q` for the unitary one.
+- *Witt.* On `ℤ[S]`, `σ = ε ∘ λ_t` is a ring map: the λ-ring axiom `λ_t(xy) = λ_t(x) ⋆ λ_t(y)`
+  after evaluation, and the reason Rankin–Selberg is a Witt product (S57's
+  `wittSeries_rankinSelberg`). This settles §8.13's "λ-ring axioms for products" for the
+  line-monomial λ-ring.
+- *`E × E′`.* `H² = λ²(H¹(E) ⊕ H¹(E′)) = 2[p] + V₁V₂`: two Tate lines and the Rankin–Selberg
+  factor. For `E_i × E_ρ` this is the NS rank 2 and S69's `L(P)`; for `E × E` (P2) the 5 is
+  `[ab] + ([a] + [b])²`.
+- *Classical.* `Λ²(4) = 1 ⊕ 5` and `B₂ = C₂` (É. Cartan) `[memory]`; Andrianov's spinor
+  L-function (1974) `[memory]`; the L-functions of Saito–Kurokawa lifts (Andrianov, Maass, Zagier,
+  1979–81) and of Yoshida lifts (Yoshida 1980) `[memory]`; Teichmüller multiplicativity and
+  `W ≅ 1 + tA⟦t⟧` (Witt, Cartier).
+
+**Not done.**
+- `σ` a ring map for a general λ-ring (only `ℤ[S]`, through Teichmüller vectors).
+- Symplectic against orthogonal is not visible in eigenvalue classes alone (both pair
+  eigenvalues to the multiplier); S41's forms carry it. Only the diagonal torus is bridged, not
+  `Λ²g` for a general similitude `g`.
+- No Siegel eigenform's Hecke eigenvalues are fed in: S66's `χ₁₀` is a Saito–Kurokawa lift, but
+  Hub is not imported.
+
+**Next (proposal, not agreed).**
+- `Λ²g ω = ν(g)ω` for every similitude (`gᵀJ₄g = νJ₄`), extending S41's `act_omega`, so the
+  split `[q] + W` holds off the torus.
+- With the owner's leave to import Hub, `eulerFactor_standard_sk` at `χ₁₀`.
+- P4 (parity), P5 (ζ-values) and Home from §8.12.

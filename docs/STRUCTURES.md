@@ -1764,6 +1764,51 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *§8.12:* complex conjugation on eigenvalues and `L ↦ L⁻¹` on `K(ℂP^{2n+1})` are the same
     λ-involution, in arithmetic and unitary normalisation.
 
+### 1.60 Genus two through `λ²`: `Λ²(4) = 1 ⊕ 5`, `B₂ = C₂`, and Euler factors of lifts (5 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/GenusTwoLambda.lean` (S73-PLAN §8.14):
+  - `lambda_two_add`, `lambda_succ_add_of_isLine` (any pre-λ-ring);
+  - `lambda_two_spinor`, `lambda_three_spinor`, `lambda_four_spinor`, `lambda_spinor_of_five_le`;
+  - `lambda_two_standard`, `standard_eq_spinor`, `lambda_four_standard`, `lambda_five_standard`,
+    `lambda_standard_of_six_le`;
+  - `eulerFactor_spinor_eq`, `eulerFactor_standard_eq`, `eulerFactor_lambda_two_spinor_eq`;
+  - `sigma`, `wittSeries_sigma`, `sigma_eq_map_toWitt`, `map_toWitt_mul`, `eulerFactor_mul`,
+    `eulerFactor_pair_mul`, `eulerFactor_pair_mul_eq`;
+  - `eulerFactor_of_mul`, `eulerFactor_standard_sk`, `eulerFactor_standard_eq_mul`,
+    `H2_eq_genus_two`;
+  - `wedge2_diagonal`, `sum_of_wedge2_diagonal`, `trace_wedge2_diagonal`,
+    `transpose_mul_J4_mul_diagonal`, `wedge2_diagonal_mulVec_omega`.
+- **Statement.**
+  - For `V = ([a] + [a′]) + ([b] + [b′])` in `ℤ[S]` with `aa′ = bb′ = q`: `λ²V = [q] + W`,
+    `W = [q] + V₁V₂`; `λ³V = [q]V`, `λ⁴V = [q²]`; `λ²W = [q](V² − λ²V)`, `λ⁴W = [q³]W`,
+    `λ⁵W = [q⁵]`.
+  - `E(V) = 1 − a₁X + a₂X² − qa₁X³ + q²X⁴` and
+    `E(W) = (1 − qX)(1 − (a₂ − 2q)X + (q(a₁² − 2a₂) + 2q²)X² − q²(a₂ − 2q)X³ + q⁴X⁴)`.
+  - `σ : ℤ[S] →+* W(S)`, `[s] ↦ [s]_W`, equals `ε ∘ λ_t`, and `E(zw) = E(σz · σw)`.
+  - `E([r]z)(X) = E(z)(rX)`; Saito–Kurokawa `E(W) = (1 − qX)L_p(f, p^{k−1}X)L_p(f, p^{k−2}X)`;
+    Yoshida `E(W) = (1 − qX)RS(f × g)`; `E × E′`: `E(H²) = (1 − qX)²RS`.
+  - S41: for diagonal `g`, the eigenvalue class of `Λ²g` is `λ²` of that of `g`;
+    `diag(d)ᵀJ₄diag(d) = qJ₄` iff `d₀d₂ = d₁d₃ = q`, and then `Λ²g ω = qω`.
+- **Classical link.** Our links reaching classical results:
+  - `Λ²(4) = 1 ⊕ 5` for `Sp(4)` and the coincidence `B₂ = C₂` (É. Cartan) `[memory]`, here
+    `λ²V = [q] + W` and `λ²W = ν·Sym²V`.
+  - Andrianov's spinor factor (1974) and the standard factor in its coefficients, the formula
+    PaperLib's `ExteriorStdPol4` attributes to Böcherer–Schmidt `[memory]`.
+  - The L-functions of Saito–Kurokawa lifts (Andrianov, Maass, Zagier) and Yoshida lifts
+    (Yoshida 1980) `[memory]`.
+  - Rankin–Selberg as the Witt product (S57) now follows from `σ` being a ring map.
+  - Our route: λ-ring identities on eigenvalue classes, Witt vectors for products, and the
+    extension principle (1.59) for twists. PaperLib has the matrix version on a field.
+- **Could parallel.**
+  - *Genus two is orthogonal* (key fact): the 4 is the spinor and the 5 the vector of
+    `Spin(3, 2)`; S41's `ω` is the line `[q]` and its `perpBasis` spans `W`.
+  - *Four curves* (key fact): P2's `H²(E × E)` is the case `V₁ = V₂`, with
+    `W = [ab] + ([a] + [b])²`.
+  - *The split* (key fact): the Tate lines `[q]` sit on the diagonal, and the transcendental
+    part is the cross term `V₁V₂`, a Rankin–Selberg (`Hom`) factor.
+  - *S66*: `χ₁₀` is a Saito–Kurokawa lift; its standard factor would be
+    `eulerFactor_standard_sk`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

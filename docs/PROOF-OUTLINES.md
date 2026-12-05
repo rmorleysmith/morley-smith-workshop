@@ -7561,6 +7561,37 @@ Done in Lean: all of the above, named in STRUCTURES 1.57.
 
 Done in Lean: all of the above, named in STRUCTURES 1.58–1.59.
 
+## S73 round 4: genus two through `λ²` (5 Dec 2026)
+
+`S73/GenusTwoLambda.lean`, S73-PLAN §8.14, STRUCTURES 1.60.
+
+1. **`λ²` of a sum.** `λ²(x + y) = Σ_{i+j=2} λⁱx λʲy`: expand the antidiagonal, `λ⁰ = 1`,
+   `λ¹ = id`. Adding a line `l`: `λ_t(l + y) = (1 + lt)λ_t(y)`, read off the coefficient of
+   `t^{k+1}`.
+2. **`λ²V`.** `λ²(V₁ + V₂) = λ²V₁ + V₁V₂ + λ²V₂` and `λ²([a] + [a′]) = [aa′] = [q]`.
+3. **`λ³V`, `λ⁴V`, rank.** Expand `λᵏ(V₁ + V₂)` over the antidiagonal; `λⁱV₁ = 0` for `i ≥ 3`
+   (each term has a `λ^{≥2}` of a line). For `k = 3`: `V₁[q] + [q]V₂`; for `k = 4`: `[q][q]`.
+4. **`λ²W`.** `W = [q] + [ab] + [ab′] + [a′b] + [a′b′]`; `λ²` of five lines is `e₂`. Put
+   `q = aa′`: what remains is `(A² + A′²)(BB′ − AA′)` in `ℤ[S]` (`linear_combination`, coefficient
+   from sympy, exact division by `BB′ − AA′`).
+5. **`λ⁴W`, `λ⁵W`.** `V₁V₂ = ([ab] + [a′b′]) + ([ab′] + [a′b])` has pairs with products `q²`, so
+   steps 2–3 apply with `q²`; then step 1 adds the line `[q]`.
+6. **Euler factors.** `E` turns sums into products and `E[s] = 1 − sX`. The spinor and standard
+   formulas: put `q = aa′` and divide the difference by `bb′ − aa′` (one `linear_combination` each,
+   quotients from sympy).
+7. **`σ`.** `MonoidAlgebra.lift` of `s ↦ [s]_W` (a monoid map by `teichmuller_mul`,
+   `teichmuller_one`) is a ring map. `E(σz)` and `E(z)` agree on `[s]`
+   (`wittSeries_teichmuller`), hence everywhere by the extension principle; `E` is injective on
+   `W`, so `σ = ε ∘ λ_t`.
+8. **Twist and lifts.** `E([r]z) = rescale_r E(z)`: extension principle, generator
+   `1 − rsX`. Saito–Kurokawa and Yoshida: expand `W`, apply the twist and `E` of a sum.
+9. **S41.** `Λ²diag(d)` entry by entry (`fin_cases`, 36 cases): the minor is `d_{pI}d_{pJ}` on
+   the diagonal and `0` off it. Sum the six lines and compare with step 1 thrice.
+   `diag(d)ᵀJ₄diag(d)` has entries `±dᵢdⱼ` at `(0, 2)`, `(1, 3)` and their transposes; `ω` lives at Plücker indices
+   `1 = (0, 2)` and `4 = (1, 3)`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.60.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
