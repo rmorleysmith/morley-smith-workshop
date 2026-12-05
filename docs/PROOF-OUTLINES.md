@@ -6584,6 +6584,52 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
       - `linarith` for `Re(pq) > 0` needs the upper bound `p.im·q.im ≤ |p.im|·|q.im|` (`le_abs_self`), not
         `neg_abs_le`.
 
+44. The image at odd squarefree index (`Siegel/PlusSpaceLevelSqfree.lean`, `Siegel/PlusSpaceLevelConverse.lean`,
+    `Siegel/PlusSpaceLevelImage.lean`; 5 Dec 2026, pushed f95ba28; GENUS-TWO-GOALS P2 stage 4 (i), STRUCTURES 1.43).
+    - Plan: make every step of entries 42–43 index-free except the rank lemma, prove the rank lemma at odd
+      squarefree `N` for an `X` that depends only on `μ² mod 4N`, and show the defect has that property.
+      1. Root count: `m(r) = #{ν mod 2N : ν² ≡ r² (4N)}` (`rootCount`, a sum of indicators over `ZMod (2N)`);
+         `rootCount_of_prime` gives `1` or `2` at prime `N`; `rootCount_congr` (depends on `r² mod 4N`);
+         `‖m(r)‖ ≥ 1` (`r mod 2N` is a root, `dvd_val_intCast_sq_sub`). Then `Σ_{μ² ≡ −D} 1/m(μ) = 1` at every `N`:
+         every `μ` of the class has `m(μ) = m(μ₀)`, the class size (`sum_inv_rootCount`), so `qser_add_div`,
+         `sum_phase4N_sDefect` and `cStar_jcLevel` lose their primality hypothesis.
+      2. Unit frequencies see squares (`eq_zero_of_sum_exp_coprime`), strong induction on `N`, `p = minFac N`,
+         `N = pM`: for `a ∈ ℤ` put `F_a(t) = Σ_{j < p} [p ∣ t + jM − a] F(t + jM)` (`M`-periodic, supported on squares
+         mod `M`). Frequencies `xM + yp` (`0 < x < p`, `y` prime to `M`) are prime to `N`; summing them against
+         `e(−xa/p)` over `x < p` gives `p·A(a) = K` with `A(a) = Σ_{s ≡ a (p)} F(s)e(ys/M)` and `K` the missing
+         `x = 0` term, independent of `a`; a nonsquare `b` mod `p` gives `A(b) = 0`, so `K = 0`. Then
+         `Σ_{t < M} F_a(t)e(yt/M) = A(a)` by `Σ_{s < Mp} = Σ_{j < p}Σ_{t < M}` (`sum_range_mul_split`), and the
+         induction hypothesis kills `F_a`. Finally `F(s) = F_s(s)` (only `j = 0` survives: `p ∤ jM`).
+      3. Rank lemma (`eq_zero_of_sum_phase4N_sqfree`): the relations at `a = N + 4w` and `a + 2N` (both prime to
+         `4N` when `w` is prime to `N`) split off the parity class of `β` (as in entry 42) and factor as
+         `e(−μ²/4)·e(−wμ²/N)`. So `F(s) = Σ_{μ² ≡ s (N)} e(−Nμ²/4N)X_p(μ)` satisfies step 2 (one `s < N` per `μ`,
+         `s = μ² mod N`). At `s = β²`, every surviving `μ` has `4N ∣ μ² − β²`, so `X(μ) = X(β)`: `F(β²)` is a
+         positive count times `e(−Nβ²/4N)X(β)`.
+      4. Square roots differ by a unit (`exists_sq_one_of_sq_eq`): `a = gcd(μ' − μ, N)`, `N = ab`, `(a, b) = 1`
+         (squarefree), `b ∣ μ' + μ` (`gcd(b, (μ' − μ)/a) = 1` because `a·g` divides `gcd(μ' − μ, N) = a`), and
+         `ε = wb − 2au` from `u·2a + w·b = 1`: `ε² − 1 = −8Nuw`, `μ' − εμ` divisible by `2a` and by `b`.
+      5. `sDefect_congr`: reindex `Σ_ν` by the unit `ε` (`Equiv.sum_comp u.mulLeft`); `h_{εν} = h_ν`
+         (`hComp_congr`, from `levelPart_congr`) and `e(2μ'(εν)/4N) = e(2μν/4N)`, both by explicit
+         `linear_combination` witnesses.
+      6. The chain hypothesis becomes `N = 2 ∨ (Odd N ∧ Squarefree N)` (`two_or_odd_sqfree_of_prime` for prime
+         `N`). Image forms have discriminant-only coefficients (`jcLevel_disc`); injectivity on such forms at
+         any `N` (`cStar_eq_rootCount_mul_of_disc`, `toFun_eq_of_cStar_eq_of_disc`).
+    - Calibration: `scripts/numerics/s72_plus_space_composite.py` (exact: `dim J^W = rank h(J^W) = dim S⁺ =`
+      joint rank, `rank h(J) = rank h(J^W)`, for `N = 4, 6, 8, 9, 10, 12, 15`). A first run compared `h` beyond
+      the coefficient window (`D` up to `4N(Q − 1)` needs `n ≤ Q − 1 + N/4`) and showed false mismatches at
+      `N = 9, 10, 12`; the window `D ≤ 4NQ − N²` fixed it.
+    - Open: even composite `N` (the `N = 2` gap sits at the prime `2`, tensored with the odd part; the `T`-trick
+      would need the odd part's Weil matrices); non-squarefree `N` (a class of `μ² mod 4N` holds several
+      `W`-orbits, e.g. `{3, 15}` and `{9}` at `N = 9`, and the inverse must separate them through the `S`-law).
+    - Pitfalls:
+      - `rw` of a divisibility inside `if` fails on the `Decidable` instance (motive not type correct);
+        `simp only [the iff]` works.
+      - `simp` turns `((μ.val : ℕ) : ℤ)` into `μ.cast`, after which hypotheses about `μ.val` no longer match;
+        use `simp only` with explicit lemmas.
+      - `Int.dvd_sub_of_emod_eq` is not in this Mathlib; `⟨x / N, by rw [Int.emod_def]; ring⟩`.
+      - `(⟨2, by ring⟩ : a ∣ b).trans` fails (`Exists.trans`); use `dvd_trans ⟨2, by ring⟩ h`.
+      - `congr 2` on the unfolded defect timed out; prove the sum equality as a `have` and `rw` it.
+
 ## S73 (b): dyadic shell model — energy identity and the moment blow-up step (4 Dec 2026)
 
 File `tau-track/TauTrack/S73/DyadicShell.lean`. Model (Desnyansky–Novikov / Katz–Pavlović /

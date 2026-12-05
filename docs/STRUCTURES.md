@@ -1025,7 +1025,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `Siegel/PlusSpaceLevelRank.lean`, `Siegel/PlusSpaceLevelImage.lean` (5 Dec 2026): `eq_zero_of_sum_phase4N`,
   `cpow_eq_gauss4N_mul_thetaAutomorphy`, `sum_phase4N_sDefect`, `hComp_two_S_add`, `cpow_half_mul_cpow_half_two`,
   `hComp_S`, `toJacobiForm`, `exists_jacobiForm_of_plusCuspFormLevel`, `toPlusCuspFormLevel_toJacobiForm_coeff`,
-  `toJacobiForm_toPlusCuspFormLevel`.
+  `toJacobiForm_toPlusCuspFormLevel`. `Siegel/PlusSpaceLevelSqfree.lean` (5 Dec 2026): `eq_zero_of_sum_exp_coprime`,
+  `exists_sq_one_of_sq_eq`, `eq_zero_of_sum_phase4N_sqfree`; with `rootCount_of_prime`,
+  `toFun_eq_of_cStar_eq_of_disc`, `sDefect_congr`, `jcLevel_disc`, `toJacobiForm_toPlusCuspFormLevel_of_disc`.
 - **Statement.**
   - `HalfIntegralLaw L n χ f`: `f(γz) = χ(d) j(γ, z)^n f(z)` on `Γ₀(L)`, with `j` the theta multiplier. Weight is
     `n/2`. Exponents add and characters multiply; sums with the same `(L, n, χ)` stay; `L ∣ L′` passes to `Γ₀(L′)`.
@@ -1071,6 +1073,15 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     supplied by a nonsquare. At `N = 2` the rank lemma is false and the `T`-laws supply the missing `S`-law of
     `h₀ + h₂`, through `TST⁻¹ ∈ Γ⁰(2)` and a branch identity for `(−4iτ)^{1/2}`. We have not checked whether Kim or
     Cho–Choie treat `N = 2`.
+  - The image at odd squarefree index (Lean, 5 Dec 2026): `J^{W,cusp}_{k,N} ≅ S⁺_{k−½}(Γ₀(4N))`, `W` the forms with
+    discriminant-only coefficients (for squarefree `N`, the forms fixed by the involutions `W_d`, `d ‖ N`, of
+    Eichler–Zagier §5 and Skoruppa–Zagier (1988) `[memory]`). We have not located this exact statement in the
+    literature; it sits beside Skoruppa–Zagier's `J_{k,m} ≅ M⁻_{2k−2}(m)` and Kohnen's plus space at level `4N`
+    (1982), whose plus condition is only at `2` `[memory, not source-checked]`. Our links: the rank lemma at
+    squarefree `N` is the prime case over each prime factor, done by induction with the same missing-relation
+    trick (no tensor products, no Ramanujan sums); the defect is a class function because square roots mod `4N`
+    differ by a unit `ε` with `ε² ≡ 1`, which is the Atkin–Lehner involution `W_a`, `a = gcd(μ' − μ, N)`. Exact
+    numerics show the isomorphism also at `N = 4, 6, 8, 9, 10, 12` (not in Lean).
 - **Could parallel.**
   - The monoid is the half-integral analogue of the eta monoid (key fact, 1 Dec 2026). Integral weight is the
     sub-monoid of even `n`. The square law is the map `n ↦ n + 2` given by multiplying by `θ²`, which is
