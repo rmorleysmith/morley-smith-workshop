@@ -1371,6 +1371,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - At `ℓ` (5 Dec 2026): `GaloisSelmer/RibetOrdinary.lean` (`exists_eq_pow_smul_primitive`, `resSplit_of_eigenvector`,
     `ribet_class_res_eq_zero_of_eigenline`), `GaloisSelmer/OrdinaryExamples.lean` (`five_four_ordinary`,
     `eleven_four_ordinary`), `GaloisSelmer/FLSplit.lean` (`exists_comp_eq_id_of_ker_le_fil`, `not_exists_comp_eq_id_peu`).
+  - The FL functor in rank one (5 Dec 2026): `GaloisSelmer/FLRankOne.lean` (`flPeriod`, `flPeriodHom`, `homRankOneEquiv`,
+    `IsTamePeriod.mem_rankOne_iff`, `hom_rankOne_inertia`, `hom_rankOne_frob`, `hom_rankOne_eq_smul`,
+    `isTamePeriod_adjoinRoot`, `flRankOne_adjoinRoot`, `exists_hom_rankOne_zmod`).
 - **Statement.**
   - For `σ` with reduction `(ā b̄; 0 d̄)`, `b̄(gh) = ā(g)b̄(h) + b̄(g)d̄(h)`, so `c = b̄/d̄` is a 1-cocycle of `k(ā/d̄)`. It is a
     coboundary `ψx − x` exactly when `b̄ = −x(d̄ − ā)`, which is S73's `ResSplit` (1.44).
@@ -1394,12 +1397,19 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `b̄ = x(d̄ − ā)`. The ordinary line of `ρ` (inertia by `χ^{k−1}`) is carried to the walk's lattice by `adj P`. On the
     Fontaine–Laffaille side the same asymmetry is a jump count: an extension whose kernel has all jumps above the quotient's
     splits (the defect lands where `φ^b = ϖφ^{b+1}` vanishes), and the other orientation carries the peu ramifié line.
+  - The period object of that functor, mod `p`, is ring theory: on an `𝔽_p`-algebra with `π^{p−1} = 0`, `Fil^i = π^i R`
+    and `φ_i(π^i y) = (−1)^i π^i y^p` (that is `p^{−i}φ` read through `π^{p−1} = −p`). On the rank-one object of jump `j`
+    with `φ^j = u`, `Hom` is `{c π^j : c^p = (−1)^j u c}`, a line over `𝔽_p`. Inertia `π ↦ ζπ` acts by `ζ^j` and Frobenius
+    by `(−1)^j u`. So the rule "jump `j` ↔ `ω^j`" used in the previous bullet is a theorem on the tame period
+    `k[π]/(π^{p−1})`; its comparison with `A_cris` and with `O_{K̄}/p` is cited.
 - **Classical link.** The passage from a non-split extension to `H¹` and the unramified condition away from `ℓN` are
   Ribet (1976) and standard since `[memory]`; see Bellaïche–Chenevier (2009) for higher rank. A link that reached a
   classical result: the Frobenius criterion plus FL and Herbrand gives the necessity half of Billerey–Menares' Theorem 1
   (their proof uses a constant term instead; whether this route is in the literature is not known to us). Our link: the walk's lattice
   (1.44) gives the class with an explicit depth `n = v(det P)`. So the field cut out by the class sits inside the field of
-  `ρ mod ϖ^{n+1}`, a finite level read off from the walk rather than from compactness.
+  `ρ mod ϖ^{n+1}`, a finite level read off from the walk rather than from compactness. The rank-one value of the
+  Fontaine–Laffaille functor is theirs (1982); `ω` through `(−p)^{1/(p−1)}` is Serre's fundamental character of level 1
+  (1972). Our link reaches it on TauCeti's category through the tame period alone, with no `A_cris`.
 - **Could parallel.**
   - The same reading for the `GSp₄` walks (1.45–1.48): the off-diagonal block of a non-split Klingen or Siegel lattice
     should be a cocycle with values in `Hom` between the Levi blocks. That is the shape of the genus-two Selmer classes of

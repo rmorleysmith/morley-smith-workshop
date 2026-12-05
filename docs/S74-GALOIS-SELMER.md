@@ -179,14 +179,61 @@ Two routes, both in Lean on our side, each with one cited input.
 - **The `χ̄³` class at `ℓ`** is not constrained by either route: its sub character agrees with the ordinary line on inertia, and
   its FL orientation is the non-split one.
 
+## 3c. Step 3 (c′): the FL functor in rank one. Done 5 Dec 2026 on a tame period
+
+`GaloisSelmer/FLRankOne.lean`, on TauCeti's `FilteredFrobeniusModule` over `(𝔽_p, id, 0)`. Fontaine–Laffaille's
+contravariant functor is `T*(M) = Hom_{Fil,φ}(M, A)` for a period object `A` with a Galois action. We build `A` from
+ring theory alone and compute `T*` on every rank-one object.
+
+- **The period object** (`flPeriod π hπ`). For an `𝔽_p`-algebra `R` and `π ∈ R` with `π^{p−1} = 0`:
+  - `Fil^i = π^{max(i,0)} R`;
+  - `φ_i(π^i y) = (−1)^i π^i y^p` for `i ≥ 0`, and `φ_i = 0` for `i < 0`.
+
+  This is `φ_i = p^{−i} φ` read through `π^{p−1} = −p`. It is well defined because `π^i(y − y′) = 0` gives
+  `π^i(y − y′)^p = 0` (`frobDiv_pow_mul`). The axiom `φ_i = 0 · φ_{i+1}` on `Fil^{i+1}` holds because `π^{i+1+p−1} = 0`.
+- **Galois action** (`flPeriodHom`). A ring endomorphism with `g π = c π`, `c ∈ 𝔽_p`, is an endomorphism of `A`, since
+  `c^p = c`. Postcomposition then acts on `T*(M)`.
+- **Morphisms out of rank one** (`homRankOneEquiv`). Let `M_j(u)` be the object `concentrated 0 (u · id) j`. For any `E`,
+  maps `M_j(u) ⟶ E` are the `x ∈ Fil^j E` with `φ_j x = u x`. Below `j` the conditions are automatic, since
+  `φ_i = 0 · φ_{i+1}`.
+- **Tame periods** (`IsTamePeriod p ι π`). `R` is spanned over a field `k` by `1` and `π R`, with `π^{p−1} = 0`, and no
+  nonzero scalar kills `π^{p−2}`. For `u ≠ 0` and `0 ≤ j ≤ p − 2`:
+  - `mem_rankOne_iff`, `hom_rankOne_iff`: `T*(M_j(u)) = {c π^j : c^p = (−1)^j u c}`. Write `x = π^j(a + π z)`. Then
+    `y^p = a^p` (as `π^p = 0`). Multiplying the equation by `π^{p−2−j}` forces `(−1)^j a^p = u a`, and then `π^{j+1} z = 0`.
+  - `hom_rankOne_eq_smul`: the dimension is at most one. The ratio of two solutions satisfies `λ^p = λ`, so `λ ∈ 𝔽_p`
+    (Mathlib's `Subfield.mem_bot_iff_pow_eq_self`).
+  - `exists_hom_rankOne_ne_zero_of_isAlgClosed`: the dimension is exactly one when `k` is algebraically closed. Take
+    `c^{p−1} = (−1)^j u`.
+  - **`hom_rankOne_inertia`**: if `g` fixes `k` and sends `π ↦ ζπ`, it acts on `T*(M_j(u))` by `ζ^j`.
+  - **`hom_rankOne_frob`**: if `g` fixes `π` and acts on `k` by `a ↦ a^p`, it acts by `(−1)^j u`.
+- **The model** (`isTamePeriod_adjoinRoot`). The model is `k[π]/(π^{p−1})`, built with `AdjoinRoot`.
+  - Its inertia `tamePeriodInertia ζ` and Frobenius `tamePeriodFrob` come from `AdjoinRoot.lift`.
+  - `flRankOne_adjoinRoot` collects the four statements for algebraically closed `k`. The rank-one object of jump `j`
+    goes to `ω^j ⊗ unr((−1)^j u)`.
+  - `exists_hom_rankOne_zmod`: over `𝔽_p` with `u = (−1)^j`, `π^j` is a nonzero vector.
+- **Cited bridge to `G_{ℚ_p}`.**
+  - Take `π = (−p)^{1/(p−1)}`. Then `O_{ℚ_p^{ur}(π)}/p = k̄[π]/(π^{p−1})`.
+  - Inertia acts by `σ(π) = ζ(σ)π`, where `ζ(σ)` is TauCeti's `inertiaKummerCharacter (p − 1) _ (−p)`
+    (`coe_inertiaKummerCharacter_apply`). Its reduction is `ω(σ)` (Serre 1972, the fundamental character of level 1).
+  - Two things are cited, not formalised: that identification, and the agreement of `Hom(−, A)` with Fontaine–Laffaille's
+    `A_cris` functor on rank-one objects.
+- **Not seen.** The tame model sees only tame inertia. It cannot detect the wild (peu ramifié) rank-two extensions that
+  `not_exists_comp_eq_id_peu` describes on the module side.
+- **Link.** The FL splitting lemma (§3b) is stated in jumps. Its Galois reading (sub `1`, quotient `ω^j`) used the cited rule
+  "jump `j` ↔ `ω^j`". That rule is now a theorem on our period object; only the comparison with `A_cris` is still cited.
+
 ## 4. Still open in step 3
 
 - **(b′) The `χ̄⁻³` class at `q`.** Settled in §3a: locally trivial iff unramified (Lean), and ramified (from cited FL and
   Herbrand). So the Selmer structure for that twist is relaxed at `q`, as for Mazur's Eisenstein ideal at prime level. Still
   open: the FL step in Lean (part of (c)), and identifying the class with the Kummer class of §3a.
 - **(c) At `ℓ`.** Done for the `χ̄⁻³` class (§3b), under the cited ordinary shape or the cited FL functor. Still open:
-  - the FL realization functor itself (rank one first: `concentrated` of jump `j` ↦ `ω^j`), which needs `A_cris/ℓ` or a
-    substitute; TauCeti's `SerreWeight.lean` is combinatorial (no Galois input);
+  - the FL realization functor in rank one is done on a tame period (§3c), as is "jump `j` ↦ `ω^j ⊗ unr((−1)^j u)`".
+    Still open:
+    - higher rank and exactness, which need the wild part of `O_{K̄}/p` (or `A_cris/ℓ`);
+    - the comparison of the tame period with `O_{K̄}/p` as `G_{ℚ_p}`-modules.
+
+    TauCeti's `SerreWeight.lean` is combinatorial (no Galois input);
   - the local condition for the `χ̄³` class (peu ramifié or not).
 - **(d) Continuous cohomology.**
   - Put the class into TauCeti's `ContinuousCohomology`, so that `finite_H1_galoisGroupS` applies.
@@ -209,9 +256,11 @@ Two routes, both in Lean on our side, each with one cited input.
 - Harder: congruences of Eisenstein type in genus two.
 - Urban (2001), Bellaïche–Chenevier (2009), Skinner–Urban (2014).
 - `[memory]` for the section numbers.
-- Fontaine–Laffaille (1982), Herbrand (1932), Billerey–Menares (arXiv:1309.3717).
+- Fontaine–Laffaille (1982), Herbrand (1932), Billerey–Menares (arXiv:1309.3717), Serre (1972, fundamental characters).
 - Our links:
   - the class is read off the walk's lattice, with no topology;
   - the Frobenius criterion is the local step of a Galois-cohomology route to the necessity half of Billerey–Menares'
     theorem (§3a);
   - the "sees `ρ` modulo `ϖ det P`" lemma replaces the usual compactness argument for continuity and for unramifiedness.
+  - the rank-one value of the Fontaine–Laffaille functor (jump `j` ↦ `ω^j ⊗ unr((−1)^j u)`, classical) is reached on TauCeti's
+    category through a ring-theoretic tame period `k[π]/(π^{p−1})`, without `A_cris` (§3c).

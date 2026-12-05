@@ -7474,6 +7474,23 @@ Done in Lean: all of the above, named in STRUCTURES 1.53.
     (both sides `ϖ • _ = 0`), `= b`, and `> b` (`x = 0`).
 21. **Peu ramifié witness.** A section `s` sends `1` into `Fil^1 = W e₂` with second entry `1`, so `s 1 = e₂`;
     `hom_phi` in degree `1` gives `s 1 = φ^1(s 1) = y e₁ + e₂`, so `y = 0`.
+22. **The period object** (`FLRankOne.lean`). `frobDiv π n x` picks `y` with `π^n y = x` (choice) and returns
+    `(−1)^n π^n y^p`. It is independent of `y`: `π^n(y − y′) = 0` gives `π^n(y − y′)^p = 0` (one factor suffices), and
+    `sub_pow_char`. Additivity and `𝔽_p`-linearity: `add_pow_char`, `smul_pow`, `ZMod.pow_card`. The axiom
+    `φ_i = 0 · φ_{i+1}`: `φ_i(π^{i+1} w) = (−1)^i π^i π^p w^p` and `π^{i+p} = 0` (`linear_combination`).
+23. **Galois endomorphisms.** If `g π = cπ`, then `g(π^i y) = π^i (c^i g y)` and `(c^i)^p = c^i`, so
+    `g ∘ φ_i = φ_i ∘ g`. `g` is `𝔽_p`-linear because ring maps out of `ZMod p` are unique (`Subsingleton`).
+24. **Hom out of rank one.** `f ↦ f 1`; inverse `toSpanSingleton x`. Degree `i < j`: `φ_i = 0 · φ_{i+1}` on both sides.
+    Degree `j`: `φ_j(a x) = a u x`. Degree `i > j`: `a = 0`.
+25. **The rank-one equation.** `x = π^j(ι a + πz)`, `(ι a + πz)^p = ι a^p` (`π^p = 0`). Multiply
+    `(−1)^j π^j ι a^p = u π^j(ι a + πz)` by `π^{p−2−j}` to get `ι((−1)^j a^p − u a) π^{p−2} = 0`, so `(−1)^j a^p = u a`
+    (`free`). Then `u π^{j+1} z = 0` and `u` is a unit. Converse: `linear_combination` with `((−1)^j)² = 1`.
+26. **Dimension and actions.** Two solutions `c, c′` with `c ≠ 0`: `(c′/c)^p = c′/c`, so `c′/c ∈ ⊥ = range(𝔽_p)`
+    (`Subfield.mem_bot_iff_pow_eq_self`, `Subfield.bot_eq_of_zmod_algebra`). Existence: `c^{p−1} = (−1)^j u`
+    (`IsAlgClosed.exists_pow_nat_eq`). Inertia: `g(ι c π^j) = ι c (ζπ)^j`. Frobenius: `ι(c^p) π^j = (−1)^j u · ι c π^j`.
+27. **The model.** `AdjoinRoot (X^{p−1})`: `root^{p−1} = mk(X^{p−1}) = 0` (`mk_self`); `g = X·divX g + C(g₀)`
+    (`X_mul_divX_add`); `X^{p−1} ∣ C a · X^{p−2}` forces `a = 0` (`X_pow_dvd_iff`, `coeff_C_mul_X_pow`). Inertia and
+    Frobenius by `AdjoinRoot.lift` (`eval₂_X_pow`, then `root^{p−1} = 0`). `CharP` via `of.injective_of_degree_ne_zero`.
 - Pitfalls:
   - `𝓀[K]` for TauCeti's local fields is the scoped notation of `ValuativeRel` (`open ValuativeRel`), not the `Valued` one.
   - Mathlib's `groupCohomology` needs `k` and `G` in one universe. Put `O` and `G` in `Type u`, and write `charRep.{u}` in
@@ -7491,4 +7508,12 @@ Done in Lean: all of the above, named in STRUCTURES 1.53.
     `x : W × W` and apply them by defeq.
   - Rewriting `s 0 = 0` under `E.phi i ⟨s 0, _⟩` hits the membership proof (motive error). Prove
     `∀ hm, E.phi i ⟨s 0, hm⟩ = 0` first and rewrite with that.
+  - `TauCeti.periodHom` exists (de Rham periods), and so do several `period`s: our names are `flPeriod`, `flPeriodHom`.
+  - Elements of `flPeriod π hπ` live in the `ModuleCat` carrier, not syntactically in `R`. State helper lemmas with
+    `x : R` and apply them by defeq. `ζ • (x : R)` still elaborates with the carrier's `SMul`, so `rw [Algebra.smul_def]`
+    fails. Use `Eq.trans ?_ (Algebra.smul_def ζ (y : R)).symm` instead.
+  - `homRankOneEquiv` needs `E` in the universe of `W` (`concentrated` on `V = W`). So the tame section takes
+    `k R : Type`.
+  - `Subfield.mem_bot_iff_pow_eq_self` takes `F` and `p` explicitly and needs `CharP F p`. Get that from
+    `charP_of_injective_algebraMap (algebraMap (ZMod p) k).injective p`.
 
