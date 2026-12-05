@@ -1244,7 +1244,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
 - **Status.** Lean, standard axioms. `S73/CoisoWalk.lean`: `inv_diag_of_alt`,
   `upperPart_sub_transpose`, `co_step`, `exists_good_not`, `isotropic_ribet_co`,
-  `isotropic_ribet_co_witness_genusThree` (S73-PLAN §7.12). The walk also keeps the reductions on
+  `isotropic_ribet_co_witness_genusThree` (S73-PLAN §7.12); `S73/SiegelCharTwo.lean`:
+  `exFun_symplectic`, `exRep_not_symSplit`, `exRep_symSplit`, `siegel_charTwo_padic`. The walk also keeps the reductions on
   the plane, the middle and the dual plane (`isotropic_ribet_keeps`, §7.11).
 - **Statement.**
   - The walk of 1.47 needs `½` only to make a residual stable complement coisotropic. The lift
@@ -1253,8 +1254,11 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - In every residue characteristic the walk ends at a lattice of the same type with **no
     coisotropic stable complement** to the plane. For `e ≥ 1`, the middle link is non-split or
     the corner has **no symmetric splitting**.
-  - In characteristic 2 this is weaker than "non-split", and must be: over `𝔽₂` with image
-    `GL₂(𝔽₂)`, a Siegel residual can split with no symmetric splitting (by hand, §7.12).
+  - In characteristic 2 this is weaker than "non-split", and the walk cannot give more. In Lean
+    (`S73/SiegelCharTwo.lean`), a representation of `GL₂(O)` in `GSp₄(O)` with multiplier `det`,
+    `σ(A) = (A, E₁₂adj(A)ᵀ − AE₁₂; 0, adj(A)ᵀ)`, splits in every characteristic. It has a
+    symmetric splitting iff `2 ≠ 0` in `k` (`exRep_not_symSplit`, `exRep_symSplit`, over `ℤ₂`:
+    `siegel_charTwo_padic`).
 - **Classical link.** The obstruction is the cokernel of `Δ ↦ Δ − Δᵀ` on equivariant tensors. The
   docstring of TauCeti's
   `finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms_of_invertible` states that

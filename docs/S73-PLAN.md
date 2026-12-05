@@ -849,19 +849,32 @@ into a **coisotropic** one, `ζ̄ − ζ̄ᵀ = ϖ̄ᵉ ξ̄J̄₀⁻¹ξ̄ᵀ`.
 
 **What characteristic 2 changes.** A residual stable complement need not give a coisotropic one, so
 the walk can only be continued along coisotropic complements, and the conclusion is about those.
-- Example (by hand, not formalised): the Siegel case with `L = 𝔽₂²`, `G = GL₂(𝔽₂) ≅ S₃` acting by
-  `ᾱ`, `ν̄ = det ᾱ = 1`, `δ̄ = ᾱ^{−ᵀ}`, and corner `B̄ = E₁₂δ̄ − ᾱE₁₂`, which satisfies the Siegel
-  relation `B̄ᵀδ̄ = δ̄ᵀB̄`.
-  - The stable complements are `E₁₂ + H`, with `H = {Δ : ᾱΔᾱᵀ = Δ}`.
-  - `G` is simply transitive on ordered bases, so `H = 𝔽₂J`.
-  - No element of `E₁₂ + 𝔽₂J` is symmetric. So the reduction splits, but has no coisotropic
-    stable complement.
+- Example (Lean, `TauTrack/S73/SiegelCharTwo.lean`, standard axioms, no `sorry`). The Siegel case
+  with `l = 2`, as a representation of `GL₂(O)` on `O⁴`:
+  `σ(A) = (A, E₁₂·adj(A)ᵀ − A·E₁₂; 0, adj(A)ᵀ)`, the conjugate of `diag(A, adj(A)ᵀ)` by
+  `(1 E₁₂; 0 1)`.
+  - `exFun_mul`, `exRep`: `σ` is multiplicative on all `2 × 2` matrices.
+  - `exFun_symplectic`: `σ(A)ᵀJσ(A) = det(A)·J`, so `σ` lands in `GSp₄(O)` with multiplier `det`
+    and stabilises the Lagrangian `L = O²` (`exRep_symplectic`). The conjugating unipotent is not
+    symplectic; the corner works because `A·S = S·adj(A)ᵀ` for `S = (0 1; −1 0)` (`mul_sS`).
+  - `exRep_resSplit`: `X = E₁₂` is a stable complement, in every characteristic.
+  - `exRep_not_symSplit`: if `2 = 0` in `k`, there is no symmetric one. At the one element
+    `s = (0 1; −1 0)` the `(0,0)` entry of the splitting equation is `−1 + z₁₀ + z₀₁ = −1 + 2z₀₁`.
+  - `exRep_symSplit`: if `2 ≠ 0`, `z = ½(E₁₂ + E₂₁)` is a symmetric stable complement for every
+    `A`, since `E₁₂ − z = ½S`. So the same `σ` separates the two cases exactly at `2`.
+  - `siegel_charTwo_padic`: over `ℤ₂` (`PadicInt.p_nonunit` gives `2 = 0` in the residue field).
+  - The symmetric splittings are what the Siegel walk continues along (`symplectic_step`), and they
+    are the `W = ∅`, `e ≥ 1` case of `ResSplitCo`. So the conclusion of `isotropic_ribet_co`
+    cannot be strengthened to "non-split" by this walk argument.
+- A first sketch by hand (image `GL₂(𝔽₂) ≅ S₃`, before the formalisation) found the same
+  phenomenon; the Lean example is simpler, since `s` alone suffices.
 - The obstruction is the cokernel of `Δ ↦ Δ − Δᵀ` from equivariant tensors to equivariant
   alternating ones. TauCeti's `finrank_symmetricInvariantForms_add_finrank_alternatingInvariantForms_of_invertible`
   (`RepresentationTheory/InvariantForm.lean`) states in its docstring that this map is onto when
   `|G|` is invertible in `k`, by averaging over `G`, in every characteristic. So the obstruction
-  needs an image of even order. The example has order 6; an image of order 3 (checked by hand)
-  splits coisotropically. Not formalised for the twisted action.
+  needs an image of even order. In the Lean example `s̄` has order `2`; an image of order 3
+  (checked by hand) splits coisotropically. The odd-order criterion is not formalised for the
+  twisted action.
 
 **Theorem (Lean, `TauTrack/S73/CoisoWalk.lean`, standard axioms, no `sorry`).**
 `isotropic_ribet_co` takes the hypotheses of `isotropic_ribet` without `2 ≠ 0`, with `J₀`
@@ -892,5 +905,6 @@ Also in the file:
   invariant-forms result above, and unrelated alternating-group and alternating-map files.
 
 **Open.**
-- Formalise the characteristic-2 example and the odd-order criterion, using TauCeti's invariant
+- The characteristic-2 example is formalised (`SiegelCharTwo.lean`, above). Open: the odd-order
+  criterion (no obstruction when the residual image has odd order), using TauCeti's invariant
   forms.

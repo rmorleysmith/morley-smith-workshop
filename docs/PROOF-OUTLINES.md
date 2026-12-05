@@ -7113,3 +7113,17 @@ Done in Lean, standard axioms only (`S73/CoisoWalk.lean`):
 - step 6: `resSplitCo_of_decouple`, `isotropic_ribet_co` (conclusion `IsotropicRibetCo`);
 - step 7: `isotropic_ribet_co_witness`, `isotropic_ribet_co_witness_genusThree`.
 
+8. **Characteristic 2 is sharp** (`S73/SiegelCharTwo.lean`). Let
+   `σ(A) = (A, E₁₂·adj(A)ᵀ − A·E₁₂; 0, adj(A)ᵀ)`.
+   - It is multiplicative, since `adj(AB) = adj(B)adj(A)`.
+   - `A·S = S·adj(A)ᵀ` for `S = (0 1; −1 0)`, entry by entry. So `adj(A)·S·adj(A)ᵀ = det(A)·S`, and
+     the corner term `adj(A)·B − Bᵀ·adj(A)ᵀ = adj(A)(E − Eᵀ)adj(A)ᵀ − det(A)(E − Eᵀ)` vanishes,
+     giving `σᵀJσ = det(A)·J`.
+   - `E₁₂` splits `σ`.
+   - A symmetric `z` must satisfy `−1 + 2z₀₁ = 0` at `s = S`, which fails if `2 = 0`.
+   - If `2 ≠ 0`, `z = ½(E₁₂ + E₂₁)` gives `E₁₂ − z = ½S` and the equation becomes
+     `½(S·adj(A)ᵀ − A·S) = 0`.
+
+   Done in Lean: `mul_sS`, `exFun_mul`, `exFun_symplectic`, `exRep_symplectic`, `exRep_resSplit`,
+   `exRep_not_symSplit`, `exRep_symSplit`, `siegel_charTwo_padic`.
+
