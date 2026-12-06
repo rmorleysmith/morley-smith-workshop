@@ -1,4 +1,5 @@
 import TauTrack.S75.ArchCompareDedekind
+import TauTrack.S75.KurodaPrimeSide
 import TauTrack.S62.IdealSum
 import Mathlib.Tactic
 
@@ -11,10 +12,10 @@ order `4 = rank NS(E_i × E_i)` at `s = 2` (`tate_EiEi_ideals`). This file joins
 account §7.7's `dedekindExplicitFormula` by the Tate twist `ExplicitFormulaFor.twist`
 (`S75/ExplicitFormula.lean`).
 
-* `LSeries_normCoeff_vonMangoldt_gauss`, `normCoeff_vonMangoldt_gauss`: **the prime side of
-  `ζ_{ℚ(i)}` is the sum of those of `ζ` and `L(χ₋₄)`**, `Σ_{N𝔞 = n} Λ(𝔞) = Λ(n)(1 + χ₋₄(n))`. From
-  S62's factorisation `ζ_{ℚ(i)} = ζ · L(χ₋₄)` (`dedekindZeta_gaussian`) by logarithmic derivatives
-  on `Re s > 1` and the uniqueness of Dirichlet coefficients. Read prime by prime: a split prime
+* `normCoeff_vonMangoldt_gauss` (`S75/KurodaPrimeSide.lean`): **the prime side of `ζ_{ℚ(i)}` is
+  the sum of those of `ζ` and `L(χ₋₄)`**, `Σ_{N𝔞 = n} Λ(𝔞) = Λ(n)(1 + χ₋₄(n))`. From S62's
+  factorisation `ζ_{ℚ(i)} = ζ · L(χ₋₄)` (`dedekindZeta_gaussian`) by logarithmic derivatives on
+  `Re s > 1` and the uniqueness of Dirichlet coefficients. Read prime by prime: a split prime
   carries two ideals of norm `p`, an inert prime one of norm `p²`, and `2` one of norm `2`.
 * `tatePart_explicitFormula`: **Weil's explicit formula for the Tate part
   `ζ_{ℚ(i)}(s − 1)^r`**, `r = rank NS(E_i × E_i)` as S62 computes it, the Galois-fixed part of the
@@ -35,58 +36,6 @@ namespace TauTrack.S75
 section Gauss
 
 variable (K : Type*) [Field K] [NumberField K] [IsCyclotomicExtension {4} ℚ K]
-
-/-! ### The prime side of `ζ_{ℚ(i)}` -/
-
-/-- **`−ζ_{ℚ(i)}′/ζ_{ℚ(i)} = −ζ′/ζ − L′/L(χ₋₄)`** as Dirichlet series on `Re s > 1`. -/
-theorem LSeries_normCoeff_vonMangoldt_gauss {s : ℂ} (hs : 1 < s.re) :
-    LSeries (normCoeff K IdealArithmeticFunction.vonMangoldt) s =
-      LSeries (fun n ↦ (Λ n : ℂ) + chiFour n * Λ n) s := by
-  have hs1 : s ≠ 1 := fun h ↦ by rw [h] at hs; norm_num at hs
-  have hK := (regroupByNorm K (hasSum_idealTerm_vonMangoldt (K := K) hs)).LSeries_eq
-  have hEq : dedekindZeta K =ᶠ[nhds s] fun z ↦ riemannZeta z * chiFour.LFunction z := by
-    filter_upwards [(isOpen_lt (continuous_const (y := (1 : ℝ))) Complex.continuous_re).mem_nhds
-      hs] with z hz
-    exact dedekindZeta_gaussian K hz
-  have hζd := differentiableAt_riemannZeta hs1
-  have hLd := chiFour.differentiableAt_LFunction s (.inl hs1)
-  have hζ0 := riemannZeta_ne_zero_of_one_lt_re hs
-  have hL0 := chiFour.LFunction_ne_zero_of_one_le_re (.inr hs1) hs.le
-  have hderiv : deriv (dedekindZeta K) s = deriv riemannZeta s * chiFour.LFunction s +
-      riemannZeta s * deriv chiFour.LFunction s := by
-    rw [hEq.deriv_eq]
-    exact deriv_mul hζd hLd
-  have hval : dedekindZeta K s = riemannZeta s * chiFour.LFunction s :=
-    dedekindZeta_gaussian K hs
-  have hχ : LSeries ((fun n : ℕ ↦ chiFour n) * fun n : ℕ ↦ (Λ n : ℂ)) s =
-      -deriv chiFour.LFunction s / chiFour.LFunction s := by
-    rw [chiFour.deriv_LFunction_eq_deriv_LSeries hs, chiFour.LFunction_eq_LSeries hs]
-    exact chiFour.LSeries_twist_vonMangoldt_eq hs
-  have hadd := LSeries_add (LSeriesSummable_vonMangoldt hs)
-    (chiFour.LSeriesSummable_twist_vonMangoldt hs)
-  have hfun : (fun n : ℕ ↦ (Λ n : ℂ) + chiFour n * Λ n) =
-      (fun n : ℕ ↦ (Λ n : ℂ)) + (fun n : ℕ ↦ chiFour n) * fun n : ℕ ↦ (Λ n : ℂ) := rfl
-  rw [hfun, hadd, hK, hderiv, hval, LSeries_vonMangoldt_eq_deriv_riemannZeta_div hs, hχ]
-  field_simp
-  ring
-
-/-- **`Σ_{N𝔞 = n} Λ(𝔞) = Λ(n)(1 + χ₋₄(n))` over `ℤ[i]`**: the prime side of `ζ_{ℚ(i)}` is the
-sum of those of `ζ` and `L(χ₋₄)`. -/
-theorem normCoeff_vonMangoldt_gauss {n : ℕ} (hn : n ≠ 0) :
-    normCoeff K IdealArithmeticFunction.vonMangoldt n = (Λ n : ℂ) + chiFour n * Λ n := by
-  have h2 : (1 : ℝ) < (2 : ℂ).re := by norm_num
-  refine LSeries.eq_of_LSeries_eventually_eq (f := normCoeff K IdealArithmeticFunction.vonMangoldt)
-    (g := fun n : ℕ ↦ (Λ n : ℂ) + chiFour n * Λ n) ?_ ?_ ?_ hn
-  · exact (regroupByNorm K (hasSum_idealTerm_vonMangoldt (K := K) h2)).LSeriesSummable
-      |>.abscissaOfAbsConv_le |>.trans_lt (EReal.coe_lt_top _)
-  · exact ((LSeriesSummable_vonMangoldt h2).add
-      (chiFour.LSeriesSummable_twist_vonMangoldt h2)).abscissaOfAbsConv_le.trans_lt
-        (EReal.coe_lt_top _)
-  · filter_upwards [Filter.eventually_gt_atTop 1] with x hx
-    exact LSeries_normCoeff_vonMangoldt_gauss K (by simpa using hx)
-
-theorem conj_chiFour (n : ℕ) : conj (chiFour n) = chiFour n := by
-  simp [chiFour]
 
 /-! ### The Tate part of the central object -/
 
@@ -114,8 +63,8 @@ theorem tatePart_explicitFormula {u : ℝ → ℂ} (hu : ContDiff ℝ 2 u) (hus 
     dsimp only
     rcases eq_or_ne m 0 with rfl | hm
     · simp
-    · rw [normCoeff_vonMangoldt_gauss K hm, map_add, map_mul, conj_chiFour, conj_ofReal, pow_one,
-        mul_comm _ (m : ℂ)]
+    · rw [normCoeff_vonMangoldt_gauss K hm, map_add, map_mul, conj_chiFour_apply, conj_ofReal,
+        pow_one, mul_comm _ (m : ℂ)]
   rw [zetaPoleSide, bilatFourier_mul_exp, bilatFourier_mul_exp] at h
   simp only [Nat.cast_one, one_mul, zero_add, one_add_one_eq_two] at h
   rw [h, hprime]
