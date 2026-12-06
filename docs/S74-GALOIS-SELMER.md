@@ -92,6 +92,13 @@ In `GaloisSelmer/RibetLocal.lean` and `GaloisSelmer/RibetLocalGalois.lean`, stan
     for `1 ⊕ χ̄^{k−1}` to arise at prime level `N` (arXiv:1309.3717, abstract).
   - So the criterion is silent for the `χ̄⁻³` class exactly when the congruence exists. There the local `H¹` is the Kummer
     line of `q`, and the class may be ramified at `q`. §3a decides it.
+- **A witness for the shape** (`SteinbergWitness.lean`, 6 Dec 2026).
+  - The hypotheses `hc`, `hspan`, `hu`, `hrel` and `hF` of `ribet_class_unramified_at` hold together, with nonzero
+    monodromy, for the units of the Iwahori monoid, `t = (1 0; ϖ 1)`, `I = ⟨t⟩` and `F = (1 0; 0 q)`
+    (`steinberg_shape_witness`). This needs `q` a unit of `O` and `q̄² ≠ 1`.
+  - Here `F t F⁻¹ = t^q` is Tate's relation, and `ψ(F) = q̄⁻¹` is the order met at a Steinberg prime.
+  - `steinberg_shape_ribet` runs the theorem on the witness. `steinberg_shape_witness_padic` checks the arithmetic
+    hypotheses for `ℤ_[5]` and `q = 2`.
 
 ## 3a. Step 3 (b′): the `χ̄⁻³` class at `q`. Local part done 5 Dec 2026; ramified, from `NewformRep` in Lean (§3l, 6 Dec 2026)
 

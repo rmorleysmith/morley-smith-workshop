@@ -8198,6 +8198,11 @@ Done in Lean: all of the above, named in STRUCTURES 1.78.
     `(zmultiples_le.2 _)`. For the class group, `exists_classGroup_hom_ne_zero_of_locallyTrivial`: the set-up of
     `natCard_selmerH1_le_cycloPow` (`F₀`, `χ`, `hinfl`, `hδ` from `−1`, `hF₀S`), then `by_contra`, `push Not`, and
     `H1_eq_zero_of_locallyTrivial` with `hHerb` from the negation.
+77. **A witness for the Steinberg shape** (`SteinbergWitness.lean`, `steinberg_shape_witness`). Take `G` to be the units
+    of `iwahori ϖ`, with `t = (1 0; ϖ 1)` and `F = (1 0; 0 q)` built as `Units` by hand. `iwahoriRep (g ^ k)` comes
+    from `Int.induction_on` (the inverse via `inv_mul_cancel`), and `conj_zpow` moves `F` inside. `hspan` holds with
+    `b = 1`: `single 0 1 1 = (1 1; 0 1) − 1`. `ψ(F) = q̄⁻¹ ≠ q̄` follows from `q̄² ≠ 1`. For `ℤ_[5]`, decide in `ZMod 5`
+    through `PadicInt.residueField`.
 - Pitfalls:
   - `galEquivZMod` needs `open IsCyclotomicExtension.Rat`; `push_neg` is deprecated (`push Not`).
   - The Stickelberger scalar at `ℓ = 691` (690 terms, `a⁶⁷⁹`) takes about three minutes by `decide +kernel`; keep such
