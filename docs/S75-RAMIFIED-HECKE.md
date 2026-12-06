@@ -176,3 +176,9 @@ H1 and H3 are independent; H2 needs H1; H4 needs H2 and H3; H5 and H6 need H4.
     hypothesis.
   Open: independence of `W(ψ)` from the choice of `y₀` and representatives; test values against Mathlib's Dirichlet
   `rootNumber` at `K = ℚ`.
+- 6 Dec 2026: independence done (ab0a123, end of `S75/HeckeRayXi.lean`).
+  - A ray completion is unique (`IsRayCompletion.unique`): two are entire and agree on `Re s > 0`.
+  - So is its root number (`IsRayCompletion.root_unique`), since `F(2) ≠ 0`.
+  - Hence the class sum from any representatives and any `y₀` is `rayXi ψ` (`heckeXi_eq_rayXi`), and
+    `W(χ, y₀) · ψ(y₀𝔣𝔡) = W(ψ)` for every choice (`heckeXiRoot_eq_rayRootNumber`).
+  Open: test values against Mathlib's Dirichlet `rootNumber` at `K = ℚ`.

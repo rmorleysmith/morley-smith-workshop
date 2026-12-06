@@ -8816,7 +8816,83 @@ Route B′, same afternoon (STRUCTURES 1.79; account §7.5). No named input; RH 
       by `rfl` first.
     - Then `zeroSide_eq_of_riesz_conj` (item 28) with `E = heckeRieszMain K κ c (r₁ + r₂)`, and the match.
 
-Done in Lean: items 18–37, named in STRUCTURES 1.79 and 1.81.
+38. **Ramified Hecke: the archimedean side for any gamma factor** (`ArchRay.lean`; account §7.10, sheet
+    `docs/S75-RAMIFIED-HECKE.md`). Factor `Γ_ℝ(s)^e Γ_ℝ(s + 1)^o Γ_ℂ(s)^{c₂}`, log-conductor `A`.
+    - Three towers in route B′'s main term: `G(2,2)` at `e` places (as `ζ`), `G(1,2)` at `o` places (as an odd
+      Dirichlet character: no index shift, constant `−log 2`), `G(1,1)` at `c₂` places (as `ζ_K`).
+    - Finite part `c = −κ̄ + (e + o + 2c₂)(γ + log 2π) − A`: the same linear algebra as item 35, with
+      `Γ_ℝ′/Γ_ℝ(1) + Γ_ℝ′/Γ_ℝ(2) = Γ_ℂ′/Γ_ℂ(1)` per degree.
+    - The match is item 36 with the zero at `0` of order `m = e + c₂`; the odd places leave no left-over integral.
+    - Instances `ζ_K`, class group characters (`o = 0`) and even/odd Dirichlet characters check the definitions
+      against items 27, 31 and 36.
+39. **The Riesz identity for an abstract completion** (`RayRiesz.lean`). Item 34 with the conductor-one hypothesis
+    replaced by its two uses: `L` is its Dirichlet series on `Re s > 1` (`hEq`) and entire (`hA`).
+    - Pitfall: `HeckeClassRiesz` imports privately, so its import list is copied (the module system does not
+      re-export).
+    - Pitfall: `MeromorphicAt` of `Γ_ℝ(s + 1)` by `MeromorphicAt.comp_analyticAt (g := fun s ↦ s + 1)`, then
+      `simp only [Function.comp_def]`.
+40. **Nonvanishing on `Re s ≥ 1` for every modulus** (`RayNonvanishing.lean`). TauCeti's boundary nonvanishing is
+    general; only its bridge to `continuedLFunctionOfWeight` used conductor one. Rebuild the bridge from `hEq`, `hA`
+    (`meromorphicContinuation_eq`). Landau as in item 33, with `ε ∈ {0, ±1}`: `ψ(𝔭) = 0` at the primes of the
+    modulus (`toUnitaryIdealWeight_prime_eq_zero_or_sq_eq_one`).
+41. **`IsRayCompletion`** (`RayExplicit.lean`). A structure with seven fields: `Q > 0`, `L` = its Dirichlet series
+    on `Re s > 1`, `L` entire, `F` entire, `F` of order `≤ 1`, `F = rayGammaFactor · L` on `Re s > 0`,
+    `F(1 − s) = W conj F(s̄)` with `W ≠ 0`.
+    - From the fields alone: the zeros lie in the open strip (nonvanishing for `Re ≥ 1`, the functional equation for
+      `Re ≤ 0`); multiplicities are symmetric under `ρ ↦ 1 − ρ̄`; `F′/F(0) = −conj F′/F(1)`, by TauCeti's
+      `logDeriv_sub_conj_nhds_of_ne_zero`, in which `W` cancels; then items 38–39 and `zeroSide_eq_of_riesz_conj`
+      (item 28).
+    - Witness at conductor one: `heckeClassXi` (items 32–33), so §7.9's formula is recovered.
+    - Pitfall: `cpow_ne_zero_iff` is an iff; use `.mpr (.inl hQ)`. Discriminant casts:
+      `rw [← Int.cast_abs, ofReal_intCast]` after `congr 4`.
+42. **H1: theta inversion** (`HeckeThetaInversion.lean`, `heckeTheta_inv`). Hecke (1920), Neukirch VII §§6–8.
+    - Write `θ_χ(𝔞, ·)` through the residue character mod `𝔣`, and split `𝔞 = ⊔_{x mod 𝔣} (b_x + 𝔣𝔞)`.
+    - Shifted harmonic Poisson summation on the lattice of `𝔣𝔞` (TauCeti's
+      `tsum_harmonicFactor_mul_archGaussian_add_eq_mixedDual`). The dual lattice is read through the trace
+      (`idealLatticeEquivMixedDual`, `mixedInner_mixedEmbedding_traceToEuclidean`).
+    - Finite Fourier collapse: `Σ_x χ_f(x) e^{2πi Tr(b_x μ)} = conj χ_f(a) τ(χ, y₀)` when `μ ≡ a y₀`
+      (`Grossencharacter.gaussSum_smul`).
+    - The dual series is the theta of `χ.inverse` on `J = y₀⁻¹(𝔣𝔞𝔡)⁻¹`. `y₀` exists by
+      `IsDedekindDomain.exists_add_spanSingleton_mul_eq`.
+43. **H3: unfolding** (`HeckeUnfolding.lean`). TauCeti's `hasMellin_heckeMellinKernel_sub` reduces the kernel to a
+    cone integral.
+    - Each nonzero `a ∈ J` is `u g` for a unique unit `u` and ideal `𝔟 ∈ [J]⁻¹`, `g` TauCeti's cone generator of
+      `𝔟J` (`heckeConeEquiv`). The coefficient `χ_f(a) N(a^p)` and the archimedean weight gain the same
+      `∏|u_w|^{P_w}`, so each unit orbit gives `w_K` gamma integrals.
+    - At a generator the coefficient is `χ_u(J) χ_u(𝔟) ∏|g_w|^{P_w}`. The unfolding of absolute values gives
+      absolute convergence on `Re s > 1`, so sum and integral commute.
+    - Then `w_K`, `N(J)^{±s}` and the powers of `2` cancel: `mellinConst_eq`.
+    - Pitfall: needs `public import TauCeti.NumberTheory.NumberField.Countable`.
+44. **H4a: the class sum** (`HeckeRayClassSum.lean`).
+    - Representatives prime to `𝔣` in every class, from TauCeti's surjection of the ray class group onto the class
+      group (`rayClassToClassGroup_surjective`).
+    - `Σ_c χ_u(J_c)⁻¹ ·` item 43 at `J_c`: the values `χ_u(J_c)` cancel, `c ↦ c⁻¹` permutes, and the class
+      restrictions add up (`LSeries_normCoeff_eq_sum_classWeight`).
+    - For `χ = ofRayClassCharacter ψ`: `χ_u = ψ` by primitivity, `P_w = 1` exactly on `S`, `ε = 1` exactly at
+      conductor one, so `mellinConst = rayGammaFactor (r₁ − |S|) |S| r₂ (|d_K| N𝔣)`.
+45. **H2: the kernel pair** (`HeckeKernelFE.lean`). Integrate item 42 over the norm-one surface.
+    - Level `1`: the radial scales and the dual parameter multiply to `1`.
+    - The same fundamental domain on both sides: `x ↦ c x⁻¹` preserves the surface measure and carries `D` to
+      `c D⁻¹`, and the kernel does not depend on the domain.
+    - `|W| = 1` from `|τ| = √N𝔣` (TauCeti's `norm_gaussSum`) and `|conj N(y₀^p)| = |N(y₀^p)|`.
+    - Package as `FEPairWithLevel` (`mellinKernelFEPair` is the template). When `ε(χ) = 0`, `Λ` is entire; order one
+      from the decay `exp(−c u^{1/n})` of the centred kernel (MellinGrowth).
+46. **H4b: the completion** (`HeckeRayXi.lean`). `Ξ_χ = Σ_c χ_u(𝔞_c)⁻¹ Λ_c(s/2 + q)`.
+    - On `Re s > 1` it is `mellinConst · L` by items 44–45.
+    - The functional equation: item 45 per class gives `W(χ, y₀)` times the dual sum. With `𝔟 = y₀𝔣𝔡`, integral and
+      comaximal with `𝔣`, `J_c = (𝔟𝔞_c)⁻¹`, so each class carries `χ_u(𝔞_c)⁻¹ χ⁻¹_u(J_c) = χ_u(𝔟)`, and
+      `[J_c]⁻¹ = [𝔟]c` runs over all classes. `mellinConst χ⁻¹ = mellinConst χ` is real on the real axis and
+      `L(s, χ⁻¹_u) = conj L(s̄, χ_u)`, so the dual sum is `χ_u(𝔟) conj Ξ_χ(s̄)` on `Re s > 1`, hence everywhere.
+    - `L(s, ψ) = rayXi ψ · rayGammaFactorInv` with `1/Γ_ℝ`, `1/Γ_ℂ` entire; TauCeti's `meromorphicContinuation_eq`
+      identifies it with `heckeLFunctionC`.
+    - Pitfall: at `𝔣 = 𝓞_K` the `y₀` of item 42 may be `0`; take `y₀ = 1`
+      (`exists_ne_zero_mem_dual_spanSingleton_mul_add_eq_one`).
+47. **Independence of the choices** (`HeckeRayXi.lean`). Two ray completions are entire and agree on `Re s > 0`, so
+    they are equal (`AnalyticOnNhd.eq_of_eventuallyEq` at `z₀ = 1`). Two root numbers agree because `F(2) ≠ 0`
+    (`ne_zero_of_one_le_re`, then `mul_right_cancel₀`). So any representatives and any `y₀` give `rayXi ψ` and
+    `W(ψ)`.
+
+Done in Lean: items 18–47, named in STRUCTURES 1.79, 1.81 and 1.92.
 
 ## S76: braidings are quadratic forms (6 Dec 2026)
 

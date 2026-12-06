@@ -2528,7 +2528,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `Γ(λs + μ)` as Laplace integrals at the rates `(n + μ)/λ + 1/2`. These are the distances from the line to the
     trivial zeros `−(n + μ)/λ`. Dirichlet `L`-functions (`λ = 1/2`, `μ = 0` or `1/2`) and class group characters
     are done (above). Ramified Hecke characters fit the same template, with `Γ_ℝ(s + 1)` at the ramified real
-    places, given their functional equation (account §7.9).
+    places; done in 1.92, with their functional equation built ourselves (account §7.10).
   - *The parity*: the archimedean term splits as the `H⁰ + H²` poles (eigenvalue `0`) plus a tower of
     trivial-zero eigenfunctions. Weil's functional is then a sum over all of `L`'s spectrum met by `ξ`: zeros, poles
     and trivial zeros.
@@ -2866,6 +2866,55 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     of small norm; the Minkowski bound grows with `|D|`, the content argument does not change.
   - *Physics*: the two cusps as two boundary components of the moduli (two "vacua") of a
     compactification on `E × E`; recorded only as a parallel.
+
+### 1.92 Ramified Hecke characters by Hecke's route: one root number for every class, and unshifted odd towers (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. Nine files in `S75/` (account `docs/ZETA-TATE-CONSOLIDATION.md` §7.10, sheet
+  `docs/S75-RAMIFIED-HECKE.md`):
+  - `HeckeThetaInversion.lean`: `heckeTheta_inv`, `exists_mem_dual_spanSingleton_mul_add_eq_one`;
+  - `HeckeUnfolding.lean`: `heckeConeEquiv`, `heckeCone_integral_eq`, `HeckeCone.mellinConst_eq`;
+  - `HeckeRayClassSum.lean`: `heckeClassSumKernel_hasMellin`, `mellinConst_rayGrossencharacter`;
+  - `HeckeKernelFE.lean`: `heckeMellinKernel_inv`, `heckeKernelFEPair`, `norm_heckeKernelRoot`;
+  - `HeckeRayXi.lean`: `rayXi`, `rayRootNumber_eq`, `rayXi_one_sub`, `heckeLFunctionC_eq_rayXi_mul`,
+    `isRayCompletion_rayXi`, `heckeXiRoot_eq_rayRootNumber`, **`exists_rayClassExplicitFormula`**,
+    `rayClass_weil_positivity` (GRH for `ψ` a hypothesis);
+  - `RayExplicit.lean`: `IsRayCompletion`, `IsRayCompletion.explicitFormula`, `IsRayCompletion.weil_positivity`;
+  - `ArchRay.lean`: `rayArchSide_eq_neg_rieszArchConj_rayRieszMain`; `RayRiesz.lean`:
+    `rieszRemainder_eq_rayRieszZeroSide_of`; `RayNonvanishing.lean`: `heckeLFunctionC_ne_zero_of_one_le_re_of_entire`.
+- **Statement.** Let `ψ ≠ 1` be a primitive ray class character of a number field `K`, with conductor `𝔣 · ∞_S`.
+  - `L(s, ψ)` is entire, and nonzero on `Re s ≥ 1`.
+  - `F(s) = (|d_K| N𝔣)^{s/2} Γ_ℝ(s)^{r₁ − |S|} Γ_ℝ(s + 1)^{|S|} Γ_ℂ(s)^{r₂} L(s, ψ)` is entire of order one, and
+    `F(1 − s) = W(ψ) conj F(s̄)`.
+  - `W(ψ) = (−i)^{|S|} τ(χ, y₀) conj N(y₀^p)/(√N𝔣 |N(y₀^p)|) · ψ(y₀𝔣𝔡)` for any `y₀ ∈ 𝔣^∨` with `y₀𝔣𝔡 + 𝔣 = 1`;
+    `|W(ψ)| = 1`, and `W(ψ)` does not depend on `y₀`.
+  - Weil's explicit formula holds in PaperLib's shape.
+- **Three structures.**
+  - *One root number for every class.* `F` is a sum over the ideal classes of theta Mellin transforms. Inversion
+    sends the representative `𝔞_c` to `J_c = (y₀𝔣𝔡𝔞_c)⁻¹`. The product `J_c 𝔞_c = (y₀𝔣𝔡)⁻¹` is the same for every
+    class, so the class factors collapse to the single value `ψ(y₀𝔣𝔡)`. Inversion permutes the classes,
+    `c ↦ [y₀𝔣𝔡]⁻¹ c⁻¹`, with a constant twist. At conductor one, with `y₀ = 1`, the twist is §7.9's `χ([𝔡])`.
+  - *The ramified real places are odd towers.* `Γ_ℝ(s + 1)` has trivial zeros at `−1, −3, …` and no pole at `0`. In
+    the Riesz bookkeeping (1.81) they are the eigenfunctions `e^{−(2k + 3/2)t}` of `L`, with no index shift, as for an
+    odd Dirichlet character. The zero of `L(·, ψ)` at `0` drops to order `r₁ − |S| + r₂`. The finite part sees only
+    the degree `n`.
+  - *One interface.* `IsRayCompletion` separates the analytic chain (theta → kernel pair → class sum) from the
+    explicit-formula chain (Riesz identity → archimedean match). It has seven fields, and each conductor has a witness:
+    `heckeClassXi` at conductor one, `rayXi` otherwise. A completion with given gamma factor is unique
+    (`IsRayCompletion.unique`).
+- **Classical link.** Hecke (1918, 1920); Tate (1950); Neukirch, ch. VII §8; Landau (1905); Weil (1952) `[memory]`.
+  Our links reach Hecke's functional equation, with its Gauss-sum root number of modulus one, and the standard
+  archimedean term for ramified characters. The route is TauCeti's theta series and Gauss sums plus our own S75 Riesz
+  framework; PaperLib was not used.
+- **Could parallel.**
+  - *Non-zero infinity type.* H1–H4 already hold for any Grössencharacter (`Tr p ≠ 0` gives `ε = 0`). Only the
+    archimedean match is restricted to the three towers `Γ_ℝ(s)`, `Γ_ℝ(s + 1)`, `Γ_ℂ(s)`. Adding `Γ_ℂ(s + k/2)` would
+    make the Hecke `L`-functions of CM elliptic curves, such as `L(E_i, s)` (S42, S62), instances.
+  - *Quadratic `ψ`.* Classically `W(ψ) = 1`, since `L(s, ψ) = ζ_L(s)/ζ_K(s)` for the quadratic extension `L/K` cut
+    out by `ψ`. Not formalised; at `K = ℚ` it is Gauss's sign of the quadratic Gauss sum, the test against Mathlib's
+    Dirichlet root number.
+  - *Artin `L`-functions.* By Brauer induction, an Artin `L`-function is a quotient of products of these. The
+    explicit formula is additive in `L′/L`, so it would follow for every Artin `L`-function, with zeros and poles
+    counted with sign, without the Artin conjecture (as in Weil 1952).
 
 ## 2. Index of earlier key facts
 

@@ -10,7 +10,9 @@ route B′ makes E1 a theorem on our pin, for `ζ` and for `ζ_K`, from TauCeti'
 (§7.6): PaperLib's archimedean form derived from ours, so E1 in PaperLib's shape (`ZetaExplicitFormula`) is a theorem;
 then the same for `ζ_K` of every number field (§7.7, `DedekindExplicitFormula`), for every primitive Dirichlet
 character `χ ≠ 1`, real or complex (§7.8, `DirichletExplicitFormula`), and for every character `χ ≠ 1` of the ideal
-class group of a number field (§7.9, `HeckeClassExplicitFormula`).
+class group of a number field (§7.9, `HeckeClassExplicitFormula`). Night (§7.10): every primitive ray class character
+`ψ ≠ 1`, ramified ones included, with the functional equation built ourselves from Hecke's theta inversion
+(`exists_rayClassExplicitFormula`).
 
 ## 0. How the claims were checked (6 Dec 2026)
 
@@ -243,7 +245,7 @@ isogeny, (ii) `[i]` on `y² = x³ − x`) is built in three files, standard axio
 Classical: Tate modules and `End(E) ⊗ ℤ_ℓ ↪ End(T_ℓ E)` (Silverman *AEC* III.7); Deuring (CM by `ℤ[i]`); Tate
 (1966) for the conjecture on `E × E` over finite fields.
 
-## 7. T5: Weil's explicit formula and positivity (built, §7.4–§7.9)
+## 7. T5: Weil's explicit formula and positivity (built, §7.4–§7.10)
 
 Built (§7.4–§7.7). `docs/WEIL-POSITIVITY-NOTES.md` was read, not edited.
 
@@ -713,7 +715,7 @@ Sturm–Liouville picture the symmetry `ρ ↦ 1 − ρ̄` appears as one bounda
 
 At the owner's request, after §7.8. The scope is a character `χ ≠ 1` of the ideal class group of a number field `K`
 (an unramified Hecke character of finite order; in TauCeti, a ray class character of modulus one). Ramified
-characters are still open; see the end of this section.
+characters are done in §7.10.
 
 **`HeckeClassExplicitFormula χ` is a theorem for every such `χ` (`heckeClassExplicitFormula`).** Its four sides are:
 - the zeros of `ξ_χ(s) = |d_K|^{s/2} Γ_ℝ(s)^{r₁} Γ_ℂ(s)^{r₂} L(s, χ)`;
@@ -783,13 +785,13 @@ Six files:
 - Its pins are Lean v4.36.0 and TauCeti `d91980bd`; ours are v4.37.0-rc1 and `0ebf08ec`.
 - A port of the continuation and the functional equation is estimated at 1–3 days.
 
-**Open: ramified characters.** These need the functional equation with `Γ_ℝ(s + 1)` at the real places in the
+**Ramified characters (built in §7.10).** These need the functional equation with `Γ_ℝ(s + 1)` at the real places in the
 conductor and the Gauss-sum root number. There are two ways to get it:
 - port PaperLib's chain;
 - build Hecke's theta functional equation ourselves from TauCeti's Grössencharacter theta series.
 
 The archimedean match would change only at the ramified real places, where the Dirichlet odd case (§7.8) is the
-template. Which way to go is the owner's choice.
+template. The owner chose the second; it is §7.10.
 
 Classical: Hecke (1917, 1920) for the continuation and functional equation, with root number `χ([𝔡])` for an ideal
 class character. Landau (1905) for the nonvanishing at `1`. Weil (1952) for the explicit formula. Lang, *Algebraic
@@ -802,6 +804,112 @@ Our links reach two classical results:
 Hecke also proved that the class of the different is a square, so `W(χ) = 1` for a quadratic `χ`; that is not
 formalised here.
 
+### 7.10 Built: ramified Hecke characters, our own functional equation (6 Dec 2026, night)
+
+At the owner's request, after §7.9: build the functional equation for ramified characters ourselves, in our own
+framework, rather than port PaperLib's chain. The construction sheet is `docs/S75-RAMIFIED-HECKE.md` (stages H1–H6
+and a dated log).
+
+**`exists_rayClassExplicitFormula`: Weil's explicit formula in PaperLib's shape for every primitive ray class
+character `ψ ≠ 1`** of a number field `K`. Let the conductor be `𝔣 · ∞_S`, with `S` a set of real places. The four
+sides are:
+- the zeros of an entire completion `F` of order one, where on `Re s > 0`
+  `F(s) = (|d_K| N𝔣)^{s/2} Γ_ℝ(s)^{r₁ − |S|} Γ_ℝ(s + 1)^{|S|} Γ_ℂ(s)^{r₂} L(s, ψ)`;
+- no polar term;
+- the archimedean term `rayArchSide (r₁ − |S|) |S| r₂ (log(|d_K| N𝔣))`;
+- the prime side of `ψ` (TauCeti's `rieszCoeff`).
+
+Under GRH for `ψ` (`HeckeGRH`, a hypothesis), `rayClass_weil_positivity` gives `W_ψ(u ⋆ ũ) ≥ 0`. For conductor `≠ 1`
+the completion is `rayXi ψ`; for conductor one it is §7.9's `heckeClassXi`, so §7.9 is the case `S = ∅`, `𝔣 = 1`.
+
+On the way, for every primitive `ψ` of conductor `≠ 1`:
+- `L(s, ψ)` is entire (`heckeLFunctionC_eq_rayXi_mul`);
+- the functional equation `rayXi ψ(1 − s) = W(ψ) conj rayXi ψ(s̄)` holds with `|W(ψ)| = 1` (`rayXi_one_sub`,
+  `norm_rayRootNumber`);
+- the completion and `W(ψ)` do not depend on the choices made to build them (`IsRayCompletion.unique`,
+  `heckeXiRoot_eq_rayRootNumber`).
+
+For every modulus, `L(s, ψ) ≠ 0` on `Re s ≥ 1` (`heckeLFunctionC_ne_zero_of_one_le_re_of_entire`). For quadratic
+`ψ`, Landau's argument of §7.9 goes through with `ψ(𝔭) = 0` at the primes of the modulus: the coefficients at `𝔭ⁿ`
+are `1 + ε + ⋯ + εⁿ ≥ 0` with `ε ∈ {0, ±1}`.
+
+**What was listed first** (§7.9's listing, 6 Dec 2026).
+- TauCeti: no completion for ramified characters. Its building blocks are Grössencharacter theta series and Gauss
+  sums, `Grossencharacter.ofRayClassCharacter`, `FEPairWithLevel` with `mellinKernelFEPair`, the Riesz remainder and
+  boundary nonvanishing.
+- Mathlib: the Euler product only.
+- Our corpus and `morley-smith-formal`: particular fields only (S42, S69).
+
+PaperLib's chain (`docs/PAPERLIB-HECKE-SCAN-2026-12-06.md`) was not used.
+
+**The construction.** Nine files in `tau-track/TauTrack/S75/`, 4 945 lines. The analytic chain (H1–H4) works for
+any Grössencharacter `χ` with conductor `𝔣`. The explicit-formula half (H5–H6) works for any gamma factor
+`Γ_ℝ(s)^e Γ_ℝ(s + 1)^o Γ_ℂ(s)^{c₂}`. Ramified `ψ` is where the two halves meet.
+- H1 `HeckeThetaInversion.lean` (a3be447): **theta inversion** for any integral `𝔞` coprime to `𝔣`,
+  `θ_χ(𝔞, y) = covol(σ(𝔣𝔞))⁻¹ (−i)^{Tr p} N(y)^{−1/2} ∏ y_w^{−P_w} ∏ mult_w^{P_w} τ(χ, y₀) conj N(σ(y₀)^p) ·
+  θ_{χ⁻¹}(J, y*)`, with `J = y₀⁻¹(𝔣𝔞𝔡)⁻¹` and `y*_w = (mult_w |y₀|_w)²/y_w`.
+  - The auxiliary `y₀ ∈ 𝔣^∨` with `y₀𝔣𝔡 + 𝔣 = 1` always exists.
+  - Route: split `𝔞` into cosets mod `𝔣𝔞`, apply shifted Poisson summation read through the trace dual, and collapse
+    the finite Fourier sum to the Gauss sum `τ(χ, y₀)`.
+- H3 `HeckeUnfolding.lean` (0e86bfc): **unfolding**. The unit-orbit parametrisation of the cone turns the integral
+  of the centred kernel into
+  `(|d_K| N𝔣)^{s/2} ∏_real Γ_ℝ(s + P_w) ∏_complex Γ_ℂ(s + P_w/2) · χ_u(J) · L_{[J]⁻¹}(s)`; the powers of `2`
+  cancel exactly.
+- H4a `HeckeRayClassSum.lean` (f856a25): **the class sum**.
+  - Every class has representatives prime to `𝔣`, and the class sum has Mellin transform
+    `mellinConst χ s · L(s, χ_u)`.
+  - For primitive `ψ`: `P_w = 1` exactly on `S`, the polar flag `ε` is `1` exactly at conductor one, and the gamma
+    factor is `rayGammaFactor (r₁ − |S|) |S| r₂ (|d_K| N𝔣)`.
+- H2 `HeckeKernelFE.lean` (fbe910d): **the kernel pair**. `K_χ(𝔞, 1/u) = W u^k K_{χ⁻¹}(J, u)` on the same
+  fundamental domain at level `1`, with `k = 1/2 + Tr p/n`, `W = (−i)^{Tr p} τ(χ, y₀) conj N(y₀^p)/(√N𝔣 |N(y₀^p)|)`
+  and `|W| = 1`. It is packaged as TauCeti's `FEPairWithLevel` (`heckeKernelFEPair`), whose `Λ` is entire of order
+  one when `ε(χ) = 0`.
+- H4b `HeckeRayXi.lean` (69eb4e6, ab0a123): **the completion**.
+  - `rayXi ψ` is the class sum of H2's pairs, with one `y₀`.
+  - It equals the gamma factor times `L(s, ψ)` on `Re s > 1`.
+  - `isRayCompletion_rayXi`; independence of the choices.
+- H6 interface `RayExplicit.lean` (1a36b9e): `IsRayCompletion ψ e o c₂ Q F` lists what a completion must satisfy.
+  - `L` is entire and is its Dirichlet series.
+  - `F` is entire of order one, and `F = Q^{s/2} Γ_ℝ(s)^e Γ_ℝ(s + 1)^o Γ_ℂ(s)^{c₂} L` on `Re s > 0`.
+  - `F(1 − s) = W conj F(s̄)` with `W ≠ 0`.
+  - From these alone follow the strip, the zero symmetry, `F′/F` at `0` and `1`, the finite part, the Riesz
+    identity, the explicit formula and positivity.
+  - Witness at conductor one: `isRayCompletion_heckeClassXi`.
+- H5–H6 pieces:
+  - `ArchRay.lean` (5fecd89): the archimedean side for any `(e, o, c₂, A)`, with three towers: `G(2,2)` at the `e`
+    places, `G(1,2)` at the `o` places, `G(1,1)` at the `c₂` places. The finite part is
+    `c = −κ̄ + (e + o + 2c₂)(γ + log 2π) − A`, and the zero at `0` has order `e + c₂`.
+  - `RayRiesz.lean` (82c1a91): the Riesz identity
+    `R_ψ(y) = Σ_ρ m_ρ y^ρ/(ρ(1 − ρ)) + e G(2,2) + o G(1,2) + c₂ G(1,1) + c + (e + c₂)(1 + log y)`.
+  - `RayNonvanishing.lean` (22b55fd): the nonvanishing on `Re s ≥ 1`.
+
+**Two points of structure.**
+- *The ramified real places need no shift.* `Γ_ℝ(s + 1)` has no pole at `s = 0`, so these places add the tower
+  `G(1,2)` and nothing at `0`. The zero of `L(·, ψ)` at `0` has order `e + c₂ = r₁ − |S| + r₂`, not `r₁ + r₂`. The odd
+  Dirichlet case of §7.8 is the instance `K = ℚ`, `e = 0`, `o = 1`. In the finite part only `e + o + 2c₂ = n`
+  enters, as in §7.9.
+- *The root number does not depend on the class.* The dual ideal of the representative `𝔞_c` is
+  `J_c = (y₀𝔣𝔡𝔞_c)⁻¹`, so `J_c 𝔞_c = (y₀𝔣𝔡)⁻¹` for every class `c`. The class factor
+  `χ_u(𝔞_c)⁻¹ conj χ_u(J_c)` is therefore `ψ(y₀𝔣𝔡)` for all `c`. Summing H2's pairs over the classes gives one
+  functional equation with `W(ψ) = W(χ, y₀) · ψ(y₀𝔣𝔡)`. With `y₀ = 1` at conductor one the last factor is `χ([𝔡])`,
+  §7.9's root number; that case is proved through `heckeClassXi`.
+
+Classical sources:
+- Hecke (1918, 1920): Grössencharaktere, the theta functional equation, the continuation and functional equation of
+  `L(s, ψ)` with root number a normalised Gauss sum.
+- Tate (1950): the same by adelic Fourier analysis.
+- Neukirch, *Algebraic Number Theory*, ch. VII §8; Lang, *Algebraic Number Theory*, ch. XIII–XIV.
+- Landau (1905): nonvanishing at `1`.
+- Weil (1952): the explicit formula.
+
+Our links reach these classical results:
+- Hecke's functional equation for every primitive ray class character, with `Γ_ℝ(s + 1)` at the ramified real places
+  and the Gauss-sum root number of modulus one;
+- the standard archimedean term of the explicit formula in the ramified case;
+- the constant `c`, the analogue of Davenport's `b(χ)` (§7.8) for ray class characters.
+
+Not formalised: test values of `W(ψ)` against Mathlib's Dirichlet root number at `K = ℚ`.
+
 ## 8. Open items and questions for the owner
 
 1. T5: E1 is proved in PaperLib (§7.1). The owner chose C (cite and build), after the check of §7.3: no own
@@ -811,9 +919,10 @@ formalised here.
    (`zetaExplicitFormula`), and the same for `ζ_K` of every number field (§7.7, `dedekindExplicitFormula`) and for
    `L(s, χ)`, `χ ≠ 1` primitive, real or complex (§7.8, `dirichletExplicitFormula`; GRH for `χ` a hypothesis in
    positivity), and for every character `χ ≠ 1` of the ideal class group of a number field (§7.9,
-   `heckeClassExplicitFormula`; GRH for `χ` a hypothesis in positivity). Open: ramified Hecke characters (port
-   PaperLib's functional equation, or build Hecke's theta functional equation ourselves: the owner's choice, §7.9),
-   `ζ(E, s)` (§7.3 (c)) and the converse (§7.3 (d)).
+   `heckeClassExplicitFormula`; GRH for `χ` a hypothesis in positivity), and for every primitive ray class
+   character `ψ ≠ 1`, ramified ones included (§7.10, `exists_rayClassExplicitFormula`; the functional equation built
+   ourselves from Hecke's theta inversion, the owner's choice). Open: `ζ(E, s)` (§7.3 (c)), the converse (§7.3 (d)),
+   and for §7.10 test values of `W(ψ)` against Mathlib's Dirichlet root number at `K = ℚ`.
 2. §6.4: done for `E_i × E_i` (a61e875). `E_ρ × E_ρ` needs a `ℤ[ρ]` CM action on `y² = x³ + 1` (§6.4).
 3. T1 remainders: done (§9, 54478ef).
 4. `docs/REVIEW-2026-12-04.md` still lists F7 as open (§3.3); this account records the fix. Whether to annotate the
