@@ -163,3 +163,16 @@ H1 and H3 are independent; H2 needs H1; H4 needs H2 and H3; H5 and H6 need H4.
   - `Λ(s/2 + q) = W Λ^∨((1 − s)/2 + q)`;
   - when `ε(χ) = 0` (ramified, or `Tr p ≠ 0`): entire, of order one.
   `W` depends on `(χ, y₀)` only, not on `𝔞`.
+- 6 Dec 2026: **H4 done; the sheet is complete.** `S75/HeckeRayXi.lean` (H4b):
+  - `rayXi ψ := Σ_c χ_u(𝔞_c)⁻¹ Λ_c(s/2 + q)`, the class sum of H2's pairs, with one `y₀` (`y₀ = 1` when `𝔣 = 𝓞_K`) and
+    integral representatives coprime to `𝔣`.
+  - On `Re s > 1`, `rayXi ψ = rayGammaFactor (r₁ − |S|) |S| r₂ (|d_K| N𝔣) · L(s, ψ)`.
+  - Entire and of order one; `L(s, ψ) = rayXi ψ · rayGammaFactorInv` is entire (`heckeLFunctionC_eq_rayXi_mul`).
+  - The functional equation `rayXi ψ(1 − s) = W(ψ) conj rayXi ψ(s̄)`, with
+    `W(ψ) = (−i)^{|S|} τ(χ, y₀) conj N(y₀^p)/(√N𝔣 |N(y₀^p)|) · ψ(y₀𝔣𝔡)` and `|W(ψ)| = 1`. The class factor
+    `χ_u(𝔞_c)⁻¹ χ̄_u(J_c) = ψ(y₀𝔣𝔡)` is the same for every class because `J_c 𝔞_c = (y₀𝔣𝔡)⁻¹`.
+  - `isRayCompletion_rayXi`, hence `rayClassExplicitFormula` (conductor `≠ 1`), `exists_isRayCompletion` and
+    `rayClass_weil_positivity` for every primitive `ψ ≠ 1` (conductor one via `heckeClassXi`), under `HeckeGRH` as a
+    hypothesis.
+  Open: independence of `W(ψ)` from the choice of `y₀` and representatives; test values against Mathlib's Dirichlet
+  `rootNumber` at `K = ℚ`.
