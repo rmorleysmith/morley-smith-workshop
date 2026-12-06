@@ -115,3 +115,7 @@ H1 and H3 are independent; H2 needs H1; H4 needs H2 and H3; H5 and H6 need H4.
   `R_ψ(y) = Σ_ρ y^ρ/(ρ(1 − ρ)) + e G(2,2) + o G(1,2) + c₂ G(1,1) + c + (e + c₂)(1 + log y)`. The odd places need no
   shift and add nothing at `0`. Conductor one entered `HeckeClassRiesz` only through "`L` is its Dirichlet series on
   `Re s > 1` and entire"; here these are the inputs `hEq`, `hA`, for H4 to discharge.
+- 6 Dec 2026: H5's nonvanishing done in `S75/RayNonvanishing.lean` for every modulus, given the same two inputs:
+  `L(s, χ) ≠ 0` on `Re s ≥ 1` (`heckeLFunctionC_ne_zero_of_one_le_re_of_entire`). TauCeti's nonvanishing is general;
+  only the bridge to `continuedLFunctionOfWeight` was conductor one. Landau's argument for quadratic `χ` goes through
+  with `χ(𝔭) = 0` at the primes dividing `𝔪`, so `1 + ε + ⋯ + εⁿ ≥ 0` with `ε ∈ {0, ±1}`.
