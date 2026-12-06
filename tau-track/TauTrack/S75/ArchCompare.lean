@@ -48,7 +48,7 @@ open scoped ComplexConjugate ComplexOrder
 
 /-- The polar term as Laplace integrals of the even part: `û(0) + û(1)` is
 `∫_0^∞ e^{−t/2} v + ∫_0^∞ e^{t/2} v`. -/
-private theorem zetaPoleSide_eq_split {u : ℝ → ℂ} (hu : ContDiff ℝ 2 u)
+theorem zetaPoleSide_eq_split {u : ℝ → ℂ} (hu : ContDiff ℝ 2 u)
     (hus : HasCompactSupport u) :
     zetaPoleSide u =
       (∫ t in Ioi (0 : ℝ), (Real.exp (t / 2) : ℂ) * (u t + u (-t))) +

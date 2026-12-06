@@ -7,7 +7,8 @@ step for `E_i × E_i` (§6.4, a61e875), the point-3 remainders of T1 (§9, 54478
 in PaperLib (§7.1). Later on 6 Dec (§7.4, 605c7d7): T5 built on the Witt families, with E1 for `ζ` as a named input and
 the Riemann hypothesis only as a hypothesis (the owner keeps Alpöge's proof out of the chain for now). Then (§7.5):
 route B′ makes E1 a theorem on our pin, for `ζ` and for `ζ_K`, from TauCeti's unconditional Riesz formula. Evening
-(§7.6): PaperLib's archimedean form derived from ours, so E1 in PaperLib's shape (`ZetaExplicitFormula`) is a theorem.
+(§7.6): PaperLib's archimedean form derived from ours, so E1 in PaperLib's shape (`ZetaExplicitFormula`) is a theorem;
+then the same for `ζ_K` of every number field (§7.7, `DedekindExplicitFormula`).
 
 ## 0. How the claims were checked (6 Dec 2026)
 
@@ -240,9 +241,9 @@ isogeny, (ii) `[i]` on `y² = x³ − x`) is built in three files, standard axio
 Classical: Tate modules and `End(E) ⊗ ℤ_ℓ ↪ End(T_ℓ E)` (Silverman *AEC* III.7); Deuring (CM by `ℤ[i]`); Tate
 (1966) for the conjecture on `E × E` over finite fields.
 
-## 7. T5: Weil's explicit formula and positivity (built, §7.4–§7.6)
+## 7. T5: Weil's explicit formula and positivity (built, §7.4–§7.7)
 
-Built (§7.4–§7.6). `docs/WEIL-POSITIVITY-NOTES.md` was read, not edited.
+Built (§7.4–§7.7). `docs/WEIL-POSITIVITY-NOTES.md` was read, not edited.
 
 ### 7.1 What exists (listed 6 Dec 2026)
 
@@ -610,14 +611,59 @@ formula from a Sturm–Liouville computation, with `L = D² − 1/4`. The gamma 
 their eigenvalues `2k(2k+1)` are exactly the Riesz denominators. The trivial zeros `−2k` sit at the same places on both
 sides.
 
+### 7.7 Built: PaperLib's shape for `ζ_K`, every number field (6 Dec 2026, evening)
+
+At the owner's request, after §7.6. PaperLib's completion is `Q^s ∏_j Γ(λ_j s + μ_j) L(s)`, and its archimedean kernel is
+`2 log Q + Σ_j λ_j(ψ(λ_j(1/2 + ir) + μ_j) + conj)`. For `ζ_K`, Hecke's completion
+`|d_K|^{s/2} Γ_ℝ(s)^{r₁} Γ_ℂ(s)^{r₂} ζ_K(s)` gives:
+- `Q = |d_K|^{1/2} π^{−r₁/2} (2π)^{−r₂}`;
+- `r₁` factors `Γ(s/2)` and `r₂` factors `Γ(s)`.
+
+This is `dedekindArchKernel`, and its `K = ℚ` case is `ζ`'s kernel (`dedekindArchKernel_rat`).
+
+**`DedekindExplicitFormula K` is a theorem (`dedekindExplicitFormula`)**: zeros of `ξ_K`, the polar term `û(0) + û(1)`,
+the archimedean term and the prime side `Λ_K`. Four files:
+- `S75/ArchGamma.lean`. PaperLib's term for one factor `Γ(λs + μ)`, any `λ > 0`, `μ ≥ 0` (`hasSum_gammaArchSide`):
+  `(1/2π)∫ û(1/2 + ir) λ(ψ + ψ̄) dr + 2λγ u(0) = Σ_n (2λ u(0)/(n+1) − ∫_0^∞ e^{−b_n t} v)`, with `b_n = (n + μ)/λ + 1/2`.
+  Here `b_n` is the distance from the critical line to the trivial zero `−(n + μ)/λ`. The domination is
+  `O((n+1)^{−2})`, from `n + 1 ≤ (λ + 2) b_n`. `ζ`'s case is `λ = 1/2`, `μ = 0`.
+- `S75/ArchByPartsDedekind.lean`. Our side, by parts (`hasSum_rieszArch_dedekindRieszMain`).
+  - `E_K` is a linear combination of `y`, `y log y`, `G(2,2)`, `G(1,1)`, `1` and `log y`, and `rieszArch` is linear in
+    `E` (`rieszArch_add`, `rieszArch_smul`).
+  - The table: `y ↦ u(0)`, `1 ↦ −u(0)`, `y log y ↦ 2u(0) + ∫_0^∞ e^{t/2} v`, `log y ↦ 2u(0) − ∫_0^∞ e^{−t/2} v`.
+  - One gamma-correction lemma covers every `G(a,d)` (`hasSum_neg_rieszArch_rieszGammaCorrection`): the term
+    `e^{−(a+dn+1/2)t}` is an eigenfunction with eigenvalue `(a+dn)(a+dn+1)`, its Riesz denominator.
+- `S75/DedekindOrigin.lean`. **The finite part of `ζ_K'/ζ_K` at `0`** (`logDerivFinitePart_dedekindZetaC_zero`):
+  `c_K = n(γ + log 2π) − log |d_K| − γ_K`, with `n = [K : ℚ]` and `γ_K` the Euler–Kronecker constant. For `ℚ` it is
+  `ζ'(0)/ζ(0) = log 2π`.
+  - From `ξ_K(1 − s) = ξ_K(s)`: `ξ_K'/ξ_K(0) + ξ_K'/ξ_K(1) = 0` (`logDeriv_dedekindXi_zero_add_one`).
+  - TauCeti's evaluations of both sides are private. They are reproduced here, with credit, as
+    `logDeriv_dedekindXi_zero_eq` and `logDeriv_dedekindXi_one_eq`, together with `Γ_ℝ'/Γ_ℝ(1)`, `Γ_ℝ'/Γ_ℝ(2)` and
+    `Γ_ℂ'/Γ_ℂ(1)`.
+- `S75/ArchCompareDedekind.lean`. The match (`zetaPoleSide_add_dedekindArchSide`), place by place:
+  - a real place by `ζ`'s shift and `−log 2`;
+  - a complex place by the shift `n + 1/2 → n + 3/2` and `Σ_n (1/(n+2) − 1/(n+1)) = −1`;
+  - each shift leaves one `∫_0^∞ e^{−t/2} v`. These `r₁ + r₂` integrals, less the one in `û(0)`, are absorbed by the
+    term `−(r₁ + r₂ − 1) t e^{−t/2}` of `E_K`, which comes from the zero of order `r₁ + r₂ − 1` of `ζ_K` at `0`;
+  - the discriminant cancels through `c_K`.
+  Then `dedekindExplicitFormula` follows from `dedekind_rieszWeil`, since `Λ_K` is real
+  (`conj_normCoeff_vonMangoldt`). `dedekind_weil_positivity_paperLib` gives PaperLib's `W_K(u ⋆ ũ) ≥ 0` under ERH
+  for `K`, a hypothesis.
+
+Classical: Hecke (1917) for `Λ_K` and its functional equation; Weil (1952); Barner (1981) for the archimedean term of a
+number field as a sum over trivial zeros; Ihara (2006) for `γ_K`. The formula for `c_K` is the classical expression of
+`ζ_K'/ζ_K` at `0` through the functional equation. Our links reach PaperLib's form of Weil's explicit formula for
+every number field. Two things fit the Sturm–Liouville picture: the order of the zero of `ζ_K` at `0` is the size of a
+Jordan block of `L` at eigenvalue `0`, and each trivial zero is an eigenfunction.
+
 ## 8. Open items and questions for the owner
 
 1. T5: E1 is proved in PaperLib (§7.1). The owner chose C (cite and build), after the check of §7.3: no own
    shortcut to E1; the framework's directions are §7.3 (a)–(d). (a) and (b) are built (§7.4), with RH as a hypothesis.
    Route B′ (§7.5) makes E1 a theorem on our pin, for `ζ` and `ζ_K`, in its own archimedean form; positivity now needs
    only RH (resp. ERH). PaperLib's archimedean form follows from ours (§7.6), so `ZetaExplicitFormula` is a theorem
-   (`zetaExplicitFormula`). Open: the same match for `ζ_K` (its gamma factors `Γ_ℝ^{r₁}Γ_ℂ^{r₂}`), `ζ(E, s)`
-   (§7.3 (c)), and the converse (§7.3 (d)).
+   (`zetaExplicitFormula`), and the same for `ζ_K` of every number field (§7.7, `dedekindExplicitFormula`). Open:
+   `ζ(E, s)` (§7.3 (c)) and the converse (§7.3 (d)).
 2. §6.4: done for `E_i × E_i` (a61e875). `E_ρ × E_ρ` needs a `ℤ[ρ]` CM action on `y² = x³ + 1` (§6.4).
 3. T1 remainders: done (§9, 54478ef).
 4. `docs/REVIEW-2026-12-04.md` still lists F7 as open (§3.3); this account records the fix. Whether to annotate the

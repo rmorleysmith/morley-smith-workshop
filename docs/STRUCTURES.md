@@ -2449,7 +2449,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *Chowla–Selberg*: one transcendental number `θ₀₀(Ω)` remains; the CM by `ℤ[√−2]`
     (S73-PLAN §8.19) is the route to it.
 
-### 1.81 The trivial zeros are eigenfunctions too: PaperLib's archimedean term from ours (6 Dec 2026)
+### 1.81 The trivial zeros are eigenfunctions too: PaperLib's archimedean term from ours, for `ζ` and `ζ_K` (6 Dec 2026)
 
 - **Status.** Lean, standard axioms. Three files:
   - `S75/ArchFourier.lean`: `critFourier`, `norm_critFourier_le`, `integral_critFourier_mul_cexp`,
@@ -2461,6 +2461,13 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
   The cellular formulas of 1.76 (`cellular_explicitFormula`, `ℙⁿ`, `LG(N, 2N)`) no longer take E1 as a hypothesis.
   Account `docs/ZETA-TATE-CONSOLIDATION.md` §7.6.
+  - For `ζ_K` (account §7.7):
+    - `S75/ArchGamma.lean`: `gammaArchKernel`, `hasSum_gammaArchSide`, which covers one factor `Γ(λs + μ)` for any
+      `λ > 0`, `μ ≥ 0`;
+    - `S75/ArchByPartsDedekind.lean`: `hasSum_rieszArch_dedekindRieszMain`, `rieszArch_add`, `rieszArch_log`;
+    - `S75/DedekindOrigin.lean`: `logDerivFinitePart_dedekindZetaC_zero`, `logDeriv_dedekindXi_zero_add_one`;
+    - `S75/ArchCompareDedekind.lean`: `dedekindArchKernel`, **`dedekindExplicitFormula : DedekindExplicitFormula K`**,
+      `dedekind_weil_positivity_paperLib` (ERH a hypothesis).
 - **Statement.** For a test function `u`, with `v(t) = u(t) + u(−t)`:
   `û(0) + û(1) + (1/2π)∫ û(1/2 + ir) K(r) dr = −∫ e^{−|x|/2} E(e^{|x|}) (L u)(x) dx`,
   `K(r) = −log π + Re ψ(1/4 + ir/2)`. Both sides are Laplace integrals of `v` on `t > 0`, at the rates `2n + 1/2`:
@@ -2474,10 +2481,18 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Gauss (1812) for the series of `ψ`; Weil (1952) for the archimedean distribution; Barner (1981)
   and Bombieri (2000) for the archimedean term as a sum over the trivial zeros. Our link reaches the standard term from
   a Sturm–Liouville computation on the half-line; no PaperLib theorem is used.
+- **For `ζ_K`.** Each place settles its own account:
+  - a real place by `ζ`'s series and `−log 2`;
+  - a complex place (`Γ(s)`, trivial zeros at every `−k`) by the telescoping `Σ(1/(n+2) − 1/(n+1)) = −1`.
+
+  The zero of `ζ_K` at `0`, of order `r₁ + r₂ − 1`, is the Jordan block `t e^{−t/2}` of `L` at eigenvalue `0`. It
+  absorbs the left-over `∫_0^∞ e^{−t/2} v` that each place's index shift leaves behind. The discriminant enters only
+  through the finite part of `ζ_K'/ζ_K` at `0`, which by `ξ_K(1 − s) = ξ_K(s)` is `n(γ + log 2π) − log |d_K| − γ_K`.
 - **Could parallel.**
-  - *`ξ_K`*: the same computation with the gamma factors `Γ_ℝ^{r₁}Γ_ℂ^{r₂}`. The trivial zeros sit at `−2k` (real
-    places) and `−k` (complex places), with eigenvalues `s(s − 1)` at those points. It would give PaperLib's shape for
-    `ζ_K` from `dedekind_rieszWeil`.
+  - *Any real-shift gamma factor*: `hasSum_gammaArchSide` is PaperLib's archimedean term for one factor
+    `Γ(λs + μ)` as Laplace integrals at the rates `(n + μ)/λ + 1/2`. These are the distances from the line to the
+    trivial zeros `−(n + μ)/λ`. Dirichlet `L`-functions (`μ = 0` or `1/2`) and Hecke `L`-functions fit the same
+    template, given a Riesz formula.
   - *The parity*: the archimedean term splits as the `H⁰ + H²` poles (eigenvalue `0`) plus a tower of
     trivial-zero eigenfunctions. Weil's functional is then a sum over all of `L`'s spectrum met by `ξ`: zeros, poles
     and trivial zeros.

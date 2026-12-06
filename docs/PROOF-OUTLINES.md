@@ -8551,4 +8551,31 @@ Route B′, same afternoon (STRUCTURES 1.79; account §7.5). No named input; RH 
     - Pitfall: `set v := …` replaces only in hypotheses that exist when it runs; a `HasSum` obtained later still
       shows `u t + u (−t)`, so a `simp` lemma stated with `v` does not fire.
 
-Done in Lean: items 18–24, named in STRUCTURES 1.79 and 1.81.
+25. **One gamma factor `Γ(λs + μ)`** (`ArchGamma.lean`). Gauss's series at `s = λ(1/2 + ir) + μ` (`Re s > 0`). The
+    identity `λ/(s + n) = 1/(b_n + ir)` with `b_n = (n + μ)/λ + 1/2`. The real term
+    `T_n = (2λr² + b_n(2μ + λ − 2))/((n+1)(b_n² + r²))`. Domination
+    `|ĝ T_n| ≤ 2λ(∫|L u|)/((n+1)(b_n² + r²)) + |2μ + λ − 2||ĝ|/(b_n(n+1))`, using `n + 1 ≤ (λ + 2) b_n` rather than a
+    `min`. ArchFourier's pairings, inversion and integrability lemmas are reused unchanged.
+26. **`E_K` by parts** (`ArchByPartsDedekind.lean`).
+    - Linearity of `rieszArch` in `E`: integrability from continuity on `Ici 1`, then `integral_add`.
+    - A table of values for `y`, `1`, `y log y` and `log y`. The last needs
+      `∫_0^∞ t e^{ct} L v = 2u(0) + 2c∫ e^{ct} v + (c² − 1/4)∫ t e^{ct} v`, the Jordan block at `c = −1/2`.
+    - One lemma for every `G(a, d)`. Its summability comes from TauCeti's public `summable_rieszGammaCorrection` at
+      `y = 1`, because the weight lemma is private.
+    - Pitfall: `Real.continuous_mul_log` is outside the import closure; continuity of `y log y` on `Ici 1` is proved
+      inline.
+27. **`c_K` and the match** (`DedekindOrigin.lean`, `ArchCompareDedekind.lean`).
+    - `deriv_comp_const_sub` on `ξ_K(1 − s) = ξ_K(s)` gives `ξ_K'(0) = −ξ_K'(1)`.
+    - TauCeti's private `logDeriv_clearedCompletion_zero`/`_one` and `regularGammaLogDeriv_zero` are re-proved
+      publicly.
+    - `ψ(1) = −γ` and `ψ(1/2) = −γ − 2 log 2` give the gamma values. `card_add_two_mul_card_eq_rank` turns
+      `r₁ + 2r₂` into the degree.
+    - In the match, both PaperLib series are shifted (`hasSum_nat_add_iff' 1`) and combined with ours as
+      `r₁·(real) + r₂·(complex) + ours`. `HasSum.unique` against `r₁u(0)(−log 2) + r₂u(0)(−1)` finishes, then
+      `linear_combination huniq + u 0 * hc`.
+    - Pitfall: `integral_add` with a pre-built `(f.add g)` fails to rewrite (Pi-sum form). Rewrite without arguments
+      and close the side goals afterwards.
+    - Pitfall: the body of `IdealArithmeticFunction.vonMangoldt` is not exposed. Use
+      `Complex.conj_eq_iff_im.mpr vonMangoldt_im`.
+
+Done in Lean: items 18–27, named in STRUCTURES 1.79 and 1.81.
