@@ -1050,23 +1050,26 @@ relation (1950), both at the level of prime sides.
      `F` is real on `ℝ` (`completedRSbar_eq`), so `F(1 − s) = −conj F(s̄)`: the shape of `IsRayCompletion` with
      `W = −1`. `F` completes `Σ_𝔞 ψ(𝔞)N𝔞^{−s−3/2}` over `ℤ[ζ₁₂]` with gamma factor
      `20736^{s/2}Γ_ℂ(s + 3/2)Γ_ℂ(s + 1/2)` up to a constant (`completedRS_eq_psi`), and `F ≢ 0`.
-   - *(a) Order one.* S69's `shimuraFEPair` is a strong `WeakFEPair`, and TauCeti's `IsStrongFEPair.orderLE_Λ` gives
-     `OrderLE Λ 1` from `exp(−c u^α)` decay of both theta kernels. S69 proves decay faster than every power
-     (`isBigO_shimuraTheta`, from `IsKernel.exists_theta_le`). The step missing is exponential decay of
-     `kernelTheta` for a kernel. Then `rsΛ = 144^{−s}Λ_I` and the shift `t = s + 3/2` keep order one.
+   - *(a) Order one, and the key glue.* S75's own `HeckeRayXi` already proves Hecke's completion for every TauCeti
+     `Grossencharacter` `χ` with `ε(χ) = 0`, any infinity type: `heckeXi χ d` is entire of order one
+     (`orderLE_heckeXi`) with `Ξ_χ(1 − s) = W(χ) conj Ξ_χ(s̄)` (`heckeXi_one_sub`). `ε(χ) = 0` holds when the finite
+     conductor is non-trivial (TauCeti's `heckeEpsilon_def`), as for `ψ` (`N𝔣 = 144`). The step missing is to
+     **present S69's `ψ` as a `Grossencharacter` of `ℚ(ζ₁₂)`**: an idele class character whose ideal shadow is
+     `psiHom`, built with TauCeti's `compatibility` (Hecke's unit relation) and `exists_grossencharacter_iff_isAlgebraic`.
+     Then `Λ_ψ` and `heckeXi` complete the same Dirichlet series and agree. A second route to order one alone:
+     S69's `shimuraFEPair` is a strong `WeakFEPair`, and TauCeti's `IsStrongFEPair.orderLE_Λ` needs `exp(−c u^α)`
+     decay of both theta kernels, where S69 proves decay faster than every power (`isBigO_shimuraTheta`).
    - *(b) The zeros in the open strip.* The engine (`zeroSide_eq_of_riesz_conj`, and `F(0), F(1) ≠ 0` for the
      Riesz weights `1/(ρ(1 − ρ))`) needs `L(ψ_u, s) ≠ 0` on `Re s = 1`, Hecke's non-vanishing (1920). The classical
-     proof is the 3–4–1 inequality with `L(ψ², s)`, so it needs `L(ψ², s)` continued to `Re s = 1`, either by a second
-     Rankin–Selberg construction like S69's or by a general Grössencharacter functional equation. S71's
-     `sq_mul_restrQ_eq` holds for every ideal hom `χ` of `ℤ[ζ₁₂]`, `ψ` included, so `ψ²` is already written through
-     the restrictions of `ψ` to `ℚ`, `ℚ(i)`, `ℚ(ρ)` and `ℚ(√3)`; turning that into a continuation of `L(ψ², s)` is the
-     first step. TauCeti's
-     non-vanishing (`LFunctions/Hecke/Nonvanishing.lean`) is for ray class characters only. Its
-     `LFunctions/Grossencharacter/` has the theta and Mellin-kernel groundwork (`Theta`, `Harmonic`,
-     `MellinKernel/{Basic, Principal}`, `GaussSum`, `Inverse`, `Conductor`, `Compatibility`, `FiniteCharacter`,
-     `Basic`; upstream main also `Conjugate`) and no functional equation: listed at the pin 0ebf08ec8a and at
-     upstream main 1d5eabdc0c, 6 Dec 2026. No corpus file proves either (grep of tau-track S62, S69, S71, Zeta12 and
-     morley-smith-formal origin/main, 6 Dec 2026).
+     proof is the 3–4–1 inequality with `ζ_K`, `L(ψ)` and `L(ψ²)`. With ψ² presented as in (a), `L(ψ², s)` is entire
+     by the same `heckeXi`, so what remains is the 3–4–1 step for unitary weights. TauCeti's
+     `threeFourOne_re_neg_logDeriv_LSeries_nonneg` and its non-vanishing (`LFunctions/Hecke/Nonvanishing.lean`) are
+     stated for ray class characters. S71's `sq_mul_restrQ_eq` holds for every ideal hom of `ℤ[ζ₁₂]`, `ψ` included.
+     TauCeti's `LFunctions/Grossencharacter/` was listed at the pin 0ebf08ec8a and at upstream main 1d5eabdc0c on
+     6 Dec 2026. It has the groundwork (`Theta`, `Harmonic`, `MellinKernel/{Basic, Principal}`, `GaussSum`, `Inverse`,
+     `Conductor`, `Compatibility`, `FiniteCharacter`, `Basic`; upstream also `Conjugate`) and no functional equation.
+     Ours is S75's. No corpus file proves `L(ψ, s) ≠ 0` on `Re s = 1`: grep of tau-track S62, S69, S71, Zeta12 and
+     morley-smith-formal origin/main, 6 Dec 2026.
    - *(c) The prime side.* `−L′/L(ψ_u, s) = Σ_𝔞 ψ_u(𝔞)Λ(𝔞)N𝔞^{−s}` on `Re s > 1`. `psiHom` is a monoid hom on ideals,
      so this is TauCeti's `logDeriv_LSeries_eq_neg_tsum_vonMangoldtTransform` with
      `vonMangoldt_ofMultiplicativeIdealWeight` (`EulerProduct/Logarithm/VonMangoldtCoeff.lean`) for `ψ_u = ψ/N^{3/2}`.
@@ -1079,8 +1082,9 @@ relation (1950), both at the level of prime sides.
 
    With (a)–(e), §7.10's chain gives `ExplicitFormulaFor F 0 (arch of Γ_ℂ(s + 1/2)Γ_ℂ(s + 3/2), log 20736)` with prime
    coefficients `Σ_{N𝔞 = n} ψ_u(𝔞)Λ(𝔞)`. Then, by `sum_primeSide`, the formula for the whole central object
-   (§7.11). Suggested order: (a), (c), (e) in one file; then (d), shared with item 1; (b) last, as the main analytic
-   input. The choice is the owner's.
+   (§7.11). Suggested order: the presentation of `ψ` in (a) first, since it also gives the functional equation in
+   S75's own form; then (c) and (e); then (d), shared with item 1; then the 3–4–1 step of (b). The choice is the
+   owner's.
 
 ## 9. Point 3: the singular fibres and `LG(N, 2N)` over every `𝔽_{pⁿ}` (done, 54478ef)
 
