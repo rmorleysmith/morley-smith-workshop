@@ -8290,6 +8290,59 @@ Done in Lean: all of the above, named in STRUCTURES 1.99.
 
 Done in Lean: all of the above, named in STRUCTURES 1.104.
 
+## S73 round 23: `T³` through the lattice `ℤ³` (6 Dec 2026)
+
+`S73/LatticeHeat`, `LatticeShells`, `LatticeEpstein`, `LatticeGalerkin`; S73-PLAN §10,
+STRUCTURES 1.110.
+
+1. **`θ³` over `ℤ³`.**
+   - `hasSum_cube`: `HasSum.mul` twice (`summable_mul_of_summable_norm`, `Summable.mul_norm`), then
+     `Equiv.hasSum_iff` with `waveEquiv : Wave ≃ (ℤ × ℤ) × ℤ`.
+   - State it for an abstract `g`. With the concrete exponentials the unifier times out.
+2. **Inversion.**
+   - Apply `jacobiTheta_S_smul` at `τ = ix`, using `modular_S_smul`.
+   - `field_simp` then `linear_combination (−1) · I_sq` gives `S • τ = i/x`.
+   - Cube with `rpow_natCast` and `rpow_mul`.
+3. **Weyl.** `θ(iu) → 1` from `isBigO_at_im_infty_jacobiTheta_sub_one` composed with
+   `u ↦ iu`; then the inversion and `tendsto_inv_nhdsGT_zero`.
+4. **Weight `3/2`.** `(halfIntegralLaw_thetaScaled 1)` three times by `.mul`, then `.of_exp_eq`
+   and `.congr_char` with `kroneckerSym_one_left`.
+5. **Shells.**
+   - `hasSum_shells`: `(Equiv.sigmaFiberEquiv normSq).hasSum_iff`, then `HasSum.sigma`.
+   - On each fibre: `Fintype.subtype (shell n)` and `Fintype.card_of_subtype`.
+   - Bound the box by `Nat.sqrt n` (`Nat.le_sqrt'`): kernel memory fell from 20.8 GB to 7.5 GB.
+6. **Mod 8 and mod 4.**
+   - Cast `normSq` to `ZMod 8` or `ZMod 4` and `decide` the residue statement.
+   - `r₃(4n) = r₃(n)` by `card_nbij'` with `k ↦ 2k`, inverse `k ↦ k/2` (`Int.mul_ediv_cancel'`).
+7. **FE pair.**
+   - `Θ − 1 = (θ − 1)(θ² + θ + 1) = O(e^{−πt})`, which is `o(t^r)`.
+   - `symm` by `unfold`, `congr 1`, `simp`.
+   - Functional equation and residue from `WeakFEPair`.
+8. **Dirichlet series.**
+   - `hasSum_mellin_pi_mul₀` over `Wave`, with `a = 1` and `p = |k|²`.
+   - The convergence uses the corpus's `summable_norm_intVec_rpow` (sup norm, `‖x‖² ≤ |k|²`,
+     `rpow_le_rpow_of_nonpos`).
+   - Then `hasSum_shells` and `LSeries.term`.
+9. **Heat moments.**
+   - `summable_of_isBigO` along `cofinite`: `x^σe^{−bx} → 0`, and `normSq → ∞` along `cofinite`
+     (finite preimages: `Tendsto.cofinite_of_finite_preimage_singleton`, `Nat.cofinite_eq_atTop`).
+   - Then `hasSum_mellin`.
+   - Powers: `ofReal_mul_cpow`, `ofReal_cpow`, `cpow_sub`, `cpow_neg`.
+10. **Shell budgets.**
+    - The per-mode derivatives (`hasDerivAt_modeEnergy`, `hasDerivAt_modeHelicity`) are F3's and
+      F5's computations for one `k`.
+    - Sum over `S.filter (normSq · = n)`; `ksq = n` there.
+    - Totals by `sum_fiberwise_of_maps_to` with `pair_leray_nonlin` / `transfer_leray_eq_zero`.
+
+Lean tips:
+- `open Complex hiding normSq`, because of the clash with our `normSq`.
+- `if_neg` and `if_false` are deprecated: use `simp only [h, ↓reduceIte]`.
+- `mul_cpow_ofReal_nonneg` is deprecated: use `ofReal_mul_cpow`.
+- `tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero` is in the root namespace.
+- For `ContinuousAt.comp` give `(f := fun t : ℝ => I * t)`, or it splits the product wrongly.
+
+Done in Lean: all of the above, named in STRUCTURES 1.110.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

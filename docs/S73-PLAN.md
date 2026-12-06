@@ -3838,4 +3838,135 @@ The new reading: F3's single involution `q ↔ r` gives energy. Helicity needs t
 product identity. These are two transpositions of the triad's three slots, and so generate its
 `S₃`. STRUCTURES 1.104.
 
-**Next.** §5 (iii), the log-periodic poles, when the owner calls for it.
+**Next.** §5 (iii), the log-periodic poles, when the owner calls for it. The owner chose the
+lattice round first (§10).
+
+## 10. Round 6: Navier–Stokes on `T³` through the lattice `ℤ³` (6 Dec 2026)
+
+The owner asked (6 Dec 2026, relayed by the main session) to model the flow through the lattice
+and its "orthogonal moments", using the corpus. Modelling only, as before. On the terms: the
+Fourier modes `e^{ik·x}`, `k ∈ ℤ³`, form an orthogonal basis of `L²(T³)` (Parseval), and the
+moments are the spectral (Sobolev) moments `M_s = ∑ |k|^{2s} |û_k|²` of the energy spectrum.
+"Orthogonal moments" is not a standard name for either. Elsewhere it means moments against
+orthogonal polynomials (Zernike, Legendre).
+
+**Picture.**
+- The linear part (heat/Stokes) is diagonal on `ℤ³`, with eigenvalue `−|k|²`. So it is lattice
+  theory: theta series, shells, `r₃(n)`, Epstein zeta.
+- The nonlinear part couples triads `k = p + q`. That is additive structure on `ℤ³`, which
+  modular forms do not see.
+- A modular form or `L`-series of the spectrum sees only shell totals: `E_n`, or `r₃(n)` for a
+  flat spectrum. It cannot tell which modes in a shell interact with which modes in another, and
+  that is where a blow-up would live.
+
+**Library check (6 Dec 2026).**
+- Octo (Mathlib), queries "sum of three squares Legendre theorem" and "number of representations
+  as sum of three squares": only `Nat.sum_four_squares`, `Nat.eq_sq_add_sq_iff` and the like.
+- `grep -rln "sum_three_squares\|three_squares\|threeSquare"` over `Mathlib/` and `TauCeti/`: no
+  files.
+- Used from Mathlib: `jacobiTheta`, `jacobiTheta_S_smul`, `isBigO_at_im_infty_jacobiTheta_sub_one`,
+  `WeakFEPair`, `hasSum_mellin`, `hasSum_mellin_pi_mul₀`, `LSeries`.
+- Used from TauCeti: `hurwitzClassNumber`, with first values by `decide +kernel`.
+- Used from the corpus:
+  - `Laplace/ThetaHeat` (heat equation for `θ₂`);
+  - `Siegel/HalfIntegralLaw` (the theta monoid, `HalfIntegralLaw`);
+  - `S41/EpsteinFE` (the Epstein functional equation for number-field lattices, whose pattern is
+    reused);
+  - `S62/LagrangianEpstein`'s `summable_norm_intVec_rpow` (sharp convergence on `ℤⁿ`);
+  - F1 `ShellAbscissa`, F3 `GalerkinEnergy`, F5 `GalerkinHelicity`.
+- The `Hub/` Hurwitz files were not needed: TauCeti's `H` suffices.
+
+### 10.1 L1: the heat trace is `θ³` (`S73/LatticeHeat.lean`)
+
+- **`hasSum_theta3`: `∑_{k∈ℤ³} e^{−πt|k|²} = θ(it)³`.** `hasSum_cube` cubes any sum over `ℤ` with
+  summable norms. Also `hasSum_heatTrace`: `∑ e^{−ν|k|²τ} = θ(iντ/π)³`.
+- **`theta3_inv`: `Θ(1/x) = x^{3/2} Θ(x)`.** This is Mathlib's `jacobiTheta_S_smul` cubed.
+- **`tendsto_rpow_mul_theta3`: `t^{3/2}Θ(t) → 1` as `t → 0⁺`.** In the heat variables,
+  `∑ e^{−ν|k|²τ} ~ (2π)³/(4πντ)^{3/2}`: Weyl's law for `T³`.
+- `halfIntegralLaw_thetaCube`: `θ(z)³` has weight `3/2` on `Γ₀(4)` with trivial character, by
+  `HalfIntegralLaw.mul` three times.
+
+### 10.2 L2: shells and class numbers (`S73/LatticeShells.lean`)
+
+- `shell n ⊂ [−⌊√n⌋, ⌊√n⌋]³` and `r3 n = #shell n`.
+- **`hasSum_shells`**: a sum over `ℤ³` of `φ(|k|²)` is `∑ r₃(n) φ(n)`. The proof uses the fibres
+  of `normSq` and `HasSum.sigma`. **`hasSum_r3`**: `θ(it)³ = ∑ r₃(n) e^{−πtn}`.
+- **`r3_eight_mul_add_seven`: `r₃(8m + 7) = 0`**, and **`r3_four_mul`: `r₃(4n) = r₃(n)`**. Both go
+  by residues mod 8 and mod 4 (`decide` over `ZMod`), then the bijection `k ↦ 2k`.
+- **`r3_eq_hurwitz`: `r₃(n) = 12(H(4n) − 2H(n))` for `n < 32`.**
+  - This uses TauCeti's `H`, with `H(0) = −1/12` (so `n = 0` gives `1`).
+  - It is checked by `decide +kernel` in four blocks, peaking at 7.5 GB.
+  - Bounding the box by `⌊√n⌋` instead of `n` cut the memory from 20.8 GB.
+  - The identity is Gauss's theorem in Zagier's form `θ³ = 12(𝓗|U₄ − 2𝓗)`.
+
+### 10.3 L3: the Epstein zeta function of `ℤ³` and the moments (`S73/LatticeEpstein.lean`)
+
+- `cubeFEPair`: `θ(it)³` with itself as a `WeakFEPair`, of weight `3/2`, with root number `1` and
+  constant terms `1`.
+- **`completedZ3_sub`: `Λ(3/2 − s) = Λ(s)`.** `tendsto_completedZ3_residue`: the residue at `3/2`
+  is `1 = covol(ℤ³)⁻¹`.
+- `summable_normSq_rpow`: `∑_{k≠0} |k|^{−2σ}` converges for `σ > 3/2`.
+- **`completedZ3_eq`: `Λ(s) = π^{−s}Γ(s) ∑ r₃(n) n^{−s}`** (Mathlib's `LSeries` of `r₃`) for
+  `Re s > 3/2`.
+- **`mellin_heatMoment`: `∫₀^∞ τ^{w−1} M_σ(τ) dτ = Γ(w)(2ν)^{−w} ∑ r₃(n) n^{−(w−σ)}`**, for
+  `M_σ(τ) = ∑_{k≠0} |k|^{2σ} e^{−2ν|k|²τ}` (the heat flow from a flat spectrum) and
+  `Re w > σ + 3/2`.
+  - `summable_heatMoment` gives the Gaussian decay, via `summable_of_isBigO` along `cofinite`.
+  - The Mellin transform in time of a moment of the linear flow is the Epstein zeta function
+    shifted by `σ`. Its first pole, at `w = σ + 3/2`, is the short-time law `M_σ ~ τ^{−(σ+3/2)}`.
+    This is F1's abscissa for the coefficients `r₃(n)`.
+
+### 10.4 L4: Galerkin on lattice balls (`S73/LatticeGalerkin.lean`)
+
+- `ball N = {0 < |k|² ≤ N}`, symmetric (`neg_mem_ball`), without `0`.
+- **`card_ball`: `#S_N = ∑_{n≤N} r₃(n)`** (`#S_3 = 26`, the 26 modes of the §9.5 script).
+- **`hasDerivAt_shellEnergy`: `E_n' = T_n − 2νn E_n`**, and **`sum_shellTransfer`:
+  `∑_{n≤N} T_n = 0`**. Each shell dissipates at rate `2νn`, and the nonlinearity only moves energy
+  between shells.
+- The same for helicity: `hasDerivAt_shellHelicity`, `sum_shellHelTransfer`.
+- `IsGalerkinField.mono`, `shellHelicity_beltrami`: the Beltrami mode on `S_1` has `H_1 = 1`.
+
+**Script** (`scripts/numerics/s73_lattice_galerkin.py`).
+- Exact and asserted:
+  - Gauss–Zagier for `n ≤ 300`;
+  - `r₃(8m+7) = 0` and `r₃(4n) = r₃(n)`;
+  - `#S_N = ∑ r₃(n)` for `N ≤ 40`.
+- Floats, printed and not asserted:
+  - the inversion, and Weyl's law;
+  - `Z(2) = 16.5323…`;
+  - the lattice count against `(4π/3)X^{3/2}`;
+  - the Mellin transform of `M_1`, which matches `Γ(3)(2ν)^{−3}Z(2)` to 12 digits (`M_1` is
+    computed exactly at every `τ` from `Θ` and its inversion);
+  - the shell budgets on `S_4` (32 modes), which agree to `10⁻⁷` by central differences, with
+    `∑T_n = ∑T^H_n = 0` to `10⁻¹⁴`;
+  - the inviscid flow moving energy between shells, `E_2: 26.9 → 50.7`;
+  - **a phase rotation `û_k ↦ e^{iφ_k}û_k` that keeps every `E_n` and changes every `T_n`**. So
+    the shell totals do not determine the transfer.
+
+**Not formalised.**
+- Gauss's theorem `r₃(n) = 12(H(4n) − 2H(n))` for all `n`. It needs Zagier's weight-`3/2`
+  Eisenstein series, or genus theory. We have `n < 32` by computation.
+- Legendre's converse: every `n ≠ 4^a(8m+7)` is a sum of three squares.
+- That the abscissa of `∑ r₃(n) n^{−s}` is exactly `3/2`. We have convergence beyond `3/2` and
+  the pole of `Λ`. Divergence at `3/2` would follow from Landau's theorem, which is not in Mathlib.
+- The residue `2π` of `Z` itself (we have `Λ`'s residue `1`; the script shows the lattice count).
+- Existence of Galerkin solutions, and the limit `N → ∞`.
+
+**Links to classical results.** Our links reached:
+- Jacobi's theta inversion (1829) and Riemann's second proof (1859), for the Epstein zeta
+  function of `ℤ³` (Epstein 1903);
+- Weyl's law (1911) in heat-trace form;
+- Legendre (1798) and Gauss (1801, *Disquisitiones*) on three squares, in Zagier's
+  form with the weight-`3/2` Eisenstein series `𝓗` (1975);
+- shell-to-shell transfer in turbulence (Domaradzki and Rogallo 1990), Kraichnan's triads.
+
+The lattice reading puts them in one place. The heat flow's moments, through the Mellin transform,
+are the Epstein zeta function of `ℤ³`, whose coefficients are class numbers. The flow's
+nonlinearity lives on the triads, which none of these see. STRUCTURES 1.110.
+
+**Cross-link, not built here.** Weight `3/2` (odd rank) is S76's open item "odd `n`, `Mp₂(ℤ)`"
+(main session, `TauTrack/Braiding/`).
+
+**Next.** L5, §5 (iii): log-periodic poles. A discretely self-similar spectrum has
+`M_σ(τ) ~ τ^{−α} P(log τ)` with `P` periodic. Under the Mellin transform of §10.3 its pole at
+`w = α` becomes a vertical line of poles `α + 2πim/log λ`, as in F1's `cpow_eq_one_iff_poles`.

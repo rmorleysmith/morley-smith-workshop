@@ -3356,6 +3356,41 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Physics: `(ℤ/m)ⁿ` with spins `a²/2m` are the sectors of `n` chiral bosons on `√m ℤ`
     (PHYSICS-LINKS A37).
 
+### 1.110 `T³` through the lattice `ℤ³`: heat trace `= θ³`, moments `=` Epstein zeta of `ℤ³`, shell budgets (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. Files `S73/LatticeHeat`, `LatticeShells`, `LatticeEpstein`
+  and `LatticeGalerkin` (S73-PLAN §10). Main results:
+  - `hasSum_theta3`, `theta3_inv`, `tendsto_rpow_mul_theta3`, `halfIntegralLaw_thetaCube`;
+  - `hasSum_r3`, `r3_eight_mul_add_seven`, `r3_four_mul`, `r3_eq_hurwitz` (`n < 32`);
+  - `completedZ3_sub`, `completedZ3_eq`, `mellin_heatMoment`;
+  - `card_ball`, `hasDerivAt_shellEnergy`, `sum_shellTransfer` and the helicity versions.
+  Calibration `s73_lattice_galerkin.py`.
+- **Statement.**
+  - `∑_{k∈ℤ³} e^{−πt|k|²} = θ(it)³ = ∑ r₃(n)e^{−πtn}`, of weight `3/2` under `t ↦ 1/t` and on
+    `Γ₀(4)`.
+  - `r₃(n) = 12(H(4n) − 2H(n))`, checked for `n < 32`.
+  - `Λ(s) = π^{−s}Γ(s)∑ r₃(n)n^{−s}` satisfies `Λ(3/2 − s) = Λ(s)`.
+  - The heat-flow moments satisfy `∫τ^{w−1}M_σ(τ)dτ = Γ(w)(2ν)^{−w}∑ r₃(n)n^{σ−w}`.
+  - On lattice balls the Galerkin flow has shell budgets `E_n' = T_n − 2νnE_n` with
+    `∑T_n = 0`, and the same for helicity.
+- **Classical link.**
+  - Jacobi; Riemann's second proof; Epstein (1903); Weyl (1911).
+  - Gauss (1801) and Legendre on three squares, in Zagier's weight-`3/2` form (1975).
+  - Shell-to-shell transfer (Domaradzki–Rogallo 1990).
+  - Our link: the Mellin transform in time sends the moments of the linear flow on `T³` to the
+    Epstein zeta function of `ℤ³`, whose coefficients are Hurwitz class numbers.
+  - The nonlinearity enters only through the transfers `T_n`. These are not functions of the
+    shell totals: the script shows a phase rotation with the same `E_n` and different `T_n`.
+- **Could parallel.**
+  - *Odd rank*: weight `3/2` is S76's open "odd `n`, `Mp₂(ℤ)`" item. The theta vector of `ℤ³`
+    under the Weil representation would be the braiding-side reading of `theta3_inv`.
+  - *Log-periodic poles* (§5 (iii), L5): a discretely self-similar `M_σ(τ)` gives a vertical
+    line of poles in the Mellin variable. The Epstein pole at `σ + 3/2` is the self-similar (Weyl)
+    case with no oscillation.
+  - *Class numbers and S66*: `H` here is the same Hurwitz class number as in `Hub/HurwitzTower`,
+    so S66's `H(n₀f²) = h_K·((μχ) ⋆ σ₁)(f)` would give `r₃` on each square class `n₀f²` from
+    `h_K` and `χ`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
