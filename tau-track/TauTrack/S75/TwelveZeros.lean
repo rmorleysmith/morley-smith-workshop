@@ -183,6 +183,9 @@ section Twelve
 
 variable (K : Type*) [Field K] [NumberField K] [IsCyclotomicExtension {12} ℚ K]
 
+/-- `d_{ℚ(ζ₁₂)} = 144` for every `K` with `IsCyclotomicExtension {12} ℚ K`. S69's `discr_Kz`
+(`S69/CycloTwelve.lean`) is the case `K = CyclotomicField 12 ℚ`; that file is not a module, so it is
+not imported here. -/
 theorem discr_twelve : discr K = 144 := by
   rw [IsCyclotomicExtension.Rat.discr 12 K, show Nat.totient 12 = 4 by decide]
   rw [show Nat.primeFactors 12 = {2, 3} by decide +kernel]

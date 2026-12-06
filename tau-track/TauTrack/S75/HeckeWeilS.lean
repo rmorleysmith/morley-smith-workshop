@@ -2,6 +2,7 @@ import TauTrack.Braiding.LatticeTheta
 import TauTrack.S75.HeckeThetaInversion
 import TauTrack.S75.HeckeRayClassSum
 import TauTrack.S75.HeckeKernelFE
+import TauTrack.S41.EpsteinFE
 import TauCeti.NumberTheory.NumberField.CanonicalEmbedding.PoissonSummation
 import TauCeti.Algebra.Module.ZLattice.Scaling
 import Mathlib.Tactic
@@ -281,9 +282,9 @@ theorem latticeTheta_one_inv {y : realSpace K} (hy : ∀ w, 0 < y w) :
 
 variable {K}
 
-theorem nrComplexPlaces_eq_one (h2 : finrank ℚ K = 2) : nrComplexPlaces K = 1 := by
-  have := IsTotallyComplex.finrank (K := K)
-  omega
+/-- S41's `nrComplexPlaces_eq_one`, restated. -/
+theorem nrComplexPlaces_eq_one (h2 : finrank ℚ K = 2) : nrComplexPlaces K = 1 :=
+  S41.nrComplexPlaces_eq_one h2
 
 omit [IsTotallyComplex K] in
 theorem finrank_euclidean (h2 : finrank ℚ K = 2) :
