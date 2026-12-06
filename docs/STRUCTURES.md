@@ -1456,6 +1456,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     about norms: an automorphism that fixes `ζ` and keeps distances cannot move an `ℓ`-th root of a unit that lies within
     `‖1 − ζ‖ˡ` of `1`. So the plane is the strict line plus the direction of the cyclotomic unit `1 + ζ`, which is what
     relaxing the condition at `ℓ` adds (S74 §3j).
+  - The two constructions meet on that line. Ribet's lattice walk gives a class from the modular form (`ρ` reduced
+    modulo `ϖ`); Kummer theory gives one from units of `ℚ(μ_ℓ)`. Both lie in the strict line of order `ℓ`, so the walk's
+    class is `n • [x c₁ + c₂]` with `0 < n < ℓ`: the extension class of the Eisenstein congruence is, up to a unit of
+    `𝔽_ℓ`, the Kummer class of the `ω⁴` part of `π (1 + ζ)ˣ` (S74 §3j (L7), in Lean given §3h's inputs on `ρ`).
 - **Classical link.** The passage from a non-split extension to `H¹` and the unramified condition away from `ℓN` are
   Ribet (1976) and standard since `[memory]`; see Bellaïche–Chenevier (2009) for higher rank. A link that reached a
   classical result: the Frobenius criterion plus FL and Herbrand gives the necessity half of Billerey–Menares' Theorem 1

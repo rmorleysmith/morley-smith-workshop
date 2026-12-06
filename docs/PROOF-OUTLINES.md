@@ -7892,6 +7892,14 @@ Done in Lean: all of the above, named in STRUCTURES 1.63–1.64.
 62. **Examples** (`KummerLineData.lean`). `thirteen_line_lists` by one `decide +kernel` (2 s);
     `sixtyOne_line_lists` from `sixtyOne_lKummer₁`, `sixtyOne_lKummer₂` (about 80 s each) and a final check.
     `exists_kummerW_mul_pow_eq` at `t = ζ`, `push_cast; ring` for `169 = 13²`.
+63. **The Ribet class on the line** (`RibetKummerLine.lean`). `zmultiples_eq_and_exists_nsmul_of_mem`: from
+    `Nat.card_zmultiples`, `addOrderOf g = ℓ`; write `z = m • g`, so `ℓ • z = 0` (`smul_comm`,
+    `addOrderOf_nsmul_eq_zero`) and `addOrderOf z = ℓ` (`addOrderOf_eq_prime`); `⟨z⟩ = H` by
+    `AddSubgroup.eq_of_le_of_card_ge`; `n = (m % ℓ).toNat` with `mod_addOrderOf_zsmul`, `n ≠ 0` since `z ≠ 0`.
+    `ribet_class_mem_selmerLine`: `ribet_class_mem_selmerH1` with `strictAtCond` (ordinary line at `ℓ`, `⊤` elsewhere),
+    then the lemma. Examples: `ψ = ā/d̄ = ω⁻³` from `extChar_galRepS_restrictionS` and `cycloPow_mul_cycloPow_eq_one`,
+    then `selmerH1_strict_five_four_nine` / `selmerH1_strict_eleven_four_fiftySeven` give the line and its order.
+    The `ContinuousSMul` instance is a hypothesis (a `Prop`, so it agrees with `continuousSMul_charMod_galRepS`).
 - Pitfalls:
   - `obtain ⟨…⟩ := ribet_class_mem_selmerH1 …` needs about 300 000 heartbeats at `whnf`; `have h := …` is fast.
     A type mismatch inside a hypothesis lambda (`le_top` for `⊤ ≤ L v`) also surfaced as a `whnf` timeout at the

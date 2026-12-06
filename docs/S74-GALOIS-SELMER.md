@@ -537,14 +537,20 @@ line is now named.
   independence of §3i (a coboundary would make `W₁ˣ W₂` an `ℓ`-th power, `ℓ ∣ 1`), so `#Sel_strict = ℓ` by §3g's bound and
   `Sel_strict = ⟨[x c₁ + c₂]⟩` by counting.
 
-So for both examples the Selmer group strict at `ℓ` is the explicit line `⟨[x c₁ + c₂]⟩`. Two consequences, not
-separately stated in Lean:
+So for both examples the Selmer group strict at `ℓ` is the explicit line `⟨[x c₁ + c₂]⟩`. Two consequences:
 
-- §3h puts the Ribet class of the `ω⁻³` twist into this Selmer group (given `ρ` and an ordinary line at `ℓ`), with the
-  coefficient character `ā/d̄ = ω^{ℓ−4}`, to which §3i and §3j apply. So that class is a nonzero multiple of
-  `[x c₁ + c₂]`: the class built from the lattice walk is the Kummer class of `W₂ W₁ˣ`.
+- **(L7) The Ribet class on the line** (`TauTrack/GaloisSelmer/RibetKummerLine.lean`, done 6 Dec 2026; axioms
+  `propext`, `Classical.choice`, `Quot.sound`). §3h puts the Ribet class of the `ω⁻³` twist into this Selmer group
+  (given `ρ` and an ordinary line at `ℓ`), with coefficient character `ā/d̄ = ω^{ℓ−4}`, to which §3i and §3j apply. A
+  nonzero element of a line of prime order spans it (`zmultiples_eq_and_exists_nsmul_of_mem`), so the class `[z]` of the
+  lattice cocycle `z = extFun σ` of Ribet's lemma spans `Sel_strict` and `[z] = n • [x c₁ + c₂]` with `0 < n < ℓ`
+  (`ribet_class_mem_selmerLine`; examples `ribet_class_kummerLine_five_four_nine`, `n • [3 c₁ + c₂]`, and
+  `ribet_class_kummerLine_eleven_four_fiftySeven`, `n • [31 c₁ + c₂]`). The inputs are those of §3h (`ρ`, `hspan`, the
+  ordinary line); the Kummer side needs only the defining property of `c₁`, `c₂`. So, up to a unit of `𝔽_ℓ`, the class
+  built from the lattice walk is the Kummer class of `W₂ W₁ˣ`, the `ω⁴`-projection of `π (1 + ζ)ˣ` with `π` a unit
+  above `q`.
 - `c₁` is independent of the line (§3i), so the class of the cyclotomic unit `1 + ζ` is not locally trivial at `ℓ`, and
-  relaxing the condition at `ℓ` adds exactly its direction.
+  relaxing the condition at `ℓ` adds exactly its direction (not separately stated in Lean).
 
 ## 4. Still open in step 3
 
@@ -570,7 +576,8 @@ separately stated in Lean:
   - the local orders are done (§3f), and the Selmer orders (lines, `#Sel = ℓ`) by Herbrand plus the index bound (§3g).
     The full `H¹(G_{ℚ,S}, k(ψ))` is a line for `ω³` (§3h, proved) and a plane for `ω⁻³` (§3i, proved: `≤ ℓ²` from
     §3h, `≥ ℓ²` by two Kummer classes of `S`-units). Inside the plane the Selmer group strict at `ℓ` is the explicit line
-    `⟨[x c₁ + c₂]⟩`, `x = 3` (13) and `x = 31` (61), of order `ℓ` with no hypothesis on a nonzero class (§3j, proved).
+    `⟨[x c₁ + c₂]⟩`, `x = 3` (13) and `x = 31` (61), of order `ℓ` with no hypothesis on a nonzero class (§3j, proved),
+    and the Ribet class is `n • [x c₁ + c₂]`, `0 < n < ℓ` (§3j (L7), proved given §3h's inputs).
     The PaperLib leads recorded on 5 Dec 2026 (the Kummer count
     `KummerSelmerCard.lean`, the abstract Greenberg–Wiles formula in `Iwasawa/PoitouTatePairing.lean`, Poitou–Tate as
     hypotheses) were not needed; they are in `docs/PAPERLIB-SCAN-2026-12-05.md`.
