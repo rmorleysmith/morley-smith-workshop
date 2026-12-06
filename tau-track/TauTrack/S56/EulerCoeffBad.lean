@@ -19,7 +19,7 @@ TauCeti's `localPolynomial_eq_of_not_hasGoodReduction`: at bad reduction the loc
 * `LFunction_baseChange_prime_pow_of_dvd`: for an equation `E` over `ℤ` and a prime `p` with
   `p ∣ Δ`, `p¹² ∤ Δ`: **`a(pᵉ) = a_pᵉ`**, `a_p` the trace of `E mod p`.
 * `frobeniusTrace_curve11a2_eleven`: `y² + y = x³ − x² − 10x − 20` has `10` affine points over
-  `𝔽₁₁` (a node at `(8, 5)`, with tangents defined over `𝔽₁₁`), so `a₁₁ = 1`: split multiplicative
+  `𝔽₁₁` (a node at `(5, 5)`, with tangents defined over `𝔽₁₁`), so `a₁₁ = 1`: split multiplicative
   reduction.
 * `LFunction_E11Q_eleven_pow`: **`a(11ᵉ) = 1` for 11a2** (Cremona 11a1, `E11Q` of S48). With
   `LFunction_E11Q_prime` and `LFunction_E11Q_prime_pow_add_two` (`EulerCoeff.lean`), every Euler
