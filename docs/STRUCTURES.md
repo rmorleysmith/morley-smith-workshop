@@ -3102,6 +3102,32 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *Genus two*: §8.4's question, the link of `χ₁₀ = 0` in its circle bundle, would put an
     analogue of `Ψ` on `Sp(4, ℤ)` (to be modelled, not asserted).
 
+### 1.100 One explicit formula: Dirichlet, class group and ray class, and the zeros of `ξ_{ℚ(ζ₁₂)}` as four `ξ(χ)` (6 Dec 2026)
+
+- **Status.** Lean, standard axioms (account `docs/ZETA-TATE-CONSOLIDATION.md` §7.12, link B2):
+  `S75/RayDirichletExplicit.lean` (`dirichletExplicitFormula_of_rayClass`,
+  `rieszCoeff_toPrimitiveRayClassCharacter`), `S75/ClassEpsteinLink.lean` (`classL_eq_heckeLFunctionC`,
+  `heckeClassExplicitFormula_classL`), `S75/KurodaPrimeSide.lean` (`normCoeff_vonMangoldt_twelve`,
+  `dedekindExplicitFormula_twelve`, `kuroda_primeSide`), `S75/TwelveZeros.lean` (`rayArchSide_complex`,
+  `dedekindArchSide_twelve`, `zeroSide_twelve`).
+- **Statement.**
+  - The Dirichlet explicit formula is the ray class formula of 1.92 at `K = ℚ`: the ray completion is `N^{s/2}Λ(χ, s)`
+    and `Σ_{N𝔞 = n} ψ(𝔞)Λ(𝔞) = χ(n)Λ(n)`. With the class group case (conductor `1`) the three formulas are one.
+  - S42's Epstein continuation `Σ_c χ(c)ζ(s, c)` is TauCeti's Hecke `L(s, χ)` off `s = 1`, so §7.9's formula is a sum
+    over its zeros.
+  - One complex place is one even and one odd real place in the archimedean kernel (digamma duplication). With
+    `d = 144 = 1·4·3·12` and Kuroda-type additivity of `−L′/L`, the zero side of `ζ_{ℚ(ζ₁₂)}` is the sum of those of
+    `ζ`, `L(χ₋₄)`, `L(χ₋₃)`, `L(χ₁₂)`: the zeros of `ξ_{ℚ(ζ₁₂)}` are those of the four `ξ(χ)`, with multiplicity, as
+    Weil distributions.
+- **Classical link.** Our links reached Weil (1952), who treats the Dirichlet and Hecke formulas as one; Hecke's
+  class group `L`-functions as combinations of Epstein zeta functions; Dedekind's `ζ_K = Π_χ L(s, χ)` for abelian
+  fields and Kuroda's relation (1950), at the prime sides; Legendre's duplication formula as `Γ_ℂ = Γ_ℝ(s)Γ_ℝ(s + 1)`.
+- **Could parallel.**
+  - Every abelian field: the same subtraction gives the zeros of `ξ_K` as those of its Dirichlet `ξ(χ)`, once `d_K` is
+    the product of the conductors (conductor–discriminant formula).
+  - S71's splitting of `χ²` over `ℚ(ζ₁₂)` is multiplicative in the character and has no additive form here; it would
+    enter through `L(χ², s)` with non-zero infinity type (account §8 proposal).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
