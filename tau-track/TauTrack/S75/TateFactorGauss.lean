@@ -8,15 +8,14 @@ import Mathlib.Tactic
 S62 writes the central object as sums over the ideals of `ℤ[i]` (`S62/IdealSum.lean`):
 `L(H²/ℚ(i), s) = ζ_{ℚ(i)}(s − 1)⁴ · L(ψ, s) L(ψ̄, s)` (`LH2Gauss`, `LH2Gauss_eq`), with the pole of
 order `4 = rank NS(E_i × E_i)` at `s = 2` (`tate_EiEi_ideals`). This file joins its Tate part to
-account §7.7's `dedekindExplicitFormula`.
+account §7.7's `dedekindExplicitFormula` by the Tate twist `ExplicitFormulaFor.twist`
+(`S75/ExplicitFormula.lean`).
 
 * `LSeries_normCoeff_vonMangoldt_gauss`, `normCoeff_vonMangoldt_gauss`: **the prime side of
   `ζ_{ℚ(i)}` is the sum of those of `ζ` and `L(χ₋₄)`**, `Σ_{N𝔞 = n} Λ(𝔞) = Λ(n)(1 + χ₋₄(n))`. From
   S62's factorisation `ζ_{ℚ(i)} = ζ · L(χ₋₄)` (`dedekindZeta_gaussian`) by logarithmic derivatives
   on `Re s > 1` and the uniqueness of Dirichlet coefficients. Read prime by prime: a split prime
   carries two ideals of norm `p`, an inert prime one of norm `p²`, and `2` one of norm `2`.
-* `ExplicitFormulaFor.twist`: **the Tate twist of any explicit formula**. Testing against
-  `u(x)eˣʲ` moves the zeros to `ρ + j`, and the prime coefficients become `a(m)mʲ`, `b(m)m⁻ʲ`.
 * `tatePart_explicitFormula`: **Weil's explicit formula for the Tate part
   `ζ_{ℚ(i)}(s − 1)^r`**, `r = rank NS(E_i × E_i)` as S62 computes it, the Galois-fixed part of the
   Néron–Severi lattice at the split primes (`finrank_galoisInv_splitPrimes`, `r = 4`). The polar
@@ -32,20 +31,6 @@ open Complex NumberField TauCeti TauCeti.LFunctions ArithmeticFunction
 open scoped ComplexConjugate LSeries.notation
 
 namespace TauTrack.S75
-
-/-! ### The Tate twist of an explicit formula -/
-
-/-- **The Tate twist of an explicit formula**: apply it to `u(x)e^{jx}`. The zeros move to
-`ρ + j` and the prime coefficients become `a(m)mʲ` and `b(m)m⁻ʲ`. -/
-theorem ExplicitFormulaFor.twist {ξ : ℂ → ℂ} {pole arch : (ℝ → ℂ) → ℂ} {a b : ℕ → ℂ}
-    (h : ExplicitFormulaFor ξ pole arch a b) (j : ℕ) {u : ℝ → ℂ} (hu : ContDiff ℝ 2 u)
-    (hus : HasCompactSupport u) :
-    ∑' ρ : {ρ : ℂ // ξ ρ = 0}, (analyticOrderNatAt ξ ρ.1 : ℂ) * bilatFourier u (ρ.1 + j) =
-      pole (fun x ↦ u x * cexp ((j : ℂ) * x)) + arch (fun x ↦ u x * cexp ((j : ℂ) * x)) -
-        primeSide (fun m ↦ a m * (m : ℂ) ^ j) (fun m ↦ b m / (m : ℂ) ^ j) u := by
-  have h' := h _ (contDiff_mul_exp hu j) (hasCompactSupport_mul_exp hus j)
-  simp only [zeroSide, bilatFourier_mul_exp, primeSide_mul_exp] at h'
-  exact h'
 
 section Gauss
 
@@ -118,7 +103,7 @@ theorem tatePart_explicitFormula {u : ℝ → ℂ} (hu : ContDiff ℝ 2 u) (hus 
         (bilatFourier u 1 + bilatFourier u 2 + dedekindArchSide K (fun x ↦ u x * cexp x) -
           primeSide (fun m ↦ (m : ℂ) * ((Λ m : ℂ) + chiFour m * Λ m))
             (fun m ↦ ((Λ m : ℂ) + chiFour m * Λ m) / m) u) := by
-  have h := (dedekindExplicitFormula K).twist 1 hu hus
+  have h := ExplicitFormulaFor.twist (dedekindExplicitFormula K) 1 hu hus
   have hprime : primeSide (fun m ↦ normCoeff K IdealArithmeticFunction.vonMangoldt m *
         (m : ℂ) ^ 1)
       (fun m ↦ conj (normCoeff K IdealArithmeticFunction.vonMangoldt m) / (m : ℂ) ^ 1) u =

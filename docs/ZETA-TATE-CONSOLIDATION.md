@@ -13,6 +13,8 @@ work, all on 6 Dec 2026, in `tau-track/TauTrack/S75/` and `Hub/`, with standard 
   only; Alpöge's proof is kept out of the chain at the owner's request. The table at the head of §7 lists the theorems.
 - **Ramified Hecke characters** (§7.10). The functional equation built ourselves from Hecke's theta inversion, at
   the owner's request, and checked against Mathlib's Dirichlet root number at `K = ℚ`.
+- **Link-ups** (§7.11 on). The Tate part of S62's central object `L(H²(E_i × E_i)/ℚ(i))` in Weil's explicit
+  formula, with Tate's multiplicity `rank NS = 4` as the coefficient of the polar term (§7.11).
 - **Open** (§8): proposals awaiting the owner's choice.
 
 ## 0. How the claims were checked (6 Dec 2026)
@@ -246,7 +248,7 @@ isogeny, (ii) `[i]` on `y² = x³ − x`) is built in three files, standard axio
 Classical: Tate modules and `End(E) ⊗ ℤ_ℓ ↪ End(T_ℓ E)` (Silverman *AEC* III.7); Deuring (CM by `ℤ[i]`); Tate
 (1966) for the conjecture on `E × E` over finite fields.
 
-## 7. T5: Weil's explicit formula and positivity (built, §7.4–§7.10)
+## 7. T5: Weil's explicit formula and positivity (built, §7.4–§7.10; link-ups from §7.11)
 
 `docs/WEIL-POSITIVITY-NOTES.md` was read, not edited. What is proved, by `L`-function (files in `S75/`):
 
@@ -258,6 +260,7 @@ Classical: Tate modules and `End(E) ⊗ ℤ_ℓ ↪ End(T_ℓ E)` (Silverman *AE
 | class group `χ ≠ 1` | `hecke_rieszWeil` | `heckeClassExplicitFormula` | `hecke_weil_positivity_paperLib` (`HeckeGRH`) | 7.9 | 7889920 |
 | ray class `ψ ≠ 1` | `IsRayCompletion.rieszWeil` | `exists_rayClassExplicitFormula` | `rayClass_weil_positivity` (`HeckeGRH`) | 7.10 | 5fecd89 … 3eb2122 |
 | `ℙⁿ`, `LG(N, 2N)` | from `ζ` | `cellular_explicitFormula`, `lagrangian_explicitFormula` | from RH | 7.4, 7.6 | 605c7d7, b83ae49 |
+| Tate part `ζ_{ℚ(i)}(s − 1)⁴` of S62's central object | — | `tatePart_explicitFormula` | — | 7.11 | 1b6f30b |
 
 The history of the strand: §7.1–§7.3 (what exists, stages, paths through our framework), then §7.4–§7.10 in the
 order built.
@@ -931,6 +934,35 @@ Our links reach these classical results:
 Proposals for the owner, not started: non-zero infinity type (the archimedean match for `Γ_ℂ(s + k/2)`, after which
 the Hecke `L`-functions of CM elliptic curves such as `L(E_i, s)` would be instances; H1–H4 already allow it), and
 `W(ψ) = 1` for quadratic `ψ`.
+
+### 7.11 Link B1: the Tate part of the central object (6 Dec 2026, night; 1b6f30b)
+
+`S75/TateFactorGauss.lean` joins S62's central object to §7.7. S62 writes
+`L(H²(E_i × E_i)/ℚ(i), s) = ζ_{ℚ(i)}(s − 1)⁴ · L(ψ, s) L(ψ̄, s)` by ideals (`LH2Gauss_eq`), with a pole of order
+`r = rank NS(E_i × E_i) = 4` at `s = 2` (`tate_EiEi_ideals`, `finrank_galoisInv_splitPrimes`).
+
+- `ExplicitFormulaFor.twist` (`S75/ExplicitFormula.lean`): the Tate twist of any explicit formula. Testing against
+  `u(x)eʲˣ` moves the zeros to `ρ + j`, and the prime coefficients become `a(m)mʲ` and `b(m)m⁻ʲ`. §7.4's
+  `zetaExplicitFormula_twist` is now its instance at `ζ`.
+- `normCoeff_vonMangoldt_gauss`: `Σ_{N𝔞 = n} Λ(𝔞) = Λ(n)(1 + χ₋₄(n))` over `ℤ[i]`. From S62's
+  `ζ_{ℚ(i)} = ζ · L(χ₋₄)` (`dedekindZeta_gaussian`) by logarithmic derivatives on `Re s > 1`
+  (`LSeries_normCoeff_vonMangoldt_gauss`) and Mathlib's uniqueness of Dirichlet coefficients. Prime by prime: a split
+  `p` has two ideals of norm `p`, giving `2 log p`; an inert `p` has none of norm `p` and one of norm `p²`, giving
+  `Λ(p²)(1 + 1) = 2 log p`; and `2` has one of norm `2`, giving `log 2`.
+- `tatePart_explicitFormula`: for every `u ∈ C²_c`,
+
+  `r Σ_ρ m_ρ û(ρ + 1) = r (û(1) + û(2) + arch_{ℚ(i)}(u eˣ) − Σ_m m^{−1/2}(mΛ(m)(1 + χ₋₄(m)) u(log m) + …))`,
+
+  the sum over the zeros of `ξ_{ℚ(i)}`. The polar term `r(û(1) + û(2))` is the pole of order `r` at `s = 2` and its
+  mirror at `s = 1`: in Weil's formula Tate's multiplicity is the coefficient of the polar term.
+
+Classical links reached: Dedekind's factorisation `ζ_{ℚ(i)} = ζ L(χ₋₄)` and the decomposition law in `ℤ[i]` (Fermat,
+Gauss), read as an identity of prime sides; Weil (1952) for `ζ_{ℚ(i)}(s − 1)`; and Tate's conjecture on the order of
+the pole, which S62 proves for `E_i × E_i`, appearing as the multiplicity `r` of the polar term.
+
+Not covered: the factor `L(ψ, s)²`. Here `ψ` has infinity type `≠ 0` (weight 3, `Γ_ℂ(s + 1)`), and §7.10's archimedean
+match covers `Γ_ℝ(s)`, `Γ_ℝ(s + 1)` and `Γ_ℂ(s)` only. With that extension (proposal 1 of §8, non-zero infinity type),
+the explicit formula of the whole central object would be the sum of the two formulas, by `sum_primeSide`.
 
 ## 8. Open items and questions for the owner
 

@@ -350,7 +350,19 @@ theorem primeSide_mul_exp (a b : ℕ → ℂ) (u : ℝ → ℂ) (j : ℕ) :
     rw [he, he', div_eq_mul_inv (b m)]
     ring
 
-/-- **E1 for `ζ(s − j)`, by the Tate twist**: apply the named input to `u·e^{jx}`. The zeros
+/-- **The Tate twist of any explicit formula**: apply it to `u(x)e^{jx}`. The zeros move to
+`ρ + j` and the prime coefficients become `a(m)mʲ` and `b(m)m⁻ʲ`. -/
+theorem ExplicitFormulaFor.twist {ξ : ℂ → ℂ} {pole arch : (ℝ → ℂ) → ℂ} {a b : ℕ → ℂ}
+    (h : ExplicitFormulaFor ξ pole arch a b) (j : ℕ) {u : ℝ → ℂ} (hu : ContDiff ℝ 2 u)
+    (hus : HasCompactSupport u) :
+    ∑' ρ : {ρ : ℂ // ξ ρ = 0}, (analyticOrderNatAt ξ ρ.1 : ℂ) * bilatFourier u (ρ.1 + j) =
+      pole (fun x ↦ u x * cexp ((j : ℂ) * x)) + arch (fun x ↦ u x * cexp ((j : ℂ) * x)) -
+        primeSide (fun m ↦ a m * (m : ℂ) ^ j) (fun m ↦ b m / (m : ℂ) ^ j) u := by
+  have h' := h _ (contDiff_mul_exp hu j) (hasCompactSupport_mul_exp hus j)
+  simp only [zeroSide, bilatFourier_mul_exp, primeSide_mul_exp] at h'
+  exact h'
+
+/-- **E1 for `ζ(s − j)`, by the Tate twist**: `ExplicitFormulaFor.twist` at `ζ`. The zeros
 move to `ρ + j`, the poles to `j, j + 1`, and the prime coefficients become `Λ(m) m^{±j}`. -/
 theorem zetaExplicitFormula_twist (hE1 : ZetaExplicitFormula) (j : ℕ) {u : ℝ → ℂ}
     (hu : ContDiff ℝ 2 u) (hus : HasCompactSupport u) :
@@ -360,8 +372,8 @@ theorem zetaExplicitFormula_twist (hE1 : ZetaExplicitFormula) (j : ℕ) {u : ℝ
         zetaArchSide (fun x ↦ u x * cexp ((j : ℂ) * x)) -
         primeSide (fun m ↦ (ArithmeticFunction.vonMangoldt m : ℂ) * (m : ℂ) ^ j)
           (fun m ↦ conj (ArithmeticFunction.vonMangoldt m : ℂ) / (m : ℂ) ^ j) u := by
-  have h := hE1 _ (contDiff_mul_exp hu j) (hasCompactSupport_mul_exp hus j)
-  simp only [zeroSide, zetaPoleSide, bilatFourier_mul_exp, primeSide_mul_exp, zero_add] at h
+  have h := ExplicitFormulaFor.twist hE1 j hu hus
+  simp only [zetaPoleSide, bilatFourier_mul_exp, zero_add] at h
   rw [h, add_comm (1 : ℂ) j]
 
 /-- **Finitely many explicit formulas add**: prime sides of a test function sum termwise. -/
