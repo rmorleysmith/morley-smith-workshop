@@ -2942,6 +2942,41 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     (S73 §5 (ii), F2).
   - *Physics*: `σ(t)` as a running "spectral dimension" of the cascade; recorded only as a parallel.
 
+### 1.94 Gluing a lattice is condensing its braiding (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/{Condensation, Gluing}.lean` (S76, account
+  `docs/S76-BRAIDINGS.md` §1e): `isotropicRes_comp_weilT`, `isotropicRes_comp_weilS`,
+  `modularS_mulVec_isotropicRes`, `condensed_modularS_mul_modularT_pow_three`, `glueSubgroup`,
+  `isIsotropic_glueSubgroup`, `thetaCoset_eq_sum_glueSubgroup`, `thetaSeries_eq_sum_glueSubgroup`,
+  `isotropicRes_thetaVec_mk`, `isotropicRes_thetaVec_S_smul`, `isotropicRes_thetaVec_one_vadd`.
+- **Statement.**
+  - For an isotropic subgroup `H` of a finite quadratic module `A`, summing over the fibres of
+    `H^⊥ → H^⊥/H` intertwines the Weil operators: `R T_A = T_B R`, and `R S_A = S_B R` when `A` is
+    nondegenerate, `B = H^⊥/H`. For braidings this is condensation of the bosons `H`. The
+    anomaly `e(σ/8)` is unchanged.
+  - For even lattices `L ≤ M`, `H = M/L` is isotropic in `A_L`, and the classes of `M^∨` lie in
+    `H^⊥`. Then `θ_{x+M} = Σ_{h ∈ H} θ_{[x]+h}`, so `Θ_M = Σ_{h ∈ H} θ_h`, and the condensed theta
+    vector `R Θ_L` transforms by the Weil operators of `H^⊥/H`.
+- **Classical link.** Our links reached:
+  - Nikulin's gluing (1979, §1.4), proved in TauCeti on the rational side;
+  - the theta series of a glued lattice as a sum over the glue (Conway–Sloane ch. 4 `[memory]`);
+  - the maps between the Weil representations of `A` and `H^⊥/H` on vector-valued modular forms
+    (Bruinier; Scheithauer 2009 `[memory]`);
+  - anyon condensation (Bais–Slingerland 2009; Kong 2014 `[memory]`).
+
+  PaperLib defines the fibre sum (`isotropicRes`, in the copied file). The intertwining is our own
+  proof, by character orthogonality on `H`.
+- **Could parallel.**
+  - *Examples.*
+    - `E₈ = D₈⁺` and `D₁₆⁺`: `Θ = θ_0 + θ_s`, the spinor boson condensed from `Spin(2n)_1`.
+    - The code lattices of `Hub/CodeTheta`: Construction A is gluing `√2 ℤⁿ` along a doubly even
+      code, so the weight enumerator is the condensation map.
+    - `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄` (CS-FRAMES).
+  - *Lagrangian `H`.* A unimodular overlattice is a Lagrangian `H`, with `H^⊥/H = 0`. Then `R Θ_L`
+    is a scalar modular form, and the anomaly forces `8 | 2k`.
+  - *Genus two.* Principal polarisations on `E × E` are unimodular Hermitian `O`-lattices of rank
+    two (S73 §8.30, adopted by this session). Their classes are gluings of `O`-lattices.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

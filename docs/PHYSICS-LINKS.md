@@ -755,9 +755,17 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
     `[memory]`) transform by the modular data `S`, `T` of the anyons `L^∨/L`.
   - The anomaly of the modular relation is `i^k = e(2k/8)`: the chiral central charge is the
     rank, read off the theta series by TauCeti's analytic Milgram formula.
+- **In Lean, same day (5)** (`Braiding/{Condensation, Gluing}.lean`, STRUCTURES 1.94).
+  - Anyon condensation: condensing bosons `H` (isotropic: `θ_h = 1`) leaves the anyons `H^⊥`
+    with trivial monodromy around `H`, identified modulo `H`. The characters of the condensed
+    theory are the orbit sums, and they transform by the condensed `S`, `T` (our own proof). The
+    chiral central charge is unchanged.
+  - For lattice Chern–Simons theories this is gluing. The theta functions of an even overlattice
+    `M ⊃ L` are sums of those of `L` over the glue `M/L` `[memory]`, for example the spinor
+    boson of `Spin(16)_1` condensed to `E₈`.
 - **Later.**
   - The anti-semion as `⟨−2⟩`, `c = −1`.
-  - Anyon condensation as isotropic induction (PaperLib's `weilS_comp_isotropicInd`), and the
+  - Worked condensations (`D₈ → E₈`, `D₁₆ → D₁₆⁺`, code lattices), and the
     symmetries `O(A)` as braided autoequivalences.
 
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)

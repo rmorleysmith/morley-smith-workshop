@@ -9076,6 +9076,25 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     Reindex the sum along `latticeEquiv` to `Σ_γ e(q_L(γ))`. TauCeti's analytic Milgram
     (`sum_discriminantQuadraticChar`) makes it `√|A_L| · i^k`, and `√|A_L|` cancels.
 
-Done in Lean: items 1–27, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
-(19–23) and 1.90 (24–27).
+28. **`q` on `x + H`** (`Condensation.lean`). `polar(x, h) = b(x, h) = 0` for `x ∈ H^⊥` and
+    `q(h) = 0`, so `q(x + h) = q(x)`. This gives `R T_A = T_B R` termwise.
+29. **Orthogonality on `H`.** For `y ∈ H^⊥` every term `e(−b(h, y))` is `1`. For `y ∉ H^⊥`, choose
+    `h₀ ∈ H` with `b(y, h₀) ≠ 0`. Reindexing by `h ↦ h + h₀` gives `S = e(−b(h₀, y)) S`, so
+    `S = 0`.
+30. **`R S_A = S_B R`.** On a representative `x ∈ H^⊥`:
+    - swap the sums and split `b(x + h, y) = b(x, y) + b(h, y)`; by item 29 the left side is
+      `|A|^{−1/2} |H| Σ_{y ∈ H^⊥} e(−b(x, y)) g(y)`;
+    - the right side, regrouped by the fibres of `H^⊥ → B` (`Finset.sum_fiberwise`), is the same
+      sum over `H^⊥` times `|B|^{−1/2}`; the fibre above `γ` is `y₀ + H` (`sum_fiber_eq_isotropicRes`);
+    - TauCeti's `|B| |H|² = |A|` closes it.
+31. **Glue subgroup** (`Gluing.lean`). `M ≤ L^∨` because `M` is integral and `L ≤ M`. `q([m]) = 0`
+    because `‖m‖² ∈ 2ℤ` and `e(q) = exp(πi‖m‖²)` (TauCeti's character on representatives).
+    `[x] ∈ H^⊥` for `x ∈ M^∨` because `⟪x, m⟫ ∈ ℤ`.
+32. **Theta splitting.** TauCeti's `hasSum_thetaCoset_add_out` writes
+    `θ_{x+M} = Σ_{y ∈ M/L} θ_{x + y + L}`. The map `y ↦ [y]` is a bijection `M/L → H`: it is
+    injective because `[y₁] = [y₂]` forces `y₁ − y₂ ∈ L`, and onto by definition of `H`. Each term
+    is `θ_{[x] + [y]}`. The condensed laws are items 25–26 pushed through items 28–30.
+
+Done in Lean: items 1–32, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+(19–23), 1.90 (24–27) and 1.94 (28–32).
 

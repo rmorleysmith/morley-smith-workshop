@@ -5,13 +5,14 @@ The owner chose braidings as the next stage on 6 Dec 2026, after the review of t
 roadmap row. The plan's hypothesis (H2) is that braidings are quadratic forms, with the parity
 first.
 
-- Code: `tau-track/TauTrack/Braiding/`, sixteen files, standard axioms only. One of them,
+- Code: `tau-track/TauTrack/Braiding/`, eighteen files, standard axioms only. One of them,
   `PaperLibWeilOperator.lean`, is PaperLib's text (Apache 2.0, §1c).
 - Outlines: PROOF-OUTLINES "S76".
 - Key facts: STRUCTURES 1.84 (braidings are quadratic forms), 1.85 (Milgram's signature is the
   central charge), 1.87 (Shimura's multiplier is the central charge of `⟨2N⟩`; every cyclic
-  form is a braiding), 1.89 (the modular data of a braiding is the Weil representation) and 1.90
-  (the theta vector of an even lattice carries that representation).
+  form is a braiding), 1.89 (the modular data of a braiding is the Weil representation), 1.90
+  (the theta vector of an even lattice carries that representation) and 1.94 (gluing a lattice
+  is condensing its braiding).
 
 ## 0. The objects
 
@@ -191,6 +192,51 @@ even unimodular lattices of `Dedekind/ThetaLFunction`, `S47/LatticeCongruence` a
 `Siegel/Examples`. For a unimodular lattice `A_L = 0`, the vector has one component, and the laws
 are the usual modularity.
 
+## 1e. Gluing and condensation (`Condensation`, `Gluing`)
+
+The owner chose this step after §1d. An even overlattice `M ⊇ L` corresponds to an isotropic
+subgroup `H = M/L` of `A_L`, and its discriminant form is `H^⊥/H` (Nikulin; TauCeti proves both
+on the rational side, `IntegralLattice/Overlattice/`). In anyon language, `H` is a set of bosons,
+and `H^⊥/H` is the theory after condensing them. The condensation map
+`R : ℂ[A] → ℂ[H^⊥/H]` sums over the fibres `x + H` of `H^⊥ → H^⊥/H`. It is PaperLib's
+`isotropicRes`, which is defined in the copied `PaperLibWeilOperator.lean`. The intertwining
+theorems below are proved by our own argument.
+
+| Lean name | Statement |
+|---|---|
+| `quadratic_add_of_mem_orthogonalComplement` | `q(x + h) = q(x)` for `x ∈ H^⊥`, `h ∈ H` |
+| `sum_expCircle_pairing_of_mem`, `sum_expCircle_pairing_of_not_mem` | `Σ_{h ∈ H} e(−b(h, y))` is `|H|` for `y ∈ H^⊥` and `0` otherwise |
+| `sum_fiber_eq_isotropicRes` | the sum over the fibre above `γ` is `R g γ` |
+| `isotropicRes_comp_weilT`, `isotropicRes_comp_weilS` | `R T_A = T_B R`; `R S_A = S_B R` for nondegenerate `A`, `B = H^⊥/H` |
+| `modularT_mulVec_isotropicRes`, `modularS_mulVec_isotropicRes` | the same for the T- and S-matrices of braidings with twists `e(q_A)`, `e(q_B)` |
+| `condensed_modularS_mul_modularT_pow_three` | `(S_B T_B)³ = e(σ_A/8) · C_B`: condensation keeps the anomaly (TauCeti's `gaussSign_orthogonalQuotient`) |
+| `glueHom`, `glueSubgroup`, `glueOf` | the class map `M → A_L` and `H = M/L` |
+| `isIsotropic_glueSubgroup`, `mem_orthogonalComplement_glueSubgroup` | `H` is isotropic when `M` is even; classes of `M^∨` lie in `H^⊥` |
+| `glueQuotMap_bijective` | `M/L ≅ H` |
+| `thetaCoset_eq_sum_glueSubgroup`, `thetaSeries_eq_sum_glueSubgroup` | `θ_{x+M} = Σ_{h ∈ H} θ_{[x]+h}` for `x ∈ L^∨`; `Θ_M = Σ_{h ∈ H} θ_h` |
+| `isotropicRes_thetaVec_mk` | `θ_{x+M} = (R Θ_L)([x])` for `x ∈ L^∨ ∩ M^∨` |
+| `isotropicRes_thetaVec_one_vadd`, `isotropicRes_thetaVec_S_smul` | `R Θ_L(τ + 1) = T_B R Θ_L(τ)` and `R Θ_L(−1/τ) = (−i)^k τ^k · S_B R Θ_L(τ)` |
+
+The proof of `R S_A = S_B R` has three steps:
+- Write `(R S_A g)(x) = |A|^{−1/2} Σ_y g(y) Σ_{h ∈ H} e(−b(x + h, y))`.
+- The inner sum is `|H| e(−b(x, y))` for `y ∈ H^⊥` and `0` otherwise. The second case is the
+  translation trick: the sum is fixed by multiplying with `e(−b(h₀, y)) ≠ 1`.
+- What remains is a sum over `H^⊥`. Its fibres give `S_B R g`, and `|A| = |H^⊥/H| · |H|²` matches
+  the normalisations.
+
+`T` needs only `q(x + h) = q(x)`.
+
+On the lattice side, the coset `x + M` splits into the cosets `x + m + L`, `m ∈ M/L` (TauCeti's
+`hasSum_thetaCoset_add_out`). The map `M/L → A_L` is a bijection onto `H`, so the overlattice's
+theta series are the orbit sums of `Θ_L`. The `S`- and `T`-laws of `L` (§1d) then pass through `R`
+to the condensed vector.
+
+Not done: transporting TauCeti's rational isometry `A_M ≅ H^⊥/H`
+(`discriminantOrthogonalQuotientIsometry`) to `latticeModule hM`, which would identify `R Θ_L`
+with `Θ_M` component by component. There are no worked examples yet: `D_n ⊂ D_n⁺` (so
+`E₈ = D₈⁺` and `D₁₆⁺`), the code lattices of `Hub/CodeTheta`, and `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄` (CS-FRAMES)
+are the candidates.
+
 ## 2. The table for `ℤ/2`
 
 The family `ζ` with `ζ⁴ = 1` (`twoBraiding`) gives four braided categories on two simple objects:
@@ -282,6 +328,15 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
   its braided category, with central charge `rank L` (Dong 1993; Dong–Lepowsky `[memory]`). The
   analytic laws and the analytic Milgram formula are TauCeti's. Our link reads them as the
   matrices of a braiding and as PaperLib's operators.
+- **`isotropicRes_comp_weilS`, `thetaCoset_eq_sum_glueSubgroup`.** Gluing: even overlattices are
+  isotropic subgroups of the discriminant form, with discriminant form `H^⊥/H` (Nikulin 1979,
+  §1.4, proved in TauCeti), and the theta series of the glued lattice is the sum of the coset theta
+  series over the glue (Conway–Sloane, *SPLAG* ch. 4 `[memory]`). On vector-valued modular forms
+  this is the map between the Weil representations of `A` and `H^⊥/H` (Bruinier, *Borcherds
+  products on O(2, l)*; Scheithauer 2009 `[memory]`). In anyon language it is condensation of the
+  bosons `H` (Bais–Slingerland 2009; Kong 2014 `[memory]`), which keeps the central charge
+  (Gauss-sum invariance; Wall 1963, TauCeti). Our link proves the intertwining by character
+  orthogonality on `H` and reads the lattice splitting through it.
 - **`a2_braiding`.** The braided category of the `A₂` lattice vertex algebra (level-one `SU(3)`)
   has discriminant form `ℤ/3`, `q = e^{2πi/3}` (Nikulin 1979 for discriminant forms; Dong–Lepowsky
   for lattice VOAs `[memory]`). We reach it from TauCeti's root-lattice discriminant module.
@@ -354,6 +409,23 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   - Our corpus and `morley-smith-formal` at `origin/main` (`2aadd4e`): `git grep` for `thetaVec`,
     `latticeModule`, `ratModelDiscriminantGroupEquiv`, `discriminantQuadraticChar` and
     `thetaCoset_S_smul` finds nothing outside `LatticeTheta.lean`.
+- **The gluing listing** (6 Dec 2026, TauCeti pin `0ebf08ec8a`).
+  - TauCeti has the overlattice package on the rational side. It covers intermediate carriers,
+    integral and even ones as isotropic subgroups, `A_M ≅ H^⊥/H` and naturality
+    (`IntegralLattice/Overlattice/`, `OrthogonalQuotient/{Bilinear, Quadratic, OrthogonalSum}`).
+  - It also has the quadratic `orthogonalQuotient` with `|H^⊥/H| |H|² = |A|`, Gauss-sum reduction
+    `G(A) = |H| G(H^⊥/H)` (`FiniteBilinearModule/Orthogonal/GaussSum.lean`), and the coset
+    splitting `hasSum_thetaCoset_add_out` (`ThetaSeries/Basic.lean`).
+  - It has no Weil operators, so it has no condensation map, and no theta statement for
+    overlattices.
+  - PaperLib (commit `91adefe`): `isotropicInd` and `isotropicRes` are defined in the copied
+    `WeilOperator.lean`. The intertwining theorems (`weilS_comp_isotropicInd`) are in
+    `IsotropicInduction.lean`. That file was not copied, and its proofs were not used: since
+    6 Dec 2026 the owner's rule is to build our own, and §1e does.
+  - Our corpus and `morley-smith-formal` at `origin/main` (`2aadd4e`): `git grep` for
+    `orthogonalQuotient`, `isotropicInd`, `condens`, `IntermediateCarrier` and
+    `hasSum_thetaCoset` finds only the copied `PaperLibWeilOperator.lean`. The prose mentions of
+    gluing are in `CS-FRAMES.md` (`K₁₂ ⊕ K₁₂ ⊂ Λ`) and `DICTIONARY.md` (primitive overlattices).
 - This file set adds:
   - the bicharacter dictionary;
   - cocycle F-symbols and abelian-cocycle R-symbols;
@@ -378,8 +450,10 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
      odd rank (half-integral `k`, `Mp₂(ℤ)`), and the pairing of the theta vector of `⟨2N⟩` with
      the plus-space components;
    - genus `g`: `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3; PaperLib's `prodTensorEquiv`);
-   - isotropic induction (PaperLib's `weilS_comp_isotropicInd`) as condensation of a boson
-     subgroup.
+   - condensation of a boson subgroup is done (§1e, our own proof that the fibre sum intertwines
+     `S` and `T`), and so is gluing for theta series. Still open: transporting TauCeti's
+     `A_M ≅ H^⊥/H` to `latticeModule hM`, and the worked examples `D_n ⊂ D_n⁺`, the code lattices
+     and `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄`.
 5. **Links inside the corpus.**
    - The half-spin modules of S49 (`(−1)^F`).
    - The lattice vertex algebras of S70: `A₂`, and `E₈` with trivial category.
