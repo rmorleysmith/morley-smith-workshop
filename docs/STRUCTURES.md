@@ -2449,7 +2449,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *Chowla–Selberg*: one transcendental number `θ₀₀(Ω)` remains; the CM by `ℤ[√−2]`
     (S73-PLAN §8.19) is the route to it.
 
-### 1.81 The trivial zeros are eigenfunctions too: PaperLib's archimedean term from ours, for `ζ` and `ζ_K` (6 Dec 2026)
+### 1.81 The trivial zeros are eigenfunctions too: PaperLib's archimedean term from ours, for `ζ`, `ζ_K` and `L(s, χ)` (6 Dec 2026)
 
 - **Status.** Lean, standard axioms. Three files:
   - `S75/ArchFourier.lean`: `critFourier`, `norm_critFourier_le`, `integral_critFourier_mul_cexp`,
@@ -2468,6 +2468,14 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     - `S75/DedekindOrigin.lean`: `logDerivFinitePart_dedekindZetaC_zero`, `logDeriv_dedekindXi_zero_add_one`;
     - `S75/ArchCompareDedekind.lean`: `dedekindArchKernel`, **`dedekindExplicitFormula : DedekindExplicitFormula K`**,
       `dedekind_weil_positivity_paperLib` (ERH a hypothesis).
+  - For `L(s, χ)`, `χ ≠ 1` primitive, real or complex (account §7.8):
+    - `S75/RieszConj.lean`: `conjArchWeight`, `rieszArchConj`, `archRieszMain`;
+    - `S75/RieszWeilDirichlet.lean`: `rieszWeight_neg_conj`, `zeroSide_eq_of_riesz_conj`, `dirichlet_rieszWeil`;
+    - `S75/ArchByPartsDirichlet.lean`: `integral_Ioi_mul_weilLap_pair`, `hasSum_rieszArchConj_archRieszMain`;
+    - `S75/DirichletOrigin.lean`: `logDerivFinitePart_LFunction_zero_eq`, `logDeriv_dirichletXi_zero`;
+    - `S75/ArchCompareDirichlet.lean`: `dirichletArchKernel`, `dirichletArchSide_eq`,
+      **`dirichletExplicitFormula : DirichletExplicitFormula χ`**, `dirichlet_weil_positivity_paperLib` (GRH for `χ` a
+      hypothesis).
 - **Statement.** For a test function `u`, with `v(t) = u(t) + u(−t)`:
   `û(0) + û(1) + (1/2π)∫ û(1/2 + ir) K(r) dr = −∫ e^{−|x|/2} E(e^{|x|}) (L u)(x) dx`,
   `K(r) = −log π + Re ψ(1/4 + ir/2)`. Both sides are Laplace integrals of `v` on `t > 0`, at the rates `2n + 1/2`:
@@ -2488,11 +2496,18 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   The zero of `ζ_K` at `0`, of order `r₁ + r₂ − 1`, is the Jordan block `t e^{−t/2}` of `L` at eigenvalue `0`. It
   absorbs the left-over `∫_0^∞ e^{−t/2} v` that each place's index shift leaves behind. The discriminant enters only
   through the finite part of `ζ_K'/ζ_K` at `0`, which by `ξ_K(1 − s) = ξ_K(s)` is `n(γ + log 2π) − log |d_K| − γ_K`.
+- **For `L(s, χ)`: the conj-even weight.** For a complex `χ` the zeros are symmetric under `ρ ↦ 1 − ρ̄` (the functional
+  equation, then conjugation), so the zero weight is conj-even, `W(−x) = conj W(x)`, and the prime side pairs `χΛ`
+  with `conj(χΛ)`, PaperLib's `b = conj a`. On the half-line the odd part of the weight leaves one boundary term,
+  `(c − c̄ − κ + κ̄) u′(0)`, with `κ = L′/L(1, χ)` and `c` the finite part of `L′/L` at `0`. It vanishes because
+  `c = −κ̄ + γ − log(N/2π)` (Davenport's `b(χ)`, both parities), that is `Im c = Im κ`. The parity of `χ` decides the
+  bookkeeping: an odd `χ` needs no index shift (rates `2n + 3/2` on both sides, constant from the alternating harmonic
+  series), an even `χ` shifts like `ζ` and its simple zero at `0` absorbs the left-over integral.
 - **Could parallel.**
   - *Any real-shift gamma factor*: `hasSum_gammaArchSide` is PaperLib's archimedean term for one factor
     `Γ(λs + μ)` as Laplace integrals at the rates `(n + μ)/λ + 1/2`. These are the distances from the line to the
-    trivial zeros `−(n + μ)/λ`. Dirichlet `L`-functions (`μ = 0` or `1/2`) and Hecke `L`-functions fit the same
-    template, given a Riesz formula.
+    trivial zeros `−(n + μ)/λ`. Dirichlet `L`-functions (`λ = 1/2`, `μ = 0` or `1/2`) are done (above); Hecke
+    `L`-functions fit the same template, given a Riesz formula.
   - *The parity*: the archimedean term splits as the `H⁰ + H²` poles (eigenvalue `0`) plus a tower of
     trivial-zero eigenfunctions. Weil's functional is then a sum over all of `L`'s spectrum met by `ξ`: zeros, poles
     and trivial zeros.

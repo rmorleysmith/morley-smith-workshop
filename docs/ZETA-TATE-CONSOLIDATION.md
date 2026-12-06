@@ -8,7 +8,8 @@ in PaperLib (§7.1). Later on 6 Dec (§7.4, 605c7d7): T5 built on the Witt famil
 the Riemann hypothesis only as a hypothesis (the owner keeps Alpöge's proof out of the chain for now). Then (§7.5):
 route B′ makes E1 a theorem on our pin, for `ζ` and for `ζ_K`, from TauCeti's unconditional Riesz formula. Evening
 (§7.6): PaperLib's archimedean form derived from ours, so E1 in PaperLib's shape (`ZetaExplicitFormula`) is a theorem;
-then the same for `ζ_K` of every number field (§7.7, `DedekindExplicitFormula`).
+then the same for `ζ_K` of every number field (§7.7, `DedekindExplicitFormula`) and for every primitive Dirichlet
+character `χ ≠ 1`, real or complex (§7.8, `DirichletExplicitFormula`).
 
 ## 0. How the claims were checked (6 Dec 2026)
 
@@ -241,7 +242,7 @@ isogeny, (ii) `[i]` on `y² = x³ − x`) is built in three files, standard axio
 Classical: Tate modules and `End(E) ⊗ ℤ_ℓ ↪ End(T_ℓ E)` (Silverman *AEC* III.7); Deuring (CM by `ℤ[i]`); Tate
 (1966) for the conjecture on `E × E` over finite fields.
 
-## 7. T5: Weil's explicit formula and positivity (built, §7.4–§7.7)
+## 7. T5: Weil's explicit formula and positivity (built, §7.4–§7.8)
 
 Built (§7.4–§7.7). `docs/WEIL-POSITIVITY-NOTES.md` was read, not edited.
 
@@ -656,14 +657,67 @@ number field as a sum over trivial zeros; Ihara (2006) for `γ_K`. The formula f
 every number field. Two things fit the Sturm–Liouville picture: the order of the zero of `ζ_K` at `0` is the size of a
 Jordan block of `L` at eigenvalue `0`, and each trivial zero is an eigenfunction.
 
+### 7.8 Built: PaperLib's shape for Dirichlet `L`-functions, real and complex characters (6 Dec 2026, evening)
+
+At the owner's request, after §7.7. Let `χ ≠ 1` be a primitive Dirichlet character of conductor `N` and parity `a`
+(`0` even, `1` odd). TauCeti's completion is `ξ_χ(s) = N^{s/2} Γ_ℝ(s + a) L(s, χ)` (`dirichletData`). In PaperLib's
+form this is `Q = (N/π)^{1/2}` with one factor `Γ(s/2 + a/2)`, so the kernel is
+`log(N/π) + ½(ψ(1/4 + a/2 + ir/2) + conj)` (`dirichletArchKernel`). There is no pole.
+
+**`DirichletExplicitFormula χ` is a theorem for every primitive `χ ≠ 1` (`dirichletExplicitFormula`)**: zeros of
+`ξ_χ`, no polar term, the archimedean term, and the prime side `χ(n)Λ(n)` against `u(log n)` with its conjugate against
+`u(−log n)`.
+
+**What is new for a complex `χ`.** The zeros are not symmetric under `ρ ↦ 1 − ρ`. The functional equation sends the
+zeros of `ξ_χ` to those of `ξ_χ̄`, and complex conjugation sends them back, so the symmetry is `ρ ↦ 1 − ρ̄`. The zero
+weight `W(x) = Σ_ρ m_ρ e^{(ρ−1/2)x}/(ρ(1 − ρ))` is then conj-even, `W(−x) = conj W(x)`, rather than even, and the prime
+side pairs `χΛ` with `conj(χΛ)`, as in PaperLib. Folding the integral onto `t > 0` leaves the odd part of the weight,
+and integrating by parts it gives a boundary term in `u′(0)`, with coefficient `(c − c̄) − (κ − κ̄)`. Here
+`κ = L′/L(1, χ)` and `c` is the finite part of `L′/L(s, χ)` at `s = 0`. The coefficient vanishes because
+`Im c = Im κ`, which is the functional equation again.
+
+Five files:
+- `S75/RieszConj.lean`: the conj-even weight `conjArchWeight` and its pairing `rieszArchConj`; for a real `E` it is
+  `rieszArch` (`rieszArchConj_of_real`). `archRieszMain κ c m δ` is TauCeti's archimedean main term
+  `κy − G(δ, 2) − (c + m(1 + log y))`.
+- `S75/RieszWeilDirichlet.lean`: route B′ for `χ`, real or complex (`dirichlet_rieszWeil`). The generic step
+  (`zeroSide_eq_of_riesz_conj`) needs `E(1)` real for the weight to be continuous at `0`; the symmetry forces it,
+  since `W(0) = E(1)`. Under GRH for `χ`, a hypothesis, `dirichlet_weil_positivity`.
+- `S75/ArchByPartsDirichlet.lean`: our side by parts (`hasSum_rieszArchConj_archRieszMain`). The gamma correction's
+  term `e^{−(δ+2n+1/2)t}` is an eigenfunction with eigenvalue `(δ + 2n)(δ + 2n + 1)`, its Riesz denominator.
+- `S75/DirichletOrigin.lean`: **the finite part of `L′/L(s, χ)` at `0`** (`logDerivFinitePart_LFunction_zero_eq`),
+  `FP_{s=0} L′/L(s, χ) = −conj(L′/L(1, χ)) + γ − log(N/2π)`, for both parities. From `ξ_χ′/ξ_χ(0) = −conj(ξ_χ′/ξ_χ(1))`
+  (`logDeriv_dirichletXi_zero`); the two gamma values are `Γ_ℝ′/Γ_ℝ` at `1` and `2` in both parities, since
+  `{1 + a, δ} = {1, 2}`. Checked numerically to 20 digits for `χ₄`, the quadratic and the quartic character mod 5, and
+  the cubic character mod 7 (not asserted).
+- `S75/ArchCompareDirichlet.lean`: the match (`dirichletArchSide_eq`).
+  - The formula for `c` does two jobs: it kills the `u′(0)` term, and it turns `κ`, `c` into PaperLib's `log(N/π)`.
+  - Odd `χ`: no zero at `0`, and the rates agree with no shift (`2n + 3/2`). The constants close by the alternating
+    harmonic series `Σ_n (1/(n+1) − 1/(2n+1) − 1/(2n+2)) = −log 2` (`hasSum_one_div_add_one_sub_neg_log_two`, from
+    Mathlib's Euler–Mascheroni sequence).
+  - Even `χ`: the rates shift by one (`2n + 1/2` against `2n + 5/2`), as for `ζ`. The shift leaves `∫_0^∞ e^{−t/2} v`,
+    which the simple zero of `L(s, χ)` at `0` absorbs (the Jordan block `t e^{−t/2}`). The constants close by `ζ`'s
+    `−log 2`.
+  - Then `dirichletExplicitFormula` follows from `dirichlet_rieszWeil`, and `dirichlet_weil_positivity_paperLib` gives
+    PaperLib's `W_χ(u ⋆ ũ) ≥ 0` under GRH for `χ`, a hypothesis.
+
+Classical: Dirichlet (1837); Hurwitz and Hecke for the functional equation; Davenport, *Multiplicative Number Theory*,
+ch. 9, 12 and 19. The finite part is Davenport's constant `b(χ)` in the explicit formula for `ψ(x, χ)`; for a real
+character it is `−L′/L(1, χ) + γ − log(N/2π)`, the analogue of `ζ′(0)/ζ(0) = log 2π`. Weil (1952) for the explicit
+formula with `b = conj a`. Our links reach PaperLib's form for every primitive Dirichlet character. In the
+Sturm–Liouville picture the symmetry `ρ ↦ 1 − ρ̄` appears as one boundary term at `x = 0`, and its vanishing is
+`Im b(χ) = Im L′/L(1, χ)`.
+
 ## 8. Open items and questions for the owner
 
 1. T5: E1 is proved in PaperLib (§7.1). The owner chose C (cite and build), after the check of §7.3: no own
    shortcut to E1; the framework's directions are §7.3 (a)–(d). (a) and (b) are built (§7.4), with RH as a hypothesis.
    Route B′ (§7.5) makes E1 a theorem on our pin, for `ζ` and `ζ_K`, in its own archimedean form; positivity now needs
    only RH (resp. ERH). PaperLib's archimedean form follows from ours (§7.6), so `ZetaExplicitFormula` is a theorem
-   (`zetaExplicitFormula`), and the same for `ζ_K` of every number field (§7.7, `dedekindExplicitFormula`). Open:
-   `ζ(E, s)` (§7.3 (c)) and the converse (§7.3 (d)).
+   (`zetaExplicitFormula`), and the same for `ζ_K` of every number field (§7.7, `dedekindExplicitFormula`) and for
+   `L(s, χ)`, `χ ≠ 1` primitive, real or complex (§7.8, `dirichletExplicitFormula`; GRH for `χ` a hypothesis in
+   positivity). Open: Hecke `L`-functions of `K` (the same template, given a Riesz formula), `ζ(E, s)` (§7.3 (c)) and
+   the converse (§7.3 (d)).
 2. §6.4: done for `E_i × E_i` (a61e875). `E_ρ × E_ρ` needs a `ℤ[ρ]` CM action on `y² = x³ + 1` (§6.4).
 3. T1 remainders: done (§9, 54478ef).
 4. `docs/REVIEW-2026-12-04.md` still lists F7 as open (§3.3); this account records the fix. Whether to annotate the

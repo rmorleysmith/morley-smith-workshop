@@ -8622,4 +8622,30 @@ Route B′, same afternoon (STRUCTURES 1.79; account §7.5). No named input; RH 
     - Pitfall: the body of `IdealArithmeticFunction.vonMangoldt` is not exposed. Use
       `Complex.conj_eq_iff_im.mpr vonMangoldt_im`.
 
-Done in Lean: items 18–27, named in STRUCTURES 1.79 and 1.81.
+28. **Route B′ for complex `χ`** (`RieszConj.lean`, `RieszWeilDirichlet.lean`). TauCeti's
+    `analyticOrderAt_dirichletData_entireCompletion_one_sub_conj` gives the zero symmetry `ρ ↦ 1 − ρ̄`; reindexing the
+    zero sum by it gives `W(−x) = conj W(x)`. The weight for `x < 0` is the conjugate of the Riesz side, so the prime
+    side picks up `conj a(n)`.
+    - Pitfall: `conjArchWeight E` jumps at `0` unless `E(1)` is real. The symmetry gives `W(0)` real, and
+      `W(0) = E(1)` because `rieszSum a 1 = 0`, so continuity follows.
+29. **`E_χ` by parts** (`ArchByPartsDirichlet.lean`). The pair lemma `integral_Ioi_mul_weilLap_pair`:
+    `∫_{t>0} h·(Lu)(t) + g·(Lu)(−t) = (h′(0) + g′(0))u(0) − (h(0) − g(0))u′(0) + ∫_{t>0} (Lh)u(t) + (Lg)u(−t)`, used with
+    `g = conj h`. The gamma correction is real on `y ≥ 0` only (complex powers of negative reals), so the reduction to
+    `rieszArch` needs `E` real on `Ici 1`, not everywhere (`rieszArchConj_eq_rieszArch_of_one_le`); then
+    `hasSum_neg_rieszArch_rieszGammaCorrection` from item 26 applies with `a = δ`, `d = 2`.
+30. **`c_χ`** (`DirichletOrigin.lean`). `ξ_χ′/ξ_χ(0) = −conj(ξ_χ′/ξ_χ(1))` from TauCeti's
+    `logDeriv_dirichletData_entireCompletion_one_sub_conj` at `s = 1`. At `1`, `L(1, χ) ≠ 0` and TauCeti's
+    `logDeriv_dirichletData_entireCompletion`; at `0`, TauCeti's `logDerivFinitePart_LFunction_zero`. The gamma terms
+    are `Γ_ℝ′/Γ_ℝ` at `1 + a` and at `δ`, i.e. at `1` and `2` in both parities (cases on `even_or_odd`).
+31. **The match** (`ArchCompareDirichlet.lean`). Rewrite the order at `0` as `δ − 1`, then cases on the parity.
+    - Odd: `hasSum_gammaArchSide` at `λ = μ = 1/2` has rates `2n + 3/2`, ours `1 + 2n + 1/2`; no shift. The constant is
+      `H_K − H_{2K} → −log 2`, from Mathlib's `eulerMascheroniSeq'` (both terms tend to `γ`).
+    - Even: shift by one as for `ζ`; the `n = 0` integral `∫ e^{−t/2} v` cancels against `m = 1`.
+    - Both close with `linear_combination huniq + (u(0)/2 + u′(0))·hc + (u(0)/2 − u′(0))·hcc`, where `hcc` is the
+      conjugate of `hc`: the `u′(0)` coefficient is `hc − hcc`, the `u(0)` one `(hc + hcc)/2`.
+    - Pitfalls: `congr 1` on two Laplace integrals with different real rates times out in `whnf`; rewrite the rate
+      expression first (`simp only [hsh]` with `hsh` a ring identity). `field_simp` needs `1 + n ≠ 0`,
+      `1 + 2n ≠ 0`, `2 + 2n ≠ 0` in the forms it meets after `push_cast`. `if χ.Even` is not decidable, so the parity
+      is `2 − gammaPoleOffset`.
+
+Done in Lean: items 18–31, named in STRUCTURES 1.79 and 1.81.
