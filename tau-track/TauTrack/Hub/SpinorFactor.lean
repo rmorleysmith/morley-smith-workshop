@@ -106,7 +106,8 @@ theorem saitoKurokawa_not_rh {p : ℝ} (hp : 1 < p) {k : ℕ} (hk : 2 ≤ k) (a 
   ring
 
 /-- **The cusp part of a lift**: the roots of `α² − aα + q` lie on `|α|² = q` exactly when
-`a² ≤ 4q`, i.e. when Ramanujan holds for the form `f` that is lifted. -/
+`a² ≤ 4q`, i.e. when Ramanujan holds for the form `f` that is lifted. The pencil criterion
+`rh_genus_one_iff` (`Hub/RHPencil.lean`), restated; `ramanujan_iff_local_rh` is the case of `Δ`. -/
 theorem saitoKurokawa_rh_cusp {q a : ℝ} :
     a ^ 2 ≤ 4 * q ↔ ∀ α : ℂ, α ^ 2 - a * α + q = 0 → normSq α = q :=
   rh_genus_one_iff

@@ -55,7 +55,9 @@ theorem bell_pmul_moebius_charAF {N : ℕ} (χ : DirichletCharacter ℂ N) {p : 
   · rw [moebius_apply_prime_pow hp (by omega)]
     simp
 
-/-- **The Bell series of `(μ·χ) ⋆ σ₁`** is `(1 − χ(p)X)·(1 + X + X² + ⋯)(1 + pX + p²X² + ⋯)`. -/
+/-- **The Bell series of `(μ·χ) ⋆ σ₁`** is `(1 − χ(p)X)·(1 + X + X² + ⋯)(1 + pX + p²X² + ⋯)`, by
+multiplicativity of Bell series. The power series identity itself is `cohen_bell`
+(`Hub/ConductorTower.lean`); `cohenAF_prime_pow` joins the two. -/
 theorem bell_cohenAF {N : ℕ} (χ : DirichletCharacter ℂ N) {p : ℕ} (hp : p.Prime) :
     bell p (cohenAF χ) =
       (1 - PowerSeries.C (χ p) * X) * (geomSeries 1 * geomSeries (p : ℂ)) := by
@@ -89,7 +91,8 @@ theorem cohenAF_prime_pow {N : ℕ} (χ : DirichletCharacter ℂ N) {p : ℕ} (h
 /-! ### Ramanujan's conjecture as the Riemann hypothesis for one Euler factor -/
 
 /-- **Ramanujan's conjecture at `p` is local RH**: `τ(p)² ≤ 4p¹¹` if and only if every root of
-`X² − τ(p)X + p¹¹` has `|α|² = p¹¹`. -/
+`X² − τ(p)X + p¹¹` has `|α|² = p¹¹`. The pencil criterion `rh_genus_one_iff` (`Hub/RHPencil.lean`)
+at `a = τ(p)`, `q = p¹¹`; `saitoKurokawa_rh_cusp` is the same criterion for a lifted form. -/
 theorem ramanujan_iff_local_rh (p : ℕ) :
     (ramanujanTau p : ℝ) ^ 2 ≤ 4 * (p : ℝ) ^ 11 ↔
       ∀ α : ℂ, α ^ 2 - ((ramanujanTau p : ℝ) : ℂ) * α + (((p : ℝ) ^ 11 : ℝ) : ℂ) = 0 →

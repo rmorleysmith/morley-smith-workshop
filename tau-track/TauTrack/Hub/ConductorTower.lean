@@ -1,4 +1,5 @@
 import TauTrack.Hub.RelativePencil
+import TauTrack.Dedekind.LocalFactor
 import TauCeti.NumberTheory.NumberField.Global.Orders.Quadratic.OrderOfConductor
 import TauCeti.NumberTheory.NumberField.Quadratic.Units
 
@@ -96,18 +97,15 @@ theorem sigP_series_mul_one_sub (N : ℂ) :
       Siegel.sigP, Finset.sum_range_succ (n := n + 1)]
     ring
 
-theorem geom_series_mul (N : ℂ) : mk (fun a ↦ N ^ a) * (1 - C N * X) = 1 := by
-  ext n
-  rcases n with _ | n
-  · simp
-  · rw [mul_sub, mul_one, map_sub, ← mul_assoc, coeff_succ_mul_X, mul_comm, coeff_C_mul, coeff_mk,
-      coeff_mk, coeff_one]
-    simp [pow_succ]
-    ring
+/-- `geomSeries_mul` (`Dedekind/LocalFactor.lean`), restated with the series written out. -/
+theorem geom_series_mul (N : ℂ) : mk (fun a ↦ N ^ a) * (1 - C N * X) = 1 :=
+  geomSeries_mul N
 
 /-- **The Bell series of the conductor tower**:
 `(Σ_a (σ₁(N^a) − χσ₁(N^{a−1}))X^a)·(1 − X)(1 − NX) = 1 − χX`, the local factor of
-`ζ(s)ζ(s − 1)/L(s, χ)` at a prime of norm `N`. -/
+`ζ(s)ζ(s − 1)/L(s, χ)` at a prime of norm `N`. This is the canonical form of the identity, for any
+`N, χ ∈ ℂ`. `bell_cohenAF` (`Hub/RamanujanEuler.lean`) is the other half: the arithmetic function
+`(μ·χ) ⋆ σ₁` has Bell series `(1 − χ(p)X)/((1 − X)(1 − pX))`. `cohenAF_prime_pow` joins the two. -/
 theorem cohen_bell (N χ : ℂ) :
     mk (fun a ↦ Siegel.sigP N (a + 1) - χ * Siegel.sigP N a) * ((1 - X) * (1 - C N * X)) =
       1 - C χ * X := by
