@@ -8273,3 +8273,32 @@ Done in Lean: items 8–12, named in STRUCTURES 1.71.
     under `z ↦ p/z̄` because `p/ᾱ` is the conjugate of the other root.
     - Pitfall: `simp only [eq_intCast]` rewrites `PowerSeries.C a` for `a : ℤ` into a cast, which hides `map_C`; use
       `PowerSeries.map_C` and `Int.coe_castRingHom` instead.
+
+Later on 6 Dec (STRUCTURES 1.76; account §7.4; 605c7d7). RH enters only as a hypothesis.
+
+14. **The bridge lemma `Λ_x(pᵏ) = log p · w_k(x_p)`.** Let `P = ofPowerSeries p (bell_p f)` and
+    `Q = ofPowerSeries p (bell_p g)`, so `P ⋆ Q = 1`. Then `f′ = Q ⋆ f` is multiplicative with Bell series `1` at `p`, so
+    it vanishes on multiples of `p` and `D_{v_p} f′ = 0`. From `f = P ⋆ f′` and `g ⋆ f′ = Q`, Leibniz gives
+    `g ⋆ D_{v_p} f = Q ⋆ D_{v_p} P = ofPowerSeries p (bell_p g · θ bell_p f)`. For `D_log`, expand
+    `log n = Σ_{p | n} v_p(n) log p` inside the Dirichlet product (`b ∣ n` has `b.primeFactors ⊆ n.primeFactors`).
+    `Λ_{[1]} = Λ`: `ζ_{−[1]} = μ` by uniqueness of inverses, then `vonMangoldt_eq_logDeriv_zeta`.
+15. **PaperLib's `ξ` is `zetaEntireCompletion`.** Away from `0, 1` and the zeros of `Gammaℝ`, the raw product is
+    `t(t − 1)Λ(t)`: `(π^{−1/2})^t = π^{−t/2}` (`cpow_mul_ofReal_nonneg`), `Gammaℝ_def`, `riemannZeta_def_of_ne_zero`.
+    The exceptional set is the zero set of the entire `t(t − 1)/Gammaℝ(t)`, nonzero at `2`, so isolated zeros give a
+    punctured neighbourhood free of it. Conclude with `Tendsto.limUnder_eq`.
+16. **E2.** The transform of a convolution is the product (twist both factors by `e^{(s−1/2)x}`, then
+    `integral_convolution`). `ũ^(s) = conj û(1 − s̄)` (`integral_neg_eq_self`, `integral_conj`), and `1 − s̄ = s` on the
+    line. Under RH each term of the zero side is `((m_ρ ‖û(ρ)‖² : ℝ) : ℂ)`, so the `tsum` is `ofReal` of a non-negative
+    real `tsum` (`Complex.ofReal_tsum`, `ComplexOrder`). `u ⋆ ũ ∈ C²_c` by `HasCompactSupport.contDiff_convolution_left`.
+    Zeros of `ξ` under RH: TauCeti's strip, then `riemannHypothesis_iff_mem_Ioo`.
+    - Witness `not_explicitFormulaFor_pole_only`: a `ContDiffBump` `u ≥ 0` with `u(0) = 1` has
+      `û(0) + û(1) = ∫ u(x)(e^{−x/2} + e^{x/2}) dx > 0` (`integral_pos_of_hasCompactSupport_nonneg_ne_zero`).
+17. **E3 for cellular schemes.** E1 at `u·e^{jx}`, then `primeSide_mul_exp` (`e^{j log m} = mʲ`, the `m = 0` term is
+    `0/0`). The prime side of a test function has finite support (`log m > R` beyond `e^R`), so finite sums pass through
+    the `tsum` (`Summable.tsum_finsetSum`). Duality: reindex by `σ` (`Finset.sum_nbij'`) and `m^{e(σi)} m^{e(i)} = m^d`.
+    For `LG(N, 2N)`: `σS = [N] \ S`, `Finset.sum_sdiff`.
+    - Pitfall: with analytic TauCeti modules imported, `open TauCeti` makes `teichmuller` the Henselian one; open
+      `TauTrack.CauchyDirichlet` (whose `teichmuller` is the big-Witt one) and not `TauCeti`.
+    - Pitfall: the Hub files are not Lean `module`s, so a file importing them uses plain `import`.
+
+Done in Lean: items 14–17, named in STRUCTURES 1.76.

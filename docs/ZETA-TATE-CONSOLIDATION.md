@@ -4,7 +4,8 @@ ROADMAP row S75. Input: `docs/GEMINI-ZETA-TATE-NOTE-2026-12-06.md` (the note), a
 of the repository by another AI model. This account records what the files say about each claim of the note, then the
 work done on tasks T1–T4 and the plan for T5. Afternoon of 6 Dec, at the owner's request: the class-level Galois
 step for `E_i × E_i` (§6.4, a61e875), the point-3 remainders of T1 (§9, 54478ef), and the search that found E1 proved
-in PaperLib (§7.1).
+in PaperLib (§7.1). Later on 6 Dec (§7.4, 605c7d7): T5 built on the Witt families, with E1 for `ζ` as a named input and
+the Riemann hypothesis only as a hypothesis (the owner keeps Alpöge's proof out of the chain for now).
 
 ## 0. How the claims were checked (6 Dec 2026)
 
@@ -237,9 +238,9 @@ isogeny, (ii) `[i]` on `y² = x³ − x`) is built in three files, standard axio
 Classical: Tate modules and `End(E) ⊗ ℤ_ℓ ↪ End(T_ℓ E)` (Silverman *AEC* III.7); Deuring (CM by `ℤ[i]`); Tate
 (1966) for the conjecture on `E × E` over finite fields.
 
-## 7. T5: Weil's explicit formula and positivity (plan only; for the owner's decision)
+## 7. T5: Weil's explicit formula and positivity (built in part, §7.4)
 
-Not built. `docs/WEIL-POSITIVITY-NOTES.md` was read, not edited.
+Built in part (§7.4). `docs/WEIL-POSITIVITY-NOTES.md` was read, not edited.
 
 ### 7.1 What exists (listed 6 Dec 2026)
 
@@ -255,8 +256,25 @@ Not built. `docs/WEIL-POSITIVITY-NOTES.md` was read, not edited.
   (`zetaEntireCompletion_hadamard`: the genus-one Hadamard product of `2ξ`; `re_logDeriv_zetaEntireCompletion_eq_tsum`:
   `Re ξ'/ξ(s) = Σ_ρ m_ρ Re 1/(s − ρ)`), the same for Dirichlet `L` (`Completion/Dirichlet/{Hadamard,LogDeriv}.lean`),
   zero counting (`Counting/`), the argument principle for `N(T)` (`RiemannVonMangoldt/Argument.lean`),
-  `RiemannHypotheses.lean`, zero-free regions. No explicit formula: `grep -i "xplicit\|Weil"` over `LFunctions/` finds
-  only a citation in `Counting/Dirichlet.lean:30`.
+  `RiemannHypotheses.lean`, zero-free regions.
+  - **Correction (6 Dec 2026, afternoon).** This bullet first said TauCeti has no explicit formula. That grep covered
+    `LFunctions/` only. TauCeti on our pin proves the **first Riesz explicit formula, unconditionally**, by Mellin
+    uniqueness. Listed (`ls`) on 6 Dec 2026: `NumberTheory/LSeries/RiemannZeta/`,
+    `NumberTheory/DirichletCharacter/Primitive/Riesz/`, `NumberTheory/LFunctions/DedekindZeta/Riesz/`.
+    - For `ζ`: `rieszRemainder_one_eq_riemannZetaRieszZeroSide` (`LSeries/RiemannZeta/FirstRieszSum.lean:37`). For
+      `y ≥ 1`, `Σ_{n ≤ y} Λ(n)(y/n − 1) + (1 + γ)y − y log y = Σ_ρ m_ρ y^ρ/(ρ(1 − ρ)) + (trivial zeros) + log 2π`.
+    - The same for primitive Dirichlet characters (`rieszRemainder_eq_rieszZeroSide`) and Dedekind zeta
+      (`rieszRemainder_one_eq_dedekindZetaRieszZeroSide`).
+    - **RH ⟺ one-sided `y^{1/2+ε}` bounds on far-out windows**: `riemannHypothesis_iff_forall_exists_windows`
+      (`LSeries/RiemannZeta/Riesz/Windows.lean:75`). The converse uses Landau's argument in Alpöge's windowed form.
+      The Riesz normalisation follows Alpöge's `Formalism.Gz`. These are formulas and equivalences, not his proof
+      of RH.
+    - `RiemannHypothesis.lean` in the same directory gives three equivalent forms of Mathlib's `RiemannHypothesis`,
+      used in §7.4.
+
+    The Riesz kernel `(y/n − 1)₊` is one-sided and not `C²`, so these do not give Weil's form for `u ∈ C²_c`, nor
+    positivity, which needs `u ⋆ ũ`. They are an unconditional explicit formula on our pin all the same, and a
+    candidate route to discharging E1 (§7.4).
 - **PaperLib** (DeepMind formal-papers, AI-generated; searched 6 Dec 2026 afternoon). **E1 is proved there, for the
   Selberg class.** `IsSelbergClass.weilExplicitFormula`
   (`PaperLib/NumberTheory/SelbergClass/ExplicitFormula.lean:1039`): for `F` in the Selberg class and `u ∈ C²_c(ℝ, ℂ)`, with `û = bilatFourier u`,
@@ -305,7 +323,7 @@ Classical: Riemann–von Mangoldt, Guinand (1948), Weil (1952), Bombieri (*Remar
 
 Recommendation: C, then E3; B later if the owner wants the formula inside tau-track.
 
-### 7.3 Paths through our framework (checked 6 Dec 2026, evening)
+### 7.3 Paths through our framework (checked 6 Dec 2026, afternoon)
 
 The owner asked whether E1 has a route through our framework, and whether the framework gives insight or direction
 that PaperLib's formalisation does not.
@@ -367,9 +385,9 @@ Poincaré duality as the symmetry of the explicit formula.
 
 **Direction.**
 
-- (a) E2 is unconditional for `ζ`. RH is a certified theorem (Alpöge, Nov 2026; Lean FRO and Mathlib Initiative
-  statement of 21 Nov), so cited E1, cited RH and the one-line E2 give **Weil positivity for `ζ`**. By item 2 it passes
-  to every cellular scheme, each weight piece being `ζ` shifted.
+- (a) E2 with RH as a hypothesis: E1 and Mathlib's `RiemannHypothesis` give **Weil positivity for `ζ`**, and by item 2
+  for every cellular scheme, each weight piece being `ζ` shifted. Built (§7.4). The owner keeps Alpöge's certified proof
+  of RH out of the chain for now (6 Dec 2026), so RH stays an input to be discharged later.
 - (b) E3 for cellular schemes (item 2), with point counts, `LG(N, 2N)` first.
 - (c) The first non-cellular case, `ζ(E, s)`, needs `L(E, s)` in the Selberg class. Our nearest analytic inputs are
   `S42/GaussL.lean` and `S42/GaussPsiL.lean`: continuation and functional equation for the Hecke characters `αⁿ`
@@ -380,10 +398,74 @@ Poincaré duality as the symmetry of the explicit formula.
 Recommended order: the bridge lemma of item 1 in Lean (`Λ_x` supported on prime powers, `Λ_x(pⁿ) = log p · w_n(x_p)`),
 then (a), then (b).
 
+### 7.4 Built: the explicit formula on Witt families, E2 from RH as a hypothesis (605c7d7)
+
+Four files in `tau-track/TauTrack/S75/`, standard axioms throughout. The only unproved inputs are named: E1 for `ζ`
+(`ZetaExplicitFormula`) and, for positivity, Mathlib's `RiemannHypothesis`, as a hypothesis.
+
+**`WittVonMangoldt.lean`: the bridge lemma.** For a Witt family `x`, `Λ_x := ζ_x⁻¹ ⋆ D_log ζ_x` over `ℝ`.
+- `mul_valDerivation_eq_ofPowerSeries`: for multiplicative `f, g` with `g ⋆ f = 1`, `g ⋆ D_{v_p} f` is the local factor
+  at `p` of `bell_p(g) · θ bell_p(f)`. The logarithmic derivative at `p` is local: the prime-to-`p` part drops out.
+- `wittVonMangoldt_apply_prime_pow`: **`Λ_x(pᵏ) = log p · w_k(x_p)`**; `wittVonMangoldt_apply_of_not_isPrimePow`:
+  `Λ_x` vanishes off prime powers.
+- `wittVonMangoldt_add`, `wittVonMangoldt_sum`; `wittVonMangoldt_spec_int`: `Λ_{[1]} = Λ`.
+- `wittVonMangoldt_cellular`: `Λ_x(n) = Λ(n) Σ_i n^{e_i}` for `x_p = Σ_i [p^{e_i}]`.
+- `wittVonMangoldt_hasseWeil_apply_prime_pow`: **`Λ_E(pᵏ) = log p · #(E mod p)(𝔽_{pᵏ})` at every prime**, good or bad.
+
+**`PaperLibZeta.lean`: the citation check.** PaperLib's definitions for its `riemannZeta` record, copied with the
+fields substituted literally, are our objects:
+- `paperXiZeta_eq`: PaperLib's `ξ` (a punctured limit of `s(s − 1)(π^{−1/2})^s Γ(s/2) ζ(s)`) is TauCeti's
+  `zetaEntireCompletion` at every point;
+- `paperGenVonMangoldtZeta_eq`: its `genVonMangoldt` is `Λ`;
+- `paperArchKernelZeta_eq`: its archimedean kernel is `−log π + ½(ψ + ψ̄)(1/4 + ir/2)`.
+
+**`ExplicitFormula.lean`: E1 as a named input, and E2.**
+- `bilatFourier` is PaperLib's `û(s) = ∫ u(x)e^{(s − 1/2)x} dx`. `ExplicitFormulaFor ξ pole arch a b` is the shape
+  `Σ_ρ m_ρ û(ρ) = pole(u) + arch(u) − Σ_m m^{−1/2}(a(m)u(log m) + b(m)u(−log m))` for all `u ∈ C²_c`.
+- `ZetaExplicitFormula` is that shape for `ζ`, transcribing PaperLib's `IsSelbergClass.weilExplicitFormula` at
+  `riemannZeta`, ingredient by ingredient as checked above. It is true (PaperLib's proof), and it is an identity, so it
+  does not contain E2's conclusion.
+  - Witnesses: the shape holds for the constant `L`-function `1` (`explicitFormulaFor_one`). It fails for a pole with
+    no zeros and no primes (`not_explicitFormulaFor_pole_only`, with a smooth bump): the pole must be paid for by
+    zeros or primes.
+- `bilatFourier_mul_exp`: **the Tate twist** `u·e^{wx}` has transform `û(· + w)`.
+  `zetaExplicitFormula_twist`: E1 for `ζ(s − j)`, with prime coefficients `Λ(m) m^{±j}`.
+- `bilatFourier_weilConv_weilAdjoint`: **on `Re s = 1/2`, `(u ⋆ ũ)^ = |û|²`**, for `ũ(x) = conj u(−x)`
+  (Fubini through Mathlib's `integral_convolution`).
+- `re_eq_half_of_zetaEntireCompletion_eq_zero`: under RH every zero of `ξ` is on the line (TauCeti's strip and
+  `riemannHypothesis_iff_mem_Ioo`).
+- `zetaZeroSide_weilConv_nonneg`: under RH, `Σ_ρ m_ρ |û(ρ)|² ≥ 0`.
+- **`weil_positivity`: RH (hypothesis) and E1 (named input) give `W(u ⋆ ũ) ≥ 0`** for every `u ∈ C²_c`, where `W` is
+  the pole, archimedean and prime side.
+
+**`CellularExplicit.lean`: E3 for cellular schemes, from E1 alone.**
+- `cellular_explicitFormula`: for `x_p = Σ_{i ∈ s} [p^{e_i}]`, the sum of the twisted formulas, prime side `Λ_x`.
+- `sum_vonMangoldt_div_pow_of_duality`: **Poincaré duality is the symmetry `u(x) ↔ u(−x)`.** If an involution `σ` of
+  the cells has `e(σi) + e(i) = d`, the mirrored coefficient is `m^{−d} Λ_x(m)`.
+- `projective_explicitFormula` (`d = n`), `lagrangian_explicitFormula` (`d = Σ_{k<N}(k + 1)`, the complement
+  `S ↦ [N] \ S` as duality), with `Λ(pᵏ) = log p · #ℙⁿ(𝔽_{pᵏ})` and `log p · #LG(N, 2N)(𝔽_{pᵏ})`
+  (`wittVonMangoldt_projective_prime_pow`, `wittVonMangoldt_lagrangian_prime_pow`).
+
+**What this says, in one line.** On the Witt families, the explicit formula is linear: its prime side is
+`log p` times the ghost components, so the point counts. The Tate twist acts on test functions as a character, and
+Poincaré duality acts as `x ↦ −x`. Positivity is the statement that, on the critical line, the transform of `u ⋆ ũ`
+is a square.
+
+**Not built, and the routes to discharge E1.**
+- E1 itself. Route A, port PaperLib (§7.2); route B, an own contour proof (§7.2). Route B′ (new): derive Weil's form
+  for test functions supported in `x ≥ 0` from TauCeti's proved Riesz formula (§7.1, correction). Integrate the Riesz
+  identity twice against `f(y) = u(log y)`: the prime side is `∫ f″(y) R(y) dy`. The functional equation (`ρ ↦ 1 − ρ`)
+  turns this into the formula for `u` supported in `x ≤ 0`. A general `u` straddles `x = 0`, and that piece needs a
+  further argument, not yet worked out. A candidate route to making E1 a theorem on our pin with no PaperLib input;
+  not started.
+- The converse (RH from positivity): §7.3 (d).
+- `ζ(E, s)` (§7.3 (c)): needs `L(E, s)` in the Selberg class; GRH for `L(E, s)` stays a hypothesis.
+
 ## 8. Open items and questions for the owner
 
 1. T5: E1 is proved in PaperLib (§7.1). The owner chose C (cite and build), after the check of §7.3: no own
-   shortcut to E1; the framework's directions are §7.3 (a)–(d).
+   shortcut to E1; the framework's directions are §7.3 (a)–(d). (a) and (b) are built (§7.4), with RH as a hypothesis.
+   Open: discharge E1 (§7.4 lists the routes), `ζ(E, s)` (§7.3 (c)), and the converse (§7.3 (d)).
 2. §6.4: done for `E_i × E_i` (a61e875). `E_ρ × E_ρ` needs a `ℤ[ρ]` CM action on `y² = x³ + 1` (§6.4).
 3. T1 remainders: done (§9, 54478ef).
 4. `docs/REVIEW-2026-12-04.md` still lists F7 as open (§3.3); this account records the fix. Whether to annotate the

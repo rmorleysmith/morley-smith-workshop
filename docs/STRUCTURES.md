@@ -2191,7 +2191,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     each weight piece with its sign removed: `(−1)^F` of S49.
   - *The central object*: for `L(H²/ℚ(i))` by ideals, the Witt family's ghost components are traces of Frobenius on
     `H²`, so its explicit formula has the `H²` point counts as prime side.
-  - *RH certified*: with Alpöge's RH, Weil positivity for `ζ` and for every cellular scheme is unconditional.
+  - *RH as an input*: with RH as a hypothesis, Weil positivity for `ζ` and for every cellular scheme follows from E1
+    (built in 1.76). The owner keeps Alpöge's proof of RH out of the chain for now (6 Dec 2026).
 
 ### 1.73 The stabiliser of Bolza's `Ω` is `GL₂(𝔽₃)`, by reduction at a split prime (6 Dec 2026)
 
@@ -2288,6 +2289,35 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     leading term through a regulator. S62's pole and S75's realisation would be the inputs; `E_ρ × E_ρ` likewise.
   - *The split*: in both degrees the arithmetic sits in a cross term. For the Tate classes it is `Γ_i` in `End(E)`; for
     the Selmer classes it is the off-diagonal entry `*` of the lattice `(1 *; 0 ω³)`.
+
+### 1.76 The explicit formula on Witt families: twist, duality, positivity (6 Dec 2026)
+
+- **Status.** Lean, standard axioms (605c7d7): `S75/WittVonMangoldt.lean`, `S75/ExplicitFormula.lean`,
+  `S75/CellularExplicit.lean`, `S75/PaperLibZeta.lean`. Two inputs are named and are not proved here: E1 for `ζ`
+  (`ZetaExplicitFormula`, proved in PaperLib, checked ingredient by ingredient) and Mathlib's `RiemannHypothesis`, as a
+  hypothesis. Account `docs/ZETA-TATE-CONSOLIDATION.md` §7.4.
+- **Statement.**
+  - *The logarithmic derivative at `p` is local*: for multiplicative `f, g` with `g ⋆ f = 1`, `g ⋆ D_{v_p} f` is the
+    local factor at `p` of `bell_p(g) · θ bell_p(f)`. So `Λ_x = ζ_x⁻¹ ⋆ D_log ζ_x` lives on prime powers, with
+    `Λ_x(pᵏ) = log p · w_k(x_p)`. For `ζ(E, s)` that is `log p · #(E mod p)(𝔽_{pᵏ})`, at every prime.
+  - *The Tate twist is a character*: `u ↦ u·e^{jx}` shifts `û` by `j`. So the explicit formula of
+    `ζ_X = ∏_i ζ(s − e_i)` is the sum of `ζ`'s, with prime side `Λ_X`, the point counts.
+  - *Poincaré duality is `x ↦ −x`*: an involution of the cells with `e(σi) + e(i) = d` makes the mirrored prime term
+    `m^{−d} Λ_X(m)` (`ℙⁿ`, `LG(N, 2N)`).
+  - *Positivity is a square*: on `Re s = 1/2`, `(u ⋆ ũ)^ = |û|²`. Under RH each zero contributes `m_ρ |û(ρ)|² ≥ 0`, so
+    `W(u ⋆ ũ) ≥ 0` (`weil_positivity`).
+- **Classical link.** von Mangoldt (1895) for `−ζ′/ζ = L(Λ)`; Weil (1949) for point counts as the logarithmic
+  derivative; Weil (1952) for the explicit formula and its positivity; Rudnick–Sarnak (1996) for the Selberg-class form
+  PaperLib proves. Our links reach Weil's positivity from RH, and reach Poincaré duality as the symmetry of the formula.
+  The locality lemma is the Euler product read on logarithmic derivatives.
+- **Could parallel.**
+  - *Discharging E1*: TauCeti proves the first Riesz explicit formula for `ζ`, Dirichlet `L` and Dedekind zeta
+    unconditionally (`rieszRemainder_one_eq_riemannZetaRieszZeroSide`), and `RH ⟺` window bounds on its remainder.
+    Weil's form for one-sided test functions should follow by integrating twice (account §7.4, route B′).
+  - *The local model*: over `𝔽_p` the same three moves (twist, duality, square) are 1.72's Toeplitz form; there the
+    zeros are finitely many and the square is `|Σ cᵢ αⁱ|²`.
+  - *The parity*: `Λ_E = Λ_{[1]} + Λ_{[p]} − Λ_{y_p}`, the Lefschetz signs; positivity is for each weight piece with
+    its sign removed (1.72).
 
 ## 2. Index of earlier key facts
 
