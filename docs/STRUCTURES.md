@@ -3433,6 +3433,45 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `ℤ³ + c/2` (antiperiodic in the directions where `c_i = 1`) by the Weil representation of three
     semions, with central charge `3`.
 
+### 1.112 Log-periodic poles: a discretely self-similar profile has a vertical line of poles with the profile's Mellin transform as residues; on `ℤ³` the line sits at the Weyl-shifted abscissa (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. Files `S73/LogPeriodic` and `S73/LatticeDyadic`
+  (S73-PLAN §10.5). Main results:
+  - `shellMoment_dss_div`, `rpow_alpha`, `mellin_lower`, `differentiable_mellin_period`,
+    `cpow_eq_one_iff_line`, `tendsto_residue`, `mellin_lower_dss`, `mellin_lower_witness`;
+  - `LSeries_r3_dyadic`, `Z3_eq_LSeries`, `Z3_zero`, `tendsto_Z3_residue`, `primZ_line`,
+    `dssShell_four_mul`, `LSeries_dssShell`, `differentiableAt_dssCont_dyadic`,
+    `tendsto_dssCont_residue`.
+  Calibration `s73_log_periodic.py`.
+- **Statement.**
+  - A two-sided shell chain `a_j(τ) = λ^{−yj}U(ρ^jτ)`, `ρ = λ^{1−y}`, has every moment
+    `M_σ(τ) = τ^{−α}P(log τ)` with `α = 2(σ − y)/(1 − y)` and `P` of period `log ρ`.
+  - If `f(τ/ρ) = ρ^α f(τ)` on `(0, 1]`, then `∫₀¹ τ^{w−1}f = Q(w)/(1 − ρ^{α−w})` with `Q`, the
+    integral over one period, entire. The poles are `α + 2πik/log ρ`, with residues
+    `Q(w_k)/log ρ`.
+  - On `ℤ³`, `(1 − 4^{−s})∑ r₃(n)n^{−s} = ∑_{4∤m} r₃(m)m^{−s}`, and the continuation of the
+    right side vanishes on `(πi/log 2)ℤ`. `Z(0) = −1`, and the residue at `3/2` is `2π`.
+  - A spectrum with energy per mode `n^{−α}p(log₄ n)` (so `E(4n) = 4^{−α}E(n)`) has
+    `∑ E(n)n^{−s} = ∑ c_j Z(s + α − iθ_j)`. Its poles are `3/2 − α + iθ_k` with residues `2πc_k`,
+    and it is regular on the dyadic line `−α + iθ_k`.
+  - Numerically, the inviscid dyadic model (`λ = 2`) blows up as such a travelling wave, with
+    `ρ = 1.5654101` and `y = 0.3534593 > 1/3`. The Fourier coefficients of its log-periodic
+    moments match `Q(w_k)/log ρ` computed from the profile to three or four digits.
+- **Classical link.**
+  - Discrete scale invariance (Sornette); complex dimensions of self-similar strings
+    (Lapidus–van Frankenhuijsen); Poisson summation; renormalised travelling-wave blow-up in
+    shell models (Mailybaev 2012).
+  - `r₃(4n) = r₃(n)` (Legendre, Gauss); Epstein; Weyl's law (residue `2π = (3/2)·(4π/3)`).
+  - Our links: the residues of a self-similar blow-up are the Mellin transform of its profile, so
+    the continuation re-encodes the profile (S73-PLAN §10.5, §5 verdict). On `ℤ³` the single pole
+    of `Z` pins every dyadic pole line to the Weyl-shifted abscissa, and the lattice's own
+    `r₃(4n) = r₃(n)` gives no line at all.
+- **Could parallel.**
+  - *Odd rank*: the single pole comes from the inversion of `θ³`, the `Mp₂(ℤ)` side of 1.111
+    (S76).
+  - *Euler factors*: `1 − 4^{−s}` is the Euler-type factor of the dilation `2`, as §9.2's
+    lifespan constant was the Euler factor at `λ` (1.93, 1.95).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

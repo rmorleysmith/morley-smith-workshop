@@ -3967,6 +3967,152 @@ nonlinearity lives on the triads, which none of these see. STRUCTURES 1.110.
 **Cross-link, not built here.** Weight `3/2` (odd rank) is S76's open item "odd `n`, `Mp₂(ℤ)`"
 (main session, `TauTrack/Braiding/`).
 
-**Next.** L5, §5 (iii): log-periodic poles. A discretely self-similar spectrum has
-`M_σ(τ) ~ τ^{−α} P(log τ)` with `P` periodic. Under the Mellin transform of §10.3 its pole at
-`w = α` becomes a vertical line of poles `α + 2πim/log λ`, as in F1's `cpow_eq_one_iff_poles`.
+**Next.** L5, §10.5.
+
+### 10.5 L5, §5 (iii): log-periodic poles (`S73/LogPeriodic.lean`, `S73/LatticeDyadic.lean`)
+
+The owner approved L5 on 6 Dec 2026 (relayed by the main session), with the main session's lattice
+lead to check: the dilation `k ↦ 2k` and `r₃(4n) = r₃(n)`.
+
+**Library check (6 Dec 2026).**
+- octo (Mathlib), three queries: "Mellin transform of a function satisfying `f(x/c) = c^a f(x)` has
+  poles on a vertical line", "log-periodic oscillation discrete scale invariance", "Dirichlet
+  series factor `1 − p^{−s}` from `f(pn) = f(n)`". Hits: `mellin_comp_mul_left`,
+  `hasMellin_cpow_Ioc`, `mellin_div_const`, Dirichlet Euler products; nothing on scale-invariant
+  functions or log-periodic poles.
+- `grep -rln "logPeriodic\|log_periodic\|LogPeriodic\|discreteScale\|complexDimension\|selfSimilar"`
+  over TauCeti, `tau-track/TauTrack` and `docs`: no files.
+- Used from Mathlib: `mellin_comp_mul_left`, `mellin_const_smul`,
+  `mellin_differentiableAt_of_isBigO_rpow`, `HasDerivAt.const_cpow`, `HasDerivAt.tendsto_slope`,
+  `WeakFEPair.Λ₀`, `differentiable_one_div_Gamma`, `Gamma_one_half_eq`, `LSeries_sub`,
+  `LSeries_sum`. From the corpus: §10.2–§10.3 (`r3_four_mul`, `completedZ3_eq`,
+  `tendsto_completedZ3_residue`), F1's pole lemma as the model.
+
+**The shell model.** The inviscid dyadic model of §4 and §9.2,
+`a_j' = λ^{j−1}a_{j−1}² − λ^j a_j a_{j+1}`, `λ = 2`, `a(0) = e₀`
+(`scripts/numerics/s73_log_periodic.py`, calibration).
+- The blow-up is discretely self-similar, a travelling wave in `log(T − t)`:
+  `a_j(T − τ) ≈ λ^{−yj} U(ρ^j τ)`, `ρ = λ^{1−y}`. The crossing times of the shells converge
+  geometrically to `T = 1.687998650864(4)` with ratio `ρ = 1.5654101`, so `y = 0.3534593`. The
+  amplitudes give the same `y`, and the profiles `U_j` of shells `16` to `28` agree to `10⁻⁶`.
+- `U(0) ≈ 0.8407`. At `t = T` the spectrum is the power law `a_j(T) ≈ U(0)λ^{−yj}`. Its F1
+  L-series has abscissa `y` and the pole line `y + πik/log λ`. Before `T` the high shells decay
+  faster than any power (`U(10) ≈ 1.4·10⁻⁷`, `U(30) ≈ 4·10⁻⁴¹`), so F1's regularity index jumps
+  from `∞` to `y` at `T`, and every moment with `s > y` blows up at `T` together.
+- `y > 1/3`: at `T` the profile is still steeper than Onsager's fixed point, and the flux
+  `λ^j a_j² a_{j+1} ~ λ^{j(1−3y)}` tends to `0`. This is consistent with §9.2's `energy_const`
+  up to `T`, with the anomalous dissipation of Cheskidov–Friedlander–Pavlović only after `T`.
+
+**Lean** (`S73/LogPeriodic.lean`, standard axioms).
+- `dssChain`, `shellMoment`, **`shellMoment_dss_div`**: for the two-sided chain
+  `a_j(τ) = λ^{−yj}U(λ^{(1−y)j}τ)`, every moment obeys `M_σ(τ/ρ) = λ^{2(σ−y)}M_σ(τ)`.
+  `rpow_alpha`: this is `ρ^α` with `α = 2(σ − y)/(1 − y)`. So `M_σ(τ) = τ^{−α}P(log τ)` with `P`
+  of period `log ρ`.
+- **`mellin_lower`**: if `f(τ/ρ) = ρ^α f(τ)` on `(0, 1]`, then
+  `(1 − ρ^{α−w}) ∫₀¹ τ^{w−1}f = ∫_{1/ρ}^1 τ^{w−1}f` wherever the left side converges.
+  `mellinConvergent_lower_of_le`: it converges for `Re w > a` when `‖f‖ ≤ Cτ^{−a}`.
+  `differentiable_mellin_period`: the right side `Q(w)` is entire.
+- **`cpow_eq_one_iff_line`**: `1 − ρ^{α−w} = 0` exactly on `w_k = α + 2πik/log ρ`.
+  **`tendsto_residue`**: the residue at `w_k` is `Q(w_k)/log ρ`.
+- `mellin_lower_dss`: the two combined for the moments of a self-similar chain. The pole line is
+  `α + 2πik/((1 − y)log λ)` (`log_rho`).
+- Witness `dsiWitness = τ^{−α}cos(2π log τ/log ρ)` meets every hypothesis
+  (`mellin_lower_witness`).
+
+**Matched** (script (3)). Write `τ^α M_σ(T − τ) = P(log τ)` and measure the Fourier coefficients
+`c_m` of `P` over sixteen periods. By `tendsto_residue`, `c_m = Q(w_{−m})/log ρ`. By Poisson
+summation over the shells, `Q(w) = ∫₀^∞ x^{w−1}U(x)²dx` at the line points; `U` is computed from
+the history of one shell (`j = 24`).
+
+| `σ` | `α` | `c₀` (moments) | `c₀` (profile) | `c₁` (moments) | `c₁` (profile) |
+|---|---|---|---|---|---|
+| 1 | 2 | 2.748926 | 2.748924 | `9.7786·10⁻⁵ − 8.9133·10⁻⁵ i` | `9.7792·10⁻⁵ − 8.9013·10⁻⁵ i` |
+| 1.5 | 3.5467 | 5.684059 | 5.684038 | `−6.7180·10⁻⁴ − 1.18740·10⁻³ i` | `−6.7178·10⁻⁴ − 1.18696·10⁻³ i` |
+| 2 | 5.0934 | 17.97911 | 17.97898 | `−1.33275·10⁻² + 2.5541·10⁻³ i` | `−1.33279·10⁻² + 2.5563·10⁻³ i` |
+
+The pole line has spacing `2π/log ρ = 14.0203`. The oscillation is small, `|c₁/c₀| = 5·10⁻⁵` at
+`σ = 1`, because `U` is smooth: the Mellin transform of a smooth profile decays fast along
+vertical lines. At `σ = 0.75` the agreement in `c₁` drops to `3·10⁻²`, and at smaller `σ` the
+non-self-similar low shells, which add a term of relative size `τ^α`, dominate.
+
+**The lattice lead, checked** (`S73/LatticeDyadic.lean`, standard axioms).
+- **`LSeries_r3_dyadic`**: `(1 − 4^{−s}) ∑ r₃(n)n^{−s} = ∑_{4∤m} r₃(m)m^{−s}` for `Re s > 3/2`.
+  The lead is right here.
+- `Z3`: the Epstein zeta function of `ℤ³` written with `1/Γ` and Mathlib's entire `Λ₀`.
+  - `differentiableAt_Z3`: it is differentiable at every `s ≠ 3/2`.
+  - `Z3_eq_LSeries`: it is the series for `Re s > 3/2`.
+  - **`Z3_zero : Z(0) = −1`**.
+  - **`tendsto_Z3_residue`**: the residue at `3/2` is `2π`, which closes an item left open in
+    §10.4.
+- **`primZ_line`**: the continuation `(1 − 4^{−s})Z(s)` of the primitive series vanishes on the
+  whole line `s ∈ (πi/log 2)ℤ`, `s = 0` included. The lead is right here too: the lattice's own
+  dyadic self-similarity puts no poles on that line. Script (6): `Z(πi/log 2) = 2.4761 − 4.6929 i`,
+  finite.
+- **The correction.** Take a dyadic self-similar spectrum on the full lattice, energy per mode
+  `n^{−α}p(log₄ n)` with `p = ∑ c_j e^{2πijx}`, so `E(4n) = 4^{−α}E(n)` (`dssShell_four_mul`). Its
+  poles are not on the dyadic factor's line `s = −α + iθ_k`, `θ_k = πk/log 2`:
+  - **`LSeries_dssShell`**: `∑ E(n)n^{−s} = ∑_j c_j Z(s + α − iθ_j)`.
+  - **`differentiableAt_dssCont_dyadic`**: the continuation is regular on the dyadic line.
+  - **`tendsto_dssCont_residue`**: the poles are on the Weyl-shifted line `s = 3/2 − α + iθ_k`,
+    with residues `2πc_k`.
+  The reason: `n^{iθ_j}` is a complex power, so each Fourier mode of `p` only shifts `Z`, and `Z`
+  has one pole. The dyadic factor's own line survives only for spectra on finitely many dyadic
+  rays `{4^a m}`, a shell model inside `ℤ³`: F1's `LSeries_fixedPoint` is the single ray
+  `m = 1`.
+- Script (7): the heat flow from `E(n) = r₃(n)n^{−1}(1 + ½cos(θ₁ log n))`, moment `σ = 2`.
+  - `M(τ)` minus the three Weyl-line terms (`2πΓ(5/2)τ^{−5/2}` and the conjugate pair
+    `2π·½·Re[Γ(5/2 + iθ₁)τ^{−iθ₁}]τ^{−5/2}`), minus `D(−2)`, leaves `−24.9617τ` at `τ = 10⁻³`.
+  - That is the next `Γ`-pole term, `−D(−3)τ = −24.9655τ`, and no `τ^{−1}` term from the dyadic
+    line.
+
+**§5 verdict.** Item (iii) holds as a computation. The dyadic model's blow-up is discretely
+self-similar, and every moment's Mellin transform in `T − t` continues past its abscissa with a
+vertical line of poles. Their positions and residues are proved in general and match the
+numerics to three or four digits. But each datum of the continuation is a datum of the profile in
+physical space:
+- the real part `α_σ = 2(σ − y)/(1 − y)` is the blow-up rate of `M_σ`, and `y` is F1's abscissa
+  at `T`;
+- the spacing `2π/log ρ` is the scale ratio of the travelling wave;
+- the residues are the Mellin transform of the profile `U` at the line points, that is, the
+  Fourier coefficients of the log-periodic modulation (Poisson summation).
+
+The continuation therefore re-encodes the profile without loss; it does not add information
+about it. Measured against §5's criterion, the Dirichlet language renames sums for the flow.
+
+What it does decide is a lattice question. Whether a dilation symmetry produces poles is fixed by
+`Z`'s global analytic structure (one pole, from the theta inversion of §10.1). The exact symmetry
+`r₃(4n) = r₃(n)` produces none, and a self-similar spectrum has its line pinned to the
+Weyl-shifted abscissa. That is a statement about `ℤ³` (modularity and Weyl's law), not about
+the nonlinearity.
+
+Recommendation: keep the Dirichlet and Mellin dictionary (abscissa = regularity index, pole
+line = self-similar profile, residues = Mellin transform of the profile). Stop it as a route to
+new information on blow-up, as §5 itself prescribes. The decision is the owner's.
+
+**Not formalised.**
+- The existence of the travelling wave for the dyadic model: the functional ODE
+  `U'(x) = λ^{−y}U(x)U(ρx) − λ^{2y−1}U(x/ρ)²` with its eigenvalue `y`, and convergence of the
+  one-sided chain to it. Both are numerical.
+- Poisson summation `Q(w_k) = ∫₀^∞ x^{w_k−1}U(x)²dx`. It needs a `zpow` partition of `(0, ∞)`
+  and a sum–integral interchange; the script checks it.
+- Convergence of the Mellin integral of `M_σ` from the scale law alone (we assume a bound
+  `‖f‖ ≤ Cτ^{−a}`).
+
+**Links to classical results.**
+- Discrete scale invariance and log-periodic corrections (Sornette, 1998).
+- The poles of a self-similar fractal string as its complex dimensions (Lapidus–van Frankenhuijsen).
+- Travelling-wave blow-up in renormalised shell-model variables (Mailybaev, 2012, arXiv
+  1201.1631), whose renormalisation picture is the `U` above.
+- The fixed point `1/3` and anomalous dissipation (Katz–Pavlović; Cheskidov–Friedlander–Pavlović).
+- On the lattice: `r₃(4n) = r₃(n)` (Legendre, Gauss), Epstein's functional equation, the residue
+  `2π` as the volume `4π/3` of the unit ball times `3/2`, Weyl's law.
+
+Our links reached these classical results. The residues of a self-similar blow-up are Mellin
+transforms of its profile, which is Poisson summation over shells. And the poles of a dyadic
+self-similar spectrum on `ℤ³` lie on the Weyl-shifted abscissa because `Z` has one pole.
+STRUCTURES 1.112.
+
+**Cross-link, not built here.** S76's metaplectic work (STRUCTURES 1.111, main session) treats odd
+rank and `θ(τ)³` under `Mp₂(ℤ)`. That is the modular side of the single pole used above.
+
+**Next.** None proposed in S73; the owner's call.

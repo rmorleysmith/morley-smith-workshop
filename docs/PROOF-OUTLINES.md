@@ -8343,6 +8343,55 @@ Lean tips:
 
 Done in Lean: all of the above, named in STRUCTURES 1.110.
 
+## S73 round 24: log-periodic poles, and the dyadic factor of `ℤ³` (6 Dec 2026)
+
+`S73/LogPeriodic`, `S73/LatticeDyadic`; S73-PLAN §10.5, STRUCTURES 1.112.
+
+1. **Scale law of the moments.**
+   - Reindex the `ℤ`-sum by `(Equiv.addRight 1).tsum_eq`; this needs no summability.
+   - Then `tsum_mul_left`, with rpow bookkeeping by `Real.rpow_add`, `Real.rpow_natCast` and
+     `Real.rpow_mul`.
+2. **Mellin identity.**
+   - Split `1_{(0,1]}f = 1_{(0,1/ρ]}f + 1_{(1/ρ,1]}f`.
+   - The low part is `ρ^α·F(ρτ)` pointwise, so `mellin_comp_mul_left` and `mellin_const_smul`
+     turn its transform into `ρ^{α−w}` times the whole one.
+   - `integral_add`, with both pieces integrable as indicators of the convergent integrand.
+3. **`Q` entire.** `mellin_differentiableAt_of_isBigO_rpow` with `isBigO_zero` and
+   `congr'`: a function supported in `[1/ρ, 1]` is eventually `0` at both ends.
+4. **The line and the residues.**
+   - `cpow_def_of_ne_zero`, `exp_eq_one_iff`, `ofReal_log`.
+   - The residue: `HasDerivAt.const_cpow` gives derivative `log ρ` at each `w_k`.
+   - Then `HasDerivAt.tendsto_slope`, `Tendsto.inv₀` and `slope_def_field`; the identity
+     `(w − w_k)·Q/h = Q·(slope h w_k w)⁻¹` holds for all `w ≠ w_k`, with no case split on `h = 0`.
+5. **Convergence.** `Integrable.mono'` against `Cτ^{Re w − 1 − a}`
+   (`intervalIntegral.intervalIntegrable_rpow'`) and `norm_cpow_eq_rpow_re_of_pos`.
+6. **Dyadic factor.**
+   - `Function.Injective.tsum_eq` along `m ↦ 4m`, then `r3_four_mul` and `natCast_mul_cpow`.
+   - The summability of `r₃`'s series is read off `hasSum_shells` (§10.3).
+7. **`Z` off `3/2`.**
+   - Define `Z(s) = π^s(Γ(s)⁻¹Λ₀(s) − Γ(s + 1)⁻¹ − Γ(s)⁻¹/(3/2 − s))`, using
+     `Γ(s)⁻¹/s = Γ(s + 1)⁻¹`. Then `Z(0) = −1` by `simp` (`Gamma_zero`, `Gamma_one`), and it is
+     differentiable off `3/2` from `differentiable_one_div_Gamma`.
+   - Residue: `tendsto_completedZ3_residue` times the continuous `π^sΓ(s)⁻¹`, with
+     `Γ(3/2) = π^{1/2}/2` (`Gamma_one_half_eq`).
+8. **Self-similar spectra.**
+   - `term_dssPiece`: each Fourier mode is `c_j` times `r₃`'s term at `s + α − iθ_j`
+     (`cpow_add`, `cpow_neg`); then `LSeries_sum`.
+   - Residue: split off the `k`-th term with `Finset.add_sum_erase`. The others are continuous at
+     the point (`freq_injective`, `Re freq = 0`); the `k`-th is `tendsto_Z3_residue` composed with
+     a translation into `𝓝[≠] 3/2`.
+
+Lean tips:
+- After `set s₀ := …` the term `(differentiableAt_const _).mul ((…).comp s₀ …)` times out in
+  `whnf`. Prove the per-term derivative as a separate lemma, in tactic form.
+- `DifferentiableAt.sum` needs `(𝕜 := ℂ)` when the goal is a `ContinuousAt`.
+- `natCast_mul_natCast_cpow` is deprecated: use `natCast_mul_cpow`. `div_left_inj'` is
+  deprecated: use `div_left_inj₀`.
+- `eventually_ne_nhdsWithin` takes `a ≠ b` for the point `a` of the filter.
+
+Done in Lean: all of the above, named in STRUCTURES 1.112. Not in Lean: the travelling wave's
+existence, and Poisson summation `Q(w_k) = Mellin(U²)(w_k)` (S73-PLAN §10.5).
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
