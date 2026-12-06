@@ -13,8 +13,9 @@ first.
   form is a braiding), 1.89 (the modular data of a braiding is the Weil representation), 1.90
   (the theta vector of an even lattice carries that representation), 1.94 (gluing a lattice
   is condensing its braiding), 1.97 (worked gluings: `E₈` from `D₈`, codes as glue), 1.103
-  (codes and MacWilliams: the Weil `S`, `T` of `n` semions) and 1.105 (the theta vector of `A(0)`
-  is the semion weight function; its modular laws are MacWilliams and Gleason).
+  (codes and MacWilliams: the Weil `S`, `T` of `n` semions), 1.105 (the theta vector of `A(0)`
+  is the semion weight function; its modular laws are MacWilliams and Gleason) and 1.109 (codes
+  over `ℤ/m`: complete weight enumerators as the Weil representation of `(ℤ/m)ⁿ`).
 
 ## 0. The objects
 
@@ -360,9 +361,61 @@ The proofs:
   `g_{(A+B)/√2, (A−B)/√2}`, and Gleason's `S`-invariance (`|C|² = 2^n`) returns `Σ_C g_{A,B}`.
   `Θ_{A(C)} = Σ_C g_{A,B}` (§1g) turns this into the law for `Θ_{A(C)}`.
 
-Not done: odd `n` (half-integral weight, `Mp₂(ℤ)`; the `S`-law in §1d is for even rank), and
-codes over `ℤ/m` for `m > 2` (the same route with `(ℤ/m)^ι`, TauCeti's isometry is for every
-even `m`).
+Not done: odd `n` (half-integral weight, `Mp₂(ℤ)`; the `S`-law in §1d is for even rank). Codes
+over `ℤ/m` for even `m` are §1h.
+
+## 1h. Codes over `ℤ/m` (`CodeCyclic`)
+
+Owner's choice after §1g ("Codes over ℤ/m", 6 Dec 2026). For even `m`, TauCeti's
+`zmodStandard m` is `ℤ/m` with `q(x) = x²/2m` and `b(x, y) = xy/m`. Its coordinate power
+`cyclicPower m ι` is the discriminant module of `A(0) = √m ℤ^ι`, and `n` semions are the case
+`m = 2`, by `rfl`. Everything in §1g goes through with the complete weight function in place of the
+Hamming one: the letter function `X : ℤ/m → ℂ` replaces the pair `(A, B)`, and the Fourier
+transform on `ℤ/m` replaces the Hadamard matrix.
+
+| Lean name | Statement |
+|---|---|
+| `cyclicPower`, `cyclicPower_two` | `(ℤ/m)^ι` with `q(a) = Σ a_i²/2m`; at `m = 2` it is `semions ι` |
+| `completeWeight`, `wordWeight_eq_completeWeight` | `cwe_X(a) = Π_i X(a_i)`; the binary weight function is the case `X = (A, B)` |
+| `zmodFourier`, `weilS_completeWeight` | `S cwe_X = m^{−n/2} cwe_{X̂}`, `X̂(s) = Σ_t e(−st/m) X(t)` |
+| `weilT_completeWeight` | `T cwe_X = cwe_{e(q)X}`, `e(q(t)) = e(t²/2m)` |
+| `sum_completeWeight_fourier` | MacWilliams for complete weight enumerators: `Σ_{c ∈ C} cwe_{X̂}(c) = \|C\| Σ_{y ∈ C^⊥} cwe_X(y)`, any code |
+| `card_mul_card_orthogonalComplement_cyclic` | `\|C\| \|C^⊥\| = mⁿ` (TauCeti) |
+| `sum_completeWeight_gleasonS`, `sum_completeWeight_gleasonT` | Gleason over `ℤ/m`: invariance under `X ↦ m^{−1/2} X̂` for self-dual `C`, under `X ↦ e(q)X` when `q = 0` on `C` |
+| `gaussSign_cyclicPower`, `eight_dvd_card_of_lagrangian_cyclic` | the central charge of `(ℤ/m)^ι` is `n` for every even `m`; a Type II code over `ℤ/m` has `8 ∣ n` |
+| `cyclicTheta`, `cyclicTheta_two` | `θ_{m,a}(τ) = Σ_{p ≡ a (m)} e^{πiτp²/m}`; at `m = 2`, `θ₃(2τ)` and `θ₂(2τ)` |
+| `thetaCoset_codeZero_zmod`, `thetaSeries_codeLattice_eq_completeWeight` | `θ_{c̃ + A(0)} = Π_i θ_{m,c_i}`; `Θ_{A_m(C)} = Σ_{c ∈ C} Π_i θ_{m,c_i}` |
+| `cyclicIsometry`, `thetaVec_cyclicIsometry` | `(ℤ/m)^ι ≅ latticeModule` of `A(0)`; the theta vector is `cwe` at `θ_{m,•}(τ)` on every class |
+| `completeWeight_cyclicTheta_one_vadd` | the `T`-law letter by letter: `θ_{m,a}(τ + 1) = e(a²/2m) θ_{m,a}(τ)` inside `cwe` |
+| `completeWeight_cyclicTheta_S_smul` | the `S`-law, `n = 2k`: `cwe_{θ(−1/τ)} = (−i)^k τ^k m^{−n/2} cwe_{θ̂(τ)}` |
+| `cyclicTheta_S_smul_mul` | at `n = 2`: `θ_a(−1/τ) θ_b(−1/τ) = (−iτ/m) θ̂_a(τ) θ̂_b(τ)` |
+| `thetaSeries_codeLattice_S_smul_cyclic`, `thetaSeries_codeLattice_one_vadd_cyclic` | for `C` self-dual with `A_m(C)` even, `n = 2k`: `Θ(−1/τ) = (−i)^k τ^k Θ(τ)`; `Θ(τ + 1) = Θ(τ)` when `A_m(C)` is even |
+| `klemm`, `klemm_le_euclideanDual`, `mem_orthogonalComplement_klemm` | witness: Klemm's `K_ι ⊂ (ℤ/4)^ι` (one parity, sum `0`) is self-dual for `4 ∣ n` |
+| `isUnimodular_klemm`, `isEven_klemm`, `thetaSeries_klemm_S_smul` | `A₄(K_ι)` is unimodular, even for `8 ∣ n`, and `Θ(−1/τ) = τ^{n/2} Θ(τ)` |
+
+The proofs:
+- *Fourier letter by letter.* The pairing character of `(ℤ/m)^ι` is a product over the
+  coordinates, and `Σ_b Π_i = Π_i Σ_t` (`Fintype.prod_sum`), as for semions.
+- *MacWilliams, Gleason.* §1g's Poisson over a subgroup, unchanged. Gleason's `S`-invariance uses
+  homogeneity and `|C|² = mⁿ`, from TauCeti's `|H| |H^⊥| = |A|` for nondegenerate modules (for
+  semions §1g read this off MacWilliams at `X = Y = 1`).
+- *Central charge.* TauCeti's reduction isometry carries the Gauss sign of `(ℤ/m)^ι` to that of
+  the discriminant module of `A(0)`, and TauCeti's Milgram gives `t₊ − t₋ = n` for the positive
+  definite rank-`n` lattice. For `m = 2`, §1g used the product formula instead.
+- *Theta side.* §1g's proofs with `m` for `2`: the coset `c̃ + A(0)` is the integer vectors
+  `≡ c` mod `m`, of norm `Σ x_i²/m`, and `Hub.tsum_code_factor` splits the sum. For the `T`-law,
+  TauCeti's `isEven_integralLattice_iff_isIsotropic` gives `q = 0` on `C` from evenness, so no
+  separate "doubly even" hypothesis is needed.
+- *Klemm.* `x ⬝ y = x_j Σ y + y_j (Σ x − n x_j) + Σ (x_i − x_j)(y_i − y_j)`, and a product of two
+  elements of `{0, 2}` vanishes mod `4`. Self-dual: test vectors `2(e_i + e_j)` and `(1, …, 1)`.
+  Even: on a word of even parity `val² ≡ 2 val` mod `8` and `Σ val ≡ 0` mod `4`; on a word of odd
+  parity `val² ≡ 1` mod `8` and `8 ∣ n` (each pointwise fact a `decide` over `ℤ/4`).
+
+Not done: odd `m` (TauCeti's quadratic map on `ℤ/m` needs `m` even; for odd `m` the refinement
+is `q(x) = 2⁻¹x²/m`, and the lattice is no longer `√m ℤ^ι`, for example `A₂` at `m = 3`);
+`A₄(K_n) = D_n⁺` (classical; it would join §1f); the symmetrised (Lee) enumerators and the Gray
+map; Gleason's theorem for Type II codes over `ℤ/4` (the invariant ring of the group generated
+by `S`, `T` on `ℂ[ℤ/4]`).
 
 ## 2. The table for `ℤ/2`
 
@@ -484,6 +537,16 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
   Type II code gives a modular form of weight `n/2` because its weight enumerator is Gleason
   invariant. Our link reaches both from §1d's theta vector, identified with `n` semions by TauCeti's
   isometries.
+- **`sum_completeWeight_fourier`, `sum_completeWeight_gleasonS/T`,
+  `thetaSeries_codeLattice_S_smul_cyclic`, `thetaSeries_klemm_S_smul`.** MacWilliams' identity for
+  complete weight enumerators (MacWilliams–Sloane ch. 5 `[memory]`); Type II codes over `ℤ/4`
+  and their lattices `A₄(C)` (Bonnecaze–Solé–Bachoc–Mourrain 1997; Conway–Sloane 1993
+  `[memory]`) and over `ℤ/2^r` (Dougherty–Gulliver–Harada 1999, as cited in TauCeti); Klemm's
+  codes `K_n` (Klemm 1989 `[memory]`); the theta series of `A_m(C)` as the complete weight
+  enumerator at the coset theta functions, modular for Type II codes over `ℤ/2k`
+  (Bannai–Dougherty–Harada–Oura 1999 `[memory]`). Our link reaches these as the Weil `S`, `T` of
+  `(ℤ/m)^ι`, the discriminant module of `√m ℤ^ι`, and the length condition `8 ∣ n` for every even
+  `m` as its central charge.
 - **`a2_braiding`.** The braided category of the `A₂` lattice vertex algebra (level-one `SU(3)`)
   has discriminant form `ℤ/3`, `q = e^{2πi/3}` (Nikulin 1979 for discriminant forms; Dong–Lepowsky
   for lattice VOAs `[memory]`). We reach it from TauCeti's root-lattice discriminant module.
@@ -606,6 +669,15 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   "macwilliams\|gleason"` at morley-smith-formal `origin/main` finds nothing; in tau-track,
   `weightEnumerator` and `MacWilliams` occur only in this file. `Hub/CodeTheta` (zeta-tate's
   consolidation) has the enumerator formula for `Θ_{A(C)}` by direct factorisation.
+- **Codes over `ℤ/m` (§1h, 6 Dec 2026).** TauCeti has the Hamming MacWilliams identity over any
+  finite ring with a primitive character, such as `ZMod m` (`MacWilliams/Basic.lean`), the
+  Construction A criteria for evenness and unimodularity (`ConstructionA/Even.lean`, `Basic.lean`)
+  and Type II codes over `ℤ/2^r` (`TwoPowTypeII.lean`). `grep -rn "complete weight"` over
+  `TauCeti/` finds one unrelated line (`AlgebraicGeometry/.../FiveFork.lean`), and
+  `grep "AdditiveCode (ZMod 4)"` finds no example code over `ℤ/4`; octo (mathlib corpus) returns
+  nothing on complete weight enumerators. In the corpus, `git grep -il` for "complete weight",
+  "completeWeight", "Klemm" and "octacode" at morley-smith-formal `origin/main` finds nothing,
+  and tau-track has only STRUCTURES 1.105's proposal line.
 
 ## 6. Open
 
@@ -627,8 +699,8 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
      `S` and `T`), and so is gluing for theta series, with worked examples `Dₙ ⊂ Dₙ⁺` and
      Construction A (§1f). Still open: transporting TauCeti's `A_M ≅ H^⊥/H` to
      `latticeModule hM`, and `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄`. The coset values, the coding side and their
-     join through `latticeModule` of `A(0)` ≅ `semions ι` are done (§1g); open there: odd `n`,
-     and codes over `ℤ/m`, `m > 2`. The
+     join through `latticeModule` of `A(0)` ≅ `semions ι` are done (§1g), and so are codes over
+     `ℤ/m` for even `m` (§1h); open there: odd `n`, odd `m`, and `A₄(K_n) = D_n⁺`. The
      Schottky pair `E₈ ⊕ E₈`, `D₁₆⁺` (S44, S46) could take the spinor gluing to genus `g`.
 5. **Links inside the corpus.**
    - The half-spin modules of S49 (`(−1)^F`).

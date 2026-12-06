@@ -788,6 +788,11 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
     function), so the Hadamard and phase gates are the `S` and `T` of that CFT. A Type II code is
     a holomorphic `c = n` theory whose partition function `W_C(θ₃(2τ), θ₂(2τ))/ηⁿ` is modular by
     Gleason's invariance (Lean, up to the factor `ηⁿ`).
+  - Over `ℤ/m` (STRUCTURES 1.109): for even `m`, `(ℤ/m)ⁿ` with spins `a²/2m` are the sectors of
+    `n` chiral bosons on the lattice `√m ℤ`, with characters `θ_{m,a}/η`; the Weil `S` is the
+    `ℤ/m` Fourier transform (the qudit Hadamard) and `T` the qudit phase gate. A Type II code over
+    `ℤ/m` is a holomorphic `c = n` theory with partition function `cwe_C(θ_{m,•})/ηⁿ`, the qudit
+    form of the code-CFT dictionary (Lean, up to `ηⁿ`; the qudit-code CFT literature `[memory]`).
 - **Later.**
   - The anti-semion as `⟨−2⟩`, `c = −1`.
   - `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄`, and the symmetries `O(A)` as braided autoequivalences.

@@ -9388,6 +9388,31 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     `Θ_{A(C)} = Σ_C g_{A,B}` (as a `Finset.sum_subtype`). Witness: `H₈ = H₈^⊥` (TauCeti's
     `orthogonalComplement_coordinatePower_zmodStandard`, `isSelfDual_hamming8`), `(−i)⁴ = 1`.
 
-Done in Lean: items 1–48, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
-(19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43) and 1.105 (44–48).
+49. **Fourier letter by letter.** The pairing of `(ℤ/m)^ι` is `Σ_i a_i b_i/m`, so its character is
+    `Π_i e(−a_i b_i/m)`; `Σ_b Π_i f_i(b_i) = Π_i Σ_t f_i(t)` (`Fintype.prod_sum`) gives
+    `S cwe_X = m^{−n/2} cwe_{X̂}`. `T`: `q` is a sum over coordinates and `e` turns it into a
+    product.
+50. **MacWilliams and Gleason over `ℤ/m`.** Item 38's Poisson with `g = cwe_X`, cancel
+    `m^{−n/2}`. Gleason `S`: `cwe_{tX} = tⁿ cwe_X`, item 38 again, `|C|² = mⁿ` from TauCeti's
+    `|H| |H^⊥| = |A|` (nondegenerate); `T`: `(T cwe_X)(c) = e(q(c)) cwe_X(c)` and `q(c) = 0`.
+51. **Central charge `n`.** `Isometry.gaussSign_eq` along TauCeti's reduction isometry of the
+    discriminant module of `zeroLattice m ι`; Milgram (`gaussSign = t₊ − t₋`); `IsPosDef` gives
+    signature `(rank, 0, 0)` and rank `= n`. Then item 42's metabolic argument gives `8 ∣ n`.
+52. **The theta vector of `√m ℤ^ι`.** Items 43–46 with `m` for `2`: integer vectors `≡ c` mod `m`
+    (`cosetEquivZMod`), norm `Σ x_i²/m` (`integralLattice_norm_intCast`), `tsum_code_factor` on
+    `{c}`, summability from `jacobiTheta₂_term` at `τ/m`; then the two isometries and the class
+    computation of item 46.
+53. **The laws over `ℤ/m`.** Items 47–48 with items 49–50. At `n = 2`, `c = (a, b)`, `√(m²) = m`.
+    The `T`-law of `Θ_{A(C)}` needs only evenness: `isEven_integralLattice_iff_isIsotropic`.
+54. **Klemm's codes.** Orthogonality:
+    `x_i y_i = x_j y_i + y_j (x_i − x_j) + (x_i − x_j)(y_i − y_j)`, the last term `0` (`decide` on
+    `ℤ/4`); sum, use `Σ x = Σ y = 0` and `4 ∣ n`. Self-dual: the
+    test vector `(if a = i then 2) + (if a = j then 2)` gives `2y_i + 2y_j = 0`, and `(1, …, 1)`
+    gives `Σ y = 0`. Even: `isEven_integralLattice_iff` (`8 ∣ Σ val²`); case on the common parity
+    (`2x_i = 2x_j`); pointwise `val² = 2 val` or `1` in `ℤ/8` (`decide`). Unimodular:
+    `isUnimodular_integralLattice_iff` and self-duality. Witness: `(−i)^{4r} = 1`.
+
+Done in Lean: items 1–54, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+(19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48) and 1.109
+(49–54).
 
