@@ -40,7 +40,8 @@ Neither Mathlib nor Tau Ceti has Lerch's derivative formula for `a ≠ 1`. Paper
 formal-papers, not a dependency of this project) proves it as
 `HurwitzZeta.deriv_hurwitzZeta_eq_log_Gamma` for `a ∈ (0, 1]` (listing of 6 Dec 2026 in
 `docs/S73-PLAN.md` §8.27). Here the comparison runs the other way: Tau Ceti's analytic side
-together with our theta value proves the `D = 8` case.
+together with our theta value proves the `D = 8` case. `EtaSqrtTwoLerch.lean` runs it forwards,
+with PaperLib's proof copied onto our pin (`PaperLibLerch.lean`), and gets `η(√−2)` without theta.
 -/
 
 open Complex Polynomial NumberField

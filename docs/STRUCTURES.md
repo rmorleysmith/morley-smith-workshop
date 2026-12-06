@@ -2642,6 +2642,31 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *`E₈` and `c = 8`.* `E₈` has trivial category and signature 8: the Gauss sum `1` does not see
     `c` modulo 8 beyond 0. Central charge modulo 8 is all a braiding can carry.
 
+### 1.86 `η(√−2)` the second way: Lerch at `s = 0`, the functional equation, the class mean (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/PaperLibLerch.lean` (copied from PaperLib, Apache 2.0),
+  `S73/EtaSqrtTwoLerch.lean` (S73-PLAN §8.28): `HurwitzZeta.deriv_hurwitzZeta_eq_log_Gamma`,
+  `logDeriv_LFunction_one_add_zero`, `LFunction_eq_hz`, `LFunction_zero`,
+  `hasDerivAt_LFunction_zero`, `logDeriv_LFunction_one_eq`, `logPeriod_ω_eq`,
+  `norm_eta_ω_pow_four`, `eta_I_mul`, `eta_ω_eq_classMean`.
+- **Statement.**
+  - For a primitive odd character `χ` mod `N` with `χ⁻¹ = χ` and `L(0, χ) ≠ 0`,
+    `L′/L(1, χ) + L′/L(0, χ) = γ + log(2π/N)`; the root number drops out.
+  - `L(s, χ₋₈) = 8^{−s}(ζ(s, 1/8) + ζ(s, 3/8) − ζ(s, 5/8) − ζ(s, 7/8))`, `L(0, χ₋₈) = 1`,
+    `L′(0, χ₋₈) = −log 8 + ∑ χ₋₈(a) log Γ(a/8)`.
+  - With Tau Ceti's class mean over its model of `ℚ(√−2)`:
+    `η(√−2) = (Γ(1/8)Γ(3/8))^{1/2}/(2^{11/8}π^{3/4})`, with no step of the theta evaluation (1.83)
+    in the dependency closure.
+- **Classical link.** Lerch (1894/1897) and Chowla–Selberg (1949/1967) `[memory]`; the
+  logarithmic form of the functional equation. Our link: 1.83 reached Lerch at `D = 8` from theta;
+  here Lerch (PaperLib's proof) reaches the theta value, so the two are two proofs of one number.
+- **Could parallel.**
+  - *Every class-number-one `D`*: the functional-equation lemma is general; only the Hurwitz sum at
+    level `D` is per-level.
+  - *Any self-dual completed L-function*: `Λ(1 − s) = εN^{s−1/2}Λ(s)` gives
+    `Λ′/Λ(1 − s) + Λ′/Λ(s) = −log N` whatever `ε` is, so the same step moves `ζ_K′/ζ_K` (Tau
+    Ceti's Dedekind completion) between `0` and `1`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

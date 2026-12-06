@@ -8027,6 +8027,48 @@ Done in Lean: all of the above, named in STRUCTURES 1.82.
 
 Done in Lean: all of the above, named in STRUCTURES 1.83.
 
+## S73 round 15: `η(√−2)` the second way, on its own (6 Dec 2026)
+
+`S73/PaperLibLerch.lean`, `S73/EtaSqrtTwoLerch.lean`; S73-PLAN §8.28, STRUCTURES 1.86.
+
+1. **Copy, do not depend.** PaperLib's file builds on our pin after removing its two PaperLib
+   imports and the Glaisher section, and importing `digamma` publicly
+   (`public import Mathlib.Analysis.SpecialFunctions.Gamma.Digamma`,
+   `TauCeti.Analysis.SpecialFunctions.Gamma.Real`); the module system had hidden it behind
+   PaperLib's own public imports.
+2. **Root number out.** Do not compute `ε`: write `hfe : Λ(1 − s) = N^{s − 1/2} ε Λ(s)`, turn the
+   function equality into `HasDerivAt` on both sides at `0` (`HasDerivAt.comp_const_sub`;
+   `HasDerivAt.const_cpow` then `mul_const`, `mul`), use `HasDerivAt.unique`, and finish with
+   `field_simp` and `linear_combination −hu` after substituting `Λ(1) = kΛ(0)`.
+3. **`L = Λ/Γℝ(s + 1)` as functions** (Mathlib's lemma holds everywhere when `N ≠ 1`), then
+   `logDeriv_div`; Tau Ceti's `Odd.logDeriv_gammaFactor` and `logDeriv_Gammaℝ`; `Γℝ` is
+   differentiable where non-zero (`differentiableAt_Gammaℝ`).
+4. **`open scoped Real`.** Without it `π` in a statement silently became a variable (the error
+   showed `π : ℝ` among the hypotheses).
+5. **Sums over `ZMod 8`.** `Fin.sum_univ_eight f` closes `∑ j : ZMod 8, f j = f 0 + … + f 7` by
+   defeq; non-units by `MulChar.map_nonunit` and `ZMod.isUnit_iff_coprime` with `decide`;
+   `toAddCircle (3 : ZMod 8)` by `toAddCircle_natCast` and `simpa`.
+6. **Derivative of the Hurwitz sum.** `HasDerivAt.add/sub` produce `(f + g) 0`; unfold with
+   `Pi.add_apply`, `Pi.sub_apply`, `Pi.neg_apply` before rewriting the values at `0`.
+7. **Level transport.** State the level-8 facts for `χ : DirichletCharacter ℂ 8`, then a lemma
+   over `{N} [NeZero N] (hN : N = 8)` that does `subst hN` and normalises `((3 : ℕ) : ZMod 8)`
+   with `Nat.cast_ofNat`; the `NeZero` instances agree by proof irrelevance.
+8. **A concrete `ℚ(√−2)`.** `QuadraticAlgebra ℚ ((−2 : ℤ) : ℚ) 0` with a `Fact (¬ IsSquare (−2))`
+   instance (`nlinarith [sq_nonneg r]`); `minpoly_integralSqrt_omega` gives `X² − C(−2)`, `simp`
+   turns it into `X² + 2`.
+9. **Exponentiate.** `congrArg Real.exp`, then `exp_log`, `exp_sub`, `exp_add`; `√8 = 2√2`; one
+   `linear_combination (ab)·E₁ − 8nπ√2²·E₂ − 16n√2π³·(√2² = 2)` with `E₂` the reflection product.
+10. **`η(iy) > 0`.** The set `{z | Im z = 0 ∧ 0 ≤ Re z}` is closed and multiplicatively closed;
+    partial products by `Finset.prod_induction`, the limit by `IsClosed.mem_of_tendsto` on
+    `Multipliable.hasProd` (the non-multipliable case gives `1`); `qParam 24` has the real argument
+    `−πy/12` (mind the cast `((24 : ℝ) : ℂ)`).
+11. **Independence.** A scratch command walks `ConstantInfo.type` and `value?` used constants
+    from `eta_ω_eq_classMean`; filtering names for `EtaSqrtTwo.`, `ThetaAGM`, `BolzaThetaRatio`,
+    `legendreK` and `jacobiTheta` finds only Mathlib's `HurwitzZetaOdd` and
+    `JacobiTheta.TwoVariable`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.86.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

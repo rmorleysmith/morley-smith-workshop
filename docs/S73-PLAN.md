@@ -3225,11 +3225,11 @@ Lerch's sum; `Γ(1/8)Γ(3/8)Γ(5/8)Γ(7/8) = 27.915456798555518… = 2√2π²`;
 
 **Not done.**
 - Way 2 by itself: Lerch's formula is proved in PaperLib, which is not a dependency of tau-track
-  (Lean v4.36.0 there, v4.37.0-rc1 here).
+  (Lean v4.36.0 there, v4.37.0-rc1 here). **Done in §8.28** (6 Dec 2026).
 - `L(1, χ₋₈) = π/(2√2)` in Lean (the class number formula at `D = 8`; `[script]` only).
 
 **Next (proposal, not agreed).**
-- *Way 2 independent.* Bring in Lerch's formula (PaperLib's `deriv_hurwitzZeta_eq_log_Gamma` and
+- *Way 2 independent* (**done, §8.28**). Bring in Lerch's formula (PaperLib's `deriv_hurwitzZeta_eq_log_Gamma` and
   its three PaperLib imports, or our own proof by the same Euler–Maclaurin route), write
   `L(s, χ₋₈) = 8^{−s} ∑ χ₋₈(a) ζ(s, a/8)`, use the functional equation to pass from `s = 0` to
   `s = 1`, and get `η(√−2)` from Tau Ceti's class mean alone. Then the two ways are two proofs.
@@ -3237,3 +3237,103 @@ Lerch's sum; `Γ(1/8)Γ(3/8)Γ(5/8)Γ(7/8) = 27.915456798555518… = 2√2π²`;
   43, 67, 163` from Lerch alone; the theta route checks `D = 4` (TauCeti's lemniscate) and `D = 8`.
 - `m = 5, 6, 7, 15` in genus two (§8.20's third proposal), now with `η` at the CM points as the
   period.
+
+### 8.28 `η(√−2)` the second way on its own: Lerch, the functional equation, the class mean (6 Dec 2026)
+
+The owner asked on 6 Dec 2026 for "Way 2 independent" (§8.27's first proposal). The choice between
+depending on PaperLib and copying its proof was left open; a dependency is not practical (PaperLib
+builds on Lean v4.36.0, tau-track on v4.37.0-rc1, with different Mathlib and Tau Ceti pins), so
+the proof is copied with credit.
+
+**Lerch's formula on our pin** (`S73/PaperLibLerch.lean`, f44f8b8). PaperLib's
+`HurwitzZetaDerivative.lean` (`google-deepmind/formal-papers` at `91adefe`, Apache 2.0, copyright
+"The PaperLib contributors"), with its header and licence line kept and a note of the changes: its
+two PaperLib imports (`DigammaMultiplication`, `LogGammaFourier`) and its closing section on
+`ζ′(−2)` and `ζ′(−1)` (which needs PaperLib's Glaisher–Kinkelin constant) are removed, and
+`digamma` is imported publicly from Mathlib and Tau Ceti. Nothing else changed; it builds in about
+two seconds with standard axioms. The names are PaperLib's (`Complex.hurwitzZetaCont`,
+`HurwitzZeta.deriv_hurwitzZeta_eq_log_Gamma`), so a later import of the original replaces the
+file. The proof: the Euler–Maclaurin continuation of `ζ(s, a)` to `Re s > −1`, its derivative at
+`s = 0` as a function of `a`, and the Bohr–Mollerup characterisation of `log Γ` (convexity,
+`f(a + 1) = f(a) + log a`, `f(1) = 0`).
+
+**The functional equation in logarithmic derivatives** (`S73/EtaSqrtTwoLerch.lean`, 8660258).
+For a primitive odd character `χ` mod `N` with `χ⁻¹ = χ` and `L(0, χ) ≠ 0`:
+**`L′/L(1, χ) + L′/L(0, χ) = γ + log(2π/N)`** (`logDeriv_LFunction_one_add_zero`).
+1. Mathlib: `Λ(1 − s) = N^{s − 1/2} ε(χ) Λ(χ⁻¹, s)` with `Λ = L · Γℝ(s + 1)`; `χ⁻¹ = χ`.
+2. Differentiate at `s = 0`: `−Λ′(1) = N^{−1/2}ε (log N · Λ(0) + Λ′(0))`, and `Λ(1) = N^{−1/2}ε Λ(0)`,
+   so `−Λ′/Λ(1) = log N + Λ′/Λ(0)`. The root number cancels; it is never computed.
+3. `L′/L = Λ′/Λ − Γℝ′/Γℝ(s + 1)` (Mathlib's `logDeriv_div`), with Tau Ceti's
+   `Γℝ′/Γℝ(s) = ψ(s/2)/2 − (log π)/2` and Mathlib's `ψ(1/2) = −γ − 2 log 2`, `ψ(1) = −γ`.
+4. `L(1, χ) ≠ 0` (Mathlib's non-vanishing) makes `Λ(1) ≠ 0`.
+
+**Level 8 from Hurwitz zeta.** Mathlib defines `L(s, χ) = 8^{−s} ∑_{j mod 8} χ(j) ζ(s, j/8)` for
+every `s`, so `L(s, χ₋₈) = 8^{−s}(ζ(s, 1/8) + ζ(s, 3/8) − ζ(s, 5/8) − ζ(s, 7/8))`
+(`LFunction_eq_hz`; the even residues are non-units, `MulChar.map_nonunit`).
+- **`L(0, χ₋₈) = 1`**: Tau Ceti's `ζ(0, a) = 1/2 − a` gives `(3 + 1 + 1 + 3)/8`.
+- **`L′(0, χ₋₈) = −log 8 + S`**, `S = log Γ(1/8) + log Γ(3/8) − log Γ(5/8) − log Γ(7/8)`
+  (`hasDerivAt_LFunction_zero`): Lerch's `∂ₛζ(0, a) = log Γ(a) − ½ log 2π` at the four points
+  (the `½ log 2π` cancel because `∑ χ(a) = 0`) and `d/ds 8^{−s} = −log 8` at `0`.
+- Transport to the level `|d_K|` of `χ_K` by `subst` on `N = 8` (`LFunction_zero_of_eq_eight`).
+
+**`χ_K` and the class mean.** `χ_K` is Tau Ceti's `fundamentalDiscriminantCharCast`, primitive
+(`isPrimitive_fundamentalDiscriminantCharCast`), quadratic, and odd (`χ_K(−1) = sign d_K = −1`).
+So **`L′/L(1, χ₋₈) = γ + log 2π − S`** (`logDeriv_LFunction_one_eq`), now from the Hurwitz side.
+Tau Ceti's model `QuadraticAlgebra ℚ (−2) 0` of `ℚ(√−2)` with its integral generator meets
+§8.27's hypotheses (`minpoly_integralSqrt_omega`, `adjoin_integralSqrt_omega`), so the class mean
+holds unconditionally: **`log(4π√2 |η(√−2)|⁴) = S − log √8`** (`logPeriod_ω_eq`). The reflection
+product `Γ(1/8)Γ(3/8)Γ(5/8)Γ(7/8) = 2√2π²` turns `e^S` into `(Γ(1/8)Γ(3/8))²/(2√2π²)`, so
+**`|η(√−2)|⁴ = (Γ(1/8)Γ(3/8))²/(32√2π³)`** (`norm_eta_ω_pow_four`).
+
+**The sign.** `η(iy)` is a positive real for `y > 0` (`eta_I_mul`): `e^{−πy/12}` and each
+`1 − e^{−2πny}` are positive reals, the partial products lie in the closed set `[0, ∞) ⊂ ℂ`, so
+the infinite product does too, and `η ≠ 0`. Hence
+**`η(√−2) = (Γ(1/8)Γ(3/8))^{1/2}/(2^{11/8}π^{3/4})`** (`eta_ω_eq_classMean`), the value of
+§8.27's `eta_ω_eq`. All with standard axioms.
+
+**Independence, checked.** A scratch command walked the dependency closure of
+`eta_ω_eq_classMean` (about 90 000 constants, 6 Dec 2026). It contains no constant of
+`EtaSqrtTwo`, `ThetaAGM` or `BolzaThetaRatio` and nothing about `K(k)`. The S73 constants it uses
+are `ω`, `Im ω > 0`, the number-field lemmas of `EtaSqrtTwoClassMean` (`χ_K`, `d_K = −8`,
+`h_K = 1`, `σ(𝓞_K) = ℤ + ℤ√−2`, `classMean_eight`, `χK_values`, `gamma_eighths_prod`) and the
+trigonometric values `sin(π/8)`, `cos(π/8)`, `sin(3π/8)` of `SingularK`. The only theta-named
+constants in it come from Mathlib's `HurwitzZetaOdd` and `JacobiTheta.TwoVariable`: Mathlib builds
+the Hurwitz zeta function as a Mellin transform of Jacobi's theta kernel. So the two evaluations
+share no step; Way 2 meets theta only inside the definition of `L(s, χ)`.
+
+**Script** (`[script]`, mpmath at 30 digits; numerical derivatives agree to about 10 digits).
+`L(0, χ₋₈) = 1`; `L′(0, χ₋₈) = 0.3563625954303…` and `−log 8 + S = 0.3563625954303…`;
+`L′/L(1) + L′/L(0) = 0.33565118969…` and `γ + log(π/4) = 0.33565118963…`; Lerch at `a = 1/8`:
+`1.1004798243…` both ways.
+
+**Reading.**
+- *Two proofs, one number.* Way 1 goes through the lattice (theta, Landen, the AGM, beta
+  integrals). Way 2 goes through the Dirichlet side: Lerch at `s = 0`, the functional equation to
+  `s = 1`, and Kronecker's limit formula summed over the (single) ideal class. They agree on
+  `η(√−2)`, and §8.27's `logDeriv_LFunction_one_lerch_sum` and this file's
+  `logDeriv_LFunction_one_eq` are the same Lerch formula at `D = 8`, reached from opposite ends.
+- *The root number is invisible.* Logarithmic derivatives see `Λ(1 − s) = εN^{s−1/2}Λ(s)` only
+  through `log N`; the Gauss sum `i√8` of `χ₋₈` never enters.
+- *`s = 0` is the easy end.* At `s = 0` the Hurwitz sum is a finite sum of `log Γ`; at `s = 1` it
+  is the class mean of `log |η|`. The functional equation is the bridge between the two.
+
+**Links that reached classical results.**
+- `L′/L(1, χ) + L′/L(0, χ) = γ + log(2π/N)` for odd primitive real `χ`: the logarithmic form of
+  the functional equation (Dirichlet–Hurwitz `[memory]`).
+- `L(0, χ₋₈) = 1 = 2h/w`: the class number formula at `s = 0` for `ℚ(√−2)` (`h = 1`, `w = 2`),
+  here as a Hurwitz computation (Dirichlet 1839 `[memory]`).
+- `η(√−2)` by Lerch and the class mean: the route of Chowla and Selberg (1949/1967 `[memory]`)
+  at `D = 8`, in Lean on Tau Ceti's class mean.
+
+**Not done.**
+- `L(1, χ₋₈) = π/(2√2)` in Lean (§8.27); with the functional equation it is `Λ(1) = εΛ(0)/√8`,
+  which needs the root number after all.
+- PaperLib's `ζ′(−1)` (Glaisher–Kinkelin) and `ζ′(−2)` were not copied.
+
+**Next (proposal, not agreed).**
+- *All `h = 1` at once* (§8.27): `logDeriv_LFunction_one_add_zero` and Lerch are general, so the
+  class mean gives `|η(τ_D)|` for `D = 3, 4, 7, 8, 11, 19, 43, 67, 163` once `L(0, χ_D)` and
+  `L′(0, χ_D)` are written as Hurwitz sums at level `D` (a `ZMod D` sum lemma per level, or one
+  general lemma over `Finset.range D`).
+- *`h = 2`*: the class mean averages two classes, so `D = 15, 20, 24, …` give products of two
+  `|η|` values; the theta route could separate them.
