@@ -8101,7 +8101,28 @@ Done in Lean: all of the above, named in STRUCTURES 1.74.
     `ribet_natCard_H1_five_four_three` for `#H¹ = ℓ` and `ribet_class_selmer` for `z`. The relation on `G_ℚ` is
     `galRepS_resS` backwards. `⟨[z]⟩ = ⊤` by `AddSubgroup.eq_top_of_card_eq`, `Nat.card_zmultiples`,
     `addOrderOf_eq_prime` with `nsmul_H1_charMod_eq_zero`.
+70. **`ζ(−3)` as a rational** (`ZetaLoop.lean`, `eq_inv_of_cast_eq_riemannZeta_neg_three`). `Rat.cast_injective`
+    into `ℂ`, Mathlib's `riemannZeta_neg_three`, `simp`. Valuations by `padicValRat.div`, `.mul`, `.inv`, `.self`,
+    `.of_nat` (now `multiplicity`) and `multiplicity_eq_zero_of_not_dvd`, after rewriting the rational as a quotient
+    of `ℕ`-casts (`26/5`, `122`, `120`).
+71. **The primitive Selmer group is zero** (`natCard_selmerH1_bot_five_four_nine_eq_zeta`). Relax the zero
+    conditions at an auxiliary place `v₀` over `2 ∉ S`: `natCard_selmerH1_le_cycloPow` with `hL` from "zero on `S`"
+    and `#H¹(ℚ₂, κ(ω^j)) = 1` (`natCard_H1_cycloPow` with `2^{j}, 2^{j−1} ≢ 1`, by `decide`). Then `#Sel ≤ 1` and
+    `Nat.card_pos` give `1 = ℓ^0`.
+72. **Relaxed at `q`** (`natCard_selmerH1_strict_five_four_nine_eq_zeta`). Rewrite `r = 1/120` and the valuation
+    `1`; §3j's `natCard_selmerH1_strict_five_four_nine` closes.
+73. **Ramified at `q`** (`charLocalRes_ne_zero_of_mem_strict_five_four_nine`,
+    `NewformRep.ribet_class_ramified_five_four_nine`). If the restriction at `q` vanished, the class would lie in the
+    Selmer group with conditions `if w ∈ S then ⊥ else ⊤` (by `mem_selmerH1_iff`, cases `natGen w = q` with
+    `natGenerator_injective`, and `natGen w = ℓ` from `strictAtCond`), which has one element (71), so
+    `AddSubgroup.eq_bot_of_card_eq`. For `ρ_f`: §3k's class spans `Sel_strict`, so it lies in it
+    (`hsel ▸ AddSubgroup.mem_zmultiples _`).
 - Pitfalls:
+  - `exact_mod_cast` does not move `(120 : ℂ)⁻¹` to `ℚ`; `Rat.cast_injective (α := ℂ) (by rw [hr, …]; simp)` does.
+  - `padicValNat.mul`, `padicValNat_self`, `padicValNat.eq_zero_of_not_dvd` are deprecated here (`padicValNat` is
+    `multiplicity`); `padicValRat.mul`/`.self` with `multiplicity_eq_zero_of_not_dvd` work.
+  - `ResidueField` in a `local notation` needs `open IsLocalRing` in the section (the quotation precheck fails
+    otherwise); copy `DeligneBridge`'s opens.
   - The coercion `Z1 → H1` needs `ContinuousSMul` in the statement. Without a hypothesis, put it in the conclusion
     (`∃ _ : ContinuousSMul …, …`); a binder of class type is a local instance for the rest of the statement. When
     destructuring such a result, name the instance (`obtain ⟨_, -, -, h⟩`): `-` clears it together with `h`.

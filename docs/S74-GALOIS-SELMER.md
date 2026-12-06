@@ -93,7 +93,7 @@ In `GaloisSelmer/RibetLocal.lean` and `GaloisSelmer/RibetLocalGalois.lean`, stan
   - So the criterion is silent for the `χ̄⁻³` class exactly when the congruence exists. There the local `H¹` is the Kummer
     line of `q`, and the class may be ramified at `q`. §3a decides it.
 
-## 3a. Step 3 (b′): the `χ̄⁻³` class at `q`. Local part done 5 Dec 2026; ramification conditional on cited inputs
+## 3a. Step 3 (b′): the `χ̄⁻³` class at `q`. Local part done 5 Dec 2026; ramified, from `NewformRep` in Lean (§3l, 6 Dec 2026)
 
 In `GaloisSelmer/RibetLocalTrivial.lean`, standard axioms, no `sorry`.
 
@@ -115,7 +115,8 @@ In `GaloisSelmer/RibetLocalTrivial.lean`, standard axioms, no `sorry`.
   - The `χ̄³` class is locally trivial at `q`: it is unramified there (§3) and `H¹_ur = 0`.
   - The `χ̄⁻³` class is locally trivial at `q` iff it is unramified at `q`. Locally `ψ = ω` on `G_{ℚ_q}` (both unramified, `Frob ↦ q`),
     and `H¹(ℚ_q, μ_ℓ) = ℚ_q^×/ℓ` is the line of the Kummer class of `q`, since `ℓ ∤ q − 1`. That line is ramified.
-- **It is ramified at `q`** (argument; the inputs FL and Herbrand are cited, not in Lean).
+- **It is ramified at `q`.** In Lean since 6 Dec 2026 from the fields of `NewformRep` (§3l (Z5)): the class spans the
+  strict Selmer line, whose nonzero classes are locally nonzero at `q`. The first argument, below, cites FL and Herbrand.
   1. Suppose not. Then the class is unramified outside `ℓ` (§2 and the assumption).
   2. At `ℓ` (Lean side in §3b): `ρ_f` is crystalline with Hodge–Tate weights `0, 3` (`ℓ ∤ N`, Faltings; cited), and `3 ≤ ℓ − 2`, so the reduction
      of the lattice is a Fontaine–Laffaille module. In the FL category the extension of the weight-`0` piece by the weight-`3`
@@ -608,11 +609,61 @@ existence of a `NewformRep` for these forms, which is the classical theorem (Del
 `exists_galoisRep_adicCompletion` is a megatheorem and lacks the ordinary line, so it is not used. The witness covers
 `ResidualFrob` alone; one `ρ` satisfying all five fields at once would be `ρ_f` itself.
 
+## 3l. The ζ(−3) loop. Done 6 Dec 2026
+
+In `GaloisSelmer/ZetaLoop.lean` (33bc45a, bd5b5df, 07499ea), standard axioms, no `sorry`. The Selmer orders of §3g–§3j
+are read off `ζ(1 − k) = ζ(−3) = 1/120` (`k = 4`, `ψ = ω^{1−k} = ω⁻³`), in the shape of Mazur–Wiles and Bloch–Kato.
+
+| | `5.4.a.a` mod 13 | `11.4.a.a` mod 61 |
+|---|---|---|
+| `v_ℓ(ζ(−3))` | `v₁₃(1/120) = 0` | `v₆₁(1/120) = 0` |
+| `#Sel`, zero on `S` | `1` | `1` |
+| `(q⁴ − 1) ζ(−3)` | `624/120 = 26/5` | `14640/120 = 122` |
+| `#Sel`, strict at `ℓ`, free at `q` | `13` | `61` |
+
+- **(Z1) The value** (`eq_inv_of_cast_eq_riemannZeta_neg_three`, `padicValRat_thirteen_five_zeta`,
+  `padicValRat_sixtyOne_eleven_zeta`). A rational `r` with `(r : ℂ) = ζ(−3)` is `1/120`, from Mathlib's
+  `riemannZeta_neg_three`. The theorems take `ζ(−3)` as such a hypothesis, so the statements carry the ζ-value itself.
+- **(Z2) Primitive** (`natCard_selmerH1_bot_five_four_nine_eq_zeta`, `natCard_selmerH1_bot_eleven_four_fiftySeven_eq_zeta`).
+  For any local conditions that are zero at the places of `S`, `#Sel = ℓ^{v_ℓ(ζ(−3))} = 1`. At `q` the zero condition
+  is the unramified one, since `H¹_ur(ℚ_q, κ(ω⁻³)) = 0` (§3f), so this is the Bloch–Kato Selmer group up to the
+  condition at `ℓ`. Proof: §3g's Stickelberger bound, relaxed at an auxiliary place over `2 ∉ S`, where
+  `H¹(ℚ₂, κ(ω⁻³)) = 0` (`2⁹, 2⁸ ≢ 1 (mod 13)`; `2` is a primitive root mod 61) (`natCard_H1_q2_cycloPow_nine`,
+  `natCard_H1_q2_cycloPow_fiftySeven`). The index bound charges `#H¹` of the relaxed place, and at `2` that is `1`.
+- **(Z3) Relaxed at `q`** (`natCard_selmerH1_strict_five_four_nine_eq_zeta`, `…_eleven_four_fiftySeven_eq_zeta`).
+  `#Sel_strict = ℓ^{v_ℓ((q⁴ − 1) ζ(−3))} = ℓ`, from §3j. Dropping the condition at `q` adds
+  `H¹(ℚ_q)/H¹_ur(ℚ_q) ≅ H⁰(ℚ_q, κ(ω^k))^∨` (local duality and the Euler characteristic, §3f), which is nonzero iff
+  `q^k ≡ 1 (mod ℓ)`. With `ℤ_ℓ` coefficients this is `ℤ_ℓ/(q^k − 1)`, the dual Euler factor `1 − q^k`; only the
+  residual statement is in Lean.
+- **(Z4) Both halves together**: `zetaLoop_five_four_nine`, `zetaLoop_eleven_four_fiftySeven`.
+- **(Z5) Ramified at `q`** (`charLocalRes_ne_zero_of_mem_strict_five_four_nine`, `…_eleven_four_fiftySeven`;
+  `NewformRep.ribet_class_ramified_five_four_nine`, `NewformRep.ribet_class_ramified_eleven_four_fiftySeven`).
+  - Every nonzero class of the strict line restricts to a nonzero class at `q`: otherwise it would lie in the primitive
+    Selmer group (Z2).
+  - With §3k, the `χ̄⁻³` Ribet class of `ρ_f` is locally nonzero at `q`, from the fields of `NewformRep` alone. Since
+    `H¹_ur(ℚ_q) = 0`, it is ramified. This settles §3a's "it is ramified at `q`". Fontaine–Laffaille is replaced by
+    Wiles's ordinary line (a field of `NewformRep`), and Herbrand is in Lean (Stickelberger, §3g). In §3a's local
+    picture, the lattice is the end `m = 0` of the ray.
+  - In Lean, "ramified" is: locally nonzero, plus `H¹_ur = 0` for the local character `cycloPow`
+    (`natCard_H1_q5_cycloPow_nine`, `natCard_H1_q11_cycloPow_fiftySeven`). The identification
+    `ψ ∘ loc_q = cycloPow` is `comp_localToGaloisGroupS_eq_cycloPow`. Transporting the unramified subgroup along it is
+    not stated.
+- **Reading.**
+  - The primitive part is trivial because `ℓ ∤ B₄` for `ℓ ≥ 7` (Herbrand). The whole `ℓ` comes from the Euler factor at
+    `q`, that is, from the congruence `q⁴ ≡ 1` (Billerey–Menares' condition, §3a).
+  - Where `ℓ ∣ B_k` the primitive part is nonzero, and Ribet's converse (1976) is needed. Example: `k = 12`,
+    `ℓ = 691`, `ζ(−11) = 691/32760`.
+  - The degree-zero companion is S75's Tate classes: Galois-fixed classes, rank equal to a pole order. The pairing of the
+    two is STRUCTURES 1.75.
+
 ## 4. Still open in step 3
 
-- **(b′) The `χ̄⁻³` class at `q`.** Settled in §3a: locally trivial iff unramified (Lean), and ramified (from cited FL and
-  Herbrand). So the Selmer structure for that twist is relaxed at `q`, as for Mazur's Eisenstein ideal at prime level. Still
-  open: the FL step in Lean (part of (c)), and identifying the class with the Kummer class of §3a.
+- **(b′) The `χ̄⁻³` class at `q`.** Settled: locally trivial iff unramified (§3a, Lean), and ramified, in Lean from the
+  fields of `NewformRep` (§3l (Z5), 6 Dec 2026), with no FL step. So the Selmer structure for that twist is relaxed at
+  `q`, as for Mazur's Eisenstein ideal at prime level. The class is identified with Kummer classes: it is
+  `n • [x c₁ + c₂]` (§3j (L7), §3k), with `c₁` from `1 + ζ` and `c₂` from an `S`-unit above `q`. This is §3a's expected
+  `q`-unit class, up to the cyclotomic-unit part `c₁`. The FL step in Lean is still open under (c), but (b′) no longer
+  needs it.
 - **(c) At `ℓ`.** Done for the `χ̄⁻³` class (§3b), under the cited ordinary shape or the cited FL functor. Still open:
   - the FL realization functor in rank one is done on a tame period (§3c), as is "jump `j` ↦ `ω^j ⊗ unr((−1)^j u)`".
     Still open:
@@ -704,3 +755,10 @@ The full PaperLib record for these walls (5 Dec 2026, both scans, absences liste
     the classical plane;
   - the twist (`ω³` or `ω⁻³`) is read off from the trace and determinant alone by "a group is not a union of two proper
     subgroups" (§3h). This is the elementary form of Ribet's choice of orientation.
+- The ζ(−3) loop (§3l): Mazur–Wiles (1984) and Bloch–Kato (1990) for the shape `#Sel = ℓ^{v_ℓ(L-value)}`; Greenberg's
+  imprimitive Selmer groups for the Euler factors at relaxed places; Herbrand (1932) and Ribet (1976) for
+  `ℓ ∣ B_k ⟺ A(ω^{1−k}) ≠ 0` (Washington §6.3 for Herbrand) `[memory]`. Our link reaches the formula in two instances, in
+  both its primitive and imprimitive forms. The Selmer groups are computed from units, Herbrand is applied through
+  Stickelberger, one place is relaxed, and neither Poitou–Tate nor Iwasawa theory is used. It also reaches the
+  ramification at the level of the class of `ρ_f` (Ribet 1976 at prime level) from `NewformRep`, without
+  Fontaine–Laffaille.

@@ -1467,6 +1467,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   the order (`exists_lattice`). Every hypothesis (open congruence subgroups, unramified, span, ordinary line) moves along
   a change of lattice. Both orders come from `ρ_f`: the class of `(1 *; 0 ω³)` spans the strict Selmer line of `ω⁻³`,
   and the class of `(ω³ *; 0 1)` spans all of `H¹(ω³)`.
+- **The ζ(−3) loop (6 Dec 2026).** The `ω⁻³` Selmer orders are `ℓ^{v_ℓ(ζ(−3))} = 1` (zero on `S`) and
+  `ℓ^{v_ℓ((q⁴ − 1)ζ(−3))} = ℓ` (free at `q`). The `ρ_f` class is ramified at `q` from `NewformRep` alone (S74 §3l;
+  the framing with S75's Tate classes is 1.75).
 - **Classical link.** The passage from a non-split extension to `H¹` and the unramified condition away from `ℓN` are
   Ribet (1976) and standard since `[memory]`; see Bellaïche–Chenevier (2009) for higher rank. A link that reached a
   classical result: the Frobenius criterion plus FL and Herbrand gives the necessity half of Billerey–Menares' Theorem 1
@@ -2243,6 +2246,48 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     values, on six and four characteristics `[script]`, the orbits of `GL₂(𝔽₃)` (1.73).
   - *Four curves*: the Jacobian splits onto `E_{α+β} × E_{α−β}`, both `E_{√−2}`; compare the four
     curves on `E_i × E_i`.
+
+### 1.75 Poles and values: Tate classes in `H⁰`, Selmer classes in `H¹` (6 Dec 2026)
+
+- **Status.** Both instances are in Lean with standard axioms; the framing that joins them is a reading.
+  - `H¹` side: `GaloisSelmer/ZetaLoop.lean` (S74 §3l; 33bc45a, bd5b5df, 07499ea): `zetaLoop_five_four_nine`,
+    `zetaLoop_eleven_four_fiftySeven`, `charLocalRes_ne_zero_of_mem_strict_five_four_nine`,
+    `NewformRep.ribet_class_ramified_five_four_nine` and their `61` siblings.
+  - `H⁰` side: S75's `tate_EiEi_rat_etale` (1.71).
+- **Statement.**
+  - (`H¹`) Take `r = ζ(−3) = 1/120` and `ψ = ω^{1−k} = ω⁻³` (`k = 4`), for `5.4.a.a` mod 13 and `11.4.a.a` mod 61.
+    The Selmer group of `κ(ψ)` that is zero at every place of `S` has `ℓ^{v_ℓ(r)} = 1` element. The one strict at `ℓ`
+    and free at `q` has `ℓ^{v_ℓ((q⁴ − 1) r)} = ℓ`. Every nonzero class of the second restricts nonzero to `q`, so the
+    Ribet class of `ρ_f` is ramified at its level.
+  - (`H⁰`) For `E_i × E_i` over `ℚ`, the Galois-fixed part of the `ℓ`-adic realisation of `NS` has rank 3. That is the
+    order of the pole of `L(H², s)` at `s = 2` (S62, 1.71).
+- **The reading.** These are one conjecture read in two degrees. For a Galois representation `V`:
+  - `H⁰(ℚ, V) = Hom(1, V)` counts invariants, and Tate matches its rank with the order of a pole;
+  - `H¹_f(ℚ, V) = Ext¹_f(1, V)` counts extensions, and Bloch–Kato match its size with a special value;
+  - in the comodule language of 1.53 these are `Hom` and `Ext¹`.
+
+  Relaxing a place `q` adds `#H⁰(ℚ_q, κ(ψ⁻¹ω))` by local duality. That is the residual form of the dual Euler factor
+  (here `1 − q⁴`). In both examples it carries the whole `ℓ`, because `ℓ ∤ B₄`.
+- **Classical link.**
+  - Poles and cycles: Tate (1965).
+  - The order formula: Bloch–Kato (1990, Tamagawa numbers); Mazur–Wiles (1984): the `ω^{1−k}`-part of the class
+    group of `ℚ(μ_ℓ)` and the `ℓ`-part of `ζ(1 − k)`.
+  - Its two directions: Herbrand (1932) and Ribet (1976).
+  - Euler factors at relaxed places: Greenberg's imprimitive Selmer groups `[memory]`.
+  - The congruence `q^k ≡ 1`: Billerey–Menares.
+
+  Our links reach this formula in two instances, primitive and imprimitive. The Selmer groups are computed from units,
+  Herbrand is applied through Stickelberger, one place is relaxed (an auxiliary place over `2` for the primitive group),
+  and neither Poitou–Tate nor Iwasawa theory is used. They also reach the ramification of Ribet's class at the level
+  (Ribet 1976, prime level) from `NewformRep`, without Fontaine–Laffaille.
+- **Could parallel.**
+  - *Weight `k`*: the same template for even `k`, `ℓ > k + 1`, a prime `q` with `q^k ≡ 1` and `ℓ ∤ B_k`, once a
+    Kummer line exists. Where `ℓ ∣ B_k` the primitive group is nonzero and Ribet's converse enters; the first case is
+    `k = 12`, `ℓ = 691`, `ζ(−11) = 691/32760`.
+  - *Degree two*: Bloch–Kato at the edge `s = 2` for `H²(E_i × E_i)`, where `H⁰ ≠ 0`, puts the Tate classes into the
+    leading term through a regulator. S62's pole and S75's realisation would be the inputs; `E_ρ × E_ρ` likewise.
+  - *The split*: in both degrees the arithmetic sits in a cross term. For the Tate classes it is `Γ_i` in `End(E)`; for
+    the Selmer classes it is the off-diagonal entry `*` of the lattice `(1 *; 0 ω³)`.
 
 ## 2. Index of earlier key facts
 
