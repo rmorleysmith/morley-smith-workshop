@@ -25,8 +25,8 @@ used here). Each field is Tau Ceti's model `ℚ(√d)`, `d = −3, −1, −7, �
   `decide +kernel`; for `D = 163` the only reduced form is `x² + xy + 41y²`.
 * `eta_3`, `eta_4`, `eta_7`, `eta_8`, `eta_11`, `eta_19`, `eta_43`, `eta_67`, `eta_163`: the
   Chowla–Selberg values, with `w = 6, 4` at `D = 3, 4` and `w = 2` otherwise.
-* `norm_eta_I_pow_four`, `norm_eta_rho_pow_four`: with the reflection formula, the classical
-  `|η(i)| = Γ(1/4)/(2π^{3/4})` and `|η(ρ)| = 3^{1/8} Γ(1/3)^{3/2}/(2π)`, as fourth powers.
+* `norm_eta_I_pow_four`, `norm_eta_rho_pow_four`, `eta_I`: with the reflection formula, the
+  classical `η(i) = Γ(1/4)/(2π^{3/4})` and `|η(ρ)| = 3^{1/8} Γ(1/3)^{3/2}/(2π)`.
 
 The value at `D = 8` is `η(√−2)` once more, now as a corollary of the general theorem; S73
 §8.26–§8.28 found it by theta-AGM and by Lerch at level eight.
@@ -429,6 +429,26 @@ theorem norm_eta_rho_pow_four :
   field_simp at h
   field_simp
   nlinarith [h, h3]
+
+/-- **`η(i) = Γ(1/4) / (2π^{3/4})`**: `η(i)` is real and positive (`EtaSqrtTwoLerch.eta_I_mul`),
+so it is its modulus, the fourth root of `norm_eta_I_pow_four`. -/
+theorem eta_I : η I = ((Real.Gamma (1 / 4) / (2 * π ^ (3 / 4 : ℝ)) : ℝ) : ℂ) := by
+  obtain ⟨him, hre⟩ := TauTrack.S73.EtaSqrtTwoLerch.eta_I_mul (y := 1) one_pos
+  rw [ofReal_one, mul_one] at him hre
+  have hz : η I = (((η I).re : ℝ) : ℂ) := Complex.ext (by simp) (by simp [him])
+  have hn : ‖η I‖ = (η I).re := by
+    rw [hz, Complex.norm_real, Real.norm_eq_abs, abs_of_pos hre, Complex.ofReal_re]
+  rw [hz]
+  congr 1
+  have hg : 0 < Real.Gamma (1 / 4) := Real.Gamma_pos_of_pos (by norm_num)
+  have hπ := Real.pi_pos
+  have hp : 0 < π ^ (3 / 4 : ℝ) := Real.rpow_pos_of_pos hπ _
+  have h4 : (π ^ (3 / 4 : ℝ)) ^ 4 = π ^ 3 := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul hπ.le]
+    norm_num
+  refine (pow_left_inj₀ hre.le (by positivity) (by norm_num : (4 : ℕ) ≠ 0)).mp ?_
+  rw [← hn, norm_eta_I_pow_four, div_pow, mul_pow, h4]
+  norm_num
 
 end Fields
 

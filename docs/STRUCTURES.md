@@ -2731,6 +2731,30 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     so `ε = ζ² = 1` and the associator is trivial. The semion is `ζ = i`, so `ε = −1`. The sign
     `ε = ζ^n` carries the whole obstruction of 1.84 (`sq_self`).
 
+### 1.88 `L(0, χ_K) = 2h/w` from the Epstein value `−1`; Chowla–Selberg in Gamma form; the nine `h = 1` fields (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/ChowlaSelbergGamma.lean`,
+  `S73/ChowlaSelbergHeegner.lean` (S73-PLAN §8.29): `LFunction_zero_eq_sum`,
+  `hasDerivAt_LFunction_zero`, `LFunction_χK_zero`, `classNumber_eq_sum`, `chowlaSelberg_gamma`,
+  `eta_pow_four_of_classNumber_eq_one`, `eta_3` … `eta_163`, `eta_I`, `norm_eta_rho_pow_four`.
+- **Statement.**
+  - Lerch at every level: `L(0, χ) = −(1/N) Σ χ(j) j`,
+    `L′(0, χ) = −log N · L(0, χ) + Σ χ(j) log Γ(j/N)` for `χ ≠ 1` mod `N`.
+  - For every imaginary quadratic field, `L(0, χ_K) = 2h/w`, so `h = −(w/2D) Σ χ_K(a) a`: each
+    ideal class contributes S41's Epstein value `Z_J(0) = −1`, divided by `w` (S42's class sum).
+  - `(1/h) Σ_C log(4π Im τ_C |η(τ_C)|⁴) = −½ log D + (w/2h) Σ_{0<a<D} (d_K/a) log Γ(a/D)`.
+  - At `D = 3, 4, 7, 8, 11, 19, 43, 67, 163`:
+    `4π Im τ_D |η(τ_D)|⁴ = D^{−1/2} (Π Γ(a/D)^{(−D/a)})^{w/2}`; `η(i) = Γ(1/4)/(2π^{3/4})`.
+- **Classical link.** Dirichlet's class number formula at `s = 0` (1839) and the Chowla–Selberg
+  formula (1949/1967) `[memory]`. Our link: the Epstein side (S41, S42) gives `L(0) = 2h/w`
+  directly, so the Gamma formula needs no Gauss sum, no root number and no per-field `L(0)`.
+- **Could parallel.**
+  - *Each class separately*: S42's `classL` gives `L(s, ψ)` for characters `ψ` of the class
+    group by the same Epstein sums; at `s = 0` and with the derivative, the class mean would split
+    into Kronecker limit formulas for each `ψ` (genus characters first).
+  - *Siegel's genus two*: the same "value at `0` of a continued Epstein function" for S62's
+    `siegelEpstein` would give the analogue of `2h/w` for lattices of rank four.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

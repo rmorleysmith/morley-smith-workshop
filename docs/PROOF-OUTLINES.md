@@ -8069,6 +8069,48 @@ Done in Lean: all of the above, named in STRUCTURES 1.83.
 
 Done in Lean: all of the above, named in STRUCTURES 1.86.
 
+## S73 round 16: Chowla–Selberg for every imaginary quadratic field; the nine `h = 1` fields (6 Dec 2026)
+
+`S73/ChowlaSelbergGamma.lean`, `S73/ChowlaSelbergHeegner.lean`; S73-PLAN §8.29, STRUCTURES 1.88.
+
+1. **Lerch at level `N`.** Unfold `DirichletCharacter.LFunction`, `ZMod.LFunction`; termwise
+   `χ(j) ζ(0, j/N) = χ(j)(1/2 − j/N)` with the `j = 0` case killed by `χ(0) = 0`
+   (`MulChar.map_zero` after `ZMod.nontrivial_iff`; `N = 1` is excluded because `ZMod 1` is a
+   subsingleton and `MulChar.ext'` makes `χ = 1`); `ZMod.toAddCircle_apply` and
+   `ZMod.val_pos`, `ZMod.val_lt` place `j/N` in `(0, 1]`; `MulChar.sum_eq_zero_of_ne_one` removes
+   `½` and `½ log 2π`. The derivative by `HasDerivAt.fun_sum` and `const_cpow`; after `convert`,
+   simplify `(−fun x ↦ x) 0` with `Pi.neg_apply`.
+2. **`L(0, χ_K) = 2h/w`.** Take a `Fintype` on the ray class group by `Fintype.ofFinite`, class
+   representatives by S42's `exists_classRep`, and compare `f = Σ_C partialZeta(J_C)` with
+   `F = ζ · L(·, χ_K)` by S41's `eq_of_ofReal_gt` (they agree for real `t > 1` by S42 and Tau
+   Ceti). At `0`: `epsteinCont` is `−1` by `simp` with `Gamma_zero`; the class count is
+   `classNumber` through `oneEquivClassGroup`.
+3. **The Gamma formula.** Chain Tau Ceti's class mean, the logarithmic functional equation
+   (`EtaSqrtTwoLerch.logDeriv_LFunction_one_add_zero`, which needs `L(0) ≠ 0`: now `2h/w`) and
+   Lerch at level `D`; `apply Complex.ofReal_injective`, then `push_cast; field_simp; ring`.
+   `χ_K(j) = (d_K/j)` by `fundamentalDiscriminantChar_intCast` after writing `j` as
+   `((j.val : ℤ) : ZMod D)`; the `a = 0` term goes because `log Γ(0) = log 0 = 0`.
+4. **Product form.** `rw [← Real.exp_log hL, ← Real.exp_log hR]; congr 1` rather than
+   `Real.log_injOn_pos` (`refine` with the latter unfolded `π` into a Cauchy sequence);
+   `Real.log_prod`, `Real.log_zpow`; `w/2` as a natural number by
+   `torsionOrder_eq_two_or_four_or_six`.
+5. **The nine fields.** `QuadraticAlgebra ℚ ((d : ℤ) : ℚ) 0` with `Fact (¬ IsSquare d)` by
+   `nlinarith [sq_nonneg r]`; `Squarefree` from `Int.prime_iff_natAbs_prime` (and
+   `isUnit_one.neg.squarefree` at `d = −1`); class number one by
+   `classNumber_eq_card_primitiveReducedForms_of_discr_eq` with the field given explicitly
+   (`(K := …)`, else elaboration times out) and `decide +kernel`; `w` by
+   `torsionOrder_eq_of_finrank_eq_two` and `norm_num` (`decide` hit the recursion limit); the
+   lattice by Tau Ceti's `complexEmbedding_ringOfIntegersEquiv(Half)_symm` and
+   `Submodule.mem_span_pair`; `norm_num at h` cleans `((−163 : ℤ) : ℝ)` and `natAbs`. Type the
+   product binder: `∏ a ∈ Finset.Ico (1 : ℕ) 163, Real.Gamma ((a : ℝ) / 163) ^ kroneckerSym (−163) (a : ℤ)`.
+6. **Closed forms.** Expand `Finset.Ico 1 4` by `Finset.prod_Ico_succ_top` three times;
+   `kroneckerSym_two_right` and `decide` for `χ₈`, `kroneckerSym_eq_jacobiSym` and `norm_num` at
+   odd `a`; reflection by `Real.Gamma_mul_Gamma_one_sub` with `sin(π/4)`, `sin(π/3)`. `η(i)` is
+   its real part (`eta_I_mul`, `Complex.ext`), then `pow_left_inj₀` with `(π^{3/4})⁴ = π³` by
+   `Real.rpow_natCast` and `Real.rpow_mul`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.88.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

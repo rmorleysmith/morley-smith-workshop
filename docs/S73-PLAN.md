@@ -3331,9 +3331,86 @@ share no step; Way 2 meets theta only inside the definition of `L(s, χ)`.
 - PaperLib's `ζ′(−1)` (Glaisher–Kinkelin) and `ζ′(−2)` were not copied.
 
 **Next (proposal, not agreed).**
-- *All `h = 1` at once* (§8.27): `logDeriv_LFunction_one_add_zero` and Lerch are general, so the
+- *All `h = 1` at once* (§8.27; **done, §8.29**): `logDeriv_LFunction_one_add_zero` and Lerch are general, so the
   class mean gives `|η(τ_D)|` for `D = 3, 4, 7, 8, 11, 19, 43, 67, 163` once `L(0, χ_D)` and
   `L′(0, χ_D)` are written as Hurwitz sums at level `D` (a `ZMod D` sum lemma per level, or one
   general lemma over `Finset.range D`).
 - *`h = 2`*: the class mean averages two classes, so `D = 15, 20, 24, …` give products of two
   `|η|` values; the theta route could separate them.
+
+### 8.29 Chowla–Selberg in Gamma form for every imaginary quadratic field; the nine fields of class number one (6 Dec 2026)
+
+The owner asked for all class-number-one fields and then the genus-two cases, to check our own
+libraries first, and pointed to our Epstein work. That work did the step that §8.28 left per
+level: S42 had already written `ζ_K` as a sum over ideal classes of S41's continued Epstein zeta
+functions, and every one of them is `−1` at `s = 0`. So `L(0, χ_K) = 2h/w` holds for every
+imaginary quadratic field, with no Gauss sum and no root number, and the Gamma side of
+Chowla–Selberg follows in general.
+
+**Library check (6 Dec 2026).** Own corpus first: S41/EpsteinFE (`epsteinCont`,
+`eq_of_ofReal_gt`), S42/ClassZeta (`partialZeta`, `dedekindZeta_eq_sum_partialZeta`,
+`exists_classRep`, `differentiableAt_partialZeta`), Zeros/EisensteinFE and EisensteinValues
+(`eisensteinCont_zero`, `L(0, χ₋₃)`, `L(0, χ₋₄)`), S56/Period27 (`Γ(1/3)Γ(2/3)`),
+S73/EtaSqrtTwoLerch (the logarithmic functional equation, `ne_one_of_odd`, `eta_I_mul`). Tau Ceti:
+`ChowlaSelberg` (class mean; its `ζ_K`–Epstein identity `sum_rpow_mul_epsteinZeta_eq` is
+private), `Quadratic/DedekindZeta` (`dedekindZeta_eq_riemannZeta_mul_LFunction`),
+`BinaryQuadraticForm/Ideal/ClassNumber` (`classNumber_eq_card_primitiveReducedForms_of_discr_eq`),
+`Quadratic/Model` (integral models and their complex images), `Quadratic/Units`
+(`torsionOrder_eq_of_finrank_eq_two`), `RayClass/Basic` (`oneEquivClassGroup`),
+`LegendreSymbol/KroneckerSymbol`. Listing for the absence of `η` values: `grep -rln logPeriod` in
+Tau Ceti gives only `ChowlaSelberg.lean`, `ThetaLift/SlopeLedger.lean` and
+`DedekindEta/LimitFormula.lean`; in tau-track only S73/EtaSqrtTwo* (6 Dec 2026).
+
+**Done (Lean, standard axioms).** `S73/ChowlaSelbergGamma.lean`:
+- `LFunction_zero_eq_sum`, `hasDerivAt_LFunction_zero`: for a non-trivial character `χ` mod
+  `N`, `L(0, χ) = −(1/N) Σ_j χ(j) j` and `L′(0, χ) = −log N · L(0, χ) + Σ_j χ(j) log Γ(j/N)`
+  (Lerch at every level; `sum_zmod_val` turns `ZMod N` sums into sums over `0 ≤ a < N`).
+- `epsteinCont_zero`, `LFunction_χK_zero`: **`L(0, χ_K) = 2h/w`** for every imaginary quadratic
+  field, by the identity theorem on `ℂ ∖ {1}` between `Σ_C partialZeta(J_C)` and `ζ · L(·, χ_K)`.
+- `classNumber_eq_sum`: **`h = −(w/2D) Σ_j χ_K(j) j`**.
+- `chowlaSelberg_gamma`: for points `τ_C` with `ℤ + ℤτ_C` homothetic to an ideal of each class,
+  `(1/h) Σ_C log(4π Im τ_C |η(τ_C)|⁴) = −½ log D + (w/2h) Σ_{0<a<D} (d_K/a) log Γ(a/D)`.
+- `logPeriod_of_classNumber_eq_one`, `eta_pow_four_of_classNumber_eq_one`: for `h = 1`,
+  `4π Im z |η(z)|⁴ = D^{−1/2} (Π_{0<a<D} Γ(a/D)^{(d_K/a)})^{w/2}`.
+
+`S73/ChowlaSelbergHeegner.lean`:
+- `image_one_eq_span_half`, `image_one_eq_span`: the distinguished embedding sends `𝓞_K` onto
+  `ℤ + ℤ(1 + √d)/2` or `ℤ + ℤ√d`.
+- `classNumber_eq_one_of`: `h = 1` from one primitive reduced form, by `decide +kernel` (under a
+  second for `D = 163`, whose only reduced form is `x² + xy + 41y²`).
+- `eta_3`, `eta_4`, `eta_7`, `eta_8`, `eta_11`, `eta_19`, `eta_43`, `eta_67`, `eta_163`: the
+  values at `ρ`, `i`, `(1 + i√7)/2`, `i√2`, …, `(1 + i√163)/2`. For example
+  `4π(√163/2)|η((1 + i√163)/2)|⁴ = 163^{−1/2} Π_{0<a<163} Γ(a/163)^{(−163/a)}`.
+- `norm_eta_I_pow_four`, `eta_I`, `norm_eta_rho_pow_four`: `η(i) = Γ(1/4)/(2π^{3/4})` exactly,
+  and `|η(ρ)|⁴ = √3 Γ(1/3)⁶/(16π⁴)`.
+
+**Script** (`[script]`, mpmath at 40 digits). Both sides of the `h = 1` formula agree to 20 digits
+at all nine `D`; `−(1/D) Σ (−D/a) a = 2/w` in each case.
+
+**Reading.**
+- *The Epstein value at `0` is the class number formula.* Each class contributes
+  `N(J)^0/w · Z_J(0) = −1/w`; the sum is `−h/w`, and `ζ(0) = −1/2` turns it into
+  `L(0, χ) = 2h/w`. This is the same `E*(z, 0) = −1` that gave `L(0, χ₋₃)` and `L(0, χ₋₄)` in
+  Zeros/EisensteinValues, now read once for all fields.
+- *Nothing per-level is left.* With `L(0) = 2h/w` known, Lerch at level `D` is general; the
+  per-field input is only the lattice of `𝓞_K` and a count of reduced forms.
+- *`D = 8` a third time.* `eta_8` is `η(√−2)` again, now a corollary of the general theorem
+  (§8.26 theta-AGM, §8.28 Lerch at level eight).
+
+**Links that reached classical results.**
+- `L(0, χ_K) = 2h/w` and `h = −(w/2D) Σ χ(a) a`: Dirichlet's class number formula at `s = 0`
+  (Dirichlet 1839 `[memory]`), here from the Epstein side.
+- The Gamma formula: Chowla and Selberg (PNAS 35 (1949); J. reine angew. Math. 227 (1967))
+  `[memory]`, with Lerch's `∂ₛζ(0, a) = log Γ(a) − ½ log 2π` (1897 `[memory]`).
+- The nine fields: Heegner (1952), Baker (1966), Stark (1967) `[memory]` for the completeness of
+  the list, which is not used.
+- `η(i) = Γ(1/4)/(2π^{3/4})` and `|η(ρ)| = 3^{1/8}Γ(1/3)^{3/2}/(2π)`: the classical values
+  `[memory]`.
+
+**Not done.**
+- The phase of `η` at `(1 + i√D)/2`: only `|η|` is stated (`η(τ + 1) = e^{πi/12} η(τ)`).
+- `h ≥ 2`: `chowlaSelberg_gamma` gives the mean over classes; separating the classes needs more
+  (the theta route, or Hecke characters of the class group, S42's `classL`).
+
+**Next.** The genus-two cases `m = 5, 6, 7, 15` (§8.20's third proposal), this batch's second
+part.
