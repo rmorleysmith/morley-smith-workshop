@@ -615,6 +615,23 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   maximal Picard rank, with `T` a binary form; `E_i × E_i` has `T = ⟨2⟩²`. Whether the single cusp
   of `PSL₂(ℤ[i])` (one principal polarisation) has a reading as a unique attractor is open to us.
 
+### A32. The Bolza Jacobian is the Brillouin zone of hyperbolic band theory (S73 §8.19, 6 Dec 2026)
+
+- **Mathematics** (`[Lean]`, `S73/GenusTwoCurve.lean`). On `A = E × E`, `E = ℂ/ℤ[√−2]`, the
+  principal polarisation `L₂` of matrix `[[2, 1 − √−2], [1 + √−2, 2]]` meets every elliptic curve
+  an even number of times, so it is the theta divisor of a genus-two curve (Bolza's `y² = x⁵ − x`,
+  `[script]`/`[memory]`). The maps `E → A` counted by degree form the lattice `D₄`, with theta
+  series `2E₂(2τ) − E₂(τ)`.
+- **Physics** (`[memory]`). In hyperbolic band theory (Maciejko–Rayan 2021) a crystal on the
+  `{8, 8}` tiling of the hyperbolic plane has the Bolza surface as unit cell; Bloch states with
+  abelian (`U(1)`) characters of the translation group are labelled by `Hom(π₁, U(1))`, a
+  `4`-torus, the Jacobian of the Bolza curve. Hyperbolic lattices have been built in circuit QED
+  and electric circuits (Kollár et al. 2019, and later) `[memory]`. Here that Brillouin zone is
+  `E_{√−2} × E_{√−2}` with the polarisation `L₂`.
+- **Later.** Whether the `D₄` structure (`24` elliptic maps of degree `2`, the `12` elliptic
+  involutions) shows up as band degeneracies or symmetry-protected crossings in the hyperbolic
+  band structure of the `{8, 8}` lattice is open to us.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691

@@ -7705,6 +7705,37 @@ STRUCTURES 1.65–1.66.
 
 Done in Lean: all of the above, named in STRUCTURES 1.65–1.66.
 
+## S73 round 6: a genus-two curve on `E × E`, `E = ℂ/ℤ[√−2]` (6 Dec 2026)
+
+`S73/GenusTwoCurve.lean`; S73-PLAN §8.19, STRUCTURES 1.67–1.68.
+
+1. **Forms over `ℤ[√d]`.** `hermD`, shear, swap, sign: the same `ext; fin_cases; simp; ring` as
+   round 5, now with `d` symbolic (write `(α : Zsqrtd d) * t`, or the cast is not found).
+2. **Rounding for `d = −2`.** `exists_sq_le` (round 5) on `Re` and `Im` separately keeps both
+   bounds `4 Re² ≤ α²`, `4 Im² ≤ α²`; the norm bound `4N ≤ 3α²` follows.
+3. **Two classes.** Strong induction on `α`. After the shear, if `β′ < α` swap and recurse. Else
+   `α² ≤ αβ′ = 1 + Re² + 2Im² ≤ 1 + 3α²/4`, so `α ≤ 2`; then `|Re|, |Im| ≤ 1`, and
+   `interval_cases α, Re, Im` leaves five cases: `α = 1, φ = 0` (the form `1`) and
+   `α = 2, φ = ±1 ± √−2` (`β = 2`; `1`, `negD`, `swapD`, `negD · swapD` reach `H₂`, closed by
+   `congr 1`). Pitfall: inside `first | … | …`, a nested `by omega` that fails is logged, not
+   thrown, so `first` does not backtrack; split the cases with bullets instead.
+4. **`H₂` is even.** `((gH₂gᴴ)₀₀).re = 2(N a + N b + Re(bφ₂ā))` is a polynomial identity; then
+   `omega` against `1`.
+5. **Curves for any `d`.** `act_wedge` is a degree-four identity in `16 + 8` variables (`ring`).
+   `realifyD g · vecD(p, q) = vecD(g(p, q))` coordinatewise; `√d` commutes with `g`, so
+   `act_realifyD_curveClassD` is a `rw` chain. `act_omegaD` by `ring`; the eigenspace needs
+   `d ≠ 0` to cancel `d (a₁₃ + d a₂₄) = 0`.
+6. **`D₄`.** A `D₄` basis with `E × 0` central came from a script; the polar form against
+   `CartanMatrix.D_four` is `fin_cases; simp`. The isometry to TauCeti's checkerboard model:
+   `toD4 = x · V⁻¹S` (`V` our basis, `S` the simple roots `e₁ − e₂, e₂ − e₃, e₃ − e₄, e₃ + e₄`),
+   integral with coordinate sum `2 Im q`. Inverse: `p = (z₀ + z₁) + (m − z₀)√−2`,
+   `q = (z₀ − z₃) + m√−2` with `Σz = 2m`. Counting: `Set.ncard_image_of_injective` (no finiteness
+   needed) and `vectorsOfNorm = toD4L '' {qL = n}`. Pitfalls: `simp` pushes `Int.cast` through
+   sums, so compare coordinates in `ℤ` with `Int.cast_injective` first; `Matrix.cons_val_two`
+   does not fire under `simp only`, so use plain `simp`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.67–1.68.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

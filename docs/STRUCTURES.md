@@ -2017,6 +2017,55 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `[[2, 1 − √−2], [1 + √−2, 2]]` (minimum `2`, `[script]`) is a second class: a non-product
     principal polarisation and a genus-two curve.
 
+### 1.67 A genus-two curve on `E_{√−2}²`; its elliptic curves are counted by `Θ_{D₄}` (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/GenusTwoCurve.lean` (S73-PLAN §8.19): `hermD`,
+  `shearD_hermD`, `swapD_hermD`, `negD_hermD`, `H₂`, `exists_round`, `reduced_eq`,
+  `exists_isUnit_hermD_eq`, `re_mul_H₂_mul_conjTranspose`, `mul_H₂_mul_conjTranspose_ne_one`,
+  `productD`, `L₂`, `pf_L₂`, `principal_polarisation_two`, `principal_polarisation_two_witness`,
+  `not_act_realifyD_L₂`, `pfPair_L₂_curveClassD`, `pfPair_L₂_curveClassD_even`,
+  `pfPair_L₂_curveClassD_ne_one`, `pfPair_L₂_three_curves`, `qL`, `d4Vec`, `polar_d4Vec`,
+  `det_d4Mat`, `toD4`, `norm_toD4`, `toD4_injective`, `exists_toD4_eq`, `ncard_qL_eq`,
+  `ncard_qL_two`, `ncard_qL_two_mul`, `ncard_qL_odd`.
+- **Statement.**
+  - Unimodular positive definite binary Hermitian forms over `ℤ[√−2]` form two classes, `1` and
+    `H₂ = [[2, 1 − √−2], [1 + √−2, 2]]`; `H₂` takes only even values, so no `g` has `gH₂gᴴ = 1`.
+  - On `A = E × E`, `E = ℂ/ℤ[√−2]`: every principal polarisation is the product one or `L₂` up to
+    automorphism, and `L₂ · C` is even for every elliptic curve through `0`, so never `1`.
+  - `(Hom(E, A), f ↦ L₂ · f_*[E]) ≅ D₄`; the number of maps of degree `2m` is `r_{D₄}(2m) =
+    24 σ_odd(m)` (TauCeti), the `q^m` coefficient of `2E₂(2τ) − E₂(τ)`.
+- **Classical link.** Hayashida–Nishi `m = 2` (lattice half, and one curve) `[memory]`; the theta
+  divisor is Bolza's `y² = x⁵ − x` (`|U(H₂)| = 48 = |GL₂(𝔽₃)|`, `[script]`; Torelli `[memory]`);
+  `Θ_{D₄} = 2E₂(2τ) − E₂(τ)` (Jacobi, TauCeti); Kani's form `f ↦ deg f*θ` `[memory]`.
+- **Could parallel.**
+  - *Genus two is orthogonal*: `E × 0`, `0 × E`, `Δ` are three roots of `D₄`, and the `12` curves
+    of degree `2` match the `12` non-central involutions of `GL₂(𝔽₃)`; `D₄` triality permutes the
+    three `8`-dimensional representations of `Spin(8)` `[memory]`.
+  - *Eta–zeta ladder*: the counting function of curves is an Eisenstein series of level `2`, next
+    to the corpus's `E₂` and eta quotients of level `2`.
+  - *S45 systole*: the Bolza surface maximises the genus-two systole (Jenni); here it is the theta
+    divisor of `L₂`.
+  - *Physics*: PHYSICS-LINKS A32.
+
+### 1.68 `NS` of a CM square as an eigenspace (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/GenusTwoCurve.lean`: `vecD`, `realifyD`,
+  `realifyD_mulVec_vecD`, `wedge`, `act_wedge`, `nsClassD`, `curveClassD`, `curveClassD_eq`,
+  `act_realifyD_curveClassD`, `act_realifyD_nsClassD`, `pf_nsClassD`, `pfPair_nsClassD`,
+  `pfPair_nsClassD_curveClassD`, `IsNSD`, `omegaD`, `act_omegaD`, `act_omegaD_iff`,
+  `isNSD_nsClassD`, `eq_nsClassD_of_isNSD`, `isNSD_curveClassD`, `isNSD_neg_one_iff`,
+  `nsClassD_neg_one`, `realifyD_neg_one`, `curveClassD_neg_one`.
+- **Statement.** For `E = ℂ/ℤ[√d]` and any `d`: on `Λ²ℤ⁴`, `√d ∧ √d` acts by
+  `(−d a₁₂, d² a₂₄, d a₂₃, d a₁₄, a₁₃, −d a₃₄)`; for `d ≠ 0` its `−d`-eigenspace is the set of
+  Hermitian classes `nsClassD α β φ`, which contains every curve `u ∧ √d·u`
+  (`= nsClassD (N p) (N q) (p̄q)`). `g ∈ M₂(ℤ[√d])` acts on curves by `(p, q) ↦ g(p, q)` and on
+  classes by `H ↦ gHgᴴ`; `L · C = αN(q) + βN(p) − 2Re(φ p q̄)`. At `d = −1` this is 1.65.
+- **Classical link.** `NS(E × E) ⊗ ℚ` as Hermitian forms over `End(E)` (Hayashida–Nishi; Kani)
+  `[memory]`; the `(1, 1)`-classes as the `|d|`-eigenspace of `Λ²` of a CM endomorphism `[hand]`.
+- **Could parallel.** *The split*: the eigenvalue `−d` part is `T ⊗ T̄` (Hodge, the cross terms)
+  and the `d` part is `Λ²T ⊕ Λ²T̄` (the transcendental lattice), the two rings of the corpus as
+  the two eigenvalues of one operator.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

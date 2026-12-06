@@ -2305,6 +2305,117 @@ The owner chose on 6 Dec 2026 the Mukai pairing on the Néron–Severi part of `
 - The same reduction over `ℤ[ρ]` (`E_ρ × E_ρ`, `m = 3`, `N(φ) ≤ α²/3`) and over `ℤ[√−2]`, where a
   second unimodular form appears, `[[2, 1 − √−2], [1 + √−2, 2]]` (minimum `2`, so not the
   identity; `[script]`, a search over a box): an explicit non-product principal polarisation,
-  hence a genus-two curve on `E × E` (`m = 2`).
+  hence a genus-two curve on `E × E` (`m = 2`). The `ℤ[√−2]` case was taken on 6 Dec 2026: §8.19.
 - `PSL₂(ℤ[i])` on the ample cone: a fundamental domain and the single cusp, in Lean.
 - Promote `TauTrack/LambdaRing/Lines.lean` (still open from §8.17).
+
+### 8.19 A genus-two curve on `E × E`, `E = ℂ/ℤ[√−2]` (6 Dec 2026)
+
+The owner asked on 6 Dec 2026 to continue with the genus-two curve (the first proposal of §8.18,
+for `ℤ[√−2]`).
+
+**Scan (6 Dec 2026, listed).**
+- Corpus: §8.18's `HermitianNS`, `PrincipalPolarisation` (`exists_sq_le` reused); S41's `act`,
+  `pf`, `pfPair`. grep `Bolza|Hayashida|x⁵ − x` in `tau-track/TauTrack`: only §8.18's docstrings;
+  in `docs/`: S44/S45 cite the Bolza surface as Jenni's maximum of the genus-two systole, and
+  `systole_genus2.py` counts its `48` automorphisms (`S45-PROGRESS.md`, `[script]`). No Hermitian
+  forms over `ℤ[√d]` for general `d`, no curve classes as `u ∧ √d·u`.
+- Mathlib (octo, `--scope everything`): **`CartanMatrix.D_four`** (`D 4` with central node `1`),
+  used; no class number of Hermitian forms, no genus-two Jacobian or Bolza curve (hits: class
+  numbers of fields, `WeierstrassCurve`, Galois groups).
+- TauCeti: **`IntegralLattice.checkerboardLattice 4`** (Conway–Sloane `D₄`),
+  `representationNumber_checkerboardLattice_four_two` (`r(2) = 24`),
+  `representationNumber_checkerboardLattice_four_two_mul` (`r(2m) = 24 σ_odd(m)`),
+  `thetaFormRealModelCheckerboardLatticeFour_eq_neg_correctedE2` (`Θ_{D₄} = 2E₂(2τ) − E₂(τ)` on
+  `Γ₀(2)`), all used through an explicit isometry. grep `Bolza|Hayashida`: nothing relevant.
+- PaperLib (`gh search code`, 6 Dec 2026): `Bolza` finds only the Bolza problem of optimal
+  control; `Hayashida` finds an unrelated 2026 paper on Reinhardt domains.
+
+**`S73/GenusTwoCurve.lean`.**
+- *Forms over `ℤ[√d]`, any `d`.* `hermD`, `shearD_hermD` (`φ ↦ φ + αt`), `swapD_hermD`,
+  `negD_hermD` (`φ ↦ −φ`).
+- *`ℤ[√−2]`: two classes.* `exists_round`: a shear gets `|Re φ′|, |Im φ′| ≤ α/2`, so
+  `N(φ′) ≤ 3α²/4`. **`exists_isUnit_hermD_eq`: every positive definite unimodular binary
+  Hermitian form over `ℤ[√−2]` is equivalent to `1` or to `H₂ = [[2, 1 − √−2], [1 + √−2, 2]]`.**
+  If `β′ < α`, swap and descend; otherwise `α² ≤ αβ′ = 1 + N(φ′) ≤ 1 + 3α²/4` gives `α ≤ 2`, and
+  `reduced_eq` finishes by cases (`α = 2` forces `φ′ = ±1 ± √−2`, normalised by `swapD`, `negD`).
+  **`re_mul_H₂_mul_conjTranspose`: every value of `H₂` is `2(N a + N b + Re(b φ₂ ā))`, even**, so
+  `mul_H₂_mul_conjTranspose_ne_one`: no `g`, invertible or not, has `g H₂ gᴴ = 1`.
+- *Geometry, any `d`.* `vecD`, `realifyD` (`[[Re, d Im], [Im, Re]]` blocks),
+  `realifyD_mulVec_vecD`; `wedge`, **`act_wedge`: `g(u ∧ v) = gu ∧ gv`**; `curveClassD p q =
+  u ∧ √d·u`, **`curveClassD_eq`: it is `nsClassD (N p) (N q) (p̄q)`**;
+  **`act_realifyD_curveClassD`: `g` carries the curve `(p, q)` to the curve `g(p, q)`**;
+  `act_realifyD_nsClassD`: `H ↦ gHgᴴ`; `pf_nsClassD` (`det H`), `pfPair_nsClassD`,
+  **`pfPair_nsClassD_curveClassD`: `L · C = αN(q) + βN(p) − 2Re(φ p q̄)`**.
+  **`act_omegaD_iff`: `IsNSD` (`a₁₃ + d a₂₄ = 0`, `a₁₄ + a₂₃ = 0`) is the `−d`-eigenspace of
+  `√d ∧ √d`** (`act_omegaD` gives the whole action); `eq_nsClassD_of_isNSD`.
+  At `d = −1` all of this is §8.18 (`isNSD_neg_one_iff`, `nsClassD_neg_one`, `realifyD_neg_one`,
+  `curveClassD_neg_one`), where `IsNS` is proved to be the Hodge condition.
+- *`d = −2`, the curve.* `productD = [E × 0] + [0 × E]` (`curveClassD_add_curveClassD`),
+  `L₂ = nsClassD 2 2 (1 + √−2)`, `pf_L₂ = 1`. **`principal_polarisation_two`: every Néron–Severi
+  class with `L² = 2` and `L · [0 × E] > 0` is carried by `GL₂(ℤ[√−2])` to `productD` or `L₂`**;
+  witness `principal_polarisation_two_witness`. **`not_act_realifyD_L₂`: no endomorphism carries
+  `L₂` to `productD`.** **`pfPair_L₂_curveClassD_even`: `L₂ · C` is even for every elliptic curve
+  `z ↦ (pz, qz)`**, so `≠ 1` (`pfPair_L₂_curveClassD_ne_one`), while `productD · [E × 0] = 1`;
+  `pfPair_L₂_three_curves`: `L₂ · C = 2` for `E × 0`, `0 × E`, `Δ`.
+- *`D₄` and its theta series.* `qL (p, q) = L₂ · C_{p,q}` on `Hom(E, A) = ℤ[√−2]²`.
+  `polar_d4Vec`: on `(−√−2, 1)`, `E × 0`, `0 × E`, `(√−2, −1 + √−2)` the polar form is
+  `2 · CartanMatrix.D 4`, and `det_d4Mat = 1`. `toD4 (p, q) = (e − b, a + b − e, −a + b + c + e,
+  −b − c + e)` (`p = a + b√−2`, `q = c + e√−2`) is an isometry onto TauCeti's
+  `checkerboardLattice 4` (`toD4_mem`, `norm_toD4`, `toD4_injective`, `exists_toD4_eq`), so **`ncard_qL_eq`: the maps
+  `f : E → A` with `L₂ · f_*[E] = n` number `r_{D₄}(n)`**: `ncard_qL_two` (`24`),
+  `ncard_qL_two_mul` (`24 σ_odd(m)` in degree `2m`), `ncard_qL_odd` (`0`).
+
+**Script calibration** (`scratchpad`, `[script]`). Reduced unimodular forms in a box: `1` and the
+four `[[2, ±1 ∓ √−2], …]`, all equivalent to `H₂`. `|U(H₂)| = 48`, `|U(1)| = 8`. The `24` vectors of
+norm `2` and a `D₄` basis (found, then proved in Lean). For `y² = x⁵ − x` and
+`E : y² = x³ + 4x² + 2x` (`j = 8000`), `a_p(C) ∈ {2a_p(E), −2a_p(E), 0}` at every odd `p < 200`.
+
+**Reading.**
+- *The genus-two curve.* A principal polarisation on an abelian surface is either `E₁ + E₂` with
+  `E₁ · E₂ = 1`, so `L · E₁ = 1`, or the theta divisor of a smooth genus-two curve whose Jacobian
+  the surface is (Weil `[memory]`). `L₂` is ample (`L₂² = 2`, `L₂ · [0 × E] = 2`, `[memory]` for the
+  criterion) and meets no elliptic curve once, so `(E × E, L₂) ≅ (Jac C, Θ)` for a smooth genus-two
+  curve `C`. By `principal_polarisation_two` and Torelli `[memory]`, `C` is the only genus-two curve
+  with `Jac C ≅ E × E` `[hand]`.
+- *Which curve.* `Aut(C) = Aut(Jac C, Θ) = U(H₂)` has order `48` (`[script]`, Torelli
+  `[memory]`), and the genus-two curve with `48` automorphisms is Bolza's `y² = x⁵ − x`, with
+  `Aut ≅ GL₂(𝔽₃)` `[memory]`; the point counts above agree. So the theta divisor of `L₂` is the
+  Bolza curve, the surface that maximises the genus-two systole (Jenni 1984, S45 `[source]`).
+- *Elliptic subcovers.* `ncard_qL_two`: `24` maps of degree `2`. They are primitive (an imprimitive
+  vector has `qL ≥ 2 · 2`), hence embeddings, so they give `12` elliptic curves with `L₂ · C = 2` up
+  to sign. `GL₂(𝔽₃)` has `12` non-central involutions, and each `σ` gives a degree-two cover
+  `C → C/σ` `[hand]`.
+- *A modular form counts the curves.* `Σ_f q^{L₂ · f_*[E] / 2} = Θ_{D₄} = 2E₂(2τ) − E₂(τ)`, weight
+  two on `Γ₀(2)`: the elliptic curves on the Jacobian of the Bolza curve, counted by degree, are
+  the coefficients `24 σ_odd(m)` of an Eisenstein series.
+- *Hodge without Hodge theory.* For `E` with CM by `ℤ[√d]`, `√d` acts on `T` by `i√|d|` and on `T̄`
+  by `−i√|d|`, so `√d ∧ √d` is `|d| = −d` on `T ⊗ T̄ ⊇ H^{1,1}` and `d` on `Λ²T ⊕ Λ²T̄`.
+  `act_omegaD_iff` is that eigenvalue split; at `d = −1` it is proved to be the Hodge condition.
+
+**Links that reached classical results.**
+- Hayashida–Nishi (1965) `[memory]`: `E × E` with CM by the maximal order of `ℚ(√−m)` contains a
+  smooth genus-two curve iff `m ∉ {1, 3, 7, 15}`; `principal_polarisation_two` with
+  `pfPair_L₂_curveClassD_ne_one` is the lattice half of `m = 2`, and the count is one curve.
+- The rank-two unimodular Hermitian lattices over `ℤ[√−2]` (two classes; `[memory]` for the
+  classical tables), and the second one is `D₄` with a `ℤ[√−2]`-structure.
+- Bolza's curve `y² = x⁵ − x` (1887), `Aut ≅ GL₂(𝔽₃)`, and its Jacobian `≅ E_{√−2}²` `[memory]`;
+  Jenni's systole maximum (S45).
+- `Θ_{D₄} = 2E₂(2τ) − E₂(τ)` and `r_{D₄}(2m) = 24 σ_odd(m)` (Jacobi; TauCeti).
+- The quadratic form `f ↦ deg f*θ` on `Hom(E, A)` (Kani's work on genus-two curves with elliptic
+  differentials `[memory]`).
+
+**Not done.**
+- `|U(H₂)| = 48` and `U(H₂) ≅ GL₂(𝔽₃)` in Lean (`[script]` count only).
+- Ampleness, Weil's dichotomy and Torelli are cited; the identification with `y² = x⁵ − x` is by
+  the automorphism count and point counts, not by an explicit period matrix.
+- `IsNSD` as the Hodge condition for `d ≠ −1` is `[hand]` (the eigenvalue argument); a TauCeti
+  weight-one Hodge structure for `E_{√−2}` is not built.
+- `ℤ[ρ]` (`m = 3`) is not a `Zsqrtd` ring; `m = 7, 15` (no curve) and `m = 5, 6, …` are not run.
+
+**Next (proposal, not agreed).**
+- `U(H₂) ≅ GL₂(𝔽₃)` in Lean: the `24` roots are an explicit finite set (`ncard_qL_two`), and an
+  isometry is fixed by the images of two of them.
+- The period matrix of the Bolza curve in `ℍ₂` from `H₂` (a symplectic basis of `(ℤ⁴, Im H₂)`), and
+  `χ₁₀ ≠ 0` there, the off-diagonal partner of §8.18's `i · 1₂`.
+- The same reduction over `ℤ[ρ]` with Eisenstein integers, and `m = 5, 6` over `ℤ[√−m]`.
