@@ -773,6 +773,16 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
     doubly even code is a set of condensable bosons; the condensed characters are the coset sums
     over the code. Type II codes give `B = 0`: the code CFTs (Dolan–Goddard–Montague 1996
     `[memory]`; for quantum codes and Narain theories, Dymarsky–Shapere 2020 `[memory]`).
+- **In Lean, same day (7)** (`Braiding/CodeMacWilliams.lean`, STRUCTURES 1.103).
+  - The modular data of `n` semions acts on the functions of `n` bits (`(ℂ²)^{⊗n}`, `n` qubits) as
+    `S = H^{⊗n}`, the Hadamard gate on each qubit, and `T = P^{⊗n}`, the phase gate `diag(1, i)`.
+    On weight functions these are MacWilliams' `(X, Y) ↦ (X + Y, X − Y)/√2` and `Y ↦ iY`.
+  - Condensing a doubly even code: its characters are `W_C(θ₃(2τ), θ₂(2τ))`. Self-dual codes are
+    `S`-invariant, and the central charge `n` of `n` semions must vanish mod 8 when the condensed
+    theory is trivial: Type II codes have `8 ∣ n`, the chiral `c ≡ 0 (8)` of a holomorphic CFT.
+  - Reading `(ℂ²)^{⊗n}` as `n` qubits, `H` and `P` generate the one-qubit Clifford group, and
+    stabiliser (CSS) codes and their Narain CFTs are the quantum version (Dymarsky–Shapere 2020
+    `[memory]`). Not in Lean beyond the operators on weight functions.
 - **Later.**
   - The anti-semion as `⟨−2⟩`, `c = −1`.
   - `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄`, and the symmetries `O(A)` as braided autoequivalences.

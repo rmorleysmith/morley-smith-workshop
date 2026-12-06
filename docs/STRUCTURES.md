@@ -3173,6 +3173,42 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The key fact "four curves give everything": the split of the four curves by the field of definition is the
     Galois face of S43's base case.
 
+### 1.103 The Weil `S` and `T` of `n` semions are the MacWilliams and Gleason substitutions (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/CodeMacWilliams.lean` (S76, account
+  `docs/S76-BRAIDINGS.md` §1g): `sum_weilS_subgroup`, `weilS_wordWeight`, `weilT_wordWeight`,
+  `sum_wordWeight_add_sub`, `card_mul_card_orthogonalComplement_semions`, `sum_wordWeight_gleasonS`,
+  `sum_wordWeight_gleasonT`, `gaussSign_semions`, `eight_dvd_card_of_lagrangian`,
+  `thetaCoset_codeZero`, `thetaSeries_codeLattice_eq_wordWeight`.
+- **Statement.**
+  - `n` semions are `(ℤ/2)^ι` with `q(a) = wt(a)/4`, the discriminant module of `A(0) = √2 ℤⁿ`. On
+    the weight functions `g_{X,Y}(a) = X^{n − wt a} Y^{wt a}`: `S g_{X,Y} = 2^{−n/2} g_{X+Y, X−Y}`
+    and `T g_{X,Y} = g_{X, iY}`. Per coordinate these are the Hadamard matrix and `diag(1, i)`.
+  - Poisson over any subgroup, `Σ_H S g = |A|^{−1/2} |H| Σ_{H^⊥} g` (for isotropic `H` the `0`-row
+    of 1.94's `R S_A = S_B R`). With `g = g_{X,Y}` it is MacWilliams for every binary code, and
+    `|C| |C^⊥| = 2^n` at `X = Y = 1`. Self-dual codes are `S`-invariant, doubly even codes
+    `T`-invariant (Gleason).
+  - The central charge of `n` semions is `n mod 8`; a Type II code is a Lagrangian, so `8 ∣ n`.
+  - Theta side: `θ_{c̃ + A(0)} = θ₃(2τ)^{n − wt c} θ₂(2τ)^{wt c}`, so the theta vector of `A(0)` on
+    the glue classes is `g_{θ₃(2τ), θ₂(2τ)}`, and condensing along a doubly even code (1.97) gives
+    `Θ_{A(C)} = W_C(θ₃(2τ), θ₂(2τ))`.
+- **Classical link.** Our links reached MacWilliams' identity (1963) as Poisson summation for the
+  Weil `S`, Gleason's invariances (1970) as the `S` and `T` of a braiding, `8 ∣ n` for Type II codes
+  as a central charge, Broué–Enguehard's theta formula for Construction A (1972) as condensation,
+  and the Clifford–Weil group of Type II binary codes (Nebe–Rains–Sloane 2006 `[memory]`). TauCeti
+  proves MacWilliams by character sums, both invariances as polynomial identities and `8 ∣ n` from
+  them; ours are recomputations by another route (calibration).
+- **Could parallel.**
+  - Identify 1.90's `latticeModule` of `A(0)` with `semions ι`. Then the theta vector of `A(0)` is
+    `g_{θ₃(2τ), θ₂(2τ)}` on all of `A`, its `S`-law is the inversion of `θ₂(2τ)`, `θ₃(2τ)`, and
+    the condensed laws give the modularity of `W_C(θ₃(2τ), θ₂(2τ))` for Type II `C` from the
+    coding side. Gleason's theorem (Type II enumerators are polynomials in `W_{H₈}`, `W_{G₂₄}`)
+    would then sit over `ℂ[E₄, Δ]` (Broué–Enguehard).
+  - S75's 1.101 (Hecke's theta inversion as the Weil `S` of `√2 · 𝓞_K`): ternary codes on `A₂`
+    (`ℤ/3`, `q = e(1/3)`), with Gleason's ternary invariance `Y ↦ ωY`, and `ℤ[i]`-codes.
+  - Quantum codes: `n` semions as `n` qubits, the Weil representation as the Clifford group on
+    `(ℂ²)^{⊗n}` (PHYSICS-LINKS A37).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

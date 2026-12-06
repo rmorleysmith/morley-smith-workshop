@@ -9274,6 +9274,27 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     `ZMod.natCast_zmod_val`). `Finset.sum_bij` turns the sum over the glue subgroup into
     `Σ_{c ∈ C} θ_{c̃ + A(0)}`. For `H₈`, `A(H₈)` is even unimodular of rank 8, so the sum is `E₄`.
 
-Done in Lean: items 1–37, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
-(19–23), 1.90 (24–27), 1.94 (28–32) and 1.97 (33–37).
+38. **Poisson over a subgroup** (`CodeMacWilliams.lean`). Swap `Σ_{h ∈ H}` and `Σ_y` in
+    `Σ_H S g`. The inner sum `Σ_{h ∈ H} e(−⟨h, y⟩)` is `|H|` for `y ∈ H^⊥`, `0` otherwise
+    (item 28's orthogonality), so the sum is `|A|^{−1/2} |H| Σ_{H^⊥} g`. No isotropy is used.
+39. **`S` and `T` on weight functions.** `e(−⟨a, b⟩) = Π_i (−1)^{a_i b_i}` (one semion:
+    `e(−1/2) = −1`). With `g_{X,Y}(b) = Π_i (X or Y)`, the sum over `b` is
+    `Π_i Σ_{t ∈ ℤ/2} (−1)^{a_i t} (X or Y)` (`Fintype.prod_sum`): `X + Y` if `a_i = 0`, `X − Y` if
+    `a_i = 1`. For `T`, TauCeti's `q(a) = wt(a)/4` gives `e(q(a)) = i^{wt a}`.
+40. **MacWilliams and `|C| |C^⊥| = 2^n`.** Item 38 with `g = g_{X,Y}` and item 39; cancel `2^{−n/2}`.
+    At `X = Y = 1`: the left side is `Σ_C g_{2,0} = 2^n` (only `c = 0`), the right `|C| |C^⊥|`.
+41. **Gleason.** `g_{tX,tY} = tⁿ g_{X,Y}`. For `C = C^⊥`, `|C|² = 2^n` (item 40), so at
+    `t = 1/√2` the factor `2^{−n/2} |C|` is `1` (compare squares of non-negative reals). For
+    doubly even `C`, `wt c = 4k` and `i^{4k} = 1`.
+42. **`8 ∣ n`.** The quadratic form of `coordinatePower` is that of `pi`, so its Gauss sign is
+    `Σ_i 1 = n` (`gaussSign_pi`, `gaussSign_zmodStandard_two`). Doubly even = isotropic, self-dual
+    = Lagrangian (TauCeti's `Discriminant.lean`), and a metabolic module has Gauss sign `0`.
+43. **Coset values.** `x ↦ 1 ⊗ (x − c̃)` is a bijection from `{x ∈ ℤ^ι : x ≡ c (2)}` to `A(0)` in
+    the real model space (injective since `x ↦ 1 ⊗ x` is; onto by TauCeti's `mem_lattice`), and
+    `c̃ + (1 ⊗ (x − c̃)) = 1 ⊗ x` has norm `Σ x_i²/2`. The term is a product over `i`, and
+    `tsum_code_factor` on the code `{c}` gives `Π_i θ_{c_i}`. With item 37,
+    `Θ_{A(C)} = Σ_{c ∈ C} g_{θ₃(2τ), θ₂(2τ)}(c)`.
+
+Done in Lean: items 1–43, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+(19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37) and 1.103 (38–43).
 

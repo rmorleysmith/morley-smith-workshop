@@ -5,14 +5,15 @@ The owner chose braidings as the next stage on 6 Dec 2026, after the review of t
 roadmap row. The plan's hypothesis (H2) is that braidings are quadratic forms, with the parity
 first.
 
-- Code: `tau-track/TauTrack/Braiding/`, nineteen files, standard axioms only. One of them,
+- Code: `tau-track/TauTrack/Braiding/`, twenty files, standard axioms only. One of them,
   `PaperLibWeilOperator.lean`, is PaperLib's text (Apache 2.0, §1c).
 - Outlines: PROOF-OUTLINES "S76".
 - Key facts: STRUCTURES 1.84 (braidings are quadratic forms), 1.85 (Milgram's signature is the
   central charge), 1.87 (Shimura's multiplier is the central charge of `⟨2N⟩`; every cyclic
   form is a braiding), 1.89 (the modular data of a braiding is the Weil representation), 1.90
   (the theta vector of an even lattice carries that representation), 1.94 (gluing a lattice
-  is condensing its braiding) and 1.97 (worked gluings: `E₈` from `D₈`, codes as glue).
+  is condensing its braiding), 1.97 (worked gluings: `E₈` from `D₈`, codes as glue) and 1.103
+  (codes and MacWilliams: the Weil `S`, `T` of `n` semions).
 
 ## 0. The objects
 
@@ -271,10 +272,61 @@ The proofs:
   (`Finset.sum_bij`).
 
 Not done: the identification of these glue subgroups with TauCeti's `checkerboardSpinorSubgroup`
-and with `C ⊆ (ℤ/m)^ι` through `ratModelDiscriminantGroupEquiv`; the coset values
-`θ_{c̃ + 2ℤⁿ} = A^{n − wt c} B^{wt c}` (`Hub/CodeTheta`'s factorisation, which would make
-`thetaSeries_codeLattice` a second proof of its enumerator formula); the condensed vector
-`R Θ_{Dₙ}` at `B = H^⊥/H = 0`; and `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄`.
+and with `C ⊆ (ℤ/m)^ι` through `ratModelDiscriminantGroupEquiv`; the condensed vector
+`R Θ_{Dₙ}` at `B = H^⊥/H = 0`; and `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄`. The coset values
+`θ_{c̃ + 2ℤⁿ} = A^{n − wt c} B^{wt c}` are done in §1g.
+
+## 1g. Codes and MacWilliams (`CodeMacWilliams`)
+
+The owner asked for codes and MacWilliams after §1f. At `m = 2` the discriminant module of
+`A(0) = √2 ℤⁿ` is `n` semions: `(ℤ/2)^ι` with `q(a) = wt(a)/4` (TauCeti's `coordinatePower` and
+`coordinatePower_zmodStandard_two_quadratic`). A binary code is a subgroup, isotropic iff doubly
+even, Lagrangian iff also self-dual (TauCeti). Here the Weil operators of `n` semions are computed
+on the weight functions `g_{X,Y}(a) = X^{n − wt a} Y^{wt a}`, and the theta side is joined to them.
+
+| Lean name | Statement |
+|---|---|
+| `sum_weilS_subgroup` | Poisson over any subgroup: `Σ_{h ∈ H} (S g)(h) = |A|^{−1/2} |H| Σ_{y ∈ H^⊥} g(y)` |
+| `weilS_wordWeight` | `S g_{X,Y} = 2^{−n/2} g_{X+Y, X−Y}`: per coordinate the Hadamard matrix |
+| `weilT_wordWeight` | `T g_{X,Y} = g_{X, iY}`: per coordinate `diag(1, i)` |
+| `sum_wordWeight_add_sub` | MacWilliams for every binary code: `Σ_{c ∈ C} g_{X+Y, X−Y}(c) = |C| Σ_{y ∈ C^⊥} g_{X,Y}(y)` |
+| `card_mul_card_orthogonalComplement_semions` | `|C| |C^⊥| = 2^n`, MacWilliams at `X = Y = 1` |
+| `sum_wordWeight_gleasonS`, `sum_wordWeight_gleasonT` | Gleason: `W_C` invariant under `(X, Y) ↦ ((X+Y)/√2, (X−Y)/√2)` for self-dual `C`, under `Y ↦ iY` for doubly even `C` |
+| `gaussSign_semions` | the central charge of `n` semions is `n mod 8` |
+| `eight_dvd_card_of_lagrangian` | a doubly even self-dual code has `8 ∣ n` |
+| `thetaCoset_codeZero`, `thetaCoset_codeZero_eq_wordWeight` | `θ_{c̃ + A(0)} = Π_i θ_{c_i} = θ₃(2τ)^{n − wt c} θ₂(2τ)^{wt c}` |
+| `thetaSeries_codeLattice_eq_wordWeight` | `Θ_{A(C)} = Σ_{c ∈ C} g_{θ₃(2τ), θ₂(2τ)}(c)`, by the glue route of §1f |
+
+The proofs:
+- *Poisson.* Swap the sums. The inner sum `Σ_{h ∈ H} e(−⟨h, y⟩)` is `|H|` on `H^⊥` and `0` off it
+  (§1e's character orthogonality). No isotropy is needed. For isotropic `H` the identity is the
+  `0`-row of `R S_A = S_B R` (§1e): `R(S g)(0) = Σ_H S g`, and `S_B(R g)(0)` is
+  `|B|^{−1/2} Σ_{H^⊥} g` with `|B| = |A|/|H|²`.
+- *`S` on weight functions.* The character `e(−⟨a, b⟩) = Π_i (−1)^{a_i b_i}` factors over the
+  coordinates, and so does `g_{X,Y}`. The sum over `b ∈ (ℤ/2)^ι` is a product of two-term sums
+  (`Fintype.prod_sum`): `X + Y` when `a_i = 0`, `X − Y` when `a_i = 1`.
+- *`T`.* `e(q(a)) = e(wt a/4) = i^{wt a}`, absorbed into `Y^{wt a}`.
+- *MacWilliams.* Poisson with `g = g_{X,Y}` and the formula for `S`; cancel `2^{−n/2}`.
+- *Gleason.* `g_{tX,tY} = tⁿ g_{X,Y}`; at `t = 1/√2` the factor `2^{−n/2} |C|` is `1` because
+  `|C|² = 2^n`. For `T`: `i^{wt c} = 1` when `4 ∣ wt c`.
+- *Central charge.* TauCeti's `gaussSign_pi` and `gaussSign_zmodStandard_two` (one semion has
+  `c = 1`) give `n mod 8`; a metabolic module has invariant `0`
+  (`gaussSign_eq_zero_of_isMetabolic`). In the language of §1e: condensing a Lagrangian leaves
+  the trivial theory, and condensation keeps the anomaly.
+- *Coset values.* The coset `c̃ + A(0)` is the set of integer vectors `x` with `x ≡ c (2)`,
+  placed in the real model space (`cosetEquiv`, a bijection by injectivity of `x ↦ 1 ⊗ x`). The
+  norm is `Σ x_i²/2` (TauCeti's `integralLattice_norm_intCast`), so the term factors, and
+  `Hub/CodeTheta`'s `tsum_code_factor` on the one-word code `{c}` gives `Π_i θ_{c_i}`.
+
+TauCeti proves MacWilliams over finite fields and rings by character sums, both of Gleason's
+invariances as polynomial identities, and `8 ∣ n` from them (§5). The recomputations here are
+calibration; what is ours is the route: the coding identities are the modular data of the braiding
+of `n` semions, and Construction A is its condensation.
+
+Not done: identifying `latticeModule` of `A(0)` (§1d) with `semions ι`. With it, §1d's `S`-law of
+the theta vector of `A(0)` and `weilS_wordWeight` together would give the inversion of
+`θ₂(2τ)`, `θ₃(2τ)`, and §1e's condensed laws would give the modularity of `W_C(θ₃(2τ), θ₂(2τ))`
+for Type II `C` from the coding side.
 
 ## 2. The table for `ℤ/2`
 
@@ -381,6 +433,15 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
   ch. 4 §7–8 `[memory]`); Construction A as `A(0)` glued along the code, the theta series a sum of
   coset theta series over the codewords (Conway–Sloane ch. 7; Broué–Enguehard 1972 `[memory]`).
   In physics, `Spin(16)₁ ⊂ (E₈)₁` by condensing the spinor boson `[memory]`.
+- **`weilS_wordWeight`, `sum_wordWeight_add_sub`, `sum_wordWeight_gleasonS/T`,
+  `eight_dvd_card_of_lagrangian`, `thetaSeries_codeLattice_eq_wordWeight`.** MacWilliams' identity
+  (1963) and Gleason's invariances (1970) of weight enumerators; `8 ∣ n` for Type II codes; the
+  theta series of Construction A as the weight enumerator at `(θ₃(2τ), θ₂(2τ))` (Broué–Enguehard
+  1972; Conway–Sloane ch. 7 `[memory]`). The group generated per coordinate by the Hadamard matrix
+  and `diag(1, i)` is the Clifford–Weil group of binary Type II codes (Nebe–Rains–Sloane, *Self-Dual
+  Codes and Invariant Theory*, 2006 `[memory]`). Our link reaches these as the Weil `S`, `T` of
+  `n` semions, MacWilliams as Poisson summation (the `0`-row of condensation), and `8 ∣ n` as the
+  central charge.
 - **`a2_braiding`.** The braided category of the `A₂` lattice vertex algebra (level-one `SU(3)`)
   has discriminant form `ℤ/3`, `q = e^{2πi/3}` (Nikulin 1979 for discriminant forms; Dong–Lepowsky
   for lattice VOAs `[memory]`). We reach it from TauCeti's root-lattice discriminant module.
@@ -490,6 +551,20 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   `S44/Systole/Split`, `S46/Schottky`, `Schottky/` (roots, counts and Schottky forms), none with a
   coset decomposition `Θ = θ_0 + θ_s`.
 
+- **Codes and MacWilliams (listed 6 Dec 2026).** TauCeti `InformationTheory/Coding/`:
+  `MacWilliams/{Basic, Elementary, Normalized, ZeroWhole}.lean`
+  (`natCard_mul_weightEnumerator_euclideanDual`, by additive characters),
+  `Binary/WeightEnumerator.lean` (`aeval_weightEnumerator_add_sub_of_isSelfDual`,
+  `IsDoublyEven.aeval_weightEnumerator_mul_I`), `Binary/TypeII.lean` (`IsTypeII.eight_dvd_card`,
+  from the invariances), `Discriminant.lean` (orthogonal complement = Euclidean dual, isotropic =
+  doubly even). `grep -rln "weilS\|weilFourier"` over `TauCeti/` finds no file (the Weil
+  operators are PaperLib's); `grep -rln "Gleason"` finds nine files, none about codes
+  (Gleason–Montgomery–Zippin, Gleason's averaging argument, I. Gleason's specialization maps); no
+  `gaussSign` lemma mentions `coordinatePower` (its Gauss sign is that of `pi`, by `rfl`). In the corpus, `git grep -i
+  "macwilliams\|gleason"` at morley-smith-formal `origin/main` finds nothing; in tau-track,
+  `weightEnumerator` and `MacWilliams` occur only in this file. `Hub/CodeTheta` (zeta-tate's
+  consolidation) has the enumerator formula for `Θ_{A(C)}` by direct factorisation.
+
 ## 6. Open
 
 1. **Even order in general.** Cyclic groups are done (§1b, `cyclicBraiding_quadForm`). Still
@@ -509,7 +584,9 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
    - condensation of a boson subgroup is done (§1e, our own proof that the fibre sum intertwines
      `S` and `T`), and so is gluing for theta series, with worked examples `Dₙ ⊂ Dₙ⁺` and
      Construction A (§1f). Still open: transporting TauCeti's `A_M ≅ H^⊥/H` to
-     `latticeModule hM`, the coset values `A^{n − wt c} B^{wt c}`, and `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄`. The
+     `latticeModule hM`, and `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄`. The coset values and the coding side are done
+     (§1g); open there: `latticeModule` of `A(0)` ≅ `semions ι`, which would join §1d's `S`-law
+     to `weilS_wordWeight`. The
      Schottky pair `E₈ ⊕ E₈`, `D₁₆⁺` (S44, S46) could take the spinor gluing to genus `g`.
 5. **Links inside the corpus.**
    - The half-spin modules of S49 (`(−1)^F`).
