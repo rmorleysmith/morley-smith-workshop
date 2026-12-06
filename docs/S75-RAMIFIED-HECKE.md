@@ -129,3 +129,12 @@ H1 and H3 are independent; H2 needs H1; H4 needs H2 and H3; H5 and H6 need H4.
   `IsRayCompletion.explicitFormula` (PaperLib's shape, kernel `rayArchKernel e o c₂ (log Q)`) and
   `IsRayCompletion.weil_positivity` under `HeckeGRH`. Witness: `heckeClassXi` (`isRayCompletion_heckeClassXi`), which
   also recovers §7.9's formula. What remains is H2–H4: construct `F` for ramified `ψ` and prove these fields.
+- 6 Dec 2026: H3 done in `S75/HeckeUnfolding.lean`, for any `χ : Grossencharacter K 𝔪` and `J` prime to `𝔣`:
+  - the cone integral is `w_K ∏_w Γ_ℝ(mult_w s + P_w) · χ_u(J) N(J)^{−s} · Σ_{𝔟 ∈ [J]⁻¹} χ_u(𝔟) N𝔟^{−s}`
+    (`heckeCone_integral_eq`), by the unit-orbit parametrisation `heckeConeEquiv`;
+  - so the centred kernel has Mellin transform
+    `(|d_K| N𝔣)^{s/2} ∏_real Γ_ℝ(s + P_w) ∏_complex Γ_ℂ(s + P_w/2) · χ_u(J) · L_{[J]⁻¹}(s)`
+    (`heckeCone_hasMellin_LSeries`, `HeckeCone.mellinConst_eq`); the powers of `2` cancel exactly.
+  For H4: choose representatives `J_c` prime to `𝔣` and sum `χ_u(J_c)⁻¹ ·` over classes (`sum_classWeight`). Then
+  match the result with `heckeLFunctionC ψ.character` for primitive `ψ`; an imprimitive `η` differs at the primes of
+  `𝔪` not dividing `𝔣`.
