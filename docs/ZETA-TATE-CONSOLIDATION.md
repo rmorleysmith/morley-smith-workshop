@@ -2,7 +2,9 @@
 
 ROADMAP row S75. Input: `docs/GEMINI-ZETA-TATE-NOTE-2026-12-06.md` (the note), a suggestion list from a partial read
 of the repository by another AI model. This account records what the files say about each claim of the note, then the
-work done on tasks T1–T4 and the plan for T5.
+work done on tasks T1–T4 and the plan for T5. Afternoon of 6 Dec, at the owner's request: the class-level Galois
+step for `E_i × E_i` (§6.4, a61e875), the point-3 remainders of T1 (§9, 54478ef), and the search that found E1 proved
+in PaperLib (§7.1).
 
 ## 0. How the claims were checked (6 Dec 2026)
 
@@ -105,8 +107,8 @@ vectors `[1] + [p] − ofSeries(1 − a_pX + δ_pX²)` (`δ_p = p` at good `p`, 
 
 Classical: Hasse and Weil (the zeta function of a curve over `𝔽_q`), Serre (*Zeta and L functions*, 1965) for the
 scheme form `ζ_X(s) = ∏_{x closed} (1 − N(x)^{−s})⁻¹`; the Witt-vector reading of the point counts is the classical
-correspondence between `Λ`-rings and zeta functions (Grothendieck, Ramachandran). Open: the counts over `𝔽_{pⁿ}` at bad
-`p` for `n > 1`; the Lagrangian count over `𝔽_{pⁿ}` (`natCard_lagrangianSub_eq_sum` is proved over `𝔽_p` only).
+correspondence between `Λ`-rings and zeta functions (Grothendieck, Ramachandran). The two remainders (bad `p` with
+`n > 1`; the Lagrangian count over `𝔽_{pⁿ}`) are done in §9.
 
 ## 5. T3: local Weil RH for every `λᵏ(n·H¹)` (done, 74f4bfa)
 
@@ -176,9 +178,10 @@ What TauCeti has (pin `main-2026-12-01`, listed 6 Dec 2026):
 - `NumberField.isArithFrobAt_apply_sqrt` (`NumberField/Frobenius.lean:156`), `exists_isArithFrobAt_int_of_liesOver`
   (`:82`).
 
-What it lacks: a map `End(E) → End(T_ℓ E)`, the Galois action on `End(E_{ℚ̄})` as a ring with
-`End(E_{ℚ̄}) ≅ ℤ[i]` in characteristic 0, a CM structure on `y² = x³ − x`, and the cycle class map (`NS → H²_ét`).
-So the class-level action cannot be derived from `T_ℓ` on today's libraries (wall W6 stands).
+What it lacked (morning of 6 Dec): a map `End(E) → End(T_ℓ E)`, the Galois action on `End(E_{ℚ̄})` as a ring with
+`End(E_{ℚ̄}) ≅ ℤ[i]` in characteristic 0, and the cycle class map (`NS → H²_ét`). "No CM structure on `y² = x³ − x`"
+was a misreading: `gaussianIntCMAction` applies to any short normal form with `a₆ = 0`, so to `CurveX3SubX.curve` once
+its `IsShortNF` instance is registered. The afternoon's §6.4 builds the first two; W6 has fallen for `E_i × E_i`.
 
 What was built instead, `S62/GaloisFrobenius.lean`:
 
@@ -205,28 +208,34 @@ The same for `E_ρ × E_ρ`, `Zeta12/GaloisFrobeniusRho.lean`, through roots of 
 Still modelled, in both files: the passage from the transported cycle (`isArithFrobAt_cmMap`, `isArithFrobAt_cmRho`)
 to its class (`conjClass_graphClass`, `conjRho_graphClass`), which is the Galois equivariance of the cycle class map.
 
-### 6.4 Construction sheet: the class-level step without étale cohomology
+### 6.4 The class-level step for `E_i × E_i`, built (a61e875)
 
-For `E × E` the cycle class map on the part of `NS` that matters is a map of endomorphism rings, and that is
-reachable from elliptic-curve data alone. This sheet is for the owner's decision; nothing here is built.
+The morning's construction sheet (objects `NS = ℤ² ⊕ End(E)` and `ℤ_ℓ² ⊕ End(T_ℓ E)`; missing (i) `T_ℓ` of an
+isogeny, (ii) `[i]` on `y² = x³ − x`) is built in three files, standard axioms throughout.
 
-- **Objects.** `NS(E × E) = ℤ[E × 0] ⊕ ℤ[0 × E] ⊕ End(E)` (graphs; S51 `graphClass`). `T_ℓ E` (TauCeti
-  `TateModule/Basic.lean`, free of rank 2: `free_tateModule`, `finrank_tateModule`). `H¹ ⊗ H¹ ⊂ H²(E × E)` by Künneth,
-  and `End(E) ⊗ ℤ_ℓ → End_{ℤ_ℓ}(T_ℓ E) ≅ (H¹ ⊗ H¹)(1)` on the `End(E)` summand.
-- **Interactions.** An isogeny `φ` maps `E[ℓⁿ]` to `E[ℓⁿ]` compatibly in `n`, so it induces `T_ℓ φ`; for
-  `σ ∈ Gal(K̄/K)`, `T_ℓ(σφσ⁻¹) = ρ_ℓ(σ) ∘ T_ℓ φ ∘ ρ_ℓ(σ)⁻¹` (`tateModuleGaloisRepresentation`,
-  `Isogeny.galoisConj`). With `T_ℓ` injective on `End(E)` (Tate's isogeny theorem is not needed for injectivity),
-  the class of `σ(Γ_φ)` is `Γ_{σφσ⁻¹}`, and `σ(Γ_{[ι]}) = Γ_{[σι]}` gives `autClass` as a theorem.
-- **What is missing.** (i) `Isogeny → End(T_ℓ E)`: TauCeti's isogenies act on points (`Isogeny/PointHom/Affine.lean`,
-  `toPointHom`), but no map on `T_ℓ` is defined. (ii) The CM endomorphism `[i]` of `y² = x³ − x` as a TauCeti
-  `Isogeny` over `K ∋ i` (TauCeti's `CurveX3SubX.curve` has none; `gaussianIntCMAction` exists over a general base).
-  (iii) The `ℓ`-adic Künneth identification is not needed if `NS` is read as `ℤ² ⊕ End(E)` and the target as
-  `ℤ_ℓ² ⊕ End(T_ℓ E)`.
-- **What to read.** Silverman, *AEC* III.7 and III.8 (`T_ℓ` and the injectivity of `End(E) ⊗ ℤ_ℓ → End(T_ℓ E)`);
-  Tate (1966) for the isogeny theorem over finite fields. TauCeti `TateModule/Isogeny.lean` (checked 6 Dec 2026)
-  carries `ℓ`-power torsion fixed by `σ` along an isogeny (`point_map_eq_self_of_nsmul_eq_zero`,
-  `tateModuleGaloisRepresentation_eq_one_iff`) but defines no map on `T_ℓ`; it is the nearest model for (i).
-- **Estimate.** (i) and (ii): 300–600 lines.
+- `S75/TateHom.lean`: `tateHom ℓ : Hom W₁ W₂ →+ (T_ℓ W₁ →ₗ[ℤ_ℓ] T_ℓ W₂)` (TauCeti's `TateModule.mapLinearMap` of
+  `pointMapHom`), `tateHom_id`, `tateHom_comp`, the ring map `tateEnd : End(W) →+* End_{ℤ_ℓ}(T_ℓ W)`.
+  **`tateHom_galois_comm`: for `h` defined over `F` and `σ ∈ Gal(K/F)`, `ρ_ℓ(σ) ∘ T_ℓ(h_K) = T_ℓ(h_K) ∘ ρ_ℓ(σ)`**
+  (TauCeti's `pointMap_map_algebraMap_map`).
+- `S75/GaussianCM.lean`: on `y² = x³ + a₄x` over `L ∋ ι`, `ι² = −1`, TauCeti's `gaussianIntCMAction`;
+  **`pointMap_gaussianIntCMAction_sqrtd_some`: `[i](a, b) = (−a, ιb)`**; `tateGauss ι : ℤ[i] →+* End(T_ℓ)`;
+  **`tate_gaussCM_galois`: `ρ_ℓ(σ) ∘ T_ℓ[α]_ι = T_ℓ[α]_{σι} ∘ ρ_ℓ(σ)`**; `tate_gaussCM_neg`:
+  `T_ℓ[α]_{−ι} = T_ℓ[ᾱ]_ι`.
+- `S75/EtaleRealisation.lean`: `cycleClass : NS → ℤ_ℓ² × End(T_ℓ E)`, `x ↦ (x_{E×0}, x_{0×E}, T_ℓ[classGauss x])`;
+  `galClass σ ι` (the identity if `σι = ι`, `conjClass` if not); **`cycleClass_galClass`:
+  `cl(σ·x) = ρ_ℓ(σ) cl(x) ρ_ℓ(σ)⁻¹`, the Galois equivariance of the cycle class map that §6.3 left modelled**;
+  `tateGauss_injective` (over a separably closed field with `ℓ` invertible, by `[α][ᾱ] = N(α)`) and
+  `cycleClass_injOn` (on `NS`); **`tate_EiEi_rat_etale`: over `ℚ̄ = AlgebraicClosure ℚ`, the pole order of
+  `L(H²(E_i × E_i), s)` at `s = 2` equals the rank of the classes in `NS` whose `ℓ`-adic realisations are fixed by
+  `Gal(ℚ̄/ℚ)`**, namely 3. (`T_ℓ` over a number field is `0`, so the realisation is taken over `ℚ̄`.)
+- Not formalised: the identification of `ℤ_ℓ² ⊕ End(T_ℓ E)` with `H²_ét(E × E, ℤ_ℓ(1))` (Künneth and the Weil
+  pairing, Silverman *AEC* III.8), which is classical.
+- `E_ρ × E_ρ` is not built. TauCeti's `CMAction` definitions (grep of `def`/`abbrev` with `CMAction` over TauCeti,
+  6 Dec 2026) are `gaussianIntCMAction`, `gaussianIntCMActionCurveX3AddX` and `CMAction.map`; a `ℤ[ρ]` action
+  `(x, y) ↦ (ρx, y)` on `y² = x³ + 1` is the missing input, after which the three files carry over.
+
+Classical: Tate modules and `End(E) ⊗ ℤ_ℓ ↪ End(T_ℓ E)` (Silverman *AEC* III.7); Deuring (CM by `ℤ[i]`); Tate
+(1966) for the conjecture on `E × E` over finite fields.
 
 ## 7. T5: Weil's explicit formula and positivity (plan only; for the owner's decision)
 
@@ -248,7 +257,21 @@ Not built. `docs/WEIL-POSITIVITY-NOTES.md` was read, not edited.
   zero counting (`Counting/`), the argument principle for `N(T)` (`RiemannVonMangoldt/Argument.lean`),
   `RiemannHypotheses.lean`, zero-free regions. No explicit formula: `grep -i "xplicit\|Weil"` over `LFunctions/` finds
   only a citation in `Counting/Dirichlet.lean:30`.
-- **PaperLib.** Not searched for this item (the `gh` rate limit stopped the T1 searches); to do before starting.
+- **PaperLib** (DeepMind formal-papers, AI-generated; searched 6 Dec 2026 afternoon). **E1 is proved there, for the
+  Selberg class.** `IsSelbergClass.weilExplicitFormula`
+  (`PaperLib/NumberTheory/SelbergClass/ExplicitFormula.lean:1039`): for `F` in the Selberg class and `u ∈ C²_c(ℝ, ℂ)`, with `û = bilatFourier u`,
+  `Σ_ρ m_ρ û(ρ) = m_F (û(0) + û(1)) + (1/2π) ∫ û(1/2 + ir) (2 log Q_F + Σ_j λ_j (ψ + ψ̄)(λ_j(1/2 + ir) + μ_j)) dr
+  − Σ_m m^{−1/2} (Λ_F(m) u(log m) + Λ̄_F(m) u(−log m))`; and `isSelbergClass_riemannZeta`
+  (`SelbergClass/Basic.lean:1109`). The import closure is 10 PaperLib modules, 9,316 lines:
+  `Analysis/Contour/{HigherOrderPole,WeightedArgument}`, `Analysis/SpecialFunctions/{ArctanResolvent,VerticalStirling}`,
+  `NumberTheory/SelbergClass/{Basic,BilateralFourier,ExplicitFormula,HorizontalLogDeriv,LogDerivative,ZeroDensity}`.
+  Grep of the crawled copies for `sorry`, `axiom` and megatheorem stubs: none. Pins differ: PaperLib Lean `v4.36.0`,
+  TauCeti `d91980bd`; tau-track Lean `v4.37.0-rc1`, TauCeti `0ebf08ec` (`main-2026-12-01`).
+- **TauCeti pieces for an own proof** (listed 6 Dec 2026): `OrderLE.logDeriv_eq_add_tsum`
+  (`Analysis/Complex/Hadamard/OrderOne.lean:383`, `f'/f(z) = f'/f(0) + Σ_ρ m_ρ (1/(z − ρ) + 1/ρ)`),
+  `summable_zetaZeroMult_div_one_add_norm_sq` (`Zeros/Completion/RiemannZeta/Multiplicity.lean:221`),
+  `Analysis/Contour/Residue/VerticalLineShift.lean` (`integral_vertical_sub_eq_two_pi_mul_sum_residue`),
+  `Analysis/Contour/Residue/SimplePole.lean`.
 
 ### 7.2 Stages
 
@@ -269,14 +292,60 @@ Not built. `docs/WEIL-POSITIVITY-NOTES.md` was read, not edited.
   the Hadamard theorem TauCeti uses (`hadamard_of_orderLE_one`) should apply once the order bound is proved.
 
 Classical: Riemann–von Mangoldt, Guinand (1948), Weil (1952), Bombieri (*Remarks on Weil's quadratic functional*,
-2000). Recommended first target if the owner wants this direction: E1 for `ζ` alone, then E2.
+2000). Rudnick and Sarnak (1996) for the Selberg-class form PaperLib proves.
+
+**Routes for E1, after the PaperLib finding (for the owner's decision):**
+
+- (A) Port PaperLib's closure into tau-track: 9.3k lines across a Lean and a TauCeti pin gap.
+- (B) An own proof on TauCeti's contour API, vertical lines only: `I(−1) = −I(2)` by the functional equation, and
+  `Σ_ρ m_ρ F(ρ) = I(2) − I(−1)` term by term from the Hadamard partial fractions, dominated by `Σ_ρ 1/|ρ|²`.
+  Estimate 600–1000 lines.
+- (C) Cite `IsSelbergClass.weilExplicitFormula` for `ζ` as a named input (true, proved in PaperLib; it does not
+  contain E2's conclusion) and build E2 (RH ⇒ Weil positivity) and E3 (the bridge to T1's arithmetic zeta) on it.
+
+Recommendation: C, then E3; B later if the owner wants the formula inside tau-track.
 
 ## 8. Open items and questions for the owner
 
-1. T5: whether to start E1 (§7.2), and whether `ζ` alone or with `L(Δ)` (E4).
-2. §6.4: whether to build `T_ℓ` of an isogeny and the CM endomorphism of `y² = x³ − x`, which would make the
-   class-level Galois action a theorem for `E_i × E_i` and `E_ρ × E_ρ`.
-3. T1 remainders: the point counts at bad primes over `𝔽_{pⁿ}` for `n > 1`; the Lagrangian count over `𝔽_{pⁿ}`
-   (`natCard_lagrangianSub_eq_sum` is over `𝔽_p`).
+1. T5: E1 is proved in PaperLib (§7.1). Route A, B or C (§7.2) is the owner's call; recommended C, then E3.
+2. §6.4: done for `E_i × E_i` (a61e875). `E_ρ × E_ρ` needs a `ℤ[ρ]` CM action on `y² = x³ + 1` (§6.4).
+3. T1 remainders: done (§9, 54478ef).
 4. `docs/REVIEW-2026-12-04.md` still lists F7 as open (§3.3); this account records the fix. Whether to annotate the
    review is the owner's call.
+
+## 9. Point 3: the singular fibres and `LG(N, 2N)` over every `𝔽_{pⁿ}` (done, 54478ef)
+
+`S75/BadFibre.lean`.
+
+- **A correction to §4.** The count of a singular fibre over any finite field is in TauCeti:
+  `SingularPointCount.lean` (`frobeniusTrace_eq_one_of_splits`, `frobeniusTrace_eq_neg_one_of_not_splits`,
+  `frobeniusTrace_eq_zero_of_c₄_eq_zero`), with `NodePolynomial.lean`. The T1 listing grepped `localPolynomial` and
+  `HasMultiplicativeReduction` but not the point-count files; `ls` of TauCeti's `EllipticCurve/` shows both. The
+  docstring of `Hub/HasseWeilZeta.lean` is corrected in 54478ef. What was missing is the tower `𝔽_q ⊂ 𝔽_{qⁿ}`.
+- `splits_map_iff_two_dvd_finrank`: a quadratic with no root in `K` splits over a finite `L ⊇ K` iff `2 ∣ [L : K]`
+  (Mathlib's `Polynomial.Irreducible.natDegree_dvd_finrank` one way; the other way embeds `AdjoinRoot f` into `L` by
+  `FiniteField.nonempty_algHom_of_finrank_dvd`).
+- **`frobeniusTrace_baseChange_of_Δ_eq_zero`: a singular cubic over `𝔽_q` has trace `a_qⁿ` over `𝔽_{qⁿ}`**: a split
+  node stays split (`1`), a cusp stays a cusp (`0`), a nonsplit node splits exactly over the even-degree extensions
+  (`(−1)ⁿ`).
+- `modelWitt_of_dvd`: at `p ∣ Δ` the model Witt vector is `[1] + [p] − [a_p]`; `pointCount_baseChange_of_dvd`:
+  `#(E mod p)(𝔽_{pⁿ}) = pⁿ + 1 − a_pⁿ`.
+- **`logDeriv_hasseWeilZeta_pow`: `(ζ_{−x} ⋆ ∂_p ζ_E)(pⁿ) = #(E mod p)(𝔽_{pⁿ})` at every prime and every `n ≥ 1`.**
+  So T1's `ζ(E, s)` is the zeta function of the projective Weierstrass scheme over `ℤ`, singular fibres included.
+- Instances: `pointCount_curve32Int_two` (cusp, `2ⁿ + 1`), `pointCount_curve27a3_three` (cusp, `3ⁿ + 1`),
+  `pointCount_curve11a2_eleven` (split node, `11ⁿ`).
+
+`S75/LagrangianFq.lean` (written by a subagent, reviewed and checked here).
+
+- `omegaFq`, the form `x · Jy` on `K^{N ⊕ N}` over any commutative ring; it is `Siegel.omegaMod` over `ℤ/m` by `rfl`.
+- `finrank_orthFq`: `dim W^⊥ = 2N − dim W`. This comes from Mathlib's `finrank_orthogonal` for the nondegenerate form,
+  in place of Dickson's character sum over `ℤ/p`.
+- `natCard_isoFrameFq`: `#{isotropic k-frames} = ∏_{i<k} (q^{2N−i} − q^i)`.
+- **`natCard_lagrangianSubFq`: `#LG(N, 2N)(𝔽_q) = ∏_{k=1}^N (q^k + 1)`** for any finite field, and
+  `natCard_lagrangianSubFq_eq_sum` gives `Σ_S q^{ΣS}`.
+- `lagrangianSubFq_zmod`: the type is `Siegel.LagrangianSub` by `rfl`.
+- **`logDeriv_arithmeticZeta_lagrangianFq`: `(ζ_{LG}⁻¹ ⋆ ∂_p ζ_{LG})(pᵐ) = #LG(N, 2N)(𝔽_{pᵐ})` for every `m ≥ 1`**,
+  for the family of `arithmeticZeta_lagrangian`.
+
+Classical: the group of nonsingular points of a singular cubic and the bad Euler factors (Silverman *AEC* III.2.5,
+VII.5); Dickson (1901) for the isotropic frames; the Bruhat decomposition (Chevalley, 1955) for the cells of `LG`.

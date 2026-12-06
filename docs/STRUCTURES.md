@@ -2137,6 +2137,35 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *The parity*: the sign of `[−1]` on `λᵏ` is the parity of S49; purity tracks weight, parity
     tracks degree.
 
+### 1.71 The ℓ-adic realisation of NS(E_i × E_i), and singular fibres up the tower (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S75/TateHom.lean`, `S75/GaussianCM.lean`,
+  `S75/EtaleRealisation.lean` (a61e875); `S75/BadFibre.lean`, `S75/LagrangianFq.lean` (54478ef).
+  Account `docs/ZETA-TATE-CONSOLIDATION.md` §6.4, §9.
+- **Statement.**
+  - `T_ℓ` is a functor on isogenies (`tateHom`, additive, `tateHom_comp`), Galois-equivariant for
+    maps defined over the base (`tateHom_galois_comm`). For `[i]` on `y² = x³ − x` over `L ∋ ι`:
+    `ρ_ℓ(σ) T_ℓ[α]_ι = T_ℓ[α]_{σι} ρ_ℓ(σ)` (`tate_gaussCM_galois`).
+  - The realisation `cl : NS(E × E) → ℤ_ℓ² × End(T_ℓ E)` is injective and Galois-equivariant
+    (`cycleClass_galClass`), so over `ℚ̄` the Tate classes of `E_i × E_i` are those with
+    `Gal(ℚ̄/ℚ)`-fixed realisation, of rank 3, the pole order of `L(H², s)` at 2
+    (`tate_EiEi_rat_etale`). The class-level Galois rule of S62 is now a theorem.
+  - A singular cubic over `𝔽_q` has trace `a_qⁿ` over `𝔽_{qⁿ}` (`1`, `0`, `(−1)ⁿ`), so
+    `ζ(E, s)` of 1.70 is the zeta function of the integral model at every prime and every `n`
+    (`logDeriv_hasseWeilZeta_pow`). `#LG(N, 2N)(𝔽_q) = ∏ (q^k + 1)` over every finite field.
+- **Classical link.** Silverman *AEC* III.7–III.8 (`T_ℓ`, `End(E) ⊗ ℤ_ℓ ↪ End(T_ℓ E)`, Weil
+  pairing); Deuring (CM); Tate (1966). The singular fibres: *AEC* III.2.5, VII.5. Dickson (1901),
+  Chevalley (1955) for `LG`. Our link to the classical: the realisation is read on `ℤ² ⊕ End(E)`,
+  the Künneth form of `H²_ét(E × E)(1)` restricted to algebraic classes, without étale cohomology.
+- **Could parallel.**
+  - *The split*: the realisation is the identity on the diagonal blocks `E × 0`, `0 × E` and
+    carries all the Galois action in the cross term `End(E)`, as theta and Hodge divide in S45.
+  - *`E_ρ × E_ρ`*: the same three files once a `ℤ[ρ]` CM action exists; then
+    `tate_ErEr_rat_frob` becomes a statement about `ℓ`-adic realisations too.
+  - *Nonsplit node and the parity*: a nonsplit node has `H¹` of rank one with Frobenius `−1`, so
+    its trace `(−1)ⁿ` is the quadratic character of the tower; to be compared with the sign
+    `(−1)^F` of S49 on the degenerate fibre.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

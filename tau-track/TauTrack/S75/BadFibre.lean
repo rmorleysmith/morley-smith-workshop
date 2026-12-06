@@ -26,10 +26,9 @@ This file follows the count up the tower `𝔽_q ⊂ 𝔽_{qⁿ}`.
 * Instances: `y² = x³ − x` at `2` and `y² + y = x³` at `3` are cusps, with `2ⁿ + 1` and `3ⁿ + 1`
   points over `𝔽_{2ⁿ}`, `𝔽_{3ⁿ}`; `11a2` at `11` is a split node with `11ⁿ` points over `𝔽_{11ⁿ}`.
 
-Classical: the point counts of the singular cubics and the Euler factors `1 − a_p p^{−s}` at
-multiplicative and additive reduction (Tate's algorithm; Silverman, *AEC* III.2.5, VII.5, and
-Exercise 5.11 of *AEC* V); the count over `𝔽_q` is TauCeti's. S75, point 3 of
-`docs/ZETA-TATE-CONSOLIDATION.md` §8.
+Classical: the group of nonsingular points of a singular cubic and the Euler factors
+`1 − a_p p^{−s}` at multiplicative and additive reduction (Silverman, *AEC* III.2.5 and VII.5); the
+count over `𝔽_q` is TauCeti's. S75, point 3 of `docs/ZETA-TATE-CONSOLIDATION.md` §8.
 -/
 
 open Polynomial ArithmeticFunction TauCeti TauCeti.BigWitt TauTrack TauTrack.CauchyDirichlet

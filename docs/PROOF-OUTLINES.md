@@ -8148,3 +8148,27 @@ Account `docs/ZETA-TATE-CONSOLIDATION.md`; STRUCTURES 1.70.
      `NeZero ((4 : ℕ) : ℚ)`); give it a name and `attribute [local instance]`.
 
 Done in Lean: all of the above, named in STRUCTURES 1.70.
+
+Afternoon of 6 Dec (STRUCTURES 1.71):
+
+8. **`T_ℓ` of an isogeny.** `TateModule.mapLinearMap` of `Hom.pointMapHom`; additivity and
+   composition by `ext x n; rfl`. Galois equivariance: `TateModule.ext`, then TauCeti's
+   `Hom.pointMap_map_algebraMap_map` level by level.
+9. **`[i]` on points.** `Hom.pointMap_eq_iff` reduces `[i](a, b) = (−a, ιb)` to the generic point;
+   read the coordinates through the degree-one place at `(a, b)` (`valuation_pointPlace_generic*`).
+   Galois: the `ℤ_ℓ`-subring of endomorphisms intertwining `ρ_ℓ(σ)` contains `1` and `T_ℓ[i]`, so all
+   of `T_ℓ(ℤ[i])` (`α = re + i·im`).
+   - Pitfall: section `[DecidableEq L]` leaks into an `if` in a def ahead of `open Classical`; put
+     such defs in a section without it.
+10. **Injectivity of `cl`.** `[α][ᾱ] = [N(α)]`, and `[n]` is injective on `T_ℓ` over a separably
+    closed field with `ℓ` invertible (`T_ℓ` free of rank 2, `ℓ`-torsion-free); the instance mismatch
+    of `finrank_tateModule` under `open Classical` is fixed by `obtain rfl : ‹DecidableEq L› = _`.
+11. **Singular fibres up the tower.** TauCeti's `SingularPointCount` gives `1`, `−1`, `0` over any
+    finite field from the node polynomial. Up `𝔽_q ⊂ 𝔽_{qⁿ}`: `c₄ = 0` and splitting persist
+    (`map_c₄`, `Splits.map`); a rootless quadratic splits iff `2 ∣ n` (`Irreducible.natDegree_dvd_finrank`;
+    `AdjoinRoot` into `L` by `FiniteField.nonempty_algHom_of_finrank_dvd`). At bad `p` the model Witt
+    vector is `[1] + [p] − [a_p]` (`wittSeries_injective`), whose ghost components are `1 + pⁿ − a_pⁿ`.
+12. **`LG(N, 2N)` over `𝔽_q`.** Dickson's frame count with `dim W^⊥ = 2N − dim W` from Mathlib's
+    `LinearMap.BilinForm.finrank_orthogonal` for `Matrix.toBilin' J` (nondegenerate since `J² = −1`).
+
+Done in Lean: items 8–12, named in STRUCTURES 1.71.
