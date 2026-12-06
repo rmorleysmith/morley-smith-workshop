@@ -18,6 +18,8 @@ work, all on 6 Dec 2026, in `tau-track/TauTrack/S75/` and `Hub/`, with standard 
   group and ray class formulas as one formula; S42's Epstein class `L`-functions; Kuroda at the prime sides; the
   zeros of `ξ_{ℚ(ζ₁₂)}` as those of `ξ` and three Dirichlet `ξ(χ)` (§7.12). Hecke's theta inversion for an
   imaginary quadratic field as the Weil `S` of the lattice `√2 · 𝓞_K` (§7.13).
+- **Consolidation** (§7.14). S42's Epstein completion of a class group `L`-function and §7.9's `ξ_χ` are one
+  function, and their two functional equations are one: `W(χ) ξ_{χ⁻¹} = ξ_χ` for imaginary quadratic fields.
 - **Open** (§8): proposals awaiting the owner's choice.
 
 ## 0. How the claims were checked (6 Dec 2026)
@@ -1058,6 +1060,35 @@ an imaginary quadratic field `K`.
 Classical links reached: Hecke's theta inversion (1920), behind the functional equation of `ζ_K`, as the `S`-matrix of
 Weil's representation (1964) for the norm form; the inverse different as the trace dual of `𝓞_K` (Dedekind); the
 discriminant form of the norm form of `𝓞_K` has order `|d_K|`, the level of the weight-one theta series of `K`.
+
+### 7.14 Consolidation A3: one completion of a class group `L`-function (6 Dec 2026, night; cd35002)
+
+S42 and §7.9 each complete `L(s, χ)` for a class group character `χ ≠ 1` of an imaginary quadratic field, and each
+prove a functional equation.
+- S42 completes class by class through Epstein zeta functions:
+  `ξ(s, χ) = Σ_c χ(c)(√|d_K| / 2)^s π^{−s} Γ(s) ζ(s, c)` (`completedClassL`).
+  It proves `ξ(1 − s, χ) = ξ(s, χ)` from the planar rotation of each ideal lattice: in rank two the dual lattice is
+  the lattice turned by a right angle and rescaled.
+- §7.9 completes through TauCeti's partial zeta functions, `ξ_χ = |d_K|^{s/2} Γ_ℂ(s) L(s, χ)`.
+  It proves Hecke's `ξ_χ(1 − s) = W(χ) ξ_{χ⁻¹}(s)` with `W(χ) = χ([𝔡_K])`.
+
+`S75/ClassEpsteinLink.lean` joins them:
+- `classGammaFactor_eq_two_mul`, `heckeClassXi_eq_two_mul_completedClassL`: `ξ_χ = 2 ξ(·, χ)` off `s = 0, 1`. The `2`
+  is the one in `Γ_ℂ(s) = 2(2π)^{−s} Γ(s)`. The proof is the identity theorem on `ℂ ∖ {0, 1}`, starting from
+  `Re s > 1`.
+- `heckeClassXi_one_sub_eq`: S42's equation holds for `ξ_χ` at every `s`, `ξ_χ(1 − s) = ξ_χ(s)`.
+- `heckeClassRootNumber_mul_heckeClassXi_inv`: `W(χ) ξ_{χ⁻¹} = ξ_χ`, so the two functional equations are one.
+
+Classically `W(χ) = 1` here, since the different of a quadratic field is `(√d_K)`, which is principal. From the
+comparison this needs `ξ_{χ⁻¹} = ξ_χ`, that is `ζ(s, c̄) = ζ(s, c)` together with `c̄ = c⁻¹`. Both come from complex
+conjugation of ideals, which is not formalised here.
+
+Other near-duplicates met on the way, restated rather than deleted:
+- B4's `nrComplexPlaces_eq_one` is now S41's.
+- `discr_twelve` (§7.12) names S69's `discr_Kz` as its case `K = CyclotomicField 12 ℚ`. S69's file is not a module,
+  so S75's files cannot import it.
+- S62's `IdealSum.lean` is used as it stands by B1 (§7.11), with no second copy.
+- Joining S69's Rankin–Selberg functional equation to §7.10's is link B3 (§8 item 5).
 
 ## 8. Open items and questions for the owner
 

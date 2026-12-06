@@ -3114,7 +3114,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The Dirichlet explicit formula is the ray class formula of 1.92 at `K = ℚ`: the ray completion is `N^{s/2}Λ(χ, s)`
     and `Σ_{N𝔞 = n} ψ(𝔞)Λ(𝔞) = χ(n)Λ(n)`. With the class group case (conductor `1`) the three formulas are one.
   - S42's Epstein continuation `Σ_c χ(c)ζ(s, c)` is TauCeti's Hecke `L(s, χ)` off `s = 1`, so §7.9's formula is a sum
-    over its zeros.
+    over its zeros. Their completions agree too, `ξ_χ = 2 Σ_c χ(c) ξ(s, c)`: S42's `ξ(1 − s) = ξ(s)` (planar
+    rotation) and Hecke's `ξ_χ(1 − s) = W(χ) ξ_{χ⁻¹}(s)` (TauCeti's dual lattices) are one equation,
+    `W(χ) ξ_{χ⁻¹} = ξ_χ` (account §7.14, `ClassEpsteinLink.lean`, cd35002).
   - One complex place is one even and one odd real place in the archimedean kernel (digamma duplication). With
     `d = 144 = 1·4·3·12` and Kuroda-type additivity of `−L′/L`, the zero side of `ζ_{ℚ(ζ₁₂)}` is the sum of those of
     `ζ`, `L(χ₋₄)`, `L(χ₋₃)`, `L(χ₁₂)`: the zeros of `ξ_{ℚ(ζ₁₂)}` are those of the four `ξ(χ)`, with multiplicity, as
