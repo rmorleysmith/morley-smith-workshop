@@ -655,7 +655,9 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   `M`. At Bolza's `Ω` the symmetry group fixes the surface, so `|θ[δ](Ω)|` is constant on its
   orbits of even spin structures, six and four, and the two values differ. The fourth powers of the
   two values are in ratio exactly `2`, and the D'Hoker–Phong denominator `Ψ₁₀ = ∏ θ[δ]²` has
-  `Ψ₁₀(Ω)² = −θ[00; 00](Ω)⁴⁰/16` (§8.24).
+  `Ψ₁₀(Ω)² = −θ[00; 00](Ω)⁴⁰/16` (§8.24). The chiral values carry their phases too (§8.25):
+  each `θ[δ](Ω)` is `θ[00; 00](Ω)` times `1`, `e^{πi/4}` or `2^{−1/4}` times an eighth or
+  sixteenth root of unity, which are the phases a GSO sum at this surface would weigh.
 - **Physics** (`[memory]`). `θ[δ](Ω)` is the δ-dependent part of the chiral fermion partition
   function (A33). Under `Sp₄(ℤ)` the spin structures are permuted and each `θ[δ]` picks up
   `det(CΩ + D)^{1/2}` times an eighth root of unity; summing over spin structures with the right

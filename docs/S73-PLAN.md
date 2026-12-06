@@ -2881,5 +2881,99 @@ before the Lean (all ten agree); `(−2⁻¹⁴ ∏ θ_m²)²` and `−2⁻³² 
 
 **Next (proposal, not agreed).**
 - The law for `θ²`, with fourth roots of unity, to prove the equal values within the orbits.
+  Taken on 6 Dec 2026: §8.25.
+- `m = 5, 6, 7, 15` over `ℤ[√−m]` (§8.20's third proposal).
+- `Stab(Ω)` on the six branch points, read from `H^{1,0}` (§8.21's third proposal).
+
+### 8.25 The ten values: `θ_m(Ω)` as `θ[00; 00](Ω)` times an eighth root (6 Dec 2026)
+
+The owner chose on 6 Dec 2026 to prove the equal values by the law for `θ²` (the first proposal
+of §8.24).
+
+**Scan (6 Dec 2026, listed).** octo (Mathlib, local; "theta function with characteristic
+transformation formula eighth root of unity", "square of theta constant under symplectic
+transformation"): `jacobiTheta_S_smul`, `jacobiTheta_T_sq_smul`,
+`ModularForm.eta_comp_eq_csqrt_I_inv`, `ZMod.χ₈`, `SymplecticGroup.mem_iff'`; nothing in genus
+two. TauCeti at `0ebf08e`: the theta
+directories `Analysis/Complex/Theta`, `NumberTheory/ModularForms/JacobiTheta` and `ThetaSeries`
+are genus one or lattice theta series; of the two files that mention `SiegelUpperHalfSpace`,
+neither mentions theta. So the law for `θ²` with characteristics is built here, from §8.23's
+generators.
+
+**The route.** Squaring keeps more than the fourth power does. `θ[m]²` still depends only on
+`m mod 2`, and `((−iτ)^{1/2})² = −iτ` has no branch, so each generator acts on `θ²` by a power of
+`i` times `det(CΩ + D)`. At Bolza's point this gives `θ_i² = i^{e_i} θ_{pB i}²`. Each such
+relation leaves a sign, and one inequality per relation fixes it: the value lies within its
+leading term's own length of that term, and the leading terms point in known directions.
+
+**`S73/BolzaThetaValues.lean`.**
+- *Powers of `i`.* `cexp_int_mul` (`e^{nz} = (e^z)ⁿ` for `n ∈ ℤ`), `cexp_int_mul_half_pi_I`
+  (`e^{nπi/2} = iⁿ`), `I_zpow_emod` (`iⁿ = i^{n mod 4}`).
+- *`θ²` mod 2.* **`th2_congr`**: the phase `e^{πi a·k}` of `θ₂_add_two_right` squares to `1`.
+- *The law for `θ²`.* `Cov2 M k σ`: `θ[m]²(M · Ω) = i^{k(m)} det(CΩ + D) θ[σ m]²(Ω)`;
+  **`Cov2.mul`** (exponents add along words, `kmul`). `cov2_transl`:
+  `k = −(pa₁² + 2ra₁a₂ + sa₂² + 2pa₁ + 2sa₂)`, `det = 1`; `cov2_rot` (with `det V = d = ±1`):
+  `k = 1 − d`, `det = d`; `cov2_J1`: `k = 3 + 2a₁b₁`, `det = τ₁₁`.
+- *Bolza.* `kB`, `cov2_bolza`; `kB_evenZ` (by `decide`): `kB + 2 ≡ e_i mod 4` with
+  `e = (0, 3, 0, 3, 0, 0, 3, 0, 1, 2)` on `evenChar`; **`θv_sq_pB`: `θ_i(Ω)² = i^{e_i}
+  θ_{pB i}(Ω)²`**.
+- *Leading terms.* `ℓ10_eq`: `case₁₀`'s leading term is `2e^{−πy/4} e^{πi/12}` for every `d` (the
+  two `d`-phases cancel); `ℓ11_eq`: `case₁₁`'s is `2e^{−πy/4} e^{πi/3}`. `near₁₀`, `near₁₁`:
+  `‖θ − ℓ‖ < ‖ℓ‖` at `a = (1, 0)` and `a = (1, 1)`; `near_three`: `‖θ[00; 11] − 1‖ ≤ 0.4038`
+  (`P − Q` with `‖P − 1‖ ≤ 0.1654`, `‖Q‖ ≤ 0.2384`).
+- *The sign test.* **`ne_neg_of_near`**: if `‖x − ℓ‖ < ‖ℓ‖` and `Re(y ℓ̄) ≥ 0` then `x ≠ −y`
+  (`|y + ℓ|² = |y|² + |ℓ|² + 2 Re(y ℓ̄)`); `re_mul_nonneg`: `Re(y w) ≥ 0` when `‖y − 1‖ ≤ ρ` and
+  `ρ ‖w‖ ≤ Re w`; `re_ge_of_polar`: for `w = r e^{iφ}` this is `ρ ≤ cos φ`.
+- *Results.* **`θv_values`**, with `ζ = e^{πi/4}`:
+  `θ[00; 10] = θ[00; 01] = θ[10; 01] = θ[01; 10] = θ[00; 00]`, `θ[11; 00] = ζ θ[00; 00]`,
+  `θ[10; 00] = θ[01; 00] = ζ θ[00; 11]`, `θ[11; 11] = i θ[00; 11]`, and
+  `2 θ[00; 11]² = (1 − i) θ[00; 00]²` (from the split's `θ[11; 00]² − θ[11; 11]² = θ[00; 00]² −
+  θ[00; 11]²`, with no case analysis). **`θv_three`: `θ[00; 11](Ω) = κ θ[00; 00](Ω)`**,
+  `κ = 2^{−1/4} e^{−πi/8}` (`κ_sq`: `2κ² = 1 − i`).
+
+In each row `y = c·b` with `b = θ₀₀` or `θ[00; 11]`, `w = c ℓ̄ = r e^{iφ}`, and `‖b − 1‖ ≤ ρ`.
+
+| relation | leading term `ℓ` | `φ` | `ρ` | `ρ ≤ cos φ` |
+|---|---|---|---|---|
+| `θ[00; 10] = θ[00; 00]` | `1` | `0` | `1/2` | `1/2 ≤ 1` |
+| `θ[10; 01] = θ[00; 00]` | `2e^{−πy/4} e^{πi/12}` | `−π/12` | `1/2` | `cos(π/3) ≤ cos(π/12)` |
+| `θ[11; 00] = ζ θ[00; 00]` | `2e^{−πy/4} e^{πi/3}` | `−π/12` | `1/2` | `cos(π/3) ≤ cos(π/12)` |
+| `θ[10; 00] = ζ θ[00; 11]` | `2e^{−πy/4} e^{πi/12}` | `π/6` | `0.4038` | `0.4038 ≤ √3/2` |
+| `θ[11; 11] = i θ[00; 11]` | `2e^{−πy/4} e^{πi/3}` | `π/6` | `0.4038` | `0.4038 ≤ √3/2` |
+| `θ[00; 11] = κ θ[00; 00]` | `1` | `−π/8` | `1/2` | `cos(π/3) ≤ cos(π/8)` |
+
+The exact relations `θ[00; 01] = θ[00; 10]`, `θ[01; 00] = θ[10; 00]` and `θ[01; 10] = θ[10; 01]`
+are §8.24's swap `θv_pS`.
+
+**Script** (`[script]`, mpmath at 40 digits). `e_i` from the word, both by exact bookkeeping
+and from `θ_i²/θ_{pB i}²` numerically (`1, −i, 1, −i, 1, 1, −i, 1, i, −1`). The five relations
+hold to `10⁻⁴⁰`, and `κ θ[00; 00](Ω) ≈ 0.84565 − 0.26879 i` is §8.22's `θ[00; 11](Ω)`.
+
+**Reading.**
+- *One number.* Every even theta constant at `Ω` is `θ[00; 00](Ω)` times `1` (five times),
+  `e^{πi/4}`, or `2^{−1/4}` times `e^{−πi/8}`, `e^{πi/8}` (twice), `e^{3πi/8}`. The six have
+  `|θ| = |θ₀₀|`, the four `|θ| = 2^{−1/4}|θ₀₀|`; §8.24's fourth powers are the fourth powers of
+  these constants.
+- *Eighth roots, not fourth.* The law for `θ²` only reaches `i^k`; the values carry `ζ = e^{πi/4}`
+  and `e^{πi/8}`, the eighth and sixteenth roots that the full law for `θ` (Igusa's `κ(M)`)
+  would carry. Here they come from square roots of `i` and `(1 − i)/2`, with the branch fixed by
+  inequalities instead of by the multiplier.
+- *Genus one.* At `τ = i`: `θ₂(i) = θ₄(i) = 2^{−1/4} θ₃(i)` `[hand]`, the same `2^{−1/4}`
+  between the orbit of `θ₃` and the orbit of `θ₂, θ₄` under `S`.
+
+**Links that reached classical results.**
+- The theta transformation formula for `θ²` with characteristics (Igusa 1964, Mumford's Tata
+  lectures `[memory]`), made explicit for translations, rotations and the partial inversion.
+- The values of the ten even theta constants at Bolza's point up to one common factor, which
+  Thomae's formula gives up to sign by hand (`[memory]`); reached here with the signs.
+- `2^{−1/4}` between the two orbits, as `θ₂(i)/θ₃(i)` in genus one (`[memory]`).
+
+**Not done.**
+- `θ[00; 00](Ω)` itself (Chowla–Selberg), hence `χ₁₀(Ω)` exactly.
+- The full law for `θ` with Igusa's eighth root `κ(M)`; here only its square.
+
+**Next (proposal, not agreed).**
+- `θ₀₀(Ω)` by Chowla–Selberg over `ℚ(√−2)`: Bolza's Jacobian is built from `E_{√−2}` (§8.19),
+  so `θ₀₀(Ω)²` is expected to be a period of `E_{√−2}` times an algebraic number.
 - `m = 5, 6, 7, 15` over `ℤ[√−m]` (§8.20's third proposal).
 - `Stab(Ω)` on the six branch points, read from `H^{1,0}` (§8.21's third proposal).

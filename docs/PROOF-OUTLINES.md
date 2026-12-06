@@ -7901,6 +7901,38 @@ Done in Lean: all of the above, named in STRUCTURES 1.77.
 
 Done in Lean: all of the above, named in STRUCTURES 1.78.
 
+## S73 round 12: the ten values at `Ω` (6 Dec 2026)
+
+`S73/BolzaThetaValues.lean`; S73-PLAN §8.25, STRUCTURES 1.80.
+
+1. **Powers of `i`.** `e^{nz} = (e^z)ⁿ` for `n ∈ ℤ` (`Int.negSucc` case by `exp_neg`), and
+   `e^{πi/2} = i` from `cos(π/2) = 0`, `sin(π/2) = 1`. `iⁿ = i^{n mod 4}` by writing
+   `n = n mod 4 + 4q` (`omega`) and `i⁴ = 1`.
+2. **Mod 2.** As in round 11, with `e^{2πi a·k} = 1` for the square.
+3. **Generators.** Round 10's laws squared (`mul_pow`). Translations: `e^{2iφ}` is
+   `e^{−πiN/2} = i^{−N}` (`push_cast`, `ring` in the exponent). Rotations: `θ²` unchanged and
+   `det Q = det V = d`; `i^{1−d} d = 1` for `d = ±1` from `det V · det U = 1`. `J₁`:
+   `((−iτ)^{1/2})² = −iτ` (`cpow_nat_mul`, `cpow_one`), `e^{πia₁b₁/2}` squared is `i^{2a₁b₁}`,
+   and `−i = i³`.
+4. **Composition.** As round 11, with `zpow_add₀ I_ne_zero` in place of a product of signs.
+   `kB` is the nested `kmul` of the word; `kB_evenZ` checks `kB + 2 ≡ e_i mod 4` by `decide`
+   (the `+ 2` is `det(CΩ + D) = −1 = i²`).
+5. **Leading terms.** The two `thTerm`s multiply to one exponential (`exp_add`); its exponent is
+   `−πy/4 + πi/12` (or `πi/3`), by `linear_combination` with `I_sq` after unfolding `α₀, β₀, yB`.
+   The `d`-phases cancel because `case₁₀` pairs `d` with `−d`.
+6. **The sign test.** `|y + ℓ|² = |y|² + |ℓ|² + 2 Re(y ℓ̄)` (`normSq_add`), so `x = −y` would give
+   `‖x − ℓ‖ ≥ ‖ℓ‖`. `Re(y w) = Re w + Re((y − 1)w) ≥ Re w − ρ‖w‖` (`abs_re_le_norm`). For
+   `w = r e^{iφ}`, `Re w = r cos φ` (`exp_ofReal_mul_I_re`) and `‖w‖ = r`.
+7. **Angles.** `conj(r e^{iφ}) = r e^{−iφ}` (`exp_conj`), `e^{iφ} · r e^{iψ} = r e^{i(φ+ψ)}`,
+   `i = e^{iπ/2}`. `cos(π/3) ≤ cos(π/12), cos(π/8)` by `cos_le_cos_of_nonneg_of_le_pi`;
+   `0.4038 ≤ √3/2` by `nlinarith` on `sq_sqrt`.
+8. **Values.** `sq_eq_sq_iff_eq_or_eq_neg`, the `−` case excluded by the test. `θ[00; 01]`,
+   `θ[01; 00]`, `θ[01; 10]` by the swap. `2θ[00; 11]² = (1 − i)θ[00; 00]²` by `linear_combination`
+   from the split's `θ[11; 00]² − θ[11; 11]² = θ[00; 00]² − θ[00; 11]²` with `ζ² = i`.
+   `κ = e^{−πi/8}/√√2`: `2κ² = 1 − i` from `cos(π/4) = sin(π/4) = √2/2` and `field_simp`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.80.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

@@ -2370,7 +2370,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `Cov4`, `Cov4.mul`, `cov4_transl`, `cov4_rot`, `cov4_J1`, `cov4_bolza`, `εB_evenZ`,
   `det_siegelFactor_bolzaSymp`, `θv_pB`, `θv_pS`, `θv_split`, `quartic_two_cases`,
   `im_mul_conj_neg`, `sq_ne_of_im_neg`, `θv_zero_pow_four`, `θv_pow_four_table`,
-  `thetaAbs_six_four`, `thetaChi10_sq`.
+  `thetaAbs_six_four`, `thetaChi10_sq`. The values themselves (not only fourth powers): 1.80.
 - **Statement.**
   - For integer characteristics, `θ[m]⁴(M · Ω) = ±det(CΩ + D)² θ[σ m]⁴(Ω)` for translations,
     rotations and `J₁`, with explicit signs; signs and factors compose along words.
@@ -2423,6 +2423,31 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     form (account §7.5, not built).
   - *Witt families*: `zeroSide_eq_of_riesz` needs only a Riesz formula. For `ζ_X` of a cellular `X` the twist of 1.76
     moves the strip, so the generic step would need a shifted strip (`j < Re ρ < j + 1`).
+
+### 1.80 The ten theta values at Bolza's `Ω`: one number times eighth roots (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/BolzaThetaValues.lean` (S73-PLAN §8.25): `th2_congr`,
+  `Cov2`, `Cov2.mul`, `cov2_transl`, `cov2_rot`, `cov2_J1`, `cov2_bolza`, `kB_evenZ`,
+  `θv_sq_pB`, `ℓ10_eq`, `ℓ11_eq`, `ne_neg_of_near`, `re_mul_nonneg`, `re_ge_of_polar`,
+  `θv_values`, `κ_sq`, `θv_three`.
+- **Statement.**
+  - For integer characteristics, `θ[m]²(M · Ω) = i^{k(m)} det(CΩ + D) θ[σ m]²(Ω)` for
+    translations, rotations and `J₁`, with explicit exponents that add along words.
+  - At Bolza's `Ω`, with `ζ = e^{πi/4}` and `κ = 2^{−1/4} e^{−πi/8}`:
+    `θ[00; 10] = θ[00; 01] = θ[10; 01] = θ[01; 10] = θ[00; 00]`, `θ[11; 00] = ζ θ[00; 00]`,
+    `θ[00; 11] = κ θ[00; 00]`, `θ[10; 00] = θ[01; 00] = ζκ θ[00; 00]`,
+    `θ[11; 11] = iκ θ[00; 00]`.
+  - The sign test: `‖x − ℓ‖ < ‖ℓ‖` and `Re(y ℓ̄) ≥ 0` exclude `x = −y`.
+- **Classical link.** The values of the ten even theta constants at Bolza's point up to a common
+  factor; Thomae's formula `[memory]` gives them up to sign from the branch points. Our links
+  reach them with the signs, from the law for `θ²` (Igusa 1964 `[memory]`, made explicit), the
+  split and six inequalities. `2^{−1/4}` between the orbits is genus one's `θ₂(i)/θ₃(i)`.
+- **Could parallel.**
+  - *Igusa's eighth root `κ(M)`*: the full law for `θ` carries an eighth root of unity; here its
+    square is exact and the root is fixed by inequalities at one point. The same test could fix
+    `κ(M)` for `M ∈ Stab(Ω)` from the values.
+  - *Chowla–Selberg*: one transcendental number `θ₀₀(Ω)` remains; the CM by `ℤ[√−2]`
+    (S73-PLAN §8.19) is the route to it.
 
 ## 2. Index of earlier key facts
 
