@@ -2260,6 +2260,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     The Selmer group of `κ(ψ)` that is zero at every place of `S` has `ℓ^{v_ℓ(r)} = 1` element. The one strict at `ℓ`
     and free at `q` has `ℓ^{v_ℓ((q⁴ − 1) r)} = ℓ`. Every nonzero class of the second restricts nonzero to `q`, so the
     Ribet class of `ρ_f` is ramified at its level.
+  - (`H¹`, primitive part nonzero; S74 §3m, `RibetDelta.lean`, 2405d8b) For `Δ` mod 691, with `ζ(−11) = 691/32760`, the
+    Ribet class of `ρ_Δ` is a nonzero class of `H¹(G_{ℚ,{691}}, k(ω⁻¹¹))` that is zero at 691. So `#Sel ≥ 691^{v₆₉₁}`.
+    Read backwards, Herbrand's step gives a nonzero `ω⁻¹¹`-part of `Hom(Cl(ℚ(μ₆₉₁)), k)`. That is Ribet's theorem at
+    691, and the Stickelberger scalar vanishes there.
   - (`H⁰`) For `E_i × E_i` over `ℚ`, the Galois-fixed part of the `ℓ`-adic realisation of `NS` has rank 3. That is the
     order of the pole of `L(H², s)` at `s = 2` (S62, 1.71).
 - **The reading.** These are one conjecture read in two degrees. For a Galois representation `V`:
@@ -2273,7 +2277,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Poles and cycles: Tate (1965).
   - The order formula: Bloch–Kato (1990, Tamagawa numbers); Mazur–Wiles (1984): the `ω^{1−k}`-part of the class
     group of `ℚ(μ_ℓ)` and the `ℓ`-part of `ζ(1 − k)`.
-  - Its two directions: Herbrand (1932) and Ribet (1976).
+  - Its two directions: Herbrand (1932) and Ribet (1976); `Δ` mod 691 is Ribet's example, from Ramanujan's (1916)
+    congruence.
   - Euler factors at relaxed places: Greenberg's imprimitive Selmer groups `[memory]`.
   - The congruence `q^k ≡ 1`: Billerey–Menares.
 
@@ -2283,8 +2288,12 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   (Ribet 1976, prime level) from `NewformRep`, without Fontaine–Laffaille.
 - **Could parallel.**
   - *Weight `k`*: the same template for even `k`, `ℓ > k + 1`, a prime `q` with `q^k ≡ 1` and `ℓ ∤ B_k`, once a
-    Kummer line exists. Where `ℓ ∣ B_k` the primitive group is nonzero and Ribet's converse enters; the first case is
-    `k = 12`, `ℓ = 691`, `ζ(−11) = 691/32760`.
+    Kummer line exists. Where `ℓ ∣ B_k` the primitive group is nonzero and Ribet's converse enters. Done for
+    `k = 12`, `ℓ = 691` (lower bound). Next in line: `k = 16`, `ℓ = 3617` (`B₁₆ = −3617/510`), and `k = 18`,
+    `ℓ = 43867` (`B₁₈ = 43867/798`). They need the congruences of the level-one cusp forms `ΔE₄` and `ΔE₆` with
+    `E₁₆` and `E₁₈`.
+  - *The upper bound*: `#Sel ≤ 691` needs Mazur–Wiles or an Euler system (cyclotomic units, Thaine–Kolyvagin–Rubin).
+    Neither is in the libraries.
   - *Degree two*: Bloch–Kato at the edge `s = 2` for `H²(E_i × E_i)`, where `H⁰ ≠ 0`, puts the Tate classes into the
     leading term through a regulator. S62's pole and S75's realisation would be the inputs; `E_ρ × E_ρ` likewise.
   - *The split*: in both degrees the arithmetic sits in a cross term. For the Tate classes it is `Γ_i` in `End(E)`; for

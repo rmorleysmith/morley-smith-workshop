@@ -8154,7 +8154,21 @@ Done in Lean: all of the above, named in STRUCTURES 1.77.
     `natGenerator_injective`, and `natGen w = ℓ` from `strictAtCond`), which has one element (71), so
     `AddSubgroup.eq_bot_of_card_eq`. For `ρ_f`: §3k's class spans `Sel_strict`, so it lies in it
     (`hsel ▸ AddSubgroup.mem_zmultiples _`).
+74. **`ζ(−11)` and Ramanujan at primes** (`RibetDelta.lean`). `riemannZeta_neg_ofNat_eq_bernoulli 11` with TauCeti's
+    `bernoulli_twelve`, `push_cast`, `norm_num`. `σ₁₁(q) = 1 + q¹¹` by `sigma_apply_prime_pow` at `q¹` and
+    `Finset.sum_range_succ`. Then `CharP.intCast_eq_intCast` turns `ramanujanTau_congr` into an equality in `k`.
+75. **The class of `ρ_Δ`** (`NewformRep.ribet_class_delta`). As (68): `exists_eisensteinLattice` with (74),
+    `obtain rfl := eq_extChar_of_cycloPow (j := 11)` (`11 + 679 = 690`), and `ribet_class_mem_selmerH1` with
+    `strictAtCond S 691 τ` (ordinary line at 691, `⊤` elsewhere). Use `have` before `obtain`.
+76. **Lower bound and class group** (`NewformRep.le_natCard_selmerH1_delta`, `NewformRep.ribet_delta_classGroup`).
+    `addOrderOf_eq_prime` with `nsmul_H1_charMod_eq_zero`, `Nat.card_zmultiples`, `AddSubgroup.card_le_of_le`
+    `(zmultiples_le.2 _)`. For the class group, `exists_classGroup_hom_ne_zero_of_locallyTrivial`: the set-up of
+    `natCard_selmerH1_le_cycloPow` (`F₀`, `χ`, `hinfl`, `hδ` from `−1`, `hF₀S`), then `by_contra`, `push Not`, and
+    `H1_eq_zero_of_locallyTrivial` with `hHerb` from the negation.
 - Pitfalls:
+  - `galEquivZMod` needs `open IsCyclotomicExtension.Rat`; `push_neg` is deprecated (`push Not`).
+  - The Stickelberger scalar at `ℓ = 691` (690 terms, `a⁶⁷⁹`) takes about three minutes by `decide +kernel`; keep such
+    checks in their own file.
   - `exact_mod_cast` does not move `(120 : ℂ)⁻¹` to `ℚ`; `Rat.cast_injective (α := ℂ) (by rw [hr, …]; simp)` does.
   - `padicValNat.mul`, `padicValNat_self`, `padicValNat.eq_zero_of_not_dvd` are deprecated here (`padicValNat` is
     `multiplicity`); `padicValRat.mul`/`.self` with `multiplicity_eq_zero_of_not_dvd` work.

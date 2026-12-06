@@ -652,9 +652,50 @@ are read off `ζ(1 − k) = ζ(−3) = 1/120` (`k = 4`, `ψ = ω^{1−k} = ω⁻
   - The primitive part is trivial because `ℓ ∤ B₄` for `ℓ ≥ 7` (Herbrand). The whole `ℓ` comes from the Euler factor at
     `q`, that is, from the congruence `q⁴ ≡ 1` (Billerey–Menares' condition, §3a).
   - Where `ℓ ∣ B_k` the primitive part is nonzero, and Ribet's converse (1976) is needed. Example: `k = 12`,
-    `ℓ = 691`, `ζ(−11) = 691/32760`.
+    `ℓ = 691`, `ζ(−11) = 691/32760` (done, §3m).
   - The degree-zero companion is S75's Tate classes: Galois-fixed classes, rank equal to a pole order. The pairing of the
     two is STRUCTURES 1.75.
+
+## 3m. `Δ` modulo 691: the primitive part nonzero. Done 6 Dec 2026
+
+In `GaloisSelmer/RibetDelta.lean` (2405d8b) and `GaloisSelmer/StickelbergerSixNineOne.lean` (42322ec), standard
+axioms, no `sorry`. In weight 4 (§3l) the primitive Selmer group is zero and the `ℓ` comes from the Euler factor at the
+level. `Δ` has level 1 and no such factor, and the `ℓ` sits in the value itself: `ζ(−11) = −B₁₂/12 = 691/32760`. This is
+Ribet's own example (1976).
+
+- **(D1) The value** (`eq_of_cast_eq_riemannZeta_neg_eleven`, `padicValRat_six_nine_one_zeta`). TauCeti's
+  `bernoulli_twelve` and Mathlib's `riemannZeta_neg_ofNat_eq_bernoulli` give `ζ(−11) = 691/32760`, so `v₆₉₁ = 1`.
+- **(D2) The inputs are true** (`ramanujanTau_prime_residue`, `ramanujanTau_six_nine_one_modEq`).
+  - Ramanujan's congruence `τ(q) ≡ σ₁₁(q) = 1 + q¹¹ (mod 691)` (corpus, `ramanujanTau_congr`) is the `NewformRep`
+    hypothesis `ā_q = 1 + q^{w−1}` for `w = 12`, `Sf = {691}`.
+  - `τ(691) ≡ 1 (mod 691)` witnesses that `Δ` is ordinary at 691. The ordinary character reduces to `ω¹¹ ≠ 1` on
+    inertia, since `690 ∤ 11`.
+- **(D3) The class** (`NewformRep.ribet_class_delta`). Take `R : NewformRep ϖ 691 τ 12 {691} S` and
+  `ψ = ω⁶⁷⁹ = ω⁻¹¹`. A lattice of `ρ_Δ` gives a cocycle `z = extFun σ` with `[z] ≠ 0` in `H¹(G_{ℚ,S}, k(ψ))`, lying in
+  the Selmer group strict at 691. When `S` is the places over 691, that is the Selmer group zero on `S`.
+  - The route is §3k's: `exists_eisensteinLattice`, then `eq_extChar_of_cycloPow` (`j = 11`, `j′ = 679`), then
+    `ribet_class_mem_selmerH1` with the ordinary line at 691.
+  - The theorem needs no hypothesis on `S`.
+- **(D4) Lower bound** (`NewformRep.le_natCard_selmerH1_delta`): `691^{v₆₉₁(ζ(−11))} = 691 ≤ #Sel`. The Ribet class
+  spans a line of 691 elements inside it.
+  - Equality is Mazur–Wiles: the `ω⁻¹¹`-part of `Cl(ℚ(μ₆₉₁))` has order 691 `[memory]`. It is not in Lean.
+  - The Herbrand bound of §3g is not available here, by (D6).
+- **(D5) The class group** (`exists_classGroup_hom_ne_zero_of_locallyTrivial`, `NewformRep.ribet_delta_classGroup`).
+  This is Herbrand's step read backwards.
+  - In general: for `ℓ > 2` and `j` odd, a nonzero class of `H¹(G_{ℚ,S}, κ(ω^j))` that is zero at every place of `S`
+    gives a nonzero map `Cl(ℚ(μ_ℓ)) → κ` that is `ω^j`-equivariant.
+  - For `Δ`: `Hom(Cl(ℚ(μ₆₉₁)), k)` has a nonzero `ω⁻¹¹`-part. This is Ribet's theorem at 691, `A(ω⁶⁷⁹) ≠ 0`, from the
+    fields of `NewformRep` alone.
+- **(D6) Herbrand's route is closed** (`stickelbergerScalar_sixNineOne_sixSevenNine`). The Stickelberger scalar of
+  `ω⁶⁷⁹` at `b = 2` is `0` mod 691 (a kernel check of about three minutes), as `691 ∣ B₁₂` requires. So §3g gives no bound
+  here, and the class comes from the cusp form.
+- **Both halves on the same Selmer groups.**
+  - When the Stickelberger scalar is a unit (`ℓ ∤ B_k` in the examples), the primitive group is zero (§3g, §3l).
+  - When `ℓ ∣ B_k`, the cusp form congruent to `E_k` gives a nonzero class (this section).
+  - These are the two directions of Herbrand–Ribet, for `(13, 4)`, `(61, 4)` and `(691, 12)`.
+- **Not in Lean.**
+  - A `NewformRep` for `Δ`. That is the classical theorem: Deligne's `ρ_Δ`, irreducibility, ordinarity at 691.
+  - The upper bound `#Sel ≤ 691` (Mazur–Wiles, or Thaine–Kolyvagin–Rubin by cyclotomic units).
 
 ## 4. Still open in step 3
 
@@ -762,3 +803,6 @@ The full PaperLib record for these walls (5 Dec 2026, both scans, absences liste
   Stickelberger, one place is relaxed, and neither Poitou–Tate nor Iwasawa theory is used. It also reaches the
   ramification at the level of the class of `ρ_f` (Ribet 1976 at prime level) from `NewformRep`, without
   Fontaine–Laffaille.
+- `Δ` mod 691 (§3m): Ramanujan (1916) for the congruence; Ribet (1976) for the construction and `A(ω^{1−k}) ≠ 0` when
+  `ℓ ∣ B_k`, with `Δ` mod 691 as his first example; Mazur–Wiles (1984) for the order. Our link reaches Ribet's theorem at
+  691 from `NewformRep`, through Herbrand's step read backwards on TauCeti's Artin map.
