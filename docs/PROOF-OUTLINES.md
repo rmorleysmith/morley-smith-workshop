@@ -8154,7 +8154,8 @@ Done in Lean: all of the above, named in STRUCTURES 1.80.
     (`exists_pow_eq_of_forall_fixed`), against independence; then `natCard_selmerH1_eq_of_mem`, `addOrderOf_eq_prime`,
     `Nat.card_zmultiples`, `AddSubgroup.eq_of_le_of_card_ge`.
 62. **Examples** (`KummerLineData.lean`). `thirteen_line_lists` by one `decide +kernel` (2 s);
-    `sixtyOne_line_lists` from `sixtyOne_lKummer₁`, `sixtyOne_lKummer₂` (about 80 s each) and a final check.
+    `sixtyOne_line_lists` from `sixtyOne_lKummer₁`, `sixtyOne_lKummer₂` and a final check. Each Kummer product is
+    proved from twelve block theorems of five factors (step 78).
     `exists_kummerW_mul_pow_eq` at `t = ζ`, `push_cast; ring` for `169 = 13²`.
 63. **The Ribet class on the line** (`RibetKummerLine.lean`). `zmultiples_eq_and_exists_nsmul_of_mem`: from
     `Nat.card_zmultiples`, `addOrderOf g = ℓ`; write `z = m • g`, so `ℓ • z = 0` (`smul_comm`,
@@ -8235,10 +8236,17 @@ Done in Lean: all of the above, named in STRUCTURES 1.80.
     from `Int.induction_on` (the inverse via `inv_mul_cancel`), and `conj_zpow` moves `F` inside. `hspan` holds with
     `b = 1`: `single 0 1 1 = (1 1; 0 1) − 1`. `ψ(F) = q̄⁻¹ ≠ q̄` follows from `q̄² ≠ 1`. For `ℤ_[5]`, decide in `ZMod 5`
     through `PadicInt.residueField`.
+78. **Kernel checks in blocks** (`KummerLineData.lean`, `lKummerFrom_of_blocks`). The kernel's memory for one
+    `decide +kernel` grows with the work (about 0.5 GB per Kummer factor at `ℓ = 61`) and is freed only between
+    declarations. Write the product as `lKummerFrom … s n init` (`foldr` over `List.range' s n`), split it by
+    `List.range'_append_1` and `List.foldr_append`, store the partial products as data (computed by a Python replica
+    of the list functions), and prove each five-factor block as its own theorem; a descending induction joins them,
+    and a `match` on `k < 12` hands it the twelve block theorems.
 - Pitfalls:
   - `galEquivZMod` needs `open IsCyclotomicExtension.Rat`; `push_neg` is deprecated (`push Not`).
-  - The Stickelberger scalar at `ℓ = 691` (690 terms, `a⁶⁷⁹`) takes about three minutes by `decide +kernel`; keep such
-    checks in their own file.
+  - The Stickelberger scalar at `ℓ = 691` over `(ZMod 691)ˣ` took three minutes and more than 16 GB by `decide +kernel`
+    (the units' `Fintype` and `a⁶⁷⁹` by repeated products). Moved to `ℕ` first (`a⁻⁶⁷⁹ = a¹¹`, `Finset.sum_bij'` to
+    `univ.erase 0`, `Finset.sum_erase`, `Fin.sum_univ_eq_sum_range`, `ZMod.natCast_eq_zero_iff`) it takes a second.
   - `exact_mod_cast` does not move `(120 : ℂ)⁻¹` to `ℚ`; `Rat.cast_injective (α := ℂ) (by rw [hr, …]; simp)` does.
   - `padicValNat.mul`, `padicValNat_self`, `padicValNat.eq_zero_of_not_dvd` are deprecated here (`padicValNat` is
     `multiplicity`); `padicValRat.mul`/`.self` with `multiplicity_eq_zero_of_not_dvd` work.

@@ -528,7 +528,9 @@ line is now named.
   (`lMulMod`, `lPow`, `lKummer`); evaluation lemmas (`lEval_lKummer`, `kummerW_eq_prod_range'`) turn the list identity
   into the ring identity in any ring with `tˡ = 1`, `ℓ² = 0` (`kummerW_mul_pow_eq_of_lists`), and then over
   `ℤ[X] ⧸ (Xˡ − 1, ℓ²)` into an identity with an integer polynomial `r` (`exists_kummerW_mul_pow_eq`). The `ℓ = 13`
-  check takes 2 s; the `ℓ = 61` check is split into its two Kummer products (about 80 s each).
+  check takes 2 s. For `ℓ = 61` the two Kummer products are checked in twelve blocks of five factors each
+  (`lKummerFrom_of_blocks`), each block its own declaration: about 6 GB at peak, where one check of a whole product
+  needed about 30 GB.
 - **(L3) Local `ℓ`-th powers by norms** (`eq_of_norm_pow_sub_one_lt`). In an ultrametric field with a primitive `ℓ`-th
   root `ζ`, a norm-preserving automorphism `h` fixing `ζ` and `Vˡ`, with `‖Vˡ − 1‖ < ‖1 − ζ‖ˡ`, fixes `V`. Since
   `Vˡ − 1 = ∏ (V − ζⁱ)`, some `ζⁱ` is within `‖1 − ζ‖` of `V`; `h` fixes `ζⁱ` and keeps distances, so `hV = ζʲ V` is
@@ -694,7 +696,8 @@ Ribet's own example (1976).
   - For `Δ`: `Hom(Cl(ℚ(μ₆₉₁)), k)` has a nonzero `ω⁻¹¹`-part. This is Ribet's theorem at 691, `A(ω⁶⁷⁹) ≠ 0`, from the
     fields of `NewformRep` alone.
 - **(D6) Herbrand's route is closed** (`stickelbergerScalar_sixNineOne_sixSevenNine`). The Stickelberger scalar of
-  `ω⁶⁷⁹` at `b = 2` is `0` mod 691 (a kernel check of about three minutes), as `691 ∣ B₁₂` requires. So §3g gives no bound
+  `ω⁶⁷⁹` at `b = 2` is `0` mod 691, as `691 ∣ B₁₂` requires (`ω^{−679}(a) = a¹¹` moves the sum to `ℕ`, and the kernel
+  checks `691 ∣ ∑_{a < 691} ⌊2a/691⌋ a¹¹` in about a second). So §3g gives no bound
   here, and the class comes from the cusp form.
 - **Both halves on the same Selmer groups.**
   - When the Stickelberger scalar is a unit (`ℓ ∤ B_k` in the examples), the primitive group is zero (§3g, §3l).
