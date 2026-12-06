@@ -154,3 +154,12 @@ H1 and H3 are independent; H2 needs H1; H4 needs H2 and H3; H5 and H6 need H4.
   - For primitive `ψ`, with `rayGrossencharacter ψ := Grossencharacter.ofRayClassCharacter ψ.character`: weights
     agree, `P_w = 1` exactly on `S`, `ε = 1` exactly at conductor one, and
     `mellinConst = rayGammaFactor (r₁ − |S|) |S| r₂ (|d_K| N𝔣)` (`heckeClassSumKernel_hasMellin_rayGammaFactor`).
+- 6 Dec 2026: H2 done in `S75/HeckeKernelFE.lean`, for any `χ`, integral `𝔞` coprime to `𝔣`, one `y₀` and
+  `J = (y₀𝔣𝔡𝔞)⁻¹`:
+  - the kernel inversion `K_χ(𝔞, 1/u) = W u^k K_{χ⁻¹}(J, u)` on the same fundamental domain, at level `1`
+    (`heckeMellinKernel_inv`), with `k = 1/2 + Tr p/n` and
+    `W = (−i)^{Tr p} τ(χ, y₀) conj N(y₀^p) / (√N𝔣 |N(y₀^p)|)`, `|W| = 1` (`norm_heckeKernelRoot`);
+  - the pair `heckeKernelFEPair`; its `Λ(s/2 + q)` is H3's series on `Re s > 1`;
+  - `Λ(s/2 + q) = W Λ^∨((1 − s)/2 + q)`;
+  - when `ε(χ) = 0` (ramified, or `Tr p ≠ 0`): entire, of order one.
+  `W` depends on `(χ, y₀)` only, not on `𝔞`.
