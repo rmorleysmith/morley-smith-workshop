@@ -2103,6 +2103,38 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `Ω₁₂ = (−1 + i√2)/3` cannot be removed by `Sp₄(ℤ)`.
   - *S45 systole*: the same surface maximises the genus-two systole.
 
+### 1.70 The arithmetic zeta function as an Euler product of Witt vectors (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `Hub/ArithmeticZeta.lean`, `Hub/HasseWeilZeta.lean`,
+  `Hub/LambdaPurity.lean`, `S62/TatePole.lean` (parameterised section), `S62/GaloisFrobenius.lean`,
+  `Zeta12/GaloisFrobeniusRho.lean` (S75; account `docs/ZETA-TATE-CONSOLIDATION.md`).
+- **Statement.**
+  - A family `x_p ∈ W(R)` of big Witt vectors defines `arithmeticZeta x`, with Bell series
+    `∏ₙ (1 − x_{p,n}Xⁿ)⁻¹` at `p`. Witt addition goes to the Dirichlet product, the Teichmüller
+    vector `[pʲ]` to `ζ(s − j)`, and the ghost components are read off by the logarithmic
+    derivative: `(ζ_{−x} ⋆ ∂_p ζ_x)(pⁿ) = w_n(x_p)`. For a scheme over `ℤ` they are the point
+    counts over `𝔽_{pⁿ}`: `ℙⁿ`, `LG(N, 2N)`, `Spec 𝓞_K` (TauCeti's Dedekind coefficients), and an
+    elliptic curve, where `ζ(E, s) = ζ(s)ζ(s − 1)/L(E, s)` and the Bell series at good `p` is
+    TauCeti's `zetaFunction`.
+  - Purity is stable under `λᵏ`: if every eigenvalue of `z` has `|γ|² = q^w`, then those of `λᵏ z`
+    have `q^{kw}`. So Weil's RH for `E` gives local RH for `Hᵏ(Eⁿ) = λᵏ(n·H¹)`.
+  - The Tate pole: `ζ(s − w)ᵃ L(χ, s − w)ᵇ L(f, s)ᶜ` has a pole of order exactly `a` at
+    `s = w + 1` when `χ ≠ 1` and `f(it) > 0`.
+  - A genuine arithmetic Frobenius `σ ∈ Gal(K/ℚ)` acts on `√−1` by `χ₋₄(p)` and on a cube root of
+    unity by the `p`-th power, and sends the graph of `[ι]` to the graph of `[σι]`; this is the rule
+    `frobClass`, `frobClassRho` of S62 and Zeta12.
+- **Classical link.** Serre (1965) for `ζ_X(s) = ∏_x (1 − N(x)^{−s})⁻¹`; the dictionary between
+  zeta functions over `𝔽_q` and `Λ`-rings (Grothendieck; Ramachandran 2015) is what the Witt form
+  makes literal. Weil (1948) for the RH of curves; Deligne's weights for the stability under `λᵏ`.
+  Tate (1965) for the pole; Dirichlet for `L(χ, 1) ≠ 0`.
+- **Could parallel.**
+  - *Dirichlet derivations*: `∂_p` reads ghost components, as `D_log` reads `Λ` from `ζ`.
+  - *Central object*: every multiplicative function with Bell series of constant term 1 is
+    `arithmeticZeta` of the Witt family of its Bell series (`eq_arithmeticZeta`); for
+    `L(H²/ℚ(i))` by ideals that family's ghost components are the traces of the powers of Frobenius on `H²`.
+  - *The parity*: the sign of `[−1]` on `λᵏ` is the parity of S49; purity tracks weight, parity
+    tracks degree.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

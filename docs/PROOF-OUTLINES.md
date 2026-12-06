@@ -8101,3 +8101,41 @@ Done in Lean: all of the above, named in STRUCTURES 1.69.
     the subtype's `Pow` on `SeparableClosure ℚ`; matching them at `61` unfolds the power and hits `maxRecDepth` (13 is
     fine). Feed `exists_kummerClass` output to the generic theorem (variable `ℓ`) instead.
 
+
+## S75: zeta from point counts, purity under λ, one Tate pole (6 Dec 2026)
+
+Account `docs/ZETA-TATE-CONSOLIDATION.md`; STRUCTURES 1.70.
+
+1. **All-`n` modularity of 32a.** Both `E32Q.LFunction` and `n ↦ [qⁿ]η(4z)²η(8z)²` are
+   multiplicative; at `pᵉ` both satisfy the Hecke recursion with the same `a_p` (S56's prime-level
+   theorem), so `IsMultiplicative.eq_iff_eq_on_prime_powers` closes it.
+2. **Bad factor.** TauCeti's `localPolynomial_eq_of_not_hasGoodReduction` gives `1 − a_pT`; invert
+   the linear series (`coeff_invOfUnit_linear`) to get `a(pᵉ) = a_pᵉ`. At 11 count the points of
+   the reduction of 11a2 by `decide +kernel` (`card_curve11a2_eleven`): `a_11 = 1`.
+3. **Gluing at `ρ`.** `h2FunRho = id³ ⋆ χ₋₃id ⋆ c_ρ`; Bell series by `bell_mul` and the Hecke recursion
+   of `c_ρ`. Summability from `|c_ρ(pᵉ)| ≤ (e + 1)pᵉ`: write `c_ρ(pᵉ)` as the complete homogeneous sum
+   in the two roots (`eq_hsum_of_recur`), bound each root by local RH (`rh_genus_one_iff`). Continue
+   from `Re s > 5/2` to `Re s > 2` by the identity theorem.
+4. **Arithmetic zeta.** Define the Euler product from the Bell series `wittSeries(−x_p)`;
+   multiplicativity is free (`eulerProduct`), and `eq_arithmeticZeta` characterises it by its Bell
+   series. Logarithmic derivative: `θ log wittSeries` is the ghost series (`theta_wittSeries`), and
+   S57's `valDerivation` is `θ` under the Bell map.
+   - Pitfall: `⟨p, hp⟩ : Nat.Primes` blocks `rw` at implicit transparency. Index the data by `p : ℕ`
+     and wrap with `fun q : Nat.Primes ↦ f q`, then `change`.
+   - Pitfall: `GaloisField` `finrank` goals time out in `whnf`; state `Module.finrank_fin_fun` in a
+     separate `have`.
+5. **Purity under `λᵏ`.** Induction on `z` with `MonoidAlgebra.induction`: for `z = single m c + y`,
+   `λᵏ(z) = Σ_{i + j = k} λⁱ(single m c) λʲ(y)`, and `λⁱ(single m c) = single (mⁱ) (choose c i)`
+   (TauCeti `lineMonomial_lambda_single`); purity is closed under `·` and `Σ`.
+6. **The Tate pole.** Shift: `ζ(s)ᵃ G(s + w)` at `1` (residue of `ζ`), then `comp_sub w`. The
+   `L(χ)` and `L(f)` factors are continuous and nonzero at `w + 1` (Dirichlet; positivity of the
+   Mellin integral). The four old poles: `convert h using 1; funext s; ring`.
+7. **Genuine Frobenius.** At `√−1`: TauCeti's `isArithFrobAt_apply_sqrt` with `d = −1`, then
+   `legendreSym.at_neg_one`. At a cube root `ρ`: Mathlib's `AlgHom.IsArithFrobAt.apply_of_pow_eq_one`
+   on `⟨ρ, _⟩ : 𝓞 K` (`3 ∉ Q` since `Q` lies over `p ≠ 3`), `Int.card_ideal_quot` for the exponent,
+   and `algebraMap_smul_eq_apply` to come back to `K`. Existence of a prime above `p`:
+   `Ideal.nonempty_primesOver`; of a Frobenius: `exists_isArithFrobAt_int_of_liesOver`.
+   - Pitfall: `CyclotomicField.isCyclotomicExtension 4 ℚ` is not found by inference (it wants
+     `NeZero ((4 : ℕ) : ℚ)`); give it a name and `attribute [local instance]`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.70.

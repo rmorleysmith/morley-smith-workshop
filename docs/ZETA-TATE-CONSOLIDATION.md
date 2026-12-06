@@ -194,7 +194,89 @@ What was built instead, `S62/GaloisFrobenius.lean`:
   arithmetic Frobenius elements of `Gal(K/ℚ)`**, for any Galois `K ∋ √−1`; `tate_EiEi_rat_cyclotomic` is
   `K = ℚ(ζ₄)`.
 
-Still modelled: the passage from the transported cycle (`isArithFrobAt_cmMap`) to its class
-(`conjClass_graphClass`), which is the Galois-equivariance of the cycle class map. The same construction for
-`E_ρ` (`Zeta12/GaloisRho.lean`, `frobClassRho`, with `√−3` and `legendreSym p (−3)`) is a direct copy and is left as
-an option (§8).
+The same for `E_ρ × E_ρ`, `Zeta12/GaloisFrobeniusRho.lean`, through roots of unity rather than square roots, so that
+`p = 2` is covered:
+
+- `isArithFrobAt_apply_cubeRoot`: **`σ(ρ) = ρ^p` for `ρ³ = 1` and `p ≠ 3`** (Mathlib's
+  `AlgHom.IsArithFrobAt.apply_of_pow_eq_one` on `𝓞 K`, `Int.card_ideal_quot`); `isArithFrobAt_cmRho`.
+- `frobClassRho_eq_autClassRho`, `galoisInvFrobRho_eq` (`= galoisInvRho primesNotThree`), `finrank_galoisInvFrobRho`,
+  **`tate_ErEr_rat_frob`**, `tate_ErEr_rat_cyclotomic` (`K = ℚ(ζ₃)`).
+
+Still modelled, in both files: the passage from the transported cycle (`isArithFrobAt_cmMap`, `isArithFrobAt_cmRho`)
+to its class (`conjClass_graphClass`, `conjRho_graphClass`), which is the Galois equivariance of the cycle class map.
+
+### 6.4 Construction sheet: the class-level step without étale cohomology
+
+For `E × E` the cycle class map on the part of `NS` that matters is a map of endomorphism rings, and that is
+reachable from elliptic-curve data alone. This sheet is for the owner's decision; nothing here is built.
+
+- **Objects.** `NS(E × E) = ℤ[E × 0] ⊕ ℤ[0 × E] ⊕ End(E)` (graphs; S51 `graphClass`). `T_ℓ E` (TauCeti
+  `TateModule/Basic.lean`, free of rank 2: `free_tateModule`, `finrank_tateModule`). `H¹ ⊗ H¹ ⊂ H²(E × E)` by Künneth,
+  and `End(E) ⊗ ℤ_ℓ → End_{ℤ_ℓ}(T_ℓ E) ≅ (H¹ ⊗ H¹)(1)` on the `End(E)` summand.
+- **Interactions.** An isogeny `φ` maps `E[ℓⁿ]` to `E[ℓⁿ]` compatibly in `n`, so it induces `T_ℓ φ`; for
+  `σ ∈ Gal(K̄/K)`, `T_ℓ(σφσ⁻¹) = ρ_ℓ(σ) ∘ T_ℓ φ ∘ ρ_ℓ(σ)⁻¹` (`tateModuleGaloisRepresentation`,
+  `Isogeny.galoisConj`). With `T_ℓ` injective on `End(E)` (Tate's isogeny theorem is not needed for injectivity),
+  the class of `σ(Γ_φ)` is `Γ_{σφσ⁻¹}`, and `σ(Γ_{[ι]}) = Γ_{[σι]}` gives `autClass` as a theorem.
+- **What is missing.** (i) `Isogeny → End(T_ℓ E)`: TauCeti's isogenies act on points (`Isogeny/PointHom/Affine.lean`,
+  `toPointHom`), but no map on `T_ℓ` is defined. (ii) The CM endomorphism `[i]` of `y² = x³ − x` as a TauCeti
+  `Isogeny` over `K ∋ i` (TauCeti's `CurveX3SubX.curve` has none; `gaussianIntCMAction` exists over a general base).
+  (iii) The `ℓ`-adic Künneth identification is not needed if `NS` is read as `ℤ² ⊕ End(E)` and the target as
+  `ℤ_ℓ² ⊕ End(T_ℓ E)`.
+- **What to read.** Silverman, *AEC* III.7 and III.8 (`T_ℓ` and the injectivity of `End(E) ⊗ ℤ_ℓ → End(T_ℓ E)`);
+  Tate (1966) for the isogeny theorem over finite fields. TauCeti `TateModule/Isogeny.lean` (checked 6 Dec 2026)
+  carries `ℓ`-power torsion fixed by `σ` along an isogeny (`point_map_eq_self_of_nsmul_eq_zero`,
+  `tateModuleGaloisRepresentation_eq_one_iff`) but defines no map on `T_ℓ`; it is the nearest model for (i).
+- **Estimate.** (i) and (ii): 300–600 lines.
+
+## 7. T5: Weil's explicit formula and positivity (plan only; for the owner's decision)
+
+Not built. `docs/WEIL-POSITIVITY-NOTES.md` was read, not edited.
+
+### 7.1 What exists (listed 6 Dec 2026)
+
+- **Ours.** The prime side in Dirichlet form: `CauchyDirichlet/LogDerivation.lean` (`D_log = −d/ds`,
+  `Λ = μ ⋆ D_log ζ`), `S73/LambdaWitt.lean:272` (`logDeriv_zeta`: von Mangoldt from the Witt logarithmic
+  derivative), and T1's `logDeriv_arithmeticZeta_apply` (the prime side of any arithmetic zeta is its point counts).
+  The local case is done: `Hub/RHPencil.lean` (`rh_iff_pencil_nonneg`) and T3 are the positivity criterion over a
+  finite field, where the explicit formula is the Lefschetz trace formula. Numerics: `scripts/numerics/explicit_formula.py`
+  (both sides for `L(11a, s)` and `L(Δ, s)`, agreeing to `10⁻³⁰` with the zeros up to height 32).
+- **Mathlib.** `LSeries_vonMangoldt_eq_deriv_riemannZeta_div` (`−ζ'/ζ = L(Λ, s)` on `Re s > 1`),
+  `riemannZeta_ne_zero_of_one_le_re`, the functional equation of `completedRiemannZeta`, Mellin inversion.
+- **TauCeti** (`NumberTheory/LFunctions/Zeros/`, `ls -R`): `Completion/RiemannZeta/Hadamard.lean`
+  (`zetaEntireCompletion_hadamard`: the genus-one Hadamard product of `2ξ`; `re_logDeriv_zetaEntireCompletion_eq_tsum`:
+  `Re ξ'/ξ(s) = Σ_ρ m_ρ Re 1/(s − ρ)`), the same for Dirichlet `L` (`Completion/Dirichlet/{Hadamard,LogDeriv}.lean`),
+  zero counting (`Counting/`), the argument principle for `N(T)` (`RiemannVonMangoldt/Argument.lean`),
+  `RiemannHypotheses.lean`, zero-free regions. No explicit formula: `grep -i "xplicit\|Weil"` over `LFunctions/` finds
+  only a citation in `Counting/Dirichlet.lean:30`.
+- **PaperLib.** Not searched for this item (the `gh` rate limit stopped the T1 searches); to do before starting.
+
+### 7.2 Stages
+
+- **E1. The explicit formula for `ζ`.** For even `g ∈ C_c^∞(ℝ)` with `h(r) = ∫ g(x)e^{irx} dx`:
+  `Σ_ρ h(γ_ρ) = h(i/2) + h(−i/2) − g(0) log π + (1/2π)∫ h(r) Re ψ(1/4 + ir/2) dr − 2 Σ_n Λ(n) n^{−1/2} g(log n)`.
+  Route: integrate `h(−i(s − 1/2)) ξ'/ξ(s)` over the boundary of `−1 ≤ Re s ≤ 2`, `|Im s| ≤ T`; the zero side from
+  TauCeti's Hadamard partial fractions, the prime side from Mathlib's `−ζ'/ζ = L(Λ)` on `Re s = 2`, the left edge from
+  the functional equation, the horizontal edges from `N(T + 1) − N(T) ≪ log T` and the Hadamard bounds. The
+  horizontal edges and the choice of `T` avoiding zeros are the main cost.
+- **E2. Weil's criterion, the easy direction.** RH implies `W(g ⋆ g̃) ≥ 0` for every `g` (each `h(γ) = |ĝ(γ)|²`),
+  a corollary of E1. The converse (Weil 1952; Bombieri 2000) needs test functions concentrated at a putative
+  off-line zero; it is a separate project.
+- **E3. The bridge to the local side.** State E1 for the arithmetic zeta of T1 with the prime side
+  `(ζ_{−x} ⋆ ∂_p ζ_x)(pⁿ) = #X(𝔽_{pⁿ})`, so that the global formula and the finite-field one (pencil positivity)
+  share their prime terms in one API.
+- **E4. `L(Δ, s)` and `L(11a, s)`.** Needs Hadamard products for cusp-form `L`-functions; TauCeti's `Completion/`
+  has them for `ζ` and Dirichlet `L` only (listing above). Mathlib's `ModularForm.Λ` is entire of finite order, so
+  the Hadamard theorem TauCeti uses (`hadamard_of_orderLE_one`) should apply once the order bound is proved.
+
+Classical: Riemann–von Mangoldt, Guinand (1948), Weil (1952), Bombieri (*Remarks on Weil's quadratic functional*,
+2000). Recommended first target if the owner wants this direction: E1 for `ζ` alone, then E2.
+
+## 8. Open items and questions for the owner
+
+1. T5: whether to start E1 (§7.2), and whether `ζ` alone or with `L(Δ)` (E4).
+2. §6.4: whether to build `T_ℓ` of an isogeny and the CM endomorphism of `y² = x³ − x`, which would make the
+   class-level Galois action a theorem for `E_i × E_i` and `E_ρ × E_ρ`.
+3. T1 remainders: the point counts at bad primes over `𝔽_{pⁿ}` for `n > 1`; the Lagrangian count over `𝔽_{pⁿ}`
+   (`natCard_lagrangianSub_eq_sum` is over `𝔽_p`).
+4. `docs/REVIEW-2026-12-04.md` still lists F7 as open (§3.3); this account records the fix. Whether to annotate the
+   review is the owner's call.
