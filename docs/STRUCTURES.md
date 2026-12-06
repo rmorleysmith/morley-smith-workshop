@@ -1845,6 +1845,40 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *Frobenius*: for an abelian surface over `𝔽_p`, `g = Frob` on `H¹` has `ν = p`, and the
     theorem gives `det(1 − Frob X | H²) = (1 − pX)·det(1 − Frob X | W)` integrally.
 
+### 1.62 The parity as the twist by `[−1]`: supertrace, Lefschetz, half-spin modules (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/ParityLambda.lean` (S73-PLAN §8.16, proposal P4):
+  - `totalSeries_sum_lines`, `lambda_sum_lines_eq_zero`, `sum_pow_mul_lambda_sum_lines`;
+  - `lambda_of_mul`, `lambda_neg_one_mul`, `ev_lambda_neg_one_mul`;
+  - `str_E`, `ev_str_E`, `ev_str_E_twist`;
+  - `evenPart`, `oddPart`, `evenPart_spinor`, `oddPart_spinor`, `evenPart_sub_oddPart`,
+    `evenPart_add_oddPart`, `ev_evenPart_sub_oddPart`, `evenPart_neg_one_mul`,
+    `oddPart_neg_one_mul`;
+  - `x_dvd_conj_sub`, `conj_x_pow`, `conj_x_pow_mul`.
+- **Statement.**
+  - In any pre-λ-ring, for lines `ℓᵢ`: `Σ_k cᵏλᵏ(Σℓᵢ) = ∏(1 + cℓᵢ)`, and `λᵏ = 0` above the rank.
+  - In `ℤ[S]`: `λᵏ([−1]z) = [(−1)ᵏ]λᵏz`. The twist by the sign line is `(−1)^F` on `ΛV`.
+  - Genus one: `ε(1 − V + λ²V) = 1 − (α + β) + αβ`; for the twist, `1 + (α + β) + αβ`.
+  - Genus two (`aa′ = bb′ = q`): `Λ^{even} = (1 + [q] + [q²]) + W`, `Λ^{odd} = (1 + [q])V`,
+    `Λ^{even} ∓ Λ^{odd} = ∏(1 ∓ [ℓ])`; the twist fixes `Λ^{even}` and negates `Λ^{odd}`.
+  - `K(ℂPᵐ)`: `conj(xᵃc) ≡ (−1)ᵃxᵃc (mod x^{a+1})`.
+- **Classical link.** Our links reaching classical results:
+  - The supertrace is the Lefschetz number, `#E(𝔽_p) = 1 − a_p + p` and
+    `#A(𝔽_q) = det(1 − F | H¹)` (Weil) `[memory]`.
+  - The two parity halves of `H*` of an abelian surface are the Lefschetz decomposition
+    `(1 + ω + ω²) ⊕ P²` and `H¹ ⊗ (1 + ω)` `[memory]`; as half-spin modules of
+    `Spin(H¹ ⊕ H¹^∨)`, Mukai's picture (Mukai; Golyshev–Lunts–Orlov) `[memory]`.
+  - Conjugation acts on `H^{2a}(ℂPᵐ)` by `(−1)ᵃ` `[memory]`, here on the `x`-adic graded of `K`.
+  - Our route: one sign line in the λ-ring gives all three, through `λ_t(ℓz) = λ_{ℓt}(z)`.
+- **Could parallel.**
+  - *S49 (parity top level)*: `(−1)^F` on `ΛH¹` is the twist by `[−1]`; its supertrace is the
+    point count and its trace the twisted count. The weight-parity sign of 1.12, the parity
+    condition of 1.26 and the reflection `ι` of 1.41 are further instances.
+  - *Genus two is orthogonal*: the even half-spin module contains the 5 (`W`), the odd one is the
+    4 tensored with the Lefschetz 2.
+  - *PHYSICS-LINKS A16 (primon gas)*: the fermionic Fock space on `H¹(E)` with Frobenius has
+    supertrace `#E(𝔽_p)`; at `E_i`, `p = 5`, it is `8`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

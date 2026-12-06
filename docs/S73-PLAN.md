@@ -1807,7 +1807,7 @@ The owner chose (A⁗) of §8.11 on 5 Dec 2026 ("continue for all n").
   - This is the four-curves choice of §8.7, now with a Lean template: `conjHom`,
     `isLambdaSubring_fixedConj`.
 - **P4, parity.** Record `σ = (−1)ᵃ` on the associated graded as a STRUCTURES parity instance
-  next to S49.
+  next to S49. Taken: §8.16, STRUCTURES 1.62.
 - **P5, ζ-values.** A Lean bridge `HopfEInvariant.m 2 = −1/ζ(−1)` and `m 4 = 2/ζ(−3)`, by
   Mathlib's `riemannZeta_neg_nat_eq_bernoulli`. It links §8.9 to the Eisenstein table and the
   `E₈` base.
@@ -2041,3 +2041,58 @@ The owner chose "split off the torus" from §8.14's Next on 5 Dec 2026.
 **Next (proposal, not agreed).**
 - With the owner's leave to import Hub, `eulerFactor_standard_sk` at `χ₁₀`.
 - P4 (parity), P5 (ζ-values) and Home from §8.12.
+
+### 8.16 The parity in the λ-ring: `(−1)^F` as the twist by `[−1]` (P4, 6 Dec 2026)
+
+The owner chose P4 on 5 Dec 2026. §8.12 proposed recording `σ = (−1)ᵃ` on the associated graded as
+a parity instance next to S49; it is now in Lean, with the genus-two half-spin modules.
+
+**Scan (5–6 Dec 2026, listed).** grep `supertrace|superTrace|λ₋₁|lambda_{-1}` over TauCeti,
+Mathlib and `tau-track/`: one TauCeti hit (`RepresentationTheory/Quiver/Zigzag/.../Trace.lean`,
+a degree-two supertrace on DG quiver objects, unrelated). PaperLib code search
+(`supertrace`, `Lefschetz`): no hits. TauCeti `LambdaRing/Basic.lean`: `totalSeries_sum`,
+`totalSeries_zero`, `IsLine.totalSeries_eq`. Corpus: `ProjectiveK`'s
+`IsLineGenerating.totalSeries_mul` (`λ_t(ℓz) = λ_{ℓt}(z)`), `ComplexProjectiveK`'s
+`isLineGenerating_lineMonomial`, `QuaternionicK`'s `conj_x`, `v`, `basisP`.
+
+**Lean: `S73/ParityLambda.lean`** (standard axioms, no `sorry`).
+- *Lines*: `totalSeries_sum_lines`, `λ_t(Σℓᵢ) = ∏(1 + ℓᵢt)`; `lambda_sum_lines_eq_zero`, rank;
+  **`sum_pow_mul_lambda_sum_lines`, `Σ_k cᵏλᵏ(Σℓᵢ) = ∏(1 + cℓᵢ)`**: the supertrace at `c = −1`,
+  the trace at `c = 1`, in any pre-λ-ring.
+- *Parity = twist*: `lambda_of_mul`, `λᵏ([r]z) = [rᵏ]λᵏz`; **`lambda_neg_one_mul`,
+  `λᵏ([−1]z) = [(−1)ᵏ]λᵏz`**; `ev_lambda_neg_one_mul`.
+- *Genus one*: `str_E`, `1 − V + λ²V = (1 − [α])(1 − [β])`; `ev_str_E`, `1 − a_p + p`;
+  `ev_str_E_twist`, the quadratic twist `1 + a_p + p`.
+- *Genus two*: `evenPart`, `oddPart`; **`evenPart_spinor`, `Λ^{even} = (1 + [q] + [q²]) + W`**;
+  **`oddPart_spinor`, `Λ^{odd} = (1 + [q])V`**; `evenPart_sub_oddPart`, `evenPart_add_oddPart`,
+  `∏(1 ∓ [ℓ])`; `ev_evenPart_sub_oddPart`, `1 − a₁ + a₂ − qa₁ + q²`; `evenPart_neg_one_mul`,
+  `oddPart_neg_one_mul`, the twist fixes the even part and negates the odd part.
+- *`K(ℂPᵐ)`*: `x_dvd_conj_sub`, `conj c ≡ c (mod x)`; `conj_x_pow`; **`conj_x_pow_mul`,
+  `conj(xᵃc) ≡ (−1)ᵃxᵃc (mod x^{a+1})`**.
+
+**Reading.**
+- *One sign, three places.* S49's `(−1)^F` on `H*(A) = ΛH¹` is the λ-ring twist by the sign
+  line; P3's `X ↦ −X` (`eulerFactor_twist`) is the same twist seen in the Euler factor; and on
+  `K(ℂPᵐ)` complex conjugation acts on `gr^a = xᵃ/x^{a+1}` (that is, on `H^{2a}`) by `(−1)ᵃ`,
+  with invariants `K(ℍPⁿ)` (§8.12).
+- *Supertrace = Lefschetz.* `ε(λ₋₁V) = ∏(1 − ℓᵢ) = det(1 − F | H¹)`, which is
+  `Σ(−1)ⁱtr(F | Hⁱ)`, the Lefschetz number: `#E(𝔽_p) = 1 − a_p + p`, and for an abelian surface
+  the spinor Euler factor at `X = 1`. Twisting by `[−1]` turns the supertrace into the trace: the
+  quadratic twist counts `1 + a_p + p`.
+- *The two half-spin modules of an abelian surface.* `Λ^{even} = (1 + [q] + [q²]) + W` and
+  `Λ^{odd} = (1 + [q])V`, each of rank 8. This is the Lefschetz decomposition: `1, ω, ω²` span the
+  3 of the Lefschetz `sl₂`, `W` is the primitive part of `H²` (the 5 of §8.14–§8.15), and
+  `H¹ ⊕ H³ = V ⊗ 2`. Under `Spin(5) × SL(2)` the even half is `(5, 1) + (1, 3)` and the odd
+  half `(4, 2)`.
+- *Classical.* The Lefschetz trace formula and `#A(𝔽_q) = det(1 − F | H¹)` (Weil) `[memory]`; the
+  Lefschetz decomposition `[memory]`; conjugation acting by `(−1)ᵃ` on `H^{2a}(ℂPᵐ)` `[memory]`;
+  `H^{even}` of an abelian surface with the Mukai pairing, and `Spin(H¹ ⊕ H¹^∨)` acting on `H*`
+  with the two parities as half-spin modules (Mukai; Golyshev–Lunts–Orlov) `[memory]`.
+
+**Not done.**
+- Ranks of `Λ^{even}`, `Λ^{odd}` (8 each) as an augmentation statement.
+- The Mukai pairing on `Λ^{even}` and the `Spin(4, 4)` action.
+- `ε(λ₋₁z)` as the Euler factor at `X = 1` for every finite-rank `z` (here genus one and two).
+
+**Next (proposal, not agreed).** P5 (ζ-values), Home (§8.12); with the owner's leave to import
+Hub, `eulerFactor_standard_sk` at `χ₁₀`.
