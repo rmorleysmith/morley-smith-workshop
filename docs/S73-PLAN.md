@@ -2195,5 +2195,116 @@ the three Not-done points of §8.16.
 
 **Next (proposal, not agreed).** Promote `TauTrack/LambdaRing/Lines.lean` (GOAL-PROMOTION:
 re-derived and reusable); the Mukai pairing on the Néron–Severi part (`H^{1,1} ∩ H²(A, ℤ)` with
-`e^{NS}`) for `E_i × E_i`, where the four curves give `NS` of rank 4.
+`e^{NS}`) for `E_i × E_i`, where the four curves give `NS` of rank 4. The second was taken on
+6 Dec 2026: §8.18.
 
+### 8.18 `NS(E_i × E_i)` as Hermitian matrices; its Mukai lattice; polarisations (6 Dec 2026)
+
+The owner chose on 6 Dec 2026 the Mukai pairing on the Néron–Severi part of `E_i × E_i`.
+
+**Scan (6 Dec 2026, listed).**
+- Corpus: S42 `mem_hodgeClasses_omegaI` (Hodge classes at `Z = i·1₂`: `x₁₂ = x₃₄`, `x₁₄ = x₂₃`);
+  S43 `Subtori.lean` (`classEx0`, `class0xE`, `classDiag`, `classGraphI`,
+  `integralHodgeConjectureFor_EiEi`) and `ShiodaInose.lean` (`wedgeZ`, `tN₁`, `tN₂`,
+  `omegaN_eq_T`); S47 `Intersections.lean` (`fourCurves_gram`, `reduced_mul_reduced`, in the real
+  exterior algebra); S51 `ProductIntersection.lean` (`inter`, `inter_apply`, `gram_fourCurves`,
+  `det_gram_fourCurves = −4`) and `ProductEndomorphisms.lean` (`conjClass`: `Γ_i ↦ Γ_{−i}`, fixed
+  rank 3). Not in the corpus: the Hermitian form of `NS`, the action of `End(A) = M₂(ℤ[i])` on
+  `Λ²` (grep `realif`: only S42's `Realification` of `ℝ ⊗ ℤ^{2n}`), a Mukai lattice of `E_i × E_i`
+  (grep `Mukai`: only `MukaiPairing.lean`).
+- Mathlib: `Zsqrtd.norm_eq_one_iff'`, `Zsqrtd.norm_eq_zero_iff`, `Zsqrtd.norm_nonneg`,
+  `Matrix.det_fin_two_of`; octo: no determinant of the realification of a `ℤ[i]`-matrix (hits:
+  `Complex.det_conjAe`, `Algebra.norm_complex_apply`), no Néron–Severi or Mukai lattice.
+- TauCeti: grep `-i mukai|NeronSeveri|Néron` finds Néron models and line bundles
+  (`Examples/AlgebraicGeometry/Neron/`, `AlgebraicGeometry/LineBundle/`), no Néron–Severi lattice
+  of an abelian surface and no Mukai pairing; `Matrix.det_fin_four`.
+- PaperLib (`gh search code`, 6 Dec 2026): `K3Surface/MukaiIsometry.lean` has the generic Mukai
+  lattice `R × L × R` over TauCeti's `IntegralLattice`, with `mukaiExp`, `mukaiExpShift` (isometric
+  shifts) and `mukaiDiagonalTwist`; `DerivedCategory/MukaiParity.lean` has Mukai vectors with
+  `√td`. PaperLib is not a dependency of `tau-track`; our version is concrete, in S41's
+  coordinates.
+
+**`S73/HermitianNS.lean`: `NS(A) ≅ Herm₂(ℤ[i])`.**
+- `toFin6`: S43's `Λ²ℤ⁴` in the complex-oriented basis `(e₁, e₃, e₂, e₄)` (`1, i` on each factor);
+  **`pfPair_toFin6`: S41's wedge pairing is S51's intersection number**; `mem_hodgeClasses_iff`:
+  Hodge iff `a₁₃ = a₂₄` and `a₁₄ + a₂₃ = 0`.
+- `nsClass α β φ`, the class `α[E × 0] + β[0 × E] + D_φ` of `H = [[α, φ̄], [φ, β]]`;
+  `eq_nsClass_of_isNS`: every Néron–Severi class is one. **`pf_nsClass`: `L²/2 = det H =
+  αβ − N(φ)`**.
+- `curveClass p q`: the curve `{(pz, qz)}` is the rank-one `v v*`, `v = (p, q)`;
+  **`pfPair_curveClass`: `C · C′ = N(pq′ − qp′)`**. The four curves are `v = (1, 0), (0, 1),
+  (1, 1), (1, i)`.
+- `transOf`: `T(A) ≅ (ℤ[i], 2N)`, S43's `tN₁ 1, tN₂ 1` are `z = 1, −i`; `isNS_iff_orth`:
+  `NS = T^⊥`; `two_smul_eq_nsClass_add_transOf` and `not_exists_nsClass_add_transOf`:
+  `2Λ² ⊂ NS ⊕ T ≠ Λ²`.
+- `realify`: `M₂(ℤ[i]) → M₄(ℤ)` is multiplicative with **`det(realify g) = N(det g)`**.
+  **`act_realify_nsClass`: on `NS`, `H ↦ gHgᴴ`**; **`act_realify_transOf`: on `T`, multiplication
+  by `det g`**; `act_realify_E0`: the image of `E × 0` is the curve of the first column, so the
+  four curves are one orbit of `GL₂(ℤ[i])` (`orbit_class0xE`, `orbit_classDiag`,
+  `orbit_classGraphI`).
+
+**`S73/MukaiNS.lean`: the algebraic Mukai lattice.**
+- `IsAlgMukai`, `isAlgMukai_iff`: **`Ñ(A) = H⁰ ⊕ NS ⊕ H⁴` is the orthogonal of `T(A)` in `U⁴`**.
+  `mukai_mukaiVec`: `⟨v, v′⟩ = αβ′ + βα′ − 2Re(φφ̄′) − rs′ − sr′`; `algBasis_gram`:
+  **`U ⊕ U ⊕ ⟨−2⟩²`**, `det_algBasis_gram`: discriminant `4`; `mukai_transVec_transVec`:
+  `T ≅ ⟨2⟩²`.
+- **`mukai_expB_expB`: `⟨e^B, e^C⟩ = −Pf(B − C)`** (Riemann–Roch); for curves
+  `e^C = (1, C, 0)` and `mukai_expB_curveClass`: `⟨e^C, e^{C′}⟩ = C · C′ = N(pq′ − qp′)`;
+  `fourCurves_expB_gram`: S51's Gram matrix.
+- **B-fields and β-transforms from `NS` preserve `Ñ(A)` and fix `T(A)` pointwise**
+  (`isAlgMukai_bField`, `bField_transVec`, `isAlgMukai_betaField`, `betaField_transVec`);
+  `End(A)` preserves `Ñ(A)`, acts on `T(A)` by `det g` and scales the pairing by `N(det g)`
+  (`actEven_realify_transVec`, `mukai_actEven_realify`); **`GL₂(ℤ[i])` acts by isometries**;
+  the diagonal twist `(r, a, s) ↦ (s, −a, r)` is an involutive isometry, `−1` on `T(A)`.
+
+**`S73/PrincipalPolarisation.lean`: one principal polarisation.**
+- `shear_herm`, `swap_herm`: `(z, w) ↦ (z, tz + w)` moves `φ` to `φ + αt`; the swap exchanges
+  `α, β`. `exists_norm_le`: some `t` gives `2N(φ + αt) ≤ α²`.
+- **`exists_isUnit_herm_eq_one`: every positive definite binary Hermitian form over `ℤ[i]` of
+  determinant `1` is `GL₂(ℤ[i])`-equivalent to the identity.** After the shear `αβ′ = 1 + N(φ′)
+  ≤ 1 + α²/2`, so `β′ < α` unless `α = 1`; swap and descend.
+- **`principal_polarisation`: a class with `L² = 2` and `L · [0 × E] > 0`
+  (`pfPair_nsClass_class0xE`) is the image of `[E × 0] + [0 × E]` under an automorphism.**
+
+**Reading.**
+- *Minkowski space.* `Herm₂(ℂ)` with `det` is `ℝ^{1,3}`, and `H ↦ gHgᴴ` is `SL₂(ℂ) → SO⁺(1, 3)`
+  `[memory]`. `NS(A)_ℝ` is this space: the Hodge index theorem is its signature `(1, 3)`, elliptic
+  curves are null rays `v v*`, and their intersection is `N(det(v, v′))`. The ample classes modulo
+  scaling form hyperbolic `3`-space, on which `Aut(A)` acts through the Picard group
+  `PSL₂(ℤ[i])`; the four curves are four cusps, all in one orbit.
+- *Two lattices from one det.* `NS` carries `det H` and `T` carries `N(z)`; `g` acts on the first
+  by `H ↦ gHgᴴ` and on the second by `det g`. `det(gHgᴴ) = N(det g) det H`, so `GL₂(ℤ[i])`
+  (`N(det g) = 1`) is an isometry of both.
+- *Mukai vectors.* `v(L) = e^{c₁(L)}` (`td(A) = 1`) and `χ(F, G) = −⟨v(F), v(G)⟩`
+  (Mukai `[memory]`), so `mukai_expB_expB` is Riemann–Roch. Line bundles, automorphisms and the
+  twist are Hodge isometries of `H^{even}`, the kind that derived equivalences induce (Mukai,
+  Orlov `[memory]`).
+- *Genus two.* The product polarisation has reducible theta divisor `E × 0 + 0 × E`, and it is the
+  only principal polarisation up to automorphism. Hence `E_i × E_i` is not the Jacobian of a smooth
+  genus-two curve, and every period matrix of `E_i × E_i` is `Sp₄(ℤ)`-equivalent to `i·1₂` on the
+  diagonal, where `χ₁₀` vanishes (§7.1, `[hand]`, through Weil's criterion `[memory]`).
+
+**Links that reached classical results.**
+- `NS(E × E)` as Hermitian matrices over `End(E)` and principal polarisations as unimodular
+  Hermitian forms; `E × E` with CM by the maximal order of `ℚ(√−m)` contains a smooth genus-two
+  curve iff `m ∉ {1, 3, 7, 15}` (Hayashida–Nishi 1965; Kani 2016) `[memory]`:
+  `exists_isUnit_herm_eq_one` is the lattice half of the case `m = 1`.
+- `T(E_i × E_i) = ⟨2⟩²` and singular abelian surfaces as binary forms (Shioda–Mitani 1974)
+  `[memory]`; the Picard group `PSL₂(ℤ[i])` on hyperbolic `3`-space (Picard 1884) `[memory]`.
+- Mukai's lattice `H^{even}(A, ℤ) = U⁴`, `v(L) = e^{c₁(L)}`, `χ = −⟨ , ⟩` (Mukai 1981, 1987);
+  Riemann–Roch `χ(L) = L²/2` on an abelian surface `[memory]`.
+
+**Not done.**
+- The signature `(2, 4)` of `Ñ(A)` (`[hand]`, from the Gram matrix).
+- Ampleness (`L² > 0` and `L · C > 0` on an abelian surface) and Weil's criterion (irreducible
+  theta divisor iff Jacobian) are cited, so "not a Jacobian" is a reading, not a Lean statement.
+- That the isometries come from derived equivalences (Mukai, Orlov); the full group of Hodge
+  isometries of `H^{even}(A)`.
+
+**Next (proposal, not agreed).**
+- The same reduction over `ℤ[ρ]` (`E_ρ × E_ρ`, `m = 3`, `N(φ) ≤ α²/3`) and over `ℤ[√−2]`, where a
+  second unimodular form appears, `[[2, 1 − √−2], [1 + √−2, 2]]` (minimum `2`, so not the
+  identity; `[script]`, a search over a box): an explicit non-product principal polarisation,
+  hence a genus-two curve on `E × E` (`m = 2`).
+- `PSL₂(ℤ[i])` on the ample cone: a fundamental domain and the single cusp, in Lean.
+- Promote `TauTrack/LambdaRing/Lines.lean` (still open from §8.17).

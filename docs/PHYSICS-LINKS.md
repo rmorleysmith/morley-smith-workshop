@@ -596,6 +596,25 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   - The genus-two analogue would replace the trefoil by the link of `χ₁₀ = 0` in the circle
     bundle of the Hodge line (S73-PLAN §8.4).
 
+### A31. `NS(E_i × E_i)` is Minkowski space; Mukai vectors are brane charges (S73 §8.18, 6 Dec 2026)
+
+- **Mathematics** (`[Lean]`, `S73/HermitianNS.lean`, `MukaiNS.lean`, `PrincipalPolarisation.lean`).
+  `NS(E_i × E_i) ≅ Herm₂(ℤ[i])` with `L²/2 = det H`; elliptic curves through `0` are the rank-one
+  `v v*`, with `C · C′ = N(det(v, v′))`; `M₂(ℤ[i])` acts by `H ↦ gHgᴴ` on `NS` and by `det g` on
+  `T ≅ (ℤ[i], 2N)`. The algebraic Mukai lattice is `U ⊕ U ⊕ ⟨−2⟩² = T^⊥` in `U⁴`, and B-fields from
+  `NS`, `GL₂(ℤ[i])` and the twist `(r, a, s) ↦ (s, −a, r)` preserve it. Every principal
+  polarisation is the product one up to automorphism.
+- **Physics** (`[memory]`). `Herm₂(ℂ)` with `det` is Minkowski space, and `H ↦ gHgᴴ` is the spinor
+  map `SL₂(ℂ) → SO⁺(1, 3)` (Penrose's twistor notation writes a null vector as `v v*`). Here the
+  light cone is the set of elliptic curves, the Hodge index theorem is the Lorentzian signature, and
+  the Picard group `PSL₂(ℤ[i])` is an arithmetic Lorentz group. On `T⁴` the Mukai vector
+  `(r, c₁, ch₂)` is the D4–D2–D0 charge vector, the B-field acts on it by `e^B`, and the isometries
+  of `U⁴` are T-dualities in `Spin(4, 4; ℤ)` (link A14). The algebraic part `U ⊕ NS` holds the
+  charges of branes that keep the complex structure; `T` is where the period `Ω` lives.
+- **Later.** Attractor points: Moore's "arithmetic of attractors" picks out tori and K3 surfaces of
+  maximal Picard rank, with `T` a binary form; `E_i × E_i` has `T = ⟨2⟩²`. Whether the single cusp
+  of `PSL₂(ℤ[i])` (one principal polarisation) has a reading as a unique attractor is open to us.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691

@@ -24,9 +24,9 @@ principal polarisation up to automorphism, the product one, whose theta divisor
 conversely `[memory]`). This is the case `m = 1` of Hayashida–Nishi (1965): `E × E` with `E` having
 CM by the maximal order of `ℚ(√−m)` contains a smooth genus-two curve exactly when
 `m ∉ {1, 3, 7, 15}` `[memory]`. On `ℍ₂`: every period matrix of `E_i × E_i` is
-`Sp₄(ℤ)`-equivalent to `i·1₂`, on the diagonal, where `χ₁₀` vanishes (§7, `DiagonalOrderTwo`)
-`[hand]`. The class number one of these Hermitian forms is classical (the unimodular Hermitian
-lattices over `ℤ[i]` of rank `2`; `[memory]`).
+`Sp₄(ℤ)`-equivalent to `i·1₂`, on the diagonal, where `χ₁₀` vanishes (§7.1,
+`DiagonalOrderTwo`) `[hand]`. The class number one of these Hermitian forms is classical (the
+unimodular Hermitian lattices over `ℤ[i]` of rank `2`; `[memory]`).
 -/
 
 open TauTrack.S41.Wedge TauTrack.S73.HermitianNS Matrix

@@ -1961,6 +1961,62 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `(4, 4)`, the triality-symmetric `D₄`.
   - *Promotion*: `Lines.lean` depends only on TauCeti and Mathlib.
 
+### 1.65 `NS(E_i × E_i)` as Hermitian matrices over `ℤ[i]`, and its Mukai lattice (6 Dec 2026)
+
+- **Status.** Lean, standard axioms.
+  - `S73/HermitianNS.lean` (S73-PLAN §8.18): `toFin6`, `pfPair_toFin6`, `IsNS`,
+    `mem_hodgeClasses_iff`, `nsClass`, `eq_nsClass_of_isNS`, `pf_nsClass`, `pfPair_nsClass`,
+    `curveClass`, `pf_curveClass`, `pfPair_curveClass`, `toFin6_classEx0`, `toFin6_class0xE`,
+    `toFin6_classDiag`, `toFin6_classGraphI`, `transOf`, `pf_transOf`, `isNS_iff_orth`,
+    `two_smul_eq_nsClass_add_transOf`, `realify`, `realify_mul`, `det_realify`, `herm`,
+    `act_realify_nsClass`, `act_realify_transOf`, `act_realify_E0`, `orbit_classGraphI`.
+  - `S73/MukaiNS.lean`: `IsAlgMukai`, `isAlgMukai_iff`, `mukaiVec`, `mukai_mukaiVec`,
+    `algBasis_gram`, `det_algBasis_gram`, `mukai_expB_expB`, `mukai_expB_curveClass`,
+    `fourCurves_expB_gram`, `bField_transVec`, `betaField_transVec`, `actEven_realify_transVec`,
+    `mukai_actEven_realify_of_isUnit`, `twist`, `mukai_twist`, `twist_transVec`.
+- **Statement.**
+  - `NS(E_i × E_i) ≅ Herm₂(ℤ[i])`, `[[α, φ̄], [φ, β]] ↦ α[E × 0] + β[0 × E] + D_φ`, with
+    `L²/2 = det H`. The curve `{(pz, qz)}` is `v v*`, `v = (p, q)`, and `C · C′ = N(pq′ − qp′)`.
+  - `T(E_i × E_i) ≅ (ℤ[i], 2N) = NS^⊥`, and `2Λ² ⊂ NS ⊕ T ≠ Λ²`.
+  - `g ∈ M₂(ℤ[i]) = End(A)` acts on `NS` by `H ↦ gHgᴴ`, on `T` by `det g`, with
+    `det(realify g) = N(det g)`; the four curves are one `GL₂(ℤ[i])`-orbit.
+  - The algebraic Mukai lattice `H⁰ ⊕ NS ⊕ H⁴ = T^⊥ ≅ U ⊕ U ⊕ ⟨−2⟩²` (discriminant `4`);
+    `⟨e^B, e^C⟩ = −Pf(B − C)`; B- and β-fields from `NS`, `GL₂(ℤ[i])` and the diagonal twist
+    preserve it and `T`.
+- **Classical link.** Our links reaching classical results:
+  - `NS(E × E)` as Hermitian forms over `End(E)` (Hayashida–Nishi 1965; Kani 2016) `[memory]`.
+  - `T` of a singular abelian surface as a binary form (Shioda–Mitani 1974) `[memory]`.
+  - `Herm₂(ℂ) ≅ ℝ^{1,3}` and `SL₂(ℂ) → SO⁺(1, 3)`; the Picard group `PSL₂(ℤ[i])` `[memory]`.
+  - Mukai: `v(L) = e^{c₁(L)}`, `χ(F, G) = −⟨v(F), v(G)⟩`; Riemann–Roch `χ(L) = L²/2` `[memory]`.
+- **Could parallel.**
+  - *Four curves give everything*: the four curves are `v = (1, 0), (0, 1), (1, 1), (1, i)`, four
+    null vectors of one orbit, and their Gram matrix is `N(det)` of pairs.
+  - *The split*: `NS = U ⊕ (ℤ[i], −2N)`, the diagonal blocks and the `Hom` part, now as the
+    diagonal and off-diagonal entries of `H`.
+  - *Genus two is orthogonal*: `Λ²ℤ⁴ = U³` with the wedge pairing; `NS ⊕ T` is a `(1, 3) ⊕ (2, 0)`
+    splitting of the `(3, 3)` space.
+  - *Physics*: PHYSICS-LINKS A31.
+
+### 1.66 One principal polarisation on `E_i × E_i`: Hermitian forms over `ℤ[i]` (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/PrincipalPolarisation.lean`: `shear`, `swap`,
+  `shear_herm`, `swap_herm`, `exists_sq_le`, `exists_norm_le`, `exists_isUnit_herm_eq_one`,
+  `curveClass_add_curveClass`, `principal_polarisation`, `pfPair_nsClass_class0xE`.
+- **Statement.** Every positive definite binary Hermitian form over `ℤ[i]` of determinant `1` is
+  `GL₂(ℤ[i])`-equivalent to the identity. So every class `L` of `E_i × E_i` with `L² = 2` and
+  `L · [0 × E] > 0` is the image of the product polarisation `[E × 0] + [0 × E]` under an
+  automorphism.
+- **Classical link.** Hayashida–Nishi (1965): `E × E`, `E` with CM by the maximal order of
+  `ℚ(√−m)`, contains a smooth genus-two curve iff `m ∉ {1, 3, 7, 15}` `[memory]`. Our theorem is
+  the lattice half of `m = 1`; with ampleness and Weil's criterion (both `[memory]`), `E_i × E_i` is
+  not a Jacobian.
+- **Could parallel.**
+  - *Genus two*: every period matrix of `E_i × E_i` is `Sp₄(ℤ)`-equivalent to `i·1₂`, on the
+    diagonal where `χ₁₀` vanishes to order two (S73 §7.1) `[hand]`.
+  - *Next*: `ℤ[ρ]` (`m = 3`, same reduction with `N ≤ α²/3`) and `ℤ[√−2]` (`m = 2`), where
+    `[[2, 1 − √−2], [1 + √−2, 2]]` (minimum `2`, `[script]`) is a second class: a non-product
+    principal polarisation and a genus-two curve.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

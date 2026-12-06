@@ -7669,6 +7669,42 @@ Done in Lean: all of the above, named in STRUCTURES 1.62.
 
 Done in Lean: all of the above, named in STRUCTURES 1.63–1.64.
 
+## S73 round 5: `NS(E_i × E_i)` as Hermitian matrices; Mukai lattice; polarisation (6 Dec 2026)
+
+`S73/HermitianNS.lean`, `S73/MukaiNS.lean`, `S73/PrincipalPolarisation.lean`; S73-PLAN §8.18,
+STRUCTURES 1.65–1.66.
+
+1. **Coordinates.** Reorder S43's basis to `(e₁, e₃, e₂, e₄)`, which is complex-oriented
+   (`1, i` on each factor). Then `e₂ ∧ e₃ = −f₂₃`, the other Plücker coordinates move without sign,
+   and S41's `pfPair` matches S51's `inter_apply` term by term. S42's Hodge condition
+   `x₁₂ = x₃₄`, `x₁₄ = x₂₃` becomes `a₁₃ = a₂₄`, `a₁₄ + a₂₃ = 0` (`omega`).
+2. **Hermitian form.** Under that condition the free coordinates are `a₁₂, a₃₄, a₁₄, −a₁₃`, i.e.
+   `α, β, Re φ, Im φ`. `pf`, `pfPair` in these coordinates are `αβ − N(φ)` and its polar form
+   (`simp`, `ring`).
+3. **Curves.** The plane `span(u, Ju)` for `u = (p, q) ∈ ℤ[i]²` has Plücker vector
+   `(N p, −Im(p̄q), Re(p̄q), −Re(p̄q), −Im(p̄q), N q)` (sympy first, then `act_realify_E0`).
+   `N(p)N(q) = N(p̄q)` gives `C² = 0`; `C · C′ = N(pq′ − qp′)` is a polynomial identity in the
+   eight real and imaginary parts.
+4. **`T`.** `isNS_iff_orth` tests against `z = 1` and `z = i`, which are the two linear conditions.
+   Glue: solve `2a = n + t` coordinatewise; `e₁₃` fails because `t₁₃ = −t₂₄` would need `2z = −1`.
+5. **`End(A)`.** `realify g` is the block matrix of `[[Re, −Im], [Im, Re]]`; multiplicativity and
+   `det = N(det g)` are polynomial identities (`det_fin_four`, `det_fin_two`). `act g a` is
+   `coords (g · antisym a · gᵀ)`, so `act_realify_nsClass` and `act_realify_transOf` are
+   coordinatewise `ring` after expanding the `ℤ[i]` products into real and imaginary parts. The
+   sign in `transOf` makes the action `det g` rather than `det ḡ`.
+6. **Mukai lattice.** `mukai x (0, t, 0) = pfPair x₂ t`, so `Ñ = T^⊥` is step 4. B-fields: the new
+   `H²` part is `a + rB`, still `IsNS`; on `(0, t, 0)` the `H⁴` term `pfPair B t` vanishes. The
+   `6 × 6` determinant: `det_succ_row_zero` then `decide`.
+7. **One polarisation.** Descent on `α`. Round `Re φ`, `Im φ` to the nearest multiple of `α`
+   (`Int.mul_ediv_add_emod`: `2(r + αk) = m − α` with `0 ≤ m < 2α`), so `2N(φ′) ≤ α²`. The shear
+   keeps `det = 1` (a `linear_combination`). If `α = 1` then `N(φ′) = 0`, `φ′ = 0`, `β′ = 1`, and
+   the form is `1`. If `α ≥ 2` and `β′ ≥ α` then `1 = αβ′ − N(φ′) ≥ α²/2 ≥ 2`; so `β′ < α`, and
+   the swap gives a smaller first entry. Compose: `(g′ · swap · shear)ᴴ` by `conjTranspose_mul`.
+   Pitfall: `rw [← hdet]` with `hdet : … = 1` rewrites the `1` inside `ℤ√(−1)`; use
+   `linear_combination` instead.
+
+Done in Lean: all of the above, named in STRUCTURES 1.65–1.66.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
