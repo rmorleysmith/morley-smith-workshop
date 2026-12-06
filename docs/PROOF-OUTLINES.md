@@ -8207,6 +8207,28 @@ Done in Lean: all of the above, named in STRUCTURES 1.93.
 
 Done in Lean: all of the above, named in STRUCTURES 1.95.
 
+## S73 round 20: Galerkin truncations on `T³` are energy-neutral (6 Dec 2026)
+
+`S73/GalerkinEnergy.lean`; S73-PLAN §9.3, STRUCTURES 1.96.
+
+1. **Set-up.** `Wave = Fin 3 → ℤ`, `Vec = Fin 3 → ℂ`, bilinear `dot`, `kc k` the wavevector in
+   `ℂ³`; `nonlin` in convolution form `∑_{p ∈ S} … û_{k−p}`, so no `if p + q = k`.
+2. **Pairing to triads.** `dot_sum_mul` (pull `∑_p c_p w_p` out of `dot`), then `star (û_k) = û_{−k}`.
+3. **Involution.** `Finset.sum_product'` to a sum over `S ×ˢ S`; `g (k, p) = (p − k, p)` when
+   `p − k ∈ S`, else `(k, p)` (then the term is `0`, since `û_{k−p} = conj û_{p−k} = 0`).
+   `tri_add_tri`: `p − k − p = −k`, `−(p − k) = k − p` by `abel`, `dot_kc_add`, `dot_kc_neg`,
+   divergence-freeness, `linear_combination`. Fixed points: `2·tri = 0`.
+4. **Leray.** `dot (P_k w) (conj v) = dot w (conj v)` from `dot (kc k) (star v) = star (dot v (kc k))`
+   (`star_sum`).
+5. **Energy.** `HasDerivAt.fun_sum` twice and `HasDerivAt.norm_sq`; `Complex.inner` turns
+   `⟪z, w⟫_ℝ` into `(w · conj z).re`; `re_sum`, `re_ofReal_mul`, `Complex.mul_conj`,
+   `Complex.sq_norm`. State `h1`, `h2` with `U k t` rather than a `set` abbreviation, or the rewrites
+   do not fire.
+6. **Witness.** `simp only [h, h', ↓reduceIte]` rather than `simp`, which rewrites `−k = −e₂` to
+   `k = e₂` and `1/2` to `2⁻¹` first.
+
+Done in Lean: all of the above, named in STRUCTURES 1.96.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

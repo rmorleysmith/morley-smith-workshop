@@ -3007,6 +3007,25 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *Physics*: an energy-conserving cascade reaching infinite wavenumber in finite time (anomalous
     transfer); recorded only as a parallel.
 
+### 1.96 Galerkin truncations on `T³` are energy-neutral: triad cancellation as an involution (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/GalerkinEnergy.lean` (S73-PLAN §9.3):
+  `pair_nonlin_eq_zero`, `sum_tri_eq_zero`, `pair_leray_nonlin`, `hasDerivAt_energy`,
+  `shear_isGalerkinField`.
+- **Statement.**
+  - For a real divergence-free finite Fourier sum `u` on `T³`, `⟨(u·∇)u, u⟩ = 0`, also after the
+    Leray projection.
+  - For the Galerkin system `û_k' = −P_kB_k − ν|k|²û_k` on any finite `S ⊆ ℤ³`,
+    `E' = −2ν ∑_{k ∈ S} |k|²|û_k|²`.
+- **Classical link.** Leray (1934); per-triad energy conservation (Kraichnan). Our link: the
+  cancellation is the involution `q ↔ r` on triads `p + q + r = 0`, and the dyadic model's telescoping
+  flux (STRUCTURES 1.95, `DyadicShell`) is its nearest-neighbour shadow.
+- **Could parallel.**
+  - *Helicity*: the same involution with `û_q · û_r` replaced by `û_q · (ik × û_r)`-type terms should
+    give conservation of helicity `∑ û_k · (ik × conj û_k)` for the inviscid Galerkin flow (F4).
+  - *Shell models*: the shell version is `sum_mul_field_eq_zero`; models with other triad
+    interactions (Sabra, GOY) would be other involutions.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

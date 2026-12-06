@@ -27,7 +27,7 @@ on it is claimed. Pursue only if the criterion in §5 is met.
 
 - **(a) Energy and Sobolev moments on `T³`.** Galerkin truncation on `{k ∈ ℤ³ : |k| ≤ K}`; first target:
   the bilinear term `⟨B(u,u), u⟩ = 0` for divergence-free finite Fourier sums, giving Leray's energy
-  identity `E' = −2ν ∑ |k|²|û_k|²` for the truncation.
+  identity `E' = −2ν ∑ |k|²|û_k|²` for the truncation. **Done 6 Dec 2026: §9.3.**
 - **(b) Dyadic shell model.** Done in part (§4).
 - **(c) Shell sums as Dirichlet/Mellin objects.** First target: for `e_n ≥ 0` supported on `n = λ^j`,
   the moment `M_s = ∑ λ^{2sj} e_j` as a Dirichlet series in `−2s` with abscissa `σ_c`; Lean: blow-up of
@@ -3659,3 +3659,39 @@ comparison. Our link: the lifespan constant is an Euler factor of the shell seri
 operator is the shift `λ^{−w}`.
 
 **Next.** F3 (Galerkin energy identity on `T³`), then F4.
+
+### 9.3 F3: Galerkin truncations on `T³` are energy-neutral (6 Dec 2026)
+
+**Library check.** `grep -rn "navier\|galerkin"` over `tau-track/TauTrack`: nothing. Mathlib:
+`Finset.sum_involution`, `HasDerivAt.norm_sq`, `Complex.inner`; no Navier–Stokes or Galerkin
+system (§1). TauCeti's Sobolev files are for whole space and are not needed for finite sums.
+
+**Lean** (`S73/GalerkinEnergy.lean`, standard axioms). Modes `S ⊆ ℤ³` (a `Finset`), coefficients
+`û_k ∈ ℂ³`; `IsGalerkinField`: supported in `S`, real (`û_{−k} = conj û_k`), divergence free
+(`k · û_k = 0`).
+- `nonlin`: `B_k = ∑_{p ∈ S} i (û_p · (k − p)) û_{k−p}`, the Fourier coefficient of `(u·∇)u`.
+- `pair_nonlin_eq`, `tri_add_tri`, `sum_tri_eq_zero`, **`pair_nonlin_eq_zero`**: `⟨B(u,u), u⟩ = 0`.
+  The pairing is a sum of triad terms `i(û_p · q)(û_q · û_r)`, `p + q + r = 0`; the involution
+  `(k, p) ↦ (p − k, p)` swaps `q ↔ r`, and a term plus its partner is
+  `i(û_p · (q + r))(û_q · û_r) = −i(û_p · p)(…) = 0`.
+- `leray`, `dot_leray`, `pair_leray_nonlin`: the Leray projection `P_k` does not change the pairing
+  with a divergence-free field.
+- `galerkinField`, `GalerkinSolution`, **`hasDerivAt_energy`**: for `û_k' = −P_kB_k − ν|k|²û_k`,
+  `k ∈ S`, real and divergence free along the flow, `E' = −2ν ∑_{k ∈ S} |k|²|û_k|²`.
+- `shear_isGalerkinField`: the shear mode `u = (cos x₂, 0, 0)` meets the hypotheses.
+
+**Not formalised.** That the Galerkin flow keeps reality and divergence-freeness (it does: `k · P_k = 0`
+and `S = −S`), existence of the Galerkin solution (a finite ODE, Picard–Lindelöf), and the passage
+`S ↑ ℤ³` to Leray–Hopf weak solutions with the energy *inequality*.
+
+**Reading.** The dyadic model of §4 and §9.2 is the caricature in which each triad is replaced by
+nearest-neighbour shells `(j − 1, j, j + 1)`; `DyadicShell.sum_mul_field_eq_zero` (telescoping flux) is
+the shell version of `sum_tri_eq_zero` (cancelling triads). In both, the nonlinearity only moves
+energy; what can blow up is where it goes.
+
+**Links to classical results.** Leray (1934) for the energy identity; the triad decomposition and
+detailed conservation per triad are classical in turbulence theory (Kraichnan). Our link: the same
+cancellation is a `Finset.sum_involution` on triads, and the shell model's telescoping is its
+nearest-neighbour shadow.
+
+**Next.** F4.
