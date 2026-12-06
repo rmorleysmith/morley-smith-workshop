@@ -9119,7 +9119,46 @@ Route B′, same afternoon (STRUCTURES 1.79; account §7.5). No named input; RH 
     - `galoisInv_oddPrimes_eq_etaleInv`, `mem_galoisInv_splitPrimes_iff_etale`: S62's modelled invariants are
       §6.4's `etaleInv`, over `ℚ` and over `ℚ(i)`.
 
-Done in Lean: items 18–57, named in STRUCTURES 1.79, 1.81, 1.92 and 1.98–1.102.
+58. **The ladder of `E_i × E_ρ`** (`MixedLadder.lean`; C2, 1696ffb).
+    - `Hom(E_i, E_ρ) = 0`: S51's `finrank_hodgeClasses_prod` at `(i, ρ)` is `2 + rank Hom`, S67's `finrank_NSiRho` is
+      `2`; `Submodule.finrank_eq_zero`.
+    - Multiplicities: over `ℚ`, `1 − qX = −q(X − q⁻¹)` and `1 + qX = q(X + q⁻¹)`; `rootMultiplicity_mul` on
+      `h2Mixed = (1 − pX)²·M`. At `p ≡ 11`, `M = (1 − pX)²(1 + pX)²` (S67's `mixedTensorCharPoly_eleven`); off it,
+      `M(±p⁻¹) ≠ 0` (S67's `no_eigenvalue_pm_p_off_chi12`), so `M` adds nothing.
+    - Over `𝔽_{p²}`: the eigenvalue `p²` of `Frob²` comes from `±p`; at `p ≡ 11`, `P(X)P(−X) = (1 − p²X²)⁶` by `ring`
+      after `comp (−X)`.
+59. **The arithmetic ladder** (`ArithmeticLadder.lean`; C2, 23815e0).
+    - `endOver F ι = {α | ∀σ, σι = ι ∨ ᾱ = α}`, a submodule (`star_zsmul`). If some `σ₀` moves `ι` it is `{Im α = 0}`
+      (rank 1, `α ↦ Re α`); if none does it is `⊤` (rank 2, `ℤ[i] ≃ ℤ²`, `gaussEquiv`; `Module.Free`, `Module.Finite`
+      instances on `GaussianInt` through it).
+    - On `NS` (`x₁₂ = x₃₄`, `x₁₄ = x₂₃`), `conjClass x = x ⟺ x₁₂ = 0 ⟺ ᾱ = α` (`conjClass_eq_self_iff`), so
+      `g_σ x = x ⟺ σι = ι ∨ ᾱ = α` and `x ∈ etaleInv ⟺ x ∈ NS ∧ α(x) ∈ End_F`.
+    - `etaleInvEquiv`: `x ↦ ((x₁₃, x₂₄), α(x))`, inverse `Sum.elim ![−b, m, a] ![−b, n, a]`; coordinates by `fin_cases`.
+      `finrank_etaleInv` by `Module.finrank_prod`.
+    - `tateGauss_galois_iff`: apply `cycleClass_galClass` to `gaussClass α` (fibre part `0`, `α(gaussClass α) = α`),
+      read the `End(T_ℓ)` component, cancel `T_ℓ` by `tateGauss_injective`, and split on `σι = ι`
+      (`classGauss_conjClass`).
+60. **The glue group as a braiding** (`GlueBraiding.lean`; C2, c1f83cd).
+    - `glue_eq_wedgeZ`: `⟨x, t₁⟩ = x₁₂ − N x₃₄`, which differs from S48's `x₁₂ + N x₃₄` by `2N x₃₄`;
+      `linear_combination` with `(2N : ZMod 2N) = 0`.
+    - `nsProj_perp`, `nsProj_halfNorm`: expand `wedgeQ`, `tN₁`, `tN₂` by `simp`, then `field_simp; ring`.
+    - `exp_nsProj_halfNorm`: write `a = a mod 2N + 2N k` (`Int.emod_add_mul_ediv`, `ZMod.val_intCast`); then
+      `(a² − (a mod 2N)²)/4N = k(a mod 2N) + Nk² ∈ ℤ` (`sq_sub_sq_val_div`). The exponent differs from that of
+      `glueForm` by an integer, and `Complex.exp_int_mul_two_pi_mul_I` closes it.
+    - `sum_glueForm`: `Finset.sum_mul_sum` against S76's `rankOneModule_gaussSum_eq_sum`; then
+      `((1 + i)√N)² = 2N·i` by `Real.sq_sqrt` and `I_sq`.
+61. **Weil-type curves** (`WeilTypeCurve.lean`; C2, 2fa38be).
+    - Points: `(cy)² = c²y² = −x·h(x²) = (−x)·h((−x)²)`. `σ_c² = (x, −y)` and `σ_{−c}σ_c = id` by
+      `linear_combination` with `c² = −1`.
+    - `E_i`: `y² = x³ + a₄x` is `x·h(x²)` at `h = X + C a₄`. TauCeti's `[i]` on points is S75's
+      `pointMap_gaussianIntCMAction_sqrtd_some`.
+    - Galois: `aeval (τz) h = τ(aeval z h)` (`aeval_algHom_apply`) for `h` over `F`; `τc = ±c` from
+      `sq_eq_sq_iff_eq_or_eq_neg`.
+    - Differentials: `mapSemilinear_smul`, `mapSemilinear_D`, `map_inv₀`, then compare scalars:
+      `−(−x)ᵏ(cy)⁻¹ = (−1)ᵏc·xᵏy⁻¹` by `field_simp` and `c² = −1`.
+    - Counts: induction on `g` with `Finset.range_add_one`, `Finset.filter_insert`, `omega`.
+
+Done in Lean: items 18–61, named in STRUCTURES 1.79, 1.81, 1.92, 1.98–1.102 and 1.106–1.108.
 
 ## S76: braidings are quadratic forms (6 Dec 2026)
 

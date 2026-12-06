@@ -18,7 +18,10 @@ work, all on 6 Dec 2026, in `tau-track/TauTrack/S75/` and `Hub/`, with standard 
   group and ray class formulas as one formula; S42's Epstein class `L`-functions; Kuroda at the prime sides; the
   zeros of `ξ_{ℚ(ζ₁₂)}` as those of `ξ` and three Dirichlet `ξ(χ)` (§7.12). Hecke's theta inversion for an
   imaginary quadratic field as the Weil `S` of the lattice `√2 · 𝓞_K` (§7.13). Hodge = Tate for `E_i × E_i` over
-  `ℚ(i)`, and S43's four curves read `ℓ`-adically, three over `ℚ` and one over `ℚ(i)` (§6.5).
+  `ℚ(i)`, and S43's four curves read `ℓ`-adically, three over `ℚ` and one over `ℚ(i)` (§6.5). S51's ladder
+  `ρ = 2 + rank Hom` in every characteristic for `E_i × E_ρ` (§6.6) and over a field `F` for `E_i × E_i`,
+  `ρ_F = 2 + rank End_F` read `ℓ`-adically (§6.7). S48's glue group of `E_i × E_{Ni}` as S76's braiding
+  `⟨2N⟩ ⊕ ⟨2N⟩` (§6.8). S44's Weil-type curves `y² = x·h(x²)` with `E_i` as the genus-one member (§6.9).
 - **Consolidation** (§7.14). S42's Epstein completion of a class group `L`-function and §7.9's `ξ_χ` are one
   function, and their two functional equations are one: `W(χ) ξ_{χ⁻¹} = ξ_χ` for imaginary quadratic fields.
 - **Open** (§8): proposals awaiting the owner's choice.
@@ -282,6 +285,86 @@ Classical: Tate modules and `End(E) ⊗ ℤ_ℓ ↪ End(T_ℓ E)` (Silverman *AE
 Classical: for divisors on abelian varieties over number fields, Tate's conjecture is Faltings's theorem (1983)
 `[memory]`. Here it is the shape at the level of classes, with the `ℓ`-adic Galois action read off TauCeti's Tate
 module.
+
+### 6.6 Link C2: the ladder of `E_i × E_ρ` in every characteristic (6 Dec 2026, night; 1696ffb)
+
+`S75/MixedLadder.lean` reads S67's Frobenius on `H²(E_i × E_ρ)` on S51's ladder `ρ(E × E′) = 2 + rank Hom(E, E′)`.
+- `finrank_homLattice_I_rho`, `homLattice_I_rho_eq_bot`: S67's `ρ(E_i × E_ρ) = 2` (`finrank_NSiRho`) against S51's
+  `finrank_hodgeClasses_prod` gives `Hom(E_i, E_ρ) = 0`. Over `ℂ` the product stands on the bottom rung.
+- `rootMultiplicity_h2Mixed_off`, `rootMultiplicity_h2Mixed_eleven`: the eigenvalue `p` of `Frob_p` on `H²` has
+  multiplicity `2` for `p ≢ 11 (mod 12)` and `4` for `p ≡ 11`. The eigenvalue `−p` has multiplicity `0` and `2`.
+- `tateCount_off`, `tateCount_eleven`, `h2Mixed_mul_comp_neg_eleven`: over `𝔽_{p²}` the eigenvalue `p²` of `Frob_p²`
+  has multiplicity `2` for `p ≢ 11` and `6` for `p ≡ 11`. At `p ≡ 11`,
+  `det(1 − X·Frob) det(1 + X·Frob) = (1 − p²X²)⁶`, so every eigenvalue of `Frob²` is `p²`.
+- `ladder_EiErho` puts the three counts side by side.
+
+Reading: by Tate's theorem for abelian varieties over finite fields (1966), the multiplicity of `q` as an eigenvalue of
+the `q`-Frobenius on `H²` is the Picard number over `𝔽_q`, again `2 + rank Hom_{𝔽_q}`. Off the `χ₁₂` row the ladder
+stays on its bottom rung in every characteristic. On the row both reductions are supersingular with trace `0`, so over
+`𝔽_p` they are isogenous and `ρ = 4`. Over `𝔽_{p²}`, `ρ = 6 = b₂`: a supersingular abelian surface (Shioda),
+above S51's ceiling `ρ ≤ 4` in characteristic `0` (`finrank_hodgeClasses_prod_le`).
+
+### 6.7 Link C2: the arithmetic ladder, `ρ_F = 2 + rank End_F` (6 Dec 2026, night; 23815e0)
+
+`S75/ArithmeticLadder.lean` reads S51's ladder for `E_i × E_i` over a field `F`, with §6.4's `ℓ`-adic realisation.
+- `endOver F ι`: `End_F(E_i)` inside `ℤ[i]`, the `α` fixed by every `σ ∈ Gal(L/F)`.
+- `tateGauss_galois_iff`: **`T_ℓ[α]` commutes with the Galois action on the Tate module exactly when `α ∈ End_F`.**
+  This has the shape of Tate's isogeny theorem, for the endomorphisms coming from `ℤ[i]`.
+- `mem_etaleInv_iff_endOver`, `etaleInvEquiv`: the classes with Galois-fixed realisation are `ℤ² × End_F`, the two
+  fibres and the endomorphisms defined over `F`. This is S51's `hodgeClassesProdEquiv` over `F`.
+- `finrank_etaleInv`: **`ρ_F = 2 + rank End_F`**. `finrank_etaleInv_rungs`: `3 = 2 + 1` if some `σ` moves `√−1`, and
+  `4 = 2 + 2` if none does.
+- `ladder_rat_etale`: over `ℚ`, `End_ℚ = ℤ`, `ρ_ℚ = 2 + 1` is the order of the pole of `L(H², s)` at `s = 2`, and
+  `T_ℓ[α]` is `Gal(ℚ̄/ℚ)`-equivariant exactly for `α ∈ ℤ`.
+
+So over `ℚ` the CM surface `E_i × E_i` stands on the middle rung, where a curve without complex multiplication stands
+over `ℂ` (S51's `finrank_hodgeClasses_three`). It reaches the top rung over `ℚ(i)`. Classical: Tate (1966) and
+Faltings (1983) for `Hom_F(A, B) ⊗ ℤ_ℓ = Hom_{Gal}(T_ℓA, T_ℓB)` `[memory]`; here the part of it that `ℤ[i]` sees.
+
+### 6.8 Link C2: S48's glue group carries S76's braiding `⟨2N⟩ ⊕ ⟨2N⟩` (6 Dec 2026, night; c1f83cd)
+
+`S75/GlueBraiding.lean` joins S48's glue group of `E_i × E_{Ni}` (`glueEquiv`, `index_ns_sup_tr`) with S76's rank-one
+braiding (`Braiding/RankOne.lean`, imported and not edited). Pairings are S43's `wedgeZ`. The intersection form is its
+negative, and under it `T = ⟨2N⟩ ⊕ ⟨2N⟩` is positive definite.
+- `glue_eq_wedgeZ`: **S48's glue map is the pairing with `T`**, `glue x = (⟨x, t₁⟩, ⟨x, t₂⟩) mod 2N`: the projection
+  of `Λ²ℤ⁴` to the discriminant group `T^∨/T`.
+- `nsProj`, `nsProj_perp`, `nsProj_halfNorm`: the `NS`-component
+  `π(x) = x + (⟨x, t₁⟩/2N)t₁ + (⟨x, t₂⟩/2N)t₂` is orthogonal to `T`, and
+  `π(x)²/2 = x²/2 + (⟨x, t₁⟩² + ⟨x, t₂⟩²)/4N`, with `x²/2 ∈ ℤ` (`wedgeZ_self_eq`).
+- `exp_nsProj_halfNorm`: **`e(π(x)²/2) = e(μ²/4N) e(ν²/4N)` for `(μ, ν) = glue x`**. The discriminant form of `NS`,
+  read through the glue, is S76's `⟨2N⟩ ⊕ ⟨2N⟩`. Under the intersection form it is the inverse of that of `T`.
+- `sum_glueForm_eq`: the Gauss sum of the glue group is `((1 + i)√N)² = 2N·i = √(4N²) · e(2/8)`, central charge `2`.
+- `glue_braiding_four`: at `N = 4`, S43's gap, the glue group has order `64` and Gauss sum `8i`.
+
+Classical links reached: Nikulin (1979), `A_NS ≅ A_T` with `q_NS = −q_T` for a primitive sublattice of an even
+unimodular lattice, here in coordinates for `E_i × E_{Ni}`; Shioda–Mitani (1974) for the transcendental lattice of a
+singular abelian surface as a binary form; Milgram's formula. At `N = 1`, `T` has the Gram matrix of `A₁ ⊕ A₁`, the
+lattice `√2 · 𝓞_{ℚ(i)}` of §7.13.
+
+### 6.9 Link C2: S44's Weil-type curves, with `E_i` as the genus-one member (6 Dec 2026, night; 2fa38be)
+
+`S75/WeilTypeCurve.lean` joins S44 stage 5 (the curves `y² = x·h(x²)`, `[hand]` and `[script]` there) to the complex
+multiplication behind §6.4.
+- `onWeilCurve_weilAut`, `weilAut_weilAut`, `weilAut_neg_weilAut`: `σ_c(x, y) = (−x, cy)` with `c² = −1` preserves
+  `y² = x·h(x²)`. Its square is the hyperelliptic involution, and `σ_{−c} = σ_c⁻¹`.
+- `onWeilCurve_iff_short`, `pointMap_gaussCM_eq_weilAut`: **`y² = x³ + a₄x` is the member with `h = t + a₄`, and on
+  its points TauCeti's `[i]` is `σ_ι`**. So `E_i : y² = x³ − x` is the genus-one curve of S44's family, and `σ` is
+  its complex multiplication. `pullback_gaussCM_invariantDifferential`: `[i]*ω = iω` (TauCeti).
+- `map_weilAut`, `map_weilAut_of_ne`, `onWeilCurve_map`: for `h` over `F` and `τ ∈ Aut(L/F)`,
+  `τ ∘ σ_c = σ_{τc} ∘ τ`. An element moving `c` conjugates `σ_c` to `σ_c⁻¹`. This is the Galois law of `[i]`
+  (`tate_gaussCM_galois`) in every genus, and on classes the swap `Γ_i ↦ Γ_{−i}` of §6.5.
+- `mapSemilinear_weilForm`: **`σ*(xᵏ dx/y) = (−1)ᵏ c · xᵏ dx/y`** in Kähler differentials, through TauCeti's
+  `KaehlerDifferential.mapSemilinear`. S44's `[hand]` eigenvalue computation is now a theorem.
+- `weilSignature_eq`, `weilSignature_one`, `weilSignature_four`, `weilSignature_eq_iff`: among `k < g`, the
+  eigenvalue `c` occurs `⌈g/2⌉` times and `−c` occurs `⌊g/2⌋` times. This gives `(1, 0)` at `g = 1` (complex
+  multiplication) and `(2, 2)` at `g = 4` (Weil type), with `p = q` exactly when `g` is even.
+
+TauCeti proves that `xᵏ dx/y`, `k < g`, span the regular differentials of `y² = f(x)`
+(`weilDifferentialFiltration_zero_eq_span_of_sq_eq`). It works with Weil differentials, and the comparison with
+Kähler differentials is not made here. With that comparison the counts above are the signature of `ℚ(i)` on `J(C)`.
+The Galois element moving `c` exchanges the two eigenvalues, so it carries signature `(p, q)` to `(q, p)`, and the
+Weil-type condition `p = q` is the one it preserves. Classical: Weil (1977) on abelian varieties of Weil type, and
+the CM type of `E_i`.
 
 ## 7. T5: Weil's explicit formula and positivity (built, §7.4–§7.10; link-ups from §7.11)
 

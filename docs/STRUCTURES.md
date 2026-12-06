@@ -3268,6 +3268,55 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Gleason's theorem itself (Type II enumerators lie in `ℂ[W_{H₈}, W_{G₂₄}]`) against
     `M_*(SL₂(ℤ)) = ℂ[E₄, E₆]`: the image of the condensation map.
 
+### 1.106 The ladder `ρ = 2 + rank Hom` read arithmetically: over `F` by the Tate module, over `𝔽_q` by Frobenius (6 Dec 2026)
+
+- **Status.** Lean, standard axioms (account `docs/ZETA-TATE-CONSOLIDATION.md` §6.6–§6.7, link C2):
+  `S75/ArithmeticLadder.lean` (`endOver`, `tateGauss_galois_iff`, `etaleInvEquiv`, `finrank_etaleInv`,
+  `ladder_rat_etale`) and `S75/MixedLadder.lean` (`homLattice_I_rho_eq_bot`, `rootMultiplicity_h2Mixed_eleven`,
+  `tateCount_eleven`, `ladder_EiErho`), on S51's ladder (`finrank_hodgeClasses_prod`) and the `ℓ`-adic
+  realisation of 1.71 and 1.102.
+- **Statement.**
+  - For `E_i × E_i` over a field `F`: `T_ℓ[α]` is Galois-equivariant iff `α ∈ End_F(E_i)`. The classes with
+    Galois-fixed realisation are `ℤ² × End_F`, so `ρ_F = 2 + rank End_F`: `3` over `ℚ`, `4` over `ℚ(i)`.
+  - For `E_i × E_ρ`: `Hom = 0`, the bottom rung over `ℂ`. The eigenvalue `p` of `Frob_p` on `H²` has multiplicity `2`
+    off `p ≡ 11 (mod 12)` and `4` on it. Over `𝔽_{p²}` the counts are `2` and `6 = b₂`.
+- **Classical link.** Our links reached the shape of Tate's isogeny theorem (Tate 1966 over finite fields, Faltings
+  1983 over number fields) for the endomorphisms from `ℤ[i]`, and, with Tate's theorem read as `ρ(𝔽_q) =`
+  multiplicity of `q`, Deuring's supersingular reductions and Shioda's supersingular surfaces (`ρ = b₂`).
+- **Could parallel.**
+  - `E_ρ × E_ρ` over `ℚ` and `ℚ(√−3)`, once `ℤ[ρ]` acts through TauCeti's `CMAction` (account §6.4).
+  - The ladder for `Eⁿ`: `ρ_F(Eⁿ) = n + (n choose 2)·rank End_F`, the `n × n` Hermitian matrices over `End_F`.
+
+### 1.107 A glue group is a braiding: `Λ²ℤ⁴/(NS ⊕ T)` for `E_i × E_{Ni}` is `⟨2N⟩ ⊕ ⟨2N⟩` (6 Dec 2026)
+
+- **Status.** Lean, standard axioms (account §6.8, link C2): `S75/GlueBraiding.lean` (`glue_eq_wedgeZ`,
+  `nsProj_halfNorm`, `exp_nsProj_halfNorm`, `sum_glueForm_eq`, `glue_braiding`, `glue_braiding_four`), joining S48's
+  `GlueIndex` to S76's `rankOneModule` (1.90, 1.94).
+- **Statement.** S48's glue map is the pairing with `T` modulo `2N`, the projection to the discriminant group of `T`.
+  The half-norm of the `NS`-component, read through the glue, is `e(μ²/4N)e(ν²/4N)`, S76's rank-one braiding twice.
+  The Gauss sum is `2N·i`, central charge `2`. At `N = 4` (S43's gap) the glue group has order `64` and Gauss sum `8i`.
+- **Classical link.** Our link reached Nikulin's gluing (1979), `A_NS ≅ A_T` with `q_NS = −q_T`, in coordinates. It
+  also reached the transcendental lattice of a singular abelian surface as a binary form (Shioda–Mitani 1974), and
+  Milgram's formula.
+- **Could parallel.**
+  - Condensation (1.94) on the indefinite side: `H² = U³` as `NS ⊕ T` condensed along the graph of the anti-isometry.
+  - `E_ρ × E_{Nρ}`: `T` with the `A₂` form scaled, and its glue group as S76's `A₂` braiding.
+
+### 1.108 `E_i` is the genus-one Weil-type curve: `σ(x, y) = (−x, iy)` in every genus (6 Dec 2026)
+
+- **Status.** Lean, standard axioms (account §6.9, link C2): `S75/WeilTypeCurve.lean` (`onWeilCurve_weilAut`,
+  `pointMap_gaussCM_eq_weilAut`, `map_weilAut_of_ne`, `mapSemilinear_weilForm`, `weilSignature_eq_iff`), joining S44
+  stage 5 to TauCeti's `[i]` and S75's `GaussianCM`.
+- **Statement.** `y² = x·h(x²)` carries `σ_c(x, y) = (−x, cy)`, `c² = −1`. Its square is the hyperelliptic involution.
+  For `h = t + a₄` the curve is `y² = x³ + a₄x` and `σ_ι` is TauCeti's `[i]`. Galois conjugates `σ_c` to `σ_{τc}`.
+  `σ*(xᵏ dx/y) = (−1)ᵏ c · xᵏ dx/y`, so the counts of the two eigenvalues among `k < g` are `(⌈g/2⌉, ⌊g/2⌋)`: `(1, 0)`
+  at `g = 1` and `(2, 2)` at `g = 4`.
+- **Classical link.** Our link reached the CM type of `E_i` and Weil's abelian varieties of Weil type (1977) as two
+  members of one family. Under Galois the signature `(p, q)` becomes `(q, p)`, and Weil type is the case it fixes.
+- **Could parallel.**
+  - `y² = x·h(x³)` with `σ(x, y) = (ρx, ±y)`: `E_ρ`-type at genus one, Eisenstein Weil type higher up.
+  - The comparison of Kähler and Weil differentials in TauCeti, which would make the counts the signature on `J(C)`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
