@@ -14,7 +14,9 @@ work, all on 6 Dec 2026, in `tau-track/TauTrack/S75/` and `Hub/`, with standard 
 - **Ramified Hecke characters** (§7.10). The functional equation built ourselves from Hecke's theta inversion, at
   the owner's request, and checked against Mathlib's Dirichlet root number at `K = ℚ`.
 - **Link-ups** (§7.11 on). The Tate part of S62's central object `L(H²(E_i × E_i)/ℚ(i))` in Weil's explicit
-  formula, with Tate's multiplicity `rank NS = 4` as the coefficient of the polar term (§7.11).
+  formula, with Tate's multiplicity `rank NS = 4` as the coefficient of the polar term (§7.11). The Dirichlet, class
+  group and ray class formulas as one formula; S42's Epstein class `L`-functions; Kuroda at the prime sides; the
+  zeros of `ξ_{ℚ(ζ₁₂)}` as those of `ξ` and three Dirichlet `ξ(χ)` (§7.12).
 - **Open** (§8): proposals awaiting the owner's choice.
 
 ## 0. How the claims were checked (6 Dec 2026)
@@ -261,6 +263,7 @@ Classical: Tate modules and `End(E) ⊗ ℤ_ℓ ↪ End(T_ℓ E)` (Silverman *AE
 | ray class `ψ ≠ 1` | `IsRayCompletion.rieszWeil` | `exists_rayClassExplicitFormula` | `rayClass_weil_positivity` (`HeckeGRH`) | 7.10 | 5fecd89 … 3eb2122 |
 | `ℙⁿ`, `LG(N, 2N)` | from `ζ` | `cellular_explicitFormula`, `lagrangian_explicitFormula` | from RH | 7.4, 7.6 | 605c7d7, b83ae49 |
 | Tate part `ζ_{ℚ(i)}(s − 1)⁴` of S62's central object | — | `tatePart_explicitFormula` | — | 7.11 | 1b6f30b |
+| `L(s, χ)` from the ray class formula; S42's `classL`; `ζ_{ℚ(ζ₁₂)}` | — | `dirichletExplicitFormula_of_rayClass`, `heckeClassExplicitFormula_classL`, `dedekindExplicitFormula_twelve`, `zeroSide_twelve` | — | 7.12 | ab3ee66, dead4b9, 159d3b8, 03249c1 |
 
 The history of the strand: §7.1–§7.3 (what exists, stages, paths through our framework), then §7.4–§7.10 in the
 order built.
@@ -944,9 +947,10 @@ the Hecke `L`-functions of CM elliptic curves such as `L(E_i, s)` would be insta
 - `ExplicitFormulaFor.twist` (`S75/ExplicitFormula.lean`): the Tate twist of any explicit formula. Testing against
   `u(x)eʲˣ` moves the zeros to `ρ + j`, and the prime coefficients become `a(m)mʲ` and `b(m)m⁻ʲ`. §7.4's
   `zetaExplicitFormula_twist` is now its instance at `ζ`.
-- `normCoeff_vonMangoldt_gauss`: `Σ_{N𝔞 = n} Λ(𝔞) = Λ(n)(1 + χ₋₄(n))` over `ℤ[i]`. From S62's
+- `normCoeff_vonMangoldt_gauss` (moved to `S75/KurodaPrimeSide.lean`, §7.12): `Σ_{N𝔞 = n} Λ(𝔞) = Λ(n)(1 + χ₋₄(n))`
+  over `ℤ[i]`. From S62's
   `ζ_{ℚ(i)} = ζ · L(χ₋₄)` (`dedekindZeta_gaussian`) by logarithmic derivatives on `Re s > 1`
-  (`LSeries_normCoeff_vonMangoldt_gauss`) and Mathlib's uniqueness of Dirichlet coefficients. Prime by prime: a split
+  and Mathlib's uniqueness of Dirichlet coefficients. Prime by prime: a split
   `p` has two ideals of norm `p`, giving `2 log p`; an inert `p` has none of norm `p` and one of norm `p²`, giving
   `Λ(p²)(1 + 1) = 2 log p`; and `2` has one of norm `2`, giving `log 2`.
 - `tatePart_explicitFormula`: for every `u ∈ C²_c`,
@@ -963,6 +967,67 @@ the pole, which S62 proves for `E_i × E_i`, appearing as the multiplicity `r` o
 Not covered: the factor `L(ψ, s)²`. Here `ψ` has infinity type `≠ 0` (weight 3, `Γ_ℂ(s + 1)`), and §7.10's archimedean
 match covers `Γ_ℝ(s)`, `Γ_ℝ(s + 1)` and `Γ_ℂ(s)` only. With that extension (proposal 1 of §8, non-zero infinity type),
 the explicit formula of the whole central object would be the sum of the two formulas, by `sum_primeSide`.
+
+### 7.12 Link B2: Dirichlet, ideal class and ray class are one formula (6 Dec 2026, night)
+
+Three files join §7.8–§7.10 to each other and to S42 and S71.
+
+**Dirichlet from ray class** (`S75/RayDirichletExplicit.lean`, ab3ee66). §7.10 already recovered §7.9 at conductor `1`
+(`heckeClassExplicitFormula_of_isRayCompletion`). At `K = ℚ`, with `ψ` the ray class character of a primitive
+Dirichlet character `χ ≠ 1`:
+- TauCeti's entire completion of the Dirichlet card is `N^{s/2}Λ(χ, s)`, which is every ray completion of `ψ`
+  (`dirichletData_entireCompletion`, with the calibration's `eq_completedLFunction_of_isRayCompletion`);
+- the ray archimedean term is the Dirichlet one, by parity (`rayArchSide_rat`);
+- `Σ_{N𝔞 = n} ψ(𝔞)Λ(𝔞) = χ(n)Λ(n)` (`rieszCoeff_toPrimitiveRayClassCharacter`), from `L(ψ, s) = L(χ, s)` by
+  logarithmic derivatives and uniqueness of Dirichlet coefficients;
+- so `DirichletExplicitFormula χ` follows from the ray class formula (`dirichletExplicitFormula_of_rayClass`). The
+  three formulas of §7.8–§7.10 are one formula, read at `K = ℚ`, at conductor `1`, and in general.
+
+**S42's Epstein class `L`-functions** (`S75/ClassEpsteinLink.lean`, dead4b9). S42 continued `L(s, χ)` for class group
+characters of imaginary quadratic fields as `Σ_c χ(c)ζ(s, c)`, each `ζ(s, c)` an Epstein zeta function
+(`S42.classL`, 25 Nov). For `χ ≠ 1`:
+- `classL_eq_heckeLFunctionC`: it is TauCeti's Hecke `L`-function off `s = 1` (the same Dirichlet series on
+  `Re s > 1`, both analytic on the connected set `ℂ ∖ {1}`);
+- `heckeClassXi_eq_zero_iff_classL`, `analyticOrderNatAt_heckeClassXi_eq_classL`: the zeros of `ξ_χ` are the zeros of
+  S42's `L(s, χ)` in the critical strip, with the same multiplicities;
+- `heckeClassExplicitFormula_classL`: §7.9's formula as a sum over the zeros of S42's `L(s, χ)`.
+
+**Prime sides and Kuroda** (`S75/KurodaPrimeSide.lean`, 159d3b8). The explicit formula is additive in `−L′/L`, so
+where `ζ_K` is a product of Dirichlet `L`-functions, the prime side of §7.7 is the sum of those of §7.8:
+- `Σ_{N𝔞 = n} Λ(𝔞) = Λ(n) Σ_χ χ(n)` for `ℚ(i)`, `ℚ(ρ)` and `ℚ(ζ₁₂)` (`normCoeff_vonMangoldt_gauss`, `_eisenstein`,
+  `_twelve`), from the corpus factorisations `dedekindZeta_gaussian`, `dedekindZeta_eisenstein`,
+  `dedekindZeta_twelve`; the generic step is `normCoeff_vonMangoldt_eq`;
+- `dedekindExplicitFormula_twelve`: §7.7's formula for `ζ_{ℚ(ζ₁₂)}` with coefficients
+  `Λ(m)(1 + χ₋₄(m) + χ₋₃(m) + χ₁₂(m))`, the characters proved real (`conj_chiTwelve_apply`);
+- `kuroda_primeSide`: `Λ_{ℚ(ζ₁₂)} + 2Λ = Λ_{ℚ(i)} + Λ_{ℚ(ρ)} + Λ(1 + χ₁₂)`, Kuroda's
+  `ζ_K ζ² = ζ_{K₁}ζ_{K₂}ζ_{K₃}` at the prime sides, the last term that of `ζ_{ℚ(√3)} = ζ L(χ₁₂)`. It is the additive
+  form, at `χ = 1`, of the group-ring relation `2 + Σ_g g = Σ_j (1 + σⱼ)` in `ℤ[V₄]` behind S71's
+  `sq_mul_restrQ_eq`.
+
+S71's splitting for `χ ≠ 1` is multiplicative in the character: `χ²` is a product of two characters pulled back from
+`ℚ(i)` and `ℚ(ρ)`. That identity concerns the one Hecke character `χ²` of `ℚ(ζ₁₂)`, not a product of `L`-functions, so
+it has no additive form in the explicit formula. Its `L`-function enters only through `L(χ², s)` over `ℚ(ζ₁₂)`. For
+`ψ` of S69 this needs non-zero infinity type (proposal in §8).
+
+**Zero sides for `ℚ(ζ₁₂)`** (`S75/TwelveZeros.lean`, 03249c1). With the prime sides added, the archimedean and polar
+terms add too, so the zero sides do:
+- `rayArchSide_complex`: one complex place is one even and one odd real place,
+  `rayArchKernel e o (c₂ + 1) = rayArchKernel (e + 1) (o + 1) c₂`. This is `Γ_ℂ(s) = Γ_ℝ(s)Γ_ℝ(s + 1)` in the
+  kernels, by the digamma duplication formula (`gammaArchKernel_one_zero`, from Mathlib's `Complex.digamma_two_mul`);
+- `discr_twelve`: `d_{ℚ(ζ₁₂)} = 144`, from Mathlib's `IsCyclotomicExtension.Rat.discr` (all cyclotomic fields). The
+  corpus already had it as S69's `discr_Kz` (`S69/CycloTwelve.lean`). An earlier draft of this section said the
+  discriminant was absent; that was wrong, and a `git grep` of morley-smith-formal at origin/main found it;
+- `chiTwelve_isPrimitive`, `chiTwelve_even`: `χ₁₂ = χ₋₄χ₋₃` is primitive of conductor `12` and even;
+- `dedekindArchSide_twelve`: the archimedean term of `ζ_{ℚ(ζ₁₂)}` is the sum of those of `ζ`, `L(χ₋₄)`, `L(χ₋₃)` and
+  `L(χ₁₂)`, from `|d_K| = 144 = 1·4·3·12` and the parities;
+- `zeroSide_twelve`: **as Weil distributions, the zeros of `ξ_{ℚ(ζ₁₂)}` are the zeros of `ξ`, `ξ(χ₋₄)`, `ξ(χ₋₃)` and
+  `ξ(χ₁₂)`, with multiplicity.** The proof subtracts the four explicit formulas (§7.7, §7.8) from
+  `dedekindExplicitFormula_twelve` and uses nothing about the zeros themselves.
+
+Classical links reached: the explicit formula for `L(s, χ)` as the case `K = ℚ` of Hecke's (Weil 1952 treats both);
+the class group `L`-functions of imaginary quadratic fields as combinations of Epstein zeta functions (Dirichlet,
+Hecke), in the explicit formula; Dedekind's `ζ_K = Π_χ L(s, χ)` for abelian fields (Dirichlet, Dedekind) and Kuroda's
+relation (1950), both at the level of prime sides.
 
 ## 8. Open items and questions for the owner
 
