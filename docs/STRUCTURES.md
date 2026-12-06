@@ -2482,6 +2482,30 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     trivial-zero eigenfunctions. Weil's functional is then a sum over all of `L`'s spectrum met by `ξ`: zeros, poles
     and trivial zeros.
 
+### 1.82 Chowla–Selberg at Bolza's point: one Gamma period for `Ω` (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/BolzaThetaNull.lean`, `S73/ThetaAGM.lean`,
+  `S73/SingularK.lean` (S73-PLAN §8.26): `θv_zero_eq_Θ`, `Θ_half_zero_ω_sq`, `agm_theta_sq`,
+  `Θ_ω_sq_eq_legendreK`, `two_mul_legendreK_k₂`, `legendreK_k₂`, `θv_zero_chowla_selberg`,
+  `thetaChi10_eq`, `thetaChi10_chowla_selberg`.
+- **Statement.**
+  - `agm(θ₃(iy)², θ₄(iy)²) = 1` for `y > 0`; at `y = √2`, `θ₃(√−2)² = 2K(√2 − 1)/π`.
+  - `K(√2 − 1) = Γ(1/8)Γ(3/8)/(16 sin(π/8)√π)`, by one substitution and two beta integrals.
+  - `θ[00; 00](Ω) = e^{πi/8}((√2 − i)/2)^{1/2} Γ(1/8)Γ(3/8)/(2π)^{3/2}`, and
+    `χ₁₀(Ω) = i 2⁻¹⁶ θ₀₀(Ω)²⁰ = −2⁻¹⁶((√2 − i)/2)¹⁰(Γ(1/8)Γ(3/8))²⁰/(2π)³⁰`.
+- **Classical link.** Jacobi's `θ₃² = 2K/π` with Gauss's AGM; the singular modulus `√2 − 1`; the
+  singular value `K(k₂)` and the Chowla–Selberg formula for `ℚ(√−2)` (1967) `[memory]`. Our links
+  reach them from the split at `diag(τ, τ)` (Landen) and at `Ω` (the reduction to genus one), with
+  the substitution `σ` in place of the theory of complex multiplication.
+- **Could parallel.**
+  - *Class-mean Chowla–Selberg* (TauCeti's `chowlaSelberg_classMean`): with Lerch's formula and
+    `2η³ = θ₂θ₃θ₄`, its case `D = 8` and this value are the same number.
+  - *Other CM points*: each singular modulus with a beta substitution gives its `K`; in genus two,
+    `θ` at a CM point with a split reduces the same way (§8.20's `m`).
+  - *The split again*: `σ` changes sign under the automorphism `u ↦ (1 − u)/(1 + u)` of Bolza's
+    curve, and the genus-two period reduces to `E_{√−2}` along it `[hand]`, as the theta values
+    did along the split of §8.22.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

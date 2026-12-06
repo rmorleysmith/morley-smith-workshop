@@ -7933,6 +7933,56 @@ Done in Lean: all of the above, named in STRUCTURES 1.78.
 
 Done in Lean: all of the above, named in STRUCTURES 1.80.
 
+## S73 round 13: Chowla–Selberg at `Ω` (6 Dec 2026)
+
+`S73/BolzaThetaNull.lean`, `S73/ThetaAGM.lean`, `S73/SingularK.lean`; S73-PLAN §8.26,
+STRUCTURES 1.82.
+
+1. **Landen from the split.** `θ₂` at `diag(τ, τ)` is a product of two genus-one thetas
+   (`θ₂_diag`), and the split there (`landen_gen`) at `(a₀, a₁; b₀, b₁) = (0, 0; 0, 0)`,
+   `(0, 0; 1, 1)`, `(1, 1; 0, 0)`, `(0, 0; 1, 0)` gives `θ₃² = θ₃(2τ)² + θ₂(2τ)²`,
+   `θ₄² = θ₃(2τ)² − θ₂(2τ)²`, `θ₂² = 2θ₂(2τ)θ₃(2τ)` and `θ₄θ₃ = θ₄(2τ)²`. The last needs
+   `θ[½; ½] = 0`: reindex by `s ↦ −1 − s` (`Equiv.subLeft`), each term changes sign.
+2. **Half shift.** `θ₃((τ + 1)/2) = θ₃(2τ) + iθ₂(2τ)`: split `ℤ` into even and odd
+   (`parityEquiv`), with `m² + m` even.
+3. **Reduction at `Ω`.** `2(α₀ ± β₀)` are `2ω` and `2 − 1/z`; inversion from Mathlib's
+   `jacobiTheta₂_functional_equation`; `θ₂(τ + 2) = iθ₂(τ)`. The singular modulus: `−1/(ω/2) = ω`,
+   `((−iω/2)^{1/2})² = √2/2` (`cpow_nat_mul`), Landen at `ω/2`, one `linear_combination`.
+4. **Positivity.** `θ₄(iy) = θ(1 + iy) > 0` in `ComplexOrder` (TauCeti); `0 < z` means `z = Re z`
+   with `Re z > 0` (`Complex.lt_def`); `θ₃ = θ₄(2τ)²/θ₄` by `eq_div_iff`.
+5. **The AGM.** Real Landen by casting back (`push_cast`, `linear_combination`, `exact_mod_cast`).
+   The `ℝ≥0` sequences get `rfl` coercion lemmas `coe_aS`, `coe_bS`: rewriting inside the subtype
+   fails (motive not type correct). `agm_eq_agm_gm_am`, `agm_comm`, `sqrt((t₃t₄)²) = t₃t₄`. Limits
+   from `tendsto_jacobiTheta_comap_im_atTop` along `2ⁿy → ∞`; squeeze between `min_le_agm` and
+   `agm_le_max`, then `tendsto_nhds_unique`.
+6. **Gauss.** `B² = √(2√2 − 2) A²` from `B⁴ = (2√2 − 2)A⁴` (`sqrt_sq`); `agm(A², k′A²) =
+   A² agm(1, k′)` (`agm_mul_distrib`); TauCeti's `legendreK_eq_pi_div_two_mul_agm`.
+7. **The substitution.** `σ' = 2t(r² − t⁴ + k₂t²)/(k₂r³)` is written with `r²`, so that
+   `HasDerivAt.div`'s output matches by `field_simp; ring` with no side relation; `r² = 1 + t⁴`
+   is used afterwards. Strict monotonicity by `strictMonoOn_of_deriv_pos`; the image of `[0, 1]`
+   by `mapsTo_Icc` and `intermediate_value_Icc`. For `(1 − σ²)(1 − k₂²σ²)`: from `σk₂r = t² − k₂`,
+   two quadratic identities, each one `linear_combination` of `k₂² = 1 − 2k₂`; then cancel
+   `k₂²r⁴`. `(x²y)^{−1/2} = x⁻¹y^{−1/2}` (`mul_rpow`, `rpow_natCast`, `rpow_mul`).
+8. **Change of variables.** `integral_image_eq_integral_abs_deriv_smul` on `Icc 0 1`, which needs
+   no continuity at the singular endpoints; evenness by `integral_comp_neg` and
+   `integral_add_adjacent_intervals`, with TauCeti's integrability on `[−1, 1]`.
+9. **Beta.** `u = t^p` on `Ioo 0 1` (`hasDerivAt_rpow_const`, `rpow_left_injOn`, TauCeti's
+   `image_rpow_Ioo_zero_one`): `|pt^{p−1}|(t^p)^{c−1} = pt^{pc−1}` by `rpow_mul`, `rpow_add`. The
+   two integrands are `t^{8c−1}(1 − t⁸)^{−1/2}` at `c = 1/8, 3/8` by `norm_num`.
+10. **Reflection.** `Γ(5/8) = π/(cos(π/8)Γ(3/8))`, `Γ(7/8) = π/(sin(π/8)Γ(1/8))`;
+    `sin(π/8) = k₂ cos(π/8)` from Mathlib's radicals (`√(2 − √2) = (√2 − 1)√(2 + √2)` by squaring);
+    `(cos + k₂ sin) sin = k₂` from `sin² + cos² = 1`; the last identity is one
+    `linear_combination` after cancelling `k₂√π`.
+11. **At `Ω`.** `(2π)^{3/2} = 2√2 π√π` (`rpow_add`); `e^{πi/8} = cos + i sin` (`exp_mul_I`,
+    `ofReal_cos`); `8 sin cos = 2√2` (`sin_two_mul`); the complex identity splits into the real
+    ones `R₁ = cos(π/8) R₂` and `k₂R₁ = sin(π/8) R₂`.
+12. **`χ₁₀`.** `θ_m = vtab(m) θ₀₀` by `fin_cases`; `∏ vtab² = −i/4` by one `linear_combination`
+    whose coefficients come from sympy's division: the relations `κ² = (1 − i)/2`, `ζ₈² = i`,
+    `i² = −1` have coprime leading terms, so they form a Gröbner basis and the remainder is `0`.
+    Then `e^{20πi/8} = i` and `(w^{1/2})²⁰ = w¹⁰` (`cpow_nat_mul`).
+
+Done in Lean: all of the above, named in STRUCTURES 1.82.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

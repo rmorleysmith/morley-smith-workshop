@@ -672,6 +672,26 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   Dixon–Friedan–Martinec–Shenker 1987 `[memory]`). At the octahedron of branch points it gives the
   ratio `2` of fourth powers by a product of distances `[hand]`.
 
+### A35. Landen's doubling as a renormalisation step; Bolza's fermion in Gamma values (S73 §8.26, 6 Dec 2026)
+
+- **Mathematics** (`[Lean]`, `S73/ThetaAGM.lean`, `S73/SingularK.lean`). On the imaginary axis
+  `θ₃(iy)² = ∑_{m,n} e^{−πy(m² + n²)}` and `θ₄(iy)²` is the same sum with the sign `(−1)^{m+n}`.
+  Doubling `y` replaces the pair by its arithmetic and geometric means; the flow ends at the cusp,
+  where both are `1`, and its invariant `agm = 1` is Jacobi's `θ₃² = 2K/π`. At Bolza's point every
+  even theta constant, `∏ θ[δ](Ω)² = ((√2 − i)/2)¹⁰ P²⁰/4` and `χ₁₀(Ω)` are algebraic multiples of
+  powers of one number `P = Γ(1/8)Γ(3/8)/(2π)^{3/2}`.
+- **Physics** (`[memory]`). The two sums are traces over the momentum lattice of a free particle on
+  the square torus, at inverse temperature proportional to `y`: `θ₃²` is `Tr e^{−βH}` and `θ₄²` is
+  the trace with `(−1)^{m+n}` inserted (a twisted boundary condition in time). Landen's step takes
+  the pair at `β` to the pair at `2β`, a renormalisation step by a factor of two; the flow's
+  invariant is fixed by the zero-temperature limit, where only the ground state contributes. The
+  same AM–GM step is the Brent–Salamin iteration for `π` (TauCeti's `BrentSalamin`). At Bolza's
+  surface the chiral fermion partition functions of A33–A34 are now explicit numbers: the
+  D'Hoker–Phong denominator `Ψ₁₀(Ω) = ∏ θ[δ](Ω)²` is `((√2 − i)/2)¹⁰ P²⁰/4`.
+- **Later.** `η(√−2)` (§8.26's first proposal) is the determinant of the Laplacian on the flat torus
+  `ℂ/(ℤ + ℤ√−2)` through Kronecker's limit formula (Ray–Singer), and at CM points Chowla–Selberg
+  makes such determinants Gamma values `[memory]`.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691

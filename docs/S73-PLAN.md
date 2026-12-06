@@ -2975,5 +2975,124 @@ hold to `10⁻⁴⁰`, and `κ θ[00; 00](Ω) ≈ 0.84565 − 0.26879 i` is §8.
 **Next (proposal, not agreed).**
 - `θ₀₀(Ω)` by Chowla–Selberg over `ℚ(√−2)`: Bolza's Jacobian is built from `E_{√−2}` (§8.19),
   so `θ₀₀(Ω)²` is expected to be a period of `E_{√−2}` times an algebraic number.
+  Taken on 6 Dec 2026: §8.26.
 - `m = 5, 6, 7, 15` over `ℤ[√−m]` (§8.20's third proposal).
 - `Stab(Ω)` on the six branch points, read from `H^{1,0}` (§8.21's third proposal).
+
+### 8.26 `θ[00; 00](Ω)` by Chowla–Selberg: Gamma values at Bolza's point (6 Dec 2026)
+
+The owner asked on 6 Dec 2026 for `θ₀₀(Ω)` by Chowla–Selberg (the first proposal of §8.25).
+
+**Scan (6 Dec 2026, listed).**
+- Mathlib at `31ce06e`: `NNReal.agm` with `agm_eq_agm_gm_am`, `min_le_agm`, `agm_le_max`,
+  `agm_mul_distrib`; `jacobiTheta₂_functional_equation`; `Real.Gamma_mul_Gamma_one_sub`,
+  `Real.Gamma_one_half_eq`, `ProbabilityTheory.beta`; the one-dimensional change of variables
+  `integral_image_eq_integral_abs_deriv_smul`; `sin_pi_div_eight`, `cos_pi_div_eight`. No file
+  mentions `Gamma (1 / 8)` (grep).
+- TauCeti at `0ebf08e`: `Analysis/SpecialFunctions/EllipticIntegral/` (`ls`: `AGM/`, `Algebraic`,
+  `Asymptotic`, `BrentSalamin`, `Carlson/`, `Cubic`, `Elementary`, `Ellipse`, `Gauss`,
+  `Hypergeometric`, `ImaginaryModulus`, `Landen`, `Legendre`, `Lemniscate`, `ModulusDerivative`,
+  `Monotonicity`, `RealPeriod`, `Relation`, `Trigonometric`) has Gauss's
+  `legendreK_eq_pi_div_two_mul_agm`, `legendreK_eq_integral_algebraic`,
+  `integrableOn_legendreF_algebraic_integrand`, and at `ℚ(i)` the singular value
+  `legendreK_one_div_sqrt_two`: `K(1/√2) = Γ(1/4)²/(4√π)`. `Beta/Basic.lean`:
+  `integral_rpow_mul_one_sub_rpow`, `integral_one_sub_rpow_rpow` (`u = t^p`).
+  `JacobiTheta/OneVariable.lean`: `jacobiTheta_one_add_I_mul_pos`,
+  `tendsto_jacobiTheta_comap_im_atTop`. `NumberField/Quadratic/ChowlaSelberg.lean`:
+  `chowlaSelberg_classMean`, the class-mean form
+  `(1/h) ∑_C log(4π Im τ_C |η(τ_C)|⁴) = γ + log(2π/√D) − L′(1, χ)/L(1, χ)`, by Kronecker's limit
+  formula. No file mentions `Gamma (1 / 8)` or `K(√2 − 1)` (grep).
+- PaperLib (gh code search over `google-deepmind`): "legendreK Gamma", "Gamma 1/8 legendreK",
+  "complete elliptic integral Gamma(1/8)", "lemniscate singular value K": no hits.
+  `PlanarChowlaSelberg.lean` is the Fourier–Bessel expansion of the Epstein zeta function (Chowla
+  and Selberg's other formula); `QuarterPeriod.lean` and `JacobiQuotient.lean` are Jacobi elliptic
+  functions.
+- Own corpus: S54 `KroneckerCM` (the Lerch value of `η(i)`), S56 `Period27`; nothing at `√−2`.
+
+The class-mean formula reaches `log |η(√−2)|` through `L′(1, χ₋₈)/L(1, χ₋₈)`, and Lerch's formula
+for that ratio in `log Γ(a/8)` is not in the libraries. The route here goes through elliptic
+integrals instead, where Gauss's theorem and the beta integrals are library inputs.
+
+**The route.** Four steps.
+1. *Genus one* (`BolzaThetaNull`, a9a7f77). The split at `Ω` (`τ₁ = 2√−2`, `τ₂ = 2 − 1/z`,
+   `z = (1 + √−2)/2`) and inversion give `θ₀₀(Ω) = ((√2 − i)/2)^{1/2}(θ₃² + iθ₂²)(√−2)`. The
+   singular modulus `θ₂(√−2)² = (√2 − 1)θ₃(√−2)²` comes from `−1/(√−2/2) = √−2` and Landen, with
+   no quadratic solved. So `θ₀₀(Ω) = ((√2 − i)/2)^{1/2}(1 + (√2 − 1)i) θ₃(√−2)²`.
+2. *Jacobi by the AGM* (`ThetaAGM`, c12a1b2). On the imaginary axis, doubling `y` sends
+   `(θ₃², θ₄²)` to its arithmetic and geometric means (Landen, including `θ₃θ₄(τ) = θ₄(2τ)²`, which
+   needs `θ[½; ½] = 0`). Both tend to `1`, so `agm(θ₃², θ₄²) = 1`, and Gauss gives
+   `θ₃(√−2)² = 2K(√2 − 1)/π` once `θ₄⁴ = 2(√2 − 1)θ₃⁴` (inversion and Landen at `√−2`).
+3. *Beta integrals* (`SingularK`, dd3d0b1). `σ(t) = (t² − k₂)/(k₂√(1 + t⁴))`, `k₂ = √2 − 1`, maps
+   `[0, 1]` increasingly onto `[−1, 1]`, and
+   `2K(k₂) = k₂⁻¹ ∫₀¹ (1 + k₂t²)(1 − t⁸)^{−1/2} dt = k₂⁻¹(B(1/8, ½) + k₂ B(3/8, ½))/8`.
+   Reflection at `1/8` and `3/8`, with `sin(π/8) = k₂ cos(π/8)`, gives the Gamma value.
+4. *`χ₁₀`* (`SingularK`, f8e456e). With §8.25's table, `∏ (θ_m/θ₀₀)² = κ⁸ζ₈⁶i² = −i/4`, so
+   `χ₁₀(Ω) = i 2⁻¹⁶ θ₀₀(Ω)²⁰`: the value itself, where §8.24 had its square.
+
+**`S73/ThetaAGM.lean`.**
+- `Θ_half_half`: `θ[½; ½] = 0` (the terms at `s` and `−1 − s` cancel); `landen_three_four`:
+  `θ₄(τ)θ₃(τ) = θ₄(2τ)²`; `Θ_zero_half_eq`: `θ₄(τ) = θ₃(τ + 1)`.
+- `Θ_zero_half_pos`, `Θ_zero_zero_pos`: `θ₄(iy)` and `θ₃(iy)` are positive reals (TauCeti's
+  `θ(1 + iy) > 0`, then `θ₃ = θ₄(2τ)²/θ₄`); `t3`, `t4`, `landen_real`.
+- `aS`, `bS` (the squares along `2ⁿy`, in `ℝ≥0`), `agm_succ`, `tendsto_t3`, `tendsto_t4`;
+  **`agm_theta_sq`: `agm(θ₃(iy)², θ₄(iy)²) = 1`**.
+- `Θ_zero_half_ω_pow_four`: `θ₄(√−2)⁴ = 2(√2 − 1)θ₃(√−2)⁴`;
+  **`Θ_ω_sq_eq_legendreK`: `θ₃(√−2)² = 2K(√2 − 1)/π`**.
+
+**`S73/SingularK.lean`.**
+- `k₂`, `k₂_sq` (`k₂² = 1 − 2k₂`); `σ`, `σ'`, `hasDerivAt_σ`, `strictMonoOn_σ`, `σ_image`;
+  `σ_product`: `(1 − σ²)(1 − k₂²σ²) = (2t/r²)²(1 − t⁴)` with `r² = 1 + t⁴`; `abs_σ'_smul`.
+- `integral_Icc_g` (evenness), **`two_mul_legendreK_k₂`**; `integral_rpow_mul_one_sub_rpow_pow`:
+  `∫₀¹ t^{pc−1}(1 − t^p)^{b−1} dt = B(c, b)/p`; `two_mul_legendreK_k₂_beta`.
+- `sin_pi_div_eight_eq`; **`legendreK_k₂`: `K(√2 − 1) = Γ(1/8)Γ(3/8)/(16 sin(π/8)√π)`**.
+- `θv_zero_gamma`; **`θv_zero_chowla_selberg`:
+  `θ₀₀(Ω) = e^{πi/8}((√2 − i)/2)^{1/2} Γ(1/8)Γ(3/8)/(2π)^{3/2}`**.
+- `vtab`, `θv_eq_vtab`, `prod_vtab_sq`, `thetaChi10_eq`; **`thetaChi10_chowla_selberg`:
+  `χ₁₀(Ω) = −2⁻¹⁶((√2 − i)/2)¹⁰(Γ(1/8)Γ(3/8))²⁰/(2π)³⁰`**.
+
+All with standard axioms.
+
+**Script** (`[script]`, mpmath at 30–40 digits). `K(√2 − 1) = 1.6455683952934580…` by `ellipk`
+and by the Gamma value; `θ₀₀(Ω) ≈ 1.0514212674 + 0.0895434860 i` by the closed form, by the
+reduction with `θ₃(√−2)`, and by the split's theta sums; `χ₁₀(Ω) ≈ −4.43457 × 10⁻⁵ −
+5.72496 × 10⁻⁶ i`.
+
+**Reading.**
+- *One period.* Every number attached to `Ω` so far is `P = Γ(1/8)Γ(3/8)/(2π)^{3/2}` to a power
+  times an algebraic number: `θ₀₀(Ω) = e^{πi/8}((√2 − i)/2)^{1/2} P`, the other nine by §8.25's
+  eighth roots, `∏ θ_m(Ω)² = ((√2 − i)/2)¹⁰ P²⁰/4` and `χ₁₀(Ω) = −2⁻¹⁶((√2 − i)/2)¹⁰ P²⁰`.
+  Chowla–Selberg's product `∏_{a mod 8} Γ(a/8)^{χ₋₈(a)/2}` (`w = 2`, `h = 1`) is
+  `(Γ(1/8)Γ(3/8)/(Γ(5/8)Γ(7/8)))^{1/2}`, and reflection pairs `5/8, 7/8` with `3/8, 1/8`, so it
+  is `Γ(1/8)Γ(3/8)` up to `π` and algebraic numbers `[hand]`.
+- *The quotient curve.* With `u = t²` the integrand is `(1 + k₂u) du/(2√(u(1 − u⁴)))`, a holomorphic
+  differential on Bolza's curve `y² = u(1 − u⁴)`. The Möbius map `u ↦ (1 − u)/(1 + u)` permutes the
+  six branch points `0, ∞, ±1, ±i`, fixes `k₂`, and changes the sign of `σ` `[hand]`, so `σ²` is
+  a coordinate on the quotient. The elliptic integral is Jacobi's reduction of a genus-two period
+  by an automorphism, and its modulus `k₂` is that of `E_{√−2}` (§8.19) `[hand]`.
+- *The flow.* Landen's doubling is the AM–GM step, and the theta-AGM identity reads `K` off the
+  invariant of the flow; the cusp, where only the constant term survives, fixes the invariant to
+  `1`.
+
+**Links that reached classical results.**
+- Jacobi's `θ₃(τ)² = 2K/π` (1829) through Gauss's AGM (1799), reached from the split's Landen
+  formulas at `diag(τ, τ)`.
+- The singular modulus `k₂ = √2 − 1` at `τ = √−2` (Jacobi; the classical tables of singular
+  moduli `[memory]`).
+- `K(√2 − 1) = Γ(1/8)Γ(3/8)/(16 sin(π/8)√π)`, the classical singular value (Borwein–Borwein,
+  *Pi and the AGM*, the table of `K(k_r)` at `r = 2` `[memory]`), and the Chowla–Selberg formula
+  for `ℚ(√−2)` (Chowla–Selberg 1967 `[memory]`).
+- `χ₁₀` at a CM point as a power of the Chowla–Selberg period times an algebraic number, the shape
+  that Shimura's theory of CM values predicts `[memory]`.
+
+**Not done.**
+- Lerch's formula for `L′(1, χ)/L(1, χ)` in `log Γ(a/D)`, which would join TauCeti's class-mean
+  formula at `D = 8` to this value through `2η³ = θ₂θ₃θ₄`.
+- Igusa's eighth root `κ(M)` (§8.25).
+
+**Next (proposal, not agreed).**
+- `η(√−2)` both ways: `2η(τ)³ = θ₂θ₃θ₄` gives `η(√−2)³ = ½(k₂k₂′)^{1/2}(2K(k₂)/π)^{3/2}` from
+  these files `[hand]`; with Lerch's formula, TauCeti's class-mean identity at `D = 8` becomes a
+  theorem about the same number.
+- The other class-number-one discriminants by the same chain (singular modulus, AGM, one beta
+  substitution): `D = 3, 4, 7, 8, 11, 19, …`; `D = 4` is TauCeti's lemniscate value.
+- `m = 5, 6, 7, 15` in genus two (§8.20's third proposal), now with a route to the values.
