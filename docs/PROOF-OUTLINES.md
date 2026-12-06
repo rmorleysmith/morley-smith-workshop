@@ -8915,6 +8915,21 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     `S(CS) = 1` follows from `(CS)S = 1` (`mul_eq_one_comm`), which gives `S F(−1/τ)`. The
     `T`-law is `comp_add_int` at `t = 1`: the exponents `μᵛ²/4N` and `−μᵛ²/4N` cancel.
 
-Done in Lean: items 1–23, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18) and 1.89
-(19–23).
+24. **The finite quadratic module of `L`** (`LatticeTheta.lean`). TauCeti's `ratModel` is `L` as
+    an `IntegralLattice` on `ℚ ⊗ L`. `ratModelDiscriminantGroupEquiv` identifies `A_L` with the
+    carrier of its `discriminantQuadraticModule`. TauCeti defines `discriminantQuadraticChar` and
+    `discriminantPairingChar` through this identification, so the two character equalities are
+    `rfl`.
+25. **The `T`-law.** `thetaCosetClass_one_vadd` is `θ_a(τ + 1) = e(q_L(a)) θ_a(τ)`, which is
+    `weilT_apply` after transport along `latticeEquiv`.
+26. **The `S`-law.** Choose a representative `x` of the coset. `thetaCoset_S_smul` gives
+    `(−i)^k τ^k covol⁻¹ Σ_δ e(b_L(γ, δ)) θ_δ(τ)`, and `covol = √|A_L|`. The Weil `S` has kernel
+    `e(−b)`. Reindex by `δ ↦ −δ` and use `θ_{−δ} = θ_δ` (`thetaCosetClass_neg`) and
+    `pairing_neg_right`.
+27. **The anomaly.** `modularS_mul_modularT_pow_three` gives `(ST)³ = (Σ_a q(a) / √|A|) · C`.
+    Reindex the sum along `latticeEquiv` to `Σ_γ e(q_L(γ))`. TauCeti's analytic Milgram
+    (`sum_discriminantQuadraticChar`) makes it `√|A_L| · i^k`, and `√|A_L|` cancels.
+
+Done in Lean: items 1–27, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+(19–23) and 1.90 (24–27).
 

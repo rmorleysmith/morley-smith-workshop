@@ -5,12 +5,13 @@ The owner chose braidings as the next stage on 6 Dec 2026, after the review of t
 roadmap row. The plan's hypothesis (H2) is that braidings are quadratic forms, with the parity
 first.
 
-- Code: `tau-track/TauTrack/Braiding/`, fifteen files, standard axioms only. One of them,
+- Code: `tau-track/TauTrack/Braiding/`, sixteen files, standard axioms only. One of them,
   `PaperLibWeilOperator.lean`, is PaperLib's text (Apache 2.0, §1c).
 - Outlines: PROOF-OUTLINES "S76".
 - Key facts: STRUCTURES 1.84 (braidings are quadratic forms), 1.85 (Milgram's signature is the
   central charge), 1.87 (Shimura's multiplier is the central charge of `⟨2N⟩`; every cyclic
-  form is a braiding) and 1.89 (the modular data of a braiding is the Weil representation).
+  form is a braiding), 1.89 (the modular data of a braiding is the Weil representation) and 1.90
+  (the theta vector of an even lattice carries that representation).
 
 ## 0. The objects
 
@@ -150,6 +151,46 @@ descent to `SL₂(ℤ)` when `4σ = 0` and its tensor products. It needs PaperLi
 (`NumberTheory/Modular/Metaplectic.lean`, 1037 lines, importing braid-group, half-integral-form and
 Fuchsian files).
 
+## 1d. Lattice theta series (`LatticeTheta`)
+
+The owner chose this step after §1c, as the link from the braidings to the theta series of the
+corpus. TauCeti's theta laws for a lattice `L` live on `ZLattice.DiscriminantGroup L = L^∨ ⧸ L`.
+Their phases are defined through TauCeti's rational model
+(`Algebra/Module/ZLattice/RationalModel.lean`): `ratModel` is `L` as an `IntegralLattice` on
+`ℚ ⊗ L`, and `ratModelDiscriminantGroupEquiv` identifies `A_L` with its discriminant group. So the
+finite quadratic module of `L` is the rational model's `discriminantQuadraticModule`, and the
+phases agree by definition.
+
+| Lean name | Statement |
+|---|---|
+| `latticeModule`, `latticeEquiv` | the finite quadratic module of an even lattice `L` (the rational model's discriminant module) and `A_L ≃+` its carrier |
+| `discriminantQuadraticChar_eq`, `discriminantPairingChar_eq` | TauCeti's phases `e(q_L)`, `e(b_L)` are `e` of its quadratic map and pairing (`rfl`) |
+| `isNondegenerate_latticeModule`, `natCard_latticeModule` | it is nondegenerate, with `|A_L|` elements |
+| `thetaVec`, `thetaVec_zero`, `thetaVec_neg` | the theta vector `Θ_L = (θ_a)_{a ∈ A_L}`; `θ_0 = thetaSeries L`; `θ_{−a} = θ_a` |
+| `thetaVec_one_vadd`, `thetaVec_S_smul` | `Θ_L(τ + 1) = T Θ_L(τ)` and `Θ_L(−1/τ) = (−i)^k τ^k · S Θ_L(τ)` for PaperLib's `weilT`, `weilS`, `dim E = 2k` |
+| `thetaVec_modularT`, `thetaVec_modularS` | the same laws with the T- and S-matrices of any braiding whose twist is `e(q_L)` |
+| `latticeModule_modular` | for such a braiding, `S² = C` and `(ST)³ = i^k · C` |
+
+TauCeti's `S`-law (`ZLattice.IsIntegral.thetaCoset_S_smul`) has the kernel `e(+b_L)` over the
+covolume. The covolume is `√|A_L|`, and `θ_{−a} = θ_a` turns the kernel into the `e(−b_L)` of the
+Weil `S`. So the theta vector carries `S` and `T` themselves, while the plus-space components of
+§1c carry `S⁻¹` and `T⁻¹`. This is the pattern of a theta decomposition: the theta functions
+transform by a representation and the coefficients by its dual, so that `Σ_μ h_μ θ_μ` is
+invariant. The file covers even rank `2k` only. `⟨2N⟩` has rank one, so pairing the two needs
+half-integral `k` and `Mp₂(ℤ)` (§6).
+
+The anomaly `i^k = e(2k/8)` comes from TauCeti's analytic Milgram formula
+(`ZLattice.IsEven.sum_discriminantQuadraticChar`, from theta reciprocity), not from the finite
+route of §1a. So the central charge `2k` mod 8 is read off the theta series.
+
+Every `ZLattice.thetaSeries` of an even lattice in the corpus is the `0`-component of a theta
+vector. The files that use `ZLattice.thetaSeries` are `S56/HalfPlaneLifts` (`E₈`, `A₂`),
+`S52/Theta37` and `S52/Cusp37` (level 37), `ElevenFive/Theta` (`L11`), `Hub/CodeTheta` (code
+lattices, `E₈` from the Hamming code), `Hub/K12Theta` (the Eisenstein lattice of `K₁₂`), and the
+even unimodular lattices of `Dedekind/ThetaLFunction`, `S47/LatticeCongruence` and
+`Siegel/Examples`. For a unimodular lattice `A_L = 0`, the vector has one component, and the laws
+are the usual modularity.
+
 ## 2. The table for `ℤ/2`
 
 The family `ζ` with `ζ⁴ = 1` (`twoBraiding`) gives four braided categories on two simple objects:
@@ -234,6 +275,13 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
 - **`CompData.sLaw_iff_modularS`.** The theta components of a Jacobi form of index `N` transform
   under `S` by the Weil representation of `⟨2N⟩` (Eichler–Zagier 1985, §5 `[memory]`), here as
   `S⁻¹` of the `⟨2N⟩` braiding. Our link reaches it from the plus-space `S`-law of P2.
+- **`thetaVec_S_smul`, `thetaVec_modularS`, `latticeModule_modular`.** The theta vector of an
+  even lattice of rank `2k` is a vector-valued modular form of weight `k` for the Weil
+  representation `ρ_L` of its discriminant form (Schoeneberg 1939; Borcherds 1998, Theorem 4.1
+  `[memory]`). In vertex algebra terms, the characters of `V_L` transform by the modular data of
+  its braided category, with central charge `rank L` (Dong 1993; Dong–Lepowsky `[memory]`). The
+  analytic laws and the analytic Milgram formula are TauCeti's. Our link reads them as the
+  matrices of a braiding and as PaperLib's operators.
 - **`a2_braiding`.** The braided category of the `A₂` lattice vertex algebra (level-one `SU(3)`)
   has discriminant form `ℤ/3`, `q = e^{2πi/3}` (Nikulin 1979 for discriminant forms; Dong–Lepowsky
   for lattice VOAs `[memory]`). We reach it from TauCeti's root-lattice discriminant module.
@@ -280,8 +328,13 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
     `DiscriminantGroup L`: `ZLattice.IsEven.thetaCosetClass_slash_T`,
     `ZLattice.IsIntegral.thetaCoset_slash_S` (with `discriminantPairingChar`) and
     `ThetaSeries/FiniteFourier.lean`. It also has the analytic `HeisenbergModel/WeilOperators.lean`.
-    Nothing in `ThetaSeries/` mentions `FiniteQuadraticModule` or `FiniteBilinearModule`, so
-    there is no bridge between the two discriminant groups.
+    The next sentence of this listing was wrong: "Nothing in `ThetaSeries/` mentions
+    `FiniteQuadraticModule` or `FiniteBilinearModule`, so there is no bridge between the two
+    discriminant groups." TauCeti has the bridge, the rational model
+    (`Algebra/Module/ZLattice/RationalModel.lean`: `ratModel`, `ratModelDiscriminantGroupEquiv`,
+    `isEven_ratModel_iff`, `instIsNondegenerateRatModel`). `ThetaSeries/QExpansion.lean` and
+    `ThetaSeries/FiniteFourier.lean` define the theta phases through it. The grep was for the
+    names of the finite modules, not for `ratModel`. The search for §1d found it.
   - Mathlib has none.
   - PaperLib (commit `91adefe`) has `LinearAlgebra/FiniteBilinearModule/{WeilOperator, WeilRep,
     WeilBruhat, WeilCongruence, IsotropicInduction}.lean`. In the four files read there is no
@@ -293,6 +346,14 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
     (`Siegel/PlusSpaceComponents.lean`, also public) and prose in STRUCTURES 1.42–1.43 and the
     S70 notes. The row "Weil representation: not found" in PROOF-OUTLINES (genus-`g` table)
     predates the PaperLib scan.
+- **The lattice bridge listing** (6 Dec 2026, TauCeti pin `0ebf08ec8a`).
+  - TauCeti: the rational model above. `ThetaSeries/FiniteFourier.lean` identifies the
+    character-weighted theta sum with `Σ_δ e(b_L(γ, δ)) θ_δ`, and `ThetaSeries/Inversion.lean` has
+    the vector-valued inversion law `thetaCoset_S_smul`. Neither reads the law as a Weil operator
+    or as the S-matrix of a braiding.
+  - Our corpus and `morley-smith-formal` at `origin/main` (`2aadd4e`): `git grep` for `thetaVec`,
+    `latticeModule`, `ratModelDiscriminantGroupEquiv`, `discriminantQuadraticChar` and
+    `thetaCoset_S_smul` finds nothing outside `LatticeTheta.lean`.
 - This file set adds:
   - the bicharacter dictionary;
   - cocycle F-symbols and abelian-cocycle R-symbols;
@@ -312,8 +373,10 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
    - the representation of `Mp₂(ℤ)` itself (PaperLib's `weilRep` needs its metaplectic group);
    - the dual Weil representation on all of `Mp₂(ℤ)` for the plus-space components (the
      generators are done, §1c);
-   - a bridge from TauCeti's `ZLattice.DiscriminantGroup` to `FiniteQuadraticModule`, to read
-     `thetaCoset_slash_S` as `S⁻¹` of the lattice's braiding;
+   - the bridge from TauCeti's `ZLattice.DiscriminantGroup` to `FiniteQuadraticModule` is done
+     (§1d, through TauCeti's rational model): the theta vector carries `S` and `T`. Still open:
+     odd rank (half-integral `k`, `Mp₂(ℤ)`), and the pairing of the theta vector of `⟨2N⟩` with
+     the plus-space components;
    - genus `g`: `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3; PaperLib's `prodTensorEquiv`);
    - isotropic induction (PaperLib's `weilS_comp_isotropicInd`) as condensation of a boson
      subgroup.

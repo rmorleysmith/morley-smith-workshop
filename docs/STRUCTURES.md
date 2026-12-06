@@ -2797,11 +2797,45 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `[memory]`. It should give the braidings of `H^⊥/H` from those of `A`, as in gluing lattices.
   - *Symmetries.* `O(A)` acts on `ℂ[A]` and commutes with `S` and `T` (PaperLib's
     `orthogonalAction`): the braided autoequivalences of the pointed category.
-  - *Lattice theta.* A bridge from TauCeti's `ZLattice.DiscriminantGroup`, where
-    `thetaCoset_slash_S` lives, to `FiniteQuadraticModule` would read every lattice theta `S`-law
-    as `S⁻¹` of the lattice's braiding. TauCeti has no such bridge at our pin.
+  - *Lattice theta.* Done in 1.90. This bullet said that TauCeti had no bridge from
+    `ZLattice.DiscriminantGroup` to `FiniteQuadraticModule` at our pin. That was wrong: TauCeti's
+    rational model (`ZLattice.ratModelDiscriminantGroupEquiv`) is such a bridge. The theta vector
+    carries `S` itself, not `S⁻¹`.
   - *Genus `g`.* `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3). PaperLib's `prodTensorEquiv` gives the
     tensor products.
+
+### 1.90 The theta vector of an even lattice carries the Weil representation of its braiding (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/LatticeTheta.lean` (S76, account
+  `docs/S76-BRAIDINGS.md` §1d): `latticeModule`, `latticeEquiv`, `discriminantQuadraticChar_eq`,
+  `discriminantPairingChar_eq`, `thetaVec`, `thetaVec_zero`, `thetaVec_one_vadd`,
+  `thetaVec_S_smul`, `thetaVec_modularT`, `thetaVec_modularS`, `latticeModule_modular`.
+- **Statement.** Let `L` be an even full lattice in a Euclidean space of dimension `2k`, with
+  discriminant form `(A_L, q_L)`.
+  - TauCeti's rational model makes `A_L` a finite quadratic module (`latticeModule`). TauCeti's
+    theta phases `e(q_L)`, `e(b_L)` are `e` of its quadratic map and pairing, by definition.
+  - The theta vector `Θ_L = (θ_a)_{a ∈ A_L}` satisfies `Θ_L(τ + 1) = T Θ_L(τ)` and
+    `Θ_L(−1/τ) = (−i)^k τ^k · S Θ_L(τ)`, with `S`, `T` the Weil operators of `A_L`, equivalently
+    the modular data of any braiding whose twist is `e(q_L)`.
+  - For such a braiding `S² = C` and `(ST)³ = i^k · C = e(2k/8) · C`: the anomaly is the rank.
+  - `θ_0` is the theta series of `L`, so every lattice theta series in the corpus is a component
+    of such a vector (S76 §1d lists the files).
+- **Classical link.** Our link reached the theorem that the theta vector of an even lattice is a
+  vector-valued modular form for the Weil representation `ρ_L` (Schoeneberg 1939; Borcherds 1998,
+  Theorem 4.1 `[memory]`). In vertex algebra terms, the characters of `V_L` transform by the
+  modular data of its braided category, with central charge `rank L` (Dong 1993; Dong–Lepowsky
+  `[memory]`). The analytic laws and the analytic Milgram formula are TauCeti's. Our route
+  identifies them with the matrices of a braiding and with PaperLib's operators, through
+  TauCeti's rational model.
+- **Could parallel.**
+  - *Theta decomposition.* The theta vector carries `S`, `T`; the plus-space components of a
+    Jacobi form carry `S⁻¹`, `T⁻¹` (1.89). Pairing them gives the invariance of
+    `Σ_μ h_μ θ_μ`. For `⟨2N⟩` this needs rank one, so half-integral `k` and `Mp₂(ℤ)`.
+  - *Gluing.* An even overlattice `M ⊃ L` is an isotropic subgroup `H = M/L` of `A_L`, and
+    `Θ_M` is a sum of components of `Θ_L` over `H`. PaperLib's `weilS_comp_isotropicInd` should
+    then read gluing as condensation of the bosons `H`.
+  - *Genus `g`.* The same with `Sp(2g, ℤ)` on `ℂ[A_L]^{⊗g}` and the Siegel theta series of
+    `Siegel/`.
 
 ## 2. Index of earlier key facts
 

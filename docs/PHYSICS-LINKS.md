@@ -749,6 +749,12 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
     the semion and the compact boson `⟨2N⟩` (`c = 1`) over their nontrivial associators.
   - The theta components of a Jacobi form of index `N` carry `S⁻¹` of the compact boson at
     level `2N`: they are the characters of `U(1)_{2N}` `[memory]`.
+- **In Lean, same day (4)** (`Braiding/LatticeTheta.lean`, STRUCTURES 1.90).
+  - For abelian Chern–Simons theory with an even lattice `L` of rank `2k`, the theta functions
+    `θ_a` of the cosets of `L` (the characters of the lattice vertex algebra, up to `η^{2k}`
+    `[memory]`) transform by the modular data `S`, `T` of the anyons `L^∨/L`.
+  - The anomaly of the modular relation is `i^k = e(2k/8)`: the chiral central charge is the
+    rank, read off the theta series by TauCeti's analytic Milgram formula.
 - **Later.**
   - The anti-semion as `⟨−2⟩`, `c = −1`.
   - Anyon condensation as isotropic induction (PaperLib's `weilS_comp_isotropicInd`), and the
