@@ -32,6 +32,11 @@ own curve `y² = u⁵ − u`, and `σ` is the quotient by an involution with fix
 (`BolzaThetaNull.θv_zero_eq_Θ`) and Jacobi's `θ₃(√−2)² = 2K(k₂)/π` (`ThetaAGM`):
 
 * **`θv_zero_chowla_selberg`**: `θ₀₀(Ω) = e^{πi/8} ((√2 − i)/2)^{1/2} Γ(1/8) Γ(3/8) / (2π)^{3/2}`.
+
+The other nine theta constants are fixed multiples of `θ₀₀(Ω)` (§8.25, `vtab`), so Igusa's
+`χ₁₀ = −2⁻¹⁴ ∏ θ_m²` is `i 2⁻¹⁶ θ₀₀(Ω)²⁰` (`thetaChi10_eq`), and
+
+* **`thetaChi10_chowla_selberg`**: `χ₁₀(Ω) = −2⁻¹⁶ ((√2 − i)/2)¹⁰ (Γ(1/8) Γ(3/8))²⁰ / (2π)³⁰`.
 -/
 
 open Real MeasureTheory Set ProbabilityTheory
@@ -392,5 +397,64 @@ theorem θv_zero_chowla_selberg :
     ring
   linear_combination ((Real.sqrt 2 - Complex.I) / 2) ^ (1 / 2 : ℂ) * c₁ +
     ((Real.sqrt 2 - Complex.I) / 2) ^ (1 / 2 : ℂ) * Complex.I * c₂
+
+/-! ## Igusa's `χ₁₀` at `Ω` -/
+
+/-- The ten theta constants at `Ω` as multiples of `θ₀₀(Ω)` (§8.25). -/
+noncomputable def vtab : Fin 10 → ℂ :=
+  ![1, 1, 1, BolzaThetaValues.κ, BolzaThetaValues.ζ8 * BolzaThetaValues.κ, 1,
+    BolzaThetaValues.ζ8 * BolzaThetaValues.κ, 1, BolzaThetaValues.ζ8,
+    Complex.I * BolzaThetaValues.κ]
+
+theorem θv_eq_vtab (i : Fin 10) : BolzaThetaRatio.θv i = vtab i * BolzaThetaRatio.θv 0 := by
+  obtain ⟨t1, t2, t5, t7, t8, t4, t6, t9, -⟩ := BolzaThetaValues.θv_values
+  have t3 := BolzaThetaValues.θv_three
+  fin_cases i <;> simp [vtab, t1, t2, t3, t4, t5, t6, t7, t8, t9] <;> ring
+
+theorem θv_sq_eq_vtab (i : Fin 10) :
+    BolzaThetaRatio.θv i ^ 2 = vtab i ^ 2 * BolzaThetaRatio.θv 0 ^ 2 := by
+  rw [θv_eq_vtab i, mul_pow]
+
+/-- `∏ (θ_m/θ₀₀)² = κ⁸ ζ₈⁶ i² = −i/4`. -/
+theorem prod_vtab_sq : ∏ i : Fin 10, vtab i ^ 2 = -(Complex.I / 4) := by
+  have hk : BolzaThetaValues.κ ^ 2 = (1 - Complex.I) / 2 := by
+    linear_combination BolzaThetaValues.κ_sq / 2
+  have hz := BolzaThetaValues.ζ8_sq
+  simp only [Fin.prod_univ_succ, Fin.prod_univ_zero, vtab, Matrix.cons_val_zero,
+    Matrix.cons_val_succ]
+  set k := BolzaThetaValues.κ
+  set z := BolzaThetaValues.ζ8
+  set i := Complex.I
+  linear_combination (-i ^ 2 * z ^ 6 * (i - 2 * k ^ 2 - 1) * (i ^ 2 - 2 * i + 4 * k ^ 4 + 1) / 8) *
+      hk + (i ^ 2 * (i - 1) ^ 4 * (i ^ 2 + i * z ^ 2 + z ^ 4) / 16) * hz +
+    (i * (i ^ 2 - 2 * i + 2) * (i ^ 4 - 2 * i ^ 3 - i ^ 2 + 2 * i + 2) / 16) * Complex.I_sq
+
+/-- **`χ₁₀(Ω) = i 2⁻¹⁶ θ₀₀(Ω)²⁰`** (Igusa's theta form `χ₁₀ = −2⁻¹⁴ ∏ θ_m²`). -/
+theorem thetaChi10_eq :
+    -(1 / 2 ^ 14 : ℂ) * ∏ i : Fin 10, BolzaThetaRatio.θv i ^ 2 =
+      Complex.I / 2 ^ 16 * BolzaThetaRatio.θv 0 ^ 20 := by
+  rw [Finset.prod_congr rfl (fun i _ => θv_sq_eq_vtab i), Finset.prod_mul_distrib,
+    Finset.prod_const, Finset.card_univ, Fintype.card_fin, prod_vtab_sq]
+  ring
+
+/-- **`χ₁₀` at Bolza's point**:
+`χ₁₀(Ω) = −2⁻¹⁶ ((√2 − i)/2)¹⁰ (Γ(1/8) Γ(3/8))²⁰ / (2π)³⁰`. -/
+theorem thetaChi10_chowla_selberg :
+    -(1 / 2 ^ 14 : ℂ) * ∏ i : Fin 10, BolzaThetaRatio.θv i ^ 2 =
+      -(1 / 2 ^ 16) * ((Real.sqrt 2 - Complex.I) / 2) ^ 10 *
+        ((Gamma (1 / 8) * Gamma (3 / 8) / (2 * π) ^ (3 / 2 : ℝ) : ℝ) : ℂ) ^ 20 := by
+  rw [thetaChi10_eq, θv_zero_chowla_selberg, mul_pow, mul_pow]
+  have he : Complex.exp (((π / 8 : ℝ) : ℂ) * Complex.I) ^ 20 = Complex.I := by
+    rw [← Complex.exp_natCast_mul, show ((20 : ℕ) : ℂ) * (((π / 8 : ℝ) : ℂ) * Complex.I) =
+      π / 2 * Complex.I + 2 * π * Complex.I by push_cast; ring, Complex.exp_add,
+      BolzaThetaValues.cexp_half_pi_I, Complex.exp_two_pi_mul_I, mul_one]
+  have hs : (((Real.sqrt 2 - Complex.I) / 2) ^ (1 / 2 : ℂ)) ^ 20 =
+      ((Real.sqrt 2 - Complex.I) / 2) ^ 10 := by
+    rw [← Complex.cpow_nat_mul, show ((20 : ℕ) : ℂ) * (1 / 2) = ((10 : ℕ) : ℂ) by
+      push_cast; norm_num, Complex.cpow_natCast]
+  rw [he, hs]
+  set W := ((Real.sqrt 2 - Complex.I) / 2) ^ 10
+  set R : ℂ := ((Gamma (1 / 8) * Gamma (3 / 8) / (2 * π) ^ (3 / 2 : ℝ) : ℝ) : ℂ)
+  linear_combination W * R ^ 20 / 2 ^ 16 * Complex.I_sq
 
 end TauTrack.S73.SingularK
