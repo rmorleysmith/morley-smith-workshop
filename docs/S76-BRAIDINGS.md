@@ -12,8 +12,9 @@ first.
   central charge), 1.87 (Shimura's multiplier is the central charge of `⟨2N⟩`; every cyclic
   form is a braiding), 1.89 (the modular data of a braiding is the Weil representation), 1.90
   (the theta vector of an even lattice carries that representation), 1.94 (gluing a lattice
-  is condensing its braiding), 1.97 (worked gluings: `E₈` from `D₈`, codes as glue) and 1.103
-  (codes and MacWilliams: the Weil `S`, `T` of `n` semions).
+  is condensing its braiding), 1.97 (worked gluings: `E₈` from `D₈`, codes as glue), 1.103
+  (codes and MacWilliams: the Weil `S`, `T` of `n` semions) and 1.105 (the theta vector of `A(0)`
+  is the semion weight function; its modular laws are MacWilliams and Gleason).
 
 ## 0. The objects
 
@@ -323,10 +324,45 @@ invariances as polynomial identities, and `8 ∣ n` from them (§5). The recompu
 calibration; what is ours is the route: the coding identities are the modular data of the braiding
 of `n` semions, and Construction A is its condensation.
 
-Not done: identifying `latticeModule` of `A(0)` (§1d) with `semions ι`. With it, §1d's `S`-law of
-the theta vector of `A(0)` and `weilS_wordWeight` together would give the inversion of
-`θ₂(2τ)`, `θ₃(2τ)`, and §1e's condensed laws would give the modularity of `W_C(θ₃(2τ), θ₂(2τ))`
-for Type II `C` from the coding side.
+**Joined to the theta vector (same day, owner's "Yes, join them").** The module of §1d's theta
+vector of `A(0)` is identified with `n` semions, so the two halves above are one statement: the
+theta vector of `A(0)` is the weight function, and its modular laws are MacWilliams' and Gleason's
+substitutions.
+
+| Lean name | Statement |
+|---|---|
+| `Isometry.pairing_apply`, `weilS_isometry_apply`, `weilT_isometry_apply` | an isometry preserves the pairing; `(S_B g)(e a) = S_A(g ∘ e)(a)`, the same for `T` |
+| `aZero`, `isEven_aZero` | `A(0)` as TauCeti's `zeroLattice 2 ι` in its real model space; even |
+| `semionsIsometry` | `semions ι ≅ latticeModule` of `A(0)`, as finite quadratic modules |
+| `thetaVec_semionsIsometry` | `Θ_{A(0)}(τ)(c) = θ₃(2τ)^{n − wt c} θ₂(2τ)^{wt c}` for every `c ∈ (ℤ/2)^ι` |
+| `wordWeight_cosetTheta_one_vadd` | the `T`-law in semion form: `g_{A,B}(τ + 1) = g_{A, iB}(τ)` |
+| `wordWeight_cosetTheta_S_smul` | the `S`-law in semion form, `n = 2k`: `g_{A,B}(−1/τ) = (−i)^k τ^k 2^{−n/2} g_{A+B, A−B}(τ)` |
+| `cosetTheta_S_smul_two` | at `n = 2`: `A(−1/τ)² = (−iτ/2)(A + B)²`, `A(−1/τ)B(−1/τ) = (−iτ/2)(A² − B²)`, `B(−1/τ)² = (−iτ/2)(A − B)²` |
+| `sum_wordWeight_cosetTheta_S_smul`, `sum_wordWeight_cosetTheta_one_vadd` | condensed along a self-dual (resp. doubly even) code, the `S`-law (resp. `T`-law) closes by Gleason |
+| `thetaSeries_codeLattice_S_smul`, `thetaSeries_codeLattice_one_vadd` | `Θ_{A(C)}(−1/τ) = (−i)^k τ^k Θ_{A(C)}(τ)` for Type II `C`, `Θ_{A(C)}(τ + 1) = Θ_{A(C)}(τ)` for doubly even `C`, from the coding side |
+| `mem_orthogonalComplement_hamming8`, `thetaSeries_hamming8_S_smul` | witness: `H₈ = H₈^⊥`, and `Θ_{E₈}(−1/τ) = τ⁴ Θ_{E₈}(τ)` by this route |
+
+The proofs:
+- *The isometry.* TauCeti's `ConstructionA.discriminantQuadraticIsometry 2 ι` (reduction mod 2 of
+  the integer coordinates of `A(0)^∨ = ℤ^ι`), inverted, then
+  `(ratModelRealModelIsometry).discriminantQuadraticIsometry` (the rational model of the real
+  model of `A(0)` is isometric to `A(0)`). The target is `latticeModule` of the real model by
+  definition.
+- *Its classes.* Through `ratModelDiscriminantGroupEquiv_realModelDiscriminantGroupEquiv`, the
+  class of `c` is `[1 ⊗ c̃]` (`discriminantEquiv_symm_intCast`, `realModelDiscriminantGroupEquiv_mk`,
+  `coe_realModelDualEquiv`), so the theta vector at `c` is the coset value of §1g.
+- *Naturality.* `B.pairing (e x)(e y) = A.pairing x y` from the polar form and
+  `e(x + y) = e x + e y`; reindex the Weil sum by `e`.
+- *The laws.* Evaluate §1d's `thetaVec_one_vadd` and `thetaVec_S_smul` (with
+  `finrank = n = 2k`) at `e c`, move the operator to `semions ι` by naturality, and apply
+  `weilT_wordWeight`, `weilS_wordWeight`. For `n = 2` read off the entries `c = 0, (0,1), (1,1)`.
+- *Condensed.* Sum over `C`; homogeneity turns `2^{−n/2} g_{A+B,A−B}` into
+  `g_{(A+B)/√2, (A−B)/√2}`, and Gleason's `S`-invariance (`|C|² = 2^n`) returns `Σ_C g_{A,B}`.
+  `Θ_{A(C)} = Σ_C g_{A,B}` (§1g) turns this into the law for `Θ_{A(C)}`.
+
+Not done: odd `n` (half-integral weight, `Mp₂(ℤ)`; the `S`-law in §1d is for even rank), and
+codes over `ℤ/m` for `m > 2` (the same route with `(ℤ/m)^ι`, TauCeti's isometry is for every
+even `m`).
 
 ## 2. The table for `ℤ/2`
 
@@ -442,6 +478,12 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
   Codes and Invariant Theory*, 2006 `[memory]`). Our link reaches these as the Weil `S`, `T` of
   `n` semions, MacWilliams as Poisson summation (the `0`-row of condensation), and `8 ∣ n` as the
   central charge.
+- **`thetaVec_semionsIsometry`, `cosetTheta_S_smul_two`, `thetaSeries_codeLattice_S_smul`.** The
+  inversion `θ₃(−1/z) = √(z/i) θ₃(z)` at `z = τ/2`, split by parity
+  (`θ₃(τ/2) = θ₃(2τ) + θ₂(2τ)`), squared; and Broué–Enguehard's proof (1972 `[memory]`) that a
+  Type II code gives a modular form of weight `n/2` because its weight enumerator is Gleason
+  invariant. Our link reaches both from §1d's theta vector, identified with `n` semions by TauCeti's
+  isometries.
 - **`a2_braiding`.** The braided category of the `A₂` lattice vertex algebra (level-one `SU(3)`)
   has discriminant form `ℤ/3`, `q = e^{2πi/3}` (Nikulin 1979 for discriminant forms; Dong–Lepowsky
   for lattice VOAs `[memory]`). We reach it from TauCeti's root-lattice discriminant module.
@@ -584,9 +626,9 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
    - condensation of a boson subgroup is done (§1e, our own proof that the fibre sum intertwines
      `S` and `T`), and so is gluing for theta series, with worked examples `Dₙ ⊂ Dₙ⁺` and
      Construction A (§1f). Still open: transporting TauCeti's `A_M ≅ H^⊥/H` to
-     `latticeModule hM`, and `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄`. The coset values and the coding side are done
-     (§1g); open there: `latticeModule` of `A(0)` ≅ `semions ι`, which would join §1d's `S`-law
-     to `weilS_wordWeight`. The
+     `latticeModule hM`, and `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄`. The coset values, the coding side and their
+     join through `latticeModule` of `A(0)` ≅ `semions ι` are done (§1g); open there: odd `n`,
+     and codes over `ℤ/m`, `m > 2`. The
      Schottky pair `E₈ ⊕ E₈`, `D₁₆⁺` (S44, S46) could take the spinor gluing to genus `g`.
 5. **Links inside the corpus.**
    - The half-spin modules of S49 (`(−1)^F`).

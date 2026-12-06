@@ -783,6 +783,11 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   - Reading `(ℂ²)^{⊗n}` as `n` qubits, `H` and `P` generate the one-qubit Clifford group, and
     stabiliser (CSS) codes and their Narain CFTs are the quantum version (Dymarsky–Shapere 2020
     `[memory]`). Not in Lean beyond the operators on weight functions.
+  - Joined to the lattice (STRUCTURES 1.105): the characters of `n` semions, `SU(2)₁ⁿ`, are
+    `g_{θ₃(2τ), θ₂(2τ)}/ηⁿ` on the `2ⁿ` sectors (Lean: the theta vector of `A(0)` is the weight
+    function), so the Hadamard and phase gates are the `S` and `T` of that CFT. A Type II code is
+    a holomorphic `c = n` theory whose partition function `W_C(θ₃(2τ), θ₂(2τ))/ηⁿ` is modular by
+    Gleason's invariance (Lean, up to the factor `ηⁿ`).
 - **Later.**
   - The anti-semion as `⟨−2⟩`, `c = −1`.
   - `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄`, and the symmetries `O(A)` as braided autoequivalences.

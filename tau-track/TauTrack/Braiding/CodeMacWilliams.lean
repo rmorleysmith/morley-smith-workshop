@@ -1,5 +1,6 @@
 import TauTrack.Braiding.WorkedGluing
 import TauCeti.InformationTheory.Coding.Discriminant
+import TauCeti.LinearAlgebra.IntegralLattice.ConstructionA.CoordinateDiscriminant
 
 /-!
 # Codes and MacWilliams: the Weil representation of `n` semions (S76)
@@ -32,16 +33,26 @@ theta vector of `A(0)` on the glue classes is the weight function `g_{θ₃(2τ)
 condensing it along a doubly even code (the glue route of `WorkedGluing`) is the weight enumerator
 (`thetaSeries_codeLattice_eq_wordWeight`).
 
+The theta vector of `A(0)` is the weight function on all of `(ℤ/2)^ι`. `semionsIsometry` identifies
+`semions ι` with the module of the theta vector (`latticeModule`, `LatticeTheta`) by Tau Ceti's
+reduction mod `2` and its real-model isometry, and `thetaVec_semionsIsometry` gives
+`Θ_{A(0)}(τ)(c) = g_{θ₃(2τ), θ₂(2τ)}(c)`. The Weil operators are natural for isometries
+(`weilS_isometry_apply`, `weilT_isometry_apply`), so the `S`- and `T`-laws of the theta vector
+become MacWilliams' substitution and `Y ↦ iY` on `(θ₃(2τ), θ₂(2τ))`
+(`wordWeight_cosetTheta_S_smul`, `wordWeight_cosetTheta_one_vadd`). At `n = 2` this is Jacobi's
+inversion of `θ₃(2τ)`, `θ₂(2τ)` (`cosetTheta_S_smul_two`). Condensing along a Type II code,
+Gleason's invariances give the `S`- and `T`-laws of `Θ_{A(C)}` from the coding side
+(`thetaSeries_codeLattice_S_smul`, `thetaSeries_codeLattice_one_vadd`); for the Hamming code this
+is the weight-`4` law of `E₄` (`thetaSeries_hamming8_S_smul`).
+
 Classical: MacWilliams (1963), Gleason (1970), and the theta series of Construction A as the weight
 enumerator at `(θ₃(2τ), θ₂(2τ))` (Broué–Enguehard 1972; Conway–Sloane, *SPLAG* Ch. 7 `[memory]`).
 Tau Ceti proves MacWilliams over finite fields and rings by character sums
 (`natCard_mul_weightEnumerator_euclideanDual`), both invariances as polynomial identities
 (`aeval_weightEnumerator_add_sub_of_isSelfDual`, `IsDoublyEven.aeval_weightEnumerator_mul_I`) and
-`8 ∣ n` from them (`IsTypeII.eight_dvd_card`); here they are the Weil `S`, `T` and the central
-charge of the braiding of `n` semions. Not done here: the identification of the discriminant module
-of `A(0)` in `LatticeTheta` (`latticeModule`) with `semions ι`, through which the `S`-law of the
-theta vector of `A(0)` would read as the inversion law of `θ₂(2τ)`, `θ₃(2τ)` via
-`weilS_wordWeight`.
+`8 ∣ n` from them (`IsTypeII.eight_dvd_card`), and the modularity of the theta series of even
+unimodular lattices analytically; here they are the Weil `S`, `T` and the central charge of the
+braiding of `n` semions, joined to the theta vector of `A(0)`.
 -/
 
 namespace TauTrack.Braiding
@@ -387,5 +398,271 @@ theorem thetaSeries_codeLattice_eq_wordWeight
   exact Finset.sum_congr rfl fun c _ ↦ thetaCoset_codeZero_eq_wordWeight C hC c τ
 
 end CosetValues
+
+/-! ## Weil operators along an isometry -/
+
+section Transport
+
+variable {A B : FiniteQuadraticModule}
+
+/-- An isometry of finite quadratic modules preserves the pairing. -/
+theorem Isometry.pairing_apply (e : FiniteQuadraticModule.Isometry A B) (x y : A) :
+    B.toFiniteBilinearModule.pairing (e x) (e y) = A.toFiniteBilinearModule.pairing x y := by
+  rw [← B.polar_eq_pairing, ← A.polar_eq_pairing, QuadraticMap.polar, QuadraticMap.polar,
+    ← map_add, e.map_app, e.map_app, e.map_app]
+
+/-- **The Weil `S` is natural for isometries**: `(S_B g)(e a) = S_A (g ∘ e)(a)`. -/
+theorem weilS_isometry_apply [Fintype A] [Fintype B] (e : FiniteQuadraticModule.Isometry A B)
+    (g : B → ℂ) (a : A) : B.weilS g (e a) = A.weilS (g ∘ e) a := by
+  rw [weilS_apply, weilS_apply, finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype,
+    Nat.card_congr e.toLinearEquiv.toEquiv]
+  congr 1
+  refine (Fintype.sum_equiv e.toLinearEquiv.toEquiv
+    (fun y : A ↦ expCircle (-A.toFiniteBilinearModule.pairing a y) * (g ∘ e) y)
+    (fun y : B ↦ expCircle (-B.toFiniteBilinearModule.pairing (e a) y) * g y) fun b ↦ ?_).symm
+  simp only [Function.comp_apply, LinearEquiv.coe_toEquiv]
+  rw [← Isometry.pairing_apply e a b]
+  rfl
+
+/-- **The Weil `T` is natural for isometries**: `(T_B g)(e a) = T_A (g ∘ e)(a)`. -/
+theorem weilT_isometry_apply (e : FiniteQuadraticModule.Isometry A B) (g : B → ℂ) (a : A) :
+    B.weilT g (e a) = A.weilT (g ∘ e) a := by
+  rw [weilT_apply, weilT_apply, e.map_app]
+  rfl
+
+end Transport
+
+/-! ## The theta vector of `A(0)` is the semion weight function -/
+
+section ThetaVector
+
+open TauCeti.IntegralLattice ZLattice TauTrack.Hub.CodeTheta Real Module
+
+variable (ι : Type*) [Fintype ι] [DecidableEq ι]
+
+omit [DecidableEq ι] in
+theorem bot_le_euclideanDual :
+    AddSubgroup.toZModSubmodule 2 (⊥ : AddSubgroup (ι → ZMod 2)) ≤
+      (AddSubgroup.toZModSubmodule 2 (⊥ : AddSubgroup (ι → ZMod 2))).euclideanDual := by
+  simp
+
+omit [DecidableEq ι] in
+theorem isPosDef_zeroLattice : (ConstructionA.zeroLattice 2 ι).IsPosDef :=
+  ConstructionA.isPosDef_integralLattice 2 ⊥ (bot_le_euclideanDual ι)
+
+/-- `A(0) = √2 ℤ^ι` (Tau Ceti's `zeroLattice 2 ι`) in its real model space. -/
+noncomputable abbrev aZero :
+    Submodule ℤ ((ConstructionA.zeroLattice 2 ι).RealModelSpace (isPosDef_zeroLattice ι)) :=
+  (ConstructionA.zeroLattice 2 ι).realModel (isPosDef_zeroLattice ι)
+
+omit [DecidableEq ι] in
+theorem isEven_aZero : IsEven (aZero ι) :=
+  (isEven_realModel_iff _ _).mpr (ConstructionA.isEven_zeroLattice 2 ι even_two)
+
+omit [DecidableEq ι] in
+theorem codeZero_bot_eq :
+    codeZero 2 ⊥ (bot_le_euclideanDual ι) = codeLattice 2 ⊥ (bot_le_euclideanDual ι) := by
+  show realModelSub _ _ _ = IntegralLattice.realModel _ _
+  rw [realModelSub, IntegralLattice.realModel, ConstructionA.integralLattice_carrier]
+
+/-- The coset values of `A(0)` in Tau Ceti's `zeroLattice` form. -/
+theorem thetaCoset_aZero (c : ι → ZMod 2) (τ : ℍ) :
+    thetaCoset (aZero ι) ((ConstructionA.zeroLattice 2 ι).realModelMap (isPosDef_zeroLattice ι)
+      (codeLift 2 c)) τ = wordWeight (cosetTheta 0 τ) (cosetTheta 1 τ) c := by
+  have h := thetaCoset_codeZero_eq_wordWeight ⊥ (bot_le_euclideanDual ι) c τ
+  rw [codeZero_bot_eq] at h
+  exact h
+
+/-- **`n` semions are the discriminant module of `A(0)`**, as the module of its theta vector:
+Tau Ceti's reduction mod `2` (`ConstructionA.discriminantQuadraticIsometry`), followed by the
+isometry of `A(0)` with the rational model of its real model (`ratModelRealModelIsometry`). -/
+noncomputable def semionsIsometry :
+    FiniteQuadraticModule.Isometry (semions ι) (latticeModule (isEven_aZero ι)) :=
+  (ConstructionA.discriminantQuadraticIsometry 2 ι even_two).symm.trans
+    (((ConstructionA.zeroLattice 2 ι).ratModelRealModelIsometry
+      (isPosDef_zeroLattice ι)).discriminantQuadraticIsometry
+        (ConstructionA.isEven_zeroLattice 2 ι even_two))
+
+omit [DecidableEq ι] in
+theorem latticeEquiv_symm_semionsIsometry (c : ι → ZMod 2) :
+    (latticeEquiv (isEven_aZero ι)).symm (semionsIsometry ι c) =
+      (ConstructionA.zeroLattice 2 ι).realModelDiscriminantGroupEquiv (isPosDef_zeroLattice ι)
+        ((ConstructionA.discriminantEquiv 2 ι).symm c) := by
+  apply (latticeEquiv (isEven_aZero ι)).injective
+  rw [AddEquiv.apply_symm_apply]
+  exact (ratModelDiscriminantGroupEquiv_realModelDiscriminantGroupEquiv _ _ _).symm
+
+/-- **The theta vector of `A(0)` is the semion weight function at `(θ₃(2τ), θ₂(2τ))`**, on every
+class: `Θ_{A(0)}(τ)(c) = θ₃(2τ)^{n − wt c} θ₂(2τ)^{wt c}`. -/
+theorem thetaVec_semionsIsometry (τ : ℍ) (c : ι → ZMod 2) :
+    thetaVec (isEven_aZero ι) τ (semionsIsometry ι c) =
+      wordWeight (cosetTheta 0 τ) (cosetTheta 1 τ) c := by
+  have hc : c = fun i ↦ (((c i).val : ℤ) : ZMod 2) := by
+    funext i
+    simp
+  rw [thetaVec, latticeEquiv_symm_semionsIsometry]
+  conv_lhs => rw [hc, ConstructionA.discriminantEquiv_symm_intCast,
+    realModelDiscriminantGroupEquiv_mk, thetaCosetClass_mk, coe_realModelDualEquiv,
+    ConstructionA.coe_dualCarrierIntEquiv_apply]
+  rw [← codeLift_eq_intCast]
+  exact thetaCoset_aZero ι c τ
+
+omit [DecidableEq ι] in
+theorem finrank_aZeroSpace :
+    finrank ℝ ((ConstructionA.zeroLattice 2 ι).RealModelSpace (isPosDef_zeroLattice ι)) =
+      Fintype.card ι := by
+  show finrank ℝ (TensorProduct ℚ ℝ (ι → ℚ)) = _
+  rw [Module.finrank_baseChange, Module.finrank_fintype_fun_eq_card]
+
+/-- **The `T`-law of `A(0)` in semion form**: `θ₃(2(τ+1)) = θ₃(2τ)`, `θ₂(2(τ+1)) = i θ₂(2τ)` on
+weight functions, from `thetaVec_one_vadd` and `weilT_wordWeight`. -/
+theorem wordWeight_cosetTheta_one_vadd (τ : ℍ) (c : ι → ZMod 2) :
+    wordWeight (cosetTheta 0 ((1 : ℝ) +ᵥ τ)) (cosetTheta 1 ((1 : ℝ) +ᵥ τ)) c =
+      wordWeight (cosetTheta 0 τ) (I * cosetTheta 1 τ) c := by
+  have h := congrFun (thetaVec_one_vadd (isEven_aZero ι) τ) (semionsIsometry ι c)
+  rw [thetaVec_semionsIsometry, weilT_isometry_apply] at h
+  have hg : thetaVec (isEven_aZero ι) τ ∘ semionsIsometry ι =
+      wordWeight (cosetTheta 0 τ) (cosetTheta 1 τ) :=
+    funext (thetaVec_semionsIsometry ι τ)
+  rw [hg, weilT_wordWeight] at h
+  exact h
+
+/-- **The `S`-law of `A(0)` is MacWilliams**: for `n = 2k`, the theta vector's `S`-law
+(`thetaVec_S_smul`) read through `semionsIsometry` and `weilS_wordWeight` is
+`g_{A,B}(−1/τ) = (−i)^k τ^k 2^{−n/2} g_{A+B, A−B}(τ)`, `A = θ₃(2τ)`, `B = θ₂(2τ)`. -/
+theorem wordWeight_cosetTheta_S_smul {k : ℕ} (hk : Fintype.card ι = 2 * k) (τ : ℍ)
+    (c : ι → ZMod 2) :
+    wordWeight (cosetTheta 0 (ModularGroup.S • τ : ℍ)) (cosetTheta 1 (ModularGroup.S • τ : ℍ)) c =
+      (-I) ^ k * (τ : ℂ) ^ k * ((√(2 ^ Fintype.card ι : ℕ) : ℂ)⁻¹ *
+        wordWeight (cosetTheta 0 τ + cosetTheta 1 τ) (cosetTheta 0 τ - cosetTheta 1 τ) c) := by
+  let _ : MeasurableSpace ((ConstructionA.zeroLattice 2 ι).RealModelSpace
+    (isPosDef_zeroLattice ι)) := borel _
+  have : BorelSpace ((ConstructionA.zeroLattice 2 ι).RealModelSpace
+    (isPosDef_zeroLattice ι)) := ⟨rfl⟩
+  have : Fintype (latticeModule (isEven_aZero ι)) :=
+    Fintype.ofEquiv (semions ι) (semionsIsometry ι).toLinearEquiv.toEquiv
+  have : Fintype (DiscriminantGroup (aZero ι)) :=
+    Fintype.ofEquiv _ (latticeEquiv (isEven_aZero ι)).symm.toEquiv
+  have h := congrFun (thetaVec_S_smul (isEven_aZero ι) ((finrank_aZeroSpace ι).trans hk) τ)
+    (semionsIsometry ι c)
+  rw [thetaVec_semionsIsometry, Pi.smul_apply, smul_eq_mul, weilS_isometry_apply] at h
+  have hg : thetaVec (isEven_aZero ι) τ ∘ semionsIsometry ι =
+      wordWeight (cosetTheta 0 τ) (cosetTheta 1 τ) :=
+    funext (thetaVec_semionsIsometry ι τ)
+  rw [hg, weilS_wordWeight, Pi.smul_apply, smul_eq_mul] at h
+  convert h using 2
+
+omit [Fintype ι] [DecidableEq ι] in
+theorem sqrt_two_pow (n : ℕ) : √((2 ^ n : ℕ) : ℝ) = √2 ^ n := by
+  refine (sq_eq_sq₀ (Real.sqrt_nonneg _) (pow_nonneg (Real.sqrt_nonneg _) _)).mp ?_
+  rw [Real.sq_sqrt (by positivity), ← pow_mul, mul_comm, pow_mul, Real.sq_sqrt (by norm_num)]
+  push_cast
+  rfl
+
+/-- **Jacobi's inversion for `θ₃(2τ)`, `θ₂(2τ)`**, read off the `S`-law of `A(0) = √2 ℤ²` through
+MacWilliams: `A(−1/τ)² = (−iτ/2)(A + B)²`, `A(−1/τ)B(−1/τ) = (−iτ/2)(A + B)(A − B)`,
+`B(−1/τ)² = (−iτ/2)(A − B)²`. -/
+theorem cosetTheta_S_smul_two (τ : ℍ) :
+    cosetTheta 0 (ModularGroup.S • τ : ℍ) ^ 2 =
+        -I * τ / 2 * (cosetTheta 0 τ + cosetTheta 1 τ) ^ 2 ∧
+      cosetTheta 0 (ModularGroup.S • τ : ℍ) * cosetTheta 1 (ModularGroup.S • τ : ℍ) =
+        -I * τ / 2 * ((cosetTheta 0 τ + cosetTheta 1 τ) * (cosetTheta 0 τ - cosetTheta 1 τ)) ∧
+      cosetTheta 1 (ModularGroup.S • τ : ℍ) ^ 2 =
+        -I * τ / 2 * (cosetTheta 0 τ - cosetTheta 1 τ) ^ 2 := by
+  have h2 : (√((2 ^ Fintype.card (Fin 2) : ℕ) : ℝ) : ℂ) = 2 := by
+    rw [sqrt_two_pow, Fintype.card_fin, Real.sq_sqrt (by norm_num)]
+    norm_num
+  have h := fun c ↦ wordWeight_cosetTheta_S_smul (Fin 2) (k := 1) rfl τ c
+  have h00 := h 0
+  have h01 := h ![0, 1]
+  have h11 := h 1
+  simp only [wordWeight, Fin.prod_univ_two, h2] at h00 h01 h11
+  generalize (ModularGroup.S • τ : ℍ) = σ at h00 h01 h11 ⊢
+  simp at h00 h01 h11
+  refine ⟨?_, ?_, ?_⟩
+  · linear_combination h00
+  · linear_combination h01
+  · linear_combination h11
+
+/-- **Gleason's `S`-invariance gives the `S`-law of `Θ_{A(C)}`** for a self-dual code, `n = 2k`:
+`Σ_{c ∈ C} g_{A,B}(c)(−1/τ) = (−i)^k τ^k Σ_{c ∈ C} g_{A,B}(c)(τ)`. -/
+theorem sum_wordWeight_cosetTheta_S_smul (C : AddSubgroup (semions ι)) [Fintype C]
+    (hC : ∀ y, y ∈ (semions ι).toFiniteBilinearModule.orthogonalComplement C ↔ y ∈ C)
+    {k : ℕ} (hk : Fintype.card ι = 2 * k) (τ : ℍ) :
+    ∑ c : C, wordWeight (ι := ι) (cosetTheta 0 (ModularGroup.S • τ : ℍ))
+        (cosetTheta 1 (ModularGroup.S • τ : ℍ)) (c : semions ι) =
+      (-I) ^ k * (τ : ℂ) ^ k *
+        ∑ c : C, wordWeight (ι := ι) (cosetTheta 0 τ) (cosetTheta 1 τ) (c : semions ι) := by
+  simp_rw [wordWeight_cosetTheta_S_smul ι hk τ]
+  rw [← Finset.mul_sum, ← sum_wordWeight_gleasonS C hC]
+  congr 1
+  refine Finset.sum_congr rfl fun c _ ↦ ?_
+  rw [wordWeight_mul, inv_pow, sqrt_two_pow, Complex.ofReal_pow]
+
+/-- **Gleason's `T`-invariance gives the `T`-law of `Θ_{A(C)}`** for a doubly even code. -/
+theorem sum_wordWeight_cosetTheta_one_vadd (C : AddSubgroup (ι → ZMod 2)) [Fintype C]
+    (hE : ∀ c ∈ C, 4 ∣ hammingNorm c) (τ : ℍ) :
+    ∑ c : C, wordWeight (cosetTheta 0 ((1 : ℝ) +ᵥ τ)) (cosetTheta 1 ((1 : ℝ) +ᵥ τ))
+        (c : ι → ZMod 2) =
+      ∑ c : C, wordWeight (cosetTheta 0 τ) (cosetTheta 1 τ) (c : ι → ZMod 2) := by
+  simp_rw [wordWeight_cosetTheta_one_vadd]
+  exact sum_wordWeight_gleasonT C hE _ _
+
+/-- **Modularity of `Θ_{A(C)}` from the coding side**: for a self-dual code `C` with `A(C)` even
+(Type II) and `n = 2k`, `Θ_{A(C)}(−1/τ) = (−i)^k τ^k Θ_{A(C)}(τ)`. The route: `Θ_{A(C)}` is the
+condensed theta vector `Σ_{c ∈ C} g_{A,B}(c)` (`thetaSeries_codeLattice_eq_wordWeight`), the
+`S`-law of `A(0)` is MacWilliams (`wordWeight_cosetTheta_S_smul`), and Gleason's `S`-invariance
+closes it. -/
+theorem thetaSeries_codeLattice_S_smul (C : AddSubgroup (ι → ZMod 2))
+    (hC : AddSubgroup.toZModSubmodule 2 C ≤ (AddSubgroup.toZModSubmodule 2 C).euclideanDual)
+    (hE : (ConstructionA.integralLattice 2 C hC).IsEven)
+    (hD : ∀ y, y ∈ (semions ι).toFiniteBilinearModule.orthogonalComplement C ↔ y ∈ C)
+    {k : ℕ} (hk : Fintype.card ι = 2 * k) (τ : ℍ) :
+    thetaSeries (codeLattice 2 C hC) (ModularGroup.S • τ) =
+      (-I) ^ k * (τ : ℂ) ^ k * thetaSeries (codeLattice 2 C hC) τ := by
+  classical
+  have hS : ∀ c, c ∈ Finset.univ.filter (· ∈ C) ↔ c ∈ C := by simp
+  rw [thetaSeries_codeLattice_eq_wordWeight C hC hE _ hS,
+    thetaSeries_codeLattice_eq_wordWeight C hC hE _ hS, Finset.sum_subtype _ hS,
+    Finset.sum_subtype _ hS]
+  exact sum_wordWeight_cosetTheta_S_smul ι C hD hk τ
+
+/-- The `T`-law of `Θ_{A(C)}` from the coding side: `Θ_{A(C)}(τ + 1) = Θ_{A(C)}(τ)` for a doubly
+even code, by Gleason's `T`-invariance. -/
+theorem thetaSeries_codeLattice_one_vadd (C : AddSubgroup (ι → ZMod 2))
+    (hC : AddSubgroup.toZModSubmodule 2 C ≤ (AddSubgroup.toZModSubmodule 2 C).euclideanDual)
+    (hE : (ConstructionA.integralLattice 2 C hC).IsEven) (hDE : ∀ c ∈ C, 4 ∣ hammingNorm c)
+    (τ : ℍ) :
+    thetaSeries (codeLattice 2 C hC) ((1 : ℝ) +ᵥ τ) = thetaSeries (codeLattice 2 C hC) τ := by
+  classical
+  have hS : ∀ c, c ∈ Finset.univ.filter (· ∈ C) ↔ c ∈ C := by simp
+  rw [thetaSeries_codeLattice_eq_wordWeight C hC hE _ hS,
+    thetaSeries_codeLattice_eq_wordWeight C hC hE _ hS, Finset.sum_subtype _ hS,
+    Finset.sum_subtype _ hS]
+  exact sum_wordWeight_cosetTheta_one_vadd ι C hDE τ
+
+/-- The Hamming code is its own orthogonal complement in `8` semions. -/
+theorem mem_orthogonalComplement_hamming8 (y : semions (Fin 8)) :
+    y ∈ (semions (Fin 8)).toFiniteBilinearModule.orthogonalComplement hamming8.toAddSubgroup ↔
+      y ∈ hamming8.toAddSubgroup := by
+  change y ∈ ((FiniteBilinearModule.zmodStandard 2).coordinatePower (Fin 8)).orthogonalComplement
+    hamming8.toAddSubgroup ↔ _
+  rw [orthogonalComplement_coordinatePower_zmodStandard, Submodule.mem_toAddSubgroup]
+  conv_rhs => rw [Submodule.mem_toAddSubgroup, isSelfDual_hamming8]
+  rfl
+
+/-- **Witness**: for the Hamming code the hypotheses hold, and the coding-side `S`-law is the
+weight-`4` law of `Θ_{E₈} = E₄`: `Θ(−1/τ) = τ⁴ Θ(τ)`. -/
+theorem thetaSeries_hamming8_S_smul (τ : ℍ) :
+    thetaSeries (codeLattice 2 hamming8.toAddSubgroup isSelfOrthogonal_hamming8)
+        (ModularGroup.S • τ) =
+      (τ : ℂ) ^ 4 *
+        thetaSeries (codeLattice 2 hamming8.toAddSubgroup isSelfOrthogonal_hamming8) τ := by
+  rw [thetaSeries_codeLattice_S_smul (Fin 8) _ isSelfOrthogonal_hamming8
+    isEven_isUnimodular_e8Hamming.1 mem_orthogonalComplement_hamming8 (k := 4) rfl τ]
+  have : (-I) ^ 4 = (1 : ℂ) := by rw [neg_pow, I_pow_four]; norm_num
+  rw [this, one_mul]
+
+end ThetaVector
 
 end TauTrack.Braiding

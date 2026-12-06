@@ -9329,6 +9329,26 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     `tsum_code_factor` on the code `{c}` gives `Π_i θ_{c_i}`. With item 37,
     `Θ_{A(C)} = Σ_{c ∈ C} g_{θ₃(2τ), θ₂(2τ)}(c)`.
 
-Done in Lean: items 1–43, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
-(19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37) and 1.103 (38–43).
+44. **Naturality of the Weil operators.** For a quadratic isometry `e : A ≅ B`, the polar form
+    gives `B.pairing (e x)(e y) = A.pairing x y`; `|A| = |B|`; reindex `Σ_{y ∈ B}` by `e`. `T` is
+    pointwise (`q_B ∘ e = q_A`).
+45. **`semionsIsometry`.** TauCeti's reduction-mod-2 isometry of `zeroLattice 2 ι`'s discriminant
+    module with `semions ι`, inverted, composed with the discriminant isometry induced by
+    `ratModelRealModelIsometry`. The composite lands in `latticeModule` of the real model, which is
+    that discriminant module of the rational model by definition.
+46. **The theta vector on every class.** `latticeEquiv⁻¹ (e c)` is the real-model class of
+    `discriminantEquiv⁻¹ c = [c̃]` (TauCeti's
+    `ratModelDiscriminantGroupEquiv_realModelDiscriminantGroupEquiv`);
+    `realModelDiscriminantGroupEquiv_mk` and `coe_realModelDualEquiv` make it `[1 ⊗ c̃]`; item 43
+    (with `codeZero ⊥ = codeLattice ⊥`, then `exact` across the defeq `zeroLattice = A(⊥)`).
+47. **The laws in semion form.** Evaluate `thetaVec_S_smul` (`finrank = n` by
+    `Module.finrank_baseChange`) and `thetaVec_one_vadd` at `e c`, apply item 44 and item 39. At
+    `n = 2` read off `c = 0, (0,1), (1,1)` (generalise `S • τ` before `simp`).
+48. **Type II modularity from codes.** Sum item 47 over `C`; `2^{−n/2} g_{A+B,A−B} =
+    g_{(A+B)/√2,(A−B)/√2}` (homogeneity, `√(2^n) = √2^n`); item 41 returns `Σ_C g_{A,B}`; item 43's
+    `Θ_{A(C)} = Σ_C g_{A,B}` (as a `Finset.sum_subtype`). Witness: `H₈ = H₈^⊥` (TauCeti's
+    `orthogonalComplement_coordinatePower_zmodStandard`, `isSelfDual_hamming8`), `(−i)⁴ = 1`.
+
+Done in Lean: items 1–48, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+(19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43) and 1.105 (44–48).
 

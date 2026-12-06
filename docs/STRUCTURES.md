@@ -3238,6 +3238,36 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     invariant. In this language that is a second involution on the nearest-neighbour triads of
     `DyadicShell` (1.95).
 
+### 1.105 The theta vector of `A(0)` is the semion weight function: Jacobi's inversion and Type II modularity are MacWilliams and Gleason (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/CodeMacWilliams.lean` (S76, account
+  `docs/S76-BRAIDINGS.md` §1g, "Joined to the theta vector"): `semionsIsometry`,
+  `thetaVec_semionsIsometry`, `weilS_isometry_apply`, `wordWeight_cosetTheta_S_smul`,
+  `wordWeight_cosetTheta_one_vadd`, `cosetTheta_S_smul_two`, `thetaSeries_codeLattice_S_smul`,
+  `thetaSeries_codeLattice_one_vadd`, `thetaSeries_hamming8_S_smul`.
+- **Statement.**
+  - The module of 1.90's theta vector of `A(0) = √2 ℤⁿ` is `n` semions (TauCeti's reduction mod 2
+    and real-model isometry), and the theta vector is the weight function:
+    `Θ_{A(0)}(τ)(c) = θ₃(2τ)^{n − wt c} θ₂(2τ)^{wt c}` on every class.
+  - The Weil operators are natural for isometries, so 1.90's laws become, with `A = θ₃(2τ)`,
+    `B = θ₂(2τ)` and `n = 2k`: `g_{A,B}(τ + 1) = g_{A, iB}(τ)` and
+    `g_{A,B}(−1/τ) = (−i)^k τ^k 2^{−n/2} g_{A+B, A−B}(τ)`. At `n = 2`:
+    `A(−1/τ)² = (−iτ/2)(A + B)²` and the like.
+  - Condensed along a Type II code (1.94, 1.97), Gleason's invariances (1.103) close the laws:
+    `Θ_{A(C)}(−1/τ) = (−i)^k τ^k Θ_{A(C)}(τ)`, `Θ_{A(C)}(τ + 1) = Θ_{A(C)}(τ)`. For `H₈`:
+    `Θ_{E₈}(−1/τ) = τ⁴ Θ_{E₈}(τ)`.
+- **Classical link.** Our links reached Jacobi's inversion of `θ₃` (squared, split by parity),
+  and Broué–Enguehard's theorem (1972 `[memory]`) that the theta series of Construction A of a
+  Type II code is modular of weight `n/2` because its weight enumerator is Gleason invariant.
+  TauCeti proves the modularity of theta series of even unimodular lattices analytically; this
+  route is through the braiding of `n` semions (calibration for the lattice statement).
+- **Could parallel.**
+  - Odd `n`: the half-integral weight `S`-law (`Mp₂(ℤ)`, open in S76 §6).
+  - Codes over `ℤ/m`, `m` even: TauCeti's `discriminantQuadraticIsometry` is for every even `m`;
+    the weight function becomes a complete weight enumerator, `S` its MacWilliams transform.
+  - Gleason's theorem itself (Type II enumerators lie in `ℂ[W_{H₈}, W_{G₂₄}]`) against
+    `M_*(SL₂(ℤ)) = ℂ[E₄, E₆]`: the image of the condensation map.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
