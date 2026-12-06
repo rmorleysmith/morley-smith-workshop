@@ -146,3 +146,11 @@ H1 and H3 are independent; H2 needs H1; H4 needs H2 and H3; H5 and H6 need H4.
   - Route: the coset split of `𝔞` mod `𝔣𝔞`, shifted Poisson read through the trace dual, and the finite Fourier
     collapse to the Gauss sum.
   - The dual series is the theta of `χ.inverse` (`tsum_dual_eq_heckeTheta_inverse`).
+- 6 Dec 2026: H4a done in `S75/HeckeRayClassSum.lean`.
+  - Representatives prime to any modulus in every class (`exists_mem_idealsPrimeTo_mk_eq`, from TauCeti's ray class
+    surjections).
+  - The class-summed kernel `Σ_c χ_u(J_c)⁻¹ (θ-kernel(J_c) − ε a₀)` has Mellin transform `mellinConst χ s · L(s, χ_u)`
+    (`heckeClassSumKernel_hasMellin`).
+  - For primitive `ψ`, with `rayGrossencharacter ψ := Grossencharacter.ofRayClassCharacter ψ.character`: weights
+    agree, `P_w = 1` exactly on `S`, `ε = 1` exactly at conductor one, and
+    `mellinConst = rayGammaFactor (r₁ − |S|) |S| r₂ (|d_K| N𝔣)` (`heckeClassSumKernel_hasMellin_rayGammaFactor`).
