@@ -692,6 +692,23 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   `ℂ/(ℤ + ℤ√−2)` through Kronecker's limit formula (Ray–Singer), and at CM points Chowla–Selberg
   makes such determinants Gamma values `[memory]`.
 
+### A36. The torus `ℂ/ℤ[√−2]`: determinant in Gamma values; a Bose–Fermi identity (S73 §8.27, 6 Dec 2026)
+
+- **Mathematics** (`[Lean]`, `S73/EtaSqrtTwo.lean`, `S73/EtaSqrtTwoClassMean.lean`).
+  `4π√2 |η(√−2)|⁴ = (Γ(1/8)Γ(3/8))²/(8π²)`; Tau Ceti's class mean turns it into
+  `L′(1, χ₋₈)/L(1, χ₋₈) = γ + log 2π − ∑ χ₋₈(a) log Γ(a/8)`. And `θ₄(2τ)η(2τ) = η(τ)²` on `ℍ`.
+- **Physics** (`[memory]`). Kronecker's limit formula is the zeta-regularised determinant of the
+  Laplacian on a flat torus: for `ℂ/(ℤ + ℤτ)`, `det′Δ` is `(Im τ)²|η(τ)|⁴` up to a normalisation
+  fixed by the area (Ray–Singer 1973). The free boson partition function on the torus is
+  `(det′Δ)^{−1/2}` times the zero-mode volume, so on `ℂ/ℤ[√−2]` it is a Gamma value, and Tau Ceti's
+  `logPeriod` is its logarithm up to constants. The class mean averages that logarithm over the `h`
+  tori with complex multiplication by `𝓞_K`; for `ℚ(√−2)` there is one. In the other identity,
+  `θ₄(τ)/η(τ) = q^{−1/24}∏(1 − q^{n−1/2})²` is the trace of `(−1)^F` over the Neveu–Schwarz sector
+  of one complex fermion, so `θ₄(2τ)η(2τ) = η(τ)²` says that this fermionic trace at `2τ` is the
+  bosonic ratio `(η(τ)/η(2τ))²` `[hand]`: Euler's odd-parts/distinct-parts identity in theta form.
+- **Later.** With Lerch's formula (PaperLib) the analytic side computes the determinant at every
+  class-number-one CM torus by itself; the theta side checks `D = 4` and `D = 8`.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691

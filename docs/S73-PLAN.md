@@ -3085,14 +3085,149 @@ reduction with `θ₃(√−2)`, and by the split's theta sums; `χ₁₀(Ω) �
   that Shimura's theory of CM values predicts `[memory]`.
 
 **Not done.**
-- Lerch's formula for `L′(1, χ)/L(1, χ)` in `log Γ(a/D)`, which would join TauCeti's class-mean
+- (Corrected in §8.27: not in Mathlib or TauCeti, but PaperLib proves Lerch's formula.)
+  Lerch's formula for `L′(1, χ)/L(1, χ)` in `log Γ(a/D)`, which would join TauCeti's class-mean
   formula at `D = 8` to this value through `2η³ = θ₂θ₃θ₄`.
 - Igusa's eighth root `κ(M)` (§8.25).
 
 **Next (proposal, not agreed).**
-- `η(√−2)` both ways: `2η(τ)³ = θ₂θ₃θ₄` gives `η(√−2)³ = ½(k₂k₂′)^{1/2}(2K(k₂)/π)^{3/2}` from
+- *Taken on 6 Dec 2026: §8.27.* `η(√−2)` both ways: `2η(τ)³ = θ₂θ₃θ₄` gives `η(√−2)³ = ½(k₂k₂′)^{1/2}(2K(k₂)/π)^{3/2}` from
   these files `[hand]`; with Lerch's formula, TauCeti's class-mean identity at `D = 8` becomes a
   theorem about the same number.
 - The other class-number-one discriminants by the same chain (singular modulus, AGM, one beta
   substitution): `D = 3, 4, 7, 8, 11, 19, …`; `D = 4` is TauCeti's lemniscate value.
 - `m = 5, 6, 7, 15` in genus two (§8.20's third proposal), now with a route to the values.
+
+### 8.27 `η(√−2)` both ways: theta and Tau Ceti's class mean at `D = 8` (6 Dec 2026)
+
+The owner asked on 6 Dec 2026 for `η(√−2)` both ways (the first proposal of §8.26).
+
+**Scan (6 Dec 2026, listed).**
+- Mathlib at `31ce06e`: `ModularForm.eta`, `eta_comp_eq_csqrt_I_inv` (`η(−1/z) = (√i)⁻¹√z η(z)`,
+  `Discriminant.lean`), `eta_ne_zero`; `Complex.sqrt a = a^{1/2}` (`RCLike/Sqrt.lean`);
+  `deriv_riemannZeta_zero` (`ζ′(0) = −½ log 2π`, Lerch at `a = 1`);
+  `HurwitzZeta.differentiableAt_hurwitzZeta`. No derivative of `hurwitzZeta a` at `0` for other
+  `a`: grep `deriv (hurwitzZeta`, `deriv (fun s => hurwitzZeta`, `deriv (hurwitzZetaEven`: none;
+  octo ("derivative of Hurwitz zeta at s = 0 equals log Gamma(a) minus half log 2 pi", top 8):
+  differentiability lemmas, `deriv_riemannZeta_zero`, `hasDerivAt_Gamma_one_half`.
+- TauCeti at `0ebf08e`: `JacobiTheta/Product.lean` (`jacobiTheta_eq_tprod`, the triple product);
+  `JacobiTheta/EtaQuotient.lean` (`jacobiTheta_two_mul_eq_eta_div`,
+  `θ₃(2τ) = η(2τ)⁵/(η(τ)²η(4τ)²)`, the template for `θ₄`); `QPochhammer.lean`
+  (`tprod_one_sub_pow_eq_tprod_one_sub_pow_odd_mul`); `DedekindEta/Basic.lean`
+  (`eta_eq_exp_mul_tprod`); `DedekindEta/LimitFormula.lean` (`logPeriod`);
+  `NumberField/Quadratic/ChowlaSelberg.lean` (`chowlaSelberg_classMean`,
+  `chowlaSelberg_classMean_fundamentalDiscriminantChar`); `Quadratic/RingOfIntegers.lean`
+  (`discr_eq_four_mul_of_mod_four_ne_one`, `ringOfIntegersAlgEquivGen`);
+  `NumberField/ClassNumber/SmallDiscriminant.lean` (principal when `[K : ℚ] = 2`, `|d_K| ≤ 9`);
+  `Multiquadratic/FundamentalDiscriminant/Values.lean`
+  (`fundamentalDiscriminantChar_natCast_eq_jacobiSym`). `ls NumberField/WorkedExamples`:
+  `Cubic148`, `Cubic23`, `DedekindCubic`, `FifthCyclotomic`, `GaussianRationals`, `Sqrt2`,
+  `Sqrt3`, `Sqrt5`, `SqrtNegFive`; no `ℚ(√−2)`, and `GaussianRationals/Invariants.lean` is the
+  template. `ls LSeries/Lerch`: `Comparison`, `Differential`, `Integral`, `Series`,
+  `ZetaComparison` (the Lerch transcendent `Φ(z, s, c)`); `ls LSeries/HurwitzZeta`: `Basic`,
+  `Growth`, `Values` (`ζ(0, x) = ½ − x`); grep `deriv.*hurwitzZeta`: none.
+- PaperLib (`google-deepmind/formal-papers` at `91adefe`, 5 Dec 2026, Lean v4.36.0):
+  **`PaperLib/NumberTheory/LSeries/HurwitzZetaDerivative.lean` proves Lerch's formula** for
+  Mathlib's Hurwitz zeta, `HurwitzZeta.deriv_hurwitzZeta_eq_log_Gamma`:
+  `∂_s ζ(0, x) = log Γ(x) − ½ log 2π` for `x ∈ (0, 1]`, through the Euler–Maclaurin continuation
+  `Complex.hurwitzZetaCont` (`Complex.deriv_hurwitzZetaCont_zero`). Its PaperLib import closure
+  (`DigammaMultiplication`, `LogGammaFourier`, `Polygamma`) has no `megatheorem`, `axiom` or
+  `sorry` (grep of the fetched files; not built). Found through `gh search code "Lerch"` over
+  `google-deepmind`: `formal-papers-2023` `arxiv/2306.12565` (Reynolds) uses it in
+  `ConstantAndStieltjesEvaluations.lean` and has the complex form `exp_deriv_hurwitzZetaCont_zero`
+  in `ComplexZetaGamma.lean`; `formal-papers-2026` `arxiv/2601.10753` `ZetaDeterminant.lean` has
+  Lerch at `½` only (`deriv_hurwitzZeta_half_zero`).
+- AxiomMath (`gh search code` for "Lerch", "hurwitzZeta", "Lerch hurwitzZeta",
+  "deriv hurwitzZeta Gamma", "logGamma hurwitzZeta"): Appell–Lerch sums in `HigherDyson3`,
+  word matches in `Stacks` and `CFSG`, uses of `hurwitzZeta` in `RiemannJensen`,
+  `LeanEval-solutions`, `ZetaZerosV2`, `PartitionZheng`, `PrimeNumberTheoremAnd`; paths only, not
+  opened.
+- Own corpus: S54 `KroneckerCM` (`kronecker_at_I`, the class mean at `D = 4` by our own limit
+  formula); S73 `ThetaAGM`, `SingularK` (§8.26). `grep -rln Lerch` over `tau-track/TauTrack`,
+  `docs`, `scripts`: `KroneckerCM.lean`, `S73-PLAN.md`, `STRUCTURES.md`; no proof.
+- **Correction.** §8.26 said Lerch's formula is not in the libraries. It is not in Mathlib or
+  TauCeti; PaperLib proves it (above). §8.26's PaperLib search used other terms.
+
+**Way 1: theta** (`S73/EtaSqrtTwo.lean`, 9b7e087, 65a1366).
+1. *Jacobi's eta quotient* `θ₄(2τ)η(2τ) = η(τ)²` (`jacobiTheta_two_mul_add_one_mul_eta`). Here
+   `θ₄(2τ) = θ₃(2τ + 1)`, and the triple product at `2τ + 1` is the one at `2τ` with `q ↦ −q`:
+   `θ₄(2τ) = ∏(1 − q^{2n+1})² ∏(1 − q^{2n+2})`, `q = e^{2πiτ}`. Euler's product splits into odd and
+   even factors (TauCeti), so `θ₄(2τ) · e^{πiτ/6}∏(1 − q^{2n}) = (e^{πiτ/12}∏(1 − qⁿ))²`.
+2. *Inversion, squared*: `η(−1/z)² = −iz η(z)²` (`eta_neg_inv_sq`), from Mathlib's law; squaring
+   removes the branch of `√z`.
+3. *At `τ = ω/2`*, `ω = √−2`: `−1/ω = ω/2`, so `θ₄(ω)η(ω) = η(ω/2)² = √2 η(ω)²` and
+   **`θ₄(√−2) = √2 η(√−2)`** (`Θ_zero_half_ω_eq_eta`), a positive real (`eta_ω_eq_t4`).
+4. *Gamma values.* §8.26's `θ₄(ω)⁴ = 2(√2 − 1)θ₃(ω)⁴` and `θ₃(ω)² = 2K(k₂)/π` give
+   `η(ω)⁴ = 2(√2 − 1)K(k₂)²/π²`; `K(k₂) = Γ(1/8)Γ(3/8)/(16 sin(π/8)√π)` and
+   `sin²(π/8) = (2 − √2)/4` give **`η(√−2)⁴ = (Γ(1/8)Γ(3/8))²/(32√2 π³)`** and
+   **`η(√−2) = (Γ(1/8)Γ(3/8))^{1/2}/(2^{11/8}π^{3/4})`** (`eta_ω_pow_four`, `eta_ω_eq`).
+5. *Back to genus two*: **`θ[00; 00](Ω) = 2^{5/4} e^{πi/8}((√2 − i)/2)^{1/2} η(√−2)²`**
+   (`θv_zero_eq_eta_sq`).
+
+This uses `θ₄ = η(τ/2)²/η(τ)` in place of §8.26's `2η³ = θ₂θ₃θ₄`: no cube roots, and `θ₂` is not
+needed.
+
+**Way 2: Tau Ceti's class mean** (`S73/EtaSqrtTwoClassMean.lean`, aef45b7, 7c51a88). For `K`
+generated by `θ` with `minpoly ℤ θ = X² + 2`:
+1. `d_K = −8` and `h_K = 1` (`discr_eq_neg_eight`, `classNumber_eq_one`): Tau Ceti's radicand
+   theory (`−2 ≡ 2 mod 4`, so `𝓞_K = ℤ[θ]`) and its Minkowski criterion, as in its `ℚ(i)` example.
+2. `σ(𝓞_K) = ℤ + ℤ√−2` for every embedding `σ : K → ℂ` (`image_one_eq_span`): `σ(θ)² = −2`, so
+   `σ(θ) = ±√−2`, and every integer is `a + bθ` (`ringOfIntegersAlgEquivGen`).
+3. Tau Ceti's theorem with one class and `τ = √−2` (`classMean_eight`):
+   `log(4π√2 |η(√−2)|⁴) = γ + log(2π/√8) − L′(1, χ₋₈)/L(1, χ₋₈)`.
+4. Way 1 gives `4π√2 |η(√−2)|⁴ = (Γ(1/8)Γ(3/8))²/(8π²)` (`logPeriod_ω`), hence
+   **`L′(1, χ₋₈)/L(1, χ₋₈) = γ + log(4√2 π³) − 2 log(Γ(1/8)Γ(3/8))`** (`logDeriv_LFunction_one`).
+5. `Γ(1/8)Γ(3/8)Γ(5/8)Γ(7/8) = 2√2 π²` (`gamma_eighths_prod`, reflection and
+   `sin(π/8) sin(3π/8) = √2/4`), and `χ₋₈ = (+, +, −, −)` at `1, 3, 5, 7` (`χK_values`, Tau
+   Ceti's Jacobi symbols and `norm_num`), so the same number is
+   **`γ + log 2π − ∑_{a odd} χ₋₈(a) log Γ(a/8)`** (`logDeriv_LFunction_one_lerch_sum`): Lerch's
+   formula at `D = 8`.
+
+All with standard axioms.
+
+**The comparison.** The two ways meet at `log |η(√−2)|`. Way 1 reaches it from the lattice
+(theta, Landen, the AGM, beta integrals). Way 2 is Kronecker's limit formula summed over the class
+group, which writes the same number through `L′/L(1, χ₋₈)`. With Lerch's formula the analytic side
+is a Gamma value by itself; here Way 1 supplies the value, and Lerch's formula at `D = 8` comes out
+as a theorem. Making Way 2 independent needs Lerch at `a = 1/8, 3/8, 5/8, 7/8` and the functional
+equation of `L(s, χ₋₈)` (next proposal).
+
+**Script** (`[script]`, mpmath at 25–30 digits). `η(√−2) = 0.6904728558654830349…` by the
+`q`-product and by the Gamma value; `L(1, χ₋₈) = 1.1107207345395915… = π/(2√2)`;
+`L′/L(1, χ₋₈) = −0.0207114057992909588708…` by `mpmath.dirichlet`, by the closed form and by
+Lerch's sum; `Γ(1/8)Γ(3/8)Γ(5/8)Γ(7/8) = 27.915456798555518… = 2√2π²`;
+`η(√−2)²/P = 2^{−5/4}` with `P = Γ(1/8)Γ(3/8)/(2π)^{3/2}`.
+
+**Reading.**
+- *Both sides.* Way 1 lives on the `q`-expansion side (products and theta series), Way 2 on the
+  Dirichlet side (`ζ_K = ζ · L(χ₋₈)`). Kronecker's limit formula joins them, as in S54's
+  `kronecker_at_I` at `D = 4`.
+- *One period.* `η(√−2)² = 2^{−5/4}P`, so every number attached to Bolza's `Ω` in §8.25–§8.26 is
+  an algebraic multiple of a power of `η(√−2)²`: genus two at `Ω` is carried by eta at the CM
+  point of its elliptic factor `E_{√−2}` (§8.19).
+- *Euler's split.* Step 1 uses the split `∏(1 − qⁿ) = ∏_{odd} · ∏_{even}`, the split behind
+  Euler's odd-parts/distinct-parts identity
+  (TauCeti's `tprod_one_add_pow_mul_tprod_one_sub_pow_odd`).
+
+**Links that reached classical results.**
+- `θ₄(τ) = η(τ/2)²/η(τ)` (Jacobi, *Fundamenta Nova* 1829 `[memory]`), from TauCeti's triple
+  product at `−q`.
+- `η(√−2) = (Γ(1/8)Γ(3/8))^{1/2}/(2^{11/8}π^{3/4})`, the Chowla–Selberg value at discriminant `−8`
+  (Chowla–Selberg 1949/1967 `[memory]`).
+- `L′(1, χ₋₈)/L(1, χ₋₈) = γ + log 2π − ∑ χ₋₈(a) log Γ(a/8)`, Lerch's formula (1897 `[memory]`) at
+  `D = 8`, reached from theta and the class mean rather than from Hurwitz zeta.
+
+**Not done.**
+- Way 2 by itself: Lerch's formula is proved in PaperLib, which is not a dependency of tau-track
+  (Lean v4.36.0 there, v4.37.0-rc1 here).
+- `L(1, χ₋₈) = π/(2√2)` in Lean (the class number formula at `D = 8`; `[script]` only).
+
+**Next (proposal, not agreed).**
+- *Way 2 independent.* Bring in Lerch's formula (PaperLib's `deriv_hurwitzZeta_eq_log_Gamma` and
+  its three PaperLib imports, or our own proof by the same Euler–Maclaurin route), write
+  `L(s, χ₋₈) = 8^{−s} ∑ χ₋₈(a) ζ(s, a/8)`, use the functional equation to pass from `s = 0` to
+  `s = 1`, and get `η(√−2)` from Tau Ceti's class mean alone. Then the two ways are two proofs.
+- *All `h = 1` at once.* With that, the class mean gives `|η(τ_D)|` for `D = 3, 4, 7, 8, 11, 19,
+  43, 67, 163` from Lerch alone; the theta route checks `D = 4` (TauCeti's lemniscate) and `D = 8`.
+- `m = 5, 6, 7, 15` in genus two (§8.20's third proposal), now with `η` at the CM points as the
+  period.

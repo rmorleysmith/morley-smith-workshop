@@ -2521,6 +2521,34 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     curve, and the genus-two period reduces to `E_{√−2}` along it `[hand]`, as the theta values
     did along the split of §8.22.
 
+### 1.83 `η(√−2)` both ways: theta, the class mean, and Lerch at `D = 8` (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/EtaSqrtTwo.lean`, `S73/EtaSqrtTwoClassMean.lean`
+  (S73-PLAN §8.27): `jacobiTheta_two_mul_add_one_mul_eta`, `eta_neg_inv_sq`,
+  `Θ_zero_half_ω_eq_eta`, `eta_ω_pow_four`, `eta_ω_eq`, `θv_zero_eq_eta_sq`;
+  `discr_eq_neg_eight`, `classNumber_eq_one`, `image_one_eq_span`, `classMean_eight`,
+  `logPeriod_ω`, `logDeriv_LFunction_one`, `gamma_eighths_prod`, `χK_values`,
+  `logDeriv_LFunction_one_lerch_sum`.
+- **Statement.**
+  - `θ₄(2τ)η(2τ) = η(τ)²` on `ℍ`; at `√−2`, `θ₄(√−2) = √2 η(√−2)`.
+  - `η(√−2) = (Γ(1/8)Γ(3/8))^{1/2}/(2^{11/8}π^{3/4})`, and
+    `θ[00; 00](Ω) = 2^{5/4} e^{πi/8}((√2 − i)/2)^{1/2} η(√−2)²` at Bolza's point.
+  - For `ℚ(√−2)`: `d_K = −8`, `h_K = 1`, `σ(𝓞_K) = ℤ + ℤ√−2`; Tau Ceti's class-mean
+    Chowla–Selberg formula with this value gives
+    `L′(1, χ₋₈)/L(1, χ₋₈) = γ + log(4√2π³) − 2 log(Γ(1/8)Γ(3/8))`
+    `= γ + log 2π − ∑ χ₋₈(a) log Γ(a/8)`.
+- **Classical link.** Jacobi's `θ₄ = η(τ/2)²/η(τ)`; the Chowla–Selberg value of `η` at
+  discriminant `−8`; Lerch's formula (1897) at `D = 8` `[memory]`. Our link reaches Lerch's
+  formula from the theta side (Landen, AGM, beta integrals) through Tau Ceti's class mean, with no
+  Hurwitz zeta derivative. Lerch's formula itself is proved in PaperLib
+  (`HurwitzZeta.deriv_hurwitzZeta_eq_log_Gamma`), not in Mathlib or Tau Ceti.
+- **Could parallel.**
+  - *Way 2 alone*: PaperLib's Lerch, `L(s, χ) = D^{−s}∑χ(a)ζ(s, a/D)` and the functional equation
+    give `|η(τ_D)|` for every class-number-one `D` from the class mean alone.
+  - *Genus two through genus one*: every number at Bolza's `Ω` is an algebraic multiple of a power
+    of `η(√−2)²`; at other CM points with a split (§8.20's `m`) the same reduction should put
+    `θ(Ω)` on `η` at the factors' CM points.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

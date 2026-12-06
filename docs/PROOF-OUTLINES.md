@@ -7983,6 +7983,50 @@ STRUCTURES 1.82.
 
 Done in Lean: all of the above, named in STRUCTURES 1.82.
 
+## S73 round 14: `η(√−2)` both ways (6 Dec 2026)
+
+`S73/EtaSqrtTwo.lean`, `S73/EtaSqrtTwoClassMean.lean`; S73-PLAN §8.27, STRUCTURES 1.83.
+
+1. **`θ₄` at `−q`.** `jacobiTheta_eq_tprod` at `2τ + 1`: `e^{πi(2τ+1)} = −e^{2πiτ}`
+   (`exp_add`, `exp_pi_mul_I`), `e^{2πi(2τ+1)} = e^{2πiτ·2}` (`exp_two_pi_mul_I`,
+   `exp_natCast_mul`), and `(−s)^{2n+1} = −s^{2n+1}` by `Odd.neg_pow ⟨n, rfl⟩` inside
+   `tprod_congr`.
+2. **Eta quotient.** TauCeti's `eta_eq_exp_mul_tprod` for `η(τ)` and `η(2τ)`, the odd/even split
+   `tprod_one_sub_pow_eq_tprod_one_sub_pow_odd_mul`, `e^{2πiτ/24}² = e^{πiτ/6}`; then `ring`.
+3. **Inversion squared.** `eta_comp_eq_csqrt_I_inv` evaluated (`Function.comp_apply`,
+   `Pi.smul_apply`, `Pi.mul_apply`); `Complex.sqrt a ^ 2 = a` by `simp [Complex.sqrt]`;
+   `I⁻¹ = −I` (`Complex.inv_I`).
+4. **At `ω/2`.** `−1/ω = ω/2` by `field_simp` and one `linear_combination` with `√2² = 2` and
+   `I² = −1`; then cancel `η(ω) ≠ 0` (`mul_right_cancel₀`). Positivity: `θ₄(i√2) = t4(√2)` from
+   §8.26.
+5. **Gamma value.** `4η⁴ = 2(√2 − 1)(θ₃²)²` from `(√2 η)⁴ = …` by `linear_combination` with
+   `(√2² + 2)η⁴ · (√2² − 2)`; the real identity by `field_simp` after `sin(π/8) = √(2 − √2)/2`,
+   closed by `linear_combination 256π · (√2² − 2)`. The fourth root by `pow_left_inj₀` on
+   non-negative reals; `(2^{11/8})⁴ = 32√2` and `(π^{3/4})⁴ = π³` by `rpow_natCast`, `rpow_mul`,
+   `rpow_add`, `sqrt_eq_rpow`. In `div_pow, mul_pow`, name the base of `mul_pow` or it rewrites
+   `(Γ Γ)²` first.
+6. **`ℚ(√−2)`.** TauCeti's `ℚ(i)` example with radicand `−2`: `minpoly = X² − C(−2)`,
+   `Squarefree (−2)` from `Int.squarefree_natAbs` and `Nat.prime_two.squarefree`, `−2 % 4 ≠ 1` by
+   `decide`; `discr_eq_four_mul_of_mod_four_ne_one`; Minkowski at `|d| = 8 ≤ 9`.
+7. **The lattice.** `σ(θ)² = −2` (`coe_gen_sq`, `eq_intCast`, `map_ofNat`), so
+   `(σθ − ω)(σθ + ω) = 0`; write `σθ = εω`, `ε = ±1`, `ε² = 1`. Every `z` is
+   `re • 1 + im • θ` (`ringOfIntegersAlgEquivGen_symm_apply` after `e.symm_apply_apply`); state
+   the image of `z` as a separate fact before rewriting, because `rw [hz]` also rewrites the `z`
+   inside `e z`. `FractionalIdeal.mem_one_iff`, `Submodule.mem_span_pair`.
+8. **Class mean.** `Subsingleton (ClassGroup)` from `classNumber = 1`
+   (`Fintype.card_le_one_iff_subsingleton`); `I = 1`, `c = 1`; `Finset.sum_const`, card `1`. The
+   level `(discr K).natAbs` sits in the type of `χ`, so rewrite only its real cast
+   `((… : ℕ) : ℝ) = 8`, not `discr K` itself (motive not type correct).
+9. **Lerch's shape.** `Real.Gamma_mul_Gamma_one_sub` at `1/8, 3/8`, `sin(3π/8) = cos(π/8)`,
+   `8 sin cos = 2√2`; `log` identities by `Real.log_mul`, `Real.log_div`, `Real.log_pow`. The
+   character: `fundamentalDiscriminantChar_natCast_eq_jacobiSym`, then rewrite `discr K = −8` only
+   inside `jacobiSym` (an integer argument), and `norm_num` evaluates `(−8/n)`
+   (`Mathlib.Tactic.NormNum.LegendreSymbol`).
+10. **Genus two.** `θ₀₀(Ω)` and `η(√−2)²` both to Gamma values; `(2π)^{3/2} = 2^{3/2}π^{3/2}`
+    (`mul_rpow`), `(2^{11/8})² = 2^{5/4}2^{3/2}` (`rpow_add`), then `field_simp`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.83.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
