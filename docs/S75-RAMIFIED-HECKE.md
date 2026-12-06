@@ -1,0 +1,112 @@
+# S75: ramified Hecke characters, our own functional equation (construction sheet, 6 Dec 2026)
+
+The owner's choice (6 Dec 2026): build the functional equation of `L(s, χ)` for ramified ray class characters
+ourselves, in our own framework, rather than porting PaperLib's chain. It continues account §7.9
+(`docs/ZETA-TATE-CONSOLIDATION.md`), which did the class group characters (conductor one).
+
+## Target
+
+Let `χ` be a primitive ray class character of a number field `K`, of conductor `𝔪 = 𝔣·∞_S`, with `S` the ramified real
+places. Write `r₁`, `r₂` for the numbers of real and complex places. The completion is
+
+`Λ(s, χ) = (|d_K| N𝔣)^{s/2} Γ_ℝ(s)^{r₁ − |S|} Γ_ℝ(s + 1)^{|S|} Γ_ℂ(s)^{r₂} L(s, χ)`.
+
+It should be entire for `χ ≠ 1` and satisfy `Λ(1 − s, χ) = W(χ) Λ(s, χ̄)`, `|W(χ)| = 1`, with `W` a normalised Gauss sum
+(Hecke 1918, 1920; Neukirch VII §6–§8).
+
+Then account §7.9's chain runs for `χ`:
+- the zeros;
+- the Riesz identity, where the order at `0` is now `r₁ + r₂ − |S|`, since `Γ_ℝ(s + 1)` has no pole at `0`;
+- the archimedean match, where the odd Dirichlet case of §7.8 is the template at the places of `S`;
+- the explicit formula in PaperLib's shape;
+- positivity under GRH, as a hypothesis.
+
+## What exists (listed 6 Dec 2026)
+
+**Our corpus first.** No functional equation for a ramified `χ` over a general `K`. The pieces we reuse:
+
+| Piece | Where | Use |
+|---|---|---|
+| Class sum, normal form, conjugation, root number through the different | `S75/HeckeClassXi.lean` | the wrapper (H4) |
+| Landau's nonvanishing at `1` | `S75/HeckeClassZeros.lean` | zeros (H5) |
+| Riesz identity for an abstract completion | `S75/HeckeClassRiesz.lean` | H5, with a new order at `0` |
+| The conj-even match, odd places | `S75/ArchCompareDirichlet.lean`, `ArchByPartsDirichlet.lean` | H6 |
+| Coset split and finite Fourier transform producing the Gauss sum; odd one-variable Poisson | `S69/TwistTheta.lean` (`wTheta_inv`, `symplFT_chiWeight`, `tsum_shift_phase_lin`) | the template for H1 |
+| `WeakFEPair` with a weight and its dual (`f ≠ g`) | `S69/TwistFE.lean` (`twistFEPair`) | the template for H2 |
+| A ramified Hecke theta functional equation over `ℚ(i)` by shifted Poisson | `S42/GaussPsiL.lean` (`psiTheta_inv`) | the template and test case for H1 |
+| Epstein functional equation on any lattice of the mixed space | `S41/EpsteinFE.lean` | a cross-check |
+| `W` for `ψ` over `ℚ(ζ₁₂)` by Tate's local factors | `Zeta12/TateGlobal.lean` | a test value for `W` |
+
+morley-smith-formal (`origin/main` 2aadd4e9) mirrors S41/S42/S69/Zeta12 under `EpsteinZeta/`, `HeckeCharacters/`,
+`PsiRankinSelberg/` and `HeckeZeta12/`. It has nothing beyond the workshop.
+
+**TauCeti (pin `0ebf08ec`).** Upstream `main` adds nothing relevant here.
+- `Grossencharacter.heckeTheta χ I y = ε(χ) + Σ_{a ∈ I} χ_f(a) h(a) e^{−π Σ y_w |a_w|²}`, where `h` is the harmonic
+  factor (`x_v` at `v ∈ S`).
+- The summand is invariant under all units (`finiteCharacter_mul_harmonicFactor_unit`), so the unit group needs no
+  congruence subgroup.
+- `heckeMellinKernel`, with its continuity, decay and Mellin transform on `Re s > 1` as a cone integral
+  (`hasMellin_heckeMellinKernel_sub`).
+- Invariance of the kernel under principal ideals (`heckeMellinKernel_toPrincipalIdeal_mul`).
+- Shifted harmonic Poisson summation on any lattice (`tsum_harmonicFactor_mul_archGaussian_add_eq_mixedDual`).
+- The weighted gamma integral, giving `Γ_ℝ(s + 1)` at `P_w = 1`
+  (`integral_archGaussian_mul_archWeight_mul_archNorm_cpow`).
+- The Gauss sum `Grossencharacter.gaussSum`, with `‖τ‖ = √N𝔣` (`norm_gaussSum`) and `τ(χ, ay) = conj χ_f(a) τ(χ, y)`
+  (`gaussSum_smul`).
+- The trace-dual lattice (`mixedDual_idealLattice`, `mixedInner_mixedEmbedding_traceToEuclidean`), `FEPairWithLevel`,
+  and the template for the unramified case, `completedPartialZeta`.
+
+**Missing everywhere.** Five things:
+- the inversion of `heckeTheta`;
+- the kernel's functional-equation pair;
+- the unfolding of the cone integral to a partial `L`-series;
+- the class sum for `𝔣 ≠ 1`;
+- `W(χ)`.
+
+## Stages
+
+- **H1. Theta inversion** (`S75/HeckeThetaInversion.lean`).
+  - Use an integral ideal `I` prime to `𝔣`. Split `I` into the cosets of `𝔣I`; `I/𝔣I ≅ 𝓞/𝔣`.
+  - Apply shifted harmonic Poisson summation on `σ(𝔣I)`. Turn the phase into `Tr`. Collapse the coset sum into
+    `τ(χ)` with `gaussSum_smul`.
+  - Result:
+    `θ_χ(I, y) = (constant)·τ(χ)·N(y)^{−1/2} ∏_w y_w^{−P_w} θ_χ̄(I*, y⁻¹)`, with `I*` in the class of `(I𝔣𝔡)⁻¹`.
+  - Templates: `S69/TwistTheta` and `S42/GaussPsiL`.
+- **H2. Kernel inversion and FE pair** (`S75/HeckeKernelFE.lean`). Mirror TauCeti's `mellinKernel_inv` and
+  `mellinKernelFEPair`, with `f₀ = g₀ = 0` when `ε(χ) = 0` and the root number from H1.
+- **H3. Unfolding** (`S75/HeckeUnfolding.lean`). For `Re s > 1`, the cone integral of `hasMellin_heckeMellinKernel_sub`
+  is the gamma product `∏ Γ_ℝ(s + P_w)·Γ_ℂ(s)` times the partial series `Σ_{𝔟} χ(𝔟) N𝔟^{−s}` over the integral ideals
+  of one class. It is the weighted analogue of TauCeti's (private) `unitCone_integral_eq_tsum`.
+- **H4. The completion and its functional equation** (`S75/HeckeRayXi.lean`): the class sum as in `HeckeClassXi`.
+  - The completion is entire for `χ ≠ 1`.
+  - `Λ(1 − s, χ) = W(χ) Λ(s, χ̄)`, with `|W| = 1`.
+  - Conjugation.
+  - Test values: Dirichlet characters at `K = ℚ` (Mathlib's `rootNumber`), and §7.9 at `𝔣 = 1`.
+- **H5. Zeros and the Riesz identity**:
+  - order one;
+  - the strip;
+  - `L(1, χ) ≠ 0` (TauCeti for `χ² ≠ 1`, Landau for quadratic `χ`);
+  - the order `r₁ + r₂ − |S|` at `0`;
+  - the Riesz identity with `G(2,2)` at the unramified real places, `G(1,2)` at `S` (the poles `−(1 + 2n)` of
+    `Γ_ℝ(s + 1)`), and `G(1,1)` at the complex places.
+- **H6. The explicit formula in PaperLib's shape.** The kernel is
+  `log(|d_K| N𝔣) − (r₁ log π + 2r₂ log 2π) + (r₁ − |S|)ψ-term(μ = 0) + |S|ψ-term(μ = 1/2) + r₂ψ-term(λ = 1)`.
+  - The constant `c = −κ̄ + n(γ + log 2π) − log(|d_K| N𝔣)` is expected, since `Γ_ℝ′/Γ_ℝ` at `1` and `2` appear again.
+  - Then `rayClassExplicitFormula` and positivity.
+
+H1 and H3 are independent; H2 needs H1; H4 needs H2 and H3; H5 and H6 need H4.
+
+## Log
+
+- 6 Dec 2026: sheet written; H1 and H3 started.
+- 6 Dec 2026: H6's archimedean half done in `S75/ArchRay.lean`, for any gamma factor
+  `Γ_ℝ(s)^e Γ_ℝ(s + 1)^o Γ_ℂ(s)^{c₂}` and log-conductor `A`:
+  - PaperLib's kernel `rayArchKernel` and route B′'s main term `rayRieszMain` (three towers `G(2,2)`, `G(1,2)`,
+    `G(1,1)`);
+  - the by-parts series `hasSum_rieszArchConj_rayRieszMain`;
+  - the finite part `c = −κ̄ + (e + o + 2c₂)(γ + log 2π) − A` from the functional equation
+    (`rayFinitePart_eq_of_logDeriv_zero_eq_neg_conj`);
+  - the match `rayArchSide_eq_neg_rieszArchConj_rayRieszMain`, with the zero at `0` of order `e + c₂`;
+  - instances: `ζ_K` and the class group characters (`e = r₁`, `o = 0`, `c₂ = r₂`), even and odd Dirichlet
+    characters.
+  For `χ` take `e = r₁ − |S|`, `o = |S|`, `c₂ = r₂`, `A = log(|d_K| N𝔣)`.
