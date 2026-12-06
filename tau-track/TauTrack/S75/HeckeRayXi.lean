@@ -751,6 +751,50 @@ theorem rayClass_weil_positivity (hψ : ψ ≠ 1) (hGRH : HeckeGRH ψ.character)
   obtain ⟨F, hF⟩ := exists_isRayCompletion hψ
   exact hF.weil_positivity hψ hGRH hu hus
 
+/-! ### Independence of the choices -/
+
+/-- **A ray completion is unique**: two completions with the same gamma factor are entire and
+agree on `Re s > 0`. -/
+theorem IsRayCompletion.unique {e o c₂ : ℕ} {Q : ℝ} {F G : ℂ → ℂ}
+    (hF : IsRayCompletion ψ e o c₂ Q F) (hG : IsRayCompletion ψ e o c₂ Q G) : F = G :=
+  AnalyticOnNhd.eq_of_eventuallyEq (fun z _ ↦ hF.differentiable.analyticAt z)
+    (fun z _ ↦ hG.differentiable.analyticAt z) (z₀ := 1) (by
+      filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds
+        (show (0 : ℝ) < (1 : ℂ).re by norm_num)] with z hz
+      rw [hF.eq_of_re_pos z hz, hG.eq_of_re_pos z hz])
+
+/-- **The root number of a ray completion is unique**, since `F(2) ≠ 0`. -/
+theorem IsRayCompletion.root_unique {e o c₂ : ℕ} {Q : ℝ} {F : ℂ → ℂ}
+    (hF : IsRayCompletion ψ e o c₂ Q F) (hψ : ψ ≠ 1) {W W' : ℂ}
+    (hW : ∀ s, F (1 - s) = W * conj (F (conj s)))
+    (hW' : ∀ s, F (1 - s) = W' * conj (F (conj s))) : W = W' := by
+  have h2 : F 2 ≠ 0 := hF.ne_zero_of_one_le_re hψ (by norm_num)
+  have h := (hW 2).symm.trans (hW' 2)
+  rw [map_ofNat] at h
+  exact mul_right_cancel₀ ((map_ne_zero _).mpr h2) h
+
+/-- **`rayXi ψ` does not depend on the choices**: the class sum built from any representatives
+and any `y₀` is the same function. -/
+theorem heckeXi_eq_rayXi (hψ1 : ψ.conductor ≠ Modulus.one K)
+    (d : HeckeXiData (rayGrossencharacter ψ)) : heckeXi _ d = rayXi ψ :=
+  AnalyticOnNhd.eq_of_eventuallyEq
+    (fun z _ ↦
+      (differentiable_heckeXi d (heckeEpsilon_rayGrossencharacter_eq_zero hψ1)).analyticAt z)
+    (fun z _ ↦ (differentiable_rayXi hψ1).analyticAt z) (z₀ := 2) (by
+      filter_upwards [(isOpen_lt continuous_const Complex.continuous_re).mem_nhds
+        (show (1 : ℝ) < (2 : ℂ).re by norm_num)] with z hz
+      rw [rayXi, heckeXi_eq_of_one_lt_re _ d hz, heckeXi_eq_of_one_lt_re _ _ hz])
+
+/-- **The root number `W(ψ)` does not depend on the choices**: for any representatives and any
+`y₀`, `W(χ, y₀) · ψ(y₀ 𝔣 𝔡) = W(ψ)`. -/
+theorem heckeXiRoot_eq_rayRootNumber (hψ1 : ψ.conductor ≠ Modulus.one K)
+    (d : HeckeXiData (rayGrossencharacter ψ)) : heckeXiRoot _ d = rayRootNumber ψ :=
+  (isRayCompletion_rayXi hψ1).root_unique (ne_one_of_conductor_ne_one hψ1)
+    (fun s ↦ by
+      rw [← heckeXi_eq_rayXi hψ1 d]
+      exact heckeXi_one_sub d (heckeEpsilon_rayGrossencharacter_eq_zero hψ1) s)
+    (rayXi_one_sub hψ1)
+
 end Ray
 
 end TauTrack.S75
