@@ -2501,8 +2501,107 @@ at `i · 1₂` the same code gives `|χ₁₀| ≈ 3·10⁻⁷⁰`.
   state `bolzaSymp⁻¹ᵀ` directly.
 
 **Next (proposal, not agreed).**
-- The whole stabiliser: `U(H₂) ≅ GL₂(𝔽₃)` of order `48`, as `Stab_{Sp₄(ℤ)}(Ω)`.
+- The whole stabiliser: `U(H₂) ≅ GL₂(𝔽₃)` of order `48`, as `Stab_{Sp₄(ℤ)}(Ω)`. Taken on 6 Dec
+  2026: §8.21.
 - Theta constants at `Ω` in Lean through the corpus's `Siegel/` files, for one explicit non-zero
   theta value, or a Fourier–Jacobi lower bound.
 - `m = 5, 6, 7, 15` over `ℤ[√−m]`: the exceptions `7, 15` of Hayashida–Nishi need the maximal
   order `ℤ[(1 + √−m)/2]`, not a `Zsqrtd`.
+
+### 8.21 The stabiliser of `Ω` is `GL₂(𝔽₃)` (6 Dec 2026)
+
+The owner chose on 6 Dec 2026 the whole stabiliser (the first proposal of §8.20).
+
+**Scan (6 Dec 2026, listed).**
+- octo (Mathlib, local): `Matrix.card_GL_field` (`|GL_n(𝔽_q)| = ∏ (qⁿ − qⁱ)`), `Zsqrtd.lift`,
+  `Matrix.Pivot.exists_list_transvec_mul_diagonal_mul_list_transvec`,
+  `Matrix.TransvectionStruct.det_toMatrix_prod`; nothing on unitary groups of Hermitian forms over
+  `ℤ[√−d]` or on stabilisers of points of `ℍ₂`.
+- TauCeti: `Analysis/Complex/SiegelUpperHalfSpace.lean` (`siegelAction`, `siegelAction_mul`), used;
+  `Doubling/Siegel/Parabolic*` is about the Siegel parabolic; no Bolza or finite-stabiliser file.
+- PaperLib (`gh` code search): "Bolza" hits are about optimal control; the hits for
+  `GL (Fin 2) (ZMod 3)` are `TitsSystem`, `BigImage`, `SerreInvariants`, none about curves.
+- Corpus: Bolza only in the S44/S45 systole notes and §8.19–§8.20 (`GenusTwoCurve`,
+  `BolzaPeriod`); `U48.json` (scratch) is the script list below.
+
+**`S73/BolzaStabiliser.lean`.**
+- *The unitary group.* `K = H₂⁻¹ = [[2, −1 + √−2], [−1 − √−2, 2]]`, `det H₂ = 1`;
+  **`mul_H₂_iff`: `g H₂ gᴴ = H₂ ⟺ gᴴ K g = K`**; `unitaryH₂ ≤ GL₂(ℤ[√−2])`, `gBolza_mem`.
+- *Reduction at the split prime `3 = (1 + √−2)(1 − √−2)`.* `redP`, `redPbar : ℤ[√−2] → 𝔽₃`
+  (`√−2 ↦ ∓1`), `redPbar_star`: `redPbar(x̄) = redP(x)`. `reduce : U(H₂) →* GL₂(𝔽₃)`.
+  - **`reduce_injective`.** If `k ≡ 1 (mod 𝔭)`, then `redPbar(kᴴ) = redP(k)ᵀ = 1`, and the unitarity
+    `k H₂ kᴴ = H₂` reduced by `redPbar` reads `k̄ · [[2, 0], [2, 2]] = [[2, 0], [2, 2]]` with
+    `k̄ = redPbar k`; the matrix is invertible over `𝔽₃`, so `k ≡ 1 (mod 𝔭̄)` too,
+    and `k ≡ 1 (mod 3)` (`dvd_of_redP`, `dvd_of_redPbar`). The rows of `k` are roots of `D₄`
+    (`re_diag`: `(k H₂ kᴴ)ᵢᵢ = q_L(row)`, and §8.19's `Σ toD4Z² = q_L`), so every coordinate is
+    in `{−1, 0, 1}` (`toD4Z_bound`, `root_bounds`); with `≡ 1 (mod 3)`, `omega` gives `k = 1`.
+  - **`reduce_surjective`.** Mathlib's pivot lemma writes any `A ∈ GL₂(𝔽₃)` as transvections times
+    a diagonal times transvections. The image is a submonoid (`imgSet`), so it suffices to lift
+    the generators: `liftT01`, `liftT01'`, `liftT10`, `liftT10'` (the transvections by `±1`),
+    `liftD21`, `liftD12`, `−1` (the diagonals), each checked unitary and reduced by `decide`.
+  - **`unitaryEquiv : U(H₂) ≃* GL₂(𝔽₃)`**, **`card_unitaryH₂ : |U(H₂)| = 48`** (`card_GL_field`).
+- *The symplectic side.* `toSymp g = −J (basisQ · realify g · basisP) J`, a monoid map
+  (`toSymp_mul`), whose lattice action `M⁻ᵀ` is `g` in §8.20's basis (`latt_toSymp`);
+  **`toSymp_gBolza = bolzaSymp`**.
+  - **`gram_realifyD`**: `(realify g)ᵀ G (realify g) = gramOf(gᴴ K g)` and `gramOf K = G`
+    (§8.20's `gramE`); `gramOf` is injective, so **`toSymp_mem_iff`: `toSymp g ∈ Sp₄(ℤ) ⟺ gᴴ K g
+    = K`**.
+  - **`siegelNumerator_sympOf`**: for `M = toSymp g`, written with eight integer parameters
+    (`sympOf`, `toSymp_eq`), `AΩ + B = Ω(CΩ + D)` holds identically (one `linear_combination` in
+    `ω² = −2`), so `siegelAction_toSymp`: every `toSymp g` with `g` unitary fixes `Ω`.
+  - **`commute_Ws_of_fixed`**: conversely, `AΩ + B = Ω(CΩ + D)` has entries `x + yω` with `x, y ∈
+    ℚ`; `eq_zero_of_add_ω_mul` splits them into eight integer equations, which say that `M`
+    commutes with **`Ws = toSymp(√−2)`**, with blocks `A = [[−1, 1], [1, −1]]`, `B = 2`,
+    `C = [[−2, 1], [1, −2]]`, `D = −A` (`Ws_eq`), and `Ws² = −2`. **`toSymp_gOf`**: a matrix
+    commuting with `Ws` is `toSymp(gOf M)` with `gOf` explicit in its entries.
+  - **`mem_stabΩ_iff`: `M ∈ Stab_{Sp₄(ℤ)}(Ω) ⟺ M Ws = Ws M`.** `stabΩ` is the subgroup of
+    `symplecticGroup (Fin 2) ℤ` fixing `Ω` under TauCeti's `siegelAction`.
+- *The theorem.* `toStab : U(H₂) →* Stab(Ω)` is injective (`toSymp` is) and surjective
+  (`toSymp_gOf` plus `toSymp_mem_iff`): **`stabEquiv : Stab_{Sp₄(ℤ)}(Ω) ≃* GL₂(𝔽₃)`,
+  `card_stabΩ : |Stab_{Sp₄(ℤ)}(Ω)| = 48`**, and `bolzaSymp_mem_stabΩ`.
+
+**Script calibration** (`[script]`). The rows of a unitary `g` have `H₂`-norm `2`; a search finds
+`24` such rows (the `D₄` roots), the same in the boxes `|a| ≤ 2, |b| ≤ 1` and `|a| ≤ 4, |b| ≤ 3`
+for `a + b√−2`. Pairing rows with the right inner product gives `48` unitary matrices, with
+determinants `±1` and `48` distinct reductions modulo `𝔭`; the lifts above were taken from that
+list. The coefficient identities of `commute_Ws_of_fixed` were solved by sympy and entered as
+`linear_combination` certificates scaled by `9`.
+
+**Reading.**
+- *Bolza's group.* By Torelli `Aut(C) = Aut(Jac C, Θ)`, and the automorphisms of a principally
+  polarised abelian surface with period matrix `Ω` are `Stab_{Sp₄(ℤ)}(Ω)` `[memory]`; so
+  `card_stabΩ` is the order `48` of `Aut(y² = x⁵ − x)`, and `stabEquiv` its structure `GL₂(𝔽₃)`
+  (Bolza 1887 `[memory]`). `−1` is the hyperelliptic involution `y ↦ −y`, central, and the quotient
+  `PGL₂(𝔽₃) ≅ S₄` acts on the six branch points `0, ∞, ±1, ±i` as the rotations of the octahedron
+  with those vertices `[memory]`.
+- *Why `𝔽₃`.* `3` splits in `ℚ(√−2)`, and modulo a split prime the Hermitian form becomes a pair
+  of dual forms on `𝔽₃²` (`redPbar(x̄) = redP(x)`), so the unitary group becomes all of `GL₂`. At an
+  inert prime one would get the finite unitary group `U₂(𝔽_{p²})` instead.
+- *Why injective.* A finite group of integral matrices injects modulo `3` (Minkowski `[memory]`).
+  Here it is made explicit: the rows are roots of `D₄`, whose coordinates are too small to be `≡ 1`
+  modulo `3` without being `1`.
+- *The orbifold point.* `Ω` is the point of `Sp₄(ℤ)\ℍ₂` with the largest stabiliser among
+  Jacobians of smooth curves `[memory]`; together with the systole maximum (S45, Jenni) it is the
+  most symmetric genus-two surface.
+
+**Links that reached classical results.**
+- The automorphism group of Bolza's curve, `GL₂(𝔽₃)` of order `48` (Bolza 1887 `[memory]`),
+  reached through the unitary group of the even Hermitian form `H₂` over `ℤ[√−2]` and the period
+  matrix of §8.20.
+- Minkowski's lemma on finite subgroups of `GL_n(ℤ)` (reduction modulo `3` is injective)
+  `[memory]`, in the explicit form of `D₄` roots.
+
+**Not done.**
+- Torelli (`Aut(C) ≅ Aut(Jac C, Θ)`, exact in genus two because the hyperelliptic involution is
+  `−1`) and the identification of the curve with `y² = x⁵ − x` are `[memory]`; Lean proves the
+  statement about `Ω` only.
+- The action of `GL₂(𝔽₃)` on the branch points, and the map `PGL₂(𝔽₃) ≅ S₄`, are not formalised.
+- The stabiliser in `Sp₄(ℝ)` (a compact group containing `Stab(Ω)`, isomorphic to `U(2)`) is not
+  stated.
+
+**Next (proposal, not agreed).**
+- Theta constants at `Ω` in Lean, for one explicit non-zero theta value (§8.20's second proposal);
+  `Stab(Ω)` permutes the ten even characteristics, which may fix the value up to an eighth root.
+- `m = 5, 6, 7, 15` over `ℤ[√−m]` (§8.20's third proposal).
+- The action of `Stab(Ω)` on the six branch points (the vertices of the octahedron, point
+  stabiliser `C₄` in `S₄`), read from its action on `H^{1,0}` as in §8.20's `ζ₈, ζ₈³` check.

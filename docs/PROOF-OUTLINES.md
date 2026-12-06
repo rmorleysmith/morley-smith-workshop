@@ -7760,6 +7760,47 @@ Done in Lean: all of the above, named in STRUCTURES 1.67–1.68.
 
 Done in Lean: all of the above, named in STRUCTURES 1.69.
 
+## S73 round 8: the stabiliser of `Ω` is `GL₂(𝔽₃)` (6 Dec 2026)
+
+`S73/BolzaStabiliser.lean`; S73-PLAN §8.21, STRUCTURES 1.72.
+
+1. **Unitary group.** `K = H₂⁻¹` by `ext; fin_cases; simp`, and `g H₂ gᴴ = H₂ ⟺ gᴴ K g = K` by
+   `mul_eq_one_comm` twice (a one-sided inverse of a square matrix is two-sided). Units: `det g`
+   divides `1` because `det H₂ = 1`.
+2. **Reduction.** `redP`, `redPbar` are `Zsqrtd.lift` with `(∓1)² = −2` in `𝔽₃` (`decide`).
+   `redPbar(x̄) = redP(x)` by `ext` on `re`, `im`. A congruence `x ≡ y` under both maps gives
+   `3 ∣ re`, `3 ∣ im` of `x − y` (`ZMod.intCast_eq_intCast_iff_dvd_sub`).
+3. **Injective.** If `redP k = 1`, then `redPbar(kᴴ) = 1`, and `redPbar` of `k H₂ kᴴ = H₂` gives
+   `redPbar k · H̄ = H̄` with `H̄ = [[2, 0], [2, 2]]`, inverse `[[2, 0], [1, 2]]`, so
+   `k ≡ 1 (mod 3)`.
+   The diagonal of `k H₂ kᴴ` is `2`, and its real part is `q_L` of the row, which is
+   `Σ toD4Z²` (§8.19), so each `toD4Z` coordinate is in `{−1, 0, 1}`; translating back to the
+   `(re, im)` coordinates, `omega` closes `k = 1` entry by entry.
+4. **Surjective.** `Pivot.exists_list_transvec_mul_diagonal_mul_list_transvec` gives
+   `A = ∏ Tᵢ · D · ∏ Tⱼ'`. Over `𝔽₃` a transvection is `1 + c E₀₁` or `1 + c E₁₀` with
+   `c ∈ {0, 1, 2}`, and `D` has diagonal entries `±1`; the six explicit lifts and `−1`
+   reduce to the generators (`decide` after `ext`). The image is closed under products
+   (`prod_mem_imgSet`, induction on the list).
+5. **Symplectic side.** `toSymp g = −J(Q · realify g · P)J` is multiplicative because
+   `PQ = QP = 1` and `J² = −1`, and `−J (toSymp g) J = Q · realify g · P = latt g`
+   (`latt_toSymp`), the lattice action `M⁻ᵀ`. `(realify g)ᵀ G (realify g) = gramOf(gᴴKg)` is a
+   polynomial identity in the eight integer coordinates of `g` (`simp`, `ring`). `gramOf` is
+   injective (read off `re`, `im` of each entry), so symplectic `⟺ gᴴKg = K`.
+6. **Fixed point.** Write `M = sympOf a b c d e f g h` (`toSymp_eq`). Each entry of
+   `AΩ + B − Ω(CΩ + D)` is `linear_combination q * ω_sq`, `q` the quotient by `ω² + 2` over `3`
+   (sympy).
+7. **Converse.** Multiply each of the four entries of the fixed-point equation by `9` and reduce
+   by `ω_sq`: it becomes `x + yω = 0` with `x, y` integer linear forms in `M`'s entries, hence
+   `x = y = 0` (`eq_zero_of_add_ω_mul`: `ω ∉ ℝ`), eight equations `k₁, …, k₈`. Each of the
+   sixteen entries of `M Ws = Ws M` is a `linear_combination` of the `kᵢ` (sympy, scaled by `9`;
+   no `omega`, to stay within heartbeats). A matrix commuting with `Ws` equals `toSymp(gOf M)` with
+   `gOf` explicit (`ext`, `ring`).
+8. **Group isomorphism.** `toStab = codRestrict toSymp`; injective because `toSymp` has the
+   left inverse `gOf`, surjective by 5 and 7. `stabEquiv = unitaryEquivStab.symm.trans
+   unitaryEquiv`, and `|GL₂(𝔽₃)| = (9 − 1)(9 − 3) = 48` by `Matrix.card_GL_field`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.72.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

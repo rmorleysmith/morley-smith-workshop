@@ -2166,6 +2166,33 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     its trace `(−1)ⁿ` is the quadratic character of the tower; to be compared with the sign
     `(−1)^F` of S49 on the degenerate fibre.
 
+### 1.72 The stabiliser of Bolza's `Ω` is `GL₂(𝔽₃)`, by reduction at a split prime (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/BolzaStabiliser.lean` (S73-PLAN §8.21): `K`,
+  `mul_H₂_iff`, `unitaryH₂`, `redP`, `redPbar`, `redPbar_star`, `reduce`, `reduce_injective`,
+  `reduce_surjective`, `unitaryEquiv`, `card_unitaryH₂`, `toSymp`, `toSymp_mul`, `toSymp_gBolza`,
+  `gram_realifyD`, `toSymp_mem_iff`, `siegelAction_toSymp`, `Ws`, `Ws_eq`, `Ws_mul_Ws`,
+  `commute_Ws_of_fixed`, `toSymp_gOf`, `stabΩ`, `mem_stabΩ_iff`, `stabEquiv`, `card_stabΩ`,
+  `bolzaSymp_mem_stabΩ`.
+- **Statement.**
+  - The unitary group `U(H₂) = {g ∈ GL₂(ℤ[√−2]) | g H₂ gᴴ = H₂}` of the even unimodular Hermitian
+    form maps isomorphically onto `GL₂(𝔽₃)` by `√−2 ↦ −1`; it has `48` elements.
+  - `g ↦ toSymp g` is an isomorphism of `U(H₂)` onto the stabiliser of `Ω` in `Sp₄(ℤ)` (TauCeti's
+    `siegelAction`), and that stabiliser is the centraliser of `Ws = toSymp(√−2)`, `Ws² = −2`.
+  - Hence `Stab_{Sp₄(ℤ)}(Ω) ≅ GL₂(𝔽₃)`, of order `48`.
+- **Classical link.** Bolza (1887): `Aut(y² = x⁵ − x) ≅ GL₂(𝔽₃)`, order `48`, the largest in
+  genus two `[memory]`, through Torelli `Aut(C) ≅ Aut(Jac C, Θ) = Stab(Ω)` `[memory]`. Minkowski:
+  reduction modulo `3` is injective on finite subgroups of `GL_n(ℤ)` `[memory]`; here the `D₄`
+  roots of 1.67 make it explicit.
+- **Could parallel.**
+  - *Split primes*: modulo a split prime of `ℚ(√−d)` a unitary group becomes `GL_n`, modulo an
+    inert one a finite unitary group; the same dichotomy decides the Euler factors of
+    `L(H²/ℚ(i))` at split and inert primes (1.59).
+  - *Genus two is orthogonal*: `GL₂(𝔽₃)` modulo `±1` is `S₄`, the rotation group of the
+    octahedron, inside `SO(3)` of a negative definite `3`-plane of `Spin(3, 2)`.
+  - *Centralisers*: the stabiliser is the centraliser of `√−2`, as `End` of a CM abelian variety
+    is the centraliser of its CM field.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
