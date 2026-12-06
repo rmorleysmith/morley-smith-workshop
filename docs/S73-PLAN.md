@@ -1243,8 +1243,14 @@ The owner's direction, paraphrased.
    divisor and Cauchy coalgebras, Dirichlet convolution and the Cauchy product as `convMul`, and
    the Bell map as the dual of a coalgebra map (completes S25(b)). Characters, additive
    functions and `D_log` move to the Hopf-algebra stage proposed in §8.6.
-4. **Lean:** a quadratic form on a finite abelian group gives a braiding (one direction of
-   Joyal–Street) on TauCeti's braided API, with the parity `ℤ/2, q = −1` as the first instance.
+4. **Moved to S76 (6 Dec 2026).** The owner agreed that this stage is built as its own roadmap row,
+   S76, in the S74 session: code in `tau-track/TauTrack/Braiding/`, account in
+   `docs/S76-BRAIDINGS.md`; not to be duplicated here. The plan there: R-symbols over a group's
+   trivial-associator F-symbols (TauCeti) are bicharacters, `q(a) = R^{aa}`, every quadratic form on
+   an odd-order group is realised, the parity `ℤ/2, q = −1` is super vector spaces, and the semion
+   `q = ±i` needs the `F = −1` associator. *Was:* **Lean:** a quadratic form on a finite abelian
+   group gives a braiding (one direction of Joyal–Street) on TauCeti's braided API, with the parity
+   `ℤ/2, q = −1` as the first instance.
 5. **Script, then Lean:** Ghys's linking numbers against the corpus's `Φ`.
 6. **Script:** the helicity of the Hopfion field `u`, against the linking number.
 
