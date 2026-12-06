@@ -2322,7 +2322,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.**
   - *Discharging E1*: TauCeti proves the first Riesz explicit formula for `ζ`, Dirichlet `L` and Dedekind zeta
     unconditionally (`rieszRemainder_one_eq_riemannZetaRieszZeroSide`), and `RH ⟺` window bounds on its remainder.
-    Weil's form for one-sided test functions should follow by integrating twice (account §7.4, route B′).
+    Built from it: Weil's form for `ζ` and `ζ_K`, all test functions (1.79, route B′).
   - *The local model*: over `𝔽_p` the same three moves (twist, duality, square) are 1.72's Toeplitz form; there the
     zeros are finitely many and the square is `|Σ cᵢ αⁱ|²`.
   - *The parity*: `Λ_E = Λ_{[1]} + Λ_{[p]} − Λ_{y_p}`, the Lefschetz signs; positivity is for each weight piece with
@@ -2389,6 +2389,40 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     equals the product of the two diagonal terms, a quadratic identity of 1.74's split.
   - *`χ₁₀`*: at a point with a large stabiliser Igusa's product collapses to one theta constant;
     the other CM points of §8.20's list (`m = 5, 6, 7, 15`) are the next places to look.
+
+### 1.79 The zeros are eigenfunctions, the primes are point sources: Weil from Riesz (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S75/WeilLaplacian.lean`, `S75/RieszWeil.lean`: `weilLap`, `greenKernel`,
+  `integral_cexp_mul_weilLap`, `integral_greenKernel_mul_weilLap`, `rieszWeight`, `rieszWeight_neg`,
+  `integral_rieszWeight_mul_weilLap`, `cexp_mul_max_eq_greenKernel`, `zeroSide_eq_of_riesz`, `zeta_rieszWeil`,
+  `dedekindXi`, `dedekindXi_one_sub`, `dedekind_rieszWeil`, `zeta_weil_positivity`, `dedekind_weil_positivity`;
+  `S75/DedekindWitt.lean`: `normCoeff_vonMangoldt_prime_pow` (`Λ_K(pᵏ) = log p · w_k`, Spec 𝓞_K). No named input; RH and `DedekindERH K` are hypotheses, for positivity only. Account
+  `docs/ZETA-TATE-CONSOLIDATION.md` §7.5.
+- **Statement.**
+  - In `x = log y`, `L = D² − 1/4` is `y² d²/dy²` conjugated by `y^{1/2}`. `L e^{(ρ−1/2)x} = −ρ(1 − ρ)e^{(ρ−1/2)x}`,
+    and on the line `ρ(1 − ρ) = 1/4 + γ²`: the zeros are eigenfunctions of `L` with eigenvalue `s(1 − s)`.
+  - `k(t) = 2 sinh(t/2)·1_{t ≥ 0}` is the Green kernel of `L`, and the first Riesz ramp is
+    `e^{−x/2}(e^x/n − 1)₊ = n^{−1/2} k(x − log n)`: each prime power is a point source at `log n`.
+  - TauCeti's Riesz formula weights each zero by `1/(ρ(1 − ρ))`, the inverse eigenvalue. Applying `L` to both sides
+    (against a test function) gives Weil's explicit formula,
+    `Σ_ρ m_ρ û(ρ) = −Σ_n Λ(n) n^{−1/2}(u(log n) + u(−log n)) − ∫ e^{−|x|/2} E(e^{|x|}) (L u)(x) dx`. The zero weight
+    is even by `ρ ↦ 1 − ρ`, so one formula on `x ≥ 0` covers all of `ℝ`.
+  - The same for `ξ_K = s(s − 1)Λ_K`, every number field `K`, with `Λ_K(n) = Σ_{N𝔞 = n} Λ(𝔞)` and the
+    Euler–Kronecker constant in `E_K`. `Λ_K(pᵏ) = log p · w_k(x_p)` for the Witt vector of `Spec 𝓞_K`: the prime
+    side is `log p` times the points of `Spec(𝓞_K/p)_red` over `𝔽_{pᵏ}`.
+- **Classical link.** Riemann (1859), von Mangoldt (1895), Landau (1908, 1918) for the Riesz-type formula; Dedekind
+  (1871, 1877) and Hecke (1917) for `ζ_K` and `ξ_K(1 − s) = ξ_K(s)`; Weil (1952). The eigenvalue `s(1 − s)` of `y^s` is
+  Maass's and Selberg's `λ = 1/4 + r²`. Our links reach Weil's explicit formula for `ζ` and `ζ_K` as theorems, by a
+  Sturm–Liouville computation from a Riesz formula. ERH for `ζ_K` remains open, as RH does.
+- **Could parallel.**
+  - *Selberg's trace formula*: there the eigenvalues `1/4 + r²` are those of a Laplacian on `Γ\ℍ` and the point sources
+    are closed geodesics, weighted `ℓ/(2 sinh(ℓ/2))` (Hejhal `[memory]`). Here the same `L` on the line has the zeros
+    as eigenfunctions and the primes as sources, weighted `log p · p^{−k/2}`, with `2 sinh` as the kernel itself.
+  - *The parity*: the archimedean integral is one pairing with `L u`. The pole terms at `0, 1` (the `H⁰`, `H²` pieces)
+    and the gamma factor enter together; splitting them back into `û(0) + û(1)` and the digamma kernel is PaperLib's
+    form (account §7.5, not built).
+  - *Witt families*: `zeroSide_eq_of_riesz` needs only a Riesz formula. For `ζ_X` of a cellular `X` the twist of 1.76
+    moves the strip, so the generic step would need a shifted strip (`j < Re ρ < j + 1`).
 
 ## 2. Index of earlier key facts
 

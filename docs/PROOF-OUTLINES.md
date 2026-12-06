@@ -8386,3 +8386,44 @@ Later on 6 Dec (STRUCTURES 1.76; account §7.4; 605c7d7). RH enters only as a hy
     - Pitfall: the Hub files are not Lean `module`s, so a file importing them uses plain `import`.
 
 Done in Lean: items 14–17, named in STRUCTURES 1.76.
+
+Route B′, same afternoon (STRUCTURES 1.79; account §7.5). No named input; RH and ERH only as hypotheses.
+
+18. **`L = D² − 1/4` on test functions.** For `∫ e^{cx} L u = (c² − 1/4) ∫ e^{cx} u`, the antiderivative
+    `e^{cx}u′ − c e^{cx}u` has derivative `e^{cx}u″ − c² e^{cx}u`; it is compactly supported, so its derivative
+    integrates to `0` (`integral_eq_zero_of_hasDerivAt_of_integrable`). For the Green kernel, on `[a, R]` the integrand
+    is the derivative of `g = k(x − a)u′ − k′(x − a)u` (`k″ = k/4`), with `g(a) = −u(a)` and `g(R) = 0`
+    (`integral_eq_sub_of_hasDerivAt`). The mirror: apply it to `u(−·)` and `integral_neg_eq_self`.
+19. **The zero side.** `W(x)·L u(x) = Σ_ρ c_ρ e^{(ρ−1/2)x} L u(x)` with `c_ρ = m_ρ/(ρ(1 − ρ))`, using
+    `(e^x)^ρ = e^{xρ}` (TauCeti's `ofReal_exp_cpow`). In the strip, `|e^{(ρ−1/2)x}| ≤ e^{|x|/2}`, so
+    `∫ ‖term‖ ≤ ‖c_ρ‖ ∫ e^{|x|/2}|L u|`, summable by `OrderLE.summable_norm_divisor_div_mul_one_sub`. Then
+    `hasSum_integral_of_summable_integral_norm`. The index set (divisor support) is countable because it is discrete
+    (`countable_of_Lindelof_of_discrete`, as in TauCeti's own proof). Each term is `c_ρ·(−ρ(1 − ρ))û(ρ) = −m_ρ û(ρ)`.
+    Divisor sums become zero-set sums through `tsum_subtype_eq_of_support_subset`, both equal to the sum over `ℂ` of
+    `analyticOrderNatAt f ρ · û(ρ)`.
+    - Evenness of `W`: the involution `ρ ↦ 1 − ρ` of the divisor support (`Equiv.tsum_eq`), with
+      `(1 − ρ)(1 − (1 − ρ)) = ρ(1 − ρ)`.
+20. **The prime side.** Take `R` beyond the supports of `u` and `L u`, and `N = ⌊e^R⌋`.
+    - For `|x| ≤ R`, `W(x) = W(|x|)` and the Riesz formula at `y = e^{|x|} ≥ 1`. TauCeti's
+      `rieszSum_eq_sum_max_of_floor_le` writes the Riesz sum over `n ≤ N`, and each ramp is
+      `n^{−1/2} k(|x| − log n) = n^{−1/2}(k(x − log n) + k(−x − log n))`, since `k(0) = 0`.
+    - The ramp identity is real algebra in `E = e^{t/2}` and `Q = e^{(log n)/2}` (`generalize`, then `subst n = Q²`,
+      `field_simp`).
+    - The finite sum passes through the integral (`integral_finsetSum`), each term gives `u(log n) + u(−log n)`, and
+      the `tsum` of the prime side reduces to the same finite sum (`tsum_eq_sum`: `m = 0` is `0/0`, `m > N` has
+      `|log m| > R`).
+    - `ξ_K`: the strip's left half is TauCeti's `Re ρ < 1` at `1 − ρ`, via `ξ_K(1 − s) = ξ_K(s)`. The multiplicity
+      symmetry comes from TauCeti's general `analyticOrderNatAt_entireCompletion_one_sub` once
+      `(dedekindZetaData K).entireCompletion = ξ_K` (`simp` on the polar polynomial `X(X − 1)`). For ERH: a zero of
+      `ξ_K` has positive order in `ζ_K` (`meromorphicOrderAt_continuedL_pos_of_entireCompletion_eq_zero`), finite
+      (`meromorphicOrderAt_dedekindZetaC_ne_top`), so a positive divisor.
+    - Pitfall: Mathlib renamed `integrable_finset_sum`, `integral_finset_sum` and `Real.exp_nat_mul` to
+      `integrable_finsetSum`, `integral_finsetSum` and `Real.exp_natCast_mul`; `push_neg` is deprecated for `push Not`.
+
+21. **`Λ_K(pᵏ) = log p · w_k`.** Write `Λ_K` as TauCeti's `vonMangoldtTransform 1` and use
+    `normCoeff_vonMangoldtTransform_prime_pow`: a sum over the primes `𝔭 ∣ p` with `f_𝔭 ∣ k` of `log N𝔭`.
+    `Finset.sum_subtype` with `mem_primesOverFinset_iff` matches TauCeti's type `primesOver` to the Hub's
+    `primesOverFinset`; `N𝔭 = p^{f_𝔭}` (`pow_inertiaDeg`) and `Real.log_pow`. The Witt form is then the Hub's
+    `ghost_numberField` and `Finset.sum_filter`.
+
+Done in Lean: items 18–21, named in STRUCTURES 1.79.

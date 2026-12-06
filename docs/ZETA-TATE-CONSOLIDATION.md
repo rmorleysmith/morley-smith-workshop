@@ -5,7 +5,8 @@ of the repository by another AI model. This account records what the files say a
 work done on tasks T1–T4 and the plan for T5. Afternoon of 6 Dec, at the owner's request: the class-level Galois
 step for `E_i × E_i` (§6.4, a61e875), the point-3 remainders of T1 (§9, 54478ef), and the search that found E1 proved
 in PaperLib (§7.1). Later on 6 Dec (§7.4, 605c7d7): T5 built on the Witt families, with E1 for `ζ` as a named input and
-the Riemann hypothesis only as a hypothesis (the owner keeps Alpöge's proof out of the chain for now).
+the Riemann hypothesis only as a hypothesis (the owner keeps Alpöge's proof out of the chain for now). Then (§7.5):
+route B′ makes E1 a theorem on our pin, for `ζ` and for `ζ_K`, from TauCeti's unconditional Riesz formula.
 
 ## 0. How the claims were checked (6 Dec 2026)
 
@@ -238,9 +239,9 @@ isogeny, (ii) `[i]` on `y² = x³ − x`) is built in three files, standard axio
 Classical: Tate modules and `End(E) ⊗ ℤ_ℓ ↪ End(T_ℓ E)` (Silverman *AEC* III.7); Deuring (CM by `ℤ[i]`); Tate
 (1966) for the conjecture on `E × E` over finite fields.
 
-## 7. T5: Weil's explicit formula and positivity (built in part, §7.4)
+## 7. T5: Weil's explicit formula and positivity (built, §7.4–§7.5)
 
-Built in part (§7.4). `docs/WEIL-POSITIVITY-NOTES.md` was read, not edited.
+Built (§7.4, §7.5). `docs/WEIL-POSITIVITY-NOTES.md` was read, not edited.
 
 ### 7.1 What exists (listed 6 Dec 2026)
 
@@ -452,20 +453,105 @@ Poincaré duality acts as `x ↦ −x`. Positivity is the statement that, on the
 is a square.
 
 **Not built, and the routes to discharge E1.**
-- E1 itself. Route A, port PaperLib (§7.2); route B, an own contour proof (§7.2). Route B′ (new): derive Weil's form
-  for test functions supported in `x ≥ 0` from TauCeti's proved Riesz formula (§7.1, correction). Integrate the Riesz
-  identity twice against `f(y) = u(log y)`: the prime side is `∫ f″(y) R(y) dy`. The functional equation (`ρ ↦ 1 − ρ`)
-  turns this into the formula for `u` supported in `x ≤ 0`. A general `u` straddles `x = 0`, and that piece needs a
-  further argument, not yet worked out. A candidate route to making E1 a theorem on our pin with no PaperLib input;
-  not started.
+- E1 itself: built later the same day by route B′, for `ζ` and for `ζ_K`, with no PaperLib input (§7.5). The
+  straddling problem first noted here does not arise: the zero weight is even, so the Riesz formula at `|x|` covers
+  both sides at once.
 - The converse (RH from positivity): §7.3 (d).
 - `ζ(E, s)` (§7.3 (c)): needs `L(E, s)` in the Selberg class; GRH for `L(E, s)` stays a hypothesis.
+
+### 7.5 Built: route B′, Weil's explicit formula for `ζ` and `ζ_K` from the Riesz formula (6 Dec 2026, afternoon)
+
+The owner asked to fold `ξ_K` into route B′ and carry it along. Three files in `tau-track/TauTrack/S75/`, standard
+axioms throughout (`#print axioms` on seventeen theorems). **There is no named input.** E1 is a theorem on our pin, in the
+form below, for `ζ` and for the Dedekind zeta function of every number field. The only analytic input is TauCeti's
+unconditional first Riesz formula (§7.1, correction). RH, and ERH for `K`, are hypotheses, used only for positivity.
+
+**The idea.** Put `x = log y` and `L = D² − 1/4`. Three facts carry the proof.
+- `L e^{(ρ−1/2)x} = −ρ(1 − ρ) e^{(ρ−1/2)x}`. The weight `1/(ρ(1 − ρ))` in TauCeti's zero series
+  `Σ_ρ m_ρ y^ρ/(ρ(1 − ρ))` is the inverse eigenvalue, so pairing the series with `L u` returns `−Σ_ρ m_ρ û(ρ)`.
+  On the line, `ρ(1 − ρ) = 1/4 + γ²`. This is the Laplace eigenvalue `s(1 − s)` of `y^s` on the upper half-plane:
+  conjugated by `y^{1/2}`, `y² d²/dy²` becomes `L`.
+- The Riesz ramp is a Green kernel: `e^{−x/2}(e^x/n − 1)₊ = n^{−1/2} k(x − log n)`, `k(t) = 2 sinh(t/2)·1_{t ≥ 0}`,
+  and `k` solves `L k = δ`. Pairing with `L u` gives `n^{−1/2} u(log n)`: each prime power is a point source.
+- The zero weight `W(x) = e^{−x/2} Σ_ρ m_ρ e^{ρx}/(ρ(1 − ρ))` is even, because the zeros are symmetric under
+  `ρ ↦ 1 − ρ`. The Riesz formula, proved for `y ≥ 1` (`x ≥ 0`), therefore gives `W` on all of `ℝ` at `|x|`.
+
+**Result.** For every `u ∈ C²_c(ℝ, ℂ)`:
+
+`Σ_ρ m_ρ û(ρ) = −Σ_n Λ(n) n^{−1/2} (u(log n) + u(−log n)) − ∫ e^{−|x|/2} E(e^{|x|}) (L u)(x) dx`,
+
+with:
+- for `ζ`: `E(y) = y(1 + γ) − y log y − G(y) − log 2π`;
+- for `ζ_K`: `E_K(y) = y(1 + γ_K) − y log y − G_K(y) − c_K − (r₁ + r₂ − 1)(1 + log y)`, prime side
+  `Λ_K(n) = Σ_{N𝔞 = n} Λ(𝔞)`.
+
+Here `G = G(2,2)` is the trivial-zero correction `Σ_{k ≥ 1} −y^{−2k}/(2k(2k + 1))`, `G_K = r₁G(2,2) + r₂G(1,1)`,
+`γ_K` is the Euler–Kronecker constant, and `c_K` is the finite part of `ζ_K′/ζ_K` at `0`. The last integral is the
+archimedean term. It carries the poles at `0, 1` and the gamma factor together, in one pairing with `L u`.
+
+**`WeilLaplacian.lean`.** `weilLap u = u″ − u/4`, `greenKernel`.
+- `integral_cexp_mul_weilLap`: `∫ e^{(s−1/2)x} (L u) = −s(1 − s) û(s)`. One antiderivative,
+  `e^{cx}u′ − c e^{cx}u`.
+- `integral_greenKernel_mul_weilLap`: `∫ k(x − a) (L u) = u(a)`; `integral_greenKernel_neg_mul_weilLap`, its mirror.
+
+**`RieszWeil.lean`.**
+- `integral_rieszWeight_mul_weilLap`: `∫ W · L u = −Σ_ρ m_ρ û(ρ)`, for any entire `f` of order `< 2` with zeros in
+  `0 < Re s < 1`. The sum is termwise, dominated by `Σ_ρ m_ρ/|ρ(1 − ρ)| < ∞` (TauCeti) and
+  `|e^{(ρ−1/2)x}| ≤ e^{|x|/2}`.
+- `rieszWeight_neg`: `W` is even when the zero multiset is symmetric.
+- `cexp_mul_max_eq_greenKernel`: the ramp is the Green kernel.
+- **`zeroSide_eq_of_riesz`**: the generic step. An entire `f` of order `< 2`, with zeros in the strip symmetric
+  under `ρ ↦ 1 − ρ`, that satisfies a first Riesz formula with coefficients `a(n)` and remainder `E` satisfies
+  Weil's formula above.
+- **`zeta_rieszWeil`**: Weil's explicit formula for `ζ`, from `rieszRemainder_one_eq_riemannZetaRieszZeroSide`.
+- `dedekindXi` (`ξ_K = s(s − 1)Λ_K`, entire); `dedekindXi_one_sub`: `ξ_K(1 − s) = ξ_K(s)`, from TauCeti's
+  `completedDedekindZeta_one_sub` and `ξ_K(0) = ξ_K(1)`; `re_mem_Ioo_of_dedekindXi_eq_zero`: the strip, from
+  TauCeti's `Re ρ < 1` and the symmetry.
+- **`dedekind_rieszWeil`**: Weil's explicit formula for `ζ_K`, from `rieszRemainder_one_eq_dedekindZetaRieszZeroSide`.
+- **`zeta_weil_positivity`** (RH a hypothesis) and **`dedekind_weil_positivity`** (`DedekindERH K` a hypothesis): the
+  prime and archimedean side of `u ⋆ ũ` is `≥ 0`. `re_eq_half_of_dedekindXi_eq_zero` passes from TauCeti's ERH,
+  stated for the zeros of `ζ_K` in the strip, to the zeros of `ξ_K`: a zero of the entire completion has positive
+  order in `ζ_K` (`meromorphicOrderAt_continuedL_pos_of_entireCompletion_eq_zero`).
+
+**What changed.**
+- Positivity no longer needs E1 as an input. `weil_positivity` (§7.4) used the named input `ZetaExplicitFormula`.
+  `zeta_weil_positivity` uses nothing but RH.
+- PaperLib's archimedean form is not derived. `ZetaExplicitFormula` stays a named input for its own shape,
+  `û(0) + û(1) + (1/2π)∫ û(1/2 + ir) K(r) dr`. The identity
+  `−∫ e^{−|x|/2} E(e^{|x|}) (L u) = û(0) + û(1) + (1/2π)∫ û(1/2 + ir) K(r) dr` would make it a theorem. That is a
+  one-variable computation, the Mellin transform of `E` against `L`, with the digamma function from `G`. Not built.
+- `ζ_K` is carried along: the same file gives Weil's formula and ERH-positivity for every number field.
+
+**`DedekindWitt.lean`: the prime side of `ζ_K` is the Witt vector of `Spec 𝓞_K`.**
+- `normCoeff_vonMangoldt_prime_pow_eq_sum`: `Λ_K(pᵏ) = log p · Σ_{𝔭 ∣ p, f_𝔭 ∣ k} f_𝔭`, `log p` times
+  `#Spec(𝓞_K/p)_red(𝔽_{pᵏ})`. An ideal of norm `pᵏ` with nonzero weight is `𝔭ʲ` with `f_𝔭 j = k`, of weight
+  `log N𝔭 = f_𝔭 log p`.
+- **`normCoeff_vonMangoldt_prime_pow`: `Λ_K(pᵏ) = log p · w_k(x_p)`** for the Hub's `numberFieldWitt`
+  (`x_p = Σ_{𝔭 ∣ p} V_{f_𝔭}[1]`); `normCoeff_vonMangoldt_eq_zero_of_not_isPrimePow`.
+- With `dedekind_rieszWeil`, the prime side of Weil's formula for `ζ_K` is the ghost components of `Spec 𝓞_K`, as
+  for the cellular schemes of §7.4 (STRUCTURES 1.76's bridge lemma, here at the level of `ζ_K`).
+
+**On the history (the owner's remark that Dedekind had worked this out).**
+- Dedekind (1871, 1877): `ζ_K`, unique factorisation of ideals, and the analytic class number formula (the residue
+  at `s = 1`).
+- Hecke (1917): the continuation and functional equation of `ζ_K`, so `ξ_K(1 − s) = ξ_K(s)`.
+- Landau (1918): the prime ideal theorem with an explicit formula.
+- Weil (1952): the explicit formula as a distribution identity, and positivity.
+- Where the zeros of `ζ_K` lie (ERH) is open, as RH is. What comes "a different way" here is E1, from the Riesz formula,
+  not RH.
+
+Classical: Riemann (1859), von Mangoldt (1895), Landau (1908, 1918), Dedekind (1871, 1877), Hecke (1917),
+Guinand (1948), Weil (1952). For `λ = s(1 − s)` as the eigenvalue of `y^s`: Maass (1949), Selberg (1956). Our links
+reach Weil's explicit formula for `ζ_K` as a theorem from a Riesz formula. The pairing is a Sturm–Liouville
+computation with `L = D² − 1/4`: the zeros are eigenfunctions, and the primes are point sources of its Green kernel.
 
 ## 8. Open items and questions for the owner
 
 1. T5: E1 is proved in PaperLib (§7.1). The owner chose C (cite and build), after the check of §7.3: no own
    shortcut to E1; the framework's directions are §7.3 (a)–(d). (a) and (b) are built (§7.4), with RH as a hypothesis.
-   Open: discharge E1 (§7.4 lists the routes), `ζ(E, s)` (§7.3 (c)), and the converse (§7.3 (d)).
+   Route B′ (§7.5) makes E1 a theorem on our pin, for `ζ` and `ζ_K`, in its own archimedean form; positivity now needs
+   only RH (resp. ERH). Open: PaperLib's archimedean form from ours (§7.5), `ζ(E, s)` (§7.3 (c)), and the converse
+   (§7.3 (d)).
 2. §6.4: done for `E_i × E_i` (a61e875). `E_ρ × E_ρ` needs a `ℤ[ρ]` CM action on `y² = x³ + 1` (§6.4).
 3. T1 remainders: done (§9, 54478ef).
 4. `docs/REVIEW-2026-12-04.md` still lists F7 as open (§3.3); this account records the fix. Whether to annotate the
