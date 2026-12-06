@@ -176,7 +176,8 @@ The four proofs shrink to one call each. Dependents rebuilt: the 39 modules down
 ### 6.2 F7
 
 The docstrings of `tate_EiEi_rat` and `tate_EiEi_gauss` (`S62/GaloisTate.lean`) now say "(modelled action)" and point
-to §6.3. `docs/REVIEW-2026-12-04.md` is left as written (a dated review); this account records the fix.
+to §6.3. `docs/REVIEW-2026-12-04.md` is left as written (a dated review); this account records the fix. Since §6.5 the
+modelled invariants are proved equal to the genuine `ℓ`-adic ones, so both statements hold with the genuine action.
 
 ### 6.3 The probe: can TauCeti's `T_ℓ` API replace `frobClass`?
 
@@ -272,6 +273,11 @@ Classical: Tate modules and `End(E) ⊗ ℤ_ℓ ↪ End(T_ℓ E)` (Silverman *AE
     `cl` on `NS`).
   - So the base case reads three plus one. Three curves are defined over `ℚ` and give the pole of order 3
     (`tate_EiEi_rat_etale`). The fourth is defined over `ℚ(i)` and completes the pole of order 4 there.
+
+- `galoisInv_oddPrimes_eq_etaleInv`, `mem_galoisInv_oddPrimes_iff_etale`, `mem_galoisInv_splitPrimes_iff_etale`:
+  **S62's modelled Frobenius action has the same invariants as the genuine `ℓ`-adic action**, over `ℚ` (odd primes,
+  `Gal(ℚ̄/ℚ)`) and over `ℚ(i)` (split primes, `Gal(ℚ̄/ℚ(i))`). So S62's `tate_EiEi_rat` and `tate_EiEi_gauss`, which
+  F7 (§6.2) marked "(modelled action)", hold with the genuine action.
 
 Classical: for divisors on abelian varieties over number fields, Tate's conjecture is Faltings's theorem (1983)
 `[memory]`. Here it is the shape at the level of classes, with the `ℓ`-adic Galois action read off TauCeti's Tate

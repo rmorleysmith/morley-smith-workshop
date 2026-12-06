@@ -3155,14 +3155,16 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 ### 1.102 The four curves `ℓ`-adically: three over `ℚ`, one over `ℚ(i)`, and Hodge = Tate over `ℚ(i)` (6 Dec 2026)
 
 - **Status.** Lean, standard axioms (account `docs/ZETA-TATE-CONSOLIDATION.md` §6.5, link C2): `S75/TateGaussEtale.lean`
-  (`conjClass_classGraphI`, `fourCurves_galoisAct`, `fourCurves_rat_etale`, `tate_EiEi_gauss_etale`), on 1.71's
-  `ℓ`-adic realisation of `NS(E_i × E_i)`.
+  (`conjClass_classGraphI`, `fourCurves_galoisAct`, `fourCurves_rat_etale`, `tate_EiEi_gauss_etale`,
+  `mem_galoisInv_oddPrimes_iff_etale`, `mem_galoisInv_splitPrimes_iff_etale`), on 1.71's `ℓ`-adic realisation of
+  `NS(E_i × E_i)`.
 - **Statement.**
   - Galois acts on the realisations of S43's four curves as follows. `E × 0`, `0 × E` and `Δ` are fixed by
     `Gal(ℚ̄/ℚ)`. `Γ_i` goes to `Γ_{−i} = 2[E × 0] + 2[0 × E] − Γ_i` under any `σ` that moves `√−1`.
   - Over `ℚ(i)` every class is fixed, so the Tate classes are all of `NS`. Their rank is the pole order of
     `L(H²/ℚ(i), s)` at `s = 2` and the dimension of the rational Hodge classes, `4 = 4 = 4`. Over `ℚ` the rank drops
     to 3.
+  - S62's modelled Frobenius action has the same invariants as the genuine one, over `ℚ` and over `ℚ(i)`.
 - **Classical link.** Our link reached Tate's conjecture for divisors on `E_i × E_i`, at the level of classes, with the
   genuine `ℓ`-adic action. Classically this case is covered by Faltings's theorem (1983).
 - **Could parallel.**

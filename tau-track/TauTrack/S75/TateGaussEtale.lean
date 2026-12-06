@@ -21,6 +21,10 @@ realisation of every Hodge class is fixed.
   under Galois, `ℓ`-adically.** `Gal(ℚ̄/ℚ)` fixes the realisations of `E × 0`, `0 × E` and `Δ`. An
   element moving `ι` sends that of `Γ_i` to that of `Γ_{−i} = 2[E × 0] + 2[0 × E] − Γ_i`, a
   different class.
+* `galoisInv_oddPrimes_eq_etaleInv`, `mem_galoisInv_oddPrimes_iff_etale`,
+  `mem_galoisInv_splitPrimes_iff_etale`: **S62's modelled Frobenius action has the same invariants
+  as the genuine `ℓ`-adic action**, over `ℚ` (odd primes) and over `ℚ(i)` (split primes). So S62's
+  `tate_EiEi_rat` and `tate_EiEi_gauss`, stated with the modelled action, hold for the genuine one.
 * `tate_EiEi_gauss_etale`: **Hodge = Tate for `E_i × E_i` over `ℚ(i)`.** The Tate classes over
   `ℚ(i)` are all of `NS`. Their rank is the order of the pole of `L(H²/ℚ(i), s)` at `s = 2`, and it
   equals the dimension of S52's rational Hodge classes: `4 = 4 = 4`. Over `ℚ` the same realisation
@@ -166,5 +170,45 @@ theorem tate_EiEi_gauss_etale [DecidableEq (AlgebraicClosure ℚ)] (ℓ : ℕ) [
   · rw [finrank_NS, ← finrank_galoisInv_splitPrimes]
     exact tate_EiEi_gauss
   · rw [finrank_NS, S52.finrank_rationalHodge_Ei_two_one]
+
+/-! ### S62's modelled action is the genuine one -/
+
+/-- **Over `ℚ`, S62's modelled invariants are the genuine `ℓ`-adic ones**: the classes fixed by
+`frobClass p` at every odd prime are those fixed by every `g_σ`, `σ ∈ Gal(ℚ̄/ℚ)`. -/
+theorem galoisInv_oddPrimes_eq_etaleInv {ι : AlgebraicClosure ℚ} (hι : ι ^ 2 = -1) :
+    galoisInv oddPrimes = etaleInv ℚ ι := by
+  obtain ⟨σ₀, h₀⟩ := exists_algEquiv_apply_eq_neg hι
+  rw [galoisInv_oddPrimes, etaleInv_eq_fixedHodge σ₀ (h₀ ▸ ne_neg_of_sq_eq_neg_one hι)]
+
+/-- **S62's `tate_EiEi_rat` with the genuine action**: a class is fixed by S62's modelled Frobenius
+at every odd prime exactly when its `ℓ`-adic realisation is fixed by `Gal(ℚ̄/ℚ)`. -/
+theorem mem_galoisInv_oddPrimes_iff_etale [DecidableEq (AlgebraicClosure ℚ)] (ℓ : ℕ)
+    [Fact ℓ.Prime] {ι : AlgebraicClosure ℚ} (hι : ι ^ 2 = -1)
+    (x : StandardWeightOne.Lattice (Fin 3)) :
+    x ∈ galoisInv oddPrimes ↔ x ∈ NS ∧ ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ,
+      galoisAct (CurveX3SubX.curve ℚ) ℓ σ
+          (cycleClass (CurveX3SubX.curve ℚ) (CurveX3SubX.curve_a₆ ℚ) ℓ hι x) =
+        cycleClass (CurveX3SubX.curve ℚ) (CurveX3SubX.curve_a₆ ℚ) ℓ hι x := by
+  have hℓ : (ℓ : AlgebraicClosure ℚ) ≠ 0 := by exact_mod_cast (Fact.out : ℓ.Prime).ne_zero
+  rw [galoisInv_oddPrimes_eq_etaleInv hι]
+  constructor
+  · intro h
+    have hx := ((mem_etaleInv ι x).mp h).1
+    exact ⟨hx, (mem_etaleInv_iff _ _ ℓ hι hℓ hx).mp h⟩
+  · rintro ⟨hx, h⟩
+    exact (mem_etaleInv_iff _ _ ℓ hι hℓ hx).mpr h
+
+/-- **S62's `tate_EiEi_gauss` with the genuine action**: a class is fixed by S62's modelled
+Frobenius at every prime that splits in `ℚ(i)` exactly when it lies in `NS` and its `ℓ`-adic
+realisation is fixed by `Gal(ℚ̄/ℚ(i))`, the stabiliser of `ι` in `Gal(ℚ̄/ℚ)`. -/
+theorem mem_galoisInv_splitPrimes_iff_etale [DecidableEq (AlgebraicClosure ℚ)] (ℓ : ℕ)
+    [Fact ℓ.Prime] {ι : AlgebraicClosure ℚ} (hι : ι ^ 2 = -1)
+    (x : StandardWeightOne.Lattice (Fin 3)) :
+    x ∈ galoisInv splitPrimes ↔ x ∈ NS ∧ ∀ σ : AlgebraicClosure ℚ ≃ₐ[ℚ] AlgebraicClosure ℚ,
+      σ ι = ι → galoisAct (CurveX3SubX.curve ℚ) ℓ σ
+          (cycleClass (CurveX3SubX.curve ℚ) (CurveX3SubX.curve_a₆ ℚ) ℓ hι x) =
+        cycleClass (CurveX3SubX.curve ℚ) (CurveX3SubX.curve_a₆ ℚ) ℓ hι x := by
+  rw [galoisInv_splitPrimes]
+  exact ⟨fun hx ↦ ⟨hx, fun σ hσ ↦ cycleClass_fixed_of_apply_eq _ _ ℓ hι σ hσ x⟩, fun h ↦ h.1⟩
 
 end TauTrack.S75
