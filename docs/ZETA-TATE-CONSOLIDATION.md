@@ -1043,6 +1043,44 @@ relation (1950), both at the level of prime sides.
 3. T1 remainders: done (§9, 54478ef).
 4. `docs/REVIEW-2026-12-04.md` still lists F7 as open (§3.3); this account records the fix. Whether to annotate the
    review is the owner's call.
+5. **Link B3, proposal: S69's functional equation as input to an explicit formula for `L(P)`** (6 Dec 2026). The
+   brief asked for the formula only if the analytic inputs were already there. They are not all there, so this is a
+   proposal. In the unitary normalisation `F(s) = Λ_ψ(s + 3/2)`, with `Λ_ψ = completedRS` (S69, `PsiLSeries`):
+   - *In the corpus.* `F` is entire (`differentiable_completedRS`). `F(1 − s) = −F(s)` (`completedRS_four_sub`), and
+     `F` is real on `ℝ` (`completedRSbar_eq`), so `F(1 − s) = −conj F(s̄)`: the shape of `IsRayCompletion` with
+     `W = −1`. `F` completes `Σ_𝔞 ψ(𝔞)N𝔞^{−s−3/2}` over `ℤ[ζ₁₂]` with gamma factor
+     `20736^{s/2}Γ_ℂ(s + 3/2)Γ_ℂ(s + 1/2)` up to a constant (`completedRS_eq_psi`), and `F ≢ 0`.
+   - *(a) Order one.* S69's `shimuraFEPair` is a strong `WeakFEPair`, and TauCeti's `IsStrongFEPair.orderLE_Λ` gives
+     `OrderLE Λ 1` from `exp(−c u^α)` decay of both theta kernels. S69 proves decay faster than every power
+     (`isBigO_shimuraTheta`, from `IsKernel.exists_theta_le`). The step missing is exponential decay of
+     `kernelTheta` for a kernel. Then `rsΛ = 144^{−s}Λ_I` and the shift `t = s + 3/2` keep order one.
+   - *(b) The zeros in the open strip.* The engine (`zeroSide_eq_of_riesz_conj`, and `F(0), F(1) ≠ 0` for the
+     Riesz weights `1/(ρ(1 − ρ))`) needs `L(ψ_u, s) ≠ 0` on `Re s = 1`, Hecke's non-vanishing (1920). The classical
+     proof is the 3–4–1 inequality with `L(ψ², s)`, so it needs `L(ψ², s)` continued to `Re s = 1`, either by a second
+     Rankin–Selberg construction like S69's or by a general Grössencharacter functional equation. S71's
+     `sq_mul_restrQ_eq` holds for every ideal hom `χ` of `ℤ[ζ₁₂]`, `ψ` included, so `ψ²` is already written through
+     the restrictions of `ψ` to `ℚ`, `ℚ(i)`, `ℚ(ρ)` and `ℚ(√3)`; turning that into a continuation of `L(ψ², s)` is the
+     first step. TauCeti's
+     non-vanishing (`LFunctions/Hecke/Nonvanishing.lean`) is for ray class characters only. Its
+     `LFunctions/Grossencharacter/` has the theta and Mellin-kernel groundwork (`Theta`, `Harmonic`,
+     `MellinKernel/{Basic, Principal}`, `GaussSum`, `Inverse`, `Conductor`, `Compatibility`, `FiniteCharacter`,
+     `Basic`; upstream main also `Conjugate`) and no functional equation: listed at the pin 0ebf08ec8a and at
+     upstream main 1d5eabdc0c, 6 Dec 2026. No corpus file proves either (grep of tau-track S62, S69, S71, Zeta12 and
+     morley-smith-formal origin/main, 6 Dec 2026).
+   - *(c) The prime side.* `−L′/L(ψ_u, s) = Σ_𝔞 ψ_u(𝔞)Λ(𝔞)N𝔞^{−s}` on `Re s > 1`. `psiHom` is a monoid hom on ideals,
+     so this is TauCeti's `logDeriv_LSeries_eq_neg_tsum_vonMangoldtTransform` with
+     `vonMangoldt_ofMultiplicativeIdealWeight` (`EulerProduct/Logarithm/VonMangoldtCoeff.lean`) for `ψ_u = ψ/N^{3/2}`.
+     Glue.
+   - *(d) The archimedean term.* Riesz corrections and the Fourier-side match for `Γ_ℂ(s + 1/2)` and
+     `Γ_ℂ(s + 3/2)`. Their poles `−1/2 − n`, `−3/2 − n` miss `0`, so, as for the odd places of §7.10, there is no
+     origin term. This is item 1's "non-zero infinity type".
+   - *(e) The Dirichlet side on `Re t > 5/2`.* S69 has the gamma identity on `Re t > 7/2`. Analytic continuation.
+     Glue.
+
+   With (a)–(e), §7.10's chain gives `ExplicitFormulaFor F 0 (arch of Γ_ℂ(s + 1/2)Γ_ℂ(s + 3/2), log 20736)` with prime
+   coefficients `Σ_{N𝔞 = n} ψ_u(𝔞)Λ(𝔞)`. Then, by `sum_primeSide`, the formula for the whole central object
+   (§7.11). Suggested order: (a), (c), (e) in one file; then (d), shared with item 1; (b) last, as the main analytic
+   input. The choice is the owner's.
 
 ## 9. Point 3: the singular fibres and `LG(N, 2N)` over every `𝔽_{pⁿ}` (done, 54478ef)
 
