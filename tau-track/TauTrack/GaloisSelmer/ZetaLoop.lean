@@ -1,4 +1,4 @@
-import TauTrack.GaloisSelmer.KummerLineData
+import TauTrack.GaloisSelmer.DeligneBridge
 import Mathlib.NumberTheory.LSeries.HurwitzZetaValues
 
 /-!
@@ -32,6 +32,9 @@ The ζ-value enters as a hypothesis `(r : ℂ) = riemannZeta (-3)` on a rational
   `charLocalRes_ne_zero_of_mem_strict_eleven_four_fiftySeven`: every nonzero class of the strict
   Selmer line is locally nonzero, so ramified, at `q`.
 * `zetaLoop_five_four_nine`, `zetaLoop_eleven_four_fiftySeven`: both halves together.
+* `NewformRep.ribet_class_ramified_five_four_nine`,
+  `NewformRep.ribet_class_ramified_eleven_four_fiftySeven`: the `χ̄⁻³` Ribet class of `ρ_f` is
+  locally nonzero at `q`, from the fields of `NewformRep` alone.
 -/
 
 open NumberField TauCeti TauCeti.RestrictedRamification TauCeti.ContCohomology IsDedekindDomain
@@ -303,5 +306,96 @@ theorem zetaLoop_eleven_four_fiftySeven {κ : Type} [Field κ] [CharP κ 61] [Fi
     natCard_selmerH1_strict_eleven_four_fiftySeven_eq_zeta S hκ hS hψ τ hr⟩
 
 end Loop
+
+/-! ## The Ribet class of `ρ_f` is ramified at `q` -/
+
+section Ramified
+
+open Matrix IsLocalRing TauTrack.S73.RibetWalk
+
+local notation "Ω" => SeparableClosure ℚ
+local notation "natGen" => Rat.HeightOneSpectrum.natGenerator
+
+local instance factPrimeThirteenRamified : Fact (Nat.Prime 13) := ⟨by norm_num⟩
+local instance factPrimeSixtyOneRamified : Fact (Nat.Prime 61) := ⟨by norm_num⟩
+
+variable (S : Set (HeightOneSpectrum (𝓞 ℚ)))
+
+local notation "G_S" => galoisGroupS ℚ (SeparableClosure ℚ) S
+
+variable {O : Type} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] {ϖ : O}
+
+local notation "M₂" => Matrix (Fin 2) (Fin 2) O
+local notation "k" => ResidueField O
+
+/-- **`5.4.a.a` mod 13: the `χ̄⁻³` Ribet class of `ρ_f` is ramified at `5`.** From the cited
+inputs of `NewformRep` alone: the class of §3k spans the strict Selmer line, and every nonzero class
+of that line is locally nonzero at `5`, where `H¹_ur = 0`. This replaces the Fontaine–Laffaille and
+Herbrand citations of S74 §3a by Wiles's ordinary line (a field of `NewformRep`) and Herbrand in
+Lean (Stickelberger). -/
+theorem NewformRep.ribet_class_ramified_five_four_nine [CharP k 13] [Finite k]
+    (hk : Nat.card k = 13) (hS : ∀ v, v ∈ S ↔ natGen v = 5 ∨ natGen v = 13)
+    (hϖ : Irreducible ϖ) (R : NewformRep ϖ 13 TauTrack.S73.FiveFour.newform5 4 {5, 13} S)
+    {ψ : G_S →* k} [ContinuousSMul G_S (CharMod ψ)]
+    (hψ : ∀ g, ψ (restrictionS ℚ Ω S g) = cycloPow ℚ 13 k 9 g) (τ : ∀ v, SepClosureEmb ℚ v)
+    {F₀ : IntermediateField ℚ Ω} [IsCyclotomicExtension {13} ℚ F₀] [NumberField F₀]
+    [IsGalois ℚ F₀] {ζ : F₀} (hζ : IsPrimitiveRoot ζ 13) {X₁ X₂ : Ω} (hX₁0 : X₁ ≠ 0)
+    (hX₂0 : X₂ ≠ 0)
+    (hX₁ : X₁ ^ 13 = algebraMap (𝓞 F₀) Ω (kummerW 13 4 thirteenP₁ hζ.toInteger))
+    (hX₂ : X₂ ^ 13 = algebraMap (𝓞 F₀) Ω (kummerW 13 4 thirteenP₂ hζ.toInteger))
+    (c₁ c₂ : Z1 G_S (CharMod ψ))
+    (hc₁ : ∀ n ∈ F₀.fixingSubgroup, (c₁ : G_S → CharMod ψ) (restrictionS ℚ Ω S n) =
+      ZMod.castHom (dvd_refl 13) k (kummerLog 13 (algebraMap (𝓞 F₀) Ω hζ.toInteger) X₁ n))
+    (hc₂ : ∀ n ∈ F₀.fixingSubgroup, (c₂ : G_S → CharMod ψ) (restrictionS ℚ Ω S n) =
+      ZMod.castHom (dvd_refl 13) k (kummerLog 13 (algebraMap (𝓞 F₀) Ω hζ.toInteger) X₂ n)) :
+    ∃ (P : M₂) (σ : G_S →* M₂), P.det ≠ 0 ∧ (∀ g, R.ρ g * P = P * σ (resS ℚ S g)) ∧
+      ∃ z : Z1 G_S (CharMod ψ), z.1 = CharMod.ofFun _ (extFun σ) ∧
+        (z : H1 G_S (CharMod ψ)) ≠ 0 ∧
+        selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) (strictAtCond S 13 τ) =
+          AddSubgroup.zmultiples (z : H1 G_S (CharMod ψ)) ∧
+        ∀ v, natGen v = 5 →
+          charLocalRes ψ (localToGaloisGroupS ℚ S v (τ v)) (z : H1 G_S (CharMod ψ)) ≠ 0 := by
+  obtain ⟨P, σ, hP, hρ, z, hz, hz0, hsel, -⟩ :=
+    TauTrack.GaloisSelmer.NewformRep.ribet_class_kummerLine_five_four_nine S hk hS hϖ R hψ τ hζ
+      hX₁0 hX₂0 hX₁ hX₂ c₁ c₂ hc₁ hc₂
+  refine ⟨P, σ, hP, hρ, z, hz, hz0, hsel, fun v hv ↦ ?_⟩
+  exact charLocalRes_ne_zero_of_mem_strict_five_four_nine S hS hψ τ
+    (hsel ▸ AddSubgroup.mem_zmultiples _) hz0 hv
+
+-- Matching the `G_S` types unfolds `galoisGroupS` past the default recursion depth.
+set_option maxRecDepth 8000 in
+set_option maxHeartbeats 400000 in
+/-- **`11.4.a.a` mod `(61, √3 − 8)`: the `χ̄⁻³` Ribet class of `ρ_f` is ramified at `11`**, from
+the cited inputs of `NewformRep` alone, as for `5.4.a.a`. -/
+theorem NewformRep.ribet_class_ramified_eleven_four_fiftySeven [CharP k 61] [Finite k]
+    (hk : Nat.card k = 61) (hS : ∀ v, v ∈ S ↔ natGen v = 11 ∨ natGen v = 61)
+    (hϖ : Irreducible ϖ) (R : NewformRep ϖ 61 TauTrack.S73.EisensteinGalois.a11 4 {11, 61} S)
+    {ψ : G_S →* k} [ContinuousSMul G_S (CharMod ψ)]
+    (hψ : ∀ g, ψ (restrictionS ℚ Ω S g) = cycloPow ℚ 61 k 57 g) (τ : ∀ v, SepClosureEmb ℚ v)
+    {F₀ : IntermediateField ℚ Ω} [IsCyclotomicExtension {61} ℚ F₀] [NumberField F₀]
+    [IsGalois ℚ F₀] {ζ : F₀} (hζ : IsPrimitiveRoot ζ 61) {X₁ X₂ : Ω} (hX₁0 : X₁ ≠ 0)
+    (hX₂0 : X₂ ≠ 0)
+    (hX₁ : X₁ ^ 61 = algebraMap (𝓞 F₀) Ω (kummerW 61 4 sixtyOneP₁ hζ.toInteger))
+    (hX₂ : X₂ ^ 61 = algebraMap (𝓞 F₀) Ω (kummerW 61 4 sixtyOneP₂ hζ.toInteger))
+    (c₁ c₂ : Z1 G_S (CharMod ψ))
+    (hc₁ : ∀ n ∈ F₀.fixingSubgroup, (c₁ : G_S → CharMod ψ) (restrictionS ℚ Ω S n) =
+      ZMod.castHom (dvd_refl 61) k (kummerLog 61 (algebraMap (𝓞 F₀) Ω hζ.toInteger) X₁ n))
+    (hc₂ : ∀ n ∈ F₀.fixingSubgroup, (c₂ : G_S → CharMod ψ) (restrictionS ℚ Ω S n) =
+      ZMod.castHom (dvd_refl 61) k (kummerLog 61 (algebraMap (𝓞 F₀) Ω hζ.toInteger) X₂ n)) :
+    ∃ (P : M₂) (σ : G_S →* M₂), P.det ≠ 0 ∧ (∀ g, R.ρ g * P = P * σ (resS ℚ S g)) ∧
+      ∃ z : Z1 G_S (CharMod ψ), z.1 = CharMod.ofFun _ (extFun σ) ∧
+        (z : H1 G_S (CharMod ψ)) ≠ 0 ∧
+        selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) (strictAtCond S 61 τ) =
+          AddSubgroup.zmultiples (z : H1 G_S (CharMod ψ)) ∧
+        ∀ v, natGen v = 11 →
+          charLocalRes ψ (localToGaloisGroupS ℚ S v (τ v)) (z : H1 G_S (CharMod ψ)) ≠ 0 := by
+  obtain ⟨P, σ, hP, hρ, z, hz, hz0, hsel, -⟩ :=
+    TauTrack.GaloisSelmer.NewformRep.ribet_class_kummerLine_eleven_four_fiftySeven S hk hS hϖ R hψ
+      τ hζ hX₁0 hX₂0 hX₁ hX₂ c₁ c₂ hc₁ hc₂
+  refine ⟨P, σ, hP, hρ, z, hz, hz0, hsel, fun v hv ↦ ?_⟩
+  exact charLocalRes_ne_zero_of_mem_strict_eleven_four_fiftySeven S hS hψ τ
+    (hsel ▸ AddSubgroup.mem_zmultiples _) hz0 hv
+
+end Ramified
 
 end TauTrack.GaloisSelmer
