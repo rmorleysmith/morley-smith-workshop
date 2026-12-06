@@ -2763,7 +2763,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `AbelianCocycle.quadForm`, `modularS`, `modularT`, `toLinAlgEquiv'_modularS`,
   `toLinAlgEquiv'_modularT`, `modularS_mul_modularT_pow_three`, `braiding_modular`,
   `braiding_modularS_mul_modularT_pow_three`, `semion_modular`, `rankOneBraiding_modular`,
-  `zFourier_eq_modularS`, `CompData.sLaw_iff_modularS`.
+  `zFourier_eq_modularS`, `CompData.sLaw_iff_modularS`, `CompData.modularT_mulVec_comp_add_one`,
+  `CompData.modularS_mulVec_comp_neg_inv`.
 - **Statement.**
   - For any abelian 3-cocycle `(ω, c)` on a finite abelian group, the twist `θ(a) = c(a, a)` is a
     quadratic form whose polar is the monodromy `c(a, b) c(b, a)`. The associator terms cancel by
@@ -2776,8 +2777,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `(ST)³ = e(1/8) · C`. A braiding with the discriminant form of an even lattice `L` has
     `(ST)³ = e((t₊ − t₋)/8) · C`.
   - The finite Fourier transform in the `S`-law of the theta components of a Jacobi form of index
-    `N` is `√(2N) · S⁻¹` for the `⟨2N⟩` braiding. 1.43 noted that this representation was never
-    built; its `S` is now this one.
+    `N` is `√(2N) · S⁻¹` for the `⟨2N⟩` braiding, and `T F(τ + 1) = F(τ)`. The components
+    transform by `S⁻¹ = S̄` and `T⁻¹ = T̄`, the dual Weil representation on the generators. 1.43
+    noted that this representation was never built; it is now this one.
 - **Classical link.** Our links reached:
   - Eilenberg–Mac Lane's trace map `H³_ab(A, Kˣ) → Quad(A, Kˣ)` `[memory]`;
   - the modular data of pointed modular categories as the Weil representation of the

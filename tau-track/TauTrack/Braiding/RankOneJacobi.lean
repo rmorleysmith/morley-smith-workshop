@@ -68,4 +68,33 @@ theorem CompData.sLaw_iff_modularS (F : CompData N) (k : ℤ) :
   rw [funext_iff, mul_smul, ← zFourier_eq_modularS]
   rfl
 
+/-- **The `T`-law of the theta components is `T⁻¹` of the `⟨2N⟩` braiding**: `T F(τ + 1) = F(τ)`,
+from `F_μ(τ + 1) = e(−μ²/4N) F_μ(τ)` (`comp_add_int`). -/
+theorem CompData.modularT_mulVec_comp_add_one (F : CompData N) {τ : ℂ} (hτ : 0 < τ.im) :
+    (modularT (A := zmodStandard (2 * N) (even_two_mul N)) (rankOneBraiding N).quadForm).mulVec
+      (fun μ ↦ F.comp μ (τ + 1)) = fun μ ↦ F.comp μ τ := by
+  funext μ
+  have h := F.comp_add_int μ hτ 1
+  push_cast at h
+  rw [modularT, Matrix.mulVec_diagonal, h, rankOneBraiding_twist, zmodStandard_quadratic,
+    zmodStandardMap_val, expCircle_coe, phase4N, ← mul_assoc, ← Complex.exp_add]
+  have hN : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
+  have h0 : 2 * ↑Real.pi * Complex.I * (((μ.val : ℚ) ^ 2 / (2 * ((2 * N : ℕ) : ℚ)) : ℚ) : ℂ) +
+      2 * ↑Real.pi * Complex.I * ((-1 * (μ.val : ℤ) ^ 2 : ℤ) : ℂ) / (4 * N) = 0 := by
+    push_cast
+    field_simp
+    ring
+  rw [h0, Complex.exp_zero, one_mul]
+
+/-- **The theta components undo the Weil operators of `⟨2N⟩`**: `T F(τ + 1) = F(τ)` and
+`S F(−1/τ) = √(2N) C_k(τ) F(τ)`. So the vector of components transforms by `T⁻¹` and `S⁻¹`, the
+dual Weil representation on the generators. -/
+theorem CompData.modularS_mulVec_comp_neg_inv (F : CompData N) {k : ℤ} (hS : F.SLaw k) {τ : ℂ}
+    (hτ : 0 < τ.im) :
+    (modularS (A := zmodStandard (2 * N) (even_two_mul N)) (rankOneBraiding N).quadForm).mulVec
+      (fun μ ↦ F.comp μ (-1 / τ)) =
+        (sFactorLevel N k τ * √(2 * N : ℝ)) • fun μ ↦ F.comp μ τ := by
+  rw [(CompData.sLaw_iff_modularS N F k).mp hS τ hτ, Matrix.mulVec_smul, Matrix.mulVec_mulVec,
+    mul_eq_one_comm.mp (rankOneBraiding_modularS_inv N), Matrix.one_mulVec]
+
 end TauTrack.Braiding

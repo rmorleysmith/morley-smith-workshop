@@ -8912,6 +8912,8 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     `Σ θ = (rankOneModule N).gaussSum = √(2N) · e(1/8)`.
 23. **Theta components** (`RankOneJacobi.lean`). `CS` has kernel `|A|^{−1/2} e(+b(μ, ν))`
     (`pairing_neg_left`), and `e(μᵛνᵛ/2N) = phase4N N (2μᵛνᵛ)`. The `S`-law is then a rewrite.
+    `S(CS) = 1` follows from `(CS)S = 1` (`mul_eq_one_comm`), which gives `S F(−1/τ)`. The
+    `T`-law is `comp_add_int` at `t = 1`: the exponents `μᵛ²/4N` and `−μᵛ²/4N` cancel.
 
 Done in Lean: items 1–23, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18) and 1.89
 (19–23).

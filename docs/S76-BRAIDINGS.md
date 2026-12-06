@@ -132,6 +132,7 @@ only TauCeti and compiles unchanged at our pin, so it is copied as
 | `semion_twist`, `semion_modular` | the semion's twist is TauCeti's `zmodStandard 2` (`A₁`); `S² = C`, `(ST)³ = e(1/8) · C` |
 | `rankOneBraiding_twist`, `rankOneBraiding_modular` | the `⟨2N⟩` braiding's twist is `zmodStandard (2N)`; `S² = C`, `(ST)³ = e(1/8) · C` |
 | `zFourier_eq_modularS`, `CompData.sLaw_iff_modularS` | the plus-space Fourier transform is `√(2N) · S⁻¹`; the theta components of a Jacobi form satisfy `F(−1/τ) = √(2N) C_k(τ) · S⁻¹ F(τ)` |
+| `CompData.modularT_mulVec_comp_add_one`, `CompData.modularS_mulVec_comp_neg_inv` | `T F(τ + 1) = F(τ)` and `S F(−1/τ) = √(2N) C_k(τ) F(τ)`: the components transform by `T⁻¹` and `S⁻¹` |
 
 The S-matrix uses the inverse monodromy. This is Kitaev's normalisation, and it matches PaperLib's
 kernel `e(−b)`. The anomaly of the modular relation is the Gauss sum of the twists over its
@@ -140,7 +141,9 @@ entered the Gauss sum, and the semion and `⟨2N⟩` show this over nontrivial a
 
 The theta components carry `S⁻¹`, with kernel `e(+μν/2N)`. STRUCTURES 1.43 had found this
 `S`-matrix from `Γ₀(4N)` and noted that the representation was never built. Its `S` is now the
-`S` of the `⟨2N⟩` braiding. The `T`-law of the components is not joined yet (§6).
+`S` of the `⟨2N⟩` braiding, and its `T` is the braiding's twist. The components transform by
+`T⁻¹` and `S⁻¹` on the generators; since `S` is symmetric and unitary and `T` is diagonal and
+unitary, these are the complex conjugates `T̄`, `S̄`: the dual Weil representation.
 
 Not copied: PaperLib's `WeilRep.lean`, the representation `weilRep` of `Mp₂(ℤ)` with its
 descent to `SL₂(ℤ)` when `4σ = 0` and its tensor products. It needs PaperLib's metaplectic group
@@ -307,8 +310,8 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
    `c = −1` (TauCeti's `gaussSign_discriminantQuadraticModule_rankOne` covers `m < 0`).
 4. **Modularity.** `S`, `T` and their relations are done (§1c). Still open:
    - the representation of `Mp₂(ℤ)` itself (PaperLib's `weilRep` needs its metaplectic group);
-   - the `T`-law of the plus-space components, so that the whole vector of components is a
-     vector-valued form for the dual Weil representation of `⟨2N⟩`;
+   - the dual Weil representation on all of `Mp₂(ℤ)` for the plus-space components (the
+     generators are done, §1c);
    - a bridge from TauCeti's `ZLattice.DiscriminantGroup` to `FiniteQuadraticModule`, to read
      `thetaCoset_slash_S` as `S⁻¹` of the lattice's braiding;
    - genus `g`: `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3; PaperLib's `prodTensorEquiv`);
