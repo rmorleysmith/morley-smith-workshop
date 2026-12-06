@@ -1,4 +1,5 @@
 import TauTrack.S73.LambdaH2
+import TauTrack.LambdaRing.Lines
 import TauTrack.S41.SymplecticOrthogonal
 import TauTrack.S69.LocalRankin
 
@@ -11,7 +12,8 @@ eigenvalues on `H¹` in two symplectic pairs, `aa′ = bb′ = q`; in the λ-rin
 below is λ-ring algebra of this class, read through `ε : ℤ[S] → S` as Euler factors.
 
 **The λ-ring of `V`.**
-* `lambda_two_add`: in any pre-λ-ring, `λ²(x + y) = λ²x + xy + λ²y`.
+* `lambda_two_add`: in any pre-λ-ring, `λ²(x + y) = λ²x + xy + λ²y` (with
+  `lambda_succ_add_of_isLine`, in `TauTrack/LambdaRing/Lines.lean` since §8.17).
 * `lambda_two_spinor`: **`λ²V = [q] + W`**, `W = [q] + V₁V₂` (`standard`): the symplectic form
   splits off `Λ²` of the 4 and leaves the 5 of `SO(5)`.
 * `lambda_three_spinor`, `lambda_four_spinor`, `lambda_spinor_of_five_le`: `λ³V = [q]V`,
@@ -61,31 +63,9 @@ Böcherer–Schmidt); the λ-ring and Witt-vector route here is ours.
 open PowerSeries TauCeti TauCeti.PreLambdaStructure
 open MonoidAlgebra (of single of_apply)
 open TauTrack.CauchyDirichlet TauTrack.S73.LambdaWitt TauTrack.S73.LambdaH2
+open TauTrack.LambdaRing
 
 namespace TauTrack.S73.GenusTwoLambda
-
-/-! ## `λ²` of a sum -/
-
-section PreLambda
-
-variable {R : Type*} [CommRing R] (L : PreLambdaStructure R)
-
-/-- **`λ²(x + y) = λ²x + xy + λ²y`**. -/
-theorem lambda_two_add (x y : R) :
-    L.lambda 2 (x + y) = L.lambda 2 x + x * y + L.lambda 2 y := by
-  rw [L.lambda_add, Finset.Nat.sum_antidiagonal_eq_sum_range_succ
-    (fun i j => L.lambda i x * L.lambda j y)]
-  simp only [Finset.sum_range_succ, Finset.sum_range_zero, L.lambda_zero, L.lambda_one]
-  norm_num
-  ring
-
-/-- **Adding a line**: `λᵏ⁺¹(l + y) = λᵏ⁺¹y + l·λᵏy`. -/
-theorem lambda_succ_add_of_isLine {l : R} (h : L.IsLine l) (y : R) (k : ℕ) :
-    L.lambda (k + 1) (l + y) = L.lambda (k + 1) y + l * L.lambda k y := by
-  rw [← L.coeff_totalSeries, L.totalSeries_add, h.totalSeries_eq, add_mul, one_mul, map_add,
-    mul_assoc, coeff_C_mul, coeff_succ_X_mul, L.coeff_totalSeries, L.coeff_totalSeries]
-
-end PreLambda
 
 /-! ## The four eigenvalues of an abelian surface -/
 

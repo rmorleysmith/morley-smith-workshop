@@ -1810,10 +1810,11 @@ The owner chose (A⁗) of §8.11 on 5 Dec 2026 ("continue for all n").
   next to S49. Taken: §8.16, STRUCTURES 1.62.
 - **P5, ζ-values.** A Lean bridge `HopfEInvariant.m 2 = −1/ζ(−1)` and `m 4 = 2/ζ(−3)`, by
   Mathlib's `riemannZeta_neg_nat_eq_bernoulli`. It links §8.9 to the Eisenstein table and the
-  `E₈` base.
+  `E₈` base. Taken: §8.17, STRUCTURES 1.63.
 - **Home.** The generic lemmas could move into one reusable file outside `Hub/`: twisting,
   `(ℓ − 1)ᴺ` λ-ideals, line-generated `ψ`, morphisms from lines, and fixed λ-subrings of a
-  λ-involution. They are candidates for promotion.
+  λ-involution. They are candidates for promotion. Taken: §8.17, `TauTrack/LambdaRing/Lines.lean`,
+  STRUCTURES 1.64.
 
 ### 8.13 The Witt reading, `H² = λ²(H¹ ⊕ H¹)`, and descent by root-squaring (5 Dec 2026)
 
@@ -2089,10 +2090,110 @@ a degree-two supertrace on DG quiver objects, unrelated). PaperLib code search
   `H^{even}` of an abelian surface with the Mukai pairing, and `Spin(H¹ ⊕ H¹^∨)` acting on `H*`
   with the two parities as half-spin modules (Mukai; Golyshev–Lunts–Orlov) `[memory]`.
 
-**Not done.**
+**Not done** (all three done in §8.17).
 - Ranks of `Λ^{even}`, `Λ^{odd}` (8 each) as an augmentation statement.
 - The Mukai pairing on `Λ^{even}` and the `Spin(4, 4)` action.
 - `ε(λ₋₁z)` as the Euler factor at `X = 1` for every finite-rank `z` (here genus one and two).
 
 **Next (proposal, not agreed).** P5 (ζ-values), Home (§8.12); with the owner's leave to import
 Hub, `eulerFactor_standard_sk` at `χ₁₀`.
+
+### 8.17 ζ-values, a home for the λ-ring lemmas, and the half-spin points (6 Dec 2026)
+
+The owner asked on 6 Dec 2026 for P5 (the ζ-value bridge), Home (the reusable λ-ring file) and
+the three Not-done points of §8.16.
+
+**Scan (6 Dec 2026, listed).**
+- Mathlib: `riemannZeta_zero`, `riemannZeta_neg_nat_eq_bernoulli`, `riemannZeta_neg_three`,
+  `riemannZeta_neg_five` (`LSeries/HurwitzZetaValues.lean`; no `ζ(−1)` or `ζ(−7)` lemma there);
+  `EisensteinSeries.E_qExpansion_coeff`, coefficient `−(2k/B_k)σ_{k−1}(n)`;
+  `E₄_qExpansion_coeff_one` (`LevelOne/DimensionFormula.lean`).
+- TauCeti: `bernoulli_eight` (`NumberTheory/Bernoulli/Values.lean`);
+  `representationNumber_typeE₈RootLattice_two_mul`, `r_{E₈}(2m) = 240σ₃(m)`, from `Θ_{E₈} = E₄`
+  (`ModularForms/ThetaSeries/E8.lean`). octo: no E₈ root count in Mathlib (Cartan matrices only).
+- TauCeti `RingTheory/LambdaRing/` (listed: `Adams`, `Basic`, `Binomial`, `Gamma`,
+  `LocallyConstant`, `MonoidAlgebra`): `ofClosure`, `IsLambdaSubring`, `lineMonomialMapDomain`
+  (into `ℤ[N]` only), `binomial`. No line-generated notion, no λ-map from lines into a general
+  λ-ring, no equaliser λ-subring (grep `eqLocus`: no hits).
+- Corpus: importers of `ComplexProjectiveK`, `ProjectiveK`, `QuaternionicK`, `GenusTwoLambda`,
+  `ParityLambda` are S73 files only, so the generic lemmas could move without touching other
+  sessions. S41 has `pf_act` but no polar `pfPair_act` (only under `IsSp`).
+
+**P5: `S73/ZetaBridge.lean`.**
+- `m_one_mul_zeta`, `m_two_mul_zeta`, `m_four_mul_zeta`: **`m(1)ζ(0) = −1`, `m(2)ζ(−1) = −1`,
+  `m(4)ζ(−3) = 2`**, so `m(1) = −1/ζ(0)`, `m(2) = −1/ζ(−1)`, `m(4) = 2/ζ(−3)`
+  (`m_one_eq`, `m_two_eq`, `m_four_eq`); also `m(4)ζ(−7) = 1`. `zeta_neg_one`, `zeta_neg_seven`
+  from `B₂ = 1/6`, `B₈ = −1/30`.
+- `zeta_one_sub_of_even`, `ζ(1 − k) = −B_k/k`; **`E_coeff_eq_two_div_zeta`: the `qⁿ`-coefficient
+  of `E_k` is `(2/ζ(1 − k))σ_{k−1}(n)`** for even `k ≥ 4`, `n ≥ 1`. In Lean `x/0 = 0`, so the
+  identity needs no `B_k ≠ 0`.
+- `m_four_eq_E₄_coeff_one`: `m(4)` is the `q`-coefficient of `E₄`; `m_four_eq_roots_E₈`:
+  **`m(4) = r_{E₈}(2) = 240`**, the roots of `E₈`, through TauCeti's `Θ_{E₈} = E₄`.
+- `m(3) = 56` is not of this form, and §8.9 shows `1/56` is not attained: the `ζ`-reading is
+  special to Hopf invariant one.
+
+**Home: `TauTrack/LambdaRing/Lines.lean`** (namespace `TauTrack.LambdaRing`).
+- Moved from S73: `IsLineGenerating` with `adams_adams`, `adams_mul`, `adamsRingHom`,
+  `isLineGenerating_lineMonomial` (from `ComplexProjectiveK`); `totalSeries_mul`, `isLine_inv`,
+  `isLambdaIdeal_span_mul`, `isLambdaIdeal_span_pow`, `IsLineGenerating.quotient` (from
+  `ProjectiveK`); the sums of lines (from `ParityLambda`); `lambda_two_add`,
+  `lambda_succ_add_of_isLine` (from `GenusTwoLambda`). The S73 files import it; names are
+  unchanged except for the namespace.
+- New: `IsLineGenerating.lambda_mul`, `λᵏ(ℓz) = ℓᵏλᵏz`; **`IsLineGenerating.lambdaHom`: a ring
+  map sending the generating lines to lines is a λ-map**, with `hom_ext`; **`liftLines`: a monoid
+  map `M → R′` into lines extends to a λ-map `ℤ[M] → R′`**; **`isLambdaSubring_eqLocus`: the
+  equaliser of two λ-maps is a λ-subring**, so `fixedSubring σ` is, and for an involution the
+  trace `z + σz` and norm `z·σz` are fixed.
+- `QuaternionicK.isLambdaSubring_fixedConj` is now one line from `isLambdaSubring_fixedSubring`;
+  `ParityLambda.lambda_of_mul` one line from `lambda_mul`.
+
+**Half-spin ranks and the Euler factor at `X = 1`: `S73/HalfSpin.lean`.**
+- `rank : ℤ[S] → ℤ`, `[s] ↦ 1`, is `liftLines` into the binomial structure, so
+  `rank(λᵏz) = C(rank z, k)`. **`rank_evenPart_spinor`, `rank_oddPart_spinor`: both halves have
+  rank 8.** `rank_supertrace`, `rank_trace`: ranks `0` and `2ⁿ`, so each half has `2ⁿ⁻¹`.
+- `coeff_eulerFactor`: the `Xᵏ`-coefficient is `(−1)ᵏε(λᵏz)`. For `z` of λ-dimension `≤ n`
+  (`LambdaDimLE`, witnessed by sums of lines) the Euler factor is a polynomial
+  (`eulerFactor_eq_trunc`), and **`eval_one_eulerFactor`: its value at `X = 1` is `ε(λ₋₁z)`**.
+  For lines, `∏(1 − ℓᵢ)`; for genus two, `(1 − a)(1 − a′)(1 − b)(1 − b′)`.
+
+**The Mukai pairing: `S73/MukaiPairing.lean`.**
+- `EvenForms R = R × Λ²R⁴ × R`, `mukai (r, a, s) (r′, a′, s′) = a ∧ a′ − rs′ − sr′`: symmetric,
+  even (`⟨x, x⟩ = 2(Pf a − rs)`).
+- `pfPair_act`, `(Λ²g a) ∧ (Λ²g b) = det g (a ∧ b)`; **`mukai_actEven`: `GL₄` acts by
+  similitudes with multiplier `det g`**, `SL₄` by isometries.
+- **`bField` and `betaField` are isometries** (`mukai_bField`, `mukai_betaField`), additive in
+  `B` (`bField_add`, `betaField_add`); `bField B` is the wedge product with `e^B = (1, B, Pf B)`
+  (`bField_eq_mulEven`, `expB_add`), and `e^B` is null (`mukai_expB_self`).
+- **`hypE`, `hypF`, `mukai_hypE_hypF`, `eq_sum_hyp`: a hyperbolic basis, so the lattice is `U⁴`**,
+  even unimodular of signature `(4, 4)`.
+
+**Reading.**
+- *Hopf invariant one and ζ.* The three groups `ℤ/2, ℤ/12, ℤ/240` of §8.9 are read from `ζ` at
+  `0, −1, −3`. The last, `240 = 2/ζ(−3)`, is the `E₄` coefficient and the root count of `E₈`: the
+  octonionic Hopf map, the Eisenstein table (S55) and the `E₈` base meet at one number.
+- *Twisting in three guises.* `λ_t(ℓz) = λ_{ℓt}(z)` in K-theory (§8.11), the sign line as
+  `(−1)^F` (§8.16), and the B-field `e^B ∧` on `Λ^{even}`: tensoring the Mukai vector by a line
+  bundle multiplies by `ch(L) = e^{c₁(L)}`.
+- *The half-spin module of genus two.* `Λ^{even}V` has rank 8 and carries the Mukai form `U⁴`;
+  `gl₄ ⊕ Λ² ⊕ Λ²^∨` (dimension `16 + 6 + 6 = 28`) acts infinitesimally, the Lie algebra of
+  `Spin(4, 4)`.
+
+**Links that reached classical results.**
+- `ζ(1 − k) = −B_k/k` (Euler) and the Eisenstein coefficients `−(2k/B_k)σ_{k−1}(n)`; `Θ_{E₈} = E₄`
+  (Hecke, Witt; Serre VII §6); Adams' image of `J`: orders `24` and `240` in `π₃ˢ` and `π₇ˢ`,
+  denominators of `B₂ₛ/4s`, with `m(2) = 12` the complex e-invariant `[memory]`.
+- Mukai (1987): `H^{even}(A, ℤ)` of an abelian surface with the Mukai pairing is `U⁴`, and
+  `e^{c₁(L)}` acts isometrically `[memory]`. Chevalley's spinor pairing on `Λ^{even}`, B-fields
+  in generalized geometry (Hitchin 2003, Gualtieri 2004) `[memory]`.
+- The augmentation of a λ-ring is a λ-map to the binomial structure, and `Λ^•` of rank `n` has
+  Euler characteristic `0` (classical).
+
+**Not done.**
+- That `actEven`, `bField`, `betaField` generate `Spin(4, 4)`, and the double cover itself.
+- `χ(Λ²g) = λ²χ(g)` for a general `g` (§8.15).
+- `eulerFactor_standard_sk` at `χ₁₀` (needs the owner's leave to import Hub).
+
+**Next (proposal, not agreed).** Promote `TauTrack/LambdaRing/Lines.lean` (GOAL-PROMOTION:
+re-derived and reusable); the Mukai pairing on the Néron–Severi part (`H^{1,1} ∩ H²(A, ℤ)` with
+`e^{NS}`) for `E_i × E_i`, where the four curves give `NS` of rank 4.
+

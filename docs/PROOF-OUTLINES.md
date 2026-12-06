@@ -7642,6 +7642,33 @@ Done in Lean: all of the above, named in STRUCTURES 1.61.
 
 Done in Lean: all of the above, named in STRUCTURES 1.62.
 
+## S73 round 4: ζ-values, the λ-ring home, half-spin ranks, the Mukai form (6 Dec 2026)
+
+`S73/ZetaBridge.lean`, `TauTrack/LambdaRing/Lines.lean`, `S73/HalfSpin.lean`,
+`S73/MukaiPairing.lean`; S73-PLAN §8.17, STRUCTURES 1.63–1.64.
+
+1. **ζ-values.** `ζ(−j) = (−1)ʲB_{j+1}/(j + 1)` (Mathlib). For even `k = j + 1`, `j` is odd, so
+   `ζ(1 − k) = −B_k/k`. Then `−(2k/B_k) = 2/(−B_k/k)` as a field identity, also when `B_k = 0`
+   (`x/0 = 0`). `m(r)` by `norm_num`; `ζ(−1)`, `ζ(−7)` from `B₂`, `B₈`.
+2. **Roots of `E₈`.** TauCeti's `r_{E₈}(2m) = 240σ₃(m)` at `m = 1`, `σ₃(1) = 1`.
+3. **Line-generated rings.** Every element is in the additive closure of the lines, so each
+   statement reduces by `AddSubgroup.closure_induction` to lines, where `λ_t(ℓ) = 1 + ℓt`.
+4. **λ-maps from lines.** TauCeti's `ofClosure`: a ring map matching `λ_t` on a generating set is
+   a λ-map. On a line `l`, `map f (1 + lt) = 1 + f(l)t = λ_t(f l)` since `f l` is a line.
+5. **Equalisers.** `f(λⁿz) = λⁿ(fz) = λⁿ(gz) = g(λⁿz)`.
+6. **Rank.** `liftLines (1 : S →* ℤ)` into the binomial structure (`1` is a line there); so
+   `rank(λᵏz) = C(rank z, k)`; for `V` of rank 4: `1 + 6 + 1` and `4 + 4`. The supertrace has
+   rank `Σ(−1)ᵏC(n, k) = 0`.
+7. **Euler factor at `1`.** `coeff_k = (−1)ᵏε(λᵏz)` (coefficients of `map ε ∘ rescale (−1)`);
+   zero above `n`, so the series is `trunc (n + 1)`, and `eval 1` is the coefficient sum. For
+   lines, `sum_pow_mul_lambda_sum_lines` at `c = −1`, then `ε`.
+8. **Mukai.** `pfPair_act` is the polarisation of `pf_act` (`pf_add`). Every identity on
+   `EvenForms` is coordinate algebra: unfold `pf`, `pfPair`, then `ring`. For the B-field the key
+   terms are `pfPair B B = 2 Pf B` and symmetry of `pfPair`. The hyperbolic basis:
+   `fin_cases` on both indices and `simp`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.63–1.64.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

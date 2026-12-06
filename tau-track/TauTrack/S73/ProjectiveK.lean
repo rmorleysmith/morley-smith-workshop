@@ -6,7 +6,8 @@ import Mathlib.RingTheory.AdjoinRoot
 
 S73 (`docs/S73-PLAN.md` §8.11), proposal (A‴) of §8.10.
 
-* **Twisting by a line** (`IsLineGenerating.totalSeries_mul`). In a line-generated pre-λ ring,
+* **Twisting by a line** (`IsLineGenerating.totalSeries_mul`; this and the λ-ideal lemmas are
+  in `TauTrack/LambdaRing/Lines.lean` since §8.17). In a line-generated pre-λ ring,
   multiplying by a generating line `ℓ` rescales the variable of the total operation:
   `λ_t(ℓ z) = λ_{ℓt}(z)`.
 * **`(ℓ − 1)ᴺ` generates a λ-ideal** (`isLambdaIdeal_span_mul`, `isLambdaIdeal_span_pow`). If
@@ -47,118 +48,11 @@ namespace TauTrack.S73.ProjectiveK
 
 open TauCeti PreLambdaStructure PowerSeries MonoidAlgebra
 open TauTrack.S73.HopfEInvariant
-open TauTrack.S73.ComplexProjectiveK (IsLineGenerating RL L of_ofAdd isLineGenerating_lineMonomial)
+open TauTrack.S73.ComplexProjectiveK (RL L of_ofAdd)
+open TauTrack.LambdaRing
 
 noncomputable section
 
-/-! ## Twisting by a line, and powers of `ℓ − 1` -/
-
-section Twist
-
-variable {R : Type*} [CommRing R] {Λ : PreLambdaStructure R} {s : Set R}
-
-/-- **`λ_t(ℓ z) = λ_{ℓt}(z)`** for a generating line `ℓ`. -/
-theorem _root_.TauTrack.S73.ComplexProjectiveK.IsLineGenerating.totalSeries_mul
-    (h : IsLineGenerating Λ s) {ℓ : R} (hℓ : ℓ ∈ s) (z : R) :
-    Λ.totalSeries (ℓ * z) = rescale ℓ (Λ.totalSeries z) := by
-  induction h.mem_closure z using AddSubgroup.closure_induction with
-  | mem a ha =>
-    rw [(h.isLine _ (h.mul_mem ℓ hℓ a ha)).totalSeries_eq, (h.isLine a ha).totalSeries_eq]
-    ext n
-    rcases n with _ | _ | n <;> simp [coeff_one, coeff_C_mul, coeff_X, mul_comm]
-  | zero => rw [mul_zero, totalSeries_zero, map_one]
-  | add a b _ _ ha hb => rw [mul_add, totalSeries_add, totalSeries_add, ha, hb, map_mul]
-  | neg a _ ha =>
-    rw [mul_neg]
-    apply (Λ.isUnit_totalSeries (ℓ * a)).mul_left_inj.1
-    rw [totalSeries_neg_mul, ha, ← map_mul, totalSeries_neg_mul, map_one]
-
-/-- `ℓ` is a unit and a generating line: its inverse is a line. -/
-theorem _root_.TauTrack.S73.ComplexProjectiveK.IsLineGenerating.isLine_inv
-    (h : IsLineGenerating Λ s) (h1 : Λ.IsLine 1) {ℓ ℓ' : R} (hℓ : ℓ ∈ s) (hinv : ℓ * ℓ' = 1) :
-    Λ.IsLine ℓ' := by
-  have ht := h.totalSeries_mul hℓ ℓ'
-  rw [hinv, h1.totalSeries_eq] at ht
-  have ht' := congrArg (rescale ℓ') ht
-  rw [rescale_rescale, hinv, rescale_one, RingHom.id_apply] at ht'
-  rw [isLine_iff_totalSeries, ← ht']
-  simp only [map_one, one_mul, map_add, rescale_X]
-
-variable {ℓ : R}
-
-/-- **If `I` is a λ-ideal, so is `(ℓ − 1) I`**, when multiplying by `ℓ` rescales `λ_t`. -/
-theorem isLambdaIdeal_span_mul
-    (htw : ∀ z, Λ.totalSeries (ℓ * z) = rescale ℓ (Λ.totalSeries z)) {I : Ideal R}
-    (hI : Λ.IsLambdaIdeal I) : Λ.IsLambdaIdeal (Ideal.span {ℓ - 1} * I) := by
-  intro n hn y hy
-  obtain ⟨z, hz, rfl⟩ := Ideal.mem_span_singleton_mul.1 hy
-  set J := Ideal.span {ℓ - 1} * I
-  set π := Ideal.Quotient.mk J
-  -- `λ_{ℓt}(z) ≡ λ_t(z)`: the `k`-th coefficients differ by `(ℓᵏ − 1) λᵏ z ∈ (ℓ − 1) I`
-  have hres : PowerSeries.map π (rescale ℓ (Λ.totalSeries z)) =
-      PowerSeries.map π (Λ.totalSeries z) := by
-    ext k
-    rw [PowerSeries.coeff_map, PowerSeries.coeff_map, coeff_rescale, coeff_totalSeries]
-    rcases Nat.eq_zero_or_pos k with rfl | hk
-    · simp
-    · rw [Ideal.Quotient.eq]
-      obtain ⟨c, hc⟩ := sub_one_dvd_pow_sub_one ℓ k
-      have hsplit : ℓ ^ k * Λ.lambda k z - Λ.lambda k z = (ℓ - 1) * (c * Λ.lambda k z) := by
-        rw [← mul_assoc, ← hc]
-        ring
-      rw [hsplit]
-      exact Ideal.mul_mem_mul (Ideal.mem_span_singleton_self _)
-        (I.mul_mem_left c (hI hk.ne' z hz))
-  have hsum : Λ.totalSeries ((ℓ - 1) * z) * Λ.totalSeries z = rescale ℓ (Λ.totalSeries z) := by
-    rw [← totalSeries_add, ← htw]
-    congr 1
-    ring
-  have hone : PowerSeries.map π (Λ.totalSeries ((ℓ - 1) * z)) = 1 := by
-    have hu : IsUnit (PowerSeries.map π (Λ.totalSeries z)) := (Λ.isUnit_totalSeries z).map _
-    apply hu.mul_left_inj.1
-    rw [← map_mul, hsum, hres, one_mul]
-  have h := congrArg (PowerSeries.coeff n) hone
-  rw [PowerSeries.coeff_map, coeff_totalSeries, PowerSeries.coeff_one] at h
-  simp only [hn, ↓reduceIte] at h
-  exact Ideal.Quotient.eq_zero_iff_mem.1 h
-
-/-- **`(ℓ − 1)ᴺ` generates a λ-ideal** for every `N`. -/
-theorem isLambdaIdeal_span_pow
-    (htw : ∀ z, Λ.totalSeries (ℓ * z) = rescale ℓ (Λ.totalSeries z)) (N : ℕ) :
-    Λ.IsLambdaIdeal (Ideal.span {(ℓ - 1) ^ N}) := by
-  induction N with
-  | zero =>
-    rw [pow_zero, Ideal.span_singleton_one]
-    exact Λ.isLambdaIdeal_top
-  | succ N ih =>
-    rw [pow_succ', ← Ideal.span_singleton_mul_span_singleton]
-    exact isLambdaIdeal_span_mul htw ih
-
-/-- A line-generated structure descends to the quotient by a λ-ideal. -/
-theorem _root_.TauTrack.S73.ComplexProjectiveK.IsLineGenerating.quotient
-    (h : IsLineGenerating Λ s) {I : Ideal R} (hI : Λ.IsLambdaIdeal I) :
-    IsLineGenerating (Λ.quotient I hI) (Ideal.Quotient.mk I '' s) where
-  closure_eq := by
-    rw [eq_top_iff]
-    rintro z -
-    obtain ⟨y, rfl⟩ := Ideal.Quotient.mk_surjective z
-    induction h.mem_closure y using AddSubgroup.closure_induction with
-    | mem a ha => exact AddSubgroup.subset_closure ⟨a, ha, rfl⟩
-    | zero => simp
-    | add a b _ _ ha hb =>
-      rw [map_add]
-      exact add_mem ha hb
-    | neg a _ ha =>
-      rw [map_neg]
-      exact neg_mem ha
-  isLine := by
-    rintro _ ⟨a, ha, rfl⟩
-    exact (Λ.quotientMk I hI).map_isLine (h.isLine a ha)
-  mul_mem := by
-    rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
-    exact ⟨a * b, h.mul_mem a ha b hb, map_mul _ _ _⟩
-
-end Twist
 
 /-! ## `K(ℂPⁿ) = ℤ[L]/((L − 1)^{n+1})` -/
 

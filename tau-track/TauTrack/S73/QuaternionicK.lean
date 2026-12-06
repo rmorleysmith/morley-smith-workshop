@@ -40,7 +40,8 @@ namespace TauTrack.S73.QuaternionicK
 
 open TauCeti PreLambdaStructure PowerSeries MonoidAlgebra
 open TauTrack.S73.HopfEInvariant
-open TauTrack.S73.ComplexProjectiveK (IsLineGenerating RL L)
+open TauTrack.S73.ComplexProjectiveK (RL L)
+open TauTrack.LambdaRing
 open TauTrack.S73.ProjectiveK (KP lam u x u_eq x_pow_succ mk_of isLineGenerating_KP u_mem
   isLine_u_pow isLine_one adams_u adamsRingHom adamsRingHom_apply idealP basisP coord_x_pow g
   g_monic gen_two_rec one_add_pow_eq)
@@ -464,10 +465,8 @@ def fixedConj (m : ℕ) : Subring (KP m) := (conj m).eqLocus (RingHom.id _)
 theorem mem_fixedConj {z : KP m} : z ∈ fixedConj m ↔ conj m z = z := Iff.rfl
 
 /-- **The conjugation-invariant classes form a λ-subring.** -/
-theorem isLambdaSubring_fixedConj : (lam m).IsLambdaSubring (fixedConj m) := by
-  intro i z hz
-  rw [mem_fixedConj] at hz ⊢
-  rw [← conjHom_apply, PreLambdaHom.map_lambda, conjHom_apply, hz]
+theorem isLambdaSubring_fixedConj : (lam m).IsLambdaSubring (fixedConj m) :=
+  isLambdaSubring_fixedSubring (conjHom m)
 
 theorem conj_ofAdjH (w : AdjoinRoot (g n)) : conj _ (ofAdjH n w) = ofAdjH n w := by
   obtain ⟨p, rfl⟩ := AdjoinRoot.mk_surjective w

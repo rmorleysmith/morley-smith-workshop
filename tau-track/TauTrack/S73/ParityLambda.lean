@@ -8,7 +8,7 @@ S73-PLAN §8.16, proposal P4 of §8.12. The parity operator of S49 acts on `ΛV`
 `Λᵏ`. In a λ-ring it is the twist by the line `[−1]`, its supertrace is `λ₋₁`, and on `K(ℂPᵐ)`
 complex conjugation acts on the associated graded by the same sign.
 
-**Lines in any pre-λ-ring.**
+**Lines in any pre-λ-ring** (in `TauTrack/LambdaRing/Lines.lean` since §8.17).
 * `totalSeries_sum_lines`: `λ_t(Σ ℓᵢ) = ∏(1 + ℓᵢt)`, a polynomial; `lambda_sum_lines_eq_zero`:
   `λᵏ` of `n` lines vanishes for `k > n`.
 * `sum_pow_mul_lambda_sum_lines`: **`Σ_k cᵏ λᵏ(Σ ℓᵢ) = ∏(1 + cℓᵢ)`**. At `c = −1` this is the
@@ -46,66 +46,9 @@ Lefschetz decomposition of `H*` of an abelian surface, and the action of conjuga
 
 open PowerSeries TauCeti TauCeti.PreLambdaStructure
 open MonoidAlgebra (of single of_apply)
-open TauTrack.S73.LambdaH2 TauTrack.S73.GenusTwoLambda
+open TauTrack.S73.LambdaH2 TauTrack.S73.GenusTwoLambda TauTrack.LambdaRing
 
 namespace TauTrack.S73.ParityLambda
-
-/-! ## Sums of lines in a pre-λ-ring -/
-
-section Lines
-
-variable {R : Type*} [CommRing R] (L : PreLambdaStructure R) {ι : Type*}
-
-theorem natDegree_one_add_C_mul_X_le (r : R) :
-    (1 + Polynomial.C r * Polynomial.X).natDegree ≤ 1 := by
-  have h := Polynomial.natDegree_linear_le (a := r) (b := (1 : R))
-  rwa [Polynomial.C_1, add_comm] at h
-
-theorem natDegree_prod_one_add_le (s : Finset ι) (ℓ : ι → R) :
-    (∏ i ∈ s, (1 + Polynomial.C (ℓ i) * Polynomial.X)).natDegree ≤ s.card := by
-  refine (Polynomial.natDegree_prod_le s _).trans ?_
-  refine (Finset.sum_le_sum fun i _ => natDegree_one_add_C_mul_X_le (ℓ i)).trans ?_
-  simp
-
-/-- **`λ_t(Σ ℓᵢ) = ∏(1 + ℓᵢt)`** for lines `ℓᵢ`. -/
-theorem totalSeries_sum_lines (s : Finset ι) (ℓ : ι → R) (h : ∀ i ∈ s, L.IsLine (ℓ i)) :
-    L.totalSeries (∑ i ∈ s, ℓ i) =
-      ((∏ i ∈ s, (1 + Polynomial.C (ℓ i) * Polynomial.X) : Polynomial R) : R⟦X⟧) := by
-  rw [L.totalSeries_sum, ← Polynomial.coeToPowerSeries.ringHom_apply, map_prod]
-  refine Finset.prod_congr rfl fun i hi => ?_
-  rw [(h i hi).totalSeries_eq, Polynomial.coeToPowerSeries.ringHom_apply]
-  simp
-
-theorem lambda_sum_lines (s : Finset ι) (ℓ : ι → R) (h : ∀ i ∈ s, L.IsLine (ℓ i)) (k : ℕ) :
-    L.lambda k (∑ i ∈ s, ℓ i) =
-      (∏ i ∈ s, (1 + Polynomial.C (ℓ i) * Polynomial.X)).coeff k := by
-  rw [← L.coeff_totalSeries, totalSeries_sum_lines L s ℓ h, Polynomial.coeff_coe]
-
-/-- **Rank**: `λᵏ` of a sum of `n` lines vanishes for `k > n`. -/
-theorem lambda_sum_lines_eq_zero (s : Finset ι) (ℓ : ι → R) (h : ∀ i ∈ s, L.IsLine (ℓ i))
-    {k : ℕ} (hk : s.card < k) : L.lambda k (∑ i ∈ s, ℓ i) = 0 := by
-  rw [lambda_sum_lines L s ℓ h]
-  exact Polynomial.coeff_eq_zero_of_natDegree_lt ((natDegree_prod_one_add_le s ℓ).trans_lt hk)
-
-/-- **`Σ_k cᵏ λᵏ(Σ ℓᵢ) = ∏(1 + cℓᵢ)`**: at `c = −1` the supertrace, at `c = 1` the trace. -/
-theorem sum_pow_mul_lambda_sum_lines (s : Finset ι) (ℓ : ι → R) (h : ∀ i ∈ s, L.IsLine (ℓ i))
-    (c : R) :
-    ∑ k ∈ Finset.range (s.card + 1), c ^ k * L.lambda k (∑ i ∈ s, ℓ i) =
-      ∏ i ∈ s, (1 + c * ℓ i) := by
-  calc ∑ k ∈ Finset.range (s.card + 1), c ^ k * L.lambda k (∑ i ∈ s, ℓ i)
-      = ∑ k ∈ Finset.range (s.card + 1),
-          (∏ i ∈ s, (1 + Polynomial.C (ℓ i) * Polynomial.X)).coeff k * c ^ k :=
-        Finset.sum_congr rfl fun k _ => by rw [lambda_sum_lines L s ℓ h, mul_comm]
-    _ = (∏ i ∈ s, (1 + Polynomial.C (ℓ i) * Polynomial.X)).eval c :=
-        (Polynomial.eval_eq_sum_range' (Nat.lt_succ_of_le (natDegree_prod_one_add_le s ℓ)) c).symm
-    _ = ∏ i ∈ s, (1 + c * ℓ i) := by
-        rw [Polynomial.eval_prod]
-        refine Finset.prod_congr rfl fun i _ => ?_
-        simp only [Polynomial.eval_add, Polynomial.eval_one, Polynomial.eval_mul,
-          Polynomial.eval_C, Polynomial.eval_X]
-        ring
-
-end Lines
 
 /-! ## The parity is the twist by `[−1]` -/
 
@@ -116,9 +59,7 @@ variable {S : Type*} [CommRing S]
 /-- `λᵏ([r]z) = [rᵏ]λᵏz`: twisting by a line. -/
 theorem lambda_of_mul (r : S) (k : ℕ) (z : MonoidAlgebra ℤ S) :
     (lineMonomial S).lambda k (of ℤ S r * z) = of ℤ S (r ^ k) * (lineMonomial S).lambda k z := by
-  rw [← (lineMonomial S).coeff_totalSeries,
-    (ComplexProjectiveK.isLineGenerating_lineMonomial S).totalSeries_mul ⟨r, rfl⟩ z,
-    coeff_rescale, (lineMonomial S).coeff_totalSeries, map_pow]
+  rw [(isLineGenerating_lineMonomial S).lambda_mul ⟨r, rfl⟩ k z, map_pow]
 
 /-- **`(−1)^F`**: the twist by the sign line acts on `λᵏ` by `[(−1)ᵏ]`. -/
 theorem lambda_neg_one_mul (k : ℕ) (z : MonoidAlgebra ℤ S) :
