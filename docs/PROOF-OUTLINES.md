@@ -8181,6 +8181,32 @@ Done in Lean: all of the above, named in STRUCTURES 1.91.
 
 Done in Lean: all of the above, named in STRUCTURES 1.93.
 
+## S73 round 19: the infinite dyadic model blows up (6 Dec 2026)
+
+`S73/DyadicBlowup.lean`, `S73/DyadicViscous.lean`; S73-PLAN §9.2, STRUCTURES 1.95.
+
+1. **Summability.** Every series is bounded by a geometric one through
+   `Decays.abs_mul_le` (`|a_ia_k| ≤ K²ρ^{i+k}`) and `Summable.of_norm_bounded`; ratios `qρ`,
+   `qλρ²`, `λρ³`, `qκρ`, all `< 1` from `qλρ² < 1`, `1 < q < λ` by `nlinarith`.
+2. **Shift.** `Summable.tsum_eq_zero_add` peels shell `0`; `inflow (j + 1) = λ^j a_j²` (`simp`);
+   `tsum_mul_left`. `X ≤ S`: `2 * X ≤ S + Y` termwise, `Y ≤ S` by `pow_le_pow_right₀`.
+3. **Cauchy–Schwarz.** `Finset.sq_sum_div_le_sum_sq_div` on `range n`, `div_le_iff₀`,
+   `Summable.sum_le_tsum`, then `le_of_tendsto'` on `HasSum.tendsto_sum_nat.pow 2`. The term identity
+   `(q^ja_j)²/(q/λ)^j = (qλ)^ja_j²` by `rw [div_pow, mul_pow]; field_simp; ring` (without the
+   `rw`, `field_simp` leaves `λ^j · λ⁻¹^j`).
+4. **Termwise derivative.** `hasDerivAt_tsum_of_isPreconnected` on `Ioo t₀ T` with explicit
+   `(g := …) (g' := …)` (without them, elaboration times out); bound `derivBound` by cases on `j`
+   and `abs_sub`.
+5. **Lifespan.** `DyadicShell.lifespan_le_of_riccati` on `Ico 0 T ⊆ Ioo t₀ T`.
+6. **Energy.** `∑ a_jF_j = ∑ flux_j − ∑ flux_j` with `flux_j = λ^ja_j²a_{j+1}` summable (`λρ³ < 1`);
+   `IsOpen.is_const_of_deriv_eq_zero`.
+7. **Viscous.** AM-GM `νV ≤ (t/2)V² + ν²/(2t)` from `(tV − ν)²/(2t) ≥ 0`; the comparison
+   `image_le_of_deriv_right_lt_deriv_boundary` with `f = −M`, `B = −M(0)` keeps `M ≥ M(0)`, then
+   `M' ≥ (c/2)M²`. `positivity` does not use hypotheses on variables such as `λ`: give
+   `mul_pos`/`pow_pos` terms instead.
+
+Done in Lean: all of the above, named in STRUCTURES 1.95.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

@@ -2981,6 +2981,32 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *Genus two.* Principal polarisations on `E × E` are unimodular Hermitian `O`-lattices of rank
     two (S73 §8.30, adopted by this session). Their classes are gluings of `O`-lattices.
 
+### 1.95 The infinite dyadic model blows up by a Riccati inequality for a linear shell moment (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/DyadicBlowup.lean`, `S73/DyadicViscous.lean` (S73-PLAN
+  §9.2): `tsum_field`, `cross_le`, `sq_tsum_le`, `sq_moment_le`, `riccati_ineq`, `hasDerivAt_moment`,
+  `lifespan_le`, `energy_const`, `riccati_visc`, `lifespan_le_of_riccati_sub`, `lifespan_le_visc`,
+  `weights_witness`.
+- **Statement.**
+  - For `a_j' = λ^{j−1}a_{j−1}² − λ^ja_ja_{j+1}` and `1 < q < λ`: `H = ∑ q^ja_j` satisfies
+    `H' ≥ (q − 1)∑(qλ)^ja_j² ≥ (q − 1)(1 − q/λ)H²` along every solution with `|a_j| ≤ Kρ^j`,
+    `qλρ² < 1`; hence such a solution with `H(0) > 0` lives at most `1/((q − 1)(1 − q/λ)H(0))`,
+    while its energy is constant.
+  - With dissipation `νκ^ja_j`, `qκ² < λ`, the same holds for large `H(0)` with lifespan
+    `4/((q − 1)(1 − q/λ)H(0))`.
+- **Classical link.** Katz–Pavlović (2005, including viscous `α < 1/4`), Kiselev–Zlatoš (2005, no
+  positivity), Waleffe (2006), Cheskidov (2008, viscous `α < 1/3`), Jeong–Li (2014). Our link: with
+  `q = λ^β` the Cauchy–Schwarz constant `(1 − λ^{β−1})⁻¹` is the Euler factor of the shell series at
+  `1 − β`, and the proof runs on the shift `λ^{−w}` (energy moving one shell up).
+- **Could parallel.**
+  - *(iii) of S73 §5*: the time `T*` and the profile near it, against the abscissa path `σ(t)` of
+    STRUCTURES 1.93: by Cauchy–Schwarz `H` is finite while some `M_s`, `s > β`, is, so an infinite
+    `H` forces `σ(t) ≤ β`.
+  - *Shift vs derivation*: in the Bell/Witt hub, the shift is the Frobenius-like operator and
+    `D_log` the derivation; here only the shift is needed.
+  - *Physics*: an energy-conserving cascade reaching infinite wavenumber in finite time (anomalous
+    transfer); recorded only as a parallel.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

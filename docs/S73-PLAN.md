@@ -55,6 +55,8 @@ Model `a_j' = λ^{j−1}a_{j−1}² − λ^j a_j a_{j+1}`, truncated at shell `N
 - `energy_const`, `shell_sq_le_energy`: energy is constant along any solution; every shell is bounded by it.
 - `lifespan_le_of_riccati`: `M' ≥ cM²`, `c, M(0) > 0` on `[0,T)` ⇒ `T ≤ 1/(cM(0))`.
 
+**Unblocked 6 Dec 2026: §9.2** (the infinite model, a Riccati inequality for a linear moment).
+
 **What blocked the full statement.** Finite truncations never blow up (bounded energy, finitely many
 shells, so all moments are bounded). Blow-up needs the infinite system: existence of solutions in a
 weighted `ℓ²`, differentiation of the infinite energy sum, and the Katz–Pavlović/Cheskidov estimate that
@@ -3593,3 +3595,67 @@ exponents of discrete scale invariance (Sornette). Our link: the dyadic model's 
 on `{λ^j}`, so its regularity index is an abscissa and its self-similar profiles have complex dimensions.
 
 **Next.** F2.
+
+### 9.2 F2: the infinite dyadic model blows up (6 Dec 2026)
+
+**Library check.** Corpus: only `S73/DyadicShell` (truncated model, `lifespan_le_of_riccati`);
+TauCeti `Analysis/ODE/Gronwall/Power` has lifespan *lower* bounds only (§1). octo/grep: Mathlib's
+`hasDerivAt_tsum_of_isPreconnected` (termwise differentiation on an open interval),
+`Finset.sq_sum_div_le_sum_sq_div` (Cauchy–Schwarz in Sedrakyan's form),
+`image_le_of_deriv_right_lt_deriv_boundary` (ODE comparison). Literature (web, 6 Dec 2026):
+Katz–Pavlović 2005 (blow-up; viscous for `α < 1/4`), Kiselev–Zlatoš 2005 (every non-zero datum,
+no positivity), Waleffe 2006, Cheskidov 2008 (viscous `α < 1/3`), Jeong–Li 2014 (`H^{1/3+δ}`).
+
+**Script** `[script]` (`scripts/numerics/s73_dyadic_riccati.py`, calibration only): `λ = 2`,
+`q = 2^{1/4}`, `a(0) = e₀`; truncations `N = 20, 30, 40` all put energy on the top three shells at
+`t ≈ 1.70`, independent of `N` (blow-up of the infinite model), well inside the proved bound
+`T* ≈ 13.0`.
+
+**Lean** (`S73/DyadicBlowup.lean`, `S73/DyadicViscous.lean`, standard axioms). Weights `1 < q < λ`,
+`ρ > 0`, `qλρ² < 1` (Sobolev reading `q = λ^β`, `ρ = λ^{−s}`, `0 < β < 1`, `s > (β + 1)/2`);
+a *regular solution* on `(t₀, T)` solves the infinite system with `|a_j(t)| ≤ Kρ^j`.
+- `tsum_field`: `H' = ∑ q^j F_j = qS − X` for `H = ∑ q^j a_j`, `S = ∑ (qλ)^j a_j²`,
+  `X = ∑ (qλ)^j a_j a_{j+1}`: the inflow sum is the outflow sum shifted by one shell.
+- `cross_le`: `X ≤ S` (`2a_ja_{j+1} ≤ a_j² + a_{j+1}²` and `qλ ≥ 1`), so `H' ≥ (q − 1) S`.
+- `sq_moment_le`: `(1 − q/λ) H² ≤ S`, Cauchy–Schwarz against `∑ (q/λ)^j` (`sq_tsum_le`, through
+  partial sums).
+- `riccati_ineq`, `hasDerivAt_moment`, **`lifespan_le`**: `T ≤ 1/((q − 1)(1 − q/λ) H(0))` for every
+  regular solution with `H(0) > 0`; `moment_pos`: non-negative non-zero data have `H(0) > 0`.
+- `tsum_mul_field`, `hasDerivAt_energy`, **`energy_const`**: the energy `∑ a_j²` is constant along a
+  regular solution (the flux telescopes to zero at infinity). The blow-up is the cascade, not growth.
+- Viscous model `a_j' = F_j − νκ^ja_j`: `riccati_visc` (`cH² − D ≤ H'`,
+  `c = (q − 1)(1 − q/λ)/2`, `D = ν²/(2(q − 1)(1 − qκ²/λ))`), `lifespan_le_of_riccati_sub` (Riccati
+  with a constant, via Mathlib's ODE comparison), **`lifespan_le_visc`**: if `qκ² < λ` and
+  `cH(0)² > 2D`, then `T ≤ 4/((q − 1)(1 − q/λ) H(0))`. With `κ = λ^{2α}` the condition is
+  `β + 4α < 1`: Katz–Pavlović's range `α < 1/4` for large data; Cheskidov's `α < 1/3` is not reached.
+- `weights_witness`, `viscWeights_witness`: the weight hypotheses hold (`λ = 4`, `q = 2`, `ρ = 1/4`,
+  `κ = 1`).
+
+**Not formalised.** Local existence of regular solutions (classical: Katz–Pavlović for `H^s`; for
+geometric decay, an abstract Cauchy–Kovalevskaya argument). The theorems are a priori bounds on the
+lifespan of any regular solution; the decay class `|a_j| ≤ Kρ^j` must blow up before `T*`, so does
+every `H^s` norm with `s > (β + 1)/2`. Weak solutions past the blow-up, and their anomalous energy
+loss (Cheskidov–Friedlander–Pavlović), are not touched.
+
+**Reading.**
+- No positivity is needed: `H' ≥ (q − 1)S ≥ 0` for every regular solution, as in Kiselev–Zlatoš;
+  the sign of the data only decides whether `H(0) > 0`.
+- In the Dirichlet language of §9.1, `H` is the shell series of `a` (not of `a²`) at `w = −β`, `S` the
+  shell series of `a²` at `w = −(β + 1)`, and the Cauchy–Schwarz constant
+  `(1 − q/λ)⁻¹ = (1 − λ^{β−1})⁻¹` is the Euler factor at `λ` at the point `1 − β`. The lifespan reads
+  `T* = (1 − λ^{β−1})⁻¹ / ((λ^β − 1) H_β(0))`.
+- The engine is the shift `j ↦ j + 1`, which multiplies a shell series by `λ^{−w}`: the transport of
+  energy one shell up. §5 (ii) asked for a `D_log` Leibniz rule; what the proof uses is the shift, the
+  Frobenius-like operator of the shell series, not the derivation.
+
+**§5 test.** The Riccati inequality here comes from three shell series (the linear moment, the
+weighted energy, the Euler factor) and one shift; nothing in it needs the Dirichlet language, but
+the language names the constant. (ii) is answered by "shift, not derivation". The decision on §5 stays
+with (iii).
+
+**Links to classical results.** Katz–Pavlović (2005), Kiselev–Zlatoš (2005), Waleffe (2006),
+Cheskidov (2008), Jeong–Li (2014); Mathlib's termwise differentiation, Sedrakyan's inequality and ODE
+comparison. Our link: the lifespan constant is an Euler factor of the shell series, and the driving
+operator is the shift `λ^{−w}`.
+
+**Next.** F3 (Galerkin energy identity on `T³`), then F4.
