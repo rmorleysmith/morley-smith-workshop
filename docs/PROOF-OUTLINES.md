@@ -7868,6 +7868,39 @@ Done in Lean: all of the above, named in STRUCTURES 1.74.
 
 Done in Lean: all of the above, named in STRUCTURES 1.77.
 
+## S73 round 11: the ratio of the two orbits at `Ω` (6 Dec 2026)
+
+`S73/BolzaThetaRatio.lean`; S73-PLAN §8.24, STRUCTURES 1.78.
+
+1. **Signs.** `e^{πin} = (−1)ⁿ` by `Int.even_or_odd'` and `cexp_eq_of_eq_add`. `sgn n` is
+   `if n % 2 = 0 then 1 else −1`, so the signs compute under `decide`.
+2. **Mod 2.** As in round 10, but for `θ⁴`: the phase `e^{πi a·k}` becomes `e^{4πi a·k} = 1`
+   (`Complex.exp_natCast_mul`).
+3. **Generators.** Round 10's laws to the fourth power (`mul_pow`). Translations: `e^{4iφ}` is
+   `e^{−πiN}` with `N = pa₁² + 2ra₁a₂ + sa₂² + 2pa₁ + 2sa₂` (`push_cast`, `ring` in the exponent).
+   Rotations: `det² = 1` from `det V = ±1`. `J₁`: `((−iτ)^{1/2})⁴ = (−iτ)²` by
+   `Complex.cpow_nat_mul` and `cpow_natCast`, then `−τ²` by `linear_combination` with `I_sq`.
+4. **Composition.** `siegelAction_mul`, `siegelFactor_mul_of_isUnit`, `det_mul`, `push_cast`,
+   `ring`. `εB` is written out as the nested `εmul` of the word, so `cov4_bolza` is the chain of
+   `Cov4.mul` by unfolding.
+5. **At `Ω`.** `det(CΩ + D) = (ω² − 1)/3 = −1` (`linear_combination` with `ω_sq`); `εB_evenZ` by
+   `decide`; `th4_congr` with `σB_evenZ`.
+6. **The split.** `θ₂_split` at `[11; 00]` and `[11; 11]`: `(1 + 1)/4 = 1/2`, `1/2 + 1/2 = 1`
+   (`add_halves`), `Θ[1; d] = Θ[0; d]` (`Θ_add_one`), `Θ[c; 1] = e^{2πic} Θ[c; 0]`
+   (`Θ_one_right`) with `e^{πi} = −1` and `e^{2πi} = 1`.
+7. **Two cases.** `(U² − iX²)(U² + iX²) = U⁴ + X⁴` and `(V² − Y²)(V² + Y²) = V⁴ − Y⁴`
+   (`linear_combination`), then `mul_eq_zero`. `V² = Y²` forces `U² = X²`, so `X⁴ = 0`.
+8. **Sign.** `(P − Q) conj(P + Q) = (|P|² − |Q|²) + 2i Im(PQ̄)` (`Complex.ext`, `simp`, `ring`).
+   Multiply `2(P − Q)² = (1 + i)(P + Q)²` by `conj(P + Q)²` and take imaginary parts:
+   `8(|P|² − |Q|²) Im(PQ̄) = |P + Q|⁴`, impossible when `Im(PQ̄) < 0 < |P|² − |Q|²` (`nlinarith`,
+   after `generalize` on `Im(PQ̄)`). `Im L = 4e^{−πy} sin(π/3)` (`Real.sin_pi_div_three`), and
+   `√3 ≥ 1.732` by `nlinarith` on `Real.sq_sqrt`.
+9. **Table and `χ₁₀`.** Chains of `θv_pB` and `θv_pS` with `linear_combination`. Then
+   `Finset.prod_pow`, `Finset.prod_congr`, `prod_mul_distrib`, and `∏ c_m = −1/16` by
+   `Fin.prod_univ_succ`, `Matrix.cons_val_succ` and `linear_combination` with `I_sq`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.78.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

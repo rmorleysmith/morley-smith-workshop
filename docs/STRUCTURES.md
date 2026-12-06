@@ -2346,8 +2346,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `[00; 00], [00; 10], [00; 01], [10; 01], [01; 10], [11; 00]` and on the four
     `[00; 11], [10; 00], [01; 00], [11; 11]`; the two values differ, so the level sets of `|θ_m(Ω)|`
     are exactly the two orbits.
-  - `[script]`: `θ_m(Ω)⁴/θ₀₀(Ω)⁴` is `±1` on the six and `±i/2` on the four, so the two moduli are
-    in ratio exactly `2^{−1/4}`.
+  - In Lean in 1.78: `θ_m(Ω)⁴/θ₀₀(Ω)⁴` is `±1` on the six and `±i/2` on the four, so the two
+    moduli are in ratio exactly `2^{−1/4}`.
 - **Classical link.** Igusa's theta transformation formula (1964; Mumford, *Tata Lectures on
   Theta I* `[memory]`), here without its eighth root of unity, with Jacobi's inversion as the
   one-variable engine of `J₁`. The octahedral symmetry of Bolza's curve (1887 `[memory]`) on its
@@ -2363,6 +2363,32 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *`χ₁₀` in modulus*: `σ` permutes the even characteristics, so the product of the ten
     `thetaInv_m^{1/2}` is `2¹⁴ det(Im Ω)⁵ |χ₁₀(Ω)|` `[hand]`, the invariant modulus of `χ₁₀` (1.69).
     The same template (`det(Im Ω)^{k/2}|f|`) applies to every Siegel modular form of weight `k`.
+
+### 1.78 The two theta orbits at Bolza's `Ω`: `θ₀₀⁴ = 2i θ[00; 11]⁴` (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/BolzaThetaRatio.lean` (S73-PLAN §8.24): `th4_congr`,
+  `Cov4`, `Cov4.mul`, `cov4_transl`, `cov4_rot`, `cov4_J1`, `cov4_bolza`, `εB_evenZ`,
+  `det_siegelFactor_bolzaSymp`, `θv_pB`, `θv_pS`, `θv_split`, `quartic_two_cases`,
+  `im_mul_conj_neg`, `sq_ne_of_im_neg`, `θv_zero_pow_four`, `θv_pow_four_table`,
+  `thetaAbs_six_four`, `thetaChi10_sq`.
+- **Statement.**
+  - For integer characteristics, `θ[m]⁴(M · Ω) = ±det(CΩ + D)² θ[σ m]⁴(Ω)` for translations,
+    rotations and `J₁`, with explicit signs; signs and factors compose along words.
+  - At Bolza's `Ω`, `θ[00; 00]⁴ = 2i θ[00; 11]⁴`, and `θ_m⁴/θ[00; 00]⁴` is `1` on `[00; 10]`,
+    `[00; 01]`, `[10; 01]`, `[01; 10]`, `−1` on `[11; 00]`, `i/2` on `[10; 00]`, `[01; 00]` and
+    `−i/2` on `[00; 11]`, `[11; 11]`. So `|θ|⁴` on the six is twice `|θ|⁴` on the four.
+  - `(−2⁻¹⁴ ∏ θ_m(Ω)²)² = −2⁻³² θ[00; 00](Ω)⁴⁰`.
+- **Classical link.** Thomae's formula `[memory]` predicts the ratio `1/2` from the branch points
+  (1.77, `[hand]`); our links reach it without Thomae, from the symmetry, the split and one
+  inequality. The fourth-power transformation formula is Igusa's (1964 `[memory]`), with its signs
+  made explicit.
+- **Could parallel.**
+  - *Genus one*: at `τ = i`, `S` gives `θ₂ = θ₄` and Jacobi's identity gives `θ₃⁴ = 2θ₄⁴`
+    `[hand]`: the same shape, symmetry within orbits and one relation across them.
+  - *The split*: the relation across the orbits is `PQ = RS`. The product of the two cross terms
+    equals the product of the two diagonal terms, a quadratic identity of 1.74's split.
+  - *`χ₁₀`*: at a point with a large stabiliser Igusa's product collapses to one theta constant;
+    the other CM points of §8.20's list (`m = 5, 6, 7, 15`) are the next places to look.
 
 ## 2. Index of earlier key facts
 

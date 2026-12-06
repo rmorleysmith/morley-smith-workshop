@@ -2805,7 +2805,81 @@ for the values).
 **Next (proposal, not agreed).**
 - **`θ[00; 00](Ω)⁴ = 2i θ[00; 11](Ω)⁴`** in Lean: by the split it is `(P + Q)⁴ = 2i(P − Q)⁴`, an
   identity between CM theta values at `2√−2` and `(4 + 2√−2)/3`; or Thomae's formula at Bolza's
-  curve.
+  curve. Taken on 6 Dec 2026: §8.24.
 - `m = 5, 6, 7, 15` over `ℤ[√−m]` (§8.20's third proposal).
 - `Stab(Ω)` on the six branch points, read from `H^{1,0}` (§8.21's third proposal); with it the
   octahedron reading of the orbits.
+
+### 8.24 The ratio 2: `θ[00; 00](Ω)⁴ = 2i θ[00; 11](Ω)⁴` (6 Dec 2026)
+
+The owner chose on 6 Dec 2026 to prove the ratio (the first proposal of §8.23).
+
+**Scan (6 Dec 2026, listed).** octo (Mathlib, local; "Jacobi quartic identity theta3^4 =
+theta2^4 + theta4^4", "Thomae formula theta constants branch points hyperelliptic"):
+`jacobiTheta`, `jacobiTheta_eq_tsum_nat`, `jacobiTheta_T_sq_smul`, `jacobiTheta_eq_jacobiTheta₂`,
+`mdifferentiable_jacobiTheta`; no Jacobi quartic identity and no Thomae formula. §8.23's TauCeti
+and corpus listings stand. The route below needs neither.
+
+**The route.** The stabiliser fixes `θ⁴` within each orbit up to sign, but cannot compare the
+orbits. The split supplies one relation across them: with `P = A₃B₃`, `Q = A₂B₂`, `R = A₂B₃` and
+`S = A₃B₂` (genus-one thetas `A` at `τ₁`, `B` at `τ₂`),
+`θ[00; 00] = P + Q`, `θ[00; 11] = P − Q`, `θ[11; 00] = R + S`, `θ[11; 11] = S − R`, and `PQ = RS`.
+With `θ[11; 00]⁴ = −θ[00; 00]⁴` and `θ[11; 11]⁴ = θ[00; 11]⁴` from the stabiliser this leaves
+`θ[00; 00]⁴ = ±2i θ[00; 11]⁴`, and one inequality fixes the sign.
+
+**`S73/BolzaThetaRatio.lean`.**
+- *Signs.* `sgn`, `cexp_int_mul_pi_I`: `e^{πin} = (−1)ⁿ`.
+- *`θ⁴` mod 2.* **`th4_congr`**: for integer characteristics `θ[m]⁴` depends only on `m mod 2`
+  (the phase `e^{πi a·k}` of `θ₂_add_two_right` has fourth power `1`).
+- *The law for `θ⁴`.* `Cov4 M ε σ`: `θ[m]⁴(M · Ω) = ε(m) det(CΩ + D)² θ[σ m]⁴(Ω)` with `ε`
+  integer valued; **`Cov4.mul`**, with `εmul` and TauCeti's cocycle `siegelFactor_mul_of_isUnit`.
+  `cov4_transl`: `ε = (−1)^{pa₁² + 2ra₁a₂ + sa₂² + 2pa₁ + 2sa₂}`; `cov4_rot`: `ε = 1`,
+  `det² = 1`; `cov4_J1`: `((−iτ)^{1/2})⁴ = −τ²`, so `ε = −1`.
+- *Bolza.* `εB`, `cov4_bolza`; `εB_evenZ` (by `decide`): the signs `1, −1, 1, −1, 1, 1, −1, 1,
+  −1, 1` on `evenChar`; `det_siegelFactor_bolzaSymp`: `det(CΩ + D) = −1`; **`θv_pB`:
+  `θ_i(Ω)⁴ = ε_i θ_{pB i}(Ω)⁴`**; `θv_pS`: `θ_{pS i}(Ω) = θ_i(Ω)` exactly.
+- *The split at four characteristics.* **`θv_split`**: `θ[00; 00] = A₃B₃ + A₂B₂`,
+  `θ[00; 11] = A₃B₃ − A₂B₂`, `θ[11; 00] = A₂B₃ + A₃B₂`, `θ[11; 11] = A₃B₂ − A₂B₃`, with
+  `A₃, A₂ = Θ₀₀, Θ[½; 0]` at `τ₁` and `B₃, B₂` the same at `τ₂`.
+- *Two cases.* **`quartic_two_cases`**: from `U⁴ = −X⁴`, `V⁴ = Y⁴`, `U² − V² = X² − Y²` and
+  `X ≠ 0`, `2Y² = (1 ∓ i)X²`. Here `X, Y, U, V = θ[00; 00], θ[00; 11], θ[11; 00], θ[11; 11]`; the
+  first two relations are `θv_pB` along `0 → 1 → 8` and `9 → 3`, the third is `PQ = RS`.
+- *The sign.* `im_lead`: `Im(4e^{πi(τ₁+τ₂)/4}) = 2√3 e^{−πy} ≥ 0.1721`;
+  **`im_mul_conj_neg`: `Im(A₃B₃ · conj(A₂B₂)) < 0`**, with §8.23's `‖Q − L‖ ≤ 0.0252`,
+  `‖P − 1‖ ≤ 0.1654` and `‖Q‖ ≤ 0.2384`; `normSq_lt`: `|Q| < |P|`; `sq_ne_of_im_neg`: then
+  `2(P − Q)² ≠ (1 + i)(P + Q)²`, since `Im((P − Q)²(P̄ + Q̄)²) = 4(|P|² − |Q|²) Im(PQ̄) < 0`.
+- *Results.* **`θv_zero_pow_four`: `θ[00; 00](Ω)⁴ = 2i θ[00; 11](Ω)⁴`**. **`θv_pow_four_table`**
+  (and `θv_pow_four_eq`): the ten ratios `θ_m⁴/θ[00; 00]⁴` of §8.23's script.
+  **`thetaAbs_six_four`**: `|θ|⁴` on the six is twice `|θ|⁴` on the four.
+  **`thetaChi10_sq`: `(−2⁻¹⁴ ∏ θ_m(Ω)²)² = −2⁻³² θ[00; 00](Ω)⁴⁰`**.
+
+**Script** (`[script]`, mpmath at 40 digits). The signs `εtab` were checked against §8.23's table
+before the Lean (all ten agree); `(−2⁻¹⁴ ∏ θ_m²)²` and `−2⁻³² θ₀₀⁴⁰` agree to `10⁻⁴⁰`.
+
+**Reading.**
+- *Symmetry within orbits, one relation across.* In genus one at `τ = i` the same shape gives
+  `θ₃(i)⁴ = 2θ₄(i)⁴`: `S` gives `θ₂(i) = θ₄(i)`, and Jacobi's `θ₃⁴ = θ₂⁴ + θ₄⁴` gives the `2`
+  `[hand]`. Here the stabiliser plays `S`, and `PQ = RS` from the split plays Jacobi's identity.
+- *Thomae.* The ratio `1/2` that Thomae's formula predicts by hand (§8.23) is now a theorem,
+  without Thomae. The sign `2i` rather than `−2i` is fixed by `Im(PQ̄) < 0`, that is, by `Q`
+  pointing along `e^{πi/3}`.
+- *`χ₁₀`.* At Bolza's point Igusa's ten-fold product collapses to one theta constant:
+  `χ₁₀(Ω)² = −2⁻³² θ₀₀(Ω)⁴⁰` (`[memory]` for Igusa's identification). An exact `θ₀₀(Ω)` would
+  give `χ₁₀(Ω)` exactly.
+
+**Links that reached classical results.**
+- Thomae's formula at Bolza's curve (Thomae 1870 `[memory]`), for the ratio of fourth powers of
+  the two orbits: reached without Thomae, from the transformation law, the split and one sign.
+- The fourth-power theta transformation formula (Igusa 1964 `[memory]`), with its signs explicit
+  for translations, rotations and the partial inversion.
+- Igusa's `χ₁₀ = −2⁻¹⁴ ∏ θ_m²` at Bolza's point, reduced to one theta constant.
+
+**Not done.**
+- The values themselves: `θ[00; 00] = θ[00; 10] = …` as complex numbers (§8.22) are `[script]`;
+  they need the eighth roots of unity of the full law.
+- An exact `θ₀₀(Ω)` (Chowla–Selberg), hence an exact `χ₁₀(Ω)`; Thomae's formula in general.
+
+**Next (proposal, not agreed).**
+- The law for `θ²`, with fourth roots of unity, to prove the equal values within the orbits.
+- `m = 5, 6, 7, 15` over `ℤ[√−m]` (§8.20's third proposal).
+- `Stab(Ω)` on the six branch points, read from `H^{1,0}` (§8.21's third proposal).
