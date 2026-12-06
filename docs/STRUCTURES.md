@@ -2131,7 +2131,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *Dirichlet derivations*: `∂_p` reads ghost components, as `D_log` reads `Λ` from `ζ`.
   - *Central object*: every multiplicative function with Bell series of constant term 1 is
     `arithmeticZeta` of the Witt family of its Bell series (`eq_arithmeticZeta`); for
-    `L(H²/ℚ(i))` by ideals that family's ghost components are the traces of the powers of Frobenius on `H²`.
+    `L(H²/ℚ(i))` by ideals that family's ghost components are the traces of the powers of
+    Frobenius on `H²`.
   - *The parity*: the sign of `[−1]` on `λᵏ` is the parity of S49; purity tracks weight, parity
     tracks degree.
 

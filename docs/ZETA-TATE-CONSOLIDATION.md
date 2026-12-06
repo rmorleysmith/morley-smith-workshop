@@ -126,7 +126,7 @@ correspondence between `Λ`-rings and zeta functions (Grothendieck, Ramachandran
 Classical: Weil (1948) for curves and abelian varieties; that purity is stable under `⊗` and `λᵏ` is the formal
 part of Deligne's weight formalism. Standard axioms throughout.
 
-## 6. T4: the Tate strand, parameterised (done, T4 commit below)
+## 6. T4: the Tate strand, parameterised (done, aa8424d; `E_ρ` and the docs 7bf4ee2)
 
 ### 6.1 One pole theorem
 
