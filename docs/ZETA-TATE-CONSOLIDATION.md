@@ -1055,8 +1055,8 @@ relation (1950), both at the level of prime sides.
      (`orderLE_heckeXi`) with `Ξ_χ(1 − s) = W(χ) conj Ξ_χ(s̄)` (`heckeXi_one_sub`). `ε(χ) = 0` holds when the finite
      conductor is non-trivial (TauCeti's `heckeEpsilon_def`), as for `ψ` (`N𝔣 = 144`). The step missing is to
      **present S69's `ψ` as a `Grossencharacter` of `ℚ(ζ₁₂)`**: an idele class character whose ideal shadow is
-     `psiHom`, built with TauCeti's `compatibility` (Hecke's unit relation) and `exists_grossencharacter_iff_isAlgebraic`.
-     Then `Λ_ψ` and `heckeXi` complete the same Dirichlet series and agree. A second route to order one alone:
+     `psiHom`, built with TauCeti's `compatibility` (Hecke's unit relation) and
+     `exists_grossencharacter_iff_isAlgebraic`. Then `Λ_ψ` and `heckeXi` complete the same Dirichlet series and agree. A second route to order one alone:
      S69's `shimuraFEPair` is a strong `WeakFEPair`, and TauCeti's `IsStrongFEPair.orderLE_Λ` needs `exp(−c u^α)`
      decay of both theta kernels, where S69 proves decay faster than every power (`isBigO_shimuraTheta`).
    - *(b) The zeros in the open strip.* The engine (`zeroSide_eq_of_riesz_conj`, and `F(0), F(1) ≠ 0` for the
