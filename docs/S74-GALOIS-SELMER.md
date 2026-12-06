@@ -595,6 +595,12 @@ characteristic polynomial `X² − ā_q X + q^{w−1}`. It uses `a` only modulo 
   `n • [3 c₁ + c₂]` (resp. `n • [31 c₁ + c₂]`), `0 < n < ℓ`. `ψ` is `ā/d̄` of the lattice (`eq_extChar_of_cycloPow`).
   The statement keeps the `Prop` instance `ContinuousSMul G_{ℚ,S} k(ψ)`, which the inputs imply
   (`NewformRep.continuousSMul_charMod_of_cycloPow`).
+- **(B6) The `ω³` twist** (`exists_lattice_swap`, `NewformRep.exists_eisensteinLattice_swap`,
+  `NewformRep.ribet_H1_line_five_four_three`, `NewformRep.ribet_H1_line_eleven_four_three`). The swapped half of Ribet's
+  lemma applied to the lattice of (B3) gives the other order, `ā = ω³`, `d̄ = 1`. For any `ψ` of `G_{ℚ,S}` with `ψ = ω³`
+  on `G_ℚ`, a lattice `P` of `ρ_f` gives a cocycle `z = extFun σ` whose class spans all of `H¹(G_{ℚ,S}, k(ψ))`, which
+  has `ℓ` elements (§3h's Herbrand bound). The continuity of `k(ψ)` is part of the conclusion, and no ordinary line is
+  used.
 
 The inputs are true for both forms: the S73 congruences hold at `q = ℓ`, so `a_13(5.4.a.a) ≡ 1` and `ā_61 ≡ 1`, and both
 forms are ordinary. The ordinary character is `ω³` on inertia, and `ω³ ≠ 1` there since `ℓ − 1 ∤ 3`. Not in Lean: the

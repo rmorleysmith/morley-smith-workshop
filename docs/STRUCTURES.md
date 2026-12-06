@@ -1465,7 +1465,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   equivalent to `ρ̄^{ss} ≅ 1 ⊕ ω^{w−1}` on all of `G_ℚ` (Chebotarev in both directions, `residualFrob_iff`). Brauer–Nesbitt
   gives a stable line, the walk gives a lattice with diagonal `(1, ω^{w−1})` in either order, and its swapped half fixes
   the order (`exists_lattice`). Every hypothesis (open congruence subgroups, unramified, span, ordinary line) moves along
-  a change of lattice.
+  a change of lattice. Both orders come from `ρ_f`: the class of `(1 *; 0 ω³)` spans the strict Selmer line of `ω⁻³`,
+  and the class of `(ω³ *; 0 1)` spans all of `H¹(ω³)`.
 - **Classical link.** The passage from a non-split extension to `H¹` and the unramified condition away from `ℓN` are
   Ribet (1976) and standard since `[memory]`; see Bellaïche–Chenevier (2009) for higher rank. A link that reached a
   classical result: the Frobenius criterion plus FL and Herbrand gives the necessity half of Billerey–Menares' Theorem 1

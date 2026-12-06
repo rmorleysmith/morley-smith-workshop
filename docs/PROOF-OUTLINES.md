@@ -8024,7 +8024,16 @@ Done in Lean: all of the above, named in STRUCTURES 1.69.
     pushed by `ZMod.castHom`; `ψ = extChar …` by `resS_surjective` and `eq_inv_of_mul_eq_one_right`
     (`eq_extChar_of_cycloPow`); `obtain rfl` substitutes `ψ`, and the §3j (L7) theorem finishes with the composed
     lattice `P Q`.
+69. **The `ω³` twist from `NewformRep`** (`exists_lattice_swap`, `NewformRep.ribet_H1_line_five_four_three`). Apply
+    the second half of `ribet_lemma_both` to the lattice of (67): diagonal `(χ, 1)`. In the examples,
+    `eq_extChar_of_cycloPow_swap` (`inv_one`, `mul_one`), `obtain rfl`, then `continuousSMul_charMod_galRepS`,
+    `ribet_natCard_H1_five_four_three` for `#H¹ = ℓ` and `ribet_class_selmer` for `z`. The relation on `G_ℚ` is
+    `galRepS_resS` backwards. `⟨[z]⟩ = ⊤` by `AddSubgroup.eq_top_of_card_eq`, `Nat.card_zmultiples`,
+    `addOrderOf_eq_prime` with `nsmul_H1_charMod_eq_zero`.
 - Pitfalls:
+  - The coercion `Z1 → H1` needs `ContinuousSMul` in the statement. Without a hypothesis, put it in the conclusion
+    (`∃ _ : ContinuousSMul …, …`); a binder of class type is a local instance for the rest of the statement. When
+    destructuring such a result, name the instance (`obtain ⟨_, -, -, h⟩`): `-` clears it together with `h`.
   - Inside `theorem NewformRep.foo`, the bare name `foo` resolves to the theorem being declared. Call the root
     theorem by its full name (`TauTrack.GaloisSelmer.ribet_class_kummerLine_five_four_nine`).
   - The `11.4.a.a` example hits `maxRecDepth` while matching the `G_S` types (diagnostics: `galoisGroupS`,

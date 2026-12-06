@@ -41,7 +41,9 @@ For `5.4.a.a` mod 13 and `11.4.a.a` mod `(61, √3 − 8)`, the Ribet class of a
 spans the strict Selmer line and is `n • [3 c₁ + c₂]`, resp. `n • [31 c₁ + c₂]`
 (`NewformRep.ribet_class_kummerLine_five_four_nine`,
 `NewformRep.ribet_class_kummerLine_eleven_four_fiftySeven`), from `NewformRep` and the
-congruences of S73 alone.
+congruences of S73 alone. In the other order (`exists_lattice_swap`), the Ribet class of the `ω³`
+twist spans the whole `H¹(G_{ℚ,S}, k(ω³))`, of order `ℓ`
+(`NewformRep.ribet_H1_line_five_four_three`, `NewformRep.ribet_H1_line_eleven_four_three`).
 -/
 
 open NumberField TauCeti TauCeti.RestrictedRamification TauCeti.ContCohomology IsDedekindDomain
@@ -360,6 +362,21 @@ theorem exists_lattice (hϖ : Irreducible ϖ) (ρ : G →* M₂) (χ : G →* k)
       exact ⟨h1, h2.trans (hd g).2, h3.trans (hd g).1⟩
   · exact ⟨P, τ, hP0, hτ, fun g ↦ ⟨(hτc g).1, (hd g).1, (hd g).2⟩⟩
 
+/-- **The Eisenstein lattice, other order**: diagonal `(χ, 1)`. The swapped half of Ribet's lemma
+applied to the lattice of `exists_lattice`. -/
+theorem exists_lattice_swap (hϖ : Irreducible ϖ) (ρ : G →* M₂) (χ : G →* k)
+    (hchar : ∀ g, ((ρ g).map (residue O)).charpoly = (X - 1) * (X - C (χ g)))
+    {b : O} (hb : b ≠ 0) (hspan : ∀ M : M₂, b • M ∈ Submodule.span O (Set.range ρ)) :
+    ∃ (P : M₂) (σ : G →* M₂), P.det ≠ 0 ∧ (∀ g, ρ g * P = P * σ g) ∧
+      ∀ g, ϖ ∣ σ g 1 0 ∧ residue O (σ g 0 0) = χ g ∧ residue O (σ g 1 1) = 1 := by
+  obtain ⟨P, τ, hP, hτ, hτc⟩ := exists_lattice hϖ ρ χ hchar hb hspan
+  obtain ⟨-, ⟨Q, σ, hQ, hσ, hσc, -⟩⟩ := ribet_lemma_both hϖ τ (fun g ↦ (hτc g).1)
+    (mul_ne_zero hb (pow_ne_zero 2 hP)) (fullRank_conj hτ hspan)
+  refine ⟨P * Q, σ, by rw [Matrix.det_mul]; exact mul_ne_zero hP hQ, fun g ↦ ?_, fun g ↦ ?_⟩
+  · rw [← Matrix.mul_assoc, hτ, Matrix.mul_assoc, hσ, Matrix.mul_assoc]
+  · obtain ⟨h1, h2, h3⟩ := hσc g
+    exact ⟨h1, h2.trans (hτc g).2.2, h3.trans (hτc g).2.1⟩
+
 end Lattice
 
 /-! ## Step 4: the cited inputs about `ρ_f` -/
@@ -439,6 +456,30 @@ theorem NewformRep.exists_eisensteinLattice {ϖ : O} {ℓ : ℕ} [Fact ℓ.Prime
     rw [(hdiag _).2.1]
     exact ht
 
+/-- **The Eisenstein lattice of `ρ_f`, other order**: reduction `(ω^{w−1} *; 0 1)`, unramified
+outside `S`, continuous, `b • M` in the span of its image. These are the inputs of the `ω^{w−1}`
+twist (§3h), which needs no ordinary line. -/
+theorem NewformRep.exists_eisensteinLattice_swap {ϖ : O} {ℓ : ℕ} [Fact ℓ.Prime] [CharP k ℓ]
+    {a : ℕ → ℤ} {w : ℕ} {Sf : Finset ℕ} {S : Set (HeightOneSpectrum (𝓞 ℚ))}
+    (R : NewformRep ϖ ℓ a w Sf S) (hϖ : Irreducible ϖ) (hℓ : ℓ ∈ Sf)
+    (ha : ∀ q, q.Prime → q ∉ Sf → (a q : k) = 1 + (q : k) ^ (w - 1)) :
+    ∃ (P : M₂) (ρ' : AbsoluteGaloisGroup ℚ →* M₂), P.det ≠ 0 ∧ (∀ g, R.ρ g * P = P * ρ' g) ∧
+      (∀ g ∈ inertiaOutsideSubgroup ℚ S, ρ' g = 1) ∧
+      (∀ m : O, m ≠ 0 → IsOpen (congrSubgroup ρ' m : Set (AbsoluteGaloisGroup ℚ))) ∧
+      (∀ g, ϖ ∣ ρ' g 1 0 ∧ residue O (ρ' g 0 0) = cycloPow ℚ ℓ k (w - 1) g ∧
+        residue O (ρ' g 1 1) = 1) ∧
+      ∃ b : O, b ≠ 0 ∧ ∀ M : M₂, b • M ∈ Submodule.span O (Set.range ρ') := by
+  obtain ⟨b, hb, hspan⟩ :=
+    exists_smul_mem_span_of_span_eq_top (FractionRing O) R.ρ R.span_eq_top
+  have hchar := charpoly_residue_eq_of_residualFrob (R.isOpen_congrSubgroup ϖ hϖ.ne_zero) hℓ ha
+    R.residualFrob
+  obtain ⟨P, ρ', hP, h, hdiag⟩ :=
+    exists_lattice_swap hϖ R.ρ (cycloPow ℚ ℓ k (w - 1)) hchar hb hspan
+  refine ⟨P, ρ', hP, h, fun g hg ↦ conj_eq_one hP h (R.unramified g hg), fun m hm ↦ ?_, hdiag,
+    b * P.det ^ 2, mul_ne_zero hb (pow_ne_zero 2 hP), fullRank_conj h hspan⟩
+  exact Subgroup.isOpen_mono (congrSubgroup_le_of_conj hP h m)
+    (R.isOpen_congrSubgroup _ (mul_ne_zero hm hP))
+
 end Newform
 
 /-! ## Step 5: the examples from the cited inputs -/
@@ -501,6 +542,20 @@ theorem eq_extChar_of_cycloPow {ℓ : ℕ} [Fact ℓ.Prime] [CharP k ℓ] (hϖ :
     extChar hϖ (galRepS ℚ S ρ hSρ) (dvd_galRepS_one_zero ℚ S hSρ hc) (restrictionS ℚ Ω S g)
   rw [hψ, extChar_galRepS_restrictionS S hϖ ρ hSρ hc, ha, hd, one_mul]
   exact eq_inv_of_mul_eq_one_right (cycloPow_mul_cycloPow_eq_one hjj g)
+
+/-- **The character is `ā/d̄`, other order**: `ψ = ω^j` on `G_ℚ` is `ā/d̄` of a lattice with
+`ā = ω^j`, `d̄ = 1`. -/
+theorem eq_extChar_of_cycloPow_swap {ℓ : ℕ} [Fact ℓ.Prime] [CharP k ℓ] (hϖ : Irreducible ϖ)
+    {ρ : AbsoluteGaloisGroup ℚ →* M₂} (hSρ : ∀ g ∈ inertiaOutsideSubgroup ℚ S, ρ g = 1)
+    (hc : ∀ g, ϖ ∣ ρ g 1 0) {j : ℕ} (ha : ∀ g, residue O (ρ g 0 0) = cycloPow ℚ ℓ k j g)
+    (hd : ∀ g, residue O (ρ g 1 1) = 1) {ψ : G_S →* k}
+    (hψ : ∀ g, ψ (restrictionS ℚ Ω S g) = cycloPow ℚ ℓ k j g) :
+    ψ = extChar hϖ (galRepS ℚ S ρ hSρ) (dvd_galRepS_one_zero ℚ S hSρ hc) := by
+  ext x
+  obtain ⟨g, rfl⟩ := resS_surjective ℚ S x
+  show ψ (restrictionS ℚ Ω S g) =
+    extChar hϖ (galRepS ℚ S ρ hSρ) (dvd_galRepS_one_zero ℚ S hSρ hc) (restrictionS ℚ Ω S g)
+  rw [hψ, extChar_galRepS_restrictionS S hϖ ρ hSρ hc, ha, hd, inv_one, mul_one]
 
 /-- **Witness for the continuity hypothesis of the examples.** For `ψ = ω^{j'}` on `G_ℚ` with
 `(w − 1) + j' = ℓ − 1`, the cited inputs make `k(ψ)` a continuous `G_{ℚ,S}`-module: `ψ` is `ā/d̄`
@@ -604,6 +659,77 @@ theorem NewformRep.ribet_class_kummerLine_eleven_four_fiftySeven [CharP k 61] [F
     c₁ c₂ hc₁ hc₂
   refine ⟨P * Q, σ, by rw [Matrix.det_mul]; exact mul_ne_zero hP hQ, fun g ↦ ?_, rest⟩
   rw [← Matrix.mul_assoc, h, Matrix.mul_assoc, hσ, Matrix.mul_assoc]
+
+/-- **`5.4.a.a`, the `ω³` twist, from the cited inputs.** For `R : NewformRep` of `5.4.a.a` mod 13
+and `ψ` a character of `G_{ℚ,S}` with `ψ = ω³` on `G_ℚ`, some lattice `P O²` of `ρ_f` (the other
+order, `ā = ω³`, `d̄ = 1`) gives a cocycle `z` of `k(ψ)` whose class spans the whole `H¹(G_{ℚ,S},
+k(ψ))`, which has `13` elements. `k(ψ)` is a continuous module, and no ordinary line is needed. -/
+theorem NewformRep.ribet_H1_line_five_four_three [CharP k 13] [Finite k] (hk : Nat.card k = 13)
+    (hS : ∀ v, v ∈ S ↔ natGen v = 5 ∨ natGen v = 13) (hϖ : Irreducible ϖ)
+    (R : NewformRep ϖ 13 TauTrack.S73.FiveFour.newform5 4 {5, 13} S) {ψ : G_S →* k}
+    (hψ : ∀ g, ψ (restrictionS ℚ Ω S g) = cycloPow ℚ 13 k 3 g) :
+    ∃ _ : ContinuousSMul G_S (CharMod ψ), ∃ (P : M₂) (σ : G_S →* M₂), P.det ≠ 0 ∧
+      (∀ g, R.ρ g * P = P * σ (resS ℚ S g)) ∧
+      ∃ z : Z1 G_S (CharMod ψ), z.1 = CharMod.ofFun _ (extFun σ) ∧
+        (z : H1 G_S (CharMod ψ)) ≠ 0 ∧ AddSubgroup.zmultiples (z : H1 G_S (CharMod ψ)) = ⊤ ∧
+        Nat.card (H1 G_S (CharMod ψ)) = 13 := by
+  obtain ⟨P, ρ', hP, h, hSρ, hU, hdiag, b, hb, hspan⟩ :=
+    R.exists_eisensteinLattice_swap hϖ (by simp) fun q hq hqS ↦ by
+      simpa using congrArg (ZMod.castHom (dvd_refl 13) k)
+        (TauTrack.S73.EisensteinGalois.newform5_prime hq fun h ↦ hqS (by simp [h]))
+  have hc : ∀ g, ϖ ∣ ρ' g 1 0 := fun g ↦ (hdiag g).1
+  obtain rfl := eq_extChar_of_cycloPow_swap S hϖ hSρ hc (j := 3) (fun g ↦ (hdiag g).2.1)
+    (fun g ↦ (hdiag g).2.2) hψ
+  have hcS := dvd_galRepS_one_zero ℚ S hSρ hc
+  have inst := continuousSMul_charMod_galRepS ℚ S hϖ hSρ hU hcS
+  obtain ⟨_, -, -, hcard⟩ := ribet_natCard_H1_five_four_three S hk hS hϖ ρ' hSρ hU hc hb (hspan _)
+    (fun g ↦ (hdiag g).2.1) fun g ↦ (hdiag g).2.2
+  obtain ⟨Q, σ, hQ, hσ, -, z, hz, hz0, -⟩ := ribet_class_selmer ℚ S hϖ ρ' hSρ hU hcS hb (hspan _)
+  have := finite_H1_charMod_rat S (finite_of_forall_natGenerator hS)
+    (extChar hϖ (galRepS ℚ S ρ' hSρ) hcS)
+  refine ⟨inst, P * Q, σ, by rw [Matrix.det_mul]; exact mul_ne_zero hP hQ, fun g ↦ ?_, z, hz, hz0,
+    ?_, hcard⟩
+  · rw [← Matrix.mul_assoc, h, Matrix.mul_assoc, ← galRepS_resS ℚ S ρ' hSρ g, hσ,
+      Matrix.mul_assoc]
+  · refine AddSubgroup.eq_top_of_card_eq _ ?_
+    rw [Nat.card_zmultiples, addOrderOf_eq_prime (nsmul_H1_charMod_eq_zero (κ := k) 13 _) hz0,
+      hcard]
+
+/-- **`11.4.a.a`, the `ω³` twist, from the cited inputs.** For `R : NewformRep` of `11.4.a.a` mod
+`(61, √3 − 8)` and `ψ` a character of `G_{ℚ,S}` with `ψ = ω³` on `G_ℚ`, some lattice `P O²` of `ρ_f`
+(the other order, `ā = ω³`, `d̄ = 1`) gives a cocycle `z` of `k(ψ)` whose class spans the whole
+`H¹(G_{ℚ,S}, k(ψ))`, which has `61` elements. `k(ψ)` is a continuous module, and no ordinary line is
+needed. -/
+theorem NewformRep.ribet_H1_line_eleven_four_three [CharP k 61] [Finite k] (hk : Nat.card k = 61)
+    (hS : ∀ v, v ∈ S ↔ natGen v = 11 ∨ natGen v = 61) (hϖ : Irreducible ϖ)
+    (R : NewformRep ϖ 61 TauTrack.S73.EisensteinGalois.a11 4 {11, 61} S) {ψ : G_S →* k}
+    (hψ : ∀ g, ψ (restrictionS ℚ Ω S g) = cycloPow ℚ 61 k 3 g) :
+    ∃ _ : ContinuousSMul G_S (CharMod ψ), ∃ (P : M₂) (σ : G_S →* M₂), P.det ≠ 0 ∧
+      (∀ g, R.ρ g * P = P * σ (resS ℚ S g)) ∧
+      ∃ z : Z1 G_S (CharMod ψ), z.1 = CharMod.ofFun _ (extFun σ) ∧
+        (z : H1 G_S (CharMod ψ)) ≠ 0 ∧ AddSubgroup.zmultiples (z : H1 G_S (CharMod ψ)) = ⊤ ∧
+        Nat.card (H1 G_S (CharMod ψ)) = 61 := by
+  obtain ⟨P, ρ', hP, h, hSρ, hU, hdiag, b, hb, hspan⟩ :=
+    R.exists_eisensteinLattice_swap hϖ (by simp) fun q hq hqS ↦ by
+      simpa using congrArg (ZMod.castHom (dvd_refl 61) k)
+        (TauTrack.S73.EisensteinGalois.a11_prime hq fun h ↦ hqS (by simp [h]))
+  have hc : ∀ g, ϖ ∣ ρ' g 1 0 := fun g ↦ (hdiag g).1
+  obtain rfl := eq_extChar_of_cycloPow_swap S hϖ hSρ hc (j := 3) (fun g ↦ (hdiag g).2.1)
+    (fun g ↦ (hdiag g).2.2) hψ
+  have hcS := dvd_galRepS_one_zero ℚ S hSρ hc
+  have inst := continuousSMul_charMod_galRepS ℚ S hϖ hSρ hU hcS
+  obtain ⟨_, -, -, hcard⟩ := ribet_natCard_H1_eleven_four_three S hk hS hϖ ρ' hSρ hU hc hb (hspan _)
+    (fun g ↦ (hdiag g).2.1) fun g ↦ (hdiag g).2.2
+  obtain ⟨Q, σ, hQ, hσ, -, z, hz, hz0, -⟩ := ribet_class_selmer ℚ S hϖ ρ' hSρ hU hcS hb (hspan _)
+  have := finite_H1_charMod_rat S (finite_of_forall_natGenerator hS)
+    (extChar hϖ (galRepS ℚ S ρ' hSρ) hcS)
+  refine ⟨inst, P * Q, σ, by rw [Matrix.det_mul]; exact mul_ne_zero hP hQ, fun g ↦ ?_, z, hz, hz0,
+    ?_, hcard⟩
+  · rw [← Matrix.mul_assoc, h, Matrix.mul_assoc, ← galRepS_resS ℚ S ρ' hSρ g, hσ,
+      Matrix.mul_assoc]
+  · refine AddSubgroup.eq_top_of_card_eq _ ?_
+    rw [Nat.card_zmultiples, addOrderOf_eq_prime (nsmul_H1_charMod_eq_zero (κ := k) 61 _) hz0,
+      hcard]
 
 end Examples
 
