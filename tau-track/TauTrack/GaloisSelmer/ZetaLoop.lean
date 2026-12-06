@@ -28,6 +28,9 @@ The ζ-value enters as a hypothesis `(r : ℂ) = riemannZeta (-3)` on a rational
   `natCard_selmerH1_bot_eleven_four_fiftySeven_eq_zeta`: the primitive Selmer groups.
 * `natCard_selmerH1_strict_five_four_nine_eq_zeta`,
   `natCard_selmerH1_strict_eleven_four_fiftySeven_eq_zeta`: the Selmer groups relaxed at `q`.
+* `charLocalRes_ne_zero_of_mem_strict_five_four_nine`,
+  `charLocalRes_ne_zero_of_mem_strict_eleven_four_fiftySeven`: every nonzero class of the strict
+  Selmer line is locally nonzero, so ramified, at `q`.
 * `zetaLoop_five_four_nine`, `zetaLoop_eleven_four_fiftySeven`: both halves together.
 -/
 
@@ -194,6 +197,75 @@ theorem natCard_selmerH1_strict_eleven_four_fiftySeven_eq_zeta {κ : Type} [Fiel
   rw [eq_inv_of_cast_eq_riemannZeta_neg_three hr, padicValRat_sixtyOne_eleven_zeta, Int.toNat_one,
     pow_one]
   exact natCard_selmerH1_strict_eleven_four_fiftySeven S hκ hS hψ τ
+
+/-- **Every nonzero class of the strict Selmer line of `5.4.a.a` mod 13 is locally nonzero at
+`5`.** A class zero at `5` and strict at `13` lies in a Selmer group with zero conditions on `S`,
+which is trivial (`natCard_selmerH1_bot_five_four_nine_eq_zeta`). Since
+`H¹_ur(ℚ₅, 𝔽₁₃(ω⁹)) = 0` (`natCard_H1_q5_cycloPow_nine`), the restriction is a ramified class. -/
+theorem charLocalRes_ne_zero_of_mem_strict_five_four_nine {κ : Type} [Field κ] [CharP κ 13]
+    [Finite κ]
+    (hS : ∀ v, v ∈ S ↔ natGen v = 5 ∨ natGen v = 13) {ψ : G_S →* κ}
+    [ContinuousSMul G_S (CharMod ψ)]
+    (hψ : ∀ g, ψ (restrictionS ℚ Ω S g) = cycloPow ℚ 13 κ 9 g) (τ : ∀ v, SepClosureEmb ℚ v)
+    {c : H1 G_S (CharMod ψ)}
+    (hc : c ∈ selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) (strictAtCond S 13 τ))
+    (hc0 : c ≠ 0) {v : HeightOneSpectrum (𝓞 ℚ)} (hv : natGen v = 5) :
+    charLocalRes ψ (localToGaloisGroupS ℚ S v (τ v)) c ≠ 0 := by
+  classical
+  intro h
+  let L : ∀ w, AddSubgroup (H1 (AbsoluteGaloisGroup (w.adicCompletion ℚ))
+      (CharMod (ψ.comp (localToGaloisGroupS ℚ S w (τ w) :
+        AbsoluteGaloisGroup (w.adicCompletion ℚ) →* G_S)))) := fun w ↦ if w ∈ S then ⊥ else ⊤
+  have h1 := natCard_selmerH1_bot_five_four_nine_eq_zeta S hS hψ τ L (fun w hw ↦ ite_eq_left hw)
+    (r := 120⁻¹) (by rw [riemannZeta_neg_three]; norm_num)
+  rw [padicValRat_thirteen_inv_oneHundredTwenty, Int.toNat_zero, pow_zero] at h1
+  have hmem : c ∈ selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L := by
+    refine mem_selmerH1_iff.2 fun w ↦ ?_
+    by_cases hw : w ∈ S
+    · simp only [L, hw, ↓reduceIte, AddSubgroup.mem_bot]
+      rcases (hS w).1 hw with hq | hl
+      · obtain rfl := Rat.HeightOneSpectrum.natGenerator_injective (hq.trans hv.symm)
+        exact h
+      · simpa [strictAtCond, hl] using mem_selmerH1_iff.1 hc w
+    · simp only [L, hw, ↓reduceIte]
+      exact AddSubgroup.mem_top _
+  rw [AddSubgroup.eq_bot_of_card_eq _ h1, AddSubgroup.mem_bot] at hmem
+  exact hc0 hmem
+
+/-- **Every nonzero class of the strict Selmer line of `11.4.a.a` mod 61 is locally nonzero at
+`11`.** A class zero at `11` and strict at `61` lies in a Selmer group with zero conditions on `S`,
+which is trivial (`natCard_selmerH1_bot_eleven_four_fiftySeven_eq_zeta`). Since
+`H¹_ur(ℚ₁₁, 𝔽₆₁(ω⁵⁷)) = 0` (`natCard_H1_q11_cycloPow_fiftySeven`), the restriction is a ramified
+class. -/
+theorem charLocalRes_ne_zero_of_mem_strict_eleven_four_fiftySeven {κ : Type} [Field κ]
+    [CharP κ 61] [Finite κ]
+    (hS : ∀ v, v ∈ S ↔ natGen v = 11 ∨ natGen v = 61) {ψ : G_S →* κ}
+    [ContinuousSMul G_S (CharMod ψ)]
+    (hψ : ∀ g, ψ (restrictionS ℚ Ω S g) = cycloPow ℚ 61 κ 57 g) (τ : ∀ v, SepClosureEmb ℚ v)
+    {c : H1 G_S (CharMod ψ)}
+    (hc : c ∈ selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) (strictAtCond S 61 τ))
+    (hc0 : c ≠ 0) {v : HeightOneSpectrum (𝓞 ℚ)} (hv : natGen v = 11) :
+    charLocalRes ψ (localToGaloisGroupS ℚ S v (τ v)) c ≠ 0 := by
+  classical
+  intro h
+  let L : ∀ w, AddSubgroup (H1 (AbsoluteGaloisGroup (w.adicCompletion ℚ))
+      (CharMod (ψ.comp (localToGaloisGroupS ℚ S w (τ w) :
+        AbsoluteGaloisGroup (w.adicCompletion ℚ) →* G_S)))) := fun w ↦ if w ∈ S then ⊥ else ⊤
+  have h1 := natCard_selmerH1_bot_eleven_four_fiftySeven_eq_zeta S hS hψ τ L
+    (fun w hw ↦ ite_eq_left hw) (r := 120⁻¹) (by rw [riemannZeta_neg_three]; norm_num)
+  rw [padicValRat_sixtyOne_inv_oneHundredTwenty, Int.toNat_zero, pow_zero] at h1
+  have hmem : c ∈ selmerH1 ψ (fun v ↦ localToGaloisGroupS ℚ S v (τ v)) L := by
+    refine mem_selmerH1_iff.2 fun w ↦ ?_
+    by_cases hw : w ∈ S
+    · simp only [L, hw, ↓reduceIte, AddSubgroup.mem_bot]
+      rcases (hS w).1 hw with hq | hl
+      · obtain rfl := Rat.HeightOneSpectrum.natGenerator_injective (hq.trans hv.symm)
+        exact h
+      · simpa [strictAtCond, hl] using mem_selmerH1_iff.1 hc w
+    · simp only [L, hw, ↓reduceIte]
+      exact AddSubgroup.mem_top _
+  rw [AddSubgroup.eq_bot_of_card_eq _ h1, AddSubgroup.mem_bot] at hmem
+  exact hc0 hmem
 
 /-- **The ζ(−3) loop for `5.4.a.a` mod 13**, both halves: with `r = ζ(−3)`, the primitive Selmer
 group of `κ(ω⁻³)` has `13 ^ v₁₃(r)` elements and the one free at `5` has `13 ^ v₁₃((5⁴ − 1) r)`. -/
