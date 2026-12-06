@@ -2244,7 +2244,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     index-two form. An off-diagonal `β` becomes diagonal on the sublattice `u ≡ v (mod 2)`, at the
     cost of a second product from the odd coset.
   - *The parity*: the ten even characteristics are the even spin structures. `|θ_m(Ω)|` takes two
-    values, on six and four characteristics `[script]`, the orbits of `GL₂(𝔽₃)` (1.73).
+    values, on six and four characteristics, the orbits of `GL₂(𝔽₃)` (1.73); in Lean in 1.77.
   - *Four curves*: the Jacobian splits onto `E_{α+β} × E_{α−β}`, both `E_{√−2}`; compare the four
     curves on `E_i × E_i`.
 
@@ -2318,6 +2318,42 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     zeros are finitely many and the square is `|Σ cᵢ αⁱ|²`.
   - *The parity*: `Λ_E = Λ_{[1]} + Λ_{[p]} − Λ_{y_p}`, the Lefschetz signs; positivity is for each weight piece with
     its sign removed (1.72).
+
+### 1.77 The theta transformation law in modulus form; six and four at Bolza's `Ω` (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/BolzaThetaTransform.lean` (S73-PLAN §8.23):
+  `summable_thTerm2`, `norm_θ₂_congr`, `θ₂_transl`, `θ₂_rot`, `siegelAction_J1`, `θ₂_J1`,
+  `det_im_siegelAction`, `thetaInv`, `Covariant`, `Covariant.mul`, `covariant_transl`,
+  `covariant_rot`, `covariant_J1`, `bolzaSymp_word`, `covariant_bolza`, `σB_evenZ`,
+  `thetaAbs_orbit_six`, `thetaAbs_orbit_four`, `re_mul_conj_pos`, `thetaAbs_three_lt_zero`,
+  `thetaAbs_eq_iff`.
+- **Statement.**
+  - On the Siegel space of degree two, with `τ = Ω₁₁`:
+    `θ[a; b](Ω + B) = e^{iφ} θ[a; b + Ba + diag B](Ω)` (`φ` real), `θ[a; b](UΩUᵀ) = θ[Uᵀa; U⁻¹b](Ω)`
+    and `θ[a; b](J₁ · Ω) = (−iτ)^{1/2} e^{πi a₁b₁/2} θ[(b₁, a₂); (−a₁, b₂)](Ω)`.
+  - `det(Im Ω) |θ[a; b](Ω)|⁴` is carried along by each of the three, and so by their products,
+    with the characteristic moved by an explicit map.
+  - At Bolza's `Ω`, `|θ_m(Ω)|` is constant on the six characteristics
+    `[00; 00], [00; 10], [00; 01], [10; 01], [01; 10], [11; 00]` and on the four
+    `[00; 11], [10; 00], [01; 00], [11; 11]`; the two values differ, so the level sets of `|θ_m(Ω)|`
+    are exactly the two orbits.
+  - `[script]`: `θ_m(Ω)⁴/θ₀₀(Ω)⁴` is `±1` on the six and `±i/2` on the four, so the two moduli are
+    in ratio exactly `2^{−1/4}`.
+- **Classical link.** Igusa's theta transformation formula (1964; Mumford, *Tata Lectures on
+  Theta I* `[memory]`), here without its eighth root of unity, with Jacobi's inversion as the
+  one-variable engine of `J₁`. The octahedral symmetry of Bolza's curve (1887 `[memory]`) on its
+  thetanullwerte; Thomae's formula `[memory]` predicts the ratio `1/2` of fourth powers between the
+  four pairs of opposite faces of the octahedron and the six other splittings of its vertices
+  `[hand]`. Our links reach the orbit pattern of the thetanullwerte at the most symmetric genus-two
+  curve, with the two values proved distinct.
+- **Could parallel.**
+  - *The parity*: the ten even characteristics are the even spin structures (1.74); the symmetry
+    group equalises `|Z_δ|` within an orbit (PHYSICS-LINKS A34).
+  - *The split*: at `[00; 00]` and `[00; 11]` the two orbits are `P + Q` and `P − Q`, the diagonal
+    and odd-coset products of 1.74's split, and the distinctness is `4 Re(PQ̄) > 0`.
+  - *`χ₁₀` in modulus*: `σ` permutes the even characteristics, so the product of the ten
+    `thetaInv_m^{1/2}` is `2¹⁴ det(Im Ω)⁵ |χ₁₀(Ω)|` `[hand]`, the invariant modulus of `χ₁₀` (1.69).
+    The same template (`det(Im Ω)^{k/2}|f|`) applies to every Siegel modular form of weight `k`.
 
 ## 2. Index of earlier key facts
 

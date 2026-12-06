@@ -648,6 +648,27 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
 - **Later.** The D'Hoker–Phong chiral measure (`θ[δ]⁴ Ξ₆[δ]/Ψ₁₀`) evaluated at this point of
   largest symmetry, where the sum over spin structures is known to vanish.
 
+### A34. Automorphisms equalise spin structures on the Bolza surface (S73 §8.23, 6 Dec 2026)
+
+- **Mathematics** (`[Lean]`, `S73/BolzaThetaTransform.lean`). The theta transformation law in
+  modulus form: `det(Im Ω)|θ[δ](Ω)|⁴` at `M · Ω` equals the same quantity at `Ω`, with `δ` moved by
+  `M`. At Bolza's `Ω` the symmetry group fixes the surface, so `|θ[δ](Ω)|` is constant on its
+  orbits of even spin structures, six and four, and the two values differ. `[script]`: the fourth
+  powers of the two values are in ratio exactly `2`.
+- **Physics** (`[memory]`). `θ[δ](Ω)` is the δ-dependent part of the chiral fermion partition
+  function (A33). Under `Sp₄(ℤ)` the spin structures are permuted and each `θ[δ]` picks up
+  `det(CΩ + D)^{1/2}` times an eighth root of unity; summing over spin structures with the right
+  phases (the GSO projection) makes the chiral theory consistent. `det(Im Ω)^{1/2}|θ[δ](Ω)|²` drops
+  the phase and the weight: it is the δ-dependent part of a non-chiral (Dirac) fermion's partition
+  function, invariant up to the permutation of `δ`. On a surface with automorphisms the
+  automorphisms permute the spin structures, and these partition functions are equal along each
+  orbit. The Bolza surface has the largest automorphism group in genus two (order `48`); its ten
+  even spin structures fall into two classes, with Dirac partition functions in ratio `√2`.
+- **Later.** Thomae's formula reads `θ[δ]⁴` off the branch points of a hyperelliptic surface, and
+  `|θ[δ]|` appears in twist-field correlators of the `ℤ₂` orbifold (Al. Zamolodchikov 1987;
+  Dixon–Friedan–Martinec–Shenker 1987 `[memory]`). At the octahedron of branch points it gives the
+  ratio `2` of fourth powers by a product of distances `[hand]`.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691

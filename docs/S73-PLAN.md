@@ -2700,6 +2700,112 @@ The owner chose on 6 Dec 2026 a theta value at `Ω` (the first proposal of §8.2
 
 **Next (proposal, not agreed).**
 - The theta transformation formula on characteristics for the generators of `Stab(Ω)`, to prove
-  the `6 + 4` pattern and the equalities among the ten values.
+  the `6 + 4` pattern and the equalities among the ten values. Taken on 6 Dec 2026: §8.23.
 - `m = 5, 6, 7, 15` over `ℤ[√−m]` (§8.20's third proposal).
 - `Stab(Ω)` on the six branch points, read from `H^{1,0}` (§8.21's third proposal).
+
+### 8.23 The theta transformation law at `Ω`: six and four (6 Dec 2026)
+
+The owner chose on 6 Dec 2026 the theta transformation formula (the first proposal of §8.22).
+
+**Scan (6 Dec 2026, listed).**
+- octo (Mathlib, local; "theta function with characteristics transformation under symplectic
+  matrix", "theta constant genus two transformation formula Sp4"): `jacobiTheta_S_smul`,
+  `jacobiTheta_T_sq_smul`, `SymplecticGroup.transpose_mem`, `ModularForm.eta_comp_eq_csqrt_I_inv`,
+  with §8.22's `jacobiTheta₂_functional_equation`. Genus one only: no transformation law for a
+  theta with matrix argument or with characteristics.
+- TauCeti (`Analysis/Complex/SiegelUpperHalfSpace.lean`): `siegelAction`, `siegelFactor`,
+  `siegelNumerator`, `isUnit_det_siegelFactor`, `siegelAction_map_im_map_ofReal`
+  (`Im(M · Ω) = Q⁻ᴴ (Im Ω) Q⁻¹`, `Q = CΩ + D`), used. Grep `Theta` under `TauCeti/`:
+  `MulChar/ThetaChar.lean` (theta series of a Dirichlet character) and the genus-one `Sections`.
+- Corpus: `Siegel/ThetaInversion.lean`, `ThetaInversionGeneral.lean`, `ThetaInversionLattice.lean`
+  invert `Z ↦ −Z⁻¹` for lattice theta series (`siegelTheta_inversion`): the full inversion, with
+  no characteristic, not the partial `J₁`. `Hub/ThetaPoisson.lean` and `Hub/ThetaLanden.lean`
+  are read-only for this strand and not imported.
+- PaperLib: §8.22's listing (the thetanullwerte are formal variables there).
+
+**`S73/BolzaThetaTransform.lean`.**
+- *Summability and parity.* `summable_thTerm2`: the series converges on the whole Siegel space
+  (`quad_lower`: a positive definite `Im Ω` bounds the quadratic form below).
+  `θ₂_add_two_left`: `θ[a + 2k; b] = θ[a; b]`; `θ₂_add_two_right`:
+  `θ[a; b + 2k] = e^{πi a·k} θ[a; b]`; **`norm_θ₂_congr`**: `|θ[a; b]|` depends only on
+  `(a, b) mod 2`.
+- *Translations.* `transl p r s = [[1, B], [0, 1]]`, `B = [[p, r], [r, s]]`; **`θ₂_transl`**:
+  `θ[a; b](Ω + B) = e^{iφ} θ[a; b + Ba + diag B](Ω)`, `φ` real; `norm_θ₂_transl`.
+- *Rotations.* `rot U V = [[U, 0], [0, Vᵀ]]` with `UV = 1`; `siegelAction_rot`: `R · Ω = UΩUᵀ`;
+  **`θ₂_rot`**: `θ[a; b](UΩUᵀ) = θ[Uᵀa; Vb](Ω)`.
+- *Partial inversion.* `J1` is `S` on the first coordinate; `siegelAction_J1`:
+  `J₁ · Ω = [[−1/τ, z/τ], [z/τ, τ′ − z²/τ]]` for `Ω = [[τ, z], [z, τ′]]`. **`θ₂_J1`**:
+  `θ[a; b](J₁ · Ω) = (−iτ)^{1/2} e^{πi a₁b₁/2} θ[(b₁, a₂); (−a₁, b₂)](Ω)`. Summing over `n₁` first
+  (`tsum_swap`), the inner sum is `jacobiTheta₂` at `−1/τ`, and Mathlib's
+  `jacobiTheta₂_functional_equation` (Poisson summation in one variable) inverts it.
+- *The invariant.* **`det_im_siegelAction`: `det Im(M · Ω) = det Im Ω / |det(CΩ + D)|²`**.
+  `thetaInv a b Ω = det(Im Ω) |θ[a; b](Ω)|⁴`; `Covariant M σ`: `M` is symplectic and
+  `thetaInv m (M · Ω) = thetaInv (σ m) Ω` on the Siegel space; `Covariant.mul`;
+  `covariant_transl`, `covariant_rot`, `covariant_J1`, with `σT`, `σR`, `σJ` on integer
+  characteristics.
+- *Bolza's word.* **`bolzaSymp_word`** (by `decide`):
+  `bolzaSymp = J₁ R_u J₁ R_n T_{E₂₂} R_l T_{E₁₂+E₂₁} R_s`, with `u = [[1, −1], [0, 1]]`,
+  `n = diag(−1, 1)`, `l = [[1, 0], [−1, 1]]` and `s` the swap; `covariant_bolza`.
+- *Orbits.* `σB_evenZ` (by `decide`): mod `2`, `bolzaSymp` permutes the ten even characteristics
+  (indices of `evenChar`) by `(0 1 8 5)(2 7)(3 4 6 9)`; `evenChar_pS`: the swap by
+  `(1 2)(4 6)(5 7)`. `thetaAbs_pB`, `thetaAbs_pS`, **`thetaAbs_orbit_six`**: `|θ_m(Ω)|` is
+  constant on `{[00; 00], [00; 10], [00; 01], [10; 01], [01; 10], [11; 00]}`;
+  **`thetaAbs_orbit_four`**: and on `{[00; 11], [10; 00], [01; 00], [11; 11]}`.
+- *The two values differ.* By `θ₂_split` and `Θ_one_right`, `θ[00; 00] = P + Q` and
+  `θ[00; 11] = P − Q`, with `P = Θ₀₀(τ₁)Θ₀₀(τ₂)` and `Q = Θ[½; 0](τ₁)Θ[½; 0](τ₂)`; the difference
+  of the squared moduli is `4 Re(PQ̄)`. The leading term `L = 4e^{πi(τ₁+τ₂)/4} = 4e^{−πy}e^{πi/3}`
+  of `Q` has `Re L = 2e^{−πy} ≥ 0.0994` (`re_lead`, `exp_neg_pi_yB_ge`). With §8.22's tails,
+  `‖Q − L‖ ≤ 0.0252`, `‖P − 1‖ ≤ 0.1654` and `‖Q‖ ≤ 0.2384`, so `Re(PQ̄) > 0`
+  (`re_mul_conj_pos`). **`thetaAbs_three_lt_zero`: `|θ[00; 11](Ω)| < |θ[00; 00](Ω)|`**, and
+  **`thetaAbs_eq_iff`: the level sets of `|θ_m(Ω)|` are exactly the two orbits.**
+
+**Script** (`[script]`; exact integer arithmetic for the group, mpmath at 40 digits, `|n| ≤ 16`,
+for the values).
+- The word for `bolzaSymp` was found by reducing it to the three kinds of generator.
+- `⟨bolzaSymp, R_s⟩` has 48 elements, all fixing `Ω`: the whole `Stab(Ω)` of §8.21. Its image on
+  the ten characteristics mod `2` has 24 elements (the kernel is `±1`) and acts on the four as
+  all of `S₄`: `PGL₂(𝔽₃) ≅ S₄`.
+- **The fourth powers are exact multiples.** With `t = θ[00; 00](Ω)⁴`, `θ_m(Ω)⁴/t` is `1` at
+  indices `0, 1, 2, 5, 7`, `−1` at `8`, `i/2` at `4, 6` and `−i/2` at `3, 9`, to `10⁻⁴⁰`. So the
+  two moduli are in ratio exactly `2^{−1/4}` (`0.88734/1.05523`).
+
+**Reading.**
+- *Why the modulus.* Igusa's formula carries an eighth root of unity and a branch of
+  `det(CΩ + D)^{1/2}` `[memory]`; in `det(Im Ω)|θ|⁴` both disappear, because
+  `det Im(M · Ω)` absorbs `|det(CΩ + D)|²`. At a fixed point `det Im` is unchanged, so
+  `|θ_{σm}(Ω)| = |θ_m(Ω)|` without §8.22's appeal to the finite order of `M`.
+- *Partial inversion is genus one.* `J₁` inverts one coordinate, and the genus-two law reduces to
+  Jacobi's in that variable. This is the corpus's move in `ThetaInversion.lean` (degree `n`
+  brought down to degree one), made coordinate by coordinate.
+- *Six and four, and Thomae.* By Thomae's formula `[memory]`, `θ[η_S]⁴` is a constant times the
+  products of differences of branch points within each triple of the splitting `S`. For Bolza's
+  octahedron `0, ∞, ±1, ±i`: a pair of opposite faces, e.g. `{∞, 1, i} | {0, −1, −i}`, gives
+  `|(1 − i) · 1 · i · (i − 1)| = 2`; a splitting with an antipodal pair in one triple, e.g.
+  `{∞, 0, 1} | {−1, i, −i}`, gives `|(−1) · 2 · 2i| = 4` `[hand]`. The ratio `1/2` is the script's
+  `|θ_four|⁴/|θ_six|⁴`, so the four are the pairs of opposite faces and the six the others.
+
+**Links that reached classical results.**
+- The theta transformation formula (Igusa 1964; Mumford, *Tata Lectures on Theta I*, II.5
+  `[memory]`), in modulus form, for translations, rotations and the partial inversion.
+- Jacobi's inversion `θ(−1/τ) = (−iτ)^{1/2} θ(τ)` (Poisson summation; Mathlib) as the engine of
+  the partial inversion.
+- The octahedral symmetry of Bolza's curve (Bolza 1887 `[memory]`) on its ten even theta
+  constants: orbits `6 + 4`, proved distinct; with Thomae's formula (1870 `[memory]`) for the
+  ratio, by script and hand.
+
+**Not done.**
+- That translations, rotations and `J₁` generate `Sp₄(ℤ)`, and the law for every `M`: only
+  Bolza's word is used.
+- The phases: the complex equalities `θ[00; 00] = θ[00; 10] = …` (§8.22) and the fourth-power
+  table are `[script]`; Lean has the moduli and their inequality, not the ratio `2^{−1/4}`.
+- `⟨bolzaSymp, R_s⟩ = Stab(Ω)` and the image `S₄` are `[script]` (the order 48 is §8.21's, in
+  Lean); the match with opposite faces is `[hand]`.
+
+**Next (proposal, not agreed).**
+- **`θ[00; 00](Ω)⁴ = 2i θ[00; 11](Ω)⁴`** in Lean: by the split it is `(P + Q)⁴ = 2i(P − Q)⁴`, an
+  identity between CM theta values at `2√−2` and `(4 + 2√−2)/3`; or Thomae's formula at Bolza's
+  curve.
+- `m = 5, 6, 7, 15` over `ℤ[√−m]` (§8.20's third proposal).
+- `Stab(Ω)` on the six branch points, read from `H^{1,0}` (§8.21's third proposal); with it the
+  octahedron reading of the orbits.

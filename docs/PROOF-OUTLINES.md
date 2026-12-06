@@ -7831,6 +7831,43 @@ Done in Lean: all of the above, named in STRUCTURES 1.73.
 
 Done in Lean: all of the above, named in STRUCTURES 1.74.
 
+## S73 round 10: the theta transformation law at `Ω` (6 Dec 2026)
+
+`S73/BolzaThetaTransform.lean`; S73-PLAN §8.23, STRUCTURES 1.77.
+
+1. **Summability.** TauCeti's `posDef_im` gives `p = Im Ω₁₁ > 0` and `ps − r² > 0`. `quad_lower`
+   (`nlinarith` with the squares of `px + ry` and `rx + sy`): `px² + 2rxy + sy² ≥ ε(x² + y²)`,
+   `ε = (ps − r²)/(p + s)`. The terms are dominated by products of two genus-one terms at
+   `τ = iε` (`Summable.mul_of_nonneg`, `Summable.of_norm_bounded`).
+2. **Mod 2.** `a ↦ a + 2k` is the reindexing `n ↦ n + k` (`Equiv.addRight`); `b ↦ b + 2k` adds
+   `πi a·k + 2πi n·k` to each exponent (`exp_int_mul_two_pi_mul_I`).
+3. **Translations.** Termwise, the exponents differ by `2πi(pk₀ + sk₁ + rn₁n₂)`, where
+   `n(n − 1) = 2k` (`Int.even_mul_pred_self`); `linear_combination` in the exponent
+   (`cexp_eq_of_eq_add`).
+4. **Rotations.** Reindex by `n ↦ Uᵀn`, with inverse `n ↦ Vᵀn`: an `Equiv` of `ℤ²` built from the
+   eight entry identities of `UV = VU = 1`. Then `linear_combination` in the exponent.
+5. **Partial inversion.** `siegelAction_J1`: `fin_cases` on the entries and `field_simp`. Swap the
+   order of summation (`tsum_swap`, with `summable_thTerm2` on both sides). For fixed `n₂` the sum
+   over `n₁` is `P · jacobiTheta₂(uσ + v, σ)` with `σ = −1/τ`. `jacobiTheta₂_functional_equation`
+   at `(Z, τ)`, `Z/τ = uσ + v`, turns it into `(−iτ)^{1/2} e^{πiZ²/τ} jacobiTheta₂(Z, τ)`. The
+   terms recombine (`field_simp`, `ring`) into `e^{πi a₁b₁/2}` times the terms of
+   `θ[(b₁, a₂); (−a₁, b₂)](Ω)`.
+6. **The invariant.** Take `det` of TauCeti's `siegelAction_map_im_map_ofReal`:
+   `det Im(M · Ω) = det Im Ω / |det Q|²`. `covariant_of_norm` reduces covariance to
+   `|θ(M · Ω)|⁴ = |det Q|² |θ(Ω)|⁴`, which the three laws give (`|(−iτ)^{1/2}|² = |τ|`).
+   `Covariant.mul` composes the maps on characteristics.
+7. **Bolza.** The word is a product of integer matrices (`decide`). `σB` and the swap on the ten
+   characteristics, compared mod `2` with `pB` and `pS` (`decide`). At the fixed point `Ω`
+   (`siegelAction_bolzaSymp`, §8.21) cancel `det Im Ω > 0` and take fourth roots; `norm_θ₂_congr`
+   passes from `σB m` to its representative in `evenChar`. Chains of `thetaAbs_pB` and
+   `thetaAbs_pS` give the two orbits.
+8. **Distinctness.** `θ[00; 11] = P − Q` uses `Θ_one_right` (`Θ[c; 1] = e^{2πic} Θ[c; 0]`).
+   `Re(PQ̄) = Re L + Re(Q − L) + Re((P − 1)Q̄) ≥ 0.0994 − 0.0252 − 0.1654 · 0.2384 > 0`, with
+   `e^{−πy} ≥ 0.0497` from `πy ≤ 3` and `e < 2.7182818286` (`Real.exp_one_lt_d9`). Then
+   `normSq_add` and `normSq_sub`. `thetaAbs_eq_iff` by cases on the two orbits.
+
+Done in Lean: all of the above, named in STRUCTURES 1.77.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
