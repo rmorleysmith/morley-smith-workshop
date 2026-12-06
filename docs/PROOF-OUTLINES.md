@@ -8229,6 +8229,33 @@ Done in Lean: all of the above, named in STRUCTURES 1.95.
 
 Done in Lean: all of the above, named in STRUCTURES 1.96.
 
+## S73 round 21: the stereographic Hopfion and modular knots (6 Dec 2026)
+
+`S73/Hopfion.lean`, `S73/ModularKnots.lean`; S73-PLAN §9.4, STRUCTURES 1.99.
+
+1. **Derivative of `w`.** `hasStrictFDerivAt_norm_sq`, `(innerSL ℝ n).hasFDerivAt`, `J.hasFDerivAt`,
+   combined with `.smul_const`, `.const_smul`, `.smul`. The derivative is written with `rankOne`:
+   `−2 rankOne n x + 2J + 2 rankOne x n + 2⟨n, x⟩ id`. Then `congr_fderiv`, `ext v`, `simp`, `module`.
+2. **Trace.** `map_add`, `map_smul`, `InnerProductSpace.trace_rankOne` (`tr(rankOne a b) = ⟨b, a⟩`),
+   `LinearMap.trace_id` (`= d`). `tr J = 0` from `⟨x, Jx⟩ = 0` by `LinearMap.trace_eq_sum_inner`
+   on `stdOrthonormalBasis`.
+3. **Weight.** `s ↦ ((1 + s)^k)⁻¹` has derivative `−k/(1 + s)^{k+1}` (`HasDerivAt.pow`, `.inv`; cases on
+   `k`), composed with `|x|²`. The product rule gives `g·Dw + g′·rankOne (w x) (2x)`, so the trace is
+   `g·2d⟨n, x⟩ + g′·2⟨x, w(x)⟩`. Then `⟨x, w(x)⟩ = (1 + |x|²)⟨n, x⟩` and `field_simp`, `ring`.
+4. **Solenoidal.** `ContDiff` of the field (`contDiff_norm_sq`, `.inv` with `positivity`); TauCeti's
+   `ContDiffOn.isSolenoidalOn_iff` reduces `IsSolenoidalOn` to the trace.
+5. **Pushforward.** `HopfFlow.hasDerivAt_flow`, then `fst`/`snd` and `reCLM`/`imCLM` by
+   `hasFDerivAt.comp_hasDerivAt`. The vector part goes through `hasDerivAt_pi` and
+   `EuclideanSpace.equiv`, and the scalar part `(1 − d)⁻¹` through `.inv`. Only the third coordinate
+   needs `a² + b² + c² + d² = 1` (`normSq_flow`), in the separate algebra lemma `stereo_deriv_eq`
+   (`linear_combination h`).
+6. **`s(1, m)`.** TauCeti's `dedekindSum_add_dedekindSum` at `h = 1` with `dedekindSum_one_right`.
+7. **`Ψ(LⁿRᵐ)`.** `coe_T_zpow` and `R^m = (1 0; m 1)` by induction. `set γ`; read the entries
+   `h00, h10, h11` off the matrix and `rw` them into `rademacherPhi_of_c_ne_zero`. The signs come
+   from `Int.sign_eq_one_of_pos`. For `RᵐLⁿ`, `s(1 + mn, m) = s(1, m)` by `simp` (periodicity).
+
+Done in Lean: all of the above, named in STRUCTURES 1.99.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

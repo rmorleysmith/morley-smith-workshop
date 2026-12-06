@@ -1158,7 +1158,8 @@ The owner's direction, paraphrased.
   - `u` is **not** a steady Euler flow in `ℝ³`, since `curl(ω × u) ≠ 0` (sympy). The equilibrium
     lives on the round `S³`, and the conformal factor of the projection breaks it.
   - Helicity `∫ u · ω` measures the linking of the streamlines (Moffatt 1969; Arnold). At the
-    origin `u · ω = 4`.
+    origin `u · ω = 4`. **Correction (§9.4):** `∫ u · ω` measures the linking of the *vortex*
+    lines. The linking of the streamlines is measured by `∫ A · u` with `curl A = u`.
 - **(e) Ghys's modular knots.** The geodesic flow of the modular orbifold lives on
   `SL(2, ℤ)\SL(2, ℝ) = S³ ∖ trefoil`. Its periodic orbits are the Lorenz knots, and the linking
   number of the orbit of a hyperbolic `A` with the trefoil is Rademacher's function of `A` (Ghys,
@@ -1240,7 +1241,8 @@ The owner's direction, paraphrased.
      curve as one trefoil orbit;
    - every weighted rotation is a steady Euler flow in `ℝ⁴` with `P = ½|X|²`, tangent to `S³`;
      the Hopf field is geodesic.
-2. **Lean:** the stereographic Hopfion: pushforward `½w`, `u` divergence free.
+2. **Lean. Done 6 Dec 2026** (`S73/Hopfion.lean`, §9.4): the stereographic Hopfion: pushforward
+   `½w`, `u` divergence free.
 3. **Lean. Done 5 Dec 2026** (`S73/DirichletCoalgebra.lean`, §8.6, STRUCTURES 1.51): the
    divisor and Cauchy coalgebras, Dirichlet convolution and the Cauchy product as `convMul`, and
    the Bell map as the dual of a coalgebra map (completes S25(b)). Characters, additive
@@ -1253,8 +1255,10 @@ The owner's direction, paraphrased.
    `q = ±i` needs the `F = −1` associator. *Was:* **Lean:** a quadratic form on a finite abelian
    group gives a braiding (one direction of Joyal–Street) on TauCeti's braided API, with the parity
    `ℤ/2, q = −1` as the first instance.
-5. **Script, then Lean:** Ghys's linking numbers against the corpus's `Φ`.
-6. **Script:** the helicity of the Hopfion field `u`, against the linking number.
+5. **Script, then Lean. Done 6 Dec 2026** (`s73_ghys_linking.py`, `S73/ModularKnots.lean`, §9.4):
+   Ghys's linking numbers against the corpus's `Φ`.
+6. **Script. Done 6 Dec 2026** (`s73_hopfion_helicity.py`, §9.4): the helicity of the Hopfion
+   field `u`, against the linking number.
 
 ### 8.6 Stage 3: the two clocks as convolution algebras of one coalgebra (5 Dec 2026)
 
@@ -3694,4 +3698,89 @@ detailed conservation per triad are classical in turbulence theory (Kraichnan). 
 cancellation is a `Finset.sum_involution` on triads, and the shell model's telescoping is its
 nearest-neighbour shadow.
 
-**Next.** F4.
+**Next.** F4 (§9.4).
+
+### 9.4 F4: the stereographic Hopfion, modular knots, helicity against linking (6 Dec 2026)
+
+**Library check (6 Dec 2026).** Octo (Mathlib) for the Hopf field, helicity, the Gauss linking
+integral, `s(1, c)` and Rademacher's function: nothing relevant. `grep -rli` over TauCeti and
+Mathlib for `helicity`, `Hopfion`, `Kamchatnov`, `linkingNumber`: no files. The `Ghys` hits are
+his rotation-number results, and the `Rademacher` hits are the differentiability theorem and
+references in the Dedekind-sum files. TauCeti supplies `IsSolenoidalOn` (weak divergence zero),
+`ContDiffOn.isSolenoidalOn_iff` (for `C¹` fields: trace of the derivative), `dedekindSum` with
+reciprocity `dedekindSum_add_dedekindSum`, and `stereographic'` (topological only). Corpus:
+`S54/Rademacher.lean` (`rademacherPhi`; the same `Φ` is public as
+`EtaQuotients/RademacherPhi.lean`), `S73/HopfFlow.lean` (the flow, the trefoil orbit); Ghys is
+cited in ROADMAP S30(h), with no computation.
+
+**Stage 2, Lean** (`S73/Hopfion.lean`, standard axioms). The divergence is computed for a family.
+In a real inner product space `E` of dimension `d`, take `n ∈ E` and `J` linear with `⟨x, Jx⟩ = 0`.
+Put `w(x) = (1 − |x|²) n + 2Jx + 2⟨n, x⟩x` and `u_k = w/(1 + |x|²)^k`.
+- `trace_fderiv_poly`: `div w = 2d⟨n, x⟩`. `inner_poly_self`: `⟨x, w(x)⟩ = (1 + |x|²)⟨n, x⟩`.
+- **`trace_fderiv_field`: `div u_k = 2(d − k)⟨n, x⟩/(1 + |x|²)^k`.**
+- `isSolenoidalOn_field`: `u_d` is divergence free in TauCeti's sense, for every additive Haar
+  measure. `trace_fderiv_field_eq_zero_iff`: for `n ≠ 0`, `k = d` is the only exponent.
+- In `ℝ³` (`R3 = EuclideanSpace ℝ (Fin 3)`, `n = e₃`, `J = e₃ × ·`): `hopfion_apply` gives
+  Kamchatnov's field in coordinates, **`isSolenoidalOn_hopfion`** proves it divergence free, and
+  `trace_fderiv_field_two` gives `div = 2x₃/(1 + r²)²` for exponent 2 (the §8.2(d) remark).
+  `norm_sq_poly`: `|w| = 1 + r²`.
+- **`hasDerivAt_stereo_flow`**: with `σ(z, w) = (Re z, Im z, Re w)/(1 − Im w)` and `|v| = 1`, the
+  curve `s ↦ σ(φ_s v)` (`HopfFlow.flow 1 1`) has velocity `½ w(σ(φ_t v))` wherever it avoids the
+  pole. The projected Hopf fibres are integral curves of `½w`, so streamlines of `u` up to
+  reparametrisation.
+
+Reading: `k = d` is the conformal weight. The Jacobian of stereographic projection to `ℝ³` is
+`(2/(1 + r²))³`, and the flux form of the Hopf field pushes forward to `4 i_u dx³`. In dimension
+`d` the same formula would give `u_d`. Only `ℝ³` carries the Hopf field itself.
+
+**Stage 6, script** (`scripts/numerics/s73_hopfion_helicity.py`, exact sympy, asserted).
+- `A = w/(4(1 + r²)²)` satisfies `curl A = u`. So the exponent-2 field is four times the vector
+  potential of the exponent-3 field. On `S³`, `curl X = 2X`.
+- Magnetic helicity `∫ A · u = π²/16`, where `A · u = 1/(4(1 + r²)³)` by `|w| = 1 + r²`.
+- Flux of `u` through the half-plane `{y = 0, x > 0}`, a Seifert surface of the streamline on the
+  `z`-axis, crossed once by every other streamline: `Φ = π/4`. So **`∫ A · u = Φ² · lk` with
+  `lk = 1`**: Moffatt (1969) for flux tubes, Arnold (1974) for the continuous form.
+- The linking number of two projected fibres is computed exactly as `+1` (one upward crossing of
+  the unit disc). The Gauss integral gives `1.000004`, printed and not asserted.
+- Kinetic helicity: `u · ω = 4/(1 + r²)⁵` (`4` at the origin) and `∫ u · ω = 5π²/16`. It measures
+  the vortex lines, not the streamlines (correction to §8.2(d)). `ω × u ≠ 0`, as §8.2(d) says.
+
+**Stage 5, script** (`scripts/numerics/s73_ghys_linking.py`). A unimodular lattice `gℤ²` maps to
+`(G₄, G₆)` up to positive constants, i.e. to `(ω₁⁻⁴E₄(τ), ω₁⁻⁶E₆(τ))`. Weighted rescaling
+`(s⁴a, s⁶b)` puts it on `S³`, off the trefoil `a³ = b²` (`HopfFlow.disc_orbit`). The closed
+geodesic of a hyperbolic `A = PDP⁻¹` is `t ↦ diag(e^{t/2}, e^{−t/2})P⁻¹`, `t ∈ [0, 2 log λ]`.
+- Exact, asserted: Rademacher's `Ψ(A) = Φ(A) − 3 sgn(c(a + d))` equals `#L − #R` on all 494
+  positive words in `L = T`, `R = (1 0; 1 1)` of length 2–8 that use both letters.
+- Floats, printed: on eleven words the winding of `arg Δ` along the knot (the intersection number
+  with the Milnor fibre, a Seifert surface of the trefoil) equals `Ψ` to four decimals. The Gauss
+  linking integral in `S³` agrees to `10⁻²` or better wherever the knot stays at least `10⁻⁴` from the
+  trefoil. For `L⁴R` and `LR⁵` it comes within `10⁻⁵`: these knots enter deep into the cusp, which
+  in `S³` is a thin tube around the trefoil, and uniform sampling cannot resolve the integral there.
+  With our orientations (`t` increasing; trefoil `θ ↦ (ρ²e^{2iθ}, ρ³e^{3iθ})`), `lk = +Ψ`.
+
+**Stage 5, Lean** (`S73/ModularKnots.lean`, standard axioms).
+- `rademacherPsi`.
+- `dedekindSum_one_left`: `s(1, m) = (m − 1)(m − 2)/(12m)`, from TauCeti's reciprocity law and
+  `s(m, 1) = 0`.
+- `coe_T_pow_mul_R_pow`: `LⁿRᵐ = (1 + nm, n; m, 1)`.
+- **`rademacherPsi_T_pow_mul_R_pow`, `rademacherPsi_R_pow_mul_T_pow`: `Ψ(LⁿRᵐ) = Ψ(RᵐLⁿ) = n − m`**
+  for `m ≥ 1`.
+
+**Not formalised.** `SL(2, ℤ)\SL(2, ℝ) ≅ S³ ∖ trefoil`, linking numbers, and Ghys's theorem itself.
+`Ψ` on longer words, which needs Rademacher's exact cocycle `Φ(AB) = Φ(A) + Φ(B) − 3 sgn(c_A c_B c_AB)`
+(`[script]` in S54; the corpus has it mod 12). `curl A = u` and the helicity integrals are exact
+in sympy, not in Lean.
+
+**Links to classical results.** Our links reached:
+- Kamchatnov's Hopfion (1982), as the exponent `k = d` of the family `u_k`;
+- Moffatt's and Arnold's helicity–linking theorem, as `∫ A · u = Φ²`, with the vector potential
+  read off the round `S³` (`curl X = 2X`);
+- Ghys's theorem (2006), lk(k_A, trefoil) = Ψ(A): numerically through `arg Δ`, the Milnor
+  fibration of the cusp curve, and in Lean through the corpus's `Φ` on the two-letter words.
+So the eta multiplier that S54 read as an integer (`Φ`) is a linking number in the flow on
+lattices of §8.2(c).
+
+**Next.** The modelling target §5 (iii): log-periodic poles of a discretely self-similar
+profile. Also helicity conservation for the inviscid Galerkin flow (STRUCTURES 1.96, "could
+parallel"), via the Lamb form `(u·∇)u = ω × u + ∇|u|²/2` and the antisymmetry of
+`(ω_p × u_q) · ω_r` under `p ↔ r`.

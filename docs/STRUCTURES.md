@@ -3072,6 +3072,36 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     central object by `sum_primeSide`.
   - `E_i × E_ρ` and `E_ρ × E_ρ` (S67): the same link with `ζ_{ℚ(ρ)} = ζ L(χ₋₃)` and their NS ranks.
 
+### 1.99 The stereographic Hopfion and modular knots: divergence by conformal weight, linking by `Ψ` (6 Dec 2026)
+
+- **Status.** Lean, standard axioms: `S73/Hopfion.lean` (`trace_fderiv_field`,
+  `isSolenoidalOn_field`, `trace_fderiv_field_eq_zero_iff`, `isSolenoidalOn_hopfion`,
+  `norm_sq_poly`, `hasDerivAt_stereo_flow`) and `S73/ModularKnots.lean` (`dedekindSum_one_left`,
+  `rademacherPsi_T_pow_mul_R_pow`, `rademacherPsi_R_pow_mul_T_pow`). Scripts, exact where
+  asserted: `s73_hopfion_helicity.py`, `s73_ghys_linking.py`. S73-PLAN §9.4.
+- **Statement.**
+  - For `w(x) = (1 − |x|²)n + 2Jx + 2⟨n, x⟩x` with `⟨x, Jx⟩ = 0` in dimension `d`,
+    `div(w/(1 + |x|²)^k) = 2(d − k)⟨n, x⟩/(1 + |x|²)^k`. So `k = d` exactly, and in `ℝ³` this is
+    Kamchatnov's Hopfion, divergence free in TauCeti's weak sense.
+  - Stereographic projection carries the Hopf flow on `S³` to integral curves of `½w`.
+  - `curl(w/(4(1 + r²)²)) = u`, and `∫ A · u = π²/16 = Φ²` with flux `Φ = π/4` and linking number
+    `1` [script, exact]. `∫ u · ω = 5π²/16` measures vortex lines, not streamlines.
+  - Rademacher's `Ψ(LⁿRᵐ) = Ψ(RᵐLⁿ) = n − m` [Lean]. `Ψ = #L − #R` on all positive words of
+    length ≤ 8, and `Ψ(A)` equals the linking number of the modular knot with the trefoil
+    (winding of `arg Δ`; Gauss integral where resolved) [script].
+- **Classical link.** Kamchatnov (1982); Moffatt (1969) and Arnold (1974), helicity as linking;
+  Ghys (ICM 2006), modular knots and the Rademacher function; Dedekind reciprocity (Apostol 3.7,
+  TauCeti). Our links: the exponent `3` is the conformal weight, so the exponent-2 field is the
+  vector potential of the exponent-3 one; and the corpus's eta-multiplier integer `Φ` (S54) is a
+  linking number in the flow on lattices of 1.49.
+- **Could parallel.**
+  - *Helicity conservation* for the inviscid Galerkin flow (1.96): the triple product
+    `(ω_p × u_q) · ω_r` is antisymmetric under `p ↔ r`, the same kind of involution.
+  - *Blow-up and linking*: in a blow-up scenario that concentrates helicity, the helicity would
+    be read as linking (PHYSICS-LINKS A30). For the Hopfion, `∫ A · u` is fixed by the topology.
+  - *Genus two*: §8.4's question, the link of `χ₁₀ = 0` in its circle bundle, would put an
+    analogue of `Ψ` on `Sp(4, ℤ)` (to be modelled, not asserted).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
