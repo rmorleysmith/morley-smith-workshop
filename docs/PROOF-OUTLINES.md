@@ -8649,3 +8649,71 @@ Route B′, same afternoon (STRUCTURES 1.79; account §7.5). No named input; RH 
       is `2 − gammaPoleOffset`.
 
 Done in Lean: items 18–31, named in STRUCTURES 1.79 and 1.81.
+
+## S76: braidings are quadratic forms (6 Dec 2026)
+
+Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
+
+1. **Bicharacter ⇒ R-symbols** (`ofBichar`). Copy TauCeti's `RSymbols.ofMul` proof. `obtain rfl`
+   from every fusion index (`FusionRules.mul_eq_of_ofMul`), collapse the free sum by
+   `FusionRules.sum_sum_ofMul`, and let `simp` use `map_mul` of `β` and of `β a`.
+2. **R-symbols ⇒ bicharacter** (`entry`, `toBichar`).
+   - `entry Q a b` is the unit `R^{ab}_{ab}`, with inverse `Rinv`. Its two inverse laws are the
+     `(0, 0)` entries of `R_mul_Rinv` and `Rinv_mul_R`, where `Fintype.sum_subsingleton` closes the
+     one-term sum.
+   - `R_eq_entry`: any entry equals `entry` (`obtain rfl`, `Subsingleton.elim`).
+   - Specialise `hexagon_forward` at `(a, b, c, abc, ab, ca)` with all indices `⟨0, _⟩`, rewrite
+     by `R_eq_entry` and `ofMul_F`, and evaluate the `if`s by `simp [mul_comm, mul_left_comm]`.
+     This gives `entry a (bc) = entry a b · entry a c`. The reverse hexagon does the first
+     variable the same way. Unit laws: `x = x·x` for a unit `x` means `x = 1` (`left_eq_mul`).
+3. **Quadratic forms** (`QuadForm`).
+   - `q(1) = 1` from `polar(1, 1) = 1`.
+   - `polar(a, a) = q(a)²` from `polar(a, a⁻¹) = polar(a, a)⁻¹` and `q(a⁻¹) = q(a)`.
+   - `q(aⁿ) = q(a)^{n²}` by induction. Use `_root_.map_pow`: inside the namespace, `map_pow` is the
+     lemma being proved.
+   - Odd `n = 2m + 1`: `q(a)^{n²} = 1` and `q(a)^{2n} = polar(aⁿ, a) = 1`, and
+     `n² = n + 2n·m`, so `q(a)ⁿ = 1`.
+4. **Half polar.** `polar^{m+1}(a, a) = q(a)^{2m+2} = q(a)ⁿ q(a) = q(a)`. Uniqueness: a symmetric
+   `β` has `polar = β²` and `βⁿ = 1`, so `β^{2m+2} = β`.
+5. **Gauge classification.** For the backward direction, put `x = R^{ab}`, `x′ = R′^{ab}`,
+   `y = R^{ba}`, `y′ = R′^{ba}`.
+   - Equal `q` gives equal polars, `x′y′ = xy`, so `y′y⁻¹ = (x′x⁻¹)⁻¹`.
+   - `u = ((β′β⁻¹)⁻¹)^{m+1}` turns the goal into `x′ = x (x′x⁻¹)^{2m+2}`.
+   - Finish with `(x′x⁻¹)ⁿ = 1` (`bichar_pow_card`).
+   - The pointwise `MonoidHom` group structure (`MonoidHom.pow_apply`, `inv_apply`, `mul_apply`)
+     unfolds `u`.
+6. **Comm-group identities.** `simp only [mul_comm, mul_left_comm]` closes inverse-free AC goals.
+   With inverses, first clear them by `eq_mul_inv_iff_mul_eq`. For sums of hexagons, pass to
+   `Additive`: `congrArg Additive.ofMul`, then `simp only [ofMul_mul, ofMul_inv]`,
+   `congrArg₂ (· + ·)`, `sub_eq_zero`, `convert … using 1`, and `abel` (import
+   `Mathlib.Tactic.Abel`).
+7. **Cocycle symbols.** Copy TauCeti's `FSymbols.ofMul`. After `simp`, the pentagon is the
+   cocycle identity on values: `congrArg Units.val (ω.cocycle …)`, then
+   `simp only [Units.val_mul]`. The hexagons are the abelian-cocycle identities in the form Lean
+   leaves:
+   - forward `ω(a,b,d) c(a,bd) ω(b,d,a) = c(a,b) ω(b,a,d) c(a,d)`;
+   - reverse `ω(a,b,d)⁻¹ c(ab,d) ω(d,a,b)⁻¹ = c(b,d) ω(a,d,b)⁻¹ c(a,d)`.
+8. **Normalisation and `q² = ω`.**
+   - `ω(1, a, 1) = 1` from the cocycle at `(1, 1, a, 1)`.
+   - `c(a, 1) = 1` from the forward hexagon at `(a, 1, 1)`.
+   - At `(g, g, g)` with `g² = 1`, the forward hexagon is `ω·ω = c·c·ω`.
+   - For a normalised coboundary, `δu(g, g, g) = u(g, 1)/u(1, g) = 1`.
+9. **The `ℤ/2` family.** Write every value as a power of `ζ`: `ω = ζ^{2abc}`, `c = ζ^{ab}`, and
+   `(ζ^{2n})⁻¹ = ζ^{2n}`. Each identity becomes `ζ^M = ζ^N` with `M ≡ N (mod 4)`
+   (`pow_eq_pow_mod`), and `revert a b c d; decide` checks the 16 cases.
+10. **Parity.** `sqOneHom x` sends `ℤ/2 → G` for `x² = 1`, through `ZMod.val_add` and
+    `pow_eq_pow_mod`. For a hom out of `Multiplicative (ZMod 2)`, `ext` goes through
+    `toAdditiveRight`; use `MonoidHom.ext fun a ↦ _`. For `v ∈ {0, 1}`, split by
+    `omega : v = 0 ∨ v = 1`.
+11. **Discriminant bridge.**
+    - `χ ∘ polar` is a bicharacter by `QuadraticMap.polar_add_left`/`_right`.
+    - `polar_apply'` is `QuadraticMap.polar` unfolded, plus `toMul_sub`.
+    - `e(x)` is `QuotientAddGroup.lift` of `x ↦ exp(2πix)`; its kernel by
+      `Complex.exp_int_mul_two_pi_mul_I`.
+    - For `A₂`: `rw` cannot see through `(typeAStandardQuadraticModule 2).carrier = ZMod 3` at
+      instance transparency. Name the map on `ZMod 3` (`a2Map`) and reach its value by
+      `(typeAStandardQuadraticModule_quadratic_one 2).trans`. `norm_num at h` would rewrite the
+      TauCeti value to `True` instead.
+
+Done in Lean: items 1–11, named in STRUCTURES 1.84.
+

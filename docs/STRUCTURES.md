@@ -2564,6 +2564,48 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     of `η(√−2)²`; at other CM points with a split (§8.20's `m`) the same reduction should put
     `θ(Ω)` on `η` at the factors' CM points.
 
+### 1.84 Braidings are quadratic forms: the parity, the semion, odd order, `A₂` (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/` (S76; account `docs/S76-BRAIDINGS.md`):
+  `rSymbolsEquivBichar`, `QuadForm.ofBichar_halfPolar`, `QuadForm.halfPolar_ofBichar`,
+  `exists_quadForm_eq`, `gaugeEquiv_iff`, `diagHom_sq`, `superVec`, `diagHom_parity`,
+  `R_ne_of_sq_eq_neg_one`, `ofCocycle`, `ofAbelianCocycle`,
+  `AbelianCocycle.monodromy_mul_right`, `AbelianCocycle.sq_self`,
+  `AbelianCocycle.self_ne_of_coboundary`, `twoBraiding`, `semion`, `semion_not_coboundary`,
+  `existsUnique_braiding_of_quadraticMap`, `a2QuadForm_gen`, `a2_braiding`.
+- **Statement.**
+  - Over TauCeti's trivial associator for a group `A`, R-symbols are exactly bicharacters
+    `β(a, b) = R^{ab}`: each hexagon is linearity in one variable.
+  - The self-braiding `q(a) = R^{aa}` is a quadratic form whose polar is the double braiding.
+  - For `|A| = 2m + 1`, every `q` is realised (by `polar^{m+1}`), and `q` classifies braidings up
+    to gauge.
+  - For any abelian 3-cocycle `(ω, c)`:
+    - the double braiding is a bicharacter;
+    - `g² = 1 ⇒ c(g, g)² = ω(g, g, g)`.
+  - On `ℤ/2` the four braidings `ζ ∈ μ₄` are `Vec`, super vector spaces (the parity), and the
+    semion and anti-semion. The semion has `F = −1`, `R = i`, and its associator is not a
+    normalised coboundary.
+  - Discriminant forms of odd order are braidings through `e(x) = exp(2πix)`. For `A₂`, the twist
+    is `e(1/3)` on `ℤ/3`.
+- **Classical link.** Our links reached:
+  - Joyal–Street's classification of braided pointed categories by `(A, q)` (1993), at odd order
+    over the trivial associator, together with Eilenberg–MacLane's `H³_ab ≅ Quad` `[memory]`;
+  - the semion obstruction `θ_g² = ω(g, g, g)` (Moore–Seiberg; Kitaev 2006 `[memory]`);
+  - super vector spaces as the pointed shadow of Deligne's `Rep(G, z)`;
+  - the `A₂` discriminant form of Nikulin's theory, through TauCeti's root-lattice isometry.
+
+  The routes are our own: the half-polar bicharacter, and reading the hexagons on TauCeti's
+  scalars.
+- **Could parallel.**
+  - *Milgram as a central charge.* `∑_a R^{aa}` for a discriminant braiding is Milgram's Gauss
+    sum, so TauCeti's `Milgram.lean` should give `c ≡ σ (mod 8)`. This joins P2 stage 4 and the
+    multiplier `(1 + i)√N`.
+  - *The Weil representation.* The double braiding and `q` should be the `S` and `T` of S73 (H3),
+    and the genus-`g` theta transformation through `ℂ[A]^{⊗g}`.
+  - *Parity.* S49's `(−1)^F` on the half-spin modules is `diagHom_parity`. The symmetric half of
+    `μ₄` is where the corpus's commutative algebras live, and the semion is the first category
+    beyond it.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

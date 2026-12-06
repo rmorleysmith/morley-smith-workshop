@@ -709,6 +709,31 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
 - **Later.** With Lerch's formula (PaperLib) the analytic side computes the determinant at every
   class-number-one CM torus by itself; the theta side checks `D = 4` and `D = 8`.
 
+### A37. Abelian anyons: the parity, the semion, and `A₂` (S76, 6 Dec 2026)
+
+- **Mathematics** (`[Lean]`, `TauTrack/Braiding/`).
+  - Over the trivial associator, braidings of `A`-graded spaces are bicharacters.
+  - The twist is `q(a) = R^{aa}`, and the double braiding is its polar form.
+  - At odd order, `q` classifies braidings up to gauge.
+  - On `ℤ/2` the four braidings are `ζ ∈ μ₄`, and `c(g, g)² = ω(g, g, g)`.
+  - The semion has `F = −1` and `R = i`. The `A₂` discriminant form gives twist `e(1/3)` on `ℤ/3`.
+- **Physics** (`[memory]`). These are the abelian anyon theories.
+  - `q(a)` is the topological spin `e^{2πih_a}`, and the double braiding is the Aharonov–Bohm
+    phase.
+  - The parity is the fermion `(−1)^F` of super vector spaces.
+  - The semion has spin `i` (`h = 1/4`). It is the anyon of the bosonic `ν = 1/2` Laughlin state
+    and of the Kalmeyer–Laughlin chiral spin liquid, and it is level-one `SU(2)` Chern–Simons
+    theory (`A₁`, discriminant `ℤ/2`, `q = 1/4`).
+  - `A₂` is level-one `SU(3)`, with spins `h = 1/3`.
+  - Abelian Chern–Simons theory with an even lattice `L` has these braidings on `L^∨/L`. By
+    Milgram's formula the Gauss sum of `q` gives the chiral central charge mod 8.
+  - `sq_self` is the reason the semion cannot be bosonised to a theory with trivial associator: its
+    spin squared is the `F`-move.
+- **Later.**
+  - Milgram as a central charge from TauCeti's `Milgram.lean`.
+  - `A₁` itself: our `twoBraiding` at `ζ = i` is the semion. Matching it to TauCeti's `A₁`
+    discriminant form (`typeAOneZModStandardIsometry`) needs the even-order bridge.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691
