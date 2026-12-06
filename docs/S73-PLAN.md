@@ -2362,8 +2362,9 @@ for `ℤ[√−2]`).
   `polar_d4Vec`: on `(−√−2, 1)`, `E × 0`, `0 × E`, `(√−2, −1 + √−2)` the polar form is
   `2 · CartanMatrix.D 4`, and `det_d4Mat = 1`. `toD4 (p, q) = (e − b, a + b − e, −a + b + c + e,
   −b − c + e)` (`p = a + b√−2`, `q = c + e√−2`) is an isometry onto TauCeti's
-  `checkerboardLattice 4` (`toD4_mem`, `norm_toD4`, `toD4_injective`, `exists_toD4_eq`), so **`ncard_qL_eq`: the maps
-  `f : E → A` with `L₂ · f_*[E] = n` number `r_{D₄}(n)`**: `ncard_qL_two` (`24`),
+  `checkerboardLattice 4` (`toD4_mem`, `norm_toD4`, `toD4_injective`, `exists_toD4_eq`), so
+  **`ncard_qL_eq`: the maps `f : E → A` with `L₂ · f_*[E] = n` number `r_{D₄}(n)`**:
+  `ncard_qL_two` (`24`),
   `ncard_qL_two_mul` (`24 σ_odd(m)` in degree `2m`), `ncard_qL_odd` (`0`).
 
 **Script calibration** (`scratchpad`, `[script]`). Reduced unimodular forms in a box: `1` and the
@@ -2417,5 +2418,91 @@ norm `2` and a `D₄` basis (found, then proved in Lean). For `y² = x⁵ − x`
 - `U(H₂) ≅ GL₂(𝔽₃)` in Lean: the `24` roots are an explicit finite set (`ncard_qL_two`), and an
   isometry is fixed by the images of two of them.
 - The period matrix of the Bolza curve in `ℍ₂` from `H₂` (a symplectic basis of `(ℤ⁴, Im H₂)`), and
-  `χ₁₀ ≠ 0` there, the off-diagonal partner of §8.18's `i · 1₂`.
+  `χ₁₀ ≠ 0` there, the off-diagonal partner of §8.18's `i · 1₂`. Taken on 6 Dec 2026: §8.20.
 - The same reduction over `ℤ[ρ]` with Eisenstein integers, and `m = 5, 6` over `ℤ[√−m]`.
+
+### 8.20 The period matrix of `(E_{√−2}², L₂)` and `χ₁₀ ≠ 0` (6 Dec 2026)
+
+The owner chose on 6 Dec 2026 the period matrix and `χ₁₀` (the second proposal of §8.19).
+
+**Scan (6 Dec 2026, listed).**
+- Corpus: S73 §7.1 `DiagonalOrderTwo` (`χ₁₀` vanishes to order exactly two on the diagonal, index
+  one), S52 `apply_diag_eq_zero`; `Siegel/` (`PhiTenForm`, `ParityGenusTwo`, …) define `χ₁₀`
+  through Fourier–Jacobi data, with no value at a CM point; S51 and S42 use Mathlib-style
+  `SiegelUpperHalfSpace (Fin k)` for seeds. `scripts/numerics/systole_genus2.py` has the Bolza
+  octagon and branch points, no period matrix. grep `period matrix` in `docs/`: none for Bolza.
+- TauCeti: `Analysis/Complex/SiegelUpperHalfSpace.lean` (`SiegelUpperHalfSpace g`, `siegelAction`,
+  `siegelNumerator`, `siegelFactor`), used (olean built 6 Dec 2026, source untouched);
+  `SiegelPeriodMatrix.lean` (`siegelPeriodMatrix Ω = [Ω 1]`, `siegelLatticeMap M = M⁻ᵀ`,
+  period-equivariance), whose conventions we follow without importing it.
+- Mathlib: `Matrix.J`, `symplecticGroup`, `SymplecticGroup.mem_iff`,
+  `PosDef.of_dotProduct_mulVec_pos`, `Matrix.inv_eq_right_inv`,
+  `Matrix.mul_nonsing_inv_cancel_right`.
+
+**`S73/BolzaPeriod.lean`.**
+- *The Riemann form.* `riemannForm u v = L₂ · (u ∧ v)`, Gram matrix `gramE`,
+  **`det_gramE = 1`**; bilinear, alternating (`riemannForm_add_smul_left/right`,
+  `riemannForm_self`, `riemannForm_swap`). `W` is `√−2` on `ℤ⁴`, `W² = −2`;
+  **`riemannForm_W`: `E(u, √−2·u) = L₂ · C_u`**, so `riemannForm_W_even`.
+- *A symplectic basis.* `basisP`: `a₁ = (1 + √−2, √−2)`, `a₂ = (1, √−2)`, `b₁ = (1, 1)` (the
+  diagonal), `b₂ = (−√−2, 1)`; **`basisP_symplectic`: `basisPᵀ E basisP = J`** (Mathlib's
+  `J = [[0, −1], [1, 0]]`), integral inverse `basisQ`.
+- *The period matrix.* `ω = i√2`, `embed : ℤ⁴ → ℂ²` with `√−2 ↦ ω` (`embed_W`: `√−2` acts as the
+  scalar `ω`). **`bPer_mul_Ω`: `bPer · Ω = aPer`** for
+  `Ω = (1/3)[[1 + 2ω, −1 + ω], [−1 + ω, 1 + 2ω]]`, with `det bPer = 1 + ω ≠ 0`; so `bPer⁻¹`
+  sends `bᵢ ↦ eᵢ`, `aᵢ ↦ Ωeᵢ`, TauCeti's period map `(a, b) ↦ Ωa + b`. **`Ω_mem`: `Ω` lies in
+  TauCeti's Siegel upper half-space** (`Im Ω = (√2/3)[[2, 1], [1, 2]]`).
+- *Order eight.* **`gBolza = [[0, 1], [1, √−2]]`: `gBolza H₂ gBolzaᴴ = H₂`, `gBolza⁴ = −1`**, so it
+  preserves `L₂` (`act_realifyD_gBolza`). In the basis it is `bolzaLattice`
+  (`realifyD_gBolza_basisP`), and **`bolzaLattice_eq`: `bolzaLattice = bolzaSymp⁻ᵀ`**, TauCeti's
+  lattice action of `bolzaSymp`. **`bolzaSymp ∈ Sp₄(ℤ)`, `bolzaSymp⁴ = −1`,
+  `siegelAction_bolzaSymp`: `bolzaSymp · Ω = Ω`**, with `det(CΩ + D) = −1`.
+- *`χ₁₀`.* **`not_stable_plane`: if `E(u, v) = 1`, then `span(u, v)` is not `√−2`-stable.** Proof:
+  `E(u, √−2 u) = β` and `E(v, √−2 v) = −γ` are even; pairing `√−2(√−2 u) = −2u` with `v` gives
+  `α² + βγ = −2`; then `α² ≡ 2 (mod 4)`. `exists_stable_plane_productD`: for the product
+  polarisation, `(1, 0)` and `(√−2, 0)` span such a plane.
+
+**Script calibration** (`[script]`). The symplectic basis and `Ω` came from a search over
+`{−1, 0, 1}⁴` (`1120` bases with `Ω ∈ ℍ₂`; the smallest chosen). The `12` order-eight elements of
+`U(H₂)` in a box; `bolzaSymp` from `gBolza`. Theta constants at `Ω` (`|n| ≤ 12`, `30` digits):
+all ten even ones have `|θ| ≥ 0.887`, and `χ₁₀(Ω) = −2⁻¹⁴ ∏ θ² ≈ −4.43·10⁻⁵ − 5.72·10⁻⁶ i`;
+at `i · 1₂` the same code gives `|χ₁₀| ≈ 3·10⁻⁷⁰`.
+
+**Reading.**
+- *Not a product.* If `M · Ω = diag(τ, τ′)` for some `M ∈ Sp₄(ℤ)`, then in the basis of `M` the
+  plane `span(a₁, b₁)` is the complex line `ℂe₁` and `E(b₁, a₁) = 1`; a complex line is stable under
+  the complex scalar `ω`, which is `√−2` (`embed_W`). `not_stable_plane` forbids this `[hand]`. So
+  `Ω` is off the `Sp₄(ℤ)`-orbit of the diagonal, which is the zero divisor of `χ₁₀` (Igusa
+  `[memory]`; the order two is §7.1): **`χ₁₀(Ω) ≠ 0`**. It is the counterpart of §8.18, where every
+  period matrix of `E_i × E_i` lies on the diagonal and `χ₁₀` vanishes.
+- *The curve is Bolza's.* `Ω` is fixed by `bolzaSymp`, of order eight, acting on `ℂ²` by
+  `gBolza`, of trace `ω = ζ₈ + ζ₈³`. Among genus-two curves only `y² = x⁵ − x` has an automorphism
+  of order eight (Bolza 1887; the groups are `C₂, V₄, D₄, C₁₀, D₆, C₃ ⋊ D₄, GL₂(𝔽₃)` `[memory]`),
+  and `Aut(C) = Aut(Jac C, Θ)` (Torelli `[memory]`). On `H^{1,0}` of `y² = x⁵ − x` the map
+  `(x, y) ↦ (ix, ζ₈ y)` has eigenvalues `ζ₈`, `ζ₈³` on `dx/y`, `x dx/y` `[hand]`, matching the
+  trace.
+- *The cusp form at a CM point.* `χ₁₀(Ω) ≠ 0` and `Ω` is a CM point (`E_{√−2}²`); the value is a
+  period to the power ten times an algebraic number (Shimura `[memory]`), not computed here.
+
+**Links that reached classical results.**
+- The zero divisor of `χ₁₀` is the `Sp₄(ℤ)`-orbit of the diagonal, the products of elliptic curves
+  (Igusa 1962 `[memory]`); `not_stable_plane` is the lattice form of "not a product".
+- Bolza's curve, its automorphism of order eight, and its period matrix with entries in
+  `ℚ(√−2)` `[memory]`; Jenni's systole maximum (S45).
+- The Riemann form `E = Im H` of a principal polarisation and the normalised period matrix
+  (Riemann; Siegel `[memory]`); Mathlib's `J`, TauCeti's `siegelAction` and `M⁻ᵀ` lattice action.
+
+**Not done.**
+- The step "diagonal in some basis ⇒ complex symplectic plane" and Igusa's description of the zero
+  divisor are `[hand]`/`[memory]`; the value `χ₁₀(Ω)` is `[script]`, and no Lean theta constant
+  is evaluated at `Ω`.
+- The identification with `y² = x⁵ − x` rests on Bolza's classification and Torelli.
+- `TauCeti/Analysis/Complex/SiegelPeriodMatrix.lean` is not imported (its olean is not built); we
+  state `bolzaSymp⁻¹ᵀ` directly.
+
+**Next (proposal, not agreed).**
+- The whole stabiliser: `U(H₂) ≅ GL₂(𝔽₃)` of order `48`, as `Stab_{Sp₄(ℤ)}(Ω)`.
+- Theta constants at `Ω` in Lean through the corpus's `Siegel/` files, for one explicit non-zero
+  theta value, or a Fourier–Jacobi lower bound.
+- `m = 5, 6, 7, 15` over `ℤ[√−m]`: the exceptions `7, 15` of Hayashida–Nishi need the maximal
+  order `ℤ[(1 + √−m)/2]`, not a `Zsqrtd`.

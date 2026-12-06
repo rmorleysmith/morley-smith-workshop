@@ -2074,6 +2074,35 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   and the `d` part is `Λ²T ⊕ Λ²T̄` (the transcendental lattice), the two rings of the corpus as
   the two eigenvalues of one operator.
 
+### 1.69 The Bolza period matrix: `Ω ∈ ℍ₂` over `ℚ(√−2)`, fixed by order eight (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/BolzaPeriod.lean` (S73-PLAN §8.20): `riemannForm`,
+  `gramE`, `det_gramE`, `W`, `riemannForm_W`, `riemannForm_W_even`, `not_stable_plane`,
+  `exists_stable_plane_productD`, `basisP`, `basisP_symplectic`, `basisQ`, `ω`, `embed`,
+  `embed_W`, `bPer`, `aPer`, `Ω`, `bPer_mul_Ω`, `det_bPer_ne_zero`, `Ω_mem`, `gBolza`,
+  `gBolza_H₂`, `gBolza_pow_four`, `act_realifyD_gBolza`, `bolzaLattice`, `realifyD_gBolza_basisP`,
+  `bolzaSymp`, `bolzaSymp_mem`, `bolzaSymp_pow_four`, `bolzaLattice_eq`,
+  `siegelAction_bolzaSymp`.
+- **Statement.**
+  - The Riemann form `E(u, v) = L₂ · (u ∧ v)` of `L₂` is unimodular, and `E(u, √−2 u) = L₂ · C_u`
+    is even. In the basis `a₁ = (1 + √−2, √−2)`, `a₂ = (1, √−2)`, `b₁ = (1, 1)`, `b₂ = (−√−2, 1)` it
+    is `J`, and the periods satisfy `aPer = bPer · Ω` with
+    `Ω = (1/3)[[1 + 2i√2, −1 + i√2], [−1 + i√2, 1 + 2i√2]] ∈ ℍ₂`.
+  - `[[0, 1], [1, √−2]]` is an automorphism of order eight of `(A, L₂)`; its symplectic matrix
+    fixes `Ω`.
+  - No hyperbolic plane of `E` (`E(u, v) = 1`) is `√−2`-stable, while for the product
+    polarisation `E × 0` is one.
+- **Classical link.** Igusa: `χ₁₀` vanishes exactly on the orbit of the diagonal `[memory]`, so
+  `χ₁₀(Ω) ≠ 0` (numerically `≈ −4.43·10⁻⁵ − 5.72·10⁻⁶ i`, `[script]`); Bolza's curve is the only
+  genus-two curve with an automorphism of order eight (Bolza 1887 `[memory]`).
+- **Could parallel.**
+  - *Genus two is orthogonal*: `bolzaSymp ∈ Sp₄(ℤ)` of order eight is, through
+    `Sp(4) ≅ Spin(3, 2)`, an element of `SO(3, 2)` fixing a negative definite `3`-plane; its
+    eigenvalues are primitive eighth roots.
+  - *The split*: `χ₁₀` vanishes where theta sees only diagonal blocks; at `Ω` the cross term
+    `Ω₁₂ = (−1 + i√2)/3` cannot be removed by `Sp₄(ℤ)`.
+  - *S45 systole*: the same surface maximises the genus-two systole.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

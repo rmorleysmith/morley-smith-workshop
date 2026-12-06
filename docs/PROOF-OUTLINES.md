@@ -7736,6 +7736,30 @@ Done in Lean: all of the above, named in STRUCTURES 1.65–1.66.
 
 Done in Lean: all of the above, named in STRUCTURES 1.67–1.68.
 
+## S73 round 7: the Bolza period matrix and `χ₁₀ ≠ 0` (6 Dec 2026)
+
+`S73/BolzaPeriod.lean`; S73-PLAN §8.20, STRUCTURES 1.69.
+
+1. **Riemann form.** `E(u, v) = pfPair L₂ (u ∧ v)` is `uᵀ G v` (`simp`, `ring`); `det G = 1` by
+   `det_succ_row_zero` then `decide`. Write `u = vecD ⟨u₀, u₁⟩ ⟨u₂, u₃⟩` (`rfl` per coordinate):
+   then `u ∧ √−2·u` is `curveClassD` by definition, and evenness is round 6.
+2. **Basis and `Ω`.** A script searched `{−1, 0, 1}⁴` for `(a₁, a₂, b₁, b₂)` with
+   `E(aᵢ, bⱼ) = −δᵢⱼ` and `Ω = B⁻¹A ∈ ℍ₂`. In Lean everything is a polynomial in `ω = √2·i` with
+   `ω² = −2` (`ω_sq`), and each matrix entry is `linear_combination c * ω_sq` with `c` the
+   quotient by `ω² + 2` (sympy). `Ω ∈ ℍ₂`: `Im Ω = (√2/3)[[2, 1], [1, 2]]`, and
+   `xᵀ(Im Ω)x = (√2/3)(x₀² + x₁² + (x₀ + x₁)²)`; `PosDef.of_dotProduct_mulVec_pos`.
+3. **Order eight.** `gBolza⁴ = −1` and `gBolza H₂ gBolzaᴴ = H₂` by `ext; fin_cases; simp`. The
+   matrix of `gBolza` in the basis, `N`, satisfies `M Nᵀ = 1` for `M = bolzaSymp`, so
+   `N = M⁻ᵀ` (`inv_eq_right_inv`). The fixed point: `AΩ + B = Ω(CΩ + D)` entrywise, and
+   `det(CΩ + D) = −1`, so `siegelAction = Ω(CΩ + D)(CΩ + D)⁻¹ = Ω`
+   (`mul_nonsing_inv_cancel_right`).
+4. **No complex hyperbolic plane.** If `√−2 u = αu + βv` and `√−2 v = γu + δv` with `E(u, v) = 1`,
+   then `β = E(u, √−2 u)` and `−γ = E(v, √−2 v)` are even, and `E(√−2 √−2 u, v) = −2` gives
+   `α² + βγ = −2`. Split `α` even or odd (`Int.even_or_odd'`), and put the nonlinear part in one
+   atom `4(m² − bc) = −2` (`linear_combination`) so that `omega` sees a linear contradiction.
+
+Done in Lean: all of the above, named in STRUCTURES 1.69.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
