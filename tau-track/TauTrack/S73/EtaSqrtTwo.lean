@@ -27,6 +27,8 @@ With `θ₄(ω)⁴ = 2(√2 − 1) θ₃(ω)⁴` and `θ₃(ω)² = 2K(√2 − 
 * `eta_ω_pow_four_legendreK`: `η(ω)⁴ = 2(√2 − 1) K(√2 − 1)² / π²`;
 * `eta_ω_pow_four`: **`η(√−2)⁴ = (Γ(1/8) Γ(3/8))² / (32 √2 π³)`**;
 * `eta_ω_eq`: **`η(√−2) = (Γ(1/8) Γ(3/8))^{1/2} / (2^{11/8} π^{3/4})`**, a positive real.
+* `θv_zero_eq_eta_sq`: with `SingularK.lean`, Bolza's theta-null is
+  `θ[00; 00](Ω) = 2^{5/4} e^{πi/8} ((√2 − i)/2)^{1/2} η(√−2)²`.
 
 This is the Chowla–Selberg value of `η` at the CM point of discriminant `−8` (Chowla and Selberg,
 1949 and 1967; the elliptic-integral form is classical, after Legendre, Jacobi and Ramanujan's
@@ -199,5 +201,36 @@ theorem eta_ω_eq :
     rw [← Real.rpow_natCast, ← Real.rpow_mul Real.pi_pos.le]
     norm_num
   rw [div_pow, hsq, mul_pow ((2 : ℝ) ^ (11 / 8 : ℝ)), h2, hπ]
+
+/-- **Bolza's theta-null is eta squared**:
+`θ[00; 00](Ω) = 2^{5/4} e^{πi/8} ((√2 − i)/2)^{1/2} η(√−2)²`. The genus-two theta constant at
+Bolza's point and `η²` at the CM point `√−2` of its elliptic factor carry the same period
+`Γ(1/8)Γ(3/8)/(2π)^{3/2}`. -/
+theorem θv_zero_eq_eta_sq :
+    BolzaThetaRatio.θv 0 = Complex.exp (((π / 8 : ℝ) : ℂ) * I) *
+      ((Real.sqrt 2 - I) / 2) ^ (1 / 2 : ℂ) * (((2 : ℝ) ^ (5 / 4 : ℝ) : ℝ) : ℂ) *
+      η BolzaPeriod.ω ^ 2 := by
+  rw [θv_zero_chowla_selberg, eta_ω_eq]
+  set G := Real.Gamma (1 / 8) * Real.Gamma (3 / 8)
+  have hG : 0 < G := mul_pos (Real.Gamma_pos_of_pos (by norm_num))
+    (Real.Gamma_pos_of_pos (by norm_num))
+  have h1 : ((2 : ℝ) ^ (11 / 8 : ℝ)) ^ 2 = (2 : ℝ) ^ (5 / 4 : ℝ) * (2 : ℝ) ^ (3 / 2 : ℝ) := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul (by norm_num), ← Real.rpow_add (by norm_num)]
+    norm_num
+  have h2 : (π ^ (3 / 4 : ℝ)) ^ 2 = π ^ (3 / 2 : ℝ) := by
+    rw [← Real.rpow_natCast, ← Real.rpow_mul Real.pi_pos.le]
+    norm_num
+  have h3 : (2 * π) ^ (3 / 2 : ℝ) = (2 : ℝ) ^ (3 / 2 : ℝ) * π ^ (3 / 2 : ℝ) :=
+    Real.mul_rpow (by norm_num) Real.pi_pos.le
+  have hr : G / (2 * π) ^ (3 / 2 : ℝ) = (2 : ℝ) ^ (5 / 4 : ℝ) *
+      (Real.sqrt G / ((2 : ℝ) ^ (11 / 8 : ℝ) * π ^ (3 / 4 : ℝ))) ^ 2 := by
+    have ha : (0 : ℝ) < (2 : ℝ) ^ (5 / 4 : ℝ) := by positivity
+    have hb : (0 : ℝ) < (2 : ℝ) ^ (3 / 2 : ℝ) := by positivity
+    have hc : (0 : ℝ) < π ^ (3 / 2 : ℝ) := by positivity
+    rw [div_pow, mul_pow, Real.sq_sqrt hG.le, h1, h2, h3]
+    field_simp
+  rw [hr]
+  push_cast
+  ring
 
 end TauTrack.S73.EtaSqrtTwo
