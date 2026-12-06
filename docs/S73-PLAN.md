@@ -3783,4 +3783,59 @@ lattices of §8.2(c).
 **Next.** The modelling target §5 (iii): log-periodic poles of a discretely self-similar
 profile. Also helicity conservation for the inviscid Galerkin flow (STRUCTURES 1.96, "could
 parallel"), via the Lamb form `(u·∇)u = ω × u + ∇|u|²/2` and the antisymmetry of
-`(ω_p × u_q) · ω_r` under `p ↔ r`.
+`(ω_p × u_q) · ω_r` under `p ↔ r`. The owner chose the helicity first (6 Dec 2026): §9.5.
+
+### 9.5 Galerkin truncations on `T³` conserve helicity (6 Dec 2026)
+
+The owner's choice of 6 Dec 2026, relayed by the main session; §5 (iii) waits.
+
+**Library check (6 Dec 2026).** `grep -rli helicity` over TauCeti and Mathlib: no files. Octo
+(Mathlib) for "helicity conservation Galerkin truncation Euler": nothing relevant. Mathlib
+supplies the cross product (`crossProduct`, `⨯₃`, `cross_apply`, `cross_cross`,
+`triple_product_permutation`) and `HasDerivAt.star`. Corpus: F3's `S73/GalerkinEnergy.lean`
+(`nonlin`, `leray`, `dot_leray`, `GalerkinSolution`), reused unchanged.
+
+**Lean** (`S73/GalerkinHelicity.lean`, standard axioms). `vort k v = i k × v` is the vorticity
+coefficient. The helicity is `H = ∑_{k ∈ S} Re(û_k · conj ω̂_k)`, i.e. `(2π)⁻³∫ u · ω`.
+- **`transfer_eq_zero`: `∑_{k ∈ S} B_k · conj ω̂_k = 0`**, i.e. `∫ (u·∇)u · ω = 0`, for real
+  divergence-free finite Fourier sums. Over the index set `S × S ∋ (k, p)`, with `q = k − p` and
+  `r = −k` (`conj ω̂_k = ω̂_{−k}` by reality), the term is `i(û_p · q)(û_q · ω̂_r)`.
+  1. Swap `p ↔ q`, the involution `(k, p) ↦ (k, k − p)`.
+  2. **The Lamb form, term by term** (`lamb_term`, the vector triple product):
+     `i(û_q · p)(û_p · ω̂_r) = (ω̂_p × û_q) · ω̂_r + i(û_p · û_q)(p · ω̂_r)`.
+  3. The gradient term is odd under `p ↔ q`, since `(p + q) · ω̂_r = −r · ω̂_r = 0`
+     (`gradTerm_add_swap`).
+  4. The Lamb term is odd under **`p ↔ r`**, the involution `(k, p) ↦ (−p, −k)`, since
+     `(a × b) · c = −(c × b) · a` (`lambTerm_add_swap`).
+  The involutions run through `sum_comp_involution`: a finite sum is unchanged by an involution
+  `g` when the terms `g` carries out of `S × S` vanish. That holds by support and reality.
+- `transfer_leray_eq_zero`: the Leray projection changes nothing, since `k · ω̂_k = 0`.
+- **`hasDerivAt_helicity`: `H' = −2ν ∑_{k ∈ S} |k|² Re(û_k · conj ω̂_k)`** along the Galerkin
+  system of §9.3. The curl is self-adjoint (`dot_star_vort`), so `H' = 2 Re ∑ û_k' · conj ω̂_k`.
+- **`helicity_const`: for `ν = 0` the helicity is constant.**
+- Witness: `beltrami_isGalerkinField`, `helicity_beltrami`. The Beltrami mode
+  `u = (sin x₃, cos x₃, 0)` on `S = {±e₃}` has `ω = u` and `H = 1`, so the law is not vacuous.
+
+**Script** (`scripts/numerics/s73_galerkin_helicity.py`, floats printed, not asserted).
+- Setting: 26 modes `0 < |k|² ≤ 3`, with a random real divergence-free start.
+- `H` by Fourier equals the grid mean of `u · ω` to 12 digits.
+- Under RK4 to `t = 2`, `E` drifts by `2·10⁻¹¹` and `H` by `2·10⁻¹⁰`, while energy moves between
+  modes.
+- Control: keeping only half of each `p ↔ q` pair in the convolution multiplies `E` by about 13
+  and changes `H` by 16%.
+
+**Not formalised.** Existence of the Galerkin solution, as in §9.3. The passage `S ↑ ℤ³`: for weak
+solutions helicity conservation needs regularity (Chae 2003). The energy analogue is Onsager's
+criterion (Cheskidov, Constantin, Friedlander and Shvydkoy 2008). Helicity conservation for smooth Euler
+solutions is classical and not restated.
+
+**Links to classical results.** Our links reached:
+- the conservation of helicity by the Euler equations (Moreau 1961, Moffatt 1969);
+- its survival under sharp Fourier truncation (Kraichnan 1973), whose per-triad form is Waleffe's
+  helical decomposition (1992).
+The new reading: F3's single involution `q ↔ r` gives energy. Helicity needs two involutions,
+`p ↔ q` (to reach the Lamb form) and `p ↔ r` (for the triple product), after the vector triple
+product identity. These are two transpositions of the triad's three slots, and so generate its
+`S₃`. STRUCTURES 1.104.
+
+**Next.** §5 (iii), the log-periodic poles, when the owner calls for it.

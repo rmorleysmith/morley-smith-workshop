@@ -8256,6 +8256,40 @@ Done in Lean: all of the above, named in STRUCTURES 1.96.
 
 Done in Lean: all of the above, named in STRUCTURES 1.99.
 
+## S73 round 22: Galerkin truncations conserve helicity (6 Dec 2026)
+
+`S73/GalerkinHelicity.lean`; S73-PLAN §9.5, STRUCTURES 1.104.
+
+1. **Curl.** `curlv P v = i P ⨯₃ v`, with `vort k = curlv (kc k)`. Every vector identity is
+   proved by `simp [dot, curlv, cross_apply, Fin.sum_univ_three]` and `ring`:
+   - `star_vort`;
+   - `dot_vort_kc` and `dot_kc_vort_neg` (`k · ω̂_k = k · ω̂_{−k} = 0`);
+   - `dot_star_vort` (self-adjointness);
+   - `lamb_term`, `dot_cross_add_swap`.
+2. **Reindexing.** `sum_comp_involution`: filter `S × S` to `{x : g x ∈ S × S}` on both sides
+   (`Finset.sum_filter`, the dropped terms vanish), then `Finset.sum_nbij' g g`. Its corollary
+   `sum_eq_zero_of_involution`: if `f ∘ g = −f`, then `−Σ = Σ`, so `Σ = 0` (`linear_combination`).
+3. **Transfer to triads.** `rw [Finset.sum_product]`, `star_vort_eq` (`conj ω̂_k = ω̂_{−k}`), and
+   F3's `dot_sum_mul`.
+4. **Three steps.** `swapPQ (k, p) = (k, k − p)`, `swapPR (k, p) = (−p, −k)`, both involutive by
+   `simp`. A term leaving `S × S` vanishes:
+   - under `swapPQ`, because `û_{k−p} = 0` (support);
+   - under `swapPR`, because `û_p = 0` when `−p ∉ S` (reality and support), or `û_{−k} = 0`.
+   `transTerm_swapPQ` is `lamb_term` after `sub_sub_cancel`. `gradTerm_add_swap` uses
+   `dot_kc_add` and `linear_combination (−i(û_p · û_q)) · (k·ω̂ = p·ω̂ + q·ω̂)`.
+5. **Derivative.** `crossCLM k` is `LinearMap.toContinuousLinearMap` of the cross product,
+   restricted to `ℝ`; `vort k v = I • crossCLM k v`. Then:
+   - `hasDerivAt_pi` gives the components, and `.mul` and `.star` handle each product;
+   - `reCLM` takes the real part;
+   - `dot_star_vort` and `re_dot_star_comm` turn the two halves into `2 Re(u' · conj ω)`.
+   The rest is F3's pattern: `h2` splits the Galerkin field, `hA` kills the transfer, and `ring`.
+6. **Constancy.** `is_const_of_deriv_eq_zero`.
+7. **Witness.** `beltrami_e₃` and `beltrami_neg_e₃` are proved by `simp only [beltrami, h, ↓reduceIte]`,
+   not `if_pos`/`if_neg` (deprecated). Plain `simp` turns `−e₃ = e₃` into `e₃ = 0` before it uses
+   the hypothesis. `conj 2 = 2` is `map_ofNat`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.104.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

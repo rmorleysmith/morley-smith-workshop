@@ -3023,6 +3023,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.**
   - *Helicity*: the same involution with `û_q · û_r` replaced by `û_q · (ik × û_r)`-type terms should
     give conservation of helicity `∑ û_k · (ik × conj û_k)` for the inviscid Galerkin flow (F4).
+    Done in 1.104 (6 Dec 2026). One involution was not enough: it took `p ↔ q` and `p ↔ r`.
   - *Shell models*: the shell version is `sum_mul_field_eq_zero`; models with other triad
     interactions (Sabra, GOY) would be other involutions.
 
@@ -3096,7 +3097,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   linking number in the flow on lattices of 1.49.
 - **Could parallel.**
   - *Helicity conservation* for the inviscid Galerkin flow (1.96): the triple product
-    `(ω_p × u_q) · ω_r` is antisymmetric under `p ↔ r`, the same kind of involution.
+    `(ω_p × u_q) · ω_r` is antisymmetric under `p ↔ r`, the same kind of involution. Done in
+    1.104 (6 Dec 2026).
   - *Blow-up and linking*: in a blow-up scenario that concentrates helicity, the helicity would
     be read as linking (PHYSICS-LINKS A30). For the Hopfion, `∫ A · u` is fixed by the topology.
   - *Genus two*: §8.4's question, the link of `χ₁₀ = 0` in its circle bundle, would put an
@@ -3208,6 +3210,33 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     (`ℤ/3`, `q = e(1/3)`), with Gleason's ternary invariance `Y ↦ ωY`, and `ℤ[i]`-codes.
   - Quantum codes: `n` semions as `n` qubits, the Weil representation as the Clifford group on
     `(ℂ²)^{⊗n}` (PHYSICS-LINKS A37).
+
+### 1.104 Galerkin truncations conserve helicity: the Lamb form and two triad involutions (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/GalerkinHelicity.lean` (S73-PLAN §9.5):
+  `transfer_eq_zero`, `transfer_leray_eq_zero`, `hasDerivAt_helicity`, `helicity_const`,
+  `lamb_term`, `sum_comp_involution`, `helicity_beltrami`. Calibration
+  `s73_galerkin_helicity.py` (floats, not asserted).
+- **Statement.**
+  - For a real divergence-free finite Fourier sum `u` on `T³` with modes `S`,
+    `∑_{k ∈ S} B_k · conj ω̂_k = 0`, where `B = (u·∇)u` and `ω̂_k = i k × û_k`. This also holds
+    after the Leray projection.
+  - Along the Galerkin system `û_k' = −P_kB_k − ν|k|²û_k`,
+    `H' = −2ν ∑ |k|² Re(û_k · conj ω̂_k)`. So `H = (2π)⁻³∫ u · ω` is conserved when `ν = 0`.
+  - The Beltrami mode `(sin x₃, cos x₃, 0)` is a witness with `H = 1`.
+- **Classical link.** Moreau (1961), Moffatt (1969): Euler conserves helicity. Kraichnan (1973):
+  so does the truncated system. Waleffe (1992): helical triads. Our link:
+  - energy (1.96) used one transposition of the triad `(p, q, r)`;
+  - helicity uses two, `p ↔ q` to reach the Lamb form `ω × u + ∇|u|²/2` and `p ↔ r` for the
+    triple product `(ω̂_p × û_q) · ω̂_r`;
+  - together they generate the `S₃` of the triad.
+- **Could parallel.**
+  - *Linking* (1.99): for a Galerkin field whose streamlines close, the conserved `H` is a
+    linking number times flux². The Hopfion is not a Galerkin field on `T³`, so this is a
+    parallel only.
+  - *Shell models*: helical shell models (Sabra and its helical variants) keep a second quadratic
+    invariant. In this language that is a second involution on the nearest-neighbour triads of
+    `DyadicShell` (1.95).
 
 ## 2. Index of earlier key facts
 
