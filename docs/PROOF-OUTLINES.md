@@ -9011,7 +9011,81 @@ Route B′, same afternoon (STRUCTURES 1.79; account §7.5). No named input; RH 
     - Pitfall: `gammaFactor` is an `if` under `Classical`; `simp` does not rewrite `χ⁻¹.Even` inside it. Use `by_cases`
       and `ite_eq_left`/`ite_eq_right` (not the deprecated `if_pos`/`if_neg`).
 
-Done in Lean: items 18–48, named in STRUCTURES 1.79, 1.81 and 1.92.
+### Link-ups (6 Dec 2026, night; account §6.5, §7.11–§7.14)
+
+49. **The Tate twist** (`ExplicitFormula.lean`, `ExplicitFormulaFor.twist`). Test any explicit formula against
+    `u(x)eʲˣ`: its bilateral transform is `û(z + j)`, so the zeros move to `ρ + j`, the poles to `1 + j` and `j`, and
+    the prime coefficients become `a(m)mʲ` and `b(m)m⁻ʲ`. §7.4's `zetaExplicitFormula_twist` is the case `ξ = ξ_ℚ`.
+50. **The Tate part of the central object** (`TateFactorGauss.lean`, `tatePart_explicitFormula`; B1, 1b6f30b).
+    - Twist §7.7's formula for `ζ_{ℚ(i)}` by `j = 1` and multiply by `r = rank_ℤ` of S62's `galoisInv splitPrimes`
+      (`r = 4`).
+    - Prime side: `Σ_{N𝔞 = n} Λ(𝔞) = Λ(n)(1 + χ₋₄(n))` (`normCoeff_vonMangoldt_gauss`). Take logarithmic derivatives
+      of S62's `ζ_{ℚ(i)} = ζ L(χ₋₄)` on `Re s > 1`; both sides are Dirichlet series, so their coefficients agree
+      (Mathlib's `LSeries.eq_of_LSeries_eventually_eq`, through item 53's generic step). Conjugates: `χ₋₄` is real
+      (`conj_chiFour_apply`).
+    - The polar term `r(û(1) + û(2))` carries Tate's multiplicity.
+51. **Dirichlet from ray class** (`RayDirichletExplicit.lean`, `dirichletExplicitFormula_of_rayClass`; B2, ab3ee66).
+    At `K = ℚ`, `ψ = toPrimitiveRayClassCharacter χ` for primitive `χ ≠ 1`.
+    - Completion: TauCeti's entire completion of the Dirichlet card is `N^{s/2}Λ(χ, s)`, a ray completion of `ψ`
+      (`dirichletData_entireCompletion`, from item 48).
+    - Archimedean term: one real place, even or odd as `χ` is (`rayArchSide_rat`).
+    - Prime side: `Σ_{N𝔞 = n} ψ(𝔞)Λ(𝔞) = χ(n)Λ(n)` (`rieszCoeff_toPrimitiveRayClassCharacter`), from
+      `L(ψ, s) = L(χ, s)` by logarithmic derivatives and uniqueness of coefficients.
+52. **S42's class `L`-functions in the formula** (`ClassEpsteinLink.lean`; B2, dead4b9). For `χ ≠ 1` on the class
+    group of an imaginary quadratic `K`:
+    - `classL_eq_heckeLFunctionC`: S42's `Σ_c χ(c)ζ(s, c)` and TauCeti's Hecke `L`-function are one Dirichlet
+      series on `Re s > 1`, both analytic on the connected set `ℂ ∖ {1}`; the identity theorem.
+    - `heckeClassXi_eq_zero_iff_classL`, `analyticOrderNatAt_heckeClassXi_eq_classL`: the zeros of `ξ_χ` lie in the
+      strip (`re_mem_Ioo_of_heckeClassXi_eq_zero`), and on `Re s > 0` `ξ_χ` is `L(s, χ)` times a gamma factor with no
+      zeros there, so zeros and orders agree.
+    - `heckeClassExplicitFormula_classL`: rewrite the sum over zeros in §7.9's formula.
+53. **Prime sides and Kuroda** (`KurodaPrimeSide.lean`; B2, 159d3b8).
+    - Generic step `normCoeff_vonMangoldt_eq`: if `ζ_K = ζ · Π L(χ)` on `Re s > 1`, then `−ζ_K′/ζ_K` is the sum of the
+      `−L′/L`, and the coefficients give `Σ_{N𝔞 = n} Λ(𝔞) = Λ(n) Σ_χ χ(n)`.
+    - Instances at `ℚ(i)`, `ℚ(ρ)`, `ℚ(ζ₁₂)` from the corpus factorisations; `dedekindExplicitFormula_twelve` with
+      the characters real.
+    - `kuroda_primeSide`: add the three instances and `Λ(1 + χ₁₂)`; the relation
+      `Λ_{ℚ(ζ₁₂)} + 2Λ = Λ_{ℚ(i)} + Λ_{ℚ(ρ)} + Λ(1 + χ₁₂)` is then arithmetic in `ℤ[χ]`.
+54. **Zero sides for `ℚ(ζ₁₂)`** (`TwelveZeros.lean`, `zeroSide_twelve`; B2, 03249c1).
+    - `rayArchSide_complex`: a complex place is an even plus an odd real place in the kernels, by the digamma
+      duplication formula (Mathlib's `Complex.digamma_two_mul`), `gammaArchKernel_one_zero`.
+    - `dedekindArchSide_twelve`: `|d_K| = 144 = 1·4·3·12` (`discr_twelve`, from Mathlib's cyclotomic discriminant)
+      and the parities of `χ₋₄`, `χ₋₃`, `χ₁₂` split the archimedean term into four.
+    - Subtract the four formulas (§7.7, §7.8) from `dedekindExplicitFormula_twelve`: prime, polar and archimedean
+      terms cancel (`primeSide_add` and the archimedean split above), so the zero sides agree. Nothing about the
+      zeros is used.
+55. **Hecke's inversion as the Weil `S`** (`HeckeWeilS.lean`; B4, 0eb3e18).
+    - The lattice: `𝓞_K` is not integral in Mathlib's Euclidean mixed space (for `ℤ[ρ]`, `⟨1, ρ⟩ = −1/2`); scale to
+      `L = √2 · 𝓞_K`, even since `‖√2 a‖² = 2N(a)` (`isEven_sqrtTwoLattice`). Covolume `√|d_K|`, so `|A_L| = |d_K|`
+      by TauCeti's `IsIntegral.covolume_eq_sqrt_card_discriminantGroup`.
+    - `thetaSeries_sqrtTwoLattice`: `θ_L(is/2) = θ(𝓞_K, s)`, term by term.
+    - Compare item 42 at `χ = 1`, `𝔞 = 1` (`latticeTheta_one_inv`) with the `0`-row of S76's `thetaVec_S_smul`
+      (`thetaSeries_S_smul_eq_sum`). Both start from `θ(𝓞_K, 4/s)` at `τ = is/2`, so
+      `Σ_a θ_a(is/2) = θ(𝔡⁻¹, s)` (`sum_thetaVec_eq_latticeTheta_dualOne`), and `θ_{L^∨}(is/2) = θ(𝔡⁻¹, s)` by
+      TauCeti's `IsIntegral.thetaSeries_dual_eq_sum`. The dual lattice is never computed.
+56. **One completion of a class group `L`-function** (`ClassEpsteinLink.lean`; A3, cd35002).
+    - `classGammaFactor_eq_two_mul`: `|d_K|^{s/2}Γ_ℂ(s) = 2(√|d_K|/2)^s π^{−s}Γ(s)`, from `Γ_ℂ(s) = 2(2π)^{−s}Γ(s)`
+      and `|d|^{s/2} = (√|d|)^s` (`discr_cpow_half`).
+    - `heckeClassXi_eq_two_mul_completedClassL`: on `Re s > 1` both are class sums, matched class by class by S42's
+      `completedPartialZeta_eq` and item 52's `classL_eq_heckeLFunctionC`. Both sides are analytic on `ℂ ∖ {0, 1}`
+      (S41's `epsteinFEPair` for each class, `differentiableAt_completedPartialZeta`), which is connected as the
+      complement of a countable set; the identity theorem.
+    - `heckeClassXi_one_sub_eq`: S42's `ξ(1 − s, χ) = ξ(s, χ)` on `Re s > 1`, then the identity theorem on `ℂ`.
+      `heckeClassRootNumber_mul_heckeClassXi_inv`: with §7.9's equation, `W(χ)ξ_{χ⁻¹} = ξ_χ`.
+    - Pitfalls: `inv_cpow` needs `arg 2 ≠ π` (`Complex.arg_ofReal_of_nonneg`); the normed group on the mixed space
+      needs `open scoped Classical in`; `mul_cpow_ofReal_nonneg` is deprecated, use `ofReal_mul_cpow`.
+57. **The four curves `ℓ`-adically; Hodge = Tate over `ℚ(i)`** (`TateGaussEtale.lean`; C2, 155576f, 6feaeb6).
+    - `cycleClass_fixed_of_apply_eq`: in §6.4's realisation `galClass σ ι` is the identity when `σι = ι`, so the
+      stabiliser of `ι`, `Gal(ℚ̄/ℚ(i))`, fixes every class.
+    - `conjClass_classGraphI`: `Γ_{−i} = 2[E × 0] + 2[0 × E] − Γ_i`, coordinate by coordinate
+      (`rcases i with j | j <;> fin_cases j <;> rfl`); it differs from `Γ_i` at coordinate `inl 0` (at `inl 1` the two
+      agree). With `cycleClass_injOn`, an element moving `ι` moves `Γ_i` (`fourCurves_galoisAct`).
+    - `tate_EiEi_gauss_etale`: all of `NS` is fixed; S62's pole of order `rank NS` for `L(H², s)L(H² ⊗ χ₋₄, s)`;
+      `rank NS = 4 = dim` of S52's rational Hodge classes.
+    - `galoisInv_oddPrimes_eq_etaleInv`, `mem_galoisInv_splitPrimes_iff_etale`: S62's modelled invariants are
+      §6.4's `etaleInv`, over `ℚ` and over `ℚ(i)`.
+
+Done in Lean: items 18–57, named in STRUCTURES 1.79, 1.81, 1.92 and 1.98–1.102.
 
 ## S76: braidings are quadratic forms (6 Dec 2026)
 
