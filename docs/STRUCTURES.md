@@ -3053,6 +3053,25 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The Schottky pair `E₈ ⊕ E₈`, `D₁₆⁺` (S44, S46): the spinor gluing at genus `g`.
   - `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄` (CS-FRAMES).
 
+### 1.98 Tate's multiplicity is the polar coefficient of Weil's explicit formula for `ζ_{ℚ(i)}(s − 1)^r` (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S75/TateFactorGauss.lean` and `S75/ExplicitFormula.lean` (account
+  `docs/ZETA-TATE-CONSOLIDATION.md` §7.11, link B1): `ExplicitFormulaFor.twist`,
+  `LSeries_normCoeff_vonMangoldt_gauss`, `normCoeff_vonMangoldt_gauss`, `tatePart_explicitFormula`.
+- **Statement.**
+  - The Tate twist of any explicit formula: testing against `u(x)eʲˣ` moves the zeros to `ρ + j` and the prime
+    coefficients to `a(m)mʲ`, `b(m)m⁻ʲ`.
+  - Over `ℤ[i]`, `Σ_{N𝔞 = n} Λ(𝔞) = Λ(n)(1 + χ₋₄(n))`, from S62's `ζ_{ℚ(i)} = ζ L(χ₋₄)`.
+  - For the Tate part `ζ_{ℚ(i)}(s − 1)^r` of the central object (§2 index, `S62/IdealSum`), `r = rank NS(E_i × E_i) = 4`:
+    `r Σ_ρ m_ρ û(ρ + 1) = r(û(1) + û(2) + arch_{ℚ(i)}(u eˣ) − prime side with coefficients mΛ(m)(1 + χ₋₄(m)))`.
+- **Classical link.** Our links reached Dedekind's factorisation `ζ_{ℚ(i)} = ζ L(χ₋₄)` with the decomposition law in
+  `ℤ[i]` (Fermat, Gauss) as an identity of prime sides, Weil's explicit formula (1952) for `ζ_{ℚ(i)}(s − 1)`, and
+  Tate's conjecture on the order of the pole (Tate 1965), proved for `E_i × E_i` in S62, as the polar coefficient.
+- **Could parallel.**
+  - With non-zero infinity type (account §8 proposal), the factor `L(ψ, s)²`, and so the explicit formula of the whole
+    central object by `sum_primeSide`.
+  - `E_i × E_ρ` and `E_ρ × E_ρ` (S67): the same link with `ζ_{ℚ(ρ)} = ζ L(χ₋₃)` and their NS ranks.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
