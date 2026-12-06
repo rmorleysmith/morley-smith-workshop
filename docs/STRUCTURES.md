@@ -2193,6 +2193,30 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *Centralisers*: the stabiliser is the centraliser of `√−2`, as `End` of a CM abelian variety
     is the centraliser of its CM field.
 
+### 1.72 The explicit formula on Witt families; Weil's criterion over 𝔽_p in point counts (6 Dec 2026)
+
+- **Status.** Lean for the function-field part, standard axioms: `S75/WeilPencil.lean`. The rest is a check against
+  PaperLib's `IsSelbergClass.weilExplicitFormula` (account `docs/ZETA-TATE-CONSOLIDATION.md` §7.3).
+- **Statement.**
+  - The generalised von Mangoldt function of an arithmetic zeta is its ghost map weighted by `log p`:
+    `Λ(pⁿ) = log p · w_n(x_p)`, which is `log p · #X(𝔽_{pⁿ})` for a scheme. PaperLib's Euler-product axioms are the
+    condition that `F` comes from a Witt family.
+  - The prime side is additive in the Witt family, and the Tate twist `[p^j]` is the test-function twist `u ↦ u·e^{jx}`.
+    So the explicit formula of a cellular scheme follows from that of `ζ`, and Poincaré duality `n_{d−j} = n_j` is its
+    symmetry `u(x) ↔ u(−x)`.
+  - Over `𝔽_p`, the Frobenius pencil is the Toeplitz form `p^{min(i,j)} t_{|i−j|}`, `t_d = p^d + 1 − #E(𝔽_{p^d})`.
+    RH for `E mod p` holds iff that form is positive semidefinite (`weil_countToeplitz_nonneg_iff`), and it is
+    (`countToeplitz_nonneg`).
+- **Classical link.** Weil (1952): the explicit formula and the criterion over number fields and function fields alike.
+  Carathéodory–Toeplitz for positive Toeplitz forms. Bombieri (2000) for the converse. Our links reach Weil's criterion
+  over `𝔽_p` (through the Siegel-index pencil and T1's ghost components) and Poincaré duality.
+- **Could parallel.**
+  - *The parity*: the explicit formula is a supertrace (Lefschetz signs in `[1] + [p] − y_p`), and positivity holds for
+    each weight piece with its sign removed: `(−1)^F` of S49.
+  - *The central object*: for `L(H²/ℚ(i))` by ideals, the Witt family's ghost components are traces of Frobenius on
+    `H²`, so its explicit formula has the `H²` point counts as prime side.
+  - *RH certified*: with Alpöge's RH, Weil positivity for `ζ` and for every cellular scheme is unconditional.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

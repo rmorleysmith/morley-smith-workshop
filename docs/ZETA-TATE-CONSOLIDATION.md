@@ -305,9 +305,85 @@ Classical: Riemann–von Mangoldt, Guinand (1948), Weil (1952), Bombieri (*Remar
 
 Recommendation: C, then E3; B later if the owner wants the formula inside tau-track.
 
+### 7.3 Paths through our framework (checked 6 Dec 2026, evening)
+
+The owner asked whether E1 has a route through our framework, and whether the framework gives insight or direction
+that PaperLib's formalisation does not.
+
+**E1 itself: no shortcut.** The analytic heart is the same on every route: the Hadamard product of `ξ` (TauCeti) and a
+contour shift with growth bounds on the horizontal edges (PaperLib's `HorizontalLogDeriv`, `VerticalStirling`). Our
+framework holds the prime side (the Dirichlet algebra, Witt vectors), which is formal, and has no analysis to put in
+their place. Route B of §7.2 is the only own route, and it would rebuild what PaperLib has.
+
+**What the framework adds.** PaperLib's Selberg class has two proved members, `one` and `riemannZeta`, and nothing on
+products, schemes, point counts, function fields or positivity (grep of the crawled closure for "positive definite"
+and "criterion": none). Our framework adds four things.
+
+1. *PaperLib's Euler-product axioms are our Witt families.* `eulerProduct_support` and `eulerProduct_eq` say
+   `F = exp Σ b_F(n) n^{−s}` with `b_F` supported on prime powers. In our terms `F = arithmeticZeta x` with
+   `n·b_F(pⁿ) = w_n(x_p)`, so **`Λ_F(pⁿ) = log p · w_n(x_p)`: the generalised von Mangoldt function is the ghost map
+   weighted by `log p`** (`logDeriv_arithmeticZeta_apply` and `D_log = Σ_p log p · D_{v_p}`,
+   `logDerivation_apply_eq_sum`). For the arithmetic zeta of a scheme, `Λ(pⁿ) = log p · #X(𝔽_{pⁿ})`. An Epstein
+   zeta of class number > 1 (Davenport–Heilbronn, `docs/WEIL-POSITIVITY-NOTES.md`) has a functional equation and a
+   Hadamard product but no Witt family, since its coefficients are not multiplicative.
+2. *Functoriality: the explicit formula of every cellular scheme follows from that of `ζ`.* Witt addition is the
+   Dirichlet product (`arithmeticZeta_add`), so the prime side is additive. The Tate twist `[p^j]` multiplies `w_n` by
+   `p^{jn}`. With PaperLib's `û(s) = ∫ u(x)e^{(s−1/2)x} dx` it is `u ↦ u·e^{jx}`, `û ↦ û(· + j)`. For `X` with
+   `x_p = Σ_j n_j[p^j]` (`ℙⁿ`, `LG(N, 2N)`, Grassmannians: `ζ_X = ∏_j ζ(s − j)^{n_j}`), summing PaperLib's formula
+   over `u·e^{jx}` gives
+   `Σ_j n_j Σ_ρ m_ρ û(ρ + j) = Σ_j n_j (û(j) + û(j + 1) + A(u·e^{jx}))
+   − Σ_{p,k} log p · #X(𝔽_{pᵏ}) (p^{−k/2} u(k log p) + p^{−k(d + 1/2)} u(−k log p))`,
+   with `A` PaperLib's archimedean term and `d = dim X`. The mirrored prime term carries `p^{−kd} #X(𝔽_{pᵏ})` because
+   `n_{d−j} = n_j`, so Poincaré duality is the symmetry `u(x) ↔ u(−x)` of the formula. For `LG(N, 2N)` the counts are
+   `natCard_lagrangianSubFq` (§9). Not formalised; a corollary of E1 for `ζ`, by linearity.
+3. *The explicit formula is a supertrace; positivity is about a trace.* The model Witt vector `[1] + [p] − y_p` carries
+   the Lefschetz signs `+, +, −` of `H⁰, H², H¹`. The explicit formula of `ζ(E, s)` is the signed sum of three
+   formulas. Weil positivity is a statement about each weight piece with its sign removed, normalised to its own
+   critical line `Re s = (w + 1)/2`. This is the parity of S49 (`(−1)^F`, supertrace against trace) acting on the
+   explicit formula. In item 4 the positive form is built from `+w_d(y_p)`, the `H¹` piece with its sign removed.
+4. *The function-field criterion, both directions, in point counts: `S75/WeilPencil.lean` (new).*
+   - `pencilMat_eq_toeplitz`: when the roots are stable under `α ↦ q/α`, the Frobenius pencil of
+     `Hub/RHPencil.lean` is the Toeplitz form `q^{min(i,j)} s_{|i−j|}` in the power sums of the roots.
+   - `ghost_ofSeries_modelPoly`: at every prime, good or bad, the ghost components of `y_p` are
+     `pᵏ + 1 − #(E mod p)(𝔽_{pᵏ})`. `ghost_modelPoly_eq_pow_add_pow`: over `ℂ` they are `αᵏ + βᵏ`.
+   - **`weil_countToeplitz_nonneg_iff`: at a good prime, RH for `E mod p` holds iff the Toeplitz form
+     `p^{min(i,j)} t_{|i−j|}`, with `t₀ = 2` and `t_d = p^d + 1 − #(E mod p)(𝔽_{p^d})`, is positive semidefinite.**
+   - `countToeplitz_nonneg`: it is, by the Hasse bound.
+   - After `cᵢ ↦ p^{i/2}cᵢ` the form is `Σ_d g(d) p^{−d/2} t_d` with `g = c ⋆ c̃`. That is Weil's `W(g ⋆ g̃)` on the
+     lattice `ℤ·log p`, whose prime side is the point counts.
+
+| Over `𝔽_p` (proved) | Over `ℚ` |
+|---|---|
+| test sequence on `ℤ·log p` | test function on `ℝ` |
+| `t_d = p^d + 1 − N_d`, the ghost components | `Λ(m)` and the archimedean term |
+| roots `α`, symmetry `α ↦ p/ᾱ` | zeros `ρ`, symmetry `ρ ↦ 1 − ρ̄` |
+| `|α|² = p` | `Re ρ = 1/2` |
+| Lagrange interpolation at `α`, `σα` (`rh_iff_pencil_nonneg`, ⇒) | Bombieri's concentrated test functions |
+| finitely many roots: a finite Toeplitz form | infinitely many zeros: Bochner on `ℝ` |
+
+The table is Weil's own (1952); what is ours is the reading through Witt vectors and the Siegel-index form of the
+pencil. The links reach a classical result in item 4 (Weil's criterion over `𝔽_p`), and in item 2 they reach
+Poincaré duality as the symmetry of the explicit formula.
+
+**Direction.**
+
+- (a) E2 is unconditional for `ζ`. RH is a certified theorem (Alpöge, Nov 2026; Lean FRO and Mathlib Initiative
+  statement of 21 Nov), so cited E1, cited RH and the one-line E2 give **Weil positivity for `ζ`**. By item 2 it passes
+  to every cellular scheme, each weight piece being `ζ` shifted.
+- (b) E3 for cellular schemes (item 2), with point counts, `LG(N, 2N)` first.
+- (c) The first non-cellular case, `ζ(E, s)`, needs `L(E, s)` in the Selberg class. Our nearest analytic inputs are
+  `S42/GaussL.lean` and `S42/GaussPsiL.lean`: continuation and functional equation for the Hecke characters `αⁿ`
+  (`4 ∣ n`) and `ψ` (`η(4z)⁶`) of `ℚ(i)`, but not yet the weight-2 character of 32a. GRH for `L(E, s)` stays a
+  hypothesis.
+- (d) The converse (Weil, Bombieri) has its proved model in `rh_iff_pencil_nonneg`; it is a separate project.
+
+Recommended order: the bridge lemma of item 1 in Lean (`Λ_x` supported on prime powers, `Λ_x(pⁿ) = log p · w_n(x_p)`),
+then (a), then (b).
+
 ## 8. Open items and questions for the owner
 
-1. T5: E1 is proved in PaperLib (§7.1). Route A, B or C (§7.2) is the owner's call; recommended C, then E3.
+1. T5: E1 is proved in PaperLib (§7.1). The owner chose C (cite and build), after the check of §7.3: no own
+   shortcut to E1; the framework's directions are §7.3 (a)–(d).
 2. §6.4: done for `E_i × E_i` (a61e875). `E_ρ × E_ρ` needs a `ℤ[ρ]` CM action on `y² = x³ + 1` (§6.4).
 3. T1 remainders: done (§9, 54478ef).
 4. `docs/REVIEW-2026-12-04.md` still lists F7 as open (§3.3); this account records the fix. Whether to annotate the

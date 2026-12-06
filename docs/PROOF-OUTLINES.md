@@ -8213,3 +8213,12 @@ Afternoon of 6 Dec (STRUCTURES 1.71):
     `LinearMap.BilinForm.finrank_orthogonal` for `Matrix.toBilin' J` (nondegenerate since `J² = −1`).
 
 Done in Lean: items 8–12, named in STRUCTURES 1.71.
+
+13. **Weil's criterion over `𝔽_p` in point counts** (STRUCTURES 1.72). Pencil entries
+    `Σ_α αⁱ(q/α)ʲ`: for `j ≤ i` factor `q^j α^{i−j}`; for `i ≤ j` factor `qⁱ (q/α)^{j−i}` and use the multiset
+    stability `R.map (q/·) = R`. The ghost components of `y_p` come from `logDeriv_hasseWeilZeta_pow` and
+    `modelWitt = [1] + [p] − y_p`. Over `ℂ`, `ofSeries(1 − aX + δX²) = [α] + [β]` by `wittSeries_injective`. For
+    `rh_iff_pencil_nonneg` write a degree-`< 2` polynomial as `Σ_{i<2} C cᵢ Xⁱ` (`as_sum_range'`); `{α, β}` is stable
+    under `z ↦ p/z̄` because `p/ᾱ` is the conjugate of the other root.
+    - Pitfall: `simp only [eq_intCast]` rewrites `PowerSeries.C a` for `a : ℤ` into a cast, which hides `map_C`; use
+      `PowerSeries.map_C` and `Int.coe_castRingHom` instead.
