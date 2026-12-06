@@ -110,3 +110,8 @@ H1 and H3 are independent; H2 needs H1; H4 needs H2 and H3; H5 and H6 need H4.
   - instances: `ζ_K` and the class group characters (`e = r₁`, `o = 0`, `c₂ = r₂`), even and odd Dirichlet
     characters.
   For `χ` take `e = r₁ − |S|`, `o = |S|`, `c₂ = r₂`, `A = log(|d_K| N𝔣)`.
+- 6 Dec 2026: H5's Riesz identity done in `S75/RayRiesz.lean` (`rieszRemainder_eq_rayRieszZeroSide_of`), for
+  any primitive `ψ ≠ 1` and an abstract completion with gamma factor `Γ_ℝ(s)^e Γ_ℝ(s + 1)^o Γ_ℂ(s)^{c₂}`:
+  `R_ψ(y) = Σ_ρ y^ρ/(ρ(1 − ρ)) + e G(2,2) + o G(1,2) + c₂ G(1,1) + c + (e + c₂)(1 + log y)`. The odd places need no
+  shift and add nothing at `0`. Conductor one entered `HeckeClassRiesz` only through "`L` is its Dirichlet series on
+  `Re s > 1` and entire"; here these are the inputs `hEq`, `hA`, for H4 to discharge.
