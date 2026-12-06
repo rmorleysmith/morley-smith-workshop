@@ -3026,6 +3026,33 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *Shell models*: the shell version is `sum_mul_field_eq_zero`; models with other triad
     interactions (Sabra, GOY) would be other involutions.
 
+### 1.97 Worked gluings: `E₈` from `D₈` by the spinor, and a code as glue (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/WorkedGluing.lean` (S76, account
+  `docs/S76-BRAIDINGS.md` §1f): `realModelSub`, `glueHom_eq_zero_iff`, `mem_glueSubgroup_dn`,
+  `spinorGlue_ne_zero`, `thetaSeries_dnPlus`, `E₄_eq_d8`, `E₄_sq_eq_d16`, `codeGlue_injective`,
+  `exists_codeGlue_eq`, `thetaSeries_codeLattice`, `E₄_eq_hamming8_glue`.
+- **Statement.**
+  - A sublattice `K` of a rational lattice `M` with `d • M ⊆ K` sits in the real model space of
+    `M` as a full lattice, so 1.94 applies to TauCeti's rational overlattices.
+  - For `8 ∣ n`, `n > 0`: the glue subgroup of `Dₙ ⊂ Dₙ⁺` is `{0, [s]}`, `s = (½, …, ½)`, so
+    `Θ_{Dₙ⁺} = Θ_{Dₙ} + θ_{s + Dₙ}`. Hence `E₄ = Θ_{D₈} + θ_{s + D₈}` and
+    `E₄² = Θ_{D₁₆} + θ_{s + D₁₆}`.
+  - For an additive code `C ⊆ (ℤ/m)^ι` with `A(C)` even, the glue subgroup of `A(0) ⊂ A(C)` is
+    the code, one class per codeword, so `Θ_{A(C)} = Σ_{c ∈ C} θ_{c̃ + A(0)}`. For the Hamming
+    code, `E₄ = Σ_{c ∈ H₈} θ_{c̃ + 2ℤ⁸}`.
+- **Classical link.** Our links reached `E₈ = D₈⁺` with `Θ = θ_0 + θ_s` (Conway–Sloane, *SPLAG*
+  ch. 4 `[memory]`), Construction A as gluing along the code (Conway–Sloane ch. 7; Broué–Enguehard
+  1972 `[memory]`), and in physics the extension `so(16)₁ ⊂ (e₈)₁` by the spinor boson
+  `[memory]`. TauCeti proves the rational side (isotropic, Lagrangian spinor subgroup; the
+  discriminant module `(ℤ/m)^ι` of `A(0)`).
+- **Could parallel.**
+  - The coset values `θ_{c̃ + 2ℤⁿ} = A^{n − wt c} B^{wt c}` from `Hub/CodeTheta`'s factorisation:
+    then the condensation map `R` is the weight enumerator, and `R S = S_B R` (1.94) is a
+    MacWilliams identity for doubly even codes.
+  - The Schottky pair `E₈ ⊕ E₈`, `D₁₆⁺` (S44, S46): the spinor gluing at genus `g`.
+  - `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄` (CS-FRAMES).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

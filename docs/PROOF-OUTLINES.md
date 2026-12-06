@@ -9158,6 +9158,21 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     injective because `[y₁] = [y₂]` forces `y₁ − y₂ ∈ L`, and onto by definition of `H`. Each term
     is `θ_{[x] + [y]}`. The condensed laws are items 25–26 pushed through items 28–30.
 
-Done in Lean: items 1–32, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
-(19–23), 1.90 (24–27) and 1.94 (28–32).
+33. **A sublattice in the overlattice's real model** (`WorkedGluing.lean`). For `K ≤ M` (rational,
+    same form), map `K` by `x ↦ 1 ⊗ x` into the real model space of `M`. Discrete: the inclusion
+    into the discrete real model of `M` is continuous and injective. Full: if `d • M ⊆ K` then
+    `1 ⊗ x = d⁻¹ (1 ⊗ dx)` lies in the real span of `K`. Even: inherited from `M`.
+34. **`[m] = 0` iff `m ∈ L`.** `latticeEquiv` is an equivalence and `mk x = 0` iff `x ∈ L`.
+35. **`Dₙ ⊂ Dₙ⁺`.** `2s = (1, …, 1) ∈ Dₙ` for even `n`, so `2 • Dₙ⁺ ⊆ Dₙ`. TauCeti's carrier is
+    `Dₙ ∪ (s + Dₙ)`, so every class is `0` or `[s]` (item 34), and `[s] ≠ 0` since `s ∉ ℤⁿ`. The
+    two-term sum (`Finset.sum_eq_add`) and `thetaVec_zero` give `Θ_{Dₙ⁺} = Θ_{Dₙ} + θ_{s+Dₙ}`.
+36. **`E₄` and `E₄²`.** Rewrite `Θ_{Dₙ⁺}` by TauCeti's `thetaSeries_eq_E₄` (rank 8; the real
+    model of `D₈⁺` is even and unimodular) and `thetaSeries_realModel_checkerboardPlusLattice_sixteen`.
+37. **Construction A.** `m • A(C) ⊆ A(0)`. A vector of `A(C)` is `c̃ + m z` with `c ∈ C`
+    (`exists_eq_val_add_mul`), so its class is `[c̃]`. `c̃ − c̃' ∈ m ℤ^ι` iff `c = c'` (cast through
+    `ZMod.natCast_zmod_val`). `Finset.sum_bij` turns the sum over the glue subgroup into
+    `Σ_{c ∈ C} θ_{c̃ + A(0)}`. For `H₈`, `A(H₈)` is even unimodular of rank 8, so the sum is `E₄`.
+
+Done in Lean: items 1–37, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+(19–23), 1.90 (24–27), 1.94 (28–32) and 1.97 (33–37).
 

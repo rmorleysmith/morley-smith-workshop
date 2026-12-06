@@ -763,10 +763,19 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   - For lattice Chern–Simons theories this is gluing. The theta functions of an even overlattice
     `M ⊃ L` are sums of those of `L` over the glue `M/L` `[memory]`, for example the spinor
     boson of `Spin(16)_1` condensed to `E₈`.
+- **In Lean, same day (6)** (`Braiding/WorkedGluing.lean`, STRUCTURES 1.97).
+  - `D₈ → E₈` and `D₁₆ → D₁₆⁺`: the characters `Θ_{Dₙ} + θ_{s+Dₙ}` of the theory after
+    condensing the spinor boson are `E₄` and `E₄²`. For `8 ∣ n` the anyons of `Spin(2n)₁` (the
+    lattice `Dₙ`) are those of the toric code (`s`, `c` bosons with mutual braiding `−1`, `v` a fermion) `[memory]`;
+    condensing `s` is the extension `so(16)₁ ⊂ (e₈)₁` `[memory]`. The discriminant values are
+    TauCeti's (rational side); the toric-code reading is not in Lean.
+  - Construction A: `A(0) = √2 ℤⁿ` at `m = 2` is `n` semions (`SU(2)₁ⁿ`, `q(c) = wt(c)/4`), and a
+    doubly even code is a set of condensable bosons; the condensed characters are the coset sums
+    over the code. Type II codes give `B = 0`: the code CFTs (Dolan–Goddard–Montague 1996
+    `[memory]`; for quantum codes and Narain theories, Dymarsky–Shapere 2020 `[memory]`).
 - **Later.**
   - The anti-semion as `⟨−2⟩`, `c = −1`.
-  - Worked condensations (`D₈ → E₈`, `D₁₆ → D₁₆⁺`, code lattices), and the
-    symmetries `O(A)` as braided autoequivalences.
+  - `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄`, and the symmetries `O(A)` as braided autoequivalences.
 
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 

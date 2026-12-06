@@ -5,14 +5,14 @@ The owner chose braidings as the next stage on 6 Dec 2026, after the review of t
 roadmap row. The plan's hypothesis (H2) is that braidings are quadratic forms, with the parity
 first.
 
-- Code: `tau-track/TauTrack/Braiding/`, eighteen files, standard axioms only. One of them,
+- Code: `tau-track/TauTrack/Braiding/`, nineteen files, standard axioms only. One of them,
   `PaperLibWeilOperator.lean`, is PaperLib's text (Apache 2.0, §1c).
 - Outlines: PROOF-OUTLINES "S76".
 - Key facts: STRUCTURES 1.84 (braidings are quadratic forms), 1.85 (Milgram's signature is the
   central charge), 1.87 (Shimura's multiplier is the central charge of `⟨2N⟩`; every cyclic
   form is a braiding), 1.89 (the modular data of a braiding is the Weil representation), 1.90
-  (the theta vector of an even lattice carries that representation) and 1.94 (gluing a lattice
-  is condensing its braiding).
+  (the theta vector of an even lattice carries that representation), 1.94 (gluing a lattice
+  is condensing its braiding) and 1.97 (worked gluings: `E₈` from `D₈`, codes as glue).
 
 ## 0. The objects
 
@@ -233,9 +233,48 @@ to the condensed vector.
 
 Not done: transporting TauCeti's rational isometry `A_M ≅ H^⊥/H`
 (`discriminantOrthogonalQuotientIsometry`) to `latticeModule hM`, which would identify `R Θ_L`
-with `Θ_M` component by component. There are no worked examples yet: `D_n ⊂ D_n⁺` (so
-`E₈ = D₈⁺` and `D₁₆⁺`), the code lattices of `Hub/CodeTheta`, and `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄` (CS-FRAMES)
-are the candidates.
+with `Θ_M` component by component. Worked examples are in §1f.
+
+## 1f. Worked gluings (`WorkedGluing`)
+
+The owner asked for worked gluings after §1e. TauCeti builds both families as rational lattices on
+`ℚⁿ`, the sublattice and the overlattice with the same form, and proves the rational side: the
+spinor subgroup of `A_{Dₙ}` is isotropic and Lagrangian for `8 ∣ n`
+(`isLagrangian_checkerboardSpinorSubgroup`), and the discriminant module of `A(0) = m ℤ^ι` is
+`(ℤ/m)^ι` with the Euclidean weight form (`ConstructionA.discriminantQuadraticIsometry`). TauCeti
+gets `Θ_{D₁₆⁺} = E₄²` from the uniqueness of rank-16 even unimodular theta series, not by gluing.
+Here the theta side is run through `thetaSeries_eq_sum_glueSubgroup`.
+
+| Lean name | Statement |
+|---|---|
+| `realModelSub` | a sublattice `K` of the carrier of a rational lattice `M`, in the real model space of `M` |
+| `discreteTopology_realModelSub`, `isZLattice_realModelSub`, `isEven_realModelSub` | discrete; full when `d • M ⊆ K`, `d ≠ 0`; even when `M` is |
+| `glueHom_eq_zero_iff` | the class of `m ∈ M` in `A_L` vanishes iff `m ∈ L` |
+| `mem_glueSubgroup_dn`, `spinorGlue_ne_zero` | the glue subgroup of `Dₙ ⊂ Dₙ⁺` is `{0, [s]}`, `s = (½, …, ½)`, and `[s] ≠ 0` (`8 ∣ n`, `n > 0`) |
+| `thetaSeries_dnPlus` | `Θ_{Dₙ⁺} = Θ_{Dₙ} + θ_{s + Dₙ}` |
+| `E₄_eq_d8`, `E₄_sq_eq_d16` | `E₄ = Θ_{D₈} + θ_{s + D₈}`; `E₄² = Θ_{D₁₆} + θ_{s + D₁₆}` |
+| `codeGlue_injective`, `exists_codeGlue_eq` | for an additive code `C ⊆ (ℤ/m)^ι` with `A(C)` even, the glue classes of `A(0) ⊂ A(C)` are the classes of the codewords, one each |
+| `thetaSeries_codeLattice` | `Θ_{A(C)} = Σ_{c ∈ C} θ_{c̃ + A(0)}`, `c̃ = (val cᵢ)ᵢ` |
+| `E₄_eq_hamming8_glue` | `E₄ = Σ_{c ∈ H₈} θ_{c̃ + 2ℤ⁸}` (`A(H₈)` is `Hub/CodeTheta`'s `e8Hamming`) |
+
+The proofs:
+- *The bridge.* Both lattices live in the real model space of the overlattice: the sublattice is
+  the image of its carrier under `x ↦ 1 ⊗ x`. It is discrete as a subgroup of the overlattice's
+  real model, and full because each `1 ⊗ x` is `d⁻¹ (1 ⊗ dx)`.
+- *Spinor glue.* An element of `Dₙ⁺` is `x` with `x ∈ Dₙ` (class `0`) or `x − s ∈ Dₙ` (class
+  `[s]`). `[s] ≠ 0` because `s` has coordinate `½`. The sum over a two-element group has two
+  terms. The rank-8 and rank-16 cases add TauCeti's `thetaSeries_eq_E₄` and
+  `thetaSeries_realModel_checkerboardPlusLattice_sixteen`.
+- *Code glue.* Every vector of `A(C)` is `c̃ + m z` with `c ∈ C` (TauCeti's
+  `exists_eq_val_add_mul`), so its class is that of `c̃`. Two lifts have the same class iff
+  `c̃ − c̃' ∈ m ℤ^ι`, iff `c = c'`. The sum over the glue subgroup becomes a sum over the code
+  (`Finset.sum_bij`).
+
+Not done: the identification of these glue subgroups with TauCeti's `checkerboardSpinorSubgroup`
+and with `C ⊆ (ℤ/m)^ι` through `ratModelDiscriminantGroupEquiv`; the coset values
+`θ_{c̃ + 2ℤⁿ} = A^{n − wt c} B^{wt c}` (`Hub/CodeTheta`'s factorisation, which would make
+`thetaSeries_codeLattice` a second proof of its enumerator formula); the condensed vector
+`R Θ_{Dₙ}` at `B = H^⊥/H = 0`; and `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄`.
 
 ## 2. The table for `ℤ/2`
 
@@ -337,6 +376,11 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
   bosons `H` (Bais–Slingerland 2009; Kong 2014 `[memory]`), which keeps the central charge
   (Gauss-sum invariance; Wall 1963, TauCeti). Our link proves the intertwining by character
   orthogonality on `H` and reads the lattice splitting through it.
+- **`thetaSeries_dnPlus`, `E₄_eq_d8`, `thetaSeries_codeLattice`.** `E₈ = D₈⁺` and
+  `D₁₆⁺ = D₁₆ ∪ (s + D₁₆)` with theta series `θ_0 + θ_s` over `Dₙ` (Conway–Sloane, *SPLAG*
+  ch. 4 §7–8 `[memory]`); Construction A as `A(0)` glued along the code, the theta series a sum of
+  coset theta series over the codewords (Conway–Sloane ch. 7; Broué–Enguehard 1972 `[memory]`).
+  In physics, `Spin(16)₁ ⊂ (E₈)₁` by condensing the spinor boson `[memory]`.
 - **`a2_braiding`.** The braided category of the `A₂` lattice vertex algebra (level-one `SU(3)`)
   has discriminant form `ℤ/3`, `q = e^{2πi/3}` (Nikulin 1979 for discriminant forms; Dong–Lepowsky
   for lattice VOAs `[memory]`). We reach it from TauCeti's root-lattice discriminant module.
@@ -434,6 +478,18 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   - the obstruction `q² = ω`;
   - the bridge from TauCeti's discriminant forms.
 
+- **Worked gluings (listed 6 Dec 2026).** TauCeti: `RootLattice/TypeD/Plus.lean`
+  (`checkerboardPlusLattice`, `isLagrangian_checkerboardSpinorSubgroup`,
+  `checkerboardPlusLattice_form`), `ConstructionA/{Basic, CoordinateDiscriminant, Even}.lean`
+  (`zeroLattice`, `discriminantQuadraticIsometry`), `ThetaSeries/RankSixteen.lean` (`Θ_{D₁₆⁺} = E₄²`
+  by uniqueness). `grep -rn "realModel" … (le|mono|Sub|sub|inclusion|Overlattice|ofLE|map)` over
+  `TauCeti/` found no lemma placing a sublattice in an overlattice's real model space (only private
+  Leech lemmas). In the corpus (tau-track, and morley-smith-formal at `origin/main` by `git grep`),
+  `checkerboardPlusLattice`, `checkerboardSpinor` and `zeroLattice` occur in `Hub/CheckerboardRoots`,
+  `Hub/D4Count`, `Hub/SchottkyCount`, `Hub/SerrePoint`, `Hub/K12Theta`, `S44/ProductPrinciple`,
+  `S44/Systole/Split`, `S46/Schottky`, `Schottky/` (roots, counts and Schottky forms), none with a
+  coset decomposition `Θ = θ_0 + θ_s`.
+
 ## 6. Open
 
 1. **Even order in general.** Cyclic groups are done (§1b, `cyclicBraiding_quadForm`). Still
@@ -451,9 +507,10 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
      the plus-space components;
    - genus `g`: `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3; PaperLib's `prodTensorEquiv`);
    - condensation of a boson subgroup is done (§1e, our own proof that the fibre sum intertwines
-     `S` and `T`), and so is gluing for theta series. Still open: transporting TauCeti's
-     `A_M ≅ H^⊥/H` to `latticeModule hM`, and the worked examples `D_n ⊂ D_n⁺`, the code lattices
-     and `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄`.
+     `S` and `T`), and so is gluing for theta series, with worked examples `Dₙ ⊂ Dₙ⁺` and
+     Construction A (§1f). Still open: transporting TauCeti's `A_M ≅ H^⊥/H` to
+     `latticeModule hM`, the coset values `A^{n − wt c} B^{wt c}`, and `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄`. The
+     Schottky pair `E₈ ⊕ E₈`, `D₁₆⁺` (S44, S46) could take the spinor gluing to genus `g`.
 5. **Links inside the corpus.**
    - The half-spin modules of S49 (`(−1)^F`).
    - The lattice vertex algebras of S70: `A₂`, and `E₈` with trivial category.
