@@ -8,8 +8,9 @@ in PaperLib (§7.1). Later on 6 Dec (§7.4, 605c7d7): T5 built on the Witt famil
 the Riemann hypothesis only as a hypothesis (the owner keeps Alpöge's proof out of the chain for now). Then (§7.5):
 route B′ makes E1 a theorem on our pin, for `ζ` and for `ζ_K`, from TauCeti's unconditional Riesz formula. Evening
 (§7.6): PaperLib's archimedean form derived from ours, so E1 in PaperLib's shape (`ZetaExplicitFormula`) is a theorem;
-then the same for `ζ_K` of every number field (§7.7, `DedekindExplicitFormula`) and for every primitive Dirichlet
-character `χ ≠ 1`, real or complex (§7.8, `DirichletExplicitFormula`).
+then the same for `ζ_K` of every number field (§7.7, `DedekindExplicitFormula`), for every primitive Dirichlet
+character `χ ≠ 1`, real or complex (§7.8, `DirichletExplicitFormula`), and for every character `χ ≠ 1` of the ideal
+class group of a number field (§7.9, `HeckeClassExplicitFormula`).
 
 ## 0. How the claims were checked (6 Dec 2026)
 
@@ -242,7 +243,7 @@ isogeny, (ii) `[i]` on `y² = x³ − x`) is built in three files, standard axio
 Classical: Tate modules and `End(E) ⊗ ℤ_ℓ ↪ End(T_ℓ E)` (Silverman *AEC* III.7); Deuring (CM by `ℤ[i]`); Tate
 (1966) for the conjecture on `E × E` over finite fields.
 
-## 7. T5: Weil's explicit formula and positivity (built, §7.4–§7.8)
+## 7. T5: Weil's explicit formula and positivity (built, §7.4–§7.9)
 
 Built (§7.4–§7.7). `docs/WEIL-POSITIVITY-NOTES.md` was read, not edited.
 
@@ -708,6 +709,99 @@ formula with `b = conj a`. Our links reach PaperLib's form for every primitive D
 Sturm–Liouville picture the symmetry `ρ ↦ 1 − ρ̄` appears as one boundary term at `x = 0`, and its vanishing is
 `Im b(χ) = Im L′/L(1, χ)`.
 
+### 7.9 Built: PaperLib's shape for the ideal class characters of a number field (6 Dec 2026, night)
+
+At the owner's request, after §7.8. The scope is a character `χ ≠ 1` of the ideal class group of a number field `K`
+(an unramified Hecke character of finite order; in TauCeti, a ray class character of modulus one). Ramified
+characters are still open; see the end of this section.
+
+**`HeckeClassExplicitFormula χ` is a theorem for every such `χ` (`heckeClassExplicitFormula`).** Its four sides are:
+- the zeros of `ξ_χ(s) = |d_K|^{s/2} Γ_ℝ(s)^{r₁} Γ_ℂ(s)^{r₂} L(s, χ)`;
+- no polar term;
+- the archimedean term of `ζ_K` (`dedekindArchSide K`), since the gamma factor is the same;
+- the prime side `Σ_{N𝔞 = n} χ(𝔞)Λ(𝔞)` (TauCeti's `rieszCoeff`) against `u(log n)`, with its conjugate against
+  `u(−log n)`.
+
+Under GRH for `χ` (TauCeti's `HeckeGRH`, a hypothesis), `hecke_weil_positivity_paperLib` gives `W_χ(u ⋆ ũ) ≥ 0`.
+
+**What was listed first (6 Dec 2026).**
+- TauCeti, at our pin and at upstream `main` (`742227b84b`, 6 Dec 15:09 UTC): there is no completion or functional
+  equation of `L(s, χ)` for ray class characters of a general `K`. There are:
+  - the functional equation of each class's completed partial zeta function (`completedPartialZeta_one_sub`);
+  - the Hecke Riesz remainder;
+  - Grössencharacter theta series and Gauss sums;
+  - boundary nonvanishing on `Re s ≥ 1`, which excludes `s = 1` when `χ² = 1`.
+- Mathlib: the Euler product only.
+- Our corpus and `morley-smith-formal` (`origin/main`): Hecke functional equations only for particular fields (S42:
+  `ℚ(i)` and the class `L`-functions of imaginary quadratic fields; S69: `ℚ(ζ₁₂)`).
+- PaperLib proves the general case (below). We used none of it.
+
+Six files:
+- `S75/HeckeClassXi.lean`: the completion (`heckeClassXi`).
+  - `ξ_χ = Σ_c χ(c) Z(I_c, ·)` through TauCeti's completed partial zeta functions. It is entire because the residues
+    at `0` and `1` do not depend on the class and `Σ_c χ(c) = 0`.
+  - The functional equation `ξ_χ(1 − s) = χ([𝔡]) ξ_{χ⁻¹}(s)` (`heckeClassXi_one_sub`). The trace dual
+    `I^∨ = 𝔡⁻¹ I⁻¹` sends the summation class `c` to `[𝔡] c⁻¹`, so the root number is `χ` at the class of the
+    different.
+  - Conjugation `ξ_{χ⁻¹}(s̄) = conj ξ_χ(s)`, and the zero symmetry `ρ ↦ 1 − ρ̄` with multiplicities.
+  - The class-sum representation is TauCeti's own (private) argument, made public.
+- `S75/HeckeClassZeros.lean`: order one, the zeros in the open strip, the order `r₁ + r₂` of `L(·, χ)` at `0`, GRH
+  putting the zeros on the line, and `ξ_χ′/ξ_χ`.
+  - It also proves **`L(1, χ) ≠ 0` for quadratic `χ`** (`heckeLFunctionC_one_ne_zero_of_sq_eq_one`), which TauCeti
+    lacks. The method is Landau's (1905), as in Mathlib's proof for Dirichlet characters.
+  - `ζ_K(s) L(s, χ)` has the coefficients `Σ_{𝔟 | 𝔞} χ(𝔟) ≥ 0`, since at `𝔭ⁿ` they are `1 + ε + … + εⁿ`, `ε = ±1`.
+    If `L(1, χ) = 0` the product is entire, and Mathlib's `LSeries_positive_of_differentiable_of_eqOn` makes it
+    positive on the real line. But `ζ_K(−2) = 0`.
+- `S75/HeckeClassRiesz.lean`: TauCeti's Riesz remainder of `χ` is
+  `Σ_ρ m_ρ y^ρ/(ρ(1 − ρ)) + r₁ G(2,2)(y) + r₂ G(1,1)(y) + c + (r₁ + r₂)(1 + log y)` for `y ≥ 1`, by Mellin uniqueness,
+  as TauCeti does it for `ζ_K` and for Dirichlet characters. The zero of `L(·, χ)` at `0` has order `r₁ + r₂`: every
+  gamma pole at `0` meets a zero of `L`.
+- `S75/ArchByPartsHecke.lean`: our archimedean side by parts (`hasSum_rieszArchConj_heckeRieszMain`), the conj-even
+  form of §7.8 with `ζ_K`'s two towers of trivial zeros.
+- `S75/ArchCompareHecke.lean`: two results.
+  - **The constant `c`** (`finitePart_eq_of_logDeriv_zero_eq_neg_conj`):
+    `c = −conj(L′/L(1, χ)) + n(γ + log 2π) − log |d_K|`, with `n = [K : ℚ]`.
+    - It comes from `ξ_χ′/ξ_χ(0) = −conj ξ_χ′/ξ_χ(1)`.
+    - Only `n = r₁ + 2r₂` enters, since `Γ_ℝ′/Γ_ℝ(1) + Γ_ℝ′/Γ_ℝ(2) = −(γ + log 2π) = Γ_ℂ′/Γ_ℂ(1)`.
+  - **The match** (`dedekindArchSide_eq_neg_rieszArchConj_heckeRieszMain`).
+    - It is `ζ_K`'s proof without the poles. Shifting by one index leaves `(r₁ + r₂)∫_0^∞ e^{−t/2} v`, which the zero
+      of order `r₁ + r₂` at `0` absorbs. For `ζ_K` the same remainder was `û(0)`, the polar term.
+    - The `u′(0)` term vanishes by the formula for `c`.
+- `S75/HeckeClassExplicit.lean`: the pieces joined.
+  - `ξ_χ′/ξ_χ(0) = −conj ξ_χ′/ξ_χ(1)` comes from TauCeti's `logDeriv_sub_conj_nhds_of_ne_zero`, in which the root
+    number cancels.
+  - Then route B′ (`hecke_rieszWeil`), the theorem, and positivity.
+
+**PaperLib.** The scan is recorded in `docs/PAPERLIB-HECKE-SCAN-2026-12-06.md` (commit `91adefe646`).
+- For every primitive ray class character, ramified ones included, PaperLib proves:
+  - the continuation;
+  - the functional equation, with root number a normalised Gauss sum and `Γ_ℝ(s + 1)` at the ramified real places;
+  - order at most one;
+  - an explicit formula in contour form (not Weil's form).
+- There is no megatheorem and no axiom in its 53-module closure.
+- It was not built. Its Lean CI does not run on `main`.
+- Its pins are Lean v4.36.0 and TauCeti `d91980bd`; ours are v4.37.0-rc1 and `0ebf08ec`.
+- A port of the continuation and the functional equation is estimated at 1–3 days.
+
+**Open: ramified characters.** These need the functional equation with `Γ_ℝ(s + 1)` at the real places in the
+conductor and the Gauss-sum root number. There are two ways to get it:
+- port PaperLib's chain;
+- build Hecke's theta functional equation ourselves from TauCeti's Grössencharacter theta series.
+
+The archimedean match would change only at the ramified real places, where the Dirichlet odd case (§7.8) is the
+template. Which way to go is the owner's choice.
+
+Classical: Hecke (1917, 1920) for the continuation and functional equation, with root number `χ([𝔡])` for an ideal
+class character. Landau (1905) for the nonvanishing at `1`. Weil (1952) for the explicit formula. Lang, *Algebraic
+Number Theory*, ch. XIII and XVII. Neukirch, ch. VII.
+
+Our links reach two classical results:
+- the standard archimedean term for every class group character;
+- the constant `c`, the Hecke analogue of Davenport's `b(χ)` in §7.8.
+
+Hecke also proved that the class of the different is a square, so `W(χ) = 1` for a quadratic `χ`; that is not
+formalised here.
+
 ## 8. Open items and questions for the owner
 
 1. T5: E1 is proved in PaperLib (§7.1). The owner chose C (cite and build), after the check of §7.3: no own
@@ -716,8 +810,10 @@ Sturm–Liouville picture the symmetry `ρ ↦ 1 − ρ̄` appears as one bounda
    only RH (resp. ERH). PaperLib's archimedean form follows from ours (§7.6), so `ZetaExplicitFormula` is a theorem
    (`zetaExplicitFormula`), and the same for `ζ_K` of every number field (§7.7, `dedekindExplicitFormula`) and for
    `L(s, χ)`, `χ ≠ 1` primitive, real or complex (§7.8, `dirichletExplicitFormula`; GRH for `χ` a hypothesis in
-   positivity). Open: Hecke `L`-functions of `K` (the same template, given a Riesz formula), `ζ(E, s)` (§7.3 (c)) and
-   the converse (§7.3 (d)).
+   positivity), and for every character `χ ≠ 1` of the ideal class group of a number field (§7.9,
+   `heckeClassExplicitFormula`; GRH for `χ` a hypothesis in positivity). Open: ramified Hecke characters (port
+   PaperLib's functional equation, or build Hecke's theta functional equation ourselves: the owner's choice, §7.9),
+   `ζ(E, s)` (§7.3 (c)) and the converse (§7.3 (d)).
 2. §6.4: done for `E_i × E_i` (a61e875). `E_ρ × E_ρ` needs a `ℤ[ρ]` CM action on `y² = x³ + 1` (§6.4).
 3. T1 remainders: done (§9, 54478ef).
 4. `docs/REVIEW-2026-12-04.md` still lists F7 as open (§3.3); this account records the fix. Whether to annotate the

@@ -2449,7 +2449,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *Chowla–Selberg*: one transcendental number `θ₀₀(Ω)` remains; the CM by `ℤ[√−2]`
     (S73-PLAN §8.19) is the route to it.
 
-### 1.81 The trivial zeros are eigenfunctions too: PaperLib's archimedean term from ours, for `ζ`, `ζ_K` and `L(s, χ)` (6 Dec 2026)
+### 1.81 The trivial zeros are eigenfunctions too: PaperLib's archimedean term from ours, for `ζ`, `ζ_K`, `L(s, χ)` and class group `L(s, χ)` (6 Dec 2026)
 
 - **Status.** Lean, standard axioms. Three files:
   - `S75/ArchFourier.lean`: `critFourier`, `norm_critFourier_le`, `integral_critFourier_mul_cexp`,
@@ -2476,6 +2476,17 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     - `S75/ArchCompareDirichlet.lean`: `dirichletArchKernel`, `dirichletArchSide_eq`,
       **`dirichletExplicitFormula : DirichletExplicitFormula χ`**, `dirichlet_weil_positivity_paperLib` (GRH for `χ` a
       hypothesis).
+  - For `L(s, χ)`, `χ ≠ 1` a character of the ideal class group of a number field (account §7.9):
+    - `S75/HeckeClassXi.lean`: `heckeClassXi`, `heckeClassXi_one_sub` (root number `χ([𝔡])`),
+      `heckeClassXi_inv_conj`;
+    - `S75/HeckeClassZeros.lean`: `heckeClassXi_orderLE_one`, `re_mem_Ioo_of_heckeClassXi_eq_zero`,
+      `heckeLFunctionC_one_ne_zero_of_sq_eq_one` (Landau), `untop₀_meromorphicOrderAt_heckeLFunctionC_zero`;
+    - `S75/HeckeClassRiesz.lean`: `rieszRemainder_eq_heckeRieszZeroSide_of`;
+    - `S75/ArchByPartsHecke.lean`: `hasSum_rieszArchConj_heckeRieszMain`;
+    - `S75/ArchCompareHecke.lean`: `finitePart_eq_of_logDeriv_zero_eq_neg_conj`,
+      `dedekindArchSide_eq_neg_rieszArchConj_heckeRieszMain`;
+    - `S75/HeckeClassExplicit.lean`: `hecke_rieszWeil`, **`heckeClassExplicitFormula : HeckeClassExplicitFormula χ`**,
+      `hecke_weil_positivity_paperLib` (GRH for `χ` a hypothesis).
 - **Statement.** For a test function `u`, with `v(t) = u(t) + u(−t)`:
   `û(0) + û(1) + (1/2π)∫ û(1/2 + ir) K(r) dr = −∫ e^{−|x|/2} E(e^{|x|}) (L u)(x) dx`,
   `K(r) = −log π + Re ψ(1/4 + ir/2)`. Both sides are Laplace integrals of `v` on `t > 0`, at the rates `2n + 1/2`:
@@ -2503,11 +2514,21 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `c = −κ̄ + γ − log(N/2π)` (Davenport's `b(χ)`, both parities), that is `Im c = Im κ`. The parity of `χ` decides the
   bookkeeping: an odd `χ` needs no index shift (rates `2n + 3/2` on both sides, constant from the alternating harmonic
   series), an even `χ` shifts like `ζ` and its simple zero at `0` absorbs the left-over integral.
+- **For a class group character: the poles become zeros.** `ξ_χ` has `ζ_K`'s gamma factor, so PaperLib's archimedean
+  term is `ζ_K`'s. In the Riesz main term the pole `−y` of `ζ_K` disappears. The zero at `0` grows from order
+  `r₁ + r₂ − 1` to `r₁ + r₂`, because every gamma pole at `0` now meets a zero of `L`. In the match, the index shift
+  leaves `(r₁ + r₂)∫_0^∞ e^{−t/2} v`:
+  - for `ζ_K`, one copy of it was the polar term `û(0)`;
+  - for `χ`, the extra zero absorbs it.
+
+  The constant is `c = −κ̄ + n(γ + log 2π) − log |d_K|`, from `ξ_χ′/ξ_χ(0) = −conj ξ_χ′/ξ_χ(1)`. It depends on
+  `K` only through `n` and `d_K`, since a real and a complex place contribute the same `−(γ + log 2π)` per degree.
 - **Could parallel.**
   - *Any real-shift gamma factor*: `hasSum_gammaArchSide` is PaperLib's archimedean term for one factor
     `Γ(λs + μ)` as Laplace integrals at the rates `(n + μ)/λ + 1/2`. These are the distances from the line to the
-    trivial zeros `−(n + μ)/λ`. Dirichlet `L`-functions (`λ = 1/2`, `μ = 0` or `1/2`) are done (above); Hecke
-    `L`-functions fit the same template, given a Riesz formula.
+    trivial zeros `−(n + μ)/λ`. Dirichlet `L`-functions (`λ = 1/2`, `μ = 0` or `1/2`) and class group characters
+    are done (above). Ramified Hecke characters fit the same template, with `Γ_ℝ(s + 1)` at the ramified real
+    places, given their functional equation (account §7.9).
   - *The parity*: the archimedean term splits as the `H⁰ + H²` poles (eigenvalue `0`) plus a tower of
     trivial-zero eigenfunctions. Weil's functional is then a sum over all of `L`'s spectrum met by `ξ`: zeros, poles
     and trivial zeros.

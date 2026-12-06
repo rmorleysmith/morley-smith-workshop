@@ -8689,8 +8689,51 @@ Route B′, same afternoon (STRUCTURES 1.79; account §7.5). No named input; RH 
       expression first (`simp only [hsh]` with `hsh` a ring identity). `field_simp` needs `1 + n ≠ 0`,
       `1 + 2n ≠ 0`, `2 + 2n ≠ 0` in the forms it meets after `push_cast`. `if χ.Even` is not decidable, so the parity
       is `2 − gammaPoleOffset`.
+32. **`ξ_χ` for a class group character** (`HeckeClassXi.lean`). Choose integral representatives `I_c` with
+    `[I_c]⁻¹ = c`; TauCeti's `completedPartialZeta I_c` sums `N𝔟^{−s}` over the class `c`, so
+    `ξ_χ = Σ_c χ(c) Z(I_c, ·)` up to normal form (`toMeromorphicNFOn`). It is entire: the polar parts do not depend
+    on `c`, and `Σ_c χ(c) = 0`.
+    - Functional equation: `Z(I, 1 − s) = Z(I^∨, s)` (`completedPartialZeta_one_sub`), with `[I^∨]⁻¹ = [𝔡]c⁻¹`;
+      reindex the class sum by `c ↦ [𝔡]c⁻¹` and pull out `χ([𝔡])`.
+    - Identities of entire functions are proved on punctured neighbourhoods and closed by the identity theorem
+      (`eq_of_forall_eventuallyEq_nhdsNE`).
+33. **Zeros, and `L(1, χ) ≠ 0` for quadratic `χ`** (`HeckeClassZeros.lean`).
+    - Order one: one Mellin–theta bound per class.
+    - Zeros in the strip: TauCeti's boundary nonvanishing on `Re s ≥ 1`, and its exclusion `χ² = 1, s = 1` is filled
+      by Landau's argument.
+    - Landau: the coefficients of `ζ_K · L(χ)` are the ideal convolution `1 ⋆ χ`, which is multiplicative, and at
+      `𝔭ⁿ` it is `1 + ε + … + εⁿ ≥ 0`. If `L(1, χ) = 0`, the product is entire, so Mathlib's
+      `LSeries_positive_of_differentiable_of_eqOn` makes it positive at `−2`, where `ζ_K(−2) = 0`.
+    - `Re s ≤ 0` by the functional equation. The order of `L(·, χ)` at `0` is `r₁ + r₂`: `ξ_χ(0) ≠ 0` against
+      `Γ_ℝ^{r₁}Γ_ℂ^{r₂}` with a simple pole per factor.
+34. **The Riesz identity** (`HeckeClassRiesz.lean`). As TauCeti does it for `ζ_K` and for Dirichlet characters: the
+    Mellin transform of `R_χ(y)` on `y > 1` is `rieszRemainderMellin L`, and the right side's transform matches on
+    `Re s > 1`. Mellin uniqueness on a vertical line (`eqOn_Ici_of_mellin_integral_Ioi_eq_on_verticalLine`) finishes.
+    - The statement is for an abstract `F` with `F′/F` known on `Re s > 1`, at `1` and at `0`.
+    - `L(1, χ) ≠ 0` is recovered from `F(1) ≠ 0` and `hlog` by a residue argument (`ne_zero_one_of_logDeriv_eq`).
+    - Pitfall: `heckeLFunctionC` is a canonical continuation that is `0` where none exists. TauCeti proves it agrees
+      with the Dirichlet series only at conductor one, hence the hypothesis `ψ.conductor = Modulus.one K`.
+35. **`c` from the functional equation** (`ArchCompareHecke.lean`, `HeckeClassExplicit.lean`).
+    - `ξ_χ(1 − w̄) = W conj ξ_χ(w)` everywhere, by `heckeClassXi_one_sub` and `heckeClassXi_inv_conj`.
+    - TauCeti's `logDeriv_sub_conj_nhds_of_ne_zero` then gives `ξ_χ′/ξ_χ(0) = −conj ξ_χ′/ξ_χ(1)`, and `W` cancels.
+    - Define `c` by `ξ_χ′/ξ_χ(0) = ½ log |d| + r₁ Γ_ℝ′/Γ_ℝ(2) + r₂ Γ_ℂ′/Γ_ℂ(1) + c`.
+    - The lemma takes `ℓ₀`, `ℓ₁` as plain numbers, rewrites the three gamma values (`DedekindOrigin.lean`), conjugates
+      `ℓ₁`, and closes with `linear_combination h01 − h0` after `log 2π = log 2 + log π` and `n = r₁ + 2r₂`.
+36. **The match** (`ArchCompareHecke.lean`). As item 27 without the poles, with the conj-even closing of item 31.
+    - Shift both PaperLib series by one. Rewrite the real rates `2·(n+1) + 1/2 = 2 + 2n + 1/2` and
+      `(n+1) + 1/2 = 1 + 1·n + 1/2` by `simp only` with ring identities, not `congr` on integrals.
+    - Termwise the `u(0)` coefficients are `r₁(1/(n+2) − 1/(2n+2) − 1/(2n+3)) + r₂(1/(n+2) − 1/(n+1))`;
+      `push_cast; ring` closes it without `field_simp`, since `ring` normalises inside inverses.
+    - With `m = r₁ + r₂` the left-over `∫ e^{−t/2} v` cancels exactly.
+    - Close with `linear_combination huniq + (u(0)/2 + u′(0))·hc + (u(0)/2 − u′(0))·hcc`.
+37. **Wiring** (`HeckeClassExplicit.lean`).
+    - `χ` as a primitive character is `⟨Modulus.one K, χ, isPrimitive_of_modulus_one χ⟩`, so `ψ.character = χ` by
+      `rfl`.
+    - Pitfall: `ring` does not see through `ψ.character`. Rewrite `heckeLFunctionC ψ.character = heckeLFunctionC χ`
+      by `rfl` first.
+    - Then `zeroSide_eq_of_riesz_conj` (item 28) with `E = heckeRieszMain K κ c (r₁ + r₂)`, and the match.
 
-Done in Lean: items 18–31, named in STRUCTURES 1.79 and 1.81.
+Done in Lean: items 18–37, named in STRUCTURES 1.79 and 1.81.
 
 ## S76: braidings are quadratic forms (6 Dec 2026)
 
