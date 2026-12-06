@@ -1,12 +1,15 @@
-# Status: the Hodge thread (27 November 2026, after S51)
+# Status: the Hodge thread (27 November 2026, after S51; rewritten 6 December 2026)
 
-> **4 Dec 2026.** Parts of this file are out of date. `docs/REVIEW-2026-12-04.md` §1 and §3 carry the current
-> state of the gains, the walls and the central objects. The text below is unchanged.
+Where the workshop stands on the Hodge conjecture, what our own machinery can and cannot express, and the next batch.
+The 27 Nov text covered rows S41–S48 and S51. The 6 Dec rewrite adds the work since then:
+- `docs/REVIEW-2026-12-04.md` §1.1 and §3: Zeta12, the frames, the Siegel lifts and the `E₈` base;
+- `docs/REVIEW-2026-12-06.md` §1: S72, S73's abelian surfaces, S75;
+- S75's `ℓ`-adic realisation (`docs/ZETA-TATE-CONSOLIDATION.md` §6.4).
+§1, §3, §4, §5 and §6 carry the updates. §2 is the 27 Nov source check, not repeated.
 
-Where the workshop stands on the Hodge conjecture after rows S41–S48 and S51, what our own machinery can and cannot express,
-and the next batch. Grades as in the progress files: `[Lean]`, `[script]`, `[source, P]`, `[source, S]`, `[memory]`,
-`[hand]`. Claims by others that are unrefereed are marked *claimed*. Nothing here is a claim of progress on the
-conjecture; the workshop builds machinery and maps the ground.
+Grades as in the progress files: `[Lean]`, `[script]`, `[source, P]`, `[source, S]`, `[memory]`, `[hand]`. Claims
+by others that are unrefereed are marked *claimed*. Nothing here is a claim of progress on the conjecture; the
+workshop builds machinery and maps the ground.
 
 ## 1. In one paragraph
 
@@ -37,6 +40,19 @@ Swinnerton-Dyer, building cycles explicitly on both sides. On the Hodge side it 
 - the comparison of our definition of Hodge class (fixed by the circle) with type `(k, k)`, on TauCeti's Hodge
   structures.
 No wall of §5 moved. Algebraic classes are still an input to our Lean statements.
+
+**Since 27 Nov.** The gains are test beds and tools, not new classes. Every Hodge class reached is still a product of
+divisor classes, which on products of elliptic curves is classical (Imai 1976; Tate and Murasaki, as cited in S43).
+The new objects are four:
+- the first cycle that is not a subtorus: the Gross–Kudla–Schoen cycle on `C³`, on TauCeti's Chow groups (W1);
+- integral principal polarisations of `Eᵍ` that are not products: Varley's fourfold at `i` (`g = 4`) and the
+  Coxeter–Todd sixfold at `ρ` (`g = 6`) (W4 and the Schottky locus);
+- the `ℓ`-adic realisation of `NS(E_i × E_i)` with its Galois action (S75). With it, the class-level step of Tate's
+  conjecture for this surface over `ℚ` is a theorem (`tate_EiEi_rat_etale`);
+- on the modular side, `J⁽⁴⁾ ≠ 0` with no named input, and `χ₁₀`, `χ₁₂`, `χ₁₄` as Hecke eigenforms (W7).
+
+The largest gap is unchanged: there is no cycle class map from Chow groups. The GKS cycle's Künneth computation stops
+exactly there (W6).
 
 ## 2. The conjecture in November 2026 (sources as checked in S43 and S46)
 
@@ -89,6 +105,13 @@ No wall of §5 moved. Algebraic classes are still an input to our Lean statement
 | **The definition of Hodge class (S48)** | on a pure Hodge structure of weight `2k`: type `(k, k)` iff fixed by the circle of the Deligne torus; a functorial lemma (complex-linear maps carry Hodge classes to Hodge classes) | S48 `CircleType`, `WeilHodge` `[Lean]` |
 | **Extensions (S48)** | a point of a torus as an extension class; extensions on TauCeti's `MixedHodgeStructure`; the Tate parameter as the class in `Ext¹(ℤ, ℤ(1))`, monodromy, cokernel of `N` | S48 `PointExtension`, `MixedExtension`, `TateExtension` `[Lean]` |
 | **Correspondences and genus 2 (S48)** | the isogeny cycles `T_n` on `E_i × E_i`; `X₀(23) ⊂ J₀(23)`: `NS = ℤθ ⊕ ℤθ₂`, rank exactly 2, the curve and its image under the Hecke unit | S48 `HeckeCycles` `[Lean]`; `x0_23_exact.py` `[script]` |
+| **Tate packages (Zeta12, 1–4 Dec)** | `E_ρ × E_ρ`: `NS` of rank 4, pole orders 3 over `ℚ` and 4 over `ℚ(√−3)` equal to the invariant ranks, with Frobenius on `NS` modelled (`frobClassRho`); `E_i × E_ρ`: `NS = ⟨E × 0, 0 × E⟩`; invariant counts in every codimension of `E_i^a × E_ρ^b`, with a permutation model of Frobenius as input; odd cohomology of `Eᵃ` | `Zeta12/GaloisRho`, `TatePoleRho`, `IdealSumRho`, `MixedProduct`, `AllGenera`, `OddRows` `[Lean]` |
+| **A cycle that is not a subtorus (Zeta12)** | the Gross–Kudla–Schoen cycle on `C³`, on TauCeti's Chow groups; its class vanishes in a Künneth model only; the Abel–Jacobi point of `Δ_e` on `C₁₂` is not torsion of order `≤ 1000`, with the Abel–Jacobi formula as a named input | `Zeta12/GKSCycle` (`gks`), `GKSKunneth`, `HarmonicPalindrome`, `HarmonicStokes` `[Lean]`; a certified script |
+| **Integral principal polarisations (frames)** | frames are principal polarisations of `Eᵍ`; non-product ones from `g = 4` at `i` (Varley's fourfold) and `g = 6` at `ρ` (Coxeter–Todd); "realised ⟺ Jacobian" by hand | `Hub/FrameComplex`, `GaussianE8`, `HexFrames`, `EnergyCount`, `BlockRealise` `[Lean]`; `[hand]` |
+| **Theta constants** | Poisson summation for `|θ[a, b](Z)|²` in every genus; the `K₁₂` ratios `1 : 1/3 : 1/9`; Varley's `J/f₄² = 35/81` by hand | `Hub/ThetaPoisson`, `K12ThetaConst`, `ThetaLanden` `[Lean]`; `[hand]` |
+| **Abelian surfaces through `ℤ[i]` and `ℤ[√−2]` (S73, 5–6 Dec)** | `NS(E_i × E_i)` as Hermitian matrices over `ℤ[i]`, with its Mukai lattice and one principal polarisation; a genus-two curve on `E_{√−2}²`; Bolza's period matrix, its stabiliser `GL₂(𝔽₃)` and its ten even theta constants | STRUCTURES 1.65–1.69, 1.73, 1.74, 1.77, 1.78, 1.80, 1.82 `[Lean]` |
+| **The `ℓ`-adic realisation (S75, 6 Dec)** | `T_ℓ` of isogenies and of `[i]`; `cycleClass : NS → ℤ_ℓ² × End(T_ℓ E)`, Galois-equivariant and injective on `NS`; over `ℚ̄`, the pole order of `L(H²(E_i × E_i), s)` at `s = 2` is the rank of the classes whose `ℓ`-adic realisations the Galois group fixes, namely 3 (`tate_EiEi_rat_etale`). The identification with `H²_ét(E × E, ℤ_ℓ(1))` (Künneth, the Weil pairing) is classical and not formalised | `S75/TateHom`, `GaussianCM`, `EtaleRealisation` `[Lean]`; `ZETA-TATE-CONSOLIDATION.md` §6.4 |
+| **The modular side (W7)** | `J⁽⁴⁾ ≠ 0` with no named input; the Serre point `Θ_L^{(h)}(Z) = θ(Z ⊗ G)`; `χ₁₀`, `χ₁₂`, `χ₁₄` Hecke eigenforms; plus spaces of half-integral weight with Kohnen's count | `Hub/SchottkyCount`, `SerrePoint`, `Siegel/` `[Lean]`; `S47-LIMITS.md` W7 |
 
 Outside our build, but in Lean elsewhere (S43 stage 0(a)):
 - Paul-Lez/HodgeConjecture states the conjecture with a real cycle class map;
@@ -97,7 +120,7 @@ Outside our build, but in Lean elsewhere (S43 stage 0(a)):
 
 None of these is connected to our lattice Hodge structures, and the first two are on older Lean versions.
 
-## 4. The gaps in our machinery (after S48)
+## 4. The gaps in our machinery (after S48; updated 6 Dec 2026)
 
 1. **No cycle class map from Chow groups** (narrowed by S47).
    - Linear cycles are now an output: `abCycles` is built from subtori and is Hodge by a theorem
@@ -108,6 +131,8 @@ None of these is connected to our lattice Hodge structures, and the first two ar
    - 5 Dec 2026: neither TauCeti (301 `cycleClass` hits) nor DeepMind's PaperLib constructs one. PaperLib's
      `CycleClassAssignment` is a structure field defined on cycles. Its `ComplexTorus/*` is the analytic side with no
      link to algebraic abelian varieties (`docs/PAPERLIB-SCAN-2026-12-05.md` §2).
+   - 6 Dec 2026: for `E_i × E_i` the `ℓ`-adic side is built (S75, §3). It is a map on the lattice `NS`, Galois
+     equivariant, not a map from cycles. Zeta12's `GKSKunneth` stops at the same missing map from Chow groups.
 2. **Exterior powers** (narrowed). S47 works with Mathlib's functorial `exteriorPower.map` on `ℝ^{2g}` in every
    dimension. Open: the comparison of circle-invariance with TauCeti's type decomposition; Künneth as a functor.
    S48: on any TauCeti Hodge structure of weight `2k`, fixed by the circle is type `(k, k)`
@@ -130,12 +155,16 @@ None of these is connected to our lattice Hodge structures, and the first two ar
    - `J⁽³⁾ = 0` now follows from the dimension fact `S₈(Γ₃) = 0` (Igusa, a named input) instead of a theta identity.
    - `J`'s coefficient ratios `1, −1, 2, 6, −12, 40` are explained by Kohnen's formula (`[script]`, S47 stage 9(b)).
    - Still open: agreement of the general Φ with the old degree-two `siegelPhi`.
+   - 4 Dec 2026: `J⁽⁴⁾ ≠ 0` with no named input (`schottky_four_ne_zero`); `J⁽³⁾ = 0` is still conditional on Igusa
+     (`S47-LIMITS.md` W7).
 7. **Beyond dimension 4** (mapped, not built). The first open cases are written in our coordinates (the `det −3`
    sixfold; `ξ₄₄ ⊔ (22)` on `X^6_{44}`); no construction reaches them.
 8. **Integral classes in Lean** (narrowed by S48 and S51; S51: the fibres and graphs span the Hodge classes of every
    `E × E′` over `ℤ`, `integralHodgeConjectureFor_prod`, `[Lean]`). Primitivity of `θ^c/c!` in every dimension, and the index and
-   quotient group of `NS ⊕ T` in `Λ²ℤ⁴` for `E_i × E_{Ni}`, are `[Lean]`. Still `[script]` or absent: discriminant groups
-   in general, the integral wall's lower bound, torsion in cohomology (`S47-LIMITS.md`, W4).
+   quotient group of `NS ⊕ T` in `Λ²ℤ⁴` for `E_i × E_{Ni}`, are `[Lean]`. Still `[script]` or absent: the integral
+   wall's lower bound, torsion in cohomology (`S47-LIMITS.md`, W4). Discriminant groups in general are now Lean:
+   TauCeti's `DiscriminantGroup`, with S76's braidings, gluing and Weil representation (`TauTrack/Braiding/`). They
+   are not yet tied to `NS ⊕ T`. Integral principal polarisations of `Eᵍ` are Lean (the frames, §3).
 
 ## 5. The walls (mathematical, not ours), and where each shows on our objects
 
@@ -150,6 +179,18 @@ The full ledger, with Lean names and what a new construction would need, is `doc
 | **Integrality** | the integral conjecture fails in general | claimed for the minimal class in dimension `≥ 4`, found at the toroidal boundary with `M(K₅)`; Φ cannot see it (S46). Our closure reaches index 1 for `g ≤ 3` and, with the claimed lower bound, exactly 2 for `g = 4, 5` (S47 W4) |
 | **The discriminant** | Markman's construction gives discriminant `(−1)ⁿ` only | the `det −3` Weil sixfold, identical to the split one over `ℝ`, Witt index 2 (S47 W5) |
 | **Reaching the open region** | dimension `≥ 6` abelian; `X^6_{44}` | mapped in our coordinates (S47 stage 8): the non-split sixfold; the 20 conjugates of `ξ₄₄ ⊔ (22)`, a CM-abelian case by Shioda–Katsura |
+
+**Movement since 27 Nov** (from `REVIEW-2026-12-04` §3.1, updated 6 Dec):
+- W1, non-linear cycles: shortened. The GKS cycle is a genuine cycle on `C³`, a curve cube, not an abelian variety.
+- W2, W3, W5: untouched.
+  - Every new class is a product of divisors.
+  - The cusp work is not a variation of Hodge structure.
+  - `K₁₂ = E_ρ⁶` is CM.
+- W4, integrality: adjacent. Integral principal polarisations of `Eᵍ` are Lean, but are not yet tied to the minimal
+  class.
+- W6, the cycle class map: untouched for Chow groups. S75's `ℓ`-adic map on `NS(E_i × E_i)` realises the lattice,
+  not cycles.
+- W7, the modular side: shortened in degrees 2 and 4 (`S47-LIMITS.md` W7, rewritten 6 Dec).
 
 ## 6. The next batch (proposals after S48; the owner decides; S51's candidates are in §7)
 
@@ -168,6 +209,9 @@ Swinnerton-Dyer in tandem with this thread, and proposal E (integral classes in 
   Status (4 Dec 2026): the target law `HalfIntegralLaw 148 3 1` and the map from Jacobi forms of index 37 to it
   are in Lean (`Siegel/PlusSpaceLevel.lean`, `Siegel/HalfIntegralLaw.lean`). The ternary forms and a Jacobi form
   of weight 2 and index 37 are not.
+  Status (6 Dec 2026): the image theorem at every prime index (`Siegel/PlusSpaceLevelImage.lean`, 5 Dec;
+  `GENUS-TWO-GOALS.md` P2) holds for even `k ≥ 4`. Weight 3/2, which J needs, is `k = 2` and lies outside it. The
+  ternary forms are still not built.
 - **K. Schoen's surfaces in coordinates** (CS1): the classes of the three lifts of the canonical `ℙ²` as vectors of
   `Λ⁴H₁` of a Prym fourfold.
 - **H. The leads** (`S47-LIMITS.md` §3 and `docs/S48-PROGRESS.md`, "Leads", `[speculation]`).
@@ -195,7 +239,7 @@ pole at the edge, is the cycle ladder's twin of the order of zero at the centre 
 
 ## 8. The base case seen by Frobenius, and an eta power for the transcendental part (S54, 27 November 2026)
 
-Account: `docs/S54-PROGRESS.md`. Not a package yet: S54 is still running.
+Account: `docs/S54-PROGRESS.md`. As of 27 Nov, when S54 was still running.
 
 - **`[Lean]` `trace_H2_eq_eta`** (`S54/Hodge16.lean`): for `E_i : y² = x³ − x` and every odd prime `p`,
   `2p + a_p² = 3p + χ₋₄(p)·p + c_p(η(4z)⁶)`. The left side is the trace of Frobenius on `H²(E_i × E_i)` (Künneth,

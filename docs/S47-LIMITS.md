@@ -1,7 +1,8 @@
 # S47: the walls of the frontier, in our coordinates (26 Nov 2026)
 
 > **4 Dec 2026.** Parts of this file are out of date. `docs/REVIEW-2026-12-04.md` §1 and §3 carry the current
-> state of the gains, the walls and the central objects. The text below is unchanged.
+> state of the gains, the walls and the central objects. **6 Dec 2026:** W7 below is rewritten. For W1–W6, the
+> movement since 26 Nov is in `docs/HODGE-STATUS.md` §5. The rest of the text is unchanged.
 
 For the owner. S47 built the linear side of a cycle class map for abelian varieties in Lean, and then walked it to the
 walls. This file collects the walls: for each, what our framework expresses (with the Lean names), where exactly it
@@ -169,25 +170,55 @@ below is a place where that linear picture stops: either a class it cannot reach
   and its compatibility with Plücker vectors on abelian subvarieties. Then `abCycles ⊆ image of the cycle class map`
   would be a theorem, and `hAlgHodge` would be discharged for every cycle, not only the linear ones.
 
-### W7. The modular side: Siegel modular forms and the 691 thread (ledger L8)
+### W7. The modular side: Siegel modular forms and the 691 thread (ledger L8; rewritten 6 Dec 2026)
 
 - **What we express.**
-  - Lean (`SchottkyCusp.lean`): if `S₈ = 0` in degrees `2, …, g`, then `J⁽ᵍ⁾ = 0` (`schottky_deg_eq_zero`); with the
-    named dimension facts, `J⁽²⁾ = J⁽³⁾ = 0` and `J⁽⁴⁾` is a cusp form (`isCusp_schottky_four_of_noCusp`); where `J` is
-    born, a non-zero cusp form of weight 8 exists (`not_noCuspForms_of_birth`).
-  - Script (`ikeda_ratios.py`, `eisenstein_691.py`): through Kohnen's lift with one local factor `φ`, `J`'s six
-    coefficients come from `Δ`'s weight-13/2 partner `g`, and the Eisenstein series' from Cohen's `H(6, ·)`. Since
-    `H_{13/2} = ζ(−11)·E₆(4z)θ − (3/65)g`, the lift splits `E₈^{(4)} = θ_{E₈⊕E₈} − (405/691)J`: Ramanujan's
-    `Δ ≡ E₁₂ (mod 691)` carried to degree 4, with the same `405/691` as the mass weight of `D₁₆⁺`.
+  - Lean (`S47/SchottkyCusp.lean`, 26 Nov).
+    - If `S₈ = 0` in degrees `2, …, g`, then `J⁽ᵍ⁾ = 0` (`schottky_deg_eq_zero`).
+    - With the named dimension facts, `J⁽²⁾ = J⁽³⁾ = 0` and `J⁽⁴⁾` is a cusp form (`isCusp_schottky_four_of_noCusp`).
+    - Where `J` is born, a non-zero cusp form of weight 8 exists (`not_noCuspForms_of_birth`).
+  - Lean, 4 Dec (S72, `REVIEW-2026-12-04` §4.2 B5): **`J⁽⁴⁾ ≠ 0` with no named input** (`Hub/SchottkyCount.lean`,
+    `schottky_four_ne_zero`). The Fourier coefficient at the `D₄` configuration is a difference of representation
+    numbers. These are counted as root configurations by `decide +kernel` over a reflection certificate
+    (`Hub/D4Count.lean`): `r(E₈, D₄) = 3628800` already exceeds `r(D₁₆⁺, D₄) = 2096640`.
+  - Lean, 4 Dec (S72, B3–B4): the Serre point.
+    - `Θ_L^{(h)}(Z) = θ(Z ⊗ G)` (`Hub/SerrePoint.lean`, `siegelTheta_eq_thetaNullChar`).
+    - So `J⁽⁴⁾(Z)` is the difference of the thetanulls of `A_Z ⊗ (E₈ ⊕ E₈)` and `A_Z ⊗ D₁₆⁺`
+      (`schottky_eq_serrePoint`).
+  - Lean, degree 2.
+    - The Maass lift, with `χ₁₀` and `χ₁₂` Hecke eigenforms at every prime (`Siegel/MaassLift`, `KohnenTen`,
+      `KohnenTwelve`), and `χ₁₄` (`Siegel/PhiFourteen.lean`, `hecke_chiFourteen_eigen`).
+    - The Jacobi dimension bound in every weight (`Siegel/JacobiDimBound.lean`, `finrank_jacobiCuspCoeffs_le`).
+    - Jacobi's `ϑ′(0) = −2πη³`, from the Fourier–Jacobi slice of `χ₁₀` (`Siegel/ThetaOneDerivative.lean`,
+      `deriv_thetaOne_zero`).
+  - Lean, 4–5 Dec (P2 of `GENUS-TWO-GOALS.md`): half-integral weight.
+    - The plus space `S⁺_{k−½}(Γ₀(4))` on TauCeti's theta multiplier, and the map from index-one Jacobi forms
+      (`Siegel/PlusSpace.lean`, `PlusSpaceCusps`, `PlusSpaceConverse`).
+    - Kohnen's count `dim S⁺_{k−½} = dim S_{2k−2}` (`Siegel/KohnenPlusDimension.lean`, `finrank_plusCuspCoeffs`).
+    - Jacobi cusp forms of index `N` against `S⁺_{k−½}(Γ₀(4N))`, for `N = 2`, every odd squarefree `N`, and `N = 4`
+      (`Siegel/PlusSpaceLevel*.lean`; `GENUS-TWO-GOALS.md` P2).
+  - Lean, 30 Nov (S65, `docs/S65-PLAN.md`): the Fourier coefficients of the degree-two Siegel Eisenstein series
+    through the Plücker singular series, with Kaufhold's and Cohen's formulas at odd primes.
+  - Script (`ikeda_ratios.py`, `eisenstein_691.py`).
+    - Through Kohnen's lift with one local factor `φ`, `J`'s six coefficients come from `Δ`'s weight-13/2 partner
+      `g`, and the Eisenstein series' from Cohen's `H(6, ·)`.
+    - Since `H_{13/2} = ζ(−11)·E₆(4z)θ − (3/65)g`, the lift splits `E₈^{(4)} = θ_{E₈⊕E₈} − (405/691)J`. This is
+      Ramanujan's `Δ ≡ E₁₂ (mod 691)` carried to degree 4, with the same `405/691` as the mass weight of `D₁₆⁺`.
   - Lean (`LatticeCongruence.lean`): every even unimodular lattice of rank 24 forces `τ ≡ σ₁₁ (mod 691)`
     (`ramanujanTau_modEq_of_lattice`), the degree-1 form of the same mechanism.
-- **Where it stops.** `S₈(Γ₂) = S₈(Γ₃) = 0` (Igusa) and `dim S₈(Γ₄) = 1` (Poor–Yuen) are named inputs. Half-integral
-  weight forms, the Shimura correspondence, Siegel Eisenstein series in degree `> 1`, Cohen's function and the local
-  singular series are not in Lean. For `p = 2` our reading of "radical" in Kohnen's `φ` is fixed by the fit
-  (`[hand]`).
-- **What a new construction must supply.** Igusa's generators (heavy) or a Lean proof of
-  `Θ⁽³⁾_{E₈⊕E₈} = Θ⁽³⁾_{D₁₆⁺}` (Kneser's neighbour method); a Lean evaluation of one Fourier coefficient of `J⁽⁴⁾` (a
-  finite count of root quadruples); half-integral weight forms with the plus space, for the lift.
+- **Where it stops.**
+  - `S₈(Γ₂) = S₈(Γ₃) = 0` (Igusa) are still named inputs. So `J⁽²⁾ = J⁽³⁾ = 0`, and the cuspidality of `J⁽⁴⁾`, are
+    conditional. `J⁽³⁾ = 0` without them is B6 of `REVIEW-2026-12-04` §4.2, not started.
+  - `dim S₈(Γ₄) = 1` (Poor–Yuen) is still named, so "`J⁽⁴⁾` spans `S₈(Γ₄)`" is conditional. That `J⁽⁴⁾ ≠ 0` is not.
+  - The Shimura correspondence (P2 stage 5(c)) is open. It needs a lift with modular image: Shimura's, the
+    Niwa–Shintani theta lift, or Zagier's kernel. The route is for the owner.
+  - Kohnen's lift to degree 4 is script only, and the `p = 2` reading of "radical" in Kohnen's `φ` is fixed by the
+    fit (`[hand]`). The degree-two Eisenstein coefficients at `p = 2` are open (S65).
+- **What a new construction must supply.**
+  - `J⁽³⁾ = 0` unconditionally: Kneser's neighbour method in degree 3, or `dim M₈(Γ₃) = 1`.
+  - The Shimura lift on the plus space.
+  - Kohnen's lift to degree 4 in Lean. It would turn the script's coefficient ratios `1, −1, 2, 6, −12, 40` of `J`
+    into theorems.
 - **PaperLib, 5 Dec 2026** (`docs/PAPERLIB-SCAN-2026-12-05.md` §3).
   - Proved: the explicit Kneser 2-neighbour step from `D₁₆⁺` to `E₈ ⊕ E₈` (`IntegralLattice/NeighborWalk.lean`),
     but no theta series of degree `> 1`.
