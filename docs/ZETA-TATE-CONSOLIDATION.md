@@ -58,3 +58,143 @@ work done on tasks T1–T4 and the plan for T5.
 | `S62/LagrangianPoints.lean` has `ζ_{LG} = ∏ ζ(s − ΣS)` in prose only | true | `S62/LagrangianPoints.lean:19–28`; the count `natCard_lagrangianSub_eq_sum` is proved over `𝔽_p` only, not `𝔽_{pⁿ}` |
 
 No claim of the note was found false. Two were imprecise: a constant name (`heckeKernel_one`) and the curve label.
+
+## 3. T2: the three loose ends (done)
+
+| Item | Result | File, commit |
+|---|---|---|
+| `32a` modularity at every `n` | `modularity_32a (n) : E32Q.LFunction n = coeff n eta32Series`. Both sides are multiplicative (`E32Q.isMultiplicative_LFunction`; `eta32AF_isMultiplicative` from `hecke32_mul`), and at prime powers both satisfy the same Hecke recursion (`hecke32_prime_pow` against S56's prime-level `LFunction_E32Q_prime_eq_coeff`). | `S56/Modularity32All.lean`, c250b2e |
+| The bad factor at `11` | `WeierstrassCurve.LFunction_baseChange_prime_pow_of_dvd`: for an integral model with `p ∣ Δ`, `p¹² ∤ Δ`, `a(pᵉ) = a_pᵉ` with `a_p` TauCeti's `frobeniusTrace` of the reduction (from TauCeti's `localPolynomial_eq_of_not_hasGoodReduction`). Instance `LFunction_E11Q_eleven_pow : E11Q.LFunction (11ᵉ) = 1`: split multiplicative reduction, Euler factor `1/(1 − 11^{−s})` (`card_curve11a2_eleven`, `frobeniusTrace_curve11a2_eleven`). | `S56/EulerCoeffBad.lean`, c250b2e (docstring 5a803eb) |
+| `L(H²(E_ρ × E_ρ), s)` glued at every `n` | `h2FunRho := idA³ ⋆ χ₋₃·id ⋆ c_ρ` with its Euler factors (`bell_h2FunRho_mul_h2CharPoly` at `p ≠ 3`, `bell_h2FunRho_three`), and `LSeries_h2FunRho_eq_LH2Rho (hs : 2 < Re s) : L(h2FunRho, s) = LH2Rho s`, the continuation of `TatePoleRho.lean`. The coefficient bound `abs_cRho_le` comes from local RH through `Hub/LocalRHBound.lean`: **`abs_le_of_heckeRecur`: if `a(pᵉ)` satisfies the Hecke recursion of `1 − sX + r²X²` and `s² ≤ 4r²`, then `|a(pᵉ)| ≤ (e + 1)rᵉ`**. | `Zeta12/H2FunRho.lean`, `Hub/LocalRHBound.lean`, 5a803eb |
+
+## 4. T1: the arithmetic zeta function from point counts (done, 6c127fd)
+
+`Hub/ArithmeticZeta.lean`. A family of big Witt vectors `x : Nat.Primes → W(R)` defines
+
+  `arithmeticZeta x := ∏_p (Bell series wittSeries(−x_p))`, so `bell p (arithmeticZeta x) = ∏ₙ (1 − x_{p,n} Xⁿ)⁻¹`
+
+(`bell_arithmeticZeta`). For a scheme `X` of finite type over `ℤ`, `x_{p,n}` is the number of closed points of degree
+`n` on `X_{𝔽_p}`, and the ghost components of `x_p` are the point counts `#X(𝔽_{pⁿ})`. The logarithmic derivative
+reads them off: **`logDeriv_arithmeticZeta_apply`: `(ζ_{−x} ⋆ ∂_p ζ_x)(pⁿ) = w_n(x_p)`**, with S57's valuation
+derivation `∂_p` (the Dirichlet form of `−d/ds` at `p`).
+
+- General API: `arithmeticZeta_isMultiplicative`, `eq_arithmeticZeta` (a multiplicative `f` with
+  `bell p f · wittSeries(x_p) = 1` for all `p` is `arithmeticZeta x`), `arithmeticZeta_add` (Witt sum ↦ Dirichlet
+  product: disjoint union ↦ product of zeta functions), `arithmeticZeta_neg_mul`, `arithmeticZeta_sum`,
+  `arithmeticZetaHom`, `arithmeticZeta_injective`.
+- Instances, each with its ghost components:
+  - `arithmeticZeta_affine j`: `𝔸ʲ` gives `n ↦ nʲ`, that is `ζ(s − j)`; `arithmeticZeta_spec_int`: `Spec ℤ` gives `ζ`.
+  - `arithmeticZeta_projective n`: `ℙⁿ` gives `∏_{j ≤ n} ζ(s − j)`; `ghost_projective`, `card_projective_galoisField`
+    (Mathlib's `Projectivization.card_of_finrank` over `GaloisField p m`), `logDeriv_arithmeticZeta_projective`.
+  - `arithmeticZeta_lagrangian N`: `LG(N, 2N)` gives `∏_S ζ(s − Σ_{k∈S}(k + 1))`, the prose formula of
+    `S62/LagrangianPoints.lean`; `ghost_lagrangian_one` matches `#LG(N, 2N)(𝔽_p)` (`Siegel.LagrangianSub`).
+  - `arithmeticZeta_numberField K`: with `numberFieldWitt K p := Σ_{𝔭 ∣ p} V_{f_𝔭}[1]`, the arithmetic zeta of
+    `Spec 𝓞_K` is TauCeti's Dedekind zeta coefficients `normCoeff K 1`; `ghost_numberField`:
+    `w_m = Σ_{𝔭 ∣ p, f_𝔭 ∣ m} f_𝔭`, the number of `𝔽_{pᵐ}`-points of `Spec 𝓞_K`.
+
+`Hub/HasseWeilZeta.lean`: `hasseWeilZeta E` for an integral Weierstrass model `E`, built from the model Witt
+vectors `[1] + [p] − ofSeries(1 − a_pX + δ_pX²)` (`δ_p = p` at good `p`, `0` at bad `p`).
+
+- `bell_hasseWeilZeta_mul`: `bell p ζ_E · (1 − X)(1 − pX) = 1 − a_pX + δ_pX²`; `hasseWeilZeta_mul_LFunction`
+  (`p¹² ∤ Δ` for all `p`): **`ζ_E ⋆ L(E) = ζ ⋆ id`, that is `ζ(E, s) = ζ(s)ζ(s − 1)/L(E, s)`**.
+- `map_bell_hasseWeilZeta`: at good `p` the Bell series is TauCeti's `zetaFunction` of the reduction.
+- `logDeriv_hasseWeilZeta`: at good `p`, `(ζ_{−x} ⋆ ∂_p ζ_E)(pⁿ) = #E(𝔽_{pⁿ})` (TauCeti's `pointCount` over
+  `GaloisField p n`); `logDeriv_hasseWeilZeta_one`: at every `p`, `n = 1`.
+- Instances `hasseWeilZeta_curve32`, `hasseWeilZeta_curve27`, `hasseWeilZeta_curve11a2` (with T2's all-`n`
+  modularity of 32a and the bad factor at 11).
+
+Classical: Hasse and Weil (the zeta function of a curve over `𝔽_q`), Serre (*Zeta and L functions*, 1965) for the
+scheme form `ζ_X(s) = ∏_{x closed} (1 − N(x)^{−s})⁻¹`; the Witt-vector reading of the point counts is the classical
+correspondence between `Λ`-rings and zeta functions (Grothendieck, Ramachandran). Open: the counts over `𝔽_{pⁿ}` at bad
+`p` for `n > 1`; the Lagrangian count over `𝔽_{pⁿ}` (`natCard_lagrangianSub_eq_sum` is proved over `𝔽_p` only).
+
+## 5. T3: local Weil RH for every `λᵏ(n·H¹)` (done, 74f4bfa)
+
+`Hub/LambdaPurity.lean`, on TauCeti's line-monomial `λ`-ring `ℤ[ℂ^×]` (S73's `LambdaH2.lean`).
+
+- `IsPure q w z`: every Frobenius eigenvalue `γ` in `z` has `|γ|² = q^w`. Closed under `+`, `·`, sums, `n•`
+  (`IsPure.add`, `.mul`, `.sum`, `.nsmul`), and **`IsPure.lambda`: if `z` is pure of weight `w`, then `λᵏ z` is pure
+  of weight `kw`** (by induction on `z`, `PreLambdaStructure.lambda_add` and `lineMonomial_lambda_single`).
+- `isPure_lambda_hodge`, `isPure_H2`; `isPure_lambda_hodge_iff` (`0 < k ≤ n`): `λᵏ(n·([α] + [β]))` is pure of weight
+  `k` exactly when `|α|² = |β|² = q`.
+- `IsEffective`, `rootMultiset`, `eulerFactor_eq_prod`: an effective class has Euler factor `∏ (1 − γX)` over its
+  roots; `pencil_lambda_hodge`: the pencil form of `RHPencil.lean` is nonnegative on `λᵏ(n·H¹)`.
+- **`weil_rh_power_elliptic`: for an elliptic curve `W` over `𝔽_q` with Frobenius root `α`, `λᵏ(n·([α] + [ā]))` is
+  pure of weight `k`**: Weil's RH for `E` (`frobenius_rh`) passes to `λᵏ(n·H¹(E)) = Hᵏ(Eⁿ)` (Künneth) for every
+  `n` and `k`.
+
+Classical: Weil (1948) for curves and abelian varieties; that purity is stable under `⊗` and `λᵏ` is the formal
+part of Deligne's weight formalism. Standard axioms throughout.
+
+## 6. T4: the Tate strand, parameterised (done, T4 commit below)
+
+### 6.1 One pole theorem
+
+`S62/TatePole.lean`, section "The Tate pole, parameterised":
+
+- `hasPoleOfOrder_zeta_sub_pow_mul`: `ζ(s − w)ᵃ G(s)` has a pole of order exactly `a` at `s = w + 1` when `G` is
+  continuous and nonzero there (any `w ∈ ℂ`; S51's edge lemma at `w = 2` is this case).
+- `hasPoleOfOrder_zeta_sub_pow_mul_LFunction`: the same with `L(χ, s − w)ᵇ` for any nontrivial Dirichlet character
+  (`L(χ, 1) ≠ 0`, Dirichlet; Mathlib's `LFunction_apply_one_ne_zero`).
+- `hasPoleOfOrder_tateShape`: **if `χ ≠ 1` and the cusp form `f` is positive on the imaginary axis, then
+  `ζ(s − w)ᵃ L(χ, s − w)ᵇ L(f, s)ᶜ` has a pole of order exactly `a` at `s = w + 1`, for every real `w > −1`**.
+- `hasPoleOfOrder_cmH2`: the case `w = 1` (pole at `s = 2`), the note's suggested statement.
+
+Instances, with the old names and statements unchanged:
+
+| Theorem | `χ` | `f` | `(a, b, c)` |
+|---|---|---|---|
+| `hasPoleOfOrder_LH2` | `χ₋₄` | `η(4z)⁶` | `(3, 1, 1)` |
+| `tate_shape_gauss` | `χ₋₄` | `η(4z)⁶` | `(4, 4, 2)` |
+| `hasPoleOfOrder_LH2Rho` | `χ₋₃` | `η(3z)²η(9z)²Θ_{A₂}(3z)` | `(3, 1, 1)` |
+| `tate_shape_eisenstein` | `χ₋₃` | `η(3z)²η(9z)²Θ_{A₂}(3z)` | `(4, 4, 2)` |
+
+The four proofs shrink to one call each. Dependents rebuilt: the 39 modules downstream of `S62/TatePole`,
+`S62/GaloisTate` and `Zeta12/TatePoleRho` (leaves `Hub/LambdaPurity`, `Hub/SiegelS62Bridge`, `S62/GaloisFrobenius`,
+`S62/HeckeKernelTwelve`, `S65/PluckerRankTwo`, `S65/SiegelEisensteinCoeff`, `S73/GenusTwoSplit`, `S73/HalfSpin`,
+`Zeta12/H2FunRho`, `Zeta12/Table`).
+
+### 6.2 F7
+
+The docstrings of `tate_EiEi_rat` and `tate_EiEi_gauss` (`S62/GaloisTate.lean`) now say "(modelled action)" and point
+to §6.3. `docs/REVIEW-2026-12-04.md` is left as written (a dated review); this account records the fix.
+
+### 6.3 The probe: can TauCeti's `T_ℓ` API replace `frobClass`?
+
+**Answer: not at the level of classes; yes at the level of the sign.**
+
+What TauCeti has (pin `main-2026-12-01`, listed 6 Dec 2026):
+
+- `tateModuleGaloisRepresentation` (`TateModule/Galois.lean:80`), `det_tateModuleGaloisRepresentation`
+  (`TateModule/Determinant.lean:52`); `pointGaloisAction`, `torsionGaloisAction` (`Affine/Point/Galois.lean:62, 78`).
+- `Isogeny.galoisConj` (`Isogeny/Galois.lean:116`) and `galoisAction` (`:265`); `Isogeny.Hom.map`
+  (`Hom/BaseChange.lean:65`), `Hom.mapRingHom` (`Hom/Ring.lean:256`).
+- `WeierstrassCurve.gaussianIntCMAction` (`Hom/ComplexMultiplication.lean:302`), `CMAction.map` (`:187`),
+  `CMAction.surjective_of_finrank_le` (`:213`), `GeometricEnd` (`Hom/Geometric.lean:30`); `AutCoeff`
+  (`Twist/Cocycle.lean:55`), `autGroupMulEquiv` (`Aut.lean:305`, needs `j ≠ 1728`).
+- `TauCeti.CurveX3SubX.curve` (`EC/CurveX3SubX.lean:41`): coefficients, `Δ`, 2-torsion; no CM map.
+- `NumberField.isArithFrobAt_apply_sqrt` (`NumberField/Frobenius.lean:156`), `exists_isArithFrobAt_int_of_liesOver`
+  (`:82`).
+
+What it lacks: a map `End(E) → End(T_ℓ E)`, the Galois action on `End(E_{ℚ̄})` as a ring with
+`End(E_{ℚ̄}) ≅ ℤ[i]` in characteristic 0, a CM structure on `y² = x³ − x`, and the cycle class map (`NS → H²_ét`).
+So the class-level action cannot be derived from `T_ℓ` on today's libraries (wall W6 stands).
+
+What was built instead, `S62/GaloisFrobenius.lean`:
+
+- `isArithFrobAt_apply_sqrt_neg_one`: **for an arithmetic Frobenius `σ ∈ Gal(K/ℚ)` at a prime above an odd `p` and
+  `ι² = −1`, `σ(ι) = χ₋₄(p)·ι`** (TauCeti's `isArithFrobAt_apply_sqrt`, Mathlib's `legendreSym.at_neg_one`).
+- `isArithFrobAt_cmMap`: `σ([ι]P) = [χ₋₄(p)·ι](σP)` on `K`-points: `σ` maps the graph of `[ι]` to the graph of
+  `[σ(ι)]`.
+- `autClass σ ι` and **`frobClass_eq_autClass`: `frobClass p = autClass σ ι`**: the modelled rule is the action of
+  any genuine Frobenius element on `√−1`.
+- `galoisInvFrob K ι`, `galoisInvFrob_eq` (`K/ℚ` Galois): the classes fixed by all genuine Frobenius elements at odd
+  primes are `galoisInv oddPrimes`; `finrank_galoisInvFrob = 3`.
+- **`tate_EiEi_rat_frob`: the pole order of `L(H²(E_i × E_i), s)` at `s = 2` is the rank of the classes fixed by the
+  arithmetic Frobenius elements of `Gal(K/ℚ)`**, for any Galois `K ∋ √−1`; `tate_EiEi_rat_cyclotomic` is
+  `K = ℚ(ζ₄)`.
+
+Still modelled: the passage from the transported cycle (`isArithFrobAt_cmMap`) to its class
+(`conjClass_graphClass`), which is the Galois-equivariance of the cycle class map. The same construction for
+`E_ρ` (`Zeta12/GaloisRho.lean`, `frobClassRho`, with `√−3` and `legendreSym p (−3)`) is a direct copy and is left as
+an option (§8).
