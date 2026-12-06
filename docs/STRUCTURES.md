@@ -2837,6 +2837,36 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *Genus `g`.* The same with `Sp(2g, ℤ)` on `ℂ[A_L]^{⊗g}` and the Siegel theta series of
     `Siegel/`.
 
+### 1.91 Hayashida–Nishi at `m = 5, 6, 7, 15`: Hermitian forms over maximal orders, and Minkowski for the second cusp (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/HayashidaNishi.lean`, `S73/HayashidaNishiFifteen.lean`
+  (S73-PLAN §8.30): `pfPair_L₆_curveClassD_ne_two`, `pfPair_L₅_curveClassD_ne_two`,
+  `not_act_realifyD_L₅`, `act_omegaQ_iff`, `pfPair_nsClassQ_curveClassQ`,
+  `exists_isUnit_herm_eq_one`, `principal_polarisation_seven`, `exists_deg_le_three`,
+  `degree_one_fifteen`, `principal_polarisation_fifteen`, `second_product_fifteen`.
+- **Statement.**
+  - For `E = ℂ/O` with `O` the maximal order of `ℚ(√−m)`, the elliptic curves on `E × E` with
+    `O`-action are `E_𝔟`, given by vectors of `𝔟̄²` with `L · C = deg / N(𝔟)`.
+  - `m = 5, 6`: `L₅ = [[2, −√−5], [√−5, 3]]` and `L₆ = [[2, 1 − √−6], [1 + √−6, 4]]` meet no
+    elliptic curve once, so they are theta divisors of smooth genus-two curves.
+  - `m = 7`: one class of unimodular Hermitian forms over `ℤ[(1 + √−7)/2]`; every principal
+    polarisation of `E × E` is the product one.
+  - `m = 15`: every principal polarisation meets a curve from `E` or `E_𝔞` once; `(4, 4, √−15)`
+    is the product polarisation of `E_𝔞 × E_𝔞 ≅ E × E` and needs the curves from `E_𝔞`.
+  - Over any `ℤ[ω]`, `ω² = a + bω`: `NS(E × E) = Herm₂(ℤ[ω])` is the `−a` eigenspace of `ω ∧ ω`.
+- **Classical link.** Hayashida–Nishi (1965), Weil's product-or-Jacobian theorem (1957),
+  Minkowski's convex body theorem (1896), Bianchi's two cusps for `h = 2` `[memory]`. Our link:
+  the cusps of `GL₂(O)` are the ideal classes, and the elliptic curves `E_𝔟` on `E × E` are
+  exactly what a reduction at the second cusp sees; Minkowski finds a short vector of all of `O²`
+  and its content `(p, q)` names the cusp.
+- **Could parallel.**
+  - *Class counts*: the same two-cusp reduction would count the genus-two curves with Jacobian
+    `E × E` for `m = 5, 6` (Hayashida–Nishi's class numbers), and `Aut(A, L)` as in §8.21.
+  - *Higher class number*: for `h ≥ 3`, one cusp per class and one residue-field test per prime
+    of small norm; the Minkowski bound grows with `|D|`, the content argument does not change.
+  - *Physics*: the two cusps as two boundary components of the moduli (two "vacua") of a
+    compactification on `E × E`; recorded only as a parallel.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

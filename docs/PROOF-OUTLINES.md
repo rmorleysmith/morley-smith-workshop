@@ -8111,6 +8111,47 @@ Done in Lean: all of the above, named in STRUCTURES 1.86.
 
 Done in Lean: all of the above, named in STRUCTURES 1.88.
 
+## S73 round 17: Hayashida–Nishi at `m = 5, 6, 7, 15` (6 Dec 2026)
+
+`S73/HayashidaNishi.lean`, `S73/HayashidaNishiFifteen.lean`; S73-PLAN §8.30, STRUCTURES 1.91.
+
+1. **`m = 6`.** `pfPair_nsClassD_curveClassD` gives `L₆ · C = 2(N q + 2 N p − Re(φ₆pq̄))`, even.
+   On `𝔞²` write `Re p = 2x`, `Re q = 2z` and `ring` the value into `4 · (…)`; `(4 : ℤ) ∣ 2`
+   closes by `norm_num`.
+2. **`m = 5`.** `two_mul_pfPair_L₅` by `ring`. With value `1` (or `2` on `𝔞²`): `nlinarith`
+   bounds `Im p` and `2 Im q − Re p` to `(−1, 1)`, `omega` gives `Im p = 0`, `Re p = 2 Im q`, and
+   what is left is `4 ∣ 2` (or, with `Re q ≡ Im q (mod 2)`, `2 ∣ 1` after `mul_left_cancel₀`).
+3. **Not the product.** `re_mul_hermD_mul_conjTranspose` (the `(0, 0)` entry is a degree), then
+   `congrFun h 0` on `act_realifyD_nsClassD`.
+4. **The maximal order.** `QuadraticAlgebra ℤ a b` with `open scoped QuadraticAlgebra` (the
+   `re_one`, `re_ofNat` simp lemmas are scoped); `ext i j` on a matrix already applies
+   `QuadraticAlgebra.ext`. `realifyQ` sends `z` to `[[Re z, a Im z], [Im z, Re z + b Im z]]`;
+   Plücker identities by `fin_cases` and `ring`. In `act_omegaQ_iff` use `linear_combination`
+   alternatives only (`ring` inside `first` succeeds without closing).
+5. **`m = 7`.** Rounding: `exists_sq_le` for `Im`, and `exists_sq_le_two_mul` (`|s + 2αu| ≤ α`)
+   for `2 Re + Im`; `4N = (2 Re + Im)² + 7 Im²`; the descent of §8.19 by strong induction on `α`
+   with `swap` and `shear`; the reduced case `α = 1, φ = 0` by `nlinarith`.
+6. **`m = 15`, Minkowski.** `E = EuclideanSpace ℝ (Fin 4)`, the lattice `span ℤ` of
+   `(EuclideanSpace.basisFun …).toBasis`, `Countable` by `change … ; infer_instance` (as in
+   Mathlib's `exists_ne_zero_mem_ideal_lt`); fundamental domain of volume `1` by
+   `fundamentalDomain_ae_parallelepiped` and `OrthonormalBasis.volume_parallelepiped`; the body
+   `T⁻¹(ball 0 1)` with `T = toEuclideanLin (diag(dVec) · cMat)`, `det T = 15/49` by
+   `LinearMap.det_toLin`, `det_diagonal` and a first-row expansion (`det_succ_row_zero`,
+   `Fin.sum_univ_four`, then `simp` with `det_fin_three`, `Fin.succAbove`, `submatrix`);
+   `addHaar_preimage_linearMap` and `volume_ball_of_dim_even (k := 2)`; `π > 3.14`. Lattice points
+   by `Basis.mem_span_iff_repr_mem` and `choose`; `‖Tx‖² = (2/7) deg` by
+   `EuclideanSpace.real_norm_sq_eq`, `mulVec_mulVec`, `mulVec_diagonal`, `field_simp`.
+7. **`m = 15`, content.** `Ideal.mem_span_pair` for Bézout; `herm_conj_eq` and `det_herm`,
+   `det_conjTranspose` for the new form; `3β − N(φ) ≠ 1` and `2β − N(φ) = 1 ⇒ φ ≡ 1` by casting
+   to `ZMod 3`, `ZMod 2`, `generalize` and `decide`. Otherwise `Ideal.exists_le_maximal`,
+   `Ideal.Quotient.field`, `mk_eq_zero` (`z = Re z + Im z · ω`), `ω² = ω − 4`, and
+   `linear_combination` for `ω(ω − 1) = 0`, `(ω + 1)² = 0`. Take the residue images of `p`, `q`
+   before `set w`, or `set` does not fold them.
+8. **The witness `(4, 4, √−15)`.** `four_mul_deg` at `α = 4`, `nlinarith` bounds on the four
+   squares, `generalize … at *`, then `interval_cases` four times and `omega` (under 15 s).
+
+Done in Lean: all of the above, named in STRUCTURES 1.91.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

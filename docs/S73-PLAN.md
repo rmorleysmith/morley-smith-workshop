@@ -2512,7 +2512,7 @@ at `i · 1₂` the same code gives `|χ₁₀| ≈ 3·10⁻⁷⁰`.
 - Theta constants at `Ω` in Lean through the corpus's `Siegel/` files, for one explicit non-zero
   theta value, or a Fourier–Jacobi lower bound.
 - `m = 5, 6, 7, 15` over `ℤ[√−m]`: the exceptions `7, 15` of Hayashida–Nishi need the maximal
-  order `ℤ[(1 + √−m)/2]`, not a `Zsqrtd`.
+  order `ℤ[(1 + √−m)/2]`, not a `Zsqrtd`. Taken on 6 Dec 2026: §8.30.
 
 ### 8.21 The stabiliser of `Ω` is `GL₂(𝔽₃)` (6 Dec 2026)
 
@@ -3414,3 +3414,109 @@ at all nine `D`; `−(1/D) Σ (−D/a) a = 2/w` in each case.
 
 **Next.** The genus-two cases `m = 5, 6, 7, 15` (§8.20's third proposal), this batch's second
 part.
+
+### 8.30 Hayashida–Nishi at `m = 5, 6, 7, 15`: two genus-two curves and two exceptions (6 Dec 2026)
+
+The second part of the owner's request ("all h=1 and then the genus 2 cases"), §8.20's third
+proposal. For `E` with complex multiplication by the maximal order `O` of `ℚ(√−m)`, `E × E` is the
+Jacobian of a smooth genus-two curve exactly when `m ∉ {1, 3, 7, 15}` (Hayashida–Nishi 1965
+`[memory]`). §8.19 did `m = 2`. Here the class-number-two fields `m = 5, 6, 15`, where a second
+elliptic curve `E_𝔞 = ℂ/𝔞` lives on `E × E`, and the two exceptions `m = 7, 15`, whose maximal
+orders `ℤ[(1 + √−m)/2]` are not a `Zsqrtd`.
+
+**Library check (6 Dec 2026).** Own corpus first: S73/GenusTwoCurve (`hermD`, the shear, swap and
+sign, `nsClassD`, `curveClassD_eq`, `pfPair_nsClassD_curveClassD`, the descent
+`exists_isUnit_hermD_eq`), S73/PrincipalPolarisation (`exists_sq_le`), S41/SymplecticOrthogonal
+(`pf`, `pfPair`, `act`). `git grep` of tau-track and of morley-smith-formal at `origin/main`:
+`QuadraticAlgebra ℤ` occurs only in S48/HeegnerPoints, S56/RungMultiplicativeRho and
+Zeta12/MixedSignLocal, for other rings and with no Hermitian forms; Minkowski's theorem
+(`exists_ne_zero_mem_lattice…`) is used nowhere. Mathlib: `QuadraticAlgebra ℤ a b` (`ω² = a + bω`,
+`star`, `norm`, `trace`), `exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure`,
+`InnerProductSpace.volume_ball_of_dim_even`, `ZSpan.fundamentalDomain_ae_parallelepiped`,
+`OrthonormalBasis.volume_parallelepiped`, `Ideal.exists_le_maximal`, `Ideal.mem_span_pair`.
+
+**Script** (`[script]`). Unimodular positive definite forms `(α, β, φ)` with `α ≤ 5`, `β ≤ 8` and
+`φ` in a box, tested for a curve of degree one from `E` (a vector of `O²` with value `1`) or from
+`E_𝔞` (a vector of `𝔞²` with value `N(𝔞)`): `m = 5`, 12 of 33 forms have none; `m = 6`, 12 of 27;
+`m = 7`, 0 of 47; `m = 15`, 0 of 35. At `m = 15` the form `(4, 4, √−15)` has no vector of value
+`1` in `O²`, and the vector `(−2, −ω) ∈ 𝔞²` has value `2`.
+
+**What is proved** (Lean, standard axioms; `S73/HayashidaNishi.lean`,
+`S73/HayashidaNishiFifteen.lean`):
+- *`m = 6`.* `L₆ = [[2, 1 − √−6], [1 + √−6, 4]]`, `pf_L₆`: `L₆² = 2`.
+  `pfPair_L₆_curveClassD_even`: `L₆ · C` is even for every curve `z ↦ (pz, qz)` from `E`;
+  `pfPair_L₆_curveClassD_ne_two`: for `p, q ∈ 𝔞 = (2, √−6)` the value is `≡ 0 (mod 4)`. So no
+  elliptic curve meets `L₆` once.
+- *`m = 5`.* `L₅ = [[2, −√−5], [√−5, 3]]`. `two_mul_pfPair_L₅`:
+  `2 L₅ · C = (2 Re q + 5 Im p)² + 5 (2 Im q − Re p)² + N(p)`; from it
+  `pfPair_L₅_curveClassD_ne_one` and, for `p, q ∈ 𝔞 = (2, 1 + √−5)`,
+  `pfPair_L₅_curveClassD_ne_two`.
+- `not_act_realifyD_L₅`, `not_act_realifyD_L₆`: no endomorphism carries them to the product
+  polarisation, since the `(0, 0)` entry of `g H gᴴ` is the degree of the curve `(−g₀₁, g₀₀)`
+  (`re_mul_hermD_mul_conjTranspose`).
+- *The maximal order.* Over `ℤ[ω]`, `ω² = a + bω`: `herm`, `shear_herm` (`φ ↦ φ + αt`,
+  `β ↦ β + αN(t) + Tr(φt̄)`), `swap_herm`; the geometry of §8.19 in the basis
+  `(1, 0), (ω, 0), (0, 1), (0, ω)`: `nsClassQ α β ψ = (α, aψ₂, ψ₁ + bψ₂, −ψ₁, −ψ₂, β)`,
+  `curveClassQ_eq`, `act_realifyQ_nsClassQ`, `pfPair_nsClassQ_curveClassQ`
+  (`L · C = αN(q) + βN(p) − Tr(φpq̄)`), and `act_omegaQ_iff`: the Néron–Severi lattice is the
+  `N(ω) = −a` eigenspace of `ω ∧ ω`.
+- *`m = 7`.* `exists_isUnit_herm_eq_one`: every unimodular positive definite form over
+  `O₇ = ℤ[(1 + √−7)/2]` is `GL₂(O₇)`-equivalent to `1`; `principal_polarisation_seven`: every
+  principal polarisation of `E × E` is the product one up to an automorphism.
+- *`m = 15`.* `exists_deg_le_three`: some curve `(p, q) ≠ 0` has `L · C ≤ 3`;
+  `degree_one_fifteen` and `principal_polarisation_fifteen`: some elliptic curve meets `L` once,
+  from `E` or from `E_𝔞` through `𝔞 = (2, ω)`, `𝔞̄ = (2, 1 − ω)` or `𝔭₃ = (3, 1 + ω)`;
+  `second_product_fifteen`: `(4, 4, √−15)` has no curve of degree one from `E` and one from `E_𝔞`.
+
+**The proof at `m = 15`.**
+1. `four_mul_deg`: `4α · deg(p, q) = 4N(αq − φp) + 4N(p)`, four squares in the coordinates.
+2. Minkowski in `ℝ⁴`: the ellipsoid `deg < 7/2` is the preimage of the unit ball under a map of
+   determinant `15/49`, of volume `(49/15)(π²/2) > 16`, so it holds a non-zero point of `ℤ⁴`.
+3. The content `I = (p, q)`. If `I = O`, Bézout `cp + dq = 1` makes `(p, q)` the first row of
+   `[[q, −p], [c, d]] ∈ SL₂(O)`: degree `3` would need `3β − N(φ) = 1`, impossible as
+   `N ≢ 2 (mod 3)`; degree `2` forces `φ ≡ 1 (mod 2)`, and the shear to `φ = 1` leaves `β = 1`, a
+   curve of degree one. If `I ⊆ 𝔪` maximal, `deg ∈ 𝔪` (`intCast_deg_mem`: in `O`,
+   `deg = αqq̄ + βpp̄ − (φpq̄ + φ̄p̄q)`), so the residue field has characteristic `2` or `3`: there `ω(ω − 1) = 0`, so `𝔪 = 𝔞` or `𝔞̄`, or `(ω + 1)² = 0`, so `𝔪 = 𝔭₃`.
+
+**Reading.**
+- *Two elliptic curves.* For `h = 2` the curves on `E × E` are `E` and `E_𝔞`: a curve is
+  `ℂv ∩ O²`, an `O`-module of rank one `[hand]`. A curve isomorphic to `E_𝔟` is a vector of
+  `𝔟̄²`, and its degree is the value divided by `N(𝔟)`. The Jacobian test of §8.19 has to be run
+  on both lattices; at `m = 6` it is parity twice (`mod 2` on `O²`, `mod 4` on `𝔞²`).
+- *Why `m = 7` is one class.* After rounding, `16 N(φ) ≤ 11α²` (the maximal order of `ℚ(√−7)` is
+  Euclidean), so `α² ≤ αβ = 1 + N(φ)` forces `α = 1`. The reduction of §8.19 closes with no second
+  class: only the product.
+- *Why `m = 15` needs Minkowski.* `O₁₅` is not a principal ideal domain; `GL₂(O₁₅)` has two cusps,
+  one for each ideal class, and a form near the second cusp has every value on a basis vector
+  large. Shears and swaps cannot bring it down. A short vector of all of `O²` exists by
+  Minkowski, and its content says which cusp it belongs to: a coprime vector is a basis vector, a
+  non-coprime one is a curve from `E_𝔞`.
+- *The second product.* `𝔞 ⊕ 𝔞 ≅ O ⊕ 𝔞² ≅ O²` because `𝔞² = (ω)`, so `E_𝔞 × E_𝔞 ≅ E × E`; its
+  product polarisation is `(4, 4, √−15)` `[hand]`, the form of `second_product_fifteen`. At
+  `m = 15` the principal polarisations are the two products `[hand]`, and neither is a
+  Jacobian.
+- *The four curves at every `m`.* §8.19's reading of the four curves `E × 0`, `0 × E`, `Δ`, `Γ`
+  as the Néron–Severi lattice carries over: `nsClassQ` is `Herm₂(O)` in Plücker coordinates for
+  any quadratic order, and every statement here is about the pairing of one class with curves.
+
+**Links that reached classical results.**
+- The list `m ∉ {1, 3, 7, 15}` and its exceptions: Hayashida and Nishi (J. Math. Soc. Japan 17,
+  1965) `[memory]`; here `m = 5, 6` (existence) and `m = 7, 15` (non-existence) in Lean.
+- The test `L · C = 1`: Weil's theorem that a principally polarised abelian surface is a product
+  of elliptic curves or a Jacobian (1957) `[memory]`.
+- Minkowski's convex body theorem (1896) `[memory]`, through Mathlib. The bound `deg ≤ 3` is the
+  ball; Hermite's constant `γ₄ = √2` (Korkine–Zolotarev) would give `≤ 2`, and the case `3` is
+  removed by the prime `𝔭₃` instead.
+- Two cusps for class number two: Bianchi's groups `[memory]`.
+
+**Not done.**
+- Weil's theorem and Torelli are `[memory]`; the reduction from all curves to `E` and `E_𝔞` is
+  `[hand]`.
+- The number of genus-two curves for `m = 5, 6` (how many classes have no curve of degree one) is
+  `[script]` only in a box, not a classification.
+- Equations of the curves for `m = 5, 6`, and their period matrices and `χ₁₀` as in §8.20.
+
+**Next.**
+- The period matrices of `L₅` and `L₆` and the stabilisers, as §8.20–§8.21 did for `L₂`.
+- The class count for `m = 5, 6` in Lean: the descent of §8.19 with the Minkowski step of this
+  section where shears stall.
