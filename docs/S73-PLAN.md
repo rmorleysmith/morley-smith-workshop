@@ -32,7 +32,7 @@ on it is claimed. Pursue only if the criterion in §5 is met.
 - **(c) Shell sums as Dirichlet/Mellin objects.** First target: for `e_n ≥ 0` supported on `n = λ^j`,
   the moment `M_s = ∑ λ^{2sj} e_j` as a Dirichlet series in `−2s` with abscissa `σ_c`; Lean: blow-up of
   `M_s` at time `t` ⇔ `σ_c(t) ≤ s` (moment blow-up is an abscissa crossing). Then log-periodic profiles
-  ↔ poles on `s₀ + 2πiℤ/log λ`.
+  ↔ poles on `s₀ + 2πiℤ/log λ`. **(i) done 6 Dec 2026: §9.1.**
 - **(d) Bridges.** Recorded as conjectures C1–C4 in `docs/PHYSICS-LINKS.md` §A29.
 
 ## 3. Classical sources
@@ -3520,3 +3520,76 @@ Zeta12/MixedSignLocal, for other rings and with no Hermitian forms; Minkowski's 
 - The period matrices of `L₅` and `L₆` and the stabilisers, as §8.20–§8.21 did for `L₂`.
 - The class count for `m = 5, 6` in Lean: the descent of §8.19 with the Minkowski step of this
   section where shears stall.
+
+**Handover (6 Dec 2026).** The genus-two/CM strand (§8.18–§8.30 and the S73 files `PrincipalPolarisation`,
+`GenusTwoCurve`, `Bolza*`, `ChowlaSelberg*`, `EtaSqrtTwo*`, `PaperLibLerch`, `SingularK`, `HayashidaNishi*`)
+now belongs to the main session (S74/S76); its continuations go in a main-session folder, not `S73/`.
+S73 continues on the fluid side (§2, §4, §5, §8.5 stages 2, 5, 6).
+
+## 9. Round 5: the fluid programme (6 Dec 2026)
+
+From 6 Dec 2026 this session works only on the fluid side (handover under §8.30). The main session's
+suggested order, to be changed if the mathematics says so:
+
+- **F1.** Stage (c)(i): the moment blow-up time is an abscissa crossing (§9.1).
+- **F2.** The infinite dyadic model, the blocked target of §4: positive data in a weighted `ℓ²`, energy
+  non-increasing, the moment inequality, finite-time blow-up through `lifespan_le_of_riccati`; then
+  Cheskidov's viscous model if it follows. Our own route (`D_log`, Leibniz, §5 (ii)) where it helps.
+- **F3.** Stage (a): `⟨B(u,u), u⟩ = 0` for divergence-free Galerkin truncations on `T³`.
+- **F4.** §8.5 stages 2, 5, 6: the stereographic Hopfion, Ghys's linking numbers against `Φ`,
+  helicity against linking.
+- §5 (iii), log-periodic poles of a discretely self-similar *blow-up* profile, stays a modelling target
+  after F2. The stationary case is in §9.1.
+
+### 9.1 F1: moment blow-up is an abscissa crossing (6 Dec 2026)
+
+**Library check.** `grep -rn abscissa` over `tau-track`, `docs`, `scripts` and `morley-smith-formal`
+at `origin/main`: only L-series of modular forms and Hecke characters (`RankinSelberg/`, `S62/`, `S75/`,
+`CauchyDirichlet/LogDerivation`), nothing on shells or moments; `shell|dyadic|navier` at
+`morley-smith-formal` `origin/main`: only `SilentShells` (sums of three squares), unrelated. octo: Mathlib's
+`LSeries.abscissaOfAbsConv`, `Function.Injective.summable_iff`, `Antitone.countable_not_continuousAt`;
+no general Dirichlet series with real frequencies in Mathlib, so the shells are placed on the integers
+`λ^j` (integer `λ ≥ 2`).
+
+**Lean** (`S73/ShellAbscissa.lean`, standard axioms). Shell energies `e_j ≥ 0`, moments
+`M_s = ∑ λ^{2sj} e_j ∈ [0, ∞]`, coefficients `shellCoeff λ e` = `e_j` at `n = λ^j`, zero elsewhere.
+- `LSeries_shellCoeff`: `L(shellCoeff, −2s) = ∑ λ^{2sj} e_j`; `LSeries_shellCoeff_zero`: the value at
+  `s = 0` is the energy; `moment_toReal`: a finite moment is the real value of the L-series.
+- `moment_lt_top_iff`: `M_s < ∞ ⇔ LSeriesSummable (shellCoeff) (−2s)`.
+- `moment_eq_top_of_lt_abscissa`, `moment_lt_top_of_abscissa_lt`: with `A = abscissaOfAbsConv` and
+  `σ = −A/2`, every moment above `σ` is infinite and every moment below it finite.
+- For `e(t)`: `blowupTime s` (first `t` with `M_s = ∞`) and `crossingTime s` (first `t` with
+  `σ(t) < s`), in `EReal`, `⊤` if never. `crossingTime_le_blowupTime`, `blowupTime_le_crossingTime`:
+  `crossingTime s' ≤ blowupTime s ≤ crossingTime s` for `s < s'`; both antitone in `s`;
+  `blowupTime_eq_of_continuousAt`; **`countable_blowupTime_ne`: blow-up time = crossing time for all but
+  countably many `s`.** The countable set is where `σ(t)` sits on `s` (the boundary case is a property
+  of the series, not of the time, e.g. `e_j = λ^{−2σj}/j²`).
+- The constant-flux fixed point `a_j = cλ^{−j/3}` of the forced dyadic model (reusing `DyadicShell.flux`):
+  `flux_fixedPoint` (`c³λ^{−1/3}` at every shell), `field_fixedPoint` (inflow = outflow at every
+  `j ≥ 1`), `moment_fixedPoint_lt_top_iff` (`M_s < ∞ ⇔ s < 1/3`), `abscissa_fixedPoint` (`A = −2/3`,
+  `σ = 1/3`), `LSeries_fixedPoint` (`M(s) = c²/(1 − λ^{2s − 2/3})` for `Re s < 1/3`),
+  `cpow_eq_one_iff_poles` (the denominator vanishes exactly at `s ∈ 1/3 + (πi/log λ)ℤ`).
+
+**Reading.**
+- One function of time, `σ(t)`, carries the blow-up times of every moment at once: the regularity
+  index of the flow. Finite energy is `σ(t) ≥ 0`; blow-up of the enstrophy is `σ` reaching `1`.
+- The fixed point sits at `σ = 1/3`: Onsager's exponent, the classical threshold for energy
+  conservation in this model (Cheskidov–Friedlander–Pavlović). Its moment function continues past the
+  abscissa with a vertical line of poles `1/3 + πik/log λ`: the complex exponents behind log-periodic
+  oscillations. In the `w = −2s` variable of §2 (c), the spacing is `2π/log λ`, as written there; in
+  `s` it is `π/log λ`.
+
+**§5 test.** Item (i) holds, and it is honest to say that the crossing theorem itself is a general fact
+about Dirichlet series with non-negative coefficients: here the language mostly renames sums. What it
+adds is the continuation: past the abscissa, physical space has only `M_s = ∞`, while the series keeps
+a meromorphic function whose poles (the complex scaling exponents) are the data of a self-similar
+profile. That is (iii), and it is where §5's criterion will be decided after F2.
+
+**Links to classical results.** Mathlib's abscissa of absolute convergence (Landau, Hardy–Riesz); the
+countable-discontinuity theorem for monotone functions (Froda); the fixed point and the exponent `1/3`
+(Desnyansky–Novikov, Katz–Pavlović, Cheskidov–Friedlander–Pavlović); the vertical lines of poles are
+the complex dimensions of self-similar fractal strings (Lapidus–van Frankenhuijsen) and the complex
+exponents of discrete scale invariance (Sornette). Our link: the dyadic model's moments are an L-series
+on `{λ^j}`, so its regularity index is an abscissa and its self-similar profiles have complex dimensions.
+
+**Next.** F2.

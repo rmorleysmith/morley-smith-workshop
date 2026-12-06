@@ -8152,6 +8152,35 @@ Done in Lean: all of the above, named in STRUCTURES 1.88.
 
 Done in Lean: all of the above, named in STRUCTURES 1.91.
 
+## S73 round 18: moment blow-up as an abscissa crossing (6 Dec 2026)
+
+`S73/ShellAbscissa.lean`; S73-PLAN §9.1, STRUCTURES 1.93.
+
+1. **Placing the shells.** `shellCoeff λ e n = if λ^{log_λ n} = n then e (log_λ n) else 0`
+   (`Nat.log`, `Nat.log_pow`); `j ↦ λ^j` injective by `Nat.pow_right_injective`.
+2. **The term.** `term f (−2s) (λ^j) = λ^{2sj} e_j`: cast `λ^j` to a real power,
+   `← Complex.ofReal_cpow`, then `(λ^j)^{−2s} = (λ^{2sj})⁻¹` by `rpow_natCast`, `← rpow_mul`,
+   `← rpow_neg`.
+3. **Sums over the range.** `Function.Injective.tsum_eq` (support in the range) for the value;
+   `Function.Injective.summable_iff` (zero off the range) and `Complex.summable_ofReal` for
+   summability; `ENNReal.ofReal = ↑toNNReal`, `ENNReal.tsum_coe_ne_top_iff_summable`,
+   `NNReal.summable_coe`, `Real.coe_toNNReal` to pass to `[0, ∞]`.
+4. **Abscissa.** `LSeriesSummable.abscissaOfAbsConv_le` and
+   `LSeriesSummable_of_abscissaOfAbsConv_lt_re` with `Complex.ofReal_re`.
+5. **Times.** `⨅ (t : ℝ) (_ : P t), (t : EReal)`; `le_iInf₂` / `iInf₂_le` (unfold the definition first,
+   or the elaborator does not see the binder). The equality at continuity points by `le_of_tendsto` on
+   `𝓝[>] s`; countability by `Antitone.countable_not_continuousAt` (`EReal` is second countable).
+6. **Fixed point.** All powers as `rpow` with base `λ > 0`; `Real.rpow_add` three times and
+   `congr 2; ring` on the exponent. Inflow = outflow from `a_{j+1}·(inflow − outflow) =
+   flux_j − flux_{j+1}` by `linear_combination`.
+7. **Continuation.** `((λ^j : ℕ) : ℂ)^w = (λ^w)^j` by induction with `Complex.natCast_mul_cpow`;
+   `Complex.cpow_sub`, `tsum_mul_left`, `tsum_geometric_of_norm_lt_one`,
+   `Complex.norm_natCast_cpow_of_pos`. Poles: `cpow_def_of_ne_zero`, `exp_eq_one_iff`,
+   `Complex.natCast_log`; one direction by `linear_combination (norm := skip) (1/(2 log λ)) * hk`
+   then `field_simp; ring`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.93.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

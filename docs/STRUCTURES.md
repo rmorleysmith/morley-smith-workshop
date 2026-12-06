@@ -2916,6 +2916,32 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     explicit formula is additive in `L′/L`, so it would follow for every Artin `L`-function, with zeros and poles
     counted with sign, without the Artin conjecture (as in Weil 1952).
 
+### 1.93 Moment blow-up is an abscissa crossing; the fixed point has complex dimensions `1/3 + πiℤ/log λ` (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `S73/ShellAbscissa.lean` (S73-PLAN §9.1): `LSeries_shellCoeff`,
+  `LSeries_shellCoeff_zero`, `moment_lt_top_iff`, `moment_eq_top_of_lt_abscissa`,
+  `moment_lt_top_of_abscissa_lt`, `countable_blowupTime_ne`, `flux_fixedPoint`, `field_fixedPoint`,
+  `abscissa_fixedPoint`, `LSeries_fixedPoint`, `cpow_eq_one_iff_poles`.
+- **Statement.**
+  - Shell energies `e_j ≥ 0` at wavenumbers `λ^j`, placed at `n = λ^j`, form a Dirichlet series whose
+    value at `w = −2s` is the moment `M_s = ∑ λ^{2sj} e_j`; the value at `s = 0` is the energy.
+  - With `σ = −(abscissa)/2`, moments above `σ` are infinite and moments below are finite; for a flow
+    `e(t)` the first time `M_s = ∞` equals the first time `σ(t) < s` for all but countably many `s`.
+  - The constant-flux fixed point `a_j = cλ^{−j/3}` of the dyadic model has `σ = 1/3` and
+    `M(s) = c²/(1 − λ^{2s − 2/3})`, with poles exactly at `s ∈ 1/3 + (πi/log λ)ℤ`.
+- **Classical link.** Abscissae of Dirichlet series (Landau, Hardy–Riesz); Froda's theorem; the dyadic
+  model and its fixed point (Desnyansky–Novikov 1974, Katz–Pavlović 2005, Cheskidov–Friedlander–Pavlović
+  2007); complex dimensions of fractal strings (Lapidus–van Frankenhuijsen); log-periodicity in
+  discrete scale invariance (Sornette 1998). Our link: the regularity index of a shell flow is an
+  abscissa, and self-similar shell profiles have complex dimensions.
+- **Could parallel.**
+  - *(iii) of S73 §5*: a backward discretely self-similar blow-up profile `a_j(t)` should give a
+    time-dependent abscissa reaching `s` at the blow-up time, with poles on a moving vertical line.
+  - *`D_log`*: `−d/dw` on the shell series is multiplication by `j log λ`, the derivation of
+    `CauchyDirichlet/LogDerivation`; the flux telescoping of `DyadicShell` is a candidate Leibniz rule
+    (S73 §5 (ii), F2).
+  - *Physics*: `σ(t)` as a running "spectral dimension" of the cascade; recorded only as a parallel.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
