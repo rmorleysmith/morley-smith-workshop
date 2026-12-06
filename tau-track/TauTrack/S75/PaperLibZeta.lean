@@ -12,9 +12,10 @@ import Mathlib.Tactic
 /-!
 # S75: PaperLib's explicit-formula ingredients for `ζ` are ours
 
-The project states the Weil explicit formula for `ζ` as a named input, citing the proof in
-PaperLib (DeepMind formal-papers), an external Lean library on Mathlib and TauCeti that is not a
-dependency here. PaperLib states the formula for a record `F : SelbergLFunction`, and its
+The project states the Weil explicit formula for `ζ` in PaperLib's shape (`ZetaExplicitFormula`),
+first as a named input citing the proof in PaperLib (DeepMind formal-papers), an external Lean
+library on Mathlib and TauCeti that is not a dependency here; it is now proved on our pin
+(`S75/ArchCompare.lean`). PaperLib states the formula for a record `F : SelbergLFunction`, and its
 `riemannZeta` record has `funVal := riemannZeta`, `poleOrder := 1`, `conductor := π^{−1/2}`, one
 gamma factor with `gammaScale = 1/2`, `gammaShift = 0`, and
 `logDerivCoeff n := Λ(n) / log n`. This file copies PaperLib's definitions with the record's

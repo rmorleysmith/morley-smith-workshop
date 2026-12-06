@@ -6,7 +6,8 @@ work done on tasks T1–T4 and the plan for T5. Afternoon of 6 Dec, at the owner
 step for `E_i × E_i` (§6.4, a61e875), the point-3 remainders of T1 (§9, 54478ef), and the search that found E1 proved
 in PaperLib (§7.1). Later on 6 Dec (§7.4, 605c7d7): T5 built on the Witt families, with E1 for `ζ` as a named input and
 the Riemann hypothesis only as a hypothesis (the owner keeps Alpöge's proof out of the chain for now). Then (§7.5):
-route B′ makes E1 a theorem on our pin, for `ζ` and for `ζ_K`, from TauCeti's unconditional Riesz formula.
+route B′ makes E1 a theorem on our pin, for `ζ` and for `ζ_K`, from TauCeti's unconditional Riesz formula. Evening
+(§7.6): PaperLib's archimedean form derived from ours, so E1 in PaperLib's shape (`ZetaExplicitFormula`) is a theorem.
 
 ## 0. How the claims were checked (6 Dec 2026)
 
@@ -239,9 +240,9 @@ isogeny, (ii) `[i]` on `y² = x³ − x`) is built in three files, standard axio
 Classical: Tate modules and `End(E) ⊗ ℤ_ℓ ↪ End(T_ℓ E)` (Silverman *AEC* III.7); Deuring (CM by `ℤ[i]`); Tate
 (1966) for the conjecture on `E × E` over finite fields.
 
-## 7. T5: Weil's explicit formula and positivity (built, §7.4–§7.5)
+## 7. T5: Weil's explicit formula and positivity (built, §7.4–§7.6)
 
-Built (§7.4, §7.5). `docs/WEIL-POSITIVITY-NOTES.md` was read, not edited.
+Built (§7.4–§7.6). `docs/WEIL-POSITIVITY-NOTES.md` was read, not edited.
 
 ### 7.1 What exists (listed 6 Dec 2026)
 
@@ -516,10 +517,9 @@ archimedean term. It carries the poles at `0, 1` and the gamma factor together, 
 **What changed.**
 - Positivity no longer needs E1 as an input. `weil_positivity` (§7.4) used the named input `ZetaExplicitFormula`.
   `zeta_weil_positivity` uses nothing but RH.
-- PaperLib's archimedean form is not derived. `ZetaExplicitFormula` stays a named input for its own shape,
+- PaperLib's archimedean form was not derived here; `ZetaExplicitFormula` stayed a named input for its own shape,
   `û(0) + û(1) + (1/2π)∫ û(1/2 + ir) K(r) dr`. The identity
-  `−∫ e^{−|x|/2} E(e^{|x|}) (L u) = û(0) + û(1) + (1/2π)∫ û(1/2 + ir) K(r) dr` would make it a theorem. That is a
-  one-variable computation, the Mellin transform of `E` against `L`, with the digamma function from `G`. Not built.
+  `−∫ e^{−|x|/2} E(e^{|x|}) (L u) = û(0) + û(1) + (1/2π)∫ û(1/2 + ir) K(r) dr` makes it a theorem: built in §7.6.
 - `ζ_K` is carried along: the same file gives Weil's formula and ERH-positivity for every number field.
 
 **`DedekindWitt.lean`: the prime side of `ζ_K` is the Witt vector of `Spec 𝓞_K`.**
@@ -545,13 +545,79 @@ Guinand (1948), Weil (1952). For `λ = s(1 − s)` as the eigenvalue of `y^s`: M
 reach Weil's explicit formula for `ζ_K` as a theorem from a Riesz formula. The pairing is a Sturm–Liouville
 computation with `L = D² − 1/4`: the zeros are eigenfunctions, and the primes are point sources of its Green kernel.
 
+### 7.6 Built: PaperLib's archimedean form from ours, so E1 in PaperLib's shape is a theorem (6 Dec 2026, evening)
+
+At the owner's request (evening of 6 Dec). Route B′ (§7.5) gave Weil's formula with the archimedean term as one integral
+against `L u`. PaperLib writes the same term as `û(0) + û(1) + (1/2π)∫ û(1/2 + ir) K(r) dr`, with
+`K(r) = −log π + Re ψ(1/4 + ir/2)`. Three files show the two agree:
+- `S75/ArchFourier.lean` evaluates PaperLib's term;
+- `S75/ArchByParts.lean` evaluates ours;
+- `S75/ArchCompare.lean` matches them.
+
+So **`ZetaExplicitFormula` is now a theorem (`zetaExplicitFormula`)**, and the §7.4 results that took it as an input hold
+unconditionally.
+
+**The identity.** For `u ∈ C²_c(ℝ, ℂ)` and its even part `v(t) = u(t) + u(−t)`:
+`û(0) + û(1) + (1/2π)∫ û(1/2 + ir) K(r) dr = −∫ e^{−|x|/2} E(e^{|x|}) (L u)(x) dx`
+(`zetaPoleSide_add_zetaArchSide`).
+
+**PaperLib's side, by Fourier inversion and Gauss's series (`ArchFourier.lean`).**
+- `ĝ(r) = û(1/2 + ir) = ∫ u(x) e^{irx} dx`. Since `e^{irx}` is an eigenfunction of `L` with eigenvalue `−(1/4 + r²)`,
+  `(1/4 + r²)|ĝ(r)| ≤ ∫|L u|` (`norm_critFourier_le`). So `ĝ` is integrable, and Mathlib's inversion theorem gives
+  `(1/2π)∫ ĝ(r) e^{−irt} dr = u(t)` (`integral_critFourier_mul_cexp`).
+- For `a > 0`, `1/(a ± ir) = ∫_0^∞ e^{−(a ± ir)t} dt`. By Fubini, `(1/2π)∫ ĝ(r)/(a ± ir) dr = ∫_0^∞ e^{−at} u(±t) dt`
+  (`one_div_two_pi_mul_integral_critFourier_div_add`, `_sub`).
+- Gauss's series `ψ(s) = −γ + Σ_n (1/(n+1) − 1/(s+n))` (TauCeti's `Complex.digamma_eq_gaussSeries`) at
+  `s = 1/4 + ir/2` gives `K(r) = −log π − γ + Σ_n T_n(r)`, where `b = 2n + 1/2` and
+  `T_n(r) = 1/(n+1) − 1/(b + ir) − 1/(b − ir)` (`zetaArchKernel_eq_tsum`).
+  `T_n` is real, `(r² − 3b/2)/((n+1)(b² + r²))`.
+- The sum and the integral are swapped by `Σ_n ∫|ĝ T_n| < ∞`. The bound is `O((n+1)^{−2})`, from `r²|ĝ| ≤ ∫|L u|` and
+  `∫(b² + r²)^{−1} = π/b`.
+- Result (`hasSum_zetaArchSide`):
+  `(1/2π)∫ ĝ K + (log π + γ) u(0) = Σ_n (u(0)/(n+1) − ∫_0^∞ e^{−(2n+1/2)t} v)`.
+
+**Our side, by parts against `L` (`ArchByParts.lean`).**
+- Fold `x ↦ −x`: the integral is over `t > 0` against `L v`. Since `v′(0) = 0`, integrating by parts gives
+  `∫_0^∞ h · L v = h′(0) v(0) + ∫_0^∞ (L h) v`.
+- `e^{−t/2}E(e^t)` is a sum of four kinds of term, each an eigenfunction of `L` or close to one:
+  - `e^{±t/2}` (eigenvalue 0): only the boundary term survives;
+  - `t e^{t/2}` (`L` gives `e^{t/2}`): this is `−∫_0^∞ e^{t/2} v`;
+  - the gamma correction's terms `e^{−(2k+1/2)t}/(2k(2k+1))` (eigenvalue `(2k+1/2)² − 1/4 = 2k(2k+1)`): the eigenvalue
+    cancels the coefficient, leaving `∫_0^∞ e^{−(2k+1/2)t} v` and a boundary term.
+- Result (`hasSum_rieszArch_zetaRieszMain`):
+  `∫ e^{−|x|/2}E(e^{|x|}) L u − (γ − 1 + log 2π) u(0) + ∫_0^∞ e^{t/2} v
+  = Σ_n (∫_0^∞ e^{−(2n+5/2)t} v − (1/(2n+2) + 1/(2n+3)) u(0))`.
+
+**The match (`ArchCompare.lean`).**
+- The two series are the same up to a shift of one index: `2(n+1) + 1/2 = 2n + 5/2`.
+- The shift leaves `∫_0^∞ e^{−t/2} v`. With `∫_0^∞ e^{t/2} v` this is `û(0) + û(1)` (`zetaPoleSide_eq_integral`), so the
+  poles at `0` and `1` come out of the archimedean factor.
+- The constants cancel by `Σ_n (1/(n+2) − 1/(2n+2) − 1/(2n+3)) = −log 2` (`hasSum_neg_log_two`) and `log 2π = log 2 + log π`.
+
+**What changed.**
+- `zetaExplicitFormula : ZetaExplicitFormula`. PaperLib's statement for `ζ`, in its own shape, is proved on our pin from
+  TauCeti's Riesz formula. No PaperLib theorem is used.
+- `weil_positivity_of_riemannHypothesis`: Weil's functional `W(u ⋆ ũ)` in PaperLib's form is `≥ 0` under RH, with no
+  other input.
+- CellularExplicit: the explicit formulas of the cellular schemes (`cellular_explicitFormula`, `ℙⁿ`, `LG(N, 2N)`) no
+  longer take E1 as a hypothesis.
+- The named input `ZetaExplicitFormula` stays a definition: it is the statement, and its witnesses (§7.4) still check
+  the shape.
+
+Classical: Gauss (1812) for the series of `ψ`; Weil (1952) for the explicit formula; Barner (1981) and Bombieri (2000)
+for the archimedean term as a series over the trivial zeros. Our links reach the standard archimedean term of Weil's
+formula from a Sturm–Liouville computation, with `L = D² − 1/4`. The gamma correction's terms are eigenfunctions, and
+their eigenvalues `2k(2k+1)` are exactly the Riesz denominators. The trivial zeros `−2k` sit at the same places on both
+sides.
+
 ## 8. Open items and questions for the owner
 
 1. T5: E1 is proved in PaperLib (§7.1). The owner chose C (cite and build), after the check of §7.3: no own
    shortcut to E1; the framework's directions are §7.3 (a)–(d). (a) and (b) are built (§7.4), with RH as a hypothesis.
    Route B′ (§7.5) makes E1 a theorem on our pin, for `ζ` and `ζ_K`, in its own archimedean form; positivity now needs
-   only RH (resp. ERH). Open: PaperLib's archimedean form from ours (§7.5), `ζ(E, s)` (§7.3 (c)), and the converse
-   (§7.3 (d)).
+   only RH (resp. ERH). PaperLib's archimedean form follows from ours (§7.6), so `ZetaExplicitFormula` is a theorem
+   (`zetaExplicitFormula`). Open: the same match for `ζ_K` (its gamma factors `Γ_ℝ^{r₁}Γ_ℂ^{r₂}`), `ζ(E, s)`
+   (§7.3 (c)), and the converse (§7.3 (d)).
 2. §6.4: done for `E_i × E_i` (a61e875). `E_ρ × E_ρ` needs a `ℤ[ρ]` CM action on `y² = x³ + 1` (§6.4).
 3. T1 remainders: done (§9, 54478ef).
 4. `docs/REVIEW-2026-12-04.md` still lists F7 as open (§3.3); this account records the fix. Whether to annotate the

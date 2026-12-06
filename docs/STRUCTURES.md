@@ -2322,7 +2322,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.**
   - *Discharging E1*: TauCeti proves the first Riesz explicit formula for `ζ`, Dirichlet `L` and Dedekind zeta
     unconditionally (`rieszRemainder_one_eq_riemannZetaRieszZeroSide`), and `RH ⟺` window bounds on its remainder.
-    Built from it: Weil's form for `ζ` and `ζ_K`, all test functions (1.79, route B′).
+    Built from it: Weil's form for `ζ` and `ζ_K`, all test functions (1.79, route B′); PaperLib's form for `ζ` (1.81).
   - *The local model*: over `𝔽_p` the same three moves (twist, duality, square) are 1.72's Toeplitz form; there the
     zeros are finitely many and the square is `|Σ cᵢ αⁱ|²`.
   - *The parity*: `Λ_E = Λ_{[1]} + Λ_{[p]} − Λ_{y_p}`, the Lefschetz signs; positivity is for each weight piece with
@@ -2396,8 +2396,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `integral_cexp_mul_weilLap`, `integral_greenKernel_mul_weilLap`, `rieszWeight`, `rieszWeight_neg`,
   `integral_rieszWeight_mul_weilLap`, `cexp_mul_max_eq_greenKernel`, `zeroSide_eq_of_riesz`, `zeta_rieszWeil`,
   `dedekindXi`, `dedekindXi_one_sub`, `dedekind_rieszWeil`, `zeta_weil_positivity`, `dedekind_weil_positivity`;
-  `S75/DedekindWitt.lean`: `normCoeff_vonMangoldt_prime_pow` (`Λ_K(pᵏ) = log p · w_k`, Spec 𝓞_K). No named input; RH and `DedekindERH K` are hypotheses, for positivity only. Account
-  `docs/ZETA-TATE-CONSOLIDATION.md` §7.5.
+  `S75/DedekindWitt.lean`: `normCoeff_vonMangoldt_prime_pow` (`Λ_K(pᵏ) = log p · w_k`, Spec 𝓞_K). No named input;
+  RH and `DedekindERH K` are hypotheses, for positivity only. Account `docs/ZETA-TATE-CONSOLIDATION.md` §7.5.
 - **Statement.**
   - In `x = log y`, `L = D² − 1/4` is `y² d²/dy²` conjugated by `y^{1/2}`. `L e^{(ρ−1/2)x} = −ρ(1 − ρ)e^{(ρ−1/2)x}`,
     and on the line `ρ(1 − ρ) = 1/4 + γ²`: the zeros are eigenfunctions of `L` with eigenvalue `s(1 − s)`.
@@ -2420,7 +2420,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     as eigenfunctions and the primes as sources, weighted `log p · p^{−k/2}`, with `2 sinh` as the kernel itself.
   - *The parity*: the archimedean integral is one pairing with `L u`. The pole terms at `0, 1` (the `H⁰`, `H²` pieces)
     and the gamma factor enter together; splitting them back into `û(0) + û(1)` and the digamma kernel is PaperLib's
-    form (account §7.5, not built).
+    form (built: 1.81, account §7.6).
   - *Witt families*: `zeroSide_eq_of_riesz` needs only a Riesz formula. For `ζ_X` of a cellular `X` the twist of 1.76
     moves the strip, so the generic step would need a shifted strip (`j < Re ρ < j + 1`).
 
@@ -2448,6 +2448,39 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `κ(M)` for `M ∈ Stab(Ω)` from the values.
   - *Chowla–Selberg*: one transcendental number `θ₀₀(Ω)` remains; the CM by `ℤ[√−2]`
     (S73-PLAN §8.19) is the route to it.
+
+### 1.81 The trivial zeros are eigenfunctions too: PaperLib's archimedean term from ours (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. Three files:
+  - `S75/ArchFourier.lean`: `critFourier`, `norm_critFourier_le`, `integral_critFourier_mul_cexp`,
+    `one_div_two_pi_mul_integral_critFourier_div_add`, `zetaArchKernel_eq_tsum`, `hasSum_zetaArchSide`;
+  - `S75/ArchByParts.lean`: `integral_Ioi_mul_weilLap_even`, `hasSum_rieszArch_zetaRieszMain`,
+    `zetaPoleSide_eq_integral`, `hasSum_neg_log_two`;
+  - `S75/ArchCompare.lean`: `zetaPoleSide_add_zetaArchSide`, **`zetaExplicitFormula : ZetaExplicitFormula`**,
+    `weil_positivity_of_riemannHypothesis`.
+
+  The cellular formulas of 1.76 (`cellular_explicitFormula`, `ℙⁿ`, `LG(N, 2N)`) no longer take E1 as a hypothesis.
+  Account `docs/ZETA-TATE-CONSOLIDATION.md` §7.6.
+- **Statement.** For a test function `u`, with `v(t) = u(t) + u(−t)`:
+  `û(0) + û(1) + (1/2π)∫ û(1/2 + ir) K(r) dr = −∫ e^{−|x|/2} E(e^{|x|}) (L u)(x) dx`,
+  `K(r) = −log π + Re ψ(1/4 + ir/2)`. Both sides are Laplace integrals of `v` on `t > 0`, at the rates `2n + 1/2`:
+  - PaperLib's side by Gauss's series of `ψ` and Fourier inversion;
+  - ours by parts against `L`.
+
+  In `E`, the gamma correction's terms `e^{−(2k+1/2)t}` are eigenfunctions of `L` with eigenvalue `2k(2k + 1)`, and
+  that is their Riesz denominator. So the trivial zeros `s = −2k` enter `E` exactly as the nontrivial ones enter the
+  zero weight, with weight `1/(s(1 − s))`. The terms `e^{±t/2}` (eigenvalue `0`) and `t e^{t/2}` give
+  `û(0) + û(1)`, the poles.
+- **Classical link.** Gauss (1812) for the series of `ψ`; Weil (1952) for the archimedean distribution; Barner (1981)
+  and Bombieri (2000) for the archimedean term as a sum over the trivial zeros. Our link reaches the standard term from
+  a Sturm–Liouville computation on the half-line; no PaperLib theorem is used.
+- **Could parallel.**
+  - *`ξ_K`*: the same computation with the gamma factors `Γ_ℝ^{r₁}Γ_ℂ^{r₂}`. The trivial zeros sit at `−2k` (real
+    places) and `−k` (complex places), with eigenvalues `s(s − 1)` at those points. It would give PaperLib's shape for
+    `ζ_K` from `dedekind_rieszWeil`.
+  - *The parity*: the archimedean term splits as the `H⁰ + H²` poles (eigenvalue `0`) plus a tower of
+    trivial-zero eigenfunctions. Weil's functional is then a sum over all of `L`'s spectrum met by `ξ`: zeros, poles
+    and trivial zeros.
 
 ## 2. Index of earlier key facts
 

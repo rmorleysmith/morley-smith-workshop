@@ -1,4 +1,4 @@
-import TauTrack.S75.ExplicitFormula
+import TauTrack.S75.ArchCompare
 import TauTrack.S75.WittVonMangoldt
 import TauTrack.S75.LagrangianFq
 
@@ -12,8 +12,8 @@ formula is the sum of the Tate twists of `ζ`'s (`zetaExplicitFormula_twist`): t
 multiplication of the test function by the character `e^{jx}`, so the formulas add. The prime
 side collects into the generalised von Mangoldt function `Λ_x` of `S75/WittVonMangoldt.lean`:
 `Λ_x(pᵏ) = log p · #X(𝔽_{pᵏ})`. Poincaré duality, `e(σ i) = d − e(i)` for an involution `σ` of the
-cells, makes the mirrored prime term `m^{−d} Λ_x(m)`. This file derives the formula from the named
-input E1 for `ζ` (`ZetaExplicitFormula`); nothing else is assumed.
+cells, makes the mirrored prime term `m^{−d} Λ_x(m)`. This file derives the formula from E1 for
+`ζ`, which is a theorem (`zetaExplicitFormula`, `S75/ArchCompare.lean`); nothing is assumed.
 
 ## Main results
 
@@ -53,7 +53,7 @@ theorem wittVonMangoldt_cellularWitt {ι : Type*} (s : Finset ι) (e : ι → �
 
 /-- **E3 for cellular families**: summing the Tate-twisted formulas of `ζ(s − e i)` over the
 cells. The prime side carries `Λ_x(m)`, which at `m = pᵏ` is `log p · #X(𝔽_{pᵏ})`. -/
-theorem cellular_explicitFormula (hE1 : ZetaExplicitFormula) {ι : Type*} (s : Finset ι)
+theorem cellular_explicitFormula {ι : Type*} (s : Finset ι)
     (e : ι → ℕ) {u : ℝ → ℂ} (hu : ContDiff ℝ 2 u) (hus : HasCompactSupport u) :
     ∑ i ∈ s, ∑' ρ : {ρ : ℂ // zetaEntireCompletion ρ = 0},
         (analyticOrderNatAt zetaEntireCompletion ρ.1 : ℂ) * bilatFourier u (ρ.1 + e i) =
@@ -61,7 +61,7 @@ theorem cellular_explicitFormula (hE1 : ZetaExplicitFormula) {ι : Type*} (s : F
           zetaArchSide (fun x ↦ u x * cexp ((e i : ℂ) * x))) -
         primeSide (fun m ↦ (wittVonMangoldt (cellularWitt s e) m : ℂ))
           (fun m ↦ ∑ i ∈ s, (ArithmeticFunction.vonMangoldt m : ℂ) / (m : ℂ) ^ e i) u := by
-  rw [Finset.sum_congr rfl fun i _ ↦ zetaExplicitFormula_twist hE1 (e i) hu hus,
+  rw [Finset.sum_congr rfl fun i _ ↦ zetaExplicitFormula_twist zetaExplicitFormula (e i) hu hus,
     Finset.sum_sub_distrib,
     sum_primeSide s (fun i m ↦ (ArithmeticFunction.vonMangoldt m : ℂ) * (m : ℂ) ^ e i)
       (fun i m ↦ conj (ArithmeticFunction.vonMangoldt m : ℂ) / (m : ℂ) ^ e i) hus]
@@ -86,7 +86,7 @@ theorem sum_vonMangoldt_div_pow_of_duality {ι : Type*} (s : Finset ι) (e : ι 
   field_simp
 
 /-- **E3 with Poincaré duality**: both prime terms in `Λ_x`, the mirrored one weighted `m^{−d}`. -/
-theorem cellular_explicitFormula_of_duality (hE1 : ZetaExplicitFormula) {ι : Type*}
+theorem cellular_explicitFormula_of_duality {ι : Type*}
     (s : Finset ι) (e : ι → ℕ) (d : ℕ) (σ : ι → ι) (hσ : ∀ i ∈ s, σ i ∈ s)
     (hσσ : ∀ i ∈ s, σ (σ i) = i) (he : ∀ i ∈ s, e (σ i) + e i = d) {u : ℝ → ℂ}
     (hu : ContDiff ℝ 2 u) (hus : HasCompactSupport u) :
@@ -96,7 +96,7 @@ theorem cellular_explicitFormula_of_duality (hE1 : ZetaExplicitFormula) {ι : Ty
           zetaArchSide (fun x ↦ u x * cexp ((e i : ℂ) * x))) -
         primeSide (fun m ↦ (wittVonMangoldt (cellularWitt s e) m : ℂ))
           (fun m ↦ (wittVonMangoldt (cellularWitt s e) m : ℂ) / (m : ℂ) ^ d) u := by
-  rw [cellular_explicitFormula hE1 s e hu hus]
+  rw [cellular_explicitFormula s e hu hus]
   simp_rw [sum_vonMangoldt_div_pow_of_duality s e d σ hσ hσσ he]
 
 /-! ### Projective space -/
@@ -115,7 +115,7 @@ theorem wittVonMangoldt_projective_prime_pow (n : ℕ) {p : ℕ} [hp : Fact p.Pr
 
 /-- **The explicit formula of `ℙⁿ`**: `ζ_{ℙⁿ} = ∏_{j ≤ n} ζ(s − j)`; the cells `j ↦ n − j` give
 Poincaré duality with `d = n`. -/
-theorem projective_explicitFormula (hE1 : ZetaExplicitFormula) (n : ℕ) {u : ℝ → ℂ}
+theorem projective_explicitFormula (n : ℕ) {u : ℝ → ℂ}
     (hu : ContDiff ℝ 2 u) (hus : HasCompactSupport u) :
     ∑ j ∈ Finset.range (n + 1), ∑' ρ : {ρ : ℂ // zetaEntireCompletion ρ = 0},
         (analyticOrderNatAt zetaEntireCompletion ρ.1 : ℂ) * bilatFourier u (ρ.1 + j) =
@@ -124,7 +124,7 @@ theorem projective_explicitFormula (hE1 : ZetaExplicitFormula) (n : ℕ) {u : �
         primeSide (fun m ↦ (wittVonMangoldt (cellularWitt (Finset.range (n + 1)) id) m : ℂ))
           (fun m ↦ (wittVonMangoldt (cellularWitt (Finset.range (n + 1)) id) m : ℂ) /
             (m : ℂ) ^ n) u :=
-  cellular_explicitFormula_of_duality hE1 (Finset.range (n + 1)) id n (fun j ↦ n - j)
+  cellular_explicitFormula_of_duality (Finset.range (n + 1)) id n (fun j ↦ n - j)
     (fun j hj ↦ by simp only [Finset.mem_range] at hj ⊢; omega)
     (fun j hj ↦ by simp only [Finset.mem_range] at hj ⊢; omega)
     (fun j hj ↦ by simp only [Finset.mem_range, id] at hj ⊢; omega) hu hus
@@ -145,7 +145,7 @@ theorem wittVonMangoldt_lagrangian_prime_pow (N : ℕ) {p : ℕ} [hp : Fact p.Pr
 
 /-- **The explicit formula of `LG(N, 2N)`**, prime side `log p · #LG(N, 2N)(𝔽_{pᵏ})`. The
 complement `S ↦ [N] \ S` is Poincaré duality, with `d = Σ_{k<N}(k + 1) = N(N + 1)/2`. -/
-theorem lagrangian_explicitFormula (hE1 : ZetaExplicitFormula) (N : ℕ) {u : ℝ → ℂ}
+theorem lagrangian_explicitFormula (N : ℕ) {u : ℝ → ℂ}
     (hu : ContDiff ℝ 2 u) (hus : HasCompactSupport u) :
     ∑ S ∈ (Finset.range N).powerset, ∑' ρ : {ρ : ℂ // zetaEntireCompletion ρ = 0},
         (analyticOrderNatAt zetaEntireCompletion ρ.1 : ℂ) *
@@ -163,7 +163,7 @@ theorem lagrangian_explicitFormula (hE1 : ZetaExplicitFormula) (N : ℕ) {u : �
       lagrangianCellDim S = lagrangianCellDim (Finset.range N) := fun S hS ↦ by
     simp only [lagrangianCellDim]
     exact Finset.sum_sdiff (Finset.mem_powerset.mp hS)
-  exact cellular_explicitFormula_of_duality hE1 (Finset.range N).powerset lagrangianCellDim
+  exact cellular_explicitFormula_of_duality (Finset.range N).powerset lagrangianCellDim
     (lagrangianCellDim (Finset.range N)) (fun S ↦ Finset.range N \ S)
     (fun S _ ↦ Finset.mem_powerset.mpr Finset.sdiff_subset)
     (fun S hS ↦ Finset.sdiff_sdiff_eq_self (Finset.mem_powerset.mp hS)) he hu hus

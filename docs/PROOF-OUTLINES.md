@@ -8471,4 +8471,34 @@ Route B′, same afternoon (STRUCTURES 1.79; account §7.5). No named input; RH 
     `primesOverFinset`; `N𝔭 = p^{f_𝔭}` (`pow_inertiaDeg`) and `Real.log_pow`. The Witt form is then the Hub's
     `ghost_numberField` and `Finset.sum_filter`.
 
-Done in Lean: items 18–21, named in STRUCTURES 1.79.
+22. **PaperLib's side as a series** (`ArchFourier.lean`). Write `ĝ(r) = û(1/2 + ir)`.
+    - Decay: `integral_cexp_mul_weilLap` at `s = 1/2 + ir` gives `(1/4 + r²) ĝ(r) = −∫ e^{irx} L u`, so
+      `(1/4 + r²)|ĝ| ≤ ∫|L u|`.
+    - Inversion: `ĝ(r) = 𝓕u(−r/2π)`; Mathlib's `Integrable.fourierInv_fourier_eq` and a change of variables.
+    - Pairings: `1/(a ± ir) = ∫_0^∞ e^{−(a ± ir)t}`, Fubini (`integral_integral_swap`), then inversion at `±t`.
+    - Gauss: `Complex.digamma_eq_gaussSeries` (TauCeti) at `1/4 + ir/2`; the conjugate passes through the `tsum`.
+    - The swap: `T_n(r) = (r² − 3b/2)/((n+1)(b² + r²))`, `b = 2n + 1/2`, and
+      `|ĝ T_n| ≤ (∫|L u|)/((n+1)(b² + r²)) + 3|ĝ|/(2b(n+1))`. Its integral is `O((n+1)^{−2})` by
+      `∫(b² + r²)^{−1} = π/b`. Mathlib has no "summable integral norms ⇒ the sum is integrable"; proved as
+      `integrable_tsum_of_summable_integral_norm`.
+23. **Our side by parts** (`ArchByParts.lean`).
+    - Fold: `∫ g(|x|) w(x) = ∫_0^∞ g(t)(w(t) + w(−t))` (`integral_abs_mul_eq_integral_Ioi`), and
+      `L u(−t) = L(u(−·))(t)`.
+    - By parts on `(0, R]` with FTC for `h v′ − h′ v` (`integral_Ioi_mul_weilLap_even`): the boundary term at `0` is
+      `h′(0) v(0)`, since `v′(0) = 0`.
+    - `e^{−t/2}G(e^t) = −Σ_n e^{−(2n+5/2)t}/((2n+2)(2n+3))`, termwise through `ofReal_exp_cpow`; the sum crosses the
+      integral by `hasSum_integral_of_summable_integral_norm`, dominated by `Σ 1/((2n+2)(2n+3)) · ∫|L v|`.
+    - The constant: partial sums of `1/(n+2) − 1/(2n+2) − 1/(2n+3)` are `H_{K+1} − H_{2K+1}`, and
+      `Real.tendsto_eulerMascheroniSeq` gives `−log 2`. The terms are `≤ 0`, so `hasSum_iff_tendsto_nat_of_nonneg`
+      applies to their negatives.
+    - Pitfall: the summands must stay grouped. `∫_0^∞ e^{−bt} v ≈ 2u(0)/b`, so the integral parts alone diverge like
+      the harmonic series.
+24. **The match** (`ArchCompare.lean`). Shift PaperLib's series by one (`hasSum_nat_add_iff' 1`): the `n + 1` rate is
+    `2n + 5/2`, ours. Add the two `HasSum`s termwise; the result is `u(0)` times item 23's constant series
+    (`HasSum.unique`). What remains is the `n = 0` integral `∫_0^∞ e^{−t/2} v`, plus `∫_0^∞ e^{t/2} v`, which is
+    `û(0) + û(1)` (`zetaPoleSide_eq_integral`), and `log 2π = log 2 + log π`; `linear_combination` closes it.
+    `zetaExplicitFormula` is then `zeta_rieszWeil` with `conj Λ = Λ` (`Complex.conj_ofReal`).
+    - Pitfall: `set v := …` replaces only in hypotheses that exist when it runs; a `HasSum` obtained later still
+      shows `u t + u (−t)`, so a `simp` lemma stated with `v` does not fire.
+
+Done in Lean: items 18–24, named in STRUCTURES 1.79 and 1.81.

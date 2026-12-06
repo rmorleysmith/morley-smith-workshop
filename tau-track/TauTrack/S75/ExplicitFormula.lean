@@ -18,9 +18,11 @@ For the Selberg class it is proved in Lean in PaperLib (DeepMind formal-papers):
 `IsSelbergClass.weilExplicitFormula`
 (`PaperLib/NumberTheory/SelbergClass/ExplicitFormula.lean:1039`), with
 `isSelbergClass_riemannZeta`. PaperLib is not a dependency of this project, so the formula for
-`ζ` enters here as the named input `ZetaExplicitFormula`. `S75/PaperLibZeta.lean` checks its
-ingredients against PaperLib's definitions: PaperLib's `ξ` for `ζ` is TauCeti's
-`zetaEntireCompletion`, its `genVonMangoldt` is `Λ`, its archimedean kernel is `K`.
+`ζ` is stated here as `ZetaExplicitFormula`. `S75/PaperLibZeta.lean` checks its ingredients
+against PaperLib's definitions: PaperLib's `ξ` for `ζ` is TauCeti's `zetaEntireCompletion`, its
+`genVonMangoldt` is `Λ`, its archimedean kernel is `K`. It is proved on our pin, from TauCeti's
+Riesz formula, in `S75/ArchCompare.lean` (`zetaExplicitFormula`); results here take it as a
+hypothesis only because that file imports this one.
 
 The Riemann hypothesis enters only as a hypothesis (Mathlib's `RiemannHypothesis`).
 
@@ -180,8 +182,9 @@ noncomputable def zetaArchSide (u : ℝ → ℂ) : ℂ :=
   1 / (2 * (Real.pi : ℂ)) *
     ∫ r : ℝ, bilatFourier u (1 / 2 + Complex.I * (r : ℂ)) * zetaArchKernel r
 
-/-- **E1 for `ζ`, a named input**: PaperLib's `IsSelbergClass.weilExplicitFormula` at
-`riemannZeta`. True (proved there); it is an identity, and does not contain E2's conclusion. -/
+/-- **E1 for `ζ`**: PaperLib's `IsSelbergClass.weilExplicitFormula` at `riemannZeta`. An
+identity, which does not contain E2's conclusion; proved in `S75/ArchCompare.lean`
+(`zetaExplicitFormula`). -/
 def ZetaExplicitFormula : Prop :=
   ExplicitFormulaFor zetaEntireCompletion zetaPoleSide zetaArchSide
     (fun m ↦ (ArithmeticFunction.vonMangoldt m : ℂ))
