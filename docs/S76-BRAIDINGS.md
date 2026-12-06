@@ -5,7 +5,7 @@ The owner chose braidings as the next stage on 6 Dec 2026, after the review of t
 roadmap row. The plan's hypothesis (H2) is that braidings are quadratic forms, with the parity
 first.
 
-- Code: `tau-track/TauTrack/Braiding/`, twenty files, standard axioms only. One of them,
+- Code: `tau-track/TauTrack/Braiding/`, twenty-three files, standard axioms only. One of them,
   `PaperLibWeilOperator.lean`, is PaperLib's text (Apache 2.0, §1c).
 - Outlines: PROOF-OUTLINES "S76".
 - Key facts: STRUCTURES 1.84 (braidings are quadratic forms), 1.85 (Milgram's signature is the
@@ -14,8 +14,10 @@ first.
   (the theta vector of an even lattice carries that representation), 1.94 (gluing a lattice
   is condensing its braiding), 1.97 (worked gluings: `E₈` from `D₈`, codes as glue), 1.103
   (codes and MacWilliams: the Weil `S`, `T` of `n` semions), 1.105 (the theta vector of `A(0)`
-  is the semion weight function; its modular laws are MacWilliams and Gleason) and 1.109 (codes
-  over `ℤ/m`: complete weight enumerators as the Weil representation of `(ℤ/m)ⁿ`).
+  is the semion weight function; its modular laws are MacWilliams and Gleason), 1.109 (codes
+  over `ℤ/m`: complete weight enumerators as the Weil representation of `(ℤ/m)ⁿ`) and 1.111
+  (odd rank: `Mp₂(ℤ)` presented, its Weil representation, theta vectors of every rank and the
+  `24` of `η`).
 
 ## 0. The objects
 
@@ -153,7 +155,8 @@ unitary, these are the complex conjugates `T̄`, `S̄`: the dual Weil representa
 Not copied: PaperLib's `WeilRep.lean`, the representation `weilRep` of `Mp₂(ℤ)` with its
 descent to `SL₂(ℤ)` when `4σ = 0` and its tensor products. It needs PaperLib's metaplectic group
 (`NumberTheory/Modular/Metaplectic.lean`, 1037 lines, importing braid-group, half-integral-form and
-Fuchsian files).
+Fuchsian files). §1i builds `Mp₂(ℤ)` and its Weil representation ourselves instead, from TauCeti's
+presentation of `SL(2, ℤ)`.
 
 ## 1d. Lattice theta series (`LatticeTheta`)
 
@@ -180,8 +183,8 @@ covolume. The covolume is `√|A_L|`, and `θ_{−a} = θ_a` turns the kernel in
 Weil `S`. So the theta vector carries `S` and `T` themselves, while the plus-space components of
 §1c carry `S⁻¹` and `T⁻¹`. This is the pattern of a theta decomposition: the theta functions
 transform by a representation and the coefficients by its dual, so that `Σ_μ h_μ θ_μ` is
-invariant. The file covers even rank `2k` only. `⟨2N⟩` has rank one, so pairing the two needs
-half-integral `k` and `Mp₂(ℤ)` (§6).
+invariant. The file covers even rank `2k` only; odd rank, with `Mp₂(ℤ)`, is §1i. `⟨2N⟩` has rank
+one, so pairing the two needs half-integral `k` (§6).
 
 The anomaly `i^k = e(2k/8)` comes from TauCeti's analytic Milgram formula
 (`ZLattice.IsEven.sum_discriminantQuadraticChar`, from theta reciprocity), not from the finite
@@ -361,8 +364,8 @@ The proofs:
   `g_{(A+B)/√2, (A−B)/√2}`, and Gleason's `S`-invariance (`|C|² = 2^n`) returns `Σ_C g_{A,B}`.
   `Θ_{A(C)} = Σ_C g_{A,B}` (§1g) turns this into the law for `Θ_{A(C)}`.
 
-Not done: odd `n` (half-integral weight, `Mp₂(ℤ)`; the `S`-law in §1d is for even rank). Codes
-over `ℤ/m` for even `m` are §1h.
+Odd `n` (half-integral weight, `Mp₂(ℤ)`) is §1i: `wordWeight_cosetTheta_S_smul_cpow` is the
+`S`-law above in every length. Codes over `ℤ/m` for even `m` are §1h.
 
 ## 1h. Codes over `ℤ/m` (`CodeCyclic`)
 
@@ -416,6 +419,78 @@ is `q(x) = 2⁻¹x²/m`, and the lattice is no longer `√m ℤ^ι`, for example
 `A₄(K_n) = D_n⁺` (classical; it would join §1f); the symmetrised (Lee) enumerators and the Gray
 map; Gleason's theorem for Type II codes over `ℤ/4` (the invariant ring of the group generated
 by `S`, `T` on `ℂ[ℤ/4]`).
+
+## 1i. Odd rank and `Mp₂(ℤ)` (`Metaplectic`, `MetaplecticExamples`)
+
+Owner's choice after §1h (6 Dec 2026): odd rank, to help the Navier–Stokes probe of S73, whose
+lattice round (S73-PLAN §10) works with `θ³` and the representation numbers `r₃`. Odd rank needs
+weight `n/2` with `n` odd, so the group is the metaplectic double cover. We build it from
+TauCeti's presentation of `SL(2, ℤ)` (`SpecialLinearPresentation.lean`:
+`⟨s, r | s⁴, s² = r³⟩`, `r = ST`) by relaxing `s⁴ = 1` to `s⁸ = 1`.
+
+| Lean name | Statement |
+|---|---|
+| `Mp2Z`, `s`, `r`, `t`, `s_pow_eight`, `s_sq` | `Mp₂(ℤ) = ⟨s, r \| s⁸, s² = r³⟩`, `t = s⁻¹r`; `s⁸ = 1`, `s² = r³` |
+| `lift`, `liftMonoid`, `hom_ext` | the universal property, into groups and into the units of a monoid |
+| `toSL`, `toSL_surjective`, `toSL_eq_one_iff` | the projection `s ↦ S`, `r ↦ R`; it is onto, with kernel `{1, s⁴}` |
+| `etaChar`, `etaChar_t`, `etaChar_s_pow_four` | the character `s ↦ e(−1/8)`, `r ↦ e(−1/12)`, `t ↦ e(1/24)`; it sends `s⁴` to `−1` |
+| `s_pow_four_ne_one`, `not_exists_section` | `s⁴ ≠ 1`: a genuine double cover; it has no section over `SL(2, ℤ)` |
+| `exists_eq_etaChar_pow`, `etaChar_pow_eq_one_iff` | every character `Mp₂(ℤ) → ℂˣ` is `etaChar^k`, and `etaChar^k = 1 ↔ 24 ∣ k` |
+| `weilRep`, `weilRep_s`, `weilRep_t`, `weilRep_s_pow_four` | for a nondegenerate finite quadratic module with Gauss-sum invariant `σ`: `s ↦ e(−σ/8) S`, `t ↦ T`; `ρ(s⁴) = e(−σ/2)` |
+| `exists_weilRep_eq_comp_toSL_iff` | `ρ` factors through `SL(2, ℤ)` iff `4σ = 0` in `ℤ/8` |
+| `halfPow`, `halfPow_mul_halfPow_S`, `halfPow_R_three` | `√z = z^{1/2}` (principal); `√τ √(−1/τ) = i`; `√(τ+1) √(Rτ+1) √(R²τ+1) = i` |
+| `slashS`, `slashR`, `slashS_pow_eight`, `slashS_sq_eq_slashR_cube` | weight `k/2`: `(F\|s)(τ) = (√τ)^{−k} ρ(s)⁻¹ F(Sτ)`, `(F\|r)(τ) = (√(τ+1))^{−k} ρ(r)⁻¹ F(Rτ)`; they satisfy the relations |
+| `mslash`, `mslash_mul`, `mslash_eq_self` | the slash action of `Mp₂(ℤ)` on `ℍ → V`; invariance under `s` and `r` is invariance under the group |
+| `thetaCoset_S_smul_cpow`, `thetaVec_S_smul_cpow` | inversion in every rank `n`: `Θ_L(−1/τ) = (−iτ)^{n/2} S Θ_L(τ)` |
+| `gaussSign_latticeModule` | Milgram for an even lattice: `σ = n` mod `8` |
+| `thetaVec_mslash`, `weilRep_latticeModule_s_pow_four` | `Θ_L` is invariant under `Mp₂(ℤ)` in weight `n/2` with the Weil representation of `A_L`; for odd `n`, `ρ(s⁴) = −1` |
+| `wordWeight_cosetTheta_S_smul_cpow`, `thetaVec_aZero_mslash`, `weilRep_aZero_s_pow_four` | the semion form of §1g in every length; the theta vector of `√2 ℤ^ι` in weight `n/2`; odd `n` is genuinely metaplectic |
+| `cosetTheta_zero_eq_jacobiTheta`, `cosetTheta_add_eq_jacobiTheta` | `θ₃(2τ)` is Mathlib's `θ(2τ)`, and `θ₃(2τ) + θ₂(2τ) = θ(τ/2)` |
+| `thetaVec_fin_three_zero`, `jacobiTheta_cube_S_smul` | the `0`-component of the theta vector of `√2 ℤ³` is `θ(2τ)³ = Σ r₃(n) qⁿ`; `θ(−2/τ)³ = (−iτ)^{3/2} (√2)^{−3} θ(τ/2)³` |
+| `etaRep`, `eta_S_smul`, `eta_R_smul`, `eta_mslash` | `η` is invariant under `Mp₂(ℤ)` in weight `1/2` with the character `etaChar` |
+
+The proofs:
+- *Kernel.* `s²` commutes with `s` and with `r` (`s² = r³`), so it is central, and so is `s⁴`.
+  Modulo `⟨s⁴⟩` the relations of TauCeti's presentation hold, so `slLift` gives an inverse of the
+  projection on the quotient; an element mapping to `1` is therefore in `⟨s⁴⟩ = {1, s⁴}`.
+- *Nonsplit.* `etaChar s⁴ = e(−1/2) = −1`, so `s⁴ ≠ 1`. A section would send `S` to a lift of
+  `S` of order `4`, but both lifts `s` and `s⁵` have order `8`.
+- *Characters.* In a commutative image `s² = r³ = s³t³` gives `s = t⁻³`, and then `s⁸ = 1` gives
+  `t²⁴ = 1`. A character is fixed by its value at `t`, a 24th root of unity, and `etaChar t =
+  e(1/24)` is primitive.
+- *Weil.* PaperLib's `weilS`, `weilT` (§1c) satisfy `S² = C` and `(ST)³ = e(σ/8) C` with
+  `C² = 1`. Scaling `S` by `e(−σ/8)` gives `s² = e(−σ/4) C = r³`, and `s⁸ = e(−σ) = 1` since
+  `8σ = 0`. Descent: `ρ(s⁴) = e(−σ/2)`, which is `1` iff `4σ = 0`; when it is, `slLift` builds the
+  representation of `SL(2, ℤ)`.
+- *Automorphy.* For `τ` in the upper half-plane the principal roots below have argument in
+  `(0, π/2)`. Two or three such numbers whose squares multiply to `−1` have product `i`: the
+  product lies in the open upper half-plane, and its square is `−1`. The squares are
+  `τ · (−1/τ) = −1`, and `(τ+1)(Rτ+1)(R²τ+1) = −1` by direct computation.
+- *Inversion in every rank.* TauCeti's `thetaCoset_S_smul` is for `n = 2k`. The same Poisson
+  summation (`SchwartzMap.tsum_eq_tsum_dual_fourier`) with TauCeti's Fourier transform of the
+  Gaussian in every dimension gives `(−iτ)^{n/2}`, and `(−iτ)^{n/2} = e(−n/8) (√τ)^n` because
+  `arg(−iτ) = arg τ − π/2` lies in `(−π/2, π/2)`.
+- *Milgram.* TauCeti's signature formula for the rational model, which is positive definite of
+  rank `n`, gives `σ = n`. So `ρ_L(s) = e(−n/8) S` matches the automorphy factor exactly.
+- *`ℤ³`.* The coset `0 + √2 ℤ` has theta series `Σ e^{πi (2m)² τ/2} = θ(2τ)`, and the two cosets
+  together are `Σ_p e^{πi p² τ/2} = θ(τ/2)`. The `0`-word of the semion form gives the cube.
+- *`η`.* TauCeti's `eta_neg_one_div` (`η(−1/τ) = √(τ/i) η(τ)`) and `eta_add_one`
+  (`η(τ + 1) = e(1/24) η(τ)`), rewritten with `√(τ/i) = e(−1/8) √τ`.
+
+For the probe: the eight components of the theta vector of `√2 ℤ³` are
+`Π_i θ_{c_i}(τ)`, `c ∈ (ℤ/2)³`, the theta series of the boxes `ℤ³ + c/2`. The box with `c_i = 1`
+is the spectrum of the Laplacian on `T³` with antiperiodic conditions in direction `i`, so the
+heat traces of the eight flat real line bundles on `T³` (periodic or antiperiodic in each
+direction) form one vector-valued modular form of weight
+`3/2`, mixed under `−1/τ` by the Weil `S` of three semions (central charge `3`), and genuinely
+metaplectic: `s⁴` acts by `−1`.
+
+Not done: the identification of the presented `Mp₂(ℤ)` with the pairs `(γ, √(cτ + d))` (here
+the cocycle is carried by `slashS`, `slashR` and the relations); holomorphy at the cusp for the
+vector-valued form (each component is a theta series, so it is bounded there, but the statement
+is not packaged); Gleason's theorem at odd length (vacuous for binary codes, which need `8 ∣ n`
+for Type II); the pairing of the theta vector of `⟨2N⟩` with the plus-space components of §1c
+(now possible in weight `k − 1/2`).
 
 ## 2. The table for `ℤ/2`
 
@@ -550,6 +625,16 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
 - **`a2_braiding`.** The braided category of the `A₂` lattice vertex algebra (level-one `SU(3)`)
   has discriminant form `ℤ/3`, `q = e^{2πi/3}` (Nikulin 1979 for discriminant forms; Dong–Lepowsky
   for lattice VOAs `[memory]`). We reach it from TauCeti's root-lattice discriminant module.
+- **`toSL_eq_one_iff`, `not_exists_section`, `exists_weilRep_eq_comp_toSL_iff`,
+  `thetaVec_mslash`, `exists_eq_etaChar_pow`, `eta_mslash`.** The presentation of `Mp₂(ℤ)` by
+  `S`, `T` with `S² = (ST)³` and `S⁸ = 1`; the Weil representation of a discriminant form on it,
+  descending to `SL(2, ℤ)` exactly for even signature; the theta series of an even lattice of
+  rank `n` as a vector-valued modular form of weight `n/2` for it (Borcherds, *Automorphic forms
+  with singularities on Grassmannians*, 1998, §4; Bruinier, LNM 1780, 2002, ch. 1 `[memory]`); the
+  multiplier system of `η` and `Mp₂(ℤ)ᵃᵇ ≅ ℤ/24` (Dedekind 1877, Rademacher `[memory]`); Jacobi's
+  inversion of `θ³` (calibration). Our link reaches these from TauCeti's presentation of
+  `SL(2, ℤ)` with one relation relaxed, the Weil operators of §1c, and Milgram read off the theta
+  series (`σ = n`).
 
 ## 5. What the libraries had, and what this adds
 
@@ -665,7 +750,8 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   doubly even). `grep -rln "weilS\|weilFourier"` over `TauCeti/` finds no file (the Weil
   operators are PaperLib's); `grep -rln "Gleason"` finds nine files, none about codes
   (Gleason–Montgomery–Zippin, Gleason's averaging argument, I. Gleason's specialization maps); no
-  `gaussSign` lemma mentions `coordinatePower` (its Gauss sign is that of `pi`, by `rfl`). In the corpus, `git grep -i
+  `gaussSign` lemma mentions `coordinatePower` (its Gauss sign is that of `pi`, by `rfl`). In the
+  corpus, `git grep -i
   "macwilliams\|gleason"` at morley-smith-formal `origin/main` finds nothing; in tau-track,
   `weightEnumerator` and `MacWilliams` occur only in this file. `Hub/CodeTheta` (zeta-tate's
   consolidation) has the enumerator formula for `Θ_{A(C)}` by direct factorisation.
@@ -678,6 +764,19 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   nothing on complete weight enumerators. In the corpus, `git grep -il` for "complete weight",
   "completeWeight", "Klemm" and "octacode" at morley-smith-formal `origin/main` finds nothing,
   and tau-track has only STRUCTURES 1.105's proposal line.
+- **Odd rank and `Mp₂(ℤ)` (§1i, 6 Dec 2026).** `grep -rliw "metaplectic\|Mp₂\|Mp2"` over
+  `TauCeti/` finds seven files, all docstrings or references (Kudla's splitting of metaplectic
+  covers in `HeckeCharacter/Splitting.lean` and `CMField/UnitaryGroup/{WeilData, FiniteVacuum}`;
+  the Schrödinger model in `RepresentationTheory/Heisenberg/Schroedinger/Basic.lean`; Neuhauser,
+  the Heisenberg cover and Reiter in three more); none defines a metaplectic group over `ℤ`. The
+  same grep over Mathlib finds nothing. TauCeti has the presentation of `SL(2, ℤ)`, its
+  abelianization `ℤ/12` (`slAbelianizationMulEquiv`), `η`'s transformation laws
+  (`eta_neg_one_div`, `eta_add_one`) and theta inversion for rank `2k` only. PaperLib's Weil
+  operators (§1c) come with PaperLib's own metaplectic group, which we did not use. In the corpus,
+  morley-smith-formal `origin/main` lists "odd rank, half-integral weight, theta multiplier,
+  metaplectic group, Weil representation" as not found (PROOF-OUTLINES, the 13 Nov 2026 table),
+  and `Tones/formalization.yaml` lists the multiplier of `η` as not included; in tau-track the
+  only other mention is a pointer in S73's `LatticeHeat.lean` to this item.
 
 ## 6. Open
 
@@ -687,20 +786,21 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
 3. **Gauss sums.** Done (§1a, §1b). Still open: the anti-semion `ζ = −i` as `⟨−2⟩`, with
    `c = −1` (TauCeti's `gaussSign_discriminantQuadraticModule_rankOne` covers `m < 0`).
 4. **Modularity.** `S`, `T` and their relations are done (§1c). Still open:
-   - the representation of `Mp₂(ℤ)` itself (PaperLib's `weilRep` needs its metaplectic group);
+   - the representation of `Mp₂(ℤ)` itself is done (§1i, `weilRep` on the presented group);
    - the dual Weil representation on all of `Mp₂(ℤ)` for the plus-space components (the
      generators are done, §1c);
    - the bridge from TauCeti's `ZLattice.DiscriminantGroup` to `FiniteQuadraticModule` is done
-     (§1d, through TauCeti's rational model): the theta vector carries `S` and `T`. Still open:
-     odd rank (half-integral `k`, `Mp₂(ℤ)`), and the pairing of the theta vector of `⟨2N⟩` with
-     the plus-space components;
+     (§1d, through TauCeti's rational model): the theta vector carries `S` and `T`. Odd rank is
+     done (§1i: `Mp₂(ℤ)` presented, its Weil representation, the theta vector of every rank in
+     weight `n/2`). Still open: the pairing of the theta vector of `⟨2N⟩` with the plus-space
+     components, and the identification with the analytic `Mp₂(ℤ)` of pairs `(γ, √(cτ + d))`;
    - genus `g`: `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3; PaperLib's `prodTensorEquiv`);
    - condensation of a boson subgroup is done (§1e, our own proof that the fibre sum intertwines
      `S` and `T`), and so is gluing for theta series, with worked examples `Dₙ ⊂ Dₙ⁺` and
      Construction A (§1f). Still open: transporting TauCeti's `A_M ≅ H^⊥/H` to
      `latticeModule hM`, and `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄`. The coset values, the coding side and their
      join through `latticeModule` of `A(0)` ≅ `semions ι` are done (§1g), and so are codes over
-     `ℤ/m` for even `m` (§1h); open there: odd `n`, odd `m`, and `A₄(K_n) = D_n⁺`. The
+     `ℤ/m` for even `m` (§1h) and odd `n` (§1i); open there: odd `m`, and `A₄(K_n) = D_n⁺`. The
      Schottky pair `E₈ ⊕ E₈`, `D₁₆⁺` (S44, S46) could take the spinor gluing to genus `g`.
 5. **Links inside the corpus.**
    - The half-spin modules of S49 (`(−1)^F`).

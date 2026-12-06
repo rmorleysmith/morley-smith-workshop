@@ -9465,7 +9465,43 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     (`2x_i = 2x_j`); pointwise `val² = 2 val` or `1` in `ℤ/8` (`decide`). Unimodular:
     `isUnimodular_integralLattice_iff` and self-duality. Witness: `(−i)^{4r} = 1`.
 
-Done in Lean: items 1–54, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
-(19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48) and 1.109
-(49–54).
+55. **`Mp₂(ℤ)` and its kernel.** Present `Mp₂(ℤ) = ⟨s, r | s⁸, s² = r³⟩` and project by
+    `s ↦ S`, `r ↦ R` (TauCeti's `slPresentation`). `s²` commutes with `s`, and `s² = r³`
+    commutes with `r`, so `s²` and `s⁴` are central. Modulo `⟨s⁴⟩` TauCeti's `slLift`
+    gives a homomorphism back from `SL(2, ℤ)`, inverse to the projection on generators, so the
+    kernel is `⟨s⁴⟩ = {1, s⁴}`. `s⁴ ≠ 1` because the character `s ↦ e(−1/8)`, `r ↦ e(−1/12)` is
+    well defined (`8 · 1/8 ∈ ℤ`, `2/8 = 3/12`) and sends `s⁴` to `−1`. No section: a lift of `S`
+    is `s` or `s⁵`, of order `8`, while `S⁴ = 1`.
+56. **Characters.** In a commutative quotient `s² = r³ = (st)³ = s³t³`, so `s = t⁻³`, and
+    `s⁸ = 1` gives `t²⁴ = 1`. A character is fixed by its value at `t`; `η`'s value `e(1/24)` is
+    a primitive 24th root of unity, so every character is a power of it, and the power is trivial
+    exactly when `24` divides it.
+57. **The Weil representation.** PaperLib's `S`, `T` satisfy `S² = C`, `C² = 1`,
+    `(ST)³ = e(σ/8) C`. Put `ρ(s) = e(−σ/8) S`, `ρ(r) = e(−σ/8) S T`. Then
+    `ρ(s)² = e(−σ/4) C = e(−3σ/8) e(σ/8) C = ρ(r)³` and `ρ(s)⁸ = e(−σ) = 1` (`8σ = 0`).
+    `ρ(s⁴) = e(−σ/2)`; it is `1` iff `4σ = 0`, and then `slLift` descends `ρ` to `SL(2, ℤ)`.
+58. **Weight `k/2` automorphy.** Principal square roots of points of `ℍ` have argument in
+    `(0, π/2)`. If `w = a b` (or `a b c`) with each factor there and `w² = −1`, then `w` is in the
+    open upper half-plane (an argument in `(0, π)`, or the imaginary part of a product of
+    first-quadrant numbers), so `w = i`. Apply this to `√τ √(−1/τ)` and to
+    `√(τ+1) √(Rτ+1) √(R²τ+1)`, whose squares are `−1` by computation. Then the operators
+    `(F|s)(τ) = (√τ)^{−k} ρ(s)⁻¹ F(Sτ)` and `(F|r)(τ) = (√(τ+1))^{−k} ρ(r)⁻¹ F(Rτ)` satisfy
+    the relations: two applications of `|s` give `i^{−k} ρ(s)⁻² F`, three of `|r` give
+    `i^{−k} ρ(r)⁻³ F`, equal since `ρ(s)² = ρ(r)³`; and `(|s)⁸ = i^{−4k} ρ(s)⁻⁸ = 1`. So they
+    define a right action of `Mp₂(ℤ)` (into the units of the opposite endomorphism monoid), and
+    invariance under `s` and `r` is invariance under the group.
+59. **Theta of every rank.** Poisson summation with the Gaussian's Fourier transform in dimension
+    `n` (TauCeti) gives `Θ_L(−1/τ) = (−iτ)^{n/2} S Θ_L(τ)`, as for `n = 2k`. Since
+    `arg(−iτ) = arg τ − π/2`, `(−iτ)^{n/2} = e(−n/8) (√τ)^n`. Milgram for the positive definite
+    rational model gives `σ = n` mod `8`, so `ρ_L(s) = e(−n/8) S` and `Θ_L | s = Θ_L`; then
+    `Θ_L | r = Θ_L` from `T`. For odd `n`, `ρ(s⁴) = e(−n/2) = −1`. Witness: `√2 ℤ³`, whose
+    `0`-component is `θ(2τ)³` (the coset `√2 ℤ` has theta `Σ e^{2πi m² · 2τ / 2}`); the semion
+    `S`-law at the `0`-word gives `θ(−2/τ)³ = (−iτ)^{3/2} (√2)^{−3} θ(τ/2)³`.
+60. **`η` in weight `1/2`.** TauCeti's `η(−1/τ) = √(τ/i) η(τ)` with `√(τ/i) = e(−1/8) √τ`, and
+    `η(τ + 1) = e(1/24) η(τ)`, so `η(Rτ) = e(−1/12) √(τ+1) η(τ)`. These are `η | s = η` and
+    `η | r = η` with the character of item 56.
+
+Done in Lean: items 1–60, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+(19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
+(49–54) and 1.111 (55–60).
 

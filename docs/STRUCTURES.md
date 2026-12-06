@@ -3391,6 +3391,48 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     so S66's `H(n₀f²) = h_K·((μχ) ⋆ σ₁)(f)` would give `r₃` on each square class `n₀f²` from
     `h_K` and `χ`.
 
+### 1.111 Odd rank: `Mp₂(ℤ)` as `⟨s, r | s⁸, s² = r³⟩`, the Weil representation on it, theta vectors of every rank, and the `24` of `η` (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/Metaplectic.lean` and
+  `TauTrack/Braiding/MetaplecticExamples.lean` (S76, account `docs/S76-BRAIDINGS.md` §1i):
+  `toSL_eq_one_iff`, `s_pow_four_ne_one`, `not_exists_section`, `weilRep`,
+  `exists_weilRep_eq_comp_toSL_iff`, `exists_eq_etaChar_pow`, `etaChar_pow_eq_one_iff`,
+  `slashS_pow_eight`, `slashS_sq_eq_slashR_cube`, `mslash_eq_self`, `thetaVec_S_smul_cpow`,
+  `gaussSign_latticeModule`, `thetaVec_mslash`, `weilRep_latticeModule_s_pow_four`,
+  `wordWeight_cosetTheta_S_smul_cpow`, `thetaVec_aZero_mslash`, `thetaVec_fin_three_zero`,
+  `jacobiTheta_cube_S_smul`, `eta_mslash`.
+- **Statement.**
+  - TauCeti presents `SL(2, ℤ)` as `⟨s, r | s⁴, s² = r³⟩` (`r = ST`). Relaxing `s⁴` to `s⁸`
+    gives `Mp₂(ℤ)`: the projection to `SL(2, ℤ)` has kernel `{1, s⁴}`, `s⁴ ≠ 1`, and there is
+    no section.
+  - For every nondegenerate finite quadratic module with Gauss-sum invariant `σ`, `s ↦ e(−σ/8) S`,
+    `t ↦ T` is a representation of `Mp₂(ℤ)`. It factors through `SL(2, ℤ)` exactly when
+    `4σ = 0`. So the semion and every even lattice of odd rank are genuinely metaplectic.
+  - In weight `k/2`, with the principal `√τ`, the slash operators of `s` and `r` satisfy the
+    relations of `Mp₂(ℤ)`, because `√τ √(−1/τ) = i` and `√(τ+1) √(Rτ+1) √(R²τ+1) = i`.
+  - The theta vector of an even lattice of any rank `n` is invariant under this action with its
+    Weil representation (inversion in every rank by Poisson, `σ = n` by Milgram). For `√2 ℤ³` its
+    `0`-component is `θ(2τ)³ = Σ r₃(n) qⁿ`, the heat trace of `T³`, and the other seven are the
+    boxes `ℤ³ + c/2`.
+  - Every character of `Mp₂(ℤ)` is a power of `η`'s (`s ↦ e(−1/8)`, `t ↦ e(1/24)`), and that
+    character has order `24`; `η` is invariant in weight `1/2`.
+- **Classical link.** Our links reached the presentation of `Mp₂(ℤ)` by `S`, `T` with
+  `S² = (ST)³`, `S⁸ = 1`, the Weil representation of a discriminant form and its descent to
+  `SL(2, ℤ)` for even signature, and the theta series of an even lattice as a vector-valued
+  modular form of weight `n/2` for it (Borcherds 1998, Bruinier 2002 `[memory]`); the multiplier
+  of `η` and `Mp₂(ℤ)ᵃᵇ ≅ ℤ/24` (Dedekind, Rademacher `[memory]`). The public Tones formalisation
+  listed the multiplier of `η` as not included. Mp₂(ℤ) through TauCeti's presentation, and
+  the automorphy factors by the first-quadrant argument, are our route; PaperLib's analytic
+  metaplectic group was not used.
+- **Could parallel.**
+  - The plus-space components of §1c and `⟨2N⟩` (rank one, odd): the pairing of a Jacobi form's
+    theta decomposition, now possible in weight `k − 1/2`.
+  - Kohnen's plus space and Shimura's lift through the Weil representation of `⟨2N⟩`
+    (GENUS-TWO-GOALS P2).
+  - Navier–Stokes on `T³` (S73 §10): `Mp₂(ℤ)` mixes the heat traces of the eight boxes
+    `ℤ³ + c/2` (antiperiodic in the directions where `c_i = 1`) by the Weil representation of three
+    semions, with central charge `3`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

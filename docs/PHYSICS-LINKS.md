@@ -793,6 +793,18 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
     `ℤ/m` Fourier transform (the qudit Hadamard) and `T` the qudit phase gate. A Type II code over
     `ℤ/m` is a holomorphic `c = n` theory with partition function `cwe_C(θ_{m,•})/ηⁿ`, the qudit
     form of the code-CFT dictionary (Lean, up to `ηⁿ`; the qudit-code CFT literature `[memory]`).
+- **In Lean, same day (8)** (`Braiding/{Metaplectic, MetaplecticExamples}.lean`, STRUCTURES 1.111).
+  - Odd central charge needs the metaplectic group: for an odd number of semions, or any even
+    lattice of odd rank, the modular data is a representation of `Mp₂(ℤ)`, not of `SL(2, ℤ)`,
+    and the central element `s⁴` (the identity matrix with the sign of `√(cτ + d)` flipped) acts
+    by `−1`. The characters of a chiral theory with odd `c` carry this sign; `η` itself, with
+    its 24th roots of unity, is the `c = 1` vacuum factor (`c/24`) `[memory]`.
+  - The torus `T³` (S73 §10): the eight heat traces `Σ_{k ∈ ℤ³ + c/2} q^{|k|²}`, periodic or
+    antiperiodic in each direction, form one vector-valued modular form of weight `3/2`, the
+    theta vector of `√2 ℤ³` (three semions, `c = 3`). The fully periodic trace is `θ(2τ)³`, and
+    `−1/τ` mixes it with the seven twisted ones by the three-qubit Hadamard `H^{⊗3}`. In
+    physics these are the eight sectors of a `ℤ₂` gauge field (twisted boundary conditions) on
+    `T³` `[memory]`; their small-time asymptotics are fixed by the large-time ones of the others.
 - **Later.**
   - The anti-semion as `⟨−2⟩`, `c = −1`.
   - `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄`, and the symmetries `O(A)` as braided autoequivalences.
