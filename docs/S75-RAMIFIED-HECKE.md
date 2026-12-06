@@ -119,3 +119,13 @@ H1 and H3 are independent; H2 needs H1; H4 needs H2 and H3; H5 and H6 need H4.
   `L(s, χ) ≠ 0` on `Re s ≥ 1` (`heckeLFunctionC_ne_zero_of_one_le_re_of_entire`). TauCeti's nonvanishing is general;
   only the bridge to `continuedLFunctionOfWeight` was conductor one. Landau's argument for quadratic `χ` goes through
   with `χ(𝔭) = 0` at the primes dividing `𝔪`, so `1 + ε + ⋯ + εⁿ ≥ 0` with `ε ∈ {0, ±1}`.
+- 6 Dec 2026: H6 done from an abstract completion in `S75/RayExplicit.lean`. `IsRayCompletion ψ e o c₂ Q F` lists what
+  H4 must deliver:
+  - `L` is entire and is its Dirichlet series;
+  - `F` is entire of order one;
+  - `F = Q^{s/2} Γ_ℝ(s)^e Γ_ℝ(s + 1)^o Γ_ℂ(s)^{c₂} L` on `Re s > 0`;
+  - `F(1 − s) = W·conj F(s̄)` with `W ≠ 0`.
+  From these alone follow the strip, the zero symmetry, `F′/F` at `0` and `1`, the finite part, the Riesz identity,
+  `IsRayCompletion.explicitFormula` (PaperLib's shape, kernel `rayArchKernel e o c₂ (log Q)`) and
+  `IsRayCompletion.weil_positivity` under `HeckeGRH`. Witness: `heckeClassXi` (`isRayCompletion_heckeClassXi`), which
+  also recovers §7.9's formula. What remains is H2–H4: construct `F` for ramified `ψ` and prove these fields.
