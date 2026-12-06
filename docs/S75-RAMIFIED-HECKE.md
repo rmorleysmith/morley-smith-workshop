@@ -138,3 +138,11 @@ H1 and H3 are independent; H2 needs H1; H4 needs H2 and H3; H5 and H6 need H4.
   For H4: choose representatives `J_c` prime to `𝔣` and sum `χ_u(J_c)⁻¹ ·` over classes (`sum_classWeight`). Then
   match the result with `heckeLFunctionC ψ.character` for primitive `ψ`; an imprimitive `η` differs at the primes of
   `𝔪` not dividing `𝔣`.
+- 6 Dec 2026: H1 done in `S75/HeckeThetaInversion.lean` (`heckeTheta_inv`), for any `χ : Grossencharacter K 𝔪` and
+  any integral `𝔞` coprime to `𝔣`:
+  `θ_χ(𝔞, y) = covol(σ(𝔣𝔞))⁻¹ (−i)^{Tr p} N(y)^{−1/2} ∏ y_w^{−P_w} ∏ mult_w^{P_w} τ(χ, y₀) conj N(σ(y₀)^p) ·
+  θ_{χ⁻¹}(J, y*)`, with `J = y₀⁻¹(𝔣𝔞𝔡)⁻¹` and `y*_w = (mult_w |y₀|_w)²/y_w`. Here `y₀ ∈ 𝔣^∨` satisfies `y₀𝔣𝔡 + 𝔣 = 1`;
+  such a `y₀` always exists (`exists_mem_dual_spanSingleton_mul_add_eq_one`).
+  - Route: the coset split of `𝔞` mod `𝔣𝔞`, shifted Poisson read through the trace dual, and the finite Fourier
+    collapse to the Gauss sum.
+  - The dual series is the theta of `χ.inverse` (`tsum_dual_eq_heckeTheta_inverse`).
