@@ -16,7 +16,8 @@ work, all on 6 Dec 2026, in `tau-track/TauTrack/S75/` and `Hub/`, with standard 
 - **Link-ups** (§7.11 on). The Tate part of S62's central object `L(H²(E_i × E_i)/ℚ(i))` in Weil's explicit
   formula, with Tate's multiplicity `rank NS = 4` as the coefficient of the polar term (§7.11). The Dirichlet, class
   group and ray class formulas as one formula; S42's Epstein class `L`-functions; Kuroda at the prime sides; the
-  zeros of `ξ_{ℚ(ζ₁₂)}` as those of `ξ` and three Dirichlet `ξ(χ)` (§7.12).
+  zeros of `ξ_{ℚ(ζ₁₂)}` as those of `ξ` and three Dirichlet `ξ(χ)` (§7.12). Hecke's theta inversion for an
+  imaginary quadratic field as the Weil `S` of the lattice `√2 · 𝓞_K` (§7.13).
 - **Open** (§8): proposals awaiting the owner's choice.
 
 ## 0. How the claims were checked (6 Dec 2026)
@@ -1028,6 +1029,35 @@ Classical links reached: the explicit formula for `L(s, χ)` as the case `K = �
 the class group `L`-functions of imaginary quadratic fields as combinations of Epstein zeta functions (Dirichlet,
 Hecke), in the explicit formula; Dedekind's `ζ_K = Π_χ L(s, χ)` for abelian fields (Dirichlet, Dedekind) and Kuroda's
 relation (1950), both at the level of prime sides.
+
+### 7.13 Link B4: Hecke's theta inversion is the Weil `S` of a lattice (6 Dec 2026, night; 0eb3e18)
+
+S76 (`Braiding/LatticeTheta.lean`, main session, imported and not edited) proves that the theta vector
+`Θ_L = (θ_a)_{a ∈ A_L}` of an even lattice transforms under `τ ↦ −1/τ` by the Weil operator of its discriminant form:
+`Θ_L(−1/τ) = (−i)^k τ^k S Θ_L(τ)` (`thetaVec_S_smul`). §7.10 proves Hecke's theta inversion for every
+Größencharakter (`heckeTheta_inv`). `S75/HeckeWeilS.lean` reads the second as the first, at the trivial character of
+an imaginary quadratic field `K`.
+
+- **The lattice.** In Mathlib's Euclidean model of the mixed space, `𝓞_K` is not integral (for `ℤ[ρ]`,
+  `⟨1, ρ⟩ = −1/2`). Its scaling `L = √2 · 𝓞_K` carries the trace form `Tr(a b̄)` and is even, `‖√2 a‖² = 2N(a)`
+  (`isEven_sqrtTwoLattice`). Its covolume is `√|d_K|`, so `|A_L| = |d_K|` (`covolume_sqrtTwoLattice`,
+  `card_discriminantGroup_sqrtTwoLattice`, through TauCeti's `IsIntegral.covolume_eq_sqrt_card_discriminantGroup`).
+  For `ℚ(i)`, `L = A₁ ⊕ A₁`; for `ℚ(ρ)`, `L = A₂`, whose discriminant form is S76's `A₂` braiding.
+- **The theta series.** `θ_L(is/2) = θ(𝓞_K, s)`, Hecke's theta series of the unit ideal, for every number field
+  (`thetaSeries_sqrtTwoLattice`).
+- **Two inversions.** Hecke's at `χ = 1`, `𝔞 = 1`: `θ(𝓞_K, y) = 2^{r₂}|d_K|^{−1/2}N(y)^{−1/2}θ(𝔡⁻¹, 4/y)`
+  (`latticeTheta_one_inv`). The `0`-row of S76's: `θ_L(−1/τ) = (−i)^k τ^k |A_L|^{−1/2} Σ_a θ_a(τ)`
+  (`thetaSeries_S_smul_eq_sum`). The point `S·(is/2)` is `i(4/s)/2`, so both inversions start from `θ(𝓞_K, 4/s)`.
+- **The comparison.** `Σ_{a ∈ A_L} θ_a(is/2) = θ(𝔡⁻¹, s)` (`sum_thetaVec_eq_latticeTheta_dualOne`), and so
+  `θ_{L^∨}(is/2) = θ(𝔡⁻¹, s)` (`thetaSeries_dual_sqrtTwoLattice`, by TauCeti's
+  `IsIntegral.thetaSeries_dual_eq_sum`). The discriminant cosets of `√2 · 𝓞_K` assemble to Hecke's theta series of
+  the inverse different. The proof never
+  computes the dual lattice: the identification comes out of the two inversion formulas. (As lattices,
+  `L^∨ = √2 · 𝔡⁻¹`, the trace dual; that set equality is not needed and is not formalised.)
+
+Classical links reached: Hecke's theta inversion (1920), behind the functional equation of `ζ_K`, as the `S`-matrix of
+Weil's representation (1964) for the norm form; the inverse different as the trace dual of `𝓞_K` (Dedekind); the
+discriminant form of the norm form of `𝓞_K` has order `|d_K|`, the level of the weight-one theta series of `K`.
 
 ## 8. Open items and questions for the owner
 

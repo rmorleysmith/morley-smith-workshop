@@ -3128,6 +3128,28 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - S71's splitting of `χ²` over `ℚ(ζ₁₂)` is multiplicative in the character and has no additive form here; it would
     enter through `L(χ², s)` with non-zero infinity type (account §8 proposal).
 
+### 1.101 Hecke's theta inversion is the Weil `S` of the lattice `√2 · 𝓞_K` (6 Dec 2026)
+
+- **Status.** Lean, standard axioms (account `docs/ZETA-TATE-CONSOLIDATION.md` §7.13, link B4):
+  `S75/HeckeWeilS.lean` (`isEven_sqrtTwoLattice`, `card_discriminantGroup_sqrtTwoLattice`,
+  `thetaSeries_sqrtTwoLattice`, `latticeTheta_one_inv`, `sum_thetaVec_eq_latticeTheta_dualOne`,
+  `thetaSeries_dual_sqrtTwoLattice`), importing S76's `Braiding/LatticeTheta.lean` unchanged.
+- **Statement.**
+  - For `K` imaginary quadratic, `L = √2 · 𝓞_K` with the trace form `Tr(a b̄)` is an even lattice with `|A_L| = |d_K|`,
+    and `θ_L(is/2)` is Hecke's `θ(𝓞_K, s)`.
+  - Hecke's theta inversion at the trivial character and the `0`-row of the Weil `S` (1.90's lattice theta vector)
+    are two inversions of the same function. Comparing them: `Σ_{a ∈ A_L} θ_a(is/2) = θ(𝔡⁻¹, s)`, and
+    `θ_{L^∨}(is/2) = θ(𝔡⁻¹, s)`. The discriminant cosets assemble to the theta series of the inverse different,
+    without computing the dual lattice.
+- **Classical link.** Our links reached Hecke's theta inversion (1920) as the `S`-matrix of Weil's representation
+  (1964) for the norm form, and Dedekind's inverse different as the trace dual of `𝓞_K`. For `ℚ(i)` the lattice is
+  `A₁ ⊕ A₁`; for `ℚ(ρ)` it is `A₂`, whose discriminant form is S76's `A₂` braiding.
+- **Could parallel.**
+  - Ray class characters: Hecke's inversion for `χ ≠ 1` (account §7.10) should be the `S`-row of the theta vector
+    twisted by `χ` on `A_L`-cosets of an ideal lattice, with the Gauss sum as the `S`-entry.
+  - Real quadratic and higher-degree `K`: the trace form is indefinite or of higher rank; the same comparison needs a
+    Siegel-type theta vector in place of S76's positive definite one.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
