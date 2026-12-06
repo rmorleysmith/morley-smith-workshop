@@ -7967,7 +7967,49 @@ Done in Lean: all of the above, named in STRUCTURES 1.67–1.68.
     then the lemma. Examples: `ψ = ā/d̄ = ω⁻³` from `extChar_galRepS_restrictionS` and `cycloPow_mul_cycloPow_eq_one`,
     then `selmerH1_strict_five_four_nine` / `selmerH1_strict_eleven_four_fiftySeven` give the line and its order.
     The `ContinuousSMul` instance is a hypothesis (a `Prop`, so it agrees with `continuousSMul_charMod_galRepS`).
+64. **Chebotarev for `ρ mod ϖ`** (`DeligneBridge.lean`, `charpoly_residue_eq_of_residualFrob`). `F₀ = ℚ(ζ_ℓ)` by
+    `HasEnoughRootsOfUnity.exists_isPrimitiveRoot` and `intermediateField_adjoin_isCyclotomicExtension`;
+    `N = congrSubgroup ρ ϖ ⊓ F₀.fixingSubgroup`, open (`hU.inter F₀.fixingSubgroup_isOpen`), normal
+    (`congrSubgroup_normal`: `ρ(gng⁻¹) − 1 = ρ(g)(ρ(n) − 1)ρ(g)⁻¹`; `InfiniteGalois.normal_iff_isGalois`).
+    `L = fixedField N`: `fixingSubgroup_fixedField`, finite by `isOpen_iff_finite`, Galois by `normal_iff_isGalois`.
+    Chebotarev: `infinite_frobeniusPrimeSet` minus the finitely many `𝔭` over `S`,
+    `exists_isArithFrobAt_of_mem_frobeniusPrimeSet_mk`, `isUnramifiedAt_of_mem_frobeniusPrimeSet`. `ω(g) = q`:
+    `cycloCharMod_eq_of_forall` with `apply_eq_pow_absNorm_of_pow_eq_one` on `μ_ℓ ⊆ L`. Close with
+    `ZMod.val_natCast`, `← CharP.cast_eq_mod`, `heckePoly_eq`. Converse (`residualFrob_of_charpoly`): the same chain
+    backwards; `residualFrob_iff` pairs them.
+65. **Stable line** (`exists_stable_line`). `R = toLinAlgEquiv' ∘ ρ` as a `Representation`; compare with
+    `E = ofLinearCharacter 1 ⊕ ofLinearCharacter χ` by `Matrix.charpoly_toLin'`, `charpoly_prod_apply`,
+    `charpoly_ofLinearCharacter_apply`. Irreducible: `nonempty_equiv_semisimplification_iff_charpoly_eq` and
+    `nonempty_equiv_semisimplification_of_isIrreducible` give `R ≅ E`; take the image of `(1, 0)`. Reducible: a
+    `Subrepresentation` `W ≠ ⊥, ⊤` has `finrank W = 1` (`Submodule.finrank_lt`, `one_le_finrank_iff`), so
+    `finrank_eq_one_iff'` gives the line and the eigenvalues by `choose`.
+66. **Trace and determinant on a triangular lattice** (`diag_add_mul_of_charpoly`). Reduce `ρ(g)P = Pτ(g)`
+    (`Matrix.map_mul`); `P mod ϖ` invertible (`RingHom.map_det`, `isUnit_iff_isUnit_det`), so
+    `τ̄ = P̄⁻¹ρ̄P̄` and `charpoly_units_conj'`. `charpoly_fin_two`, `trace_fin_two`, `det_fin_two` with `τ̄₁₀ = 0`;
+    compare coefficients `1` and `0` of `X² − C(1 + c)X + C c`.
+67. **The Eisenstein lattice** (`exists_lattice`). `exists_stable_line` with `χ.toHomUnits`, `exists_triangular`,
+    then `diag_eq_or_eq_of_trace_det` on `resA`, `resD` (`resA_mul`, `resD_mul`). Case `(χ, 1)`: the second half of
+    `ribet_lemma_both` on `τ` with span constant `b·det P²` (`fullRank_conj`); compose `P Q`. Transport
+    (`congrSubgroup_le_of_conj`): `det P • (σ(g) − 1) = adj P (ρ(g) − 1) P` (`det_smul_sub_one_eq`), then
+    `mul_dvd_mul_iff_right`. Openness by `Subgroup.isOpen_mono`.
+68. **From `NewformRep`** (`NewformRep.exists_eisensteinLattice` and the examples).
+    `exists_smul_mem_span_of_span_eq_top` over `FractionRing O`; (64) gives the characteristic polynomials; (67)
+    the lattice; `conj_eq_one`, `fullRank_conj`, `adjugate_mulVec_eigen`, `adjugate_mulVec_ne_zero` carry the rest, and
+    `ā = 1` turns `ε̄(t) ≠ 1` into `HasOrdinaryLine` (`hasOrdinaryLine_galRepS`, through
+    `galRepS_localToGaloisGroupS`, which is `galRepS_resS`). Examples: the congruence over `k` is S73's over `ZMod ℓ`
+    pushed by `ZMod.castHom`; `ψ = extChar …` by `resS_surjective` and `eq_inv_of_mul_eq_one_right`
+    (`eq_extChar_of_cycloPow`); `obtain rfl` substitutes `ψ`, and the §3j (L7) theorem finishes with the composed
+    lattice `P Q`.
 - Pitfalls:
+  - Inside `theorem NewformRep.foo`, the bare name `foo` resolves to the theorem being declared. Call the root
+    theorem by its full name (`TauTrack.GaloisSelmer.ribet_class_kummerLine_five_four_nine`).
+  - The `11.4.a.a` example hits `maxRecDepth` while matching the `G_S` types (diagnostics: `galoisGroupS`,
+    `maxUnramifiedOutside`, `IntermediateField.adjoin` unfolded); `set_option maxRecDepth 8000` suffices. The `5.4.a.a`
+    example does not need it.
+  - `adjugate_mulVec_eigen`, `adjugate_mulVec_ne_zero`, `adjugate_mul_eq_of_mul_eq` already exist (`RibetOrdinary`);
+    grep before proving transport lemmas.
+  - `rw [Matrix.isUnit_iff_isUnit_det, ← RingHom.map_det]` fails on `(P.map f).det`; state
+    `(P.map f).det = f P.det` from `(RingHom.map_det f P).symm` first.
   - `obtain ⟨…⟩ := ribet_class_mem_selmerH1 …` needs about 300 000 heartbeats at `whnf`; `have h := …` is fast.
     A type mismatch inside a hypothesis lambda (`le_top` for `⊤ ≤ L v`) also surfaced as a `whnf` timeout at the
     declaration. Bisect with `sorry`, and pass `(ψ := ψ)` explicitly to `natCard_selmerH1_le` and `strictAtCond`.

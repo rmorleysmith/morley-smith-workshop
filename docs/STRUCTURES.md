@@ -1460,6 +1460,12 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     modulo `ϖ`); Kummer theory gives one from units of `ℚ(μ_ℓ)`. Both lie in the strict line of order `ℓ`, so the walk's
     class is `n • [x c₁ + c₂]` with `0 < n < ℓ`: the extension class of the Eisenstein congruence is, up to a unit of
     `𝔽_ℓ`, the Kummer class of the `ω⁴` part of `π (1 + ζ)ˣ` (S74 §3j (L7), in Lean given §3h's inputs on `ρ`).
+- **The bridge to `ρ_f` (6 Dec 2026).** §3h's inputs on `ρ` now come from named classical inputs on Deligne's `ρ_f`
+  (`NewformRep`, S74 §3k). Under the congruence `ā_q = 1 + q^{w−1}`, Eichler–Shimura modulo `ϖ` at finite level is
+  equivalent to `ρ̄^{ss} ≅ 1 ⊕ ω^{w−1}` on all of `G_ℚ` (Chebotarev in both directions, `residualFrob_iff`). Brauer–Nesbitt
+  gives a stable line, the walk gives a lattice with diagonal `(1, ω^{w−1})` in either order, and its swapped half fixes
+  the order (`exists_lattice`). Every hypothesis (open congruence subgroups, unramified, span, ordinary line) moves along
+  a change of lattice.
 - **Classical link.** The passage from a non-split extension to `H¹` and the unramified condition away from `ℓN` are
   Ribet (1976) and standard since `[memory]`; see Bellaïche–Chenevier (2009) for higher rank. A link that reached a
   classical result: the Frobenius criterion plus FL and Herbrand gives the necessity half of Billerey–Menares' Theorem 1
@@ -1467,7 +1473,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   (1.44) gives the class with an explicit depth `n = v(det P)`. So the field cut out by the class sits inside the field of
   `ρ mod ϖ^{n+1}`, a finite level read off from the walk rather than from compactness. The rank-one value of the
   Fontaine–Laffaille functor is theirs (1982); `ω` through `(−p)^{1/(p−1)}` is Serre's fundamental character of level 1
-  (1972). Our link reaches it on TauCeti's category through the tame period alone, with no `A_cris`. Selmer structures
+  (1972). Our link reaches it on TauCeti's category through the tame period alone, with no `A_cris`. The Eisenstein
+  lattice of `ρ_f` with the non-split extension in a prescribed order is Ribet's (1976) choice of lattice; our link
+  reaches it from the walk's two orders (1.44) and Chebotarev with TauCeti's Brauer–Nesbitt. Selmer structures
   are Bloch–Kato's and Mazur–Rubin's; `#H¹_ur = #H⁰` is classical (Serre, *Galois cohomology* II.5.5 `[memory]`) and is
   TauCeti's theorem here. The step from a vanishing eigenspace to a vanishing Selmer group is Herbrand's half of Herbrand–Ribet read
   cohomologically (Washington §6.3 `[memory]`); the Selmer lines are the Greenberg–Wiles prediction. Our link reaches the

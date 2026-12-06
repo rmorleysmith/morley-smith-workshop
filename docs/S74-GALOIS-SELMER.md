@@ -552,6 +552,56 @@ So for both examples the Selmer group strict at `ℓ` is the explicit line `⟨[
 - `c₁` is independent of the line (§3i), so the class of the cyclotomic unit `1 + ζ` is not locally trivial at `ℓ`, and
   relaxing the condition at `ℓ` adds exactly its direction (not separately stated in Lean).
 
+## 3k. The bridge to `ρ_f`. Done 6 Dec 2026
+
+`TauTrack/GaloisSelmer/DeligneBridge.lean`; builds, axioms `propext`, `Classical.choice`, `Quot.sound`. The examples
+of §3h–§3j took an integral `ρ` with triangular reduction and the congruence on its diagonal. They now take only named
+classical inputs about Deligne's `ρ_f` on a lattice, the fields of the structure `NewformRep ϖ ℓ a w Sf S`:
+
+| field | content | source |
+|---|---|---|
+| `isOpen_congrSubgroup` | `ρ ≡ 1 mod m` on an open subgroup, every `m ≠ 0` | continuity |
+| `unramified` | `ρ = 1` on the inertia outside `S` | Deligne; Carayol |
+| `residualFrob` | Eichler–Shimura modulo `ϖ` at finite level (`ResidualFrob`) | Deligne |
+| `span_eq_top` | `ρ(G_ℚ)` spans `M₂(Frac O)` | Ribet 1977, complex conjugation, Burnside |
+| `ordinary` | on each decomposition group at `ℓ`, a stable line with character `ε`, `ε̄(t) ≠ 1` at one `t` | Mazur–Wiles; Wiles 1988, Thm 2.1.4 |
+
+`ResidualFrob ϖ ℓ ρ a w S`: for every finite Galois `L ⊆ ℚˢ` containing `μ_ℓ` with `ρ ≡ 1 mod ϖ` on `Gal(ℚˢ/L)`, every
+`q ∉ S` unramified in `L` and every `g` restricting to an arithmetic Frobenius above `q`, `ρ(g) mod ϖ` has
+characteristic polynomial `X² − ā_q X + q^{w−1}`. It uses `a` only modulo `ϖ`, so `a = a11 = h + 8 G₂` serves for
+`11.4.a.a` (coefficients in `ℤ[√3]`, `ϖ` over `(61, √3 − 8)`).
+
+- **(B1) Chebotarev** (`charpoly_residue_eq_of_residualFrob`). `N = congrSubgroup ρ ϖ ⊓ Gal(ℚˢ/ℚ(μ_ℓ))` is open and
+  normal, so its fixed field `L` is finite Galois (`InfiniteGalois`). TauCeti's Chebotarev puts `g|_L` at a Frobenius
+  above some `q ∉ S`, where `ω(g) = q` (`cycloCharMod_eq_absNorm_of_isArithFrobAt`). With `ā_q = 1 + q^{w−1}`, every
+  `g` acts through `ρ mod ϖ` with characteristic polynomial `(X − 1)(X − ω^{w−1}(g))`. The converse holds
+  (`residualFrob_of_charpoly`), so `residualFrob_iff`: under the congruence, the cited input says exactly
+  `(ρ mod ϖ)^{ss} ≅ 1 ⊕ ω^{w−1}`, the `G_ℚ` form of S73's `five_four_galois`. Witness: `residualFrob_one`.
+- **(B2) Brauer–Nesbitt** (`exists_stable_line`). TauCeti's semisimplification criterion: equal characteristic
+  polynomials with `1 ⊕ χ` give a stable line (irreducible case: isomorphic to `1 ⊕ χ`; reducible case: a
+  one-dimensional subrepresentation).
+- **(B3) The Eisenstein lattice** (`exists_lattice`). A stable line gives a triangular lattice (`exists_triangular`).
+  Trace and determinant fix its diagonal as `(1, χ)` or `(χ, 1)` (`diag_add_mul_of_charpoly`,
+  `diag_eq_or_eq_of_trace_det`). In the second order, the swapped half of `ribet_lemma_both` reverses it. A change of
+  lattice `ρ(g)P = Pσ(g)` carries everything: `ρ ≡ 1 mod m·det P` gives `σ ≡ 1 mod m` (`congrSubgroup_le_of_conj`), and
+  `conj_eq_one`, `fullRank_conj`, `adjugate_mulVec_eigen` carry unramifiedness, the span and eigenvectors.
+- **(B4)** `NewformRep.exists_eisensteinLattice`: from the cited inputs and the congruence, a lattice `ρ'` of `ρ_f` with
+  reduction `(1 *; 0 ω^{w−1})`, unramified outside `S`, continuous, `b • M` in the span of its image, and an ordinary
+  line at `ℓ` whose character differs from `ā = 1`. These are all of §3h's inputs.
+- **(B5) The examples** (`NewformRep.ribet_class_kummerLine_five_four_nine`,
+  `NewformRep.ribet_class_kummerLine_eleven_four_fiftySeven`). For `R : NewformRep` of `5.4.a.a` mod 13
+  (resp. `11.4.a.a` mod `(61, √3 − 8)`), a character `ψ` of `G_{ℚ,S}` with `ψ = ω⁹` (resp. `ω⁵⁷`) on `G_ℚ`, and Kummer
+  cocycles `c₁`, `c₂`: a lattice `P` of `ρ_f` gives a cocycle `z = extFun σ` whose class spans `Sel_strict` and equals
+  `n • [3 c₁ + c₂]` (resp. `n • [31 c₁ + c₂]`), `0 < n < ℓ`. `ψ` is `ā/d̄` of the lattice (`eq_extChar_of_cycloPow`).
+  The statement keeps the `Prop` instance `ContinuousSMul G_{ℚ,S} k(ψ)`, which the inputs imply
+  (`NewformRep.continuousSMul_charMod_of_cycloPow`).
+
+The inputs are true for both forms: the S73 congruences hold at `q = ℓ`, so `a_13(5.4.a.a) ≡ 1` and `ā_61 ≡ 1`, and both
+forms are ordinary. The ordinary character is `ω³` on inertia, and `ω³ ≠ 1` there since `ℓ − 1 ∤ 3`. Not in Lean: the
+existence of a `NewformRep` for these forms, which is the classical theorem (Deligne, Ribet, Wiles). PaperLib's
+`exists_galoisRep_adicCompletion` is a megatheorem and lacks the ordinary line, so it is not used. The witness covers
+`ResidualFrob` alone; one `ρ` satisfying all five fields at once would be `ρ_f` itself.
+
 ## 4. Still open in step 3
 
 - **(b′) The `χ̄⁻³` class at `q`.** Settled in §3a: locally trivial iff unramified (Lean), and ramified (from cited FL and
@@ -597,6 +647,10 @@ So for both examples the Selmer group strict at `ℓ` is the explicit line `⟨[
 
     So for weight 4 (`5.4.a.a`, `11.4.a.a`) `ρ_f` stays a cited input. Using the megatheorem would only rename the hypothesis
     and would still lack `hord`.
+  - **Done 6 Dec 2026 (§3k).** The cited input is now the structure `NewformRep`, whose fields are the classical
+    statements themselves (Eichler–Shimura modulo `ϖ`, Ribet's irreducibility, Wiles's ordinary line, continuity,
+    unramified outside `S`). Chebotarev, Brauer–Nesbitt and the walk derive §3h's hypotheses from it, and the examples
+    are stated from it (`NewformRep.ribet_class_kummerLine_five_four_nine`, `…_eleven_four_fiftySeven`).
 
 The full PaperLib record for these walls (5 Dec 2026, both scans, absences listed) is
 `docs/PAPERLIB-SCAN-2026-12-05.md`.
