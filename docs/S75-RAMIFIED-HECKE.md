@@ -182,3 +182,12 @@ H1 and H3 are independent; H2 needs H1; H4 needs H2 and H3; H5 and H6 need H4.
   - Hence the class sum from any representatives and any `y₀` is `rayXi ψ` (`heckeXi_eq_rayXi`), and
     `W(χ, y₀) · ψ(y₀𝔣𝔡) = W(ψ)` for every choice (`heckeXiRoot_eq_rayRootNumber`).
   Open: test values against Mathlib's Dirichlet `rootNumber` at `K = ℚ`.
+- 6 Dec 2026: the calibration at `K = ℚ` done (3eb2122, `S75/RayRootRat.lean`). For a primitive Dirichlet character
+  `χ ≠ 1` of conductor `N` and `ψ` its ray class character (TauCeti's `toPrimitiveRayClassCharacter`):
+  - the ray gamma factor is `N^{s/2}` times Mathlib's `gammaFactor χ` (`rayGammaFactor_rat`);
+  - every ray completion of `ψ` is `N^{s/2} Λ(χ, s)`, `Λ` Mathlib's `completedLFunction`;
+  - `rayRootNumber ψ = rootNumber χ = τ(χ)/(i^a √N)` (`rayRootNumber_toPrimitiveRayClassCharacter`), by Mathlib's
+    functional equation, `conj Λ(χ, s̄) = Λ(χ⁻¹, s)` (TauCeti's `LFunction_inv_conj`) and
+    `IsRayCompletion.root_unique`.
+  So our Gauss sum `τ(χ, y₀)`, the sign `(−i)^{|S|}`, the factor `conj N(y₀^p)/|N(y₀^p)|` and the twist
+  `ψ(y₀𝔣𝔡)` reproduce Mathlib's normalisation with the standard additive character. Nothing in the sheet is open.

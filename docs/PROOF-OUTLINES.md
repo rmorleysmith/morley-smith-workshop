@@ -8920,8 +8920,23 @@ Route B′, same afternoon (STRUCTURES 1.79; account §7.5). No named input; RH 
     they are equal (`AnalyticOnNhd.eq_of_eventuallyEq` at `z₀ = 1`). Two root numbers agree because `F(2) ≠ 0`
     (`ne_zero_of_one_le_re`, then `mul_right_cancel₀`). So any representatives and any `y₀` give `rayXi ψ` and
     `W(ψ)`.
+48. **Calibration at `K = ℚ`** (`RayRootRat.lean`). `ψ = toPrimitiveRayClassCharacter χ` for a primitive Dirichlet
+    `χ ≠ 1` of conductor `N`.
+    - Gamma factor: one real place, in the conductor exactly when `χ` is odd (TauCeti's
+      `infinitePart_conductor_toPrimitiveRayClassCharacter_eq_empty_iff`, and `card ≤ nrRealPlaces ℚ = 1`);
+      `discr ℚ = 1` (`Rat.numberField_discr`); `N𝔣 = N`. So `rayGammaFactor = N^{s/2} gammaFactor χ`.
+    - `F = N^{s/2} completedLFunction χ`: both entire, and on `Re s > 0` TauCeti's
+      `heckeLFunctionC_toPrimitiveRayClassCharacter_apply` and Mathlib's `LFunction_eq_completed_div_gammaFactor`.
+    - `conj Λ(χ, s̄) = Λ(χ⁻¹, s)`: on `Re s > 0` by `LFunction_inv_conj`, `Gammaℝ_conj` and `even_inv_iff`; then the
+      identity theorem.
+    - Root: Mathlib's `IsPrimitive.completedLFunction_one_sub` gives
+      `F(1 − s) = N^{(1−s)/2} N^{s−1/2} rootNumber χ Λ(χ⁻¹, s)`; close with `linear_combination` against
+      `N^{(1−s)/2} N^{s−1/2} = N^{s/2}`, then `IsRayCompletion.root_unique`. Conductor `≠ 1`: else `N = 1` and
+      `level_one'` makes `χ = 1`.
+    - Pitfall: `gammaFactor` is an `if` under `Classical`; `simp` does not rewrite `χ⁻¹.Even` inside it. Use `by_cases`
+      and `ite_eq_left`/`ite_eq_right` (not the deprecated `if_pos`/`if_neg`).
 
-Done in Lean: items 18–47, named in STRUCTURES 1.79, 1.81 and 1.92.
+Done in Lean: items 18–48, named in STRUCTURES 1.79, 1.81 and 1.92.
 
 ## S76: braidings are quadratic forms (6 Dec 2026)
 

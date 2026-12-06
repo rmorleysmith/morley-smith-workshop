@@ -829,6 +829,13 @@ On the way, for every primitive `ψ` of conductor `≠ 1`:
 - the completion and `W(ψ)` do not depend on the choices made to build them (`IsRayCompletion.unique`,
   `heckeXiRoot_eq_rayRootNumber`).
 
+**Calibration at `K = ℚ`** (`S75/RayRootRat.lean`, 3eb2122). For a primitive Dirichlet character `χ ≠ 1` of
+conductor `N`, with `ψ` its ray class character (TauCeti's `toPrimitiveRayClassCharacter`), every ray completion of
+`ψ` is `N^{s/2}` times Mathlib's `completedLFunction χ`, and `W(ψ)` is Mathlib's `rootNumber χ = τ(χ)/(i^a √N)`
+(`rayRootNumber_toPrimitiveRayClassCharacter`). The two constructions are independent: Mathlib's goes through
+Hurwitz zeta functions, ours through TauCeti's Grössencharacter theta series and the parameter `y₀`. The proof
+compares functional equations and uses that a ray completion has one root number.
+
 For every modulus, `L(s, ψ) ≠ 0` on `Re s ≥ 1` (`heckeLFunctionC_ne_zero_of_one_le_re_of_entire`). For quadratic
 `ψ`, Landau's argument of §7.9 goes through with `ψ(𝔭) = 0` at the primes of the modulus: the coefficients at `𝔭ⁿ`
 are `1 + ε + ⋯ + εⁿ ≥ 0` with `ε ∈ {0, ±1}`.
@@ -908,7 +915,9 @@ Our links reach these classical results:
 - the standard archimedean term of the explicit formula in the ramified case;
 - the constant `c`, the analogue of Davenport's `b(χ)` (§7.8) for ray class characters.
 
-Not formalised: test values of `W(ψ)` against Mathlib's Dirichlet root number at `K = ℚ`.
+Proposals for the owner, not started: non-zero infinity type (the archimedean match for `Γ_ℂ(s + k/2)`, after which
+the Hecke `L`-functions of CM elliptic curves such as `L(E_i, s)` would be instances; H1–H4 already allow it), and
+`W(ψ) = 1` for quadratic `ψ`.
 
 ## 8. Open items and questions for the owner
 
@@ -921,8 +930,9 @@ Not formalised: test values of `W(ψ)` against Mathlib's Dirichlet root number a
    positivity), and for every character `χ ≠ 1` of the ideal class group of a number field (§7.9,
    `heckeClassExplicitFormula`; GRH for `χ` a hypothesis in positivity), and for every primitive ray class
    character `ψ ≠ 1`, ramified ones included (§7.10, `exists_rayClassExplicitFormula`; the functional equation built
-   ourselves from Hecke's theta inversion, the owner's choice). Open: `ζ(E, s)` (§7.3 (c)), the converse (§7.3 (d)),
-   and for §7.10 test values of `W(ψ)` against Mathlib's Dirichlet root number at `K = ℚ`.
+   ourselves from Hecke's theta inversion, the owner's choice; `W(ψ)` checked against Mathlib's Dirichlet root
+   number at `K = ℚ`). Proposals awaiting the owner's choice: `ζ(E, s)` (§7.3 (c)), the converse (§7.3 (d)), and
+   non-zero infinity type for §7.10 (CM elliptic curves).
 2. §6.4: done for `E_i × E_i` (a61e875). `E_ρ × E_ρ` needs a `ℤ[ρ]` CM action on `y² = x³ + 1` (§6.4).
 3. T1 remainders: done (§9, 54478ef).
 4. `docs/REVIEW-2026-12-04.md` still lists F7 as open (§3.3); this account records the fix. Whether to annotate the

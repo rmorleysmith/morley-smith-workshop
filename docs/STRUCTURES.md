@@ -2910,8 +2910,12 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     archimedean match is restricted to the three towers `Γ_ℝ(s)`, `Γ_ℝ(s + 1)`, `Γ_ℂ(s)`. Adding `Γ_ℂ(s + k/2)` would
     make the Hecke `L`-functions of CM elliptic curves, such as `L(E_i, s)` (S42, S62), instances.
   - *Quadratic `ψ`.* Classically `W(ψ) = 1`, since `L(s, ψ) = ζ_L(s)/ζ_K(s)` for the quadratic extension `L/K` cut
-    out by `ψ`. Not formalised; at `K = ℚ` it is Gauss's sign of the quadratic Gauss sum, the test against Mathlib's
-    Dirichlet root number.
+    out by `ψ`. Not formalised; at `K = ℚ` it is Gauss's sign of the quadratic Gauss sum.
+- **Calibration at `K = ℚ`** (`S75/RayRootRat.lean`). `W(ψ)` equals Mathlib's Dirichlet `rootNumber χ =
+  τ(χ)/(i^a √N)` for every primitive `χ ≠ 1` (`rayRootNumber_toPrimitiveRayClassCharacter`), and every ray
+  completion of `ψ` is `N^{s/2}` times Mathlib's `completedLFunction χ`. Mathlib's construction goes through Hurwitz
+  zeta functions and the finite Fourier transform; ours through Hecke's theta inversion with the parameter `y₀`. The
+  two normalisations of the Gauss sum agree.
   - *Artin `L`-functions.* By Brauer induction, an Artin `L`-function is a quotient of products of these. The
     explicit formula is additive in `L′/L`, so it would follow for every Artin `L`-function, with zeros and poles
     counted with sign, without the Artin conjecture (as in Weil 1952).
