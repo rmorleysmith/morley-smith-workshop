@@ -8781,7 +8781,36 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     - `semion_gaussSum_eq`: reindex by `Equiv.sum_comp Multiplicative.ofAdd`, view it as a sum
       over `Fin 2`, and use `Fin.sum_univ_two`; the exponents `0·0`, `1·1` are `change`d in.
     - Milgram for `A₁` (`|A| = 2`, sign `1`) gives `√2 · e(1/8)`. Equating the two evaluations
-      gives `1 + i = √2 · e(1/8)`.
+      gives `1 + i = √2 · e(1/8)`. This is a consistency check: TauCeti's Milgram uses the same
+      identity, by `cos(π/4)`, in its rank-one base case.
+15. **Carries** (`Cyclic.lean`). `carry(b, c) = (bᵛᵃˡ + cᵛᵃˡ)/n`, so
+    `(b + c)ᵛᵃˡ + n · carry = bᵛᵃˡ + cᵛᵃˡ` by `ZMod.val_add` and `Nat.mod_add_div`.
+    - Associativity: multiply out by `n`. Each `n · carry` is a difference of residues, so after
+      `generalize` of the four products it is linear, and `omega` closes it.
+    - Cocycle: with `x, y, z, w` the residues, the exponents satisfy
+      `(x+y)ᵛ·c(z,w) + x·c(y,z+w) + n·c(x,y)·c(z,w) = x·c(y,z) + x·c(y+z,w) + y·c(z,w)`.
+      This is `nlinarith` from the carry relation times `c(z, w)` and associativity times `x`.
+      Then `ε^n = 1` removes the extra term.
+16. **The cyclic braiding.** With `ε = ζ^n`, write each side of a hexagon as one power of `ζ`.
+    - Forward: `n·x·c(y,w) + x·(y+w)ᵛ + n·y·c(w,x) = xy + n·y·c(x,w) + xw`.
+    - Reverse: first use `(ε^k)⁻¹ = ε^k` (from `ζ^{2n} = 1`).
+    - Each identity is `nlinarith` from one carry relation times a residue, with
+      `carry_comm`.
+    - Realisation: `a = gᵃ` with `g = 1` (`ZMod.natCast_zmod_val`), so `q(a) = q(g)^{a²}`
+      (`QuadForm.map_pow`). `q(g)^{2n} = polar(g, g)^n = polar(gⁿ, g) = 1` by `polar_self`.
+17. **The rank-one lattice.**
+    - Gauss sum: TauCeti's `IsNondegenerate.gaussSum_eq` with
+      `gaussSign_discriminantQuadraticModule_rankOne` (sign of `N` is `1`) and
+      `natCard_rankOne_discriminantGroup`.
+    - Written out: `μ ↦ μᵛ · g` is a bijection `ℤ/2N → A` (injective through
+      `rankOneDiscriminantEquiv`, then a cardinality count). Then
+      `q(μ · g) = μ²/4N` (`discriminantQuadraticMap_zsmul_rankOneClass`). This copies the
+      method of TauCeti's private base case.
+    - Obstruction: by `entry_mul_left`, `R^{gᵏ g} = (R^{gg})^k`, and `g^{2N} = 1` through
+      `rankOneDiscriminantEquiv`. So `e(1/4N)^{2N} = 1`, while it is `exp(πi) = −1`.
+    - Braiding: `ζ = exp(2πi/4N)` has `ζ^{4N} = exp(2πi) = 1`, and `(ζᵏ : ℂ) = exp(2πik/4N)`.
+18. **The plus-space bridge** (`RankOneSiegel.lean`). `gauss4N N 1` unfolds to
+    `∑_μ phase4N N (μᵛ²)`, termwise `exp(2πi μᵛ²/4N)`, which is `rankOneModule_gaussSum_eq_sum`.
 
-Done in Lean: items 1–14, named in STRUCTURES 1.84 (1–11) and 1.85 (12–14).
+Done in Lean: items 1–18, named in STRUCTURES 1.84 (1–11), 1.85 (12–14) and 1.87 (15–18).
 

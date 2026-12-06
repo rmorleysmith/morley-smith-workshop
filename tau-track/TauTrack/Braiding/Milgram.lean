@@ -178,8 +178,10 @@ theorem semion_gaussSum_eq_signature :
   push_cast
   rfl
 
-/-- The two evaluations together: `1 + i = √2 · e(1/8)`, read off from Milgram's formula for `A₁`
-rather than from `cos(π/4) = sin(π/4) = 1/√2`. -/
+/-- The two evaluations together: `1 + i = √2 · e(1/8)`. This is a consistency check, not a new
+proof: TauCeti's Milgram formula rests on the same identity in its rank-one base case (the private
+`sqrt_two_mul_expCircle_toRatAddCircle_eight_one` of `IntegralLattice/Milgram.lean`, proved from
+`cos(π/4) = sin(π/4) = 1/√2`). -/
 theorem one_add_I_eq_sqrt_two_mul_expCircle :
     1 + Complex.I = √2 * expCircle (ZMod.toRatAddCircle 8 1) :=
   semion_gaussSum_eq.symm.trans semion_gaussSum_eq_signature

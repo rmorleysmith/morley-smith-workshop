@@ -735,9 +735,16 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   - `A₂` (level-one `SU(3)`) has Gauss sum `i√3`, so `c = 2`.
   - The semion's twist is `e(q)` for TauCeti's `A₁` form (`semion_self`). Its Gauss sum is
     `1 + i = √2 · e(1/8)`, so `c = 1`: level-one `SU(2)`, as for the `ν = 1/2` Laughlin state.
+- **In Lean, same day (2)** (`Braiding/{Cyclic, RankOne, RankOneSiegel}.lean`, STRUCTURES 1.87).
+  - Level-`2N` `U(1)` (`⟨2N⟩`, spins `μ²/4N`) as a braiding: `c(a, b) = e(ab/4N)` over the carry
+    associator `(−1)^{a·carry(b, c)}`. No gauge makes its associator trivial
+    (`not_exists_braiding_rankOneModule`).
+  - Its Gauss sum is `√(2N)·e(1/8)`: `c = 1` for every `N`. The same sum is the eighth root of
+    unity in Shimura's theta multiplier (`rankOneBraiding_gaussSum_eq_gauss4N`). So the phase of
+    the half-integral weight theta function is the chiral central charge of a compact boson.
 - **Later.**
-  - Shimura's theta multiplier `(1 + i)√N` (`gauss4N_one`) as the central charge of `⟨2N⟩`.
-  - The anti-semion as `c = −1`, and the modular data `(S, T)` with `(ST)³ = e(c/8)S²`.
+  - The anti-semion as `⟨−2⟩`, `c = −1`, and the modular data `(S, T)` with
+    `(ST)³ = e(c/8)S²`.
 
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 

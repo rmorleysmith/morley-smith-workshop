@@ -2626,19 +2626,18 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     charge" relation `∑ θ_a d_a² = D · e(c/8)` of modular tensor categories (Kitaev 2006,
     App. E; Bakalov–Kirillov §3.1 `[memory]`), in the pointed case `d_a = 1`;
   - level-one `SU(2)` (`A₁`, the semion) at `c = 1` and level-one `SU(3)` (`A₂`) at `c = 2`;
-  - `1 + i = √2 e^{πi/4}`, here obtained from the signature of `A₁` rather than from trigonometry.
+  - `1 + i = √2 e^{πi/4}`, as the agreement of the semion's two evaluations. *Corrected
+    6 Dec 2026:* this first said "rather than from trigonometry". TauCeti's Milgram rests on the
+    same identity, proved from `cos(π/4)`, in its rank-one base case (1.87), so it is a
+    consistency check, not a second proof.
 
   The route is our own: TauCeti's Milgram, composed with the bicharacter dictionary of 1.84 and
   TauCeti's root-lattice isometry.
 - **Could parallel.**
-  - *Shimura's multiplier.* `gauss4N_one` (`Siegel/PlusSpaceLevelImage.lean`) gets
-    `∑_{μ mod 2N} e(μ²/4N) = (1 + i)√N` from Shimura's theta multiplier. The same sum is
-    Milgram's sum for the rank-one lattice `⟨2N⟩` (group `ℤ/2N`, `q(μ) = μ²/4N`, signature 1).
-    So the eighth root of unity in the theta multiplier is the central charge of `⟨2N⟩`, and the
-    semion is `N = 1`. The two routes meet in no Lean statement yet.
+  - *Shimura's multiplier.* Done the same day: 1.87.
   - *Weil representation.* With the `S`-matrix (the double braiding, normalised), the `T`-matrix
-    `q` and `(ST)³ = e(c/8) S²` `[memory]`, the Gauss sum is the phase that makes the representation of
-    `SL₂(ℤ)` projective. This is S73 (H3).
+    `q` and `(ST)³ = e(c/8) S²` `[memory]`, the Gauss sum is the phase that makes the
+    representation of `SL₂(ℤ)` projective. This is S73 (H3).
   - *`E₈` and `c = 8`.* `E₈` has trivial category and signature 8: the Gauss sum `1` does not see
     `c` modulo 8 beyond 0. Central charge modulo 8 is all a braiding can carry.
 
@@ -2666,6 +2665,50 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *Any self-dual completed L-function*: `Λ(1 − s) = εN^{s−1/2}Λ(s)` gives
     `Λ′/Λ(1 − s) + Λ′/Λ(s) = −log N` whatever `ε` is, so the same step moves `ζ_K′/ζ_K` (Tau
     Ceti's Dedekind completion) between `0` and `1`.
+
+### 1.87 Shimura's multiplier is the central charge of `⟨2N⟩`; every cyclic form is a braiding (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/{Cyclic, RankOne, RankOneSiegel}.lean`
+  (S76, account `docs/S76-BRAIDINGS.md` §1b): `carry_assoc`, `carryCocycle`, `cyclicBraiding`,
+  `cyclicBraiding_quadForm`, `rankOneModule_gaussSum_eq_signature`,
+  `rankOneModule_gaussSum_eq_sum`, `rankOneModule_gaussSum_eq_sqrt_mul_semion`,
+  `not_exists_braiding_rankOneModule`, `rankOneBraiding`, `rankOneBraiding_gaussSum`,
+  `gauss4N_one_eq_gaussSum`, `gauss4N_one_eq_signature`, `gauss4N_one_of_milgram`,
+  `rankOneBraiding_gaussSum_eq_gauss4N`.
+- **Statement.**
+  - On `ℤ/n`, `ω(a, b, c) = ε^{a · carry(b, c)}` is a normalised 3-cocycle for `ε^n = 1`. For
+    `n` even and `ζ^{2n} = 1`, `c(a, b) = ζ^{ab}` is an abelian cocycle over it, with
+    `ε = ζ^n`. Every quadratic form on `ℤ/n` (`n` even) is the self-braiding of one of these,
+    at `ζ = q(1)`. With 1.84 (odd order), every quadratic form on a cyclic group is a braiding.
+  - The rank-one lattice `⟨2N⟩` has discriminant form `ℤ/2N`, `q(μ) = μ²/4N`. No braiding over
+    the trivial associator has this form, for any `N`: `(R^{gg})^{2N} = 1` against
+    `e(1/4N)^{2N} = −1`. Its braiding lives over the carry cocycle with `ε = −1`.
+  - The Gauss sum of `⟨2N⟩` and of its braiding is `∑_{μ mod 2N} e(μ²/4N) = √(2N) · e(1/8)`,
+    which is `√N` times the semion's.
+  - This sum is `gauss4N N 1` of the plus-space files. The eighth root of unity in Shimura's
+    theta multiplier at `γ = (−1 0; 4N −1)` is the central charge `1` of `⟨2N⟩`.
+- **Classical link.** Our links reached:
+  - Eilenberg–MacLane's `H³_ab(ℤ/n, Kˣ) → Quad(ℤ/n)` is onto, with the standard carry
+    representatives (Eilenberg–Mac Lane 1950s; Joyal–Street 1993 `[memory]`);
+  - the braided category of the lattice vertex algebra `V_{⟨2N⟩}` (level-`2N` `U(1)`, spins
+    `μ²/4N`), whose associator is the carry sign `[memory]`;
+  - Gauss's evaluation `∑_{μ mod 2N} e(μ²/4N) = (1 + i)√N`, which TauCeti already proves by
+    Landsberg–Schaar (`TauCeti.sum_range_two_mul_cexp_two_pi_I_sq_div_four_mul`, at our pin
+    since 2 Dec 2026) as the base case of its Milgram. Our `gauss4N_one` (5 Dec 2026) re-proved
+    it from Shimura's multiplier without citing TauCeti. Its docstring now credits TauCeti, and
+    `gauss4N_one_eq_gaussSum` joins the two.
+
+  The routes are our own: the carry cocycle on TauCeti's symbols, the bilinearity obstruction,
+  and the identification of the plus-space sum with a discriminant Gauss sum.
+- **Could parallel.**
+  - *Other theta multipliers.* Each `e(c/8)` in a theta transformation law should be the central
+    charge of the lattice's discriminant braiding. The genus-`g` theta multiplier gives the Weil
+    representation on `ℂ[A]^{⊗g}` (S73 H3).
+  - *Products.* Non-cyclic groups of even order (`ℤ/2 × ℤ/2` with its four forms, `D₄`'s
+    discriminant) need a cocycle mixing the factors. This is the rest of open item 1.
+  - *The parity.* In the cyclic family at `n = 2`, `ζ = q(1)`. Super vector spaces are `ζ = −1`,
+    so `ε = ζ² = 1` and the associator is trivial. The semion is `ζ = i`, so `ε = −1`. The sign
+    `ε = ζ^n` carries the whole obstruction of 1.84 (`sq_self`).
 
 ## 2. Index of earlier key facts
 

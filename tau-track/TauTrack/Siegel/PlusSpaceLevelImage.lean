@@ -861,7 +861,12 @@ theorem differentiableAt_thetaIndex [NeZero N] (μ : ℤ) (p : ℂ × ℂ) (hp :
 
 /-- **The quadratic Gauss sum** `Σ_{μ mod 2N} e(μ²/4N) = (1 + i)√N`, read off from Shimura's theta
 multiplier `j(γ, z) = ε_d⁻¹ (c/d) √(cz + d)` at `γ = (−1 0; 4N −1)` and `τ = i`
-(`cpow_eq_gauss4N_mul_thetaAutomorphy`, TauCeti's `thetaAutomorphy_eq_of_mem_Gamma0`). -/
+(`cpow_eq_gauss4N_mul_thetaAutomorphy`, TauCeti's `thetaAutomorphy_eq_of_mem_Gamma0`).
+
+TauCeti evaluates the same sum by the theta route of Landsberg and Schaar
+(`TauCeti.sum_range_two_mul_cexp_two_pi_I_sq_div_four_mul`), at our pin since 2 Dec 2026, as the
+Gauss sum of the rank-one lattice `⟨2N⟩` in its proof of Milgram's formula; this lemma reaches it
+through Shimura's multiplier instead. `Braiding/RankOneSiegel.lean` identifies the two. -/
 theorem gauss4N_one [NeZero N] : gauss4N N 1 = (1 + I) * (√(N : ℝ) : ℂ) := by
   have h : (-1 : ℤ) * (-1) - 4 * N * 0 = 1 := by ring
   have hI : (0 : ℝ) < I.im := by simp
