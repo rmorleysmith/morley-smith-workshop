@@ -7837,6 +7837,34 @@ Done in Lean: all of the above, named in STRUCTURES 1.62.
 56. **Count and examples.** `le_natCard_H1_of_independent`: the map `(A, B) ↦ [A c₁ + B c₂]` from `(ℤ/ℓ)²` is injective
     because a coboundary vanishes on `T` where `ψ = 1`. `natCard_H1_five_four_nine`: `le_antisymm` with §3h's bound; `F₀ =
     ℚ(ζ)` inside `Ω`, `t = (zeta_spec 13 ℚ F₀).toInteger`, `S`-integrality of `5` by `natCast_notMem_asIdeal_rat`.
+57. **Local `ℓ`-th powers by norms** (`KummerLine.lean`, `eq_of_norm_pow_sub_one_lt`). `Vˡ − 1 = ∏_{μ} (V − μ)`
+    (`pow_sub_pow_eq_prod_sub_mul`) and `‖Vˡ − 1‖ < ‖1 − ζ‖ˡ` give a root `μ = ζⁱ` with `‖V − μ‖ < ‖1 − ζ‖`, so `‖V‖ = 1`.
+    `h` fixes `Vˡ`, so `hV = ζʲ V`; `h` fixes `μ` and keeps norms, so `‖(ζʲ − 1)V‖ < ‖1 − ζ‖`; `‖1 − ζʲ‖ = ‖1 − ζ‖` for
+    `ℓ ∤ j` (`norm_one_sub_pow_eq`), so `j = 0`. The bound: `‖ℓ‖ = ‖1 − ζ‖^{ℓ−1}` from `∏ (1 − ζᵏ) = ℓ`
+    (`prod_pow_sub_one_eq_order`), so `‖ℓ (1 − ζ)²‖ = ‖1 − ζ‖^{ℓ+1}` and `‖ℓ²‖ = ‖1 − ζ‖^{2ℓ−2}`, both `< ‖1 − ζ‖ˡ` for
+    `ℓ ≥ 3` (`norm_sub_one_lt_of_eq`).
+58. **Lists modulo `ℓ²`** (`lAdd`, `lMul`, `lFold`, `lMulMod`, `lPow`, `lSparse`, `lKummer`). Evaluation `lEval a t =
+    Σ aᵢ tⁱ` is a ring map for each operation when `tⁿ = 1` and `m = 0` (`lEval_lMulMod`, `lEval_lPow` for `e < 2ᵏ`).
+    `kummerW_eq_prod_range'` reindexes `∏_{c ∈ (ℤ/ℓ)ˣ}` as `∏_{c=1}^{ℓ−1}` (`Finset.prod_nbij'`, `Units.mk0`), so
+    `lEval (lKummer …) t = kummerW … t`. The list identity read in `ℤ[X] ⧸ (Xˡ − 1, m)` and pulled back by
+    `Ideal.mem_span_pair` gives an integer polynomial `r`, evaluated by `eval₂ (Int.castRingHom _)` (not `aeval`: the
+    `ℤ`-algebra on `SeparableClosure` is not reducibly the default one).
+59. **Coboundary from the kernel** (`exists_eq_coboundary_of_ker`). If `ψ(δ) ≠ 1` for some `δ`, the cocycle trick
+    (`exists_eq_coboundary_of_eq_zero`, commutators lie in `ker χ`); if `ψ = 1`, `z` is additive and `z(gᵉ) = e z(g) = 0`.
+60. **Local vanishing** (`charLocalRes_eq_zero_of_congr`). `charLocalRes_mk_eq_zero_iff`, then (59) with
+    `χ = cycloCharMod ℚ ℓ ∘ sepClosureEmbMap τ` and `e = ℓ − 1` (`ZMod.units_pow_card_sub_one_eq_one`). On `ker χ`,
+    `n = sepClosureEmbMap τ d` fixes `F₀` (`mem_fixingSubgroup_iff_cycloCharMod`), and `τ (n V) = d (τ V)`
+    (`sepClosureEmbMap_commutes`); (57) in `ℚ_ℓˢ` with `algebraicExtensionNormedField`, `‖d x‖ = ‖x‖` by
+    `spectralNorm_eq_of_equiv` (pass the normalized norm with `@`: the completion's own `NormedField` wins instance
+    search), `‖ℓ‖ < 1` by `normalizedAbsoluteValue_natCast` and `natCastValuation_eq_zero_iff`.
+61. **The line** (`selmerH1_strictAtCond_eq_zmultiples`). `V = X₁ˣ X₂ g`: `kummerLog_mul_pow` and
+    `kummerLog_mul_natCast`; membership by (60) at `natGen v = ℓ` and `⊤` elsewhere; nonzero because a coboundary
+    vanishes on `ker ω`, so `X₁ˣ X₂` is fixed there and `W₁ˣ W₂` is an `ℓ`-th power in `𝓞 F₀`
+    (`exists_pow_eq_of_forall_fixed`), against independence; then `natCard_selmerH1_eq_of_mem`, `addOrderOf_eq_prime`,
+    `Nat.card_zmultiples`, `AddSubgroup.eq_of_le_of_card_ge`.
+62. **Examples** (`KummerLineData.lean`). `thirteen_line_lists` by one `decide +kernel` (2 s);
+    `sixtyOne_line_lists` from `sixtyOne_lKummer₁`, `sixtyOne_lKummer₂` (about 80 s each) and a final check.
+    `exists_kummerW_mul_pow_eq` at `t = ζ`, `push_cast; ring` for `169 = 13²`.
 - Pitfalls:
   - `obtain ⟨…⟩ := ribet_class_mem_selmerH1 …` needs about 300 000 heartbeats at `whnf`; `have h := …` is fast.
     A type mismatch inside a hypothesis lambda (`le_top` for `⊤ ≤ L v`) also surfaced as a `whnf` timeout at the
@@ -7899,4 +7927,9 @@ Done in Lean: all of the above, named in STRUCTURES 1.62.
   - `nsmul_eq_mul` does not fire on `ℓ • (x : CharMod ψ)`: prove `∀ x : κ, ℓ • x = 0` and apply it by defeq.
   - `rw [← h]` with `h : Nat.card … = 13` fails (the `13` also sits in `Fact (Nat.Prime 13)`): use `(…).trans h.le`.
   - `local instance` declares a global name: `factPrimeThirteen` already exists in `LocalOrder`; use a fresh name.
+  - A single `decide +kernel` over both `ℓ = 61` Kummer products "failed to reduce" after 3 minutes; split into stored
+    list equalities and `rw` them first.
+  - `X ^ 61` written with a literal exponent elaborates through `Monoid.npow`, while `exists_kummerClass`'s `X ^ ℓ` uses
+    the subtype's `Pow` on `SeparableClosure ℚ`; matching them at `61` unfolds the power and hits `maxRecDepth` (13 is
+    fine). Feed `exists_kummerClass` output to the generic theorem (variable `ℓ`) instead.
 

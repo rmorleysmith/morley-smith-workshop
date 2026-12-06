@@ -498,6 +498,54 @@ So for both examples `H¹(G_{ℚ,S}, κ(ω³))` is a line (§3h) and `H¹(G_{ℚ
 comes from the prime `q ∈ S`, `q ≠ ℓ`: it splits in the subfield cut out by `{±1, ±q}`, and the unit above it has a
 nonzero `ω⁴` projection.
 
+## 3j. Step 3 (d⁶): the Selmer line inside the plane. Done 6 Dec 2026
+
+`TauTrack/GaloisSelmer/KummerLine.lean` (generic) and `KummerLineData.lean` (data and examples); both build, axioms
+`propext`, `Classical.choice`, `Quot.sound`:
+
+- `selmerH1_strict_five_four_nine`: for any Kummer cocycles `c₁`, `c₂` of `W₁`, `W₂` (§3i), the Selmer group strict at
+  `13` is `⟨[3 c₁ + c₂]⟩`, and it has 13 elements;
+- `selmerH1_strict_eleven_four_fiftySeven`: the same at `61`, with `⟨[31 c₁ + c₂]⟩`;
+- `natCard_selmerH1_strict_five_four_nine`, `natCard_selmerH1_strict_eleven_four_fiftySeven`: `#Sel_strict = ℓ`, with no
+  hypothesis on a nonzero class (§3g needed one).
+
+"Strict" is `strictAtCond`: `0` at `ℓ`, everything elsewhere. The plane `H¹(G_{ℚ,S}, κ(ω⁻³))` meets it in a line, and the
+line is now named.
+
+- **(L1) The congruence.** `[x c₁ + c₂]` is the Kummer class of `V = X₁ˣ X₂ g`, `Vˡ = W₂ W₁ˣ gˡ`. With `g ≡ W(1)⁻¹`
+  modulo `ℓ` (`g = 3` for 13, `g = 25` for 61), `W₂ W₁ˣ gˡ = 1 + ℓ (1 − ζ)² β(ζ) + ℓ² r(ζ)` with `β` explicit and `r`
+  integral. Numerics (cross-checked by Kummer's logarithmic derivatives: `φ₄(1 + T) = −1/8 = (2⁴ − 1)B₄/4` and
+  `x = −φ₄(P₂)/φ₄(P₁)` modulo `ℓ`): only `x = 3` (13) and `x = 31` (61) make `W₂ W₁ˣ` a local `ℓ`-th power.
+- **(L2) Kernel check.** The products are computed on lists of residues modulo `ℓ²` and `ζˡ − 1`
+  (`lMulMod`, `lPow`, `lKummer`); evaluation lemmas (`lEval_lKummer`, `kummerW_eq_prod_range'`) turn the list identity
+  into the ring identity in any ring with `tˡ = 1`, `ℓ² = 0` (`kummerW_mul_pow_eq_of_lists`), and then over
+  `ℤ[X] ⧸ (Xˡ − 1, ℓ²)` into an identity with an integer polynomial `r` (`exists_kummerW_mul_pow_eq`). The `ℓ = 13`
+  check takes 2 s; the `ℓ = 61` check is split into its two Kummer products (about 80 s each).
+- **(L3) Local `ℓ`-th powers by norms** (`eq_of_norm_pow_sub_one_lt`). In an ultrametric field with a primitive `ℓ`-th
+  root `ζ`, a norm-preserving automorphism `h` fixing `ζ` and `Vˡ`, with `‖Vˡ − 1‖ < ‖1 − ζ‖ˡ`, fixes `V`. Since
+  `Vˡ − 1 = ∏ (V − ζⁱ)`, some `ζⁱ` is within `‖1 − ζ‖` of `V`; `h` fixes `ζⁱ` and keeps distances, so `hV = ζʲ V` is
+  as close, and `‖1 − ζʲ‖ < ‖1 − ζ‖` forces `ℓ ∣ j`. No Hensel lemma. The bound comes from
+  `‖ℓ‖ = ‖1 − ζ‖^{ℓ−1}` (`norm_natCast_eq_norm_one_sub_pow`) and `ℓ ≥ 3` (`norm_sub_one_lt_of_eq`).
+- **(L4) The spectral norm on `ℚ_ℓˢ`.** TauCeti's `algebraicExtensionNormedField`: ultrametric, Galois-invariant
+  (`spectralNorm_eq_of_equiv`), `‖ℓ‖ < 1` from the normalized valuation of `ℓ` (`norm_natCast_lt_one_sepClosure`), and
+  integer polynomials in roots of unity have norm `≤ 1` (`norm_eval₂_int_le_one`, `norm_lEval_le_one`).
+- **(L5) From `ker ω` to `G_{ℚ_ℓ}`** (`exists_eq_coboundary_of_ker`). A cocycle that vanishes on the kernel of a
+  character to a commutative group of exponent `e`, `e ≠ 0` in `κ`, is a coboundary: §3h's cocycle trick when `ψ ≠ 1`,
+  and `e · z = 0` when `ψ = 1`. Here `e = ℓ − 1` and the character is `ω` through the decomposition map
+  (`charLocalRes_eq_zero_of_congr`).
+- **(L6) The line** (`selmerH1_strictAtCond_eq_zmultiples`). `[x c₁ + c₂]` is in `Sel_strict` by (L5), nonzero by the
+  independence of §3i (a coboundary would make `W₁ˣ W₂` an `ℓ`-th power, `ℓ ∣ 1`), so `#Sel_strict = ℓ` by §3g's bound and
+  `Sel_strict = ⟨[x c₁ + c₂]⟩` by counting.
+
+So for both examples the Selmer group strict at `ℓ` is the explicit line `⟨[x c₁ + c₂]⟩`. Two consequences, not
+separately stated in Lean:
+
+- §3h puts the Ribet class of the `ω⁻³` twist into this Selmer group (given `ρ` and an ordinary line at `ℓ`), with the
+  coefficient character `ā/d̄ = ω^{ℓ−4}`, to which §3i and §3j apply. So that class is a nonzero multiple of
+  `[x c₁ + c₂]`: the class built from the lattice walk is the Kummer class of `W₂ W₁ˣ`.
+- `c₁` is independent of the line (§3i), so the class of the cyclotomic unit `1 + ζ` is not locally trivial at `ℓ`, and
+  relaxing the condition at `ℓ` adds exactly its direction.
+
 ## 4. Still open in step 3
 
 - **(b′) The `χ̄⁻³` class at `q`.** Settled in §3a: locally trivial iff unramified (Lean), and ramified (from cited FL and
@@ -521,7 +569,9 @@ nonzero `ω⁴` projection.
   open:
   - the local orders are done (§3f), and the Selmer orders (lines, `#Sel = ℓ`) by Herbrand plus the index bound (§3g).
     The full `H¹(G_{ℚ,S}, k(ψ))` is a line for `ω³` (§3h, proved) and a plane for `ω⁻³` (§3i, proved: `≤ ℓ²` from
-    §3h, `≥ ℓ²` by two Kummer classes of `S`-units). The PaperLib leads recorded on 5 Dec 2026 (the Kummer count
+    §3h, `≥ ℓ²` by two Kummer classes of `S`-units). Inside the plane the Selmer group strict at `ℓ` is the explicit line
+    `⟨[x c₁ + c₂]⟩`, `x = 3` (13) and `x = 31` (61), of order `ℓ` with no hypothesis on a nonzero class (§3j, proved).
+    The PaperLib leads recorded on 5 Dec 2026 (the Kummer count
     `KummerSelmerCard.lean`, the abstract Greenberg–Wiles formula in `Iwasawa/PoitouTatePairing.lean`, Poitou–Tate as
     hypotheses) were not needed; they are in `docs/PAPERLIB-SCAN-2026-12-05.md`.
   - the local condition at `ℓ` for the `χ̄³` class (§4 (c)).

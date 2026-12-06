@@ -1451,6 +1451,11 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     reduction. So `H¹(G_{ℚ,S}, k(ω⁻³))` is a plane for both examples: one dimension from the cyclotomic units, one from
     the prime `q` (S74 §3i). The `ω³` side is a line and the `ω⁻³` side a plane, and the difference is the one prime `q`
     with `q⁴ ≡ 1`.
+  - Inside the plane the strict condition at `ℓ` picks one line, and it can be named: `[x c₁ + c₂]` with `W₂ W₁ˣ`
+    congruent to an `ℓ`-th power modulo `ℓ λ²`, `x = 3` for 13 and `x = 31` for 61. Its local triviality is a statement
+    about norms: an automorphism that fixes `ζ` and keeps distances cannot move an `ℓ`-th root of a unit that lies within
+    `‖1 − ζ‖ˡ` of `1`. So the plane is the strict line plus the direction of the cyclotomic unit `1 + ζ`, which is what
+    relaxing the condition at `ℓ` adds (S74 §3j).
 - **Classical link.** The passage from a non-split extension to `H¹` and the unramified condition away from `ℓN` are
   Ribet (1976) and standard since `[memory]`; see Bellaïche–Chenevier (2009) for higher rank. A link that reached a
   classical result: the Frobenius criterion plus FL and Herbrand gives the necessity half of Billerey–Menares' Theorem 1
@@ -1466,7 +1471,11 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   (Tate's global Euler characteristic with `H² = 0`) this way. The plane is Kummer theory over `ℚ(μ_ℓ)` with the
   `ω`-eigenspace decomposition of the `S`-units mod `ℓ`-th powers (Washington §6, §10 `[memory]`); Tate's global Euler
   characteristic predicts `dim H¹(G_{ℚ,S}, k(ω⁻³)) = 1 + dim H²`, and our link reaches the value `2` from explicit units and
-  the local count, with no Poitou–Tate.
+  the local count, with no Poitou–Tate. The strict line is Kummer's and Hilbert's condition for a unit of `ℚ(μ_ℓ)` to be
+  a local `ℓ`-th power at `λ`: congruent to an `ℓ`-th power modulo `λ^{ℓ+1}` (Hilbert's *Zahlbericht*, on primary and
+  hyperprimary numbers `[memory]`), with `x` read off Kummer's logarithmic derivatives (`φ₄(1 + T) = (2⁴ − 1)B₄/4`). Our
+  link reaches the sufficiency half of that criterion by a norm argument on TauCeti's spectral norm, with no Hensel
+  lemma.
 - **Could parallel.**
   - The same reading for the `GSp₄` walks (1.45–1.48): the off-diagonal block of a non-split Klingen or Siegel lattice
     should be a cocycle with values in `Hom` between the Levi blocks. That is the shape of the genus-two Selmer classes of
