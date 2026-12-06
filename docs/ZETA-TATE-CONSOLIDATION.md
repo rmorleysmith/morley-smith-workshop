@@ -1,18 +1,19 @@
 # S75: zeta, positivity and Tate, consolidated
 
 ROADMAP row S75. Input: `docs/GEMINI-ZETA-TATE-NOTE-2026-12-06.md` (the note), a suggestion list from a partial read
-of the repository by another AI model. This account records what the files say about each claim of the note, then the
-work done on tasks T1–T4 and the plan for T5. Afternoon of 6 Dec, at the owner's request: the class-level Galois
-step for `E_i × E_i` (§6.4, a61e875), the point-3 remainders of T1 (§9, 54478ef), and the search that found E1 proved
-in PaperLib (§7.1). Later on 6 Dec (§7.4, 605c7d7): T5 built on the Witt families, with E1 for `ζ` as a named input and
-the Riemann hypothesis only as a hypothesis (the owner keeps Alpöge's proof out of the chain for now). Then (§7.5):
-route B′ makes E1 a theorem on our pin, for `ζ` and for `ζ_K`, from TauCeti's unconditional Riesz formula. Evening
-(§7.6): PaperLib's archimedean form derived from ours, so E1 in PaperLib's shape (`ZetaExplicitFormula`) is a theorem;
-then the same for `ζ_K` of every number field (§7.7, `DedekindExplicitFormula`), for every primitive Dirichlet
-character `χ ≠ 1`, real or complex (§7.8, `DirichletExplicitFormula`), and for every character `χ ≠ 1` of the ideal
-class group of a number field (§7.9, `HeckeClassExplicitFormula`). Night (§7.10): every primitive ray class character
-`ψ ≠ 1`, ramified ones included, with the functional equation built ourselves from Hecke's theta inversion
-(`exists_rayClassExplicitFormula`).
+of the repository by another AI model. §0–§2 record what the files say about each claim of the note; the rest is the
+work, all on 6 Dec 2026, in `tau-track/TauTrack/S75/` and `Hub/`, with standard axioms throughout.
+
+- **T1–T4** (§3–§6, §9). The arithmetic zeta function from Witt vectors of point counts; local Weil RH for every
+  `λᵏ(n·H¹)`; one parameterised Tate pole; the ℓ-adic realisation of `NS(E_i × E_i)`, so the class-level Galois step
+  is a theorem (§6.4); singular fibres and `LG(N, 2N)` over every finite field (§9).
+- **T5, Weil's explicit formula** (§7). Unconditional, for `ζ`, `ζ_K`, primitive Dirichlet `L`-functions, class group
+  characters and primitive ray class characters, in two forms: route B′ from TauCeti's Riesz formula (§7.5), and
+  PaperLib's shape (§7.6–§7.10). Positivity in each case from the matching Riemann hypothesis, taken as a hypothesis
+  only; Alpöge's proof is kept out of the chain at the owner's request. The table at the head of §7 lists the theorems.
+- **Ramified Hecke characters** (§7.10). The functional equation built ourselves from Hecke's theta inversion, at
+  the owner's request, and checked against Mathlib's Dirichlet root number at `K = ℚ`.
+- **Open** (§8): proposals awaiting the owner's choice.
 
 ## 0. How the claims were checked (6 Dec 2026)
 
@@ -247,7 +248,19 @@ Classical: Tate modules and `End(E) ⊗ ℤ_ℓ ↪ End(T_ℓ E)` (Silverman *AE
 
 ## 7. T5: Weil's explicit formula and positivity (built, §7.4–§7.10)
 
-Built (§7.4–§7.7). `docs/WEIL-POSITIVITY-NOTES.md` was read, not edited.
+`docs/WEIL-POSITIVITY-NOTES.md` was read, not edited. What is proved, by `L`-function (files in `S75/`):
+
+| `L`-function | Route B′ (§7.5) | PaperLib's shape | Positivity, hypothesis | § | Commits |
+|---|---|---|---|---|---|
+| `ζ` | `zeta_rieszWeil` | `zetaExplicitFormula` | `weil_positivity_of_riemannHypothesis` (RH) | 7.5, 7.6 | 22f337c, b83ae49 |
+| `ζ_K`, any `K` | `dedekind_rieszWeil` | `dedekindExplicitFormula` | `dedekind_weil_positivity_paperLib` (ERH) | 7.5, 7.7 | 22f337c, 6469f1f |
+| `L(s, χ)`, primitive `χ ≠ 1` | `dirichlet_rieszWeil` | `dirichletExplicitFormula` | `dirichlet_weil_positivity_paperLib` (GRH for `χ`) | 7.8 | 0f4a78d |
+| class group `χ ≠ 1` | `hecke_rieszWeil` | `heckeClassExplicitFormula` | `hecke_weil_positivity_paperLib` (`HeckeGRH`) | 7.9 | 7889920 |
+| ray class `ψ ≠ 1` | `IsRayCompletion.rieszWeil` | `exists_rayClassExplicitFormula` | `rayClass_weil_positivity` (`HeckeGRH`) | 7.10 | 5fecd89 … 3eb2122 |
+| `ℙⁿ`, `LG(N, 2N)` | from `ζ` | `cellular_explicitFormula`, `lagrangian_explicitFormula` | from RH | 7.4, 7.6 | 605c7d7, b83ae49 |
+
+The history of the strand: §7.1–§7.3 (what exists, stages, paths through our framework), then §7.4–§7.10 in the
+order built.
 
 ### 7.1 What exists (listed 6 Dec 2026)
 
@@ -921,19 +934,15 @@ the Hecke `L`-functions of CM elliptic curves such as `L(E_i, s)` would be insta
 
 ## 8. Open items and questions for the owner
 
-1. T5: E1 is proved in PaperLib (§7.1). The owner chose C (cite and build), after the check of §7.3: no own
-   shortcut to E1; the framework's directions are §7.3 (a)–(d). (a) and (b) are built (§7.4), with RH as a hypothesis.
-   Route B′ (§7.5) makes E1 a theorem on our pin, for `ζ` and `ζ_K`, in its own archimedean form; positivity now needs
-   only RH (resp. ERH). PaperLib's archimedean form follows from ours (§7.6), so `ZetaExplicitFormula` is a theorem
-   (`zetaExplicitFormula`), and the same for `ζ_K` of every number field (§7.7, `dedekindExplicitFormula`) and for
-   `L(s, χ)`, `χ ≠ 1` primitive, real or complex (§7.8, `dirichletExplicitFormula`; GRH for `χ` a hypothesis in
-   positivity), and for every character `χ ≠ 1` of the ideal class group of a number field (§7.9,
-   `heckeClassExplicitFormula`; GRH for `χ` a hypothesis in positivity), and for every primitive ray class
-   character `ψ ≠ 1`, ramified ones included (§7.10, `exists_rayClassExplicitFormula`; the functional equation built
-   ourselves from Hecke's theta inversion, the owner's choice; `W(ψ)` checked against Mathlib's Dirichlet root
-   number at `K = ℚ`). Proposals awaiting the owner's choice: `ζ(E, s)` (§7.3 (c)), the converse (§7.3 (d)), and
-   non-zero infinity type for §7.10 (CM elliptic curves).
-2. §6.4: done for `E_i × E_i` (a61e875). `E_ρ × E_ρ` needs a `ℤ[ρ]` CM action on `y² = x³ + 1` (§6.4).
+1. T5 is done: E1 in both forms for every `L`-function of the table at the head of §7. The path there: E1 found in
+   PaperLib (§7.1); the owner chose C, cite and build (§7.3); then our own route B′ (§7.5) and PaperLib's archimedean
+   form derived from ours (§7.6–§7.10), so E1 is no longer a cited input. Proposals awaiting the owner's choice:
+   - `ζ(E, s)` (§7.3 (c));
+   - the converse, Bombieri's direction (§7.3 (d));
+   - non-zero infinity type for §7.10, after which the Hecke `L`-functions of CM elliptic curves are instances;
+   - `W(ψ) = 1` for quadratic `ψ` (§7.10).
+2. §6.4: done for `E_i × E_i` (a61e875). Proposal: `E_ρ × E_ρ`, which needs a `ℤ[ρ]` CM action on `y² = x³ + 1`
+   (§6.4).
 3. T1 remainders: done (§9, 54478ef).
 4. `docs/REVIEW-2026-12-04.md` still lists F7 as open (§3.3); this account records the fix. Whether to annotate the
    review is the owner's call.
