@@ -632,6 +632,22 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   involutions) shows up as band degeneracies or symmetry-protected crossings in the hyperbolic
   band structure of the `{8, 8}` lattice is open to us.
 
+### A33. Ten spin structures on the Bolza surface, none with a zero mode (S73 §8.22, 6 Dec 2026)
+
+- **Mathematics** (`[Lean]`, `S73/BolzaTheta.lean`). At the period matrix `Ω` of Bolza's curve
+  the ten even theta constants `θ[a; b](Ω)` are non-zero. Each is a sum of two products of
+  genus-one thetas at `2√−2` and `(4 + 2√−2)/3`. Numerically (`[script]`) `|θ|` takes two values,
+  on six and on four characteristics: the orbits of the symmetry group `GL₂(𝔽₃)`.
+- **Physics** (`[memory]`). On a genus-`g` worldsheet a theta characteristic is a spin structure:
+  `2^{2g}` of them, `2^{g−1}(2^g + 1)` even (ten in genus two). The partition function of a chiral
+  fermion with even spin structure `δ` is `θ[δ](Ω)` times a factor independent of `δ`
+  (Alvarez-Gaumé, Moore, Vafa 1986); it vanishes exactly when `δ` carries a holomorphic zero mode
+  (Riemann's vanishing theorem). D'Hoker–Phong's genus-two superstring measure (2002) has
+  denominator `Ψ₁₀ = ∏ θ[δ]²`, which is `−2¹⁴ χ₁₀`. Here, on the Bolza surface, no even spin
+  structure has a zero mode, and `GL₂(𝔽₃)` sorts the ten into two classes of equal `|Z|`.
+- **Later.** The D'Hoker–Phong chiral measure (`θ[δ]⁴ Ξ₆[δ]/Ψ₁₀`) evaluated at this point of
+  largest symmetry, where the sum over spin structures is known to vanish.
+
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
 ### B1. The two heterotic strings, Δ and 691

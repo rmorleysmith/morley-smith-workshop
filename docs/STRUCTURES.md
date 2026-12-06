@@ -2166,7 +2166,31 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     its trace `(−1)ⁿ` is the quadratic character of the tower; to be compared with the sign
     `(−1)^F` of S49 on the degenerate fibre.
 
-### 1.72 The stabiliser of Bolza's `Ω` is `GL₂(𝔽₃)`, by reduction at a split prime (6 Dec 2026)
+### 1.72 The explicit formula on Witt families; Weil's criterion over 𝔽_p in point counts (6 Dec 2026)
+
+- **Status.** Lean for the function-field part, standard axioms: `S75/WeilPencil.lean`. The rest is a check against
+  PaperLib's `IsSelbergClass.weilExplicitFormula` (account `docs/ZETA-TATE-CONSOLIDATION.md` §7.3).
+- **Statement.**
+  - The generalised von Mangoldt function of an arithmetic zeta is its ghost map weighted by `log p`:
+    `Λ(pⁿ) = log p · w_n(x_p)`, which is `log p · #X(𝔽_{pⁿ})` for a scheme. PaperLib's Euler-product axioms are the
+    condition that `F` comes from a Witt family.
+  - The prime side is additive in the Witt family, and the Tate twist `[p^j]` is the test-function twist `u ↦ u·e^{jx}`.
+    So the explicit formula of a cellular scheme follows from that of `ζ`, and Poincaré duality `n_{d−j} = n_j` is its
+    symmetry `u(x) ↔ u(−x)`.
+  - Over `𝔽_p`, the Frobenius pencil is the Toeplitz form `p^{min(i,j)} t_{|i−j|}`, `t_d = p^d + 1 − #E(𝔽_{p^d})`.
+    RH for `E mod p` holds iff that form is positive semidefinite (`weil_countToeplitz_nonneg_iff`), and it is
+    (`countToeplitz_nonneg`).
+- **Classical link.** Weil (1952): the explicit formula and the criterion over number fields and function fields alike.
+  Carathéodory–Toeplitz for positive Toeplitz forms. Bombieri (2000) for the converse. Our links reach Weil's criterion
+  over `𝔽_p` (through the Siegel-index pencil and T1's ghost components) and Poincaré duality.
+- **Could parallel.**
+  - *The parity*: the explicit formula is a supertrace (Lefschetz signs in `[1] + [p] − y_p`), and positivity holds for
+    each weight piece with its sign removed: `(−1)^F` of S49.
+  - *The central object*: for `L(H²/ℚ(i))` by ideals, the Witt family's ghost components are traces of Frobenius on
+    `H²`, so its explicit formula has the `H²` point counts as prime side.
+  - *RH certified*: with Alpöge's RH, Weil positivity for `ζ` and for every cellular scheme is unconditional.
+
+### 1.73 The stabiliser of Bolza's `Ω` is `GL₂(𝔽₃)`, by reduction at a split prime (6 Dec 2026)
 
 - **Status.** Lean, standard axioms. `S73/BolzaStabiliser.lean` (S73-PLAN §8.21): `K`,
   `mul_H₂_iff`, `unitaryH₂`, `redP`, `redPbar`, `redPbar_star`, `reduce`, `reduce_injective`,
@@ -2193,29 +2217,32 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *Centralisers*: the stabiliser is the centraliser of `√−2`, as `End` of a CM abelian variety
     is the centraliser of its CM field.
 
-### 1.72 The explicit formula on Witt families; Weil's criterion over 𝔽_p in point counts (6 Dec 2026)
+### 1.74 Theta constants at Bolza's `Ω`: the split and ten non-vanishings (6 Dec 2026)
 
-- **Status.** Lean for the function-field part, standard axioms: `S75/WeilPencil.lean`. The rest is a check against
-  PaperLib's `IsSelbergClass.weilExplicitFormula` (account `docs/ZETA-TATE-CONSOLIDATION.md` §7.3).
+- **Status.** Lean, standard axioms. `S73/BolzaTheta.lean` (S73-PLAN §8.22): `Θ`,
+  `Θ_eq_jacobiTheta₂`, `norm_Θ_sub_core_le`, `θ₂`, `splitEquiv`, `θ₂_split`, `θ₂_swap`, `qB_le`,
+  `qB_ge`, `norm_θ₂_sub_one_lt`, `θ₂_ne_zero₀₀`, `θ₂_ne_zero₁₁`, `θ₂_ne_zero₁₀`, `θ₂_ne_zero₀₁`,
+  `evenChar`, `exists_evenChar_iff`, `θ₂_evenChar_ne_zero`, `thetaChi10_ne_zero`, `θ₂_zero_Ω`,
+  `θ₂_zero_eq_siegelTheta`, `siegelTheta_intLattice_Ω_ne_zero`.
 - **Statement.**
-  - The generalised von Mangoldt function of an arithmetic zeta is its ghost map weighted by `log p`:
-    `Λ(pⁿ) = log p · w_n(x_p)`, which is `log p · #X(𝔽_{pⁿ})` for a scheme. PaperLib's Euler-product axioms are the
-    condition that `F` comes from a Witt family.
-  - The prime side is additive in the Witt family, and the Tate twist `[p^j]` is the test-function twist `u ↦ u·e^{jx}`.
-    So the explicit formula of a cellular scheme follows from that of `ζ`, and Poincaré duality `n_{d−j} = n_j` is its
-    symmetry `u(x) ↔ u(−x)`.
-  - Over `𝔽_p`, the Frobenius pencil is the Toeplitz form `p^{min(i,j)} t_{|i−j|}`, `t_d = p^d + 1 − #E(𝔽_{p^d})`.
-    RH for `E mod p` holds iff that form is positive semidefinite (`weil_countToeplitz_nonneg_iff`), and it is
-    (`countToeplitz_nonneg`).
-- **Classical link.** Weil (1952): the explicit formula and the criterion over number fields and function fields alike.
-  Carathéodory–Toeplitz for positive Toeplitz forms. Bombieri (2000) for the converse. Our links reach Weil's criterion
-  over `𝔽_p` (through the Siegel-index pencil and T1's ghost components) and Poincaré duality.
+  - At `Ω = [[α, β], [β, α]]` with `Im(α ± β) > 0`, for every real characteristic,
+    `θ[a; b](Ω) = Θ[c₁; d₁](τ₁) Θ[c₂; d₂](τ₂) + Θ[c₁ + ½; d₁](τ₁) Θ[c₂ + ½; d₂](τ₂)`, where
+    `τ₁ = 2(α + β)`, `τ₂ = 2(α − β)`, `c₁, c₂ = (a₁ ± a₂)/4` and `d₁, d₂ = (b₁ ± b₂)/2`.
+  - At Bolza's `Ω` the ten even theta constants are non-zero; `‖θ[0; b](Ω) − 1‖ < 1/2` for every
+    real `b`; and `−2⁻¹⁴ ∏ θ_m(Ω)² ≠ 0`.
+  - `θ₀₀(Ω) = θ(2√−2) θ((4 + 2√−2)/3) + θ₂(2√−2) θ₂((4 + 2√−2)/3)`, and `θ[0; 0]` is the
+    degree-two theta series of the lattice `ℤ`.
+- **Classical link.** Igusa: `χ₁₀ = −2⁻¹⁴ ∏ θ_m²` `[memory]`, so this is a second proof route to
+  `χ₁₀(Ω) ≠ 0` (1.69). The split is the theta formula of the `(2, 2)`-isogeny from the Jacobian to
+  `E_{α+β} × E_{α−β}` on the Humbert surface `H₄` `[memory]`.
 - **Could parallel.**
-  - *The parity*: the explicit formula is a supertrace (Lefschetz signs in `[1] + [p] − y_p`), and positivity holds for
-    each weight piece with its sign removed: `(−1)^F` of S49.
-  - *The central object*: for `L(H²/ℚ(i))` by ideals, the Witt family's ghost components are traces of Frobenius on
-    `H²`, so its explicit formula has the `H²` point counts as prime side.
-  - *RH certified*: with Alpöge's RH, Weil positivity for `ζ` and for every cellular scheme is unconditional.
+  - *The split*: `siegelTheta_fromBlocks` says theta sees diagonal blocks; `θ₂_split` is its
+    index-two form. An off-diagonal `β` becomes diagonal on the sublattice `u ≡ v (mod 2)`, at the
+    cost of a second product from the odd coset.
+  - *The parity*: the ten even characteristics are the even spin structures. `|θ_m(Ω)|` takes two
+    values, on six and four characteristics `[script]`, the orbits of `GL₂(𝔽₃)` (1.73).
+  - *Four curves*: the Jacobian splits onto `E_{α+β} × E_{α−β}`, both `E_{√−2}`; compare the four
+    curves on `E_i × E_i`.
 
 ## 2. Index of earlier key facts
 

@@ -2602,6 +2602,104 @@ list. The coefficient identities of `commute_Ws_of_fixed` were solved by sympy a
 **Next (proposal, not agreed).**
 - Theta constants at `Ω` in Lean, for one explicit non-zero theta value (§8.20's second proposal);
   `Stab(Ω)` permutes the ten even characteristics, which may fix the value up to an eighth root.
+  Taken on 6 Dec 2026: §8.22.
 - `m = 5, 6, 7, 15` over `ℤ[√−m]` (§8.20's third proposal).
 - The action of `Stab(Ω)` on the six branch points (the vertices of the octahedron, point
   stabiliser `C₄` in `S₄`), read from its action on `H^{1,0}` as in §8.20's `ζ₈, ζ₈³` check.
+
+### 8.22 Theta constants at `Ω`: the ten even ones are non-zero (6 Dec 2026)
+
+The owner chose on 6 Dec 2026 a theta value at `Ω` (the first proposal of §8.21).
+
+**Scan (6 Dec 2026, listed).**
+- octo (Mathlib, local): `jacobiTheta`, `jacobiTheta₂`, `jacobiTheta₂_term`,
+  `hasSum_jacobiTheta₂_term`, `summable_jacobiTheta₂_term_iff`, `norm_jacobiTheta_sub_one_le`;
+  `HasSum.sum`, `HasSum.mul`, `summable_mul_of_summable_norm`, `HasSum.of_nat_of_neg_add_one`,
+  `Real.quadratic_le_exp_of_nonneg`, `Real.pi_gt_d4`. Genus one only: no theta with a matrix
+  argument.
+- TauCeti (grep `theta`, `Theta` under `TauCeti/`): `characteristicTheta` (genus one, level `k`,
+  `NumberTheory/ModularForms/JacobiTheta/Sections.lean`), `norm_jacobiTheta₂_sub_one_le` for real
+  `z`, theta sections; no genus-two theta constant.
+- Corpus: `Siegel/Theta.lean` (`siegelTheta L Z`, the degree-`n` theta series of a lattice;
+  `siegelTheta_fromBlocks`), used; `Siegel/PhiTenOne`, `PlusSpace*` are Jacobi forms. No theta
+  constant with characteristic.
+- PaperLib (`gh search code`): `SiegelThreefold/SiegelIgusaTheta.lean` and `SiegelThetaChar.lean`
+  treat the ten thetanullwerte as formal variables (`igusaChi10 = −2⁻¹⁴ ∏ θ_m²`, Riemann quartics,
+  the `Sp₄(𝔽₂)` action); `SiegelHumbertBase.lean` has Humbert surfaces. None of the three files has
+  an analytic theta series (no `cexp`, no `tsum`).
+
+**`S73/BolzaTheta.lean`.**
+- *Genus one.* `Θ c d τ = ∑_s exp(πiτ(s + c)² + 2πi(s + c)d)` for real `c, d`;
+  `Θ_eq_jacobiTheta₂`: it is `e^{πiτc² + 2πicd} jacobiTheta₂(cτ + d, τ)`; `norm_thTerm`: the terms
+  have absolute value `e^{−π Im τ (s + c)²}`; `Θ_add_one`. **`norm_Θ_sub_core_le`**: for
+  `0 ≤ c ≤ 1`, `‖Θ − t₀ − t₋₁‖ ≤ 2r/(1 − r)`, `r = e^{−π Im τ}`.
+- *Genus two.* `θ₂ a b Ω = ∑_{n ∈ ℤ²} exp(πi xᵀΩx + πi x·b)`, `x = n + a/2`, for real `a, b`.
+  **`θ₂_split`**: at `Ω = [[α, β], [β, α]]`,
+  `θ[a; b](Ω) = Θ[c₁; d₁](τ₁) Θ[c₂; d₂](τ₂) + Θ[c₁ + ½; d₁](τ₁) Θ[c₂ + ½; d₂](τ₂)`, where
+  `τ₁ = 2(α + β)`, `τ₂ = 2(α − β)`, `c₁, c₂ = (a₁ ± a₂)/4` and `d₁, d₂ = (b₁ ± b₂)/2`. The proof
+  cuts `ℤ²` by the parity of `n₁ + n₂` (`splitEquiv`). `θ₂_swap`: `x₁ ↔ x₂`.
+- *At Bolza's `Ω`.* `τ₁ = 2√−2`, `τ₂ = (4 + 2√−2)/3`, `Im τ₂ = y = 2√2/3`, `Im τ₁ = 3y`. Every
+  term has absolute value a power of `q = e^{−π√2/24}` (`norm_thTerm_τ₁`, `norm_thTerm_τ₂`).
+  **`qB_le : q ≤ 0.832`, `qB_ge : 0.81 ≤ q`**; the tails are `≤ 0.0003` at `τ₁` and `≤ 0.112` at
+  `τ₂`.
+- *The four cases* (leading term `ℓ`, then `‖θ − ℓ‖ < ‖ℓ‖`):
+  - `a = (0, 0)`, any real `b`: `ℓ = 1`, **`norm_θ₂_sub_one_lt`: `‖θ[0; b](Ω) − 1‖ < 1/2`**;
+  - `a = (1, 1)`, `b₁ = b₂`: `ℓ = 2e^{πiτ₂/4}`, `‖ℓ‖ = 2q⁴` (`θ₂_ne_zero₁₁`);
+  - `a = (1, 0)`, `b₁ = 0`: two equal leading products, `ℓ = 2e^{πi(τ₁ + τ₂)/16}`
+    (`lead₁₀`, `θ₂_ne_zero₁₀`);
+  - `a = (0, 1)`, `b₂ = 0`: by the swap (`θ₂_ne_zero₀₁`).
+- *The ten.* `evenChar` lists them; `exists_evenChar_iff` (by `decide`): exactly those with
+  `a₁b₁ + a₂b₂` even. **`θ₂_evenChar_ne_zero`** and **`thetaChi10_ne_zero`:
+  `−2⁻¹⁴ ∏ θ_m(Ω)² ≠ 0`.**
+- *Explicit.* **`θ₂_zero_Ω`: `θ₀₀(Ω) = θ(2√−2) θ((4 + 2√−2)/3) + θ₂(2√−2) θ₂((4 + 2√−2)/3)`**,
+  with Mathlib's `jacobiTheta` and `θ₂ = Θ[½; 0]`.
+- *Corpus link.* `intLattice = ℤ·1 ⊂ ℝ`; **`θ₂_zero_eq_siegelTheta`:
+  `θ[0; 0](Z) = siegelTheta ℤ Z`** for every `Z`, so `siegelTheta_intLattice_Ω_ne_zero`.
+
+**Script calibration** (`[script]`, mpmath at 30 digits, `|n| ≤ 14`).
+- The split agrees with the direct sum to `10⁻³⁰` for all ten characteristics.
+- `θ[00;00] = θ[00;10] = θ[00;01] = θ[10;01] = θ[01;10] ≈ 1.05142 + 0.08954 i` and
+  `θ[11;00] ≈ 0.68015 + 0.80678 i`: six of absolute value `1.05523`.
+  `θ[00;11] ≈ 0.84565 − 0.26878 i`, `θ[10;00] = θ[01;00] ≈ 0.78802 + 0.40791 i`,
+  `θ[11;11] ≈ 0.26878 + 0.84565 i`: four of absolute value `0.88734`.
+- `−2⁻¹⁴ ∏ θ_m² ≈ −4.43457·10⁻⁵ − 5.72496·10⁻⁶ i`, the value of §8.20.
+- `q = 0.831004…`; in every case `|θ − ℓ|/|ℓ| ≤ 0.31`.
+
+**Reading.**
+- *A second route to `χ₁₀(Ω) ≠ 0`.* §8.20 used lattices (no complex hyperbolic plane) and Igusa's
+  zero divisor. Here Igusa's product `χ₁₀ = −2⁻¹⁴ ∏ θ_m²` `[memory]` and ten explicit
+  non-vanishings. The two routes share only Igusa.
+- *Six and four.* For `M ∈ Stab(Ω)` the theta transformation formula gives
+  `θ[M·m](Ω) = (phase) · det(CΩ + D)^{1/2} θ[m](Ω)` `[memory]`, and `|det(CΩ + D)| = 1` because `M`
+  has finite order and `det(CZ + D)` is a cocycle. So `|θ_m(Ω)|` is constant on the orbits of
+  `GL₂(𝔽₃)` on even characteristics. Through `Sp₄(𝔽₂) ≅ S₆` these are the ten splittings of the
+  six branch points into two triples `[memory]`. `PGL₂(𝔽₃) ≅ S₄` rotates the octahedron with
+  vertices `0, ∞, ±1, ±i`; its orbits on splittings are the `4` pairs of opposite faces and the
+  `6` others `[hand]`. This matches the `6 + 4` of the script.
+- *Humbert.* The shape `[[α, β], [β, α]]` is the Humbert surface `H₄`. The map
+  `(u, v) = (z₁ + z₂, z₁ − z₂)` takes the Jacobian onto `E_{α+β} × E_{α−β}`, with `α + β = √−2` and
+  `α − β = (2 + √−2)/3`, both with CM by `ℤ[√−2]`. The split is the theta formula of this
+  `(2, 2)`-isogeny `[memory]`. It is the off-diagonal companion of `siegelTheta_fromBlocks`:
+  theta sees diagonal blocks, here on an index-two sublattice.
+- *Exact values.* `θ(2√−2)`, `θ₂(2√−2)` and the values at `(4 + 2√−2)/3` are CM values, products
+  of `Γ(1/8)Γ(3/8)`-type periods and algebraic numbers (Chowla–Selberg `[memory]`); not computed.
+
+**Links that reached classical results.**
+- Igusa's `χ₁₀ = −2⁻¹⁴ ∏ θ_m²` (Igusa 1962, 1964 `[memory]`), at Bolza's point, with all ten
+  factors proved non-zero.
+- The theta formula of a `(2, 2)`-split Jacobian on the Humbert surface `H₄` (Humbert 1899;
+  van der Geer, *Hilbert modular surfaces* IX `[memory]`).
+- Riemann's theta constants with characteristics and the ten even ones; Mathlib's `jacobiTheta`
+  and the corpus's `siegelTheta` meet at `θ₀₀(Ω)`.
+
+**Not done.**
+- The identification of `−2⁻¹⁴ ∏ θ_m²` with the corpus's `χ₁₀` (Igusa's theorem) is `[memory]`.
+  There is no theta transformation formula in Lean, so the `6 + 4` pattern and the equalities
+  `θ[00;00] = θ[00;10] = …` are `[script]`, with the orbit count `[hand]`.
+- Exact values (Chowla–Selberg) not attempted; the odd theta constants (which vanish) not stated.
+
+**Next (proposal, not agreed).**
+- The theta transformation formula on characteristics for the generators of `Stab(Ω)`, to prove
+  the `6 + 4` pattern and the equalities among the ten values.
+- `m = 5, 6, 7, 15` over `ℤ[√−m]` (§8.20's third proposal).
+- `Stab(Ω)` on the six branch points, read from `H^{1,0}` (§8.21's third proposal).

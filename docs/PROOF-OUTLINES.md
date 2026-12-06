@@ -7762,7 +7762,7 @@ Done in Lean: all of the above, named in STRUCTURES 1.69.
 
 ## S73 round 8: the stabiliser of `Ω` is `GL₂(𝔽₃)` (6 Dec 2026)
 
-`S73/BolzaStabiliser.lean`; S73-PLAN §8.21, STRUCTURES 1.72.
+`S73/BolzaStabiliser.lean`; S73-PLAN §8.21, STRUCTURES 1.73.
 
 1. **Unitary group.** `K = H₂⁻¹` by `ext; fin_cases; simp`, and `g H₂ gᴴ = H₂ ⟺ gᴴ K g = K` by
    `mul_eq_one_comm` twice (a one-sided inverse of a square matrix is two-sided). Units: `det g`
@@ -7799,7 +7799,37 @@ Done in Lean: all of the above, named in STRUCTURES 1.69.
    left inverse `gOf`, surjective by 5 and 7. `stabEquiv = unitaryEquivStab.symm.trans
    unitaryEquiv`, and `|GL₂(𝔽₃)| = (9 − 1)(9 − 3) = 48` by `Matrix.card_GL_field`.
 
-Done in Lean: all of the above, named in STRUCTURES 1.72.
+Done in Lean: all of the above, named in STRUCTURES 1.73.
+
+## S73 round 9: theta constants at `Ω` (6 Dec 2026)
+
+`S73/BolzaTheta.lean`; S73-PLAN §8.22, STRUCTURES 1.74.
+
+1. **Genus one.** `Θ` is `e^{πiτc² + 2πicd}` times Mathlib's `jacobiTheta₂(cτ + d, τ)` termwise
+   (`ring` in the exponent), so it converges for `Im τ > 0`. For absolute values write the exponent
+   as `(πX²)(iτ) + (2πXd)i` with `X` real and take real parts.
+2. **Tail.** For `0 ≤ c ≤ 1`: if `s ≥ 1` then `(s + c)² ≥ s`, and if `s ≤ −2` then
+   `(s + c)² ≥ −s − 1` (`nlinarith`). The majorant `tailMaj` sums to `2r/(1 − r)` by
+   `HasSum.of_nat_of_neg_add_one` and two geometric series without their first term. Remove
+   `s = 0, −1` with `hasSum_ite_eq`, then `HasSum.norm_le_of_bounded`.
+3. **Split.** `splitEquiv : ℤ² ⊕ ℤ² ≃ ℤ²`, `(s, t) ↦ (s + t, s − t)` and `(s + t + 1, s − t)`,
+   inverse by the parity of `n₁ + n₂` (`omega` handles `/ 2` and `% 2`). Then `Equiv.hasSum_iff`,
+   `HasSum.sum` over the two summands, and on each `HasSum.mul` of two genus-one series
+   (`summable_mul_of_summable_norm`); termwise `exp_add` and `ring` in `α, β, s, t, a, b`.
+4. **Numbers.** `q = e^{−πy/16}`, `y = 2√2/3`, and `e^{−πyx} = q^{16x}` (`Real.exp_natCast_mul`).
+   `q ≤ 0.832` from `eˣ ≥ 1 + x + x²/2` at `x = π√2/24 ≥ 0.1851` (`Real.pi_gt_d4`,
+   `1.4142² < 2`); `q ≥ 0.81` from `e^{−x} ≥ 1 − x`. Powers by `pow_le_pow_left₀` and `norm_num`
+   on `0.832ⁿ`.
+5. **Cases.** For each product, `‖XY − LM‖ ≤ e_X(m_M + e_Y) + m_L e_Y` with `L, M` the leading
+   terms (`1`, `0`, `2t₀`, `t₀` or `t₋₁`), then `linarith`. At `a = (1, 0)` the two leading
+   products agree (`lead₁₀`: `ring` in the exponent, since `d₁ + d₂ = 0`); `a = (0, 1)` follows by
+   `Equiv.prodComm`.
+6. **The ten.** `evenChar_injective` and `exists_evenChar_iff` by `decide`; `fin_cases` and
+   `simp [toR, evenChar]` for the hypotheses of the four cases.
+7. **Corpus.** `ℤ ≃ ℤ·1 ⊂ ℝ` with inverse `⌊·⌋` (`Int.floor_intCast`), `finTwoArrowEquiv`, and
+   `tr(G(x)Z) = xᵀZx` by `simp`, `ring`.
+
+Done in Lean: all of the above, named in STRUCTURES 1.74.
 
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
