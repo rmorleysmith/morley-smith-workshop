@@ -36,8 +36,10 @@ is the reduction `E mod p`, singular when `p ∣ Δ`. Its local zeta at a prime 
 
 At a bad prime the singular cubic `E mod p` over `𝔽_{pⁿ}` has `pⁿ + 1 − a_pⁿ` points (split
 node `a_p = 1`, non-split `a_p = −1`, cusp `a_p = 0`), so `ζ_E` is the zeta function of the scheme
-at every `p` and every `n`; only `n = 1` is proved here (`logDeriv_hasseWeilZeta_one`), since the
-counts over extensions of a singular fibre are not in the libraries.
+at every `p` and every `n`. Here only `n = 1` is proved at bad primes
+(`logDeriv_hasseWeilZeta_one`); every `n` is `S75/BadFibre.lean`
+(`logDeriv_hasseWeilZeta_pow`), from TauCeti's count of a singular cubic over a finite field
+(`SingularPointCount.lean`) and the splitting of the node polynomial up the tower `𝔽_p ⊂ 𝔽_{pⁿ}`.
 
 Classical: Hasse, Weil, Deuring (`ζ(E, s) = ζ(s)ζ(s − 1)/L(E, s)` and its CM instances), Serre
 (the zeta function of a scheme of finite type over `ℤ`). S75, task T1
