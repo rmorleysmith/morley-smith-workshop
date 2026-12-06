@@ -17,7 +17,8 @@ work, all on 6 Dec 2026, in `tau-track/TauTrack/S75/` and `Hub/`, with standard 
   formula, with Tate's multiplicity `rank NS = 4` as the coefficient of the polar term (§7.11). The Dirichlet, class
   group and ray class formulas as one formula; S42's Epstein class `L`-functions; Kuroda at the prime sides; the
   zeros of `ξ_{ℚ(ζ₁₂)}` as those of `ξ` and three Dirichlet `ξ(χ)` (§7.12). Hecke's theta inversion for an
-  imaginary quadratic field as the Weil `S` of the lattice `√2 · 𝓞_K` (§7.13).
+  imaginary quadratic field as the Weil `S` of the lattice `√2 · 𝓞_K` (§7.13). Hodge = Tate for `E_i × E_i` over
+  `ℚ(i)`, and S43's four curves read `ℓ`-adically, three over `ℚ` and one over `ℚ(i)` (§6.5).
 - **Consolidation** (§7.14). S42's Epstein completion of a class group `L`-function and §7.9's `ξ_χ` are one
   function, and their two functional equations are one: `W(χ) ξ_{χ⁻¹} = ξ_χ` for imaginary quadratic fields.
 - **Open** (§8): proposals awaiting the owner's choice.
@@ -252,6 +253,29 @@ isogeny, (ii) `[i]` on `y² = x³ − x`) is built in three files, standard axio
 
 Classical: Tate modules and `End(E) ⊗ ℤ_ℓ ↪ End(T_ℓ E)` (Silverman *AEC* III.7); Deuring (CM by `ℤ[i]`); Tate
 (1966) for the conjecture on `E × E` over finite fields.
+
+### 6.5 Link C2: Hodge = Tate over `ℚ(i)`, and the four curves `ℓ`-adically (6 Dec 2026, night; 155576f)
+
+`S75/TateGaussEtale.lean` joins §6.4 to S43's four curves, S52's Hodge classes and S62's pole over `ℚ(i)`.
+- `cycleClass_fixed_of_apply_eq`: an element of `Gal(L/F)` that fixes `ι` fixes the realisation of every class. Read
+  over `ℚ̄`, `Gal(ℚ̄/ℚ(i))`, the stabiliser of `ι`, fixes all of `NS`.
+- `tate_EiEi_gauss_etale`: **Hodge = Tate for `E_i × E_i` over `ℚ(i)`.** The classes with `Gal(ℚ̄/ℚ(i))`-fixed
+  realisation are all of `NS` (S62's `hodgeClasses hodgeI 1`). Their rank is the order of the pole of
+  `L(H²/ℚ(i), s) = L(H², s) L(H² ⊗ χ₋₄, s)` at `s = 2` (S62's `tate_EiEi_gauss`, there with the modelled action). It
+  equals the dimension of S52's rational Hodge classes (`finrank_rationalHodge_Ei_two_one`): `4 = 4 = 4`.
+- `conjClass_classGraphI`: `Γ_{−i} = 2[E × 0] + 2[0 × E] − Γ_i`, by computation. It is the unique solution of
+  `Γ_{−i} · (E × 0, 0 × E, Δ, Γ_i) = (1, 1, deg(1 + i), deg 2i) = (1, 1, 2, 4)` against S51's Gram matrix (determinant
+  `−4`).
+- `fourCurves_galoisAct`, `fourCurves_rat_etale`: **the four curves `ℓ`-adically.**
+  - Every `σ ∈ Gal(ℚ̄/ℚ)` fixes the realisations of `E × 0`, `0 × E` and `Δ`.
+  - An element moving `ι` sends the realisation of `Γ_i` to that of `Γ_{−i}`, which differs from it (injectivity of
+    `cl` on `NS`).
+  - So the base case reads three plus one. Three curves are defined over `ℚ` and give the pole of order 3
+    (`tate_EiEi_rat_etale`). The fourth is defined over `ℚ(i)` and completes the pole of order 4 there.
+
+Classical: for divisors on abelian varieties over number fields, Tate's conjecture is Faltings's theorem (1983)
+`[memory]`. Here it is the shape at the level of classes, with the `ℓ`-adic Galois action read off TauCeti's Tate
+module.
 
 ## 7. T5: Weil's explicit formula and positivity (built, §7.4–§7.10; link-ups from §7.11)
 
