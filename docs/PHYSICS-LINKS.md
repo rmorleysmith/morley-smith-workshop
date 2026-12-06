@@ -729,10 +729,15 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
     Milgram's formula the Gauss sum of `q` gives the chiral central charge mod 8.
   - `sq_self` is the reason the semion cannot be bosonised to a theory with trivial associator: its
     spin squared is the `F`-move.
+- **In Lean, same day** (`Braiding/Milgram.lean`, STRUCTURES 1.85).
+  - The Gauss sum `∑ R^{aa}` of a discriminant braiding is `√|A| · e(σ/8)`, from TauCeti's
+    Milgram, so the chiral central charge mod 8 is read off the braiding.
+  - `A₂` (level-one `SU(3)`) has Gauss sum `i√3`, so `c = 2`.
+  - The semion's twist is `e(q)` for TauCeti's `A₁` form (`semion_self`). Its Gauss sum is
+    `1 + i = √2 · e(1/8)`, so `c = 1`: level-one `SU(2)`, as for the `ν = 1/2` Laughlin state.
 - **Later.**
-  - Milgram as a central charge from TauCeti's `Milgram.lean`.
-  - `A₁` itself: our `twoBraiding` at `ζ = i` is the semion. Matching it to TauCeti's `A₁`
-    discriminant form (`typeAOneZModStandardIsometry`) needs the even-order bridge.
+  - Shimura's theta multiplier `(1 + i)√N` (`gauss4N_one`) as the central charge of `⟨2N⟩`.
+  - The anti-semion as `c = −1`, and the modular data `(S, T)` with `(ST)³ = e(c/8)S²`.
 
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 

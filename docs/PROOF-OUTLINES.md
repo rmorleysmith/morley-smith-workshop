@@ -8708,12 +8708,38 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
 11. **Discriminant bridge.**
     - `χ ∘ polar` is a bicharacter by `QuadraticMap.polar_add_left`/`_right`.
     - `polar_apply'` is `QuadraticMap.polar` unfolded, plus `toMul_sub`.
-    - `e(x)` is `QuotientAddGroup.lift` of `x ↦ exp(2πix)`; its kernel by
-      `Complex.exp_int_mul_two_pi_mul_I`.
+    - `e(x)` is TauCeti's `expCircle` (an `AddChar` of `ℚ/ℤ`), made a hom into `ℂˣ` by
+      `Units.mk0` with `norm_expCircle`; additivity is `AddChar.map_add_eq_mul`.
     - For `A₂`: `rw` cannot see through `(typeAStandardQuadraticModule 2).carrier = ZMod 3` at
       instance transparency. Name the map on `ZMod 3` (`a2Map`) and reach its value by
       `(typeAStandardQuadraticModule_quadratic_one 2).trans`. `norm_num at h` would rewrite the
       TauCeti value to `True` instead.
 
-Done in Lean: items 1–11, named in STRUCTURES 1.84.
+12. **Gauss sum = Milgram** (`gaussSum_eq_signature`).
+    - `gaussSum Q = ∑ q(a)` by definition, so `quadForm_eq_of_gaugeEquiv` makes it a gauge
+      invariant.
+    - If `q = e ∘ Q_M`, reindex `Multiplicative M ≃ M` (`Fintype.sum_equiv`) to TauCeti's
+      `M.gaussSum_eq_sum`.
+    - For a discriminant module, TauCeti's `IsNondegenerate.gaussSum_eq` gives
+      `√|M| · e(gaussSign/8)`, and
+      `gaussSign_discriminantQuadraticModule_eq_sigPos_sub_sigNeg` gives `gaussSign = t₊ − t₋`.
+13. **`Aₙ` and `A₂`.**
+    - The cyclic model is isometric to the discriminant module of the root lattice
+      (`typeADiscriminantQuadraticIsometry`), and isometries keep `gaussSign`.
+    - The root lattice is positive definite (`isPosDef_typeARootLattice`), so its signature is
+      `(rank, 0, 0)`, and the rank is `n` by the simple-root basis. This gives
+      `typeA_gaussSign`.
+    - For `A₂`: `|A| = 3` (`Nat.card_zmod`) and `toRatAddCircle 8 2 = 1/4`, so
+      `e(1/4) = i` (`expCircle_one_div_four`).
+    - The sums are matched as `finsum`s (`finsum_eq_of_bijective`), because the carrier has no
+      `Fintype` instance at instance transparency.
+14. **The semion is `A₁`.**
+    - `semion_self`: case `x = 0, 1` on `ZMod 2`. At `0`, `Q(0) = 0` (stated on the carrier, then
+      `rfl` across `ZMod 2`) and `e(0) = 1`. At `1`, `Q(1) = 1/4` and `e(1/4) = i = ζ¹`.
+    - `semion_gaussSum_eq`: reindex by `Equiv.sum_comp Multiplicative.ofAdd`, view it as a sum
+      over `Fin 2`, and use `Fin.sum_univ_two`; the exponents `0·0`, `1·1` are `change`d in.
+    - Milgram for `A₁` (`|A| = 2`, sign `1`) gives `√2 · e(1/8)`. Equating the two evaluations
+      gives `1 + i = √2 · e(1/8)`.
+
+Done in Lean: items 1–14, named in STRUCTURES 1.84 (1–11) and 1.85 (12–14).
 

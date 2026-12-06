@@ -5,9 +5,10 @@ The owner chose braidings as the next stage on 6 Dec 2026, after the review of t
 roadmap row. The plan's hypothesis (H2) is that braidings are quadratic forms, with the parity
 first.
 
-- Code: `tau-track/TauTrack/Braiding/`, seven files, standard axioms only.
+- Code: `tau-track/TauTrack/Braiding/`, eight files, standard axioms only.
 - Outlines: PROOF-OUTLINES "S76".
-- Key fact: STRUCTURES 1.84.
+- Key facts: STRUCTURES 1.84 (braidings are quadratic forms) and 1.85 (Milgram's signature is
+  the central charge).
 
 ## 0. The objects
 
@@ -47,6 +48,28 @@ statements about scalars, and Lean can check each one.
 | `QuadForm.ofQuadraticMap` | a `ℚ/ℤ`-valued quadratic map read through a character `χ` is a `QuadForm` | `Discriminant` |
 | `existsUnique_braiding_of_quadraticMap` | odd order: such a form is a self-braiding, unique up to gauge | `Discriminant` |
 | `expChar`, `a2QuadForm_gen`, `a2_braiding` | `e(x) = exp(2πix)` on `ℚ/ℤ`; the `A₂` discriminant form has twist `e(1/3)`; its braiding on `ℤ/3` exists and is unique up to gauge | `Discriminant` |
+
+## 1a. Gauss sums and Milgram (`Milgram.lean`, 6 Dec 2026, the same day)
+
+| Lean name | Statement |
+|---|---|
+| `gaussSum`, `gaussSum_eq_of_gaugeEquiv` | `∑_a R^{aa}` over `F = 1`; it depends only on `q`, so it is a gauge invariant |
+| `gaussSum_eq_gaussSum` | self-braiding `e(q)` for a finite quadratic module `M` ⇒ the Gauss sum is TauCeti's `M.gaussSum` |
+| `gaussSum_eq_signature` | for the discriminant form of an even nondegenerate lattice `L`: `√|A_L| · e((t₊ − t₋)/8)` (TauCeti's Milgram) |
+| `typeA_gaussSign` | the Gauss-sum invariant of the `Aₙ` discriminant form is `n` |
+| `a2_gaussSum` | the `A₂` braiding has Gauss sum `i√3 = √3 · e(2/8)`: central charge `2` |
+| `AbelianCocycle.gaussSum` | `∑_a c(a, a)` for a braiding given by an abelian cocycle |
+| `semion_self` | the semion's self-braiding is `e(q)` for the `A₁` discriminant form (`ℤ/2`, `q(1) = 1/4`) |
+| `semion_gaussSum`, `semion_gaussSum_eq` | the semion's Gauss sum is that of `A₁`, and equals `1 + i` |
+| `semion_gaussSum_eq_signature` | it is `√2 · e(1/8)`: central charge `1` |
+| `one_add_I_eq_sqrt_two_mul_expCircle` | hence `1 + i = √2 · e(1/8)`, from the signature of `A₁` |
+
+`expChar` (in `Discriminant.lean`) is now TauCeti's `expCircle` as a hom into `ℂˣ`, so every
+statement here is in TauCeti's own normalisation.
+
+The two halves of 1.84 meet here. The semion needs the nontrivial associator, and its form is
+the `A₁` discriminant form. So `A₁` (level-one `SU(2)`) is the first lattice whose braiding lives
+off `F = 1`. The odd-order `A₂` braiding lives on `F = 1`.
 
 **Gauge equivalence.** `GaugeEquiv Q Q'` means that `R'^{ab} = u(b, a) R^{ab} u(a, b)⁻¹` for a
 bicharacter `u`. The identity functor with tensor structure `u` is then a braided monoidal
@@ -112,6 +135,12 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
   classifies symmetric tensor categories as `Rep(G, z)` (*Catégories tensorielles*, 2002
   `[memory]`). Its pointed shadow is `diagHom_sq`: over `F = 1`, a symmetric braiding carries a
   parity character.
+- **`gaussSum_eq_signature`, `a2_gaussSum`, `semion_gaussSum_eq_signature`.** In a pointed
+  modular category, the Gauss sum `∑ θ_a` is `√|A| · e(c/8)` (Kitaev 2006, App. E;
+  Bakalov–Kirillov §3.1 `[memory]`). For discriminant forms this is Milgram's formula (Milnor–
+  Husemoller, Appendix 4), which TauCeti proves. Our link reads TauCeti's Milgram through the
+  bicharacter dictionary. It reaches `c = 1` for level-one `SU(2)` (the semion) and `c = 2` for
+  level-one `SU(3)`.
 - **`a2_braiding`.** The braided category of the `A₂` lattice vertex algebra (level-one `SU(3)`)
   has discriminant form `ℤ/3`, `q = e^{2πi/3}` (Nikulin 1979 for discriminant forms; Dong–Lepowsky
   for lattice VOAs `[memory]`). We reach it from TauCeti's root-lattice discriminant module.
@@ -130,7 +159,21 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   `Joyal` and `Eilenberg`. The `Joyal` hits cite their tensor-calculus conventions.
 - **Mathlib** has no bicharacters or quadratic forms on groups as braiding data. The octo
   distances were 0.79–0.89.
-- **Our corpus** had nothing either. This was found by grep before S76.
+- **Our corpus** had nothing either. This was found by grep before S76. On the owner's request
+  the check was repeated on 6 Dec 2026 over the promoted public repository as well:
+  - `morley-smith-formal` at `origin/main` (`2aadd4e`, 748 Lean files) and `origin/promotion`;
+  - the staging worktrees `msf-promote` and `msf-promotion`;
+  - the grep was `git grep` for `RSymbols`, `FSymbols`, `bichar`, `semion`, `braiding`,
+    `braided`, `QuadForm`, `Milgram`, `gaussSign`, `FiniteQuadraticModule` and
+    `discriminantQuadraticModule`.
+
+  It found no braiding data. The `gaussSign` there is an unrelated sign table on `ℤ[i]`
+  (`HeckeCharacters/GaussianPsi.lean`). The nearest result is `gauss4N_one` (`Siegel/`): it is
+  Milgram's sum for `⟨2N⟩`, obtained from Shimura's multiplier (STRUCTURES 1.85).
+- **TauCeti `LinearAlgebra/FiniteBilinearModule/`** (`GaussSum`, `Cyclic`, …) and
+  **`IntegralLattice/Milgram.lean`** have the Gauss sum of a finite quadratic module, its
+  invariant `gaussSign : ZMod 8`, and Milgram's formula. They do not have braidings. S76's
+  `Milgram.lean` joins the two.
 - This file set adds:
   - the bicharacter dictionary;
   - cocycle F-symbols and abelian-cocycle R-symbols;
@@ -146,9 +189,10 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
 2. **`q` is quadratic for every abelian cocycle.** The polar is already a bicharacter
    (`monodromy_mul_right`). Still to prove is `q(ab) = q(a)q(b)m(a, b)`, where the associator
    terms must cancel.
-3. **Gauss sums.** `∑_a R^{aa}` for a discriminant braiding is Milgram's sum. TauCeti's
-   `IntegralLattice/Milgram.lean` gives the signature mod 8, so the central charge `c ≡ σ (8)`
-   comes from the braiding. This is the next step that reaches S73 (H3) and P2 stage 4.
+3. **Gauss sums.** Done (§1a). Still open:
+   - Shimura's multiplier as Milgram for `⟨2N⟩`: `gauss4N_one` as `gaussSum_eq_signature` for
+     the rank-one lattice. This needs the discriminant module of `⟨2N⟩` in TauCeti's model.
+   - The anti-semion `ζ = −i` as the negative-definite `A₁`, with `c = −1`.
 4. **Modularity.** The double braiding (S-matrix) is non-degenerate exactly when the discriminant
    form is, by TauCeti's `IsNondegenerate`. The `T`-matrix is `q`, and the pair is the Weil
    representation of S73 (H3).

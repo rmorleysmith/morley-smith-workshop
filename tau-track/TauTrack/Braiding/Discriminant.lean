@@ -1,6 +1,5 @@
 import TauTrack.Braiding.Classification
 import TauCeti.LinearAlgebra.IntegralLattice.RootLattice.TypeA.Basic
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 
 /-!
 # Discriminant forms as braidings (S76)
@@ -8,9 +7,9 @@ import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 A `ℚ/ℤ`-valued quadratic map `Q` on a finite abelian group, read through a character
 `χ : ℚ/ℤ → Kˣ`, is a quadratic form `χ ∘ Q` (`QuadForm.ofQuadraticMap`). At odd order it is the
 self-braiding of a braiding of graded modules with the standard associator, unique up to gauge
-(`existsUnique_braiding_of_quadraticMap`). With `e(x) = exp(2πix)` (`expChar`) and TauCeti's cyclic
-model of the `A₂` discriminant form, this gives the `A₂` braiding on `ℤ/3` with twist `e(1/3)`
-(`a2QuadForm_gen`, `a2_braiding`).
+(`existsUnique_braiding_of_quadraticMap`). With `e(x) = exp(2πix)` (`expChar`, from TauCeti's
+`expCircle`) and TauCeti's cyclic model of the `A₂` discriminant form, this gives the `A₂` braiding
+on `ℤ/3` with twist `e(1/3)` (`a2QuadForm_gen`, `a2_braiding`).
 
 ## References
 
@@ -78,36 +77,25 @@ end OddOrder
 
 section Exp
 
-open Complex in
-/-- The character `x ↦ exp(2πi x)` of `ℚ`. -/
-noncomputable def expRat : ℚ →+ Additive ℂˣ where
-  toFun x := Additive.ofMul (Units.mk0 (exp (2 * Real.pi * I * x)) (exp_ne_zero _))
-  map_zero' := by simp
-  map_add' x y := by
-    rw [← ofMul_mul]
-    congr 1
-    ext
-    simp [mul_add, exp_add]
-
-open Complex in
-theorem expRat_apply (x : ℚ) :
-    ((expRat x).toMul : ℂ) = exp (2 * Real.pi * I * x) := rfl
-
-/-- The character `e(x) = exp(2πi x)` of `ℚ/ℤ`. -/
-noncomputable def expChar : AddCircle (1 : ℚ) →+ Additive ℂˣ :=
-  QuotientAddGroup.lift _ expRat (by
-    rintro _ ⟨n, rfl⟩
-    rw [AddMonoidHom.mem_ker]
+/-- The character `e(x) = exp(2πix)` of `ℚ/ℤ` with values in `ℂˣ`: TauCeti's `expCircle`. -/
+noncomputable def expChar : AddCircle (1 : ℚ) →+ Additive ℂˣ where
+  toFun x := Additive.ofMul (Units.mk0 (expCircle x) (by
+    rw [← norm_ne_zero_iff, norm_expCircle]
+    exact one_ne_zero))
+  map_zero' := by
     apply Additive.toMul.injective
     ext
-    rw [expRat_apply]
-    simp only [zsmul_eq_mul, mul_one, Rat.cast_intCast, toMul_zero, Units.val_one]
-    rw [show 2 * (Real.pi : ℂ) * Complex.I * n = n * (2 * Real.pi * Complex.I) by ring]
-    exact Complex.exp_int_mul_two_pi_mul_I n)
+    simp
+  map_add' x y := by
+    apply Additive.toMul.injective
+    ext
+    simp [AddChar.map_add_eq_mul]
 
-open Complex in
+theorem expChar_val (x : AddCircle (1 : ℚ)) : ((expChar x).toMul : ℂ) = expCircle x := rfl
+
 theorem expChar_coe (x : ℚ) :
-    ((expChar (x : AddCircle (1 : ℚ))).toMul : ℂ) = exp (2 * Real.pi * I * x) := rfl
+    ((expChar (x : AddCircle (1 : ℚ))).toMul : ℂ) = Complex.exp (2 * Real.pi * Complex.I * x) :=
+  expCircle_coe x
 
 end Exp
 

@@ -2597,14 +2597,50 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   The routes are our own: the half-polar bicharacter, and reading the hexagons on TauCeti's
   scalars.
 - **Could parallel.**
-  - *Milgram as a central charge.* `∑_a R^{aa}` for a discriminant braiding is Milgram's Gauss
-    sum, so TauCeti's `Milgram.lean` should give `c ≡ σ (mod 8)`. This joins P2 stage 4 and the
-    multiplier `(1 + i)√N`.
+  - *Milgram as a central charge.* Done the same day: 1.85.
   - *The Weil representation.* The double braiding and `q` should be the `S` and `T` of S73 (H3),
     and the genus-`g` theta transformation through `ℂ[A]^{⊗g}`.
   - *Parity.* S49's `(−1)^F` on the half-spin modules is `diagHom_parity`. The symmetric half of
     `μ₄` is where the corpus's commutative algebras live, and the semion is the first category
     beyond it.
+
+### 1.85 The central charge of a braiding is Milgram's signature; the semion is `A₁` (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/Milgram.lean` (S76, account
+  `docs/S76-BRAIDINGS.md` §1a): `gaussSum`, `gaussSum_eq_of_gaugeEquiv`, `gaussSum_eq_gaussSum`,
+  `gaussSum_eq_signature`, `typeA_gaussSign`, `a2_gaussSum`, `AbelianCocycle.gaussSum`,
+  `semion_self`, `semion_gaussSum`, `semion_gaussSum_eq`, `semion_gaussSum_eq_signature`,
+  `one_add_I_eq_sqrt_two_mul_expCircle`.
+- **Statement.**
+  - The Gauss sum `∑_a R^{aa}` of a braiding depends only on its quadratic form, so it is a gauge
+    invariant.
+  - If the self-braiding is `e(q_L)` for the discriminant form of an even nondegenerate lattice
+    `L`, the Gauss sum is `√|A_L| · e((t₊ − t₋)/8)`. The phase of the braiding is the signature
+    modulo 8.
+  - `Aₙ` has Gauss-sum invariant `n`. The `A₂` braiding has Gauss sum `i√3` (`c = 2`).
+  - The semion's self-braiding is `e(q)` for the `A₁` discriminant form (`ℤ/2`, `q(1) = 1/4`).
+    Its Gauss sum is `1 + i = √2 · e(1/8)` (`c = 1`). The `A₁` form needs the nontrivial
+    associator (1.84).
+- **Classical link.** Our links reached:
+  - Milgram's formula, in TauCeti, read as a statement about braidings: the "Gauss sum = central
+    charge" relation `∑ θ_a d_a² = D · e(c/8)` of modular tensor categories (Kitaev 2006,
+    App. E; Bakalov–Kirillov §3.1 `[memory]`), in the pointed case `d_a = 1`;
+  - level-one `SU(2)` (`A₁`, the semion) at `c = 1` and level-one `SU(3)` (`A₂`) at `c = 2`;
+  - `1 + i = √2 e^{πi/4}`, here obtained from the signature of `A₁` rather than from trigonometry.
+
+  The route is our own: TauCeti's Milgram, composed with the bicharacter dictionary of 1.84 and
+  TauCeti's root-lattice isometry.
+- **Could parallel.**
+  - *Shimura's multiplier.* `gauss4N_one` (`Siegel/PlusSpaceLevelImage.lean`) gets
+    `∑_{μ mod 2N} e(μ²/4N) = (1 + i)√N` from Shimura's theta multiplier. The same sum is
+    Milgram's sum for the rank-one lattice `⟨2N⟩` (group `ℤ/2N`, `q(μ) = μ²/4N`, signature 1).
+    So the eighth root of unity in the theta multiplier is the central charge of `⟨2N⟩`, and the
+    semion is `N = 1`. The two routes meet in no Lean statement yet.
+  - *Weil representation.* With the `S`-matrix (the double braiding, normalised), the `T`-matrix
+    `q` and `(ST)³ = e(c/8) S²` `[memory]`, the Gauss sum is the phase that makes the representation of
+    `SL₂(ℤ)` projective. This is S73 (H3).
+  - *`E₈` and `c = 8`.* `E₈` has trivial category and signature 8: the Gauss sum `1` does not see
+    `c` modulo 8 beyond 0. Central charge modulo 8 is all a braiding can carry.
 
 ## 2. Index of earlier key facts
 
