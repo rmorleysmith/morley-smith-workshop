@@ -5,11 +5,12 @@ The owner chose braidings as the next stage on 6 Dec 2026, after the review of t
 roadmap row. The plan's hypothesis (H2) is that braidings are quadratic forms, with the parity
 first.
 
-- Code: `tau-track/TauTrack/Braiding/`, eleven files, standard axioms only.
+- Code: `tau-track/TauTrack/Braiding/`, fifteen files, standard axioms only. One of them,
+  `PaperLibWeilOperator.lean`, is PaperLib's text (Apache 2.0, §1c).
 - Outlines: PROOF-OUTLINES "S76".
 - Key facts: STRUCTURES 1.84 (braidings are quadratic forms), 1.85 (Milgram's signature is the
-  central charge) and 1.87 (Shimura's multiplier is the central charge of `⟨2N⟩`; every cyclic
-  form is a braiding).
+  central charge), 1.87 (Shimura's multiplier is the central charge of `⟨2N⟩`; every cyclic
+  form is a braiding) and 1.89 (the modular data of a braiding is the Weil representation).
 
 ## 0. The objects
 
@@ -110,6 +111,42 @@ equivalence, because a bicharacter is a 2-cocycle and so keeps `F = 1`. For the 
 of `gaugeEquiv_iff`, put `γ = β′/β`. Then `γ` is alternating, and `u = γ^{−(m+1)}` gives
 `u(b, a)/u(a, b) = γ^{2m+2} = γ`.
 
+## 1c. Modular data and the Weil representation (`Twist`, `Weil`, `RankOneJacobi`)
+
+The owner chose this step after §1b. The Weil operators and their relations are PaperLib's
+(`LinearAlgebra/FiniteBilinearModule/WeilOperator.lean`, commit `91adefe`, Apache 2.0). It imports
+only TauCeti and compiles unchanged at our pin, so it is copied as
+`Braiding/PaperLibWeilOperator.lean`, with PaperLib's names.
+
+| Lean name | Statement |
+|---|---|
+| `AbelianCocycle.c_one_left`, `AbelianCocycle.self_mul` | `c(1, b) = 1`; `c(ab, ab) = c(a, a) c(b, b) · c(a, b) c(b, a)` for every associator |
+| `AbelianCocycle.monodromy`, `AbelianCocycle.quadForm` | the monodromy `c(a, b) c(b, a)` as a bicharacter; the twist `c(a, a)` as a `QuadForm` with that polar |
+| `weilT`, `weilS`, `chargeConj` (PaperLib) | `T = e(Q)`, `S = |A|^{−1/2} Σ e(−b(x, y))`, `C f(x) = f(−x)`; `S² = C`, `(ST)³ = e(σ/8) C` |
+| `modularT`, `modularS`, `chargeConjMatrix` | the T-matrix `diag q(a)`, the S-matrix `|A|^{−1/2} polar(a, b)⁻¹`, charge conjugation |
+| `toLinAlgEquiv'_modularT`, `toLinAlgEquiv'_modularS` | for `q = e(Q)` the matrices are PaperLib's `weilT`, `weilS` |
+| `modularS_mul_self`, `chargeConjMatrix_mul_modularS_mul_self` | `S² = C` and `S⁻¹ = CS`, `Q` nondegenerate |
+| `modularS_mul_modularT_pow_three_eq_gaussSign`, `modularS_mul_modularT_pow_three` | `(ST)³ = e(σ/8) C = (Σ_a q(a) / √|A|) · C` |
+| `braiding_modular` | a braiding over `F = 1` with twist `e(Q)`: `S² = C`, `(ST)³ = (gaussSum Q / √|A|) · C` |
+| `braiding_modularS_mul_modularT_pow_three` | the discriminant form of an even lattice: `(ST)³ = e((t₊ − t₋)/8) · C` |
+| `semion_twist`, `semion_modular` | the semion's twist is TauCeti's `zmodStandard 2` (`A₁`); `S² = C`, `(ST)³ = e(1/8) · C` |
+| `rankOneBraiding_twist`, `rankOneBraiding_modular` | the `⟨2N⟩` braiding's twist is `zmodStandard (2N)`; `S² = C`, `(ST)³ = e(1/8) · C` |
+| `zFourier_eq_modularS`, `CompData.sLaw_iff_modularS` | the plus-space Fourier transform is `√(2N) · S⁻¹`; the theta components of a Jacobi form satisfy `F(−1/τ) = √(2N) C_k(τ) · S⁻¹ F(τ)` |
+
+The S-matrix uses the inverse monodromy. This is Kitaev's normalisation, and it matches PaperLib's
+kernel `e(−b)`. The anomaly of the modular relation is the Gauss sum of the twists over its
+modulus `√|A|`, which §1a identified with `e(c/8)`. So the central charge enters `(ST)³` as it
+entered the Gauss sum, and the semion and `⟨2N⟩` show this over nontrivial associators.
+
+The theta components carry `S⁻¹`, with kernel `e(+μν/2N)`. STRUCTURES 1.43 had found this
+`S`-matrix from `Γ₀(4N)` and noted that the representation was never built. Its `S` is now the
+`S` of the `⟨2N⟩` braiding. The `T`-law of the components is not joined yet (§6).
+
+Not copied: PaperLib's `WeilRep.lean`, the representation `weilRep` of `Mp₂(ℤ)` with its
+descent to `SL₂(ℤ)` when `4σ = 0` and its tensor products. It needs PaperLib's metaplectic group
+(`NumberTheory/Modular/Metaplectic.lean`, 1037 lines, importing braid-group, half-integral-form and
+Fuchsian files).
+
 ## 2. The table for `ℤ/2`
 
 The family `ζ` with `ζ⁴ = 1` (`twoBraiding`) gives four braided categories on two simple objects:
@@ -182,6 +219,18 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
   algebra `V_{⟨2N⟩}` (level-`2N` `U(1)` Chern–Simons theory, spins `μ²/4N`) `[memory]`, and
   Gauss's evaluation of `∑ e(μ²/4N)`, which TauCeti proves by Landsberg–Schaar. Our link reads the
   plus-space multiplier's `e(1/8)` as the central charge of that category.
+- **`AbelianCocycle.quadForm`.** The twist of an abelian 3-cocycle is a quadratic form whose
+  polar is the monodromy: Eilenberg–Mac Lane's trace map `H³_ab(A, Kˣ) → Quad(A, Kˣ)` `[memory]`
+  (Joyal–Street §3). Our route sums four hexagon and cocycle instances in `Additive Kˣ`.
+- **`modularS`, `modularT`, `braiding_modular`, `semion_modular`, `rankOneBraiding_modular`.** The
+  modular data of a pointed modular category is the Weil representation of its discriminant
+  form, with `(ST)³ = (p₊/D) S²`, `p₊ = Σ θ_a` (Bakalov–Kirillov §3.1; Kitaev 2006, App. E;
+  Weil 1964; Nobs–Wolfart 1976 and Skoruppa for finite quadratic modules `[memory]`). The
+  relations are PaperLib's. Our link identifies the braiding's `S` and `T` with PaperLib's
+  operators, over nontrivial associators too.
+- **`CompData.sLaw_iff_modularS`.** The theta components of a Jacobi form of index `N` transform
+  under `S` by the Weil representation of `⟨2N⟩` (Eichler–Zagier 1985, §5 `[memory]`), here as
+  `S⁻¹` of the `⟨2N⟩` braiding. Our link reaches it from the plus-space `S`-law of P2.
 - **`a2_braiding`.** The braided category of the `A₂` lattice vertex algebra (level-one `SU(3)`)
   has discriminant form `ℤ/3`, `q = e^{2πi/3}` (Nikulin 1979 for discriminant forms; Dong–Lepowsky
   for lattice VOAs `[memory]`). We reach it from TauCeti's root-lattice discriminant module.
@@ -221,6 +270,26 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   **`IntegralLattice/Milgram.lean`** have the Gauss sum of a finite quadratic module, its
   invariant `gaussSign : ZMod 8`, and Milgram's formula. They do not have braidings. S76's
   `Milgram.lean` joins the two.
+- **The Weil representation listing** (6 Dec 2026, TauCeti pin `0ebf08ec8a`).
+  - TauCeti has no finite Weil representation on `ℂ[A]` for a `FiniteQuadraticModule`. The grep
+    was for `weilS`, `weilT`, `Weil` and `metaplectic` in `LinearAlgebra/FiniteBilinearModule/` and
+    `NumberTheory/ModularForms/ThetaSeries/`. It has the analytic laws on `ZLattice`'s own
+    `DiscriminantGroup L`: `ZLattice.IsEven.thetaCosetClass_slash_T`,
+    `ZLattice.IsIntegral.thetaCoset_slash_S` (with `discriminantPairingChar`) and
+    `ThetaSeries/FiniteFourier.lean`. It also has the analytic `HeisenbergModel/WeilOperators.lean`.
+    Nothing in `ThetaSeries/` mentions `FiniteQuadraticModule` or `FiniteBilinearModule`, so
+    there is no bridge between the two discriminant groups.
+  - Mathlib has none.
+  - PaperLib (commit `91adefe`) has `LinearAlgebra/FiniteBilinearModule/{WeilOperator, WeilRep,
+    WeilBruhat, WeilCongruence, IsotropicInduction}.lean`. In the four files read there is no
+    `sorry` and no `axiom`. `WeilOperator.lean` is copied (§1c).
+  - AxiomMath `erh-totally-real` has a local and adelic Weil representation (`lean/New/Colmez/`),
+    a different setting.
+  - Our corpus and `morley-smith-formal` at `origin/main` (`2aadd4e`): `git grep` for `weilS`,
+    `weilRep`, `Weil representation`, `modularS`, `S-matrix` and `zFourier` finds only `zFourier`
+    (`Siegel/PlusSpaceComponents.lean`, also public) and prose in STRUCTURES 1.42–1.43 and the
+    S70 notes. The row "Weil representation: not found" in PROOF-OUTLINES (genus-`g` table)
+    predates the PaperLib scan.
 - This file set adds:
   - the bicharacter dictionary;
   - cocycle F-symbols and abelian-cocycle R-symbols;
@@ -233,14 +302,18 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
 
 1. **Even order in general.** Cyclic groups are done (§1b, `cyclicBraiding_quadForm`). Still
    open: non-cyclic groups of even order, such as `ℤ/2 × ℤ/2` and the discriminant of `D₄`.
-2. **`q` is quadratic for every abelian cocycle.** The polar is already a bicharacter
-   (`monodromy_mul_right`). Still to prove is `q(ab) = q(a)q(b)m(a, b)`, where the associator
-   terms must cancel.
+2. **`q` is quadratic for every abelian cocycle.** Done (§1c, `AbelianCocycle.quadForm`).
 3. **Gauss sums.** Done (§1a, §1b). Still open: the anti-semion `ζ = −i` as `⟨−2⟩`, with
    `c = −1` (TauCeti's `gaussSign_discriminantQuadraticModule_rankOne` covers `m < 0`).
-4. **Modularity.** The double braiding (S-matrix) is non-degenerate exactly when the discriminant
-   form is, by TauCeti's `IsNondegenerate`. The `T`-matrix is `q`, and the pair is the Weil
-   representation of S73 (H3).
+4. **Modularity.** `S`, `T` and their relations are done (§1c). Still open:
+   - the representation of `Mp₂(ℤ)` itself (PaperLib's `weilRep` needs its metaplectic group);
+   - the `T`-law of the plus-space components, so that the whole vector of components is a
+     vector-valued form for the dual Weil representation of `⟨2N⟩`;
+   - a bridge from TauCeti's `ZLattice.DiscriminantGroup` to `FiniteQuadraticModule`, to read
+     `thetaCoset_slash_S` as `S⁻¹` of the lattice's braiding;
+   - genus `g`: `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3; PaperLib's `prodTensorEquiv`);
+   - isotropic induction (PaperLib's `weilS_comp_isotropicInd`) as condensation of a boson
+     subgroup.
 5. **Links inside the corpus.**
    - The half-spin modules of S49 (`(−1)^F`).
    - The lattice vertex algebras of S70: `A₂`, and `E₈` with trivial category.

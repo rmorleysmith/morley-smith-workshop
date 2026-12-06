@@ -2755,6 +2755,52 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *Siegel's genus two*: the same "value at `0` of a continued Epstein function" for S62's
     `siegelEpstein` would give the analogue of `2h/w` for lattices of rank four.
 
+### 1.89 The modular data of a braiding is the Weil representation; its anomaly is the Gauss sum (6 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/{Twist, Weil, RankOneJacobi}.lean` (S76,
+  account `docs/S76-BRAIDINGS.md` §1c), on PaperLib's `WeilOperator.lean`, copied unchanged as
+  `Braiding/PaperLibWeilOperator.lean` (Apache 2.0): `AbelianCocycle.self_mul`,
+  `AbelianCocycle.quadForm`, `modularS`, `modularT`, `toLinAlgEquiv'_modularS`,
+  `toLinAlgEquiv'_modularT`, `modularS_mul_modularT_pow_three`, `braiding_modular`,
+  `braiding_modularS_mul_modularT_pow_three`, `semion_modular`, `rankOneBraiding_modular`,
+  `zFourier_eq_modularS`, `CompData.sLaw_iff_modularS`.
+- **Statement.**
+  - For any abelian 3-cocycle `(ω, c)` on a finite abelian group, the twist `θ(a) = c(a, a)` is a
+    quadratic form whose polar is the monodromy `c(a, b) c(b, a)`. The associator terms cancel by
+    one instance of the cocycle identity.
+  - The modular data `T = diag θ`, `S = |A|^{−1/2} (c(a, b) c(b, a))⁻¹` of a twist `θ = e(Q)` are
+    the Weil operators of `(A, Q)`. For `Q` nondegenerate, `S² = C` and
+    `(ST)³ = (Σ_a θ_a / √|A|) · C`: the anomaly is the phase of the Gauss sum, `e(c/8)` with `c`
+    the central charge (1.85).
+  - The semion (nontrivial associator, `A₁`) and the `⟨2N⟩` braiding (carry associator) have
+    `(ST)³ = e(1/8) · C`. A braiding with the discriminant form of an even lattice `L` has
+    `(ST)³ = e((t₊ − t₋)/8) · C`.
+  - The finite Fourier transform in the `S`-law of the theta components of a Jacobi form of index
+    `N` is `√(2N) · S⁻¹` for the `⟨2N⟩` braiding. 1.43 noted that this representation was never
+    built; its `S` is now this one.
+- **Classical link.** Our links reached:
+  - Eilenberg–Mac Lane's trace map `H³_ab(A, Kˣ) → Quad(A, Kˣ)` `[memory]`;
+  - the modular data of pointed modular categories as the Weil representation of the
+    discriminant form, with `(ST)³ = (p₊/D) S²` (Bakalov–Kirillov §3.1; Kitaev 2006, App. E;
+    Weil 1964; Nobs–Wolfart and Skoruppa for finite quadratic modules `[memory]`);
+  - the Weil representation of `⟨2N⟩` on the theta components of Jacobi forms (Eichler–Zagier
+    1985, §5 `[memory]`).
+
+  The Weil operators and their relations are PaperLib's (proved, copied). Our routes are the trace
+  map from the hexagons, the identification of a braiding's matrices with PaperLib's operators
+  over nontrivial associators, and the plus-space `S`-law read as `S⁻¹`.
+- **Could parallel.**
+  - *Condensation.* PaperLib's `weilS_comp_isotropicInd` intertwines the Weil operators of `A` and
+    of `H^⊥/H` for an isotropic `H`. In anyon language this is condensing the bosons `H`
+    `[memory]`. It should give the braidings of `H^⊥/H` from those of `A`, as in gluing lattices.
+  - *Symmetries.* `O(A)` acts on `ℂ[A]` and commutes with `S` and `T` (PaperLib's
+    `orthogonalAction`): the braided autoequivalences of the pointed category.
+  - *Lattice theta.* A bridge from TauCeti's `ZLattice.DiscriminantGroup`, where
+    `thetaCoset_slash_S` lives, to `FiniteQuadraticModule` would read every lattice theta `S`-law
+    as `S⁻¹` of the lattice's braiding. TauCeti has no such bridge at our pin.
+  - *Genus `g`.* `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3). PaperLib's `prodTensorEquiv` gives the
+    tensor products.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

@@ -8897,5 +8897,22 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
 18. **The plus-space bridge** (`RankOneSiegel.lean`). `gauss4N N 1` unfolds to
     `∑_μ phase4N N (μᵛ²)`, termwise `exp(2πi μᵛ²/4N)`, which is `rankOneModule_gaussSum_eq_sum`.
 
-Done in Lean: items 1–18, named in STRUCTURES 1.84 (1–11), 1.85 (12–14) and 1.87 (15–18).
+19. **The twist is quadratic** (`Twist.lean`). In `Additive Kˣ`, add the reverse hexagon at
+    `(a, b, ab)`, the forward hexagons at `(a, a, b)` and `(b, a, b)`, and the cocycle identity at
+    `(a, b, a, b)` with `ba = ab`. The sum is
+    `c(ab, ab) − c(a, a) − c(b, b) − c(a, b) − c(b, a) = 0`. For `q(a⁻¹) = q(a)`, subtract
+    `monodromy_mul_right a a a⁻¹` from `self_mul a a⁻¹`, using `c(a, 1) = c(1, a) = 1`.
+20. **The matrices are the operators** (`Weil.lean`). `toLinAlgEquiv'` turns matrix products into
+    composition. `polar(a, b) = q(a + b) q(a)⁻¹ q(b)⁻¹ = e(Q(a + b) − Q(a) − Q(b)) = e(b(a, b))`
+    by `polar_eq_pairing`, so `S` has kernel `|A|^{−1/2} e(−b(a, b))`, PaperLib's `weilS`.
+21. **The relations.** Injectivity of `toLinAlgEquiv'` carries PaperLib's `weilS_comp_weilS` and
+    `weilS_mul_weilT_pow_three` to the matrices. With `gaussSum_eq`, `e(σ/8) = G/√|A|`.
+22. **The semion and `⟨2N⟩`.** Their twists are TauCeti's `zmodStandard m`, `q(x) = x²/2m`, at
+    `m = 2` (a case check) and `m = 2N` (`rankOneBraiding_self` and `expCircle_coe`). For `⟨2N⟩`,
+    `Σ θ = (rankOneModule N).gaussSum = √(2N) · e(1/8)`.
+23. **Theta components** (`RankOneJacobi.lean`). `CS` has kernel `|A|^{−1/2} e(+b(μ, ν))`
+    (`pairing_neg_left`), and `e(μᵛνᵛ/2N) = phase4N N (2μᵛνᵛ)`. The `S`-law is then a rewrite.
+
+Done in Lean: items 1–23, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18) and 1.89
+(19–23).
 

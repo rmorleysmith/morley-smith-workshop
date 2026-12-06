@@ -742,9 +742,17 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   - Its Gauss sum is `√(2N)·e(1/8)`: `c = 1` for every `N`. The same sum is the eighth root of
     unity in Shimura's theta multiplier (`rankOneBraiding_gaussSum_eq_gauss4N`). So the phase of
     the half-integral weight theta function is the chiral central charge of a compact boson.
+- **In Lean, same day (3)** (`Braiding/{Twist, Weil, RankOneJacobi}.lean`, STRUCTURES 1.89).
+  - The modular data of these anyon theories: `T` the topological spins, `S` the inverse
+    Aharonov–Bohm phases over `√|A|`. They are the Weil operators (PaperLib), with `S² = C` and
+    `(ST)³ = e(c/8) · C`. The chiral central charge is the anomaly of the modular relation, for
+    the semion and the compact boson `⟨2N⟩` (`c = 1`) over their nontrivial associators.
+  - The theta components of a Jacobi form of index `N` carry `S⁻¹` of the compact boson at
+    level `2N`: they are the characters of `U(1)_{2N}` `[memory]`.
 - **Later.**
-  - The anti-semion as `⟨−2⟩`, `c = −1`, and the modular data `(S, T)` with
-    `(ST)³ = e(c/8)S²`.
+  - The anti-semion as `⟨−2⟩`, `c = −1`.
+  - Anyon condensation as isotropic induction (PaperLib's `weilS_comp_isotropicInd`), and the
+    symmetries `O(A)` as braided autoequivalences.
 
 ## B. From the landscape (S44–S47 stage 0(b); for stage 1 and stage 9)
 
