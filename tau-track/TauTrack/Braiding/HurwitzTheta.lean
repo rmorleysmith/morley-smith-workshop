@@ -1,5 +1,6 @@
 import TauTrack.Braiding.HarmonicTheta
 import TauTrack.Braiding.ShimuraLift
+import TauTrack.Braiding.ShimuraRay
 
 /-!
 # The Hurwitz theta series of weight ten
@@ -24,6 +25,9 @@ and `Hopf(γ) = γiγ̄`, weights the theta vector of `√2 ℤ⁴` (four semion
 * `hasSum_eulerProduct`: **the joint statement.** Given the `T(p²)` eigen-relations at odd
   primes (`ShimuraLift.HeckeRel`), `Θ_Q(0) + Θ_Q(h) = 768 ∑ a(n) qⁿ` with
   `∑ a(n) n^{−s} = (1 − 2^{4−s})⁻¹ ∏_{p odd} (1 − λ_p p^{−s} + p^{9−2s})⁻¹`.
+* `hasSum_twLift`: **every square class gives the same series.** Under the same relations, for
+  `t` free of odd squares the lift `A_t` of the class `t·□` (`ShimuraRay.twLift`) satisfies
+  `768 ∑ A_t(n) qⁿ = b(t)(Θ_Q(0) + Θ_Q(h))`.
 
 The sum `Θ(0) + Θ(h)` is the theta series of the overlattice `√2 · 𝒪 ≅ D₄` glued along the
 isotropic class `h`; its invariance under `Γ₀(2)` as a scalar form is not derived here.
@@ -555,6 +559,26 @@ theorem hasSum_eulerProduct (lam : ℕ → ℤ)
     rw [this, ShimuraLift.cubeSum_P4Z_one]
     push_cast
     ring
+
+/-- **Every square class gives the Hurwitz theta series.** Given the `T(p²)` relations at odd
+`p`, for every `t` with no odd square factor the lift of the class `t·□`,
+`A_t(n) = ∑_{d ∣ n} χ_t(d)d⁴ b(tn²/d²)`, satisfies
+`θ₀ + θ_h = (768/b(t)) ∑ A_t(n) qⁿ` (as `768 ∑ A_t(n)qⁿ = b(t)(θ₀ + θ_h)`). -/
+theorem hasSum_twLift (lam : ℕ → ℤ)
+    (hrel : ∀ p, p.Prime → p ≠ 2 →
+      ShimuraLift.HeckeRel (ShimuraLift.cubeSum ShimuraLift.P4Z) p (lam p)) {t : ℕ}
+    (ht : ∀ p, p.Prime → p ≠ 2 → ¬ p ^ 2 ∣ t) (τ : ℍ) :
+    HasSum (fun n : ℕ ↦ 768 * (ShimuraRay.twLift 4 (ShimuraLift.cubeSum ShimuraLift.P4Z) t n : ℂ) *
+      cexp (2 * π * I * n * τ))
+      (ShimuraLift.cubeSum ShimuraLift.P4Z t * (hurThetaVec τ 0 + hurThetaVec τ hClass)) := by
+  convert (hasSum_shimuraLift τ).mul_left (ShimuraLift.cubeSum ShimuraLift.P4Z t : ℂ) using 1
+  ext n
+  have h := ShimuraRay.twLift_mul_eq 4 (ShimuraLift.cubeSum ShimuraLift.P4Z) t 16 lam
+    (ShimuraLift.cubeSum_four_mul ShimuraLift.P4Z_smul) hrel ht n
+  rw [ShimuraRay.twLift_four_one, ShimuraLift.cubeSum_P4Z_one] at h
+  have h' := congrArg (Int.cast : ℤ → ℂ) h
+  push_cast at h'
+  linear_combination 64 * cexp (2 * π * I * n * τ) * h'
 
 end Components
 
