@@ -3699,8 +3699,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - `f2`, `coeff_f2_one`, `coeff_f2_two`, `coeff_f2_three`;
   - `f2_fricke`, `normalizedFrickeOperatorCusp_f2`, `frickeCompletedL_f2_ten_sub`;
   - `aLift_odd_prime`, `coeff_of_hurwitz`, `eq_768_f2`, `newform_eigenvalues`, `coeff_f2_prime`.
-  The last four take S76's scalar `Γ₀(2)` form `thetaQ` as a hypothesis (`hF`) until
-  `Braiding/HurwitzGammaZero.lean` lands; the rest is unconditional.
+  The last four take a hypothesis `hF` (values `Θ(0) + Θ(h)`). S76's `thetaQ` discharges it in
+  `Braiding/LevelTwoJoint.lean` (`thetaQ_eq`, `coeff_f2`, `coeff_f2_prime`; commits `3ce2c43`,
+  `6c0e8cd`, 1.119), so everything here is unconditional.
 - **Statement.**
   - `f₂ = η⁸(z)η⁸(2z)·Θ_{D₄}(z) ∈ S₁₀(Γ₀(2))`, with `f₂ = q + 16q² − 156q³ + ⋯`.
   - `f₂(−1/(2z)) = −32z¹⁰f₂(z)`: the eta pair gives `16z⁸`, and `Θ_{D₄} = 2E₂(2z) − E₂(z)` gives

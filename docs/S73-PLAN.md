@@ -4513,13 +4513,14 @@ newform, its Fricke sign and the Sturm comparison. Commit `0f6728a`.
 - **`eq_768_f2`**: `F = 768f₂`, by Tau Ceti's `eq_of_sturm_bound` (`[SL₂(ℤ) : Γ₀(2)] = 3`).
 - **`newform_eigenvalues`**: `F = 768f₂`, `a_n(f₂) = a(n)` for every `n`, and `a_p(f₂) = λ_p` for
   every odd prime; `coeff_f2_prime`.
-- The hypothesis `hF` on `F` is S76's `thetaQ_apply`. When `HurwitzGammaZero` lands, `thetaQ`
-  instantiates it and the statement becomes unconditional.
+- The hypothesis `hF` on `F` is S76's `thetaQ_apply`. S76's `Braiding/LevelTwoJoint.lean`
+  (`6c0e8cd`, on `thetaQ` from `3ce2c43`) instantiates it: `thetaQ_eq : thetaQ = 768 • f2`,
+  `coeff_f2`, `coeff_f2_prime`. So `a_p(f₂) = λ_p` at every odd prime is unconditional in Lean,
+  with standard axioms (STRUCTURES 1.119).
 
 ### 13.4 Not formalised; links
 
 **Not formalised.**
-- `thetaQ` itself (S76, in progress); until then `λ_p = a_p(f₂)` is conditional on it in Lean.
 - That `S₁₀(Γ₀(2))` is one-dimensional and `f₂` is new. Sturm makes this unnecessary for the
   identification.
 - Deligne's bound `|λ_p| ≤ 2p^{9/2}`; Atkin–Lehner's `a₂ = −2⁴w₂` as a theorem about `U₂` and `W₂`.
@@ -4536,11 +4537,11 @@ newform, its Fricke sign and the Sturm comparison. Commit `0f6728a`.
 - `f₂` is the newform labelled `2.10.a.a` in the LMFDB `[memory]`.
 
 Our links reached these. The rotation averages of round 8, which came from Navier–Stokes
-similitudes on `T³`, are the Hecke eigenvalues of the level-2 weight-10 newform, given S76's
-`thetaQ`. The newform is the eta pair of S52 times the `D₄` theta series. STRUCTURES 1.118.
+similitudes on `T³`, are the Hecke eigenvalues of the level-2 weight-10 newform. The newform is
+the eta pair of S52 times the `D₄` theta series. STRUCTURES 1.118 and 1.119.
 
 **Next (proposals, not agreed).**
-- (a) Instantiate `newform_eigenvalues` with S76's `thetaQ` when it lands (one line).
+- (a) Done by S76 in `Braiding/LevelTwoJoint.lean` (`6c0e8cd`).
 - (b) Atkin–Lehner's `a₂ = −2⁴w₂` for `f₂` in Lean (check Tau Ceti's `U_p` and Fricke files
   first), and `S₁₀(Γ₀(2)) = ℂf₂`.
 - (c) §12.4 (b) and §11.5 (c) as before.
