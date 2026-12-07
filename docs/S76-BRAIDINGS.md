@@ -550,9 +550,11 @@ For the probe: grouping by shells, the `0`-component is `4 Σ_n b(n) qⁿ` with
 Calibration, not proved: with exact rationals for `n ≤ 6000`, `b` satisfies the Hecke recursion of
 half-integral weight `11/2`, `b(p²n) + (−n/p) p⁴ b(n) + p⁹ b(n/p²) = λ_p b(n)` for odd `p`, with
 `λ₃, λ₅, λ₇, λ₁₁, λ₁₃ = −156, 870, −952, −56148, 178094`, the Hecke eigenvalues of the weight-10
-newform of level 2, `η(z)⁸η(2z)⁸(E₂(z) − 2E₂(2z))`. That is the Shimura correspondence from weight
-`11/2` to weight `10`, and Waldspurger's theorem would make `b(n)²` proportional to
-`L(f ⊗ χ_{−n}, 5)` (re-checked for `p = 3, 5, 7` on 7 Dec 2026, `n ≤ 2000`).
+newform of level 2, `f = η(z)⁸η(2z)⁸(2E₂(2z) − E₂(z)) = q + 16q² − 156q³ + …`. That is the
+Shimura correspondence from weight `11/2` to weight `10`, and Waldspurger's theorem would make
+`b(n)²` proportional to `L(f ⊗ χ_{−n}, 5)` (re-checked for `p = 3, 5, 7` on 7 Dec 2026,
+`n ≤ 2000`; S73 round 7 matched `λ_p = a_p(f)` for 67 primes and proved the rotation averages
+`Σ_{N(γ)=p} P₄(γxγ̄) = 8λ_p P₄(x)` for `p ≤ 13` in `S73/QuaternionNeighbours`).
 
 Not done: the span of isotropic powers is all harmonic polynomials (classical; TauCeti's
 `MvPolynomial/Harmonic` has the Fischer decomposition, but not this spanning); holomorphy and

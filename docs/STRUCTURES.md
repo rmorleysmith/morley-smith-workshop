@@ -3493,7 +3493,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `4 Σ_n b(n) qⁿ`, `b(n) = Σ_{‖k‖²=n} P₄(k)`: the degree-four anisotropy of the shells of `ℤ³`.
   - Calibration: `b` is a Hecke eigenform of weight `11/2` whose eigenvalues
     (`λ₃ = −156`, `λ₅ = 870`, `λ₇ = −952`, …) are those of the weight-10 level-2 newform
-    `η(z)⁸η(2z)⁸(E₂(z) − 2E₂(2z))`.
+    `η(z)⁸η(2z)⁸(2E₂(2z) − E₂(z)) = q + 16q² − 156q³ + …`.
 - **Classical link.** Our links reached Hecke's identity for harmonic polynomials (Hecke, Bochner,
   Stein–Weiss ch. IV `[memory]`), the modularity of theta series with spherical harmonics in weight
   `n/2 + k` (Hecke, Schoeneberg, Ogg `[memory]`) and its vector-valued form with the Weil
