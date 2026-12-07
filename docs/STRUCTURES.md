@@ -3796,10 +3796,12 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   here uses Mathlib's `CuspForm.trace` and the vanishing of level-one cusp forms below weight
   `12`.
 - **Could parallel.**
-  - S76's theta-side Fricke involution (main session). `W₂` is the `(1 + i)` similarity of
-    `√2ℤ⁴ + ℤh`, and `U₂` averages the two half-period translates. On the lattice side, `U₂W₂`
-    should be the `(1 + i)`-neighbour sum of the quaternion lattice. Its eigenvalue `16 = 2⁴` would
-    then be the 2-adic analogue of 1.116's rotation average `λ_p`.
+  - S76's theta-side Fricke involution (1.121, `Braiding/HurwitzFricke.lean`). There `W₂` is the
+    `(1 + i)` similarity of `√2ℤ⁴ + ℤh` under Poisson summation, and it re-derives `w₂ = −1` and
+    `a₂ = 16` through `atkinLehner_coeff_two`. `U₂` averages the two half-period translates. On
+    the lattice side `U₂W₂` should then be the `(1 + i)`-neighbour sum of the quaternion lattice,
+    with eigenvalue `16 = 2⁴` the 2-adic analogue of 1.116's rotation average `λ_p` (not
+    formalised).
   - Parity (S49): the trace kills the level-one part. In weight `10` that part is `0`, so `U₂`
     and `W₂` determine each other on the whole space.
 

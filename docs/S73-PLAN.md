@@ -4605,7 +4605,6 @@ of the glued lattice; S73 builds the modular side here. Commits `4df08a0`, `a1a0
 **Not formalised.**
 - `f₂` as a Tau Ceti `Newform 2 10`, which needs the new-space and Hecke-eigen fields. Tau Ceti's
   general Atkin–Lehner theorem would then apply to it and give the same `a₂`.
-- The join with S76's theta-side sign through `(1 + i)` (main session, `Braiding/`).
 - Deligne's bound; §12.4 (b) (not approved); §11.5 (c).
 
 **Links to classical results.**
@@ -4621,7 +4620,13 @@ of the glued lattice; S73 builds the modular side here. Commits `4df08a0`, `a1a0
 Our links reached these. The Fricke sign from the eta and `E₂` transformations and the Euler
 factor at `2` of the Hurwitz lift meet in `a₂ = −2⁴w₂ = 16`. STRUCTURES 1.120.
 
+**The lattice side (S76, `Braiding/HurwitzFricke.lean`, `6ab7f69`, `4251d12`; STRUCTURES 1.121).**
+- `thetaQ_fricke` derives `w₂ = −1` a third way: Poisson summation on `√2ℤ⁴`, with the similarity
+  `(1 + i)/2` carrying `√2𝒪` onto its dual.
+- `W2_f2_of_theta` and `coeff_f2_two_of_theta` re-derive `W₂f₂ = −f₂` and `a₂ = 16` from the lattice
+  through `W2_apply` and `atkinLehner_coeff_two`, with no eta or `E₂` step.
+
 **Next (proposals, not agreed).**
 - (a) `f₂` as a Tau Ceti `Newform 2 10`, so that Tau Ceti's analytic invariants and its
   Atkin–Lehner sign apply to it.
-- (b) The join with S76's `(1 + i)` sign once it lands.
+- (b) Done by S76 (`4251d12`).
