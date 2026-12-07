@@ -24,8 +24,9 @@ degree `4` on `ℤ³`, has weight `3/2 + 4 = 11/2`. Its Shimura lift (with `t = 
 * `P4Z`, `cubeSum_P4Z_one`, `heckeRel_three_one`: the cubic harmonic (`S73`'s normalisation),
   `b(1) = 12`, and a kernel-checked instance of `HeckeRel` at `p = 3`, `λ₃ = −156`.
 
-The `T(p²)` relations for `F = P₄` at every odd prime are the quaternion-neighbour count of
-`S73/QuaternionNeighbours.lean` (Pall's count); they are a hypothesis here.
+The `T(p²)` relations for `F = P₄` at every odd prime are a hypothesis here. S73 proves them from
+Pall's quaternion-neighbour count (`S73/JointHecke.heckeRel_P4Z`, which imports this file), and
+`JointHecke.joint_weight_ten` discharges the hypothesis of `HurwitzTheta.hasSum_eulerProduct`.
 
 Credits: Shimura (1973) for the correspondence; Niwa (1975) and Shintani (1975) for theta lifts;
 Kohnen (1980) for the plus space; Hurwitz (1919) for the order; Pall (1940) and Venkov (1929) for

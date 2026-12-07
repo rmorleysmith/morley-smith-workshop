@@ -3570,9 +3570,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `HurwitzTheta.lean` (S76, account `docs/S76-BRAIDINGS.md` §1k): `card_hfib`, `sum_hur_hopf`,
   `sum_hur_eq_lift`, `lift_eq_eulerProduct`, `heckeAt_of_rel`, `hurwitz_eq_eulerProduct`,
   `quatQ_eq_sum`, `hurThetaVec_mslash`, `hasSum_shimuraLift`, `hasSum_eulerProduct`. The
-  `T(p²)` relations at every odd prime are a hypothesis (`HeckeRel`, witness at `p = 3`); S73's
-  Pall count (round 8, `S73/PallCount.lean`) is the route to them. The newform identification is
-  calibration.
+  `T(p²)` relations at every odd prime enter as a hypothesis (`HeckeRel`, witness at `p = 3`);
+  S73 discharged it (round 8, 7ac44b5: `S73/JointHecke.heckeRel_P4Z` from Pall's count, 1.116),
+  so `hasSum_eulerProduct` holds unconditionally (`JointHecke.joint_weight_ten`); every square
+  class is 1.117. The newform identification is calibration.
 - **Statement.**
   - `#{γ ∈ 𝒪 : N(γ) = n, γiγ̄ = x} = r₂(c(x))` for every `x ∈ ℤ³` with `|x|² = n²`, `𝒪` the
     Hurwitz order and `c(x)` the content. The fibre of the Hopf map `ℤ[i]² → ℤ³` over a

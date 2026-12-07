@@ -24,7 +24,9 @@ and `Hopf(γ) = γiγ̄`, weights the theta vector of `√2 ℤ⁴` (four semion
   weight-`11/2` series `∑ b(n) qⁿ`, `b(n) = ∑_{|y|² = n} P₄(y)` (`ShimuraLift.sum_hur_eq_lift`).
 * `hasSum_eulerProduct`: **the joint statement.** Given the `T(p²)` eigen-relations at odd
   primes (`ShimuraLift.HeckeRel`), `Θ_Q(0) + Θ_Q(h) = 768 ∑ a(n) qⁿ` with
-  `∑ a(n) n^{−s} = (1 − 2^{4−s})⁻¹ ∏_{p odd} (1 − λ_p p^{−s} + p^{9−2s})⁻¹`.
+  `∑ a(n) n^{−s} = (1 − 2^{4−s})⁻¹ ∏_{p odd} (1 − λ_p p^{−s} + p^{9−2s})⁻¹`. The relations are
+  proved in `S73/JointHecke.lean` (`heckeRel_P4Z`), whose `joint_weight_ten` is this statement
+  unconditionally.
 * `hasSum_twLift`: **every square class gives the same series.** Under the same relations, for
   `t` free of odd squares the lift `A_t` of the class `t·□` (`ShimuraRay.twLift`) satisfies
   `768 ∑ A_t(n) qⁿ = b(t)(Θ_Q(0) + Θ_Q(h))`.
