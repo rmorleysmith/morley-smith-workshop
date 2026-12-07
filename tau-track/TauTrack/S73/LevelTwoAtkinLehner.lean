@@ -1,0 +1,192 @@
+import TauTrack.S73.LevelTwoNewform
+import TauTrack.S52.EtaPairEigen
+
+/-!
+# `S₁₀(Γ₀(2)) = ℂ f₂`, and Atkin–Lehner's `a₂ = −2⁴ w₂` (S73 §14, round 10)
+
+S73-PLAN §14. The level-`2` newform `f₂ = η⁸(z)η⁸(2z)Θ_{D₄}` of `LevelTwoNewform.lean`.
+
+* **The space is a line.** For `g ∈ S₁₀(Γ₀(2))`, the quotient `g/Δ₂` by `Δ₂ = η⁸(z)η⁸(2z)` is a
+  modular form of weight `2` on `Γ₀(2)` (`ratio`): `Δ₂` has no zero in `ℍ` and vanishes to order
+  exactly one step of the local parameter at both cusps, while `g` vanishes at least that much
+  (S52's argument for weight `0`, `EtaPairEigen.lean`). Sturm's bound in weight `2` is
+  `2 · 3/12 < 1`, so `g/Δ₂` is its constant term times `Θ_{D₄}`, and `g = a₁(g) f₂`
+  (`cuspForm_eq_smul_f2`, `finrank_cuspForm_Γ₂_ten`). So `f₂` is an eigenvector of every
+  endomorphism of `S₁₀(Γ₀(2))` (`apply_f2_eq_smul`), with no Sturm comparison against another form.
+-/
+
+open UpperHalfPlane hiding I
+open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup
+open Complex Function Filter Asymptotics ConjAct
+open scoped Real MatrixGroups ModularForm Topology Manifold Pointwise
+
+namespace TauTrack.S73.LevelTwo
+
+open TauTrack TauTrack.S52
+
+/-! ## The space is a line -/
+
+/-- The slash of a quotient in weight `k − a` is the quotient of the slashes in weights `k`
+and `a`. -/
+theorem div_slash_sub (g f : ℍ → ℂ) (k a : ℤ) (σ : SL(2, ℤ)) :
+    (fun τ ↦ g τ / f τ) ∣[k - a] σ = fun τ ↦ (g ∣[k] σ) τ / (f ∣[a] σ) τ := by
+  ext τ
+  simp only [ModularForm.SL_slash_apply]
+  have hd := UpperHalfPlane.denom_ne_zero σ τ
+  rw [show -(k - a) = -k - -a by ring, zpow_sub₀ hd, div_mul_div_comm, mul_comm (f _)]
+
+/-- **`g/Δ₂` is bounded at a cusp** where `Δ₂` has order `1/w` and `w` is a strict period. -/
+theorem isBoundedAtImInfty_div_delta2 (g : CuspForm ((Gamma1 2).map (mapGL ℝ)) 10)
+    (σ : SL(2, ℤ)) {w : ℝ} (hw : 0 < w)
+    (hper : w ∈ (toConjAct (mapGL ℝ σ)⁻¹ • (Gamma1 2).map (mapGL ℝ)).strictPeriods)
+    (hL : ((etaQuotientOrder 2 (fun _ ↦ ((8 : ℕ) : ℤ)) (σ 1 0) : ℚ) : ℝ) = 1 / w) :
+    IsBoundedAtImInfty ((fun τ ↦ g τ / etaPairCuspForm 2 8 h28 τ) ∣[(2 : ℤ)] σ) := by
+  have hk : ∑ δ ∈ (2 : ℕ).divisors, (fun _ ↦ ((8 : ℕ) : ℤ)) δ = 2 * ((8 : ℕ) : ℤ) := by
+    rw [Nat.prime_two.divisors, Finset.sum_pair (by norm_num)]; ring
+  set G := CuspForm.translate g (mapGL ℝ σ) with hGdef
+  set Φ := CuspForm.translate (etaPairCuspForm 2 8 h28) (mapGL ℝ σ) with hΦdef
+  have hcusp : Fact (IsCusp OnePoint.infty
+      (toConjAct (mapGL ℝ σ)⁻¹ • (Gamma1 2).map (mapGL ℝ))) :=
+    ⟨Subgroup.isCusp_of_mem_strictPeriods hw hper⟩
+  have hGcoe : (G : ℍ → ℂ) = (g : ℍ → ℂ) ∣[(10 : ℤ)] σ := rfl
+  have hΦcoe : (Φ : ℍ → ℂ) = (etaPairCuspForm 2 8 h28 : ℍ → ℂ) ∣[((8 : ℕ) : ℤ)] σ := rfl
+  have hG : (G : ℍ → ℂ) =O[atImInfty] fun τ ↦ Real.exp (-2 * π * τ.im / w) :=
+    CuspFormClass.exp_decay_atImInfty G hw hper
+  have hΦτ : ∀ τ : ℍ, Φ τ ≠ 0 := by
+    intro τ
+    have e : Φ τ = ((etaPairCuspForm 2 8 h28 : ℍ → ℂ) ∣[((8 : ℕ) : ℤ)] σ) τ := rfl
+    rw [e, ModularForm.SL_slash_apply]
+    exact mul_ne_zero (etaPairCuspForm_ne_zero 2 8 h28 _)
+      (zpow_ne_zero _ (UpperHalfPlane.denom_ne_zero σ τ))
+  have hΦne : (Φ : ℍ → ℂ) ≠ 0 := fun h0 ↦ hΦτ UpperHalfPlane.I (congrFun h0 _)
+  have hord : orderAtInfty (Φ : ℍ → ℂ) =
+      (((etaQuotientOrder 2 (fun _ ↦ ((8 : ℕ) : ℤ)) (σ 1 0) : ℚ) : ℝ) : EReal) := by
+    rw [hΦcoe]
+    exact orderAtInfty_etaQuotient_slash 2 (fun _ ↦ ((8 : ℕ) : ℤ)) hk σ
+  have hΦ := UpperHalfPlane.isTheta_orderAtInfty hw
+    (SlashInvariantFormClass.periodic_comp_ofComplex Φ hper) (ModularFormClass.holo Φ)
+    (ModularFormClass.bdd_at_infty Φ) hΦne
+  rw [hord, EReal.toReal_coe, hL] at hΦ
+  have hexp : (fun τ : ℍ ↦ Real.exp (-2 * π * τ.im / w)) =
+      fun τ : ℍ ↦ Real.exp (-(2 * π * τ.im * (1 / w))) := by
+    funext τ
+    congr 1
+    ring
+  rw [hexp] at hG
+  have hGΦ : (G : ℍ → ℂ) =O[atImInfty] (Φ : ℍ → ℂ) := hG.trans hΦ.isBigO_symm
+  rw [show (2 : ℤ) = 10 - ((8 : ℕ) : ℤ) by norm_num, div_slash_sub _ _ 10 ((8 : ℕ) : ℤ),
+    ← hGcoe, ← hΦcoe]
+  obtain ⟨C, hC⟩ := hGΦ.bound
+  refine IsBigO.of_bound C (hC.mono fun τ hτ ↦ ?_)
+  rw [norm_div, Pi.one_apply, norm_one, mul_one]
+  exact (div_le_iff₀ (norm_pos_iff.mpr (hΦτ τ))).mpr hτ
+
+/-- `g/Δ₂` slashed by any `σ ∈ SL(2, ℤ)` is bounded at `i∞`. -/
+theorem isBoundedAtImInfty_div_delta2_all (g : CuspForm ((Gamma1 2).map (mapGL ℝ)) 10)
+    (σ : SL(2, ℤ)) :
+    IsBoundedAtImInfty ((fun τ ↦ g τ / etaPairCuspForm 2 8 h28 τ) ∣[(2 : ℤ)] σ) := by
+  by_cases hc : ((2 : ℕ) : ℤ) ∣ σ 1 0
+  · refine isBoundedAtImInfty_div_delta2 g σ one_pos (one_mem_strictPeriods_conj 2 σ hc) ?_
+    rw [etaPairOrder_of_dvd 2 8 h28 hc]
+    norm_num
+  · refine isBoundedAtImInfty_div_delta2 g σ (by norm_num : (0 : ℝ) < (2 : ℕ))
+      (natCast_mem_strictPeriods_conjAct_of_Gamma_le
+        (Subgroup.map_mono (Gamma_le_Gamma1 2)) σ) ?_
+    rw [etaPairOrder_of_not_dvd 2 8 h28 hc]
+    push_cast
+    rfl
+
+/-- `g` on `Γ₁(2)`. -/
+noncomputable def toΓ₁ (g : CuspForm Γ₂ 10) : CuspForm ((Gamma1 2).map (mapGL ℝ)) 10 :=
+  CuspForm.restrict (Subgroup.map_mono (Gamma1_le_Gamma0 2)) g
+
+theorem coe_toΓ₁ (g : CuspForm Γ₂ 10) : ⇑(toΓ₁ g) = ⇑g := rfl
+
+/-- **`g/Δ₂` as a modular form of weight `2` on `Γ₀(2)`**, for `g ∈ S₁₀(Γ₀(2))`. -/
+noncomputable def ratio (g : CuspForm Γ₂ 10) : ModularForm Γ₂ 2 where
+  toFun τ := g τ / delta2 τ
+  slash_action_eq' A hA := by
+    obtain ⟨A, hA, rfl⟩ := hA
+    have hg : (g : ℍ → ℂ) ∣[(10 : ℤ)] A = g :=
+      SlashInvariantForm.slash_action_eqn g _ (Subgroup.mem_map_of_mem _ hA)
+    have hf : (delta2 : ℍ → ℂ) ∣[((8 : ℕ) : ℤ)] A = delta2 :=
+      SlashInvariantForm.slash_action_eqn delta2 _ (Subgroup.mem_map_of_mem _ hA)
+    change (fun τ ↦ g τ / delta2 τ) ∣[(2 : ℤ)] A = _
+    rw [show (2 : ℤ) = 10 - ((8 : ℕ) : ℤ) by norm_num, div_slash_sub _ _ 10 ((8 : ℕ) : ℤ), hg,
+      hf]
+  holo' := by
+    rw [UpperHalfPlane.mdifferentiable_iff]
+    have hg := UpperHalfPlane.mdifferentiable_iff.mp (ModularFormClass.holo g)
+    have hf := UpperHalfPlane.mdifferentiable_iff.mp (ModularFormClass.holo delta2)
+    refine hg.div hf fun z _ ↦ ?_
+    rw [coe_delta2]
+    exact etaPairCuspForm_ne_zero 2 8 h28 _
+  bdd_at_cusps' hc := by
+    rw [OnePoint.isBoundedAt_iff_forall_SL2Z (hc.mono (Subgroup.map_le_range _ _))]
+    intro γ _
+    have h := isBoundedAtImInfty_div_delta2_all (toΓ₁ g) γ
+    rwa [coe_toΓ₁, ← coe_delta2] at h
+
+theorem ratio_apply (g : CuspForm Γ₂ 10) (τ : ℍ) : ratio g τ = g τ / delta2 τ := rfl
+
+theorem delta2_ne_zero (τ : ℍ) : delta2 τ ≠ 0 := by
+  rw [coe_delta2]
+  exact etaPairCuspForm_ne_zero 2 8 h28 τ
+
+/-- The coefficient functional `h ↦ a_n(h)` on `M₂(Γ₀(2))`. -/
+noncomputable def c2 (n : ℕ) : ModularForm Γ₂ 2 →ₗ[ℂ] ℂ :=
+  (PowerSeries.coeff n).comp (qExpansionAt 1)
+
+theorem c2_apply (n : ℕ) (h : ModularForm Γ₂ 2) : c2 n h = (qExpansion 1 h).coeff n := by
+  rw [c2, LinearMap.comp_apply, qExpansionAt_one, CongruenceSubgroup.strictWidthInfty_Gamma0]
+
+/-- **`M₂(Γ₀(2)) = ℂ Θ_{D₄}`**: Sturm's bound in weight `2` is `2 · 3/12 < 1`, so a form is its
+constant term times `Θ_{D₄} = 1 + 24q + ⋯`. -/
+theorem modularForm_two_eq_smul_theta4 (h : ModularForm Γ₂ 2) :
+    h = (qExpansion 1 h).coeff 0 • theta4 := by
+  obtain ⟨c, hc⟩ : ∃ c, (qExpansion 1 h).coeff 0 = c := ⟨_, rfl⟩
+  rw [hc]
+  have hw : Γ₂.strictWidthInfty = 1 := CongruenceSubgroup.strictWidthInfty_Gamma0 2
+  refine ModularForm.eq_of_sturm_bound _ _ fun i hi ↦ ?_
+  rw [card_quotient_Γ₂] at hi
+  have hi0 : i = 0 := by simpa using hi
+  subst hi0
+  rw [hw, ← c2_apply, ← c2_apply, map_smul, smul_eq_mul, c2_apply, c2_apply, hc,
+    coeff_theta4]
+  simp [th4]
+
+/-- **Every cusp form of weight `10` on `Γ₀(2)` is a multiple of `f₂`**: `g = a₁(g) f₂`. -/
+theorem cuspForm_eq_smul_f2 (g : CuspForm Γ₂ 10) : g = (qExpansion 1 g).coeff 1 • f2 := by
+  have hr := modularForm_two_eq_smul_theta4 (ratio g)
+  set c := (qExpansion 1 (ratio g)).coeff 0
+  have hg : g = c • f2 := by
+    ext τ
+    have h := congrArg (fun G : ModularForm Γ₂ 2 ↦ G τ) hr
+    simp only [ratio_apply, smul_apply, smul_eq_mul] at h
+    rw [div_eq_iff (delta2_ne_zero τ)] at h
+    rw [smul_apply, coe_f2, Pi.mul_apply, smul_eq_mul, h]
+    ring
+  have h1 : (qExpansion 1 g).coeff 1 = c := by
+    have hf : (⇑g : ℍ → ℂ) = c • ⇑f2 := by rw [hg]; rfl
+    rw [hf, ModularForm.qExpansion_smul one_pos one_mem_strictPeriods_Γ₂, map_smul,
+      smul_eq_mul, coeff_f2_one, mul_one]
+  rw [h1]
+  exact hg
+
+theorem f2_ne_zero : f2 ≠ 0 := by
+  intro h
+  have h1 := coeff_f2_one
+  rw [h, FunLike.coe_zero, UpperHalfPlane.qExpansion_zero, map_zero] at h1
+  exact zero_ne_one h1
+
+/-- **`S₁₀(Γ₀(2))` is a line.** -/
+theorem finrank_cuspForm_Γ₂_ten : Module.finrank ℂ (CuspForm Γ₂ 10) = 1 :=
+  (finrank_eq_one_iff_of_ne_zero' f2 f2_ne_zero).mpr fun g ↦ ⟨_, (cuspForm_eq_smul_f2 g).symm⟩
+
+/-- **`f₂` is an eigenvector of every endomorphism of `S₁₀(Γ₀(2))`**, with eigenvalue the first
+coefficient of its image; in particular of every Hecke operator. -/
+theorem apply_f2_eq_smul (T : Module.End ℂ (CuspForm Γ₂ 10)) :
+    T f2 = (qExpansion 1 (T f2)).coeff 1 • f2 :=
+  cuspForm_eq_smul_f2 (T f2)
+
+end TauTrack.S73.LevelTwo
