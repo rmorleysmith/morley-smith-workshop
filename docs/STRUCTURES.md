@@ -3732,6 +3732,46 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     cusp forms of weight `k + 2` in the same way. Which products are eigenforms is a question for
     the eta-quotient monoid (`docs/ETA-MONOID.md`).
 
+### 1.119 The level of a theta series is the order of `T` on the condensed module: `Θ_Q(0) + Θ_Q(h)` is in `S₁₀(Γ₀(2))` because `T² = 1` on the `D₄` discriminant form, and with 1.118 it is `768η⁸(z)η⁸(2z)Θ_{D₄}` (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/HurwitzGammaZero.lean` (`3ce2c43`) and
+  `Braiding/LevelTwoJoint.lean` (`6c0e8cd`, with S73's `LevelTwoNewform`, imported read-only).
+  Account `docs/S76-BRAIDINGS.md` §1m. Names: `mslash_eq_slashSL`, `isotropicRes_comp_weilRep`,
+  `glue_weilT_mul_self`, `gamma0_two_le`, `gamma0_two_le_stab`, `mdifferentiable_thetaCosetH`,
+  `isZeroAtImInfty_thetaCosetH`, `thetaQ`, `hasSum_thetaQ`; `thetaQ_eq`, `coeff_f2`,
+  `coeff_f2_prime`. Also `cubeSum_P4Z_class_seven`, `sq_ray_P4Z` (`ShimuraRayJoint`, `9520836`).
+- **Statement.**
+  - In even weight `2w` the metaplectic slash of §1i is the `SL(2, ℤ)` slash:
+    `F ∣ g = (cτ + d)^{−w}ρ(g)⁻¹F(γτ)`, `γ = toSL g`.
+  - For `H` isotropic and `B = H^⊥/H`, condensation `R` intertwines the Weil representations of
+    all of `Mp₂(ℤ)`: `Rρ_A(g) = ρ_B(g)R`.
+  - For `√2ℤ⁴` and `h = (1, 1, 1, 1)/√2`: `‖γ‖² ≡ ⟪γ, h⟫ (mod 1)` on the dual, so `q ∈ ½ℤ/ℤ` on
+    `H^⊥/H` (the `D₄` form) and `T_B² = 1`. Hence `U = ST⁻²S⁻¹` acts trivially on `B`, and
+    `Θ_Q(0) + Θ_Q(h) = (RΘ_Q)(0)` is invariant under `Γ₀(2) = ⟨−1, T, U⟩` in weight `10`.
+  - Harmonic theta series are holomorphic and vanish at `i∞` in positive degree, so
+    `thetaQ ∈ S₁₀(Γ₀(2))` with `q`-expansion `768Σa(n)qⁿ`.
+  - With 1.118: `Θ_Q(0) + Θ_Q(h) = 768η⁸(z)η⁸(2z)Θ_{D₄}(z)`, and `a_p(f₂) = λ_p` at every odd
+    prime, unconditionally.
+  - Waldspurger's coefficient side: `b(tm²) = 0` for `t ≡ 7 (mod 8)`, and
+    `b(tm²)² = b(t)²((μχ_tm⁴) ⋆ a)(m)²`, so the formula reduces to squarefree `t`. Calibration
+    (Note 10, l-functions-and-physics): `b(t)² = 54.3336…·t^{9/2}L(f ⊗ χ_D, 5)` for squarefree
+    `t ≤ 47`, `t ≢ 7 (mod 8)`; not proved.
+- **Classical link.** Our links reached the Hecke–Schoeneberg theorem for harmonic theta series
+  at level `2` (Schoeneberg 1939, Hecke 1940 `[memory]`), the generation of `Γ₀(2)` (here through
+  Kulkarni's Farey symbols, in TauCeti), and, jointly with S73, the newform `2.10.a.a` as the
+  Shimura image of the cube's weight-`11/2` form (Shimura 1973, Sturm 1987). Legendre's
+  three-square theorem gives the empty classes. Waldspurger (1981) and Kohnen–Zagier (1981) for
+  the central values `[memory]`. The route is condensation (S76 §1e) lifted to
+  `Mp₂(ℤ)`, the presented group of §1i, and TauCeti's Farey symbol and Poisson summability.
+- **Could parallel.**
+  - Anyons (S76 §1e): the level is the order of the twist `T` after condensing the boson `h`.
+    Four semions have `T` of order `4`; after condensing, `T² = 1`. So the level drops from `4`
+    to `2`.
+  - Parity (S49): the root number `+1` of 1.118 and the empty classes `t ≡ 7 (mod 8)`, where the
+    twisted root number is `−1`, are the two signs of the same functional equation.
+  - Other harmonics on `D₄`, and other glue vectors (`E₈ ⊃ D₈`, S76 §1f), give scalar forms by the
+    same three steps: the bridge, the intertwiner, and `T`'s order on `H^⊥/H`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

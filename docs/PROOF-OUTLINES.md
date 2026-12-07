@@ -9813,7 +9813,28 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     S73's `heckeRel_P4Z` discharges the relations. At `e = 0`, `r₃(4n) = r₃(n)` (a sum of three
     squares divisible by `4` has even terms).
 
-Done in Lean: items 1–80, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+81. **Empty classes.** A square is `0, 1` or `4 (mod 8)`, so no sum of three squares is
+    `7 (mod 8)`. For `t ≡ 7 (mod 8)`, `b(tm²) = 0` by strong induction on `m`: odd `m` keeps
+    `tm² ≡ 7`, even `m` uses `b(4n) = c·b(n)` from `F(2y) = cF(y)`.
+82. **Waldspurger reduced.** Square the ray identity: `b(tm²)² = b(t)²((μχ_tm⁴) ⋆ a)(m)²`.
+83. **Even-weight bridge.** `F ↦ (cτ + d)^{−w}ρ(g)⁻¹F(γτ)` is a right action (cocycle of
+    `denom`, `ρ(gh)⁻¹ = ρ(h)⁻¹ρ(g)⁻¹`); it agrees with the metaplectic slash on `s` and `r`
+    because `(√τ)^{2w} = τ^w`. The set of agreement is a subgroup, so it is all of `Mp₂(ℤ)`.
+84. **Condensation on `Mp₂(ℤ)`.** `RS_A = S_BR`, `RT_A = T_BR` (§1e) and equal Gauss signs give
+    `Rρ_A(s) = ρ_B(s)R` and `Rρ_A(r) = ρ_B(r)R`; the intertwining set is a subgroup.
+85. **`T² = 1` on `D₄`.** For `γ = k/√2` in the dual of `√2ℤ⁴`,
+    `‖γ‖² − ⟪γ, h⟫ = Σk_j(k_j − 1)/2 ∈ ℤ`. On `H^⊥`, `b(x, x) = b(x, h) = 0`; the polar identity
+    gives `2q(x) = b(x, x) = 0`, so `T_B² = 1`.
+86. **`Γ₀(2)`-invariance.** `Θ(γτ) = (cτ + d)¹⁰ρ_A(g)Θ(τ)` (item 83), so
+    `(Θ_0 + Θ_h) ∣ γ = (ρ_B(g)RΘ)(0)`. For `g = t`, `T_B` fixes `0`; for `g = st⁻²s⁻¹`,
+    `ρ_B(t²) = 1`; `−1` acts trivially in even weight. TauCeti's Farey symbol: `Γ₀(2)` is generated
+    by `−1`, `−T` and `(−1 1; −2 1) = −UT⁻¹`.
+87. **Cusp form.** `|λ(x)|^k e^{−πy‖x‖²}` is summable (Poisson summability of a Schwartz
+    function), giving holomorphy and, with dominated convergence and `λ(0)^k = 0`, decay at `i∞`.
+    Each `Θ ∣ γ` is a linear functional of the vector `Θ_Q`, a finite sum of components, so it
+    vanishes at `i∞` too. With S73's Sturm identification (1.118): `thetaQ = 768f₂`.
+
+Done in Lean: items 1–87, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
-(49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74) and 1.117 (75–80).
+(49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74), 1.117 (75–80) and 1.119 (81–87).
 

@@ -698,8 +698,76 @@ and Waldspurger's theorem (1981; Kohnen–Zagier 1981 for the plus space `[memor
 the generators, outside the Euler product, as `DIRICHLET-ALGEBRA-STRUCTURE.md` §5 item 4 put it
 ("the sieve cannot see them"). Not proved here.
 
-Not done: Waldspurger's formula for `b(t)²` (S73's proposal (b) is for odd `D`); other
-harmonics; the scalar `Γ₀(2)` form (§1k).
+Not done: Waldspurger's formula for `b(t)²` (§1m has its reduction to squarefree `t` and the
+empty classes); other harmonics. The scalar `Γ₀(2)` form is §1m.
+
+## 1m. The scalar `Γ₀(2)` form and the newform (`HurwitzGammaZero`, `LevelTwoJoint`, 7 Dec 2026)
+
+Owner's request (7 Dec 2026): do Waldspurger if it is straightforward, then continue jointly with
+S73 on the scalar form. The split agreed with S73: S76 puts `Θ_Q(0) + Θ_Q(h)` in `S₁₀(Γ₀(2))`.
+S73 builds `f₂ = η⁸(z)η⁸(2z)Θ_{D₄}(z)`, its Fricke sign, and the Sturm identification
+(STRUCTURES 1.118, `S73/LevelTwoNewform.lean`). `LevelTwoJoint` joins the two.
+
+**Waldspurger, the part that is straightforward.** The full theorem needs `L(f ⊗ χ_D, s)` at
+the centre, so it waits on the analytic continuation. Two pieces do not wait, and they are in
+`ShimuraRay` and `ShimuraRayJoint`:
+- `cubeSum_class_seven`, `cubeSum_P4Z_class_seven`, `r3_class_seven`: **`b(tm²) = 0` for
+  `t ≡ 7 (mod 8)`**. A sum of three squares is never `7 (mod 8)`, so the shell is empty
+  (`shell3_eq_empty`), and `4ᵏ·7 (mod 8)` reduces to it by `F(2y) = cF(y)`. These are the classes
+  where the root number of `f ⊗ χ_D` is `−1`: the coefficient side of a vanishing central value.
+- `sq_ray_P4Z`: **`b(tm²)² = b(t)²·((μχ_tm⁴) ⋆ a)(m)²`**. The squares in a class are fixed by
+  the square of its generator, so Waldspurger's formula reduces to squarefree `t`. This is
+  Kohnen–Zagier's `m`-factor.
+
+Calibration, not proved, with the corpus's Note 10 (l-functions-and-physics, DERIVATIONS 10.4):
+`b(t)² = 54.33364353·t^{9/2}·L(f ⊗ χ_D, 5)` for every squarefree `t ≤ 47` with `t ≢ 7 (mod 8)`.
+Here `D` is the discriminant of `ℚ(√−t)`, and `54.3336… = 144/L(f ⊗ χ₋₄, 5)` with
+`L(f ⊗ χ₋₄, 5) = 2.650291618`. The twisted `L`-values come from the functional equation at level
+`2D²` (odd `D`) or `D²` (even `D`), with root number `+1`. Note 10 found one constant across
+seven `ℚ₂` classes with `g = η(z)²η(2z)⁷η(4z)²`, `b = 12a`.
+
+**The scalar form.** `HurwitzGammaZero` (standard axioms):
+
+| Lean name | Statement |
+|---|---|
+| `slashSL`, `slashSL_slashSL`, `mslash_eq_slashSL` | **in even weight `2w` the metaplectic slash is the `SL(2, ℤ)` slash** `F ↦ (cτ + d)^{−w}ρ(g)⁻¹F(γτ)` |
+| `isotropicRes_comp_weilRep` | **condensation intertwines the `Mp₂(ℤ)` Weil representations**: `R ρ_A(g) = ρ_B(g) R`, `B = H^⊥/H` |
+| `exists_inner_self_sub_inner_hvec`, `quadratic_hClass`, `pairing_self_of_mem`, `two_zsmul_quadratic_of_mem` | on `ℤ⁴/√2`, `‖γ‖² ≡ ⟪γ, h⟫ (mod 1)`; `h` isotropic; on `H^⊥` the pairing is alternating and `2q = 0` |
+| `glueH`, `glueB`, `glue_weilT_mul_self`, `sum_glueH` | `H = {0, h}`; the `D₄` module `H^⊥/H`; **`T² = 1` there**; `Σ_H f = f(0) + f(h)` |
+| `hurThetaVec_toSL_smul`, `thetaQFun_slash` | `Θ_Q(γτ) = (cτ + d)¹⁰ρ_A(g)Θ_Q(τ)`; `(Θ ∣[10] γ)(τ) = (ρ_B(g)RΘ_Q(τ))(0)` |
+| `gamma0_two_le` | `Γ₀(2) = ⟨−1, T, U⟩`, `U = (1 0; 2 1)`, from TauCeti's Farey symbol of `Γ₀(2)` |
+| `T_mem_stab`, `uMat_mem_stab`, `gamma0_two_le_stab` | `T` fixes the `0`-class; `ρ_B(ST⁻²S⁻¹) = 1`; **`Θ_Q(0) + Θ_Q(h)` is `Γ₀(2)`-invariant in weight `10`** |
+| `mdifferentiable_thetaCosetH`, `isZeroAtImInfty_thetaCosetH` | harmonic coset theta series are holomorphic, and vanish at `i∞` in positive degree |
+| `thetaQ`, `thetaQ_apply`, `hasSum_thetaQ` | **`thetaQ ∈ S₁₀(Γ₀(2))`**, values `Θ_Q(0) + Θ_Q(h)`, `q`-expansion `768 Σ a(n)qⁿ` |
+| `thetaQ_eq`, `coeff_f2`, `coeff_f2_prime` (`LevelTwoJoint`) | **`Θ_Q(0) + Θ_Q(h) = 768η⁸(z)η⁸(2z)Θ_{D₄}(z)`**; `a_n(f₂)` is the Hurwitz Euler product; **`a_p(f₂) = λ_p`** at every odd prime |
+
+The proofs:
+- *Bridge.* Both sides are right actions of `Mp₂(ℤ)`: the slash by the cocycle
+  `denom(gh, τ) = denom(g, hτ)denom(h, τ)`, the representation by `ρ(gh)⁻¹ = ρ(h)⁻¹ρ(g)⁻¹`. They
+  agree on `s` and `r`, since `(√τ)^{2w} = τ^w = denom(S, τ)^w` and likewise for `R`.
+- *Condensation.* §1e gives `RS_A = S_BR` and `RT_A = T_BR`; TauCeti's
+  `gaussSign_orthogonalQuotient` makes the phases `e(−σ/8)` equal; the set where `R` intertwines
+  is a subgroup containing `s` and `r`.
+- *The `D₄` module.* With `γ = k/√2`, `‖γ‖² − ⟪γ, h⟫ = Σ k_j(k_j − 1)/2 ∈ ℤ`. So on `H^⊥`,
+  `b(x, x) = b(x, h) = 0`, and `2q(x) = b(x, x)` by the polar identity.
+- *Invariance.* The slash-stabiliser of `Θ` is a subgroup of `SL(2, ℤ)`. It contains `−1` (even
+  weight), `T` (`q(0) = 0`), and `U = toSL(st⁻²s⁻¹)`, because `ρ_B(t²) = T_B² = 1`. TauCeti's
+  `comap_group_gamma0Two` and `comap_group_le` give `Γ₀(2)` from the side generators `−T` and
+  `(−1 1; −2 1) = −UT⁻¹`.
+- *Analysis.* `|λ(x)|^k e^{−πy‖x‖²}` is summable (TauCeti's `summable_norm_poisson_left` on
+  `powGauss`), so the series is holomorphic (`differentiableOn_tsum_of_summable_norm`). Each term
+  tends to `0` at `i∞`: the term at `x = 0` is `λ(0)^k = 0`, so dominated convergence applies.
+  Every slash `Θ ∣ γ` is a linear functional of the vector `Θ_Q`, a finite combination of its
+  components, so `thetaQ` vanishes at every cusp.
+
+The reading. `D₄ = √2𝒪` is glued from four semions along the boson `h`. Its discriminant form has
+`q ∈ ½ℤ/ℤ`, so `T²` acts trivially and `Γ₀(2)` fixes the vacuum component: the level of a theta
+series is the order of `T` on the condensed module. The Fricke sign `w₂ = −1` and the root number
+`+1` are S73's (1.118).
+
+Not done: Waldspurger's theorem itself (central values of `L(f ⊗ χ_D, s)`); the Fricke
+involution on the theta side (the similarity `x ↦ (1 + i)x` of `𝒪`, a 90° rotation in the cube
+group, which keeps `P₄`); the scalar forms of other harmonics.
 
 ## 2. The table for `ℤ/2`
 
@@ -873,6 +941,14 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
   Our links reach them through the Bell series of CauchyDirichlet, with the twist read as a
   Teichmüller vector removed and added back (`Hub/LocalFactors`), S73's `RayEuler` (`e = 0`, odd
   `m`), and S73's `heckeRel_P4Z` (Pall's count) for the unconditional `P₄` statements.
+- **`thetaQ`, `gamma0_two_le_stab`, `thetaQ_eq`, `coeff_f2_prime`.** The Hecke–Schoeneberg
+  theorem for harmonic theta series of level `N` (Schoeneberg 1939, Hecke 1940 `[memory]`) at
+  `D₄`, `N = 2`; the generation of `Γ₀(2)` (classical; Kulkarni's Farey symbols 1991, in
+  TauCeti); with S73, the newform `2.10.a.a` as `η⁸(z)η⁸(2z)Θ_{D₄}` and as the Shimura image of the
+  cube's weight-`11/2` form (Shimura 1973, Sturm 1987). Our links reach them through
+  condensation (§1e) lifted to all of `Mp₂(ℤ)`, the even-weight bridge from §1i's presented group,
+  and `T² = 1` on the `D₄` module. The empty classes `t ≡ 7 (mod 8)` are Legendre's three-square
+  theorem in one direction; the vanishing central values there are Waldspurger's, not proved.
 
 ## 5. What the libraries had, and what this adds
 
@@ -1052,6 +1128,16 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   half-integral `T(p²)` or ray identity. `grep -rliE "Kohnen|Waldspurger|halfIntegral"` over
   TauCeti (pin `0ebf08ec8a`) gives 17 files, all references in period polynomials, genus
   characters and root systems (7 Dec 2026).
+- **The scalar `Γ₀(2)` form (§1m, 7 Dec 2026).** octo (`--scope everything`) for "Gamma0 2 is
+  generated by T and the matrix (1 0; 2 1)" and "subgroup closure generators of congruence
+  subgroup Gamma0" returns Mathlib's `Gamma0` API and `SL2Z_generators`, no generators of
+  `Γ₀(N)`. `grep -rln "Gamma0 2\|Γ₀(2)"` over TauCeti (pin `0ebf08ec8a`) lists four files:
+  `ThetaSeries/D4.lean`, `Modular/CosetTriple.lean`, `Modular/FareySymbol/Basic.lean` and
+  `FareySymbol/Generators.lean` (`comap_group_gamma0Two`, used here). TauCeti's
+  `ThetaSeries/GeneralLevel.lean` is the Hecke–Schoeneberg theorem for plain theta series
+  (`thetaFormGamma0`), and `ThetaSeries/Basic.lean` and `Cusp.lean` have holomorphy and the cusp
+  limit for plain coset theta series only (`grep -n "MDifferentiable\|IsZeroAtImInfty"` over
+  `ThetaSeries/`); nothing for harmonic weights or the metaplectic slash.
 
 ## 6. Open
 
@@ -1069,10 +1155,9 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
      done (§1i: `Mp₂(ℤ)` presented, its Weil representation, the theta vector of every rank in
      weight `n/2`), and so are harmonic weights (§1j: weight `n/2 + k`). Still open: the pairing
      of the theta vector of `⟨2N⟩` with the plus-space components, the identification with the
-     analytic `Mp₂(ℤ)` of pairs `(γ, √(cτ + d))`, and the scalar `Γ₀(2)` form of the Shimura
-     lift (§1k has the lift as components `0 + h` of a weight-10 theta vector, its Euler product
-     unconditional with S73's `heckeRel_P4Z`, and §1l every square class `t·□`; the newform
-     identification is calibration);
+     analytic `Mp₂(ℤ)` of pairs `(γ, √(cτ + d))` in odd weight (even weight is §1m's
+     `mslash_eq_slashSL`). The scalar `Γ₀(2)` form of the Shimura lift and the newform
+     identification are done (§1m, with S73's 1.118);
    - genus `g`: `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3; PaperLib's `prodTensorEquiv`);
    - condensation of a boson subgroup is done (§1e, our own proof that the fibre sum intertwines
      `S` and `T`), and so is gluing for theta series, with worked examples `Dₙ ⊂ Dₙ⁺` and
