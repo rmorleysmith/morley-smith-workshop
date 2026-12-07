@@ -3805,6 +3805,34 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Parity (S49): the trace kills the level-one part. In weight `10` that part is `0`, so `U₂`
     and `W₂` determine each other on the whole space.
 
+### 1.121 The Fricke sign of a harmonic theta series is the weight's `i`-power times the character of the similarity: `√2𝒪` is `2`-modular through `(1 + i)`, and `P₄ ∘ Hopf` is invariant, so `w₂(f₂) = −1` from the lattice (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/HurwitzFricke.lean` (`6ab7f69`,
+  `4251d12`; imports S73's `LevelTwoNewform` and `LevelTwoAtkinLehner` read-only). Account
+  `docs/S76-BRAIDINGS.md` §1n. Names: `covolume_quatLattice`, `dualEquiv`, `tsum_quatQ_S_smul`,
+  `thetaQ_S_smul_dual`, `frk`, `quatQ_psiR`, `thetaQ_S_smul`, `thetaQ_fricke`,
+  `f2_fricke_of_theta`, `W2_f2_of_theta`, `coeff_f2_two_of_theta`.
+- **Statement.**
+  - Poisson on `L = √2ℤ⁴` (covolume `4`, dual `ℤ⁴/√2`) for the `Q`-weighted cosets, `Q = P₄ ∘ Hopf`.
+  - The glue vector `h` cuts `L^∨` to `M^∨ = D₄/√2`, `M = √2𝒪`; the similarity `y ↦ (1 + i)y/2`
+    maps `M` onto `M^∨` with `Q((1 + i)y/2) = Q(y)/16`.
+  - Hence `Θ(−1/τ) = −(τ¹⁰/32)Θ(τ/2)` and `Θ(−1/(2z)) = −32z¹⁰Θ(z)`: `w₂ = −1`.
+  - With 1.118–1.120: S73's `f₂(−1/(2z)) = −32z¹⁰f₂(z)` and `W₂f₂ = −f₂` follow from the lattice,
+    and Atkin–Lehner's `a₂ = −2⁴w₂` gives `a₂ = 16`, the Euler factor's value.
+- **Classical link.** Our links reached the Fricke transformation of harmonic theta series of
+  modular lattices (Hecke 1940, Schoeneberg 1939; Quebbemann 1995 for modular lattices
+  `[memory]`), at `D₄`, and with S73, Atkin–Lehner's `a_p = −p^{k/2−1}w_p` (1970) at `p = 2`. The
+  route is S76's harmonic Poisson summation (§1j), the glue vector of 1.119, and Hurwitz's
+  two-sided ideal `(1 + i)𝒪` (1919). TauCeti's `thetaSeries_slash_frickeGL` is the plain case.
+- **Could parallel.**
+  - The root number is `(−i)^k ε` for a harmonic of degree `k` on a rank-4 `2`-modular lattice,
+    `ε` the character of the similarity on the harmonic. For `4 ∣ k` it is `ε`: a rotation
+    eigenvalue, read as a parity (S49).
+  - The level (1.119: order of `T` on `H^⊥/H`) and the Fricke sign both come from `𝒪` and its
+    ideal `(1 + i)𝒪`; at odd `p` the same role belongs to S73's quaternion neighbours (1.114).
+  - Other `2`-modular lattices (`E₈ ⊃ √2E₈`, Barnes–Wall) and the `3`-modular `A₂ ⊗ A₂`: the
+    same proof with their similarities.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

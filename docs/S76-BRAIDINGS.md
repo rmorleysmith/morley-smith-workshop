@@ -765,9 +765,44 @@ The reading. `D₄ = √2𝒪` is glued from four semions along the boson `h`. I
 series is the order of `T` on the condensed module. The Fricke sign `w₂ = −1` and the root number
 `+1` are S73's (1.118).
 
-Not done: Waldspurger's theorem itself (central values of `L(f ⊗ χ_D, s)`); the Fricke
-involution on the theta side (the similarity `x ↦ (1 + i)x` of `𝒪`, a 90° rotation in the cube
-group, which keeps `P₄`); the scalar forms of other harmonics.
+Not done: Waldspurger's theorem itself (central values of `L(f ⊗ χ_D, s)`); the scalar forms of
+other harmonics. The Fricke involution on the theta side is §1n.
+
+## 1n. The Fricke involution on the theta side (`HurwitzFricke`, 7 Dec 2026)
+
+Owner's go-ahead (7 Dec 2026) for S73's round 10, `S₁₀(Γ₀(2)) = ℂf₂` and Atkin–Lehner's
+`a₂ = −2⁴w₂` (STRUCTURES 1.120, `S73/LevelTwoAtkinLehner.lean`). Alongside it, S76 derived the
+Fricke sign from the lattice `M = √2𝒪`, with no eta quotient and no `E₂`, and joined the two.
+
+| Lean name | Statement |
+|---|---|
+| `covolume_quatLattice`, `hurVec_mem_dual`, `exists_hurVec_eq`, `dualEquiv` | `√2ℤ⁴` has covolume `4` and dual `ℤ⁴/√2` (TauCeti's `covolume_smul`, unimodular `ℤ⁴`) |
+| `tsum_quatQ_S_smul` | **Poisson summation for a `Q`-weighted coset**: `Σ_ℓ Q(γ + ℓ)e^{πi‖γ+ℓ‖²(−1/τ)} = −(τ¹⁰/4) Σ_{m ∈ L^∨} e(⟪γ, m⟫)Q(m)e^{πiτ‖m‖²}` |
+| `thetaQ_S_smul_dual`, `one_add_cexp_hvec` | `Θ(−1/τ) = −(τ¹⁰/4) Σ_m (1 + e(⟪h, m⟫))Q(m)e^{πiτ‖m‖²}`; `1 + e(⟪h, k/√2⟫) = 2` or `0` as `Σk_j` is even or odd |
+| `frk`, `frk_injective`, `exists_frk`, `even_sum_frk` | `(1 + i)/2` on doubled Hurwitz coordinates is a bijection onto `D₄ = {k : Σk_j even}` |
+| `psiR`, `quatQ_psiR`, `hurVec_frk`, `norm_sq_hurVec_frk` | **`Q((1 + i)y/2) = Q(y)/16`**, norms halve |
+| `thetaQ_S_smul` | **`Θ(−1/τ) = −(τ¹⁰/32)Θ(τ/2)`** |
+| `thetaQ_fricke` | **`Θ(−1/(2z)) = −32z¹⁰Θ(z)`**: `w₂ = −1` |
+| `f2_fricke_of_theta`, `W2_f2_of_theta` | S73's `f2_fricke` and `W₂f₂ = −f₂` from the lattice, through `thetaQ = 768f₂` |
+| `coeff_f2_two_of_theta` | **`a₂(f₂) = 16`** from the lattice's `w₂` and S73's `a₂ = −2⁴w₂`, equal to the Euler factor's `aLift 2` |
+
+The proof, in one line: Poisson on `L = √2ℤ⁴`, the glue vector cuts `L^∨` to `M^∨ = D₄/√2`, and
+`M^∨ = ((1 + i)/2)·M` with `Q` invariant. Behind it, `𝒪^∨ = (1 + i)𝒪` for the Euclidean form. On
+the Hopf image, `(1 + i)/√2` is a quarter turn about an axis
+(`hopfE((1 + i)y/2) = ½(h₀, −h₂, h₁)`), and the octahedral harmonic `P₄` does not see it.
+
+The reading. The sign `w₂ = −1` is `(τ/i)¹⁰ = −τ¹⁰`: weight `10 ≡ 2 (mod 4)`, times `+1` from
+the rotation. The root number `i¹⁰w₂ = +1` is the rotation's `+1` alone. A harmonic that the
+quarter turn negates would give `w₂ = +1` and root number `−1`. In general the same steps give
+root number `(−i)^k ε` for a harmonic of degree `k` on this rank-4 lattice, where `ε` is the sign
+by which the harmonic sees the similarity. So for `4 ∣ k` the root number is that sign.
+`M` is `2`-modular: `D₄` is similar to its dual (Quebbemann's sense `[memory]`). The level `2`
+of §1m (the order of `T` on `H^⊥/H`) and the Fricke sign here both come from `𝒪` and its
+two-sided ideal `(1 + i)𝒪`.
+
+Not done: the general statement for any `2`-modular lattice and harmonic (TauCeti's
+`thetaSeries_slash_frickeGL` is the plain case); the character of the similarity on other
+harmonics.
 
 ## 2. The table for `ℤ/2`
 
@@ -949,6 +984,12 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
   condensation (§1e) lifted to all of `Mp₂(ℤ)`, the even-weight bridge from §1i's presented group,
   and `T² = 1` on the `D₄` module. The empty classes `t ≡ 7 (mod 8)` are Legendre's three-square
   theorem in one direction; the vanishing central values there are Waldspurger's, not proved.
+- **`thetaQ_fricke`, `W2_f2_of_theta`, `coeff_f2_two_of_theta`.** The Fricke transformation of
+  a harmonic theta series of a modular lattice (Hecke 1940, Schoeneberg 1939; modular lattices,
+  Quebbemann 1995 `[memory]`), at `D₄ = √2𝒪`, and with S73, Atkin–Lehner's `a_p = −p^{k/2−1}w_p`
+  (1970) at `p = 2`. Our links reach them through Poisson summation for the harmonic theta vector
+  (§1j), the glue vector of §1m, and the similarity `(1 + i)` of the Hurwitz order, under which
+  `P₄ ∘ Hopf` is invariant.
 
 ## 5. What the libraries had, and what this adds
 
@@ -1138,6 +1179,14 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   (`thetaFormGamma0`), and `ThetaSeries/Basic.lean` and `Cusp.lean` have holomorphy and the cusp
   limit for plain coset theta series only (`grep -n "MDifferentiable\|IsZeroAtImInfty"` over
   `ThetaSeries/`); nothing for harmonic weights or the metaplectic slash.
+- **The theta-side Fricke involution (§1n, 7 Dec 2026).** octo (`--scope everything`) for "dual
+  lattice of a scalar multiple of the span of an orthonormal basis" returns Mathlib's
+  `BilinForm.dualSubmodule_span_of_basis`. `grep -rn "dual_smul\|dual_span_orthonormal"` over
+  TauCeti (pin `0ebf08ec8a`) finds `ZLattice.dual_smul` (`Scaling.lean`) and
+  `dual_span_orthonormalBasis` (`Dual.lean`); `ZLattice.covolume_smul` and
+  `IsUnimodular.covolume_eq_one` give the covolume. TauCeti's `ThetaSeries/Fricke.lean`
+  (`thetaSeries_slash_frickeGL`) is the Fricke law for plain theta series `Θ_L`, with
+  `√N • L^∨` as partner; no harmonic version and no similarity of a quaternion order.
 
 ## 6. Open
 
@@ -1157,7 +1206,8 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
      of the theta vector of `⟨2N⟩` with the plus-space components, the identification with the
      analytic `Mp₂(ℤ)` of pairs `(γ, √(cτ + d))` in odd weight (even weight is §1m's
      `mslash_eq_slashSL`). The scalar `Γ₀(2)` form of the Shimura lift and the newform
-     identification are done (§1m, with S73's 1.118);
+     identification are done (§1m, with S73's 1.118), and so is its Fricke involution on the
+     theta side (§1n, with S73's 1.120);
    - genus `g`: `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3; PaperLib's `prodTensorEquiv`);
    - condensation of a boson subgroup is done (§1e, our own proof that the fibre sum intertwines
      `S` and `T`), and so is gluing for theta series, with worked examples `Dₙ ⊂ Dₙ⁺` and

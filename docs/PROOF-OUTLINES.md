@@ -9873,7 +9873,21 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     Each `Θ ∣ γ` is a linear functional of the vector `Θ_Q`, a finite sum of components, so it
     vanishes at `i∞` too. With S73's Sturm identification (1.118): `thetaQ = 768f₂`.
 
-Done in Lean: items 1–87, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+88. **Dual and covolume.** `(√2ℤ⁴)^∨ = ℤ⁴/√2`: pair with `√2e_j`. `covol(√2ℤ⁴) = |√2|⁴·1 = 4`.
+89. **Poisson for `Q`.** Write `Q` as thirty-six isotropic eighth powers (item 72); apply the
+    harmonic Poisson law (item 62) to each; recombine on the dual. Factor
+    `4⁻¹(−iτ)²(−τ)⁸ = −τ¹⁰/4`.
+90. **Glue cuts the dual.** `Θ_0 + Θ_h` at `−1/τ` has weight `1 + e(⟪h, m⟫)` on `m = k/√2`; this
+    is `1 + (−1)^{Σk_j}`, so only `D₄/√2 = M^∨` survives, with factor `2`.
+91. **The similarity.** `inl k ↦ (k₀ − k₁, k₀ + k₁, k₂ − k₃, k₂ + k₃)`, `inr k ↦` the same with
+    `+1` in the second and fourth places: a bijection from doubled Hurwitz coordinates onto `D₄`
+    (parity of `k₀ + k₁` picks the side). It is `(1 + i)/2` on `ℝ⁴`, halving norms, and
+    `Q((1 + i)y/2) = Q(y)/16` by `ring` (the Hopf image turns by a quarter, `P₄` is octahedral).
+92. **Fricke.** Items 89–91: `Θ(−1/τ) = −(τ¹⁰/4)·2·(1/16)Θ(τ/2)`; put `τ = 2z`. With
+    `Θ = 768f₂` and S73's `W2_apply`, `atkinLehner_coeff_two`: `W₂f₂ = −f₂`, `a₂ = 16`.
+
+Done in Lean: items 1–92, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
-(49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74), 1.117 (75–80) and 1.119 (81–87).
+(49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74), 1.117 (75–80), 1.119 (81–87) and
+1.121 (88–92).
 
