@@ -10425,3 +10425,24 @@ Done in Lean: items 1–184, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 
 (119–125), 1.129 (126–133), 1.130 (134–141), 1.131 (142–146), 1.132 (147–155), 1.133
 (156–161), 1.134 (162–166), 1.135 (167–171), 1.136 (172–177), 1.137 (178–183) and 1.138 (184).
 
+## S77: the four ladders (7 Dec 2026)
+
+Account `docs/S77-LADDERS.md`.
+
+1. **`Z_g(t) → ζ(2g − 2)` for `g ≥ 2`.** Each term `n^{2−2g}e^{−t(n²−1)}` is at most `n^{2−2g}` for `t ≥ 0`, and
+   `Σ n^{2−2g}` converges for `g ≥ 2`. Tannery's theorem (`tendsto_tsum_of_dominated_convergence`) moves the limit
+   `t → 0⁺` inside the sum, and each term tends to `n^{2−2g}`. Mathlib's `zeta_eq_tsum_one_div_nat_add_one_cpow`
+   identifies the sum, and `riemannZeta_two_mul_nat` gives the Bernoulli form (`tendsto_partitionFn_zeta`, `tendsto_partitionFn_bernoulli`).
+2. **The Mellin transform `Γ(s)ζ(2s + 2g − 2)`.** `F_g(t) = Σ aₙe^{−pₙt}` with `aₙ = n^{2−2g}`, `pₙ = n²`.
+   Mathlib's `hasSum_mellin` interchanges sum and integral when `Σ‖aₙ‖pₙ^{−Re s}` converges (`Re s > (3 − 2g)/2`)
+   and the integral converges at `0` (`Re s > 0`). Then `Σ n^{2−2g}n^{−2s} = ζ(2s + 2g − 2)` (`mellin_heatSum`).
+3. **The torus.** Fold `n` and `−n` in `Σ_{n∈ℤ}e^{−tn²} = 1 + 2F_1(t)`; this is `θ(it/π)`, so
+   `Z_1 = e^t(θ(it/π) − 1)/2`. S73's `jacobiTheta_I_inv` (Mathlib's `jacobiTheta_S_smul`) gives the inversion
+   `θ(it/π) = √(π/t)·θ(iπ/t)`; the second theta is `Σ_m e^{−π²m²/t}` (`tsum_int_exp_sq_inversion`). As `t → 0⁺`
+   the `m`-sum tends to 1, so `√t Z_1(t) → √π/2`.
+4. **Verlinde numbers.** `V_1(k) = k + 1` since every summand is 1. At level `k` the values `sin²(πj/(k + 2))` are
+   rational for `k = 1, 2, 4` (`3/4`; `1/2, 1`; `1/4, 3/4, 1`), so `V_g(k)` is a finite sum of powers, computed in
+   closed form (`verlinde_level_one/two/four`).
+
+Done in Lean: items 1–4, named in STRUCTURES 1.139.
+

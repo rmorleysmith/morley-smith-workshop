@@ -4432,6 +4432,32 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The device "multiply by `Δ` to reach the cusp space, divide afterwards" works for every
     non-cusp Jacobi form of index one.
 
+### 1.139 Two-dimensional `SU(2)` Yang–Mills is a heat sum over dimensions:  weak coupling gives `ζ(2g − 2)`, the Mellin transform is `Γ(s)ζ(2s + 2g − 2)`, and on the torus strong/weak duality is theta inversion (7 Dec 2026)
+
+- **Status.** Lean, standard axioms; a toy model. `TauTrack/YangMills/` (`Partition`, `Mellin`, `Torus`,
+  `Verlinde`). Account `docs/S77-LADDERS.md` §A. Names: `partitionFn`, `heatSum`, `summable_ymTerm`,
+  `summable_ymTerm_of_two_le`, `partitionFn_eq`, `tendsto_partitionFn_zeta`, `tendsto_partitionFn_bernoulli`,
+  `mellin_heatSum`, `partitionFn_one_eq_jacobiTheta`, `tsum_int_exp_sq_inversion`, `partitionFn_one_instanton`,
+  `tendsto_sqrt_mul_partitionFn_one`, `verlinde`, `verlinde_one`, `verlinde_level_one`, `verlinde_level_two`,
+  `verlinde_level_four`.
+- **Statement.**
+  - `Z_g(t) = Σ_{n≥1} n^{2−2g}e^{−t(n²−1)}` converges for `t > 0`, and for `t ≥ 0` when `g ≥ 2`, and
+    `Z_g(t) → ζ(2g − 2)` as `t → 0⁺` for `g ≥ 2`.
+  - `∫₀^∞ t^{s−1}F_g(t)dt = Γ(s)ζ(2s + 2g − 2)` for `Re s > max(0, (3 − 2g)/2)`, where `Z_g = e^tF_g`.
+  - `Z_1(t) = e^t(θ(it/π) − 1)/2`, and `Σ_{n∈ℤ}e^{−tn²} = √(π/t)Σ_{m∈ℤ}e^{−π²m²/t}`.
+  - The Verlinde numbers of `SU(2)_k` at `g = 1` and at levels 1, 2 and 4 in every genus; `V_g(1) = 2^g`.
+- **Classical link.** Migdal (1975), Witten (1991, 1992) and Verlinde (1988) `[memory]`: the weak-coupling limit is
+  Witten's volume `2ζ(2g − 2)/(2π²)^{g−1}` of the moduli space of flat `SU(2)` connections, and the `m`-sum is the
+  instanton expansion. Our links that reached them: S73's Mellin method (`mellin_heatMoment`), S73's theta inversion
+  (`jacobiTheta_I_inv`), and the semion as `SU(2)₁` (1.85). No novelty is claimed.
+- **Could parallel.**
+  - Fibre: the theta inversion. It is the torus duality here, Hecke's inversion in 1.101, and the `S` of every Weil
+    representation (1.89).
+  - `V_g(1) = 2^g` is the dimension of the Weil representation of the semion on `(ℤ/2)^g`. Every abelian braiding of
+    S76 has Verlinde numbers `|A|^{g}` in the same way; `SU(2)_k` for `k ≥ 2` is the first non-abelian case.
+  - The same `ζ(2g − 2)` appears three ways: weak coupling, the large-level limit of `V_g(k)`, and a special value of
+    the Mellin transform.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

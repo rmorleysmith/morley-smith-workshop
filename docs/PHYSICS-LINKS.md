@@ -982,6 +982,24 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   `Φ₄² = −27648`) from their own characters; then the `c + c̃ = 24` pairs with the Monster
   module (Gaberdiel, Hampapura and Mukhi `[memory]`).
 
+### B7. Two-dimensional `SU(2)` Yang–Mills: a sum over representations, weak coupling and `ζ(2g − 2)`, the torus as theta (S77 §A)
+
+- **Mathematics (Lean, `TauTrack/YangMills/`).** `Z_g(t) = Σ_n n^{2−2g}e^{−t(n²−1)}` with `t = e²A/8`;
+  `Z_g(t) → ζ(2g − 2)` as `t → 0⁺` for `g ≥ 2`; `∫₀^∞ t^{s−1}F_g = Γ(s)ζ(2s + 2g − 2)`;
+  `Z_1(t) = e^t(θ(it/π) − 1)/2` with the inversion `t ↦ π²/t`; Verlinde numbers `V_g(1) = 2^g`, levels 2 and 4.
+  STRUCTURES 1.139.
+- **Physical reading.** Two-dimensional Yang–Mills is the solvable gauge theory (Migdal 1975, Witten 1991 `[memory]`).
+  Its weak-coupling limit measures the moduli space of flat connections (Witten's volume `2ζ(2g − 2)/(2π²)^{g−1}`),
+  and on the torus the sum over representations equals the sum over classical solutions by Poisson summation. The
+  Verlinde numbers of `SU(2)_k` are the dimensions of the Chern–Simons Hilbert spaces on `Σ_g`, and as `k → ∞` they
+  grow like `k^{3g−3}` times the same volume.
+- **How it joins.** `SU(2)₁` is the semion (B6, 1.85): the level-one Chern–Simons theory whose blocks are the Weil
+  representation, `2^g` of them in genus `g`. The abelian braidings of S76 are `U(1)ⁿ` Chern–Simons theories
+  (Belov–Moore `[memory]`). The Mellin transform is the one of S73's shell moments and S45's Epstein zeta.
+- **Scope.** The link is two-dimensional; four-dimensional Yang–Mills and its mass gap lie beyond it.
+- **Later.** `SU(2)_k` for `k ≥ 2` as a non-abelian braiding (the first one in the corpus); Witten's instanton
+  expansion in every genus; lens-space partition functions of the abelian theories (`Z(L(p, 1))` as a Gauss sum).
+
 ## Where these go
 
 Nothing here is public. When the owner chooses, the L-function entries (B) fit the public `l-functions-and-physics`
