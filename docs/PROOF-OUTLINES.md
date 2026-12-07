@@ -10195,9 +10195,48 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
 146. **The Maass lifts.** `coeff₂_chiTwelveLift` with item 144 substituted for the seed
     (`coeff₂_chiTwelveLift_heat`).
 
-Done in Lean: items 1–146, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+147. **The weight-14 rung.** Item 141 at `k = 12` gives `ψ ∈ J_{14,1}` with
+    `L_{12,1}φ_{12,1} = −16π²ψ`. The corpus's `jacobi_line_eq` (`dim S₁₄ = 0`, `dim S₁₆ = 1`)
+    gives `ψ`'s coefficients as `d(3)·c₁₄`; at `D = 3`, `−12π² + 46π²/3 = 10π²/3`; off
+    `D ≡ 0, 3 (mod 4)` all vanish, `c₁₄` because `c₁₀(D − 4m) = 0` (`modHeatCoef_phiTwelve`,
+    `modHeatOp_phiTwelve`, `phiC14_eq`).
+148. **Components of the rung.** As item 145 with ratio `(10π²/3)/(−16π²) = −5/24`
+    (`serreC_compTwelve`). For `E₄`: at index 1 the component coefficients are `c₀(D)` on the
+    support (`b_ofJacobi_disc`), so `b^{(14)}_μ(D) = Σ_{i ≤ D} e₄(i)b^{(10)}_μ(D − 4i)`, and the
+    Cauchy product `SerreHeat.hasSum_qmul` with `E₄`'s `q`-series gives `h^{(14)} = E₄h^{(10)}`
+    (`comp_compFourteen`).
+149. **Two rungs.** `L` and `ϑ` use derivatives at points of the open upper half plane, so they
+    only see the function there (eventual equality, `deriv_eq_of_eqOn`) and are linear
+    (`modHeatOp_congr_smul`, `serreC_congr_smul`). Composing items 143, 147 and 145, 148 gives
+    `L_{12,1}L_{10,1}φ_{10,1} = (20π⁴/9)E₄φ_{10,1}` and `ϑ_{23/2}ϑ_{19/2}h = (5/576)E₄h`.
+150. **The plus space.** `d/dτ F_μ(4Nτ) = 4N·F′_μ(4Nτ)` (chain rule, `differentiableAt_comp`), so
+    `Σ_μ ϑ_wF_μ(4Nτ) = (4N)⁻¹(2πi)⁻¹g′ − (w/12)E₂(4Nτ)g` (`plusSum_serreFam`). At index 1,
+    `F_μ(4τ) = Σ_D b_μ(D)q^D` and `Σ_{μ mod 2} b_μ(D) = c₀(D)` on each class mod 4
+    (`qser_eq_plusSum`). Items 145, 148 then give the plus-space identities.
+151. **Siegel coefficients.** If `d ∣ (n, r, m)` then `d² ∣ 4nm − r²`, and
+    `d^{k+1}·(−4π²D/d²) = d^{k−1}·(−4π²D)`: `𝒱_{k+2}(heat c) = −4π²(4nm − r²)𝒱_k(c)`
+    (`maassA_heatCoef`).
+152. **Domination in `ℍ₂`.** At `q ∈ ℍ₂` and a direction `v`, with `n, m ≥ 0` on the support,
+    `R·2π|⟨t, v⟩| ≤ 2πR(n|v₁| + |r||v₂| + m|v₃|)`, which is the exponent gained at the point
+    shifted by `−iR(|v₁|, ±|v₂|, |v₃|)` (sign of `r`). Both shifted points lie in `ℍ₂` for small
+    `R` (open set), so `‖A e(t, q)‖e^{R‖w‖}` is bounded by the sum of two convergent series
+    (`dom_summable`).
+153. **Termwise `Δ`.** Item 152 and `hasDerivAt_tsum_exp_local` along `s ↦ p + s•v`
+    (`hasDerivAt_line`, which also gives convergence of the differentiated series, `conv_mul`).
+    `∂_{τ'}` holds near the point, so `∂_τ∂_{τ'}` is a second line step; the same for `∂_z²`;
+    `4(2πin)(2πim) − (2πir)² = −4π²(4nm − r²)` (`hasSum_detOp`).
+154. **Siegel forms.** The degree-two expansion converges at every point of `ℍ₂`
+    (`hasSum_coeff₂`, `isSiegel_two`), and Koecher's support (`posSemidef_of_coeff_ne_zero`,
+    diagonal) gives `n, m ≥ 0` (`hasSum_detOp_siegel`); with item 151, `hasSum_detOp_maass`.
+155. **`χ₁₂`, `χ₁₄`.** The seeds are `c₁₂ = (3/(2π²))heat(c₁₀) + 19E₂c₁₀` and
+    `c₁₄ = (3/(10π²))heat(c₁₂) + (23/5)E₂c₁₂`; the Maass coefficients are linear in the seed, so
+    item 151 gives the coefficient identities, and the `E₂` series converges as a difference of
+    two convergent series (`chiTwelve_eq_detOp`, `chiFourteen_eq_detOp`).
+
+Done in Lean: items 1–155, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
 (49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74), 1.117 (75–80), 1.119 (81–87),
 1.121 (88–92), 1.123 (93–98), 1.125 (99–104), 1.126 (105–110), 1.127 (111–118), 1.128
-(119–125), 1.129 (126–133), 1.130 (134–141) and 1.131 (142–146).
+(119–125), 1.129 (126–133), 1.130 (134–141), 1.131 (142–146) and 1.132
+(147–155).
 

@@ -4190,11 +4190,54 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `maassLiftOfCusp`. No novelty is claimed.
 - **Could parallel.**
   - In the plus-space variable: `g₁₂ = −24·((1/4)q d/dq − (19/24)E₂(4τ))g₁₀`, a Serre derivative on
-    `Γ₀(4)` in weight `19/2` (Kohnen's `S⁺_{19/2} → S⁺_{23/2}`); not in Lean.
-  - The ladder `φ_{10,1} → φ_{12,1} → E₄φ_{10,1}` (weight 14, `dim = 1`) continues the rung; the
-    constants `2π²/3`, `−1/24` are the `D = 3` entries.
+    `Γ₀(4)` in weight `19/2`; in Lean in 1.132 (`serrePlus_ten`).
+  - The ladder `φ_{10,1} → φ_{12,1} → E₄φ_{10,1}` (weight 14, `dim = 1`) continues the rung; done
+    in 1.132, with the Siegel-side operator.
   - S66's Hecke eigenvalues of `χ₁₀`, `χ₁₂` are now read on seeds related by `L`; how `L` meets
     the Kohnen–Hecke operators on seeds is open.
+
+### 1.132 The heat ladder in three pictures, and its second-order equation: `L_{12,1}φ_{12,1} = (10π²/3)E₄φ_{10,1}`; on theta components `ϑ_{23/2}ϑ_{19/2}h = (5/576)E₄h`; in the plus space the same with `ϑ⁺ = (4N)⁻¹q d/dq − (w/12)E₂(4Nτ)`; on the Siegel side `Δ = 4∂_τ∂_{τ'} − ∂_z²` acts termwise, `Δ∘𝒱_k = 𝒱_{k+2}∘heat`, and `χ₁₂ = (3/(2π²))Δχ₁₀ + 19𝒱₁₂(E₂φ_{10,1})`, `χ₁₄ = (3/(10π²))Δχ₁₂ + (23/5)𝒱₁₄(E₂φ_{12,1})` (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/HeatFourteen.lean`, `HeatPlus.lean`
+  (`ce44d4c`), `SiegelHeat.lean` (`98538ba`); calibration
+  `scripts/numerics/heat_ladder_semion_check.py` (`6a58b21`). Account `docs/S76-BRAIDINGS.md`
+  §1w. Names: `modHeatOp_phiTwelve`, `phiC14_eq`, `serreC_compTwelve`, `comp_compFourteen`,
+  `modHeatOp_modHeatOp_phiTen`, `serreC_serreC_compTen`, `coeff₂_chiFourteen_heat`;
+  `plusSum_serreFam`, `qser_eq_plusSum`, `serrePlus_ten`, `serrePlus_twelve`, `qser_phiC14`,
+  `serrePlus_serrePlus_ten`; `maassA_heatCoef`, `maassG_heatCoef`, `hasDerivAt_line`,
+  `hasSum_detOp`, `hasSum_detOp_siegel`, `hasSum_detOp_maass`, `coeff₂_chiTwelve_det`,
+  `chiTwelve_eq_detOp`, `coeff₂_chiFourteen_det`, `chiFourteen_eq_detOp`.
+- **Statement.**
+  - Jacobi: `L_{12,1}φ_{12,1} = (10π²/3)·E₄φ_{10,1}`, so
+    `L_{12,1}L_{10,1}φ_{10,1} = (20π⁴/9)E₄φ_{10,1}`;
+    `c₁₄(D) = −(6/5)D·c₁₂(D) + (23/5)Σᵢ cE2(i)c₁₂(D − 4i)`.
+  - Components: `ϑ_{23/2}h^{(12)} = −(5/24)h^{(14)}`, `h^{(14)} = E₄h^{(10)}`, hence
+    `ϑ_{23/2}ϑ_{19/2}h^{(10)} = (5/576)E₄h^{(10)}`.
+  - Plus space, every index `N`: `Σ_μ (ϑ_wF_μ)(4Nτ) = ϑ⁺_w Σ_μ F_μ(4Nτ)`; at `N = 1`,
+    `g_k = Σ c_k(D)q^D` and `ϑ⁺_{19/2}g₁₀ = −(1/24)g₁₂`, `ϑ⁺_{23/2}g₁₂ = −(5/24)g₁₄`,
+    `g₁₄ = E₄(4τ)g₁₀`, `ϑ⁺_{23/2}ϑ⁺_{19/2}g₁₀ = (5/576)E₄(4τ)g₁₀`.
+  - Siegel, degree two: `ΔF = Σ −4π²(4nm − r²)A(n, r, m)e(nτ + rz + mτ')` for every Siegel modular
+    form; `𝒱_{k+2}(−4π²D·c) = −4π²(4nm − r²)𝒱_k(c)` for every weight and seed;
+    `A₁₂ = −6(4nm − r²)A₁₀ + 19𝒱₁₂(E₂φ_{10,1})`, and the function identities for `χ₁₂`, `χ₁₄`.
+  - Reading (calibrated exactly for `D ≤ 80`, not in Lean): `h_1 = η¹⁸θ_{1,0}`,
+    `h_0 = −η¹⁸θ_{1,1}`, and `u = h/η¹⁹` solves the Mathur–Mukhi–Sen equation with roots `−1/24`,
+    `5/24`: `c = 1`, weights `0, 1/4`, the `SU(2)₁` (semion) characters.
+- **Classical link.** Our links reached: Kohnen's plus space as the target of the component Serre
+  derivative (Kohnen 1980 `[memory]`); Maass's lift intertwining the heat operator with `det(∂)`
+  (Maass 1979; Eichler–Zagier §6 `[memory]`); the theta decomposition `φ_{10,1} = η¹⁸ϑ₁²`
+  (Eichler–Zagier Theorem 3.6); the `SU(2)₁` characters as solutions of a second-order modular
+  differential equation (Mathur–Mukhi–Sen 1988; Kaneko–Zagier `[memory]`). The route is 1.130–1.131
+  with the corpus's `jacobi_line_eq`, `PhiFourteen`, `maassLiftOfCusp`,
+  `posSemidef_of_coeff_ne_zero`, `hasSum_coeff₂` and HeatIndex's `hasDerivAt_tsum_exp_local`. No novelty is claimed.
+- **Could parallel.**
+  - The semion (1.84, §1a) now appears three times: as a braiding (`q(x) = x²/4`), as the
+    discriminant form of `⟨2⟩` whose Weil representation carries the theta components of
+    index-1 Jacobi forms, and as the monodromy of the second-order equation the heat ladder
+    gives `φ_{10,1}`.
+    Proving `h = ±η¹⁸θ` would make the last one a theorem.
+  - `PHYSICS-LINKS`: the `c = 1` MMS equation; `Δ` as the genus-two Laplacian-like operator whose
+    restriction to each Fourier–Jacobi coefficient is a heat operator of index `m` (mass `m`).
+  - Weight 16 (`J^cusp_{16,1}` of dimension 2) turns the ladder into a `2 × 2` first-order system.
 
 ## 2. Index of earlier key facts
 

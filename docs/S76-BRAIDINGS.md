@@ -1257,12 +1257,97 @@ and the cusp generators of `J_{ev,1}` (Eichler and Zagier 1985, §3 and §9 `[me
 operator (ibid., §3); the Maass lift (Maass 1979; ibid., §6 `[memory]`); `χ₁₀`, `χ₁₂` (Igusa
 1962 `[memory]`).
 
+Not done here; all three are done in §1w: the plus-space form `g₁₂ = −24ϑ⁺g₁₀` on `Γ₀(4)`; a
+Siegel-side operator (`Δ = 4∂_τ∂_{τ'} − ∂_z²`, with the `E₂` term on the seed side);
+`L_{12,1}φ_{12,1} = (10π²/3)E₄φ_{10,1}`, the next rung.
+
+## 1w. The ladder in three pictures: Jacobi, plus space, Siegel (`HeatFourteen`, `HeatPlus`, `SiegelHeat`, 7 Dec 2026)
+
+The owner left the order to me after §1v ("we probably want all of these and the Siegel-side
+operator too"). I took the next rung first, then the two pictures, because each picture's
+statement is general and the rung feeds both. Commits `ce44d4c` (weight 14, plus space),
+`98538ba` (Siegel), `6a58b21` (calibration script).
+
+**The next rung (`HeatFourteen`).** `J^cusp_{14,1} = ℂφ_{14,1}`, `φ_{14,1} = E₄φ_{10,1}` (corpus
+`PhiFourteen`, `jacobi_line_eq`: `dim S₁₄ = 0`, `dim S₁₆ = 1`). At `D = 3`:
+`−4π²·3 + (2π²·23/3) = 10π²/3`.
+
+| Lean name | Statement |
+|---|---|
+| `modHeatCoef_phiTwelve`, `modHeatOp_phiTwelve` | **`L_{12,1}φ_{12,1} = (10π²/3)·E₄φ_{10,1}`** |
+| `phiC14_eq` | `c₁₄(D) = −(6/5)D·c₁₂(D) + (23/5)·Σᵢ cE2(i)c₁₂(D − 4i)` |
+| `serreC_compTwelve` | `ϑ_{23/2}h^{(12)}_μ = −(5/24)·h^{(14)}_μ` |
+| `b_ofJacobi_disc`, `b_compFourteen`, `comp_compFourteen` | `h^{(14)}_μ = E₄·h^{(10)}_μ` (Cauchy product `SerreHeat.hasSum_qmul`) |
+| `modHeatOp_congr_smul`, `serreC_congr_smul` | `L`, `ϑ` see only the upper half plane, and are linear |
+| `modHeatOp_modHeatOp_phiTen` | **`L_{12,1}L_{10,1}φ_{10,1} = (20π⁴/9)·E₄φ_{10,1}`** |
+| `serreC_serreC_compTen` | **`ϑ_{23/2}ϑ_{19/2}h_μ = (5/576)·E₄·h_μ`** for the theta components of `φ_{10,1}` |
+| `coeff₂_chiFourteen_heat` | `χ₁₄` is the Maass lift of the heat image of `χ₁₂`'s seed |
+
+**The plus space (`HeatPlus`).** For any component family of index `N`, with
+`g(τ) = Σ_μ F_μ(4Nτ)` (`plusSum`; the corpus's plus form by `RankOnePlus.qser_plusOfMslash`) and
+`ϑ⁺_w g = (4N)⁻¹(2πi)⁻¹g′ − (w/12)E₂(4Nτ)g` (`serrePlus`):
+
+| Lean name | Statement |
+|---|---|
+| `plusSum_serreFam` | **`Σ_μ (ϑ_wF_μ)(4Nτ) = ϑ⁺_w g`**, every `N` |
+| `qser_eq_plusSum` | index 1: the plus form is `Σ_D c₀(D)q^D` for discriminant coefficients `c₀` |
+| `serrePlus_ten`, `serrePlus_twelve` | `ϑ⁺_{19/2}g₁₀ = −(1/24)g₁₂`, `ϑ⁺_{23/2}g₁₂ = −(5/24)g₁₄` |
+| `qser_phiC14` | `g₁₄ = E₄(4τ)·g₁₀` |
+| `serrePlus_serrePlus_ten` | **`ϑ⁺_{23/2}ϑ⁺_{19/2}g₁₀ = (5/576)·E₄(4τ)·g₁₀`** |
+
+**The Siegel side (`SiegelHeat`).** `Δ = 4∂_τ∂_{τ'} − ∂_z²` multiplies `e(nτ + rz + mτ')` by
+`−4π²(4nm − r²)`; on the Fourier–Jacobi coefficient of index `m` it is `8πim∂_τ − ∂_z²`.
+
+| Lean name | Statement |
+|---|---|
+| `maassA_heatCoef`, `maassG_heatCoef` | **`𝒱_{k+2}(−4π²D·c) = −4π²(4nm − r²)·𝒱_k(c)`** on coefficients, every `k`, every seed |
+| `dom_summable`, `hasDerivAt_line` | termwise derivative along any complex line in `ℍ₂`, for series with `A(n, r, m) = 0` unless `n, m ≥ 0` |
+| `hasSum_detOp` | `Δ` acts termwise (`detOp`: iterated complex derivatives) |
+| `hasSum_detOp_siegel` | **`ΔF = Σ −4π²(4nm − r²)A(n, r, m)e(nτ + rz + mτ')`** for every Siegel modular form of degree two |
+| `hasSum_detOp_maass` | **`Δ ∘ 𝒱_k = 𝒱_{k+2} ∘ (heat part)`** as functions on `ℍ₂` |
+| `coeff₂_chiTwelve_det` | `A₁₂(n, r, m) = −6(4nm − r²)A₁₀(n, r, m) + 19·𝒱₁₂(E₂φ_{10,1})(n, r, m)` |
+| `chiTwelve_eq_detOp` | **`χ₁₂ = (3/(2π²))·Δχ₁₀ + 19·𝒱₁₂(E₂φ_{10,1})`**, the last series convergent |
+| `coeff₂_chiFourteen_det`, `chiFourteen_eq_detOp` | **`χ₁₄ = (3/(10π²))·Δχ₁₂ + (23/5)·𝒱₁₄(E₂φ_{12,1})`** |
+
+Termwise differentiation: at a point `q` of `ℍ₂` and a direction `v`,
+`‖A(t)e(t, q)‖·e^{R|2π⟨t, v⟩|}` is bounded by the terms of the series at two points shifted by `−iR|v_j|` (the sign on `z`
+chosen by the sign of `r`), which stay in `ℍ₂` for small `R` because `ℍ₂` is open; then the
+corpus lemma `HeatIndex.hasDerivAt_tsum_exp_local` applies along the line. The mixed derivative
+`∂_τ∂_{τ'}` is two such steps, the first holding on a neighbourhood (eventual equality).
+
+There is no Siegel modular form of weight 2 in degree two, so `Δ` cannot be corrected
+holomorphically on the Siegel side; the `E₂` term lives on the seed, as the coefficientwise Maass
+lift `𝒱₁₂(E₂φ_{10,1})` of the quasi-Jacobi form `E₂φ_{10,1}` (its first Fourier–Jacobi coefficient
+is `E₂φ_{10,1}`). Check at `(1, 1, 1)`: `−6·3·1 + 19·1 = 1 = A₁₂(1, 1, 1)`.
+
+**The join: one second-order equation, and the semion (reading, calibrated).** Two rungs give the
+theta components of `φ_{10,1}` a second-order modular linear differential equation,
+`ϑ_{23/2}ϑ_{19/2}h = (5/576)E₄h`. Since `ϑ_{1/2}η = 0`, `u = h/η¹⁹` solves
+`ϑ₂ϑ₀u = (5/576)E₄u`, whose indicial equation `x² − x/6 − 5/576 = 0` has roots `−1/24`, `5/24`:
+central charge 1 and conformal weights `0, 1/4`, the data of `SU(2)₁`. The corpus's
+`phiTen = −η¹⁸ϑ²` (`PhiTenOne`) gives `h_1 = η¹⁸θ_{1,0}`, `h_0 = −η¹⁸θ_{1,1}` with
+`θ_{1,μ} = Σ_{r ≡ μ (2)} q^{r²/4}`, the theta constants of `⟨2⟩` (the semion of §1a, `cosetTheta`
+of the Hub). So the two rungs of the heat ladder are the Mathur–Mukhi–Sen equation of the semion's
+characters, and its monodromy is the Weil representation of `⟨2⟩`.
+`scripts/numerics/heat_ladder_semion_check.py` checks exactly, for `D ≤ 80`: both rungs against
+`φ_{10,1}`, `φ_{12,1}` built from Eichler–Zagier's `E_{4,1}`, `E_{6,1}` (Cohen's numbers
+`[memory]`); `h_1 = η¹⁸θ_{1,0}`, `h_0 = −η¹⁸θ_{1,1}`; and the equation for `θ_{1,0}`, `θ_{1,1}`
+to `q²²`. The identification `h = ±η¹⁸θ` and the equation for `θ` are not in Lean.
+
+Classical links (no novelty claimed): the cusp generators of `J_{ev,1}` and `φ_{10,1} = η¹⁸ϑ₁²`
+(Eichler and Zagier 1985, §3, §9, Theorem 3.6); Kohnen's plus space (Kohnen 1980 `[memory]`); the
+Maass lift and its Fourier–Jacobi form (Maass 1979; Eichler–Zagier §6 `[memory]`); the operator
+`det(∂)` on Siegel forms (classical, `[memory]`); modular linear differential equations
+(Kaneko–Zagier, Kaneko–Koike; Mathur, Mukhi and Sen 1988 `[memory]`).
+
 Not done:
-- the plus-space form `g₁₂ = −24ϑ g₁₀` on `Γ₀(4)` in Lean (the corpus's `KohnenTen`,
-  `KohnenTwelve`);
-- a Siegel-side operator taking `χ₁₀` to `χ₁₂` (the lift does not commute with `L` on the nose;
-  `L` acts on the seeds);
-- `L_{12,1}φ_{12,1} ∈ J^cusp_{14,1} = ℂE₄φ_{10,1}` (`dim S₁₄ + dim S₁₆ = 1`), the next rung.
+- `h^{(10)}_μ = ±η¹⁸θ_{1,1−μ}` in Lean (needs the theta decomposition of the corpus's `ϑ²`), and
+  so the semion equation `ϑ_{5/2}ϑ_{1/2}θ = (5/576)E₄θ` in Lean (with Mathlib's
+  `logDeriv_eta_eq_E2` for `ϑ_{1/2}η = 0`);
+- a geometric reading of `𝒱_k(E₂φ)` (quasi-modular Siegel forms of degree two);
+- weight 16, where `J^cusp_{16,1}` is two-dimensional (`E₆φ_{10,1}`, `E₄φ_{12,1}`): the ladder
+  becomes a `2 × 2` system;
+- `L` against the Kohnen–Hecke operators on seeds.
 
 ## 2. The table for `ℤ/2`
 
@@ -1811,6 +1896,24 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   operator. The corpus has `φ_{10,1}`, `φ_{12,1}`, `χ₁₀`, `χ₁₂` as separate constructions (S66) and
   no relation between them. So `modHeatOp_phiTen`, `phiTwelveC0_eq`, `serreC_compTen` and
   `coeff₂_chiTwelveLift_heat` are not in the libraries listed.
+- **§1w, the ladder in three pictures (listed 7 Dec 2026).** Octo (`--scope everything`): "Serre
+  derivative second order modular linear differential equation theta function", "differential
+  operator on Siegel modular forms of degree two determinant of derivatives Maass lift", "heat
+  operator on Jacobi forms maps weight k to weight k+2" return Mathlib's
+  `Derivative.serreDerivative`, `serreDerivativeMF`, `serreDerivative_E₂` (Ramanujan) and `E₄`
+  only. TauCeti (pin `0ebf08ec8a`): `grep -rliE "serreDeriv|Serre derivative|heat
+  operator|Kaneko|Mathur|modular linear differential|Maass lift|Saito.Kurokawa"`: "heat operator"
+  only in Ricci flow and hyperfunctions (the PDE operator), "Kaneko" only in multiple zeta values.
+  PaperLib (`gh search code`): "serreDerivative" finds `ModularDifferentialEquation/Basic.lean`
+  (iterated Serre derivatives on `ℍ`, integral weight, level-one quasimodular forms, formal
+  `q`-Serre derivatives) and `Extremal.lean` (low-depth quasimodular Sturm bound), `QuasiModular`,
+  `RankinCohen/Bracket`; "Maass lift", "Saito-Kurokawa" find `SiegelFourierJacobi`,
+  `MaassRecurrenceSpace`, `AndrianovSpinorFactor`, `ArthurPacket` (statements read, nothing
+  ported); "heat operator Jacobi", "Kaneko Zagier" find nothing. None has theta components in
+  half-integral weight, the plus-space Serre derivative, the operator `Δ` on degree-two Siegel
+  series, or `χ₁₂`, `χ₁₄` through `Δ`. `morley-smith-formal` (`git grep origin/main`) has the
+  Maass lift (S66, promoted) and no heat operator. So the theorems of §1w are not in the libraries
+  listed.
 
 ## 6. Open
 
