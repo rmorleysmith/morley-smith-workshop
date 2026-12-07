@@ -10178,9 +10178,26 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     `F.jc = c`; items 139 and 140 give `ψ = heatJacobiForm F` with `L_{k,N}φ = −16π²N·ψ`
     (`exists_heat_jacobiForm`).
 
-Done in Lean: items 1–141, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+142. **The image of `φ_{10,1}`.** Item 141 at `N = 1`, `k = 10` gives a corpus `JacobiForm 12 1`
+    `ψ` with `L_{10,1}φ_{10,1} = −16π²ψ`; by item 134 and `HeatOperator.modHeat_jc` its
+    coefficients are `−(16π²)⁻¹·modHeatCoef 10 c₁₀` (`exists_heat_phiTen`).
+143. **The constant.** The corpus's `jacobi_twelve_one_eq` gives `c₀ = c₀(3)·c₁₂` on
+    `D ≡ 0, 3 (mod 4)`; at `D = 3` only `i = 0` survives in the `E₂`-sum, and
+    `−4π²·3 + 2π²·19/3 = 2π²/3`. Off those classes both sides vanish
+    (`discSupported_indexOneC`, `discSupported_jmul`) (`modHeatCoef_phiTen`, `modHeatOp_phiTen`).
+144. **The rational form.** Divide item 143 by `2π²/3`: `−4π²D·(3/(2π²)) = −6D` and
+    `(38π²/3)(3/(2π²)) = 19` (`phiTwelveC0_eq`).
+145. **The components.** Item 140 for `compTen` and item 143 give
+    `−16π²·(ϑ_{19/2}`-family`).jc = (2π²/3)·compTwelve.jc`. Families with proportional Jacobi
+    coefficients have proportional `b_μ(D)`: on `D + μ² = 4n` take `r = μ`; elsewhere both
+    vanish by the support condition (`b_eq_smul_of_jc`). So the `q`-series are proportional with
+    ratio `−1/24` (`serreC_compTen`).
+146. **The Maass lifts.** `coeff₂_chiTwelveLift` with item 144 substituted for the seed
+    (`coeff₂_chiTwelveLift_heat`).
+
+Done in Lean: items 1–146, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
 (49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74), 1.117 (75–80), 1.119 (81–87),
 1.121 (88–92), 1.123 (93–98), 1.125 (99–104), 1.126 (105–110), 1.127 (111–118), 1.128
-(119–125), 1.129 (126–133) and 1.130 (134–141).
+(119–125), 1.129 (126–133), 1.130 (134–141) and 1.131 (142–146).
 

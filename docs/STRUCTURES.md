@@ -4167,7 +4167,34 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     §1q's Weil components, and the components of lattice-index forms (1.127). Rankin–Cohen
     brackets of Jacobi forms are the next operators of this kind.
   - The owner's fibre: `E₈ → E_{4,1} → ϑ_{7/2} → E_{6,1}` (1.129) has its middle arrow in Lean in
-    every index, for cusp forms; `L_{10,1}φ_{10,1} ∈ ℂφ_{12,1}` (S66) is the next test.
+    every index, for cusp forms; `L_{10,1}φ_{10,1} = (2π²/3)φ_{12,1}` is 1.131.
+
+### 1.131 One differential operator joins the two cusp generators of `J_{ev,1}`: `L_{10,1}φ_{10,1} = (2π²/3)φ_{12,1}`, so `c₁₂(D) = −6D·c₁₀(D) + 19Σᵢ cE2(i)c₁₀(D − 4i)`, the Serre derivative in weight `19/2` takes the theta components of `φ_{10,1}` to `−1/24` times those of `φ_{12,1}`, and `χ₁₂` is the Maass lift of the heat image of `χ₁₀`'s seed (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/HeatTenTwelve.lean` (`9513f29`). Account
+  `docs/S76-BRAIDINGS.md` §1v. Names: `exists_heat_phiTen`, `modHeatCoef_phiTen`,
+  `modHeatOp_phiTen`, `phiTwelveC0_eq`, `b_eq_smul_of_jc`, `compTen`, `compTwelve`,
+  `jc_serreFam_compTen`, `serreC_compTen`, `coeff₂_chiTwelveLift_heat`.
+- **Statement.**
+  - `(8πi∂_τ − ∂²_z + (38π²/3)E₂)φ_{10,1} = (2π²/3)·φ_{12,1}`, with the corpus's normalisations
+    `c₁₀(3) = c₁₂(3) = 1`.
+  - `c₁₂(D) = −6D·c₁₀(D) + 19·Σ_{i ≤ D/4} cE2(i)·c₁₀(D − 4i)`, `cE2(0) = 1`, `cE2(i) = −24σ(i)`.
+  - `ϑ_{19/2}h^{(10)}_μ = −(1/24)h^{(12)}_μ` for the theta components (`μ mod 2`).
+  - `χ₁₂.coeff₂ = maassG 12 (discPart c₁₂)` with `c₁₂` written through `c₁₀` as above.
+  - Hand check, not proved: `c₁₂(7) = −88`, `c₁₂(8) = −132` from `c₁₀(7) = −16`, `c₁₀(8) = 36`
+    (Eichler–Zagier's tables `[memory]`).
+- **Classical link.** Our links reached `J^cusp_{12,1} = ℂφ_{12,1}` as the target of the heat
+  operator on `φ_{10,1}` (Eichler and Zagier 1985, §3, §9 `[memory]`) and the Maass lifts `χ₁₀`,
+  `χ₁₂` (Maass 1979; Igusa 1962 `[memory]`). The route is 1.130 (`exists_heat_jacobiForm`,
+  `modHeat_jc`), the corpus's `jacobi_twelve_one_eq`, `CompData.ofJacobi` and
+  `maassLiftOfCusp`. No novelty is claimed.
+- **Could parallel.**
+  - In the plus-space variable: `g₁₂ = −24·((1/4)q d/dq − (19/24)E₂(4τ))g₁₀`, a Serre derivative on
+    `Γ₀(4)` in weight `19/2` (Kohnen's `S⁺_{19/2} → S⁺_{23/2}`); not in Lean.
+  - The ladder `φ_{10,1} → φ_{12,1} → E₄φ_{10,1}` (weight 14, `dim = 1`) continues the rung; the
+    constants `2π²/3`, `−1/24` are the `D = 3` entries.
+  - S66's Hecke eigenvalues of `χ₁₀`, `χ₁₂` are now read on seeds related by `L`; how `L` meets
+    the Kohnen–Hecke operators on seeds is open.
 
 ## 2. Index of earlier key facts
 

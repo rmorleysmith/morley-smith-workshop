@@ -1210,8 +1210,59 @@ Not done:
   `D ≤ 0`; `E_{4,1}` goes through §1t's index-one route);
 - the elliptic law in `sLawCoeffs` (its coefficient form `c(n + lr + ml², r + 2ml) = c(n, r)` is
   preserved by `heatC` and by `mulCoef`, but is not stated);
-- `L_{10,1}φ_{10,1}` as a multiple of `φ_{12,1}` (S66's `φ_{10,1}`), and Rankin–Cohen brackets of
-  Jacobi forms through `serreC_S`.
+- `L_{10,1}φ_{10,1}` as a multiple of `φ_{12,1}`: done in §1v (`(2π²/3)φ_{12,1}`); Rankin–Cohen
+  brackets of Jacobi forms through `serreC_S`.
+
+## 1v. `L_{10,1}φ_{10,1} = (2π²/3)φ_{12,1}`, and `χ₁₀` to `χ₁₂` (`HeatTenTwelve`, 7 Dec 2026)
+
+The owner's pick after §1u ("Good pick let's join it up!"). Commit `9513f29`. §1u's theorem applied
+to the corpus's `φ_{10,1}` (`phiTenForm`, the seed of `χ₁₀`), with the corpus's
+`J^cusp_{12,1} = ℂφ_{12,1}` (`jacobi_twelve_one_eq`) fixing the image.
+
+| Lean name | Statement |
+|---|---|
+| `exists_heat_phiTen` | `L_{10,1}φ_{10,1} = −16π²ψ` for a corpus `JacobiForm 12 1` `ψ` (`SerreHeat.exists_heat_jacobiForm`) |
+| `modHeatCoef_phiTen`, `modHeatOp_phiTen` | **`L_{10,1}φ_{10,1} = (2π²/3)·φ_{12,1}`**, on discriminant functions and as functions |
+| `phiTwelveC0_eq` | **`c₁₂(D) = −6D·c₁₀(D) + 19·Σᵢ cE2(i)·c₁₀(D − 4i)`**: no `π` left |
+| `b_eq_smul_of_jc` | component families with proportional Jacobi coefficients have proportional `b_μ(D)` |
+| `compTen`, `compTwelve`, `jc_serreFam_compTen` | the theta components of `φ_{10,1}`, `φ_{12,1}` (`CompData.ofJacobi`) |
+| `serreC_compTen` | **`ϑ_{19/2}h^{(10)}_μ = −(1/24)·h^{(12)}_μ`**: the Serre derivative in weight `19/2` takes the components of `φ_{10,1}` to those of `φ_{12,1}` |
+| `coeff₂_chiTwelveLift_heat` | **`χ₁₂` is the Maass lift of the seed `−6D·c₁₀(D) + 19Σᵢ cE2(i)c₁₀(D − 4i)`**, built from the seed of `χ₁₀` |
+
+The proof. `SerreHeat.exists_heat_jacobiForm` at `N = 1`, `k = 10` gives `ψ` with
+`L_{10,1}φ_{10,1} = −16π²ψ`; its coefficients are `−(16π²)⁻¹·modHeatCoef 10 c₁₀` (§1u with
+`HeatOperator.modHeat_jc`). `jacobi_twelve_one_eq` says every cusp form of weight 12 and index 1
+is `c₀(3)·φ_{12,1}`, so only the coefficient at `qζ` (`D = 3`) is needed:
+`−4π²·3·c₁₀(3) + (38π²/3)·cE2(0)c₁₀(3) = 2π²/3`, the terms `c₁₀(3 − 4i)`, `i ≥ 1`, being zero.
+Off `D ≡ 0, 3 (mod 4)` both sides vanish. Dividing by `2π²/3` gives the rational form. On the
+components, `SerreHeat.modHeat_jc` gives `−16π²·(ϑ_{19/2}`-family`).jc = (2π²/3)·φ_{12,1}`'s `jc`,
+so the coefficients `b_μ(D)` are proportional with ratio `−1/24`, and so are the `q`-series.
+
+Hand check (calibration, Eichler–Zagier's tables `[memory]`): with `c₁₀(3, 4, 7, 8) = 1, −2, −16,
+36`, the formula gives `c₁₂(4) = 48 − 38 = 10`, `c₁₂(7) = 672 + 19(−16 − 24) = −88`,
+`c₁₂(8) = −1728 + 19(36 + 48) = −132`, matching `φ_{12,1} = (ζ + 10 + ζ⁻¹)q +
+(10ζ² − 88ζ − 132 − 88ζ⁻¹ + 10ζ⁻²)q² + ⋯`; `c₁₂(4) = 10` is the corpus's `phiTwelveC0_four`.
+
+What it joins. `χ₁₀ = Maass lift of c₁₀` (`coeff₂_chiTen`) and `χ₁₂ = Maass lift of c₁₂`
+(`coeff₂_chiTwelveLift`) were two separate constructions (S66). Now
+`c₁₂ = (3/(2π²))·L_{10,1}c₁₀`, so `χ₁₂`'s Fourier coefficients are
+`A(n, r, m) = Σ_{d | (n, r, m)} d¹¹·c₁₂((4nm − r²)/d²)` with `c₁₂` written through `c₁₀` and the
+divisor sums `σ(i)` of `E₂`. In the plus-space variable the identity reads
+`g₁₂ = −24·((1/4)q d/dq − (19/24)E₂(4τ))g₁₀`, the Serre derivative in weight `19/2` on `Γ₀(4)`
+(not in Lean). The two cusp generators of `J_{ev,1}` over `M_*` are joined by one differential
+operator, as the two Eisenstein generators were in §1t.
+
+Classical links (no novelty claimed): `J^cusp_{10,1} = ℂφ_{10,1}`, `J^cusp_{12,1} = ℂφ_{12,1}`,
+and the cusp generators of `J_{ev,1}` (Eichler and Zagier 1985, §3 and §9 `[memory]`); the heat
+operator (ibid., §3); the Maass lift (Maass 1979; ibid., §6 `[memory]`); `χ₁₀`, `χ₁₂` (Igusa
+1962 `[memory]`).
+
+Not done:
+- the plus-space form `g₁₂ = −24ϑ g₁₀` on `Γ₀(4)` in Lean (the corpus's `KohnenTen`,
+  `KohnenTwelve`);
+- a Siegel-side operator taking `χ₁₀` to `χ₁₂` (the lift does not commute with `L` on the nose;
+  `L` acts on the seeds);
+- `L_{12,1}φ_{12,1} ∈ J^cusp_{14,1} = ℂE₄φ_{10,1}` (`dim S₁₄ + dim S₁₆ = 1`), the next rung.
 
 ## 2. The table for `ℤ/2`
 
@@ -1750,6 +1801,16 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   vector valued", "serreDerivative jacobi", "theta decomposition heat" and "modifiedHeat" give no
   hits. So `serreC_S`, `sLaw_serreFam`, `modHeatOp_eq_sum`, `exists_heat_jacobiForm`, and
   `heat_S_law` and `modHeat_mem` in index `m`, are not in the libraries listed.
+
+- **§1v, `L_{10,1}φ_{10,1} = (2π²/3)φ_{12,1}` (listed 7 Dec 2026).** Octo (`--scope everything`,
+  "Jacobi cusp form phi_{12,1} from phi_{10,1} by the heat operator") returns only Mathlib's
+  `CuspForm.discriminant` lemmas. TauCeti (pin `0ebf08ec8a`):
+  `grep -rliE "phiTwelve|φ_\{12,1\}|phi_\{12,1\}"` finds no file. PaperLib (`gh search code`:
+  "phi_{12,1}", "phi121", "φ_{12,1}", "phi_{10,1}"): only `SiegelGritsenkoLift.lean` (`χ₁₀` as the
+  Gritsenko lift of `φ_{10,1}`, known from S66) and an annotation file; no `φ_{12,1}`, no heat
+  operator. The corpus has `φ_{10,1}`, `φ_{12,1}`, `χ₁₀`, `χ₁₂` as separate constructions (S66) and
+  no relation between them. So `modHeatOp_phiTen`, `phiTwelveC0_eq`, `serreC_compTen` and
+  `coeff₂_chiTwelveLift_heat` are not in the libraries listed.
 
 ## 6. Open
 
