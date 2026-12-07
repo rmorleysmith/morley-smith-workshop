@@ -3891,7 +3891,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.**
   - 1.119: the level `2` of `Θ_Q(0) + Θ_Q(h)` is the order of `T` on the `D₄` module. Here the
     level `4` is the order of `T` on a `2`-torsion module. The same rule should give level `4N`
-    for `⟨2N⟩` and the plus space (open).
+    for `⟨2N⟩` and the plus space (1.125: done through theta components).
   - Waldspurger's theorem takes `g ∈ M_{11/2}(Γ₀(4))` in Shimura's sense as input, with the square
     classes of 1.117 and the twists `L(f₂ ⊗ χ_D, 5)` of 1.122 (S75's R2). `g` is not in Kohnen's
     plus space (`b(1) = 12`).
@@ -3926,6 +3926,38 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     and its sign class is read off `ψ(−2)`.
   - 1.121: the same Fricke sign `w₂ = −1`, from the lattice there and through Atkin–Li's matrix here.
   - 1.123: the weight-`11/2` form on `Γ₀(4)` is the input Waldspurger's theorem would take next.
+
+### 1.125 The plus space at level `4N` is the sector of `⟨−2N⟩`: the `S`-law of theta components is `Mp₂(ℤ)`-invariance for the Weil representation of the negated form, because the branch factor `τ^{k+1}(−2Niτ)^{−1/2}` is `(√τ)^{2k+1}` times the phase of central charge `−1` (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/RankOnePlus.lean` (`5ed5e0a`). Account
+  `docs/S76-BRAIDINGS.md` §1p. Names: `dualModule`, `gaussSign_dualModule`, `dualRep`,
+  `dualRep_s_apply`, `dualRep_t_apply`, `mAut_t`, `sFactorLevel_eq_halfPow`, `mslash_vec_iff`,
+  `compData_sLaw_iff_mslash`, `mslash_vec_hComp`, `plusOfMslash`, `qser_plusOfMslash`,
+  `exists_mslash_of_plusCuspFormLevel`, `exists_mslash_of_plusCuspFormLevel_four`,
+  `vec_eq_of_plusOfMslash_coeff_eq`.
+- **Statement.**
+  - The discriminant form of `⟨−2N⟩` (`ℤ/2N`, `q = −x²/4N`) has Gauss-sum invariant `−1`; its
+    Weil representation of `Mp₂(ℤ)` is the dual Weil representation of `⟨2N⟩`, with `S` the
+    plus-space Fourier transform over `√(2N)`.
+  - A family `G_μ`, `μ mod 2N`, with the `T`-law satisfies the corpus's `S`-law in Jacobi weight
+    `k + 1` if and only if `(G_μ)_μ` is invariant under the weight-`k + ½` slash of `Mp₂(ℤ)`.
+  - An invariant family gives `h ∈ S⁺_{k+½}(Γ₀(4N))` with `h(τ) = Σ_μ F_μ(4Nτ)`, for every `N`;
+    every `h` arises so for `N` squarefree and `N = 4`, uniquely under the separation property.
+- **Classical link.** Our links reached the theta decomposition of Jacobi forms into
+  vector-valued forms for the dual Weil representation (Eichler and Zagier 1985, Theorem 5.1),
+  Kohnen's plus space (1980, 1982), and its vector-valued reading (Bruinier and Bundschuh 2003 at
+  prime level `[memory]`). The route is the S-matrix of the `⟨2N⟩` braiding (1.87, 1.89), the
+  presented `Mp₂(ℤ)` and its factored slash (1.123), and one branch identity. No novelty is
+  claimed.
+- **Could parallel.**
+  - 1.119, 1.123: the level is the order of `T` (`2` on `D₄`, `4` on `2`-torsion, `4N` here). Here
+    `Γ₀(4N)` is reached through the theta decomposition, not through generators.
+  - The Jacobi form `Σ_μ F_μθ_μ` pairs the `⟨−2N⟩` vector with the theta vector of `⟨2N⟩`
+    (weights `k + ½` and `½`, dual representations, phases `e(±1/8)`). The diagonal of
+    `ℤ/2N × ℤ/2N` is a Lagrangian for `q ⊕ (−q)`, so the pairing should be the condensation of
+    1.94 for `⟨2N⟩ ⊕ ⟨−2N⟩` glued to the hyperbolic plane. Not yet in Lean.
+  - S49's parity: at `N = 1` the plus space at level `4` is the anti-semion's sector, the
+    semion's conjugate.
 
 ## 2. Index of earlier key facts
 

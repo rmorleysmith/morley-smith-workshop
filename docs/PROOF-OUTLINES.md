@@ -9986,8 +9986,28 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     integers, and `−1` acts trivially. Regrouping the sum over `ℤ³` by `|k|²` (`tsum_fiberwise`)
     gives `g = Σ b(n)qⁿ`.
 
-Done in Lean: items 1–98, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+99. **`⟨±2N⟩`.** `Σ_μ e(μ²/4N)` is the Gauss sum of TauCeti's `zmodStandard (2N)` term by term,
+    and equals `√(2N)e(1/8)` (§1b), so its invariant is `1`. Negating the form conjugates the
+    Gauss sum (`gaussSign_neg`): invariant `−1`, phase `e(−1/8)`.
+100. **Weil operators of `⟨−2N⟩`.** `T` multiplies by `e(−q(μ)) = e(−μ²/4N)`. `S` sums
+    `e(+μν/2N)` (the pairing is negated) over `√(2N)`: the plus-space `zFourier`. So
+    `ρ(s) = e(1/8)(2N)^{−1/2} zFourier` and `ρ(t) = diag e(−μ²/4N)`.
+101. **`t`.** The cocycle at `r = s t`: `m(r, τ) = m(t, τ) m(s, τ + 1)`, and both `m(r, τ)` and
+    `m(s, τ + 1)` are `(√(τ + 1))^{−k}`, so `m(t, τ) = 1`.
+102. **Branch.** `−2Niτ = 2N · (−iτ)`, `(2N)^{1/2} = √(2N)` (`natCast_mul_cpow`), and
+    `(−iτ)^{1/2} = e(−1/8)√τ` (§1i). With `τ^{k+1} = (√τ)^{2k+2}`:
+    `τ^{k+1}(−2Niτ)^{−1/2} = (√τ)^{2k+1} e(1/8)(2N)^{−1/2}`.
+103. **Invariance.** `(F ∣ s) = F` iff `F(−1/τ) = (√τ)^{2k+1}ρ(s)F(τ)`; by items 100 and 102 that
+    is the `S`-law componentwise. `(F ∣ t) = F` iff `F(τ + 1) = ρ(t)F(τ)`, the `T`-law. Then
+    `r = s t`, and `s`, `r` generate (`mslash_eq_self`).
+104. **Plus space.** The `S`-law gives the Jacobi form (`CompData.toJacobiForm`), and
+    `toPlusCuspFormLevel` gives `h` with `c(D) = c*(D) = Σ_{μ² ≡ −D} b_μ(D)`. The support condition
+    removes the `if`, so `Σ_μ F_μ(4Nτ) = Σ_μ q-series of b_μ = h(τ)`. Back: for squarefree `N`
+    the class parts `c(D)/m(μ)` form a family whose components are `h_μ`, invariant by
+    `hComp_S`, and `Σ_μ c(D)/m(μ) = c(D)` (`sum_levelPart`); at `N = 4`, `fourComp`.
+
+Done in Lean: items 1–104, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
 (49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74), 1.117 (75–80), 1.119 (81–87),
-1.121 (88–92) and 1.123 (93–98).
+1.121 (88–92), 1.123 (93–98) and 1.125 (99–104).
 
