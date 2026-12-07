@@ -4185,7 +4185,12 @@ of `r₃`, and as the twists `f ⊗ χ_{−n₀}`.
   - **`tendsto_norm_rayOne`**: at a zero `ρ ≠ 1, 2` of `L(s, χ₄)` where the numerator does not
     vanish, `‖rayOne c s‖ → ∞` as `s → ρ`. The zeros of `L(s, χ₄)` near `ρ` are isolated by the
     identity theorem, since `L(2, χ₄) ≠ 0`. Whether the numerator vanishes at `ρ` (a common zero
-    of `ζ` and `L(s, χ₄)`) is a hypothesis.
+    of `ζ` and `L(s, χ₄)`) is a hypothesis, `hN`, with no witness.
+    - At the trivial zeros `ρ = −1, −3, …` of `L(s, χ₄)` (`χ₄` is odd), `ζ(ρ − 1)` vanishes too,
+      so `hN` fails and the ray is finite there: `0.013054` at `−1` and `−0.004563` at `−3`
+      (script (8)).
+    - So only nontrivial zeros of `L(s, χ₄)` can be poles, and Mathlib names none. (Main session,
+      7 Dec 2026.)
   - **The factor 2.** `ray_one_shell_series`: in the shell variable `n = m²` the series is `rayOne`
     at `2s`. `tendsto_norm_rayOne_half`: the poles sit at `ρ/2`. With a self-similar profile
     `n^{−α}p(log₄ n)` along the ray they move to `ρ/2 − α + iθ_j`, as in §10.5.
@@ -4299,6 +4304,8 @@ phases `jθ_p` of the newform.
 - Waldspurger's formula, and the twisted central values `L(f ⊗ χ_{−n₀}, 5)`.
 - The full-ray cancellation of `1 − 2^{−s}`. The pole theorem for rays other than `n₀ = 1`. The
   ghost-component identity of `D_log` (script only).
+- A witness for `tendsto_norm_rayOne`'s hypothesis `hN`. It needs a named nontrivial zero of
+  `L(s, χ₄)` at which the numerator is nonzero; at the trivial zeros it vanishes too.
 - The toy conjecture.
 
 **Links to classical results.**

@@ -36,6 +36,7 @@ Floats, printed, not asserted:
      factor 1 + 2^-s vanishes on s = pi i (2k + 1) / log 2, where the numerator does not, so the
      ray series has poles there, half-way between the points of the dyadic line (in the shell
      variable n = n0 m^2 at pi i (k + 1/2) / log 2; Lean: tendsto_norm_rayOne_half for n0 = 1);
+     for n0 = 1 the trivial zeros rho = -1, -3, ... of L(s, chi_4) are not poles: zeta(rho - 1) = 0;
  (9) the anisotropy factor per step lambda_p / (p^4 (p + 1)) = 2 sqrt(p) cos(theta_p) / (p + 1)
      against the bound 2 sqrt(p) / (p + 1), and the non-backtracking factors
      c_j = Lprim(p^j) / (p^(4j) (p + 1) p^(j-1)) = p^(-j/2) p/(p+1) (U_j - U_(j-2)/p)(cos theta_p).
@@ -303,6 +304,20 @@ for k in (0, 1):
           f"{mp.nstr(abs(Fs[1]) * 1e-9, 8)}")
 print(f"    in the shell variable the poles sit at pi i (k + 1/2) / log 2, spacing "
       f"{math.pi / math.log(2):.6f}, half-way between the dyadic points pi i k / log 2")
+
+
+def L4(s):
+    return mp.dirichlet(s, [0, 1, 0, -1])
+
+
+def ray1(s):
+    return (1 - mp.power(2, -s)) * mp.zeta(s) * (1 - mp.power(2, 1 - s)) * mp.zeta(s - 1) / L4(s)
+
+
+e8 = mp.mpf('1e-8')
+print("    n0 = 1 at the trivial zeros of L(s, chi_4): zeta(rho - 1) = 0 too, so the ray is "
+      "finite; ray(rho -+ 1e-8) / r3(1) at rho = -1, -3, -5: "
+      + ", ".join(f"{mp.nstr(ray1(r - e8), 8)} / {mp.nstr(ray1(r + e8), 8)}" for r in (-1, -3, -5)))
 
 print("(9) the anisotropy factor per step, lambda_p / (p^4 (p+1)), against 2 sqrt(p) / (p+1):")
 for p in PRIMES[:8]:
