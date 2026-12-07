@@ -151,6 +151,10 @@ None of these is connected to our lattice Hodge structures, and the first two ar
    S51: the seed is placed, since `X × X̂` is S47's member `seedP Z` (`seed_member`, `[Lean]`). The transport now asks
    for one `K`-rational polarisation of every member (`IsKRational`, `IsPolarisedBy`). Without it the input was false:
    S47's family contains non-algebraic tori (stage 15(b), finding F5).
+   S77 (7 Dec 2026): the seed is discharged at `k = 2`. At every seed both Weil classes are real combinations of
+   products of two divisor classes (`weil_mem_divisorProducts`, `HodgeSeed/SeedDischarge.lean`), so the transport
+   theorem holds with `hseed` replaced by "`Alg` contains the products of divisor classes at the seed"
+   (`weil_algebraic_on_weilFamily_two`). `SemiregularTransport` is the one input with content left.
 5. **Degenerations** (narrowed). Monodromy invariance of subtorus classes is Lean; the limiting mixed Hodge structure
    and the theorem of the fixed part are not (`S47-LIMITS.md`, W3). PaperLib proves Deligne's monodromy weight filtration
    over any ring (`existsUnique_isMonodromyWeightFiltration`). Its LMHS is a predicate, with no Schmid limit and no fixed
@@ -238,7 +242,8 @@ pole at the edge, is the cycle ladder's twin of the order of zero at the centre 
   classes are exceptional (S47 5(a)).
 - **What did not move.** The walls of §5. No cycle class map. Exterior powers of Hodge structures (CS5).
 - **S51's candidates for the next batch** (Hodge side; the owner decides): `IsPolarisedBy H (seedP Z)` for the
-  Weil-type form of `X × X̂`; a rename of one of S48's two `weilRe`, so that `hseed` follows from `weil_mem` in Lean;
+  Weil-type form of `X × X̂`; a rename of one of S48's two `weilRe`, so that `hseed` follows from `weil_mem` in Lean (done another way in S77:
+  `hseed_two`, with no rename);
   CS5; Schoen's surfaces (CS1, the target `Jfam 2 2 Q`).
 
 ## 8. The base case seen by Frobenius, and an eta power for the transcendental part (S54, 27 November 2026)

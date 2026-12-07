@@ -4458,6 +4458,27 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The same `ζ(2g − 2)` appears three ways: weak coupling, the large-level limit of `V_g(k)`, and a special value of
     the Mellin transform.
 
+### 1.140 At the seed of the Weil family the Weil classes are products of divisor classes:  `det_K = −½·Ω_ℂ ∧ Ω_ℂ`, so `hseed` holds at `k = 2` for every `Alg` containing divisor products (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/HodgeSeed/SeedDischarge.lean`. Account `docs/S77-LADDERS.md` §D.
+  Names: `IsDivisorForm`, `isDivisorForm_formRe`, `isDivisorForm_formIm`, `isDivisorForm_formMix`, `weilForm_two`,
+  `weilRe_two_eq`, `weilIm_two_eq`, `weil_mem_divisorProducts`, `divisorProducts_le_hodge`, `hseed_two`,
+  `weil_algebraic_on_weilFamily_two`, `weil_algebraic_on_seedFamily_two`, `weilFamily_two_hypotheses_hold`.
+- **Statement.** On `ℂ^{2⊕2}`, `det_K = −½(R + iM)∧(R + iM)` with `R`, `M` real combinations of the three divisor
+  classes of the seed `X × X` (`p₁*Θ`, `p₂*Θ`, `m*Θ − p₁*Θ − p₂*Θ`). Hence both Weil classes are sums of products of
+  two divisor classes there, and S52's transport theorem needs only `SemiregularTransport` and the fact that
+  algebraic classes contain products of divisors.
+- **Classical link.** Weil classes are algebraic on `X × X` because they are products of divisors there; Markman's
+  deformation argument carries them along the family (Weil 1977; van Geemen 1994; Markman `[memory]`). Our links
+  that reached it: S47's seed member, S48's stage 6(a) square `(B − dA + √−d·π)²/2`, the Pfaffian through TauCeti's
+  `det_fin_four`. No novelty is claimed.
+- **Could parallel.**
+  - Fibre: the Pfaffian. The top exterior power of a symplectic form is `k!·Pf(Ω)` times the volume form, so the
+    Weil class `det_K` is a multiple of `Ω_ℂ^{∧k}`. In every `k` this would give the seed once `Λᵏ` is in Lean
+    (CS5).
+  - The three divisor classes `A`, `B`, `π` are the four curves' `E × 0`, `0 × E`, `Δ − …` of the four-curves
+    base case (S43) lifted to `X × X`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

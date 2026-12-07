@@ -11,7 +11,7 @@ recalled, not re-read.
 | A | `TauTrack/YangMills/` | two-dimensional `SU(2)` Yang–Mills as a toy model | done (§A) |
 | B | `TauTrack/Braiding/WeilOwn.lean` | our own Weil operator, replacing the PaperLib copy | built; swap in progress |
 | C | `TauTrack/BSDLadder/` | BSD items 1–3 of the review §1.1 | running |
-| D | `TauTrack/HodgeSeed/` | Hodge (a): the seed hypothesis at `k = 2` | running |
+| D | `TauTrack/HodgeSeed/` | Hodge (a): the seed hypothesis at `k = 2` | done (§D) |
 | E | new files in `Braiding/`, `Zeros/`, `GenusTwo/` | small fills that discharge named inputs | running |
 
 The Navier–Stokes fills (Galerkin existence, local existence for the dyadic model) went to the S73 session.
@@ -85,3 +85,44 @@ not in Mathlib's table.
 
 **Searched first** (7 Dec 2026): octo over all corpora for Yang–Mills partition functions and Verlinde numbers found
 nothing. A grep of TauCeti found Atiyah–Bott and gauge-group geometry, but no partition function.
+
+## D. The seed of the Weil family at `k = 2` (`TauTrack/HodgeSeed/SeedDischarge.lean`)
+
+S52's `weil_algebraic_on_weilFamily` makes the Weil classes algebraic on every member of the Weil family from two
+inputs: S48's `SemiregularTransport`, and a seed hypothesis
+`hseed : weilRe k k ∈ Alg (seedP Z₀) ∧ weilIm k k ∈ Alg (seedP Z₀)`.
+
+**What is true.** `Alg` is a parameter, so `hseed` cannot hold for every `Alg` (for `Alg = ∅` the transport holds
+and `hseed` fails: S48's `semiregularTransport_empty`). What holds is a statement about the seed itself: there the
+Weil classes are products of divisor classes. So `hseed` holds for every `Alg` that contains those products.
+
+**In Lean** (466 lines, standard axioms):
+- `IsDivisorForm d P E`: a real alternating form of Riemann type for the member `P` and rational on `K`-points,
+  `K = ℚ(√−d)`. By Appell–Humbert `[memory]` these are the classes of `NS ⊗ ℚ`.
+- `isDivisorForm_formRe`, `isDivisorForm_formIm`, `isDivisorForm_formMix`: at every seed, `Ω(Re, Re)`,
+  `d⁻¹Ω(Im, Im)` and `(√d)⁻¹(Ω(Re, Im) + Ω(Im, Re))` are divisor classes. In `K`-coordinates the seed is `X × X`,
+  and the three are `p₁*Θ`, `p₂*Θ` and `m*Θ − p₁*Θ − p₂*Θ` `[hand]`: S48's `A`, `B`, `π` up to factors.
+- `weilForm_two`: `det_K = −½·Ω_ℂ ∧ Ω_ℂ` on `ℂ^{2⊕2}`, the Pfaffian identity, through TauCeti's `det_fin_four`.
+- `weilRe_two_eq`, `weilIm_two_eq`: `Re det = −½(R ∧ R − M ∧ M)` and `Im det = −½(R ∧ M + M ∧ R)`, with
+  `R = formRe − formIm` and `M = formMix`. This is S48 stage 6(a)'s `(B − dA + √−d·π)²/2`, now in the coordinates
+  where the transport is stated.
+- `weil_mem_divisorProducts`: **at every seed and every `d > 0`, both Weil classes lie in the real span of products
+  of two divisor classes.**
+- `divisorProducts_le_hodge`: such products are Hodge classes at every invertible member.
+- `hseed_two`; `weil_algebraic_on_weilFamily_two` and `weil_algebraic_on_seedFamily_two`: S52's theorems at `k = 2`,
+  with `hseed` replaced by `hAlg : divisorProducts d (seedP Z₀) ⊆ Alg (seedP Z₀)`.
+- `weilFamily_two_hypotheses_hold`: a witness that the hypotheses hold together, with the Hodge classes as `Alg`.
+
+`hAlg` does not mention the Weil classes. It holds for the real span of the classes of algebraic cycles: the class of
+an intersection of divisors is the product of their classes (Fulton ch. 19 `[memory]`). The input with content left
+is `SemiregularTransport`, Markman's theorem at `k = 2` `[memory]`.
+
+**Why `Alg` is not the divisor products.** The brief suggested taking `Alg` to be the products of divisor classes.
+For that `Alg` the transport is false: a general member of the family has `End⁰ = K` and Néron–Severi rank one, and
+its Weil classes are not in the span of `θ²` (Weil 1977; van Geemen 1994 `[memory]`). Products of divisors stop at the
+seed (HODGE-STATUS §7); the transport is what carries the Weil classes beyond them.
+
+**Route.** The identity is proved directly in the coordinates of S48's `MarkmanShape.lean`. S52's
+`spInvariants_four_eq_span` and `MaskBridge` were not needed, and S48's `WeilHodge.lean` is not imported, so its
+`weilRe` never meets MarkmanShape's and nothing was renamed.
+

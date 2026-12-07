@@ -10444,5 +10444,18 @@ Account `docs/S77-LADDERS.md`.
    rational for `k = 1, 2, 4` (`3/4`; `1/2, 1`; `1/4, 3/4, 1`), so `V_g(k)` is a finite sum of powers, computed in
    closed form (`verlinde_level_one/two/four`).
 
-Done in Lean: items 1–4, named in STRUCTURES 1.139.
+5. **Divisor classes at the seed.** At `seedP Z` the complex structure in `K`-coordinates is that of `X × X`. A real
+   alternating form of Riemann type, rational on `K`-points, is a divisor class (`IsDivisorForm`). `Ω(Re, Re)` is
+   `J`-invariant since `J` is `siegelJ` on real parts (`jreal_seedP`, `siegelJ_transpose_J`), and rational; the same
+   for `d⁻¹Ω(Im, Im)` and `(√d)⁻¹(Ω(Re, Im) + Ω(Im, Re))` after scaling the imaginary parts by `√d`
+   (`isDivisorForm_formRe/Im/Mix`).
+6. **The Pfaffian.** In the order `inl 0, inl 1, inr 0, inr 1`, `det` of four vectors equals `−½` times the
+   alternation of `Ω_ℂ ⊗ Ω_ℂ` over the six shuffles, by expanding TauCeti's `det_fin_four` (`weilForm_two`). Writing
+   `Ω_ℂ = R + iM` and taking real and imaginary parts gives `weilRe_two_eq`, `weilIm_two_eq`.
+7. **The seed discharged.** `R` and `M` are real combinations of the three divisor classes, so the two Weil classes
+   are in the span of their wedge products (`weil_mem_divisorProducts`). If `Alg` contains that span, `hseed` holds
+   (`hseed_two`), and S52's theorem applies (`weil_algebraic_on_weilFamily_two`). The Hodge classes satisfy every
+   hypothesis (`weilFamily_two_hypotheses_hold`).
+
+Done in Lean: items 1–7, named in STRUCTURES 1.139 (1–4) and 1.140 (5–7).
 
