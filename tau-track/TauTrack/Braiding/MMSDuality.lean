@@ -1,7 +1,7 @@
 import TauTrack.Braiding.MMSFamily
 
 /-!
-# The duality `c ↔ 8 − c` of the MMS family, and `E₇` at `c = 7` (S76 §2b)
+# The duality `c ↔ 8 − c` of the MMS family, and `E₇` at `c = 7` (S76 §1ab)
 
 `MMSFamily.lean` set up `ϑ₂ϑ₀y = λ_c E₄y`, `λ_c = c(c + 4)/576`, and solved it at `c = 8` by
 `χ_{E₈} = E₄/η⁸`. This file finds a differential operator between the members `c` and `8 − c`
@@ -14,8 +14,9 @@ and uses it to obtain `E₇` (`c = 7`) from the semion (`c = 1`).
   `ϑ₈(E₆ϑ₀u + (c/24)E₄²u) = ((c − 12)/576)E₄(24E₄ϑ₀u + cE₆u)`.
 * **It is invertible off `c = 0, 8`** (`dualMap_dualMap`, `exists_dualMap_eq`):
   `Φ_{8−c}Φ_c u = c(c − 8)(E₄³ − E₆²)/η²⁴·u = 1728c(c − 8)u` (Mathlib's
-  `Δ = (E₄³ − E₆²)/1728` and `Δ = η²⁴`). At `c = 8` the vacuum is the kernel:
-  `Φ₈χ_{E₈} = 0` (`dualMap_e8Char`).
+  `Δ = (E₄³ − E₆²)/1728` and `Δ = η²⁴`). At `c = 8` the vacuum is the kernel,
+  `Φ₈χ_{E₈} = 0` (`dualMap_e8Char`), and a solution with `T`-eigenvalue `−1` goes to a
+  constant: `24E₄ϑ₀y + 8E₆y = κη¹²` (`dualMap_eight_eq_const`).
 * **It intertwines `SL₂(ℤ)` up to the character of `η⁻¹²`** (`dualMap_add_one`,
   `dualMap_neg_one_div`): `(Φ_c u)(τ + 1) = −Φ_c(u(· + 1))(τ)` and
   `(Φ_c u)(−1/τ) = −Φ_c(u(−1/·))(τ)`.
@@ -329,6 +330,89 @@ theorem bilinear_dualMap {c : ℂ} {u₁ u₂ : ℂ → ℂ} (h₁ : SolvesMMS (
   have hne : η σ ≠ 0 := eta_ne_zero hσ
   rw [pairing_eq_wr, hw σ hσ, e8Char]
   field_simp
+
+/-! ## The other solution at `c = 8` -/
+
+/-- `e(1/6) ≠ 1`. -/
+theorem exp_sixth_ne_one : cexp (2 * π * I / 6) ≠ 1 := by
+  rw [Ne, Complex.exp_eq_one_iff]
+  rintro ⟨n, hn⟩
+  have h1 : ((n : ℂ) * 6 - 1) * (2 * π * I) = 0 := by linear_combination -6 * hn
+  rcases mul_eq_zero.mp h1 with h2 | h2
+  · have h3 : ((n * 6 - 1 : ℤ) : ℂ) = 0 := by push_cast; exact h2
+    have h4 : n * 6 - 1 = 0 := by exact_mod_cast h3
+    omega
+  · exact twoPiI_ne_zero h2
+
+/-- **`ϑ₂f = 0` forces `f = b·η⁴`**: `η⁴` is Serre-flat of weight `2`. -/
+theorem eq_mul_eta_pow_of_serreC_two {f : ℂ → ℂ}
+    (hf : ∀ σ : ℂ, 0 < σ.im → DifferentiableAt ℂ f σ)
+    (h : ∀ σ : ℂ, 0 < σ.im → serreC 2 f σ = 0) :
+    ∃ b : ℂ, ∀ σ : ℂ, 0 < σ.im → f σ = b * η σ ^ 4 := by
+  have hU : IsOpen {t : ℂ | 0 < t.im} := isOpen_lt continuous_const Complex.continuous_im
+  have hd : ∀ σ : ℂ, 0 < σ.im → HasDerivAt (fun t ↦ f t / η t ^ 4) 0 σ := by
+    intro σ hσ
+    have hE : HasDerivAt (fun t ↦ η t ^ 4)
+        ((4 : ℕ) * η σ ^ (4 - 1) * (π * I / 12 * E2c σ * η σ)) σ := (hasDerivAt_eta hσ).pow 4
+    have hne : η σ ^ 4 ≠ 0 := pow_ne_zero 4 (eta_ne_zero hσ)
+    have h2 := h σ hσ
+    rw [serreC] at h2
+    have hinv : (2 * π * I) * (2 * π * I)⁻¹ = 1 := mul_inv_cancel₀ twoPiI_ne_zero
+    have hf' : deriv f σ = 2 * π * I / 6 * E2c σ * f σ := by
+      linear_combination (2 * π * I) * h2 - deriv f σ * hinv
+    convert (hf σ hσ).hasDerivAt.div hE hne using 1
+    rw [hf']
+    field_simp
+    ring
+  obtain ⟨b, hb⟩ := hU.exists_is_const_of_deriv_eq_zero
+    (convex_halfSpace_im_gt 0).isPreconnected
+    (fun σ hσ ↦ (hd σ hσ).differentiableAt.differentiableWithinAt)
+    (fun σ hσ ↦ (hd σ hσ).deriv)
+  refine ⟨b, fun σ hσ ↦ ?_⟩
+  have := hb σ hσ
+  rw [div_eq_iff (pow_ne_zero 4 (eta_ne_zero hσ))] at this
+  exact this
+
+/-- **`Φ₈` sends the other `c = 8` solution to a constant**: a solution of the `c = 8` equation
+with `y(τ + 1) = −y(τ)` has `24E₄ϑ₀y + 8E₆y = κη¹²` on `ℍ` for a constant `κ`. (`Φ₈y` solves
+`ϑ₂ϑ₀z = 0` and is `T`-invariant; `ϑ₀z = bη⁴` with `η⁴(τ + 1) = e(1/6)η⁴(τ)` forces `b = 0`.)
+With `y = χ_{E₈}g` this is `Dg = (κ/24)η²⁰/E₄²`; for `q^{1/2}(1 + (228/11)q + …)`, `κ = 20`. -/
+theorem dualMap_eight_eq_const {y : ℂ → ℂ} (hy : SolvesMMS (1 / 6) y)
+    (hT : ∀ σ : ℂ, 0 < σ.im → y (σ + 1) = -1 * y σ) :
+    ∃ κ : ℂ, ∀ σ : ℂ, 0 < σ.im → dualMap 8 y σ = κ := by
+  have hy' : SolvesMMS (8 * (8 + 4) / 576) y := by
+    rw [show (8 : ℂ) * (8 + 4) / 576 = 1 / 6 by norm_num]
+    exact hy
+  have hz := solvesMMS_dualMap hy'
+  rw [show ((8 : ℂ) - 8) * (12 - 8) / 576 = 0 by norm_num] at hz
+  have hzT : ∀ σ : ℂ, 0 < σ.im → dualMap 8 y (σ + 1) = 1 * dualMap 8 y σ := by
+    intro σ hσ
+    rw [dualMap_add_one 8 (g := fun t ↦ -1 * y t) hT hσ, dualMap_smul]
+    ring
+  obtain ⟨b, hb⟩ := eq_mul_eta_pow_of_serreC_two (f := serreC 0 (dualMap 8 y))
+    (fun σ hσ ↦ differentiableAt_serreC 0 hz.1 hσ) (fun σ hσ ↦ by rw [hz.2 σ hσ]; ring)
+  have hI : (0 : ℝ) < I.im := by simp
+  have hI1 : 0 < (I + 1).im := by simp
+  have hper : serreC 0 (dualMap 8 y) (I + 1) = serreC 0 (dualMap 8 y) I := by
+    simp only [serreC_zero]
+    rw [deriv_add_one hzT hI, one_mul]
+  rw [hb _ hI1, hb _ hI, eta_pow_four_add_one] at hper
+  have hb0 : b = 0 := by
+    have h1 : b * (cexp (2 * π * I / 6) - 1) * η I ^ 4 = 0 := by linear_combination hper
+    rcases mul_eq_zero.mp h1 with h | h
+    · rcases mul_eq_zero.mp h with h | h
+      · exact h
+      · exact absurd (sub_eq_zero.mp h) exp_sixth_ne_one
+    · exact absurd h (pow_ne_zero 4 (eta_ne_zero hI))
+  have hU : IsOpen {t : ℂ | 0 < t.im} := isOpen_lt continuous_const Complex.continuous_im
+  have hd : ∀ σ ∈ {t : ℂ | 0 < t.im}, deriv (dualMap 8 y) σ = 0 := by
+    intro σ hσ
+    have h0 := hb σ hσ
+    rw [hb0, zero_mul] at h0
+    simp only [serreC_zero] at h0
+    exact (mul_eq_zero.mp h0).resolve_left (inv_ne_zero twoPiI_ne_zero)
+  exact hU.exists_is_const_of_deriv_eq_zero (convex_halfSpace_im_gt 0).isPreconnected
+    (fun σ hσ ↦ (hz.1 σ hσ).differentiableWithinAt) hd
 
 /-! ## `E₇`: the dual of the semion -/
 

@@ -1,7 +1,7 @@
 import TauTrack.Braiding.SemionMonodromy
 
 /-!
-# The Mathur–Mukhi–Sen family, and `E₈` at `c = 8` (S76 §2a)
+# The Mathur–Mukhi–Sen family, and `E₈` at `c = 8` (S76 §1aa)
 
 `SemionMonodromy.lean` treated the equation `ϑ₂ϑ₀y = (5/576)E₄y` (`c = 1`). This file treats
 the whole family `ϑ₂ϑ₀y = λE₄y` and then its member `c = 8`, `λ = 1/6`.
