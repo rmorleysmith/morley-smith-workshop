@@ -10075,8 +10075,38 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     the corpus's `jc_indexOneC` (elliptic law and uniqueness of coefficients) gives
     `c(n, r) = c₀(4n − r²)`.
 
-Done in Lean: items 1–118, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+119. **Constant coefficient.** Only `u = 0` has `‖u‖² = 0`, so `c_α(0, 0) = 1`
+    (`lineCoef_e8_zero_zero`).
+120. **`J_{4,1}` is a line.** For `φ ∈ J_{4,1}` with coefficients `c`, set
+    `D = c₀ − c(0, 0)·c₀^α` (discriminant form, `indexOneC`). The support `r² ≤ 4n` gives
+    `D(N) = 0` for `N < 0`, and `D(0) = c(0, 0) − c(0, 0)·1 = 0`; the `S`-law is linear. So `D` is
+    the coefficient function of a Jacobi cusp form of weight 4, and `jacobi_one_eq_zero_of_low`
+    with `dim S₄ = dim S₆ = 0` (no coefficients to check) gives `D = 0` on `N ≡ 0, 3 (mod 4)`,
+    which are all values of `4n − r²`. Hence `c(n, r) = c(0, 0)c_α(n, r)` and, by uniqueness of
+    sums, `φ = c(0, 0)φ_α` (`jacobiFourOne_coef`, `jacobiFourOne_eq`).
+121. **Root lines.** Apply item 120 to `φ = φ_β`, whose `c(0, 0)` is `1` by item 119
+    (`e8Line_root_eq`, `lineCoef_root_eq`).
+122. **Genus two.** The corpus's `fjCoeff_thetaModularForm` writes the coefficient of
+    `e^{πicτ′}` of `Θ⁽²⁾_L` as `Σ_{‖v‖² = c} ϑ_L(τ; z, v)`. At `c = 2` each term is `φ_v = φ_α`
+    (item 121) and there are `240` roots (TauCeti's `r_{E₈}(2) = 240σ₃(1)`), so the sum is
+    `240φ_α` (`tsum_const`). At `c = 0` only `v = 0` occurs and `ϑ_{E₈}(τ; z, 0) = E₄(τ)`.
+123. **Odd weight.** `(−1 0; 0 −1)` in the modular law gives `φ(τ, −z) = (−1)ᵏφ(τ, z)`. Index-one
+    coefficients depend on `4n − r²`, so `c(n, −r) = c(n, r)` and, reindexing `r ↦ −r`,
+    `φ(τ, −z) = φ(τ, z)`. For odd `k`, `φ = −φ`.
+124. **Products.** For `g ∈ M_j`: the slash law of `g` for every `(p q; r s)` (as Mathlib's
+    `slash_action_eqn'` through `ofComplex`), the elliptic law is unchanged, holomorphy is a
+    product, and the expansion is the Cauchy product of the absolutely convergent sums (finite
+    in `i` since `c(n′, r) = 0` for `n′ < 0` when `m > 0`), regrouped by `(n, r)`
+    (`JacobiMul.mulForm`, `hasSum_mulCoef`).
+125. **Dimension.** Let `e = c₀` of `E₄ᵃE₆ᵇE_{4,1}`, of weight `k`, with `e(0) = 1` (constant
+    terms multiply). Then `d ↦ (d(0), d − d(0)e)` is a linear isomorphism from the full space to
+    `ℂ × J^cusp_{k,1}` (the second component vanishes at `N = 0`, inverse `(a, d′) ↦ ae + d′`),
+    and `dim J^cusp_{k,1} = dim S_k + dim S_{k+2}` (`finrank_jacobiCuspCoeffs`) gives
+    `1 + dim S_k + dim S_{k+2} = dim M_k + dim S_{k+2}` (`splitEquiv`, `finrank_jacobiOneCoeffs`).
+
+Done in Lean: items 1–125, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
 (49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74), 1.117 (75–80), 1.119 (81–87),
-1.121 (88–92), 1.123 (93–98), 1.125 (99–104), 1.126 (105–110) and 1.127 (111–118).
+1.121 (88–92), 1.123 (93–98), 1.125 (99–104), 1.126 (105–110), 1.127 (111–118) and 1.128
+(119–125).
 

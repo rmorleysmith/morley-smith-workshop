@@ -5,7 +5,7 @@ The owner chose braidings as the next stage on 6 Dec 2026, after the review of t
 roadmap row. The plan's hypothesis (H2) is that braidings are quadratic forms, with the parity
 first.
 
-- Code: `tau-track/TauTrack/Braiding/`, thirty-six files, standard axioms only. One of them,
+- Code: `tau-track/TauTrack/Braiding/`, thirty-eight files, standard axioms only. One of them,
   `PaperLibWeilOperator.lean`, is PaperLib's text (Apache 2.0, §1c).
 - Outlines: PROOF-OUTLINES "S76".
 - Key facts: STRUCTURES 1.84 (braidings are quadratic forms), 1.85 (Milgram's signature is the
@@ -1006,11 +1006,73 @@ Not done:
   `jacobiThetaL`);
 - a structure for Jacobi forms of lattice index (the corpus's `JacobiForm k m` is scalar index);
   §1r states the laws, not a type;
-- the identification `e8LineJacobi = E_{4,1}` for a root (needs `dim J_{4,1} = 1`, that is
-  `J_{4,1} ↪ M₄ ⊕ S₆`; the corpus's `JacobiDimBound` covers cusp forms only);
-- the equality of the 240 root lines (the Weyl group is transitive on roots);
+- the identification `e8LineJacobi = E_{4,1}` for a root (done in §1s);
+- the equality of the 240 root lines (done in §1s, from `dim J_{4,1} = 1`);
 - non-unimodular examples of `jacobiPair` (`D₈`, `A₂`) with explicit vector-valued `F`;
 - the lattice gluing `⟨2N⟩ ⊕ ⟨−2N⟩ ⊂ U` (§1q, still open).
+
+## 1s. `J_{4,1}` is the `E₈` root line (`JacobiFourOne`, `JacobiMul`, 7 Dec 2026)
+
+The owner's choice after §1r ("your pick, the E_4,1 identification"). §1r made the root line
+`φ_α(τ, w) = θ_{E₈}(τ, wα)` a corpus `JacobiForm 4 1`; here every Jacobi form of weight 4 and index
+1 is a multiple of it. Commit `570af34`. `JacobiMul` (the product with a modular form) was written
+by a subagent from a brief and checked here.
+
+| Lean name | Statement |
+|---|---|
+| `lineCoef_e8_zero_zero`, `hasSum_e8Line` | the constant coefficient of `φ_α` is `1`; its `(n, r)` expansion as a function on `ℂ × ℂ` |
+| `jacobiFourOne_coef` | **every `φ ∈ J_{4,1}` with coefficients `c` has `c(n, r) = c(0, 0)·#{u ∈ E₈ : ‖u‖² = 2n, ⟪u, α⟫ = r}`** |
+| `jacobiFourOne_eq`, `exists_eq_smul_e8Line` | **`φ = c(0, 0)·φ_α`: `J_{4,1} = ℂ·E_{4,1}`, with `E_{4,1} = θ_{E₈}(τ, zα)`** |
+| `e8Line_root_eq`, `lineCoef_root_eq` | **the 240 root lines are one function; the counts do not depend on the root** |
+| `card_roots_e8`, `fjCoeff_two_thetaE8` | **the first Fourier–Jacobi coefficient of `Θ⁽²⁾_{E₈}` is `240·E_{4,1}`** (corpus `fjCoeff_thetaModularForm`) |
+| `fjCoeff_zero_thetaE8` | the zeroth is `E₄`: `Θ⁽²⁾_{E₈} = E₄(τ) + 240E_{4,1}(τ, z)e^{2πiτ′} + ⋯` |
+| `jacobiOne_eq_zero_of_odd` | `J_{k,1} = 0` for odd `k` |
+| `JacobiMul.modularForm_ofComplex_modular` | `g((pτ + q)/(rτ + s)) = (rτ + s)ʲg(τ)` on `ℂ`, every `(p q; r s) ∈ SL₂(ℤ)` |
+| `JacobiMul.mulForm`, `hasSum_mulForm`, `mulCoef` | **`g·φ` is a corpus `JacobiForm (j + k) m`** for `g ∈ M_j`, `m > 0`, coefficients `Σ_{i ≤ n} a(i)c(n − i, r)` (Cauchy product) |
+| `JacobiMul.exists_modularForm_coeff_zero_eq_one` | `E₄ᵃE₆ᵇ` has constant term 1 in every even weight `w ≥ 0`, `w ≠ 2` (S55's `mono`) |
+| `jacobiOneCoeffs`, `indexOneC_mem_jacobiOneCoeffs` | the full space of index-one coefficient functions, next to the corpus's cusp space |
+| `sub_smul_mem_jacobiCuspCoeffs`, `splitEquiv` | `d − d(0)e` is cusp when `e(0) = 1`: `J_{k,1} ≅ ℂ × J^cusp_{k,1}` |
+| `finrank_jacobiOneCoeffs` | **`dim J_{k,1} = dim M_k + dim S_{k+2}`** for even `k ≥ 4`, `k ≠ 6` |
+
+The proof, in one line: `φ − c(0, 0)φ_α` has coefficients `d(4n − r²)` with `d(N) = 0` for
+`N < 0` (the support `r² ≤ 4n`) and `d(0) = c(0, 0) − c(0, 0)·1 = 0`, so it is a Jacobi cusp
+form; the corpus's Taylor argument (`jacobi_one_eq_zero_of_low`: `χ₀ = φ(·, 0)` in `S₄`,
+`χ₂ = ∂²_zφ(·, 0)` in `S₆`, and `χ₀ = χ₂ = 0` forces `d = 0`) kills it because `S₄ = S₆ = 0`. The
+same splitting in weight `k` uses `E₄ᵃE₆ᵇ·E_{4,1}` as the element with `c(0, 0) = 1`, and the
+corpus's `finrank_jacobiCuspCoeffs` (`dim J^cusp_{k,1} = dim S_k + dim S_{k+2}`) gives the rest.
+
+The reading. Two counting facts about `E₈` come out of one dimension count. The numbers
+`#{u ∈ E₈ : ‖u‖² = 2n, ⟪u, α⟫ = r}` depend only on `4n − r²` (§1r, the elliptic law) and not on the
+root `α` (here, `dim J_{4,1} = 1`). Classically the second is the transitivity of the Weyl group on
+the roots; here no group acts, and the modular form does the work. Summed over the 240 roots, the
+same line is the first Fourier–Jacobi coefficient of the genus-two theta series, so the corpus's
+S46 cone (`Θ⁽²⁾ → Θ⁽¹⁾ = E₄` under Siegel's `Φ`) now has its next term:
+`Θ⁽²⁾_{E₈} = E₄ + 240·E_{4,1}e^{2πiτ′} + ⋯`. Witt's theorem `Θ⁽²⁾_{E₈} = E⁽²⁾₄` would make
+`240·E_{4,1}` the first Fourier–Jacobi coefficient of the Siegel Eisenstein series of S65, whose
+coefficient at `(n, r/2; r/2, 1)` is `−60480·H(3, 4n − r²)` (Maass; Eichler and Zagier
+1985, §6 `[memory]`). The script
+`scripts/numerics/e8_root_line_cohen.py` checks, exactly, that `c(n, r) = −252·H(3, 4n − r²)` for
+`n ≤ 4` (27 coefficients; `H(3, N) = L(−2, χ_D)·Σ_{d∣f} μ(d)χ_D(d)d²σ₅(f/d)`, `−N = Df²`), that the
+counts agree for two different roots, and that `240·c(n, r)` is that Siegel coefficient. This is
+calibration, not proof. The fibre is then: `E₈` → `θ_{E₈}(τ, z)` → `E_{4,1}` → `Θ⁽²⁾_{E₈}` →
+`H(3, N)` → `L(−2, χ_D)`, the weight-4 analogue of the Hub's `H(n₀f²) = L(0, χ)·((μχ) ⋆ σ₁)(f)`.
+
+Classical links our route reached (no novelty claimed): `dim J_{4,1} = 1` and `E_{4,1}` as the
+`E₈` root line (Eichler and Zagier 1985, Theorem 3.5, §2 and §7 `[memory]`); `J_{k,1} = 0` for odd
+`k` (ibid., §2 `[memory]`); `dim J_{k,1} = dim M_k + dim S_{k+2}` (ibid., Theorem 3.5; the
+decomposition `J_{k,1} = M_{k−4}E_{4,1} ⊕ M_{k−6}E_{6,1}` is Theorem 3.5 there `[memory]`);
+`e_{4,1}(n, r) = H(3, 4n − r²)/ζ(−5)` (ibid., Theorem 2.1, with Cohen 1975 `[memory]`); the
+Fourier–Jacobi expansion of `Θ⁽²⁾_{E₈} = E⁽²⁾₄` (Witt 1941; Eichler and Zagier 1985, §6 `[memory]`).
+
+Not done:
+- weight `6` in `finrank_jacobiOneCoeffs` (needs `E_{6,1}`, e.g. as a Jacobi Eisenstein series or
+  through the theta decomposition with a vector-valued Eisenstein series of weight `11/2`);
+- `J_{2,1} = 0` (the constant term of `φ(·, 0) ∈ M₂` is not reached by the corpus's
+  `cuspFormOfQSeries`);
+- `c(n, r) = −252·H(3, 4n − r²)` in Lean (calibrated only; needs Cohen's `H_{7/2}` as a modular
+  form, or Witt's theorem with S65's coefficient formula);
+- Witt's theorem `Θ⁽²⁾_{E₈} = E⁽²⁾₄` and the higher Fourier–Jacobi coefficients (`V_m E_{4,1}`);
+- the items left in §1r (holomorphy in all of `E ⊗ ℂ`, a lattice-index type, `D₈`, `A₂`, gluing).
 
 ## 2. The table for `ℤ/2`
 
@@ -1226,6 +1288,14 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
   1985 `[memory]`; the identification is not in Lean). Our links reach them through Poisson
   summation of a modulated Gaussian (Mathlib's Fourier transform, TauCeti's Poisson formula), the
   coset splitting of §1d, §1q's pairing, and the corpus's `jacobiThetaL` and `JacobiForm`.
+- **`jacobiFourOne_eq`, `lineCoef_root_eq`, `fjCoeff_two_thetaE8`, `finrank_jacobiOneCoeffs`.**
+  `dim J_{4,1} = 1` with `E_{4,1}` the `E₈` root line, `J_{k,1} = 0` in odd weight and
+  `dim J_{k,1} = dim M_k + dim S_{k+2}` (Eichler and Zagier 1985, §2, §7 and Theorem 3.5
+  `[memory]`), the root-independence of `E₈` counts (classically the Weyl group's transitivity on
+  roots), and `240·E_{4,1}` as the first Fourier–Jacobi coefficient of `Θ⁽²⁾_{E₈}` (Witt 1941
+  `[memory]`). Our links reach them through §1r's root line, the corpus's Taylor bound for cusp
+  forms (`JacobiDimBound`) and its theta Fourier–Jacobi formula (`ThetaJacobi`), and the product
+  with `E₄ᵃE₆ᵇ` (`JacobiMul`, with S55's `mono`).
 
 ## 5. What the libraries had, and what this adds
 
@@ -1486,6 +1556,22 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   expansions; no lattice index and no `E₈`. So `jtheta_S_smul`, the vector laws with `z`, the
   pairing in lattice index, `θ_{E₈}(τ, z)` and `e8LineJacobi` are not in the libraries listed.
 
+- **§1s, `J_{4,1}` and products (listed 7 Dec 2026).** Octo (`--scope everything`; "Jacobi
+  Eisenstein series of weight 4 index 1", "space of Jacobi forms of weight 4 and index 1 is one
+  dimensional", "product of a modular form and a Jacobi form is a Jacobi form", "dimension of
+  Jacobi forms of index one") returns Mathlib's `E₄`, `levelOne_weight_four_rank_one`,
+  `ModularForm.mul`, `CuspForm.mulModularForm` and level-one dimensions only. TauCeti (pin
+  `0ebf08ec8a`): `grep -rlnE "JacobiForm|E_\{4,1\}"` finds only the Riemannian
+  `Cone/JacobiForm/` files. `TauTrack/` and `morley-smith-formal` at `origin/main` (`git grep
+  "E_{4,1}|J_{4,1}|mulForm|jacobiOneCoeffs"`): only the docstring of `Siegel/JacobiDimEq.lean`
+  citing Eichler–Zagier; `jmul`/`jmulMap` there multiply cusp coefficient functions, not
+  `JacobiForm`s. PaperLib (`gh search code`, "JacobiForm", "eisensteinJacobi", "E41"):
+  `EichlerZagierJacobi.lean` has products of Jacobi-invariant functions at the slash level and
+  `WeakJacobiForm.lean` products of weak Jacobi series, with `φ_{−2,1}`, `φ_{0,1}`; no `E_{4,1}`, no
+  `dim J_{4,1}`, no `E₈` line. So `jacobiFourOne_eq`, `lineCoef_root_eq`, `fjCoeff_two_thetaE8` and
+  `finrank_jacobiOneCoeffs` are not in the libraries listed; `mulForm` is our own construction on
+  the corpus type, not a port.
+
 ## 6. Open
 
 1. **Even order in general.** Cyclic groups are done (§1b, `cyclicBraiding_quadForm`). Still
@@ -1510,8 +1596,10 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
      theta components). The pairing `Σ_μ F_μθ_μ` is the condensation of `⟨2N⟩ ⊕ ⟨−2N⟩` along its
      diagonal Lagrangian (§1q); open there: the lattice gluing into `U`. Lattice index is done
      (§1r: the `z`-theta vector of any even `L` with `S`, `T` and elliptic laws, `θ_{E₈}(τ, z)` of
-     weight 4 and index `E₈`, the root line a corpus `JacobiForm 4 1`); open there: the
-     identification with `E_{4,1}` and a lattice-index Jacobi form type. The
+     weight 4 and index `E₈`, the root line a corpus `JacobiForm 4 1`); the
+     identification with `E_{4,1}` is done (§1s: `J_{4,1} = ℂ·θ_{E₈}(τ, zα)`, and
+     `dim J_{k,1} = dim M_k + dim S_{k+2}` for even `k ≠ 6`); open there: a lattice-index Jacobi
+     form type and `E_{6,1}`. The
      scalar `Γ₀(2)` form of the Shimura lift and the newform identification are done (§1m, with
      S73's 1.118), and so is its Fricke involution on the theta side (§1n, with S73's 1.120);
    - genus `g`: `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3; PaperLib's `prodTensorEquiv`);

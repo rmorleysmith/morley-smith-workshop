@@ -4026,7 +4026,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   (Eichler and Zagier 1985, §5; Borcherds 1998, Theorem 4.1 `[memory]`), Jacobi forms of lattice
   index (Gritsenko 2018 `[memory]`), `θ_{E₈}(τ, z)` as the basic `W(E₈)`-invariant Jacobi form of
   weight 4 (Sakai 2017, Wang 2021 `[memory]`), and `E_{4,1}` as the root line (Eichler and Zagier
-  1985 `[memory]`; not identified in Lean). The route is Mathlib's Fourier transform of a Gaussian
+  1985 `[memory]`; identified in Lean in 1.128). The route is Mathlib's Fourier transform of a Gaussian
   with a linear phase, TauCeti's Poisson formula and coset splitting (1.90 at `z = 0`), 1.126's
   pairing, and the corpus's `jacobiThetaL` and `JacobiForm`. PaperLib has the unary index-`m`
   theta series without an `S`-law and no lattice index. No novelty is claimed.
@@ -4042,6 +4042,48 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Physics `[memory]`: `θ_{E₈}(τ, z)/η⁸` is the character of the `E₈` current algebra at level
     one with fugacity `z` in the Cartan algebra; the lattice index is the level. Kept in
     `PHYSICS-LINKS.md`.
+
+### 1.128 `J_{4,1}` is the line of the `E₈` root theta function: every Jacobi form of weight 4 and index 1 is `c(0, 0)·θ_{E₈}(τ, zα)`, so the 240 root lines coincide, the counts `#{u ∈ E₈ : ‖u‖² = 2n, ⟪u, α⟫ = r}` do not depend on the root, `Θ⁽²⁾_{E₈} = E₄ + 240E_{4,1}e^{2πiτ′} + ⋯`, and `dim J_{k,1} = dim M_k + dim S_{k+2}` (even `k ≥ 4`, `k ≠ 6`) (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/JacobiFourOne.lean`,
+  `TauTrack/Braiding/JacobiMul.lean` (`570af34`). Account `docs/S76-BRAIDINGS.md` §1s. Names:
+  `jacobiFourOne_coef`, `jacobiFourOne_eq`, `exists_eq_smul_e8Line`, `e8Line_root_eq`,
+  `lineCoef_root_eq`, `fjCoeff_two_thetaE8`, `fjCoeff_zero_thetaE8`, `jacobiOne_eq_zero_of_odd`,
+  `jacobiOneCoeffs`, `splitEquiv`, `finrank_jacobiOneCoeffs`, `JacobiMul.mulForm`,
+  `JacobiMul.hasSum_mulForm`, `JacobiMul.exists_sub_mem_jacobiCuspCoeffs`. Calibration:
+  `scripts/numerics/e8_root_line_cohen.py`.
+- **Statement.**
+  - Every `φ ∈ J_{4,1}` with coefficients `c` has `c(n, r) = c(0, 0)·#{u ∈ E₈ : ‖u‖² = 2n,
+    ⟪u, α⟫ = r}` for any root `α`, and `φ = c(0, 0)·θ_{E₈}(τ, zα)`.
+  - For roots `α, β`: `θ_{E₈}(τ, zα) = θ_{E₈}(τ, zβ)`, and the counts agree.
+  - The Fourier–Jacobi coefficients of `Θ⁽²⁾_{E₈}` at `c = 0, 2` are `E₄` and
+    `Σ_{v root} θ_{E₈}(τ, zv) = 240·E_{4,1}`.
+  - `J_{k,1} = 0` for odd `k`.
+  - For `g ∈ M_j` (level one) and `φ ∈ J_{k,m}`, `m > 0`: `gφ ∈ J_{j+k,m}` with coefficients
+    `Σ_{i ≤ n} a(i)c(n − i, r)`. With `g = E₄ᵃE₆ᵇ`: `J_{k,1} ≅ ℂ × J^cusp_{k,1}` and
+    `dim J_{k,1} = dim M_k + dim S_{k+2}` for even `k ≥ 4`, `k ≠ 6`.
+  - Calibrated, not proved: `c(n, r) = −252·H(3, 4n − r²)` (`n ≤ 4`, exact).
+- **Classical link.** Our links reached `dim J_{4,1} = 1` with `E_{4,1}` the `E₈` root line,
+  `J_{k,1} = 0` in odd weight, `dim J_{k,1} = dim M_k + dim S_{k+2}` (Eichler and Zagier 1985, §2,
+  §7, Theorem 3.5 `[memory]`), the root-independence of the counts (classically, the Weyl group is
+  transitive on roots), `240·E_{4,1}` as the first Fourier–Jacobi coefficient of
+  `Θ⁽²⁾_{E₈} = E⁽²⁾₄` (Witt 1941 `[memory]`), and `e_{4,1}(n, r) = H(3, 4n − r²)/ζ(−5)` (Eichler and
+  Zagier, Theorem 2.1; Cohen 1975 `[memory]`; calibration only). The route is 1.127's root line,
+  the corpus's Taylor bound for cusp forms (`JacobiDimBound`), its Fourier–Jacobi formula for
+  theta series (`ThetaJacobi`), its cusp dimension (`JacobiDimEq`) and S55's `E₄ᵃE₆ᵇ`. PaperLib
+  has products of Jacobi-invariant functions and weak Jacobi series, and no `E_{4,1}` or
+  `dim J_{4,1}`. No novelty is claimed.
+- **Could parallel.**
+  - A modular form replaces a group: root-independence is usually the Weyl group's transitivity,
+    here it is `dim J_{4,1} = 1`. The same move works wherever a Jacobi space is one-dimensional
+    (`J_{4,2}`, the norm-4 vectors, would be next).
+  - The owner's fibre (7 Dec 2026: one thread, short to explain, running through many fields),
+    in this strand: `E₈` → `θ_{E₈}(τ, z)` → `E_{4,1}` →
+    `Θ⁽²⁾_{E₈} = E⁽²⁾₄` → `H(3, N)` → `L(−2, χ_D)`. It is the weight-4 copy of the Hub's
+    `H(n₀f²) = L(0, χ)·((μχ) ⋆ σ₁)(f)` (weight 2), and of S65's Cohen numbers at genus two.
+  - The constant term `c(0, 0)` is the "Eisenstein direction": splitting it off reduces every
+    question on `J_{k,1}` to cusp forms, where S66's Maass lift and S73's Hecke work already
+    live.
 
 ## 2. Index of earlier key facts
 
