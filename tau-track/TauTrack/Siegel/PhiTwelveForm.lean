@@ -8,7 +8,7 @@ import TauTrack.Siegel.PhiTenForm
 * **Eighth-series.** Every factor of `η¹⁸ ϑ_a(0)² ϑ_b(0)² ϑ_c(z)²` is a sum of terms
   `κ e^{2πi(Nτ/8 + Rz/2)}` with `N, R ∈ ℤ` (`eTerm`): `η¹⁸` has `N = 6 + 8j`, `ϑ₃, ϑ₄` have
   `N = 4k²`, `R = 2k` and `ϑ₂` has `N = (2k + 1)²`, `R = 2k + 1`. Products of such series are
-  such series (`hasSum_eTerm_mul`), and grouping by `(N, R)` (`hasSum_fiber`) expands `φ` as
+  such series (`hasSum_eTerm_mul`), and grouping by `(N, R)` (`hasSum_fiber_NR`) expands `φ` as
   `Σ C(N, R) e^{2πi(Nτ/8 + Rz/2)}`.
 * **Integral exponents from the laws.** The coefficients `C` are unique (`eCoef_unique`). The law
   `φ(τ + 1, z) = φ(τ, z)` multiplies `C(N, R)` by `e^{2πiN/8}`, so `C(N, R) = 0` unless `8 ∣ N`;
@@ -185,7 +185,7 @@ theorem hasSum_thTwo_e {τ : ℂ} (hτ : 0 < τ.im) (w : ℂ) :
 noncomputable def fiberCoef {ι : Type*} (κ : ι → ℂ) (idx : ι → ℤ × ℤ) (y : ℤ × ℤ) : ℂ :=
   ∑' x : {x // idx x = y}, κ x.1
 
-theorem hasSum_fiber {ι : Type*} {κ : ι → ℂ} {N R : ι → ℤ} {τ z s : ℂ}
+theorem hasSum_fiber_NR {ι : Type*} {κ : ι → ℂ} {N R : ι → ℤ} {τ z s : ℂ}
     (h : HasSum (fun i ↦ eTerm (κ i) (N i) (R i) τ z) s) :
     HasSum (fun y : ℤ × ℤ ↦ eTerm (fiberCoef κ (fun i ↦ (N i, R i)) y) y.1 y.2 τ z) s := by
   have h2 := ((Equiv.sigmaFiberEquiv (fun i ↦ (N i, R i))).hasSum_iff).mpr h
@@ -397,9 +397,9 @@ theorem eTerm_add (a b : ℂ) (N R : ℤ) (τ z : ℂ) :
 
 theorem hasSum_phiTwelveE {τ : ℂ} (hτ : 0 < τ.im) (z : ℂ) :
     HasSum (fun y : ℤ × ℤ ↦ eTerm (phiTwelveE y) y.1 y.2 τ z) (phiTwelve τ z) := by
-  have hA := hasSum_fiber (hasSum_termA hτ z)
-  have hB := hasSum_fiber (hasSum_termB hτ z)
-  have hC := hasSum_fiber (hasSum_termC hτ z)
+  have hA := hasSum_fiber_NR (hasSum_termA hτ z)
+  have hB := hasSum_fiber_NR (hasSum_termB hτ z)
+  have hC := hasSum_fiber_NR (hasSum_termC hτ z)
   have h := (hA.add hB).add hC
   rw [show phiTwelve τ z = η τ ^ 18 * (thThree τ 0 ^ 2 * thFour τ 0 ^ 2 * thTwo τ z ^ 2) +
       η τ ^ 18 * (thTwo τ 0 ^ 2 * thFour τ 0 ^ 2 * thThree τ z ^ 2) +
