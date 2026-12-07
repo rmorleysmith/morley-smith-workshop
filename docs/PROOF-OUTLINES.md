@@ -8546,6 +8546,48 @@ Lean tips:
 - `ev` defined by `if` made `simp` produce `True ∨ …`. An explicit matrix `![![1,0,0], …]` with
   `Matrix.cons_val_*` is clean.
 
+## S73 round 27: the level-2 newform, its Fricke sign, Sturm against `Θ(0) + Θ(h)` (7 Dec 2026)
+
+`S73/LevelTwoNewform`; S73-PLAN §13, STRUCTURES 1.118.
+
+1. **The form.**
+   - `delta2` is S52's `etaPairCuspForm 2 8`, transported by `cuspFormCharSpaceOneEquiv`. The
+     character is trivial by `Subsingleton.elim`, since `(ZMod 2)ˣ` is trivial.
+   - `theta4 = −correctedE2 2`, and `f2 = delta2.mulModularForm theta4`.
+2. **Coefficients.**
+   - `ModularForm.qExpansion_mul` on `toModularFormₗ delta2 · theta4` gives `coeff_f2`, the
+     convolution `ElevenFour.conv eta2 th4`.
+   - `eta2` comes from S52's pentagonal series. `th4` comes from Tau Ceti's
+     `qExpansion_coeff_correctedE2`.
+   - `simp` over `sum_antidiagonal_eq_sum_range_succ_mk` gives `0, 1, 16, −156`.
+3. **Fricke for the eta pair.**
+   - `frickeGL_smul_eq_S_smul` gives `W₂z = S·(2z)`, with `div2 (2z) = z`.
+   - `etaSq_S_smul` (`ElevenFunctionalEquation/Fricke`) at `2z` and at `z` gives
+     `g(W₂z) = −2z²g(z)` for `g = η²(z)η²(2z)`.
+   - `delta2 = g⁴`, so the eta pair picks up `16z⁸`.
+4. **Fricke for `Θ_{D₄}`.**
+   - `E2_S_smul` follows from Mathlib's `G2_S_transform` and `E2 = (1/(2ζ(2)))·G2`.
+   - The two linear correction terms, at `w = 2z` (from `E₂(W₂z)`) and at `z` (from
+     `E₂(2W₂z) = E₂(S·z)`), cancel in `2E₂(2·) − E₂`, leaving `−2z²`.
+5. **The sign.**
+   - `atkinLehnerNormalizer 2 10 = (√2)^{−8} = 1/16`, by `Real.sq_sqrt` under `ofReal_pow`.
+     With `−32z¹⁰`, the normalized Fricke operator acts by `−1`.
+   - Tau Ceti's Fricke functional equation, with `I¹⁰ = −1`, gives `frickeCompletedL_f2_ten_sub`.
+6. **The Euler product's coefficients.**
+   - `coeff_invOfUnit` twice gives coefficients `1, a` of `(1 − aX + cX²)⁻¹`.
+   - S56's `eulerProduct_ofPowerSeries_apply_prime_pow`, with Bell's `northcott_primes`, gives
+     `aLift (pᵉ)`.
+   - `lamLift` at `2` is `16`.
+7. **`q`-coefficients of `F`.** `ModularFormClass.qExpansion_coeff_unique` with
+   `joint_weight_ten.2 τ`, after `𝕢 1 τ ^ n = cexp(2πinτ)` (`Complex.exp_natCast_mul`).
+8. **Sturm.**
+   - `ModularForm.eq_of_sturm_bound` on `toModularFormₗ F` and `768 • toModularFormₗ f2`.
+   - `card_quotient_Γ₂ = 3`, so the bound is `i ≤ 2`, checked with the coefficient functional
+     `c10` and `interval_cases`.
+   - Pointwise `ext` returns to cusp forms.
+9. **Eigenvalues.** `ModularForm.qExpansion_smul` on `F = 768f₂`, then cancel `768`
+   (`mul_left_cancel₀`).
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

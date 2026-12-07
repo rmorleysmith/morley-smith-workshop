@@ -3692,6 +3692,45 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     times one multiplicative profile, so the Dirichlet `L`-zeros of `L(s − 4, χ_t)` are poles of
     every class's ray series (1.114 for `e = 0`).
 
+### 1.118 The level-2 weight-10 newform is `η⁸(z)η⁸(2z)Θ_{D₄}`: its Fricke sign comes from the eta and `E₂` transformations, and its Hecke eigenvalues are the rotation averages (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. File `S73/LevelTwoNewform.lean` (S73-PLAN §13; commit
+  `0f6728a`). Main results:
+  - `f2`, `coeff_f2_one`, `coeff_f2_two`, `coeff_f2_three`;
+  - `f2_fricke`, `normalizedFrickeOperatorCusp_f2`, `frickeCompletedL_f2_ten_sub`;
+  - `aLift_odd_prime`, `coeff_of_hurwitz`, `eq_768_f2`, `newform_eigenvalues`, `coeff_f2_prime`.
+  The last four take S76's scalar `Γ₀(2)` form `thetaQ` as a hypothesis (`hF`) until
+  `Braiding/HurwitzGammaZero.lean` lands; the rest is unconditional.
+- **Statement.**
+  - `f₂ = η⁸(z)η⁸(2z)·Θ_{D₄}(z) ∈ S₁₀(Γ₀(2))`, with `f₂ = q + 16q² − 156q³ + ⋯`.
+  - `f₂(−1/(2z)) = −32z¹⁰f₂(z)`: the eta pair gives `16z⁸`, and `Θ_{D₄} = 2E₂(2z) − E₂(z)` gives
+    `−2z²` because the correction terms of `E₂` cancel. So `w₂ = −1`, the root number is
+    `i¹⁰w₂ = +1`, and `Λ(10 − s) = Λ(s)`.
+  - If `F ∈ S₁₀(Γ₀(2))` has values `Θ(0) + Θ(h)` (1.115), then `F = 768f₂` by Sturm's bound
+    (`q⁰, q¹, q²`). Hence `a_n(f₂)` is the Euler product
+    `(1 − 2^{4−s})⁻¹∏_{p odd}(1 − λ_p p^{−s} + p^{9−2s})⁻¹` of 1.116, and `a_p(f₂) = λ_p` at
+    every odd prime.
+- **Classical link.** Our links reached the following classical results:
+  - Dedekind for `η`; Hecke and Schoeneberg for `Θ_{D₄}` as a modular form of level `2`;
+  - Fricke, and Atkin and Lehner (1970): for `p ∥ N`, `a_p = −p^{k/2−1}w_p` `[memory]`, here
+    `16 = −2⁴·(−1)`, with the two sides computed independently (the Euler factor at `2` from the
+    Hurwitz lift, `w₂` from the eta and `E₂` transformations);
+  - Sturm (1987) for the bound; Hecke for the functional equation;
+  - Shimura (1973) for the correspondence from weight `11/2` to weight `10`;
+  - the newform `2.10.a.a` of the LMFDB `[memory]`.
+
+  The route ran through S52's eta pairs, Tau Ceti's `D₄` theta series, Fricke functional
+  equation and Sturm bound, S56's Euler product coefficients, and round 8's rotation averages.
+- **Could parallel.**
+  - Navier–Stokes on `T³` (1.114): the ensemble factor `λ_p/(p⁴(p + 1))` is a normalized Hecke
+    eigenvalue of a holomorphic newform. Deligne's bound (not in Lean) would give
+    `|λ_p|/(p⁴(p + 1)) ≤ 2p^{1/2}/(p + 1)`, the tree rate `p^{−1/2}` of 1.114.
+  - Parity (S49): `w₂ = −1` and `i¹⁰ = −1` multiply to the root number `+1`. The weight's sign and
+    the level's sign cancel, so `L(f₂, s)` has even order at the centre `s = 5`.
+  - S52's eta pairs at other levels times a weight-`2` Eisenstein series of the same level give
+    cusp forms of weight `k + 2` in the same way. Which products are eigenforms is a question for
+    the eta-quotient monoid (`docs/ETA-MONOID.md`).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

@@ -4460,3 +4460,87 @@ similitudes on `T³` are the Euler factors of the weight-10 lift. STRUCTURES 1.1
 - (a) The scalar `Γ₀(2)` form and `λ_p = a_p(f)` (joint with S76).
 - (b) `r₄(n) = 8σ(n)` and Pall's count at composite `n`, by the same conic over `ℤ/n`.
 - (c) §11.5 (b) and (c) as before.
+
+## 13. Round 9: the level-2 newform, its Fricke sign, and `λ_p = a_p(f₂)` (7 Dec 2026)
+
+The owner approved §12.4 proposal (a) on 7 Dec 2026 (relayed by the main session), jointly with
+S76. The main session builds the scalar `Γ₀(2)` form `thetaQ = Θ(0) + Θ(h)` in
+`Braiding/HurwitzGammaZero.lean`; its Waldspurger stage came first (`9520836`). S73 builds the
+newform, its Fricke sign and the Sturm comparison. Commit `0f6728a`.
+
+**Picture.**
+- **The newform is a product of two forms we already had.** `f₂ = η⁸(z)η⁸(2z)·Θ_{D₄}(z)` has
+  weight `8 + 2 = 10` on `Γ₀(2)`.
+  - `η⁸(z)η⁸(2z)` is S52's eta pair at `N = 2`. Its character is trivial since `(ℤ/2)ˣ = 1`.
+  - `Θ_{D₄} = 2E₂(2z) − E₂(z)` is Tau Ceti's theta series of `D₄`.
+  - `f₂ = q + 16q² − 156q³ + ⋯`, and `−156 = λ₃` is round 7's first rotation average.
+- **The Fricke sign is read off the two factors.** Under `W₂ : z ↦ −1/(2z)`:
+  - `η⁸(z)η⁸(2z)` picks up `16z⁸`, from `η(−1/u)² = −iuη(u)²` at `u = z` and `u = 2z`;
+  - `Θ_{D₄}` picks up `−2z²`: the correction terms of `E₂(−1/w) = w²E₂(w) − 6iw/π` cancel between
+    `E₂(z)` and `E₂(2z)`;
+  - so `f₂(−1/(2z)) = −32z¹⁰f₂(z)`, the normalized Fricke operator acts by `w₂ = −1`, and the
+    root number is `i¹⁰·w₂ = +1`: `Λ(10 − s) = Λ(s)`.
+- **Sturm closes the loop.** Two forms in `M₁₀(Γ₀(2))` that agree at `q⁰, q¹, q²` are equal
+  (`⌊10·3/12⌋ = 2`). The coefficients of `Θ(0) + Θ(h)` are `768a(n)`, with `a(n)` round 8's Euler
+  product: `0, 768, 768·16`. Those of `f₂` are `0, 1, 16`. So `Θ(0) + Θ(h) = 768f₂`, and every
+  coefficient of `f₂` is `a(n)`; at an odd prime, `a_p(f₂) = λ_p`.
+
+### 13.1 The form and its first coefficients (`S73/LevelTwoNewform.lean`)
+
+- `delta2 : CuspForm Γ₀(2) 8` from S52's `etaPairCuspForm 2 8` (`etaPairChar_two`, the trivial
+  character, by `Subsingleton.elim`), `theta4 = −correctedE2 2`, `f2 = delta2 · theta4`
+  (`CuspForm.mulModularForm`).
+- `coeff_f2`: the `q`-expansion of `f₂` is the convolution of `η⁸(z)η⁸(2z)` (`eta2`, from the
+  pentagonal series `P⁸·P(q²)⁸`) and `Θ_{D₄}` (`th4`, `1, 24(σ(n) − 2σ(n/2))`).
+- `coeff_f2_one = 1`, `coeff_f2_two = 16`, and `coeff_f2_three = λ₃`, unconditionally.
+
+### 13.2 The Fricke sign
+
+- `frickeGL_two_smul`: `W₂z = S·(2z)`. `g2_frickeGL_smul`: `g(W₂z) = −2z²g(z)` for
+  `g = η²(z)η²(2z)`, from `etaSq_S_smul` at `2z` and at `z`. `delta2_fricke`: `16z⁸`.
+- `E2_S_smul`, from Mathlib's `G2_S_transform`; `theta4_fricke`: `−2z²`; `f2_fricke`: `−32z¹⁰`.
+- `normalizedFrickeOperatorCusp_f2`: the normalized Fricke operator acts by `−1` (normalizer
+  `(√2)^{−8} = 1/16`).
+- `frickeCompletedL_f2_ten_sub`: `Λ(10 − s) = Λ(s)`, by Tau Ceti's Fricke functional equation.
+
+### 13.3 Sturm and the eigenvalues
+
+- `aLift`: round 8's Euler product `(1 − 2^{4−s})⁻¹∏_{p odd}(1 − λ_p p^{−s} + p^{9−2s})⁻¹`, the
+  same expression as in `JointHecke.joint_weight_ten`. `aLift_one`, `aLift_two = 16`,
+  `aLift_odd_prime = λ_p`, by S56's `eulerProduct_ofPowerSeries_apply_prime_pow`.
+- `coeff_of_hurwitz`: a weight-10 cusp form `F` on `Γ₀(2)` with values `Θ(0) + Θ(h)` has
+  `q`-coefficients `768a(n)` (uniqueness of `q`-expansions with `joint_weight_ten`).
+- **`eq_768_f2`**: `F = 768f₂`, by Tau Ceti's `eq_of_sturm_bound` (`[SL₂(ℤ) : Γ₀(2)] = 3`).
+- **`newform_eigenvalues`**: `F = 768f₂`, `a_n(f₂) = a(n)` for every `n`, and `a_p(f₂) = λ_p` for
+  every odd prime; `coeff_f2_prime`.
+- The hypothesis `hF` on `F` is S76's `thetaQ_apply`. When `HurwitzGammaZero` lands, `thetaQ`
+  instantiates it and the statement becomes unconditional.
+
+### 13.4 Not formalised; links
+
+**Not formalised.**
+- `thetaQ` itself (S76, in progress); until then `λ_p = a_p(f₂)` is conditional on it in Lean.
+- That `S₁₀(Γ₀(2))` is one-dimensional and `f₂` is new. Sturm makes this unnecessary for the
+  identification.
+- Deligne's bound `|λ_p| ≤ 2p^{9/2}`; Atkin–Lehner's `a₂ = −2⁴w₂` as a theorem about `U₂` and `W₂`.
+- `r₄(n) = 8σ(n)` at composite `n` (§12.4 (b)); §11.5 (c).
+
+**Links to classical results.**
+- Dedekind for `η`; Hecke and Schoeneberg for theta series of quadratic forms, `Θ_{D₄}` among
+  them; Fricke for the involution.
+- Atkin and Lehner (1970): for a newform with `p ∥ N`, `a_p = −p^{k/2−1}w_p` `[memory]`. Here
+  `−2⁴·(−1) = 16`. The two sides came from independent computations: the Euler factor at `2` from
+  S76's lift, `w₂` from the eta and `E₂` transformations.
+- Sturm (1987) for the bound; Hecke for the functional equation; Shimura (1973) for the
+  correspondence from weight `11/2` to weight `10`.
+- `f₂` is the newform labelled `2.10.a.a` in the LMFDB `[memory]`.
+
+Our links reached these. The rotation averages of round 8, which came from Navier–Stokes
+similitudes on `T³`, are the Hecke eigenvalues of the level-2 weight-10 newform, given S76's
+`thetaQ`. The newform is the eta pair of S52 times the `D₄` theta series. STRUCTURES 1.118.
+
+**Next (proposals, not agreed).**
+- (a) Instantiate `newform_eigenvalues` with S76's `thetaQ` when it lands (one line).
+- (b) Atkin–Lehner's `a₂ = −2⁴w₂` for `f₂` in Lean (check Tau Ceti's `U_p` and Fricke files
+  first), and `S₁₀(Γ₀(2)) = ℂf₂`.
+- (c) §12.4 (b) and §11.5 (c) as before.
