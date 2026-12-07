@@ -8627,6 +8627,41 @@ Lean tips:
    - `w² = 1` from `normalizedFrickeOperatorCusp_involutive` and `smul_left_injective`.
    - Then `linear_combination w·h − a₂·(w² = 1)`.
 
+## S73 round 29: `f₂` as a Tau Ceti `Newform 2 10` (7 Dec 2026)
+
+`S73/LevelTwoTauCetiNewform`; S73-PLAN §15, STRUCTURES 1.122.
+
+1. **Character space.** `f2χ := (cuspFormCharSpaceOneEquiv 2 10).symm f2`. Its value is
+   `CuspForm.restrict _ f2`, which equals `toΓ₁ f2` and `f2₁` by `rfl` (proof irrelevance).
+2. **The line.** For `y` in the trivial-character space:
+   - rewrite `y = e.symm (e y)` in `conv_lhs`;
+   - substitute `cuspForm_eq_smul_f2 (e y)`;
+   - finish with `map_smul`.
+3. **Eigen.** `eigenvalueF2 n hn` is the first coefficient of `e (T_n f2χ)`. Then `isEigen` is
+   step 2 applied to `T_n f2χ`; the anonymous pair `⟨f2χ.1, f2χ.2⟩` is `f2χ` by eta.
+4. **No oldforms.**
+   - `mem_cuspFormsNew_iff`, then `Nat.dvd_prime Nat.prime_two` on `M ∣ 2`, gives `M = 1`.
+   - The level-one form `g` is `0`: restrict along `Gamma1_one_map_eq_SL.ge`, then `rank_zero_iff`
+     with `CuspForm.rank_eq_zero_of_weight_lt_twelve`, then `ext`.
+   - `convert CuspForm.peterssonInnerCosets_zero_left (Γ := Gamma1 2) _ using 2` and
+     `ext τ; simp`. Naming `Γ` lets `FiniteIndex` be synthesized.
+5. **Non-zero and normalised.**
+   - `f2χ_ne_zero` evaluates the hypothesis at `τ` with the `Γ₁(2)` type written out.
+   - `coeff_f2χ_one` is `coe_f2χ` followed by `coeff_f2_one`.
+6. **Signs.**
+   - `frickeSign_eq_of_normalizedFrickeOperatorCusp_eq_smul` with `W2_f2`, then
+     `atkinLehnerSign_self`.
+   - `(√2)^{10−2} = 16`: write `10 − 2 = ((2·4 : ℕ) : ℤ)`, then `zpow_natCast`, `pow_mul`,
+     `← ofReal_pow` and `Real.sq_sqrt`. The `2` arrives as `((2 : ℕ) : ℝ)`.
+7. **Functional equation and parity.**
+   - `i^{10} = (i²)⁵ = −1`.
+   - `frickeCompletedL_sub_eq` with root number `1`.
+   - `neg_one_pow_analyticRank_eq_I_zpow_mul_frickeSign`, then `neg_one_pow_eq_one_iff_even`.
+8. **Euler product and Hecke relations.**
+   - `dirichletLift_newformF2` by `MulChar.ext` on units, `ofUnitHom_coe` and `one_apply_coe`.
+   - Rewrite Tau Ceti's statements with `qExpansion_newformF2`, after `rfl`-casting
+     `toEigenformAwayFromLevel.toCuspForm`.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

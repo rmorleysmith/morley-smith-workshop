@@ -3833,6 +3833,37 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Other `2`-modular lattices (`E₈ ⊃ √2E₈`, Barnes–Wall) and the `3`-modular `A₂ ⊗ A₂`: the
     same proof with their similarities.
 
+### 1.122 `f₂` is a primitive form in Miyake's sense: a line with no oldforms, so Tau Ceti's newform theory applies (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. File `S73/LevelTwoTauCetiNewform.lean` (S73-PLAN §15; commit
+  `9d965b0`). Main results:
+  - `newformF2 : HeckeRing.GL2.Newform 2 10`, `f2χ_mem_cuspFormsNew`, `charSpace_eq_smul_f2χ`;
+  - `frickeSign_newformF2`, `atkinLehnerSign_two_newformF2`, `atkinLehner_calibration`;
+  - `rootNumber_newformF2`, `frickeCompletedL_newformF2_ten_sub`, `even_analyticRank_newformF2`;
+  - `L_eulerProduct_newformF2`, `L_newformF2_ne_zero`, `LSeries_f2_ne_zero`;
+  - `eigenvalue_newformF2`, `coeff_mul_newformF2`, `coeff_prime_pow_add_two_newformF2`;
+  - `analyticConductor_newformF2`.
+- **Statement.**
+  - `f₂`, read on `Γ₁(2)`, is a Tau Ceti newform of level `2`, weight `10` and trivial
+    nebentypus. It is eigen because `S₁₀(Γ₁(2), 1) = S₁₀(Γ₀(2))` is the line `ℂf₂` (1.120). It is
+    new because the only proper divisor level is `1` and `S₁₀(SL(2, ℤ)) = 0`.
+  - Tau Ceti's theory then gives Fricke sign `ε₂ = −1` and root number `i^{10}ε₂ = 1`.
+  - It gives `Λ(f₂, 10 − s) = Λ(f₂, s)` and an even order of `L(f₂, s)` at `s = 5`.
+  - It gives the Euler product `∏_p (1 − a_p p^{−s} + 𝟙₂(p)p^{9−2s})⁻¹` of Mathlib's
+    `ModularForm.L` for `Re s > 6`, with no zero there, and the Hecke relations at odd indices.
+- **Classical link.** Our links reached the following classical results:
+  - Atkin and Lehner (1970), Theorem 3, and Li (1975), by two independent proofs that agree
+    (`atkinLehner_calibration`). One is the trace to level one (1.120); the other is Tau Ceti's
+    descent after Miyake.
+  - Hecke's functional equation in Li's form for newforms, and the parity of the central order.
+  - Miyake's primitive forms (§4.6).
+- **Could parallel.**
+  - S75's explicit formulas for `L(f₂, s)` (R2) can start from `L_eulerProduct_newformF2` and
+    `frickeCompletedL_newformF2_ten_sub`.
+  - Waldspurger and Kohnen–Zagier at level `2`: the twisted central values `L(f₂ ⊗ χ_D, 5)` pair
+    with the square classes of the weight-`11/2` form (1.117). The even rank is the first
+    constraint on that side (not formalised).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

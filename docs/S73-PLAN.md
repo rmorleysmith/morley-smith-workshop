@@ -4603,8 +4603,8 @@ of the glued lattice; S73 builds the modular side here. Commits `4df08a0`, `a1a0
 ### 14.3 Not formalised; links
 
 **Not formalised.**
-- `f₂` as a Tau Ceti `Newform 2 10`, which needs the new-space and Hecke-eigen fields. Tau Ceti's
-  general Atkin–Lehner theorem would then apply to it and give the same `a₂`.
+- `f₂` as a Tau Ceti `Newform 2 10`: done in round 11 (§15), where Tau Ceti's general
+  Atkin–Lehner theorem gives the same `a₂` (`atkinLehner_calibration`).
 - Deligne's bound; §12.4 (b) (not approved); §11.5 (c).
 
 **Links to classical results.**
@@ -4627,6 +4627,104 @@ factor at `2` of the Hurwitz lift meet in `a₂ = −2⁴w₂ = 16`. STRUCTURES 
   through `W2_apply` and `atkinLehner_coeff_two`, with no eta or `E₂` step.
 
 **Next (proposals, not agreed).**
-- (a) `f₂` as a Tau Ceti `Newform 2 10`, so that Tau Ceti's analytic invariants and its
-  Atkin–Lehner sign apply to it.
+- (a) Done in round 11 (§15, `9d965b0`).
 - (b) Done by S76 (`4251d12`).
+
+## 15. Round 11: `f₂` as a Tau Ceti `Newform 2 10` (7 Dec 2026)
+
+The owner approved §14.3 proposal (a) on 7 Dec 2026 (relayed by the main session). Commit
+`9d965b0`. File `S73/LevelTwoTauCetiNewform.lean`.
+
+**Picture.**
+- Tau Ceti's `Newform N k` is Miyake's primitive form (§4.6). It is a nonzero cusp form on
+  `Γ₁(N)` with these four properties:
+  - it has a nebentypus;
+  - it is an eigenvector of the `Γ₀(N)` Hecke ring at every index prime to `N`;
+  - it lies in the Petersson complement of the old space;
+  - it is normalised by `a₁ = 1`.
+- For `f₂` each field is cheap.
+  - **Character.** It is trivial. Tau Ceti identifies `S₁₀(Γ₁(2), 1)` with `S₁₀(Γ₀(2))`
+    (`cuspFormCharSpaceOneEquiv`).
+  - **Eigen.** That space is the line `ℂf₂` (§14.1), so every Hecke operator acts on `f₂` by a
+    scalar.
+  - **New.** The only proper divisor level is `1`, and `S₁₀(SL(2, ℤ)) = 0`, so every level-raise
+    is `0` and the old space is `0`.
+  - **Normalised.** `a₁(f₂) = 1`.
+- Once `f₂` is packaged, Tau Ceti's general theorems apply to it:
+  - the Fricke and Atkin–Lehner signs;
+  - the functional equation, with root number `i^k ε_N`;
+  - the parity of the analytic rank;
+  - the Euler product of Mathlib's `ModularForm.L`;
+  - the Hecke relations.
+
+### 15.1 The construction
+
+- `f2χ := (cuspFormCharSpaceOneEquiv 2 10).symm f2`, with `f2χ_val` (`= toΓ₁ f2`),
+  `f2χ_val_eq_f2₁` and `coe_f2χ`.
+- **`charSpace_eq_smul_f2χ`**: `y = a₁(y)·f2χ` for every `y` in the trivial-character space. This
+  is §14.1's `cuspForm_eq_smul_f2` carried across the equivalence.
+- `f2χ_ne_zero`, `coeff_f2χ_one`.
+- `cuspForm_levelOne_ten_eq_zero`: every cusp form on `Γ₁(1)` of weight `10` is `0`. The proof
+  restricts it to `SL(2, ℤ)` (Tau Ceti's `Gamma1_one_map_eq_SL`) and applies Mathlib's
+  `CuspForm.rank_eq_zero_of_weight_lt_twelve`.
+- **`f2χ_mem_cuspFormsNew`**, by Tau Ceti's `mem_cuspFormsNew_iff`:
+  - `d·M ∣ 2` with `M ≠ 2` forces `M = 1`;
+  - so `g = 0`;
+  - the level-raise of `0` is `0`, and `peterssonInnerCosets_zero_left` closes the goal.
+- `eigenvalueF2 n hn`: the first coefficient of the image of `f2χ` under
+  `heckeTCompositeGamma0 2 n`.
+- **`newformF2 : HeckeRing.GL2.Newform 2 10`**, with `χ = 1`. Its `isEigen` field is
+  `charSpace_eq_smul_f2χ`.
+- Bridges, all `rfl` or one rewrite:
+  - `newformF2_toCuspForm` (`= toΓ₁ f2`), `newformF2_toCuspForm_eq_f2₁`, `coe_newformF2`;
+  - `newformF2_χ`, `qExpansion_newformF2`;
+  - `dirichletLift_newformF2` (`= 1`, the trivial character mod `2`, which vanishes at `2`).
+
+### 15.2 What the newform API gives
+
+- **`frickeSign_newformF2`**: `newformF2.frickeSign newformF2_χ = −1`. This is round 9's
+  `W₂f₂ = −f₂` fed to `frickeSign_eq_of_normalizedFrickeOperatorCusp_eq_smul`.
+- **`atkinLehnerSign_two_newformF2`**: `ε₂ = −1` at `2 ∥ 2`, by `atkinLehnerSign_self`.
+- **`atkinLehner_calibration`**: two derivations of `a₂(f₂) = 16` agree.
+  - Tau Ceti's `qExpansion_coeff_prime_eq_neg_atkinLehnerSign_mul`, at `p = 2`, gives
+    `a₂ = −ε₂(√2)⁸ = 16`. Its proof goes through Miyake's descent.
+  - §14.2 gives `a₂ = −2⁴·ε₂`, via the trace to level one.
+- **`rootNumber_newformF2`**: `i^{10}·ε₂ = 1`.
+- **`frickeCompletedL_newformF2_ten_sub`**: `Λ(f₂, 10 − s) = Λ(f₂, s)`. This is Tau Ceti's
+  `frickeCompletedL_sub_eq` for a newform of trivial nebentypus. It recovers round 9's direct
+  `frickeCompletedL_f2_ten_sub` (`newformF2.toCuspForm = f2₁` by `rfl`).
+- **`even_analyticRank_newformF2`**: the order of `L(f₂, s)` at the centre `s = 5` is even. This
+  comes from `neg_one_pow_analyticRank_eq_I_zpow_mul_frickeSign`.
+- **`L_eulerProduct_newformF2`**: for `Re s > 6`,
+  `∏'_p (1 − a_p p^{−s} + 𝟙₂(p) p⁹ p^{−2s})⁻¹ = ModularForm.L _ newformF2.toCuspForm s`.
+  The factor at `2` is `(1 − 16·2^{−s})⁻¹`.
+- **`L_newformF2_ne_zero`** (`Re s > 6`) and **`LSeries_f2_ne_zero`** (`Re s > 11/2`, the
+  coefficient series).
+- **`eigenvalue_newformF2`**: the ring eigenvalues are `a_n(f₂)` at odd `n`.
+- **`coeff_mul_newformF2`**: `a_{mn} = a_m a_n` for coprime odd `m, n`.
+- **`coeff_prime_pow_add_two_newformF2`**: `a_{p^{r+2}} = a_p a_{p^{r+1}} − p⁹ a_{p^r}` at odd `p`.
+- **`analyticConductor_newformF2`**: the central analytic conductor is `2·8·9 = 144`.
+
+### 15.3 Not formalised; links
+
+**Not formalised.**
+- The central value `L(f₂, 5)`: the rank is even, so it is `0` or at least `2`, and which one
+  holds is not decided here.
+- Deligne's bound `|a_p| ≤ 2p^{9/2}`.
+- How Mathlib's `ModularForm.L` relates to the Dirichlet series S75 uses. S75's R2 takes this up.
+
+**Links to classical results.** Our links reached these:
+- Atkin and Lehner (1970), Theorem 3, and Li (1975), twice. The level-one trace of §14 and Tau
+  Ceti's descent (after Miyake) give the same `a₂`.
+- Hecke's functional equation for level `N`, in Li's form for newforms with root number `i^k w_N`.
+- The parity of the order at the centre: `(−1)^{ord} = ` root number.
+- The Euler product of a newform (Hecke 1937; Diamond–Shurman §5.9).
+
+**Next (proposals, not agreed).**
+- (a) Decide `L(f₂, 5) ≠ 0`. A finite computation with rigorous error bounds, through the
+  functional equation's rapidly convergent series, is one route. Another is Waldspurger's formula
+  (Kohnen–Zagier at level `2`), which would tie `L(f₂, 5)` to a weight-`11/2` coefficient on S76's
+  side (1.117).
+- (b) The twists `f₂ ⊗ χ_D`, for odd fundamental `D`, as Tau Ceti newforms of level `2D²`. Their
+  central values are what Waldspurger's formula pairs with the squares `c(|D|)²` of the
+  weight-`11/2` coefficients, one for each square class `|D|·□` of 1.117.
