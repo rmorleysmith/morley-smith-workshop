@@ -1645,7 +1645,12 @@ in exact arithmetic.
 
 Classical links (no novelty claimed): the second-order modular equations and their list
 `c ∈ {2/5, 1, 2, 14/5, 4, 26/5, 6, 7, 38/5, 8}` (Mathur, Mukhi and Sen 1988; Kaneko and Zagier,
-Kaneko and Koike for the equivalent equation on modular forms `[memory]`); `θ_{E₈} = E₄` and
+Kaneko and Koike for the equivalent equation on modular forms `[memory]`; Mason, Nagatomo and Sakai,
+arXiv:1803.11281, for the rigorous classification of vertex operator algebras with such
+characters, checked 7 Dec 2026). The label `c` is the *effective* central charge: `λ` depends only
+on `c(c + 4)`, so `c` and `−4 − c` give the same equation. The member `c = 2/5` is the Lee–Yang
+model, whose central charge is `−4 − 2/5 = −22/5` (its `h = −1/5` field carries the most negative
+exponent `−1/60`); every other member of the list has `c ≥ 0` and is its own label. `θ_{E₈} = E₄` and
 `j^{1/3} = E₄/η⁸` (Hecke, Witt `[memory]`; Klein for `j`); the `(E₈)₁` character as the single
 character of its theory `[memory]`. The links of ours that reached them: §1s's root line (for
 `θ_{E₈}(τ, 0) = E₄`), §1x's Serre-flat `ηᵏ`, and §1z's Abel route with `λ` free.
@@ -1752,10 +1757,45 @@ chain rule for `τ ↦ −1/τ`. No `q`-expansion enters the Lean proofs. The ca
 `Φ₁χ₁ = 12χ^{E₇}₀`, `Φ₁χ₀ = −12χ^{E₇}₁`, that `h_μ/η⁷` (the theta components of `E_{4,1}`, from
 Cohen's numbers) are the `E₇` characters, `E₄ = h₀θ_{1,0} + h₁θ_{1,1}`, and `κ = 20`.
 
+**`Φ_c` is a Rankin–Cohen bracket.** (The owner's reading, 7 Dec 2026.) The first Rankin–Cohen
+bracket of `f` (weight `k`) and `g` (weight `l`) is `[f, g]₁ = k·f·Dg − l·g·Df`, and in Serre
+derivatives the `E₂` terms cancel: `[f, g]₁ = k·f·ϑ_l g − l·g·ϑ_k f`. Turn the character `u` into a
+form of weight `c/2` by `g = η^c u` (`η^c` is Serre-flat of weight `c/2`, §1x). Then
+`ϑ_{c/2}(η^c u) = η^cϑ₀u` and `ϑ₄E₄ = −E₆/3` give
+
+  `[E₄, η^c u]₁ = 4E₄η^cϑ₀u + (c/6)E₆η^c u = η^c(24E₄ϑ₀u + cE₆u)/6`,  so  **`Φ_c u = 6[E₄, η^c u]₁/η^{c+12}`**.
+
+So the duality is: weight the character by `η^c`, bracket with `E₄` (weight `4 + c/2 + 2 = 6 + c/2`),
+and divide by `η^{c+12}` (weight `6 + c/2`) to return to weight 0. On leading exponents `Φ_c`
+sends `q^x` to `(24x + c)q^{x−1/2}`: the root `(c + 4)/24` goes to `(c − 8)/24 = −(8 − c)/24`, the
+vacuum root of the partner, and the vacuum root `−c/24` is killed at leading order and goes to
+`−c/24 + 1/2 = ((8 − c) + 4)/24`, the partner's other root. In Lean, `rankinCohenC` (complex weights, on `ℂ`; the companion of the corpus's
+`rankinCohenFun` on `ℍ`), `dualMap_eq_rankinCohen` (any Serre-flat `e` of weight `c/2`, nonzero at
+`τ`, in place of `η^c`, so fractional `c` is covered by any branch) and
+`dualMap_eq_rankinCohen_eta` (`e = ηⁿ`, `n ∈ ℕ`).
+
+| Lean name | Statement |
+|---|---|
+| `rankinCohenC`, `rankinCohenC_eq_serreC` | `[f, g]₁ = k·f·Dg − l·g·Df = k·f·ϑ_l g − l·g·ϑ_k f`, complex weights |
+| `dualMap_eq_rankinCohen`, `dualMap_eq_rankinCohen_eta` | **`Φ_c u = 6[E₄, e·u]₁/(e·η¹²)`** for Serre-flat `e` of weight `c/2`; **`Φ_n u = 6[E₄, ηⁿu]₁/η^{n+12}`** |
+
+**A second partner.** Since `c` and `−4 − c` label the same equation, each equation has two duals:
+`Φ_c` to the member `8 − c` and `Φ_{−4−c}` to the member `12 + c`, both isomorphisms when
+`c ≠ 0, 8, −4, −12` (`Φ_{8−c}Φ_c = 1728c(c − 8)` with `c ↦ −4 − c`). For the semion the second
+partner is `c = 13`: `Φ_{−5}χ₀ = −6q^{−13/24}(1 − 377q − 22126q² − …)` and
+`Φ_{−5}χ₁ = 7488q^{17/24}(1 + …)` with non-integral ratios (calibration, exact arithmetic). The
+negative coefficient says the `c = 13` partner is not a character; the list's pairing is the
+`8 − c` one.
+
 Classical links (no novelty claimed): the `(E₇)₁` characters and modular data, and the conformal
 embedding `(A₁)₁ × (E₇)₁ ⊂ (E₈)₁` with `χ_{E₈} = Σ_μ χ^{A₁}_μχ^{E₇}_μ` (Kac and Peterson; Goddard,
-Kent and Olive for cosets `[memory]`); the pairing of the MMS list by `c + c̃ = 8` as cosets of
-`(E₈)₁` (Mathur, Mukhi and Sen; later Gaberdiel, Hampapura and Mukhi for `c + c̃ = 24` `[memory]`);
+Kent and Olive for cosets `[memory]`); the pairing of the `ℓ = 0` two-character theories by
+`c̃ = 8 − c`, `h̃ = 1 − h` as cosets of `(E₈)₁` (`A₁`/`E₇`, `A₂`/`E₆`, `G₂`/`F₄`, `D₄` with itself:
+Gaberdiel, Hampapura and Mukhi, arXiv:1602.01022, §4.1, and `c + c̃ = 24` in §4.2; checked
+7 Dec 2026). Those papers obtain the pairing from the coset construction; an explicit differential
+operator between the two equations was not found in them, nor in Mukhi's status report
+arXiv:1910.02973 or in Mason–Nagatomo–Sakai (read 7 Dec 2026; a listing of three papers, not a
+literature search). The first Rankin–Cohen bracket is Rankin 1956, Cohen 1975 `[memory]`;
 the theta components of `E_{4,1}` as the theta series of `E₇` and of its non-trivial coset, so
 that `h_μ/η⁷` are the `(E₇)₁` characters (Frenkel and Kac; Kac and Peterson `[memory]`).
 The links of ours that reached them: the semion Wronskian `W = πiη⁴` (§1z), which is the coset

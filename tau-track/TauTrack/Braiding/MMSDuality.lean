@@ -165,6 +165,48 @@ theorem dualMap_smul (c α : ℂ) (f : ℂ → ℂ) (τ : ℂ) :
   simp only [dualMap, serreC, deriv_const_mul_field']
   ring
 
+/-! ## `Φ_c` is a Rankin–Cohen bracket with `E₄` -/
+
+/-- **The first Rankin–Cohen bracket** on functions on `ℂ`, in complex weights `k`, `l`:
+`[f, g]₁ = k·f·Dg − l·g·Df` with `D = (2πi)⁻¹ d/dτ` (the `ℂ`-side companion of
+`TauTrack.rankinCohenFun`, which has integer weights on `ℍ`). -/
+noncomputable def rankinCohenC (k l : ℂ) (f g : ℂ → ℂ) (τ : ℂ) : ℂ :=
+  k * f τ * ((2 * π * I)⁻¹ * deriv g τ) - l * g τ * ((2 * π * I)⁻¹ * deriv f τ)
+
+/-- In Serre derivatives the `E₂` terms cancel: `[f, g]₁ = k·f·ϑ_l g − l·g·ϑ_k f`. -/
+theorem rankinCohenC_eq_serreC (k l : ℂ) (f g : ℂ → ℂ) (τ : ℂ) :
+    rankinCohenC k l f g τ = k * f τ * serreC l g τ - l * g τ * serreC k f τ := by
+  simp only [rankinCohenC, serreC]
+  ring
+
+open HeatSixteen in
+/-- **`Φ_c u = 6[E₄, e·u]₁/(e·η¹²)`** for any `e` that is Serre-flat of weight `c/2` and
+nonzero at `τ` (a branch of `η^c`): the duality is the first Rankin–Cohen bracket with `E₄`,
+after turning the character `u` into a form `e·u` of weight `c/2`. -/
+theorem dualMap_eq_rankinCohen {c : ℂ} {e u : ℂ → ℂ} {τ : ℂ} (hτ : 0 < τ.im)
+    (he : DifferentiableAt ℂ e τ) (hu : DifferentiableAt ℂ u τ) (he0 : e τ ≠ 0)
+    (hflat : serreC (c / 2) e τ = 0) :
+    dualMap c u τ =
+      6 * rankinCohenC 4 (c / 2) e4C (fun σ ↦ e σ * u σ) τ / (e τ * η τ ^ 12) := by
+  have hη : η τ ≠ 0 := eta_ne_zero hτ
+  rw [rankinCohenC_eq_serreC, serreC_mul (a := c / 2) (b := 0) (by ring) he hu, hflat,
+    serreC_e4C hτ, dualMap]
+  field_simp
+  ring
+
+open HeatSixteen in
+/-- **`Φ_n u = 6[E₄, ηⁿu]₁/η^{n+12}`** for `n ∈ ℕ` (`ηⁿ` is Serre-flat of weight `n/2`). -/
+theorem dualMap_eq_rankinCohen_eta (n : ℕ) {u : ℂ → ℂ} {τ : ℂ} (hτ : 0 < τ.im)
+    (hu : DifferentiableAt ℂ u τ) :
+    dualMap n u τ =
+      6 * rankinCohenC 4 (n / 2) e4C (fun σ ↦ η σ ^ n * u σ) τ / η τ ^ (n + 12) := by
+  have hη : η τ ≠ 0 := eta_ne_zero hτ
+  have h := serreC_eta_pow_mul n 0 hτ hu
+  rw [zero_add] at h
+  rw [rankinCohenC_eq_serreC, h, serreC_e4C hτ, dualMap, pow_add]
+  field_simp
+  ring
+
 open HeatSixteen in
 /-- `ϑ₆(24E₄ϑ₀u + cE₆u) = (c − 8)(E₆ϑ₀u + (c/24)E₄²u)` on solutions of the `c`-equation. -/
 theorem serreC_dualNum {c : ℂ} {u : ℂ → ℂ} (hu : SolvesMMS (c * (c + 4) / 576) u) {σ : ℂ}

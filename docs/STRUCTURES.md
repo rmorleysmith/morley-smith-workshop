@@ -4367,8 +4367,12 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `exp_sixth_ne_one`, `eq_mul_eta_pow_of_serreC_two`, `dualMap_eight_eq_const`, `e7Char0`,
   `e7Char1`, `solvesMMS_e7Char0`, `solvesMMS_e7Char1`, `e7Char0_add_one`, `e7Char1_add_one`,
   `e7Char_neg_one_div`, `e8Char_eq_coset`, `dualMap_e7Char`, `e7Char_independent`,
-  `e7_solutions`, `eq_smul_e7Char0`.
+  `e7_solutions`, `eq_smul_e7Char0`, `rankinCohenC`, `rankinCohenC_eq_serreC`,
+  `dualMap_eq_rankinCohen`, `dualMap_eq_rankinCohen_eta`.
 - **Statement.**
+  - **`Φ_c u = 6[E₄, η^c u]₁/η^{c+12}`** (the owner's Rankin–Cohen reading): the first
+    Rankin–Cohen bracket `[f, g]₁ = k·f·ϑ_l g − l·g·ϑ_k f` of `E₄` with the weight-`c/2` form `η^c u`
+    (in Lean for any Serre-flat `e` of weight `c/2` in place of `η^c`, and for `e = ηⁿ`).
   - `ϑ₂ϑ₀u = (c(c + 4)/576)E₄u` implies `ϑ₂ϑ₀Φ_c u = ((8 − c)(12 − c)/576)E₄Φ_c u`, and
     `Φ_{8−c}Φ_c u = 1728c(c − 8)u`; for `c ≠ 0, 8` every solution of the member `8 − c` is
     `Φ_c` of one of the member `c`.
@@ -4379,9 +4383,14 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `χ_{E₈} = χ^{A₁}₀χ^{E₇}₀ + χ^{A₁}₁χ^{E₇}₁`.
   - `Φ₈χ_{E₈} = 0`; a solution of the member `8` with `y(τ + 1) = −y(τ)` has
     `24E₄ϑ₀y + 8E₆y = κη¹²`.
-- **Classical link.** The pairing of the MMS list by `c + c̃ = 8` as cosets of `(E₈)₁`, the
-  `(E₇)₁` modular data and the conformal embedding `(A₁)₁ × (E₇)₁ ⊂ (E₈)₁` (Mathur, Mukhi and Sen;
-  Kac and Peterson; Goddard, Kent and Olive `[memory]`). Our links that reached them: §1y's basis
+- **Classical link.** The pairing of the `ℓ = 0` two-character theories by `c̃ = 8 − c` as cosets
+  of `(E₈)₁` (Gaberdiel, Hampapura and Mukhi, arXiv:1602.01022 §4.1, checked 7 Dec 2026; they use
+  the coset construction, and no differential operator between the equations was found there or in
+  arXiv:1910.02973, 1803.11281), the `(E₇)₁` modular data and the conformal embedding
+  `(A₁)₁ × (E₇)₁ ⊂ (E₈)₁` (Kac and Peterson; Goddard, Kent and Olive `[memory]`); the first
+  Rankin–Cohen bracket (Rankin 1956, Cohen 1975 `[memory]`). The list's `c = 2/5` is Lee–Yang's
+  effective central charge (its central charge is `−22/5`; `λ` depends on `c(c + 4)`, so `c` and
+  `−4 − c` label the same equation). Our links that reached them: §1y's basis
   `J^cusp_{16,1} = ℂE₆φ_{10,1} ⊕ ℂE₄φ_{12,1}` (which gives `ΔE_{4,1} = (E₄φ_{12,1} −
   E₆φ_{10,1})/12` and suggested `Φ₁`), and 1.135's `W(χ₀, χ₁) = πiη⁴`, which is the coset
   identity. No novelty is claimed.
@@ -4393,6 +4402,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     ladder at fixed `c = 1`; here `Φ_c` moves across the list at fixed `E₈`.
   - Physically, `Φ_c` is the commutant map in `(E₈)₁`: it sends the characters of a theory to
     those of its coset partner (A37, B6).
+  - Fibre: `E₈ → θ_{E₈} = E₄ → [E₄, ·]₁` — the same `E₄` that starts 1.128's chain
+    (`θ_{E₈}(τ, z) → E_{4,1} → …`) now acts on characters by its first Rankin–Cohen bracket. Each
+    equation also has a second partner `12 + c` through the label `−4 − c` (for the semion, `c = 13`
+    with a negative coefficient: not a character).
 
 ## 2. Index of earlier key facts
 

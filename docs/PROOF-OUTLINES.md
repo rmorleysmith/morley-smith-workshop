@@ -10396,11 +10396,18 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     `Φ₇Φ₁ = −12096` (`dualMap_e7Char`), and use item 170's independence
     (`e7Char_independent`). The vacuum eigenline: as item 171, with `e(11/24) ≠ e(−7/24)` reduced
     to `e(5/24) ≠ e(−1/24)` (`eq_smul_e7Char0`).
+183. **`Φ_c` is a Rankin–Cohen bracket.** `[f, g]₁ = k·f·Dg − l·g·Df` equals
+    `k·f·ϑ_l g − l·g·ϑ_k f` since the `E₂` terms `kl/12·E₂fg` cancel (`rankinCohenC_eq_serreC`).
+    With `g = e·u`, Leibniz `ϑ_{c/2}(eu) = (ϑ_{c/2}e)u + e·ϑ₀u` (item 178's `serreC_mul`), the
+    hypothesis `ϑ_{c/2}e = 0` and Ramanujan `ϑ₄E₄ = −E₆/3` give
+    `[E₄, eu]₁ = e(24E₄ϑ₀u + cE₆u)/6`, so `Φ_c u = 6[E₄, eu]₁/(e·η¹²)` when `e(τ) ≠ 0`
+    (`dualMap_eq_rankinCohen`). For `e = ηⁿ`, item 160's `ϑ_{n/2}(ηⁿu) = ηⁿϑ₀u`
+    (`serreC_eta_pow_mul`) does the Leibniz step at once (`dualMap_eq_rankinCohen_eta`).
 
-Done in Lean: items 1–182, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+Done in Lean: items 1–183, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
 (49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74), 1.117 (75–80), 1.119 (81–87),
 1.121 (88–92), 1.123 (93–98), 1.125 (99–104), 1.126 (105–110), 1.127 (111–118), 1.128
 (119–125), 1.129 (126–133), 1.130 (134–141), 1.131 (142–146), 1.132 (147–155), 1.133
-(156–161), 1.134 (162–166), 1.135 (167–171), 1.136 (172–177) and 1.137 (178–182).
+(156–161), 1.134 (162–166), 1.135 (167–171), 1.136 (172–177) and 1.137 (178–183).
 

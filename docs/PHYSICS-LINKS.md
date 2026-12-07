@@ -974,8 +974,8 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   the pairing is a bilinear form whose matrix is the semion Wronskian. The sign character of
   `η¹²` is why `T` on the `Φ₁`-images is `−1` times the semion's `T`.
   The second `c = 8` solution, with non-integral coefficients, is why `(E₈)₁` has one primary.
-- **Later.** The other pairs of the list (`c = 2/5 ↔ 38/5`, Lee–Yang and the intermediate
-  `E_{7½}`; `2 ↔ 6`, `A₂` and `E₆`; `14/5 ↔ 26/5`, `G₂` and `F₄`; `4`, `D₄`, self-dual with
+- **Later.** The other pairs of the list (`c = 2/5 ↔ 38/5`, Lee–Yang, of central charge `−22/5` and
+  effective central charge `2/5`, and the intermediate `E_{7½}` `[memory]`; `2 ↔ 6`, `A₂` and `E₆`; `14/5 ↔ 26/5`, `G₂` and `F₄`; `4`, `D₄`, self-dual with
   `Φ₄² = −27648`) from their own characters; then the `c + c̃ = 24` pairs with the Monster
   module (Gaberdiel, Hampapura and Mukhi `[memory]`).
 
