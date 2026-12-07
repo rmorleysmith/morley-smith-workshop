@@ -1335,9 +1335,9 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
      analytic `Mp₂(ℤ)` of pairs `(γ, √(cτ + d))` in odd weight (even weight is §1m's
      `mslash_eq_slashSL`; odd weight on `Γ₀(4)` for `2`-torsion modules is §1o's
      `halfIntegralLaw_of_mslash`; for `ρ(t)⁴ ≠ 1` the plus space at level `4N` is §1p, through
-     theta components). Still open: the pairing `Σ_μ F_μθ_μ` as an invariant pairing. The scalar `Γ₀(2)` form of the Shimura
-     lift and the newform identification are done (§1m, with S73's 1.118), and so is its Fricke
-     involution on the theta side (§1n, with S73's 1.120);
+     theta components). Still open: the pairing `Σ_μ F_μθ_μ` as an invariant pairing. The
+     scalar `Γ₀(2)` form of the Shimura lift and the newform identification are done (§1m, with
+     S73's 1.118), and so is its Fricke involution on the theta side (§1n, with S73's 1.120);
    - genus `g`: `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3; PaperLib's `prodTensorEquiv`);
    - condensation of a boson subgroup is done (§1e, our own proof that the fibre sum intertwines
      `S` and `T`), and so is gluing for theta series, with worked examples `Dₙ ⊂ Dₙ⁺` and
