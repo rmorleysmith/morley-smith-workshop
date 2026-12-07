@@ -109,6 +109,21 @@ def main():
         rhs = [F(5, 576) * sum(e4(i) * f[k - i] for i in range(k + 1)) for k in range(len(f))]
         assert g == rhs, a
     print(f"theta_(1,0), theta_(1,1) solve theta_(5/2) theta_(1/2) f = (5/576) E4 f to q^{QMAX}")
+    # the Wronskian numerator N = h10_1 h12_0 - h10_0 h12_1 = 12 eta^42 (S76 §1z; Lean proves only
+    # that N has q^(7/4) coefficient 12, hence W(chi_0, chi_1) = w eta^4 with w != 0)
+    def series(c, res):
+        return [c[D] if D % 4 == res and D <= DMAX else F(0) for D in range(DMAX + 1)]
+    mul = lambda x, y: [sum(x[j] * y[D - j] for j in range(D + 1)) for D in range(DMAX + 1)]  # noqa: E731
+    N = [a - b for a, b in zip(mul(series(c10, 3), series(c12, 0)),
+                               mul(series(c10, 0), series(c12, 3)))]
+    E = [F(0)] * (DMAX + 1)  # eta^42 = x^7 prod (1 - x^(4n))^42, x = q^(1/4)
+    E[7] = F(1)
+    for n in range(1, DMAX // 4 + 1):
+        for _ in range(42):
+            for j in range(DMAX, 4 * n - 1, -1):
+                E[j] -= E[j - 4 * n]
+    assert N[7] == 12 and all(N[D] == 12 * E[D] for D in range(DMAX + 1))
+    print(f"N = h10_1 h12_0 - h10_0 h12_1 = 12 eta^42 to q^({DMAX}/4): W(chi_0, chi_1) = pi i eta^4")
     # indicial roots of x^2 - x/6 - 5/576 for u = theta / eta
     for x in (F(-1, 24), F(5, 24)):
         assert x * x - x / 6 - F(5, 576) == 0
