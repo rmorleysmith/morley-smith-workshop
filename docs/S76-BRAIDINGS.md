@@ -5,7 +5,7 @@ The owner chose braidings as the next stage on 6 Dec 2026, after the review of t
 roadmap row. The plan's hypothesis (H2) is that braidings are quadratic forms, with the parity
 first.
 
-- Code: `tau-track/TauTrack/Braiding/`, twenty-four files, standard axioms only. One of them,
+- Code: `tau-track/TauTrack/Braiding/`, thirty-five files, standard axioms only. One of them,
   `PaperLibWeilOperator.lean`, is PaperLib's text (Apache 2.0, §1c).
 - Outlines: PROOF-OUTLINES "S76".
 - Key facts: STRUCTURES 1.84 (braidings are quadratic forms), 1.85 (Milgram's signature is the
@@ -885,11 +885,62 @@ the module is the anti-semion (`ℤ/2`, `q(x) = −x²/4`), and Kohnen's origina
 `q ⊕ (−q)`, so this pairing should be §1e's condensation of `⟨2N⟩ ⊕ ⟨−2N⟩` onto the hyperbolic
 plane.
 
-Not done: the pairing `φ = Σ_μ F_μθ_μ` as an `Mp₂(ℤ)`-invariant pairing of the two vectors in
-Lean (the corpus proves the Jacobi law directly); the separation property at squarefree
+Not done: the separation property at squarefree
 composite `N`, where the classical map `J_{k,N} → S⁺(Γ₀(4N))` is not injective without
 Atkin–Lehner conditions; `N = 8, 9, 12` (open in the corpus); the anti-semion as a braiding over
-its associator (§6 item 3).
+its associator (§6 item 3). The pairing `φ = Σ_μ F_μθ_μ` as an `Mp₂(ℤ)`-invariant pairing is §1q.
+
+## 1q. The Jacobi pairing as a condensation (`RankOneCondense`, 7 Dec 2026)
+
+The owner's choice after §1p ("Pairing as condensation"). §1p left the Jacobi form
+`φ = Σ_μ F_μθ_μ` as a pairing of two vectors with dual representations, and expected it to be §1e's
+condensation of `⟨2N⟩ ⊕ ⟨−2N⟩` along the diagonal. It is, and the argument works for every
+nondegenerate finite quadratic module `A`.
+
+| Lean name | Statement |
+|---|---|
+| `negMod`, `negMod_eq`, `isNondegenerate_negMod` | `A(−1)`, the negated form, with the carrier of `A` reducibly (TauCeti's `neg` is not reducible) |
+| `tensor`, `weilT_tensor`, `weilS_tensor`, `phase_prod`, `weilSMp_tensor` | on `u ⊗ v` the Weil `T`, the Weil `S` and the phase of `A ⊕ B` factor |
+| `weilRep_tensor` | **`ρ_{A⊕B}(g)(u ⊗ v) = ρ_A(g)u ⊗ ρ_B(g)v`** for every `g ∈ Mp₂(ℤ)` |
+| `diag`, `diagEquiv`, `isIsotropic_diag` | the diagonal `Δ = {(a, a)}` of `A ⊕ A(−1)` is isotropic: `q(a) − q(a) = 0` |
+| `mem_diag_of_mem_orthogonalComplement` | **`Δ^⊥ = Δ`** for `A` nondegenerate: `b(a, c) − b(a', c) = 0` for all `c` forces `a = a'` |
+| `subsingleton_orthogonalQuotient_diag`, `weilRep_apply_of_subsingleton` | so `Δ^⊥/Δ` is trivial, and so is its Weil representation (Gauss sum `1`, phase `1`) |
+| `isotropicRes_diag_tensor` | condensing `u ⊗ v` along `Δ` gives `Σ_a u(a)v(a)` |
+| `diagPair_weilRep` | **`Σ_a (ρ_A(g)u)(a)(ρ_{A(−1)}(g)v)(a) = Σ_a u(a)v(a)`**: `ρ_{A(−1)}` is the contragredient of `ρ_A` |
+| `weilS_negMod_apply`, `weilS_weilS_negMod` | `S_{A(−1)} = S_A C` and `S_A S_{A(−1)} = 1` |
+| `rep_apply_eq_of_mslash`, `mslash_eq_self_of_s_t` | an invariant `F` moves by `ρ(g)F(τ) = m(g, τ)F(gτ)`; invariance under `s` and `t` is invariance under `Mp₂(ℤ)` |
+| `mslash_pair` | **a form of weight `a/2` for `ρ_A` paired with one of weight `b/2` for `ρ_{A(−1)}` is a scalar form of weight `(a + b)/2`** |
+| `posRep`, `phase_posModule`, `weilT_posModule_apply`, `posRep_t_apply` | the Weil representation of `⟨2N⟩`: phase `e(1/8)`, `t ↦ diag e(μ²/4N)` |
+| `thetaIndex_add_one`, `thetaVec_T` | `θ_μ(τ + 1, z) = e(μ²/4N)θ_μ(τ, z)`: the theta vector is `t`-covariant |
+| `thetaVec_S` | **`θ(−1/τ, z/τ) = √τ e(Nz²/τ) ρ(s)θ(τ, z)`** |
+| `mslash_thetaVec_zero` | the theta-null vector is a form of weight `½` for `ρ` |
+| `pair_posRep_dualRep`, `jacobiFun_eq_pair` | `diagPair_weilRep` for `⟨2N⟩ ⊕ ⟨−2N⟩`; `φ` is the diagonal pairing of `θ` with `F` |
+| `jacobiFun_S_of_mslash` | **the Jacobi `S`-law `φ(−1/τ, z/τ) = τ^{k+1}e(Nz²/τ)φ(τ, z)` from the condensation** |
+| `jacobiFormOfMslash`, `jacobiFormOfMslash_eq` | the Jacobi form built this way; it is the corpus's `CompData.toJacobiForm` (`rfl`) |
+| `mslash_jacobiFun_zero` | **`φ(τ, 0)` is a modular form of weight `k + 1`**: invariant under every `g ∈ Mp₂(ℤ)` |
+
+The proof, in one line: `A ⊕ A(−1)` is metabolic with the diagonal as Lagrangian, so it condenses
+onto the trivial module; condensation intertwines the Weil representations (§1e, 1.94), the
+representation of `A ⊕ A(−1)` on `u ⊗ v` is the tensor product, and the condensed `u ⊗ v` is the
+pairing. For the Jacobi form, the corpus's `sum_thetaIndex_S` (the `S`-law of the theta vector as a
+Fourier sum) inverts by `S_{⟨2N⟩}S_{⟨−2N⟩} = 1` to `θ(−1/τ, z/τ) = √τ e(Nz²/τ)ρ(s)θ`; the
+components move by `(√τ)^{2k+1}ρ*(s)`; the pairing absorbs `ρ(s)` and `ρ*(s)`, and
+`(√τ)^{2k+2} = τ^{k+1}`.
+
+The reading. The two sides carry central charges `+1` and `−1`, phases `e(±1/8)` and weights `½`
+and `k + ½`; the pairing adds them to `0`, `1` and `k + 1`. On the lattice side the diagonal glues
+`⟨2N⟩ ⊕ ⟨−2N⟩` to an even unimodular lattice of signature `(1, 1)`, the hyperbolic plane `U`, whose
+discriminant form is the trivial module reached here. At `N = 1` the two modules are the semion and
+the anti-semion: their product is the double semion, the diagonal is its boson `ss̄`
+(`θ = i · (−i) = 1`), and condensing it leaves the trivial theory. So a Jacobi form of index `1` is
+that condensation applied to a theta vector and a plus-space vector (S49's parity: the two halves
+meet in the trivial sector). `mslash_pair` holds for every `A`: any vector-valued form for `ρ_A`
+pairs with any form for `ρ_{A(−1)}`.
+
+Not done: the gluing `⟨2N⟩ ⊕ ⟨−2N⟩ ⊂ U` on the lattice side (§6 item 4, transport of
+`A_M ≅ H^⊥/H`); the hermitian form of the duality (`ρ_{A(−1)} = conj ρ_A`, which with unitarity
+gives `diagPair_weilRep` again); lattice index `L` in place of `⟨2N⟩`, where the theta vector of §1d
+carries `S` and `T` at `z = 0` but the `z`-dependence is not in Lean.
 
 ## 2. The table for `ℤ/2`
 
@@ -1090,6 +1141,13 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
   read as forms for `⟨−2N⟩` (Bruinier and Bundschuh 2003 at prime level `[memory]`). Our links
   reach them through the S-matrix of the `⟨2N⟩` braiding (§1c), the presented `Mp₂(ℤ)` (§1i), the
   factored slash (§1o), and the branch identity `sFactorLevel_eq_halfPow`.
+- **`diagPair_weilRep`, `weilRep_tensor`, `jacobiFun_S_of_mslash`.** The Weil representation of
+  `A(−1)` as the dual of that of `A`, and of an orthogonal sum as the tensor product (Borcherds
+  1998, §4; Bruinier 2002 `[memory]`); the invariant of a self-dual isotropic subgroup (Scheithauer
+  2009 `[memory]`); and
+  the theta decomposition read as a pairing of dual vector-valued forms (Eichler and Zagier 1985,
+  Theorem 5.1). Our links reach them through §1e's condensation along the diagonal Lagrangian of
+  `A ⊕ A(−1)`, with the presented `Mp₂(ℤ)` (§1i) and the corpus's `sum_thetaIndex_S`.
 
 ## 5. What the libraries had, and what this adds
 
@@ -1313,6 +1371,25 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   Corpus: the plus space at level `4N` (`PlusCuspFormLevel`, `toPlusCuspFormLevel`), the `S`-law
   of components (`CompData.SLaw`, `hComp_S`), the families `fourComp`, `discComp`,
   `CompData.ofJacobi`, and `sum_levelPart` (`PlusSpaceLevelFour`); no `Mp₂(ℤ)` statement.
+- **The pairing (§1q, 7 Dec 2026).** octo (`--scope everything`) for five queries ("Weil
+  representation of the negated discriminant form is dual …", "invariant bilinear pairing between
+  Weil representation of A and A(-1)", "Lagrangian self-dual isotropic subgroup gives invariant
+  vector …", "theta decomposition of Jacobi form as pairing …", "Weil representation of orthogonal
+  direct sum is tensor product") returns Mathlib only: `QuadraticForm.toDualProd`,
+  `RootPairing.InvariantForm`, `Representation.tprod`, `jacobiTheta`, no Weil representation.
+  TauCeti (pin `0ebf08ec8a`) has no finite Weil operators (its `weilRep` is the Heisenberg model's,
+  `Analysis/HeisenbergModel/WeilOperators.lean`). In `TauTrack/`, `weilRep` or `weilSMp` next to
+  `.prod` occurs only in this file; `PaperLibWeilOperator.lean` uses `A₀.prod A₀.neg` only as the
+  witness for `(ST)³ = C`. `morley-smith-formal` at `origin/main` has no `weilRep`. PaperLib
+  (`gh search code`, `google-deepmind/formal-papers`): `LinearAlgebra/FiniteBilinearModule/
+  WeilRep.lean` has `weilRep_prod_intertwine` (its own `Mp₂(ℤ)` Weil representation on `A ⊕ B`
+  through `prodTensorEquiv`), `weilInner_weilRep` (unitarity) and `isotropicRes_comp_weilRep`, and
+  nothing on `A.neg` or the bilinear pairing of `A` with `A(−1)`; `JacobiForms/
+  ThetaDecomposition.lean` has Eichler–Zagier Theorem 5.1 as a decomposition of Fourier
+  expansions, and `IndexThetaSeries.lean` a unitary DFT matrix, with no `S`-law of the theta vector.
+  So `weilRep_tensor` repeats PaperLib's intertwining for our presented `Mp₂(ℤ)`, proved here on
+  generators, not ported; `diagPair_weilRep`, `mslash_pair` and the Jacobi `S`-law through the
+  pairing are not in the libraries listed.
 
 ## 6. Open
 
@@ -1330,12 +1407,13 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
    - the bridge from TauCeti's `ZLattice.DiscriminantGroup` to `FiniteQuadraticModule` is done
      (§1d, through TauCeti's rational model): the theta vector carries `S` and `T`. Odd rank is
      done (§1i: `Mp₂(ℤ)` presented, its Weil representation, the theta vector of every rank in
-     weight `n/2`), and so are harmonic weights (§1j: weight `n/2 + k`). Still open: the pairing
-     of the theta vector of `⟨2N⟩` with the plus-space components, the identification with the
+     weight `n/2`), and so are harmonic weights (§1j: weight `n/2 + k`). Still open: the
+     identification with the
      analytic `Mp₂(ℤ)` of pairs `(γ, √(cτ + d))` in odd weight (even weight is §1m's
      `mslash_eq_slashSL`; odd weight on `Γ₀(4)` for `2`-torsion modules is §1o's
      `halfIntegralLaw_of_mslash`; for `ρ(t)⁴ ≠ 1` the plus space at level `4N` is §1p, through
-     theta components). Still open: the pairing `Σ_μ F_μθ_μ` as an invariant pairing. The
+     theta components). The pairing `Σ_μ F_μθ_μ` is the condensation of `⟨2N⟩ ⊕ ⟨−2N⟩` along its
+     diagonal Lagrangian (§1q); open there: the lattice gluing into `U`. The
      scalar `Γ₀(2)` form of the Shimura lift and the newform identification are done (§1m, with
      S73's 1.118), and so is its Fricke involution on the theta side (§1n, with S73's 1.120);
    - genus `g`: `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3; PaperLib's `prodTensorEquiv`);

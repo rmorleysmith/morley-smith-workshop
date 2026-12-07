@@ -3955,9 +3955,48 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The Jacobi form `Σ_μ F_μθ_μ` pairs the `⟨−2N⟩` vector with the theta vector of `⟨2N⟩`
     (weights `k + ½` and `½`, dual representations, phases `e(±1/8)`). The diagonal of
     `ℤ/2N × ℤ/2N` is a Lagrangian for `q ⊕ (−q)`, so the pairing should be the condensation of
-    1.94 for `⟨2N⟩ ⊕ ⟨−2N⟩` glued to the hyperbolic plane. Not yet in Lean.
+    1.94 for `⟨2N⟩ ⊕ ⟨−2N⟩` glued to the hyperbolic plane (1.126: done on the discriminant side,
+    `a04d820`).
   - S49's parity: at `N = 1` the plus space at level `4` is the anti-semion's sector, the
     semion's conjugate.
+
+### 1.126 A Jacobi form is a condensation: `A ⊕ A(−1)` is metabolic with the diagonal as Lagrangian, so the diagonal pairing of the Weil representations of `A` and `A(−1)` is `Mp₂(ℤ)`-invariant, and `φ = Σ_μ F_μθ_μ` pairs the theta vector of `⟨2N⟩` with the plus-space vector of `⟨−2N⟩` (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/RankOneCondense.lean` (`a04d820`).
+  Account `docs/S76-BRAIDINGS.md` §1q. Names: `weilRep_tensor`, `isIsotropic_diag`,
+  `mem_diag_of_mem_orthogonalComplement`, `subsingleton_orthogonalQuotient_diag`,
+  `isotropicRes_diag_tensor`, `diagPair_weilRep`, `weilS_weilS_negMod`, `mslash_pair`,
+  `thetaVec_T`, `thetaVec_S`, `mslash_thetaVec_zero`, `jacobiFun_S_of_mslash`,
+  `jacobiFormOfMslash`, `jacobiFormOfMslash_eq`, `mslash_jacobiFun_zero`.
+- **Statement.**
+  - For nondegenerate finite quadratic modules, `ρ_{A⊕B}(g)(u ⊗ v) = ρ_A(g)u ⊗ ρ_B(g)v` on
+    `Mp₂(ℤ)`. In `A ⊕ A(−1)` the diagonal is a Lagrangian, the condensation is the trivial module,
+    and `Σ_a (ρ_A(g)u)(a)(ρ_{A(−1)}(g)v)(a) = Σ_a u(a)v(a)` for every `g`.
+  - A form of weight `a/2` for `ρ_A` paired with a form of weight `b/2` for `ρ_{A(−1)}` is a
+    scalar form of weight `(a + b)/2`.
+  - For `⟨2N⟩`: `θ(τ + 1, z) = ρ(t)θ(τ, z)` and `θ(−1/τ, z/τ) = √τ e(Nz²/τ)ρ(s)θ(τ, z)`. For
+    components invariant in weight `k + ½` under the dual representation, the Jacobi `S`-law
+    `φ(−1/τ, z/τ) = τ^{k+1}e(Nz²/τ)φ(τ, z)` follows from the pairing; the Jacobi form so built is
+    the corpus's (`rfl`), and `φ(τ, 0)` is a modular form of weight `k + 1`.
+- **Classical link.** Our links reached the Weil representation of `A(−1)` as the dual of that of
+  `A` and of orthogonal sums as tensor products (Borcherds 1998, §4; Bruinier 2002 `[memory]`),
+  invariants of self-dual isotropic subgroups (Scheithauer 2009 `[memory]`), and the theta decomposition as a pairing of
+  dual vector-valued forms (Eichler and Zagier 1985, Theorem 5.1). The route is 1.94's
+  condensation, the presented `Mp₂(ℤ)` (1.111), 1.125's dual representation, and the corpus's
+  `sum_thetaIndex_S` inverted by `S_A S_{A(−1)} = 1`. PaperLib has the tensor intertwining for its
+  own `Mp₂(ℤ)` (`weilRep_prod_intertwine`); ours is proved on generators, not ported. No novelty
+  is claimed.
+- **Could parallel.**
+  - At `N = 1`: semion ⊠ anti-semion is the double semion; the diagonal is its boson `ss̄`, and
+    condensing it leaves the trivial theory. A Jacobi form of index `1` is that condensation
+    applied to a theta vector and a plus-space vector (S49's parity: the two halves meet in the
+    trivial sector).
+  - The lattice side: the diagonal glues `⟨2N⟩ ⊕ ⟨−2N⟩` to the hyperbolic plane `U` (not in
+    Lean). The plus-space vector's module `⟨−2N⟩` is also the discriminant form of
+    `2U ⊕ ⟨−2N⟩`, the lattice of Gritsenko's lift from `J_{k,N}` to paramodular forms of level
+    `N` (classical; not linked here).
+  - `mslash_pair` holds for every `A`: lattice index `L` (Jacobi forms of lattice index) needs only
+    the `z`-dependent theta vector of `L` (1.90 has it at `z = 0`).
 
 ## 2. Index of earlier key facts
 

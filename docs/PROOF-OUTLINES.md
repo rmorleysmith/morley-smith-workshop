@@ -10006,8 +10006,33 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     the class parts `c(D)/m(μ)` form a family whose components are `h_μ`, invariant by
     `hComp_S`, and `Σ_μ c(D)/m(μ) = c(D)` (`sum_levelPart`); at `N = 4`, `fourComp`.
 
-Done in Lean: items 1–104, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+105. **Tensors.** On `u ⊗ v`, `T_{A⊕B}` multiplies by `e(q_A(a) + q_B(b)) = e(q_A(a))e(q_B(b))`;
+    `S_{A⊕B}` sums over `A × B` with kernel `e(−b_A − b_B)` and normalisation
+    `√|A × B| = √|A|√|B|`, so the double sum factors (`Fintype.sum_prod_type`,
+    `Finset.sum_mul_sum`). Gauss signs add (`gaussSign_prod`), so phases multiply. On generators
+    `s ↦ e(−σ/8)S` and `r ↦ e(−σ/8)ST`, then `mp_induction`.
+106. **Lagrangian.** `Δ = {(a, a)}` is isotropic: `q(a) + (−q(a)) = 0`. If `(a, a')` pairs to zero
+    with every `(c, c)`, then `b(a, c) − b(a', c) = 0` for all `c`, so `b(a − a', ·) = 0` and
+    `a = a'` by nondegeneracy. Every element of `Δ^⊥/Δ` is the image of some `x ∈ Δ^⊥ = Δ`, hence
+    `0`.
+107. **Trivial module.** On a one-point module the Gauss sum is `1 = √1 · e(σ/8)`, so the phase is
+    `1`; `S` and `T` are the identity (one summand, `q(0) = 0`, `b(0, 0) = 0`), and so is the whole
+    Weil representation (`mp_induction`).
+108. **The pairing.** Condensation `R` intertwines (§1e). `R(u ⊗ v)` at the one point is
+    `Σ_{h ∈ Δ} u(h₁)v(h₂) = Σ_a u(a)v(a)` (`Δ ≃ A`). Evaluate `R ρ_{A⊕A(−1)}(g)(u ⊗ v) =
+    ρ_{triv}(g) R(u ⊗ v)` at that point, with item 105 on the left and item 107 on the right.
+109. **Theta `S`.** `S_{A(−1)} = S_A C` (reindex `y ↦ −y`), so `S_A S_{A(−1)} = S_A² C = C² = 1`.
+    The corpus's `sum_thetaIndex_S` says `S_{⟨−2N⟩}θ(−1/τ, z/τ) = (2N)^{−1/2}(−2Niτ)^{1/2}
+    e(Nz²/τ)θ(τ, z)`; apply `S_{⟨2N⟩}`, and by item 102 at `k = 0`
+    `(2N)^{−1/2}(−2Niτ)^{1/2}e(1/8) = √τ`, while `ρ(s) = e(−1/8)S_{⟨2N⟩}`. The `T`-law:
+    `(μ + 2Nn)² ≡ μ² (mod 4N)` in `hasSum_thetaIndex`.
+110. **Jacobi `S`-law.** `φ(−1/τ, z/τ) = Σ_μ θ_μ F_μ` at `S·τ`; insert `F(S·τ) =
+    (√τ)^{2k+1}ρ*(s)F(τ)` (invariance, `rep_apply_eq_of_mslash`) and item 109; item 108 removes
+    `ρ(s)` and `ρ*(s)`, and `(√τ)^{2k+2} = τ^{k+1}`. At `z = 0` the theta-null vector is invariant
+    in weight `½`, and `mslash_pair` gives weight `1 + (2k + 1)` halves for `φ(τ, 0)`.
+
+Done in Lean: items 1–110, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
 (49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74), 1.117 (75–80), 1.119 (81–87),
-1.121 (88–92), 1.123 (93–98) and 1.125 (99–104).
+1.121 (88–92), 1.123 (93–98), 1.125 (99–104) and 1.126 (105–110).
 
