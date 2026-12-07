@@ -8473,6 +8473,79 @@ Done in Lean: all of the above, named in STRUCTURES 1.114. Not in Lean: Pall's c
 the newform identification of `λ_p` (script, 67 primes), Waldspurger, the ghost identity for
 `D_log` (script), and the toy conjecture (S73-PLAN §11.4–§11.5).
 
+## S73 round 26: Pall's count, rotation averages at every prime, the joint statement (7 Dec 2026)
+
+`S73/PallCount`, `S73/RotationAverage`, `S73/JointHecke`; S73-PLAN §12, STRUCTURES 1.116.
+
+1. **Quaternion arithmetic on `ℤ⁴`.** Each identity is `obtain ⟨a, b, c, d⟩` and then `ring`
+   componentwise:
+   - `qmul_assoc`, `qnorm_qmul`, `qmul_qconj_self`;
+   - `qact_qmul` (the action of a product);
+   - `cross_qact`, `qact_pure` (`x ↦ 2(v·x)v − |v|²x`).
+2. **The line of `γ`.**
+   - Two columns `gx`, `gz` are parallel mod `p`, since `gx × gz = N(γ)·g(x × z) ≡ 0`
+     (`par_qact`).
+   - The diagonal of `g` is `≡ 0` for all three coordinates only if `p ∣ γ` (`coords_zero_of_diag`).
+     So some column is nonzero mod `p`, and it spans the image (`wv`, `wv_spec`).
+3. **Uniqueness.** If `γ`, `δ` have parallel lines, the diagonal entries of the matrix of
+   `qact (γ̄δ)` are `(γeᵢγ̄)·(δeᵢδ̄) ≡ 0`, so `p ∣ γ̄δ` and `γ̄δ = p·u`. Then `δ = γu` with
+   `N(u) = 1` (`qmul_left_cancel`).
+4. **Existence by descent.**
+   - Balanced residues (`Int.bmod`) give `v` with `N(v) = mp`, `m < p`.
+   - Even `m`: two coordinates of `α` share parity, and `α(1 + u)/2` is integral for the right
+     unit `u` (`exists_half`).
+   - Odd `m`: `β ≡ α mod m` balanced, and `α′ = αβ̄/m` is integral with `N(α′) = m′p`,
+     `m′ < m`.
+   - Strong induction on `m`; the line is kept since right multiplication does not move the
+     image of `qact`.
+5. **Counting.**
+   - `card_filter_par`: exactly 8 per line, by step 3 plus the 8 units (`card_lipschitz_one`,
+     `decide +kernel`).
+   - `card_filter_mul`: a double count of pairs `(γ, w)` with `w` a nonzero multiple of `γ`'s
+     column.
+   - Tau Ceti `card_sum_mul_sq_eq_of_card_eq_two_mul_add_one` gives `p²` isotropic vectors.
+     `Matrix.IsSymm.card_dotProduct_mulVec_eq_of_card_eq_two_mul_add_two` on the plane `y^⊥`,
+     after a coordinate rotation `rot`, gives `p + χ(−|y|²)(p − 1)`.
+6. **The fibre.**
+   - `card_fibre_eq`: a bijection between the fibre and
+     `G p y = {γ : p² ∣ γ̄yγ}` (`qact_div_eq`: `x = γ̄yγ/p²`).
+   - The three cases by `dvdAll_iff_of_not_dvd` (lift mod `p` to mod `p²` using
+     `p² ∣ |y|²`) and `dvdAll_iff_of_smul`.
+   - `jacobiSym_eq_quadraticChar` converts to `(−n/p)`.
+7. **Rotation average.**
+   - `sum_qact_unit`: `Finset.sum_nbij'` with `γ ↦ γu` and `γ ↦ γū`. `sum_cyc` uses
+     `sig`/`sigInv`.
+   - `tavg`: the 12-term identity is one `ring` call (`maxHeartbeats 0`, about 45 s). Sum it over
+     `γ`, then rewrite with the invariances. `cyc (ev 0) = ev 2` and `cyc (ev 2) = ev 1` fold the
+     right side, and `linarith` gives `2Q(x) = Q(e₀)P₄(x)`.
+8. **Integrality.**
+   - Write `γe₀γ̄ = (u, 2v, 2w)` and use `u² + 4v² + 4w² = (2m + 1)²` to replace the square of
+     the norm.
+   - Pass to `ZMod 16` (`ZMod.intCast_zmod_eq_zero_iff_dvd`, `push_cast`). Then
+     `∀ k : ZMod 16, (2k + 1)⁴ = 1` and `(2k)⁴ = 0` by `decide`.
+   - Sum with `card_lipschitz_prime`.
+9. **The join.**
+   - `shell3 = shell` by `normSq_cast`.
+   - `hasSum_cube`: summability of `P₄(k)q^{|k|²}` comes from S76's
+     `summable_thetaCosetH_term` over the six isotropic pairs (`cubeP4_eq_sum`), carried to
+     `ℤ³` by `cubeEquiv.summable_iff`. Then `HasSum.tsum_fiberwise` over `normSq` and
+     `Finset.tsum_subtype'` on each shell.
+   - `joint_weight_ten` is `hasSum_eulerProduct lam heckeRel_P4Z`.
+   - `lift_prime`: `heckeAt_of_rel … .first 1` with `Nat.Prime.divisors` and
+     `Finset.sum_pair`.
+
+Lean tips:
+- `variable … [Fact p.Prime]` inside a namespace needs its own `section`. A bare `end` closes
+  the namespace.
+- `set w := wv p γ` would not abstract. `generalize hw : wv p γ = w at …` works.
+- With `open Complex`, `normSq` is ambiguous (`Complex.normSq`); write `LatticeShells.normSq`.
+- `Finset.tsum_subtype'` would not unify on a `fun` body. Pass `s` and `f` explicitly.
+- `√2 • span ℤ …` needs `local instance : NeZero √(2 : ℝ)` before `IsZLattice` resolves (as in
+  `HarmonicTheta`).
+- An implicit `m` in a lemma used under `Finset.dvd_sum fun γ hγ ↦ …` needs `(m := m)`.
+- `ev` defined by `if` made `simp` produce `True ∨ …`. An explicit matrix `![![1,0,0], …]` with
+  `Matrix.cons_val_*` is clean.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

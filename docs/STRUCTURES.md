@@ -3603,6 +3603,58 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The Weil representation of `D₄ = √2·𝒪` (1.94 gluing): `Θ(0) + Θ(h)` is the `0`-component of
     the glued vector, the route to the scalar `Γ₀(2)` form.
 
+### 1.116 Pall's count is the conic over `𝔽_p`, the rotation average is Klein's tetrahedral invariant: `T(p²)` in weight `11/2` at every odd prime, joined to the weight-`10` lift (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. Files `S73/PallCount.lean`, `S73/RotationAverage.lean`, and
+  `S73/JointHecke.lean` (S73-PLAN §12; commits `1e3c300`, `70589bc`, `7ac44b5`). Main results:
+  - `neighbourCount_pall`, `card_lipschitz_prime`, `hurwitzRecAt_prime`;
+  - `two_mul_sum_P4_qact`, `sum_P4_qact_prime`, `heckeB_all`;
+  - `hasSum_cube`, `joint_weight_eleven_halves`, `heckeRel_P4Z`, `joint_weight_ten`,
+    `lift_prime`, `sum_hur_prime`.
+  The named inputs of 1.114 (Pall's count, Hurwitz's recursion at odd primes) and the hypothesis
+  of 1.115 (`HeckeRel` at every odd prime) are now theorems.
+- **Statement.**
+  - For an odd prime `p` and `|y|² = p²n`, the pairs `(γ, x)` with `N(γ) = p`, `|x|² = n`,
+    `γxγ̄ = y` number `8(1 + (−n/p)[p ∣ y] + p[p² ∣ y])`.
+    - A quaternion of norm `p` maps `ℤ³` onto an isotropic line of `𝔽_p³`.
+    - Each isotropic line comes from exactly eight quaternions, `γ` and `γu`.
+    - The neighbours of `y` are the isotropic lines in `y^⊥`: `1 + (−n/p)` of them when the
+      plane is nondegenerate, and one when it is tangent.
+  - For every `p`, `2∑_{N(γ)=p} P₄(γxγ̄) = (∑_{N(γ)=p} P₄(γe₀γ̄))P₄(x)`.
+    - The sum is invariant under the tetrahedral group: right units `i, j, k`, and the 3-cycle
+      through the coordinate permutation `σ(a, b, c, d) = (a, d, b, c)` of `ℤ⁴`.
+    - The `T`-invariant harmonic quartics are `ℚ·P₄`.
+    - For odd `p`, `16` divides the coefficient, so `λ_p = (1/16)∑_{N(γ)=p} P₄(γiγ̄) ∈ ℤ`.
+  - Hence `B(p²n) + (−n/p)p⁴B(n) + [p² ∣ n]p⁹B(n/p²) = λ_p B(n)` for all odd `p` and all `n`.
+  - **The joint statement.** `Θ_{P₄}` on `√2ℤ³` is modular of weight `11/2`, with
+    `Θ_{P₄}(0) = (4/5)∑B(n)qⁿ`. `Θ_{P₄∘Hopf}` on `√2ℤ⁴` is modular of weight `10`, with
+    `Θ(0) + Θ(h) = 768∑a(n)qⁿ` and
+    `∑a(n)n^{−s} = (1 − 2^{4−s})⁻¹∏_{p odd}(1 − λ_p p^{−s} + p^{9−2s})⁻¹`, unconditionally.
+  - At a prime, `A(p) = 12λ_p`, and the Hurwitz sum of `P₄(γiγ̄)` is three times the Lipschitz
+    sum.
+- **Classical link.** Our links reached the following classical results:
+  - Pall (1940) and Venkov (1929) for the neighbour counts;
+  - Jacobi (1829) for `r₄(p) = 8(p + 1)`;
+  - Hurwitz (1907) for the recursion of `r₃` at every odd prime;
+  - Euler and Lagrange (1770) for the descent;
+  - Eichler and Brandt for Hecke operators as rotation averages on the definite quaternion
+    algebra of discriminant `2`;
+  - Klein for the invariants of `T`;
+  - Shimura (1973), Niwa and Shintani (1975), and Ponomarev for the lift through quaternionic
+    theta series `[memory]`.
+
+  The route ran through the conic over `𝔽_p` with Tau Ceti's quadric point counts, and through
+  the invariant theory of `T` with the harmonic theta vectors of 1.113.
+- **Could parallel.**
+  - Navier–Stokes on `T³` (1.114). The ensemble factor `λ_p/(p⁴(p + 1))` is now defined for
+    every odd `p`. The isotropic line of `γ` mod `p` is the direction that the similitude
+    `x ↦ γxγ̄` collapses mod `p`, and each `y` has `1 + (−n/p)` such directions in `y^⊥`.
+  - The conic `x² + y² + z² = 0` over `𝔽_p` is `ℙ¹`, with its `p + 1` points the `p + 1`
+    quaternions of norm `p` up to units. This is the Bruhat–Tits tree's link at a vertex, the
+    `(p + 1)`-regular tree of 1.114.
+  - Lines in `y^⊥` are the analogue of 1.115's Hopf fibre. Here the fibre is over `𝔽_p`, there it
+    is over `ℤ[i]`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
