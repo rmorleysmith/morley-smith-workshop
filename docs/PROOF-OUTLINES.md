@@ -9550,7 +9550,28 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     `η(τ + 1) = e(1/24) η(τ)`, so `η(Rτ) = e(−1/12) √(τ+1) η(τ)`. These are `η | s = η` and
     `η | r = η` with the character of item 56.
 
-Done in Lean: items 1–60, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+61. **Hecke's identity for isotropic powers.** For `λ = ⟪·, u⟫ + i⟪·, v⟫` with `⟪u,u⟫ = ⟪v,v⟫`,
+    `⟪u,v⟫ = 0`: `λ(u) + iλ(v) = 0`, so `(∂_u + i∂_v)(λ^k G) = −2b λ^{k+1} G` for
+    `G = e^{−b‖x‖²}`. Fourier turns `∂_w` into `2πi⟪ξ, w⟫`, so
+    `𝓕(λ^{k+1}G) = (−πiλ(ξ)/b) 𝓕(λ^k G)`; induction on `k`.
+62. **Harmonic inversion.** Poisson summation as in item 59 with `b = −πiσ`, `σ = −1/τ`:
+    `(−πiλ(m)/b)^k = (−τλ(m))^k`, so `θ_{γ+L,λ^k}(−1/τ) = covol⁻¹ (−iτ)^{n/2} (−τ)^k
+    Σ_{m ∈ L^∨} e(⟪γ, m⟫) λ(m)^k e^{πiτ‖m‖²}`.
+63. **Classes.** Translating `γ` by `L` reindexes the sum; `−γ` gives `(−1)^k` (`λ` is odd); the
+    `T`-law is `‖γ + ℓ‖² − ‖γ‖² ∈ 2ℤ` for even `L`. The dual sum splits over the fibres of
+    `L^∨ → L^∨ ⧸ L`, each a translate of `L` (summable by Schwartz decay).
+64. **The vector's `S`-law.** The Weil `S` sums `e(−b(a, b)) θ_b`; reindexing `b ↦ −b` turns it
+    into `Σ e(b(a, b)) θ_{−b} = (−1)^k Σ e(b(a, b)) θ_b`, and this `(−1)^k` cancels the one in
+    `(−τ)^k`: `Θ(−1/τ) = (−iτ)^{n/2} τ^k S Θ(τ)`.
+65. **Weight `n/2 + k`.** `(−iτ)^{n/2} τ^k = e(−n/8)(√τ)^{n+2k}` (`(√τ)² = τ`), and `e(−n/8)`
+    is the phase of `ρ_L(s)` (item 59). So `Θ | s = Θ` in weight `n/2 + k`, then `Θ | r = Θ`
+    from `T`; the slash is linear, so combinations of one degree are invariant too.
+66. **The cube.** `(a + ib)⁴ + (a − ib)⁴ = 2(a⁴ − 6a²b² + b⁴)` (one `linear_combination` with
+    `i² = −1`), summed over `a < b`, is `10 P₄`. Witness of isotropy: the six pairs `(e_a, ±e_b)`.
+    `k ↦ √2 k` is a bijection `ℤ³ ≃ √2 ℤ³` (coordinates and `Submodule.mem_span_range_iff_
+    exists_fun`), `P₄(√2 k) = 4 P₄(k)` and `‖√2 k‖² = 2‖k‖²`.
+
+Done in Lean: items 1–66, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
-(49–54) and 1.111 (55–60).
+(49–54), 1.111 (55–60) and 1.113 (61–66).
 

@@ -5,7 +5,7 @@ The owner chose braidings as the next stage on 6 Dec 2026, after the review of t
 roadmap row. The plan's hypothesis (H2) is that braidings are quadratic forms, with the parity
 first.
 
-- Code: `tau-track/TauTrack/Braiding/`, twenty-three files, standard axioms only. One of them,
+- Code: `tau-track/TauTrack/Braiding/`, twenty-four files, standard axioms only. One of them,
   `PaperLibWeilOperator.lean`, is PaperLib's text (Apache 2.0, §1c).
 - Outlines: PROOF-OUTLINES "S76".
 - Key facts: STRUCTURES 1.84 (braidings are quadratic forms), 1.85 (Milgram's signature is the
@@ -15,9 +15,10 @@ first.
   is condensing its braiding), 1.97 (worked gluings: `E₈` from `D₈`, codes as glue), 1.103
   (codes and MacWilliams: the Weil `S`, `T` of `n` semions), 1.105 (the theta vector of `A(0)`
   is the semion weight function; its modular laws are MacWilliams and Gleason), 1.109 (codes
-  over `ℤ/m`: complete weight enumerators as the Weil representation of `(ℤ/m)ⁿ`) and 1.111
+  over `ℤ/m`: complete weight enumerators as the Weil representation of `(ℤ/m)ⁿ`), 1.111
   (odd rank: `Mp₂(ℤ)` presented, its Weil representation, theta vectors of every rank and the
-  `24` of `η`).
+  `24` of `η`) and 1.113 (harmonic theta series: weight `n/2 + k`, the same Weil representation;
+  the cube's `P₄`).
 
 ## 0. The objects
 
@@ -492,6 +493,73 @@ is not packaged); Gleason's theorem at odd length (vacuous for binary codes, whi
 for Type II); the pairing of the theta vector of `⟨2N⟩` with the plus-space components of §1c
 (now possible in weight `k − 1/2`).
 
+## 1j. Harmonic theta series in every rank (`HarmonicTheta`, 7 Dec 2026)
+
+Owner's choice after §1i (7 Dec 2026): the stage that helps the Navier–Stokes side most. The NS
+probe of S73 (round 7) reads the anisotropy of `ℤ³` through Hecke eigenvalues and newforms, and
+the series that carry those eigenvalues are theta series weighted by harmonic polynomials. They
+are vector-valued modular forms of weight `n/2 + k` for `Mp₂(ℤ)`, with the same Weil
+representation as §1i, so §1i's machinery carries them once Hecke's Fourier identity is in place
+in every dimension.
+
+The harmonic polynomials used are isotropic powers `λ(x)^k`, `λ(x) = ⟪x, u⟫ + i⟪x, v⟫` with
+`⟪u, u⟫ = ⟪v, v⟫` and `⟪u, v⟫ = 0`, and their combinations of one degree. Classically these span
+all harmonic homogeneous polynomials; the theorems are stated for such combinations.
+
+| Lean name | Statement |
+|---|---|
+| `cform`, `IsIsotropic`, `IsIsotropic.cform_add` | `λ = ⟪·, u⟫ + i⟪·, v⟫`; isotropy; `λ(u) + iλ(v) = 0` |
+| `powGauss`, `lineDeriv_powGauss` | `λ^k e^{−b‖x‖²}` as a Schwartz function; `(∂_u + i∂_v)(λ^k G) = −2b λ^{k+1} G` |
+| `fourier_powGauss` | **Hecke's identity** in every dimension: `𝓕(λ^k G)(ξ) = (−πiλ(ξ)/b)^k 𝓕(G)(ξ)` |
+| `thetaCosetH`, `thetaCosetH_pow_zero`, `summable_thetaCosetH_term` | `θ_{γ+L,λ^k}(τ) = Σ_ℓ λ(γ+ℓ)^k e^{πiτ‖γ+ℓ‖²}`; `k = 0` is TauCeti's `thetaCoset` |
+| `thetaCosetH_S_smul` | inversion: `θ_{γ+L,λ^k}(−1/τ) = covol⁻¹ (−iτ)^{n/2} (−τ)^k Σ_{m ∈ L^∨} e(⟪γ, m⟫) λ(m)^k e^{πiτ‖m‖²}` |
+| `thetaCosetH_neg`, `thetaClassH`, `thetaClassH_neg` | `θ_{−γ} = (−1)^k θ_γ`; the series of a class of `L^∨ ⧸ L` |
+| `thetaCosetH_one_vadd`, `thetaClassH_one_vadd` | `θ_{γ,λ^k}(τ + 1) = e(‖γ‖²/2) θ_{γ,λ^k}(τ)` for an even lattice |
+| `tsum_fiber_eq`, `tsum_pairing_mul_thetaTermH` | the dual sum split into classes: `Σ_δ e(b(γ, δ)) θ_{δ,λ^k}` |
+| `thetaVecH`, `thetaVecH_one_vadd`, `thetaVecH_S_smul` | the harmonic theta vector; `T`-law = Weil `T`; `Θ(−1/τ) = (−iτ)^{n/2} τ^k S Θ(τ)` |
+| `thetaVecH_S_smul_mp`, `thetaVecH_R_smul` | `Θ(−1/τ) = (√τ)^{n+2k} ρ_L(s) Θ(τ)`, `Θ(Rτ) = (√(τ+1))^{n+2k} ρ_L(r) Θ(τ)` |
+| `thetaVecH_mslash`, `sum_thetaVecH_mslash` | **`Θ_{L,λ^k}` and every combination of degree `k` are invariant under `Mp₂(ℤ)` in weight `n/2 + k`**, Weil representation of `A_L`, every rank `n` |
+| `cubeLattice`, `isEven_cubeLattice`, `cubeP4` | `√2 ℤ³` in `ℝ³`; the cubic harmonic `P₄ = x₁⁴ + x₂⁴ + x₃⁴ − (3/5)‖x‖⁴` |
+| `isIsotropic_cube`, `cubeP4_eq_sum` | `10 P₄ = Σ_{a<b} ((x_a + ix_b)⁴ + (x_a − ix_b)⁴)`, six isotropic pairs `(e_a, ±e_b)` |
+| `cubeThetaVecP4`, `cubeThetaVecP4_mslash` | the `P₄`-weighted theta vector of `√2 ℤ³` is a vector-valued modular form of weight `11/2` for `Mp₂(ℤ)` (three semions) |
+| `cubeThetaVecP4_zero`, `cubeEquiv`, `cubeThetaVecP4_zero_int` | its `0`-component is `Σ_{ℓ ∈ √2ℤ³} P₄(ℓ) e^{πiτ‖ℓ‖²} = 4 Σ_{k ∈ ℤ³} P₄(k) q^{‖k‖²}` |
+
+The proofs:
+- *Hecke's identity.* Along `u + iv` the derivative of `λ` is `λ(u) + iλ(v) = ⟪u,u⟫ − ⟪v,v⟫ +
+  2i⟪u,v⟫ = 0`, so `(∂_u + i∂_v)` kills `λ^k` and acts on the Gaussian alone, giving
+  `−2b λ^{k+1} G`. On the Fourier side `∂_u + i∂_v` is multiplication by `2πiλ(ξ)` (Mathlib's
+  `fourier_lineDerivOp_apply`), so the Fourier transform of `λ^{k+1}G` is `−πiλ(ξ)/b` times that
+  of `λ^k G`; induction on `k`. This is TauCeti's planar argument for `z^n e^{−b|z|²}` (by the
+  conjugate Wirtinger derivative) placed in any dimension.
+- *Inversion.* §1i's Poisson summation with `b = −πiσ`, `σ = −1/τ`: the factor
+  `(−πiλ(m)/b)^k = (−τλ(m))^k` gives `(−τ)^k`.
+- *Classes and the vector.* Translating by `L` does not change the series; negation gives
+  `(−1)^k`. The dual sum splits over the fibres of `L^∨ → L^∨ ⧸ L`, each a translate of `L`, as in
+  TauCeti's proof for `k = 0`. The Weil `S` pairs with `e(−b(a, b))`, which is the reindexing
+  `b ↦ −b`, and that reindexing contributes `(−1)^k`, cancelling the `(−1)^k` of `(−τ)^k`.
+- *Weight.* `(−iτ)^{n/2} τ^k = e(−n/8) (√τ)^{n} (√τ)^{2k}`, and `e(−n/8)` is Milgram's phase of
+  `ρ_L(s)` (§1i). So the weight is `(n + 2k)/2` with the same representation; `mslash_eq_self`
+  gives the whole group. Combinations follow by linearity of the slash.
+- *The cube.* `(a + ib)⁴ + (a − ib)⁴ = 2(a⁴ − 6a²b² + b⁴)`; summed over the three pairs and
+  compared with `‖x‖⁴ = Σx_a⁴ + 2Σ_{a<b}x_a²x_b²`. On `ℤ³`, `k ↦ √2 k` is a bijection onto
+  `√2 ℤ³`, `P₄(√2 k) = 4P₄(k)` and `e^{πiτ‖√2 k‖²} = q^{‖k‖²}`.
+
+For the probe: grouping by shells, the `0`-component is `4 Σ_n b(n) qⁿ` with
+`b(n) = Σ_{‖k‖² = n} P₄(k)`, the degree-four anisotropy of the lattice points on the sphere
+`‖k‖² = n` (`b(n) = 0` for every `n` would mean the shells look isotropic to degree four).
+Calibration, not proved: with exact rationals for `n ≤ 6000`, `b` satisfies the Hecke recursion of
+half-integral weight `11/2`, `b(p²n) + (−n/p) p⁴ b(n) + p⁹ b(n/p²) = λ_p b(n)` for odd `p`, with
+`λ₃, λ₅, λ₇, λ₁₁, λ₁₃ = −156, 870, −952, −56148, 178094`, the Hecke eigenvalues of the weight-10
+newform of level 2, `η(z)⁸η(2z)⁸(E₂(z) − 2E₂(2z))`. That is the Shimura correspondence from weight
+`11/2` to weight `10`, and Waldspurger's theorem would make `b(n)²` proportional to
+`L(f ⊗ χ_{−n}, 5)` (re-checked for `p = 3, 5, 7` on 7 Dec 2026, `n ≤ 2000`).
+
+Not done: the span of isotropic powers is all harmonic polynomials (classical; TauCeti's
+`MvPolynomial/Harmonic` has the Fischer decomposition, but not this spanning); holomorphy and
+cuspidality at the cusp as statements (each component is a theta series; for `k > 0` the origin
+has weight `0`); the Shimura lift and the newform identification above in Lean; the plus-space
+form of the `0`-component as a scalar form on `Γ₀(4)`.
+
 ## 2. The table for `ℤ/2`
 
 The family `ζ` with `ζ⁴ = 1` (`twoBraiding`) gives four braided categories on two simple objects:
@@ -635,6 +703,19 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
   inversion of `θ³` (calibration). Our link reaches these from TauCeti's presentation of
   `SL(2, ℤ)` with one relation relaxed, the Weil operators of §1c, and Milgram read off the theta
   series (`σ = n`).
+- **`fourier_powGauss`, `thetaVecH_mslash`, `cubeThetaVecP4_mslash`.** Hecke's identity
+  `𝓕(P e^{−π‖x‖²}) = i^{−k} P e^{−π‖ξ‖²}` for harmonic `P` of degree `k` (Hecke; Bochner; Stein–
+  Weiss, *Introduction to Fourier Analysis on Euclidean Spaces*, ch. IV `[memory]`); theta series
+  with spherical harmonics as modular forms of weight `n/2 + k` (Hecke; Schoeneberg, *Elliptic
+  Modular Functions*, ch. IX; Ogg 1969 `[memory]`), and in vector-valued form with the Weil
+  representation (Borcherds 1998, Theorem 4.1 `[memory]`). The cube's `P₄` series is the classical
+  route to the distribution of lattice points on spheres: its coefficients are those of a cusp
+  form of weight `11/2`, which the Shimura correspondence (1973) sends to weight `10`, and whose
+  squares Waldspurger's theorem (1981) ties to central values `L(f ⊗ χ_{−n}, 5)`; Iwaniec's bound
+  for such coefficients gave Duke's equidistribution theorem (1988) `[memory]`. Our link reaches
+  the modularity statements from §1i's Weil representation, with TauCeti's planar Wirtinger
+  argument moved to isotropic powers in any dimension; the Shimura/Waldspurger step is
+  calibration only.
 
 ## 5. What the libraries had, and what this adds
 
@@ -777,6 +858,22 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   metaplectic group, Weil representation" as not found (PROOF-OUTLINES, the 13 Nov 2026 table),
   and `Tones/formalization.yaml` lists the multiplier of `η` as not included; in tau-track the
   only other mention is a pointer in S73's `LatticeHeat.lean` to this item.
+- **Harmonic theta series (§1j, 7 Dec 2026).** `find -ipath "*harmonic*"` over `TauCeti/` lists
+  67 files; the ones on Fourier transforms or theta series are
+  `Analysis/SpecialFunctions/Gaussian/Harmonic.lean` (degree one in every dimension,
+  `fourier_inner_mul_cexp_neg_mul_norm_sq`; every degree on `ℂ`,
+  `fourier_pow_mul_cexp_neg_mul_norm_sq`), `NumberTheory/LFunctions/Theta/Harmonic.lean` (Hecke's
+  lemma on `mixedSpace K` for the harmonic factor of an infinity type: degree at most one at real
+  places) and `Grossencharacter/Theta.lean` (Hecke's twisted theta series on the imaginary axis).
+  `RingTheory/MvPolynomial/Harmonic{,/Orthogonal}.lean` is the algebra (Laplacian, Fischer
+  decomposition), with no Fourier transform. `grep -rlE "spherical harmonic|harmonic
+  polynomial|Hecke.?s identity|harmonic theta"` over TauCeti and Mathlib finds 26 TauCeti files
+  and no Mathlib file; none has a harmonic theta series of a lattice in a Euclidean space of
+  dimension `≥ 3`, a weight `n/2 + k` law, or a Weil representation on such series. In the corpus,
+  `git grep -il` for "harmonic theta", "spherical harmonic", "isotropic power" and "cubic harmonic"
+  at morley-smith-formal `origin/main` (`2aadd4e`) finds S42's harmonic theta series of `ℤ[i]`
+  (ROADMAP row S42, on TauCeti's planar transform) and Note 10's planar cubic harmonic
+  `K₄(x, y)` (`GaussianHeckeChar/Challenge.lean`): §1j is their rank-`n` form.
 
 ## 6. Open
 
@@ -792,8 +889,10 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
    - the bridge from TauCeti's `ZLattice.DiscriminantGroup` to `FiniteQuadraticModule` is done
      (§1d, through TauCeti's rational model): the theta vector carries `S` and `T`. Odd rank is
      done (§1i: `Mp₂(ℤ)` presented, its Weil representation, the theta vector of every rank in
-     weight `n/2`). Still open: the pairing of the theta vector of `⟨2N⟩` with the plus-space
-     components, and the identification with the analytic `Mp₂(ℤ)` of pairs `(γ, √(cτ + d))`;
+     weight `n/2`), and so are harmonic weights (§1j: weight `n/2 + k`). Still open: the pairing
+     of the theta vector of `⟨2N⟩` with the plus-space components, the identification with the
+     analytic `Mp₂(ℤ)` of pairs `(γ, √(cτ + d))`, and the Shimura lift of the cube's `P₄` series
+     (weight `11/2` to the level-2 newform of weight `10`, calibrated numerically in §1j);
    - genus `g`: `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3; PaperLib's `prodTensorEquiv`);
    - condensation of a boson subgroup is done (§1e, our own proof that the fibre sum intertwines
      `S` and `T`), and so is gluing for theta series, with worked examples `Dₙ ⊂ Dₙ⁺` and

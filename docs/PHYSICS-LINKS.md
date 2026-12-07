@@ -805,6 +805,16 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
     `−1/τ` mixes it with the seven twisted ones by the three-qubit Hadamard `H^{⊗3}`. In
     physics these are the eight sectors of a `ℤ₂` gauge field (twisted boundary conditions) on
     `T³` `[memory]`; their small-time asymptotics are fixed by the large-time ones of the others.
+- **In Lean, 7 Dec 2026 (9)** (`Braiding/HarmonicTheta.lean`, STRUCTURES 1.113).
+  - Angular momentum on the lattice: weighting the eight heat traces of `T³` by a harmonic
+    polynomial of degree `k` keeps the Weil representation and raises the weight by `k`. For the
+    cubic harmonic `P₄` the fully periodic component is `4 Σ_n b(n) qⁿ`, `b(n)` the degree-four
+    anisotropy of the shell `|k|² = n`, a form of weight `11/2`.
+  - A toy for the return to isotropy: a spectrum spread evenly over the lattice shells keeps a
+    degree-four anisotropy `b(n)`, the lattice's own; calibrated numerically, `b` is a Hecke
+    eigenform tied to the weight-10 level-2 newform, so its size along rays `n₀m²` is governed by
+    an Euler product (S73 round 7). In physics the cubic harmonics are the crystal-field and
+    anisotropy modes of a cubic lattice (Bethe; von der Lage–Bethe 1947) `[memory]`.
 - **Later.**
   - The anti-semion as `⟨−2⟩`, `c = −1`.
   - `K₁₂ ⊕ K₁₂ ⊂ Λ₂₄`, and the symmetries `O(A)` as braided autoequivalences.

@@ -3472,6 +3472,46 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - *Euler factors*: `1 − 4^{−s}` is the Euler-type factor of the dilation `2`, as §9.2's
     lifespan constant was the Euler factor at `λ` (1.93, 1.95).
 
+### 1.113 Harmonic theta series: weight `n/2 + k` with the same Weil representation, by Hecke's identity for isotropic powers; the cube's `P₄` in weight `11/2` (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/HarmonicTheta.lean` (S76, account
+  `docs/S76-BRAIDINGS.md` §1j): `fourier_powGauss`, `thetaCosetH_S_smul`, `thetaVecH_one_vadd`,
+  `thetaVecH_S_smul`, `thetaVecH_mslash`, `sum_thetaVecH_mslash`, `cubeP4_eq_sum`,
+  `cubeThetaVecP4_mslash`, `cubeThetaVecP4_zero_int`. The newform identification below is
+  numerical calibration (exact rationals), not Lean.
+- **Statement.**
+  - For `λ = ⟪·, u⟫ + i⟪·, v⟫` with `u + iv` isotropic, in every dimension,
+    `𝓕(λ^k e^{−b‖x‖²}) = (−πiλ(ξ)/b)^k 𝓕(e^{−b‖x‖²})`: the operator `∂_u + i∂_v` kills `λ`, so it
+    lowers through the Gaussian alone, and it is multiplication by `2πiλ(ξ)` on the Fourier side.
+  - For an even lattice `L` of any rank `n`, the theta vector weighted by `λ^k` (or any
+    combination of such powers of one degree) is a vector-valued modular form of weight `n/2 + k`
+    for `Mp₂(ℤ)` with the Weil representation of `A_L`, the same as for `k = 0` (1.111). The sign
+    `(−1)^k` of the inversion is absorbed by `θ_{−a} = (−1)^k θ_a`, which is the charge conjugation
+    inside the Weil `S`.
+  - On `√2 ℤ³` with the cubic harmonic `P₄ = Σx_a⁴ − (3/5)‖x‖⁴ = (1/10)Σ_{a<b}((x_a + ix_b)⁴ +
+    (x_a − ix_b)⁴)`, the weighted vector has weight `11/2`, and its `0`-component is
+    `4 Σ_n b(n) qⁿ`, `b(n) = Σ_{‖k‖²=n} P₄(k)`: the degree-four anisotropy of the shells of `ℤ³`.
+  - Calibration: `b` is a Hecke eigenform of weight `11/2` whose eigenvalues
+    (`λ₃ = −156`, `λ₅ = 870`, `λ₇ = −952`, …) are those of the weight-10 level-2 newform
+    `η(z)⁸η(2z)⁸(E₂(z) − 2E₂(2z))`.
+- **Classical link.** Our links reached Hecke's identity for harmonic polynomials (Hecke, Bochner,
+  Stein–Weiss ch. IV `[memory]`), the modularity of theta series with spherical harmonics in weight
+  `n/2 + k` (Hecke, Schoeneberg, Ogg `[memory]`) and its vector-valued form with the Weil
+  representation (Borcherds 1998, Thm 4.1 `[memory]`). The cube's series leads to Shimura's
+  correspondence, Waldspurger's theorem and Duke's equidistribution of lattice points on spheres
+  `[memory]`; those steps are not formalised. The isotropic-power route is TauCeti's planar
+  Wirtinger argument (`fourier_pow_mul_cexp_neg_mul_norm_sq`) in any dimension; S42's harmonic
+  theta series of `ℤ[i]` and Note 10's planar `K₄` are its rank-two cases.
+- **Could parallel.**
+  - Navier–Stokes on `T³` (S73 round 7): the shell anisotropy `b(n)` is a Hecke eigenform, so its
+    multiplicative structure along rays `n₀m²` is the Euler product of the level-2 newform twisted
+    by `χ_{−n₀}`; the return to isotropy of a shell sum becomes a statement about those
+    `L`-values.
+  - Kohnen's plus space and the Shimura lift through the Weil representation of `⟨2N⟩`
+    (GENUS-TWO-GOALS P2): the `P₄` vector of three semions is a worked case in weight `11/2`.
+  - Physics: the harmonic weight is the angular momentum `k` of a lattice state; the Weil
+    representation does not see it, the weight does (`n/2 + k`).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
