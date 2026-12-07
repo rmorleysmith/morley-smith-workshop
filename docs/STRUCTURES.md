@@ -3842,13 +3842,16 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - `rootNumber_newformF2`, `frickeCompletedL_newformF2_ten_sub`, `even_analyticRank_newformF2`;
   - `L_eulerProduct_newformF2`, `L_newformF2_ne_zero`, `LSeries_f2_ne_zero`;
   - `eigenvalue_newformF2`, `coeff_mul_newformF2`, `coeff_prime_pow_add_two_newformF2`;
-  - `analyticConductor_newformF2`.
+  - `analyticConductor_newformF2`;
+  - `analyticRank_newformF2_eq_zero` (`S73/LevelTwoCentralValue.lean`, `e4d35d3`), from S75's
+    `L_f2_five_pos`.
 - **Statement.**
   - `f₂`, read on `Γ₁(2)`, is a Tau Ceti newform of level `2`, weight `10` and trivial
     nebentypus. It is eigen because `S₁₀(Γ₁(2), 1) = S₁₀(Γ₀(2))` is the line `ℂf₂` (1.120). It is
     new because the only proper divisor level is `1` and `S₁₀(SL(2, ℤ)) = 0`.
   - Tau Ceti's theory then gives Fricke sign `ε₂ = −1` and root number `i^{10}ε₂ = 1`.
-  - It gives `Λ(f₂, 10 − s) = Λ(f₂, s)` and an even order of `L(f₂, s)` at `s = 5`.
+  - It gives `Λ(f₂, 10 − s) = Λ(f₂, s)` and an even order of `L(f₂, s)` at `s = 5`. With S75's
+    `L(f₂, 5) > 0` (positivity of `f₂` on the imaginary axis), the order is `0`.
   - It gives the Euler product `∏_p (1 − a_p p^{−s} + 𝟙₂(p)p^{9−2s})⁻¹` of Mathlib's
     `ModularForm.L` for `Re s > 6`, with no zero there, and the Hecke relations at odd indices.
 - **Classical link.** Our links reached the following classical results:
@@ -3861,8 +3864,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - S75's explicit formulas for `L(f₂, s)` (R2) can start from `L_eulerProduct_newformF2` and
     `frickeCompletedL_newformF2_ten_sub`.
   - Waldspurger and Kohnen–Zagier at level `2`: the twisted central values `L(f₂ ⊗ χ_D, 5)` pair
-    with the square classes of the weight-`11/2` form (1.117). The even rank is the first
-    constraint on that side (not formalised).
+    with the square classes of the weight-`11/2` form (1.117). S75's `TwistFricke.lean` gives
+    their functional equation, with root number `ψ(−2)`. The pairing itself is not formalised.
 
 ### 1.123 The level of a half-integral weight form is the order of `T`: on a `2`-torsion module `T⁴ = 1`, so `u₄ = s t⁻⁴ s⁻¹` slashes by the metaplectic scalar alone, that scalar is the inverse of Shimura's `j` at `U₄`, and the cube's `Σ b(n)qⁿ` is a form of weight `11/2` on `Γ₀(4)` (7 Dec 2026)
 

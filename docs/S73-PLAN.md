@@ -4695,6 +4695,12 @@ The owner approved §14.3 proposal (a) on 7 Dec 2026 (relayed by the main sessio
   `frickeCompletedL_f2_ten_sub` (`newformF2.toCuspForm = f2₁` by `rfl`).
 - **`even_analyticRank_newformF2`**: the order of `L(f₂, s)` at the centre `s = 5` is even. This
   comes from `neg_one_pow_analyticRank_eq_I_zpow_mul_frickeSign`.
+- **`analyticRank_newformF2_eq_zero`** (`S73/LevelTwoCentralValue.lean`, `e4d35d3`): the order is
+  `0`. S75's `L_f2_five_pos` (`6de1b31`, imported read-only) proves `L(f₂, 5) > 0` by positivity:
+  `f₂(it) > 0` on the imaginary axis, so the Mellin transform is positive at every real `x > 0`.
+  Tau Ceti's `Newform.analyticRank_eq_zero_iff` then gives rank `0`. The file is separate so that
+  S75 can import the newform file without a cycle. `L_newformF2_five_pos` restates S75's result
+  for `newformF2`.
 - **`L_eulerProduct_newformF2`**: for `Re s > 6`,
   `∏'_p (1 − a_p p^{−s} + 𝟙₂(p) p⁹ p^{−2s})⁻¹ = ModularForm.L _ newformF2.toCuspForm s`.
   The factor at `2` is `(1 − 16·2^{−s})⁻¹`.
@@ -4708,8 +4714,6 @@ The owner approved §14.3 proposal (a) on 7 Dec 2026 (relayed by the main sessio
 ### 15.3 Not formalised; links
 
 **Not formalised.**
-- The central value `L(f₂, 5)`: the rank is even, so it is `0` or at least `2`, and which one
-  holds is not decided here.
 - Deligne's bound `|a_p| ≤ 2p^{9/2}`.
 - How Mathlib's `ModularForm.L` relates to the Dirichlet series S75 uses. S75's R2 takes this up.
 
@@ -4721,10 +4725,12 @@ The owner approved §14.3 proposal (a) on 7 Dec 2026 (relayed by the main sessio
 - The Euler product of a newform (Hecke 1937; Diamond–Shurman §5.9).
 
 **Next (proposals, not agreed).**
-- (a) Decide `L(f₂, 5) ≠ 0`. A finite computation with rigorous error bounds, through the
-  functional equation's rapidly convergent series, is one route. Another is Waldspurger's formula
-  (Kohnen–Zagier at level `2`), which would tie `L(f₂, 5)` to a weight-`11/2` coefficient on S76's
-  side (1.117).
-- (b) The twists `f₂ ⊗ χ_D`, for odd fundamental `D`, as Tau Ceti newforms of level `2D²`. Their
+- (a) Settled: `L(f₂, 5) > 0` is S75's `L_f2_five_pos`, and the analytic rank is `0`
+  (`analyticRank_newformF2_eq_zero`, above).
+- (b) The twists `f₂ ⊗ χ_D` for odd fundamental `D`. S75's `TwistFricke.lean` (`6225173`)
+  already has their functional equation, with root number `ψ(−2)`, and `L_twistF2_five_eq_zero`
+  when `ψ(−2) = −1`. What remains is to package them as Tau Ceti newforms of level `2D²`. Their
   central values are what Waldspurger's formula pairs with the squares `c(|D|)²` of the
-  weight-`11/2` coefficients, one for each square class `|D|·□` of 1.117.
+  weight-`11/2` coefficients, one for each square class `|D|·□` of 1.117. S76 has the cube's
+  series as a Shimura form of weight `11/2` on `Γ₀(4)`
+  (`HalfIntegralBridge.halfIntegralLaw_cubeSum`, `1889710`).

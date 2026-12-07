@@ -8661,6 +8661,11 @@ Lean tips:
    - `dirichletLift_newformF2` by `MulChar.ext` on units, `ofUnitHom_coe` and `one_apply_coe`.
    - Rewrite Tau Ceti's statements with `qExpansion_newformF2`, after `rfl`-casting
      `toEigenformAwayFromLevel.toCuspForm`.
+9. **Rank zero** (`S73/LevelTwoCentralValue`).
+   - `analyticRank_eq_zero_iff`, then `((10 : ℤ) : ℂ)/2 = 5`.
+   - S75's `L_f2_five_pos` applies as is: `newformF2.toCuspForm = f2₁` and the two weight proofs
+     agree by proof irrelevance.
+   - `exact_mod_cast hr.ne'`.
 
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
