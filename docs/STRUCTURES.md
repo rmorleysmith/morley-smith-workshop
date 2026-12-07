@@ -4407,6 +4407,31 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     equation also has a second partner `12 + c` through the label `−4 − c` (for the semion, `c = 13`
     with a negative coefficient: not a character).
 
+### 1.138 The `E₈` root line is `η⁷` times the `E₇` characters against the `A₁` thetas: `θ_{E₈}(τ, zα) = η⁷(χ^{E₇}₀θ_{1,0} + χ^{E₇}₁θ_{1,1})`, through `Δ·E_{4,1} = (E₄φ_{12,1} − E₆φ_{10,1})/12` (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/E7Theta.lean`. Account
+  `docs/S76-BRAIDINGS.md` §1ac. Names: `deltaLine`, `deltaLineC`, `hasSum_deltaLine`,
+  `deltaLineCoeff`, `deltaLineCoeff_nonpos`, `deltaLineCoeff_mem`, `deltaLineCoeff_three`,
+  `deltaLineCoeff_four`, `deltaLineCoeff_eq`, `compDelta`, `b_compDelta`, `comp_compDelta`,
+  `compTwelve_eq`, `serreC_eta_nineteen`, `comp_compDelta_zero`, `comp_compDelta_one`, `e41Comp`,
+  `e41Comp_zero`, `e41Comp_one`, `e8Line_eq_sum`, `e8Line_eq_e7`.
+- **Statement.**
+  - `Δ·E_{4,1}` is a Jacobi cusp form of weight 16 and index 1 with `d(3) = 0`, `d(4) = 1`, so
+    `Δ·E_{4,1} = (E₄φ_{12,1} − E₆φ_{10,1})/12` on discriminant functions.
+  - Its theta components are `(E₄h¹²_μ − E₆h¹⁰_μ)/12 = η³¹χ^{E₇}_μ`.
+  - `E_{4,1}(τ, z) = θ_{E₈}(τ, zα) = η⁷(χ^{E₇}₀θ_{1,0} + χ^{E₇}₁θ_{1,1})`.
+- **Classical link.** The branching of `θ_{E₈}` along `A₁ ⊕ E₇ ⊂ E₈` and of the `(E₈)₁` basic
+  representation under `(A₁)₁ × (E₇)₁` (Kac and Peterson; Eichler and Zagier `[memory]`). Our
+  links that reached it: 1.131's `J^cusp_{16,1}` basis with `Δ` as the bridge from non-cusp to cusp
+  forms, 1.133's components, 1.137's `Φ₁`. No novelty is claimed.
+- **Could parallel.**
+  - Two routes to `E₇` agree: an operator on the semion's equation (`Φ₁`, 1.137) and the lattice
+    (`E₇ = α^⊥ ⊂ E₈`). The duality `c ↔ 8 − c` is the orthogonal complement in `E₈`, on characters.
+  - Fibre: `E₈ → θ_{E₈}(τ, zα) = E_{4,1} → (h₀, h₁) = η⁷χ^{E₇}`, the same chain as 1.128
+    (`E_{4,1} → Θ⁽²⁾ → H(3, N)`), now ending in characters instead of class numbers.
+  - The device "multiply by `Δ` to reach the cusp space, divide afterwards" works for every
+    non-cusp Jacobi form of index one.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

@@ -10404,10 +10404,24 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     (`dualMap_eq_rankinCohen`). For `e = ηⁿ`, item 160's `ϑ_{n/2}(ηⁿu) = ηⁿϑ₀u`
     (`serreC_eta_pow_mul`) does the Leibniz step at once (`dualMap_eq_rankinCohen_eta`).
 
-Done in Lean: items 1–183, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+184. **`θ_{E₈}(τ, zα) = η⁷(χ^{E₇}₀θ_{1,0} + χ^{E₇}₁θ_{1,1})`.** `ψ = Δ·E_{4,1}` is a Jacobi form of
+    weight 16, index 1 (`mulForm`), with `(n, r)` coefficients `Σ_i τ(i)c(n − i, r)`. Its
+    discriminant function `d = indexOneC(…)` vanishes at `N < 0` (support) and at `N = 0`
+    (`τ(0) = 0`), so `d ∈ jacobiCuspCoeffs 16` (`discPart_mem_jacobiCuspCoeffs`, `discPart d = d`).
+    `d(3) = τ(1)c(0, 1) = 0` (`r² ≤ 4n`), `d(4) = τ(1)c(0, 0) = 1`, so `jacobiCusp_sixteen` gives
+    `d = −sixteenA/12 + sixteenB/12` (`deltaLineCoeff_eq`). On components, at a good residue
+    `D ≡ −μ² (4)` every `D − 4i` is good and `discPart` is the identity there, so
+    `b^{ΔE}_μ(D) = (Σe₄(i)b¹²_μ(D − 4i) − Σe₆(i)b¹⁰_μ(D − 4i))/12`; at a bad residue both sides
+    vanish (`b_compDelta`). Two Cauchy products (`hasSum_qmul`) and uniqueness of `q`-series give
+    `h^{ΔE}_μ = (E₄h¹² − E₆h¹⁰)/12` (`comp_compDelta`). Item 160 (`η¹⁹` Serre-flat of weight
+    `19/2`), §1v's `h¹² = −24ϑ_{19/2}h¹⁰` and item 160's `h¹⁰ = ±η¹⁸θ` turn this into the numerator
+    of `Φ₁` (`comp_compDelta_zero/one`); divide by `Δ = η²⁴`; `CompData.jacobiFun_ofJacobi` and
+    `ψ = Δ·E_{4,1}` give the decomposition (`e8Line_eq_e7`).
+
+Done in Lean: items 1–184, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
 (49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74), 1.117 (75–80), 1.119 (81–87),
 1.121 (88–92), 1.123 (93–98), 1.125 (99–104), 1.126 (105–110), 1.127 (111–118), 1.128
 (119–125), 1.129 (126–133), 1.130 (134–141), 1.131 (142–146), 1.132 (147–155), 1.133
-(156–161), 1.134 (162–166), 1.135 (167–171), 1.136 (172–177) and 1.137 (178–183).
+(156–161), 1.134 (162–166), 1.135 (167–171), 1.136 (172–177), 1.137 (178–183) and 1.138 (184).
 

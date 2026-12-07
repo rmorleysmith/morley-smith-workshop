@@ -1802,12 +1802,60 @@ The links of ours that reached them: the semion Wronskian `W = πiη⁴` (§1z),
 identity; §1y's `J^cusp_{16,1}` basis, which suggested `Φ₁`; and §1x's Serre-flat `ηᵏ`.
 
 Not done:
-- `χ^{E₇}_μ = h_μ/η⁷` for the theta components `h_μ` of `E_{4,1}` in Lean (route: `ΔE_{4,1}` in
-  `J^cusp_{16,1}` with `d(3) = 0`, `d(4) = 1`, then §1y's `jacobiCusp_sixteen`; needs the theta
-  components of a non-cusp form, §1x's `CompData` is cusp-only);
+- (done in §1ac: `χ^{E₇}_μ = h_μ/η⁷` for the theta components of `E_{4,1}`);
 - the other pairs `2/5 ↔ 38/5`, `2 ↔ 6` (`A₂`, `E₆`), `14/5 ↔ 26/5` (`G₂`, `F₄`) and `4` (`D₄`,
   where `Φ₄² = −27648`) from their own characters;
 - `S² = 1`, `(ST)³ = 1` on these spaces, and the whole `SL₂(ℤ)` action.
+
+## 1ac. The `E₈` root line as `η⁷·χ^{E₇}` against the `A₁` thetas (`E7Theta`, 7 Dec 2026)
+
+Lean `TauTrack/Braiding/E7Theta.lean`. The theta components of `E_{4,1}(τ, z) = θ_{E₈}(τ, zα)` are
+the `E₇` characters of §1ab times `η⁷`:
+
+  **`θ_{E₈}(τ, zα) = η(τ)⁷·(χ^{E₇}₀(τ)θ_{1,0}(τ, z) + χ^{E₇}₁(τ)θ_{1,1}(τ, z))`**  (`e8Line_eq_e7`).
+
+**Route.** `E_{4,1}` is not a cusp form, and §1x's `CompData` takes components of cusp forms only,
+so the components are taken through `Δ·E_{4,1}` (`JacobiMul.mulForm`), a cusp form of weight 16
+and index 1:
+
+1. Its discriminant function `d` has `d(N) = 0` for `N ≤ 0` (`Δ = q + …`), so it lies in the
+   corpus's `jacobiCuspCoeffs 16` (`deltaLineCoeff_mem`); `d(3) = τ(1)·c(0, 1) = 0` and
+   `d(4) = τ(1)·c(0, 0) = 1` (`deltaLineCoeff_three`, `deltaLineCoeff_four`; `c(0, ±1) = 0` from
+   the support bound `r² ≤ 4n`, `c(0, 0) = 1` from §1s).
+2. §1y's `jacobiCusp_sixteen` then gives **`d = (E₄φ_{12,1} − E₆φ_{10,1})/12`**
+   (`deltaLineCoeff_eq`): the relation found in §1ab, now a theorem.
+3. On components (`b_compDelta`, `comp_compDelta`): `h^{ΔE}_μ = (E₄h¹²_μ − E₆h¹⁰_μ)/12`, by the
+   same Cauchy product as §1v's `comp_compFourteen`.
+4. With `h¹⁰₁ = η¹⁸θ_{1,0}(τ, 0)`, `h¹⁰₀ = −η¹⁸θ_{1,1}(τ, 0)` (§1x), `h¹² = −24ϑ_{19/2}h¹⁰` (§1v) and
+   `ϑ_{19/2}(η¹⁹u) = η¹⁹ϑ₀u`, the component is `−η¹⁹(24E₄ϑ₀χ₀ + E₆χ₀)/12 = η³¹χ^{E₇}₁` and
+   `η³¹χ^{E₇}₀` (`comp_compDelta_one`, `comp_compDelta_zero`): the numerator of `Φ₁` appears
+   verbatim.
+5. Dividing by `Δ = η²⁴` (`e41Comp`): `h_μ = η⁷χ^{E₇}_μ` (`e41Comp_zero`, `e41Comp_one`), and the
+   corpus's `CompData.jacobiFun_ofJacobi` gives the decomposition (`e8Line_eq_sum`,
+   `e8Line_eq_e7`).
+
+At `z = 0` this is `E₄ = η⁸(χ^{E₇}₀χ^{A₁}₀ + χ^{E₇}₁χ^{A₁}₁)`, §1ab's `e8Char_eq_coset` read off the
+lattice. So the two routes to `E₇` meet: the duality `Φ₁` (an operator on the semion's equation)
+and the lattice (`E₇` as the orthogonal complement of a root in `E₈`).
+
+| Lean name | Statement |
+|---|---|
+| `deltaLine`, `deltaLineC`, `hasSum_deltaLine` | `Δ·E_{4,1}` as a `JacobiForm 16 1`, with its `(n, r)` coefficients |
+| `deltaLineCoeff`, `deltaLineCoeff_nonpos`, `deltaLineCoeff_mem` | its discriminant function, a cusp coefficient function of weight 16 |
+| `deltaLineCoeff_three`, `deltaLineCoeff_four`, `deltaLineCoeff_eq` | `d(3) = 0`, `d(4) = 1`; **`d = (E₄φ_{12,1} − E₆φ_{10,1})/12`** |
+| `compDelta`, `b_compDelta`, `comp_compDelta` | its theta components: **`h^{ΔE}_μ = (E₄h¹²_μ − E₆h¹⁰_μ)/12`** |
+| `compTwelve_eq`, `serreC_eta_nineteen`, `comp_compDelta_zero`, `comp_compDelta_one` | **`h^{ΔE}_μ = η³¹χ^{E₇}_μ`** |
+| `e41Comp`, `e41Comp_zero`, `e41Comp_one`, `e8Line_eq_sum`, `e8Line_eq_e7` | **`θ_{E₈}(τ, zα) = η⁷(χ^{E₇}₀θ_{1,0} + χ^{E₇}₁θ_{1,1})`** |
+
+Classical (no novelty claimed): the decomposition of `θ_{E₈}` along `A₁ ⊕ E₇ ⊂ E₈` and of the
+`(E₈)₁` basic representation under `(A₁)₁ × (E₇)₁` (Kac and Peterson; Eichler and Zagier for
+`E_{4,1}` `[memory]`). The links of ours that reached it: §1y's basis of `J^cusp_{16,1}` (with
+`Δ` as the bridge from non-cusp to cusp), §1x's components, and §1ab's `Φ₁`. Build peak 5 GB;
+standard axioms.
+
+Not done: the same for the other pairs, where the sublattice is `A₂ ⊕ E₆`, `G₂`/`F₄` (not lattice
+cosets: `G₂` and `F₄` are non-simply-laced, so their level-one characters are not lattice
+thetas) and `D₄ ⊕ D₄`; Jacobi forms of lattice index `A₂` or `D₄` would be needed.
 
 ## 2. The table for `ℤ/2`
 

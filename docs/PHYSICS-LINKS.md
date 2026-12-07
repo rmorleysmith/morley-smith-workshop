@@ -974,6 +974,9 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   the pairing is a bilinear form whose matrix is the semion Wronskian. The sign character of
   `η¹²` is why `T` on the `Φ₁`-images is `−1` times the semion's `T`.
   The second `c = 8` solution, with non-integral coefficients, is why `(E₈)₁` has one primary.
+- **Lean §1ac.** `θ_{E₈}(τ, zα) = η⁷(χ^{E₇}₀θ_{1,0} + χ^{E₇}₁θ_{1,1})` (`E7Theta.e8Line_eq_e7`): the
+  `(E₈)₁` current algebra restricted to `SU(2)₁ × (E₇)₁` on the Jacobi form, with the `SU(2)` fugacity `z`
+  kept. `Φ_c u = 6[E₄, η^c u]₁/η^{c+12}`: the commutant map is a Rankin–Cohen bracket with `θ_{E₈}`.
 - **Later.** The other pairs of the list (`c = 2/5 ↔ 38/5`, Lee–Yang, of central charge `−22/5` and
   effective central charge `2/5`, and the intermediate `E_{7½}` `[memory]`; `2 ↔ 6`, `A₂` and `E₆`; `14/5 ↔ 26/5`, `G₂` and `F₄`; `4`, `D₄`, self-dual with
   `Φ₄² = −27648`) from their own characters; then the `c + c̃ = 24` pairs with the Monster
