@@ -623,15 +623,83 @@ Calibration, not proved: with exact integers, `A(n) = 12·a_f(n)` for every `n �
 level-2 newform of weight `10` (§1j), and `HeckeRel` holds with `λ_p = a_f(p)` for `p = 3, 5, 7`
 and all `n ≤ 2000/p²`. So `Θ(0) + Θ(h) = 768 f`.
 
-The joint statement: S73 round 8 (1e3c300, `S73/PallCount.lean`) proved Pall's neighbour count
-`NeighbourCount p n (−n/p)` for every odd prime; the remaining step there is `HeckeRel` for every
-odd `p` (the eigenvalue `λ_p` from the neighbour count) and `cubeSum P4Z = B`, which feed
-`hurwitz_eq_eulerProduct` and `hasSum_eulerProduct` directly.
+The joint statement: S73 round 8 proved Pall's neighbour count (1e3c300, `S73/PallCount.lean`),
+then `HeckeRel` for every odd prime, with `λ_p = (1/16) Σ_{N(γ)=p} P₄(γiγ̄)` over the Lipschitz
+order, and `cubeSum P4Z = B` (7ac44b5, `S73/JointHecke.lean`: `heckeRel_P4Z`,
+`joint_weight_ten`). So `Θ(0) + Θ(h) = 768 Σ a(n) qⁿ` holds unconditionally.
 
 Not done: `Θ(0) + Θ(h)` as a scalar modular form on `Γ₀(2)` (it is the `0`-component of the
 `D₄ = √2·𝒪` theta vector after gluing along `h`, §1e; the scalar statement needs the Weil
-representation on `Γ₀(2)`); the identification with `f` (`dim S₁₀(Γ₀(2)) = 1`); lifts with
-`t > 1` and other harmonics.
+representation on `Γ₀(2)`); the identification with `f` (`dim S₁₀(Γ₀(2)) = 1`); other
+harmonics. Lifts with `t > 1` are §1l.
+
+## 1l. Every square class: twisted Euler factors (`ShimuraRay`, `ShimuraRayJoint`, 7 Dec 2026)
+
+Owner's pointer (7 Dec 2026): the corpus already has twisted Euler products that bear on the
+correspondence. Two pieces were there.
+- S73's `RayEuler.lean` (round 7). Hurwitz's recursion for `r₃` gives, along each ray `n₀m²`,
+  the local factor `(1 − χ(p)X)/((1 − X)(1 − pX))` of `ζ(s)ζ(s − 1)/L(s, χ)`. In the Witt
+  language of `Hub/LocalFactors` this is the virtual vector `[1] + [p] − [χ(p)]`.
+- `DIRICHLET-ALGEBRA-STRUCTURE.md` §5 item 4 (S57). It proposed that weight `3/2` lives on square
+  classes, each class fixed by one number `c(|D|)` and an Euler factor twisted by `χ_D`. Item 4
+  was left for later.
+
+§1l does both in every weight `e + 3/2`. The `r₃` rays are `e = 0`; the cube's `P₄` series is
+`e = 4`.
+
+The structure. A half-integral weight form is not multiplicative. But the `T(p²)` relation at
+`n = tm²` with `p ∤ m` sees only `(−t/p)`, and after one step `p ∣ n` and the symbol drops out.
+So along each class `t·□` the ray `m ↦ b(tm²)` is `b(t)` times a multiplicative function. Its
+local factors are `(1 − χ_t(p)pᵉX)/(1 − λ_pX + p^{2e+1}X²)`: the eigenform's factor with the
+Teichmüller vector `[χ_t(p)pᵉ]` removed. Convolving with `χ_t(d)dᵉ` adds it back. So the twisted
+lift is `A_t = b(t)·a` for every `t`, which is Shimura's independence of `t` as an identity of
+Bell series. Every `n ≥ 1` is `tm²` with `t` free of odd squares, so these classes cover every
+coefficient.
+
+| Lean name | Statement |
+|---|---|
+| `rayChi`, `twPow`, `twInv`, `twPow_mul_twInv` | `χ_t(m) = (−t/m)` for odd `m`, `0` for even; `χ_t(m)mᵉ`, the coefficients of `L(s − e, χ_t)`; its Dirichlet inverse `μχ_tmᵉ` |
+| `ray`, `twLift`, `twLift_apply` | `m ↦ b(tm²)`; `A_t(n) = Σ_{d∣n} χ_t(d)dᵉ b(tn²/d²)` |
+| `RayAt`, `rayEuler`, `ray_local`, `ray_eq` | Hecke data along `p` in the class `t·□`; **`b(tm²) = b(t)·H(m)`**, `H` with Bell series `(1 − tw_pX)/(1 − λ_pX + c_pX²)` |
+| `twLift_eq_eulerProduct`, `ray_eq_twInv_mul` | **`A_t = b(t)·Π_p (1 − λ_pX + c_pX²)⁻¹`**; the ray as `b(t)·(μχ_tmᵉ) ⋆` that product |
+| `HeckeRelW`, `rayAt_of_heckeRelW`, `rayAt_two` | `T(p²)` in weight `e + 3/2` at odd `p` with `p² ∤ t`; `b(4n) = λ₂b(n)` at `p = 2` |
+| `twLift_eq_of_heckeRelW`, `ray_eq_of_heckeRelW`, `twLift_mul_eq` | the global statements; **`b(1)A_t = b(t)A_1`** |
+| `twPow_four_one`, `twLift_four_one`, `heckeRelW_four` | at `e = 4`, `t = 1`: §1k's `chiPow`, `lift`, `HeckeRel` |
+| `LSeries_twPow`, `LSeries_twPow_mul_twInv`, `LSeries_ray` | `Σ χ_t(n)nᵉn^{−s} = L(s − e, χ_t)`, a unit for `Re s > e + 1`; **`Σ_m b(tm²)m^{−s} = b(t)L(a, s)/L(s − e, χ_t)`** wherever the ray series converges |
+| `abs_P4Z_le`, `abs_cubeSum_P4Z_le`, `LSeries_ray_P4Z` | `|P₄(y)| ≤ 5|y|⁴`, `|b(n)| ≤ 5n²(2n + 1)³`; the `P₄` ray identity for `Re s > 11` |
+| `hurwitz_twLift`, `hasSum_twLift` | **every class lifts to the Hurwitz theta series**: `4b(1)A_t(n) = b(t)Σ_{N(γ)=n} F(γiγ̄)`; `768 Σ A_t(n)qⁿ = b(t)(Θ(0) + Θ(h))` |
+| `heckeRelW_zero_iff`, `cubeSum_four_mul_of`, `r3_ray` | `e = 0` is Hurwitz's recursion (S73's `HurwitzRecAt`); `r₃(4n) = r₃(n)`; **`r₃(tm²) = r₃(t)·((μχ_t) ⋆ a)(m)` for every `m ≥ 1`**, `Σ a(m)m^{−s} = (1 − 2^{1−s})ζ(s)ζ(s − 1)` |
+| `twLift_P4Z`, `ray_P4Z`, `LSeries_ray_P4Z_eq` (`ShimuraRayJoint`) | **unconditional** for `P₄` with S73's `heckeRel_P4Z`: `A_t = b(t)a`; `b(tm²) = b(t)((μχ_tm⁴) ⋆ a)(m)`; `Σ_m b(tm²)m^{−s} = b(t)L(a, s)/L(s − 4, χ_t)` for `Re s > 11` |
+| `hurwitz_twLift_P4Z`, `hasSum_twLift_P4Z` | **unconditional**: `48 A_t(n) = b(t)Σ_{N(γ)=n} P₄(γiγ̄)`; `768 Σ A_t(n)qⁿ = b(t)(Θ(0) + Θ(h))` |
+| `cubeSum_P4Z_two`, `twLift_P4Z_two` | the class `2·□`: `b(2) = −24`, `A_2 = −24a` |
+
+The proofs:
+- *Along `p`.* At `n = tm²` with `p ∤ m`, `(−tm²/p) = (−t/p)` (Jacobi `mul_left`, `sq_one'`).
+  Also `p² ∤ tm²`, since `p² ∤ t` and `p²` is coprime to `m²`. At `n = t(p^{r+1}m)²` the symbol
+  is `0` and `n/p² = t(pʳm)²`. At `p = 2` the class plays no role: `b(4n) = λ₂b(n)` for all `n`.
+- *Globally.* §1k's `eq_mul_of_local` applies to the ray, with `f(1) = b(t)`. The Bell series of
+  `twPow` is `(1 − χ_t(p)pᵉX)⁻¹` (`bell_mul_heckePoly_eq_one_iff`). That of `twInv` is
+  `1 − χ_t(p)pᵉX`, by Möbius at prime powers. Then `eq_of_bell_eq` gives
+  `rayEuler = twInv ⋆ heckeEuler`.
+- *`L`-series.* Use Mathlib's `LSeries_mul'`, with summability from `|twPow(n)| ≤ nᵉ`. Since
+  `twPow ⋆ twInv = δ`, `L(s − e, χ_t)` is a unit; `LSeries_smul` takes out `b(t)`.
+- *Growth.* `Σy⁴ ≤ (Σy²)²` gives `−3S² ≤ P₄ ≤ 5S²`, and `#shell ≤ (2n + 1)³`. So
+  `|b(tm²)| ≤ 5t²(2t + 1)³m¹⁰`, and the ray series converges for `Re s > 11`.
+
+Calibration, not proved, with exact integers: `A_t(n) = b(t)a_f(n)` for
+`t ∈ {1, 2, 3, 5, 6, 7, 10, 11, 13, 14, 15}` and every `n` with `tn² ≤ 4000`; the ray Bell
+relations hold at `p = 3, 5, 7`. The values `b(1), …, b(15)` are
+`12, −24, −96, 192, 240, −432, 0, −384, −900, 2640, 1248, −1536, −528, −4704, 0`, with `b(n) = 0`
+for `n ≡ 7 (mod 8)`, where there are no points.
+
+The reading. The Euler factor is the same on every class. What differs is the generator `b(t)`,
+and Waldspurger's theorem (1981; Kohnen–Zagier 1981 for the plus space `[memory]`) makes
+`b(t)²` proportional to `L(f ⊗ χ_{−t}, 5)` up to explicit factors. So the central values sit in
+the generators, outside the Euler product, as `DIRICHLET-ALGEBRA-STRUCTURE.md` §5 item 4 put it
+("the sieve cannot see them"). Not proved here.
+
+Not done: Waldspurger's formula for `b(t)²` (S73's proposal (b) is for odd `D`); other
+harmonics; the scalar `Γ₀(2)` form (§1k).
 
 ## 2. The table for `ℤ/2`
 
@@ -798,6 +866,13 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
   Bézout in `ℤ[i]`, the Gaussian count `r₂ = 4 Σ χ₄` of S54 and CauchyDirichlet, and §1j's
   harmonic theta vectors in degree `8`. The Euler product is reached through the Bell series of
   CauchyDirichlet; the eigenvalues as those of the newform remain calibration.
+- **`ray_eq`, `twLift_eq_eulerProduct`, `LSeries_ray`, `twLift_P4Z`, `r3_ray`.** Shimura's
+  correspondence for every square class with its independence of `t`, and the ray as
+  `L(f, s)/L(s − e, χ_t)`, the form of Shimura's main theorem (1973 `[memory]`); at weight
+  `3/2`, Hurwitz's class-number relations for `r₃` (1907) and Cohen's Eisenstein series (1975).
+  Our links reach them through the Bell series of CauchyDirichlet, with the twist read as a
+  Teichmüller vector removed and added back (`Hub/LocalFactors`), S73's `RayEuler` (`e = 0`, odd
+  `m`), and S73's `heckeRel_P4Z` (Pall's count) for the unconditional `P₄` statements.
 
 ## 5. What the libraries had, and what this adds
 
@@ -965,6 +1040,18 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   nothing on the lift; its `Shimura*` hits are the multiplier, the dimension formula, reciprocity,
   periods and unitary Shimura varieties. The corpus has no Lean lift (STRUCTURES calibrates
   Tunnell's), and `git grep` at morley-smith-formal `origin/main` finds none.
+- **Every square class (§1l, 7 Dec 2026).** Corpus first: S73's `RayEuler.lean` (`e = 0`,
+  `ray_eq` for odd `m`, `LSeries_ray`), `Hub/RamanujanEuler.lean` (`cohenAF = (μχ) ⋆ σ₁`, Cohen's
+  tower over a Dirichlet character), `DIRICHLET-ALGEBRA-STRUCTURE.md` §5 item 4 (open), S69's
+  `ShimuraLink` (the Shimura integral of Rankin–Selberg, a different object), and
+  `Manin/Level11Twist` (`L(f ⊗ χ)` in weight 2). octo (`--scope everything`) for "Shimura
+  correspondence square class twisted lift half-integral weight", "Hecke operator T(p^2)
+  half-integral weight Fourier coefficients relation", "Dirichlet series of coefficients
+  b(t m^2) quotient L-function quadratic character", "Kohnen Zagier Waldspurger central value"
+  finds Mathlib's `DirichletCharacter.LSeries.mul_mu_eq_one` and `LFunction` but no
+  half-integral `T(p²)` or ray identity. `grep -rliE "Kohnen|Waldspurger|halfIntegral"` over
+  TauCeti (pin `0ebf08ec8a`) gives 17 files, all references in period polynomials, genus
+  characters and root systems (7 Dec 2026).
 
 ## 6. Open
 
@@ -983,8 +1070,9 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
      weight `n/2`), and so are harmonic weights (§1j: weight `n/2 + k`). Still open: the pairing
      of the theta vector of `⟨2N⟩` with the plus-space components, the identification with the
      analytic `Mp₂(ℤ)` of pairs `(γ, √(cτ + d))`, and the scalar `Γ₀(2)` form of the Shimura
-     lift (§1k has the lift as components `0 + h` of a weight-10 theta vector, and its Euler
-     product given the `T(p²)` relations; the newform identification is calibration);
+     lift (§1k has the lift as components `0 + h` of a weight-10 theta vector, its Euler product
+     unconditional with S73's `heckeRel_P4Z`, and §1l every square class `t·□`; the newform
+     identification is calibration);
    - genus `g`: `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3; PaperLib's `prodTensorEquiv`);
    - condensation of a boson subgroup is done (§1e, our own proof that the fibre sum intertwines
      `S` and `T`), and so is gluing for theta series, with worked examples `Dₙ ⊂ Dₙ⁺` and

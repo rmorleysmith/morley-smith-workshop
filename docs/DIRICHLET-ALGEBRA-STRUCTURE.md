@@ -151,7 +151,7 @@ These are directions, not results. Each item names what is already in our tree a
 
 ## 6. S57 in Lean (28 Nov 2026, night)
 
-Items 1, 2, 3, 5, 6 and 7 of §5 now have Lean files in `tau-track/TauTrack/CauchyDirichlet/`. All build with the standard axioms only. Item 4 (weight 3/2) is for later. `scripts/numerics/cauchy_dirichlet_linear_algebra.py` Part 4 checks items 1, 2, 3 and 6 numerically `[script]`.
+Items 1, 2, 3, 5, 6 and 7 of §5 now have Lean files in `tau-track/TauTrack/CauchyDirichlet/`. All build with the standard axioms only. Item 4 (weight 3/2) was for later; it is now done in every weight `e + 3/2` (7 Dec 2026, S76 §1l, STRUCTURES 1.117): `Braiding/ShimuraRay.lean` makes each square class `t·□` the module the item describes, `b(tm²) = b(t)·H_t(m)` with local factor `(1 − χ_t(p)pᵉX)/(1 − λ_pX + p^{2e+1}X²)`, and `ShimuraRayJoint.lean` gives it unconditionally for the cube's `P₄` in weight `11/2`; `r₃` is the case `e = 0`. `scripts/numerics/cauchy_dirichlet_linear_algebra.py` Part 4 checks items 1, 2, 3 and 6 numerically `[script]`.
 
 1. **Big Witt vectors** (`Witt.lean`). The map is `E(x) = ∏_{n≥1} (1 − x_n Xⁿ)` on TauCeti's `BigWittVector ⊤ R`.
    * `theta_wittSeries`: the ghost components are the logarithmic derivative, `θE(x) = −(∑ w_n(x)Xⁿ)·E(x)` with `θ = X d/dX`.

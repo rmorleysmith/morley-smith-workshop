@@ -9753,7 +9753,25 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     `ℤ⁴ ⊕ ℤ⁴` (`HasSum.sum`), regroup by `N` (`HasSum.tsum_fiberwise`); each fibre is in bijection
     with `hur n`, the tsum becomes a finite sum (`Finset.tsum_subtype`).
 
-Done in Lean: items 1–74, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+75. **Along `p` in a class.** At `n = tm²`, `p ∤ m`: `(−tm²/p) = (−t/p)` (`jacobiSym.mul_left`,
+    `sq_one'`), and `p² ∤ tm²` because `p² ∤ t` and `p²` is coprime to `m²`. At
+    `n = t(p^{r+1}m)²`: `(−n/p) = 0`, `n/p² = t(pʳm)²`. So `b(t(pʳm)²) = H(pʳ)b(tm²)` with
+    `ΣH(pʳ)Xʳ = (1 − χ_t(p)pᵉX)/(1 − λX + p^{2e+1}X²)`. At `p = 2`, `b(4n) = λ₂b(n)` for all `n`.
+76. **The ray.** `eq_mul_of_local` (item 71) on `m ↦ b(tm²)`, with `f(1) = b(t)`.
+77. **Twist and inverse.** `χ_t(m)mᵉ` is completely multiplicative (`jacobiSym.mul_right'` on odd
+    numbers, `0` on even), so its Bell series is `(1 − χ_t(p)pᵉX)⁻¹`; that of `μχ_tmᵉ` is
+    `1 − χ_t(p)pᵉX` (Möbius at prime powers). `eq_of_bell_eq`: `ray = b(t)·(μχ_tmᵉ) ⋆ a` and
+    `(χ_tmᵉ) ⋆ ray = b(t)·a`, the lift of every class.
+78. **`L`-series.** `|χ_t(n)nᵉ| ≤ nᵉ` gives summability for `Re s > e + 1`; `LSeries_mul'` and
+    `(χ_tmᵉ) ⋆ (μχ_tmᵉ) = δ` make `L(s − e, χ_t)` a unit; `n^{−s}nᵉ = n^{−(s−e)}` (`cpow_sub`).
+79. **Growth for `P₄`.** `0 ≤ Σy⁴ ≤ (Σy²)²` gives `|P₄| ≤ 5S²`; the shell lies in `[−n, n]³`;
+    `2tm² + 1 ≤ (2t + 1)m²`. So `|b(tm²)| ≤ 5t²(2t + 1)³m¹⁰` and the ray converges for `Re s > 11`.
+80. **Joint, every class.** `twLift_mul_eq` with `t = 1` and §1k's `twLift 4 b 1 = lift b`
+    (`(−1/m) = χ₄(m)` by `jacobiSym.at_neg_one`), then `sum_hur_eq_lift` and `hasSum_shimuraLift`;
+    S73's `heckeRel_P4Z` discharges the relations. At `e = 0`, `r₃(4n) = r₃(n)` (a sum of three
+    squares divisible by `4` has even terms).
+
+Done in Lean: items 1–80, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
-(49–54), 1.111 (55–60), 1.113 (61–66) and 1.115 (67–74).
+(49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74) and 1.117 (75–80).
 

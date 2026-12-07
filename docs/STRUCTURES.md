@@ -3655,6 +3655,42 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Lines in `y^⊥` are the analogue of 1.115's Hopf fibre. Here the fibre is over `𝔽_p`, there it
     is over `ℤ[i]`.
 
+### 1.117 Every square class of a half-integral weight eigenform is one Euler product with a Teichmüller vector removed: the twisted Shimura lift, and `r₃` as its weight-`3/2` case (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/ShimuraRay.lean` (every weight
+  `e + 3/2`, given the `T(p²)` relations) and `ShimuraRayJoint.lean` (the cube's `P₄`,
+  unconditional with S73's `JointHecke.heckeRel_P4Z`, imported read-only);
+  `HurwitzTheta.hasSum_twLift`. Account `docs/S76-BRAIDINGS.md` §1l. Names: `ray_eq`, `twLift_eq_eulerProduct`,
+  `ray_eq_twInv_mul`, `twLift_mul_eq`, `LSeries_ray`, `LSeries_ray_P4Z`, `hurwitz_twLift`,
+  `r3_ray`; `twLift_P4Z`, `ray_P4Z`, `LSeries_ray_P4Z_eq`, `hurwitz_twLift_P4Z`,
+  `hasSum_twLift_P4Z`, `twLift_P4Z_two`.
+- **Statement.**
+  - For `b` with the `T(p²)` relations in weight `e + 3/2` at odd `p` and `b(4n) = λ₂b(n)`, and
+    `t` free of odd squares: `b(tm²) = b(t)·H_t(m)` with `H_t` multiplicative, local factor
+    `(1 − χ_t(p)pᵉX)/(1 − λ_pX + p^{2e+1}X²)`, `χ_t = (−t/·)` on odd numbers.
+  - So `Σ_m b(tm²)m^{−s} = b(t)L(a, s)/L(s − e, χ_t)` (analytically for `P₄` at `Re s > 11`), and
+    the twisted lift `A_t = (χ_t(d)dᵉ) ⋆ b(t·□)` is `b(t)·a` for every class: the same Euler
+    product `a`, `b(1)A_t = b(t)A_1`.
+  - For `P₄`: `48A_t(n) = b(t)Σ_{N(γ)=n} P₄(γiγ̄)` and `768ΣA_t(n)qⁿ = b(t)(Θ(0) + Θ(h))`, so
+    every square class lifts to the weight-`10` Hurwitz theta series of 1.115.
+  - At `e = 0` the relation is Hurwitz's recursion and `r₃(tm²) = r₃(t)((μχ_t) ⋆ a)(m)` with
+    `a = (1 − 2^{1−s})ζ(s)ζ(s − 1)`: S73's ray identity (1.114, odd `m`) for every `m`.
+- **Classical link.** Our links reached Shimura's correspondence on every square class, its
+  independence of `t`, and the ray as `L(f, s)/L(s − e, χ_t)` (Shimura 1973 `[memory]`), and at
+  weight `3/2` Hurwitz's relations for `r₃` (1907) with Cohen's Eisenstein series (1975). The
+  route is the Bell series of CauchyDirichlet, the Witt reading of `Hub/LocalFactors`, S73's
+  `RayEuler` (owner's pointer to the corpus's twisted Euler factors), and S57's proposal
+  (`DIRICHLET-ALGEBRA-STRUCTURE.md` §5 item 4) that weight `3/2` lives on square classes.
+- **Could parallel.**
+  - Witt vectors (1.89, S57): the ray at `p` is the virtual vector `[α_p] + [β_p] − [χ_t(p)pᵉ]`
+    and the lift is Witt addition of `[χ_t(p)pᵉ]`; at `e = 0` this is S73's `[1] + [p] − [χ(p)]`.
+  - Waldspurger: the central values `L(f ⊗ χ_{−t}, 5)` live in the generators `b(t)²`, outside
+    the Euler product (S57 item 4: the sieve cannot see them). S73's proposal (b) is this for odd
+    `D`.
+  - Navier–Stokes on `ℤ³` (S73 rounds 7–8): the shell anisotropy of each class `t·□` is `b(t)`
+    times one multiplicative profile, so the Dirichlet `L`-zeros of `L(s − 4, χ_t)` are poles of
+    every class's ray series (1.114 for `e = 0`).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
