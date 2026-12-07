@@ -135,9 +135,11 @@ theorem tsum_divisor_eq_zeroSide (hf : Differentiable ℂ f) (u : ℝ → ℂ) :
 
 /-- **The zero side as an integral.** Against `L u = u'' − u/4`, the zero weight gives
 `∫ W · L u = −Σ_ρ m_ρ û(ρ)`, termwise, since `L e^{(ρ−1/2)x} = −ρ(1 − ρ) e^{(ρ−1/2)x}` and the
-coefficients `m_ρ / (ρ(1 − ρ))` are absolutely summable for order `< 2`. -/
-theorem integral_rieszWeight_mul_weilLap {A : ℝ} (h : OrderLE f A) (hf : Differentiable ℂ f)
-    (hA : A < 2) (hstrip : ∀ ρ, f ρ = 0 → ρ.re ∈ Ioo 0 1) {u : ℝ → ℂ} (hu : ContDiff ℝ 2 u)
+coefficients `m_ρ / (ρ(1 − ρ))` are absolutely summable for order `< 2`. The zeros may lie on
+the edges `Re s = 0, 1`, as long as `f(0) f(1) ≠ 0`. -/
+theorem integral_rieszWeight_mul_weilLap_of_Icc {A : ℝ} (h : OrderLE f A)
+    (hf : Differentiable ℂ f) (hA : A < 2) (hstrip : ∀ ρ, f ρ = 0 → ρ.re ∈ Icc 0 1)
+    (hf0 : f 0 ≠ 0) (hf1 : f 1 ≠ 0) {u : ℝ → ℂ} (hu : ContDiff ℝ 2 u)
     (hus : HasCompactSupport u) :
     ∫ x : ℝ, rieszWeight f x * weilLap u x = -zeroSide f u := by
   let S := (MeromorphicOn.divisor f univ).support
@@ -146,8 +148,8 @@ theorem integral_rieszWeight_mul_weilLap {A : ℝ} (h : OrderLE f A) (hf : Diffe
   have : Countable S := countable_of_Lindelof_of_discrete
   let c (ρ : S) : ℂ := ((MeromorphicOn.divisor f univ ρ).toNat : ℂ) / (ρ * (1 - ρ))
   let F (ρ : S) (x : ℝ) : ℂ := c ρ * (cexp (((ρ : ℂ) - 1 / 2) * x) * weilLap u x)
-  have hre (ρ : S) : (ρ : ℂ).re ∈ Ioo 0 1 :=
-    hstrip ρ ((hf.analyticAt _).apply_eq_zero_of_divisor_ne_zero ρ.prop)
+  have hzero (ρ : S) : f ρ = 0 := (hf.analyticAt _).apply_eq_zero_of_divisor_ne_zero ρ.prop
+  have hre (ρ : S) : (ρ : ℂ).re ∈ Icc 0 1 := hstrip ρ (hzero ρ)
   have hL := continuous_weilLap hu
   have hLs := hasCompactSupport_weilLap hus
   have hexp (ρ : S) : Continuous fun x : ℝ ↦ cexp (((ρ : ℂ) - 1 / 2) * x) :=
@@ -177,16 +179,22 @@ theorem integral_rieszWeight_mul_weilLap {A : ℝ} (h : OrderLE f A) (hf : Diffe
     exact tsum_congr fun ρ ↦ by simp only [F, c]; ring
   have hval (ρ : S) : ∫ x, F ρ x =
       -(((MeromorphicOn.divisor f univ ρ).toNat : ℂ) * bilatFourier u ρ) := by
-    obtain ⟨h0, h1⟩ := hre ρ
-    have hρ0 : (ρ : ℂ) ≠ 0 := fun h ↦ by rw [h, zero_re] at h0; exact lt_irrefl _ h0
-    have hρ1 : 1 - (ρ : ℂ) ≠ 0 := fun h ↦ by
-      rw [← sub_eq_zero.mp h, one_re] at h1; exact lt_irrefl _ h1
+    have hρ0 : (ρ : ℂ) ≠ 0 := fun h ↦ hf0 (h ▸ hzero ρ)
+    have hρ1 : 1 - (ρ : ℂ) ≠ 0 := fun h ↦ hf1 (sub_eq_zero.mp h ▸ hzero ρ)
     simp only [F]
     rw [integral_const_mul, integral_cexp_mul_weilLap hu hus]
     simp only [c]
     field_simp
   simp_rw [hpt]
   rw [← hHS.tsum_eq, tsum_congr hval, tsum_neg, tsum_divisor_eq_zeroSide hf]
+
+/-- `integral_rieszWeight_mul_weilLap_of_Icc` with the zeros in the open strip. -/
+theorem integral_rieszWeight_mul_weilLap {A : ℝ} (h : OrderLE f A) (hf : Differentiable ℂ f)
+    (hA : A < 2) (hstrip : ∀ ρ, f ρ = 0 → ρ.re ∈ Ioo 0 1) {u : ℝ → ℂ} (hu : ContDiff ℝ 2 u)
+    (hus : HasCompactSupport u) :
+    ∫ x : ℝ, rieszWeight f x * weilLap u x = -zeroSide f u :=
+  integral_rieszWeight_mul_weilLap_of_Icc h hf hA (fun ρ hρ ↦ Ioo_subset_Icc_self (hstrip ρ hρ))
+    (fun h0 ↦ by simpa using hstrip 0 h0) (fun h1 ↦ by simpa using hstrip 1 h1) hu hus
 
 /-- Under the critical-line hypothesis for `f`, the zero side of `u ⋆ ũ` is
 `Σ_ρ m_ρ |û(ρ)|² ≥ 0`. -/
@@ -270,13 +278,14 @@ non-arithmetic part `E` of a first Riesz formula. -/
 noncomputable def rieszArch (E : ℝ → ℂ) (u : ℝ → ℂ) : ℂ :=
   ∫ x : ℝ, cexp (-((|x| : ℝ) : ℂ) / 2) * E (Real.exp |x|) * weilLap u x
 
-/-- **Route B′, the generic step.** If an entire `f` of order `< 2`, with zeros in
-`0 < Re s < 1` symmetric under `ρ ↦ 1 − ρ`, satisfies the first Riesz formula
+/-- **Route B′, the generic step.** If an entire `f` of order `< 2`, with `f(0) f(1) ≠ 0` and
+zeros in `0 ≤ Re s ≤ 1` symmetric under `ρ ↦ 1 − ρ`, satisfies the first Riesz formula
 `Σ_ρ m_ρ y^ρ/(ρ(1 − ρ)) = Σ_{n ≤ y} a(n) (y/n − 1) + E(y)` for `y ≥ 1`, then Weil's explicit
 formula holds for every test function:
 `Σ_ρ m_ρ û(ρ) = −Σ_n a(n) n^{−1/2} (u(log n) + u(−log n)) − ∫ e^{−|x|/2} E(e^{|x|}) (L u)`. -/
-theorem zeroSide_eq_of_riesz {f : ℂ → ℂ} {A : ℝ} (h : OrderLE f A) (hf : Differentiable ℂ f)
-    (hA : A < 2) (hstrip : ∀ ρ, f ρ = 0 → ρ.re ∈ Ioo 0 1)
+theorem zeroSide_eq_of_riesz_of_Icc {f : ℂ → ℂ} {A : ℝ} (h : OrderLE f A)
+    (hf : Differentiable ℂ f) (hA : A < 2) (hstrip : ∀ ρ, f ρ = 0 → ρ.re ∈ Icc 0 1)
+    (hf0 : f 0 ≠ 0) (hf1 : f 1 ≠ 0)
     (hsym : ∀ ρ, analyticOrderNatAt f (1 - ρ) = analyticOrderNatAt f ρ)
     (a : ℕ → ℂ) {E : ℝ → ℂ} (hE : ContinuousOn E (Ici 1))
     (hriesz : ∀ y : ℝ, 1 ≤ y → rieszZeroSeries f y = rieszSum a y + E y)
@@ -361,9 +370,21 @@ theorem zeroSide_eq_of_riesz {f : ℂ → ℂ} {A : ℝ} (h : OrderLE f A) (hf :
         have h2 : u (-Real.log m) = 0 :=
           hR₁ _ (by rw [abs_neg]; exact hlog.trans_le (le_abs_self _))
         simp [h1, h2]
-  have hZ := integral_rieszWeight_mul_weilLap h hf hA hstrip hu hus
+  have hZ := integral_rieszWeight_mul_weilLap_of_Icc h hf hA hstrip hf0 hf1 hu hus
   rw [hint, ← hprime] at hZ
   linear_combination hZ
+
+/-- **Route B′, the generic step**, with the zeros in the open strip. -/
+theorem zeroSide_eq_of_riesz {f : ℂ → ℂ} {A : ℝ} (h : OrderLE f A) (hf : Differentiable ℂ f)
+    (hA : A < 2) (hstrip : ∀ ρ, f ρ = 0 → ρ.re ∈ Ioo 0 1)
+    (hsym : ∀ ρ, analyticOrderNatAt f (1 - ρ) = analyticOrderNatAt f ρ)
+    (a : ℕ → ℂ) {E : ℝ → ℂ} (hE : ContinuousOn E (Ici 1))
+    (hriesz : ∀ y : ℝ, 1 ≤ y → rieszZeroSeries f y = rieszSum a y + E y)
+    {u : ℝ → ℂ} (hu : ContDiff ℝ 2 u) (hus : HasCompactSupport u) :
+    zeroSide f u = -primeSide a a u - rieszArch E u :=
+  zeroSide_eq_of_riesz_of_Icc h hf hA (fun ρ hρ ↦ Ioo_subset_Icc_self (hstrip ρ hρ))
+    (fun h0 ↦ by simpa using hstrip 0 h0) (fun h1 ↦ by simpa using hstrip 1 h1) hsym a hE hriesz
+    hu hus
 
 /-! ### `ζ` -/
 
