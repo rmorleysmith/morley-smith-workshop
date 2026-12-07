@@ -1332,7 +1332,7 @@ characters, and its monodromy is the Weil representation of `⟨2⟩`.
 `scripts/numerics/heat_ladder_semion_check.py` checks exactly, for `D ≤ 80`: both rungs against
 `φ_{10,1}`, `φ_{12,1}` built from Eichler–Zagier's `E_{4,1}`, `E_{6,1}` (Cohen's numbers
 `[memory]`); `h_1 = η¹⁸θ_{1,0}`, `h_0 = −η¹⁸θ_{1,1}`; and the equation for `θ_{1,0}`, `θ_{1,1}`
-to `q²²`. The identification `h = ±η¹⁸θ` and the equation for `θ` are not in Lean.
+to `q²²`. The identification `h = ±η¹⁸θ` and the equation for `θ` are in Lean in §1x.
 
 Classical links (no novelty claimed): the cusp generators of `J_{ev,1}` and `φ_{10,1} = η¹⁸ϑ₁²`
 (Eichler and Zagier 1985, §3, §9, Theorem 3.6); Kohnen's plus space (Kohnen 1980 `[memory]`); the
@@ -1341,13 +1341,76 @@ Maass lift and its Fourier–Jacobi form (Maass 1979; Eichler–Zagier §6 `[mem
 (Kaneko–Zagier, Kaneko–Koike; Mathur, Mukhi and Sen 1988 `[memory]`).
 
 Not done:
-- `h^{(10)}_μ = ±η¹⁸θ_{1,1−μ}` in Lean (needs the theta decomposition of the corpus's `ϑ²`), and
-  so the semion equation `ϑ_{5/2}ϑ_{1/2}θ = (5/576)E₄θ` in Lean (with Mathlib's
-  `logDeriv_eta_eq_E2` for `ϑ_{1/2}η = 0`);
+- `h^{(10)}_μ = ±η¹⁸θ_{1,1−μ}` and the semion equation `ϑ_{5/2}ϑ_{1/2}θ = (5/576)E₄θ`: done in
+  §1x (`SemionTheta`);
 - a geometric reading of `𝒱_k(E₂φ)` (quasi-modular Siegel forms of degree two);
 - weight 16, where `J^cusp_{16,1}` is two-dimensional (`E₆φ_{10,1}`, `E₄φ_{12,1}`): the ladder
   becomes a `2 × 2` system;
 - `L` against the Kohnen–Hecke operators on seeds.
+
+## 1x. The semion in Lean: `h = ±η¹⁸θ_{1,·}` and the Mathur–Mukhi–Sen equation (`SemionTheta`, 7 Dec 2026)
+
+The owner asked for the semion link of §1w in Lean. Commit `50ae42b`.
+
+**The theta components.** The corpus expands `φ_{10,1} = −η¹⁸ϑ²` over `(j, a, b) ∈ ℕ × ℤ × ℤ`
+(`PhiTenForm.hasSum_phiTen_triple`): the term `(j, a, b)` sits at
+`(n, r) = (j + 1 + a(a+1)/2 + b(b+1)/2, a + b + 1)` with coefficient `−p_j e^{πi(a+b+1)}`, where
+`p_j` are the coefficients of `∏(1 − qⁿ)¹⁸`. Fix `r`: the fibre over `(n, r)` is the line
+`b = r − 1 − a` (`lineEquiv`), on which `4n − r² = 4j + 3 + (2a + 1 − r)²` (corpus
+`disc_phiIdx`) and the coefficient is `−e^{πir}p_j`. Summing the line the other way (first over
+`j` and `a`, as the product of `η¹⁸`'s `q`-series and a theta series) gives
+
+  `Σ_n c(n, r)·e((4n − r²)τ/4) = −e^{πir}·η¹⁸·Σ_a e^{πi(2a + 1 − r)²τ/2}`.
+
+The left side is the theta component `h_r` (`CompData.hasSum_comp`, index 1), and the last sum is
+the Hub's coset theta `cosetTheta (r + 1)`, by the injective reindexing `a ↦ 2a + 1 − r`.
+
+| Lean name | Statement |
+|---|---|
+| `lineEquiv`, `phiCoef_eq_line` | the fibre of `(j, a, b) ↦ (n, r)` is the line `a + b + 1 = r` |
+| `cosetTheta_eq_lineTheta`, `summable_lineTerm` | `θ_{1,r+1} = Σ_a e^{πi(2a+1−r)²τ/2}` |
+| `hasSum_phiCoef_line`, `hasSum_compTen`, `compTen_eq_line` | `h_μ = −e^{πiμ}η¹⁸θ_{1,μ+1}` |
+| `compTen_one` | **`h₁ = η¹⁸θ_{1,0}`** |
+| `compTen_zero` | **`h₀ = −η¹⁸θ_{1,1}`** |
+
+**`η¹⁸` is Serre-flat.** Mathlib's `logDeriv_eta_eq_E2` gives `η′ = (πi/12)E₂η`
+(`hasDerivAt_eta`), so `ϑ_{k/2}ηᵏ = 0` and `ϑ_{w+k/2}(ηᵏf) = ηᵏϑ_w f` for every `k`
+(`serreC_eta_pow_mul`). The ladder's `ϑ_{23/2}ϑ_{19/2}h = (5/576)E₄h` (§1w) then divides by
+`±η¹⁸`:
+
+| Lean name | Statement |
+|---|---|
+| `hasDerivAt_eta` | `η′ = (πi/12)E₂η` on `ℍ` |
+| `serreC_eta_pow_mul` | **`ϑ_{w+k/2}(ηᵏf) = ηᵏϑ_w f`**, every `k ∈ ℕ`, `w ∈ ℂ` |
+| `differentiableAt_serreC`, `differentiableAt_cosetTheta` | Serre derivatives of holomorphic functions are holomorphic; `θ_{1,μ} = ±h/η¹⁸` is holomorphic |
+| `serreC_serreC_cosetTheta` | **`ϑ_{5/2}ϑ_{1/2}θ_{1,μ} = (5/576)E₄θ_{1,μ}`**, both `μ` |
+| `semionChar`, `serreC_serreC_semionChar` | **`χ_μ = θ_{1,μ}/η` solve `ϑ₂ϑ₀χ = (5/576)E₄χ`**, i.e. `(D² − (1/6)E₂D − (5/576)E₄)χ = 0`, `D = q d/dq` |
+| `indicial_semion` | `x² − x/6 − 5/576 = 0 ⟺ x ∈ {−1/24, 5/24}` |
+
+So the two rungs of the heat ladder on `φ_{10,1}` are, as theorems, the Mathur–Mukhi–Sen equation
+of `χ₀ = q^{−1/24}(1 + ⋯)` and `χ₁ = 2q^{5/24}(1 + ⋯)`: `c = 1`, `h ∈ {0, 1/4}`, the characters
+of `SU(2)₁`. The `S`-law of the coset thetas is in the corpus in semion form
+(`Metaplectic.wordWeight_cosetTheta_S_smul_cpow`, length 1), so the two solutions transform by
+the Weil representation of `⟨2⟩`.
+
+Proof route. No coefficient is compared one at a time: the regrouping is one application of
+`HasSum.sigma` along the fibres of `(j, a) ↦ n`, after `HasSum.mul` of `η¹⁸`'s Taylor series and
+the line theta (absolute convergence by `summable_mul_of_summable_norm`). Holomorphy of
+`θ_{1,μ}` comes from the component it divides (`CompData.differentiableAt_comp`).
+
+Classical links (no novelty claimed): `φ_{10,1} = η¹⁸ϑ₁²` and its theta decomposition
+(Eichler–Zagier 1985, Theorem 3.6 `[memory]`); `η′/η = (πi/12)E₂` (classical; Mathlib's
+`logDeriv_eta_eq_E2`), whose case `k = 24` of the Serre-flat factor is Mathlib's
+`serreDerivative_discriminant`; the `SU(2)₁` characters and their second-order equation (Mathur,
+Mukhi and Sen 1988; Kaneko–Zagier `[memory]`). The link of ours that reached the classical
+equation is the heat ladder of §1v–§1w (`L_{10,1}`, `L_{12,1}` and `h^{(14)} = E₄h^{(10)}`): it
+produced the MMS equation without taking it as an input.
+
+Not done:
+- the monodromy statement in Lean (the solutions of `ϑ₂ϑ₀χ = (5/576)E₄χ` holomorphic on `ℍ` with
+  moderate growth are spanned by `χ₀`, `χ₁`), which needs a uniqueness theorem for second-order
+  modular linear differential equations;
+- weight 16 as a `2 × 2` system.
 
 ## 2. The table for `ℤ/2`
 
@@ -1914,6 +1977,20 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   series, or `χ₁₂`, `χ₁₄` through `Δ`. `morley-smith-formal` (`git grep origin/main`) has the
   Maass lift (S66, promoted) and no heat operator. So the theorems of §1w are not in the libraries
   listed.
+
+- **§1x, the semion in Lean (listed 7 Dec 2026).** Octo (`--scope everything`): "Serre
+  derivative of the Dedekind eta function vanishes", "derivative of eta power times function Serre
+  derivative", "theta decomposition of Jacobi form eta^18 theta squared", "modular differential
+  equation satisfied by theta function characters" return Mathlib's `Derivative.serreDerivative`
+  API, `jacobiTheta`, `jacobiTheta₂` and the discriminant identities only. Mathlib has
+  `logDeriv_eta_eq_E2` and `serreDerivative_discriminant` (`ϑ₁₂Δ = 0`, on `ℍ`). TauCeti (pin
+  `0ebf08ec8a`): `grep -rln "serreDerivative\|logDeriv_eta\|semion\|Mathur"` finds nothing.
+  `morley-smith-formal` (`git grep origin/main`): `logDeriv_eta` in `EtaQuotients/LogDerivative.lean`
+  (log-derivatives of `η(w)/η(Nw)` and its powers) and `HeckeBoundary/EisensteinDlog.lean`;
+  `cosetTheta` in `Hub/CodeTheta.lean`; no Serre-flat `ηᵏ` for general `k`, no theta components
+  of `φ_{10,1}`, no equation for `θ_{1,μ}`. PaperLib as in the §1w listing (integral weight, level
+  one). So `compTen_one`, `compTen_zero`, `serreC_eta_pow_mul`, `serreC_serreC_cosetTheta` and
+  `serreC_serreC_semionChar` are not in the libraries listed.
 
 ## 6. Open
 

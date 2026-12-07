@@ -10233,10 +10233,41 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     item 151 gives the coefficient identities, and the `E₂` series converges as a difference of
     two convergent series (`chiTwelve_eq_detOp`, `chiFourteen_eq_detOp`).
 
-Done in Lean: items 1–155, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+156. **The line.** In the expansion of `φ_{10,1}` over `(j, a, b)` the term sits at
+    `r = a + b + 1`. Fixing `r` forces `b = r − 1 − a`, so the fibre over `(n, r)` is in bijection
+    with the `(j, a)` on the line (`lineEquiv`, `phiCoef_eq_line`).
+157. **The coset theta as a line sum.** `a ↦ 2a + 1 − r` is injective onto the integers
+    `≡ r + 1 (mod 2)`, so `cosetTheta (r + 1) = Σ_a e^{πi(2a+1−r)²τ/2}`. Summability comes from
+    composing the coset sum's summability with the injection (`cosetTheta_eq_lineTheta`,
+    `summable_lineTerm`).
+158. **Regrouping.** On the line, `4n − r² = 4j + 3 + (2a + 1 − r)²` (`disc_phiIdx`) and the
+    coefficient is `−e^{πir}p_j`. So the term is
+    `−e^{πir}e^{3πiτ/2}·p_jq^j·e^{πi(2a+1−r)²τ/2}`.
+    - The product of two absolutely convergent series (`∏(1 − qⁿ)¹⁸` and item 157) converges
+      to `e^{−3πiτ/2}η¹⁸θ`.
+    - Grouping by `n` (`HasSum.sigma` along `Equiv.sigmaFiberEquiv`) gives
+      `Σ_n c(n, r)e((4n − r²)τ/4) = −e^{πir}η¹⁸θ_{1,r+1}` (`hasSum_phiCoef_line`).
+159. **Components.** At index 1, `h_μ = Σ_n b_μ(4n − μ²)e((4n − μ²)τ/4)`, with
+    `b_μ(4n − μ²) = c₀(4n − μ²) = c(n, μ)` (`hasSum_compTen`). Uniqueness of sums gives
+    `h_μ = −e^{πiμ}η¹⁸θ_{1,μ+1}`, that is `h₁ = η¹⁸θ_{1,0}` and `h₀ = −η¹⁸θ_{1,1}`
+    (`compTen_one`, `compTen_zero`).
+160. **`ηᵏ` is Serre-flat.** From `logDeriv_eta_eq_E2` and `η ≠ 0`, `η′ = (πi/12)E₂η`. Then
+    `(ηᵏf)′ = ηᵏ((kπi/12)E₂f + f′)`, and `(2πi)⁻¹·(kπi/12) = k/24 = (k/2)/12`. So
+    `ϑ_{w+k/2}(ηᵏf) = ηᵏϑ_wf` (`serreC_eta_pow_mul`).
+161. **The semion equation.**
+    - `θ_{1,μ} = ±h/η¹⁸` is holomorphic, hence so is `ϑ_{1/2}θ` (`differentiableAt_serreC`;
+      `E₂` is holomorphic by Mathlib's `E2_mdifferentiable`).
+    - Take item 149's `ϑ_{23/2}ϑ_{19/2}h = (5/576)E₄h` with `h = ±η¹⁸θ`. Apply item 160 twice
+      (`19/2 = 1/2 + 9`, `23/2 = 5/2 + 9`) and cancel `±η¹⁸ ≠ 0`: this gives
+      `ϑ_{5/2}ϑ_{1/2}θ = (5/576)E₄θ` (`serreC_serreC_cosetTheta`).
+    - The same with `k = 1` (`1/2 = 0 + 1/2`, `5/2 = 2 + 1/2`) gives
+      `ϑ₂ϑ₀(θ/η) = (5/576)E₄θ/η` (`serreC_serreC_semionChar`).
+    - The indicial roots: `(x + 1/24)(x − 5/24) = x² − x/6 − 5/576` (`indicial_semion`).
+
+Done in Lean: items 1–161, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
 (49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74), 1.117 (75–80), 1.119 (81–87),
 1.121 (88–92), 1.123 (93–98), 1.125 (99–104), 1.126 (105–110), 1.127 (111–118), 1.128
-(119–125), 1.129 (126–133), 1.130 (134–141), 1.131 (142–146) and 1.132
-(147–155).
+(119–125), 1.129 (126–133), 1.130 (134–141), 1.131 (142–146), 1.132 (147–155) and 1.133
+(156–161).
 

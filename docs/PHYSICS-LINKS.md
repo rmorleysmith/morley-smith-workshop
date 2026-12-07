@@ -928,17 +928,19 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
 - **Later.** The same reading for the vector-valued pairing of a non-unimodular `L` (characters
   of a level-one theory with discriminant group `L^∨/L` as its anyons, as in S76 §1q).
 
-### B6. The heat ladder as the `SU(2)₁` equation; `Δ` as a heat operator of every mass (S76 §1w)
+### B6. The heat ladder as the `SU(2)₁` equation; `Δ` as a heat operator of every mass (S76 §1w, §1x)
 
 - **Mathematics (Lean, §1w).** The theta components `h_μ` of `φ_{10,1}` solve
   `ϑ_{23/2}ϑ_{19/2}h = (5/576)E₄h` (two rungs of the modified heat operator). On the Siegel side,
   `Δ = 4∂_τ∂_{τ'} − ∂_z²` acts on the Fourier–Jacobi coefficient of index `m` as
   `8πim∂_τ − ∂_z²`, and intertwines the Maass lift.
+- **Mathematics (Lean, §1x).** `h_1 = η¹⁸θ_{1,0}`, `h_0 = −η¹⁸θ_{1,1}`, and the characters
+  `χ_μ = θ_{1,μ}/η` solve `ϑ₂ϑ₀χ = (5/576)E₄χ` (`SemionTheta.serreC_serreC_semionChar`).
 - **Physics** (`[memory]`, calibrated exactly in `scripts/numerics/heat_ladder_semion_check.py`).
   With `u = h/η¹⁹` the equation is Mathur–Mukhi–Sen's second-order equation with indicial roots
   `−1/24`, `5/24`: central charge 1, primaries of weight `0` and `1/4`, the `SU(2)₁` WZW model
-  (one free boson at the self-dual radius). Indeed `h_1 = η¹⁸θ_{1,0}`, `h_0 = −η¹⁸θ_{1,1}`, and
-  `θ_{1,μ}/η` are the two `SU(2)₁` characters; their modular `S`-matrix is the semion's (A37).
+  (one free boson at the self-dual radius). The two solutions `θ_{1,μ}/η` (in Lean, §1x) are the
+  two `SU(2)₁` characters; their modular `S`-matrix is the semion's (A37).
   `8πim∂_τ − ∂_z²` is a Schrödinger (heat) operator in imaginary time `τ` with mass `m`, so `Δ`
   packages one such operator for every mass, one per Fourier–Jacobi coefficient.
 - **Later.** Weight 16 gives a `2 × 2` first-order system (two cusp forms); its monodromy would

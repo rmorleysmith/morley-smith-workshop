@@ -4219,7 +4219,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Siegel, degree two: `ΔF = Σ −4π²(4nm − r²)A(n, r, m)e(nτ + rz + mτ')` for every Siegel modular
     form; `𝒱_{k+2}(−4π²D·c) = −4π²(4nm − r²)𝒱_k(c)` for every weight and seed;
     `A₁₂ = −6(4nm − r²)A₁₀ + 19𝒱₁₂(E₂φ_{10,1})`, and the function identities for `χ₁₂`, `χ₁₄`.
-  - Reading (calibrated exactly for `D ≤ 80`, not in Lean): `h_1 = η¹⁸θ_{1,0}`,
+  - Reading (calibrated exactly for `D ≤ 80`; in Lean in 1.133): `h_1 = η¹⁸θ_{1,0}`,
     `h_0 = −η¹⁸θ_{1,1}`, and `u = h/η¹⁹` solves the Mathur–Mukhi–Sen equation with roots `−1/24`,
     `5/24`: `c = 1`, weights `0, 1/4`, the `SU(2)₁` (semion) characters.
 - **Classical link.** Our links reached: Kohnen's plus space as the target of the component Serre
@@ -4234,10 +4234,40 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     discriminant form of `⟨2⟩` whose Weil representation carries the theta components of
     index-1 Jacobi forms, and as the monodromy of the second-order equation the heat ladder
     gives `φ_{10,1}`.
-    Proving `h = ±η¹⁸θ` would make the last one a theorem.
+    `h = ±η¹⁸θ` makes the last one a theorem (1.133).
   - `PHYSICS-LINKS`: the `c = 1` MMS equation; `Δ` as the genus-two Laplacian-like operator whose
     restriction to each Fourier–Jacobi coefficient is a heat operator of index `m` (mass `m`).
   - Weight 16 (`J^cusp_{16,1}` of dimension 2) turns the ladder into a `2 × 2` first-order system.
+
+### 1.133 The semion in Lean: `h₁ = η¹⁸θ_{1,0}`, `h₀ = −η¹⁸θ_{1,1}` for the theta components of `φ_{10,1}`; `ϑ_{w+k/2}(ηᵏf) = ηᵏϑ_w f`; `ϑ_{5/2}ϑ_{1/2}θ_{1,μ} = (5/576)E₄θ_{1,μ}`, and the Mathur–Mukhi–Sen equation `ϑ₂ϑ₀χ = (5/576)E₄χ` for `χ_μ = θ_{1,μ}/η` (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/SemionTheta.lean` (`50ae42b`). Account
+  `docs/S76-BRAIDINGS.md` §1x. Names: `lineEquiv`, `phiCoef_eq_line`, `cosetTheta_eq_lineTheta`,
+  `hasSum_phiCoef_line`, `compTen_eq_line`, `compTen_one`, `compTen_zero`, `hasDerivAt_eta`,
+  `serreC_eta_pow_mul`, `differentiableAt_serreC`, `differentiableAt_cosetTheta`,
+  `serreC_serreC_cosetTheta`, `semionChar`, `serreC_serreC_semionChar`, `indicial_semion`.
+- **Statement.**
+  - For every `r`: `Σ_n c₁₀(n, r)e((4n − r²)τ/4) = −e^{πir}η¹⁸θ_{1,r+1}`. So `h₁ = η¹⁸θ_{1,0}`
+    and `h₀ = −η¹⁸θ_{1,1}`, with `θ_{1,μ} = Σ_{p ≡ μ (2)} q^{p²/4}` the Hub's `cosetTheta`.
+  - `ϑ_{w+k/2}(ηᵏf) = ηᵏϑ_w f` for every `k ∈ ℕ`, `w ∈ ℂ` and `f` holomorphic at the point.
+  - `ϑ_{5/2}ϑ_{1/2}θ_{1,μ} = (5/576)E₄θ_{1,μ}` and `ϑ₂ϑ₀χ_μ = (5/576)E₄χ_μ` with
+    `χ_μ = θ_{1,μ}/η`; the indicial roots are `−1/24` and `5/24`.
+- **Classical link.** Our heat ladder (1.131–1.132) reached the Mathur–Mukhi–Sen equation of the
+  `SU(2)₁` characters (Mathur–Mukhi–Sen 1988 `[memory]`), through Eichler–Zagier's
+  `φ_{10,1} = η¹⁸ϑ₁²` (Theorem 3.6 `[memory]`). `η′/η = (πi/12)E₂` is Mathlib's
+  `logDeriv_eta_eq_E2`, and the case `k = 24` of the Serre-flat factor is Mathlib's
+  `serreDerivative_discriminant`. No novelty is claimed.
+- **Could parallel.**
+  - The semion now appears three times as theorems:
+    - a braiding (1.84);
+    - the Weil representation of `⟨2⟩` on `cosetTheta` (the `S`-law in semion form);
+    - the equation the heat ladder gives `φ_{10,1}`.
+  - A uniqueness theorem for second-order modular differential equations would make the
+    monodromy statement a theorem: the solution space is the Weil representation of `⟨2⟩`.
+  - `ηᵏ` as a Serre-flat factor turns an equation for `ηᵏf` into one for `f`. The same move
+    applies to `φ_{12,1}`'s components: `h^{(12)} = −24ϑ_{19/2}h^{(10)}`, so `h^{(12)}/η¹⁸` is
+    `∓24ϑ_{1/2}θ_{1,·}`. It also applies at weight 16.
+  - `PHYSICS-LINKS` B6: the `SU(2)₁` reading is now a theorem.
 
 ## 2. Index of earlier key facts
 
