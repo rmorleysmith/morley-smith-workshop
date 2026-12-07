@@ -9535,7 +9535,44 @@ Route B′, same afternoon (STRUCTURES 1.79; account §7.5). No named input; RH 
       `−(−x)ᵏ(cy)⁻¹ = (−1)ᵏc·xᵏy⁻¹` by `field_simp` and `c² = −1`.
     - Counts: induction on `g` with `Finset.range_add_one`, `Finset.filter_insert`, `omega`.
 
-Done in Lean: items 18–61, named in STRUCTURES 1.79, 1.81, 1.92, 1.98–1.102 and 1.106–1.108.
+### R2: the level-`2` newform `f₂` (7 Dec 2026; account §10)
+
+62. **Weil's formula for one complex gamma factor** (`CuspExplicit.lean`, `IsCuspCompletion.explicitFormula`).
+    - Riesz formula: TauCeti's Mellin uniqueness on `Re s = 2`, with `Γ_ℂ(s + μ)` in place of `Γ_ℝ`.
+    - The gamma correction comes from the poles `−(μ + n)`. The finite parts `κ` and `c` of `L′/L` at `1` and `0`
+      are tied by the functional equation (`finitePart_eq`).
+    - Route B′ integrates twice against `u` (`zeroSide_eq_of_riesz_of_Icc`, zeros in the closed strip). The
+      archimedean constant closes by Gauss's series for `ψ(μ) + ψ(μ + 1)` (`hasSum_gauss_of_pos`).
+63. **The inputs for `f₂`** (`LevelTwoExplicit.lean`, `LevelTwoVonMangoldt.lean`; 6de1b31).
+    - Order one from Mathlib's `IsStrongFEPair.orderLE_Λ`: `f₂(it) = O(e^{−2πt})`, and the dual kernel is
+      `−f₂(iu/2)/32`.
+    - `f₂(it) > 0` termwise: `η(it)` is real and positive, and `σ₁(2m) ≥ 2σ₁(m)` makes the coefficients of
+      `Θ_{D₄}` nonnegative (`th4_nonneg`). S62's positivity lemma then gives `L(f₂, x) > 0`.
+    - `L(f₂, w) = Σ a(n)n^{−w}` from `Re w > 6` down to `Re w > 11/2` by the identity theorem.
+    - `Λ_{f₂} = g ⋆ D_log a`, with `g` the inverse from the Bell series `1 − a_pX + c_pX²`, so that
+      `a ⋆ Λ_{f₂} = D_log a`. Absolute convergence from `|Λ_{f₂}| ≤ log n · (S ⋆ |a|)`, `S(d²) = d⁹`.
+64. **Atkin–Li for `f₂`** (`TwistFricke.lean`, `f2_translate_fricke`, `birch_fricke`; 6225173).
+    - `((2uv + 1)/r, u; 2v, r) ∈ Γ₀(2)` when `r ∣ 2uv + 1`. Write `u/r − 1/(2r²z)` as `γ` applied to
+      `W₂(z + v/r)`, and apply S73's `f₂|W₂ = −f₂`.
+    - Reindex `Σ_u ψ(u)f₂(·)` over units (`sum_mulChar_eq_sum_units`) by the involution `u ↦ −(2u)⁻¹`.
+      `ψ(−(2u)⁻¹) = ψ(−2)ψ(u)` because `ψ² = 1`.
+65. **The twist's sign** (`twistF2_apply`, `normalizedFricke_twistF2`, `twistF2_functional_equation`).
+    - TauCeti's `CuspForm.twist` is `Σ_n ψ(n)a(n)qⁿ`. Mathlib's `fourierTransform_eq_inv_mul_gaussSum` rewrites
+      `ψ(n)` as `r⁻¹g(ψ)Σ_a ψ(−1)ψ(a)e(an/r)`, which is the averaged translate.
+    - With `L = 2r²`, the normalizer `L^{−4}` and the slash factor `L⁹(Lz)^{−10}` combine to `L^{−5}z^{−10}`. This
+      cancels the `−32r¹⁰z¹⁰ = −L⁵z¹⁰` of item 64. TauCeti's
+      `frickeCompletedL_sub_eq_of_normalizedFrickeOperatorCusp_eq_smul` then gives the sign `i¹⁰(−ψ(−2)) = ψ(−2)`.
+    - `χ_D(−2) = sign(D)χ₈(D)`: Kronecker at `−1` and at `2`. For `D = −t`, `χ₈(−t) = −1` iff `t ≡ 3 (mod 8)`.
+66. **The ray as a quotient** (`ShimuraRayExplicit.lean`; 77813e5).
+    - `LSeries_rayChi_eq`: split `Σ` over even and odd `m` (`tsum_even_add_odd`). `rayChi` vanishes on even `m`,
+      and `χ(2m) = χ(2)χ(m)`.
+    - `LSeries_ray_eq_quotient`: S76's `LSeries_ray_P4Z_eq` with `aLift = heckeEuler …` (`rfl`), and
+      `L(f₂, s) = Σ a(n)n^{−s}` on `Re s > 11`.
+    - `rayQuotientExplicitFormula`: the Dirichlet formula at `u e^{−x/2}`. `bilatFourier_mul_exp` moves its zero side
+      to `û(ρ − 1/2)`. `primeSide_mul_exp_neg_half` multiplies `a` by `m^{−1/2}` and `b` by `m^{1/2}`. Then
+      `primeSide_add'`, `primeSide_neg` and `linear_combination h1 − h2 − hprime` finish.
+
+Done in Lean: items 18–66, named in STRUCTURES 1.79, 1.81, 1.92, 1.98–1.102, 1.106–1.108 and 1.124.
 
 ## S76: braidings are quadratic forms (6 Dec 2026)
 

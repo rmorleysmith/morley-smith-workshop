@@ -3896,6 +3896,37 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     classes of 1.117 and the twists `L(f₂ ⊗ χ_D, 5)` of 1.122 (S75's R2). `g` is not in Kohnen's
     plus space (`b(1) = 12`).
 
+### 1.124 The sign of a twist is the Fricke sign moved by Atkin–Li's matrix: `Λ(f₂ ⊗ ψ, 10 − s) = ψ(−2)Λ(f₂ ⊗ ψ, s)`, so the empty Shimura class `t ≡ 7 (mod 8)` is the class of central zeros, and each ray is the explicit formula of `L(f₂, s)` minus that of `L(s − 4, χ_{−t})` (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/S75/{CuspExplicit, LevelTwoVonMangoldt, LevelTwoExplicit}.lean`
+  (`6de1b31`), `TwistFricke.lean` (`6225173`), `ShimuraRayExplicit.lean` (`77813e5`). Account
+  `docs/ZETA-TATE-CONSOLIDATION.md` §10. Names: `IsCuspCompletion.explicitFormula`, `levelTwoExplicitFormula`,
+  `L_f2_five_pos`, `vm`, `f2_translate_fricke`, `birch_fricke`, `twistF2_apply`, `normalizedFricke_twistF2`,
+  `twistF2_functional_equation`, `chiD_neg_two`, `class_seven_twist_and_ray`, `LSeries_rayChi_eq`,
+  `LSeries_ray_eq_quotient`, `rayQuotientExplicitFormula`, `rayExplicitFormula_chi`.
+- **Statement.**
+  - Weil's explicit formula holds for every completion `Q^{s/2}Γ_ℂ(s + μ)L(s)` of order one with a functional
+    equation and `F(0)F(1) ≠ 0`, with zeros allowed on the edge of the strip. For `f₂` (`μ = 9/2`, `Q = 2`) the
+    inputs come from S73's functional equation, S76's Euler product, and positivity of `f₂` on the imaginary axis,
+    which also gives `L(f₂, 5) > 0`.
+  - If `r ∣ 2uv + 1`, Atkin–Li's matrix gives `f₂(u/r − 1/(2r²z)) = −32r¹⁰z¹⁰f₂(z + v/r)`. Summing against a
+    primitive quadratic `ψ` mod odd `r`, with `u ↦ −(2u)⁻¹` on units, gives the twist the Fricke eigenvalue `−ψ(−2)`.
+    So the root number of `f₂ ⊗ ψ` is `ψ(−2)`. For `ψ = χ_{−t}` it is `−1` exactly when `t ≡ 7 (mod 8)`.
+  - There the central value vanishes, and S76's ray is empty: `b(tm²) = 0` for all `m`.
+  - `Σ_m b(tm²)m^{−s} = b(t)L(f₂, s)/((1 − χ_{−t}(2)2^{4−s})L(s − 4, χ_{−t}))`. Its explicit formula is §10.2's minus
+    the Dirichlet formula at `u(x)e^{−x/2}`. The zeros of `ξ_χ`, moved by `−1/2`, are the ray's poles.
+- **Classical link.** Our links reached Atkin–Li's root number `w(f)χ_D(−N)` for twists (Atkin–Lehner 1970,
+  Atkin–Li 1978; Weil 1967 for twists as averages of translates), and Weil's explicit formula (1952) for a newform
+  and for a quotient of `L`-functions. The class `t ≡ 7 (mod 8)` is Legendre's three-squares condition on the lattice
+  side. Waldspurger's theorem (1981) ties `b(t)²` to `L(f₂ ⊗ χ_{−t}, 5)`; it is not used. No novelty is claimed.
+- **Could parallel.**
+  - 1.114: S73's log-periodic poles of the `r₃` rays on `Re s = 4` are the zeros of the Euler factor at `2` here.
+    The other poles, at the zeros of `L(s − 4, χ_{−t})`, sit on `Re s = 9/2` under GRH, taken as a hypothesis only.
+  - 1.117: each square class `t·□` is a Dirichlet series `L(f₂, s)/L(s − 4, χ_t)`. Here it has an explicit formula,
+    and its sign class is read off `ψ(−2)`.
+  - 1.121: the same Fricke sign `w₂ = −1`, from the lattice there and through Atkin–Li's matrix here.
+  - 1.123: the weight-`11/2` form on `Γ₀(4)` is the input Waldspurger's theorem would take next.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

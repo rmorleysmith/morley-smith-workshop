@@ -24,6 +24,11 @@ work, all on 6 Dec 2026, in `tau-track/TauTrack/S75/` and `Hub/`, with standard 
   `⟨2N⟩ ⊕ ⟨2N⟩` (§6.8). S44's Weil-type curves `y² = x·h(x²)` with `E_i` as the genus-one member (§6.9).
 - **Consolidation** (§7.14). S42's Epstein completion of a class group `L`-function and §7.9's `ξ_χ` are one
   function, and their two functional equations are one: `W(χ) ξ_{χ⁻¹} = ξ_χ` for imaginary quadratic fields.
+- **R2, the level-`2` newform `f₂`** (§10, 7 Dec 2026).
+  - Weil's explicit formula for `L(f₂, s)`, with `L(f₂, 5) > 0`.
+  - The root number `χ_D(−2)` of every odd quadratic twist, from Atkin–Li's matrix. It joins the empty class
+    `t ≡ 7 (mod 8)` of the Shimura rays to vanishing central values.
+  - Each ray as the quotient `L(f₂, s)/L(s − 4, χ_{−t})`, with its explicit formula.
 - **Open** (§8): proposals awaiting the owner's choice.
 
 ## 0. How the claims were checked (6 Dec 2026)
@@ -1259,6 +1264,8 @@ Other near-duplicates met on the way, restated rather than deleted:
    (§7.11). Suggested order: the presentation of `ψ` in (a) first, since it also gives the functional equation in
    S75's own form; then (c) and (e); then (d), shared with item 1; then the 3–4–1 step of (b). The choice is the
    owner's.
+6. R2 (§10.6): the explicit formula for `L(f₂ ⊗ χ_D, s)` itself, which needs `L(f₂ ⊗ χ_D, 11/2) ≠ 0`; the
+   Euler factor at `2` as a term of the ray's formula; Waldspurger, not asked for.
 
 ## 9. Point 3: the singular fibres and `LG(N, 2N)` over every `𝔽_{pⁿ}` (done, 54478ef)
 
@@ -1296,3 +1303,141 @@ Other near-duplicates met on the way, restated rather than deleted:
 
 Classical: the group of nonsingular points of a singular cubic and the bad Euler factors (Silverman *AEC* III.2.5,
 VII.5); Dickson (1901) for the isotropic frames; the Bruhat decomposition (Chevalley, 1955) for the cells of `LG`.
+
+## 10. R2: Weil's explicit formula for `L(f₂, s)`, its twists, and the Shimura rays (7 Dec 2026)
+
+Brief from S76, 7 Dec 2026. The owner had remarked that the ray work offers room to grow. `f₂ = η⁸(z)η⁸(2z)Θ_{D₄}`
+is the newform of level `2` and weight `10` (S73, `LevelTwoNewform`). Its coefficients are S76's `aLift`, with
+`a_p = λ_p` at odd `p` (`Braiding/LevelTwoJoint`). The Shimura rays `Σ_m b(tm²)m^{−s}` of the cube `P₄` are S76's
+(`Braiding/ShimuraRayJoint`). Files in `tau-track/TauTrack/S75/`, standard axioms throughout:
+`RieszWeil` (closed-strip step), `CuspExplicit`, `LevelTwoVonMangoldt`, `LevelTwoExplicit` (6de1b31); `TwistFricke`
+(6225173); `ShimuraRayExplicit` (77813e5).
+
+### 10.1 What exists (listed 7 Dec 2026)
+
+- **Ours.** S73's `frickeCompletedL_f2_ten_sub`: `Λ₂(10 − s) = Λ₂(s)` for `Λ₂(s) = 2^{s/2}(2π)^{−s}Γ(s)L(f₂, s)`.
+  S76's Euler product and ray identity `LSeries_ray_P4Z_eq`, and `cubeSum_P4Z_class_seven`. §7's
+  `ExplicitFormulaFor`, `dirichletExplicitFormula` and the Tate twist `bilatFourier_mul_exp`.
+- **TauCeti, pin 0ebf08ec8a.**
+  - `CuspForm.twist` (`ModularForms/Twist/Basic`) and `Newform.primitiveTwist` (`Newforms/Twist`).
+  - `frickeCompletedL`, with `frickeCompletedL_sub_eq_of_normalizedFrickeOperatorCusp_eq_smul`: a Fricke eigenvalue
+    gives a functional equation.
+  - Atkin–Li's pseudo-eigenvalue of a fixed newform at an exact divisor (`AtkinLehner/PseudoEigenvalue`).
+  - **No Fricke eigenvalue of a twist.** Grep of `fricke|atkin|rootNumber|completedL` in `ModularForms/Twist/*.lean`
+    and `Newforms/Twist.lean` finds only the Atkin–Li citation; `Newforms/QuadraticSelfTwist.lean` has none.
+- **Corpus.** No twisted Fricke identity in weight `10`. Grep of `tau-track/TauTrack` and of morley-smith-formal
+  at origin/main (2aadd4e) for `Atkin.?Li`, `twist.*fricke` and `fricke.*twist` finds only
+  `HeckeCharacters/GaussPsiL`, which is weight one at level `16`.
+- **Mathlib.** `IsPrimitive.fourierTransform_eq_inv_mul_gaussSum` (the twist as a Gauss-sum average of translates);
+  `ZMod.χ₈`.
+
+### 10.2 Stage 1: the explicit formula for `L(f₂, s)` (6de1b31)
+
+`CuspExplicit` proves Weil's explicit formula for every entire `F(s) = Q^{s/2}Γ_ℂ(s + μ)L(s)` from a short list
+of inputs (`IsCuspCompletion μ Q a F`):
+- `F` entire of order one with `F(1 − s) = W F(s)`;
+- `F(1) ≠ 0`, and `F ≠ 0` on `Re s > 1`;
+- `F′/F = (log Q)/2 + Γ_ℂ′/Γ_ℂ(s + μ) − Σ a(n)n^{−s}` there.
+
+No zero-free region on `Re s = 1` is assumed: `RieszWeil` now takes zeros in the closed strip
+(`zeroSide_eq_of_riesz_of_Icc`), and only `F(0)F(1) ≠ 0` is needed for the Riesz kernel. The archimedean kernel is
+`log Q − 2 log 2π + K_{1,μ}(r)`; the constants close by Gauss's series for `ψ(μ) + ψ(μ + 1)`.
+
+`LevelTwoExplicit` checks the inputs for `F2(s) = Λ₂(s + 9/2)`, so `μ = 9/2` and `Q = 2`.
+- **Order one**: Mathlib's strong FE pair for a cusp form. `f₂(it)` decays like `e^{−2πt}`, and the dual kernel is
+  `−f₂(iu/2)/32` by S73's Fricke identity.
+- **Positivity on the imaginary axis**: `f₂(it) = (Re η(it))⁸(Re η(2it))⁸Θ_{D₄}(it) > 0`. S62's positivity lemma
+  then gives `L(f₂, x) > 0` for real `x > 0` (`L_f2_ofReal_pos`). In particular `F2(1) ≠ 0` and **the central
+  value `L(f₂, 5) > 0`** (`L_f2_five_pos`). S73 used this for `analyticRank newformF2 = 0`.
+- **The log-derivative**: `L(f₂, w) = Σ a(n)n^{−w}` on `Re w > 11/2`, by the identity theorem from TauCeti's
+  `Re w > 6`. The Euler product keeps it nonzero there.
+  - `−L′/L = Σ Λ_{f₂}(n)n^{−w}` with `Λ_{f₂} = g ⋆ D_log a` (`LevelTwoVonMangoldt`). Here `g` is the inverse of `a`,
+    with Bell series `1 − a_pX + c_pX²`: `c_2 = 0`, `c_p = p⁹`.
+  - `Λ_{f₂}(p^e) = log p · (α_p^e + β_p^e)`, and `Λ_{f₂}` lives on prime powers.
+  - `|Λ_{f₂}(n)| ≤ log n · (S ⋆ |a|)(n)`, with `S(d²) = d⁹`. This gives absolute convergence on `Re w > 11/2` from
+    the mean-square bound alone; no Ramanujan–Petersson bound is used.
+
+**`levelTwoExplicitFormula`**: for every `u ∈ C²_c(ℝ, ℂ)`,
+`Σ_ρ m_ρ û(ρ) = (1/2π)∫ û(1/2 + ir)K(r) dr − Σ_n Λ_{f₂}(n)n^{−5}(u(log n) + u(−log n))`.
+The sum is over the zeros of `F2`, and there is no polar term. In `ExplicitFormulaFor` form:
+`ExplicitFormulaFor F2 0 (cuspArchSide (9/2) 2) a2 a2`, with `a2(n) = Λ_{f₂}(n)n^{−9/2}`.
+
+### 10.3 Stage 2: the twists `f₂ ⊗ ψ` and their root numbers (6225173)
+
+Let `ψ` be a primitive quadratic character mod odd `r`. `twistF2 ψ` is TauCeti's `CuspForm.twist` of `f₂`, at
+level `2r²`, with coefficients `ψ(n)a(n)` (`coeff_twistF2`).
+
+- **The Atkin–Li step** (`f2_translate_fricke`). If `r ∣ 2uv + 1`, the matrix `((2uv + 1)/r, u; 2v, r)` lies in
+  `Γ₀(2)`. This gives `f₂(u/r − 1/(2r²z)) = −32r¹⁰z¹⁰f₂(z + v/r)`. The factor `−32` is `w₂·2^{k/2}`, with S73's
+  Fricke sign `w₂ = −1` and `k = 10`.
+- **The averaged translate** `H_ψ(τ) = Σ_a ψ(a)f₂(τ + a/r)` (`birch`, `birch_fricke`).
+  `u ↦ −(2u)⁻¹` is an involution of `(ℤ/r)ˣ` (`iota`), and `ψ(−(2u)⁻¹) = ψ(−2)ψ(u)` for quadratic `ψ`. So
+  `H_ψ(W_{2r²}z) = −32r¹⁰z¹⁰ψ(−2)H_ψ(z)`.
+- **The twist is the averaged translate**: `twistF2 ψ = r⁻¹g(ψ)ψ(−1)H_ψ` (`twistF2_apply`), by Mathlib's Fourier
+  transform of a primitive character.
+- **Fricke eigenvalue** `−ψ(−2)` (`normalizedFricke_twistF2`). TauCeti's link to the completed `L`-function then
+  gives **`Λ(f₂ ⊗ ψ, 10 − s) = ψ(−2)Λ(f₂ ⊗ ψ, s)`** (`twistF2_functional_equation`). This is Atkin–Li's root number
+  `w(f)ψ(−N)` at `N = 2`, `w(f) = +1`. When `ψ(−2) = −1` the central value vanishes (`L_twistF2_five_eq_zero`).
+- **Kronecker characters.** `chiD` is TauCeti's `fundamentalDiscriminantCharCast` for a fundamental discriminant
+  `D`. Then `χ_D(−2) = sign(D)χ₈(D)` (`chiD_neg_two`), and `twist_chiD_functional_equation` holds for odd `D`.
+  - For `D = −t` with `t ≡ 3 (mod 4)` squarefree (`isFundamentalDiscr_neg`), `χ_D` agrees with S76's `rayChi t` on
+    odd `m` (`chiD_natCast_eq_rayChi`).
+  - Its root number is `−1` exactly when `t ≡ 7 (mod 8)` (`chiD_neg_two_of_neg`).
+- **`class_seven_twist_and_ray`.** For `t ≡ 7 (mod 8)` squarefree, `L(f₂ ⊗ χ_{−t}, 5) = 0` by the sign, and
+  `b(tm²) = 0` for every `m ≥ 1` by S76's `cubeSum_P4Z_class_seven`. One class of square classes is empty on both
+  sides: on the lattice it is the three-squares theorem, and on the `L`-function side it is the sign. Waldspurger's
+  theorem (1981) relates the two sides, and is not used.
+
+### 10.4 Stage 3: the ray as a quotient of explicit formulas (77813e5)
+
+- `LSeries_rayChi_eq`: S76's `rayChi t` is `χ_{−t}` with its Euler factor at `2` removed. So
+  `L(s, rayChi_t) = (1 − χ_{−t}(2)2^{−s})L(s, χ_{−t})` on `Re s > 1`.
+- **`LSeries_ray_eq_quotient`**: for `t ≡ 3 (mod 4)` squarefree and `Re s > 11`,
+  `Σ_m b(tm²)m^{−s} = b(t)·L(f₂, s) / ((1 − χ_{−t}(2)2^{4−s})·L(s − 4, χ_{−t}))`. Here `L(f₂, s)` is TauCeti's `L`
+  of `f2₁`, joined to S76's Euler product by `aLift_eq_heckeEuler` (`rfl`).
+- **`rayQuotientExplicitFormula`** (any primitive `χ ≠ 1`) and **`rayExplicitFormula_chi`** (`χ = χ_{−t}`). The
+  explicit formula of `L(f₂, s + 9/2)/L(s + 1/2, χ)`, the ray in the unitary variable, is the difference of two of
+  §7's formulas:
+  - *zeros minus poles*: `Σ_{F2(ρ) = 0} m_ρ û(ρ) − Σ_{ξ_χ(ρ) = 0} m_ρ û(ρ − 1/2)`. The zeros of `ξ_χ`, moved by
+    `−1/2`, are the ray's poles;
+  - *archimedean*: `cuspArchSide (9/2) 2 u − dirichletArchSide χ (u e^{−x/2})`;
+  - *primes*: coefficients `Λ_{f₂}(m)m^{−9/2} − χΛ(m)m^{−1/2}` at `u(log m)` and
+    `Λ_{f₂}(m)m^{−9/2} − conj(χΛ(m))m^{1/2}` at `u(−log m)`.
+
+  The proof applies `dirichletExplicitFormula` to `u(x)e^{−x/2}`, the Tate twist of §7.4 by `j = −1/2`. That moves
+  the zeros, the poles and the prime coefficients together (`bilatFourier_mul_exp`). Then it subtracts.
+- **The two kinds of pole.**
+  - The finite Euler factor at `2` vanishes on the line `Re s = 4`. For `t ≡ 3 (mod 8)`, `χ_{−t}(2) = −1` and the
+    points are `4 + πi(2k + 1)/log 2`. These are the log-periodic poles S73 §11 found for the `r₃` rays from the
+    lattice side (STRUCTURES 1.112, 1.114).
+  - The zeros of `L(s − 4, χ_{−t})` lie in `4 < Re s < 5`, and on `Re s = 9/2` under GRH for `χ_{−t}`, taken as a
+    hypothesis only.
+  - For `t ≡ 7 (mod 8)`, `χ_{−t}(2) = +1` and the factor would put a pole at `s = 4`. The ray is identically zero
+    there (§10.3), so nothing is lost.
+
+### 10.5 Stage 4 (Waldspurger), not built
+
+The calibration in l-functions-and-physics Note 10 / DERIVATIONS 10.4 is
+`b(t)² = 54.33364353·t^{9/2}·L(f₂ ⊗ χ_{−t}, 5)` for squarefree `t ≤ 47`, `t ≢ 7 (mod 8)`. It is Waldspurger's
+theorem (1981) for the cube's form of weight `11/2`. That form is now in Lean as a form on `Γ₀(4)` in Shimura's
+sense (S76, `Braiding/HalfIntegralBridge`, `halfIntegralLaw_cubeForm`, 1889710; STRUCTURES 1.123). It is not in
+Kohnen's plus space (`b(1) = 12`), so the plus-space form of the theorem (Kohnen–Zagier 1981) does not apply as
+stated. The vanishing half of the proportionality is §10.3's `class_seven_twist_and_ray`. The rest is the theorem
+itself, which the brief did not ask for.
+
+### 10.6 Open
+
+- The explicit formula for `L(f₂ ⊗ χ_D, s)` itself, in the shape of §10.2. The functional equation is §10.3's. The
+  twisted Euler product is S76's times `χ_D`. Order one comes from the same FE pair. Positivity on the imaginary
+  axis does not survive the twist. So `F(1) ≠ 0`, i.e. `L(f₂ ⊗ χ_D, 11/2) ≠ 0`, needs another argument: the Euler
+  product at the edge, or a numerical certificate.
+- The pole side of §10.4 for the Euler factor at `2`. It is an explicit, finite correction, `log 2` times a Dirac comb
+  in `u`, and is not yet written as a term of `ExplicitFormulaFor`.
+- Waldspurger (§10.5).
+
+Classical: Hecke (1936–37) for the completion and Euler product of a newform; Atkin and Lehner (1970), Atkin and
+Li (1978) for the Fricke eigenvalue of a twist; Weil (1967) for twists as averages of translates and their
+functional equations; Weil (1952) for the explicit formula; Shimura (1973) for the lift and its rays; Waldspurger
+(1981) for central values.
+Our links reached Atkin–Li's root number `w(f)χ_D(−N)` and the class `t ≡ 7 (mod 8)` of the three-squares theorem
+as one statement. No novelty is claimed.
