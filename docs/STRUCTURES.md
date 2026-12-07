@@ -3512,6 +3512,58 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Physics: the harmonic weight is the angular momentum `k` of a lattice state; the Weil
     representation does not see it, the weight does (`n/2 + k`).
 
+### 1.114 Hecke rays and the newform on `ℤ³`: Dirichlet `L`-zeros are poles of a ray; quaternion neighbours are Navier–Stokes symmetries whose average shrinks the cubic anisotropy by `a_p/(p⁴(p + 1))` (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. Files `S73/RayEuler`, `S73/QuaternionNeighbours` and
+  `S73/LatticeSimilitude` (S73-PLAN §11). Calibration `s73_hecke_rays.py`. Main results:
+  - `bell_ray`, `ray_eq`, `LSeries_ray`, `LSeries_ray_one`, `tendsto_norm_rayOne`,
+    `ray_one_shell_series`, `tendsto_norm_rayOne_half`;
+  - `hurwitz_qx_dvd`, `sum_P4_qact_three` … `sum_P4_qact_thirteen`, `sum_P4_qact_nine`,
+    `sum_P4_two_steps`, `sum_neighbours`, `hecke_of_neighbourCount`,
+    `hurwitzRecAt_of_neighbourCount`, `heckeB_of_neighbourCount`;
+  - `isSimilitude_qmat`, `nonlin_push`, `galerkinSolution_push`, `ensemble_energy`,
+    `ensemble_P4_moment`.
+  Named inputs are Hurwitz's recursion (`HurwitzRec`) and Pall's neighbour count
+  (`NeighbourCount`), with `decide +kernel` witnesses.
+- **Statement.**
+  - Along a ray `n₀m²`, Hurwitz's recursion makes `r₃` multiplicative in odd `m`:
+    `∑_{m odd} r₃(n₀m²)m^{−s} = r₃(n₀)(1 − 2^{−s})ζ(s)(1 − 2^{1−s})ζ(s − 1)/L(s, χ_{−n₀})`. The local
+    factor is the virtual Witt vector `[1] + [p] − [χ(p)]`, and `D_log` has its ghost components
+    `1 + pⁱ − χ(p)ⁱ`.
+  - For `n₀ = 1`, at a zero `ρ` of `L(s, χ₄)` where the numerator is nonzero, the continued ray
+    tends to infinity. In the shell variable `n = m²` the pole is at `ρ/2`.
+  - For `n₀ ≡ 3 mod 8` the removed Euler factor `1 + 2^{−s}` adds poles at `πi(2k + 1)/log 2`,
+    half-way along the dyadic line of 1.112 (script).
+  - A quaternion `γ` of norm `p` gives an integer similitude `g`, `gᵀg = p²`. Then
+    `v(x, t) = g u(gᵀx, p²t)` solves the Galerkin–Navier–Stokes system with the same `ν` whenever
+    `u` does, and Hurwitz quaternions also give integral `g`.
+  - Summing a homogeneous `F` over the `8(p + 1)` neighbours is `T(p²)`, given Pall's count:
+    - `F = 1` gives Hurwitz's recursion;
+    - `F = P₄` gives the weight-`11/2` relation `B(p²n) + (−n/p)p⁴B(n) + p⁹B(n/p²) = λ_pB(n)`.
+    The rotation average `λ_p` is the `a_p` of `η(z)⁸η(2z)⁸(2E₂(2z) − E₂(z))` (67 primes, script).
+  - The ensemble of a flow's `8(p + 1)` images has anisotropy factor
+    `λ_p/(p⁴(p + 1)) = 2√p cos θ_p/(p + 1)` (`−13/27` at `p = 3`). Over `j` non-backtracking steps
+    it is `p^{−j/2}(p/(p + 1))(U_j − U_{j−2}/p)(cos θ_p)`, so it leaks at the Ramanujan rate
+    `p^{−1/2}` per step.
+- **Classical link.**
+  - Hurwitz (1907); Venkov (1929) and Pall (1940); Eichler (1955) and Pizer (1980) for Brandt
+    matrices as Hecke operators; Shimura (1973) and Cohen (1975).
+  - Deligne (1974); Lubotzky–Phillips–Sarnak (1986–88) for Hecke operators on `S²` and the tree;
+    Waldspurger and Kohnen–Zagier (1981) `[memory]` for what the newform's twists measure.
+  - Our links: the Navier–Stokes symmetries `x ↦ γxγ̄` are the Hecke correspondences of `θ³`. The
+    anisotropy factor of their ensemble is the eigenvalue of the weight-10 newform, normalised.
+    The rays of `ℤ³` carry the Dirichlet `L`-functions of `ℚ(√−n₀)` in the denominator.
+- **Could parallel.**
+  - *1.113 (S76 §1j)*: modularity of the `P₄` vector in weight `11/2`. Here the same series is
+    reached from the Hecke side.
+  - *GENUS-TWO-GOALS P2* (Kohnen's plus space, Waldspurger): `∑ B(n)qⁿ` is a weight-`11/2`
+    eigenform on `Γ₀(4)` lifting to level 2, a test case for the Waldspurger step there.
+  - *1.112*: the half-shifted poles at `n₀ ≡ 3 mod 8` are the Euler factor at 2 of `χ_{−n₀}`, beside
+    the dyadic factor of the lattice.
+  - Physics: Lubotzky–Phillips–Sarnak used the same quaternion averages to spread points on `S²`
+    optimally, and Sarnak's golden gates use them as gate sets for one qubit `[memory]`. Here they
+    act on a fluid's spectrum.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

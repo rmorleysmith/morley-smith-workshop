@@ -4115,4 +4115,209 @@ STRUCTURES 1.112.
 **Cross-link, not built here.** S76's metaplectic work (STRUCTURES 1.111, main session) treats odd
 rank and `θ(τ)³` under `Mp₂(ℤ)`. That is the modular side of the single pole used above.
 
-**Next.** None proposed in S73; the owner's call.
+**Next.** The owner asked (7 Dec 2026) to try the Dirichlet `L`-functions and the newform's
+eigenvalues before stopping: round 7, §11.
+
+## 11. Round 7: Hecke rays, the newform's eigenvalues, quaternion neighbours (7 Dec 2026)
+
+The owner (7 Dec 2026, relayed by the main session) asked not to stop at §10.5's verdict. He
+asked us to use the Dirichlet `L`-functions and their derivatives, and the eigenvalues of our
+Hecke newform. On the terms: Hecke eigenvalues belong to newforms. Here the newform is the
+weight-10 form of level 2, reached from `θ³` and its cubic harmonic through Shimura's
+correspondence. The Dirichlet `L`-functions `L(s, χ_{−n₀})` enter twice: as the per-ray factors
+of `r₃`, and as the twists `f ⊗ χ_{−n₀}`.
+
+**Picture.**
+- §10 saw only shell totals, and found one pole. A shell `n` is not one object, though. It sits on
+  a ray `n₀m²` (`n₀` with no odd square factor), and along a ray `r₃` is multiplicative, with Euler
+  factor `ζ(s)ζ(s − 1)/L(s, χ_{−n₀})`. So the zeros of the Dirichlet `L`-function are poles of the
+  ray. H1.
+- The degree-four anisotropy of a shell, `B(n) = ∑_{|k|²=n} P₄(k)`, is a Hecke eigenform of weight
+  `11/2`, and its eigenvalues are the `a_p` of the newform `f`. H2.
+- The Hecke operators are geometric. The `p + 1` quaternions of norm `p` (up to units) act on
+  `ℤ³` by rotation-dilations `x ↦ γxγ̄`. These are symmetries of Navier–Stokes on `T³`, and summing
+  over them is `T(p²)`. H3.
+- Averaging over them shrinks the anisotropy by the exact factor `λ_p/(p⁴(p + 1))`, which Deligne
+  bounds by `2√p/(p + 1)`. Over `j` steps of the `(p + 1)`-regular tree the factor is of order
+  `p^{−j/2}`. H4, with the gap stated there.
+
+**Library check (7 Dec 2026).**
+- Used from Mathlib:
+  - `DirichletCharacter.LFunction`, `differentiable_LFunction`, `LFunction_eq_LSeries`,
+    `LSeries_ne_zero_of_one_lt_re`, `LSeries_changeLevel`;
+  - `ZMod.χ₄`, `jacobiSym.at_neg_one`, `riemannZeta`, `differentiableAt_riemannZeta`;
+  - the identity theorem (`AnalyticAt.eventually_eq_zero_or_eventually_ne_zero`,
+    `AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero`);
+  - `LSeries_convolution`, `ArithmeticFunction.IsMultiplicative`, `ℍ[ℤ]`.
+- Used from the corpus:
+  - `CauchyDirichlet/Bell` (`heckePoly`), with the Witt picture of `Hub/LocalFactors` and
+    `Hub/ArithmeticZeta`, read-only;
+  - S73's `LatticeShells` (`r3`, `shell`) and `LatticeGalerkin` / F3 `GalerkinEnergy` (the Galerkin
+    system).
+- S76 §1j (STRUCTURES 1.113, main session) proves that the `P₄` theta vector is modular of weight
+  `11/2`. Round 7 does not repeat that: it proves the Hecke relation from the quaternion
+  neighbours.
+
+### 11.1 H1: rays and their Euler factors (`S73/RayEuler.lean`)
+
+- **Named input.** `HurwitzRec r p`, Hurwitz's recursion
+  `r(p²n) = (p + 1 − (−n/p))r(n) − p r(n/p²)` at an odd prime `p`. For `r₃` this is Hurwitz's
+  theorem (1907). Witnesses:
+  - `hurwitzRecAt_r3_small` (`decide +kernel` on `r₃`) for `p = 3`, `n ≤ 3` and `p = 5`, `n ≤ 2`;
+  - the script (1), for `p ≤ 13` and `p²n ≤ 120000`;
+  - §11.2 derives it from Pall's neighbour count (`hurwitzRecAt_of_neighbourCount`).
+- **One prime.**
+  - `ray_pow`: `r(Np^{2j}) = r(N)·(σ(pʲ) − χσ(pʲ⁻¹))` if `p² ∤ N`.
+  - `bell_ray`: as power series,
+    `(∑ r(Np^{2j})Xʲ)·(1 − (p + 1)X + pX²) = r(N)(1 − χ(p)X)`. This is the local factor
+    `(1 − χ(p)X)/((1 − X)(1 − pX))`: in the Witt language of `Hub/LocalFactors`, the virtual
+    vector `[1] + [p] − [χ(p)]`.
+- **All primes.** `ray_eq`: **`r(n₀m²) = r(n₀)·((σ₁·1_odd) ⋆ (μ·χ))(m)` for every odd `m`.** The
+  proof is strong induction on `m` through `minFac`, using that `rayFactor` is multiplicative.
+- **The `L`-series.** `LSeries_ray`: for `Re s > 2`,
+  **`∑_{m odd} r(n₀m²)m^{−s} = r(n₀)(1 − 2^{−s})ζ(s)(1 − 2^{1−s})ζ(s − 1)/L(s, χ)`**, with
+  `χ = (−n₀/·)` on odd `m` (`LSeries_rayChar_mul_mu`: `L(s, χ)L(s, μχ) = 1`).
+- **Zeros become poles (`n₀ = 1`).**
+  - `rayChar_one_eq`, `LSeries_rayChar_one`: the ray character is `χ₄`, and Mathlib's entire
+    `L(s, χ₄)` continues the denominator.
+  - `LSeries_ray_one`: `rayOne c s = c(1 − 2^{−s})ζ(s)(1 − 2^{1−s})ζ(s − 1)/L(s, χ₄)` is the
+    continuation.
+  - **`tendsto_norm_rayOne`**: at a zero `ρ ≠ 1, 2` of `L(s, χ₄)` where the numerator does not
+    vanish, `‖rayOne c s‖ → ∞` as `s → ρ`. The zeros of `L(s, χ₄)` near `ρ` are isolated by the
+    identity theorem, since `L(2, χ₄) ≠ 0`. Whether the numerator vanishes at `ρ` (a common zero
+    of `ζ` and `L(s, χ₄)`) is a hypothesis.
+  - **The factor 2.** `ray_one_shell_series`: in the shell variable `n = m²` the series is `rayOne`
+    at `2s`. `tendsto_norm_rayOne_half`: the poles sit at `ρ/2`. With a self-similar profile
+    `n^{−α}p(log₄ n)` along the ray they move to `ρ/2 − α + iθ_j`, as in §10.5.
+- **Derivatives.** `D_log = −d/ds` (DICTIONARY §14) turns the ray into its ghost components.
+  - With `a(pᵏ) = r₃(n₀p^{2k})/r₃(n₀)`, Newton's identity `k a(pᵏ) = ∑_{i≤k} g_i a(p^{k−i})` holds
+    with `g_i = 1 + pⁱ − χ(p)ⁱ`, the ghost components of `[1] + [p] − [χ(p)]` (script (2′), exact,
+    133 cases).
+  - So `D_log` of the ray has Dirichlet coefficients `Λ(pⁱ)g_i`. A zero of `L(s, χ)` of order `m`
+    is a simple pole of `D_log` of the ray with residue `m`.
+- **The dyadic factor, again.** For `n₀ ≡ 3 mod 8` the ray character is `χ_{−n₀}` with its value
+  `χ_{−n₀}(2) = −1` removed, so `L(s, χ) = (1 + 2^{−s})L(s, χ_{−n₀})`.
+  - The ray then has poles on `Re s = 0` at `s = πi(2k + 1)/log 2`, where the numerator is
+    nonzero.
+  - In the shell variable these are `πi(k + ½)/log 2`, half-way between the points of §10.5's
+    dyadic line `(πi/log 2)ℤ`.
+  - Script (8), `n₀ = 3`: `|1 + 2^{−s}| < 10⁻³⁰` there, and `ε|F(s_k + ε)|` settles at `9.33108`
+    (`k = 0`) and `19.5079` (`k = 1`), which is `|N(s_k)|/(log 2·|L(s_k, χ_{−3})|)`.
+  - For `n₀ ≡ 1, 2 mod 4` the character already vanishes at `2`. For `n₀ ≡ 7 mod 8` the ray is
+    empty (Legendre).
+  - On the full ray (`m` even allowed) `r₃(4n) = r₃(n)` gives the factor `(1 − 2^{−s})^{−1}`, which
+    cancels the numerator's `1 − 2^{−s}`. This is not in Lean.
+- Script (2): the ray law holds on 326 rays `n₀ < 400` up to `n₀m² ≤ 120000`. Script (7): at
+  `s = 5` the partial sums match the formula to 7–8 digits.
+
+### 11.2 H2: the anisotropy is the newform (`S73/QuaternionNeighbours.lean`)
+
+- `qact γ x = γxγ̄` (`qact_eq_conj` in `ℍ[ℤ]`), with the integer matrix `g(γ)`:
+  - `dot_qact`: `gx · gy = N(γ)² x · y`;
+  - `hurwitz_qx_dvd` (and `qy`, `qz`): for a Hurwitz quaternion `γ = (A + Bi + Cj + Dk)/2`,
+    `A, B, C, D` odd, the matrix `g(A, B, C, D)` is divisible by 4, so `γxγ̄ = g(A, B, C, D)x/4` is
+    still integral.
+- `lipschitz p`, `card_lipschitz`: `8(p + 1)` quaternions of norm `p = 3, 5, 7, 11, 13`.
+- **The rotation averages.** `sum_P4_qact_three` … `sum_P4_qact_thirteen`:
+  **`∑_{N(γ)=p} P₄(γxγ̄) = 8λ_p P₄(x)`**, with `λ_p = −156, 870, −952, −56148, 178094`. The proofs
+  are ring identities over the explicit lists. `ramanujan_small`: `λ_p² < 4p⁹` for these `p`.
+- **Pall's count (named input).** `NeighbourCount p n χ`: a point `y` of the shell `p²n` equals
+  `γxγ̄` for exactly `8(1 + χ[p ∣ y] + p[p² ∣ y])` pairs. `decide +kernel` witnesses cover
+  `(p, n) = (3, 1), (3, 2), (3, 3), (5, 1), (5, 2)`; script (3) covers `p = 3, 5, 7` and
+  `n < 40`.
+- **From neighbours to Hecke.**
+  - `sum_neighbours`: `∑_{|x|²=n} ∑_γ F(γxγ̄) = 8(S_F(p²n) + χ·[p-part] + p·[p²-part])`.
+  - `sum_shell_dvdAll`: the `p`- and `p²`-divisible parts are lower shells, by `y = c·y′`.
+  - `hecke_of_neighbourCount`: for `F` homogeneous of degree `d`, the sum is
+    `8(S_F(p²n) + χp^d S_F(n) + p^{1+2d}S_F(n/p²))`.
+  - With `F = 1`: `hurwitzRecAt_of_neighbourCount`, Hurwitz's recursion, which feeds H1.
+  - With `F = P₄` (`d = 4`): **`heckeB_of_neighbourCount`**,
+    `B(p²n) + (−n/p)p⁴B(n) + p⁹B(n/p²) = λ_p B(n)`. `hecke_three_one` is the instance at `(3, 1)`.
+- **The newform.** Script (5): the relation holds for the 67 odd primes `p ≤ 337`, and
+  `λ_p = a_p` of `f = η(z)⁸η(2z)⁸(2E₂(2z) − E₂(z)) = q + 16q² − 156q³ + …`, the newform spanning
+  `S₁₀(Γ₀(2))`. `λ_p² < 4p⁹` throughout (Deligne).
+- **Two steps.** `sum_P4_qact_nine`: the 104 quaternions of norm 9 average `P₄` by `λ₃² − 3⁹`,
+  the Hecke relation `a(p²) = a(p)² − p⁹`. `sum_P4_two_steps`: pairs of norm-3 steps give
+  `(8λ₃)²`.
+- Waldspurger's formula (`b(D)² ∝ L(f ⊗ χ_{−D}, 5)·D^{9/2}` up to local factors `[memory]`) was not
+  computed. The local factor at 2 for this level-2 form is not settled here.
+
+### 11.3 H3: rotation-dilations are symmetries of Navier–Stokes (`S73/LatticeSimilitude.lean`)
+
+- `IsSimilitude M c` (`MᵀM = c·1`); `isSimilitude_qmat`: the quaternion matrices, `c = N(γ)²`.
+- `dot_gV`, `ksq_gW` (`|gk|² = c|k|²`), `leray_gW` (`P_{gk}(gw) = gP_k w`), `nonlin_push`
+  (**`B_{gk}(v) = c·gB_k(u)`**), `galerkinField_push`.
+- **`galerkinSolution_push`**: if `U` solves the Galerkin system on `S` with viscosity `ν`, then
+  `V(t) = push g (U(ct))` solves it on `gS` with the same `ν`. In physical space this is
+  `v(x, t) = g u(gᵀx, ct)`: the scaling `λu(λx, λ²t)`, a rotation, and the isogeny `gᵀ` of `T³`.
+- `norm_push_sq`: `|gv|² = c|v|²`.
+- **The tree.** Primitive Lipschitz quaternions of norm `pʲ` number `8(p + 1)p^{j−1}` (script (6)),
+  the non-backtracking walks of length `j` on the `(p + 1)`-regular tree. Summing over a vertex's
+  neighbours is `T(p²)` on `θ³` (§11.2). This is the Eichler–Pizer picture of Brandt matrices as
+  Hecke operators, for the Hurwitz order, whose class number is one `[memory]`.
+
+### 11.4 H4: the toy conjecture, made precise
+
+**What is exact.**
+- `ensemble_energy`, `ensemble_P4_moment` (`p = 3`): the `8(p + 1)` images of one Galerkin field
+  under the norm-`p` quaternions have total energy `8(p + 1)p²E` and total cubic moment
+  `8λ_p p²A₄`, where `A₄ = ∑_k |û_k|²P₄(k)`.
+- So the normalised anisotropy `A₄/(|k|⁴E)` of the ensemble is the original one times
+  **`λ_p/(p⁴(p + 1)) = 2√p cos θ_p/(p + 1)`**, with `a_p = 2p^{9/2}cos θ_p`. Values, script (9):
+  - `−13/27 ≈ −0.4815` at `p = 3` (bound `0.8660`);
+  - `0.2320` at `p = 5`, `−0.0496` at `p = 7`, `−0.3196` at `p = 11`, `0.4454` at `p = 13`.
+  Deligne's bound gives `|factor| ≤ 2√p/(p + 1) < 1` for every `p`.
+- **Per-step leakage along the tree.** Over `j` non-backtracking steps the factor is
+  **`c_j = p^{−j/2}·(p/(p + 1))·(U_j − U_{j−2}/p)(cos θ_p)`**, with `U_j` the Chebyshev polynomials
+  of the second kind.
+  - Exact by sympy for `p = 3`, `j ≤ 3` and `p = 5`, `j ≤ 2`, and in Lean at `p = 3`, `j = 2`.
+  - It follows from the Hecke recursion `L(p^{j+1}) = λ_p L(pʲ) − p⁹L(p^{j−1})` and the removal of
+    backtracking, `L_prim(pʲ) = L(pʲ) − p⁸L(p^{j−2})`.
+  - So `|c_j| ≤ (j + 1)p^{−j/2}`. The anisotropy of the ensemble leaks at the rate `p^{−1/2}` per
+    step: the Ramanujan rate of the tree. The first step alone gives at most `2√p/(p + 1)`.
+
+**Toy conjecture.** For an ensemble of Galerkin flows closed under the neighbour maps (a
+Hecke-invariant ensemble), the cubic anisotropy at scale `pʲ` decays like `p^{−j/2}`, with the
+phases `jθ_p` of the newform.
+
+**The gap, stated.**
+- A single solution is not an ensemble. The images `push g U` are different solutions on
+  different lattice sets, not parts of one flow, and the dynamics choose one branch at each step.
+- A flow's cascade is not shown to be a walk on the tree. A blow-up would need exactly the
+  coherence between branches that averaging removes.
+- So the conjecture is about Hecke-equivariant ensembles, and what it says about a single flow is
+  open.
+
+### 11.5 Not formalised; links
+
+**Not formalised.**
+- Pall's count for all `n`. It needs the arithmetic of the Hurwitz order: factorisation up to
+  units, and the count of lifts.
+- Hurwitz's recursion for `r₃` at every prime: a named input, with witnesses.
+- The identification of `λ_p` with the newform's `a_p` (script) and Deligne's bound beyond
+  `p ≤ 13`.
+- Waldspurger's formula, and the twisted central values `L(f ⊗ χ_{−n₀}, 5)`.
+- The full-ray cancellation of `1 − 2^{−s}`. The pole theorem for rays other than `n₀ = 1`. The
+  ghost-component identity of `D_log` (script only).
+- The toy conjecture.
+
+**Links to classical results.**
+- Hurwitz (1907) for `r₃(p²n)`; Venkov (1929) and Pall (1940) for the quaternion proof and the
+  neighbour counts; Hurwitz (1896, 1919) for the order.
+- Eichler (1955) and Pizer (1980) for Brandt matrices as Hecke operators; Shimura (1973) and Cohen
+  (1975) for `θ³` and its harmonic twist in half-integral weight.
+- Kohnen–Zagier (1981) and Waldspurger (1981) for the central values `[memory]`; Deligne (1974) for
+  `|a_p| ≤ 2p^{9/2}`; Lubotzky–Phillips–Sarnak (1986–88) for the Hecke operators on `S²` and the
+  rate `√p` on the tree; Ihara for the non-backtracking count.
+
+Our links reached these. The anisotropy factor of an ensemble under the Navier–Stokes
+symmetries `x ↦ γxγ̄` is the eigenvalue of the weight-10 newform divided by `p⁴(p + 1)`. The ray
+of a lattice shell has the Dirichlet `L`-function as its denominator, so its zeros are poles in
+the shell variable at `ρ/2`. For `n₀ ≡ 3 mod 8` the removed Euler factor at 2 puts poles half-way
+along §10.5's dyadic line. STRUCTURES 1.114.
+
+**Next (proposals, not agreed).**
+- (a) Pall's count in Lean from the Hurwitz order, which turns the named input into a theorem.
+- (b) Waldspurger at odd `D`, with the local factor at 2 settled numerically first.
+- (c) A Galerkin experiment: follow one flow's cubic moment across shells `pʲn₀`, and compare it
+  with the ensemble rate `c_j`. This tests how far a single branch departs from the average.
