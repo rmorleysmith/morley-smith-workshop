@@ -5,7 +5,7 @@ The owner chose braidings as the next stage on 6 Dec 2026, after the review of t
 roadmap row. The plan's hypothesis (H2) is that braidings are quadratic forms, with the parity
 first.
 
-- Code: `tau-track/TauTrack/Braiding/`, thirty-five files, standard axioms only. One of them,
+- Code: `tau-track/TauTrack/Braiding/`, thirty-six files, standard axioms only. One of them,
   `PaperLibWeilOperator.lean`, is PaperLib's text (Apache 2.0, §1c).
 - Outlines: PROOF-OUTLINES "S76".
 - Key facts: STRUCTURES 1.84 (braidings are quadratic forms), 1.85 (Milgram's signature is the
@@ -940,7 +940,77 @@ pairs with any form for `ρ_{A(−1)}`.
 Not done: the gluing `⟨2N⟩ ⊕ ⟨−2N⟩ ⊂ U` on the lattice side (§6 item 4, transport of
 `A_M ≅ H^⊥/H`); the hermitian form of the duality (`ρ_{A(−1)} = conj ρ_A`, which with unitarity
 gives `diagPair_weilRep` again); lattice index `L` in place of `⟨2N⟩`, where the theta vector of §1d
-carries `S` and `T` at `z = 0` but the `z`-dependence is not in Lean.
+carries `S` and `T` at `z = 0` but the `z`-dependence is not in Lean (done in §1r).
+
+## 1r. Jacobi forms of lattice index (`LatticeJacobi`, 7 Dec 2026)
+
+The owner's choice after §1q ("lattice index first"). §1q left one item: replace `⟨2N⟩` by a lattice
+`L` of any rank, with the elliptic variable `z` in `E ⊗ ℂ`, encoded as `E × E` (`z = z₁ + iz₂`),
+where §1d had the theta vector only at `z = 0`. The quadratic form extends complex-bilinearly:
+`⟨x, z⟩ = ⟪x, z₁⟫ + i⟪x, z₂⟫` and `q(z) = ⟨z, z⟩/2`. Commit `99e2b7f`.
+
+| Lean name | Statement |
+|---|---|
+| `cinner`, `csmul`, `cq`, `eq_tau_mul_sub`, `cq_tau_mul_sub` | the complexified pairing, scalars and form; every `z` is `τw − a` with `a, w ∈ E` when `Im τ ≠ 0` |
+| `jterm`, `jtheta`, `jtheta_zero`, `summable_jterm` | `θ_{v+L}(τ, z) = Σ_{ℓ∈L} e(‖v + ℓ‖²τ/2 + ⟨v + ℓ, z⟩)`; at `z = 0` TauCeti's `thetaCoset` |
+| `modGauss`, `fourier_modGauss` | the modulated Gaussian `exp(−b‖y‖² + 2πi⟪w, y⟫)` is a Schwartz function, with Mathlib's Fourier transform |
+| `jtheta_S_smul` | **`θ_{v+L}(−1/τ, z/τ) = (covol L)⁻¹(−iτ)^{n/2} e(q(z)/τ) Σ_{m∈L^∨} e(−⟪v, m⟫) e(‖m‖²τ/2 + ⟨m, z⟩)`** (Poisson) |
+| `jthetaClass`, `tsum_jterm_fiber`, `tsum_pairingChar_mul_jterm` | coset classes `γ ∈ L^∨/L`, and the dual sum split into cosets |
+| `jtheta_elliptic`, `jthetaClass_elliptic` | **`θ_{γ+L}(τ, z + τℓ + n) = e(−‖ℓ‖²τ/2 − ⟨ℓ, z⟩)θ_{γ+L}(τ, z)`** for `ℓ, n ∈ L`, `L` integral |
+| `jthetaVec`, `jthetaVec_zero`, `jthetaVec_one_vadd` | the vector `(θ_{γ+L}(τ, z))_γ` for even `L`; at `z = 0` §1d's `thetaVec`; `T` acts by `weilT` |
+| `jthetaVec_S_smul_cpow`, `jthetaVec_S_smul_mp` | **`Θ(−1/τ, z/τ) = (−iτ)^{n/2} e(q(z)/τ) S Θ(τ, z)`**, and with `√τ` and `weilSMp` |
+| `jthetaVec_s`, `jthetaVec_t` | the same as the metaplectic Weil representation `ρ_L(s)`, `ρ_L(t)` (TauCeti's `weilRep`) |
+| `jacobiPair`, `jacobiPair_elliptic`, `jacobiPair_T`, `jacobiPair_S` | **`φ = Σ_γ θ_{γ+L}F_γ` with `F` invariant in weight `b/2` for `ρ_{L(−1)}` has the Jacobi laws of weight `(n + b)/2` and index `L`** (§1q's `diagPair_weilRep`) |
+| `mslash_jacobiPair_zero` | `φ(τ, 0)` is a scalar form of weight `(n + b)/2` for `Mp₂(ℤ)` |
+| `jtheta_csmul_real` | **on the line `z = wv` the theta function is the corpus's `Siegel.jacobiThetaL L τ w v`** (`ThetaCoupled.lean`) |
+| `summable_cexp_lineExpMap`, `differentiableAt_jacobiThetaL` | `ϑ_L(τ; w, v)` converges and is holomorphic in `(τ, w)` on `ℍ × ℂ` (Mathlib's `hasFDerivAt_tsum_of_isPreconnected`) |
+| `lineIndex`, `lineIndex_spec`, `lineCoef` | for even `L` and `α ∈ L`: `‖u‖² = 2n`, `⟪u, α⟫ = r` exactly (polarisation); `c(n, r) = #{u : ‖u‖² = 2n, ⟪u, α⟫ = r}` |
+| `hasSum_jacobiThetaL_line`, `sq_le_of_lineCoef_ne_zero` | **`ϑ_L(τ; w, α) = Σ c(n, r)qⁿζʳ` with `c(n, r) = 0` unless `r² ≤ 4nm`**, `‖α‖² = 2m` (Cauchy–Schwarz) |
+| `jtheta_S_smul_of_isUnimodular`, `jtheta_T_of_isEven` | for even unimodular `L` the vector is a scalar: `θ_L(−1/τ, z/τ) = (−iτ)^{n/2}e(q(z)/τ)θ_L(τ, z)` |
+| `e8`, `isEven_e8`, `isUnimodular_e8`, `e8Theta_zero` | TauCeti's real model of `E₈`; **`θ_{E₈}(τ, 0) = E₄(τ)`** |
+| `e8Theta_S`, `e8Theta_T`, `e8Theta_elliptic` | **`θ_{E₈}(τ, z)` has weight 4 and lattice index `E₈`**: `θ(−1/τ, z/τ) = τ⁴e(q(z)/τ)θ(τ, z)` |
+| `exists_root_e8` | `E₈` has a root (`‖α‖² = 2`) |
+| `e8Line`, `e8Line_S`, `e8Line_T`, `e8Line_elliptic`, `e8Line_modular` | the line `θ_{E₈}(τ, wα)` has the full `SL₂(ℤ)` Jacobi law of weight 4 and index `‖α‖²/2` (corpus `modular_of_S_T`) |
+| `e8LineJacobi` | **the line is a corpus `Siegel.JacobiForm 4 m`**: all five fields |
+| `lineCoef_e8_root` | for a root, `#{u ∈ E₈ : ‖u‖² = 2n, ⟪u, α⟫ = r}` depends only on `4n − r²` (corpus `jc_indexOneC`) |
+
+The proof of the `S`-law, in one line: write `z = τw − a`; the summand at `−1/τ` is the translate
+by `a` of `exp(πiσ‖y‖² + 2πi⟪w, y⟫)`, a Schwartz function with Fourier transform
+`(−iτ)^{n/2} exp(−πiτ‖w − m‖²)`; TauCeti's Poisson formula over `L` and `L^∨` gives the dual sum,
+and the leftover phase is `e(q(z)/τ)` (`cq_tau_mul_sub`). The vector law then needs only the coset
+splitting of TauCeti's `z = 0` proof, with the elliptic term carried along. The root line's
+expansion groups the terms by `(‖u‖²/2, ⟪u, α⟫)` (Mathlib's `HasSum.tsum_fiberwise`); each fibre
+lies in a norm shell, which is finite (TauCeti's `finite_shell`).
+
+The reading. The elliptic variable lives in the complexified space `E ⊗ ℂ`, and `θ_L(τ, ·)` is a
+theta function on the abelian variety `(E ⊗ ℂ)/(L + τL)`, polarised by the form of `L`: the
+elliptic law is the factor of automorphy of that line bundle, and the index is the
+polarisation. The `S`-law is Fourier duality between `L` and `L^∨`, so the discriminant module
+`L^∨/L` decides everything: when it is trivial (`E₈`), the vector of §1d collapses to one function,
+and `θ_{E₈}(τ, z)` is a Jacobi form by itself. Restriction to a line `ℂα` pulls the index back
+from the form of `L` to the number `‖α‖²/2`; for a root this is index `1`, weight `4`, the classical
+`E_{4,1}`. Under that restriction, the elliptic law for `ℓ = lα` is the translation `u ↦ u + lα`
+of the lattice, `(n, r) ↦ (n + rl + l², r + 2l)` on coefficients, and its orbits are the classes
+of `4n − r²` (the corpus's index-one theory). The pairing `jacobiPair` is §1q's condensation with
+`L` in place of `⟨2N⟩`: a vector-valued form for `ρ_{L(−1)}` paired with the theta vector of `L`.
+
+Classical links our route reached (no novelty claimed): the `S`-law of the lattice theta function
+with an elliptic variable (Eichler and Zagier 1985, §5 for rank one; Borcherds 1998, Theorem 4.1
+`[memory]`; Gritsenko 2018, Jacobi forms of lattice index `[memory]`); `θ_{E₈}(τ, z)` as the
+weight-4 Jacobi form of index `E₈` (the standard example in Gritsenko's and Sakai's work on
+`W(E₈)`-invariant Jacobi forms `[memory]`); the root line as `E_{4,1}` (Eichler and Zagier 1985,
+§2 and §7 `[memory]`; not identified in Lean).
+
+Not done:
+- holomorphy of `θ_L(τ, z)` in all of `z ∈ E ⊗ ℂ` (proved on every complex line, through
+  `jacobiThetaL`);
+- a structure for Jacobi forms of lattice index (the corpus's `JacobiForm k m` is scalar index);
+  §1r states the laws, not a type;
+- the identification `e8LineJacobi = E_{4,1}` for a root (needs `dim J_{4,1} = 1`, that is
+  `J_{4,1} ↪ M₄ ⊕ S₆`; the corpus's `JacobiDimBound` covers cusp forms only);
+- the equality of the 240 root lines (the Weyl group is transitive on roots);
+- non-unimodular examples of `jacobiPair` (`D₈`, `A₂`) with explicit vector-valued `F`;
+- the lattice gluing `⟨2N⟩ ⊕ ⟨−2N⟩ ⊂ U` (§1q, still open).
 
 ## 2. The table for `ℤ/2`
 
@@ -1148,6 +1218,14 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
   the theta decomposition read as a pairing of dual vector-valued forms (Eichler and Zagier 1985,
   Theorem 5.1). Our links reach them through §1e's condensation along the diagonal Lagrangian of
   `A ⊕ A(−1)`, with the presented `Mp₂(ℤ)` (§1i) and the corpus's `sum_thetaIndex_S`.
+- **`jtheta_S_smul`, `jthetaVec_s`, `e8Theta_S`, `e8LineJacobi`.** The transformation law of the
+  theta function of a lattice with an elliptic variable (Eichler and Zagier 1985, §5, in rank one;
+  Borcherds 1998, Theorem 4.1 `[memory]`), Jacobi forms of lattice index (Gritsenko 2018
+  `[memory]`), `θ_{E₈}(τ, z)` as a Jacobi form of weight 4 and index `E₈`, and its restriction to a
+  root line as a Jacobi form of weight 4 and index 1 (classically `E_{4,1}`, Eichler and Zagier
+  1985 `[memory]`; the identification is not in Lean). Our links reach them through Poisson
+  summation of a modulated Gaussian (Mathlib's Fourier transform, TauCeti's Poisson formula), the
+  coset splitting of §1d, §1q's pairing, and the corpus's `jacobiThetaL` and `JacobiForm`.
 
 ## 5. What the libraries had, and what this adds
 
@@ -1391,6 +1469,23 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   generators, not ported; `diagPair_weilRep`, `mslash_pair` and the Jacobi `S`-law through the
   pairing are not in the libraries listed.
 
+- **§1r, lattice index (listed 7 Dec 2026).** Octo (`--scope everything`; "Jacobi form of lattice
+  index theta function transformation", "theta function of a lattice with elliptic variable S
+  transformation", "E8 lattice Jacobi theta function weight 4", "Eisenstein Jacobi form E_{4,1}")
+  returns Mathlib's `jacobiTheta_S_smul`, `jacobiTheta_T_sq_smul`, `jacobiTheta₂` and `E₄` only.
+  TauCeti (pin `0ebf08ec8a`): `grep -rln "JacobiForm|LatticeIndex|ellipticVariable"` finds only
+  `Geometry/Manifold/Riemannian/Cone/JacobiForm/` (Jacobi fields, unrelated); its lattice theta
+  functions (`ZLattice.thetaCoset`, `thetaCoset_S_smul`) have no elliptic variable. `TauTrack/`:
+  `Siegel/` has scalar-index Jacobi forms (`JacobiForm`, `jacobiThetaL` with elliptic laws only,
+  `JacobiIndexOne`, `JacobiDimBound` for cusp forms, `PhiTwelveForm`) and no `S`-law of
+  `jacobiThetaL` and no `E_{4,1}`. `morley-smith-formal` at `origin/main` (`git grep`): the same
+  `Siegel/` files and theta series without an elliptic variable. PaperLib
+  (`google-deepmind/formal-papers`, `JacobiForms/`: eleven files): `IndexThetaSeries.lean` has the
+  unary index-`m` theta series with elliptic and `T` laws, the heat equation and a unitary DFT
+  matrix, no `S`-law; `ThetaDecomposition.lean` has Eichler–Zagier Theorem 5.1 on Fourier
+  expansions; no lattice index and no `E₈`. So `jtheta_S_smul`, the vector laws with `z`, the
+  pairing in lattice index, `θ_{E₈}(τ, z)` and `e8LineJacobi` are not in the libraries listed.
+
 ## 6. Open
 
 1. **Even order in general.** Cyclic groups are done (§1b, `cyclicBraiding_quadForm`). Still
@@ -1413,7 +1508,10 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
      `mslash_eq_slashSL`; odd weight on `Γ₀(4)` for `2`-torsion modules is §1o's
      `halfIntegralLaw_of_mslash`; for `ρ(t)⁴ ≠ 1` the plus space at level `4N` is §1p, through
      theta components). The pairing `Σ_μ F_μθ_μ` is the condensation of `⟨2N⟩ ⊕ ⟨−2N⟩` along its
-     diagonal Lagrangian (§1q); open there: the lattice gluing into `U`. The
+     diagonal Lagrangian (§1q); open there: the lattice gluing into `U`. Lattice index is done
+     (§1r: the `z`-theta vector of any even `L` with `S`, `T` and elliptic laws, `θ_{E₈}(τ, z)` of
+     weight 4 and index `E₈`, the root line a corpus `JacobiForm 4 1`); open there: the
+     identification with `E_{4,1}` and a lattice-index Jacobi form type. The
      scalar `Γ₀(2)` form of the Shimura lift and the newform identification are done (§1m, with
      S73's 1.118), and so is its Fricke involution on the theta side (§1n, with S73's 1.120);
    - genus `g`: `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3; PaperLib's `prodTensorEquiv`);

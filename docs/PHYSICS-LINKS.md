@@ -916,6 +916,18 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
 - **Later.** The same count for the eta products of `M₂₄` cycle shapes (B2): each has integer order at `∞` because
   the cycle shape is a partition of 24.
 
+### B5. `θ_{E₈}(τ, z)` as a flavoured character (S76 §1r)
+
+- **Mathematics** (`[Lean]`, `TauTrack/Braiding/LatticeJacobi.lean`). `θ_{E₈}(τ, z)`, with `z` in
+  `E₈ ⊗ ℂ`, satisfies `θ(−1/τ, z/τ) = τ⁴e(q(z)/τ)θ(τ, z)` and the elliptic law of index `E₈`, and
+  `θ(τ, 0) = E₄`. On the line through a root it is a Jacobi form of weight 4 and index 1.
+- **Physics** (`[memory]`). `θ_{E₈}(τ, z)/η⁸` is the character of the `E₈` current algebra at
+  level one (one `E₈` factor of the heterotic string, B1), with `z` the fugacity for the Cartan
+  charges; the lattice index is the level, and the factor `e(q(z)/τ)` under `S` is the anomaly of
+  the flavour symmetry. Restriction to a root line keeps one `SU(2)` charge.
+- **Later.** The same reading for the vector-valued pairing of a non-unimodular `L` (characters
+  of a level-one theory with discriminant group `L^∨/L` as its anyons, as in S76 §1q).
+
 ## Where these go
 
 Nothing here is public. When the owner chooses, the L-function entries (B) fit the public `l-functions-and-physics`

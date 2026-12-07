@@ -3998,6 +3998,51 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - `mslash_pair` holds for every `A`: lattice index `L` (Jacobi forms of lattice index) needs only
     the `z`-dependent theta vector of `L` (1.90 has it at `z = 0`).
 
+### 1.127 A Jacobi form of lattice index is the theta vector with an elliptic variable: Poisson summation of a modulated Gaussian gives `Θ(−1/τ, z/τ) = (√τ)^n e(q(z)/τ) ρ_L(s)Θ(τ, z)`, so for unimodular `L` the theta function is itself a Jacobi form (`E₈`: weight 4, index `E₈`, `θ(τ, 0) = E₄`), and restriction to the line through `α` has index `‖α‖²/2` (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/LatticeJacobi.lean` (`99e2b7f`). Account
+  `docs/S76-BRAIDINGS.md` §1r. Names: `jtheta_S_smul`, `jtheta_elliptic`, `jthetaVec_s`,
+  `jthetaVec_t`, `jacobiPair_S`, `jacobiPair_T`, `mslash_jacobiPair_zero`, `jtheta_csmul_real`,
+  `differentiableAt_jacobiThetaL`, `hasSum_jacobiThetaL_line`, `sq_le_of_lineCoef_ne_zero`,
+  `jtheta_S_smul_of_isUnimodular`, `e8Theta_zero`, `e8Theta_S`, `e8Theta_elliptic`,
+  `exists_root_e8`, `e8Line_modular`, `e8LineJacobi`, `lineCoef_e8_root`.
+- **Statement.**
+  - For a lattice `L` in `E` of rank `n` and `z ∈ E ⊗ ℂ`, with `⟨x, z⟩` and `q(z) = ⟨z, z⟩/2`
+    extended complex-bilinearly:
+    `θ_{v+L}(−1/τ, z/τ) = (covol L)⁻¹(−iτ)^{n/2}e(q(z)/τ) Σ_{m ∈ L^∨} e(−⟪v, m⟫)
+    e(‖m‖²τ/2 + ⟨m, z⟩)`.
+  - For integral `L`: `θ_{γ+L}(τ, z + τℓ + n) = e(−‖ℓ‖²τ/2 − ⟨ℓ, z⟩)θ_{γ+L}(τ, z)`, `ℓ, n ∈ L`.
+  - For even `L` the vector `Θ = (θ_{γ+L})_{γ ∈ L^∨/L}` moves by the metaplectic Weil
+    representation of the discriminant module under `s` and `t`, with the factor `e(q(z)/τ)`;
+    pairing with a form `F` of weight `b/2` for `ρ_{L(−1)}` gives the Jacobi laws of weight
+    `(n + b)/2` and index `L`, and a scalar modular form at `z = 0`.
+  - For even unimodular `L`, `θ_L(τ, z)` is a Jacobi form of weight `n/2` and index `L`; for
+    `E₈`, `θ_{E₈}(τ, 0) = E₄`.
+  - For even `L` and `α ∈ L` with `‖α‖² = 2m`, the line `ϑ_L(τ; w, α)` is holomorphic on
+    `ℍ × ℂ` with expansion `Σ c(n, r)qⁿζʳ`, `c(n, r) = #{u : ‖u‖² = 2n, ⟪u, α⟫ = r}`, supported on
+    `r² ≤ 4nm`. For `E₈` it is a corpus `JacobiForm 4 m`; for a root (`m = 1`), `c(n, r)`
+    depends only on `4n − r²`.
+- **Classical link.** Our links reached the theta transformation with an elliptic variable
+  (Eichler and Zagier 1985, §5; Borcherds 1998, Theorem 4.1 `[memory]`), Jacobi forms of lattice
+  index (Gritsenko 2018 `[memory]`), `θ_{E₈}(τ, z)` as the basic `W(E₈)`-invariant Jacobi form of
+  weight 4 (Sakai 2017, Wang 2021 `[memory]`), and `E_{4,1}` as the root line (Eichler and Zagier
+  1985 `[memory]`; not identified in Lean). The route is Mathlib's Fourier transform of a Gaussian
+  with a linear phase, TauCeti's Poisson formula and coset splitting (1.90 at `z = 0`), 1.126's
+  pairing, and the corpus's `jacobiThetaL` and `JacobiForm`. PaperLib has the unary index-`m`
+  theta series without an `S`-law and no lattice index. No novelty is claimed.
+- **Could parallel.**
+  - `θ_L(τ, ·)` is a theta function on the abelian variety `(E ⊗ ℂ)/(L + τL)` polarised by the
+    form of `L`: the index is the polarisation, and the elliptic law its factor of automorphy.
+    The Hodge strands (S43–S51) see the same abelian varieties: for `L = E₈` the torus is
+    `E_τ ⊗ E₈ ≅ E_τ⁸`, polarised by the `E₈` form.
+  - The discriminant module decides the vector: trivial for `E₈` (one function), `ℤ/2N` for
+    `⟨2N⟩` (1.126). Gluing `L` to a unimodular lattice collapses the vector (1.94); restriction to
+    a sublattice `M ⊂ L` pulls the index back from `L` to `M`, and to a line it gives scalar
+    index.
+  - Physics `[memory]`: `θ_{E₈}(τ, z)/η⁸` is the character of the `E₈` current algebra at level
+    one with fugacity `z` in the Cartan algebra; the lattice index is the level. Kept in
+    `PHYSICS-LINKS.md`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

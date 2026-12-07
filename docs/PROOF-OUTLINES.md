@@ -10030,9 +10030,53 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     (√τ)^{2k+1}ρ*(s)F(τ)` (invariance, `rep_apply_eq_of_mslash`) and item 109; item 108 removes
     `ρ(s)` and `ρ*(s)`, and `(√τ)^{2k+2} = τ^{k+1}`. At `z = 0` the theta-null vector is invariant
     in weight `½`, and `mslash_pair` gives weight `1 + (2k + 1)` halves for `φ(τ, 0)`.
+111. **Splitting `z`.** For `Im τ ≠ 0` every `z = (z₁, z₂) ∈ E × E` is `τw − a` with
+    `w = z₂/Im τ`, `a = Re τ · w − z₁`. Then `⟨x, z⟩ = τ⟪x, w⟫ − ⟪x, a⟫` and
+    `q(z) = (τ²‖w‖² − 2τ⟪w, a⟫ + ‖a‖²)/2` (`cq_tau_mul_sub`, by expanding real and imaginary
+    parts).
+112. **Theta `S` with `z`.** At `σ = −1/τ` the summand `e(‖x‖²σ/2 + ⟨x, z/τ⟩)` with `z = τw − a`
+    is `C₀ · g(x + a)`, where `g(y) = exp(πiσ‖y‖² + 2πi⟪w, y⟫)` is a Schwartz function (`modGauss`,
+    a Gaussian times a character of temperate growth) and
+    `C₀ = e(‖a‖²/(2τ) − ⟪w, a⟫)`. Mathlib's `fourier_gaussian_innerProductSpace'` gives
+    `ĝ(m) = (−iτ)^{n/2} exp(−πiτ‖w − m‖²)` (since `π/(−πiσ) = −iτ`). TauCeti's Poisson formula
+    sums `g(· + a)` over `L` as `(covol L)⁻¹ Σ_{m ∈ L^∨} e(−⟪a, m⟫)ĝ(m)`. Expanding
+    `‖w − m‖²` and collecting with `C₀` gives `e(q(z)/τ)` times the dual sum
+    `Σ_m e(−⟪v, m⟫)e(‖m‖²τ/2 + ⟨m, z⟩)` (`jtheta_S_smul`).
+113. **Cosets.** For integral `L`, `L ⊂ L^∨`; the dual sum splits over `γ ∈ L^∨/L` into
+    `Σ_γ e(−b(v, γ)) θ_{γ+L}(τ, z)` (`tsum_jterm_fiber`, `tsum_pairingChar_mul_jterm`, mirroring
+    TauCeti's `z = 0` splitting). For even `L` this is the Weil `S` with kernel `e(−b)`; the phase
+    `e(n/8)` of the discriminant module (TauCeti's Milgram) and `(−iτ)^{n/2} = e(−n/8)(√τ)^n`
+    (`neg_I_mul_cpow`) turn it into `ρ_L(s)` (`jthetaVec_s`).
+114. **Theta `T` and elliptic.** `‖γ + ℓ‖² ≡ ‖γ‖² (mod 2)` for even `L`, so `T` multiplies
+    `θ_{γ+L}` by `e(q(γ))` (`jthetaVec_t`). For `ℓ, n ∈ L`, `x ∈ γ + L`:
+    `‖x‖²τ/2 + ⟨x, z + τℓ + n⟩ = ‖x + ℓ‖²τ/2 + ⟨x + ℓ, z⟩ − ‖ℓ‖²τ/2 − ⟨ℓ, z⟩ + ⟪x, n⟫`, with
+    `⟪x, n⟫ ∈ ℤ`; reindex `x ↦ x − ℓ` (`jtheta_elliptic`).
+115. **Pairing.** As in item 110 with `L` for `⟨2N⟩`: insert `F(S·τ) = (√τ)^b ρ*(s)F(τ)` and item
+    113, and §1q's `diagPair_weilRep` removes `ρ(s)` and `ρ*(s)` (`jacobiPair_S`); at `z = 0`,
+    `mslash_pair` with `thetaVec_mslash` (`mslash_jacobiPair_zero`).
+116. **Unimodular and `E₈`.** If `L = L^∨` then `covol L = 1` and the dual sum is the same sum
+    (`jtheta_S_smul_of_isUnimodular`). TauCeti's real model of `E₈` is even and unimodular, of
+    rank 8, and its theta series is `E₄`; so `(−iτ)^4 = τ⁴` (`e8Theta_S`). A root exists because
+    the representation number of `2` is `240 ≠ 0` (`exists_root_e8`).
+117. **Root line.** On `z = (wα, 0)` with `w ∈ ℂ` (`csmul`), `q(z) = mw²` for `‖α‖² = 2m`
+    (`cq_csmul_real`), so the `S`-law of item 116 is the scalar `S`-law of index `m`; `T` and the
+    elliptic law restrict likewise (`csmul_real_add_tau_mul`), and the corpus's `modular_of_S_T`
+    gives all of `SL₂(ℤ)` (`e8Line_modular`).
+118. **Holomorphy and expansion.** Each term `exp(L_u(τ, w))` has the linear exponent
+    `L_u = πi(‖u‖²τ + 2⟪u, α⟫w)` and derivative `exp(L_u)L_u`. On
+    `{Im τ > T} × {|Im w| < S}`: `‖L_u‖ ≤ π(1 + 2‖α‖)(1 + ‖u‖²)` and
+    `|exp(L_u)| ≤ exp(−πT‖u‖² + 2πS‖α‖‖u‖)`; with `(1 + t²)e^{−ct² + dt} ≤ K e^{−ct²/2}`
+    (`one_add_sq_mul_exp_le`, from `t² ≤ (4/c)e^{ct²/4}` and `dt ≤ ct²/4 + d²/c`) the bound
+    is summable over `L` (TauCeti's `summable_exp_neg_mul_norm_add_sq`), and Mathlib's
+    `hasFDerivAt_tsum_of_isPreconnected` applies on the convex product. For the expansion, `L`
+    even and `α ∈ L` make `‖u‖²/2` and `⟪u, α⟫ = (‖u + α‖² − ‖u‖² − ‖α‖²)/2` integers; group the
+    terms by `(n, r)` (`HasSum.tsum_fiberwise`); each fibre lies in the finite shell
+    `‖u‖² = 2n`, so its sum is `c(n, r)qⁿζʳ`; and `r² = ⟪u, α⟫² ≤ ‖u‖²‖α‖² = 4nm`. For a root,
+    the corpus's `jc_indexOneC` (elliptic law and uniqueness of coefficients) gives
+    `c(n, r) = c₀(4n − r²)`.
 
-Done in Lean: items 1–110, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+Done in Lean: items 1–118, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
 (49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74), 1.117 (75–80), 1.119 (81–87),
-1.121 (88–92), 1.123 (93–98), 1.125 (99–104) and 1.126 (105–110).
+1.121 (88–92), 1.123 (93–98), 1.125 (99–104), 1.126 (105–110) and 1.127 (111–118).
 
