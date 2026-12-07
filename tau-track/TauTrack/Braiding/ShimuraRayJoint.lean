@@ -17,6 +17,8 @@ and `b(n) = ∑_{|y|² = n} P₄(y)`:
 * `hurwitz_twLift_P4Z`, `hasSum_twLift_P4Z`: **every class lifts to the Hurwitz theta series**,
   `48 A_t(n) = b(t) ∑_{N(γ) = n} P₄(γiγ̄)` and `768 ∑ A_t(n)qⁿ = b(t)(θ₀ + θ_h)`.
 * `twLift_P4Z_two`: the class `2·□` (`b(2) = −24`) as a worked case.
+* `cubeSum_P4Z_class_seven`, `sq_ray_P4Z`: the empty classes `t ≡ 7 (mod 8)`, and Waldspurger's
+  formula reduced to its squarefree part: `b(tm²)² = b(t)² · ((μχ_tm⁴) ⋆ a)(m)²`.
 
 Classical: Shimura (1973) for the correspondence and the ray identity; Pall (1940) and Venkov (1929)
 for the quaternion counts behind `λ_p`. No novelty is claimed.
@@ -85,5 +87,18 @@ theorem twLift_P4Z_two (n : ℕ) :
     have := hp.two_le
     nlinarith
   rw [twLift_P4Z ht n, cubeSum_P4Z_two]
+
+/-- **The empty classes of `P₄`**: `b(tm²) = 0` for `t ≡ 7 (mod 8)`, `m ≥ 1`. -/
+theorem cubeSum_P4Z_class_seven {t : ℕ} (ht : t % 8 = 7) {m : ℕ} (hm : m ≠ 0) :
+    cubeSum P4Z (t * m ^ 2) = 0 :=
+  cubeSum_class_seven (c := 16) (fun y ↦ by rw [P4Z_smul]; norm_num) ht hm
+
+/-- **Waldspurger's formula reduces to squarefree `t`.** For `t` free of odd squares,
+`b(tm²)² = b(t)² · ((μχ_tm⁴) ⋆ a)(m)²`: the squares of a whole class are fixed by the square of
+its generator, which Waldspurger's theorem ties to `L(f ⊗ χ_{−t}, 5)` (not proved here). -/
+theorem sq_ray_P4Z {t : ℕ} (ht : ∀ p, p.Prime → p ≠ 2 → ¬ p ^ 2 ∣ t) {m : ℕ} (hm : m ≠ 0) :
+    cubeSum P4Z (t * m ^ 2) ^ 2 = cubeSum P4Z t ^ 2 *
+      ((twInv 4 t * heckeEuler (lamW 16 S73.RotationAverage.lam) (cW 4)) m) ^ 2 := by
+  rw [ray_P4Z ht hm, mul_pow]
 
 end TauTrack.Braiding.ShimuraRayJoint

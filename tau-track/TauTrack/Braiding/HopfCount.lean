@@ -407,7 +407,7 @@ theorem card_fibre_lip {n : ℕ} {x : Fin 3 → ℤ} (hx : ∑ i, x i ^ 2 = (n :
     have hα : (⟨p.1, p.2⟩ : GaussianInt).norm = c := by rw [norm_gauss]; exact hp
     rw [mem_filter, mem_lip, sum_sq_vec, Zsqrtd.norm_mul, Zsqrtd.norm_mul, norm_star', hα]
     refine ⟨?_, ?_⟩
-    · rw [hm]; push_cast; linear_combination (c : ℤ) * hne
+    · rw [hm]; linear_combination (c : ℤ) * hne
     · simp only [hopfV, gz_vec, gw_vec]
       exact (hfib _ _).mpr ⟨_, hα, rfl, rfl⟩
   · intro p hp q hq hpq
@@ -551,7 +551,7 @@ theorem card_hfib_cyc (n : ℕ) (x : Fin 3 → ℤ) : (hfib n (cyc x)).card = (h
       linarith
     · refine hopfV_of_two_smul h2 ?_
       rw [hopfV_qOmega, hh]
-      funext i; fin_cases i <;> simp [cyc] <;> ring
+      funext i; fin_cases i <;> simp [cyc]
   · rw [mem_coe, mem_hfib] at hW ⊢
     obtain ⟨hp, hs, hh⟩ := hW
     have h2 := two_smul_hOmegaBar hp
@@ -564,7 +564,7 @@ theorem card_hfib_cyc (n : ℕ) (x : Fin 3 → ℤ) : (hfib n (cyc x)).card = (h
       linarith
     · refine hopfV_of_two_smul h2 ?_
       rw [hopfV_qOmegaBar, hh]
-      funext i; fin_cases i <;> simp [cyc, cycInv] <;> ring
+      funext i; fin_cases i <;> simp [cyc, cycInv]
   · rw [mem_coe, mem_hfib] at hV
     obtain ⟨hp, -, -⟩ := hV
     funext i; fin_cases i <;> simp [hOmega, hOmegaBar, qOmega, qOmegaBar] <;> omega

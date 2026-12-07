@@ -38,6 +38,9 @@ and the twisted lift `A_t = (χ_t(d)dᵉ) ⋆ b(t·□)` is `b(t)` times the sam
 * `heckeRelW_zero_iff`, `cubeSum_four_mul_const`, `r3_ray`: at `e = 0` the relation is Hurwitz's
   recursion for `r₃`; the ray identity is `r₃(t m²) = r₃(t)·((μχ_t) ⋆ σ₁^{odd})(m)` for every `m`,
   which is the identity of `S73/RayEuler.lean` (there for odd `m`).
+* `shell3_eq_empty`, `cubeSum_class_seven`, `r3_class_seven`: **the empty classes**: for
+  `t ≡ 7 (mod 8)` the whole class `t·□` vanishes. For `P₄` these are the classes where
+  `L(f ⊗ χ_{−t}, s)` has root number `−1` (calibration, Note 10 of l-functions-and-physics).
 
 Classical: Shimura (1973) for the correspondence, its independence of `t` and the ray identity
 as `L(f, s)/L(s − e, χ_t)` (the form of his main theorem); Hurwitz (1907) and Cohen (1975) at
@@ -604,5 +607,44 @@ theorem r3_ray (hrec : ∀ p, p.Prime → p ≠ 2 → HeckeRelW 0 r3 p (p + 1)) 
   ray_eq_of_heckeRelW 0 r3 t 1 (fun p ↦ p + 1)
     (fun n ↦ cubeSum_four_mul_of (F := fun _ ↦ 1) (c := 1) (fun _ ↦ (one_mul 1).symm) n)
     hrec ht hm
+
+/-! ## The empty classes: `t ≡ 7 (mod 8)` -/
+
+theorem sq_emod_eight (a : ℤ) : a ^ 2 % 8 = 0 ∨ a ^ 2 % 8 = 1 ∨ a ^ 2 % 8 = 4 := by
+  rcases (show a % 8 = 0 ∨ a % 8 = 1 ∨ a % 8 = 2 ∨ a % 8 = 3 ∨ a % 8 = 4 ∨ a % 8 = 5 ∨
+      a % 8 = 6 ∨ a % 8 = 7 by omega) with h | h | h | h | h | h | h | h <;>
+    simp [pow_two, Int.mul_emod, h]
+
+/-- No sum of three squares is `7 mod 8`. -/
+theorem shell3_eq_empty {n : ℕ} (hn : n % 8 = 7) : shell3 n = ∅ := by
+  refine Finset.eq_empty_of_forall_notMem fun x hx ↦ ?_
+  rw [mem_shell3, Fin.sum_univ_three] at hx
+  have h0 := sq_emod_eight (x 0)
+  have h1 := sq_emod_eight (x 1)
+  have h2 := sq_emod_eight (x 2)
+  generalize x 0 ^ 2 = s0 at hx h0
+  generalize x 1 ^ 2 = s1 at hx h1
+  generalize x 2 ^ 2 = s2 at hx h2
+  omega
+
+/-- **The empty classes.** If `t ≡ 7 (mod 8)` and `F(2y) = cF(y)`, then `b_F(tm²) = 0` for every
+`m`: the whole class `t·□` vanishes. For `P₄` these are the classes where the root number of
+`L(f ⊗ χ_{−t}, s)` is `−1`, so that the central value vanishes (calibration, Note 10). -/
+theorem cubeSum_class_seven {F : (Fin 3 → ℤ) → ℤ} {c : ℤ} (hF : ∀ y, F ((2 : ℤ) • y) = c * F y)
+    {t : ℕ} (ht : t % 8 = 7) {m : ℕ} (hm : m ≠ 0) : cubeSum F (t * m ^ 2) = 0 := by
+  induction m using Nat.strong_induction_on with
+  | _ m ih =>
+    rcases Nat.even_or_odd m with ⟨k, rfl⟩ | ⟨k, rfl⟩
+    · rw [show t * (k + k) ^ 2 = 2 ^ 2 * (t * k ^ 2) by ring, cubeSum_four_mul_of hF,
+        ih k (by omega) (by omega), mul_zero]
+    · rw [cubeSum, shell3_eq_empty, sum_empty]
+      have h8 : (2 * k + 1) ^ 2 % 8 = 1 := by
+        rcases Nat.even_or_odd k with ⟨j, rfl⟩ | ⟨j, rfl⟩ <;> ring_nf <;> omega
+      rw [Nat.mul_mod, h8, ht]
+
+/-- The easy half of Legendre's three-square theorem: `r₃(4ʲ(8k + 7)) = 0`, as `r₃(tm²) = 0` for
+`t ≡ 7 (mod 8)`, `m ≥ 1`. -/
+theorem r3_class_seven {t : ℕ} (ht : t % 8 = 7) {m : ℕ} (hm : m ≠ 0) : r3 (t * m ^ 2) = 0 :=
+  cubeSum_class_seven (F := fun _ ↦ 1) (c := 1) (fun _ ↦ (one_mul 1).symm) ht hm
 
 end TauTrack.Braiding.ShimuraRay
