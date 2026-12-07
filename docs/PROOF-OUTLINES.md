@@ -10264,10 +10264,65 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
       `ϑ₂ϑ₀(θ/η) = (5/576)E₄θ/η` (`serreC_serreC_semionChar`).
     - The indicial roots: `(x + 1/24)(x − 5/24) = x² − x/6 − 5/576` (`indicial_semion`).
 
-Done in Lean: items 1–161, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+162. **Leibniz for the heat operator.** `L_{k,m}φ = 8πim∂_τφ − ∂²_zφ + (2π²m(2k−1)/3)E₂φ`. For
+    `fφ` only `∂_τ` sees `f`: `∂_τ(fφ) = f′φ + f∂_τφ` (`HasDerivAt.mul`). Then
+    `8πim f′ = 16π²m·(2πi)⁻¹f′` and the `E₂` coefficients differ by
+    `2π²m(2(k+w)−1)/3 − 2π²m(2k−1)/3 = 16π²m·w/12`, which is `−16π²m` times the `E₂` term of
+    `ϑ_w f` (`modHeatOp_mul`).
+163. **The `2 × 2` system.** Apply item 162 to `Fφ_{10,1}` and `Gφ_{12,1}` and add
+    (`modHeatOp_add`, with the slices of a Jacobi form holomorphic: `JacobiForm.diff_slices`).
+    Insert `L_{10,1}φ_{10,1} = (2π²/3)φ_{12,1}` and `L_{12,1}φ_{12,1} = (10π²/3)E₄φ_{10,1}`
+    (`modHeatOp_pair`).
+164. **Weight 16.** Put `(F, G) = (E₆, 0)` and `(0, E₄)` in item 163, with Ramanujan's
+    `ϑ₆E₆ = −E₄²/2`, `ϑ₄E₄ = −E₆/3` (Mathlib, moved to `ℂ` by `serreC_comp_ofComplex`):
+    `L(E₆φ_{10,1}) = 8π²E₄²φ_{10,1} + (2π²/3)E₆φ_{12,1}` and
+    `L(E₄φ_{12,1}) = (10π²/3)E₄²φ_{10,1} + (16π²/3)E₆φ_{12,1}`; the determinant is
+    `128π⁴/3 − 20π⁴/9 = 364π⁴/9` (`det_heatSixteen`).
+165. **The plane.** If `dim S_k = dim S_{k+2} = 1`, the corpus's Taylor bound
+    (`jacobi_one_eq_zero_of_low`) needs the coefficients at `n = 1` to vanish; at index 1 these are
+    `d(3)` and `d(4)` (`jAcoef_one_eq_zero`), so `d(3) = d(4) = 0 ⇒ d = 0`
+    (`jacobi_plane_eq_zero`).
+166. **The decomposition.** The rung `c₁₂ = −6Dc₁₀ + 19E₂c₁₀` at `D = 4` with `c₁₂(4) = 10` gives
+    `c₁₀(4) = −2` (`phiC0_four`). So `E₆φ_{10,1}` has `(d(3), d(4)) = (1, −2)` and `E₄φ_{12,1}` has
+    `(1, 10)`; subtract `αE₆φ_{10,1} + βE₄φ_{12,1}` with `α + β = d(3)`, `−2α + 10β = d(4)` and
+    apply item 165 (`jacobiCusp_sixteen`).
+167. **Abel's identity.** From `ϑ₂ϑ₀y = (5/576)E₄y`: `y″ = (2πi/6)E₂y′ + (2πi)²(5/576)E₄y`
+    (`deriv_deriv_of_solves`; `y′` is holomorphic on the open set `ℍ`). Then
+    `W′ = y₁y₂″ − y₂y₁″ = (2πi/6)E₂W` (`hasDerivAt_wr`), and `(η⁴)′ = (πi/3)E₂η⁴` is the same
+    equation, so `(W/η⁴)′ = 0` on the convex set `ℍ` and `W/η⁴` is constant
+    (`IsOpen.exists_is_const_of_deriv_eq_zero`; `wr_eq_mul_eta_pow`).
+168. **The characters' Wronskian.** On `ℍ`, `χ₀ = η⁻¹⁹h¹⁰₁` and `χ₁ = η⁻¹⁹(−h¹⁰₀)`
+    (`semionChar_zero_eq`, `semionChar_one_eq`), and `W(gf₁, gf₂) = g²W(f₁, f₂)` (`wr_mul_left`).
+    With `h′ = 2πi(−(1/24)h¹² + (19/24)E₂h)` (`deriv_compTen`, from `ϑ_{19/2}h¹⁰ = −(1/24)h¹²`)
+    the `E₂` terms cancel: `W(χ₀, χ₁) = (2πi/24)N/η³⁸` (`wr_semionChar`).
+169. **`N = 12η⁴²`.** `N(4x)` is a Cauchy product of `q`-series (`hasSum_qmul` with `L = 1`, the
+    first factor summed over `ℕ` by `hasSum_qser_nat`); its coefficient at `D = 7` is
+    `c₁₀(3)c₁₂(4) − c₁₀(4)c₁₂(3) = 10 + 2 = 12`, the other terms vanishing by the support
+    condition (`nCoef_seven`). `η(4x)⁴² = e(7x)∏(1 − e(4nx))⁴²` has the Taylor expansion of the
+    product, reindexed by `j ↦ 4j + 7` (`eta_pow_42`, `hasSum_eta42`). Items 167–168 give
+    `N = cη⁴²`; uniqueness of coefficients (`coef_eq_of_hasSum_one`) at `D = 7` gives `c = 12`
+    (`nW_eq`), hence `W(χ₀, χ₁) = πiη⁴` (`wr_semionChar_eq_pi`).
+170. **The solution space.** For a solution `y`, Abel gives `W(χ₀, y) = aη⁴`, `W(χ₁, y) = bη⁴`,
+    and `χ₁W(χ₀, y) − χ₀W(χ₁, y) = yW(χ₀, χ₁)` is a ring identity; dividing by `πiη⁴` gives
+    `y = (aχ₁ − bχ₀)/πi` (`semion_solutions`). Conversely `ϑ_w` is linear on holomorphic functions
+    and sees only `ℍ` (`serreC_add_smul`, `serreC_congr_smul`; `solves_add_smul`).
+    Independence: from `αχ₀ + βχ₁ = 0` differentiate, and `α·W = χ₁′(αχ₀ + βχ₁) −
+    χ₁(αχ₀′ + βχ₁′) = 0` with `W ≠ 0` (`semionChar_independent`).
+171. **`T` and `S`.** `θ_{1,0}` has exponents `2a²`, so `τ ↦ τ + 1` multiplies each term by
+    `e^{2πia²} = 1`; `θ_{1,1}` has exponents `2a² + 2a + 1/2`, giving the factor `e^{πi/2} = i`
+    (`cosetTheta_zero_add_one`, `cosetTheta_one_add_one`, through `lineTheta`). With
+    `η(τ + 1) = e^{πi/12}η(τ)`: `χ₀ ↦ e(−1/24)χ₀`, `χ₁ ↦ ie(−1/24)χ₁ = e(5/24)χ₁`. For `S`, the
+    corpus's code `S`-law in length 1 (`wordWeight_cosetTheta_S_smul_cpow` with `Fin 1`) gives
+    `θ_{1,μ}(−1/τ) = (−iτ)^{1/2}(θ_{1,0} ± θ_{1,1})/√2`, and TauCeti's
+    `η(−1/τ) = √(−iτ)η(τ)`; `√z = z^{1/2}` by definition, so the roots cancel
+    (`semionChar_neg_one_div`). If `y(τ + 1) = e(−1/24)y`, write `y = αχ₀ + βχ₁`; then
+    `β(e(5/24) − e(−1/24))χ₁ = 0` on `ℍ`, independence and `e(5/24) ≠ e(−1/24)` (their ratio is
+    `i`) give `β = 0` (`eq_smul_semionChar_zero`).
+
+Done in Lean: items 1–171, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
 (49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74), 1.117 (75–80), 1.119 (81–87),
 1.121 (88–92), 1.123 (93–98), 1.125 (99–104), 1.126 (105–110), 1.127 (111–118), 1.128
-(119–125), 1.129 (126–133), 1.130 (134–141), 1.131 (142–146), 1.132 (147–155) and 1.133
-(156–161).
+(119–125), 1.129 (126–133), 1.130 (134–141), 1.131 (142–146), 1.132 (147–155), 1.133
+(156–161), 1.134 (162–166) and 1.135 (167–171).
 

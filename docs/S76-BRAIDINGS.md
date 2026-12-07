@@ -1344,8 +1344,8 @@ Not done:
 - `h^{(10)}_μ = ±η¹⁸θ_{1,1−μ}` and the semion equation `ϑ_{5/2}ϑ_{1/2}θ = (5/576)E₄θ`: done in
   §1x (`SemionTheta`);
 - a geometric reading of `𝒱_k(E₂φ)` (quasi-modular Siegel forms of degree two);
-- weight 16, where `J^cusp_{16,1}` is two-dimensional (`E₆φ_{10,1}`, `E₄φ_{12,1}`): the ladder
-  becomes a `2 × 2` system;
+- weight 16, where `J^cusp_{16,1}` is two-dimensional (`E₆φ_{10,1}`, `E₄φ_{12,1}`): done in §1y
+  (`HeatSixteen`), as a `2 × 2` system;
 - `L` against the Kohnen–Hecke operators on seeds.
 
 ## 1x. The semion in Lean: `h = ±η¹⁸θ_{1,·}` and the Mathur–Mukhi–Sen equation (`SemionTheta`, 7 Dec 2026)
@@ -1406,11 +1406,173 @@ Mukhi and Sen 1988; Kaneko–Zagier `[memory]`). The link of ours that reached t
 equation is the heat ladder of §1v–§1w (`L_{10,1}`, `L_{12,1}` and `h^{(14)} = E₄h^{(10)}`): it
 produced the MMS equation without taking it as an input.
 
+Not done (both now done):
+- the monodromy statement in Lean: done in §1z (`SemionMonodromy`). No growth condition was
+  needed: every solution holomorphic on `ℍ` is `αχ₀ + βχ₁`;
+- weight 16 as a `2 × 2` system: done in §1y (`HeatSixteen`).
+
+## 1y. Weight 16: the heat operator as a `2 × 2` system (`HeatSixteen`, 7 Dec 2026)
+
+The owner asked for weight 16 and then the monodromy. Commit `5b5e270`.
+
+Weight 16 is the first weight where index-one cusp forms need both generators. The corpus already
+has the free-module statement: every `ψ ∈ J^cusp_{k,1}` is `gφ_{12,1} + g′φ_{10,1}` with unique
+`g ∈ M_{k−12}`, `g′ ∈ M_{k−10}` (`Siegel.jacobiPair_bijective`, Eichler–Zagier Theorem 3.5 and
+§9). So `J^cusp_{16,1} = ℂE₆φ_{10,1} ⊕ ℂE₄φ_{12,1}`. This section computes the heat operator on
+that module and writes the decomposition with explicit coefficients.
+
+**Leibniz and Ramanujan.** For holomorphic `f` of weight `w` and `φ` of weight `k`,
+
+  `L_{k+w,m}(fφ) = f·L_{k,m}φ − 16π²m·(ϑ_w f)·φ`,
+
+because `E₂` enters `L` and `ϑ` with matching coefficients. Mathlib's Ramanujan identities give
+`ϑ₄E₄ = −E₆/3` and `ϑ₆E₆ = −E₄²/2` on `ℂ`.
+
+| Lean name | Statement |
+|---|---|
+| `modHeatOp_mul` | **`L_{k+w,m}(fφ) = f·L_{k,m}φ − 16π²m(ϑ_w f)φ`**, any weight, index, holomorphic `f` |
+| `JacobiForm.diff_slices`, `modHeatOp_add` | the slices of a Jacobi form are holomorphic; `L` is additive |
+| `serreC_e4C`, `serreC_e6C` | `ϑ₄E₄ = −E₆/3`, `ϑ₆E₆ = −E₄²/2` (Mathlib's `serreDerivative_E₄`, `_E₆`) |
+
+**The `2 × 2` system.** With §1v's `L_{10,1}φ_{10,1} = (2π²/3)φ_{12,1}` and §1w's
+`L_{12,1}φ_{12,1} = (10π²/3)E₄φ_{10,1}`, the operator on the column `(F, G)` of
+`Fφ_{10,1} + Gφ_{12,1}` is
+
+  `L(F, G) = (−16π²ϑF + (10π²/3)E₄G, (2π²/3)F − 16π²ϑG) = −16π²(ϑ + C)(F, G)`,
+  `C = [[0, −(5/24)E₄], [−1/24, 0]]`.
+
+`C` is the companion matrix of the semion equation `ϑ_{5/2}ϑ_{1/2}θ = (5/576)E₄θ` (§1x): the
+product of its off-diagonal entries is `5E₄/576`. So the heat operator on the free module is a
+connection on a rank-two bundle, and the semion equation is the equation for its flat sections.
+
+| Lean name | Statement |
+|---|---|
+| `modHeatOp_pair` | **`L(Fφ_{10,1} + Gφ_{12,1})`** as above, every weight `w` |
+| `modHeatOp_phiFourteen` | `L_{14,1}φ_{14,1} = (16π²/3)E₆φ_{10,1} + (2π²/3)E₄φ_{12,1}` |
+| `modHeatOp_E6_phiTen`, `modHeatOp_E4_phiTwelve` | **`L_{16,1}`** on `(E₆φ_{10,1}, E₄φ_{12,1})`: columns `(8π², 2π²/3)`, `(10π²/3, 16π²/3)` in `(E₄²φ_{10,1}, E₆φ_{12,1})` |
+| `det_heatSixteen` | the determinant is `364π⁴/9 ≠ 0` |
+
+**The plane, with coefficients.** For `k = 16, 18, 20` the corpus's Taylor bound
+(`jacobi_one_eq_zero_of_low`) shows that an index-one cusp form with `d(3) = d(4) = 0` vanishes.
+With `c₁₀(4) = −2` (read off the rung `c₁₂ = −6Dc₁₀ + 19E₂c₁₀` at `D = 4`) and `c₁₂(4) = 10`:
+
+| Lean name | Statement |
+|---|---|
+| `jacobi_plane_eq_zero` | `d(3) = d(4) = 0 ⇒ d = 0` in `J^cusp_{k,1}` when `dim S_k = dim S_{k+2} = 1` |
+| `phiC0_four`, `sixteen_values` | `c₁₀(4) = −2`; `E₆φ_{10,1}` has `(d(3), d(4)) = (1, −2)`, `E₄φ_{12,1}` has `(1, 10)` |
+| `jacobiCusp_sixteen` | **`ψ = ((10d(3) − d(4))/12)E₆φ_{10,1} + ((2d(3) + d(4))/12)E₄φ_{12,1}`** |
+
+Proof route. The Leibniz rule is one `HasDerivAt.mul` in `τ`, with the `z`-derivatives untouched.
+Everything else is linear algebra over the corpus's rungs. The coefficient `c₁₀(4) = −2` comes from
+the rung, not from a separate expansion.
+
+Classical links (no novelty claimed): the free module of index-one Jacobi forms over `M_*`
+(Eichler and Zagier 1985, Theorem 3.5 and §9; in the corpus as `jacobiPair_bijective`); the
+modified heat operator and its Leibniz rule (Eichler–Zagier §3 `[memory]`); Ramanujan's identities
+for `E₄`, `E₆` (Ramanujan 1916; Mathlib). The link of ours that reached the semion equation from
+this side is the companion matrix `C`: the heat ladder of §1v–§1w and the free module of the corpus
+together give the connection whose flat sections satisfy Mathur–Mukhi–Sen.
+
 Not done:
-- the monodromy statement in Lean (the solutions of `ϑ₂ϑ₀χ = (5/576)E₄χ` holomorphic on `ℍ` with
-  moderate growth are spanned by `χ₀`, `χ₁`), which needs a uniqueness theorem for second-order
-  modular linear differential equations;
-- weight 16 as a `2 × 2` system.
+- `L_{16,1}` as an isomorphism `J^cusp_{16,1} → J^cusp_{18,1}` (needs `J^cusp_{18,1}` spanned by
+  `E₄²φ_{10,1}`, `E₆φ_{12,1}`, the plane lemma at `k = 18` plus two coefficient values);
+- weights where `dim S_k ≥ 2` (from `k = 24`), where the plane lemma needs more coefficients.
+
+## 1z. The monodromy of the semion equation (`SemionMonodromy`, 7 Dec 2026)
+
+Commit `1a0bdf3`. Here "monodromy" means the action of `SL₂(ℤ)` (the orbifold fundamental group of
+the modular curve) on the solution space of `ϑ₂ϑ₀y = (5/576)E₄y` on `ℍ`. Since `ℍ` is simply
+connected, the solutions are single-valued; the monodromy shows up only through `τ ↦ τ + 1` and
+`τ ↦ −1/τ`.
+
+**The equation as an ODE and Abel's identity.** With `ϑ₀y = y′/2πi`, the equation reads
+`y″ = (2πi/6)E₂y′ + (2πi)²(5/576)E₄y`. The Wronskian `W(y₁, y₂) = y₁y₂′ − y₂y₁′` of two solutions
+satisfies `W′ = (2πi/6)E₂W`. Since `(η⁴)′ = 4·(πi/12)E₂η⁴` is the same equation, `W/η⁴` has zero
+derivative on the convex set `ℍ` and is constant.
+
+| Lean name | Statement |
+|---|---|
+| `SolvesSemion`, `wr` | holomorphic on `ℍ` and solves the equation there; `W(f, g) = fg′ − gf′` |
+| `deriv_deriv_of_solves` | `y″ = (2πi/6)E₂y′ + (2πi)²(5/576)E₄y` |
+| `hasDerivAt_wr` | `W′ = (2πi/6)E₂W` |
+| `wr_eq_mul_eta_pow` | **Abel: `W(y₁, y₂) = w·η⁴`** for a constant `w` |
+
+**The Wronskian of the characters.** On `ℍ`, `χ₀ = h¹⁰₁/η¹⁹` and `χ₁ = −h¹⁰₀/η¹⁹` (§1x). The
+derivative `h′ = 2πi(ϑ_{19/2}h + (19/24)E₂h)` with `ϑ_{19/2}h¹⁰ = −(1/24)h¹²` (§1v) cancels the
+`E₂` terms:
+
+  `W(χ₀, χ₁) = (2πi/24)·N/η³⁸`,   `N = h¹⁰₁h¹²₀ − h¹⁰₀h¹²₁`.
+
+Abel makes `N/η⁴²` constant. `N(4x)` is a Cauchy product of `q`-series in `x` (`hasSum_qmul`),
+and its coefficient at `D = 7` is `c₁₀(3)c₁₂(4) − c₁₀(4)c₁₂(3) = 1·10 − (−2)·1 = 12`. The
+coefficient of `η(4x)⁴² = e(7x)∏(1 − e(4nx))⁴²` at `D = 7` is `1`. So
+
+  `N = 12η⁴²`,   `W(χ₀, χ₁) = πi·η⁴`,   that is `χ₀Dχ₁ − χ₁Dχ₀ = η⁴/2` (`D = q d/dq`),
+
+and, dividing by `η²`, `θ_{1,0}Dθ_{1,1} − θ_{1,1}Dθ_{1,0} = η⁶/2`.
+
+| Lean name | Statement |
+|---|---|
+| `wr_congr`, `wr_mul_left` | `W` sees only `ℍ`; `W(gf₁, gf₂) = g²W(f₁, f₂)` |
+| `deriv_compTen` | `h′ = 2πi(−(1/24)h¹² + (19/24)E₂h)` |
+| `wr_semionChar` | **`W(χ₀, χ₁) = (2πi/24)N/η³⁸`** |
+| `hasSum_qser_nat`, `hasSum_nW`, `nCoef_seven` | `N(4x) = Σ c_N(D)e(Dx)` with `c_N(7) = 12` |
+| `eta_pow_42`, `hasSum_eta42` | `η(4x)⁴² = Σ_j p_j e((4j + 7)x)`, `p₀ = 1` |
+| `nW_eq` | **`h¹⁰₁h¹²₀ − h¹⁰₀h¹²₁ = 12η⁴²`** |
+| `wr_semionChar_eq_pi` | **`W(χ₀, χ₁) = πi·η⁴`** |
+
+**The solution space.** If `W(χ₀, y) = aη⁴` and `W(χ₁, y) = bη⁴`, the identity
+`χ₁W(χ₀, y) − χ₀W(χ₁, y) = y·W(χ₀, χ₁)` gives `y = (aχ₁ − bχ₀)/πi`. Conversely, combinations of
+solutions solve (the Serre derivative is linear on holomorphic functions).
+
+| Lean name | Statement |
+|---|---|
+| `semion_solutions`, `solves_add_smul` | solutions are combinations, combinations are solutions |
+| `solvesSemion_iff` | **the holomorphic solutions on `ℍ` are exactly `αχ₀ + βχ₁`** |
+| `semionChar_independent` | `αχ₀ + βχ₁ = 0` on `ℍ` forces `α = β = 0` |
+
+No growth condition at the cusp is needed: holomorphy on `ℍ` and Abel's identity suffice.
+
+**`T` and `S`.** The coset thetas satisfy `θ_{1,0}(τ + 1) = θ_{1,0}(τ)` and
+`θ_{1,1}(τ + 1) = iθ_{1,1}(τ)` termwise, and `η(τ + 1) = e(1/24)η(τ)` (TauCeti's `eta_add_one`).
+The `S`-law is the length-one case of the corpus's code `S`-law with TauCeti's
+`η(−1/τ) = √(−iτ)η(τ)`; the square roots cancel.
+
+| Lean name | Statement |
+|---|---|
+| `cosetTheta_zero_add_one`, `cosetTheta_one_add_one` | `T` on the coset thetas: `1`, `i` |
+| `semionChar_zero_add_one`, `semionChar_one_add_one` | **`χ₀(τ + 1) = e(−1/24)χ₀(τ)`, `χ₁(τ + 1) = e(5/24)χ₁(τ)`** |
+| `coe_S_smul`, `cosetTheta_neg_one_div` | `θ_{1,μ}(−1/τ) = √(−iτ)(θ_{1,0} ± θ_{1,1})/√2` |
+| `semionChar_neg_one_div` | **`χ₀(−1/τ) = (χ₀ + χ₁)/√2`, `χ₁(−1/τ) = (χ₀ − χ₁)/√2`** |
+| `tEigen_ne`, `eq_smul_semionChar_zero`, `eq_smul_semionChar_one` | a solution with `T`-eigenvalue `e(−1/24)` is `αχ₀`; with `e(5/24)` it is `βχ₁` |
+
+So the monodromy representation on the solution space is
+
+  `ρ(T) = diag(e(−1/24), e(5/24))`,   `ρ(S) = (1/√2)[[1, 1], [1, −1]]`,
+
+the modular data of the semion (`c = 1`, `h ∈ {0, 1/4}`), the same `S` and `T` as §1c's
+braiding of `ℤ/2` with `q(x) = x²/4`, up to the factor `e(−c/24)`. The vacuum character is the
+solution fixed (up to scale) by its `T`-eigenvalue.
+
+Proof route. Abel's identity uses `IsOpen.exists_is_const_of_deriv_eq_zero` on the convex upper
+half plane. The non-vanishing of `W` and its exact value come from one coefficient (`D = 7`) of a
+Cauchy product, through `coef_eq_of_hasSum_one`: no asymptotics at the cusp. `η⁴²` is expanded as
+the corpus expands `η¹⁸` (`PhiTenForm.eta_pow_eq`), with exponent 42. The calibration script
+checks `N = 12η⁴²` to `q^{20}` in exact arithmetic.
+
+Classical links (no novelty claimed): Abel's identity for the Wronskian (Abel 1827, Liouville
+`[memory]`); Wronskians of modular linear differential equations as powers of `η` and the
+classification of second-order MLDEs (Mathur, Mukhi and Sen 1988; Kaneko and Zagier; Kaneko and
+Koike `[memory]`); the `SU(2)₁` characters and their modular `S`, `T` (Kac and Peterson 1984;
+Verlinde 1988 `[memory]`). The links of ours that reached them are the heat ladder (§1v–§1w),
+which supplies the equation, and the rung coefficients `c₁₀(4) = −2`, `c₁₂(4) = 10`, which
+supply the Wronskian constant.
+
+Not done:
+- the relations `S² = 1`, `(ST)³ = 1` as matrix identities, and `ρ` as a representation of
+  `SL₂(ℤ)` on the solution space for every `γ` (here only `S` and `T`);
+- the general statement for second-order MLDEs `ϑ₂ϑ₀y = λE₄y` (the Kaneko–Zagier family), of
+  which the semion is `λ = 5/576`.
 
 ## 2. The table for `ℤ/2`
 
@@ -1991,6 +2153,42 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   of `φ_{10,1}`, no equation for `θ_{1,μ}`. PaperLib as in the §1w listing (integral weight, level
   one). So `compTen_one`, `compTen_zero`, `serreC_eta_pow_mul`, `serreC_serreC_cosetTheta` and
   `serreC_serreC_semionChar` are not in the libraries listed.
+
+- **§1y, weight 16 (listed 7 Dec 2026).** Octo (`--scope everything`): "Jacobi cusp forms of
+  weight 16 index 1 dimension" returns Mathlib's level-one dimension formulas
+  (`CuspForm.rank_eq_one_of_weight_eq_twelve`, `levelOne_weight_four_rank_one`) only; "heat
+  operator Leibniz rule Jacobi forms" returns Lie derivations, vector-field Leibniz identities and
+  `jacobiTheta₂_term_fderiv` only. Mathlib has Ramanujan's `serreDerivative_E₄`,
+  `serreDerivative_E₆` (used here). TauCeti (pin `0ebf08ec8a`): `grep -rli "jacobi
+  form\|JacobiForm\|heat operator"` finds only Jacobi fields on Riemannian cones and Ricci-flow
+  heat equations. `morley-smith-formal` (`git grep origin/main`): `jacobiPair_bijective` (the free
+  module, promoted from the corpus) and Serre derivatives of `E₄`, `E₆` in
+  `SerreDerivative/Basic.lean`; no heat operator (`heatOp`, `modHeatOp`, "heat operator": no hits).
+  PaperLib (`gh search code`): `JacobiForms/` has the Heisenberg–Jacobi group, slash action, theta
+  decomposition, Maass recurrence and Fourier coefficients (statements read, nothing ported);
+  "heat operator" finds only PDE heat semigroups. So `modHeatOp_mul`, `modHeatOp_pair`, the
+  `L_{16,1}` matrix and `jacobiCusp_sixteen` with explicit coefficients are not in the libraries
+  listed; the span itself is the corpus's `jacobiPair_bijective`.
+- **§1z, the monodromy (listed 7 Dec 2026).** Octo (`--scope everything`): "Wronskian of two
+  solutions of a second order linear differential equation", "Abel identity Wronskian derivative"
+  return Mathlib's `Polynomial.wronskian` only; "modular linear differential equation solutions"
+  returns the `ModularForm` API only; "theta function transformation tau plus one coset" returns
+  Mathlib's `jacobiTheta_S_smul`, `jacobiTheta_T_sq_smul`, `jacobiTheta_two_add`. TauCeti (pin
+  `0ebf08ec8a`): `grep -rli wronskian` finds Wronskians of function fields
+  (`FieldTheory/FunctionField/Differential/Wronskian.lean`: non-zero iff independent over the
+  constants), of derivations and of Hasse derivatives, all algebraic;
+  `grep -rl "\^ 42\|Mathur\|modular linear differential"` finds nothing. TauCeti has `eta_add_one` and `eta_neg_one_div` (used
+  here). `morley-smith-formal` (`git grep origin/main`): the Wronskian of `φ, ψ` at `ρ`
+  (`LatticeLadder/AtRhoRungThree.lean`, `φψ + 4(φθψ − θφψ) = 2P⁶`), the same shape of identity
+  (a Wronskian equal to an eta power) for a different pair; no MLDE solution space, no semion
+  `S`, `T`. PaperLib (`gh search code`): `ModularDifferentialEquation/Wronskian.lean` has the
+  holomorphic Wronskian on `ℍ` with "non-zero iff linearly independent" for any finite family
+  (`wronskianDet_ne_zero_of_linearIndependent`, `exists_linearDependent_of_wronskianDet_eq_zero`),
+  quasimodular orbit bases and low-depth dimension formulas; `Extremal.lean` has a quasimodular
+  Sturm bound (statements read, nothing ported; our independence is the easy direction, from
+  `W(χ₀, χ₁) = πiη⁴`). "Mathur" finds nothing relevant. So `wr_eq_mul_eta_pow`, `nW_eq`,
+  `wr_semionChar_eq_pi`, `solvesSemion_iff`, the `T`, `S` laws of `θ_{1,μ}/η` and
+  `eq_smul_semionChar_zero` are not in the libraries listed.
 
 ## 6. Open
 

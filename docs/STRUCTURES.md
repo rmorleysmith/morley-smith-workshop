@@ -4264,10 +4264,63 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     - the equation the heat ladder gives `φ_{10,1}`.
   - A uniqueness theorem for second-order modular differential equations would make the
     monodromy statement a theorem: the solution space is the Weil representation of `⟨2⟩`.
+    Done in 1.135 (Abel's identity; no growth condition needed).
   - `ηᵏ` as a Serre-flat factor turns an equation for `ηᵏf` into one for `f`. The same move
     applies to `φ_{12,1}`'s components: `h^{(12)} = −24ϑ_{19/2}h^{(10)}`, so `h^{(12)}/η¹⁸` is
-    `∓24ϑ_{1/2}θ_{1,·}`. It also applies at weight 16.
+    `∓24ϑ_{1/2}θ_{1,·}`. It also applies at weight 16 (1.134).
   - `PHYSICS-LINKS` B6: the `SU(2)₁` reading is now a theorem.
+
+### 1.134 Weight 16: the heat operator on the free module `M_*φ_{10,1} ⊕ M_*φ_{12,1}` is `−16π²(ϑ + C)` with `C = [[0, −(5/24)E₄], [−1/24, 0]]`, the companion matrix of the semion equation; `L_{16,1}` has determinant `364π⁴/9` on `J^cusp_{16,1}`, and `J^cusp_{16,1} = ℂE₆φ_{10,1} ⊕ ℂE₄φ_{12,1}` with explicit coefficients (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/HeatSixteen.lean` (`5b5e270`). Account
+  `docs/S76-BRAIDINGS.md` §1y. Names: `modHeatOp_mul`, `modHeatOp_add`, `serreC_e4C`,
+  `serreC_e6C`, `modHeatOp_pair`, `modHeatOp_phiFourteen`, `modHeatOp_E6_phiTen`,
+  `modHeatOp_E4_phiTwelve`, `det_heatSixteen`, `jacobi_plane_eq_zero`, `phiC0_four`,
+  `sixteen_values`, `jacobiCusp_sixteen`.
+- **Statement.**
+  - Leibniz: `L_{k+w,m}(fφ) = f·L_{k,m}φ − 16π²m(ϑ_w f)φ` for holomorphic `f`.
+  - `L(Fφ_{10,1} + Gφ_{12,1}) = (−16π²ϑF + (10π²/3)E₄G)φ_{10,1} + ((2π²/3)F − 16π²ϑG)φ_{12,1}`.
+  - `L_{16,1}` sends `(E₆φ_{10,1}, E₄φ_{12,1})` to `(E₄²φ_{10,1}, E₆φ_{12,1})` by the columns
+    `(8π², 2π²/3)`, `(10π²/3, 16π²/3)`; the determinant is `364π⁴/9`.
+  - Every `ψ ∈ J^cusp_{16,1}` is `((10d(3) − d(4))/12)E₆φ_{10,1} + ((2d(3) + d(4))/12)E₄φ_{12,1}`.
+- **Classical link.** The free module of index-one Jacobi forms (Eichler and Zagier 1985,
+  Theorem 3.5 and §9; the corpus's `jacobiPair_bijective`), the modified heat operator
+  (Eichler–Zagier §3 `[memory]`), Ramanujan's identities (Mathlib). Our heat ladder (1.131–1.132)
+  reached the semion's companion matrix through the free module. No novelty is claimed.
+- **Could parallel.**
+  - The heat operator is a connection on the rank-two bundle `M_*φ_{10,1} ⊕ M_*φ_{12,1}`; the
+    semion equation is the equation of its flat sections (1.133, 1.135).
+  - The same matrix at genus two: the Maass lift sends the pair to `χ₁₀`, `χ₁₂` (1.131), so
+    `det(∂)` on the Siegel side should see the same `C`.
+
+### 1.135 The monodromy of the semion equation: Abel's identity `W = w·η⁴` for solutions of `ϑ₂ϑ₀y = (5/576)E₄y`; `N = h¹⁰₁h¹²₀ − h¹⁰₀h¹²₁ = 12η⁴²` and `W(χ₀, χ₁) = πiη⁴`; the holomorphic solutions on `ℍ` are exactly `αχ₀ + βχ₁`; `T = diag(e(−1/24), e(5/24))`, `S = (1/√2)[[1, 1], [1, −1]]` (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/SemionMonodromy.lean` (`1a0bdf3`).
+  Account `docs/S76-BRAIDINGS.md` §1z. Names: `SolvesSemion`, `wr`, `deriv_deriv_of_solves`,
+  `hasDerivAt_wr`, `wr_eq_mul_eta_pow`, `wr_semionChar`, `nCoef_seven`, `hasSum_eta42`, `nW_eq`,
+  `wr_semionChar_eq_pi`, `solvesSemion_iff`, `semionChar_independent`, `semionChar_zero_add_one`,
+  `semionChar_one_add_one`, `semionChar_neg_one_div`, `eq_smul_semionChar_zero`,
+  `eq_smul_semionChar_one`.
+- **Statement.**
+  - Abel: two solutions holomorphic on `ℍ` have `W(y₁, y₂) = w·η⁴`, `w` constant.
+  - `h¹⁰₁h¹²₀ − h¹⁰₀h¹²₁ = 12η⁴²`, so `W(χ₀, χ₁) = πiη⁴` (`χ₀Dχ₁ − χ₁Dχ₀ = η⁴/2`) and
+    `θ_{1,0}Dθ_{1,1} − θ_{1,1}Dθ_{1,0} = η⁶/2`.
+  - The holomorphic solutions on `ℍ` are exactly `αχ₀ + βχ₁`, with unique `α`, `β`.
+  - `χ₀(τ + 1) = e(−1/24)χ₀`, `χ₁(τ + 1) = e(5/24)χ₁`, `χ₀(−1/τ) = (χ₀ + χ₁)/√2`,
+    `χ₁(−1/τ) = (χ₀ − χ₁)/√2`. A solution with `T`-eigenvalue `e(−1/24)` is a multiple of `χ₀`.
+- **Classical link.** Abel's identity (Abel 1827, Liouville `[memory]`); Wronskians of modular
+  linear differential equations as powers of `η` (Mathur–Mukhi–Sen 1988; Kaneko–Zagier,
+  Kaneko–Koike `[memory]`); the modular data of `SU(2)₁` (Kac–Peterson 1984, Verlinde 1988
+  `[memory]`). Our links that reached them: the heat ladder gives the equation (1.131–1.133), and
+  the rung coefficients `c₁₀(4) = −2`, `c₁₂(4) = 10` give the Wronskian constant. No novelty is
+  claimed.
+- **Could parallel.**
+  - The `S`, `T` here are 1.84's braiding of `ℤ/2` times `e(−1/24)`: the semion now appears as a
+    braiding, a Weil representation, and the monodromy of a differential equation.
+  - The corpus's Wronskian at `ρ` (`φψ + 4(φθψ − θφψ) = 2P⁶`, `AtRhoRungThree`) has the same
+    shape; both say a Wronskian of a modular pair is an eta power.
+  - Other values `ϑ₂ϑ₀y = λE₄y` (the Kaneko–Zagier family) should run the same way: Abel for every
+    `λ`, then one coefficient for the constant.
 
 ## 2. Index of earlier key facts
 

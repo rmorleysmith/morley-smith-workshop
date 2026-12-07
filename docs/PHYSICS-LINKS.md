@@ -928,7 +928,7 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
 - **Later.** The same reading for the vector-valued pairing of a non-unimodular `L` (characters
   of a level-one theory with discriminant group `L^∨/L` as its anyons, as in S76 §1q).
 
-### B6. The heat ladder as the `SU(2)₁` equation; `Δ` as a heat operator of every mass (S76 §1w, §1x)
+### B6. The heat ladder as the `SU(2)₁` equation; `Δ` as a heat operator of every mass (S76 §1w–§1z)
 
 - **Mathematics (Lean, §1w).** The theta components `h_μ` of `φ_{10,1}` solve
   `ϑ_{23/2}ϑ_{19/2}h = (5/576)E₄h` (two rungs of the modified heat operator). On the Siegel side,
@@ -936,6 +936,13 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   `8πim∂_τ − ∂_z²`, and intertwines the Maass lift.
 - **Mathematics (Lean, §1x).** `h_1 = η¹⁸θ_{1,0}`, `h_0 = −η¹⁸θ_{1,1}`, and the characters
   `χ_μ = θ_{1,μ}/η` solve `ϑ₂ϑ₀χ = (5/576)E₄χ` (`SemionTheta.serreC_serreC_semionChar`).
+- **Mathematics (Lean, §1y).** On the free module `M_*φ_{10,1} ⊕ M_*φ_{12,1}` the heat operator is
+  `−16π²(ϑ + C)` with `C = [[0, −(5/24)E₄], [−1/24, 0]]`, the companion matrix of the semion
+  equation (`HeatSixteen.modHeatOp_pair`); at weight 16 it is a `2 × 2` matrix of determinant
+  `364π⁴/9`.
+- **Mathematics (Lean, §1z).** The holomorphic solutions on `ℍ` are exactly `αχ₀ + βχ₁`;
+  `W(χ₀, χ₁) = πiη⁴` (from `h¹⁰₁h¹²₀ − h¹⁰₀h¹²₁ = 12η⁴²`); `T = diag(e(−1/24), e(5/24))`,
+  `S = (1/√2)[[1, 1], [1, −1]]` on the characters (`SemionMonodromy`).
 - **Physics** (`[memory]`, calibrated exactly in `scripts/numerics/heat_ladder_semion_check.py`).
   With `u = h/η¹⁹` the equation is Mathur–Mukhi–Sen's second-order equation with indicial roots
   `−1/24`, `5/24`: central charge 1, primaries of weight `0` and `1/4`, the `SU(2)₁` WZW model
@@ -943,8 +950,15 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   two `SU(2)₁` characters; their modular `S`-matrix is the semion's (A37).
   `8πim∂_τ − ∂_z²` is a Schrödinger (heat) operator in imaginary time `τ` with mass `m`, so `Δ`
   packages one such operator for every mass, one per Fourier–Jacobi coefficient.
-- **Later.** Weight 16 gives a `2 × 2` first-order system (two cusp forms); its monodromy would
-  be a rank-2 representation to compare with other `c`-values in the MMS list.
+- **Physics of §1y–§1z** (`[memory]`, reading only). The monodromy is the modular data of
+  `SU(2)₁`: `T = e(−c/24)·diag(1, e(h))` with `c = 1`, `h = 1/4`, and the Verlinde `S`. The
+  factor `e(−1/24)` is the central-charge (framing) phase; without it `S`, `T` are the semion
+  braiding of A37. `W ∝ η⁴` with no further zeros is the "Wronskian index 0" case of the MMS
+  classification. The heat operator as `ϑ + C` reads as a flat connection on the rank-two bundle
+  of characters: the Jacobi-form side (heat ladder) and the conformal-field side (characters) are
+  the same flat bundle.
+- **Later.** Other members of `ϑ₂ϑ₀y = λE₄y` (the MMS list: `c = 2/5, 1, 2, 14/5, 4, 26/5, 6,
+  7, 38/5, 8`) by the same route: Abel for every `λ`, one coefficient for the constant.
 
 ## Where these go
 
