@@ -9921,8 +9921,31 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
 92. **Fricke.** Items 89–91: `Θ(−1/τ) = −(τ¹⁰/4)·2·(1/16)Θ(τ/2)`; put `τ = 2z`. With
     `Θ = 768f₂` and S73's `W2_apply`, `atkinLehner_coeff_two`: `W₂f₂ = −f₂`, `a₂ = 16`.
 
-Done in Lean: items 1–92, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+93. **Words.** `s⁸ = 1` and `s² = r³` give `r²⁴ = 1`, so `s⁻¹ = s⁷` and `r⁻¹ = r²³`. A property
+    true at `1`, `s`, `r` and closed under products holds on all of `Mp₂(ℤ)`.
+94. **The scalar factor.** `m_k(g, τ) := (1 ∣ g)(τ)` for the trivial representation on `ℂ`. By
+    induction on words, `(F ∣ ab) = (F ∣ a) ∣ b` gives `m(ab, τ) = m(b, τ)m(a, bτ)` and
+    `(F ∣ g)(τ) = m_k(g, τ)ρ(g)⁻¹F(gτ)`. At `s` and `r` the factors are `(√τ)^{−k}` and
+    `(√(τ + 1))^{−k}`, so `m_k = m_1^k`.
+95. **`u₄`.** `S T⁻⁴ S⁻¹ = (1 0; 4 1)`, and `ρ(u₄) = ρ(s)ρ(t)⁻⁴ρ(s)⁻¹ = 1` when `ρ(t)⁴ = 1`. On a
+    `2`-torsion module `4q(x) = q(2x) = 0` (`q(nx) = n²q(x)`), so `T⁴ = 1`. Semions are
+    `(ℤ/2)^ι`. For `√2ℤ³`, `γ` in the dual has `√2γ_j ∈ ℤ`, so `2γ = √2(√2γ) ∈ √2ℤ³`.
+96. **`j` against `m`.** One semion's theta vector has `0`-component `θ(2τ)`. Invariance under
+    `u₄` gives `θ(2τ) = m₁(u₄, τ)θ(2U₄τ)`. Since `θ` does not vanish on `ℍ` (TauCeti's product),
+    `j(U₄, τ)m₁(u₄, τ) = 1`.
+97. **`Γ₀(4)`.** The six cosets have representatives `1`, `S`, `(1 0; 1 1)`, `(1 0; 2 1)`,
+    `(1 0; 3 1)` and `(2 1; 1 1)`, whose first columns are the points of `ℙ¹(ℤ/4)`. `S` permutes
+    them as `(0 1)(2 4)(3 5)`, with transition elements `1`, `−1`, `−U⁻¹T` and `T⁻¹U`. `T`
+    permutes them as `(1 2 5 4)`, with `T`, `T⁻¹`, `1`, `−T⁻¹U` and `−U⁻¹TU⁻¹T`. TauCeti's
+    criterion then gives `Γ₀(4) = ⟨−1, T, U₄⟩`. The law `f(γz) = j(γ, z)ⁿf(z)` holds on a
+    subgroup, since `j` is a nonvanishing cocycle.
+98. **The cube.** The cube vector `F` (weight `11/2`, §1j) satisfies `F(τ) = m₁₁(u₄, τ)F(U₄τ)`.
+    With `m₁₁ = m₁¹¹` and item 96, `g(U₄τ) = j¹¹g(τ)`. `T` holds because the exponents are
+    integers, and `−1` acts trivially. Regrouping the sum over `ℤ³` by `|k|²` (`tsum_fiberwise`)
+    gives `g = Σ b(n)qⁿ`.
+
+Done in Lean: items 1–98, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
-(49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74), 1.117 (75–80), 1.119 (81–87) and
-1.121 (88–92).
+(49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74), 1.117 (75–80), 1.119 (81–87),
+1.121 (88–92) and 1.123 (93–98).
 

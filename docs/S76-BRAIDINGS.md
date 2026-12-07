@@ -804,6 +804,45 @@ Not done: the general statement for any `2`-modular lattice and harmonic (TauCet
 `thetaSeries_slash_frickeGL` is the plain case); the character of the similarity on other
 harmonics.
 
+## 1o. The odd-weight bridge: metaplectic forms on `Γ₀(4)` (`HalfIntegralBridge`, 7 Dec 2026)
+
+S76's own choice after §1n (the owner passed over the question of what to take next). §1i defines
+the slash of weight `k/2` by words in `s` and `r`. The corpus's half-integral forms on `Γ₀(4)`
+(`Siegel.PlusSpace.HalfIntegralLaw`, used by `S73/LatticeHeat` and `Siegel/TunnellSeries`) use
+Shimura's multiplier `j(γ, z) = θ(γz)/θ(z)`, `θ(z) = Σ q^{n²}` (TauCeti's `thetaAutomorphy`).
+This section joins the two in odd weight; even weight is §1m's `mslash_eq_slashSL`.
+
+| Lean name | Statement |
+|---|---|
+| `mp_induction` | every element of `Mp₂(ℤ)` is a word in `s` and `r` (`s⁻¹ = s⁷`, `r⁻¹ = r²³`) |
+| `mAut`, `mslash_one_apply`, `mAut_mul` | the scalar factor `m_k(g, τ)` (the constant `1` slashed with the trivial representation) is a cocycle, `m(ab, τ) = m(b, τ)m(a, bτ)` |
+| `mslash_apply`, `mAut_pow` | **`(F ∣ g)(τ) = m_k(g, τ)ρ(g)⁻¹F(gτ)`**, and `m_k = m_1^k` |
+| `u4`, `toSL_u4`, `map_u4`, `mslash_u4_apply` | `u₄ = s t⁻⁴ s⁻¹` lies over `U₄ = (1 0; 4 1)`; if `ρ(t)⁴ = 1`, `u₄` slashes by `m_k` alone |
+| `weilT_pow_four`, `weilRep_t_pow_four`, `two_zsmul_aZero`, `two_zsmul_cube` | on a `2`-torsion module `4q(x) = q(2x) = 0`, so `T⁴ = 1`; `n` semions and the discriminant module of `√2ℤ³` are `2`-torsion |
+| `thetaVec_one_zero`, `jacobiTheta_u4`, `thetaAutomorphy_u4_mul_mAut` | one semion: `θ(2τ) = m₁(u₄, τ)θ(2U₄τ)`, so **`j(U₄, τ)m₁(u₄, τ) = 1`** |
+| `gamma0_four_le` | **`Γ₀(4) = ⟨−1, T, U₄⟩`**, by TauCeti's coset criterion `eq_of_le_of_perm_S_T` on the six points of `ℙ¹(ℤ/4)` |
+| `lawStab`, `neg_one_mem_lawStab`, `T_mem_lawStab`, `halfIntegralLaw_of_le` | the law `f(γz) = j(γ, z)ⁿf(z)` holds on a subgroup of `SL(2, ℤ)` |
+| `u4Mat_mem_lawStab`, `halfIntegralLaw_of_mslash` | **the bridge**: a periodic component of a vector-valued form of weight `k/2` with `ρ(t)⁴ = 1` satisfies `HalfIntegralLaw 4 k 1` |
+| `cubeForm`, `cubeThetaVecP4_zero_eq`, `summable_cubeForm`, `hasSum_cubeForm` | `g(τ) = Σ_{k ∈ ℤ³} P₄(k)q^{|k|²} = Σ_n b(n)qⁿ`, `b(n) = Σ_{|y|² = n} P₄(y)` (`ShimuraLift.cubeSum ShimuraLift.P4Z`); `(4/5)g` is the `0`-component of §1j's cube vector |
+| `halfIntegralLaw_cubeForm`, `halfIntegralLaw_cubeSum` | **`g` is a form of weight `11/2` on `Γ₀(4)` in Shimura's sense**: `g(γz) = j(γ, z)¹¹g(z)` |
+
+The proof, in one line: `θ` and `g` are components of metaplectic forms whose modules are
+`2`-torsion, so `u₄` acts on both by the scalar alone, to the powers `1` and `11`; the quotient
+`θ(U₄τ)/θ(τ)` is Shimura's `j`; and `−1`, `T`, `U₄` generate `Γ₀(4)`.
+
+The reading. The level is the order of `T` on the module. Here `T⁴ = 1` because the module is
+`2`-torsion and `q(2x) = 4q(x)`, which gives level `4`; in §1m `T² = 1` on the `D₄` module gave
+level `2`. Shimura's multiplier needs no square-root bookkeeping: the semion theta vector carries
+the branch, and `m_k = m_1^k` carries it to every weight. The form `g` is the input that
+Waldspurger's theorem takes, and its coefficients are those of §1k–§1l. It is not in Kohnen's plus
+space, since `b(1) = 12` (`cubeSum_P4Z_one`) while the plus condition in weight `5 + 1/2` asks
+`b(n) = 0` for `n ≡ 1, 2 (mod 4)`.
+
+Not done: holomorphy and growth at the three cusps of `Γ₀(4)` as a structure (no half-integral
+weight type in Mathlib; the corpus has `PlusCuspForm` for the plus space); modules with
+`ρ(t)⁴ ≠ 1` (levels `4N`); the comparison of `m_1(g, ·)` with `j(γ, ·)⁻¹` for every lift, not only
+through the law.
+
 ## 2. The table for `ℤ/2`
 
 The family `ζ` with `ζ⁴ = 1` (`twoBraiding`) gives four braided categories on two simple objects:
@@ -990,6 +1029,13 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
   (1970) at `p = 2`. Our links reach them through Poisson summation for the harmonic theta vector
   (§1j), the glue vector of §1m, and the similarity `(1 + i)` of the Hurwitz order, under which
   `P₄ ∘ Hopf` is invariant.
+- **`halfIntegralLaw_of_mslash`, `halfIntegralLaw_cubeSum`, `gamma0_four_le`.** Shimura's forms of
+  half-integral weight on `Γ₀(4)` through the theta multiplier (1973), the classical fact that a
+  harmonic theta series of `ℤ³` of degree `ν` has weight `3/2 + ν` on `Γ₀(4)` (Schoeneberg 1939,
+  Hecke 1940 `[memory]`), and the generation of `Γ₀(4)` by `−1`, `T`, `(1 0; 4 1)` (standard;
+  Koblitz's text, Ch. IV `[memory]`). Our links reach them through the Weil representation of
+  semions (§1g, §1i), the metaplectic slash factored into a cocycle, and `T⁴ = 1` on `2`-torsion
+  modules.
 
 ## 5. What the libraries had, and what this adds
 
@@ -1187,6 +1233,20 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   `IsUnimodular.covolume_eq_one` give the covolume. TauCeti's `ThetaSeries/Fricke.lean`
   (`thetaSeries_slash_frickeGL`) is the Fricke law for plain theta series `Θ_L`, with
   `√N • L^∨` as partner; no harmonic version and no similarity of a quaternion order.
+- **The odd-weight bridge (§1o, 7 Dec 2026).** octo (`--scope everything`) for "Gamma0 4 is
+  generated by -1, T and the matrix (1 0; 4 1)" returns Mathlib's `CongruenceSubgroup.Gamma0`
+  API (`Gamma0_mem`, `Gamma0Map`, `Gamma0_is_congruence`), no generators; "metaplectic automorphy
+  factor half-integral weight cocycle square root of cz+d" and "theta series of a lattice with
+  harmonic polynomial is a modular form of half-integral weight on Gamma0(4)" return the
+  discriminant `Δ`, `E₄`, `ModularForm.Λ` and `jacobiTheta_T_sq_smul`, nothing half-integral.
+  `grep -rln "Gamma0 4"` over TauCeti (pin `0ebf08ec8a`) lists two files:
+  `CongruenceSubgroups/Basic.lean` (`Gamma0_four_index`) and `JacobiTheta/Multiplier.lean`
+  (`thetaAutomorphy` and Shimura's formula on `Γ₀(4)`, used here). TauCeti's worked Farey symbols
+  are `levelOne`, `oddSingleton`, `gamma0Two`, `gammaTwo` and `indexSeven43`, none for `Γ₀(4)`.
+  Corpus: `Siegel/PlusSpace.lean` says its route "avoids square roots and generators of `Γ₀(4)`";
+  `Siegel/PlusSpaceConverse.lean` uses `(1 0; 4 1)` as one element; `HalfIntegralLaw` is used by
+  `S73/LatticeHeat` (`θ³`, from the theta monoid) and `Siegel/TunnellSeries`. `git grep "Gamma0 4"`
+  over `morley-smith-formal` at `origin/main` lists the same `Siegel/` files.
 
 ## 6. Open
 
@@ -1205,9 +1265,10 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
      weight `n/2`), and so are harmonic weights (§1j: weight `n/2 + k`). Still open: the pairing
      of the theta vector of `⟨2N⟩` with the plus-space components, the identification with the
      analytic `Mp₂(ℤ)` of pairs `(γ, √(cτ + d))` in odd weight (even weight is §1m's
-     `mslash_eq_slashSL`). The scalar `Γ₀(2)` form of the Shimura lift and the newform
-     identification are done (§1m, with S73's 1.118), and so is its Fricke involution on the
-     theta side (§1n, with S73's 1.120);
+     `mslash_eq_slashSL`; odd weight on `Γ₀(4)` for `2`-torsion modules is §1o's
+     `halfIntegralLaw_of_mslash`, open for `ρ(t)⁴ ≠ 1`). The scalar `Γ₀(2)` form of the Shimura
+     lift and the newform identification are done (§1m, with S73's 1.118), and so is its Fricke
+     involution on the theta side (§1n, with S73's 1.120);
    - genus `g`: `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3; PaperLib's `prodTensorEquiv`);
    - condensation of a boson subgroup is done (§1e, our own proof that the fibre sum intertwines
      `S` and `T`), and so is gluing for theta series, with worked examples `Dₙ ⊂ Dₙ⁺` and

@@ -3864,6 +3864,35 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     with the square classes of the weight-`11/2` form (1.117). The even rank is the first
     constraint on that side (not formalised).
 
+### 1.123 The level of a half-integral weight form is the order of `T`: on a `2`-torsion module `T⁴ = 1`, so `u₄ = s t⁻⁴ s⁻¹` slashes by the metaplectic scalar alone, that scalar is the inverse of Shimura's `j` at `U₄`, and the cube's `Σ b(n)qⁿ` is a form of weight `11/2` on `Γ₀(4)` (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/HalfIntegralBridge.lean` (`1889710`).
+  Account `docs/S76-BRAIDINGS.md` §1o. Names: `mp_induction`, `mAut`, `mAut_mul`, `mslash_apply`,
+  `mAut_pow`, `u4`, `mslash_u4_apply`, `weilT_pow_four`, `two_zsmul_aZero`, `two_zsmul_cube`,
+  `thetaAutomorphy_u4_mul_mAut`, `gamma0_four_le`, `lawStab`, `halfIntegralLaw_of_mslash`,
+  `cubeForm`, `hasSum_cubeForm`, `halfIntegralLaw_cubeForm`, `halfIntegralLaw_cubeSum`.
+- **Statement.**
+  - The metaplectic slash of weight `k/2` factors as `(F ∣ g)(τ) = m_k(g, τ)ρ(g)⁻¹F(gτ)`, with a
+    scalar cocycle `m_k = m_1^k`.
+  - On a `2`-torsion module, `4q(x) = q(2x) = 0`, so `T⁴ = 1` and `ρ(u₄) = 1` for
+    `u₄ = s t⁻⁴ s⁻¹` over `U₄ = (1 0; 4 1)`.
+  - One semion's theta vector gives `j(U₄, τ)m_1(u₄, τ) = 1`, with `j = θ(γz)/θ(z)` Shimura's
+    multiplier; `Γ₀(4) = ⟨−1, T, U₄⟩`.
+  - Hence every periodic component of such a form satisfies Shimura's law on `Γ₀(4)`, and the
+    cube's `g = Σ b(n)qⁿ`, `b(n) = Σ_{|y|² = n} P₄(y)`, has weight `11/2` there.
+- **Classical link.** Our links reached Shimura's definition of forms of half-integral weight
+  (1973), the weight `3/2 + ν` of harmonic theta series of `ℤ³` on `Γ₀(4)` (Schoeneberg 1939,
+  Hecke 1940 `[memory]`), and the generators of `Γ₀(4)` (standard; Koblitz's text, Ch. IV
+  `[memory]`). The route is S76's semion Weil representation (§1g, §1i), the factored slash, and
+  the order of `T`. No novelty is claimed.
+- **Could parallel.**
+  - 1.119: the level `2` of `Θ_Q(0) + Θ_Q(h)` is the order of `T` on the `D₄` module. Here the
+    level `4` is the order of `T` on a `2`-torsion module. The same rule should give level `4N`
+    for `⟨2N⟩` and the plus space (open).
+  - Waldspurger's theorem takes `g ∈ M_{11/2}(Γ₀(4))` in Shimura's sense as input, with the square
+    classes of 1.117 and the twists `L(f₂ ⊗ χ_D, 5)` of 1.122 (S75's R2). `g` is not in Kohnen's
+    plus space (`b(1) = 12`).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
