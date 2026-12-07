@@ -10140,9 +10140,47 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     splitting with `e = e₆` gives `dim J_{6,1} = 1 + dim S₆ + dim S₈ = 1`, `J_{6,1} = ℂe₆`, and
     the formula for every even `k ≥ 4` (`jacobiSixOne_eq`, `finrank_jacobiOneCoeffs_even`).
 
-Done in Lean: items 1–133, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+134. **Any index, any coefficients.** Item 127 along every complex line `t ↦ (pt + p₀, at + b)`:
+    with `y = Im(pt₀ + p₀)` and `R = y/(2(‖p‖ + 1))`, the hypothesis of item 126 is dominated by
+    the expansion's own absolute convergence (from `HasSum` by `summable_norm_iff`) at
+    `τ₁ = i(y − R‖p‖)` and `z = i(Im(at₀ + b) ∓ R‖a‖)` (`hasDerivAt_line`). Items 126–132 then
+    hold for any `c(n, r)` vanishing at `n < 0` and any index `m ∈ ℂ`, with `8πim∂_τ`, `e(mz²/τ)`
+    and `β = 2π²m(2k − 1)/3` (`heat_S_law`, `modHeatOp_S`, `hasSum_modHeat`, `modHeat_mem`). The
+    index-one statements of items 126–133 are corollaries (`HeatOperator.modHeat_jc`,
+    `modHeatCoef_mem`).
+135. **Serre equivariance.** If `h_μ(−1/τ) = j(τ)Σ_ν M_{μν}h_ν(τ)` on `Im τ > 0` and
+    `j′ = (w/τ)j`, differentiate at `τ`: `h′_μ(−1/τ)τ⁻² = (w/τ)jΣMh + jΣMh′`. Substitute into
+    `ϑ_wh_μ(−1/τ)` with `E₂(−1/τ) = τ²E₂ − 6iτ/π`: the extra terms are `(2πi)⁻¹wτ·jΣMh` and
+    `(w/12)(6iτ/π)·jΣMh`, and `1/(2πi) + i/(2π) = 0` (`serreC_S`).
+136. **The weight factor.** `Re(−2Niσ) = 2N Im σ > 0`, so `u^{1/2}` with `u = −2Niσ` has
+    derivative `½u^{−1/2}u′ = u^{1/2}/(2σ)`, and the quotient rule gives
+    `(σᵏu^{−1/2})′ = ((k − ½)/σ)σᵏu^{−1/2}` (`hasDerivAt_sFactorLevel`).
+137. **Derivative and `E₂`-product of a component.** For `F_μ = Σ_D b_μ(D)e(Dτ/4N)` with
+    `b_μ = 0` at `D ≤ 0`, item 126 with `R = Im x/2` and `QSummable` at height `Im x/2` gives the
+    termwise derivative of `Σ b(D)e(Dx)` (`hasDerivAt_qser`), so
+    `(2πi)⁻¹F′_μ = Σ(D/4N)b_μ(D)e(Dτ/4N)`. The product with `E₂ = Σ cE2(i)e(iτ)` converges
+    absolutely; reindex `ℕ × ℤ` by `(D, i) ↦ (i, D − 4Ni)`, where each fibre is finite because
+    `b_μ(D − 4Ni) = 0` for `i > D` (`hasSum_qmul`).
+138. **The family `ϑ_wF_μ`.** Its coefficients
+    `b′_μ(D) = (D/4N)b_μ(D) − (w/12)Σ_{i ≤ D}cE2(i)b_μ(D − 4Ni)` vanish at `D ≤ 0` and off
+    `D ≡ −μ² (4N)` (since `D − 4Ni + μ² ≡ D + μ²`), are even in `μ`, and are absolutely summable
+    at every height because the series of item 137 converges (`serreFam`, `comp_serreFam`).
+139. **The `S`-law in weight `k + 2`.** Item 135 with `h = F`, `j = sFactorLevel N k` (item 136,
+    `w = k − ½`) and `M_{μν} = e(2μν/4N)`, then `σ²j_k = j_{k+2}` (`sLaw_serreFam`); the corpus's
+    `toJacobiForm` gives `heatJacobiForm : JacobiForm (k + 2) N`.
+140. **The reading on coefficients.** With `D = 4Nn − r²` and `c(n, r) = b_r(D)`:
+    `−16π²N·(D/4N) = −4π²D`, `16π²N(k − ½)/12 = 2π²N(2k − 1)/3 = β`, and
+    `Σ_{i ≤ n}cE2(i)b_r(4N(n − i) − r²) = Σ_{i ≤ D}cE2(i)b_r(D − 4Ni)` after extending both sums
+    to `i ≤ n + D` (`modHeat_jc`). Uniqueness of the expansion gives
+    `L_{k,N}φ = −16π²N·Σ_μ(ϑ_{k−½}F_μ)θ_μ` (`modHeatOp_jacobiFun`, `modHeatOp_eq_sum`).
+141. **Corpus Jacobi cusp forms.** For `φ` of even weight `k` with expansion `c` vanishing at
+    `4Nn − r² ≤ 0`, the corpus's `CompData.ofJacobi` and `sLaw_ofJacobi` give `F` with
+    `F.jc = c`; items 139 and 140 give `ψ = heatJacobiForm F` with `L_{k,N}φ = −16π²N·ψ`
+    (`exists_heat_jacobiForm`).
+
+Done in Lean: items 1–141, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
 (49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74), 1.117 (75–80), 1.119 (81–87),
 1.121 (88–92), 1.123 (93–98), 1.125 (99–104), 1.126 (105–110), 1.127 (111–118), 1.128
-(119–125) and 1.129 (126–133).
+(119–125), 1.129 (126–133) and 1.130 (134–141).
 

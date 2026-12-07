@@ -1131,14 +1131,87 @@ Zagier 1985, §3 `[memory]`; index 1 here); `J_{6,1} = ℂE_{6,1}` and
 only); the Serre derivative (Serre 1973 `[memory]`; Mathlib) in the reading.
 
 Not done:
-- index `m > 1` (the corpus's `jc` is index one; the proof is the same with `8πim∂_τ`,
-  `β = 2π²m(2k − 1)/3` and anomaly `4πim(2k − 1)/τ`);
-- the Serre-derivative reading in Lean (needs the theta decomposition of `J_{k,1}` with
-  half-integral components, §1p, §1q);
-- `L_k` on the corpus's `JacobiForm` (all of `SL₂(ℤ)`, the elliptic law, holomorphy), not only on
-  coefficient functions with the `S`-law;
+- index `m > 1`: done in §1u (`HeatIndex`, every `m ∈ ℂ` and every coefficient function);
+- the Serre-derivative reading in Lean: done in §1u, for cusp forms of every index `N`;
+- `L_k` on the corpus's `JacobiForm`: done in §1u for cusp forms of even weight
+  (`exists_heat_jacobiForm`); open for forms that are not cusp forms;
 - `e_{4,1}`, `e_{6,1}` as Cohen numbers in Lean, and `J_{2,1} = 0`;
 - `E_{6,1}` as the Jacobi Eisenstein series `Σ_{Γ_∞^J\Γ^J} 1|_{6,1}γ`.
+
+## 1u. The heat operator in every index, and the Serre-derivative reading (`HeatIndex`, `SerreHeat`, 7 Dec 2026)
+
+The owner's request after §1t ("investigate the Serre-derivative reading and continue pushing for
+the more general identities"). Commit `57aac4d`. `HeatIndex.lean` redoes §1t for every index
+`m ∈ ℂ` and every coefficient function `c(n, r)`; `HeatOperator.lean` now derives §1t's index-one
+statements from it. `SerreHeat.lean` proves §1t's reading: on the theta components, the modified
+heat operator is `−16π²N` times the Serre derivative in weight `k − ½`.
+
+| Lean name (`HeatIndex`) | Statement |
+|---|---|
+| `hasDerivAt_line` | **termwise derivative along every complex line `t ↦ (pt + p₀, at + b)`**, for any `c(n, r)` with `c = 0` at `n < 0`, wherever `Im(pt₀ + p₀) > 0` |
+| `hasDerivAt_tau`, `hasDerivAt_z`, `hasDerivAt_along`, `hasSum_dTau`, `hasSum_dZ` | `∂_τf`, `∂_zf` and `d/dt f(t, wt)` as series with coefficients `2πin·c`, `2πir·c` |
+| `heat_S_law` | **`(L_mf)(−1/τ, z/τ) = τ^{k+2}e(mz²/τ)(L_mf + 4πim(2k − 1)/τ·f)`** for `L_m = 8πim∂_τ − ∂²_z`, every `k ∈ ℤ`, `m ∈ ℂ` |
+| `heatOp`, `modHeatOp`, `heatC`, `modHeat`, `heatBeta` | `L_m` and `L_{k,m} = L_m + βE₂`, `β = 2π²m(2k − 1)/3`, on functions and on coefficients: `c(n, r) ↦ −4π²(4mn − r²)c(n, r) + βΣᵢ cE2(i)c(n − i, r)` |
+| `hasSum_heat`, `hasSum_E2_mul`, `hasSum_modHeat` | the expansions of `L_mf`, `E₂f` and `L_{k,m}f` |
+| `modHeatOp_S` | **`L_{k,m}f` has the `S`-law of weight `k + 2`** |
+| `sLawCoeffs`, `modHeat_mem` | the submodule of `S`-law expansions of weight `k` and index `m`, and **`L_{k,m}` maps it to weight `k + 2`** |
+
+| Lean name (`SerreHeat`) | Statement |
+|---|---|
+| `serreC`, `serreC_comp_ofComplex` | `ϑ_wh = (2πi)⁻¹h′ − (w/12)E₂h` on `ℂ`; on `ℍ` it is Mathlib's `serreDerivative` |
+| `serreC_S` | **equivariance in every weight `w ∈ ℂ`, for every matrix multiplier**: if `h_μ(−1/τ) = j(τ)Σ_ν M_{μν}h_ν(τ)` and `j′ = (w/τ)j`, then `ϑ_wh_μ(−1/τ) = τ²j(τ)Σ_ν M_{μν}ϑ_wh_ν(τ)` |
+| `hasDerivAt_sFactorLevel`, `sFactorLevel_add_two` | the weight factor `j(σ) = σᵏ(−2Niσ)^{−1/2}` of the components has `j′ = ((k − ½)/σ)j`, and `σ²j_k = j_{k+2}` |
+| `hasDerivAt_qser`, `hasSum_qmul` | termwise derivative of `Σ b(n)e(nx)`; Cauchy product with `Σ aᵢe(iLx)` |
+| `serreB`, `hasSum_serreB`, `serreFam`, `comp_serreFam` | **the family `ϑ_wF_μ` as a `CompData`**, coefficients `b′_μ(D) = (D/4N)b_μ(D) − (w/12)Σᵢ cE2(i)b_μ(D − 4Ni)` |
+| `sLaw_serreFam`, `heatJacobiForm` | **the `S`-law of weight `k` passes to weight `k + 2` under `ϑ_{k−½}`**; the result is a corpus `JacobiForm (k + 2) N` |
+| `modHeat_jc`, `modHeatOp_jacobiFun`, `modHeatOp_eq_sum` | **`L_{k,N}(Σ_μ F_μθ_μ) = −16π²N·Σ_μ(ϑ_{k−½}F_μ)θ_μ`**, on coefficients and on functions |
+| `exists_heat_jacobiForm` | **for every Jacobi cusp form `φ` of even weight `k` and index `N`, `L_{k,N}φ = −16π²N·ψ` with `ψ` a Jacobi cusp form of weight `k + 2`** |
+
+The proof. In `HeatIndex` the domination of `hasDerivAt_line` uses only the absolute convergence of
+the expansion itself (from the `HasSum` hypothesis, by `summable_norm_iff` in finite dimension), at
+`τ₁ = i(y − R‖p‖)` and `z = i(Im(at₀ + b) ∓ R‖a‖)`, with `y = Im(pt₀ + p₀)` and
+`R = y/(2(‖p‖ + 1))`. Nothing uses the corpus's `jc`, the elliptic law, or integrality of `m`; the
+constant is fixed by `β·6/π = 4πm(2k − 1)`. In `SerreHeat`, differentiating the multiplier law at
+`τ` gives `h′_μ(−1/τ) = τ²((w/τ)jΣMh + jΣMh′)`. In `ϑ_wh_μ(−1/τ)` the derivative of `j`
+contributes `(2πi)⁻¹wτ·jΣMh` and the `E₂`-defect `−6iτ/π` contributes `(w/12)(6iτ/π)·jΣMh`;
+these cancel because `1/(2πi) + i/(2π) = 0`. The weight factor: `Re(−2Niσ) = 2N Im σ > 0`, so
+`u^{1/2}` (`u = −2Niσ`) has derivative `u^{1/2}/(2σ)`. A component
+`F_μ = Σ_D b_μ(D)e(Dτ/4N)` is differentiated termwise, and `E₂F_μ` is a Cauchy product
+reindexed by `(D, i) ↦ (i, D − 4Ni)`, with finite fibres since `b_μ = 0` at `D ≤ 0`. The new family
+keeps the support `D ≡ −μ² (4N)` and the symmetry `b_{−μ} = b_μ`, and its absolute summability
+comes back from the convergent series. With `j = sFactorLevel N k`, the corpus's phase matrix
+`e(2μν/4N)` and `σ²j_k = j_{k+2}`, `serreC_S` is the `S`-law of weight `k + 2`. The reading is a
+coefficient identity: with `D = 4Nn − r²`, `−16π²N·(D/4N) = −4π²D`,
+`16π²N(k − ½)/12 = 2π²N(2k − 1)/3 = β`, and the two `E₂`-sums agree after extending both to
+`i ≤ n + D` (as §1t's `mulCoef_jc`). Uniqueness of the expansion gives the function identity, and
+`exists_heat_jacobiForm` runs it through the corpus's `CompData.ofJacobi`.
+
+What the reading says. The anomaly of the heat operator is the `E₂`-defect of the theta
+components. In `D = (2πi)⁻¹∂_τ`, `D_z = (2πi)⁻¹∂_z`,
+`L_{k,N} = −16π²N(D − D_z²/4N − ((k − ½)/12)E₂)`, and `D − D_z²/4N` kills every `θ_μ` (the heat
+equation of theta). Lean never differentiates `θ_μ`: on `qⁿζʳ` the operator `D − D_z²/4N` is
+multiplication by `(4Nn − r²)/4N = D/4N`, the exponent of `q` in `h_μ`. So the heat equation of
+theta is the statement that `qⁿζʳ` and `q^{D/4N}` carry the same `D`-eigenvalue. `serreC_S` is the
+Serre derivative of any vector-valued form with a multiplier, so it applies to the
+Weil-representation components of §1p and §1q. The fibre of §1t,
+`E₈ → E_{4,1} → ϑ_{7/2} → E_{6,1}`, now has a Lean step for its middle arrow in every index, for
+cusp forms.
+
+Classical links our route reached (no novelty claimed): the heat operator `L_m`, its anomaly and
+`L_m + βE₂ : J_{k,m} → J_{k+2,m}` in every index (Eichler and Zagier 1985, §3 `[memory]`); the
+theta decomposition, with components vector-valued modular forms of weight `k − ½` for the dual
+Weil representation (ibid., §5 `[memory]`); the Serre derivative and its equivariance (Serre 1973
+`[memory]`; Mathlib has integer weight with scalar slash by all of `SL₂(ℤ)`); the identification of
+the heat operator with the Serre derivative of the vector-valued components (standard in the
+vector-valued literature `[memory]`).
+
+Not done:
+- `L_{k,N}` on corpus `JacobiForm`s that are not cusp forms (`CompData` has `b_μ(D) = 0` at
+  `D ≤ 0`; `E_{4,1}` goes through §1t's index-one route);
+- the elliptic law in `sLawCoeffs` (its coefficient form `c(n + lr + ml², r + 2ml) = c(n, r)` is
+  preserved by `heatC` and by `mulCoef`, but is not stated);
+- `L_{10,1}φ_{10,1}` as a multiple of `φ_{12,1}` (S66's `φ_{10,1}`), and Rankin–Cohen brackets of
+  Jacobi forms through `serreC_S`.
 
 ## 2. The table for `ℤ/2`
 
@@ -1659,6 +1732,24 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   (the heat equation of the theta components `θ_{m,μ}`); no heat operator on Jacobi forms, no
   anomaly, no `E_{6,1}`. So `heat_S_law`, `modHeatCoef_mem`, `eSixOne` and
   `finrank_jacobiOneCoeffs_even` are not in the libraries listed.
+
+- **§1u, the heat operator in index `m` and the Serre reading (listed 7 Dec 2026).** Octo
+  (`--scope everything`; "Serre derivative of vector-valued modular form with multiplier system",
+  "Serre derivative transforms under S in half-integral weight", "heat operator on Jacobi form
+  equals Serre derivative of theta components", "derivative of q-series termwise Cauchy product
+  with E2") returns Mathlib's `Derivative.serreDerivative`, `serreDerivativeMF`,
+  `serreDerivative_slash_equivariant` (weight `k ∈ ℤ`, scalar slash by `SL₂(ℤ)`),
+  `normalizedDerivOfComplex_E₂` and `jacobiTheta_S_smul`; nothing in complex or half-integral
+  weight, nothing with a matrix multiplier, nothing on Jacobi forms. TauCeti (pin `0ebf08ec8a`):
+  `grep -rliE "serre ?derivative|serreDeriv"` finds no file; "heat operator" finds only §1t's
+  parabolic-PDE and Ricci-flow files. `TauTrack/` and `morley-smith-formal` at `origin/main`
+  (`git grep -lE "serreDerivative|heat operator|heatOp"`): only `SerreDerivative/Basic`,
+  `Challenge` and `Solution` (`∂₁₂Δ = 0`, Ramanujan's vector field; scalar, level one). PaperLib
+  (`gh search code`): "serreDerivative" gives `QuasiModular.lean`, `RankinCohen/Bracket.lean` and
+  `ModularDifferentialEquation/`, all scalar on `ℍ`; "serreDerivative weil", "serreDerivative
+  vector valued", "serreDerivative jacobi", "theta decomposition heat" and "modifiedHeat" give no
+  hits. So `serreC_S`, `sLaw_serreFam`, `modHeatOp_eq_sum`, `exists_heat_jacobiForm`, and
+  `heat_S_law` and `modHeat_mem` in index `m`, are not in the libraries listed.
 
 ## 6. Open
 

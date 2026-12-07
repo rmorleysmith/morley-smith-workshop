@@ -4091,7 +4091,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `docs/S76-BRAIDINGS.md` §1t. Names: `hasDerivAt_affine`, `S_law_dtau`, `S_law_dzz`,
   `heat_S_law`, `E2c_S`, `hasSum_heat`, `hasSum_E2_mul`, `modHeatCoef_mem`, `eSixOne`,
   `eSixOne_zero`, `eSixOne_apply`, `jacobiSixOne_eq`, `finrank_jacobiOneCoeffs_even`.
-  Calibration: `scripts/numerics/e6_heat_operator_cohen.py`.
+  Calibration: `scripts/numerics/e6_heat_operator_cohen.py`. Since `57aac4d` the analytic lemmas
+  live in `HeatIndex.lean` under general names (`hasDerivAt_line`, `heat_S_law`, `E2c_S`,
+  `hasSum_heat`, `hasSum_E2_mul`; 1.130), and `HeatOperator.lean` derives the index-one
+  statements (`modHeat_jc`, `modHeatCoef_mem`).
 - **Statement.**
   - For `f = Σ d(4n − r²)qⁿζʳ` with `d(N) = 0` for `N < 0` and the `S`-law of weight `k ∈ ℤ`:
     `(Lf)(−1/τ, z/τ) = τ^{k+2}e(z²/τ)·(Lf(τ, z) + 4πi(2k − 1)/τ·f(τ, z))`.
@@ -4117,13 +4120,54 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `D − ((k − ½)/12)E₂` is the Serre derivative in weight `k − ½` (Mathlib's `serreDerivative`,
     the corpus's `SerreDerivative/`). So, through 1.126's pairing `φ = Σ h_μθ_μ`, `L_k` is the
     Serre derivative of the half-integral components, and the anomaly `4πi(2k − 1)/τ` is the
-    `E₂`-defect in weight `k − ½`. Not in Lean.
+    `E₂`-defect in weight `k − ½`. In Lean since 1.130 (every index `N`, cusp forms).
   - The owner's fibre, this strand: `E₈` → `E_{4,1}` → (Serre derivative of the weight-`7/2`
     components) → `E_{6,1}` → `H(5, N)` → `L(−4, χ_D)`. Weights 4 and 6 are the generators of
     `J_{ev,1}` over `M_*` (classically `J_{ev,1} = M_*E_{4,1} ⊕ M_*E_{6,1}` `[memory]`), and both
     now come from `E₈`.
   - Index `m`: the same proof with `8πim∂_τ` gives the anomaly `4πim(2k − 1)/τ` and
-    `β = 2π²m(2k − 1)/3`; it needs only an index-`m` version of the corpus's `jc`.
+    `β = 2π²m(2k − 1)/3`. Done in 1.130, for every `m ∈ ℂ` and every coefficient function.
+
+### 1.130 The heat operator in every index is the Serre derivative of the theta components: for any expansion with the `S`-law of weight `k` and index `m ∈ ℂ`, `L_{k,m} = 8πim∂_τ − ∂_z² + (2π²m(2k − 1)/3)E₂` raises the weight by two; the Serre derivative `ϑ_w = (2πi)⁻¹d/dτ − (w/12)E₂` is equivariant in every weight `w ∈ ℂ` for every matrix multiplier; and on `φ = Σ_μ F_μθ_μ` of index `N`, `L_{k,N}φ = −16π²N·Σ_μ(ϑ_{k−½}F_μ)θ_μ`, so every Jacobi cusp form of even weight `k` gives one of weight `k + 2` (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/HeatIndex.lean`,
+  `TauTrack/Braiding/SerreHeat.lean` (`57aac4d`). Account `docs/S76-BRAIDINGS.md` §1u. Names:
+  `hasDerivAt_line`, `heat_S_law`, `modHeatOp_S`, `hasSum_modHeat`, `sLawCoeffs`, `modHeat_mem`;
+  `serreC`, `serreC_comp_ofComplex`, `serreC_S`, `hasDerivAt_sFactorLevel`, `hasDerivAt_qser`,
+  `hasSum_qmul`, `serreFam`, `comp_serreFam`, `sLaw_serreFam`, `heatJacobiForm`, `modHeat_jc`,
+  `modHeatOp_jacobiFun`, `modHeatOp_eq_sum`, `exists_heat_jacobiForm`.
+- **Statement.**
+  - For `f = Σ c(n, r)qⁿζʳ` (`c = 0` at `n < 0`) with `f(−1/τ, z/τ) = τᵏe(mz²/τ)f(τ, z)`, any
+    `k ∈ ℤ`, `m ∈ ℂ`: `(L_mf)(−1/τ, z/τ) = τ^{k+2}e(mz²/τ)(L_mf + 4πim(2k − 1)/τ·f)`, and
+    `L_{k,m}f` has the `S`-law of weight `k + 2`, with coefficients
+    `−4π²(4mn − r²)c(n, r) + βΣᵢ cE2(i)c(n − i, r)`.
+  - If `h_μ(−1/τ) = j(τ)Σ_ν M_{μν}h_ν(τ)` and `j′ = (w/τ)j`, then
+    `ϑ_wh_μ(−1/τ) = τ²j(τ)Σ_ν M_{μν}ϑ_wh_ν(τ)`.
+  - The plus-space weight factor `j_k(σ) = σᵏ(−2Niσ)^{−1/2}` has `j′_k = ((k − ½)/σ)j_k`.
+  - For a family `F_μ = Σ_D b_μ(D)e(Dτ/4N)` with the `S`-law of weight `k`, the family `ϑ_{k−½}F_μ`
+    has coefficients `(D/4N)b_μ(D) − ((k − ½)/12)Σᵢ cE2(i)b_μ(D − 4Ni)` and the `S`-law of weight
+    `k + 2`, and `L_{k,N}(Σ_μ F_μθ_μ) = −16π²N·Σ_μ(ϑ_{k−½}F_μ)θ_μ`.
+  - Every Jacobi cusp form `φ` of even weight `k` and index `N` has `L_{k,N}φ = −16π²N·ψ` with
+    `ψ` a Jacobi cusp form of weight `k + 2`.
+- **Classical link.** Our links reached the heat operator `L_m` and `L_m + βE₂ : J_{k,m} → J_{k+2,m}`
+  in every index (Eichler and Zagier 1985, §3 `[memory]`), the theta decomposition with
+  vector-valued components of weight `k − ½` (ibid., §5 `[memory]`), the equivariance of the Serre
+  derivative (Serre 1973 `[memory]`; Mathlib: integer weight, scalar slash), and the identification
+  of the heat operator with the Serre derivative of the vector-valued components (standard
+  `[memory]`). The route is 1.129's termwise derivatives along lines, the corpus's `CompData`
+  (theta components, their `S`-law, `toJacobiForm`, `ofJacobi`), Mathlib's `E2_slash_action`, and
+  `summable_norm_iff` to pass between convergence and absolute convergence. Mathlib, TauCeti and
+  PaperLib have no Serre derivative with a multiplier or in non-integral weight, and no heat
+  operator on Jacobi forms. No novelty is claimed.
+- **Could parallel.**
+  - The heat equation of theta becomes a statement about exponents: on `qⁿζʳ` the operator
+    `D − D_z²/4N` is multiplication by `(4Nn − r²)/4N`, the `q`-exponent of the component
+    `h_{r mod 2N}`. Lean never differentiates `θ_μ`.
+  - `serreC_S` applies to any vector-valued form with a multiplier: §1p's plus space at level `4N`,
+    §1q's Weil components, and the components of lattice-index forms (1.127). Rankin–Cohen
+    brackets of Jacobi forms are the next operators of this kind.
+  - The owner's fibre: `E₈ → E_{4,1} → ϑ_{7/2} → E_{6,1}` (1.129) has its middle arrow in Lean in
+    every index, for cusp forms; `L_{10,1}φ_{10,1} ∈ ℂφ_{12,1}` (S66) is the next test.
 
 ## 2. Index of earlier key facts
 
