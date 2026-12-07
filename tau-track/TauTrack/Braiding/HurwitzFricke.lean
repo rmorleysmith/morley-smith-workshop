@@ -1,4 +1,5 @@
 import TauTrack.Braiding.LevelTwoJoint
+import TauTrack.S73.LevelTwoAtkinLehner
 
 /-!
 # The Fricke involution on the theta side
@@ -18,6 +19,9 @@ from the lattice alone:
 * `thetaQ_fricke`: **`Θ(−1/(2z)) = −32 z¹⁰ Θ(z)`**, the Fricke sign `w₂ = −1`.
 * `f2_fricke_of_theta`: with `Θ = 768 f₂` (`LevelTwoJoint`), S73's transformation
   `f₂(−1/(2z)) = −32 z¹⁰ f₂(z)` follows from the lattice, with no eta or `E₂` transformation.
+* `W2_f2_of_theta`, `coeff_f2_two_of_theta`: S73's normalized Fricke operator acts on `f₂` by `−1`
+  (`LevelTwoAtkinLehner`, imported read-only), and Atkin–Lehner's `a₂ = −2⁴w₂` then gives
+  `a₂ = 16`, the coefficient that the Euler factor `(1 − 2^{4−s})⁻¹` of the lift also gives.
 
 The sign is `(τ/i)¹⁰ = −τ¹⁰`, weight `10 ≡ 2 (mod 4)`, times `+1` from the invariance of `Q` under
 `(1 + i)/√2`; the root number `i¹⁰ w₂ = +1` of `LevelTwoNewform.frickeCompletedL_f2_ten_sub` is the
@@ -307,5 +311,28 @@ theorem f2_fricke_of_theta (z : ℍ) :
   have h768 : (768 : ℂ) ≠ 0 := by norm_num
   apply mul_left_cancel₀ h768
   linear_combination h
+
+/-- **`W₂ f₂ = −f₂` from the lattice**: S73's normalized Fricke operator (`LevelTwoAtkinLehner`)
+acts on `f₂` by the sign of `thetaQ_fricke`. -/
+theorem W2_f2_of_theta : S73.LevelTwo.W2 S73.LevelTwo.f2 =
+    (-1 : ℂ) • S73.LevelTwo.toΓ₁ S73.LevelTwo.f2 := by
+  apply DFunLike.ext
+  intro u
+  have h := S73.LevelTwo.W2_apply S73.LevelTwo.f2 u
+  rw [f2_fricke_of_theta] at h
+  have hu : 32 * (u : ℂ) ^ 10 ≠ 0 :=
+    mul_ne_zero (by norm_num) (pow_ne_zero _ (UpperHalfPlane.ne_zero u))
+  apply mul_left_cancel₀ hu
+  change _ = 32 * (u : ℂ) ^ 10 * ((-1 : ℂ) * S73.LevelTwo.f2 u)
+  linear_combination h
+
+/-- **`a₂(f₂) = 16` three ways**: the lattice's Fricke sign with Atkin–Lehner's `a₂ = −2⁴w₂`
+(S73's `atkinLehner_coeff_two`) agrees with the Euler factor `(1 − 2^{4−s})⁻¹` of the lift. -/
+theorem coeff_f2_two_of_theta :
+    (UpperHalfPlane.qExpansion 1 S73.LevelTwo.f2).coeff 2 = 16 ∧
+      (UpperHalfPlane.qExpansion 1 S73.LevelTwo.f2).coeff 2 = S73.LevelTwo.aLift 2 := by
+  have h := S73.LevelTwo.atkinLehner_coeff_two S73.LevelTwo.f2 (-1) W2_f2_of_theta
+    S73.LevelTwo.coeff_f2_one
+  refine ⟨by rw [h]; norm_num, LevelTwoJoint.coeff_f2 2⟩
 
 end TauTrack.Braiding.HurwitzFricke
