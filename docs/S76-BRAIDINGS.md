@@ -559,8 +559,79 @@ Shimura correspondence from weight `11/2` to weight `10`, and Waldspurger's theo
 Not done: the span of isotropic powers is all harmonic polynomials (classical; TauCeti's
 `MvPolynomial/Harmonic` has the Fischer decomposition, but not this spanning); holomorphy and
 cuspidality at the cusp as statements (each component is a theta series; for `k > 0` the origin
-has weight `0`); the Shimura lift and the newform identification above in Lean; the plus-space
+has weight `0`); the newform identification above in Lean (§1k has the lift); the plus-space
 form of the `0`-component as a scalar form on `Γ₀(4)`.
+
+## 1k. The Shimura lift as a Hurwitz theta series (`HopfCount`, `ShimuraLift`, `HurwitzTheta`, 7 Dec 2026)
+
+Owner's request (7 Dec 2026): the Shimura lift of §1j's `P₄` series, with S73 taking Pall's
+count and the joint statement. The route: the Hopf map `γ ↦ γiγ̄` sends the Hurwitz quaternions
+of norm `n` onto the sphere `|x|² = n²` in `ℤ³`, and each point `x` is hit exactly `r₂(c(x))`
+times, `c(x)` the content. Since `r₂(c) = 4 Σ_{d ∣ c} χ₄(d)`, summing a degree-4 `F` over the
+fibres produces the lift's twisting factor `χ₄(d)d⁴` term by term. So the lift's coefficients
+are those of the Hurwitz theta series weighted by `P₄ ∘ Hopf`, a harmonic of degree `8` on
+`ℝ⁴`, and §1j's machinery in degree `8` on `√2 ℤ⁴` gives the weight `2 + 8 = 10`.
+
+| Lean name | Statement |
+|---|---|
+| `hopf`, `sumsq_hopf`, `hopf_mul_star` | `ℤ[i]² → ℤ³`, `(N z − N w, 2 Im zw, −2 Re zw)`; `|hopf(z, w)| = N z + N w`; `hopf(zα, wᾱ) = N(α) hopf(z, w)` |
+| `exists_coprime_hopf` | a primitive `x` with `|x|² = m²`, `x₁` odd, is `hopf(z, w)` with `z`, `w̄` coprime |
+| `hopf_eq_smul_iff` | the fibre: `hopf(z, w) = c·hopf(z₀, w₀)` iff `(z, w) = (z₀α, w₀ᾱ)` with `N(α) = c` |
+| `card_fibre_lip` | Lipschitz quaternions over `x` (`x₁` odd): `r₂(c(x))` |
+| `card_hfib_of_odd`, `card_hfib_cyc`, `card_hfib_even`, `r₂_two_mul` | over odd `x₁` every Hurwitz `γ` is Lipschitz; `ω = (1+i+j+k)/2` cycles coordinates; `(1 − i)/2` halves even points; `r₂(2c) = r₂(c)` |
+| `card_hfib` | **`#{γ ∈ 𝒪 : N(γ) = n, γiγ̄ = x} = r₂(c(x))` for every `x` with `|x|² = n²`** |
+| `sum_hur_hopf` | `Σ_{N(γ)=n} F(γiγ̄) = Σ_{|x|²=n²} r₂(c(x)) F(x)` |
+| `sum_r₂_content` | for `F` of degree 4: `Σ_{|x|²=n²} r₂(c(x)) F(x) = 4 Σ_{d∣n} χ₄(d) d⁴ Σ_{|y|²=(n/d)²} F(y)` |
+| `lift`, `lift_apply`, `sum_hur_eq_lift` | **`A = (χ₄(d)d⁴) ⋆ b(n²)`; `Σ_{N(γ)=n} F(γiγ̄) = 4A(n)`** |
+| `HeckeAt`, `sqEuler`, `sq_local`, `eq_mul_of_local` | Hecke data at `p` make `n ↦ b(n²)` equal to `b(1)` times a multiplicative function with Bell series `(1 − χ₄(p)p⁴X)/(1 − λX + cX²)` |
+| `lift_eq_eulerProduct` | **formal lift**: `A = b(1) · Π_p (1 − λ_p p^{−s} + c_p p^{−2s})⁻¹` |
+| `cubeSum_four_mul`, `heckeAt_two` | `b(4n) = 16 b(n)`: the factor `(1 − 2^{4−s})⁻¹` |
+| `HeckeRel`, `heckeAt_of_rel` | the `T(p²)` relation of weight `11/2` at odd `p` (S73's `heckeB` shape, `χ = (−n/p)`) gives `HeckeAt` with `c_p = p⁹` |
+| `hurwitz_eq_eulerProduct` | **joint statement, arithmetic side**: given `HeckeRel` at odd `p`, `Σ_{N(γ)=n} F(γiγ̄) = 4 b(1) a(n)` |
+| `P4Z`, `cubeSum_P4Z_one`, `heckeRel_three_one` | `P₄ = 5Σy⁴ − 3‖y‖⁴` (S73's normalisation), `b(1) = 12`, `b(9) = −900`, the `n = 1` instance at `p = 3`, `λ₃ = −156` (witness) |
+| `cform_hopfE`, `mul_pow_four_filter`, `quatQ_eq_sum` | `y₀ + iy₁ = (z − w̄)(z̄ + w)`, `y₁ + iy₂ = −2i zw`, …; `(ℓ₁ℓ₂)⁴ = (1/280)(Σ_{t⁴=1}(ℓ₁ + tℓ₂)⁸ − 4ℓ₁⁸ − 4ℓ₂⁸)`; **`P₄ ∘ Hopf` = 36 isotropic eighth powers** |
+| `quatLattice`, `hurThetaVec`, `hurThetaVec_mslash` | **the `P₄ ∘ Hopf` theta vector of `√2 ℤ⁴` is modular of weight `10` for `Mp₂(ℤ)`** (four semions) |
+| `hurThetaVec_apply`, `hvec_mem_dual`, `hurThetaVec_zero`, `hurThetaVec_hClass` | components as coset sums; the glue `h = (1,1,1,1)/√2`; even and odd doubled coordinates |
+| `hasSum_hurwitz` | `Θ(0) + Θ(h) = 16 Σ_n (Σ_{N(γ)=n} P₄(γiγ̄)) qⁿ` |
+| `hasSum_shimuraLift` | **`Θ(0) + Θ(h) = 64 Σ A(n) qⁿ`**, unconditional |
+| `hasSum_eulerProduct` | **given `HeckeRel` at odd `p`: `Θ(0) + Θ(h) = 768 Σ a(n) qⁿ`**, `a` the Euler product with `λ₂ = 16`, `c₂ = 0` |
+
+The proofs:
+- *Pythagorean quadruples.* For primitive `x` with `x₁` odd, `(m + x₁, −x₃ + x₂ i)` maps to
+  `2(m + x₁)x`; dividing out `d = gcd(z, w̄)` in `ℤ[i]` and a Bézout argument
+  `N(uz₀ + vw̄₀) = 1` leave a factor `r ∣ 2`, and parity excludes `r = 2`.
+- *The fibre.* If `hopf(z, w) = c·hopf(z₀, w₀)` then `z₀w̄ = w̄₀z` (the norm of the difference
+  vanishes), so with `α = uz + vw̄` from Bézout, `(z, w) = (z₀α, w₀ᾱ)`.
+- *Hurwitz.* In doubled coordinates `V = 2γ` (one parity). For odd `x₁` a count mod 8 rules out
+  odd `V`; `ω` permutes coordinates cyclically, so some coordinate is odd unless all are even;
+  for even points `(1 − i)/2` halves the norm with a rotation of `x`, and `r₂(2c) = r₂(c)`.
+  Strong induction on `n`.
+- *The lift.* Swap `Σ_x Σ_{d ∣ c(x)}` to `Σ_{d ∣ n} Σ_{d ∣ x}` (a divisor of all coordinates
+  divides `n`), and the points divisible by `d` are `d·(sphere of radius n/d)`.
+- *Euler product.* From `b(p²m²) = (λ − χ₄(p)p⁴)b(m²)` and the three-term recursion,
+  `b(p^{2r}m²) = H(p^r) b(m²)` for `p ∤ m`; induction over coprime factorisations gives
+  `b(n²) = b(1)H(n)`; then `bell(χ₄d⁴) · bell(H) = (1 − λX + cX²)⁻¹` and
+  `eq_of_bell_eq`. At `p = 2`: a sum of three squares divisible by `4` has all terms even.
+- *Weight ten.* The six `y_a ± iy_b` factor into isotropic pairs `ℓ₁ℓ₂` with `ℓ₁·ℓ₂ = 0`
+  (bilinear), so every `ℓ₁ + tℓ₂` is isotropic; the filter over `t⁴ = 1` keeps the `ℓ₁⁴ℓ₂⁴`
+  term. Then `sum_thetaVecH_mslash` in rank 4, degree 8.
+- *`q`-expansion.* `Q(V/√2) = P₄(γiγ̄)·16`, `‖V/√2‖² = 2N(γ)`; the two components are summed
+  over `ℤ⁴ ⊕ ℤ⁴` (even, odd) and regrouped by `N(γ)` with `HasSum.tsum_fiberwise`; each fibre
+  is `hur n`.
+
+Calibration, not proved: with exact integers, `A(n) = 12·a_f(n)` for every `n ≤ 400`, `f` the
+level-2 newform of weight `10` (§1j), and `HeckeRel` holds with `λ_p = a_f(p)` for `p = 3, 5, 7`
+and all `n ≤ 2000/p²`. So `Θ(0) + Θ(h) = 768 f`.
+
+The joint statement: S73 round 8 (1e3c300, `S73/PallCount.lean`) proved Pall's neighbour count
+`NeighbourCount p n (−n/p)` for every odd prime; the remaining step there is `HeckeRel` for every
+odd `p` (the eigenvalue `λ_p` from the neighbour count) and `cubeSum P4Z = B`, which feed
+`hurwitz_eq_eulerProduct` and `hasSum_eulerProduct` directly.
+
+Not done: `Θ(0) + Θ(h)` as a scalar modular form on `Γ₀(2)` (it is the `0`-component of the
+`D₄ = √2·𝒪` theta vector after gluing along `h`, §1e; the scalar statement needs the Weil
+representation on `Γ₀(2)`); the identification with `f` (`dim S₁₀(Γ₀(2)) = 1`); lifts with
+`t > 1` and other harmonics.
 
 ## 2. The table for `ℤ/2`
 
@@ -718,6 +789,15 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
   the modularity statements from §1i's Weil representation, with TauCeti's planar Wirtinger
   argument moved to isotropic powers in any dimension; the Shimura/Waldspurger step is
   calibration only.
+- **`card_hfib`, `sum_hur_eq_lift`, `hasSum_shimuraLift`.** The parametrisation of Pythagorean
+  quadruples by pairs of Gaussian integers (Euler; Lebesgue 1868 `[memory]`) and the count of
+  quaternions over a point of a sphere (Venkov 1929, Pall 1940 `[memory]`); the Shimura
+  correspondence (Shimura 1973) for `t = 1` with its divisor-sum formula; the lift realised as a
+  theta series of a quaternion order (Eichler; Ponomarev 1976; theta-integral form by Niwa and
+  Shintani 1975 `[memory]`). Our links reach them through the Hopf map `γ ↦ γiγ̄` on `ℤ[i]²`,
+  Bézout in `ℤ[i]`, the Gaussian count `r₂ = 4 Σ χ₄` of S54 and CauchyDirichlet, and §1j's
+  harmonic theta vectors in degree `8`. The Euler product is reached through the Bell series of
+  CauchyDirichlet; the eigenvalues as those of the newform remain calibration.
 
 ## 5. What the libraries had, and what this adds
 
@@ -876,6 +956,15 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   at morley-smith-formal `origin/main` (`2aadd4e`) finds S42's harmonic theta series of `ℤ[i]`
   (ROADMAP row S42, on TauCeti's planar transform) and Note 10's planar cubic harmonic
   `K₄(x, y)` (`GaussianHeckeChar/Challenge.lean`): §1j is their rank-`n` form.
+- **The Shimura lift (§1k, 7 Dec 2026).** octo queries "Shimura lift half-integral weight",
+  "Shimura correspondence", "Hurwitz quaternion order", "Pythagorean quadruples quaternion" over
+  Mathlib, TauCeti and the local index found no Shimura lift and no Hurwitz order. `grep -rniE
+  "Shimura (lift|corresp|map)|Shintani|Niwa"` over TauCeti finds only
+  `GroupTheory/FixedSubgroup/Shintani.lean` (Shintani descent for finite groups). PaperLib (`gh`
+  code search for "Shimura correspondence", "Shimura lift", "half-integral weight Hecke") returns
+  nothing on the lift; its `Shimura*` hits are the multiplier, the dimension formula, reciprocity,
+  periods and unitary Shimura varieties. The corpus has no Lean lift (STRUCTURES calibrates
+  Tunnell's), and `git grep` at morley-smith-formal `origin/main` finds none.
 
 ## 6. Open
 
@@ -893,8 +982,9 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
      done (§1i: `Mp₂(ℤ)` presented, its Weil representation, the theta vector of every rank in
      weight `n/2`), and so are harmonic weights (§1j: weight `n/2 + k`). Still open: the pairing
      of the theta vector of `⟨2N⟩` with the plus-space components, the identification with the
-     analytic `Mp₂(ℤ)` of pairs `(γ, √(cτ + d))`, and the Shimura lift of the cube's `P₄` series
-     (weight `11/2` to the level-2 newform of weight `10`, calibrated numerically in §1j);
+     analytic `Mp₂(ℤ)` of pairs `(γ, √(cτ + d))`, and the scalar `Γ₀(2)` form of the Shimura
+     lift (§1k has the lift as components `0 + h` of a weight-10 theta vector, and its Euler
+     product given the `T(p²)` relations; the newform identification is calibration);
    - genus `g`: `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3; PaperLib's `prodTensorEquiv`);
    - condensation of a boson subgroup is done (§1e, our own proof that the fibre sum intertwines
      `S` and `T`), and so is gluing for theta series, with worked examples `Dₙ ⊂ Dₙ⁺` and

@@ -9652,7 +9652,35 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     `k ↦ √2 k` is a bijection `ℤ³ ≃ √2 ℤ³` (coordinates and `Submodule.mem_span_range_iff_
     exists_fun`), `P₄(√2 k) = 4 P₄(k)` and `‖√2 k‖² = 2‖k‖²`.
 
-Done in Lean: items 1–66, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+67. **Pythagorean quadruples by `ℤ[i]²`.** `hopf(z, w) = (N z − N w, 2 Im zw, −2 Re zw)` has
+    `|hopf|² = (N z + N w)²`. For primitive `x`, `|x|² = m²`, `x₁` odd: `(m + x₁, −x₃ + x₂i)`
+    maps to `2(m + x₁)x`; divide by `d = gcd(z, w̄)`; Bézout `N(uz₀ + vw̄₀) = 1` leaves `r ∣ 2`, and
+    parity rules out `r = 2`.
+68. **The fibre.** `hopf(z, w) = c·hopf(z₀, w₀)` with `z₀, w̄₀` coprime forces `z₀w̄ = w̄₀z` (its
+    norm vanishes), so `α = uz + vw̄` gives `(z, w) = (z₀α, w₀ᾱ)`, `N(α) = c`: `r₂(c)` points.
+69. **Hurwitz.** Doubled coordinates `V = 2γ`, one parity. Over odd `x₁`, odd `V` would give
+    `hopfV V₁ ≡ 0 (mod 8)`; `ω = (1+i+j+k)/2` cycles the coordinates of `x`; for even `x`,
+    `(1 − i)/2` maps the fibre over `2x'` at norm `2n` onto the fibre over a rotation of `x'` at
+    norm `n`, and `r₂(2c) = r₂(c)`. Strong induction gives `r₂(c(x))` for every `x`.
+70. **The lift.** `r₂(c) = 4Σ_{d∣c} χ₄(d)`; swap to `Σ_{d∣n}` (a common divisor of `x` divides
+    `n`); the points divisible by `d` are `d·` the sphere of radius `n/d`, and `F(dy) = d⁴F(y)`.
+71. **Formal lift.** Hecke data at `p` give `b(p^{2r}m²) = H(p^r) b(m²)` (`p ∤ m`) with
+    `Σ H(p^r)X^r = (1 − χ₄(p)p⁴X)/(1 − λX + cX²)`; induction over coprime factorisations
+    (`Nat.recOnPosPrimePosCoprime`) gives `b(n²) = b(1)H(n)`; the Bell series of `χ₄(d)d⁴` is
+    `(1 − χ₄(p)p⁴X)⁻¹`, so the lift's is `(1 − λX + cX²)⁻¹`. At `p = 2`, `b(4n) = 16b(n)` (three
+    squares summing to `0 mod 4` are even). At odd `p`, the `T(p²)` relation at `n = m²` uses
+    `(−m²/p) = χ₄(p)` and at `n = p^{2r+2}m²` uses `(−n/p) = 0`.
+72. **Thirty-six eighth powers.** `y₀ ± iy₁`, `y₀ ± iy₂`, `y₁ ± iy₂` of `y = Hopf(x)` are
+    `κℓ₁ℓ₂` with `ℓ₁, ℓ₂` isotropic and `ℓ₁·ℓ₂ = 0`, so each `ℓ₁ + tℓ₂` is isotropic;
+    `Σ_{t⁴=1}(ℓ₁ + tℓ₂)⁸ = 4(ℓ₁⁸ + 70ℓ₁⁴ℓ₂⁴ + ℓ₂⁸)`. With `P₄ = (1/2)Σ(y_a ± iy_b)⁴`.
+73. **Weight ten, components.** `sum_thetaVecH_mslash` with `n = 4`, `k = 8`. The component of a
+    class `γ + L` is `Σ_ℓ Q(γ + ℓ) e^{πiτ‖γ+ℓ‖²}`; `k ↦ √2k` and `k ↦ h + √2k` are `2k/√2`,
+    `(2k + 1)/√2`.
+74. **`q`-expansion.** `Q(V/√2) = P₄(hopfV V)/16 = 16 P₄(γiγ̄)` and `‖V/√2‖² = 2N(γ)`. Sum over
+    `ℤ⁴ ⊕ ℤ⁴` (`HasSum.sum`), regroup by `N` (`HasSum.tsum_fiberwise`); each fibre is in bijection
+    with `hur n`, the tsum becomes a finite sum (`Finset.tsum_subtype`).
+
+Done in Lean: items 1–74, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
-(49–54), 1.111 (55–60) and 1.113 (61–66).
+(49–54), 1.111 (55–60), 1.113 (61–66) and 1.115 (67–74).
 

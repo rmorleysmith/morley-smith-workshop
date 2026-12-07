@@ -3564,6 +3564,45 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     optimally, and Sarnak's golden gates use them as gate sets for one qubit `[memory]`. Here they
     act on a fluid's spectrum.
 
+### 1.115 The Shimura lift is a Hurwitz theta series: the Hopf map counts quaternions over a sphere point by `r₂` of its content, and `P₄ ∘ Hopf` has weight `10` (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/HopfCount.lean`, `ShimuraLift.lean`,
+  `HurwitzTheta.lean` (S76, account `docs/S76-BRAIDINGS.md` §1k): `card_hfib`, `sum_hur_hopf`,
+  `sum_hur_eq_lift`, `lift_eq_eulerProduct`, `heckeAt_of_rel`, `hurwitz_eq_eulerProduct`,
+  `quatQ_eq_sum`, `hurThetaVec_mslash`, `hasSum_shimuraLift`, `hasSum_eulerProduct`. The
+  `T(p²)` relations at every odd prime are a hypothesis (`HeckeRel`, witness at `p = 3`); S73's
+  Pall count (round 8, `S73/PallCount.lean`) is the route to them. The newform identification is
+  calibration.
+- **Statement.**
+  - `#{γ ∈ 𝒪 : N(γ) = n, γiγ̄ = x} = r₂(c(x))` for every `x ∈ ℤ³` with `|x|² = n²`, `𝒪` the
+    Hurwitz order and `c(x)` the content. The fibre of the Hopf map `ℤ[i]² → ℤ³` over a
+    primitive point is one `U(1)`-orbit `{(z₀α, w₀ᾱ)}`, and over `c·x₀` it is the `r₂(c)` choices
+    of `α` with `N(α) = c`: the Hopf fibration with the circle replaced by Gaussian integers of
+    norm `c`.
+  - Hence `Σ_{N(γ)=n} F(γiγ̄) = 4 Σ_{d∣n} χ₄(d) d⁴ b_F((n/d)²)` for `F` homogeneous of degree 4:
+    the divisor sum of `r₂` is the Shimura lift's twist, so the lift of `Σ b_F(n) qⁿ`
+    (weight `11/2`) is the Hurwitz theta series weighted by `F ∘ Hopf`.
+  - `P₄ ∘ Hopf` is a combination of 36 isotropic eighth powers (each `y_a ± iy_b` factors into
+    two isotropic linear forms orthogonal for the bilinear form), so its theta vector on `√2 ℤ⁴`
+    has weight `2 + 8 = 10` for `Mp₂(ℤ)`, and the components `0 + h` (Lipschitz and odd Hurwitz
+    quaternions, glued along the isotropic `h`) are `64 Σ A(n) qⁿ`.
+  - Given the `T(p²)` relations, `A = b(1) · (1 − 2^{4−s})⁻¹ Π_{p odd} (1 − λ_p p^{−s} +
+    p^{9−2s})⁻¹`; numerically `A = 12 a_f` (`n ≤ 400`), `f` the level-2 newform of weight `10`.
+- **Classical link.** Our links reached the parametrisation of Pythagorean quadruples (Euler,
+  Lebesgue `[memory]`), the quaternion counts over sphere points (Venkov 1929, Pall 1940
+  `[memory]`), Shimura's correspondence for `t = 1` (1973) and its realisation by theta series of
+  quaternion orders (Eichler; Ponomarev; Niwa and Shintani 1975 `[memory]`). The route is the Hopf
+  map on `ℤ[i]²` with Bézout in `ℤ[i]`, S54's `r₂ = 4Σχ₄` and 1.113's harmonic theta vectors.
+- **Could parallel.**
+  - Navier–Stokes on `T³` (S73): the rotation averages of round 7 are Hecke operators on `b`;
+    1.115 lifts them to weight `10`, where the Euler product is a genuine multiplicativity of
+    `A(n)`, the shell anisotropy summed over the quaternions above each shell.
+  - The Hopf fibration `S³ → S²` with fibre `U(1)`: here the integral version, fibre the Gaussian
+    integers of norm `c`; spherical harmonics of degree `ℓ` on `S²` pull back to degree `2ℓ` on
+    `S³`, which is the weight doubling `11/2 ↦ 10`.
+  - The Weil representation of `D₄ = √2·𝒪` (1.94 gluing): `Θ(0) + Θ(h)` is the `0`-component of
+    the glued vector, the route to the scalar `Γ₀(2)` form.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
