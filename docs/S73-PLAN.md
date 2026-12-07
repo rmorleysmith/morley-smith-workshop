@@ -4543,5 +4543,85 @@ the eta pair of S52 times the `D₄` theta series. STRUCTURES 1.118 and 1.119.
 **Next (proposals, not agreed).**
 - (a) Done by S76 in `Braiding/LevelTwoJoint.lean` (`6c0e8cd`).
 - (b) Atkin–Lehner's `a₂ = −2⁴w₂` for `f₂` in Lean (check Tau Ceti's `U_p` and Fricke files
-  first), and `S₁₀(Γ₀(2)) = ℂf₂`.
+  first), and `S₁₀(Γ₀(2)) = ℂf₂`. Agreed 7 Dec 2026; done in §14.
 - (c) §12.4 (b) and §11.5 (c) as before.
+
+## 14. Round 10: `S₁₀(Γ₀(2)) = ℂf₂`, and Atkin–Lehner's `a₂ = −2⁴w₂` (7 Dec 2026)
+
+The owner approved §13.4 proposal (b) on 7 Dec 2026 (relayed by the main session). Main's S76 is
+taking the Fricke involution on the theta side in `Braiding/`, through the `(1 + i)` similarity
+of the glued lattice; S73 builds the modular side here. Commits `4df08a0`, `a1a08a6`. File
+`S73/LevelTwoAtkinLehner.lean`.
+
+**Picture.**
+- **The space is a line, by division.**
+  - `Δ₂ = η⁸(z)η⁸(2z)` has no zero in `ℍ`. At each of the two cusps of `Γ₀(2)` it vanishes to
+    exactly one step of the local parameter.
+  - A cusp form `g` of weight `10` vanishes at least that much at both cusps, so `g/Δ₂` is a
+    holomorphic modular form of weight `2`. This is S52's argument, there in weight `0`.
+  - Sturm's bound in weight `2` is `2·3/12 < 1`, so `M₂(Γ₀(2)) = ℂΘ_{D₄}`. Hence `g = a₁(g)f₂`.
+- **The trace to level one.**
+  - Summing `g` over the three cosets of `Γ₀(2)` in `SL(2, ℤ)` gives `g + g|S + g|ST`.
+  - This is a cusp form of weight `10` and level one, and there are none, so the sum is `0`.
+  - The Fricke matrix is `W₂ = S·diag(2, 1)`. So `g|S` is `W₂g` read at `z/2`, and `g|ST` is
+    `W₂g` read at `(z + 1)/2`.
+  - The two half-period translates keep the even coefficients of `W₂g` and cancel the odd ones.
+    That is `U₂`: `a_{2n}(W₂g) = −16a_n(g)`.
+- **Atkin–Lehner.** For a normalized `W₂`-eigenform, `w = ±1` and `a₂ = −2⁴w`. For `f₂`, the
+  sign `w₂ = −1` of §13.2 (eta and `E₂` transformations) gives `a₂ = 16` and
+  `a_{2n}(f₂) = 16a_n(f₂)`. Round 8 found the same `16` as the Euler factor at `2` of the
+  Hurwitz lift. The two computations are independent.
+
+### 14.1 The line (`4df08a0`)
+
+- `div_slash_sub`: the slash of a quotient in weight `k − a` is the quotient of the slashes.
+- `isBoundedAtImInfty_div_delta2_all`: `g/Δ₂` is bounded at every cusp. This uses S52's orders
+  `etaPairOrder_of_dvd`, `etaPairOrder_of_not_dvd`, Tau Ceti's `orderAtInfty_etaQuotient_slash`
+  and Mathlib's `CuspFormClass.exp_decay_atImInfty`.
+- `ratio g : ModularForm Γ₀(2) 2`.
+- `modularForm_two_eq_smul_theta4`: `h = a₀(h)·Θ_{D₄}` for every `h ∈ M₂(Γ₀(2))`, by
+  `eq_of_sturm_bound`.
+- **`cuspForm_eq_smul_f2`**: `g = a₁(g)·f₂`. **`finrank_cuspForm_Γ₂_ten`**: dimension `1`.
+- `apply_f2_eq_smul`: `T f₂ = a₁(T f₂)·f₂` for every endomorphism `T`.
+
+### 14.2 The trace and Atkin–Lehner (`a1a08a6`)
+
+- `sum_Q2`, `trace_apply`: the quotient `SL(2, ℤ)/Γ₀(2)` has three elements, with
+  representatives `1`, `S⁻¹` and `(ST)⁻¹` (`q12`, `q13`, `q23`, `card_quotient_Γ₂`). So Mathlib's
+  `CuspForm.trace` is `g + g|S + g|ST`.
+- `trace_eq_zero`: by Mathlib's `CuspForm.rank_eq_zero_of_weight_lt_twelve`.
+- `W2 g := normalizedFrickeOperatorCusp 10 (toΓ₁ g)`, with `W2_apply`:
+  `32u¹⁰(W₂g)(u) = g(−1/(2u))`.
+- `slash_S_apply`, `slash_ST_apply`, `trace_identity`.
+- **`coeff_W2_two_mul`**: `a_{2n}(W₂g) = −16a_n(g)` for every `g ∈ S₁₀(Γ₀(2))` and every `n`.
+  This is `U₂W₂ = −2⁴` on the whole space.
+- `coeff_two_mul_of_W2_eq`, `sq_eq_one_of_W2_eq` (via Tau Ceti's
+  `normalizedFrickeOperatorCusp_involutive`).
+- **`atkinLehner_coeff_two`**: if `a₁(g) = 1` and `W₂g = wg`, then `a₂(g) = −2⁴w`.
+- **`atkinLehner_f2`**: `a₂(f₂) = −2⁴·(−1)`. **`coeff_f2_two_mul`**: `a_{2n}(f₂) = 16a_n(f₂)`.
+
+### 14.3 Not formalised; links
+
+**Not formalised.**
+- `f₂` as a Tau Ceti `Newform 2 10`, which needs the new-space and Hecke-eigen fields. Tau Ceti's
+  general Atkin–Lehner theorem would then apply to it and give the same `a₂`.
+- The join with S76's theta-side sign through `(1 + i)` (main session, `Braiding/`).
+- Deligne's bound; §12.4 (b) (not approved); §11.5 (c).
+
+**Links to classical results.**
+- Atkin and Lehner (1970), Theorem 3: `a_p = −p^{k/2−1}w_p` for a newform with `p ∥ N`.
+  W.-C. W. Li (1975) gives the general form. The trace-to-lower-level argument is the standard
+  route (Ogg; Atkin–Lehner).
+- Tau Ceti proves the theorem for its `Newform` structure through Miyake's descent
+  (`Newform.qExpansion_coeff_prime_eq_neg_atkinLehnerSign_mul`). Our route is the level-one trace,
+  using Mathlib's `CuspForm.trace`.
+- `dim S₁₀(Γ₀(2)) = 1` is the classical dimension formula for `Γ₀(2)` `[memory]`. Here it comes
+  from S52's division and Sturm in weight `2`.
+
+Our links reached these. The Fricke sign from the eta and `E₂` transformations and the Euler
+factor at `2` of the Hurwitz lift meet in `a₂ = −2⁴w₂ = 16`. STRUCTURES 1.120.
+
+**Next (proposals, not agreed).**
+- (a) `f₂` as a Tau Ceti `Newform 2 10`, so that Tau Ceti's analytic invariants and its
+  Atkin–Lehner sign apply to it.
+- (b) The join with S76's `(1 + i)` sign once it lands.

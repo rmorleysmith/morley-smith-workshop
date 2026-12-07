@@ -3772,6 +3772,37 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Other harmonics on `D₄`, and other glue vectors (`E₈ ⊃ D₈`, S76 §1f), give scalar forms by the
     same three steps: the bridge, the intertwiner, and `T`'s order on `H^⊥/H`.
 
+### 1.120 `S₁₀(Γ₀(2))` is a line, and the trace to level one gives `U₂W₂ = −2⁴`: the Fricke sign of `f₂` fixes `a₂ = 16` (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. File `S73/LevelTwoAtkinLehner.lean` (S73-PLAN §14; commits
+  `4df08a0`, `a1a08a6`). Main results:
+  - `cuspForm_eq_smul_f2`, `finrank_cuspForm_Γ₂_ten`, `apply_f2_eq_smul`;
+  - `trace_identity`, `coeff_W2_two_mul`, `atkinLehner_coeff_two`, `atkinLehner_f2`,
+    `coeff_f2_two_mul`.
+- **Statement.**
+  - Every `g ∈ S₁₀(Γ₀(2))` is `a₁(g)f₂`. Proof: `g/η⁸(z)η⁸(2z)` lies in `M₂(Γ₀(2)) = ℂΘ_{D₄}`.
+  - The trace of `g` to `SL(2, ℤ)` is `g + g|S + g|ST = 0`. In terms of the normalized Fricke
+    operator this reads `g(z) + ((W₂g)(z/2) + (W₂g)((z + 1)/2))/32 = 0`.
+  - Hence `a_{2n}(W₂g) = −16a_n(g)` for every `g` and `n`, that is, `U₂W₂ = −2⁴`.
+  - A normalized `W₂`-eigenform has `w = ±1` and `a₂ = −2⁴w`. For `f₂`, with `w₂ = −1`, this gives
+    `a₂ = 16` and `a_{2n} = 16a_n`.
+- **Classical link.** Our links reached the following classical results:
+  - Atkin and Lehner (1970), Theorem 3, and Li (1975): `a_p = −p^{k/2−1}w_p` at `p ∥ N`, here by
+    the trace to level one (Ogg's route);
+  - the dimension formula `dim S₁₀(Γ₀(2)) = 1` `[memory]`, here by S52's division and Sturm in
+    weight `2`.
+
+  Tau Ceti proves Atkin–Lehner for its `Newform` structure through Miyake's descent. The route
+  here uses Mathlib's `CuspForm.trace` and the vanishing of level-one cusp forms below weight
+  `12`.
+- **Could parallel.**
+  - S76's theta-side Fricke involution (main session). `W₂` is the `(1 + i)` similarity of
+    `√2ℤ⁴ + ℤh`, and `U₂` averages the two half-period translates. On the lattice side, `U₂W₂`
+    should be the `(1 + i)`-neighbour sum of the quaternion lattice. Its eigenvalue `16 = 2⁴` would
+    then be the 2-adic analogue of 1.116's rotation average `λ_p`.
+  - Parity (S49): the trace kills the level-one part. In weight `10` that part is `0`, so `U₂`
+    and `W₂` determine each other on the whole space.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

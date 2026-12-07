@@ -8588,6 +8588,45 @@ Lean tips:
 9. **Eigenvalues.** `ModularForm.qExpansion_smul` on `F = 768f₂`, then cancel `768`
    (`mul_left_cancel₀`).
 
+## S73 round 28: `S₁₀(Γ₀(2)) = ℂf₂` by division, `U₂W₂ = −2⁴` by the trace to level one (7 Dec 2026)
+
+`S73/LevelTwoAtkinLehner`; S73-PLAN §14, STRUCTURES 1.120.
+
+1. **Quotient of slashes.** `div_slash_sub` comes from `zpow_sub₀` and `div_mul_div_comm`. With
+   weights `10` and `8` it gives weight `2`, written `10 − ((8 : ℕ) : ℤ)` to match S52's cast.
+2. **Bounded at the cusps.** This copies S52's `isBoundedAtImInfty_div_slash` with `g` of weight
+   `10`.
+   - Decay of `CuspForm.translate g σ` at the strict period `w`.
+   - `isTheta_orderAtInfty` for the eta pair, of order `1/w` (`w = 1` if `2 ∣ σ₁₀`, else `2`).
+   - Then `IsBigO.of_bound`.
+3. **Weight-2 Sturm.**
+   - `eq_of_sturm_bound` with `card_quotient_Γ₂ = 3` leaves only `i = 0`.
+   - The coefficient functional `c2` handles the scalar.
+   - `th4 0 = 1`.
+4. **`g = a₁(g)f₂`.** Write `ratio g = c·Θ`, then `div_eq_iff` with `delta2_ne_zero`. The scalar
+   `c = a₁(g)` comes from `ModularForm.qExpansion_smul` and `coeff_f2_one`.
+5. **The quotient `SL(2, ℤ)/Γ₀(2)`.**
+   - `toSL γ = ⟨mapGL γ, γ, rfl⟩`.
+   - `QuotientGroup.eq`, `mem_subgroupOf` and `mem_map_iff_mem mapGL_injective` reduce
+     equality of classes to `a⁻¹b ∈ Γ₀(2)`, which `Gamma0_mem` and entry computations settle.
+   - Three distinct classes and `Nat.card = 3` give `Finset.eq_univ_of_card`.
+   - The `Fintype` argument of `sum_Q2` is implicit, so it unifies with the trace's
+     `Fintype.ofFinite`.
+6. **The trace vanishes.** `rank_zero_iff_forall_zero` with
+   `CuspForm.rank_eq_zero_of_weight_lt_twelve`.
+7. **`S` through `W₂`.**
+   - `S·z = W₂·(z/2)`, from `frickeGL_two_smul` at `z/2`.
+   - `W2_apply` gives `32u¹⁰(W₂g)(u) = g(W₂u)`: normalizer `1/16`, `det = 2`, `denom = 2u`.
+   - `slash_mul` and `denom T = 1` give the `ST` term.
+8. **Coefficients.**
+   - `ModularForm.hasSum_qExpansion` for `W₂g` on `Γ₁(2)` (period `1`, `strictWidthInfty_Gamma1`)
+     at `z/2` and `(z + 1)/2`, where `q = ζ` and `−ζ` with `ζ = e^{πiz}`.
+   - Add the two expansions. Odd terms vanish (`Odd.neg_pow`).
+   - `Function.Injective.hasSum_iff` along `n ↦ 2n`, then `qExpansion_coeff_unique` for `g`.
+9. **Atkin–Lehner.**
+   - `w² = 1` from `normalizedFrickeOperatorCusp_involutive` and `smul_left_injective`.
+   - Then `linear_combination w·h − a₂·(w² = 1)`.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
