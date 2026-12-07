@@ -10104,9 +10104,45 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     and `dim J^cusp_{k,1} = dim S_k + dim S_{k+2}` (`finrank_jacobiCuspCoeffs`) gives
     `1 + dim S_k + dim S_{k+2} = dim M_k + dim S_{k+2}` (`splitEquiv`, `finrank_jacobiOneCoeffs`).
 
-Done in Lean: items 1–125, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+126. **Local termwise derivatives.** If `Σ‖aᵢ‖e^{Re(wᵢt₀) + R‖wᵢ‖} < ∞` for some `R > 0`, then
+    on the disc `|t − t₀| < R/2` each derivative `aᵢwᵢe^{wᵢt}` is bounded by
+    `(2/R)‖aᵢ‖e^{Re(wᵢt₀) + R‖wᵢ‖}` (from `x ≤ eˣ` at `x = ‖wᵢ‖R/2`), so Mathlib's
+    `hasDerivAt_tsum_of_isPreconnected` differentiates termwise (`hasDerivAt_tsum_exp_local`).
+127. **Affine lines.** Along `t ↦ (t, at + b)` the expansion is `Σ c(n, r)e(rb)·e^{2πi(n + ra)t}`.
+    With `R = Im t₀/2`, `n ≥ 0` on the support (from `d(N) = 0` for `N < 0`) and
+    `‖n + ra‖ ≤ n + |r|‖a‖`, the hypothesis of item 126 is dominated by two copies of the corpus's
+    `summable_norm_jc`, at `τ = i(Im t₀ − R)` and `z = i(Im(at₀ + b) ∓ R‖a‖)`, one for each sign of
+    `r` (`hasDerivAt_affine`). `a = 0` gives `∂_τf` (`hasDerivAt_jT`); `b = 0` gives
+    `∂_τf + w∂_zf` at `(t, wt)` after splitting the series (`hasDerivAt_along`).
+128. **`τ`-derivative of the `S`-law.** At `z = wt` the law reads `f(−1/t, w) = tᵏe(w²t)f(t, wt)`
+    for `Im t > 0`. Differentiate both sides in `t` (on the left the chain rule with
+    `(−1/t)′ = t⁻²` and item 127 at `−1/τ`; on the right the product rule and item 127); the
+    functions agree near `τ`, so the derivatives agree (`S_law_dtau`). No joint holomorphy.
+129. **Second `z`-derivative of the `S`-law.** Differentiate
+    `f(−1/τ, z/τ) = τᵏe(z²/τ)f(τ, z)` twice in `z`, at every `z` (the corpus's `chi2_S` did it at
+    `z = 0`) (`S_law_dzz`).
+130. **The anomaly.** Put `w = z/τ` in item 128, multiply items 128 and 129 by `τ²`, and form
+    `8πi·(128) − (129)`. The `z²`-terms cancel since `(8πi)(2πi) = (4πi)²`, the `z∂_zf`-terms
+    cancel, and what is left is `τ^{k+2}e(z²/τ)·(8πi∂_τf − ∂²_zf) + (8πik − 4πi)τ^{k+1}e(z²/τ)f`
+    (`heat_S_law`).
+131. **The correction.** Mathlib's `E2_slash_action` at `S`, with `D2_S` and `ζ(2) = π²/6`, gives
+    `E₂(−1/τ) = τ²E₂(τ) − 6iτ/π` (`E2c_S`). In `L + βE₂` the two defects are
+    `4πi(2k − 1)τ^{k+1}ef` and `−β(6i/π)τ^{k+1}ef`; they cancel for `β = 2π²(2k − 1)/3`
+    (`modHeatCoef_mem`).
+132. **Coefficients.** `8πi·(2πin) − (2πir)² = −4π²(4n − r²)`, so `L` multiplies `d(N)` by
+    `−4π²N` (`hasSum_heat`). `E₂·f` is `JacobiMul`'s Cauchy product, and with `N = 4n − r²`,
+    `Σ_{i ≤ n} a(i)d(4(n − i) − r²) = Σ_{i ≤ N} a(i)d(N − 4i)`: extend both sums to `i ≤ n + N`,
+    where the added terms have negative argument (`mulCoef_jc`, `hasSum_E2_mul`). Vanishing at
+    `N < 0` and on `N ≡ 1, 2 (mod 4)` passes to both operators (`jmul_neg`,
+    `discSupported_jmul`).
+133. **`E_{6,1}` and the dimension.** For `k = 4`, `β = 14π²/3`, and the constant term of `L₄e₄`
+    is `β·cE2(0)·e₄(0) = β`; so `e₆ = (3/(14π²))L₄e₄` has `e₆(0) = 1` (`eSixOne_zero`). Item 125's
+    splitting with `e = e₆` gives `dim J_{6,1} = 1 + dim S₆ + dim S₈ = 1`, `J_{6,1} = ℂe₆`, and
+    the formula for every even `k ≥ 4` (`jacobiSixOne_eq`, `finrank_jacobiOneCoeffs_even`).
+
+Done in Lean: items 1–133, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
 (49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74), 1.117 (75–80), 1.119 (81–87),
-1.121 (88–92), 1.123 (93–98), 1.125 (99–104), 1.126 (105–110), 1.127 (111–118) and 1.128
-(119–125).
+1.121 (88–92), 1.123 (93–98), 1.125 (99–104), 1.126 (105–110), 1.127 (111–118), 1.128
+(119–125) and 1.129 (126–133).
 

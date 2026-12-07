@@ -5,7 +5,7 @@ The owner chose braidings as the next stage on 6 Dec 2026, after the review of t
 roadmap row. The plan's hypothesis (H2) is that braidings are quadratic forms, with the parity
 first.
 
-- Code: `tau-track/TauTrack/Braiding/`, thirty-eight files, standard axioms only. One of them,
+- Code: `tau-track/TauTrack/Braiding/`, thirty-nine files, standard axioms only. One of them,
   `PaperLibWeilOperator.lean`, is PaperLib's text (Apache 2.0, §1c).
 - Outlines: PROOF-OUTLINES "S76".
 - Key facts: STRUCTURES 1.84 (braidings are quadratic forms), 1.85 (Milgram's signature is the
@@ -1065,14 +1065,80 @@ decomposition `J_{k,1} = M_{k−4}E_{4,1} ⊕ M_{k−6}E_{6,1}` is Theorem 3.5 t
 Fourier–Jacobi expansion of `Θ⁽²⁾_{E₈} = E⁽²⁾₄` (Witt 1941; Eichler and Zagier 1985, §6 `[memory]`).
 
 Not done:
-- weight `6` in `finrank_jacobiOneCoeffs` (needs `E_{6,1}`, e.g. as a Jacobi Eisenstein series or
-  through the theta decomposition with a vector-valued Eisenstein series of weight `11/2`);
+- weight `6` in `finrank_jacobiOneCoeffs` (done in §1t: `E_{6,1}` from the heat operator);
 - `J_{2,1} = 0` (the constant term of `φ(·, 0) ∈ M₂` is not reached by the corpus's
   `cuspFormOfQSeries`);
 - `c(n, r) = −252·H(3, 4n − r²)` in Lean (calibrated only; needs Cohen's `H_{7/2}` as a modular
   form, or Witt's theorem with S65's coefficient formula);
 - Witt's theorem `Θ⁽²⁾_{E₈} = E⁽²⁾₄` and the higher Fourier–Jacobi coefficients (`V_m E_{4,1}`);
 - the items left in §1r (holomorphy in all of `E ⊗ ℂ`, a lattice-index type, `D₈`, `A₂`, gluing).
+
+## 1t. The heat operator and `E_{6,1}` (`HeatOperator`, 7 Dec 2026)
+
+The owner's request after §1s ("E₆,₁ via heat operator"). Commit `1cfca66`. The heat operator
+`L = 8πi∂_τ − ∂_z²` multiplies `c(n, r)` by `−4π²(4n − r²)` and breaks the `S`-law by one term;
+`E₂` has the matching defect, and the corrected operator raises the weight by two.
+
+| Lean name | Statement |
+|---|---|
+| `hasDerivAt_tsum_exp_local` | termwise derivative of `Σ aᵢe^{wᵢt}` at `t₀` from `Σ‖aᵢ‖e^{Re(wᵢt₀) + R‖wᵢ‖} < ∞` for one `R > 0` |
+| `hasDerivAt_affine` | **the derivative of an index-one expansion along every line `t ↦ (t, at + b)`**, termwise, when `d(N) = 0` for `N < 0` |
+| `hasDerivAt_jT`, `hasDerivAt_along` | `∂_τf = Σ c(n, r)·2πin·e(nτ + rz)`; `d/dt f(t, wt) = ∂_τf + w∂_zf` |
+| `S_law_dtau`, `S_law_dzz` | the `τ`-derivative (along `z = wτ`) and the second `z`-derivative of the `S`-law |
+| `heat_S_law` | **`(Lf)(−1/τ, z/τ) = τ^{k+2}e(z²/τ)·(Lf + 4πi(2k − 1)/τ·f)`** for every weight `k ∈ ℤ` |
+| `E2c_S`, `hasSum_E2c` | `E₂(−1/τ) = τ²E₂(τ) − 6iτ/π` and `E₂ = Σ cE2(i)qⁱ`, on `ℂ` |
+| `heatCoef`, `jmul`, `mulCoef_jc`, `hasSum_heat`, `hasSum_E2_mul` | `L` and `E₂·` on discriminant functions: `d(N) ↦ −4π²N·d(N)` and `d(N) ↦ Σᵢ cE2(i)d(N − 4i)` |
+| `modHeatCoef_mem` | **`L_k = L + (2π²(2k − 1)/3)E₂` maps `J_{k,1}` to `J_{k+2,1}`** |
+| `eSixOne`, `eSixOne_mem`, `eSixOne_zero`, `eSixOne_apply` | **`E_{6,1} = (3/(14π²))·L₄E_{4,1}`**: constant term 1, `e₆(N) = −(6/7)N·e₄(N) + Σᵢ cE2(i)e₄(N − 4i)` |
+| `jacobiSixOne_eq` | **`J_{6,1} = ℂ·E_{6,1}`** |
+| `finrank_jacobiOneCoeffs_even` | **`dim J_{k,1} = dim M_k + dim S_{k+2}` for every even `k ≥ 4`** |
+
+The proof. Joint holomorphy in `(τ, z)` is never used. At `z = wt` the `S`-law reads
+`f(−1/t, w) = tᵏe(w²t)f(t, wt)`, and both sides are functions of `t` alone. They are differentiated
+termwise along lines (`hasDerivAt_affine`: on the disc `|t − t₀| < Im t₀/2`, dominated by two
+shifted copies of the corpus's `summable_norm_jc`, one for each sign of `r`). Putting `w = z/τ`
+gives `∂_τf` at `(−1/τ, z/τ)`; two `z`-derivatives of the `S`-law (the corpus's `chi2_S` did this at
+`z = 0`; here at every `z`) give `∂²_zf` there. In `8πi∂_τ − ∂²_z` the `z²`-terms cancel because
+`(8πi)(2πi) = (4πi)²`, and the anomaly `4πi(2k − 1)τ^{k+1}e(z²/τ)f` is what is left. Mathlib's
+`E2_slash_action` at `S` gives `E₂` the defect `−6iτ/π`, and `β·6/π = 4π(2k − 1)` fixes
+`β = 2π²(2k − 1)/3`. On coefficients, `(8πi)(2πin) − (2πir)² = −4π²(4n − r²)`, and `E₂·` is
+`JacobiMul`'s Cauchy product rewritten on discriminants. For `k = 4`, `β = 14π²/3` is the constant
+term of `L₄E_{4,1}`; dividing by it gives `E_{6,1}`, and §1s's splitting with `e = e₆` gives
+`dim J_{6,1} = 1 + dim S₆ + dim S₈ = 1`.
+
+The reading (not in Lean). With `D = (2πi)⁻¹∂_τ` and `D_z = (2πi)⁻¹∂_z`,
+`L_k = −16π²·(D − D_z²/4 − ((k − ½)/12)E₂)`. The operator `D − D_z²/4` kills the index-one theta
+functions `θ_μ = Σ_{r ≡ μ (2)} q^{r²/4}ζʳ` (S22's `jacobiTheta₂_heat` is this heat equation in
+rank one), and `D − ((k − ½)/12)E₂` is the Serre derivative in weight `k − ½` (Mathlib's
+`serreDerivative`, the corpus's `SerreDerivative/`). So, through the theta decomposition
+`φ = h₀θ₀ + h₁θ₁` (§1q's pairing), `L_k` is `−16π²` times the Serre derivative of the
+half-integral-weight components, and the anomaly `4πi(2k − 1)/τ` is the `E₂`-defect in weight
+`k − ½`. The coefficients show it: `−4π²N = −16π²·(N/4)`, and `N/4` is the exponent of `q` in
+`h_μ = Σ d(N)q^{N/4}`.
+
+The script `scripts/numerics/e6_heat_operator_cohen.py` recounts `e₄` on `E₈`, forms `e₆` by
+`eSixOne_apply`, and checks exactly that `e₆(N) = −132·H(5, N)` for `N ≤ 16` (Cohen's numbers,
+`ζ(−9) = −1/132`): `e₆ = 1, −88, −330, −4224, −7524, −30600, −46552, −130944, −169290` at
+`N = 0, 3, 4, 7, 8, 11, 12, 15, 16`. This is calibration, not proof. The fibre continues:
+`E₈` → `E_{4,1}` → (Serre derivative of the weight-`7/2` components) → `E_{6,1}` → `H(5, N)` →
+`L(−4, χ_D)`. The two generators of `J_{ev,1}` over `M_*` now both come from `E₈`.
+
+Classical links our route reached (no novelty claimed): the heat operator
+`L_m = 8πim∂_τ − ∂²_z`, its anomaly and its `E₂`-modification `J_{k,m} → J_{k+2,m}` (Eichler and
+Zagier 1985, §3 `[memory]`; index 1 here); `J_{6,1} = ℂE_{6,1}` and
+`dim J_{k,1} = dim M_k + dim S_{k+2}` for all even `k` (ibid., Theorem 3.5 `[memory]`);
+`e_{6,1}(n, r) = H(5, 4n − r²)/ζ(−9)` (ibid., Theorem 2.1; Cohen 1975 `[memory]`; calibration
+only); the Serre derivative (Serre 1973 `[memory]`; Mathlib) in the reading.
+
+Not done:
+- index `m > 1` (the corpus's `jc` is index one; the proof is the same with `8πim∂_τ`,
+  `β = 2π²m(2k − 1)/3` and anomaly `4πim(2k − 1)/τ`);
+- the Serre-derivative reading in Lean (needs the theta decomposition of `J_{k,1}` with
+  half-integral components, §1p, §1q);
+- `L_k` on the corpus's `JacobiForm` (all of `SL₂(ℤ)`, the elliptic law, holomorphy), not only on
+  coefficient functions with the `S`-law;
+- `e_{4,1}`, `e_{6,1}` as Cohen numbers in Lean, and `J_{2,1} = 0`;
+- `E_{6,1}` as the Jacobi Eisenstein series `Σ_{Γ_∞^J\Γ^J} 1|_{6,1}γ`.
 
 ## 2. The table for `ℤ/2`
 
@@ -1296,6 +1362,12 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
   `[memory]`). Our links reach them through §1r's root line, the corpus's Taylor bound for cusp
   forms (`JacobiDimBound`) and its theta Fourier–Jacobi formula (`ThetaJacobi`), and the product
   with `E₄ᵃE₆ᵇ` (`JacobiMul`, with S55's `mono`).
+- **`heat_S_law`, `modHeatCoef_mem`, `eSixOne`, `jacobiSixOne_eq`, `finrank_jacobiOneCoeffs_even`.**
+  The heat operator `L_m = 8πim∂_τ − ∂²_z`, its `E₂`-modification `J_{k,m} → J_{k+2,m}` (index 1
+  here), `J_{6,1} = ℂE_{6,1}` and `dim J_{k,1} = dim M_k + dim S_{k+2}` for every even `k ≥ 4`
+  (Eichler and Zagier 1985, §3 and Theorem 3.5 `[memory]`), with the transformation of `E₂`
+  (Mathlib). Our links reach them through termwise derivatives along the lines `t ↦ (t, at + b)`
+  in place of a joint chain rule, the corpus's `chi2_S` at every `z`, and §1s's splitting.
 
 ## 5. What the libraries had, and what this adds
 
@@ -1572,6 +1644,22 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   `finrank_jacobiOneCoeffs` are not in the libraries listed; `mulForm` is our own construction on
   the corpus type, not a port.
 
+- **§1t, the heat operator and `E_{6,1}` (listed 7 Dec 2026).** Octo (`--scope everything`; "heat
+  operator on Jacobi forms raises weight by two", "Jacobi Eisenstein series of weight 6 and index
+  1", "modified heat operator with E2 quasimodular correction", "transformation of the derivative
+  of a Jacobi form under S") returns Mathlib's `E₄`, `E₆`, `serreDerivative_E₆`,
+  `normalizedDerivOfComplex_E₂`, `jacobiTheta_S_smul` and similar, nothing on Jacobi forms.
+  TauCeti (pin `0ebf08ec8a`): `grep -rliE "heat ?operator|heatOperator|E_\{6,1\}|J_\{6,1\}"`
+  finds only parabolic-PDE and Ricci-flow files, none mentioning Jacobi or modular forms.
+  `TauTrack/` and `morley-smith-formal` at `origin/main` (`git grep`, same pattern): citations of
+  Eichler–Zagier (`Siegel/JacobiDimEq.lean`, `JacobiMul.lean`) and S22's outline, which lists "the
+  heat operator of a Jacobi form of index `m`" as not proved. PaperLib (`gh search code`:
+  "heatOperator", "heat operator Jacobi", "eisensteinJacobi", "modifiedHeat"; "heat" in
+  `EichlerZagierJacobi.lean`): PDE heat kernels, and `eichlerZagier_theta_heat_and_weil_unitary`
+  (the heat equation of the theta components `θ_{m,μ}`); no heat operator on Jacobi forms, no
+  anomaly, no `E_{6,1}`. So `heat_S_law`, `modHeatCoef_mem`, `eSixOne` and
+  `finrank_jacobiOneCoeffs_even` are not in the libraries listed.
+
 ## 6. Open
 
 1. **Even order in general.** Cyclic groups are done (§1b, `cyclicBraiding_quadForm`). Still
@@ -1598,8 +1686,8 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
      (§1r: the `z`-theta vector of any even `L` with `S`, `T` and elliptic laws, `θ_{E₈}(τ, z)` of
      weight 4 and index `E₈`, the root line a corpus `JacobiForm 4 1`); the
      identification with `E_{4,1}` is done (§1s: `J_{4,1} = ℂ·θ_{E₈}(τ, zα)`, and
-     `dim J_{k,1} = dim M_k + dim S_{k+2}` for even `k ≠ 6`); open there: a lattice-index Jacobi
-     form type and `E_{6,1}`. The
+     `dim J_{k,1} = dim M_k + dim S_{k+2}` for every even `k ≥ 4` with §1t's `E_{6,1}`); open
+     there: a lattice-index Jacobi form type. The
      scalar `Γ₀(2)` form of the Shimura lift and the newform identification are done (§1m, with
      S73's 1.118), and so is its Fricke involution on the theta side (§1n, with S73's 1.120);
    - genus `g`: `Sp(2g, ℤ)` on `ℂ[A]^{⊗g}` (S73 H3; PaperLib's `prodTensorEquiv`);

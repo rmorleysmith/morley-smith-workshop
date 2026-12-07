@@ -4061,7 +4061,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - `J_{k,1} = 0` for odd `k`.
   - For `g ∈ M_j` (level one) and `φ ∈ J_{k,m}`, `m > 0`: `gφ ∈ J_{j+k,m}` with coefficients
     `Σ_{i ≤ n} a(i)c(n − i, r)`. With `g = E₄ᵃE₆ᵇ`: `J_{k,1} ≅ ℂ × J^cusp_{k,1}` and
-    `dim J_{k,1} = dim M_k + dim S_{k+2}` for even `k ≥ 4`, `k ≠ 6`.
+    `dim J_{k,1} = dim M_k + dim S_{k+2}` for even `k ≥ 4`, `k ≠ 6` (`k = 6` in 1.129).
   - Calibrated, not proved: `c(n, r) = −252·H(3, 4n − r²)` (`n ≤ 4`, exact).
 - **Classical link.** Our links reached `dim J_{4,1} = 1` with `E_{4,1}` the `E₈` root line,
   `J_{k,1} = 0` in odd weight, `dim J_{k,1} = dim M_k + dim S_{k+2}` (Eichler and Zagier 1985, §2,
@@ -4084,6 +4084,46 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The constant term `c(0, 0)` is the "Eisenstein direction": splitting it off reduces every
     question on `J_{k,1}` to cusp forms, where S66's Maass lift and S73's Hecke work already
     live.
+
+### 1.129 The heat operator raises the weight by two up to an `E₂`-anomaly: for `f` with the `S`-law of weight `k` and index 1, `L = 8πi∂_τ − ∂_z²` gives `(Lf)(−1/τ, z/τ) = τ^{k+2}e(z²/τ)(Lf + 4πi(2k − 1)f/τ)`, so `L + (2π²(2k − 1)/3)E₂` maps `J_{k,1}` to `J_{k+2,1}`; applied to `E_{4,1}` it gives `E_{6,1}`, and `dim J_{k,1} = dim M_k + dim S_{k+2}` holds for every even `k ≥ 4` (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/HeatOperator.lean` (`1cfca66`). Account
+  `docs/S76-BRAIDINGS.md` §1t. Names: `hasDerivAt_affine`, `S_law_dtau`, `S_law_dzz`,
+  `heat_S_law`, `E2c_S`, `hasSum_heat`, `hasSum_E2_mul`, `modHeatCoef_mem`, `eSixOne`,
+  `eSixOne_zero`, `eSixOne_apply`, `jacobiSixOne_eq`, `finrank_jacobiOneCoeffs_even`.
+  Calibration: `scripts/numerics/e6_heat_operator_cohen.py`.
+- **Statement.**
+  - For `f = Σ d(4n − r²)qⁿζʳ` with `d(N) = 0` for `N < 0` and the `S`-law of weight `k ∈ ℤ`:
+    `(Lf)(−1/τ, z/τ) = τ^{k+2}e(z²/τ)·(Lf(τ, z) + 4πi(2k − 1)/τ·f(τ, z))`.
+  - `E₂(−1/τ) = τ²E₂(τ) − 6iτ/π`, so `L_k = L + (2π²(2k − 1)/3)E₂` maps `J_{k,1}` to
+    `J_{k+2,1}` (coefficient functions with the `S`-law); on coefficients
+    `d(N) ↦ −4π²N·d(N) + β·Σᵢ cE2(i)d(N − 4i)`.
+  - `E_{6,1} = (3/(14π²))·L₄E_{4,1}` has constant term 1 and
+    `e₆(N) = −(6/7)N·e₄(N) + Σᵢ cE2(i)e₄(N − 4i)`; `J_{6,1} = ℂE_{6,1}`.
+  - `dim J_{k,1} = dim M_k + dim S_{k+2}` for every even `k ≥ 4`.
+  - Calibrated, not proved: `e₆(N) = −132·H(5, N)` (`N ≤ 16`, exact).
+- **Classical link.** Our links reached the heat operator `L_m = 8πim∂_τ − ∂²_z` and its
+  `E₂`-modification `J_{k,m} → J_{k+2,m}` (index 1 here), `J_{6,1} = ℂE_{6,1}` and
+  `dim J_{k,1} = dim M_k + dim S_{k+2}` (Eichler and Zagier 1985, §3, Theorem 3.5 `[memory]`), and
+  `e_{6,1}(n, r) = H(5, 4n − r²)/ζ(−9)` (ibid., Theorem 2.1; Cohen 1975 `[memory]`; calibration
+  only). The route is 1.128's `E_{4,1}` and splitting, the corpus's `chi2_S` and
+  `summable_norm_jc`, Mathlib's `E2_slash_action`, and `JacobiMul`'s Cauchy product, with
+  termwise derivatives along lines `t ↦ (t, at + b)` in place of joint holomorphy. Mathlib, TauCeti
+  and PaperLib have no heat operator on Jacobi forms (PaperLib has the heat equation of the theta
+  components). No novelty is claimed.
+- **Could parallel.**
+  - In `D = (2πi)⁻¹∂_τ`, `D_z = (2πi)⁻¹∂_z`: `L_k = −16π²(D − D_z²/4 − ((k − ½)/12)E₂)`.
+    `D − D_z²/4` kills the theta functions `θ_μ` (S22's `jacobiTheta₂_heat`), and
+    `D − ((k − ½)/12)E₂` is the Serre derivative in weight `k − ½` (Mathlib's `serreDerivative`,
+    the corpus's `SerreDerivative/`). So, through 1.126's pairing `φ = Σ h_μθ_μ`, `L_k` is the
+    Serre derivative of the half-integral components, and the anomaly `4πi(2k − 1)/τ` is the
+    `E₂`-defect in weight `k − ½`. Not in Lean.
+  - The owner's fibre, this strand: `E₈` → `E_{4,1}` → (Serre derivative of the weight-`7/2`
+    components) → `E_{6,1}` → `H(5, N)` → `L(−4, χ_D)`. Weights 4 and 6 are the generators of
+    `J_{ev,1}` over `M_*` (classically `J_{ev,1} = M_*E_{4,1} ⊕ M_*E_{6,1}` `[memory]`), and both
+    now come from `E₈`.
+  - Index `m`: the same proof with `8πim∂_τ` gives the anomaly `4πim(2k − 1)/τ` and
+    `β = 2π²m(2k − 1)/3`; it needs only an index-`m` version of the corpus's `jc`.
 
 ## 2. Index of earlier key facts
 
