@@ -928,7 +928,7 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
 - **Later.** The same reading for the vector-valued pairing of a non-unimodular `L` (characters
   of a level-one theory with discriminant group `L^∨/L` as its anyons, as in S76 §1q).
 
-### B6. The heat ladder as the `SU(2)₁` equation; `Δ` as a heat operator of every mass (S76 §1w–§1z)
+### B6. The heat ladder as the `SU(2)₁` equation; `Δ` as a heat operator of every mass; the MMS family and `E₈` cosets (S76 §1w–§1ab)
 
 - **Mathematics (Lean, §1w).** The theta components `h_μ` of `φ_{10,1}` solve
   `ϑ_{23/2}ϑ_{19/2}h = (5/576)E₄h` (two rungs of the modified heat operator). On the Siegel side,
@@ -943,6 +943,14 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
 - **Mathematics (Lean, §1z).** The holomorphic solutions on `ℍ` are exactly `αχ₀ + βχ₁`;
   `W(χ₀, χ₁) = πiη⁴` (from `h¹⁰₁h¹²₀ − h¹⁰₀h¹²₁ = 12η⁴²`); `T = diag(e(−1/24), e(5/24))`,
   `S = (1/√2)[[1, 1], [1, −1]]` on the characters (`SemionMonodromy`).
+- **Mathematics (Lean, §1aa).** For every `λ`, solutions of `ϑ₂ϑ₀y = λE₄y` have `W = wη⁴`, and two
+  `T`-eigen-solutions have eigenvalues multiplying to `e(1/6)` unless proportional.
+  `χ = E₄/η⁸ = θ_{E₈}/η⁸` solves the member `c = 8` with `T = e(−1/3)`, `S = 1`,
+  `χ³ = E₄³/η²⁴ = j`; any other `T`-eigen-solution has `T = −1` (`MMSFamily`).
+- **Mathematics (Lean, §1ab).** `Φ_c u = (24E₄ϑ₀u + cE₆u)/η¹²` sends the member `c` to the member
+  `8 − c`, with `Φ_{8−c}Φ_c = 1728c(c − 8)`, intertwining `T`, `S` up to a sign, and
+  `u₁Φ_cu₂ − u₂Φ_cu₁ ∝ E₄/η⁸`. `E₇` is `Φ₁` of the semion: `T = diag(e(−7/24), e(11/24))`,
+  `S = (1/√2)[[1, 1], [1, −1]]`, and `χ_{E₈} = χ^{A₁}₀χ^{E₇}₀ + χ^{A₁}₁χ^{E₇}₁` (`MMSDuality`).
 - **Physics** (`[memory]`, calibrated exactly in `scripts/numerics/heat_ladder_semion_check.py`).
   With `u = h/η¹⁹` the equation is Mathur–Mukhi–Sen's second-order equation with indicial roots
   `−1/24`, `5/24`: central charge 1, primaries of weight `0` and `1/4`, the `SU(2)₁` WZW model
@@ -957,8 +965,19 @@ Lean anchor: `TauTrack/S73/DyadicShell.lean` (energy conserved by a telescoping 
   classification. The heat operator as `ϑ + C` reads as a flat connection on the rank-two bundle
   of characters: the Jacobi-form side (heat ladder) and the conformal-field side (characters) are
   the same flat bundle.
-- **Later.** Other members of `ϑ₂ϑ₀y = λE₄y` (the MMS list: `c = 2/5, 1, 2, 14/5, 4, 26/5, 6,
-  7, 38/5, 8`) by the same route: Abel for every `λ`, one coefficient for the constant.
+- **Physics of §1aa–§1ab** (`[memory]`, reading only). `χ_{E₈}` is the single character of the
+  `(E₈)₁` WZW model (eight free bosons on the `E₈` torus); `j = χ_{E₈}³` is the character of three
+  copies, the start of the `c = 24` story. The identity `χ_{E₈} = Σ_μ χ^{A₁}_μχ^{E₇}_μ` is the
+  conformal embedding `(A₁)₁ × (E₇)₁ ⊂ (E₈)₁`: `E₇` is the commutant of `SU(2)₁` in `(E₈)₁`, and
+  `Φ_c` reads as the map from a theory to its commutant (`c + c̃ = 8`). The vacuum of one side
+  pairs with the vacuum of the other (`h + h̃ = 0`), and `h = 1/4` with `h̃ = 3/4` (`h + h̃ = 1`):
+  the pairing is a bilinear form whose matrix is the semion Wronskian. The sign character of
+  `η¹²` is why `T` on the `Φ₁`-images is `−1` times the semion's `T`.
+  The second `c = 8` solution, with non-integral coefficients, is why `(E₈)₁` has one primary.
+- **Later.** The other pairs of the list (`c = 2/5 ↔ 38/5`, Lee–Yang and the intermediate
+  `E_{7½}`; `2 ↔ 6`, `A₂` and `E₆`; `14/5 ↔ 26/5`, `G₂` and `F₄`; `4`, `D₄`, self-dual with
+  `Φ₄² = −27648`) from their own characters; then the `c + c̃ = 24` pairs with the Monster
+  module (Gaberdiel, Hampapura and Mukhi `[memory]`).
 
 ## Where these go
 

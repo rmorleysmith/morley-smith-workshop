@@ -1571,8 +1571,203 @@ supply the Wronskian constant.
 Not done:
 - the relations `S² = 1`, `(ST)³ = 1` as matrix identities, and `ρ` as a representation of
   `SL₂(ℤ)` on the solution space for every `γ` (here only `S` and `T`);
-- the general statement for second-order MLDEs `ϑ₂ϑ₀y = λE₄y` (the Kaneko–Zagier family), of
-  which the semion is `λ = 5/576`.
+- the general statement for second-order MLDEs `ϑ₂ϑ₀y = λE₄y`, of which the semion is
+  `λ = 5/576`: done in §1aa (Abel, the eigenvalue law, `E₈`) and §1ab (the duality, `E₇`).
+
+## 1aa. The Mathur–Mukhi–Sen family, and `E₈` at `c = 8` (`MMSFamily`, 7 Dec 2026)
+
+Commits `cb6ed57`, `abd183a`. §1z treated one equation. Here `ϑ₂ϑ₀y = λE₄y` is treated for every
+`λ ∈ ℂ`. `SolvesMMS λ y` says that `y` is holomorphic on `ℍ` and solves the equation there; the
+semion is `λ = 5/576`, by definition (`solvesSemion_iff_solvesMMS`).
+
+**The family as an ODE.** The proofs of §1z go through with `λ` in place of `5/576`:
+`y″ = (2πi/6)E₂y′ + (2πi)²λE₄y`, and Abel's identity `W(y₁, y₂) = w·η⁴` does not depend on `λ`.
+Write `λ = c(c + 4)/576`. The exponents `q^x` allowed at `i∞` solve `x² − x/6 − λ = 0`, with roots
+`x₀ = −c/24` and `x₁ = (c + 4)/24`. Their sum `1/6` is the exponent of `η⁴`, which is why `W` has
+no zeros on `ℍ`: Mathur, Mukhi and Sen's "Wronskian index" `ℓ = 0`.
+
+**`T`-eigenfunctions.** If `y(τ + 1) = εy(τ)` on `ℍ`, then `y′(τ + 1) = εy′(τ)`. For two such
+functions `W(τ + 1) = ε₁ε₂W(τ)`, and `η⁴(τ + 1) = e(1/6)η⁴(τ)`. So two solutions that are
+`T`-eigenfunctions have `ε₁ε₂ = e(1/6)` unless `W ≡ 0`. And `W ≡ 0` forces proportionality: on a
+ball where `y₁ ≠ 0`, `(y₂/y₁)′ = W/y₁² = 0`, and the identity theorem carries `y₂ = cy₁` to `ℍ`.
+
+| Lean name | Statement |
+|---|---|
+| `SolvesMMS`, `solvesSemion_iff_solvesMMS` | the equation for every `λ`; the semion is `λ = 5/576` |
+| `deriv_deriv_of_solvesMMS`, `hasDerivAt_wr` | `y″ = (2πi/6)E₂y′ + (2πi)²λE₄y`, `W′ = (2πi/6)E₂W` |
+| `wr_eq_mul_eta_pow` | **Abel for every `λ`: `W(y₁, y₂) = w·η⁴`** |
+| `indicial_eq`, `indicial_sum` | `x² − x/6 − c(c + 4)/576 = (x + c/24)(x − (c + 4)/24)`; the roots add to `1/6` |
+| `deriv_add_one`, `wr_add_one`, `eta_pow_four_add_one` | `W(τ + 1) = ε₁ε₂W(τ)`; `η⁴(τ + 1) = e(1/6)η⁴(τ)` |
+| `wr_eq_zero_of_eigen` | **`ε₁ε₂ ≠ e(1/6)` forces `W ≡ 0`** |
+| `eq_smul_of_wr_eq_zero`, `eq_smul_of_eigen` | `W ≡ 0` and `y₁ ≢ 0` give `y₂ = cy₁` on `ℍ`; so an eigenline with `ε² ≠ e(1/6)` is a line |
+
+**`E₈`.** Put `χ = E₄/η⁸ = q^{−1/3}(1 + 248q + 4124q² + …)`, which is `θ_{E₈}/η⁸` because
+`θ_{E₈}(τ, 0) = E₄` (§1s). The factor `η⁸` is Serre-flat of weight 4 (§1x), so Ramanujan's
+`ϑ₄E₄ = −E₆/3` gives `η⁸ϑ₀χ = −E₆/3`, and `ϑ₆E₆ = −E₄²/2` then gives `ϑ₂ϑ₀χ = (1/6)E₄χ`: the
+member `c = 8`. Under `T`, `E₄` is periodic and `η⁸ ↦ e(1/3)η⁸`. Under `S`, `E₄(−1/τ) = τ⁴E₄(τ)`
+(TauCeti's `comp_ofComplex_S_transform`) and `η⁸(−1/τ) = (−iτ)⁴η⁸(τ) = τ⁴η⁸(τ)`. So:
+
+  `χ(τ + 1) = e(−1/3)χ(τ)`,   `χ(−1/τ) = χ(τ)`,   `χ³ = E₄³/η²⁴ = E₄³/Δ = j`.
+
+Since `e(−1/3)² = e(−2/3) ≠ e(1/6)`, the `e(−1/3)`-eigenline of solutions is `ℂχ`. A solution that
+is a `T`-eigenfunction and not a multiple of `χ` has eigenvalue `e(1/6)/e(−1/3) = e(1/2) = −1`,
+the exponent `x₁ = 12/24 = 1/2`.
+
+| Lean name | Statement |
+|---|---|
+| `e8Char`, `e8Char_eq_theta` | `χ = E₄/η⁸ = θ_{E₈}(·, 0)/η⁸` |
+| `serreC_zero_e8Char`, `solvesMMS_e8Char` | `η⁸ϑ₀χ = −E₆/3`; **`ϑ₂ϑ₀χ = (1/6)E₄χ`** |
+| `e4C_add_one`, `e4C_neg_one_div` | `E₄(τ + 1) = E₄(τ)`, `E₄(−1/τ) = τ⁴E₄(τ)` on `ℍ` |
+| `e8Char_add_one`, `e8Char_neg_one_div` | **`χ(τ + 1) = e(−1/3)χ(τ)`, `χ(−1/τ) = χ(τ)`** |
+| `e8Char_cube` | `χ³ = E₄³/η²⁴` |
+| `exists_e4C_ne_zero`, `eigen_e8_ne`, `eq_smul_e8Char` | **a solution with `y(τ + 1) = e(−1/3)y(τ)` is a multiple of `χ`** |
+| `eigen_eq_neg_one` | **any other eigen-solution has eigenvalue `−1`** |
+
+**The other solution at `c = 8`** (calibration and reading; the Lean statement about it is in
+§1ab). The Frobenius solution at `x₁ = 1/2` is
+
+  `y₁ = q^{1/2}(1 + (228/11)q + (34938/187)q² + (5163352/4301)q³ + (764447229/124729)q⁴ + …)`,
+
+with denominators `11`, `11·17`, `11·17·23`, `11·17·23·29`: it is not a character. §1ab proves
+that such a solution satisfies the first-order equation `24E₄ϑ₀y + 8E₆y = κη¹²`; numerically
+`κ = 20`. With `y = χg` this reads `Dg = (κ/24)η²⁰/E₄²`, and with `Dj = −E₄²E₆/Δ` `[memory]` it is
+the classical reading `y₁ ∝ j^{1/3}∫j^{−4/3}(j − 1728)^{−1/2}dj`.
+
+Proof route. Abel and the eigenvalue law are §1z's with `λ` free. Dependence uses
+`ContinuousOn.isOpen_inter_preimage` for a ball where `y₁ ≠ 0`,
+`IsOpen.exists_is_const_of_deriv_eq_zero` on the ball, and
+`AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero` on `ℍ`.
+`E₄ ≢ 0` is Mathlib's `EisensteinSeries.E_ne_zero`; `E₄(τ + 1) = E₄(τ)` is
+`SlashInvariantFormClass.periodic_comp_ofComplex`. The calibration script
+`scripts/numerics/mms_family_check.py` checks the indicial roots for the nine values of `c` in
+the list, the equation for `χ`, `χ³ = q⁻¹ + 744 + 196884q + …` and the second solution to `q²³`,
+in exact arithmetic.
+
+Classical links (no novelty claimed): the second-order modular equations and their list
+`c ∈ {2/5, 1, 2, 14/5, 4, 26/5, 6, 7, 38/5, 8}` (Mathur, Mukhi and Sen 1988; Kaneko and Zagier,
+Kaneko and Koike for the equivalent equation on modular forms `[memory]`); `θ_{E₈} = E₄` and
+`j^{1/3} = E₄/η⁸` (Hecke, Witt `[memory]`; Klein for `j`); the `(E₈)₁` character as the single
+character of its theory `[memory]`. The links of ours that reached them: §1s's root line (for
+`θ_{E₈}(τ, 0) = E₄`), §1x's Serre-flat `ηᵏ`, and §1z's Abel route with `λ` free.
+
+Not done:
+- whether `S` fixes the line of the second solution at `c = 8`: in the reading above
+  `y₁(−1/τ) = −y₁(τ) + Cχ(τ)` with `C` a period of `η²⁰/E₄²` (since
+  `η²⁰(−1/τ)/E₄(−1/τ)² = −τ²η²⁰/E₄²`), and `C ≠ 0` would make the monodromy on `ℂχ + ℂy₁` a
+  non-split extension of the sign character (that of `η¹²`) by the character of `χ` (that of
+  `η⁻⁸`);
+- the other members of the list by their own characters (they come in pairs, §1ab).
+
+## 1ab. The duality `c ↔ 8 − c`, and `E₇` as the dual of the semion (`MMSDuality`, 7 Dec 2026)
+
+Commits `cb6ed57`, `abd183a`. One differential operator joins the members `c` and `8 − c` of the
+family:
+
+  `Φ_c u = (24E₄ϑ₀u + cE₆u)/η¹²`.
+
+**How it was found.** By §1y, `ΔE_{4,1}` lies in `J^cusp_{16,1} = ℂE₆φ_{10,1} ⊕ ℂE₄φ_{12,1}`.
+Its coefficients are `d(3) = 0`, `d(4) = 1`, so `jacobiCusp_sixteen`'s formula gives
+`ΔE_{4,1} = (E₄φ_{12,1} − E₆φ_{10,1})/12` (as Jacobi forms; the membership of `ΔE_{4,1}` is not in
+Lean). On theta components, `h¹⁰ = ±η¹⁸θ` (§1x) and `h¹² = −24ϑ_{19/2}h¹⁰` (§1v). So the
+components of `E_{4,1}`, divided by `η⁷`, should be `±(24E₄ϑ₀u + E₆u)/(12η¹²)` for the semion
+characters `u`. A symbolic check (sympy, with Ramanujan's rules) then showed that
+`(aE₄ϑ₀u + E₆u)/η¹²` sends the member `c` to the member `8 − c` exactly when `a = 24/c`, for every
+`c`.
+
+**The duality.** Leibniz for Serre derivatives, `ϑ_{a+b}(fg) = (ϑ_a f)g + f(ϑ_b g)`, and Ramanujan
+give, on solutions of the `c`-equation,
+
+  `ϑ₆(24E₄ϑ₀u + cE₆u) = (c − 8)(E₆ϑ₀u + (c/24)E₄²u)`,
+  `ϑ₈(E₆ϑ₀u + (c/24)E₄²u) = ((c − 12)/576)E₄(24E₄ϑ₀u + cE₆u)`.
+
+With `η¹²` Serre-flat of weight 6 this is `ϑ₂ϑ₀Φ_c u = ((8 − c)(12 − c)/576)E₄Φ_c u`, the member
+`8 − c`. Applying it twice, the `ϑ₀u` terms cancel:
+
+  `Φ_{8−c}Φ_c u = c(c − 8)(E₄³ − E₆²)u/η²⁴ = 1728c(c − 8)u`,
+
+by Mathlib's `Δ = (E₄³ − E₆²)/1728` and `Δ = η²⁴`. So for `c ≠ 0, 8` the operator `Φ_c` is an
+isomorphism between the two solution spaces. The list is closed under `c ↔ 8 − c`:
+`2/5 ↔ 38/5`, `1 ↔ 7`, `2 ↔ 6`, `14/5 ↔ 26/5`, `4 ↔ 4`, `8 ↔ 0`.
+
+**`SL₂(ℤ)` and the pairing.** `E₄`, `E₆` are modular, `ϑ₀u` has weight 2 when `u` has weight 0
+(`u′(−1/τ) = τ²g′(τ)` if `u(−1/σ) = g(σ)`), and `η¹²` has the sign character:
+`η¹²(τ + 1) = −η¹²(τ)`, `η¹²(−1/τ) = −τ⁶η¹²(τ)`. So `Φ_c` intertwines `T` and `S` up to a sign.
+The `E₆` terms cancel in the pairing:
+
+  `u₁Φ_cu₂ − u₂Φ_cu₁ = 24E₄·(2πi)⁻¹W(u₁, u₂)/η¹² = (24w/2πi)·E₄/η⁸`,
+
+so for every `c`, pairing the solutions of the `c`-equation with their duals gives `χ_{E₈}`.
+
+**`c = 8`.** `Φ₈χ_{E₈} = 0`, since `η⁸ϑ₀χ = −E₆/3`. A solution `y` with `y(τ + 1) = −y(τ)` goes to
+a constant: `Φ₈y` solves `ϑ₂ϑ₀z = 0` and is `T`-invariant; `ϑ₂(ϑ₀z) = 0` forces `ϑ₀z = bη⁴`, and
+`η⁴(τ + 1) = e(1/6)η⁴(τ)` with `e(1/6) ≠ 1` forces `b = 0`. So
+`24E₄ϑ₀y + 8E₆y = κη¹²` (`κ = 20` for §1aa's `y₁`, numerically).
+
+| Lean name | Statement |
+|---|---|
+| `serreC_mul`, `serreC_congr`, `solvesMMS_add_smul` | Leibniz; `ϑ_w` sees only `ℍ`; solutions form a vector space |
+| `e6C_add_one`, `e6C_neg_one_div`, `eta_pow_twelve_add_one`, `eta_pow_twelve_neg_one_div` | `E₆`, `η¹²` under `T` and `S` |
+| `e4C_cube_sub_e6C_sq` | `E₄³ − E₆² = 1728η²⁴` on `ℍ` |
+| `deriv_neg_one_div` | `u′(−1/τ) = τ²g′(τ)` when `u(−1/σ) = g(σ)` on `ℍ` |
+| `dualMap`, `serreC_dualNum`, `eta_mul_serreC_dualMap` | `Φ_c`; the two Ramanujan steps |
+| `solvesMMS_dualMap` | **`Φ_c` sends the member `c` to the member `8 − c`** |
+| `dualMap_dualMap`, `exists_dualMap_eq` | **`Φ_{8−c}Φ_c = 1728c(c − 8)`**; every `(8 − c)`-solution is `Φ_c` of a `c`-solution (`c ≠ 0, 8`) |
+| `dualMap_add_one`, `dualMap_neg_one_div` | **`(Φ_c u)(τ + 1) = −Φ_c(u(· + 1))(τ)`, `(Φ_c u)(−1/τ) = −Φ_c(u(−1/·))(τ)`** |
+| `pairing_eq_wr`, `bilinear_dualMap` | **`u₁Φ_cu₂ − u₂Φ_cu₁ = w′·E₄/η⁸`** |
+| `dualMap_e8Char`, `eq_mul_eta_pow_of_serreC_two`, `dualMap_eight_eq_const` | `Φ₈χ_{E₈} = 0`; `ϑ₂f = 0 ⇒ f = bη⁴`; **an `e(1/2)`-solution at `c = 8` has `Φ₈y` constant** |
+
+**`E₇`.** Put
+
+  `χ^{E₇}₀ = Φ₁χ₁/12 = q^{−7/24}(1 + 133q + 1673q² + …)`,
+  `χ^{E₇}₁ = −Φ₁χ₀/12 = q^{11/24}(56 + 968q + …)`
+
+(the expansions are calibration). In `Φ₁χ₀` the leading term cancels (`24·(−1/24) + 1 = 0`), so
+`Φ₁` exchanges the vacuum and the non-vacuum: the semion's `h = 1/4` goes to `E₇`'s vacuum and the
+semion's vacuum to `E₇`'s `h = 3/4`. They solve `ϑ₂ϑ₀y = (77/576)E₄y` and span its solutions
+(`Φ₇Φ₁ = −12096`, so `y = Φ₁(Φ₇y)/(−12096)` and `Φ₇y` is a semion solution). From §1z through `Φ₁`:
+
+  `T = diag(e(−7/24), e(11/24))`,   `S = (1/√2)[[1, 1], [1, −1]]`.
+
+These are the modular data of `(E₇)₁` (`c = 7`, `h ∈ {0, 3/4}`): `T` is `e(−1/3)` times the inverse
+of the semion's, and `S` is the semion's. The pairing with the semion Wronskian
+`W(χ₀, χ₁) = πiη⁴` (§1z) gives `χ₀Φ₁χ₁ − χ₁Φ₁χ₀ = 24E₄(2πi)⁻¹πiη⁴/η¹² = 12E₄/η⁸`, that is
+
+  **`χ_{E₈} = χ^{A₁}₀χ^{E₇}₀ + χ^{A₁}₁χ^{E₇}₁`**,
+
+the coset decomposition of `(E₈)₁` along `A₁ × E₇ ⊂ E₈` (`c = 1 + 7`).
+
+| Lean name | Statement |
+|---|---|
+| `e7Char0`, `e7Char1`, `solvesMMS_e7Char0`, `solvesMMS_e7Char1` | **`χ^{E₇}_μ` solve `ϑ₂ϑ₀y = (77/576)E₄y`** |
+| `e7Char0_add_one`, `e7Char1_add_one` | **`T = diag(e(−7/24), e(11/24))`** |
+| `e7Char_neg_one_div` | **`χ^{E₇}₀(−1/τ) = (χ^{E₇}₀ + χ^{E₇}₁)/√2`, `χ^{E₇}₁(−1/τ) = (χ^{E₇}₀ − χ^{E₇}₁)/√2`** |
+| `e8Char_eq_coset` | **`χ_{E₈} = χ^{A₁}₀χ^{E₇}₀ + χ^{A₁}₁χ^{E₇}₁`** |
+| `dualMap_e7Char`, `e7Char_independent`, `e7_solutions` | `Φ₇χ^{E₇}₀ = −1008χ₁`, `Φ₇χ^{E₇}₁ = 1008χ₀`; **the solutions are exactly `αχ^{E₇}₀ + βχ^{E₇}₁`** |
+| `exp_neg_seven`, `exp_eleven`, `eq_smul_e7Char0` | a solution with `T`-eigenvalue `e(−7/24)` is a multiple of `χ^{E₇}₀` |
+
+Proof route. Every step is a Serre-derivative identity on `ℍ` plus Ramanujan (Mathlib's
+`serreDerivative_E₄`, `serreDerivative_E₆`), Mathlib's `discriminant_eq_E₄_cube_sub_E₆_sq`, the
+corpus's `Δ = η²⁴` (definitional), TauCeti's `S`-transform of modular forms and `η` laws, and the
+chain rule for `τ ↦ −1/τ`. No `q`-expansion enters the Lean proofs. The calibration script checks
+`Φ₁χ₁ = 12χ^{E₇}₀`, `Φ₁χ₀ = −12χ^{E₇}₁`, that `h_μ/η⁷` (the theta components of `E_{4,1}`, from
+Cohen's numbers) are the `E₇` characters, `E₄ = h₀θ_{1,0} + h₁θ_{1,1}`, and `κ = 20`.
+
+Classical links (no novelty claimed): the `(E₇)₁` characters and modular data, and the conformal
+embedding `(A₁)₁ × (E₇)₁ ⊂ (E₈)₁` with `χ_{E₈} = Σ_μ χ^{A₁}_μχ^{E₇}_μ` (Kac and Peterson; Goddard,
+Kent and Olive for cosets `[memory]`); the pairing of the MMS list by `c + c̃ = 8` as cosets of
+`(E₈)₁` (Mathur, Mukhi and Sen; later Gaberdiel, Hampapura and Mukhi for `c + c̃ = 24` `[memory]`);
+the theta components of `E_{4,1}` as the theta series of `E₇` and of its non-trivial coset, so
+that `h_μ/η⁷` are the `(E₇)₁` characters (Frenkel and Kac; Kac and Peterson `[memory]`).
+The links of ours that reached them: the semion Wronskian `W = πiη⁴` (§1z), which is the coset
+identity; §1y's `J^cusp_{16,1}` basis, which suggested `Φ₁`; and §1x's Serre-flat `ηᵏ`.
+
+Not done:
+- `χ^{E₇}_μ = h_μ/η⁷` for the theta components `h_μ` of `E_{4,1}` in Lean (route: `ΔE_{4,1}` in
+  `J^cusp_{16,1}` with `d(3) = 0`, `d(4) = 1`, then §1y's `jacobiCusp_sixteen`; needs the theta
+  components of a non-cusp form, §1x's `CompData` is cusp-only);
+- the other pairs `2/5 ↔ 38/5`, `2 ↔ 6` (`A₂`, `E₆`), `14/5 ↔ 26/5` (`G₂`, `F₄`) and `4` (`D₄`,
+  where `Φ₄² = −27648`) from their own characters;
+- `S² = 1`, `(ST)³ = 1` on these spaces, and the whole `SL₂(ℤ)` action.
 
 ## 2. The table for `ℤ/2`
 
@@ -1802,6 +1997,19 @@ No claim of novelty is made. The statements are classical, and the Lean routes a
   (Eichler and Zagier 1985, §3 and Theorem 3.5 `[memory]`), with the transformation of `E₂`
   (Mathlib). Our links reach them through termwise derivatives along the lines `t ↦ (t, at + b)`
   in place of a joint chain rule, the corpus's `chi2_S` at every `z`, and §1s's splitting.
+- **`wr_eq_mul_eta_pow` (for every `λ`), `indicial_eq`, `wr_eq_zero_of_eigen`, `solvesMMS_e8Char`,
+  `e8Char_neg_one_div`, `eq_smul_e8Char`.** The second-order modular equations of Mathur, Mukhi
+  and Sen (1988) with Wronskian index 0, their indicial roots and list of central charges
+  (Kaneko–Zagier and Kaneko–Koike for the equivalent equation on modular forms `[memory]`), and
+  `j^{1/3} = E₄/η⁸ = θ_{E₈}/η⁸` as the `(E₈)₁` character (Hecke, Witt; Klein's `j` `[memory]`).
+  Our links reach them through §1z's Abel route with `λ` free, §1s's `θ_{E₈}(τ, 0) = E₄` and §1x's
+  Serre-flat `ηᵏ`.
+- **`solvesMMS_dualMap`, `dualMap_dualMap`, `bilinear_dualMap`, `e7Char_neg_one_div`,
+  `e8Char_eq_coset`.** The pairing of the MMS list under `c ↔ 8 − c` as cosets of `(E₈)₁`, the
+  `(E₇)₁` modular data and the conformal embedding `(A₁)₁ × (E₇)₁ ⊂ (E₈)₁` with
+  `χ_{E₈} = Σ_μ χ^{A₁}_μχ^{E₇}_μ` (Mathur, Mukhi and Sen; Kac and Peterson; Goddard, Kent and
+  Olive `[memory]`). Our links reach them through `Φ_c`, found from §1y's basis of
+  `J^cusp_{16,1}`, and through §1z's `W(χ₀, χ₁) = πiη⁴`, which is the coset identity.
 
 ## 5. What the libraries had, and what this adds
 
@@ -2189,6 +2397,27 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
   `W(χ₀, χ₁) = πiη⁴`). "Mathur" finds nothing relevant. So `wr_eq_mul_eta_pow`, `nW_eq`,
   `wr_semionChar_eq_pi`, `solvesSemion_iff`, the `T`, `S` laws of `θ_{1,μ}/η` and
   `eq_smul_semionChar_zero` are not in the libraries listed.
+- **§1aa–§1ab, the MMS family, `E₈`, the duality and `E₇` (listed 7 Dec 2026).** Octo
+  (`--scope everything`): "second order modular differential equation E4 coefficient solutions",
+  "E8 lattice theta series divided by eta to the eighth", "cube root of the j invariant",
+  "operator mapping solutions of one modular differential equation to another", "Wronskian of
+  solutions of a modular linear differential equation" return Mathlib's `E₄`, `eta`,
+  `serreDerivative_E₄`, `WeierstrassCurve.j` and `Polynomial.wronskian` only; "E4 cubed minus E6
+  squared equals 1728 times eta to the 24" returns `discriminant_eq_E₄_cube_sub_E₆_sq` (used here).
+  TauCeti (pin `0ebf08ec8a`): `grep -rliE "Mathur|E₇|\bE7\b|kaneko|modular linear
+  differential|coset character|jInvariant"` finds only a variable named `E₇` in
+  `ThetaLift/ChainErrorBudget.lean` and unrelated profinite and root-datum files; TauCeti has
+  `comp_ofComplex_S_transform`, `eta_add_one`, `eta_neg_one_div_sq`, `im_neg_one_div_pos` (used
+  here). Own corpus (`TauTrack/`, `docs/`, `scripts/`): only §1x–§1z's semion files and their
+  docs mention Mathur–Mukhi–Sen; `dualMap` elsewhere is Mathlib's `LinearMap.dualMap`.
+  `morley-smith-formal` (`git grep origin/main`): the only hit is a Kaneko–Zagier citation for
+  supersingular polynomials (`EisensteinLine/Supersingular.lean`); no `E₄/η⁸`, no `E₇`, no MLDE.
+  PaperLib (`gh search code` in `google-deepmind/formal-papers`): "MathurMukhiSen", "E7
+  character", "Kaneko Zagier" find nothing; "ModularDifferentialEquation" finds
+  `Extremal.lean` (quasimodular extremal forms, read for §1z). So `SolvesMMS` with Abel for every
+  `λ`, `eq_smul_of_wr_eq_zero`, the `E₈` vacuum laws, `dualMap` with `solvesMMS_dualMap` and
+  `dualMap_dualMap`, `dualMap_eight_eq_const`, the `E₇` characters and `e8Char_eq_coset` are not
+  in the libraries listed.
 
 ## 6. Open
 
@@ -2232,3 +2461,10 @@ The listing was made on 6 Dec 2026 at TauCeti pin `0ebf08ec8a`.
    - The half-spin modules of S49 (`(−1)^F`).
    - The lattice vertex algebras of S70: `A₂`, and `E₈` with trivial category.
    - The theta transformation laws at genus `g`, through `Sp(2g, ℤ)` acting on `ℂ[A]^{⊗g}`.
+6. **The MMS family** (§1aa–§1ab). Done: Abel and the eigenvalue law for every `λ`, `E₈` at
+   `c = 8`, the duality `Φ_c` between `c` and `8 − c`, and `E₇` as `Φ₁` of the semion with
+   `χ_{E₈} = Σ_μ χ^{A₁}_μχ^{E₇}_μ`. Still open:
+   - `χ^{E₇}_μ = h_μ/η⁷` for the theta components of `E_{4,1}` in Lean (`ΔE_{4,1}` in
+     `J^cusp_{16,1}`, a non-cusp `CompData`);
+   - the pairs `2/5 ↔ 38/5`, `2 ↔ 6`, `14/5 ↔ 26/5` and the self-dual `4` from their characters;
+   - whether the `c = 8` monodromy splits (the period `C` in §1aa).

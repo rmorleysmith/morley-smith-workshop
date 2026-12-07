@@ -4319,8 +4319,80 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     braiding, a Weil representation, and the monodromy of a differential equation.
   - The corpus's Wronskian at `ρ` (`φψ + 4(φθψ − θφψ) = 2P⁶`, `AtRhoRungThree`) has the same
     shape; both say a Wronskian of a modular pair is an eta power.
-  - Other values `ϑ₂ϑ₀y = λE₄y` (the Kaneko–Zagier family) should run the same way: Abel for every
-    `λ`, then one coefficient for the constant.
+  - Other values `ϑ₂ϑ₀y = λE₄y` (the MMS family) should run the same way: Abel for every
+    `λ`, then one coefficient for the constant. Done in 1.136 (Abel for every `λ`, `E₈`) and
+    1.137 (the duality `c ↔ 8 − c`, `E₇`), without coefficients: the eigenvalue law and the
+    duality replace them.
+
+### 1.136 The Mathur–Mukhi–Sen family `ϑ₂ϑ₀y = λE₄y` for every `λ`: Abel `W = w·η⁴`, indicial roots `−c/24`, `(c + 4)/24` for `λ = c(c + 4)/576`, and the eigenvalue law (two `T`-eigen-solutions have `ε₁ε₂ = e(1/6)` or are proportional); `E₈` at `c = 8`: `χ = E₄/η⁸ = θ_{E₈}/η⁸` solves it, `T = e(−1/3)`, `S = 1`, `χ³ = E₄³/η²⁴ = j`, its eigenline is `ℂχ`, and every other eigen-solution has `T = −1` (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/MMSFamily.lean` (`cb6ed57`, `abd183a`).
+  Account `docs/S76-BRAIDINGS.md` §1aa. Names: `SolvesMMS`, `deriv_deriv_of_solvesMMS`,
+  `hasDerivAt_wr`, `wr_eq_mul_eta_pow`, `indicial_eq`, `indicial_sum`, `deriv_add_one`,
+  `wr_add_one`, `eta_pow_four_add_one`, `wr_eq_zero_of_eigen`, `eq_smul_of_wr_eq_zero`,
+  `eq_smul_of_eigen`, `e8Char`, `e8Char_eq_theta`, `solvesMMS_e8Char`, `e4C_add_one`,
+  `e4C_neg_one_div`, `e8Char_add_one`, `e8Char_neg_one_div`, `e8Char_cube`, `eq_smul_e8Char`,
+  `eigen_eq_neg_one`.
+- **Statement.**
+  - For every `λ`: two solutions holomorphic on `ℍ` have `W = w·η⁴`; if they are
+    `T`-eigenfunctions with `ε₁ε₂ ≠ e(1/6)`, then `W ≡ 0`, and `W ≡ 0` with `y₁ ≢ 0` gives
+    `y₂ = cy₁` on `ℍ`.
+  - `x² − x/6 − c(c + 4)/576 = (x + c/24)(x − (c + 4)/24)`.
+  - `χ = E₄/η⁸`: `ϑ₂ϑ₀χ = (1/6)E₄χ`, `χ(τ + 1) = e(−1/3)χ(τ)`, `χ(−1/τ) = χ(τ)`,
+    `χ³ = E₄³/η²⁴`; a solution with `T`-eigenvalue `e(−1/3)` is a multiple of `χ`; a
+    `T`-eigen-solution not a multiple of `χ` has eigenvalue `−1`.
+- **Classical link.** Mathur, Mukhi and Sen (1988) and the list
+  `c ∈ {2/5, 1, 2, 14/5, 4, 26/5, 6, 7, 38/5, 8}` (Kaneko–Zagier, Kaneko–Koike for the equivalent
+  equation on modular forms `[memory]`); `θ_{E₈} = E₄`, `j^{1/3} = E₄/η⁸` (Hecke, Witt, Klein
+  `[memory]`). Our links that reached them: §1z's Abel route with `λ` free, §1s's
+  `θ_{E₈}(τ, 0) = E₄`, §1x's Serre-flat `ηᵏ`. No novelty is claimed.
+- **Could parallel.**
+  - The eigenvalue law is a statement about `e(x₀ + x₁) = e(1/6)`: the `T`-eigenvalues of a
+    basis multiply to the character of `η⁴`. It is the determinant of the monodromy
+    representation, read off from Abel.
+  - The second solution at `c = 8` is not a character
+    (`q^{1/2}(1 + (228/11)q + (34938/187)q² + …)`), and `χ_{E₈}` is the single character of its
+    theory. The reading `y₁ ∝ j^{1/3}∫j^{−4/3}(j − 1728)^{−1/2}dj` (1.137's first-order
+    equation) makes `j` the coordinate in which the `c = 8` equation is hypergeometric.
+
+### 1.137 The duality `c ↔ 8 − c` of the MMS family: `Φ_c u = (24E₄ϑ₀u + cE₆u)/η¹²` sends solutions of the member `c` to solutions of the member `8 − c`, `Φ_{8−c}Φ_c = 1728c(c − 8)`, `Φ_c` intertwines `T`, `S` up to the sign character of `η¹²`, and `u₁Φ_cu₂ − u₂Φ_cu₁` is a constant times `χ_{E₈} = E₄/η⁸`; `E₇ = Φ₁(semion)` with `T = diag(e(−7/24), e(11/24))`, `S = (1/√2)[[1, 1], [1, −1]]` and `χ_{E₈} = χ^{A₁}₀χ^{E₇}₀ + χ^{A₁}₁χ^{E₇}₁`; at `c = 8`, `Φ₈χ_{E₈} = 0` and `Φ₈` of an `e(1/2)`-solution is constant (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Braiding/MMSDuality.lean` (`cb6ed57`, `abd183a`).
+  Account `docs/S76-BRAIDINGS.md` §1ab. Names: `serreC_mul`, `serreC_congr`,
+  `solvesMMS_add_smul`, `e6C_add_one`, `e6C_neg_one_div`, `eta_pow_twelve_add_one`,
+  `eta_pow_twelve_neg_one_div`, `e4C_cube_sub_e6C_sq`, `deriv_neg_one_div`, `dualMap`,
+  `dualMap_smul`, `serreC_dualNum`, `eta_mul_serreC_dualMap`, `solvesMMS_dualMap`,
+  `dualMap_dualMap`, `exists_dualMap_eq`, `dualMap_e8Char`, `dualMap_congr`, `dualMap_add_smul`,
+  `dualMap_add_one`, `dualMap_neg_one_div`, `pairing_eq_wr`, `bilinear_dualMap`,
+  `exp_sixth_ne_one`, `eq_mul_eta_pow_of_serreC_two`, `dualMap_eight_eq_const`, `e7Char0`,
+  `e7Char1`, `solvesMMS_e7Char0`, `solvesMMS_e7Char1`, `e7Char0_add_one`, `e7Char1_add_one`,
+  `e7Char_neg_one_div`, `e8Char_eq_coset`, `dualMap_e7Char`, `e7Char_independent`,
+  `e7_solutions`, `eq_smul_e7Char0`.
+- **Statement.**
+  - `ϑ₂ϑ₀u = (c(c + 4)/576)E₄u` implies `ϑ₂ϑ₀Φ_c u = ((8 − c)(12 − c)/576)E₄Φ_c u`, and
+    `Φ_{8−c}Φ_c u = 1728c(c − 8)u`; for `c ≠ 0, 8` every solution of the member `8 − c` is
+    `Φ_c` of one of the member `c`.
+  - `(Φ_c u)(τ + 1) = −Φ_c(u(· + 1))(τ)`, `(Φ_c u)(−1/τ) = −Φ_c(u(−1/·))(τ)`.
+  - `u₁Φ_cu₂ − u₂Φ_cu₁ = 24E₄(2πi)⁻¹W(u₁, u₂)/η¹² = w′E₄/η⁸`.
+  - `χ^{E₇}₀ = Φ₁χ₁/12`, `χ^{E₇}₁ = −Φ₁χ₀/12` solve `ϑ₂ϑ₀y = (77/576)E₄y`, span its solutions,
+    have `T = diag(e(−7/24), e(11/24))`, `S = (1/√2)[[1, 1], [1, −1]]`, and
+    `χ_{E₈} = χ^{A₁}₀χ^{E₇}₀ + χ^{A₁}₁χ^{E₇}₁`.
+  - `Φ₈χ_{E₈} = 0`; a solution of the member `8` with `y(τ + 1) = −y(τ)` has
+    `24E₄ϑ₀y + 8E₆y = κη¹²`.
+- **Classical link.** The pairing of the MMS list by `c + c̃ = 8` as cosets of `(E₈)₁`, the
+  `(E₇)₁` modular data and the conformal embedding `(A₁)₁ × (E₇)₁ ⊂ (E₈)₁` (Mathur, Mukhi and Sen;
+  Kac and Peterson; Goddard, Kent and Olive `[memory]`). Our links that reached them: §1y's basis
+  `J^cusp_{16,1} = ℂE₆φ_{10,1} ⊕ ℂE₄φ_{12,1}` (which gives `ΔE_{4,1} = (E₄φ_{12,1} −
+  E₆φ_{10,1})/12` and suggested `Φ₁`), and 1.135's `W(χ₀, χ₁) = πiη⁴`, which is the coset
+  identity. No novelty is claimed.
+- **Could parallel.**
+  - `Φ_c` is a first-order differential operator between rank-two local systems on the modular
+    curve, with `Φ_{8−c}Φ_c` a scalar: an isomorphism of flat bundles twisted by the sign
+    character. The coset pairing is its graph: `⟨u, Φ_cu′⟩` lands in the line of `χ_{E₈}`.
+  - The same shape as 1.134's companion matrix: there the heat operator moves along a Jacobi
+    ladder at fixed `c = 1`; here `Φ_c` moves across the list at fixed `E₈`.
+  - Physically, `Φ_c` is the commutant map in `(E₈)₁`: it sends the characters of a theory to
+    those of its coset partner (A37, B6).
 
 ## 2. Index of earlier key facts
 

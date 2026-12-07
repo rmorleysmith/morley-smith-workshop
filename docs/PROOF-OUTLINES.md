@@ -10319,10 +10319,88 @@ Account `docs/S76-BRAIDINGS.md`; STRUCTURES 1.84. Files in `TauTrack/Braiding/`.
     `β(e(5/24) − e(−1/24))χ₁ = 0` on `ℍ`, independence and `e(5/24) ≠ e(−1/24)` (their ratio is
     `i`) give `β = 0` (`eq_smul_semionChar_zero`).
 
-Done in Lean: items 1–171, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
+172. **Abel for every `λ`.** Item 167 with `λ` in place of `5/576`: `ϑ₂ϑ₀y = λE₄y` is
+    `y″ = (2πi/6)E₂y′ + (2πi)²λE₄y` (`deriv_deriv_of_solvesMMS`; `linear_combination` with
+    `(2πi)(2πi)⁻¹ = 1`), so `W′ = (2πi/6)E₂W` and `W = w·η⁴` (`wr_eq_mul_eta_pow`). For
+    `λ = c(c + 4)/576`, `x² − x/6 − λ = (x + c/24)(x − (c + 4)/24)` is a ring identity
+    (`indicial_eq`).
+173. **The eigenvalue law.** If `y(σ + 1) = εy(σ)` on `ℍ`, then
+    `y′(τ + 1) = (y(· + 1))′(τ) = εy′(τ)` (`deriv_comp_add_const`, `deriv_eq_of_eqOn`;
+    `deriv_add_one`), so `W(τ + 1) = ε₁ε₂W(τ)` (`wr_add_one`). With `W = wη⁴` and
+    `η⁴(τ + 1) = e(1/6)η⁴(τ)` (`eta_add_one`), evaluating at `τ = i` gives
+    `w(e(1/6) − ε₁ε₂)η(i)⁴ = 0`, so `w = 0` if `ε₁ε₂ ≠ e(1/6)` (`wr_eq_zero_of_eigen`).
+174. **Dependence.** Let `W ≡ 0` on `ℍ` and `y₁(σ₀) ≠ 0`. The set `ℍ ∩ {y₁ ≠ 0}` is open
+    (`ContinuousOn.isOpen_inter_preimage`), so it contains a ball `B` around `σ₀`. On `B`,
+    `(y₂/y₁)′ = (y₂′y₁ − y₂y₁′)/y₁² = W/y₁² = 0`, so `y₂/y₁ = c` on `B`
+    (`IsOpen.exists_is_const_of_deriv_eq_zero`, `convex_ball`). Then `y₂ − cy₁` is analytic on
+    `ℍ` (`DifferentiableOn.analyticOnNhd`) and vanishes near `σ₀`, so it vanishes on the
+    preconnected `ℍ` (`AnalyticOnNhd.eqOn_zero_of_preconnected_of_eventuallyEq_zero`;
+    `eq_smul_of_wr_eq_zero`). With item 173: same eigenvalue `ε`, `ε² ≠ e(1/6)`, gives
+    proportionality (`eq_smul_of_eigen`).
+175. **`E₈` solves `c = 8`.** `χ = E₄/η⁸`, so `E₄ = η⁸χ` on `ℍ`. Item 160's Serre-flat factor
+    (`serreC_eta_pow_mul 8 0`) and Ramanujan `ϑ₄E₄ = −E₆/3` give `η⁸ϑ₀χ = −E₆/3`
+    (`serreC_zero_e8Char`). Then `serreC_eta_pow_mul 8 2` on `ϑ₀χ`, and `ϑ₆E₆ = −E₄²/2`, give
+    `η⁸ϑ₂ϑ₀χ = (1/6)E₄² = (1/6)E₄η⁸χ`; cancel `η⁸` (`solvesMMS_e8Char`). `χ = θ_{E₈}(·, 0)/η⁸`
+    is §1s's `fjCoeff_zero_thetaE8` (`e8Char_eq_theta`).
+176. **`T`, `S` and `j` for `E₈`.** `E₄(τ + 1) = E₄(τ)` is
+    `SlashInvariantFormClass.periodic_comp_ofComplex` with `1 ∈ strictPeriods` (`e4C_add_one`);
+    `η(τ + 1)⁸ = e(1/3)η(τ)⁸` (`eta_add_one`, `exp_natCast_mul`); so `χ(τ + 1) = e(−1/3)χ(τ)`.
+    `E₄(−1/τ) = τ⁴E₄(τ)` is TauCeti's `comp_ofComplex_S_transform` with `S ∈ 𝒮ℒ`
+    (`e4C_neg_one_div`); `η(−1/τ)⁸ = (−iτη²)⁴ = τ⁴η⁸` (`eta_neg_one_div_sq`, `(−i)⁴ = 1`); so
+    `χ(−1/τ) = χ(τ)` (`e8Char_neg_one_div`). `χ³ = E₄³/η²⁴` is `div_pow` (`e8Char_cube`).
+177. **The `E₈` eigenline.** `E₄ ≢ 0` (Mathlib's `EisensteinSeries.E_ne_zero`, by
+    extensionality; `exists_e4C_ne_zero`), so `χ(σ₀) ≠ 0` somewhere. `e(−1/3)² ≠ e(1/6)`: equality
+    would give `(6n + 5)·2πi = 0` for an integer `n` (`exp_eq_exp_iff_exists_int`;
+    `eigen_e8_ne`). Item 174 gives `eq_smul_e8Char`. If an eigen-solution `y` is not a multiple of
+    `χ`, item 174 forbids `W(χ, y) ≡ 0`, so item 173 gives `e(−1/3)ε = e(1/6)`, `ε = e(1/2) = −1`
+    (`eigen_eq_neg_one`).
+178. **The duality.** Leibniz `ϑ_{a+b}(fg) = (ϑ_a f)g + f(ϑ_b g)` is `deriv_fun_mul` and `ring`
+    (`serreC_mul`). On `ℍ`, write `24E₄ϑ₀u + cE₆u = 24(E₄·ϑ₀u) + c(E₆·u)` and apply
+    `serreC_add_smul`, Leibniz with `6 = 4 + 2` and `6 = 6 + 0`, Ramanujan and
+    `ϑ₂ϑ₀u = (c(c + 4)/576)E₄u`: `ϑ₆(24E₄ϑ₀u + cE₆u) = (c − 8)(E₆ϑ₀u + (c/24)E₄²u)`
+    (`serreC_dualNum`). By `serreC_eta_pow_mul 12 0`, this is `η¹²ϑ₀Φ_cu`
+    (`eta_mul_serreC_dualMap`). Again with `8 = 6 + 2`, `8 = 8 + 0`, `8 = 4 + 4`:
+    `ϑ₈(E₆ϑ₀u + (c/24)E₄²u) = ((c − 12)/576)E₄(24E₄ϑ₀u + cE₆u)`; with
+    `serreC_eta_pow_mul 12 2` and cancelling `η¹²`, `ϑ₂ϑ₀Φ_cu = ((c − 8)(c − 12)/576)E₄Φ_cu`
+    (`solvesMMS_dualMap`).
+179. **`Φ_{8−c}Φ_c = 1728c(c − 8)`.** By item 178, `η¹²ϑ₀Φ_cu = (c − 8)ψ` with
+    `ψ = E₆ϑ₀u + (c/24)E₄²u`, and `η¹²Φ_cu = 24E₄ϑ₀u + cE₆u`. Then
+    `η²⁴Φ_{8−c}Φ_cu = 24E₄(c − 8)ψ + (8 − c)E₆(24E₄ϑ₀u + cE₆u) = c(c − 8)(E₄³ − E₆²)u`, and
+    `E₄³ − E₆² = 1728Δ = 1728η²⁴` (Mathlib's `discriminant_eq_E₄_cube_sub_E₆_sq`; `Δ = η²⁴` by
+    `rfl`; `e4C_cube_sub_e6C_sq`); one `linear_combination` (`dualMap_dualMap`). Applied with
+    `8 − c` in place of `c` (`sub_sub_cancel`), every solution `y` of the member `8 − c` is
+    `Φ_c((1728c(c − 8))⁻¹Φ_{8−c}y)` (`dualMap_smul`; `exists_dualMap_eq`).
+180. **`SL₂(ℤ)` and the pairing.** `T`: `u′(τ + 1) = g′(τ)` when `u(σ + 1) = g(σ)`; `E₄`, `E₆`
+    periodic; `η¹²(τ + 1) = e(1/2)η¹²(τ) = −η¹²(τ)` (`dualMap_add_one`). `S`: the chain rule for
+    `σ ↦ −1/σ` (derivative `1/σ²`, from `hasDerivAt_inv`) gives `u′(−1/τ) = τ²g′(τ)` when
+    `u(−1/σ) = g(σ)` (`deriv_neg_one_div`); with `E₄(−1/τ) = τ⁴E₄`, `E₆(−1/τ) = τ⁶E₆`,
+    `η¹²(−1/τ) = (−iτ)⁶η¹² = −τ⁶η¹²` (`dualMap_neg_one_div`). Pairing: unfolding `Φ_c` and
+    `ϑ₀ = (2πi)⁻¹d/dτ`, `u₁Φ_cu₂ − u₂Φ_cu₁ = 24E₄(2πi)⁻¹W/η¹²` is a ring identity
+    (`pairing_eq_wr`); Abel (item 172) makes it `(24w/2πi)E₄/η⁸` (`bilinear_dualMap`).
+181. **`c = 8`.** `η⁸ϑ₀χ = −E₆/3` (item 175) gives `24E₄ϑ₀χ + 8E₆χ = 0` (`dualMap_e8Char`). If
+    `y` solves the member 8 with `y(σ + 1) = −y(σ)`, then `z = Φ₈y` solves `ϑ₂ϑ₀z = 0`
+    (item 178 with `(8 − 8)(12 − 8) = 0`) and `z(σ + 1) = z(σ)` (item 180 and `dualMap_smul`).
+    `ϑ₂f = 0` means `f′ = (2πi/6)E₂f`, the equation of `η⁴`, so `f = bη⁴`
+    (`eq_mul_eta_pow_of_serreC_two`, as in item 167). For `f = ϑ₀z`, periodicity at `τ = i` and
+    `e(1/6) ≠ 1` (`exp_eq_one_iff`; `exp_sixth_ne_one`) give `b = 0`, so `z′ = 0` on `ℍ` and `z`
+    is constant (`dualMap_eight_eq_const`).
+182. **`E₇`.** `χ^{E₇}₀ = Φ₁χ₁/12`, `χ^{E₇}₁ = −Φ₁χ₀/12` solve the member `7` (item 178 at
+    `c = 1`, with `(8 − 1)(12 − 1)/576 = 77/576`; `solvesMMS_smul`). `T`: item 180 with item 171's
+    `χ₁ ↦ e(5/24)χ₁`, `χ₀ ↦ e(−1/24)χ₀`, and `−e(5/24) = e(−7/24)`, `−e(−1/24) = e(11/24)`
+    (`exp_neg_seven`, `exp_eleven`). `S`: item 180 with item 171's
+    `χ_μ(−1/τ) = (χ₀ ± χ₁)/√2` and linearity (`dualMap_add_smul`; `e7Char_neg_one_div`). Coset
+    identity: item 180's pairing with `W(χ₀, χ₁) = πiη⁴` (item 169) gives
+    `χ₀Φ₁χ₁ − χ₁Φ₁χ₀ = 12E₄/η⁸` (`e8Char_eq_coset`). Span: item 179 at `c = 1` gives every
+    solution as `Φ₁u` with `u` a semion solution, `u = aχ₀ + bχ₁` (item 170), so
+    `y = 12bχ^{E₇}₀ − 12aχ^{E₇}₁` (`e7_solutions`). Independence: apply `Φ₇`, with
+    `Φ₇Φ₁ = −12096` (`dualMap_e7Char`), and use item 170's independence
+    (`e7Char_independent`). The vacuum eigenline: as item 171, with `e(11/24) ≠ e(−7/24)` reduced
+    to `e(5/24) ≠ e(−1/24)` (`eq_smul_e7Char0`).
+
+Done in Lean: items 1–182, named in STRUCTURES 1.84 (1–11), 1.85 (12–14), 1.87 (15–18), 1.89
 (19–23), 1.90 (24–27), 1.94 (28–32), 1.97 (33–37), 1.103 (38–43), 1.105 (44–48), 1.109
 (49–54), 1.111 (55–60), 1.113 (61–66), 1.115 (67–74), 1.117 (75–80), 1.119 (81–87),
 1.121 (88–92), 1.123 (93–98), 1.125 (99–104), 1.126 (105–110), 1.127 (111–118), 1.128
 (119–125), 1.129 (126–133), 1.130 (134–141), 1.131 (142–146), 1.132 (147–155), 1.133
-(156–161), 1.134 (162–166) and 1.135 (167–171).
+(156–161), 1.134 (162–166), 1.135 (167–171), 1.136 (172–177) and 1.137 (178–182).
 
