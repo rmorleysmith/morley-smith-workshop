@@ -203,3 +203,8 @@ weight `3/2` item left open in S57.
   and `E₄` at the CM point, three Sturm identities on `Γ₀(11)` and an elimination certificate over `ℚ(√−7)`, since
   TauCeti's singular values cover `|D| = 3, 11, 19, 43, 67, 163` only. Generic Heegner forms for lane D in
   `Heegner/CMPoints`. Next for lane E: the K1 sheet.
+- **8 Dec 2026, lane D: G0(a) at 37 and 11 (STRUCTURES 1.198, `624eb3c`).** Brandt matrices from theta series for
+  every `m`, optimal embeddings as vectors of Gross's ternary forms (generic `GrossZagier/Embeddings`), and Gross's
+  height form split in the Hecke eigenbasis, with `m_D` tabulated; the `37a1` part vanishes because `R₂ ≅ R₃`.
+  G0(b), the analytic identity, is open. Decided by the main session: route 1 (Gross's Rankin–Selberg proof) goes
+  with G1; route 2 (twisted modular symbols, D by D) runs during H1 at 37, for the discriminants H1 and G4 need.

@@ -6750,3 +6750,59 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `(24/w)h(D)(1 − (D/2))`. (A) θ-invertibility: Gauss becomes class number relations at level
     `4`, which share Kronecker–Hurwitz with the central object. (C) Gauss's ternary correspondence
     with genus theory. (D) Weight-`3/2` Eisenstein series.
+
+### 1.198 Gross's formula at prime level, the definite side: Brandt matrices from theta series for every `m` at 11 and 37, embeddings as vectors of Gross's ternary forms, and Gross's height form split in the Hecke eigenbasis, with `m_D` tabulated (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (202 declarations rechecked by the main session; table and structure-constant
+  definitions use a subset). S79 stage G0(a). Commit `624eb3c` (its message says 1.197; the number is 1.198).
+  - Files: `TauTrack/GrossZagier/{Embeddings, Brandt37, Orders37, GrossPoints37, GramPrime, Brandt11, Orders11,
+    GrossPoints11, Sheet}.lean` (`Sheet` is a header-only construction sheet for G0–G3).
+  - Main names: `ncard_embSet_eq`, `root_iff`; `brandtTheta37_mulVec_b`, `qExpansion_cusp37a_coeff_eq_eigA`,
+    `qExpansion_cusp37b_coeff_eq_eigB`, `brandtTheta37_two`, `eis37_eq`, **`grossTheta_eq`**,
+    **`grossTheta_grossPoint`**, `grossPoint_table`, **`mD_eq_zero`**, `mD_sq_eq_four`; `theta_relation11`,
+    `eis11_eq`, `form11_eq`, `brandt11M_mulVec_f`, `brandt11M_three`, **`grossTheta11_eq`**,
+    `grossTheta11_grossPoint`, `grossPoint11_table`, **`mD11_eq_zero`**, `mD11_ne_zero`,
+    `cube_root_of_unity_O2`.
+  - No named inputs.
+- **Statement.**
+  - *Brandt matrices from theta series.* At 37, `B(m) = r(2m)/2` from S52's four theta series is a Brandt system
+    for every `m`. Its degree is `σ₁⁽³⁷⁾(m)`, from `(θ_A + 2θ_B)/2 = −(1/24)·E₂^{(37)}` (TauCeti's
+    `correctedE2` and a Sturm bound). The eigenvectors `(0, 1, −1)` and `(2, −1, −1)` have eigenvalues
+    `a_m(37a1)` and `a_m(37b1)`. At `m = 2, 3` these are CauchyDirichlet's `brandt37` tables, which are now
+    derived. At 11: `3θ₁ = 2θ₂ + θ₁₂`, `θ₁/4 + θ₁₂/6 = −(1/24)·E₂^{(11)}`, `(θ₁ − θ₁₂)/4 = η²(z)η²(11z)`. So the
+    eigenvalue on `(1, 1)` is `σ₁⁽¹¹⁾(m)`, and on `(2, −3)` it is `a_m(11a1)`.
+  - *Orders and embeddings.* Maximal orders `R₁`, `R₂` in `(−2, −37)` and `O₁`, `O₂` in `(−1, −11)`, with
+    `2·nrd` equal to the Gram forms. Generically (`ncard_embSet_eq`), embeddings of `O_D` are counted by vectors of
+    Gross's ternary form `2Q − tr²`. Counts are checked by kernel `decide` for `|D| ≤ 120`.
+  - *Gross's form split by Hecke.*
+    - At 37: `Σ⟨v, B(m)v⟩qᵐ = ((x+y+z)²/3)E + ((y−z)²/2)f_a + ((2x−y−z)²/6)f_b`. For Gross's point
+      `c_D = (e₁, e₂, e₂)/2` the `37a1` part vanishes, because `R₂ ≅ R₃`: this is the definite-side reason
+      `L(37a1, 1) = 0`. What remains is `(h²/3)E + (m_D²/6)f_b`.
+    - At 11: `(6/5)(c₁ + c₂)²E + ((2c₁ − 3c₂)²/5)f₁₁`. With the unit weights `u/4` and `u/6`, this gives
+      `⟨c_f, c_f⟩ = u²m_D²/20`.
+    - `m_D = 0` exactly at `D = −23, −31, −59, −87, −116` (37 inert) and `D = −47, −103, −119` (11 inert), among
+      the tabulated discriminants.
+- **Not in Lean.**
+  - G0(b), the analytic identity `L(f, 1)L(f ⊗ χ_D, 1)√|D| = κ·⟨c_f, c_f⟩`. The predicted vanishing of
+    `L(37b1 ⊗ χ_D, 1)` and `L(11a1 ⊗ χ_D, 1)` at the `m_D = 0` discriminants is `[script]` only. Two routes are in
+    `Sheet.lean`: Gross's Rankin–Selberg proof (with G1), or D by D through twisted modular symbols.
+  - The class number `h(D) = e₁/2 + e₂` (37) and `u(e₁/4 + e₂/6)` (11): `[script]`. Lean has the embedding counts.
+  - Numerics, floats, exploration only: `L(f, 1)L(f ⊗ χ_D, 1)√|D|/m_D²` is constant over 18 discriminants at 37b1
+    and 14 at 11a1.
+- **Classical link.**
+  - Gross, *Heights and the special values of L-series* (1987) §§1–3: optimal embeddings, ternary forms and the
+    height form `[memory]`.
+  - Eichler: the basis problem at 11 and 37, Brandt matrices and the mass formula; Siegel–Weil in its
+    genus-average form for the Eisenstein part.
+
+  Our links reaching them: S52's theta series of the maximal orders at 37 and the corpus's `eq_eta11Form_of_coeff`
+  at 11, for the basis problem; TauCeti's `correctedE2` with a Sturm bound, for the mass formula; the generic
+  `root_iff`, for embeddings as ternary vectors. No novelty is claimed.
+- **Open.**
+  - G0(b) by either route.
+  - S79 H1 at 37, now that `Heegner/CMPoints` exists; lane E's exact two-law method (1.196) should carry over.
+  - G1–G3.
+- **Could parallel.** Fibre: one quadratic form carries both sides. The same theta series of the maximal order
+  give the Brandt matrices (Hecke side), the mass formula (Eisenstein side) and, through `2Q − tr²`, the
+  embeddings (CM side). At 37 the vanishing of the `37a1` part is an isomorphism of orders, `R₂ ≅ R₃`, the
+  definite shadow of the sign `−1` in 37a1's functional equation.
