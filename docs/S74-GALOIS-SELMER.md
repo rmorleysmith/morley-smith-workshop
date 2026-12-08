@@ -258,6 +258,12 @@ ring theory alone and compute `T*` on every rank-one object.
     splitting of `T*(E)`. What stays cited is the comparison: that the crystalline extension of §3c is `T*(E)` of an FL
     module `E` through this period (essential image and full faithfulness). Same day: `T*(M)` splits as a
     `G_{ℚ_p}`-module exactly when `c = 0` (`galois_splitting_iff`, `FontaineLaffaille/RankTwoNonsplit.lean`).
+  - **The bridge, 8 Dec 2026** (`FontaineLaffaille/{RankTwoInertia, PeriodFrob, RankTwoBridge}.lean`; STRUCTURES
+    1.150). The cited FL input of §3b shrinks to the comparison alone: an additive bijection `Φ : k² ≃ T*(E)`,
+    equivariant along `κ : H → G_{ℚ_p}`, gives `ResSplit σ` (`resSplit_of_flComparison`), and for the extension
+    with `c ≠ 0` and `κ` reaching inertia, `¬ ResSplit σ` (`not_resSplit_of_flComparison`). Non-splitting already
+    holds on inertia (`not_exists_inertia_splitting`). The Frobenius-lift witness exists on the period
+    (`exists_frob_hom_rankOne_cris`, TauCeti's `IsArithFrobeniusLift`), removing the residue-field hypothesis.
 
 
 ## 3d. Step 3 (d): continuous cohomology. Done 5 Dec 2026
@@ -759,7 +765,8 @@ Ribet's own example (1976).
     - θ with principal kernel, the Galois-equivariant tilt, `B_dR⁺` and Breuil–Kisin modules are proved.
 
     PaperLib has no realization functor to `G_{ℚ_p}`-representations and no `A_cris`, so this wall stands;
-  - the local condition for the `χ̄³` class (peu ramifié or not).
+  - the local condition for the `χ̄³` class (peu ramifié or not). Since 8 Dec 2026 (STRUCTURES 1.150) it follows from
+    the comparison and `c ≠ 0` (`not_resSplit_of_flComparison`); the `j = 1` Kummer class is still open.
 - **(d) Continuous cohomology.** Done (§3d): the class is a nonzero continuous class of `G_{K,S}`, and of `G_K` by inflation,
   in a finite group. The Selmer subgroup cut out by the local conditions of §3a–§3b is done (§3e), with the class in it. Still
   open:

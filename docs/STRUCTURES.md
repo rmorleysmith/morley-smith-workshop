@@ -4785,3 +4785,35 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 | Eta quotients form a graded monoid (exponents, orders, characters add) | 1 Dec 2026 | `ETA-MONOID.md`; `S69/EtaCharMul` |
 | The palindrome: torsion from symmetry; the cycle is the non-palindromic Lévy area | 1 Dec 2026 | `CS-GKS-TRIPLE.md` §C3; `HarmonicPalindrome` |
 | `ψ = Φ₁∘N₁ · Φ₂∘N₂`, so `L(ψ) = L(f₁ ⊗ η(2z)³η(6z)³)`; `L(P) = L(ψ)` by Weil (named input) | 1 Dec 2026 | S69, `PsiLSeries` |
+
+### 1.150 Fontaine–Laffaille's input to S74 reduced to the comparison: inertia already sees the non-split extension, a Frobenius lift exists on the period, and given the comparison `ResSplit` holds under FLSplit's hypotheses and fails for `c ≠ 0` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/FontaineLaffaille/{RankTwoInertia, PeriodFrob, RankTwoBridge}.lean`,
+  on 1.148. Main names: `exists_mem_inertia_omega_eq`, `exists_mem_inertia_kummerRed_pow_ne_one`,
+  `gal_eq_smul_of_inertia_fixed`, **`not_exists_inertia_splitting`**, `apply_eq_pow_of_isArithFrobeniusLift`,
+  `hom_rankOne_cris_arithFrob`, `extIncl_comp_gal_of_arithFrob`, **`exists_frob_hom_rankOne_cris`**,
+  `resSplit_of_stable_addSubgroup`, **`resSplit_of_flComparison`**, **`not_resSplit_of_flComparison`**.
+- **Statement.**
+  - Inertia: `ω` is onto `𝔽_p^×` on `I_{ℚ_p}` (TauCeti's `inertiaKummerCharacter_surjective` at the uniformiser `−p`),
+    so for `1 ≤ j ≤ p − 2` some `σ ∈ I` has `ω(σ)^j ≠ 1`; for `c ≠ 0`, no line of `T*(M)` off the sub is stable
+    under inertia alone. An inertia-stable line off the sub is fixed by inertia and then stable under all of
+    `G_{ℚ_p}`, so 1.148's Galois statement and the inertia statement coincide.
+  - Frobenius: an arithmetic Frobenius lift (TauCeti's `IsArithFrobeniusLift`, which exists) acts on
+    `T*(M_j(u))` by `ζ̄(σ)^j·u` and on the quotient `T*(M_0(u₀))` by `u₀`. This removes S74's residue-field
+    hypothesis on the Frobenius.
+  - The bridge to S74: `σ : H → M₂(O)` with residue field `𝔽_p`, `E` with `FLSplit`'s hypotheses onto `M_j(u)`
+    (`0 ≤ j ≤ p − 2`), and an additive bijection `Φ : k² ≃ T*(E)` equivariant along `κ : H → G_{ℚ_p}` give
+    `ResSplit σ`, which `ribet_class_selmer` turns into the vanishing of the local restriction. Conversely, for the
+    extension `M` with `c ≠ 0` (`1 ≤ j ≤ p − 2`) and `κ` reaching all of inertia, `¬ ResSplit σ`.
+- **Named input.** Only the comparison `Φ` (with `κ`): the reduction of the crystalline lattice is `T*(E)` on this
+  period. True by Fontaine–Laffaille (1982) with `A_cris/(p, Fil^p) ≅ O_C/p` (Fontaine 1994), cited; it does not
+  contain the conclusion. The cited FL functor of S74 §3b shrinks to exactly this comparison.
+- **Classical link.** Surjectivity of the tame character on inertia (Serre, *Propriétés galoisiennes* 1972, §1.3);
+  "très ramifié" for `c ≠ 0` (Serre 1987) `[memory]`; Frobenius acting through `unr(u)` (Fontaine–Laffaille 1982).
+  Our links: the counting argument (`p²` against `p`) that puts one of the two split lines off the sub, and the
+  Frobenius lift on our own period. No novelty is claimed.
+- **Not done.** The `j = 1` Kummer class (Serre's peu ramifié line) needs an explicit Kummer cocycle on `crisPeriod`;
+  dévissage for general `E` of length two; the identification of the local group at `v` with `G_{ℚ_p}` (here `κ` is
+  an input); the full residue-field Frobenius (`x ↦ x^p` on the residue field of `ℚ̄_p`).
+- **Could parallel.** Fibre: one counting fact, `#T*(E) = p² > p = #T*(M_j)`, carries both directions of the local
+  condition.

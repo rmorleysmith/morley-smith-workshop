@@ -8,7 +8,7 @@ to the S73 session with the owner's words.
 
 | Lane | Folder | Result | Commit | STRUCTURES |
 |---|---|---|---|---|
-| A, Fontaine–Laffaille rank two | `FontaineLaffaille/{PeriodCris, PeriodRankOne, RankTwo, RankTwoGalois}` | the truncated crystalline period `O/p`, `ϖ = p^{1/p}`; `#Hom(M, A) = p²` for the rank-two extensions (wild period: `p`); `T*` exact; FLSplit's splitting made Galois-equivariant | `dd04cdc` | 1.148 |
+| A, Fontaine–Laffaille rank two | `FontaineLaffaille/{PeriodCris, PeriodRankOne, RankTwo, RankTwoGalois}`, then `{RankTwoNonsplit…, RankTwoInertia, PeriodFrob, RankTwoBridge}` | the truncated crystalline period `O/p`, `ϖ = p^{1/p}`; `#Hom(M, A) = p²` for the rank-two extensions (wild period: `p`); `T*` exact; FLSplit's splitting made Galois-equivariant | `dd04cdc` | 1.148 |
 | B, Jacobi ↔ plus space | `ShimuraKohnen/{HeckePlus, ShimuraPlus, CohenEisenstein}` | Kohnen's `T(p²)` = Jacobi `T(p)`, the plus space Hecke-stable; the Shimura lift on coefficients, `c(tn²) = c(t)λ(n)` with `λ` a Hecke eigensystem of weight `2k − 2`; Cohen's numbers lift to `σ_{2k−3}` | `eb534a8` | 1.147 |
 | C, Hodge `ρ`-twin | `HodgeRho/{EisensteinCM, EtaleRho, TateRho, FrobeniusRho, EisensteinHom}` | Hodge = Tate for `E_ρ × E_ρ` with the genuine Galois action (rank 3 over `ℚ`, 4 over `ℚ(√−3)`); genuine Frobenius; a TauCeti `CMAction` for `ℤ[ρ]` | `1f19e7c`, `eb534a8` | 1.145 |
 | D, BSD rank one | `BSDLadder/{Newform37Shells, Newform37, Rank37Integrals, Rank37Derivative, Rank37Clause}` | `newform37 : Newform 37 2` from theta series; `L′(f, 1) ≠ 0` by an exact series bound; analytic rank 1; BSD's rank clause for 37a1 given `Traces37` | `4255971` | 1.149 |
@@ -21,13 +21,17 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
 
 - Lane D: `Traces37` (`a_p(E) = a_p(f)` for `p ≠ 37`, Eichler–Shimura), checked at the good primes below 41. It
   replaces the `coeff` field of S51's `Modularity37`; S51's other input `LFunction37_apply_37` is now a theorem.
-- Lanes A, B, C: none. Lane A's period is identified with `A_cris/(p, Fil^p)` in its docstring only (classical, not
+- Lane A (1.150): the comparison `Φ : k² ≃ T*(E)` along `κ`, the reduction of the crystalline lattice on this
+  period (Fontaine–Laffaille 1982), which does not contain the conclusion.
+- Lanes A (1.148), B, C: none. Lane A's period is identified with `A_cris/(p, Fil^p)` in its docstring only (classical, not
   formalised), and the comparison "crystalline lattice → FL module through this period" stays cited in S74.
 
 ## Open, by lane
 
-- A: done the same day: `T*(M)` splits as a `G_{ℚ_p}`-module iff `c = 0` (`galois_splitting_iff`). Open: the
-  inertia-only form; the `j = 1` Kummer class; the comparison; dévissage in length two.
+- A: done the same day: `T*(M)` splits as a `G_{ℚ_p}`-module iff `c = 0` (`galois_splitting_iff`); then the
+  inertia-only form, the Frobenius-lift witness, and the bridge to S74's `ResSplit` in both directions, given only the
+  comparison `Φ` (1.150). Open: the `j = 1` Kummer class; the comparison itself; dévissage in length two; the local
+  group at `v` as `G_{ℚ_p}`.
 - B: modularity of `Σ λ(n)qⁿ` (the Shimura correspondence proper; recommended route Niwa–Shintani for `A₁ ⊕ U`, for
   the owner to choose); the Eisenstein part as forms; Waldspurger/Kohnen–Zagier next.
 - C: `σ(eisCM_ζ α) = eisCM_{σζ}(α)` on `Hom`; surjectivity of `eisCM` onto `End` in characteristic 0.
