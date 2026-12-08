@@ -5928,3 +5928,43 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: `C(ω) = Hω` is the mod-`p` shadow of the Frobenius on `H¹_dR`; read on the Eichler
   integral of 1.173 it is the Hecke operator `U_p ≡ T_p (mod p)`, so the congruences are Hecke's recursion seen
   through the Cartier operator.
+
+### 1.182 The `H⁴` Tate classes of `E_i² × E_ρ²` under the genuine `ℓ`-adic action on `⋀⁴V_ℓ`: ranks 18, 14, 14, 12, 11; `D₄`, `D₃` as graph divisors with characters `χ₋₄`, `χ₋₃`; inertia invariants of dimension 20 at 2 and 3 (8 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/HodgeRho/{WedgeMonomial, CMEigenbasis, FourfoldGalois,
+  GraphDivisors, InertiaInvariants}.lean`, on 1.175, S43's four curves, `Zeta12`'s `ρ`-graph classes and S75's
+  `cycleClass`/`galoisAct`; `scripts/numerics/hrho_badprimes.py` (exact sympy). Main names: `mono_eq_basis`,
+  `map_mono_tate`, `exists_eigenbasis`, `exists_eigenbasis_I`, `exists_eigenbasis_R`, `blockAction_galV`,
+  `tate4Classes_eq_map`, **`finrank_tate4Classes`**, **`finrank_tate2Classes`**, `galV_D43v`, **`D43v_field`**,
+  `galoisAct_classD4`, `galoisActRho_classD3`, **`graph_divisors_chi12`**, `fixed4_eq_map`, `finrank_fixed4`,
+  `model_shape`, **`finrank_inertia_two`**, **`finrank_inertia_three`**, `Wc_psi_sq`, `euler_factor_two_three`.
+  170 theorems, `#print axioms` rechecked by the main session.
+- **Statement.**
+  - `V = V_ℓ(E_i)² × V_ℓ(E_ρ)²` with TauCeti's `tateModuleGaloisRepresentation`, base-changed to a field `k`
+    containing `i` and `ρ`; `[i]` and `[ρ]` have eigenbases (`exists_eigenbasis`), and in any such basis Galois acts
+    block-monomially (TauCeti: `det = χ_ℓ`). On Mathlib's `⋀⁴V` the Tate span cut by `⋀⁴σ x = χ_ℓ(σ)²x`,
+    `σ ∈ Gal(ℚ̄/F)`, has dimension 18, 14, 14, 12, 11 for `F = ℚ(ζ₁₂)`, `ℚ(i)`, `ℚ(ρ)`, `ℚ(√3)`, `ℚ`; on `⋀²V`:
+    8, 7, 7, 6, 6. So 1.175's sign model is the genuine action.
+  - `D₄ = Γ_i − [E × 0] − [0 × E]` on `E_i²` has class `T_ℓ[i]` in `End`, `D₃ = Γ_ρ − Γ_ρ̄` on `E_ρ²` has class
+    `1 + 2T_ℓ[ρ]` (`√−3`); both change sign under complex conjugation, with characters `χ₋₄` and `χ₋₃`, and
+    `χ₋₄χ₋₃ = 1` exactly on `Gal(ℚ̄/ℚ(√3))` (`√3 = i(1 + 2ρ)`). In `⋀⁴V`, `D₄·D₃` is a nonzero Tate class over
+    `ℚ(√3)` and over none of `ℚ(i)`, `ℚ(ρ)`, `ℚ`.
+  - For any `I ⊆ Gal(ℚ̄/ℚ)` with (i) `χ_ℓ = 1` on `I`, (ii) the good curve's representation trivial on `I`, (iii) some
+    `σ ∈ I` moving `i` (at 3: `ρ`), (iv) some `σ ∈ I` fixing it with eigenvalue `≠ ±1`: `dim (⋀⁴V)^I = 20`. The
+    `Ψ²` monomials have no invariants. 1.169's factor `(1 − p²X)¹¹(1 + p²X)³(1 − p⁴X²)³ = (1 − p²X)¹⁴(1 + p²X)⁶`
+    has degree 20; the script finds `det(1 − X·Frob | (⋀⁴V)^I)` equal to it at 2 and 3 in exact arithmetic (`Q₈`
+    and dicyclic models of inertia).
+- **Not in Lean.** That the Tate span is the whole `χ_ℓ²`-isotypic part for `G_K` (independence of the CM
+  characters); properties (i)–(iv) for the actual inertia groups at 2 and 3 (inertia subgroups of `Gal(ℚ̄/ℚ)`,
+  Néron–Ogg–Shafarevich for TauCeti's Tate module); the Frobenius split `14 × p²`, `6 × (−p²)`; the identification of
+  the graph (`Hom`) picture with `⋀²` (Weil pairing, `V ⊗ V ≅ End(V)(1)`); the Rankin–Selberg object `L(f₁₆ ⊗ f₂₇)`.
+- **Classical link.** Deuring: the CM eigenline decomposition; Weil, Lang: `NS(E × E) = ℤ² ⊕ End(E)` through graphs;
+  Tate (1965), Pohlmann (1968): Tate classes of CM abelian varieties; Serre and Tate (1968), Néron–Ogg–Shafarevich,
+  SGA 7 IX: inertia invariants and the bad Euler factor `[memory]`. Our links: Mathlib's exterior-power basis with
+  block-monomial maps acting by signed permutations; S43's four curves and S75's cycle classes as the divisors. No
+  novelty is claimed.
+- **Open.** As in "Not in Lean"; the first is the step that makes the ranks the full Tate conjecture count.
+- **Could parallel.** Fibre: at a good prime all 70 monomial lines of `⋀⁴V` contribute to the Euler factor; at 2 and 3
+  a finite group (`Q₈`, dicyclic of order 12) acts on the eight fermion modes of 1.175 by signed permutations, and
+  the Euler factor sees only its 20 invariant combinations, among which the `Ψ²` monomials are not. The diagonal part
+  of inertia alone would leave 26.
