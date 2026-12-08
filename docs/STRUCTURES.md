@@ -7347,3 +7347,38 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `2` is inert it is an isomorphism `𝔽₄ ≅ 𝔽₄`, with two choices swapped by Frobenius, which is conjugation by
   `π`. When `2` ramifies, `π` itself comes from an ideal of `R`. The same mechanism at any prime `p` ramified in a
   definite algebra of class number one gives Eichler's `1 − (D/p)`.
+
+### 1.211 The Heegner points of discriminants `−7` and `−4` on `X₀(37)` exactly: `τ_Q = (−17 + √−7)/74` goes to the generator `P = (0, 0)` of 37a1, and at `e₂ = (−6 + i)/37`, a zero of `φ`, `(x, y) → (1, −1) = −2P` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms or fewer (318 declarations rechecked by the main session; the finite tables use
+  none or `propext`, `Classical.choice`). S79 stage H1 at 37 (lane D).
+  - Files: `TauTrack/Heegner/{Level37Tables, Level37Forms, Level37Identities, Level37}.lean`; `Heegner/CMPoints`
+    and `Level11` imported read-only.
+  - Main names: `etaSq_tauQ37`, `E₄_tauQ37`, `sig37_tauQ37`, `heegner_algebra37`, `phiF_tauQ37_ne_zero`,
+    **`XY_tauQ37`**, **`XY_root_formQ37`**, `phiF_e2`, `etaSq_e2`, `sig37_e2`, `eventually_phiF_ne_zero`, `relations`,
+    `subres`, `tendsto_X37`, **`tendsto_XY37_e2`**, `tendsto_XY37_root_formE2`, `E₄_tau0_ne_zero`.
+  - No named inputs. The coordinates are those of 1.184's parametrization (`BSDLadder/X0ThirtySevenCurve`:
+    `x = g₄/φ²`, `y = h/φ⁴ − 1/2`, `φ = θ_C − θ_D = 2f`).
+- **Statement.**
+  - *`D = −7`.* `τ_Q = (−17 + √−7)/74` is the root of the Heegner form `[37, 17, 2]`. `φ(τ_Q) ≠ 0` and
+    `x(τ_Q) = y(τ_Q) = 0`: the Heegner point of `ℚ(√−7)` is the generator `P`.
+  - *`D = −4`.* `e₂ = (−6 + i)/37`, the root of `[37, 12, 1]`, is fixed by `(−6 −1; 37 6) ∈ Γ₀(37)`, so `φ(e₂) = 0`;
+    as `τ → e₂`, `(x, y) → (1, −1) = −2P`.
+  - *Method* (lane E's two-law method of 1.196). `η²` multipliers give `t = (η(z)/η(37z))²` at the CM points:
+    `t(τ_Q) = 3 − 2√−7`, `t(e₂) = 1 − 6i`, both of norm 37, so `σ = t + 37/t` is 6 and 2; `E₄` has the automorphy
+    factor `(2√−7 − 3)⁴`. Four Sturm identities: `σ = 6 − 5x − y`, `E₄ ± 37²E₄(37·)` and `(θ_A − θ_B)/φ` in `x`, `y`.
+    At `D = −7` an elimination leaves `x(x² − 25x + 4) = 0` against a coprime polynomial, so `x = 0`. Since `φ` has
+    zeros, they are shown isolated, and a subresultant `s₁₁x + s₁₀ = 0` (valid where `φ ≠ 0`) gives `x → −s₁₀/s₁₁`
+    wherever `s₁₁ ≠ 0`; this proves `φ(τ_Q) ≠ 0` (through `E₄((1 + √−7)/2) ≠ 0`) and the limit at `e₂`.
+- **Not in Lean.** The witness script; `L(E^D, 1) ≠ 0` for `D = −7, −4` by exact modular symbols; G0(b) route 2;
+  the identification of the limit at `e₂` with the value of the parametrization map `X₀(37) → E` at the elliptic
+  point (the map itself is not in Lean, only its coordinates on `ℍ`).
+- **Classical link.** Heegner (1952), Birch (1975), Gross–Zagier (1986) §I.1 `[memory]`; for 37a1 the Heegner point
+  of `ℚ(√−7)` is a generator up to sign and torsion (Gross–Zagier's examples `[memory]`); S48's numerical table
+  (`heegner_37a.py`, normalised by `b(3) = 1`) agrees up to the orientation of the parametrization.
+
+  Our links reaching classical results: 1.184's theta-series parametrization of 37a1; 1.196's two-law method;
+  Sturm's bound for the identities; exact elimination in place of numerical enclosure. No novelty is claimed.
+- **Open.** As above; then G1–G3.
+- **Could parallel.** Fibre: a CM point fixed by an element of `Γ₀(N)` is a zero of every odd form for that element,
+  and the limit of `x` there is read off a subresultant; the same handles every Heegner point at an elliptic point.

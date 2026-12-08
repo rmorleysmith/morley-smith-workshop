@@ -241,3 +241,7 @@ weight `3/2` item left open in S57.
 - **8 Dec 2026, lane A: step C pieces (STRUCTURES 1.207).** Restriction to `G_{K(E[p])}` is injective when some
   element acts as `−1` (C5's cohomological core), and complex conjugation through any `ℚˢ → ℂ` satisfies Theorem
   A's three hypotheses on `τ`, in lane E's exact statements. K3 for 11a1 moves to lane A, since lane E is on step C.
+- **8 Dec 2026, lane D: H1 at 37 (STRUCTURES 1.211).** `τ_Q = (−17 + √−7)/74` maps to the generator `P = (0, 0)` of
+  37a1 exactly; at `e₂ = (−6 + i)/37` (a zero of `φ`) the coordinates tend to `(1, −1) = −2P`. By lane E's two-law
+  method with four new Sturm identities, an elimination, and a subresultant limit at the zeros of `φ`. Next for
+  lane D: `L(E^D, 1) ≠ 0` for `D = −7, −4` by exact modular symbols, then G0(b) route 2.
