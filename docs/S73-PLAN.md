@@ -5651,3 +5651,55 @@ Mathlib does have Dirichlet's theorem (`LSeries/PrimesInAP`, `Nat.forall_exists_
 **Classical status.** Every step is classical: Eichler's embedding theorem, Hurwitz's
 arithmetic, Legendre–Gauss. The elementary handling of B5 through the char-2 lemma replaces the
 usual local analysis. It is a proof route, not a new result.
+
+### 23.3 B2–B5 (done, 8 Dec 2026)
+
+All of the following is proved in Lean with standard axioms, with no named inputs left in the
+`O_D` statements.
+
+- **B3–B4, generic** (`S73/OptimalEmbeddingsPic.lean`, commits `b4905a7`, `115cbcf`). This file
+  is imported read-only by lane D and by S79 H2.
+  - Lemma L: `mem_om_mul_imU`.
+  - The action: `Acts`, `isOptimal_conj`, `Acts.unique`, `Acts.mul`, `Acts.spanUnit_mul`, and
+    `picMulAction` on `EmbClass`.
+  - Freeness: `smul_mk_eq_self_iff`, given the centraliser.
+  - The generic half of B5: `exists_reduce`, which turns an intertwiner `ε ∈ 𝒪` into `γ` with
+    `γ⁻¹ ∈ 𝒪` and `𝒪γ ∩ φ(K) = φ(R)`.
+- **B2, generic** (`S73/QuaternionOrders.lean`, `083a469`).
+  - `classNumberOne_of_euclid`.
+  - `centraliser_of_sq`: the centraliser of `t` with `t² = d < 0` is `ℚ + ℚt`.
+  - `exists_intertwiner`: Skolem–Noether by hand, `ρ = −d − yx`.
+- **B2, Hurwitz** (`S73/HurwitzClassOne.lean`, `6a8bf98`). `euclid` by rounding coordinates, and
+  `classNumberOne` (Hurwitz 1896).
+- **B5, Hurwitz** (`S73/HurwitzOrbits.lean`, `3b824e2`, `91e7f70`, `044d53e`). This part is
+  generic in `R`, given `RankTwo R K` (`[R : mR] = m²`).
+  - The index: `relIndex_om_mul_span`, `[𝒪 : 𝒪y] = nrd(y)²`, from the determinant of right
+    multiplication.
+  - Step 5, the char-2 lemma: `nrd_inv_eq_one_or_two`.
+  - The cover: `orbit_cover`, so every class is `[𝔞]φ` or `[𝔞](π⁻¹φπ)`.
+  - Step 7, the orientation modulo `π𝒪`: `SameOrient`, `sameOrient_of_acts`, `smul_ne_piConj`.
+  - The ramified case: `exists_smul_eq_piConj`, with `𝔭 = φ⁻¹(𝒪π)`.
+  - The split case: `isEmpty_emb_of_split`. An element of odd trace and even norm lies outside
+    `𝒪`.
+  - The counts: `card_orbits_eq_two` and `card_orbits_eq_one`.
+- **The inputs witnessed for `O_D`** (`S73/HurwitzOrbitsQuadratic.lean`, `044d53e`, `150f172`).
+  - `rankTwo`.
+  - `exists_intertwiner_quadratic`.
+  - `centraliser_quadratic`, which gives `smul_mk_eq_self_iff_quadratic`.
+  - `isDedekindDomain`, from Tau Ceti's `toSubalgebra_eq_integralClosure_iff`.
+  - The elements `ω`, `√d` and `1 + √d`.
+- **The result.** For `D < 0` fundamental and one optimal embedding:
+  - `card_orbits`: there are `1 − χ₈(D)` `Pic(O_D)`-orbits on `𝒪ˣ`-classes;
+  - `isEmpty_emb_split`: there are no embeddings when `D ≡ 1 (mod 8)`;
+  - `card_orbits_inert`: two orbits when `D ≡ 5 (mod 8)`;
+  - `card_orbits_ramified`: one orbit when `D ≡ 0 (mod 4)`.
+
+  This is Eichler's local embedding number at `2` (Eichler 1955; Vignéras 1980, III §5).
+
+The construction sheet's step 3 was replaced by `[𝒪 : L] = m² = [φ(R) : φ(R) ∩ L]` for
+`L = m·𝒪γ`. Then `𝒪 = φ(R) + L`, and `ij = −ji` with `(ij)² = −1` gives `2 ∈ L`. In the
+ramified case `π𝒪` is reached as `𝒪φ(𝔭) = 𝒪α` with `nrd α = 2`, and `π⁻¹φπ` and `πφπ⁻¹` differ by
+`i ∈ 𝒪ˣ`, since `π² = 2i`.
+
+Next: B0 (existence: Legendre, by Ankeny), B6 (the stabiliser and `|𝒪ˣ| = 24`), B7
+(`|Pic| = h(D)`), and B8 (assembly).
