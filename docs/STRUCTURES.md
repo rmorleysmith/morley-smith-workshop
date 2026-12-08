@@ -7760,3 +7760,34 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Open.** Layer B ((S1)–(S5), the derivative classes); then K1 for 11a1 at `p = 3` over `ℚ(√−7)`.
 - **Could parallel.** The same reduction for Rubin's cyclotomic Euler system (TauCeti has the units), and for
   Mazur–Rubin systems with relaxed/strict conditions (TauCeti's `SelmerData`).
+
+### 1.222 The twisted Shintani kernel and lift for any Kohnen–Zagier datum: parity, Taylor coefficient, `z`-law and `SL₂(ℤ)`-invariance of the lift from four symmetry fields of the weights; `D = −4` recovered from the general datum, `D = −3` a full datum (8 Dec 2026)
+
+- **Status.** Lean, standard axioms or a subset (77 declarations rechecked by the main session).
+  - Files: `TauTrack/ShimuraKohnen/{TwistMinusFour, TwistKernelD, KDatumMinusThree, LiftIntegralD}.lean`.
+  - Main names: `twistM4`, **`twThetaD_twistM4`**, `twTheta_S_of_datum`, `twTheta_T_of_datum`, `kdM4`,
+    **`twKerD_kdM4`**; **`KDatum`**, `twThetaD_neg_s`, `twKerD_even_eq_zero`, `twKerD_eq_tsum`, `norm_twKerD_le`,
+    `twThetaD_smulT`, `twThetaD_smulS`, **`twKerD_S`**, **`twKerD_T`**, `twKerVD_S`, `twKerVD_T`; `wM3_neg`,
+    `wM3_formT`, `wM3_formS`, `wM3_zero_sum`, **`kdM3`**; `liftDensity_S`, `integrableOn_liftDensity`,
+    **`shkLift_slash_S`**, `shkLift_slash_T`, **`shkLiftSIF`**.
+  - No named inputs. `KDatum` extends 1.220's `TwistDatum` by `W(−Q) = −W(Q)`, invariance under the forms' `T` and
+    `S`, `Σ_{c mod t} W_μ(0, b, c) = 0`, and the `S`-identity; `kdM3` (`D = −3`, residues by `decide`) and `kdM4`
+    (`D = −4`) witness every field.
+- **Statement.**
+  - *`D = −4` recovered.* Round 4's weights as a datum with `t = 4`; its twisted theta is `TwistPoisson.twTheta`, its
+    identity a table in `ℤ[i]`, and the general `S`- and `T`-laws give back round 4's; its kernel is round 4's
+    `twKer`.
+  - *Generic kernel.* For a `KDatum`, the twisted theta is odd in `s`, the kernel (the `λ`-th Taylor coefficient in
+    `s`) vanishes for even `λ`, has a series form and a bound, transforms in `z` under `T` and `S` through the
+    forms' symmetries, and satisfies the `τ`-laws `S`, `T` of the plus space.
+  - *Generic lift.* The lift density is `T`- and `S`-invariant and integrable on the truncated domain
+    (`v₀ = 1/(2t)`); the lift of a plus form `H` is a slash-invariant form of weight `2λ` for `SL₂(ℤ)`.
+- **Not in Lean.** The generic unfolding (`LiftUnfoldD`); the `(0, n)`-terms at `D = −3`, where both `h₀` (with
+  `θ_{3,0}`) and `h₁` (with `θ_{3,3}`) contribute through `Ŵ₀(0, 0, n) = Ŵ₁(0, 3, n) = i√3·χ₋₃(n)`; the Fourier
+  coefficients `c(3j²)`, the `χ₋₃` Shimura match, the adjoint at level 9, Kohnen–Zagier at `D = −3`.
+- **Classical link.** Kohnen, Math. Ann. 271 (1985) and Kohnen–Zagier, Invent. Math. 64 (1981): the `D`-th Shintani
+  lift with the genus character `χ_D`; Gross–Kohnen–Zagier (1987), §II, for the kernel in theta form. Our link that
+  reaches it: the four symmetries of the weights are the whole input, checked per `D` by finite tables.
+- **Open.** As in "Not in Lean"; then `D = −7, −8`; the all-`D` identity after a check-in.
+- **Could parallel.** The same `KDatum` for the twisted Borcherds lift (Bruinier–Ono), and Zagier's traces of
+  singular moduli at `D = −3, −4`.
