@@ -5705,3 +5705,41 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   at half filling of eight fermion modes carrying two `U(1)` charges (the vacuum sector of the Fock space in
   `docs/S53-PLAN.md`); Galois descent is a sign representation of `V₄` on that sector, and `D₄·D₃` is a neutral state
   made of two charged halves (the split of 1.157).
+
+### 1.176 The Shimura lift at `D = −4` as a cusp form: `Φ = C_λ Σ_N (Σ_{de = N} χ₋₄(d)d^{λ−1}c(4e²)) qᴺ` of weight `2λ` for `SL(2, ℤ)`, Hecke's Euler product for a Kohnen eigenform (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/ShimuraKohnen/{VIntegral, LiftFourier,
+  LiftCusp}.lean`, on 1.172; numerical check of the constant `scripts/numerics/shk_constant.py` (mpmath, relative
+  errors at most `2.4·10⁻²¹` for `λ = 1, 2, 3, 5`, floats not asserted). Main names: `iteratedDeriv_integral`,
+  `psiC`, `iteratedDeriv_psiC_neg`, `dKer_eq`, **`vKer_neg_half`**, `hasSum_tT`, `tsum_lintegral_tT_ne_top`,
+  `hMu0_eq_qser`, `integral_Ico_qser_mul`, **`integral_strip_tT`**, `hasSum_integral_strip_tT`,
+  `integral_strip_tT_of_nonneg`, **`hasSum_shkLift`**, **`twistAF_four`**, `liftCoeff`, `shimuraLift_four_apply`,
+  **`hasSum_shkLift_pnat`**, **`shkLift_eq_qser`**, **`shkCusp`**, `shkCusp_apply`, **`liftCoeff_eq_hecke`**,
+  `hasSum_shkLift_hecke`. 90 theorems, `#print axioms` rechecked by the main session.
+- **Statement.** For `h = Σ c(N)qᴺ` a plus-space cusp form of weight `λ + ½`, `λ` odd, and `Φ` its theta lift
+  against the `χ₋₄`-twisted kernel of 1.162:
+  - (5′) differentiation `λ` times under the `v`-integral, by Cauchy estimates for a holomorphic family `Ψ(w)` on a
+    ball (the `e^{−c/v}` absorption of 1.172 gives the domination) and the identity theorem for the closed forms;
+    `V_{m+1}(y, yn/2, −J) = (−2i)^{m+1}(2/y)n^m e^{−2πJny}`, and `V = 0` for `j > 0`;
+  - (4) on the strip, Fubini and orthogonality on `[0, 1)` pick out `c(4j²)` from `h₀ = Σ c(4m)qᵐ`;
+  - (5) the sum over `(n, j)` and the strip integral commute (the majorant `K v² e^{−πv/4}` of 1.172, no bound on
+    `c(4m)` needed); the terms `j ≥ 0` vanish, and
+    `Φ(z) = C_λ Σ_{n, J ≥ 1} χ₋₄(n)n^{λ−1}c(4J²)e(Jnz)` with `C_λ = −4i(2i)^λ`;
+  - (6) `twistAF (λ + 1) 4 d = χ₋₄(d)d^{λ−1}` (Kronecker's `(−4/p) = χ₋₄(p)`), so the coefficients are 1.162's
+    `shimuraLift` at `t = 4`: `A(N) = C_λ Σ_{de = N} χ₋₄(d)d^{λ−1}c(4e²)`; `Φ = Σ A(N)qᴺ`, and with the `S`-law of
+    1.164 `Φ` is a cusp form of weight `2λ` for `SL(2, ℤ)` (`shkCusp`). For a Kohnen eigenform with eigenvalues
+    `ev(p)`, `A(N) = C_λ c(4)·λ_ev(N)`, Hecke's multiplicative coefficients of weight `2λ`.
+- **Not in Lean.** `shkCusp` as a Hecke eigenform under the Hecke operators of `S_{2λ}` (only its coefficients are
+  proved multiplicative); `Φ ≠ 0` when `c(4) ≠ 0` (immediate from `A(1) = C_λ c(4)`, not stated); a nonzero
+  eigenform `h` with `λ` odd (`hev` is witnessed by `h = 0` only); `C_λ = (−1)^{(λ+3)/2}2^{λ+2}` for odd `λ`.
+- **Classical link.** Shimura (1973); Shintani (1975), Niwa (1975): the correspondence as a theta lift; Kohnen
+  (1980, 1985): the plus space and the coefficient formula `Σ_{d | N} (D/d)d^{λ−1}c(|D|N²/d²)` at `D = −4`
+  `[memory]`. Our links: the `v`-integral through 1.172's reverse Bessel polynomials and a holomorphic family in `w`;
+  the cusp form built from its `q`-series and the `S`-law (`Siegel.cuspFormOfQSeries`) rather than from the
+  Petersson-adjoint characterisation. No novelty is claimed.
+- **Open.** The witness `h = phiTenPlus` (`Siegel/PlusSpaceCusps.lean`, weight 19/2, `λ = 9`), lifting into
+  `S₁₈ = ℂ·ΔE₆`; Hecke equivariance as operators; Waldspurger and Kohnen–Zagier.
+- **Could parallel.** Fibre: the only surviving terms are `j < 0`, one half of the lattice, and the lift reads off
+  `c(4J²)`, the coefficients on one square class. The same "half the lattice, one square class" is the
+  Eichler–Zagier step `φ ↦ h` of 1.42 (`h·θ = φ(4τ, 0) + q·φ(4τ, 2τ)`), so the two steps compose to the
+  Saito–Kurokawa chain `χ₁₀ ← φ₁₀,₁ → h → ΔE₆` that S66 built from the other end.
