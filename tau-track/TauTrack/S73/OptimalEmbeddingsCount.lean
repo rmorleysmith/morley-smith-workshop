@@ -1,5 +1,6 @@
 import TauTrack.S73.OptimalEmbeddingsPic
 import Mathlib.GroupTheory.Coset.Card
+import Mathlib.RingTheory.ClassGroup.Basic
 
 /-!
 # Counting optimal embeddings: orbits and stabilisers (S73 route B, B6–B7, generic)
@@ -15,6 +16,9 @@ definiteness or maximality is assumed here).
 * `card_eq_of_stabilizer_eq`: if every stabiliser is one subgroup `P`, then
   `#X = #orbits · [G : P]`. With `G` the invertible fractional ideals and `P` the principal ones
   this counts classes of embeddings by the class group.
+* `stabilizer_eq_principal`, `card_embClass_eq` (B7): when the centraliser of every `φ(K)` is
+  `φ(K)`, each class has the principal ideals as stabiliser, so
+  `#(Emb/𝒪ˣ) = #(Pic-orbits) · #ClassGroup(R)`.
 
 Classical: the orbit–stabiliser theorem; for optimal embeddings, Eichler (1955) and Vignéras
 (1980, Ch. III §5) count `Emb/𝒪ˣ` this way.
@@ -122,5 +126,44 @@ theorem mem_stabilizer_iff_commute (φ : Emb R K 𝒪) (u : 𝒪.toSubmonoid.uni
     rw [smul_val, conj_apply, h x, mul_assoc, Units.mul_inv, mul_one]
 
 end Units
+
+/-! ## Classes, orbits and the class group (B7) -/
+
+section ClassGroup
+
+variable {R K B : Type*} [CommRing R] [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
+  [Ring B] {𝒪 : Subalgebra ℤ B} [Nontrivial B] [Fact (PrincipalImages R K 𝒪)]
+
+/-- **Every stabiliser is the group of principal ideals**, when the centraliser of each `φ(K)` is
+`φ(K)` (freeness, `smul_mk_eq_self_iff`). -/
+theorem stabilizer_eq_principal
+    (hcent : ∀ φ : Emb R K 𝒪, ∀ b : B, (∀ x : K, b * φ.1 x = φ.1 x * b) → ∃ y : K, φ.1 y = b)
+    (c : EmbClass R K 𝒪) :
+    MulAction.stabilizer (FractionalIdeal R⁰ K)ˣ c = (toPrincipalIdeal R K).range := by
+  induction c using Quotient.ind with
+  | _ φ =>
+    ext I
+    rw [MulAction.mem_stabilizer_iff, smul_mk_eq_self_iff φ (hcent φ) I, mem_principal_ideals_iff]
+    constructor
+    · rintro ⟨y, -, rfl⟩
+      exact ⟨y, rfl⟩
+    · rintro ⟨y, hy⟩
+      have hy0 : y ≠ 0 := by
+        rintro rfl
+        simp [I.ne_zero.symm] at hy
+      exact ⟨y, hy0, Units.ext hy.symm⟩
+
+/-- **Classes = orbits × class number (B7)**: `#(Emb/𝒪ˣ) = #(Pic-orbits) · h(R)`. -/
+theorem card_embClass_eq [Finite (EmbClass R K 𝒪)] [Finite (ClassGroup R)]
+    (hcent : ∀ φ : Emb R K 𝒪, ∀ b : B, (∀ x : K, b * φ.1 x = φ.1 x * b) → ∃ y : K, φ.1 y = b) :
+    Nat.card (EmbClass R K 𝒪) =
+      Nat.card (MulAction.orbitRel.Quotient (FractionalIdeal R⁰ K)ˣ (EmbClass R K 𝒪)) *
+        Nat.card (ClassGroup R) := by
+  let e := (ClassGroup.equiv (R := R) K).toEquiv
+  have : Finite ((FractionalIdeal R⁰ K)ˣ ⧸ (toPrincipalIdeal R K).range) := Finite.of_equiv _ e
+  rw [Nat.card_congr e]
+  exact card_eq_of_stabilizer_eq _ (stabilizer_eq_principal hcent)
+
+end ClassGroup
 
 end TauTrack.S73.OptimalEmbeddingsPic
