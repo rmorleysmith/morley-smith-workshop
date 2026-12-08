@@ -10,6 +10,7 @@ import Mathlib.NumberTheory.ModularForms.Discriminant
 import TauTrack.S73.ChowlaSelbergHeegner
 import TauTrack.Szpiro.ModularDegree11
 import TauTrack.Szpiro.ArchimedeanTerm
+import TauTrack.Szpiro.X0ElevenParametrization
 
 /-!
 # The Faltings height of an elliptic curve and Szpiro's inequality
@@ -53,16 +54,22 @@ lattice of periods of `ω = dx/(2y + a₁x + a₃)`; `(i/2) ∫ ω ∧ ω̄` is 
 * `faltingsHeight_E11Q`, `zagier_degree_faltingsHeight_E11Q`,
   `tendsto_LSeries_symSq11_faltingsHeight`: under `ModularParametrization11`
   (`ModularDegree11.lean`), `h(11a1) = −(1/2) log(4π²⟨f, f⟩)`, Zagier's degree formula reads
-  `deg φ = 4π²⟨f, f⟩ e^{2h} = 1`, and `L(Sym² f, s) → (2π/11) e^{−2h(11a1)}` as `s → 2⁺`.
+  `deg φ = 4π²⟨f, f⟩ e^{2h} = 1`, and `L(Sym² f, s) → (2π/11) e^{−2h(11a1)}` as `s → 2⁺`. The
+  input is proved (`modularParametrization11`, `X0ElevenParametrization.lean`), so the same hold
+  unconditionally: `faltingsHeight_E11Q_eq`, `zagier_degree_faltingsHeight_E11Q_eq_one`,
+  `tendsto_LSeries_symSq11_faltingsHeight_E11Q`.
 * `stableFaltingsHeight_E27Q_eq`, `faltingsHeight_E27Q`: for 27a3 (`j = 0`),
   `h_st = −(1/2) log(3 Γ(1/3)⁶/(32 π⁴)) − log 2π ≈ −1.3211` and `h = (1/12) log 27 + h_st`.
 * `im_pow_six_mul_norm_discriminant_le`: under the named input `EpsteinMinimalAtRho`, **the
   global maximum of `y⁶|Δ(τ)|` is `(3 Γ(1/3)⁶/(32 π⁴))⁶`, at `ρ`**; and
   `stableFaltingsHeight_E27Q_le`: **Deligne's minimum**, `h_st(27a3) ≤ h_st(E)` for all `E/ℚ`.
+  The input is proved in `MontgomeryBoxes.lean`; the unconditional forms are in
+  `MontgomeryDeligne.lean`.
 
 ## Named inputs
 
-* `ModularParametrization11` (from `ModularDegree11.lean`).
+* `ModularParametrization11` (from `ModularDegree11.lean`), proved as `modularParametrization11` in
+  `X0ElevenParametrization.lean`.
 * `EpsteinMinimalAtRho`: `E(ρ, s) ≤ E(τ, s)` for `s > 1`, where `E(τ, s) = ∑' (y/|mτ + n|²)^s`.
   True: the hexagonal lattice minimises the Epstein zeta function of covolume-one lattices for
   every `s > 0` (Rankin 1953 for `s ≥ 1.035`; Cassels 1959; Ennola 1964 and Diananda 1964 for all
@@ -420,6 +427,27 @@ theorem tendsto_LSeries_symSq11_faltingsHeight (h : ModularParametrization11) :
     rw [h2, Real.exp_log hpos]
   rw [he]
   exact tendsto_LSeries_symSq11_area h
+
+/-- **The Faltings height of 11a1**: `h(11a1) = −(1/2) log(4π² ⟨f, f⟩)`, with
+`ModularParametrization11` discharged by `modularParametrization11`. -/
+theorem faltingsHeight_E11Q_eq :
+    faltingsHeight E11Q =
+      -(1 / 2) * Real.log (4 * π ^ 2 * (CuspForm.peterssonInnerCosets eta11Form eta11Form).re) :=
+  faltingsHeight_E11Q modularParametrization11
+
+/-- **Zagier's degree formula through the Faltings height**, unconditionally:
+`4π² ⟨f, f⟩ e^{2 h(11a1)} = 1`. -/
+theorem zagier_degree_faltingsHeight_E11Q_eq_one :
+    4 * π ^ 2 * (CuspForm.peterssonInnerCosets eta11Form eta11Form).re *
+      Real.exp (2 * faltingsHeight E11Q) = 1 :=
+  zagier_degree_faltingsHeight_E11Q modularParametrization11
+
+/-- **The symmetric square at the edge through the Faltings height**, unconditionally:
+`L(Sym² f, s) → (2π/11) e^{−2 h(11a1)}` as `s → 2⁺`. -/
+theorem tendsto_LSeries_symSq11_faltingsHeight_E11Q :
+    Tendsto (fun s : ℝ ↦ LSeries (fun n ↦ RankinSelberg.symSq11 n) s) (𝓝[>] 2)
+      (𝓝 (((2 * π / 11) * Real.exp (-2 * faltingsHeight E11Q) : ℝ) : ℂ)) :=
+  tendsto_LSeries_symSq11_faltingsHeight modularParametrization11
 
 open TauTrack.S52 TauTrack.S56
 

@@ -79,7 +79,7 @@ Lean names.
    - The `E₈` root line is `η⁷` times the `E₇` characters against the `A₁` thetas (1.138).
 
 Most of the results reached are classical. What is offered is the route between them: three operations, each a
-Lean theorem, that keep reappearing and compose. [`ROUTES.md`](ROUTES.md) lists eleven such results, each with the route
+Lean theorem, that keep reappearing and compose. [`ROUTES.md`](ROUTES.md) lists twelve such results, each with the route
 the corpus took, the route usually taken and the Lean names that prove it.
 
 ## 4. One example followed through: the faces of `Δ`

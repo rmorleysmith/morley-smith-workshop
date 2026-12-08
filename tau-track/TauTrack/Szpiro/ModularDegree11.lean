@@ -29,24 +29,30 @@ first level, `N = 11`, where `X₀(11)` is the curve 11a1 itself and `deg φ = 1
 * `covolume_periodLatticeℤ`: **`covol(Λ_f) = ⟨f, f⟩`**, the bilinear relation read as the Lebesgue
   covolume of the lattice (TauCeti's `ZLattice.covolume_eq_abs_im`).
 * `tendsto_LSeries_symSq11_covolume`: `L(Sym² f, s) → 8π³ covol(Λ_f)/11`, unconditionally.
-* `ModularParametrization11` (**named input**): the period lattice of the invariant differential
-  `dx/(2y + 1)` of `y² + y = x³ − x² − 10x − 20` is `2πi · Λ_f`.
-* `covolume_periodLattice_E11C`: under the input, **`Area(11a1) = 4π²⟨f, f⟩`**, Zagier's formula
-  with `deg φ = 1` (`zagier_degree_E11C`).
-* `tendsto_LSeries_symSq11_area`: under the input, **`L(Sym² f, s) → 2π Area(11a1)/11`**, and
-  `tendsto_LSeries_symSq11_area_conductor`: the same with `11` replaced by the conductor read off
-  Tate's algorithm (`Ratios.lean`).
+* `ModularParametrization11`: the period lattice of the invariant differential `dx/(2y + 1)` of
+  `y² + y = x³ − x² − 10x − 20` is `2πi · Λ_f`. **Proved** in `Szpiro/X0ElevenParametrization.lean`
+  (`TauTrack.Szpiro.modularParametrization11`), from Fricke's functions `X, Y` on `Γ₀(11)`
+  (`Szpiro/X0ElevenCurve.lean`) and the elliptic logarithm (`Szpiro/CurveLift.lean`).
+* `covolume_periodLattice_E11C`: from `ModularParametrization11`, **`Area(11a1) = 4π²⟨f, f⟩`**,
+  Zagier's formula with `deg φ = 1` (`zagier_degree_E11C`).
+* `tendsto_LSeries_symSq11_area`: from `ModularParametrization11`,
+  **`L(Sym² f, s) → 2π Area(11a1)/11`**, and `tendsto_LSeries_symSq11_area_conductor`: the same with
+  `11` replaced by the conductor read off Tate's algorithm (`Ratios.lean`).
 
-## The named input
+The unconditional forms are `covolume_periodLattice_E11C_eq`, `zagier_degree_E11C_eq_one`,
+`tendsto_LSeries_symSq11_area_E11C` and `tendsto_LSeries_symSq11_area_conductor_E11C` in
+`Szpiro/X0ElevenParametrization.lean`.
 
-`ModularParametrization11` is true: 11a1 is `X₀(11)` (Fricke; Cremona's tables list modular degree
-`1`), its Manin constant is `1` (Edixhoven; Cremona), so the pull-back of `dx/(2y + 1)` under
-`X₀(11) ≅ E` is `± 2πi f(z) dz`, and the period lattice of `E` is `2πi` times the group of periods
-`∫_{τ}^{γτ} f(z) dz`, `γ ∈ Γ₀(11)`, which is `Λ_f` (`periodLatticeℤ_toAddSubgroup`). It does not
-mention `⟨f, f⟩` or any `L`-value. Numerical witness: `scripts/numerics/szpiro_level11_lattice.py`
-computes the periods of the Weierstrass equation by elliptic integrals and those of `f` from its
-`q`-expansion, and checks that the change of basis between `(ω₁, ω₂)` and `(2πi·5I₀, 2πi·w)` is an
-integer matrix of determinant `±1` to within `10⁻²⁵` in every entry.
+## `ModularParametrization11`
+
+11a1 is `X₀(11)` (Fricke), its Manin constant is `1`, so the pull-back of `dx/(2y + 1)` is
+`2πi f(z) dz` and the period lattice of `E` is `2πi` times the group of periods
+`∫_{τ}^{γτ} f(z) dz`, `γ ∈ Γ₀(11)`, which is `Λ_f` (`periodLatticeℤ_toAddSubgroup`). The statement
+does not mention `⟨f, f⟩` or any `L`-value. Numerical witness:
+`scripts/numerics/szpiro_level11_lattice.py` computes the periods of the Weierstrass equation by
+elliptic integrals and those of `f` from its `q`-expansion, and checks that the change of basis
+between `(ω₁, ω₂)` and `(2πi·5I₀, 2πi·w)` is an integer matrix of determinant `±1` to within
+`10⁻²⁵` in every entry.
 
 ## References
 
@@ -96,18 +102,18 @@ theorem tendsto_LSeries_symSq11_covolume :
   rw [covolume_periodLatticeℤ]
   exact RankinSelberg.tendsto_LSeries_symSq11
 
-/-! ### The named input: `X₀(11) ≅ 11a1` with Manin constant `1` -/
+/-! ### `X₀(11) ≅ 11a1` with Manin constant `1` -/
 
 /-- 11a1 over `ℂ`, `y² + y = x³ − x² − 10x − 20`. -/
 noncomputable abbrev E11C : WeierstrassCurve ℂ := S48.E11Q.baseChange ℂ
 
-/-- **Named input: the modular parametrization of 11a1.** The period lattice of the invariant
-differential `dx/(2y + 1)` of `y² + y = x³ − x² − 10x − 20` (TauCeti's
-`WeierstrassCurve.periodLattice`) is `2πi · Λ_f`, where `Λ_f = ℤ·5I₀ + ℤ·w` is the group of periods
-of `f(z) dz`, `f = η(z)²η(11z)²`, over `Γ₀(11)`. True because `X₀(11)` is 11a1, the
-parametrization has degree `1` and Manin constant `1`, so the Néron differential pulls back to
-`± 2πi f(z) dz` (Zagier 1985, Edixhoven 1991, Cremona's tables). Witness:
-`scripts/numerics/szpiro_level11_lattice.py`. -/
+/-- **The modular parametrization of 11a1.** The period lattice of the invariant differential
+`dx/(2y + 1)` of `y² + y = x³ − x² − 10x − 20` (TauCeti's `WeierstrassCurve.periodLattice`) is
+`2πi · Λ_f`, where `Λ_f = ℤ·5I₀ + ℤ·w` is the group of periods of `f(z) dz`,
+`f = η(z)²η(11z)²`, over `Γ₀(11)`: `X₀(11)` is 11a1, the parametrization has degree `1` and
+Manin constant `1`, so the Néron differential pulls back to `2πi f(z) dz` (Zagier 1985,
+Edixhoven 1991, Cremona's tables). Proved as `TauTrack.Szpiro.modularParametrization11`
+(`Szpiro/X0ElevenParametrization.lean`). Witness: `scripts/numerics/szpiro_level11_lattice.py`. -/
 def ModularParametrization11 : Prop :=
   E11C.periodLattice = (2 * π * I : ℂ) • periodLatticeℤ
 

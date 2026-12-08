@@ -5576,3 +5576,45 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: the same closed forms `K_{m+½}` give the Fourier coefficients of the non-holomorphic
   Eisenstein series `E(z, s)` at `s = m + 1` (`Zeros/BesselK`, `Zeros/EisensteinFourier`), so the `θ_m` recurrence
   could serve both.
+
+### 1.173 The modular parametrization of 11a1 with Manin constant 1: the period lattice of 11a1 is `2πi·Λ_f` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs: `ModularParametrization11` (1.156) is now a theorem.
+  `TauTrack/Szpiro/{X0ElevenCurve, CurveLift, X0ElevenParametrization}.lean`; docstring of `ModularDegree11.lean`
+  updated. Witness `scripts/numerics/szpiro_x0_11_parametrization.py` (exact `q`-series identities to `q^{119}` and
+  `q^{103}`; PARI's `ellztopoint` at `ω₁/5`, asserted as inequalities). Main names: `curve_identity`, `D_P`,
+  `tendsto_X_fricke`, `CurveLift.exists_lift`, `eich_smul`, `lift_eich`, `Lf_le`, `hdiff_eq_zero`, `g₂_g₃_Lf`,
+  **`modularParametrization11`**, `periodLattice_E11C_eq_Lf`, **`cusp_zero_order_five`**,
+  **`covolume_periodLattice_E11C_eq`**, `zagier_degree_E11C_eq_one`, **`tendsto_LSeries_symSq11_area_E11C`**; in `FaltingsHeight.lean`, **`faltingsHeight_E11Q_eq`**
+  (`h(11a1) = −(1/2) log(4π²⟨f, f⟩)`), `zagier_degree_faltingsHeight_E11Q_eq_one`,
+  `tendsto_LSeries_symSq11_faltingsHeight_E11Q`.
+- **Statement.**
+  - Fricke's functions `X = F₄/g²`, `2Y + 1 = G₈/g⁴` on `Γ₀(11)`, `g = η(z)²η(11z)²`, satisfy the equation of 11a1
+    and `DX = g(2Y + 1)` (Sturm bounds); `X(W₁₁τ) → 16` at the cusp `0`.
+  - Elliptic logarithm: on a preconnected open set a holomorphic curve `(p, q)` on `Q² = 4P³ − g₂P − g₃` with
+    `dp = e′q` lifts as `(℘, ℘′)(e + c)` (inverse function theorem; `CurveLift.exists_lift`). Applied to Fricke's
+    point and the Eichler integral `𝓔(τ) = 2πi∫_{i∞}^τ f`: `(P, Q) = (℘_Λ, ℘′_Λ)(𝓔 + c)` for any lattice with the
+    invariants `124/3`, `2501/27` of 11a1, and `Γ₀(11)`-invariance gives `2πiΛ_f ⊆ Λ`.
+  - Index one: `℘_{2πiΛ_f}∘𝓔 − ℘_Λ∘𝓔` is a modular function of weight 0 for `Γ₀(11)`, holomorphic on `ℍ`, bounded at
+    both cusps, hence constant (Mathlib's `ModularForm.eq_const_of_weight_zero`), hence 0; so `2πiΛ_f` has the same
+    `g₂`, `g₃` and TauCeti's `lattice_eq_iff_g₂_eq_and_g₃_eq` closes it. No interval bounds are used.
+  - Corollaries now unconditional: `Area(ℂ/Λ_{11a1}) = 4π²⟨f, f⟩`, Zagier's degree `1`, `L(Sym² f, s) → 2π·Area/11`.
+  - The cusp `0`: `κ₀ = 2πi∫₀^{i∞} f` is not a period, `5κ₀` is, `℘(κ₀) = 47/3`, so `x = 16` (the `y`-value, `60` or
+    `−61`, is not in Lean).
+- **Classical link.** Fricke–Klein's parametrization `X₀(11) ≅ 11a1` (Fricke 1922 `[memory]`); the Abel–Jacobi map as
+  the elliptic logarithm (Silverman, VI.3 `[memory]`); Manin's constant `1` for 11a1 (Manin 1972, Edixhoven 1991,
+  Cremona's tables `[memory]`); Zagier (1985) at `deg φ = 1`; Ogg (1973): the cuspidal class `(0) − (∞)` has order 5.
+  Our link: equality of the invariants `g₂`, `g₃` through a weight-0 modular function, with Fricke's functions built
+  from `E₄`, `E₂*` and the corpus's `η²(z)η²(11z)`; no covolume numerics. No novelty is claimed.
+- **Survey, 8 Dec 2026.** morley-smith-formal origin/main (git grep: modular parametri, manin constant, elliptic log,
+  `X₀(11)`, periodLattice): only BirchSwinnertonDyer/{Curve11, Curve11ThreeInputs, ManinLattice11, GeodesicFive} and
+  BirchSwinnertonDyerCM/Period27Lattice, which state Manin's constant as an input; the workshop has the same inputs
+  (S51/ManinInput, S52/BSD11Three); octo (scope all, four queries) best distance 0.81, unrelated; TauCeti at
+  `0ebf08ec8a` and Mathlib: no hits for modular parametri, ellipticLog, elliptic log, Manin constant.
+- **Open.** The bridge "for `Δ < 0` the real period is the least positive real point of `periodLattice`" between
+  TauCeti's `minimalRealPeriod` (an integral over the real locus) and `periodLattice`; with it this theorem discharges
+  S52's `maninLattice`, leaving BSD for 11a1 with modularity and `Ш` as inputs. The `y`-value at the cusp `0`.
+- **Could parallel.** Fibre: the same route (Fricke functions, elliptic logarithm, a weight-0 function that must be
+  constant) should give the parametrization at the other genus-one levels whose newform is an eta quotient,
+  `N = 14, 15, 20, 24, 27, 32, 36` (Martin 1996 `[memory]`); at 27 it would meet 27a3, the curve of Deligne's
+  minimum (1.159, 1.167).

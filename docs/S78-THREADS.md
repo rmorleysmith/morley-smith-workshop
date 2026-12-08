@@ -12,7 +12,7 @@ to the S73 session with the owner's words.
 | B, Jacobi ↔ plus space | `ShimuraKohnen/{HeckePlus, ShimuraPlus, CohenEisenstein}`, then `{…, LiftUnfold, LiftDominate, HalfBessel}` | Kohnen's `T(p²)` = Jacobi `T(p)`, the plus space Hecke-stable; the Shimura lift on coefficients, `c(tn²) = c(t)λ(n)` with `λ` a Hecke eigensystem of weight `2k − 2`; Cohen's numbers lift to `σ_{2k−3}` | `eb534a8`, `6a8e7fb`, `7e82e1b`, `486a38a`, `ae7310e`, `1c0d33b`, below | 1.147, 1.151, 1.160, 1.162, 1.164, 1.168, 1.172 |
 | C, Hodge `ρ`-twin | `HodgeRho/{EisensteinCM, EtaleRho, TateRho, FrobeniusRho, EisensteinHom}` | Hodge = Tate for `E_ρ × E_ρ` with the genuine Galois action (rank 3 over `ℚ`, 4 over `ℚ(√−3)`); genuine Frobenius; a TauCeti `CMAction` for `ℤ[ρ]` | `1f19e7c`, `eb534a8` | 1.145 |
 | D, BSD rank one | `BSDLadder/{Newform37Shells, Newform37, Rank37Integrals, Rank37Derivative, Rank37Clause}` | `newform37 : Newform 37 2` from theta series; `L′(f, 1) ≠ 0` by an exact series bound; analytic rank 1; BSD's rank clause for 37a1 given `Traces37` | `4255971` | 1.149 |
-| E, Szpiro (modelling) | `Szpiro/{Ratios, ModularDegree11, FaltingsHeight}`, then `{Montgomery, MontgomeryLattice, MontgomeryBoxes}` | Szpiro ratios of the ladder curves (`σ(11a1) = 5`, others 1); Silverman's formula for the Faltings height; Frey's height conjecture ⇒ Szpiro; Zagier's degree formula at 11 and Deligne's minimum at `j = 0`, under two named inputs | `3c1ccbe`, `e734e5a`, `97411ce` | 1.156, 1.159, 1.165, 1.167 |
+| E, Szpiro (modelling) | `Szpiro/{Ratios, ModularDegree11, FaltingsHeight}`, then `{Montgomery, MontgomeryLattice, MontgomeryBoxes}`, then `{ArchimedeanTerm, MontgomeryDeligne, X0ElevenCurve, CurveLift, X0ElevenParametrization}` | Szpiro ratios of the ladder curves (`σ(11a1) = 5`, others 1); Silverman's formula for the Faltings height; Frey's height conjecture ⇒ Szpiro; Zagier's degree formula at 11 and Deligne's minimum at `j = 0`, under two named inputs, both since proved (1.167, 1.173) | `3c1ccbe`, `e734e5a`, `97411ce`, `83a1d74`, below | 1.156, 1.159, 1.165, 1.167, 1.173 |
 | NS (S73 session) | `S73/{DyadicViscousExistence, GalerkinFlow}`, then `{GalerkinLiouville, LerayHopfBounds, LerayHopf}` | the viscous dyadic model by Duhamel, blow-up for `α < 1/4`; the Galerkin flow as a Mathlib `Flow`; then Liouville for the inviscid Galerkin flow (Lee 1952) with Kraichnan's equilibria invariant, and Leray–Hopf weak solutions on `T³` in Fourier variables as limits of Galerkin approximants | `1802dea`, `0501481`, `ccf706e`, `a1378e1`; `f5a7327`, `ea1dcb7`, `214d0f0`, `2efde39`, `b6225be` | 1.146, 1.153 |
 
 All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), checked by the main session with
@@ -24,7 +24,8 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   and `EpsteinMinimalAtRho` (Rankin–Cassels–Ennola–Diananda), each with a numerical witness script; the latter
   reduced to `ThetaReToHalf` and `ThetaHalfLineMinimal` (Montgomery 1988, compact piece; 1.159), then to the single
   elementary inequality `SixTermFar` (`ThetaHalfLineMinimal` proved; 1.165), then proved by 85 exact boxes (1.167):
-  `EpsteinMinimalAtRho` is a theorem. `ModularParametrization11` remains.
+  `EpsteinMinimalAtRho` is a theorem. `ModularParametrization11` is a theorem too (1.173): Fricke's functions, the
+  elliptic logarithm and a modular function of weight 0; lane E has no named input left.
 
 - Lane D (1.154): `Modularity389` reduced to `a_m(f) = a_m(E)`, and `Traces389 f`; witnessed for `newform389` at
   `p ≤ 61` and `p = 389` (1.161).
@@ -43,8 +44,10 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   Montgomery's two lemmas on `√3/2 ≤ Im τ < 3/2`, the cusp proved (1.159); then Montgomery's second step proved, the
   lattice inequality at `ρ`, the cusp from `Im τ ≥ 1.31`, near `ρ + 1` by Conway's topograph relation (1.165); then
   `SixTermFar` by an exact cover with 85 boxes, so Montgomery's theorem, the Epstein minimum at `ρ`, the maximum of
-  `y⁶|Δ|` and Deligne's minimum `h_st(27a3) ≤ h_st(E)` hold with no input (1.167). Open: `ModularParametrization11`
-  (Eichler–Shimura at 11).
+  `y⁶|Δ|` and Deligne's minimum `h_st(27a3) ≤ h_st(E)` hold with no input (1.167). Then (1.173) `ModularParametrization11`: the period lattice of 11a1 is `2πi·Λ_f`
+  (Manin constant 1), so Zagier's formula and `h(11a1) = −(1/2) log(4π²⟨f, f⟩)` hold with no input; the cusp `0`
+  maps to a point of order 5 with `x = 16`. Open: the bridge from TauCeti's `minimalRealPeriod` to `periodLattice`,
+  which would discharge S52's `maninLattice`.
 
 - A: done the same day: `T*(M)` splits as a `G_{ℚ_p}`-module iff `c = 0` (`galois_splitting_iff`); then the
   inertia-only form, the Frobenius-lift witness, and the bridge to S74's `ResSplit` in both directions, given only the

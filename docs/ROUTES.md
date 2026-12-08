@@ -12,8 +12,8 @@ Most rows come from four kinds of object, each one used again and again:
 
 - **Quadratic lattices and their theta series.** The hexagonal lattice `ℤ[ρ]` and the square lattice `ℤ[i]`; the
   integers of `ℚ(ζ₁₂)` in Mathlib's fundamental cone; the 22 quaternion ideal lattices of level 389; the theta
-  function `θ` and the Jacobi forms of index one; Igusa's `χ₁₀`. Rows 1, 2, 3, 7, 9, 11, and the lattice `ℤ³` of
-  Fourier modes in row 10.
+  function `θ` and the Jacobi forms of index one; Igusa's `χ₁₀`; the eta product `η(z)²η(11z)²`. Rows 1, 2, 3, 7, 9, 11, 12, and the
+  lattice `ℤ³` of Fourier modes in row 10.
 - **The two elliptic points `i` and `ρ` of the upper half-plane**, that is the curves `E_i : y² = x³ − x` and
   `E_ρ : y² = x³ + 1` with complex multiplication by `ℤ[i]` and `ℤ[ρ]`. Rows 1, 2, 7.
 - **One-variable kernels against which sums are compared:** Riesz weights for the explicit formula, and Stirling's
@@ -36,6 +36,7 @@ Most rows come from four kinds of object, each one used again and again:
 | 9 | The transformation law of half-integral weight for Kohnen's plus space (Shimura 1973, Kohnen 1980) | `h·θ = φ(4τ, 0) + q·φ(4τ, 2τ)`: a Jacobi form at two points and the square law | Poisson summation for `θ`, generators of `Γ₀(4)` and a branch of `√(cz + d)` | `plusP_modular` in [`Siegel/PlusSpace.lean`](../tau-track/TauTrack/Siegel/PlusSpace.lean) (1.42) |
 | 10 | Leray–Hopf weak solutions of the Navier–Stokes equations on `T³` (Leray 1934, Hopf 1951) | Fourier–Galerkin approximation, with compactness by Tychonoff on `ℤ³ × ℚ` and a uniform Lipschitz bound for each mode | Aubin–Lions compactness in Sobolev spaces | `exists_lerayHopf` in [`S73/LerayHopf.lean`](../tau-track/TauTrack/S73/LerayHopf.lean) (1.153) |
 | 11 | Jacobi's derivative formula, squared: `ϑ′(0)² = 4π²η⁶` (Jacobi 1829) | from genus two: `∂_z²χ₁₀ = −8π²Δ(τ)Δ(τ′)` on the product locus, and `dim S₁₂ = 1` | the Jacobi triple product | `orderTwo_chiTen` in [`S73/DiagonalOrderTwo.lean`](../tau-track/TauTrack/S73/DiagonalOrderTwo.lean), `orderTwo_chiTen_diag` in [`S73/DiagonalOrderTwoFull.lean`](../tau-track/TauTrack/S73/DiagonalOrderTwoFull.lean) (1.40, 1.41) |
+| 12 | The parametrization `X₀(11) → 11a1` has Manin constant 1: the period lattice of `y² + y = x³ − x² − 10x − 20` is `2πi` times the period lattice of `f = η(z)²η(11z)²`, so `Area(ℂ/Λ) = 4π²⟨f, f⟩` with modular degree 1 (Fricke 1922; Manin 1972; Zagier 1985; Edixhoven 1991) | Fricke's functions built from `E₄`, `E₂(z) − 11E₂(11z)` and `η(z)²η(11z)²` satisfy the equation (Sturm bounds); the Eichler integral is their elliptic logarithm; the difference of the two Weierstrass functions along it is a modular function of weight 0 for `Γ₀(11)`, bounded at both cusps, hence 0, so the two lattices have the same `g₂`, `g₃` | `X₀(11)` has genus one and is 11a1 (Fricke, Klein); the Manin constant from Néron models (Mazur, Edixhoven) or from periods computed numerically (Cremona's tables) | `modularParametrization11`, `covolume_periodLattice_E11C_eq`, `cusp_zero_order_five` in [`Szpiro/X0ElevenParametrization.lean`](../tau-track/TauTrack/Szpiro/X0ElevenParametrization.lean); `faltingsHeight_E11Q_eq` in [`Szpiro/FaltingsHeight.lean`](../tau-track/TauTrack/Szpiro/FaltingsHeight.lean) (1.173) |
 
 ## Checking a row
 
