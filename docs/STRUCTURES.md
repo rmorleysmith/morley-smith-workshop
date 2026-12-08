@@ -4479,6 +4479,28 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The three divisor classes `A`, `B`, `π` are the four curves' `E × 0`, `0 × E`, `Δ − …` of the four-curves
     base case (S43) lifted to `X × X`.
 
+### 1.141 `Ш[n]` crosses an isogeny of degree prime to `n`, and BSD for 27a3 is `#Ш = 1`:  the rank clauses of the rank-0 rungs with the fewest inputs (7 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/BSDLadder/` (`RankClause`, `ShaTwoCremona`, `Velu11`, `Newform11`).
+  Account `docs/S77-LADDERS.md` §C. Names: `analyticOrderAt_eq_finrank_27a3`, `birchSwinnertonDyer_27a3_iff`,
+  `birchSwinnertonDyer_27a3_of_torsionBy`, `traces_iff_modularity_11a1`, `analyticOrderAt_eq_finrank_11a1_of_traces`,
+  `torsionBy_sha_eq_bot_of_hom`, `torsionBy_sha_eq_bot_of_hom_dual`, `phi11`, `degree_phi11`,
+  `torsionBy_sha_E11Q_eq_bot_iff`, `sha_torsionBy_two_E11Q`, `birchSwinnertonDyer_11a1_of_traces_odd`,
+  `sha_torsionBy_two_curve37a1/389a1/5077a1`, `newform11TC`, `analyticRank_newform11TC_eq_zero`.
+- **Statement.**
+  - For an isogeny `φ` and `gcd(n, deg φ) = 1`, `Ш(E)[n] = 0 ↔ Ш(E′)[n] = 0`.
+  - The Vélu quotient of 11a3 by `⟨(0, 0)⟩` is 11a1, of degree 5; so `Ш(11a1)[2] = 0`.
+  - The rank clause of BSD holds for 27a3 with no input, and for 11a1 from the Eichler–Shimura traces alone.
+  - BSD for 27a3 is equivalent to `Finite Ш → #Ш = 1`.
+- **Classical link.** `φ̂ ∘ φ = [deg φ]` on Selmer and `Ш` (Cassels; Silverman ch. X `[memory]`); Vélu's formulas
+  (1971); the BSD quotient of 27a3 with `#Ш = 1` (Rubin 1987, Cremona's tables `[memory]`). Our links that reached
+  them: TauCeti's `shaMap_dual_shaMap` and Vélu isogeny, S52's `veluX11`, S56's `L(f, 1) = Ω/9`. No novelty is claimed.
+- **Could parallel.**
+  - Fibre: the degree. Information prime to the degree passes through an isogeny unchanged; at the degree it can
+    change (`Ш(11a1)[5]` against `Ш(11a3)[5]`, review §1.1 item 6).
+  - The same transfer works for Selmer groups and for every isogeny of the four curves (`E_i`, `E_ρ` and their
+    `2`- and `3`-isogenous partners).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

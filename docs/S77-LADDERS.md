@@ -9,12 +9,13 @@ recalled, not re-read.
 | Lane | Where | Target | State |
 |---|---|---|---|
 | A | `TauTrack/YangMills/` | two-dimensional `SU(2)` Yang–Mills as a toy model | done (§A) |
-| B | `TauTrack/Braiding/WeilOwn.lean` | our own Weil operator, replacing the PaperLib copy | built; swap in progress |
-| C | `TauTrack/BSDLadder/` | BSD items 1–3 of the review §1.1 | running |
+| B | `TauTrack/Braiding/WeilOwn.lean` | our own Weil operator, replacing the PaperLib copy | done (§B) |
+| C | `TauTrack/BSDLadder/` | BSD items 1–3 of the review §1.1 | done (§C) |
 | D | `TauTrack/HodgeSeed/` | Hodge (a): the seed hypothesis at `k = 2` | done (§D) |
-| E | new files in `Braiding/`, `Zeros/`, `GenusTwo/` | small fills that discharge named inputs | running |
+| E | new files in `Braiding/`, `Zeros/`, `GenusTwo/` | small fills that discharge named inputs | done (§E) |
 
-The Navier–Stokes fills (Galerkin existence, local existence for the dyadic model) went to the S73 session.
+The Navier–Stokes fills (Galerkin existence, local existence for the dyadic model) went to the S73 session; its
+Galerkin existence result is 30d228a (S73-PLAN).
 
 ## A. Two-dimensional `SU(2)` Yang–Mills (`TauTrack/YangMills/`)
 
@@ -125,4 +126,92 @@ seed (HODGE-STATUS §7); the transport is what carries the Weil classes beyond t
 **Route.** The identity is proved directly in the coordinates of S48's `MarkmanShape.lean`. S52's
 `spInvariants_four_eq_span` and `MaskBridge` were not needed, and S48's `WeilHodge.lean` is not imported, so its
 `weilRe` never meets MarkmanShape's and nothing was renamed.
+
+## B. Our own Weil operators (`TauTrack/Braiding/WeilOwn.lean`)
+
+Until 7 Dec, `Braiding/Weil.lean` and `Condensation.lean` rested on `PaperLibWeilOperator.lean`, a verbatim copy of
+PaperLib's `WeilOperator.lean`. The owner's rule is our own construction, so the copy is replaced and deleted.
+
+- **Construction.** `chargeConj` is `LinearMap.funLeft` along negation; `weilT` is the diagonal `e(q(x))`;
+  `weilFourier` is `mulVecLin` of the kernel matrix `e(−b(x, y))`; `weilS = |A|^{−1/2}·weilFourier`;
+  `isotropicRes` sums over the fibres of `H^⊥ → H^⊥/H` (the copy chose a representative).
+- **Relations, proved on matrices and carried to operators** (`Matrix.toLinAlgEquiv'`):
+  - completing the square: `T𝓕T` has kernel `e(q(x − y))`;
+  - the braid relation `T𝓕T𝓕T = G·𝓕` for every finite quadratic module, by reindexing `y ↦ x + z − y`;
+  - `𝓕² = |A|·C` for nondegenerate modules, from TauCeti's `CharacterModule.sum_expCircle`;
+  - `(ST)³ = e(σ/8)·C`, from the braid relation and TauCeti's `IsNondegenerate.gaussSum_eq`.
+- **API.** `weilT`, `weilT_apply`, `weilFourier`, `weilFourier_apply_eq_sum`, `weilS`, `weilS_def`, `weilS_apply`,
+  `chargeConj`, `chargeConj_apply`, `chargeConj_comp_chargeConj`, `weilS_comp_weilS`, `weilS_mul_weilT_pow_three`,
+  `isotropicRes`, `isotropicRes_orthogonalQuotientMk_eq_sum`. Statements match the copy's; PaperLib is credited for
+  the API shape only.
+- **Agreement.** A temporary file importing both showed that `weilT`, `chargeConj`, `weilFourier`, `weilS` and
+  `isotropicRes` agree with the copy's as linear maps, so every downstream statement keeps its meaning.
+- **Swap.** `Weil.lean`, `Condensation.lean` and eleven other Braiding files now use `WeilOwn` (dot notation `A.weilT`
+  became `weilT A`); `S75/HeckeWeilS.lean` needed one renamed lemma (`WeilOwn.weilS_apply`), made here and reported to
+  the S75 session. All 44 dependent modules build (Braiding, S73's level-2 files, S75's explicit formulas).
+
+## C. The BSD ladder (`TauTrack/BSDLadder/`)
+
+Four files, 774 lines.
+
+### C.1 The rank clauses (`RankClause.lean`)
+
+- `analyticOrderAt_eq_finrank_27a3`: **the rank clause of BSD for 27a3, with no input**: for any continuation `F` of
+  `L(E, s)` to an open set containing 1, `ord_{s=1} F = rank E(ℚ) = 0`. From `modularity_27a3`, `L(f, 1) = Ω/9 ≠ 0` and
+  `minimalRealPeriod_pos`. `exists_isContinuationOn_univ_27a3`: the continuation to all of `ℂ`.
+- `birchSwinnertonDyer_27a3_of_torsionBy`: BSD for 27a3 from `Ш[p] = 0` for primes `p ≥ 5` alone. The hypothesis
+  `hfin` is gone: TauCeti's leading-coefficient clause supplies `[Finite E.sha]` itself.
+- `bsdQuotient_27a3`, `birchSwinnertonDyer_27a3_iff`: **BSD for 27a3 is equivalent to "if `Ш` is finite, `#Ш = 1`"**,
+  which is exactly what is left.
+- 11a1: `traces_iff_modularity_11a1`, S48's `modularity` is equivalent to `a_p(E) = a_p(f)` for `p ≠ 11`
+  (Eichler–Shimura); `analyticOrderAt_eq_finrank_11a1_of_traces`, the rank clause from the traces alone;
+  `birchSwinnertonDyer_11a1_of_traces`, full BSD from the traces, Manin's lattice input and `Ш[p] = 0`.
+
+### C.2 `Ш[2]` on Cremona's models, and across a 5-isogeny (`ShaTwoCremona.lean`, `Velu11.lean`)
+
+- `sha_torsionBy_two_curve37a1`, `…389a1`, `…5077a1`: `Ш[2] = 0` on the Cremona models, along the change of variables
+  (`ShaTransfer`).
+- `torsionBy_sha_eq_bot_of_hom`, `…_dual`: **`Ш[n]` vanishes on the target of an isogeny of degree prime to `n` iff on
+  its source**, from TauCeti's `Hom.shaMap_dual_shaMap` (the composite with the dual is multiplication by the degree).
+  Listed before proving (7 Dec): TauCeti's `GaloisCohomology/Isogeny/Sha.lean`, a grep for `torsionBy.*sha` over the
+  corpus, an octo query; none has it.
+- `phi11`, `degree_phi11`: TauCeti's Vélu isogeny on 11a3 with kernel `⟨(0, 0)⟩`, whose coordinates are S52's
+  `veluX11`, `veluY11` (`veluX_Φ11`, `veluY_Φ11`), so its target is 11a1 and **its degree is 5**.
+- `torsionBy_sha_E11Q_eq_bot_iff`: `Ш(11a1)[n] = 0 ↔ Ш(11a3)[n] = 0` for `gcd(n, 5) = 1`; `sha_torsionBy_two_E11Q`:
+  `Ш(11a1)[2] = 0`; `birchSwinnertonDyer_11a1_of_traces_odd`: the `Ш` input only at odd primes.
+- Not done: that S52's `isogeny11` equals `phi11`.
+
+### C.3 `η(z)²η(11z)²` as a TauCeti newform (`Newform11.lean`)
+
+- `newform11TC : Newform 11 2`, on the template of S73's `newformF2`: trivial character, eigen because
+  `S₂(Γ₀(11)) = ℂf`, new because `S₂(SL₂(ℤ)) = 0`, normalised.
+- `L_newform11TC_eq_Lf`: TauCeti's `L` equals S48's `Lf` for `s ≠ 0`, through `Λ_eq_mellin`.
+- `analyticRank_newform11TC_eq_zero`: analytic rank 0, from `Newform.analyticRank_eq_zero_iff` and `Lf_one_ne_zero`.
+- `frickeSign_newform11TC`: Fricke sign `−1` from the parity theorem; `atkinLehner_calibration_11`: TauCeti's
+  `a₁₁ = −ε₁₁` gives `1`, agreeing with `newform11_eleven`.
+
+**Named inputs now.** 27a3: `Ш[p] = 0` for `p ≥ 5` (Rubin, with Cremona's `#Ш = 1` `[memory]`); the rank clause
+needs none. 11a1: the traces (Eichler–Shimura), `IsRealPeriod omegaLattice11 Ω` (Manin constant 1), `Ш[p] = 0` at odd
+primes. Removed: `hfin` (27a3); for 11a1, everything but the traces in the rank clause, and `Ш[2]`.
+
+## E. Small fills
+
+- **The Hurwitz recursion fed in** (`Braiding/RayUnconditional.lean`). `hurwitzRec_r3`: S73's `hurwitzRecAt_prime`
+  as the input `RayEuler.HurwitzRec` at every odd prime. Then `ray_eq_r3` (`r₃(n₀m²) = r₃(n₀)·rayFactor n₀ m` for odd
+  `m`, `n₀` free of odd squares), `LSeries_ray_r3`, `LSeries_ray_one_r3`, `ray_one_shell_series_r3`, `heckeRelW_r3`,
+  `r3_ray_uncond` and `twLift_r3` hold with no hypothesis. `r3_eq_r3` bridges the two `r₃` (S73 over `ℕ`, Braiding
+  over `ℤ`).
+- **`L(1, χ₋₈) = π/(2√2)`** (`Zeros/ClassNumberEight.lean`): `LFunction_one_of_minpoly` for any `ℚ(θ)` with
+  `θ² = −2`, through `LFunction_one_of_natAbs_discr_le_nine` and `discr_eq_neg_eight`; `LFunction_chi8'_one` for
+  Mathlib's `χ₈'` with no field hypothesis (the field is `AdjoinRoot (X² + 2)`).
+- **The semion and `E₇` as `SL₂(ℤ)`-representations** (`Braiding/SemionSL2.lean`). With `T` including `e(−c/24)`,
+  `S² = 1` and `(ST)³ = 1` for both (`semion_modular`, `e7_modular`); with the bare twists, `(ST′)³ = e(c/8)·S²`
+  (`e(1/8)` and `e(7/8)`). `rep`: a homomorphism `SL₂(ℤ) → GL₂(ℂ)` from TauCeti's presentation (`slLift`), and
+  `semionVec_smul`, `e7Vec_smul`: **`χ(γτ) = ρ(γ)χ(τ)` for every `γ ∈ SL₂(ℤ)`**.
+- **Odd theta constants vanish** (`GenusTwo/BolzaOddTheta.lean`): `θ₂_eq_zero_of_odd`, `θ[a; b](Ω) = 0` for every
+  `Ω` when `a·b` is odd (the symmetry `n ↦ −n − a` flips the sign); the six odd characteristics; and
+  `θ₂_Ω_eq_zero_iff`: **at Bolza's `Ω`, `θ[m](Ω) = 0` exactly when `m` is odd**, with S73's ten even ones non-zero.
+- **`J_{2,1} = 0`** (`Braiding/JacobiTwoOne.lean`): `φ(·, 0) ∈ M₂ = 0` gives `d(0) = 0`, and
+  `jacobi_one_eq_zero_of_low 2` finishes (`jacobiTwoOne_eq_zero`). `modularFormOfQSeries` is the non-cusp companion
+  of `cuspFormOfQSeries`.
 

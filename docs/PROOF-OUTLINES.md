@@ -10457,5 +10457,28 @@ Account `docs/S77-LADDERS.md`.
    (`hseed_two`), and S52's theorem applies (`weil_algebraic_on_weilFamily_two`). The Hodge classes satisfy every
    hypothesis (`weilFamily_two_hypotheses_hold`).
 
-Done in Lean: items 1–7, named in STRUCTURES 1.139 (1–4) and 1.140 (5–7).
+8. **Our own Weil operators.** On `ℂ^A` take `T = diag e(q(x))`, `𝓕 = (e(−b(x, y)))`, `C = (δ_{x,−y})`.
+   `(T𝓕T)(x, y) = e(q(x) − b(x, y) + q(y)) = e(q(x − y))` (completing the square). Then
+   `(T𝓕T𝓕T)(x, z) = Σ_y e(q(x − y) − b(y, z) + q(z))`; reindexing `y ↦ x + z − y` turns the exponent into
+   `q(y) − b(x, z)`, so `T𝓕T𝓕T = G·𝓕` with `G = Σ e(q(y))`. Character orthogonality gives `𝓕² = |A|·C` when `b`
+   is nondegenerate. With `S = |A|^{−1/2}𝓕`: `(ST)³ = S·(TSTST) = (G/√|A|)S² = e(σ/8)·C` (TauCeti's `gaussSum_eq`).
+9. **`Ш[n]` across an isogeny.** `φ̂ ∘ φ = [deg φ]` on `Ш` (TauCeti's `shaMap_dual_shaMap`). If `Ш(E′)[n] = 0` and
+   `c ∈ Ш(E)[n]`, then `deg φ · c = φ̂(φ c)` with `φ c ∈ Ш(E′)[n] = 0`, so `deg φ · c = 0`; with `n c = 0` and
+   `gcd(n, deg φ) = 1`, `c = 0`. The other direction uses `φ ∘ φ̂ = [deg φ]`.
+10. **The 5-isogeny 11a3 → 11a1.** TauCeti's Vélu isogeny with kernel `Φ = ⟨(0, 0)⟩` (five points) has coordinate
+    functions equal to S52's `veluX11`, `veluY11` after a change of variables, so its target is 11a1 and its degree
+    is `#Φ = 5` (`degree_veluIsogeny`). Item 9 with `n = 2` gives `Ш(11a1)[2] = 0` from S52's `Ш(11a3)[2] = 0`.
+11. **Rank clauses.** For 27a3: rank 0 (S56), and `L(E, 1) = L(f, 1) = Ω/9 ≠ 0` by modularity, so any continuation
+    has order 0 at 1. For 11a1: the traces determine every coefficient of `L(E, s)` (good primes by the traces, the
+    bad prime by the Euler factor, prime powers by the Hecke recursion), so `L(E, s) = L(f, s)` and `L(f, 1) ≠ 0`.
+12. **`newform11TC`.** `S₂(Γ₀(11)) = ℂf`, so `f` is a Hecke eigenform; the old space comes from level 1, where
+    `S₂ = 0`; `a₁ = 1`. TauCeti's `L` agrees with S48's `Lf` through the Mellin transform, so the analytic rank is 0.
+13. **Small fills.** (a) Feed `hurwitzRecAt_prime` into `HurwitzRec` (`ray_eq_r3`, `r3_ray_uncond`). (b) For
+    `θ² = −2`, `|disc| = 8 ≤ 9`, so `LFunction_one_of_natAbs_discr_le_nine` gives `π/(2√2)`. (c) The semion and
+    `E₇` matrices satisfy `S² = 1`, `(ST)³ = 1` by direct computation; TauCeti's `slLift` makes them a
+    representation, and `SL2Z_generators` with the `S`, `T` laws gives `χ(γτ) = ρ(γ)χ(τ)`. (d) Under `n ↦ −n − a`,
+    the theta term changes by `e(a·b/2) = −1` for odd `a·b`, so the sum is its own negative. (e) `φ(·, 0) ∈ M₂ = 0`.
+
+Done in Lean: items 1–13, named in STRUCTURES 1.139 (1–4), 1.140 (5–7), 1.89 (8), 1.141 (9–12), and the account
+S77-LADDERS §E (13).
 
