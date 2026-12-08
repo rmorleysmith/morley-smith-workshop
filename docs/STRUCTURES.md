@@ -5320,7 +5320,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: the topograph relation `Σ b² = s²/2 + (2/√3)s` is the hexagonal lattice's Pythagoras;
   the six units kill the linear terms exactly as the `ρ`-action kills odd moments in 1.156's Ratios.
 
-### 1.458 Hecke's dictionary proved for `Ψ₀` and `Ψ₀²` on `ℚ(ζ₁₂)`: `L(H²(E_i × E_ρ), s)` has a pole of order exactly two at `s = 2` with no named input (8 Dec 2026)
+### 1.166 Hecke's dictionary proved for `Ψ₀` and `Ψ₀²` on `ℚ(ζ₁₂)`: `L(H²(E_i × E_ρ), s)` has a pole of order exactly two at `s = 2` with no named input (8 Dec 2026)
 
 - **Status.** Lean, standard axioms, no named inputs. `TauTrack/HodgeRho/{IdealConeSum, PsiCrossCone,
   PsiCrossHecke}.lean` and `scripts/numerics/hrho_psi_cone.py`, on 1.163. Main names:
@@ -5353,7 +5353,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: the twelve roots of unity are the only thing between ideals and lattice points; the
   cone's harmonic weight `z₁^{2e}|z₂|^{2e}` is the infinity type, and its mean zero is the whole cancellation.
 
-### 1.459 `SixTermFar` proved by an exact rational cover with 85 boxes: Montgomery's theorem, the Epstein minimum at `ρ`, the maximum of `y⁶|Δ|` at `ρ` and Deligne's minimum `h_st(27a3) ≤ h_st(E)` with no named input (8 Dec 2026)
+### 1.167 `SixTermFar` proved by an exact rational cover with 85 boxes: Montgomery's theorem, the Epstein minimum at `ρ`, the maximum of `y⁶|Δ|` at `ρ` and Deligne's minimum `h_st(27a3) ≤ h_st(E)` with no named input (8 Dec 2026)
 
 - **Status.** Lean, standard axioms, no named inputs, no `decide`. `TauTrack/Szpiro/MontgomeryBoxes.lean` (docstrings of
   `MontgomeryLattice.lean` updated) and `scripts/numerics/szpiro_montgomery_boxes.py`, which builds the exact rational
