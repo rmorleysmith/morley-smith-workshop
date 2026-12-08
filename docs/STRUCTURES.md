@@ -5540,3 +5540,39 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     Ramanujan derivatives (quasimodular corrections at weights `3/2 + 2j`).
   - Fibre: the multiplicity `r₃(n)` of the shell `|k|² = n` is the only arithmetic input.
     Everything Gaussian factorises over shells.
+
+### 1.172 The Shimura lift unfolded with no hypotheses, and the `v`-integral in closed form by reverse Bessel polynomials: one sign of `j` drops out (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/ShimuraKohnen/LiftDominate.lean` (on 1.168) and
+  `TauTrack/ShimuraKohnen/HalfBessel.lean`; numerical witness `scripts/numerics/shk_vintegral.py` (mpmath, 30 digits,
+  largest relative error `5.8·10⁻¹⁰`, floats not asserted). Main names: `exists_norm_hMu0_le`, `absorb_le`,
+  `exists_norm_unfoldG_le`, `lintegral_strip_unfoldG_ne_top`, `twKerTerm_eq_circleIntegral`, `measurable_unfoldG`,
+  **`shkLift_eq_strip'`**; `jInt`, **`jInt_rec`**, `jInt_half`, `jInt_neg_half`, `psiInt`, **`psiInt_neg`**,
+  `psiInt_rec`, `besselTheta`, **`psiInt_closed`**, `lOp_iterate_besselTheta`, **`iteratedDeriv_psiInt_pos`**,
+  **`iteratedDeriv_psiInt_neg`**.
+- **Statement.**
+  - The domination of 1.168 proved: `‖h₀(τ)‖ ≤ A(v + v⁻¹)^{λ+1}e^{−πv/2}`, the `e^{−c/v}` factor absorbs the powers,
+    `‖G_z‖ ≤ K v² e^{−πv/4}` by a geometric series in `q = e^{−πy²/(8v)}`; `G_z` is measurable (a pointwise limit of
+    partial sums, each term continuous through Cauchy's integral for the `s^λ` coefficient) and `∫⁻_strip ‖G_z‖ < ∞`.
+    So `Φ(z) = y ∫_strip G_z` holds with no hypothesis beyond the weight (`shkLift_eq_strip'`).
+  - `J_ν(a, b) = ∫₀^∞ v^{ν−1}e^{−av−b/v} dv` satisfies `aJ_{ν+1} = νJ_ν + bJ_{ν−1}` (integration by parts) and
+    `J_{±½}` are `√(π/a)e^{−2√(ab)}`, `√(π/b)e^{−2√(ab)}` (Mellin); for `Ψ_ν(c, w) = ∫ v^{ν−1}e^{−π(w−2cv)²/v} dv`:
+    `Ψ(−c) = e^{−8πcw}Ψ(c)` and the closed form `Ψ_{m+½}(c, w) = θ_m(4πcw)/(2c(8πc²)^m)` with the reverse Bessel
+    polynomials `θ_{m+2} = (2m + 3)θ_{m+1} + X²θ_m`.
+  - `(d/dX − 2)^{m+1}θ_m = (−2)^{m+1}X^m`, hence for `c > 0`: `∂_w^{m+1}Ψ_{m+½}(c, w) = 0`, and
+    `∂_w^{m+1}Ψ_{m+½}(−c, w) = 2π(−2)^{m+1}(2πw)^m e^{−8πcw}`: only `j < 0` survives at `s^λ`, and the derivative is
+    taken last, on a closed form. This proves the hand observation recorded in 1.168.
+- **Classical link.** Watson, *Treatise* §3.71 `[memory]`: `K_{n+½}` in closed form and `K_{ν+1} = K_{ν−1} + (2ν/x)K_ν`,
+  here as `aJ_{ν+1} = νJ_ν + bJ_{ν−1}` with no Bessel function defined; Krall and Frink (1949), Grosswald, *Bessel
+  Polynomials* (1978) `[memory]`: the reverse Bessel polynomials; Shintani (1975), Niwa (1975) `[memory]`: the vanishing of
+  one sign of `j` is the archimedean step that leaves only the `χ₋₄`-twisted Dirichlet series. Our link: the
+  `v`-integral reached the Bessel closed forms through real-variable recurrences and the operator `d/dX − 2`. No
+  novelty is claimed.
+- **Open.** (5′) differentiation under the `v`-integral, `λ` times, with the `e^{−c/v}` absorption of `absorb_le`, and
+  the chain rule from the `s`-coefficient to `∂_w`; (4) the `u`-integral, picking `c(4j²)` by orthogonality after
+  swapping with the bounds above; (5) the exchange of `Σ_{n,j}` with `∫ dv/v²`; (6) the match
+  `Φ(z) = C_λ Σ_{n, J ≥ 1} χ₋₄(n)n^{λ−1}c(4J²)e(Jnz)`, `C_λ = −4i(2i)^λ` (by hand, not checked), with
+  `shimuraLift_eq` at `t = 4`, then holomorphy and cuspidality.
+- **Could parallel.** Fibre: the same closed forms `K_{m+½}` give the Fourier coefficients of the non-holomorphic
+  Eisenstein series `E(z, s)` at `s = m + 1` (`Zeros/BesselK`, `Zeros/EisensteinFourier`), so the `θ_m` recurrence
+  could serve both.

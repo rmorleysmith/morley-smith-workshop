@@ -9,7 +9,7 @@ to the S73 session with the owner's words.
 | Lane | Folder | Result | Commit | STRUCTURES |
 |---|---|---|---|---|
 | A, Fontaine–Laffaille rank two | `FontaineLaffaille/{PeriodCris, PeriodRankOne, RankTwo, RankTwoGalois}`, then `{RankTwoNonsplit…, RankTwoInertia, PeriodFrob, RankTwoBridge}` | the truncated crystalline period `O/p`, `ϖ = p^{1/p}`; `#Hom(M, A) = p²` for the rank-two extensions (wild period: `p`); `T*` exact; FLSplit's splitting made Galois-equivariant | `dd04cdc` | 1.148 |
-| B, Jacobi ↔ plus space | `ShimuraKohnen/{HeckePlus, ShimuraPlus, CohenEisenstein}` | Kohnen's `T(p²)` = Jacobi `T(p)`, the plus space Hecke-stable; the Shimura lift on coefficients, `c(tn²) = c(t)λ(n)` with `λ` a Hecke eigensystem of weight `2k − 2`; Cohen's numbers lift to `σ_{2k−3}` | `eb534a8` | 1.147 |
+| B, Jacobi ↔ plus space | `ShimuraKohnen/{HeckePlus, ShimuraPlus, CohenEisenstein}`, then `{…, LiftUnfold, LiftDominate, HalfBessel}` | Kohnen's `T(p²)` = Jacobi `T(p)`, the plus space Hecke-stable; the Shimura lift on coefficients, `c(tn²) = c(t)λ(n)` with `λ` a Hecke eigensystem of weight `2k − 2`; Cohen's numbers lift to `σ_{2k−3}` | `eb534a8`, `6a8e7fb`, `7e82e1b`, `486a38a`, `ae7310e`, `1c0d33b`, below | 1.147, 1.151, 1.160, 1.162, 1.164, 1.168, 1.172 |
 | C, Hodge `ρ`-twin | `HodgeRho/{EisensteinCM, EtaleRho, TateRho, FrobeniusRho, EisensteinHom}` | Hodge = Tate for `E_ρ × E_ρ` with the genuine Galois action (rank 3 over `ℚ`, 4 over `ℚ(√−3)`); genuine Frobenius; a TauCeti `CMAction` for `ℤ[ρ]` | `1f19e7c`, `eb534a8` | 1.145 |
 | D, BSD rank one | `BSDLadder/{Newform37Shells, Newform37, Rank37Integrals, Rank37Derivative, Rank37Clause}` | `newform37 : Newform 37 2` from theta series; `L′(f, 1) ≠ 0` by an exact series bound; analytic rank 1; BSD's rank clause for 37a1 given `Traces37` | `4255971` | 1.149 |
 | E, Szpiro (modelling) | `Szpiro/{Ratios, ModularDegree11, FaltingsHeight}`, then `{Montgomery, MontgomeryLattice, MontgomeryBoxes}` | Szpiro ratios of the ladder curves (`σ(11a1) = 5`, others 1); Silverman's formula for the Faltings height; Frey's height conjecture ⇒ Szpiro; Zagier's degree formula at 11 and Deligne's minimum at `j = 0`, under two named inputs | `3c1ccbe`, `e734e5a`, `97411ce` | 1.156, 1.159, 1.165, 1.167 |
@@ -59,8 +59,10 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   its `S`/`T` laws of type `ρ*`, the `s^{k−1}` coefficient as the kernel, and its `z`-laws. Then (1.164): decay of plus
   cusp forms, the invariant integrable pairing, and the lift `Φ` as a slash-invariant form of weight `2k − 2`. Then
   (1.168): the kernel at `s^λ` as a lattice sum, the termwise law for all `γ`, the unfolding `Φ(z) = y ∫_strip G_z`
-  given domination. Open: the domination, the `u`- and `v`-integrals (`K_{m+½}` in closed form), the match with
-  `shimuraLift_eq` at `t = 4`, hence holomorphy and cuspidality; then Waldspurger/Kohnen–Zagier.
+  given domination. Then (1.172): the domination proved, so `Φ(z) = y ∫_strip G_z` with no hypothesis; the `v`-integral
+  in closed form by reverse Bessel polynomials, and only `j < 0` survives at `s^λ`. Open: differentiation under the
+  `v`-integral, the `u`-integral picking `c(4j²)`, the exchange of sums, the match with `shimuraLift_eq` at `t = 4`,
+  hence holomorphy and cuspidality; then Waldspurger/Kohnen–Zagier.
 - C: done (1.152): `σ([α]_ζ) = [α]_{σζ}`; `End(E_ρ) = ℤ[ρ]` in characteristic 0; `E_i × E_ρ` and the `ℚ(ζ₁₂)`
   table, given `ContinuesToTwo crossFunC`. Then (1.157): convergence and no zeros on `Re s > 2`, the `L`-identity,
   the input shrunk to `HeckeCancelling` for one character `Ψ₀` of `ℚ(ζ₁₂)`, `End(E_i) = ℤ[i]`, `Hom(E_i, E_ρ) = 0`.
