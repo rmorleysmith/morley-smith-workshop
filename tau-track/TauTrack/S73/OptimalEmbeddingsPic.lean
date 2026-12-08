@@ -1,6 +1,7 @@
 import Mathlib.RingTheory.FractionalIdeal.Operations
 import Mathlib.Algebra.Group.Submonoid.Units
 import Mathlib.GroupTheory.GroupAction.Quotient
+import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
 
 /-!
 # The class group acting on optimal embeddings (S73 route B, steps B3–B4)
@@ -552,5 +553,156 @@ theorem smul_mk_eq_self_iff (φ : Emb R K 𝒪)
     exact spanUnit_smul y hy _
 
 end Action
+
+section Reduction
+
+/-! ## Reduction of an intertwiner (the generic half of B5)
+
+Let `ε ∈ 𝒪` intertwine two optimal embeddings, `ψ = εφε⁻¹`, and let `R` be a Dedekind domain.
+Put `𝔞 = φ⁻¹(𝒪ε)` and `J = 𝒪εφ(𝔞⁻¹)`. Then `J ⊇ 𝒪`, `J ∩ φ(K) = φ(R)`, and `J` is a right
+`φ(R)`-module. With class number one, `J = 𝒪γ`, the embedding `γφγ⁻¹` is optimal, and
+`ψ = [𝔞](γφγ⁻¹)`. So every optimal `ψ` is in the `Pic`-orbit of an embedding `γφγ⁻¹` with
+`γ⁻¹ ∈ 𝒪`. Whether `γ` can be taken in `𝒪ˣ` is a local question at the primes dividing `nrd(γ⁻¹)`
+(`S73/HurwitzOrbits.lean` settles it for the Hurwitz order).
+-/
+
+variable {R K B : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
+  [IsFractionRing R K] [Ring B] [Nontrivial B] {𝒪 : Subalgebra ℤ B} {φ ψ : K →+* B}
+
+/-- `φ⁻¹(𝒪ε)` as an `R`-submodule of `K`. -/
+def preSub (hφ : IsOptimal R 𝒪 φ) (ε : B) : Submodule R K where
+  carrier := {y | φ y ∈ om 𝒪 * span ℤ {ε}}
+  add_mem' {a b} ha hb := by
+    simp only [Set.mem_ofPred_eq, map_add] at ha hb ⊢
+    exact add_mem ha hb
+  zero_mem' := by simp
+  smul_mem' r y hy := by
+    simp only [Set.mem_ofPred_eq, Algebra.smul_def, map_mul] at hy ⊢
+    have hr : φ (algebraMap R K r) ∈ om 𝒪 :=
+      (hφ _).mpr ((FractionalIdeal.mem_one_iff R⁰).mpr ⟨r, rfl⟩)
+    have h := Submodule.mul_mem_mul hr hy
+    rwa [← mul_assoc, om_mul_om] at h
+
+theorem mem_preSub (hφ : IsOptimal R 𝒪 φ) {ε : B} {y : K} :
+    y ∈ preSub hφ ε ↔ φ y ∈ om 𝒪 * span ℤ {ε} := Iff.rfl
+
+theorem isFractional_preSub (hφ : IsOptimal R 𝒪 φ) {ε : B} (hε : ε ∈ 𝒪) :
+    IsFractional R⁰ (preSub hφ ε) := by
+  refine ⟨1, Submonoid.one_mem _, fun y hy => ?_⟩
+  rw [one_smul]
+  obtain ⟨o, ho, hoy⟩ := mem_om_mul_span.mp ((mem_preSub hφ).mp hy)
+  have : φ y ∈ 𝒪 := hoy ▸ 𝒪.mul_mem ho hε
+  obtain ⟨r, hr⟩ := (FractionalIdeal.mem_one_iff R⁰).mp ((hφ y).mp this)
+  exact ⟨r, hr⟩
+
+/-- **`φ⁻¹(𝒪ε)` as an invertible fractional ideal.** -/
+noncomputable def preIdeal (hφ : IsOptimal R 𝒪 φ) {ε : B} (hε : ε ∈ 𝒪) {z : K} (hz0 : z ≠ 0)
+    (hz : φ z ∈ om 𝒪 * span ℤ {ε}) : (FractionalIdeal R⁰ K)ˣ :=
+  Units.mk0 ⟨preSub hφ ε, isFractional_preSub hφ hε⟩ (by
+    intro h
+    have hm : z ∈ (0 : FractionalIdeal R⁰ K) := by
+      rw [← h]
+      exact hz
+    exact hz0 ((FractionalIdeal.mem_zero_iff R⁰).mp hm))
+
+theorem mem_preIdeal (hφ : IsOptimal R 𝒪 φ) {ε : B} (hε : ε ∈ 𝒪) {z : K} (hz0 : z ≠ 0)
+    (hz : φ z ∈ om 𝒪 * span ℤ {ε}) {y : K} :
+    y ∈ ((preIdeal hφ hε hz0 hz : (FractionalIdeal R⁰ K)ˣ) : FractionalIdeal R⁰ K) ↔
+      φ y ∈ om 𝒪 * span ℤ {ε} := Iff.rfl
+
+/-- `𝒪ε·φ(R) = 𝒪ε` when `ψ = εφε⁻¹` is optimal. -/
+theorem om_mul_span_mul_imI_one (hψ : IsOptimal R 𝒪 ψ) {ε : Bˣ} (hψε : ψ = conj ε φ) :
+    om 𝒪 * span ℤ {(ε : B)} * imI φ (1 : FractionalIdeal R⁰ K) = om 𝒪 * span ℤ {(ε : B)} := by
+  rw [mul_assoc, span_mul_imI, ← hψε, ← mul_assoc, om_mul_imI_one hψ]
+
+/-- **The reduction (generic B5).** If `ε ∈ 𝒪` intertwines optimal `φ` and `ψ = εφε⁻¹`, and some
+`z ≠ 0` has `φ(z) ∈ 𝒪ε`, there are an invertible `𝔞` and a unit `γ` with `γ⁻¹ ∈ 𝒪`,
+`𝒪γ ∩ φ(K) = φ(R)`, `𝒪γ·φ(R) ⊆ 𝒪γ`, `γφγ⁻¹` optimal, and `ψ = [𝔞](γφγ⁻¹)`. -/
+theorem exists_reduce (h1 : ClassNumberOne 𝒪) (hφ : IsOptimal R 𝒪 φ) (hψ : IsOptimal R 𝒪 ψ)
+    (ε : Bˣ) (hε : (ε : B) ∈ 𝒪) (hψε : ψ = conj ε φ) {z : K} (hz0 : z ≠ 0)
+    (hz : φ z ∈ om 𝒪 * span ℤ {(ε : B)}) :
+    ∃ (I : (FractionalIdeal R⁰ K)ˣ) (γ : Bˣ), ((γ⁻¹ : Bˣ) : B) ∈ 𝒪 ∧
+      (∀ y : K, φ y ∈ om 𝒪 * span ℤ {(γ : B)} ↔ y ∈ (1 : FractionalIdeal R⁰ K)) ∧
+      om 𝒪 * span ℤ {(γ : B)} * imI φ (1 : FractionalIdeal R⁰ K) = om 𝒪 * span ℤ {(γ : B)} ∧
+      IsOptimal R 𝒪 (conj γ φ) ∧ Acts 𝒪 I (conj γ φ) ψ := by
+  set S := om 𝒪 * span ℤ {(ε : B)} with hS
+  set I := preIdeal hφ hε hz0 hz with hI
+  have hSO : S ≤ om 𝒪 := by
+    intro x hx
+    obtain ⟨o, ho, rfl⟩ := mem_om_mul_span.mp hx
+    exact 𝒪.mul_mem ho hε
+  have hSr := om_mul_span_mul_imI_one (R := R) hψ hψε
+  have hIS : imU φ I ≤ S := by
+    intro x hx
+    obtain ⟨y, hy, rfl⟩ := mem_imU.mp hx
+    exact hy
+  have hOS : om 𝒪 * S = S := by rw [hS, om_mul_om_mul]
+  set J := S * imU φ I⁻¹ with hJ
+  have hJI : J * imU φ I = S := by
+    rw [hJ, mul_assoc, ← imU_mul, inv_mul_cancel]
+    exact hSr
+  have hJr : J * imI φ (1 : FractionalIdeal R⁰ K) = J := by
+    rw [hJ, mul_assoc, imU, ← imI_mul, mul_one]
+  have hOJ : om 𝒪 ≤ J := by
+    calc om 𝒪 = om 𝒪 * imU φ (I * I⁻¹) := by rw [mul_inv_cancel, om_mul_imU_one hφ]
+      _ = om 𝒪 * imU φ I * imU φ I⁻¹ := by rw [imU_mul, mul_assoc]
+      _ ≤ om 𝒪 * S * imU φ I⁻¹ := by gcongr
+      _ = J := by rw [hOS]
+  have hJl : om 𝒪 * J ≤ J := by rw [hJ, ← mul_assoc, hOS]
+  have hcap : ∀ y : K, φ y ∈ J ↔ y ∈ (1 : FractionalIdeal R⁰ K) := by
+    intro y
+    constructor
+    · intro hy
+      apply mem_one_of_mul_mem I
+      intro a ha
+      have h := Submodule.mul_mem_mul hy (apply_mem_imU (φ := φ) ha)
+      rw [hJI, ← map_mul, mul_comm] at h
+      exact h
+    · intro hy
+      exact hOJ ((hφ y).mpr hy)
+  have hz' : z ∈ (I : FractionalIdeal R⁰ K) := hz
+  obtain ⟨γ, hγ⟩ := h1 J hJl (by
+      intro hbot
+      have h1J : (1 : B) ∈ J := hOJ 𝒪.one_mem
+      rw [hbot, Submodule.mem_bot] at h1J
+      exact one_ne_zero h1J)
+    (unitOf φ z hz0) (by
+      intro x hx
+      have h := Submodule.mul_mem_mul hx (apply_mem_imU (φ := φ) hz')
+      rw [hJI] at h
+      exact hSO h)
+  have h1γ : (1 : B) ∈ om 𝒪 * span ℤ {(γ : B)} := hγ ▸ hOJ 𝒪.one_mem
+  obtain ⟨o₁, ho₁, ho₁γ⟩ := mem_om_mul_span.mp h1γ
+  have hγinv : ((γ⁻¹ : Bˣ) : B) = o₁ := by
+    rw [← one_mul ((γ⁻¹ : Bˣ) : B), ← ho₁γ, mul_assoc, Units.mul_inv, mul_one]
+  refine ⟨I, γ, hγinv ▸ ho₁, fun y => hγ ▸ hcap y, hγ ▸ hJr, ?_, ?_⟩
+  · intro x
+    constructor
+    · intro hx
+      rw [← hcap, hγ, mem_om_mul_span]
+      refine ⟨o₁ * (γ * φ x * ↑γ⁻¹), 𝒪.mul_mem ho₁ hx, ?_⟩
+      rw [← hγinv, mul_assoc, mul_assoc, Units.inv_mul, mul_one, ← mul_assoc, Units.inv_mul,
+        one_mul]
+    · intro hx
+      have h := Submodule.mul_mem_mul (self_mem_om_mul_span 𝒪 (γ : B)) (apply_mem_imI φ hx)
+      rw [← hγ, hJr, hγ, mem_om_mul_span] at h
+      obtain ⟨o, ho, hoγ⟩ := h
+      show (γ : B) * φ x * ↑γ⁻¹ ∈ 𝒪
+      rw [← hoγ, mul_assoc, Units.mul_inv, mul_one]
+      exact ho
+  · refine ⟨ε * γ⁻¹, ?_, ?_⟩
+    · have hγγ : span ℤ {(γ : B)} * span ℤ {((γ⁻¹ : Bˣ) : B)} = 1 := by
+        rw [Submodule.span_mul_span, Set.singleton_mul_singleton, Units.mul_inv,
+          ← Submodule.one_eq_span]
+      calc om 𝒪 * imU (conj γ φ) I
+          = om 𝒪 * imU (conj γ φ) I * span ℤ {(γ : B)} * span ℤ {((γ⁻¹ : Bˣ) : B)} := by
+            rw [mul_assoc (om 𝒪 * imU (conj γ φ) I), hγγ, mul_one]
+        _ = om 𝒪 * span ℤ {(γ : B)} * imU φ I * span ℤ {((γ⁻¹ : Bˣ) : B)} := by
+            rw [mul_assoc (om 𝒪) (imU (conj γ φ) I), ← span_mul_imU, ← mul_assoc]
+        _ = S * span ℤ {((γ⁻¹ : Bˣ) : B)} := by rw [← hγ, hJI]
+        _ = om 𝒪 * span ℤ {((ε * γ⁻¹ : Bˣ) : B)} := by rw [hS, mul_span_mul_span, Units.val_mul]
+    · rw [← conj_mul, mul_assoc, inv_mul_cancel, mul_one, hψε]
+
+end Reduction
 
 end TauTrack.S73.OptimalEmbeddingsPic
