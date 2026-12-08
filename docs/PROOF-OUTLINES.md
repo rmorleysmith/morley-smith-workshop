@@ -10906,8 +10906,10 @@ Done in Lean: 1–7. Step 8 is an argument recorded for the next stage.
 
 ## S73 route B: the class group on optimal embeddings into the Hurwitz order (8 Dec 2026)
 
-S73/{OptimalEmbeddingsPic, QuaternionOrders, HurwitzClassOne, HurwitzOrbits, HurwitzOrbitsQuadratic}; STRUCTURES
-1.209–1.210; S73-PLAN §23. Goal: `Pic(O_D)` has `1 − (D/2)` orbits on optimal embeddings `O_D → 𝒪` modulo `𝒪ˣ`.
+S73/{OptimalEmbeddingsPic, QuaternionOrders, HurwitzClassOne, HurwitzOrbits, HurwitzOrbitsQuadratic,
+OptimalEmbeddingsCount, HurwitzCount, HurwitzEichler, HurwitzGauss}; STRUCTURES 1.209–1.210, 1.212, 1.215–1.216;
+S73-PLAN §23. Goal: `Pic(O_D)` has `1 − (D/2)` orbits on optimal embeddings `O_D → 𝒪` modulo `𝒪ˣ`, and from it
+Gauss's `r₃(n) = 12(H(4n) − 2H(n))`.
 
 1. **Lemma L.** For invertible `𝔞`: if `x ∈ 𝒪φ(𝔞) ∩ φ(K)`, then `xφ(𝔞⁻¹) ⊆ 𝒪 ∩ φ(K) = φ(R)`, so `x ∈ φ(𝔞)`.
 2. **The action.** With class number one, `𝒪φ(𝔞) = 𝒪α`, and `[𝔞]φ = αφα⁻¹` is optimal by L. `α` is unique up to
@@ -10931,5 +10933,18 @@ S73/{OptimalEmbeddingsPic, QuaternionOrders, HurwitzClassOne, HurwitzOrbits, Hur
 12. **`O_D`.** `ω = (D + √D)/2` has trace `D`. For `D = 4d` with `d ≡ 2, 3 (mod 4)`, `√d` or `1 + √d` has norm
     `≡ 2 (mod 4)`. `O_D` is Dedekind (the ring of integers when `D` is fundamental), and `[O_D : mO_D] = m²`.
     Hence `#orbits = 1 − χ₈(D)`.
+13. **Orbit–stabiliser.** `𝒪ˣ` acts on `Emb` by conjugation, with stabiliser `φ(O_Dˣ)` (the centraliser), and
+    `|𝒪ˣ| = 24`. So `#Emb · w = #(Emb/𝒪ˣ) · 24`.
+14. **Class number.** Every class has the principal ideals as stabiliser (freeness, 3), so
+    `#(Emb/𝒪ˣ) = #orbits · h(D)`, and `h(D)` counts primitive reduced forms (Tau Ceti).
+15. **Hurwitz class number.** For `D = −n` fundamental, `H(n) = 2h/w`: in `H(n) = Σ_{g² ∣ n} 2h(−n/g²)/w`, a
+    reduced form of discriminant `−n/g²` makes `−n/g²` a discriminant, so `g = 1`. With 12–14:
+    `#Emb = 24(1 − χ₈(D))h/w = 12(1 − χ₈(D))H(|D|)`.
+16. **Integer points.** `𝒪` is a finite `ℤ`-module, so `φ⁻¹(𝒪)` is integral and lies in `O_D`; every embedding
+    of the maximal order is optimal. A root `q` of `X² − DX + (D² − D)/4` gives `√D ↦ 2q − D`. So
+    `φ ↦ φ(ω)` identifies `Emb` with B1's integer points, and `#Emb = r₃(n)` for `D = −4n` and for `D = −n`.
+17. **Gauss.** For squarefree `n` with `r₃(n) ≠ 0`: `r₃(n) = 12H(4n)` (`n ≡ 1, 2 mod 4`, `χ₈ = 0`) and
+    `r₃(n) = 24H(n)` (`n ≡ 3 mod 8`, `χ₈ = −1`). S73's reduction (`gauss_of_squarefree_classical`) then gives
+    `r₃(n) = 12(H(4n) − 2H(n))` for all `n`, given Legendre's existence statement.
 
-Done in Lean: 1–12.
+Done in Lean: 1–17. Open: B0, Legendre's existence statement (S73-PLAN §23.4 routes).

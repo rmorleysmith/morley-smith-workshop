@@ -7494,3 +7494,74 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   recovering `D = −4`, then `−7`, `−8`; the all-`D` Weil-representation intertwining after a check-in.
 - **Could parallel.** The coefficient functional on `J^cusp_{k,1}` for other `k`, and Hecke equivariance of
   `N ↦ P_N`; the Siegel side (Maass lift of `P_N`, S66's `φ₁₀,₁ ↦ χ₁₀`).
+
+### 1.215 Eichler's formula for the Hurwitz order: `#Emb(O_D, 𝒪) = 12(1 − χ₈(D))H(|D|)` for `D < 0` fundamental, from the orbit count at `2`, orbit–stabiliser, and the class group as the quotient by the stabiliser of the ideal action (8 Dec 2026)
+
+- **Status.** Lean, standard axioms. S73 route B, B6–B7 (S73-PLAN §23.5). Commits `24a28f9` (B6), `557aa21` (B7).
+  - Files: `TauTrack/S73/{OptimalEmbeddingsCount, HurwitzCount, HurwitzEichler}.lean`.
+  - Main names, generic: `card_mul_eq_of_card_stabilizer`, `card_eq_of_stabilizer_eq`, `unitsMulAction`,
+    `embClassEquiv`, `mem_stabilizer_iff_commute`, `stabilizer_eq_principal`, **`card_embClass_eq`**.
+  - Main names, Hurwitz: **`card_units`** (`24`), `finite_emb`, `card_stabilizer`, **`card_emb_mul_w`**,
+    `card_classGroup`, **`hurwitzClassNumber_of_fundamental`**, `card_embClass`, **`card_emb_eq`**,
+    `card_emb_eq_of_split`.
+  - Named input: `card_emb_eq` takes one optimal embedding `φ`. For `D ≡ 1 (mod 8)` there is none, and
+    `card_emb_eq_of_split` covers that case. For the other `D` existence is B0 (1.216).
+- **Statement.**
+  - *Generic counting.* For a ring `B`, an order `𝒪` with principal images (1.209) and `R` a domain with fraction
+    field `K`: `𝒪ˣ` acts on `Emb(R, 𝒪)` with orbits `Emb/𝒪ˣ`, fixing `φ` exactly on the centraliser of `φ(K)`.
+    If that centraliser is `φ(K)` for every `φ`, the stabiliser of every class under the ideal action is the group
+    of principal ideals, so `#(Emb/𝒪ˣ) = #(Pic-orbits) · #ClassGroup(R)`.
+  - *Hurwitz.* `|𝒪ˣ| = 24`, the stabiliser of `φ` in `𝒪ˣ` is `φ(O_Dˣ)` of order `w = 6, 4, 2`, and
+    `#Pic(O_D)` is the number `h(D)` of primitive reduced forms (Tau Ceti). With 1.210:
+    `#Emb · w = (1 − χ₈(D)) · h(D) · 24`. For `−n` fundamental, `H(n) = 2h/w`, since the terms `g > 1` of
+    `H(n) = Σ_{g² ∣ n} 2h(−n/g²)/w(−n/g²)` have `−n/g²` not a discriminant. So
+    `#Emb(O_D, 𝒪) = 12(1 − χ₈(D))H(|D|)`.
+- **Classical link.** Eichler's trace formula for optimal embeddings, in the definite case of class number one:
+  `Σ_{I} #Emb(O_D, O_r(I))/|O_r(I)ˣ| = h(D) · Π_{p | disc} (1 − (D/p))` (Eichler 1955, *Zur Zahlentheorie der
+  Quaternionen-Algebren*; Vignéras 1980, Ch. III Thm 5.11 `[memory]`). With one class and `disc = 2` this is
+  `#Emb/24 = h(D)(1 − (D/2))/w`. The Hurwitz case is Venkov's quaternionic route to Gauss (Venkov 1929).
+
+  Our links reaching it: the local factor `1 − (D/2)` comes from the global char-2 lemma and the orientation
+  modulo `π` (1.210, 1.212), not from local embedding theory. The class group is reached as the quotient by the
+  stabiliser of our generic ideal action, and `h(D)` through Tau Ceti's form–ideal bijection. No novelty is
+  claimed.
+- **Open.** The pairs `(I, φ)` version for orders of class number `> 1` (lane D at `37`, S73-PLAN §23.4), and the
+  odd ramified primes (1.212 Open).
+- **Could parallel.** Fibre: orbit–stabiliser twice, once for `𝒪ˣ` (giving `w`) and once for the ideals (giving
+  `h`). The `24 = |𝒪ˣ|` and the `w` of `O_D` cancel into the `12` and the `1/w` weights of the Hurwitz class
+  number.
+
+### 1.216 Optimal embeddings into the Hurwitz order are integer points, and Gauss's `r₃(n) = 12(H(4n) − 2H(n))` follows from Legendre's existence statement (8 Dec 2026)
+
+- **Status.** Lean, standard axioms. S73 route B, B8 (S73-PLAN §23.5). Commit `d4ab244`.
+  - File: `TauTrack/S73/HurwitzGauss.lean`.
+  - Main names: `fg_hurwitz`, `isIntegral_of_mem`, `two_root_mul_self`, `embOfRoot`, `embOfRoot_generator`,
+    **`isOptimal_of_fundamental`**, `mem_embSet_of_map`, **`card_emb_eq_ncard`**, `r3_eq_of_four_mul`,
+    `r3_eq_of_mod_eight_three`, **`gauss_of_legendre`**, `legendre_lt_twelve`.
+  - Named input of `gauss_of_legendre`: `hL : ∀ n, Squarefree n → n % 8 ≠ 7 → r₃(n) ≠ 0`. This is Legendre's
+    existence statement for squarefree `n`. It is true, free of the count, and witnessed below `12`
+    (`legendre_lt_twelve`, `decide +kernel`).
+- **Statement.**
+  - *Integrality.* `𝒪 = ℤ⟨1, i, j, ζ⟩` is a finite `ℤ`-module, so its elements are integral. For `D`
+    fundamental, `O_D` is the integral closure of `ℤ` in `ℚ(√D)`. So every ring map `φ : ℚ(√D) → ℍ` with
+    `φ(ω) ∈ 𝒪` is optimal.
+  - *Roots.* A root `q` of `X² − DX + (D² − D)/4` has trace `D` and norm `(D² − D)/4`. Then `(2q − D)² = D`,
+    and `√D ↦ 2q − D` defines `φ` with `φ(ω) = q`. So `φ ↦ φ(ω)` in coordinates is a bijection from
+    `Emb(O_D, 𝒪)` onto B1's integer points (`embSet hurB D`).
+  - *Gauss.* For squarefree `n` with `r₃(n) ≠ 0`, 1.215 and B1 give `r₃(n) = 12H(4n)` for `n ≡ 1, 2 (mod 4)`
+    (`D = −4n`, `χ₈ = 0`) and `r₃(n) = 24H(n)` for `n ≡ 3 (mod 8)` (`D = −n`, `χ₈ = −1`). S73's reduction then
+    gives `r₃(n) = 12(H(4n) − 2H(n))` for every `n`.
+- **Classical link.** Gauss's three-squares formula (*Disquisitiones* 1801, art. 291–292): the number of
+  primitive representations of `n` by `x² + y² + z²` is `12h(−4n)` or `24h(−n)` according to `n` modulo `8`
+  `[memory]`. Legendre (1798) proved the existence half: `n` is a sum of three squares unless `n = 4^a(8b + 7)`.
+  The quaternionic proof through embeddings into the Hurwitz order is Venkov's (1929); Eichler (1955) placed it
+  in the theory of optimal embeddings.
+
+  Our links reaching it: the route is S73's own, through the generic `Pic` action (1.209), the orbit count at
+  `2` (1.210, 1.212), the class-group count (1.215), and the coordinate bijection here. Only Legendre's
+  existence remains as an input. No novelty is claimed.
+- **Open.** B0: Legendre's existence statement for squarefree `n ≢ 7 (mod 8)`, by Ankeny (Dirichlet plus
+  Minkowski) or by Davenport–Cassels with Tau Ceti's Hasse–Minkowski (S73-PLAN §23.4).
+- **Could parallel.** Fibre: integer points on a quadric correspond to ring maps. The same bijection works for
+  any order that is a finite `ℤ`-module, and the count of points on `X² − DX + (D² − D)/4 = 0` becomes a count of
+  embeddings. The Gross lattice and `r_Q(n)` for the ternary form of an order are the same computation.

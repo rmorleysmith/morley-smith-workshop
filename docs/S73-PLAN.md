@@ -5775,3 +5775,44 @@ in beside `Emb`, `EmbClass` and `picMulAction` without renaming them.
 Both are classical. (ii) uses TauCeti's statement as given. I recommend (ii) if TauCeti's
 completion API makes the `2`-adic step cheap, and (i) otherwise. I will measure that before
 committing to either.
+
+### 23.5 B6–B8 (done, 8 Dec 2026)
+
+**B6, orbit–stabiliser** (`24a28f9`).
+- Generic, in `S73/OptimalEmbeddingsCount.lean`: `𝒪ˣ` acts on `Emb(R, 𝒪)` by conjugation, its orbits are
+  `EmbClass` (`embClassEquiv`), and `u` fixes `φ` exactly when it commutes with `φ(K)`.
+- Group theory: `card_mul_eq_of_card_stabilizer` (`#X · w = #orbits · #G` for constant stabiliser size) and
+  `card_eq_of_stabilizer_eq` (`#X = #orbits · [G : P]` for one stabiliser `P`).
+- Hurwitz, in `S73/HurwitzCount.lean`: `card_units` (`|𝒪ˣ| = 24`, by coordinates and `decide`), `finite_emb`,
+  `card_stabilizer` (`φ(O_Dˣ)`, from `centraliser_quadratic`), **`card_emb_mul_w`**:
+  `#Emb(O_D, 𝒪) · w = #(Emb/𝒪ˣ) · 24` with `w = 6, 4, 2`.
+
+**B7, the class number** (`557aa21`).
+- Generic: `stabilizer_eq_principal` (the stabiliser of every class is the principal ideals, by freeness) and
+  **`card_embClass_eq`**: `#(Emb/𝒪ˣ) = #(Pic-orbits) · #ClassGroup(R)` (Mathlib's `ClassGroup.equiv`).
+- Hurwitz, in `S73/HurwitzEichler.lean`:
+  - `card_classGroup`: `#Pic(O_D)` is the number of primitive reduced forms (Tau Ceti's `nat_card_pic`);
+  - `hurwitzClassNumber_of_fundamental`: for `−n` fundamental only the term `g = 1` of Tau Ceti's
+    `H(n) = Σ_{g² ∣ n} 2h(−n/g²)/w(−n/g²)` survives, since `−n/g²` is not a discriminant for `g > 1`
+    (`IsFundamentalDiscr.eq_one_of_eq_sq_mul`);
+  - **`card_emb_eq`**: given one optimal embedding, `#Emb(O_D, 𝒪) = 12(1 − χ₈(D))H(|D|)`, from B5, B6 and the two
+    lines above; `card_emb_eq_of_split` covers `D ≡ 1 (mod 8)`, where both sides vanish.
+
+**B8, the bridge to `r₃`** (`d4ab244`), in `S73/HurwitzGauss.lean`.
+- `fg_hurwitz`, `isIntegral_of_mem`: `𝒪` is spanned by `1, i, j, ζ`, so its elements are integral over `ℤ`.
+- **`isOptimal_of_fundamental`**: for `D` fundamental, every ring map `ℚ(√D) → ℍ` with `φ(ω) ∈ 𝒪` is optimal:
+  `φ⁻¹(𝒪)` is integral, and `O_D` is the integral closure (Tau Ceti's `toSubalgebra_eq_integralClosure_iff`).
+- `embOfRoot`: a root `q` of `X² − DX + (D² − D)/4` gives `√D ↦ 2q − D` (`two_root_mul_self`) and `ω ↦ q`.
+- **`card_emb_eq_ncard`**: `φ ↦ φ(ω)` in coordinates is a bijection `Emb(O_D, 𝒪) ≃ embSet hurB D`, B1's set.
+- `r3_eq_of_four_mul` (`r₃(n) = 12H(4n)`, `n ≡ 1, 2 mod 4`) and `r3_eq_of_mod_eight_three` (`r₃(n) = 24H(n)`,
+  `n ≡ 3 mod 8`), for squarefree `n` with `r₃(n) ≠ 0`: `χ₈(−4n) = 0`, `χ₈(−n) = −1`.
+- **`gauss_of_legendre`**: `r₃(n) = 12(H(4n) − 2H(n))` for every `n`, given
+  `hL : ∀ n, Squarefree n → n % 8 ≠ 7 → r₃(n) ≠ 0`. This discharges `h12` and `h3` of
+  `gauss_of_squarefree_classical`.
+  - `hL` is Legendre's existence statement (Legendre 1798; Gauss 1801, art. 291). It is true, it is free of the
+    count, and it is witnessed below `12` by `legendre_lt_twelve` (`decide +kernel`).
+
+All declarations use standard axioms only.
+
+**What is left for Gauss: B0**, discharging `hL`. The routes are those of §23.4. A nonempty `Emb` is the same as
+`r₃(n) ≠ 0` (`card_emb_eq_ncard`), so B0 is exactly the existence half of Legendre's theorem for squarefree `n`.
