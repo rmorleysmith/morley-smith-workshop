@@ -6129,3 +6129,62 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   not split completely in `ℚ(ζ₅, 5^{1/5})`. The descent has the shape of S56's 3-isogeny descent for `Ш(27a3)[3]`
   (`S56/Sha27Three*`): a `μ_ℓ` kernel on one side, a constant kernel on the other, and Minkowski for the strict
   group. There `ℓ = 3`, with cube roots; here `ℓ` is the Eisenstein prime 5 of level 11.
+
+### 1.187 `L(ΔE₆ ⊗ χ₋₄, 9) > 0` with no Hecke or Deligne bound; the Shintani–Kohnen lift is adjoint to `Φ*` on the fundamental domain; Kohnen–Zagier at `D = −4` from the holomorphy of `Φ*f` and one Fourier coefficient (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (89 theorems rechecked by the main session).
+  - Files: `TauTrack/ShimuraKohnen/{CentralNonvanishing, LiftAdjoint}.lean` and
+    `scripts/numerics/shk_adjoint_constant.py`.
+  - Main names: `dE6_eq_LD`, `norm_dE6_le`, `Gint_eight`, **`L_deltaE6_chiNeg4_nine_pos`**,
+    `L_deltaE6_chiNeg4_nine_ne_zero`, `majK_le`, `tsum_gauss3_le`, `kerC_le`, `exists_norm_cuspForm_le_exp`,
+    `continuous_twKer_prod`, `adjMu`, **`lift_adjoint`**, `exists_hMu_eq_smul_hTen`, `shkLift_hTen_eq`,
+    **`kohnenZagierMinusFour_of_adjoint`**.
+  - The last theorem is conditional. It takes two hypotheses, both open, with no witness yet:
+    - (H) some `G ∈ S⁺_{19/2}` has components `adjMu 9 0 ΔE₆` and `adjMu 9 1 ΔE₆`; this is the holomorphy of
+      `Φ*f`;
+    - (D) `c_G(4) = 2⁹·8!/π⁹ · L(ΔE₆ ⊗ χ₋₄, 9)`.
+
+    Neither contains the conclusion, and both are classically true. The numerical check below supports their
+    joint consistency. `KohnenZagierMinusFour` (1.183) is used nowhere as a hypothesis.
+- **Statement.**
+  - *Central value.* `E₄`, `E₆` to `q⁷⁵` (checked against `σ` by `decide +kernel`), `E₄³ − E₆² = 1728Δ`, hence
+    Ramanujan's `τ(n)` for `n ≤ 75` and the coefficients of `ΔE₆` by exact convolution. In the smoothed series of
+    1.183 at the centre, the `j = 1` term is at least 666, the terms `3 ≤ j ≤ 75` total at most 413 (exact `ℚ`),
+    and the tail is at most 1. So `L(ΔE₆ ⊗ χ₋₄, 9)` is real and positive.
+  - *Adjointness.* The theta kernel is bounded on `𝒟 × {Im τ ≥ ½}` by a polynomial in `Im z`, and level-one cusp
+    forms decay like `e^{−2πy}`. By Fubini on `𝒟ᵒ × 𝒟ᵒ`:
+    `∫_𝒟 Φh · f̄ · y^{2λ} = ∫_𝒟 Σ_μ h_μ · conj((Φ*f)_μ) · v^{λ+½}`, where
+    `(Φ*f)_μ(τ) = ∫_𝒟 √v K_μ(τ, z) f(z) y^{2λ} dμ`.
+  - *Kohnen–Zagier, conditional.* `S⁺_{19/2} = ℂh` componentwise and `Φh = −4096·ΔE₆` (1.178), so (H) and (D)
+    give `c(4)²/⟨h, h⟩ = (8!/π⁹)·2¹⁷·L(ΔE₆ ⊗ χ₋₄, 9)/⟨ΔE₆, ΔE₆⟩`.
+- **Not in Lean.** Stage (d), the unfolding that computes the `e(τ)` coefficient of `(Φ*f)₀` as
+  `b·e^{−2πv}`, `b = 2⁹·8!/π⁹·L(f ⊗ χ₋₄, 9)`, is done by hand. The steps:
+  - the `u`-integral keeps discriminant 16;
+  - the four classes `[0, 4, c]` carry `χ₋₄(c)`, and `Σ_c χ₋₄(c)e(−nc/4) = −2iχ₋₄(n)`;
+  - the Gaussian cancels `√v`;
+  - the Mellin contour turns through `i⁹`.
+
+  Only three seed lemmas of it are in Lean. `shk_adjoint_constant.py` checks that `(b/c(4))·∫_𝒟(|h₀|² + |h₁|²)
+  v^{19/2}` equals `−4096⟨f, f⟩` to `1 + 10⁻¹⁴`. (H) is not in Lean.
+- **Classical link.**
+  - Ramanujan's table of `τ` (1916) and `E₄³ − E₆² = 1728Δ`.
+  - The adjointness of the Shintani lift: Shintani (1975), Kohnen (1985) `[memory]`.
+  - Kohnen and Zagier (1981) §II: `Φ*f = βh`, with `β` read off by unfolding `[memory]`.
+  - Waldspurger's theorem, of which this is the level-one, `D = −4` instance.
+
+  Our links reaching classical results: TauCeti's `q`-expansions with exact convolution, for the `τ` table;
+  the corpus's exact-`ℚ` tail technique (`finBoundQ`, as for 37a1's `L′`), for positivity; the corpus kernel
+  majorant (`majK`, `norm_twKer_le`) made uniform on `𝒟`, for adjointness. No novelty is claimed. Absence of a
+  `τ(n)` table and of Poincaré series was checked on 8 Dec, by grep for `τ(5)`, `τ(7)` and `τ(11)` across Mathlib,
+  TauCeti, the corpus and morley-smith-formal; TauCeti `NumberTheory/ModularForms` was listed (60 entries).
+- **Open.**
+  - (d1) The `u`-integral: Fubini on `[0, 1] × 𝒟` with the `kerC` majorant.
+  - (d2) Classes of discriminant 16 as `⊔_{c mod 4} [0, 4, c]∘PSL₂(ℤ)`, then unfolding.
+  - (d3) The Mellin transform along the ray, which needs decay of `f_χ` in sectors at the cusp 0 (S75's Fricke
+    law). Termwise integration fails at the centre.
+  - (H). Routes: the Shintani–Niwa differential equation with Stokes; the full Fourier expansion of `Φ*f`; or a
+    Poincaré series `P₄ ∈ S⁺_{19/2}`. The last avoids (H): `⟨P₄, Φ*f⟩` unfolds to the coefficient (d), and
+    `⟨P₄, Φ*f⟩ = ⟨ΦP₄, f⟩`.
+- **Could parallel.** Fibre: one dominant term. As for 37a1's `L′(f, 1) ≠ 0` (1.149), the first term of a smoothed
+  central series outweighs everything after it, so non-vanishing needs no bound on coefficients beyond a crude
+  polynomial one. On the genus side, the lift and its adjoint are the two faces of one theta kernel on `𝒟 × 𝒟`.
