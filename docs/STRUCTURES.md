@@ -5444,7 +5444,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   divisors; Pohlmann (1968): Tate for CM abelian varieties with that property `[secondary sources]`. Our links: the
   lattice models on Mathlib's fundamental cone for every character needed. No novelty is claimed.
 - **Open.** A Galois model of the `H⁴` classes (as `MixedRho` for `H²`); `Λ⁴` of the Künneth factors as an identity
-  of Dirichlet series in Lean; Artin formalism in Lean.
+  of Dirichlet series in Lean; Artin formalism in Lean. (The second and third done, and the first as a sign model, in 1.175.)
 - **Could parallel.** Fibre: the `χ₁₂` class over `ℚ(√3)` is a product of two divisors neither of which is defined
   there; the same "product of two twisted halves" is the cross term of 1.157 one degree up (the split, `[[the-split]]`).
 
@@ -5658,3 +5658,50 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: the Kummer class of `q` modulo `p`-th powers is the local shadow of the global Kummer
   classes of `GaloisSelmer/KummerPlane` over `ℚ(μ_ℓ)`; a Tate curve over `ℚ` (multiplicative reduction at `p`) would
   join the two.
+
+### 1.175 `H⁴(E_i² × E_ρ²) = Λ⁴H¹` as Euler factors and as a Dirichlet series; Artin formalism for `α²`, `β²` at every prime; a Galois model of the `H⁴` Tate classes, ranks 11 and 18 equal to the pole orders (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/HodgeRho/{AlphaBetaLocal, FourfoldEuler,
+  FourfoldClasses}.lean`, on 1.169. Main names: `lambdaFour_eq_kunnethH4`, `kunnethH4_eq_h4Factors`,
+  `lambdaFour_eq_h4PS`, `bell_h4AF_mul_lambdaFour`, `hasSum_h4AF`, **`LH4Fourfold_eulerFactor`**,
+  `localIdentityPsiSq`, `heckeAlpha_L_eq`, `heckeBeta_L_eq`, `localIdentityAlpha_all`, `localIdentityBeta_all`,
+  **`normCoeff_alphaRaw_eq`**, `normCoeff_betaRaw_eq`, `finrank_inv4`, `map₂_wedge_galQ`, `sqrt3_classes`,
+  **`tate_fourfold_table`**. 220 theorems, `#print axioms` rechecked by the main session.
+- **Statement.**
+  - In any commutative ring, if `uu′ = vv′ = P`, the product of `1 − (∏_{j∈S} λ_j)X` over the 70 four-element subsets
+    `S` of `u, u′, u, u′, v, v′, v, v′` is `(1 − P²X)¹⁸` times the factors of `{u², u′²} ⊗ {v², v′²}`,
+    `{u², u′²}`⁴, `{v², v′²}`⁴ and `(H¹(E_i) ⊗ H¹(E_ρ))`⁸ (`lambdaFour_eq_kunnethH4`); the 70 subsets fall into 19
+    types, counted by `decide +kernel` one type at a time. This is 1.169's product in each of the four splitting types
+    of `p` in `ℚ(ζ₁₂)`.
+  - For `p ≥ 5`, with `u, u′` and `v, v′` the Frobenius roots of `E_i` and `E_ρ`, the Bell series at `p` of `h4AF`
+    (the Dirichlet convolution of the ten coefficient sequences of 1.169) is `det(1 − X·Frob_p | Λ⁴H¹)⁻¹`, and
+    `LH4Fourfold s = Σ h4AF(n) n⁻ˢ` absolutely on `Re s > 3`. So 1.169's product is the Euler product of `Λ⁴H¹` at
+    every `p ≥ 5`.
+  - Artin formalism as identities of arithmetic functions, every prime included: the ideal sums of `α²` over `ℚ(ζ₁₂)`
+    are `f₁₆ ⋆ (f₁₆ ⊗ χ₋₃)` and those of `β²` are `f₂₇ ⋆ (f₂₇ ⊗ χ₋₄)`; hence `L_K(α², s) = L(f₁₆, s)L(f₁₆ ⊗ χ₋₃, s)`
+    and `L_K(β², s) = L(f₂₇, s)L(f₂₇ ⊗ χ₋₄, s)` on `Re s > 2`. At inert primes the local identity is Graeffe's
+    root-squaring `P(X)P(−X) = Q(X²)` (the operator `V₂`). `L_K(Ψ²)` has the Rankin–Selberg factor of `f₁₆ ⊗ f₂₇` at
+    every `p ≥ 5`.
+  - The Galois model: `(ℤ/12)ˣ ≅ V₄` acts on the Tate monomials of `Λ⁴` by signed permutations. Invariants in `H⁴`:
+    18, 14, 14, 12, 11 over `ℚ(ζ₁₂)`, `ℚ(i)`, `ℚ(ρ)`, `ℚ(√3)`, `ℚ`; in `H²`: 8, 7, 7, 6, 6. Products of divisors
+    defined over the same field span all classes over `ℚ(ζ₁₂)`, `ℚ(i)`, `ℚ(ρ)` and `ℚ`; over `ℚ(√3)` the twelfth class
+    is `D₄·D₃`, neither factor defined there. `tate_fourfold_table`: rank = pole order of `L(H⁴, s)` at `s = 3`,
+    11 over `ℚ` and 18 over `ℚ(ζ₁₂)` (and 4, 5 for the threefolds' `H²`).
+- **Not in Lean.** `Λ⁴` against the factors at `p = 2, 3` (bad reduction; `α²`, `β²` alone are proved there); `Ψ²`
+  at 2 and 3, and a separate Rankin–Selberg object `L(f₁₆ ⊗ f₂₇)`; continuation of `L(f₁₆ ⊗ χ₋₃)` and
+  `L(f₂₇ ⊗ χ₋₄)` one at a time (their products continue through `heckeAlpha.L`, `heckeBeta.L`). The class model is a
+  sign model of the `ℓ`-adic action on the CM eigenlines, not yet tied to the Tate modules of 1.145/1.152 or to
+  `D₄`, `D₃` as cycles. `scripts/numerics/hrho_fourfold.py` is now a cross-check only.
+- **Classical link.** Weil: `H*(A) = Λ*H¹(A)` for an abelian variety; Künneth; Artin (1923–30) and Mackey: `L` of an
+  induced representation; Rankin (1939) and Selberg (1940); Dandelin (1826) and Graeffe (1837): root-squaring;
+  Hecke and Deuring: `L`-functions of CM curves; Murasaki (1969) and Imai (1976): divisors generate the Hodge ring of
+  a product of elliptic curves; Tate (1965) `[secondary sources]`. Our links: the 19 subset types checked by kernel
+  decision; Artin formalism as `normCoeff` identities of arithmetic functions over Mathlib's ideals; the Bell series
+  of a ten-fold convolution as the Euler factor. No novelty is claimed.
+- **Open.** The genuine Galois action on `Λ⁴V_ℓ` and the classes `D₄`, `D₃` as divisors (graphs, as in
+  the four curves of S43); `p = 2, 3`; the Rankin–Selberg object.
+- **Could parallel.** Fibre: a Tate class is a neutral state. With `uū = vv̄ = p` the monomials of weight `p²` are
+  the four-element subsets with as many `u` as `ū` and as many `v` as `v̄`: `1 + 1 + 2⁴ = 18`, the charge-zero sector
+  at half filling of eight fermion modes carrying two `U(1)` charges (the vacuum sector of the Fock space in
+  `docs/S53-PLAN.md`); Galois descent is a sign representation of `V₄` on that sector, and `D₄·D₃` is a neutral state
+  made of two charged halves (the split of 1.157).
