@@ -5259,3 +5259,29 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   with the embedding matched to the place; (d) the lattice `12𝒪` and its cosets; (e) the scaling `N ≤ x`.
 - **Could parallel.** Fibre: a Hecke character of infinite order cancels because its infinity type is a harmonic
   weight on the cone; the same mean-zero rotation is the lattice version of `∫ e^{ikθ}dθ = 0`.
+
+### 1.164 The Shimura lift as an integral: plus cusp forms decay exponentially, the pairing with the twisted kernel is `SL₂(ℤ)`-invariant and integrable, and `Φ(z) = ∫_𝒟 ⟨h, √v K⟩ v^{k} dμ` is a slash-invariant form of weight `2k − 2` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/ShimuraKohnen/LiftIntegral.lean`, on 1.160 and 1.162.
+  Main names: `norm_qser_le_exp_at`, **`exists_norm_hMu_le_exp`**, `liftDensity`, `liftDensity_T`, `liftDensity_S`,
+  **`liftDensity_smul`**, `continuous_twKer`, `exists_bound_liftDensity`, **`integrableOn_liftDensity`**, `shkLift`,
+  `shkLift_T`, `shkLift_S`, **`shkLiftSIF`**, `finite_identity_T`, **`twTerm_T`**.
+- **Statement.**
+  - A `q`-series without constant term is `O(e^{−2π Im τ})` above any height; for a plus cusp form,
+    `|h₀|, |h₁| ≤ Ce^{−πv/2}` on `Im τ ≥ v₀` (from the corpus's `q`-series, without Hecke's coefficient bound).
+  - `(h₀, h₁)` and `√v·K_μ` carry the same multiplier (`S`: `√τ^{2k−1}(1 + i)/2·[[1, 1], [1, −1]]`; `T`: `diag(1, −i)`),
+    so the density `(h₀·conj(√v K₀) + h₁·conj(√v K₁))v^{λ+½}` is invariant under all of `SL₂(ℤ)` (for even `k`),
+    continuous, bounded on the fundamental domain and integrable there.
+  - `Φ(z) = ∫_𝒟 density`: `Φ(z + 1) = Φ(z)`, `Φ(−1/z) = z^{2k−2}Φ(z)`, so `Φ` is a `SlashInvariantForm` of weight
+    `2k − 2` for `SL₂(ℤ)`. Termwise: `twTerm(τ + 1, (a, d)) = e(−μ/4)·twTerm(τ, (a, d + a))`, the second generator law.
+- **Classical link.** Shimura (1973), Niwa (1975), Shintani (1975), Kohnen (1985): the lift as a theta integral;
+  Eichler–Zagier Theorem 5.4 `[memory]`. No novelty is claimed. Not yet shown: that `Φ` is holomorphic, vanishes at
+  `i∞`, is nonzero, or equals `Σ_n Σ_{d|n} χ₋₄(d)d^{k−1}c(4n²/d²)qⁿ`.
+- **Construction sheet (open).** The kernel in Borcherds' form at the `s^λ` level; the termwise law for every `γ` and
+  the split of `ℤ² ∖ 0` into multiples of primitive pairs (`RankinSelberg/CosetSum.cosetOfPair`); unfolding with
+  complex values (domination of `Σ_γ |G(γτ)|`); the `u`-integral picking `c(4n²/d²)`; the `v`-integral (the
+  recurrence for `K_{n+½}` is not in `Zeros/BesselK` or TauCeti's `MacdonaldIntegral`, listed 8 Dec 2026); the match
+  with `shimuraLift_eq` at `t = 4`, which gives holomorphy and `Φ(i∞) = 0` (Mathlib's `CuspForm.discriminant` as the
+  template).
+- **Could parallel.** Fibre: the invariant pairing of two vector-valued forms with the same multiplier is the
+  integrand of every theta lift; the Petersson inner product is its diagonal case.

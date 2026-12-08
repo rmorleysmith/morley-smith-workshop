@@ -51,8 +51,9 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   `N = tf²` uniquely, eigenvectors = ray-multiplicative functions, the kernel modular in `z` and absolutely
   convergent, the Eisenstein line lifted to `M_{2k−2}`. Then (1.160): the `τ`-side by Poisson (Borcherds 5.2), locally
   uniform convergence, the cusp-form bound; the untwisted kernel vanishes for even `k`. Then (1.162): the `χ₋₄` twist,
-  its `S`/`T` laws of type `ρ*`, the `s^{k−1}` coefficient as the kernel, and its `z`-laws. Open: CS-3 (decay of plus
-  cusp forms at the cusp, integrability over `F₁`), CS-4 (unfolding, the match with `shimuraLift_eq` at `t = 4`); then
+  its `S`/`T` laws of type `ρ*`, the `s^{k−1}` coefficient as the kernel, and its `z`-laws. Then (1.164): decay of plus
+  cusp forms, the invariant integrable pairing, and the lift `Φ` as a slash-invariant form of weight `2k − 2`. Open:
+  CS-4 (unfolding, the match with `shimuraLift_eq` at `t = 4`, hence holomorphy and cuspidality); then
   Waldspurger/Kohnen–Zagier.
 - C: done (1.152): `σ([α]_ζ) = [α]_{σζ}`; `End(E_ρ) = ℤ[ρ]` in characteristic 0; `E_i × E_ρ` and the `ℚ(ζ₁₂)`
   table, given `ContinuesToTwo crossFunC`. Then (1.157): convergence and no zeros on `Re s > 2`, the `L`-identity,
