@@ -5219,3 +5219,43 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `c(4n²/d²)`, the `v`-integral, and the match with `shimuraLift_eq` at `t = 4`, landing in `S_{2k−2}(SL₂(ℤ))`.
 - **Could parallel.** Fibre: the twist turns an even theta into an odd one in the auxiliary variable `s`, and the odd
   Taylor coefficients are exactly the even weights `k` the lift needs.
+
+### 1.163 The Hecke character `Ψ₀` of `ℚ(ζ₁₂)` behind the cross term of `E_i × E_ρ`, its local identity at every `p ≥ 5`, and a weighted lattice-point count that reduces Hecke cancellation to Hecke's dictionary between ideals and lattice points (8 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/HodgeRho/{PsiCross, PsiCrossLocal, WeightedCount, PsiCrossCancel,
+  PsiCrossDictionary}.lean` and `scripts/numerics/hrho_psi_local.py`, on 1.157 and S69's `PsiIdeal`, `HeckeSplit`.
+  Main names: **`psiZero`**, **`localIdentityC`**, `natCast_mul_normCoeff_psiZero_eq`, `crossHeckeInput`,
+  **`norm_finsum_mul_sub_integral_le`**, **`exists_norm_finsum_smul_inter_vadd_sub_le`**,
+  `norm_idealSummatory_mul_rpow_neg_le`, `LatticeModel`, `LatticeModel.exists_norm_idealSummatory_le`,
+  `hasCancellation_psiZero`, `hasCancellation_psiZero_sq`, `setIntegral_eq_zero_of_comp_eq_mul`, `crossWeight`,
+  `integral_crossWeight_eq_zero`, `CrossDictionary.toLatticeModel`, **`hasPoleOfOrder_LH2Mixed_of_dictionaries`**.
+- **Statement.**
+  - `Ψ₀(π) = χ_i(N₁π)χ_ρ(N₂π)` (norms to `ℚ(i)` and `ℚ(ρ)`) is a unitary ideal weight of `ℚ(ζ₁₂)`, and
+    `∏_{𝔓|p}(1 − Ψ₀(𝔓)X^f)` is the cross Euler factor at every `p ≥ 5`: four degree-1 primes with values `α_iβ_j`
+    when `p ≡ 1 (12)`; two degree-2 primes with values `−pα²`, `−pβ²`, `p²` when `p ≡ 5, 7, 11 (12)`. So
+    `n·normCoeff Ψ₀ n = crossFunC n`, and `CrossHeckeInput` (1.157) reduces to the two cancellation bounds.
+  - A weighted lattice-point count: if cells `w + F` tile space and `g` is bounded with bounded oscillation across a
+    cell, `Σ g` over `X ∩ Λ` approximates `∫_X g / vol F` up to an interior plus a boundary count; for a body `D` with
+    Lipschitz-parametrisable frontier and a weight `P` homogeneous of degree `d`, the error is `O(c^{n−1+d})` uniformly
+    in the coset, and with `∫_D P = 0` the sum itself is `O(c^{n−1+d})`. Abel summation turns this into
+    `HasCancellation` with exponent `(n − 1 + d)/n`.
+  - The weight `τ_s(z₁)^k(z₂z̄₂)^j` integrates to zero over Mathlib's fundamental cone cut at norm 1 (a rotation of one
+    complex coordinate preserves the cone and the volume), and the frontier is Lipschitz (TauCeti's
+    `isLipschitzParametrizable_frontier_normLeOne`). So both cancellation bounds, and the double pole of
+    `L(H²(E_i × E_ρ), s)` at `s = 2`, follow from `CrossDictionary` for `Ψ₀` and `Ψ₀²`.
+- **Named input.** `CrossDictionary`: the ideal sum `Σ_{N𝔞 ≤ x} Ψ(𝔞)` equals a finite combination of weighted sums of
+  `crossWeight` over cosets of a lattice in `x^{1/4}·normLeOne`. True: Hecke's construction (class number one, the
+  sum over `α` modulo the 12 roots of unity, `Ψ(α)` as a character mod 12 times the infinity type, `L` the image of
+  `12𝒪`). It does not contain its conclusion. Witness of shape: `CrossDictionary.zero`,
+  `nonempty_crossDictionary_zero_Kz`.
+- **Absence check (8 Dec 2026).** octo ("weighted sum over lattice points", "lattice points error term Lipschitz
+  boundary"): unweighted counts only (Mathlib's `ZLattice.covolume.tendsto_card_*`); TauCeti `GeometryOfNumbers/`
+  (`LatticePointCount`, `BoundaryCount`): unweighted; `git grep` on morley-smith-formal origin/main: nothing.
+- **Classical link.** Hecke (1918, 1920), Größencharaktere and their L-functions; Landau's lattice-point method;
+  Mackey induction `[memory]`. Our links: the weighted count built on TauCeti's cells; the mean-zero integral by a
+  rotation. No novelty is claimed.
+- **Open.** Discharge `CrossDictionary`: (a) class number one (S69's `psiCI_span`); (b) the sum over ideals as `1/12`
+  of the sum over integers in the cone (Mathlib's `integerSet` equivalences); (c) `Ψ(α) = χ(α mod 12)·τ(α)²·τσ₅(α)·τσ₇(α)`
+  with the embedding matched to the place; (d) the lattice `12𝒪` and its cosets; (e) the scaling `N ≤ x`.
+- **Could parallel.** Fibre: a Hecke character of infinite order cancels because its infinity type is a harmonic
+  weight on the cone; the same mean-zero rotation is the lattice version of `∫ e^{ikθ}dθ = 0`.
