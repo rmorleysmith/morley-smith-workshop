@@ -6230,8 +6230,12 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Local property (iv).
   - That the balanced monomials are spanned by cycle classes, products of the divisors of 1.182 and S43; with
     this the count would become the Tate conjecture for `H⁴` of this fourfold.
-  - The split stated as `det(1 − Xφ)`.
   - The Rankin–Selberg object `L(f₁₆ ⊗ f₂₇)`.
+- **Update, 8 Dec 2026 (lane C round 11, `HodgeRho/EulerTwoThree.lean`).** The split is now stated as the Euler
+  factor: given (iv), `euler_two` gives `det(1 − Xφ | (⋀⁴V)^{I₂}) = (1 − 4X)¹⁴(1 + 4X)⁶` in every basis (Mathlib's
+  `Matrix.charpolyRev`), with characteristic polynomial `(X − 4)¹⁴(X + 4)⁶`; `euler_three` gives the same at 3
+  with 9. The abstract step is `charpoly_of_split` (two eigenspaces for `±a`, `a ≠ −a`, filling the space) and its
+  restriction form `charpoly_restrict`. Standard axioms, rechecked by the main session.
 - **Classical link.**
   - Tate (1965) and Pohlmann (1968), Tate classes of CM abelian varieties `[memory]`. Tate's conjecture that the
     rank of the Tate classes is the order of the pole, here checked for `H⁴` and `H²` of `E_i² × E_ρ²`.
@@ -6577,7 +6581,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `origin/main` found only `TatePoles/PoleCount.lean` (the pole count, no cycles). No novelty is claimed.
 - **Open.**
   - The étale cycle class comparison.
-  - 1.188's (iv), by route (A′) (Serre–Tate `Aut(Ẽ)`); then `det(1 − Xφ)` on `(⋀⁴V)^{I_p}`.
+  - 1.188's (iv), by route (A′) (Serre–Tate `Aut(Ẽ)`); `det(1 − Xφ)` on `(⋀⁴V)^{I_p}` is done given (iv) (1.188).
   - Rankin–Selberg `L(f₁₆ ⊗ f₂₇)`.
 - **Could parallel.** Fibre: four curves per factor. The base case flagged for `E_i × E_i` (S43) now carries the
   whole fourfold, `H⁴` included, by products. The `ℚ(√3)` class is a product of two divisors, neither defined over
