@@ -5785,6 +5785,11 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   period `[memory]`. Our links: Fricke's integral parametrization (1.173) in place of the Jacobian of `X₀(11)`; the
   Cartier operator only at `q⁰`; Hecke's `O(n)` and the recursion in place of a certified `sup y|f|`, so the finite
   check is `p ≤ 5`. This is route (i)–(v) of 1.170 with step (iii) improved. No novelty is claimed.
+- **Literature, 8 Dec 2026** (`docs/LITERATURE-MODULARITY-ROUTES.md`). The Cartier step is Katz (1973), Lemmas
+  3.6.1 and A3.3.3, and Honda (1968), Corollary 3; the closing combination (Hecke `O(n)`, Hasse, Mazur's congruence
+  mod 5) was not found for 11a1. The FLT repository `anthropics/fermats-last-theorem` has the Cartier operator as
+  `U_p` in Lean (`ModularCurve.coeff_qExpansionDiffAlong_cartier_pow`) and the Eichler–Shimura congruence in the
+  form the FLT proof needs.
 - **Not in Lean.** `Ш(11a1)`; the real-period bridge for `Δ > 0` (`Ω = 2ω`); the full congruences
   `a(mp) ≡ a_p a(m)` (Atkin–Swinnerton-Dyer), not needed here.
 - **Open.** The same route at 37 (lane D's `Traces37`): `X₀(37)/w₃₇`, with step (iv) replaced since 37a1 has trivial
@@ -6335,8 +6340,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     Then `a_p(E mod p)` is the `p`-th Hecke eigenvalue. No coefficient bound is used.
   - *11a1 again.* Lane E's Fricke functions (`relZ`) satisfy the hypotheses, which gives a second proof of
     `a_p(11a1) = a(p)` with no Hecke `O(n)` bound and no Cartier step.
-  - *389a1.* Write `F` and `G` (weight 4) as integral combinations of products of the theta series of the 14
-    quaternary lattices of the level-389 maximal order. Put `x = G/F` and `2y + 1 = H/(F²f)`, where
+  - *389a1.* Write `F` and `G` (weight 4) as integral combinations of products of the theta series of 14 of the 22
+    quaternary lattices at level 389, those on which the newform's Brandt eigenvector `v` is nonzero (the
+    maximal orders of the algebra ramified at 389 have 33 left ideal classes). Put `x = G/F` and `2y + 1 = H/(F²f)`, where
     `H = F·ϑG − G·ϑF` has weight 10. The curve becomes the weight-20 identity `H² = f²F(4G³ + 4G²F − 8GF² + F³)`.
     - Sturm (index 390, 650 coefficients) reduces it to `Coeffs389`.
     - From the identity Honda's route gives `Traces389`, hence modularity of 389a1 and BSD's rank clause in rank 2
@@ -6358,9 +6364,14 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
   Our links reaching classical results: the generic Honda theorem of 1.184 (`FormalES`), now parametrization-driven;
   lane E's Fricke set-up; the theta-series parametrization technique of `X0ThirtySevenCurve`, carried from four
-  lattices at 37 to fourteen at 389; TauCeti's Tate algorithm, regulator and `eq_of_sturm_bound`. No novelty is
+  lattices at 37 to fourteen of the 22 at 389; TauCeti's Tate algorithm, regulator and `eq_of_sturm_bound`. No novelty is
   claimed.
 - **Open.** `Coeffs389` in the kernel. The four 37a1 pieces now belong to S79 (`docs/S79-HEEGNER-PLAN.md`, G and K).
+- **Literature, 8 Dec 2026** (`docs/LITERATURE-MODULARITY-ROUTES.md`). Route 1 is a known variant: Honda (1968)
+  Theorem 3 is the last step, and Nart (1993) §3 proves `L(E, s) = L(f, s)` from a formal-group map out of
+  `J₀(N)^new` by the same functional-equation lemma; the corpus uses an explicit curve parametrized in `q` instead.
+  A parametrization of 389a1 (or of any curve) whose coordinates are written in quaternary theta series was not
+  found.
 - **Could parallel.** Fibre: one identity of modular forms per curve. At 11, 37 and 389 the curve is a relation
   among theta series or Fricke functions, checked by Sturm. Honda's theorem turns that single identity into every
   `a_p` at once: modularity becomes a finite computation on lattices.
