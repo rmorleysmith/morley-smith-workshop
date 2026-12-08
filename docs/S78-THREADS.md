@@ -1,0 +1,35 @@
+# S78: four threads in parallel, with NS (8 Dec 2026)
+
+The owner, 8 Dec 2026, after the workshop went public and his Zulip introduction was posted: continue the work. From
+the live threads of `docs/REVIEW-2026-12-07.md` he chose four (Fontaine–Laffaille rank two; Jacobi forms and the plus
+space; the Hodge `ρ`-twin with the `L′` rung of BSD) and added Navier–Stokes, which was not blocked. Four lanes ran as
+subagents, each in its own folder; the main session reviewed, rebuilt, checked axioms and committed each one. NS went
+to the S73 session with the owner's words.
+
+| Lane | Folder | Result | Commit | STRUCTURES |
+|---|---|---|---|---|
+| A, Fontaine–Laffaille rank two | `FontaineLaffaille/{PeriodCris, PeriodRankOne, RankTwo, RankTwoGalois}` | the truncated crystalline period `O/p`, `ϖ = p^{1/p}`; `#Hom(M, A) = p²` for the rank-two extensions (wild period: `p`); `T*` exact; FLSplit's splitting made Galois-equivariant | `dd04cdc` | 1.148 |
+| B, Jacobi ↔ plus space | `ShimuraKohnen/{HeckePlus, ShimuraPlus, CohenEisenstein}` | Kohnen's `T(p²)` = Jacobi `T(p)`, the plus space Hecke-stable; the Shimura lift on coefficients, `c(tn²) = c(t)λ(n)` with `λ` a Hecke eigensystem of weight `2k − 2`; Cohen's numbers lift to `σ_{2k−3}` | `eb534a8` | 1.147 |
+| C, Hodge `ρ`-twin | `HodgeRho/{EisensteinCM, EtaleRho, TateRho, FrobeniusRho, EisensteinHom}` | Hodge = Tate for `E_ρ × E_ρ` with the genuine Galois action (rank 3 over `ℚ`, 4 over `ℚ(√−3)`); genuine Frobenius; a TauCeti `CMAction` for `ℤ[ρ]` | `1f19e7c`, `eb534a8` | 1.145 |
+| D, BSD rank one | `BSDLadder/{Newform37Shells, Newform37, Rank37Integrals, Rank37Derivative, Rank37Clause}` | `newform37 : Newform 37 2` from theta series; `L′(f, 1) ≠ 0` by an exact series bound; analytic rank 1; BSD's rank clause for 37a1 given `Traces37` | `4255971` | 1.149 |
+| NS (S73 session) | `S73/{DyadicViscousExistence, GalerkinFlow}` | the viscous dyadic model by Duhamel, blow-up for `α < 1/4`; the Galerkin flow as a Mathlib `Flow` | `1802dea`, `0501481`, `ccf706e`, `a1378e1` | 1.146 |
+
+All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), checked by the main session with
+`#print axioms`; no `sorry`, no `native_decide`; lines at most 100 characters.
+
+## Named inputs
+
+- Lane D: `Traces37` (`a_p(E) = a_p(f)` for `p ≠ 37`, Eichler–Shimura), checked at the good primes below 41. It
+  replaces the `coeff` field of S51's `Modularity37`; S51's other input `LFunction37_apply_37` is now a theorem.
+- Lanes A, B, C: none. Lane A's period is identified with `A_cris/(p, Fil^p)` in its docstring only (classical, not
+  formalised), and the comparison "crystalline lattice → FL module through this period" stays cited in S74.
+
+## Open, by lane
+
+- A: `* ≠ 0` in `(ω^j, *; 0, 1)` when `c ≠ 0` (in progress, 8 Dec); the comparison; dévissage in length two.
+- B: modularity of `Σ λ(n)qⁿ` (the Shimura correspondence proper; recommended route Niwa–Shintani for `A₁ ⊕ U`, for
+  the owner to choose); the Eisenstein part as forms; Waldspurger/Kohnen–Zagier next.
+- C: `σ(eisCM_ζ α) = eisCM_{σζ}(α)` on `Hom`; surjectivity of `eisCM` onto `End` in characteristic 0.
+- D: `Traces37` in general (no Jacobian of `X₀(N)` in the libraries); the leading coefficient (Gross–Zagier, `Ш`).
+- NS: S73's proposals (c) Leray–Hopf limits, (d) Liouville for the inviscid flow, (e) Cheskidov's `α < 1/3`; the
+  Mellin-route decision (S73-PLAN §10.5) is the owner's.
