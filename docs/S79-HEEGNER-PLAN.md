@@ -238,3 +238,6 @@ weight `3/2` item left open in S57.
   valuation at a prime `q ≠ p`, with the instances `(ℚ(√−7), 3)` and `(ℚ(√−2), 7)` for 11a1. So K1's hypothesis
   (h2) is discharged for the planned cases. Next for lane A: C5's injectivity of restriction to `G_{K(E[p])}` and
   the complex-conjugation witness, to statements lane E fixes.
+- **8 Dec 2026, lane A: step C pieces (STRUCTURES 1.207).** Restriction to `G_{K(E[p])}` is injective when some
+  element acts as `−1` (C5's cohomological core), and complex conjugation through any `ℚˢ → ℂ` satisfies Theorem
+  A's three hypotheses on `τ`, in lane E's exact statements. K3 for 11a1 moves to lane A, since lane E is on step C.

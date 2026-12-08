@@ -7168,3 +7168,36 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: a ramified prime of `K` away from `p` keeps both the transvection and the determinant;
   the same argument gives large image over any extension of exponent 2 ramified away from `p`, which is where the
   Kolyvagin fields `K(n)` live.
+
+### 1.207 Two pieces of Kolyvagin's step C: restriction `H¹(G_K, E[p]) → H¹(G_{K(E[p])}, E[p])` is injective when some element acts as `−1` (`p` odd); complex conjugation through any embedding `ℚˢ → ℂ` squares to 1, fixes no totally complex field, and is not `±1` on `E[p]` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms or fewer (13 declarations rechecked by the main session;
+  `bijective_neg_sub_self` uses `propext`, `Classical.choice`). S79 stage K1, step C, written by lane A to lane E's
+  exact statements, which elaborate against these theorems.
+  - Files: `TauTrack/LargeImage/{SahRestriction, ComplexConj}.lean`.
+  - Main names: `bijective_neg_sub_self`, `explicitRes1_fixingSubgroup_injective_of_smul_eq_neg`,
+    **`explicitRes1_fixingSubgroup_injective`**, `explicitRes1_divisionField_injective`,
+    `explicitRes1_fixingSubgroup_injective_11a1_three`, `…_seven`; `exists_complexConj_embedding`,
+    **`exists_complexConj`**, `complexConj_mul_self`, **`complexConj_not_mem_fixingSubgroup`**,
+    `complexConj_apply_eq_inv`, **`complexConj_ne_smul`**.
+  - No named inputs. These discharge the hypotheses on `τ` that lane E's Theorem A carries (1.205), and C5's
+    injectivity.
+- **Statement.**
+  - *Restriction.* If `z ∈ G` acts on `M` as `−1` and `p • M = 0` with `p` odd, then `m ↦ z•m − m = −2m` is bijective
+    (inverse `((p − 1)/2)•`) and `z` is central modulo the kernel of the action; TauCeti's
+    `explicitRes1_injective_of_bijective` then makes restriction to `fixingSubgroup G univ` injective. For `E[p]`
+    this is restriction to `G_{K(E[p])}` (TauCeti's `divisionField`). For 11a1 the `−1` comes from 1.206 over
+    `K ∋ √−7` at `p = 3` and `K ∋ √−2` at `p = 7`.
+  - *Complex conjugation.* An embedding `j : ℚˢ → ℂ` exists; `Complex.conjAe` restricted along `j` to the normal
+    extension `ℚˢ/ℚ` is some `τ ∈ G_ℚ` with `j ∘ τ = conj ∘ j`. Then `τ² = 1`; `τ` fixes no totally complex `K`
+    (else `j ∘ σ₀` would be a real embedding); `τ` inverts roots of unity, so `ω(τ) = −1`, and 1.203's
+    `det_galRep` gives `det ρ̄(τ) = −1 ≠ 1 = det(±1)` for `p` odd.
+- **Classical link.** Sah (1968); the embedding `H¹(K, E[p]) ↪ Hom(G_{K(E[p])}, E[p])` in Gross, *Kolyvagin's
+  work on modular elliptic curves* (1991) `[memory]`; `det ρ̄(c) = −1` by the Weil pairing.
+
+  Our links reaching classical results: TauCeti's Sah lemma and scalar-trick restriction (used as given), with our
+  odd-`p` bijectivity; our `det_galRep` and `sepTorsEquiv` for the determinant of complex conjugation. No novelty
+  is claimed.
+- **Open.** Nothing from these targets.
+- **Could parallel.** Fibre: any central element acting by a scalar `a` with `a − 1` invertible kills `H¹` of the
+  quotient; the same lemma serves every Euler-system argument where the image contains a nontrivial homothety.
