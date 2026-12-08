@@ -5899,5 +5899,6 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   No novelty is claimed.
 - **Open.** The Selmer bound (route above); `Ш[3]` (no rational 3-isogeny; a full 3-descent); `Ш[p]`, `p ≥ 7`;
   the Atkin–Swinnerton-Dyer congruences.
-- **Could parallel.** Fibre: the two branches of `E(ℝ)` for `Δ > 0` are the two halves `(0, ω/2)` and
-  `(ω/2 + τ/2, …)` of one period strip; the same doubling is the factor 2 between `Ω` and `ω` in BSD for 37a1.
+- **Could parallel.** Fibre: for `Δ > 0` the lattice is rectangular, `ℤω ⊕ ℤω′` with `ω′` imaginary, and the two
+  branches of `E(ℝ)` are the images of the lines `Im z = 0` (outer) and `Im z = |ω′|/2` (egg), each of real length
+  `ω`; that doubling is the factor 2 between `Ω` and `ω` in BSD for 37a1 (rectangularity not proved in Lean).
