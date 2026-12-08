@@ -4817,3 +4817,36 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   an input); the full residue-field Frobenius (`x ↦ x^p` on the residue field of `ℚ̄_p`).
 - **Could parallel.** Fibre: one counting fact, `#T*(E) = p² > p = #T*(M_j)`, carries both directions of the local
   condition.
+
+### 1.151 Toward the Shimura correspondence proper: `N = tf²` uniquely, the Hecke eigenvectors are exactly the ray-multiplicative functions, the Niwa theta kernel is modular in `z` and converges absolutely, and the Eisenstein line lifts to `M_{2k−2}(SL₂(ℤ))` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/ShimuraKohnen/{FundamentalClass, ThetaKernel,
+  KernelConvergence, EisensteinLift}.lean`, on 1.147 and TauCeti's `BinaryQuadraticForm`. Main names:
+  `exists_plusFundamental`, `plusFundamental_unique`, **`kohnenEigen_iff_ray`**, `exists_kohnenEigen`,
+  `evalC_mul_conj`, `hyp_smul`, **`kernel_smul`**, `thetaLift_smul`, `majorant_eq`, `majorant_lower`,
+  **`summable_niwaKernel`**, **`shimura_eisenstein_modular`**.
+- **Statement.**
+  - Every `N > 0` with `N ≡ 0, 3 (mod 4)` is `tf²` with `t` fundamental in the plus-space sense and `f ≥ 1`,
+    uniquely. A function `c` supported on `N ≡ 0, 3` and vanishing for `N ≤ 0` is a `T(p²)`-eigenvector with
+    eigenvalue `λ_p` for every prime `p` (2 included) iff `c(tf²) = c(t)ρ_t(f)` on every fundamental class; any
+    values on the fundamental classes extend uniquely. So the joint eigenspaces on coefficient functions are
+    parametrised by the fundamental classes.
+  - The kernel `Θ(τ, z) = Σ_Q W(Q) Q̄(z, 1)^λ G(Δ_Q, Q_z)`, summed over integral binary forms, satisfies
+    `Θ(γz) = (rz + s)^{2λ} Θ(z)` for every `SL₂(ℤ)`-invariant weight `W` (a reindexing, using
+    `|Q(z, 1)|² = y²(Q_z² + Δ)` and `(γQ)_{γz} = Q_z`); so does every integral `∫_F H(τ)Θ_τ(z) dμ`.
+  - Siegel's majorant `Δ + 2Q_z² = L₁² + L₂² + Q_z²` bounds `a² + b² + c²` with an explicit constant, and Niwa's
+    kernel (profile `e(uΔ/4)e^{−πv(Δ + 2r²)/2}`) converges absolutely.
+  - For a `T(p²)`-eigenvector `c` with `c(0) ≠ 0` (Cohen's line), each lift `n ↦ A_t(n)` is the `q`-expansion of
+    `c(t)·(−B_{2k−2}/2(2k − 2))·E_{2k−2} ∈ M_{2k−2}(SL₂(ℤ))`.
+- **Classical link.** Shimura (1973); Niwa (1975) and Shintani (1975) for the theta kernel; Kohnen (1980) for the
+  plus space; Siegel's majorant for an indefinite lattice of signature `(2, 1)`; Cohen (1975) and Kohnen for the
+  Eisenstein line `[memory]`. Our links: the eigen/ray equivalence on coefficient functions, and the `z`-side
+  modularity as a reindexing. No novelty is claimed.
+- **Construction sheet (open).** (1) The `τ`-side: `v^{1/2}Θ` modular of weight `k − ½` on `Γ₀(4)` in the plus
+  space, by Poisson summation; the cheaper route is Borcherds' Theorem 5.2, Poisson in one `U`-coordinate, leaving
+  a one-variable Gaussian identity (Mathlib has 1-D Poisson and `fourierIntegral_gaussian_pi`). (2) Convergence
+  locally uniform in `(τ, z)` and the integral over `Γ₀(4)\ℍ`. (3) Unfolding at level 4 (extend
+  `RankinSelberg/Unfolding.lean`, `CosetSum.lean`) and the coefficients `A_t(n)` through `shimuraLift_eq`; the
+  untwisted kernel is expected to realise `t = 4`, other classes through TauCeti's `genusChar`.
+- **Could parallel.** Fibre: one lattice of signature `(2, 1)` (binary forms, `A₁ ⊕ U`) carries both weights, `2k − 2`
+  in `z` by reindexing and `k − ½` in `τ` by Poisson; the `z`-side costs nothing.

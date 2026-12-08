@@ -32,8 +32,10 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   inertia-only form, the Frobenius-lift witness, and the bridge to S74's `ResSplit` in both directions, given only the
   comparison `Φ` (1.150). Open: the `j = 1` Kummer class; the comparison itself; dévissage in length two; the local
   group at `v` as `G_{ℚ_p}`.
-- B: modularity of `Σ λ(n)qⁿ` (the Shimura correspondence proper; recommended route Niwa–Shintani for `A₁ ⊕ U`, for
-  the owner to choose); the Eisenstein part as forms; Waldspurger/Kohnen–Zagier next.
+- B: the owner chose the Shimura correspondence proper (8 Dec); route Niwa–Shintani for `A₁ ⊕ U`. Done (1.151):
+  `N = tf²` uniquely, eigenvectors = ray-multiplicative functions, the kernel modular in `z` and absolutely
+  convergent, the Eisenstein line lifted to `M_{2k−2}`. Open: the `τ`-side (Poisson; Borcherds 5.2), locally uniform
+  convergence, unfolding at level 4; then Waldspurger/Kohnen–Zagier.
 - C: `σ(eisCM_ζ α) = eisCM_{σζ}(α)` on `Hom`; surjectivity of `eisCM` onto `End` in characteristic 0.
 - D: `Traces37` in general (no Jacobian of `X₀(N)` in the libraries); the leading coefficient (Gross–Zagier, `Ш`).
 - NS: S73's proposals (c) Leray–Hopf limits, (d) Liouville for the inviscid flow, (e) Cheskidov's `α < 1/3`. The
