@@ -7071,5 +7071,5 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Open.** The functional equation of `L(f₁₆ ⊗ f₂₇)`; `(⋀²V_ℓ)^{I_2}`.
 - **Could parallel.** Fibre: for two CM forms the Rankin–Selberg series is a Hecke L-series of the compositum, so its
   analytic properties come from counting lattice points rather than from unfolding. The same applies to every pair
-  among the corpus's CM forms (`η(4z)⁶`, `η(z)²η(11z)²` is not CM, but the weight-2 CM forms of conductors 27, 32,
-  36 and 64 are) and to `L(Sym²)` of a CM form.
+  among the corpus's CM forms (`f₁₆`, `f₂₇`, and the weight-2 CM newforms of conductors 27, 32, 36 and 64) and to
+  `L(Sym²)` of a CM form.
