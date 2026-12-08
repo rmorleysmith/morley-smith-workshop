@@ -194,3 +194,12 @@ weight `3/2` item left open in S57.
   - Numerics are exact; enclosures are rigorous.
 - **Noteworthy results** are reported to the owner on their own, so that the presentation can be discussed first.
   The likely ones are T3, G0, T4 and T1/T2.
+
+## 6. Progress
+
+- **8 Dec 2026, lane E: stage 0 and H1 at 11 (STRUCTURES 1.196).** `E(ℚ₃)[3] = E(ℚ₁₁)[3] = 0` for 11a1
+  (`Kolyvagin/LocalTorsion11`, on a generic `Kolyvagin/LocalTorsion`). The Heegner point of `[11, 9, 2]` is S48's
+  `P_{−7}` (`Heegner/Level11`), with no enclosure: the route in §4 H1 was replaced by the automorphy factors of `η²`
+  and `E₄` at the CM point, three Sturm identities on `Γ₀(11)` and an elimination certificate over `ℚ(√−7)`, since
+  TauCeti's singular values cover `|D| = 3, 11, 19, 43, 67, 163` only. Generic Heegner forms for lane D in
+  `Heegner/CMPoints`. Next for lane E: the K1 sheet.

@@ -6642,3 +6642,61 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Mellin transform along a ray into the central value without sector estimates, wherever the integrand is
   holomorphic in `w`: `L(f, k/2)` for other twists, and the periods of 1.180 and 1.189 read along rays other than
   the imaginary axis.
+
+### 1.196 The Heegner point of discriminant `−7` on `X₀(11)` exactly: `τ_Q = (−9 + √−7)/22` goes to S48's `P_{−7} = (ω, 4ω − 4)`, by two automorphy factors and three Sturm identities, with no enclosure; `E(ℚ₃)[3] = E(ℚ₁₁)[3] = 0` for 11a1 (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (108 declarations; `Level11.dT` uses `propext` and `Classical.choice`
+  only), rechecked by the main session. S79 stages 0 and H1 at level 11.
+  - Files: `TauTrack/Kolyvagin/{LocalTorsion, LocalTorsion11}.lean`,
+    `TauTrack/Heegner/{CMPoints, Level11Identities, Level11}.lean`; witness
+    `scripts/numerics/heegner_level11_identities.py` (identities exact to `q³⁹`, the Gröbner basis over
+    `ℚ(√−7)`, `X(τ_Q)` to 30 digits; rerun by the main session).
+  - Main names: `eq_zero_of_nsmul_eq_zero_of_not_dvd`, `eq_zero_of_nsmul_eq_zero_of_coprime`,
+    **`torsionBy_three_placeThree`**, **`torsionBy_three_placeEleven`**; `IsHeegner`, `IsHeegner.smul`,
+    `smul_b_modEq`, `IsHeegner.dvd_b_sq_add`, `root_lower`, `root_fricke`; `sturm8`, `sturm12Delta`,
+    `sturm12W`; `etaSq_tauQ`, `discriminant_tauQ`, `E₄_tauQ`, `heegner_algebra`, **`XY_root_formQ`**,
+    **`weierstrassP_eich_tauQ`**.
+  - No named inputs.
+- **Statement.**
+  - *Local torsion (generic in `p`).* With good reduction, an `n`-torsion point over `ℚ_p` is zero when the
+    reduction has no `n`-torsion (the case `n = p` allowed when `q ∉ 𝔭^{q−1}` for `q ∣ n`); for any reduction,
+    when `p ∤ n` and `gcd(n, c_p) = 1`. For 11a1: `E(ℚ₃)[3] = 0` (mod 3, `ψ₃ ≡ 2x³` forces `x = 0`, and
+    `y² + y = 1` has no root in `𝔽₃`); `E(ℚ₁₁)[3] = 0` (`c₁₁ = 5`, and the only zero of `ψ₃` mod 11 is the node).
+  - *Heegner forms (generic in `N`, for lane D).* `N ∣ a`; `Γ₀(N)` preserves them and `b mod 2N`;
+    `b² ≡ −D (mod 4N)`; `[a/N, b, cN]` has root `Nτ`; the Fricke involution `[a, b, c] ↦ [Nc, −b, a/N]`.
+  - *The point.* With `τ₀ = (1 + √−7)/2`: `τ_Q = γ₁τ₀` for `γ₁ = (−1 1; 2 −3)` and `11τ_Q = T⁻⁵τ₀`, with
+    automorphy factor `ν = −2 + √−7` of norm 11.
+    - The `η²` multiplier exponents at `γ₁` and `T⁻⁵` agree (7 mod 12, by `decide`), so `η(τ_Q)² = ν·η(11τ_Q)²`
+      and `Δ(τ_Q) = ν⁶g(τ_Q)⁶`. Also `E₄(τ_Q) = ν⁴E₄(11τ_Q)`.
+    - Three Sturm identities on `Γ₀(11)` (weights 8, 12, 12) write `E₂*/g`, `Δ/g⁶` and `E₄(11z)/g²` through
+      Fricke's `X`, `Y`.
+    - Elimination by an explicit certificate over `ℚ(√−7)`: the ideal of the curve and the two relations
+      contains `2X − 1 + √−7` and `Y + 2 + 2√−7`. The `Δ` relation alone leaves five points; `E₄` picks one,
+      and the sign from the `η²` multiplier is needed (`ν¹²` alone admits a second point).
+  - In elliptic-logarithm form, for the period lattice of `modularParametrization11`:
+    `℘(𝓔(τ_Q)) = ω − 1/3`, `℘′(𝓔(τ_Q)) = 8ω − 7`. So S48's `P_{−7}`, labelled `[script]` there as the image of
+    `τ_{−7}`, is now that image by theorem.
+- **Not in Lean.**
+  - The other discriminants of S48 (`−8`, `−19`, `−43`), each with its own `ν`; the method is the same.
+  - The `Pic(O)`-action on Heegner forms with fixed `b mod 2N` (S79 H2).
+  - Classical facts in the docstrings: `E₂*/g = (10Y − 34X − 56)/(X − 16)`, which puts the cusp 0 at `(16, −61)`,
+    and `w₁₁` acting on 11a1 as `P ↦ T − P` with `T = (16, −61)`.
+- **Classical link.**
+  - Heegner (1952), Birch (1975), Gross–Zagier (1986): Heegner points on `X₀(N)`; since `h(−7) = 1`, `y_K` is
+    defined over `K = ℚ(√−7)`.
+  - The usual computation is numerical (evaluate the parametrization at `τ_Q`, then recognise the algebraic
+    point), or goes through the singular modulus `j(τ₀) = −3375` and the modular polynomial.
+
+  Our links reaching it: the two transformation laws at the CM point (the `η²` multiplier and `E₄`) in place of
+  the singular modulus; Fricke's coordinates and the parametrization of 1.177's lane (`X0ElevenParametrization`);
+  the corpus's Sturm technique on `Γ₀(11)`. Absence, 8 Dec 2026: `grep -rli heegner` over TauCeti at pin
+  0ebf08e finds class-number-one files only (`ClassNumberOne/SingularValue` covers `|D| = 3, 11, 19, 43, 67, 163`,
+  not 7); Mathlib only `Chudnovsky.lean`; morley-smith-formal `origin/main` only S48's points. No novelty is
+  claimed.
+- **Open.**
+  - S79 K1 (abstract Kolyvagin), K3 (the index through canonical heights), H2.
+  - `P_{−8}`, `P_{−19}`, `P_{−43}` by the same method.
+- **Could parallel.** Fibre: a CM point is fixed by a matrix of determinant `N` up to `SL₂(ℤ)`. Every modular form
+  then satisfies an exact relation at `τ_Q`, and enough forms pin the point down without evaluating anything.
+  The same two-law method should give Heegner points at 37 (lane D's H1), and singular moduli themselves as
+  points of `X₀(1)`, by elimination instead of enclosure.
