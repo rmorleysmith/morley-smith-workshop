@@ -32,5 +32,6 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   the owner to choose); the Eisenstein part as forms; Waldspurger/Kohnen–Zagier next.
 - C: `σ(eisCM_ζ α) = eisCM_{σζ}(α)` on `Hom`; surjectivity of `eisCM` onto `End` in characteristic 0.
 - D: `Traces37` in general (no Jacobian of `X₀(N)` in the libraries); the leading coefficient (Gross–Zagier, `Ш`).
-- NS: S73's proposals (c) Leray–Hopf limits, (d) Liouville for the inviscid flow, (e) Cheskidov's `α < 1/3`; the
-  Mellin-route decision (S73-PLAN §10.5) is the owner's.
+- NS: S73's proposals (c) Leray–Hopf limits, (d) Liouville for the inviscid flow, (e) Cheskidov's `α < 1/3`. The
+  owner (8 Dec) chose (d) then (c), and decided the Mellin route (S73-PLAN §10.5): kept as a dictionary, stopped as a
+  route.
