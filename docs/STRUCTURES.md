@@ -4561,6 +4561,32 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     and offset `a`: the same regularisation as the partition functions of the 2D Yang–Mills toy (1.139).
   - Higher derivatives `∂ₛ^k ζ(0, a)` should come from the same kernel with `log^k (t + a)` weights.
 
+### 1.144 The Fontaine–Laffaille functor in rank one on `O_{ℚ̄_p}/p`: jump `j` goes to `ω^j ⊗ unr((−1)^j u)`, and the Kummer character of `−p` reduces to Serre's `ω` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms. `FontaineLaffaille/{WildPeriod, RankOneWild, WildGalois, SerreOmega,
+  WildInertia}.lean`, on S74's `GaloisSelmer/FLRankOne.lean` (`flPeriod`, `homRankOneEquiv`, `flPeriodHom`), Mathlib's
+  `PadicAlgCl` and TauCeti's henselian valuation ring and `inertiaKummerCharacter`. Main names: `wildPeriod`,
+  `exists_pow_eq_neg_p`, `exists_pow_eq_near`, `mem_rankOne_wild_iff`, `homRankOneWildEquiv`,
+  `nat_card_hom_rankOne_wild`, `hom_rankOne_wild_galois`, `hom_rankOne_wild_inertia`, `hom_rankOne_wild_frob`,
+  `coe_inertiaKummerCharacter_neg_p`, **`kummerRed_eq_omega`**, **`redRoot_inertiaKummerCharacter_eq_omega`**.
+- **Statement.** Let `O` be the valuation ring of `ℚ̄_p`, `A = O/p`, and `π ∈ O` with `π^{p−1} = −p`. With
+  `Fil^i A = π^i A` and `φ_i(π^i y) = (−1)^i π^i y^p`, `A` is a Fontaine–Laffaille period object over `𝔽_p`. For
+  `u ∈ 𝔽_p^×` and `0 ≤ j ≤ p − 2`, `Hom(M_j(u), A)` has exactly `p` elements: the `𝔽_p`-line spanned by `π^j α`,
+  `α^{p−1} = (−1)^j u`. `σ ∈ G_{ℚ_p}` acts on it by `ω(σ)^j · (σα/α mod 𝔪)`, so `T*(M_j(u)) = ω^j ⊗ unr((−1)^j u)`. Here
+  `σπ/π mod 𝔪 = ω(σ)`, the mod-`p` cyclotomic character, for every `p` and every `σ`.
+- **How.** Rank one: a solution `π^j y` needs `y^p − cy ∈ π^{p−1−j}O`; the `p` roots of `Y^p = cY` are pairwise at
+  distance 1 (`∏_{ζ ≠ 1}(1 − ζ) = p − 1` over `μ_{p−1}`), so `y` is near exactly one of them. Serre's `ω`:
+  `p = (ζ − 1)^{p−1} ∏_k (1 + ζ + ⋯ + ζ^k)`, the product is `≡ −1` (Wilson), so `π/(ζ − 1)` is a unit whose
+  `(p − 1)`-th power is `≡ 1`, and `σπ/π ≡ σ(ζ − 1)/(ζ − 1) ≡ a` when `σζ = ζ^a`.
+- **Classical link.** Our route reached Fontaine–Laffaille's computation of rank-one objects (1982) and Serre's
+  fundamental character of level 1 (1972) `[memory]`. No novelty is claimed.
+- **Could parallel.**
+  - Fibre: one uniformiser `π = (−p)^{1/(p−1)}` carries both the filtration (jumps) and the inertia character, so
+    "jump `j` ↦ `ω^j`" is one fact seen twice.
+  - The limit found on the way: on this period `φ_i(Fil^i) ⊆ Fil^i`, so the non-split extension of `M_j` by `M_0` has
+    only `p` morphisms to `A`, not `p²`. Exactness in rank two needs units in `φ_j(Fil^j)`: Fontaine's `A_cris/p` with
+    divided powers, or Breuil's period. That is the next construction for the wall (S74 §4 (c)).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

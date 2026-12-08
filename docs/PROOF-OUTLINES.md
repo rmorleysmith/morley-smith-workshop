@@ -10560,3 +10560,27 @@ S77-LADDERS §E (13).
    `log Γ(a) − ½ log 2π`.
 
 Done in Lean: all of the above.
+
+## Fontaine–Laffaille in rank one on `O_{ℚ̄_p}/p` (8 Dec 2026)
+
+`FontaineLaffaille/`; STRUCTURES 1.144; S74 §3c. Goal: compute `T*(M_j(u)) = Hom(M_j(u), O/p)` with its Galois action.
+
+1. **The period.** `O = 𝒪[PadicAlgCl p]`, `A = O/pO` (`mk x = mk y ↔ ‖x − y‖ ≤ ‖p‖`); `π` a root of `X^{p−1} + p`
+   (algebraically closed), so `π^{p−1} = 0` in `A` and S74's `flPeriod` applies.
+2. **Norms.** `‖π‖^{p−1} = ‖p‖`, so `π^j z ∈ pO ↔ ‖z‖ ≤ ‖π‖^{p−1−j}`.
+3. **Hensel** (`exists_pow_eq_near`): `‖c‖ = 1`, `‖y^{p−1} − c‖ < 1` give a root `β` of `Y^{p−1} = c` at distance
+   `‖y^{p−1} − c‖`.
+4. **Rank one** (`mem_rankOne_wild_iff`): `φ_j(π^j y) = u π^j y` means `π^j((−1)^j y^p − uy) ∈ pO`, i.e.
+   `‖y^p − cy‖ ≤ ‖π‖^{p−1−j}`; factor `Y^p − cY = Y ∏(Y − α_i)`, roots pairwise at distance 1, so `y` is that close to
+   one root `0` or `α_i = ζα`, `ζ ∈ μ_{p−1}`, whose classes are the multiples `l · mk(π^j α)`.
+5. **Count** (`nat_card_hom_rankOne_wild`): the line has `p` elements since `π^{j}α ∉ pO` (`j ≤ p − 2`).
+6. **Galois** (`hom_rankOne_wild_galois`): `σ` preserves the spectral norm, so acts on `A`; `σπ = ζ(σ)π` with
+   `ζ(σ) ∈ μ_{p−1}`, reduced to `kummerRed σ π ∈ 𝔽_p`; on the line `σ` multiplies by `kummerRed(σ, π)^j kummerRed(σ, α)`.
+7. **Serre's `ω`** (`kummerRed_eq_omega`): `p = (ζ_p − 1)^{p−1} ∏_{k<p−1} Σ_{i≤k} ζ_p^i` and the product reduces to
+   `(p − 1)! = −1`; so `(π/(ζ_p − 1))^{p−1} ≡ 1`, its reduction lies in `𝔽_p^×` and is fixed, and
+   `σπ/π ≡ (ζ_p^a − 1)/(ζ_p − 1) ≡ a`.
+8. **Rank two (negative).** For the non-split `0 → M_0 → M → M_j → 0` a morphism `f` has `φ_j f(e_j) ∈ π^j A` but
+   must equal `c f(e_0) + d f(e_j)` with `f(e_0) = l·unit`; so `l = 0` and `#Hom(M, A) = p`. A bigger period is needed.
+
+Done in Lean: 1–7. Step 8 is an argument recorded for the next stage.
+

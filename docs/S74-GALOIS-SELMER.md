@@ -229,6 +229,26 @@ ring theory alone and compute `T*` on every rank-one object.
   `not_exists_comp_eq_id_peu` describes on the module side.
 - **Link.** The FL splitting lemma (§3b) is stated in jumps. Its Galois reading (sub `1`, quotient `ω^j`) used the cited rule
   "jump `j` ↔ `ω^j`". That rule is now a theorem on our period object; only the comparison with `A_cris` is still cited.
+- **8 Dec 2026: rank one on the genuine period** (`FontaineLaffaille/`, five files, standard axioms; STRUCTURES 1.144).
+  The two cited items of the bridge above are now theorems, on `O/p` with `O = 𝒪[PadicAlgCl p]` (Mathlib's `ℚ̄_p`):
+  - `WildPeriod`: `O/p` is an `𝔽_p`-algebra, `π^{p−1} = −p` has a root in `O`, and `flPeriod` applies to it
+    (`wildPeriod`). Hensel on TauCeti's henselian `O` (`exists_pow_eq_near`).
+  - `RankOneWild`: `T*(M_j(u)) = Hom(M_j(u), O/p)` is the `𝔽_p`-line spanned by `π^j α`, `α^{p−1} = (−1)^j u`
+    (`mem_rankOne_wild_iff`, `homRankOneWildEquiv`, `nat_card_hom_rankOne_wild`: exactly `p` elements). Every solution
+    `π^j y` has `y` within `π^{p−1−j}` of a root of `Y^p = cY`, since those roots are pairwise at distance 1.
+  - `WildGalois`, `WildInertia`: `G_{ℚ_p}` acts on `O/p` and on the line by `kummerRed(σ, π)^j · kummerRed(σ, α)`; on
+    inertia by `kummerRed(σ, π)^j`, on a Frobenius lift by `kummerRed(σ, π)^j (−1)^j u`. TauCeti's
+    `inertiaKummerCharacter` of `−p` is `σπ/π` (`coe_inertiaKummerCharacter_neg_p`).
+  - `SerreOmega`, `WildInertia`: **`kummerRed σ π = ω(σ)`** for every prime `p` and every `σ ∈ G_{ℚ_p}`
+    (`kummerRed_eq_omega`, `redRoot_inertiaKummerCharacter_eq_omega`), from `p = (ζ − 1)^{p−1} ∏ (1 + ζ + ⋯ + ζ^k)` and
+    Wilson. So `T*(M_j(u)) = ω^j ⊗ unr((−1)^j u)` is a theorem about `G_{ℚ_p}`, with no comparison cited.
+  - Witnesses not yet written: the existence of a Frobenius lift in `G_{ℚ_p}` (surjectivity onto `Gal(𝔽̄_p/𝔽_p)`).
+  - **Rank two needs a bigger period.** On `flPeriod` (tame or wild) `φ_i(Fil^i) ⊆ Fil^i`. For the non-split FL extension
+    `0 → M_0 → M → M_j → 0` (`φ_j e_j = c e_0 + d e_j`, `c ≠ 0`, `j ≥ 1`) a morphism `M → O/p` has `c · x_0 ∈ π^j(O/p)`
+    with `x_0` a multiple of a unit, so `x_0 = 0` and `#Hom(M, O/p) = p`, not `p²`: `T*` is not exact on this period.
+    Fontaine–Laffaille's period `A_cris/p` (divided powers, `φ_1(ξ)` a unit) or Breuil's `S`-period is needed there;
+    the equations become Artin–Schreier type in the divided-power variable.
+
 
 ## 3d. Step 3 (d): continuous cohomology. Done 5 Dec 2026
 
@@ -718,8 +738,10 @@ Ribet's own example (1976).
 - **(c) At `ℓ`.** Done for the `χ̄⁻³` class (§3b), under the cited ordinary shape or the cited FL functor. Still open:
   - the FL realization functor in rank one is done on a tame period (§3c), as is "jump `j` ↦ `ω^j ⊗ unr((−1)^j u)`".
     Still open:
-    - higher rank and exactness, which need the wild part of `O_{K̄}/p` (or `A_cris/ℓ`);
-    - the comparison of the tame period with `O_{K̄}/p` as `G_{ℚ_p}`-modules.
+    - higher rank and exactness. The wild period `O_{K̄}/p` does not suffice (8 Dec 2026, §3c: `#Hom = p` on the
+      non-split extension); `A_cris/ℓ` or Breuil's period is needed;
+    - (the comparison of the tame period with `O_{K̄}/p` is no longer needed: rank one is computed on `O_{K̄}/p`
+      itself, with Serre's `ω`, `FontaineLaffaille/`, 8 Dec 2026).
 
     TauCeti's `SerreWeight.lean` is combinatorial (no Galois input). PaperLib (scan of 5 Dec 2026) has the module side:
     - `GaloisDeformation/FontaineLaffaille/{Defs, FilteredPhiModule, CrystallineTangentDim, ExtensionCocycle}.lean` give the
