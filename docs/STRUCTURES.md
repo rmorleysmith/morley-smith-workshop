@@ -5868,3 +5868,36 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   from `kerReduction`, the unit root); Frobenius on `M(u)`.
 - **Could parallel.** Fibre: the roots of `X^{p²} + cpX` and those of `[p](T)` for a height-2 formal group have the
   same Newton polygon, one slope `1/(p² − 1)`; the FL object is the Newton polygon's linear model.
+
+### 1.180 The real period for `Δ > 0` is twice the least real lattice point (37a1: `Ω = 2ω`, globally minimal); `Ш(11a1)[5] = 0` reduced to `#Sel_φ̂(11a1)·#Sel_φ(11a3) ≤ 5` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Szpiro/{RealPeriodPositive, ShaFive11}.lean`, on 1.177. Main names:
+  `cubic_reP_half`, `image_reP_Ioo`, `setLIntegral_Ioi_inv_sqrt_cubic`, `disc_eq_of_root`,
+  **`realPeriod_eq_two_mul_of_lattice`**, `realPeriod_baseChange_eq_two_mul`, **`exists_real_period`**,
+  `exists_isRealPeriod_periodLattice`, `Δ_E37Q`, `isGlobalMinimal_E37Q`, **`exists_minimalRealPeriod_E37Q`**;
+  `card_selmerGroup_eq_card_mul_card_torsionBy`, **`card_selmerGroup_degree_le`**, `card_point_curve11a3`,
+  `card_selmerGroup_five_E11Q`, **`torsionBy_sha_five_E11Q_iff`**, `torsionBy_sha_five_E11Q_of_card_selmerGroup`,
+  `birchSwinnertonDyer_11a1_of_selmer`. 28 theorems, `#print axioms` rechecked by the main session.
+- **Statement.**
+  - TauCeti's `realPeriod` is `2∫_{Ψ₂² > 0} dx/√Ψ₂²` (both branches `±y`). For a lattice with real `g₂`, `g₃` and
+    real points `ℤω`, `e = ℘(ω/2)` is a root of the cubic, `℘` maps `(0, ω/2)` onto `(e, ∞)` (intermediate values,
+    `℘′ ≠ 0`), and `∫_e^∞ dX/√(4X³ − G₂X − G₃) = ω/2`. For `Δ > 0` the egg and the outer branch contribute equally
+    (TauCeti's Möbius substitution, after `G₂³ − 27G₃² = (12e² − G₂)²(G₂ − 3e²)` gives the other roots), so
+    `realPeriod = 2ω`. The real points of a lattice with real invariants are always `ℤω` (conjugation-stable and
+    discrete). For 37a1: `Δ = 37`, globally minimal, `Ω = 2ω` with `ω` supplied.
+  - Descent: `#Sel_m = #(E(ℚ)/mE(ℚ))·#Ш[m]`; `#Sel_{deg φ}(E) ≤ #Sel_φ·#Sel_φ̂` for a separable isogeny. With
+    Vélu's `φ : 11a3 → 11a1` (kernel `ℤ/5`) and `#11a3(ℚ) = 5`: `Ш(11a1)[5] = 0 ↔ #Sel₅(11a1) = 5`, and
+    `#Sel_φ̂(11a1)·#Sel_φ(11a3) ≤ 5` implies it. BSD for 11a1 then needs that bound and `Ш[p] = 0` for `p = 3` and
+    `p ≥ 7`.
+- **Named input.** `#Sel_φ̂(11a1)·#Sel_φ(11a3) ≤ 5`: finite Galois cohomology with local conditions, no `Ш` in it;
+  true (classically `1` and `5`). Route: `ker φ̂ ≅ μ₅` (Weil pairing), `H¹ = ℚˣ/ℚˣ⁵`, unramified outside `{5, 11}`,
+  the condition at 11 trivial by Schaefer's formula (`c₁₁ = 5`, `1`), and 5 not a fifth power mod 11; for `Sel_φ`,
+  the unramified line at 5 (ordinary, étale kernel).
+- **Classical link.** Cremona, *Algorithms* §3.7; Silverman, *Advanced Topics* V.2: the real period; Silverman X.4,
+  Schaefer and Stoll (2004): descent by isogenies `[memory]`. Our links: the lattice-to-integral bridge of 1.177
+  extended to the outer branch; TauCeti's Selmer framework met with the corpus's Mordell–Weil groups at conductor 11.
+  No novelty is claimed.
+- **Open.** The Selmer bound (route above); `Ш[3]` (no rational 3-isogeny; a full 3-descent); `Ш[p]`, `p ≥ 7`;
+  the Atkin–Swinnerton-Dyer congruences.
+- **Could parallel.** Fibre: the two branches of `E(ℝ)` for `Δ > 0` are the two halves `(0, ω/2)` and
+  `(ω/2 + τ/2, …)` of one period strip; the same doubling is the factor 2 between `Ω` and `ω` in BSD for 37a1.
