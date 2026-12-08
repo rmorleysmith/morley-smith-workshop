@@ -7560,8 +7560,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Our links reaching it: the route is S73's own, through the generic `Pic` action (1.209), the orbit count at
   `2` (1.210, 1.212), the class-group count (1.215), and the coordinate bijection here. Only Legendre's
   existence remains as an input. No novelty is claimed.
-- **Open.** B0: Legendre's existence statement for squarefree `n ≢ 7 (mod 8)`, by Ankeny (Dirichlet plus
-  Minkowski) or by Davenport–Cassels with Tau Ceti's Hasse–Minkowski (S73-PLAN §23.4).
+- **Open.** B0, Legendre's existence statement for squarefree `n ≢ 7 (mod 8)`: done in 1.219, by
+  Davenport–Cassels with Tau Ceti's Hasse–Minkowski.
 - **Could parallel.** Fibre: integer points on a quadric correspond to ring maps. The same bijection works for
   any order that is a finite `ℤ`-module, and the count of points on `X² − DX + (D² − D)/4 = 0` becomes a count of
   embeddings. The Gross lattice and `r_Q(n)` for the ternary form of an order are the same computation.
@@ -7648,3 +7648,43 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `ℚ(√−7)` with lane A's (h5) (1.217).
 - **Could parallel.** Mazur–Rubin's Kolyvagin systems of higher depth (TauCeti's `SelmerData` relaxed/strict
   conditions); 37a1 with lane D's Heegner point (1.211); Rubin's cyclotomic Euler system, whose units TauCeti has.
+
+### 1.219 Legendre's existence statement for squarefree `n` by Hasse–Minkowski and a Davenport–Cassels descent, and Gauss's three-squares formula `r₃(n) = 12(H(4n) − 2H(n))` for every `n` with no named inputs (8 Dec 2026)
+
+- **Status.** Lean, standard axioms. S73 route B, B0 (S73-PLAN §23.4 choice, §23.6 sheet, §23.7). Commit `e1feede`.
+  - File: `TauTrack/S73/LegendreThreeSquares.lean`.
+  - Main names: `exists_round`, `exists_int_of_scaled`, **`exists_int_of_rat`**, `exists_sq_add_eq_zero`,
+    `exists_sq_add_sq_eq_neg_one`, `exists_sq_of_mod_eight`, **`exists_padic`**, `represents_atFinitePlace_of`,
+    `represents_atRealPlace_of`, `locallyRepresents`, **`exists_rat`**, **`legendre_squarefree`**, **`gauss`**.
+  - No named inputs. Tau Ceti's `represents_iff_locallyRepresentsScalar` (Hasse–Minkowski over number fields)
+    is used as a theorem; its axioms are standard (checked).
+- **Statement.**
+  - *Davenport–Cassels for `x² + y² + z²`.* If `Q(z) = nd²` with `z ∈ ℤ³`, round `z = dq + r` with
+    `2|rᵢ| ≤ d`. Either `r = 0`, and then `Q(q) = n`, or `e = nd − dQ(q) − 2⟨q, r⟩` satisfies `de = Q(r)`,
+    so `0 < e < d`. The point `z' = eq + (Q(q) − n)r` has `Q(z') = ne²`. Descent on `d` turns every rational
+    point into an integral one.
+  - *Local points.* In `ℤ_p`, `p` odd, `−1 = α² + β²` by Hensel from `𝔽_p`, and then
+    `((n − 1)/2·α)² + ((n − 1)/2·β)² + ((n + 1)/2)² = n`. In `ℤ₂`, `u ≡ 1 (mod 8)` is a square by Hensel
+    (`‖1 − u‖ ≤ 1/8 < 1/4 = ‖2‖²`), and `n − b² − c² ≡ 1 (mod 8)` for a suitable `(b, c)` whenever
+    `n ≡ 1, 2, 3, 5, 6 (mod 8)`. At `ℝ`, `(√n, 0, 0)`.
+  - *Global.* Mathlib's `padicEquiv` carries the points to Tau Ceti's completions. Hasse–Minkowski gives a
+    rational point, and the descent gives an integral one. So every squarefree `n ≢ 7 (mod 8)` is a sum of
+    three squares, and with 1.216, `r₃(n) = 12(H(4n) − 2H(n))` for every `n`.
+- **Classical link.**
+  - Legendre's three-square theorem (1798), existence half; Gauss (1801, art. 291–292) for the count.
+  - The Hasse–Minkowski theorem (Hasse 1923). The Davenport–Cassels lemma (Cassels, *Rational Quadratic
+    Forms*, ch. 6; for three squares already Aubry 1912) `[memory]`.
+  - Gauss's formula in Zagier's normalisation, through Hurwitz class numbers.
+
+  Our links reaching it: the count comes from S73's route B (1.209, 1.210, 1.212, 1.215, 1.216), through the
+  `Pic` action on optimal embeddings into the Hurwitz order and the orbit count at `2`. Existence is the
+  local–global principle as Tau Ceti states it, plus the descent. This reaches Gauss's formula for all `n` from
+  S73's reduction to squarefree `n` (round 18). No novelty is claimed.
+- **Open.**
+  - The general existence statement: `n` is a sum of three squares unless `n = 4^a(8b + 7)`. It follows from the
+    squarefree case and S73's reduction, or directly, since `exists_padic` needs only `n` modulo `8`.
+  - `r_Q(n)` for the ternary forms of other class-number-one orders, by the same route (1.216 Could parallel).
+- **Could parallel.** Fibre: a rational point becomes an integral one by reflecting through the nearest lattice
+  point. The descent is the Euclidean algorithm for `ℤ³` with the norm `Q`. It works for any positive form with
+  covering radius `< 1`; for the Hurwitz order's norm form this is the same rounding as its class number one
+  (1.209).

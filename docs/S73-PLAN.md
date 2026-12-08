@@ -5863,3 +5863,20 @@ code.
 **Classical.** Legendre (1798); Gauss (1801, art. 291); Hasse–Minkowski (Hasse 1923); Davenport–Cassels
 (Cassels, *Rational Quadratic Forms*, ch. 6 lemma, attributed to Davenport and Cassels; Aubry 1912 for
 three squares) `[memory]`.
+
+### 23.7 B0 (done, 8 Dec 2026)
+
+`e1feede`, `S73/LegendreThreeSquares.lean`, following the sheet of §23.6 step by step.
+- **Davenport–Cassels**: `exists_round`, `exists_int_of_scaled` (strong induction on the denominator,
+  identities by `linear_combination`), `exists_int_of_rat`.
+- **Local points**: `exists_sq_add_eq_zero` (Hensel for `X² + c`), `exists_sq_add_sq_eq_neg_one`,
+  `exists_sq_of_mod_eight`, `exists_padic`.
+- **Places**: `represents_atFinitePlace_of` and `represents_atRealPlace_of` are stated over a general number
+  field `K`. At `K = ℚ` the completion carries two `ℚ`-algebra structures (`DivisionRing.toRatAlgebra` and
+  `instAlgebraAdicCompletion`), and `padicEquiv.symm` re-synthesises the wrong one. The proof therefore uses
+  only the forward `padicEquiv`, through `EquivLike.surjective` and `injective`.
+- **Global**: `locallyRepresents`, `exists_rat` (Tau Ceti's Hasse–Minkowski), `legendre_squarefree`.
+- **`gauss`**: `r₃(n) = 12(H(4n) − 2H(n))` for every `n`, with no named inputs and standard axioms only.
+
+Route B is complete: B0–B8 are in Lean. The pairs `(I, φ)` version for lane D waits for lane D to ask
+(main, 8 Dec).

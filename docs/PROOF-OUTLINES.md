@@ -10907,7 +10907,8 @@ Done in Lean: 1–7. Step 8 is an argument recorded for the next stage.
 ## S73 route B: the class group on optimal embeddings into the Hurwitz order (8 Dec 2026)
 
 S73/{OptimalEmbeddingsPic, QuaternionOrders, HurwitzClassOne, HurwitzOrbits, HurwitzOrbitsQuadratic,
-OptimalEmbeddingsCount, HurwitzCount, HurwitzEichler, HurwitzGauss}; STRUCTURES 1.209–1.210, 1.212, 1.215–1.216;
+OptimalEmbeddingsCount, HurwitzCount, HurwitzEichler, HurwitzGauss, LegendreThreeSquares}; STRUCTURES 1.209–1.210,
+1.212, 1.215–1.216, 1.219;
 S73-PLAN §23. Goal: `Pic(O_D)` has `1 − (D/2)` orbits on optimal embeddings `O_D → 𝒪` modulo `𝒪ˣ`, and from it
 Gauss's `r₃(n) = 12(H(4n) − 2H(n))`.
 
@@ -10947,4 +10948,11 @@ Gauss's `r₃(n) = 12(H(4n) − 2H(n))`.
     `r₃(n) = 24H(n)` (`n ≡ 3 mod 8`, `χ₈ = −1`). S73's reduction (`gauss_of_squarefree_classical`) then gives
     `r₃(n) = 12(H(4n) − 2H(n))` for all `n`, given Legendre's existence statement.
 
-Done in Lean: 1–17. Open: B0, Legendre's existence statement (S73-PLAN §23.4 routes).
+18. **Local points.** At odd `p`, `−1 = α² + β²` (Hensel from `𝔽_p`), so `n = ((n−1)/2·α)² + ((n−1)/2·β)² +
+    ((n+1)/2)²`. At `2`, `n − b² − c² ≡ 1 (mod 8)` for suitable `b, c`, and Hensel takes its square root.
+    At `ℝ`, `√n`. Hasse–Minkowski (Tau Ceti) gives a rational point.
+19. **Descent (Davenport–Cassels).** Round `z/d` to `q`, with remainder `r`. Then `e = Q(r)/d` lies in `(0, d)`,
+    and the second intersection `eq + (Q(q) − n)r` of the line with the sphere has denominator `e`. So
+    every squarefree `n ≢ 7 (mod 8)` is a sum of three squares, and 17 holds with no hypothesis.
+
+Done in Lean: 1–19. Gauss's formula holds for every `n` with no named inputs (`LegendreThreeSquares.gauss`).
