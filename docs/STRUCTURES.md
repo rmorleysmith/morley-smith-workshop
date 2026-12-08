@@ -5968,3 +5968,42 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   a finite group (`Q₈`, dicyclic of order 12) acts on the eight fermion modes of 1.175 by signed permutations, and
   the Euler factor sees only its 20 invariant combinations, among which the `Ψ²` monomials are not. The diagonal part
   of inertia alone would leave 26.
+
+### 1.183 Shimura equivariance for every `T(n)`; Kohnen's isomorphism at `λ = 9, 11` (`φ₁₂,₁ ↦ −81920·ΔE₁₀`); the central value `L(f ⊗ χ_D, k)` as a rapidly convergent series with root number `+1`; Petersson norms on `Γ₀(4)`; Kohnen–Zagier at `D = −4` stated (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/ShimuraKohnen/{LiftHeckeN, LiftWitnessTwelve,
+  TwistCentral, PeterssonNorms}.lean`, on 1.178, S75's `TwistFricke` and TauCeti's `frickeCompletedL`,
+  `peterssonInnerFd`; `scripts/numerics/shk_kz_constant.py` (floats printed, not asserted). Main names:
+  **`heckeTAt_mul_eq_sum`**, `kohnenTN_mul_of_coprime`, `liftLin_kohnenTN`, **`heckeT_shkCusp_n_of_eigen`**,
+  **`liftLin_nine_bijective`**, **`liftLin_eleven_bijective`**, `hecke_chiTwelve_two`, `hecke_chiTwelve_three`,
+  `normalizedFricke_twistOne`, **`twistOne_chiD_functional_equation`**, **`L_twistOne_chiD_center`**,
+  `differentiable_L_deltaE6_chiNeg4`, `functional_equation_deltaE6_chiNeg4`, `L_deltaE6_chiNeg4_nine`, `plusPet`,
+  `setIntegral_petNorm_eq_of_isFundamentalDomain`, **`plusPet_pos`**, `petOne_eq_peterssonInnerFd`, `petOne_pos`;
+  the statement `KohnenZagierMinusFour` (a `def`, used nowhere as a hypothesis). 147 theorems, `#print axioms`
+  rechecked by the main session.
+- **Statement.**
+  - Hecke's rule `T(m)T(n) = Σ_{d | (m,n)} d^{k−1}T(mn/d²)` as operators; `T(m²n²) = T(m²)T(n²)` on the plus
+    space for coprime `m`, `n`; so the lift intertwines `T(n²)` with `T(n)` for every `n`.
+  - `φ₁₂,₁` gives a plus form of weight 23/2 lifting to `−81920·ΔE₁₀`; the lift is an isomorphism
+    `S⁺_{λ+½} ≅ S_{2λ}` at `λ = 9` and `λ = 11` (both lines). The Saito–Kurokawa eigenvalues of `χ₁₂`, `2784` and
+    `107352` (`= τ₂₂(p) + p¹¹ + p¹⁰`), are derived.
+  - For every level-one cusp form of weight `2n + 2` and fundamental `D` with `(−1)^{n+1}·sign D = 1`:
+    `W_{D²}(f ⊗ χ_D) = χ_D(−1)(f ⊗ χ_D)`, root number `+1`, and
+    `L(f ⊗ χ_D, n + 1) = 2(2π/|D|)^{n+1}/n!·Σ_j χ_D(j)a_j G_n(2πj/|D|)` with `G_n` an incomplete gamma integral. For
+    `ΔE₆ ⊗ χ₋₄`: entire, functional equation, and `L(9) = 2(π/2)⁹/8!·Σ_j χ₋₄(j)τ₁₈(j)G₈(πj/2) ≈ 1.70646`.
+  - `⟨h, h⟩ = 4^{−(k−½)}∫_𝒟(|h₀|² + |h₁|²)v^{k−½}dμ` equals Kohnen–Zagier's normalisation (six cosets of `Γ⁰(4)`),
+    is independent of the fundamental domain and positive for `h ≠ 0`; `⟨f, f⟩` agrees with TauCeti's.
+  - `KohnenZagierMinusFour`: `c(4)²/⟨h, h⟩ = (8!/π⁹)·2¹⁷·L(ΔE₆ ⊗ χ₋₄, 9)/⟨ΔE₆, ΔE₆⟩`. The script integrates both
+    norms over `𝒟` (`4.594736·10⁻⁶`, `6.074966·10⁻¹¹`): the two sides agree to `10⁻¹⁴`.
+- **Not in Lean.** Kohnen–Zagier itself: (c) adjointness of the lift (Fubini on `𝒟 × 𝒟`; needs the kernel bound
+  explicit in `z`, `|ΔE₆| ≤ Ce^{−2πy}` on `𝒟`, joint continuity of the kernel) and (d) the unfolding of `⟨f, K⟩`
+  to `L(f ⊗ χ₋₄, 9)` (Zagier's `f_{k,D}`); `L(ΔE₆ ⊗ χ₋₄, 9) ≠ 0` (needs tail bounds).
+- **Classical link.** Hecke (1937): the multiplication rule; Shimura (1973), Kohnen (1980): equivariance and the
+  isomorphism; Maass, Andrianov, Zagier: Saito–Kurokawa; Atkin and Li (1978): Fricke eigenvalues of twists;
+  Cremona, Dokchitser (2004): central values as series; Kohnen and Zagier (1981) `[memory]`. Our links: the corpus's
+  `T(p²)` chain with TauCeti's Hecke operators; S75's `TwistFricke`; the diagonal of 1.164's pairing as the
+  Petersson norm. No novelty is claimed.
+- **Open.** (c), (d) as above; then Kohnen–Zagier at `D = −4` for the witness, and the non-vanishing.
+- **Could parallel.** Fibre: the central value is a sum of `τ₁₈(j)` against one incomplete gamma kernel, the same
+  shape as Lerch's formula (row 8) and the rank series for 37 and 389 (row 3): a rapidly convergent kernel sum
+  bounded in exact arithmetic would give `L(ΔE₆ ⊗ χ₋₄, 9) ≠ 0` as it gave `L′(37a1, 1) ≠ 0`.
