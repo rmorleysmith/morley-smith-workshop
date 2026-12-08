@@ -7201,3 +7201,58 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Open.** Nothing from these targets.
 - **Could parallel.** Fibre: any central element acting by a scalar `a` with `a − 1` invertible kills `H¹` of the
   quotient; the same lemma serves every Euler-system argument where the image contains a nontrivial homothety.
+
+### 1.208 Kohnen–Zagier at `D = −4` for `ΔE₆` in Lean with no hypothesis: `c_h(4)²/⟨h, h⟩ = 8!/π⁹ · 2¹⁷ · L(ΔE₆ ⊗ χ₋₄, 9)/⟨ΔE₆, ΔE₆⟩`, by pairing the Shintani adjoint with the Jacobi Poincaré series `P₄` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms or fewer (139 declarations rechecked by the main session; `mk0`,
+  `mk0_injective` use none, `mem_range_mk0` only `propext`).
+  - Files: `TauTrack/ShimuraKohnen/{PoincareTheta, PoincarePairing, AdjointDecay, PoincareAdjoint}.lean`.
+  - Main names: `fib_theta_pair`, `hasSum_pj_components`, `PlusLaws`, `PlusPair`, `integral_strip_uF_eq_fdo`,
+    `integral_fdo_uW`, **`plusInner_pjPlus`**, **`pjPlus_eq_betaJ`**, `betaJ_neg`, `kerZero`,
+    `integral_Ioo_cuspForm_eq_zero`, **`exists_norm_adjMu_le_exp`**, `adjC`, `plusLaws_adjC`, `continuous_adjC`,
+    `adjPair`, `integral_fdo_uW_adj`, **`kohnenZagierMinusFour`**.
+  - No named inputs. The statement `KohnenZagierMinusFour` (1.183, `PeterssonNorms`) was fixed before any proof and
+    checked numerically to `10⁻¹⁴` then; both norms are TauCeti-compatible Petersson products (`petOne` is TauCeti's
+    level-one pairing; `plusPet` is Kohnen–Zagier's `Γ₀(4)` product with their `1/6`), and both are positive
+    (`plusPet_hTen_pos`, `petOne_deltaE6_pos`), so the identity is not vacuous. The hypotheses (H) and (D) of 1.187
+    are both gone: (D) in 1.195, (H) here.
+- **Statement.**
+  - *(p5) Theta orthogonality.* The fibre integral of `φψ̄v¹⁰e^{−4πy²/v}` for two index-1 Jacobi forms is
+    `v¹⁰/(2√v)·(h₀ḡ₀ + h₁ḡ₁)` in their theta components (the `a`-integral as a sum over `ℤ × ℤ`, the `b`-integral by
+    Gaussian tiling). So 1.202's fibre unfolding becomes `Σ_γ (Im γτ)^{19/2}/2·e(γτ)Ȳ₀(γτ)` for any pair `(Y₀, Y₁)`
+    with the plus laws.
+  - *The `SL₂` unfolding.* For any `PlusPair` (the `S`, `T` laws of `(h₀, h₁)`, `Y₀` continuous,
+    `(|Y₀|² + |Y₁|²)v^{19/2}` bounded) whose `Y₀` has `e(τ)`-coefficient `c`:
+    `∫_𝒟 (v^{19/2}/2)(P₀Ȳ₀ + P₁Ȳ₁) = κ_J c̄`, `κ_J = Γ(17/2)/(4π)^{17/2}`. For plus forms,
+    `⟨P₄, H⟩ = 2·4^{−19/2}κ_J·c̄_H(4)`, and so `P₄ = βh` with `β = −4κ_J/(4^{19/2}⟨h, h⟩) < 0` (from
+    `c_h(4) = −2`).
+  - *Cusp decay of the adjoint.* The kernel terms from the forms with `a = b = 0` depend only on `y`; above height 1
+    the domain is the half-strip `|x| < ½`, where `∫ f(x + iy) dx = 0` for a cusp form `f` (the constant
+    `q`-coefficient vanishes). The other terms decay. Hence `|(Φ*f)_μ(τ)| ≤ D√v·e^{−π(v−1)/8}` for `v ≥ 1`, every
+    level-one cusp form `f` and every `λ ≥ 1`.
+  - *The closing step.* `Φ*(ΔE₆)` on `ℂ` (`adjC`) is integrable, satisfies the plus laws (the kernel's `S`, `T` laws
+    under the integral), is continuous, and has `(|A₀|² + |A₁|²)v^{19/2} = O(1)`; so it is a `PlusPair`, and its
+    `e(τ)`-coefficient is 1.195's `b = 2⁹·8!/π⁹·L(ΔE₆ ⊗ χ₋₄, 9)`. Then `lift_adjoint` with `Φh = −4096ΔE₆`,
+    `P₄ = βh`, the pairing of `P₄` with `A` and the value of `β` give `kohnenZagierMinusFour`.
+- **Not in Lean.** Other discriminants `D < 0` and the general weight; `λ = 11` (1.183's isomorphism); the holomorphy
+  of `Φ*f` itself (not needed).
+- **Classical link.** Kohnen and Zagier, *Values of L-series of modular forms at the center of the critical strip*,
+  Invent. Math. 64 (1981), Thm. 1 `[memory]`; Kohnen (1985); Shintani (1975); Eichler–Zagier (1985) §5 for Jacobi
+  Poincaré series `[memory]`. Waldspurger's theorem is the general form.
+
+  Our links reaching classical results: the Shintani adjoint is paired with the Poincaré series `P₄`, which spans
+  `S⁺_{19/2}`, so the adjoint's holomorphy is never proved; only its laws, continuity, growth and one Fourier
+  coefficient enter. Lane B judges this close to Kohnen–Zagier's own unfolding. Other links: the corpus's
+  `toPlusCuspForm` and Kohnen's isomorphism at `λ = 9`; 1.195's ray integral made constant by the identity
+  theorem; Mathlib's `qExpansion_coeff_eq_intervalIntegral` for the vanishing constant term. No novelty is claimed.
+
+  Absence check, 8 Dec 2026: `grep -rniE "kohnen|waldspurger"` over TauCeti (pin `0ebf08e`, `.lake/packages`)
+  finds only citations of Kohnen–Zagier's *Modular forms with rational periods* and of Gross–Kohnen–Zagier;
+  `grep -rliE "kohnen.?zagier|waldspurger"` over Mathlib finds none; `git grep` of morley-smith-formal
+  `origin/main` finds our own Kohnen plus-space files only; `gh search code` for `KohnenZagier`, `Kohnen–Zagier`
+  and `Waldspurger` finds PaperLib's Kohnen–Ono indivisibility, its Eichler–Zagier Jacobi notes and a local
+  Waldspurger–Tunnell toric functional, and no central-value formula.
+- **Open.** Kohnen–Zagier for other `D < 0` (the same chain with `P_{|D|}` and the twisted kernel), and `λ = 11`.
+- **Could parallel.** Fibre: to identify an adjoint with a known form, pair it with a Poincaré series that spans the
+  space, and only the Fourier coefficient it reproduces is needed. The same move applies to the Saito–Kurokawa lift
+  (the Maass lift of S66) and to the Shimura lift for other `D`.

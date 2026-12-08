@@ -19,7 +19,7 @@ Stage (b) of Kohnen–Zagier at `D = −4`, `λ = 9`, and the exact statement of
 * **`petOne`**: `⟨f, f⟩ = ∫_{𝒟} |f|²y^k dμ`; **`petOne_eq_peterssonInnerFd`**: it is Tau Ceti's
   level-one pairing; **`petOne_pos`**: positive for `f ≠ 0`.
 * **The witness**: **`plusPet_hTen_pos`**, **`petOne_deltaE6_pos`**.
-* **`KohnenZagierMinusFour`** (a statement, not proved):
+* **`KohnenZagierMinusFour`** (the statement; proved in `PoincareAdjoint.kohnenZagierMinusFour`):
   `c(4)²/⟨h, h⟩ = (8!/π⁹)·2^{17}·L(ΔE₆ ⊗ χ₋₄, 9)/⟨ΔE₆, ΔE₆⟩`, `2^{17} = 4^{λ−½}`. The script
   `scripts/numerics/shk_kz_constant.py` computes both norms by Gauss–Legendre over `𝒟`
   (`⟨f, f⟩ = 4.594736 · 10^{−6}`, `⟨h, h⟩ = 6.074966 · 10^{−11}`) and finds the two sides equal

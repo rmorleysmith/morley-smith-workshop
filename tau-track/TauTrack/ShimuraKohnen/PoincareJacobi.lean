@@ -757,8 +757,7 @@ end Holomorphy
 section Fields
 
 /-- `P^J` on `ℍ × ℂ`, extended by `0` off it (the `JacobiForm` structure asks for the elliptic law
-at
-every `τ`). -/
+at every `τ`). -/
 noncomputable def pjFun (τ z : ℂ) : ℂ := if 0 < τ.im then pjSeries τ z else 0
 
 theorem pjFun_of_pos {τ : ℂ} (hτ : 0 < τ.im) (z : ℂ) : pjFun τ z = pjSeries τ z := by
