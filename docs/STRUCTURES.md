@@ -4978,3 +4978,51 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Kummer theory `H¹(μ_p) ≅ ℚ_p^×/p` as an isomorphism (here the explicit cocycle equality).
 - **Could parallel.** Fibre: the logarithm truncated at `p` is the Fontaine–Laffaille period map in weight one; the
   class `c` is `−k`, the first `p`-adic digit of `(β^p − 1)/p`.
+
+### 1.156 Szpiro through the height: Szpiro ratios of the ladder curves in Tate's-algorithm conductors, Silverman's formula for the Faltings height, Frey's height conjecture ⇒ Szpiro, Zagier's degree formula at level 11, and Deligne's minimum at `j = 0` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, two named inputs (below). `TauTrack/Szpiro/{Ratios, ModularDegree11,
+  FaltingsHeight}.lean`; scripts `scripts/numerics/szpiro_{level11_lattice, faltings_height, frey_calibration}.py`.
+  Main names: `algorithmicSzpiroRatio_eq_log_div_log_radical`, **`algorithmicSzpiroRatio_E11Q`** (`= 5`),
+  `algorithmicSzpiroRatio_E27Q`, `_E37Q`, `_E389Q`, `_E5077Q` (`= 1`), `absNorm_minimalDiscriminantIdeal_le_pow_five`,
+  `covolume_periodLatticeℤ`, `tendsto_LSeries_symSq11_covolume`, `zagier_degree_E11C`, `archimedeanTerm_smul`,
+  `archimedeanTerm_ρ`, **`faltingsHeightℂ_eq`**, `stableFaltingsHeight_eq_of_j_eq`, `exists_le_stableFaltingsHeight`,
+  **`algorithmicSzpiroConjecture_of_freyHeightConjecture`**, `stableFaltingsHeight_E27Q_eq`,
+  `zagier_degree_faltingsHeight_E11Q`, `im_pow_six_mul_norm_discriminant_le`, **`stableFaltingsHeight_E27Q_le`**.
+- **Statement.**
+  - Ratios in TauCeti's `algorithmicSzpiroRatio`: for a global-minimal semistable equation over `ℤ`,
+    `σ = log|Δ|/log rad|Δ|`; `σ(11a1) = 5` (`Δ = −11⁵`); `σ = 1` for 37a1, 389a1, 5077a1 and for 27a3 (additive at 3:
+    Tate's algorithm gives type II and conductor exponent 3, `N = 27 = |Δ_min|`).
+  - The height, normalised as `h = −½ log covol(Λ_E)` for the Néron lattice: `y⁶|Δ(τ)| = (y|η|⁴)⁶` is
+    `SL₂(ℤ)`-invariant and bounded on `ℍ`, and for every `τ` with `j(τ) = j(E)`,
+    `h(E) = (1/12) log|Δ_E| − (1/12) log(y⁶|Δ(τ)|) − log 2π`; the stable height depends only on `j` and is bounded
+    below over `ℚ`. Hence Frey's height conjecture, stated as `h(E) ≤ (½ + ε) log N + C`, implies TauCeti's
+    `AlgorithmicSzpiroConjecture`.
+  - Values: at `j = 0`, `h_st = −½ log(3Γ(1/3)⁶/(32π⁴)) − log 2π` (≈ `−1.32112`; plus `½ log π` it is Deligne's
+    `−0.74875…`), from the corpus's Chowla–Selberg `η(ρ)`. At level 11, unconditionally, the covolume of the period
+    lattice of `f₁₁` is `⟨f, f⟩` and `L(Sym² f, s) → 8π³ covol/11` as `s → 2⁺`.
+  - Under `ModularParametrization11`: `Area(11a1) = 4π²⟨f, f⟩`, `deg φ = 1` (Zagier's formula), `4π²⟨f, f⟩e^{2h} = 1`,
+    and `L(Sym² f, 2) = (2π/11)e^{−2h(11a1)}`.
+  - Under `EpsteinMinimalAtRho`: `y⁶|Δ|` attains its maximum `(3Γ(1/3)⁶/(32π⁴))⁶` at `ρ`, and `h_st(27a3) ≤ h_st(E)`
+    for every `E/ℚ` (Deligne's minimum).
+- **Named inputs.** `ModularParametrization11`: the period lattice of 11a1 is `2πi` times the lattice of periods of
+  `f₁₁` (true: `X₀(11) = 11a1`, degree 1, Manin constant 1; Edixhoven, Cremona); it mentions no `⟨f, f⟩` and no
+  `L`-value; witness `szpiro_level11_lattice.py` (an integer change of basis of determinant `−1`). `EpsteinMinimalAtRho`:
+  the Epstein zeta of the unit-covolume lattice is smallest at `ρ` for every `s > 1` (true: Rankin 1953, Cassels 1959,
+  Ennola and Diananda 1964; Montgomery 1988 for theta); it mentions no `Δ`, `η` or height; witness
+  `szpiro_faltings_height.py` on a grid of the fundamental domain. `FreyHeightConjecture` is a conjecture and appears
+  only as the hypothesis of an implication.
+- **Calibration.** Reyssat's triple `2 + 3¹⁰·109 = 23⁵` (quality ≈ 1.6299): its Frey curves have `N = 240672` and
+  `5.39 < σ < 5.40`, checked as exact integer inequalities.
+- **Classical link.** Szpiro (1990); Oesterlé (1988); Frey (1989); Zagier, *Modular parametrizations* (1985); Silverman
+  (1986); Deligne, Bourbaki 616 (1984); Chowla–Selberg (1967); Rankin, Cassels, Ennola, Diananda. Our links: the
+  corpus's bilinear relation at level 11 read as a lattice covolume (giving Zagier's formula and
+  `L(Sym² f, 2) = 2π·Area/11`); TauCeti's uniformisation with our covolume lemma (Silverman's formula); the corpus's
+  `η(ρ)` (Deligne's constant); TauCeti's Kronecker limit formula (the maximum at `ρ` from Epstein minimality).
+  No novelty is claimed; Szpiro's conjecture itself is open and is not approached.
+- **Open.** Discharge `EpsteinMinimalAtRho` (Montgomery's `θ(ρ, t) ≤ θ(τ, t)` then Mellin, or Cassels/Ennola; the
+  corpus has the critical point at `ρ` for every `s` and the `s → ∞` limit, Hermite's systole); Eichler–Shimura at
+  level 11 for `ModularParametrization11`.
+- **Could parallel.** Fibre: the archimedean term of the height is TauCeti's `logPeriod`, the same `y|η|⁴` as the
+  S44/S45 systole and the eta–zeta ladder: Deligne's minimum at `j = 0` is the systole's maximum at `ρ`, seen at
+  `s = 1` instead of `s = ∞`.
