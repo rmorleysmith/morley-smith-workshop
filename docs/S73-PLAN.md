@@ -5142,7 +5142,8 @@ of `B_k` small uniformly in `N`.
 
 **Not formalised.**
 - Finiteness of the absolute-equilibrium measures (`α` large against `|β| max|k|`, up to the
-  normalisation of `E` and `H`), and the microcanonical measure on each energy sphere.
+  normalisation of `E` and `H`), and the microcanonical measure on each energy sphere. Both
+  done in round 15 (§19).
 - Weak continuity of `U` in `L²` as a statement, and the strong energy inequality from almost
   every starting time. Both follow from what is proved, but neither is stated.
 - The physical-space weak form with smooth divergence-free test functions. It follows from ours
@@ -5154,5 +5155,124 @@ of `B_k` small uniformly in `N`.
 - Weak–strong uniqueness in Fourier variables: a Leray–Hopf solution agrees with a smooth one
   while the smooth one exists (Prodi–Serrin, Leray).
 - The absolute equilibria as finite measures, with Kraichnan's spectra (per mode proportional to
-  `α/(α² − β²|k|²)`, up to normalisation) computed mode by mode on `S_N`.
+  `α/(α² − β²|k|²)`, up to normalisation) computed mode by mode on `S_N`. Chosen by the owner
+  and done in round 15 (§19).
 - (e) Cheskidov's range `α < 1/3`, if the owner wants it later.
+
+## 19. Round 15: Kraichnan's absolute equilibria as finite measures (8 Dec 2026)
+
+The owner's choice of 8 Dec 2026, relayed by the main session: the finite absolute equilibria with
+Kraichnan's spectra (§18.4, second proposal), because it meets the corpus at `r₃(n)` and the
+class numbers; the microcanonical measure if it comes cheaply. Commit `73e48dc`.
+
+Files `S73/HelicalBasis.lean` (627 lines), `S73/KraichnanEquilibrium.lean` (960). Standard
+axioms. Conventions as in §18: `E = ∑_{k ∈ S} |û_k|²` and `H = ∑_{k ∈ S} Re(û_k · conj ω̂_k)`
+with `ω̂_k = ik × û_k`, and `μ` any Haar measure of `V(S)`.
+
+### 19.1 The helical basis
+
+For `k ≠ 0`, `κ = |k|` and a real `a ⊥ k`, put `h± = κa ± i(k × a)` (Moses 1971, Lesieur 1972,
+Kraichnan 1973, Constantin–Majda 1988, Waleffe 1992).
+
+- **`cross_hp`, `cross_hm`; `vort_hpk`, `vort_hmk`**: `ik × h± = ±κh±`. The two helical
+  modes are the eigenvectors of the curl on `k^⊥`.
+- `hp_dot_hm`, `hp_dot_hp`, `hm_dot_hm`: `h₊ · h₋ = 2κ²|a|²` and `h± · h± = 0`. Also
+  `star_hpv`: `conj h₊ = h₋`.
+- **`complete`**: `(u · h₋)h₊ + (u · h₊)h₋ = 2κ²|a|²u` for `u ⊥ k`. It comes from the
+  componentwise identity `resolution`, `|k|²|a|²u = |k|²(u·a)a + (u·(k×a))(k×a) + |a|²(u·k)k`
+  when `a ⊥ k`.
+- The frame: `a = aux(k) × k`, with an integer auxiliary vector, and `N_k = 2|k|²|a|²`
+  (`nrm_pos`).
+- `Pos`: the lexicographic half-space, with `half S = S ∩ Pos`. `sum_split` and `prod_split`
+  rewrite sums and products over `S` as sums over `half S` of the pairs `k, −k`.
+- **Coordinates.** `Idx S = half S × Fin 4`. Write `û_k = z₊h₊ + z₋h₋` for `k ∈ half S` and
+  `û_{−k} = conj û_k`. **`equiv`** is the real linear isomorphism `(Idx S → ℝ) ≃ₗ[ℝ] V(S)`.
+- **`En_toSt`, `Hel_toSt`, `quad_toSt`**: `αE + βH = ∑_i coef(i) x_i²` with
+  `coef(k, j) = 2N_k(α + β|k|)` for `j = 0, 1` and `2N_k(α − β|k|)` for `j = 2, 3`.
+
+### 19.2 Gaussians, and Haar measure in helical coordinates
+
+- `integral_gauss`: `∫ e^{−∑ c_i x_i²} = ∏ √(π/c_i)`.
+- `lintegral_gauss_eq_top`: the integral is infinite as soon as some `c_i ≤ 0`, by a slab.
+  `lintegral_gauss_ne_top_iff` is the resulting equivalence.
+- `integral_sq_mul_gaussian`: `∫ t² e^{−bt²} = √(π/b)/(2b)`, from `Γ(3/2) = √π/2`.
+  `integral_quad_mul_gauss` is equipartition: `⟨∑ w_i x_i²⟩ = ∑ w_i/(2c_i)`.
+- `mequiv`, `scale`, `lintegral_eq`, `integral_eq`: every Haar measure of `V(S)`, pulled back
+  by `equiv`, is a positive multiple (`addHaarScalarFactor`) of Lebesgue measure.
+
+### 19.3 Kraichnan's results (`S73/KraichnanEquilibrium.lean`)
+
+- **`isFiniteMeasure_iff`**: **Kraichnan's realisability condition**. `e^{−αE − βH} dμ` is a
+  finite measure iff `|β| |k| < α` for every `k ∈ S`.
+- **`Z_toReal`**: `Z(α, β) = c_μ ∏_{k ∈ half S} π²/(4N_k²(α² − β²|k|²))`.
+  **`Z_mul_prod`, `Z_sq_mul_prod`**: free of `μ` and of the frame,
+  `Z(α, β)² ∏_{k ∈ S} (α² − β²|k|²) = Z(1, 0)²`.
+- **`integral_modeE`**, **`integral_modeH`**: **Kraichnan's spectra**, mode by mode:
+  `⟨|û_k|²⟩ = α/(α² − β²|k|²)` and `⟨Re(û_k · conj ω̂_k)⟩ = −β|k|²/(α² − β²|k|²)`.
+  The means are taken against `e^{−αE−βH}`, stated as `∫ F e^{…} dμ = c ∫ e^{…} dμ`. The
+  ratio is `−β|k|²/α`: the helicity spectrum is `|k|²` times the energy spectrum, with the sign
+  of `−β`. `integral_sum_modeE` gives the same for any set of modes.
+- At `β = 0` this is Lee's equipartition (1952): `⟨|û_k|²⟩ = 1/α` for every `k`.
+
+### 19.4 The lattice ball: shells, `r₃(n)`, class numbers
+
+- `prod_ball_eq`: a product over `S_N` of a function of `|k|²` is `∏_{n=1}^N f(n)^{r₃(n)}`.
+- **`Z_ball`**: for `α > |β|√N`,
+  `Z(α, β)² ∏_{n=1}^N (α² − β²n)^{r₃(n)} = Z(1, 0)²`. Each shell `|k|² = n` enters with
+  multiplicity `r₃(n)`, the `n`-th coefficient of `θ³` (`LatticeShells.hasSum_r3`).
+- **`Z_ball_hurwitz`**: for `N < 32` the exponents are Gauss's class-number counts
+  `12(H(4n) − 2H(n))` (`LatticeShells.r3_eq_hurwitz`, TauCeti's `hurwitzClassNumber`).
+- **`integral_shell_modeE`**: the energy of the shell `|k|² = n ≤ N` has Gibbs mean
+  `r₃(n) α/(α² − β²n)`.
+
+**Reading.** At `β = 0` the shell spectrum is `r₃(n)/α`, so its generating function is
+`(θ³ − 1)/α` truncated at `q^N`. For `β ≠ 0` the expansion
+`α/(α² − β²n) = ∑_j β^{2j}nʲ/α^{2j+1}` makes it `∑_j (β^{2j}/α^{2j+1}) Dʲ(θ³ − 1)`, with
+`D = q d/dq`. The free energy expands in the same way:
+`2 log(Z(α, β)/Z(α, 0)) = ∑_{j ≥ 1} (β²/α²)ʲ/j · ∑_{k ∈ S_N} |k|^{2j}`. Its coefficients are
+the moments of the ball, that is, the truncated Epstein sums `∑_{n ≤ N} r₃(n) nʲ` at
+`s = −j`. Neither identity is stated in Lean; both are formal consequences of `Z_ball` and
+`integral_shell_modeE`.
+
+### 19.5 The microcanonical measures
+
+The measures are defined by disintegration (Rokhlin 1949; Mathlib's `Measure.condKernel` on a
+standard Borel space).
+
+- General statements, for a finite measure `ν` and a measurable `f`:
+  - `graphLaw ν f` is the law of `(f, id)`, and `levelMeasure ν f` is its conditional kernel.
+  - **`levelMeasure_ne_ae`**: for `ν.map f`-almost every `a`, `levelMeasure ν f a` is carried by
+    `{f = a}`.
+  - **`map_levelMeasure_ae`**: if `φ` preserves `ν` and `f ∘ φ = f`, then `φ` preserves almost
+    every conditional measure. The proof uses the uniqueness of disintegration
+    (`eq_condKernel_of_measure_eq_compProd`).
+  - **`levelMeasure_withDensity_ae`**: a density that is a function of `f` does not change the
+    conditional measures.
+- Kraichnan's case:
+  - `microE α` is the conditional of `e^{−αE} dμ` on `{E = e}`, and `microEH α β` the
+    conditional of `e^{−αE−βH} dμ` on `{E = e, H = h}`.
+  - **`microE_ae`, `microEH_ae`**: for almost every level, the measure is carried by the level
+    set and preserved by every `φ_t`.
+  - **`microE_eq_ae`, `microEH_eq_ae`**: the measures do not depend on `(α, β)`. This is the
+    usual passage from the canonical to the microcanonical ensemble (Gibbs 1902;
+    Khinchin 1949).
+  - `measure_E_le_lt_top`: `μ{E ≤ e} ≤ e^e Z(1, 0) < ∞`.
+
+### 19.6 Not formalised; next
+
+**Not formalised.**
+- Gauss's theorem `r₃(n) = 12(H(4n) − 2H(n))` for every `n`. In Lean it holds for `n < 32` by
+  `LatticeShells.r3_eq_hurwitz`. Zagier's form of it is `θ³ = 12(𝓗|U₄ − 2𝓗)`, with `𝓗` the
+  weight-`3/2` Eisenstein series of class numbers. STRUCTURES 1.171 records the corpus routes.
+- The microcanonical measure as the surface measure `dσ/|∇E|` on the ellipsoid `{E = e}` (the
+  coarea formula). Ours is defined by disintegration, so its statements hold for almost every
+  level.
+- Invariance for all `t` at once. It is proved for each `t`, and for countably many `t` at once
+  it follows by `ae_all_iff`.
+- The limit `N → ∞`, which is Kraichnan's continuum spectra with `α, β` scaled.
+
+**Next (proposals, not agreed).**
+- Weak–strong uniqueness in Fourier variables (§18.4).
+- The free-energy expansion of §19.4 as a Lean statement, tied to `LatticeEpstein`: at `β = 0`
+  the Gibbs field is the flat spectrum `|û_k|² = 1/α` used there for the heat moments.
+- Gauss's theorem for every `n` by a corpus route (STRUCTURES 1.171).

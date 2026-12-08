@@ -5485,3 +5485,58 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   route; each step is classical.
 - **Could parallel.** Fibre: in both walls the formal group at `p` is the local object; the integral parametrization
   `t(q)` is the bridge between the `q`-expansion world of the corpus and the geometry the libraries lack.
+
+### 1.171 Kraichnan's absolute equilibria as finite measures: the helical basis diagonalises `αE + βH`, finiteness iff `α > |β||k|`, the partition function on `S_N` with shell exponents `r₃(n)` (class numbers for `N < 32`), Kraichnan's spectra, and microcanonical measures by disintegration (8 Dec 2026)
+
+- **Status.** Proved in Lean, with standard axioms (`S73/HelicalBasis.lean`,
+  `S73/KraichnanEquilibrium.lean`, commit `73e48dc`; S73-PLAN §19).
+- **Statements.** On a symmetric `S ∌ 0` with any Haar measure `μ` of `V(S)`:
+  - The helical modes `h± = κa ± i(k × a)` diagonalise `αE + βH` with coefficients
+    `2N_k(α ± β|k|)` (`quad_toSt`).
+  - `e^{−αE−βH} dμ` is finite iff `|β||k| < α` on `S` (`isFiniteMeasure_iff`).
+  - `Z(α, β)² ∏_{k ∈ S}(α² − β²|k|²) = Z(1, 0)²` (`Z_sq_mul_prod`).
+  - Per mode, `⟨|û_k|²⟩ = α/(α² − β²|k|²)` and `⟨H_k⟩ = −β|k|²/(α² − β²|k|²)`
+    (`integral_modeE`, `integral_modeH`).
+  - On `S_N`, `Z(α, β)² ∏_{n ≤ N}(α² − β²n)^{r₃(n)} = Z(1, 0)²` (`Z_ball`), with exponents
+    `12(H(4n) − 2H(n))` for `N < 32` (`Z_ball_hurwitz`). The shell `|k|² = n` has mean energy
+    `r₃(n)α/(α² − β²n)` (`integral_shell_modeE`).
+  - The conditional measures on `{E = e}` and on `{E = e, H = h}` are, for almost every level,
+    carried by the level set, invariant under the inviscid flow, and independent of `(α, β)`
+    (`microE_ae`, `microEH_ae`, `microE_eq_ae`, `microEH_eq_ae`). These rest on three general
+    disintegration lemmas: `levelMeasure_ne_ae`, `map_levelMeasure_ae` and
+    `levelMeasure_withDensity_ae`.
+- **Classical link.**
+  - Lee (1952), Kraichnan (1973, *Helical turbulence and absolute equilibrium*): realisability
+    and the spectra.
+  - Moses (1971), Lesieur (1972), Constantin–Majda (1988), Waleffe (1992): the helical basis.
+  - Gauss (1801): `r₃` and class numbers.
+  - Rokhlin (1949): disintegration.
+  - Gibbs (1902), Khinchin (1949): canonical to microcanonical.
+
+  The links of ours that reached these results are `LatticeShells` (`hasSum_r3`,
+  `r3_eq_hurwitz`) and `LatticeGalerkin.ball`. Through them the partition function of the
+  Galerkin truncation on `S_N` becomes a product over shells. Its exponents are the
+  coefficients of `θ³`, which are Gauss's class-number counts. The equilibrium statements
+  themselves are classical; the shell form of `Z` is the meeting point with the corpus.
+- **Could parallel.**
+  - *Gauss for every `n`.* Zagier's form is `θ³ = 12(𝓗|U₄ − 2𝓗)`, with
+    `𝓗 = −1/12 + ∑ H(n)qⁿ` of weight `3/2`. Corpus pieces that could carry it:
+    - `S73/PallCount` (Pall's neighbour count) gives the Hurwitz-type recursion for `r₃(p²n)`;
+    - `Hub/HurwitzGeneral` gives `H(n₀f²) = h_K((μχ) ⋆ σ₁)(f)` on each square class;
+    - `ShimuraKohnen/CohenEisenstein` has Cohen's relation, whose `k = 2` case is the
+      square-class law of `H`;
+    - `Braiding/HarmonicTheta` has the weighted theta series of `ℤ³`.
+
+    A route: both sides satisfy the same `T(p²)` recursion on square classes and agree on
+    fundamental discriminants. The second is Gauss's theorem itself for squarefree `n`; it is
+    not attempted here.
+  - *Free energy as lattice-point moments.*
+    `2 log(Z(α, β)/Z(α, 0)) = ∑_j (β²/α²)ʲ/j · ∑_{k ∈ S_N}|k|^{2j}`. Its coefficients are the
+    Epstein sums of `ℤ³` at `s = −j`, truncated (`S73/LatticeEpstein`). The helicity cumulants
+    of the `β = 0` Gibbs field are therefore the Sobolev moments of S73(a) for the flat
+    spectrum `|û_k|² = 1/α`, which is the white noise of `LatticeEpstein.heatMoment`.
+  - *Shell spectrum as a derivative series.* The shell spectrum is
+    `∑_j (β^{2j}/α^{2j+1}) Dʲ(θ³ − 1)` with `D = q d/dq`, the direction of the Serre and
+    Ramanujan derivatives (quasimodular corrections at weights `3/2 + 2j`).
+  - Fibre: the multiplicity `r₃(n)` of the shell `|k|² = n` is the only arithmetic input.
+    Everything Gaussian factorises over shells.

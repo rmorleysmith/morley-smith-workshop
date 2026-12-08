@@ -8837,6 +8837,59 @@ STRUCTURES 1.146.
    `tendsto_nhds_unique` once `k ∈ S_{φ n}`. For `k = 0`, `B_0 = 0` termwise
    (`dot_kc_neg` and divergence-free).
 
+## S73 round 33: Kraichnan's absolute equilibria as finite measures (8 Dec 2026)
+
+`S73/HelicalBasis`, `S73/KraichnanEquilibrium`; S73-PLAN §19, STRUCTURES 1.171.
+
+**Helical basis.**
+1. **Curl eigenvectors.** For `h₊ = κa + i(k × a)` with `a · k = 0` and `κ² = |k|²`, use
+   `k × (k × a) = (k·a)k − |k|²a = −κ²a` to get `ik × h₊ = κh₊`. The proof is
+   `linear_combination` componentwise with `I² = −1`. For `h₋`, flip the signs.
+2. **Completeness.** Prove `|k|²|a|²u = |k|²(u·a)a + (u·(k×a))(k×a) + |a|²(u·k)k` plus a term
+   carrying `a·k`, componentwise by `fin_cases` and `ring`. With `a ⊥ k` and `u ⊥ k` this gives
+   `(u·h₋)h₊ + (u·h₊)h₋ = 2κ²|a|²u`.
+3. **Coordinates.** Choose the half-space `Pos` (lexicographic sign, `pos_neg_iff` by `omega`).
+   Set `field x k = amp x k` on `half S` and `conj(amp x (−k))` off it. The inverse takes
+   `û_k · h∓ / N_k`; `toSt_ofSt` is completeness, `ofSt_toSt` is `h± · h± = 0`. The result is
+   `LinearEquiv.ofLinearMap`.
+4. **Diagonal form.** `sum_split` pairs `k` with `−k`. Then `amp · conj amp = N(|z₊|² + |z₋|²)`
+   (`h₊ · conj h₊ = h₊ · h₋`), and the vorticity multiplies `z±` by `±κ`.
+
+**Equilibria.**
+1. **Gaussians.** Write `exp(−∑ c x²)` as a product (`integral_fintype_prod_eq_prod`). Each factor
+   is `integral_gaussian`. If `c_{i₀} ≤ 0`, the slab `{|x_i| ≤ 1, i ≠ i₀}` has infinite measure
+   (`Measure.pi_pi`) and the integrand is `≥ e^{−∑|c_i|}` on it.
+2. **Second moments.** `integral_comp_abs` and `integral_rpow_mul_exp_neg_mul_rpow` give
+   `Γ(3/2)/b^{3/2}`. Each `x_i²` factor sits inside the product by `mul_prod_erase`.
+3. **Haar transfer.** Push `μ` back along the continuous linear equivalence. It is an
+   `IsAddHaarMeasure`, so by `isAddLeftInvariant_eq_smul` it equals
+   `addHaarScalarFactor • volume`. Then `lintegral_map_equiv` and
+   `integral_smul_nnreal_measure`.
+4. **Finiteness.** `isFiniteMeasure_withDensity_iff`, the transfer, and positivity of all
+   `coef ⇔ |β|κ < α` for each mode. The modes `−k ∉ half S` are handled by `kap_neg`.
+5. **Product formula.** Group the four factors of each `k ∈ half S`:
+   `π²/(4N²(α + βκ)(α − βκ))`. Divide by the `(1, 0)` value; `prod_split` passes to `S`.
+6. **Spectra.** `modeE k` and `modeH k` are quadratic forms with weights `nrm K` and
+   `nrm K·κ·sg j` on the four coordinates of `K = ±k`. Equipartition gives
+   `∑ w/(2c)`. The helicity case clears denominators with `div_add_div` and
+   `div_eq_div_iff` (`helicity_alg`).
+7. **Shells.** `prod_fiberwise_of_maps_to` over `normSq` with fibres `shell n`; `ksq_eq_normSq`.
+   For `N < 32`, `r3_eq_hurwitz` and `Real.rpow_natCast`.
+
+**Microcanonical measures.**
+1. **Concentration.** The law of `(f, id)` gives `{(a, w) : f w ≠ a}` measure `0`, since its
+   preimage is empty. Disintegrate (`Measure.compProd_apply`); a zero lintegral is zero
+   almost everywhere.
+2. **Invariance.** `(id × φ)` preserves the law, because `f ∘ φ = f` and `φ` preserves `ν`. So
+   `fst ⊗ₘ (κ.map φ)` equals the law, by `compProd_apply` and `Kernel.map_apply'`. Uniqueness
+   (`eq_condKernel_of_measure_eq_compProd`) gives `κ_a.map φ = κ_a` almost everywhere.
+3. **Densities in `f`.** The law of `g(f)ν` is the law of `ν` with density `g ∘ fst`. Then
+   `setLIntegral_map`, `lintegral_indicator`, `Measure.lintegral_compProd` and
+   `lintegral_withDensity_eq_lintegral_mul` show that `fst ⊗ₘ κ` disintegrates it too, and
+   uniqueness again. Apply it with `gibbs α β = gibbs 1 0 · relD(E, H)` (`withDensity_mul`).
+4. **Finite volume.** On `{E ≤ e}`, `1 ≤ e^e e^{−E}`. Bound the set integral by
+   `e^e Z(1, 0)`; this is finite by step 4 of the equilibria.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
