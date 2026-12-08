@@ -7827,3 +7827,42 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   equation.
 - **Could parallel.** The other Rankin–Selberg products of weight-3 CM forms (conductors 16, 27, 12, 48 with their
   Hecke characters over `ℚ(ζ₁₂)`), and `L(H²(E_i × E_ρ))` (1.169) by the same constructor.
+
+### 1.224 Gross's formula for 37b1 at all 23 fundamental `D ∈ [−120, 0)` with 37 inert, by exact twisted modular symbols: `g(χ_D)L(f_b, 1)L(f_b ⊗ χ_D, 1) = κ·m_D²` with one `κ ≠ 0`, the five predicted vanishings as theorems; `L(37a1 ⊗ χ_D, 1) ≠ 0` at `D = −7, −4` with `7L₇² = 4L₄²`; Eichler's count `e₁ + 2e₂ = 2h(D)` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms or a subset (132 declarations rechecked by the main session).
+  - Files: `TauTrack/Heegner/{BirchManin, ManinPaths, TableChar, Level37Twist}.lean`,
+    `TauTrack/GrossZagier/{Gross37Twists, EichlerCount37}.lean`; comment edits in `GrossZagier/Sheet.lean` and the
+    witness line of `Heegner/Level37.lean`; sheet `docs/CS-GROSS-ZAGIER-G1.md`; scripts
+    `scripts/numerics/{heegner_level37_identities, level37_twists, gross37_twists}.py` (exact assertions; floats only
+    as bounded checks).
+  - Main names: Birch–Manin `g(ψ)L(f ⊗ ψ̄, 1) = 2πi Σ_a ψ(a)∫₀^{a/m} f`; `ne_zero_of_reduce`, `fareySteps`,
+    `twistSum_eq`; `kron` and the character tables; **`L_twist_seven_ne_zero`**, **`L_twist_four_ne_zero`**,
+    `seven_mul_L_sq`; **`heckeT_two_cusp37b`**, `reduce37b`, **`L_cusp37b_one`**, `routeCheck_table`,
+    `gaussSum_mul_L_twist_b`, **`gross_formula_37b`**, **`gross_formula_37b_sq`**, `gaussSum_sq_b`,
+    **`L_twist_b_vanishing`**, **`L_twist_b_ne_zero`**; **`two_mul_card_pic`**.
+  - No named inputs. `κ = (2πi/3)Y₂·2πiΩ_b` is an explicit constant (`kappa`); the theorems take a row of
+    `grossTable` and a primitive quadratic odd character mod `|D|` (which is `χ_D`; `TableChar` identifies them).
+- **Statement.**
+  - *37a1 twists.* `L(37a1 ⊗ χ₋₇, 1) ≠ 0` and `L(37a1 ⊗ χ₋₄, 1) ≠ 0` by Birch–Manin and modular symbols reduced to
+    two (no cyclic-period obstruction after generalising `ne_zero_of_reduce`); `g·L₇ = 4πi·Y₄`, `L₄ = 2πY₄`, so
+    `7L₇² = 4L₄²`.
+  - *37b1.* `T₂f_b = 0` (new to the corpus); the 38 Manin symbols reduce to `Y₂, Y₇` by 305 certified relations;
+    `L(f_b, 1) = (2πi/3)Y₂ ≠ 0`. For every row, the Farey paths of all `a/|D|` give
+    `Σ_a χ_D(a)∫₀^{a/|D|} f_b = m_D²·Ω_b`, `Ω_b = Y₇ − Y₂/2`, where `m_D = e₁ − e₂` is the 37b1-coordinate of
+    1.198's Gross point. Hence `g(χ_D)L(f_b, 1)L(f_b ⊗ χ_D, 1) = κ·m_D²` and
+    `|D|·L(f_b, 1)²L(f_b ⊗ χ_D, 1)² = −κ²m_D⁴`; `L(f_b ⊗ χ_D, 1) = 0` exactly for `D = −23, −31, −59, −87, −116`.
+  - *Eichler at 37.* `e₁ + 2e₂ = 2·#Pic(O_D)` for every row, through TauCeti's `nat_card_pic` and a kernel count of
+    reduced forms, so Gross's point `(e₁, e₂, e₂)/2` has degree `h(D)`.
+- **Not in Lean.** `κ` as a Petersson norm (numerically `−iκ = 1.28272…`); Gross's formula for all `D` (Eichler's
+  formula in general); G1–G4 of Gross–Zagier (sheet `docs/CS-GROSS-ZAGIER-G1.md`: holomorphic projection and the
+  non-holomorphic weight-1 Eisenstein series are absent from Mathlib, TauCeti and our corpus; PaperLib has the
+  projection and is not ported).
+- **Classical link.** Birch (1971) and Manin (1972), twisted modular symbols and continued fractions; Gross, *Heights
+  and the special values of L-series* (1987), the formula `L(f, 1)L(f ⊗ χ_D, 1)√|D| = C·m_D²` with `m_D` from the
+  Brandt module; Eichler (1955). Our links that reach them: S52's Manin symbols, 1.198's Gross points from the three
+  maximal orders at 37, TauCeti's twists and Gauss sums; the meeting point is `m_D² Ω_b`.
+- **Open.** `κ` and a general-`D` proof; G1 (calibration script `gz_kernel_37.py` first); then G2–G4 over
+  `ℚ(√−7)` (h = 1, `y_K = P`, `L(E^{−7}, 1) ≠ 0` proved).
+- **Could parallel.** 11a1 with 1.198's level-11 Gross points (`grossTable11`); Waldspurger's formula for the
+  weight-3/2 form attached to 37b1 (the `m_D` as its coefficients); S73's route B embedding counts.

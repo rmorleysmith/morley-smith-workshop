@@ -65,7 +65,8 @@ The argument is exact: no value of a modular function is approximated.
 * `φ(e₂) = 0` is the forced zero of a weight-2 form at an elliptic point of order 2.
 
 Witness: `scripts/numerics/heegner_level37_identities.py` (the identities, the certificates, the
-subresultant, and the values at `τ_Q` and near `e₂` to 25 digits). Lane D, S79 (8 Dec 2026).
+subresultant, the values at `τ_Q` to 40 digits, and `x`, `y` at `e₂ + εi`). Lane D, S79
+(8 Dec 2026).
 -/
 
 open UpperHalfPlane hiding I

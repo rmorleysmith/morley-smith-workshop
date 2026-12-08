@@ -57,14 +57,20 @@ the three twists with `m_D = 0` vanish.
    needed for H1 anyway (`L(E^D, 1) ≠ 0` for 37a1); the 37b1 check rides on them.
    `[script]` (`g0/lval37f.py`): `L(f_b, 1)L(f_b ⊗ χ_D, 1)√|D|/m_D² = 1.2827215882649…` for all
    18 nonzero `m_D` with `|D| ≤ 120`, and the five `m_D = 0` twists vanish.
+   *Done 8 Dec 2026* (`Gross37Twists`): for all 23 rows, `g(χ_D)·L(f_b, 1)·L(f_b ⊗ χ_D, 1) = κ·m_D²`
+   with one `κ ≠ 0`, the five vanishings and the 18 nonvanishings as theorems; `EichlerCount37`:
+   `e₁ + 2e₂ = 2·#Pic(O_D)` row by row.
 
-## G1. The analytic kernel (to be refined before the build)
+## G1. The analytic kernel (refined in `docs/CS-GROSS-ZAGIER-G1.md`, 8 Dec 2026)
 
-Holomorphic projection of `θ_K(τ)·E′_K(τ, 0)` at level `N` (Gross–Zagier IV.(5.?), `[memory]`):
-coefficients are finite sums over `n ≡ ±mD (mod 2N)`, `|n| < m|D|`, of `r_A((m|D| − n²)/4N)`
-times `σ`-type divisor sums with `log`s, plus `Q_{s−1}` (Legendre) terms from the archimedean
-place. Inputs: TauCeti `Complex.legendreQ`; Hub theta series of ideal classes; S69; lane B's
-`LiftUnfold`, `LiftAdjoint` read-only.
+Holomorphic projection of `Tr(θ_K(τ)·∂_s E*(τ, s)|₀)` at level `N` (Gross–Zagier IV, `[memory]`):
+for `(m, N) = 1` the coefficient is a main term `r_A(m)(α log m + β)`, a finite sum over
+`0 < n < m|D|/N` of `σ′(n) r_A(m|D| − nN)`, and a regularised sum over `n ≥ 1` of
+`σ(n) r_A(m|D| + nN) Q_{s−1}(1 + 2nN/(m|D|))` as `s → 1`; constants to be calibrated (G1.0 of the
+docs sheet). This replaces the earlier note here (`r_A((m|D| − n²)/4N)`), written before the
+derivation in the docs sheet. At `(37, −7)` the finite sum is empty for `m ≤ 7`. Inputs: TauCeti
+`Complex.legendreQ`, upper incomplete gamma, `charE1MF`, general-level theta series; TauTrack
+`RankinSelberg/`, `Zeros/` Eisenstein files, lane B's Poincaré unfolding read-only.
 
 ## G2. Heights (sheet items carried from `BSDLadder/BSD37LeadingCoeff`, pieces 1–2)
 

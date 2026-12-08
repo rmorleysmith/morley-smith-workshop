@@ -260,3 +260,8 @@ weight `3/2` item left open in S57.
   reciprocity and Kummer isotropy (no condition on real places), and the unramified local condition at Kolyvagin
   places outside a finite set; so `Sel_p(E/K) = 𝔽_p·κ₁` from a Kolyvagin family, whose fields are only the classes'
   own properties. Layer B must supply `IsSelmerAway` at places above `N` through (h3), `E(K_v)[p] = 0`.
+- **8 Dec 2026, lane D: G0(b) route 2 and the twists (STRUCTURES 1.224).** `L(37a1 ⊗ χ_D, 1) ≠ 0` for `D = −7, −4`;
+  Gross's formula for 37b1 at all 23 fundamental `D ∈ [−120, 0)` with 37 inert, one constant `κ`, the vanishings at
+  `m_D = 0` as theorems; Eichler's count `e₁ + 2e₂ = 2h(D)` row by row. G1 sheet `docs/CS-GROSS-ZAGIER-G1.md`: the
+  route over `K = ℚ(√−7)`, a calibration script first; holomorphic projection and the weight-1 non-holomorphic
+  Eisenstein series are missing everywhere (to be built, not ported). `y_K` at `D = −4` is not needed.
