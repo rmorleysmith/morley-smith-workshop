@@ -5191,3 +5191,31 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `f` (Deligne/Hasse), no longer needed for the rank.
 - **Could parallel.** Fibre: one quaternion order per prime level, its ideal classes as lattices, and Brandt matrices as
   the Hecke algebra: the rank-0 (11), rank-1 (37) and rank-2 (389) rungs now share one construction.
+
+### 1.162 The Shimura kernel twisted by `χ₋₄`: weight `k − ½` of type `ρ*` in `τ` and antiholomorphic weight `2k − 2` in `z`, as the `s^{k−1}` coefficient of an entire theta (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/ShimuraKohnen/TwistPoisson.lean` and
+  `scripts/numerics/shk_twist_poisson.py`, on 1.160. Main names: `chiM4`, `wM4`, `twTheta`, `row_poisson4`,
+  **`twTheta_eq`**, **`finite_identity`**, `finite_identity_C`, **`twTheta_S`**, **`twTheta_T`**, `twTerm_zero_zero`,
+  `twTheta_neg_s`, `twKer_even_eq_zero`, `differentiable_twTheta`, `twKer`, `twKerV`, **`twKerV_S`**, `twKer_T`,
+  `twKer_eq_tsum`, `norm_twKer_le`, `wM4_formT`, `wM4_formS`, **`twKer_smulS`**, `twKer_smulT`.
+- **Statement.**
+  - The weight: `χ₋₄(Q)` on binary forms `[a, 2β, c]` (`χ₋₄(a)` for `a` odd, else `χ₋₄(c)`), restricted to
+    `ac − β² ≡ μ (mod 4)`; it is invariant under `Q ∘ T` and `Q ∘ S` on its support, so it acts as a genus character.
+  - Poisson in `c` along `c ≡ c₀ (mod 4)` and a finite Fourier transform in `c₀` give Borcherds' form of the twisted
+    theta `T_μ`; a Gauss-sum table over `a, d mod 4` (by `decide`) gives `T_μ(−1/τ, z; s/τ) = ‖τ‖√τ(1 + i)/2·(T₀ + (1 − 2μ)T₁)`
+    and `T_μ(τ + 1) = e(−μ/4)T_μ`: type `ρ*` with constant 1. The `(a, d) = (0, 0)` term vanishes (`Σ χ₋₄(c₀) = 0`).
+  - `T_μ` is entire and odd in `s`; its `s^λ` coefficient `K` (by `iteratedDeriv`) is
+    `Σ_Q W_μ(Q)(Q(z, 1)/y²)^λ e(uΔ/16)e^{−πv(Δ + 2Q_z²)/8}`, nonzero only for odd `λ = k − 1` (even `k`), and `√v·K` has
+    weight `k − ½` and type `ρ*` in `τ`; in `z`, `K(τ, −1/z) = z̄^{2λ}K(τ, z)` and `K(τ, z + 1) = K(τ, z)`. `K` is bounded
+    on `Im τ ≥ 4v₀`, uniformly in `Re τ`.
+- **Classical link.** Kohnen, *Fourier coefficients of modular forms of half-integral weight* (1985), the `D`-th
+  Shimura kernel; Borcherds (1998), Theorems 4.1, 5.2, 7.1; Bruinier–Ono §4; Niwa; Shintani; Eichler–Zagier §5
+  `[memory]`; Ireland–Rosen ch. 6 (Gauss sums). Our links: S69's `χ₋₄` Gauss sum reused as the finite Fourier
+  transform; the parity of 1.160 explained (the twist makes `T_μ` odd in `s`). No novelty is claimed.
+- **Construction sheet (open).** CS-3: exponential decay of plus cusp forms at the cusp (the bound of 1.160 is not
+  integrable against a bounded kernel), the dictionary `H ↦ (h₀, h₁)`, measurability and `∫_{F₁} v^{−2} < ∞`. CS-4:
+  the `SL₂(ℤ)` law termwise and unfolding (Borcherds 7.1), Fubini on the strip, the `u`-integral picking
+  `c(4n²/d²)`, the `v`-integral, and the match with `shimuraLift_eq` at `t = 4`, landing in `S_{2k−2}(SL₂(ℤ))`.
+- **Could parallel.** Fibre: the twist turns an even theta into an odd one in the auxiliary variable `s`, and the odd
+  Taylor coefficients are exactly the even weights `k` the lift needs.
