@@ -29,6 +29,10 @@ The Hurwitz specialisation of `S73/OptimalEmbeddingsPic.lean`. Let `𝒪` be the
   different orbits, since `nrd(x − π⁻¹xπ)` is odd when `tr x` is odd.
 * **`exists_smul_eq_piConj`** (2 ramified): if `R` has an element of norm `≡ 2 (mod 4)`, then
   `[π⁻¹φπ] = [𝔭]·[φ]` for `𝔭 = φ⁻¹(𝒪π)`.
+* **`isEmpty_emb_of_split`** (2 split): if `R` has an element of odd trace and even norm, there
+  are no optimal embeddings: such an element `x` of `𝒪` would lie in `π𝒪` together with `x − 1`.
+* `card_orbits_eq_two`, `card_orbits_eq_one`: the cover and the separation as `Nat.card` of the
+  orbit space `MulAction.orbitRel.Quotient`.
 
 This is Eichler's count of optimal embeddings at the ramified prime `2` of the Hurwitz order
 (Eichler 1955; Vignéras 1980, Ch. III §5): `1 − (D/2)` orbits, that is two when `2` is inert
@@ -431,10 +435,9 @@ theorem piU_eq : piU = iU * natUnit (N := 2) two_ne_zero * piU⁻¹ := by
 
 /-! ## The char-2 bound -/
 
-section Orbits
+section RankTwoDef
 
-variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
-  [IsFractionRing R K]
+variable {R K : Type*} [CommRing R] [Field K] [Algebra R K]
 
 variable (R K) in
 /-- `R ⊆ K` as an additive subgroup. -/
@@ -452,6 +455,28 @@ theorem one_mul_mem {a b : K} (ha : a ∈ (1 : FractionalIdeal R⁰ K))
   obtain ⟨a', rfl⟩ := (FractionalIdeal.mem_one_iff R⁰).mp ha
   obtain ⟨b', rfl⟩ := (FractionalIdeal.mem_one_iff R⁰).mp hb
   exact (FractionalIdeal.mem_one_iff R⁰).mpr ⟨a' * b', map_mul _ _ _⟩
+
+end RankTwoDef
+
+section PiConj
+
+variable {R K : Type*} [CommRing R] [IsDomain R] [Field K] [Algebra R K]
+  [IsFractionRing R K]
+
+/-- **`π⁻¹φπ`**, optimal since `π` normalises `𝒪`. -/
+noncomputable def piConj (φ : Emb R K hurwitz) : Emb R K hurwitz :=
+  ⟨conj piU⁻¹ φ.1, fun x => by
+    rw [conj_apply, inv_inv, coe_piU, ← mem_hurwitz_iff_conj_piU]
+    exact φ.2 x⟩
+
+theorem piConj_val (φ : Emb R K hurwitz) : (piConj φ).1 = conj piU⁻¹ φ.1 := rfl
+
+end PiConj
+
+section Orbits
+
+variable {R K : Type*} [CommRing R] [IsDedekindDomain R] [Field K] [Algebra R K]
+  [IsFractionRing R K]
 
 /-- **The char-2 bound.** Let `γ` come from the reduction (`exists_reduce`): `γ⁻¹ ∈ 𝒪`,
 `𝒪γ ∩ φ(K) = φ(R)`, `𝒪γ·φ(R) ⊆ 𝒪γ`. Then `m = nrd(γ⁻¹)` is `1` or `2`. With `L = 𝒪γ̄⁻¹ = m·𝒪γ`,
@@ -617,14 +642,6 @@ theorem nrd_inv_eq_one_or_two (hR : RankTwo R K) {φ : K →+* 𝐇}
   · exact Or.inr (by rw [hm]; norm_num)
 
 /-! ## Every class is `[𝔞]φ` or `[𝔞](π⁻¹φπ)` -/
-
-/-- **`π⁻¹φπ`**, optimal since `π` normalises `𝒪`. -/
-noncomputable def piConj (φ : Emb R K hurwitz) : Emb R K hurwitz :=
-  ⟨conj piU⁻¹ φ.1, fun x => by
-    rw [conj_apply, inv_inv, coe_piU, ← mem_hurwitz_iff_conj_piU]
-    exact φ.2 x⟩
-
-theorem piConj_val (φ : Emb R K hurwitz) : (piConj φ).1 = conj piU⁻¹ φ.1 := rfl
 
 /-- A unit of `ℍ` in `𝒪` of norm one is a unit of `𝒪`. -/
 theorem mem_units_of_nrd_eq_one {u : 𝐇ˣ} (hu : (u : 𝐇) ∈ hurwitz) (h1 : nrd (u : 𝐇) = 1) :
@@ -899,5 +916,96 @@ theorem exists_smul_eq_piConj (φ : Emb R K hurwitz) {x : K}
   rw [OptimalEmbeddingsPic.conj_mul, OptimalEmbeddingsPic.conj_mul, conj_natUnit]
 
 end Orbits
+
+/-! ## No embeddings when `2` splits; the orbit count -/
+
+/-- **No element of `𝒪` with odd trace and even norm.** If `q² = tq − n` with `t` odd, `n` even
+and `t² < 4n`, then `q ∉ 𝒪`: `nrd q` even puts `q` in `π𝒪`, and `nrd(q − 1) = n − t + 1` is even
+too, so `1 = q − (q − 1) ∈ π𝒪`. -/
+theorem not_mem_hurwitz_of_split {q : 𝐇} {t n : ℤ} (h : q * q = (t : 𝐇) * q - (n : 𝐇))
+    (ht : Odd t) (hn : Even n) (hdisc : t ^ 2 < 4 * n) : q ∉ hurwitz := by
+  intro hq
+  obtain ⟨hre, hnrd⟩ := re_nrd_of_sq h hdisc
+  obtain ⟨k, hk⟩ := hn
+  obtain ⟨m, hm⟩ := ht
+  have h1 : q ∈ piO := mem_piO_of_nrd hq (n := k) (by rw [hnrd, hk]; push_cast; ring)
+  have h2 : q - 1 ∈ piO := by
+    refine mem_piO_of_nrd (Subalgebra.sub_mem _ hq hurwitz.one_mem) (n := k - m) ?_
+    have e : nrd (q - 1) = nrd q - 2 * q.re + 1 := by
+      rw [nrd_hamilton, nrd_hamilton]
+      simp
+      ring
+    rw [e, hnrd, hre, hk, hm]
+    push_cast
+    ring
+  have h3 := piO.sub_mem h1 h2
+  rw [sub_sub_cancel] at h3
+  exact one_not_mem_piO h3
+
+section Count
+
+variable {R K : Type*} [CommRing R] [IsDomain R] [Field K] [Algebra R K] [IsFractionRing R K]
+
+/-- **No optimal embeddings when `2` splits in `K`**: some `ω ∈ R` has `ω² = tω − n` with `t` odd,
+`n` even and `t² < 4n`. -/
+theorem isEmpty_emb_of_split {ω : K} (hω : ω ∈ (1 : FractionalIdeal R⁰ K)) {t n : ℤ}
+    (hω2 : ω * ω = t * ω - n) (ht : Odd t) (hn : Even n) (hdisc : t ^ 2 < 4 * n) :
+    IsEmpty (Emb R K hurwitz) := by
+  refine ⟨fun φ => not_mem_hurwitz_of_split (q := φ.1 ω) ?_ ht hn hdisc ((φ.2 ω).mpr hω)⟩
+  rw [← map_mul, hω2, map_sub, map_mul, map_intCast, map_intCast]
+
+/-- **Two orbits.** If the classes of `φ` and `π⁻¹φπ` reach every class and lie in different
+orbits, the `Pic`-action has exactly two orbits. -/
+theorem card_orbits_eq_two (φ : Emb R K hurwitz)
+    (hcover : ∀ ψ : Emb R K hurwitz, ∃ I : (FractionalIdeal R⁰ K)ˣ,
+      (⟦ψ⟧ : EmbClass R K hurwitz) = I • ⟦φ⟧ ∨ (⟦ψ⟧ : EmbClass R K hurwitz) = I • ⟦piConj φ⟧)
+    (hne : ∀ I : (FractionalIdeal R⁰ K)ˣ, I • (⟦φ⟧ : EmbClass R K hurwitz) ≠ ⟦piConj φ⟧) :
+    Nat.card (MulAction.orbitRel.Quotient (FractionalIdeal R⁰ K)ˣ (EmbClass R K hurwitz)) = 2 := by
+  let f : Bool → MulAction.orbitRel.Quotient (FractionalIdeal R⁰ K)ˣ (EmbClass R K hurwitz) :=
+    fun b => Quotient.mk _ (if b then ⟦piConj φ⟧ else ⟦φ⟧)
+  have hf : Function.Bijective f := by
+    constructor
+    · have h : f true ≠ f false := by
+        intro h
+        obtain ⟨I, hI⟩ :=
+          MulAction.mem_orbit_iff.mp (MulAction.orbitRel_apply.mp (Quotient.exact h))
+        exact hne I hI
+      intro a b hab
+      cases a <;> cases b
+      · rfl
+      · exact absurd hab.symm h
+      · exact absurd hab h
+      · rfl
+    · intro y
+      induction y using Quotient.inductionOn with
+      | h c =>
+        induction c using Quotient.inductionOn with
+        | h ψ =>
+          obtain ⟨I, hI | hI⟩ := hcover ψ
+          · exact ⟨false, Quotient.sound (MulAction.orbitRel_apply.mpr
+              (MulAction.mem_orbit_iff.mpr ⟨I⁻¹, by rw [hI, inv_smul_smul]; rfl⟩))⟩
+          · exact ⟨true, Quotient.sound (MulAction.orbitRel_apply.mpr
+              (MulAction.mem_orbit_iff.mpr ⟨I⁻¹, by rw [hI, inv_smul_smul]; rfl⟩))⟩
+  rw [← Nat.card_eq_of_bijective f hf, Nat.card_eq_fintype_card, Fintype.card_bool]
+
+/-- **One orbit.** If every class is `[𝔞]φ`, the `Pic`-action has exactly one orbit. -/
+theorem card_orbits_eq_one (φ : Emb R K hurwitz)
+    (hcover : ∀ ψ : Emb R K hurwitz, ∃ I : (FractionalIdeal R⁰ K)ˣ,
+      (⟦ψ⟧ : EmbClass R K hurwitz) = I • ⟦φ⟧) :
+    Nat.card (MulAction.orbitRel.Quotient (FractionalIdeal R⁰ K)ˣ (EmbClass R K hurwitz)) = 1 := by
+  let f : Unit → MulAction.orbitRel.Quotient (FractionalIdeal R⁰ K)ˣ (EmbClass R K hurwitz) :=
+    fun _ => Quotient.mk _ ⟦φ⟧
+  have hf : Function.Bijective f := by
+    refine ⟨fun _ _ _ => rfl, fun y => ?_⟩
+    induction y using Quotient.inductionOn with
+    | h c =>
+      induction c using Quotient.inductionOn with
+      | h ψ =>
+        obtain ⟨I, hI⟩ := hcover ψ
+        exact ⟨(), Quotient.sound (MulAction.orbitRel_apply.mpr
+          (MulAction.mem_orbit_iff.mpr ⟨I⁻¹, by rw [hI, inv_smul_smul]⟩))⟩
+  rw [← Nat.card_eq_of_bijective f hf, Nat.card_unique]
+
+end Count
 
 end TauTrack.S73.HurwitzOrbits
