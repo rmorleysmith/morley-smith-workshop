@@ -133,7 +133,9 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   `dim (⋀⁴V)^{I_p} = 20` and the bad factors at 2, 3 are unconditional. Then (1.204): the Euler product of
   `L(H⁴)` at every prime, the factors at 2 and 3 equal to the Galois factors; `L(f₁₆ ⊗ f₂₇) = L_K(Ψ²)` at every
   prime, `= L(χ₁₂, 2s − 4)·Σ aₙbₙn^{−s}` on `Re s > 3`, holomorphic past the edge, non-zero on `Re s ≥ 3`. Open: the
-  functional equation of `L(f₁₆ ⊗ f₂₇)`; the `H²` inertia invariants; the étale cycle class comparison.
+  functional equation of `L(f₁₆ ⊗ f₂₇)` (sheet `docs/CS-PSISQ-FE.md`: S75's Hecke functional equation, once `Ψ₀²` is a
+  `Grossencharacter Kz (6)` through a general constructor from ideal data with an infinity type, M1–M4); the `H²`
+  inertia invariants; the étale cycle class comparison.
 - D: round 2 (1.154): `L′(37a1, 1)` exactly; for 389a1, `L″(f, 1)` as a certified series, analytic rank 2 and BSD's
   rank clause given `Modularity389` or `Traces389`. Round 3 (1.161): `newform389` from 22 quaternary theta series and
   Brandt matrices, its analytic rank exactly 2 with no input, `Traces389` witnessed at `p ≤ 61` and 389. Open:
