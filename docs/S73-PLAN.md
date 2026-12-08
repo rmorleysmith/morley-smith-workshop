@@ -5776,6 +5776,17 @@ Both are classical. (ii) uses TauCeti's statement as given. I recommend (ii) if 
 completion API makes the `2`-adic step cheap, and (i) otherwise. I will measure that before
 committing to either.
 
+**Choice (8 Dec 2026): route (ii).** The measurement:
+- TauCeti's `represents_iff_locallyRepresentsScalar` uses only standard axioms (checked with
+  `#print axioms`), and its import closure builds.
+- `atFinitePlaceWeightedSumSquares` and `atRealPlaceWeightedSumSquares` (`Global/Localization.lean`)
+  identify the localisation of `x² + y² + z²` with the diagonal form over the completion.
+- Mathlib's `Rat.HeightOneSpectrum.adicCompletion.padicEquiv : v.adicCompletion ℚ ≃A[ℚ] ℚ_[p]`
+  carries a representation over `ℚ_[p]` across.
+- The `2`-adic step is therefore Hensel's lemma (`hensels_lemma`) for `X² − u` with `u ≡ 1 (mod 8)`.
+  No new `2`-adic layer is needed. Route (i) would need Minkowski in a lattice built from a Dirichlet
+  prime, and several cases mod 8.
+
 ### 23.5 B6–B8 (done, 8 Dec 2026)
 
 **B6, orbit–stabiliser** (`24a28f9`).
@@ -5816,3 +5827,39 @@ All declarations use standard axioms only.
 
 **What is left for Gauss: B0**, discharging `hL`. The routes are those of §23.4. A nonempty `Emb` is the same as
 `r₃(n) ≠ 0` (`card_emb_eq_ncard`), so B0 is exactly the existence half of Legendre's theorem for squarefree `n`.
+
+### 23.6 B0 construction sheet: Legendre's existence by Hasse–Minkowski and Davenport–Cassels
+
+**Goal.** `legendre_squarefree : Squarefree n → n % 8 ≠ 7 → r₃(n) ≠ 0`, which discharges `hL` of
+`gauss_of_legendre` and makes Gauss's formula unconditional.
+
+**Objects.**
+- `Q = weightedSumSquares ℚ (fun _ : Fin 3 => 1)` on `Fin 3 → ℚ`, over the number field `ℚ`.
+- The places of `ℚ`: `v : HeightOneSpectrum (𝓞 ℚ)` with `p = primesEquiv v`, and the one real place.
+- `ℤ_[p]`, `ℚ_[p]`, and `padicEquiv v`.
+
+**Steps.**
+1. *Hensel.* If `‖a₀² + c‖ < ‖2a₀‖²` in `ℤ_[p]`, then `z² + c = 0` has a root (`hensels_lemma` with
+   `F = X² + C c`).
+2. *Odd `p`.* `ZMod.sq_add_sq` gives `a² + b² = −1` in `𝔽_p`. One of `a`, `b` is a unit, and Hensel lifts
+   it, so `α² + β² = −1` in `ℤ_[p]`. Then
+   `((n − 1)/2·α)² + ((n − 1)/2·β)² + ((n + 1)/2)² = n`.
+3. *`p = 2`.* For `n ≡ 1, 2, 3, 5, 6 (mod 8)` choose `(b, c) = (0, 0), (1, 0), (1, 1), (2, 0), (1, 2)`, so
+   that `u = n − b² − c² ≡ 1 (mod 8)`. Hensel at `a₀ = 1`, with `‖1 − u‖ ≤ 1/8 < 1/4 = ‖2‖²`, gives
+   `u = a²`.
+4. *Transport.* Send `ℚ_[p]` to `v.adicCompletion ℚ` by `padicEquiv⁻¹`, a `ℚ`-algebra map, so it fixes `n`.
+   Then go through `atFinitePlaceWeightedSumSquares`. The real place uses `(√n, 0, 0)`.
+5. *Hasse–Minkowski* (TauCeti) gives `x ∈ ℚ³` with `x₁² + x₂² + x₃² = n`.
+6. *Davenport–Cassels* (our own). Write `x = z/d`, so `Q(z) = nd²`. Round: `z = dq + r` with `2|rᵢ| ≤ d`,
+   so `0 < Q(r) ≤ 3d²/4 < d²` unless `d ∣ z`. Put `e = nd − dQ(q) − 2⟨q, r⟩`; then `de = Q(r)` and
+   `0 < e < d`. The second intersection of the line through `q` and `x` with the sphere is
+   `z' = eq + (Q(q) − n)r`, with `Q(z') = ne²`. Strong induction on `d`.
+7. *Assemble.* The integer point lies in `shell n`, so `r₃(n) ≠ 0`. Then `gauss_of_legendre` gives
+   `r₃(n) = 12(H(4n) − 2H(n))` for all `n`.
+
+**What is missing.** Nothing in the libraries is missing. Step 6 and the explicit local points are new
+code.
+
+**Classical.** Legendre (1798); Gauss (1801, art. 291); Hasse–Minkowski (Hasse 1923); Davenport–Cassels
+(Cassels, *Rational Quadratic Forms*, ch. 6 lemma, attributed to Davenport and Cassels; Aubry 1912 for
+three squares) `[memory]`.
