@@ -5703,3 +5703,75 @@ ramified case `π𝒪` is reached as `𝒪φ(𝔭) = 𝒪α` with `nrd α = 2`, 
 
 Next: B0 (existence: Legendre, by Ankeny), B6 (the stabiliser and `|𝒪ˣ| = 24`), B7
 (`|Pic| = h(D)`), and B8 (assembly).
+
+### 23.4 Main's API requests, and the B0 listing (8 Dec 2026)
+
+**The generic action** (`a5a52a7`). `picMulAction` now needs only
+`Fact (PrincipalImages R K 𝒪)`, meaning every `𝒪φ(𝔞)` is `𝒪α`. `ClassNumberOne` supplies this as
+an instance, so the Hurwitz files did not change.
+
+The reason is that `ClassNumberOne` asks the condition of every left `𝒪`-ideal, and it fails in
+two cases S79 H2 needs:
+- a non-maximal order, where a lattice with a larger left order is not `𝒪α`;
+- a split algebra, where `M₂(ℤ)e₁₁` is not `𝒪α`.
+
+`𝒪φ(𝔞)` is always locally principal, so `PrincipalImages` holds for Eichler orders in `M₂(ℚ)`
+(Eichler, strong approximation). Nothing in `OptimalEmbeddingsPic` assumes definiteness,
+a division ring, or maximality.
+
+**Pairs `(I, φ)` for lane D at 37.** This is not built yet; Gauss comes first. The intended form:
+- pairs `(I, φ)`, with `I` a lattice of left order exactly `𝒪` and `φ` optimal into `O_r(I)`;
+- equivalence `(I, φ) ~ (Iβ, β⁻¹φβ)` for `β ∈ Bˣ`;
+- action `[𝔞](I, φ) = (Iφ(𝔞), φ)`.
+
+This action needs no choice of `α` and no class number one. Optimality into `O_r(Iφ(𝔞))` is
+Lemma L's computation. Principal ideals act trivially because `φ(x)` commutes with `φ`. Freeness
+comes from the centraliser and cancelling `I`.
+
+The class-number-one statements become a corollary: `(𝒪α, φ) ~ (𝒪, αφα⁻¹)`, which is an
+equivariant bijection with `EmbClass`. The new names (`Pair`, `PairClass`, `pairMulAction`) slot
+in beside `Emb`, `EmbClass` and `picMulAction` without renaming them.
+
+**The char-2 lemma standalone** (`75f41cb`):
+- `two_mul_map_mul_self_eq_zero`: if `ij = −ji`, a ring map to a commutative ring kills
+  `2(ij)²`;
+- `two_eq_zero_of_ringHom`: for the Hurwitz order it kills `2`.
+
+**B0 listing (8 Dec 2026).**
+- `morley-smith-formal` at `origin/main` (`b57585f`), `git grep -i` for
+  `legendre|three.?squares|threeSquare|sum_three_sq|ankeny|r₃` in `*.lean`: only
+  `SilentShells/{Challenge,Solution}.lean` (`sum_three_sq_ne`, the easy half).
+- The workshop at `origin/main`, the same grep over `*.lean`, `docs/*.md` and `scripts/`: only
+  `Workshop/SilentShells` and documentation.
+- Mathlib `NumberTheory/` (`ls`): `SumTwoSquares.lean`, `SumFourSquares.lean`, no three squares.
+  `grep -rliE "ankeny|three_squares|threeSquares|sum_three_sq|ThreeSquare"` over Mathlib and
+  TauCeti (pin `0ebf08e`, 1 Dec 2026): no hits (only `prime_three.squarefree` false positives).
+- Octo (mathlib/core), queries "every natural number not of the form 4^a(8b+7) is a sum of three
+  squares", "Davenport-Cassels lemma", "Ankeny sums of three squares": only
+  `Nat.sum_four_squares`, `Nat.eq_sq_add_sq_iff`, `Nat.Prime.sq_add_sq`.
+- Ingredients present:
+  - Mathlib's Minkowski convex body theorem
+    (`MeasureTheory.exists_ne_zero_mem_lattice_of_measure_mul_two_pow_lt_measure`);
+  - Dirichlet's theorem (`Nat.forall_exists_prime_gt_and_eq_mod`);
+  - two squares (`Nat.eq_sq_add_sq_iff`);
+  - **TauCeti's Hasse–Minkowski theorem over number fields**:
+    `QuadraticForm.represents_iff_locallyRepresentsScalar` (O'Meara 66:3) in
+    `QuadraticForm/Global/Isotropy.lean`, through `LocallyRepresentsScalar` at the adic
+    completions and the real places.
+
+**Two routes for B0:**
+- **(i) Ankeny (1957).** Choose a prime `q` by Dirichlet, then apply Minkowski in a lattice of
+  determinant `n²`. This is elementary and long.
+- **(ii) Davenport–Cassels with Hasse–Minkowski.** TauCeti gives a rational representation of `n`
+  once `x² + y² + z²` represents `n` locally:
+  - at odd `p`: a unimodular ternary form is isotropic;
+  - at `2`: `−n` is not a square in `ℚ₂`;
+  - at `∞`: `n > 0`.
+
+  Davenport–Cassels is our own, elementary and short: rounding gives `Q(x − y) ≤ 3/4 < 1`, which
+  turns a rational point into an integral one. The cost is the local work at the adic completions
+  of `𝓞 ℚ`, mainly `ℚ₂`.
+
+Both are classical. (ii) uses TauCeti's statement as given. I recommend (ii) if TauCeti's
+completion API makes the `2`-adic step cheap, and (i) otherwise. I will measure that before
+committing to either.

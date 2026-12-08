@@ -7268,7 +7268,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     **`exists_reduce`**; `classNumberOne_of_euclid`, **`centraliser_of_sq`**, **`exists_intertwiner`**; `euclid`,
     **`HurwitzClassOne.classNumberOne`**.
   - Named inputs, each a hypothesis of the generic statements and each witnessed:
-    - `ClassNumberOne 𝒪` (as a `Fact`), witnessed for Hurwitz by `classNumberOne`.
+    - `ClassNumberOne 𝒪` (as a `Fact`), witnessed for Hurwitz by `classNumberOne`. Since `a5a52a7` the action
+      needs only `PrincipalImages R K 𝒪`: every `𝒪φ(𝔞)` is `𝒪α`. Class number one supplies it as an instance, and
+      unlike class number one it also holds for Eichler orders in `M₂(ℚ)` (S73-PLAN §23.4).
     - The centraliser condition in `smul_mk_eq_self_iff`, witnessed for `ℚ(√D) → ℍ` by `centraliser_of_sq`
       (1.210, `centraliser_quadratic`).
 - **Statement.**
@@ -7382,3 +7384,35 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Open.** As above; then G1–G3.
 - **Could parallel.** Fibre: a CM point fixed by an element of `Γ₀(N)` is a zero of every odd form for that element,
   and the limit of `x` there is read off a subresultant; the same handles every Heegner point at an elliptic point.
+
+### 1.212 The char-2 lemma: a ring map from the Hurwitz order to a commutative ring kills `2`, and with the index formula it bounds the reduction of an intertwiner to `nrd ∈ {1, 2}` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (`two_mul_map_mul_self_eq_zero` uses `propext` only). S73 route B, B5
+  step 5 (S73-PLAN §23.2, §23.4). Commits `91e7f70` (inside `nrd_inv_eq_one_or_two`) and `75f41cb` (standalone).
+  - File: `TauTrack/S73/HurwitzOrbits.lean`.
+  - Main names: `two_mul_map_mul_self_eq_zero`, **`two_eq_zero_of_ringHom`**, **`nrd_inv_eq_one_or_two`**.
+  - No named inputs in the char-2 lemma. `nrd_inv_eq_one_or_two` carries `RankTwo R K`, witnessed for `O_D` by
+    `HurwitzOrbitsQuadratic.rankTwo` (1.210).
+- **Statement.**
+  - *Generic.* If `ij = −ji` in a ring `A`, then for every ring map `f : A → C` with `C` commutative,
+    `f(i)f(j) = f(j)f(i) = −f(i)f(j)`, so `2·f((ij)²) = 0`. In `ℍ[ℚ, c₁, 0, c₃]`, `(ij)² = −c₁c₃`, so `f` kills
+    `2c₁c₃` on any order containing `i` and `j`.
+  - *Hurwitz.* `(ij)² = k² = −1`, so every ring map from `𝒪` to a commutative ring kills `2`.
+  - *Use.* For the `γ` of the reduction, `L = nrd(γ⁻¹)·𝒪γ` has `[𝒪 : L] = [φ(R) : φ(R) ∩ L]` by the index formula,
+    so `𝒪 → 𝒪/L ≅ R/mR` is a ring map onto a commutative ring. Hence `2 ∈ L`, and `m = nrd(γ⁻¹)` divides `2`.
+- **Classical link.**
+  - The maximal order `𝒪₂` of the ramified quaternion algebra over `ℚ₂` has a unique maximal two-sided ideal
+    `P = π𝒪₂`, with `𝒪₂/P ≅ 𝔽₄`. The commutator ideal of `𝒪₂` is `P`, so every commutative quotient factors
+    through `𝔽₄` (Vignéras 1980, Ch. II §1; Voight, *Quaternion Algebras*, ch. 13 `[memory]`).
+  - From this, Eichler's local orientation count at `2`: `1 − (D/2)` optimal embeddings of `O_{D,2}` into `𝒪₂`
+    modulo `𝒪₂ˣ` (Eichler 1955; Vignéras Ch. II §3, Ch. III §5 `[memory]`).
+
+  Our links reaching it: the lemma is used globally, on the Hurwitz order, with `ij = −ji` in place of the
+  local structure theory. The index formula `[𝒪 : 𝒪y] = nrd(y)²` (1.210) replaces the completion. No novelty is
+  claimed.
+- **Open.** The analogue at an odd ramified prime `p`. It needs a pair `i, j` with `p ∣ c₁c₃` in the order, and
+  the index formula for that order.
+- **Could parallel.** Fibre: noncommutativity measured by a ring map's kernel. An anticommuting pair forces
+  `2(ij)²` into the kernel of every commutative quotient. The same one-line argument bounds the quotients of
+  any quaternion order by its discriminant, which is how the ramified primes show up in elementary terms.
+
