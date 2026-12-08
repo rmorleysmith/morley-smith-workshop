@@ -27,12 +27,13 @@ as finer inputs. For `t ≥ 1` this file proves:
   `t = 1` by convexity in `t` (`sixTerm_of_one`), and holds near `ρ + 1` (`sixTerm_one_near`) by
   Conway's topograph relation for the three values of `Q_τ` at a superbase.
 
-The remaining input is `SixTermFar`: the six-term inequality at `t = 1` on a compact set of
-`(x, y)` at positive distance from `ρ + 1`, an inequality between three explicit exponentials and
-a quadratic in two real variables. Under it: `montgomeryCompact_of_sixTermFar`,
-`epsteinMinimalAtRho_of_sixTermFar`, `im_pow_six_mul_norm_discriminant_le_of_sixTermFar`,
-`stableFaltingsHeight_E27Q_le_of_sixTermFar`. Numerical witness:
-`scripts/numerics/szpiro_montgomery_lattice.py`.
+The last step is `SixTermFar`: the six-term inequality at `t = 1` on a compact set of `(x, y)` at
+positive distance from `ρ + 1`, an inequality between three explicit exponentials and a quadratic
+in two real variables. Here it gives `montgomeryCompact_of_sixTermFar`,
+`epsteinMinimalAtRho_of_sixTermFar`, `im_pow_six_mul_norm_discriminant_le_of_sixTermFar` and
+`stableFaltingsHeight_E27Q_le_of_sixTermFar`; `TauTrack.Szpiro.MontgomeryBoxes` proves it
+(`sixTermFar`, a cover by 85 boxes), so that Montgomery's theorem and these consequences hold with
+no named input. Numerical witness: `scripts/numerics/szpiro_montgomery_lattice.py`.
 -/
 
 open Complex Filter Topology UpperHalfPlane MeasureTheory Set
@@ -711,7 +712,7 @@ theorem epsteinTheta_rho_le_of_im_ge {τ : ℍ} (hτ : 131 / 100 ≤ τ.im) {t :
 The six minimal vectors of `ρ` must gain on the hexagonal value `6e^{−2πt/√3}` at least the
 quadratic remainder of all longer vectors (`epsteinTheta_rho_le_of_six`, at `−x̄ + iy`). The left
 side depends on `τ` only through the hyperbolic distance `d = d(τ, ρ + 1)`, as
-`(21/40)·πt·√3(cosh d − 1)`. It follows from the named input `SixTermFar`
+`(21/40)·πt·√3(cosh d − 1)`. It follows from `SixTermFar`
 (`sixTermInequality_of_far`). -/
 def SixTermInequality : Prop :=
   ∀ x y t : ℝ, 0 ≤ x → x ≤ 1 / 2 → √3 / 2 ≤ y → y < 131 / 100 → 1 ≤ x ^ 2 + y ^ 2 → 1 ≤ t →
@@ -852,16 +853,17 @@ theorem sixTerm_one_near {x y : ℝ} (hx1 : x ≤ 1 / 2) (hy : √3 / 2 ≤ y)
     mul_nonneg (by linarith) (by positivity)
   nlinarith [k1, k2, k3, i1, i2, hprod, hsq]
 
-/-! ### The remaining input -/
+/-! ### The step away from `ρ + 1` -/
 
-/-- **Named input, the six-term inequality away from `ρ + 1`.** At `t = 1`, for `0 ≤ x ≤ 1/2`,
+/-- **The six-term inequality away from `ρ + 1`.** At `t = 1`, for `0 ≤ x ≤ 1/2`,
 `√3/2 ≤ y < 131/100`, `x² + y² ≥ 1` and `(1 − x)²/y + y − 2/√3 > 7/20`:
 `(21/40)(π/y)((y − √3/2)² + (x − 1/2)²) ≤ 2e^{p} + 2e^{−q₁} + 2e^{−q₂} − 6` with
 `p = π(2/√3 − 1/y)`, `q₁ = π(x²/y + y − 2/√3)`, `q₂ = π((1 − x)²/y + y − 2/√3)`.
 An inequality between three explicit exponentials and a quadratic, in two real variables, on a
 compact set at positive distance from `ρ + 1`. The smallest ratio of the two sides is `1.457`, at
-`τ = i`; a cover of the set by 85 boxes, with Taylor bounds for `exp` at the box corners, witnesses
-it (`scripts/numerics/szpiro_montgomery_lattice.py`). -/
+`τ = i`. Proved as `sixTermFar` in `TauTrack.Szpiro.MontgomeryBoxes` by a cover with 85 boxes,
+with Taylor bounds for `exp` at the box corners (numerical witness:
+`scripts/numerics/szpiro_montgomery_lattice.py`). -/
 def SixTermFar : Prop :=
   ∀ x y : ℝ, 0 ≤ x → x ≤ 1 / 2 → √3 / 2 ≤ y → y < 131 / 100 → 1 ≤ x ^ 2 + y ^ 2 →
     7 / 20 < (1 - x) ^ 2 / y + y - 2 / √3 →

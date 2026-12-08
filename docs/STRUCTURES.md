@@ -5352,3 +5352,32 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   higher-degree pieces (`H⁴` of `E_i² × E_ρ²`) need.
 - **Could parallel.** Fibre: the twelve roots of unity are the only thing between ideals and lattice points; the
   cone's harmonic weight `z₁^{2e}|z₂|^{2e}` is the infinity type, and its mean zero is the whole cancellation.
+
+### 1.459 `SixTermFar` proved by an exact rational cover with 85 boxes: Montgomery's theorem, the Epstein minimum at `ρ`, the maximum of `y⁶|Δ|` at `ρ` and Deligne's minimum `h_st(27a3) ≤ h_st(E)` with no named input (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs, no `decide`. `TauTrack/Szpiro/MontgomeryBoxes.lean` (docstrings of
+  `MontgomeryLattice.lean` updated) and `scripts/numerics/szpiro_montgomery_boxes.py`, which builds the exact rational
+  bisection and writes the Lean case tree verbatim; on 1.165. Main names: `cub_pow_four_le_exp`, `div_add_le_of_ends`,
+  `sqrt_three_gt_d7`, `sqrt_three_lt_d7`, **`sixTerm_box`**, `box_near`, `box_empty`, `box_ye`, `SixTermAt`,
+  `sixTermFar_part0`–`sixTermFar_part18`, **`sixTermFar`**, `sixTermInequality`, `montgomeryCompact`,
+  **`montgomeryThetaMinimal`**, **`epsteinMinimalAtRho`**, **`im_pow_six_mul_norm_discriminant_le_rho`**,
+  **`stableFaltingsHeight_E27Q_minimal`**.
+- **Statement.**
+  - One box lemma: on `[x₀, x₁] × [y₀, y₁]` each of the three exponents is bounded at one corner (the functions `1/y`,
+    `x²/y + y`, `(1 − x)²/y + y` are monotone in `x` and monotone or convex in `y`), `exp W ≥ cub(W/4)⁴` with
+    `cub z = 1 + z + z²/2 + z³/6`, `π` and `√3` bracketed to six and seven decimals, and the box reduces to one rational
+    inequality closed by `norm_num`.
+  - Exact bisection of `[0, ½] × [0.86, 1.31]`: 85 certified boxes, 9 in the near-`ρ + 1` region excluded by the
+    hypothesis (handled by 1.165's topograph estimate), 3 below the arc `x² + y² = 1`; 19 part lemmas of at most eight
+    leaves each; the file elaborates in seconds.
+  - Hence, with 1.159 and 1.165: `Θ_ρ(t) ≤ Θ_τ(t)` for every `τ ∈ ℍ`, `t > 0` (Montgomery 1988);
+    `E*(ρ, s) ≤ E*(τ, s)` for `s > 1` (Rankin–Cassels–Ennola–Diananda); `Im(τ)⁶|Δ(τ)| ≤ (3Γ(1/3)⁶/(32π⁴))⁶` for every
+    `τ`; and `h_st(27a3) ≤ h_st(E)` for every elliptic curve `E/ℚ` (Deligne, Bourbaki 616, at `j = 0`).
+- **Classical link.** Montgomery, *Minimal theta functions* (1988); Rankin (1953), Cassels (1959), Ennola and Diananda
+  (1964); Kronecker's first limit formula and Chowla–Selberg at `ρ`; Deligne, *Preuves des conjectures de Tate et de
+  Shafarevitch* (1984). Our links: the lattice inequality at `ρ` with Conway's topograph relation (1.165) in place of
+  Montgomery's first step; the box cover as the only numerical step, done exactly. No novelty is claimed.
+- **Open.** None in this chain. Lane E's remaining input is `ModularParametrization11` (1.156).
+- **Could parallel.** Fibre: the hexagonal lattice is extremal for every Gaussian test function at once (Montgomery),
+  hence for every completely monotone one (Epstein zeta, the height); Cohn–Kumar–Miller–Radchenko–Viazovska's universal
+  optimality of `E₈` and Leech is the same statement in dimensions 8 and 24.
