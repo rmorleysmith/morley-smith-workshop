@@ -4618,6 +4618,43 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Open: a full TauCeti `CMAction` for `ℤ[ρ]` (`pointMap` of the variable-change isogeny, `ω² + ω + 1 = 0` in
     `Hom W W`); the genuine Frobenius `galClassRho σ ζ = frobClassRho p`, the twin of S62 `GaloisFrobenius`.
 
+### 1.146 The viscous dyadic model is well posed by Duhamel's formula and blows up for large data; the Galerkin system is a flow `Flow ℝ (V S)` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms. Files `S73/DyadicViscousExistence.lean` (commit `1802dea`),
+  `S73/GalerkinFlow.lean` (commit `0501481`), and `dist_sol_le` in `S73/DyadicExistence.lean`
+  (with `abs_sub_le_solV`, commit `ccf706e`); S73-PLAN §17. Main results:
+  - `exists_localV`, `abs_sub_le_solV`, `eqOn_solV`, `add_mem_reachV`, `lifespan_le_solV`,
+    `blowupV`, `blowupV_unit`;
+  - `flowMap_add`, `galerkinSolution_flowMap`, `flowMap_restrict`, `En_flowMap_inviscid`,
+    `exists_dist_traj_le`, `continuous_flowMap`, `galerkinFlow`, `galerkinFlowBall`,
+    `homeomorph_flowMap`;
+  - `dist_sol_le`.
+- **Statement.**
+  - The dissipation `νκ^j` of the viscous dyadic model is unbounded but diagonal. Duhamel's
+    formula makes the model a contraction on paths `ℕ →ᵇ (ℝ →ᵇ ℝ)`, with modes continuous in
+    time.
+  - Solutions exist locally, depend Lipschitz-continuously on the data, and continue while
+    bounded.
+  - In Katz–Pavlović's range `qκ² < λ` (`β + 4α < 1`), assume
+    `ν²/((q − 1)(1 − qκ²/λ)) < (q − 1)(1 − q/λ)H(0)²/2`. Then the maximal time is at most
+    `4/((q − 1)(1 − q/λ)H(0))`, and the norm `sup_j λ^j|a_j|` is unbounded there.
+  - The Galerkin system on a symmetric `S` is a continuous `ℝ`-action on `V(S)`, for every `ν`.
+    Orbits are exactly the Galerkin solutions, each `φ_t` is a homeomorphism, and for `ν = 0`
+    each energy sphere is invariant.
+- **Classical link.** Our links reached the following classical results:
+  - the mild (Duhamel) formulation of Kato and Fujita–Kato;
+  - viscous blow-up of the dyadic model for `α < 1/4` (Katz–Pavlović 2005);
+  - the Galerkin flow of Leray (1934) and Hopf (1951), as a Mathlib `Flow`.
+  No novelty is claimed.
+- **Could parallel.**
+  - Fibre: the energy again. Energy neutrality of the nonlinearity is what makes the Galerkin
+    flow global and the inviscid flow live on spheres.
+  - The time direction: the dissipative semigroup only runs forwards. Blow-up is proved forwards
+    from data (shift `t₁ → 0⁺`), and the Galerkin flow runs both ways.
+  - Next (not agreed): Leray–Hopf limits in Fourier variables (Arzelà–Ascoli per mode,
+    compactness of the countable product, tails from the dissipation integral); Liouville for
+    the inviscid flow (Lee 1952); Cheskidov's `α < 1/3`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |

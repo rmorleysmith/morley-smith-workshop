@@ -8720,6 +8720,68 @@ Lean tips:
    `blowup_unit`: `tsum_eq_single 0`, `(q − 1)(1 − q/λ) = (λ − 1)²/(4λ)` at `q = (1 + λ)/2`,
    `one_div_div`.
 
+## S73 round 31: the viscous dyadic model and the Galerkin flow (8 Dec 2026)
+
+`S73/DyadicViscousExistence`, `S73/GalerkinFlow`, `DyadicExistence.dist_sol_le`; S73-PLAN §17,
+STRUCTURES 1.146.
+
+**Viscous dyadic.**
+1. **One mode.** `duh μ x₀ g t = e^{−μt}(x₀ + ∫_0^t e^{μs}g(s) ds)`.
+   - The derivative comes from the product rule with `Continuous.integral_hasStrictDerivAt`.
+   - The bounds use `duh_eq` (kernel form `e^{μ(s−t)} ≤ 1`) and
+     `intervalIntegral.norm_integral_le_of_norm_le_const`.
+2. **Paths.** `Path = ℕ →ᵇ (ℝ →ᵇ ℝ)`, complete. The forcing `frc y j s = Φ(clamp_R y(s))_j` is
+   continuous (`continuous_if_const`) and bounded by `CR²`. It is `2CR`-Lipschitz in the path
+   (`abs_phiFun_sub_le` with the clamp 1-Lipschitz).
+3. **Duhamel map.** Mode `j` is `t ↦ duh(νκ^j, b₀_j, frc y j)(tc T t)`, with time clamped by
+   `tc T t = max 0 (min T t)`. Build it with `ofNormedAddCommGroup` (bound `‖b₀‖ + TCR²`), then
+   `ofNormedAddCommGroupDiscrete`. Its Lipschitz constant is `T·2CR`
+   (`BoundedContinuousFunction.dist_le` twice).
+4. **Fixed point.** Take `R' = 2R` and `T = 1/(8CR)`: the constant is `1/2` and the bound is
+   `R + R/2 ≤ 2R`. Use `ContractingWith.fixedPoint`. On `(0, T)` the clamp is the identity and
+   `tc` is the identity near `t`; finish with `HasDerivAt.congr_of_eventuallyEq`.
+5. **Dependence step.** Apply `exists_hasDerivAt_eq_slope` to `e^{μs}(y_j − z_j)` on `[a, t]`.
+   The derivative is `e^{μs}(Φ(y) − Φ(z))_j`, because the `μ` terms cancel. This gives
+   `|d_j(t)| ≤ D₀ + (b − a)2CM·B`. On a step with `(b − a)2CM ≤ 1/2`, iterate the bound
+   `2D₀ + 2^{−n}2M` and pass to the limit (`ge_of_tendsto'`). Chain the steps of length
+   `1/(4CM + 2)`: induction on `n` with `s ≤ a + nh`.
+6. **Continuation.** Restart at `s = max(T/2, T − ε/2)` from `seqOf (y · s)`, shifting with
+   `comp_sub_const`. Uniqueness holds on `[s, b']`, `b' = min((s + T)/2, s + ε/2)`. Glue with
+   `w = if t ≤ s then y else z`: `w = y` on `(−∞, b')` and `w = z` on `(s, ∞)`.
+7. **Lifespan.** Shift by `t₁ ∈ (0, T')` (`comp_add_const`). `fieldV_amp` makes the result a
+   `RegularSolutionV` with `ρ = λ⁻¹`. Apply `lifespan_le_visc` to get
+   `T' − t₁ ≤ 4/(cH(t₁))` once `H(t₁) > 0` and the largeness condition hold.
+   - `H` is continuous on `[0, T']` by `continuousOn_tsum` with `M(q/λ)^j`.
+   - Both conditions hold eventually along `𝓝[Ioo 0 T'] 0` (`left_nhdsWithin_Ioo_neBot`).
+   - Finish with `le_of_tendsto_of_tendsto`, then `le_of_forall_lt_imp_le_of_dense` in `T'`.
+8. **Blow-up.** `sSup` of `ReachV` with `le_csSup`, `csSup_le` and `exists_lt_of_lt_csSup`, as in
+   round 30. Witness: `λ = 4`, `q = κ = 3/2`, `ν = 1/10`, `H = 1` (`tsum_eq_single`).
+
+**Inviscid dependence.** `dist_le_of_trajectories_ODE` for `PhiC lam M`, which is
+`2CM`-Lipschitz (`lipschitzWith_PhiC`) and equals `Φ` along solutions of norm `≤ M`
+(`clampS_of_norm_le`).
+
+**Galerkin flow.**
+1. **Trajectories.** `traj w = choose (exists_global_sol hS ν w.2)`. `eq_traj` follows from
+   `eqOn_of_sol` on `(−(|t| + 1), |t| + 1)`.
+2. **Group law.** `r ↦ traj w (r + t)` is a global solution (`comp_add_const`) with value
+   `φ_t w` at `0`, so it equals `traj (φ_t w)`.
+3. **Orbits and solutions.** For orbits, use `coordL` and `extZ_F_of_mem`, as in
+   `exists_galerkinSolution`. For solutions, use `restrict_mem_V`, `hasDerivAt_restrict` and
+   `eq_traj`.
+4. **Inviscid energy.** `En_le_exp` with `c = 1` and `kappa S 0 = 0`. Then
+   `φ_{−t}φ_t = id` (`flowMap_add`, `neg_add_cancel`) gives the reverse inequality.
+5. **Dependence.** Take `A = max E₀ 0·e^{κT} + 1`, so that `G_A = F` along trajectories from
+   `{E ≤ E₀}` for `|s| < T`. For `t ≥ 0`, apply `dist_le_of_trajectories_ODE`. For `t < 0`,
+   reverse time: `HasDerivAt.scomp` with `hasDerivAt_neg` and `Function.comp_def`, and `−G_A`
+   is `K`-Lipschitz by `dist_neg_neg`.
+6. **Joint continuity.** Apply `continuousOn_prod_of_continuousOn_lipschitzOnWith'` on
+   `Ioo (−T) T ×ˢ {E < E₀}`, which is open (`isOpen_lt`). Continuity in time is
+   `Continuous.subtype_mk`; Lipschitz in the state uses `Subtype.dist_eq`. Conclude with
+   `ContinuousOn.continuousAt` and `prod_mem_nhds`.
+7. **Flow.** `Flow.mk` with `flowMap`, `continuous_flowMap`, `flowMap_add` and `flowMap_zero`.
+   `Flow.toHomeomorph` gives the homeomorphisms.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

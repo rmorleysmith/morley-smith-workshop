@@ -4745,8 +4745,9 @@ The owner approved §14.3 proposal (a) on 7 Dec 2026 (relayed by the main sessio
 ## 16. Round 12: the Galerkin flow and the infinite dyadic model exist (7–8 Dec 2026)
 
 A fill from the main session's review of the Navier–Stokes ladder (7 Dec 2026,
-`docs/S77-LADDERS.md`). F3/F5 and F2 had proved identities and bounds for *assumed* solutions: `GalerkinSolution`
-(real and divergence free at every time) and `RegularSolution` (`|a_j(t)| ≤ Kρ^j`). Here the
+`docs/S77-LADDERS.md`). F3/F5 and F2 had proved identities and bounds for *assumed* solutions:
+`GalerkinSolution` (real and divergence free at every time) and `RegularSolution`
+(`|a_j(t)| ≤ Kρ^j`). Here the
 solutions are constructed. Commits `30d228a` (Galerkin) and `2b0ee75` (dyadic). Files
 `S73/GalerkinExistence.lean` and `S73/DyadicExistence.lean`. Standard axioms.
 
@@ -4828,9 +4829,10 @@ turns into blow-up of the `X`-norm.
 **Not formalised.**
 - The viscous dyadic model of §9.2 (`DyadicViscous`). Its dissipation `νκ^j b_j` is unbounded on
   `X` for `κ > 1`, so the Banach-space Picard–Lindelöf does not apply. A mild (Duhamel)
-  formulation with the diagonal semigroup `e^{−νκ^j t}` would.
+  formulation with the diagonal semigroup `e^{−νκ^j t}` would. Done in round 13, §17.1
+  (`blowupV`).
 - Weak (Leray–Hopf) limits of the Galerkin flow as `N → ∞`.
-- Continuous dependence on the data.
+- Continuous dependence on the data. Done in round 13, §17.3.
 
 **Links to classical results.** Our links reached these:
 - The Faedo–Galerkin method of Leray (1934) and Hopf (1951): Galerkin truncations of the
@@ -4844,3 +4846,156 @@ turns into blow-up of the `X`-norm.
   `lifespan_le_visc` as a blow-up theorem in Katz–Pavlović's range `β + 4α < 1`.
 - (b) The Galerkin flow as a map `U(0) ↦ U(t)`: its continuity and the group law, so that
   `exists_galerkinSolution_ball` gives a flow on each `V(S_N)`.
+
+## 17. Round 13: the viscous dyadic model and the Galerkin flow (8 Dec 2026)
+
+The owner's go-ahead of 8 Dec 2026, relayed by the main session, for §16.3 (a) and (b). It does
+not settle the Mellin-route question of §10.5, which stays open. Commits:
+- `1802dea`: the viscous dyadic model exists and blows up;
+- `0501481`: the Galerkin flow;
+- `ccf706e`: continuous dependence for both dyadic models.
+
+Files `S73/DyadicViscousExistence.lean` and `S73/GalerkinFlow.lean`, with one addition to
+`S73/DyadicExistence.lean`. Standard axioms.
+
+### 17.1 The viscous dyadic model by Duhamel's formula
+
+In `b_j = λ^j a_j` the viscous model of §9.2 reads `b_j' = Φ(b)_j − νκ^j b_j`, with `Φ` the
+bounded quadratic field of §16.2. For `κ > 1` the dissipation is unbounded on
+`X = ℕ →ᵇ ℝ`, so Picard–Lindelöf does not apply. It is diagonal, so each mode is solved by
+Duhamel's formula
+
+  `b_j(t) = e^{−νκ^j t} b_j(0) + ∫_0^t e^{−νκ^j(t − s)} Φ(b(s))_j ds,`
+
+and for `ν, κ ≥ 0` the kernels are at most `1`: the dissipation only helps the estimates.
+
+Two points shape the construction.
+- **Paths.** The semigroup `e^{−νκ^j t}` is not strongly continuous on `ℓ^∞`:
+  `sup_j |e^{−νκ^j t} − 1||b_j|` need not tend to `0`. So a solution need not be norm-continuous
+  at `t = 0`. The fixed point is therefore taken in `Path = ℕ →ᵇ (ℝ →ᵇ ℝ)`: sequences of
+  bounded continuous functions of time with the norm `sup_j sup_t |y_j(t)|`, which is complete.
+  The analogue in PDE is weak-* continuity in time.
+- **No backward solutions.** The viscous model cannot be solved backwards in time, while
+  `lifespan_le_visc` (§9.2) assumes a solution on `(t₀, T)` with `t₀ < 0`. It is applied to the
+  solution shifted by `t₁ > 0`, and then `t₁ → 0⁺`. The moment `H(t) = ∑ (q/λ)^j b_j(t)` is
+  continuous on `[0, T']`, as a uniformly convergent series (`continuousOn_tsum`).
+
+**Lean** (`S73/DyadicViscousExistence.lean`).
+- `duh`, `hasDerivAt_duh`, `abs_duh_le`, `abs_duh_sub_le`: Duhamel's formula for one mode,
+  `x' = −μx + g`. The bounds `|x(t)| ≤ |x₀| + t sup|g|` and `|x_g − x_h| ≤ t sup|g − h|` hold
+  for `μ ≥ 0`.
+- `duhMap`: the Duhamel map on paths. It uses the cut-off field `Φ ∘ clamp_R` and clamps time to
+  `[0, T]`. `dist_duhMap_le`: it is Lipschitz with constant `T · 2CR`.
+- **`exists_localV`**: data of norm `≤ R` give a solution on `[0, ε_V(R)]`, `ε_V = 1/(8CR)`,
+  continuous in each mode and of norm `≤ 2R`. This is Banach's fixed point theorem
+  (`ContractingWith.fixedPoint`, constant `1/2`).
+- `SolV`: a solution on `[a, b]` of size `≤ M`. Its modes are continuous on `[a, b]` and
+  differentiable inside, and `b_j' = Φ(b)_j − νκ^j b_j`.
+- **`abs_sub_le_solV`**: Lipschitz dependence on the data,
+  `|y_j(t) − z_j(t)| ≤ 2^n sup_i |y_i(a) − z_i(a)|` with `n = ⌈(b − a)(4CM + 2)⌉`.
+  - Per mode, `(e^{νκ^j t}(y_j − z_j))' = e^{νκ^j t}(Φ(y) − Φ(z))_j`.
+  - The mean value theorem (`exists_hasDerivAt_eq_slope`) turns a bound `B` on the difference
+    into `D₀ + (b − a)·2CM·B` (`abs_sub_le_of_solV`).
+  - Iterating on a step with `(b − a)·2CM ≤ 1/2` gives `2D₀` (`abs_sub_le_step`). The steps are
+    then chained.
+- **`eqOn_solV`**: uniqueness, the case `D₀ = 0`.
+- `IsSolV`, `ReachV`, `TmaxV`: solutions on `[0, T)` and the maximal time.
+- **`add_mem_reachV`** (continuation): a solution of norm `≤ M` on `[0, T)` extends to
+  `T + ε_V(M + 1)/2`. Restart at `s ≥ T − ε_V/2` from the data `y(s)` (`seqOf`), and glue by
+  uniqueness on `[s, b']`.
+- `fieldV_amp`, `regularSolutionV_shift`: the shifted solution is a §9.2 `RegularSolutionV` in
+  the amplitudes `a_j = λ^{−j}b_j`, with `ρ = λ⁻¹`.
+- **`lifespan_le_solV`**: `lifespan_le_visc` for these solutions, by the shift and the limit
+  `t₁ → 0⁺` (`le_of_tendsto_of_tendsto` along `𝓝[Ioo 0 T'] 0`).
+- **`blowupV`**: blow-up for large data in Katz–Pavlović's range. Assume `ν ≥ 0`, `κ > 0`,
+  `1 < q < λ`, `qκ² < λ` (that is `β + 4α < 1`), `H(0) > 0` and
+  `ν²/((q − 1)(1 − qκ²/λ)) < (q − 1)(1 − q/λ)H(0)²/2`. Then:
+  - `0 < Tmax ≤ 4/((q − 1)(1 − q/λ)H(0))`;
+  - solutions exist on `[0, T)` for every `T < Tmax`;
+  - a solution of norm `≤ M` on `[0, T)` has `T + ε_V(M + 1)/2 ≤ Tmax`. So the norm
+    `sup_j λ^j|a_j|` is unbounded as `t → Tmax`.
+- **`blowupV_unit`**: a witness with `λ = 4`, `κ = 3/2` (`α = log(3/2)/log 16 ≈ 0.146`) and
+  `ν = 1/10`, from one excited shell `a(0) = (1, 0, 0, …)`. With `q = 3/2` (`β ≈ 0.29`,
+  `β + 4α ≈ 0.88`), the condition reads `0.128 < 0.156`, and `Tmax ≤ 64/5`.
+
+### 17.2 The Galerkin flow
+
+**Lean** (`S73/GalerkinFlow.lean`).
+- `traj`, `flowMap`: the trajectory through `w ∈ V(S)` (from `exists_global_sol`) and the time-`t`
+  map `φ_t : V(S) → V(S)`.
+- `eq_traj`: every global solution in `V(S)` is a trajectory.
+- **`flowMap_add`**: the group law `φ_{s+t} = φ_s ∘ φ_t`, from time translation and uniqueness.
+  `flowMap_zero` gives `φ_0 = id`.
+- **`galerkinSolution_flowMap`**, **`flowMap_restrict`**: orbits and `GalerkinSolution`s are the
+  same objects. Every orbit, extended by zero, is a Galerkin solution. Every Galerkin solution
+  restricted to `S` is an orbit.
+- `En_traj_le`: `E(φ_t w) ≤ E(w)e^{κ|t|}`.
+- **`En_flowMap_inviscid`**: for `ν = 0` the energy is conserved. Here `κ = 0`, the bound holds
+  forwards, and through `φ_{−t}` it holds backwards. So the inviscid flow preserves every energy
+  sphere of `V(S)`.
+- **`exists_dist_traj_le`**: for energies `≤ E₀` and `|t| < T`, the bound
+  `‖φ_t w − φ_t w'‖ ≤ ‖w − w'‖e^{K|t|}` holds.
+  - Gronwall's `dist_le_of_trajectories_ODE` is applied to the cut-off field `G_A`, which is
+    globally Lipschitz and equals `F` along these trajectories.
+  - For `t < 0`, use `s ↦ y(−s)`, a solution of `y' = −G_A(y)`.
+- **`continuous_flowMap`**: `(t, w) ↦ φ_t w` is jointly continuous. It is continuous in `t`, and
+  Lipschitz in `w` uniformly for `|t| < T`, on the open set `{E < E₀}`
+  (`continuousOn_prod_of_continuousOn_lipschitzOnWith'`).
+- **`galerkinFlow`**: the Galerkin flow as a Mathlib `Flow ℝ (V S)`, for every `ν` and every
+  symmetric `S`. `galerkinFlowBall N ν` is the flow on the lattice ball `S_N`.
+  **`homeomorph_flowMap`**: each `φ_t` is a homeomorphism with inverse `φ_{−t}`
+  (`Flow.toHomeomorph`).
+
+### 17.3 Continuous dependence
+
+Each of the three models now has Lipschitz dependence on the data:
+- inviscid dyadic: `DyadicExistence.dist_sol_le`,
+  `‖y(t) − z(t)‖ ≤ ‖y(a) − z(a)‖e^{2CM(t − a)}` for solutions of norm `≤ M`. This is Gronwall
+  for `Φ ∘ clamp_M`, which is `2CM`-Lipschitz.
+- viscous dyadic: `abs_sub_le_solV`, with constant `2^⌈(b − a)(4CM + 2)⌉`. The sup over modes of
+  a mode-wise continuous path need not be continuous in time, so the estimate goes by steps
+  rather than by Gronwall's inequality.
+- Galerkin: `exists_dist_traj_le`, with constant `e^{K|t|}`.
+
+### 17.4 Not formalised; links; next
+
+**Not formalised.**
+- **Weak (Leray–Hopf) limits of the Galerkin flows as `N → ∞`.** In our judgement this is a round
+  of its own, roughly 800–1500 lines. A plan in Fourier variables, for `ν > 0` and `t ≥ 0`:
+  - Bounds uniform in `N`:
+    - `|û^N_k(t)| ≤ E(0)^{1/2}` (`energy_antitone`);
+    - `|∂_t û^N_k| ≤ |k|E(0) + ν|k|²E(0)^{1/2}` for each fixed `k`, with the nonlinearity in
+      divergence form `ik·∑_{p+q=k} û_p ⊗ û_q`;
+    - the dissipation `2ν∫_0^T ∑|p|²|û^N_p|² ≤ E(0)`.
+  - Compactness:
+    - Arzelà–Ascoli on `[0, T]` for each mode;
+    - the countable product of these compact sets is compact (Tychonoff) and metrizable, hence
+      sequentially compact;
+    - so a subsequence converges in every mode, uniformly on `[0, T]`.
+  - Passing to the limit in the integrated equation needs the tail bound
+    `∑_{|p|>P} |û_p||û_{k−p}| ≤ P^{−1}(∑|p|²|û_p|²)^{1/2}E^{1/2}`, integrated in time against the
+    dissipation, uniformly in `N`. The energy inequality passes to the limit by Fatou's lemma
+    over the modes.
+- Liouville's theorem for the inviscid flow: Lebesgue measure on `V(S)` is invariant (Lee 1952).
+  The classical proof shows that the truncated Euler field has divergence zero on `V(S)`, term by
+  term. The triads through `−k` drop out by incompressibility.
+- Cheskidov's range `α < 1/3` for the viscous dyadic model. Our Riccati estimate reaches
+  `α < 1/4`.
+
+**Links to classical results.** Our links reached these:
+- Duhamel's formula (the mild formulation) is the semigroup method of Kato and of Fujita–Kato for
+  Navier–Stokes. Here it is reached through the diagonal dissipation, where the semigroup is
+  explicit.
+- Viscous blow-up of the dyadic model for `α < 1/4` (Katz–Pavlović 2005), reached by our
+  Riccati estimate of §9.2 plus the existence theory of this round.
+- The Galerkin system as a continuous `ℝ`-action, from Leray (1934) and Hopf (1951) with the
+  standard ODE theory. The flow is Mathlib's `Flow`.
+
+**Next (proposals, not agreed).**
+- (c) Leray–Hopf weak solutions on `T³` in Fourier variables, as limits of the Galerkin flows
+  (plan above).
+- (d) Liouville's theorem for the inviscid Galerkin flow, and the invariant measure it gives on
+  each energy sphere. This is the link to the equilibrium statistics of truncated Euler (Lee,
+  Kraichnan).
+- (e) Cheskidov's range `α < 1/3` for the viscous dyadic model, by a sharper treatment of the
+  dissipation.
