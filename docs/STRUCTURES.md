@@ -5381,3 +5381,34 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: the hexagonal lattice is extremal for every Gaussian test function at once (Montgomery),
   hence for every completely monotone one (Epstein zeta, the height); Cohn–Kumar–Miller–Radchenko–Viazovska's universal
   optimality of `E₈` and Leech is the same statement in dimensions 8 and 24.
+
+### 1.168 Unfolding the Shimura lift: the kernel at the `s^λ` level as a lattice sum, the termwise law for all of `SL₂(ℤ)`, and `Φ(z) = y ∫_strip G_z` given domination (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/ShimuraKohnen/LiftUnfold.lean`, on 1.164 and S69's
+  `CosetPairs`. Main names: `hasSum_iteratedDeriv_of_bound`, `exists_twTerm_bound`, `twKerTerm`, **`hasSum_twKerV`**,
+  `twKerTerm_S`, `twKerTerm_T`, `termDensity`, `hasSum_termDensity`, `rowAct`, **`termDensity_smul`**,
+  **`tsum_eq_tsum_pairs`**, `tsum_cosetOfPair_complex`, **`integral_strip_eq_fdo_tsum`**, `unfoldG`,
+  **`liftDensity_eq_tsum_unfoldG`**, **`shkLift_eq_strip`**, `whatC_zero_gauss`, `termDensity_zero_n`,
+  **`norm_twKerTerm_zero_n_le`**, `twTerm_zero_n_tsum`.
+- **Statement.**
+  - Termwise differentiation of a lattice sum of entire functions under a uniform summable bound on discs; so
+    `√v·K_μ = (y/2) Σ_{(a,d)} ∂_s^λ twTerm|_{s=0}` and the lift density is `(y/2) Σ_p F_z(τ; p)`.
+  - The termwise law for every `γ ∈ SL₂(ℤ)`: `F_z(γτ; p) = F_z(τ; pγ)` (induction over `S`, `T`); a summable sum over
+    `ℤ² ∖ 0` is a sum over primitive `v` and multiples `nv`.
+  - Unfolding with complex values: `F_z(τ) = y Σ_{q ∈ PSL₂(ℤ)/Γ_∞} G_z(q⁻¹τ)` with `G_z = Σ_{n≥1} F_z(·; 0, n)`
+    (unconditional), and `Φ(z) = y ∫_strip G_z dμ` given that `G_z` is measurable with finite `∫⁻_strip ‖G_z‖`
+    (hypotheses of `shkLift_eq_strip`, true, not yet proved).
+  - The `(0, n)` terms: only `h₀` and `θ_{1,0}` survive, the Gauss sum is `2iχ₋₄(n)`, the exponent is the perfect
+    square `−π(yn/2 + is/(πy))²/v`, and a Cauchy estimate on `|s| = πy²/16` bounds `∂^λ` by
+    `λ!(16/(πy²))^λ·2e^{−πy²n²/(8v) + πy²/(64v)} Σ_j e^{−πj²v}`.
+- **Classical link.** Shintani (1975), Niwa (1975), Kohnen (1985) `[memory]`; the Rankin–Selberg unfolding (S69's
+  `integral_strip_eq_fdo_tsum` at level one, here with complex values). No novelty is claimed.
+- **Open.** (3′) the domination: `Σ_n e^{−cn²/v}`, `Σ_j e^{−πj²v}` by geometric series, `|h₀|` by `exists_bound_petNorm`
+  and `exists_norm_hMu_le_exp`, finiteness of `∫ B(v) dv/v²`, measurability via Cauchy's formula and
+  `continuousOn_tsum`; (4) the `u`-integral picking `c(4j²)`; (5) the `v`-integral, which needs `K_{m+½}` in closed
+  form (the recurrence, absent from `Zeros/BesselK` and TauCeti's `PositiveAxisK`, listed 8 Dec 2026); (6) the match
+  with `shimuraLift_eq` at `t = 4`, holomorphy and cuspidality. Hand observation, not in Lean: for one sign of `j`
+  the factor `e^{−4π|j|w}` cancels `e^{4ijs/y}`, leaving a polynomial of degree `< λ` in `s`, so only the other sign
+  contributes at `s^λ`.
+- **Could parallel.** Fibre: the same unfolding turns the Petersson product with an Eisenstein series into a Dirichlet
+  series (Rankin–Selberg); here it turns a theta lift into a sum over primitive vectors, the null-cone picture of 1.151.
