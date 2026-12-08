@@ -7459,3 +7459,38 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** `ψ_ρ` of `ℚ(√−3)` (27a, `η(3z)²η(9z)²Θ_{A₂}(3z)`) and the characters of `ℚ(ζ₁₂)` (S71) by the
   same `ofIntegral` route; Gross's Hecke character for lane D's Heegner work; the CM newforms of conductors 27, 32, 36,
   64 through one functional equation each.
+
+### 1.214 Jacobi Poincaré series `P_{(n,r)}` for every discriminant `N = 4n − r² ≥ 3`, `⟨P_N, H⟩ = 2·4^{−19/2}κ_N c̄_H(N)` on Kohnen's plus space of weight `19/2`, and `P_N = β_N h` with `β_N = 0 ⟺ c_h(N) = 0` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (95 declarations rechecked by the main session).
+  - Files: `TauTrack/ShimuraKohnen/{PoincareSeed, PoincareSeedN, PoincarePairingN}.lean`.
+  - Main names: `JSeed`, `pjJacobiG`, `pjPlusG`, `hasSum_fib_pjFunG`, `coefJ_pjFun_eq_zeroG`; `seedN`,
+    `hasSum_seedTermN`, `thZ_eq_emod`, `norm_seedN_le`, `seedJ`, **`pjPlusN`**, `hasSum_pjN_components`;
+    `eN_mul_conj_add_one`, `exists_norm_uFN_le`, `integral_strip_uFN_eq_fdo`, **`integral_fdo_uWN`**, `kappaN`,
+    `kappaN_four`, `integral_compY_fourier`, **`plusInner_pjPlusN`**, **`pjPlusN_eq_smul`**,
+    **`pjPlusN_beta_eq_zero_iff`**.
+  - No named inputs. `integral_fdo_uWN` takes continuity of `Y_μ` and its Fourier coefficient at `N` as
+    hypotheses; `integral_compY_fourier` discharges both for every plus cusp form, and `plusInner_pjPlusN` has none.
+- **Statement.**
+  - *Seeds.* 1.202's Jacobi Poincaré series is rebuilt for any seed `f` with the two lattice laws and
+    `|f| ≤ e^{2πy²/v}e^{−πv}(1 + 2/(πv))` (`JSeed`): convergence, holomorphy, both Jacobi laws, the cusp
+    condition, the plus form in `S⁺_{19/2}` and the fibre unfolding, with the same proofs.
+  - *The seed at `(n, r)`.* `Σ_t e((n + rt + t²)τ + (r + 2t)z) = e(Nτ/4)θ_{1,r}`, `θ_{1,r}` depends only on
+    `r mod 2`, and for `N ≥ 3` completing the square gives the seed bound. Its plus form `P_N` has the seed `e(Nτ/4)`
+    in the component `μ ≡ r (mod 2)` and `0` in the other.
+  - *The pairing.* `e(Nτ/4)Ȳ_μ` has period 1 (`e(N/4) = e(−r²/4)` against the `T`-law of `Y_μ`); unfolding to the
+    strip and `∫₀^∞ v^{17/2}e^{−πNv}dv` give `⟨P_N, H⟩ = 2·4^{−19/2}κ_N c̄_H(N)`,
+    `κ_N = Γ(17/2)/(πN)^{17/2}`, for every `H ∈ S⁺_{19/2}`. Since `S⁺_{19/2} = ℂh`, `P_N = β_N h` with
+    `β_N⟨h, h⟩ = 2·4^{−19/2}κ_N c̄_h(N)`, and `β_N = 0` exactly when `c_h(N) = 0`. At `N = 4` this is 1.208's
+    `plusInner_pjPlus` (`kappaN_four`).
+- **Not in Lean.** Kohnen–Zagier for `D ≠ −4`: the twist datum and the `S`-law of the `χ_D`-twisted kernel
+  (`docs/CS-KZ-GENERAL-D.md`); `N ∈ {1, 2}` (the seed bound needs `N ≥ 3`; these are not discriminants of the plus
+  space at `λ = 9` apart from `N ≡ 0, 3 mod 4`).
+- **Classical link.** Petersson (1932): the Poincaré series represents the coefficient functional,
+  `⟨P_N, g⟩ ∝ Γ(k − 1)(πN)^{1−k}c̄_g(N)`; Kohnen, Math. Ann. 271 (1985), §§1–2, for the plus space; Eichler–Zagier
+  (1985), Thm. 2.3, for Jacobi Poincaré series. Our link that reaches it: the plus-space Poincaré series comes from
+  the Jacobi side through 1.202's fibre unfolding, uniformly in the seed.
+- **Open.** Phase B of `docs/CS-KZ-GENERAL-D.md`: the twist datum at `D = −3` (the `S`-law by a finite identity),
+  recovering `D = −4`, then `−7`, `−8`; the all-`D` Weil-representation intertwining after a check-in.
+- **Could parallel.** The coefficient functional on `J^cusp_{k,1}` for other `k`, and Hecke equivariance of
+  `N ↦ P_N`; the Siegel side (Maass lift of `P_N`, S66's `φ₁₀,₁ ↦ χ₁₀`).
