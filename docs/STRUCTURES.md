@@ -2664,8 +2664,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
 ### 1.86 `η(√−2)` the second way: Lerch at `s = 0`, the functional equation, the class mean (6 Dec 2026)
 
-- **Status.** Lean, standard axioms. `S73/PaperLibLerch.lean` (copied from PaperLib, Apache 2.0),
-  `S73/EtaSqrtTwoLerch.lean` (S73-PLAN §8.28): `HurwitzZeta.deriv_hurwitzZeta_eq_log_Gamma`,
+- **Status.** Lean, standard axioms. `Zeros/LerchStirling.lean` (our proof of Lerch's formula, 1.143;
+  it replaced a PaperLib copy on 8 Dec 2026), `S73/EtaSqrtTwoLerch.lean` (S73-PLAN §8.28):
+  `LerchStirling.deriv_hurwitzZeta_zero`,
   `logDeriv_LFunction_one_add_zero`, `LFunction_eq_hz`, `LFunction_zero`,
   `hasDerivAt_LFunction_zero`, `logDeriv_LFunction_one_eq`, `logPeriod_ω_eq`,
   `norm_eta_ω_pow_four`, `eta_I_mul`, `eta_ω_eq_classMean`.
@@ -4529,6 +4530,36 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     (`|E'| ≤ κE`) and the dyadic model's conserved energy. Blow-up happens in the stronger norm
     `sup_j λ^j|a_j|`, the cascade rather than growth.
   - The viscous dyadic model needs Duhamel's formula (S73-PLAN §16.3 (a)).
+
+### 1.143 Lerch's formula is Stirling's formula: `∂ₛζ(0, a)` and `log Γ(a)` share the remainder `∫₀^∞ P(t)/(t + a)² dt` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms. `Zeros/LerchStirling.lean`: `fractQuad`, `stirlingKernel`,
+  `interval_identity`, `partial_identity`, `hurwitzZeta_eq_of_one_lt_re`,
+  `differentiableOn_stirlingKernel`, `eqOn_cutDomain`, **`hurwitzZeta_eq_stirlingKernel`**,
+  `stirlingKernel_zero`, **`deriv_hurwitzZeta_zero`**. It replaced the PaperLib copy
+  `S73/PaperLibLerch.lean` (deleted), and feeds `S73/EtaSqrtTwoLerch` and `S73/ChowlaSelbergGamma`.
+- **Statement.** Let `P(t) = (fract t − fract t²)/2`, the periodic quadratic with `0 ≤ P ≤ 1/8`.
+  For `a ∈ (0, 1]`, `Re s > −1`, `s ≠ 1`:
+  `ζ(s, a) = a^{1−s}/(s − 1) + a^{−s}/2 + s(s + 1) ∫₀^∞ P(t)(t + a)^{−s−2} dt`.
+  At `s = 0` the kernel is Stirling's remainder in Stieltjes form,
+  `log Γ(a) = (a − ½) log a − a + ½ log 2π + ∫₀^∞ P(t)/(t + a)² dt`, so
+  **`∂ₛζ(0, a) = log Γ(a) − ½ log 2π`**.
+- **How.** On each `[n, n + 1]` the fundamental theorem of calculus for `q g′ − q′ g`
+  (`q(u) = (u − u²)/2`, `q″ = −1`, `g = (t + a)^{−s}`) gives
+  `s(s + 1)∫ₙ^{n+1} P g_{s+2} = (g(n) + g(n + 1))/2 − ∫ₙ^{n+1} g`; summing and letting `N → ∞`
+  gives the formula for `Re s > 1`; Tau Ceti's holomorphy of dominated parametric integrals and the
+  identity theorem on the cut half-plane `{Re s > −1} ∖ [1, ∞)` (star-shaped about `0`) carry it to
+  `Re s > −1`. Differentiating the three terms at `0` gives `a log a − a`, `−½ log a` and the
+  remainder. No convexity, no Bohr–Mollerup, no Stieltjes constants.
+- **Classical link.** Our route reached Lerch's formula (1894) `[memory]`, through Stirling's
+  remainder in Stieltjes's form `[memory]` and the second-order Euler–Maclaurin continuation of
+  Hurwitz's zeta function. No novelty is claimed.
+- **Could parallel.**
+  - Fibre: the one periodic kernel `P`. The same `P` controls `log Γ` (Stirling) and `ζ(s, a)` near
+    `s = 0` (Hurwitz), so a zeta-regularised product is a Stirling remainder:
+    `∏_{n ≥ 0}(n + a) = √(2π)/Γ(a)`. Physically, a one-loop determinant of a ladder with spacing 1
+    and offset `a`: the same regularisation as the partition functions of the 2D Yang–Mills toy (1.139).
+  - Higher derivatives `∂ₛ^k ζ(0, a)` should come from the same kernel with `log^k (t + a)` weights.
 
 ## 2. Index of earlier key facts
 

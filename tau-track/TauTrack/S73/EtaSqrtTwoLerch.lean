@@ -1,5 +1,5 @@
 import TauTrack.S73.EtaSqrtTwoClassMean
-import TauTrack.S73.PaperLibLerch
+import TauTrack.Zeros.LerchStirling
 import TauCeti.NumberTheory.DirichletCharacter.LFunction.Completed.LogDeriv
 import TauCeti.Analysis.SpecialFunctions.Gamma.LogDeriv
 import TauCeti.Analysis.SpecialFunctions.Gamma.Archimedean
@@ -25,7 +25,8 @@ class mean then gives `η(√−2)`.
   `L(s, χ₋₈) = 8^{−s}(ζ(s, 1/8) + ζ(s, 3/8) − ζ(s, 5/8) − ζ(s, 7/8))`, so **`L(0, χ₋₈) = 1`**
   (Tau Ceti's `ζ(0, a) = 1/2 − a`) and **`L′(0, χ₋₈) = −log 8 + S`** with
   `S = log Γ(1/8) + log Γ(3/8) − log Γ(5/8) − log Γ(7/8)`, by Lerch's formula
-  `∂ₛζ(0, a) = log Γ(a) − ½ log 2π` (`PaperLibLerch.lean`, copied from PaperLib).
+  `∂ₛζ(0, a) = log Γ(a) − ½ log 2π`, proved in `Zeros/LerchStirling.lean` from Tau Ceti's
+  Stirling remainder.
 * `logDeriv_LFunction_one_eq`: hence **`L′/L(1, χ₋₈) = γ + log 2π − S`** for `χ_K`, `K = ℚ(√−2)`.
 * `Q2`, `θ2`, `minpoly_θ2`, `adjoin_θ2`: Tau Ceti's model `QuadraticAlgebra ℚ (−2) 0` of `ℚ(√−2)`
   meets the hypotheses of `EtaSqrtTwoClassMean`, so the class mean holds unconditionally.
@@ -36,9 +37,11 @@ class mean then gives `η(√−2)`.
   `EtaSqrtTwo.eta_ω_eq`, now by a second proof.
 
 The dependency closure of `eta_ω_eq_classMean` contains no constant of `EtaSqrtTwo`, `ThetaAGM`
-or `BolzaThetaRatio` and nothing about `K(k)`; the only theta-named constants in it belong to
-Mathlib's construction of the odd Hurwitz zeta function as a Mellin transform of Jacobi's theta
-kernel (checked on 6 Dec 2026 by walking the closure). So the two evaluations share no step.
+or `BolzaThetaRatio` and nothing about `K(k)`. Its other theta-named constants are Mathlib's
+construction of the odd Hurwitz zeta function as a Mellin transform of Jacobi's theta kernel,
+the big-Θ lemmas of asymptotics, and `BolzaThetaNull.ω_im_pos` (`Im √−2 > 0`, by positivity)
+(checked on 6 Dec 2026 and again on 8 Dec 2026, after Lerch's formula moved to
+`Zeros/LerchStirling.lean`, by walking the closure). So the two evaluations share no step.
 
 Classical: Lerch (1897) for `L′/L(1, χ) = γ + log 2π − (w/2h) Σ χ(a) log Γ(a/|D|)`; Chowla and
 Selberg (1949, 1967) for the period of a CM elliptic curve as a product of Gamma values; the
@@ -235,7 +238,7 @@ theorem hasDerivAt_LFunction_zero (h1 : χ 1 = 1) (h3 : χ 3 = 1) (h5 : χ 5 = -
     intro a ha
     have h := (HurwitzZeta.differentiableAt_hurwitzZeta (a : UnitAddCircle)
       (zero_ne_one (α := ℂ))).hasDerivAt
-    rwa [HurwitzZeta.deriv_hurwitzZeta_eq_log_Gamma ha] at h
+    rwa [TauTrack.Zeros.LerchStirling.deriv_hurwitzZeta_zero ha] at h
   have m1 : (1 / 8 : ℝ) ∈ Set.Ioc (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
   have m3 : (3 / 8 : ℝ) ∈ Set.Ioc (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩
   have m5 : (5 / 8 : ℝ) ∈ Set.Ioc (0 : ℝ) 1 := ⟨by norm_num, by norm_num⟩

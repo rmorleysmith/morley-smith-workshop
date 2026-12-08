@@ -19,8 +19,8 @@ in the class-mean form; it comes from three inputs.
 * **Lerch at any level** (`LFunction_zero_eq_sum`, `hasDerivAt_LFunction_zero`): for a non-trivial
   character `χ` mod `N`, `L(0, χ) = −(1/N) Σ χ(j) j` and
   `L′(0, χ) = −log N · L(0, χ) + Σ χ(j) log Γ(j/N)`, from Mathlib's Hurwitz form of `L`,
-  `ζ(0, a) = 1/2 − a` and Lerch's `∂ₛζ(0, a) = log Γ(a) − ½ log 2π` (PaperLib's proof, copied in
-  `PaperLibLerch`).
+  `ζ(0, a) = 1/2 − a` and Lerch's `∂ₛζ(0, a) = log Γ(a) − ½ log 2π`, proved in
+  `Zeros/LerchStirling.lean` from Tau Ceti's Stirling remainder.
 * **Dirichlet's class number formula at `s = 0`** (`LFunction_χK_zero`): `L(0, χ) = 2h/w`. S42
   wrote `ζ_K` as a sum over the classes of the partial zeta functions `N(J)^s/w · Z_J(s)`, with
   `Z_J` S41's continued Epstein zeta function of an ideal lattice, and `Z_J(0) = −1` for every
@@ -110,7 +110,7 @@ theorem hasDerivAt_LFunction_zero (hχ : χ ≠ 1) :
       have hd : deriv (HurwitzZeta.hurwitzZeta (ZMod.toAddCircle j)) 0 =
           ((Real.log (Real.Gamma ((j.val : ℝ) / N)) - Real.log (2 * π) / 2 : ℝ) : ℂ) := by
         rw [ZMod.toAddCircle_apply]
-        exact HurwitzZeta.deriv_hurwitzZeta_eq_log_Gamma (val_div_mem_Ioc hj)
+        exact TauTrack.Zeros.LerchStirling.deriv_hurwitzZeta_zero (val_div_mem_Ioc hj)
       rw [hd] at h
       exact h.const_mul (χ j)
   have hF := HasDerivAt.fun_sum hterm

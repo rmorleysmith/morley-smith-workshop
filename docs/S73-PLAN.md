@@ -3251,7 +3251,13 @@ depending on PaperLib and copying its proof was left open; a dependency is not p
 builds on Lean v4.36.0, tau-track on v4.37.0-rc1, with different Mathlib and Tau Ceti pins), so
 the proof is copied with credit.
 
-**Lerch's formula on our pin** (`S73/PaperLibLerch.lean`, f44f8b8). PaperLib's
+**Replaced 8 Dec 2026.** The copy below is deleted; Lerch's formula is now our own proof,
+`Zeros/LerchStirling.lean` (`deriv_hurwitzZeta_zero`): the second-order Euler–Maclaurin continuation
+`ζ(s, a) = a^{1−s}/(s − 1) + a^{−s}/2 + s(s + 1) ∫₀^∞ P(t)(t + a)^{−s−2} dt`, `P = (fract t − fract t²)/2`,
+whose kernel at `s = 0` is Tau Ceti's Stieltjes form of Stirling's remainder (STRUCTURES 1.143). The
+paragraph that follows records the copy as it was.
+
+**Lerch's formula on our pin** (`S73/PaperLibLerch.lean`, f44f8b8, deleted 8 Dec 2026). PaperLib's
 `HurwitzZetaDerivative.lean` (`google-deepmind/formal-papers` at `91adefe`, Apache 2.0, copyright
 "The PaperLib contributors"), with its header and licence line kept and a note of the changes: its
 two PaperLib imports (`DigammaMultiplication`, `LogGammaFourier`) and its closing section on
@@ -3528,7 +3534,7 @@ Zeta12/MixedSignLocal, for other rings and with no Hermitian forms; Minkowski's 
   section where shears stall.
 
 **Handover (6 Dec 2026).** The genus-two/CM strand (§8.18–§8.30 and the S73 files `PrincipalPolarisation`,
-`GenusTwoCurve`, `Bolza*`, `ChowlaSelberg*`, `EtaSqrtTwo*`, `PaperLibLerch`, `SingularK`, `HayashidaNishi*`)
+`GenusTwoCurve`, `Bolza*`, `ChowlaSelberg*`, `EtaSqrtTwo*`, `SingularK`, `HayashidaNishi*`)
 now belongs to the main session (S74/S76); its continuations go in a main-session folder, not `S73/`.
 S73 continues on the fluid side (§2, §4, §5, §8.5 stages 2, 5, 6).
 

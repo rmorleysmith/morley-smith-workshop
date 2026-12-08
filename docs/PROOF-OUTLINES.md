@@ -8029,7 +8029,8 @@ Done in Lean: all of the above, named in STRUCTURES 1.83.
 
 ## S73 round 15: `η(√−2)` the second way, on its own (6 Dec 2026)
 
-`S73/PaperLibLerch.lean`, `S73/EtaSqrtTwoLerch.lean`; S73-PLAN §8.28, STRUCTURES 1.86.
+`S73/EtaSqrtTwoLerch.lean`; S73-PLAN §8.28, STRUCTURES 1.86. (Step 1 below describes the PaperLib copy used
+until 8 Dec 2026; Lerch's formula is now `Zeros/LerchStirling.lean`, outlined in "Lerch from Stirling".)
 
 1. **Copy, do not depend.** PaperLib's file builds on our pin after removing its two PaperLib
    imports and the Glaisher section, and importing `digamma` publicly
@@ -10534,3 +10535,28 @@ Account `docs/S77-LADDERS.md`.
 Done in Lean: items 1–13, named in STRUCTURES 1.139 (1–4), 1.140 (5–7), 1.89 (8), 1.141 (9–12), and the account
 S77-LADDERS §E (13).
 
+## Lerch from Stirling (8 Dec 2026)
+
+`Zeros/LerchStirling.lean`; STRUCTURES 1.143. Goal: `∂ₛζ(0, a) = log Γ(a) − ½ log 2π` for `a ∈ (0, 1]`.
+
+1. **The kernel.** `P(t) = (fract t − fract t²)/2` is continuous, 1-periodic, `0 ≤ P ≤ 1/8`, and equals
+   `q(t − n)` on `[n, n + 1]`, `q(u) = (u − u²)/2`.
+2. **One interval.** For `g(t) = (t + a)^{−s}`: `(q g′ − q′ g)′ = q g″ − q″ g = q g″ + g` and `q(0) = q(1) = 0`,
+   `q′(0) = ½`, `q′(1) = −½`. So `s(s + 1)∫ₙ^{n+1} P(t)(t + a)^{−s−2} dt = (g(n) + g(n + 1))/2 − ∫ₙ^{n+1} g`
+   (`interval_identity`; valid for every `s`).
+3. **Sum to `N`** (`partial_identity`): `s(s + 1)∫₀ᴺ P(t)(t + a)^{−s−2} = Σ_{n<N}(n + a)^{−s} − a^{−s}/2
+   + (N + a)^{−s}/2 − ((N + a)^{1−s} − a^{1−s})/(1 − s)`.
+4. **`Re s > 1`** (`hurwitzZeta_eq_of_one_lt_re`): let `N → ∞`; the Hurwitz series converges and the
+   boundary terms vanish.
+5. **Holomorphy** (`differentiableOn_stirlingKernel`): on a strip `σ₁ < Re s < σ₂` with `σ₁ > −1` the integrand is
+   bounded by `(1/8)((t + a)^{−σ₁−2} + (t + a)^{−σ₂−2})`, integrable on `(0, ∞)`; Tau Ceti's
+   `analyticOnNhd_integral_of_dominated`.
+6. **Continuation** (`eqOn_cutDomain`, `hurwitzZeta_eq_stirlingKernel`): both sides are holomorphic on
+   `{Re s > −1} ∖ [1, ∞)`, which is star-shaped about `0`, and agree near `2 + i`; the ray `(1, ∞)` is covered by
+   step 4.
+7. **At `s = 0`.** `d/ds[a^{1−s}/(s − 1)] = a log a − a`, `d/ds[a^{−s}/2] = −½ log a`,
+   `d/ds[s(s + 1)J(s)] = J(0)`, and `J(0) = stirlingRemainder a` (`stirlingKernel_zero`, Tau Ceti's
+   `stirlingRemainder_eq_integral`). With `log Γ(a) = (a − ½) log a − a + ½ log 2π + stirlingRemainder a` the sum is
+   `log Γ(a) − ½ log 2π`.
+
+Done in Lean: all of the above.
