@@ -3636,7 +3636,8 @@ a *regular solution* on `(t₀, T)` solves the infinite system with `|a_j(t)| �
   `κ = 1`).
 
 **Not formalised.** Local existence of regular solutions (classical: Katz–Pavlović for `H^s`; for
-geometric decay, an abstract Cauchy–Kovalevskaya argument). The theorems are a priori bounds on the
+geometric decay, an abstract Cauchy–Kovalevskaya argument). Done for the inviscid model in round
+12, §16.2 (`blowup`). The theorems are a priori bounds on the
 lifespan of any regular solution; the decay class `|a_j| ≤ Kρ^j` must blow up before `T*`, so does
 every `H^s` norm with `s > (β + 1)/2`. Weak solutions past the blow-up, and their anomalous energy
 loss (Cheskidov–Friedlander–Pavlović), are not touched.
@@ -4734,3 +4735,106 @@ The owner approved §14.3 proposal (a) on 7 Dec 2026 (relayed by the main sessio
   weight-`11/2` coefficients, one for each square class `|D|·□` of 1.117. S76 has the cube's
   series as a Shimura form of weight `11/2` on `Γ₀(4)`
   (`HalfIntegralBridge.halfIntegralLaw_cubeSum`, `1889710`).
+
+## 16. Round 12: the Galerkin flow and the infinite dyadic model exist (7–8 Dec 2026)
+
+A fill from the main session's review of the Navier–Stokes ladder (7 Dec 2026,
+`docs/S77-LADDERS.md`). F3/F5 and F2 had proved identities and bounds for *assumed* solutions: `GalerkinSolution`
+(real and divergence free at every time) and `RegularSolution` (`|a_j(t)| ≤ Kρ^j`). Here the
+solutions are constructed. Commits `30d228a` (Galerkin) and `2b0ee75` (dyadic). Files
+`S73/GalerkinExistence.lean` and `S73/DyadicExistence.lean`. Standard axioms.
+
+### 16.1 The Galerkin flow: invariance, existence, uniqueness
+
+**Picture.** The state of a Galerkin truncation on modes `S` is a point of the finite-dimensional
+space `St S = S → ℂ³`. Real divergence-free fields form a real subspace `V S`. The Galerkin field
+`F` is a quadratic polynomial map. Three facts make the flow global:
+- `F` is tangent to `V S`, so solving inside `V S` keeps the flow real and divergence free;
+- on `V S` the nonlinearity is energy-neutral (F3), so `|E'| ≤ κE` with `κ = 2|ν| ∑_{k ∈ S} |k|²`;
+- hence `E(t) ≤ E(0)e^{κ|t|}`, and the solution cannot leave any ball in finite time.
+
+**Lean.**
+- **`F_mem_V`** (invariance, `S` symmetric: `NegStable`):
+  - `dot_leray_kc`: `k · P_k w = 0`, so `k · F_k = −ν|k|² (k · û_k) = 0`;
+  - `nonlin_neg`: `B_{−k} = conj B_k`, by the reindexing `p ↦ −p` of `S`;
+  - `leray_neg_star`: `P_{−k}(conj w) = conj(P_k w)`; with `|−k|² = |k|²` this gives
+    `galerkinField_neg`: `F_{−k} = conj F_k`.
+- `contDiff_F`: `F` is `C¹` (built from coordinate maps `coordL`, sums and products).
+- The cut-off field `G_A = cut_A(E)·F`, with `cut_A = smoothTransition(2 − E/A)`: equal to `F` on
+  `{E ≤ A}`, zero on `{E ≥ 2A}`. It is `C¹` with compact support (`hasCompactSupport_G`), hence
+  globally Lipschitz (`ContDiff.lipschitzWith_of_hasCompactSupport`) and bounded.
+- **`exists_sol_cut`**: Picard–Lindelöf in `V S` (a complete normed space) for `G_A`, on any
+  `(−T, T)`. Mathlib's `IsPicardLindelof.of_time_independent` and
+  `exists_eq_forall_mem_Icc_hasDerivWithinAt₀`.
+- `sum_inner_galerkinField`: the energy rate is `−2ν ∑ |k|²|û_k|²` (F3's algebra, for a field).
+  `abs_rate_le`: along `y' = cF(y)` with `0 ≤ c ≤ 1` the rate is at most `κE` in size.
+- **`En_le_exp`**: `E(t) ≤ E(0)e^{κ|t|}`. `le_exp_of_abs_deriv_le` is the two-sided Gronwall
+  step: `E e^{−κt}` is antitone forward, `E e^{κt}` monotone backward.
+- **`eqOn_of_sol`** (uniqueness): two solutions on `(−T, T)` are both solutions of one `G_A`
+  with `A = E(0)e^{κT} + 1`, which is globally Lipschitz.
+- **`exists_global_sol`**: with `A_n = E(0)e^{κ(n+1)} + 1` the `G_{A_n}`-solution on
+  `(−(n+1), n+1)` solves the true system; the pieces agree by uniqueness and are glued at
+  `n = ⌈|t|⌉`.
+- **`exists_galerkinSolution`**: for every `ν ∈ ℝ` and every real divergence-free `u₀` on a
+  symmetric `S`, a `GalerkinSolution` for all `t ∈ ℝ` with `U(0) = u₀`.
+  **`galerkinSolution_unique`**: it is unique.
+- `energy_antitone`: for `ν ≥ 0` the energy does not increase.
+- **`exists_galerkinSolution_ball`**: on each lattice ball `S_N` the solution exists, is
+  unique, and satisfies Leray's energy identity and the helicity identity at every time. The
+  shell budgets of `LatticeGalerkin` (§10) apply to it.
+- **`exists_beltrami_flow`**: the inviscid flow on `S_1` from the Beltrami mode keeps helicity `1`.
+
+### 16.2 The infinite dyadic model: local existence, maximal time, blow-up
+
+**Picture.** In `b_j = λ^j a_j` the inviscid dyadic field is
+`Φ(b)_j = λ b_{j−1}² − λ⁻¹ b_j b_{j+1}`: a bounded quadratic map of the Banach space
+`ℕ →ᵇ ℝ` (sup norm), `‖Φ(b)‖ ≤ C‖b‖²`, `C = |λ| + |λ|⁻¹`. This space is
+`X = {a : sup_j λ^j|a_j| < ∞}`, the decay class `ρ = λ⁻¹` of §9.2, and `ρ = λ⁻¹` satisfies §9.2's
+weights for every `q ∈ (1, λ)`. So the ODE is locally well posed in `X`, and §9.2's lifespan bound
+turns into blow-up of the `X`-norm.
+
+**Lean.**
+- `Phi`, `norm_Phi_le`, `dist_Phi_le`, `lipschitzOnWith_Phi`.
+- **`exists_local`**: data of norm `≤ R` at time `s` give a solution on `(s − ε, s + ε)`,
+  `ε(R) = 1/(4CR)`, of norm `≤ 2R`. Picard–Lindelöf for the clamped field `Φ ∘ clamp_{2R}`
+  (coordinatewise clamping is 1-Lipschitz in the sup norm), and the mean value theorem to stay
+  inside the ball where the clamp is the identity.
+- **`eqOn_sol`**: uniqueness on open intervals (both solutions are bounded on a compact piece;
+  Gronwall).
+- **`regularSolution_amp`**: a solution of norm `≤ M` on `(t₀, T)` gives a `RegularSolution`
+  with `|a_j| ≤ Mλ^{−j}` (`field_amp`: the rescaling is exact). `weights_inv`.
+- **`lifespan_le_sol`**: §9.2's `lifespan_le` for every solution on `(−δ, T)`, with no norm bound
+  assumed (bounded on each compact piece).
+- `Reach`, `Tmax`: the maximal time. **`add_mem_reach`** (continuation): a solution of norm
+  `≤ M` on `[0, T)` extends to `T + ε(M + 1)/2`. Restart at `s ≥ T − ε/2` and glue by uniqueness.
+- **`blowup`**: if `H(0) = ∑ q^j a_j(0) > 0`, then
+  - `0 < Tmax ≤ 1/((q − 1)(1 − q/λ)H(0))`;
+  - solutions exist on `(−δ, T)` for every `T < Tmax`;
+  - a solution bounded by `M` on `[0, T)` has `T + ε(M + 1)/2 ≤ Tmax`: the norm
+    `sup_j λ^j|a_j(t)|` is unbounded as `t → Tmax`, at least like `1/(8C(Tmax − t))`.
+- **`blowup_of_nonneg`**: non-negative non-zero data with `|a_j(0)| ≤ Kλ^{−j}` blow up.
+- **`blowup_unit`**: from `a(0) = (1, 0, 0, …)` the blow-up time is at most `4λ/(λ − 1)²`
+  (`q = (1 + λ)/2` is optimal in §9.2's bound). For `λ = 2` this is `8`; the calibration script
+  of §9.2 sees the cascade reach the top shells at `t ≈ 1.70`.
+
+### 16.3 Not formalised; links
+
+**Not formalised.**
+- The viscous dyadic model of §9.2 (`DyadicViscous`). Its dissipation `νκ^j b_j` is unbounded on
+  `X` for `κ > 1`, so the Banach-space Picard–Lindelöf does not apply. A mild (Duhamel)
+  formulation with the diagonal semigroup `e^{−νκ^j t}` would.
+- Weak (Leray–Hopf) limits of the Galerkin flow as `N → ∞`.
+- Continuous dependence on the data.
+
+**Links to classical results.** Our links reached these:
+- The Faedo–Galerkin method of Leray (1934) and Hopf (1951): Galerkin truncations of the
+  Navier–Stokes and Euler equations exist globally because the nonlinearity conserves energy.
+- Local well-posedness and finite-time blow-up of the inviscid dyadic model in weighted spaces:
+  Katz–Pavlović (2005), Kiselev–Zlatoš (2005), Cheskidov (2008).
+- Mathlib's Picard–Lindelöf, Gronwall uniqueness and `ContDiff.lipschitzWith_of_hasCompactSupport`.
+
+**Next (proposals, not agreed).**
+- (a) The viscous dyadic model by Duhamel's formula: a contraction on `C([0, T], X)`, then
+  `lifespan_le_visc` as a blow-up theorem in Katz–Pavlović's range `β + 4α < 1`.
+- (b) The Galerkin flow as a map `U(0) ↦ U(t)`: its continuity and the group law, so that
+  `exists_galerkinSolution_ball` gives a flow on each `V(S_N)`.

@@ -8667,6 +8667,58 @@ Lean tips:
      agree by proof irrelevance.
    - `exact_mod_cast hr.ne'`.
 
+## S73 round 30: the Galerkin flow and the infinite dyadic model exist (8 Dec 2026)
+
+`S73/GalerkinExistence`, `S73/DyadicExistence`; S73-PLAN §16, STRUCTURES 1.142.
+
+**Galerkin.**
+1. **State space.** `St S = S → ℂ³` (a finite Pi type: normed, finite-dimensional). `extZ`
+   extends by zero; `coordL S m j` is `v ↦ (extZ v m) j` as a real continuous linear map.
+2. **Subspace.** `V S = {v | IsGalerkinField S (extZ v)}`, closed under `+` and real scalars.
+3. **Invariance.**
+   - Divergence: `dot_leray_kc` by `field_simp` with `k · k ≠ 0` for `k ≠ 0`.
+   - Reality: `Finset.sum_nbij'` with `p ↦ −p` (needs `S = −S`), then `star` of each factor:
+     `star (dot v (kc m)) = dot (star v) (kc m)`, `conj I = −I`, `kc (−m) = −kc m`.
+4. **Smoothness.** `contDiff_pi` twice; `ContDiff.sum`, `.mul`, `.div_const` over coordinate maps;
+   `leray` split on `k = 0`.
+5. **Cut-off.** `G_A = smoothTransition(2 − E/A) • F`. Support in `closedBall 0 √(2A)`, because
+   `‖v‖ ≤ r` follows from `E(v) ≤ r²` (`pi_norm_le_iff_of_nonneg` twice). Then
+   `ContDiff.lipschitzWith_of_hasCompactSupport` and `Continuous.bounded_above_of_compact_support`.
+6. **Picard–Lindelöf in `V`.** `GV w = ⟨G w, _⟩`; `IsPicardLindelof.of_time_independent` with
+   `a = C·T`, `r = 0`; then `exists_eq_forall_mem_Icc_hasDerivWithinAt₀`, `hasDerivAt` on the open
+   interval, and `(V S).subtypeL.hasFDerivAt.comp_hasDerivAt`.
+7. **Energy.** `hasDerivAt_En` through `coordL` and `HasDerivAt.norm_sq`. The rate is
+   `c·(−2ν Q)`, `Q ≤ (∑|k|²)E`. Gronwall: `antitoneOn_of_hasDerivWithinAt_nonpos` for `E e^{−κt}`
+   on `[0, t]`, `monotoneOn_of_hasDerivWithinAt_nonneg` for `E e^{κt}` on `[t, 0]`.
+8. **Uniqueness.** `ODE_solution_unique_of_mem_Ioo` with `s = univ` for one `G_A`.
+9. **Gluing.** `choose` the solutions `y n` on `(−(n+1), n+1)`; `Y t = y ⌈|t|⌉₊ t`; near `t`,
+   `Y = y (⌈|t|⌉₊ + 1)` (`gt_mem_nhds` for `|s| < |t| + 1`, `Nat.ceil_le`);
+   `HasDerivAt.congr_of_eventuallyEq`.
+
+**Dyadic.**
+1. **Space.** `Seq = ℕ →ᵇ ℝ`; `Phi` via `ofNormedAddCommGroupDiscrete` with bound `C‖b‖²`.
+2. **Estimates.** `abs_phiFun_le`, `abs_phiFun_sub_le` by explicit `calc` (differences of squares
+   and of products), then `BoundedContinuousFunction.norm_le` and `dist_le`.
+3. **Clamp.** `max (−R) (min R x)` is 1-Lipschitz (`abs_max_sub_max_le_abs`,
+   `abs_min_sub_min_le_max`) and is the identity on `[−R, R]`.
+4. **Local existence.** Picard–Lindelöf for `Φ ∘ clamp_{2R}` on `[s − ε, s + ε]` with `L = 4CR²`,
+   `Lε = R`. Then `Convex.norm_image_sub_le_of_norm_hasDerivWithin_le` gives `‖y t‖ ≤ 2R`, so the
+   clamp is the identity on the solution.
+5. **Uniqueness.** Pad `[min t₀ t, max t₀ t]` to `[a', b']` inside the interval; bound both
+   solutions there (`IsCompact.exists_bound_of_continuousOn`); `ODE_solution_unique_of_mem_Ioo`
+   with `s = closedBall 0 R`.
+6. **Regular solutions.** `evalCLM ℝ j` then `const_mul (λ⁻¹)^j`; `field_amp` by cases on `j`,
+   `inv_pow`, `field_simp`, `ring`.
+7. **Lifespan.** `le_of_forall_lt_imp_le_of_dense`; for `T' < T` bound the solution on
+   `[−δ/2, T']` and apply `lifespan_le` (state `hH` and the conclusion through `simpa only [amp]`
+   to avoid a slow defeq check).
+8. **Continuation.** `s = max (T/2) (T − ε/2)`; restart at `s`; `y = z` on
+   `(max (−δ) (s − ε), min T (s + ε))` by uniqueness; `w = if t < s then y else z`; near `t ≥ s`
+   use the open set `I ∪ Ioi s`.
+9. **Blow-up.** `Tmax = sSup Reach`: `le_csSup`, `csSup_le`, `exists_lt_of_lt_csSup`.
+   `blowup_unit`: `tsum_eq_single 0`, `(q − 1)(1 − q/λ) = (λ − 1)²/(4λ)` at `q = (1 + λ)/2`,
+   `one_div_div`.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

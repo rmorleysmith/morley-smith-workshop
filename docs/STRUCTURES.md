@@ -4501,6 +4501,35 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The same transfer works for Selmer groups and for every isogeny of the four curves (`E_i`, `E_ρ` and their
     `2`- and `3`-isogenous partners).
 
+### 1.142 The Galerkin flow is global and stays in the truncation subspace; the infinite dyadic model is well posed in `sup_j λ^j|a_j|` and blows up (8 Dec 2026)
+
+- **Status.** Lean, standard axioms. Files `S73/GalerkinExistence.lean` (commit `30d228a`) and
+  `S73/DyadicExistence.lean` (commit `2b0ee75`); S73-PLAN §16. Main results:
+  - `F_mem_V`, `exists_galerkinSolution`, `galerkinSolution_unique`, `energy_antitone`,
+    `exists_galerkinSolution_ball`, `exists_beltrami_flow`;
+  - `exists_local`, `eqOn_sol`, `regularSolution_amp`, `lifespan_le_sol`, `add_mem_reach`,
+    `blowup`, `blowup_of_nonneg`, `blowup_unit`.
+- **Statement.**
+  - On a symmetric set of modes the Galerkin field maps real divergence-free fields to real
+    divergence-free fields. From such data the Galerkin system has a unique solution for all
+    `t ∈ ℝ` and every `ν`, with `E(t) ≤ E(0)e^{κ|t|}`. On the lattice balls `S_N` the energy and
+    helicity identities hold along it.
+  - In `b_j = λ^j a_j` the inviscid dyadic field is a bounded quadratic map of `ℕ →ᵇ ℝ`. Solutions
+    exist locally, are unique, continue while bounded, and are regular solutions in the sense of
+    §9.2. For `H(0) = ∑ q^j a_j(0) > 0` the maximal time is at most
+    `1/((q − 1)(1 − q/λ)H(0))`, and the norm `sup_j λ^j|a_j|` is unbounded there. One excited
+    shell blows up before `4λ/(λ − 1)²`.
+- **Classical link.** Our links reached the following classical results:
+  - the Faedo–Galerkin method (Leray 1934, Hopf 1951);
+  - local well-posedness and blow-up of the inviscid dyadic model (Katz–Pavlović 2005,
+    Kiselev–Zlatoš 2005, Cheskidov 2008).
+  No novelty is claimed.
+- **Could parallel.**
+  - Fibre: the energy. Energy-neutrality of the nonlinearity gives both global Galerkin existence
+    (`|E'| ≤ κE`) and the dyadic model's conserved energy. Blow-up happens in the stronger norm
+    `sup_j λ^j|a_j|`, the cascade rather than growth.
+  - The viscous dyadic model needs Duhamel's formula (S73-PLAN §16.3 (a)).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
