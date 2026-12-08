@@ -110,7 +110,9 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   plus form is `P₄ = β·h`; the torus-fibre integral is `SL₂(ℤ)`-equivariant and `⟨P^J, Ψ⟩` unfolds over the fibre.
   Then (1.208): theta orthogonality, the `SL₂` unfolding (`P₄ = βh`, `β < 0`), exponential cusp decay of `Φ*f` (the
   `a = b = 0` kernel terms vanish against a cusp form), and **Kohnen–Zagier at `D = −4` for `ΔE₆` with no hypothesis**
-  (`kohnenZagierMinusFour`). No wall. Open: other `D < 0`; `λ = 11`.
+  (`kohnenZagierMinusFour`). No wall. Open: other `D < 0` (sheet `docs/CS-KZ-GENERAL-D.md`: a twist datum per `D`;
+  the crux is the `S`-law of the `χ_D`-twisted kernel, a Weil-representation intertwining; instances `D = −3, −4, −7,
+  −8`, then all fundamental `D < 0`); `λ = 11`.
 - C: done (1.152): `σ([α]_ζ) = [α]_{σζ}`; `End(E_ρ) = ℤ[ρ]` in characteristic 0; `E_i × E_ρ` and the `ℚ(ζ₁₂)`
   table, given `ContinuesToTwo crossFunC`. Then (1.157): convergence and no zeros on `Re s > 2`, the `L`-identity,
   the input shrunk to `HeckeCancelling` for one character `Ψ₀` of `ℚ(ζ₁₂)`, `End(E_i) = ℤ[i]`, `Hom(E_i, E_ρ) = 0`.
