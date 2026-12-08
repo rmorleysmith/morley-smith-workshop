@@ -31,8 +31,8 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   replaces the `coeff` field of S51's `Modularity37`; S51's other input `LFunction37_apply_37` is now a theorem.
 - Lane A (1.150): the comparison `Φ : k² ≃ T*(E)` along `κ`, the reduction of the crystalline lattice on this
   period (Fontaine–Laffaille 1982), which does not contain the conclusion.
-- Lane C (1.152, shrunk in 1.157 and 1.163; now `CrossDictionary` for `Ψ₀`, `Ψ₀²`, Hecke's construction): `CrossHeckeInput` — Hecke cancellation for `Ψ₀` and `Ψ₀²` over `ℚ(ζ₁₂)`, with the
-  coefficient identity (Mackey, Landau); witness of shape `heckeCancelling_rayClass`.
+- Lane C (1.152, shrunk in 1.157 and 1.163): `CrossHeckeInput`, reduced to `CrossDictionary` for `Ψ₀`, `Ψ₀²` (Hecke's
+  construction); discharged in 1.458, so `hasPoleOfOrder_LH2Mixed_unconditional` has no named input.
 - Lanes A (1.148), B, C (1.145): none. Lane A's period is identified with `A_cris/(p, Fil^p)` in its docstring only (classical, not
   formalised), and the comparison "crystalline lattice → FL module through this period" stays cited in S74.
 
@@ -61,7 +61,9 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   table, given `ContinuesToTwo crossFunC`. Then (1.157): convergence and no zeros on `Re s > 2`, the `L`-identity,
   the input shrunk to `HeckeCancelling` for one character `Ψ₀` of `ℚ(ζ₁₂)`, `End(E_i) = ℤ[i]`, `Hom(E_i, E_ρ) = 0`.
   Then (1.163): `Ψ₀` built with its local identity at every `p ≥ 5`, and a weighted lattice-point count reducing the
-  cancellation bounds to `CrossDictionary` (Hecke's ideal ↔ lattice-point dictionary). Open: that dictionary.
+  cancellation bounds to `CrossDictionary` (Hecke's ideal ↔ lattice-point dictionary). Then (1.458): the dictionary
+  proved for every power of `Ψ`, so the double pole of `L(H²(E_i × E_ρ), s)` at `s = 2` is unconditional. Open: none
+  in this chain; next rung `H⁴` of `E_i² × E_ρ²`.
 - D: round 2 (1.154): `L′(37a1, 1)` exactly; for 389a1, `L″(f, 1)` as a certified series, analytic rank 2 and BSD's
   rank clause given `Modularity389` or `Traces389`. Round 3 (1.161): `newform389` from 22 quaternary theta series and
   Brandt matrices, its analytic rank exactly 2 with no input, `Traces389` witnessed at `p ≤ 61` and 389. Open:

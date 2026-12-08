@@ -5319,3 +5319,36 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   or the equal-variable route (at fixed `s` the sum `Σ e^{−πb_i}` is least on the arc `|τ| = 1`, leaving one variable).
 - **Could parallel.** Fibre: the topograph relation `Σ b² = s²/2 + (2/√3)s` is the hexagonal lattice's Pythagoras;
   the six units kill the linear terms exactly as the `ρ`-action kills odd moments in 1.156's Ratios.
+
+### 1.458 Hecke's dictionary proved for `Ψ₀` and `Ψ₀²` on `ℚ(ζ₁₂)`: `L(H²(E_i × E_ρ), s)` has a pole of order exactly two at `s = 2` with no named input (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/HodgeRho/{IdealConeSum, PsiCrossCone,
+  PsiCrossHecke}.lean` and `scripts/numerics/hrho_psi_cone.py`, on 1.163. Main names:
+  **`torsionOrder_mul_idealSummatory_eq_finsum`**, `torsionOrder_Kz`, `scaledLattice`, `mem_vadd_scaledLattice_iff`,
+  `tau1`, `tau5`, `place1`, `place5`, `crossWeight_mixedEmbedding_coord`, **`psiC_coord`**,
+  `mixedEmbedding_coord_mem_vadd_iff`, **`summatory_psi_pow`**, `crossDictionary_psi`, `crossDictionary_psi_sq`,
+  `hasCancellation_psiZero_unconditional`, `hasCancellation_psiZero_sq_unconditional`,
+  `crossHeckeInput_unconditional`, **`hasPoleOfOrder_LH2Mixed_unconditional`**.
+- **Statement.**
+  - For any number field whose ring of integers is a principal ideal ring and any weight with `F(α) = w((α))`,
+    `#μ_K · Σ_{N𝔞 ≤ x} w(𝔞) = Σ_{v ∈ x^{1/n}·normLeOne ∩ 𝒪} F(v)` (Mathlib's fundamental cone); `#μ = 12` for `ℚ(ζ₁₂)`.
+  - `Ψ(α) = χ(α mod 12)·τ₁(α)²·τ₅(α)·τ̄₅(α)` with `τ₁ : ζ ↦ e^{2πi/12}`, `τ₅ : ζ ↦ e^{10πi/12}` matched to two
+    complex places; the cosets of `12𝒪` (Mathlib's `idealLattice` of `(12)`) are the residues mod 12.
+  - Hecke's dictionary for every power: `Σ_{N𝔞 ≤ x} Ψ^e(𝔞) = Σ_{β mod 12} (χ(β)^e/12) Σ_{v ∈ x^{1/4} normLeOne ∩ (ξ_β +
+    12𝒪)} z₁^{2e}|z₂|^{2e}`. With 1.163's weighted count: `Σ_{N𝔞 ≤ x} Ψ₀(𝔞)`, `Σ Ψ₀²(𝔞) = O(x^{3/4})`, so the cross
+    term continues to `s = 2` without a zero there, and `L(H²(E_i × E_ρ), s) = ζ(s − 1)²·L(H¹(E_i) ⊗ H¹(E_ρ), s)` has
+    a double pole at `s = 2`: Tate's conjecture for `E_i × E_ρ` in its `L`-function form (rank of `NS` is 2, the
+    curves not being isogenous, 1.157).
+- **Absence check (8 Dec 2026).** Mathlib `FundamentalCone.lean`: counts only (`card_isPrincipal_norm_eq_mul_torsion`,
+  `card_isPrincipal_dvd_norm_le`); TauCeti `DedekindZeta/UnitQuotient.lean`: tsums, not partial sums; octo (weighted
+  ideal-sum transfer): the counts only; `git grep` on morley-smith-formal origin/main (`integerSetEquiv`,
+  `idealSummatory`): nothing.
+- **Classical link.** Hecke (1918, 1920), Größencharaktere; Deuring (1953), `L`-functions of CM elliptic curves; Tate,
+  *Algebraic cycles and poles of zeta functions* (1965). The pole statement is classical. Our links: the weighted
+  transfer from ideals to the fundamental cone, for any PID ring of integers; the lattice-point route (1.163) to
+  Hecke cancellation in place of Hecke's functional equation. No novelty is claimed.
+- **Open.** None in this chain. With 1.145 (`E_ρ × E_ρ`) and S62 (`E_i × E_i`), all three products of the two CM
+  curves now have Tate in `L`-function form for `H²`; `summatory_psi_pow` holds for every power `e`, which is what
+  higher-degree pieces (`H⁴` of `E_i² × E_ρ²`) need.
+- **Could parallel.** Fibre: the twelve roots of unity are the only thing between ideals and lattice points; the
+  cone's harmonic weight `z₁^{2e}|z₂|^{2e}` is the infinity type, and its mean zero is the whole cancellation.
