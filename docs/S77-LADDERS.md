@@ -14,8 +14,8 @@ recalled, not re-read.
 | D | `TauTrack/HodgeSeed/` | Hodge (a): the seed hypothesis at `k = 2` | done (§D) |
 | E | new files in `Braiding/`, `Zeros/`, `GenusTwo/` | small fills that discharge named inputs | done (§E) |
 
-The Navier–Stokes fills (Galerkin existence, local existence for the dyadic model) went to the S73 session; its
-Galerkin existence result is 30d228a (S73-PLAN).
+The Navier–Stokes fills (Galerkin existence, local existence for the dyadic model) went to the S73 session; both
+are done there (§NS).
 
 ## A. Two-dimensional `SU(2)` Yang–Mills (`TauTrack/YangMills/`)
 
@@ -214,4 +214,22 @@ primes. Removed: `hfin` (27a3); for 11a1, everything but the traces in the rank 
 - **`J_{2,1} = 0`** (`Braiding/JacobiTwoOne.lean`): `φ(·, 0) ∈ M₂ = 0` gives `d(0) = 0`, and
   `jacobi_one_eq_zero_of_low 2` finishes (`jacobiTwoOne_eq_zero`). `modularFormOfQSeries` is the non-cusp companion
   of `cuspFormOfQSeries`.
+
+## NS. Existence for the fluid models (S73 session; S73-PLAN §16, STRUCTURES 1.142)
+
+Sent to S73 on 7 Dec with the owner's words. Both fills landed on `main`.
+
+- **Galerkin flow** (30d228a, `S73/GalerkinExistence.lean`). For a frequency set symmetric under `k ↦ −k`, the
+  truncated field preserves the space of real, divergence-free Galerkin fields (`F_mem_V`). The flow exists for all
+  `t ∈ ℝ` and every `ν` (`exists_galerkinSolution`) and is unique (`galerkinSolution_unique`); energy is
+  non-increasing for `ν ≥ 0`. On a lattice ball the energy and helicity identities hold for the actual solution
+  (`exists_galerkinSolution_ball`), and the inviscid Beltrami flow keeps helicity 1 (`exists_beltrami_flow`). Method:
+  a smooth cutoff makes the field globally Lipschitz, then Mathlib's Picard–Lindelöf and a two-sided Grönwall bound.
+- **The infinite dyadic model** (2b0ee75, `S73/DyadicExistence.lean`). In the weighted sup space `sup_j λ^j|a_j|`
+  (the space of `DyadicBlowup`'s `Decays`): local existence (`exists_local`), uniqueness, the maximal time `Tmax`,
+  and **finite-time blow-up** (`blowup`): `0 < Tmax ≤ T*`, and the norm is unbounded as `t → Tmax`;
+  `blowup_unit`: `Tmax ≤ 4λ/(λ − 1)²` from `e₀`. This is the classical blow-up of the inviscid dyadic model
+  (Katz–Pavlović; Cheskidov `[memory]`), now as a theorem about a solution that exists.
+- **Not done.** The viscous dyadic model: the dissipation is unbounded on this space, so it needs a mild (Duhamel)
+  formulation (S73-PLAN §16.3 (a), proposed).
 
