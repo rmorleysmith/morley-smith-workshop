@@ -4727,8 +4727,15 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   classes (1987) `[memory]`. Our links: the sign comparison with the wild period, and the Artin–Schreier root.
   No novelty is claimed.
 - **What stays cited.** The comparison: a crystalline lattice gives an FL module `E` with `T*(E)` on this period equal to
-  the given representation (essential image, full faithfulness). Not yet proved: `* ≠ 0` when `c ≠ 0` (a valuation
-  count on the roots of `Z^p = aZ + b`, or Ax–Sen–Tate); exactness for general `E` of length two (dévissage).
+  the given representation (essential image, full faithfulness). Not yet proved: exactness for general `E` of length
+  two (dévissage); the inertia-only form of non-splitting (needs a `σ ∈ I` with `ω(σ)^j ≠ 1`); for `j = 1`, the
+  extension class as the Kummer class of a unit.
+- **Non-split exactly when `c ≠ 0`** (same day, `RankTwoNonsplitField.lean`, `RankTwoNonsplit.lean`, no named inputs):
+  `galois_splitting_iff`: `T*(M)` has a `G_{ℚ_p}`-stable line off the sub iff `c = 0`; `not_exists_stable_line` already
+  for the `σ` fixing `ϖ`. Proof: the `p` roots of `u₀Z^p − (−1)^juϖ^jZ − (−1)^jc` are integral, simple and more than
+  `‖ϖ‖^{p−j}` apart; they give every solution `x_j` (`exists_root_eq_of_sol`); a stable line would make every `σ`
+  fixing `ϖ` fix a root, putting it in `ℚ_p(ϖ)`, where the norm gap of `Σ_{k<p} b_kϖ^k` rules it out
+  (`not_root_eq_sum_varpi`). Our own route through `ℚ_p(p^{1/p})`.
 - **Could parallel.**
   - Fibre: one uniformiser per period. `(−p)^{1/(p−1)}` carries the tame characters, `p^{1/p}` carries the divided
     Frobenius; rank one sees the first, rank two needs the second.

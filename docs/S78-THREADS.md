@@ -26,7 +26,8 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
 
 ## Open, by lane
 
-- A: `* ≠ 0` in `(ω^j, *; 0, 1)` when `c ≠ 0` (in progress, 8 Dec); the comparison; dévissage in length two.
+- A: done the same day: `T*(M)` splits as a `G_{ℚ_p}`-module iff `c = 0` (`galois_splitting_iff`). Open: the
+  inertia-only form; the `j = 1` Kummer class; the comparison; dévissage in length two.
 - B: modularity of `Σ λ(n)qⁿ` (the Shimura correspondence proper; recommended route Niwa–Shintani for `A₁ ⊕ U`, for
   the owner to choose); the Eisenstein part as forms; Waldspurger/Kohnen–Zagier next.
 - C: `σ(eisCM_ζ α) = eisCM_{σζ}(α)` on `Hom`; surjectivity of `eisCM` onto `End` in characteristic 0.

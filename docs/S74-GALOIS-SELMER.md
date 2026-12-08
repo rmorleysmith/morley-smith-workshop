@@ -256,7 +256,8 @@ ring theory alone and compute `T*` on every rank-one object.
     (`nat_card_hom_ext_wild`); `0 → T*(M_j) → T*(M) → T*(M_0) → 0` is exact; inertia acts by `(ω^j, *; 0, 1)`.
     `exists_galois_retraction_of_ker_le_fil` takes exactly `FLSplit`'s hypotheses and returns a `G_{ℚ_p}`-equivariant
     splitting of `T*(E)`. What stays cited is the comparison: that the crystalline extension of §3c is `T*(E)` of an FL
-    module `E` through this period (essential image and full faithfulness), and that `*` is non-zero when `c ≠ 0`.
+    module `E` through this period (essential image and full faithfulness). Same day: `T*(M)` splits as a
+    `G_{ℚ_p}`-module exactly when `c = 0` (`galois_splitting_iff`, `FontaineLaffaille/RankTwoNonsplit.lean`).
 
 
 ## 3d. Step 3 (d): continuous cohomology. Done 5 Dec 2026
