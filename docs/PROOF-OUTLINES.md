@@ -6033,7 +6033,9 @@ Sanity check by `#eval`: `#Sp(4, 𝔽_2) = 720`, `#Sp(4, 𝔽_3) = 51840`.
 6. Plücker coefficient: `Σ_{x∈ℤ} (k + 1)(2k − 1)x² K_{k+2,x²}` is even in `x`, so `= 2Σ_{n≥1}`; exchange the finite `F`-sum and the `n`-sum (each `Σ n² primAF(n)` converges: `L(primAF, s)` on `Re s > 2 − κ`); `Σ n² primAF(n) = L(primAF, −2)`, and S6 at `s = −2` gives `L(primAF, −2)ζ(k)ζ(2k − 2) = L(Sym² F, 2k)`.
 7. Weight 12: `S₁₂ = ℂΔ`, `τ(n)` real, `T_nΔ = τ(n)Δ` (corpus `RamanujanTau`), `C₁₂ = π/(2⁹·11)`; `⟨Δ, Δ⟩ = (225/2048)Λ(Δ, 2)Λ(Δ, 3) ≠ 0` (corpus `SturmZagier`, `Positivity`) fixes the constants of `heckeKernel_twelve` and `heat_weight_ten`.
 
-**Not proved here.** The cycle class map joining the curve-level and class-level Frobenius (étale cohomology; surveyed 29 Nov 2026, not feasible on today's libraries); `ψ` as Mathlib's idelic Hecke character; in higher genus, the sharp abscissa `(m + 1)/2`, the `τ⁰` non-split part (`L(Sym² F, 2k + 2)`), the Eisenstein (split) part and the Siegel-modular reading as Garrett's pullback (degree-two Siegel Eisenstein series as objects), and continuation.
+**Done since (8 Dec 2026).** `ψ` as an idelic Grössencharakter: `TauTrack/Grossen/GaussianPsiSq.lean`, `psiSq` and `unitaryIdealWeight_psiSq_apply` (STRUCTURES 1.213), through the general constructor from ideal data.
+
+**Not proved here.** The cycle class map joining the curve-level and class-level Frobenius (étale cohomology; surveyed 29 Nov 2026, not feasible on today's libraries); in higher genus, the sharp abscissa `(m + 1)/2`, the `τ⁰` non-split part (`L(Sym² F, 2k + 2)`), the Eisenstein (split) part and the Siegel-modular reading as Garrett's pullback (degree-two Siegel Eisenstein series as objects), and continuation.
 
 ### Square frame count, 2 Dec 2026 (`Hub/FrameCount.lean`)
 1. `(a, b, c, d) ↦ (x, y, u, v) = (a − d, b + c, a + d, b − c)`. Then `u² + v² − x² − y² = 4(ad − bc) = 4`, and `x + u = 2a`, `y + v = 2b` are even. Inverse: `a = (u + x)/2`, `b = (y + v)/2`, `c = (y − v)/2`, `d = (u − x)/2`. With `x = 2k − u`, `y = 2m − v`, the determinant is `k(u − k) − m(m − v) = (u² + v² − x² − y²)/4 = 1` (`framesEquiv`).

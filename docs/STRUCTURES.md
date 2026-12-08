@@ -7416,3 +7416,46 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `2(ij)²` into the kernel of every commutative quotient. The same one-line argument bounds the quotients of
   any quaternion order by its discriminant, which is how the ramified primes show up in elementary terms.
 
+### 1.213 Hecke's characters from ideal data as TauCeti Grössencharaktere: the descent to the idele class group, the infinity type, the shift, local components at the primes of the modulus on global elements, and the primitive weight; calibrated on `ψ_i` of `ℚ(i)`; S62's `ψ` is the idelic `ψ_i²` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (138 declarations rechecked by the main session).
+  - Files: `TauTrack/Grossen/{IdealData, OfIdealData, LocalGlobal, OfIntegral, GaussianPsi, GaussianPsiSq}.lean`.
+  - Main names: `IdealData`, `archChar`, `archValue`, **`IdealData.toHeckeCharacter`**,
+    `toHeckeCharacter_mk_of_mem`, `infinityType_toHeckeCharacter`, `shift_toHeckeCharacter`,
+    `unitaryPart_ofAdicCompletion`, **`IdealData.toGrossencharacter`**, `conductorExponent_le`,
+    **`finiteComponent_algebraMap`**, **`conductorExponent_ne_zero_of_algebraMap`**,
+    **`IdealData.unitaryIdealWeight_eq`**, `extendIntegral`, **`IdealData.ofIntegral`**, `IdealData.mul`,
+    `IsPureType.add`; `modulusI`, `primaryGen`, `psiData`, **`psiI`**, `unitaryIdealWeight_psiData`; `sigmaI`,
+    `psiIdeal_eq_sq`, **`psiSqData_weight`**, **`psiSq`**, **`unitaryIdealWeight_psiSq_apply`**.
+  - No named inputs.
+- **Statement.**
+  - *The descent.* For a number field `K`, a modulus `𝔪`, a character `Ψ` of the fractional ideals prime to `𝔪`
+    and an infinity type `n` with `Ψ((β))·∏_w σ_w(β)^{n σ_w} conj(σ_w β)^{n σ̄_w} = 1` for `β ≡ 1 mod^× 𝔪`
+    (`IdealData`), the character `x ↦ Ψ(ideal of x_f)·archChar n x` on the ideles congruent to one extends to all
+    ideles by weak approximation, is trivial on `Kˣ` and continuous: a TauCeti `HeckeCharacter K`.
+  - *Its invariants* (`K` totally complex). The infinity type is `n`; if `n σ + n σ̄ = k` for all `σ`, the shift is
+    `k/2`; at `v ∤ 𝔪` the unitary part takes `Ψ(v)N(v)^{k/2}` on a uniformizer. So `IdealData.toGrossencharacter`
+    is a `Grossencharacter K 𝔪` with ideal weight `ΨN^{k/2}`.
+  - *Primes of the modulus.* For `γ ∈ Kˣ` a unit at `v ∣ 𝔪` and `≡ 1` at the other primes of `𝔪`,
+    `χ_v(γ) = (Ψ((γ))·archValue n γ)⁻¹`; one `γ` with this `≠ 1` makes `χ` ramified at `v`. When `χ` is ramified at
+    every prime of `𝔪`, TauCeti's primitive weight (the coefficients of S75's `L(s, χ_u)`) is `ΨN^{k/2}`.
+  - *Integral data.* `IdealData.ofIntegral` builds the data from a character on integral ideals prime to `𝔪` and
+    the check `Ψ((a)) = ∏_σ σ(a)^{−n σ}` on integral `a ≡ 1 mod 𝔪`; `IdealData.mul` multiplies characters.
+  - *Calibration.* Over `ℚ(i)`, `ψ_i((π)) = σ(π)` on primary generators `π ≡ 1 mod (1 + i)³` is a
+    `Grossencharacter` of modulus `(1 + i)³` (`psiI`), ramified at `1 + i` (seen on the unit `i`), with primitive
+    weight `σ(π_𝔞)N(𝔞)^{−1/2}`. Its square for `σ_i(i) = √−1` has ideal weight S62's `psiIdeal`
+    (`ψ(π) = λ(π)π² = σ_i(π)²`), and `unitaryIdealWeight_psiSq_apply`: the primitive weight of `psiSq` is
+    `𝔞 ↦ ψ(𝔞)N(𝔞)^{−1}` for every ideal `𝔞`. This closes S62's open item "`ψ` as an idelic Hecke character"
+    (`S62/IdealSum.lean`, status of 29 Nov 2026).
+- **Not in Lean.** The `Ψ₀²` instance over `ℚ(ζ₁₂)` at `(6)` and its conductor (M2, M3 of `docs/CS-PSISQ-FE.md`);
+  S75's functional equation applied to `psiSq` (the functional equation of `L(η(4z)⁶, s)` by this route); a converse
+  (every Grössencharakter of modulus `𝔪` comes from ideal data).
+- **Classical link.** Hecke, Math. Z. 6 (1920), §1, characters on ideals with an infinity type; Chevalley's ideles and
+  Tate's thesis (1950), §3; Neukirch, *Algebraic Number Theory*, VII.6, (6.11)–(6.12), the correspondence used here;
+  Deuring (1953) for `L(E_i, s) = L(ψ_i, s)`. Our link that reaches it: S41's `HeckeCharacterPID` on generators and
+  S62's ideal sums now feed TauCeti's idelic `L`-function machinery through one constructor.
+- **Open.** M2–M4 of `docs/CS-PSISQ-FE.md`: `Ψ₀²` over `Kz` at `(6)` via `ofIntegral`, its conductor exactly `(6)`,
+  the functional equation of `L(f₁₆ ⊗ f₂₇)` from S75's `heckeXi`, the sign of `W`.
+- **Could parallel.** `ψ_ρ` of `ℚ(√−3)` (27a, `η(3z)²η(9z)²Θ_{A₂}(3z)`) and the characters of `ℚ(ζ₁₂)` (S71) by the
+  same `ofIntegral` route; Gross's Hecke character for lane D's Heegner work; the CM newforms of conductors 27, 32, 36,
+  64 through one functional equation each.

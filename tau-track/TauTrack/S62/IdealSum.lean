@@ -28,9 +28,9 @@ its `dedekindZeta`, not as a series over pairs `(a, b)`.
 
 * Done: the whole of `L(H²/ℚ(i), s)` as ideal sums, its factorisation, the factor at `2`, and the
   pole of order `4`; standard axioms only.
-* Not done: `ψ` as Mathlib's idelic `HeckeCharacter` (`NumberField.HeckeCharacter.LFunction`).
-  Ours is S41's `HeckeCharacterPID` on generators; the bridge needs the idèle class group of `ℚ(i)`
-  with modulus `(1 + i)³`. Moderate.
+* Done since (8 Dec 2026): `ψ` as TauCeti's idelic `Grossencharacter` of modulus `(1 + i)³`,
+  `TauTrack.Grossen.GaussianPsi.psiSq` (`Grossen/GaussianPsiSq.lean`), whose primitive weight is
+  `ψ(𝔞) N(𝔞)^{−1}` (`unitaryIdealWeight_psiSq_apply`).
 * Not done, and not feasible on today's libraries: étale `H²(E_i × E_i, ℚ_ℓ)` and the cycle class
   map. Survey of 29 Nov 2026: Mathlib has the étale site and an `EllAdicCohomology` definition with
   no theorems, and no Tate module, cycle class map or Weil conjectures; TauCeti has
