@@ -4587,6 +4587,37 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     only `p` morphisms to `A`, not `p²`. Exactness in rank two needs units in `φ_j(Fil^j)`: Fontaine's `A_cris/p` with
     divided powers, or Breuil's period. That is the next construction for the wall (S74 §4 (c)).
 
+### 1.145 Hodge = Tate for `E_ρ × E_ρ` with the genuine Galois action: `ℤ[ρ]` acts on `T_ℓ`, Galois conjugates it through `ζ`, and the invariant classes have rank 3 over `ℚ`, 4 over `ℚ(√−3)` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/HodgeRho/{EisensteinCM, EtaleRho, TateRho}.lean`, on
+  Zeta12's `NSRho`, `conjRho`, `TatePoleRho`, `H2FunRho`, `IdealSumRho` and S75's étale template. Main names:
+  `cubeAut_some`, `cubeAut_cubeAut_add`, `tateEis`, `tate_eisCM_galois`, `tateEis_other_root`, `tateEis_injective`,
+  `classEis_conjRho`, `cycleClassRho_galClassRho`, `cycleClassRho_injOn`, `mem_etaleInvRho_iff`,
+  `etaleInvRho_eq_fixedRho`, `etaleInvRho_eq_NSRho`, `finrank_etaleInvRho`, `tateEis_galois_iff`,
+  **`tate_ErhoErho_rat_etale`**, **`tate_ErhoErho_eis_etale`**, **`tate_ErhoErho_cyclotomic_etale`**,
+  `tate_ErhoErho_rat_package`, `galoisInvRho_primesNotThree_eq_etaleInvRho`, `ladderRho_rat_etale`.
+- **Statement.** For `E_ρ : y² + y = x³` (27a3) and a primitive cube root `ζ`, `[ζ](x, y) = (ζx, y)` is a group
+  automorphism with `[ζ]² + [ζ] + 1 = 0`, giving a ring map `ℤ[ρ] → End(T_ℓ E)` with `σ ∘ T_ℓ[α]_ζ = T_ℓ[α]_{σζ} ∘ σ`.
+  A class of `NS(E_ρ × E_ρ)` is realised as `(x₁₃, x₂₄, T_ℓ[α(x)])`, injectively. Its realisation is
+  `Gal(ℚ̄/ℚ)`-fixed exactly when the class is fixed by the conjugation `conjRho`. So:
+  - over `ℚ`, the pole of `L(H²(E_ρ × E_ρ), s) = ζ(s−1)³L(χ₋₃, s−1)L(ψ², s)` at `s = 2` has order 3, the rank of the
+    étale-invariant classes, for every prime `ℓ`;
+  - over `ℚ(√−3)`, every class is invariant, and `(ζ(s−1)L(χ₋₃, s−1))⁴L(ψ², s)²` has a pole of order 4, the Hodge
+    rank; over any `K` with `IsCyclotomicExtension {3} ℚ K` the ideal sum `LH2Eis K` equals that product.
+  - The ladder: `ρ_F = 2 + rank End_F(E_ρ)`, and `T_ℓ[α]` is Galois-equivariant exactly when `α` is defined over `F`.
+- **Classical link.** The shape of Tate's conjecture for `E × E` with CM, here for `ℤ[ρ]` (Tate 1965; for CM products
+  classical); the automorphisms of `j = 0` curves (Silverman, *AEC* III.10.1); the shape of Faltings's isogeny
+  theorem on the `ℤ[ρ]` sublattice `[memory]`. Our links that reached them: the change of variables `(ζ², 0, 0, 0)`
+  as the CM action (TauCeti has only the Gaussian `CMAction`), the conjugation of `T_ℓ[α]` through `σζ`, and the
+  Zeta12 ideal sums for `ψ²`. No novelty is claimed. The identification of the target with
+  `H²_ét(E × E, ℤ_ℓ(1))` (Künneth, Weil pairing) is not formalised, as in S75.
+- **Could parallel.**
+  - Fibre: with S75's `E_i × E_i`, the two halves of `ℚ(ζ₁₂)` now carry the same theorem, ranks `3 → 4` over `ℚ` and
+    the CM field. The quadratic character in the middle factor (`χ₋₄`, `χ₋₃`) is the parity of the swap: the
+    Galois-odd chord `Γ_α ↦ Γ_ᾱ`.
+  - Open: a full TauCeti `CMAction` for `ℤ[ρ]` (`pointMap` of the variable-change isogeny, `ω² + ω + 1 = 0` in
+    `Hom W W`); the genuine Frobenius `galClassRho σ ζ = frobClassRho p`, the twin of S62 `GaloisFrobenius`.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
