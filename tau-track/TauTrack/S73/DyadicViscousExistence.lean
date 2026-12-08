@@ -27,9 +27,10 @@ whose kernels are at most `1` for `ν, κ ≥ 0`: the dissipation only helps.
   time clamped to `[0, T]`) is Lipschitz with constant `T · 2 C R`.
 * `exists_localV`: **local existence** by Banach's fixed point theorem: data of norm `≤ R` give a
   solution on `[0, ε_V(R)]`, `ε_V(R) = 1/(8 C R)`, of norm `≤ 2R`, continuous in each mode.
-* `eqOn_solV`: **uniqueness** among bounded solutions on `[a, b]`: in each mode
-  `(e^{νκ^j t}(y_j − z_j))' = e^{νκ^j t}(Φ(y) − Φ(z))_j`; the mean value theorem halves the
-  difference on steps of length `1/(4 C M + 2)`.
+* `abs_sub_le_solV`: **Lipschitz dependence on the data** among solutions of size `≤ M` on
+  `[a, b]`, with constant `2^⌈(b − a)(4CM + 2)⌉`: in each mode
+  `(e^{νκ^j t}(y_j − z_j))' = e^{νκ^j t}(Φ(y) − Φ(z))_j`, and the mean value theorem at most
+  doubles the difference on steps of length `1/(4CM + 2)`; `eqOn_solV`: **uniqueness**.
 * `ReachV`, `TmaxV`, `add_mem_reachV`: the maximal time and **continuation**: a solution that
   stays of norm `≤ M` on `[0, T)` extends past `T`, by `ε_V(M + 1)/2`.
 * `lifespan_le_solV`: `lifespan_le_visc` for these solutions. The viscous model is not backward
@@ -329,92 +330,114 @@ lemma SolV.mono (h : SolV lam ν κ a b M y) {a' b' : ℝ} (ha : a ≤ a') (hb :
   deriv j t ht := h.deriv j t ⟨ha.trans_lt ht.1, ht.2.trans_le hb⟩
   bound j t ht := h.bound j t ⟨ha.trans ht.1, ht.2.trans hb⟩
 
-/-- One step of the uniqueness argument: a bound `B` on the difference improves to
-`(b − a) 2CM B`, by the mean value theorem for `e^{νκ^j t}(y_j − z_j)`. -/
+/-- One step of the dependence argument: if the data differ by at most `D₀` and the difference
+is at most `B` on `[a, b]`, it is at most `D₀ + (b − a) 2CM B`, by the mean value theorem for
+`e^{νκ^j t}(y_j − z_j)`. -/
 lemma abs_sub_le_of_solV (hν : 0 ≤ ν) (hκ : 0 ≤ κ) (hy : SolV lam ν κ a b M y)
-    (hz : SolV lam ν κ a b M z) (h0 : ∀ j, y j a = z j a) {B : ℝ}
+    (hz : SolV lam ν κ a b M z) {D₀ : ℝ} (hD₀ : ∀ j, |y j a - z j a| ≤ D₀) {B : ℝ}
     (hB : ∀ i, ∀ s ∈ Icc a b, |y i s - z i s| ≤ B) (j : ℕ) {t : ℝ} (ht : t ∈ Icc a b) :
-    |y j t - z j t| ≤ (b - a) * (2 * C lam * M) * B := by
+    |y j t - z j t| ≤ D₀ + (b - a) * (2 * C lam * M) * B := by
   have hM : 0 ≤ M := (abs_nonneg _).trans (hy.bound 0 t ht)
   have hB0 : 0 ≤ B := (abs_nonneg _).trans (hB 0 t ht)
   have hC := C_nonneg lam
   have hba : 0 ≤ b - a := by linarith [ht.1, ht.2]
+  have hR : 0 ≤ (b - a) * (2 * C lam * M) * B := by positivity
   rcases ht.1.eq_or_lt with hat | hat
-  · rw [← hat, h0, sub_self, abs_zero]; positivity
+  · rw [← hat]; linarith [hD₀ j]
   have hμ : 0 ≤ ν * κ ^ j := mul_nonneg hν (pow_nonneg hκ j)
   have hsub : Icc a t ⊆ Icc a b := Icc_subset_Icc le_rfl ht.2
-  obtain ⟨c, hc, hfc⟩ := exists_hasDerivAt_eq_slope
-    (fun s => Real.exp (ν * κ ^ j * s) * (y j s - z j s))
-    (fun s => Real.exp (ν * κ ^ j * s) *
-      (phiFun lam (fun i => y i s) j - phiFun lam (fun i => z i s) j)) hat
-    ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).continuousOn.mul
-      (((hy.cont j).mono hsub).sub ((hz.cont j).mono hsub)))
-    (fun s hs => by
-      have hs' : s ∈ Ioo a b := ⟨hs.1, hs.2.trans_le ht.2⟩
-      have := ((hasDerivAt_id' s).const_mul (ν * κ ^ j)).exp.mul
-        ((hy.deriv j s hs').sub (hz.deriv j s hs'))
-      convert this using 1
-      simp only [fieldVB, Pi.sub_apply]
-      ring)
-  simp only [h0 j, sub_self, mul_zero, sub_zero] at hfc
+  obtain ⟨c, hc, hfc⟩ : ∃ c ∈ Ioo a t, Real.exp (ν * κ ^ j * c) *
+      (phiFun lam (fun i => y i c) j - phiFun lam (fun i => z i c) j) =
+      (Real.exp (ν * κ ^ j * t) * (y j t - z j t) -
+        Real.exp (ν * κ ^ j * a) * (y j a - z j a)) / (t - a) :=
+    exists_hasDerivAt_eq_slope
+      (fun s => Real.exp (ν * κ ^ j * s) * (y j s - z j s))
+      (fun s => Real.exp (ν * κ ^ j * s) *
+        (phiFun lam (fun i => y i s) j - phiFun lam (fun i => z i s) j)) hat
+      ((Real.continuous_exp.comp (continuous_const.mul continuous_id)).continuousOn.mul
+        (((hy.cont j).mono hsub).sub ((hz.cont j).mono hsub)))
+      (fun s hs => by
+        have hs' : s ∈ Ioo a b := ⟨hs.1, hs.2.trans_le ht.2⟩
+        have := ((hasDerivAt_id' s).const_mul (ν * κ ^ j)).exp.mul
+          ((hy.deriv j s hs').sub (hz.deriv j s hs'))
+        convert this using 1
+        simp only [fieldVB, Pi.sub_apply]
+        ring)
   have hc' : c ∈ Icc a b := ⟨hc.1.le, hc.2.le.trans ht.2⟩
   have hdiff := abs_phiFun_sub_le (lam := lam) (fun i => hy.bound i c hc')
     (fun i => hz.bound i c hc') (fun i => hB i c hc') j
   have hta : 0 < t - a := sub_pos.2 hat
-  have hft : Real.exp (ν * κ ^ j * t) * (y j t - z j t) = Real.exp (ν * κ ^ j * c) *
-      (phiFun lam (fun i => y i c) j - phiFun lam (fun i => z i c) j) * (t - a) := by
-    rw [hfc, div_mul_cancel₀ _ hta.ne']
-  have hexp : Real.exp (ν * κ ^ j * c) ≤ Real.exp (ν * κ ^ j * t) :=
+  have hft : Real.exp (ν * κ ^ j * t) * (y j t - z j t) =
+      Real.exp (ν * κ ^ j * a) * (y j a - z j a) + Real.exp (ν * κ ^ j * c) *
+        (phiFun lam (fun i => y i c) j - phiFun lam (fun i => z i c) j) * (t - a) := by
+    rw [hfc, div_mul_cancel₀ _ hta.ne']; ring
+  have hexpc : Real.exp (ν * κ ^ j * c) ≤ Real.exp (ν * κ ^ j * t) :=
     Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left hc.2.le hμ)
+  have hexpa : Real.exp (ν * κ ^ j * a) ≤ Real.exp (ν * κ ^ j * t) :=
+    Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left hat.le hμ)
   have hpos := Real.exp_pos (ν * κ ^ j * t)
   have e1 : Real.exp (ν * κ ^ j * t) * |y j t - z j t| =
       |Real.exp (ν * κ ^ j * t) * (y j t - z j t)| := by
     rw [abs_mul, abs_of_pos hpos]
+  have ha : |Real.exp (ν * κ ^ j * a) * (y j a - z j a)| ≤ Real.exp (ν * κ ^ j * t) * D₀ := by
+    rw [abs_mul, abs_of_pos (Real.exp_pos _)]
+    exact mul_le_mul hexpa (hD₀ j) (abs_nonneg _) hpos.le
+  have hcb : |Real.exp (ν * κ ^ j * c) *
+      (phiFun lam (fun i => y i c) j - phiFun lam (fun i => z i c) j) * (t - a)| ≤
+      Real.exp (ν * κ ^ j * t) * (2 * C lam * M * B) * (b - a) := by
+    rw [abs_mul, abs_mul, abs_of_pos (Real.exp_pos _), abs_of_pos hta]
+    exact mul_le_mul (mul_le_mul hexpc hdiff (abs_nonneg _) hpos.le)
+      (by linarith [ht.2]) hta.le (by positivity)
   have key : Real.exp (ν * κ ^ j * t) * |y j t - z j t| ≤
-      Real.exp (ν * κ ^ j * t) * ((b - a) * (2 * C lam * M) * B) := by
-    rw [e1, hft, abs_mul, abs_mul, abs_of_pos hta, abs_of_pos (Real.exp_pos _)]
-    have h1 := mul_le_mul hexp hdiff (abs_nonneg _) hpos.le
-    have h2 : t - a ≤ b - a := by linarith [ht.2]
-    calc _ ≤ Real.exp (ν * κ ^ j * t) * (2 * C lam * M * B) * (b - a) :=
-          mul_le_mul h1 h2 hta.le (by positivity)
+      Real.exp (ν * κ ^ j * t) * (D₀ + (b - a) * (2 * C lam * M) * B) := by
+    rw [e1, hft]
+    calc _ ≤ _ := abs_add_le _ _
+      _ ≤ Real.exp (ν * κ ^ j * t) * D₀ +
+          Real.exp (ν * κ ^ j * t) * (2 * C lam * M * B) * (b - a) := add_le_add ha hcb
       _ = _ := by ring
   exact le_of_mul_le_mul_left key hpos
 
-/-- Uniqueness on a short interval: `(b − a) 2CM ≤ 1/2`. -/
-lemma eqOn_step (hν : 0 ≤ ν) (hκ : 0 ≤ κ) (hy : SolV lam ν κ a b M y)
-    (hz : SolV lam ν κ a b M z) (h0 : ∀ j, y j a = z j a)
-    (hab : (b - a) * (2 * C lam * M) ≤ 1 / 2) : ∀ j, ∀ t ∈ Icc a b, y j t = z j t := by
+/-- Dependence on a short interval, `(b − a) 2CM ≤ 1/2`: the difference at most doubles. -/
+lemma abs_sub_le_step (hν : 0 ≤ ν) (hκ : 0 ≤ κ) (hy : SolV lam ν κ a b M y)
+    (hz : SolV lam ν κ a b M z) {D₀ : ℝ} (hD₀ : ∀ j, |y j a - z j a| ≤ D₀)
+    (hab : (b - a) * (2 * C lam * M) ≤ 1 / 2) :
+    ∀ j, ∀ t ∈ Icc a b, |y j t - z j t| ≤ 2 * D₀ := by
   intro j t ht
   have hM : 0 ≤ M := (abs_nonneg _).trans (hy.bound 0 t ht)
-  have key : ∀ n : ℕ, ∀ i, ∀ s ∈ Icc a b, |y i s - z i s| ≤ (1 / 2) ^ n * (2 * M) := by
+  have hD0 : 0 ≤ D₀ := (abs_nonneg _).trans (hD₀ 0)
+  have key : ∀ n : ℕ, ∀ i, ∀ s ∈ Icc a b,
+      |y i s - z i s| ≤ 2 * D₀ + (1 / 2) ^ n * (2 * M) := by
     intro n
     induction n with
     | zero =>
       intro i s hs
-      rw [pow_zero, one_mul]
       calc |y i s - z i s| ≤ |y i s| + |z i s| := DyadicExistence.abs_sub_le' _ _
         _ ≤ M + M := add_le_add (hy.bound i s hs) (hz.bound i s hs)
-        _ = 2 * M := by ring
+        _ ≤ _ := by rw [pow_zero, one_mul]; linarith
     | succ n ih =>
       intro i s hs
-      refine (abs_sub_le_of_solV hν hκ hy hz h0 ih i hs).trans ?_
-      have hB : 0 ≤ (1 / 2 : ℝ) ^ n * (2 * M) := by positivity
-      calc (b - a) * (2 * C lam * M) * ((1 / 2) ^ n * (2 * M))
-          ≤ 1 / 2 * ((1 / 2) ^ n * (2 * M)) := mul_le_mul_of_nonneg_right hab hB
-        _ = (1 / 2) ^ (n + 1) * (2 * M) := by ring
-  have hlim : Tendsto (fun n : ℕ => (1 / 2 : ℝ) ^ n * (2 * M)) atTop (𝓝 (0 * (2 * M))) :=
-    (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)).mul_const _
-  rw [zero_mul] at hlim
-  have := ge_of_tendsto' hlim fun n => key n j t ht
-  exact sub_eq_zero.1 (abs_nonpos_iff.1 this)
+      refine (abs_sub_le_of_solV hν hκ hy hz hD₀ ih i hs).trans ?_
+      have hB : 0 ≤ 2 * D₀ + (1 / 2 : ℝ) ^ n * (2 * M) := by positivity
+      have := mul_le_mul_of_nonneg_right hab hB
+      calc D₀ + (b - a) * (2 * C lam * M) * (2 * D₀ + (1 / 2) ^ n * (2 * M))
+          ≤ D₀ + 1 / 2 * (2 * D₀ + (1 / 2) ^ n * (2 * M)) := by linarith
+        _ = 2 * D₀ + (1 / 2) ^ (n + 1) * (2 * M) := by ring
+  have hlim : Tendsto (fun n : ℕ => 2 * D₀ + (1 / 2 : ℝ) ^ n * (2 * M)) atTop
+      (𝓝 (2 * D₀ + 0 * (2 * M))) :=
+    tendsto_const_nhds.add
+      ((tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)).mul_const _)
+  rw [zero_mul, add_zero] at hlim
+  exact ge_of_tendsto' hlim fun n => key n j t ht
 
-/-- **Uniqueness for the viscous dyadic model**: two solutions on `[a, b]` of size at most `M`
-that agree at `a` agree on `[a, b]` (steps of length `1/(4CM + 2)`). -/
-theorem eqOn_solV (hν : 0 ≤ ν) (hκ : 0 ≤ κ) (hy : SolV lam ν κ a b M y)
-    (hz : SolV lam ν κ a b M z) (h0 : ∀ j, y j a = z j a) :
-    ∀ j, ∀ t ∈ Icc a b, y j t = z j t := by
+/-- **Lipschitz dependence on the data for the viscous dyadic model**: two solutions on `[a, b]`
+of size at most `M` satisfy `|y_j(t) − z_j(t)| ≤ 2^n D₀` whenever `|y_i(a) − z_i(a)| ≤ D₀` for
+all `i`, with `n = ⌈(b − a)(4CM + 2)⌉` (steps of length `1/(4CM + 2)`). -/
+theorem abs_sub_le_solV (hν : 0 ≤ ν) (hκ : 0 ≤ κ) (hy : SolV lam ν κ a b M y)
+    (hz : SolV lam ν κ a b M z) {D₀ : ℝ} (hD₀ : ∀ j, |y j a - z j a| ≤ D₀) :
+    ∀ j, ∀ t ∈ Icc a b, |y j t - z j t| ≤ 2 ^ ⌈(b - a) * (4 * C lam * M + 2)⌉₊ * D₀ := by
   intro j t ht
   have hM : 0 ≤ M := (abs_nonneg _).trans (hy.bound 0 t ht)
+  have hD0 : 0 ≤ D₀ := (abs_nonneg _).trans (hD₀ 0)
   have hC := C_nonneg lam
   set L := 2 * C lam * M + 1 with hL_def
   have hL : 0 < L := by positivity
@@ -424,20 +447,24 @@ theorem eqOn_solV (hν : 0 ≤ ν) (hκ : 0 ≤ κ) (hy : SolV lam ν κ a b M y
     have e : h * L = 1 / 2 := by rw [hh_def]; field_simp
     have : h * (2 * C lam * M) ≤ h * L := mul_le_mul_of_nonneg_left (by linarith) hh.le
     linarith
-  have key : ∀ n : ℕ, ∀ i, ∀ s ∈ Icc a b, s ≤ a + n * h → y i s = z i s := by
+  have key : ∀ n : ℕ, ∀ i, ∀ s ∈ Icc a b, s ≤ a + n * h → |y i s - z i s| ≤ 2 ^ n * D₀ := by
     intro n
     induction n with
     | zero =>
       intro i s hs hsn
       have : s = a := le_antisymm (by simpa using hsn) hs.1
-      rw [this, h0]
+      rw [this, pow_zero, one_mul]
+      exact hD₀ i
     | succ n ih =>
       intro i s hs hsn
+      have h2 : 2 ^ n * D₀ ≤ 2 ^ (n + 1) * D₀ :=
+        mul_le_mul_of_nonneg_right (pow_le_pow_right₀ (by norm_num) n.le_succ) hD0
       rcases le_or_gt s (a + n * h) with hsc | hsc
-      · exact ih i s hs hsc
+      · exact (ih i s hs hsc).trans h2
       · set c := a + n * h with hc_def
-        have hac : a ≤ c := by have : (0 : ℝ) ≤ n * h := by positivity
-                               linarith
+        have hac : a ≤ c := by
+          have : (0 : ℝ) ≤ n * h := by positivity
+          linarith
         have hcb : c ≤ b := hsc.le.trans hs.2
         set d := min b (c + h) with hd_def
         have hdb : d ≤ b := min_le_left _ _
@@ -446,11 +473,28 @@ theorem eqOn_solV (hν : 0 ≤ ν) (hκ : 0 ≤ κ) (hy : SolV lam ν κ a b M y
           exact (mul_le_mul_of_nonneg_right this (by positivity)).trans hstep
         have e : ((n + 1 : ℕ) : ℝ) * h = n * h + h := by push_cast; ring
         have hsd : s ≤ d := le_min hs.2 (by rw [e] at hsn; linarith)
-        exact eqOn_step hν hκ (hy.mono hac hdb) (hz.mono hac hdb)
+        have := abs_sub_le_step hν hκ (hy.mono hac hdb) (hz.mono hac hdb)
           (fun k => ih k c ⟨hac, hcb⟩ le_rfl) hlen i s ⟨hsc.le, hsd⟩
-  obtain ⟨n, hn⟩ := exists_nat_ge ((b - a) / h)
-  have : b - a ≤ n * h := (div_le_iff₀ hh).1 hn
+        rw [pow_succ]
+        linarith
+  set n := ⌈(b - a) * (4 * C lam * M + 2)⌉₊ with hn_def
+  have hn : (b - a) * (4 * C lam * M + 2) ≤ n := Nat.le_ceil _
+  have hnh : b - a ≤ n * h := by
+    have e : (b - a) * (4 * C lam * M + 2) * h = b - a := by
+      rw [hh_def, hL_def]; field_simp; ring
+    have := mul_le_mul_of_nonneg_right hn hh.le
+    linarith
   exact key n j t ht (by linarith [ht.2])
+
+/-- **Uniqueness for the viscous dyadic model**: two solutions on `[a, b]` of size at most `M`
+that agree at `a` agree on `[a, b]`. -/
+theorem eqOn_solV (hν : 0 ≤ ν) (hκ : 0 ≤ κ) (hy : SolV lam ν κ a b M y)
+    (hz : SolV lam ν κ a b M z) (h0 : ∀ j, y j a = z j a) :
+    ∀ j, ∀ t ∈ Icc a b, y j t = z j t := by
+  intro j t ht
+  have := abs_sub_le_solV hν hκ hy hz (D₀ := 0) (fun i => by rw [h0, sub_self, abs_zero]) j t ht
+  rw [mul_zero] at this
+  exact sub_eq_zero.1 (abs_nonpos_iff.1 this)
 
 /-! ### The maximal time -/
 

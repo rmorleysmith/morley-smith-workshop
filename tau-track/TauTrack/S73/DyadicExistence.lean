@@ -15,7 +15,8 @@ space `ℕ →ᵇ ℝ` (`Seq`) with the sup norm, matching the decay `|a_j| ≤ 
 * `exists_local`: **local existence** by Picard–Lindelöf for the clamped field `Φ ∘ clamp_R`
   (bounded and globally Lipschitz) and the mean value theorem: data of norm `≤ R` give a
   solution on `(s − ε, s + ε)`, `ε = 1/(4CR)`, of norm `≤ 2R`.
-* `eqOn_sol`: **uniqueness** on open intervals (Gronwall).
+* `eqOn_sol`: **uniqueness** on open intervals (Gronwall); `dist_sol_le`: **Lipschitz dependence
+  on the data**, `‖y(t) − z(t)‖ ≤ ‖y(a) − z(a)‖ e^{2CM(t − a)}` for solutions of norm `≤ M`.
 * `field_amp`, `regularSolution_amp`: a solution of norm `≤ M` is a `RegularSolution` with
   `|a_j| ≤ M λ^{−j}`; `weights_inv`: `ρ = λ⁻¹` satisfies the weights of `DyadicBlowup` for every
   `q ∈ (1, λ)`.
@@ -294,6 +295,34 @@ theorem eqOn_sol {a b t₀ : ℝ} {y z : ℝ → Seq} (ht₀ : t₀ ∈ Ioo a b)
     (fun x hx => ⟨hy x (hsub (Ioo_subset_Icc_self hx)), hmem y Ry (le_max_left _ _) hRy x hx⟩)
     (fun x hx => ⟨hz x (hsub (Ioo_subset_Icc_self hx)), hmem z Rz (le_max_right _ _) hRz x hx⟩)
     h0 (hin t (Or.inr rfl))
+
+/-- **Lipschitz dependence on the data** (Gronwall): two solutions of `b' = Φ(b)` on `[a, b]` of
+norm at most `M` satisfy `‖y(t) − z(t)‖ ≤ ‖y(a) − z(a)‖ e^{2CM(t − a)}`; along them `Φ` agrees
+with the cut-off field `Φ ∘ clamp_M`, which is `2CM`-Lipschitz. -/
+theorem dist_sol_le {a b M : ℝ} (hM : 0 ≤ M) {y z : ℝ → Seq}
+    (hy : ∀ t ∈ Icc a b, HasDerivAt y (Phi lam (y t)) t)
+    (hz : ∀ t ∈ Icc a b, HasDerivAt z (Phi lam (z t)) t)
+    (hyM : ∀ t ∈ Icc a b, ‖y t‖ ≤ M) (hzM : ∀ t ∈ Icc a b, ‖z t‖ ≤ M) :
+    ∀ t ∈ Icc a b, dist (y t) (z t) ≤ dist (y a) (z a) * Real.exp (2 * C lam * M * (t - a)) := by
+  have hK : (Real.toNNReal (2 * C lam * M) : ℝ) = 2 * C lam * M :=
+    Real.coe_toNNReal _ (by have := C_nonneg lam; positivity)
+  have h := dist_le_of_trajectories_ODE (v := fun _ => PhiC lam M)
+    (K := Real.toNNReal (2 * C lam * M)) (f := y) (g := z) (a := a) (b := b)
+    (δ := dist (y a) (z a)) (fun _ => lipschitzWith_PhiC hM)
+    (fun t ht => (hy t ht).continuousAt.continuousWithinAt)
+    (fun t ht => by
+      show HasDerivWithinAt y (PhiC lam M (y t)) (Ici t) t
+      rw [PhiC, clampS_of_norm_le (hyM t (Ico_subset_Icc_self ht))]
+      exact (hy t (Ico_subset_Icc_self ht)).hasDerivWithinAt)
+    (fun t ht => (hz t ht).continuousAt.continuousWithinAt)
+    (fun t ht => by
+      show HasDerivWithinAt z (PhiC lam M (z t)) (Ici t) t
+      rw [PhiC, clampS_of_norm_le (hzM t (Ico_subset_Icc_self ht))]
+      exact (hz t (Ico_subset_Icc_self ht)).hasDerivWithinAt)
+    le_rfl
+  intro t ht
+  have := h t ht
+  rwa [hK] at this
 
 /-! ### Back to the dyadic amplitudes -/
 
