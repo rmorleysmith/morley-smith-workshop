@@ -23,6 +23,7 @@ not included.
 | If you want… | Read |
 |---|---|
 | the framework, its origins and the method | [`docs/FRAMEWORK.md`](docs/FRAMEWORK.md) |
+| classical results reached, each with our route, the usual route and the Lean evidence | [`docs/ROUTES.md`](docs/ROUTES.md) |
 | the key structures, one entry each (status, statement, classical link, Lean names) | [`docs/STRUCTURES.md`](docs/STRUCTURES.md) |
 | the stages and their status | [`docs/ROADMAP.md`](docs/ROADMAP.md) |
 | proof outlines at a glance | [`docs/PROOF-OUTLINES.md`](docs/PROOF-OUTLINES.md) |
