@@ -107,3 +107,38 @@ for every `s ≠ 0`). `git grep genusChar` over `tau-track/TauTrack`, `docs`, `s
 morley-smith-formal `origin/main`: only `Hub/` and `Zeros/` uses of `fundamentalDiscriminantChar`
 and `PsiRankinSelberg/TwistTheta` (Eisenstein thetas). No Kohnen-twisted Siegel theta and no
 genus-character Gauss sum on `L/tL` in any of them.
+
+## Status at stop (8 Dec 2026)
+
+**Done (committed in 74cb286, 12e723e, 2439bcc, 6c4d61f).** Phase A; `TwistDatum` with the
+general `S`-law and `T`-law (`TwistGeneral`); the `D = −3` datum (`TwistMinusThree`); `D = −4`
+recovered through the datum (`TwistMinusFour`); the Kohnen–Zagier datum `KDatum` with the generic
+kernel laws (`TwistKernelD`), its `D = −3` instance `kdM3` (`KDatumMinusThree`), and the generic
+lift `KDatum.shkLift` with its `SL₂(ℤ)`-invariance (`LiftIntegralD`).
+
+**Built, uncommitted.**
+- `ShimuraKohnen/LiftUnfoldD.lean` (builds): round 6 for any `KDatum`. It has:
+  - the termwise `T`-law from the support with no table (`what_T`, `twTermD_T`);
+  - `hasSum_twKerVD` (prefactor `y/√t`), `twKerTerm_S`/`_T` and `termDensity_smul`;
+  - `liftDensity_eq_tsum_unfoldG` (factor `2y/√t`) and `shkLift_eq_strip`.
+- `ShimuraKohnen/LiftZeroM3.lean` (builds). It has:
+  - the `(0, n)`-term for any datum (`TwistDatum.twTermD_zero_n`);
+  - the `D = −3` Gauss table `whatV_zero`, a `decide` table where `Ŵ_μ(0, b, n) = [b ≡ 3μ (6)] χ₋₃(n) i√3`;
+  - `twTermM3_zero_n`, where both `h₀` and `h₁` survive;
+  - the `J`-terms `tjF3` and `hasSum_tjF3`;
+  - `iteratedDeriv_tjF3`, which lands in round 8's `VIntegral.dKer` at `w₀ = yn/√3`, `j = √3J/2`;
+  - `norm_thetaIndexTerm_le`, `re_gauss3_le` and `norm_theta3_le`.
+
+**Half-built (scratchpad only).** `norm_tjF3_le`. Its draft is in the lane-B scratchpad as `norm_tjF3_le_draft.lean`. The `mul_le_mul` nesting needs regrouping: `rw [mul_assoc]` regroups the product the wrong way.
+
+**Next step.**
+1. Finish `norm_tjF3_le`.
+2. Prove the Cauchy bound on `|s| = πy²/12`, which gives `e^{−πy²n²/(4v)} e^{πy²/(48v)} e^{−3πJ²v/4}`.
+3. Prove `hasSum_iteratedDeriv_tjF3`.
+4. Prove `hasSum_termDensity_zero_n` with `hasSum_int_even_odd`: `J` even meets `h₀`, `J` odd meets `h₁`.
+5. Port the `(n, J)`-family (LiftFourier). Its majorant is `|h₀| + |h₁|`, and it gives measurability and `∫|G_z| < ∞` directly. LiftDominate can be skipped.
+6. Prove the `u`-integral picking `c(3J²)`. Write `h_μ = qser(resPart c (−μ mod 4))(τ/4)` and use the orthogonality of `integral_Ico_qser_mul`.
+7. Evaluate `vKer_neg` at `w₀ = yn/√3`, `J' = √3J/2`, which gives `e^{−2πJny}`.
+8. Match with `shimuraLift (λ+1) c 3`.
+9. The adjoint at level 9.
+10. Close with `P₃` (1.214).

@@ -210,3 +210,67 @@ an ideal class. It returned Mathlib hits only, none on target. Then `grep -rli` 
 7. `Kernel37`.
 
 Steps 2–3 can run in parallel with G2's archimedean local heights, which use the same `Q_{s−1}`.
+
+## Status at stop (8 Dec 2026)
+
+**G1.0, partial.** The exploration scripts are in the lane-D scratchpad (`g1/`); they have not yet been
+consolidated into `scripts/numerics/gz_kernel_37.py`.
+
+*Exact checks* (integer and rational arithmetic, all passing):
+- **The archimedean multiplicities are calibrated on the height side**, for `N = 37` and
+  `D = −3, −4, −7, −11, −67` (`u = 3, 2, 1, 1, 1`), with `m ≤ 8` and `n ≤ 15`.
+  - The method is to count `γ ∈ R₃₇(m)` modulo `±1` at the Heegner point `τ_D`.
+  - Exactly, `t(γ) − 1 = 2N·Q′(A, B)/(m|D|)`. Here `Q′ = [C₀, β, N]`, `A = d − a − cβ` and `B = cC₀ + b`.
+  - The count with `n = Q′(A, B)` is `u²·δ(n)·σ(n)·r(m|D| + nN)` for `n ≥ 1`, and `u·r(m)` for `n = 0`.
+  - `δ(n) = 2^{#{p ∣ (n, D)}}`.
+  - So the shape in §1 (arguments, `δ`, powers of `u`) is confirmed for the Legendre sum.
+- **The trace structure.**
+  - `σ = (7 −1; 148 −21) ∈ Γ₀(37)` satisfies `σ ≡ S (mod 7)`, and `{I, σT^j}` (`j = 0, …, 6`) are coset
+    representatives of `Γ₀(259)\Γ₀(37)`.
+  - `θ_K|σ = (−i/√7)·θ_K(z/7)`.
+  - `E*|σ = 7^{−1−s}·F(z/7, s)`, where `F = ½ Σ_{37∣c, (d,37)=1} ε(c/37)(cz + d)^{−1}|cz + d|^{−2s} y^s`.
+  - Hence `a_m(Tr Φ) = φ_m(y) − i·7^{−1/2−s}·g_{7m}(y/7)`, where `g = θ_K·F`.
+- **The Fourier expansions.**
+  - The Gauss sum is `G(n) = ε(n)·i√7·(37·1_{37∣n} − 1)`.
+  - `E*_ν(y) = y^{−s} H_s(νy)·(1/259) Σ_{c∣ν} (259c)^{−2s} G(ν/c)`.
+  - `F_ν(Y) = Y^{−s} H_s(νY)·(1/37) Σ_{c∣ν} ε(c)(37c)^{−2s}(37·1_{37∣ν/c} − 1)`.
+  - `H_s(η) = ∫(u + i)^{−1}(u² + 1)^{−s} e(−ηu) du`.
+  - These were checked against direct sums at `s = 2`: to 2e−16 for `E*`, and within truncation for `F`. The
+    checks of `θ_K|σ` and `E*|σ` agree to 1e−13.
+- **`Tr Φ(0) = 0` identically.** This is an integer identity, checked for `m ≤ 11`. It is consistent with
+  `L_K(f, 1) = 0` for both newforms and fixes every normalisation above. So
+  `Tr Φ(s) = s·Ψ + O(s²)`, with `(f, Ψ) = L′_K(f, 1)/(4π)`.
+
+*Not done.*
+- The derivative-level fit: the main-term constants, membership in `M₂(Γ₀(37))`, and the `f_a`, `f_b`
+  coordinates against `L′(E/K, 1)`.
+- It needs the holomorphic projection of `Ψ`, including:
+  - the regularised constant of the shifted convolution `Σ_n σ(n) r(7m + 37n) n^{−1−s}` at `s = 0`, which
+    brute force gives only to about 1e−4 (its pole is exactly computable as an Euler product times
+    `L(1, ε)²`);
+  - the Eisenstein correction `Ẽ` at both cusps of `Γ₀(37)`, which needs `Tr Φ|W₃₇`.
+
+**Scale estimates so far** (rough; each is in Lean lines, then rounds of work).
+
+| Piece | Templates | Lines | Rounds |
+|---|---|---|---|
+| `E*(z, s)` at level 259, at the two cusp classes the trace meets (the trace reduces to `∞` and `σ∞`) | `Zeros/` (RealEisenstein, EisensteinFourier 520 lines, EisensteinFE 330); TauCeti `charE1MF`, Bessel `PositiveAxisK`; `ShimuraKohnen/HalfBessel` | ~1800–2400 | 3–5 |
+| — of which `H_s` and its `s`-derivative at 0 | — | ~300 | — |
+| — adding `Tr Φ|W₃₇` for the `Ẽ` correction | — | +400 | — |
+| Holomorphic projection, weight 2, level 37, Hecke's trick | lane B's Poincaré files (PoincareSeed 802 lines, PoincarePairingN 549, PoincareUnfold 497), which are level 1, weight 19/2 and Jacobi; TauCeti's Petersson trace adjoint, cusp forms only | ~1200–1800 | 3–4 |
+
+For the holomorphic projection:
+- The unfolding over `Γ∞\Γ₀(37)` is new.
+- The limit `σ → 0` of `P_m(z, σ)` converges absolutely with the trivial Kloosterman bound.
+
+Neither is a wall.
+
+**Small fill chosen:** Gross's formula for 11a1 by route 2, from 1.198's `grossTable11`. It reuses `ManinPaths`,
+`TableChar` and `BirchManin` mechanically. κ as a Petersson norm at 37 would instead need a level-37
+Haberland or Rankin–Selberg evaluation. The fill is not started.
+
+**Next step.**
+1. Consolidate the scratch checks into `scripts/numerics/gz_kernel_37.py`, as exact assertions plus bounded
+   float checks.
+2. Then the 11a1 fill.
+3. Then the derivative-level fit, once the owner has seen the scale.

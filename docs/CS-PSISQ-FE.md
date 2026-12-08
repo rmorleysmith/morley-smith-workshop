@@ -129,3 +129,49 @@ The constructor in M1 is general. It gives `ψ_i`, `ψ_ρ`, `Ψ`, `Ψ²` and the
   * J. Tate, thesis, §3;
   * W.-C. W. Li, *L-series of Rankin type and their functional equations*, Math. Ann. 244 (1979),
     for the sign.
+
+## Status at stop (8 Dec 2026)
+
+M2, M3 and the functional equation with `W = ±1` are committed (86663ec). M4 (`W = +1` exactly)
+is under way and nothing from it is committed.
+
+* Done:
+  * `tau-track/TauTrack/HodgeRho/PsiSqResidue.lean` builds with no warnings and is not yet in
+    `TauTrack.lean`. It contains `chiI_sq` (`χ_i(g)² = ± g²`, `+` iff `Im g` is even),
+    `w24_sixteen`, `rhoSq` and `chiR_sq` (`χ_ρ(g)² = ρ^k g²`, `k` read off from `Re g`,
+    `Im g` mod 3).
+  * The calibration scripts were moved to `scripts/numerics/m4_root_number.py` and
+    `scripts/numerics/m4_gauss_sum.py`. They are calibration only; their output is 864 units and
+    `τ = 36`.
+* Not started in Lean, but the plan is checked numerically:
+  * `psiC_sq_coord`: `Ψ(π)² = sgnI · rhoSq · τ₁⁴τ₅²τ̄₅²`.
+  * The residue character at `mk (coord c)`:
+    * `sgnI · rhoSq` when `normC c` is prime to 6;
+    * `0` otherwise, with `coord c = 0` handled through `𝔣 ≠ ⊤`.
+    * Route: `finiteCharacter_eq_residueCharacter`, `finiteCharacter_apply_of_algebraMap_eq`,
+      `unitaryIdealWeight_psiSq`, `psiZero_apply`, `idealShift = 2` and
+      `coe_embeddingCharacter_infTypeSq`.
+  * `y₀ = (1 − 2ζ²)/36`:
+    * `𝔡 = (4ζ³ − 2ζ)` from `conductor_mul_differentIdeal`, with
+      `minpoly ℤ ζ = X⁴ − X² + 1`;
+    * `y₀ · 6 · δ = ζ` gives `y₀𝔣𝔡 = 1`;
+    * `Tr(y₀ · coord c) = c₂/6` via `Algebra.coe_trace_int` and `leftMulMatrix_coord`.
+  * Independence: `heckeXi d' = heckeXi d` by the identity theorem; then `heckeXi_one_sub` at
+    `s = 2` gives `heckeXiRoot d' = rootNumberRS`.
+  * Reduction to `W = τ/36`:
+    * `rootIdeal d' = ⊤`;
+    * `harmonicDegree = 4`;
+    * the harmonic factor is `φ(y₀)⁴ = 9/36⁴` for every embedding `φ`.
+  * The Gauss sum:
+    * sum over `ZMod 6 × ZMod 6 × ZMod 6 × ZMod 6` through `p ↦ mk (coord p.val)`;
+    * term `ω₆^(sE + tE + c₂)` on the units;
+    * evaluate in the basis `{1, ω₆}` by `decide +kernel`, in six blocks indexed by `c₀`.
+    * Expected block sums `(A, B)`:
+
+      | `c₀` | 0 | 1 | 2 | 3 | 4 | 5 |
+      |---|---|---|---|---|---|---|
+      | `(A, B)` | `(12, −12)` | `(0, 0)` | `(0, 12)` | `(0, 0)` | `(24, 0)` | `(0, 0)` |
+* Next step: `psiC_sq_coord` and the residue-character lemmas in `PsiSqResidue.lean`, then the
+  `y₀`/different file, then the Gauss-sum decide blocks (measure the memory of one block first),
+  then `HodgeRho/RankinPsiSqSign.lean` with `rootNumberRS = 1` and `Λ(5 − s) = Λ(s)`. After M4,
+  the next item is fixed2.

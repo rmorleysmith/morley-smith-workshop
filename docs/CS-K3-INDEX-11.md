@@ -131,3 +131,90 @@ example Euler's criterion for each `x`, which takes `O(ℓ log ℓ)` steps.
 
 **Item 3, all `p` at once.** Not started in Lean. The missing pieces are those listed in §4, item 3. No named input was
 introduced.
+
+## 6. The 2-descent for `E^{−7}` (round of 8 Dec 2026, lane A)
+
+**Aim.** `rank E^{−7}(ℚ) ≤ 1` by a complete 2-descent, so that `rank E(ℚ(√−7)) = 1` and `E(ℚ(√−7)) ≅ ℤ ⊕ ℤ/5` without
+K1. Numerics: `scripts/numerics/descent_11a1_twist_neg7.py` (integers and rationals only, every claim asserted).
+
+**Objects.**
+- `E^{−7} : y² = f(x) = x³ + 28x² − 7840x + 433552` (S48 `twistModel (−7)`), `disc f = −2⁸·7⁶·11⁵`, conductor 539.
+- `L = ℚ(β)`, `β³ − 2β² + 2 = 0`: S52 `Cubic44` (class number 1, unit rank 1, `2 = (β)³`). The root of `f` is
+  `T = 98β − 56β²`, and `β = −T²/5929 − T/1694 + 192/121`. `f` has no root modulo 3.
+- Primes: `7 = 𝔭₇𝔮₇` (degrees 1 and 2, `β ≡ 5 mod 𝔭₇`), `11 = 𝔭₁₁²𝔮₁₁` (`β ≡ 5`, `β ≡ 3`). So `S = {2, 7, 11}` has 5
+  primes above it.
+- `A(S, 2)`: order `2^{1+1}·2⁵ = 128`. The norm image contains `−1, 2, 11, −14`, the norms of `−1, 2 − β, 3 − β,
+  −2 − β`, which are independent modulo squares. So `H = A(S, 2) ∩ ker N` has order 8.
+- `H = ⟨c₀, η, κ⟩`, with:
+  - `c₀ = [21 − T]`, the class of `G = (21, 539)`;
+  - `η = 1 − β`, a unit of norm 1;
+  - `κ = (3 − β)(3 − β²)`, of norm `11²`.
+- Linear representatives: `ηλ = κ·(2 − β − β²)²` and `λ = ηκ·(β + 2)²`, with `λ = β(3 − β)(−2 − β)(5 − β)`. Each
+  `a − β` used (`a = 0, 1, 2, 3, −2, 5`) divides 154 in `ℤ[β]`.
+
+**Local images** (each of order 2; the script finds them from sampled `p`-adic points):
+
+| place | `#E(ℚ_v)/2E(ℚ_v)` | classes of `H` in the image | excluded |
+|---|---|---|---|
+| ∞ | 1 | all (a class of square norm is positive at the real place) | none |
+| 2 | 2 | `⟨c₀, ηκ⟩` (descent mod 4) | `η`, `κ` |
+| 7 | 2 | `⟨c₀, κ⟩` (the symbols at `𝔭₇`, `𝔮₇`) | `η`, `ηκ` |
+| 11 | 2 | `⟨c₀, η⟩` (the symbols at `𝔭₁₁`, `𝔮₁₁`) | `κ`, `ηκ` |
+
+**Expected bound.** `Sel₂(E^{−7}/ℚ) = {1, c₀}`, so `rank E^{−7}(ℚ) ≤ 1`, and `Ш(E^{−7}/ℚ)[2] = 0`.
+
+**Lean route.** Local fields are not used: each exclusion is an integer descent.
+1. `range μ ≤ A(S, 2) ∩ ker N`. This is TauCeti's `range_μ_le_selmerGroupA` with `S = {v : 154 ∈ v}`.
+2. `#A(S, 2) ≤ 4·2⁵`. The kernel of Mathlib's `selmerGroup.valuation` is `A(∅, 2)`, of order 4 (as in S52). The
+   primes are counted by Kummer–Dedekind at 7 and 11, and by `Cubic44.eq_span_generator_of_two_mem` at 2.
+3. `#H ≤ 8`, from the norm image.
+4. The coset lemma. If `R ≤ H`, `#H ≤ 8`, and `h₁, h₂, h₁h₂ ∉ R`, then `#R ≤ 2`. Take `h₁ = [η]` and `h₂ = [ηλ] = [κ]`,
+   so `h₁h₂ = [ηκ]`.
+5. The descents, in `s = (u + vβ + wβ²)/d` with `c·s² = A₀ + A₁β + A₂β²`:
+
+   | system | equations |
+   |---|---|
+   | point (`x − T = c s²`) | `A₁ = −98d²`, `A₂ = 56d²` |
+   | one (`1 = c s²`) | `A₁ = A₂ = 0`, `A₀ = d²` |
+
+   - For `η` and `κ`, both systems are excluded modulo 4.
+   - For `ηκ`, the one system is excluded modulo 4. The point system is excluded modulo 7: `A₁ ≡ A₂ ≡ 0 (mod 7)` forces
+     `u ≡ v ≡ w ≡ 0`, and then `7·A₂′ = 8d²` gives `7 | d`.
+6. `rank ≤ 1` follows from `card_range_μ`, since `E^{−7}(ℚ)[2] = 0`.
+
+### Status at stop (8 Dec 2026)
+
+**Done.**
+- §6 sheet section and `scripts/numerics/descent_11a1_twist_neg7.py`. The script runs and every assertion passes:
+  forms, certificates mod 4 and mod 7, local images at 7 and 11, prime counts and norm image.
+- `tau-track/TauTrack/Index11/Descent/Model.lean` (253 lines). It builds clean with no `sorry`; axioms are not yet
+  printed. It contains:
+  - `W7`, `baseChange_twistModel_neg7`, `discr_f_W7`;
+  - `irreducible_f_W7` (no root mod 3), `eval_f_W7_ne_zero`, the `Unique` factor instance;
+  - `qPoly_spec`, `exists_generator_W7` (`θ = q(T)`, with the `Cubic44` hypotheses);
+  - `S154`, the valuation lemmas, and `range_μ_W7_le`, which gives `im μ ≤ A(S154, 2) ⊓ ker N`;
+  - `factorEquivW7`;
+  - `betaA`, `betaA_eq` (`β³ − 2β² + 2 = 0` in `A`), and `T_eq_betaA` (`T = 98β − 56β²`).
+
+**Half-built.**
+- `Obstruction.lean` was moved to the lane scratchpad, at `laneA/Obstruction.lean.wip`. It contains:
+  - the nine forms, as generic definitions over a commutative ring;
+  - `descent_of_dvd`;
+  - `eta_point_mod_four` (`decide` works).
+- `no_rat_of_int` still fails at the final `exact_mod_cast` step. The fix is to state the integer equations as
+  `((F a b c : ℤ) : ℚ) = ((r * d ^ 2 : ℤ) : ℚ)` and then apply `exact_mod_cast`.
+
+**Next steps, in order.**
+1. Finish `Obstruction.lean`: the six descents, mod 4 and mod 7.
+2. `Model`: add `projFactor_betaA` and `norm_sub_betaA`, giving `N(a − β) = m(a)` via `PowerBasis.norm_algebraMap_sub_gen`.
+   Then add the linear units `β`, `a − β` with cofactors to 154, and `mem_selmerGroupA_of_dvd`.
+3. `Count.lean`:
+   - `#A(S154, 2) ≤ 4·2⁵`, from `selmerGroup.valuation`, `valuation_ker_eq`, and Kummer–Dedekind at 7 and 11
+     (`Ideal.liesOver_span_iff`);
+   - the sign and parity map `ℚˣ/□ → (ℤ/2)⁴`, giving `#H ≤ 8`.
+4. `Rank.lean`:
+   - the coordinates in `A`;
+   - the coset lemma with `h₁ = [1 − β]` and `h₂ = [λ]`. The exclusions use `λ = ηκ(β + 2)²` and
+     `ηλ = κ(2 − β − β²)²`;
+   - `rank E^{−7}(ℚ) ≤ 1`.
+5. Item 2 of the round (the Euler-criterion count) and item 3 (the D = −8 Heegner identification) were not started.
