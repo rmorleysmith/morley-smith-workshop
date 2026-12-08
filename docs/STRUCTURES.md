@@ -7025,3 +7025,51 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: a multiplicative prime with `p ∤ v(Δ)` gives a transvection, at `ℓ = p` too, and one
   trace gives irreducibility; so surjectivity for any semistable curve is two finite checks. The same pair serves
   every curve of the corpus's BSD ladder (S51's ranks 0–3, 389a1) and the Kolyvagin primes of K1.
+
+### 1.204 The Euler product of `L(H⁴(E_i² × E_ρ²))` at every prime, with the factors at 2 and 3 equal to the Galois factors `det(1 − Xφ | (⋀⁴V_ℓ)^{I_p})`; `L(f₁₆ ⊗ f₂₇, s) = L_K(Ψ², s)` over `ℚ(ζ₁₂)` at every prime, absolutely convergent past the edge and non-zero on `Re s ≥ 3` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (58 declarations rechecked by the main session).
+  - Files: `TauTrack/HodgeRho/{EulerActual, RankinPsiSq}.lean`.
+  - Main names: `euler_two_actual`, `euler_three_actual`, `bell_h4AF_two`, `bell_h4AF_three`, `eulerPoly`,
+    **`eulerFactor_two`**, **`eulerFactor_three`**, **`LH4Fourfold_eulerFactor_all`**;
+    `psiCHom_span_coord_eq_zero`, `chiFour_mul_chiThree`, **`psiSqPS_mul_bell_abAF`**,
+    **`normCoeff_psiSq_eq_rsAF`**, `abAF_eq`, `summable_abAF`, `LRS`, `hasSum_rsAF`, **`LRS_eq_mul`**,
+    `differentiableAt_LRS`, `LRS_ne_zero`.
+  - No named inputs. The Galois statements carry the CM eigenbases of 1.188 as parameters; they exist
+    (`FourfoldGalois`'s eigenbasis lemmas), and the conclusions hold for every choice.
+- **Statement.**
+  - *Euler factors at 2 and 3.* With 1.201's (iv), 1.188's bad factors hold outright (`euler_two_actual`,
+    `euler_three_actual`). On the analytic side, the Bell series of 1.175's `h4AF` inverts
+    `eulerPoly q = (1 − qX)¹⁴(1 + qX)⁶ ∈ ℤ[X]` for `q = 4` at 2 and `q = 9` at 3. `eulerFactor_two` and
+    `eulerFactor_three` say the same integer polynomial is `det(1 − Xφ)` on `(⋀⁴V_ℓ)^{I_p}` for every Frobenius
+    lift `φ` and every basis. So the analytic local factor is the Galois local factor at the bad primes.
+  - *Every prime.* `LH4Fourfold_eulerFactor_all`: on `Re s > 3`, `L(H⁴, s)` is the Dirichlet series of `h4AF`, whose
+    Bell series inverts `Λ⁴` of the Frobenius eigenvalues at every `p ≥ 5`, `eulerPoly 4` at 2 and `eulerPoly 9` at
+    3. This discharges 1.175's "`Λ⁴` at `p = 2, 3`; `Ψ²` at 2 and 3".
+  - *Rankin–Selberg as a Hecke L-function.* `f₁₆ = η(4z)⁶` (character `χ₋₄`) and
+    `f₂₇ = η(3z)²η(9z)²Θ_{A₂}(3z)` (character `χ₋₃`), both of weight 3. `Ψ` vanishes on the primes above 2 and 3, and
+    the local Rankin identity holds at every prime:
+    `L_p(Ψ²)·Σ_k a_{p^k}b_{p^k}X^k = 1 − χ₁₂(p)p⁴X²`, with `χ₋₄χ₋₃ = χ₁₂` at every prime (both sides 0 at 2, 3).
+    Hence `Σ_{N𝔞=n} Ψ²(𝔞) = Σ_{m²d=n} χ₁₂(m)m⁴ a_d b_d` for every `n` (`normCoeff_psiSq_eq_rsAF`).
+  - *Analysis.* `L(s) = L_K(Ψ², s − 1)` (the corpus's `heckePsiSq`). On `Re s > 3`:
+    `L(s) = L(χ₁₂, 2s − 4)·Σ aₙbₙn^{−s}` (`LRS_eq_mul`), and `Σ aₙbₙn^{−s}` converges absolutely by inverting the
+    square-supported factor (`abAF = sqMuAF * rsAF`), with no Ramanujan–Deligne bound. `L` is holomorphic on
+    `Re s > 11/4` (Hecke cancellation in the lattice-point count) and has no zero on `Re s ≥ 3`.
+- **Not in Lean.**
+  - The functional equation `s ↦ 5 − s` and the continuation of `L(f₁₆ ⊗ f₂₇)` to `ℂ`.
+  - The `H²` inertia invariants `(⋀²V_ℓ)^{I_2}` (lane C's hand count: dimension 9, unchecked) and the factor they
+    give.
+  - The étale cycle-class comparison of 1.194.
+- **Classical link.** Rankin (1939) and Selberg (1940); for CM forms, `f₁₆ ⊗ f₂₇` is the induction of the product
+  of the two Hecke characters, so `L(f₁₆ ⊗ f₂₇) = L_K(Ψ²)` over the compositum `ℚ(ζ₁₂)` (Shimura 1976) `[memory]`;
+  the local factors at bad primes as inertia invariants: Serre (1970), Serre–Tate (1968) `[memory]`.
+
+  Our links reaching classical results: S69's `LocalRankin` and `rsSeq` (the local identity), FourfoldEuler's
+  `psiSqPS` and `localIdentityPsiSq`, AlphaBetaLocal's ramified factor, `Dedekind.Ramanujan`'s `sqLift`, and
+  FourfoldEdge's `heckePsiSq`, whose lattice-point continuation replaces the unfolding; 1.201's explicit twists for
+  the Galois side. No novelty is claimed.
+- **Open.** The functional equation of `L(f₁₆ ⊗ f₂₇)`; `(⋀²V_ℓ)^{I_2}`.
+- **Could parallel.** Fibre: for two CM forms the Rankin–Selberg series is a Hecke L-series of the compositum, so its
+  analytic properties come from counting lattice points rather than from unfolding. The same applies to every pair
+  among the corpus's CM forms (`η(4z)⁶`, `η(z)²η(11z)²` is not CM, but the weight-2 CM forms of conductors 27, 32,
+  36 and 64 are) and to `L(Sym²)` of a CM form.
