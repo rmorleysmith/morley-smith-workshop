@@ -5060,3 +5060,35 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   for `Ψ₀`, `Ψ₀²` (lattice sums with a harmonic weight over a fundamental domain for the unit `2 + √3`).
 - **Could parallel.** Fibre: one differential constant `c : Hom → K` decides both `End = ℤ[CM]` and `Hom = 0` between
   CM fields that meet only in `ℚ`.
+
+### 1.158 Fontaine–Laffaille dévissage in length two: `#T*(E) = p²` and `T*` exact for every strict extension of rank-one modules, the rank-two modules classified, and the Kummer map `k ↦ [1 + pk]` additive with kernel `pℤ` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no cited inputs. `TauTrack/FontaineLaffaille/{RankTwoKummerAll, RankTwoDevissage,
+  RankTwoKummerClass}.lean`, on 1.148, 1.150 and 1.155. Main names: `exists_pow_eq_one_add_mul`,
+  **`exists_kummer_extModule_all`**, `IsStrictExact`, `isStrictExact_ext`, `IsStrictExact.exists_lift`,
+  `IsStrictExact.mem_fil_parts`, `IsStrictExact.homEquiv`, **`IsStrictExact.nat_card_hom_cris`**,
+  `IsStrictExact.comp_injective`, `IsStrictExact.comp_eq_zero_iff`, **`IsStrictExact.exists_comp_eq_cris`**,
+  `IsStrictExact.exists_section_of_lt`, `IsStrictExact.exists_section_of_eq`,
+  **`IsStrictExact.exists_section_iff_of_lt`**, `IsStrictExact.isoExtModule`, `IsKummerCocycle.apply_mul`,
+  `exists_pow_eq_one_add_p_sq`, **`isKummerCoboundary_add`**, **`isKummerCoboundary_iff_dvd`**,
+  `isKummerCoboundary_iff_eq_zero`.
+- **Statement.**
+  - Kummer without hypotheses: for every `c ∈ 𝔽_p` there are `ζ`, `β`, `k` with `−k ≡ c`, `β^p = 1 + pk`, and the
+    morphisms of 1.155; every `σ` has exponents `a`, `b` with `σζ = ζ^a`, `σβ = ζ^bβ`, `σg = a·g`, `σf = f + b·(π ≫ g)`.
+  - Dévissage: for `0 → M_a(u) → E → M_b(u′) → 0` exact on every `Fil^i` (`IsStrictExact`; the models satisfy it), a
+    lift `e₂ ∈ Fil^b E` with `φ_b e₂ = ι(c) + u′e₂` gives `Fil^i E = Fil^i(ι(A)) ⊕ Fil^i(W e₂)` and, for any target `X`,
+    `Hom(E, X) ≃ {(g, y) : y ∈ Fil^b X, φ_b y = c·g(1) + u′y}`. For jumps `a, b ≤ p − 2` and `u, u′ ≠ 0`, in either
+    order, `#T*(E) = p²` and `0 → T*(M_b) → T*(E) → T*(M_a) → 0` is exact (restriction is onto).
+  - Classification: if `b < a`, `E` splits; if `a = b` and `u′ − u` is a unit, `E` splits; if `a < b`, `E` splits iff
+    `c = 0`; for `a = 0 < b = j`, `E ≅ extModule j u u′ c`.
+  - Kummer classes: with `σζ = ζ^{χ(σ)}` and `σβ = ζ^{b(σ)}β`, `b(στ) = b(σ) + χ(σ)b(τ)`; the classes of `1 + pk`,
+    `1 + pk′`, `1 + p(k + k′)` add up to a coboundary; the class of `1 + pk` is a coboundary iff `p ∣ k` (Hensel for
+    `1 + p²z`, and `γ^p = 1 + pk` in `ℤ_p` forces `p ∣ k`), i.e. iff the FL class `c` is `0`.
+- **Classical link.** Fontaine–Laffaille (1982): `T*` exact on weights `[0, p − 2]`, and the Ext groups of rank-one
+  objects; Kummer theory for `ℚ_p^×/p` (Serre, *Corps locaux*) `[memory]`. Our links: dévissage by the explicit lift
+  and the splitting of the filtration; the classification read off from where the lift can sit; Hensel through
+  Mathlib's `hensels_lemma`. No novelty is claimed.
+- **Not done.** `H¹` as a quotient group (here cocycles modulo coboundaries, as relations); the line `{[1 + pk]}` as
+  all of the unit part of `H¹`; non-splitting for `a = b`, `u = u′`, `c ≠ 0`.
+- **Could parallel.** Fibre: the order of the two jumps decides everything: below, the extension splits; above, it
+  is classified by one number `c`, which on the Galois side is the first digit of a Kummer unit.

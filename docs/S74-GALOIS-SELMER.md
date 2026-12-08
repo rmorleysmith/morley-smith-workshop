@@ -266,7 +266,9 @@ ring theory alone and compute `T*` on every rank-one object.
     (`exists_frob_hom_rankOne_cris`, TauCeti's `IsArithFrobeniusLift`), removing the residue-field hypothesis.
     Both bridge theorems have witnesses over `𝔽_p[[X]]` (`exists_not_resSplit_extModule`,
     `exists_resSplit_extModule`), and for `j = 1` the extension class of `T*(M)` is the Kummer cocycle of `1 + pk`,
-    `c = −k` (`exists_kummer_extModule`, STRUCTURES 1.155).
+    `c = −k` (`exists_kummer_extModule`, STRUCTURES 1.155). Dévissage in length two holds on this period:
+    `#T*(E) = p²` and `T*` is exact for every strict extension of rank-one FL modules with jumps in `[0, p − 2]`
+    (`IsStrictExact.nat_card_hom_cris`, `IsStrictExact.exists_comp_eq_cris`, STRUCTURES 1.158).
 
 
 ## 3d. Step 3 (d): continuous cohomology. Done 5 Dec 2026
@@ -758,7 +760,8 @@ Ribet's own example (1976).
   - the FL realization functor in rank one is done on a tame period (§3c), as is "jump `j` ↦ `ω^j ⊗ unr((−1)^j u)`".
     Still open:
     - higher rank and exactness. The wild period `O_{K̄}/p` does not suffice (8 Dec 2026, §3c: `#Hom = p` on the
-      non-split extension); `A_cris/ℓ` or Breuil's period is needed;
+      non-split extension); on the truncated crystalline period rank two and length-two exactness are done
+      (STRUCTURES 1.148, 1.158), higher length is open;
     - (the comparison of the tame period with `O_{K̄}/p` is no longer needed: rank one is computed on `O_{K̄}/p`
       itself, with Serre's `ω`, `FontaineLaffaille/`, 8 Dec 2026).
 

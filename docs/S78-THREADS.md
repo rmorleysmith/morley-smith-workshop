@@ -42,8 +42,9 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
 - A: done the same day: `T*(M)` splits as a `G_{ℚ_p}`-module iff `c = 0` (`galois_splitting_iff`); then the
   inertia-only form, the Frobenius-lift witness, and the bridge to S74's `ResSplit` in both directions, given only the
   comparison `Φ` (1.150); then witnesses for that comparison in both directions and the `j = 1` extension as the
-  Kummer class of `1 + pk`, `c = −k` (1.155). Open: the comparison itself; dévissage in length two; the local group
-  at `v` as `G_{ℚ_p}`.
+  Kummer class of `1 + pk`, `c = −k` (1.155); then dévissage in length two (`#T*(E) = p²`, `T*` exact in either order
+  of the jumps), the rank-two classification, and the Kummer map with kernel `pℤ` (1.158). Open: the comparison
+  itself; the local group at `v` as `G_{ℚ_p}`; `H¹` as a group; the case `a = b`, `u = u′`.
 - B: the owner chose the Shimura correspondence proper (8 Dec); route Niwa–Shintani for `A₁ ⊕ U`. Done (1.151):
   `N = tf²` uniquely, eigenvectors = ray-multiplicative functions, the kernel modular in `z` and absolutely
   convergent, the Eisenstein line lifted to `M_{2k−2}`. Open: the `τ`-side (Poisson; Borcherds 5.2), locally uniform
