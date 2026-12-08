@@ -5092,3 +5092,36 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   all of the unit part of `H¹`; non-splitting for `a = b`, `u = u′`, `c ≠ 0`.
 - **Could parallel.** Fibre: the order of the two jumps decides everything: below, the extension splits; above, it
   is classified by one number `c`, which on the Galois side is the first digit of a Kummer unit.
+
+### 1.159 Montgomery's minimal theta at `ρ` in the cusp `Im τ ≥ 3/2`, unconditionally; Epstein minimality, the maximum of `y⁶|Δ|` and Deligne's minimum reduced to Montgomery's two monotonicity lemmas on a compact piece (8 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Szpiro/Montgomery.lean` and `scripts/numerics/szpiro_montgomery_theta.py`,
+  on 1.156 and the corpus's Rankin–Selberg Mellin identity (`RankinSelberg.lintegral_rpow_mul_epsteinTheta`). Main
+  names: `epsteinZeta_eq_realEisenstein`, **`realEisenstein_le_of_epsteinTheta_le`**,
+  `epsteinMinimalAtRho_of_montgomeryThetaMinimal`, `epsteinTheta_le_of_one_le`, `montgomeryThetaMinimal_of_fd`,
+  `epsteinTheta_rho_two_le`, **`epsteinTheta_rho_le_of_three_halves_le_im`**,
+  `realEisenstein_rho_le_of_three_halves_le_im`, `im_pow_six_mul_norm_discriminant_le_of_three_halves_le_im`,
+  `montgomeryCompact_of_steps`, **`stableFaltingsHeight_E27Q_le_of_steps`**.
+- **Statement.**
+  - Mellin bridge: TauCeti's `epsteinZeta` is the corpus's `E*`, and `Θ_z(t) ≤ Θ_w(t)` for all `t > 0` gives
+    `E*(z, s) ≤ E*(w, s)` for `s > 1`. Reductions: `t ≥ 1` by Jacobi inversion, `τ` in the fundamental domain by
+    `SL₂(ℤ)`, `Re τ ≥ 0` by `τ ↦ −τ̄`.
+  - The hexagonal form `c² − cd + d²` never takes the value 2 and takes 1 exactly on the six units, so
+    `Θ_ρ(t) ≤ 1 + 6e^{−2πt/√3} + e^{−3πt/√3}Θ_ρ(t/2)` and `Θ_ρ(2) ≤ 21/20`; with `1 + 2e^{−πt/Im τ} ≤ Θ_τ(t)` this
+    proves `Θ_ρ(t) ≤ Θ_τ(t)` for every `t > 0` when `Im τ ≥ 3/2`, hence Epstein minimality there and
+    `y⁶|Δ(τ)| ≤ (3Γ(1/3)⁶/(32π⁴))⁶` on every orbit meeting the cusp.
+  - The rest of the fundamental domain: `EpsteinMinimalAtRho` and Deligne's minimum `h_st(27a3) ≤ h_st(E)` follow
+    from `ThetaReToHalf` (`Θ_{x+iy}` nonincreasing to `x = ½`) and `ThetaHalfLineMinimal` (`Θ_ρ ≤ Θ_{½+iy}`), both
+    for `√3/2 ≤ y < 3/2`, `t ≥ 1`.
+- **Named inputs.** `ThetaReToHalf` and `ThetaHalfLineMinimal`, Montgomery's two lemmas (1988) on a compact piece;
+  true, they mention no `Δ`, height or Epstein zeta; witness `szpiro_montgomery_theta.py` (6720 grid points, both
+  monotonicities; inequality assertions only). They replace 1.156's `EpsteinMinimalAtRho`.
+- **Classical link.** Montgomery, *Minimal theta functions* (1988); Rankin (1953), Cassels (1959), Ennola and Diananda
+  (1964); Kronecker's first limit formula (TauCeti `tendsto_epsteinZeta_sub`); Deligne (1984). Our links: the corpus's
+  Mellin identity for the Epstein theta as the bridge; the hexagonal norm's gap at 2 as the cusp estimate.
+  No novelty is claimed.
+- **Open.** Montgomery's x-monotonicity from the Jacobi triple product (TauCeti `jacobiTheta_eq_tprod`,
+  `hasSum_qTheta_mul_tprod_one_sub_pow`), with quantitative bounds on the factors; the y-monotonicity on `Re τ = ½`,
+  where `Θ = θ₃(4ty)θ₃(t/y) + θ₂(4ty)θ₂(t/y)`.
+- **Could parallel.** Fibre: the hexagonal lattice's missing norm 2 is the whole cusp estimate; the same gap is why
+  `A₂` has the densest packing in the plane (S44's Hermite constant at `s = ∞`).

@@ -21,7 +21,8 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
 ## Named inputs
 
 - Lane E (1.156): `ModularParametrization11` (the Néron lattice of 11a1 is `2πi` times the period lattice of `f₁₁`)
-  and `EpsteinMinimalAtRho` (Rankin–Cassels–Ennola–Diananda), each with a numerical witness script.
+  and `EpsteinMinimalAtRho` (Rankin–Cassels–Ennola–Diananda), each with a numerical witness script; the latter
+  now reduced to `ThetaReToHalf` and `ThetaHalfLineMinimal` (Montgomery 1988, compact piece; 1.159).
 
 - Lane D (1.154): `Modularity389` reduced to `a_m(f) = a_m(E)`, and `Traces389 f`; no witness yet (needs the
   newform at 389).
@@ -36,8 +37,9 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
 
 ## Open, by lane
 
-- E (Szpiro, owner 8 Dec: "see how far we'd get using the corpus"; modelling only): discharge `EpsteinMinimalAtRho`
-  (Montgomery's theta minimality) and `ModularParametrization11` (Eichler–Shimura at 11).
+- E (Szpiro, owner 8 Dec: "see how far we'd get using the corpus"; modelling only): `EpsteinMinimalAtRho` reduced to
+  Montgomery's two lemmas on `√3/2 ≤ Im τ < 3/2`, the cusp proved (1.159). Open: those two lemmas (Jacobi triple
+  product); `ModularParametrization11` (Eichler–Shimura at 11).
 
 - A: done the same day: `T*(M)` splits as a `G_{ℚ_p}`-module iff `c = 0` (`galois_splitting_iff`); then the
   inertia-only form, the Frobenius-lift witness, and the bridge to S74's `ResSplit` in both directions, given only the
