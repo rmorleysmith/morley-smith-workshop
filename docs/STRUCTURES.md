@@ -4851,6 +4851,38 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: one lattice of signature `(2, 1)` (binary forms, `A₁ ⊕ U`) carries both weights, `2k − 2`
   in `z` by reindexing and `k − ½` in `τ` by Poisson; the `z`-side costs nothing.
 
+
+### 1.152 The `ℚ(ζ₁₂)` table in Lean: Hodge = Tate for `E_i × E_ρ` (rank 2 over `ℚ` and over `ℚ(ζ₁₂)`), the Galois twin `σ([α]) = [σα]`, and `End(E_ρ) = ℤ[ρ]` in characteristic 0 (8 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/HodgeRho/{CrossTerm, MixedRho, EisensteinGalois, EisensteinEnd}.lean`,
+  on 1.145 and S67's `Zeta12/`. Main names: `bell_crossFun_mul`, `crossFun_prime`, `bell_h2MixedFun_mul`,
+  `hasPoleOfOrder_LH2Mixed`, `hasPoleOfOrder_LH2MixedTwelve`, `galoisActMixed_mul`, `finrank_etaleInvMixed`,
+  `tate_hom_eq_zero_of_cm`, `tate_EiErho_rat_etale`, `tate_EiErho_twelve_etale`, **`zeta12_tate_table`**,
+  **`eisCM_map`**, `eisHom_map_galois`, `diffConstHom_injective`, `exists_eisInt_of_quadratic`,
+  **`eisHomEquiv : ℤ[ρ] ≃+* End(E_ρ)`**.
+- **Statement.**
+  - The cross term `L(H¹(E_i) ⊗ H¹(E_ρ), s)` as an arithmetic function: its Bell series inverts S67's
+    `mixedTensorCharPoly` at `p ≥ 5`, it is `1` at 2 and 3, and `c(p) = a_p b_p`, zero unless `p ≡ 1 (mod 12)`;
+    `h2MixedFun = id ⋆ id ⋆ crossFun` inverts S67's `h2Mixed`.
+  - The étale side: `ℤ_ℓ × ℤ_ℓ × Hom(T_ℓE_i, T_ℓE_ρ)` with `φ ↦ ρ_ρ(σ) ∘ φ ∘ ρ_i(σ)⁻¹`; the invariants have rank 2
+    over every field, because a map with `φ ∘ T[i] = T[β] ∘ φ` (`β ∈ ℤ[ρ]`) is zero (`β² + 1 ≠ 0`, the norm trick).
+  - The table: over `ℚ` / `ℚ(ζ₁₂)` the ranks are `E_i²` 3/4, `E_ρ²` 3/4, `E_i × E_ρ` 2/2, each equal to the pole
+    order at `s = 2` of the matching `L`-function, over `ℚ` and over the field the cycles are defined on.
+  - Galois: `(eisCM_ζ α).map f = eisCM_{fζ} α`, so `σ([α]_ζ) = [α]_{σζ}`, which is `[α]` or `[ᾱ]`.
+  - `End(E_ρ) = ℤ[ρ]`: `f^*ω = c(f)ω` gives an injective ring map `End(E) → K` in characteristic 0, `c([ρ]) = ζ`,
+    and an element `γ` with `γ` and `γ + ζ` integral over `ℤ` lies in `ℤ[ζ]`.
+- **Named input.** `ContinuesToTwo crossFunC`: a continuation of `Σ c(n)n^{−s}` from `Re s > 2`, continuous at 2 and
+  nonzero there. True: by Mackey the cross term is induced from a Hecke character of `ℚ(ζ₁₂)` (equivalently the
+  Rankin–Selberg `L(f₃₂ ⊗ f₂₇, s)`), and Hecke L-functions continue and do not vanish on the edge. It carries the
+  analytic content (non-vanishing on the edge); the rank 2 is computed without it. Witness of the shape:
+  `continuesToTwo_cRho`, proved for the weight-3 factor of `E_ρ × E_ρ`. Not yet proved: `LSeriesSummable crossFunC`
+  on `Re s > 2`, hence the identity `LSeries h2MixedFun = ζ(s − 1)²·LSeries crossFun`.
+- **Classical link.** Deuring; Silverman, *AEC* III.9–10 and VI.5.5 (`End = ℤ[ρ]` for `j = 0` in characteristic 0,
+  reached through the differential constant read algebraically), II.2.2 (`σ([α]) = [σα]`); Tate's conjecture for
+  `E_i × E_ρ` (here conditional on the named input); Mackey's induction for the cross term, used as a shape
+  `[memory]`. No novelty is claimed.
+- **Could parallel.** Fibre: two CM fields that meet only in `ℚ` leave `Hom(E_i, E_ρ) = 0`, so the cross term adds
+  no cycles and its `L`-function no pole: the table's off-diagonal entry is 2, the two "product" classes.
 ### 1.152 The inviscid Galerkin flow preserves Lebesgue measure and Kraichnan's absolute equilibria; the viscous Galerkin flows have Leray–Hopf weak limits in Fourier variables (8 Dec 2026)
 
 - **Status.** Lean, standard axioms. Files `S73/GalerkinLiouville.lean` (commit `f5a7327`),

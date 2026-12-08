@@ -23,7 +23,9 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   replaces the `coeff` field of S51's `Modularity37`; S51's other input `LFunction37_apply_37` is now a theorem.
 - Lane A (1.150): the comparison `Φ : k² ≃ T*(E)` along `κ`, the reduction of the crystalline lattice on this
   period (Fontaine–Laffaille 1982), which does not contain the conclusion.
-- Lanes A (1.148), B, C: none. Lane A's period is identified with `A_cris/(p, Fil^p)` in its docstring only (classical, not
+- Lane C (1.152): `ContinuesToTwo crossFunC`, continuation and non-vanishing of the cross term at the edge `s = 2`
+  (Hecke; Rankin–Selberg), witness of shape `continuesToTwo_cRho`.
+- Lanes A (1.148), B, C (1.145): none. Lane A's period is identified with `A_cris/(p, Fil^p)` in its docstring only (classical, not
   formalised), and the comparison "crystalline lattice → FL module through this period" stays cited in S74.
 
 ## Open, by lane
@@ -36,7 +38,9 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   `N = tf²` uniquely, eigenvectors = ray-multiplicative functions, the kernel modular in `z` and absolutely
   convergent, the Eisenstein line lifted to `M_{2k−2}`. Open: the `τ`-side (Poisson; Borcherds 5.2), locally uniform
   convergence, unfolding at level 4; then Waldspurger/Kohnen–Zagier.
-- C: `σ(eisCM_ζ α) = eisCM_{σζ}(α)` on `Hom`; surjectivity of `eisCM` onto `End` in characteristic 0.
+- C: done (1.152): `σ([α]_ζ) = [α]_{σζ}`; `End(E_ρ) = ℤ[ρ]` in characteristic 0; `E_i × E_ρ` and the `ℚ(ζ₁₂)`
+  table, given `ContinuesToTwo crossFunC` (Hecke/Rankin, the edge). Open: discharging that input (S69's route),
+  `LSeriesSummable crossFunC`, the Gaussian twin `End(E_i) = ℤ[i]` and `Hom(E_i, E_ρ) = 0` as morphisms.
 - D: `Traces37` in general (no Jacobian of `X₀(N)` in the libraries); the leading coefficient (Gross–Zagier, `Ш`).
 - NS: S73's proposals (c) Leray–Hopf limits, (d) Liouville for the inviscid flow, (e) Cheskidov's `α < 1/3`. The
   owner (8 Dec) chose (d) then (c), and decided the Mellin route (S73-PLAN §10.5): kept as a dictionary, stopped as a
