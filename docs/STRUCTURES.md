@@ -6188,3 +6188,75 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: one dominant term. As for 37a1's `L′(f, 1) ≠ 0` (1.149), the first term of a smoothed
   central series outweighs everything after it, so non-vanishing needs no bound on coefficients beyond a crude
   polynomial one. On the genus side, the lift and its adjoint are the two faces of one theta kernel on `𝒟 × 𝒟`.
+
+### 1.188 The Tate classes of `H⁴(E_i² × E_ρ²)` ℓ-adically, with no hypothesis: ranks 18, 14, 14, 12, 11 = the pole orders; the bad Euler factor `(1 − p²X)¹⁴(1 + p²X)⁶` at 2 and 3; graph classes through the Weil pairing (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (179 theorems rechecked by the main session).
+  - Files: `TauTrack/HodgeRho/{IsotypicFrobenius, LocalFrobenius, LocalInertia, FrobeniusSplit, WeilGraph}.lean`.
+  - Main names: `Frob4.bal4`, `isotypic4_eq`, `iota`, `glob`, `glob_rel`, `exists_splitFrob`,
+    **`finrank_isotypic4_eq`**, **`finrank_isotypic2_eq`**, `chi_inertia`, `glob_fix`, `tate_fix`,
+    `exists_inertia_ne`, `finrank_inertia_two_glob`, `finrank_inertia_three_glob`, `finrank_eigenspace_of_sq`,
+    `trace_phiW`, **`frobenius_split_two`**, **`frobenius_split_three`**, `theta_indep`, `theta_map`, `weilK`,
+    `weilK_galois`, **`weil_graph_D4`**, **`weil_graph_D3`**.
+  - One named input remains, local property (iv): some `σ` in inertia at 2 fixes `i` and has `ρ_i(σ) ≠ ±1`, and
+    likewise at 3 with `ρ` and `ρ_ρ`. It is true classically (the inertia image is `Q₈` at 2 and order 6 at 3),
+    and does not contain the conclusion. The abstract shape it feeds has the witness `model_shape`
+    (InertiaInvariants). It enters only `finrank_inertia_*_glob` and `frobenius_split_*`.
+- **Statement.**
+  - *Tate classes.* The `χ_ℓ²`-isotypic part of `⋀⁴V_ℓ(E_i² × E_ρ²)` has rank 18, 14, 14, 12, 11 over `ℚ(ζ₁₂)`,
+    `ℚ(i)`, `ℚ(ρ)`, `ℚ(√3)`, `ℚ`. The `χ_ℓ`-isotypic part of `⋀²` has rank 8, 7, 7, 6, 6. There is no hypothesis.
+    - One arithmetic Frobenius at 13 (at 37 when `ℓ = 13`) is brought to `Gal(ℚ̄/ℚ)` through `iota : ℚ̄ → ℚ̄_p`.
+      It satisfies `φ² − a_pφ + p = 0` on both Tate modules (TauCeti's relation, pulled back) with `(a, a′) =
+      (6, 5)` at 13.
+    - It has eigenvalue `p²` only on the balanced monomials of a CM eigenbasis. So the isotypic part is the span of
+      the balanced monomials, the classes of 1.182.
+    - These ranks are the pole orders of 1.169's `L(H⁴, s)` at `s = 3`.
+  - *Inertia at 2 and 3.*
+    - (i) `χ_ℓ = 1` on inertia at `p ≠ ℓ`.
+    - (ii) Néron–Ogg–Shafarevich at the good primes (`E_ρ` at 2, `E_i` at 3), pulled back along `iota`.
+    - (iii) Inertia moves `i` at 2 and `ρ` at 3, by the Artin symbol, Lubin–Tate `χ_p` and a stabilizer argument.
+
+    Given (iv), `dim (⋀⁴V)^{I_p} = 20` for the actual inertia groups.
+  - *The bad Euler factor.* Given (iv), any arithmetic Frobenius lift at `p = 2, 3` preserves `(⋀⁴V)^{I_p}`. On it
+    `φ² = p⁴` and the trace is `8p²` (a signed count checked by kernel `decide`). So the `p²`-eigenspace has
+    dimension `(20 + 8)/2 = 14`, the `−p²`-eigenspace has dimension 6, and together they fill the invariants. The
+    local factor is `(1 − p²X)¹⁴(1 + p²X)⁶`, whether or not `φ` fixes `i` (at 2) or `ρ` (at 3).
+  - *Graphs and the Weil pairing.* `θ(φ) = B(x, y)⁻¹(ι(j₁y)ι(j₂φx) − ι(j₁x)ι(j₂φy))` is independent of the
+    pair `(x, y)` and satisfies `⋀²g θ(φ) = χ·θ(ψ)` when `g` multiplies `B` by `χ`. With `B` TauCeti's Weil
+    pairing read in `ℤ_ℓ(1)` (alternating, `e(σx, σy) = χ_ℓ(σ)e(x, y)`, nonzero on every basis), it sends `[i]`
+    and `2[ρ] + 1` to multiples of `D₄` and `D₃`. So 1.182's `End`-valued cycle classes are the `⋀²` classes,
+    Galois-equivariantly up to `χ_ℓ`.
+- **Not in Lean.**
+  - Local property (iv).
+  - That the balanced monomials are spanned by cycle classes, products of the divisors of 1.182 and S43; with
+    this the count would become the Tate conjecture for `H⁴` of this fourfold.
+  - The split stated as `det(1 − Xφ)`.
+  - The Rankin–Selberg object `L(f₁₆ ⊗ f₂₇)`.
+- **Classical link.**
+  - Tate (1965) and Pohlmann (1968), Tate classes of CM abelian varieties `[memory]`. Tate's conjecture that the
+    rank of the Tate classes is the order of the pole, here checked for `H⁴` and `H²` of `E_i² × E_ρ²`.
+  - Silverman AEC V.2.3.1 for the Frobenius relation.
+  - Néron–Ogg–Shafarevich; Serre and Tate (1968) for inertia invariants and the bad factor.
+  - Weil (1948) and Tate (1966) §1 for `End(E)` as the cross part of `NS(E × E)`.
+
+  Our links reaching classical results:
+  - one split Frobenius with a polynomial-division certificate (`Frob4`), for the count;
+  - `glob`/`iota`, joining TauCeti's local Galois groups to `Gal(ℚ̄/ℚ)`, which neither library does (listed
+    8 Dec 2026 at TauCeti pin 0ebf08e: `inertiaSubgroup`, `IsArithFrobeniusLift`, `TateModule/*`, local
+    `artinMap`; Mathlib `Ideal.inertia` for finite Galois only);
+  - the S54 Gauss-sum traces;
+  - the `A² = a²` eigenspace formula, for the split.
+
+  No novelty is claimed.
+- **Open.**
+  - (iv), by one of three routes:
+    - (A) potential good reduction with Kraus's conditions at 2 and 3, to exclude good reduction over any
+      extension with `e ≤ 4`;
+    - (B) the main theorem of complex multiplication, shared with S79's H2;
+    - (C) explicit torsion with Serre–Tate `ℓ`-independence.
+  - Algebraicity of the balanced monomials.
+  - Rankin–Selberg.
+- **Could parallel.** Fibre: one Frobenius suffices. A single element with generic eigenvalues cuts the isotypic
+  part down to the balanced monomials, as one Hecke operator with distinct eigenvalues splits a space of modular
+  forms. At the bad primes the split `14 + 6` is read off from `trace = 8p²` alone, the same
+  trace/dimension formula as for an involution.
