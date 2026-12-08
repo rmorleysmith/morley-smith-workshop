@@ -4734,6 +4734,37 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     Frobenius; rank one sees the first, rank two needs the second.
   - The wild count `p` against the crystalline `p²` is 1.144's limit made a theorem: the same extension, two periods.
 
+### 1.149 `L′(f, 1) ≠ 0` for the theta-series newform of level 37, so its analytic rank is 1, and BSD's rank clause holds for 37a1 given the traces (8 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/BSDLadder/{Newform37Shells, Newform37, Rank37Integrals, Rank37Derivative,
+  Rank37Clause}.lean`; calibration `scripts/numerics/l37_calibrate.py` (exact and interval arithmetic, nothing asserted
+  as a float). One named input, `Traces37`: `a_p(E) = a_p(f)` for every prime `p ≠ 37` (Eichler–Shimura for `X₀(37)`);
+  it mentions no `L`-value and no point of `E(ℚ)`, and `traces37_below_41` checks it at the eleven good primes below 41.
+  Main names: `newform37`, `frickeSign_newform37`, `rootNumber_newform37`, `J_le`, `le_J`, `psi_inv`, `hasDerivAt_Λ37`,
+  `integral_log_smul_psi`, **`S37_pos`**, `analyticOrderAt_Λ37`, **`deriv_L_newform37_ne_zero`**,
+  **`analyticRank_newform37`**, `LFunction_E37Q_thirtyseven`, `traces_iff_coeffs37`, `modularity37`,
+  **`analyticOrderAt_eq_finrank_37a1_of_traces`**.
+- **Statement.**
+  - `f = (θ_C − θ_D)/2` (S52, quaternion lattices of level 37) is a TauCeti `Newform 37 2`: shells counted to `m = 40`,
+    multiplicity one for `T₂`, `T₃`, `T₅` by the Sturm bound, Fricke sign `+1`, root number `−1`.
+  - With `ψ(t) = f(it/√37)` and `ψ(1/t) = −t²ψ(t)`, `Λ′(1) = 2∫₁^∞ log t·ψ(t) dt = 2·Σ a_m J(2πm/√37)`, where
+    `J(y) = ∫₁^∞ log t·e^{−yt} dt` and `e^{−y}/(y(y + 1)) ≤ J(y) ≤ e^{−y}/y²`. The first term is at least `0.1664`, the
+    terms `2 ≤ m ≤ 40` total at most `0.09` (exact `ℚ`), and the tail at most `0.0002` from the box bound
+    `|a_n| ≤ (2n + 1)⁴`. So `L′(f, 1) ≠ 0`, the zero at `s = 1` is simple, and the analytic rank is 1.
+  - `a₃₇(E) = −1` (38 points over `𝔽₃₇`) is a theorem, which discharges S51's input `LFunction37_apply_37`. Given
+    `Traces37`, S51's `Modularity37` holds with `f = newform37`, and for every continuation `F` of `L(E, s)` near 1,
+    `ord_{s=1} F = rank E(ℚ) = 1`: the rank clause in TauCeti's form.
+- **Classical link.** The rapidly convergent series for `L′(f, 1)` at root number `−1` (Buhler–Gross–Zagier 1985;
+  Cremona, *Algorithms*, §2.13) and `L′(37a1, 1) ≈ 0.3060` (calibration only); Eichler's theta series of quaternion
+  orders for the newform; Mazur–Swinnerton-Dyer on 37a1 `[memory]`. Our links: the theta-series newform from S52, its
+  lattice box count as the coefficient bound, and the Fricke sign read off from `a₃₇`. No novelty is claimed.
+- **Could parallel.**
+  - Fibre: the parity. The root number `−1` forces an odd order; the series makes it exactly 1; the descent of S51 makes
+    the rank exactly 1. Three routes to one parity.
+  - Open: `Traces37` in general (Eichler–Shimura, `T_p = Frob + Ver` on `J₀(37)`; no Jacobian of `X₀(N)` in the
+    libraries); `L′(f, 1) = 2xS` as an equality; the leading coefficient (Gross–Zagier for the regulator of `(0, 0)`,
+    and `Ш`).
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
