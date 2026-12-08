@@ -8,10 +8,10 @@ progress files: `[Lean]`, `[script]`, `[source, P]` (the paper's own abstract or
 notes, to be asserted in S43). The literature in §3 comes from a sourced survey made on 25 Nov 2026;
 stage 0 of S43 re-checks it.
 
-The owner first raised Hodge on 27 Oct 2026 (Hodge as a "decomposition of the spacetime manifold",
-"motivity feeding into Hodge"), named it with étale cohomology as the fruitful direction on 17 Nov, and on
-21 Nov asked what Dirichlet and Hodge "were grasping at". This batch is the first that aims at the
-conjecture itself.
+The owner first raised Hodge on 27 Oct 2026 (Hodge as a "decomposition of the spacetime manifold", with motives,
+his "motivity", feeding into Hodge), named it with étale cohomology as the fruitful direction on 17 Nov, and on
+21 Nov asked what Dirichlet and Hodge "were grasping at". This batch is the first that aims at the conjecture
+itself.
 
 ## 1. The conjecture, in our objects
 

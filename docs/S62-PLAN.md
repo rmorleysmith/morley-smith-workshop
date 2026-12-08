@@ -163,7 +163,7 @@ Lean files go in `tau-track/TauTrack/S62/`.
     `exists_peterssonOrthonormalBasis_eigenformAwayFromLevel` (level 1: `LevelOne/Eigenbasis.lean`); (S6) the
     Möbius step and the `Sym²` Dirichlet series, against `RankinSelberg/SymSquare.lean`. None of S3–S4 is in
     Mathlib, TauCeti or the corpus (octo; grep of "reproducing", "Bergman", "Poincar", 29 Nov 2026).
-- **S1–S2 done** (owner, 29 Nov 2026, night: "Yes, S1–S2"). `S62/LagrangianCusp.lean`: holomorphy in each
+- **S1–S2 done** (owner's choice, 29 Nov 2026, night). `S62/LagrangianCusp.lean`: holomorphy in each
   variable (`differentiableOn_heckeKernel_left/right`); `K(z, w) → 0` as `Im z → ∞`
   (`tendsto_heckeKernel_atImInfty`: `|L_M| ≥ |M₀₁w + M₀₀| Im z`, and `|L_M(i, w)| ≤ 2|L_M(z, w)|` on the strip,
   then Tannery); **`heckeCuspForm : CuspForm 𝒮ℒ κ`**; symmetry `K(z, w) = K(w, z)`; **`K_{12,x²} = C_x Δ ⊗ Δ`**
@@ -194,7 +194,7 @@ Lean files go in `tau-track/TauTrack/S62/`.
   `S62/LagrangianPetersson.lean`: `petersson_heckeKernel`, `∫_𝒟ᵒ K_{κ,x²}(z, w) f̄ y^κ dμ =
   2 Σ_m c_m(w) conj(a_m) Γ(κ − 1)/(4πm)^{κ−1}` with `c_m` the seed's coefficients, for every level-one cusp
   form; `petersson_heckeKernel_one`, the reproducing property at `n = 1` with the constant
-  `C_κ = (−1)^{κ/2}π/(2^{κ−3}(κ − 1))` of the numerics). (S5b) **done** (owner, 29 Nov 2026, night: "Good idea"). Route: not the Ramanujan sums but the slash
+  `C_κ = (−1)^{κ/2}π/(2^{κ−3}(κ − 1))` of the numerics). (S5b) **done** (owner's choice, 29 Nov 2026, night). Route: not the Ramanujan sums but the slash
   form. `S62/PeterssonHecke.lean`: the series is `C_κ Σ_{(a,b₀)} a^{−κ} f^ρ((dw + b₀)/a)` over the seeds
   (`petersson_heckeKernel_slash`); TauCeti's `T_n` evaluated on any function (`heckeSlashLevelOne_apply`);
   the content fibration (Hermite matrices of determinant `x²` and content `g` = `g` × primitive ones of

@@ -1,7 +1,7 @@
 # S46 progress: the boundary map, Siegel's Φ in every degree, and the package
 
 Brief: `docs/RALPH-S46.md`. Notes, primer and the pre-loop source check: `docs/S46-PHI-NOTES.md`. Launched
-26 Nov 2026 on the owner's word ("Start the loop, proceed ambitiously, good luck").
+26 Nov 2026 on the owner's word, with the instruction to proceed ambitiously.
 
 **Grading tags.** `[Lean]` proved in Lean, no `sorry`. `[script]` asserted by a script that has been run.
 `[source, P]` the paper's own text or abstract was read; `[source, S]` a later source states it. `[memory]` not yet

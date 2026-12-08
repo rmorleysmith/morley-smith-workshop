@@ -8,12 +8,10 @@ ladders §1, the probe §2, the scan §3, the tracks E, R, T, D §4, the walls �
 §7, the seed of the ledger §8); `docs/S48-PACKAGE.md` (what S48 built; CS1–CS5); `docs/HODGE-STATUS.md` §6; ROADMAP
 rows S41, S48, S50, S51.
 
-Status: **on the owner's word** (26 Nov 2026, evening): "So with BSD we'd be looking at pushing to a higher rank,
-right? I believe we had success with this in the original corpus using the same approach, you can verify numerically
-first. For Hodge, I believe the goal is the same. So anything we can add here which brings us closer to the above, is
-good. Include the Eta Quotient too please yes, since it's an ingredient which might add some support to the higher
-level structure of the space of cusp forms. Write the plan for the next batch, let's be optimistic and continue,
-making sure not to leave any implications un-pursued, since we need to do due diligence here." The numerical check
+Status: **on the owner's word** (26 Nov 2026, evening), in paraphrase: for BSD, push to higher rank, which he
+recalled the original corpus doing with the same approach, verifying numerically first; for Hodge, the same goal.
+The eta quotient is to be included, as an ingredient that might support the higher-level structure of the space of
+cusp forms. The plan is to be optimistic and to leave no implication unpursued, as due diligence. The numerical check
 came first: at ranks 0–3 the leading coefficients match `Ω·R·∏c_p·|Ш|/|T|²`
 (`scripts/numerics/rank_ladder_probe.py`; plan §2). June found the ranks from `L`-values; the coefficients come from the
 Fugue audit, and the `Ω·R` side is new (plan §2).

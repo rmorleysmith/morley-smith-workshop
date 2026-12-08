@@ -1,12 +1,11 @@
 # S55 plan: Hecke on the boundary
 
-Proposed 27 Nov 2026 by the main session, at the owner's request. **Agreed 27 Nov 2026** (the owner, on reading
-it: "Yes, go ahead"). Progress: `docs/S55-PROGRESS.md`.
+Proposed 27 Nov 2026 by the main session, at the owner's request. **Agreed 27 Nov 2026** (by the owner, on reading
+it). Progress: `docs/S55-PROGRESS.md`.
 
-The owner's words (27 Nov 2026, on the bulk/boundary figure): "Yes the picture is good! It begs the question though,
-how does this match up with hecke recursion in our level 11 newform? I would you suggest you plan out the
-implications here from a high level, I'll review and then we'll see you off to fill in the formalisations - does
-that sound ok?"
+The owner's question (27 Nov 2026, on the bulk/boundary figure): how does the picture match the Hecke recursion of
+our level-11 newform? He asked for the implications to be planned at a high level, for his review before the
+formalisation.
 
 Ideas log checked. The Hecke operator and the newform 11.2.a.a were given on 10 Nov 2026 ("This was key in the
 original investigation"); the curve 11a1 beside `Δ` on 19 Nov (S35). New here: the question of how the

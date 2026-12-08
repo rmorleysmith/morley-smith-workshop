@@ -1,7 +1,7 @@
 # Physics links, kept for later
 
-The owner, 26 Nov 2026, after S47 stage 5(a): "I'm glad we've finally got to the physics layer beneath this, note down
-the links there for later or another time and continue."
+The owner, 26 Nov 2026, after S47 stage 5(a), on reaching the physics layer beneath the work: the links are to be
+noted here for later, and the main work continued.
 
 Each entry gives four things:
 1. the mathematics, stated exactly and graded;
@@ -370,13 +370,11 @@ The physics column is an analogy unless it says otherwise.
 
 ### A23. `E²` and `E⁴` are the `𝒩 = 4` and `𝒩 = 8` multiplets; the Hodge classes of degree 4 are curvature tensors (S52 step 4; the owner, 27 Nov 2026)
 
-The owner, 27 Nov 2026, in a side session, after S52 step 4 (divisor classes on `E⁴` of dimension 10 and 16):
-"Jumping in here with an observation that it seems convenient that dimensions 10 and 16 are the exact dimensions
-required for bosonic string theory - right? This fits with our observation of Ramanujan's Tau and the fermionic
-connection with the zeta function." And then: "N=4, indeed, this is where a yang mills superstring theory comes
-into play, is there anything we can learn here, or any experiments we can pertaining to this diagnosis? It's
-probably not worth pursuing right now since it would be a lot of work from a different angle, but it can be written
-down."
+The owner, 27 Nov 2026, in a side session, after S52 step 4 (divisor classes on `E⁴` of dimension 10 and 16), in
+paraphrase: the dimensions 10 and 16 are dimensions that string theory singles out, which fits our observations on
+Ramanujan's `τ` and the fermionic link with the zeta function. And then: `𝒩 = 4` is where supersymmetric Yang–Mills
+theory comes in; what can be learned here, and what experiments could test the reading? Probably not to be pursued
+now, being a lot of work from a different angle, but to be written down.
 
 Given before in part: `𝒩 = 4` Yang–Mills is in the ideas log (27 Oct 2026, and the entry "Why Yang–Mills N=4 and
 not Hodge"); the two rank-16 lattices and the heterotic string are B1 and S44. New here: the reading of the
@@ -414,7 +412,7 @@ do meet: the spinor of ten dimensions has 16 real components, and in four dimens
     `1, 4, 6, 4, 1`. It has the Betti numbers of `E × E`.
   - The multiplet of `𝒩 = 8` supergravity is `Λ^•ℂ⁸`: 1 graviton, 8 gravitini, 28 vectors, 56 spinors, 70 scalars.
     Step 4 worked in the spaces of its vectors and its scalars. The 256 of the owner's earlier remark
-    ("256 … 4^4", in `S52-PROGRESS.md`) is `2⁸`, the size of this multiplet.
+    (`256 = 4⁴`, in `S52-PROGRESS.md`) is `2⁸`, the size of this multiplet.
   - Under `SU(2) × SU(4) ⊂ SU(8)` the 70 scalars split as `(1, 20′) ⊕ (3, 15) ⊕ (5, 1)`. The `20′` of `SU(4)` is
     the representation of the half-BPS operators `tr φ^{(i}φ^{j)}` of `𝒩 = 4` Yang–Mills. It is our 20.
   - In four dimensions the metric has 10 components, the Riemann tensor 20, the Weyl tensor 10.

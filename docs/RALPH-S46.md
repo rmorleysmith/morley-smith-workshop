@@ -9,12 +9,11 @@ everything") and `docs/S44-PROGRESS.md` ("the split"), `docs/S44-PROGRESS.md` st
 stages 5 and 8, `docs/DICTIONARY.md` §5 and §7, ROADMAP rows S5, S6, S18, S43–S46.
 
 Status: **on the roadmap as S46** (owner's request of 25 Nov 2026, late: Φ as a cone over the tower of degrees,
-towards a categorical description; widened 26 Nov 2026: "this should be the one which ties everything together in a
-nice package … I'm certain the siegel phi operator is key. Let's continue heading in the direction of Hodge's
-conjecture, can we weave in the siegel phi operator here?"). Launched 26 Nov 2026: "Start the loop, proceed
-ambitiously". So attempt the Lean wherever it is reachable rather than stopping at statements (the general Φ, the
-cusp-form theorem for `J`, the reflection lines, the minimal class), and still park a lemma that resists two
-iterations.
+towards a categorical description; widened 26 Nov 2026: S46 should be the package that ties everything together, with
+Siegel's Φ operator, which he was certain is the key, woven in as the work heads towards the Hodge conjecture).
+Launched 26 Nov 2026, with the instruction to proceed ambitiously. So attempt the Lean wherever it is reachable rather
+than stopping at statements (the general Φ, the cusp-form theorem for `J`, the reflection lines, the minimal class),
+and still park a lemma that resists two iterations.
 
 ## Idea in one paragraph
 A principally polarised abelian variety of dimension `g` is a point `Z` of the Siegel upper half-space `ℍ_g`

@@ -4,22 +4,21 @@ Plan: `docs/S55-PLAN.md`.
 
 ## The owner's words
 
-- **27 Nov 2026, to the main session** (the question): "Yes the picture is good! It begs the question though, how
-  does this match up with hecke recursion in our level 11 newform? I would you suggest you plan out the implications
-  here from a high level, I'll review and then we'll see you off to fill in the formalisations - does that sound ok?"
-- **27 Nov 2026, to the main session** (on the plan): "Yes, go ahead"
-- **27 Nov 2026, to the main session** (quoting my report of step 7): "E₁₂ at λ = −250/441 is script only; it needs
-  Δ = (E₄³ − E₆²)/1728, which I could not locate in the libraries ? Seriously? We're building off the modular
-  discriminant right now with the eta function, and you couldn't find that?!"
-- **27 Nov 2026, to the main session**: "I'm not letting that slip, please go back through your work and make sure
-  you've not made any similar mistakes."
-- **27 Nov 2026, to the main session** (after the audit): "Good, stop creating walls for us please. Assume there are
-  no walls until one presents itself, or ask me before declaring a wall. Continue please, and if we don't have these
-  things anywhere, I'd suggest we create them using our approach."
+- **27 Nov 2026, to the main session** (the question), in paraphrase: the bulk/boundary picture is good, and raises
+  the question of how it matches the Hecke recursion of our level-11 newform; he asked for a high-level plan of the
+  implications, for his review before the formalisation.
+- **27 Nov 2026, to the main session** (on the plan): agreed.
+- **27 Nov 2026, to the main session** (on my report of step 7: "E₁₂ at λ = −250/441 is script only; it needs
+  Δ = (E₄³ − E₆²)/1728, which I could not locate in the libraries"): he questioned the claim, since the work was at
+  that moment being built on the modular discriminant, through the eta function.
+- **27 Nov 2026, to the main session**: he asked for all of the work to be checked for mistakes of the same kind.
+- **27 Nov 2026, to the main session** (after the audit): no more walls are to be declared. "Assume there are no
+  walls until one presents itself, or ask me before declaring a wall." The work is to continue, and "if we don't
+  have these things anywhere, I'd suggest we create them using our approach."
 - **27 Nov 2026, to the main session** (with a screenshot of Wikipedia's table `E₈ = E₄²`, `E₁₀ = E₄E₆`,
-  `691E₁₂ = 441E₄³ + 250E₆²`, …, `236364091E₂₄ = …`, Garvan's identity and `Δ = (2π)¹²(E₄³ − E₆²)/1728`): "This is
-  probably what you need to push the eisenstein series further. And dedekinds eta function is related directly to
-  the modular discriminant."
+  `691E₁₂ = 441E₄³ + 250E₆²`, …, `236364091E₂₄ = …`, Garvan's identity and `Δ = (2π)¹²(E₄³ − E₆²)/1728`), in
+  paraphrase: this is probably what is needed to push the Eisenstein series further; and Dedekind's eta function is
+  directly related to the modular discriminant.
 
 ## Steps 1, 2 and 5: `a_p ≡ 1 + p` modulo the torsion (27 Nov 2026)
 

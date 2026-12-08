@@ -4,31 +4,25 @@ Plan: `docs/S56-PLAN.md`. Loop: `docs/RALPH-S56.md`. Lean: `tau-track/TauTrack/S
 
 ## The owner's words
 
-27 Nov 2026 (evening, side session forked after S54's level-27 results), verbatim, in order:
+27 Nov 2026 (evening, side session forked after S54's level-27 results), in order. He asked whether the work would
+soon be ready for a Palomar entry, and how the community would see it; his aim is not attention but a result to be
+proud of, which he might lead with if he engages with the community. Then, verbatim:
 
-> Do you think we'll be ready for a Palomar entry soon?
-
-> Is this an entry which will garner attention from the community, or is it relatively trivial?
-
-> I'm not looking for attention, just something to be proud of which I might lead with, should I want to engage with
-> the community.
->
 > Is there more we can show? It's a different path which might lead to new places, after all.
 
-> Good, please record this whole list as you've stated it, since this is a solid roadmap and target to aim for. Write
-> it ready for a loop I can give to the other session
+He took the list given in answer as a solid roadmap and target, and asked for it to be recorded as stated and
+written up as a loop for another session.
 
 27 Nov 2026 (evening, same side session), after the blackboard pictures of the lattice points (`α + ᾱ = a_p` on the
-circle of radius `√p`; the six eigenvalues on `H²(E × E)` with the four curves at 1), verbatim:
+circle of radius `√p`; the six eigenvalues on `H²(E × E)` with the four curves at 1): he confirmed that this is what
+the work is after, and asked, verbatim:
 
-> Yes, exactly! This is exactly what we're interested in. What happens when we include all 4 curves here?
+> What happens when we include all 4 curves here?
 
-> Yes this is brilliant, I'd imagine then you could draw it like a spiral, right? With the four curves interwining?
-> Each lattice point corresponds to some fourier coefficient, so it would look great drawn as a vector field.
->
-> Also, since this looks like a circle and we're talking about vector fields, can't we expand this out, with the
-> moments from each lattice point contributing. It also occurs to me that we can twist this around and place it
-> under relative-action by using the lattice.
+Then, in paraphrase: the picture could be drawn as a spiral, with the four curves intertwining, and, each lattice
+point corresponding to a Fourier coefficient (corrected below: it is a term of one), as a vector field. Since the
+picture is a circle carrying a vector field, he asked whether it can be expanded with the moments of each lattice
+point contributing, and suggested twisting it around by letting the lattice act ("relative action").
 
 Readings given to him (the assistant's, to be checked against what he meant):
 
@@ -49,22 +43,18 @@ Readings given to him (the assistant's, to be checked against what he meant):
   non-vanishing of `L(ψᵏ, s)` on `Re s = 1`; the corpus has Hecke non-vanishing on `Re s ≥ 1`. Candidate rung for
   stage 1 or a new stage: the two-variable object `Σ_α q^{N(α)}e^{ik·arg α}` (radius and angle together).
 
-27 Nov 2026 (evening, same side session), in answer to "is relative action the lattice multiplying itself?",
-verbatim:
-
-> Sorry I basically meant a shear force, or some transformation. By the way this is perfect, and you need to save
-> these visuals and give me the equations for the curves so that I can explicitly save and remember them.
+27 Nov 2026 (evening, same side session), in answer to "is relative action the lattice multiplying itself?", in
+paraphrase: he meant a shear, or some such transformation; and he asked for the pictures to be saved, with the
+equations of the curves, so that he can keep them.
 
 Done: `docs/figures/s56_lattice_blackboard.html` (the three pictures, standalone) and `docs/S56-PICTURES.md` (the
 equations, graded). His "shear" is read as `τ ↦ τ + b`: a fractional shear multiplies the term of a point of norm
 `N` by `e^{2πi·bN}`, a twist by a character (`S56-PICTURES.md` §5, `[hand]`). This replaces the reading "the
 lattice multiplying itself" above, which was the assistant's guess.
 
-27 Nov 2026 (evening, same side session), verbatim:
-
-> This is absolutely key to our arguments because clearly there is a continuation here. What comes next here? We
-> recall that Riemann's Zeta is proven to encode where the primes are, where does it fit in here? It's obviously the
-> perfectly correct symmetry in the 4 curves, but that implies continuation here doesn't it?
+27 Nov 2026 (evening, same side session), in paraphrase: this is key to our arguments, since it points to a
+continuation. What comes next? Riemann's zeta function encodes where the primes are: where does it fit here? In the
+symmetry of the four curves, he suggested, and that implies a continuation.
 
 Answer given (the assistant's; grades as marked):
 
@@ -85,19 +75,16 @@ Answer given (the assistant's; grades as marked):
 - **Next, proposed for the loop:** stage 4 (ring 0 = Dedekind zeta), then a new stage "the `L`-function of a rung":
   `L(ψᵏ, s)` as the Mellin transform of `F_k`, the functional equation from the inversion, search TauCeti first.
 
-28 Nov 2026 (just after midnight, same side session), on the proposal to add "the `L`-function of a rung",
-verbatim:
-
-> Yes exactly! I understand now, it's like zooming out a level. Add it please
+28 Nov 2026 (just after midnight, same side session), on the proposal to add "the `L`-function of a rung": he
+agreed ("it's like zooming out a level") and asked for it to be added.
 
 Added as stage 4(c)–(g) in `docs/S56-PLAN.md`, the loop prompt and the steps table (numbered inside stage 4 so that
 no existing row changes number).
 
 28 Nov 2026 (main session), after the report on `rung_four` and `rung4_two` and the choice offered between rungs
-5, 6 at `ρ` and rung 4 at `i`, verbatim:
-
-> Do rung 4 please, then try 5 and 6. Give me a breakdown of all 6 rungs and the methods behind them after that
-> please, and any new identities and how they link to our other work and goals. What does this open up for us?
+5, 6 at `ρ` and rung 4 at `i`, in paraphrase: rung 4 first, then attempts at 5 and 6; then an account of all six
+rungs and the methods behind them, of the new identities and how they link to our other work and goals, and of
+what they open up.
 
 `~/Math/private/ideas/IDEAS-LOG.md` was not consulted for this entry (an instruction and a request for an account,
 no new idea of his).
@@ -149,7 +136,7 @@ Empty.
 
 ## Entries
 
-### 28 Nov 2026 (main session; the owner: "Continue building the ladder please")
+### 28 Nov 2026 (main session; the owner asked for the ladder to be continued)
 
 **Stage 4(a), done 27 Nov** in the main session on the owner's requests ("Prove the hexagonal count by our
 bijections"; "link in the kroneckerSym and then the count at i"). Account: `docs/S54-PROGRESS.md`, sections "The
@@ -193,7 +180,7 @@ hexagonal lattice with a cubic weight (Macdonald's identity for `A₂` is the cl
 not checked against a source). No proof here: the product `P⁸` is not a product of two plane series with linear
 weights, so the method of S54 does not apply as it stands.
 
-### 28 Nov 2026 (main session; the owner: "Do the ladder at i and the the proof for F_3. Either rewrite in terms of the other curves or an eta function identity")
+### 28 Nov 2026 (main session; the owner asked for the ladder at `i` and the proof for `F₃`, through the other curves or by an eta identity)
 
 **`F₃ = η(3z)⁸`, proved.** `[Lean]` `tau-track/TauTrack/S56/RungThree.lean`, standard axioms, no named input.
 `rung_three`: `rung 3 N = 2·[q^N] q·P(q³)⁸` for every `N`, that is
@@ -233,7 +220,7 @@ the same way (higher brackets of the same series) is not tried.
   `[script]` only.
 - `pow_eq_rungs` (the sorting of `a_pᵏ` by rung) is a statement about any trace and norm and applies unchanged.
 
-### 28 Nov 2026 (main session, third; the owner: "Good - let's continue")
+### 28 Nov 2026 (main session, third; continued at the owner's word)
 
 **`F₄ = F₁·a³`, proved.** `[Lean]` `tau-track/TauTrack/S56/RungFour.lean`, with `EulerSigma.lean` and
 `LambertSquare.lean`; standard axioms, no named input. `rung_four`: `rung 4 N = 2·[q^N] eta27CubeSeries`, that is
@@ -306,7 +293,7 @@ level-one `E₄`, `E₆` files; no formal power-series statement of `θP = −P�
 `grep -rl "logDeriv_eta\|sigma.*pentagonal\|pentagonal.*sigma"` over `.lake/packages/TauCeti`: no file. So
 `thetaD_pent` and `pent_hex_sq` are built here on Mathlib's `pentagonalSeries`.
 
-### 28 Nov 2026 (main session, fourth; the owner: "Do rung 4 please, then try 5 and 6 …")
+### 28 Nov 2026 (main session, fourth; the owner asked for rung 4, then 5 and 6)
 
 Three subagents worked in parallel on separate files; the main session checked each result (forbidden terms,
 build, `#print axioms`, script) and committed.

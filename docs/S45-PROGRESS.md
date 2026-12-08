@@ -1,6 +1,6 @@
 # S45 progress: the systole of a torus as a Morse function on M₁ (S44 addendum)
 
-Brief: `docs/RALPH-S44-SYSTOLE.md`. Started 25 Nov 2026 on the owner's word ("Push and launch"). The owner's
+Brief: `docs/RALPH-S44-SYSTOLE.md`. Started 25 Nov 2026 on the owner's word. The owner's
 sentence: "the Hessian can be used to show singularities as nodal curves, and orbifold points".
 
 **Key fact carried from S43 (owner's emphasis): "Four curves give everything."** In S45 it sits on the boundary:
@@ -40,7 +40,7 @@ pinching that produces products and the cusp, seen in its simplest case.
 | 5(b) | Higher genus: block sums (the split), the hexagonal torus, the Φ operator (Lean + script) | done 25 Nov 2026 | `e866cac` |
 | 6 | Genus 2 and beyond (statements; genus-1 Nielsen realisation in Lean) | done 25 Nov 2026 | `ef7e60c` |
 | 7 | Dictionary (11 entries, `DICTIONARY.md` §7) and outlines; ROADMAP row S45 done | done 25 Nov 2026 | `2d29daf` |
-| 8 | The Epstein zeta function as the smooth systole: 8(a) sources and library, 8(b) Lean (`Epstein.lean`), 8(c) script (`systole_epstein.py`), 8(d) synthesis | done 25 Nov 2026 (owner's choice, "Start it now") | see git log |
+| 8 | The Epstein zeta function as the smooth systole: 8(a) sources and library, 8(b) Lean (`Epstein.lean`), 8(c) script (`systole_epstein.py`), 8(d) synthesis | done 25 Nov 2026 (owner's choice) | see git log |
 
 ## Components (filled as they are proved)
 
@@ -734,7 +734,7 @@ hexagonal torus erases it.
 
 ## Stage 8: the Epstein zeta function as the smooth systole (25 Nov 2026)
 
-Added by the owner's choice after stages 0–7 ("S45 stage 8"; started on "Start it now"); plan in
+Added by the owner's choice after stages 0–7 ("S45 stage 8"), and started at once at his word; plan in
 `docs/RALPH-S44-SYSTOLE.md` (stage 8). The idea came from a fork session and is in the ideas log. Run in the main
 session, not as a loop.
 
@@ -907,7 +907,7 @@ cusp, `y⁶|Δ| ∼ y⁶|q| → 0`: `Δ(q) = q + ⋯` has a simple zero at the n
 torsion; Polchinski, vol. 1, §7.2 `[memory]`). Kronecker's formula says that the Epstein zeta function at its pole
 remembers this determinant, and the hexagonal torus extremises it.
 
-**3. The owner's question: "Yes Mellin between them, but it's also just a mobius transformation isn't it?"** The
+**3. The owner's question: is the Mellin transform between them also just a Möbius transformation?** The
 Mellin transform is an integral transform, not a Möbius map (the fork said so too). But it is the change of
 variables in which the Möbius involution `S` becomes the reflection `s ↦ 1 − s`, and the Laplacian on moduli becomes
 multiplication by `s(s − 1)`. Three steps:

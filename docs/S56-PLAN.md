@@ -95,7 +95,7 @@ characters + the rungs `c_k(p)·p^{(n−k)/2}` with multiplicities. State it aga
 - (b) The Dirichlet series: `Σ r(N) N^{−s} = 6ζ(s)L(s, χ₋₃)`, against the corpus's `Dedekind/` and `Zeros/` files.
 
 **Stage 4, continued. The `L`-function of a rung** (added 27 Nov 2026 on the owner's word: "it's like zooming out a
-level. Add it please"). Zeta is in the picture twice: ring 0 is `ζ_{ℚ(ω)}`, and each of the four curves, pinned at 1
+level"). Zeta is in the picture twice: ring 0 is `ζ_{ℚ(ω)}`, and each of the four curves, pinned at 1
 at every prime, is a factor `ζ(s − 1)` or `L(s − 1, χ₋₃)`. One level out, every rung `k` has
 `L(ψᵏ, s) = Σ_N M_k(N)·N^{−s}`, and the inversion `τ ↦ −1/τ` continues it.
 - (c) **The factorisation.** `L(H²(E_ρ × E_ρ), s) = ζ(s − 1)³·L(s − 1, χ₋₃)·L(ψ², s)` as an identity of Euler

@@ -1,7 +1,7 @@
 # S47 progress: cycles, the walls of the frontier in our framework, and the 691 thread
 
-Brief: `docs/RALPH-S47.md`. Status before it: `docs/HODGE-STATUS.md`. Launched 26 Nov 2026 on the owner's word ("Push and
-launch"), after "I agree we should start with the cycles … proceed optimistically and 100% confidently with our plan and
+Brief: `docs/RALPH-S47.md`. Status before it: `docs/HODGE-STATUS.md`. Launched 26 Nov 2026 on the owner's word, after
+"I agree we should start with the cycles … proceed optimistically and 100% confidently with our plan and
 idea, until we reach a point we need to pivot, or conceive of a novel construction or link".
 
 **Grading tags.**

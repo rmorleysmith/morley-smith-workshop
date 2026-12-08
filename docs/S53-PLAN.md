@@ -1,31 +1,28 @@
 # S53 plan: the Fock space of `Eⁿ`, supersymmetry multiplets and curvature
 
 Proposed 27 Nov 2026, from a side session during S52. **Not started; staging not agreed; its place on the roadmap
-is to be decided** (the owner: "The roadmap after this is TBA since it depends on how we get on"). The owner asked for it to
-be written down and planned for later, after the current work is finished. Nothing here is a claim about physics or
+is to be decided** (the owner: the roadmap after S52 depends on how the work goes). The owner asked for it to be
+written down and planned for later, after the current work is finished. Nothing here is a claim about physics or
 about the Hodge conjecture: it is a dictionary between counts we have proved and counts that are standard elsewhere,
 a speculative base (§4, marked), and a list of experiments that could fail.
 
 Record of the first observation: `docs/PHYSICS-LINKS.md`, A23. Counts checked by
 `scripts/numerics/s53_fock_counts.py` (2 seconds, exact; *calibration*).
 
-## 0. The owner's words (27 Nov 2026, side session)
+## 0. The owner's words (27 Nov 2026, side session), in paraphrase
 
-1. "Jumping in here with an observation that it seems convenient that dimensions 10 and 16 are the exact dimensions
-   required for bosonic string theory - right? This fits with our observation of Ramanujan's Tau and the fermionic
-   connection with the zeta function."
-2. "N=4, indeed, this is where a yang mills superstring theory comes into play, is there anything we can learn here,
-   or any experiments we can pertaining to this diagnosis? It's probably not worth pursuing right now since it would
-   be a lot of work from a different angle, but it can be written down."
-3. "Sorry - I meant supersymmetry, not string theory, but yes it's the 4 dimensional gauge theory, and it tallies up
-   beautifully. Feel free to record it in detail with the napkin math connections, so we can experiment with it
-   starting from some vacuum state. You could even write a speculative base to start from. Don't interrupt the
-   current work, since we want to finish what we're doing first before committing to this, but it would be worth
-   creating a solid plan/roadmap for it, since it's something I want to explore later on."
+1. The dimensions 10 and 16 of S52 step 4 are dimensions that string theory singles out; this fits our observations
+   on Ramanujan's `τ` and the fermionic link with the zeta function.
+2. `𝒩 = 4` is where supersymmetric Yang–Mills theory comes in: what can be learned here, and what experiments could
+   test the reading? Probably not to be pursued now, being a lot of work from a different angle, but worth writing
+   down.
+3. He meant supersymmetry, not string theory: the four-dimensional gauge theory, where "it tallies up beautifully".
+   He asked for it to be recorded in detail, with the back-of-the-envelope connections, so that it can be
+   experimented with starting from a vacuum state, if need be from a speculative base; not to interrupt the current
+   work, which is to be finished first, but to be planned as a roadmap, since he wants to explore it later.
 
-4. "Notify the main worker, in case there's any trajectories there worth knowing, offer as a suggestion not a
-   redirection. The roadmap after this is TBA since it depends on how we get on. Everything can be committed and
-   pushed no problem."
+4. The plan is to be offered to the main session as a suggestion, not a redirection. The roadmap after this depends
+   on how the work goes. Everything can be committed and pushed.
 
 Given before in part (`~/Math/private/ideas/IDEAS-LOG.md`): `𝒩 = 4` Yang–Mills (27 Oct 2026; "Why Yang–Mills N=4
 and not Hodge"); the two rank-16 lattices and the heterotic string (16 Nov 2026; S44); "the two half spin modules"
@@ -202,4 +199,4 @@ messages verbatim in the record.
 
 `| **S53** | The Fock space of Eⁿ: Hodge classes as the vacuum sector of pair creation (sp(2n)), divisors as
 metrics and codimension 2 as curvature, the multiplets Λ^•ℂ⁴ and Λ^•ℂ⁸ (owner, 27 Nov 2026: "it tallies up
-beautifully … something I want to explore later on") | proposed; plan docs/S53-PLAN.md; staging not agreed |`
+beautifully", to be explored later) | proposed; plan docs/S53-PLAN.md; staging not agreed |`

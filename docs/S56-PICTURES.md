@@ -1,8 +1,8 @@
 # The lattice blackboard: three pictures and their equations
 
 Pictures: `docs/figures/s56_lattice_blackboard.html` (open in a browser; everything is computed on the page).
-Made 27 Nov 2026 in a side session, at the owner's request: "you need to save these visuals and give me the
-equations for the curves so that I can explicitly save and remember them."
+Made 27 Nov 2026 in a side session, at the owner's request, so that he can keep the pictures and the equations of
+the curves.
 
 Grades: `[Lean]` proved in the corpus, `[hand]` not formalised, `[drawn]` a choice made for the picture.
 
@@ -98,7 +98,7 @@ Write `α = √p·e^{iθ}`. The six eigenvalues of Frobenius on `H²(E × E)`, d
 
 ## 5. The shear (the owner's word, 27 Nov 2026)
 
-"Sorry I basically meant a shear force, or some transformation."
+His "relative action" (`docs/S56-PROGRESS.md`) was meant as a shear, or some such transformation.
 
 - **The shear.** `τ ↦ τ + b` on the upper half-plane; on the lattice `ℤ + ℤτ` it is the shear
   `(x, y) ↦ (x + b·y, y)`. In the corpus: "monodromy = shear" (S48 stage 9).

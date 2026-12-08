@@ -15,7 +15,7 @@ on the conjecture of Birch and Swinnerton-Dyer.
 
 **What S52 is.** S51 climbed two ladders (rational points on elliptic curves; algebraic cycles on abelian
 varieties), mostly by checking our machinery against published values with scripts. The owner then set the
-direction for this batch (27 Nov 2026): "It feels a lot like we're reproducing other peoples results without
+direction for this batch (27 Nov 2026): "It feels a lot like we're reproducing other people's results without
 formally verifying our own constructions and pushing them further." S52 takes the constructions of S51 one at a
 time and proves each in Lean until it is done or stopped, with a sheet written at each stop.
 
@@ -206,9 +206,10 @@ what failed and why, what works nearby, what is missing, what to read.
 ## 7. How the owner and the AI worked
 
 The project is one person, without affiliation, working with an AI model (Claude) that writes the Lean and the
-record. The owner's messages are kept verbatim and dated in `docs/S52-PROGRESS.md` ("The owner's words"), by his
-request: "This is work and thoughts which should not be closed off from the community, since it's valuable to show
-how we reached our conclusions and what concepts took us there."
+record. The owner's messages are kept, dated, in `docs/S52-PROGRESS.md` ("The owner's words"), verbatim where they
+read as a statement and otherwise in paraphrase (his request of 8 Dec 2026); by his earlier request, the work and the thinking behind it should not be
+closed off from the community, since it is valuable to show how the conclusions were reached and which concepts led
+there.
 
 - **Direction.** He set it in a sentence (§ "What S52 is") and asked for a conclusion within reach before
   sharing: "let's push into the unknown now to see where our constructions can take us, but take care not to spend
@@ -217,8 +218,8 @@ how we reached our conclusions and what concepts took us there."
   the Dedekind Eta Quotients, Hecke Eigenforms and Cusp forms", and asked which parts of the construction do the
   bridging. He also asked that the eta products be shown to be Hecke eigenforms ("I feel as though it should be
   shown to be a Hecke eigenform, right?"); a side session proved it the same day.
-- **Ideas in passing.** Seeing the count `256` in step 1 he wrote about squares, cubes, `1728 = 12³` and taxicab
-  numbers: "we ran out of cubes in our 12 "tones" you know?". His arithmetic slip (`256 = 4⁴`, not `8³`) is in
+- **Ideas in passing.** Seeing the count `256` in step 1 he wrote about squares, cubes, `1728 = 12³` read against
+  his twelve "tones", and the taxicab number `1729`. His arithmetic slip (`256 = 4⁴`, not `8³`) is in
   the record with his own comment on it. The remark became the cubes lead, then the descent on `y² + y = x³`,
   then Fermat for exponent 3.
 - **A question that changed a rule.** Reading ledger rows marked "open, small" he asked: "Why are we not proving
@@ -245,8 +246,8 @@ how we reached our conclusions and what concepts took us there."
 
 ## 8. Proposed next
 
-Not agreed; for the owner to schedule. In his words (27 Nov 2026): "The roadmap after this is TBA since it depends
-on how we get on."
+Not agreed; for the owner to schedule. As he put it (27 Nov 2026), the roadmap after S52 depends on how the work
+goes.
 - **S53** (`docs/S53-PLAN.md`, proposed from a side session): `H^•(Eⁿ)` as a fermionic Fock space, the Hodge
   classes as the vacuum sector of `sp(2n)`, the counts 10 and 20 as metric and curvature. S52 proved its first
   statement (`derivationOfEnd_eq_sum`) and one identity it predicts (`bianchi`).

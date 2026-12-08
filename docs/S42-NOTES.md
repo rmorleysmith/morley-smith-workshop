@@ -107,9 +107,10 @@ To add, on the Fermat quartic itself:
 
 ## 2. The working assumption, stated precisely
 
-Owner, 25 Nov 2026: the convolutions of Dirichlet characters "giving the primes" are a novel
-construction, and the Siegel theta series of the corresponding arithmetic functions, "to increasing
-ranks", are a powerful tool for analysing them, "especially since we can work under GRH".
+Owner, 25 Nov 2026: the convolutions of Dirichlet characters, which govern how primes split (his
+"giving the primes"), seemed to him a new construction; the Siegel theta series of the corresponding
+arithmetic functions, in increasing degree (his "ranks"; see the terminology in part 2), are a powerful
+tool for analysing them, especially as we can work under GRH.
 
 Read as three parts:
 

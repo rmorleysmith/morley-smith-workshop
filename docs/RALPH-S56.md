@@ -9,10 +9,9 @@ Closed" and "The Hodge rung at `ρ`" (the method and the pattern of an entry), a
 `tau-track/TauTrack/S54/LatticeSeries.lean`, `Level27Series.lean`, `Modularity27.lean`, `Hodge27.lean`,
 `Hodge16.lean`, `Gauss27.lean`, `Gauss32.lean`.
 
-Status: **on the owner's word** (27 Nov 2026): "Good, please record this whole list as you've stated it, since this
-is a solid roadmap and target to aim for. Write it ready for a loop I can give to the other session". His aim: "I'm
-not looking for attention, just something to be proud of which I might lead with, should I want to engage with the
-community. Is there more we can show? It's a different path which might lead to new places, after all."
+Status: **on the owner's word** (27 Nov 2026): the list is to be recorded as stated, as a roadmap and target, and
+written up as a loop. His aim is a result to be proud of, which he might lead with if he engages with the community,
+not attention; and: "Is there more we can show? It's a different path which might lead to new places, after all."
 
 ## Idea in one paragraph
 
@@ -50,7 +49,7 @@ Lean goes in `tau-track/TauTrack/S56/`.
 
 ## Rules for every iteration
 
-- **No walls.** The owner (27 Nov 2026): "stop creating walls for us please. Assume there are no walls until one
+- **No walls.** The owner (27 Nov 2026) asked that no more walls be declared: "Assume there are no walls until one
   presents itself, or ask me before declaring a wall … if we don't have these things anywhere, I'd suggest we create
   them using our approach." Never write "wall", "out of reach" or "not in the present machinery" without his word.
   If a step truly stops, write the construction sheet (objects in our coordinates, how they interact, what was

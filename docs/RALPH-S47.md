@@ -16,16 +16,16 @@ Read first, every iteration: `docs/S47-PROGRESS.md` (create it in stage 0). Read
 Status: **on the roadmap as S47** (owner's word, 26 Nov 2026, after S46): "I agree we should start with the cycles. We
 need to map out the gaps, or the walls of the frontier then, but in context of our framework. My intention as always
 is to proceed optimistically and 100% confidently with our plan and idea, until we reach a point we need to pivot, or
-conceive of a novel construction or link." And: "I'm paying close attention to Ramanujan's congruences and the tau
-function which has arisen again here - it's worth recalling where those are from and what they mean at this stage,
-since it's meaning is linked with sums of divisors, the modular discriminant, Euler's totient and Dedekind's eta
-function. This is keeping an eye on the whole landscape, and where we came from". So: proceed with confidence, attempt
-the Lean wherever it is reachable, and **at a wall do not stop**: record it in the limits ledger (what our framework
-expresses, where exactly it stops, what a new construction or link would have to supply), then continue with the next
-stage. Park a lemma that resists two iterations.
+conceive of a novel construction or link." And he drew attention to Ramanujan's congruences and the tau function,
+which had come up again: where they come from and what they mean at this stage should be recalled, through the links
+he named with divisor sums, the modular discriminant, Euler's totient and Dedekind's eta function, keeping an eye on
+the whole landscape and on where we came from. So: proceed with confidence, attempt the Lean wherever it is reachable,
+and **at a wall do not stop**: record it in the limits ledger (what our framework expresses, where exactly it stops,
+what a new construction or link would have to supply), then continue with the next stage. Park a lemma that resists
+two iterations.
 
-Added the same day from the owner's side session on torsion (relayed, 26 Nov 2026: "both please, but let's not lose
-focus"): a torsion and Tamagawa stage (stage 7), landscape links in stage 1, and a terminology note. BSD gets its own
+Added the same day from the owner's side session on torsion (relayed, 26 Nov 2026: both, without losing
+focus): a torsion and Tamagawa stage (stage 7), landscape links in stage 1, and a terminology note. BSD gets its own
 roadmap row, S48. **Cycles stay the core of S47.**
 
 ## Idea in one paragraph

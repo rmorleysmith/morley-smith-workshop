@@ -1,11 +1,10 @@
 # S51. Two rank ladders, points and cycles, with the eta quotient at every prime level
 
-Status: **plan on the owner's word, 26 Nov 2026 (evening)**: "So with BSD we'd be looking at pushing to a higher rank,
-right? I believe we had success with this in the original corpus using the same approach, you can verify numerically
-first. For Hodge, I believe the goal is the same. So anything we can add here which brings us closer to the above, is
-good. Include the Eta Quotient too please yes, since it's an ingredient which might add some support to the higher
-level structure of the space of cusp forms. Write the plan for the next batch, let's be optimistic and continue, making
-sure not to leave any implications un-pursued, since we need to do due diligence here. Prepare it as a Ralph Loop."
+Status: **plan on the owner's word, 26 Nov 2026 (evening)**, in paraphrase: for BSD, push to higher rank, which he
+recalled the original corpus doing with the same approach, verifying numerically first; for Hodge, the same goal;
+anything that brings us closer to these is good. The eta quotient is to be included, as an ingredient that might
+support the higher-level structure of the space of cusp forms. The plan for the next batch is to be written
+optimistically, leaving no implication unpursued, as due diligence, and prepared as a Ralph loop.
 
 Numbering: S49 (spinors and Hilbert spaces) and S50 (Mathieu at level 11) are proposed rows, staging not agreed. This
 batch is S51. Brief: `docs/RALPH-S51.md`; state: `docs/S51-PROGRESS.md` (created in stage 0).

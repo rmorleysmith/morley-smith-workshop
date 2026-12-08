@@ -2771,7 +2771,7 @@ positivity argument works for any eta quotient that is positive on the imaginary
 
 ### S35, continued. The cusp `0` has order exactly 5; the period group (`Manin/Level11Order.lean`, 20 Nov 2026)
 
-Owner's request (20 Nov 2026): "Continue with (1) and (2) and the roadmap"; (1) was the order.
+Owner's request (20 Nov 2026): items (1) and (2), then the roadmap; (1) was the order.
 
 **Results** (standard axioms). `I₀ = ∫₀^{i∞} f`, `κ = Im I₀ = L(f, 1)/(2π) > 0` (`κ_pos`), `Re I₀ = 0`.
 * Manin symbols: `sym g = ∫_{g0}^{g∞} f` for `g ∈ SL(2, ℤ)`; `x j = sym (0 −1; 1 j)`, the row

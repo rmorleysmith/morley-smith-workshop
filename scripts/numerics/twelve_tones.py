@@ -1,7 +1,7 @@
 """Twelve tones and the Gaussian / Eisenstein / Kleinian fields: numerical tests (owner, 20 Nov 2026).
 
-1. "The convolution of the characters is the newform": for the imaginary quadratic fields of class
-   number one, Q(i) (Gaussian), Q(sqrt -3) (Eisenstein), Q(sqrt -7) (Kleinian integers
+1. The CM newforms as sums over ideals (the owner's "convolution of the characters"): for the imaginary
+   quadratic fields of class number one, Q(i) (Gaussian), Q(sqrt -3) (Eisenstein), Q(sqrt -7) (Kleinian integers
    Z[(1 + sqrt -7)/2]), the CM newforms have a(p) = pi + conj(pi) for split p = pi conj(pi), with a
    normalisation (unit, sign) of pi, and a(p) = 0 for inert p. With the trivial character on ideals the
    same sum is the lattice theta 1 * chi (S38(c)). Checked: 32a = eta(4z)^2 eta(8z)^2 (Q(i)),

@@ -11,118 +11,100 @@ the Hodge conjecture or on BSD. Script checks of published results are labelled 
 
 ## The owner's words
 
-Recorded verbatim, by the owner's request (27 Nov 2026: "Never any harm in recording my messages verbatim unless they
-are complete nonsense. This is work and thoughts which should not be closed off from the community, since it's
-valuable to show how we reached our conclusions and what concepts took us there.").
+Recorded by the owner's request (27 Nov 2026): the work and the thinking behind it should not be closed off from the
+community, since it is valuable to show how the conclusions were reached and which concepts led there. His words are
+quoted verbatim where they read as a statement; messages written as chat are given in paraphrase (owner's request,
+8 Dec 2026).
 
 - **27 Nov 2026, relayed by a side session** (the concern that set the direction): "It feels a lot like we're
-  reproducing other peoples results without formally verifying our own constructions and pushing them further. It
-  might be that we're confirming our machinery agrees, which is correct, but we don't want to waste time endlessly
-  reproducing others work without using our own reasoning and approach".
+  reproducing other people's results without formally verifying our own constructions and pushing them further."
+  Agreement of our machinery with published results is a correct check, he added, but time should not go on
+  reproducing others' work without our own reasoning and approach.
 - **27 Nov 2026, relayed by the same side session** (accepting the direction "own constructions in Lean, pushed until
-  blocked or done"): "Yes, pass it on with that direction, we're looking to reach some conclusions here within our
-  own framework. Once we've hit a blocker or we're stuck, or alternatively don't get stuck whatsoever, then we'll
-  package things up neatly so that I can share with others and request some input."
-- **27 Nov 2026, relayed by a second side session** (on Euler systems): "Pass them on". The mathematics is in
-  `docs/S51-PROGRESS.md`, Leads.
-- **27 Nov 2026, to this session** (the go-ahead for S52): "Yes - please continue, baring in mind that we are
-  approaching a point soon where I'd like to begin sharing work with the community, and respectfully asking for
-  feedback and collaboration. This doesn't mean to take our foot off the pedal, let's push into the unknown now to see
-  where our constructions can take us, but take care not to spend a long time running scripts here, since we'd like
-  to reach some kind of conclusion with our current reach, before opening the repo to the community.
-
-  Good luck, give me a shout if you need some construction/link/concept. You're doing a great job recording progress,
-  and the maths behind all of this, which should make sharing and exposition a lot smoother and more beneficial to
-  the community. My comments and input are also recorded nicely, which I appreciate, since we're being up-front with
-  how we've been working. We want to show the community how a human and AI can achieve things together in a healthy
-  way.
-
-  I want to give the impression that I understand the high level concepts here and transformations, which I do from
-  quite a geometric/visual perspective, but I'm deeply interested in progressing and dedicating serious effort to
-  learning every cog that goes into this."
-- **27 Nov 2026, relayed by a third side session** (on the step-1 worked example): "256 quadruples sounds
-  suspiciously like 8^3. It's worth baring in mind at the root level our pattern seems to develop and show itself
-  amongst squares and cubes. Ramanujan's taxi-cab numbers too 1728 is 12^3, which is where I think we transition to
-  numbers being the sum of two cubes, since we ran out of cubes in our 12 "tones" you know? I guess at some point we
-  run out of sums of two cubes and start using sums of three cubes etc. Just a thought relating back to the sum of
-  divisors functions and their relationship with Eisenstein series, the lattice and Ramanujan's tau."
-- **27 Nov 2026, relayed by the same side session** (after the correction `256 = 4⁴`): "Haha these are the kind of
-  silly mistakes I always used to make at school, 4^4. Pass it on, if there's any value, and instruct the main
-  session to please continue onwards, using a loop if not requiring input from me. As you can see, if I spot
-  something which stands out, I bring it up and we weave it in. I find it useful to step back often and take a look
-  at where we've come from and where we're going."
+  blocked or done"): "we're looking to reach some conclusions here within our own framework". Once the work is
+  blocked, or runs through without a block, it is to be packaged neatly so that he can share it and ask for input.
+- **27 Nov 2026, relayed by a second side session** (on Euler systems): passed on at his request. The mathematics is
+  in `docs/S51-PROGRESS.md`, Leads.
+- **27 Nov 2026, to this session** (the go-ahead for S52), in paraphrase: continue, bearing in mind that the work
+  will soon be shared with the community, with a request for feedback and collaboration. The pace stays: "let's push
+  into the unknown now to see where our constructions can take us", but without long script runs, since a conclusion
+  within present reach is wanted before the repository is opened. He asked to be told whenever a construction, link
+  or concept is needed. The record of the mathematics and of his own comments should make sharing easier, and shows
+  openly how the work was done, by a human and an AI together. His grasp of the high-level concepts and
+  transformations is geometric and visual, and he means to learn every cog of the machinery.
+- **27 Nov 2026, relayed by a third side session** (on the step-1 worked example), in paraphrase: he read the count
+  256 as `8³` (it is `4⁴`, next entry) and pointed to squares and cubes as where the pattern shows itself at root
+  level: Ramanujan's taxicab number `1729`, the first sum of two cubes in two ways, beside `1728 = 12³` (his twelve
+  "tones"), and, further on, numbers that need three cubes rather than two. He related this to the divisor sums,
+  their link with Eisenstein series, the lattice and Ramanujan's `τ`.
+- **27 Nov 2026, relayed by the same side session** (after the correction `256 = 4⁴`), in paraphrase: he accepted
+  the correction, asked for the remark to be passed on if it had value, and for the main session to continue, as a
+  loop where his input was not needed. His way of working: when something stands out he raises it and it is woven
+  in, and he steps back often to look at where the work came from and where it is going.
 - **27 Nov 2026, in a side session, after step 4** (found in that session's entry A23 of
-  `docs/PHYSICS-LINKS.md`; not relayed by message): "Jumping in here with an observation that it seems convenient
-  that dimensions 10 and 16 are the exact dimensions required for bosonic string theory - right? This fits with our
-  observation of Ramanujan's Tau and the fermionic connection with the zeta function." And then: "N=4, indeed, this
-  is where a yang mills superstring theory comes into play, is there anything we can learn here, or any experiments
-  we can pertaining to this diagnosis? It's probably not worth pursuing right now since it would be a lot of work
-  from a different angle, but it can be written down."
+  `docs/PHYSICS-LINKS.md`; not relayed by message), in paraphrase: the dimensions 10 and 16 of step 4 are dimensions
+  that string theory singles out, which fits our observations on Ramanujan's `τ` and the fermionic link with the
+  zeta function. And then: `𝒩 = 4` is where supersymmetric Yang–Mills theory comes in; what can be learned here, and
+  what experiments could test the reading? Probably not to be pursued now, being a lot of work from a different
+  angle, but to be written down.
   The side session checked the ideas log: `𝒩 = 4` Yang–Mills was given before (27 Oct 2026); the reading of step
   4's counts 10, 16, 20, 28, 70 is new. Its entry A23 corrects the terms (the bosonic string needs 26 dimensions,
   the superstring 10, and `26 = 10 + 16` is the heterotic string) and writes down five experiments. Two of them
   touch this loop: the relation among the three pairings `ω₀₁ω₂₃`, `ω₀₂ω₁₃`, `ω₀₃ω₁₂` of step 4 read as the first
   Bianchi identity (Leads), and step 7(e).
 
-- **27 Nov 2026, relayed by a side session** (a reminder of where three earlier ideas sit; "not redirections"):
-  "Can you give me the rundown of the method we're using to proceed here. I read that you'll need a derivative at
-  the centre - is this where we can find uses for our moments, Jacobian's and/or the Hessian? Perhaps we could push
-  the serre derivative work further. Just a few suggestions, not redirections - remind me about where these things
-  stand in our picture, where do they sit?" And then: "okay, pose a quick reminder of these to the main chat,
-  without any redirection. The connections should be stated in case the worker needs them."
+- **27 Nov 2026, relayed by a side session** (a reminder of where three earlier ideas sit; "not redirections"),
+  in paraphrase: he asked for the method being followed, and whether the derivative needed at the centre is where
+  our moments, the Jacobian or the Hessian could be used, and the Serre-derivative work taken further; he asked
+  where these stand in our picture, and for a short reminder of the connections to be passed to the main session in
+  case it needs them.
   The side session checked the ideas log: the moments were given before (16 and 19 Nov 2026), the second Lie
   derivative and the Hessian too (16 Nov 2026, roadmap S23), and the Serre derivative (13 Nov 2026, roadmap S10).
   Tying them to the derivative of `L` at the centre is new. The mathematics is under Leads ("Moments and the
   derivative at the centre").
 - **27 Nov 2026, relayed by a side session** (on the three open items of the sheet CS-L37): "What do we have in the
-  way of ingredients for these?" Then: "What is currently stopping us from implementing the necessary pieces in
-  Lean? I'd suggest we think creatively about what links we have, and how we can use them to overcome the hurdle of
-  modularity and galois representations? Can you do a quick search in our own corpus for objects or morphisms we
-  can adapt or use." Then: "Pass it on". The findings are on the sheet CS-L37 ("Ingredients found").
-- **27 Nov 2026, relayed by the S53 side session**: "Notify the main worker, in case there's any trajectories there
-  worth knowing, offer as a suggestion not a redirection. The roadmap after this is TBA since it depends on how we
-  get on. Everything can be committed and pushed no problem." That session committed `docs/S53-PLAN.md` and pushed
-  `origin/main` to `2219b8e` on his word, so everything through step 6 is public. This loop has not pushed since:
-  the sentence reached it by relay, and the loop's rule asks for the owner's word to the loop itself.
-- **27 Nov 2026, relayed by a side session** (with an external reviewer's notes): "Could you take a look at this
-  feedback from an external reviewer, and decide on what you think, it seems like there's some gaps appearing which
-  need to be plugged, and potentially some implications here need unturning. It's paramount that we try to link to
-  verified definitions of exterior algebra in Tau Ceti, and their definitions for Hodge Structures". After the side
-  session's assessment: "Pass it on". Two rows went into the queue from it: the BSD input (row 7) and the bridge to
-  TauCeti's exterior powers (row 8).
+  way of ingredients for these?" Then he asked what stops the necessary pieces being built in Lean, proposed
+  thinking creatively about our links to get past the hurdle of modularity and Galois representations, and asked
+  for a search of our own corpus for objects or morphisms to adapt. The findings were passed on at his word and are
+  on the sheet CS-L37 ("Ingredients found").
+- **27 Nov 2026, relayed by the S53 side session**, in paraphrase: the S53 plan was to be offered to the main session
+  as a suggestion, not a redirection; the roadmap after it depends on how the work goes; everything could be
+  committed and pushed. That session committed `docs/S53-PLAN.md` and pushed `origin/main` to `2219b8e` on his word,
+  so everything through step 6 is public. This loop has not pushed since: the sentence reached it by relay, and the
+  loop's rule asks for the owner's word to the loop itself.
+- **27 Nov 2026, relayed by a side session** (with an external reviewer's notes): he asked for an assessment of the
+  notes, which pointed to gaps to be filled and implications to be followed up, and added: "It's paramount that we
+  try to link to verified definitions of exterior algebra in Tau Ceti, and their definitions for Hodge Structures".
+  After the side session's assessment the notes were passed on at his word. Two rows went into the queue from them:
+  the BSD input (row 7) and the bridge to TauCeti's exterior powers (row 8).
 - **27 Nov 2026, relayed by a side session** (on ledger rows marked "open, small"): "Why are we not proving things
-  like this if we are able to? Just wondering what the thought is behind leaving bits like this. Not a criticism,
-  just wondering". And then: "If something is relatively easy to show, or even if it's a little harder but the
-  implication is there to investigate, we should do it rather than limit ourselves strictly to the loop steps. If we
-  see a way, go that way, don't save it for later since we're covering a lot of ground and it's easy to forget these
-  things. I don't want to end up stuck later because we didn't fill in a lemma that begged to be filled in."
+  like this if we are able to?", asked as a question, not a criticism. And then: "If something is relatively easy
+  to show, or even if it's a little harder but the implication is there to investigate, we should do it rather than
+  limit ourselves strictly to the loop steps. If we see a way, go that way, don't save it for later since we're
+  covering a lot of ground and it's easy to forget these things. I don't want to end up stuck later because we
+  didn't fill in a lemma that begged to be filled in."
   Taken as a rule from here on: an "open, small" row is closed in the iteration that writes it, and the rows
   already written are swept before the package (queue row 10).
 
-- **27 Nov 2026, to this session** (during queue row 8(b)): "You'll get a side message come in at some point, just
-  reminding us of where we've come from and the key bridges. I'd also ask that you please commit and push the work
-  as you go, no point in waiting to push as the repo is currently private. We'll deal with that later, since I'll
-  share with some collaborators and this weekend we're going to do a lot of tidying and sorting to invite a work
-  surface others can access easily to digest the results."
+- **27 Nov 2026, to this session** (during queue row 8(b)), in paraphrase: a side message would follow, recalling
+  where the work came from and its key bridges; the work is to be committed and pushed as it goes, the repository
+  being private for now; it will be tidied later, so that collaborators can find and read the results easily.
   Acted on at once: the nine local commits were pushed (`origin/main` `2219b8e → e49d405`), and each commit is
   pushed from here on. The side message had not arrived when this entry was written.
 
 - **27 Nov 2026, in a side session** (after the eta products were shown to be cusp forms; relayed to the loop
-  after it had closed): "I feel as though it should be shown to be a Hecke eigenform, right? The Eta quotient gives
-  us ways to compose Hecke eigenforms perhaps?" And then: "Once you're done, notify the main session what you did,
-  in case it's helpful for tying up loose ends or bringing together a more solid argument/evidence".
+  after it had closed): "I feel as though it should be shown to be a Hecke eigenform, right?" He asked whether eta
+  quotients give ways to build Hecke eigenforms, and for the result to be reported to the main session, in case it
+  helps to tie up loose ends or to firm up the argument.
   The side session checked the ideas log: the monoid of eta-quotient exponent vectors and the levels
   `η(z)^{24/(N+1)}η(Nz)^{24/(N+1)}` with `(N + 1) ∣ 24` were given before; the request for the eigenform proof is
   new. The proof is `EtaPairEigen.lean` (queue row 9).
 - **27 Nov 2026, in a second side session** (the reminder he had announced to the loop; it arrived after the loop
-  closed): "Throughout this I'm baring in mind that there may be shorter routes through our work, which may or may
-  not be visible yet since there's a lot of others work to tie in here. It's worth noting that the anchors here I'm
-  working from are Ramanujan's Tau and the Dedekind Eta Quotients, Hecke Eigenforms and Cusp forms. It may be that
-  the Eta Quotient and Ramanujan Tau are the 80/20 in terms of linking together the important concepts.
-
-  What would you say are the key parts of our construction in terms of bridging and connection". And after the
-  answer: "If you think any of the motifs discussed here aren't being used to their full capacity then feel free to
-  message the main loop."
+  closed): there may be shorter routes through our work, not yet visible while much published work remains to be
+  tied in. "It's worth noting that the anchors here I'm working from are Ramanujan's Tau and the Dedekind Eta
+  Quotients, Hecke Eigenforms and Cusp forms. It may be that the Eta Quotient and Ramanujan Tau are the 80/20 in
+  terms of linking together the important concepts." He asked which parts of our construction are the key bridges
+  and connections, and, after the answer, for any motif not used to its full capacity to be passed to the main loop.
   The side session checked the ideas log: eta quotients as a corpus object were given before; the framing of `τ`,
   eta quotients, eigenforms and cusp forms as the anchors, "the 80/20", has no earlier entry. Its answer, in one
   line: the spine is `Δ = η²⁴` with six bridges (`Δ = (E₄³ − E₆²)/1728`; `Δ ≡ η^aη_p^a (mod p)`; Hecke operators on
@@ -131,13 +113,12 @@ valuable to show how we reached our conclusions and what concepts took us there.
   is proved (`EtaTwelve.lean`).
 - **27 Nov 2026, in a third side session** (a fork asked how eta quotients relate to eta and to Dedekind's zeta
   function; relayed to this session on his instruction): "How does the eta quotient relate to the Dedekind Eta
-  function and also Dedekind's zeta function? One of the key realisations in the original corpus was that the eta
-  function was multiplicative and possessed an euler product". After the fork's answer: "Is any of what you've said
-  here missing from the main session? It feels like we should lean on this as a key fact to help us establish a
-  higher view of things. How does this relate to the work we are currently doing deep amongst the elliptic curves
-  and hodge structures? How does the dedekind eta, zeta and eta quotient manifest themselves there?" And then: "Yes
-  please, go ahead and tell the other session. Instruct them to plan the next step and present it to me, I think
-  these are valuable."
+  function and also Dedekind's zeta function?" He recalled, as a key realisation of the original corpus,
+  multiplicativity and an Euler product (precisely, they belong to the Dirichlet series of eta's coefficients; the
+  correction is below). After the fork's answer he asked whether any of it was missing from the main session: "It
+  feels like we should lean on this as a key fact to help us establish a higher view of things." He asked how
+  Dedekind's eta and zeta functions and the eta quotients show themselves in the current work on elliptic curves and
+  Hodge structures, and for the other session to be told, and to plan the next step and present it to him.
   Ideas log checked: the Euler product and multiplicativity were given on 10 Nov 2026 for `τ`, the coefficients of
   `Δ = η²⁴` ("Building out the Ramanujan tau function"). `ζ` of `ℚ(ζ₁₂)` as a convolution of characters was given
   on 16 Nov 2026 (item 5 of that entry). New here: eta, eta quotients and Dedekind zeta read as one ladder, and the
@@ -151,8 +132,8 @@ valuable to show how we reached our conclusions and what concepts took us there.
 
   Not proved: anything about x³ + y³ = n for n ≠ 1. The substitution turns that into one curve Y² + nY = X³ for each
   n; it is recorded as a lead, nothing done."
-  (The second paragraph is his quotation of the loop's own report.) After the fork's answer and its offer to pass it
-  on: "Please do".
+  (The second paragraph is his quotation of the loop's own report.) After the fork's answer it was passed on at his
+  request.
   Ideas log checked: on 16 Nov 2026 he gave taxicab numbers and sums of cubes, and the log's reading of that entry
   has `x³ + y³ = (x + y)(x + ρy)(x + ρ²y)` (item 6). New here: the question of what the family `x³ + y³ = n` is
   for. The fork's answer is recorded under the lead (Leads, "Sums of two cubes, one curve for each `n`").
@@ -2012,10 +1993,10 @@ cone `η·s²` does not pass through the vector `1`, and the lens for that is th
 every unknown to be even, then the halves satisfy the same equation. In step 1 and here the "2" is the prime of
 the descent; in the second check the role of 2 is played by 5.
 
-**The owner's remark, placed.** "1728 is 12³, which is where I think we transition to numbers being the sum of
-two cubes": `1728` is one cube and cannot be split into two (`rat_sum_two_cubes_ne_1728`); the next integer is the
-first to be a sum of two cubes in two ways (`sum_two_cubes_unique_of_lt_1729`). "At some point we run out of sums
-of two cubes and start using sums of three cubes": modulo 9 two cubes miss `3, 4, 5, 6`, three cubes miss only
+**The owner's remark, placed.** He put `1728 = 12³` at a transition to sums of two cubes: `1728` is one cube and
+cannot be split into two (`rat_sum_two_cubes_ne_1728`); the next integer is the first to be a sum of two cubes in
+two ways (`sum_two_cubes_unique_of_lt_1729`). He expected sums of two cubes to give way, further on, to sums of
+three: modulo 9 two cubes miss `3, 4, 5, 6`, three cubes miss only
 `4, 5`, and four cubes miss nothing (`4 = 1 + 1 + 1 + 1`). The three statements are different in kind: the first
 is Fermat's theorem (a curve of rank 0), the second a finite search, the third a congruence.
 
@@ -3116,7 +3097,7 @@ named input; what 3(b)–(e) add is that its analytic consequence at the centre 
 which newforms theta series reach.
 
 **Ingredients found** (a side session's search of our corpus and TauCeti, relayed 27 Nov 2026 at the owner's
-"Pass it on"; none of it is done, all of it is `[hand]` unless a Lean name is given).
+request; none of it is done, all of it is `[hand]` unless a Lean name is given).
 - **(A) The `Newform` gap is one bound, `dim S₂(Γ₀(37)) ≤ 2`.** TauCeti has
   `exists_peterssonOrthonormalBasis_eigenformAwayFromLevel`, `finrank_cuspFormsNewEigenspace_le_one`,
   `cuspFormsNew`, `dimension_level_one`. Ours: S36's `TauTrack/Manin/Bilinear.lean` (`peterssonInnerCosets_eq`),

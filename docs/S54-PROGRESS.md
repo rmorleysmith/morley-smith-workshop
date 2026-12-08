@@ -4,39 +4,33 @@ Plan: `docs/S54-PLAN.md`. Key fact behind it: `docs/S52-PROGRESS.md`, "Key fact:
 
 ## The owner's words
 
-- **27 Nov 2026, to this session** (choosing between S53 and S54): "Whichever will get us further towards pushing
-  into unknown territory, I like the sound of pursuing Dedekinds as it underlies a lot of our constructions."
-- **27 Nov 2026, to this session** (straight after): "Sorry -  I meant Dedekind's work, and I'm not suggesting it
-  isn't classical, but I'm hoping we can reveal more about the results and find links between them and our tori"
+- **27 Nov 2026, to this session** (choosing between S53 and S54), in paraphrase: whichever goes further into
+  unknown territory; he favoured Dedekind's work, since it underlies many of our constructions.
+- **27 Nov 2026, to this session** (straight after), in paraphrase: he meant Dedekind's work as a whole, classical as
+  it is, in the hope of revealing more about its results and of linking them to our tori.
 
-- **27 Nov 2026, to this session** (the choice of strand): "Kronecker limit". Then: "Carry on and finish the limit".
-- **27 Nov 2026, to this session** (after the limit formula was proved): "Please continue with the entire plan until
-  you encounter something which isn't possible in our own machinery. We need to keep to the target, which is to shed
-  more light on Hodge and BSD, so make sure we pursue any lead we find through their relationship with eta quotients,
-  or the tau function as they're constructs which are helping us progress the most with fleshing out the details on a
-  more fundamental level."
+- **27 Nov 2026, to this session** (the choice of strand): "Kronecker limit"; then he asked for it to be finished.
+- **27 Nov 2026, to this session** (after the limit formula was proved): the whole plan is to be carried out until
+  something proves impossible in our own machinery. "We need to keep to the target, which is to shed more light on
+  Hodge and BSD", so every lead is to be pursued through their relationship with eta quotients and the tau
+  function, the constructs that have done most to work out the details at a more fundamental level.
 
-- **27 Nov 2026, in a fork** (relayed to this session on his instruction), three messages:
-  1. "I read you mentioned Catalan numbers earlier, can you tell me where that comes in? I have some other questions
-     as well: You mentioned at level 32 the eta quotient factors into two one-variable theta series, each a triple
-     product. Could you elaborate on that for me please? I'm thinking about the original corpus, and the
-     visualization of the siegel modular form on the poincare disk, I think a cayley construction? It reveals a
-     constantly splitting pattern, which we identified like "knots" or the "roots", and they are the points on the
-     lattice. Following the above, can you detail the factoring and the splitting thus far in the process, in simple
-     language. Do we have the links between the siegel work  and the eta function appropriately filled out?"
-  2. "Ok, we should do that. We want to be bringing the eta machinery up to speed now with the siegel machinery,
-     since we can reason about the objects we are passing in to the siegel modular form in more detail, right? And of
-     course, the space of cusp forms. How does the eta quotient behave in tandem with the eisenstein integers? Or our
-     other 4 curves? I also just remembered something I wanted to mention, could you state the wallis product formula
-     for pi for me please? I'm speculating on how it could tell us more, since by definition of the "nome", we're
-     including it and it's a transcendental number. What can we deduce between that formula and it's relation to the
-     basel problem, and our observations on how square reciprocals behave our space."
-  3. "The nome is a variable yes but I was talking about pi itself, I missed a word, sometimes the thoughts come
-     faster than I can type. This all sounds like really good news, and I think this is what I wanted to get at
-     before, but we didn't have the understanding and architecture behind it yet. Please notify the main thread of
-     how we can continue, since I think the idea is to zoom out another level, but I could be wrong about that. We're
-     looking for a higher level pattern I believe. Make sure to remind the main session to keep referring back to our
-     Hodge and BSD work, and all the adjacent work we have, so we don't miss some obvious connections or ways through"
+- **27 Nov 2026, in a fork** (relayed to this session on his instruction), three messages, in paraphrase:
+  1. He asked where the Catalan numbers mentioned earlier come in, and for more on the statement that at level 32
+     the eta quotient factors into two one-variable theta series, each a triple product (corrected below). He
+     recalled the original corpus's picture of the Siegel modular form on the Poincaré disc, reached by a Cayley
+     construction (the Cayley transform, below), with its constantly splitting pattern, the "knots" or "roots",
+     which are the points of the lattice; and asked for the factoring and the splitting so far in simple language,
+     and whether the links between the Siegel work and the eta function are filled in.
+  2. He agreed, and asked for the eta machinery to be brought up to the level of the Siegel machinery, so that the
+     objects passed into the Siegel modular form, and the space of cusp forms, can be reasoned about in more
+     detail; how the eta quotient behaves with the Eisenstein integers and with our four curves; and for Wallis's
+     product for `π`, since `π` enters through the nome and is transcendental: what it says alongside the Basel
+     problem and our observations on reciprocal squares in our space.
+  3. He meant `π` itself, not the nome. The answers were what he had been reaching for earlier, before the
+     understanding and the architecture were in place. He asked for the main thread to be told how to continue, the
+     idea being, as he saw it, to zoom out one more level to a higher pattern, and to keep referring back to the
+     Hodge and BSD work and the adjacent work, so that obvious connections are not missed.
 
   Corrections given in the fork: the map to the disc is the Cayley *transform*; Gauss's and Jacobi's series are two
   special cases of the one triple product, not each a triple product. Ideas log checked: Catalan's constant
@@ -45,20 +39,18 @@ Plan: `docs/S54-PLAN.md`. Key fact behind it: `docs/S52-PROGRESS.md`, "Key fact:
   product, the question of how the eta quotient sits beside the Siegel machinery and the four curves, and the
   request to zoom out one level.
 
-- **27 Nov 2026, in the same fork** (second relay, on his instruction):
-  4. "Yes, this is perfect. So the eta should link us up to what we're interested in right, which is what is
-     happening at the boundary? We need contour integrals?! Can we see how the boundary changes when we add some
-     "energy" to the bulk?"
-  5. "Pass it on please, I think this is what we want - I'm hoping it will allow us to analyse what torsion's effect
-     on the system is from the boundary, since it might offer a more complete or better approach."
-- **27 Nov 2026, to this session** (replying to the Eisenstein-part / cusp-part map): "Just replying to your message
-  - this is solid, and this is key to the arguments about zeta as well when packaged with the eta quotients"
+- **27 Nov 2026, in the same fork** (second relay, on his instruction), in paraphrase:
+  4. He asked whether eta links us to what we are interested in, what happens at the boundary; whether contour
+     integrals are needed; and how the boundary changes when some "energy" is added to the bulk.
+  5. He asked for this to be passed on, hoping it will let the effect of torsion on the system be analysed from the
+     boundary, which might be a more complete or better approach.
+- **27 Nov 2026, to this session** (replying to the Eisenstein-part / cusp-part map): "this is solid", and key to the
+  arguments about zeta as well, when packaged with the eta quotients.
 
-- **27 Nov 2026, to this session** (on the bulk/boundary figure): "Yes the picture is good! It begs the question
-  though, how does this match up with hecke recursion in our level 11 newform? I would you suggest you plan out the
-  implications here from a high level, I'll review and then we'll see you off to fill in the formalisations - does
-  that sound ok?" The plan is `docs/S55-PLAN.md` (for review, not agreed). The corpus already had the two
-  congruences it rests on (`ElevenFive/`, S35(b)).
+- **27 Nov 2026, to this session** (on the bulk/boundary figure), in paraphrase: the picture is good, and raises the
+  question of how it matches the Hecke recursion of our level-11 newform; he asked for a high-level plan of the
+  implications, for his review before the formalisation. The plan is `docs/S55-PLAN.md` (for review, not agreed).
+  The corpus already had the two congruences it rests on (`ElevenFive/`, S35(b)).
 
   Ideas log checked: "the bulk" was given on 11 Nov 2026 (the Siegel theta series of `E₈ ⊕ E₈` as a way to analyse
   it); the valence formula was set out on 16 Nov; boundaries (AdS) on 12–13 Nov. New here: eta as the boundary

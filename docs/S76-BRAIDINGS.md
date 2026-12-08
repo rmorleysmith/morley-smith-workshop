@@ -333,7 +333,7 @@ invariances as polynomial identities, and `8 ∣ n` from them (§5). The recompu
 calibration; what is ours is the route: the coding identities are the modular data of the braiding
 of `n` semions, and Construction A is its condensation.
 
-**Joined to the theta vector (same day, owner's "Yes, join them").** The module of §1d's theta
+**Joined to the theta vector (same day, at the owner's request).** The module of §1d's theta
 vector of `A(0)` is identified with `n` semions, so the two halves above are one statement: the
 theta vector of `A(0)` is the weight function, and its modular laws are MacWilliams' and Gleason's
 substitutions.
@@ -1219,7 +1219,7 @@ Not done:
 
 ## 1v. `L_{10,1}φ_{10,1} = (2π²/3)φ_{12,1}`, and `χ₁₀` to `χ₁₂` (`HeatTenTwelve`, 7 Dec 2026)
 
-The owner's pick after §1u ("Good pick let's join it up!"). Commit `9513f29`. §1u's theorem applied
+The owner's pick after §1u (to join it up). Commit `9513f29`. §1u's theorem applied
 to the corpus's `φ_{10,1}` (`phiTenForm`, the seed of `χ₁₀`), with the corpus's
 `J^cusp_{12,1} = ℂφ_{12,1}` (`jacobi_twelve_one_eq`) fixing the image.
 

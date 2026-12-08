@@ -7,10 +7,9 @@ Read first, every iteration: `docs/S52-PROGRESS.md` (the owner's words, the step
 construction sheets). Read once: `docs/S51-PACKAGE.md` (§10 has the proposal; the three tiers), the step-1 entry of
 `docs/S52-PROGRESS.md` (the pattern of an entry), `tau-track/TauTrack/S52/Rank11.lean` (the pattern of a proof).
 
-Status: **on the owner's word** (27 Nov 2026): "Yes - please continue … let's push into the unknown now to see where
-our constructions can take us, but take care not to spend a long time running scripts here, since we'd like to reach
-some kind of conclusion with our current reach, before opening the repo to the community"; and, relayed: "instruct the
-main session to please continue onwards, using a loop if not requiring input from me".
+Status: **on the owner's word** (27 Nov 2026): "let's push into the unknown now to see where our constructions can
+take us", without long script runs, since a conclusion within present reach is wanted before the repository is
+opened to the community; and, relayed: the main session is to continue, as a loop where his input is not needed.
 
 ## Idea in one paragraph
 

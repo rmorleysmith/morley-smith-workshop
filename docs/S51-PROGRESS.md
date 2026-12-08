@@ -1,8 +1,7 @@
 # S51 progress: two rank ladders (points and cycles), with the eta quotient at every prime level
 
-Brief: `docs/RALPH-S51.md`. Plan: `docs/S51-PLAN.md`. Launched 26 Nov 2026 on the owner's word ("So with BSD we'd be
-looking at pushing to a higher rank … For Hodge, I believe the goal is the same … Include the Eta Quotient too …
-making sure not to leave any implications un-pursued"; "Launch it, let's do it").
+Brief: `docs/RALPH-S51.md`. Plan: `docs/S51-PLAN.md`. Launched 26 Nov 2026 on the owner's word (higher rank for
+BSD, the same goal for Hodge, the eta quotient included, and no implication left unpursued).
 
 **Grading tags.** `[Lean]` proved in Lean, no `sorry`; `[script]` asserted by a script that has been run;
 `[source, P]` the paper's own text was read, `[source, S]` a later source states it; `[memory]` not yet checked;

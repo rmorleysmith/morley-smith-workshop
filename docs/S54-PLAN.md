@@ -1,15 +1,15 @@
 # S54 plan: one ladder, from eta to the curves at the CM levels
 
-Proposed 27 Nov 2026 by the main session, at the owner's request (relayed from a side session: "Instruct them to
-plan the next step and present it to me"). S53 (`docs/S53-PLAN.md`) is also proposed and not started.
+Proposed 27 Nov 2026 by the main session, at the owner's request (relayed from a side session: the next step was to
+be planned and presented to him). S53 (`docs/S53-PLAN.md`) is also proposed and not started.
 
-**Agreed 27 Nov 2026: S54 runs before S53.** The owner's words: "Whichever will get us further towards pushing into
-unknown territory, I like the sound of pursuing Dedekinds as it underlies a lot of our constructions." The stage 4
+**Agreed 27 Nov 2026: S54 runs before S53.** The owner chose whichever would go further into unknown territory, and
+favoured Dedekind's work, since it underlies many of our constructions. The stage 4
 wall is to be attempted (`attempt the walls`, 26 Nov 2026). The work runs step by step in the main session, and
 each commit is pushed.
 
-Then, the same day: "Sorry - I meant Dedekind's work, and I'm not suggesting it isn't classical, but I'm hoping we can
-reveal more about the results and find links between them and our tori". So the plan now runs on Dedekind's work as a
+Then, the same day, he made clear that he meant Dedekind's work as a whole, classical as it is, in the hope of
+revealing more about its results and of linking them to our tori. So the plan now runs on Dedekind's work as a
 whole: eta, zeta, ideals and their classes, and the sums named after him. Each piece is read on the flat tori
 `ℂ/Λ` of the corpus. Strands T, K and R below were added for this. The CM stages 1–6 stay as strand C.
 
