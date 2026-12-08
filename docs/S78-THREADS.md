@@ -8,7 +8,7 @@ to the S73 session with the owner's words.
 
 | Lane | Folder | Result | Commit | STRUCTURES |
 |---|---|---|---|---|
-| A, Fontaine–Laffaille rank two | `FontaineLaffaille/{PeriodCris, PeriodRankOne, RankTwo, RankTwoGalois}`, then `{RankTwoNonsplit…, RankTwoInertia, PeriodFrob, RankTwoBridge}`, then `{…, FlagDevissage, TateComparison}` | the truncated crystalline period `O/p`, `ϖ = p^{1/p}`; `#Hom(M, A) = p²` for the rank-two extensions (wild period: `p`); `T*` exact; FLSplit's splitting made Galois-equivariant | `dd04cdc`, `4f894ee`, `8fd7380`, `1d57cf9`, `b1a72ac`, below | 1.148, 1.150, 1.155, 1.158, 1.174 |
+| A, Fontaine–Laffaille rank two | `FontaineLaffaille/{PeriodCris, PeriodRankOne, RankTwo, RankTwoGalois}`, then `{RankTwoNonsplit…, RankTwoInertia, PeriodFrob, RankTwoBridge}`, then `{…, FlagDevissage, TateComparison}`, then `{OmegaTwo, TateModel, FlagExtension, SerreTateSheet}` | the truncated crystalline period `O/p`, `ϖ = p^{1/p}`; `#Hom(M, A) = p²` for the rank-two extensions (wild period: `p`); `T*` exact; FLSplit's splitting made Galois-equivariant; Serre's `ω₂`; `E_q[p] ≅ T*(M)` over `ℚ̄_p` | `dd04cdc`, `4f894ee`, `8fd7380`, `1d57cf9`, `b1a72ac`, `9085c0c`, below | 1.148, 1.150, 1.155, 1.158, 1.174, 1.179 |
 | B, Jacobi ↔ plus space | `ShimuraKohnen/{HeckePlus, ShimuraPlus, CohenEisenstein}`, then `{…, LiftUnfold, LiftDominate, HalfBessel}`, then `{VIntegral, LiftFourier, LiftCusp, LiftWitness, LiftHecke}` | Kohnen's `T(p²)` = Jacobi `T(p)`, the plus space Hecke-stable; the Shimura lift on coefficients, `c(tn²) = c(t)λ(n)` with `λ` a Hecke eigensystem of weight `2k − 2`; Cohen's numbers lift to `σ_{2k−3}`; the `D = −4` theta lift is a cusp form of weight `2λ` with Kohnen's coefficients, Hecke-equivariant; `φ₁₀,₁ ↦ −4096·ΔE₆` | `eb534a8`, `6a8e7fb`, `7e82e1b`, `486a38a`, `ae7310e`, `1c0d33b`, `9744ad5`, `0223497`, below | 1.147, 1.151, 1.160, 1.162, 1.164, 1.168, 1.172, 1.176, 1.178 |
 | C, Hodge `ρ`-twin | `HodgeRho/{EisensteinCM, EtaleRho, TateRho, FrobeniusRho, EisensteinHom}`, then `{MixedRho, CrossTerm, CrossEdge, GaussEnd, PsiCross, PsiCrossLocal, PsiCrossHecke, …}`, `{PairWeight, AlphaBeta, FourfoldEdge, FourfoldTate}`, `{AlphaBetaLocal, FourfoldEuler, FourfoldClasses}` | Hodge = Tate for `E_ρ × E_ρ` with the genuine Galois action (rank 3 over `ℚ`, 4 over `ℚ(√−3)`); the double pole of `L(H²(E_i × E_ρ))` unconditional; Tate in `L`-function form for `H⁴(E_i² × E_ρ²)` (orders 11 and 18), which is `Λ⁴H¹` as an Euler product, with Artin formalism and a Galois model whose ranks equal the pole orders | `1f19e7c`, `eb534a8`, `bf07659`, `e15bc00`, `0cef01e`, `4621e3d`, `8c6da7b`, below | 1.145, 1.152, 1.157, 1.163, 1.166, 1.169, 1.175 |
 | D, BSD rank one | `BSDLadder/{Newform37Shells, Newform37, Rank37Integrals, Rank37Derivative, Rank37Clause}` | `newform37 : Newform 37 2` from theta series; `L′(f, 1) ≠ 0` by an exact series bound; analytic rank 1; BSD's rank clause for 37a1 given `Traces37` | `4255971` | 1.149 |
@@ -58,9 +58,11 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   Kummer class of `1 + pk`, `c = −k` (1.155); then dévissage in length two (`#T*(E) = p²`, `T*` exact in either order
   of the jumps), the rank-two classification, and the Kummer map with kernel `pℤ` (1.158). Then (1.174): dévissage in every length for modules with a rank-one flag
   (`#T*(E) = #E = p^n`, `T*` exact), and the comparison `Φ` proved for Tate curves with `p | v(q)`: `E_q[p] ≅ T*(M)` with
-  class the Kummer class of `q` (Serre 1987, §2.4), fed to the bridge. Open: `Φ` for good ordinary reduction
-  (Serre–Tate) and for crystalline lattices of `ρ_f`; the irreducible `ω₂` object; `E_q[p] = (K̄ˣ/q^ℤ)[p]` in Lean; the
-  local group at `v` as `G_{ℚ_p}`; `H¹` as a group; the case `a = b`, `u = u′`.
+  class the Kummer class of `q` (Serre 1987, §2.4), fed to the bridge. Then (1.179): Serre's `ω₂` object with
+  `#T*(M(u)) = p²` and inertia of exact order `p² − 1`; Tate's uniformization over `ℚ̄_p`, so `E_q[p] ≅ T*(M)` on the
+  curve, and `ResSplit ↔ p | k`; flagged objects closed under extensions; a Serre–Tate construction sheet. Open:
+  supersingular `E[p] ≅ T*(M(u))` through the formal group; Serre–Tate for ordinary reduction; crystalline lattices of
+  `ρ_f`; the local group at `v` as `G_{ℚ_p}`; `H¹` as a group.
 - B: the owner chose the Shimura correspondence proper (8 Dec); route Niwa–Shintani for `A₁ ⊕ U`. Done (1.151):
   `N = tf²` uniquely, eigenvectors = ray-multiplicative functions, the kernel modular in `z` and absolutely
   convergent, the Eisenstein line lifted to `M_{2k−2}`. Then (1.160): the `τ`-side by Poisson (Borcherds 5.2), locally

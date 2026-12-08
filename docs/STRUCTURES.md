@@ -5828,3 +5828,43 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: one coefficient `c(4) = −2` of a half-integral weight form fixes the whole weight-18
   eigenform, and through Eichler–Zagier and Maass the Siegel eigenvalues of `χ₁₀`. The Saito–Kurokawa chain
   `χ₁₀ ← φ₁₀,₁ → h → ΔE₆` is now closed in Lean from both ends.
+
+### 1.179 Serre's `ω₂` as a Fontaine–Laffaille object: `#T*(M(u)) = p²` with inertia of exact order `p² − 1`; Tate's uniformization over `ℚ̄_p`, so `E_q[p] ≅ T*(M)` on the curve itself; flagged objects closed under extensions (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/FontaineLaffaille/{OmegaTwo, TateModel,
+  FlagExtension}.lean` and the construction sheet `SerreTateSheet.lean` (header only), on 1.174. Main names:
+  `ssModule`, `homSsEquiv`, `ss_hom_rankOne_eq_zero`, `ss_sol_of_root`, `exists_root_of_ss_sol`,
+  `exists_root_near_ss`, **`nat_card_hom_ss_cris`**, `omegaTwo`, **`ss_cris_inertia`**, `ss_cris_inertia_snd`,
+  **`omegaTwo_pow_succ`**, **`exists_inertia_ss_primitive`**; `algClToCp`, `tateAlgClHom`, `tateAlgClHom_surjective`,
+  `tateAlgClHom_galUnits`, **`tateAlgClEquiv`**, **`tateTorsEquiv`**, **`exists_tate_comparison_curve`**,
+  `tateTorsEquivOfComplete`, `curveCoord_bijective`, `tateField`, **`exists_tate_comparison_tateField`**,
+  **`resSplit_iff_of_tateComparison`**; `subObj`, `pullbackSub`, `IsStrictExact.isStrictExact_pullback`,
+  **`HasRankOneFlag.of_isStrictExact`**, `IsStrictExact.exists_comp_eq_of_flag_ends`,
+  `HasRankOneFlag.nat_card_hom_cris_of_isStrictExact`. 104 theorems, `#print axioms` rechecked by the main session.
+- **Statement.**
+  - *`ω₂`.* `M(u) = We₀ ⊕ We₁`, `Fil¹ = We₁`, `φ₀e₀ = e₁`, `φ₁e₁ = ue₀`, `u ≠ 0`, has no rank-one sub-object, and
+    its morphisms to the truncated crystalline period `O/p` of 1.148 are the roots of `X^{p²} + cpX` (`c` a
+    Teichmüller lift of `u`): every root gives one, every one comes from a root (nonzero roots have valuation
+    `1/(p² − 1)`, then Hensel for `X^{p²−1} − 1`), and the `p²` roots stay distinct mod `p`. So `#T*(M(u)) = p²`.
+    Inertia acts on `f(e₀)` by `ω₂(σ) = σ(π₂)/π₂`, `π₂^{p²−1} = −p` (TauCeti's Kummer character), on `f(e₁)` by
+    `ω₂^p`; `ω₂^{p+1} = ω`, and some `σ ∈ I` acts by a primitive `(p² − 1)`-th root of unity.
+  - *Tate over `ℚ̄_p`.* TauCeti's uniformization over complete fields, glued over the complete subfields
+    `ℚ_p(x) ⊆ ℚ̄_p` and mapped into `ℂ_p`: `ℚ̄_pˣ/q^ℤ ≃ E_q(ℚ̄_p)`, Galois-equivariant; hence
+    `(ℚ̄_pˣ/q^ℤ)[p] ≃ E_q(ℚ̄_p)[p]`, and for `p | v(q)` the comparison `T*(M(1, 1, 1, −k)) ≃ E_q(ℚ̄_p)[p]` with
+    `σ` acting by `Point.map σ` on the curve's own points. The same over the splitting field `ℚ_p(μ_p, q^{1/p})` of
+    `X^p − q`, with `σ` restricted. `ResSplit σ ↔ p | k` (peu ramifié iff `q` is a `p`-th power up to units).
+  - *Extensions.* Sub-objects of FL modules are `φ`-stable submodules with the induced filtration; the pullback of a
+    sub-object along `π` sits in strict exact sequences on both sides; if `A` and `B` have rank-one flags of lengths
+    `m`, `l` and `0 → A → E → B → 0` is strict exact, `E` has one of length `m + l` and `#T*(E) = p^{m+l}`.
+- **Not in Lean.** Serre–Tate (good ordinary reduction): sheet only; the comparison of `M(u)` with a supersingular
+  curve's `E[p]`; abelianness of the FL category and full faithfulness of `T*`. `[DecidableEq]` instances on
+  `ℚ̄_p`, `ℂ_p` and `tateField` are carried as hypotheses (from TauCeti's point API; satisfiable classically).
+- **Classical link.** Serre (1972) §1: fundamental characters of level 2, `ω₂` on a supersingular `E[p]`; Tate
+  (1959), Silverman *Advanced Topics* V: `E_q(K̄) ≅ K̄ˣ/q^ℤ`; Serre (1987) §2.4: peu and très ramifié; Fontaine and
+  Laffaille (1982): sub-objects and extensions `[memory]`. Our links: `ω₂` counted on 1.148's truncated period by
+  a degree-`p²` root count; the uniformization descended from complete subfields to `ℚ̄_p`. No novelty is claimed.
+- **Open.** Supersingular `E[p] ≅ T*(M(u))` through the formal group (`[p](T)` of height 2, Newton polygon slope
+  `1/(p² − 1)`), first for `E_i` at `p ≡ 3 (mod 4)`; Serre–Tate for good ordinary reduction (connected–étale sequence
+  from `kerReduction`, the unit root); Frobenius on `M(u)`.
+- **Could parallel.** Fibre: the roots of `X^{p²} + cpX` and those of `[p](T)` for a height-2 formal group have the
+  same Newton polygon, one slope `1/(p² − 1)`; the FL object is the Newton polygon's linear model.
