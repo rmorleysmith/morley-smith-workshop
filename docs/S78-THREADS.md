@@ -223,3 +223,6 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   **Gauss's `r₃(n) = 12(H(4n) − 2H(n))` holds for every `n` with no named input** (`LegendreThreeSquares.gauss`).
   Route B complete. Checked: build, 17 declarations in `LegendreThreeSquares`, standard axioms; `r3` counts `ℤ³`
   points of norm `n`, `H` is TauCeti's (`H(0) = −1/12`, so `n = 0` holds too).
+  Then (`9ac0da5`, in 1.219): `GaussCorollaries` — Legendre in full (`r₃(n) ≠ 0 ⟺ n ≠ 4^a(8b + 7)`), Gauss's Eureka
+  theorem (every `n` a sum of three triangular numbers), and `Σ_{i+j=n} r₁(i)(H(4j) − 2H(j)) = (2/3)(σ(n) − 4σ(n/4))`
+  from `θ·θ³ = θ⁴`. Checked: build, 9 declarations, standard axioms. S73-PLAN §24 options A–D put to the owner.
