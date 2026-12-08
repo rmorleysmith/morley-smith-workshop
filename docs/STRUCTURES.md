@@ -6806,3 +6806,20 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   give the Brandt matrices (Hecke side), the mass formula (Eisenstein side) and, through `2Q − tr²`, the
   embeddings (CM side). At 37 the vanishing of the `37a1` part is an isomorphism of orders, `R₂ ≅ R₃`, the
   definite shadow of the sign `−1` in 37a1's functional equation.
+
+### 1.199 `θ³ = ∑ r₃(n)qⁿ` as an identity of lattice series: S73's shells are the fibres of S54's `φ³`, and Jacobi's four squares reads `φ·∑ r₃(n)qⁿ = 1 + 8S(q) − 32S(q⁴)` (8 Dec 2026)
+
+- **Status.** Proved in Lean, with standard axioms (`S73/ThetaCube.lean`; S73-PLAN §22.6). No
+  named inputs.
+- **Statements.**
+  - `phi_pow_three_ser`: `φ³` is the lattice series of `a² + b² + c²` on `(ℤ × ℤ) × ℤ`.
+  - `coeff_phi_pow_three`: `coeff n (φ³) = r₃(n)`, with `r₃` S73's shell count
+    (`LatticeShells.r3`). In series form, `phi_pow_three`: `φ³ = ∑ r₃(n)Xⁿ`.
+  - `phi_mul_r3`: `φ·∑ r₃(n)Xⁿ = 1 + 8S(X) − 32S(X⁴)`, `S = ∑ σ(n)Xⁿ`.
+- **Classical link.** Jacobi (1829), four squares. The convolution `r₄ = r₁ ⋆ r₃` is the product
+  of theta series. The links of ours that reached it: S54's `ser_mul` (lattice series multiply as
+  products of index sets), S56's `phi_pow_four`, and S73's shells.
+- **Could parallel.** `φ` is a unit in `ℤ⟦X⟧`, so `phi_mul_r3` determines `r₃`. Gauss for every
+  `n` is then equivalent to `φ·∑ G(n)Xⁿ = 1 + 8S(X) − 32S(X⁴)`, which is route A of S73-PLAN
+  §22.5. It also joins the two theta languages of the corpus: S54/S56's lattice series and
+  S73's shells and Epstein zeta (1.110, 1.193).

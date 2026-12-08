@@ -5495,6 +5495,29 @@ Jacobi's four squares is in Lean as `S56/Ladder32Eta.phi_pow_four`.
   - Eichler, *Zur Zahlentheorie der Quaternionen-Algebren* (1955);
   - Voight, *Quaternion Algebras*, ch. 11 (the Hurwitz order) and ch. 30 (optimal embeddings).
 
+**How much of B lane D's `GrossZagier/Embeddings.lean` covers** (commit `624eb3c`, STRUCTURES
+1.198, read 8 Dec 2026).
+- What it proves. `ncard_embSet_eq` counts the roots of `X² − DX + (D² − D)/4` in an order of
+  `ℍ[ℚ, c₁, 0, c₃]` whose basis contains `1`. These roots are the embeddings of
+  `O_D = ℤ[(D + √D)/2]`. The count is by Gross's ternary form `2Q − tr²` on the order modulo `ℤ`.
+- The Hurwitz order. Take `c₁ = c₃ = −1` and the basis `1, i, j, ζ = (1 + i + j + k)/2`. Then
+  `tr = 2x₀ + x₃`, and `Q = 2·nrd = 2(x₀² + x₁² + x₂²) + 2x₃(x₀ + x₁ + x₂) + 2x₃²` is even.
+  The form is `2Q − tr² = (2x₁ + x₃)² + (2x₂ + x₃)² + x₃²`, with matrix
+  `S = !![4, 0, 2; 0, 4, 2; 2, 2, 3]`.
+- From the form to `r₃`. `(x₁, x₂, x₃) ↦ (2x₁ + x₃, 2x₂ + x₃, x₃)` is a bijection onto the
+  vectors of `ℤ³` whose coordinates share one parity.
+  - For `|D| = 4n` they are all even, since three odd squares sum to `3 (mod 8)`.
+  - For `|D| = n ≡ 3 (mod 8)` they are all odd, and every representation of such `n` is all odd.
+  - So in both of Gauss's squarefree classes, `#embSet = r₃(n)`.
+- Optimality. When `D` is fundamental, `O_D` is maximal, so every embedding is optimal.
+- Coverage. This is **all of B1**, given three short pieces:
+  - the Hurwitz basis identities, by `ext; simp; ring` as in `Orders37`;
+  - the parity bijection;
+  - the parity count.
+- Not covered: B2–B5, the `Pic(O_D)` action, freeness and the orbit count at `2`. The same action is
+  S79 H2's missing piece (Pic on Heegner forms) and lane D's open `h(D)` identification. If B is
+  chosen, main will coordinate one generic construction.
+
 **Route A: θ-invertibility and class number relations.**
 - A1. `coeff n (phi³) = r₃(n)` (bridge from `LatticeShells` to the q-series).
 - A2. `θ` is a unit in `ℤ⟦q⟧`, so Gauss for every `n` ⟺ `∑_t G(n − t²) = r₄(n) = 8σ(n) − 32σ(n/4)`.
@@ -5514,4 +5537,16 @@ Jacobi's four squares is in Lean as `S56/Ladder32Eta.phi_pow_four`.
 even `k ≥ 4`; `k = 2` needs the non-holomorphic completion or Siegel's theorem for the one-class
 genus of `x² + y² + z²`.
 
-**Next.** The owner's choice of route for the core.
+### 22.6 The bridge `coeff n (φ³) = r₃(n)` (route-neutral prep)
+
+File `S73/ThetaCube.lean`, STRUCTURES 1.199. No named inputs.
+- `phi_pow_three_ser`: S54's `ser_mul`, applied twice, makes `φ³` the lattice series of
+  `a² + b² + c²` on `(ℤ × ℤ) × ℤ`.
+- `coeff_phi_pow_three`: its fibres are S73's shells under `k ↦ ((k₀, k₁), k₂)`, so
+  `coeff n (φ³) = r₃(n)`. In series form, `phi_pow_three`: `φ³ = ∑ r₃(n)Xⁿ`.
+- `phi_mul_r3`: with S56's `phi_pow_four`, `φ·∑ r₃(n)Xⁿ = 1 + 8S(X) − 32S(X⁴)`.
+
+This is A1 of route A, and the step before A2. B can use it to read Eichler's count as a q-series.
+
+**Next.** The owner's choice of route for the core (main is relaying it). Until then, only
+route-neutral prep.

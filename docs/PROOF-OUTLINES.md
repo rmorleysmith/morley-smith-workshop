@@ -9029,6 +9029,14 @@ STRUCTURES 1.146.
 3. With `r3_eight_mul_add_seven` this gives `gauss_of_mod_eight_seven`. With `H = 0` on the classes
    `1, 2 (mod 4)` it gives `gauss_of_squarefree_classical`.
 
+**Bridge** (`S73/ThetaCube`, §22.6).
+1. `phi_pow_three_ser`: `pow_three'`, then `ser_mul` for `φ·φ` and again for `(φ·φ)·φ`. Finite
+   fibres come from `finFib_sq` and `finFib_prod`; nonnegativity from `sq_nonneg'`.
+2. `coeff_phi_pow_three`: the fibre `{a² + b² + c² = n}` is the image of `shell n` under the
+   injective `k ↦ ((k₀, k₁), k₂)`. Membership uses `normSq_cast` (`Fin.sum_univ_three`,
+   `sq_abs`). Then `finsum_mem_coe_finset`, `sum_const`, `card_image_of_injective`.
+3. `phi_mul_r3`: `φ·φ³ = φ⁴` (`pow_succ'`) and `S56.phi_pow_four`.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
