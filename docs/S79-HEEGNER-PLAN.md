@@ -233,3 +233,8 @@ weight `3/2` item left open in S57.
   parameter `τ` with its three properties as hypotheses, the witness lemma from lane A's `det_galRep`. Lane A
   provides the `TorsionCoeff` form of `ρ̄_p` onto for 11a1 and 37a1, and the restriction-to-`G_{K(E[p])}` injectivity
   (Sah + inflation–restriction) for C5.
+- **8 Dec 2026, lane A: the K1 interface (STRUCTURES 1.206).** `ρ̄_p` onto in lane E's `RhoBarSurjective` form for
+  11a1 (odd `p ≠ 5`) and 37a1 (odd `p`), and not onto for 11a1 at 5; onto over `K = ℚ(√d)` when `d` has odd
+  valuation at a prime `q ≠ p`, with the instances `(ℚ(√−7), 3)` and `(ℚ(√−2), 7)` for 11a1. So K1's hypothesis
+  (h2) is discharged for the planned cases. Next for lane A: C5's injectivity of restriction to `G_{K(E[p])}` and
+  the complex-conjugation witness, to statements lane E fixes.

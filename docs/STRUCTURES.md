@@ -7128,3 +7128,43 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   to zero against a non-unramified one. The same structure is the local step of every Euler-system bound (Heegner
   points, Kato's elements, Kolyvagin systems in Mazur–Rubin's sense), and in the corpus's language a quadratic
   space with an orthogonal involution: S49's parity and the null-cone configuration.
+
+### 1.206 Large image in Kolyvagin's form: `ρ̄_p` onto in TauCeti's `TorsionCoeff` coefficients for 11a1 (odd `p ≠ 5`) and 37a1 (odd `p`), not onto for 11a1 at `p = 5`; onto over `ℚ(√d)` whenever `d` has odd valuation at some prime `q ≠ p`, so over `ℚ(√−7)` at 3 and `ℚ(√−2)` at 7 (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (37 declarations rechecked by the main session). S79 stages K2/K1 interface.
+  - Files: `TauTrack/LargeImage/{TorsionCoeffBridge, QuadraticImage}.lean`.
+  - Main names: `sepTorsEquiv`, `sepTorsEquiv_smul`, **`torsionCoeff_surjective`**,
+    `galRep_surjective_of_torsionCoeff`, **`torsionCoeff_surjective_11a1`**, **`torsionCoeff_surjective_37a1`**,
+    `point11Five`, **`galRep_not_surjective_11a1_five`**, `not_torsionCoeff_surjective_11a1_five`,
+    `exists_transvection_sq`, `galRep_stabilizer_surjective`, **`torsionCoeff_surjective_quadratic`**,
+    `torsionCoeff_surjective_11a1_three_quadratic`, `torsionCoeff_surjective_11a1_seven_quadratic`.
+  - No named inputs. The conclusions are lane E's `RhoBarSurjective` (1.205) for `W/ℚ` and for `W/K`, checked to
+    elaborate against `Kolyvagin/RhoBar` with no restating.
+- **Statement.**
+  - *The bridge.* `E(ℚˢ)[p] ≃ E(ℚ̄)[p]` (injective, `p²` points on both sides), equivariant along TauCeti's
+    `absoluteGaloisGroupRestrictEquiv`; so 1.203's `galRep` onto is equivalent to "every additive automorphism of
+    `W.TorsionCoeff p` is some `σ ∈ G_ℚ`". Instances: 11a1 at odd `p ≠ 5`, 37a1 at odd `p`.
+  - *Sharpness at 5.* The corpus's rational point `(5, 5)` of `ElevenFive` lies in `E(ℚ̄)[5]`, nonzero and fixed by
+    Galois; `−1` would have to fix it, so `ρ̄₅(11a1)` is not onto, in both forms.
+  - *Over a quadratic field.* If `ρ̄_p` is onto, `p` odd, `α² = d ≠ 0`, and `v_q(d)` is odd at a prime `q ≠ p`, then the
+    stabilizer of `α` maps onto `GL(E[p])`. Every `σ` sends `α ↦ ±α`, so `σ²` fixes `α`; squares of transvections are
+    transvections with no stable line (`exists_transvection_sq`); inertia at `q` moves `√d` (1.203's
+    `exists_inertia_move` with exponent 2) and fixes `μ_p` (`q ≠ p`), so `ω` stays onto on the stabilizer; then
+    1.203's `eq_top_of_transvection`. Transported through TauCeti's `galoisSubgroupEquiv`,
+    `separableClosureAlgEquiv` and `torsionCoeffBaseChange`, this is `RhoBarSurjective (W⁄K) p` for `K = ℚ(β)`,
+    `β² = d`. Instances for 11a1: `(K, p) = (ℚ(√−7), 3)` with `q = 7`, and `(ℚ(√−2), 7)` with `q = 2`.
+- **Not in Lean.** The quadratic fields not covered: `ℚ(i)`, `ℚ(√p)`, `ℚ(√−p)` (no prime `q ≠ p` with odd
+  valuation); the cyclotomic-subfield argument would cover all `K ≠ ℚ(√p*)`.
+- **Classical link.** Serre (1972) §5 `[memory]`: surjectivity survives restriction to a quadratic field not
+  inside `ℚ(μ_p)`; the reducibility of `E[5]` for 11a1 from its rational 5-torsion (Mazur's isogeny classification
+  at 11) `[memory]`.
+
+  Our links reaching classical results: "`K ⊄ ℚ(μ_p)`" read through ramification, with our wild/tame
+  `exists_inertia_move` in place of the Galois theory of `ℚ(μ_p)`; squares of transvections in place of the
+  commutator subgroup `SL₂(𝔽_p)`; TauCeti's separable-closure identifications for the transport. No novelty is
+  claimed.
+- **Open.** The excluded quadratic fields; the Kolyvagin pieces assigned to lane A next (Sah's lemma with
+  inflation–restriction for C5, the complex-conjugation witness).
+- **Could parallel.** Fibre: a ramified prime of `K` away from `p` keeps both the transvection and the determinant;
+  the same argument gives large image over any extension of exponent 2 ramified away from `p`, which is where the
+  Kolyvagin fields `K(n)` live.
