@@ -6044,3 +6044,35 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `p` through the Cartier operator (needing bounds and a congruence), and in the formal group through Hecke's
   recursion as a functional equation (needing nothing more). The second is the Eichler integral of 1.173 as a
   formal logarithm.
+
+### 1.185 Supersingular `E[p] ≅ T*(M(ū))` through the formal group, for `E_i` at every `p ≡ 3 (mod 4)`; in ordinary reduction `Ê[p]` embeds in `T*(M₁(−ā⁻¹))` as `ω ⊗ unr(ā⁻¹)` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/FontaineLaffaille/{SupersingularFormal,
+  SupersingularCurve, OrdinaryFormal}.lean`, on 1.179. Main names: `exists_pSeries_eq`, **`norm_tParam_of_torsion`**,
+  `exists_formalPointHom_eq_of_torsion`, `exists_xi_near`, **`exists_ss_comparison`**,
+  `exists_inertia_torsion_order`, `isSupersingular_curveX3SubX_zmod`, **`exists_ss_comparison_curveX3SubX`**,
+  **`exists_inertia_torsion_order_curveX3SubX`**; `exists_pSeries_eq_ord`, `norm_tParam_of_torsion_ord_algCl`,
+  `exists_beta_near`, `conn_add_algCl`, `ordConn`, **`exists_ord_comparison`**, `ordConn_inertia`,
+  **`ordConn_arithFrob`**, `isOrdinary_curveX3AddX_five`. 100 theorems, `#print axioms` rechecked by the main session.
+- **Statement.**
+  - *Supersingular.* For `E/ℤ_p` with supersingular reduction, every nonzero `p`-torsion point is a formal point with
+    `‖t‖^{p²−1} = ‖p‖` and `a·t^{p²−1} ≡ −p` (`a` the `T^{p²}` coefficient of `[p]`), and lies within `‖α‖` of a
+    root of `X^{p²} + cpX`. So `E[p] = Ê[p]` and there is an additive bijection `T*(M(ū)) ≃ E[p](ℚ̄_p)`, `ū = ā⁻¹`,
+    commuting with all of `G_{ℚ_p}`; some inertia element acts with exact order `p² − 1` (Serre's `ω₂`). For
+    `E_i : y² = x³ − x` at every `p ≡ 3 (mod 4)` (`a_p = 0` by the character sum, Deuring).
+  - *Ordinary.* `[p] = pT + pT²A + aT^p + T^{p+1}B` with `p ∤ a`; connected `p`-torsion has `‖t‖^{p−1} = ‖p‖`
+    and lies near `πβ` (`π^{p−1} = −p`, `β^{p−1} ≡ a⁻¹`); it forms a subgroup `Ê[p]` that embeds, Galois-equivariantly,
+    in `T*(M₁(−ā⁻¹))` on the wild period, so `#Ê[p] ≤ p`; inertia acts by `ω`, arithmetic Frobenius lifts by
+    `ā⁻¹`. Witness: `y² = x³ + x` at 5 (`a₅ = 2`).
+- **Not in Lean.** `ū = −1` for `E_i` (`[p] = −Frob²` when `a_p = 0`); `#Ê[p] = p`; the étale quotient
+  `E[p]/Ê[p]` (unramified, Frobenius by the unit root); `ā = ā_p`, i.e. the `T^p` coefficient of `[p]` is the Hasse
+  invariant; Frobenius on `M(u)`; the Serre–Tate extension class.
+- **Classical link.** Serre (1972) Prop. 12 and §1.11: `ω₂` in supersingular reduction, `ω` on the connected part in
+  ordinary reduction; Lubin and Tate (1966): the Newton polygon of `[p]`; Fontaine and Laffaille (1982); Deuring
+  (1941) `[memory]`. Our links: 1.179's `ω₂` object and nearest-root comparison; 1.148's wild period for the rank-one
+  part. No novelty is claimed.
+- **Open.** As in "Not in Lean". Lane E's `CartierHasse` (`a_p ≡ [T^{p−1}]` of the invariant differential) and
+  lane D's `FormalEichlerShimura` (Frobenius on formal points, `π² − a_pπ + p = 0`) are the natural bridges for
+  `ā = ā_p` and `ū = −1`.
+- **Could parallel.** Fibre: the slope of the Newton polygon of `[p]`, `1/(p − 1)` or `1/(p² − 1)`, is the level of
+  the fundamental character, the same number that 1.179's FL objects carry as the degree of their root equation.
