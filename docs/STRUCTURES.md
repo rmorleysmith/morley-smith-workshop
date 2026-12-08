@@ -6587,3 +6587,58 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   whole fourfold, `H⁴` included, by products. The `ℚ(√3)` class is a product of two divisors, neither defined over
   `ℚ(√3)`, whose characters cancel. On Weil-type fourfolds (S44's `y² = x·h(x²)`) the exceptional Weil classes are
   not products of divisors at all; the twisted product here is the nearest shape among products.
+
+### 1.195 The fourth coefficient of `Φ*(ΔE₆)` unconditionally: `∫₀¹ (Φ*f)₀(u + iv)e(−u) du = 2⁹·8!/π⁹·L(ΔE₆ ⊗ χ₋₄, 9)·e^{−2πv}`; Kohnen–Zagier at `D = −4` from holomorphy alone (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (110 declarations rechecked by the main session; `sixteenForm`,
+  `sixteenForm_eq` use none, `discrim_sixteenForm` only `propext`).
+  - Files: `TauTrack/ShimuraKohnen/{AdjointFourier, AdjointUnfold, AdjointRay, AdjointValue, PoincareFour}.lean`.
+  - Main names: `adjFourier_eq`, `orbitDEquiv`, `integral_fdo_sixteen_eq`, `twistF_fricke`,
+    `analyticOnNhd_rayF`, `rayF_eq_rayF_I`, `rayF_eq`, `gaussSum_chiNeg4`, `sum_chiM4_deltaE6`,
+    **`adjFourier_deltaE6`**, `coeff_four_of_adjoint`, **`kohnenZagierMinusFour_of_holomorphic`**,
+    `jacobi_unfold_constant`.
+  - One named input remains, (H) of 1.187: a plus cusp form `G ∈ S⁺_{19/2}` whose two theta components are
+    `adjMu 9 0 ΔE₆` and `adjMu 9 1 ΔE₆`. It is true classically (Kohnen 1985: the adjoint of the Shintani lift
+    lands in the plus space) and does not contain the conclusion, which is a statement about `c_h(4)²/⟨h, h⟩`
+    for the fixed generator `h`. The coefficient input (D) of 1.187 is now a theorem.
+- **Statement.**
+  - *(d1) The `u`-integral.* Fubini on `[0, 1] × 𝒟` with the majorant `kerCv`, then orthogonality of the
+    characters: the first Fourier coefficient of `(Φ*f)₀` at height `v` is `√v` times a `𝒟`-integral of the
+    kernel summed over forms of discriminant 16.
+  - *(d2) Unfolding.* `PSL₂(ℤ) × Fin 4 ≃ {Q : Δ(Q) = 16}` from TauCeti's split-form classes; the summand is
+    `SL₂(ℤ)`-invariant, so the `𝒟`-integral is an integral over `ℍ` (`integral_eq_tsum''`).
+  - *(d3) The ray.* For `F = ΔE₆ ⊗ χ₋₄`, `Φ(w) = ∫₀^∞ y⁸w⁹F(yw) dy` is holomorphic on `ℍ` (q-expansion decay on
+    `Γ₁(4)` and the Fricke law for `F`), constant on the imaginary axis, hence constant by the identity theorem,
+    and equal to `i⁹·8!/(2π)⁹·L(F, 9)` by the Mellin transform on the axis. No termwise integration at the
+    centre is needed.
+  - *The value.* A shear `(t, y) ↦ (yt + a, y)`, Birch's twist identity `Σ_{c mod 4} χ₋₄(c)f(w − c/4) = −2i·F(w)`
+    (with `g(χ₋₄) = 2i`), a Gaussian integral and `Φ ≡ Φ(i)` give `adjFourier_deltaE6` for every `v > 0`.
+  - *Consequence.* Given (H), `c_G(4) = 2⁹·8!/π⁹·L(ΔE₆ ⊗ χ₋₄, 9)`, and with 1.187's adjointness this is
+    Kohnen–Zagier at `D = −4`: `c_h(4)²/⟨h, h⟩ = 2¹⁷·8!/π⁹·L(ΔE₆ ⊗ χ₋₄, 9)/⟨ΔE₆, ΔE₆⟩`.
+  - *Towards removing (H).* `PoincareFour.lean` is the construction sheet for a Jacobi Poincaré series
+    `P^J ∈ J^cusp_{10,1}` at `(n, r) = (1, 0)`, sent to `S⁺_{19/2}` by the corpus's `toPlusCuspForm`. Proved so far:
+    the unfolding constant `κ_J = Γ(17/2)/(2(4π)^{17/2})` (`jacobi_unfold_constant`).
+- **Not in Lean.**
+  - (H). Steps (p1)–(p7) of `PoincareFour`: convergence, holomorphy and modularity of `P^J`, its cusp condition,
+    unfolding against `J^cusp_{10,1}`, the Jacobi–plus Petersson comparison, `⟨P₄, Φ*f⟩ = ⟨ΦP₄, f⟩`, and the
+    unfolding of `P₄` against `Φ*f`. With `S⁺_{19/2} = ℂh` these remove (H).
+- **Classical link.**
+  - Kohnen and Zagier (1981) §II: the coefficient of `Φ*f` by unfolding against the discriminant-`D` forms
+    `[memory]`. Shintani (1975), Kohnen (1985) for the adjoint `[memory]`.
+  - Birch's lemma on twisting by a primitive character through Gauss sums; Hecke's Mellin transform.
+  - Eichler and Zagier (1985) §5 for Jacobi Poincaré series `[memory]`.
+
+  Our links reaching classical results: the corpus kernel majorant (`kerC` of 1.187) carried through Fubini;
+  TauCeti's binary-quadratic-form classes for the orbit decomposition; S75's Fricke law for the decay of `F`
+  at the cusp 0; the identity theorem on `ℍ` in place of contour shifting, which makes the ray integral
+  independent of the direction without estimates in sectors. No novelty is claimed. Absence of Poincaré series,
+  8 Dec 2026: octo (scope everything) found none; `grep -rli poincare` over Mathlib `NumberTheory` and TauCeti
+  `NumberTheory` found only TauCeti's `normalizedPoincare` (GRH reduction); none in the corpus or in
+  morley-smith-formal `origin/main`.
+- **Open.**
+  - (H), by (p1)–(p7).
+  - The same for other `D < 0` and for `λ = 11` (1.183's isomorphism).
+- **Could parallel.** Fibre: a holomorphic function constant on a ray is constant. The same move turns any
+  Mellin transform along a ray into the central value without sector estimates, wherever the integrand is
+  holomorphic in `w`: `L(f, k/2)` for other twists, and the periods of 1.180 and 1.189 read along rays other than
+  the imaginary axis.
