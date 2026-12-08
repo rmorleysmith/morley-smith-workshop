@@ -7600,3 +7600,51 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Open.** Rank ≤ 1 (K1 or 2-descent); the `D = −8` identification; the index for every `p` by heights.
 - **Could parallel.** 37a1 over its Heegner fields (lane D's `y_K = P`, 1.211); the same minus-map certificate for
   any `p` and any curve whose twist is torsion-free over `ℚ`.
+
+### 1.218 Kolyvagin's argument, Layer A complete: a Kolyvagin system of depth two over the Kolyvagin places away from a finite set bounds the Selmer group, `Sel = 𝔽_p·κ₁`, for a quadratic `K/k`, odd `p` and surjective `ρ̄_p` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (67 declarations rechecked by the main session).
+  - Files: `TauTrack/Kolyvagin/{UnramifiedEvaluation, LocalFrobenius, GlobalFrobenius, JointImage, KolyvaginPrime,
+    FrobeniusValue, ChebotarevField, ChebotarevStep, KolyvaginSystem}.lean` (with 1.205's files).
+  - Main names: `eq_zero_of_mem_unramified_of_evalH1_eq_zero`, `exists_mem_torsionKernel_apply_eq`, `frobLift`,
+    `localEmb`, `localization`, `inertiaDegree_eq_two`, `torsionRes_galoisConj_frobLift`,
+    `exists_mem_torsionKernel_apply_mul_self`, `IsKolyvaginPlace`, `KolyvaginPlace`,
+    **`exists_kolyvaginPlace_localization_eq_zero_iff`**, `KolyvaginPlaceAway`, `lagrangianInvolution_at`,
+    `IsKolyvaginSystem`, **`kolyvaginArgument_of_isKolyvaginSystem`** (Theorem A),
+    **`sel_eq_span_of_isKolyvaginSystem`**.
+  - No named inputs. Theorem A carries the system as a hypothesis `IsKolyvaginSystem σ₀ τ B₀ Sel ε κ₁ κ₂ κ₃`,
+    as the sheet planned: `ε² = 1`; Sel's local conditions at Kolyvagin places away from `B₀`; `κ₁ ∈ Sel`,
+    `κ₁ ≠ 0`; the `τ`-eigenvalues `ε, −ε, ε` of `κ₁, κ_ℓ, κ_{ℓ₁ℓ₂}`; the singular parts (A4); reciprocity
+    `recip₂`, `recip₃`. None contains the conclusion; all are Kolyvagin's properties of the Heegner classes
+    (Gross §§4–5). A witness is Layer B's output.
+- **Statement.** Let `K/k` be quadratic, `σ₀ : K → kˢ`, `W` elliptic over `k`, `p` odd with `ρ̄_p` onto
+  `GL(W[p])`, and `τ ∈ G_k` an involution on `W[p]` outside `G_K` that is not `±1` (lane A's complex conjugation,
+  1.207). If `B₀` is finite and `(Sel, ε, κ)` is a Kolyvagin system away from `B₀`, then all hypotheses of 1.205's
+  `KolyvaginArgument` hold, and `Sel = 𝔽_p·κ₁`. What the theorem proves:
+  - `τ` acts as an involution on `H¹(K, E[p])`; localization commutes with the global and local involutions.
+  - At every Kolyvagin place, `(H¹(K_λ, E[p]), H¹_ur)` with the local Tate pairing and the involution from a
+    Frobenius lift of `k_v` is a Lagrangian involution (`Φ²` is the Frobenius of `K_λ`, inertia degree 2).
+  - Chebotarev, both forms: for classes `[z₁], [z₂]` and signs `δᵢ`, infinitely many Kolyvagin places `w` have
+    `loc_w[zᵢ] = 0 ⟺ yᵢ + δᵢ·Tyᵢ = 0` (`exists_kolyvaginPlace_localization_eq_zero_iff`), through a finite Galois
+    `M/k` cutting out both cocycles and Kolyvagin's choice `σ = τu`, with TauCeti's Chebotarev theorem.
+  - `B₀` is needed: a Kolyvagin place asks only that inertia fix `E[p]`, which allows multiplicative reduction with
+    `p ∣ ord(Δ)`, where the Kummer image need not be the unramified classes.
+- **Not in Lean.** Layer B: the Kolyvagin classes `κ_n` from Heegner points over ring class fields (Kolyvagin's
+  derivative, Gross §§3–5), hence a witness of `IsKolyvaginSystem`; `recip₂`, `recip₃` from the global sum formula
+  for the true Selmer group; `p` split in `K` (Mazur's lemma, N1).
+- **Classical link.** Kolyvagin (1990); Gross, *Kolyvagin's work on modular elliptic curves* (1991), §§6–9: the
+  Selmer bound from local Tate duality at the primes above Kolyvagin primes. Our links that reach it: the abstract
+  Lagrangian-involution form of the local step (1.205), lane A's large image and complex conjugation (1.203–1.207),
+  TauCeti's Chebotarev and decomposition groups.
+- **Absence listing (8 Dec 2026).** TauCeti at pin `0ebf08e`: `grep -ril kolyvagin` gives citations only (Rubin's
+  cyclotomic Euler system preliminaries, unramified cohomology); upstream TauCeti has `LinearAlgebra/SelmerData`
+  (Mazur–Rubin's local-condition algebra, no Kolyvagin bound). Mathlib: no hit. `morley-smith-formal` origin/main:
+  `EulerSystemPieces`, `Curve11ThreeInputs` (earlier corpus inputs, no Selmer bound). `gh search code "Kolyvagin
+  language:Lean"`: Alpöge's GRH replay and LeanPool (cyclotomic Kolyvagin derivatives), CBirkbeck/AINTLIB (Thaine),
+  facebookresearch/atlas-lean (Kolyvagin's derivative identity, Gross (3.5); Heegner ideals and isogeny; its
+  blueprint node "Kolyvagin's theorem modulo p" is "still to be broken down", and `rank_eq_one_of_simple_zero_lSeries`
+  is a `theorem_wanted`). No Lean proof of the Selmer bound for elliptic curves was found.
+- **Open.** Layer B (sheet §Layer B, (S1)–(S5)); reciprocity from the sum formula; then K1 for 11a1 at `p = 3` over
+  `ℚ(√−7)` with lane A's (h5) (1.217).
+- **Could parallel.** Mazur–Rubin's Kolyvagin systems of higher depth (TauCeti's `SelmerData` relaxed/strict
+  conditions); 37a1 with lane D's Heegner point (1.211); Rubin's cyclotomic Euler system, whose units TauCeti has.

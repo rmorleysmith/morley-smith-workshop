@@ -250,3 +250,9 @@ weight `3/2` item left open in S57.
   certificates; `rank E(K) = rank E^{−7}(ℚ) > 0`, `E(K)_tors = ℤ/5`, `E(K)[p] = 0` for `p ≠ 5`. So K1's (h5) and
   side condition hold at `p = 3`. Open: rank ≤ 1 (from K1 at `p = 3`, or a 2-descent), the index for every `p`
   (explicit canonical heights, absent from the libraries), the `D = −8` point's identification.
+- **8 Dec 2026, lane E: K1 Layer A complete (STRUCTURES 1.218).** Step C (C1–C6) and the assembly: Theorem A,
+  `Sel = 𝔽_p·κ₁` from a Kolyvagin system of depth two over the Kolyvagin places away from a finite set `B₀` (bad
+  places included there), with the Lagrangian involution at each Kolyvagin place and Chebotarev for the places.
+  Absence listing in 1.218 (facebookresearch/atlas-lean has the derivative identity and Heegner ideals, its
+  Kolyvagin node not broken down). Next for lane E: Layer B, the classes from Heegner points, and `recip₂`,
+  `recip₃` from the global sum formula.
