@@ -211,3 +211,9 @@ weight `3/2` item left open in S57.
 - **8 Dec 2026, lane A: K2 item 1 (STRUCTURES 1.200).** Serre's irreducibility criterion for semistable `E/ℚ` in
   Lean (`LargeImage/Semistable`): a stable line in `E[p]`, `p` odd, has character `1` or `ω`, so
   `a_ℓ ≡ 1 + ℓ (mod p)`. Next for lane A: the transvection and `GL₂(𝔽_p)`, then 11a1 and 37a1.
+- **8 Dec 2026, lane E: K1 sheet (`docs/CS-KOLYVAGIN-K1.md`).** Two layers: Layer A, a Kolyvagin system of depth
+  two (`n ∈ {1, ℓ, ℓ₁ℓ₂}`) bounds `Sel_p(E/K)`, using TauCeti's global reciprocity, local duality and Kummer
+  isotropy (no Poitou–Tate); Layer B, a Heegner system (S1)–(S5) gives such a system. K1 has no named input.
+  Decided by the main session: K1 takes `p` inert in `K`, which makes the local condition at `p` free; Mazur's lemma
+  on unramified extensions (N1), needed only for `p` split, is to be built later rather than assumed. For 11a1:
+  `p = 3` with `K = ℚ(√−7)`; `p = 7` with `D = −8`.
