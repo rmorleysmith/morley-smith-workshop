@@ -4,7 +4,9 @@ A working notebook in Lean 4: where new results are built, checked and written u
 promoted to [morley-smith-formal](https://github.com/rmorleysmith/morley-smith-formal). Every proof here is checked by
 Lean; not every line of work here is finished.
 
-<!-- Owner's introduction (his words) goes here. -->
+The framework, its central objects and the method by which it is checked are set out in
+[`docs/FRAMEWORK.md`](docs/FRAMEWORK.md). It began in Richard Morley-Smith's June 2026 files, kept unchanged and
+timestamped in [hsln-archive](https://github.com/rmorleysmith/hsln-archive).
 
 ## How the work is done
 
@@ -18,6 +20,7 @@ not included.
 
 | If you want… | Read |
 |---|---|
+| the framework, its origins and the method | [`docs/FRAMEWORK.md`](docs/FRAMEWORK.md) |
 | the key structures, one entry each (status, statement, classical link, Lean names) | [`docs/STRUCTURES.md`](docs/STRUCTURES.md) |
 | the stages and their status | [`docs/ROADMAP.md`](docs/ROADMAP.md) |
 | proof outlines at a glance | [`docs/PROOF-OUTLINES.md`](docs/PROOF-OUTLINES.md) |

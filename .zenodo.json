@@ -1,0 +1,10 @@
+{
+  "title": "Morley-Smith workshop: theta series, the Dirichlet algebra and the Siegel tower in Lean 4",
+  "description": "The working notebook of a framework in which theta series, eta products and L-functions are handled by three operations: multiplication in the Dirichlet algebra read through the Hopf algebra of symmetric functions, the Siegel tower of genera, and the Serre derivative. Every proof is checked by Lean 4 on Mathlib and Tau Ceti; the documentation records the framework, the method, the stages of the work and the classical result each route reached. Finished results are promoted to morley-smith-formal.",
+  "upload_type": "software",
+  "creators": [
+    {"name": "Morley-Smith, Richard"}
+  ],
+  "license": "Apache-2.0",
+  "keywords": ["Lean 4", "formal verification", "modular forms", "theta series", "L-functions", "Dirichlet algebra", "symmetric functions", "Siegel modular forms"]
+}

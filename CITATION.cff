@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use this work, cite it as below."
+title: "Morley-Smith workshop: theta series, the Dirichlet algebra and the Siegel tower in Lean 4"
+authors:
+  - family-names: Morley-Smith
+    given-names: Richard
+date-released: 2026-12-08
+repository-code: https://github.com/rmorleysmith/morley-smith-workshop
+license: Apache-2.0
+keywords:
+  - Lean 4
+  - formal verification
+  - modular forms
+  - theta series
+  - L-functions
+  - Dirichlet algebra
+  - symmetric functions
+  - Siegel modular forms
