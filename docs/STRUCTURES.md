@@ -5447,3 +5447,41 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   of Dirichlet series in Lean; Artin formalism in Lean.
 - **Could parallel.** Fibre: the `χ₁₂` class over `ℚ(√3)` is a product of two divisors neither of which is defined
   there; the same "product of two twisted halves" is the cross term of 1.157 one degree up (the split, `[[the-split]]`).
+
+### 1.170 Routes past the two S78 walls with our own tools: Eichler–Shimura for one curve by congruences or by formal groups; the Fontaine–Laffaille comparison for `E[p]` through the formal group (8 Dec 2026)
+
+- **Status.** Noted (the owner asked whether the walls of lanes A and D can be passed our own way). Not started in Lean.
+- **Wall D, `a_p(E) = a_p(f)` for all good `p`, for a given curve.** Mathlib and TauCeti have no Jacobian of `X₀(N)`
+  (listed in 1.161). Two routes that avoid it, both starting from an explicit integral parametrization: `X(q), Y(q) ∈
+  ℤ((q))` satisfying the curve's equation with `dX/(2Y + a₁X + a₃) = f(q) dq/q` (lane E round 5 builds this at 11 on
+  `X₀(11)`, genus 1; at 37 the genus-one quotient `X₀(37)/w₃₇` plays the same part).
+  - *Congruence route.* (i) `a_p(f) ≡ b_p(E) (mod p)` by the Cartier operator: it commutes with the integral change of
+    variable `t = −X/Y = q + …`, so the coefficient of `q^{p−1}` in the pulled-back differential is `b_p` mod `p`
+    (TauCeti has the Cartier operator, `RingTheory/MvPolynomial/Cartier.lean`). (ii) `b_p(E) ≡ a_p(E) (mod p)`, the Hasse
+    invariant (TauCeti: ordinary ⇔ `p ∤ a_p`, `MinimalModel/OrdinaryReduction.lean`; the character-sum count
+    `CharacterSum.lean`; `isUnit_mk_coeff_invariantDifferential_formalGroup_iff`). (iii) `|a_p(E)| ≤ 2√p` (TauCeti
+    `HasseBound`) and Hecke's bound `|a_p(f)| ≤ 2πe·sup(y|f|)·p`. At 11, `sup y|f₁₁| ≈ 0.105` (grid estimate, not
+    certified), so `|a_p(f)| ≤ 1.81p` and the difference lies in `{−p, 0, p}` for `p > 111`. (iv) At 11 the
+    Eisenstein congruence mod 5 (corpus `ElevenFive/Congruence`; `E(ℚ)` has a point of order 5) gives difference
+    `≡ 0 (mod 5)`, which excludes `±p`. (v) `p ≤ 111` by kernel computation. At 37 step (iv) has no analogue (trivial
+    torsion); a smaller Hecke constant, or a mean-square bound from the corpus's Rankin–Selberg (`RankinSelberg/`,
+    `SymSquare11`), would replace it.
+  - *Formal-group route (Honda).* `t(q)` is a strict isomorphism over `ℤ_p` between `Ê` and the formal group with
+    logarithm `Σ a_n(f)qⁿ/n`. The latter has Honda type `p − a_p(f)T + T²` (from the Hecke relation, by Hazewinkel's
+    functional-equation lemma); `Ê` has type `p − a_p(E)T + T²` (Honda 1968–70, Atkin–Swinnerton-Dyer congruences).
+    Over `ℤ_p` the type ring is commutative, and a unit multiple of one quadratic vanishes at the other's small root,
+    which forces `a_p(E) = a_p(f)` (ordinary: the roots `u, p/u`; supersingular: both roots small). Exact, no bounds.
+    The second type statement is the substantial part (TauCeti has formal-group heights, `FormalGroup/Height/`).
+- **Wall A, the comparison `Φ` for real lattices.** For `E/ℚ_p` with good ordinary reduction, `E[p]` is an extension of
+  the unramified étale quotient by `Ê[p]` (height 1, `μ_p` twisted by the unit root); the class should be the Kummer
+  class of the Serre–Tate parameter, which is the shape of lane A's `j = 1` extension (the Kummer class of `1 + pk`,
+  1.155). Supersingular: `Ê[p] = E[p]`, height 2, Serre's level-2 fundamental characters (lane A's open case `a = b`).
+  TauCeti has `FormalGroup/`, `TateCurve/`, `TateModule/`. In general FL theory, lane A's dévissage in length two
+  should induct to every length (exactness and `#T*(M) = p^{length}`). The S74 application at weight 12 (`Δ` mod 691)
+  still needs the Galois representation of a modular form, which no library has.
+- **Classical link.** Eichler (1954), Shimura (1958); Cartier (1957), Manin (1961) for the Hasse–Witt matrix; Hecke's
+  coefficient bound; Honda (1968, 1970), Hazewinkel (1978), Atkin–Swinnerton-Dyer (1971); Serre–Tate; Fontaine–Laffaille
+  (1982) `[memory]`. The combination in the congruence route (Cartier, Eisenstein mod 5, Hasse, Hecke) is ours as a
+  route; each step is classical.
+- **Could parallel.** Fibre: in both walls the formal group at `p` is the local object; the integral parametrization
+  `t(q)` is the bridge between the `q`-expansion world of the corpus and the geometry the libraries lack.
