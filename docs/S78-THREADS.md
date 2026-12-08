@@ -29,8 +29,8 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   replaces the `coeff` field of S51's `Modularity37`; S51's other input `LFunction37_apply_37` is now a theorem.
 - Lane A (1.150): the comparison `Φ : k² ≃ T*(E)` along `κ`, the reduction of the crystalline lattice on this
   period (Fontaine–Laffaille 1982), which does not contain the conclusion.
-- Lane C (1.152): `ContinuesToTwo crossFunC`, continuation and non-vanishing of the cross term at the edge `s = 2`
-  (Hecke; Rankin–Selberg), witness of shape `continuesToTwo_cRho`.
+- Lane C (1.152, shrunk in 1.157): `CrossHeckeInput` — Hecke cancellation for `Ψ₀` and `Ψ₀²` over `ℚ(ζ₁₂)`, with the
+  coefficient identity (Mackey, Landau); witness of shape `heckeCancelling_rayClass`.
 - Lanes A (1.148), B, C (1.145): none. Lane A's period is identified with `A_cris/(p, Fil^p)` in its docstring only (classical, not
   formalised), and the comparison "crystalline lattice → FL module through this period" stays cited in S74.
 
@@ -49,8 +49,9 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   convergent, the Eisenstein line lifted to `M_{2k−2}`. Open: the `τ`-side (Poisson; Borcherds 5.2), locally uniform
   convergence, unfolding at level 4; then Waldspurger/Kohnen–Zagier.
 - C: done (1.152): `σ([α]_ζ) = [α]_{σζ}`; `End(E_ρ) = ℤ[ρ]` in characteristic 0; `E_i × E_ρ` and the `ℚ(ζ₁₂)`
-  table, given `ContinuesToTwo crossFunC` (Hecke/Rankin, the edge). Open: discharging that input (S69's route),
-  `LSeriesSummable crossFunC`, the Gaussian twin `End(E_i) = ℤ[i]` and `Hom(E_i, E_ρ) = 0` as morphisms.
+  table, given `ContinuesToTwo crossFunC`. Then (1.157): convergence and no zeros on `Re s > 2`, the `L`-identity,
+  the input shrunk to `HeckeCancelling` for one character `Ψ₀` of `ℚ(ζ₁₂)`, `End(E_i) = ℤ[i]`, `Hom(E_i, E_ρ) = 0`.
+  Open: `Ψ₀` as an ideal weight, and the cancellation bounds for `Ψ₀`, `Ψ₀²`.
 - D: round 2 (1.154): `L′(37a1, 1)` exactly; for 389a1, `L″(f, 1)` as a certified series, analytic rank 2 and BSD's
   rank clause given `Modularity389` or `Traces389`. Open: the newform at 389 (Brandt matrices, quaternary theta
   series, Pizer), `Traces37`/`Traces389` in general (no Jacobian of `X₀(N)` in the libraries), witnesses for the

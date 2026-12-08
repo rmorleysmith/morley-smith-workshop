@@ -5026,3 +5026,37 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: the archimedean term of the height is TauCeti's `logPeriod`, the same `y|η|⁴` as the
   S44/S45 systole and the eta–zeta ladder: Deligne's minimum at `j = 0` is the systole's maximum at `ρ`, seen at
   `s = 1` instead of `s = ∞`.
+
+### 1.157 The cross term of `E_i × E_ρ` converges on `Re s > 2` and has no zero there; its edge input shrinks to Hecke cancellation for one character `Ψ₀` of `ℚ(ζ₁₂)`; `End(E_i) = ℤ[i]` and `Hom(E_i, E_ρ) = 0` as morphisms (8 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/HodgeRho/{CrossSummable, CrossEdge, GaussEnd}.lean`, on 1.152 and S69.
+  Main names: `exists_crossRoots`, `abs_crossFun_le`, **`crossFunC_summable`**, **`LSeries_h2MixedFun`**,
+  `LSeries_crossFunC_ne_zero`, `HeckeCancelling`, `HeckeCancelling.ne_zero`, `HeckeCancelling.toContinuesToTwo`,
+  `CrossHeckeInput`, **`hasPoleOfOrder_LH2Mixed_cross`**, `heckeCancelling_rayClass`, `exists_gaussInt_of_quadratic`,
+  **`gaussHomEquiv`**, `diffConst₂_dual_comp_self`, **`hom_eq_zero_of_gauss_eis`**, `hom_curve32_curve27_eq_zero`.
+- **Statement.**
+  - Over `ℂ`, `det(1 − X·Frob_p | H¹ ⊗ H¹) = ∏(1 − r_jX)` with `|r_j| = p` (Hasse for both curves), so
+    `|c(n)| ≤ (id ⋆ id ⋆ id ⋆ id)(n)`: the cross series converges absolutely on `Re s > 2`, has no zero there, and
+    `L(H²(E_i × E_ρ), s) = ζ(s − 1)²·L_cross(s)` on `Re s > 2`, joining 1.152's pole statement to the Euler product.
+  - The edge: S69's `ψ` is not the cross term (different infinity type: `ψ(𝔓)²/p` is not integral at `σ₅(π)`); by
+    Mackey the cross term is one primitive Hecke `L`-function `L(Ψ₀)` over `ℚ(ζ₁₂)`. The input `ContinuesToTwo` of
+    1.152 now follows from `HeckeCancelling`: a unitary ideal weight with the right coefficients and partial-sum
+    cancellation for `w` and `w²` (TauCeti's `HasCancellation`), giving holomorphy on `Re s > 2 − 1/[K : ℚ]` and
+    non-vanishing on `Re s ≥ 2` by the 3-4-1 argument.
+  - Gaussian twin: `End(W) ≅ ℤ[i]` for any short-form curve with `a₆ = 0` over a characteristic-0 field containing
+    `i` (the differential constant, `N = w² + 4`, a parity step); `c(f̂)c(f) = deg f`; and `Hom(E_i, E_ρ) = 0`
+    (`f ∘ [i] ∘ f̂` would have constant `i·deg f ∈ ℤ[ζ₃]`), so `Hom(32a, 27a3) = 0` over every field of
+    characteristic 0.
+- **Named input.** `CrossHeckeInput := HeckeCancelling ℚ(ζ₁₂) crossFunC`, replacing 1.152's `ContinuesToTwo`. True:
+  Mackey's formula for the coefficients, Landau's bound `O(x^{3/5})` for Hecke characters of infinite order (better
+  than the `O(x^{3/4})` required). It does not contain the conclusion. Witness of shape: `heckeCancelling_rayClass`
+  (any ray class character `η` with `η, η² ≠ 1`, from TauCeti's cancellation theorem).
+- **Classical link.** Hasse; Mackey induction; Hecke (1918, 1920) and Landau for Hecke `L`-functions; the 3-4-1
+  inequality (de la Vallée Poussin, Mertens); Deuring and Silverman *AEC* III.6 (`c(f̂)c(f) = deg f`) `[memory]`.
+  Our links: the differential constant (1.152) carried to `Hom` and to the Gaussian curve; the comparison that rules
+  out S69's `ψ`. No novelty is claimed.
+- **Open.** Build `Ψ₀` as a `UnitaryIdealWeight` on `𝓞(ℚ(ζ₁₂))` with the coefficient identity (S69's `PsiIdeal`,
+  `PsiPrimes`, `HeckeSplit` as templates; the CM formulas for `a_p(32a)`, `a_p(27a)`); the two cancellation bounds
+  for `Ψ₀`, `Ψ₀²` (lattice sums with a harmonic weight over a fundamental domain for the unit `2 + √3`).
+- **Could parallel.** Fibre: one differential constant `c : Hom → K` decides both `End = ℤ[CM]` and `Hom = 0` between
+  CM fields that meet only in `ℚ`.
