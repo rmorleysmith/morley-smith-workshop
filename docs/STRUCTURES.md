@@ -4615,8 +4615,16 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Fibre: with S75's `E_i × E_i`, the two halves of `ℚ(ζ₁₂)` now carry the same theorem, ranks `3 → 4` over `ℚ` and
     the CM field. The quadratic character in the middle factor (`χ₋₄`, `χ₋₃`) is the parity of the swap: the
     Galois-odd chord `Γ_α ↦ Γ_ᾱ`.
-  - Open: a full TauCeti `CMAction` for `ℤ[ρ]` (`pointMap` of the variable-change isogeny, `ω² + ω + 1 = 0` in
-    `Hom W W`); the genuine Frobenius `galClassRho σ ζ = frobClassRho p`, the twin of S62 `GaloisFrobenius`.
+  - Done the same day (`HodgeRho/{FrobeniusRho, EisensteinHom}.lean`, no named inputs):
+    - the genuine Frobenius: `cycleClassRho_frobClassRho` (`cl(Frob_p x) = σ·cl(x)` for every Frobenius lift at
+      `p ≠ 3`), `etaleInvFrobRho_eq`, and the pole theorems restated with it (`tate_ErhoErho_rat_frobLift`,
+      `tate_ErhoErho_ideals_frobLift`), the twin of S62 `GaloisFrobenius`;
+    - a TauCeti `CMAction` for `ℤ[ρ]`: `[ρ]` is the isogeny of the change of variables `(ζ, 0, 0, 0)`,
+      `rhoHom_mul_self_add` (`[ρ]² + [ρ] + 1 = 0` in `Hom W W`, by tautological points), `eisCM`,
+      `tateEis_eq_tateEnd_comp`; and `hasGeometricCM_of_isJZeroNF` (every `y² + a₃y = x³ + a₆` has geometric CM,
+      in every characteristic), the twin of TauCeti's `hasGeometricCM_of_a₆_eq_zero`.
+  - Open: `σ(eisCM_ζ α) = eisCM_{σζ}(α)` at the level of `Hom`; surjectivity of `eisCM` onto `End` over `K̄` in
+    characteristic 0.
 
 ### 1.146 The viscous dyadic model is well posed by Duhamel's formula and blows up for large data; the Galerkin system is a flow `Flow ℝ (V S)` (8 Dec 2026)
 
@@ -4654,6 +4662,44 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Next (not agreed): Leray–Hopf limits in Fourier variables (Arzelà–Ascoli per mode,
     compactness of the countable product, tails from the dissipation integral); Liouville for
     the inviscid flow (Lee 1952); Cheskidov's `α < 1/3`.
+
+### 1.147 The plus space carries Kohnen's Hecke algebra, and the Shimura lift exists on coefficients: `c(tn²) = c(t)·λ(n)` with `λ` a Hecke eigensystem of weight `2k − 2`, and Cohen's numbers lift to `σ_{2k−3}` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/ShimuraKohnen/{HeckePlus, ShimuraPlus,
+  CohenEisenstein}.lean`; calibration `scripts/numerics/shk_cohen_kohnen.py` (exact, over `ℚ`). Main names:
+  `kohnenT_mem`, `kohnenTEnd`, `jc_kohnenT`, `toPlusCuspForm_jacobiHecke`, `plusHecke`, `kohnenT_comm`,
+  `exists_common_eigenform`, `ray_local`, `ray_eq`, **`shimuraLift_eq`**, `heckeAF_prime`, `heckeAF_rec`,
+  `shimuraLift_independent`, **`shimura_plusCuspForm`**, `shimura_phiTen/Twelve/Fourteen`, `eigen_of_coeff_zero`,
+  `heckeAF_eisEigen`, `cohen_relation`, `shimuraLift_eisenstein`, `finrank_jacobiOneCoeffs_eq_dimM`.
+- **Statement.**
+  - Kohnen's `T(p²)`, `c(N) ↦ c(p²N) + (−N/p)p^{k−2}c(N) + p^{2k−3}c(N/p²)`, preserves `J^cusp_{k,1}` and is the
+    Jacobi `T_J(p)` (Eichler–Zagier 4.5) under `φ ↦ h`, so `S⁺_{k−½}(Γ₀(4))` is Hecke-stable. The `T(p²)` commute for
+    all `p`, `2` included, and a nonzero `S⁺_{2m−½}` has a common eigenform.
+  - For an eigenform and every fundamental `t` of the plus space, `c(tn²) = c(t)·ρ_t(n)` with local factor
+    `(1 − (−t/p)p^{k−2}X)/(1 − λ_pX + p^{2k−3}X²)`; at `p = 2` the plus-space support does the work of `p² ∤ t`.
+  - Shimura's lift `A_t(n) = Σ_{d∣n}(−t/d)d^{k−2}c(tn²/d²)` equals `c(t)·λ(n)`, with `λ` multiplicative, `λ(p) = λ_p`
+    and the Hecke recursion of weight `2k − 2`; `c(t′)A_t = c(t)A_{t′}`. Explicit at `19/2 ↔ 18`, `23/2 ↔ 22`,
+    `27/2 ↔ 26` (`λ₂ = −528, −288, −48`, the `a₂` of `ΔE₆`, `ΔE₄E₆`, `ΔE₄²E₆`).
+  - An eigenvector with `c(0) ≠ 0` has the eigenvalues `1 + p^{2k−3}` of `E_{2k−2}`; its lift is `c(t)σ_{2k−3}`, and
+    Cohen's relation holds. `dim J_{k,1} = dim M_{2k−2}` for even `k ≥ 4`, `k ≠ 6`.
+  - Calibration: `T(4)`, `T(9)` on `S⁺_{31/2}` have the characteristic polynomials of `T₂`, `T₃` on `S₃₀`; Cohen's
+    `H(k − 1, N)` is `T(p²)`-eigen for `k ≤ 10`, `p ≤ 7`; the `E₈` root-line counts are `H(3, N)/ζ(−5)`.
+- **Classical link.** Kohnen's plus space and its Hecke-equivariant `J_{k,1} ≅ S⁺_{k−½}` (Kohnen 1980; Eichler–Zagier
+  Theorem 5.4, cusp part); Shimura's lemma on `c(tn²)` and the formal correspondence (Shimura 1973); Cohen's numbers
+  and relations (Cohen 1975) `[memory]`. Our links that reached them: the Maass lift with the Eichler–Zagier §6
+  intertwining (S66 `Hub/`), and the Bell/Euler-product hub (`CauchyDirichlet/Bell`, `Hub/RamanujanEuler.cohenAF`
+  extended from `σ₁` to `σ_{2k−3}`). No novelty is claimed.
+- **Not yet.** That `Σ λ(n)qⁿ` is a modular form in `S_{2k−2}`: the Shimura correspondence proper. Routes compared in
+  `ShimuraPlus.lean`'s docstring: the Niwa–Shintani lift in Borcherds' form for `A₁ ⊕ U` (recommended: its theta
+  kernel uses the Weil representation of `Braiding/RankOnePlus.lean`, so the work is the unfolding); Shimura's
+  converse-theorem route (blocked: no Hecke converse theorem and no Eisenstein series with character in Mathlib or
+  TauCeti, searched 8 Dec 2026); Zagier's kernel `f_{k,D}` (period polynomials, `Cohomology/PeriodCocycleIff.lean`).
+  The Eisenstein part as forms needs `E_{k,1}` for general `k`, the space `M⁺`, and `c(t) = L(2 − k, χ_{−t})/ζ(3 − 2k)`
+  (Eichler–Zagier 2.1).
+- **Could parallel.**
+  - Fibre: the Bell hub again. The mechanism that makes `τ` a character of `Λ` makes the coefficients of a
+    half-integral weight eigenform along a square class `tn²` an Euler product of weight `2k − 2` times one number
+    `c(t)`. Which number is Waldspurger's question: `c(t)² ∝ L(f ⊗ χ_t, k − 1)` (Kohnen–Zagier), the next rung.
 
 ## 2. Index of earlier key facts
 
