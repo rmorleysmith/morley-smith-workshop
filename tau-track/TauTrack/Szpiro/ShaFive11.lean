@@ -16,7 +16,6 @@ Selmer groups are TauCeti's, with local conditions at every place of `ℚ`.
 * `card_selmerGroup_degree_le`: from the exact sequence `Sel_φ → Sel_{deg φ} → Sel_φ̂`
   (TauCeti's `exact_selmerGroupToTorsion_selmerGroupTorsionToDual`, after Schaefer–Stoll),
   `#Sel_{deg φ}(E₁) ≤ #Sel_φ(E₁) · #Sel_φ̂(E₂)`.
-* `card_point_curve11a3`: `#11a3(ℚ) = 5` (rank 0 from S52, torsion from TauCeti).
 * `card_selmerGroup_five_E11Q`, `torsionBy_sha_five_E11Q_iff`: **`#Sel₅(11a1) = 5 · #Ш(11a1)[5]`,
   so `Ш(11a1)[5] = 0` exactly when `#Sel₅(11a1) = 5`.**
 * `card_selmerGroup_five_E11Q_le`: **`#Sel₅(11a1) ≤ #Sel_φ̂(11a1) · #Sel_φ(11a3)`.**
@@ -89,20 +88,6 @@ end General
 /-- The embeddings of separable closures used in TauCeti's definition of `Sha`. -/
 noncomputable abbrev τ₀ : ∀ v : Place ℚ, SeparableClosure ℚ →ₐ[ℚ] SeparableClosure v.Completion :=
   fun _ ↦ IsSepClosed.lift
-
-/-- **`11a3(ℚ)` has exactly five points**: rank 0 (S52) and torsion `ℤ/5` (TauCeti). -/
-theorem card_point_curve11a3 : Nat.card (curve11a3.baseChange ℚ).toAffine.Point = 5 := by
-  have hfg : AddGroup.FG (curve11a3.baseChange ℚ).toAffine.Point :=
-    WeierstrassCurve.Affine.fg_point_of_numberField (W := (curve11a3.baseChange ℚ).toAffine)
-  have : Module.Finite ℤ (curve11a3.baseChange ℚ).toAffine.Point :=
-    Module.Finite.iff_addGroup_fg.mpr hfg
-  have htors : Module.IsTorsion ℤ (curve11a3.baseChange ℚ).toAffine.Point :=
-    Module.finrank_eq_zero_iff_isTorsion.mp finrank_point_curve11a3
-  have htop : AddCommGroup.torsion (curve11a3.baseChange ℚ).toAffine.Point = ⊤ := by
-    rw [eq_top_iff]
-    intro P _
-    exact (isAddTorsion_iff_isTorsion_int.mpr htors) P
-  rw [← TauCeti.WorkedExamples.card_torsion_curve11a3, htop, AddSubgroup.card_top]
 
 theorem degree_phi11_dual : phi11.dual.degree = 5 := by
   rw [Isogeny.degree_dual, degree_phi11]

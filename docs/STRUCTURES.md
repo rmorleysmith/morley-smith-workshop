@@ -6260,3 +6260,53 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   part down to the balanced monomials, as one Hecke operator with distinct eigenvalues splits a space of modular
   forms. At the bad primes the split `14 + 6` is read off from `trace = 8p²` alone, the same
   trace/dimension formula as for an involution.
+
+### 1.189 Faltings heights across the isogeny class of 11: `h(11a3) = h(11a1) − ½ log 5`, `h(11a2) = h(11a1) + ½ log 5`, from Vélu over `ℂ`; Atkin–Swinnerton-Dyer at every prime of level 11; `ρ̄₃(11a1)` irreducible (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (77 theorems rechecked by the main session, with `birchSwinnertonDyer_11a1`
+  after the duplicate removal). No named inputs.
+  - Files: `TauTrack/Szpiro/{FaltingsIsogeny11, ShaThree11}.lean` (new), `AtkinSwinnertonDyer11.lean` (extended),
+    `ShaFive11.lean` (the duplicate `card_point_curve11a3` removed in favour of S52's).
+  - Construction sheet `docs/CS-SHA3-11.md`, with `scripts/numerics/sha3_11{,b,c}.py` (PARI, calibration only).
+  - Main names: `sumInvPow_four`, `sumInvPow_six`, `exists_overlattice`, `five_mul_mem_of_chords`,
+    **`covolume_periodLattice_E3Q`**, **`covolume_periodLattice_E11Q`**, **`faltingsHeight_E3Q`**,
+    **`faltingsHeight_E2Q`**, `faltingsHeight_E3Q_eq`, `faltingsHeight_E2Q_eq`, `algorithmicSzpiroRatio_E3Q`,
+    `algorithmicSzpiroRatio_E2Q`, **`szpiro_faltings_class11`**; **`newform11_mul_modEq_of_prime`**,
+    `newform11_eleven_mul_eq`, `LFunction_E11Q_mul_modEq_of_prime`; `eval_Ψ₃_E11Q`, `psi3_ne_zero`,
+    **`xCoord_notMem_range_of_three_nsmul_eq_zero`**, `torsionBy_three_E11Q`.
+- **Statement.**
+  - *Lattices and heights.* Let `Λ` be a lattice and `u ∉ Λ` with `5u ∈ Λ`. Then `Λ′ = Λ + ℤu` has
+    `covol Λ = 5·covol Λ′`, `g₂(Λ′) = 120(a² + b²) − 19g₂` and `g₃(Λ′) = 280(a³ + b³) − 42g₂(a + b) − 55g₃`, where
+    `a = ℘(u)` and `b = ℘(2u)`. These are Vélu's formulas over `ℂ`, from `Σ(l − x)⁻⁴` and `Σ(l − x)⁻⁶` in terms of
+    `℘` and the differential equation.
+    - With `℘(u) = −1/3` (the point `(0, 0)` on 11a3) and `℘(u) = 14/3` (the point `(5, 5)` on 11a1), TauCeti's
+      lattice recovery identifies `Λ′`. So `covol Λ(11a3) = 5·covol Λ(11a1) = 25·covol Λ(11a2)`.
+    - Hence `h(11a3) = −½ log(20π²⟨f, f⟩)`, `h(11a1) = −½ log(4π²⟨f, f⟩)` (1.173) and
+      `h(11a2) = −½ log(⅘π²⟨f, f⟩)`, with Szpiro ratios 1, 5, 1.
+  - *Congruences.* `a(pm) ≡ a(p)a(m) (mod p)` for every prime `p`, by the Hecke recursion. This includes `2, 3, 5`,
+    where round 9's Cartier route stopped because Fricke's normalisation inverts `12000 = 2⁵·3·5³`. At 11 the law
+    is exact: `a(11m) = a(m)`.
+  - *Mod 3.* `ψ₃ = 3x⁴ − 4x³ − 60x² − 237x − 21` has no rational root. Over every field containing `ℚ`, a nonzero
+    3-torsion point has an irrational abscissa. So `ρ̄₃` is irreducible, 11a1 has no rational 3-isogeny, and
+    `E(ℚ)[3] = 0`.
+- **Not in Lean.**
+  - The mod-3 image is all of `GL₂(𝔽₃)` (PARI: `ψ₃` has Galois group `S₄`). This is in the sheet only.
+  - `E(ℚ₃)[3] = 0` and `E(ℚ₁₁)[3] = 0`. The tools are TauCeti's `TorsionReduction`, which needs `𝒪[ℚ_v]`
+    plumbing.
+  - `Ш(11a1)[3]` itself. The sheet compares a full 3-descent (octic `K = ℚ(P)`, `h = 1`, unit rank 4),
+    restriction to the quartic `ℚ(x(P))` (not cheaper: `E` has analytic rank 1 there) and S56's strict/relaxed
+    bound, and keeps Kolyvagin at `p = 3` (S79) as the main route.
+- **Classical link.**
+  - Raynaud, *Hauteurs et isogénies* (1985) `[memory]`: an étale `ℤ/5` kernel raises the Faltings height by
+    `½ log 5`, and a `μ₅` kernel lowers it. Faltings' bound `|h(E) − h(E′)| ≤ ½ log deg` is attained at both
+    steps.
+  - Vélu (1971); the Atkin–Swinnerton-Dyer congruences; Serre (1972) on irreducibility for semistable curves.
+
+  Our links reaching classical results: Mathlib's power series of `℘` and TauCeti's lattice recovery, rather than
+  a model of the isogeny over `ℤ`; 1.173's `faltingsHeight_E11Q_eq`; the LevelEleven Hecke recursion. No novelty is
+  claimed.
+- **Open.** The two local statements at 3 and 11; `GL₂(𝔽₃)` in Lean; `Ш(11a1)[3]` and `Ш[p]` for `p ≥ 7` through
+  S79's Kolyvagin route (lane E's next stage).
+- **Could parallel.** Fibre: the class of 11 is a ladder of three lattices, each of index 5 in the next. The
+  Faltings height climbs in steps of `½ log 5`, while the Szpiro ratio is 5 only in the middle. The covolume tracks
+  the kernel; the discriminant tracks the Tamagawa number, `c₁₁ = 1, 5, 1` along the same ladder.
