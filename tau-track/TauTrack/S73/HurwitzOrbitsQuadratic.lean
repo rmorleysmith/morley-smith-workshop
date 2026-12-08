@@ -12,6 +12,8 @@ The inputs of `S73/HurwitzOrbits.lean`, witnessed for Tau Ceti's order
 * **`exists_intertwiner_quadratic`** (Skolem–Noether for `ℚ(√D) → ℍ`): any two embeddings are
   conjugate, since both send `√D` to a pure quaternion of square `D`
   (`QuaternionOrders.exists_intertwiner`).
+* `centraliser_quadratic`: the centraliser of `φ(ℚ(√D))` is `φ(ℚ(√D))`, so the `Pic`-action is
+  free (`smul_mk_eq_self_iff_quadratic`, B4).
 * **`isDedekindDomain`**: `O_D` is the ring of integers when `D` is fundamental
   (`toSubalgebra_eq_integralClosure_iff`).
 * `generator_mul_self`: `ω = (D + √D)/2` has `ω² = Dω − (D² − D)/4`, of odd trace when `D` is odd.
@@ -163,14 +165,24 @@ theorem eq_re_add_im (z : QuadraticAlgebra ℚ (D : ℚ) 0) :
     z = algebraMap ℚ _ z.re + algebraMap ℚ _ z.im * sqrtD D := by
   ext <;> simp [sqrtD]
 
+theorem map_sqrtD_mul_self (χ : QuadraticAlgebra ℚ (D : ℚ) 0 →+* 𝐇) :
+    χ (sqrtD D) * χ (sqrtD D) = ((D : ℚ) : 𝐇) := by
+  rw [← map_mul, sqrtD_mul_self, map_intCast]
+  norm_cast
+
+/-- **The centraliser of `φ(ℚ(√D))` in `ℍ` is `φ(ℚ(√D))`**, `D < 0`. -/
+theorem centraliser_quadratic (hD0 : D < 0) (φ : QuadraticAlgebra ℚ (D : ℚ) 0 →+* 𝐇) (b : 𝐇)
+    (hb : ∀ x, b * φ x = φ x * b) : ∃ y, φ y = b := by
+  obtain ⟨r, s, hrs⟩ := centraliser_of_sq (by norm_num) (by norm_num)
+    (by exact_mod_cast hD0 : (D : ℚ) < 0) (map_sqrtD_mul_self φ) (hb (sqrtD D))
+  refine ⟨algebraMap ℚ _ r + algebraMap ℚ _ s * sqrtD D, ?_⟩
+  rw [map_add, map_mul, RingHom.map_rat_algebraMap, RingHom.map_rat_algebraMap, hrs,
+    Algebra.smul_def, QuaternionAlgebra.coe_algebraMap]
+
 /-- **Skolem–Noether for `ℚ(√D) → ℍ`**, `D < 0`: any two ring maps are conjugate. -/
 theorem exists_intertwiner_quadratic [Fact (¬ IsSquare D)] (hD0 : D < 0)
     (φ ψ : QuadraticAlgebra ℚ (D : ℚ) 0 →+* 𝐇) : ∃ ε : 𝐇ˣ, ψ = conj ε φ := by
-  have hsq : ∀ χ : QuadraticAlgebra ℚ (D : ℚ) 0 →+* 𝐇,
-      χ (sqrtD D) * χ (sqrtD D) = ((D : ℚ) : 𝐇) := by
-    intro χ
-    rw [← map_mul, sqrtD_mul_self, map_intCast]
-    norm_cast
+  have hsq := @map_sqrtD_mul_self D
   obtain ⟨ε, hε⟩ := QuaternionOrders.exists_intertwiner (by norm_num) (by norm_num)
     (by exact_mod_cast hD0 : (D : ℚ) < 0) (hsq φ) (hsq ψ)
   refine ⟨ε, RingHom.ext fun z => ?_⟩
@@ -277,6 +289,13 @@ theorem orbit_cover_quadratic (hD0 : D < 0) (hfund : Int.IsFundamentalDiscr D)
   have := isDedekindDomain D hD hfund
   obtain ⟨ε, hε⟩ := exists_intertwiner_quadratic hD0 φ.1 ψ.1
   exact orbit_cover (rankTwo D hD) φ ψ ε hε
+
+/-- **Freeness (B4) for `O_D`**: `[𝔞]` fixes the class of `φ` only if `𝔞` is principal. -/
+theorem smul_mk_eq_self_iff_quadratic (hD0 : D < 0)
+    (φ : Emb (toSubalgebra D hD) (QuadraticAlgebra ℚ (D : ℚ) 0) hurwitz)
+    (I : (FractionalIdeal (toSubalgebra D hD)⁰ (QuadraticAlgebra ℚ (D : ℚ) 0))ˣ) :
+    I • (⟦φ⟧ : EmbClass _ _ hurwitz) = ⟦φ⟧ ↔ ∃ (y : _) (hy : y ≠ 0), I = spanUnit y hy :=
+  smul_mk_eq_self_iff φ (fun b hb => centraliser_quadratic hD0 φ.1 b hb) I
 
 theorem even_norm_of_split (h8 : D % 8 = 1) : Even (-((D - D ^ 2) / 4)) := by
   obtain ⟨k, hk⟩ : ∃ k, D = 8 * k + 1 := ⟨D / 8, by omega⟩
