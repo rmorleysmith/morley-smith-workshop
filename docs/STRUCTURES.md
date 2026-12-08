@@ -5792,3 +5792,39 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: one integral `q`-parametrization carries everything — the period lattice (1.173), Manin's
   constant, and now Frobenius traces, by reading the pulled-back differential at `q^{p−1}`. It is the Eichler integral
   of 1.173 read mod `p`.
+
+### 1.178 The lift of `φ₁₀,₁` is `−4096·ΔE₆`; Hecke equivariance `T(p)∘Φ = Φ∘T(p²)` at every prime; the Saito–Kurokawa eigenvalues of `χ₁₀` derived (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/ShimuraKohnen/{LiftWitness, LiftHecke}.lean`, on
+  1.176; `scripts/numerics/shk_kohnen_zagier.py` (exact integers asserted; Kohnen–Zagier ratios printed, not
+  asserted). Main names: `hev_ten`, `hTen_coeff_four`, `liftCoeff_one`, **`shkCusp_ne_zero`**,
+  `qExpansion_coeff_shkCusp`, `exists_eq_smul_discriminant_mul_E₆`, **`shkCusp_hTen_apply`**, **`heckeAF_evTen`**,
+  `evTen_two`, `evTen_three`, `phiTenCoeff_twelve`, `phiTenCoeff_twentySeven`, **`hecke_chiTen_two`**,
+  **`hecke_chiTen_three`**, **`liftC_of_odd`**, `kohnenT_sqCoeff`, `conv_heckeStep`, `liftCoeff_plusHecke`,
+  **`heckeT_shkCusp`**, `heckeT_shkCusp_of_eigen`, `heckeSlash_discriminant_mul_E₆`. 45 theorems, `#print axioms`
+  rechecked by the main session.
+- **Statement.**
+  - `Φ ≠ 0` whenever `c(4) ≠ 0` (`A(1) = C_λ c(4)`), and `C_λ = (−1)^{(λ+3)/2}2^{λ+2}` for odd `λ`.
+  - The witness `h = phiTenPlus ∈ S⁺_{19/2}` (from `φ₁₀,₁`, `λ = 9`) is a Kohnen eigenform with
+    `ev(p) = c(3p²) + (−3/p)p⁸`, and `c(4) = −2`. Since `S₁₈ = ℂ·ΔE₆` (Mathlib's `discriminantEquiv`),
+    `Φ(h) = −4096·ΔE₆` (`C₉ = 2048`), and the Hecke series of `ev` is `ΔE₆`: `ev(p) = τ₁₈(p)` at every prime
+    (`τ₁₈(2) = −528`, `τ₁₈(3) = −4284`). Down the chain, `c(12) = −272` and `c(27) = −4284` of `φ₁₀,₁` are read off
+    from `ΔE₆`, and `T(2)χ₁₀ = 240·χ₁₀`, `T(3)χ₁₀ = 21960·χ₁₀`, which is `τ₁₈(p) + p⁹ + p⁸`.
+  - For every plus form, eigen or not, and every prime `p` (2 included):
+    `T(p)(Φ(h)) = Φ(T(p²)h)` with TauCeti's `heckeTCuspLevelOne`, through
+    `(T(p²)c)(4n²) = c(4p²n²) + [p ∤ n]χ₋₄(p)p^{λ−1}c(4n²) + [p | n]p^{2λ−1}c(4n²/p²)` and Hecke's step on the
+    twisted convolution. So the lift of an eigenform is an eigenform with the same eigenvalue, and
+    `T(p)(ΔE₆) = (c(3p²) + (−3/p)p⁸)·ΔE₆`.
+- **Not in Lean.** Kohnen–Zagier `c(|D|)²/⟨h, h⟩ = ((λ−1)!/π^λ)|D|^{λ−½}L(f, D, λ)/⟨f, f⟩` (the script finds
+  `c(|D|)²/(|D|^{17/2}L(f, D, 9))` constant to `3.8·10⁻²⁹` over ten fundamental `D` from `−3` to `−24`); `T(n)` for
+  composite `n`; Kohnen's isomorphism `S⁺_{λ+½} ≅ S_{2λ}` (injectivity, surjectivity).
+- **Classical link.** Shimura (1973), Kohnen (1980): Hecke equivariance of the lift; Eichler and Zagier (1985):
+  `J_{k,1} ≅ S⁺_{k−½}`; Maass, Andrianov, Zagier (1979–81): the Saito–Kurokawa lift, `λ_χ₁₀(p) = a_f(p) + p^{k−1} +
+  p^{k−2}`; Kohnen and Zagier (1981) `[memory]`. Our links: the `D = −4` theta lift of 1.176 meets Mathlib's
+  `S₁₈ = ℂ·ΔE₆` and TauCeti's level-one Hecke operator; S66's `chi10_two` (`Hub/SpinorFactor`), which took
+  `λ(2) = 240` and `τ₁₈(2) = −528` from a script, now has both from Lean. No novelty is claimed.
+- **Open.** Kohnen–Zagier in Lean (Petersson norms in half-integral weight on `Γ₀(4)`, the twisted central value,
+  adjointness of the lift); `T(n)` for composite `n`; a second witness, so that the lift is seen to be injective.
+- **Could parallel.** Fibre: one coefficient `c(4) = −2` of a half-integral weight form fixes the whole weight-18
+  eigenform, and through Eichler–Zagier and Maass the Siegel eigenvalues of `χ₁₀`. The Saito–Kurokawa chain
+  `χ₁₀ ← φ₁₀,₁ → h → ΔE₆` is now closed in Lean from both ends.
