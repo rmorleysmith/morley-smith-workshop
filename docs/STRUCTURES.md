@@ -6360,3 +6360,55 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: one identity of modular forms per curve. At 11, 37 and 389 the curve is a relation
   among theta series or Fricke functions, checked by Sturm. Honda's theorem turns that single identity into every
   `a_p` at once: modularity becomes a finite computation on lattices.
+
+### 1.191 The `p`-torsion of a good-reduction curve over `ℚ_p`, both shapes: ordinary `0 → ω ⊗ unr(ā_p⁻¹) → E[p] → unr(ā_p) → 0` with `#Ê[p] = p`; supersingular `Frob² = −ω`, trace 0, determinant `ω`; the `T^p` coefficient of `[p]` is `a_p` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (74 public theorems rechecked by the main session). No named inputs: the Frobenius
+  lift has TauCeti's `exists_isArithFrobeniusLift`, `σ²` and inertia satisfy the `μ_{p²−1}` hypothesis, and `n` only
+  picks a representative.
+  - Files: `TauTrack/FontaineLaffaille/{HasseBridge, OrdinaryReduction, SupersingularFrob}.lean`, on 1.185.
+  - Main names: `nsmul_tautologicalPoint`, `nsmulSeries_eq_expand`, **`coeff_p_nsmulSeries`**, `coeff_pSeries_zmod`,
+    `ordUnit_eq`, `coeff_invariantDifferential_eq_frobeniusTrace`, `coeff_sq_nsmulSeries`,
+    **`ssUnit_eq_neg_one`**, `ssUnit_curveX3SubX`, `ordConn_arithFrob_trace`; `exists_root_near`,
+    `norm_inertia_sub_lt_one`, `norm_frob_sub_pow_lt_one`, `redFp`, `ker_redTors`, `range_redTors`,
+    **`nat_card_ordConn`**, **`exists_ord_comparison_bijective`**, **`nat_card_etale`**, `inertia_sub_mem_ordConn`,
+    `arithFrob_sub_mem_ordConn`, `frobRed_eq_trace_smul`, **`det_arithFrob`**; `ss_cris_gal_quad`,
+    `frob_eta_pow_succ`, `ss_cris_frob_sq`, `ss_cris_frob_not_scalar`, **`frob_sq_torsion`**,
+    **`frob_not_scalar_torsion`**, `gal_quad_comm_torsion`, `frob_sq_torsion_curveX3SubX`,
+    `residue_galInteger_of_isArithFrobeniusLift`, `hom_rankOne_wild_arithFrob`, `omegaRed`.
+- **Statement.** Let `E/ℤ` have good reduction at an odd prime `p`, and let `σ` be any arithmetic Frobenius lift.
+  - *The Hasse bridge.* On formal points `[p] = V∘F`, built from lane D's `π² = a_pπ − p` (1.184). So
+    `[p](T) = V(T^p)`, and the `T^p` coefficient of `[p]` is `a_p` mod `p`. That is `ā = ā_p` (`ordUnit = ā_p⁻¹`),
+    and the coefficient of `T^{p−1}` in the invariant differential is `a_p`, a second route to lane E's
+    Cartier–Hasse (1.177). In the supersingular case the `T^{p²}` coefficient is `−1`, so `ū = −1` for every
+    supersingular `E`, in particular `E_i` at `p ≡ 3 (mod 4)`.
+  - *Ordinary.* Reduction maps `E[p]` onto `Ẽ[p](𝔽̄_p)` with kernel `Ê[p]`. Since `#E[p] = p²` and each side has
+    at most `p` elements, `#Ê[p] = p` and the comparison `Ê[p] ≅ T*(M₁(−ā⁻¹))` is a Galois-equivariant bijection. On
+    `Ê[p]` inertia acts by `ω` and `σ` by `ζ̄(σ)ā_p⁻¹`. On the étale quotient, of order `p`, inertia is trivial and
+    `σ` acts by `a_p` (from `Fr = a_p` on `Ẽ[p]`). The two characters multiply to `ω`.
+  - *Supersingular.* `σ²` acts on `E[p]` as the scalar `−ω(σ)` and `σ` is not a scalar, so its characteristic
+    polynomial is `X² + ω(σ)`: trace `0 = ā_p`, determinant `ω`. `G_{ℚ_{p²}}` acts through an abelian quotient, on
+    `T*(M(u))` by a character of order dividing `p² − 1` that is `ω₂` on inertia.
+- **Not in Lean.**
+  - The characteristic polynomial as `LinearMap.charpoly`, because `E[p]` carries no `ZMod p`-module structure here.
+  - The `𝔽_{p²}`-line structure on `E[p]` itself, and the semilinearity `σ[αξ] = [αηξ^p]` as a theorem.
+  - The Serre–Tate extension class.
+  - A Fontaine–Laffaille comparison morphism for the étale quotient.
+  - The Weil-pairing argument for `ū = −1`.
+- **Classical link.**
+  - Serre (1972) Prop. 12 and §1.11, the two shapes of `ρ̄_{E,p}|_{G_{ℚ_p}}`.
+  - Silverman AEC V.2.3.1, IV.7, VII.2.1–VII.3.1.
+  - Katz (1973) `[memory]`: the Hasse invariant as the `T^p` coefficient of `[p]`.
+
+  Our links reaching classical results:
+  - lane D's formal Frobenius (1.184), for `[p] = V∘F`;
+  - TauCeti's `reductionHom` over `ℚ̄_p` with a counting argument, for `#Ê[p] = p`;
+  - our Fontaine–Laffaille objects (1.179, 1.185), for the shapes.
+
+  The searches of 8 Dec 2026 recorded no existing link between `[p]` and the trace: octo (scope everything, five
+  queries), TauCeti grep, and the corpus and morley-smith-formal at `origin/main`. No novelty is claimed.
+- **Open.** As in "Not in Lean". Next is the global use of these shapes: the irreducibility criterion for
+  semistable curves that S79's K2 needs (`docs/S79-HEEGNER-PLAN.md`).
+- **Could parallel.** Fibre: `a_p` read three ways at once. It is the `T^p` coefficient of `[p]`, the `T^{p−1}`
+  coefficient of the invariant differential, and the Frobenius on the étale quotient. Ordinary and supersingular
+  are the two cases `a_p ≢ 0` and `a_p ≡ 0`, the same dichotomy as split and inert primes in the CM field.
