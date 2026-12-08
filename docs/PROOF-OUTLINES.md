@@ -10905,7 +10905,7 @@ Done in Lean: 1–7. Step 8 is an argument recorded for the next stage.
 ## S73 route B: the class group on optimal embeddings into the Hurwitz order (8 Dec 2026)
 
 S73/{OptimalEmbeddingsPic, QuaternionOrders, HurwitzClassOne, HurwitzOrbits, HurwitzOrbitsQuadratic}; STRUCTURES
-1.208–1.209; S73-PLAN §23. Goal: `Pic(O_D)` has `1 − (D/2)` orbits on optimal embeddings `O_D → 𝒪` modulo `𝒪ˣ`.
+1.209–1.210; S73-PLAN §23. Goal: `Pic(O_D)` has `1 − (D/2)` orbits on optimal embeddings `O_D → 𝒪` modulo `𝒪ˣ`.
 
 1. **Lemma L.** For invertible `𝔞`: if `x ∈ 𝒪φ(𝔞) ∩ φ(K)`, then `xφ(𝔞⁻¹) ⊆ 𝒪 ∩ φ(K) = φ(R)`, so `x ∈ φ(𝔞)`.
 2. **The action.** With class number one, `𝒪φ(𝔞) = 𝒪α`, and `[𝔞]φ = αφα⁻¹` is optimal by L. `α` is unique up to

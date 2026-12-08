@@ -7257,10 +7257,10 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   space, and only the Fourier coefficient it reproduces is needed. The same move applies to the Saito–Kurokawa lift
   (the Maass lift of S66) and to the Shimura lift for other `D`.
 
-### 1.208 The class group acting on optimal embeddings, generic in the order: Lemma L, the action `[𝔞]φ = αφα⁻¹` for a class-number-one order, freeness from the centraliser; definite quaternions with a Euclidean norm have class number one, and the Hurwitz order does (8 Dec 2026)
+### 1.209 The class group acting on optimal embeddings, generic in the order: Lemma L, the action `[𝔞]φ = αφα⁻¹` for a class-number-one order, freeness from the centraliser; definite quaternions with a Euclidean norm have class number one, and the Hurwitz order does (8 Dec 2026)
 
 - **Status.** Lean, standard axioms. S73 route B, steps B2–B4 (S73-PLAN §23.3). Commits `b4905a7`, `083a469`,
-  `6a8bf98`, `115cbcf`.
+  `6a8bf98`, `115cbcf`; docs `3b105d5` (its message says 1.208–1.209; the numbers are 1.209–1.210).
   - Files: `TauTrack/S73/{OptimalEmbeddingsPic, QuaternionOrders, HurwitzClassOne}.lean`.
     `OptimalEmbeddingsPic` is the generic file, imported read-only by lane D and S79 H2; S73 is its single writer.
   - Main names: **`mem_om_mul_imU`** (Lemma L), `isOptimal_conj`, `Acts.exists`, `Acts.unique`, `Acts.conj_left`,
@@ -7270,7 +7270,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Named inputs, each a hypothesis of the generic statements and each witnessed:
     - `ClassNumberOne 𝒪` (as a `Fact`), witnessed for Hurwitz by `classNumberOne`.
     - The centraliser condition in `smul_mk_eq_self_iff`, witnessed for `ℚ(√D) → ℍ` by `centraliser_of_sq`
-      (1.209, `centraliser_quadratic`).
+      (1.210, `centraliser_quadratic`).
 - **Statement.**
   - *Setting.* `B` is a ring, `𝒪 ⊂ B` a `ℤ`-order, `R` a domain with fraction field `K`. `φ : K → B` is optimal
     when `φ⁻¹(𝒪) = R`.
@@ -7301,7 +7301,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   quaternion `α`, and `[𝔞]φ` is conjugation by `α`. The same mechanism, with `ℂ` in place of `B`, is the CM action
   on lattices; Heegner points (S79 H2) and Gross's points (lane D) are the two places it is used.
 
-### 1.209 Eichler's count at `2` for the Hurwitz order: `Pic(O_D)` has `1 − (D/2)` orbits on optimal embeddings `O_D → 𝒪` modulo `𝒪ˣ`, for `D < 0` fundamental, by an index computation and the orientation modulo `π = 1 + i` (8 Dec 2026)
+### 1.210 Eichler's count at `2` for the Hurwitz order: `Pic(O_D)` has `1 − (D/2)` orbits on optimal embeddings `O_D → 𝒪` modulo `𝒪ˣ`, for `D < 0` fundamental, by an index computation and the orientation modulo `π = 1 + i` (8 Dec 2026)
 
 - **Status.** Lean, standard axioms. S73 route B, step B5 (S73-PLAN §23.3). Commits `3b824e2`, `91e7f70`,
   `044d53e`, `150f172`.
@@ -7317,7 +7317,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `D < 0`, `D` fundamental, and one optimal embedding `φ`.
 - **Statement.**
   - *Index.* `[𝒪 : 𝒪y] = nrd(y)²` for `y ∈ 𝒪`, since `det(x ↦ xy) = nrd(y)²`.
-  - *The char-2 bound.* For the `γ` of 1.208's reduction, let `m = nrd(γ⁻¹)` and `L = m·𝒪γ = 𝒪γ̄⁻¹`. Then
+  - *The char-2 bound.* For the `γ` of 1.209's reduction, let `m = nrd(γ⁻¹)` and `L = m·𝒪γ = 𝒪γ̄⁻¹`. Then
     `[𝒪 : L] = m² = [φ(R) : φ(R) ∩ L]`, so `𝒪 = φ(R) + L`, and `𝒪 → R/mR` is a ring map to a commutative ring.
     From `ij = −ji` and `(ij)² = −1` one gets `2 ∈ L`, so `m ∈ {1, 2}`.
   - *Cover.* Every class is `[𝔞]φ` or `[𝔞](π⁻¹φπ)`.
@@ -7335,7 +7335,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   local optimal embeddings modulo units. Here `p = 2` and `B = (−1, −1)_ℚ`.
 
   Our links reaching it: the count is proved globally, with no completion. The inputs are class number one
-  (1.208), the index formula from a determinant, and computations modulo `L` and modulo `π𝒪`. Tau Ceti supplies
+  (1.209), the index formula from a determinant, and computations modulo `L` and modulo `π𝒪`. Tau Ceti supplies
   `O_D`, its basis, and the integral-closure criterion. No novelty is claimed.
 - **Open.**
   - B0: existence of one embedding (Legendre's three squares, by Ankeny 1957).
