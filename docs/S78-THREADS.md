@@ -8,7 +8,7 @@ to the S73 session with the owner's words.
 
 | Lane | Folder | Result | Commit | STRUCTURES |
 |---|---|---|---|---|
-| A, Fontaine–Laffaille rank two | `FontaineLaffaille/{PeriodCris, PeriodRankOne, RankTwo, RankTwoGalois}`, then `{RankTwoNonsplit…, RankTwoInertia, PeriodFrob, RankTwoBridge}` | the truncated crystalline period `O/p`, `ϖ = p^{1/p}`; `#Hom(M, A) = p²` for the rank-two extensions (wild period: `p`); `T*` exact; FLSplit's splitting made Galois-equivariant | `dd04cdc` | 1.148 |
+| A, Fontaine–Laffaille rank two | `FontaineLaffaille/{PeriodCris, PeriodRankOne, RankTwo, RankTwoGalois}`, then `{RankTwoNonsplit…, RankTwoInertia, PeriodFrob, RankTwoBridge}`, then `{…, FlagDevissage, TateComparison}` | the truncated crystalline period `O/p`, `ϖ = p^{1/p}`; `#Hom(M, A) = p²` for the rank-two extensions (wild period: `p`); `T*` exact; FLSplit's splitting made Galois-equivariant | `dd04cdc`, `4f894ee`, `8fd7380`, `1d57cf9`, `b1a72ac`, below | 1.148, 1.150, 1.155, 1.158, 1.174 |
 | B, Jacobi ↔ plus space | `ShimuraKohnen/{HeckePlus, ShimuraPlus, CohenEisenstein}`, then `{…, LiftUnfold, LiftDominate, HalfBessel}` | Kohnen's `T(p²)` = Jacobi `T(p)`, the plus space Hecke-stable; the Shimura lift on coefficients, `c(tn²) = c(t)λ(n)` with `λ` a Hecke eigensystem of weight `2k − 2`; Cohen's numbers lift to `σ_{2k−3}` | `eb534a8`, `6a8e7fb`, `7e82e1b`, `486a38a`, `ae7310e`, `1c0d33b`, below | 1.147, 1.151, 1.160, 1.162, 1.164, 1.168, 1.172 |
 | C, Hodge `ρ`-twin | `HodgeRho/{EisensteinCM, EtaleRho, TateRho, FrobeniusRho, EisensteinHom}` | Hodge = Tate for `E_ρ × E_ρ` with the genuine Galois action (rank 3 over `ℚ`, 4 over `ℚ(√−3)`); genuine Frobenius; a TauCeti `CMAction` for `ℤ[ρ]` | `1f19e7c`, `eb534a8` | 1.145 |
 | D, BSD rank one | `BSDLadder/{Newform37Shells, Newform37, Rank37Integrals, Rank37Derivative, Rank37Clause}` | `newform37 : Newform 37 2` from theta series; `L′(f, 1) ≠ 0` by an exact series bound; analytic rank 1; BSD's rank clause for 37a1 given `Traces37` | `4255971` | 1.149 |
@@ -53,8 +53,11 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   inertia-only form, the Frobenius-lift witness, and the bridge to S74's `ResSplit` in both directions, given only the
   comparison `Φ` (1.150); then witnesses for that comparison in both directions and the `j = 1` extension as the
   Kummer class of `1 + pk`, `c = −k` (1.155); then dévissage in length two (`#T*(E) = p²`, `T*` exact in either order
-  of the jumps), the rank-two classification, and the Kummer map with kernel `pℤ` (1.158). Open: the comparison
-  itself; the local group at `v` as `G_{ℚ_p}`; `H¹` as a group; the case `a = b`, `u = u′`.
+  of the jumps), the rank-two classification, and the Kummer map with kernel `pℤ` (1.158). Then (1.174): dévissage in every length for modules with a rank-one flag
+  (`#T*(E) = #E = p^n`, `T*` exact), and the comparison `Φ` proved for Tate curves with `p | v(q)`: `E_q[p] ≅ T*(M)` with
+  class the Kummer class of `q` (Serre 1987, §2.4), fed to the bridge. Open: `Φ` for good ordinary reduction
+  (Serre–Tate) and for crystalline lattices of `ρ_f`; the irreducible `ω₂` object; `E_q[p] = (K̄ˣ/q^ℤ)[p]` in Lean; the
+  local group at `v` as `G_{ℚ_p}`; `H¹` as a group; the case `a = b`, `u = u′`.
 - B: the owner chose the Shimura correspondence proper (8 Dec); route Niwa–Shintani for `A₁ ⊕ U`. Done (1.151):
   `N = tf²` uniquely, eigenvectors = ray-multiplicative functions, the kernel modular in `z` and absolutely
   convergent, the Eisenstein line lifted to `M_{2k−2}`. Then (1.160): the `τ`-side by Poisson (Borcherds 5.2), locally

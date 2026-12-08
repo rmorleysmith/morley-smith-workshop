@@ -5618,3 +5618,43 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   constant) should give the parametrization at the other genus-one levels whose newform is an eta quotient,
   `N = 14, 15, 20, 24, 27, 32, 36` (Martin 1996 `[memory]`); at 27 it would meet 27a3, the curve of Deligne's
   minimum (1.159, 1.167).
+
+### 1.174 Fontaine–Laffaille dévissage in every length for modules with a rank-one flag; the comparison `E_q[p] ≅ T*(M)` for Tate curves with `p | v(q)` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/FontaineLaffaille/FlagDevissage.lean` (on
+  `RankTwoDevissage`) and `TauTrack/FontaineLaffaille/TateComparison.lean` (on `RankTwoKummerClass`, `RankTwoDevissage`,
+  `RankTwoBridge`). Main names: `IsStrictExact.homEquivQ`, `IsStrictExact.nat_card_hom_cris_quot`,
+  `IsStrictExact.comp_eq_zero_iff_gen`, `IsStrictExact.nat_card_eq_mul`, `HasRankOneFlag`,
+  **`HasRankOneFlag.nat_card_hom_cris_eq`**, `IsStrictExact.flag_length_add`, **`IsStrictExact.exists_comp_eq_of_flag`**;
+  `TateQuot`, `tateTors`, `tateGal`, **`exists_tate_comparison_of_eq`**, `exists_kummer_comparison`,
+  `exists_eq_one_add_mul_mul_pow`, **`exists_tate_comparison`**, **`not_resSplit_of_tateComparison`**.
+- **Statement.**
+  - For a strict sequence `0 → A → E → M_b(u′) → 0` (`b ≤ p − 2`, `u′ ≠ 0`) the morphisms `E ⟶ X` are the pairs
+    `(g : A ⟶ X, y ∈ Fil^b X)` with `φ_b y = g(c) + u′y`, so `#T*(E) = #T*(A)·p` and restriction to `A` is onto; for any
+    strict sequence, `T*` is exact in the middle and `#E = #A·#B`. For modules with a flag of rank-one quotients
+    (`HasRankOneFlag E n`, an inductive predicate): `#T*(E) = #E = p^n`, lengths add, and `0 → T*(B) → T*(E) → T*(A) → 0`
+    is exact. Length here is length as a `W`-module: a simple FL object of rank two (Serre's `ω₂`, the supersingular
+    case) has no rank-one flag and is not covered.
+  - Over `K̄ = PadicAlgCl p`, `p` odd, with `TateQuot q = K̄ˣ/q^ℤ` and `tateTors q` its `p`-torsion: if
+    `q = (1 + pk)γ^p`, `γ ∈ ℚ_pˣ`, `q` not a root of unity, there is an additive bijection
+    `Φ : T*(M(1, 1, 1, −k)) ≃ tateTors q` commuting with `G_{ℚ_p}`, `Φ(i(π ≫ g_ζ) + j f_β) = ζ^i(βγ)^j`. Every
+    `q ∈ ℤ_p ∖ 0` with `p | v(q)` has this form, so for every Tate parameter with `‖q‖ < 1`, `p | v(q)`, the class of
+    the FL module is `c = −k`, the Kummer class of `q`. With S74's bridge: a residually upper-triangular `σ` whose
+    reduction is such a `tateTors q` with `p ∤ k` is not `ResSplit`.
+  - `tateTors q` is the `p`-torsion of the Tate quotient; that it is `E_q(K̄)[p]` is Tate's uniformization (classical,
+    not formalised: TauCeti's `tateDivisionPoint` needs a complete field, and `PadicAlgCl` is not complete).
+- **Classical link.** Fontaine–Laffaille (1982) `[memory]`: the length formula and exactness of `T*`, here for flagged
+  modules; Serre (1987, §2.4) `[memory]`: for a Tate curve, `E_q[p]` is peu ramifié iff `p | v(q)`, with class the Kummer
+  class of `q`; Kummer theory of `K̄ˣ/q^ℤ`. Our link: the comparison is the explicit bijection
+  `ζ^i(βγ)^j ↔ i(π ≫ g_ζ) + j f_β` on the truncated crystalline period of 1.148, and the lane's `j = 1` extension
+  (1.155) is the Tate curve's `p`-torsion. No novelty is claimed.
+- **Open.** The comparison `Φ` of 1.150 is no longer an input for Tate curves with `p | v(q)`; it stays for good
+  ordinary reduction (the Serre–Tate parameter in `1 + 𝔪_{W(𝔽̄_p)}` with a Frobenius twist; none of the libraries has
+  Serre–Tate) and for the crystalline lattice of `ρ_f` in weight `k ≤ p − 1`. Not started: the irreducible rank-two
+  object `ω₂` (`z^{p²} = −uϖz`; the lower bound `p²` is elementary, the upper bound needs a degree-`p²` analogue of
+  `exists_root_integer`). Also open: extensions of flagged modules are flagged (needs sub-objects of FL modules); full
+  faithfulness on the image; `E_q[p] = tateTors q` through a complete finite extension `ℚ_p(ζ, β)`; the split direction
+  `p | k`.
+- **Could parallel.** Fibre: the Kummer class of `q` modulo `p`-th powers is the local shadow of the global Kummer
+  classes of `GaloisSelmer/KummerPlane` over `ℚ(μ_ℓ)`; a Tate curve over `ℚ` (multiplicative reduction at `p`) would
+  join the two.
