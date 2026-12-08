@@ -7073,3 +7073,58 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   analytic properties come from counting lattice points rather than from unfolding. The same applies to every pair
   among the corpus's CM forms (`f₁₆`, `f₂₇`, and the weight-2 CM newforms of conductors 27, 32, 36 and 64) and to
   `L(Sym²)` of a CM form.
+
+### 1.205 Kolyvagin's argument, Layer A in part: the abstract bound `Sel = k·κ₁`; the local step at a Kolyvagin prime, `(H¹(K_λ, E[p]), H¹_ur)` a Lagrangian involution under `Gal(K_λ/ℚ_ℓ)`; reciprocity on a finite set of places; what a surjective `ρ̄_p` gives over `K` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms or fewer (134 declarations rechecked by the main session; `conjCoeff` and two
+  companions use `propext`, `Quot.sound`; `conj_mem_of_normal` only `propext`). S79 stage K1, Layer A without step C.
+  - Files: `TauTrack/Kolyvagin/{KolyvaginArgument, LagrangianEigen, LocalAtKolyvaginPrime, ConjugationAction,
+    Conjugation, LocalInvolution, LocalGlobal, Reciprocity, RhoBar, Surjective}.lean`.
+  - Main names: **`KolyvaginArgument.sel_eq_span`**, `LagrangianInvolution.eq_zero_of_pairing_eq_zero`,
+    `LagrangianInvolution.of_finrank`, `finrank_unramified_le_two`, `lagrangianInvolution_unramified`,
+    `galoisConj`, `galoisConj_galoisConj`, **`localTateWeilPairing_galoisConj`**, `galoisConj_mem_unramified`,
+    `exists_mem_unramified_evalH1_eq`, **`lagrangianInvolution_galoisConj`**,
+    `lagrangianInvolution_galoisConjOf`, **`torsionRes_galoisConj`**, **`sum_localTateWeilPairing_eq_zero`**,
+    `RhoBarSurjective`, `exists_smul_eq_sq_of_rhoBarSurjective`, `exists_smul_eq_neg`,
+    `eq_bot_or_eq_top_of_smul_mem`, `exists_eq_smul_of_commute`, `eq_top_of_forall_relation`.
+  - No named inputs. `KolyvaginArgument` is a structure of hypotheses of the abstract theorem; Layer A's
+    assembly is to discharge every field for `E/K`. The local theorems take the Kolyvagin-prime conditions as
+    hypotheses (`Φ²` a Frobenius of `K_λ`, inertia trivial on `E[p]`, `Φ` an involution of `E[p]` other than `±1`),
+    which step C discharges at the primes Chebotarev provides.
+- **Statement.**
+  - *The abstract bound* (`sel_eq_span`). Over a field with `2 ≠ 0`: a space `H` with an involution `τ`, a subspace
+    `Sel`, localizations `loc_ℓ` into Lagrangian involutions `(V_ℓ, U_ℓ)`, and classes `κ₁, κ_ℓ, κ_{ℓ₁ℓ₂}` with
+    (A1) `0 ≠ κ₁ ∈ Sel`, (A2) alternating `τ`-signs, (A4) `loc κ ∉ U` where the previous class localizes nonzero,
+    reciprocity against `Sel`, and the Chebotarev property for two independent eigenvectors. Then `Sel = k·κ₁`.
+  - *The local step.* For a `τ`-stable `U` containing its own orthogonal, with each eigenspace in `U` at most a line,
+    `δ`-eigenvectors `x ∈ U`, `y ∉ U` with `B x y = 0` force `x = 0`. At a finite extension `F/ℚ_ℓ`, `ℓ ≠ p`:
+    `H¹_ur(F, E[p])` contains its orthogonal (TauCeti's unramified duality) and has dimension `≤ 2`.
+  - *The involution at a Kolyvagin prime.* `Gal(F/k)` acts on `H¹(F, E[p])`; the local Tate pairing is invariant
+    (our argument: restriction of the Brauer group is onto, so `Br F` is fixed). It preserves `U`, and evaluation at
+    `Φ²` intertwines it with `Φ` on `E[p]`, so it is not `±1` on `U`. Hence `(H¹(K_λ, E[p]), U)` is a
+    `LagrangianInvolution` (`lagrangianInvolution_galoisConj`). Localization commutes with the action for every
+    commuting square of separable-closure embeddings (`torsionRes_galoisConj`), and such a square always exists.
+  - *Reciprocity.* For `K` with no real place, if `⟨a_v, b_v⟩_v = 0` outside a finite `S`, then
+    `Σ_{v∈S} ⟨a_v, b_v⟩_v = 0` (from TauCeti's global reciprocity for the Weil cup product).
+  - *Large image over `K`.* If `ρ̄_p : G_ℚ → Aut(E[p])` is onto and `[K : ℚ] = 2`, the square of every automorphism
+    of `E[p]` is realised in `G_K` (`exists_smul_eq_sq_of_rhoBarSurjective`). From squares alone, for `p` odd: some
+    element acts as `−1` (Sah), `E[p]` is irreducible, its commutant is the scalars (Schur), and a stable subspace of
+    `E[p]²` with no scalar relation is everything (the joint image).
+- **Not in Lean.** Step C: global-to-local Frobenius (C1), `Φ²` a Frobenius of the unramified quadratic `K_λ`
+  (C2), inertia trivial on `E[p]` at good `λ ∤ p` (C3), the eigenvalue conditions (C4), the field cut out by two
+  classes and the joint Chebotarev step (C5), infinitely many such primes (C6); then the assembly
+  `Sel_p(E/K) = 𝔽_p·κ₁`. Layer B (the Heegner system) is not started.
+- **Classical link.** Kolyvagin (1988–1990); Gross, *Kolyvagin's work on modular elliptic curves* (1991), whose
+  depth-two argument with the sign decomposition under complex conjugation this follows `[memory]`; Mazur–Rubin,
+  *Kolyvagin systems* (2004) for the general framework `[memory]`; Sah's lemma; Tate local duality.
+
+  Our links reaching classical results: TauCeti's unramified duality, global reciprocity and restriction maps,
+  used as given; the abstract `LagrangianInvolution`, which isolates the one linear-algebra fact the local step
+  needs; the invariance of the local pairing through the surjectivity of `Br` restriction rather than
+  corestriction; the "squares realised in `G_K`" form of large image, which gives Sah, Schur and the joint image
+  without computing the image of `G_K`. No novelty is claimed.
+- **Open.** Step C (C1–C6) and the assembly; Layer B; K3.
+- **Could parallel.** Fibre: a Lagrangian involution with lines as eigenspaces kills any isotropic eigenvector paired
+  to zero against a non-unramified one. The same structure is the local step of every Euler-system bound (Heegner
+  points, Kato's elements, Kolyvagin systems in Mazur–Rubin's sense), and in the corpus's language a quadratic
+  space with an orthogonal involution: S49's parity and the null-cone configuration.

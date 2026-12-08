@@ -223,3 +223,13 @@ weight `3/2` item left open in S57.
   Decided by the main session: K1 takes `p` inert in `K`, which makes the local condition at `p` free; Mazur's lemma
   on unramified extensions (N1), needed only for `p` split, is to be built later rather than assumed. For 11a1:
   `p = 3` with `K = ℚ(√−7)`; `p = 7` with `D = −8`.
+- **8 Dec 2026, lane E: K1 Layer A without step C (STRUCTURES 1.205).** The abstract bound `Sel = k·κ₁`
+  (`KolyvaginArgument.sel_eq_span`); the local step, `(H¹(K_λ, E[p]), H¹_ur)` a Lagrangian involution under
+  `Gal(K_λ/ℚ_ℓ)` given the Kolyvagin-prime conditions; localization commuting with the action; reciprocity on a
+  finite set; and from a surjective `ρ̄_p`, squares realised in `G_K`, hence Sah's `−1`, irreducibility, Schur and
+  the joint image. Left for Layer A: step C (global-to-local Frobenius, `Φ²` a Frobenius of `K_λ`, inertia
+  trivial, eigenvalues, the field cut out by two classes, infinitely many primes) and the assembly. Decided by the
+  main session: `ℚ_ℓ` as TauCeti's `adicCompletion` (for the decomposition-group lemmas); complex conjugation as a
+  parameter `τ` with its three properties as hypotheses, the witness lemma from lane A's `det_galRep`. Lane A
+  provides the `TorsionCoeff` form of `ρ̄_p` onto for 11a1 and 37a1, and the restriction-to-`G_{K(E[p])}` injectivity
+  (Sah + inflation–restriction) for C5.
