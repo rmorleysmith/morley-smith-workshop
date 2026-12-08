@@ -1,5 +1,7 @@
 # Morley-Smith workshop
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24966434.svg)](https://doi.org/10.5281/zenodo.24966434)
+
 A working notebook in Lean 4: where new results are built, checked and written up before the finished ones are
 promoted to [morley-smith-formal](https://github.com/rmorleysmith/morley-smith-formal). Every proof here is checked by
 Lean; not every line of work here is finished.
@@ -56,8 +58,11 @@ results in the Challenge/Solution format on Lean `v4.35.0`.
 - [hsln-archive](https://github.com/rmorleysmith/hsln-archive): the June 2026 files, unchanged, timestamped in Bitcoin.
 - [fugue](https://github.com/rmorleysmith/fugue): the audit of those files.
 - [l-functions-and-physics](https://github.com/rmorleysmith/l-functions-and-physics): notes on L-functions and physics.
-- [morley-smith-formal](https://github.com/rmorleysmith/morley-smith-formal): the finished, Comparator-checked results.
+- [morley-smith-formal](https://github.com/rmorleysmith/morley-smith-formal): the finished, Comparator-checked results
+  (DOI [10.5281/zenodo.24966373](https://doi.org/10.5281/zenodo.24966373)).
 
-## Licence
+## Cite and licence
 
-Apache 2.0 (see `LICENSE`).
+Cite with the metadata in [`CITATION.cff`](CITATION.cff) (GitHub's "Cite this repository" button). Every
+release is archived on Zenodo: [10.5281/zenodo.24966434](https://doi.org/10.5281/zenodo.24966434) (all versions;
+`v1.0.0` is [10.5281/zenodo.24966435](https://doi.org/10.5281/zenodo.24966435)). Apache 2.0 (see `LICENSE`).

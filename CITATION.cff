@@ -4,7 +4,9 @@ title: "Morley-Smith workshop: theta series, the Dirichlet algebra and the Siege
 authors:
   - family-names: Morley-Smith
     given-names: Richard
+version: 1.0.0
 date-released: 2026-12-08
+doi: 10.5281/zenodo.24966434
 repository-code: https://github.com/rmorleysmith/morley-smith-workshop
 license: Apache-2.0
 keywords:
