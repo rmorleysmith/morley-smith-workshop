@@ -7636,8 +7636,12 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Selmer bound from local Tate duality at the primes above Kolyvagin primes. Our links that reach it: the abstract
   Lagrangian-involution form of the local step (1.205), lane A's large image and complex conjugation (1.203–1.207),
   TauCeti's Chebotarev and decomposition groups.
-- **Absence listing (8 Dec 2026).** TauCeti at pin `0ebf08e`: `grep -ril kolyvagin` gives citations only (Rubin's
-  cyclotomic Euler system preliminaries, unramified cohomology); upstream TauCeti has `LinearAlgebra/SelmerData`
+- **Absence listing (8 Dec 2026, corrected the same day).** TauCeti at pin `0ebf08e`: `grep -ril kolyvagin` lists 16
+  files. One has content: `Algebra/MonoidAlgebra/KolyvaginDerivative.lean`, Kolyvagin's derivative and lifted-norm
+  operators in `k[G]` with `(σ − 1)D(σ, m) = mσ^m − N(σ, m)` and the product form `(σ_q − 1)D_r = (m_q − N_q)D_{r/q}`
+  (used in 1.225). `LinearAlgebra/SelmerData.lean` is Mazur–Rubin's local-condition algebra; the other 14 cite
+  Rubin, Mazur–Rubin or Burns–Sakamoto–Sano (cyclotomic Euler system preliminaries, unramified cohomology). The first
+  version of this listing said "citations only", which missed the derivative file. Upstream TauCeti has `LinearAlgebra/SelmerData`
   (Mazur–Rubin's local-condition algebra, no Kolyvagin bound). Mathlib: no hit. `morley-smith-formal` origin/main:
   `EulerSystemPieces`, `Curve11ThreeInputs` (earlier corpus inputs, no Selmer bound). `gh search code "Kolyvagin
   language:Lean"`: Alpöge's GRH replay and LeanPool (cyclotomic Kolyvagin derivatives), CBirkbeck/AINTLIB (Thaine),
@@ -7866,3 +7870,36 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `ℚ(√−7)` (h = 1, `y_K = P`, `L(E^{−7}, 1) ≠ 0` proved).
 - **Could parallel.** 11a1 with 1.198's level-11 Gross points (`grossTable11`); Waldspurger's formula for the
   weight-3/2 form attached to 37b1 (the `m_D` as its coefficients); S73's route B embedding counts.
+
+### 1.225 Kolyvagin's Layer B, first part: an abstract Heegner system, the derivative points `P_s` invariant mod `p`, their descent classes `κ_s ∈ H¹(K, E[p])` by an explicit cocycle, and `κ_∅ ≠ 0 ⟺ y_K ∉ pE(K)` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms or a subset (52 declarations rechecked by the main session).
+  - Files: `TauTrack/Kolyvagin/{DerivativeInvariance, DescentClass, HeegnerSystem}.lean`; sheet
+    `docs/CS-KOLYVAGIN-K1.md` (Layer B section, B1–B8).
+  - Main names: `groupRingAct`, **`sub_smul_groupRingAct_prod`**, `sub_smul_groupRingAct_prod_mem`,
+    `forall_mem_closure_smul_sub_mem`, **`smul_sum_sub_sum_mem`**; `DescentDatum`, `DescentDatum.ofForall`,
+    **`Q_mul`**, `Q_mem_Z1`, `descentCocycle_mem_Z1`, **`descentClass`**, `descentClass_eq_descentClass`,
+    **`explicitCoeff1_descentClass`**, `descentClass_eq_kummerMap`; `GaloisLevel`, **`HeegnerSystem`**,
+    `derivativePoint`, **`smul_derivativePoint_sub_mem`**, `kappa`, **`exists_basePointCoeff_eq`**,
+    `kappa_empty_eq_kummerMap`, **`kappa_empty_ne_zero_iff`**.
+  - No named inputs. `HeegnerSystem` is data: levels `K[s]` with Galois groups `Γ_s`, generators `σ_q` of order `m_q`,
+    `p ∣ m_q`, `p ∣ a_q`, transversals, points `y_s ∈ E(K[s])` (S1) and the trace relation
+    `Tr_{K[s]/K[s∖q]} y_s = a_q y_{s∖q}` (S2). `E(K[s])[p] = 0` (B3) is an explicit hypothesis.
+- **Statement.**
+  - *B2.* With TauCeti's `sub_one_mul_prod_kolyvaginDerivative`, `(σ_q − 1)D_s y = m_q D_{s∖q} y − a_q D_{s∖q} y'`
+    when `N_q y = a_q y'`, so the difference lies in `pA` when `p ∣ m_q, a_q`; checking generators suffices, and
+    `P_s = Σ_r r·D_s y_s` is `Γ_s`-invariant mod `pE(K[s])`.
+  - *B4.* For `N` open normal, `P ∈ M^N`, `M^N[p] = 0` and `pQ_g = gP − P`: `Q(gh) = gQ_h + Q_g`, `Q = 0` on `N`, and
+    `g ↦ gR − R − Q_g` (`pR = P`) is a continuous cocycle with values in `E[p]`. Its class does not depend on `R`, its
+    image in `H¹(K, E)` is `−[Q]`, and on `N` it is the Kummer cocycle; if `P ∈ E(K)` the class is TauCeti's
+    `kummerMap P`.
+  - *S5, B8.* `P_∅ = Tr y_∅` comes from `y_K ∈ E(K)` (proved), and `κ_∅ ≠ 0 ⟺ y_K ∉ pE(K)`.
+- **Not in Lean.** B5 (`τκ_s = ε(−1)^{|s|}κ_s` from (S4)); B6 (the local conditions from `−[Q]`, with (h3)
+  `E(K_v)[p] = 0` at `v ∣ N`); B7 (the singular parts); B1 (the ring class tower `K[s]` and Heegner points on
+  `X₀(N)` over it, a witness of `HeegnerSystem`).
+- **Classical link.** Kolyvagin (1990); Gross (1991), §§3–4: the derivative `D_ℓ = Σ iσ_ℓ^i`, Proposition 3.6
+  (invariance mod `p`) and the descent class `c(n)`. Our links that reach them: TauCeti's derivative operators,
+  continuous cocycles and Kummer map; 1.221's Theorem B as the target.
+- **Open.** B5, B6, B7, then B1 and the 11a1 instance with lane A's (h5) (1.217).
+- **Could parallel.** The same `HeegnerSystem` interface for Rubin's cyclotomic units (TauCeti's
+  `ExtendedCyclotomicNumber`), giving the class-group bound of Thaine–Kolyvagin–Rubin.

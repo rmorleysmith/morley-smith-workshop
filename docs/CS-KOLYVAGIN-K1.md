@@ -392,3 +392,93 @@ At each, `ℓ` is inert in `K` and `3 ∣ ℓ + 1`, `3 ∣ a_ℓ`.
 10. `Kolyvagin/Main.lean`: K1 and the corollary over `ℚ`.
 
 Layer A (items 1–6) is independent of H2 and can proceed first.
+
+## 9. Layer B after Layer A (update, 8 Dec 2026)
+
+Layer A is complete (STRUCTURES 1.218, 1.221). Theorem B, `selmerSpace_eq_span_of_isKolyvaginFamily`
+(`Kolyvagin/SelmerSystem.lean`), proves `Sel_p(E/K) = 𝔽_p·κ₁` for TauCeti's `selmerGroup` with local
+conditions at every place. Its only input is an `IsKolyvaginFamily`. That is a family of classes `κ₁`, `κ_ℓ`,
+`κ_{ℓ₁ℓ₂}` indexed by the Kolyvagin places `w | v` away from a finite set, satisfying:
+- (A1) `κ₁ ∈ Sel_p(E/K)` and `κ₁ ≠ 0`;
+- (A2) the eigenvalues `ε`, `−ε`, `ε` of `τ`;
+- (A3') `IsSelmerAway`: the Selmer conditions hold at every place, archimedean ones included, outside `w`
+  (respectively outside `w₁, w₂`);
+- (A4) the singular parts.
+
+Layer B builds such a family from a Heegner system.
+
+**Objects.**
+- `G = G_K` acts on `M = E(Kˢ)` (TauCeti's `PointCoeff`), and `E[p]` is `TorsionCoeff p`.
+- *The tower.* For a set `n` of at most two Kolyvagin places there is a field `K[n] ⊂ Kˢ`, finite and Galois over
+  `k`. Its group `G_n = G_{K[n]}` is open and normal in `G_K`. The quotient `Γ_n = Gal(K[n]/K)` is abelian.
+- *The generators.* For `ℓ ∈ n`, `σ_ℓ ∈ G_K` restricts to a generator of `Gal(K[n]/K[n∖ℓ])`. That group is cyclic
+  of order `m_ℓ`, with `m_ℓ = ℓ + 1` for `k = ℚ`.
+- *The points.* `y_n ∈ M^{G_n}`, and `y_K = Tr_{K[∅]/K} y_∅`.
+- *The derivatives.* `D_ℓ = kolyvaginDerivative ℤ σ_ℓ m_ℓ` (TauCeti) acts on `M` through
+  `MonoidAlgebra.lift ℤ G (Module.End ℤ M)`, and `D_n = ∏_{ℓ∈n} D_ℓ`.
+- *The derivative point.* `P_n = Σ_{r∈R} r·D_n·y_n`, with `R` a transversal of `Γ_n/Gal(K[n]/K[∅])`. For class
+  number one, `R = {1}`. This covers 11a1 and 37a1 with `K = ℚ(√−7)`, and the alternative fields `D = −8, −19, −43`
+  of §7.
+- *The class.* `κ_n ∈ H¹(K, E[p])` is the descent class of `P_n`.
+
+**Interactions.**
+- *B2.*
+  - (S2), the identity `(σ_ℓ − 1)D_ℓ = m_ℓ − N_ℓ` and `p ∣ m_ℓ`, `p ∣ a_ℓ` give `(σ_ℓ − 1)D_n y_n ∈ pE(K[n])`.
+  - These differences generate the action of `Gal(K[n]/K[∅])`, so `D_n y_n` is invariant mod `p` under that group.
+  - The transversal sum `P_n` is then `Γ_n`-invariant mod `p`.
+- *B4, by an explicit cocycle.*
+  - Assume `E(K[n])[p] = 0` (B3). For each `g ∈ G_K` there is then a unique `Q_g ∈ E(K[n])` with
+    `pQ_g = (g − 1)P_n`.
+  - Choose `R` with `pR = P_n`. Then `c(g) = gR − R − Q_g` is a continuous cocycle with values in `E[p]`.
+  - `g ↦ Q_g` is constant on the cosets of the open subgroup `G_n`, so it is locally constant.
+  - On `G_n` the cocycle `c` is the Kummer cocycle of `P_n`.
+  - The image of `[c]` in `H¹(K, E)` is the inflation of `g ↦ −Q_g`. The local conditions are read from this.
+- *B5.* (S4) and `τ σ_ℓ τ⁻¹ = σ_ℓ⁻¹` on `K[n]` give `τ P_n ≡ ε(−1)^{|n|} g P_n` mod `pE(K[n])` for some `g ∈ G_K`.
+  Hence `galoisConj τ κ_n = ε(−1)^{|n|} κ_n`.
+- *B6.*
+  - At places outside `n` and away from `Np`: the class is unramified there and good reduction holds, so (A3')
+    follows. TauCeti's `range_kummerMap_eq_unramifiedTorsionCohomology` applies.
+  - Above `p`: the place splits completely, by (h1).
+  - Above `N`: `E(K_v)[p] = 0`. This is (h3), an explicit hypothesis of the Layer B theorem; for 11a1 at `p = 3` it is
+    `LocalTorsion11`.
+- *B7.* (S3) and reduction at `w | ℓ` give (A4), as in §3.
+
+**What the libraries have** (TauCeti `0ebf08e`, grep; octo on the Mathlib corpus, 8 Dec 2026).
+- *TauCeti, ring class fields.*
+  - `ringClassField O`, `ringClassArtinEquiv : Pic O ≃* Gal(ringClassField O/K)`;
+  - `isArithFrobAt_ringClassArtinEquiv_picClass`, `isUnramifiedAt_ringClassField`;
+  - `ringClassField_le_ringClassField(_iff)`, `finrank_ringClassField`, `ncard_primesOver_ringClassField_*`.
+- *TauCeti, orders.*
+  - `intAddMulOrder K f`, the order of conductor `f`, with `conductor_intAddMulOrder` and
+    `card_pic_intAddMulOrder_*`;
+  - `residueUnitsToPic`, with `range_residueUnitsToPic = ker picToClassGroup` and `ker_residueUnitsToPic`;
+  - `mapPic` for maps of orders.
+- *TauCeti, derivatives.* `kolyvaginDerivative`, `liftedNorm`, `sub_one_mul_kolyvaginDerivative_of_pow_eq_one`,
+  `sub_one_mul_prod_kolyvaginDerivative`.
+- *TauCeti, curves.*
+  - `kummerCocycle`, `kummerMap_eq_H1pi`;
+  - `torsionRes_torsionRes`, `pointRes_eq_pointRes`;
+  - `torsionRes_mem_unramifiedTorsionCohomology_of_mem_selmerGroup`.
+- *Mathlib (octo).* `CommRing.relPic` and `Submodule.unitsQuotEquivRelPic` (relative Picard groups); `ClassGroup`
+  functoriality.
+  - The queries were: ring class field Galois groups as cyclic of order `ℓ + 1`; the exact sequence for the
+    Picard group of an order; Heegner points; class groups of orders. None returned a ring class field or a
+    Heegner point.
+- *Not in the libraries.*
+  - `Gal(K[nℓ]/K[n])` as a kernel of `mapPic`, its cyclicity and its order;
+  - the splitting of `λ` in `K[n]` and its total ramification in `K[nℓ]`;
+  - Heegner points.
+  - These form B1, to be built from `residueUnitsToPic` and `ringClassArtinEquiv`. The Heegner points stay data
+    (h4).
+
+**What to read.**
+- Gross 1991: the construction of the derivative classes and their cocycle, their local behaviour, and the
+  computation at `λ`.
+- Rubin, *Euler Systems*, Chapter IV: derivative classes and the descent.
+
+**Lean order for Layer B.**
+1. `Kolyvagin/DerivativeInvariance.lean`: B2 for an abelian group acting on a module, by `MonoidAlgebra.lift`.
+2. `Kolyvagin/DescentClass.lean`: B4, the explicit cocycle and its restriction to `G_n`.
+3. `Kolyvagin/HeegnerSystem.lean`: (S1)–(S5) on an abstract tower; `P_n`, `κ_n`; B5.
+4. `Kolyvagin/RingClassTower.lean`: B1, the tower data for `K[n] = ringClassField (intAddMulOrder K n)`.
+5. B6 and B7, then the instantiation for 11a1 and 37a1.
