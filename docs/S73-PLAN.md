@@ -4999,3 +4999,154 @@ Each of the three models now has Lipschitz dependence on the data:
   Kraichnan).
 - (e) Cheskidov's range `α < 1/3` for the viscous dyadic model, by a sharper treatment of the
   dissipation.
+
+*Update, 8 Dec 2026.* The owner chose (d) first, then (c), and suggested searching the corpus for
+links; both are done in §18. (e) is not chosen for now. The Mellin route of §10.5 stays undecided.
+
+## 18. Round 14: Liouville for the Galerkin flow, and Leray–Hopf weak solutions (8 Dec 2026)
+
+The owner's choice of 8 Dec 2026, relayed by the main session: (d) Liouville, then (c) Leray–Hopf,
+each after a search of the corpus. Commits:
+- `f5a7327`: Liouville's theorem and Kraichnan's absolute equilibria;
+- `ea1dcb7`: bounds uniform in the truncation;
+- `214d0f0`: Leray–Hopf weak solutions.
+
+Files `S73/GalerkinLiouville.lean` (559 lines), `S73/LerayHopfBounds.lean` (402),
+`S73/LerayHopf.lean` (538). Standard axioms.
+
+### 18.1 Liouville's theorem (Lee 1952)
+
+**Lee's observation.** The velocity of mode `k` does not depend on the modes `±k`. In
+`B_k(u) = ∑_p i(û_p · (k − p)) û_{k−p}` the modes `±k` enter only through `p ∈ {k, −k, 0, 2k}`:
+- `p = k` gives the coefficient `û_k · 0 = 0`;
+- `p = −k` gives `û_{−k} · 2k`, which is `0` because `û_{−k} · k = 0`;
+- `p = 0` gives `û_0 = 0`, since `0 ∉ S`;
+- `p = 2k` gives `û_{2k} · (−k) = −½ û_{2k} · 2k = 0`.
+
+So the derivative of the field has no diagonal blocks, and its trace on `V(S)` is `0`: the
+truncated Euler field is divergence free on phase space.
+
+**Lean** (`S73/GalerkinLiouville.lean`).
+- **`hasDerivAt_det`**: Jacobi's formula along a curve. If `J' = A ∘ J` then
+  `(det J)' = tr(A) det J`. Proof: `det(J + sAJ) = det(1 + sA) det J` and
+  `Matrix.det_one_add_smul`.
+- **`F_add_smul_apply`**, **`fderiv_F_apply_self`**: Lee's observation. Along `x + sh` with `h`
+  supported on `{k, −k}`, the `k`-th component of the field is constant.
+- `proj`: symmetrise, then Leray, mode by mode. It is a projection `St(S) → V(S)` that keeps
+  supports inside `{k, −k}`.
+- **`trace_fderiv_F_comp_proj`**, **`trace_fderiv_gA`**: the trace on `V(S)` vanishes.
+  - `tr_V(P ∘ DF ∘ ι) = tr_St(DF ∘ ι ∘ P)` (`LinearMap.trace_comp_comm'`).
+  - In the basis `Pi.basis` of `Pi.basis` of `Complex.basisOneI`, every diagonal entry is `0`.
+- `gA`: the cut-off field `P ∘ G_A ∘ ι`, globally Lipschitz and `C¹`. Its flow is Tau Ceti's
+  `flowOfLipschitz`, with the variational equation `hasDerivAt_fderiv_flowOfLipschitz`.
+  **`PhiA_eq`**: below energy `A` it is the Galerkin flow.
+- **`det_fderiv_PhiA`**, **`det_fderiv_flowMap`**: `det Dφ_t = 1` on all of `V(S)`.
+- **`measurePreserving_flowMap`**: every `φ_t` preserves every Haar measure of `V(S)`, by the
+  change of variables `lintegral_abs_det_fderiv_eq_addHaar_image`.
+  `measurePreserving_flowMap_ball` is the case of the lattice ball `S_N`.
+- `measurePreserving_withDensity`: a density invariant under the flow gives an invariant measure.
+- **`Hel_flowMap_inviscid`**: the helicity is conserved, from `GalerkinHelicity.helicity_const`.
+- **`measurePreserving_absEquilibrium`**: Kraichnan's absolute equilibria
+  `e^{−αE − βH} dμ` are invariant for all real `α, β`. They are finite measures when `α` is
+  large against `|β|` times the largest `|k|`; that is not formalised.
+
+### 18.2 Leray–Hopf weak solutions in Fourier variables
+
+For `ν > 0` and data `u₀` that is real, divergence free, has zero mean and has every finite
+partial energy `≤ E₀` (`IsData`).
+
+**Uniform bounds** (`S73/LerayHopfBounds.lean`). Let `approx h ν N` be the Galerkin solution on
+`S_N` from `trunc N u₀`. For `t ≥ 0`, uniformly in `N`:
+- `ebound_approx`: every finite partial energy is `≤ E₀`;
+- `energy_add_integral_diss`: Leray's energy equality `E(t) + 2ν∫₀ᵗ D = E(0)`, where
+  `D = ∑|k|²|û_k|²`;
+- `integral_diss_le`: `∫₀ᵗ D ≤ E₀/(2ν)`;
+- `norm_approx_sub_le`: `|û_k(t) − û_k(s)| ≤ L_k|t − s|`, with
+  `L_k = ‖P_k‖‖·k‖E₀ + ν|k|²E₀^{1/2}`;
+- `norm_nonlin_sub_head_le`: the triads off the head `{|p| ≤ m}` cost at most
+  `c_k(D + E₀)/(2m)`.
+
+These rest on the triad bound `|trm k u p| ≤ c_k|û_p||û_{k−p}|` (`norm_trm_le`) and on
+`∑_{p ∈ F}|û_p||û_{k−p}| ≤ E` (`sum_mul_norm_le`, using that `p ↦ k − p` is injective).
+
+**Limits** (`S73/LerayHopf.lean`).
+- **`summable_trm`**: for finite energy and divergence free `u`, the series `B_k(u)` converges
+  absolutely, and `‖B_k(u)‖ ≤ c_k E` (`norm_B_le`).
+- **`exists_subseq`**: the samples `(k, q) ↦ û^N_k(max(q, 0))` on `ℤ³ × ℚ` lie in a product of
+  closed balls of radius `E₀^{1/2}`, which is compact by Tychonoff (`isCompact_univ_pi`). A
+  subsequence converges at every point (`IsCompact.tendsto_subseq`).
+- **`cauchySeq_approx`**: with the uniform Lipschitz bound, the subsequence is Cauchy at every
+  real `t ≥ 0`. The limit is Lipschitz in each mode.
+- `IsLimit`: a limit along `φ`, mode by mode at every `t ≥ 0`, with continuous modes.
+  - `IsLimit.ebound`, `.real`, `.divFree`, `.mean`, `.init`: the closed conditions pass to the
+    limit pointwise.
+  - **`IsLimit.energy`**: the energy inequality on every finite set of modes `K`, by dominated
+    convergence in time:
+    `∑_{k ∈ K}|û_k(t)|² + 2ν∫₀ᵗ ∑_{k ∈ K}|k|²|û_k|² ≤ E₀`.
+  - **`IsLimit.tendsto_integral_nonlin`**: `∫₀ᵗ B^N_k → ∫₀ᵗ B_k(U)`.
+    - For fixed `m`, the head converges by dominated convergence.
+    - The heads of the limit converge to `B_k` (`tendsto_head_sum`).
+    - The rest is at most `C/m` uniformly in `N`, with `C = c_k(E₀/(2ν) + tE₀)/2`, from the
+      dissipation integral.
+    - The abstract three-`ε` lemma `tendsto_of_approx` concludes.
+  - **`IsLimit.intervalIntegrable_B`**: `s ↦ B_k(U(s))` is integrable on `[0, t]`. It is a
+    pointwise limit of continuous heads, and bounded by `c_k E₀`.
+  - `approx_eq`: the Galerkin equation in integrated form (FTC, `galerkinField_eq`).
+  - **`IsLimit.weak`**: the weak form of each mode,
+    `û_k(t) = û_k(0) − P_k∫₀ᵗ B_k(U(s)) ds − ν|k|²∫₀ᵗ û_k(s) ds`. The case `k = 0` is separate:
+    `B_0 = 0` by divergence-freeness.
+- `IsLerayHopf ν u₀ E₀ U`: all of the above as one structure.
+- **`exists_lerayHopf`**: for `ν > 0` and data as above, a subsequence of the approximants
+  converges mode by mode, at every `t ≥ 0`, to a Leray–Hopf weak solution.
+
+Testing Navier–Stokes against `e^{ik·x}` gives exactly the weak form of mode `k`. So this is
+Leray's weak formulation with trigonometric test functions.
+
+### 18.3 Corpus search and links
+
+**Searched first** (per the owner's suggestion).
+- `Siegel/KaehlerCalculus.lean`, `hasDerivAt_det_line`: the expansion
+  `det(1 + sM) = 1 + tr(M)s + O(s²)`. `hasDerivAt_det` is the same expansion along a curve.
+- `Siegel/InvariantMeasure.lean`: the invariant measure on `ℍ_m` by the same change of variables
+  (`lintegral_abs_det_fderiv_eq_addHaar_image`). There the Jacobian is cancelled by a density;
+  here it is `1`.
+- `Haberland/ShearGreen.lean`: a shear has Jacobian `1` because its moving coordinate does not
+  depend on itself. Lee's observation is the same triangular-block structure, mode by mode.
+- Tau Ceti's Hamiltonian Liouville (`Geometry/Symplectic/Manifold/LiouvilleMeasure.lean`). It
+  proves invariance through the symplectic volume form, but the Galerkin–Euler system is not
+  given in canonical coordinates. So the divergence is computed directly.
+- Tau Ceti's `flowOfLipschitz` with its variational equation: used as is.
+- For Leray–Hopf, the corpus supplied the round 12–13 machinery: `exists_galerkinSolution_ball`,
+  `energy_antitone`, `hasDerivAt_energy`, and the cut-off field `G_A`. Compactness and dominated
+  convergence are Mathlib's.
+
+**Links to classical results.** Our links reached these; no novelty is claimed.
+- Lee (1952) and Hopf (1952): Liouville's theorem for truncated Euler. Reached by Lee's
+  observation (no diagonal blocks), Jacobi's formula and the change of variables.
+- Kraichnan (1973): absolute equilibria with energy and helicity.
+- Leray (1934) and Hopf (1951): global weak solutions with the energy inequality. Reached in the
+  Fourier–Galerkin form (Constantin–Foias 1988). Compactness is Tychonoff on `ℤ³ × ℚ` plus
+  equicontinuity, in place of Aubin–Lions.
+
+**Fibre.** The energy again. In the inviscid flow it fixes the spheres and, with the helicity,
+the Gibbs-type densities. In the viscous limit its dissipation integral is what makes the tails
+of `B_k` small uniformly in `N`.
+
+### 18.4 Not formalised; next
+
+**Not formalised.**
+- Finiteness of the absolute-equilibrium measures (`α` large against `|β| max|k|`, up to the
+  normalisation of `E` and `H`), and the microcanonical measure on each energy sphere.
+- Weak continuity of `U` in `L²` as a statement, and the strong energy inequality from almost
+  every starting time. Both follow from what is proved, but neither is stated.
+- The physical-space weak form with smooth divergence-free test functions. It follows from ours
+  by density of trigonometric polynomials; not stated.
+- Uniqueness or regularity of the Leray–Hopf solution. These are the open problem and are not
+  attempted.
+
+**Next (proposals, not agreed).**
+- Weak–strong uniqueness in Fourier variables: a Leray–Hopf solution agrees with a smooth one
+  while the smooth one exists (Prodi–Serrin, Leray).
+- The absolute equilibria as finite measures, with Kraichnan's spectra (per mode proportional to
+  `α/(α² − β²|k|²)`, up to normalisation) computed mode by mode on `S_N`.
+- (e) Cheskidov's range `α < 1/3`, if the owner wants it later.

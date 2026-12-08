@@ -4850,3 +4850,40 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   untwisted kernel is expected to realise `t = 4`, other classes through TauCeti's `genusChar`.
 - **Could parallel.** Fibre: one lattice of signature `(2, 1)` (binary forms, `A₁ ⊕ U`) carries both weights, `2k − 2`
   in `z` by reindexing and `k − ½` in `τ` by Poisson; the `z`-side costs nothing.
+
+### 1.152 The inviscid Galerkin flow preserves Lebesgue measure and Kraichnan's absolute equilibria; the viscous Galerkin flows have Leray–Hopf weak limits in Fourier variables (8 Dec 2026)
+
+- **Status.** Lean, standard axioms. Files `S73/GalerkinLiouville.lean` (commit `f5a7327`),
+  `S73/LerayHopfBounds.lean` (`ea1dcb7`) and `S73/LerayHopf.lean` (`214d0f0`); S73-PLAN §18.
+  Main results:
+  - `hasDerivAt_det`, `fderiv_F_apply_self`, `trace_fderiv_gA`, `det_fderiv_flowMap`,
+    `measurePreserving_flowMap`, `Hel_flowMap_inviscid`, `measurePreserving_absEquilibrium`;
+  - `ebound_approx`, `integral_diss_le`, `norm_approx_sub_le`, `norm_nonlin_sub_head_le`;
+  - `summable_trm`, `exists_subseq`, `IsLimit.energy`, `IsLimit.tendsto_integral_nonlin`,
+    `IsLimit.weak`, `exists_lerayHopf`.
+- **Statement.**
+  - On a symmetric set of nonzero modes, the velocity of mode `k` does not depend on the modes
+    `±k` (Lee's observation). So the truncated Euler field has trace-free derivative on `V(S)`,
+    every time-`t` map has Jacobian `1`, and every Haar measure of `V(S)` is invariant. With
+    energy and helicity conserved, every density `e^{−αE − βH}` is invariant too.
+  - For `ν > 0` and real divergence-free data with zero mean and finite energy, a subsequence of
+    the Galerkin approximants on the lattice balls converges, mode by mode at every `t ≥ 0`, to a
+    Leray–Hopf weak solution: continuous modes, the energy inequality on every finite set of
+    modes, an absolutely convergent nonlinearity `B_k`, and the weak form of each mode
+    `û_k(t) = û_k(0) − P_k∫₀ᵗ B_k − ν|k|²∫₀ᵗ û_k`.
+- **Classical link.** Our links reached the following classical results:
+  - Liouville's theorem for truncated Euler (Lee 1952, Hopf 1952), through Jacobi's formula and
+    the change of variables, as in the corpus's Siegel invariant measure;
+  - Kraichnan's absolute equilibria (1973);
+  - global weak solutions with the energy inequality (Leray 1934, Hopf 1951), in the
+    Fourier–Galerkin form of Constantin–Foias, with compactness by Tychonoff on `ℤ³ × ℚ` and
+    equicontinuity.
+  No novelty is claimed.
+- **Could parallel.**
+  - Fibre: the energy. It fixes the spheres and the Gibbs densities of the inviscid flow, and its
+    dissipation integral makes the tails of `B_k` uniformly small in the viscous limit.
+  - Triangular Jacobians: Lee's observation is the mode-by-mode form of the shear in
+    `Haberland/ShearGreen.lean` (a coordinate that does not depend on itself), and the change of
+    variables is the one in `Siegel/InvariantMeasure.lean`.
+  - Next (not agreed): weak–strong uniqueness in Fourier variables; the absolute equilibria as
+    finite measures with Kraichnan's spectra.

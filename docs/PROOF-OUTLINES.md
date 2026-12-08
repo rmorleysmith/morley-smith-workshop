@@ -8782,6 +8782,61 @@ STRUCTURES 1.146.
 7. **Flow.** `Flow.mk` with `flowMap`, `continuous_flowMap`, `flowMap_add` and `flowMap_zero`.
    `Flow.toHomeomorph` gives the homeomorphisms.
 
+## S73 round 32: Liouville for the Galerkin flow, and Leray–Hopf weak solutions (8 Dec 2026)
+
+`S73/GalerkinLiouville`, `S73/LerayHopfBounds`, `S73/LerayHopf`; S73-PLAN §18, STRUCTURES 1.152.
+
+**Liouville.**
+1. **Jacobi along a curve.** If `J' = A ∘ J` at `t`, write `J(t) + sAJ(t) = (1 + sA)J(t)`. The
+   derivative of `s ↦ det(1 + sA)` at `0` is `tr A` (`Matrix.det_one_add_smul`). Compose with
+   `fderiv det` through `LinearMap.toMatrix`.
+2. **Lee's observation.** `nonlin_add_smul` and the four cases `p ∈ {k, −k, 0, 2k}`
+   (`kc_zero`, `dot_kc_of_double`, `0 ∉ S`). So the `k`-th component is constant along
+   `x + sh` with `h` supported on `{k, −k}`, and `fderiv_F_apply_self` gives a zero diagonal
+   block.
+3. **Trace on the subspace.** Use `proj = Leray ∘ symmetrise`, which keeps supports in
+   `{k, −k}` (`extZ_projFun_of_single`), and `LinearMap.trace_comp_comm'`. The trace becomes the
+   matrix trace in `Pi.basis (Pi.basis Complex.basisOneI)`, and each diagonal entry vanishes.
+4. **Cut-off flow.** `gA = projL ∘ G_A ∘ ι` is `C¹` and globally Lipschitz. Its flow is
+   `flowOfLipschitz`, with `hasDerivAt_fderiv_flowOfLipschitz`. Below energy `A`, `gA` equals
+   the field, so `det DΦ_t` has derivative `0` and value `1` at `t = 0`. `PhiA_eq` (uniqueness
+   with the energy conserved) transfers this to `flowMap`.
+5. **Measure.** `lintegral_abs_det_fderiv_eq_addHaar_image` for the injective map `φ_{−t}` on a
+   measurable `s`, with `|det| = 1`, gives `μ(φ_t⁻¹ s) = μ(s)`. For the densities, use
+   `setLIntegral_comp_preimage`-style invariance and the conservation of `E` and `H`.
+
+**Leray–Hopf bounds.**
+1. **Triads.** `nonlin = ∑_{p ∈ S} trm k u p`. Divergence-free gives
+   `û_p · (k − p) = û_p · k`, so `‖trm‖ ≤ ‖dotL k‖‖û_p‖‖û_{k−p}‖`.
+2. **Energy sums.** `‖a‖‖b‖ ≤ (|a|² + |b|²)/2`, and `p ↦ k − p` is injective
+   (`EBound.sum_shift`), so finite triad sums are `≤ ‖dotL k‖E`. On `|p|² ≥ m²`, weight with
+   `|p|²/m²` for the tail.
+3. **Approximants.** Truncate the data to `S_N`, solve with `exists_galerkinSolution_ball` and
+   choose. The energy equality comes from `hasDerivAt_energy` and FTC. The Lipschitz bound in
+   time is `norm_image_sub_le_of_norm_deriv_le_segment'` with the field bounded by `lip`.
+
+**Leray–Hopf limits.**
+1. **Compactness.** `isCompact_univ_pi` of closed balls in `Wave × ℚ → Vec`, then
+   `IsCompact.tendsto_subseq`, which uses the first-countable instance of the countable product.
+2. **Every real time.** Take a rational `q ∈ (t, t + δ)`. Split
+   `û^m(t) − û^n(t)` through `q` (`norm_add₃_le`) and use the Lipschitz bound.
+   `U k t = limUnder` along the subsequence at `max t 0`; it is Lipschitz, hence continuous.
+3. **Closed conditions.** `tendsto_nhds_unique` against constant sequences for reality,
+   divergence-freeness and the mean. `trunc_eventually` with `StrictMono.tendsto_atTop` gives
+   the initial value.
+4. **Energy inequality.** `le_of_tendsto'` with
+   `intervalIntegral.tendsto_integral_filter_of_dominated_convergence`, bound `∑_K |k|²E₀`.
+5. **Nonlinear term.** `tendsto_of_approx` with `b n m` the head integrals and `c m` the limit
+   heads. Both limits use dominated convergence with bound `‖dotL k‖E₀`. The uniform error
+   integrates `norm_nonlin_sub_head_le` and uses `integral_diss_le`. For the limit heads,
+   `HasSum.comp tendsto_head`, where `head m = {0} ∪ S_{m²}` tends to `atTop` in `Finset Wave`.
+6. **Integrability of `B_k(U)`.** `aestronglyMeasurable_of_tendsto_ae` from the heads, and
+   `HasFiniteIntegral.restrict_of_bounded` with `norm_B_le`.
+7. **Weak form.** `approx_eq` by `integral_eq_sub_of_hasDerivAt`, `galerkinField_eq`,
+   `intervalIntegral_comp_comm` and `integral_smul`. Pass to the limit with
+   `tendsto_nhds_unique` once `k ∈ S_{φ n}`. For `k = 0`, `B_0 = 0` termwise
+   (`dot_kc_neg` and divergence-free).
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
