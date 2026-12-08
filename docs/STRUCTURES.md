@@ -6076,3 +6076,56 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `ā = ā_p` and `ū = −1`.
 - **Could parallel.** Fibre: the slope of the Newton polygon of `[p]`, `1/(p − 1)` or `1/(p² − 1)`, is the level of
   the fundamental character, the same number that 1.179's FL objects carry as the degree of their root equation.
+
+### 1.186 The 5-isogeny descent on `X₀(11)`: `Sel_φ̂(11a1) = 0`, `#Sel_φ(11a3) = 5`, `Ш(11a1)[5] = 0`; BSD for 11a1 from `Ш[3] = 0` and `Ш[p] = 0` (`p ≥ 7`) (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (151 theorems rechecked by the main session). Two named inputs remain, both
+  only in the final theorem: `Ш(11a1)[3] = 0` and `Ш(11a1)[p] = 0` for `p ≥ 7` (true, Ш(11a1) = 0 classically; no
+  witness in Lean). Round 8's Selmer hypothesis is now the theorem `card_selmerGroup_mul_le`. Files
+  `TauTrack/Szpiro/{AtkinSwinnertonDyer11, KernelPoint11, KummerDual11, Places11, Differential11, Tamagawa11,
+  LocalCondition11, Reduction11, SelmerDual11, RelaxedDual11, StrictSelmer11, SelmerBound11}.lean`. Main names:
+  `newform11_mul_modEq`, `pointMap_phi11_A₀`, `weilDualEquiv`, `h1LocalWeilDual_kerRes_eq_kummerMap`,
+  `pullbackDifferential_phi11`, `five_dvd_of_pow_five_eq`, **`selmerGroup_dual_phi11_eq_bot`**,
+  **`shafarevichTateGroupKer_dual_phi11_eq_bot`**, `natCard_relaxedSelmerDual`, `strictSelmer_eq_bot`,
+  **`natCard_selmerGroup_phi11`**, **`card_selmerGroup_mul_le`**, **`torsionBy_sha_five_E11Q`**,
+  **`birchSwinnertonDyer_11a1`**.
+- **Statement.** Let `φ : E₃ = 11a3 → E₁ = 11a1` be Vélu's 5-isogeny with kernel `⟨(0, 0)⟩ ≅ ℤ/5`, so that
+  `E₁[φ̂] ≅ μ₅` by the Weil pairing.
+  - *Dual side.* A class in `Sel_φ̂(E₁)` is a Kummer class `5^i·11^j` (unramified outside `{5, 11}`, trivial class
+    group). The local condition at 11 is trivial, so `5^i·11^j` is a fifth power in `ℚ₁₁`: the valuation gives
+    `5 ∣ j`, and the residue field gives `5 ∣ i` (in `𝔽₁₁` the fifth powers are `±1`, and `5` has order 5). Hence
+    `Sel_φ̂(E₁) = 0` and `Ш(E₁)[φ̂] = 0`.
+  - *Primal side.* The strict Selmer group of `φ` is 0 (Minkowski: no unramified cyclic quintic extension of `ℚ`).
+    The orthogonality bound with `S = {5, 11}` gives `#Sel_φ ≤ 5`, and `E₁(ℚ) = ℤ/5` injects, since
+    `φ(E₃(ℚ)) = 0`. Hence `#Sel_φ(E₃) = 5` and `Ш(E₃)[φ] = 0`.
+  - *Together.* `#Sel_φ̂ · #Sel_φ ≤ 5`, so `Ш(11a1)[5] = 0`. With `Ш[2] = 0` (Vélu at 2, `Velu11`), modularity,
+    Manin's lattice and rank 0, BSD for 11a1 follows from `Ш[3] = 0` and `Ш[p] = 0` for `p ≥ 7`.
+  - *Local data.* `c₁₁(11a1) = 5` (split `I₅`), `c₁₁(11a3) = 1`, `c₅ = 1` for both; `φ*ω₁ = ω₃`; the Kummer
+    ratios are 5 at 11 and 1 at 5.
+  - *Atkin–Swinnerton-Dyer at level 11.* `a(pm) ≡ a(p)a(m) (mod p)` for `p ≥ 7`.
+- **Not in Lean.**
+  - `Ш[3]` and `Ш[p]` for `p ≥ 7`.
+  - The exact local indices: only the upper bounds `≤ 25` at 11 and `≤ 5` at 5, which is all the bound needs.
+  - The dual constant `α_φ̂ = 5`.
+  - Item 0 at `p = 2, 3, 5`.
+- **Classical link.** The 5-isogeny descent on `X₀(11)` (Cassels 1965; Fisher 2001 `[memory]`); Mazur (1977): `⟨A⟩`
+  is the rational cuspidal subgroup of `X₁(11)`, and `μ₅` is the Shimura subgroup of `J₀(11)`; Schaefer (1996)
+  `[memory]` for the local Kummer ratio; Cassels' Selmer-ratio formula, which agrees with
+  `#Sel_φ/#Sel_φ̂ = 5`; the 5-part of BSD, `L(E₁, 1)/Ω = 1/5 = #Ш·5/5²`. Our links reaching classical
+  results:
+  - S56's 27a1 descent made generic (the explicit `H¹` maps, the unramified classes, Minkowski's
+    `eq_one_of_forall_inertia`);
+  - Velu11's `phi11`, S52's Mordell–Weil counts and round 8's descent sequences;
+  - TauCeti's orthogonality bound, Tate algorithm and `finiteKummerRatio_eq_of_isMinimal`, fed by our `φ*ω₁ = ω₃`;
+  - the Cartier/Hasse lane (1.177, 1.181) for the congruences.
+
+  No novelty is claimed.
+- **Open.**
+  - `Ш(11a1)[3]` and `Ш[p]` for `p ≥ 7`. Classically these come from Kolyvagin's Euler system of Heegner points
+    with Gross–Zagier, or a full 3-descent for `p = 3`. Whether to attempt them is the owner's question, together
+    with the Gross–Zagier step for 37a1 (1.184).
+  - Round 8's `ShaFive11.card_point_curve11a3` duplicates `S52.card_point_curve11a3`.
+- **Could parallel.** Fibre: the one arithmetic input is that 5 is not a fifth power mod 11. Equivalently, 11 does
+  not split completely in `ℚ(ζ₅, 5^{1/5})`. The descent has the shape of S56's 3-isogeny descent for `Ш(27a3)[3]`
+  (`S56/Sha27Three*`): a `μ_ℓ` kernel on one side, a constant kernel on the other, and Minkowski for the strict
+  group. There `ℓ = 3`, with cube roots; here `ℓ` is the Eisenstein prime 5 of level 11.
