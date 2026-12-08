@@ -7688,3 +7688,37 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   point. The descent is the Euclidean algorithm for `ℤ³` with the norm `Q`. It works for any positive form with
   covering radius `< 1`; for the Hurwitz order's norm form this is the same rounding as its class number one
   (1.209).
+
+### 1.220 The `χ_D`-twisted generating theta of any twist datum satisfies its `S`-law given one finite identity in the Fourier coefficients of the weights; the identity at `D = −3` by a table in `ℤ[ω]`, so the `S`- and `T`-laws hold there (8 Dec 2026)
+
+- **Status.** Lean, standard axioms or a subset (77 declarations rechecked by the main session).
+  - Files: `TauTrack/ShimuraKohnen/{TwistGeneral, TwistMinusThree}.lean`; numerics
+    `scripts/numerics/shk_twist_general.py` (floats bounded only).
+  - Main names: `sgExp_shiftT`, `row_poissonT`, **`TwistDatum`**, `TwistDatum.what`, `twThetaD`, `bExpC_rescale`,
+    `twBsumD`, **`twThetaD_eq`**, **`TwistDatum.SIdentity`**, `twTermD_S`, **`twThetaD_S`**, **`twThetaD_T`**;
+    `leg3`, `wM3`, `twistM3`, `om_eq`, `tableF_eq_zero`, **`sIdentity`**, **`twThetaM3_S`**, **`twThetaM3_T`**.
+  - No named inputs. `SIdentity` is a hypothesis of `twThetaD_S`; `MinusThree.sIdentity` discharges it at
+    `D = −3` (`decide` over 18 residue cases, each for every `ρ mod 6`).
+- **Statement.**
+  - *Datum.* Integer weights `W_μ(a, b, c)`, `μ ∈ {0, 1}`, `|W| ≤ 1`, period `t` in `c` and `2t` in `b`, supported
+    on forms of discriminant `−t(μ + 4m)`. The twisted theta `T_μ(τ, z; s)` is 1.208's Siegel theta at `τ/t`
+    weighted by `W_μ`.
+  - *Borcherds' form.* Poisson along `c ≡ c₀ (mod t)` and the finite Fourier transform `Ŵ_μ(a, b, d)` turn the
+    `b`-sum into the corpus's index-`t` thetas `θ_{t,ρ}(τ, ξ/√t)`, so `T_μ` is a sum over `(a, d) ∈ ℤ²` of
+    `e^P·Σ_ρ Ŵ_μ(a, ρ, d)θ_{t,ρ}`.
+  - *`S`-law.* If `2√t·Ŵ_μ(−d, ρ, a) = i·Σ_{ν mod 2t} e(ρν/2t)(Ŵ_0 + (1 − 2μ)Ŵ_1)(a, ν, d)` (`SIdentity`), then
+    `T_μ(−1/τ, z; s/τ) = |τ|·i(−iτ/2)^{1/2}(T_0 + (1 − 2μ)T_1)(τ, z; s)`, the same law as `TwistPoisson.twTheta_S`
+    at `D = −4`; the `T`-law `T_μ(τ + 1) = e(−μ/4)T_μ` follows from the support alone.
+  - *`D = −3`.* `W = χ₋₃(Q)` (`(a/3)` if `3 ∤ a`, else `(c/3)`) on forms with `3 ∣ Δ`, `−Δ/3 ≡ μ (mod 4)`; the
+    identity reduces to `(2 + 4ω)Ŵ_μ(−d, ρ, a) + Σ_ν e(ρν/6)(…) = 0` in `ℤ[ω]`, checked by the kernel.
+- **Not in Lean.** `D = −4` through the datum (to recover `TwistPoisson`), `D = −7, −8`; the datum versions of
+  `TwistPoisson`'s parity, Taylor coefficient and `z`-law (three more datum fields); the identity for all
+  fundamental `D < 0` (the Weil-representation intertwining).
+- **Classical link.** Borcherds, Invent. Math. 132 (1998), Thm 5.2 (theta lifts in Borcherds' form); Bruinier–Ono,
+  Adv. Math. 246 (2013), Prop. 3.2 (the genus character intertwines the Weil representation of the rescaled
+  lattice with the dual of `⟨2⟩`). Our link that reaches it: the intertwining becomes a finite identity in the
+  `Ŵ`, decidable per `D`. Numerics confirm it for `D = −3, −4, −7, −8, −11, −15, −20, −23, −24`.
+- **Open.** Recover `D = −4`; `D = −7` in `ℤ[ζ₇]`, `D = −8` in `ℤ[ζ₈]`; then Kohnen–Zagier at `D = −3`; the all-`D`
+  identity after a check-in.
+- **Could parallel.** Gauss sums: the identity is a twisted Gauss-sum evaluation, so S71's Jacobi and Gauss sums over
+  `ℚ(ζ₁₂)` may give it for all `D` at once; Zagier's traces of singular moduli (twisted Borcherds lifts).
