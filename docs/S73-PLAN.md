@@ -4096,6 +4096,10 @@ Recommendation: keep the Dirichlet and Mellin dictionary (abscissa = regularity 
 line = self-similar profile, residues = Mellin transform of the profile). Stop it as a route to
 new information on blow-up, as §5 itself prescribes. The decision is the owner's.
 
+**Decision (owner, 8 Dec 2026, relayed by the main session).** The owner accepted the
+recommendation: the Mellin continuation is kept as a dictionary, and the route is stopped. His
+words are recorded in `docs/private/OWNER-WORDS.md`. The §5 (iii) question is closed.
+
 **Not formalised.**
 - The existence of the travelling wave for the dyadic model: the functional ODE
   `U'(x) = λ^{−y}U(x)U(ρx) − λ^{2y−1}U(x/ρ)²` with its eigenvalue `y`, and convergence of the
@@ -4850,7 +4854,8 @@ turns into blow-up of the `X`-norm.
 ## 17. Round 13: the viscous dyadic model and the Galerkin flow (8 Dec 2026)
 
 The owner's go-ahead of 8 Dec 2026, relayed by the main session, for §16.3 (a) and (b). It does
-not settle the Mellin-route question of §10.5, which stays open. Commits:
+not settle the Mellin-route question of §10.5 (decided later the same day: dictionary kept,
+route stopped). Commits:
 - `1802dea`: the viscous dyadic model exists and blows up;
 - `0501481`: the Galerkin flow;
 - `ccf706e`: continuous dependence for both dyadic models.
@@ -5001,7 +5006,8 @@ Each of the three models now has Lipschitz dependence on the data:
   dissipation.
 
 *Update, 8 Dec 2026.* The owner chose (d) first, then (c), and suggested searching the corpus for
-links; both are done in §18. (e) is not chosen for now. The Mellin route of §10.5 stays undecided.
+links; both are done in §18. (e) is not chosen for now. The Mellin route of §10.5 was decided
+the same day: kept as a dictionary, stopped as a route.
 
 ## 18. Round 14: Liouville for the Galerkin flow, and Leray–Hopf weak solutions (8 Dec 2026)
 
