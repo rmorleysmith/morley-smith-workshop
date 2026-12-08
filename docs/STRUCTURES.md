@@ -6203,7 +6203,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `exists_inertia_ne`, `finrank_inertia_two_glob`, `finrank_inertia_three_glob`, `finrank_eigenspace_of_sq`,
     `trace_phiW`, **`frobenius_split_two`**, **`frobenius_split_three`**, `theta_indep`, `theta_map`, `weilK`,
     `weilK_galois`, **`weil_graph_D4`**, **`weil_graph_D3`**.
-  - One named input remains, local property (iv): some `σ` in inertia at 2 fixes `i` and has `ρ_i(σ) ≠ ±1`, and
+  - (Discharged in 1.201 by `hdiag_two`, `hdiag_three`.) One named input remained, local property (iv): some `σ`
+    in inertia at 2 fixes `i` and has `ρ_i(σ) ≠ ±1`, and
     likewise at 3 with `ρ` and `ρ_ρ`. It is true classically (the inertia image is `Q₈` at 2 and order 6 at 3),
     and does not contain the conclusion. The abstract shape it feeds has the witness `model_shape`
     (InertiaInvariants). It enters only `finrank_inertia_*_glob` and `frobenius_split_*`.
@@ -6592,7 +6593,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `origin/main` found only `TatePoles/PoleCount.lean` (the pole count, no cycles). No novelty is claimed.
 - **Open.**
   - The étale cycle class comparison.
-  - 1.188's (iv), by route (A′) (Serre–Tate `Aut(Ẽ)`); `det(1 − Xφ)` on `(⋀⁴V)^{I_p}` is done given (iv) (1.188).
+  - 1.188's (iv): proved in 1.201 by explicit twists; `det(1 − Xφ)` on `(⋀⁴V)^{I_p}` is done (1.188 with 1.201).
   - Rankin–Selberg `L(f₁₆ ⊗ f₂₇)`.
 - **Could parallel.** Fibre: four curves per factor. The base case flagged for `E_i × E_i` (S43) now carries the
   whole fourfold, `H⁴` included, by products. The `ℚ(√3)` class is a product of two divisors, neither defined over
@@ -6881,3 +6882,42 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   places and the formal group at `p`, and Minkowski closes the local-global gap. The same shape applies
   wherever a residual representation is reducible with known local shapes: S74's congruence mod 691 is `ρ̄_Δ`
   reducible with characters `1` and `ω^{11}`.
+
+### 1.201 Local property (iv) proved by explicit twists: inertia at 2 acts on `V_ℓ(E_i)` through `μ₄` and at 3 on `V_ℓ(E_ρ)` through `μ₆`, so `(⋀⁴V_ℓ)^{I_p}` has dimension 20 at 2 and 3 with no hypothesis (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (87 declarations rechecked by the main session). Discharges the last named
+  input of 1.188.
+  - Files: `TauTrack/HodgeRho/{InertiaTwistTwo, InertiaTwistThree}.lean`; sheet `docs/CS-INERTIA-IV.md` (TauCeti
+    listing at pin 0ebf08e, 8 Dec 2026, in §1).
+  - Main names: `act_some`, `glob_sq_neg`, `exists_inertia_moves`, **`hdiag_two`**,
+    **`finrank_inertia_two_actual`**; `act_some3`, `exists_inertia_moves3`, `fix_of_cube`, **`hdiag_three`**,
+    **`finrank_inertia_three_actual`**.
+  - No named inputs. `hdiag_two` and `hdiag_three` have exactly the form of 1.188's (iv).
+- **Statement.**
+  - *At 2.* Over `ℚ₂(i)` with `δ⁴ = 1 + 2i`, the change of variables `u = (1 + i)/δ`, `r = 1/δ²`, `s = i/δ`,
+    `t = (1 + 3i)/δ³` takes `E_i` to a model with unit discriminant `−(1 + 2i)³`. TauCeti's good-reduction lemma
+    then gives `σx = (δ/σδ)²x`, `σy = (δ/σδ)³y` for `σ ∈ I(ℚ₂(i))` on points of odd order. If `σ` moves
+    `√(1 + 2i)`, it acts as `[±i]`, an element of `μ₄`; so `ρ_i(g)² = −1` and `ρ_i(g) ≠ ±1`. Such a `σ` exists:
+    `(√(1 + 2i) − i)/(1 + i)` is a root of the Eisenstein polynomial `X² + (1 + i)X + (i − 1)`. It fixes `i`.
+  - *At 3.* Over `ℚ₃(λ)`, `λ² = −3`, with `β³ = η² = 4λ³`, a change of variables takes `E_ρ` to
+    `y² = x³ + λx² − x` with `Δ = 16`. Inertia acts as `±[ω]`, `ω = β/σβ`, an element of `μ₆`; if `σ` moves `β`
+    then `ω` is a primitive cube root of unity and `ρ_ρ(g) ≠ ±1`. Such a `σ` exists: `λ²/(β − λ)` is a root of the
+    Eisenstein cubic `X³ − λX² − λ²X + λ`. It fixes `ρ`, since `μ₃ ⊂ ℚ₃(√−3)`.
+  - *Transport.* An isomorphism `K̄ ≅ ℚ̄_p`, TauCeti's `RingEquiv.mem_inertiaSubgroup_iff_of_semiconj`, and `glob`.
+  - *Consequences.* With 1.188: `dim (⋀⁴V_ℓ)^{I_2} = 20` for `ℓ ≠ 2` and `dim (⋀⁴V_ℓ)^{I_3} = 20` for `ℓ ≠ 3`,
+    unconditionally; 1.188's bad Euler factors `(1 − p²X)¹⁴(1 + p²X)⁶` at 2 and 3 now rest on no hypothesis (the
+    composed statements `euler_two`/`euler_three` with `hdiag` supplied are one line each; not yet stated).
+- **Not in Lean.** The `H²` inertia invariants; the image of inertia as a whole (`Q₈` at 2, order 6 at 3), of which
+  only the elements used are constructed.
+- **Classical link.** Serre and Tate, *Good reduction of abelian varieties* (1968) §2; Silverman AEC VII §7 and
+  X §5; Kraus (1990), the image of inertia at 2 and 3; Serre, *Local Fields* I §6 for Eisenstein polynomials
+  `[memory]`. The conductor exponents behind (iv): the Hecke characters of 32a2 and 27a3 have conductors `(1 + i)³`
+  and `(√−3)² = (3)` (LocalInertia's docstring, corrected from `(√−3)³`).
+
+  Our links reaching it: explicit quartic and sextic twists to good models in place of the comparison with
+  `Aut(Ẽ)`; an Eisenstein polynomial in place of computing the image of inertia; 1.188's `glob` to carry the local
+  element to `Gal(ℚ̄/ℚ)`. No novelty is claimed.
+- **Open.** The composed unconditional Euler factors; the `H²` analogue; Rankin–Selberg `L(f₁₆ ⊗ f₂₇)`.
+- **Could parallel.** Fibre: a twist that reaches good reduction tells inertia's action at once. Lane A's
+  `exists_inertia_tateEquiv` (1.200) does the same at multiplicative places with the Tate curve: there the twist
+  is quadratic and unramified, here it is quartic or sextic and wild, and both read inertia off a coordinate change.

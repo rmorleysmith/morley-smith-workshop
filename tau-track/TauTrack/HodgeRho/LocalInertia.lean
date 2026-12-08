@@ -25,10 +25,11 @@ Here `I` is the actual inertia group: `inertiaAt p = glob '' I(ℚ̄_p/ℚ_p)`, 
   contain the closure of `⟨τ₀⟩ I_p`, which is everything, while some `ρ` has `χ_p(ρ) = −1` and
   sends `x` to `x⁻¹ ≠ x`. `exists_inertia_two_moves`, `exists_inertia_three_moves`: `I_2` moves
   `i`, `I_3` moves `ρ`.
-* (iv) is a named input: an element of `I_2` fixing `i` with `ρ_i ≠ ±1` (resp. of `I_3` fixing
-  `ρ`, `ρ_ρ ≠ ±1`). Classically: the Hecke character of `32a2` has conductor `(1 + i)³` and order
-  `4` on the units of `ℤ_2[i]`, and that of `27a3` has conductor `(√−3)³`, order `6` on inertia.
-  Witness: InertiaInvariants' `model_shape`.
+* (iv) is a named input here: an element of `I_2` fixing `i` with `ρ_i ≠ ±1` (resp. of `I_3`
+  fixing `ρ`, `ρ_ρ ≠ ±1`). Classically: the Hecke character of `32a2` has conductor `(1 + i)³` and
+  order `4` on the units of `ℤ_2[i]`, and that of `27a3` has conductor `(√−3)² = (3)`, order `6`
+  on inertia. Witness: InertiaInvariants' `model_shape`. InertiaTwistTwo's `hdiag_two` and
+  InertiaTwistThree's `hdiag_three` prove (iv), by explicit quartic and sextic twists.
 
 ## Results
 
