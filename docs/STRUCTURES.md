@@ -5125,3 +5125,34 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   where `Θ = θ₃(4ty)θ₃(t/y) + θ₂(4ty)θ₂(t/y)`.
 - **Could parallel.** Fibre: the hexagonal lattice's missing norm 2 is the whole cusp estimate; the same gap is why
   `A₂` has the densest packing in the plane (S44's Hermite constant at `s = ∞`).
+
+### 1.160 The `τ`-side of the Shimura kernel by Poisson in one coordinate (Borcherds' Theorem 5.2): the vector-valued theta `(Θ₀, Θ₁)` of the `(2, 1)` lattice has the `S`, `T` and Fricke laws, converges locally uniformly, and plus-space cusp forms have bounded Petersson norm; the untwisted kernel vanishes for even `k`, so the lift needs the genus-character twist (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/ShimuraKohnen/{KernelParity, KernelPoisson,
+  PlusCuspBound}.lean` and `scripts/numerics/shk_theta_lift.py`, on 1.151 and the plus-space files
+  (`PlusSpaceConverse`'s `thetaMu0_S`, `thetaMu1_S`). Main names: **`kernel_niwa_one_eq_zero`**, `twistW`,
+  `kernel_twistW_add_one`, **`row_poisson`**, `sgTheta_zero`, **`sgTheta_zero_S`**, `sgTheta_one_S`, `sgTheta_zero_T`,
+  `sgTheta_one_T`, **`sgTheta_fricke`**, `sgTheta_neg_s`, **`hasSumUniformlyOn_sgTheta`**, `norm_sgTheta_le`,
+  `petNorm_smul`, **`exists_bound_normSq_qser`**.
+- **Statement.**
+  - Parity: for even `k` the untwisted Niwa kernel (`λ = k − 1`) is identically 0; a twist is necessary.
+  - Poisson in the coordinate `c` (Mathlib's `Complex.tsum_exp_neg_quadratic`) turns the generating theta
+    `Θ_μ(τ, z; s)` (forms with `b ≡ μ mod 2`) into `(y/√v)Σ_{(a,d)} e^{P(a,d)}θ_{1,μ}(τ, ξ(a, d))`, a sum of `A₁`-thetas.
+    Reindexing `(a, d) ↦ (−d, a)` gives `Θ₀(−1/τ) = ‖τ‖(−iτ/2)^{1/2}(Θ₀ + Θ₁)(τ)`, the same with `Θ₀ − Θ₁` for `Θ₁`;
+    `Θ_μ(τ + 1) = e(μ²/4)Θ_μ(τ)`; the scalar `Θ₀(4τ) + Θ₁(4τ)` has the `τ ↦ −1/(4τ)` law; `Θ` is even in `s`. The series
+    converges uniformly on `{Im τ ≥ v₀, Im z ≥ y₀, K(z) ≤ M, ‖s‖ ≤ S}` and is bounded on `Im τ ≥ v₀`.
+  - For a plus-space cusp form of even weight `k`, `(|h₀|² + |h₁|²)v^{k−½}` is `SL₂(ℤ)`-invariant, so
+    `‖h(τ)‖²v^{k−½}` is bounded.
+  - Numerics (calibration): with the genus character for `D = −4` (resp. `−3`) the twisted kernel has the conjugate
+    laws with constant 1, and the lift over `F₁` is proportional to each Hecke eigenform at `k = 10, 16` with ratio
+    `c(|D|)`: `D = −4` realises `t = 4`.
+- **Classical link.** Borcherds, *Automorphic forms with singularities on Grassmannians* (1998), Theorem 5.2 and §7;
+  Niwa (1975); Shintani (1975); Kohnen (1980, 1985) for the twist by genus characters `[memory]`. Our links: the
+  plus-space theta laws of `PlusSpaceConverse` reused for the `(2, 1)` lattice; the parity obstruction. No novelty
+  is claimed.
+- **Construction sheet (open).** CS-1, the twist: Poisson in `c ≡ c₀ (mod |D|)` and a Gauss sum in `c₀` (for `D = −4`,
+  S69's `gaussSum_chiFour = 2i`, `symplFT_chiWeight`, `hasSum_shift_phase`; for `D = −3`, `i√3`), with `χ_D` on forms
+  from TauCeti's `genusChar`. CS-2, the `s^λ` Taylor coefficient. CS-3, integrability over `F₁` for the twisted
+  kernel. CS-4, unfolding (Borcherds §7) to `Σ_{d|n} (D/d)d^{k−1}c(|D|n²/d²)`, i.e. `shimuraLift_eq` at `t = |D|`.
+- **Could parallel.** Fibre: the plus space is the `μ = 0` component of the Weil representation of `A₁`; Poisson in one
+  hyperbolic coordinate of `A₁ ⊕ U` is how the `τ`-side becomes the `A₁` theta laws already in the corpus.
