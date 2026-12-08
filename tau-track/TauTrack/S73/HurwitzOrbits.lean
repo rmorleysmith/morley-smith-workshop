@@ -13,6 +13,8 @@ The Hurwitz specialisation of `S73/OptimalEmbeddingsPic.lean`. Let `𝒪` be the
 * **`relIndex_om_mul_span`**: `[𝒪 : 𝒪y] = nrd(y)²` for `y ∈ 𝒪`, `y ≠ 0`, by
   `AddSubgroup.relIndex_eq_abs_det` on the `ℚ`-basis `1, i, j, ζ`.
 * `RankTwo R K`: `[R : mR] = m²` for all `m > 0` (true for every quadratic order).
+* `two_mul_map_mul_self_eq_zero`, **`two_eq_zero_of_ringHom`** (the char-2 lemma): a ring map
+  from `𝒪` to a commutative ring kills `2`, since `ij = −ji` and `(ij)² = −1`.
 * **`nrd_inv_eq_one_or_two`** (the char-2 bound): for the `γ` of the generic reduction
   (`OptimalEmbeddingsPic.exists_reduce`), `m = nrd(γ⁻¹)` is `1` or `2`. Put `L = m·𝒪γ = 𝒪γ̄⁻¹`.
   Then `[𝒪 : L] = m² = [φ(R) : L ∩ φ(R)]`, so `𝒪 = φ(R) + L`, and `𝒪 → R/mR` is multiplicative.
@@ -434,6 +436,33 @@ theorem piU_eq : piU = iU * natUnit (N := 2) two_ne_zero * piU⁻¹ := by
     QuaternionAlgebra.imJ_ofNat, QuaternionAlgebra.imK_ofNat]
 
 /-! ## The char-2 bound -/
+
+/-- **The char-2 lemma, generic.** If `ij = −ji` in a ring `A`, every ring map `f` from `A` to a
+commutative ring has `2·f((ij)²) = 0`: `f(ij) = f(j)f(i) = −f(ij)`. -/
+theorem two_mul_map_mul_self_eq_zero {A C : Type*} [Ring A] [CommRing C] (f : A →+* C) {i j : A}
+    (h : i * j = -(j * i)) : 2 * f (i * j * (i * j)) = 0 := by
+  have h1 : f i * f j = -(f i * f j) := by
+    have := congrArg f h
+    rw [map_mul, map_neg, map_mul, mul_comm (f j)] at this
+    exact this
+  have h2 : 2 * (f i * f j) = 0 := by linear_combination h1
+  rw [map_mul, map_mul]
+  linear_combination (f i * f j) * h2
+
+/-- **The char-2 lemma for the Hurwitz order**: a ring map from `𝒪` to a commutative ring kills
+`2`, since `(ij)² = k² = −1`. -/
+theorem two_eq_zero_of_ringHom {C : Type*} [CommRing C] (f : hurwitz →+* C) : (2 : C) = 0 := by
+  let i : hurwitz := ⟨⟨0, 1, 0, 0⟩, by simpa using mem_hurwitz_of_int 0 1 0 0⟩
+  let j : hurwitz := ⟨⟨0, 0, 1, 0⟩, by simpa using mem_hurwitz_of_int 0 0 1 0⟩
+  have hij : i * j = -(j * i) := by
+    apply Subtype.ext
+    ext <;> simp [i, j]
+  have hsq : i * j * (i * j) = -1 := by
+    apply Subtype.ext
+    ext <;> simp [i, j]
+  have h := two_mul_map_mul_self_eq_zero f hij
+  rw [hsq, map_neg, map_one] at h
+  linear_combination -h
 
 section RankTwoDef
 
