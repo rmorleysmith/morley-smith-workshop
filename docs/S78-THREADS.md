@@ -200,3 +200,12 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   non-maximal cases are covered; the char-2 lemma standalone. B0 listing in S73-PLAN §23.4 (TauCeti has
   Hasse–Minkowski over number fields; three squares absent from Mathlib and TauCeti). Checked: build,
   179 declarations in `OptimalEmbeddingsPic`, `HurwitzOrbits{,Quadratic}`, standard axioms or a subset.
+  Then B6–B8 (`24a28f9`, `557aa21`, `d4ab244`, docs `4896da2`; STRUCTURES 1.215, 1.216): orbit–stabiliser with
+  `|𝒪ˣ| = 24` and stabiliser `φ(O_Dˣ)`; classes = `Pic`-orbits × `h` (Mathlib's `ClassGroup.equiv`),
+  `H(|D|) = 2h/w`, so Eichler's `#Emb(O_D, 𝒪) = 12(1 − χ₈(D))H(|D|)` given one embedding; every embedding of the
+  maximal order is optimal, `Emb ≃ embSet`; **Gauss's `r₃(n) = 12(H(4n) − 2H(n))` for every `n`**
+  (`gauss_of_legendre`), given only Legendre's existence for squarefree `n ≢ 7 (mod 8)` (true, free of the count,
+  witnessed below 12 by `legendre_lt_twelve`). The generic `stabilizer_eq_principal`, `card_embClass_eq` serve lane D
+  and S79 H2. Checked: build, 53 declarations in `OptimalEmbeddingsCount`, `Hurwitz{Count, Eichler, Gauss}`,
+  standard axioms or a subset. Next: B0 (route (ii) Davenport–Cassels with TauCeti's Hasse–Minkowski measured
+  against (i) Ankeny).
