@@ -6970,3 +6970,58 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: the torus integral is `SL₂(ℤ)`-equivariant (`fibInv`), so every Jacobi Petersson product
   unfolds to a strip integral of a theta-weighted product. The same three lemmas serve Poincaré series at other
   `(n, r)`, other indices `m` (the density's `e^{−4πmy²/v}`), and the Jacobi Eisenstein series of 1.183.
+
+### 1.203 Large image for semistable curves over `ℚ`: `ρ̄_{E,p}` is onto `GL(E[p])` for odd `p` given one good trace `a_ℓ ≢ 1 + ℓ` and one multiplicative prime `r` with `p ∤ v_r(Δ)`, `r = p` allowed; 11a1 for odd `p ≠ 5`, 37a1 for every odd `p` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (71 declarations rechecked by the main session). S79 stage K2, items 2 and 3.
+  - Files: `TauTrack/LargeImage/{Transvection, TateTransvection, GaloisImage, Curves}.lean`; `TateTwist.lean`
+    gains `|q| = |j(E)|⁻¹` in `exists_inertia_tateEquiv`.
+  - Main names: **`eq_top_of_transvection`**, `exists_root_fixed`, `not_forall_inertia_fix`,
+    **`exists_inertia_move`**, `tate_unipotent`, `exists_inertia_transvection`, `galRep`, **`det_galRep`**,
+    `galRep_irreducible`, **`galRep_surjective`**, `exists_gal_eq_addEquiv`, `frobeniusTrace_baseChange_zmod`,
+    **`galRep_surjective_11a1`**, **`galRep_surjective_37a1`**, `exists_gal_eq_addEquiv_11a1`,
+    `exists_gal_eq_addEquiv_37a1`, `galRep_irreducible_three_11a1`.
+  - No named inputs. The hypotheses of `galRep_surjective` are checkable facts about `W/ℤ`: `p` odd, `Δ ≠ 0`,
+    `gcd(c₄, Δ) = 1` (semistable), a prime `ℓ ≠ p` with `ℓ ∤ Δ` and `a_ℓ ≢ 1 + ℓ (mod p)`, a prime `r ∣ Δ` with
+    `p ∤ v_r(Δ)`; the curve corollaries discharge all of them.
+- **Statement.**
+  - *Group theory* (`eq_top_of_transvection`). A subgroup `H ≤ GL(V)`, `dim V = 2` over `𝔽_p`, with no stable line,
+    containing a transvection, and with `det : H → 𝔽_p^×` onto, is all of `GL(V)`. The proof generates `SL(V)` by
+    an explicit `U·L·U` decomposition.
+  - *The transvection at a multiplicative prime, wild case included* (`exists_inertia_move`). If `p ∤ v_ℓ(q)`, some
+    `σ` in the inertia group of `ℚ_ℓ` fixes `μ_p` and moves `q^{1/p}`, for every prime `ℓ`, `ℓ = p` included.
+    Otherwise `τ ↦ τx/x` is a coboundary on inertia (since `ε ↦ σ₀ε/ε` is onto `μ_p`), so some `p`-th root of `q`
+    lies in `ℚ_ℓ^ur`; with `s·v(q) + t·p = 1` that gives a `p`-th root of a uniformizer in `ℚ_ℓ^ur`, against
+    TauCeti's irreducibility of `X^p − π` over the maximal unramified extension. Through the Tate curve
+    (`tate_unipotent`) such `σ` acts on `E[p]` as a transvection (`exists_inertia_transvection`).
+  - *The global representation.* `galRep : Gal(ℚ̄/ℚ) →* GL(E[p])` on TauCeti's `torsionBy`; `det ∘ galRep = ω`
+    by TauCeti's Weil pairing and `LinearMap.det_eq_of_compl₁₂_self_eq_smul_of_separatingLeft`; irreducibility
+    from 1.200's `trace_congr`; then `galRep_surjective`, and in additive form `exists_gal_eq_addEquiv`: every
+    additive automorphism of `E[p]` is the action of some `σ`.
+  - *The curves.* `a_ℓ = ℓ − #{affine points mod ℓ}` for any `W/ℤ`, so `a₂(11a1) = a₂(37a1) = −2`,
+    `a₃(37a1) = −3` by `decide`. 11a1: `ℓ = 2`, `r = 11`, `v₁₁(Δ) = 5`, so every odd `p ≠ 5`, `p = 11` included.
+    37a1: `ℓ = 2` (`ℓ = 3` at `p = 5`), `r = 37`, `v = 1`, so every odd `p`, `p = 37` included.
+  - *Cross-check.* At `p = 3` for 11a1, the no-stable-line statement also follows from lane E's `ψ₃` argument
+    (1.189's `xCoord_notMem_range_of_three_nsmul_eq_zero`); the two routes agree.
+- **Not in Lean.**
+  - `p = 2` (`trace_congr` needs `p` odd); the reducibility of `E[5]` for 11a1 (the rational 5-torsion point of
+    `ElevenFive/Torsion` lives on a curve not defeq to this one).
+  - The restriction to `G_K` for K1; the bridge to TauCeti's `TorsionCoeff` form of K1's hypothesis.
+  - `ℓ`-adic surjectivity (TauCeti's Serre lifting lemma in `Padics/SpecialLinearGroup/Lifting` would give it for
+    `ℓ ≥ 5`).
+- **Classical link.** Serre (1972) §5.4 Prop. 21 (irreducible, a transvection and `det = ω` give `GL₂(𝔽_p)`) and
+  §5.5 (conductor 11 for `p ≠ 5`; 37a1) `[memory]`; Silverman, *Advanced Topics* V.6 (the Tate curve's inertia
+  moves `q^{1/p}` when `p ∤ v(q)`); Silverman III.8 (`det = ω`).
+
+  Our links reaching classical results: 1.200's trace congruence for irreducibility; our Tate-curve twist
+  (`TateTwist`) for the transvection at both tame and wild multiplicative primes, by a coboundary argument rather
+  than the tame Kummer character; TauCeti's Weil pairing for the determinant. All classical, by classical routes.
+  No novelty is claimed. Absence of a large-image theorem, 8 Dec 2026: TauCeti `GaloisRepresentation/`
+  (`NonsolvableImage`, `ProjectiveImageSandwich` are not large-image results), `TateCurve/Torsion/WildInertia`
+  (prime-to-`p` torsion only); `git grep` of morley-smith-formal `origin/main` for transvection, large image,
+  `galRep` found no `E[p]` result.
+- **Open.** `G_K` restriction and the `TorsionCoeff` bridge (for K1, lane E); `p = 5` for 11a1; `p = 2`;
+  `ℓ`-adic surjectivity.
+- **Could parallel.** Fibre: a multiplicative prime with `p ∤ v(Δ)` gives a transvection, at `ℓ = p` too, and one
+  trace gives irreducibility; so surjectivity for any semistable curve is two finite checks. The same pair serves
+  every curve of the corpus's BSD ladder (S51's ranks 0–3, 389a1) and the Kolyvagin primes of K1.

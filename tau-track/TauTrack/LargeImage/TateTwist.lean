@@ -204,11 +204,13 @@ theorem twist_vc (E : WeierstrassCurve ℚ_[ℓ]) {T N : ℚ_[ℓ]} {θ : PadicA
   · simp only [Units.val_mk0]; ring
   · simp only [Units.val_mk0]; linear_combination hθ
 
-/-- **Multiplicative reduction: `E(ℚ̄_ℓ) ≅ E_q(ℚ̄_ℓ)` compatibly with inertia.** -/
+/-- **Multiplicative reduction: `E(ℚ̄_ℓ) ≅ E_q(ℚ̄_ℓ)` compatibly with inertia**, with
+`|q| = |j(E)|⁻¹`. -/
 theorem exists_inertia_tateEquiv (E : WeierstrassCurve ℚ_[ℓ]) [E.IsElliptic]
     [IsDiscreteValuationRing 𝒪[ℚ_[ℓ]]] [hE : E.HasMultiplicativeReduction 𝒪[ℚ_[ℓ]]] :
     ∃ (q : ℚ_[ℓ]ˣ) (hq : ‖(q : ℚ_[ℓ])‖ < 1)
       (Ψ : (E⁄(PadicAlgCl ℓ)).toAffine.Point ≃+ ((tateCurveAt q hq)⁄(PadicAlgCl ℓ)).toAffine.Point),
+      ‖(q : ℚ_[ℓ])‖ = ‖E.j‖⁻¹ ∧
       ∀ σ : Gal(AlgebraicClosure ℚ_[ℓ]/ℚ_[ℓ]), σ ∈ inertiaSubgroup ℚ_[ℓ] → ∀ P,
         Ψ (Affine.Point.map σ.toAlgHom P) = Affine.Point.map σ.toAlgHom (Ψ P) := by
   obtain ⟨C, hC⟩ := exists_smul_eq_quadraticTwistOf_tateCurveAt E
@@ -249,7 +251,7 @@ theorem exists_inertia_tateEquiv (E : WeierstrassCurve ℚ_[ℓ]) [E.IsElliptic]
   have hC' : (C • E)⁄(PadicAlgCl ℓ) = ((tateCurveAt q hq).quadraticTwistOf T N)⁄(PadicAlgCl ℓ) :=
     congrArg (·⁄(PadicAlgCl ℓ)) hC
   refine ⟨q, hq, ((E.pointEquivVariableChange (PadicAlgCl ℓ) C).symm.trans
-    (ptCast hC')).trans (vcPt hD2).symm, fun σ hσ P ↦ ?_⟩
+    (ptCast hC')).trans (vcPt hD2).symm, norm_tateParameterOfJ _ _, fun σ hσ P ↦ ?_⟩
   have hσθ : σ θ = θ := inertia_fix_root hT hN hDn hθ hσ
   simp only [AddEquiv.trans_apply]
   rw [← map_pointEquivVariableChange_symm, ptCast_map hC' σ.toAlgHom σ.toAlgHom (fun _ ↦ rfl)]
@@ -268,7 +270,7 @@ theorem mult_dichotomy (E : WeierstrassCurve ℚ_[ℓ]) [E.IsElliptic]
       Affine.Point.map σ.toAlgHom Q = n • Q → (n : ZMod p) = 1) ∨
     (∀ σ : Gal(AlgebraicClosure ℚ_[ℓ]/ℚ_[ℓ]), σ ∈ inertiaSubgroup ℚ_[ℓ] → ∀ n : ℕ,
       Affine.Point.map σ.toAlgHom Q = n • Q → (n : ZMod p) = omegaLoc p σ) := by
-  obtain ⟨q, hq, Ψ, hΨ⟩ := exists_inertia_tateEquiv E
+  obtain ⟨q, hq, Ψ, -, hΨ⟩ := exists_inertia_tateEquiv E
   have hQ' : p • Ψ Q = 0 := by rw [← map_nsmul, hQ, map_zero]
   have hQ0' : Ψ Q ≠ 0 := fun h ↦ hQ0 (Ψ.injective (h.trans (map_zero Ψ).symm))
   rcases tate_dichotomy q hq hQ' hQ0' with h | h

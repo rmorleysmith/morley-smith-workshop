@@ -211,6 +211,12 @@ weight `3/2` item left open in S57.
 - **8 Dec 2026, lane A: K2 item 1 (STRUCTURES 1.200).** Serre's irreducibility criterion for semistable `E/ℚ` in
   Lean (`LargeImage/Semistable`): a stable line in `E[p]`, `p` odd, has character `1` or `ω`, so
   `a_ℓ ≡ 1 + ℓ (mod p)`. Next for lane A: the transvection and `GL₂(𝔽_p)`, then 11a1 and 37a1.
+- **8 Dec 2026, lane A: K2 items 2–3 (STRUCTURES 1.203).** `ρ̄_{E,p}` is onto `GL(E[p])` for semistable `E/ℚ` and odd
+  `p`, given a good `ℓ ≠ p` with `a_ℓ ≢ 1 + ℓ` and a multiplicative `r` with `p ∤ v_r(Δ)`; `r = p` is allowed, by a
+  coboundary argument on wild inertia. Corollaries: 11a1 for every odd `p ≠ 5`, 37a1 for every odd `p`, each also
+  as "every additive automorphism of `E[p]` is Galois" (`exists_gal_eq_addEquiv_*`). K2 is done for odd `p` over
+  `ℚ`. Next for lane A: the restriction to `G_K` (`K ≠ ℚ(√p*)`), and the bridge to TauCeti's `TorsionCoeff` form
+  of K1's hypothesis for 11a1 at `p = 3` (`K = ℚ(√−7)`), `p = 7` (`D = −8`) and 37a1.
 - **8 Dec 2026, lane E: K1 sheet (`docs/CS-KOLYVAGIN-K1.md`).** Two layers: Layer A, a Kolyvagin system of depth
   two (`n ∈ {1, ℓ, ℓ₁ℓ₂}`) bounds `Sel_p(E/K)`, using TauCeti's global reciprocity, local duality and Kummer
   isotropy (no Poitou–Tate); Layer B, a Heegner system (S1)–(S5) gives such a system. K1 has no named input.
