@@ -6921,3 +6921,52 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: a twist that reaches good reduction tells inertia's action at once. Lane A's
   `exists_inertia_tateEquiv` (1.200) does the same at multiplicative places with the Tate curve: there the twist
   is quadratic and unramified, here it is quartic or sextic and wild, and both read inertia off a coordinate change.
+
+### 1.202 The Jacobi Poincaré series `P^J ∈ J^cusp_{10,1}` at `(n, r) = (1, 0)` in Lean: convergence, holomorphy, both Jacobi laws, `c(n, r) = 0` for `4n − r² ≤ 0`, its plus form `P₄ = β·h`; the torus-fibre unfolding (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (129 declarations rechecked by the main session).
+  - Files: `TauTrack/ShimuraKohnen/{PoincareJacobi, PoincareExpansion, PoincareUnfold}.lean`.
+  - Main names: `exists_majorant`, `differentiableAt_pjSeries`, `pjFun_modular`, `pjFun_elliptic`,
+    `norm_pjSeries_le_decay`, `hasSum_coefJ`, `coefJ_pjFun_eq_zero`, **`pjJacobi`**, `pjPlus`,
+    **`exists_pjPlus_eq_smul_hTen`**, `fibInv`, `jdens_jslash`, **`hasSum_fib_pjFun`**.
+  - No named inputs. This is steps (p1)–(p4) of 1.195's sheet `PoincareFour`, towards removing (H).
+- **Statement.**
+  - *The series.* The seed `φ₀(τ, z) = Σ_t e((1 + t²)τ + 2tz)` (the Heisenberg translates of `e(τ)`), slashed by
+    `γ` over coprime pairs `(c, d)` up to sign: `P^J = Σ_{(c,d)} φ₀|_{10,1}γ`. On every compact subset of
+    `ℍ × ℂ` the terms are bounded by a summable majorant (`exists_majorant`), so `P^J` is holomorphic in both
+    variables (`differentiableAt_pjSeries`, by Osgood's lemma through `Fin 2 → ℂ`). The slash is an action
+    (`jslash_mul`), which gives the modular law at every `γ ∈ SL₂(ℤ)` (`pjFun_modular`); the elliptic law is
+    termwise (`pjFun_elliptic`).
+  - *The cusp.* For `|u| ≤ 1`, `v ≥ 1`: `|P^J(τ, z)| ≤ e^{2πy²/v}·β(v)·S₈` with `β(v) → 0` and `S₈ = Σ ‖(c, d)‖^{−8}`
+    (`norm_pjSeries_le_decay`). The Fourier coefficients (`hasSum_coefJ`) are then independent of `v` and bounded by
+    `β(v)S₈` up to a factor that stays bounded, so `c(n, r) = 0` whenever `4n − r² ≤ 0` (`coefJ_pjFun_eq_zero`).
+  - *The forms.* `pjJacobi : JacobiForm 10 1`; the corpus's `toPlusCuspForm` sends it to `pjPlus ∈ S⁺_{19/2}`, and
+    `S⁺_{19/2} = ℂ·h` gives `P₄ = β·h` with both theta components proportional (`exists_pjPlus_eq_smul_hTen`).
+  - *The fibre unfolding.* With `fib G (τ) = ∫₀¹∫₀¹ G(a + bτ) da db` and the density
+    `ρ(φ, ψ) = φψ̄·v¹⁰e^{−4πy²/v}`: the fibre integral is `SL₂(ℤ)`-equivariant (`fibInv`; `S`, `T` directly, then
+    closure induction), the density is invariant under slashing both entries (`jdens_jslash`) and lattice-periodic,
+    and for every `Ψ` with the Jacobi laws of weight 10, index 1 and continuous in `z`,
+    `fib ρ(P^J, Ψ)(τ) = Σ_{(c,d)} fib ρ(φ₀, Ψ)(γτ)` (`hasSum_fib_pjFun`).
+- **Not in Lean.**
+  - (p5) theta orthogonality: `∫₀¹∫₀¹ θ_μθ̄_ν e^{−4πb²v} da db = δ_{μν}/(2√v)` for the index-1 thetas, which turns
+    `hasSum_fib_pjFun` into a statement about `Σ_μ P_μȲ_μ`.
+  - The `SL₂` unfolding to `⟨P₄, h⟩ = κ_J·c̄_h(4)` (the strip step exists: `LiftUnfold.integral_strip_eq_fdo_tsum`),
+    and so the value of `β`.
+  - (p6)–(p7): `⟨P₄, Φ*f⟩ = ⟨ΦP₄, f⟩` by 1.187's adjointness, and the unfolding of `P₄` against `A = Φ*(ΔE₆)`.
+- **Classical link.** Eichler and Zagier (1985) §5 (Jacobi Poincaré series, `P_{n,r}` reproducing `c(n, r)`), Gross,
+  Kohnen and Zagier (1987) §II `[memory]`; Petersson's unfolding for Jacobi forms over the Heisenberg torus.
+
+  Our links reaching classical results: the corpus's Siegel `JLaw` and `jLaw_of_S_T`; the corpus's
+  `toPlusCuspForm` and Kohnen's isomorphism at `λ = 9` (1.183), which make `P₄ = β·h` immediate once `P^J` is a
+  Jacobi form; Mathlib's `EisensteinSeries.summable_one_div_norm_rpow` for `S₈` and `jacobiTheta₂_term` for the seed.
+  No novelty is claimed.
+- **Open.**
+  - (p5), the `SL₂` unfolding, then (p6)–(p7).
+  - *Wall candidate in (p7), not declared.* Unfolding `P₄` against `A = Φ*f` needs
+    `∫_strip e^{−2πv}|A₀|v^{15/2} dμ < ∞`. The invariance of `(|A₀|² + |A₁|²)v^{19/2}` bounds the `c ≠ 0` terms by
+    about `v·|A|` near the cusp, so it needs `|A(τ)| = O(v^{−ε})`; the corpus has only `|A| ≤ C√v`
+    (`integrableOn_adjMu`). Classical path, being attempted: the `a = 0` part of the kernel integrates to zero
+    against the cusp form `f` (its constant term in `x` vanishes), which gives the cusp decay of `Φ*f`.
+- **Could parallel.** Fibre: the torus integral is `SL₂(ℤ)`-equivariant (`fibInv`), so every Jacobi Petersson product
+  unfolds to a strip integral of a theta-weighted product. The same three lemmas serve Poincaré series at other
+  `(n, r)`, other indices `m` (the density's `e^{−4πmy²/v}`), and the Jacobi Eisenstein series of 1.183.
