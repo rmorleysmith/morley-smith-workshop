@@ -5285,3 +5285,37 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   template).
 - **Could parallel.** Fibre: the invariant pairing of two vector-valued forms with the same multiplier is the
   integrand of every theta lift; the Petersson inner product is its diagonal case.
+
+### 1.165 Montgomery's second step proved; the lattice inequality at `ρ`; the cusp from `Im τ ≥ 1.31`; Epstein minimality, the maximum of `y⁶|Δ|` and Deligne's minimum now rest on one two-variable inequality `SixTermFar` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/Szpiro/MontgomeryLattice.lean` and
+  `scripts/numerics/szpiro_montgomery_lattice.py`, on 1.159. Main names: `epsteinTheta_sub_rho_ge`,
+  `epsteinTheta_rho_le_of_six`, `cubic_le_exp`, `line_ineq`, `epsteinTheta_rho_le_of_re_eq`,
+  **`thetaHalfLineMinimal`**, `montgomeryCompact_of_reToHalf`, **`epsteinTheta_rho_le_of_im_ge`**,
+  `montgomeryCompact_of_sixTerm`, `sixTerm_of_one`, `sixTerm_one_near`, `sixTermInequality_of_far`,
+  `montgomeryCompact_of_sixTermFar`, **`epsteinMinimalAtRho_of_sixTermFar`**,
+  `im_pow_six_mul_norm_discriminant_le_of_sixTermFar`, **`stableFaltingsHeight_E27Q_le_of_sixTermFar`**.
+- **Statement.**
+  - The lattice inequality at `ρ`: `Θ_τ(t) − Θ_ρ(t)` is bounded below by a sum over the lattice in which the linear
+    terms vanish (the six-fold rotation and the reflection of `ℤ[ρ]`), leaving a quadratic remainder; with
+    `Θ_ρ(1/4) ≤ 21/5` and `cubic_le_exp` this gives `Θ_ρ(t) ≤ Θ_τ(t)` whenever six explicit exponential terms
+    dominate.
+  - Montgomery's second step `ThetaHalfLineMinimal` (`Θ_ρ ≤ Θ_{½+iy}`, `√3/2 ≤ y < 3/2`, `t ≥ 1`) is proved, so 1.159's
+    second named input is discharged; the cusp is pushed down from `Im τ ≥ 3/2` to `Im τ ≥ 131/100`.
+  - Convexity in `t` reduces the six-term inequality to `t = 1`. Near `ρ + 1` it holds by Conway's topograph relation:
+    with `b_i` the values of the form at the superbase `(0, 1), (1, 0), (1, −1)` minus `2/√3` and `s = Σ b_i`,
+    `Σ b_i² = s²/2 + (2/√3)s`; the quadratic remainder is `(21/40)πt·√3(cosh d(τ, ρ + 1) − 1)`.
+- **Named input.** `SixTermFar`: for `0 ≤ x ≤ ½`, `√3/2 ≤ y < 131/100`, `x² + y² ≥ 1` and
+  `(1 − x)²/y + y − 2/√3 > 7/20`, `(21/40)(π/y)((y − √3/2)² + (x − ½)²) ≤ 2e^{π(2/√3 − 1/y)} + 2e^{−π(x²/y + y − 2/√3)}
+  + 2e^{−π((1 − x)²/y + y − 2/√3)} − 6`. Elementary (exponentials and a quadratic on a compact set at positive distance
+  from `ρ + 1`), mentions no theta, Epstein zeta, `Δ` or height; witness `szpiro_montgomery_lattice.py` (smallest ratio
+  1.457 at `τ = i`; the domain covered by 85 boxes certified by Taylor lower bounds at the corners). It replaces
+  `ThetaReToHalf` (M1) as the route's last input; `ThetaReToHalf` remains an alternative.
+- **Classical link.** Montgomery, *Minimal theta functions* (1988), second step; Conway, *The sensual (quadratic)
+  form* (1997), the topograph; Rankin–Cassels–Ennola–Diananda; Kronecker's first limit formula; Deligne (1984). Our
+  links: the lattice inequality at `ρ` (vanishing linear terms by the units) as a single route that replaces
+  Montgomery's first step; the topograph relation as the estimate near `ρ + 1`. No novelty is claimed.
+- **Open.** `SixTermFar` in Lean: either the 85 boxes (three Taylor bounds and one quadratic bound each, `norm_num`),
+  or the equal-variable route (at fixed `s` the sum `Σ e^{−πb_i}` is least on the arc `|τ| = 1`, leaving one variable).
+- **Could parallel.** Fibre: the topograph relation `Σ b² = s²/2 + (2/√3)s` is the hexagonal lattice's Pythagoras;
+  the six units kill the linear terms exactly as the `ρ`-action kills odd moments in 1.156's Ratios.
