@@ -5450,7 +5450,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
 ### 1.170 Routes past the two S78 walls with our own tools: Eichler–Shimura for one curve by congruences or by formal groups; the Fontaine–Laffaille comparison for `E[p]` through the formal group (8 Dec 2026)
 
-- **Status.** Noted (the owner asked whether the walls of lanes A and D can be passed our own way). Not started in Lean.
+- **Status.** Noted (the owner asked whether the walls of lanes A and D can be passed our own way). Wall D at 11 passed
+  by the congruence route in 1.177.
 - **Wall D, `a_p(E) = a_p(f)` for all good `p`, for a given curve.** Mathlib and TauCeti have no Jacobian of `X₀(N)`
   (listed in 1.161). Two routes that avoid it, both starting from an explicit integral parametrization: `X(q), Y(q) ∈
   ℤ((q))` satisfying the curve's equation with `dX/(2Y + a₁X + a₃) = f(q) dq/q` (lane E round 5 builds this at 11 on
@@ -5614,6 +5615,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Open.** The bridge "for `Δ < 0` the real period is the least positive real point of `periodLattice`" between
   TauCeti's `minimalRealPeriod` (an integral over the real locus) and `periodLattice`; with it this theorem discharges
   S52's `maninLattice`, leaving BSD for 11a1 with modularity and `Ш` as inputs. The `y`-value at the cusp `0`.
+  (The bridge and modularity done in 1.177.)
 - **Could parallel.** Fibre: the same route (Fricke functions, elliptic logarithm, a weight-0 function that must be
   constant) should give the parametrization at the other genus-one levels whose newform is an eta quotient,
   `N = 14, 15, 20, 24, 27, 32, 36` (Martin 1996 `[memory]`); at 27 it would meet 27a3, the curve of Deligne's
@@ -5743,3 +5745,50 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `c(4J²)`, the coefficients on one square class. The same "half the lattice, one square class" is the
   Eichler–Zagier step `φ ↦ h` of 1.42 (`h·θ = φ(4τ, 0) + q·φ(4τ, 2τ)`), so the two steps compose to the
   Saito–Kurokawa chain `χ₁₀ ← φ₁₀,₁ → h → ΔE₆` that S66 built from the other end.
+
+### 1.177 Eichler–Shimura for 11a1 by the congruence route: `a_p(E) = a(p)` for every `p ≠ 11`, so modularity of 11a1, the rank clause of BSD, and BSD for 11a1 given `#Ш = 1`; the real period of a curve with `Δ < 0` as the least real lattice point (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/Szpiro/{RealPeriodLattice, ManinLattice11,
+  HasseInvariant, CartierHasse, EichlerShimura11}.lean`, on 1.173 and lane D's `BSDLadder/{RankClause, Velu11}`.
+  Main names: **`RealPeriod.realPeriod_eq_of_lattice`**, `realPeriod_baseChange_eq`, **`maninLattice_E11Q`**,
+  `realPeriod_E11Q`, `minimalRealPeriod_E11Q_eq_five_mul_Lf_one`, `BSDInputs11Two`,
+  **`Hasse.frobeniusTrace_eq_coeff`**, `Cartier.theta`, **`Cartier.frobeniusTrace_eq_coeff_pred`**, `relZ`,
+  `frobeniusTrace_curve11a2_eq_newform11_zmod`, **`abs_newform11_le`**,
+  **`frobeniusTrace_curve11a2_eq_newform11`**, **`modularity_E11Q`**, **`analyticOrderAt_eq_finrank_E11Q`**,
+  `exists_isContinuationOn_univ_E11Q` (added by the main session: the rank clause applies to an entire continuation),
+  `birchSwinnertonDyer_E11Q_of_sha`, **`birchSwinnertonDyer_E11Q_of_card_sha`**, `bsdInputs11_of_card_sha`. 88
+  theorems, `#print axioms` rechecked by the main session.
+- **Statement.**
+  - *The real period.* For a real Weierstrass curve with `Δ < 0` and a lattice with `g₂ = c₄/12`, `g₃ = c₆/216` whose
+    real points are `ℤω`, `ω > 0`, TauCeti's `realPeriod` (an integral over the real locus) is `ω`: the lattice is
+    stable under conjugation, `℘` is injective on `(0, ω/2)`, and `∫ dX/√(4X³ − G₂X − G₃) = ω/2` by change of
+    variables. For 11a1 (`Δ = −11⁵`, global minimal) with 1.173's parametrization this discharges S52's `maninLattice`:
+    `Ω = 10πκ = 5·L(f, 1)`.
+  - *Hasse.* Over `𝔽_p`, `p` odd, `a_p ≡ [x^{p−1}](4x³ + b₂x² + 2b₄x + b₆)^{(p−1)/2} (mod p)` (Euler's criterion
+    and power sums over `𝔽_p`).
+  - *Cartier at `q⁰`.* If `A, B, h ∈ 𝔽_p⟦q⟧` with `A(0) ≠ 0`, `h(0) = 1`,
+    `B² = 4A³ + b₂A²q² + 2b₄Aq⁴ + b₆q⁶` and `θA − 2A = hB` (`θ = q d/dq`), that is `x = A/q²` is a formal point with
+    `dx/(2y + a₁x + a₃) = h dq`, then `a_p(W) ≡ [q^{p−1}]h (mod p)`. Proof: `h·B^p = Σ c_k A^k q^{2l}(θA − 2A)` by
+    homogenizing (Mathlib's `Polynomial.homogenize`); every term with `k ≠ p − 1` is `(θV + V)/(k + 1)`, which has no
+    `q^{p−1}` coefficient, and `B^p = B(q^p)`. Only the constant term of the Cartier image is needed.
+  - *At 11.* Fricke's relation over `ℤ⟦q⟧` (`12000·G² = g²(4F³ − …)`, transferred from `ℂ`) reduced mod `p ≥ 7`
+    gives `a_p(E) ≡ a(p) (mod p)`. Hecke's recursion with Mathlib's `a(n) = O(n)` gives `|a(p)| ≤ p + 1` (else
+    `|a(p^j)| ≥ (p + 1)^j`); Hasse's bound (TauCeti); the Eisenstein congruence mod 5 (`ElevenFive/Congruence`) makes
+    the difference `5pm`, and the bounds force `m = 0`. `p = 2, 3, 5` by point counts. Hence
+    `a_p(11a1) = a(p)` for all `p ≠ 11`, `L(E, s) = L(η(z)²η(11z)², s)` coefficientwise, every continuation of
+    `L(E, s)` through `1` has order `0 = rank E(ℚ)` there (and one exists, entire), and BSD for 11a1 holds given
+    `Ш[p] = 0` for odd `p` (`Ш[2] = 0` is lane D's) or `#Ш = 1`.
+- **Classical link.** Eichler (1954), Shimura (1958): `T_p = F + V` on `X₀(N)`; Fricke and Klein: `X₀(11)` and its
+  equation; Cartier (1957), Manin (1961): the Cartier operator and the Hasse–Witt matrix; Deuring: the Hasse invariant;
+  Atkin and Swinnerton-Dyer, Honda: the related congruences; Hecke's bound and Hasse's bound; Mazur's Eisenstein ideal
+  at 11; Manin (1972), Edixhoven (1991): Manin's constant; Silverman, *Advanced Topics* V.2, Cremona §3.7: the real
+  period `[memory]`. Our links: Fricke's integral parametrization (1.173) in place of the Jacobian of `X₀(11)`; the
+  Cartier operator only at `q⁰`; Hecke's `O(n)` and the recursion in place of a certified `sup y|f|`, so the finite
+  check is `p ≤ 5`. This is route (i)–(v) of 1.170 with step (iii) improved. No novelty is claimed.
+- **Not in Lean.** `Ш(11a1)`; the real-period bridge for `Δ > 0` (`Ω = 2ω`); the full congruences
+  `a(mp) ≡ a_p a(m)` (Atkin–Swinnerton-Dyer), not needed here.
+- **Open.** The same route at 37 (lane D's `Traces37`): `X₀(37)/w₃₇`, with step (iv) replaced since 37a1 has trivial
+  torsion; at 27 and 32 (CM, already modular in the corpus) as calibration; `Ш[5]` for 11a1 by 5-isogeny descent.
+- **Could parallel.** Fibre: one integral `q`-parametrization carries everything — the period lattice (1.173), Manin's
+  constant, and now Frobenius traces, by reading the pulled-back differential at `q^{p−1}`. It is the Eichler integral
+  of 1.173 read mod `p`.
