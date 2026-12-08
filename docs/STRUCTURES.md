@@ -7680,10 +7680,16 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `Pic` action on optimal embeddings into the Hurwitz order and the orbit count at `2`. Existence is the
   local–global principle as Tau Ceti states it, plus the descent. This reaches Gauss's formula for all `n` from
   S73's reduction to squarefree `n` (round 18). No novelty is claimed.
-- **Open.**
-  - The general existence statement: `n` is a sum of three squares unless `n = 4^a(8b + 7)`. It follows from the
-    squarefree case and S73's reduction, or directly, since `exists_padic` needs only `n` modulo `8`.
-  - `r_Q(n)` for the ternary forms of other class-number-one orders, by the same route (1.216 Could parallel).
+- **Corollaries** (`TauTrack/S73/GaussCorollaries.lean`, standard axioms):
+  - **`legendre`**: `r₃(n) ≠ 0 ↔ n ≠ 4^a(8b + 7)`. Legendre's theorem in full: B0's
+    `r3_ne_zero_of_mod_eight` needs only `n` modulo `8`, and `r₃(4n) = r₃(n)`.
+  - **`eureka`**: every `n` is a sum of three triangular numbers. This is Gauss's diary entry of
+    10 July 1796, since `8n + 3` is a sum of three odd squares.
+  - **`class_number_relation`**: for `n ≥ 1`,
+    `∑_{i + j = n} r₁(i)(H(4j) − 2H(j)) = (2/3)(σ(n) − 4σ(n/4))`. This is Jacobi's four-square
+    theorem `θ · θ³ = θ⁴` (`ThetaCube.phi_mul_r3`, S56) with Gauss's formula substituted.
+- **Open.** `r_Q(n)` for the ternary forms of other class-number-one orders, by the same route
+  (1.216 Could parallel; S73-PLAN §24 option C).
 - **Could parallel.** Fibre: a rational point becomes an integral one by reflecting through the nearest lattice
   point. The descent is the Euclidean algorithm for `ℤ³` with the norm `Q`. It works for any positive form with
   covering radius `< 1`; for the Hurwitz order's norm form this is the same rounding as its class number one

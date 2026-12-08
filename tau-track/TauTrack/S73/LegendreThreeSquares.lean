@@ -278,10 +278,11 @@ theorem mod_eight_of_squarefree {n : ℕ} (hsq : Squarefree n) (h7 : n % 8 ≠ 7
     simp at this
   omega
 
-/-- **Legendre's existence statement for squarefree `n` (B0)**: every squarefree `n ≢ 7 (mod 8)`
-is a sum of three squares. -/
-theorem legendre_squarefree {n : ℕ} (hsq : Squarefree n) (h7 : n % 8 ≠ 7) : r3 n ≠ 0 := by
-  obtain ⟨x, y, z, h⟩ := exists_rat n (mod_eight_of_squarefree hsq h7)
+/-- **Every `n ≡ 1, 2, 3, 5, 6 (mod 8)` is a sum of three squares**: a rational point by
+`exists_rat`, made integral by `exists_int_of_rat`. -/
+theorem r3_ne_zero_of_mod_eight {n : ℕ}
+    (h8 : n % 8 = 1 ∨ n % 8 = 2 ∨ n % 8 = 3 ∨ n % 8 = 5 ∨ n % 8 = 6) : r3 n ≠ 0 := by
+  obtain ⟨x, y, z, h⟩ := exists_rat n h8
   obtain ⟨a, b, c, habc⟩ := exists_int_of_rat (n := n) (x := x) (y := y) (z := z)
     (by exact_mod_cast h)
   have hmem : ![a, b, c] ∈ shell n := by
@@ -291,6 +292,11 @@ theorem legendre_squarefree {n : ℕ} (hsq : Squarefree n) (h7 : n % 8 ≠ 7) : 
       simpa [sq_abs] using habc
     simpa using Int.ofNat_inj.mp key
   exact Finset.card_ne_zero_of_mem hmem
+
+/-- **Legendre's existence statement for squarefree `n` (B0)**: every squarefree `n ≢ 7 (mod 8)`
+is a sum of three squares. -/
+theorem legendre_squarefree {n : ℕ} (hsq : Squarefree n) (h7 : n % 8 ≠ 7) : r3 n ≠ 0 :=
+  r3_ne_zero_of_mod_eight (mod_eight_of_squarefree hsq h7)
 
 /-- **Gauss's three-squares formula** (1801): `r₃(n) = 12(H(4n) − 2H(n))` for every `n`, with no
 named inputs. -/

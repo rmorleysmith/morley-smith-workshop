@@ -5880,3 +5880,63 @@ three squares) `[memory]`.
 
 Route B is complete: B0–B8 are in Lean. The pairs `(I, φ)` version for lane D waits for lane D to ask
 (main, 8 Dec).
+
+## 24. Next (proposals, not agreed; 8 Dec 2026)
+
+The owner's three S73 items are done: weak–strong uniqueness (§20), the free energy (§21) and
+Gauss's formula for every `n` (§22–§23). Until he chooses, only small fills go in.
+
+### 24.1 Small fills done meanwhile
+
+`S73/GaussCorollaries.lean` (STRUCTURES 1.219, corollaries), standard axioms:
+- `legendre`: `r₃(n) ≠ 0 ↔ n ≠ 4^a(8b + 7)`;
+- `eureka`: every `n` is a sum of three triangular numbers (Gauss, 1796);
+- `class_number_relation`: `∑_{i+j=n} r₁(i)(H(4j) − 2H(j)) = (2/3)(σ(n) − 4σ(n/4))` for `n ≥ 1`,
+  from `θ · θ³ = θ⁴`.
+
+### 24.2 Options
+
+- **A. Fluids (the thread of F1–F4 and rounds 12–17): short-time strong solutions in the Wiener
+  class.**
+  - Statement: for divergence-free Wiener-class data (`∑|û₀(k)| < ∞`), Duhamel's formula is a
+    contraction on `[0, T]`. With round 16's `weak_strong`, every Leray–Hopf solution from such
+    data equals the strong one for a short time. This is the Fujita–Kato step named in §20.5.
+  - Scale: medium, about 600–1000 lines. It needs no new library layer: round 13's Duhamel
+    formula is the model and the Wiener class is a convolution algebra.
+  - Smaller alternatives in the same thread:
+    - Cheskidov's range `α < 1/3` for the dyadic blow-up (§18.4);
+    - the Weyl asymptotics of the shell moments `M_j(S_N)` (§21.5).
+- **B. The pairs `(I, φ)`, for lane D (Gross's formula at `37`).**
+  - Statement: `Pic(O_D)` acts on pairs (right ideal class `I`, optimal embedding into the left
+    order of `I`), giving Eichler's formula summed over ideal classes (Vignéras III §5)
+    `[memory]`.
+  - Reused: B2–B4 and B7 are already stated for any order in any ring.
+  - New: right ideal classes, their left orders, and the orbit count at `p`.
+  - Scale: large, about 1500–2500 lines. At `p = 37` the class number is `3`, and the left
+    orders must be built explicitly.
+  - Lane D has not asked; it is on `L(E^D, 1) ≠ 0` by modular symbols.
+- **C. Other class-number-one definite orders: `r_Q(n)` for the trace-zero norm forms at
+  `p = 3, 5, 7, 13`.**
+  - These are the primes besides `2` whose maximal order in `B_{p,∞}` has class number one.
+    Eichler's mass formula `(p − 1)/24` then gives `|𝒪ˣ| = 12, 6, 4, 2` `[memory]`.
+  - Statement: Eichler's formula with the orbit count `1 − (D/p)` at `p` gives the analogue of
+    Gauss's formula for each form.
+  - Existence uses B0's place helpers (Hasse–Minkowski), then the descent where the form's
+    covering radius is below `1`, and class number one otherwise.
+  - Reused: B2–B4, B6–B8 and B0's generic part.
+  - New per prime: the order, its units, class number one, and the orbits at `p`.
+  - Scale: medium per prime, about 800–1200 lines at `p = 3`. Class number one by rounding works
+    for `p = 3, 5` `[memory]`; `7` and `13` need another argument.
+- **D. Class-number relations by trace (Eichler's trace formula for the Hurwitz order).**
+  - The Hurwitz quaternions of norm `n` number `24σ_odd(n)`. Grouping them by trace `t` counts
+    the embeddings of every order of discriminant `t² − 4n`, so B8's count, extended to
+    non-maximal orders, gives a relation `∑_t c_t H(4n − t²) = σ_odd`-type of Kronecker–Hurwitz
+    shape. The weights `c_t` at `2` are to be fixed in a sheet. §24.1's relation is its
+    Lipschitz shadow.
+  - New: optimal embeddings of non-maximal orders (conductors), and the orbit count at `2` for
+    them.
+  - Scale: medium, about 600–900 lines.
+
+Recommendation: C at `p = 3` if the owner wants route B to grow. It reuses the most of route B
+and gives a new classical formula at each step. A if he wants the fluids thread back. B waits for
+lane D.

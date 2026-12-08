@@ -10907,7 +10907,8 @@ Done in Lean: 1–7. Step 8 is an argument recorded for the next stage.
 ## S73 route B: the class group on optimal embeddings into the Hurwitz order (8 Dec 2026)
 
 S73/{OptimalEmbeddingsPic, QuaternionOrders, HurwitzClassOne, HurwitzOrbits, HurwitzOrbitsQuadratic,
-OptimalEmbeddingsCount, HurwitzCount, HurwitzEichler, HurwitzGauss, LegendreThreeSquares}; STRUCTURES 1.209–1.210,
+OptimalEmbeddingsCount, HurwitzCount, HurwitzEichler, HurwitzGauss, LegendreThreeSquares,
+GaussCorollaries}; STRUCTURES 1.209–1.210,
 1.212, 1.215–1.216, 1.219;
 S73-PLAN §23. Goal: `Pic(O_D)` has `1 − (D/2)` orbits on optimal embeddings `O_D → 𝒪` modulo `𝒪ˣ`, and from it
 Gauss's `r₃(n) = 12(H(4n) − 2H(n))`.
