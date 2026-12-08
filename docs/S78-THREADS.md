@@ -19,6 +19,8 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
 
 ## Named inputs
 
+- Lane D (1.154): `Modularity389` reduced to `a_m(f) = a_m(E)`, and `Traces389 f`; no witness yet (needs the
+  newform at 389).
 - Lane D: `Traces37` (`a_p(E) = a_p(f)` for `p ≠ 37`, Eichler–Shimura), checked at the good primes below 41. It
   replaces the `coeff` field of S51's `Modularity37`; S51's other input `LFunction37_apply_37` is now a theorem.
 - Lane A (1.150): the comparison `Φ : k² ≃ T*(E)` along `κ`, the reduction of the crystalline lattice on this
@@ -41,7 +43,10 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
 - C: done (1.152): `σ([α]_ζ) = [α]_{σζ}`; `End(E_ρ) = ℤ[ρ]` in characteristic 0; `E_i × E_ρ` and the `ℚ(ζ₁₂)`
   table, given `ContinuesToTwo crossFunC` (Hecke/Rankin, the edge). Open: discharging that input (S69's route),
   `LSeriesSummable crossFunC`, the Gaussian twin `End(E_i) = ℤ[i]` and `Hom(E_i, E_ρ) = 0` as morphisms.
-- D: `Traces37` in general (no Jacobian of `X₀(N)` in the libraries); the leading coefficient (Gross–Zagier, `Ш`).
+- D: round 2 (1.154): `L′(37a1, 1)` exactly; for 389a1, `L″(f, 1)` as a certified series, analytic rank 2 and BSD's
+  rank clause given `Modularity389` or `Traces389`. Open: the newform at 389 (Brandt matrices, quaternary theta
+  series, Pizer), `Traces37`/`Traces389` in general (no Jacobian of `X₀(N)` in the libraries), witnesses for the
+  389 inputs, the leading coefficient (Gross–Zagier, `Ш`).
 - NS: S73's proposals (c) Leray–Hopf limits, (d) Liouville for the inviscid flow, (e) Cheskidov's `α < 1/3`. The
   owner (8 Dec) chose (d) then (c), and decided the Mellin route (S73-PLAN §10.5): kept as a dictionary, stopped as a
   route. (d) and (c) done in round 14 (1.153, S73-PLAN §18). Open: finiteness of the equilibrium measures, the

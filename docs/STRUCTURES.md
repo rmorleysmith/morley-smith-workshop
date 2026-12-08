@@ -4919,3 +4919,36 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     variables is the one in `Siegel/InvariantMeasure.lean`.
   - Next (not agreed): weak–strong uniqueness in Fourier variables; the absolute equilibria as
     finite measures with Kraichnan's spectra.
+
+### 1.154 BSD's rank clause for 389a1 (analytic rank 2 = algebraic rank 2) given modularity: `L″(f, 1)` as a rapidly convergent series, certified positive; and `L′(37a1, 1)` exactly (8 Dec 2026)
+
+- **Status.** Lean, standard axioms. `TauTrack/BSDLadder/{Rank389Factor, Rank389Integrals, Rank389Mellin,
+  Rank389Clause}.lean` and `scripts/numerics/l389_calibrate.py`, on 1.149 and S51/S52's 389a1 files. Main names:
+  `levelFactor_one`, `deriv_deriv_L_one_of_eq_zero`, **`deriv_L_newform37`**, `K_le_tangent`, `le_K_chords`,
+  **`deriv_deriv_Λ_eq_series`**, `analyticRank_eq_two_of_series`, `a389_389`, `abs_LFunction_le_sq`,
+  **`series389_ge`**, `modularity389`, `coeff_eq_of_traces`, **`analyticOrderNatAt_eq_finrank_389a1`**,
+  `analyticOrderNatAt_eq_finrank_389a1_of_traces`.
+- **Statement.**
+  - `L = Λ_N·h_N` with `h_N(1) = 2π/√N`; when `Λ_N(1) = Λ_N′(1) = 0`, `L″(f, 1) = (2π/√N)Λ_N″(1)`.
+    For level 37, `L′(f₃₇, 1) = 2(2π/√37)S₃₇` exactly, and it is positive.
+  - For any `f : Newform 389 2` with trivial character, `a₃₈₉ = 1` (Fricke sign `−1`, so `ψ(1/t) = t²ψ(t)`) and
+    real coefficients `|c_m| ≤ m²`: `Λ″(1) = 2Σ c_m K(2πm/√389)`, `K(y) = ∫₁^∞ log²t·e^{−yt}dt`, with tangent and
+    chord bounds on `K`. If moreover `a₂ = −2` and the series is nonzero, the analytic rank is 2 (order `≥ 2` from S52).
+  - For the curve `y² + y = x³ + x² − 2x`: `a₃₈₉(E) = 1` (split node), `|a_n(E)| ≤ n²` (Hasse with the bad Euler
+    factor), and `Σ a_m(E) K(m·2π/√389) ≥ 0.44` unconditionally (true value about 2.3835).
+  - Given `Modularity389` (now reduced to `a_m(f) = a_m(E)` for all `m`) or `Traces389 f`: analytic rank 2,
+    `Re L″(f, 1) ≥ 0.28`, and for any continuation `F` of `L(E, s)`, `ord_{s=1}F = rank E(ℚ) = 2`.
+- **Named inputs.** `Modularity389` (S52, existing) and `Traces389 f` (new): `a_p(f)` is the Frobenius trace of
+  `E mod p` for every prime `p`. True (Wiles; Breuil–Conrad–Diamond–Taylor; Cremona's tables); neither contains the
+  conclusion. No witness yet: it needs a `Newform 389 2`, see the construction sheet.
+- **Classical link.** The rapidly convergent series for `L^{(r)}(1)` (Buhler–Gross–Zagier 1985; Cremona, *Algorithms*,
+  §2.13); BSD's rank clause for 389a1 given modularity. Our links: the Fricke sign from TauCeti giving the
+  functional equation of `ψ`, the second-derivative extension of 1.149's `L′` method, and the certified lower bound
+  by exact rational arithmetic on `K`. No novelty is claimed.
+- **Construction sheet (the newform at 389).** The quaternion algebra ramified at `{389, ∞}`, a maximal order and its
+  33 right ideal classes; their norm forms give theta series in `M₂(Γ₀(389))`; Brandt matrices `B(n)`; the rational
+  `a₂ = −2` eigenvector of `B(2)` gives `f`. Missing: theta transformation for these quaternary lattices; exact Gram
+  matrices (Pizer 1980); Sturm checks to `p ≤ 61`; `EigenformAwayFromLevel.ofForallPrime` as at 37; `Traces389` for all
+  `p` (Eichler–Shimura, or Faltings–Serre–Livné at finitely many primes), the real remaining input.
+- **Could parallel.** Fibre: one Mellin kernel per derivative order; rank `r` costs `log^r`, and the sign of the
+  Fricke involution chooses which derivative is the first nonzero one.
