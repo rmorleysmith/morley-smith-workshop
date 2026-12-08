@@ -7484,8 +7484,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `β_N⟨h, h⟩ = 2·4^{−19/2}κ_N c̄_h(N)`, and `β_N = 0` exactly when `c_h(N) = 0`. At `N = 4` this is 1.208's
     `plusInner_pjPlus` (`kappaN_four`).
 - **Not in Lean.** Kohnen–Zagier for `D ≠ −4`: the twist datum and the `S`-law of the `χ_D`-twisted kernel
-  (`docs/CS-KZ-GENERAL-D.md`); `N ∈ {1, 2}` (the seed bound needs `N ≥ 3`; these are not discriminants of the plus
-  space at `λ = 9` apart from `N ≡ 0, 3 mod 4`).
+  (`docs/CS-KZ-GENERAL-D.md`). Nothing is lost at `N = 1, 2`: `4n − r² ≡ 0, 3 (mod 4)`, so `N ≥ 3` is every
+  positive discriminant.
 - **Classical link.** Petersson (1932): the Poincaré series represents the coefficient functional,
   `⟨P_N, g⟩ ∝ Γ(k − 1)(πN)^{1−k}c̄_g(N)`; Kohnen, Math. Ann. 271 (1985), §§1–2, for the plus space; Eichler–Zagier
   (1985), Thm. 2.3, for Jacobi Poincaré series. Our link that reaches it: the plus-space Poincaré series comes from
