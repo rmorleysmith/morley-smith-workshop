@@ -20,8 +20,9 @@ A ring map `φ : K → B` is an **optimal embedding** of `R` into `𝒪` when `�
   multiplicative (`Acts.mul`).
 * **Freeness** (`Acts.principal_of_conj`): if `[𝔞]φ` is `𝒪ˣ`-conjugate to `φ` and the centraliser
   of `φ(K)` is `φ(K)`, then `𝔞` is principal.
-* `picMulAction`: the resulting action (for `Fact (ClassNumberOne 𝒪)`) on
-  `Emb(R, 𝒪)/𝒪ˣ` (`EmbClass`).
+* `picMulAction`: the resulting action on `Emb(R, 𝒪)/𝒪ˣ` (`EmbClass`), for
+  `Fact (PrincipalImages R K 𝒪)`: every `𝒪φ(𝔞)` is `𝒪α`. Class number one supplies it as an
+  instance. Nothing here assumes `B` definite, a division ring, or `𝒪` maximal.
 
 This is the classical theory of Eichler (1955); see Voight, *Quaternion Algebras*, ch. 30. The
 proofs here are elementary: no localisation, only the ideal arithmetic of `R` and the fact that
@@ -348,6 +349,20 @@ theorem exists_gen [Nontrivial B] (h1 : ClassNumberOne 𝒪) (hφ : IsOptimal R 
       rw [add_mul]
       exact 𝒪.add_mem hx hy
 
+variable (R K 𝒪) in
+/-- **Principal images**: every `𝒪φ(𝔞)`, for `φ` optimal and `𝔞` invertible, is `𝒪α` for a unit
+`α`. This is the part of class number one the action uses. It follows from `ClassNumberOne`
+(`principalImages_of_classNumberOne`). It is weaker: `ClassNumberOne` asks it of every left
+`𝒪`-ideal, and fails for a non-maximal order (a lattice whose left order is larger is not `𝒪α`)
+and in a split algebra (`M₂(ℤ)e₁₁` is not `𝒪α`), while `𝒪φ(𝔞)` is always locally principal. -/
+def PrincipalImages : Prop :=
+  ∀ φ : K →+* B, IsOptimal R 𝒪 φ → ∀ I : (FractionalIdeal R⁰ K)ˣ,
+    ∃ α : Bˣ, om 𝒪 * imU φ I = om 𝒪 * span ℤ {(α : B)}
+
+theorem principalImages_of_classNumberOne [Nontrivial B] (h1 : ClassNumberOne 𝒪) :
+    PrincipalImages R K 𝒪 :=
+  fun _ hφ I => exists_gen h1 hφ I
+
 /-- **The action** `[𝔞]φ = ψ`: `ψ = αφα⁻¹` for a generator `α` of `𝒪φ(𝔞)`. -/
 def Acts (𝒪 : Subalgebra ℤ B) (I : (FractionalIdeal R⁰ K)ˣ) (φ ψ : K →+* B) : Prop :=
   ∃ α : Bˣ, om 𝒪 * imU φ I = om 𝒪 * span ℤ {(α : B)} ∧ ψ = conj α φ
@@ -374,10 +389,10 @@ theorem isOptimal_conj (hφ : IsOptimal R 𝒪 φ) (I : (FractionalIdeal R⁰ K)
     rw [conj_apply, ← hox, mul_assoc, Units.mul_inv, mul_one]
     exact ho
 
-/-- `[𝔞]φ` exists (class number one) and is optimal. -/
-theorem Acts.exists [Nontrivial B] (h1 : ClassNumberOne 𝒪) (hφ : IsOptimal R 𝒪 φ)
+/-- `[𝔞]φ` exists (principal images) and is optimal. -/
+theorem Acts.exists (h1 : PrincipalImages R K 𝒪) (hφ : IsOptimal R 𝒪 φ)
     (I : (FractionalIdeal R⁰ K)ˣ) : ∃ ψ, Acts 𝒪 I φ ψ ∧ IsOptimal R 𝒪 ψ := by
-  obtain ⟨α, hα⟩ := exists_gen h1 hφ I
+  obtain ⟨α, hα⟩ := h1 φ hφ I
   exact ⟨conj α φ, ⟨α, hα, rfl⟩, isOptimal_conj hφ I hα⟩
 
 /-- **Well defined up to `𝒪ˣ`**: two values of `[𝔞]φ` are `𝒪ˣ`-conjugate. -/
@@ -484,15 +499,18 @@ variable (R K 𝒪) in
 /-- `Emb(R, 𝒪)/𝒪ˣ`. -/
 abbrev EmbClass : Type _ := Quotient (embSetoid (R := R) (K := K) (𝒪 := 𝒪))
 
-variable [Nontrivial B] [hcn : Fact (ClassNumberOne 𝒪)]
+/-- Class number one gives principal images (as an instance, for `picMulAction`). -/
+instance [Nontrivial B] [h : Fact (ClassNumberOne 𝒪)] : Fact (PrincipalImages R K 𝒪) :=
+  ⟨principalImages_of_classNumberOne h.out⟩
+
+variable [Nontrivial B] [hcn : Fact (PrincipalImages R K 𝒪)]
 
 /-- A chosen value of `[𝔞]φ`. -/
 noncomputable def act (I : (FractionalIdeal R⁰ K)ˣ) (φ : Emb R K 𝒪) : Emb R K 𝒪 :=
-  ⟨conj (exists_gen hcn.out φ.2 I).choose φ.1,
-    isOptimal_conj φ.2 I (exists_gen hcn.out φ.2 I).choose_spec⟩
+  ⟨conj (hcn.out φ.1 φ.2 I).choose φ.1, isOptimal_conj φ.2 I (hcn.out φ.1 φ.2 I).choose_spec⟩
 
 theorem acts_act (I : (FractionalIdeal R⁰ K)ˣ) (φ : Emb R K 𝒪) : Acts 𝒪 I φ.1 (act I φ).1 :=
-  ⟨_, (exists_gen hcn.out φ.2 I).choose_spec, rfl⟩
+  ⟨_, (hcn.out φ.1 φ.2 I).choose_spec, rfl⟩
 
 theorem act_equiv_of_acts {I : (FractionalIdeal R⁰ K)ˣ} {φ ψ : Emb R K 𝒪}
     (h : Acts 𝒪 I φ.1 ψ.1) : act I φ ≈ ψ :=
@@ -506,7 +524,7 @@ theorem act_congr (I : (FractionalIdeal R⁰ K)ˣ) {φ φ' : Emb R K 𝒪} (h : 
     exact (acts_act I φ).conj_left hu
   exact Setoid.symm (act_equiv_of_acts h1)
 
-/-- **The action of the invertible fractional ideals on `Emb(R, 𝒪)/𝒪ˣ`** (class number one). -/
+/-- **The action of the invertible fractional ideals on `Emb(R, 𝒪)/𝒪ˣ`** (principal images). -/
 noncomputable instance picMulAction : MulAction (FractionalIdeal R⁰ K)ˣ (EmbClass R K 𝒪) where
   smul I := Quotient.map (act I) (fun _ _ h => act_congr I h)
   one_smul := by
