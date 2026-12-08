@@ -8,9 +8,10 @@ This file proves `SixTermFar` (`sixTermFar`), the last input of
 theta functions*: the hexagonal lattice minimises `Θ(t)` among lattices of covolume one, for every
 `t > 0`) holds with no named input (`montgomeryThetaMinimal`), and so do the
 Rankin–Cassels–Ennola–Diananda minimum of the Epstein zeta function at `ρ`
-(`epsteinMinimalAtRho`), the maximum of `y⁶|Δ(τ)|` at `ρ` from the Kronecker limit formula
-(`im_pow_six_mul_norm_discriminant_le_rho`) and Deligne's minimum of the stable Faltings height
-at `27a3` (`stableFaltingsHeight_E27Q_minimal`).
+(`epsteinMinimalAtRho`) and the maximum of `y⁶|Δ(τ)|` at `ρ` from the Kronecker limit formula
+(`im_pow_six_mul_norm_discriminant_max`); `TauTrack.Szpiro.MontgomeryDeligne` adds the value at
+`ρ` (`im_pow_six_mul_norm_discriminant_le_rho`) and Deligne's minimum of the stable Faltings
+height at `27a3` (`stableFaltingsHeight_E27Q_minimal`).
 
 The domain of `SixTermFar` is the compact set of `(x, y)` with `0 ≤ x ≤ 1/2`, `x² + y² ≥ 1`,
 `√3/2 ≤ y < 131/100` and `(1 − x)²/y + y − 2/√3 > 7/20`. It is covered by 85 boxes (19 lemmas
@@ -941,17 +942,12 @@ Cassels 1959, Ennola 1964, Diananda 1964). -/
 theorem epsteinMinimalAtRho : EpsteinMinimalAtRho :=
   epsteinMinimalAtRho_of_compact montgomeryCompact
 
-/-- **The maximum of `y⁶|Δ(τ)|` is at `ρ`**: `y⁶|Δ(τ)| ≤ (3Γ(1/3)⁶/(32π⁴))⁶` for every `τ ∈ ℍ`
-(Kronecker limit formula and the Chowla–Selberg value at `ρ`). -/
-theorem im_pow_six_mul_norm_discriminant_le_rho (τ : ℍ) :
-    τ.im ^ 6 * ‖ModularForm.discriminant τ‖ ≤ (3 * Real.Gamma (1 / 3) ^ 6 / (32 * π ^ 4)) ^ 6 :=
-  im_pow_six_mul_norm_discriminant_le epsteinMinimalAtRho τ
-
-/-- **Deligne's minimum** (Deligne, *Preuve des conjectures de Tate et Shafarevitch*, Sém.
-Bourbaki 616, 1984): the stable Faltings height of an elliptic curve over `ℚ` is at least that of
-`27a3`, which has `j = 0`. -/
-theorem stableFaltingsHeight_E27Q_minimal (E : WeierstrassCurve ℚ) [E.IsElliptic] :
-    stableFaltingsHeight S56.E27Q ≤ stableFaltingsHeight E :=
-  stableFaltingsHeight_E27Q_le epsteinMinimalAtRho E
+/-- **The maximum of `y⁶|Δ(τ)|` is at `ρ`**: `y⁶|Δ(τ)| ≤ (Im ρ)⁶|Δ(ρ)|` for every `τ ∈ ℍ`
+(Kronecker's limit formula). The value `(3Γ(1/3)⁶/(32π⁴))⁶` at `ρ` is
+`im_pow_six_mul_norm_discriminant_le_rho` in `TauTrack.Szpiro.MontgomeryDeligne`. -/
+theorem im_pow_six_mul_norm_discriminant_max (τ : ℍ) :
+    τ.im ^ 6 * ‖ModularForm.discriminant τ‖ ≤
+      UpperHalfPlane.ρ.im ^ 6 * ‖ModularForm.discriminant UpperHalfPlane.ρ‖ :=
+  im_pow_six_mul_norm_discriminant_le_at_ρ epsteinMinimalAtRho τ
 
 end TauTrack.Szpiro

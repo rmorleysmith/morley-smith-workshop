@@ -1,4 +1,4 @@
-import TauTrack.Szpiro.FaltingsHeight
+import TauTrack.Szpiro.ArchimedeanTerm
 import TauTrack.RankinSelberg.Kernel
 
 /-!
@@ -9,7 +9,7 @@ the theta function `Θ_τ(t) = ∑_{(c,d) ∈ ℤ²} exp(−π t |cτ + d|² / I
 is minimised over `τ ∈ ℍ` at the hexagonal point `ρ`. By the Mellin transform
 `∫₀^∞ t^{s−1}(Θ_τ(t) − 1) dt = π^{−s} Γ(s) E*(τ, s)` it implies the minimum of the Epstein zeta
 function at `ρ` for `s > 1` (Rankin 1953, Cassels 1959, Ennola 1964, Diananda 1964), which is
-`EpsteinMinimalAtRho` of `TauTrack.Szpiro.FaltingsHeight`, and through Kronecker's first limit
+`EpsteinMinimalAtRho` of `TauTrack.Szpiro.ArchimedeanTerm`, and through Kronecker's first limit
 formula the maximum of `(Im τ)⁶ |Δ(τ)|` at `ρ` and Deligne's minimum of the stable Faltings height
 at `j = 0`.
 
@@ -29,9 +29,10 @@ at `j = 0`.
 * **Montgomery's theorem in the cusp** (`epsteinTheta_rho_le_of_three_halves_le_im`):
   `Θ_ρ(t) ≤ Θ_τ(t)` for all `t > 0` whenever `Im τ ≥ 3/2`, against the lower bound
   `Θ_τ(t) ≥ 1 + 2 e^{−πt/Im τ}` from the vectors `(0, ±1)`.
-* Unconditional consequences in the cusp: `realEisenstein_rho_le_of_three_halves_le_im` and
-  `im_pow_six_mul_norm_discriminant_le_of_three_halves_le_im`, the bound
-  `(Im τ)⁶ |Δ(τ)| ≤ (3 Γ(1/3)⁶ / (32 π⁴))⁶` for every `τ` whose orbit meets `Im ≥ 3/2`.
+* Unconditional consequence in the cusp: `realEisenstein_rho_le_of_three_halves_le_im`; the
+  bound `(Im τ)⁶ |Δ(τ)| ≤ (3 Γ(1/3)⁶ / (32 π⁴))⁶` for every `τ` whose orbit meets `Im ≥ 3/2`
+  (`im_pow_six_mul_norm_discriminant_le_of_three_halves_le_im`) is in
+  `TauTrack.Szpiro.MontgomeryDeligne`.
 
 ## The named input
 
@@ -39,8 +40,9 @@ at `j = 0`.
 `0 ≤ Re τ ≤ 1/2`, `|τ| ≥ 1`, `Im τ < 3/2`, for `t ≥ 1`. It splits into Montgomery's two steps,
 `ThetaReToHalf` (`Θ_{x+iy}(t)` decreases in `0 ≤ x ≤ 1/2`, proved by Montgomery from Jacobi's
 triple product) and `ThetaHalfLineMinimal` (`Θ_{1/2+iy}(t)` increases in `y ≥ √3/2`), with
-`montgomeryCompact_of_steps`. From the input: `epsteinMinimalAtRho_of_compact`,
-`im_pow_six_mul_norm_discriminant_le_of_compact` and `stableFaltingsHeight_E27Q_le_of_compact`.
+`montgomeryCompact_of_steps`. From the input: `epsteinMinimalAtRho_of_compact` here, and
+`im_pow_six_mul_norm_discriminant_le_of_compact` and `stableFaltingsHeight_E27Q_le_of_compact` in
+`TauTrack.Szpiro.MontgomeryDeligne`.
 Witness: `scripts/numerics/szpiro_montgomery_theta.py` (2880 points of the compact region,
 relative margin `0.0015` away from `ρ`; 6720 points for the two steps).
 -/
@@ -476,17 +478,6 @@ theorem montgomeryThetaMinimal_of_compact (h : MontgomeryCompact) : MontgomeryTh
 theorem epsteinMinimalAtRho_of_compact (h : MontgomeryCompact) : EpsteinMinimalAtRho :=
   epsteinMinimalAtRho_of_montgomeryThetaMinimal (montgomeryThetaMinimal_of_compact h)
 
-/-- Under `MontgomeryCompact`: **the global maximum of `y⁶|Δ(τ)|` is `(3Γ(1/3)⁶/(32π⁴))⁶`**. -/
-theorem im_pow_six_mul_norm_discriminant_le_of_compact (h : MontgomeryCompact) (τ : ℍ) :
-    τ.im ^ 6 * ‖ModularForm.discriminant τ‖ ≤ (3 * Real.Gamma (1 / 3) ^ 6 / (32 * π ^ 4)) ^ 6 :=
-  im_pow_six_mul_norm_discriminant_le (epsteinMinimalAtRho_of_compact h) τ
-
-/-- Under `MontgomeryCompact`: **Deligne's minimum** `h_st(27a3) ≤ h_st(E)` for every `E/ℚ`. -/
-theorem stableFaltingsHeight_E27Q_le_of_compact (h : MontgomeryCompact)
-    (E : WeierstrassCurve ℚ) [E.IsElliptic] :
-    stableFaltingsHeight S56.E27Q ≤ stableFaltingsHeight E :=
-  stableFaltingsHeight_E27Q_le (epsteinMinimalAtRho_of_compact h) E
-
 /-! ### Unconditional consequences in the cusp -/
 
 /-- `E*(ρ, s) ≤ E*(τ, s)` for `Im τ ≥ 3/2`, `s > 1`. -/
@@ -506,24 +497,6 @@ theorem logPeriod_le_logPeriod_ρ_of_epsteinZeta_le {τ : ℍ}
   by_contra hc
   have := mul_lt_mul_of_pos_left (lt_of_not_ge hc) Real.pi_pos
   linarith
-
-/-- **`y⁶|Δ(τ)| ≤ y⁶|Δ(ρ)|` whenever the orbit of `τ` meets `Im ≥ 3/2`**, unconditionally. -/
-theorem im_pow_six_mul_norm_discriminant_le_of_three_halves_le_im {τ : ℍ} (γ : SL(2, ℤ))
-    (hτ : 3 / 2 ≤ (γ • τ).im) :
-    τ.im ^ 6 * ‖ModularForm.discriminant τ‖ ≤ (3 * Real.Gamma (1 / 3) ^ 6 / (32 * π ^ 4)) ^ 6 := by
-  have hE : ∀ s : ℝ, 1 < s → epsteinZeta UpperHalfPlane.ρ s ≤ epsteinZeta (γ • τ) s := by
-    intro s hs
-    rw [epsteinZeta_eq_realEisenstein _ (by linarith),
-      epsteinZeta_eq_realEisenstein _ (by linarith)]
-    exact realEisenstein_rho_le_of_three_halves_le_im hτ hs
-  have h1 := logPeriod_le_logPeriod_ρ_of_epsteinZeta_le hE
-  have h2 : archimedeanTerm UpperHalfPlane.ρ ≤ archimedeanTerm τ := by
-    rw [← archimedeanTerm_smul γ τ, archimedeanTerm_eq_logPeriod, archimedeanTerm_eq_logPeriod]
-    linarith
-  rw [archimedeanTerm, archimedeanTerm] at h2
-  rw [← im_pow_six_mul_norm_discriminant_ρ]
-  exact (Real.log_le_log_iff (im_pow_six_mul_norm_discriminant_pos τ)
-    (im_pow_six_mul_norm_discriminant_pos _)).1 (by linarith)
 
 /-! ### Montgomery's two steps -/
 
@@ -563,11 +536,5 @@ theorem montgomeryCompact_of_steps (h1 : ThetaReToHalf) (h2 : ThetaHalfLineMinim
         h2 _ _ hy3 hy t ht
     _ ≤ epsteinTheta (pt τ.re τ.im τ.im_pos) t := h1 _ _ _ hx hx2 hy3 hy t ht
     _ = epsteinTheta τ t := by rw [e]
-
-/-- **Deligne's minimum from Montgomery's two steps.** -/
-theorem stableFaltingsHeight_E27Q_le_of_steps (h1 : ThetaReToHalf) (h2 : ThetaHalfLineMinimal)
-    (E : WeierstrassCurve ℚ) [E.IsElliptic] :
-    stableFaltingsHeight S56.E27Q ≤ stableFaltingsHeight E :=
-  stableFaltingsHeight_E27Q_le_of_compact (montgomeryCompact_of_steps h1 h2) E
 
 end TauTrack.Szpiro

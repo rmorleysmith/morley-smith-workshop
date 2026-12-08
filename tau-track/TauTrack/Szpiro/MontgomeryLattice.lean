@@ -29,9 +29,9 @@ as finer inputs. For `t ≥ 1` this file proves:
 
 The last step is `SixTermFar`: the six-term inequality at `t = 1` on a compact set of `(x, y)` at
 positive distance from `ρ + 1`, an inequality between three explicit exponentials and a quadratic
-in two real variables. Here it gives `montgomeryCompact_of_sixTermFar`,
-`epsteinMinimalAtRho_of_sixTermFar`, `im_pow_six_mul_norm_discriminant_le_of_sixTermFar` and
-`stableFaltingsHeight_E27Q_le_of_sixTermFar`; `TauTrack.Szpiro.MontgomeryBoxes` proves it
+in two real variables. Here it gives `montgomeryCompact_of_sixTermFar` and
+`epsteinMinimalAtRho_of_sixTermFar` (the `y⁶|Δ|` and Faltings-height forms are in
+`TauTrack.Szpiro.MontgomeryDeligne`); `TauTrack.Szpiro.MontgomeryBoxes` proves it
 (`sixTermFar`, a cover by 85 boxes), so that Montgomery's theorem and these consequences hold with
 no named input. Numerical witness: `scripts/numerics/szpiro_montgomery_lattice.py`.
 -/
@@ -888,22 +888,5 @@ theorem montgomeryCompact_of_sixTermFar (h : SixTermFar) : MontgomeryCompact :=
 Diananda). -/
 theorem epsteinMinimalAtRho_of_sixTermFar (h : SixTermFar) : EpsteinMinimalAtRho :=
   epsteinMinimalAtRho_of_compact (montgomeryCompact_of_sixTermFar h)
-
-/-- Under `SixTermFar`: **the maximum of `y⁶|Δ(τ)|` is at `ρ`** (Kronecker limit formula). -/
-theorem im_pow_six_mul_norm_discriminant_le_of_sixTermFar (h : SixTermFar) (τ : ℍ) :
-    τ.im ^ 6 * ‖ModularForm.discriminant τ‖ ≤ (3 * Real.Gamma (1 / 3) ^ 6 / (32 * π ^ 4)) ^ 6 :=
-  im_pow_six_mul_norm_discriminant_le_of_compact (montgomeryCompact_of_sixTermFar h) τ
-
-/-- Under `SixTermFar`: **Deligne's minimum** `h_st(27a3) ≤ h_st(E)` for every `E/ℚ`. -/
-theorem stableFaltingsHeight_E27Q_le_of_sixTermFar (h : SixTermFar)
-    (E : WeierstrassCurve ℚ) [E.IsElliptic] :
-    stableFaltingsHeight S56.E27Q ≤ stableFaltingsHeight E :=
-  stableFaltingsHeight_E27Q_le_of_compact (montgomeryCompact_of_sixTermFar h) E
-
-/-- Under Montgomery's first step alone: **Deligne's minimum**. -/
-theorem stableFaltingsHeight_E27Q_le_of_reToHalf (h : ThetaReToHalf)
-    (E : WeierstrassCurve ℚ) [E.IsElliptic] :
-    stableFaltingsHeight S56.E27Q ≤ stableFaltingsHeight E :=
-  stableFaltingsHeight_E27Q_le_of_compact (montgomeryCompact_of_reToHalf h) E
 
 end TauTrack.Szpiro
