@@ -6412,3 +6412,54 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: `a_p` read three ways at once. It is the `T^p` coefficient of `[p]`, the `T^{p−1}`
   coefficient of the invariant differential, and the Frobenius on the étale quotient. Ordinary and supersingular
   are the two cases `a_p ≢ 0` and `a_p ≡ 0`, the same dichotomy as split and inert primes in the CM field.
+
+### 1.192 Weak–strong uniqueness for Navier–Stokes on `𝕋³` in Fourier variables: a Leray–Hopf solution with the data's energy equals any strong solution on `[0, T]` whose gradient lies in the Wiener algebra; the relative energy and the identity `b(u,u,v) + b(v,v,u) − b(v,v,v) = −b(w,v,w)` (8 Dec 2026)
+
+- **Status.** Proved in Lean, with standard axioms (`S73/WeakStrongTools.lean`,
+  `S73/WeakStrong.lean`, commit `2b73ee0`; S73-PLAN §20).
+- **Statements.** Modes `û_k(t) ∈ ℂ³` on `ℤ³`, `w = U − v`.
+  - *Strong class* `IsStrong ν T M u₀ v`: on `[0, T]` the field is real, divergence-free and
+    mean-zero, each mode is continuous, the nonlinearity is integrable, the weak form holds, and
+    `∑_k |k|·‖v̂_k(t)‖ ≤ M` (gradient in the Wiener algebra, so `‖∇v‖_∞ ≤ M`).
+  - *Product rule* for primitives (`mul_of_integral`, `pair_of_integral`): if
+    `F = F(0) + ∫f` and `G = G(0) + ∫g` then `FG = FG(0) + ∫(fG + Fg)`, through Mathlib's
+    absolutely continuous FTC.
+  - *Trilinear form* `b(x, y, z) = ∑_{k,p} i(x̂_p · (k − p))(ŷ_{k−p} · z̄̂_k)` (`tri`):
+    `b(x, z, y) = −b(x, y, z)` for divergence-free `x` and real `y, z` (`tri_swap`), by the
+    involution `(k, p) ↦ (p − k, p)` termwise; so `b(x, y, y) = 0` (`tri_self`). Bounds
+    `∑|terms| ≤ 3M(E_x + E_z)/2` with the Wiener weight on either of the last two slots
+    (`sum_norm_tt_le_mid`, `sum_norm_tt_le_last`), by the shear `(k, p) ↦ (k − p, p)` and
+    discrete Young.
+  - *Per-mode relative energy* (`nsq_sub_eq`) and, summing over finite `K` and passing to the
+    limit by dominated convergence, the relative energy inequality (`relative_energy`):
+    `∑_K|ŵ_k(t)|² + 2ν∫₀ᵗ∑_K|k|²|ŵ_k|² ≤ 2∫₀ᵗ rel`, where `rel` collects the three cross terms.
+  - *The cancellation* (`tri_decomp`): `b(u,u,v) + b(v,v,u) − b(v,v,v) = −b(w,v,w)`, so
+    `rel ≤ 3M‖w‖²` (`rel_le`), and Grönwall gives `w = 0` (`weak_strong`).
+  - *Witness.* The decaying shear, `v̂_{e₂}(t) = e^{−νt}(a, 0, 0)` with the conjugate at `−e₂`,
+    is strong (`shear_isStrong`): for each `p`, either `û_p · (k − p) = 0` or `û_{k−p} = 0`, so the
+    nonlinearity vanishes. Every Leray–Hopf solution from shear data is the decaying shear
+    (`lerayHopf_shear`), and so is every Galerkin limit (`galerkin_shear`), through
+    `exists_lerayHopf` (1.153, S73-PLAN §18.2).
+- **Named inputs.** `IsStrong` (witness `shear_isStrong`), `IsLerayHopf` with
+  `E₀ = ∑|û₀|²` (witness `exists_lerayHopf`, used in `galerkin_shear`). Neither contains the
+  conclusion: `IsStrong` says nothing about `U`, and `IsLerayHopf` nothing about `v`.
+- **Not in Lean.** Serrin's full class `v ∈ L^r(0,T; L^s)`, `2/r + 3/s = 1` (we use the
+  Wiener class with a constant bound); a time-dependent bound `M(t) ∈ L¹`, which the same proof
+  takes once Grönwall is used with a variable coefficient.
+- **Classical link.**
+  - Leray (1934): uniqueness among turbulent solutions while a regular one exists.
+  - Prodi (1959), Serrin (1963): weak–strong uniqueness under integrability of the strong
+    solution.
+  - Constantin–Foias (1988), *Navier–Stokes Equations*, ch. 10: the energy method used here.
+  - Mathlib's absolutely continuous FTC; TauCeti's integral Grönwall
+    (`le_mul_exp_of_le_add_mul_integral`).
+
+  The links of ours that reached these results: `tri_self` is the `ℤ³` form of
+  `GalerkinEnergy.pair_nonlin_eq_zero` (energy conservation of the truncated system), and the
+  triad bounds extend `norm_trm_le` and `sum_mul_norm_le` from the Galerkin existence proof.
+  The energy inequality of `IsLerayHopf` (1.153) is the only input on `U`.
+- **Could parallel.** Fibre: the energy once more, now relative to a second solution. The
+  cancellation `b(w, w, w) = 0` that conserves energy is the same one that kills the cubic term
+  in `rel`; only the cross term `b(w, v, w)`, controlled by `∇v`, survives. The witness is the
+  first exact non-trivial solution in the corpus: a shear has no triads, so the lattice sees it
+  as a free (linear) flow.

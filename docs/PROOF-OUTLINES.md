@@ -8890,6 +8890,56 @@ STRUCTURES 1.146.
 4. **Finite volume.** On `{E ≤ e}`, `1 ≤ e^e e^{−E}`. Bound the set integral by
    `e^e Z(1, 0)`; this is finite by step 4 of the equilibria.
 
+## S73 round 34: weak–strong uniqueness (8 Dec 2026)
+
+`S73/WeakStrongTools`, `S73/WeakStrong`; S73-PLAN §20, STRUCTURES 1.192.
+
+**Tools.**
+1. **Product rule for primitives.** `ac_primitive`: `t ↦ ∫₀ᵗ f` is absolutely continuous on
+   `[0, T]`; `ae_deriv_primitive`: its derivative is `f` almost everywhere (Lebesgue
+   differentiation). Then Mathlib's AC FTC for `FG` gives `mul_of_integral`. For vectors, split
+   `pair a b = Re(a · b̄)` into real coordinates `reC`, `imC` (`coord_of_integral`), apply the
+   real rule to each and sum (`pair_of_integral`).
+2. **Grönwall.** `eq_zero_of_le_integral`: TauCeti's `le_mul_exp_of_le_add_mul_integral` with
+   `c = 0` gives `φ ≤ 0·e^{Ct}`; with `φ ≥ 0`, `φ = 0`.
+3. **Antisymmetry.** `tri_swap`: reindex `tri x z y` by `swapEquiv (k, p) ↦ (p − k, p)`. Each term
+   becomes minus the matching term of `tri x y z`, using `x̂_p · p = 0` and reality of `y, z`
+   (`dot_trm_star`). Termwise, so no summability is needed. `tri_self` is `linear_combination`.
+4. **Bounds.** `norm_dot_le`: `|a · b| ≤ 3‖a‖‖b‖` in the sup norm. Shear `(k, p) ↦ (k − p, p)`
+   (`shearEquiv`), then AM–GM `‖x_p‖‖z_k‖ ≤ (‖x_p‖² + ‖z_k‖²)/2` and the Wiener sum in the
+   middle slot (`sum_norm_tt_le_mid`) or the last slot (`sum_norm_tt_le_last`, where
+   divergence-free moves `k − p` to `k`). `summable_of_bound`, `norm_tsum_le_of_bound` follow.
+5. **Fibres.** `tsum_fiber_eq`: `∑'_p tt u u z (k, p) = B_k(u) · z̄_k`, by
+   `HasSum.prod_fiberwise` (`hasSum_fiber`, `hasSum_dot`).
+
+**Main line.**
+1. **Integral forms.** `form_of_weak`: the weak form gives `v̂_k = û₀_k + ∫ fld`. Same for `U`
+   (`lh_form`).
+2. **Per mode.** `nsq_sub_eq`: expand `|U − v|² = |U|² − 2pair(U, v) + |v|²`; `pair(U, v)` by
+   `pair_of_integral`; `|v|²` by `pair_self` and the same rule; Leray projection drops out of
+   pairings with divergence-free vectors (`pair_leray`).
+3. **Finite `K`.** `sum_nsq_sub_le`: sum step 2 over `K`, bound `∑_K|U|²` by the energy
+   inequality of `IsLerayHopf`, swap sum and integral (`intervalIntegral.integral_finsetSum`).
+4. **Limit.** `relative_energy`: for `K ∪ head m`, the right side tends to `2∫rel` by dominated
+   convergence (`tendsto_integral_of_bound`) with bound `2E₀ + 2·3M²` from `abs_sum_rk_le`; the
+   left side is monotone in `m` (`ge_of_tendsto'`). `E₀ − ∑_{K ∪ head m}|û₀|² → 0`.
+5. **Cancellation.** `tri_decomp`: write `u = v + w`; termwise (`tt_decomp`) the left side is
+   `b(w,w,v) + b(v,w,v) + b(v,v,w) + b(w,v,v) + b(v,v,v)`, each summable by the bounds. Then
+   `b(w,w,v) = −b(w,v,w)` and `b(v,w,v) = −b(v,v,w)` (`tri_swap`), `b(w,v,v) = b(v,v,v) = 0`
+   (`tri_self`), and `ring`. `rel_le` then bounds `|b(w, v, w)| ≤ 3M‖w‖²` by
+   `sum_norm_tt_le_mid`.
+6. **Conclude.** `weak_strong`: step 4 with `K` growing gives
+   `φ(t) = ‖w(t)‖² ≤ 6M∫₀ᵗφ`; `φ` is integrable by `intervalIntegrable_of_tendsto`; Grönwall.
+
+**Witness.**
+1. `trm_shear_eq_zero`: for a field `f(q)e₁` with `f(q) = 0` unless `q₁ = 0`, either
+   `(k − p)₁ = 0`, and then `û_p · (k − p) = f(p)(k − p)₁ = 0`, or `û_{k−p} = 0`. The shear
+   lives on `±e₂` (`shearC_support`), so it qualifies, and `B_shearFlow = 0`.
+2. `shearFlow_eq`: the weak form reduces to `e^{−ν|k|²t} = 1 − ν|k|²∫₀ᵗe^{−ν|k|²s}`
+   (`exp_eq_one_sub`, from `HasDerivAt` and FTC).
+3. `shear_wiener`: `e^{−ν|k|²t} ≤ 1`. Then `shear_isStrong`; `lerayHopf_shear` is
+   `weak_strong` at `T = t`; `galerkin_shear` combines it with `exists_lerayHopf`.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.

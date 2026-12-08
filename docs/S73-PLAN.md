@@ -5153,7 +5153,8 @@ of `B_k` small uniformly in `N`.
 
 **Next (proposals, not agreed).**
 - Weak–strong uniqueness in Fourier variables: a Leray–Hopf solution agrees with a smooth one
-  while the smooth one exists (Prodi–Serrin, Leray).
+  while the smooth one exists (Prodi–Serrin, Leray). Chosen by the owner and done in round 16
+  (§20).
 - The absolute equilibria as finite measures, with Kraichnan's spectra (per mode proportional to
   `α/(α² − β²|k|²)`, up to normalisation) computed mode by mode on `S_N`. Chosen by the owner
   and done in round 15 (§19).
@@ -5271,8 +5272,80 @@ standard Borel space).
   it follows by `ae_all_iff`.
 - The limit `N → ∞`, which is Kraichnan's continuum spectra with `α, β` scaled.
 
-**Next (proposals, not agreed).**
-- Weak–strong uniqueness in Fourier variables (§18.4).
+**Next.** The owner chose all three, in this order (8 Dec 2026):
+- Weak–strong uniqueness in Fourier variables (§18.4). Done in round 16 (§20).
 - The free-energy expansion of §19.4 as a Lean statement, tied to `LatticeEpstein`: at `β = 0`
   the Gibbs field is the flat spectrum `|û_k|² = 1/α` used there for the heat moments.
 - Gauss's theorem for every `n` by a corpus route (STRUCTURES 1.171).
+
+## 20. Round 16: weak–strong uniqueness (8 Dec 2026)
+
+The owner chose the three proposals of §19.6 in order; this round is the first. Files
+`S73/WeakStrongTools.lean` and `S73/WeakStrong.lean`, commit `2b73ee0`, STRUCTURES 1.192.
+
+### 20.1 The statement
+
+`weak_strong`: let `ν ≥ 0`, let `U` be a Leray–Hopf solution (§18.2) from `u₀` whose energy
+bound is the data's energy `E₀ = ∑_k |û₀_k|²`, and let `v` be strong on `[0, T]` with the same
+data (`IsStrong ν T M u₀ v`). Then `Û_k(t) = v̂_k(t)` for every `k` and every `t ∈ [0, T]`.
+
+`IsStrong` asks, on `[0, T]`: reality, divergence-free, mean zero, continuity of each mode,
+integrability of the nonlinearity `B_k(v)`, the same weak form as §18.2, and the Wiener bound
+`∑_k |k|·‖v̂_k(t)‖ ≤ M`. The last makes `∇v` absolutely summable, so `‖∇v‖_∞ ≤ M`; it is the
+`L^∞(0, T; L^∞)` end of the Prodi–Serrin scale, in its Fourier form.
+
+### 20.2 The proof, in five steps
+
+1. *Product rule.* Each mode of `U` and of `v` is `û₀_k + ∫(…)`, so the real pairing
+   `Re(Û_k · v̄̂_k)` is a primitive too (`pair_of_integral`, from Mathlib's absolutely continuous
+   FTC through `mul_of_integral`). Hence `|Û_k − v̂_k|²` has an integral form (`nsq_sub_eq`).
+2. *Finite energy sums.* Summing over finite `K` and using the energy inequality of `U` (which
+   is the only information about `U` beyond its weak form) gives `sum_nsq_sub_le`.
+3. *Limit in `K`.* Letting `K` grow, the cross terms converge by dominated convergence, with
+   the trilinear bounds of `WeakStrongTools` as the dominating function; the initial terms
+   cancel because `E₀` is exactly the data's energy. This is `relative_energy`:
+   `∑_K|ŵ_k(t)|² + 2ν∫₀ᵗ∑_K|k|²|ŵ_k|² ≤ 2∫₀ᵗ rel`.
+4. *Cancellation.* With `b(x, y, z) = ∑_{k,p} i(x̂_p · (k − p))(ŷ_{k−p} · z̄̂_k)`,
+   antisymmetry in the last two slots (`tri_swap`, by the involution `(k, p) ↦ (p − k, p)`)
+   gives `b(u,u,v) + b(v,v,u) − b(v,v,v) = −b(w,v,w)` (`tri_decomp`). The Wiener bound on `v`
+   then gives `rel ≤ 3M‖w‖²` (`rel_le`).
+5. *Grönwall.* `‖w(t)‖² ≤ 6M∫₀ᵗ‖w‖²` with `w(0) = 0`, so `w = 0` (`eq_zero_of_le_integral`,
+   from TauCeti's `le_mul_exp_of_le_add_mul_integral` with `c = 0`).
+
+### 20.3 The witness: the decaying shear
+
+`shear a` puts `(a, 0, 0)` at `e₂` and `(ā, 0, 0)` at `−e₂`; `shearFlow ν a` multiplies mode
+`k` by `e^{−ν|k|²t}`. For every `k, p`, either `û_p · (k − p) = 0` or `û_{k−p} = 0`, so there
+are no triads and `B_k = 0`: the shear solves the heat equation and Navier–Stokes at once.
+`shear_isStrong` proves `IsStrong ν T (shearM a) (shear a) (shearFlow ν a)` for every `T`,
+where `shearM a` is the Wiener norm of the data at `±e₂`. Then:
+- `lerayHopf_shear`: every Leray–Hopf solution from shear data equals the decaying shear for
+  all `t ≥ 0`;
+- `galerkin_shear`: a subsequence of the Galerkin approximants (§16–§18) converges, mode by mode
+  and at every `t ≥ 0`, to the decaying shear.
+
+The second line is the whole chain at work: Galerkin existence (§17), the Leray–Hopf limit
+(§18.2), and weak–strong uniqueness identify a limit that the compactness argument alone does
+not determine.
+
+### 20.4 Corpus search and links
+
+- Searched (8 Dec 2026): octo over Mathlib, TauCeti and the local library for weak–strong,
+  relative energy, Grönwall and product rules; TauCeti grep for `Gronwall`; corpus `git grep`
+  at `origin/main` of formal-workshop and morley-smith-formal for `weak_strong`, `IsStrong`,
+  `relative energy`. Found: TauCeti's integral Grönwall (`Analysis/ODE/Gronwall/Integrable`),
+  Mathlib's AC FTC. No prior weak–strong statement in the corpus.
+- Our links: `tri_self` is the `ℤ³` form of `GalerkinEnergy.pair_nonlin_eq_zero`; the triad
+  bounds extend `norm_trm_le` and `sum_mul_norm_le` from §16.
+
+### 20.5 Not formalised; next
+
+**Not formalised.**
+- Serrin's class `v ∈ L^r(0, T; L^s)` with `2/r + 3/s = 1`. Ours is the Wiener class with a
+  constant bound, which implies `∇v ∈ L^∞`.
+- A time-dependent bound `M(t) ∈ L¹(0, T)`; the same proof takes it with Grönwall's variable
+  coefficient.
+- Existence of strong solutions for small data or short time (Kato, Fujita–Kato). With it,
+  `weak_strong` would say that every Leray–Hopf solution is regular for a short time.
+
+**Next.** The free-energy expansion in Lean (§19.4, §19.6), then Gauss for every `n`.
