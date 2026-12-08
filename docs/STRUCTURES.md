@@ -7791,3 +7791,39 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Open.** As in "Not in Lean"; then `D = −7, −8`; the all-`D` identity after a check-in.
 - **Could parallel.** The same `KDatum` for the twisted Borcherds lift (Bruinier–Ono), and Zagier's traces of
   singular moduli at `D = −3, −4`.
+
+### 1.223 `Ψ₀²` as a Grössencharakter of `ℚ(ζ₁₂)` with conductor exactly `(6)`, and the functional equation of `L(f₁₆ ⊗ f₂₇, s)`: `Λ(s) = 432^s Γ_ℂ(s)Γ_ℂ(s − 2)L(s)` is entire, `Λ(5 − s) = W·Λ(s)`, `W = ±1`, and `L` continues to `ℂ` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms or a subset (130 declarations rechecked by the main session).
+  - Files: `TauTrack/HodgeRho/{PsiSqIdelic, PsiSqConductor, RankinPsiSqFE}.lean`; addition to
+    `TauTrack/Grossen/LocalGlobal.lean` (`IdealData.lt_conductorExponent_of_algebraMap`).
+  - Main names: `univ_embeddings`, `infTypeSq`, `isPureType_infTypeSq`, `psiC_sq_of_sub_one_mem`, `psiSq_compat`,
+    **`psiSqGross`**, `psiSqData_weight`; `pTwo`, `pThree`, `span_six_eq`, `cTwo`, `cThree`,
+    `conductorExponent_psiSq`, **`finiteConductor_psiSq`**, `unitaryIdealWeight_psiSq`,
+    **`LSeries_unitaryIdealWeight_psiSq`**; `mellinConst_psiSq`, `heckeEpsilon_psiSq`, `LambdaRS`,
+    **`differentiable_LambdaRS`**, **`LambdaRS_eq`**, `conj_LambdaRS_conj`, **`LambdaRS_five_sub`**,
+    **`rootNumberRS_eq_one_or`**, `LRSEntire`, **`differentiable_LRSEntire`**, **`LRSEntire_eq`**.
+  - No named inputs. S75's Hecke functional equation (`heckeXi`, `heckeXiRoot`) is imported unchanged.
+- **Statement.**
+  - *M2.* Over `Kz = ℚ(ζ₁₂)` with embeddings `τ₁, τ̄₁, τ₅, τ̄₅`, the infinity type `(−4, 0, −2, −2)` is pure of
+    weight `−4`, and `Ψ(a)² = τ₁⁴τ₅²τ̄₅²(a)` for `a ≡ 1 mod 6`; 1.213's `IdealData.ofIntegral` makes `Ψ₀²` a
+    `Grossencharacter Kz (6)` with ideal weight 1.204's `psiRaw²`.
+  - *M3.* `(6) = 𝔭₂²𝔭₃²` with `𝔭₂ = (1 + ζ³)`, `𝔭₃ = (2 − ζ²)` of norms 4 and 9; the conductor exponent is 2 at both
+    (depth criterion on `cTwo = 1 + 3(1 + i)ρ`, `cThree = 1 + 2(1 − ρ)`), so **the conductor is exactly `(6)`**, of
+    norm 1296. TauCeti's primitive weight is `Ψ₀²`, and its `L`-series on `Re s > 1` is `LRS(s + 2)`.
+  - *Functional equation.* The Mellin constant is `432^s Γ_ℂ(s + 2)Γ_ℂ(s)` (`144·1296 = 432²`), `ε = 0`;
+    `Λ(s) = 432²·heckeXi(s − 2)` is entire, equals `432^s Γ_ℂ(s)Γ_ℂ(s − 2)L(f₁₆ ⊗ f₂₇, s)` on `Re s > 3`, and
+    `Λ(5 − s) = W·Λ(s)`. Since the coefficients are real, applying the equation twice at `s = 4` (where `Λ ≠ 0`)
+    gives `W = ±1`, with no Gauss sum. `LRSEntire = Λ·432^{−s}Γ_ℂ(s)⁻¹Γ_ℂ(s − 2)⁻¹` is entire and equals `L` on
+    `Re s > 11/4`.
+- **Not in Lean.** M4, the sign: `W = +1` numerically (theta inversion to 20 digits; Gauss sum mod `(6)` equal to
+  36), floats not asserted; the exact Gauss sum over `(𝓞/6)ˣ` (864 units) is the plan. `L(η(4z)⁶, s)` through
+  `psiSq` needs modulus `(2)` (S42's `GaussPsiL` already has that equation by Poisson summation).
+- **Classical link.** Hecke, Math. Z. 6 (1920), the functional equation of Grössencharakter `L`-functions; Tate's
+  thesis; Rankin–Selberg for CM forms as a Hecke `L`-function of the product character (Shimura 1976). Our link
+  that reaches it: 1.204's local Rankin identity at every prime, 1.213's constructor and S75's `heckeXi`; this closes
+  1.204's open functional equation.
+- **Open.** M4 (`W = +1` exactly); then the `L`-function side of Tate for `H⁴(E_i² × E_ρ²)` with its functional
+  equation.
+- **Could parallel.** The other Rankin–Selberg products of weight-3 CM forms (conductors 16, 27, 12, 48 with their
+  Hecke characters over `ℚ(ζ₁₂)`), and `L(H²(E_i × E_ρ))` (1.169) by the same constructor.

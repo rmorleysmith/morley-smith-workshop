@@ -18,6 +18,8 @@ Indeed the idele `γ` at `v` and `1` elsewhere is, modulo the principal idele `�
 * `IdealData.finiteComponent_algebraMap`: **the local component at `v` on `γ`**.
 * `IdealData.conductorExponent_ne_zero_of_algebraMap`: **a ramification criterion**: if
   `Ψ((γ)) · archValue n γ ≠ 1` for one such `γ`, then `χ` is ramified at `v`.
+* `IdealData.lt_conductorExponent_of_algebraMap`: **with depth**: if moreover `γ ≡ 1 mod v^m`,
+  the conductor exponent at `v` exceeds `m`.
 
 Classical sources: E. Hecke, Math. Z. 6 (1920), §1; J. Neukirch, *Algebraic Number Theory*,
 Chapter VII, §6, Proposition (6.12) and its proof; J. Tate, thesis (1950), §3.
@@ -129,6 +131,33 @@ theorem conductorExponent_ne_zero_of_algebraMap (hγv : v.valuation K (γ : K) =
     rw [Nat.cast_zero, neg_zero, WithZero.exp_zero]
     exact (Valuation.map_sub _ _ _).trans (max_le hval.le (Valuation.map_one _).le)
   have h1 := (HeckeCharacter.conductorExponent_eq_zero_iff _ v).mp h0 _ hu
+  rw [D.finiteComponent_algebraMap hγv hγ, inv_eq_one] at h1
+  exact hne h1
+
+/-- **A ramification criterion with depth**: if `Ψ((γ)) · archValue n γ ≠ 1` for one `γ ∈ Kˣ`, a
+unit at `v` with `γ ≡ 1 mod v^m` and `γ ≡ 1` modulo `𝔪` at the other primes of `𝔪`, then the
+conductor exponent of `χ` at `v` exceeds `m`: `χ_v` is nontrivial on `U(K_v, m)`. -/
+theorem lt_conductorExponent_of_algebraMap {m : ℕ} (hγv : v.valuation K (γ : K) = 1)
+    (hγm : v.valuation K ((γ : K) - 1) ≤ WithZero.exp (-(m : ℤ)))
+    (hγ : ∀ w : HeightOneSpectrum (𝓞 K), w.asIdeal ∣ 𝔪.finitePart → w ≠ v →
+      w.valuation K ((γ : K) - 1) ≤ WithZero.exp (-(𝔪.exponent w : ℤ)))
+    (hne : D.ideal ⟨_, toPrincipalIdeal_mem_of_away hγv hγ⟩ * archValue D.infType γ ≠ 1) :
+    m < D.toHeckeCharacter.conductorExponent v := by
+  by_contra hle
+  have hval : Valued.v ((locUnit v γ : (v.adicCompletion K)ˣ) : v.adicCompletion K) = 1 := by
+    simp only [locUnit, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass]
+    rw [HeightOneSpectrum.algebraMap_adicCompletion, Function.comp_apply,
+      Algebra.algebraMap_self_apply, valuedAdicCompletion_eq_valuation', hγv]
+  have hval1 : Valued.v (((locUnit v γ : (v.adicCompletion K)ˣ) : v.adicCompletion K) - 1) =
+      v.valuation K ((γ : K) - 1) := by
+    simp only [locUnit, Units.coe_map, RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass]
+    rw [← map_one (algebraMap K (v.adicCompletion K)), ← map_sub,
+      HeightOneSpectrum.algebraMap_adicCompletion, Function.comp_apply,
+      Algebra.algebraMap_self_apply, valuedAdicCompletion_eq_valuation']
+  have hu : locUnit v γ ∈ TauCeti.unitFiltration (v.adicCompletion K) m := by
+    rw [HeightOneSpectrum.mem_unitFiltration_adicCompletion_iff]
+    exact ⟨hval, hval1 ▸ hγm⟩
+  have h1 := (HeckeCharacter.conductorExponent_le_iff _ v m).mp (not_lt.mp hle) _ hu
   rw [D.finiteComponent_algebraMap hγv hγ, inv_eq_one] at h1
   exact hne h1
 
