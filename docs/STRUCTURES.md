@@ -4883,7 +4883,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `[memory]`. No novelty is claimed.
 - **Could parallel.** Fibre: two CM fields that meet only in `ℚ` leave `Hom(E_i, E_ρ) = 0`, so the cross term adds
   no cycles and its `L`-function no pole: the table's off-diagonal entry is 2, the two "product" classes.
-### 1.152 The inviscid Galerkin flow preserves Lebesgue measure and Kraichnan's absolute equilibria; the viscous Galerkin flows have Leray–Hopf weak limits in Fourier variables (8 Dec 2026)
+### 1.153 The inviscid Galerkin flow preserves Lebesgue measure and Kraichnan's absolute equilibria; the viscous Galerkin flows have Leray–Hopf weak limits in Fourier variables (8 Dec 2026)
 
 - **Status.** Lean, standard axioms. Files `S73/GalerkinLiouville.lean` (commit `f5a7327`),
   `S73/LerayHopfBounds.lean` (`ea1dcb7`) and `S73/LerayHopf.lean` (`214d0f0`); S73-PLAN §18.

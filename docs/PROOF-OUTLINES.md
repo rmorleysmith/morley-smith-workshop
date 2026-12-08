@@ -8784,7 +8784,7 @@ STRUCTURES 1.146.
 
 ## S73 round 32: Liouville for the Galerkin flow, and Leray–Hopf weak solutions (8 Dec 2026)
 
-`S73/GalerkinLiouville`, `S73/LerayHopfBounds`, `S73/LerayHopf`; S73-PLAN §18, STRUCTURES 1.152.
+`S73/GalerkinLiouville`, `S73/LerayHopfBounds`, `S73/LerayHopf`; S73-PLAN §18, STRUCTURES 1.153.
 
 **Liouville.**
 1. **Jacobi along a curve.** If `J' = A ∘ J` at `t`, write `J(t) + sAJ(t) = (1 + sA)J(t)`. The
