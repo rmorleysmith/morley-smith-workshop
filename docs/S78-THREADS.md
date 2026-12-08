@@ -12,7 +12,7 @@ to the S73 session with the owner's words.
 | B, Jacobi ↔ plus space | `ShimuraKohnen/{HeckePlus, ShimuraPlus, CohenEisenstein}` | Kohnen's `T(p²)` = Jacobi `T(p)`, the plus space Hecke-stable; the Shimura lift on coefficients, `c(tn²) = c(t)λ(n)` with `λ` a Hecke eigensystem of weight `2k − 2`; Cohen's numbers lift to `σ_{2k−3}` | `eb534a8` | 1.147 |
 | C, Hodge `ρ`-twin | `HodgeRho/{EisensteinCM, EtaleRho, TateRho, FrobeniusRho, EisensteinHom}` | Hodge = Tate for `E_ρ × E_ρ` with the genuine Galois action (rank 3 over `ℚ`, 4 over `ℚ(√−3)`); genuine Frobenius; a TauCeti `CMAction` for `ℤ[ρ]` | `1f19e7c`, `eb534a8` | 1.145 |
 | D, BSD rank one | `BSDLadder/{Newform37Shells, Newform37, Rank37Integrals, Rank37Derivative, Rank37Clause}` | `newform37 : Newform 37 2` from theta series; `L′(f, 1) ≠ 0` by an exact series bound; analytic rank 1; BSD's rank clause for 37a1 given `Traces37` | `4255971` | 1.149 |
-| NS (S73 session) | `S73/{DyadicViscousExistence, GalerkinFlow}` | the viscous dyadic model by Duhamel, blow-up for `α < 1/4`; the Galerkin flow as a Mathlib `Flow` | `1802dea`, `0501481`, `ccf706e`, `a1378e1` | 1.146 |
+| NS (S73 session) | `S73/{DyadicViscousExistence, GalerkinFlow}`, then `{GalerkinLiouville, LerayHopfBounds, LerayHopf}` | the viscous dyadic model by Duhamel, blow-up for `α < 1/4`; the Galerkin flow as a Mathlib `Flow`; then Liouville for the inviscid Galerkin flow (Lee 1952) with Kraichnan's equilibria invariant, and Leray–Hopf weak solutions on `T³` in Fourier variables as limits of Galerkin approximants | `1802dea`, `0501481`, `ccf706e`, `a1378e1`; `f5a7327`, `ea1dcb7`, `214d0f0`, `2efde39`, `b6225be` | 1.146, 1.153 |
 
 All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`), checked by the main session with
 `#print axioms`; no `sorry`, no `native_decide`; lines at most 100 characters.
@@ -44,4 +44,6 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
 - D: `Traces37` in general (no Jacobian of `X₀(N)` in the libraries); the leading coefficient (Gross–Zagier, `Ш`).
 - NS: S73's proposals (c) Leray–Hopf limits, (d) Liouville for the inviscid flow, (e) Cheskidov's `α < 1/3`. The
   owner (8 Dec) chose (d) then (c), and decided the Mellin route (S73-PLAN §10.5): kept as a dictionary, stopped as a
-  route.
+  route. (d) and (c) done in round 14 (1.153, S73-PLAN §18). Open: finiteness of the equilibrium measures, the
+  microcanonical measure, the strong energy inequality, the physical-space weak form; S73 proposes weak–strong
+  uniqueness (Prodi–Serrin) in Fourier variables next (not agreed); (e) untouched.
