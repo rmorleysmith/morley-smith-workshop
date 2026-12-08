@@ -6310,3 +6310,53 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: the class of 11 is a ladder of three lattices, each of index 5 in the next. The
   Faltings height climbs in steps of `½ log 5`, while the Szpiro ratio is 5 only in the middle. The covolume tracks
   the kernel; the discriminant tracks the Tamagawa number, `c₁₁ = 1, 5, 1` along the same ladder.
+
+### 1.190 Honda's route made generic: a second, bound-free Eichler–Shimura for 11a1; 389a1 parametrized by theta series of its maximal order, with modularity and the rank clause from one finite check; BSD for 37a1 reduced to `L′(f, 1) = Ω·R·#Ш` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (136 theorems rechecked by the main session).
+  - Files: `TauTrack/BSDLadder/{HondaParametrization, EichlerShimura11Honda, BSD37LeadingCoeff,
+    Traces389Feasibility, X0ThreeEightyNineShells, X0ThreeEightyNineCurve, Traces389Honda}.lean`.
+  - Main names: **`frobeniusTrace_eq_of_param_int`**, **`frobeniusTrace_curve11a2_eq_newform11'`**, `Rel389`,
+    `Coeffs389`, `coeffs389_le_20`, `sturm20`, `rel389_of_coeffs`, **`traces389_of_rel389`**,
+    `traces389_of_coeffs`, `coeff_eq_LFunction_of_coeffs`, **`analyticOrderNatAt_eq_finrank_389a1_of_coeffs`**,
+    `tamagawaNumberAt_curve37a1_primeThirtySeven`, `tamagawaProduct_E37Q`, `card_torsion_E37Q`, `regulator_E37Q_eq`,
+    `exists_index_E37Q`, `bsdQuotient_E37Q_eq_two_mul`, **`birchSwinnertonDyer_E37Q_iff`**.
+  - One named input, `Coeffs389`: the weight-20 identity `4h² = φ²·F·I` in `ℤ⟦q⟧` for the coefficients
+    `q⁰, …, q⁶⁵⁰`. It is finite and true (checked to `q⁷¹⁹` by script), and it is a statement about representation
+    numbers of 14 quaternary forms, not about the curve. The witness `coeffs389_le_20` checks `q⁰, …, q²⁰` in the
+    kernel. Only the 389 results depend on it.
+- **Statement.**
+  - *The generic theorem.* Let `E` have `a₁ = 0`, `a₃ = 1`. Suppose there are `A`, `B`, `h` over `ℤ_p` with
+    `A(0) = 1`, `B(0) = −2`, `θA − 2A = hB`, `B² = 4A³ + b₂A²q² + 2b₄Aq⁴ + b₆q⁶`, and Hecke relations for `h`.
+    Then `a_p(E mod p)` is the `p`-th Hecke eigenvalue. No coefficient bound is used.
+  - *11a1 again.* Lane E's Fricke functions (`relZ`) satisfy the hypotheses, which gives a second proof of
+    `a_p(11a1) = a(p)` with no Hecke `O(n)` bound and no Cartier step.
+  - *389a1.* Write `F` and `G` (weight 4) as integral combinations of products of the theta series of the 14
+    quaternary lattices of the level-389 maximal order. Put `x = G/F` and `2y + 1 = H/(F²f)`, where
+    `H = F·ϑG − G·ϑF` has weight 10. The curve becomes the weight-20 identity `H² = f²F(4G³ + 4G²F − 8GF² + F³)`.
+    - Sturm (index 390, 650 coefficients) reduces it to `Coeffs389`.
+    - From the identity Honda's route gives `Traces389`, hence modularity of 389a1 and BSD's rank clause in rank 2
+      (1.161's analytic rank 2 with the Mordell–Weil rank 2).
+  - *37a1.* Tate's algorithm gives type `I₁`, `c₃₇ = 1`. The torsion is trivial, `R = ĥ(generator)`,
+    `ĥ((0, 0)) = n²R`, and the BSD quotient is `2ω·ĥ(gen)·#Ш`. So TauCeti's BSD for 37a1 is equivalent to
+    `L′(f, 1) = Ω·R·#Ш`, given finite `Ш`.
+- **Not in Lean.**
+  - `Coeffs389` beyond `q²⁰`. This needs a histogram shell counter with a soundness proof and blocked
+    convolutions; a W-symmetric Sturm lemma would halve it.
+  - For 37a1: `n = 1` (needs an explicit bound on `|ĥ − h|`), the value of `ĥ((0, 0))` (no library has local
+    heights; listed 8 Dec 2026), the Gross–Zagier identity, and `#Ш = 1`.
+- **Classical link.**
+  - Honda (1968, 1970) `[memory]`, formal groups of curves with a modular logarithm.
+  - Eichler (1954), Shimura (1958).
+  - Eichler (1955), Pizer (1980): theta series of maximal orders.
+  - Buhler–Gross–Zagier (1985) and Zagier (1985) `[memory]`: 389a1.
+  - Tate's algorithm; Sturm (1987).
+
+  Our links reaching classical results: the generic Honda theorem of 1.184 (`FormalES`), now parametrization-driven;
+  lane E's Fricke set-up; the theta-series parametrization technique of `X0ThirtySevenCurve`, carried from four
+  lattices at 37 to fourteen at 389; TauCeti's Tate algorithm, regulator and `eq_of_sturm_bound`. No novelty is
+  claimed.
+- **Open.** `Coeffs389` in the kernel. The four 37a1 pieces now belong to S79 (`docs/S79-HEEGNER-PLAN.md`, G and K).
+- **Could parallel.** Fibre: one identity of modular forms per curve. At 11, 37 and 389 the curve is a relation
+  among theta series or Fricke functions, checked by Sturm. Honda's theorem turns that single identity into every
+  `a_p` at once: modularity becomes a finite computation on lattices.
