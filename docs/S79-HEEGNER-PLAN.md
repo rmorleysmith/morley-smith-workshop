@@ -208,3 +208,6 @@ weight `3/2` item left open in S57.
   height form split in the Hecke eigenbasis, with `m_D` tabulated; the `37a1` part vanishes because `R₂ ≅ R₃`.
   G0(b), the analytic identity, is open. Decided by the main session: route 1 (Gross's Rankin–Selberg proof) goes
   with G1; route 2 (twisted modular symbols, D by D) runs during H1 at 37, for the discriminants H1 and G4 need.
+- **8 Dec 2026, lane A: K2 item 1 (STRUCTURES 1.200).** Serre's irreducibility criterion for semistable `E/ℚ` in
+  Lean (`LargeImage/Semistable`): a stable line in `E[p]`, `p` odd, has character `1` or `ω`, so
+  `a_ℓ ≡ 1 + ℓ (mod p)`. Next for lane A: the transvection and `GL₂(𝔽_p)`, then 11a1 and 37a1.

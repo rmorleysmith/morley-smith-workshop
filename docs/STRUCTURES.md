@@ -6823,3 +6823,50 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `n` is then equivalent to `φ·∑ G(n)Xⁿ = 1 + 8S(X) − 32S(X⁴)`, which is route A of S73-PLAN
   §22.5. It also joins the two theta languages of the corpus: S54/S56's lattice series and
   S73's shells and Epstein zeta (1.110, 1.193).
+
+### 1.200 Irreducibility for semistable curves over `ℚ`: a Galois-stable line in `E[p]` (`p` odd) has character `1` or `ω`, so `a_ℓ ≡ 1 + ℓ (mod p)` at every good `ℓ ≠ p`; one trace then rules out reducible `E[p]` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (80 declarations rechecked by the main session). S79 stage K2, item 1.
+  - Files: `TauTrack/LargeImage/{Minkowski, LineChar, TateTwist, AtP, Semistable}.lean`.
+  - Main names: `eq_one_of_glob_inertia`, `lineChar`, `omegaG`, `lineChar_good`, `inertia_fix_root`,
+    `exists_inertia_tateEquiv`, `tate_dichotomy`, `mult_dichotomy_int`, `lineChar_mult`, `ord_dichotomy`,
+    `pow_eq_of_stable_line`, `ss_no_line`, `good_dichotomy`, `lineChar_at_p`,
+    **`lineChar_eq_one_or_omega`**, **`trace_congr`**.
+  - No named inputs. Semistability with a minimal model is `IsCoprime W.c₄ W.Δ` for `W` over `ℤ`, which at each
+    `ℓ ∣ Δ` forces multiplicative reduction on a model minimal at `ℓ`.
+- **Statement.** Let `W` over `ℤ` have `Δ ≠ 0` and `gcd(c₄, Δ) = 1`, let `p` be an odd prime, and let `P ≠ 0` in
+  `E(ℚ̄)[p]` span a `Gal(ℚ̄/ℚ)`-stable line, with character `χ : Gal(ℚ̄/ℚ) → (ℤ/p)ˣ` (`lineChar`).
+  - *`ℓ ≠ p`, good:* `χ` is trivial on `I_ℓ` (lane C's `glob_fix`, Néron–Ogg–Shafarevich pulled back to `Gal(ℚ̄/ℚ)`).
+  - *Multiplicative, at any `ℓ`, split or not:* TauCeti writes `E` as a quadratic twist of the Tate curve `E_q`. The
+    twisting element is a root of a polynomial with unit discriminant, so inertia fixes it, and `E(K̄) ≃ E_q(K̄)`
+    commutes with `I_ℓ`. The FL round's `tateAlgClHom` (`K̄ˣ → E_q(K̄)`, onto, equivariant, kernel `q^ℤ`) then gives
+    `χ|I_ℓ ∈ {1, ω}`. The non-split case needs no separate argument.
+  - *`p` good:* ordinary, through 1.191's connected–étale sequence, `χ|I_p ∈ {1, ω}`; supersingular, no
+    `I_p`-stable line exists. 1.191 gives `σ ∈ I_p` of exact order `p² − 1` on `E[p]`. A stable line forces
+    `T^{(p−1)p} = 1` on a group of order `p²` and exponent `p` (`pow_eq_of_stable_line`), and
+    `p² − 1 ∤ (p − 1)p`.
+  - *Global:* `χω^{−a}` is unramified everywhere for the right `a ∈ {0, 1}`, so it is trivial by S56's Minkowski
+    (`eq_one_of_forall_inertia`, transported through `τ_v = φ_v⁻¹ ∘ ι_ℓ`): `χ = 1` or `χ = ω`.
+  - *Congruence:* at a good `ℓ ≠ p`, lane C's `glob_rel` gives `σ² − a_ℓσ + ℓ = 0` on `E[p]` for an arithmetic
+    Frobenius lift `σ`, and `χ(σ) ∈ {1, ℓ}`; either value gives `a_ℓ ≡ 1 + ℓ (mod p)`. The Weil pairing is not
+    needed.
+  - Contrapositive: one good `ℓ` with `a_ℓ ≢ 1 + ℓ (mod p)` makes `E[p]` irreducible. For 11a1 and 37a1,
+    `a₂ = −2` rules out every odd `p ≠ 5`; for 37a1, `a₃ = −3` rules out `p = 5` too (not yet stated in Lean).
+- **Not in Lean.** The other character `ω/χ` (Weil pairing); the transvection and `GL₂(𝔽_p)` (items 2, 3).
+- **Classical link.** Serre, *Propriétés galoisiennes des points d'ordre fini des courbes elliptiques* (1972) §5.4,
+  Prop. 21, and Mazur (1978): a reducible `E[p]` for semistable `E/ℚ` has characters `1` and `ω` `[memory]`. Tate's
+  `p`-adic uniformization; Serre's fundamental character of level 2 at supersingular `p`.
+
+  Our links reaching it: S56's Minkowski (`eq_one_of_forall_inertia`); lane C's `glob`/`iota` (1.188) joining
+  TauCeti's local Galois groups to `Gal(ℚ̄/ℚ)`; the FL round's `tateAlgClHom` (1.179); 1.191's formal-group
+  description of `E[p]` at `p`; TauCeti's quadratic-twist existence. The route is Serre's; the pieces are ours.
+  Absence, 8 Dec 2026 (lane A's listing): octo (scope everything) found Mathlib transvections and `SL₂` generators,
+  no irreducibility or large-image theorem; TauCeti `TateCurve/*` and `GaloisRepresentation/*` grep found no such
+  theorem (`NonsolvableImage` and `ProjectiveImageSandwich` not yet read); morley-smith-formal `origin/main` none.
+  No novelty is claimed.
+- **Open.** Item 2: a transvection in `I_ℓ` when `p ∤ v_ℓ(Δ)`; irreducible + transvection ⇒ `SL₂(𝔽_p)`;
+  `det = ω` ⇒ `GL₂(𝔽_p)`. Item 3: the corollaries for 11a1 and 37a1, checked against lane E's `ShaThree11`.
+- **Could parallel.** Fibre: inertia at each place sees `E[p]` through one object, the Tate parametrization at bad
+  places and the formal group at `p`, and Minkowski closes the local-global gap. The same shape applies
+  wherever a residual representation is reducible with known local shapes: S74's congruence mod 691 is `ρ̄_Δ`
+  reducible with characters `1` and `ω^{11}`.
