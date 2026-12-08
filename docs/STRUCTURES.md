@@ -2302,9 +2302,9 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 ### 1.76 The explicit formula on Witt families: twist, duality, positivity (6 Dec 2026)
 
 - **Status.** Lean, standard axioms (605c7d7): `S75/WittVonMangoldt.lean`, `S75/ExplicitFormula.lean`,
-  `S75/CellularExplicit.lean`, `S75/PaperLibZeta.lean`. Two inputs are named and are not proved here: E1 for `ζ`
-  (`ZetaExplicitFormula`, proved in PaperLib, checked ingredient by ingredient) and Mathlib's `RiemannHypothesis`, as a
-  hypothesis. Account `docs/ZETA-TATE-CONSOLIDATION.md` §7.4.
+  `S75/CellularExplicit.lean`. Two inputs are named and are not proved here: E1 for `ζ`
+  (`ZetaExplicitFormula`, since proved on our pin in `S75/ArchCompare.lean`; the citation copy `S75/PaperLibZeta.lean`
+  was deleted on 8 Dec 2026) and Mathlib's `RiemannHypothesis`, as a hypothesis. Account `docs/ZETA-TATE-CONSOLIDATION.md` §7.4.
 - **Statement.**
   - *The logarithmic derivative at `p` is local*: for multiplicative `f, g` with `g ⋆ f = 1`, `g ⋆ D_{v_p} f` is the
     local factor at `p` of `bell_p(g) · θ bell_p(f)`. So `Λ_x = ζ_x⁻¹ ⋆ D_log ζ_x` lives on prime powers, with

@@ -559,7 +559,8 @@ Four files in `tau-track/TauTrack/S75/`, standard axioms throughout. The only un
 - `wittVonMangoldt_cellular`: `Λ_x(n) = Λ(n) Σ_i n^{e_i}` for `x_p = Σ_i [p^{e_i}]`.
 - `wittVonMangoldt_hasseWeil_apply_prime_pow`: **`Λ_E(pᵏ) = log p · #(E mod p)(𝔽_{pᵏ})` at every prime**, good or bad.
 
-**`PaperLibZeta.lean`: the citation check.** PaperLib's definitions for its `riemannZeta` record, copied with the
+**`PaperLibZeta.lean`: the citation check (retired 8 Dec 2026).** Deleted once `S75/ArchCompare.lean` proved E1
+for `ζ` on our pin, so that no third-party text remains in the package. While it existed, PaperLib's definitions for its `riemannZeta` record, copied with the
 fields substituted literally, are our objects:
 - `paperXiZeta_eq`: PaperLib's `ξ` (a punctured limit of `s(s − 1)(π^{−1/2})^s Γ(s/2) ζ(s)`) is TauCeti's
   `zetaEntireCompletion` at every point;

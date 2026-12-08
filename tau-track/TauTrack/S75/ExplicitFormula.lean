@@ -18,9 +18,7 @@ For the Selberg class it is proved in Lean in PaperLib (DeepMind formal-papers):
 `IsSelbergClass.weilExplicitFormula`
 (`PaperLib/NumberTheory/SelbergClass/ExplicitFormula.lean:1039`), with
 `isSelbergClass_riemannZeta`. PaperLib is not a dependency of this project, so the formula for
-`ζ` is stated here as `ZetaExplicitFormula`. `S75/PaperLibZeta.lean` checks its ingredients
-against PaperLib's definitions: PaperLib's `ξ` for `ζ` is TauCeti's `zetaEntireCompletion`, its
-`genVonMangoldt` is `Λ`, its archimedean kernel is `K`. It is proved on our pin, from TauCeti's
+`ζ` is stated here as `ZetaExplicitFormula`. It is proved on our pin, from TauCeti's
 Riesz formula, in `S75/ArchCompare.lean` (`zetaExplicitFormula`); results here take it as a
 hypothesis only because that file imports this one.
 
