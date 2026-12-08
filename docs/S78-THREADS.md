@@ -66,8 +66,9 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   the input shrunk to `HeckeCancelling` for one character `Ψ₀` of `ℚ(ζ₁₂)`, `End(E_i) = ℤ[i]`, `Hom(E_i, E_ρ) = 0`.
   Then (1.163): `Ψ₀` built with its local identity at every `p ≥ 5`, and a weighted lattice-point count reducing the
   cancellation bounds to `CrossDictionary` (Hecke's ideal ↔ lattice-point dictionary). Then (1.166): the dictionary
-  proved for every power of `Ψ`, so the double pole of `L(H²(E_i × E_ρ), s)` at `s = 2` is unconditional. Open: none
-  in this chain; next rung `H⁴` of `E_i² × E_ρ²`.
+  proved for every power of `Ψ`, so the double pole of `L(H²(E_i × E_ρ), s)` at `s = 2` is unconditional. Then
+  (1.169): Tate in `L`-function form for `H⁴(E_i² × E_ρ²)`, order 11 over `ℚ`, 18 over `ℚ(ζ₁₂)`, and the threefolds.
+  Open: a Galois model of the `H⁴` classes; `Λ⁴` of the Künneth factors and Artin formalism in Lean (now numerical).
 - D: round 2 (1.154): `L′(37a1, 1)` exactly; for 389a1, `L″(f, 1)` as a certified series, analytic rank 2 and BSD's
   rank clause given `Modularity389` or `Traces389`. Round 3 (1.161): `newform389` from 22 quaternary theta series and
   Brandt matrices, its analytic rank exactly 2 with no input, `Traces389` witnessed at `p ≤ 61` and 389. Open:
