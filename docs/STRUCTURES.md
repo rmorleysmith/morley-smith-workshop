@@ -6463,3 +6463,64 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   in `rel`; only the cross term `b(w, v, w)`, controlled by `∇v`, survives. The witness is the
   first exact non-trivial solution in the corpus: a shear has no triads, so the lattice sees it
   as a free (linear) flow.
+
+### 1.193 The free energy of Kraichnan's equilibria as lattice-point moments: `2 log(Z(α,β)/Z(α,0)) = ∑_j (β²/α²)ʲ/j · ∑_{n≤N} r₃(n)nʲ`; the helicity cumulants of the energy-only equilibrium are `κ_{2j}(H) = (2j−1)! α^{−2j} M_j`; the moments are partial sums of the Epstein zeta of `ℤ³` at its trivial zeros (8 Dec 2026)
+
+- **Status.** Proved in Lean, with standard axioms (`S73/FreeEnergy.lean`, commit `2a119eb`;
+  S73-PLAN §21). No named inputs.
+- **Statements.** On a symmetric `S ∌ 0`, with `M_j(S) = ∑_{k ∈ S}|k|^{2j}` (`mom`):
+  - *Free energy* (`hasSum_freeEnergy`): for `α > |β||k|` on `S`,
+    `2 log(Z(α, β)/Z(α, 0)) = ∑_{j ≥ 1} (β²/α²)ʲ/j · M_j(S)`, from
+    `−∑_k log(1 − β²|k|²/α²)` (`two_mul_log_Z_ratio`). On `S_N` the coefficients are
+    `∑_{n=1}^N r₃(n)nʲ` (`mom_ball`, `hasSum_freeEnergy_ball`).
+  - *Cumulants.* Let `P_α = e^{−αE}dμ/Z(α, 0)` (`gibbsP`, a probability measure). Then
+    `E[e^{tH}] = Z(α, −t)/Z(α, 0)` (`mgf_hel`), so Mathlib's `cgf` of the helicity is half the free
+    energy (`hasSum_cgf_hel`). Its Taylor series at `0` is the cumulant series
+    (`hasFPowerSeriesAt_cgf_hel`). Hence the odd cumulants vanish (`cumulant_hel_odd`),
+    `κ_{2j}(H) = (2j − 1)! α^{−2j} M_j(S)` (`cumulant_hel_even`, `cumulant_hel_ball`), and
+    `E[H²] = M₁(S)/α² = α^{−2}∑_{n ≤ N} n r₃(n)` (`integral_hel_sq`, `integral_hel_sq_ball`, through
+    Mathlib's `iteratedDeriv_two_cgf_eq_integral`).
+  - *Flat spectrum.* At `β = 0` every mode has mean energy `1/α`, so the Sobolev moment
+    `‖u‖²_{Ḣʲ} = ∑|k|^{2j}|û_k|²` has mean `M_j(S)/α` (`integral_sob`), and
+    `2 log(Z(α,β)/Z(α,0)) = ∑_j (β²/α²)ʲ/j · α⟨‖u‖²_{Ḣʲ}⟩_{α,0}` (`hasSum_freeEnergy_sob`).
+  - *Heat flow from the equilibrium.* The `σ`-moment at time `τ` of the Stokes flow from the `β = 0`
+    field has mean `α⁻¹∑_{k ∈ S}|k|^{2σ}e^{−2ν|k|²τ}` (`integral_stokesMom`). On `S_N` this
+    truncated heat moment converges to `LatticeEpstein.heatMoment ν σ τ` as `N → ∞`
+    (`tendsto_heatBall`). The limit's Mellin transform in `τ` is `Γ(w)(2ν)^{−w}Z(w − σ)`
+    (`mellin_heatMoment`, 1.110).
+  - *Trivial zeros.* `M_j(S_N)` is the `N`-th partial sum of `∑ r₃(n)n^{−s}` at `s = −j`
+    (`mom_ball_eq_term`). The continuation `Z3` vanishes at `s = −j` for `j ≥ 1` (`Z3_neg_nat`).
+    With `Z3(0) = −1` (`LatticeDyadic.Z3_zero`), the regularised values are `#S_∞ = −1` and
+    `M_j(S_∞) = 0`.
+  - *Shell spectrum.* `r₃(n)α/(α² − β²n) = ∑_j β^{2j}/α^{2j+1} · nʲr₃(n)` (`hasSum_shell_mean`).
+    So the Gibbs mean of the shell energy is the `n`-th coefficient of
+    `∑_j β^{2j}/α^{2j+1} Dʲ(θ³ − 1)`, with `D = q d/dq` (`hasSum_shell_spectrum`).
+- **Classical link.**
+  - Kraichnan (1973): absolute equilibria. The cumulant expansion of a Gaussian free energy is
+    standard statistical mechanics; for log-determinants it is the trace-log expansion
+    `log det(1 − A) = −∑ tr Aʲ/j`.
+  - Epstein (1903): the trivial zeros of `Z_{ℤ³}` come from the poles of `Γ(s)` in
+    `Λ = π^{−s}Γ(s)Z`.
+  - Ray–Singer (1971), Hawking (1977): ζ-regularised determinants, `log det = −Z′(0)`. Here the
+    regularised moments `Z(−j)` vanish, so the formal expansion of the infinite-volume free energy
+    is zero term by term.
+
+  Our links reaching these results:
+  - `Kraichnan.Z_sq_mul_prod` (1.171) gives the free energy as a sum of logarithms.
+  - `prod_ball_eq` / `mom_ball` give the shells.
+  - `LatticeDyadic.Z3` (1.112) is the entire-in-`s ≠ 3/2` form of the Epstein zeta function that
+    makes the trivial zeros a two-line proof.
+  - The same `Γ`-pole mechanism gives the trivial zeros of `ζ` and `L(χ₄)` in
+    `S42/GaussNonvanishing` and the complex-place term of 1.81.
+
+  Corpus search, 8 Dec 2026: `git grep` at `origin/main` of formal-workshop and
+  morley-smith-formal for `cgf`, `cumulant` and `Gamma_neg_nat_eq_zero`. It found trivial zeros for
+  `ζ`, `L(χ₄)` and Eisenstein moments only; there was no cumulant work and no Epstein `ℤ³` zeros.
+- **Could parallel.**
+  - Fibre: the same multiplicities `r₃(n)` again. Every Gaussian quantity factorises over shells,
+    so the helicity cumulants, the free energy and the heat moments are three generating functions
+    of one sequence `nʲr₃(n)`: the coefficients of `Dʲθ³`.
+  - The vanishing of `Z(−j)` says the cumulants have no "bulk" regularised value. What survives
+    as `N → ∞` is the Weyl growth `M_j(S_N) ~ (4π/(2j + 3))N^{j+3/2}`: by Perron's formula, the
+    residue of `Z(s − j)Nˢ/s` at `s = j + 3/2`, where `Res_{3/2} Z = 2π`. This is not stated in
+    Lean.

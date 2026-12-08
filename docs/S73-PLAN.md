@@ -5275,7 +5275,8 @@ standard Borel space).
 **Next.** The owner chose all three, in this order (8 Dec 2026):
 - Weak–strong uniqueness in Fourier variables (§18.4). Done in round 16 (§20).
 - The free-energy expansion of §19.4 as a Lean statement, tied to `LatticeEpstein`: at `β = 0`
-  the Gibbs field is the flat spectrum `|û_k|² = 1/α` used there for the heat moments.
+  the Gibbs field is the flat spectrum `|û_k|² = 1/α` used there for the heat moments. Done in
+  round 17 (§21).
 - Gauss's theorem for every `n` by a corpus route (STRUCTURES 1.171).
 
 ## 20. Round 16: weak–strong uniqueness (8 Dec 2026)
@@ -5348,4 +5349,72 @@ not determine.
 - Existence of strong solutions for small data or short time (Kato, Fujita–Kato). With it,
   `weak_strong` would say that every Leray–Hopf solution is regular for a short time.
 
-**Next.** The free-energy expansion in Lean (§19.4, §19.6), then Gauss for every `n`.
+**Next.** The free-energy expansion in Lean (§19.4, §19.6), then Gauss for every `n`. The
+free energy is done in round 17 (§21).
+
+## 21. Round 17: the free energy as lattice-point moments (8 Dec 2026)
+
+The second of the owner's three. File `S73/FreeEnergy.lean`, commit `2a119eb`, STRUCTURES 1.193.
+No named inputs.
+
+### 21.1 The expansion
+
+`Z_sq_mul_prod` (§19.3) makes the free energy a sum of logarithms over modes
+(`two_mul_log_Z_ratio`). Expanding each `−log(1 − x)` with Mathlib's
+`Real.hasSum_pow_div_log_of_abs_lt_one`, and summing the finitely many series, gives
+`hasSum_freeEnergy`:
+
+  `2 log(Z(α, β)/Z(α, 0)) = ∑_{j ≥ 1} (β²/α²)ʲ/j · M_j(S)`,   `M_j(S) = ∑_{k ∈ S}|k|^{2j}`.
+
+On `S_N`, `M_j = ∑_{n=1}^N r₃(n)nʲ` (`mom_ball`), so `hasSum_freeEnergy_ball` is §19.4's reading
+made a theorem.
+
+### 21.2 Cumulants of the helicity
+
+`gibbsP μ α = Z(α, 0)⁻¹ • μ.withDensity(e^{−αE})` is a probability measure
+(`isProbabilityMeasure_gibbsP`). Its helicity has moment generating function
+`Z(α, −t)/Z(α, 0)` (`mgf_hel`), so Mathlib's `cgf` of `H` is half the free energy
+(`hasSum_cgf_hel`). Reindexing `j ↦ 2(j + 1)` puts this in the form `∑_m c_m t^m`
+(`hasSum_cumCoeff`). The radius `α/(1 + ∑|k|)` bounds `‖c_m‖rᵐ` (`hasFPowerSeriesAt_cgf_hel`), and
+uniqueness of power series against Mathlib's `AnalyticAt.hasFPowerSeriesAt` (Taylor coefficients
+`iteratedDeriv m f 0/m!`) reads off the cumulants:
+
+- `cumulant_hel_odd`: `κ_{2j+1}(H) = 0`;
+- `cumulant_hel_even`: `κ_{2j}(H) = (2j − 1)! α^{−2j} M_j(S)`;
+- `integral_hel_sq`: `E[H²] = M₁(S)/α²`, through `iteratedDeriv_two_cgf_eq_integral`, with `0` in
+  the interior of the exponential-integrability set by `integrable_gR`;
+- on `S_N` (`cumulant_hel_ball`, `integral_hel_sq_ball`): `κ_{2j}(H) = (2j − 1)! α^{−2j}
+  ∑_{n ≤ N} r₃(n)nʲ` and `E[H²] = α^{−2}∑_{n ≤ N} n r₃(n)`.
+
+### 21.3 The tie to `LatticeEpstein`
+
+- `integral_weighted_modeE`: the Gibbs mean of `∑ w_k|û_k|²` is `∑ w_k α/(α² − β²|k|²)`.
+- `integral_sob`, `hasSum_freeEnergy_sob`: at `β = 0` the spectrum is flat (`1/α`), the Sobolev
+  moments of S73(a) have mean `M_j/α`, and the free energy is
+  `∑_j (β²/α²)ʲ/j · α⟨‖u‖²_{Ḣʲ}⟩_{α,0}`.
+- `integral_stokesMom`: the Stokes flow `û_k(τ) = e^{−ν|k|²τ}û_k` from the `β = 0` field has mean
+  `σ`-moment `α⁻¹∑_{k ∈ S}|k|^{2σ}e^{−2ν|k|²τ}`, the flat-spectrum heat moment of §10 truncated to
+  `S`.
+- `tendsto_heatBall`: on `S_N` this converges to `LatticeEpstein.heatMoment ν σ τ` as `N → ∞`.
+  Its Mellin transform is `Γ(w)(2ν)^{−w}Z(w − σ)` (`mellin_heatMoment`).
+- `mom_ball_eq_term`, `Z3_neg_nat`: `M_j(S_N)` is a partial sum of `∑ r₃(n)n^{−s}` at `s = −j`.
+  `Z3(−j) = 0` for `j ≥ 1` because `1/Γ` vanishes at `−j` and `1 − j` (Epstein's trivial
+  zeros). With `Z3(0) = −1`, the ζ-regularised moments of `ℤ³ ∖ 0` are `−1, 0, 0, …`.
+
+### 21.4 The shell spectrum
+
+`hasSum_shell_mean`, `hasSum_shell_spectrum`: the mean energy of the shell `|k|² = n` is
+`∑_j β^{2j}/α^{2j+1} · nʲr₃(n)`, the `n`-th coefficient of `∑_j β^{2j}/α^{2j+1}Dʲ(θ³ − 1)`.
+The operator `Dʲ` is stated through its coefficients `nʲr₃(n)`, not as `(q d/dq)ʲ` on the
+q-series.
+
+### 21.5 Not formalised; next
+
+**Not formalised.**
+- `Dʲθ³` as a q-series (the derivative on `LatticeHeat`'s theta function), and its quasimodular
+  completion.
+- The Weyl asymptotics `M_j(S_N) ~ (4π/(2j + 3))N^{j+3/2}` (a Tauberian step from the pole of `Z`
+  at `3/2`).
+- The infinite-volume limit of the cumulants with `α, β` scaled.
+
+**Next.** Gauss's theorem for every `n` (STRUCTURES 1.171).

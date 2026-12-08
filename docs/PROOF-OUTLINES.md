@@ -8940,6 +8940,50 @@ STRUCTURES 1.146.
 3. `shear_wiener`: `e^{−ν|k|²t} ≤ 1`. Then `shear_isStrong`; `lerayHopf_shear` is
    `weak_strong` at `T = t`; `galerkin_shear` combines it with `exists_lerayHopf`.
 
+## S73 round 35: the free energy as lattice-point moments (8 Dec 2026)
+
+`S73/FreeEnergy`; S73-PLAN §21, STRUCTURES 1.193.
+
+**Expansion.**
+1. **Positivity.** `Z_toReal_pos`: `Z_toReal` is `scale × ∏ π²/(4N_k²(α² − β²|k|²))`, every factor
+   positive.
+2. **Log of the ratio.** `two_mul_log_Z_ratio`: factor `α² − β²|k|² = α²(1 − x_k)` in
+   `Z_sq_mul_prod` for `β` and for `0`, cancel `∏α²`, get `r²∏(1 − x_k) = 1` with `r` the ratio,
+   then `Real.log_inv`, `Real.log_prod`.
+3. **Series.** `hasSum_freeEnergy`: `Real.hasSum_pow_div_log_of_abs_lt_one` for each `x_k`
+   (`abs_lt_one`), `hasSum_sum` over `S`, and `x_k^{j+1} = (β²/α²)^{j+1}|k|^{2(j+1)}`.
+4. **Shells.** `mom_ball` by `sum_fiberwise_of_maps_to` (as `prod_ball_eq`).
+
+**Cumulants.**
+1. `mgf_hel`: `integral_smul_measure`, `integral_withDensity_eq_integral_toReal_smul`,
+   `e^{−αE}e^{tH} = gR α (−t)` (`gibbs_toReal_mul`), `∫ gR = Z.toReal` (`integral_gR_eq`, by
+   `integral_eq_lintegral_of_nonneg_ae`).
+2. `hasSum_cgf_hel`: `cgf = log mgf` by `rfl`, then step 3 above at `β = −t`, halved.
+3. `hasSum_cumCoeff`: `Function.Injective.hasSum_iff` for `j ↦ 2(j + 1)`, since `cumCoeff` vanishes
+   off the even positive integers.
+4. `hasFPowerSeriesAt_cgf_hel`: radius `r = α/(1 + ∑|k|)`, with `|t| ≤ r ⇒ |t||k| < α`
+   (`lt_of_le_cumRadius`). `le_radius_of_summable` from the series at `t = r` (coefficients
+   nonnegative, `ofScalars_norm`); the ball condition through `edist_lt_coe`.
+5. `iteratedDeriv_cgf_hel`: `eq_formalMultilinearSeries` against
+   `AnalyticAt.hasFPowerSeriesAt`, evaluated at `fun _ => 1` (`ofScalars_apply_eq`).
+6. `cumulant_hel_even`: `(2j + 2)! = (2j + 2)(2j + 1)!`, `field_simp`.
+7. `integral_hel_sq`: `0 ∈ interior (integrableExpSet)` from `Ioo (−r, r)`, by
+   `Integrable.smul_measure`, `integrable_withDensity_iff` and `integrable_gR` (Haar transfer to
+   the Gaussian). Then `iteratedDeriv_two_cgf_eq_integral` at `0`, with `deriv cgf 0 = κ₁ = 0` and
+   `mgf 0 = 1`.
+
+**Ties.**
+1. `integral_weighted_modeE`: `integral_finsetSum` and `integral_modeE` mode by mode;
+   `integral_sob`, `integral_stokesMom` at `β = 0`; `hasSum_freeEnergy_sob` by `convert`.
+2. `tendsto_heatBall`: `summable_heatMoment` as a `Tendsto` over finsets, composed with
+   `tendsto_atTop_finset_of_monotone` for `N ↦ {0} ∪ S_N` (`ball_mono`; every `k` lies in
+   `S_{|k|²}`); `momentWeight σ 0 = 0`.
+3. `Z3_neg_nat`: in `Z3`, both `Γ(−j)` and `Γ(1 − j)` vanish (`Complex.Gamma_neg_nat_eq_zero`),
+   so all three terms have a factor `0⁻¹ = 0`.
+4. `mom_ball_eq_term`: `LSeries.term_of_ne_zero`, `cpow_neg`, `cpow_natCast`.
+5. `hasSum_shell_mean`: geometric series in `β²n/α²`, times `r₃(n)/α`; `hasSum_shell_spectrum`
+   multiplies by `∫ gR` and uses `integral_shell_modeE`.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
