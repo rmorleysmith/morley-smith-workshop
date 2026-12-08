@@ -4952,3 +4952,29 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `p` (Eichler–Shimura, or Faltings–Serre–Livné at finitely many primes), the real remaining input.
 - **Could parallel.** Fibre: one Mellin kernel per derivative order; rank `r` costs `log^r`, and the sign of the
   Fricke involution chooses which derivative is the first nonzero one.
+
+### 1.155 The comparison input of 1.150 is satisfiable in both directions, and the peu ramifié extension (`j = 1`) on the crystalline period is the Kummer class of the unit `1 + pk`, with `c = −k` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no new cited inputs. `TauTrack/FontaineLaffaille/{RankTwoWitness,
+  RankTwoKummer}.lean`, on 1.148 and 1.150. Main names: `exists_matrix_rep`, **`exists_flComparison_extModule`**,
+  **`exists_not_resSplit_extModule`**, **`exists_resSplit_extModule`**, `extFst_ker`, `tlog`, `galWild_tlog`,
+  `tlog_sol`, `natCast_eq_of_norm_le`, `tlog_mul_zeta_pow`, **`exists_kummer_extModule`**.
+- **Statement.**
+  - Witnesses: over `O = 𝔽_p[[X]]` (a DVR whose residue field is `𝔽_p` through the constants), a monoid acting on an
+    `𝔽_p`-plane and stabilising a line has a matrix form `σ : G →* M₂(O)`, lower-left entry divisible by `X`, with an
+    equivariant basis. Applied to `T*(M)` with `κ = id`: for `c ≠ 0` every hypothesis of
+    `not_resSplit_of_flComparison` holds and `¬ ResSplit σ`; for `c = 0` (the projection onto `M_0(u₀)` meets
+    FLSplit's hypotheses) every hypothesis of `resSplit_of_flComparison` holds and `ResSplit σ`. Neither theorem is
+    vacuous.
+  - Kummer (`p` odd, `ζ` a primitive `p`-th root of unity, `β^p = 1 + pk`, `k ∈ ℤ`): the truncated logarithm
+    `ℓ(x) = Σ_{i<p} (−1)^{i+1}xⁱ/i` on `O/p` commutes with `G_{ℚ_p}`, and `ℓ(β − 1) = ϖz` with `−z^p = −k + ℓ(β − 1)`,
+    which is the equation of `M(1, 1, 1, c)` at `c = −k`. With `g = ℓ(ζ − 1) ≠ 0` in `T*(M₁(1))`,
+    `ℓ(ζ^bβ − 1) = ℓ(β − 1) + b·ℓ(ζ − 1)` (a valuation argument modulo `(ζ − 1)𝔪`), so `σf_β = f_β + b·g` whenever
+    `σβ = ζ^bβ`, and `σg = a·g` whenever `σζ = ζ^a`: the extension class of `T*(M)` is the Kummer cocycle of `1 + pk`.
+- **Classical link.** Serre (1987), §2.4: peu ramifié classes are Kummer classes of units `[memory]`; Fontaine–Laffaille
+  (1982). Our links: the truncated logarithm with the congruences `C(p − 1, i) ≡ (−1)^i`, `C(p, i + 1)/p ≡ (−1)^i/(i + 1)`,
+  and the count `#T*(M₁(1)) = p` that pins the Kummer multiple. No novelty is claimed.
+- **Not done.** Dévissage for general `E` of length two; existence of `β` stated as a lemma (it is assumed);
+  Kummer theory `H¹(μ_p) ≅ ℚ_p^×/p` as an isomorphism (here the explicit cocycle equality).
+- **Could parallel.** Fibre: the logarithm truncated at `p` is the Fontaine–Laffaille period map in weight one; the
+  class `c` is `−k`, the first `p`-adic digit of `(β^p − 1)/p`.

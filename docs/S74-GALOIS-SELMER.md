@@ -264,6 +264,9 @@ ring theory alone and compute `T*` on every rank-one object.
     with `c ≠ 0` and `κ` reaching inertia, `¬ ResSplit σ` (`not_resSplit_of_flComparison`). Non-splitting already
     holds on inertia (`not_exists_inertia_splitting`). The Frobenius-lift witness exists on the period
     (`exists_frob_hom_rankOne_cris`, TauCeti's `IsArithFrobeniusLift`), removing the residue-field hypothesis.
+    Both bridge theorems have witnesses over `𝔽_p[[X]]` (`exists_not_resSplit_extModule`,
+    `exists_resSplit_extModule`), and for `j = 1` the extension class of `T*(M)` is the Kummer cocycle of `1 + pk`,
+    `c = −k` (`exists_kummer_extModule`, STRUCTURES 1.155).
 
 
 ## 3d. Step 3 (d): continuous cohomology. Done 5 Dec 2026
