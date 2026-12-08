@@ -5451,7 +5451,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 ### 1.170 Routes past the two S78 walls with our own tools: Eichler–Shimura for one curve by congruences or by formal groups; the Fontaine–Laffaille comparison for `E[p]` through the formal group (8 Dec 2026)
 
 - **Status.** Noted (the owner asked whether the walls of lanes A and D can be passed our own way). Wall D at 11 passed
-  by the congruence route in 1.177.
+  by the congruence route in 1.177, at 37 by the formal-group route in 1.184.
 - **Wall D, `a_p(E) = a_p(f)` for all good `p`, for a given curve.** Mathlib and TauCeti have no Jacobian of `X₀(N)`
   (listed in 1.161). Two routes that avoid it, both starting from an explicit integral parametrization: `X(q), Y(q) ∈
   ℤ((q))` satisfying the curve's equation with `dX/(2Y + a₁X + a₃) = f(q) dq/q` (lane E round 5 builds this at 11 on
@@ -6007,3 +6007,40 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: the central value is a sum of `τ₁₈(j)` against one incomplete gamma kernel, the same
   shape as Lerch's formula (row 8) and the rank series for 37 and 389 (row 3): a rapidly convergent kernel sum
   bounded in exact arithmetic would give `L(ΔE₆ ⊗ χ₋₄, 9) ≠ 0` as it gave `L′(37a1, 1) ≠ 0`.
+
+### 1.184 Eichler–Shimura for 37a1 by Honda's formal-group route: `Traces37` proved, so modularity of 37a1 and the rank clause of BSD in rank one hold unconditionally (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/BSDLadder/{FormalEichlerShimura, EichlerShimura37,
+  X0ThirtySevenCurve, X0ThirtySevenShells}.lean`, on 1.149, 1.161, S52's lattices A–D and TauCeti's formal groups
+  (`Logarithm`, `FunctionalEquation`, `exists_coeff_eq_pow_mul_of_subst`, `Isogeny/Frobenius/Charpoly`). Main names:
+  **`FormalES.frobeniusTrace_eq_of_subst_log`**, `frobenius_frobenius_applyPoint`, `zsmul_ne_zero`,
+  `satisfiesFunctionalEquation_lser`, `relZ37`, `BP_sq`, `wP_eq`, `derivative_zP`, **`subst_log_zP`**, `even_c37`,
+  `frobeniusTrace_curve37a1_of_odd`, **`traces37`**, **`modularity_E37Q`**, `modularity37E`,
+  **`analyticOrderAt_eq_finrank_E37Q`**, `analyticOrderNatAt_eq_one_E37Q`, `exists_isContinuationOn_univ_E37Q`.
+  140 theorems, `#print axioms` rechecked by the main session.
+- **Statement.**
+  - *Generic (Honda).* Let `W` over `ℤ_p` have good reduction, `z = q + … ∈ ℤ_p⟦q⟧`, and `log_W(z) = Σ b_n qⁿ/n` where
+    `b` satisfies the Hecke relations of an integer `a` at `p`: `b(pm) = a·b(m)` for `p ∤ m` and
+    `b(p²m) = a·b(pm) − p·b(m)`. Then `a_p(W̃) = a`. In the formal group, `u = z(q^{p²}) − (a·z(q^p) − p·z)` has
+    logarithm `p·Σ_{p∤n} b_n qⁿ/n`, so `u ≡ 0 (mod p)` (TauCeti's functional-equation lemma: the Hecke relations are
+    Hazewinkel's functional equation with `s₁ = a/p`, `s₂ = −1/p`); mod `p`, `z(q^p) = z^p` is Frobenius, and
+    `π² − a_pπ + p = 0` on formal points (TauCeti's characteristic polynomial) with no torsion gives `a = a_p`. No
+    Hasse bound or Hecke bound is used.
+  - *At 37.* Mazur and Swinnerton-Dyer's parametrization `X₀(37)⁺ → 37a1` written in theta series of S52's
+    lattices: `x = G/f²`, `2y + 1 = H/f⁴`, with `G = (−9θ_A² + 11θ_Aθ_B + 3θ_Aθ_C − θ_B² + 3θ_Bθ_C − 3θ_C²)/4`,
+    `H = f·ϑG − 2G·ϑf`; the curve's equation is the weight-16 identity `H² = f²(4G³ − 4Gf⁴ + f⁶)` on `Γ₀(37)` (Sturm:
+    coefficients to 50, theta shells by kernel decision in small blocks). Over `ℤ_p`: `B² = 4A³ − 4Aq⁴ + q⁶`, the
+    `w`-equation, `dz/dq = h(1 − 2w + 2zw)` and `log_E(z) = Σ a_n qⁿ/n`. With the Hecke relations of `newform37`
+    (1.149) and `a_p ∈ ℤ` (`c(p)² = 2c(p²) + 4p`), `a_p(37a1) = a_p(f)` for odd `p ≠ 37`; `p = 2` by point count.
+    Hence `L(E, s) = L(f, s)`, an entire continuation, and every continuation through 1 has order `1 = rank E(ℚ)`.
+- **Classical link.** Eichler (1954), Shimura (1958); Honda (1968, 1970): formal groups of modular curves;
+  Hazewinkel: the functional-equation lemma; Mazur and Swinnerton-Dyer (1974): `X₀(37)`; Silverman V.2.3.1: the
+  characteristic polynomial of Frobenius `[memory]`. Our links: the parametrization in theta series of S52's
+  lattices; the Hecke recursion read as Hazewinkel's functional equation. This is 1.170's formal-group route; the
+  Hecke-bound route fails at 37 (`C = 2πe·sup y|f| ≈ 2.82 > 1`). No novelty is claimed.
+- **Open.** BSD's leading coefficient for 37a1 (`Ω = 2ω` from 1.180, the regulator of `(0, 0)`, `Ш` as input); the
+  generic theorem at 389 once a parametrization's logarithm identity is proved; 11a1 by the same route as a check.
+- **Could parallel.** Fibre: 1.177 and 1.184 read the same object, an integral `q`-parametrization, two ways: mod
+  `p` through the Cartier operator (needing bounds and a congruence), and in the formal group through Hecke's
+  recursion as a functional equation (needing nothing more). The second is the Eichler integral of 1.173 as a
+  formal logarithm.
