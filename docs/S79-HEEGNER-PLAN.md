@@ -183,7 +183,8 @@ weight `3/2` item left open in S57.
 ## 5. Order and rules
 
 - **Order.** Lane E finishes round 10, then K1 (abstract) and H1 at 11. Lane D finishes round 5, then G0 at 37
-  and 11, then H1 at 37, then G1. H2 is attacked by whichever lane reaches it first; the main session
+  and 11, then H1 at 37, then G1. K2 (large image) went to lane A on 8 Dec, in `TauTrack/LargeImage/`, since its
+  local input is lane A's 1.191. H2 is attacked by whichever lane reaches it first; the main session
   coordinates so that two lanes never write the same file.
 - **Rules.**
   - Our own constructions; PaperLib is never ported.
