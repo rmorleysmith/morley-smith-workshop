@@ -5418,3 +5418,100 @@ q-series.
 - The infinite-volume limit of the cumulants with `α, β` scaled.
 
 **Next.** Gauss's theorem for every `n` (STRUCTURES 1.171).
+
+## 22. Round 18: Gauss's formula on square classes (8 Dec 2026)
+
+The third of the owner's three, first part. File `S73/GaussSquareClass.lean`, commit `d52576d`,
+STRUCTURES 1.197. One named input, Gauss on squarefree `n`, with a witness for every `n < 32`.
+
+### 22.1 Cohen's factor
+
+`c = (μχ) ⋆ σ₁` (`Hub.cohenAF`) is multiplicative, and its Bell series
+`(1 − χ(p)X)/((1 − X)(1 − pX))` gives the three-term law `c(p^{a+2}) = (p + 1)c(p^{a+1}) − p c(pᵃ)`.
+Peeling `pᵛ` off `m` turns this into `c(p²m) = (p + 1)c(pm) − p c(m)` for every `m ≠ 0`
+(`cohenAF_sq_mul`). When `p ∤ f`, `c(pf) = (p + 1 − χ(p))c(f)` (`cohenAF_prime_mul`).
+
+### 22.2 Hurwitz's recursion for `H`
+
+Every `N > 0` with `−N ≡ 0, 1 (mod 4)` is `n₀f²` with `−n₀` fundamental (`exists_fund_decomp`).
+Cohen's formula `H(n₀f²) = H(n₀)c(f)` (`Hub.hurwitz_eq_hurwitz_mul_cohenAF`) then turns 22.1 into
+`hurwitz_rec_odd`:
+
+  `H(p²N) = (p + 1 − (−N/p))H(N) − p H(N/p²)`   (`p` odd, every `N`).
+
+If `p ∣ f`, the symbol vanishes and the three-term law applies. If `p ∤ f`, then `p² ∤ N`, since
+`−n₀` is fundamental, and `(−N/p) = (−n₀/p) = χ(p)`. `N = 0` and `N ≡ 1, 2 (mod 4)` are checked
+directly. The recursion is the one `r₃` obeys (`PallCount.hurwitzRecAt_prime`, §12).
+
+### 22.3 The law at `2` and Gauss's classes
+
+`H(16n) − 3H(4n) + 2H(n) = 0` (`hurwitz_sixteen`). For `n ≡ 0, 3 (mod 4)` this is the three-term
+law at `p = 2`. For `n ≡ 1, 2 (mod 4)`, `H(n) = 0`, the conductor of `−4n` is odd and `χ(2) = 0`.
+So `G(n) = 12(H(4n) − 2H(n))` satisfies `G(4n) = G(n)` and the odd recursion (`gaussRHS_four_mul`,
+`gaussRHS_rec_odd`).
+
+For `N ≡ 3 (mod 4)` the conductor is odd, `f² ≡ 1 (mod 8)`, and `χ(2) = χ₈(−N)`. Hence
+`H(4N) = 2H(N)` for `N ≡ 7` and `H(4N) = 4H(N)` for `N ≡ 3 (mod 8)`. With Legendre's
+`r3_eight_mul_add_seven`, Gauss holds for every `n ≡ 7 (mod 8)` (`gauss_of_mod_eight_seven`).
+
+### 22.4 The reduction
+
+`gauss_of_squarefree`: strong induction, stripping `4` or an odd `p²` until `n` is squarefree.
+`gauss_of_squarefree_classical` states the input in Gauss's shape, on squarefree `n`:
+
+- `r₃(n) = 12H(4n) = 12h(−4n)·(2/w)` for `n ≡ 1, 2 (mod 4)`;
+- `r₃(n) = 24H(n)` for `n ≡ 3 (mod 8)`.
+
+The class `n ≡ 7 (mod 8)` is no longer an input.
+
+### 22.5 Construction sheet: Gauss at fundamental discriminants
+
+Listing (8 Dec 2026): `grep` of TauCeti (pin in `lake-manifest.json`) for `Kronecker.Hurwitz`,
+`kroneckerHurwitz`, `classNumberRelation`, `class number relation`, `optimal embedding`,
+`OptimalEmbedding`, `Venkov` found no matches. `ternary` matched only unrelated files.
+`git grep` of origin/main found Kronecker–Hurwitz only in docs and numerics (`CENTRAL-OBJECT.md`
+G10–G11 "Next", `S65-TOWER-NOTE.md` §3, `scripts/numerics/frobenius_pencil_volcano.py` V5).
+Jacobi's four squares is in Lean as `S56/Ladder32Eta.phi_pow_four`.
+
+**Route B (recommended): Venkov's quaternions.**
+- Objects:
+  - the Hurwitz order `𝒪` (§12 `QuaternionNeighbours`, `PallCount`);
+  - the order `O_D` of discriminant `D = −4n` (`n ≡ 1, 2 mod 4`) or `D = −n` (`n ≡ 3 mod 8`);
+  - optimal embeddings `Emb(O_D, 𝒪)`;
+  - `Pic(O_D)`, tied to TauCeti's `H` through reduced forms.
+- Interactions:
+  - B1. `r₃(n) = #Emb(O_D, 𝒪)` on the squarefree classes. Pure Hurwitz quaternions are Lipschitz.
+    For `n ≡ 3 (mod 8)` every coordinate is odd, so `(1 + x)/2 ∈ 𝒪`.
+  - B2. Left ideals of `𝒪` are principal (Hurwitz's division with remainder).
+  - B3. `Pic(O_D)` acts on `Emb/𝒪^×`: if `𝒪φ(𝔞) = 𝒪α`, then `φ ↦ α⁻¹φα`.
+  - B4. The action is free.
+  - B5. There are `1 − (D/2)` orbits. The connecting module of two embeddings is locally principal
+    at odd `p`, where `𝒪_p ≅ M₂(ℤ_p)`. At `2` it carries an orientation in `𝒪/(1 + i)𝒪 ≅ 𝔽₄`.
+  - Then `#Emb = (|𝒪^×|/|O_D^×|)·h(D)·(1 − (D/2)) = (24/w)h(D)(1 − (D/2))`, which is
+    `gauss_of_squarefree_classical`'s input.
+- Missing: B2–B5 in Lean; `|Pic(O_D)|` as TauCeti's class number.
+- Read:
+  - Venkov (1929);
+  - Eichler, *Zur Zahlentheorie der Quaternionen-Algebren* (1955);
+  - Voight, *Quaternion Algebras*, ch. 11 (the Hurwitz order) and ch. 30 (optimal embeddings).
+
+**Route A: θ-invertibility and class number relations.**
+- A1. `coeff n (phi³) = r₃(n)` (bridge from `LatticeShells` to the q-series).
+- A2. `θ` is a unit in `ℤ⟦q⟧`, so Gauss for every `n` ⟺ `∑_t G(n − t²) = r₄(n) = 8σ(n) − 32σ(n/4)`.
+- A3. Split by the parity of `t`, this is a set of class number relations at level `4`. One of them
+  is Kronecker–Hurwitz `∑_s H(4n − s²) = 2σ(n) − λ(n)`, the central object's standing target.
+  Another, `∑_s H(n − s²) = σ(n)/3 − λ(n)/2` for odd `n`, was checked numerically this round.
+- Missing: A1; A3. Classically A3 is proved by counting `SL₂(ℤ)`-classes of matrices of
+  determinant `n` by trace (Hurwitz), or by the trace formula for weight `2` on `Γ₀(4)`.
+- Read: Hurwitz (1885); Zagier (1975); Cohen (1975).
+
+**Route C: Gauss's ternary correspondence.** `x ↦ x^⊥ ∩ ℤ³`. Needs three pieces:
+- Hermite's uniqueness of `ℤ³` among positive unimodular ternary lattices;
+- the gluing count;
+- genus theory (Gauss's duplication), to sum over genera.
+
+**Route D: weight `3/2`.** Zagier's `𝓗` is mock modular. `ShimuraKohnen/CohenEisenstein` covers
+even `k ≥ 4`; `k = 2` needs the non-holomorphic completion or Siegel's theorem for the one-class
+genus of `x² + y² + z²`.
+
+**Next.** The owner's choice of route for the core.

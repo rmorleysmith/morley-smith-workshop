@@ -6700,3 +6700,53 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   then satisfies an exact relation at `τ_Q`, and enough forms pin the point down without evaluating anything.
   The same two-law method should give Heegner points at 37 (lane D's H1), and singular moduli themselves as
   points of `X₀(1)`, by elimination instead of enclosure.
+
+### 1.197 Gauss's three-squares formula on square classes: `G(n) = 12(H(4n) − 2H(n))` obeys Hurwitz's recursion at every odd prime and `G(4n) = G(n)`, as `r₃` does, so Gauss for squarefree `n` gives Gauss for every `n`; the class `n ≡ 7 (mod 8)` holds outright (8 Dec 2026)
+
+- **Status.** Proved in Lean, with standard axioms (`S73/GaussSquareClass.lean`, commit `d52576d`;
+  S73-PLAN §22). One named input, in `gauss_of_squarefree` and `gauss_of_squarefree_classical`:
+  Gauss's formula on squarefree `n`, in Gauss's shape `r₃(n) = 12H(4n)` for `n ≡ 1, 2 (mod 4)` and
+  `r₃(n) = 24H(n)` for `n ≡ 3 (mod 8)`. Witness: `gauss_squarefree_lt_32` (every `n < 32`, from
+  `LatticeShells.r3_eq_hurwitz`). The input fixes `r₃` on squarefree `n` only; the theorem is the
+  passage to every `n`.
+- **Statements.**
+  - *Cohen's factor* `c = (μχ) ⋆ σ₁` is multiplicative (`isMultiplicative_cohenAF`) and obeys
+    `c(p^{a+2}) = (p + 1)c(p^{a+1}) − p c(pᵃ)` (`cohenAF_prime_pow_add_two`). Hence
+    `c(p²m) = (p + 1)c(pm) − p c(m)` for every `m ≠ 0` (`cohenAF_sq_mul`) and
+    `c(pf) = (p + 1 − χ(p))c(f)` for `p ∤ f` (`cohenAF_prime_mul`).
+  - *Hurwitz's recursion for `H`* at every odd prime and every `N` (`hurwitz_rec_odd`):
+    `H(p²N) = (p + 1 − (−N/p))H(N) − p H(N/p²)`, the last term only when `p² ∣ N`.
+  - *The law at `2`* (`hurwitz_sixteen`): `H(16n) − 3H(4n) + 2H(n) = 0` for every `n`.
+  - *`G` obeys the laws of `r₃`*: `G(0) = 1`, `G(4n) = G(n)` (`gaussRHS_four_mul`) and
+    `G(p²n) = (p + 1 − (−n/p))G(n) − pG(n/p²)` (`gaussRHS_rec_odd`).
+  - *The reduction* (`gauss_of_squarefree`): if `r₃(n) = G(n)` for squarefree `n`, then for every
+    `n`.
+  - *Gauss's classes.* `H(4N) = 2H(N)` for `N ≡ 7` and `H(4N) = 4H(N)` for `N ≡ 3 (mod 8)`
+    (`hurwitz_four_mul_of_mod_eight_seven`, `hurwitz_four_mul_of_mod_eight_three`). So
+    `r₃(n) = 0 = G(n)` for every `n ≡ 7 (mod 8)` (`gauss_of_mod_eight_seven`), and the input takes
+    Gauss's shape (`gauss_of_squarefree_classical`).
+- **Classical link.**
+  - Gauss (1801, *Disquisitiones* art. 291–292): `r₃` through class numbers. Legendre (1798):
+    `n ≡ 7 (mod 8)` is not a sum of three squares.
+  - Hurwitz (1885): the class number `H` and its relations. The recursion for `r₃(p²n)` is
+    `T(p²)θ³ = (p + 1)θ³` in weight `3/2`; Venkov (1929) and Pall (1940) by quaternions.
+  - Dirichlet and Dedekind: the class number of the order of conductor `f`. In Cohen's form
+    (1975) this is `H(n₀f²) = H(n₀)·c(f)`, the case `k = 2` of his square-class law.
+  - Zagier (1975): `θ³ = 12(𝓗|U₄ − 2𝓗)` with `𝓗 = −1/12 + ∑ H(n)qⁿ`.
+
+  The links of ours that reached these results: `Hub.hurwitz_eq_hurwitz_mul_cohenAF` (Cohen's
+  formula for every imaginary quadratic field, 30 Nov 2026) gave Hurwitz's recursion for `H` and
+  the law at `2`. `PallCount.hurwitzRecAt_prime` (Pall's neighbour count in the Hurwitz order)
+  gave the recursion for `r₃`. Together they reached Gauss's reduction to fundamental
+  discriminants and Legendre's class.
+- **Could parallel.**
+  - *Fibre.* `θ³` and `12(𝓗|U₄ − 2𝓗)` are both eigen for `T(p²)` with eigenvalue `1 + p` at odd
+    `p`, and both are fixed by stripping `4`. `1 + p` is `1 + p^{2k−3}` at `k = 2`, the Eisenstein
+    eigenvalue of `ShimuraKohnen/CohenEisenstein` (`eigen_of_coeff_zero`). Gauss's theorem says the
+    two eigenvectors agree on the fundamental classes.
+  - *The core (open): Gauss at fundamental discriminants.* Construction sheet in S73-PLAN §22.5.
+    (B) Venkov's quaternion route: `r₃(n)` is the number of optimal embeddings of the order of
+    discriminant `−4n` (or `−n`) in the Hurwitz order, and Eichler's count is
+    `(24/w)h(D)(1 − (D/2))`. (A) θ-invertibility: Gauss becomes class number relations at level
+    `4`, which share Kronecker–Hurwitz with the central object. (C) Gauss's ternary correspondence
+    with genus theory. (D) Weight-`3/2` Eisenstein series.

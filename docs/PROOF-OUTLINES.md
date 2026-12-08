@@ -8984,6 +8984,51 @@ STRUCTURES 1.146.
 5. `hasSum_shell_mean`: geometric series in `β²n/α²`, times `r₃(n)/α`; `hasSum_shell_spectrum`
    multiplies by `∫ gR` and uses `integral_shell_modeE`.
 
+## S73 round 36: Gauss's formula on square classes (8 Dec 2026)
+
+`S73/GaussSquareClass`; S73-PLAN §22, STRUCTURES 1.197.
+
+**Cohen's factor.**
+1. `isMultiplicative_cohenAF`: `μ·χ` (pointwise product of multiplicative functions) convolved
+   with `σ₁ = ζ ⋆ id`.
+2. `cohenAF_prime_pow_add_two`: `cohenAF_prime_pow` and `sigP(k + 2) = sigP(k) + pᵏ + p^{k+1}`
+   (`sum_range_succ`, `ring`).
+3. `cohenAF_sq_mul`: write `m = pᵛg` with `p ∤ g` (`Nat.exists_eq_pow_mul_and_not_dvd`), use
+   multiplicativity across `pᵏ ⊥ g`, then step 2 at `a = v`.
+
+**`H` at odd `p`** (`hurwitz_rec_odd`).
+1. `N = 0`: `H(0) = −1/12`, `(0/p) = 0` and `p² ∣ 0`.
+2. `N ≡ 1, 2 (mod 4)`: `p² ≡ 1 (mod 4)` (`sq_mul_mod_four`), so `H` vanishes at `N`, `p²N` and
+   `N/p²`.
+3. Otherwise `N = n₀f²` with `−n₀` fundamental (`exists_fund_decomp`, from
+   `Int.exists_isFundamentalDiscr_eq_sq_mul`). Every `H` becomes `H(n₀)·c(·)` (`hurwitz_cohen`),
+   compared in `ℂ` through `Rat.cast_injective`.
+   - `p ∣ f`, with `f = pf₁`: `(−N/p) = 0` (`jacobiSym_eq_zero_of_dvd`), `N/p² = n₀f₁²`, and
+     `cohenAF_sq_mul` at `m = f₁`.
+   - `p ∤ f`: `p² ∤ N`, else `p² ∣ n₀`, against the third clause of `IsFundamentalDiscr`. Then
+     `(−N/p) = (−n₀/p)` (`jacobiSym_sq_mul`), `χ(p) = (−n₀/p)`
+     (`fundamentalDiscriminantCharCast_natCast_eq_legendreSym`), and `cohenAF_prime_mul`.
+
+**The law at `2`** (`hurwitz_sixteen`).
+1. `n ≡ 0, 3 (mod 4)`: `n = n₀f²`, `4n = n₀(2f)²`, `16n = n₀(4f)²`; `cohenAF_sq_mul` at `p = 2`.
+2. `n ≡ 1, 2 (mod 4)`: `H(n) = 0`, and `4n = n₀f²` with `f` odd, since an even `f` would put `n`
+   in the classes `0, 3`. So `4 ∣ n₀`, `χ(2) = χ₈(−n₀) = 0` (`charCast_two`), and `c(2f) = 3c(f)`.
+
+**Reduction** (`gauss_of_squarefree`).
+1. Strong induction; `n = 0` from `r₃(0) = 1 = G(0)`.
+2. A non-squarefree `n` is `q²m` with `q` prime (`Nat.squarefree_iff_prime_squarefree`).
+3. `q = 2`: `r3_four_mul` and `gaussRHS_four_mul`.
+4. `q` odd: `PallCount.hurwitzRecAt_prime` cast to `ℚ`, and `gaussRHS_rec_odd`, with
+   `m, m/q² < n`. `gaussRHS_rec_odd` is `hurwitz_rec_odd` at `n` and at `4n`, with
+   `(−4n/p) = (−n/p)` and `p² ∣ 4n ↔ p² ∣ n`.
+
+**Classes mod `8`.**
+1. `N ≡ 3 (mod 4)`, `N = n₀f²`: `f` is odd, `f² ≡ 1 (mod 8)` (`sq_mod_eight`), so
+   `−n₀ ≡ −N (mod 8)`.
+2. Hence `χ(2) = ±1` as `−N ≡ 1, 5 (mod 8)`, and `c(2f) = (3 ∓ 1)c(f)`.
+3. With `r3_eight_mul_add_seven` this gives `gauss_of_mod_eight_seven`. With `H = 0` on the classes
+   `1, 2 (mod 4)` it gives `gauss_of_squarefree_classical`.
+
 ## S74: from Ribet's lattice to a class in `H¹`, unramified outside `S` (5 Dec 2026)
 
 `TauTrack/GaloisSelmer/RibetClass.lean`, `RibetUnramified.lean`; account `docs/S74-GALOIS-SELMER.md`; STRUCTURES 1.50.
