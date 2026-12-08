@@ -248,6 +248,15 @@ ring theory alone and compute `T*` on every rank-one object.
     with `x_0` a multiple of a unit, so `x_0 = 0` and `#Hom(M, O/p) = p`, not `p²`: `T*` is not exact on this period.
     Fontaine–Laffaille's period `A_cris/p` (divided powers, `φ_1(ξ)` a unit) or Breuil's `S`-period is needed there;
     the equations become Artin–Schreier type in the divided-power variable.
+  - **Rank two, 8 Dec 2026** (`FontaineLaffaille/{PeriodCris, PeriodRankOne, RankTwo, RankTwoGalois}.lean`; STRUCTURES
+    1.148). The truncated crystalline period `crisPeriod`: `O/p` with `ϖ = p^{1/p}`, `Fil^i = ϖ^i(O/p)`,
+    `φ_i(ϖ^i y) = (−1)^i y^p`, so `φ_i(ϖ^i)` is a unit. Its identification with `A_cris/(p, Fil^p)` is classical and
+    stated in the docstring, not formalised. On it, `#Hom(M, crisPeriod) = p²` for every extension `M` above,
+    the peu ramifié `j = 1` included (`nat_card_hom_ext_cris`), against `p` on the wild period
+    (`nat_card_hom_ext_wild`); `0 → T*(M_j) → T*(M) → T*(M_0) → 0` is exact; inertia acts by `(ω^j, *; 0, 1)`.
+    `exists_galois_retraction_of_ker_le_fil` takes exactly `FLSplit`'s hypotheses and returns a `G_{ℚ_p}`-equivariant
+    splitting of `T*(E)`. What stays cited is the comparison: that the crystalline extension of §3c is `T*(E)` of an FL
+    module `E` through this period (essential image and full faithfulness), and that `*` is non-zero when `c ≠ 0`.
 
 
 ## 3d. Step 3 (d): continuous cohomology. Done 5 Dec 2026

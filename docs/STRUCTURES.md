@@ -4701,6 +4701,39 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     half-integral weight eigenform along a square class `tn²` an Euler product of weight `2k − 2` times one number
     `c(t)`. Which number is Waldspurger's question: `c(t)² ∝ L(f ⊗ χ_t, k − 1)` (Kohnen–Zagier), the next rung.
 
+### 1.148 Fontaine–Laffaille in rank two on the truncated crystalline period `O/p`, `ϖ = p^{1/p}`: `φ_i(ϖ^i)` is a unit, the non-split extensions have `p²` morphisms, and `T*` is exact (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/FontaineLaffaille/{PeriodCris, PeriodRankOne, RankTwo,
+  RankTwoGalois}.lean`, on 1.144's wild period and S74's `FLRankOne`, `FLSplit`; account S74 §3c. Main names:
+  `IsCrisPeriod`, `frobUnit`, **`crisPeriod`**, `crisPeriodGal`, `rankOne_cris_iff_wild`, `homRankOneCrisEquivWild`,
+  `nat_card_hom_rankOne_cris`, `hom_rankOne_cris_inertia_omega`, `not_exists_section_extProj`, `extModuleOneIsoPeu`,
+  `homExtEquiv`, `exists_root_integer`, `exists_crisPart`, **`nat_card_hom_ext_cris`**, **`nat_card_hom_ext_wild`**,
+  `extProj_comp_injective`, `extIncl_comp_eq_zero_iff`, `exists_extIncl_comp_eq`, `exists_gal_eq_add_extProj_comp`,
+  **`exists_galois_retraction_of_ker_le_fil`**.
+- **Statement.** On `O = 𝒪[ℚ̄_p]`, take `ϖ` with `ϖ^p = p` and `A = O/p` with `Fil^i = ϖ^iA` and
+  `φ_i(ϖ^iy) = (−1)^iy^p` (`0 ≤ i < p`). This is a filtered Frobenius object over `(𝔽_p, id, 0)` on which `G_{ℚ_p}`
+  acts, and `φ_i(ϖ^i) = (−1)^i` is a unit, which the wild period of 1.144 lacks.
+  - Rank one: its solutions are the wild ones for `(−1)^ju`, so `T*(M_j(u)) = ω^j ⊗ unr(u)`, Fontaine–Laffaille's own
+    normalisation.
+  - Rank two: for `M` the extension of `M_j(u)` by `M_0(u₀)` with class `c` (`1 ≤ j ≤ p − 2`), `M` does not split when
+    `c ≠ 0`, and `#Hom(M, A) = p²` for every `c`, the peu ramifié `j = 1` (FLSplit's `peuModule`) included; on the wild
+    period the same count is `p` when `c ≠ 0`. The equation is Artin–Schreier type, `Z^p = aZ + b`, with a root in `O`.
+  - `0 → T*(M_j) → T*(M) → T*(M_0) → 0` is exact, the quotient is `unr(u₀)`, and inertia acts by `(ω^j, *; 0, 1)`.
+  - Under FLSplit's hypotheses, `T*(E)` has a `G_{ℚ_p}`-equivariant retraction onto `T*` of the jump-`b` quotient: the
+    FL splitting becomes a Galois splitting on this period.
+- **Classical link.** `A_cris/(p, Fil^p) ≅ O_{C♭}/(p♭)^p ≅ O_C/p` with `p♭ ↦ p^{1/p}` (Fontaine 1994), stated in the
+  docstring, not formalised; Fontaine's truncation of the valuation ring (1993 §3.2; TauCeti's
+  `Valuation.PeriodTruncation`); Fontaine–Laffaille's exactness on weights `[0, p − 2]` (1982); Serre's peu ramifié
+  classes (1987) `[memory]`. Our links: the sign comparison with the wild period, and the Artin–Schreier root.
+  No novelty is claimed.
+- **What stays cited.** The comparison: a crystalline lattice gives an FL module `E` with `T*(E)` on this period equal to
+  the given representation (essential image, full faithfulness). Not yet proved: `* ≠ 0` when `c ≠ 0` (a valuation
+  count on the roots of `Z^p = aZ + b`, or Ax–Sen–Tate); exactness for general `E` of length two (dévissage).
+- **Could parallel.**
+  - Fibre: one uniformiser per period. `(−p)^{1/(p−1)}` carries the tame characters, `p^{1/p}` carries the divided
+    Frobenius; rank one sees the first, rank two needs the second.
+  - The wild count `p` against the crystalline `p²` is 1.144's limit made a theorem: the same extension, two periods.
+
 ## 2. Index of earlier key facts
 
 | Key fact | Date | Where |
