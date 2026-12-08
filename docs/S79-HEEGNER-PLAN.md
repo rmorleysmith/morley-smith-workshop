@@ -245,3 +245,8 @@ weight `3/2` item left open in S57.
   37a1 exactly; at `e₂ = (−6 + i)/37` (a zero of `φ`) the coordinates tend to `(1, −1) = −2P`. By lane E's two-law
   method with four new Sturm identities, an elimination, and a subresultant limit at the zeros of `φ`. Next for
   lane D: `L(E^D, 1) ≠ 0` for `D = −7, −4` by exact modular symbols, then G0(b) route 2.
+- **8 Dec 2026, lane A: K3 for 11a1 prime by prime (STRUCTURES 1.217).** (h5) over `ℚ(√−7)` at `p = 3, 13, 17, 19`
+  in the strong form `y_K ∉ pE(K) + E(K)_tors`, by the minus map to `E^{−7}(ℚ)` (torsion-free) and reduction
+  certificates; `rank E(K) = rank E^{−7}(ℚ) > 0`, `E(K)_tors = ℤ/5`, `E(K)[p] = 0` for `p ≠ 5`. So K1's (h5) and
+  side condition hold at `p = 3`. Open: rank ≤ 1 (from K1 at `p = 3`, or a 2-descent), the index for every `p`
+  (explicit canonical heights, absent from the libraries), the `D = −8` point's identification.

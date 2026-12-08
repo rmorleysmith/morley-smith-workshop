@@ -7565,3 +7565,38 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: integer points on a quadric correspond to ring maps. The same bijection works for
   any order that is a finite `ℤ`-module, and the count of points on `X² − DX + (D² − D)/4 = 0` becomes a count of
   embeddings. The Gross lattice and `r_Q(n)` for the ternary form of an order are the same computation.
+
+### 1.217 Kolyvagin's (h5) for 11a1 over `ℚ(√−7)` at `p = 3, 13, 17, 19`: `y_K ∉ pE(K) + E(K)_tors`; `rank E(K) = rank E^{−7}(ℚ) > 0`, `E(K)_tors = ℤ/5`, `E(K)[n] = 0` for `n` prime to 5; `p = 7` over `ℚ(√−2)` for S48's point (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (95 declarations rechecked by the main session).
+  - Files: `TauTrack/Index11/{Twist, Rank, Saturation, MorePrimes}.lean`; sheet `docs/CS-K3-INDEX-11.md`.
+  - Main names: `twistEquiv`, `map_twistEquiv`, `exists_minus`, `exists_plus`, **`finrank_curveK_eq`**,
+    **`finrank_curveK_neg7`**, **`exists_bcK_eq_of_isOfFinAddOrder`**, **`eq_zero_of_nsmul_eq_zero`**,
+    `twistEquiv_heegnerPoint_sub`, `torsion_twistModel_neg7_eq_bot`, **`nsmul_ne_some_of_card`**,
+    **`heegnerPoint_ne_nsmul_add_of`**, **`heegnerPoint_ne_three_nsmul_add`**, `heegnerPoint_not_mem_three_nsmul`,
+    **`heegnerPoint_ne_nsmul_add_13_17_19`**, `heegnerPointNeg8_ne_seven_nsmul_add`.
+  - No named inputs. `MorePrimes.lean` peaks at 9.7 GB (the count over `𝔽₁₃₁²`).
+- **Statement.**
+  - *Twists over a quadratic field.* For `K = ℚ(t)`, `t² = D`, the variable change
+    `ψ(x, y) = (4Dx, 4Dt(2y + 1))` is an isomorphism `E(K) ≃ E^D(K)` that anticommutes with `σ`; with Galois descent
+    this gives `rank E(K) = rank E(ℚ) + rank E^D(ℚ)`. For 11a1 and `K = ℚ(√−7)`: `rank E(K) = rank E^{−7}(ℚ) > 0`.
+  - *Torsion.* Every torsion point of `E(ℚ(√−7))` is rational, so `E(K)_tors = ℤ/5`, and `E(K)[n] = 0` for `n`
+    prime to 5 (K1's side condition `E(K)[p] = 0`).
+  - *(h5).* For 1.196's Heegner point `y_K = (ω, 4ω − 4)`, `ψ(y_K − σy_K) = (36, −484)` on `E^{−7}`, which is
+    torsion-free over `ℚ`. So `y_K ∈ pE(K) + E(K)_tors` would put `(36, −484)` in `pE^{−7}(ℚ)`, and a reduction
+    certificate rules that out: if `#E(𝔽_ℓ) = p·m` and `m` does not kill the reduction of the point, it is not in
+    `pE(ℚ)`. Certificates at `ℓ = 3, 31, 41, 131` give `p = 3, 13, 17, 19`; at `ℓ = 5`, S48's point
+    `(−3 + √−2, 3 + 3√−2)` on 11a1 over `ℚ(√−2)` is not in `7E(K) + E(K)_tors`.
+- **Not in Lean.**
+  - `rank E(ℚ(√−7)) ≤ 1`: through K1 at `p = 3` (now unblocked) or a 2-descent on `E^{−7}` with `S = {2, 7, 11}`
+    (TauCeti's `pow_rank_add_one_le_prod` needs `v(disc) ≤ 1`, which fails at 7 and 11).
+  - That S48's `ℚ(√−2)` point is the Heegner point of `τ = (−3 + √−2)/11` (1.196's method).
+  - Certificates found but not formalised: `p = 31, 41, 47` (`D = −7`), `p = 13, 23, 29, 31, 37, 47` (`D = −8`).
+  - The index for all `p` at once: an explicit constant in `|ĥ − h| ≤ C` (TauCeti has only `∃ C`), a point search
+    below a height bound, a certified interval for `ĥ`. Listing in the sheet, §3.
+- **Classical link.** Kolyvagin (1990), Gross (1991) `[memory]`: (h5), `p ∤ [E(K) : ℤy_K]`; the twist decomposition
+  `E(K) ⊗ ℚ = E(ℚ) ⊗ ℚ ⊕ E^D(ℚ) ⊗ ℚ`. Our links that reach them: 1.196's exact Heegner point, S48's twist point, and
+  S51's two-prime torsion certificates feed kernel point counts. Classical facts formalised, not a new route.
+- **Open.** Rank ≤ 1 (K1 or 2-descent); the `D = −8` identification; the index for every `p` by heights.
+- **Could parallel.** 37a1 over its Heegner fields (lane D's `y_K = P`, 1.211); the same minus-map certificate for
+  any `p` and any curve whose twist is torsion-free over `ℚ`.
