@@ -7722,3 +7722,35 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   identity after a check-in.
 - **Could parallel.** Gauss sums: the identity is a twisted Gauss-sum evaluation, so S71's Jacobi and Gauss sums over
   `ℚ(ζ₁₂)` may give it for all `D` at once; Zagier's traces of singular moduli (twisted Borcherds lifts).
+
+### 1.221 Kolyvagin's bound for the true `p`-Selmer group: reciprocity and the local conditions derived, so a Kolyvagin family (the classes' own properties only) gives `Sel_p(E/K) = 𝔽_p·κ₁` (8 Dec 2026)
+
+- **Status.** Lean, standard axioms (18 declarations rechecked by the main session).
+  - File: `TauTrack/Kolyvagin/SelmerSystem.lean`.
+  - Main names: `selmerSpace`, `IsSelmerAway`, **`sum_localTateWeilPairing_eq_zero_of_isSelmerAway`**,
+    `localPairingAt_locAt_eq_zero`, `localPairingAt_locAt_add_eq_zero`,
+    **`exists_finite_forall_locAt_mem_unramifiedAt`**, `IsKolyvaginFamily`, `IsKolyvaginFamily.isKolyvaginSystem`,
+    `IsKolyvaginFamily.restrict`, **`selmerSpace_eq_span_of_isKolyvaginFamily`** (Theorem B).
+  - No named inputs. Theorem B carries `IsKolyvaginFamily` as a hypothesis: `ε² = 1`, `κ₁` a nonzero Selmer class,
+    `κ_ℓ` Selmer away from `w`, `κ_{ℓ₁ℓ₂}` Selmer away from `{w₁, w₂}`, the `τ`-eigenvalues, the singular parts
+    (A4). None contains the conclusion; all are Gross's Prop. 6.2 and §§4–5 for the derivative classes. A witness is
+    Layer B's output.
+- **Statement.**
+  - *The Selmer group.* `selmerSpace E p` is TauCeti's `selmerGroup`, local conditions at every place of `K`
+    (finite and infinite), as an `𝔽_p`-subspace of `H¹(K, E[p])`.
+  - *Reciprocity.* If `a, b` satisfy the Selmer conditions away from a finite set `S` of finite places, their local
+    Tate pairings over `S` sum to zero: TauCeti's global reciprocity, the other terms killed by Kummer isotropy
+    (finite places) and the infinite pairing on the kernel. No assumption on real places, which supersedes the
+    all-complex version of 1.205's `Reciprocity.lean`. Hence `recip₂`, `recip₃`.
+  - *Local conditions.* For any finite `B₁` there is a finite `B₀ ⊇ B₁` (bad-model places and places above `p`) with
+    every Selmer class unramified at every Kolyvagin place over `v ∉ B₀`.
+  - *Theorem B.* With 1.218's hypotheses on `K/k`, `p`, `ρ̄_p` and `τ`, a Kolyvagin family away from a finite `B₁`
+    gives `Sel_p(E/K) = 𝔽_p·κ₁`.
+- **Not in Lean.** Layer B, the derivative classes from Heegner points; `IsSelmerAway` at the places above `N` needs
+  `E(K_v)[p] = 0` (Gross's (h3), `p ∤ c_v`), which for 11a1 at `p = 3` is 1.196's `LocalTorsion11`.
+- **Classical link.** Gross (1991), §§6–10; Milne, *Arithmetic Duality Theorems*, I §§2–4 (global reciprocity, local
+  duality). Our link that reaches it: TauCeti's Selmer group and reciprocity fed into 1.218's Theorem A through
+  1.205's abstract Lagrangian form.
+- **Open.** Layer B ((S1)–(S5), the derivative classes); then K1 for 11a1 at `p = 3` over `ℚ(√−7)`.
+- **Could parallel.** The same reduction for Rubin's cyclotomic Euler system (TauCeti has the units), and for
+  Mazur–Rubin systems with relaxed/strict conditions (TauCeti's `SelmerData`).

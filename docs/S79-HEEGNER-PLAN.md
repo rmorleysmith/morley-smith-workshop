@@ -256,3 +256,7 @@ weight `3/2` item left open in S57.
   Absence listing in 1.218 (facebookresearch/atlas-lean has the derivative identity and Heegner ideals, its
   Kolyvagin node not broken down). Next for lane E: Layer B, the classes from Heegner points, and `recip₂`,
   `recip₃` from the global sum formula.
+- **8 Dec 2026, lane E: Theorem B (STRUCTURES 1.221).** For TauCeti's true `p`-Selmer group, reciprocity from global
+  reciprocity and Kummer isotropy (no condition on real places), and the unramified local condition at Kolyvagin
+  places outside a finite set; so `Sel_p(E/K) = 𝔽_p·κ₁` from a Kolyvagin family, whose fields are only the classes'
+  own properties. Layer B must supply `IsSelmerAway` at places above `N` through (h3), `E(K_v)[p] = 0`.
