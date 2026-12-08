@@ -215,3 +215,8 @@ All new files: standard axioms only (`propext`, `Classical.choice`, `Quot.sound`
   and S79 H2. Checked: build, 53 declarations in `OptimalEmbeddingsCount`, `Hurwitz{Count, Eichler, Gauss}`,
   standard axioms or a subset. Next: B0 (route (ii) Davenport–Cassels with TauCeti's Hasse–Minkowski measured
   against (i) Ankeny).
+  Then B0 (`e1feede`, docs `cf112bd`; STRUCTURES 1.219): Legendre's existence for squarefree `n ≢ 7 (mod 8)` by
+  TauCeti's Hasse–Minkowski and Davenport–Cassels, with no new 2-adic layer (Hensel at 2 and at odd `p`), so
+  **Gauss's `r₃(n) = 12(H(4n) − 2H(n))` holds for every `n` with no named input** (`LegendreThreeSquares.gauss`).
+  Route B complete. Checked: build, 17 declarations in `LegendreThreeSquares`, standard axioms; `r3` counts `ℤ³`
+  points of norm `n`, `H` is TauCeti's (`H(0) = −1/12`, so `n = 0` holds too).
