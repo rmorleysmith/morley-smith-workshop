@@ -32,6 +32,7 @@ of an even lattice in the corpus is a component of a vector transforming by a We
 
 namespace TauTrack.Braiding
 
+open TauTrack.Braiding.WeilOwn
 open TauCeti ZLattice Complex Module
 open scoped UpperHalfPlane
 
@@ -80,9 +81,9 @@ theorem thetaVec_neg (hL : IsEven L) (τ : ℍ) (a : latticeModule hL) :
 
 /-- **The `T`-law of the theta vector is the Weil `T`**: `Θ_L(τ + 1) = T Θ_L(τ)`. -/
 theorem thetaVec_one_vadd (hL : IsEven L) (τ : ℍ) :
-    thetaVec hL ((1 : ℝ) +ᵥ τ) = (latticeModule hL).weilT (thetaVec hL τ) := by
+    thetaVec hL ((1 : ℝ) +ᵥ τ) = weilT (latticeModule hL) (thetaVec hL τ) := by
   funext a
-  rw [thetaVec, hL.thetaCosetClass_one_vadd, FiniteQuadraticModule.weilT_apply,
+  rw [thetaVec, hL.thetaCosetClass_one_vadd, WeilOwn.weilT_apply,
     discriminantQuadraticChar_eq, AddEquiv.apply_symm_apply]
   rfl
 
@@ -93,15 +94,15 @@ variable [MeasurableSpace E] [BorelSpace E]
 theorem thetaVec_S_smul (hL : IsEven L) [Fintype (DiscriminantGroup L)] {k : ℕ}
     (hk : finrank ℝ E = 2 * k) (τ : ℍ) :
     thetaVec hL (ModularGroup.S • τ) =
-      ((-I) ^ k * (τ : ℂ) ^ k) • (latticeModule hL).weilS (thetaVec hL τ) := by
+      ((-I) ^ k * (τ : ℂ) ^ k) • weilS (latticeModule hL) (thetaVec hL τ) := by
   classical
   have : Fintype (latticeModule hL) := Fintype.ofEquiv _ (latticeEquiv hL).toEquiv
   funext a
   obtain ⟨x, hx⟩ := Submodule.Quotient.mk_surjective _ ((latticeEquiv hL).symm a)
   rw [thetaVec, ← hx, thetaCosetClass_mk, hL.isIntegral.thetaCoset_S_smul hk,
     hL.isIntegral.covolume_eq_sqrt_card_discriminantGroup, Pi.smul_apply,
-    FiniteQuadraticModule.weilS_def, LinearMap.smul_apply, Pi.smul_apply,
-    FiniteQuadraticModule.weilFourier_apply_eq_sum, smul_eq_mul, smul_eq_mul,
+    WeilOwn.weilS_def, LinearMap.smul_apply, Pi.smul_apply,
+    WeilOwn.weilFourier_apply_eq_sum, smul_eq_mul, smul_eq_mul,
     natCard_latticeModule, show ∀ c P S : ℂ, c * P * S = P * (c * S) from fun _ _ _ ↦ by ring]
   congr 2
   refine Fintype.sum_equiv ((latticeEquiv hL).toEquiv.trans (Equiv.neg _)) _ _ fun δ ↦ ?_

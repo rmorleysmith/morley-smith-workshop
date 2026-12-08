@@ -55,6 +55,7 @@ open scoped Real UpperHalfPlane
 
 namespace TauTrack.Braiding.RankOnePlus
 
+open TauTrack.Braiding.WeilOwn
 open Metaplectic HalfIntegralBridge TauTrack.Siegel TauTrack.Siegel.PlusSpace
 
 variable (N : ℕ) [NeZero N]
@@ -109,7 +110,7 @@ theorem phase_dualModule : phase (dualModule N) = cexp (2 * π * I * (-1 / 8)) :
 
 /-- **The Weil `T` of `⟨−2N⟩`** is `e(−μ²/4N)` on the diagonal. -/
 theorem weilT_dualModule_apply (f : ZMod (2 * N) → ℂ) (μ : ZMod (2 * N)) :
-    (dualModule N).weilT f μ = phase4N N (-(μ.val : ℤ) ^ 2) * f μ := by
+    weilT (dualModule N) f μ = phase4N N (-(μ.val : ℤ) ^ 2) * f μ := by
   rw [weilT_apply, show (dualModule N).quadratic μ = -(posModule N).quadratic μ from rfl,
     zmodStandard_quadratic, zmodStandardMap_val, ← AddCircle.coe_neg, expCircle_coe, phase4N]
   have hN : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
@@ -121,7 +122,7 @@ theorem weilT_dualModule_apply (f : ZMod (2 * N) → ℂ) (μ : ZMod (2 * N)) :
 /-- **The Weil `S` of `⟨−2N⟩` is the plus-space Fourier transform** over `√(2N)`:
 `(S f)(μ) = (2N)^{−1/2} Σ_ν e(μν/2N) f(ν)`. -/
 theorem weilS_dualModule_apply (f : ZMod (2 * N) → ℂ) (μ : ZMod (2 * N)) :
-    (dualModule N).weilS f μ = (√(2 * N : ℝ) : ℂ)⁻¹ * zFourier N f μ := by
+    weilS (dualModule N) f μ = (√(2 * N : ℝ) : ℂ)⁻¹ * zFourier N f μ := by
   have hc : Nat.card (dualModule N) = 2 * N := Nat.card_zmod _
   have h1 : ((√((2 * N : ℕ) : ℝ) : ℝ) : ℂ)⁻¹ = (√(2 * N : ℝ) : ℂ)⁻¹ := by push_cast; rfl
   rw [weilS_def, LinearMap.smul_apply, Pi.smul_apply, weilFourier_apply_eq_sum, smul_eq_mul, hc,

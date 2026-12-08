@@ -31,6 +31,7 @@ modular data is the condensed modular data.
 
 namespace TauTrack.Braiding
 
+open TauTrack.Braiding.WeilOwn
 open TauCeti ZLattice Complex Module FiniteQuadraticModule
 open scoped UpperHalfPlane RealInnerProductSpace
 
@@ -175,7 +176,7 @@ omit [Fintype (latticeModule hL)] in
 /-- **The overlattice's coset theta series are the condensed theta vector of `L`**: for
 `x ∈ L^∨ ∩ M^∨`, `θ_{x+M} = (R Θ_L)([x])`, `R` the condensation along `H = M/L`. -/
 theorem isotropicRes_thetaVec_mk (x : dual L) (hx : (x : E) ∈ dual M) (τ : ℍ) :
-    (latticeModule hL).isotropicRes (isIsotropic_glueOf hL hM hLM) (thetaVec hL τ)
+    isotropicRes (latticeModule hL) (isIsotropic_glueOf hL hM hLM) (thetaVec hL τ)
       ((latticeModule hL).orthogonalQuotientMk (glueOf hL hM hLM) (isIsotropic_glueOf hL hM hLM)
         ⟨latticeEquiv hL (Submodule.Quotient.mk x),
           mem_orthogonalComplement_glueSubgroup hL (le_dual_of_le hM.isIntegral hLM) x hx⟩) =
@@ -185,10 +186,10 @@ theorem isotropicRes_thetaVec_mk (x : dual L) (hx : (x : E) ∈ dual M) (τ : �
 omit [Fintype (latticeModule hL)] in
 /-- **The `T`-law of the condensed theta vector** is the Weil `T` of `H^⊥/H`. -/
 theorem isotropicRes_thetaVec_one_vadd (τ : ℍ) :
-    (latticeModule hL).isotropicRes (isIsotropic_glueOf hL hM hLM)
+    isotropicRes (latticeModule hL) (isIsotropic_glueOf hL hM hLM)
         (thetaVec hL ((1 : ℝ) +ᵥ τ)) =
-      (condensedModule hL hM hLM).weilT
-        ((latticeModule hL).isotropicRes (isIsotropic_glueOf hL hM hLM) (thetaVec hL τ)) := by
+      weilT (condensedModule hL hM hLM)
+        (isotropicRes (latticeModule hL) (isIsotropic_glueOf hL hM hLM) (thetaVec hL τ)) := by
   rw [thetaVec_one_vadd, ← LinearMap.comp_apply, isotropicRes_comp_weilT, LinearMap.comp_apply]
 
 variable [MeasurableSpace E] [BorelSpace E]
@@ -197,11 +198,11 @@ variable [MeasurableSpace E] [BorelSpace E]
 `R Θ_L(−1/τ) = (−i)^k τ^k · S_{H^⊥/H} R Θ_L(τ)` for `dim E = 2k`. -/
 theorem isotropicRes_thetaVec_S_smul [Fintype (DiscriminantGroup L)] {k : ℕ}
     (hk : finrank ℝ E = 2 * k) (τ : ℍ) :
-    (latticeModule hL).isotropicRes (isIsotropic_glueOf hL hM hLM)
+    isotropicRes (latticeModule hL) (isIsotropic_glueOf hL hM hLM)
         (thetaVec hL (ModularGroup.S • τ)) =
       ((-I) ^ k * (τ : ℂ) ^ k) •
-        (condensedModule hL hM hLM).weilS
-          ((latticeModule hL).isotropicRes (isIsotropic_glueOf hL hM hLM)
+        weilS (condensedModule hL hM hLM)
+          (isotropicRes (latticeModule hL) (isIsotropic_glueOf hL hM hLM)
             (thetaVec hL τ)) := by
   rw [thetaVec_S_smul hL hk, map_smul, ← LinearMap.comp_apply,
     isotropicRes_comp_weilS _ (isNondegenerate_latticeModule hL), LinearMap.comp_apply]

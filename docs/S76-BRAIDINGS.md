@@ -5,8 +5,8 @@ The owner chose braidings as the next stage on 6 Dec 2026, after the review of t
 roadmap row. The plan's hypothesis (H2) is that braidings are quadratic forms, with the parity
 first.
 
-- Code: `tau-track/TauTrack/Braiding/`, thirty-nine files, standard axioms only. One of them,
-  `PaperLibWeilOperator.lean`, is PaperLib's text (Apache 2.0, §1c).
+- Code: `tau-track/TauTrack/Braiding/`, fifty-four files, standard axioms only. The Weil operators are our own
+  (`WeilOwn.lean`, S77, 7 Dec 2026); the PaperLib copy used until then is deleted (§1c).
 - Outlines: PROOF-OUTLINES "S76".
 - Key facts: STRUCTURES 1.84 (braidings are quadratic forms), 1.85 (Milgram's signature is the
   central charge), 1.87 (Shimura's multiplier is the central charge of `⟨2N⟩`; every cyclic
@@ -121,10 +121,14 @@ of `gaugeEquiv_iff`, put `γ = β′/β`. Then `γ` is alternating, and `u = γ^
 
 ## 1c. Modular data and the Weil representation (`Twist`, `Weil`, `RankOneJacobi`)
 
-The owner chose this step after §1b. The Weil operators and their relations are PaperLib's
-(`LinearAlgebra/FiniteBilinearModule/WeilOperator.lean`, commit `91adefe`, Apache 2.0). It imports
-only TauCeti and compiles unchanged at our pin, so it is copied as
-`Braiding/PaperLibWeilOperator.lean`, with PaperLib's names.
+The owner chose this step after §1b. Until 7 Dec 2026 the Weil operators and their relations were a
+copy of PaperLib's `LinearAlgebra/FiniteBilinearModule/WeilOperator.lean` (commit `91adefe`, Apache
+2.0). Since S77 they are our own construction, `Braiding/WeilOwn.lean`, with the same API shape
+(credited to PaperLib) and our own proofs: `weilT` and `chargeConj` as diagonal and permutation
+operators, `weilFourier` as the matrix of the pairing, `S² = C` from TauCeti's character sum
+`sum_expCircle`, and `(ST)³ = e(σ/8)·C` by completing the square (`T𝓕T𝓕T = G·𝓕`) and TauCeti's
+`gaussSum_eq`. A check that imported both showed the operators agree as linear maps. The copy is
+deleted; the names below are `WeilOwn`'s, written `weilT A` where the copy wrote `A.weilT`.
 
 | Lean name | Statement |
 |---|---|
@@ -205,9 +209,9 @@ The owner chose this step after §1d. An even overlattice `M ⊇ L` corresponds 
 subgroup `H = M/L` of `A_L`, and its discriminant form is `H^⊥/H` (Nikulin; TauCeti proves both
 on the rational side, `IntegralLattice/Overlattice/`). In anyon language, `H` is a set of bosons,
 and `H^⊥/H` is the theory after condensing them. The condensation map
-`R : ℂ[A] → ℂ[H^⊥/H]` sums over the fibres `x + H` of `H^⊥ → H^⊥/H`. It is PaperLib's
-`isotropicRes`, which is defined in the copied `PaperLibWeilOperator.lean`. The intertwining
-theorems below are proved by our own argument.
+`R : ℂ[A] → ℂ[H^⊥/H]` sums over the fibres `x + H` of `H^⊥ → H^⊥/H`. It is `isotropicRes`
+(`WeilOwn.lean`, a sum over each fibre; PaperLib's version picked a representative). The
+intertwining theorems below are proved by our own argument.
 
 | Lean name | Statement |
 |---|---|

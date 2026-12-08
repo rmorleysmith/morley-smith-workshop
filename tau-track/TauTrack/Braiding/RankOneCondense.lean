@@ -49,6 +49,7 @@ open scoped Real UpperHalfPlane
 
 namespace TauTrack.Braiding.RankOneCondense
 
+open TauTrack.Braiding.WeilOwn
 open Metaplectic HalfIntegralBridge RankOnePlus
 
 /-! ### `A ⊕ A(−1)` and its diagonal -/
@@ -82,14 +83,14 @@ theorem tensor_apply (u : A → ℂ) (v : B → ℂ) (a : A) (b : B) :
 
 omit [Fintype A] [Fintype B] in
 theorem weilT_tensor (u : A → ℂ) (v : B → ℂ) :
-    (A.prod B).weilT (tensor u v) = tensor (A.weilT u) (B.weilT v) := by
+    weilT (A.prod B) (tensor u v) = tensor (weilT A u) (weilT B v) := by
   funext ⟨a, b⟩
   rw [weilT_apply, tensor_apply, tensor_apply, weilT_apply, weilT_apply, prod_quadratic,
     AddChar.map_add_eq_mul]
   ring
 
 theorem weilS_tensor (u : A → ℂ) (v : B → ℂ) :
-    (A.prod B).weilS (tensor u v) = tensor (A.weilS u) (B.weilS v) := by
+    weilS (A.prod B) (tensor u v) = tensor (weilS A u) (weilS B v) := by
   funext ⟨a, b⟩
   rw [weilS_def, weilS_def, weilS_def, LinearMap.smul_apply, LinearMap.smul_apply,
     LinearMap.smul_apply, Pi.smul_apply, tensor_apply, Pi.smul_apply, Pi.smul_apply,
@@ -213,12 +214,12 @@ theorem weilRep_apply_of_subsingleton {C : FiniteQuadraticModule} [Subsingleton 
     rw [gaussSum_eq_sum, Fintype.sum_subsingleton _ 0, hq, AddChar.map_zero_eq_one, hc,
       Nat.cast_one, Real.sqrt_one, Complex.ofReal_one, one_mul] at h
     rw [phase, ← h]
-  have hS : ∀ w : C → ℂ, C.weilS w = w := fun w ↦ funext fun x ↦ by
+  have hS : ∀ w : C → ℂ, weilS C w = w := fun w ↦ funext fun x ↦ by
     rw [weilS_def, LinearMap.smul_apply, Pi.smul_apply, weilFourier_apply_eq_sum,
       Fintype.sum_subsingleton _ x, smul_eq_mul, hc, Subsingleton.elim x 0, map_zero,
       neg_zero, AddChar.map_zero_eq_one, one_mul]
     simp
-  have hT : ∀ w : C → ℂ, C.weilT w = w := fun w ↦ funext fun x ↦ by
+  have hT : ∀ w : C → ℂ, weilT C w = w := fun w ↦ funext fun x ↦ by
     rw [weilT_apply, hq, AddChar.map_zero_eq_one, one_mul]
   have hSMp : ∀ w : C → ℂ, weilSMp C w = w := fun w ↦ by
     rw [weilSMp, LinearMap.smul_apply, hph, inv_one, one_smul, hS]
@@ -236,7 +237,8 @@ theorem weilRep_apply_of_subsingleton {C : FiniteQuadraticModule} [Subsingleton 
 /-- **Condensing `u ⊗ v` along the diagonal is the pairing** `Σ_a u(a)v(a)`. -/
 theorem isotropicRes_diag_tensor (hA : A.IsNondegenerate) (u : A → ℂ) (v : negMod A → ℂ)
     (q : (A.prod (negMod A)).orthogonalQuotient (diag A) (isIsotropic_diag A)) :
-    (A.prod (negMod A)).isotropicRes (isIsotropic_diag A) (tensor u v) q = ∑ a : A, u a * v a := by
+    isotropicRes (A.prod (negMod A)) (isIsotropic_diag A) (tensor u v) q =
+      ∑ a : A, u a * v a := by
   have := subsingleton_orthogonalQuotient_diag hA
   rw [Subsingleton.elim q
       ((A.prod (negMod A)).orthogonalQuotientMk (diag A) (isIsotropic_diag A) 0),
@@ -267,7 +269,7 @@ theorem diagPair_weilRep (hA : A.IsNondegenerate) (g : Mp2Z) (u : A → ℂ) (v 
 
 /-- `S_{A(−1)} = S_A ∘ C`: the Fourier kernel of `A(−1)` is the conjugate one. -/
 theorem weilS_negMod_apply (w : negMod A → ℂ) :
-    (negMod A).weilS w = A.weilS (A.chargeConj w) := by
+    weilS (negMod A) w = weilS A (chargeConj A w) := by
   funext x
   rw [weilS_def, weilS_def, LinearMap.smul_apply, LinearMap.smul_apply, Pi.smul_apply,
     Pi.smul_apply, weilFourier_apply_eq_sum, weilFourier_apply_eq_sum]
@@ -280,8 +282,8 @@ theorem weilS_negMod_apply (w : negMod A → ℂ) :
 
 /-- **Fourier inversion between `A` and `A(−1)`**: `S_A S_{A(−1)} = 1`. -/
 theorem weilS_weilS_negMod (hA : A.IsNondegenerate) (w : negMod A → ℂ) :
-    A.weilS ((negMod A).weilS w) = w := by
-  rw [weilS_negMod_apply, ← LinearMap.comp_apply (f := A.weilS), hA.weilS_comp_weilS,
+    weilS A (weilS (negMod A) w) = w := by
+  rw [weilS_negMod_apply, ← LinearMap.comp_apply (f := weilS A), weilS_comp_weilS hA,
     chargeConj_chargeConj]
 
 end General
@@ -351,7 +353,7 @@ theorem phase_posModule : phase (posModule N) = cexp (2 * π * I / 8) := by
 
 /-- **The Weil `T` of `⟨2N⟩`** is `e(μ²/4N)` on the diagonal. -/
 theorem weilT_posModule_apply (f : ZMod (2 * N) → ℂ) (μ : ZMod (2 * N)) :
-    (posModule N).weilT f μ = phase4N N ((μ.val : ℤ) ^ 2) * f μ := by
+    weilT (posModule N) f μ = phase4N N ((μ.val : ℤ) ^ 2) * f μ := by
   rw [weilT_apply, zmodStandard_quadratic, zmodStandardMap_val, expCircle_coe, phase4N]
   have hN : (N : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr (NeZero.ne N)
   congr 2
@@ -416,7 +418,7 @@ theorem thetaVec_S (z : ℂ) (τ : ℍ) :
     conv_rhs => rw [hsf]
     ring
   -- the `S`-law of the corpus is `S_{⟨−2N⟩} θ(−1/τ, z/τ) = (2N)^{−1/2}(−2Niτ)^{1/2} e(Nz²/τ) θ`
-  have h1 : (dualModule N).weilS (thetaVec N (z / τ) (ModularGroup.S • τ)) =
+  have h1 : weilS (dualModule N) (thetaVec N (z / τ) (ModularGroup.S • τ)) =
       ((√(2 * N : ℝ) : ℂ)⁻¹ * (-I * (2 * N * (τ : ℂ))) ^ (1 / 2 : ℂ) *
         cexp (2 * π * I * (N * z ^ 2 / τ))) • thetaVec N z τ := by
     funext ν
@@ -433,10 +435,10 @@ theorem thetaVec_S (z : ℂ) (τ : ℍ) :
   -- invert with `S_{⟨2N⟩}`
   have h2 : thetaVec N (z / τ) (ModularGroup.S • τ) =
       ((√(2 * N : ℝ) : ℂ)⁻¹ * (-I * (2 * N * (τ : ℂ))) ^ (1 / 2 : ℂ) *
-        cexp (2 * π * I * (N * z ^ 2 / τ))) • (posModule N).weilS (thetaVec N z τ) := by
+        cexp (2 * π * I * (N * z ^ 2 / τ))) • weilS (posModule N) (thetaVec N z τ) := by
     conv_lhs => rw [← weilS_weilS_negMod isNondegenerate_posModule
       (thetaVec N (z / τ) (ModularGroup.S • τ))]
-    show (posModule N).weilS ((dualModule N).weilS _) = _
+    show weilS (posModule N) (weilS (dualModule N) _) = _
     rw [h1, map_smul]
   rw [h2]
   funext μ

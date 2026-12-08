@@ -39,6 +39,7 @@ open scoped MatrixGroups Real UpperHalfPlane
 
 namespace TauTrack.Braiding.HalfIntegralBridge
 
+open TauTrack.Braiding.WeilOwn
 open Metaplectic
 
 /-! ### The scalar factor of the metaplectic slash -/
@@ -175,9 +176,9 @@ theorem mslash_u4_apply (k : ℕ) {V : Type*} [AddCommGroup V] [Module ℂ V]
 open TauCeti FiniteQuadraticModule in
 /-- **`T⁴ = 1` on a `2`-torsion module**: `4q(x) = q(2x) = 0`. -/
 theorem weilT_pow_four {A : FiniteQuadraticModule} (h : ∀ x : A, (2 : ℤ) • x = 0) :
-    A.weilT ^ 4 = 1 := by
+    weilT A ^ 4 = 1 := by
   have hpow (f : A → ℂ) (x : A) (n : ℕ) :
-      (A.weilT ^ n) f x = expCircle (A.quadratic x) ^ n * f x := by
+      (weilT A ^ n) f x = expCircle (A.quadratic x) ^ n * f x := by
     induction n with
     | zero => simp
     | succ n ih => rw [pow_succ', mul_apply_eq_comp, weilT_apply, ih, pow_succ', mul_assoc]

@@ -57,6 +57,7 @@ braiding of `n` semions, joined to the theta vector of `A(0)`.
 
 namespace TauTrack.Braiding
 
+open TauTrack.Braiding.WeilOwn
 open TauCeti FiniteQuadraticModule Complex
 open scoped UpperHalfPlane
 
@@ -70,7 +71,7 @@ variable {A : FiniteQuadraticModule} [Fintype A] {H : AddSubgroup A} [Fintype H]
 No isotropy is needed. -/
 theorem sum_weilS_subgroup [Fintype (A.toFiniteBilinearModule.orthogonalComplement H)]
     (g : A → ℂ) :
-    ∑ h : H, A.weilS g h = (√(Nat.card A) : ℂ)⁻¹ * Fintype.card H *
+    ∑ h : H, weilS A g h = (√(Nat.card A) : ℂ)⁻¹ * Fintype.card H *
       ∑ y : A.toFiniteBilinearModule.orthogonalComplement H, g y := by
   classical
   simp only [weilS_apply, finsum_eq_sum_of_fintype]
@@ -129,7 +130,7 @@ theorem natCard_semions : Nat.card (semions ι) = 2 ^ Fintype.card ι := by
 /-- **The Weil `S` of `n` semions acts on weight functions by the MacWilliams substitution**:
 `S (X^{n−wt} Y^{wt}) = 2^{−n/2} (X + Y)^{n−wt} (X − Y)^{wt}`. -/
 theorem weilS_wordWeight (X Y : ℂ) :
-    (semions ι).weilS (wordWeight X Y) =
+    weilS (semions ι) (wordWeight X Y) =
       (√(2 ^ Fintype.card ι : ℕ) : ℂ)⁻¹ • wordWeight (X + Y) (X - Y) := by
   funext a
   rw [weilS_apply, finsum_eq_sum_of_fintype, natCard_semions, Pi.smul_apply, smul_eq_mul]
@@ -176,7 +177,7 @@ omit [DecidableEq ι] in
 `T (X^{n−wt} Y^{wt}) = X^{n−wt} (iY)^{wt}`,
 since `e(q(a)) = e(wt a / 4) = i^{wt a}`. -/
 theorem weilT_wordWeight (X Y : ℂ) :
-    (semions ι).weilT (wordWeight X Y) = wordWeight X (I * Y) := by
+    weilT (semions ι) (wordWeight X Y) = wordWeight X (I * Y) := by
   funext a
   rw [weilT_apply, coordinatePower_zmodStandard_two_quadratic, expCircle_coe, wordWeight_eq,
     wordWeight_eq, mul_pow, mul_left_comm]
@@ -413,7 +414,7 @@ theorem Isometry.pairing_apply (e : FiniteQuadraticModule.Isometry A B) (x y : A
 
 /-- **The Weil `S` is natural for isometries**: `(S_B g)(e a) = S_A (g ∘ e)(a)`. -/
 theorem weilS_isometry_apply [Fintype A] [Fintype B] (e : FiniteQuadraticModule.Isometry A B)
-    (g : B → ℂ) (a : A) : B.weilS g (e a) = A.weilS (g ∘ e) a := by
+    (g : B → ℂ) (a : A) : weilS B g (e a) = weilS A (g ∘ e) a := by
   rw [weilS_apply, weilS_apply, finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype,
     Nat.card_congr e.toLinearEquiv.toEquiv]
   congr 1
@@ -426,7 +427,7 @@ theorem weilS_isometry_apply [Fintype A] [Fintype B] (e : FiniteQuadraticModule.
 
 /-- **The Weil `T` is natural for isometries**: `(T_B g)(e a) = T_A (g ∘ e)(a)`. -/
 theorem weilT_isometry_apply (e : FiniteQuadraticModule.Isometry A B) (g : B → ℂ) (a : A) :
-    B.weilT g (e a) = A.weilT (g ∘ e) a := by
+    weilT B g (e a) = weilT A (g ∘ e) a := by
   rw [weilT_apply, weilT_apply, e.map_app]
   rfl
 

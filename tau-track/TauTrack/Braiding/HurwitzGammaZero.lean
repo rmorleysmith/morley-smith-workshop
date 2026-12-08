@@ -49,6 +49,7 @@ open scoped MatrixGroups Real ModularForm Manifold
 
 namespace TauTrack.Braiding.HurwitzGammaZero
 
+open TauTrack.Braiding.WeilOwn
 open Metaplectic
 
 section Bridge
@@ -131,18 +132,18 @@ variable {A : FiniteQuadraticModule} [Fintype A] (hA : A.IsNondegenerate) {H : A
 `B = H^⊥/H`, `R ρ_A(g) = ρ_B(g) R` for every `g ∈ Mp₂(ℤ)`. The phases `e(−σ/8)` agree since
 condensation keeps the Gauss-sum invariant. -/
 theorem isotropicRes_comp_weilRep (g : Mp2Z) :
-    A.isotropicRes hH ∘ₗ (weilRep A hA g : Module.End ℂ (A → ℂ)) =
+    isotropicRes A hH ∘ₗ (weilRep A hA g : Module.End ℂ (A → ℂ)) =
       (weilRep (A.orthogonalQuotient H hH)
         (IsNondegenerate.isNondegenerate_orthogonalQuotient A hA hH) g :
-        Module.End ℂ _) ∘ₗ A.isotropicRes hH := by
+        Module.End ℂ _) ∘ₗ isotropicRes A hH := by
   set B := A.orthogonalQuotient H hH
   set hB := IsNondegenerate.isNondegenerate_orthogonalQuotient A hA hH
-  set R := A.isotropicRes hH
+  set R := isotropicRes A hH
   have hph : phase B = phase A := by rw [phase, phase, gaussSign_orthogonalQuotient A hA hH]
   have hS : R ∘ₗ weilSMp A = weilSMp B ∘ₗ R := by
     rw [weilSMp, weilSMp, hph, LinearMap.comp_smul, LinearMap.smul_comp,
       isotropicRes_comp_weilS hH hA]
-  have hT : R ∘ₗ A.weilT = B.weilT ∘ₗ R := isotropicRes_comp_weilT hH
+  have hT : R ∘ₗ weilT A = weilT B ∘ₗ R := isotropicRes_comp_weilT hH
   let K : Subgroup Mp2Z :=
     { carrier := {g | R ∘ₗ (weilRep A hA g : Module.End ℂ (A → ℂ)) =
         (weilRep B hB g : Module.End ℂ (B → ℂ)) ∘ₗ R}
@@ -280,7 +281,7 @@ noncomputable abbrev glueB : FiniteQuadraticModule :=
   (QA).orthogonalQuotient glueH isIsotropic_glueH
 
 /-- **`T² = 1` on the `D₄` module**: every class of `H^⊥/H` has `q ∈ ½ℤ/ℤ`. -/
-theorem glue_weilT_mul_self : glueB.weilT * glueB.weilT = 1 := by
+theorem glue_weilT_mul_self : weilT glueB * weilT glueB = 1 := by
   refine LinearMap.ext fun f ↦ funext fun b ↦ ?_
   obtain ⟨x, rfl⟩ := (QA).orthogonalQuotientMk_surjective glueH isIsotropic_glueH b
   rw [mul_apply_eq_comp, weilT_apply, weilT_apply, orthogonalQuotient_quadratic_mk, ← mul_assoc,
@@ -357,7 +358,7 @@ local notation "ρB" => weilRep glueB (IsNondegenerate.isNondegenerate_orthogona
 
 /-- **The condensed `0`-component**: `(R f)(0) = f(0) + f(h)`. -/
 theorem isotropicRes_glue_zero (f : QA → ℂ) :
-    (QA).isotropicRes isIsotropic_glueH f 0 = f 0 + f hClass := by
+    isotropicRes (QA) isIsotropic_glueH f 0 = f 0 + f hClass := by
   have h0 : (0 : glueB) = (QA).orthogonalQuotientMk glueH isIsotropic_glueH 0 := (map_zero _).symm
   rw [h0, isotropicRes_orthogonalQuotientMk_eq_sum]
   simpa using sum_glueH f
@@ -367,7 +368,7 @@ theorem isotropicRes_glue_zero (f : QA → ℂ) :
 noncomputable def thetaQFun (τ : ℍ) : ℂ := hurThetaVec τ 0 + hurThetaVec τ hClass
 
 theorem thetaQFun_eq (τ : ℍ) :
-    thetaQFun τ = (QA).isotropicRes isIsotropic_glueH (hurThetaVec τ) 0 :=
+    thetaQFun τ = isotropicRes (QA) isIsotropic_glueH (hurThetaVec τ) 0 :=
   (isotropicRes_glue_zero _).symm
 
 /-- **The theta vector under `SL(2, ℤ)`**: `Θ_Q(γτ) = (cτ + d)^{10} ρ(g) Θ_Q(τ)`, `γ = toSL g`. -/
@@ -387,7 +388,7 @@ theorem hurThetaVec_toSL_smul (g : Mp2Z) (τ : ℍ) :
 theorem thetaQFun_slash (g : Mp2Z) :
     thetaQFun ∣[(10 : ℤ)] toSL g = fun τ ↦
       (ρB g : Module.End ℂ (glueB → ℂ))
-        ((QA).isotropicRes isIsotropic_glueH (hurThetaVec τ)) 0 := by
+        (isotropicRes (QA) isIsotropic_glueH (hurThetaVec τ)) 0 := by
   funext τ
   rw [ModularForm.SL_slash_apply, thetaQFun_eq, hurThetaVec_toSL_smul, map_smul,
     ← LinearMap.comp_apply, isotropicRes_comp_weilRep, Pi.smul_apply, smul_eq_mul,
@@ -639,7 +640,7 @@ theorem isZeroAtImInfty_linear_hurThetaVec (φ : (QA → ℂ) →ₗ[ℂ] ℂ) :
 noncomputable def condFun (g : Mp2Z) : (QA → ℂ) →ₗ[ℂ] ℂ :=
   LinearMap.proj (0 : glueB) ∘ₗ (weilRep glueB (IsNondegenerate.isNondegenerate_orthogonalQuotient
     _ (isNondegenerate_latticeModule isEven_quatLattice) isIsotropic_glueH) g :
-      Module.End ℂ (glueB → ℂ)) ∘ₗ (QA).isotropicRes isIsotropic_glueH
+      Module.End ℂ (glueB → ℂ)) ∘ₗ isotropicRes (QA) isIsotropic_glueH
 
 theorem thetaQFun_slash_eq_condFun (g : Mp2Z) :
     thetaQFun ∣[(10 : ℤ)] toSL g = fun τ ↦ condFun g (hurThetaVec τ) := by

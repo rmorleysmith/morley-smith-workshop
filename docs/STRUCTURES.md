@@ -2758,8 +2758,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 ### 1.89 The modular data of a braiding is the Weil representation; its anomaly is the Gauss sum (6 Dec 2026)
 
 - **Status.** Lean, standard axioms. `TauTrack/Braiding/{Twist, Weil, RankOneJacobi}.lean` (S76,
-  account `docs/S76-BRAIDINGS.md` §1c), on PaperLib's `WeilOperator.lean`, copied unchanged as
-  `Braiding/PaperLibWeilOperator.lean` (Apache 2.0): `AbelianCocycle.self_mul`,
+  account `docs/S76-BRAIDINGS.md` §1c), on our own Weil operators `Braiding/WeilOwn.lean` (S77, 7 Dec
+  2026; until then a copy of PaperLib's `WeilOperator.lean`, now deleted): `AbelianCocycle.self_mul`,
   `AbelianCocycle.quadForm`, `modularS`, `modularT`, `toLinAlgEquiv'_modularS`,
   `toLinAlgEquiv'_modularT`, `modularS_mul_modularT_pow_three`, `braiding_modular`,
   `braiding_modularS_mul_modularT_pow_three`, `semion_modular`, `rankOneBraiding_modular`,

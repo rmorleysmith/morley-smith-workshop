@@ -48,6 +48,8 @@ open scoped FourierTransform LineDeriv Real RealInnerProductSpace SchwartzMap Up
 
 namespace TauTrack.Braiding.HarmonicTheta
 
+open TauTrack.Braiding.WeilOwn
+
 /-! ### Hecke's identity for isotropic powers -/
 
 section Hecke
@@ -381,9 +383,9 @@ theorem thetaVecH_neg (hL : IsEven L) (u v : E) (k : ℕ) (τ : ℍ) (a : lattic
 
 /-- **The `T`-law of the harmonic theta vector is the Weil `T`.** -/
 theorem thetaVecH_one_vadd (hL : IsEven L) (u v : E) (k : ℕ) (τ : ℍ) :
-    thetaVecH hL u v k ((1 : ℝ) +ᵥ τ) = (latticeModule hL).weilT (thetaVecH hL u v k τ) := by
+    thetaVecH hL u v k ((1 : ℝ) +ᵥ τ) = weilT (latticeModule hL) (thetaVecH hL u v k τ) := by
   funext a
-  rw [thetaVecH, thetaClassH_one_vadd hL, FiniteQuadraticModule.weilT_apply,
+  rw [thetaVecH, thetaClassH_one_vadd hL, WeilOwn.weilT_apply,
     discriminantQuadraticChar_eq, AddEquiv.apply_symm_apply]
   rfl
 
@@ -396,7 +398,7 @@ theorem thetaVecH_S_smul (hL : IsEven L) [Fintype (DiscriminantGroup L)] {u v : 
     (h : IsIsotropic u v) (k : ℕ) (τ : ℍ) :
     thetaVecH hL u v k (ModularGroup.S • τ) =
       ((-I * τ) ^ ((finrank ℝ E : ℂ) / 2) * (τ : ℂ) ^ k) •
-        (latticeModule hL).weilS (thetaVecH hL u v k τ) := by
+        weilS (latticeModule hL) (thetaVecH hL u v k τ) := by
   classical
   have : Fintype (latticeModule hL) := Fintype.ofEquiv _ (latticeEquiv hL).toEquiv
   funext a
@@ -418,8 +420,8 @@ theorem thetaVecH_S_smul (hL : IsEven L) [Fintype (DiscriminantGroup L)] {u v : 
   rw [thetaVecH, ← hx, thetaClassH_mk, thetaCosetH_S_smul L h,
     tsum_pairing_mul_thetaTermH hL.isIntegral, hsum,
     hL.isIntegral.covolume_eq_sqrt_card_discriminantGroup, Pi.smul_apply,
-    FiniteQuadraticModule.weilS_def, LinearMap.smul_apply, Pi.smul_apply,
-    FiniteQuadraticModule.weilFourier_apply_eq_sum, smul_eq_mul, smul_eq_mul,
+    WeilOwn.weilS_def, LinearMap.smul_apply, Pi.smul_apply,
+    WeilOwn.weilFourier_apply_eq_sum, smul_eq_mul, smul_eq_mul,
     natCard_latticeModule, neg_pow (τ : ℂ)]
   ring_nf
   rw [mul_comm k 2, pow_mul, neg_one_sq, one_pow, mul_one]
@@ -442,7 +444,7 @@ open UpperHalfPlane (modular_T_smul coe_vadd) in
 theorem thetaVecH_R_smul (hL : IsEven L) [Fintype (DiscriminantGroup L)] {u v : E}
     (h : IsIsotropic u v) (k : ℕ) (τ : ℍ) :
     thetaVecH hL u v k (R • τ) = halfPow ((τ : ℂ) + 1) ^ (finrank ℝ E + 2 * k) •
-      (weilSMp (latticeModule hL) * (latticeModule hL).weilT) (thetaVecH hL u v k τ) := by
+      (weilSMp (latticeModule hL) * weilT (latticeModule hL)) (thetaVecH hL u v k τ) := by
   rw [R, mul_smul, thetaVecH_S_smul_mp hL h, modular_T_smul, thetaVecH_one_vadd, coe_vadd,
     mul_apply_eq_comp]
   push_cast

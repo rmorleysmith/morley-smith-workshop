@@ -49,6 +49,7 @@ the whole group (`mslash_eq_self`).
 
 namespace TauTrack.Braiding.Metaplectic
 
+open TauTrack.Braiding.WeilOwn
 open TauCeti Complex Module
 open scoped MatrixGroups Real UpperHalfPlane
 
@@ -361,18 +362,18 @@ theorem phase_ne_zero : phase A ≠ 0 := by
   exact zero_ne_one this
 
 /-- The image of `s`: `e(−σ/8) S`. -/
-noncomputable def weilSMp : Module.End ℂ (A → ℂ) := (phase A)⁻¹ • A.weilS
+noncomputable def weilSMp : Module.End ℂ (A → ℂ) := (phase A)⁻¹ • weilS A
 
 include hA in
-theorem weilS_mul_weilS : A.weilS * A.weilS = A.chargeConj := hA.weilS_comp_weilS
+theorem weilS_mul_weilS : weilS A * weilS A = chargeConj A := weilS_comp_weilS hA
 
 include hA in
-theorem weilSMp_sq : weilSMp A ^ 2 = (phase A ^ 2)⁻¹ • A.chargeConj := by
+theorem weilSMp_sq : weilSMp A ^ 2 = (phase A ^ 2)⁻¹ • chargeConj A := by
   rw [weilSMp, sq, smul_mul_smul_comm, weilS_mul_weilS A hA, ← mul_inv, ← sq]
 
-theorem chargeConj_sq : A.chargeConj ^ 2 = 1 := by
+theorem chargeConj_sq : chargeConj A ^ 2 = 1 := by
   rw [sq]
-  exact A.chargeConj_comp_chargeConj
+  exact chargeConj_comp_chargeConj A
 
 include hA in
 theorem weilSMp_pow_eight : weilSMp A ^ 8 = 1 := by
@@ -382,8 +383,8 @@ theorem weilSMp_pow_eight : weilSMp A ^ 8 = 1 := by
 
 include hA in
 theorem weilSMp_mul_weilT_pow_three :
-    (weilSMp A * A.weilT) ^ 3 = weilSMp A ^ 2 := by
-  rw [weilSMp_sq A hA, weilSMp, smul_mul_assoc, smul_pow, hA.weilS_mul_weilT_pow_three, ← phase,
+    (weilSMp A * weilT A) ^ 3 = weilSMp A ^ 2 := by
+  rw [weilSMp_sq A hA, weilSMp, smul_mul_assoc, smul_pow, weilS_mul_weilT_pow_three hA, ← phase,
     smul_smul]
   congr 1
   have h := phase_ne_zero A
@@ -396,11 +397,11 @@ noncomputable def weilRep : Mp2Z →* (Module.End ℂ (A → ℂ))ˣ :=
 @[simp] theorem weilRep_s : (weilRep A hA s : Module.End ℂ (A → ℂ)) = weilSMp A :=
   liftMonoid_s ..
 
-@[simp] theorem weilRep_r : (weilRep A hA r : Module.End ℂ (A → ℂ)) = weilSMp A * A.weilT :=
+@[simp] theorem weilRep_r : (weilRep A hA r : Module.End ℂ (A → ℂ)) = weilSMp A * weilT A :=
   liftMonoid_r ..
 
 /-- **`t ↦ T`.** -/
-@[simp] theorem weilRep_t : (weilRep A hA t : Module.End ℂ (A → ℂ)) = A.weilT := by
+@[simp] theorem weilRep_t : (weilRep A hA t : Module.End ℂ (A → ℂ)) = weilT A := by
   have h : (weilRep A hA r : Module.End ℂ (A → ℂ)) =
       (weilRep A hA s : Module.End ℂ (A → ℂ)) * (weilRep A hA t : Module.End ℂ (A → ℂ)) := by
     rw [← Units.val_mul, ← map_mul, ← r_eq_s_mul_t]
@@ -767,15 +768,15 @@ variable {L}
 `n = 2k` this is `thetaVec_S_smul`. -/
 theorem thetaVec_S_smul_cpow (hL : IsEven L) [Fintype (DiscriminantGroup L)] (τ : ℍ) :
     thetaVec hL (ModularGroup.S • τ) =
-      ((-I * τ) ^ ((finrank ℝ E : ℂ) / 2)) • (latticeModule hL).weilS (thetaVec hL τ) := by
+      ((-I * τ) ^ ((finrank ℝ E : ℂ) / 2)) • weilS (latticeModule hL) (thetaVec hL τ) := by
   classical
   have : Fintype (latticeModule hL) := Fintype.ofEquiv _ (latticeEquiv hL).toEquiv
   funext a
   obtain ⟨x, hx⟩ := Submodule.Quotient.mk_surjective _ ((latticeEquiv hL).symm a)
   rw [thetaVec, ← hx, thetaCosetClass_mk, thetaCoset_S_smul_cpow_of_isIntegral L hL.isIntegral,
     hL.isIntegral.covolume_eq_sqrt_card_discriminantGroup, Pi.smul_apply,
-    FiniteQuadraticModule.weilS_def, LinearMap.smul_apply, Pi.smul_apply,
-    FiniteQuadraticModule.weilFourier_apply_eq_sum, smul_eq_mul, smul_eq_mul,
+    WeilOwn.weilS_def, LinearMap.smul_apply, Pi.smul_apply,
+    WeilOwn.weilFourier_apply_eq_sum, smul_eq_mul, smul_eq_mul,
     natCard_latticeModule, show ∀ c P S : ℂ, c * P * S = P * (c * S) from fun _ _ _ ↦ by ring]
   congr 2
   refine Fintype.sum_equiv ((latticeEquiv hL).toEquiv.trans (Equiv.neg _)) _ _ fun δ ↦ ?_
@@ -820,7 +821,7 @@ open UpperHalfPlane (modular_T_smul coe_vadd) in
 /-- **The theta vector under `r`**: `Θ_L(Rτ) = (√(τ + 1))^n ρ_L(r) Θ_L(τ)`. -/
 theorem thetaVec_R_smul (hL : IsEven L) [Fintype (DiscriminantGroup L)] (τ : ℍ) :
     thetaVec hL (R • τ) = halfPow ((τ : ℂ) + 1) ^ finrank ℝ E •
-      (weilSMp (latticeModule hL) * (latticeModule hL).weilT) (thetaVec hL τ) := by
+      (weilSMp (latticeModule hL) * weilT (latticeModule hL)) (thetaVec hL τ) := by
   rw [R, mul_smul, thetaVec_S_smul_mp, modular_T_smul, thetaVec_one_vadd, coe_vadd,
     mul_apply_eq_comp]
   push_cast

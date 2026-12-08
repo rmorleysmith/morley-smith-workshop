@@ -1,4 +1,4 @@
-import TauTrack.Braiding.PaperLibWeilOperator
+import TauTrack.Braiding.WeilOwn
 import TauTrack.Braiding.Twist
 import TauTrack.Braiding.Milgram
 import TauTrack.Braiding.RankOne
@@ -15,8 +15,8 @@ A quadratic form `q` on a finite abelian group `A` (the twist of a braiding) has
 
 When `q = e(Q)` for a finite quadratic module `(A, Q)`, these matrices are the operators
 `weilT`, `weilS` of the finite Weil representation (`toLinAlgEquiv'_modularT`,
-`toLinAlgEquiv'_modularS`; PaperLib's `WeilOperator.lean`, copied in `PaperLibWeilOperator.lean`).
-PaperLib's relations then give, for `A` nondegenerate,
+`toLinAlgEquiv'_modularS`; our own construction in `WeilOwn.lean`, with the API shape of PaperLib's
+`WeilOperator.lean`). Its relations then give, for `A` nondegenerate,
 
 * `S² = C`, charge conjugation (`modularS_mul_self`);
 * `(ST)³ = (G / √|A|) · C` with `G = ∑_a q(a)` the Gauss sum of the twists
@@ -45,7 +45,7 @@ The twists of the last two come from `AbelianCocycle.quadForm` (`Twist.lean`).
 
 namespace TauTrack.Braiding
 
-open TauCeti FiniteQuadraticModule
+open TauCeti FiniteQuadraticModule WeilOwn
 
 section ModularData
 
@@ -66,7 +66,7 @@ def chargeConjMatrix : Matrix A A ℂ := fun a b ↦ if b = -a then 1 else 0
 
 variable (A) in
 theorem toLinAlgEquiv'_chargeConjMatrix :
-    Matrix.toLinAlgEquiv' (chargeConjMatrix A) = A.chargeConj := by
+    Matrix.toLinAlgEquiv' (chargeConjMatrix A) = chargeConj A := by
   ext f x
   simp [Matrix.toLinAlgEquiv'_apply, Matrix.mulVec, dotProduct, chargeConjMatrix]
 
@@ -83,14 +83,14 @@ theorem polar_val {q : QuadForm (Multiplicative A) ℂ}
 /-- **The T-matrix of `e(Q)` is the Weil `T`.** -/
 theorem toLinAlgEquiv'_modularT {q : QuadForm (Multiplicative A) ℂ}
     (hq : ∀ a : A, (q (Multiplicative.ofAdd a) : ℂ) = expCircle (A.quadratic a)) :
-    Matrix.toLinAlgEquiv' (modularT q) = A.weilT := by
+    Matrix.toLinAlgEquiv' (modularT q) = weilT A := by
   ext f x
   simp [Matrix.toLinAlgEquiv'_apply, modularT, Matrix.mulVec_diagonal, weilT_apply, hq]
 
 /-- **The S-matrix of `e(Q)` is the Weil `S`.** -/
 theorem toLinAlgEquiv'_modularS {q : QuadForm (Multiplicative A) ℂ}
     (hq : ∀ a : A, (q (Multiplicative.ofAdd a) : ℂ) = expCircle (A.quadratic a)) :
-    Matrix.toLinAlgEquiv' (modularS q) = A.weilS := by
+    Matrix.toLinAlgEquiv' (modularS q) = weilS A := by
   refine LinearMap.ext fun f ↦ funext fun x ↦ ?_
   rw [Matrix.toLinAlgEquiv'_apply, weilS_def, LinearMap.smul_apply, Pi.smul_apply,
     weilFourier_apply_eq_sum, smul_eq_mul, Matrix.mulVec, dotProduct, Finset.mul_sum]
@@ -103,7 +103,7 @@ theorem modularS_mul_self (hA : A.IsNondegenerate) {q : QuadForm (Multiplicative
     modularS q * modularS q = chargeConjMatrix A := by
   apply Matrix.toLinAlgEquiv'.injective
   rw [map_mul, toLinAlgEquiv'_modularS hq, toLinAlgEquiv'_chargeConjMatrix, Module.End.mul_eq_comp,
-    hA.weilS_comp_weilS]
+    weilS_comp_weilS hA]
 
 variable (A) in
 theorem chargeConjMatrix_mul_self : chargeConjMatrix A * chargeConjMatrix A = 1 := by
@@ -148,7 +148,7 @@ theorem modularS_mul_modularT_pow_three_eq_gaussSign (hA : A.IsNondegenerate)
       expCircle (ZMod.toRatAddCircle 8 A.gaussSign) • chargeConjMatrix A := by
   apply Matrix.toLinAlgEquiv'.injective
   rw [map_pow, map_mul, map_smul, toLinAlgEquiv'_modularS hq, toLinAlgEquiv'_modularT hq,
-    toLinAlgEquiv'_chargeConjMatrix, hA.weilS_mul_weilT_pow_three]
+    toLinAlgEquiv'_chargeConjMatrix, weilS_mul_weilT_pow_three hA]
 
 /-- **The anomaly of the modular relation is the phase of the Gauss sum of the twists:**
 `(ST)³ = (G / √|A|) · C` with `G = ∑_a q(a)`. -/

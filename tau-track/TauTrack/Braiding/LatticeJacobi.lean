@@ -52,6 +52,8 @@ open scoped Real RealInnerProductSpace UpperHalfPlane FourierTransform SchwartzM
 
 namespace TauTrack.Braiding.LatticeJacobi
 
+open TauTrack.Braiding.WeilOwn
+
 section Complexified
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
@@ -486,7 +488,7 @@ theorem jtheta_one_vadd (hL : IsEven L) {γ : E} (hγ : γ ∈ dual L) (z : E ×
 
 /-- **The `T`-law of the Jacobi theta vector is the Weil `T`**: `Θ(τ + 1, z) = T Θ(τ, z)`. -/
 theorem jthetaVec_one_vadd (hL : IsEven L) (z : E × E) (τ : ℍ) :
-    jthetaVec hL z ((1 : ℝ) +ᵥ τ) = (latticeModule hL).weilT (jthetaVec hL z τ) := by
+    jthetaVec hL z ((1 : ℝ) +ᵥ τ) = weilT (latticeModule hL) (jthetaVec hL z τ) := by
   funext a
   obtain ⟨x, hx⟩ := Submodule.Quotient.mk_surjective _ ((latticeEquiv hL).symm a)
   have hq : expCircle ((latticeModule hL).quadratic a) = cexp (π * I * (‖(x : E)‖ ^ 2 : ℝ)) := by
@@ -513,7 +515,7 @@ theorem jthetaVec_S_smul_cpow (hL : IsEven L) [Fintype (DiscriminantGroup L)] (z
     (τ : ℍ) :
     jthetaVec hL (csmul (τ : ℂ)⁻¹ z) (ModularGroup.S • τ) =
       ((-I * τ) ^ ((finrank ℝ E : ℂ) / 2) * cexp (2 * π * I * (cq z / τ))) •
-        (latticeModule hL).weilS (jthetaVec hL z τ) := by
+        weilS (latticeModule hL) (jthetaVec hL z τ) := by
   classical
   have : Fintype (latticeModule hL) := Fintype.ofEquiv _ (latticeEquiv hL).toEquiv
   funext a

@@ -52,6 +52,7 @@ Construction A; the complete weight enumerator and the Weil-representation route
 
 namespace TauTrack.Braiding
 
+open TauTrack.Braiding.WeilOwn
 open TauCeti FiniteQuadraticModule Complex
 open scoped UpperHalfPlane
 
@@ -90,7 +91,7 @@ theorem natCard_cyclicPower : Nat.card (cyclicPower m hm ι) = m ^ Fintype.card 
 /-- **The Weil `S` of `(ℤ/m)^ι` is the Fourier transform letter by letter**:
 `S cwe_X = m^{−n/2} cwe_{X̂}`. -/
 theorem weilS_completeWeight (X : ZMod m → ℂ) :
-    (cyclicPower m hm ι).weilS (completeWeight X) =
+    weilS (cyclicPower m hm ι) (completeWeight X) =
       (√(m ^ Fintype.card ι : ℕ) : ℂ)⁻¹ • completeWeight (zmodFourier X) := by
   funext a
   rw [weilS_apply, finsum_eq_sum_of_fintype, natCard_cyclicPower, Pi.smul_apply, smul_eq_mul]
@@ -109,7 +110,7 @@ theorem weilS_completeWeight (X : ZMod m → ℂ) :
 omit [DecidableEq ι] in
 /-- **The Weil `T` of `(ℤ/m)^ι` multiplies each letter by its twist**: `T cwe_X = cwe_{e(q)X}`. -/
 theorem weilT_completeWeight (X : ZMod m → ℂ) :
-    (cyclicPower m hm ι).weilT (completeWeight X) =
+    weilT (cyclicPower m hm ι) (completeWeight X) =
       completeWeight (fun t ↦ expCircle (zmodStandardMap m hm t) * X t) := by
   funext a
   rw [weilT_apply, FiniteQuadraticModule.coordinatePower_quadratic, AddChar.map_sum_eq_prod,

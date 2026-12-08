@@ -9,7 +9,7 @@ language, `H` is a set of bosons with trivial mutual braiding, `H^⊥` the anyon
 monodromy around them, and `B` the theory after condensing `H`.
 
 The **condensation map** `R : ℂ[A] → ℂ[B]` sums a function over each fibre `x + H` of
-`H^⊥ → B` (PaperLib's `isotropicRes`, in `PaperLibWeilOperator.lean`). This file proves, by our
+`H^⊥ → B` (`isotropicRes`, defined in `WeilOwn.lean` as the fibre sum). This file proves, by our
 own argument, that `R` intertwines the Weil operators:
 
 * `isotropicRes_comp_weilT`: `R T_A = T_B R`, since `q` is constant on `x + H` for `x ∈ H^⊥`;
@@ -24,7 +24,7 @@ unchanged: TauCeti's `gaussSign_orthogonalQuotient` says `e(σ/8)` is the same f
 
 namespace TauTrack.Braiding
 
-open TauCeti FiniteQuadraticModule
+open TauCeti FiniteQuadraticModule WeilOwn
 
 section Condensation
 
@@ -45,7 +45,7 @@ variable [Fintype A] [Fintype H]
 omit [Fintype A] in
 /-- **Condensation commutes with `T`.** -/
 theorem isotropicRes_comp_weilT :
-    A.isotropicRes hH ∘ₗ A.weilT = (A.orthogonalQuotient H hH).weilT ∘ₗ A.isotropicRes hH := by
+    isotropicRes A hH ∘ₗ weilT A = weilT (A.orthogonalQuotient H hH) ∘ₗ isotropicRes A hH := by
   refine LinearMap.ext fun f ↦ funext fun q ↦ ?_
   obtain ⟨x, rfl⟩ := A.orthogonalQuotientMk_surjective H hH q
   rw [LinearMap.comp_apply, LinearMap.comp_apply, isotropicRes_orthogonalQuotientMk_eq_sum,
@@ -91,7 +91,7 @@ omit [Fintype A] in
 theorem sum_fiber_eq_isotropicRes [Fintype (A.toFiniteBilinearModule.orthogonalComplement H)]
     [DecidableEq (A.orthogonalQuotient H hH)] (g : A → ℂ) (γ : A.orthogonalQuotient H hH) :
     ∑ y ∈ Finset.univ.filter (fun y ↦ A.orthogonalQuotientMk H hH y = γ), g y =
-      A.isotropicRes hH g γ := by
+      isotropicRes A hH g γ := by
   obtain ⟨y₀, rfl⟩ := A.orthogonalQuotientMk_surjective H hH γ
   rw [isotropicRes_orthogonalQuotientMk_eq_sum]
   have hle := hH.le_orthogonalComplement
@@ -109,7 +109,7 @@ theorem sum_fiber_eq_isotropicRes [Fintype (A.toFiniteBilinearModule.orthogonalC
 
 /-- **Condensation commutes with `S`** for nondegenerate `A`: `R S_A = S_B R`, `B = H^⊥/H`. -/
 theorem isotropicRes_comp_weilS (hA : A.IsNondegenerate) :
-    A.isotropicRes hH ∘ₗ A.weilS = (A.orthogonalQuotient H hH).weilS ∘ₗ A.isotropicRes hH := by
+    isotropicRes A hH ∘ₗ weilS A = weilS (A.orthogonalQuotient H hH) ∘ₗ isotropicRes A hH := by
   classical
   have : Fintype (A.orthogonalQuotient H hH) := Fintype.ofFinite _
   refine LinearMap.ext fun f ↦ funext fun q ↦ ?_
@@ -118,7 +118,7 @@ theorem isotropicRes_comp_weilS (hA : A.IsNondegenerate) :
   set X := ∑ y : A.toFiniteBilinearModule.orthogonalComplement H,
     expCircle (-P x y) * f y with hX
   -- the left side: the sum over `h ∈ H` picks out `y ∈ H^⊥`
-  have hL : ∑ h : H, A.weilFourier f ((x : A) + h) = Fintype.card H * X := by
+  have hL : ∑ h : H, weilFourier A f ((x : A) + h) = Fintype.card H * X := by
     simp only [weilFourier_apply_eq_sum]
     rw [Finset.sum_comm]
     have hterm (y : A) : ∑ h : H, expCircle (-P ((x : A) + h) y) * f y =
@@ -137,7 +137,7 @@ theorem isotropicRes_comp_weilS (hA : A.IsNondegenerate) :
   -- the right side: sum over `γ ∈ B` of the fibre sums
   have hR : ∑ γ : A.orthogonalQuotient H hH,
       expCircle (-(A.orthogonalQuotient H hH).toFiniteBilinearModule.pairing
-        (A.orthogonalQuotientMk H hH x) γ) * A.isotropicRes hH f γ = X := by
+        (A.orthogonalQuotientMk H hH x) γ) * isotropicRes A hH f γ = X := by
     rw [hX, ← Finset.sum_fiberwise Finset.univ (A.orthogonalQuotientMk H hH)]
     refine Finset.sum_congr rfl fun γ _ ↦ ?_
     rw [← sum_fiber_eq_isotropicRes hH f γ, Finset.mul_sum]
@@ -174,7 +174,7 @@ theorem modularT_mulVec_isotropicRes
     (hq : ∀ a : A, (q (Multiplicative.ofAdd a) : ℂ) = expCircle (A.quadratic a))
     (hq' : ∀ b, (q' (Multiplicative.ofAdd b) : ℂ) =
       expCircle ((A.orthogonalQuotient H hH).quadratic b)) (f : A → ℂ) :
-    (modularT q').mulVec (A.isotropicRes hH f) = A.isotropicRes hH ((modularT q).mulVec f) := by
+    (modularT q').mulVec (isotropicRes A hH f) = isotropicRes A hH ((modularT q).mulVec f) := by
   rw [← Matrix.toLinAlgEquiv'_apply, ← Matrix.toLinAlgEquiv'_apply, toLinAlgEquiv'_modularT hq,
     toLinAlgEquiv'_modularT hq', ← LinearMap.comp_apply, ← isotropicRes_comp_weilT hH,
     LinearMap.comp_apply]
@@ -184,7 +184,7 @@ theorem modularS_mulVec_isotropicRes (hA : A.IsNondegenerate)
     (hq : ∀ a : A, (q (Multiplicative.ofAdd a) : ℂ) = expCircle (A.quadratic a))
     (hq' : ∀ b, (q' (Multiplicative.ofAdd b) : ℂ) =
       expCircle ((A.orthogonalQuotient H hH).quadratic b)) (f : A → ℂ) :
-    (modularS q').mulVec (A.isotropicRes hH f) = A.isotropicRes hH ((modularS q).mulVec f) := by
+    (modularS q').mulVec (isotropicRes A hH f) = isotropicRes A hH ((modularS q).mulVec f) := by
   rw [← Matrix.toLinAlgEquiv'_apply, ← Matrix.toLinAlgEquiv'_apply, toLinAlgEquiv'_modularS hq,
     toLinAlgEquiv'_modularS hq', ← LinearMap.comp_apply, ← isotropicRes_comp_weilS hH hA,
     LinearMap.comp_apply]

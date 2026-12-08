@@ -183,7 +183,7 @@ theorem thetaSeries_S_smul_eq_sum {E : Type*} [NormedAddCommGroup E] [InnerProdu
       ((√(Nat.card (TauTrack.Braiding.latticeModule hL)) : ℂ)⁻¹ *
         ∑ a, TauTrack.Braiding.thetaVec hL τ a) := by
   rw [← TauTrack.Braiding.thetaVec_zero hL, TauTrack.Braiding.thetaVec_S_smul hL hk τ,
-    Pi.smul_apply, smul_eq_mul, FiniteQuadraticModule.weilS_apply, finsum_eq_sum_of_fintype]
+    Pi.smul_apply, smul_eq_mul, TauTrack.Braiding.WeilOwn.weilS_apply, finsum_eq_sum_of_fintype]
   congr 2
   refine Finset.sum_congr rfl fun a _ ↦ ?_
   rw [FiniteBilinearModule.pairing_zero_left, neg_zero, AddChar.map_zero_eq_one, one_mul]
