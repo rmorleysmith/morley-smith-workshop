@@ -5902,3 +5902,29 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Fibre: for `Δ > 0` the lattice is rectangular, `ℤω ⊕ ℤω′` with `ω′` imaginary, and the two
   branches of `E(ℝ)` are the images of the lines `Im z = 0` (outer) and `Im z = |ω′|/2` (egg), each of real length
   `ω`; that doubling is the factor 2 between `Ω` and `ω` in BSD for 37a1 (rectangularity not proved in Lean).
+
+### 1.181 The Atkin–Swinnerton-Dyer congruences `a(pn) ≡ a_p a(n) (mod p)` from a formal point: the Cartier operator acts on the invariant differential by the Hasse invariant (8 Dec 2026)
+
+- **Status.** Lean, standard axioms, no named inputs. `TauTrack/Szpiro/AtkinSwinnertonDyer.lean`, on 1.177's
+  `CartierHasse`. Main names: `cartier` (`Σ_m [q^{pm+r}]F·q^m`), **`cartier_mul_expand`**, `cartier_mul_pow`,
+  `cartier_pred_theta_add`, `cartier_zero_theta`, **`cartier_zero_pow_pred_mul_theta`**, `cartier_pred_term`,
+  **`cartier_pred_eq`**, `cartier_pred_eq_frobeniusTrace`, **`coeff_mul_sub_one_eq`**. 15 theorems, `#print axioms`
+  rechecked by the main session.
+- **Statement.** Over `𝔽_p`, `p` odd, with `A, B, h` as in 1.177 (`A(0) ≠ 0`, `B² = 4A³ + b₂A²q² + 2b₄Aq⁴ + b₆q⁶`,
+  `θA − 2A = hB`; `h(0) = 1` is not needed): `C(F·G(q^p)) = C(F)·G`, so `C(G^p ω) = G·C(ω)`; exact differentials are
+  killed; `C(A^{p−1}dA) = dA` (lift to `ℤ⟦q⟧`, `Ã^p = Ã(q^p) + pR`, differentiate, cancel `p`); only the
+  `k = p − 1` term of `B^{p−1}(θA − 2A)` survives. Hence `C(ω) = Hω` with `H = [x^{p−1}]P^{(p−1)/2} = a_p`, that is
+  `[q^{p(n+1)−1}]h = a_p·[qⁿ]h` for every `n`: with `h = Σ a(n)q^{n−1}`, `a(pn) ≡ a_p a(n) (mod p)`. 1.177 is
+  `n = 0`.
+- **Classical link.** Cartier (1957), Manin (1961): `C(ω) = Hω`; Atkin and Swinnerton-Dyer (1971): the congruences;
+  Honda (1968): their formal-group form `[memory]`. Our links: the power-series model of a formal point (1.177), the
+  extraction identity `C(F·G(q^p)) = C(F)G`, and the `ℤ⟦q⟧` lift for `C(A^{p−1}dA) = dA`. No novelty is claimed.
+- **Open.** The corollary for 11a1 through `relZ`; the Selmer bound of 1.180, whose missing pieces are (a) a rational
+  kernel point of Vélu's isogeny as a point (TauCeti's `Isogeny.ker` is on the function field), (b) the Kummer
+  identification `H¹(ℚ, E[φ̂]) ≅ ℚˣ/ℚˣ⁵` compatible with restriction to completions, (c) Schaefer's formula at
+  `ℚ₁₁` and `ℚ₅` (base change, minimal models over `ℤ_ℓ`, `c₁₁ = 5` and `1`). A route for the second half by
+  TauCeti's orthogonality bound with `S = {5, 11}` gives `#Sel_φ(11a3) ≤ 5·#Sel_φ̂(11a1)`, so both halves rest on
+  `Sel_φ̂(11a1) = 0`.
+- **Could parallel.** Fibre: `C(ω) = Hω` is the mod-`p` shadow of the Frobenius on `H¹_dR`; read on the Eichler
+  integral of 1.173 it is the Hecke operator `U_p ≡ T_p (mod p)`, so the congruences are Hecke's recursion seen
+  through the Cartier operator.
