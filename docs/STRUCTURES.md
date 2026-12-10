@@ -8255,3 +8255,83 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Open.** S80 Stage L (`LiCriterion.lean`, `LiDerivative.lean`, `LiCriterionGRH.lean`).
 - **Could parallel.** Any future S75 `ExplicitFormulaFor` completion (e.g., higher-degree automorphic `L`-functions)
   gets its Weil positivity equivalence in one line from `forall_re_eq_half_iff_explicitFormula_weil_positivity`.
+
+### 1.235 Li's criterion & Xian-Jin Li's 1997 derivative formula across the S75 tower (`LiCriterion`, `LiDerivative`, `LiEquivalence`; S80 stages L1–L4)
+- **Status.** Lean, standard axioms only (`[propext, Classical.choice, Quot.sound]`; all 87 public declarations across
+  `TauTrack/S75/LiCriterion.lean` (25), `TauTrack/S75/LiDerivative.lean` (19), and `TauTrack/S75/LiEquivalence.lean`
+  (43) checked with `#print axioms`; 0 errors, 0 warnings, 0 forbidden tokens, 0 lines > 100 chars; all three files
+  use the Lean 4.37 `module` system).
+  - Files: `TauTrack/S75/LiCriterion.lean`, `TauTrack/S75/LiDerivative.lean`, `TauTrack/S75/LiEquivalence.lean`.
+  - Main names:
+    - Weighted/spectral Li engine & Stage L1 (`LiCriterion.lean`): `liTerm`, `weightedLiCoeff`, `liCoeff`,
+      `liCoeffDistinct`, `norm_one_sub_inv_sq`, `liTerm_nonneg_of_re_eq_half`, `liTerm_pos_of_re_eq_half_of_lt_norm`,
+      `abs_liTerm_le`, `summable_weightedLiTerm`, `summable_liTerm`, `summable_liTerm_distinct`,
+      `weightedLiCoeff_nonneg_of_forall_re_eq_half`, `weightedLiCoeff_pos_of_forall_re_eq_half_of_unbounded`,
+      **`exists_ge_forall_cos_ge_half`**, **`forall_re_eq_half_of_weightedLiCoeff_nonneg`**,
+      `pair_of_analyticOrderNatAt_one_sub`, `pair_of_analyticOrderNatAt_one_sub_conj`,
+      **`forall_re_eq_half_iff_liCoeff_nonneg`**, **`forall_re_eq_half_iff_liCoeff_pos`**,
+      **`forall_re_eq_half_iff_liCoeffDistinct_pos`**, `re_digamma_nat_add_ge`,
+      **`unbounded_zeros_of_unbounded_logDeriv`**.
+    - Xian-Jin Li 1997 derivative formula (`LiDerivative.lean`): `tendstoLocallyUniformlyOn_iteratedDeriv`,
+      `iteratedDeriv_inv_sub`, **`hasSum_iteratedDeriv_logDeriv_div_factorial`**,
+      `re_logDeriv_one_eq_neg_re_logDeriv_zero_of_one_sub`,
+      `re_logDeriv_one_eq_neg_re_logDeriv_zero_of_one_sub_conj`,
+      `re_logDeriv_one_eq_tsum_of_one_sub`, `re_logDeriv_one_eq_tsum_of_one_sub_conj`,
+      `liCoeff_eq_re_sum_choose_iteratedDeriv_logDeriv_of_one_sub`,
+      `liCoeff_eq_re_sum_choose_iteratedDeriv_logDeriv_of_one_sub_conj`,
+      **`iteratedDeriv_pow_mul_log_div_eq_sum`**, **`iteratedDeriv_pow_mul_log_eq_sum`**,
+      **`liCoeff_eq_re_iteratedDeriv_pow_mul_log_div_of_one_sub`**,
+      **`liCoeff_eq_re_iteratedDeriv_pow_mul_log_div_of_one_sub_conj`**,
+      **`liCoeff_eq_re_iteratedDeriv_pow_mul_log_of_one_sub`**,
+      **`liCoeff_eq_iteratedDeriv_real_log_of_one_sub`**.
+    - S75 tower instantiations (`LiEquivalence.lean`): `norm_LSeries_le_of_two_le`,
+      **`unbounded_zeros_zetaEntireCompletion`**, `liCoeff_zetaEntireCompletion_eq_re_iteratedDeriv`,
+      `liCoeff_zetaEntireCompletion_eq_iteratedDeriv_real`, **`riemannHypothesis_iff_li_nonneg`**,
+      **`riemannHypothesis_iff_li_pos`**, **`riemannHypothesis_iff_li_distinct_pos`**,
+      **`riemannHypothesis_iff_li_derivative_pos`**, **`riemannHypothesis_iff_li_derivative_real_pos`**,
+      `im_dedekindXi_ofReal`, `re_dedekindXi_one_pos`, **`unbounded_zeros_dedekindXi`**,
+      `liCoeff_dedekindXi_eq_iteratedDeriv_real`, **`dedekindERH_iff_li_nonneg`**, **`dedekindERH_iff_li_pos`**,
+      **`dedekindERH_iff_li_distinct_pos`**, **`dedekindERH_iff_li_derivative_pos`**,
+      **`dedekindERH_iff_li_derivative_real_pos`**, **`unbounded_zeros_dirichletXi`**,
+      `liCoeff_dirichletXi_eq_re_iteratedDeriv`, **`dirichletGRH_iff_li_nonneg`**, **`dirichletGRH_iff_li_pos`**,
+      **`dirichletGRH_iff_li_distinct_pos`**, **`dirichletGRH_iff_li_derivative_pos`**,
+      **`grh_iff_li_pos`**, **`grh_iff_li_derivative_pos`**, **`IsRayCompletion.unbounded_zeros`**,
+      `IsRayCompletion.liCoeff_eq_re_iteratedDeriv`, **`IsRayCompletion.heckeGRH_iff_li_pos`**,
+      **`IsRayCompletion.heckeGRH_iff_li_derivative_pos`**, **`heckeClassGRH_iff_li_pos`**,
+      **`heckeClassGRH_iff_li_derivative_pos`**, **`exists_rayCompletion_heckeGRH_iff_li`**,
+      **`IsCuspCompletion.unbounded_zeros`**, `IsCuspCompletion.liCoeff_eq_re_iteratedDeriv`,
+      **`IsCuspCompletion.grh_iff_li_pos`**, **`IsCuspCompletion.grh_iff_li_distinct_pos`**,
+      **`IsCuspCompletion.grh_iff_li_derivative_pos`**.
+  - No named inputs.
+- **Statement.**
+  - *Generic weighted Li engine & Stage L1 (`LiCriterion.lean`).* For any entire `ξ : ℂ → ℂ` with `ξ(0) ≠ 0`, zeros in
+    `0 ≤ Re ρ ≤ 1`, weights `1 ≤ w(ρ)` with `Σ w(ρ) / (1 + ‖ρ‖)² < ∞` (covering both `liCoeff` with `w(ρ) = m_ρ` and
+    `liCoeffDistinct` with `w(ρ) = 1`), and critical-line pairing (from either `m_{1 − ρ} = m_ρ` or `m_{1 − ρ̄} = m_ρ`),
+    `0 ≤ weightedLiCoeff ξ w n` for all `n ≥ 1` forces every zero onto `Re ρ = 1/2`. The proof splits into the finite
+    maximizing set `S = argmax ‖1 − 1/ρ‖`, a finite middle set `U`, and the infinite tail controlled by
+    `C(n, k) ≤ n² C(n − 2, k − 2)`, then aligns `arg(1 − 1/ρ)^n` on `S` via a self-contained Pigeonhole simultaneous
+    Dirichlet approximation (`exists_ge_forall_cos_ge_half`). Conversely, on `Re ρ = 1/2`, `liTerm ρ n ≥ 0`, and if `ξ`
+    has unbounded zeros then any zero with `‖ρ‖ > n` satisfies `liTerm ρ n > 0` by `geom_sum_mul`. Stage L1 proves
+    unbounded zeros for any `OrderLE F 1` entire function with `F(0) ≠ 0` and unbounded `logDeriv F σ` on `σ → +∞`
+    (via Hadamard's partial fractions `OrderLE.logDeriv_eq_add_tsum` and Gauss's digamma bound `re_digamma_nat_add_ge`).
+  - *Xian-Jin Li's 1997 derivative formula (`LiDerivative.lean`).* Differentiating TauCeti's locally uniform Hadamard
+    partial-fraction series `OrderLE.hasSumLocallyUniformlyOn_logDeriv_sub` term-by-term `k` times at `s = 1` gives
+    `iteratedDeriv k (logDeriv ξ) 1 / k! = Σ_ρ m_ρ (−(−1/(1 − ρ))^{k+1})` for `k ≥ 1`; combining with
+    `OrderLE.re_logDeriv_eq_add_tsum_add_tsum` at `k = 0` and the general Leibniz rule `iteratedDeriv_mul` yields
+    `liCoeff ξ n = Re ((1 / (n − 1)!) · (d^n/ds^n)|_{s=1} [s^{n−1} log (ξ(s) / ξ(1))])` for both self-dual and
+    conjugate-dual completions. When `ξ(1) ∈ Complex.slitPlane`, `/ ξ(1)` drops out identically because
+    `deg(s^{n−1}) < n`; when `ξ` is real on `ℝ` with `0 < Re(ξ 1)`, restricting to `ℝ` gives the pure real-variable
+    1997 Li formula `(1 / (n − 1)!) · (d^n/dx^n)|_{x=1} [x^{n−1} Real.log (Re (ξ x))]`.
+  - *S75 equivalence tower (`LiEquivalence.lean`).* Instantiates Stage L1 (unbounded zeros), Stage L2 (multiplicity-weighted
+    and distinct-zero Bombieri–Lagarias `↔`), and Stage L3 (Li's 1997 complex/real derivative `↔`) across all five S75
+    families: Riemann `ζ`, Dedekind `ζ_K` for every number field `K` (including the pure real derivative formula via
+    the Dirichlet class number formula `tendsto_sub_one_mul_dedekindZeta_nhdsGT`), primitive Dirichlet `L(s, χ)`
+    (`χ ≠ 1`, real or complex) + global `TauCeti.GRH`, ideal class & ramified primitive ray class `L(s, ψ)`, and
+    automorphic cusp completions `IsCuspCompletion`.
+- **Not in Lean.** Stage BN of S80 (Beurling–Nyman `L²(0, 1)` criterion, deferred).
+- **Classical link.** X.-J. Li, *J. Number Theory* 65 (1997), 325–333; E. Bombieri & J. C. Lagarias,
+  *J. Number Theory* 77 (1999), 274–287; J. C. Lagarias, *J. Number Theory* 126 (2007), 137–156.
+- **Open.** S80 Stages W and L are complete; Stage BN (Beurling–Nyman) remains deferred/optional.
+- **Could parallel.** Any future `OrderLE F 1` automorphic completion gets Stages L1–L4 directly from
+  `unbounded_zeros_of_unbounded_logDeriv`, `forall_re_eq_half_iff_liCoeff_pos`, and
+  `liCoeff_eq_re_iteratedDeriv_pow_mul_log_div_of_one_sub{_conj}`.
