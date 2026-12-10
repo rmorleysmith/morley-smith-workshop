@@ -78,24 +78,39 @@ both the `ζ` equivalences **and** the substantive generalizations where our fra
   instantiate for Dedekind `ζ_K`, primitive Dirichlet `L(s, χ)`, ray class `L(s, ψ)`, and
   `L(f₁₆ ⊗ f₂₇, s)` / cusp forms.
 
-### Stage W — Weil's Positivity Criterion (`↔` for `ζ` and across the `S75` tower)
+### Stage W — Weil's Positivity Criterion (`↔` for `ζ` and across the `S75` tower) — **DONE (10 Dec 2026, STRUCTURES 1.234)**
 *Directly builds on our own `S75` explicit-formula proofs.*
 
-- **W1 (Bridge `S75` to real-space Barner–Weil functional):**
-  - Match `-(zetaArchSide f)` (from `ArchFourier.lean`) to `weilArchimedean f` and `primeSide` to
-    `∑' p, weilNonArchimedean p f` for real `f = g ⋆ g*` with `IsTestFunction g` (killing
-    `zetaPoleSide`).
-- **W2 (Converse `Weil positivity → RH` for `ζ`):**
-  - Using `zetaExplicitFormula`, suppose `ξ` has an off-line zero `ρ₀` (`Re ρ₀ > 1/2`). Construct a
-    real smooth compactly supported test function `g` with `ĝ(0) = ĝ(1) = 0` such that
-    `zeroSide ξ (g ⋆ g*) < 0` (Weil 1952 / Bombieri 2000; note `g` is real, so `(g ⋆ g*)^(ρ) = ĝ(ρ) ĝ(1 - ρ)`).
-  - Combine with `weil_positivity_of_riemannHypothesis` for the unconditional `↔`.
-- **W3 (Generic converse `Weil positivity → GRH` for `ExplicitFormulaFor`):**
-  - Factor the converse argument W2 cleanly over `ExplicitFormulaFor ξ pole arch a b` (taking care
-    of the non-self-dual case where `u` is complex-valued, `ũ(x) = conj u(-x)`, and
-    `(u ⋆ ũ)^(ρ) = û(ρ) conj û(1 - conj ρ)`).
-  - Instantiate across **all** `S75` families: Dedekind `ζ_K`, primitive Dirichlet `L(s, χ)`,
-    ideal & ramified ray class `L(s, ψ)`, and cusp-form `L`-functions (`IsCuspCompletion`).
+- **Pre-work audit (passed):** Verified all six `S75` explicit formulas (`zetaExplicitFormula`,
+  `dedekindExplicitFormula`, `dirichletExplicitFormula`, `heckeClassExplicitFormula`,
+  `IsRayCompletion.explicitFormula`, `IsCuspCompletion.explicitFormula`) depend only on
+  `[propext, Classical.choice, Quot.sound]`, with RH/ERH/GRH never assumed anywhere in the chain.
+- **W1 (Bridge `S75` to real-space Barner–Weil functional) — DONE (`TauTrack/S75/WeilEquivalence.lean`):**
+  - `barnerArchimedean_eq_neg_zetaArchSide` matches `−zetaArchSide u` to
+    `(log(4π) + γ) u(0) + ∫_0^∞ (e^{t/2}(u(t) + u(−t)) − 2 u(0)) / (e^t − e^{−t}) dt` for all
+    `u ∈ C²_c(ℝ, ℂ)` via dominated convergence on `hasSum_zetaArchSide` and FTC on `2 / (e^t + 1)`.
+  - `tsum_barnerNonArchimedean_eq_primeSide` regroups `primeSide Λ Λ u` into prime powers
+    `Σ_p Σ_{k ≥ 1} (log p) p^{−k/2} (u(k log p) + u(−k log p))`.
+  - `riemannHypothesis_iff_barnerWeilPositivity` and pure real `riemannHypothesis_iff_barnerWeilPositivity_real`.
+- **W2 & W3 (Generic converse `Weil positivity → RH/GRH` and full S75 equivalence tower) — DONE (`TauTrack/S75/WeilConverse.lean`, `WeilEquivalence.lean`):**
+  - Uniform 4-step Laplace-transform + polarization proof (`eq_zero_of_bounded_zeroExpSum`,
+    `re_eq_half_of_explicitFormula_weil_positivity`, `forall_re_eq_half_iff_explicitFormula_weil_positivity`,
+    `re_eq_half_of_orderLE_real_pole_zero_nonneg`), handling both complex `C²_c(ℝ, ℂ)` (no zero symmetry needed)
+    and real pole-annihilated `C^∞_c(ℝ, ℝ)` (`ĝ(0) = ĝ(1) = 0`, via `weilLapReal`).
+  - Instantiated unconditionally across **all** `S75` families:
+    - Riemann `ζ`: `riemannHypothesis_iff_weilPositivity`, `riemannHypothesis_iff_weilPositivity_real_pole_zero`,
+      `riemannHypothesis_iff_barnerWeilPositivity{_real}`;
+    - Dedekind `ζ_K` (all number fields `K`): `dedekindERH_iff_weilPositivity`,
+      `dedekindERH_iff_weilPositivity_real_pole_zero`;
+    - Primitive Dirichlet `L(s, χ)` (`χ ≠ 1`, real or complex) & global `TauCeti.GRH`:
+      `dirichletGRH_iff_weilPositivity`, `grh_iff_weilPositivity`;
+    - Ideal class & ramified primitive ray class `L(s, ψ)`: `heckeClassGRH_iff_weilPositivity`,
+      `IsRayCompletion.heckeGRH_iff_weilPositivity`, `rayClassGRH_iff_weilPositivity`;
+    - Automorphic cusp-form `L`-functions: `IsCuspCompletion.grh_iff_weilPositivity`,
+      `IsCuspCompletion.grh_iff_weilPositivity_real`.
+  - Verified: `lake build TauTrack.S75.WeilConverse TauTrack.S75.WeilEquivalence` (0 errors, 0 warnings),
+    all 57 public declarations audited via `#print axioms` (`[propext, Classical.choice, Quot.sound]` only),
+    0 forbidden tokens, 0 lines > 100 chars, pure Lean 4.37 `module` system.
 
 ### Stage BN — Beurling–Nyman (Deferred / Optional)
 - Low overlap with current `S75` / `TauCeti` infrastructure (`L²(0, 1)` Mellin / Hardy-space
@@ -105,11 +120,10 @@ both the `ζ` equivalences **and** the substantive generalizations where our fra
 
 ## 4. Suggested Workflow & Milestones (PRs against `main`)
 
-1. **PR 1 (S80-L):** `TauTrack/S75/LiCriterion.lean` (and `LiCriterionGRH.lean`) — Stages L1–L2
-   (+ L4 abstract GRH form). High payoff, self-contained, immediately Palomar-ready (especially the
-   multiplicity-weighted + GRH forms).
-2. **PR 2 (S80-L3):** `TauTrack/S75/LiDerivative.lean` — Stage L3 (`ξ'/ξ` Taylor formula via
+1. **PR 1 (S80-W) — DONE (10 Dec 2026, `s80/weil-equivalence`):** `TauTrack/S75/WeilConverse.lean` +
+   `WeilEquivalence.lean` — Stages W1–W3 (full `RH ↔ Weil positivity` for `ζ` including real-space Barner–Weil,
+   and `ERH/GRH ↔ Weil positivity` for Dedekind, Dirichlet / global `GRH`, ray-class, and cusp-form `L`-functions).
+2. **PR 2 (S80-L) — NEXT:** `TauTrack/S75/LiCriterion.lean` (and `LiCriterionGRH.lean`) — Stages L1–L2
+   (+ L4 abstract GRH form).
+3. **PR 3 (S80-L3):** `TauTrack/S75/LiDerivative.lean` — Stage L3 (`ξ'/ξ` Taylor formula via
    `zetaEntireCompletion_hadamard`).
-3. **PR 3 (S80-W):** `TauTrack/S75/WeilConverse.lean` + `WeilEquivalence.lean` — Stages W1–W3
-   (full `RH ↔ Weil positivity` for `ζ` and `GRH ↔ Weil positivity` for Dedekind, Dirichlet,
-   ray-class, and cusp-form `L`-functions).
