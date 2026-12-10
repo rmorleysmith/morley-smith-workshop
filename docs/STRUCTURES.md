@@ -8035,3 +8035,37 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   (1991), §§2–3.
 - **Open.** H2 (Heegner points on `X₀(N)` over `K[n]`) and the 11a1 instantiation.
 - **Could parallel.** Ring class towers for any imaginary quadratic field and arbitrary odd prime `p` (including `p = 3`).
+
+### 1.229 Generic Shimura–Shintani lift unfolding for `KDatum` and the `(0, n)`-terms at `D = −3` (10 Dec 2026)
+
+- **Status.** Lean, standard axioms only (`[propext, Classical.choice, Quot.sound]`; all 23 public declarations in
+  `TauTrack/ShimuraKohnen/LiftUnfoldD.lean` and all 35 public declarations in `TauTrack/ShimuraKohnen/LiftZeroM3.lean`
+  checked with `#print axioms`; 0 warnings, 0 forbidden tokens, ≤ 100 chars/line).
+  - Files: `TauTrack/ShimuraKohnen/LiftUnfoldD.lean`, `TauTrack/ShimuraKohnen/LiftZeroM3.lean`.
+  - Main names:
+    - Generic unfolding (`LiftUnfoldD.lean`): `KDatum.what_T`, `KDatum.twTermD_T`, `KDatum.twKerTerm`,
+      **`KDatum.hasSum_twKerVD`**, `KDatum.twKerTerm_S`, `KDatum.twKerTerm_T`, `KDatum.termDensity`,
+      **`KDatum.termDensity_smul`**, `KDatum.unfoldG`, `KDatum.unfoldG_periodic`,
+      **`KDatum.liftDensity_eq_tsum_unfoldG`**, **`KDatum.shkLift_eq_strip`**.
+    - `(0, n)`-terms at `D = −3` (`LiftZeroM3.lean`): `TwistDatum.twTermD_zero_n`,
+      `MinusThree.whatV_zero`, `MinusThree.what_zero`, `MinusThree.twTermM3_zero_n`,
+      `MinusThree.tjF3`, **`MinusThree.iteratedDeriv_tjF3`**, **`MinusThree.norm_tjF3_le`**,
+      **`MinusThree.hasSum_iteratedDeriv_tjF3`**, **`MinusThree.norm_iteratedDeriv_tjF3_le`**,
+      `MinusThree.hMuOf`, **`MinusThree.hasSum_termDensity_zero_n`**.
+  - No named inputs.
+- **Statement.**
+  - *Generic unfolding (`KDatum`).* For any `KDatum` with twist `t = |D|`, the `s^λ` kernel splits into lattice terms
+    `twKerTerm` with prefactor `y / √t` and termwise `SL₂(ℤ)`-equivariance `termDensity_smul`. Grouping nonzero
+    `(m, n) ∈ ℤ² \ {(0, 0)}` into `Γ_∞ \ SL₂(ℤ)`-orbits gives `liftDensity = ∑_{[γ]} unfoldG(γτ)` with factor `2y / √t`,
+    and under strip integrability `KDatum.shkLift H z = (2y / √t) ∫_{strip} unfoldG H z τ dμ(τ)`.
+  - *`(0, n)`-terms at `D = −3`.* The `D = −3` Gauss table evaluates `Ŵ_μ(0, b, n) = [b ≡ 3μ (mod 6)] · χ₋₃(n) · i√3`,
+    so both plus-space components `h₀` (even `J`) and `h₁` (odd `J`) survive in `twTermM3_zero_n`. Differentiating
+    `tjF3` `λ` times at `s = 0` yields
+    `∂_s^λ T_J|₀ = i√3 · χ₋₃(n) · e(Jxn) · e(3J²τ/4) · (√3/2)^λ · dKer λ y (yn/√3) (√3 J/2) v`,
+    with Cauchy bound `‖∂_s^λ T_J|₀‖ ≤ λ! (12/(πy²))^λ √3 e^{−πy²n²/(4v)} e^{πy²/(48v)} e^{−3πJ²v/4}` on `n ≥ 1`, and
+    `kdM3.termDensity H z τ (0, n) = ∑_{J : ℤ} h_{J mod 2}(τ) · conj(∂_s^λ T_J|₀) · v^{λ + 1/2}`.
+- **Not in Lean.** The `(n, J)` strip domination, `u`-integral picking `c(3J²)`, `v`-integral via `vKer_neg`, match with
+  `shimuraLift (λ + 1) c 3`, level-9 adjoint `Φ*_{-3}`, and closing Kohnen–Zagier at `D = −3`.
+- **Classical link.** Borcherds (1998) unfolding on `A₁ ⊕ U` twisted by `χ₋₃`; Kohnen (1985), §2.
+- **Open.** `LiftFourierM3`, `LiftCuspM3`, level-9 adjoint, and closing Kohnen–Zagier at `D = −3`.
+- **Could parallel.** Any odd fundamental discriminant `D < 0` using `LiftUnfoldD` plus its `(0, n)` Gauss table.
