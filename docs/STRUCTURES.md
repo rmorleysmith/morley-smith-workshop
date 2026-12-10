@@ -8069,3 +8069,37 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Borcherds (1998) unfolding on `A₁ ⊕ U` twisted by `χ₋₃`; Kohnen (1985), §2.
 - **Open.** `LiftFourierM3`, `LiftCuspM3`, level-9 adjoint, and closing Kohnen–Zagier at `D = −3`.
 - **Could parallel.** Any odd fundamental discriminant `D < 0` using `LiftUnfoldD` plus its `(0, n)` Gauss table.
+
+### 1.230 The `D = −3` Shimura–Shintani lift is Shimura's lift at `t = 3`, and `Φ_{-3}(φ_{10,1}) = 1024√3·ΔE₆` (10 Dec 2026)
+
+- **Status.** Lean, standard axioms only (`[propext, Classical.choice, Quot.sound]`; all 28 public declarations in
+  `TauTrack/ShimuraKohnen/LiftFourierM3.lean` and all 34 public declarations in `TauTrack/ShimuraKohnen/LiftCuspM3.lean`
+  checked with `#print axioms`; 0 warnings, 0 forbidden tokens, ≤ 100 chars/line).
+  - Files: `TauTrack/ShimuraKohnen/LiftFourierM3.lean`, `TauTrack/ShimuraKohnen/LiftCuspM3.lean`.
+  - Main names:
+    - Fourier & strip integrals (`LiftFourierM3.lean`): `exists_norm_hMu1_le`, `exists_norm_hMu_sum_le`,
+      `tTM3`, `majTM3`, `hasSum_tTM3`, `exists_majorantM3_le`, **`tsum_lintegral_tTM3_ne_top`**,
+      `measurable_unfoldG_M3`, `lintegral_strip_unfoldG_M3_ne_top`, **`shkLiftM3_eq_strip`**,
+      `hMu1_eq_cexp_mul_qser`, `integral_Ico_hMu1_mul`, **`integral_Ico_hMuOf_mul`**,
+      `integral_Ico_tTM3`, **`integral_strip_tTM3`**.
+    - Cusp form & witness (`LiftCuspM3.lean`): `leg3_mul`, `kronDisc_neg_three`, **`twistAF_three`**,
+      `hasSum_integral_strip_tTM3`, `integral_strip_tTM3_of_nonneg`, `liftCM3`, `liftCM3_nine`,
+      `vKer_neg_m3`, `prefactor_mul_integral_strip_tTM3_neg`, **`hasSum_shkLiftM3`**, `liftCoeffM3`,
+      `shimuraLift_three_apply`, `shkLiftM3_eq_qser`, **`shkCuspM3`**, `liftCoeffM3_eq_hecke`,
+      **`shkCuspM3_hTen_apply`**, **`shkLiftM3_hTen_apply`**.
+  - No named inputs.
+- **Statement.**
+  - *Domination & unconditional unfolding.* The majorant `majTM3` (with `|h₀| + |h₁|`) simultaneously proves
+    `measurable_unfoldG_M3` and `lintegral_strip_unfoldG_M3_ne_top` (skipping a separate `LiftDominateM3`), giving
+    `kdM3.shkLift H z = (2y / √3) ∫_{strip} kdM3.unfoldG H z dμ` unconditionally.
+  - *Both-parity `u`-integral and `v`-integral.* Orthogonality on `[0, 1)` picks `c(3J²)` for both even `J` (from `h₀`)
+    and odd `J` (from `h₁(τ) = e(3τ/4) Σ c(4m+3)q^m`, where the `e(3x/4)` phase cancels `e(−3J²x/4)`). Evaluating
+    `VIntegral.vKer` at `w₀ = yn/√3`, `j = √3J/2` kills `J ≥ 0` and gives
+    `Φ_{-3}(z) = C_λ^{(−3)} Σ_{n, J ≥ 1} χ₋₃(n) n^{λ−1} c(3J²) e(Jnz)` with `C_λ^{(−3)} = −2√3 i (2i)^λ`.
+  - *Cuspidality and `φ_{10,1}` witness.* `shkCuspM3 H` is a weight-`2λ` cusp form for `SL(2, ℤ)` with coefficients
+    `C_λ^{(−3)} · shimuraLift (λ + 1) H.coeff 3`. At `λ = 9`, `C₉^{(−3)} = 1024√3` and `c(3) = 1` give
+    **`Φ_{-3}(phiTenPlus) = 1024√3 · ΔE₆`**.
+- **Not in Lean.** Level-9 adjoint `Φ*_{-3}` (Phase D) and closing Kohnen–Zagier at `D = −3` with `P₃` (Phase E).
+- **Classical link.** Kohnen (1985), §2; Shintani (1975); Niwa (1975).
+- **Open.** Level-9 adjoint `Φ*_{-3}` and closing Kohnen–Zagier at `D = −3`.
+- **Could parallel.** Any odd fundamental discriminant `D < 0`.

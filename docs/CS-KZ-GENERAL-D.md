@@ -121,10 +121,15 @@ genus-character Gauss sum on `L/tL` in any of them.
     `w₀ = yn/√3`, `J' = √3 J/2`, `norm_tjF3_le`, Cauchy bound `norm_iteratedDeriv_tjF3_le` on `|s| = πy²/12`,
     `hasSum_iteratedDeriv_tjF3`, `hMuOf`, and `hasSum_termDensity_zero_n`.
 
+- `D = −3` Shimura–Shintani lift (STRUCTURES 1.230):
+  - `ShimuraKohnen/LiftFourierM3.lean`: `|h₀| + |h₁|` majorant `majTM3`, `tsum_lintegral_tTM3_ne_top`,
+    unconditional unfolding `shkLiftM3_eq_strip`, both-parity `u`-integral `integral_Ico_hMuOf_mul` picking
+    `c(3J²)`, and strip integral `integral_strip_tTM3` landing in `VIntegral.vKer`.
+  - `ShimuraKohnen/LiftCuspM3.lean`: `kronDisc_neg_three`, `twistAF_three`, `vKer_neg_m3`, `hasSum_shkLiftM3`
+    with `liftCM3 lam = −2√3 i (2i)^λ`, `shkCuspM3 : CuspForm 𝒮ℒ (2λ)`, and **`shkLiftM3_hTen_apply`**:
+    `Φ_{-3}(phiTenPlus) = 1024√3 · ΔE₆`.
+
 **Next steps.**
-1. Port the `(n, J)`-family (`LiftFourierM3.lean`): majorant `|h₀| + |h₁|` directly gives measurability and
-   `∫|G_z| < ∞` (skipping a separate `LiftDominateM3`); `u`-integral picks `c(3J²)` for both parities of `J`;
-   `v`-integral evaluates `vKer_neg` at `w₀ = yn/√3`, `J' = √3 J/2` (giving `e^{−2πJny}`).
-2. `LiftCuspM3.lean`: match with `shimuraLift (λ + 1) c 3` and prove `Φ_{-3}(phiTenPlus) = C_{-3} c(3) ΔE₆`.
-3. Level-9 adjoint `Φ*_{-3}` (Phase D).
-4. Close Kohnen–Zagier at `D = −3` with `P₃` (1.214, Phase E).
+1. Level-9 adjoint `Φ*_{-3}` (Phase D): adjointness, `u`-integral picking `Δ = 9`, orbits `[0, 3, c]`,
+   Birch at `D = −3`, ray integral for `ΔE₆ ⊗ χ₋₃` at level 9, decay at `i∞`.
+2. Close Kohnen–Zagier at `D = −3` with `P₃` (1.214, Phase E).
