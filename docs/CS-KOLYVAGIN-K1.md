@@ -506,10 +506,28 @@ Layer B builds such a family from a Heegner system.
   - `HeegnerConj` packaging (S4), `conjA`, `conjA_smul`, `conjA_y`, `t_mem_nsmulRange`;
   - `conjA_derivative_sub_mem`, `conjA_derivativePoint_sub_mem`;
   - **`HeegnerConj.galoisConj_kappa`**: `τκ_s = ε(−1)^{|s|}κ_s`, standard axioms only.
+- `HeegnerLocal.lean` (**B6 complete**, STRUCTURES 1.227):
+  - Split places (`pointRes_toPointH1_descentClass_eq_zero_of_split`, covering `v ∣ p` under (h1));
+  - Complex infinite places (`pointRes_toPointH1_descentClass_eq_zero_of_subsingleton`);
+  - Good unramified places away from `p` (`torsionRes_descentClass_mem_unramified`,
+    `pointRes_toPointH1_descentClass_eq_zero_of_unramified`);
+  - Bad places away from `p` with `E(K_v)[p] = 0` (`natCard_H1_torsionCoeff_of_not_dvd`,
+    `subsingleton_H1_torsionCoeff_of_eq_zero`, `pointRes_toPointH1_eq_zero_of_localTorsion_eq_zero`);
+  - **`HeegnerSystem.isSelmerAway_kappa`** and unconditional **`HeegnerSystem.kappa_empty_mem_selmerSpace`**.
+- `FiniteSingular.lean` + `HeegnerSingular.lean` (**B7 & full Layer A + Layer B assembly complete**, STRUCTURES 1.227):
+  - Finite abelian group & quadratic finite-field core (`range_nsmul_eq_ker_nsmul_of_card_eq_mul`,
+    `exists_nsmul_eq_of_involution`, `quadFrob`, `natCard_ker_quadFrob_sub_id`, `natCard_ker_quadFrob_add_id`,
+    `natCard_torsion_quadFrob_le`, `exists_nsmul_eq_of_quadFrob_combo`);
+  - Local lifting & inertia reduction (`kummerMap_eq_zero_of_reductionHom_mem_nsmul`,
+    `DescentDatum.reductionHom_Q_eq_zero_of_mem_unramified`);
+  - Exact formula `HeegnerSystem.Q_eq_of_res_eq_sigma`, split Kummer equality, and Kolyvagin place Frobenius
+    (`KolyvaginPlace.exists_torsion_quadFrob_ne`);
+  - **`HeegnerSystem.locAt_not_mem_unramifiedAt`** (B7 / (A4)), **`HeegnerSystem.isKolyvaginFamily`**, and
+    **`HeegnerSystem.selmerSpace_eq_span`** (`Sel_p(E/K) = 𝔽_p · κ_∅`).
 
 **Not started.**
-- B6, the local conditions (`IsSelmerAway`), with (h3) explicit at `v | N`.
-- B7, the singular parts and assembly into `IsKolyvaginFamily`.
-- B1 (`RingClassTower`): list TauCeti first (grep, with full listings).
+- B1 (`RingClassTower.lean`): ring class tower `K[s] = ringClassField (intAddMulOrder K s)` from TauCeti's
+  `ringClassArtinEquiv` and `residueUnitsToPic`.
+- H2: Heegner points `y_n ∈ E(K[n])` on `X₀(N)` satisfying (S1)–(S5), then instantiation for 11a1.
 
-**Next step.** Build B6 (`HeegnerLocal.lean`), then B7 (`HeegnerSingular.lean`).
+**Next step.** Build B1 (`RingClassTower.lean`).

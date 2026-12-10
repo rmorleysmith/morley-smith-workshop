@@ -7931,3 +7931,57 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Open.** B6, B7, then B1 and the 11a1 instance.
 - **Could parallel.** Any anticyclotomic Euler system with a dihedral involution (e.g. Heegner points on Shimura curves
   or Gross–Kudla–Schoen diagonal cycles).
+
+### 1.227 Kolyvagin's Layer B, steps B6–B7 and full Layer A + B assembly: local Selmer conditions, finite–singular relation (A4), and `Sel_p(E/K) = 𝔽_p · κ_∅` from a Heegner system (10 Dec 2026)
+
+- **Status.** Lean, standard axioms only (`[propext, Classical.choice, Quot.sound]`; all 37 public declarations across
+  the three new files checked with `#print axioms`; 0 warnings, 0 forbidden tokens, ≤ 100 chars/line).
+  - Files: `TauTrack/Kolyvagin/{HeegnerLocal, FiniteSingular, HeegnerSingular}.lean`.
+  - Main names:
+    - B6 (`HeegnerLocal.lean`, 13 declarations): `DescentDatum.pointRes_classQ_eq_zero`,
+      `pointRes_toPointH1_descentClass_eq_zero_of_split`,
+      `pointRes_toPointH1_descentClass_eq_zero_of_subsingleton`,
+      `DescentDatum.torsionRes_descentClass_mem_unramified`,
+      `DescentDatum.pointRes_toPointH1_descentClass_eq_zero_of_unramified`,
+      `natCard_H2_torsionCoeff`, `natCard_H1_torsionCoeff_of_not_dvd`,
+      `subsingleton_H1_torsionCoeff_of_eq_zero`, `pointRes_toPointH1_eq_zero_of_localTorsion_eq_zero`,
+      `DescentDatum.isSelmerAway`, **`HeegnerSystem.isSelmerAway_kappa`**,
+      **`HeegnerSystem.kappa_empty_mem_selmerSpace`**.
+    - B7 core (`FiniteSingular.lean`, 15 declarations): `natCard_ker_nsmul_le_of_coprime`,
+      `natCard_ker_nsmul_pow_mul_le`, `range_nsmul_eq_ker_nsmul_of_card_eq_mul`,
+      **`exists_nsmul_eq_of_involution`**, `quadFrob`, `quadFrob_quadFrob`,
+      `mem_range_algebraMap_of_pow_card_eq`, `natCard_fixedPoints_quadFrob`,
+      `natCard_ker_quadFrob_sub_id`, `natCard_ker_quadFrob_add_id`,
+      `natCard_torsion_quadFrob_le`, **`exists_nsmul_eq_of_quadFrob_combo`**,
+      `exists_nsmul_eq_of_reductionHom_mem_nsmul`, `kummerMap_eq_zero_of_reductionHom_mem_nsmul`,
+      **`DescentDatum.reductionHom_Q_eq_zero_of_mem_unramified`**.
+    - B7 + Assembly (`HeegnerSingular.lean`, 9 declarations): `HeegnerSystem.partialDerivativePoint`,
+      `HeegnerSystem.incl_sum_derivative_eq_derivativePoint`, **`HeegnerSystem.Q_eq_of_res_eq_sigma`**,
+      `DescentDatum.torsionRes_descentClass_eq_kummerMap_of_split`,
+      `integralModel_map_residue_eq_baseChange`, **`KolyvaginPlace.exists_torsion_quadFrob_ne`**,
+      **`HeegnerSystem.locAt_not_mem_unramifiedAt`**, **`HeegnerSystem.isKolyvaginFamily`**,
+      **`HeegnerSystem.selmerSpace_eq_span`**.
+  - No named inputs.
+- **Statement.**
+  - *B6 (local Selmer conditions).* A descent class `κ_s` lies in `IsSelmerAway (W⁄K) p S` when every finite place
+    `v ∉ S` is either split in `K[s]` (covering `v ∣ p` under (h1)), good unramified away from `p` (inertia fixes
+    `p`-th parts, so `torsionRes κ_s ∈ H¹_ur = im(kummerMap)`), or bad away from `p` with `E(K_v)[p] = 0` ((h3),
+    giving `#H¹(K_v, E[p]) = #E(K_v)[p]² = 1` by Tate local Euler characteristic and Weil self-duality). Unconditionally,
+    `κ_∅ ∈ Sel_p(E/K)`.
+  - *B7 (finite–singular relation (A4)).* For `q ∈ s` and an inertia lift `g_q` of `σ_q` at a Kolyvagin place `ℓ` of
+    good reduction, `Q_s(g_q) = (m_q/p) • D' y_s − (a_q/p) • P_{s\q}` on the nose. If `κ_s` were unramified at `w`,
+    then `Q_s(g_q)` reduces to `0` over a finite local extension `F/K_w` where `D' y_s` is defined, so by the
+    Frobenius congruence (S3) and descent along `𝓀[K_w] ↪ 𝓀[F]`, `m' • Fr(red P_{s\q}) − a' • red P_{s\q} = 0` on the
+    reduced curve `C(𝓀[K_w])`. Since `Fr² = 1`, `#C(𝓀[K_w])^{Fr=±1} = q + 1 ∓ a_q = p(m' ∓ a')`, and `Fr` is neither
+    `+1` nor `−1` on `C(𝓀[K_w])[p]` (because `I_w` and `frobSq` fix `E[p]` and generate `G_{K_w}` topologically while
+    `frobLift k_v` restricts to the `q`-power Frobenius on `𝓀[K_w]`), elementary finite-abelian-group counting forces
+    `red P_{s\q} ∈ p C(𝓀[K_w])`, hence `P_{s\q} ∈ p E(K_w)` by Henselian lifting, hence `locAt ℓ κ_{s\q} = 0`.
+  - *Full Layer A + Layer B assembly.* **`HeegnerSystem.selmerSpace_eq_span`**: under the hypotheses of Theorem B
+    (`SelmerSystem.lean`) and a Heegner system satisfying B5–B8 (`HeegnerConj`, `IsSelmerAway`, finite–singular (A4),
+    and `y_K ∉ p E(K)`), **`selmerSpace (W⁄K) p = Submodule.span (ZMod p) {H.kappa hA hm ∅}`**.
+- **Not in Lean.** B1 (`RingClassTower.lean`: ring class fields `K[s]`, `Gal(K[nℓ]/K[n])` cyclic of order `ℓ + 1`,
+  splitting and total ramification at `λ`); H2 (Heegner points `y_n ∈ E(K[n])` on `X₀(N)` satisfying (S1)–(S5)); the
+  11a1 instantiation with lane A's (h5) (1.217).
+- **Classical link.** Kolyvagin (1990); Gross, *Kolyvagin's work on modular elliptic curves* (1991), §§3–6, 10.
+- **Open.** B1 (`RingClassTower.lean`), then H2 and the 11a1 instance.
+- **Could parallel.** Cyclotomic / Stark–Heegner Euler systems plugging into the same Layer A + Layer B machine.
