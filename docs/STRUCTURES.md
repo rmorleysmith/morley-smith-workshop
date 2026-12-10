@@ -8198,6 +8198,59 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Exact root numbers of other Grössencharaktere over cyclotomic fields via explicit `y₀` with
   `y₀ 𝔣 𝔡 = 1` and block-decided Gauss sums in `ℤ[ω_m]`.
 
+### 1.233 Uniform Weil-representation intertwining and `KDatum` for EVERY negative fundamental discriminant `D < 0` (10 Dec 2026)
+
+- **Status.** Lean, standard axioms only (`[propext, Classical.choice, Quot.sound]`; all 132 public declarations across
+  `TauTrack/ShimuraKohnen/GaussSign.lean` (27), `TauTrack/ShimuraKohnen/TwistLocal.lean` (58), and
+  `TauTrack/ShimuraKohnen/TwistAllD.lean` (47) checked with `#print axioms`; 0 warnings, 0 forbidden tokens,
+  ≤ 100 chars/line).
+  - Files: `TauTrack/ShimuraKohnen/GaussSign.lean`, `TauTrack/ShimuraKohnen/TwistLocal.lean`,
+    `TauTrack/ShimuraKohnen/TwistAllD.lean`.
+  - Main names:
+    - Quadratic Gauss sum sign & reciprocity product (`GaussSign.lean`): `eRat`, `sum_eRat_zmod`,
+      `sum_eRat_sq_odd`, **`quadGaussP_eq`**, `quadGaussP_shift`, `sum_eRat_quad_prime`,
+      `oddConjSign`, `conj_quadGaussP_eq`, **`prod_odd_gauss_reciprocity`**.
+    - Local Weil-representation intertwining (`TwistLocal.lean`): `chiFormP`, `whatP`,
+      **`whatP_fourier`** (every odd prime `p`), `chiForm2`, `what2`, `evenSign`, `what2_fourier_one`,
+      `checkM4_all`, `check8_{pos,neg}_*`, **`what2_fourier`** (all four 2-adic cases `D₂ ∈ {1, −4, 8, −8}`).
+    - Uniform global datum & immediate lifts/adjoints (`TwistAllD.lean`): `eRat_mul_prod_primes`,
+      `sum_fin_prod_eq_prod_sum`, `sum_fin_mul_prod`, `NegFundData`, `negFundData`,
+      **`NegFundData.binaryFormGenusChar_eq_prod_chiForm`**, `NegFundData.toTwistDatum`,
+      **`NegFundData.what_eq_prod`**, `sign_cancel`, **`NegFundData.sIdentity_toTwistDatum`**,
+      `NegFundData.toKDatum`, **`kdD`**, `shkLiftAllD`, `adjPairAllD`, **`lift_adjoint_allD`**.
+  - No named inputs.
+- **Statement.**
+  - *Exact odd-prime Gauss sums and squarefree reciprocity (`GaussSign.lean`).* From
+    `TauTrack.Braiding.rankOneModule_gaussSum_eq` (`∑_{μ mod 2n} e(μ²/4n) = (1 + i)√n`), splitting
+    `ZMod (2n) ≃ ZMod n × ZMod 2` yields `∑_{x mod p} (x/p) e(x/p) = (if p % 4 = 1 then 1 else i)√p`
+    for every odd prime `p` (`quadGaussP_eq`), the complete quadratic sum `sum_eRat_quad_prime`, and by
+    quadratic reciprocity the squarefree product
+    `∏_{p ∈ S} ((m/p) / p) · conj(g_p) = oddConjSign m · √m` (`prod_odd_gauss_reciprocity`, `m = ∏_{p ∈ S} p`).
+  - *Local Weil-representation intertwining (`TwistLocal.lean`).* At every odd prime `p` with `p ∤ u`,
+    `∑_{k mod p} e(uρk/p) Ŵ_p^{(u)}(a, 2k, d) = (u/p) · oddConjSign p · √p · Ŵ_p^{(u)}(−d, ρ, a)`
+    (`whatP_fourier`, all four divisibility cases on `(a, d)`). At `2`, for all four valid 2-adic pairs
+    `(D₂, v₂) ∈ {(1, ≡3 mod 4), (−4, ≡1 mod 4), (8, ≡3 mod 4), (−8, ≡1 mod 4)}`,
+    `∑_{ν mod 2t₂} e(v₂ρν/2t₂)(Ŵ₂(0) + (1 − 2μ)Ŵ₂(1))(a, ν, d) = evenSign D₂ v₂ · 2√t₂ · Ŵ₂(μ, −d, ρ, a)`
+    (`what2_fourier`, parity sum for `D₂ = 1`, half-periodicity + `ℤ[ζ₈]` kernel `decide` for `D₂ ∈ {−4, 8, −8}`).
+  - *Uniform `KDatum` for EVERY negative fundamental discriminant `D < 0` (`TwistAllD.lean`).* Factoring
+    `D = D₂ · ∏_{p ∈ S} p*` via TauCeti's `Int.IsFundamentalDiscr.exists_finset_primeDiscriminant` with
+    `(D₂, t_odd mod 4) ∈ {(1, 3), (−4, 1), (8, 3), (−8, 1)}`, evaluating TauCeti's `binaryFormGenusChar`
+    prime by prime (`binaryFormGenusChar_eq_prod_chiForm`), factoring `Ŵ_μ(a, b, d)` by CRT (`what_eq_prod`),
+    and gluing `what2_fourier` with `∏_{p ∈ S} whatP_fourier` via `prod_odd_gauss_reciprocity` and four-case
+    root-number sign cancellation (`sign_cancel`) proves `TwistDatum.SIdentity` uniformly for every fundamental
+    `D < 0` (`sIdentity_toTwistDatum`). Together with `SL₂(ℤ)`-invariance (`binaryFormGenusChar_smul`),
+    oddness (`binaryFormGenusChar_neg`), and character orthogonality at `a = 0`, this constructs
+    **`kdD D hD hDneg : KDatum`** for every fundamental `D < 0` — immediately giving the twisted Siegel theta
+    `S`/`T`-laws, the Shimura–Shintani lift `shkLiftAllD`, its unfolding (`LiftUnfoldD`), adjointness
+    `lift_adjoint_allD`, cusp decay, and `adjPairAllD : PlusPair` (`AdjointD`) uniformly for all fundamental `D < 0`.
+- **Not in Lean.** Uniform `(0, n)`-term lift Fourier expansion (`Φ_D(h) = C_D c(|D|) ΔE₆`), uniform
+  level-`D²` adjoint unfolding (`b_{|D|} ∝ L(ΔE₆ ⊗ χ_D, 9)`), and the closing uniform Kohnen–Zagier theorem
+  for all fundamental `D < 0`.
+- **Classical link.** Bruinier–Ono, *Adv. Math.* 246 (2013), Prop. 3.2 (twisted Siegel theta intertwining);
+  Gross–Kohnen–Zagier, *Math. Ann.* 278 (1987), §I.2; Kohnen, *Math. Ann.* 271 (1985), §1.
+- **Open.** Uniform `LiftFourierAllD`, `AdjointAllD`, and `KohnenZagierAllD` for all fundamental `D < 0` (Phase C–E).
+- **Could parallel.** Any weight `2λ` (`λ` odd) and any eigenform in `S⁺_{λ+1/2}`.
+
 ### 1.234 Weil positivity equivalences across the S75 explicit-formula tower (`WeilConverse`, `WeilEquivalence`; S80 stages W1–W3)
 - **Status.** Lean, standard axioms only (`[propext, Classical.choice, Quot.sound]`; all 57 public declarations across
   `TauTrack/S75/WeilConverse.lean` (29) and `TauTrack/S75/WeilEquivalence.lean` (28) checked with `#print axioms`;
