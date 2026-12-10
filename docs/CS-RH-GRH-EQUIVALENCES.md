@@ -56,27 +56,32 @@ both the `ζ` equivalences **and** the substantive generalizations where our fra
 
 ## 3. Staged Plan
 
-### Stage L — Li's Criterion (Multiplicity-Weighted, Distinct-Zero, and GRH)
-*Shortest path to a complete, high-impact `↔` equivalence.*
+### Stage L — Li's Criterion (Multiplicity-Weighted, Distinct-Zero, Derivative Formula, and GRH) — **DONE (10 Dec 2026, STRUCTURES 1.235)**
+*Complete across all five `S75` families (`TauTrack/S75/LiCriterion.lean`, `LiDerivative.lean`, `LiEquivalence.lean`).*
 
-- **L1 (Zero infinitude / unboundedness):** Prove `ζ` has infinitely many nontrivial zeros (with
-  unbounded `|Im ρ|`), e.g. from `zetaEntireCompletion_hadamard` + Stirling growth of `Γ(s/2)` or
-  from `zetaExplicitFormula`.
-- **L2 (Bombieri–Lagarias / Li `↔` for `ζ`):**
-  - Prove summability of `2 Re(1 - (1 - 1/ρ)^n)` (both distinct-zero and `zetaZeroMult`-weighted)
-    from `summable_zetaZeroMult_div_one_add_norm_sq`.
-  - Forward (`RH → ∀ n > 0, 0 < λ_n`): `|1 - 1/ρ| = 1` on `Re ρ = 1/2`, nonnegativity termwise,
-    strict positivity from L1 (`0 < arg(1 - 1/ρ) < π/n` for large `|Im ρ|`).
-  - Converse (`(∀ n > 0, 0 < λ_n) → RH`): take the finite nonempty set `S` maximizing
-    `R = |1 - 1/ρ| > 1`, apply Mathlib's Dirichlet simultaneous approximation to align `arg(w_ρ^n)`
-    for `ρ ∈ S`, dominate the remaining zeros by `O((R')^n) + O(n²)` to get `λ_n < 0`.
-- **L3 (Classical Li derivative formula):** Connect the `zetaZeroMult`-weighted `λ_n` to
-  `(1 / (n - 1)!) (d/ds)^n [s^{n-1} log ξ(s)]|_{s=1}` via `zetaEntireCompletion_hadamard` (giving
-  Li's true 1997 theorem, going beyond the distinct-zero adaptation in `000037`).
-- **L4 (GRH Li criterion for `S75` families):** Abstract L2 to any entire completion `F` of order
-  `≤ 1` with `F(1 - s) = W conj F(s̄)`, `F(0) ≠ 0`, zeros in `0 < Re s < 1`, and unbounded zeros;
-  instantiate for Dedekind `ζ_K`, primitive Dirichlet `L(s, χ)`, ray class `L(s, ψ)`, and
-  `L(f₁₆ ⊗ f₂₇, s)` / cusp forms.
+- **L1 (Zero infinitude / unboundedness) — DONE:** Proved generically via Hadamard partial fractions
+  (`unbounded_zeros_of_unbounded_logDeriv` + Gauss digamma bound `re_digamma_nat_add_ge`) and instantiated across all
+  five families: `unbounded_zeros_zetaEntireCompletion`, `unbounded_zeros_dedekindXi`, `unbounded_zeros_dirichletXi`,
+  `IsRayCompletion.unbounded_zeros`, and `IsCuspCompletion.unbounded_zeros`.
+- **L2 (Bombieri–Lagarias / Li `↔` for `ζ`) — DONE:** Generic weighted engine (`liTerm`, `weightedLiCoeff`, `liCoeff`,
+  `liCoeffDistinct`, `abs_liTerm_le`, `exists_ge_forall_cos_ge_half`, `forall_re_eq_half_of_weightedLiCoeff_nonneg`)
+  yields `riemannHypothesis_iff_li_nonneg`, `riemannHypothesis_iff_li_pos`, and the distinct-zero Bombieri–Lagarias
+  equivalence `riemannHypothesis_iff_li_distinct_pos` (matching `PALOMAR-2026-12-10-000037`).
+- **L3 (Classical Xian-Jin Li 1997 derivative formula) — DONE (`TauTrack/S75/LiDerivative.lean`):** Term-by-term
+  differentiation of `OrderLE.hasSumLocallyUniformlyOn_logDeriv_sub` at `s = 1` + `iteratedDeriv_mul` proves
+  `liCoeff ξ n = Re ((1 / (n − 1)!) · (d^n/ds^n)|_{s=1} [s^{n−1} log (ξ(s) / ξ(1))])` for both self-dual and
+  conjugate-dual completions, simplifying to `log (ξ s)` on `slitPlane` and to the pure real-variable 1997 Li formula
+  `(1 / (n − 1)!) · (d^n/dx^n)|_{x=1} [x^{n−1} Real.log (Re (ξ x))]` for `ζ` (`riemannHypothesis_iff_li_derivative_real_pos`)
+  and every Dedekind `ζ_K` (`dedekindERH_iff_li_derivative_real_pos`, via `tendsto_sub_one_mul_dedekindZeta_nhdsGT`).
+- **L4 (GRH Li criterion across `S75` families) — DONE (`TauTrack/S75/LiEquivalence.lean`):** Multiplicity-weighted,
+  distinct-zero, and 1997 derivative `↔` equivalences instantiated across Dedekind `ζ_K` (`dedekindERH_iff_li_*`),
+  primitive Dirichlet `L(s, χ)` (`χ ≠ 1`, real or complex) & global `TauCeti.GRH` (`dirichletGRH_iff_li_*`,
+  `grh_iff_li_pos`, `grh_iff_li_derivative_pos`), ideal class & ramified primitive ray class `L(s, ψ)`
+  (`IsRayCompletion.heckeGRH_iff_li_*`, `heckeClassGRH_iff_li_*`, `exists_rayCompletion_heckeGRH_iff_li`), and
+  automorphic cusp completions (`IsCuspCompletion.grh_iff_li_*`).
+- Verified: `lake build TauTrack.S75.LiCriterion TauTrack.S75.LiDerivative TauTrack.S75.LiEquivalence` (0 errors,
+  0 warnings), all 87/87 public declarations audited via `#print axioms` (`[propext, Classical.choice, Quot.sound]` only),
+  0 forbidden tokens, 0 lines > 100 chars, pure Lean 4.37 `module` system.
 
 ### Stage W — Weil's Positivity Criterion (`↔` for `ζ` and across the `S75` tower) — **DONE (10 Dec 2026, STRUCTURES 1.234)**
 *Directly builds on our own `S75` explicit-formula proofs.*
@@ -120,10 +125,10 @@ both the `ζ` equivalences **and** the substantive generalizations where our fra
 
 ## 4. Suggested Workflow & Milestones (PRs against `main`)
 
-1. **PR 1 (S80-W) — DONE (10 Dec 2026, `s80/weil-equivalence`):** `TauTrack/S75/WeilConverse.lean` +
+1. **PR 1 (S80-W) — DONE (10 Dec 2026, PR #3, merged to `main`):** `TauTrack/S75/WeilConverse.lean` +
    `WeilEquivalence.lean` — Stages W1–W3 (full `RH ↔ Weil positivity` for `ζ` including real-space Barner–Weil,
    and `ERH/GRH ↔ Weil positivity` for Dedekind, Dirichlet / global `GRH`, ray-class, and cusp-form `L`-functions).
-2. **PR 2 (S80-L) — NEXT:** `TauTrack/S75/LiCriterion.lean` (and `LiCriterionGRH.lean`) — Stages L1–L2
-   (+ L4 abstract GRH form).
-3. **PR 3 (S80-L3):** `TauTrack/S75/LiDerivative.lean` — Stage L3 (`ξ'/ξ` Taylor formula via
-   `zetaEntireCompletion_hadamard`).
+2. **PR 2 (S80-L) — DONE (10 Dec 2026, `s80/li-criterion`):** `TauTrack/S75/LiCriterion.lean` +
+   `LiDerivative.lean` + `LiEquivalence.lean` — Stages L1–L4 (zero unboundedness, multiplicity-weighted and
+   distinct-zero Li's criterion, Xian-Jin Li's 1997 complex & pure real derivative formulas, and GRH Li equivalences
+   across all five `S75` families).
