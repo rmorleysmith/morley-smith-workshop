@@ -7903,3 +7903,31 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Open.** B5, B6, B7, then B1 and the 11a1 instance with lane A's (h5) (1.217).
 - **Could parallel.** The same `HeegnerSystem` interface for Rubin's cyclotomic units (TauCeti's
   `ExtendedCyclotomicNumber`), giving the class-group bound of Thaine–Kolyvagin–Rubin.
+
+### 1.226 Kolyvagin's Layer B, step B5: eigenvalues of complex conjugation on Kolyvagin classes, `τκ_s = ε(−1)^{|s|}κ_s`, from (S4) and linearity of descent classes (10 Dec 2026)
+
+- **Status.** Lean, standard axioms or a subset (29 new/updated declarations checked with `#print axioms`).
+  - Files: `TauTrack/Kolyvagin/{DescentConj, HeegnerSigns}.lean`; additions to
+    `TauTrack/Kolyvagin/{DerivativeInvariance, DescentClass, HeegnerSystem}.lean`.
+  - Main names: `groupRingInv`, `map_groupRingAct`, `groupRingAct_smul`, `kolyvaginDerivative_inv_add_mem`,
+    **`prod_kolyvaginDerivative_inv_sub_mem`**, **`sum_smul_sub_sum_mem`**; `DescentDatum.{add, zsmul, ofNsmul}`,
+    `descentClass_{congr, add, zsmul, ofNsmul}`, **`descentClass_eq_zsmul`**; `HeegnerSystem.smul_derivative_sub_mem`;
+    `pointEquiv`, `conjPoint`, `conjGal`, `DescentDatum.conj`, **`DescentDatum.galoisConj_descentClass`**;
+    `HeegnerConj`, `HeegnerConj.conjA`, `t_mem_nsmulRange`, `conjA_derivative_sub_mem`,
+    **`conjA_derivativePoint_sub_mem`**, **`HeegnerConj.galoisConj_kappa`**.
+  - No named inputs. `HeegnerConj` packages (S4): `τ` normalises each `G_{K[s]}` and inverts `Γ_s`, and
+    `τy_s = εσ'_s y_s + t_s` with `t_s` torsion of order prime to `p`.
+- **Statement.**
+  - *Inversion of derivatives.* In `ℤ[Γ]`, `D(σ⁻¹) + D(σ) ∈ (m)` when `σ^m = 1` (from TauCeti's change-of-generator
+    lemma at `m − 1`), hence `∏_{q∈s} D(σ_q⁻¹) ≡ (−1)^{|s|} ∏_{q∈s} D(σ_q) mod p` when `p ∣ m_q`. Two transversal sums
+    of a `Γ₁`-invariant (mod `p`) element agree mod `p`.
+  - *Linearity & conjugation of descent classes.* `P' = zP + pT` (`T ∈ M^N`) gives `κ(P') = zκ(P)`. Conjugation by `τ`
+    intertwines the cocycles on the nose: `galoisConj τ (κ(P)) = κ(τP)`.
+  - *B5.* For any `HeegnerConj`, `t_s ∈ pE(K[s])`, `R_s⁻¹ σ'_s` is again a transversal, so
+    `τP_s ≡ ε(−1)^{|s|} P_s mod pE(K[s])`, and **`galoisConj k K σ₀ W p τ (H.kappa hA hm s) = (ε * (-1)^s.card) • H.kappa hA hm s`**.
+- **Not in Lean.** B6 (local Selmer conditions `IsSelmerAway`, with (h3) at `v ∣ N`); B7 (finite–singular relation (A4)
+  and assembly into `IsKolyvaginFamily`); B1 (the ring class tower `K[s]` and Heegner points on `X₀(N)` over it).
+- **Classical link.** Gross (1991), Proposition 5.4; Rubin, *Euler Systems* (2000), §4.4.
+- **Open.** B6, B7, then B1 and the 11a1 instance.
+- **Could parallel.** Any anticyclotomic Euler system with a dihedral involution (e.g. Heegner points on Shimura curves
+  or Gross–Kudla–Schoen diagonal cycles).

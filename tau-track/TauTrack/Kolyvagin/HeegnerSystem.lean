@@ -154,15 +154,22 @@ theorem exists_liftedNorm_eq (s : Finset ι) {q : ι} (hq : q ∈ s) :
     fun n hn => (H.level _).smul_incl_of_mem _ (H.N_le (Finset.erase_subset q s) hn)
   exact ⟨y', (H.level s).incl_injective (by rw [H.trace s q hq, map_zsmul, hy'])⟩
 
-/-- **B2: the derivative point is invariant modulo `p`** under `Gal(K[s]/K)`. -/
-theorem smul_derivativePoint_sub_mem (s : Finset ι) (γ : Γ s) :
-    γ • H.derivativePoint s - H.derivativePoint s ∈ nsmulRange (A := A s) p := by
-  refine smul_sum_sub_sum_mem (H.isTransversal s) ?_ γ
+/-- **`D_s y_s` is invariant modulo `p`** under `Gal(K[s]/K[∅])`. -/
+theorem smul_derivative_sub_mem (s : Finset ι) :
+    ∀ h ∈ Subgroup.closure (H.σ s '' s),
+      h • groupRingAct (Γ s) (A s) (∏ q ∈ s, kolyvaginDerivative ℤ (H.σ s q) (H.m q)) (H.y s) -
+        groupRingAct (Γ s) (A s) (∏ q ∈ s, kolyvaginDerivative ℤ (H.σ s q) (H.m q)) (H.y s) ∈
+      nsmulRange (A := A s) p := by
   refine forall_mem_closure_smul_sub_mem ?_
   rintro _ ⟨q, hq, rfl⟩
   obtain ⟨y', hy'⟩ := H.exists_liftedNorm_eq s hq
   exact sub_smul_groupRingAct_prod_mem (H.σ s) H.m hq (H.pow_m s q hq) hy' (H.p_dvd_m q)
     (H.p_dvd_a q)
+
+/-- **B2: the derivative point is invariant modulo `p`** under `Gal(K[s]/K)`. -/
+theorem smul_derivativePoint_sub_mem (s : Finset ι) (γ : Γ s) :
+    γ • H.derivativePoint s - H.derivativePoint s ∈ nsmulRange (A := A s) p :=
+  smul_sum_sub_sum_mem (H.isTransversal s) (H.smul_derivative_sub_mem s) γ
 
 omit [DecidableEq ι] in
 /-- At the empty level the generators generate the trivial group. -/

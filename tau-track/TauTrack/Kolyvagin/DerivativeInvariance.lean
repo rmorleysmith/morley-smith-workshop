@@ -1,6 +1,8 @@
 import TauCeti.Algebra.MonoidAlgebra.KolyvaginDerivative
 import Mathlib.Algebra.Module.LinearMap.End
 import Mathlib.Tactic.Group
+import Mathlib.RingTheory.Ideal.Quotient.Operations
+import Mathlib.Data.ZMod.Basic
 
 /-!
 # Kolyvagin derivatives are invariant modulo `p`
@@ -162,5 +164,115 @@ theorem smul_sum_sub_sum_mem {p : ℕ} {Γ₁ : Subgroup Γ} {R : Finset Γ}
     rwa [smul_sub, smul_smul, mul_inv_cancel_left] at this
   rw [Finset.smul_sum, ← hsum, ← Finset.sum_sub_distrib]
   exact sum_mem fun r hr => by rw [← mul_smul]; exact hterm r hr
+
+/-! ### Complex conjugation: `τ D(σ) ≡ -D(σ) τ` modulo `m` -/
+
+variable (Γ) in
+/-- Inversion `g ↦ g⁻¹` on the group ring `ℤ[Γ]`. -/
+noncomputable def groupRingInv : MonoidAlgebra ℤ Γ →+* MonoidAlgebra ℤ Γ :=
+  MonoidAlgebra.mapDomainRingHom ℤ (invMonoidHom : Γ →* Γ)
+
+@[simp]
+theorem groupRingInv_of (g : Γ) : groupRingInv Γ (of ℤ Γ g) = of ℤ Γ g⁻¹ := by
+  simp [groupRingInv, of_apply, mapDomain_single]
+
+theorem groupRingInv_kolyvaginDerivative (σ : Γ) (m : ℕ) :
+    groupRingInv Γ (kolyvaginDerivative ℤ σ m) = kolyvaginDerivative ℤ σ⁻¹ m := by
+  simp only [kolyvaginDerivative, map_sum, map_nsmul, groupRingInv_of, inv_pow]
+
+/-- **An additive map inverting the action** intertwines `x` and its inversion. -/
+theorem map_groupRingAct (τ : A →+ A) (hτ : ∀ (g : Γ) (a : A), τ (g • a) = g⁻¹ • τ a)
+    (x : MonoidAlgebra ℤ Γ) (a : A) :
+    τ (groupRingAct Γ A x a) = groupRingAct Γ A (groupRingInv Γ x) (τ a) := by
+  induction x using MonoidAlgebra.induction_on generalizing a with
+  | of g => rw [groupRingAct_of, groupRingInv_of, groupRingAct_of, hτ]
+  | add x y hx hy => simp only [map_add, LinearMap.add_apply, hx, hy]
+  | smul r x hx => simp only [map_zsmul, LinearMap.smul_apply, hx]
+
+/-- The group ring acts by `Γ`-equivariant maps. -/
+theorem groupRingAct_smul (x : MonoidAlgebra ℤ Γ) (g : Γ) (a : A) :
+    groupRingAct Γ A x (g • a) = g • groupRingAct Γ A x a := by
+  rw [← groupRingAct_of (A := A) g a, ← groupRingAct_of (A := A) g (groupRingAct Γ A x a),
+    ← mul_apply_eq_comp, ← mul_apply_eq_comp, ← map_mul, ← map_mul, mul_comm x (of ℤ Γ g)]
+
+/-- **`D(σ⁻¹) ≡ -D(σ)` modulo `m`** when `σ ^ m = 1`. -/
+theorem kolyvaginDerivative_inv_add_mem {σ : Γ} {m : ℕ} (h : σ ^ m = 1) :
+    kolyvaginDerivative ℤ σ⁻¹ m + kolyvaginDerivative ℤ σ m ∈
+      Ideal.span {(m : MonoidAlgebra ℤ Γ)} := by
+  rcases Nat.eq_zero_or_pos m with rfl | hm
+  · simp [kolyvaginDerivative_zero]
+  have hinv : σ⁻¹ = σ ^ (m - 1) := by
+    refine (eq_inv_of_mul_eq_one_left ?_).symm
+    rw [← pow_succ, Nat.sub_add_cancel hm, h]
+  have hmod : (m - 1) * (m - 1) ≡ 1 [MOD m] := by
+    rw [← ZMod.natCast_eq_natCast_iff]
+    push_cast [Nat.cast_sub hm]
+    rw [ZMod.natCast_self]
+    ring
+  obtain ⟨c, hc⟩ := natCast_dvd_kolyvaginDerivative_pow_sub_nsmul (k := ℤ) h hmod
+  rw [Ideal.mem_span_singleton']
+  refine ⟨c + kolyvaginDerivative ℤ σ m, ?_⟩
+  have hD : kolyvaginDerivative ℤ σ⁻¹ m =
+      (m : MonoidAlgebra ℤ Γ) * c + (m - 1) • kolyvaginDerivative ℤ σ m := by
+    rw [hinv, ← hc, sub_add_cancel]
+  rw [hD, add_assoc, ← succ_nsmul, Nat.sub_add_cancel hm, nsmul_eq_mul]
+  ring
+
+/-- **`∏_q D(σ_q⁻¹) ≡ (-1)^{|s|} ∏_q D(σ_q)` modulo `p`** when `p ∣ m_q`. -/
+theorem prod_kolyvaginDerivative_inv_sub_mem {s : Finset ι} (σ : ι → Γ) (m : ι → ℕ) {p : ℕ}
+    (h : ∀ q ∈ s, σ q ^ m q = 1) (hp : ∀ q ∈ s, p ∣ m q) :
+    ∏ q ∈ s, kolyvaginDerivative ℤ (σ q)⁻¹ (m q) -
+        (-1) ^ s.card * ∏ q ∈ s, kolyvaginDerivative ℤ (σ q) (m q) ∈
+      Ideal.span {(p : MonoidAlgebra ℤ Γ)} := by
+  set I := Ideal.span {(p : MonoidAlgebra ℤ Γ)}
+  have hq : ∀ q ∈ s, Ideal.Quotient.mk I (kolyvaginDerivative ℤ (σ q)⁻¹ (m q)) =
+      -Ideal.Quotient.mk I (kolyvaginDerivative ℤ (σ q) (m q)) := by
+    intro q hq
+    rw [eq_neg_iff_add_eq_zero, ← map_add, Ideal.Quotient.eq_zero_iff_mem]
+    refine Ideal.span_singleton_le_span_singleton.2 ?_ (kolyvaginDerivative_inv_add_mem (h q hq))
+    exact_mod_cast Nat.cast_dvd_cast (hp q hq)
+  rw [← Ideal.Quotient.eq, map_prod, Finset.prod_congr rfl hq]
+  simp only [map_mul, map_prod, map_pow, map_neg, map_one]
+  exact Finset.prod_neg (s := s) fun x => Ideal.Quotient.mk I (kolyvaginDerivative ℤ (σ x) (m x))
+
+/-! ### Comparing transversal sums -/
+
+/-- **Two transversal sums agree modulo `p`.** If `x` is invariant modulo `p A` under `Γ₁`, and
+both `R` and `f(R)` are transversals of `Γ/Γ₁`, then `Σ_{r ∈ R} f(r) x ≡ Σ_{r ∈ R} r x`. -/
+theorem sum_smul_sub_sum_mem {p : ℕ} {Γ₁ : Subgroup Γ} {R : Finset Γ}
+    (hR : ∀ g : Γ, ∃! r, r ∈ R ∧ r⁻¹ * g ∈ Γ₁) (f : Γ → Γ)
+    (hf : ∀ g : Γ, ∃! r, r ∈ R ∧ (f r)⁻¹ * g ∈ Γ₁) {x : A}
+    (hx : ∀ h ∈ Γ₁, h • x - x ∈ nsmulRange (A := A) p) :
+    ∑ r ∈ R, f r • x - ∑ r ∈ R, r • x ∈ nsmulRange (A := A) p := by
+  classical
+  choose π hπ huniq using hR
+  choose ψ hψ hψuniq using hf
+  have hπR : ∀ g, π g ∈ R := fun g => (hπ g).1
+  have hinj : Set.InjOn (fun r => π (f r)) R := by
+    intro r₁ hr₁ r₂ hr₂ h12
+    have h₁ := (hπ (f r₁)).2
+    have h₂ := (hπ (f r₂)).2
+    simp only at h12
+    rw [h12] at h₁
+    have h21 : (f r₁)⁻¹ * f r₂ ∈ Γ₁ := by
+      have e : (f r₁)⁻¹ * f r₂ =
+          ((π (f r₂))⁻¹ * f r₁)⁻¹ * ((π (f r₂))⁻¹ * f r₂) := by group
+      rw [e]
+      exact Γ₁.mul_mem (Γ₁.inv_mem h₁) h₂
+    exact (hψuniq (f r₂) r₁ ⟨hr₁, h21⟩).trans
+      (hψuniq (f r₂) r₂ ⟨hr₂, by rw [inv_mul_cancel]; exact Γ₁.one_mem⟩).symm
+  have hsum : ∑ r ∈ R, π (f r) • x = ∑ r ∈ R, r • x := by
+    refine Finset.sum_nbij (fun r => π (f r)) (fun r _ => hπR _) hinj ?_ fun _ _ => rfl
+    intro r hr
+    have h₁ := (hψ r).2
+    have e : r⁻¹ * f (ψ r) = ((f (ψ r))⁻¹ * r)⁻¹ := by group
+    exact ⟨ψ r, Finset.mem_coe.2 (hψ r).1,
+      (huniq (f (ψ r)) r ⟨hr, e ▸ Γ₁.inv_mem h₁⟩).symm⟩
+  have hterm : ∀ r ∈ R, f r • x - π (f r) • x ∈ nsmulRange (A := A) p := by
+    intro r _
+    have := smul_mem_nsmulRange (π (f r)) (hx _ (hπ (f r)).2)
+    rwa [smul_sub, smul_smul, mul_inv_cancel_left] at this
+  rw [← hsum, ← Finset.sum_sub_distrib]
+  exact sum_mem hterm
 
 end TauTrack.Kolyvagin

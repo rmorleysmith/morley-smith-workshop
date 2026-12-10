@@ -90,14 +90,20 @@ theorem eq_of_nsmul_eq {T T' : M} (hT : ∀ n ∈ N, n • T = T) (hT' : ∀ n �
   · rw [smul_sub, hT n hn, hT' n hn]
   · rw [nsmul_sub, h, sub_self]
 
-include D in
+omit [TopologicalSpace G] in
 /-- `g` maps `M^N` to itself, `N` being normal. -/
-theorem smul_smul_eq {T : M} (hT : ∀ n ∈ N, n • T = T) (g : G) : ∀ n ∈ N, n • g • T = g • T := by
+theorem _root_.TauTrack.Kolyvagin.smul_smul_eq_of_normal (hN : N.Normal) {T : M}
+    (hT : ∀ n ∈ N, n • T = T) (g : G) : ∀ n ∈ N, n • g • T = g • T := by
   intro n hn
   have hc : g⁻¹ * n * g ∈ N := by
-    simpa only [inv_inv] using D.normal.conj_mem n hn g⁻¹
+    simpa only [inv_inv] using hN.conj_mem n hn g⁻¹
   calc n • g • T = (g * (g⁻¹ * n * g)) • T := by rw [smul_smul]; group
     _ = g • T := by rw [mul_smul, hT _ hc]
+
+include D in
+/-- `g` maps `M^N` to itself, `N` being normal. -/
+theorem smul_smul_eq {T : M} (hT : ∀ n ∈ N, n • T = T) (g : G) : ∀ n ∈ N, n • g • T = g • T :=
+  smul_smul_eq_of_normal D.normal hT g
 
 /-- **`Q` is a `1`-cocycle**: `Q (g h) = g • Q h + Q g`. -/
 theorem Q_mul (g h : G) : D.Q (g * h) = g • D.Q h + D.Q g := by
@@ -119,6 +125,45 @@ theorem Q_mul_of_mem (g : G) {n : G} (hn : n ∈ N) : D.Q (g * n) = D.Q g := by
 theorem Q_eq_zero_of_forall_smul (hP : ∀ g : G, g • P = P) (g : G) : D.Q g = 0 :=
   D.eq_of_nsmul_eq (D.smul_Q g) (fun _ _ => smul_zero _)
     (by rw [D.nsmul_Q, hP g, sub_self, nsmul_zero])
+
+/-- **Any two descent data of `P` have the same `Q`.** -/
+theorem Q_eq (D' : DescentDatum N p P) : D.Q = D'.Q :=
+  funext fun g => D.eq_of_nsmul_eq (D.smul_Q g) (D'.smul_Q g) (by rw [D.nsmul_Q, D'.nsmul_Q])
+
+/-- **Descent data of a sum.** -/
+def add {P' : M} (D' : DescentDatum N p P') : DescentDatum N p (P + P') where
+  normal := D.normal
+  isOpen := D.isOpen
+  smul_P n hn := by rw [smul_add, D.smul_P n hn, D'.smul_P n hn]
+  eq_zero_of_nsmul := D.eq_zero_of_nsmul
+  Q g := D.Q g + D'.Q g
+  smul_Q g n hn := by rw [smul_add, D.smul_Q g n hn, D'.smul_Q g n hn]
+  nsmul_Q g := by
+    rw [nsmul_add, D.nsmul_Q, D'.nsmul_Q, smul_add]
+    abel
+
+/-- **Descent data of an integer multiple.** -/
+def zsmul (z : ℤ) : DescentDatum N p (z • P) where
+  normal := D.normal
+  isOpen := D.isOpen
+  smul_P n hn := by rw [smul_comm, D.smul_P n hn]
+  eq_zero_of_nsmul := D.eq_zero_of_nsmul
+  Q g := z • D.Q g
+  smul_Q g n hn := by rw [smul_comm, D.smul_Q g n hn]
+  nsmul_Q g := by rw [smul_comm, D.nsmul_Q, smul_sub, smul_comm]
+
+omit [TopologicalSpace G] in
+/-- **Descent data of `p T` for `T ∈ M^N`**, with `Q g = g T - T`. -/
+def ofNsmul (normal : N.Normal) (isOpen : IsOpen (N : Set G))
+    (eq_zero_of_nsmul : ∀ T : M, (∀ n ∈ N, n • T = T) → p • T = 0 → T = 0) {T : M}
+    (hT : ∀ n ∈ N, n • T = T) : DescentDatum N p (p • T) where
+  normal := normal
+  isOpen := isOpen
+  smul_P n hn := by rw [smul_comm, hT n hn]
+  eq_zero_of_nsmul := eq_zero_of_nsmul
+  Q g := g • T - T
+  smul_Q g n hn := by rw [smul_sub, smul_smul_eq_of_normal normal hT g n hn, hT n hn]
+  nsmul_Q g := by rw [nsmul_sub, smul_comm]
 
 /-- **The descent cochain is killed by `p`.** -/
 theorem nsmul_cochain {R : M} (hR : p • R = P) (g : G) : p • (g • R - R - D.Q g) = 0 := by
@@ -185,6 +230,65 @@ theorem descentClass_eq_descentClass {R' : W.PointCoeff} (hR' : p • R' = P) :
   change g • (R - R') - (R - R') = (g • R - R - D.Q g) - (g • R' - R' - D.Q g)
   rw [smul_sub]
   abel
+
+/-- **The descent class depends only on `P`**, not on the descent data. -/
+theorem descentClass_congr (D' : DescentDatum N p P) {R' : W.PointCoeff} (hR' : p • R' = P) :
+    D.descentClass hR = D'.descentClass hR' := by
+  rw [D.descentClass_eq_descentClass hR hR', descentClass, descentClass]
+  congr 2
+  funext g
+  refine Subtype.ext ?_
+  rw [coe_descentCocycle, coe_descentCocycle, D.Q_eq D']
+
+/-- **The descent class is additive.** -/
+theorem descentClass_add {P' : W.PointCoeff} (D' : DescentDatum N p P') {R' : W.PointCoeff}
+    (hR' : p • R' = P') :
+    (D.add D').descentClass (by rw [nsmul_add, hR, hR'] : p • (R + R') = P + P') =
+      D.descentClass hR + D'.descentClass hR' := by
+  rw [descentClass, descentClass, descentClass, ← map_add]
+  congr 1
+  refine Subtype.ext (funext fun g => Subtype.ext ?_)
+  change g • (R + R') - (R + R') - (D.Q g + D'.Q g) =
+    (g • R - R - D.Q g) + (g • R' - R' - D'.Q g)
+  rw [smul_add]
+  abel
+
+/-- **The descent class is `ℤ`-linear.** -/
+theorem descentClass_zsmul (z : ℤ) :
+    (D.zsmul z).descentClass (by rw [smul_comm, hR] : p • (z • R) = z • P) =
+      z • D.descentClass hR := by
+  rw [descentClass, descentClass, ← map_zsmul]
+  congr 1
+  refine Subtype.ext (funext fun g => Subtype.ext ?_)
+  change g • (z • R) - z • R - z • D.Q g = z • (g • R - R - D.Q g)
+  rw [smul_sub, smul_sub, smul_comm]
+
+omit D in
+/-- **`p T` has trivial descent class for `T ∈ M^N`.** -/
+theorem descentClass_ofNsmul (normal : N.Normal)
+    (isOpen : IsOpen (N : Set (AbsoluteGaloisGroup K)))
+    (eq_zero_of_nsmul : ∀ T : W.PointCoeff, (∀ n ∈ N, n • T = T) → p • T = 0 → T = 0)
+    {T : W.PointCoeff} (hT : ∀ n ∈ N, n • T = T) :
+    (ofNsmul normal isOpen eq_zero_of_nsmul hT).descentClass (rfl : p • T = p • T) = 0 := by
+  rw [descentClass, ← map_zero (H1pi _ _)]
+  congr 1
+  refine Subtype.ext (funext fun g => Subtype.ext ?_)
+  change g • T - T - (g • T - T) = 0
+  rw [sub_self]
+
+/-- **Congruences modulo `p M^N` give relations between descent classes**: if
+`P' = z P + p T` with `T ∈ M^N`, then `κ(P') = z κ(P)`. -/
+theorem descentClass_eq_zsmul {P' : W.PointCoeff} (D' : DescentDatum N p P')
+    {R' : W.PointCoeff} (hR' : p • R' = P') (z : ℤ) {T : W.PointCoeff}
+    (hT : ∀ n ∈ N, n • T = T) (hP' : P' = z • P + p • T) :
+    D'.descentClass hR' = z • D.descentClass hR := by
+  subst hP'
+  let D₀ := (D.zsmul z).add (ofNsmul D.normal D.isOpen D.eq_zero_of_nsmul hT)
+  have hR₀ : p • (z • R + T) = z • P + p • T := by rw [nsmul_add, smul_comm, hR]
+  have hzR : p • (z • R) = z • P := by rw [smul_comm, hR]
+  rw [D'.descentClass_congr hR' D₀ hR₀, (D.zsmul z).descentClass_add hzR
+      (ofNsmul D.normal D.isOpen D.eq_zero_of_nsmul hT) rfl,
+    D.descentClass_zsmul hR z, descentClass_ofNsmul, add_zero]
 
 /-- The class of the cocycle `Q` in `H¹(K, E)`. -/
 noncomputable def classQ : H1 (AbsoluteGaloisGroup K) W.PointCoeff :=

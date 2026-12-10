@@ -483,9 +483,9 @@ Layer B builds such a family from a Heegner system.
 4. `Kolyvagin/RingClassTower.lean`: B1, the tower data for `K[n] = ringClassField (intAddMulOrder K n)`.
 5. B6 and B7, then the instantiation for 11a1 and 37a1.
 
-## 10. Status at stop (8 Dec 2026)
+## 10. Status (updated 10 Dec 2026)
 
-**Done and building** (`tau-track/TauTrack/Kolyvagin/`, uncommitted after 5d7ccb1):
+**Done, audited, and committed** (`tau-track/TauTrack/Kolyvagin/`):
 - `DerivativeInvariance.lean`, in addition to B2:
   - `groupRingInv`, `map_groupRingAct`: an additive map that inverts the action turns `x` into its inversion;
   - `groupRingAct_smul`;
@@ -497,27 +497,19 @@ Layer B builds such a family from a Heegner system.
   - `add`, `zsmul`, `ofNsmul`, with `descentClass_congr`, `descentClass_add`, `descentClass_zsmul` and
     `descentClass_ofNsmul`.
   - `descentClass_eq_zsmul`: `P' = zP + pT` with `T ∈ M^N` gives `κ(P') = zκ(P)`.
-- `DescentConj.lean` (new; reuses `ConjugationAction`/`Conjugation`):
+- `DescentConj.lean` (reuses `ConjugationAction`/`Conjugation`):
   - `pointEquiv` (`E(kˢ) ≃ E(Kˢ)`), `conjPoint`, `conjGal`, `conjPoint_smul`;
   - `DescentDatum.conj`, the data `Q^τ_h = τQ_{τ⁻¹hτ}`;
   - `galoisConj_descentClass`: `τκ(P) = κ(τP)`, with the cocycles equal on the nose.
-- `HeegnerSystem.lean`: B2 is now factored through `smul_derivative_sub_mem`, the `Γ₁`-invariance of `D_s y_s`.
-
-**Half-built: B5, the assembly.**
-- File: the session scratchpad copy `HeegnerSigns.lean`. It is not in the tree and does not build yet.
-- The file defines `HeegnerConj`, the (S4) data:
-  - `τ` normalises each `G_{K[s]}` and inverts `Gal(K[s]/K)`;
-  - `τy_s = εσ'_s y_s + t_s`, with `t_s` of order prime to `p`.
-- Built in it so far: `conjA` (`τ` on `E(K[s])`), `conjA_smul`, `conjA_y`, `t_mem_nsmulRange`.
-- Still failing:
-  - `conjA_derivative_sub_mem`: one `abel`/`smul` normalisation, with `(-1 • 1)^n` from `Int.cast`;
-  - the group identity in `hf` of `conjA_derivativePoint_sub_mem`: use `mul_comm` or `group` in the commutative `Γ`;
-  - the `Finset.smul_sum` rewriting in its `e`.
-- The final theorem, `galoisConj_kappa : τκ_s = ε(−1)^{|s|}κ_s`, is written but not yet checked.
+- `HeegnerSystem.lean`: B2 factored through `smul_derivative_sub_mem`, the `Γ₁`-invariance of `D_s y_s`.
+- `HeegnerSigns.lean` (**B5 complete**, STRUCTURES 1.226):
+  - `HeegnerConj` packaging (S4), `conjA`, `conjA_smul`, `conjA_y`, `t_mem_nsmulRange`;
+  - `conjA_derivative_sub_mem`, `conjA_derivativePoint_sub_mem`;
+  - **`HeegnerConj.galoisConj_kappa`**: `τκ_s = ε(−1)^{|s|}κ_s`, standard axioms only.
 
 **Not started.**
-- B6, the local conditions from `−[Q]`, with (h3) explicit at `v | N`.
-- B7, the singular parts.
-- B1 (`RingClassTower`): list TauCeti first (octo, then grep, with full listings).
+- B6, the local conditions (`IsSelmerAway`), with (h3) explicit at `v | N`.
+- B7, the singular parts and assembly into `IsKolyvaginFamily`.
+- B1 (`RingClassTower`): list TauCeti first (grep, with full listings).
 
-**Next step.** Restore `HeegnerSigns.lean` from the scratchpad, fix the three proofs above, and build it. Then go to B6.
+**Next step.** Build B6 (`HeegnerLocal.lean`), then B7 (`HeegnerSingular.lean`).
