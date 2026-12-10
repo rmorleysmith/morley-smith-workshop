@@ -8103,3 +8103,51 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Kohnen (1985), §2; Shintani (1975); Niwa (1975).
 - **Open.** Level-9 adjoint `Φ*_{-3}` and closing Kohnen–Zagier at `D = −3`.
 - **Could parallel.** Any odd fundamental discriminant `D < 0`.
+
+### 1.231 Generic `KDatum` adjoint, level-9 Fourier unfolding at `D = −3`, and unconditional Kohnen–Zagier at `D = −3` with `L(ΔE₆ ⊗ χ₋₃, 9) > 0` (10 Dec 2026)
+
+- **Status.** Lean, standard axioms only (`[propext, Classical.choice, Quot.sound]`; all 137 public declarations across
+  `TauTrack/ShimuraKohnen/AdjointD.lean` (46), `TauTrack/ShimuraKohnen/AdjointM3.lean` (76), and
+  `TauTrack/ShimuraKohnen/KohnenZagierM3.lean` (15) checked with `#print axioms`; 0 warnings, 0 forbidden tokens,
+  ≤ 100 chars/line).
+  - Files: `TauTrack/ShimuraKohnen/AdjointD.lean`, `TauTrack/ShimuraKohnen/AdjointM3.lean`,
+    `TauTrack/ShimuraKohnen/KohnenZagierM3.lean`.
+  - Main names:
+    - Generic `KDatum` adjoint & `PlusPair` (`AdjointD.lean`): `KDatum.norm_twKerD_le_kerCv`,
+      `KDatum.continuous_twKerD_prod`, `KDatum.adjMu`, **`KDatum.lift_adjoint`**,
+      **`KDatum.exists_norm_adjMu_le_exp`**, `KDatum.adjC`, `KDatum.plusLaws_adjC`,
+      `KDatum.continuous_adjC`, `KDatum.isBigO_nY_adjC`, **`KDatum.adjPair`**.
+    - Level-9 adjoint Fourier coefficient at `D = −3` (`AdjointM3.lean`): `discrim_mod_twelve_nine`,
+      `integral_kerTermM3_u`, **`adjFourierM3_eq`**, `wM3_one_smul`, `orbitDM3Equiv`,
+      **`integral_fdo_nine_eq`**, `isFundamentalDiscr_neg_three`, `chiNeg3`, `twistF3`,
+      `twistF3_fricke`, `rayF3`, `analyticOnNhd_rayF3`, **`rayF3_eq`**, `gaussSum_chiNeg3` (`= i√3`),
+      `sum_leg3_deltaE6` (`= −i√3 F(w)`), `integral_unfoldDM3_deltaE6`, `sqrt_mul_integral_unfoldDM3`,
+      **`adjFourierM3_deltaE6`**.
+    - Closing identity & nonvanishing (`KohnenZagierM3.lean`): `L_deltaE6_chiNeg3_nine`,
+      `L_deltaE6_chiNeg3_nine_im_eq_zero`, `bAdj3`, `adjPairM3_fourier`, `integral_fdo_uWN_adjM3`,
+      `KohnenZagierMinusThree`, **`kohnenZagierMinusThree`**, **`L_deltaE6_chiNeg3_nine_pos`**,
+      **`L_deltaE6_chiNeg3_nine_ne_zero`**.
+  - No named inputs.
+- **Statement.**
+  - *Generic `KDatum` adjoint (`AdjointD.lean`).* For any `T : KDatum`, `T.lift_adjoint` establishes
+    `⟨Φ_T h, f⟩ = 4^{λ+½} ⟨h, Φ*_T f⟩` on `𝒟ᵒ × 𝒟ᵒ`, `T.exists_norm_adjMu_le_exp` proves exponential cusp decay
+    `|(Φ*_T f)_μ(τ)| ≤ D √v e^{−π(v − 1)/(2 T.t)}` on `v ≥ 1` (the `a = b = 0` kernel part meets the zero constant
+    term of `f`), and `T.adjPair : PlusPair` packages `Φ*_T(ΔE₆)` for pairing against any Poincaré series `P_N`.
+  - *Level-9 Fourier coefficient at `D = −3` (`AdjointM3.lean`).* For `kdM3` (`t = 3`, `μ = 1`), the `u`-integral
+    against `e(−3u/4)` keeps `Δ(Q) = 9`, which decomposes via TauCeti's `Split.Classes` into
+    `PSL₂(ℤ) × Fin 3 ≃ {Q // Δ(Q) = 9}` with representatives `[0, 3, c]`. Shearing `x = yt − c/3`, applying Birch's
+    identity with `g(χ₋₃) = i√3`, evaluating the level-9 ray integral `rayF3` of `ΔE₆ ⊗ χ₋₃` (Fricke involution at
+    level `9`), and integrating the Gaussian `e^{−3πvt²}` gives
+    `∫₀¹ (Φ*_{-3} ΔE₆)₁(u + iv) e(−3u/4) du = (3/2)⁹ · 8!/π⁹ · L(ΔE₆ ⊗ χ₋₃, 9) · e^{−3πv/2}`.
+  - *Kohnen–Zagier at `D = −3` and positivity (`KohnenZagierM3.lean`).* Pairing `kdM3.adjPair` with `P₃`
+    (`PoincarePairingN`, `N = 4·1 − 1² = 3`, STRUCTURES 1.214), using `Φ_{-3}(phiTenPlus) = 1024√3 · ΔE₆` (1.230) and
+    reality of `L(ΔE₆ ⊗ χ₋₃, 9)` (from `TwistCentral.L_twistOne_chiD_center`), yields with no hypothesis:
+    **`c(3)² / ⟨h, h⟩ = (8!/π⁹) · 3^{17/2} · L(ΔE₆ ⊗ χ₋₃, 9) / ⟨ΔE₆, ΔE₆⟩`** (`kohnenZagierMinusThree`).
+    Since `c(3) = 1 ≠ 0` and both Petersson norms are positive, **`L(ΔE₆ ⊗ χ₋₃, 9) > 0`** (and `≠ 0`) follows
+    immediately with no numerical bound (`L_deltaE6_chiNeg3_nine_pos`, `L_deltaE6_chiNeg3_nine_ne_zero`).
+- **Not in Lean.** Other discriminants `D = −7, −8`, general fundamental `D < 0` (uniform Weil intertwining identity),
+  and weight `22` (`λ = 11`).
+- **Classical link.** Kohnen–Zagier, *Invent. Math.* 64 (1981), Thm. 1; Kohnen, *Math. Ann.* 271 (1985), §§1–2.
+- **Open.** Next fundamental discriminants (`D = −7, −8`) and the uniform genus-character intertwining for all `D < 0`.
+- **Could parallel.** Every fundamental `D < 0` in Kohnen–Zagier's formula (reusing `AdjointD`, `LiftUnfoldD`,
+  `PoincarePairingN`, `TwistCentral`, and `Split.Classes`).

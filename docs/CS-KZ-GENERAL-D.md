@@ -129,7 +129,17 @@ genus-character Gauss sum on `L/tL` in any of them.
     with `liftCM3 lam = −2√3 i (2i)^λ`, `shkCuspM3 : CuspForm 𝒮ℒ (2λ)`, and **`shkLiftM3_hTen_apply`**:
     `Φ_{-3}(phiTenPlus) = 1024√3 · ΔE₆`.
 
-**Next steps.**
-1. Level-9 adjoint `Φ*_{-3}` (Phase D): adjointness, `u`-integral picking `Δ = 9`, orbits `[0, 3, c]`,
-   Birch at `D = −3`, ray integral for `ΔE₆ ⊗ χ₋₃` at level 9, decay at `i∞`.
-2. Close Kohnen–Zagier at `D = −3` with `P₃` (1.214, Phase E).
+- Level-9 adjoint & Kohnen–Zagier at `D = −3` (STRUCTURES 1.231 — **COMPLETE**):
+  - `ShimuraKohnen/AdjointD.lean`: generic `KDatum` adjoint (`KDatum.lift_adjoint`), exponential cusp decay
+    (`KDatum.exists_norm_adjMu_le_exp`), and `KDatum.adjPair : PlusPair` for any `KDatum`.
+  - `ShimuraKohnen/AdjointM3.lean`: `u`-integral picking `Δ(Q) = 9`, `PSL₂(ℤ) × Fin 3` orbit unfolding, level-9
+    ray integral `rayF3` for `ΔE₆ ⊗ χ₋₃`, Birch's identity (`g(χ₋₃) = i√3`), Gaussian, and
+    **`adjFourierM3_deltaE6`**: `b₃ = (3/2)⁹ · 8!/π⁹ · L(ΔE₆ ⊗ χ₋₃, 9)`.
+  - `ShimuraKohnen/KohnenZagierM3.lean`: reality of `L(ΔE₆ ⊗ χ₋₃, 9)`, pairing `kdM3.adjPair` with `P₃` (1.214),
+    **`kohnenZagierMinusThree`** (`c(3)²/⟨h, h⟩ = 8!/π⁹ · 3^{17/2} · L(ΔE₆ ⊗ χ₋₃, 9)/⟨ΔE₆, ΔE₆⟩`, unconditional),
+    and **`L_deltaE6_chiNeg3_nine_pos`** / **`L_deltaE6_chiNeg3_nine_ne_zero`** as immediate corollaries.
+
+**Next steps (beyond `D = −3`).**
+1. Instantiate `D = −7, −8` (reusing `TwistGeneral`, `TwistKernelD`, `LiftIntegralD`, `LiftUnfoldD`, `AdjointD`,
+   `PoincarePairingN`).
+2. Prove the finite intertwining identity uniformly for all fundamental `D < 0` (genus-character Gauss sums on `L/tL`).
