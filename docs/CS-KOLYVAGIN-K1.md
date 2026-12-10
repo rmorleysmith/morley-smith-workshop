@@ -525,9 +525,23 @@ Layer B builds such a family from a Heegner system.
   - **`HeegnerSystem.locAt_not_mem_unramifiedAt`** (B7 / (A4)), **`HeegnerSystem.isKolyvaginFamily`**, and
     **`HeegnerSystem.selmerSpace_eq_span`** (`Sel_p(E/K) = 𝔽_p · κ_∅`).
 
+- `RingClassTower.lean` (**B1 & B3 complete**, STRUCTURES 1.228):
+  - Abelian Galois levels (`AbelianGal`, `abelianGaloisLevel`, `abelianGaloisLevel_N_le`,
+    `abelianGaloisLevel_incl_map`);
+  - **B3** (`eq_zero_of_commutator_fix`, **`torsion_eq_zero_of_isAbelianGalois`**): `E(L)[p] = 0` for every finite
+    abelian `L/K`, uniformly for all odd `p` (including `p = 3`), via the single commutator `[w, u]`;
+  - Local–global bridges (`absoluteGaloisGroupMap_mem_fixingSubgroup_of_isUnramifiedAt`,
+    `absoluteGaloisGroupMap_mem_fixingSubgroup_of_splits`, `exists_mem_inertia_restrictNormal_eq_of_forall`);
+  - **B1** (`ringClassFieldOf K f = ringClassField (intAddMulOrder K f)`): `ringClassFieldOf_one`,
+    `ringClassFieldOf_le`, unramifiedness outside `f` (`inertia_le_fixingSubgroup_ringClassFieldOf`), complete
+    splitting of inert `ℓ ∤ f` (`ncard_primesOver_ringClassFieldOf_of_inert`,
+    `localGalois_le_fixingSubgroup_ringClassFieldOf_of_inert`), step degree `[K[fℓ] : K[f]] = ℓ + 1`
+    (`finrank_ringClassFieldOf_mul`, `finrank_ringClassFieldOf_mul_over`), total ramification
+    (**`inertia_ringClassFieldOf_mul_eq`**), surjectivity of local inertia onto `Gal(K[fℓ]/K[f])`
+    (**`inertia_surjective_ringClassFieldOf_mul`**, feeding B7's `hram`), and cyclicity via tame ramification
+    (**`isCyclic_fixingSubgroup_ringClassFieldOf_mul`**).
+
 **Not started.**
-- B1 (`RingClassTower.lean`): ring class tower `K[s] = ringClassField (intAddMulOrder K s)` from TauCeti's
-  `ringClassArtinEquiv` and `residueUnitsToPic`.
 - H2: Heegner points `y_n ∈ E(K[n])` on `X₀(N)` satisfying (S1)–(S5), then instantiation for 11a1.
 
-**Next step.** Build B1 (`RingClassTower.lean`).
+**Next step.** H2 (Heegner points over `K[n]`) and instantiation for 11a1.

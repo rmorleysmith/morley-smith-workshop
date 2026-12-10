@@ -7983,5 +7983,55 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   splitting and total ramification at `λ`); H2 (Heegner points `y_n ∈ E(K[n])` on `X₀(N)` satisfying (S1)–(S5)); the
   11a1 instantiation with lane A's (h5) (1.217).
 - **Classical link.** Kolyvagin (1990); Gross, *Kolyvagin's work on modular elliptic curves* (1991), §§3–6, 10.
-- **Open.** B1 (`RingClassTower.lean`), then H2 and the 11a1 instance.
+- **Open.** B1 (`RingClassTower.lean`, done in 1.228), then H2 and the 11a1 instance.
 - **Could parallel.** Cyclotomic / Stark–Heegner Euler systems plugging into the same Layer A + Layer B machine.
+
+### 1.228 Kolyvagin's Layer B, steps B1 and B3: the ring class tower `K[f] = ringClassField (intAddMulOrder K f)` and uniform torsion vanishing `E(L)[p] = 0` in every finite abelian extension `L/K` (10 Dec 2026)
+
+- **Status.** Lean, standard axioms only (`[propext, Classical.choice, Quot.sound]`; all 21 public declarations in
+  `TauTrack/Kolyvagin/RingClassTower.lean` checked with `#print axioms`; 0 warnings, 0 forbidden tokens, ≤ 100 chars/line).
+  - File: `TauTrack/Kolyvagin/RingClassTower.lean`.
+  - Main names:
+    - Abelian Galois levels: `AbelianGal`, `AbelianGal.mulEquiv`, **`abelianGaloisLevel`**, `abelianGaloisLevel_N`,
+      `abelianGaloisLevel_N_le`, `abelianGaloisLevel_incl_map`.
+    - B3 (torsion vanishing): **`eq_zero_of_commutator_fix`**, **`torsion_eq_zero_of_isAbelianGalois`**.
+    - Local–global Galois bridges: `absoluteGaloisGroupMap_mem_fixingSubgroup_of_isUnramifiedAt`,
+      `absoluteGaloisGroupMap_mem_fixingSubgroup_of_splits`,
+      **`exists_mem_inertia_restrictNormal_eq_of_forall`**.
+    - B1 (ring class tower): `ringClassFieldOf`, `ringClassFieldOf_one`, `ringClassFieldOf_le`,
+      `isUnramifiedAt_ringClassFieldOf`, `inertia_le_fixingSubgroup_ringClassFieldOf`,
+      `ncard_primesOver_ringClassFieldOf_of_inert`, `localGalois_le_fixingSubgroup_ringClassFieldOf_of_inert`,
+      `finrank_ringClassFieldOf_mul_unitIndex`, **`finrank_ringClassFieldOf_mul`**,
+      **`finrank_ringClassFieldOf_mul_over`**, **`inertia_ringClassFieldOf_mul_eq`**,
+      **`inertia_surjective_ringClassFieldOf_mul`**, **`isCyclic_fixingSubgroup_ringClassFieldOf_mul`**.
+  - No named inputs.
+- **Statement.**
+  - *Abelian Galois levels.* Every finite abelian `L : IntermediateField K (SeparableClosure K)` gives a `GaloisLevel`
+    for `W/K` with commutative group `AbelianGal K L ≃* Gal(L/K)`, open normal subgroup `L.fixingSubgroup`, and point
+    module `(W⁄L).toAffine.Point`.
+  - *B3 (`E(L)[p] = 0` for every finite abelian `L/K`, uniformly for all odd `p` including `p = 3`).* From
+    `RhoBarSurjective W p`, `[K : k] = 2`, `p ≠ 2`, and `IsUnit (p : K)`, the shears `u = [[1, 1], [0, 1]]` and
+    `l = [[1, 0], [1, 1]]` lie in `ρ̄_p(G_K)` as squares; setting `w = u l⁻¹ u = [[0, 1], [-1, 0]]`, the single
+    commutator `[w, u] ∈ [G_K, G_K]` acts as `(a, c) ↦ (a − c, 2c − a)`, which has no nonzero fixed vector in any
+    characteristic. Since `[G_K, G_K] ≤ L.fixingSubgroup`, `E(L)[p] = 0`.
+  - *B1 (ring class tower `K[f] = ringClassField (intAddMulOrder K f)` for a quadratic field `K`).*
+    - `K[1]` is the Hilbert class field (`ringClassFieldOf_one`); `f ∣ g → K[f] ≤ K[g]` (`ringClassFieldOf_le`).
+    - Every place `v ∤ f 𝓞 K` is unramified in `K[f]`, so local inertia `I_{K_v}` maps into `K[f].fixingSubgroup`
+      along every embedding `τ : Kˢ →ₐ[K] K_vˢ`.
+    - Every inert prime `v = (ℓ)` with `ℓ ∤ f` splits completely in `K[f]` (since `ℓ ∈ O_f`), so all of `G_{K_v}` maps
+      into `K[f].fixingSubgroup` (feeding `hsplit` in B6 and B7).
+    - Step degree: `[K[fℓ] : K] · [(𝓞 K)ˣ : O_{fℓ}ˣ] = [K[f] : K] · [(𝓞 K)ˣ : O_fˣ] · (ℓ + 1)`; for imaginary quadratic
+      `K` with `f ≠ 1` or `disc K ∉ {-3, -4}`, `[K[fℓ] : K[f]] = ℓ + 1`.
+    - Total ramification & inertia surjection: for every prime `w` of `K[fℓ]` above an inert `v = (ℓ)` (`ℓ ∤ f`),
+      `w.asIdeal.inertia Gal(K[fℓ]/K) = Gal(K[fℓ]/K[f])` (proved via the conductor of `M = K[fℓ] ^ I_w` dividing `O_f`
+      and global CFT norm limitation), and every `σ ∈ Gal(K[fℓ]/K[f])` lifts along any `τ` to an element of
+      `separableClosureInertiaSubgroup (v.adicCompletion K)` (feeding `hram` in B7).
+    - Cyclicity: since `e(w/v) ∣ ℓ + 1` is prime to `ℓ`, ramification is tame (`G₁ = 1`), so `Gal(K[fℓ]/K[f]) = G₀`
+      embeds in `G₀ / G₁` and is cyclic (`isCyclic_ramificationGroupGraded_zero`).
+- **Not in Lean.** H2 (Heegner points `y_n ∈ E(K[n])` on `X₀(N)` satisfying (S1)–(S5)); dihedral complex-conjugation
+  action on `Gal(K[f]/K)` (part of H2/(S4)); the 11a1 instantiation combining Layers A + B + B1 + B3 + H2 + lane A's
+  (h5) (1.217).
+- **Classical link.** Cox, *Primes of the Form x² + ny²*, §§7, 9; Gross, *Kolyvagin's work on modular elliptic curves*
+  (1991), §§2–3.
+- **Open.** H2 (Heegner points on `X₀(N)` over `K[n]`) and the 11a1 instantiation.
+- **Could parallel.** Ring class towers for any imaginary quadratic field and arbitrary odd prime `p` (including `p = 3`).
