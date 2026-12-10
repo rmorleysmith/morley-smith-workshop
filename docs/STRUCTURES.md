@@ -8151,3 +8151,49 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Open.** Next fundamental discriminants (`D = −7, −8`) and the uniform genus-character intertwining for all `D < 0`.
 - **Could parallel.** Every fundamental `D < 0` in Kohnen–Zagier's formula (reusing `AdjointD`, `LiftUnfoldD`,
   `PoincarePairingN`, `TwistCentral`, and `Split.Classes`).
+
+### 1.232 Exact root number `W = +1` and symmetric functional equation for `L(f₁₆ ⊗ f₂₇, s)` (`PsiSqRoot`)
+- **Status.** Lean, standard axioms only (`[propext, Classical.choice, Quot.sound]` or subset; all 68 public
+  declarations across `TauTrack/HodgeRho/PsiSqResidue.lean` (21), `TauTrack/HodgeRho/PsiSqGaussSum.lean` (38), and
+  `TauTrack/HodgeRho/RankinPsiSqSign.lean` (9) checked with `#print axioms`; 0 warnings, 0 forbidden tokens,
+  ≤ 100 chars/line, pure kernel `decide` with no `native_decide`).
+  - Files: `TauTrack/HodgeRho/PsiSqResidue.lean`, `TauTrack/HodgeRho/PsiSqGaussSum.lean`,
+    `TauTrack/HodgeRho/RankinPsiSqSign.lean`.
+  - Main names:
+    - Residue character (`PsiSqResidue.lean`): `chiI_sq`, `w24_sixteen`, `rhoSq`, `chiR_sq`, `psiC_sq_coord`,
+      `finitePart_conductor_psiSqGross`, `idealShift_psiSqGross`, `finiteCharacter_psiSq_apply`,
+      **`residueCharacter_psiSq_coord`**, `omega6`, `omega6_sq`, `omega6_cube`, `omega6_six`, `sgnExp`, `rhoExp`,
+      **`residueCharacter_psiSq_coord_omega6`**.
+    - Different ideal & Gauss sum (`PsiSqGaussSum.lean`): `minpoly_zeta_int`, **`differentIdeal_Kz`**, `y0Val`,
+      `y0Val_mul_six_mul_diff`, `spanSingleton_y0Val_mul`, `DualOf`, `y0Sub`, `hy0Sub`, `trace_coord_int`,
+      **`trace_y0Val_mul_coord`**, `fourierChar_div_six`, `traceAddChar_y0Sub_coord`, `quotEquiv`, `z6ToC`, `z6Pow`,
+      `z6ToC_z6Pow`, `gaussTermZ`, `z6ToC_gaussTermZ`, `blockSum`, `blockSum_0`..`blockSum_5`, `sum6_blockSum`,
+      **`gaussSum_psiSq_y0Sub`**.
+    - Root number & symmetric FE (`RankinPsiSqSign.lean`): `psiSqXiData'`, `rootIdeal_psiSqXiData'`,
+      `harmonicDegree_psiSqGross`, `tau1_y0Val_pow_four`, `harmonicFactor_psiSqGross_y0Val`,
+      **`heckeXiRoot_psiSqXiData'`**, `heckeXi_psiSqXiData'_eq`, **`rootNumberRS_eq_one`**,
+      **`LambdaRS_five_sub_eq`**.
+  - No named inputs.
+- **Statement.**
+  - *Primitive residue character (`PsiSqResidue.lean`).* Using `chiI_sq` (`χ_i(g)² = ±g²`) and `chiR_sq`
+    (`χ_ρ(g)² = ρ^k g²`), `PsiSqGross.primitive.residueCharacter` on `coord c mod (6)` equals `ω₆^{sgnExp + rhoExp}`
+    when `2 ∤ normC c` and `3 ∤ normC c`, and `0` otherwise (`ω₆ = F1Form.w24 ^ 4 = e^{2πi/6}`).
+  - *Different ideal & Gauss sum (`PsiSqGaussSum.lean`).* From `minpoly ℤ ζ = X⁴ − X² + 1` and
+    `conductor_mul_differentIdeal`, `differentIdeal ℤ (𝓞 Kz) = (4ζ³ − 2ζ)`. Setting `y₀ = (1 − 2ζ²)/36` gives
+    `y₀ · 6 · (4ζ³ − 2ζ) = ζ` (a unit), hence `y₀ 𝔣 𝔡 = 1`, `y₀ ∈ 𝔣^∨`, and `Tr_{K/ℚ}(y₀ · coord c) = c₂ / 6`.
+    Pulling TauCeti's Gauss sum back along `quotEquiv : (Fin 6)⁴ ≃ 𝓞 Kz ⧸ (6)` and evaluating in `ℤ[ω₆]` (basis
+    `{1, ω₆}`) across six `216`-term blocks indexed by `c₀ ∈ Fin 6` by kernel `decide` yields
+    `(12, −12) + (0, 0) + (0, 12) + (0, 0) + (24, 0) + (0, 0) = (36, 0)`, i.e. **`τ(Ψ², y₀) = 36`**.
+  - *Exact root number and functional equation (`RankinPsiSqSign.lean`).* With explicit `HeckeXiData` `psiSqXiData'`
+    at `y₀`, the root ideal is `⊤` (`χ_u(⊤) = 1`), the total harmonic degree is `4` (`(−i)⁴ = 1`), and the harmonic
+    factor is `τ₁(y₀)⁴ = 9 / 36⁴ > 0`, so `heckeXiRoot psiSqGross psiSqXiData' = 36 / √1296 = 1`. By the identity
+    theorem `heckeXi` is independent of the choice of `HeckeXiData`, and comparing functional equations at `s = 2`
+    (where `Λ(4) ≠ 0`) proves **`rootNumberRS = 1`** and **`Λ(5 − s) = Λ(s)`** unconditionally for
+    `Λ(s) = 432^s Γ_ℂ(s) Γ_ℂ(s − 2) L(f₁₆ ⊗ f₂₇, s)`.
+- **Not in Lean.** Central value `L(f₁₆ ⊗ f₂₇, 5/2)` and its relation to periods / Beilinson–Bloch.
+- **Classical link.** E. Hecke, *Math. Z.* 6 (1920), 11–51; J. Neukirch, *Algebraic Number Theory*, Ch. VII, §§6–8;
+  R. A. Rankin (1939); A. Selberg (1940); G. Shimura (1976).
+- **Open.** Lane C M1–M4 is complete; next lane C items (if pursued) are `H²` inertia invariants or the étale cycle
+  class comparison.
+- **Could parallel.** Exact root numbers of other Grössencharaktere over cyclotomic fields via explicit `y₀` with
+  `y₀ 𝔣 𝔡 = 1` and block-decided Gauss sums in `ℤ[ω_m]`.
