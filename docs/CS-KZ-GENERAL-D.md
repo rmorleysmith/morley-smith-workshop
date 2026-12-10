@@ -139,7 +139,24 @@ genus-character Gauss sum on `L/tL` in any of them.
     **`kohnenZagierMinusThree`** (`c(3)²/⟨h, h⟩ = 8!/π⁹ · 3^{17/2} · L(ΔE₆ ⊗ χ₋₃, 9)/⟨ΔE₆, ΔE₆⟩`, unconditional),
     and **`L_deltaE6_chiNeg3_nine_pos`** / **`L_deltaE6_chiNeg3_nine_ne_zero`** as immediate corollaries.
 
-**Next steps (beyond `D = −3`).**
-1. Instantiate `D = −7, −8` (reusing `TwistGeneral`, `TwistKernelD`, `LiftIntegralD`, `LiftUnfoldD`, `AdjointD`,
-   `PoincarePairingN`).
-2. Prove the finite intertwining identity uniformly for all fundamental `D < 0` (genus-character Gauss sums on `L/tL`).
+- **Phase B uniform for ALL fundamental `D < 0`** (STRUCTURES 1.233 — **COMPLETE**):
+  - `ShimuraKohnen/GaussSign.lean`: exact odd-prime quadratic Gauss sum sign `quadGaussP_eq` (from
+    `Braiding.rankOneModule_gaussSum_eq`), complete quadratic sum `sum_eRat_quad_prime`, and squarefree
+    reciprocity product `prod_odd_gauss_reciprocity`.
+  - `ShimuraKohnen/TwistLocal.lean`: local Weil-representation intertwining at every odd prime (`whatP_fourier`)
+    and at `2` for all four cases `D₂ ∈ {1, −4, 8, −8}` (`what2_fourier`).
+  - `ShimuraKohnen/TwistAllD.lean`: prime-discriminant decomposition (`NegFundData`), product formula for
+    TauCeti's `binaryFormGenusChar` (`binaryFormGenusChar_eq_prod_chiForm`), CRT factorization of `Ŵ`
+    (`what_eq_prod`), uniform `TwistDatum.SIdentity` (`sIdentity_toTwistDatum`), and **`kdD D hD hDneg : KDatum`**
+    for EVERY negative fundamental discriminant `D < 0`, immediately yielding `shkLiftAllD`, `lift_adjoint_allD`,
+    cusp decay, and `adjPairAllD : PlusPair` uniformly for all fundamental `D < 0`.
+
+**Next steps (uniform Kohnen–Zagier for ALL fundamental `D < 0`).**
+1. Phase C uniform (`LiftZeroAllD`, `LiftFourierAllD`, `LiftCuspAllD`): read off `Ŵ_μ(0, b, n) = [b ≡ tμ (2t)] χ_D(n) i√|D|`
+   from `what_eq_prod` at `a = 0`, unfold `kdD.shkLift` uniformly, and prove `Φ_D(phiTenPlus) = C_D c(|D|) ΔE₆`
+   for every fundamental `D < 0`.
+2. Phase D uniform (`AdjointAllD`): level-`D²` `u`-integral (`Δ(Q) = D²`), `Split.Classes` orbit unfolding,
+   Birch's identity with `g(χ_D) = i√|D|`, and level-`D²` ray integral via `TwistCentral` to get `b_{|D|}`.
+3. Phase E uniform (`KohnenZagierAllD`): pair `adjPairAllD` with `P_{|D|}` (`PoincarePairingN`) to conclude
+   `c(|D|)²/⟨h, h⟩ = 8!/π⁹ · |D|^{17/2} · L(ΔE₆ ⊗ χ_D, 9)/⟨ΔE₆, ΔE₆⟩` (and `L(ΔE₆ ⊗ χ_D, 9) ≥ 0`) for EVERY
+   fundamental discriminant `D < 0`.
