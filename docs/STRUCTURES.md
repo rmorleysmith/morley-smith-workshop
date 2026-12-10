@@ -8197,3 +8197,61 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   class comparison.
 - **Could parallel.** Exact root numbers of other Grössencharaktere over cyclotomic fields via explicit `y₀` with
   `y₀ 𝔣 𝔡 = 1` and block-decided Gauss sums in `ℤ[ω_m]`.
+
+### 1.234 Weil positivity equivalences across the S75 explicit-formula tower (`WeilConverse`, `WeilEquivalence`; S80 stages W1–W3)
+- **Status.** Lean, standard axioms only (`[propext, Classical.choice, Quot.sound]`; all 57 public declarations across
+  `TauTrack/S75/WeilConverse.lean` (29) and `TauTrack/S75/WeilEquivalence.lean` (28) checked with `#print axioms`;
+  0 errors, 0 warnings, 0 forbidden tokens, 0 lines > 100 chars; both files use the Lean 4.37 `module` system).
+  - Files: `TauTrack/S75/WeilConverse.lean`, `TauTrack/S75/WeilEquivalence.lean`.
+  - Main names:
+    - Generic converse engine (`WeilConverse.lean`): `summable_analyticOrderNatAt_div_one_add_norm_sq`,
+      `norm_bilatFourier_le_div_one_add_norm_sq`, `summable_norm_zeroSide`, `shiftZeroSide`,
+      `zeroSide_weilConv_shift_add`, `shiftZeroSide_neg_of_real_sym`, `norm_shiftZeroSide_le_complex`,
+      `norm_shiftZeroSide_le_real`, **`eq_zero_of_bounded_zeroExpSum`**, `exists_bump_re_bilatFourier_pos`,
+      **`re_eq_half_of_zeroSide_weilConv_nonneg`**, **`re_eq_half_of_explicitFormula_weil_positivity`**,
+      **`forall_re_eq_half_iff_explicitFormula_weil_positivity`**, `weilLapReal`,
+      **`re_eq_half_of_zeroSide_real_pole_zero_nonneg`**, **`re_eq_half_of_orderLE_real_pole_zero_nonneg`**.
+    - Equivalences & Barner–Weil bridge (`WeilEquivalence.lean`):
+      **`riemannHypothesis_iff_weilPositivity`**, **`riemannHypothesis_iff_weilPositivity_real_pole_zero`**,
+      `barnerArchimedean`, `barnerArchimedeanReal`, `barnerNonArchimedean`, `barnerNonArchimedeanReal`,
+      `realWeilConv`, **`barnerArchimedean_eq_neg_zetaArchSide`**, **`tsum_barnerNonArchimedean_eq_primeSide`**,
+      **`riemannHypothesis_iff_barnerWeilPositivity`**, **`riemannHypothesis_iff_barnerWeilPositivity_real`**,
+      **`dedekindERH_iff_weilPositivity`**, **`dedekindERH_iff_weilPositivity_real_pole_zero`**,
+      **`dirichletGRH_iff_weilPositivity`**, **`grh_iff_weilPositivity`**,
+      **`IsRayCompletion.heckeGRH_iff_weilPositivity`**, **`rayClassGRH_iff_weilPositivity`**,
+      **`heckeClassGRH_iff_weilPositivity`**, `IsCuspCompletion.weil_positivity`,
+      **`IsCuspCompletion.grh_iff_weilPositivity`**, **`IsCuspCompletion.grh_iff_weilPositivity_real`**.
+  - No named inputs. Pre-work audit also verified all six S75 explicit formulas (`zetaExplicitFormula`,
+    `dedekindExplicitFormula`, `dirichletExplicitFormula`, `heckeClassExplicitFormula`,
+    `IsRayCompletion.explicitFormula`, `IsCuspCompletion.explicitFormula`) depend only on
+    `[propext, Classical.choice, Quot.sound]`, with RH/ERH/GRH never assumed anywhere in the chain.
+- **Statement.**
+  - *Generic converse (`WeilConverse.lean`).* Let `ξ : ℂ → ℂ` be entire with zeros in `0 ≤ Re ρ ≤ 1` and
+    `Σ m_ρ / (1 + ‖ρ‖)² < ∞` (automatic from `OrderLE ξ A`, `A < 2`). Pairing `L = D² − 1/4` with `e^{(s − 1/2)x}`
+    gives `‖û(s)‖ ≤ 6 C_u / (1 + ‖s‖)²` on the closed strip, making `zeroSide ξ` absolutely summable on `C²_c`.
+    Polarizing `u(t) = φ(t − x) + c φ(t)` at `c = ±1, ±i` bounds `‖B(x)‖ ≤ 2 Re A` for
+    `B(x) = Σ m_ρ (φ ⋆ φ̃)^(ρ) e^{(ρ − 1/2)x}` (and for real `g = L φ` when `m_{1 − ρ} = m_ρ`, `B` is even and
+    `c = ±1` alone gives `‖B(x)‖ ≤ Re A` while annihilating `ĝ(0) = ĝ(1) = 0`). For any off-line zero `ρ₀`, the
+    one-sided Laplace transform `L(z) = ∫_0^∞ B(±x) e^{−zx} dx` is holomorphic on `Re z > 0`, agrees with the
+    resolvent `R(z) = Σ c_ρ / (z ∓ (ρ − 1/2))` on `Re z > 1`, and extends across the path-connected punctured
+    half-plane `{Re z > 0} \ Z`; multiplying by `z − z₀` forces `c_{ρ₀} = 0`, contradicting a small bump `φ` with
+    `Re φ̂(ρ₀) > 0` and `Re φ̂(1 − ρ̄₀) > 0`.
+  - *Equivalence tower & Barner–Weil bridge (`WeilEquivalence.lean`).* Combining the converse with the unconditional
+    S75 explicit formulas yields full `↔` equivalences between:
+    1. `RiemannHypothesis` and Weil positivity for `ζ` (`C²_c(ℝ, ℂ)`, real pole-annihilated `C^∞_c(ℝ, ℝ)`, and the
+       real-space Barner–Weil form matching `−zetaArchSide` to
+       `(log(4π) + γ) f(0) + ∫_0^∞ (e^{t/2}(f(t) + f(−t)) − 2 f(0)) / (e^t − e^{−t}) dt` and `primeSide` to
+       `Σ_p Σ_{k ≥ 1} (log p) p^{−k/2} (f(k log p) + f(−k log p))`);
+    2. `DedekindERH K` for every number field `K` (`C²_c(ℝ, ℂ)` and real pole-annihilated `C^∞_c(ℝ, ℝ)`);
+    3. `DirichletGRH χ.character` for every primitive `χ ≠ 1` (real or complex), and global `TauCeti.GRH` across all
+       moduli and characters;
+    4. `HeckeGRH` for every nontrivial ideal class character and every nontrivial (ramified or unramified) primitive
+       ray class character `ψ ≠ 1` of any number field `K` (unconditionally via `exists_isRayCompletion`);
+    5. critical-line zeros of any automorphic cusp completion `IsCuspCompletion μ Q a F` (both `C²_c(ℝ, ℂ)` and real
+       `C^∞_c(ℝ, ℝ)` without pole conditions).
+- **Not in Lean.** Stage L of S80 (multiplicity-weighted Li's criterion, `ξ′/ξ` Taylor derivative formula, and GRH Li
+  criterion across S75 families).
+- **Classical link.** A. Weil (1952); K. Barner, *J. Number Theory* 13 (1981), 399–416; E. Bombieri (2000).
+- **Open.** S80 Stage L (`LiCriterion.lean`, `LiDerivative.lean`, `LiCriterionGRH.lean`).
+- **Could parallel.** Any future S75 `ExplicitFormulaFor` completion (e.g., higher-degree automorphic `L`-functions)
+  gets its Weil positivity equivalence in one line from `forall_re_eq_half_iff_explicitFormula_weil_positivity`.
