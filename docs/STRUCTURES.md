@@ -8382,9 +8382,99 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     (`χ ≠ 1`, real or complex) + global `TauCeti.GRH`, ideal class & ramified primitive ray class `L(s, ψ)`, and
     automorphic cusp completions `IsCuspCompletion`.
 - **Not in Lean.** Stage BN of S80 (Beurling–Nyman `L²(0, 1)` criterion, deferred).
-- **Classical link.** X.-J. Li, *J. Number Theory* 65 (1997), 325–333; E. Bombieri & J. C. Lagarias,
-  *J. Number Theory* 77 (1999), 274–287; J. C. Lagarias, *J. Number Theory* 126 (2007), 137–156.
+- **Classical link.** X.-J. Li, *J. Number Theory* 65 (1997), 325–333 (`doi:10.1006/jnth.1997.2137`);
+  E. Bombieri & J. C. Lagarias, *J. Number Theory* 77 (1999), 274–287 (`doi:10.1006/jnth.1999.2392`);
+  J. C. Lagarias, *Ann. Inst. Fourier* 57(5) (2007), 1689–1740 (`doi:10.5802/aif.2311`).
 - **Open.** S80 Stages W and L are complete; Stage BN (Beurling–Nyman) remains deferred/optional.
 - **Could parallel.** Any future `OrderLE F 1` automorphic completion gets Stages L1–L4 directly from
   `unbounded_zeros_of_unbounded_logDeriv`, `forall_re_eq_half_iff_liCoeff_pos`, and
   `liCoeff_eq_re_iteratedDeriv_pow_mul_log_div_of_one_sub{_conj}`.
+
+### 1.236 S81: Real-space Barner–Weil for Dedekind & Dirichlet, Odlyzko–Poitou discriminant bounds, Hilbert tower finiteness, and analytic corollaries (10 Dec 2026)
+
+- **Origin.** S81 (`s81/odlyzko-barner-corollaries`), building directly on S75's unconditional explicit formulas and S80's
+  Stage W/L equivalences (`1.234`–`1.235`) together with TauCeti's `HilbertTower`, `Discriminant.Tower`,
+  `EulerKronecker`, `ChowlaSelberg`, `Hadamard.Paired`, and `Prime.OneSided` modules.
+- **Status.** Proved in Lean (`module` system, standard axioms `[propext, Classical.choice, Quot.sound]`, 155/155
+  theorem declarations audited via `#print axioms`, 0 errors, 0 warnings, 0 lines > 100 chars):
+  - `TauTrack/S75/BarnerRealSpace.lean` (1,675 lines), `TauTrack/S75/SechPositivity.lean` (2,221 lines),
+    `TauTrack/S75/OdlyzkoPoitou.lean` (868 lines), `TauTrack/S75/AnalyticCorollaries.lean` (1,118 lines).
+  - Key declarations:
+    - Real-space Barner–Weil (`BarnerRealSpace.lean`): `barnerArchimedeanOdd{_Real}`,
+      `barnerArchimedeanComplex{_Real}`, `barnerDirichletArchimedean{_eq_neg_dirichletArchSide}`,
+      `barnerDedekindArchimedean{_eq_neg_dedekindArchSide}`, `barnerDirichletNonArchimedean`,
+      `barnerDedekindNonArchimedean{_Real}`, `tsum_barnerDirichletNonArchimedean_eq_primeSide`,
+      `tsum_barnerDedekindNonArchimedean_eq_primeSide`, **`dedekind_barnerExplicitFormula`**,
+      **`dedekind_odlyzko_master_ineq`**, **`dirichlet_barnerExplicitFormula`**,
+      **`dedekindERH_iff_barnerWeilPositivity{_real}`**, **`dirichletGRH_iff_barnerWeilPositivity`**,
+      **`grh_iff_barnerWeilPositivity`**.
+    - Critical-strip positivity & exact Odlyzko limit integrals (`SechPositivity.lean`): `odlyzkoBump`,
+      `odlyzkoKernel`, `sechWeight`, **`integral_exp_div_cosh_pi`**, `integral_exp_div_cosh_pi_shift`,
+      `cosh_div_cosh_eq_integral`, **`re_bilatFourier_odlyzkoKernel_nonneg`**, `integral_odlyzko_real_uncond`
+      (`= 1`), `integral_odlyzko_complex_uncond` (`= −2 log 2`), `integral_odlyzko_real_erh` (`= log 2 + π/2`),
+      `tendsto_barner{Real,Complex}_integral_odlyzko{Kernel,Bump}`.
+    - Odlyzko–Poitou, Odlyzko–Serre, and Hilbert class field towers (`OdlyzkoPoitou.lean`):
+      **`odlyzko_poitou_log_discr`**, **`odlyzko_poitou_rootDiscr`**,
+      **`exists_finrank_le_of_rootDiscr_lt`**, **`exists_finrank_le_of_isTotallyReal_of_rootDiscr_lt`**,
+      `twenty_lt_odlyzkoComplexConst`, `fiftysix_lt_odlyzkoRealConst`,
+      **`odlyzko_serre_log_discr_of_erh`**, **`odlyzko_serre_rootDiscr_of_erh`**,
+      **`exists_finrank_le_of_rootDiscr_lt_of_erh`**,
+      **`exists_finrank_le_of_isTotallyReal_of_rootDiscr_lt_of_erh`**,
+      `fortyone_lt_odlyzkoERHComplexConst`, `oneEightyFive_lt_odlyzkoERHRealConst`,
+      `differentIdeal_eq_top_of_isUnramifiedAt`, `rootDiscr_eq_of_isUnramifiedAt`,
+      **`exists_finrank_le_of_unramified_of_rootDiscr_lt`**,
+      **`exists_finrank_le_of_unramified_of_isTotallyReal_of_rootDiscr_lt`**,
+      `hilbertTower`, `finrank_hilbertTower_succ`, `rootDiscr_hilbertTower`,
+      **`hilbertTower_terminates_of_rootDiscr_lt`**,
+      **`hilbertTower_terminates_of_isTotallyReal_of_rootDiscr_lt`**,
+      **`hilbertTower_terminates_of_rootDiscr_lt_of_erh`**,
+      **`hilbertTower_terminates_of_isTotallyReal_of_rootDiscr_lt_of_erh`**.
+    - Analytic corollaries (`AnalyticCorollaries.lean`):
+      - Ihara (2006) & Chowla–Selberg: **`liCoeff_dedekindXi_one_eq`**, `liCoeff_dedekindXi_one_pos`,
+        **`ihara_eulerKronecker_lower_bound`**, `liCoeff_zeta_one_eq`, `eulerMascheroniConstant_gt_log_four_pi_sub_two`,
+        `eulerKroneckerConstant_eq_of_chowlaSelberg`, **`liCoeff_dedekindXi_one_eq_of_chowlaSelberg`**,
+        **`chowlaSelberg_classMean_lt_one_add_eulerMascheroni`**;
+      - Lagarias (1999) strong positivity: `forall_re_eq_half_of_re_logDeriv_nonneg`,
+        **`riemannHypothesis_iff_re_logDeriv_xi_{pos,nonneg}`**,
+        **`dedekindERH_iff_re_logDeriv_dedekindXi_{pos,nonneg}`**,
+        **`dirichletGRH_iff_re_logDeriv_dirichletXi_{pos,nonneg}`**, **`grh_iff_re_logDeriv_{pos,nonneg}`**;
+      - Yun–Zhang (2017, Prop. B.1) derivative positivity:
+        **`zetaEntireCompletion_{real_,}iteratedDeriv_pos_of_rh`**,
+        **`zetaEntireCompletion_iteratedDeriv_half_pos_of_rh`**,
+        **`dedekindXi_{real_,}iteratedDeriv_pos_of_erh`**,
+        **`dedekindXi_iteratedDeriv_half_{,even_}pos_of_erh`**;
+      - Unconditional `Ω_±(x^{1/2 − ε})` Chebyshev oscillations:
+        **`not_eventually_neg_rpow_le_primePsi_sub`**, **`frequently_primePsi_sub_lt_neg_rpow`**,
+        **`not_eventually_primePsi_sub_le_rpow_of_{no_real_zero,erh}`**,
+        **`not_eventually_neg_rpow_le_psi_sub`**, **`not_eventually_psi_sub_le_rpow`**,
+        **`frequently_psi_sub_lt_neg_rpow`**, **`frequently_rpow_lt_psi_sub`**.
+  - No named inputs.
+- **Statement.**
+  - *Barner real-space formulas (`BarnerRealSpace.lean`).* Extends Barner's real-space archimedean integral from
+    `Γ_ℝ(s)` (`ζ`) to `Γ_ℝ(s + 1)` (odd Dirichlet characters) and `Γ_ℂ(s)` (complex places of `K`), and expresses the
+    prime sides as prime-power sums over `Nat.Primes` and `HeightOneSpectrum (𝓞 K)`. Yields pure-Mathlib real-space
+    Barner–Weil explicit formulas and positivity equivalences for `ζ`, every Dedekind `ζ_K`, every primitive Dirichlet
+    `L(s, χ)`, and global `GRH`, plus the real master inequality `dedekind_odlyzko_master_ineq`.
+  - *Odlyzko–Poitou, Odlyzko–Serre, and Hilbert towers (`SechPositivity.lean`, `OdlyzkoPoitou.lean`).* Applying
+    `dedekind_odlyzko_master_ineq` to `odlyzkoKernel T x = odlyzkoBump T x / cosh(x / 2)` (whose bilateral Fourier
+    transform has nonnegative real part on the entire open strip `0 < Re ρ < 1` via the `sech` contour shift and Fubini,
+    with no ERH assumed) yields the sharp unconditional Odlyzko–Poitou bound
+    `r₁ (log(4π) + γ + 1 − ε) + 2 r₂ (log(4π) + γ − ε) − C ≤ log |d_K|` (`≈ 60.84^{r₁/n} 22.38^{2r₂/n}`, smashing
+    Minkowski's `7.39 / 5.80` bound), while `odlyzkoBump T` under `DedekindERH K` yields Odlyzko–Serre's sharp ERH bound
+    (`≈ 215.33^{r₁/n} 44.76^{2r₂/n}`). Since `differentIdeal (𝓞 K) (𝓞 L) = ⊤` in any finite unramified extension keeps
+    `rootDiscr L = rootDiscr K`, any number field with `rootDiscr K < 4π e^γ` (or totally real `< 4π e^{1 + γ}`, and
+    `< 8π e^γ` / `< 8π e^{γ + π/2}` under ERH) has uniformly bounded unramified degree and a finite Hilbert class field
+    tower terminating at a field of class number `1`.
+  - *Analytic corollaries (`AnalyticCorollaries.lean`).* Combines S75's `DedekindOrigin` + `LiEquivalence` with
+    TauCeti's `EulerKronecker`, `ChowlaSelberg`, `Hadamard.Paired`, and `Prime.OneSided` to prove Ihara's exact identity
+    and unconditional lower bound on `γ_K` (plus the unconditional `< 1 + γ` upper bound on the Chowla–Selberg class mean
+    of `log(4π Im τ |η(τ)|⁴)` for every imaginary quadratic field), Lagarias's (1999) `Re(ξ′/ξ) > 0` equivalence across
+    `ζ`/`ζ_K`/Dirichlet/GRH, Yun–Zhang's (2017) strict derivative positivity on `(1/2, ∞)` and at `s = 1/2` under
+    RH/ERH, and unconditional `Ω_±(x^{1/2 − ε})` oscillation of `ψ(x) − x` and `ψ_K(x) − x`.
+- **Classical link.** A. M. Odlyzko, *Invent. Math.* 29 (1975), 275–286 (`doi:10.1007/BF01389854`) and
+  *Acta Arith.* 29 (1976), 275–297 (`doi:10.4064/aa-29-3-275-297`); G. Poitou, *Séminaire Bourbaki* Exp. 479, LNM 567
+  (1977), 136–153 (`doi:10.1007/BFb0089808`); K. Barner, *J. Reine Angew. Math.* 323 (1981), 139–152
+  (`doi:10.1515/crll.1981.323.139`); J. C. Lagarias, *Acta Arith.* 89 (1999), 217–234 (`doi:10.4064/aa-89-3-217-234`);
+  Y. Ihara, *Progr. Math.* 253 (2006), 407–451 (`doi:10.1007/978-0-8176-4532-8_5`); Z. Yun & W. Zhang,
+  *Ann. of Math.* 186 (2017), 767–911 (`doi:10.4007/annals.2017.186.3.2`).
+- **Open.** Ready for Palomar promotion as two pure-Mathlib Comparator entries (`WeilPositivityGRH` and `OdlyzkoPoitou`).
