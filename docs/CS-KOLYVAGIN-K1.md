@@ -545,7 +545,11 @@ Layer B builds such a family from a Heegner system.
   - Generalized dihedrality of `ringClassFieldOf K f` (`conjGal_mem_fixingSubgroup_ringClassFieldOf`, `res_conjGal_ringClassFieldOf`), compatible tower generators `ringClassGen`, arbitrary-class-number transversals `ringClassTransversal`, and automatic `dvd_prime_add_one_and_trace_of_kolyvaginPlace`.
   - Clean arithmetic interface `RingClassHeegnerPoints`, **`kolyvagin_selmer_eq_span`**, **`kolyvagin_rank_and_sha_over_K`** (`rank E(K) = 1 ∧ Ш(E/K)[p] = 0`), descent to `ℚ` for both signs (**`kolyvagin_over_rat_of_sign_neg_one`**, **`kolyvagin_over_rat_of_sign_one`**), and concrete instantiations for **`11a1`** (`p = 3, 7, 13, 17, 19`, plus generic `p ≠ 5, 11`) and **`37a1`** (`p = 3` with `(0, 0) ∉ 3·37a1(ℚ(√−7))`, plus generic `p ≠ 19, 37`) discharging `(h1), (h2), (h3), (h5)`.
 
-**Not started.**
-- H2: genuine Heegner points `y_n ∈ E(K[n])` on `X₀(N)` satisfying `RingClassHeegnerPoints` (for `11a1`, via `Y₁(11) ≅ 11a3 → 11a1` + Level-1 Main Theorem of CM + DVR isogeny reduction).
+- `Heegner/{AlgebraicEndomorphism, ModularPolynomialKronecker, MainTheoremCM, Level11JMap, Level11Neg8, Level11Kronecker, Level11HeegnerSystem}.lean` (**H2 COMPLETE for `11a1`**, 11 Dec 2026, STRUCTURES 1.240):
+  - `End_alg(E_L) ≃+* L.lattice.leftOrder` and `hilbertClassPolynomialInt : ℤ[X]`;
+  - `modularPoly p : ℤ[X][X]` + Kronecker congruence mod `p`;
+  - Level-1 First Main Theorem of CM (`splittingField_hilbertClassPolynomialInt_eq_ringClassFieldOf`, `adjoin_jRCF_eq_top`, `ringClassArtinEquiv_jRCF`, `ringClassArtinEquiv_jRCF_with_upper_sign` via 15-line `abelian_action_sign_rigidity`, zero DVR isogeny reduction);
+  - Exact integer `J₁/J₂` map on `11a1` with degree-12 fibers (`card_fiber_J1_le_twelve`), universal integrality (`isIntegral_XY_of_isIntegral_J1`), Fricke `point11C_w11`, Hecke Eichler identity `sum_point11C_primitiveReps`, `D = −8` base point (`Level11Neg8`), and smooth Level-11 Kronecker congruences `psiX, psiY` (`Level11Kronecker`);
+  - Full `RingClassHeegnerPoints` instances `heegnerPoints_11a1_Kneg7` and `heegnerPoints_11a1_Kneg2`, proving **completely unconditional** `sha_11a1_three_eq_bot`, `sha_11a1_seven_eq_bot`, `sha_11a1_thirteen_eq_bot`, `sha_11a1_seventeen_eq_bot`, `sha_11a1_nineteen_eq_bot`, `kolyvagin_11a1_Kneg7_unconditional`, and `kolyvagin_11a1_Kneg2_unconditional`.
 
-**Next step.** H2 (genuine Heegner points over `K[n]` for `11a1`).
+**Next step.** H2 for `37a1`, Palomar promotion of `MainTheoremCM` and unconditional `Ш(11a1/ℚ)[p] = 0`, and level-`N` central-value / Tunnell bridge.
