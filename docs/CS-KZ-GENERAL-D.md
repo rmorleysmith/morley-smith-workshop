@@ -151,12 +151,8 @@ genus-character Gauss sum on `L/tL` in any of them.
     for EVERY negative fundamental discriminant `D < 0`, immediately yielding `shkLiftAllD`, `lift_adjoint_allD`,
     cusp decay, and `adjPairAllD : PlusPair` uniformly for all fundamental `D < 0`.
 
-**Next steps (uniform Kohnen–Zagier for ALL fundamental `D < 0`).**
-1. Phase C uniform (`LiftZeroAllD`, `LiftFourierAllD`, `LiftCuspAllD`): read off `Ŵ_μ(0, b, n) = [b ≡ tμ (2t)] χ_D(n) i√|D|`
-   from `what_eq_prod` at `a = 0`, unfold `kdD.shkLift` uniformly, and prove `Φ_D(phiTenPlus) = C_D c(|D|) ΔE₆`
-   for every fundamental `D < 0`.
-2. Phase D uniform (`AdjointAllD`): level-`D²` `u`-integral (`Δ(Q) = D²`), `Split.Classes` orbit unfolding,
-   Birch's identity with `g(χ_D) = i√|D|`, and level-`D²` ray integral via `TwistCentral` to get `b_{|D|}`.
-3. Phase E uniform (`KohnenZagierAllD`): pair `adjPairAllD` with `P_{|D|}` (`PoincarePairingN`) to conclude
-   `c(|D|)²/⟨h, h⟩ = 8!/π⁹ · |D|^{17/2} · L(ΔE₆ ⊗ χ_D, 9)/⟨ΔE₆, ΔE₆⟩` (and `L(ΔE₆ ⊗ χ_D, 9) ≥ 0`) for EVERY
-   fundamental discriminant `D < 0`.
+**Done (11 Dec 2026, STRUCTURES 1.237 — COMPLETE FOR ALL FUNDAMENTAL `D < 0` AND ALL THREE 1D ODD-`λ` WEIGHTS `S₁₈, S₂₂, S₂₆`).**
+1. Shared Gauss-sum & `a = 0` foundation (`GaussAllD.lean`): `what_zero_allD`, exact `gaussSum_chiD` (`i√|D|`), `kronDisc_eq_fundamentalDiscriminantChar`, `plusFundamental_of_isFundamentalDiscr_neg`, `muD`, `kdD_W_splitTriangularForm`.
+2. Phase C uniform (`LiftZeroAllD.lean`, `LiftFourierAllD.lean`, `LiftCuspAllD.lean`): unified odd/even `D` unfolding via `hMuOfD`, scaled Cauchy radius `πy²/(4|D|)`, generic `shkCuspAllD : CuspForm 𝒮ℒ (2λ)`, and unconditional witnesses `shkLiftAllD_hTen_eq` (`ΔE₆`) and `shkLiftAllD_hTwelve_apply` (`ΔE₄E₆`).
+3. Phase D uniform (`AdjointAllD.lean`): generic weight-`2n + 2` `u`-integral (`Δ(Q) = D²`), `Split.Classes` orbit unfolding, level-`D²` ray integral `rayFD_eq`, Birch via `gaussSum_chiD`, and **`adjFourierAllD_cuspForm`** / `adjFourierAllD_deltaE6`.
+4. Phase E uniform & higher weights (`KohnenZagierAllD.lean`, `PoincareWeightK.lean`, `KohnenZagierWeightK.lean`): general one-dimensional weight-`2m` (`m ≥ 5`) Kohnen–Zagier theorem **`kohnenZagierWeightK_of_finrank_eq_one`** instantiated unconditionally across EVERY fundamental `D < 0` for **`ΔE₆` (`kohnenZagierAllD`)**, **`ΔE₄E₆` (`kohnenZagierTwelveAllD`)**, and **`ΔE₄²E₆` (`kohnenZagierFourteenAllD`)**, with Waldspurger non-negativity, exact vanishing (`L = 0 ⇔ c(|D|) = 0`), and Petersson-free rational ratios normalized at `D = −3`.

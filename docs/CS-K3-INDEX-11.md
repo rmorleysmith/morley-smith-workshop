@@ -204,17 +204,7 @@ K1. Numerics: `scripts/numerics/descent_11a1_twist_neg7.py` (integers and ration
 - `no_rat_of_int` still fails at the final `exact_mod_cast` step. The fix is to state the integer equations as
   `((F a b c : ℤ) : ℚ) = ((r * d ^ 2 : ℤ) : ℚ)` and then apply `exact_mod_cast`.
 
-**Next steps, in order.**
-1. Finish `Obstruction.lean`: the six descents, mod 4 and mod 7.
-2. `Model`: add `projFactor_betaA` and `norm_sub_betaA`, giving `N(a − β) = m(a)` via `PowerBasis.norm_algebraMap_sub_gen`.
-   Then add the linear units `β`, `a − β` with cofactors to 154, and `mem_selmerGroupA_of_dvd`.
-3. `Count.lean`:
-   - `#A(S154, 2) ≤ 4·2⁵`, from `selmerGroup.valuation`, `valuation_ker_eq`, and Kummer–Dedekind at 7 and 11
-     (`Ideal.liesOver_span_iff`);
-   - the sign and parity map `ℚˣ/□ → (ℤ/2)⁴`, giving `#H ≤ 8`.
-4. `Rank.lean`:
-   - the coordinates in `A`;
-   - the coset lemma with `h₁ = [1 − β]` and `h₂ = [λ]`. The exclusions use `λ = ηκ(β + 2)²` and
-     `ηλ = κ(2 − β − β²)²`;
-   - `rank E^{−7}(ℚ) ≤ 1`.
-5. Item 2 of the round (the Euler-criterion count) and item 3 (the D = −8 Heegner identification) were not started.
+**Complete (11 Dec 2026, STRUCTURES 1.238 — §6 2-descent DONE, standard axioms only).**
+- `Index11/Descent/Model.lean` (254L), `Obstruction.lean` (1,125L, including `𝒪₂`/`𝒪₇` valuation-clearing local obstructions excluding `η, κ, ηκ` from `W7.toAffine.selmerGroup₂ (𝓞 ℚ) Loc` on both point and 2-torsion branches), `Count.lean` (964L, `#A(S154, 2) ≤ 128`, `#H ≤ 8`, `card_le_two_of_cosets`), and `Rank.lean` (343L).
+- Unconditional theorems proved: `card_selmerGroup₂_W7_eq_two`, `finrank_twistModel_neg7_eq_one`, `nonempty_addEquiv_twistModel_neg7` (`E^{(−7)}(ℚ) ≃+ ℤ`), `sha_twistModel_neg7_two_eq_bot` (`Ш(E^{(−7)}/ℚ)[2] = 0`), `finrank_curve11a1_QSqrtNegSeven_eq_one`, and `nonempty_addEquiv_curve11a1_QSqrtNegSeven` (`11a1(ℚ(√−7)) ≃+ ℤ × ZMod 5`).
+- Remaining open in K3: item 2 (Euler-criterion count for larger `p`, `D = −8` Heegner identification) and item 3 (explicit canonical height bound for all `p` simultaneously).
