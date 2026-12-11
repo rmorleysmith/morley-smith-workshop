@@ -1,0 +1,1052 @@
+import TauCeti.Analysis.SpecialFunctions.Elliptic.Endomorphism
+import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Lattice
+import TauCeti.Analysis.SpecialFunctions.Elliptic.LatticeClassification
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Velu.Exhaustive
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.Hom.Ring
+import TauCeti.AlgebraicGeometry.EllipticCurve.Isogeny.VariableChange
+import TauCeti.AlgebraicGeometry.EllipticCurve.Affine.FunctionField.Translation.Place
+import TauCeti.FieldTheory.FunctionField.Place.Zeros
+import TauCeti.FieldTheory.IsAlgClosed.Automorphism
+import TauCeti.NumberTheory.BinaryQuadraticForm.ComplexMultiplication
+import TauCeti.NumberTheory.ModularForms.LevelOne.SingularModuli
+import Mathlib.LinearAlgebra.FreeModule.PID
+
+/-!
+# Algebraic endomorphisms of complex elliptic curves and integrality of `H_D`
+
+For every period lattice `Λ = L.lattice` (`L : PeriodPair`) and its associated Weierstrass curve
+`E_L = L.weierstrassCurve`, this file establishes the ring isomorphism between the algebraic
+endomorphism ring `End_alg(E_L) = Hom E_L E_L` and the multiplier order `L.lattice.leftOrder`,
+and deduces that the Hilbert class polynomial `hilbertClassPolynomial n` has rational integer
+coefficients.
+
+## Architecture
+
+1. **Arbitrary-index overlattice Vélu formula**: For any overlattice `L.lattice ≤ M.lattice`,
+   splitting the lattice series of `℘_M` and `℘'_M` over cosets of `L.lattice` inside
+   `M.lattice` yields `℘_M(z) = ∑_{P ∈ Φ} (℘_L(z + u_P) - ℘_L(u_P))` and
+   `℘'_M(z) / 2 = ∑_{P ∈ Φ} (℘'_L(z + u_P) / 2 - ℘'_L(u_P) / 2)` for
+   `Φ = M.lattice / L.lattice` embedded in `E_L(ℂ)`. Evaluating Vélu's coordinates `veluX` and
+   `veluY` at places `v_P` for `P ∉ Φ` shows that `(veluX, veluY)` satisfies the Weierstrass
+   equation of `E_M` at infinitely many places, hence `veluCurve E_L Φ = E_M` and
+   `veluIsogeny E_L Φ` realizes `scalarPointHom 1`.
+2. **Algebraic–analytic endomorphism isomorphism**: Multiplying `L` by `α⁻¹` for a nonzero
+   multiplier `α ∈ L.lattice.leftOrder` gives an overlattice `M = α⁻¹ • L`; composing the
+   overlattice Vélu isogeny `E_L → E_M` with the scaling isomorphism `E_M ≃ E_L` realizes
+   `L.endRingHom α` algebraically, yielding an injective ring homomorphism `algEndHom L`.
+   Conversely, every nonzero algebraic endomorphism `φ` over `ℂ` is separable and factors via
+   Vélu's theorem (`existsUnique_variableChangeIsogeny_comp_veluIsogeny_eq_of_isSeparable`)
+   through the quotient by its finite kernel `φ.ker`, whose preimage in `ℂ` is an overlattice
+   `M` of `L`. The remaining variable change `C • E_M = E_L` is a scaling `u` with `u M = L`,
+   proving `algEndHom L` is surjective.
+3. **Integrality of the Hilbert class polynomial**: Any automorphism `σ : ℂ ≃+* ℂ` induces a
+   ring isomorphism `End_alg(E) ≃+* End_alg(E^σ)`, hence `E.periodLattice.leftOrder ≃+*
+   (E^σ).periodLattice.leftOrder`. Since any imaginary quadratic order `complexOrder D` embedded in
+   `ℂ` is uniquely determined up to abstract ring isomorphism, `σ` permutes the roots of
+   `hilbertClassPolynomial n`, fixing every coefficient. By `Aut(ℂ / ℚ)`-invariance
+   (`TauCeti.IsAlgClosed.mem_range_algebraMap_iff_fixed`), the coefficients lie in `ℚ`, and
+   combining with `isIntegral_coeff_hilbertClassPolynomial` yields `hilbertClassPolynomialInt n`
+   in `ℤ[X]`.
+-/
+
+noncomputable section
+
+open Complex Polynomial WeierstrassCurve WeierstrassCurve.Affine
+open TauCeti TauCeti.Isogeny TauCeti.BinaryQuadraticForm
+open scoped Classical PeriodPair
+
+namespace TauTrack.Heegner.AlgebraicEndomorphism
+
+attribute [local instance] Fintype.ofFinite
+
+/-! ### Section 1: Arbitrary-index overlattice formulas for `℘`, `℘'`, and Vélu isogenies -/
+
+/-- A sum over `ι × β` with finite `ι` splits as the finite sum over `ι` of the sums over
+`β`. -/
+private theorem hasSum_prod_of_fintype {ι β : Type*} [Fintype ι] [DecidableEq ι]
+    {f : ι × β → ℂ} {a : ι → ℂ} (hf : ∀ i, HasSum (fun b ↦ f (i, b)) (a i)) :
+    HasSum f (∑ i, a i) := by
+  have hterm (i : ι) : HasSum (fun p : ι × β ↦ if p.1 = i then f p else 0) (a i) := by
+    have hinj : Function.Injective (fun b : β ↦ (i, b)) := fun _ _ h ↦ (Prod.mk.inj h).2
+    refine (hinj.hasSum_iff (f := fun p : ι × β ↦ if p.1 = i then f p else 0) ?_).mp ?_
+    · intro p hp
+      simp only [Set.mem_range, not_exists] at hp
+      exact ite_eq_right_iff.mpr fun h ↦ (hp p.2 (Prod.ext h.symm rfl)).elim
+    · simpa [Function.comp_def] using hf i
+  refine (hasSum_sum fun i _ ↦ hterm i).congr_fun fun p ↦ ?_
+  simp
+
+/-- The finite kernel subgroup of `scalarPointHom 1 : E_L(ℂ) →+ E_M(ℂ)` for an overlattice
+`L.lattice ≤ M.lattice`, i.e. the image of `M.lattice` inside `E_L(ℂ)`. -/
+def overlatticePointSubgroup (L M : PeriodPair) (hLM : L.lattice ≤ M.lattice) :
+    AddSubgroup L.weierstrassCurve.toAffine.Point :=
+  (PeriodPair.scalarPointHom (L := L) (L' := M) 1 (fun z hz ↦ by simpa using hLM hz)).ker
+
+/-- A point `P_L(z)` lies in `overlatticePointSubgroup L M hLM` iff `z ∈ M.lattice`. -/
+theorem weierstrassPoint_mem_overlatticePointSubgroup_iff {L M : PeriodPair}
+    (hLM : L.lattice ≤ M.lattice) (z : ℂ) :
+    L.weierstrassPoint z ∈ overlatticePointSubgroup L M hLM ↔ z ∈ M.lattice := by
+  simp [overlatticePointSubgroup]
+
+/-- `overlatticePointSubgroup L M hLM` is finite, of cardinality `[M.lattice : L.lattice]`. -/
+instance finite_overlatticePointSubgroup (L M : PeriodPair) (hLM : L.lattice ≤ M.lattice) :
+    Finite (overlatticePointSubgroup L M hLM) := by
+  have h1 : ∀ z ∈ L.lattice, ((1 : ℂˣ) : ℂ) * z ∈ M.lattice :=
+    fun z hz ↦ by simpa using hLM hz
+  have hcard : Nat.card (overlatticePointSubgroup L M hLM) ≠ 0 := by
+    change Nat.card (PeriodPair.scalarPointHom (L := L) (L' := M) ((1 : ℂˣ) : ℂ) h1).ker ≠ 0
+    rw [PeriodPair.natCard_ker_scalarPointHom (1 : ℂˣ)]
+    exact PeriodPair.relIndex_lattice_smul_ne_zero (1 : ℂˣ) h1
+  exact Nat.finite_of_card_ne_zero hcard
+
+/-- Every point in `overlatticePointSubgroup L M hLM` is `L.weierstrassPoint u` for some
+`u ∈ M.lattice`. -/
+private theorem exists_mem_lattice_weierstrassPoint_eq {L M : PeriodPair}
+    (hLM : L.lattice ≤ M.lattice) (P : overlatticePointSubgroup L M hLM) :
+    ∃ u : M.lattice, L.weierstrassPoint u = P.val := by
+  obtain ⟨z, hz⟩ := L.weierstrassPoint_surjective P.val
+  have hzM : z ∈ M.lattice :=
+    (weierstrassPoint_mem_overlatticePointSubgroup_iff hLM z).mp (hz.symm ▸ P.property)
+  exact ⟨⟨z, hzM⟩, hz⟩
+
+/-- Coset decomposition `Φ × L.lattice ≃ M.lattice` via `(P, l) ↦ l - u P`. -/
+private def overlatticeCosetEquiv {L M : PeriodPair} (hLM : L.lattice ≤ M.lattice)
+    (u : overlatticePointSubgroup L M hLM → M.lattice)
+    (hu : ∀ P, L.weierstrassPoint (u P) = P.val) :
+    overlatticePointSubgroup L M hLM × L.lattice ≃ M.lattice :=
+  Equiv.ofBijective
+    (fun p ↦ ⟨(p.2 : ℂ) - (u p.1 : ℂ), sub_mem (hLM p.2.property) (u p.1).property⟩)
+    ⟨by
+      rintro ⟨P₁, l₁⟩ ⟨P₂, l₂⟩ h
+      have hval : (l₁ : ℂ) - (u P₁ : ℂ) = (l₂ : ℂ) - (u P₂ : ℂ) :=
+        congrArg Subtype.val h
+      have hdiff : (u P₁ : ℂ) - (u P₂ : ℂ) ∈ L.lattice := by
+        have hsub : (u P₁ : ℂ) - (u P₂ : ℂ) = (l₁ : ℂ) - (l₂ : ℂ) := by
+          linear_combination -hval
+        rw [hsub]
+        exact sub_mem l₁.property l₂.property
+      have hP : P₁ = P₂ := Subtype.ext <| by
+        rw [← hu P₁, ← hu P₂, L.weierstrassPoint_eq_weierstrassPoint_iff]
+        exact hdiff
+      subst hP
+      have hl : l₁ = l₂ := Subtype.ext (by linear_combination hval)
+      rw [hl],
+    by
+      intro m
+      let P : overlatticePointSubgroup L M hLM :=
+        ⟨L.weierstrassPoint (-m : ℂ),
+          (weierstrassPoint_mem_overlatticePointSubgroup_iff hLM _).mpr (neg_mem m.property)⟩
+      have hdiff : (m : ℂ) + (u P : ℂ) ∈ L.lattice := by
+        have h1 : L.weierstrassPoint (u P) = L.weierstrassPoint (-m : ℂ) := hu P
+        rw [L.weierstrassPoint_eq_weierstrassPoint_iff] at h1
+        simpa [sub_neg_eq_add, add_comm] using h1
+      refine ⟨(P, ⟨(m : ℂ) + (u P : ℂ), hdiff⟩), Subtype.ext ?_⟩
+      simp⟩
+
+private lemma coe_overlatticeCosetEquiv {L M : PeriodPair} (hLM : L.lattice ≤ M.lattice)
+    (u : overlatticePointSubgroup L M hLM → M.lattice)
+    (hu : ∀ P, L.weierstrassPoint (u P) = P.val)
+    (p : overlatticePointSubgroup L M hLM × L.lattice) :
+    (overlatticeCosetEquiv hLM u hu p : ℂ) = (p.2 : ℂ) - (u p.1 : ℂ) := rfl
+
+/-- **Arbitrary-index overlattice formula for `℘`**: for `L.lattice ≤ M.lattice` and any section
+`u : Φ → M.lattice` with `L.weierstrassPoint (u P) = P`,
+`℘_M(z) = ∑ P : Φ, (℘_L(z + u P) - ℘_L(u P))`. -/
+theorem weierstrassP_overlattice {L M : PeriodPair} (hLM : L.lattice ≤ M.lattice)
+    [Fintype (overlatticePointSubgroup L M hLM)]
+    (u : overlatticePointSubgroup L M hLM → M.lattice)
+    (hu : ∀ P, L.weierstrassPoint (u P) = P.val) (z : ℂ) :
+    ℘[M] z = ∑ P : overlatticePointSubgroup L M hLM, (℘[L] (z + u P) - ℘[L] (u P)) := by
+  refine (M.hasSum_weierstrassP z).unique ?_
+  rw [← (overlatticeCosetEquiv hLM u hu).hasSum_iff]
+  refine hasSum_prod_of_fintype fun P ↦ ?_
+  refine ((L.hasSum_weierstrassP (z + u P)).sub (L.hasSum_weierstrassP (u P))).congr_fun
+    fun l ↦ ?_
+  simp only [Function.comp_apply, coe_overlatticeCosetEquiv]
+  ring
+
+/-- **Arbitrary-index overlattice formula for `℘'`**: for `L.lattice ≤ M.lattice` and any
+section `u : Φ → M.lattice` with `L.weierstrassPoint (u P) = P`,
+`℘'_M(z) = ∑ P : Φ, ℘'_L(z + u P)`. -/
+theorem derivWeierstrassP_overlattice {L M : PeriodPair} (hLM : L.lattice ≤ M.lattice)
+    [Fintype (overlatticePointSubgroup L M hLM)]
+    (u : overlatticePointSubgroup L M hLM → M.lattice)
+    (hu : ∀ P, L.weierstrassPoint (u P) = P.val) (z : ℂ) :
+    ℘'[M] z = ∑ P : overlatticePointSubgroup L M hLM, ℘'[L] (z + u P) := by
+  refine (M.hasSum_derivWeierstrassP z).unique ?_
+  rw [← (overlatticeCosetEquiv hLM u hu).hasSum_iff]
+  refine hasSum_prod_of_fintype fun P ↦ ?_
+  refine (L.hasSum_derivWeierstrassP (z + u P)).congr_fun fun l ↦ ?_
+  simp only [Function.comp_apply, coe_overlatticeCosetEquiv]
+  ring
+
+/-- For any `z : ℂ`, `Point.xCoord (L.weierstrassPoint z) = ℘[L] z`. -/
+private lemma xCoord_weierstrassPoint (L : PeriodPair) (z : ℂ) :
+    Point.xCoord (L.weierstrassPoint z) = ℘[L] z := by
+  by_cases hz : z ∈ L.lattice
+  · rw [L.weierstrassPoint_of_mem hz, Point.xCoord_zero, L.weierstrassP_coe ⟨z, hz⟩]
+  · rw [L.weierstrassPoint_of_notMem hz, Point.xCoord_some]
+
+/-- For any `z : ℂ`, `Point.yCoord (L.weierstrassPoint z) = ℘'[L] z / 2`. -/
+private lemma yCoord_weierstrassPoint (L : PeriodPair) (z : ℂ) :
+    Point.yCoord (L.weierstrassPoint z) = ℘'[L] z / 2 := by
+  by_cases hz : z ∈ L.lattice
+  · rw [L.weierstrassPoint_of_mem hz, Point.yCoord_zero,
+      L.derivWeierstrassP_coe ⟨z, hz⟩, zero_div]
+  · rw [L.weierstrassPoint_of_notMem hz, Point.yCoord_some]
+
+/-- The sum of `y`-coordinates over a finite subgroup of `E_L(ℂ)` vanishes by oddness. -/
+private lemma sum_yCoord_overlatticePointSubgroup {L M : PeriodPair}
+    (hLM : L.lattice ≤ M.lattice) :
+    ∑ P : overlatticePointSubgroup L M hLM, Point.yCoord P.val = 0 := by
+  have hneg (P : overlatticePointSubgroup L M hLM) :
+      Point.yCoord (-P).val = -Point.yCoord P.val := by
+    by_cases hP : P.val = 0
+    · simp [hP]
+    · rw [AddSubgroup.coe_neg, Point.yCoord_neg hP, Affine.negY]
+      simp
+  have hsum : ∑ P : overlatticePointSubgroup L M hLM, Point.yCoord P.val =
+      -(∑ P : overlatticePointSubgroup L M hLM, Point.yCoord P.val) := by
+    calc ∑ P : overlatticePointSubgroup L M hLM, Point.yCoord P.val
+        = ∑ P : overlatticePointSubgroup L M hLM, Point.yCoord (-P).val :=
+          Fintype.sum_equiv (Equiv.neg (overlatticePointSubgroup L M hLM))
+            (fun P ↦ Point.yCoord P.val) (fun P ↦ Point.yCoord (-P).val) fun P ↦ by simp
+      _ = ∑ P : overlatticePointSubgroup L M hLM, -Point.yCoord P.val :=
+          Finset.sum_congr rfl fun P _ ↦ hneg P
+      _ = -(∑ P : overlatticePointSubgroup L M hLM, Point.yCoord P.val) := by
+          simp
+  exact CharZero.eq_neg_self_iff.mp hsum
+
+/-- The overlattice subgroup viewed inside `(L.weierstrassCurve.toAffine⁄ℂ).toAffine.Point`
+for Vélu's construction. -/
+def overlatticeSubgroup (L M : PeriodPair) (hLM : L.lattice ≤ M.lattice) :
+    AddSubgroup (L.weierstrassCurve.toAffine⁄ℂ).toAffine.Point :=
+  (overlatticePointSubgroup L M hLM).map
+    (Point.equivBaseChangeSelf L.weierstrassCurve.toAffine).toAddMonoidHom
+
+/-- `overlatticeSubgroup L M hLM` is finite. -/
+instance finite_overlatticeSubgroup (L M : PeriodPair) (hLM : L.lattice ≤ M.lattice) :
+    Finite (overlatticeSubgroup L M hLM) :=
+  Finite.of_equiv _ ((overlatticePointSubgroup L M hLM).equivMapOfInjective _
+    (Point.equivBaseChangeSelf L.weierstrassCurve.toAffine).injective).toEquiv
+
+/-- Evaluating `veluX` at the place of `P = L.weierstrassPoint z` (`z ∉ M.lattice`) gives
+`℘[M] z`. -/
+private theorem valuation_veluX_sub_weierstrassP_lt_one {L M : PeriodPair}
+    (hLM : L.lattice ≤ M.lattice) {z : ℂ} (hz : z ∉ M.lattice) :
+    (pointEquivDegreeOnePlace L.weierstrassCurve.toAffine (L.weierstrassPoint z)).val.valuation
+      (veluX L.weierstrassCurve.toAffine (overlatticeSubgroup L M hLM) -
+        algebraMap ℂ L.weierstrassCurve.toAffine.FunctionField (℘[M] z)) < 1 := by
+  let W := L.weierstrassCurve.toAffine
+  set Φ₀ := overlatticePointSubgroup L M hLM
+  set Φ := overlatticeSubgroup L M hLM
+  choose u hu using exists_mem_lattice_weierstrassPoint_eq hLM
+  let e : Φ₀ ≃ Φ :=
+    (Φ₀.equivMapOfInjective _ (Point.equivBaseChangeSelf W).injective).toEquiv
+  have h℘M : ℘[M] z = ∑ Q : Φ,
+      (Point.xCoord (L.weierstrassPoint z + (Point.equivBaseChangeSelf W).symm Q.val) -
+        Point.xCoord Q.val) := by
+    rw [weierstrassP_overlattice hLM u hu z, ← e.sum_comp]
+    refine Finset.sum_congr rfl fun P _ ↦ ?_
+    have heval : (e P).val = Point.equivBaseChangeSelf W P.val := rfl
+    rw [heval, AddEquiv.symm_apply_apply, Point.xCoord_equivBaseChangeSelf, ← hu P,
+      ← L.weierstrassPoint_add, xCoord_weierstrassPoint, xCoord_weierstrassPoint]
+  rw [veluX, h℘M, map_sum, ← Finset.sum_sub_distrib]
+  refine (pointEquivDegreeOnePlace W (L.weierstrassPoint z)).val.valuation.map_sum_lt
+    one_ne_zero fun Q _ ↦ ?_
+  set Q₀ := (Point.equivBaseChangeSelf W).symm Q.val
+  have hQ₀ : Q₀ ∈ Φ₀ := by
+    obtain ⟨R, hR, hRQ⟩ := Q.property
+    have : Q₀ = R := (Point.equivBaseChangeSelf W).symm_apply_eq.mpr hRQ.symm
+    exact this ▸ hR
+  have hQval : Q.val = Point.equivBaseChangeSelf W Q₀ := (AddEquiv.apply_symm_apply _ _).symm
+  have hsum_ne : L.weierstrassPoint z + Q₀ ≠ 0 := by
+    intro h0
+    have hneg : L.weierstrassPoint z = -Q₀ := eq_neg_of_add_eq_zero_left h0
+    exact hz ((weierstrassPoint_mem_overlatticePointSubgroup_iff hLM z).mp
+      (hneg ▸ neg_mem hQ₀))
+  obtain ⟨xQ, yQ, hnsQ, hPQ⟩ := Point.exists_eq_some_of_ne_zero hsum_ne
+  have hdiff : (translation W Q.val (genericX W) -
+        algebraMap ℂ W.FunctionField (Point.xCoord Q.val)) -
+      algebraMap ℂ W.FunctionField (Point.xCoord (L.weierstrassPoint z + Q₀) -
+        Point.xCoord Q.val) =
+      translation W (Point.equivBaseChangeSelf W Q₀)
+        (genericX W - algebraMap ℂ W.FunctionField xQ) := by
+    rw [hQval, hPQ, Point.xCoord_some, map_sub, map_sub, AlgEquiv.commutes]
+    ring
+  rw [hdiff]
+  have hsmul : translation W (Point.equivBaseChangeSelf W Q₀) •
+      (pointEquivDegreeOnePlace W (L.weierstrassPoint z + Q₀)).val =
+      (pointEquivDegreeOnePlace W (L.weierstrassPoint z)).val := by
+    rw [translation_smul_pointEquivDegreeOnePlace, add_sub_cancel_right]
+  rw [← hsmul, Place.valuation_smul_apply, hPQ, coe_pointEquivDegreeOnePlace_some]
+  exact valuation_pointPlace_genericX_sub_lt_one W hnsQ.1
+
+/-- Evaluating `veluY` at the place of `P = L.weierstrassPoint z` (`z ∉ M.lattice`) gives
+`℘'[M] z / 2`. -/
+private theorem valuation_veluY_sub_derivWeierstrassP_div_two_lt_one {L M : PeriodPair}
+    (hLM : L.lattice ≤ M.lattice) {z : ℂ} (hz : z ∉ M.lattice) :
+    (pointEquivDegreeOnePlace L.weierstrassCurve.toAffine (L.weierstrassPoint z)).val.valuation
+      (veluY L.weierstrassCurve.toAffine (overlatticeSubgroup L M hLM) -
+        algebraMap ℂ L.weierstrassCurve.toAffine.FunctionField (℘'[M] z / 2)) < 1 := by
+  let W := L.weierstrassCurve.toAffine
+  set Φ₀ := overlatticePointSubgroup L M hLM
+  set Φ := overlatticeSubgroup L M hLM
+  choose u hu using exists_mem_lattice_weierstrassPoint_eq hLM
+  let e : Φ₀ ≃ Φ :=
+    (Φ₀.equivMapOfInjective _ (Point.equivBaseChangeSelf W).injective).toEquiv
+  have h℘'M : ℘'[M] z / 2 = ∑ Q : Φ,
+      (Point.yCoord (L.weierstrassPoint z + (Point.equivBaseChangeSelf W).symm Q.val) -
+        Point.yCoord Q.val) := by
+    rw [derivWeierstrassP_overlattice hLM u hu z, Finset.sum_div, ← e.sum_comp]
+    have h0 : ∑ P : Φ₀, Point.yCoord P.val = 0 := sum_yCoord_overlatticePointSubgroup hLM
+    calc ∑ P : Φ₀, ℘'[L] (z + u P) / 2
+        = (∑ P : Φ₀, ℘'[L] (z + u P) / 2) - ∑ P : Φ₀, Point.yCoord P.val := by
+          rw [h0, sub_zero]
+      _ = ∑ P : Φ₀, (℘'[L] (z + u P) / 2 - Point.yCoord P.val) := by
+          rw [Finset.sum_sub_distrib]
+      _ = ∑ P : Φ₀, (Point.yCoord (L.weierstrassPoint z +
+            (Point.equivBaseChangeSelf W).symm (e P).val) - Point.yCoord (e P).val) := by
+          refine Finset.sum_congr rfl fun P _ ↦ ?_
+          have heval : (e P).val = Point.equivBaseChangeSelf W P.val := rfl
+          rw [heval, AddEquiv.symm_apply_apply, Point.yCoord_equivBaseChangeSelf, ← hu P,
+            ← L.weierstrassPoint_add, yCoord_weierstrassPoint, yCoord_weierstrassPoint]
+  rw [veluY, h℘'M, map_sum, ← Finset.sum_sub_distrib]
+  refine (pointEquivDegreeOnePlace W (L.weierstrassPoint z)).val.valuation.map_sum_lt
+    one_ne_zero fun Q _ ↦ ?_
+  set Q₀ := (Point.equivBaseChangeSelf W).symm Q.val
+  have hQ₀ : Q₀ ∈ Φ₀ := by
+    obtain ⟨R, hR, hRQ⟩ := Q.property
+    have : Q₀ = R := (Point.equivBaseChangeSelf W).symm_apply_eq.mpr hRQ.symm
+    exact this ▸ hR
+  have hQval : Q.val = Point.equivBaseChangeSelf W Q₀ := (AddEquiv.apply_symm_apply _ _).symm
+  have hsum_ne : L.weierstrassPoint z + Q₀ ≠ 0 := by
+    intro h0
+    have hneg : L.weierstrassPoint z = -Q₀ := eq_neg_of_add_eq_zero_left h0
+    exact hz ((weierstrassPoint_mem_overlatticePointSubgroup_iff hLM z).mp
+      (hneg ▸ neg_mem hQ₀))
+  obtain ⟨xQ, yQ, hnsQ, hPQ⟩ := Point.exists_eq_some_of_ne_zero hsum_ne
+  have hdiff : (translation W Q.val (genericY W) -
+        algebraMap ℂ W.FunctionField (Point.yCoord Q.val)) -
+      algebraMap ℂ W.FunctionField (Point.yCoord (L.weierstrassPoint z + Q₀) -
+        Point.yCoord Q.val) =
+      translation W (Point.equivBaseChangeSelf W Q₀)
+        (genericY W - algebraMap ℂ W.FunctionField yQ) := by
+    rw [hQval, hPQ, Point.yCoord_some, map_sub, map_sub, AlgEquiv.commutes]
+    ring
+  rw [hdiff]
+  have hsmul : translation W (Point.equivBaseChangeSelf W Q₀) •
+      (pointEquivDegreeOnePlace W (L.weierstrassPoint z + Q₀)).val =
+      (pointEquivDegreeOnePlace W (L.weierstrassPoint z)).val := by
+    rw [translation_smul_pointEquivDegreeOnePlace, add_sub_cancel_right]
+  rw [← hsmul, Place.valuation_smul_apply, hPQ, coe_pointEquivDegreeOnePlace_some]
+  exact valuation_pointPlace_genericY_sub_lt_one W hnsQ.1
+
+/-- The complement of a finite subgroup of `E_L(ℂ)` is infinite. -/
+private lemma infinite_compl_overlatticePointSubgroup {L M : PeriodPair}
+    (hLM : L.lattice ≤ M.lattice) :
+    ((overlatticePointSubgroup L M hLM : Set L.weierstrassCurve.toAffine.Point)ᶜ).Infinite :=
+  Set.Finite.infinite_compl
+    (Set.finite_coe_iff.mp (finite_overlatticePointSubgroup L M hLM))
+
+/-- **Arbitrary-index overlattice Vélu curve**: the Vélu quotient of `E_L` by
+`M.lattice / L.lattice` is on the nose `E_M`. -/
+theorem veluCurve_overlatticeSubgroup (L M : PeriodPair) (hLM : L.lattice ≤ M.lattice) :
+    veluCurve L.weierstrassCurve.toAffine (overlatticeSubgroup L M hLM) = M.weierstrassCurve := by
+  symm
+  refine eq_veluCurve_of_equation L.weierstrassCurve.toAffine (overlatticeSubgroup L M hLM) ?_
+  let W := L.weierstrassCurve.toAffine
+  set Xv := veluX W (overlatticeSubgroup L M hLM)
+  set Yv := veluY W (overlatticeSubgroup L M hLM)
+  set f : W.FunctionField :=
+    Yv ^ 2 - (Xv ^ 3 + algebraMap ℂ W.FunctionField M.weierstrassCurve.a₄ * Xv +
+      algebraMap ℂ W.FunctionField M.weierstrassCurve.a₆)
+  suffices hf : f = 0 by
+    rw [equation_baseChange_iff]
+    simp only [PeriodPair.weierstrassCurve_a₁, PeriodPair.weierstrassCurve_a₂,
+      PeriodPair.weierstrassCurve_a₃, map_zero, zero_mul, add_zero]
+    exact sub_eq_zero.mp hf
+  by_contra hf0
+  have hvan : ∀ P : W.Point, P ∉ overlatticePointSubgroup L M hLM →
+      (pointEquivDegreeOnePlace W P).val.valuation f < 1 := by
+    intro P hP
+    obtain ⟨z, rfl⟩ := L.weierstrassPoint_surjective P
+    have hz : z ∉ M.lattice :=
+      mt (weierstrassPoint_mem_overlatticePointSubgroup_iff hLM z).mpr hP
+    set v := (pointEquivDegreeOnePlace W (L.weierstrassPoint z)).val.valuation
+    set x₀ := algebraMap ℂ W.FunctionField (℘[M] z)
+    set y₀ := algebraMap ℂ W.FunctionField (℘'[M] z / 2)
+    have hxlt : v (Xv - x₀) < 1 := valuation_veluX_sub_weierstrassP_lt_one hLM hz
+    have hylt : v (Yv - y₀) < 1 := valuation_veluY_sub_derivWeierstrassP_div_two_lt_one hLM hz
+    have hcle (c : ℂ) : v (algebraMap ℂ W.FunctionField c) ≤ 1 :=
+      Valuation.IsTrivialOn.valuation_algebraMap_le_one _ c
+    have hxle : v Xv ≤ 1 := by
+      have : Xv = (Xv - x₀) + x₀ := by ring
+      rw [this]
+      exact v.map_add_le hxlt.le (hcle _)
+    have hyle : v Yv ≤ 1 := by
+      have : Yv = (Yv - y₀) + y₀ := by ring
+      rw [this]
+      exact v.map_add_le hylt.le (hcle _)
+    have heqM : y₀ ^ 2 -
+        (x₀ ^ 3 + algebraMap ℂ W.FunctionField M.weierstrassCurve.a₄ * x₀ +
+          algebraMap ℂ W.FunctionField M.weierstrassCurve.a₆) = 0 := by
+      have h := (Affine.equation_iff _ _).mp (M.equation_weierstrassP hz)
+      simp only [PeriodPair.weierstrassCurve_a₁, PeriodPair.weierstrassCurve_a₂,
+        PeriodPair.weierstrassCurve_a₃, zero_mul, add_zero] at h
+      have h' := congrArg (algebraMap ℂ W.FunctionField) (sub_eq_zero.mpr h)
+      simpa [x₀, y₀] using h'
+    have hdecomp : f = (Yv - y₀) * (Yv + y₀) - (Xv - x₀) * (Xv ^ 2 + Xv * x₀ + x₀ ^ 2) -
+        algebraMap ℂ W.FunctionField M.weierstrassCurve.a₄ * (Xv - x₀) := by
+      linear_combination heqM
+    rw [hdecomp]
+    refine v.map_sub_lt (v.map_sub_lt ?_ ?_) ?_
+    · rw [map_mul]
+      exact (mul_le_of_le_one_right' (v.map_add_le hyle (hcle _))).trans_lt hylt
+    · rw [map_mul]
+      refine (mul_le_of_le_one_right' (v.map_add_le (v.map_add_le ?_ ?_) ?_)).trans_lt hxlt
+      · rw [map_pow]; exact pow_le_one₀ zero_le hxle
+      · rw [map_mul]; exact (mul_le_of_le_one_right' (hcle _)).trans hxle
+      · rw [map_pow]; exact pow_le_one₀ zero_le (hcle _)
+    · rw [map_mul]
+      exact (mul_le_of_le_one_left' (hcle _)).trans_lt hxlt
+  have hinj : Function.Injective fun P : W.Point ↦ (pointEquivDegreeOnePlace W P).val :=
+    Subtype.val_injective.comp (pointEquivDegreeOnePlace W).injective
+  refine ((Set.infinite_image_iff hinj.injOn).mpr
+    (infinite_compl_overlatticePointSubgroup hLM)).mono ?_
+    (Place.finite_setOf_ord_pos W.isFunctionField f)
+  rintro _ ⟨P, hP, rfl⟩
+  exact (Place.valuation_lt_one_iff_ord_pos _ hf0).mp (hvan P hP)
+
+/-- **The algebraic overlattice isogeny `E_L → E_M`** for `L.lattice ≤ M.lattice`: the Vélu
+quotient `veluIsogeny E_L (M / L)` transported along `veluCurve E_L (M / L) = E_M`. -/
+def overlatticeIsogeny (L M : PeriodPair) (hLM : L.lattice ≤ M.lattice) :
+    Isogeny L.weierstrassCurve.toAffine M.weierstrassCurve.toAffine :=
+  (Isogeny.variableChangeIsogeny 1 (by
+      rw [one_smul]
+      exact congrArg WeierstrassCurve.toAffine (veluCurve_overlatticeSubgroup L M hLM))).comp
+    (veluIsogeny L.weierstrassCurve.toAffine (overlatticeSubgroup L M hLM))
+
+/-- The trivial change of variables `1` casting `W₁ = W₂` preserves `genericX`. -/
+private lemma fieldPullback_variableChangeIsogeny_one_comp_genericX {F : Type*} [Field F]
+    {W₁ W₂ W₃ : Affine F} (h : (1 : VariableChange F) • W₂ = W₃)
+    (φ : Isogeny W₁ W₂) :
+    ((Isogeny.variableChangeIsogeny 1 h).comp φ).fieldPullback (genericX W₃) =
+      φ.fieldPullback (genericX W₂) := by
+  have h' : W₂ = W₃ := by simpa using h
+  subst h'
+  rw [Isogeny.variableChangeIsogeny_one, Isogeny.id_comp]
+
+private lemma fieldPullback_variableChangeIsogeny_one_comp_genericY {F : Type*} [Field F]
+    {W₁ W₂ W₃ : Affine F} (h : (1 : VariableChange F) • W₂ = W₃)
+    (φ : Isogeny W₁ W₂) :
+    ((Isogeny.variableChangeIsogeny 1 h).comp φ).fieldPullback (genericY W₃) =
+      φ.fieldPullback (genericY W₂) := by
+  have h' : W₂ = W₃ := by simpa using h
+  subst h'
+  rw [Isogeny.variableChangeIsogeny_one, Isogeny.id_comp]
+
+/-- **Point map of the overlattice isogeny**: `overlatticeIsogeny L M hLM` acts on complex points
+as `PeriodPair.scalarPointHom 1`, sending `P_L(z)` to `P_M(z)`. -/
+theorem pointMap_overlatticeIsogeny (L M : PeriodPair) (hLM : L.lattice ≤ M.lattice)
+    (P : L.weierstrassCurve.toAffine.Point) :
+    (Hom.ofIsogeny (overlatticeIsogeny L M hLM)).pointMap P =
+      PeriodPair.scalarPointHom (L := L) (L' := M) 1 (fun z hz ↦ by simpa using hLM hz) P := by
+  set f := (Hom.ofIsogeny (overlatticeIsogeny L M hLM)).pointMapHom
+  set g := PeriodPair.scalarPointHom (L := L) (L' := M) 1 (fun z hz ↦ by simpa using hLM hz)
+  change f P = g P
+  have hoff : ∀ Q : L.weierstrassCurve.toAffine.Point,
+      Q ∉ overlatticePointSubgroup L M hLM → f Q = g Q := by
+    intro Q hQ
+    obtain ⟨z, rfl⟩ := L.weierstrassPoint_surjective Q
+    have hz : z ∉ M.lattice :=
+      mt (weierstrassPoint_mem_overlatticePointSubgroup_iff hLM z).mpr hQ
+    simp only [f, g, Hom.pointMapHom_apply, PeriodPair.scalarPointHom_weierstrassPoint, one_mul,
+      M.weierstrassPoint_of_notMem hz]
+    rw [Hom.pointMap_eq_iff, Hom.tautologicalPoint_ofIsogeny,
+      Isogeny.tautologicalPoint_eq_map_genericPoint, genericPoint_eq_some, Point.map_some,
+      Point.equivBaseChangeSelf_some, some_sub_baseChange_mem_polePoints_iff]
+    rw [overlatticeIsogeny, fieldPullback_variableChangeIsogeny_one_comp_genericX,
+      fieldPullback_variableChangeIsogeny_one_comp_genericY,
+      fieldPullback_veluIsogeny_genericX, fieldPullback_veluIsogeny_genericY]
+    exact ⟨valuation_veluX_sub_weierstrassP_lt_one hLM hz,
+      valuation_veluY_sub_derivWeierstrassP_div_two_lt_one hLM hz⟩
+  by_cases hP : P ∉ overlatticePointSubgroup L M hLM
+  · exact hoff P hP
+  · push Not at hP
+    obtain ⟨Q, hQ⟩ := (infinite_compl_overlatticePointSubgroup hLM).nonempty
+    have hPQ : P + Q ∉ overlatticePointSubgroup L M hLM := fun hmem ↦
+      hQ (by simpa using sub_mem hmem hP)
+    have h1 : f (P + Q) = g (P + Q) := hoff (P + Q) hPQ
+    have h2 : f Q = g Q := hoff Q hQ
+    rw [map_add, map_add, h2] at h1
+    exact add_right_cancel h1
+
+/-- **`overlatticeIsogeny L M hLM` sends `L.weierstrassPoint z` to `M.weierstrassPoint z`.** -/
+@[simp]
+theorem pointMap_overlatticeIsogeny_weierstrassPoint (L M : PeriodPair)
+    (hLM : L.lattice ≤ M.lattice) (z : ℂ) :
+    (Hom.ofIsogeny (overlatticeIsogeny L M hLM)).pointMap (L.weierstrassPoint z) =
+      M.weierstrassPoint z := by
+  rw [pointMap_overlatticeIsogeny, PeriodPair.scalarPointHom_weierstrassPoint, one_mul]
+
+/-! ### Section 2: Scaling variable changes and the endomorphism ring isomorphism -/
+
+/-- A pure scaling variable change `⟨c, 0, 0, 0⟩` carrying `E_M` to `E_L`
+(`L.lattice = c • M`) acts on points by `P_M(z) ↦ P_L(c z)`. -/
+private lemma pointMap_variableChangeIsogeny_scaling {L M : PeriodPair} {c : ℂˣ}
+    (h : L.lattice = (c • M).lattice)
+    (hcurve : (⟨c, 0, 0, 0⟩ : VariableChange ℂ) • M.weierstrassCurve.toAffine =
+      L.weierstrassCurve.toAffine) (z : ℂ) :
+    (Hom.ofIsogeny
+      (Isogeny.variableChangeIsogeny (⟨c, 0, 0, 0⟩ : VariableChange ℂ) hcurve)).pointMap
+        (M.weierstrassPoint z) = L.weierstrassPoint (c * z) := by
+  by_cases hz : z ∈ M.lattice
+  · have hcz : (c : ℂ) * z ∈ L.lattice := by
+      rw [h, PeriodPair.mul_mem_lattice_smul_iff]; exact hz
+    rw [M.weierstrassPoint_of_mem hz, L.weierstrassPoint_of_mem hcz, Hom.pointMap_zero]
+  · have hcz : (c : ℂ) * z ∉ L.lattice := by
+      rw [h, PeriodPair.mul_mem_lattice_smul_iff]; exact hz
+    set C : VariableChange ℂ := ⟨c, 0, 0, 0⟩
+    have hx : (Isogeny.variableChangeIsogeny C hcurve).fieldPullback
+        (genericX L.weierstrassCurve.toAffine) =
+        algebraMap ℂ M.weierstrassCurve.toAffine.FunctionField ((c⁻¹ : ℂˣ) ^ 2 : ℂ) *
+          genericX M.weierstrassCurve.toAffine := by
+      generalize hW : L.weierstrassCurve.toAffine = W at hcurve ⊢
+      subst hcurve
+      simp only [genericX_def, Isogeny.fieldPullback_algebraMap,
+        Isogeny.variableChangeIsogeny_pullback, Isogeny.variableChangePullback_apply,
+        CoordinateRing.mk, AdjoinRoot.mk_C, CoordinateRing.variableChangeEquiv_symm_of_X]
+      simp [C, VariableChange.inv_def, ← IsScalarTower.algebraMap_apply]
+    have hy : (Isogeny.variableChangeIsogeny C hcurve).fieldPullback
+        (genericY L.weierstrassCurve.toAffine) =
+        algebraMap ℂ M.weierstrassCurve.toAffine.FunctionField ((c⁻¹ : ℂˣ) ^ 3 : ℂ) *
+          genericY M.weierstrassCurve.toAffine := by
+      generalize hW : L.weierstrassCurve.toAffine = W at hcurve ⊢
+      subst hcurve
+      simp only [genericY_def, Isogeny.fieldPullback_algebraMap,
+        Isogeny.variableChangeIsogeny_pullback, Isogeny.variableChangePullback_apply,
+        CoordinateRing.mk, AdjoinRoot.mk_X, CoordinateRing.variableChangeEquiv_symm_root]
+      simp [C, VariableChange.inv_def, ← IsScalarTower.algebraMap_apply]
+    have h℘ : ℘[L] (c * z) = ((c⁻¹ : ℂˣ) ^ 2 : ℂ) * ℘[M] z := by
+      rw [PeriodPair.weierstrassP_eq_of_lattice_eq h, PeriodPair.weierstrassP_smul, div_eq_mul_inv,
+        mul_comm, Units.val_inv_eq_inv_val, inv_pow]
+    have h℘' : ℘'[L] (c * z) / 2 = ((c⁻¹ : ℂˣ) ^ 3 : ℂ) * (℘'[M] z / 2) := by
+      rw [PeriodPair.derivWeierstrassP_eq_of_lattice_eq h, PeriodPair.derivWeierstrassP_smul,
+        div_eq_mul_inv, Units.val_inv_eq_inv_val, inv_pow]
+      ring
+    rw [M.weierstrassPoint_of_notMem hz, L.weierstrassPoint_of_notMem hcz, Hom.pointMap_eq_iff,
+      Hom.tautologicalPoint_ofIsogeny, Isogeny.tautologicalPoint_eq_map_genericPoint,
+      genericPoint_eq_some, Point.map_some, Point.equivBaseChangeSelf_some,
+      some_sub_baseChange_mem_polePoints_iff, coe_pointEquivDegreeOnePlace_some,
+      hx, hy, h℘, h℘', map_mul, map_mul, ← mul_sub, ← mul_sub]
+    constructor
+    · rw [map_mul]
+      exact (mul_le_of_le_one_left'
+        (Valuation.IsTrivialOn.valuation_algebraMap_le_one _ _)).trans_lt
+        (valuation_pointPlace_genericX_sub_lt_one _ (M.nonsingular_weierstrassP hz).1)
+    · rw [map_mul]
+      exact (mul_le_of_le_one_left'
+        (Valuation.IsTrivialOn.valuation_algebraMap_le_one _ _)).trans_lt
+        (valuation_pointPlace_genericY_sub_lt_one _ (M.nonsingular_weierstrassP hz).1)
+
+/-- Every multiplier `α ∈ L.lattice.leftOrder` is realized by an algebraic endomorphism
+of `E_L`. -/
+private theorem exists_hom_pointMap_eq_endRingHom (L : PeriodPair) (α : L.lattice.leftOrder) :
+    ∃ f : Hom L.weierstrassCurve.toAffine L.weierstrassCurve.toAffine,
+      ∀ P, f.pointMap P = L.endRingHom α P := by
+  by_cases hα : (α : ℂ) = 0
+  · refine ⟨0, fun P ↦ ?_⟩
+    have hα0 : α = 0 := Subtype.ext hα
+    simp [hα0]
+  · set c : ℂˣ := Units.mk0 (α : ℂ) hα
+    set M : PeriodPair := c⁻¹ • L
+    have hLM : L.lattice ≤ M.lattice := by
+      intro z hz
+      have hmul : (c : ℂ) * z ∈ L.lattice := Submodule.mem_leftOrder_iff.mp α.property z hz
+      have hcz : z = ((c⁻¹ : ℂˣ) : ℂ) * ((c : ℂ) * z) := by
+        simp [c, inv_mul_cancel_left₀ hα]
+      rw [hcz]
+      exact (PeriodPair.mul_mem_lattice_smul_iff L c⁻¹).mpr hmul
+    have hL_eq : L.lattice = (c • M).lattice := by simp [M]
+    have hcurve : (⟨c, 0, 0, 0⟩ : VariableChange ℂ) • M.weierstrassCurve.toAffine =
+        L.weierstrassCurve.toAffine :=
+      congrArg WeierstrassCurve.toAffine
+        (PeriodPair.weierstrassCurve_eq_smul_of_lattice_eq hL_eq).symm
+    let φ : Isogeny L.weierstrassCurve.toAffine L.weierstrassCurve.toAffine :=
+      (Isogeny.variableChangeIsogeny (⟨c, 0, 0, 0⟩ : VariableChange ℂ) hcurve).comp
+        (overlatticeIsogeny L M hLM)
+    refine ⟨Hom.ofIsogeny φ, fun P ↦ ?_⟩
+    obtain ⟨z, rfl⟩ := L.weierstrassPoint_surjective P
+    rw [← Hom.ofIsogeny_comp_ofIsogeny, Hom.comp_pointMap, pointMap_overlatticeIsogeny,
+      PeriodPair.scalarPointHom_weierstrassPoint, one_mul,
+      pointMap_variableChangeIsogeny_scaling hL_eq hcurve z,
+      PeriodPair.endRingHom_weierstrassPoint]
+    rfl
+
+/-- **The algebraic endomorphism homomorphism `L.lattice.leftOrder →+* End_alg(E_L)`**: sends a
+complex multiplier `α` to the unique algebraic endomorphism with point map `L.endRingHom α`. -/
+def algEndHom (L : PeriodPair) :
+    L.lattice.leftOrder →+* Hom L.weierstrassCurve.toAffine L.weierstrassCurve.toAffine where
+  toFun α := (exists_hom_pointMap_eq_endRingHom L α).choose
+  map_one' := Hom.ext_pointMap fun P ↦ by
+    rw [(exists_hom_pointMap_eq_endRingHom L 1).choose_spec, map_one, Hom.one_def, Hom.id_pointMap]
+    rfl
+  map_mul' α β := Hom.ext_pointMap fun P ↦ by
+    rw [(exists_hom_pointMap_eq_endRingHom L (α * β)).choose_spec, map_mul, Hom.mul_def,
+      Hom.comp_pointMap, (exists_hom_pointMap_eq_endRingHom L α).choose_spec,
+      (exists_hom_pointMap_eq_endRingHom L β).choose_spec]
+    rfl
+  map_zero' := Hom.ext_pointMap fun P ↦ by
+    rw [(exists_hom_pointMap_eq_endRingHom L 0).choose_spec, map_zero, Hom.zero_pointMap]
+    rfl
+  map_add' α β := Hom.ext_pointMap fun P ↦ by
+    rw [(exists_hom_pointMap_eq_endRingHom L (α + β)).choose_spec, map_add, Hom.add_pointMap,
+      (exists_hom_pointMap_eq_endRingHom L α).choose_spec,
+      (exists_hom_pointMap_eq_endRingHom L β).choose_spec]
+    rfl
+
+/-- **`algEndHom L α` acts on complex points by `L.endRingHom α` (`P(z) ↦ P(α z)`).** -/
+@[simp]
+theorem pointMap_algEndHom (L : PeriodPair) (α : L.lattice.leftOrder)
+    (P : L.weierstrassCurve.toAffine.Point) :
+    (algEndHom L α).pointMap P = L.endRingHom α P :=
+  (exists_hom_pointMap_eq_endRingHom L α).choose_spec P
+
+/-- **`algEndHom L` is injective.** -/
+theorem algEndHom_injective (L : PeriodPair) : Function.Injective (algEndHom L) := by
+  intro α β h
+  apply L.endRingHom_injective
+  ext P
+  rw [← pointMap_algEndHom, ← pointMap_algEndHom, h]
+
+/-- Every `ℤ`-submodule `S ≤ ℂ` with `L.lattice ≤ S` and `n • S ≤ L.lattice` (`n ≠ 0`) is
+the lattice of a `PeriodPair`. -/
+private theorem exists_periodPair_of_le_of_nsmul_le (L : PeriodPair) (S : Submodule ℤ ℂ)
+    (hLS : L.lattice ≤ S) {n : ℕ} (hn : n ≠ 0)
+    (hSn : ∀ z ∈ S, (n : ℂ) * z ∈ L.lattice) :
+    ∃ M : PeriodPair, M.lattice = S := by
+  have hnC : (n : ℂ) ≠ 0 := Nat.cast_ne_zero.mpr hn
+  let mulN : S →ₗ[ℤ] L.lattice :=
+    { toFun := fun x ↦ ⟨(n : ℂ) * x.1, hSn x.1 x.2⟩
+      map_add' := fun x y ↦ Subtype.ext (by simp [mul_add])
+      map_smul' := fun r x ↦ Subtype.ext (by simp [zsmul_eq_mul]; ring) }
+  have hmulN_inj : Function.Injective mulN := fun x y h ↦
+    Subtype.ext (mul_left_cancel₀ hnC (congrArg Subtype.val h))
+  have hL_free : Module.Free ℤ L.lattice := Module.Free.of_basis L.latticeBasis
+  have hL_fin : Module.Finite ℤ L.lattice := Module.Finite.of_basis L.latticeBasis
+  have hL_rank : Module.finrank ℤ L.lattice = 2 := by
+    rw [Module.finrank_eq_card_basis L.latticeBasis, Fintype.card_fin]
+  -- Via `mulN`, `S ≃ₗ[ℤ] range mulN ≤ L.lattice`; over the PID `ℤ`, `S` is finite free.
+  let eRange : S ≃ₗ[ℤ] LinearMap.range mulN := LinearEquiv.ofInjective mulN hmulN_inj
+  have hRange_fin : Module.Finite ℤ (LinearMap.range mulN) :=
+    Module.Finite.iff_fg.mpr (IsNoetherian.noetherian _)
+  have hS_fin : Module.Finite ℤ S := Module.Finite.equiv eRange.symm
+  have hS_free : Module.Free ℤ S := Module.free_of_finite_type_torsion_free'
+  have hrank_le : Module.finrank ℤ S ≤ 2 := by
+    rw [← hL_rank]
+    exact LinearMap.finrank_le_finrank_of_injective hmulN_inj
+  have hrank_ge : 2 ≤ Module.finrank ℤ S := by
+    rw [← hL_rank]
+    exact LinearMap.finrank_le_finrank_of_injective (Submodule.inclusion_injective hLS)
+  have hS_rank : Module.finrank ℤ S = 2 := le_antisymm hrank_le hrank_ge
+  let b : Module.Basis (Fin 2) ℤ S :=
+    (Module.Free.chooseBasis ℤ S).reindex
+      (Fintype.equivFinOfCardEq (by rw [← Module.finrank_eq_card_chooseBasisIndex, hS_rank]))
+  let v : Fin 2 → ℂ := fun i ↦ (b i : ℂ)
+  have hspanZ : Submodule.span ℤ (Set.range v) = S := by
+    refine le_antisymm ?_ ?_
+    · rw [Submodule.span_le]
+      rintro _ ⟨i, rfl⟩
+      exact (b i).property
+    · intro x hx
+      have hrepr : ∑ i : Fin 2, (b.repr ⟨x, hx⟩ i : ℤ) • v i = x := by
+        calc ∑ i : Fin 2, (b.repr ⟨x, hx⟩ i : ℤ) • v i
+            = ((∑ i : Fin 2, (b.repr ⟨x, hx⟩ i : ℤ) • b i : S) : ℂ) := by
+              rw [Submodule.coe_sum]
+              exact Finset.sum_congr rfl fun _ _ ↦ rfl
+          _ = ((⟨x, hx⟩ : S) : ℂ) := congrArg Subtype.val (b.sum_repr ⟨x, hx⟩)
+      rw [← hrepr]
+      exact Submodule.sum_mem _ fun i _ ↦
+        Submodule.smul_mem _ _ (Submodule.subset_span ⟨i, rfl⟩)
+  have hspanR : ⊤ ≤ Submodule.span ℝ (Set.range v) := by
+    rw [← IsZLattice.span_top (K := ℝ) (L := L.lattice)]
+    refine Submodule.span_le.mpr fun x hx ↦ ?_
+    have hxS : x ∈ Submodule.span ℤ (Set.range v) := hspanZ.symm ▸ hLS hx
+    refine Submodule.span_induction (fun y hy ↦ Submodule.subset_span hy) (zero_mem _)
+      (fun _ _ _ _ ha hb ↦ add_mem ha hb) (fun r y _ hy ↦ ?_) hxS
+    simpa [zsmul_eq_mul, Complex.real_smul] using Submodule.smul_mem _ (r : ℝ) hy
+  have hind : LinearIndependent ℝ ![v 0, v 1] := by
+    have hcard : Fintype.card (Fin 2) = Module.finrank ℝ ℂ := by
+      rw [Fintype.card_fin, Complex.finrank_real_complex]
+    have hli : LinearIndependent ℝ v :=
+      linearIndependent_of_top_le_span_of_card_eq_finrank hspanR hcard
+    convert hli using 1
+    ext i
+    fin_cases i <;> rfl
+  refine ⟨⟨v 0, v 1, hind⟩, ?_⟩
+  rw [PeriodPair.lattice, ← hspanZ]
+  congr 1
+  ext x
+  simp [Fin.exists_fin_two, eq_comm]
+
+/-- Transport `veluCurve` along an equality of finite subgroups. -/
+private lemma veluCurve_eq_of_subgroup_eq {F : Type*} [Field F] [DecidableEq F] (W : Affine F)
+    [W.IsElliptic] {Φ₁ Φ₂ : AddSubgroup (W⁄F).toAffine.Point} [Finite Φ₁] [Finite Φ₂]
+    (hΦ : Φ₁ = Φ₂) : veluCurve W Φ₁ = veluCurve W Φ₂ := by
+  subst hΦ; rfl
+
+/-- Transport `(variableChangeIsogeny C) ∘ (veluIsogeny W Φ)` along equalities of the subgroup
+and change of variables. -/
+private lemma variableChangeIsogeny_comp_veluIsogeny_eq {F : Type*} [Field F] [DecidableEq F]
+    (W : Affine F) [W.IsElliptic] {Φ₁ Φ₂ : AddSubgroup (W⁄F).toAffine.Point}
+    [Finite Φ₁] [Finite Φ₂] (hΦ : Φ₁ = Φ₂) {C₁ C₂ : VariableChange F}
+    (hC : C₁ = C₂) (h₁ : C₁ • (veluCurve W Φ₁).toAffine = W)
+    (h₂ : C₂ • (veluCurve W Φ₂).toAffine = W) :
+    (Isogeny.variableChangeIsogeny C₁ h₁).comp (veluIsogeny W Φ₁) =
+      (Isogeny.variableChangeIsogeny C₂ h₂).comp (veluIsogeny W Φ₂) := by
+  subst hΦ hC; rfl
+
+/-- **`algEndHom L` is surjective**: every algebraic endomorphism of `E_L` over `ℂ` comes from a
+complex multiplier in `L.lattice.leftOrder`. -/
+theorem algEndHom_surjective (L : PeriodPair) : Function.Surjective (algEndHom L) := by
+  intro f
+  rcases f.eq_zero_or_exists_ofIsogeny with rfl | ⟨φ, rfl⟩
+  · exact ⟨0, map_zero _⟩
+  let W := L.weierstrassCurve.toAffine
+  -- Over `ℂ` (char 0, algebraically closed), every isogeny is separable and factors as a change
+  -- of variables after the Vélu quotient by its finite kernel `φ.ker`.
+  have : Algebra.IsSeparable φ.fieldPullback.fieldRange W.FunctionField := inferInstance
+  obtain ⟨C, ⟨hC, hfact⟩, -⟩ :=
+    existsUnique_variableChangeIsogeny_comp_veluIsogeny_eq_of_isSeparable φ
+  -- Pull `φ.ker` back to an overlattice `S` of `L.lattice` inside `ℂ`.
+  let K : AddSubgroup W.Point := φ.ker.comap (Point.equivBaseChangeSelf W).toAddMonoidHom
+  have hK_fin : Finite K :=
+    Finite.of_injective (fun P : K ↦ (⟨Point.equivBaseChangeSelf W P.1, P.2⟩ : φ.ker))
+      fun _ _ h ↦ Subtype.ext ((Point.equivBaseChangeSelf W).injective (congrArg Subtype.val h))
+  let S : Submodule ℤ ℂ := (K.comap L.weierstrassPointHom).toIntSubmodule
+  have hLS : L.lattice ≤ S := fun z hz ↦ by
+    change L.weierstrassPoint z ∈ K
+    rw [L.weierstrassPoint_of_mem hz]
+    exact K.zero_mem
+  have hn0 : Nat.card K ≠ 0 := Nat.card_pos.ne'
+  have hSn : ∀ z ∈ S, ((Nat.card K : ℕ) : ℂ) * z ∈ L.lattice := fun z hz ↦ by
+    have hzK : L.weierstrassPoint z ∈ K := hz
+    have hmul := congrArg Subtype.val (card_nsmul_eq_zero' (G := K) (x := ⟨_, hzK⟩))
+    rw [AddSubgroup.coe_nsmul, L.nsmul_weierstrassPoint, AddSubgroup.coe_zero,
+      L.weierstrassPoint_eq_zero_iff] at hmul
+    exact hmul
+  obtain ⟨M, hM⟩ := exists_periodPair_of_le_of_nsmul_le L S hLS hn0 hSn
+  have hLM : L.lattice ≤ M.lattice := hM.symm ▸ hLS
+  -- Match `overlatticeSubgroup L M hLM` with `φ.ker`.
+  have hΦ : overlatticeSubgroup L M hLM = φ.ker := by
+    ext Q
+    obtain ⟨P, rfl⟩ := (Point.equivBaseChangeSelf W).surjective Q
+    obtain ⟨z, rfl⟩ := L.weierstrassPoint_surjective P
+    rw [overlatticeSubgroup, AddSubgroup.mem_map_equiv]
+    change (Point.equivBaseChangeSelf W).symm (Point.equivBaseChangeSelf W
+      (L.weierstrassPoint z)) ∈ overlatticePointSubgroup L M hLM ↔ _
+    rw [AddEquiv.symm_apply_apply, weierstrassPoint_mem_overlatticePointSubgroup_iff, hM]
+    rfl
+  -- Identify `veluCurve W φ.ker` with `M.weierstrassCurve`.
+  have hvelu : veluCurve W φ.ker = M.weierstrassCurve :=
+    (veluCurve_eq_of_subgroup_eq W hΦ).symm.trans (veluCurve_overlatticeSubgroup L M hLM)
+  have hCM : C • M.weierstrassCurve = L.weierstrassCurve := by
+    change C • (W.veluCurve φ.ker).toAffine = W at hC
+    have h1 : (C • M.weierstrassCurve).toAffine = W := by
+      simpa [hvelu] using hC
+    exact h1
+  -- `C` maps the short normal form `E_M` to `E_L`, so `C = ⟨C.u, 0, 0, 0⟩` and `L = C.u • M`.
+  have hCmk : C = ⟨C.u, 0, 0, 0⟩ := PeriodPair.variableChange_eq_mk_of_smul_eq hCM
+  have hL_smul : L.lattice = (C.u • M).lattice :=
+    PeriodPair.lattice_eq_smul_of_variableChange_smul_eq hCM
+  have hCu_mem : (C.u : ℂ) ∈ L.lattice.leftOrder := by
+    rw [Submodule.mem_leftOrder_iff]
+    intro w hw
+    rw [hL_smul, PeriodPair.mul_mem_lattice_smul_iff]
+    exact hLM hw
+  let α : L.lattice.leftOrder := ⟨(C.u : ℂ), hCu_mem⟩
+  refine ⟨α, Hom.ext_pointMap fun P ↦ ?_⟩
+  rw [pointMap_algEndHom]
+  -- Compare `φ` with `variableChangeIsogeny ⟨C.u, 0, 0, 0⟩ _ ∘ overlatticeIsogeny L M hLM`.
+  have hcurveM : (⟨C.u, 0, 0, 0⟩ : VariableChange ℂ) • M.weierstrassCurve.toAffine =
+      L.weierstrassCurve.toAffine := by
+    rw [← hCmk]
+    exact congrArg WeierstrassCurve.toAffine hCM
+  have hφ_eq : φ =
+      (Isogeny.variableChangeIsogeny (⟨C.u, 0, 0, 0⟩ : VariableChange ℂ) hcurveM).comp
+        (overlatticeIsogeny L M hLM) := by
+    rw [← hfact, overlatticeIsogeny, ← Isogeny.comp_assoc, Isogeny.variableChangeIsogeny_comp]
+    exact variableChangeIsogeny_comp_veluIsogeny_eq W hΦ.symm (by rw [mul_one, hCmk]) hC _
+  obtain ⟨z, rfl⟩ := L.weierstrassPoint_surjective P
+  rw [hφ_eq, ← Hom.ofIsogeny_comp_ofIsogeny, Hom.comp_pointMap, pointMap_overlatticeIsogeny,
+    PeriodPair.scalarPointHom_weierstrassPoint, one_mul,
+    pointMap_variableChangeIsogeny_scaling hL_smul hcurveM z,
+    PeriodPair.endRingHom_weierstrassPoint]
+
+/-- **The algebraic–analytic endomorphism ring isomorphism**
+`L.lattice.leftOrder ≃+* End_alg(E_L)` for every complex period lattice `L`. -/
+def algEndEquiv (L : PeriodPair) :
+    L.lattice.leftOrder ≃+* Hom L.weierstrassCurve.toAffine L.weierstrassCurve.toAffine :=
+  RingEquiv.ofBijective (algEndHom L) ⟨algEndHom_injective L, algEndHom_surjective L⟩
+
+@[simp]
+theorem algEndEquiv_apply (L : PeriodPair) (α : L.lattice.leftOrder) :
+    algEndEquiv L α = algEndHom L α := rfl
+
+/-- Conjugation by a change of variables `C • W₁ = W₂` induces a ring isomorphism
+`Hom W₁ W₁ ≃+* Hom W₂ W₂`. -/
+def homVariableChangeRingEquiv {F : Type*} [Field F] {W₁ W₂ : Affine F} [W₁.IsElliptic]
+    [W₂.IsElliptic] (C : VariableChange F) (h : C • W₁ = W₂) :
+    Hom W₁ W₁ ≃+* Hom W₂ W₂ :=
+  let φ : Hom W₁ W₂ := Hom.ofIsogeny (Isogeny.variableChangeIsogeny C h)
+  let ψ : Hom W₂ W₁ :=
+    Hom.ofIsogeny (Isogeny.variableChangeIsogeny C⁻¹ (by rw [← h, inv_smul_smul]))
+  have hψφ : ψ.comp φ = Hom.id W₁ := by
+    simp [φ, ψ, Hom.id_def]
+  have hφψ : φ.comp ψ = Hom.id W₂ := by
+    simp [φ, ψ, Isogeny.variableChangeIsogeny_comp, mul_inv_cancel, Hom.id_def]
+  { toFun := fun f ↦ (φ.comp f).comp ψ
+    invFun := fun g ↦ (ψ.comp g).comp φ
+    left_inv := fun f ↦ by
+      simp only [Hom.comp_assoc, hψφ, Hom.comp_id]
+      rw [← Hom.comp_assoc, hψφ, Hom.id_comp]
+    right_inv := fun g ↦ by
+      simp only [Hom.comp_assoc, hφψ, Hom.comp_id]
+      rw [← Hom.comp_assoc, hφψ, Hom.id_comp]
+    map_mul' := fun f g ↦ by
+      simp only [Hom.mul_def, Hom.comp_assoc]
+      rw [← Hom.comp_assoc ψ φ, hψφ, Hom.id_comp]
+    map_add' := fun f g ↦ by simp [Hom.comp_add, Hom.add_comp] }
+
+/-- **Endomorphism ring isomorphism for an arbitrary complex elliptic curve**:
+`Hom E E ≃+* E.periodLattice.leftOrder`. -/
+def endRingEquivLeftOrder (E : WeierstrassCurve ℂ) [E.IsElliptic] :
+    Hom E.toAffine E.toAffine ≃+* E.periodLattice.leftOrder :=
+  let L : PeriodPair := E.exists_periodPair_variableChange_smul_eq.choose
+  let hspec := E.exists_periodPair_variableChange_smul_eq.choose_spec
+  let C : VariableChange ℂ := hspec.choose
+  let hC : C • L.weierstrassCurve = E := hspec.choose_spec.2
+  have hlat : L.lattice = E.periodLattice := by
+    rw [WeierstrassCurve.periodLattice]
+  (homVariableChangeRingEquiv C (congrArg WeierstrassCurve.toAffine hC)).symm.trans
+    ((algEndEquiv L).symm.trans
+      (Subalgebra.equivOfEq _ _ (congrArg Submodule.leftOrder hlat)).toRingEquiv)
+
+/-! ### Section 3: Galois invariance and integrality of the Hilbert class polynomial -/
+
+/-- Transport of `Hom W W` along an equality of curves `W₁ = W₂`. -/
+private def homCastRingEquiv {F : Type*} [Field F] {W₁ W₂ : Affine F} [W₁.IsElliptic]
+    [W₂.IsElliptic] (h : W₁ = W₂) : Hom W₁ W₁ ≃+* Hom W₂ W₂ :=
+  by subst h; exact RingEquiv.refl _
+
+private lemma homCastRingEquiv_map {F K : Type*} [Field F] [Field K] {W₁ W₂ : Affine F}
+    [W₁.IsElliptic] [W₂.IsElliptic] (h : W₁ = W₂) (f : F →+* K) (φ : Hom W₁ W₁) :
+    (homCastRingEquiv h φ).map f =
+      homCastRingEquiv (congrArg (fun V : Affine F ↦ V.map f) h) (φ.map f) := by
+  subst h; rfl
+
+private lemma homCastRingEquiv_map_eq_self {F : Type*} [Field F] {W : Affine F} [W.IsElliptic]
+    {f : F →+* F} (hf : f = RingHom.id F) (hW : W.map f = W) (φ : Hom W W) :
+    homCastRingEquiv hW (φ.map f) = φ := by
+  subst hf
+  exact Hom.map_id φ
+
+/-- **Transport of endomorphism rings along a field isomorphism**: every `σ : F ≃+* K` induces a
+ring isomorphism `Hom W W ≃+* Hom (W.map σ) (W.map σ)`. -/
+def homMapRingEquiv {F K : Type*} [Field F] [Field K] (W : Affine F) [W.IsElliptic]
+    (σ : F ≃+* K) :
+    Hom W W ≃+* Hom (W.map (σ : F →+* K)) (W.map (σ : F →+* K)) :=
+  RingEquiv.ofBijective (Hom.mapRingHom (σ : F →+* K))
+    ⟨Hom.map_injective (σ : F →+* K), fun g ↦ by
+      have hW : (W.map (σ : F →+* K)).map (σ.symm : K →+* F) = W := by
+        ext <;> simp
+      refine ⟨homCastRingEquiv hW (g.map (σ.symm : K →+* F)), ?_⟩
+      rw [Hom.mapRingHom_apply, homCastRingEquiv_map, Hom.map_map]
+      exact homCastRingEquiv_map_eq_self (f := (σ : F →+* K).comp (σ.symm : K →+* F))
+        (by ext x; simp) _ g⟩
+
+/-- **Uniqueness of imaginary quadratic orders inside `ℂ` up to abstract ring isomorphism**: if a
+`ℤ`-subalgebra `R` of `ℂ` is ring-isomorphic to `complexOrder D` (`D < 0`, `D ≡ 0, 1 mod 4`),
+then `R = complexOrder D` on the nose. -/
+theorem subalgebra_eq_complexOrder_of_ringEquiv {D : ℤ} (hD0 : D < 0)
+    (hD : D % 4 = 0 ∨ D % 4 = 1) (R : Subalgebra ℤ ℂ)
+    (e : QuadraticOrder.complexOrder D hD0.le hD ≃+* R) :
+    R = QuadraticOrder.complexOrder D hD0.le hD := by
+  set θ : ℂ := QuadraticOrder.complexGenerator D
+  let θ' : QuadraticOrder.complexOrder D hD0.le hD :=
+    ⟨θ, QuadraticOrder.complexGenerator_mem_complexOrder D hD0.le hD⟩
+  set α : ℂ := (e θ' : ℂ)
+  have hθ_sq : θ * θ = (((D - D ^ 2) / 4 : ℤ) : ℂ) + D * θ :=
+    QuadraticOrder.complexGenerator_mul_complexGenerator hD0.le hD
+  have hθ'_sq : θ' * θ' =
+      (((D - D ^ 2) / 4 : ℤ) : QuadraticOrder.complexOrder D hD0.le hD) +
+        (D : QuadraticOrder.complexOrder D hD0.le hD) * θ' :=
+    Subtype.ext (by simpa [θ'] using hθ_sq)
+  have hα_sq : α * α = (((D - D ^ 2) / 4 : ℤ) : ℂ) + D * α := by
+    have := congrArg (fun x : R ↦ (x : ℂ)) (congrArg e hθ'_sq)
+    simpa [α, map_mul, map_add, map_intCast] using this
+  have hfac : (α - θ) * (α - ((D : ℂ) - θ)) = 0 := by
+    linear_combination hα_sq - hθ_sq
+  have hmemR : ∀ z : ℂ, z ∈ R ↔ ∃ m k : ℤ, z = m + k * α := fun z ↦ by
+    constructor
+    · intro hz
+      obtain ⟨w, hw⟩ := e.surjective ⟨z, hz⟩
+      obtain ⟨m, k, hmk⟩ := (QuadraticOrder.mem_complexOrder_iff D hD0.le hD).mp w.property
+      have hw' : w = (m : QuadraticOrder.complexOrder D hD0.le hD) +
+          (k : QuadraticOrder.complexOrder D hD0.le hD) * θ' :=
+        Subtype.ext (by simpa [θ'] using hmk)
+      have hz' := congrArg (fun x : R ↦ (x : ℂ)) hw
+      rw [hw', map_add, map_mul, map_intCast, map_intCast] at hz'
+      exact ⟨m, k, by simpa [α] using hz'.symm⟩
+    · rintro ⟨m, k, rfl⟩
+      exact add_mem (Subalgebra.intCast_mem R m)
+        (mul_mem (Subalgebra.intCast_mem R k) (e θ').property)
+  ext z
+  rw [hmemR, QuadraticOrder.mem_complexOrder_iff]
+  rcases mul_eq_zero.mp hfac with h1 | h2
+  · have hαθ : α = θ := sub_eq_zero.mp h1
+    rw [hαθ]
+  · have hαθ : α = (D : ℂ) - θ := sub_eq_zero.mp h2
+    rw [hαθ]
+    refine ⟨fun ⟨m, k, hz⟩ ↦ ⟨m + k * D, -k, by rw [hz]; push_cast; ring⟩,
+      fun ⟨m, k, hz⟩ ↦ ⟨m + k * D, -k, by rw [hz]; push_cast; ring⟩⟩
+
+/-- Every ring automorphism `σ : ℂ ≃+* ℂ` preserves the set of roots of
+`hilbertClassPolynomial n`. -/
+theorem isRoot_hilbertClassPolynomial_ringEquiv (n : ℕ) [NeZero n] (σ : ℂ ≃+* ℂ) {z : ℂ}
+    (hz : (hilbertClassPolynomial n).IsRoot z) :
+    (hilbertClassPolynomial n).IsRoot (σ z) := by
+  obtain ⟨q, hq⟩ := (isRoot_hilbertClassPolynomial_iff n).mp hz
+  obtain ⟨f, rfl⟩ := Quotient.exists_rep q
+  have hn : (-n : ℤ) % 4 = 0 ∨ (-n : ℤ) % 4 = 1 :=
+    ((mem_posDef_inf_primitiveForms n).mp f.property).1 ▸ f.val.discrim_emod_four_eq_zero_or_one
+  have hn0 : (-n : ℤ) < 0 := Int.neg_neg_of_pos (Nat.cast_pos.mpr (NeZero.pos n))
+  let τ := root ⟨f, inf_le_left (b := primitiveForms (-n)) f.property⟩
+  let E : WeierstrassCurve ℂ := τ.periodPair.weierstrassCurve
+  have hEj : E.j = z := by
+    simpa [E, τ] using (UpperHalfPlane.weierstrassCurve_j_periodPair τ).trans hq
+  have hE_ord : E.periodLattice.leftOrder = QuadraticOrder.complexOrder (-n) hn0.le hn :=
+    (WeierstrassCurve.leftOrder_periodLattice_eq_complexOrder_iff_isRoot_hilbertClassPolynomial
+      E n hn).mpr (hEj.symm ▸ hz)
+  let E' : WeierstrassCurve ℂ := E.map (σ : ℂ →+* ℂ)
+  have hE'j : E'.j = σ z := by
+    rw [← hEj]
+    exact WeierstrassCurve.map_j E (σ : ℂ →+* ℂ)
+  have heq : QuadraticOrder.complexOrder (-n) hn0.le hn ≃+* E'.periodLattice.leftOrder :=
+    ((Subalgebra.equivOfEq _ _ hE_ord.symm).toRingEquiv).trans
+      ((endRingEquivLeftOrder E).symm.trans
+        ((homMapRingEquiv E.toAffine σ).trans (endRingEquivLeftOrder E')))
+  have hE'_ord : E'.periodLattice.leftOrder = QuadraticOrder.complexOrder (-n) hn0.le hn :=
+    subalgebra_eq_complexOrder_of_ringEquiv hn0 hn E'.periodLattice.leftOrder heq
+  rw [← hE'j]
+  exact (WeierstrassCurve.leftOrder_periodLattice_eq_complexOrder_iff_isRoot_hilbertClassPolynomial
+    E' n hn).mp hE'_ord
+
+/-- **Every ring automorphism of `ℂ` fixes the Hilbert class polynomial.** -/
+theorem map_hilbertClassPolynomial_ringEquiv (n : ℕ) [NeZero n] (σ : ℂ ≃+* ℂ) :
+    (hilbertClassPolynomial n).map (σ : ℂ →+* ℂ) = hilbertClassPolynomial n := by
+  have hperm : ∀ q : PosDefProperClass n, ∃ q' : PosDefProperClass n,
+      singularModulus n q' = σ (singularModulus n q) := fun q ↦
+    (isRoot_hilbertClassPolynomial_iff n).mp
+      (isRoot_hilbertClassPolynomial_ringEquiv n σ
+        (isRoot_hilbertClassPolynomial_singularModulus n q))
+  choose π hπ using hperm
+  have hπ_inj : Function.Injective π := fun q₁ q₂ h ↦
+    singularModulus_injective (σ.injective (by rw [← hπ q₁, ← hπ q₂, h]))
+  have hπ_bij : Function.Bijective π := Finite.injective_iff_bijective.mp hπ_inj
+  rw [hilbertClassPolynomial_eq_prod, Polynomial.map_prod]
+  simp only [Polynomial.map_sub, map_X, map_C, RingEquiv.coe_toRingHom]
+  have hcongr : ∏ q : PosDefProperClass n, (X - C (σ (singularModulus n q))) =
+      ∏ q : PosDefProperClass n, (X - C (singularModulus n (π q))) :=
+    Finset.prod_congr rfl fun q _ ↦ by rw [hπ q]
+  rw [hcongr]
+  exact Fintype.prod_bijective π hπ_bij _ _ fun _ ↦ rfl
+
+/-- **Every coefficient of `hilbertClassPolynomial n` is a rational integer.** -/
+theorem coeff_hilbertClassPolynomial_mem_range_intCast (n : ℕ) [NeZero n] (k : ℕ) :
+    (hilbertClassPolynomial n).coeff k ∈ Set.range ((↑) : ℤ → ℂ) := by
+  have hrat : (hilbertClassPolynomial n).coeff k ∈ Set.range (algebraMap ℚ ℂ) := by
+    refine (TauCeti.IsAlgClosed.mem_range_algebraMap_iff_fixed
+      (K := ℚ) (Ω := ℂ) _).mpr fun τ ↦ ?_
+    have h := congrArg (fun p : ℂ[X] ↦ p.coeff k)
+      (map_hilbertClassPolynomial_ringEquiv n τ.toRingEquiv)
+    simpa [Polynomial.coeff_map] using h
+  obtain ⟨q, hq⟩ := hrat
+  have hint : IsIntegral ℤ q := by
+    have h := isIntegral_coeff_hilbertClassPolynomial (n := n) k
+    rw [← hq] at h
+    exact (isIntegral_ratCast_iff (K := ℂ)).mp h
+  obtain ⟨m, hm⟩ := IsIntegrallyClosed.isIntegral_iff.mp hint
+  refine ⟨m, ?_⟩
+  rw [← hq, ← hm]
+  simp
+
+/-- **The integral Hilbert class polynomial `H_{-n} ∈ ℤ[X]`**: the unique monic integer
+polynomial mapping to `hilbertClassPolynomial n` in `ℂ[X]`. -/
+def hilbertClassPolynomialInt (n : ℕ) [NeZero n] : ℤ[X] :=
+  ∑ k ∈ Finset.range ((hilbertClassPolynomial n).natDegree + 1),
+    Polynomial.monomial k (coeff_hilbertClassPolynomial_mem_range_intCast n k).choose
+
+/-- **`hilbertClassPolynomialInt n` maps to `hilbertClassPolynomial n` under `ℤ → ℂ`.** -/
+@[simp]
+theorem map_hilbertClassPolynomialInt (n : ℕ) [NeZero n] :
+    (hilbertClassPolynomialInt n).map (Int.castRingHom ℂ) = hilbertClassPolynomial n := by
+  ext k
+  rw [Polynomial.coeff_map, hilbertClassPolynomialInt,
+    ← Polynomial.lcoeff_apply, map_sum]
+  simp only [Polynomial.lcoeff_apply, Polynomial.coeff_monomial_apply, Finset.sum_ite_eq',
+    Finset.mem_range]
+  split_ifs with hk
+  · exact (coeff_hilbertClassPolynomial_mem_range_intCast n k).choose_spec
+  · rw [map_zero, Polynomial.coeff_eq_zero_of_natDegree_lt (by omega)]
+
+/-- **`hilbertClassPolynomialInt n` is monic.** -/
+theorem monic_hilbertClassPolynomialInt (n : ℕ) [NeZero n] :
+    (hilbertClassPolynomialInt n).Monic := by
+  rw [Polynomial.Monic, ← Int.cast_inj (α := ℂ)]
+  change (Int.castRingHom ℂ) (hilbertClassPolynomialInt n).leadingCoeff = 1
+  rw [← Polynomial.leadingCoeff_map_of_injective Int.cast_injective,
+    map_hilbertClassPolynomialInt, (monic_hilbertClassPolynomial n).leadingCoeff]
+
+/-- **`hilbertClassPolynomialInt n` has the same degree as `hilbertClassPolynomial n`.** -/
+@[simp]
+theorem natDegree_hilbertClassPolynomialInt (n : ℕ) [NeZero n] :
+    (hilbertClassPolynomialInt n).natDegree = (hilbertClassPolynomial n).natDegree := by
+  rw [← map_hilbertClassPolynomialInt n,
+    Polynomial.natDegree_map_eq_of_injective Int.cast_injective]
+
+/-- **`hilbertClassPolynomialInt n` is separable over `ℚ`.** -/
+theorem separable_map_rat_hilbertClassPolynomialInt (n : ℕ) [NeZero n] :
+    ((hilbertClassPolynomialInt n).map (Int.castRingHom ℚ)).Separable := by
+  have hcomp : ((hilbertClassPolynomialInt n).map (Int.castRingHom ℚ)).map (algebraMap ℚ ℂ) =
+      hilbertClassPolynomial n := by
+    rw [Polynomial.map_map, ← map_hilbertClassPolynomialInt n]
+    congr 1
+  have hsep : (((hilbertClassPolynomialInt n).map (Int.castRingHom ℚ)).map
+      (algebraMap ℚ ℂ)).Separable := hcomp ▸ separable_hilbertClassPolynomial n
+  exact (Polynomial.separable_map (algebraMap ℚ ℂ)).mp hsep
+
+/-- **`hilbertClassPolynomialInt n` is squarefree in `ℤ[X]`.** -/
+theorem squarefree_hilbertClassPolynomialInt (n : ℕ) [NeZero n] :
+    Squarefree (hilbertClassPolynomialInt n) := by
+  have hsep := (separable_map_rat_hilbertClassPolynomialInt n).squarefree
+  intro p hp
+  have hmap : p.map (Int.castRingHom ℚ) * p.map (Int.castRingHom ℚ) ∣
+      (hilbertClassPolynomialInt n).map (Int.castRingHom ℚ) := by
+    obtain ⟨q, hq⟩ := hp
+    exact ⟨q.map (Int.castRingHom ℚ), by rw [hq, Polynomial.map_mul, Polynomial.map_mul]⟩
+  have hunitQ : IsUnit (p.map (Int.castRingHom ℚ)) := hsep _ hmap
+  have hdeg0 : p.natDegree = 0 := by
+    have h := Polynomial.natDegree_eq_zero_of_isUnit hunitQ
+    rwa [Polynomial.natDegree_map_eq_of_injective Int.cast_injective] at h
+  have hpC : p = Polynomial.C (p.coeff 0) := Polynomial.eq_C_of_natDegree_eq_zero hdeg0
+  rw [hpC] at hp ⊢
+  obtain ⟨q, hq⟩ := hp
+  have hlead := congrArg Polynomial.leadingCoeff hq
+  rw [(monic_hilbertClassPolynomialInt n).leadingCoeff, Polynomial.leadingCoeff_mul,
+    Polynomial.leadingCoeff_mul, Polynomial.leadingCoeff_C] at hlead
+  exact Polynomial.isUnit_C.mpr (isUnit_iff_exists_inv.mpr ⟨p.coeff 0 * q.leadingCoeff,
+    by rw [← mul_assoc]; exact hlead.symm⟩)
+
+end TauTrack.Heegner.AlgebraicEndomorphism
