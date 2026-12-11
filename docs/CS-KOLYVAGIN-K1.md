@@ -541,7 +541,11 @@ Layer B builds such a family from a Heegner system.
     (**`inertia_surjective_ringClassFieldOf_mul`**, feeding B7's `hram`), and cyclicity via tame ramification
     (**`isCyclic_fixingSubgroup_ringClassFieldOf_mul`**).
 
-**Not started.**
-- H2: Heegner points `y_n ∈ E(K[n])` on `X₀(N)` satisfying (S1)–(S5), then instantiation for 11a1.
+- `RingClassDihedral.lean` & `Main.lean` (**K1 COMPLETE**, 11 Dec 2026, STRUCTURES 1.239):
+  - Generalized dihedrality of `ringClassFieldOf K f` (`conjGal_mem_fixingSubgroup_ringClassFieldOf`, `res_conjGal_ringClassFieldOf`), compatible tower generators `ringClassGen`, arbitrary-class-number transversals `ringClassTransversal`, and automatic `dvd_prime_add_one_and_trace_of_kolyvaginPlace`.
+  - Clean arithmetic interface `RingClassHeegnerPoints`, **`kolyvagin_selmer_eq_span`**, **`kolyvagin_rank_and_sha_over_K`** (`rank E(K) = 1 ∧ Ш(E/K)[p] = 0`), descent to `ℚ` for both signs (**`kolyvagin_over_rat_of_sign_neg_one`**, **`kolyvagin_over_rat_of_sign_one`**), and concrete instantiations for **`11a1`** (`p = 3, 7, 13, 17, 19`, plus generic `p ≠ 5, 11`) and **`37a1`** (`p = 3` with `(0, 0) ∉ 3·37a1(ℚ(√−7))`, plus generic `p ≠ 19, 37`) discharging `(h1), (h2), (h3), (h5)`.
 
-**Next step.** H2 (Heegner points over `K[n]`) and instantiation for 11a1.
+**Not started.**
+- H2: genuine Heegner points `y_n ∈ E(K[n])` on `X₀(N)` satisfying `RingClassHeegnerPoints` (for `11a1`, via `Y₁(11) ≅ 11a3 → 11a1` + Level-1 Main Theorem of CM + DVR isogeny reduction).
+
+**Next step.** H2 (genuine Heegner points over `K[n]` for `11a1`).

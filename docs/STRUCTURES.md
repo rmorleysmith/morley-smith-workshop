@@ -8478,3 +8478,42 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   Y. Ihara, *Progr. Math.* 253 (2006), 407–451 (`doi:10.1007/978-0-8176-4532-8_5`); Z. Yun & W. Zhang,
   *Ann. of Math.* 186 (2017), 767–911 (`doi:10.4007/annals.2017.186.3.2`).
 - **Open.** Ready for Palomar promotion as two pure-Mathlib Comparator entries (`WeilPositivityGRH` and `OdlyzkoPoitou`).
+
+### 1.237 Uniform Kohnen–Zagier across all fundamental `D < 0` and all three 1D odd-`λ` spaces (`S₁₈`, `S₂₂`, `S₂₆`)
+
+- **Status.** Proved in Lean (11 Dec 2026, S82; standard axioms only — `propext`, `Classical.choice`, `Quot.sound`; zero `sorry`, zero warnings, zero lines > 100 chars):
+  - `TauTrack/ShimuraKohnen/GaussAllD.lean` (624 lines): `what2_zero`, `what_zero_allD`, exact quadratic Gauss sum `gaussSum_chiD` (`∑ χ_D(a) e(a/|D|) = i√|D|` for every fundamental `D < 0`), `kronDisc_eq_fundamentalDiscriminantChar`, `plusFundamental_of_isFundamentalDiscr_neg`, `muD`, `kdD_W_splitTriangularForm`.
+  - `TauTrack/ShimuraKohnen/LiftZeroAllD.lean` (856 lines): unified odd-and-even `D` `(0, n)`-unfolding (`twTermD_zero_n_odd`, `twTermD_zero_n_even_zero`, `twTermD_zero_n_even_one`), `tjFD`, `iteratedDeriv_tjFD`, scaled Cauchy bound on `R = πy²/(4|D|)` (`norm_iteratedDeriv_tjFD_le`), `hMuOfD`, and `hasSum_termDensity_zero_n_allD`.
+  - `TauTrack/ShimuraKohnen/LiftFourierAllD.lean` (545 lines): strip majorant & unconditional unfolding `shkLiftAllD_eq_strip`, unified `u`-integral `integral_Ico_hMuOfD_mul`, and `integral_strip_tTAllD`.
+  - `TauTrack/ShimuraKohnen/LiftCuspAllD.lean` (468 lines): generic `shkCuspAllD : CuspForm 𝒮ℒ (2λ)` matching `ShimuraPlus.shimuraLift` for every fundamental `D < 0` and every `λ`, plus unconditional witnesses `shkLiftAllD_hTen_eq` (`1024√|D| c(|D|) ΔE₆`) and `shkLiftAllD_hTwelve_apply` (`−4096√|D| c(|D|) ΔE₄E₆`).
+  - `TauTrack/ShimuraKohnen/AdjointAllD.lean` (1,419 lines): uniform `u`-integral picking `Δ(Q) = D²`, `PSL₂(ℤ) × Fin |D|` orbit unfolding via `Split.Classes`, generic weight `2n + 2` level-`D²` ray integral `rayFD_eq`, Birch via `gaussSum_chiD`, and generic **`adjFourierAllD_cuspForm`** (specialized to `adjFourierAllD_deltaE6`).
+  - `TauTrack/ShimuraKohnen/KohnenZagierAllD.lean` (543 lines): reality of `hTen.coeff N` (`im_hTen_coeff`), **`kohnenZagierAllD`** (`c(|D|)²/⟨h, h⟩ = (8!/π⁹)|D|^{17/2} L(ΔE₆ ⊗ χ_D, 9)/⟨ΔE₆, ΔE₆⟩` unconditionally for every fundamental `D < 0`, including `c(|D|) = 0`), Waldspurger non-negativity **`L_deltaE6_chiD_nine_nonneg`**, exact vanishing **`L_deltaE6_chiD_nine_pos_iff`**, and Petersson-free rational ratio **`L_deltaE6_chiD_nine_div_neg_three`**.
+  - `TauTrack/ShimuraKohnen/PoincareWeightK.lean` (1,679 lines) & `KohnenZagierWeightK.lean` (1,064 lines): general weight-`2m` (`m ≥ 5`) Jacobi Poincaré series `pjPlusK`, `PlusPairK`, `KDatum.adjPairK`, **`kohnenZagierWeightK_of_finrank_eq_one`**, instantiated unconditionally across every fundamental `D < 0` for **weight 22** (`ΔE₄E₆`, `φ_{12,1}`, `hTwelve`: **`kohnenZagierTwelveAllD`**, `L_deltaE10_chiD_eleven_{nonneg, pos_iff, div_neg_three}`) AND **weight 26** (`ΔE₄²E₆`, `φ_{14,1} = E₄ φ_{10,1}`, `hFourteen`: **`kohnenZagierFourteenAllD`**, `L_deltaE14_chiD_thirteen_{nonneg, pos_iff, div_neg_three}`).
+  - No named inputs.
+- **Statement.** Completes Kohnen–Zagier's central-value formula across **every** negative fundamental discriminant `D < 0` for **all three** one-dimensional odd-`λ` level-one cusp spaces (`S₁₈`, `S₂₂`, `S₂₆`), linking the three genus-2 Igusa/Maass cusp eigenforms (`χ₁₀`, `χ₁₂`, `χ₁₄`) and their index-1 Jacobi seeds (`φ_{10,1}`, `φ_{12,1}`, `φ_{14,1}`) to central twisted `L`-values via one unified weight-`2m` theta-lift / Poincaré-pairing machine.
+- **Classical link.** W. Kohnen & D. Zagier, *Invent. Math.* 64 (1981), 175–198 (`doi:10.1007/BF01389166`); W. Kohnen, *Math. Ann.* 271 (1985), 237–268 (`doi:10.1007/BF01455989`); J.-L. Waldspurger, *J. Math. Pures Appl.* 60 (1981), 375–484.
+- **Open.** Even `λ` (`D > 0`, weights 12, 16, 20); higher level `N` (Gross–Kohnen–Zagier, Tunnell); Palomar promotion of `KohnenZagierAllD` / `KohnenZagierWeightK`.
+
+### 1.238 Complete 2-descent for `E^{(−7)}/ℚ` and Mordell–Weil structure `11a1(ℚ(√−7)) ≅ ℤ ⊕ ℤ/5`
+
+- **Status.** Proved in Lean (11 Dec 2026, S82; standard axioms only; zero `sorry`, zero warnings, zero lines > 100 chars):
+  - `TauTrack/Index11/Descent/Model.lean` (254 lines): cubic-field model `W7`, `S154`, `range_μ_W7_le`, `betaA`.
+  - `TauTrack/Index11/Descent/Obstruction.lean` (1,125 lines): all 6 integer descents plus `𝒪₂`/`𝒪₇` valuation-clearing local obstructions excluding `[η]`, `[κ]` at `v = 2` and `[ηκ]` at `v = 7` (both point and 2-torsion branches) from `W7.toAffine.selmerGroup₂ (𝓞 ℚ) Loc` for arbitrary `Loc`.
+  - `TauTrack/Index11/Descent/Count.lean` (964 lines): `selmerGroup₂_W7_le`, linear units and cofactors, `#A(S154, 2) ≤ 128`, norm-signature map giving `#H ≤ 8`, and `card_le_two_of_cosets`.
+  - `TauTrack/Index11/Descent/Rank.lean` (343 lines): **`card_selmerGroup₂_W7_eq_two`**, **`finrank_twistModel_neg7_eq_one`**, **`nonempty_addEquiv_twistModel_neg7`** (`E^{(−7)}(ℚ) ≃+ ℤ`), **`sha_twistModel_neg7_two_eq_bot`** (`Ш(E^{(−7)}/ℚ)[2] = 0`), **`finrank_curve11a1_QSqrtNegSeven_eq_one`**, and **`nonempty_addEquiv_curve11a1_QSqrtNegSeven`** (`11a1(ℚ(√−7)) ≃+ ℤ × ZMod 5`).
+  - No named inputs.
+- **Statement.** Proves unconditionally `#Sel₂(E^{(−7)}/ℚ) = 2`, `E^{(−7)}(ℚ) ≅ ℤ`, `Ш(E^{(−7)}/ℚ)[2] = 0`, `rank 11a1(ℚ(√−7)) = 1`, and `11a1(ℚ(√−7)) ≅ ℤ ⊕ ℤ/5` without invoking Kolyvagin's theorem.
+- **Classical link.** Complete 2-descent via a cubic number field (`ℚ(β)`, `β³ − 2β² + 2 = 0`, disc `−44`); J. H. Silverman, *The Arithmetic of Elliptic Curves*, Ch. X.
+- **Open.** Explicit canonical height bound for all-`p` Heegner index saturation.
+
+### 1.239 Kolyvagin's Theorem K1 over genuine ring class towers, descent to `ℚ`, and `11a1`/`37a1` instantiations
+
+- **Status.** Proved in Lean (11 Dec 2026, S82; standard axioms only; zero `sorry`, zero warnings, zero lines > 100 chars):
+  - `TauTrack/Kolyvagin/RingClassDihedral.lean` (1,777 lines): generalized dihedrality of `ringClassFieldOf K f` (`conjGal_mem_fixingSubgroup_ringClassFieldOf`, `res_conjGal_ringClassFieldOf` via Chebotarev + `Pic O_f`), compatible relative Galois generators `ringClassGen` (`abelianGalProj_ringClassGen`, `closure_ringClassGen_eq_ker`, `exists_mem_inertia_res_eq_ringClassGen`), arbitrary-class-number transversals `ringClassTransversal`, and automatic divisibility `dvd_prime_add_one_and_trace_of_kolyvaginPlace` (`p ∣ ℓ + 1` and `p ∣ a_ℓ`).
+  - `TauTrack/Kolyvagin/Main.lean` (2,736 lines): clean arithmetic interface `RingClassHeegnerPoints` over `K[s] = ringClassFieldOf K (kolyvaginConductor s)` (arbitrary class number `h(K)`), **`kolyvagin_selmer_eq_span`**, **`kolyvagin_rank_and_sha_over_K`** (`rank E(K) = 1 ∧ Ш(E/K)[p] = 0`), descent to `ℚ` via `explicitRes1_injective_of_coprime` for both signs (**`kolyvagin_over_rat_of_sign_neg_one`**: `rank E(ℚ) = 0 ∧ Ш(E/ℚ)[p] = 0`; **`kolyvagin_over_rat_of_sign_one`**: `rank E(ℚ) = 1 ∧ Ш(E/ℚ)[p] = 0`), and concrete instantiations with `(h1), (h2), (h3), (h5)` all discharged:
+    - **`11a1`**: `kolyvagin_11a1_of_heegnerPoints` (all odd `p ≠ 5, 11` inert in `K` with `11` split), plus `sha_11a1_{three,seven,thirteen,seventeen,nineteen}_eq_bot_of_heegnerPoints`;
+    - **`37a1`**: `kolyvagin_37a1_of_heegnerPoints` (all odd `p ≠ 19, 37`), plus `rank_and_sha_37a1_three_of_heegnerPoints` (`p = 3` over `ℚ(√−7)` with `(0, 0) ∉ 3·37a1(ℚ(√−7))` proved unconditionally).
+  - Named input: `RingClassHeegnerPoints` (H2 — genuine Heegner points `y_n ∈ E(K[n])` on `X₀(N)` satisfying (S2)–(S5)).
+- **Statement.** Assembles the entire Kolyvagin Euler-system machine (Layers A + B, Chebotarev, ring class tower, generalized dihedrality, `E(K[s])[p] = 0`, surjective `ρ̄_p`, local torsion vanishing, and index-2 Galois descent to `ℚ`) into complete theorem statements over `K` and `ℚ`, instantiated concretely for `11a1` and `37a1`.
+- **Classical link.** V. A. Kolyvagin, *Euler Systems*, Progr. Math. 87 (1990), 435–483; B. H. Gross, *Kolyvagin's work on modular elliptic curves*, LMS Lecture Note Ser. 153 (1991), 235–256.
+- **Open.** H2 (constructing genuine Heegner points `y_n ∈ E(K[n])` for `11a1` via `Y₁(11) ≅ 11a3 → 11a1` + Level-1 Main Theorem of CM + DVR isogeny reduction) to make `Ш(11a1/ℚ)[p] = 0` (`p = 3, 7, 13, 17, 19`) completely unconditional.
