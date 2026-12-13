@@ -155,4 +155,504 @@ theorem two_mul_re_R2 (x : Fin 4 → ℤ) :
   push_cast
   ring
 
+/-! ## Atkin–Lehner Involution `j₃₇`, Conjugate Order `R₃`, and Connecting Bimodules `I₁₂, I₁₃, I₂₃` -/
+
+namespace Orders37
+
+/-- The ramified uniformizer `j₃₇ ∈ R₁` with `j₃₇² = -37` and `nrd j₃₇ = 37`. -/
+def j37 : B37 := ⟨0, 0, 1, 0⟩
+
+theorem j37_mem_R1 : j37 ∈ R1 :=
+  ⟨![-1, 1, 0, 2], by rw [ofCoord_R1]; ext <;> simp [j37]⟩
+
+/-- The inner `ℚ`-algebra involution `q ↦ j₃₇ q j₃₇⁻¹ = ⟨re, -imI, imJ, -imK⟩` of `B₃₇`
+stabilizing `R₁` and swapping `R₂ ↔ R₃` and `I₁₂ ↔ I₁₃`. -/
+def j37Conj : B37 ≃ₐ[ℚ] B37 where
+  toFun q := ⟨q.re, -q.imI, q.imJ, -q.imK⟩
+  invFun q := ⟨q.re, -q.imI, q.imJ, -q.imK⟩
+  left_inv q := by ext <;> simp
+  right_inv q := by ext <;> simp
+  map_mul' a b := by ext <;> simp <;> ring
+  map_add' a b := by ext <;> simp <;> ring
+  commutes' r := by ext <;> simp
+
+@[simp] theorem j37Conj_re (q : B37) : (j37Conj q).re = q.re := rfl
+@[simp] theorem j37Conj_imI (q : B37) : (j37Conj q).imI = -q.imI := rfl
+@[simp] theorem j37Conj_imJ (q : B37) : (j37Conj q).imJ = q.imJ := rfl
+@[simp] theorem j37Conj_imK (q : B37) : (j37Conj q).imK = -q.imK := rfl
+
+@[simp]
+theorem j37Conj_invol (q : B37) : j37Conj (j37Conj q) = q :=
+  j37Conj.left_inv q
+
+theorem j37Conj_symm : j37Conj.symm = j37Conj := rfl
+
+theorem j37Conj_eq_conj (q : B37) :
+    j37Conj q = j37 * q * ((1 / 37 : ℚ) • star j37) := by
+  ext <;> simp [j37Conj, j37] <;> ring
+
+@[simp]
+theorem nrd_j37Conj (q : B37) : nrd (j37Conj q) = nrd q := by
+  simp [nrd, j37Conj]
+
+theorem j37Conj_star (q : B37) : j37Conj (star q) = star (j37Conj q) := by
+  ext <;> simp [j37Conj]
+
+theorem j37Conj_mem_R1 {q : B37} (hq : q ∈ R1) : j37Conj q ∈ R1 := by
+  obtain ⟨x, rfl⟩ := hq
+  refine ⟨![x 0 + x 2, -x 1 + x 3, -x 2, x 3], ?_⟩
+  rw [ofCoord_R1, ofCoord_R1]
+  ext <;> simp [j37Conj] <;> ring
+
+/-- `ℤ`-basis of the conjugate third maximal order `R₃ = j₃₇ R₂ j₃₇⁻¹ ⊂ B₃₇`. -/
+def basisR3 : Fin 4 → B37 := fun k ↦ j37Conj (basisR2 k)
+
+theorem ofCoord_R3 (x : Fin 4 → ℤ) :
+    ofCoord basisR3 x = j37Conj (ofCoord basisR2 x) := by
+  ext <;> simp [ofCoord, Fin.sum_univ_four, basisR3, basisR2, j37Conj] <;> ring
+
+theorem ofCoord_mul_R3 (x y : Fin 4 → ℤ) :
+    ofCoord basisR3 x * ofCoord basisR3 y = ofCoord basisR3 (mulR2 x y) := by
+  rw [ofCoord_R3, ofCoord_R3, ofCoord_R3, ← map_mul, ofCoord_mul_R2]
+
+/-- **The third maximal order `R₃ = j₃₇ R₂ j₃₇⁻¹` of `B₃₇ = (-2, -37)`.** -/
+def R3 : Subring B37 where
+  carrier := Set.range (ofCoord basisR3)
+  mul_mem' := by rintro _ _ ⟨x, rfl⟩ ⟨y, rfl⟩; exact ⟨mulR2 x y, (ofCoord_mul_R3 x y).symm⟩
+  one_mem' := ⟨![1, 0, 0, 0], by rw [ofCoord_R3, ofCoord_one_R2, map_one]⟩
+  add_mem' := by rintro _ _ ⟨x, rfl⟩ ⟨y, rfl⟩; exact ⟨x + y, ofCoord_add _ x y⟩
+  zero_mem' := ⟨0, ofCoord_zero _⟩
+  neg_mem' := by rintro _ ⟨x, rfl⟩; exact ⟨-x, ofCoord_neg _ x⟩
+
+theorem two_mul_nrd_R3 (x : Fin 4 → ℤ) :
+    2 * nrd (ofCoord basisR3 x) = qf gramC.G (x 0) (x 1) (x 2) (x 3) := by
+  rw [ofCoord_R3, nrd_j37Conj, two_mul_nrd_R2]
+
+theorem two_mul_re_R3 (x : Fin 4 → ℤ) :
+    2 * (ofCoord basisR3 x).re = ((2 * x 0 + x 1 + x 3 : ℤ) : ℚ) := by
+  rw [ofCoord_R3, j37Conj_re, two_mul_re_R2]
+
+theorem j37Conj_mem_R3_iff {q : B37} : j37Conj q ∈ R3 ↔ q ∈ R2 := by
+  constructor
+  · rintro ⟨x, hx⟩
+    refine ⟨x, ?_⟩
+    rw [ofCoord_R3] at hx
+    exact j37Conj.injective hx
+  · rintro ⟨x, rfl⟩
+    exact ⟨x, ofCoord_R3 x⟩
+
+theorem j37Conj_mem_R2_iff {q : B37} : j37Conj q ∈ R2 ↔ q ∈ R3 := by
+  rw [← j37Conj_mem_R3_iff, j37Conj_invol]
+
+/-- `ℤ`-basis of the connecting left-`R₁`, right-`R₂` ideal `I₁₂ ⊆ R₁` of reduced norm `2`. -/
+def basisI12_37 : Fin 4 → B37 :=
+  ![⟨-2, 0, 0, 0⟩, ⟨-1 / 2, 3 / 4, 0, 1 / 4⟩, ⟨1 / 2, 5 / 4, 0, -1 / 4⟩, ⟨1 / 2, 3 / 2, -1 / 2, 0⟩]
+
+theorem ofCoord_I12_37 (x : Fin 4 → ℤ) :
+    ofCoord basisI12_37 x =
+      ⟨-2 * x 0 - x 1 / 2 + x 2 / 2 + x 3 / 2,
+       3 * x 1 / 4 + 5 * x 2 / 4 + 3 * x 3 / 2,
+       -(x 3 / 2),
+       x 1 / 4 - x 2 / 4⟩ := by
+  ext <;> simp [ofCoord, Fin.sum_univ_four, basisI12_37] <;> ring
+
+/-- **The connecting `(R₁, R₂)`-ideal `I₁₂ ⊆ R₁` of reduced norm `2` in `B₃₇`.** -/
+def I12_37 : AddSubgroup B37 where
+  carrier := Set.range (ofCoord basisI12_37)
+  zero_mem' := ⟨0, ofCoord_zero _⟩
+  add_mem' := by rintro _ _ ⟨x, rfl⟩ ⟨y, rfl⟩; exact ⟨x + y, ofCoord_add _ x y⟩
+  neg_mem' := by rintro _ ⟨x, rfl⟩; exact ⟨-x, ofCoord_neg _ x⟩
+
+/-- Short alias `Orders37.I12` for `I12_37`. -/
+abbrev I12 : AddSubgroup B37 := I12_37
+
+theorem nrd_I12_37 (x : Fin 4 → ℤ) :
+    nrd (ofCoord basisI12_37 x) = qf gramB.G (x 0) (x 1) (x 2) (x 3) := by
+  rw [ofCoord_I12_37]
+  simp [nrd, qf, gramB]
+  ring
+
+/-- `ℤ`-basis of the conjugate connecting left-`R₁`, right-`R₃` ideal `I₁₃ = j₃₇ I₁₂ j₃₇⁻¹ ⊆ R₁`
+of reduced norm `2`. -/
+def basisI13_37 : Fin 4 → B37 := fun k ↦ j37Conj (basisI12_37 k)
+
+theorem ofCoord_I13_37 (x : Fin 4 → ℤ) :
+    ofCoord basisI13_37 x = j37Conj (ofCoord basisI12_37 x) := by
+  ext <;> simp [ofCoord, Fin.sum_univ_four, basisI13_37, basisI12_37, j37Conj] <;> ring
+
+/-- **The connecting `(R₁, R₃)`-ideal `I₁₃ = j₃₇ I₁₂ j₃₇⁻¹ ⊆ R₁` of reduced norm `2` in `B₃₇`.** -/
+def I13_37 : AddSubgroup B37 where
+  carrier := Set.range (ofCoord basisI13_37)
+  zero_mem' := ⟨0, ofCoord_zero _⟩
+  add_mem' := by rintro _ _ ⟨x, rfl⟩ ⟨y, rfl⟩; exact ⟨x + y, ofCoord_add _ x y⟩
+  neg_mem' := by rintro _ ⟨x, rfl⟩; exact ⟨-x, ofCoord_neg _ x⟩
+
+/-- Short alias `Orders37.I13` for `I13_37`. -/
+abbrev I13 : AddSubgroup B37 := I13_37
+
+theorem nrd_I13_37 (x : Fin 4 → ℤ) :
+    nrd (ofCoord basisI13_37 x) = qf gramB.G (x 0) (x 1) (x 2) (x 3) := by
+  rw [ofCoord_I13_37, nrd_j37Conj, nrd_I12_37]
+
+theorem j37Conj_mem_I13_37_iff {q : B37} : j37Conj q ∈ I13_37 ↔ q ∈ I12_37 := by
+  constructor
+  · rintro ⟨x, hx⟩
+    refine ⟨x, ?_⟩
+    rw [ofCoord_I13_37] at hx
+    exact j37Conj.injective hx
+  · rintro ⟨x, rfl⟩
+    exact ⟨x, ofCoord_I13_37 x⟩
+
+theorem j37Conj_mem_I12_37_iff {q : B37} : j37Conj q ∈ I12_37 ↔ q ∈ I13_37 := by
+  rw [← j37Conj_mem_I13_37_iff, j37Conj_invol]
+
+/-- `ℤ`-basis of the connecting `(R₂, R₃)`-bimodule `I₂₃ = I₁₂⁻¹ I₁₃` of reduced norm `1`. -/
+def basisI23_37 : Fin 4 → B37 :=
+  ![⟨-3 / 4, 3 / 8, 0, 1 / 8⟩, ⟨-1 / 4, 5 / 8, 0, -1 / 8⟩,
+    ⟨-5 / 4, -3 / 8, 0, -1 / 8⟩, ⟨1 / 2, 1 / 2, 1 / 2, 0⟩]
+
+theorem ofCoord_I23_37 (x : Fin 4 → ℤ) :
+    ofCoord basisI23_37 x =
+      ⟨-3 * x 0 / 4 - x 1 / 4 - 5 * x 2 / 4 + x 3 / 2,
+       3 * x 0 / 8 + 5 * x 1 / 8 - 3 * x 2 / 8 + x 3 / 2,
+       x 3 / 2,
+       x 0 / 8 - x 1 / 8 - x 2 / 8⟩ := by
+  ext <;> simp [ofCoord, Fin.sum_univ_four, basisI23_37] <;> ring
+
+/-- **The connecting `(R₂, R₃)`-bimodule `I₂₃ = I₁₂⁻¹ I₁₃ = {y ∈ B₃₇ | I₁₂ · y ⊆ I₁₃}`.** -/
+def I23_37 : AddSubgroup B37 where
+  carrier := Set.range (ofCoord basisI23_37)
+  zero_mem' := ⟨0, ofCoord_zero _⟩
+  add_mem' := by rintro _ _ ⟨x, rfl⟩ ⟨y, rfl⟩; exact ⟨x + y, ofCoord_add _ x y⟩
+  neg_mem' := by rintro _ ⟨x, rfl⟩; exact ⟨-x, ofCoord_neg _ x⟩
+
+/-- Short alias `Orders37.I23` for `I23_37`. -/
+abbrev I23 : AddSubgroup B37 := I23_37
+
+theorem two_mul_nrd_I23_37 (x : Fin 4 → ℤ) :
+    2 * nrd (ofCoord basisI23_37 x) = qf gramD.G (x 0) (x 1) (x 2) (x 3) := by
+  rw [ofCoord_I23_37]
+  simp [nrd, qf, gramD]
+  ring
+
+theorem ofCoord_R1_37_injective : Function.Injective (ofCoord basisR1) := by
+  intro x y h
+  have h0 := congrArg QuaternionAlgebra.re h
+  have h1 := congrArg QuaternionAlgebra.imI h
+  have h2 := congrArg QuaternionAlgebra.imJ h
+  have h3 := congrArg QuaternionAlgebra.imK h
+  simp only [ofCoord_R1] at h0 h1 h2 h3
+  have e2 : x 2 = y 2 := by exact_mod_cast (by linarith : (x 2 : ℚ) = y 2)
+  have e3 : x 3 = y 3 := by exact_mod_cast (by linarith : (x 3 : ℚ) = y 3)
+  have e1 : x 1 = y 1 := by
+    have : (x 1 : ℚ) = y 1 := by
+      linarith [(Int.cast_inj (α := ℚ)).mpr e2, (Int.cast_inj (α := ℚ)).mpr e3]
+    exact_mod_cast this
+  have e0 : x 0 = y 0 := by
+    have : (x 0 : ℚ) = y 0 := by
+      linarith [(Int.cast_inj (α := ℚ)).mpr e2, (Int.cast_inj (α := ℚ)).mpr e3]
+    exact_mod_cast this
+  funext i; fin_cases i <;> assumption
+
+theorem ofCoord_R2_37_injective : Function.Injective (ofCoord basisR2) := by
+  intro x y h
+  have h0 := congrArg QuaternionAlgebra.re h
+  have h1 := congrArg QuaternionAlgebra.imI h
+  have h2 := congrArg QuaternionAlgebra.imJ h
+  have h3 := congrArg QuaternionAlgebra.imK h
+  simp only [ofCoord_R2] at h0 h1 h2 h3
+  have e1 : x 1 = y 1 := by exact_mod_cast (by linarith : (x 1 : ℚ) = y 1)
+  have e2 : x 2 = y 2 := by exact_mod_cast (by linarith : (x 2 : ℚ) = y 2)
+  have e3 : x 3 = y 3 := by exact_mod_cast (by linarith : (x 3 : ℚ) = y 3)
+  have e0 : x 0 = y 0 := by
+    have : (x 0 : ℚ) = y 0 := by
+      linarith [(Int.cast_inj (α := ℚ)).mpr e1, (Int.cast_inj (α := ℚ)).mpr e3]
+    exact_mod_cast this
+  funext i; fin_cases i <;> assumption
+
+theorem ofCoord_R3_37_injective : Function.Injective (ofCoord basisR3) := by
+  intro x y h
+  rw [ofCoord_R3, ofCoord_R3] at h
+  exact ofCoord_R2_37_injective (j37Conj.injective h)
+
+theorem ofCoord_I12_37_injective : Function.Injective (ofCoord basisI12_37) := by
+  intro x y h
+  have h0 := congrArg QuaternionAlgebra.re h
+  have h1 := congrArg QuaternionAlgebra.imI h
+  have h2 := congrArg QuaternionAlgebra.imJ h
+  have h3 := congrArg QuaternionAlgebra.imK h
+  simp only [ofCoord_I12_37] at h0 h1 h2 h3
+  have e3 : x 3 = y 3 := by exact_mod_cast (by linarith : (x 3 : ℚ) = y 3)
+  have e2 : x 2 = y 2 := by
+    have : (x 2 : ℚ) = y 2 := by linarith [(Int.cast_inj (α := ℚ)).mpr e3]
+    exact_mod_cast this
+  have e1 : x 1 = y 1 := by
+    have : (x 1 : ℚ) = y 1 := by linarith [(Int.cast_inj (α := ℚ)).mpr e2]
+    exact_mod_cast this
+  have e0 : x 0 = y 0 := by
+    have : (x 0 : ℚ) = y 0 := by
+      linarith [(Int.cast_inj (α := ℚ)).mpr e1, (Int.cast_inj (α := ℚ)).mpr e2,
+        (Int.cast_inj (α := ℚ)).mpr e3]
+    exact_mod_cast this
+  funext i; fin_cases i <;> assumption
+
+theorem ofCoord_I13_37_injective : Function.Injective (ofCoord basisI13_37) := by
+  intro x y h
+  rw [ofCoord_I13_37, ofCoord_I13_37] at h
+  exact ofCoord_I12_37_injective (j37Conj.injective h)
+
+theorem ofCoord_I23_37_injective : Function.Injective (ofCoord basisI23_37) := by
+  intro x y h
+  have h0 := congrArg QuaternionAlgebra.re h
+  have h1 := congrArg QuaternionAlgebra.imI h
+  have h2 := congrArg QuaternionAlgebra.imJ h
+  have h3 := congrArg QuaternionAlgebra.imK h
+  simp only [ofCoord_I23_37] at h0 h1 h2 h3
+  have e3 : x 3 = y 3 := by exact_mod_cast (by linarith : (x 3 : ℚ) = y 3)
+  have e2 : x 2 = y 2 := by
+    have : (x 2 : ℚ) = y 2 := by linarith [(Int.cast_inj (α := ℚ)).mpr e3]
+    exact_mod_cast this
+  have e1 : x 1 = y 1 := by
+    have : (x 1 : ℚ) = y 1 := by
+      linarith [(Int.cast_inj (α := ℚ)).mpr e2, (Int.cast_inj (α := ℚ)).mpr e3]
+    exact_mod_cast this
+  have e0 : x 0 = y 0 := by
+    have : (x 0 : ℚ) = y 0 := by
+      linarith [(Int.cast_inj (α := ℚ)).mpr e1, (Int.cast_inj (α := ℚ)).mpr e2]
+    exact_mod_cast this
+  funext i; fin_cases i <;> assumption
+
+theorem I12_37_le_R1 : I12_37 ≤ R1.toAddSubgroup := by
+  rintro _ ⟨x, rfl⟩
+  refine ⟨![-2 * x 0 - x 1 + x 2 + x 3, x 1 + x 2 + x 3, x 1 - x 2, -x 3], ?_⟩
+  rw [ofCoord_R1, ofCoord_I12_37]
+  ext <;> simp <;> ring
+
+theorem I13_37_le_R1 : I13_37 ≤ R1.toAddSubgroup := by
+  intro q hq
+  have h1 : j37Conj q ∈ I12_37 := j37Conj_mem_I12_37_iff.mpr hq
+  have h2 : j37Conj (j37Conj q) ∈ R1 := j37Conj_mem_R1 (I12_37_le_R1 h1)
+  simpa [j37Conj_invol] using h2
+
+theorem R1_mul_mem_I12_37 {r x : B37} (hr : r ∈ R1) (hx : x ∈ I12_37) : r * x ∈ I12_37 := by
+  obtain ⟨u, rfl⟩ := hr
+  obtain ⟨v, rfl⟩ := hx
+  refine ⟨![
+    u 0 * v 0 + u 1 * v 1 + u 1 * v 2 + 2 * u 1 * v 3 + u 2 * v 0 + 2 * u 2 * v 1 -
+      3 * u 2 * v 2 - u 2 * v 3 + u 3 * v 0 - 5 * u 3 * v 3,
+    u 0 * v 1 - u 1 * v 0 - u 1 * v 1 + u 1 * v 2 - u 1 * v 3 - u 2 * v 0 + u 2 * v 1 +
+      u 2 * v 2 + 4 * u 2 * v 3 - u 3 * v 0 + 2 * u 3 * v 1 - 4 * u 3 * v 2 - u 3 * v 3,
+    u 0 * v 2 - u 1 * v 0 - u 1 * v 1 + u 1 * v 2 + u 1 * v 3 + u 2 * v 0 + u 2 * v 1 +
+      u 2 * v 2 + 3 * u 2 * v 3 - u 3 * v 0 + 3 * u 3 * v 1 - u 3 * v 2 + u 3 * v 3,
+    u 0 * v 3 + u 1 * v 1 - u 1 * v 2 - u 2 * v 1 - u 2 * v 2 - u 2 * v 3 + 2 * u 3 * v 0], ?_⟩
+  rw [ofCoord_R1, ofCoord_I12_37, ofCoord_I12_37]
+  ext <;> simp <;> ring
+
+theorem R1_mul_mem_I13_37 {r x : B37} (hr : r ∈ R1) (hx : x ∈ I13_37) : r * x ∈ I13_37 := by
+  have h1 : j37Conj r * j37Conj x ∈ I12_37 :=
+    R1_mul_mem_I12_37 (j37Conj_mem_R1 hr) (j37Conj_mem_I12_37_iff.mpr hx)
+  rw [← map_mul] at h1
+  exact j37Conj_mem_I12_37_iff.mp h1
+
+theorem I12_37_mul_R2 {x r : B37} (hx : x ∈ I12_37) (hr : r ∈ R2) : x * r ∈ I12_37 := by
+  obtain ⟨u, rfl⟩ := hx
+  obtain ⟨v, rfl⟩ := hr
+  refine ⟨![
+    u 0 * v 0 - u 1 * v 1 + u 1 * v 2 - 3 * u 1 * v 3 + 2 * u 2 * v 1 - 2 * u 2 * v 2 +
+      u 2 * v 3 + 3 * u 3 * v 1 + 2 * u 3 * v 2 - u 3 * v 3,
+    u 0 * v 1 + u 0 * v 2 + 2 * u 0 * v 3 + u 1 * v 0 + 2 * u 1 * v 1 + u 1 * v 3 -
+      2 * u 2 * v 1 - 2 * u 2 * v 2 + u 2 * v 3 + u 3 * v 1 - 4 * u 3 * v 2 + 2 * u 3 * v 3,
+    2 * u 0 * v 2 + 2 * u 1 * v 1 + u 1 * v 2 + u 2 * v 0 - u 2 * v 2 + 2 * u 2 * v 3 +
+      2 * u 3 * v 1 - u 3 * v 2 + 4 * u 3 * v 3,
+    -u 0 * v 1 - u 0 * v 2 - u 1 * v 1 + u 1 * v 2 - 2 * u 2 * v 3 + u 3 * v 0 + u 3 * v 2 -
+      u 3 * v 3], ?_⟩
+  rw [ofCoord_I12_37, ofCoord_R2, ofCoord_I12_37]
+  ext <;> simp <;> ring
+
+theorem I13_37_mul_R3 {x r : B37} (hx : x ∈ I13_37) (hr : r ∈ R3) : x * r ∈ I13_37 := by
+  have h1 : j37Conj x * j37Conj r ∈ I12_37 :=
+    I12_37_mul_R2 (j37Conj_mem_I12_37_iff.mpr hx) (j37Conj_mem_R2_iff.mpr hr)
+  rw [← map_mul] at h1
+  exact j37Conj_mem_I12_37_iff.mp h1
+
+theorem I12_37_mul_I23_37 {x y : B37} (hx : x ∈ I12_37) (hy : y ∈ I23_37) : x * y ∈ I13_37 := by
+  obtain ⟨u, rfl⟩ := hx
+  obtain ⟨v, rfl⟩ := hy
+  refine ⟨![
+    -u 0 * v 0 - u 0 * v 2 + u 0 * v 3 + u 1 * v 0 - u 1 * v 1 - 2 * u 1 * v 2 + u 1 * v 3 +
+      2 * u 2 * v 1 + u 2 * v 2 + u 2 * v 3 + u 3 * v 0 + u 3 * v 1 - u 3 * v 2 - 3 * u 3 * v 3,
+    u 0 * v 0 - u 0 * v 2 - u 0 * v 3 + u 1 * v 0 + u 1 * v 1 + u 1 * v 2 + u 1 * v 3 -
+      u 2 * v 0 + u 2 * v 2 - 4 * u 2 * v 3 + u 3 * v 0 - u 3 * v 1 + 2 * u 3 * v 2 -
+      3 * u 3 * v 3,
+    u 0 * v 1 - u 0 * v 3 + u 1 * v 1 + 3 * u 1 * v 3 + 2 * u 2 * v 2 - 2 * u 2 * v 3 +
+      2 * u 3 * v 0 + u 3 * v 2 + u 3 * v 3,
+    2 * u 0 * v 3 - u 1 * v 1 + u 2 * v 0 - u 2 * v 2 - u 3 * v 1 - 2 * u 3 * v 2], ?_⟩
+  rw [ofCoord_I12_37, ofCoord_I23_37, ofCoord_I13_37, ofCoord_I12_37]
+  ext <;> simp [j37Conj] <;> ring
+
+private theorem bI12_37_identity (y : B37) :
+    y = (1 / 2 : ℚ) • (star (basisI12_37 1) * (basisI12_37 1 * y)) -
+        (1 / 2 : ℚ) • (star (basisI12_37 0) * (basisI12_37 0 * y)) := by
+  ext <;> simp [basisI12_37] <;> ring
+
+/-- **`R₂` is the exact right order of `I₁₂ ⊂ B₃₇`.** -/
+theorem mul_mem_I12_37_iff_mem_R2 (y : B37) :
+    (∀ a ∈ I12_37, a * y ∈ I12_37) ↔ y ∈ R2 := by
+  refine ⟨fun h ↦ ?_, fun hy a ha ↦ I12_37_mul_R2 ha hy⟩
+  obtain ⟨u, hu⟩ := h (basisI12_37 0) ⟨![1, 0, 0, 0], by simp [ofCoord, Fin.sum_univ_four]⟩
+  obtain ⟨v, hv⟩ := h (basisI12_37 1) ⟨![0, 1, 0, 0], by simp [ofCoord, Fin.sum_univ_four]⟩
+  have hu' : (1 / 2 : ℚ) • (star (basisI12_37 0) * (basisI12_37 0 * y)) ∈ R2 := by
+    rw [← hu, ofCoord_I12_37]
+    refine ⟨![2 * u 0, -u 2 - 2 * u 3, u 2, u 1 + u 3], ?_⟩
+    rw [ofCoord_R2]
+    ext <;> simp [basisI12_37] <;> ring
+  have hv' : (1 / 2 : ℚ) • (star (basisI12_37 1) * (basisI12_37 1 * y)) ∈ R2 := by
+    rw [← hv, ofCoord_I12_37]
+    refine ⟨![v 0 + 3 * v 1 - 2 * v 2 + v 3, v 2 - v 3, v 2 + 2 * v 3, -v 0 + v 3], ?_⟩
+    rw [ofCoord_R2]
+    ext <;> simp [basisI12_37] <;> ring
+  rw [bI12_37_identity y]
+  exact R2.sub_mem hv' hu'
+
+/-- **`R₃` is the exact right order of `I₁₃ ⊂ B₃₇`.** -/
+theorem mul_mem_I13_37_iff_mem_R3 (y : B37) :
+    (∀ a ∈ I13_37, a * y ∈ I13_37) ↔ y ∈ R3 := by
+  refine ⟨fun h ↦ ?_, fun hy a ha ↦ I13_37_mul_R3 ha hy⟩
+  rw [← j37Conj_mem_R2_iff, ← mul_mem_I12_37_iff_mem_R2]
+  intro a ha
+  have hprod : j37Conj a * y ∈ I13_37 := h _ (j37Conj_mem_I13_37_iff.mpr ha)
+  have hconj : j37Conj (j37Conj a * y) ∈ I12_37 := j37Conj_mem_I12_37_iff.mpr hprod
+  simpa [map_mul, j37Conj_invol] using hconj
+
+/-- **`I₂₃` is the exact transporter `I₁₂⁻¹ I₁₃ = {y ∈ B₃₇ | I₁₂ · y ⊆ I₁₃}`.** -/
+theorem I12_37_mul_mem_I13_37_iff_mem_I23_37 (y : B37) :
+    (∀ a ∈ I12_37, a * y ∈ I13_37) ↔ y ∈ I23_37 := by
+  refine ⟨fun h ↦ ?_, fun hy a ha ↦ I12_37_mul_I23_37 ha hy⟩
+  obtain ⟨u, hu⟩ := h (basisI12_37 0) ⟨![1, 0, 0, 0], by simp [ofCoord, Fin.sum_univ_four]⟩
+  obtain ⟨v, hv⟩ := h (basisI12_37 1) ⟨![0, 1, 0, 0], by simp [ofCoord, Fin.sum_univ_four]⟩
+  have hu' : (1 / 2 : ℚ) • (star (basisI12_37 0) * (basisI12_37 0 * y)) ∈ I23_37 := by
+    rw [← hu, ofCoord_I13_37, ofCoord_I12_37]
+    refine ⟨![-u 0 + u 1 + u 3, 2 * u 2 + u 3, -u 0 - u 1, u 3], ?_⟩
+    rw [ofCoord_I23_37]
+    ext <;> simp [basisI12_37, j37Conj] <;> ring
+  have hv' : (1 / 2 : ℚ) • (star (basisI12_37 1) * (basisI12_37 1 * y)) ∈ I23_37 := by
+    rw [← hv, ofCoord_I13_37, ofCoord_I12_37]
+    refine ⟨![v 0 + 2 * v 1 - v 2, -3 * v 3, -v 0 + v 1 + 2 * v 3, v 2 + v 3], ?_⟩
+    rw [ofCoord_I23_37]
+    ext <;> simp [basisI12_37, j37Conj] <;> ring
+  rw [bI12_37_identity y]
+  exact I23_37.sub_mem hv' hu'
+
+/-- `I₂₃` is a left `R₂`-module (`R₂ · I₂₃ ⊆ I₂₃`). -/
+theorem R2_mul_mem_I23_37 {r y : B37} (hr : r ∈ R2) (hy : y ∈ I23_37) : r * y ∈ I23_37 := by
+  rw [← I12_37_mul_mem_I13_37_iff_mem_I23_37]
+  intro a ha
+  rw [← mul_assoc]
+  exact I12_37_mul_I23_37 (I12_37_mul_R2 ha hr) hy
+
+/-- `I₂₃` is a right `R₃`-module (`I₂₃ · R₃ ⊆ I₂₃`). -/
+theorem I23_37_mul_R3 {y r : B37} (hy : y ∈ I23_37) (hr : r ∈ R3) : y * r ∈ I23_37 := by
+  rw [← I12_37_mul_mem_I13_37_iff_mem_I23_37]
+  intro a ha
+  rw [← mul_assoc]
+  exact I13_37_mul_R3 (I12_37_mul_I23_37 ha hy) hr
+
+theorem star_mem_R1_37 {q : B37} (hq : q ∈ R1) : star q ∈ R1 := by
+  obtain ⟨x, rfl⟩ := hq
+  refine ⟨![x 0 + x 2 + x 3, -x 1, -x 2, -x 3], ?_⟩
+  rw [ofCoord_R1, ofCoord_R1]
+  ext <;> simp <;> ring
+
+theorem star_mem_R2_37 {q : B37} (hq : q ∈ R2) : star q ∈ R2 := by
+  obtain ⟨x, rfl⟩ := hq
+  refine ⟨![x 0 + x 1 + x 3, -x 1, -x 2, -x 3], ?_⟩
+  rw [ofCoord_R2, ofCoord_R2]
+  ext <;> simp <;> ring
+
+theorem star_mem_R3_37 {q : B37} (hq : q ∈ R3) : star q ∈ R3 := by
+  rw [← j37Conj_mem_R2_iff, j37Conj_star]
+  exact star_mem_R2_37 (j37Conj_mem_R2_iff.mpr hq)
+
+/-- The indexed family of maximal orders `(R₁, R₂, R₃)` of `B₃₇`. -/
+def O37 : Fin 3 → Subring B37 := ![R1, R2, R3]
+
+/-- The indexed bases `(basisR1, basisR2, basisR3)` of `(R₁, R₂, R₃)`. -/
+def basisO37 : Fin 3 → Fin 4 → B37 := ![basisR1, basisR2, basisR3]
+
+/-- Conjugate `(R₂, R₁)`-ideal `I₂₁ = star(I₁₂)` of reduced norm `2`. -/
+def I21_37 : AddSubgroup B37 where
+  carrier := star '' (I12_37 : Set B37)
+  zero_mem' := ⟨0, I12_37.zero_mem, star_zero B37⟩
+  add_mem' := by
+    rintro _ _ ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩
+    exact ⟨x + y, I12_37.add_mem hx hy, star_add x y⟩
+  neg_mem' := by
+    rintro _ ⟨x, hx, rfl⟩
+    exact ⟨-x, I12_37.neg_mem hx, star_neg x⟩
+
+/-- Conjugate `(R₃, R₁)`-ideal `I₃₁ = star(I₁₃)` of reduced norm `2`. -/
+def I31_37 : AddSubgroup B37 where
+  carrier := star '' (I13_37 : Set B37)
+  zero_mem' := ⟨0, I13_37.zero_mem, star_zero B37⟩
+  add_mem' := by
+    rintro _ _ ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩
+    exact ⟨x + y, I13_37.add_mem hx hy, star_add x y⟩
+  neg_mem' := by
+    rintro _ ⟨x, hx, rfl⟩
+    exact ⟨-x, I13_37.neg_mem hx, star_neg x⟩
+
+/-- Conjugate `(R₃, R₂)`-bimodule `I₃₂ = star(I₂₃)` of reduced norm `1`. -/
+def I32_37 : AddSubgroup B37 where
+  carrier := star '' (I23_37 : Set B37)
+  zero_mem' := ⟨0, I23_37.zero_mem, star_zero B37⟩
+  add_mem' := by
+    rintro _ _ ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩
+    exact ⟨x + y, I23_37.add_mem hx hy, star_add x y⟩
+  neg_mem' := by
+    rintro _ ⟨x, hx, rfl⟩
+    exact ⟨-x, I23_37.neg_mem hx, star_neg x⟩
+
+/-- The full `3 × 3` matrix of genuine `(O₃₇ i, O₃₇ j)`-bimodules `Iᵢ⁻¹ Iⱼ` in `B₃₇`. -/
+def bimod37 : Fin 3 → Fin 3 → AddSubgroup B37
+  | 0, 0 => R1.toAddSubgroup
+  | 0, 1 => I12_37
+  | 0, 2 => I13_37
+  | 1, 0 => I21_37
+  | 1, 1 => R2.toAddSubgroup
+  | 1, 2 => I23_37
+  | 2, 0 => I31_37
+  | 2, 1 => I32_37
+  | 2, 2 => R3.toAddSubgroup
+
+/-- The reduced norm `N(bimod37 i j) ∈ {1, 2}` of each representative bimodule. -/
+def bimodNorm37 : Fin 3 → Fin 3 → ℕ
+  | 0, 1 | 0, 2 | 1, 0 | 2, 0 => 2
+  | _, _ => 1
+
+/-- Every `bimod37 i j` is a genuine left `(O37 i)`-module and right `(O37 j)`-module. -/
+theorem bimod37_mul_mem (i j : Fin 3) {r₁ x r₂ : B37}
+    (hr₁ : r₁ ∈ O37 i) (hx : x ∈ bimod37 i j) (hr₂ : r₂ ∈ O37 j) :
+    r₁ * x * r₂ ∈ bimod37 i j := by
+  fin_cases i <;> fin_cases j <;> dsimp [O37, bimod37] at hr₁ hx hr₂ ⊢
+  · exact R1.mul_mem (R1.mul_mem hr₁ hx) hr₂
+  · exact I12_37_mul_R2 (R1_mul_mem_I12_37 hr₁ hx) hr₂
+  · exact I13_37_mul_R3 (R1_mul_mem_I13_37 hr₁ hx) hr₂
+  · obtain ⟨y, hy, rfl⟩ := (show x ∈ star '' (I12_37 : Set B37) from hx)
+    refine ⟨star r₂ * y * star r₁,
+      I12_37_mul_R2 (R1_mul_mem_I12_37 (star_mem_R1_37 hr₂) hy) (star_mem_R2_37 hr₁), ?_⟩
+    simp [star_mul, mul_assoc]
+  · exact R2.mul_mem (R2.mul_mem hr₁ hx) hr₂
+  · exact I23_37_mul_R3 (R2_mul_mem_I23_37 hr₁ hx) hr₂
+  · obtain ⟨y, hy, rfl⟩ := (show x ∈ star '' (I13_37 : Set B37) from hx)
+    refine ⟨star r₂ * y * star r₁,
+      I13_37_mul_R3 (R1_mul_mem_I13_37 (star_mem_R1_37 hr₂) hy) (star_mem_R3_37 hr₁), ?_⟩
+    simp [star_mul, mul_assoc]
+  · obtain ⟨y, hy, rfl⟩ := (show x ∈ star '' (I23_37 : Set B37) from hx)
+    refine ⟨star r₂ * y * star r₁,
+      I23_37_mul_R3 (R2_mul_mem_I23_37 (star_mem_R2_37 hr₂) hy) (star_mem_R3_37 hr₁), ?_⟩
+    simp [star_mul, mul_assoc]
+  · exact R3.mul_mem (R3.mul_mem hr₁ hx) hr₂
+
+end Orders37
+
 end TauTrack.GrossZagier

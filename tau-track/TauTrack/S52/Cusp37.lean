@@ -65,36 +65,6 @@ namespace Gram37
 
 variable (c : Gram37)
 
-/-- The theta series of the dual lattice. -/
-noncomputable def dualTheta : ℍ → ℂ :=
-  ZLattice.thetaSeries (ZLattice.dual (c.lattice.realModel c.isPosDef_lattice))
-
-/-- A theta series tends to 1 at `i∞`. -/
-theorem tendsto_thetaForm : Tendsto c.thetaForm atImInfty (𝓝 1) := by
-  rw [coe_thetaForm]
-  exact ZLattice.tendsto_thetaSeries_atImInfty _
-
-theorem tendsto_dualTheta : Tendsto c.dualTheta atImInfty (𝓝 1) :=
-  ZLattice.tendsto_thetaSeries_atImInfty _
-
-/-- **Inversion**: `θ_L(−1/τ) = −(1/37)·τ²·θ_{L^∨}(τ)`. -/
-theorem thetaForm_S_smul (τ : ℍ) :
-    c.thetaForm (ModularGroup.S • τ) = -(37 : ℂ)⁻¹ * (τ : ℂ) ^ 2 * c.dualTheta τ := by
-  borelize (c.lattice.RealModelSpace c.isPosDef_lattice)
-  have hcov : ZLattice.covolume (c.lattice.realModel c.isPosDef_lattice) = 37 := by
-    rw [(c.lattice.isIntegral_realModel c.isPosDef_lattice).covolume_eq_sqrt_card_discriminantGroup,
-      natCard_discriminantGroup_realModel, c.lattice.natCard_discriminantGroup, discriminant_def,
-      determinant_lattice]
-    rw [show ((Int.natAbs 1369 : ℕ) : ℝ) = 37 ^ 2 by norm_num]
-    exact Real.sqrt_sq (by norm_num)
-  have h := ZLattice.thetaSeries_S_smul (c.lattice.realModel c.isPosDef_lattice) (k := 2)
-    (by simp [finrank_carrier]) τ
-  rw [congrFun c.coe_thetaForm _, h, hcov, dualTheta]
-  have hI : ((-Complex.I) ^ 2 : ℂ) = -1 := by simp
-  rw [hI]
-  push_cast
-  ring
-
 /-- The half-difference vanishes at `i∞`. -/
 theorem isZeroAtImInfty_halfDiff (d : Gram37) : IsZeroAtImInfty (c.halfDiff d) := by
   have h := (c.tendsto_thetaForm.sub d.tendsto_thetaForm).const_mul (1 / 2 : ℂ)
@@ -113,7 +83,7 @@ theorem isZeroAtImInfty_halfDiff_slash_S (d : Gram37) :
   rw [ModularForm.SL_slash_apply, ModularGroup.denom_S]
   have e : (c.halfDiff d) (ModularGroup.S • τ) =
       (1 / 2 : ℂ) * (c.thetaForm (ModularGroup.S • τ) - d.thetaForm (ModularGroup.S • τ)) := rfl
-  rw [e, thetaForm_S_smul, thetaForm_S_smul]
+  rw [e, c.thetaForm_S_smul, d.thetaForm_S_smul]
   have hτ : (τ : ℂ) ≠ 0 := τ.ne_zero
   rw [zpow_neg, zpow_ofNat]
   field_simp

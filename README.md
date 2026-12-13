@@ -41,11 +41,12 @@ finished results are restated in short `Challenge.lean` files and checked by Lea
 - **Classical links.** Each entry in `STRUCTURES.md` names the classical result its route reached. Most results here
   are known mathematics reached by our own constructions, alongside explicit quaternary identities and conjectures whose
   prior status is noted in [morley-smith-formal](https://github.com/rmorleysmith/morley-smith-formal).
-- **Stages** `S41`–`S89` are the working batches (`S41`–`S77` foundational framework, Siegel tower, Hodge/Weil classes,
-  BSD ladders, and Galois/Ribet strand; `S78`–`S89` Montgomery's hexagonal minimum, Lerch's formula, Li's 1997
+- **Stages** `S41`–`S90` are the working batches (`S41`–`S77` foundational framework, Siegel tower, Hodge/Weil classes,
+  BSD ladders, and Galois/Ribet strand; `S78`–`S90` Montgomery's hexagonal minimum, Lerch's formula, Li's 1997
   derivative criterion, Barner–Weil positivity across `ζ`/`L(s,χ)`/`ζ_K`, Odlyzko–Poitou discriminant bounds,
   all-`D` Kohnen–Zagier, composite-level `N = 32` Gross heights & Tunnell's criterion, all-genera Siegel–Metaplectic
-  `Φ`-tower & Noether moment map, Klein-quadric all-`D` orbital Böcherer, and `BSDAtHome.lean`). Their accounts are
+  `Φ`-tower & `SiegelNoether` moment map, Klein-quadric all-`D` orbital Böcherer, `SiegelMetaplecticBSD.lean`, and
+  the S90 deep Lean consolidation). Their accounts are
   recorded in `docs/ROADMAP.md`, `docs/STRUCTURES.md`, and the `docs/S*.md` files.
 
 ## Building

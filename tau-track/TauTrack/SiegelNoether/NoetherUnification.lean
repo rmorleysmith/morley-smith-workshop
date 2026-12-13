@@ -1,6 +1,6 @@
-import TauTrack.S73.NoetherAllGenera
-import TauTrack.S73.NoetherSiegelCalculus
-import TauTrack.S73.NoetherBlockSplitting
+import TauTrack.SiegelNoether.NoetherAllGenera
+import TauTrack.SiegelNoether.NoetherSiegelCalculus
+import TauTrack.SiegelNoether.NoetherBlockSplitting
 import TauTrack.GrossZagier.YoshidaGenusTwo
 
 /-!
@@ -48,17 +48,17 @@ open Matrix Complex Polynomial
 open UpperHalfPlane hiding I
 open scoped Real BigOperators
 
-namespace TauTrack.S73.NoetherUnification
+namespace TauTrack.SiegelNoether.NoetherUnification
 
 open TauCeti FiniteQuadraticModule
 open TauTrack.Siegel
 open TauTrack.Braiding
 open TauTrack.Braiding.SiegelMetaplecticTower
 open TauTrack.GrossZagier.YoshidaGenusTwo
-open TauTrack.S73.NoetherGenusTwo
-open TauTrack.S73.NoetherAllGenera
-open TauTrack.S73.NoetherSiegelCalculus
-open TauTrack.S73.NoetherBlockSplitting
+open TauTrack.SiegelNoether.NoetherGenusTwo
+open TauTrack.SiegelNoether.NoetherAllGenera
+open TauTrack.SiegelNoether.NoetherSiegelCalculus
+open TauTrack.SiegelNoether.NoetherBlockSplitting
 
 /-! ## Pillar I: All-Genera Symplectic Moment Map, Orbifold Casimirs, & Cone-Point Invariants -/
 
@@ -267,6 +267,56 @@ theorem yoshidaCusp32_along_humbertGeodesic
       (TauTrack.GrossZagier.TunnellQuaternions.gramR1.thetaForm τ₁ -
         3 * TauTrack.GrossZagier.TunnellQuaternions.gramR2.thetaForm τ₁) * hrel₂
 
+/-- **Level-`37` Saito–Kurokawa `(1, 37b1)` Yoshida cusp lift along a decoupled Humbert geodesic
+(`H₁ = ℍ₁ × ℍ₁ ⊂ ℍ₂`)**: if the `PBlock (Fin 1) (Fin 1)` transverse Noether charge vanishes,
+`yoshidaCusp37b (Z t)` factors for all time into
+`cusp37b(τ₁(t)) · cusp37b(τ₂(t)) − cusp37a(τ₁(t)) · cusp37a(τ₂(t))`. -/
+theorem yoshidaCusp37b_along_humbertGeodesic
+    {Z : ℝ → Matrix (Fin 1 ⊕ Fin 1) (Fin 1 ⊕ Fin 1) ℂ}
+    {V : ℝ → Matrix ((Fin 1 ⊕ Fin 1) ⊕ (Fin 1 ⊕ Fin 1))
+      ((Fin 1 ⊕ Fin 1) ⊕ (Fin 1 ⊕ Fin 1)) ℝ}
+    (hZ : ∀ t, IsSiegel (Z t))
+    (hg : IsCSGeodesic (fun t ↦ complexStructureOf (Z t)) V)
+    (h0 : (Z 0).toBlocks₁₂ = 0)
+    (hμ : transverseChargeOf (PBlock (Fin 1) (Fin 1))
+      (charge (fun t ↦ complexStructureOf (Z t)) V 0) = 0)
+    (t : ℝ) :
+    let τ₁ : ℍ := DegreeOne.ofSiegel ⟨(Z t).toBlocks₁₁, isSiegel_toBlocks₁₁ (hZ t)⟩
+    let τ₂ : ℍ := DegreeOne.ofSiegel ⟨(Z t).toBlocks₂₂, isSiegel_toBlocks₂₂ (hZ t)⟩
+    yoshidaCusp37b (Z t) =
+      TauTrack.S52.cusp37b τ₁ * TauTrack.S52.cusp37b τ₂ -
+        TauTrack.S52.cusp37a τ₁ * TauTrack.S52.cusp37a τ₂ := by
+  dsimp only
+  set Z₁ : SiegelUpperHalfSpace (Fin 1) := ⟨(Z t).toBlocks₁₁, isSiegel_toBlocks₁₁ (hZ t)⟩
+  set Z₂ : SiegelUpperHalfSpace (Fin 1) := ⟨(Z t).toBlocks₂₂, isSiegel_toBlocks₂₂ (hZ t)⟩
+  set τ₁ : ℍ := DegreeOne.ofSiegel Z₁
+  set τ₂ : ℍ := DegreeOne.ofSiegel Z₂
+  have hm₁ : (Z t).toBlocks₁₁ = DegreeOne.m1 (τ₁ : ℂ) := by
+    change Z₁.1 = (DegreeOne.toSiegel τ₁).1
+    rw [DegreeOne.toSiegel_ofSiegel]
+  have hm₂ : (Z t).toBlocks₂₂ = DegreeOne.m1 (τ₂ : ℂ) := by
+    change Z₂.1 = (DegreeOne.toSiegel τ₂).1
+    rw [DegreeOne.toSiegel_ofSiegel]
+  have hc37a : ∀ τ : ℍ, TauTrack.S52.cusp37a τ =
+      ((1 : ℂ) / 2) * (TauTrack.S52.gramC.thetaForm τ - TauTrack.S52.gramD.thetaForm τ) :=
+    fun _ ↦ rfl
+  have hc37b : ∀ τ : ℍ, TauTrack.S52.cusp37b τ =
+      ((1 : ℂ) / 2) * (TauTrack.S52.gramA.thetaForm τ - TauTrack.S52.gramB.thetaForm τ) :=
+    fun _ ↦ rfl
+  rw [yoshidaCusp37b_eq,
+    siegelTheta_factors_along_geodesic quatLattice37_A hZ hg h0 hμ t,
+    siegelTheta_factors_along_geodesic quatLattice37_B hZ hg h0 hμ t,
+    siegelTheta_factors_along_geodesic quatLattice37_C hZ hg h0 hμ t,
+    siegelTheta_factors_along_geodesic quatLattice37_D hZ hg h0 hμ t,
+    hm₁, hm₂]
+  simp only [siegelTheta_quatLattice37_A_m1, siegelTheta_quatLattice37_B_m1,
+    siegelTheta_quatLattice37_C_m1, siegelTheta_quatLattice37_D_m1, hc37a, hc37b]
+  have hrel₁ := TauTrack.S52.thetaForm_add_eq τ₁
+  have hrel₂ := TauTrack.S52.thetaForm_add_eq τ₂
+  linear_combination
+    ((1 : ℂ) / 4) * (TauTrack.S52.gramA.thetaForm τ₂ + TauTrack.S52.gramB.thetaForm τ₂) * hrel₁ +
+    ((1 : ℂ) / 4) * (TauTrack.S52.gramC.thetaForm τ₁ + TauTrack.S52.gramD.thetaForm τ₁) * hrel₂
+
 /-- **Level-`37` diagonal `37a1` Yoshida lift along an equi-diagonal Humbert geodesic (`H₁ ∩ H₄`)**:
 if both `PBlock (Fin 1) (Fin 1)` and `PSwap (Fin 1)` transverse charges vanish, then
 `yoshidaDiag37a (Z t) = (θ_C(τ(t)) + θ_D(τ(t))) · cusp37a(τ(t))` for all `t ∈ ℝ`. -/
@@ -311,4 +361,4 @@ theorem yoshidaDiag37a_along_equiDiagonalGeodesic
   simp only [siegelTheta_quatLattice37_C_m1, siegelTheta_quatLattice37_D_m1, hcusp]
   ring
 
-end TauTrack.S73.NoetherUnification
+end TauTrack.SiegelNoether.NoetherUnification

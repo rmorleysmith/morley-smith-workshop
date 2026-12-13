@@ -29,169 +29,36 @@ open scoped MatrixGroups
 
 namespace TauTrack.BSDLadder.Newform389
 
-open TauCeti.IntegralLattice TauTrack.S52
+open TauCeti.IntegralLattice TauTrack.S52 TauTrack.Siegel
 
 /-- The data of an even positive definite quaternary form of determinant `389²` and level
 dividing 389: a Gram matrix `G` and the integral matrix `A = 389·G⁻¹` with even diagonal. -/
-structure Gram389 where
-  /-- The Gram matrix. -/
-  G : Matrix (Fin 4) (Fin 4) ℤ
-  /-- `389·G⁻¹`. -/
-  A : Matrix (Fin 4) (Fin 4) ℤ
-  symm : G.IsSymm
-  even : ∀ i, Even (G i i)
-  evenA : ∀ i, Even (A i i)
-  mul : G * A = Matrix.diagonal fun _ ↦ 389
-  det : G.det = 151321
-  pos : ∀ x : Fin 4 → ℚ, x ≠ 0 → 0 < ∑ i, x i * ∑ j, ((G i j : ℤ) : ℚ) * x j
+abbrev Gram389 := TauTrack.Siegel.EvenQuatGram 389
 
 namespace Gram389
 
-variable (c : Gram389)
-
-/-- The lattice `ℤ⁴ ⊂ ℚ⁴` with Gram matrix `c.G`. -/
-noncomputable def lattice : IntegralLattice (Fin 4 → ℚ) :=
-  ofGramMatrix (Pi.basisFun ℚ (Fin 4)) c.G c.symm
-
-theorem isEven_lattice : c.lattice.IsEven :=
-  (isEven_ofGramMatrix_iff _ _ _).mpr c.even
-
-theorem isPosDef_lattice : c.lattice.IsPosDef := by
-  rw [isPosDef_iff]
-  intro x hx
-  rw [lattice, form_ofGramMatrix_basisFun_apply]
-  exact c.pos x hx
-
-theorem determinant_lattice : c.lattice.determinant = 151321 := by
-  rw [lattice, determinant_ofGramMatrix, c.det]
-
-instance : c.lattice.IsNondegenerate :=
-  ⟨(c.lattice.determinant_ne_zero_iff).mp (by rw [determinant_lattice]; norm_num)⟩
-
-/-- The level divides 389: `389·G⁻¹` is integral with even diagonal. -/
-theorem level_lattice_dvd : c.lattice.level ∣ 389 := by
-  have h := (c.lattice.level_dvd_iff_gramMatrix
-    (ofGramMatrix.basis (Pi.basisFun ℚ (Fin 4)) c.G c.symm) 389).mpr ?_
-  · exact_mod_cast h
-  refine ⟨c.A, c.evenA, ?_⟩
-  have hG : c.lattice.gramMatrix (ofGramMatrix.basis (Pi.basisFun ℚ (Fin 4)) c.G c.symm) = c.G :=
-    gramMatrix_ofGramMatrix _ _ _
-  rw [hG]
-  have hmul : c.G.map (Int.cast : ℤ → ℚ) * ((1 / 389 : ℚ) • c.A.map (Int.cast : ℤ → ℚ)) = 1 := by
-    have h := congrArg (fun M : Matrix (Fin 4) (Fin 4) ℤ ↦ M.map (Int.cast : ℤ → ℚ)) c.mul
-    simp only [Matrix.map_mul_intCast] at h
-    rw [Matrix.mul_smul, h]
-    ext i j
-    simp only [Matrix.smul_apply, Matrix.map_apply, Matrix.one_apply, Matrix.diagonal_apply,
-      smul_eq_mul]
-    split_ifs <;> norm_num
-  rw [Matrix.inv_eq_right_inv hmul, smul_smul]
-  norm_num
-
 /-- **The level is 389.** -/
-theorem level_lattice : c.lattice.level = 389 := by
-  rcases (Nat.dvd_prime (by norm_num : Nat.Prime 389)).mp c.level_lattice_dvd with h | h
-  · exfalso
-    have hu := (c.lattice.level_eq_one_iff.mp h).2
-    have hc := (c.lattice.isUnimodular_iff_natCard_discriminantGroup_eq_one).mp hu
-    rw [c.lattice.natCard_discriminantGroup, discriminant_def, determinant_lattice] at hc
-    norm_num at hc
-  · exact h
-
-theorem finrank_lattice : finrank ℤ c.lattice = 4 := by
-  rw [finrank_carrier, Module.finrank_fin_fun]
-
-theorem signedDiscr_realModel_lattice :
-    ZLattice.signedDiscr (c.lattice.realModel c.isPosDef_lattice) = 151321 := by
-  rw [signedDiscr_realModel, finrank_lattice, determinant_lattice]
-  norm_num
-
-/-- The nebentypus is trivial: the discriminant `389²` is a square. -/
-theorem nebentypus_realModel_lattice :
-    ((isEven_realModel_iff _ c.isPosDef_lattice).mpr c.isEven_lattice).nebentypus ℂ
-      ⟨2, by simp [finrank_carrier]⟩ = 1 :=
-  (ZLattice.IsEven.nebentypus_eq_one_iff_isSquare _ _).mpr
-    ⟨389, by rw [signedDiscr_realModel_lattice]; norm_num⟩
-
-/-- **The theta series of the lattice as a modular form of weight 2 on `Γ₀(389)`.** -/
-noncomputable def thetaForm : ModularForm ((Gamma0 389).map (mapGL ℝ)) 2 :=
-  (ZLattice.thetaFormGamma0
-    ((isEven_realModel_iff _ c.isPosDef_lattice).mpr c.isEven_lattice)
-    (k := 2) (by simp [finrank_carrier])
-    c.nebentypus_realModel_lattice).mcast rfl
-    (by rw [level_realModel, level_lattice])
-
-theorem coe_thetaForm :
-    ⇑c.thetaForm = ZLattice.thetaSeries (c.lattice.realModel c.isPosDef_lattice) := by
-  funext z
-  unfold thetaForm
-  exact (ModularForm.mcast_apply _ _ _ z).trans (congrFun (ZLattice.coe_thetaFormGamma0 _ _ _) z)
+theorem level_lattice (c : Gram389) : c.lattice.level = 389 :=
+  @EvenQuatGram.level_lattice 389 c ⟨by norm_num⟩
 
 /-- The `m`-th coefficient of the theta series is the number of lattice vectors with `Q = 2m`. -/
-theorem qExpansion_thetaForm_coeff (m : ℕ) :
-    (qExpansion 1 c.thetaForm).coeff m = (c.lattice.representationNumber (2 * m) : ℂ) := by
-  rw [coe_thetaForm]
-  exact c.isEven_lattice.qExpansion_thetaSeries_realModel_coeff c.isPosDef_lattice m
+theorem qExpansion_thetaForm_coeff (c : Gram389) (m : ℕ) :
+    (qExpansion 1 c.thetaForm).coeff m = (c.lattice.representationNumber (2 * m) : ℂ) :=
+  EvenQuatGram.qExpansion_thetaForm_coeff c m
+
+/-- **Inversion**: `θ_L(−1/τ) = −(1/389)·τ²·θ_{L^∨}(τ)`. -/
+theorem thetaForm_S_smul (c : Gram389) (τ : ℍ) :
+    c.thetaForm (ModularGroup.S • τ) = -(389 : ℂ)⁻¹ * (τ : ℂ) ^ 2 * c.dualTheta τ :=
+  EvenQuatGram.thetaForm_S_smul c τ
+
+variable (c : Gram389)
 
 /-! ### Coordinates -/
-
-/-- `G·A = 389`, entry by entry, over `ℚ`. -/
-theorem row_mul (k i : Fin 4) :
-    ∑ j, ((c.G k j : ℤ) : ℚ) * ((c.A j i : ℤ) : ℚ) = if k = i then 389 else 0 := by
-  have h := congrFun (congrFun c.mul k) i
-  rw [Matrix.mul_apply, Matrix.diagonal_apply] at h
-  have h' := congrArg (Int.cast : ℤ → ℚ) h
-  push_cast at h'
-  exact h'
-
-theorem form_lattice (x y : Fin 4 → ℚ) :
-    c.lattice.form x y = ∑ i, x i * ∑ j, ((c.G i j : ℤ) : ℚ) * y j :=
-  form_ofGramMatrix_basisFun_apply _ _ _ _
-
-/-- **The box.** `389·xᵢ² ≤ Q(x)·Aᵢᵢ`: Cauchy–Schwarz between `x` and the `i`-th column of
-`G⁻¹`. -/
-theorem coord_sq_le (x : Fin 4 → ℚ) (i : Fin 4) :
-    389 * x i ^ 2 ≤ c.lattice.form x x * ((c.A i i : ℤ) : ℚ) := by
-  set y : Fin 4 → ℚ := fun j ↦ ((c.A j i : ℤ) : ℚ) / 389 with hy
-  have hGy : ∀ k, ∑ j, ((c.G k j : ℤ) : ℚ) * y j = if k = i then 1 else 0 := by
-    intro k
-    have h := c.row_mul k i
-    simp only [hy, mul_div_assoc']
-    rw [← Finset.sum_div, h]
-    split_ifs <;> norm_num
-  have hxy : c.lattice.form x y = x i := by
-    rw [form_lattice]
-    simp only [hGy, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
-  have hyy : c.lattice.form y y = ((c.A i i : ℤ) : ℚ) / 389 := by
-    rw [form_lattice]
-    simp only [hGy, mul_ite, mul_one, mul_zero, Finset.sum_ite_eq', Finset.mem_univ, ite_true]
-    rw [hy]
-  have hyx : c.lattice.form y x = x i := by
-    rw [← hxy]
-    exact c.lattice.isSymm.eq y x
-  have hs : ∀ z, 0 ≤ c.lattice.form z z := by
-    intro z
-    have hp := c.isPosDef_lattice
-    rw [isPosDef_iff] at hp
-    by_cases hz : z = 0
-    · simp [hz]
-    · exact (hp z hz).le
-  have hcs := LinearMap.BilinForm.apply_mul_apply_le_of_forall_zero_le c.lattice.form hs x y
-  rw [hxy, hyx, hyy] at hcs
-  linarith
-
-/-- Integer coordinates on the lattice. -/
-noncomputable def coordEquiv : (Fin 4 → ℤ) ≃ₗ[ℤ] c.lattice :=
-  ofGramMatrixBasisFunEquiv c.G c.symm
-
-theorem coe_coordEquiv (v : Fin 4 → ℤ) :
-    (c.coordEquiv v : Fin 4 → ℚ) = fun j ↦ (v j : ℚ) :=
-  coe_ofGramMatrixBasisFunEquiv_apply _ _ _
 
 /-- The norm of a lattice point is `qform` of its coordinates. -/
 theorem norm_coordEquiv (v : Fin 4 → ℤ) :
     c.lattice.norm (c.coordEquiv v : Fin 4 → ℚ) = (qform c.G v : ℤ) := by
-  rw [norm_apply, coe_coordEquiv, form_lattice, qform_eq]
+  rw [norm_apply, c.coe_coordEquiv, c.form_lattice, qform_eq]
   push_cast
   simp only [Finset.mul_sum]
   refine Finset.sum_congr rfl fun i _ ↦ Finset.sum_congr rfl fun j _ ↦ ?_
@@ -225,7 +92,7 @@ theorem finite_qform (m : ℤ) : {v : Fin 4 → ℤ | qform c.G v = m}.Finite :=
   simp only [Set.mem_pi, Set.mem_univ, Set.mem_Icc, true_implies]
   intro i
   have h := c.coord_sq_le (c.coordEquiv v : Fin 4 → ℚ) i
-  rw [← norm_apply, c.norm_coordEquiv, hv, coe_coordEquiv] at h
+  rw [← norm_apply, c.norm_coordEquiv, hv, c.coe_coordEquiv] at h
   have h' : 389 * v i ^ 2 ≤ m * c.A i i := by
     simp only at h
     exact_mod_cast h
@@ -277,7 +144,7 @@ theorem rep_eq_shellCount (n : ℤ) (b0 b1 b2 b3 : ℕ)
       n * c.A i i < 389 * ((b : ℤ) + 1) ^ 2 → -(b : ℤ) ≤ x i ∧ x i ≤ b := by
     intro x hx i b hb
     have h := c.coord_sq_le (c.coordEquiv x : Fin 4 → ℚ) i
-    rw [← norm_apply, c.norm_coordEquiv, hx, coe_coordEquiv] at h
+    rw [← norm_apply, c.norm_coordEquiv, hx, c.coe_coordEquiv] at h
     simp only at h
     have h' : 389 * x i ^ 2 ≤ n * c.A i i := by exact_mod_cast h
     have hlt : x i ^ 2 < ((b : ℤ) + 1) ^ 2 := by nlinarith
@@ -312,37 +179,6 @@ theorem rep_eq_shellCount (n : ℤ) (b0 b1 b2 b3 : ℕ)
   rw [Finset.sum_product, sumZ_eq]
   refine Finset.sum_congr rfl fun c' _ ↦ ?_
   rw [sumZ_eq]
-
-/-! ### Inversion and the cusp `0` -/
-
-/-- The theta series of the dual lattice. -/
-noncomputable def dualTheta : ℍ → ℂ :=
-  ZLattice.thetaSeries (ZLattice.dual (c.lattice.realModel c.isPosDef_lattice))
-
-theorem tendsto_thetaForm : Tendsto c.thetaForm atImInfty (𝓝 1) := by
-  rw [coe_thetaForm]
-  exact ZLattice.tendsto_thetaSeries_atImInfty _
-
-theorem tendsto_dualTheta : Tendsto c.dualTheta atImInfty (𝓝 1) :=
-  ZLattice.tendsto_thetaSeries_atImInfty _
-
-/-- **Inversion**: `θ_L(−1/τ) = −(1/389)·τ²·θ_{L^∨}(τ)`. -/
-theorem thetaForm_S_smul (τ : ℍ) :
-    c.thetaForm (ModularGroup.S • τ) = -(389 : ℂ)⁻¹ * (τ : ℂ) ^ 2 * c.dualTheta τ := by
-  borelize (c.lattice.RealModelSpace c.isPosDef_lattice)
-  have hcov : ZLattice.covolume (c.lattice.realModel c.isPosDef_lattice) = 389 := by
-    rw [(c.lattice.isIntegral_realModel c.isPosDef_lattice).covolume_eq_sqrt_card_discriminantGroup,
-      natCard_discriminantGroup_realModel, c.lattice.natCard_discriminantGroup, discriminant_def,
-      determinant_lattice]
-    rw [show ((Int.natAbs 151321 : ℕ) : ℝ) = 389 ^ 2 by norm_num]
-    exact Real.sqrt_sq (by norm_num)
-  have h := ZLattice.thetaSeries_S_smul (c.lattice.realModel c.isPosDef_lattice) (k := 2)
-    (by simp [finrank_carrier]) τ
-  rw [congrFun c.coe_thetaForm _, h, hcov, dualTheta]
-  have hI : ((-Complex.I) ^ 2 : ℂ) = -1 := by simp
-  rw [hI]
-  push_cast
-  ring
 
 end Gram389
 

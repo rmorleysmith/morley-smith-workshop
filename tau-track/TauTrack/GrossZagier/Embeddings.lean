@@ -113,14 +113,7 @@ theorem root_iff (q : ℍ[ℚ, c₁, 0, c₃]) {D : ℚ} (hD : D < 0) :
 
 /-! ## Ternary forms -/
 
-/-- The ternary quadratic form `yᵀSy`. -/
-def tf (S : Matrix (Fin 3) (Fin 3) ℤ) (a b c : ℤ) : ℤ :=
-  S 0 0 * a * a + S 1 1 * b * b + S 2 2 * c * c + (S 0 1 + S 1 0) * a * b +
-    (S 0 2 + S 2 0) * a * c + (S 1 2 + S 2 1) * b * c
-
-/-- The integer points where the ternary form takes the value `n`. -/
-def ternSet (S : Matrix (Fin 3) (Fin 3) ℤ) (n : ℤ) : Set (ℤ × ℤ × ℤ) :=
-  {y | tf S y.1 y.2.1 y.2.2 = n}
+export TauTrack.Siegel.LatticeCholesky (tf ternSet)
 
 /-- The number of points of the box `|yᵢ| ≤ bᵢ` with `yᵀSy = n`. -/
 def ternCount (S : Matrix (Fin 3) (Fin 3) ℤ) (b0 b1 b2 : ℕ) (n : ℤ) : ℕ :=

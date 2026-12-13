@@ -1,6 +1,7 @@
 import TauTrack.GrossZagier.BochererBridge
 import TauTrack.GrossZagier.YoshidaGenusTwo
 import TauTrack.Zeta12.Twists
+import TauTrack.Zeta12.Rank288
 import TauTrack.S48.BSD11
 import TauCeti.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.ShortNagellLutz
 import TauCeti.AlgebraicGeometry.EllipticCurve.MordellWeil.FinitelyGenerated
@@ -49,8 +50,11 @@ This module closes the Diophantine and elliptic-curve congruent-number bridge at
      `#{x² + 2y² + 8z² = n} = 2 · #{x² + 2y² + 32z² = n}`.
    - `tunnell_congruent_number_iff` (under `(congruentCurve n).BirchSwinnertonDyer`) and
      `tunnell_congruent_number_iff_of_rankClause` (under the rank clause alone), plus concrete
-     unconditional witnesses at `n = 3, 11, 19` (`L(E_n, 1) ≠ 0`) and `n = 219` (first rank-2
-     `n ≡ 3 (mod 8)` congruent number: `IsCongruentNumber 219` and `L(E₂₁₉, 1) = 0`).
+     unconditional witnesses at `n = 3` (`finrank_point_congruentCurve_three`,
+     `not_isCongruentNumber_three`, and the unconditional BSD rank clause
+     `analyticOrderAt_eq_finrank_congruentCurve_three` via `Zeta12.Rank288`), `n = 11, 19`
+     (`L(E_n, 1) ≠ 0`), and `n = 219` (first rank-2 `n ≡ 3 (mod 8)` congruent number:
+     `IsCongruentNumber 219` and `L(E₂₁₉, 1) = 0`).
 -/
 
 open Complex ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup
@@ -1519,6 +1523,37 @@ theorem L_congruentCurve_three_one_ne_zero {F : ℂ → ℂ} {U : Set ℂ}
   rw [Ne, L_congruentCurve_one_eq_zero_iff Nat.prime_three.squarefree (by decide) hF h₁,
     coeff_tunnellSeries_one_three]
   decide
+
+/-- At `n = 3`, `congruentCurve 3` is `TauTrack.Zeta12.curve288.baseChange ℚ`
+(`y² = x³ - 9x`, Cremona `288a1`). -/
+theorem congruentCurve_three_eq_curve288 :
+    congruentCurve 3 = TauTrack.Zeta12.curve288.baseChange ℚ := by
+  have h : congruentCurveInt 3 = TauTrack.Zeta12.curve288 := by
+    ext <;> simp [congruentCurveInt]
+  rw [congruentCurve, h]
+
+/-- **Mordell–Weil Rank 0 for `congruentCurve 3` (`y² = x³ - 9x`, Cremona `288a1`)**,
+via `Zeta12.Rank288`'s complete 2-descent over `ℚ³`. -/
+theorem finrank_point_congruentCurve_three :
+    Module.finrank ℤ (congruentCurve 3).toAffine.Point = 0 := by
+  rw [congruentCurve_three_eq_curve288]
+  exact TauTrack.Zeta12.finrank_point_curve288
+
+/-- **`3` is not a congruent number**, deduced unconditionally from `rank E₃(ℚ) = 0` and the
+torsion theorem on `congruentCurve 3`. -/
+theorem not_isCongruentNumber_three : ¬ IsCongruentNumber 3 := fun h ↦
+  (isCongruentNumber_iff_finrank_ne_zero (by decide)).mp h finrank_point_congruentCurve_three
+
+/-- **The Rank Clause of Birch–Swinnerton-Dyer for `congruentCurve 3` (`y² = x³ - 9x`, `288a1`),
+Unconditionally**: every analytic continuation `F` of `L(congruentCurve 3, s)` on `U ∋ 1`
+satisfies `analyticOrderAt F 1 = Module.finrank ℤ (congruentCurve 3).toAffine.Point` (`= 0`). -/
+theorem analyticOrderAt_eq_finrank_congruentCurve_three ⦃F : ℂ → ℂ⦄ ⦃U : Set ℂ⦄
+    (hF : LSeries.IsContinuationOn ((↑) ∘ (congruentCurve 3).LFunction) F U)
+    (h₁ : (1 : ℂ) ∈ U) :
+    analyticOrderAt F 1 = Module.finrank ℤ (congruentCurve 3).toAffine.Point := by
+  rw [finrank_point_congruentCurve_three, Nat.cast_zero,
+    (hF.analyticOnNhd 1 h₁).analyticOrderAt_eq_zero]
+  exact L_congruentCurve_three_one_ne_zero hF h₁
 
 private theorem e1_eq_zero_of_lt_24_not_three_dvd {n : ℕ} (hn8 : n % 8 = 3) (hn24 : n < 24)
     (h3 : ¬ 3 ∣ n) : e1 n = 0 := by

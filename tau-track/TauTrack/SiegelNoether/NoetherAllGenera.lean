@@ -1,5 +1,5 @@
-import TauTrack.S73.NoetherGenusTwo
-import TauTrack.S73.NoetherOrbifold
+import TauTrack.SiegelNoether.NoetherGenusTwo
+import TauTrack.SiegelNoether.NoetherOrbifold
 import TauTrack.Siegel.Equivariance
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Basic
 
@@ -58,9 +58,9 @@ structures from `TauTrack.Siegel.Equivariance`.
 -/
 
 open Matrix NormedSpace
-open TauTrack.S73.NoetherGenusTwo (IsCSGeodesic charge)
+open TauTrack.SiegelNoether.NoetherGenusTwo (IsCSGeodesic charge)
 
-namespace TauTrack.S73.NoetherAllGenera
+namespace TauTrack.SiegelNoether.NoetherAllGenera
 
 attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 
@@ -648,4 +648,4 @@ theorem charpoly_charge_flatN_sq (a : n → ℝ) (t : ℝ) :
 
 end CartanFlat
 
-end TauTrack.S73.NoetherAllGenera
+end TauTrack.SiegelNoether.NoetherAllGenera

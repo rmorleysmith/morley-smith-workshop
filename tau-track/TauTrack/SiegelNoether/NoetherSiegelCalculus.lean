@@ -1,5 +1,5 @@
-import TauTrack.S73.NoetherGenusTwo
-import TauTrack.S73.NoetherOrbifold
+import TauTrack.SiegelNoether.NoetherGenusTwo
+import TauTrack.SiegelNoether.NoetherOrbifold
 import TauTrack.Siegel.KaehlerCalculus
 
 /-!
@@ -47,7 +47,7 @@ directly to the Siegel Kähler metric (`Kaehler`, `KaehlerCalculus`).
 
 open Matrix
 
-namespace TauTrack.S73.NoetherSiegelCalculus
+namespace TauTrack.SiegelNoether.NoetherSiegelCalculus
 
 open scoped Matrix.Norms.Operator
 
@@ -1127,4 +1127,4 @@ theorem isSiegelGeodesic_fin1_iff (x y u v : ℝ → ℝ) :
 
 end GenusOneSpecialization
 
-end TauTrack.S73.NoetherSiegelCalculus
+end TauTrack.SiegelNoether.NoetherSiegelCalculus
