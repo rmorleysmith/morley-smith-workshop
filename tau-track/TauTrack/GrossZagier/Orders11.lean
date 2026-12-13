@@ -157,4 +157,198 @@ theorem cube_root_of_unity_O2 :
   rw [ofCoord_O2]
   ext <;> simp <;> norm_num
 
+/-! ## Canonical Connecting `(O₁, O₂)`-Ideal `I₁₂` & Coordinate Injectivity -/
+
+namespace Orders11
+
+theorem ofCoord_O1_injective : Function.Injective (ofCoord basisO1) := by
+  intro x y h
+  have h0 := congrArg QuaternionAlgebra.re h
+  have h1 := congrArg QuaternionAlgebra.imI h
+  have h2 := congrArg QuaternionAlgebra.imJ h
+  have h3 := congrArg QuaternionAlgebra.imK h
+  simp only [ofCoord_O1] at h0 h1 h2 h3
+  have e2 : x 2 = y 2 := by exact_mod_cast (by linarith : (x 2 : ℚ) = y 2)
+  have e3 : x 3 = y 3 := by exact_mod_cast (by linarith : (x 3 : ℚ) = y 3)
+  have e0 : x 0 = y 0 := by
+    have : (x 0 : ℚ) = y 0 := by
+      linarith [(Int.cast_inj (α := ℚ)).mpr e2]
+    exact_mod_cast this
+  have e1 : x 1 = y 1 := by
+    have : (x 1 : ℚ) = y 1 := by
+      linarith [(Int.cast_inj (α := ℚ)).mpr e3]
+    exact_mod_cast this
+  funext i; fin_cases i <;> assumption
+
+theorem ofCoord_O2_injective : Function.Injective (ofCoord basisO2) := by
+  intro x y h
+  have h0 := congrArg QuaternionAlgebra.re h
+  have h1 := congrArg QuaternionAlgebra.imI h
+  have h2 := congrArg QuaternionAlgebra.imJ h
+  have h3 := congrArg QuaternionAlgebra.imK h
+  simp only [ofCoord_O2] at h0 h1 h2 h3
+  have e3 : x 3 = y 3 := by exact_mod_cast (by linarith : (x 3 : ℚ) = y 3)
+  have e2 : x 2 = y 2 := by
+    have : (x 2 : ℚ) = y 2 := by linarith [(Int.cast_inj (α := ℚ)).mpr e3]
+    exact_mod_cast this
+  have e1 : x 1 = y 1 := by
+    have : (x 1 : ℚ) = y 1 := by linarith [(Int.cast_inj (α := ℚ)).mpr e3]
+    exact_mod_cast this
+  have e0 : x 0 = y 0 := by
+    have : (x 0 : ℚ) = y 0 := by
+      linarith [(Int.cast_inj (α := ℚ)).mpr e1, (Int.cast_inj (α := ℚ)).mpr e2]
+    exact_mod_cast this
+  funext i; fin_cases i <;> assumption
+
+/-- `ℤ`-basis of the connecting left-`O₁`, right-`O₂` ideal `I₁₂ ⊆ O₁` of reduced norm `2` in `B₁₁`. -/
+def basisI12_11 : Fin 4 → B11 :=
+  ![⟨2, 0, 0, 0⟩, ⟨1 / 2, 1, -1 / 2, 0⟩, ⟨1, 1 / 2, 0, -1 / 2⟩, ⟨0, 2, 0, 0⟩]
+
+theorem ofCoord_I12_11 (x : Fin 4 → ℤ) :
+    ofCoord basisI12_11 x =
+      ⟨2 * x 0 + x 1 / 2 + x 2, x 1 + x 2 / 2 + 2 * x 3, -(x 1 / 2), -(x 2 / 2)⟩ := by
+  ext <;> simp [ofCoord, Fin.sum_univ_four, basisI12_11] <;> ring
+
+theorem ofCoord_I12_11_injective : Function.Injective (ofCoord basisI12_11) := by
+  intro x y h
+  have h0 := congrArg QuaternionAlgebra.re h
+  have h1 := congrArg QuaternionAlgebra.imI h
+  have h2 := congrArg QuaternionAlgebra.imJ h
+  have h3 := congrArg QuaternionAlgebra.imK h
+  simp only [ofCoord_I12_11] at h0 h1 h2 h3
+  have e1 : x 1 = y 1 := by exact_mod_cast (by linarith : (x 1 : ℚ) = y 1)
+  have e2 : x 2 = y 2 := by exact_mod_cast (by linarith : (x 2 : ℚ) = y 2)
+  have e0 : x 0 = y 0 := by
+    have : (x 0 : ℚ) = y 0 := by
+      linarith [(Int.cast_inj (α := ℚ)).mpr e1, (Int.cast_inj (α := ℚ)).mpr e2]
+    exact_mod_cast this
+  have e3 : x 3 = y 3 := by
+    have : (x 3 : ℚ) = y 3 := by
+      linarith [(Int.cast_inj (α := ℚ)).mpr e1, (Int.cast_inj (α := ℚ)).mpr e2]
+    exact_mod_cast this
+  funext i; fin_cases i <;> assumption
+
+/-- **The connecting `(O₁, O₂)`-ideal `I₁₂ ⊆ O₁` of reduced norm `2` in `B₁₁`.** -/
+def I12_11 : AddSubgroup B11 where
+  carrier := Set.range (ofCoord basisI12_11)
+  zero_mem' := ⟨0, ofCoord_zero _⟩
+  add_mem' := by rintro _ _ ⟨x, rfl⟩ ⟨y, rfl⟩; exact ⟨x + y, ofCoord_add _ x y⟩
+  neg_mem' := by rintro _ ⟨x, rfl⟩; exact ⟨-x, ofCoord_neg _ x⟩
+
+theorem I12_11_le_O1 : I12_11 ≤ O1.toAddSubgroup := by
+  rintro _ ⟨x, rfl⟩
+  refine ⟨![2 * x 0 + x 1 + x 2, x 1 + x 2 + 2 * x 3, -x 1, -x 2], ?_⟩
+  rw [ofCoord_O1, ofCoord_I12_11]
+  ext <;> simp <;> ring
+
+theorem O1_mul_mem_I12_11 {r x : B11} (hr : r ∈ O1) (hx : x ∈ I12_11) : r * x ∈ I12_11 := by
+  obtain ⟨a, rfl⟩ := hr
+  obtain ⟨b, rfl⟩ := hx
+  refine ⟨![
+    a 0 * b 0 - a 1 * b 1 - a 1 * b 3 + a 2 * b 0 + a 2 * b 1 - a 2 * b 3 + a 3 * b 0 +
+      2 * a 3 * b 2,
+    a 0 * b 1 - a 1 * b 2 - 2 * a 2 * b 0 - a 2 * b 2 - a 3 * b 1 - a 3 * b 2 - 2 * a 3 * b 3,
+    a 0 * b 2 + a 1 * b 1 + a 2 * b 1 + a 2 * b 2 + 2 * a 2 * b 3 - 2 * a 3 * b 0 - a 3 * b 2,
+    a 0 * b 3 + a 1 * b 0 + a 1 * b 2 + a 2 * b 0 - a 2 * b 2 + a 3 * b 0 + 2 * a 3 * b 1 +
+      a 3 * b 2 + a 3 * b 3], ?_⟩
+  rw [ofCoord_O1, ofCoord_I12_11, ofCoord_I12_11]
+  ext <;> simp <;> ring
+
+theorem I12_11_mul_mem_O2 {x r : B11} (hx : x ∈ I12_11) (hr : r ∈ O2) : x * r ∈ I12_11 := by
+  obtain ⟨a, rfl⟩ := hx
+  obtain ⟨b, rfl⟩ := hr
+  refine ⟨![
+    a 0 * b 0 + a 0 * b 3 + 2 * a 1 * b 2 + 2 * a 1 * b 3 + a 2 * b 1 + a 2 * b 2 + a 2 * b 3 +
+      2 * a 3 * b 2,
+    -2 * a 0 * b 2 - 2 * a 0 * b 3 + a 1 * b 0 - a 1 * b 2 - 2 * a 2 * b 2 + a 3 * b 1 +
+      a 3 * b 3,
+    -a 0 * b 1 - a 0 * b 3 - 2 * a 1 * b 3 + a 2 * b 0 - a 2 * b 1 - a 2 * b 2 - a 2 * b 3 -
+      2 * a 3 * b 2 - 2 * a 3 * b 3,
+    2 * a 0 * b 3 - a 1 * b 1 + 2 * a 2 * b 2 + 2 * a 2 * b 3 + a 3 * b 0 - a 3 * b 1], ?_⟩
+  rw [ofCoord_I12_11, ofCoord_O2, ofCoord_I12_11]
+  ext <;> simp <;> ring
+
+private theorem bI12_11_identity_right (y : B11) :
+    y = (1 / 2 : ℚ) • (star (ofCoord basisI12_11 ![1, -1, 0, 0]) *
+          (ofCoord basisI12_11 ![1, -1, 0, 0] * y)) -
+        (1 / 2 : ℚ) • (star (basisI12_11 0) * (basisI12_11 0 * y)) := by
+  rw [ofCoord_I12_11]
+  ext <;> simp [basisI12_11] <;> ring
+
+private theorem bI12_11_identity_left (y : B11) :
+    y = (1 / 2 : ℚ) • ((y * ofCoord basisI12_11 ![1, -1, 0, 0]) *
+          star (ofCoord basisI12_11 ![1, -1, 0, 0])) -
+        (1 / 2 : ℚ) • ((y * basisI12_11 0) * star (basisI12_11 0)) := by
+  rw [ofCoord_I12_11]
+  ext <;> simp [basisI12_11] <;> ring
+
+/-- **`O₂` is the exact right order of `I₁₂ ⊂ B₁₁`.** -/
+theorem mul_mem_I12_11_iff_mem_O2 (y : B11) :
+    (∀ a ∈ I12_11, a * y ∈ I12_11) ↔ y ∈ O2 := by
+  refine ⟨fun h ↦ ?_, fun hy a ha ↦ I12_11_mul_mem_O2 ha hy⟩
+  have h0 : basisI12_11 0 * y ∈ I12_11 :=
+    h _ ⟨![1, 0, 0, 0], by simp [ofCoord, Fin.sum_univ_four]⟩
+  have h1 : ofCoord basisI12_11 ![1, -1, 0, 0] * y ∈ I12_11 := h _ ⟨![1, -1, 0, 0], rfl⟩
+  obtain ⟨u, hu⟩ := h0
+  obtain ⟨v, hv⟩ := h1
+  have hu' : (1 / 2 : ℚ) • (star (basisI12_11 0) * (basisI12_11 0 * y)) ∈ O2 := by
+    rw [← hu, ofCoord_I12_11]
+    refine ⟨![2 * u 0 - u 3, -2 * u 2 - u 3, -u 1 - u 3, u 3], ?_⟩
+    rw [ofCoord_O2]
+    ext <;> simp [basisI12_11] <;> ring
+  have hv' : (1 / 2 : ℚ) •
+      (star (ofCoord basisI12_11 ![1, -1, 0, 0]) * (ofCoord basisI12_11 ![1, -1, 0, 0] * y)) ∈
+      O2 := by
+    rw [← hv, ofCoord_I12_11, ofCoord_I12_11]
+    refine ⟨![v 0 - 2 * v 1 - v 2 - v 3, -2 * v 2 + v 3, -v 0 - v 1 - v 2 - v 3, v 2 + v 3], ?_⟩
+    rw [ofCoord_O2]
+    ext <;> simp <;> ring
+  rw [bI12_11_identity_right y]
+  exact O2.sub_mem hv' hu'
+
+/-- **`O₁` is the exact left order of `I₁₂ ⊂ B₁₁`.** -/
+theorem left_mul_mem_I12_11_iff_mem_O1 (y : B11) :
+    (∀ a ∈ I12_11, y * a ∈ I12_11) ↔ y ∈ O1 := by
+  refine ⟨fun h ↦ ?_, fun hy a ha ↦ O1_mul_mem_I12_11 hy ha⟩
+  have h0 : y * basisI12_11 0 ∈ I12_11 :=
+    h _ ⟨![1, 0, 0, 0], by simp [ofCoord, Fin.sum_univ_four]⟩
+  have h1 : y * ofCoord basisI12_11 ![1, -1, 0, 0] ∈ I12_11 := h _ ⟨![1, -1, 0, 0], rfl⟩
+  obtain ⟨u, hu⟩ := h0
+  obtain ⟨v, hv⟩ := h1
+  have hu' : (1 / 2 : ℚ) • ((y * basisI12_11 0) * star (basisI12_11 0)) ∈ O1 := by
+    rw [← hu, ofCoord_I12_11]
+    refine ⟨![2 * u 0 + u 1 + u 2, u 1 + u 2 + 2 * u 3, -u 1, -u 2], ?_⟩
+    rw [ofCoord_O1]
+    ext <;> simp [basisI12_11] <;> ring
+  have hv' : (1 / 2 : ℚ) •
+      ((y * ofCoord basisI12_11 ![1, -1, 0, 0]) * star (ofCoord basisI12_11 ![1, -1, 0, 0])) ∈
+      O1 := by
+    rw [← hv, ofCoord_I12_11, ofCoord_I12_11]
+    refine ⟨![2 * v 0 - v 1 + v 2 - v 3, v 0 + v 1 + 2 * v 3, -v 0 - v 1 - v 2, -v 2 - v 3], ?_⟩
+    rw [ofCoord_O1]
+    ext <;> simp <;> ring
+  rw [bI12_11_identity_left y]
+  exact O1.sub_mem hv' hu'
+
+/-- **`nrd` on `I₁₂ ⊂ B₁₁` is the quadratic form of `gram12`.** -/
+theorem nrd_I12_11 (x : Fin 4 → ℤ) :
+    nrd (ofCoord basisI12_11 x) = qf gram12.G (x 0) (x 1) (x 2) (x 3) := by
+  rw [ofCoord_I12_11]
+  simp [nrd, qf, gram12]
+  ring
+
+theorem star_mem_O1 {q : B11} (hq : q ∈ O1) : star q ∈ O1 := by
+  obtain ⟨x, rfl⟩ := hq
+  refine ⟨![x 0 + x 2, -x 1, -x 2, -x 3], ?_⟩
+  rw [ofCoord_O1, ofCoord_O1]
+  ext <;> simp <;> ring
+
+theorem star_mem_O2 {q : B11} (hq : q ∈ O2) : star q ∈ O2 := by
+  obtain ⟨x, rfl⟩ := hq
+  refine ⟨![x 0 - x 1 - x 2, -x 1, -x 2, -x 3], ?_⟩
+  rw [ofCoord_O2, ofCoord_O2]
+  ext <;> simp <;> ring
+
+end Orders11
+
 end TauTrack.GrossZagier

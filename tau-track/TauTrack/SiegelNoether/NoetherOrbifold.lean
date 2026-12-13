@@ -37,7 +37,7 @@ indefinite binary quadratic forms is in Sarnak, *Class numbers of indefinite bin
 forms*, J. Number Theory 15 (1982).
 -/
 
-namespace TauTrack.S73.NoetherOrbifold
+namespace TauTrack.SiegelNoether.NoetherOrbifold
 
 /-- Noether charge of translations `τ ↦ τ + b`. -/
 noncomputable def chargeN (_x y u _v : ℝ) : ℝ := u / y ^ 2
@@ -218,4 +218,4 @@ theorem angMomRho_ST (x y u v : ℝ) (hy : y ≠ 0) :
   intro p
   rw [h1, h2, h3, g1, g2, g3]; ring
 
-end TauTrack.S73.NoetherOrbifold
+end TauTrack.SiegelNoether.NoetherOrbifold

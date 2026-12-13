@@ -1,4 +1,4 @@
-import TauTrack.S73.NoetherGenusTwo
+import TauTrack.SiegelNoether.NoetherGenusTwo
 import TauTrack.Siegel.Equivariance
 import TauTrack.Siegel.BlockRestriction
 import TauTrack.Braiding.SiegelMetaplecticTower
@@ -54,7 +54,7 @@ This file lifts the genus-2 June diagonal parity and transverse-charge theory of
 
 open Matrix NormedSpace
 
-namespace TauTrack.S73.NoetherBlockSplitting
+namespace TauTrack.SiegelNoether.NoetherBlockSplitting
 
 set_option linter.unusedSectionVars false
 
@@ -1346,4 +1346,4 @@ theorem siegelThetaTower_factors_along_geodesic
 
 end SiegelMetaplecticBridge
 
-end TauTrack.S73.NoetherBlockSplitting
+end TauTrack.SiegelNoether.NoetherBlockSplitting

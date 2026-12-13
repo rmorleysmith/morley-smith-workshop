@@ -44,7 +44,7 @@ Matrices carry the `ℓ∞`-operator norm, a complete normed algebra, so that `H
 
 open Matrix NormedSpace
 
-namespace TauTrack.S73.NoetherGenusTwo
+namespace TauTrack.SiegelNoether.NoetherGenusTwo
 
 attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 
@@ -596,4 +596,4 @@ theorem transverseCharge_rotated_ne_zero {a b : ℝ} (hab : a ≠ b) :
 
 end Siegel
 
-end TauTrack.S73.NoetherGenusTwo
+end TauTrack.SiegelNoether.NoetherGenusTwo

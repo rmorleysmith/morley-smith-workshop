@@ -1,4 +1,5 @@
 import TauTrack.S56.Ladder27
+import TauTrack.CauchyDirichlet.Basic
 
 /-!
 # The third rung at `ρ` is `η(3z)⁸`
@@ -35,19 +36,14 @@ open TauTrack.S54 TauTrack.S54.Lattice
 
 /-! ### `θ = x·d/dx` -/
 
-/-- `θ f = x·f′`: the coefficient of `xⁿ` is multiplied by `n`. -/
-noncomputable def thetaD (f : ℤ⟦X⟧) : ℤ⟦X⟧ := mk fun n ↦ (n : ℤ) * coeff n f
+/-- `θ f = x·f′`: unified with `TauTrack.CauchyDirichlet.thetaD`. -/
+noncomputable abbrev thetaD : ℤ⟦X⟧ → ℤ⟦X⟧ := TauTrack.CauchyDirichlet.thetaD
 
-theorem coeff_thetaD (n : ℕ) (f : ℤ⟦X⟧) : coeff n (thetaD f) = n * coeff n f := coeff_mk _ _
+theorem coeff_thetaD (n : ℕ) (f : ℤ⟦X⟧) : coeff n (thetaD f) = n * coeff n f :=
+  TauTrack.CauchyDirichlet.coeff_thetaD n f
 
-theorem thetaD_mul (f g : ℤ⟦X⟧) : thetaD (f * g) = thetaD f * g + f * thetaD g := by
-  ext n
-  rw [coeff_thetaD, map_add, coeff_mul, coeff_mul, coeff_mul, mul_sum, ← sum_add_distrib]
-  refine sum_congr rfl fun p hp ↦ ?_
-  have hp' := mem_antidiagonal.mp hp
-  rw [coeff_thetaD, coeff_thetaD, ← hp']
-  push_cast
-  ring
+theorem thetaD_mul (f g : ℤ⟦X⟧) : thetaD (f * g) = thetaD f * g + f * thetaD g :=
+  TauTrack.CauchyDirichlet.thetaD_mul f g
 
 theorem thetaD_const_mul (c : ℤ) (f : ℤ⟦X⟧) : thetaD (C c * f) = C c * thetaD f := by
   ext n
