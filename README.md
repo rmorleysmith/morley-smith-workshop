@@ -12,11 +12,12 @@ timestamped in [hsln-archive](https://github.com/rmorleysmith/hsln-archive).
 
 ## How the work is done
 
-The questions, the links between areas and the choices of direction are Richard Morley-Smith's. Claude (Anthropic)
-writes most of the Lean and the accounts in `docs/`. Lean checks every proof; finished results are restated in short
-`Challenge.lean` files and checked by Lean's [Comparator](https://github.com/leanprover/comparator) when they are
-promoted. The git history, from 27 October 2026, is the record of how the work developed; the owner's private notes are
-not included.
+The questions, the links between areas and the choices of direction are Richard Morley-Smith's.
+**Claude** (Anthropic, through Claude Code) and **Gemini** (Google DeepMind, through Antigravity)
+author most of the Lean and the accounts in `docs/` under his direction. Lean checks every proof;
+finished results are restated in short `Challenge.lean` files and checked by Lean's
+[Comparator](https://github.com/leanprover/comparator) when they are promoted. The git history, from
+27 October 2026, is the record of how the work developed; the owner's private notes are not included.
 
 ## Where to start
 
@@ -38,8 +39,14 @@ not included.
   which is only ever a hypothesis here, or the Fontaine–Laffaille functor in higher rank). A named input never contains
   its conclusion, and each has a witness showing it is satisfiable.
 - **Classical links.** Each entry in `STRUCTURES.md` names the classical result its route reached. Most results here
-  are known mathematics reached by our own constructions; no novelty is claimed.
-- **Stages** `S41`–`S77` are the working batches; their accounts are the `docs/S*.md` files.
+  are known mathematics reached by our own constructions, alongside explicit quaternary identities and conjectures whose
+  prior status is noted in [morley-smith-formal](https://github.com/rmorleysmith/morley-smith-formal).
+- **Stages** `S41`–`S89` are the working batches (`S41`–`S77` foundational framework, Siegel tower, Hodge/Weil classes,
+  BSD ladders, and Galois/Ribet strand; `S78`–`S89` Montgomery's hexagonal minimum, Lerch's formula, Li's 1997
+  derivative criterion, Barner–Weil positivity across `ζ`/`L(s,χ)`/`ζ_K`, Odlyzko–Poitou discriminant bounds,
+  all-`D` Kohnen–Zagier, composite-level `N = 32` Gross heights & Tunnell's criterion, all-genera Siegel–Metaplectic
+  `Φ`-tower & Noether moment map, Klein-quadric all-`D` orbital Böcherer, and `BSDAtHome.lean`). Their accounts are
+  recorded in `docs/ROADMAP.md`, `docs/STRUCTURES.md`, and the `docs/S*.md` files.
 
 ## Building
 
