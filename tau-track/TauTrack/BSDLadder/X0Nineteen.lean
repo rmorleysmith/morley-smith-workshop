@@ -21,8 +21,9 @@ on `X₀(19)` and `2y + 1 = h/(F²f₁₉)`, `h = F·θG − G·θF`, satisfy
 * `coeff_one_phiZ`, `coeff_zero_gZ19`, `coeff_one_gZ19`: `φ = 2q + ⋯`, `G = 8q + ⋯`.
 
 The constants were found by exact linear algebra (`scripts/numerics/genus_one_theta_lean.py`,
-which also checks the identity to `q³⁰⁰` in exact integers). `X₀(19)` has genus one, and 19a1 is
-the curve `X₀(19)` itself: the parametrization has degree 1.
+which also checks the identity to `q³⁰⁰` in exact integers). `X₀(19)` has genus one, and classically
+19a1 is the curve `X₀(19)` itself, the parametrization having degree 1 (Ligozat; the degree is
+not formalised here: the identity alone is what the later files use).
 
 Classical sources: J. Sturm (1987); G. Ligozat, *Courbes modulaires de genre 1*, Bull. Soc.
 Math. France Mém. 43 (1975), for `X₀(19)` (`[memory]`).
