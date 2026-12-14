@@ -85,6 +85,8 @@ From the third scan. Line counts are estimates made by reading the code, not by 
 
 ### 7.2 Witnesses in `ker Φ`
 
+**Update (14 Dec 2026, later).** Done (STRUCTURES 1.263): `J⁽ⁿ⁾ ≠ 0` for every `n ≥ 4`; `J⁽²⁾ = 0` with no hypothesis, by a power-sum identity valid in every degree (`four_pow_mul_schottkyForm`), with no enumeration of codewords. `J⁽³⁾ = 0` still needs `NoCuspForms (Deg 2) 8`; its exact polynomial expression in second-order theta constants is now a theorem, which is the starting point for the route by Riemann's relation below.
+
 - **Exists.** `ΦJ⁽ⁿ⁺¹⁾ = J⁽ⁿ⁾`, `J⁽¹⁾ = 0`, `J⁽⁴⁾ ≠ 0`, `χ₁₀` cuspidal. `J⁽²⁾ = 0` and `J⁽³⁾ = 0` are conditional on `S₈(Γ₂) = S₈(Γ₃) = 0` (Igusa), so "`J⁽⁴⁾` is a cusp form" is conditional.
 - **Small fills.** `J⁽ⁿ⁾ ≠ 0` for every `n ≥ 4` from `phi_schottky` (about 30 lines).
 - **`J⁽²⁾ = 0` without Igusa.** The genus-2 theta series of a Construction A lattice is the joint weight enumerator of its code (`Hub/CodeTheta.lean`, `tsum_code_factor`); the joint enumerators of `e₈ ⊕ e₈` and `d₁₆⁺` agree (checked by script). A kernel check over the pairs of codewords, 500–900 lines.
@@ -92,6 +94,8 @@ From the third scan. Line counts are estimates made by reading the code, not by 
 - **Genus `≥ 5`.** Nothing exists; theta series with pluriharmonic coefficients are the candidate.
 
 ### 7.3 Kohnen–Zagier beyond dimension one
+
+**Update (14 Dec 2026, later).** The odd values are done: `L(Δ, n) > 0` for every integer `1 ≤ n ≤ 11` (`ShimuraKohnen/DeltaCriticalValuesPos.lean`, STRUCTURES 1.263).
 
 - **Exists.** The formula in all six one-dimensional level-one spaces, every fundamental `D` of the right sign; Hecke equivariance at `D = −4` for all `n`, and for general `D` on eigenforms; `T(p²)` on the plus space, commuting, with a common eigenform; the adjoint of the lift; `dim J^cusp_{k,1} = dim S_{2k−2}`. Dimension one enters only in the last step.
 - **Missing.** Multiplicity one in the plus space; `T(p²)` Hermitian for the Petersson product there (the real gap).
@@ -108,7 +112,7 @@ From the third scan. Line counts are estimates made by reading the code, not by 
 ## 8. Order
 
 1. In progress: §2 stage 1, the two trace identities of the classes `n ≡ 1, 2`. Done: §3 (norm and constant), §5 (levels 17, 19, 43, 53, 61 and 37b1).
-2. Small fills: §7.2 (`J⁽ⁿ⁾ ≠ 0`, `J⁽²⁾ = 0`), §7.3 (odd values of `L(Δ, s)`).
+2. Small fills, done: §7.2 (`J⁽ⁿ⁾ ≠ 0`, `J⁽²⁾ = 0`), §7.3 (odd values of `L(Δ, s)`).
 3. Next large pieces, by value against cost: §2 stage 2 (BSD for 11a1 complete); §7.1 steps 1–3; §7.3 (1)–(2); §7.4 generic core.
 4. Promotion: §4.2 now; §4.3 batch by batch; §4.1 with its conversion script.
 5. §6 when the builds are quiet.
