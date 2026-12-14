@@ -38,6 +38,13 @@ eigenvalues of `11a1`, `19a1`, `37a1`, `37b1`, `43a1` and of the `ℚ(√5)` and
 Brandt matrices are Brandt's and Eichler's; the mass formula `∑ 1/wᵢ = (N − 1)/12` is Eichler's;
 the weight-3/2 forms and their link to central values are Gross's (*Heights and special values of
 L-series*, 1987). No novelty is claimed.
+
+**Update (14 Dec 2026).** At levels 37, 43, 53 and 61 the vanishing no longer rests on that hypothesis: the
+equality of the theta series of dual classes is proved for the family of a maximal order in
+`GrossZagier/PrimeLevelDuality/` (`DualFamily`), and the orbital sums vanish in
+`GrossZagier/KleinOrbitalBocherer.lean`, `OrbitalBocherer43.lean`, `OrbitalBocherer53.lean`,
+`OrbitalBocherer61.lean`. Quaternionic Brandt systems built from the orders themselves are in
+`GrossZagier/QuaternionBrandtSystem.lean`; the tables of this file remain data checked against the axioms.
 -/
 
 @[expose] public section

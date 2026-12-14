@@ -34,6 +34,11 @@ does not contain the conclusion (it says nothing about `L` at `s = 1` or about `
 `traces389_below_62` and `traces389_at_389`.
 
 Lane D of the 8 Dec 2026 push (round 3).
+
+**Update (14 Dec 2026).** The named inputs of the 389a1 strand are theorems: `coeffs389 : Coeffs389`,
+`rel389`, `traces389` and the rank clause `analyticOrderNatAt_eq_finrank_389a1` with no hypothesis are in
+`BSDLadder/Coeffs389/Proof.lean` (Kronecker certificate to `q⁶⁵⁰`). The conditional statements of this file
+are kept as stated; they are the steps of that proof.
 -/
 
 open UpperHalfPlane hiding I

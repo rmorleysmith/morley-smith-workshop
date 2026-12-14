@@ -73,6 +73,8 @@ Each is a pull request against `morley-smith-formal`; none is pushed without the
 
 ## 6. Docstrings to correct in Lean
 
+**Done (14 Dec 2026).** Each file below has a dated update paragraph in its module docstring naming the theorems that replaced its inputs; the 126 modules that depend on them rebuilt cleanly (13 minutes, largest process 14.5 GB). The list as planned:
+
 Held until the build agents finish, because each edit rebuilds the file and what imports it: `S47/SchottkyCusp.lean:23`, `S46/Schottky.lean:21` (`[script]` → `schottky_four_ne_zero`); `BSDLadder/{Rank389Clause, Newform389Rank, Traces389Honda, X0ThreeEightyNineShells}.lean`, `S52/Analytic389.lean` (named inputs that are now theorems); `BSDLadder/Level11BSDConsolidation.lean`, `GrossZagier/SiegelMetaplecticBSD.lean` ("nine primes" → all inert primes); `CauchyDirichlet/Brandt.lean` (tables proved at 11, 32, 37).
 
 ## 7. The pieces not yet attempted

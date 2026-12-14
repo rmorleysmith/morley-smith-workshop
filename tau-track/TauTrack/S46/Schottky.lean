@@ -21,6 +21,11 @@ So "up to 3 / at 4" (S44's motif) reads: `J` vanishes in degrees `≤ 3`, and in
 cusp form, which is not zero (`[script]`, S44 and `scripts/numerics/schottky_birth.py`).
 
 S46 stage 3 (`docs/S46-PROGRESS.md`).
+
+**Update (14 Dec 2026).** `J⁽⁴⁾ ≠ 0` is a theorem (`Hub.SchottkyCount.schottky_four_ne_zero`, `Hub/SchottkyCount.lean`), and
+`J⁽²⁾ = 0`, `J⁽³⁾ = 0` are proved with no dimension fact and no named hypothesis (`Hub/SchottkyGenusTwo.lean`,
+`Hub/SchottkyGenusThree.lean`), so `J⁽⁴⁾` is a non-zero cusp form unconditionally
+(`Hub.SchottkyGenusThree.exists_cusp_ne_zero_four`). The conditional statements here are kept as stated.
 -/
 
 @[expose] public section

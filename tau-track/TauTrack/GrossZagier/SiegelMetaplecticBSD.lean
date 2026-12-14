@@ -81,6 +81,12 @@ flagship channels (`11a1`, `32a2` & Tunnell's `congruentCurve n` including uncon
    * **`37a1` (`curve37a1.baseChange ℚ`)**: unconditional `datum37a1`, rank match `1 = 1`,
      universal all-`D` orbital Böcherer vanishing ↔ `L(37a1, 1) = 0`, `L'(37a1, 1) > 0`,
      `Ш(37a1/ℚ)[2] = 0`, and `MatchesTateBSD ↔ (Finite Ш ∧ L'(f₃₇a, 1) = Ω · Reg · #Ш)`.
+
+**Update (14 Dec 2026).** `Ш(11a1/ℚ)[p] = 0` is proved for every prime `p`, and `Ш(11a1/ℚ) = 0`:
+`Index11/ShaAllPrimes.lean`, `Index11/ShaEleven.lean` (`birchSwinnertonDyer_curve11a2`, no hypothesis) and
+`Index11/ShaTrivial.lean` (`sha_curve11a2_eq_bot`, `leadingCoeff_curve11a2_eq_period_div_five`). The
+statements below that list particular primes or keep a hypothesis on the remaining ones are earlier stages of
+that result.
 -/
 
 open Complex Filter Topology Matrix ModularForm WeierstrassCurve
