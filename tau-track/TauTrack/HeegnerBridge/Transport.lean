@@ -11,7 +11,8 @@ of Galois cohomology. Both are injective, and they are compatible with the inclu
 `E(L) → E(Kˢ)` of `abelianGaloisLevel` and `E(K) → E(Kˢ)`.
 
 This is the level-free form of the private transport of `Heegner/Level11HeegnerSystem.lean`, §2
-(there for `curve11a2` over `ℤ`).
+(there for `curve11a2` over `ℤ`). The map is built from `Affine.Point.mapAlong`, so that no
+`ℚ`-algebra structure on `L` enters.
 
 The Heegner point `B.point … c ∈ W(K[f])` of a modular bridge is sent to the complex point
 `B.pointC τ` at a Heegner point `τ` for `c` (`mapPointToC_point`).
@@ -31,45 +32,42 @@ section Transport
 
 variable (W : WeierstrassCurve ℚ)
 
-theorem baseChange_baseChange (K L : Type*) [Field K] [Algebra ℚ K] [Field L] [Algebra ℚ L]
-    [Algebra K L] : (W⁄K)⁄L = W⁄L := by
+/-- The curve `((W⁄K)⁄L)` mapped along any `φ : L →+* ℂ` is `W⁄ℂ`: a ring homomorphism out of
+`ℚ` is unique. -/
+theorem map_baseChange_baseChange (K L : Type*) [Field K] [Algebra ℚ K] [Field L] [Algebra K L]
+    (φ : L →+* ℂ) : ((W⁄K)⁄L).map φ = W⁄ℂ := by
   simp only [WeierstrassCurve.baseChange, WeierstrassCurve.map_map]
   exact congrArg W.map (Subsingleton.elim _ _)
-
-theorem baseChange_self_rat (K : Type*) [Field K] [Algebra ℚ K] : (W⁄K)⁄K = W⁄K := by
-  simp only [WeierstrassCurve.baseChange, WeierstrassCurve.map_map]
-  exact congrArg W.map (Subsingleton.elim _ _)
-
-/-- Identify `((W⁄K)⁄L)(L)` with `(W⁄L)(L)`. -/
-def toW (K L : Type*) [Field K] [Algebra ℚ K] [Field L] [Algebra ℚ L] [DecidableEq L]
-    [Algebra K L] : ((W⁄K)⁄L).toAffine.Point ≃+ (W⁄L).toAffine.Point :=
-  AddEquiv.cast (M := fun V : WeierstrassCurve L => V.toAffine.Point)
-    (baseChange_baseChange W K L)
 
 /-- Push a point of `((W⁄K)⁄L)(L)` to `W(ℂ)` along a ring homomorphism `φ : L →+* ℂ`. -/
-def mapPointToC (K L : Type*) [Field K] [Algebra ℚ K] [Field L] [Algebra ℚ L] [DecidableEq L]
-    [Algebra K L] (φ : L →+* ℂ) : ((W⁄K)⁄L).toAffine.Point →+ (W⁄ℂ).toAffine.Point :=
+def mapPointToC (K L : Type*) [Field K] [Algebra ℚ K] [Field L] [DecidableEq L] [Algebra K L]
+    (φ : L →+* ℂ) : ((W⁄K)⁄L).toAffine.Point →+ (W⁄ℂ).toAffine.Point :=
   letI := Classical.decEq ℂ
-  (Affine.Point.map (W' := W.toAffine) (RingHom.toRatAlgHom φ)).comp (toW W K L).toAddMonoidHom
+  (AddEquiv.cast (M := fun V : WeierstrassCurve ℂ => V.toAffine.Point)
+    (map_baseChange_baseChange W K L φ)).toAddMonoidHom.comp
+    { toFun := Affine.Point.mapAlong φ φ.injective
+      map_zero' := Affine.Point.mapAlong_zero _ _
+      map_add' := Affine.Point.mapAlong_add _ _ }
 
-theorem mapPointToC_some (K L : Type*) [Field K] [Algebra ℚ K] [Field L] [Algebra ℚ L]
-    [DecidableEq L] [Algebra K L] (φ : L →+* ℂ) {x y : L}
-    (hns : ((W⁄K)⁄L).toAffine.Nonsingular x y) :
+theorem mapPointToC_some (K L : Type*) [Field K] [Algebra ℚ K] [Field L] [DecidableEq L]
+    [Algebra K L] (φ : L →+* ℂ) {x y : L} (hns : ((W⁄K)⁄L).toAffine.Nonsingular x y) :
     ∃ hns' : (W⁄ℂ).toAffine.Nonsingular (φ x) (φ y),
       mapPointToC W K L φ (.some x y hns) = .some (φ x) (φ y) hns' := by
   let _ := Classical.decEq ℂ
   have h1 : mapPointToC W K L φ (.some x y hns) =
-      Affine.Point.map (W' := W.toAffine) (RingHom.toRatAlgHom φ)
-        (AddEquiv.cast (M := fun V : WeierstrassCurve L => V.toAffine.Point)
-          (baseChange_baseChange W K L) (.some x y hns)) := rfl
-  rw [h1, AddEquiv.cast_apply, Affine.Point.cast_some (baseChange_baseChange W K L),
-    Affine.Point.map_some]
+      AddEquiv.cast (M := fun V : WeierstrassCurve ℂ => V.toAffine.Point)
+        (map_baseChange_baseChange W K L φ)
+        (Affine.Point.mapAlong φ φ.injective (.some x y hns)) := rfl
+  rw [h1, Affine.Point.mapAlong_some, AddEquiv.cast_apply,
+    Affine.Point.cast_some (map_baseChange_baseChange W K L φ)]
   exact ⟨_, rfl⟩
 
-theorem mapPointToC_injective (K L : Type*) [Field K] [Algebra ℚ K] [Field L] [Algebra ℚ L]
-    [DecidableEq L] [Algebra K L] (φ : L →+* ℂ) : Function.Injective (mapPointToC W K L φ) := by
+theorem mapPointToC_injective (K L : Type*) [Field K] [Algebra ℚ K] [Field L] [DecidableEq L]
+    [Algebra K L] (φ : L →+* ℂ) : Function.Injective (mapPointToC W K L φ) := by
   let _ := Classical.decEq ℂ
-  exact (Affine.Point.map_injective (RingHom.toRatAlgHom φ)).comp (toW W K L).injective
+  exact (AddEquiv.cast (M := fun V : WeierstrassCurve ℂ => V.toAffine.Point)
+    (map_baseChange_baseChange W K L φ)).injective.comp
+    (Affine.Point.mapAlong_injective φ φ.injective)
 
 /-- Push a point of `(W⁄K).PointCoeff` to `W(ℂ)` along `ψ : Kˢ →+* ℂ`. -/
 def mapPointCoeffToC (K : Type*) [Field K] [Algebra ℚ K] (ψ : SeparableClosure K →+* ℂ) :
