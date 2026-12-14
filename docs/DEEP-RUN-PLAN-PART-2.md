@@ -64,7 +64,7 @@ Each is a pull request against `morley-smith-formal`; none is pushed without the
 
 - Done: 37 (both curves), 43, 53, 61 (sign `−1`: newform from the dual family, modularity, `L(E, 1) = 0` to odd order, orbital vanishing), 17, 19 (sign `+1`: modularity and `L(E, 1) > 0`). The general files `PrimeLevelNewform`, `ThetaParam`, `HondaParamGeneral`, `PrimeLevelCurve` (sign `−1`) and `NewformHalfDiff`, `GenusOneTheta`, `GenusOneHonda`, `GenusOnePositive` (genus one) reduce a further level to data.
 - Two versions of `frobeniusTrace_eq_of_param_gen` were written independently with the same statement; the one by change of variables is in the tree, the direct one is on branch `deep/lv17-19`.
-- Open after that: rank 1 and order of vanishing exactly 1 at 43, 53, 61 (a point of infinite order and a descent, or `L′(f, 1) ≠ 0` as for 37a1); rank 0 for 37b1 (3-isogeny descent), 17a1 and 19a1 (descent through the rational 4- and 3-torsion), which gives their rank clauses; further levels of sign `−1` with a one-dimensional anti-invariant space (67, 73, 79, 83, 89 are the next conductors with a curve of rank 1, to be checked against the family).
+- Open after that: rank 1 and order of vanishing exactly 1 at 43, 53, 61 (a point of infinite order and a descent, or `L′(f, 1) ≠ 0` as for 37a1); rank 0 for 37b1 (3-isogeny descent), 17a1 and 19a1 (descent through the rational 4- and 3-torsion), which gives their rank clauses; further levels of sign `−1` with a one-dimensional anti-invariant space (79, 83 and 89 are the next prime conductors with a curve of rank 1 in Cremona's tables, as recalled; to be checked there and against the family).
 
 ## 6. Docstrings to correct in Lean
 
