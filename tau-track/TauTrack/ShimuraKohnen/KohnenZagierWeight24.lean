@@ -630,6 +630,36 @@ theorem kohnenZagier_weight24 (h4 : AdjointFourierFour 6 (by norm_num)) {D : ℤ
     rw [add_comm]
     exact posPlus_eq_sum_two hne huniv W
 
+/-- **Kohnen's relation gives the lift.**  If the Kohnen form `g` of `f` satisfies
+`c_g(4D) + χ_D(2) 2¹¹ c_g(D) = a_f(2) c_g(D)`, then `Φ_D(g) = C_D c_g(D) f`: both sides have the
+same first two coefficients, and two coefficients decide in `S₂₄`. -/
+theorem shkLinPos_kohnenForm_of_relation {D : ℤ} (hD : Int.IsFundamentalDiscr D) (hDpos : 0 < D)
+    (f : Newform 1 ((2 * (2 * 6) : ℕ) : ℤ))
+    (hrel : (kohnenForm f).coeff (D.natAbs * 2 ^ 2) +
+        ((fundamentalDiscriminantChar D hD (2 : ZMod D.natAbs) : ℤ) : ℂ) * 2 ^ 11 *
+          (kohnenForm f).coeff D.natAbs =
+      a2 f * (kohnenForm f).coeff D.natAbs) :
+    shkLinPos hD hDpos (by norm_num) (even_two_mul 6) (kohnenForm f) =
+      (liftCDPos D.natAbs (2 * 6) * (kohnenForm f).coeff D.natAbs) • nf f := by
+  refine eq_of_coeff_one_two ?_ ?_
+  · have h := coeff_shkLinPos hD hDpos (lam := 2 * 6) (by norm_num) (even_two_mul 6)
+      (kohnenForm f) 1
+    rw [Nat.cast_one, liftCoeffPos_one] at h
+    rw [h, ← coeffₗ_apply, map_smul, coeffₗ_apply, coeff_one_newformBasis, smul_eq_mul, mul_one]
+  · have h : (qExpansion 1 (shkLinPos hD hDpos (lam := 2 * 6) (by norm_num) (even_two_mul 6)
+          (kohnenForm f))).coeff 2 = liftCoeffPos D hD (kohnenForm f) ((2 : ℕ) : ℤ) :=
+      coeff_shkLinPos hD hDpos (lam := 2 * 6) (by norm_num) (even_two_mul 6) (kohnenForm f) 2
+    have hda : (2 : ℕ).divisorsAntidiagonal = {(1, 2), (2, 1)} := by decide
+    have hpos : (0 : ℤ) < ((2 : ℕ) : ℤ) := by norm_num
+    rw [h, liftCoeffPos]
+    simp only [hpos, ↓reduceIte]
+    rw [show (((2 : ℕ) : ℤ)).toNat = 2 from rfl, hda, Finset.sum_pair (by decide),
+      ← coeffₗ_apply, map_smul, coeffₗ_apply, smul_eq_mul]
+    simp only [Nat.cast_one, map_one, Int.cast_one, one_pow, one_mul, mul_one, Nat.cast_ofNat]
+    have ha : (qExpansion 1 (nf f)).coeff 2 = a2 f := rfl
+    rw [ha]
+    linear_combination liftCDPos D.natAbs (2 * 6) * hrel
+
 /-- Kohnen's relation holds at `D = 1` by the construction of the Kohnen forms. -/
 theorem shkLinPos_one_kohnenForm (f : Newform 1 ((2 * (2 * 6) : ℕ) : ℤ)) :
     shkLinPos Int.isFundamentalDiscr_one zero_lt_one (by norm_num) (even_two_mul 6)
