@@ -96,4 +96,8 @@ for 19a1 and 17a1, and proves (h5).
 
 ## Report
 
-(Filled in by the implementer.)
+Field choice (from step 0, `scripts/numerics/heegner_base_19_17.py`): **`K = ℚ(√−2)` (`D = −8`, `Kneg2`)** for both curves:
+- **19a1**: `τ₁ = (−6 + √−2)/19`, `y_K = (−1 − √−2, −3 − 2√−2)`, `y_K + σ(y_K) = (5, −10) = T₁₉`; minus part maps to `P_m = (17/4, 19/8) = 2 · (9, 19)` on `M19 : Y² = X³ − 2X² − 36X + 118` (odd-prime index `1`, height sieve bound `|X| ≤ 138`).
+- **17a1**: `τ₁ = (−7 + √−2)/17`, `y_K = (−√−2, −1 − 2√−2)`, `y_K + σ(y_K) = (7, −21) = T₁₇`; minus part maps to `P_m = (−3, 85)` on `M17 : Y² = X³ − 44X + 7120` (index `1` modulo 2-torsion `(−20, 0)`, height sieve bound `|X| ≤ 5184`).
+
+(Full report to be completed upon finishing the Lean proof.)
