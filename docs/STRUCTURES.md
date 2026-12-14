@@ -8823,6 +8823,6 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Level 61 (`Theta61`, `Newform61`, `X0SixtyOne`, `Modularity61`, `GrossZagier/OrbitalBocherer61`): the same for `61a1 = [1, 0, 0, −2, 1]`.
   - Generator: `scripts/numerics/level53_61_lean.py`. No named inputs.
 - **Statement.** With 1.257, the anti-invariant vector of the dual family is a newform in Lean at each of 43, 53, 61, and its curve is parametrised by theta series of the same lattices. After the general files, a new prime level is data: Gram matrices, the combination `G`, the curve.
-- **Classical link.** Eichler's basis problem; Honda (1968); Mestre's method of graphs for the tables. The link made here: `G = x·F` lies in the span of the products `θ_iθ_j` of one row with integer coefficients at every level tried (37, 43, 53, 61, 389), although that span is a proper part of `M₄(Γ₀(N))`.
+- **Classical link.** Eichler's basis problem; Honda (1968); Mestre's method of graphs for the tables. The link made here: at 43, 53 and 61, `G = x·F` lies with integer coefficients in the span of the products `θ_iθ_j` of a single row of the family, although that span is a proper part of `M₄(Γ₀(N))` (9 of 12, 12 of 15, 12 of 17 dimensions).
 - **Could parallel.** Every prime level whose curve of sign `−1` has an anti-invariant vector of dimension one; composite squarefree level once Eichler orders are in the family (the paper's Question 4).
 - **Open.** Order of vanishing exactly 1 and the ranks at 43, 53, 61; why `x·F` lies in the theta-product span.
