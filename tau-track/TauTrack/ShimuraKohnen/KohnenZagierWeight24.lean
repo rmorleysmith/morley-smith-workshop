@@ -29,7 +29,10 @@ coefficient of the adjoint lift,
 `e(τ/4)`-coefficient of the `μ = 1` component (the latter is `bAdjPos j 1 f`, in Lean).
 
 It is the statement that Shintani's cycle integrals over the forms of discriminant `4` are the
-`T₂`-image of those of discriminant `1`.  From it:
+`T₂`-image of those of discriminant `1`.  It is proved for every `j` in `AdjointFourierFour.lean`
+(`AdjointFourierFour.adjointFourierFour`); the theorems below take it as an argument, and the
+versions without argument (`kohnenForm_orthogonal`, `kohnenZagier_weight24_at_one`,
+`L_weight24_central_value_pos`, `kohnenZagier_weight24_of_relation`) are stated there.  From it:
 
 * `plusInnerPos_kohnenForm_of_ne`: the two Kohnen forms are orthogonal.  The reproducing property
   at the two frequencies `1` and `4` gives two linear relations on the Gram matrix; with
