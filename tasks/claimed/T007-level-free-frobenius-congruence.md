@@ -1,5 +1,7 @@
 # T007: The Frobenius congruence (S3) of Heegner systems at every prime level
 
+Claimed: Antigravity, 14 Dec 2026, branch task/T005-T007-heegner-round2
+
 Base branch: `main` after pull request 21 is merged, otherwise `deep/2026-12-14-part2`.
 Folder for new files: `tau-track/TauTrack/HeegnerBridge/Congruence/`. Existing files that may change: none.
 Size estimate: 1 500–3 500 lines. Written: 14 Dec 2026.

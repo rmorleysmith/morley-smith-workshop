@@ -1,5 +1,7 @@
 # T005: The modular parametrisation of 19a1 (and 17a1) as a `ModularBridge`
 
+Claimed: Antigravity, 14 Dec 2026, branch task/T005-T007-heegner-round2
+
 Base branch: `main` after pull request 21 is merged, otherwise `deep/2026-12-14-part2`.
 Folder for new files: `tau-track/TauTrack/HeegnerBridge/Instances/`. Existing files that may change: none.
 Size estimate: 1 000–3 000 lines. Written: 14 Dec 2026.
