@@ -838,3 +838,67 @@ fractional ideals on `𝒪ˣ`-classes of optimal embeddings, `𝒪φ(𝔞) = �
    discriminants only) turns the class-pair sum into `genusTermTw`.
 6. **Boundary.** `y₋ = 0`: `Σ_{α,β} #{b : αb = bβ, nrd b = m} = |E|·24·R(m) = 576·(h/w)·R(m)`;
    `y₊ = 0` likewise with `R(m) = R(m/8)`; `m = 0`: `|E|² = (24h/w)²`.
+
+### 11.4 Status of Stage II in Lean (14 Dec 2026, branch `deep/tunnell-odd`)
+
+**Proved, no hypotheses.**
+
+* `fineBoundary` (`TunnellClassesHurwitzBoundary.lean`): `FineBoundary N` for every `N > 1`,
+  `N ≡ 1, 2 (mod 4)`, `D = −4N` fundamental. For fixed `β`, `α` is determined by `b`
+  (`sum_ncard_eq_interSet`); the intertwiners `b` of norm `m` are `u·g_𝔞` with `u ∈ 𝒪ˣ` and
+  `𝔞` running over the ideals of norm `m` (`interPair`, bijective), so the count is
+  `24·r_K(m)·|E(N)| = 576·c₀·r_K(m)`.
+* `genusCountS_of_fineInteriorS`, `tunnell_central_value_mod8_eq_1_of_fineInteriorS`,
+  `genusCountU_of_fineInteriorU`, `tunnell_central_value_even_of_fineInteriorU`
+  (`TunnellClassesHurwitzMain.lean`): Tunnell's formulas for the two classes from the interior
+  counts `FineInteriorS`/`FineInteriorU` alone.
+* Step 1 for a fixed pair (`TunnellClassesHurwitzHom.lean`): `exists_actsI`, `actsI_class_eq`
+  (the class `[a : c]` of `𝔦` with `[𝔦]φ_c = φ_a` exists and is unique), `exists_sigma`
+  (`y = gφ_c(σ)`, `σ𝔦` integral of norm `nrd y`), `ncard_homSet`:
+  `#{y ∈ 𝒪 : φ_a y = yφ_c, nrd y = k} = 2·ν([a : c], k)`.
+* The pair count (`TunnellClassesHurwitzPairs.lean`): `intertwinerPairCount N k₊ k₋ =
+  Σ_{a,c} #Hom⁺_{k₊}(a, c)·#Hom⁻_{k₋}(a, c)` with `Hom⁻(a, c) = Hom⁺(−a, c)`
+  (`mem_homSet_neg`), `intertwinerPairCount_eq` (`= Σ 4ν([a : c], k₊)ν([−a : c], k₋)`),
+  and the genus expansion `sum_classPairs_isSquare`:
+  `2^t·Σ_{XYW ∈ Cl²} ν(X, k₁)ν(Y, k₂) = Σ_S χ_S(W)·r_S(k₁)·r_S(k₂)`.
+* Step 3 (`TunnellClassesHurwitzClasses.lean`): `classOf_trans` (`[a : c] = [e : c]·[a : e]`),
+  `classOf_neg` (`[−a : −c] = [a : c]⁻¹`, from `φ_{−a} = φ_a ∘ σ` and `[𝔦̄] = [𝔦]⁻¹`),
+  `classOf_eq_classOf_iff` (equal classes ⟺ `𝒪ˣ`-conjugate embeddings),
+  `card_stabilizer_embV` (stabiliser `±1`), `card_orbit_embV` (orbits of size 12),
+  `card_fiber_classOf` and `sum_classOf`: `Σ_{a ∈ E(N)} f([a : c]) = 12·Σ_X f(X)`.
+* Assembly over the class group (`TunnellClassesHurwitzAssembly.lean`): `pairCount_eq_genus`:
+  for any base `c₀ ∈ E(N)` and `W = [−c₀ : c₀]`,
+  `Y(k₊, k₋) = 288·Σ_{S ⊆ P(D)} χ_S(W⁻¹)·r_S(k₊)·r_S(k₋)` (all prime discriminants of `D`),
+  from `[−a : c] = [−c : c][a : c]⁻¹`, `[−c : c] = W·[c : c₀]⁻²`, the two 12-to-one sums,
+  `sum_mul_self` (squaring is `|Cl[2]|`-to-one onto `Cl²`) and `2|Cl[2]| = 2^t`.
+
+**What remains between `pairCount_eq_genus` and `FineInteriorS/U`.**
+
+1. *Genus characters of `W`* (true, proof on paper): for odd `P | D`, `χ_P(W) = χ_P(−1)`.
+   Take `z ∈ ℤ³` with `z ⊥ c₀`, `z = c₀ × e_i` for a coordinate with `p ∤ c₀,i`. Then
+   `pureQ z ∈ Hom⁺(−c₀, c₀)` (pure orthogonal quaternions anticommute), so by `exists_sigma`
+   the class `W` contains an integral ideal of norm `|z|² = N − c₀,i² ≡ −c₀,i² (mod p)`, and
+   `genusChar_mk0_eq_chiD` gives `χ_P(W) = χ_P(−1)`. The even character is then fixed by
+   `prod_genusCharClassGroup_singleton_eq_one`.
+2. *Arithmetic* (true, finite identities of divisor sums): the involution `S ↦ P(D) \ S` fixes
+   each term (`r_{D₁,D₂} = r_{D₂,D₁}`, `χ_{S^c}(W) = χ_S(W)`), so the sum is twice the sum over
+   `S` of odd prime discriminants; for such `S`,
+   `r_{D₁, D/D₁}(4n₁) = r̃_{D₁,D₂}(n₁)`, `r_{D₁, D/D₁}(32n₂) = χ_{D₁}(2)·r̃_{D₁,D₂}(n₂)` (class S,
+   `r̃ = rGenusTw` with `w = χ₋₄`), and `r(8n₁) = χ_{D₁}(2) r̃(n₁)` (class U, `w = χ₋₈`). This
+   gives (Q1): `Y(cn₁, 32n₂) = 576·Σ_{S ⊆ odd} χ_{D₁}(−L)·r̃(n₁)·r̃(n₂)`. Then (Q3): for `p ∤ n₁`,
+   the terms of `S` and `S ∪ {P}` agree (`p ∤ n₁n₂` and `χ_P(n₁) = χ_P(−L n₂)` from
+   `n₁ + L n₂ = m·Do`), so the sum is `2^{|T'|}·genusTermTw L (n₁, n₂)`, `T'` the odd primes
+   of `Do` not dividing `n₁`.
+3. *Gluing* (Q2), the one step without a Lean proof or a complete written proof here:
+   `fineCount N (cn₁) (32n₂)·2^{|T'|} = Y(cn₁, 32n₂)`. At `2` the gluing is automatic; at an odd
+   `p | N` exactly one sign `ε` glues `(y₊, εy₋)` when `p ∤ n₁` and both glue when `p | n₁`
+   (Lemma P / P', §11.3 step 4(i), proved on paper). Equidistribution of the sign over the
+   pairs needs the sign-reversing map `Φ_p` of §11.3 step 4(ii); the per-pair glued counts are not
+   constant in `β` (`n = 17, m = 1`: 24 or 48), so the equidistribution is a statement about the
+   sum over `(α, β)`, not about one pair.
+
+**Numerics.** `scripts/numerics/tunnell_classes_hurwitz.py 60 --pairs` asserts (Z), (B), (I),
+(H), (T) as before and, for `n = 17, 33, 41, 57, 65, 105` (class S) and `m = 5, 13, 17, 21, 33`
+(class U): (Q2) the gluing count, (QC) `Y = 288·Σ_{S ⊆ P(D)} χ_S(W)r_S r_S` with
+`χ_P(W) = χ_P(−1)` at odd `P` (the Lean statement `pairCount_eq_genus` together with step 1),
+(Q1) and (Q3).
