@@ -1,6 +1,8 @@
 import TauTrack.Braiding.SiegelMetaplecticTower
 import TauTrack.GrossZagier.YoshidaGenusTwo
 import TauTrack.GrossZagier.BochererBridge
+import TauTrack.GrossZagier.OrbitalBocherer37
+import TauTrack.GrossZagier.TunnellCongruentNumber
 
 /-!
 # S87 Capstone: All-Genera Metaplectic Siegel `Φ`-Tower & Genus-2 Yoshida–Böcherer Unification
@@ -55,6 +57,8 @@ open TauTrack.GrossZagier.TunnellQuaternions (eta32FormGamma0)
 open TauTrack.GrossZagier.QuaternionBrandtSystem
 open TauTrack.GrossZagier.YoshidaGenusTwo
 open TauTrack.GrossZagier.BochererBridge
+open TauTrack.GrossZagier.TunnellCongruentNumber (yoshidaCusp32Coeff_eq_yoshidaCoeff32)
+open TauTrack.GrossZagier.OrbitalBocherer37 (yoshidaDiag37aCoeff_eq_yoshidaCoeff37a)
 open TauTrack.S52
 open TauTrack.S75.TwistFricke (chiD)
 
@@ -134,13 +138,8 @@ theorem yoshidaCusp11Coeff_eq_yoshidaCoeff11 (T : Matrix (Fin 2) (Fin 2) ℤ) :
   push_cast
   ring
 
-/-- Level `32`: analytic genus-2 Siegel Fourier coefficient equals `yoshidaCoeff32`. -/
-theorem yoshidaCusp32Coeff_eq_yoshidaCoeff32 (T : Matrix (Fin 2) (Fin 2) ℤ) :
-    yoshidaCusp32Coeff T = (yoshidaCoeff32 T : ℂ) := by
-  simp only [yoshidaCusp32Coeff, yoshidaCoeff32, quatLattice32_R1, quatLattice32_R2,
-    quatLattice32_I12, repNumber_fin2_eq_quatRep2]
-  push_cast
-  ring
+/- Level `32`: the bridge `yoshidaCusp32Coeff T = (yoshidaCoeff32 T : ℂ)` is
+`TunnellCongruentNumber.yoshidaCusp32Coeff_eq_yoshidaCoeff32`; it is not restated here. -/
 
 /-- Level `37` (`37b1`): analytic genus-2 Siegel Fourier coefficient equals `yoshidaCoeff37b`. -/
 theorem yoshidaCusp37bCoeff_eq_yoshidaCoeff37b (T : Matrix (Fin 2) (Fin 2) ℤ) :
@@ -150,13 +149,8 @@ theorem yoshidaCusp37bCoeff_eq_yoshidaCoeff37b (T : Matrix (Fin 2) (Fin 2) ℤ) 
   push_cast
   ring
 
-/-- Level `37` (`37a1`): analytic genus-2 Siegel Fourier coefficient equals `yoshidaCoeff37a`. -/
-theorem yoshidaDiag37aCoeff_eq_yoshidaCoeff37a (T : Matrix (Fin 2) (Fin 2) ℤ) :
-    yoshidaDiag37aCoeff T = (yoshidaCoeff37a T : ℂ) := by
-  simp only [yoshidaDiag37aCoeff, yoshidaCoeff37a, quatLattice37_C, quatLattice37_D,
-    repNumber_fin2_eq_quatRep2]
-  push_cast
-  ring
+/- Level `37` (`37a1`): the bridge `yoshidaDiag37aCoeff T = (yoshidaCoeff37a T : ℂ)` is
+`OrbitalBocherer37.yoshidaDiag37aCoeff_eq_yoshidaCoeff37a`; it is not restated here. -/
 
 /-! ## Pillar III: Unconditional Genus-2 Yoshida–Böcherer Master Theorems (`N = 11, 32, 37`) -/
 

@@ -24,7 +24,7 @@ flagship channels (`11a1`, `32a2` & Tunnell's `congruentCurve n` including uncon
      Saito–Kurokawa–Yoshida birth in `ker Φ` (**exact genus of birth `= 2`**), rational Brandt
      constant `c_N > 0`, unconditional `L(f, 1) ≠ 0`, and Böcherer's principal discriminant square
      identity `√|D| · L(f, 1) · L(f ⊗ χ_D, 1) = c_N · π² · ⟨f, f⟩ · a(T_red(D); Y)²`.
-     Proved **100% unconditionally** for `11a1` (`siegelMetaplecticBSD_11a1`, `c₁₁ = 2/5`), `32a2`
+     Proved for `11a1` (`siegelMetaplecticBSD_11a1`, `c₁₁ = 2/5`), `32a2`
      (`siegelMetaplecticBSD_32a2`, `c₃₂ = 1/2`), and `37b1` (`siegelMetaplecticBSD_37b1`,
      `c₃₇b = 4/3`, with twist non-vanishing across all 4 inert Heegner discriminants
      `D = -8, -19, -43, -163`).
@@ -33,7 +33,7 @@ flagship channels (`11a1`, `32a2` & Tunnell's `congruentCurve n` including uncon
      diagonal quaternary `(f, f)` Yoshida lift lowering under `Φ` to `f`, **universal all-`D`
      untwisted orbital Böcherer vanishing** (`∀ D < 0`, proved via the Klein-quadric `Λ²` signed
      permutation isometry `kleinIso37`), non-vanishing twisted class-character sums (`Cl(-15)`,
-     `Cl(-23)`), and `L(f, 1) = 0 ∧ L'(f, 1) > 0`. Proved **100% unconditionally** for `37a1`
+     `Cl(-23)`), and `L(f, 1) = 0 ∧ L'(f, 1) > 0`. Proved for `37a1`
      (`siegelMetaplecticBSD_37a1`) and paired with `siegelMetaplecticBSD_37b1` and Eichler's all-`D`
      embedding count `eichler_count_37_allD` in `siegelMetaplecticBSD_J0_37_split`.
 
@@ -45,10 +45,24 @@ flagship channels (`11a1`, `32a2` & Tunnell's `congruentCurve n` including uncon
    * **General Bridge Equivalence (`matchesTateBSD_iff_birchSwinnertonDyer_and_finite_sha`)**:
      proves for *every* elliptic curve `E/ℚ` and datum `d : SiegelMetaplecticBSDDatum E` that
      `d.MatchesTateBSD ↔ (E.BirchSwinnertonDyer ∧ Finite E.sha)`.
-   * **`SiegelMetaplecticTateEquivalenceConjecture : Prop`**: our formal conjecture that every
+   * **`SiegelMetaplecticTateEquivalenceConjecture : Prop`**: the statement that every
      elliptic curve `E/ℚ` admits a `SiegelMetaplecticBSDDatum E` matching Tate's BSD invariants,
-     together with `siegelMetaplecticTateEquivalence_implies_tauCetiBSD` and the full two-way
+     together with `siegelMetaplecticTateEquivalence_implies_tauCetiBSD` and the two-way
      equivalence under `SiegelMetaplecticBSDRealizationConjecture`.
+   * **Logical status.** `MatchesTateBSD` does not depend on the datum
+     (`matchesTateBSD_iff_of_datum`), and the bridge equivalence uses only the fields
+     `modularity`, `analyticOrderAt_eq` and `leadingCoeff_eq`; the field `towerWitness` is not
+     used by any theorem. So the equivalence conjecture is the realization statement together
+     with BSD and finiteness of `Ш`. The realization statement itself is weaker than the three
+     constructed instances suggest, because the packages do not yet force their content:
+     `yoshidaLift` and `diagLift` are arbitrary functions subject to the listed properties and
+     are not required to be combinations of theta series of quaternary lattices;
+     `AdmissibleDiscr` is a free predicate that need only contain one basepoint; the two ternary
+     matrices of the rank-one package are not tied to quaternion orders (and
+     `ternary_cancel_allGenera` already forces them to be isometric, since a rank-three lattice
+     is determined by its degree-three theta series); and for rank `≥ 2` the witness is the
+     equation `ord = r` alone. Tightening the packages so that the realization statement has
+     the intended strength is open work.
 
 3. **Proved Unconditional Tate-Bridge Theorems Across `11a1`, `32a2`/`288a1`/Tunnell, and `37a1`**:
    * **`11a1` (`curve11a2.baseChange ℚ`)**: unconditional `datum11a1`, rank match `0 = 0`,
@@ -59,8 +73,10 @@ flagship channels (`11a1`, `32a2` & Tunnell's `congruentCurve n` including uncon
      (via positivity of `eta32FormGamma0` on the imaginary axis), Fermat rank match `0 = 0`
      (`¬ IsCongruentNumber 1` & `analyticOrderAt_eq_finrank_E32Q`), unconditional rank-`0` /
      non-congruence / BSD rank clause for `congruentCurve 3` (`288a1`: `¬ IsCongruentNumber 3` &
-     `analyticOrderAt_eq_finrank_congruentCurve_three`), all-`m` twist modularity, Tunnell's full
-     equivalence `IsCongruentNumber n ↔ yoshidaCusp32Coeff (principalMatRed (-n)) = 0`, and
+     `analyticOrderAt_eq_finrank_congruentCurve_three`), all-`m` twist modularity, Tunnell's
+     equivalence `IsCongruentNumber n ↔ yoshidaCusp32Coeff (principalMatRed (-n)) = 0` under the
+     hypothesis `(congruentCurve n).BirchSwinnertonDyer` (the direction through `L(E_n, 1)` is
+     unconditional), and
      unconditional rank-`2` (`n = 219`, `IsCongruentNumber 219 ∧ L(E_{219}, 1) = 0`) witness.
    * **`37a1` (`curve37a1.baseChange ℚ`)**: unconditional `datum37a1`, rank match `1 = 1`,
      universal all-`D` orbital Böcherer vanishing ↔ `L(37a1, 1) = 0`, `L'(37a1, 1) > 0`,
@@ -195,7 +211,7 @@ noncomputable def siegelMetaplecticBSD_32a2 :
   mem_ker_siegelPhi := tendsto_yoshidaCusp32_pinch_zero
   born_at_genus2 := exists_yoshidaCusp32_genus2_ne_zero
   hasSum_genus2 hZ := by
-    simpa only [AllGeneraUnification.yoshidaCusp32Coeff_eq_yoshidaCoeff32] using
+    simpa only [TunnellCongruentNumber.yoshidaCusp32Coeff_eq_yoshidaCoeff32] using
       hasSum_yoshidaCusp32 hZ
   L_one_ne_zero := L_eta32_one_ne_zero
   exists_basepoint := by
@@ -336,7 +352,7 @@ noncomputable def siegelMetaplecticBSD_37a1 : RankOneSiegelMetaplecticBSD 37 cus
   diagCoeff := yoshidaCoeff37a
   lowers_to_f_at_genus1 := yoshidaDiag37a_genus1
   hasSum_genus2 hZ := by
-    simpa only [AllGeneraUnification.yoshidaDiag37aCoeff_eq_yoshidaCoeff37a] using
+    simpa only [OrbitalBocherer37.yoshidaDiag37aCoeff_eq_yoshidaCoeff37a] using
       hasSum_yoshidaDiag37a hZ
   untwisted_orbital_vanishing hD := orbitalBochererSum37a_eq_zero hD
   exists_twisted_orbital_nonvanishing := by
@@ -478,14 +494,16 @@ theorem eventuallyEq_L_at_one {F : ℂ → ℂ} {U : Set ℂ}
 
 /-- **The Siegel–Metaplectic ↔ Tate Bridge Predicate (`MatchesTateBSD`)**:
 asserts that our native automorphic datum `(r_aut, Q_aut)` coincides with Tate's scheme/Weierstrass
-BSD invariants `(rank E(ℚ), Finite Ш, E.bsdQuotient)`. -/
+BSD invariants `(rank E(ℚ), Finite Ш, E.bsdQuotient)`. The predicate reads only `r_aut` and
+`Q_aut`, which the fields `analyticOrderAt_eq` and `leadingCoeff_eq` determine from `E`. -/
 def MatchesTateBSD : Prop :=
   d.r_aut = Module.finrank ℤ E.toAffine.Point ∧
   ∃ (_ : Finite E.sha), d.Q_aut = E.bsdQuotient
 
 /-- **General Bridge Theorem**: for *any* elliptic curve `E/ℚ` and datum
 `d : SiegelMetaplecticBSDDatum E`, matching the automorphic datum `(r_aut, Q_aut)` to Tate's
-Weierstrass invariants is **equivalent** to `E.BirchSwinnertonDyer ∧ Finite E.sha`! -/
+Weierstrass invariants is equivalent to `E.BirchSwinnertonDyer ∧ Finite E.sha`. The proof uses the fields `modularity`,
+`analyticOrderAt_eq` and `leadingCoeff_eq` only. -/
 theorem matchesTateBSD_iff_birchSwinnertonDyer_and_finite_sha :
     d.MatchesTateBSD ↔ (E.BirchSwinnertonDyer ∧ Finite E.sha) := by
   constructor
@@ -520,19 +538,33 @@ theorem birchSwinnertonDyer_of_matchesTateBSD (hm : d.MatchesTateBSD) :
     E.BirchSwinnertonDyer :=
   (d.matchesTateBSD_iff_birchSwinnertonDyer_and_finite_sha.mp hm).1
 
+/-- **`MatchesTateBSD` does not depend on the datum.** Any two data on the same curve match
+Tate's invariants together or not at all, because each is equivalent to
+`E.BirchSwinnertonDyer ∧ Finite E.sha`. In particular the tower witness carried by a datum has
+no influence on `MatchesTateBSD`. -/
+theorem matchesTateBSD_iff_of_datum (d' : SiegelMetaplecticBSDDatum E) :
+    d.MatchesTateBSD ↔ d'.MatchesTateBSD :=
+  d.matchesTateBSD_iff_birchSwinnertonDyer_and_finite_sha.trans
+    d'.matchesTateBSD_iff_birchSwinnertonDyer_and_finite_sha.symm
+
 end SiegelMetaplecticBSDDatum
 
-/-- **Conjecture 1 (`SiegelMetaplecticBSDRealizationConjecture`)**:
-every elliptic curve `E/ℚ` is realized by a native `SiegelMetaplecticBSDDatum E` in our
-Cauchy–Dirichlet × Siegel–Metaplectic–Böcherer `Φ`-tower. -/
+/-- **Realization statement (`SiegelMetaplecticBSDRealizationConjecture`)**:
+every elliptic curve `E/ℚ` has a `SiegelMetaplecticBSDDatum E`. Field by field this asserts:
+modularity of `E` (a theorem of Wiles and Breuil–Conrad–Diamond–Taylor); that `L(f, s)` has
+finite order `r` at `s = 1` with positive real leading coefficient; and, for `r = 0` or `r = 1`,
+a rank-zero or rank-one package. For `r ≥ 2` the witness is the equation `ord = r` alone. See
+"Logical status" in the module header for the respects in which the packages are weaker than
+their three constructed instances. -/
 def SiegelMetaplecticBSDRealizationConjecture : Prop :=
   ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic], Nonempty (SiegelMetaplecticBSDDatum E)
 
-/-- **Conjecture 2 (`SiegelMetaplecticTateEquivalenceConjecture` — The Owner's Tate-Bridge
-Conjecture)**:
-for every elliptic curve `E/ℚ`, there exists a native `d : SiegelMetaplecticBSDDatum E` in our
-Siegel–Metaplectic–Böcherer `Φ`-tower whose automorphic rank and period-height invariant match
-Tate's scheme/Weierstrass BSD invariants (`d.MatchesTateBSD`). -/
+/-- **Tate-bridge statement (`SiegelMetaplecticTateEquivalenceConjecture`)**:
+for every elliptic curve `E/ℚ`, there exists a `d : SiegelMetaplecticBSDDatum E` whose automorphic
+rank and period-height invariant match Tate's scheme/Weierstrass BSD invariants
+(`d.MatchesTateBSD`). By `matchesTateBSD_iff_of_datum` and
+`matchesTateBSD_iff_birchSwinnertonDyer_and_finite_sha` this is the realization statement together
+with the Birch–Swinnerton-Dyer conjecture and finiteness of `Ш` for every `E`. -/
 def SiegelMetaplecticTateEquivalenceConjecture : Prop :=
   ∀ (E : WeierstrassCurve ℚ) [E.IsElliptic],
     ∃ d : SiegelMetaplecticBSDDatum E, d.MatchesTateBSD
@@ -551,7 +583,7 @@ theorem siegelMetaplecticTateEquivalence_implies_tauCetiBSD
 
 /-- **Two-Way Global Equivalence under `Φ`-Tower Realization**: once every `E/ℚ` admits a
 `SiegelMetaplecticBSDDatum E`, our `SiegelMetaplecticTateEquivalenceConjecture` is **logically
-equivalent** to Tate's `BirchSwinnertonDyerConjecture` + finiteness of `Ш(E/ℚ)`! -/
+equivalent** to Tate's `BirchSwinnertonDyerConjecture` + finiteness of `Ш(E/ℚ)`. -/
 theorem siegelMetaplecticTateEquivalence_iff_of_realization
     (hreal : SiegelMetaplecticBSDRealizationConjecture) :
     SiegelMetaplecticTateEquivalenceConjecture ↔
@@ -803,7 +835,7 @@ theorem tateBridge_32a2_and_tunnell :
     ⟨isCongruentNumber_219, finrank_point_congruentCurve_219_ne_zero,
       fun hF h₁ ↦ L_congruentCurve_219_one_eq_zero hF h₁⟩,
     datum32a2.matchesTateBSD_iff_birchSwinnertonDyer_and_finite_sha⟩
-  rw [AllGeneraUnification.yoshidaCusp32Coeff_eq_yoshidaCoeff32, Rat.cast_eq_zero]
+  rw [TunnellCongruentNumber.yoshidaCusp32Coeff_eq_yoshidaCoeff32, Rat.cast_eq_zero]
   exact (tunnell_congruent_number_iff hn_sq hn8 hBSD).2
 
 /-! ### 3.3 Channel 3: Conductor `37` (`37a1` / `curve37a1.baseChange ℚ`) -/
