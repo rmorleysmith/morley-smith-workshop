@@ -9074,3 +9074,37 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Statement.** For 19a1 and 17a1, the Heegner points on the ring class fields of ℚ(√−31) and ℚ(√−47) satisfy every axiom of a Kolyvagin system (norm relations, Frobenius congruence, Fricke action, Eichler–Shimura), with nothing assumed.
 - **Classical link.** Kronecker's congruence for the modular polynomial and the Eichler–Shimura relation (recalled); Gross, *Kolyvagin's work on modular elliptic curves* §3 (recalled). The link made here: the Frobenius congruence is proved once for every prime level from a bridge whose coordinates have bounded denominators, so each new curve costs only its bridge, its Fricke relation and its traces; for the genus-one levels these come from a Gram isometry of two quaternary forms.
 - **Open.** Kolyvagin's bound for 19a1 and 17a1 (large image, the unramified argument and `y_K ∉ pE(K)`, as in `Index11/ShaAllPrimes`), then `StrongBSD` through 1.278; bridges at levels where `X₀(N)` has genus above one.
+
+### 1.280 Strong BSD for 11a3, and weak and strong BSD along isogenies over ℚ
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only; no named inputs; from the link-up scan `docs/LINKUPS-2026-12-14.md`), `TauTrack/Linkups/Isogeny11.lean`, `BSD11a3.lean`:
+  - **`weakBSD_iff_of_isogeny`**: for an isogeny `E₁ → E₂` over ℚ, formal-conjectures' `WeakBSD` holds for `E₁` if and only if it holds for `E₂` (equal `L`-functions, equal ranks).
+  - **`strongBSD_iff_of_isogeny`**: the same for `StrongBSD`, given that `L(E₂, s)` is entire and the two BSD quotients agree. The second input is Cassels' theorem, true and discharged below for 11a3.
+  - `sha_eq_bot_of_card_selmerGroup_eq_index`: over a number field, `Ш(E₁) = 0` follows from `#Sel_φ(E₁) = [E₂(K) : φE₁(K)]` and `Ш(E₂) = 0`. With it, **`sha_curve11a3_eq_bot`**, `tateShafarevich_curve11a3_eq_bot` and `weakBSD_curve11a3`.
+  - `tamagawaProduct_curve11a3 = 1`, `isGlobalMinimal_curve11a3`.
+  - The real place: `range_pointMapHom_phi11Real_eq_top` (the 2-division polynomial of 11a1 has one real root, so the 5-isogeny is onto on real points), `natCard_ker_phi11Real = 5`, **`minimalRealPeriod_curve11a3`**: `Ω(11a3) = 5·Ω(11a1)`.
+  - `bsdQuotient_curve11a3` (equal to that of 11a1), **`birchSwinnertonDyer_curve11a3`** (TauCeti's form), **`strongBSD_curve11a3`** (formal-conjectures' form).
+  - Labels: the corpus and TauCeti use LMFDB labels, so `curve11a2` is Cremona's 11a1 and `curve11a3` is Cremona's 11a3, `y² + y = x³ − x²`, the curve `X₁(11)`.
+- **Statement.** The Birch–Swinnerton-Dyer conjecture holds for 11a3 with no hypotheses, in both TauCeti's and formal-conjectures' strong form. Weak BSD is an isogeny invariant over ℚ. Strong BSD is one as well, given Cassels' equality of BSD quotients.
+- **Classical link.** Cassels, *Arithmetic on curves of genus 1* VIII (1965); Tate (1966): isogeny invariance of BSD (recalled); Vélu (1971) for the isogeny. The link made here: with 1.278, each new strong BSD result transfers along its isogeny class once the periods and the Tamagawa numbers are compared, and the real period is compared through the kernel and image of the isogeny on real points.
+- **Open.** Cremona's 11a2 (LMFDB 11.a1), which needs the other 5-isogeny; the isogeny classes of 19a1 and 17a1 once round 3 gives their strong BSD.
+
+### 1.281 Gross's constant is a Petersson norm: Gross's formula at every discriminant, Böcherer's identity in period form, one shape at 11, 37 and 32
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only; no named inputs), `TauTrack/Linkups/GrossPeriods.lean`, `BochererPeriods.lean`, `CentralValues.lean`:
+  - `L_eq_of_coe_eq`, `L_twistForm_chiD_eq`: the Birch–Manin twist and the twist of the Rankin–Selberg files have the same `L`-function.
+  - **`two_pi_mul_peterssonInner_cusp37b`**: `2π⟨f_b, f_b⟩ = 3·L(f_b, 1)·Ω_b`; **`kappa_eq_peterssonInner`**: `κ = i·(4π²/3)·⟨f_b, f_b⟩`, the constant of 1.224.
+  - **`gross_formula_37b_of_isFundamentalDiscr`**: the modular-symbol formula of 1.224, previously checked at the 23 discriminants of the table, at every fundamental `D < 0` inert at 37.
+  - `sqrt_mul_L_twist_cusp37b`: `√|D|·L(f_b ⊗ χ_D, 1) = 2π·Ω_b·m(D)²`; `two_pi_mul_peterssonInner_eta11` and `sqrt_mul_L_twist_eta11`: `√|D|·L(f₁₁ ⊗ χ_D, 1) = π·Re w·m₁₁(D)²` for every fundamental `D < 0` inert at 11.
+  - **`bocherer_yoshidaCusp11Form`**, **`bocherer_yoshidaCusp37bForm`**: each Yoshida lift (1.248, 1.272) is a non-zero Siegel cusp form of degree 2, and `√|D|·L(f ⊗ χ_D, 1)` is a period times the square of its Fourier coefficient at `T_D`.
+  - `HasCentralValueFormula` and **`centralValueFormulas_three_levels`**: one predicate, with instances for 11a1, 37b1 and 32a2 (Tunnell's formula, 1.262).
+- **Statement.** The definite form (1.244) and the modular-symbol form (1.224) of Gross's formula are one statement, valid at every admissible discriminant. At levels 11, 37 and 32 each twisted central value times `√|D|` is a period of the newform times the square of an integer: Gross's `m(D)`, a Fourier coefficient of the Yoshida lift, or Tunnell's `a(n)`.
+- **Classical link.** Gross, *Heights and the special values of L-series* (1987) Prop. 11.2; Waldspurger (1981); Böcherer and Schulze-Pillot (1991); Tunnell (1983); the Riemann bilinear relation and Birch–Manin (recalled). The link made here: one comparison at `D = −8` (`m = 2`) identifies Gross's constant with the Petersson norm, which puts 1.224, 1.244, the Yoshida lifts and Tunnell's formula in one normalisation.
+- **Open.** The comparison of `π·Re w` and `Ω_b` with TauCeti's minimal periods; Böcherer's identity at level 32.
+
+### 1.282 Heegner systems of 19a1 and 17a1 over every Heegner field with `|D| > 4N²`
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only), `TauTrack/Linkups/HeegnerLargeDiscr.lean`: `discr_ne_of_lt`, **`ringClassHeegnerPoints19_of_lt`**, **`ringClassHeegnerPoints17_of_lt`**.
+- **Statement.** For every imaginary quadratic `K` in which `N = 19` (resp. 17) splits and `|disc K| > 4N²` (1444, resp. 1156), the Kolyvagin input `RingClassHeegnerPoints` exists. The non-degeneracy input of 1.279 and `D ≠ −3, −4` are discharged by `cls_ne_cls'_of_lt` (1.276).
+- **Classical link.** Gross, *Kolyvagin's work on modular elliptic curves* (1991) §3 (recalled).
+- **Open.** `y_K ∉ pE(K)` over such fields (class number at least 2); the class-number-one route is task T008.
