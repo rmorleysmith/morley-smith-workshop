@@ -549,6 +549,30 @@ and $G_D = h^{\mathsf T}\bigl(37\,G_C^{-1}\bigr)h$ (\lean{gramD_eq_dual_gramC}),
 The map $\star$ has determinant $-1$ and preserves $\pf$. A map $\pm\Lambda^2h$ with $h\in\GL_4(\Z)$ multiplies $\pf$ by $\det h$ and has determinant $(\det h)^3$; if it preserves $\pf$ its determinant is $1$. So neither $\star$ nor $\kappa$ is induced by an automorphism of $\Z^4$: they lie in the component of the orthogonal group of the Pl\"ucker form that exchanges the two families of planes on the Klein quadric. This is how $S_{G_C}(D) = S_{G_D}(D)$ can hold for all $D$ although $G_C$ and $G_D$ are not isometric and the individual terms differ.
 \end{remark}
 
+\paragraph{Prime level.}
+The relation between $G_C$ and $G_D$ is one case of a relation among all the lattices of a maximal order of prime level. Let $p$ be a prime, $B$ the quaternion algebra over $\Q$ ramified at $p$ and $\infty$, $\mathcal{O}$ a maximal order, and $I_1,\dots,I_h$ representatives of the classes of left ideals of $\mathcal{O}$, with right orders $\mathcal{O}_j$ and $w_j = \#\mathcal{O}_j^\times/2$. For each pair put $L_{ij} = I_i^{-1}I_j$, with the quadratic form $\nrd(x)/\nrd(L_{ij})$ and Gram matrix $G_{ij}$ for the bilinear form $\tr(x\bar y)/\nrd(L_{ij})$; it is even of determinant $p^2$, and $p\,G_{ij}^{-1}$ is even. Let $\mathfrak{P}_j$ be the two-sided prime ideal of $\mathcal{O}_j$ over $p$. Then $I_j\mathfrak{P}_j$ is a left ideal of $\mathcal{O}$, and $j\mapsto\omega(j)$, the class of $I_j\mathfrak{P}_j$, is a permutation of the classes with $\omega^2 = 1$ and $w_{\omega(j)} = w_j$.
+
+\begin{proposition}[duality along the classes]\label{prop:prime}
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2em]
+\item For all $i,j$ the rescaled dual $G_{ij}^\sharp = p\,G_{ij}^{-1}$ is the Gram matrix of $L_{i\,\omega(j)}$ in a suitable basis.
+\item $S_{G_{ij}}(D) = S_{G_{i\,\omega(j)}}(D)$ for all $i,j$ and every $D<0$.
+\item Let $e\in\Q^h$ with $e_{\omega(j)} = -e_j$ for all $j$. Then for every $a\in\Q^h$ and every $D<0$
+\[
+  \sum_{i,j}\frac{a_i\,e_j}{w_i\,w_j}\,S_{G_{ij}}(D) \;=\; 0 ,
+\]
+and already each inner sum over $j$ vanishes.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+(a) Let $L$ be a lattice in $B$ whose right order $\mathcal{O}'$ is maximal, with two-sided prime $\mathfrak{P}'$ over $p$. The dual of $\mathcal{O}'$ for the form $\tr(xy)$ is $\mathfrak{P}'^{-1}$. For $x\in B$, $\tr(xL)\subset\Z$ holds if and only if $\tr(x\ell o)\in\Z$ for all $\ell\in L$, $o\in\mathcal{O}'$, that is $xL\subset\mathfrak{P}'^{-1}$, that is $x\in\mathfrak{P}'^{-1}L^{-1}$. Conjugation fixes $\mathfrak{P}'$ and carries $L^{-1}$ to $L/\nrd(L)$, so the dual of $L$ for $\tr(x\bar y)$ is $L\,\mathfrak{P}'^{-1}/\nrd(L) = L\,\mathfrak{P}'/(p\,\nrd(L))$, using $\mathfrak{P}'^2 = p\,\mathcal{O}'$. Hence the dual of $L$ for $\tr(x\bar y)/\nrd(L)$ is $p^{-1}L\mathfrak{P}'$, and $p$ times that form on it is the form $\tr(y\bar y')/(p\,\nrd(L))$ on $L\mathfrak{P}'$; here $p\,\nrd(L) = \nrd(L\mathfrak{P}')$. For $L = L_{ij}$ the right order is $\mathcal{O}_j$ and $L\mathfrak{P}_j = I_i^{-1}(I_j\mathfrak{P}_j) = L_{i\,\omega(j)}\beta$ with $\beta\in B^\times$, and right multiplication by $\beta$ is an isometry for the normalised forms.
+(b) follows from (a) and Proposition~\ref{prop:duality}, since $S_G$ depends only on the class of $G$.
+(c) In $\sum_j e_j w_j^{-1}S_{G_{ij}}(D)$ replace $j$ by $\omega(j)$: by (b) and the invariance of the $w_j$ the sum is equal to its negative.
+\end{proof}
+
+The ideal $\mathfrak{P}$ is the only ideal of norm $p$, so the matrix of $\omega$ is the Brandt matrix $B(p)$. It commutes with all $B(m)$, and on the eigenvector $e_f$ attached to a newform $f$ of level $p$ and weight $2$ it acts by $a_p(f)$; for prime level $a_p(f)$ is the negative of the Atkin--Lehner eigenvalue, which is the sign of the functional equation of $L(f,s)$~\cite{Gross,Pizer80}. So (c) applies to $e = e_f$ exactly when that sign is $-1$: the class-weighted sums of the theta series attached to a pair $(a,e_f)$ vanish for every $D<0$ and every $a$. For these lifts the vanishing also follows from the theorem of Böcherer and Schulze-Pillot~\cite{BSP} together with $L(f,1) = 0$; here it follows from Jacobi's theorem on complementary minors, with no $L$-function.
+
+In Lean, (b) and (c) are \lean{DualFamily.orbitalSum_eq}, \lean{DualFamily.sum_eq_zero} and \lean{DualFamily.sum_sum_eq_zero} (file \nolinkurl{GrossZagier/PrimeLevelDuality/Basic.lean} of the workshop), for any family of Gram matrices with a permutation $\omega$ and changes of basis satisfying (a). Statement (a) is checked in Lean, with explicit bases, at the levels $37$, $43$, $53$ and $61$ (\lean{fam37}, \lean{fam43}, \lean{fam53}, \lean{fam61}), and in exact arithmetic by \nolinkurl{scripts/numerics/quaternion_dual.py} at $p = 11, 17, 19, 37, 43, 53, 61$. At $p = 11, 17, 19$ the permutation $\omega$ is the identity. At $p = 37, 43, 53, 61$ it exchanges one pair of classes, and the vector $e$ supported on that pair with values $1,-1$ is an eigenvector of $B(2)$ with eigenvalue $-2,-2,-1,-1$: these are $a_2$ of \texttt{37a1}, \texttt{43a1}, \texttt{53a1}, \texttt{61a1}, the curves of rank $1$ at these levels.
+
 \section{What Böcherer's conjecture predicts}\label{sec:bocherer}
 
 For a Siegel cusp form $F$ of degree $2$ with Fourier coefficients $a_F(T)$, Böcherer~\cite{Bocherer} considered the sums $B_F(D) = \sum_T a_F(T)/\varepsilon(T)$ over the classes of binary forms of a fundamental discriminant $D<0$ and conjectured that $|B_F(D)|^2$ is, up to a constant depending only on $F$, the central value of the spin $L$-function of $F$ twisted by $\chi_D$, times a power of $|D|$. For lifts from definite quaternion algebras, in the sense of Yoshida~\cite{Yoshida}, the spin $L$-function is a product of two $L$-functions of weight $2$, and the statement is known; see~\cite{BSP,Liu}. For full level it is a theorem of Furusawa and Morimoto~\cite{FM}, in the explicit form of~\cite{DPSS}.
@@ -560,7 +584,7 @@ In Yoshida's construction $\Upsilon_{32}$ is twice the lift of the pair formed b
 
 \paragraph{Level 37.}
 The function $\tfrac12(\Theta_{G_C}-\Theta_{G_D})$ is, up to a constant, a lift of a pair whose second member is the eigenvector $v = (0,1,-1)$ attached to \texttt{37a1}, for which $L(\texttt{37a1},1) = 0$. Its Böcherer sums factor through the period $P_D(v)$ of Gross, whose square is proportional to $L(\texttt{37a1},1)\,L(\texttt{37a1}\otimes\chi_D,1) = 0$. The vanishing of Theorem~\ref{thm:level37}(a) for every $D$ is therefore what the conjecture predicts.
-Proposition~\ref{prop:duality} gives the reason in elementary terms. Passing to the rescaled dual is the action of the Atkin--Lehner involution at $37$ on the lattices; it exchanges $G_C$ and $G_D$ and leaves the sums $S_G(D)$ unchanged, so a combination on which it acts by $-1$ has vanishing sums. On the quaternion side the involution acts on $v$ by $-1$, which is the statement that the sign of the functional equation of \texttt{37a1} is $-1$.
+Propositions~\ref{prop:duality} and~\ref{prop:prime} give the reason in elementary terms. Passing to the rescaled dual is the action of the Atkin--Lehner involution at $37$ on the lattices; it exchanges $G_C$ and $G_D$ and leaves the sums $S_G(D)$ unchanged, so a combination on which it acts by $-1$ has vanishing sums. On the quaternion side the involution acts on $v$ by $-1$, which is the statement that the sign of the functional equation of \texttt{37a1} is $-1$. By Proposition~\ref{prop:prime} the same holds at every prime level for every newform of sign $-1$.
 The non-zero twisted sums at $D = -15$ and $D = -23$ show that $a_{37}$ itself is not zero on these classes; only the sums against the trivial class character vanish.
 
 \section{Numerical checks}\label{sec:numerics}
@@ -611,7 +635,7 @@ By Proposition~\ref{prop:duality}, the vanishing of the sums $S_{G_C}(D)-S_{G_D}
 \end{question}
 
 \begin{question}\label{q:lean}
-At level $32$ each lattice is its own rescaled dual and $L(f_{32},1)\ne0$; at level $37$ the dual exchanges $G_C$ and $G_D$ and $L(\texttt{37a1},1) = 0$. For a genus of quaternary lattices of determinant $N^2$, the rescaled dual permutes the classes. Is the sign with which this permutation acts on an eigenvector of the Brandt operators always the sign of the functional equation of the corresponding newform, and does Proposition~\ref{prop:duality} then give the vanishing of the class-weighted sums for every newform of sign $-1$ and prime level?
+Proposition~\ref{prop:prime} treats maximal orders of prime level: the rescaled dual permutes the classes as the Brandt matrix $B(p)$ does, and the class-weighted sums vanish for every newform of sign $-1$. At level $32$ the orders $R_1$, $R_2$ are not maximal, each lattice is its own rescaled dual, and $L(f_{32},1)\ne0$. For an Eichler order of squarefree level $N$ there is one involution for each prime $p\mid N$, and the rescaled dual is their product. Does the product act on the eigenvector of a newform by the sign of its functional equation, and what replaces the proposition for orders that are not hereditary, such as those of level $32$?
 \end{question}
 
 \section*{Status of the statements}
@@ -641,6 +665,14 @@ Theorem~\ref{thm:level37}: vanishing of the class-weighted sums for every $D<0$;
 Lemmas~\ref{lem:phi}, \ref{lem:units}, \ref{lem:plucker}, Proposition~\ref{prop:orbits}, Corollary~\ref{cor:iso} & \gradeLean, \gradeProved\\
 \addlinespace[2pt]
 Proposition~\ref{prop:duality}: $S_G = S_{G^\sharp}$; $G_D$ is the rescaled dual of $G_C$; $\kappa = -(\Lambda^2h)^{-1}\circ\star$ & \gradeLean, \gradeComputed\\
+\addlinespace[2pt]
+Proposition~\ref{prop:prime}: (a) for every prime & \gradeProved\\
+\addlinespace[2pt]
+Proposition~\ref{prop:prime}: (b), (c) for a family satisfying (a); (a) at $p = 37, 43, 53, 61$ & \gradeLean\\
+\addlinespace[2pt]
+Proposition~\ref{prop:prime}: (a) at $p = 11, 17, 19$; the eigenvalues of $B(2)$ & \gradeComputed\\
+\addlinespace[2pt]
+The matrix of $\omega$ is $B(p)$ and acts on $e_f$ by the sign of the functional equation & \gradeClassical\\
 \addlinespace[2pt]
 The identification with Yoshida lifts and the reading of Section~\ref{sec:bocherer} & \gradeClassical\\
 \addlinespace[2pt]

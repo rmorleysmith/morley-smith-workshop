@@ -101,8 +101,12 @@ asserted in Lean except where a theorem name is given.
   `Coeffs389` (coefficients `q⁰, …, q⁶⁵⁰`) implies the identity `Rel389` in `ℤ⟦q⟧`.
 * `Traces389Honda.lean`: **`Rel389 → Traces389 newform389`** through
   `HondaParam.frobeniusTrace_eq_of_param`; `X0ThreeEightyNineCurve.lean` then gives
-  `Coeffs389 →` modularity of 389a1 and the rank clause of BSD for it. What remains is the
-  computation of §5: a finite kernel check.
+  `Coeffs389 →` modularity of 389a1 and the rank clause of BSD for it.
+* `Coeffs389/Proof.lean` (14 Dec 2026): **`coeffs389 : Coeffs389`**, the finite kernel check, by
+  a route cheaper than the one costed in §5: the shells from one packed histogram per lattice
+  (`KroneckerCert.boxPow`, about 30 s and 11 GB each), the identity from one evaluation at
+  `B = 2¹⁸⁷` modulo `B⁶⁵¹` with an `ℓ¹` bound (`KroneckerCert.Cert`, a few seconds). Modularity of
+  389a1 and the rank clause now hold without hypotheses.
 
 ## Search record (8 Dec 2026)
 
