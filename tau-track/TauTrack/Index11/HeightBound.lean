@@ -384,6 +384,14 @@ theorem exists_two_nsmul_some_of_Y_ne {x y : F} (h : E.Nonsingular x y) (hy : y 
   obtain ⟨h₂, e⟩ := aux _ _ _ hx (nonsingular_add h h fun hxy ↦ hy hxy.right)
   exact ⟨_, h₂, e⟩
 
+/-- The same with the `x`-coordinate of the double named. -/
+theorem exists_two_nsmul_some_of_eq {x y x' : F} (h : E.Nonsingular x y) (hy : y ≠ E.negY x y)
+    (hx : (x ^ 4 - E.b₄ * x ^ 2 - 2 * E.b₆ * x - E.b₈) /
+      (4 * x ^ 3 + E.b₂ * x ^ 2 + 2 * E.b₄ * x + E.b₆) = x') :
+    ∃ (y' : F) (h' : E.Nonsingular x' y'), 2 • Point.some x y h = Point.some x' y' h' := by
+  subst hx
+  exact exists_two_nsmul_some_of_Y_ne h hy
+
 /-- If `2P = (x', y')` for `P = (x, y)`, then `x' = φ(x) / ψ₂²(x)`. -/
 theorem xCoord_two_nsmul_some {x y x' y' : F} (h : E.Nonsingular x y) (h' : E.Nonsingular x' y')
     (h2 : 2 • Point.some x y h = Point.some x' y' h') :
