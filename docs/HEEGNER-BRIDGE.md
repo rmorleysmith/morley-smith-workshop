@@ -1,6 +1,6 @@
 # The Heegner bridge: Heegner points on X₀(N) without the level
 
-Lean folder: `tau-track/TauTrack/HeegnerBridge/` (nine files, branch `deep/heegner-bridge`). Date of all searches recorded below: 14 December 2026.
+Lean folder: `tau-track/TauTrack/HeegnerBridge/` (twelve files, branch `deep/heegner-bridge`). Date of all searches recorded below: 14 December 2026.
 
 The target is `TauTrack.Kolyvagin.RingClassHeegnerPoints` (`Kolyvagin/Main.lean`), the system of
 Heegner points over the ring class tower with conditions (S1)–(S5), which
@@ -46,6 +46,10 @@ functions (j(τ), j(Nτ)) and the modular polynomials at singular moduli.
 | (S1) and the Galois action | `ModularBridge.equation_heegner`, `ModularBridge.artin_smul_point` | the above |
 | (S2) in W(ℂ) | `ModularBridge.sum_pointC_fibre` | the above and the Hecke relation of the parametrisation |
 | w_N on Heegner points | `isHeegnerPoint_fricke` | `j_comp_fricke`, `jN_comp_fricke`, [𝔫][𝔫'] = 1 |
+| F(−τ̄) = conj F(τ) on 𝓕_N(ℚ) | `IsGamma0Fn.apply_J_smul` | TauCeti `hasSum_laurentQExpansion`; identity theorem on ℍ |
+| conj j(c) = j(u) ⟹ conj j(ac) = j(a⁻¹u) | `conj_jPic_mul` | `res_conjGal_ringClassFieldOf` (dihedral relation), `ringClassArtinEquiv_jRCF` |
+| complex conjugation on Heegner points | `isHeegnerPoint_J_smul` | the two rows above |
+| (S4) | `conj_systemPoint` | `mapPointCoeffToC_conjPoint`, `ModularBridge.FrickeRelation` |
 
 ### Status against `RingClassHeegnerPoints` (details in §8 and §9)
 
@@ -54,11 +58,11 @@ functions (j(τ), j(Nτ)) and the modular polynomials at singular moduli.
 | `y` (S1) | `systemPoint`, level-free |
 | `trace` (S2) | `trace_systemPoint`, level-free, from the Hecke relation `hHecke` |
 | `trace_y_empty` (S5) | `exists_yK`, `heegnerYK`, level-free |
-| `frob_cong` (S3) | argument `hfrob` of `ringClassHeegnerPointsOf` |
-| `τ₀`, `σ'`, `t`, `conj_y` (S4) | arguments of `ringClassHeegnerPointsOf` |
+| `frob_cong` (S3) | argument `hfrob` of `ringClassHeegnerPointsOfFricke` (task T007) |
+| `τ₀`, `τ₀_not_mem`, `σ'`, `t`, `isOfFinAddOrder_t`, `conj_y` (S4) | `complexConj`, `conjSigma`, `conjTorsion`, `conj_systemPoint` (§12), from the Fricke relation `ModularBridge.FrickeRelation` |
 
-Also open: an instance of `ModularBridge` at a concrete level (task T005 for 19 and 17), and the
-degenerate conductors, f with [𝔫] = [𝔫'] in Pic(O_f).
+Also open: an instance of `ModularBridge` at a concrete level (task T005 for 19 and 17), with its
+Fricke relation, and the degenerate conductors, f with [𝔫] = [𝔫'] in Pic(O_f).
 
 ## 1. The idea
 
@@ -422,7 +426,8 @@ combined with a_ℓ(f) = ℓ + 1 − #W(𝔽_ℓ).
 
 ## 9. The remaining conditions
 
-**(S4), a route without lattices.** The field `conj_y` leaves σ'_s free, so only the following
+**(S4), a route without lattices.** (Carried out in §12; the root count of step (b) turned out to
+be unnecessary: the dihedral relation alone identifies the class.) The field `conj_y` leaves σ'_s free, so only the following
 is needed. (a) j(−τ̄) = conj j(τ) and the same for j_N, hence conj F(τ) = F(−τ̄) for F ∈ 𝓕_N(ℚ)
 at points where D(j(τ)) ≠ 0, by `RatExpr.eq_value`. (b) The Hilbert class polynomial and Φ_N are
 rational, so for a Heegner point τ of the trivial class, j(−τ̄) = j(u) and j_N(−τ̄) = j(u') with
@@ -479,6 +484,9 @@ was edited):
 | `primitiveReps_eq_image_orbitMat`, `card_primitiveReps` | `primitiveReps_prime_eq`, `card_primitiveReps_prime` of `Level11Kronecker.lean`; here by counting roots of Φ_N instead of a classification of matrices |
 | `mem_integralIdealsPrimeTo_of_absNorm` | `N11_mem_primeTo` of `Level11HeegnerSystem.lean` (11 → N, generator → ideal of norm N) |
 | `mapPointToC`, `mapPointToC_some`, `mapPointToC_injective`, `mapPointCoeffToC`, `mapPointCoeffToC_injective`, `mapPointCoeffToC_incl` | same names in `Level11HeegnerSystem.lean` §2 (`curve11a2` over ℤ → any W over ℚ; `Affine.Point.map` → `mapAlong`) |
+| `exists_preimage_conj`, `complexConjOf`, `exists_embQ_comp_sigma0`, `embQ`, `embK`, `embK_algebraMap`, `complexConjQ`, `embQ_complexConjQ`, `not_mem_fixingSubgroup_of_isComplexConj` | `exists_preimage_conj_embQ`, `embQ`, `embK`, `complexConjQ`, `complexConjQ_not_mem_fixingSubgroup` of `Level11HeegnerSystem.lean` §2 (`embQ`-specific → any embedding of ℚˢ; complex conjugation stated for any ψ : Kˢ → ℂ via `IsComplexConj`) |
+| `mapPointCoeffToC_conjPoint` | `mapPointCoeffToC_conjPoint` of `Level11HeegnerSystem.lean` §2 (`curve11a2` → any W; conjugation as `conjPointC`) |
+| `conjGal_apply` | `conjGal_apply_eq` of `Kolyvagin/RingClassDihedral.lean` (private there) |
 | `sum_pow_smul_point`, `trace_systemPoint` | `sum_pow_smul_yHeegner`, `trace_yAtLevel` of `Level11HeegnerSystem.lean` §4.2: the same passage from a generator of order q + 1 to the kernel of Pic(O_{fq}) → Pic(O_f); the evaluation of the sum is `ModularBridge.sum_pointC_fibre` |
 
 ## 11. Searches (14 December 2026)
@@ -501,7 +509,109 @@ was edited):
   matrix identities and four boundedness statements at the second cusp; no q-expansion of X∘w₁₁
   or Y∘w₁₁.
 
-## 12. Background
+## 12. Condition (S4) (`ConjJ.lean`, `CMConj.lean`, `SystemConj.lean`)
+
+**Conjugation on the class.** `J • τ = −τ̄` (Mathlib's `UpperHalfPlane.J`).
+
+```lean
+theorem IsGamma0Fn.apply_J_smul (hF : IsGamma0Fn N ℚ F) (τ : ℍ) : F (J • τ) = conj (F τ)
+theorem jN_J_smul (N : ℕ) [NeZero N] (τ : ℍ) : jN N (J • τ) = conj (jN N τ)
+theorem fricke_J_smul (N : ℕ) [NeZero N] (τ : ℍ) : fricke N (J • τ) = J • fricke N τ
+```
+
+The Laurent expansion of F at i∞ has rational coefficients and q(−τ̄) = conj q(τ), so the identity
+holds for Im τ ≥ A (`exists_apply_J_smul_of_le_im`, from TauCeti `hasSum_laurentQExpansion`); the
+functions z ↦ F(z) and z ↦ conj F(−z̄) are holomorphic on the half-plane (Mathlib
+`DifferentiableAt.conj_conj`) and agree on an open set, hence everywhere
+(`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`). For j this is TauCeti
+`TauCeti.ModularForm.j_J_smul`; the statement for every function of the class, and in particular
+for j_N, x and y, is new here.
+
+**Complex conjugation in G_ℚ.** For σ₀ : K → ℚˢ, ψ : Kˢ → ℂ and e : Kˢ ≃ ℚˢ the identification
+along σ₀, `IsComplexConj σ₀ ψ τ` says ψ(e⁻¹(τz)) = conj ψ(e⁻¹z). `complexConj σ₀ ψ` is such an
+element (`isComplexConj_complexConj`; the image of ℚˢ in ℂ is conj-stable because it consists of
+roots of rational polynomials), and it does not fix σ₀(K) when K is totally complex
+(`complexConj_not_mem_fixingSubgroup`). No compatibility between ψ and σ₀ is assumed.
+
+**Singular moduli and Heegner points.**
+
+```lean
+theorem exists_conj_jPic (c : Pic (intAddMulOrder K f)) :
+    ∃ u, conj (jPic K hK ψ f c) = jPic K hK ψ f u
+theorem conj_jPic_star (hτ : IsComplexConj σ₀ ψ τ) (hτK : τ ∉ σ₀.fieldRange.fixingSubgroup) (g)
+    (hu : conj (jPic K hK ψ f c) = jPic K hK ψ f u) :
+    conj (jPic K hK ψ f (RatExpr.star hK ψ f g u)) = jPic K hK ψ f (RatExpr.star hK ψ f g⁻¹ c)
+theorem conj_jPic_mul (hτ) (hτK) (hu : conj (jPic K hK ψ f c) = jPic K hK ψ f u) (a) :
+    conj (jPic K hK ψ f (a * c)) = jPic K hK ψ f (a⁻¹ * u)
+theorem isHeegnerPoint_J_smul (hτc : IsComplexConj σ₀ ψ τc) (hτK)
+    (hmul : H.𝔫 * H.𝔫' = Ideal.span {(N : 𝓞 K)}) (hNf) (hu : conj (jPic K hK ψ f c) = jPic K hK ψ f u)
+    (hτ : IsHeegnerPoint hK ψ H f hNf c τ) : IsHeegnerPoint hK ψ H.swap f hNf u (J • τ)
+```
+
+Proof of `conj_jPic_star`: lift σ_g ∈ Gal(K[f]/K) to h ∈ G_K. With κ = e⁻¹τe, ψ∘κ = conj∘ψ, so
+κ(j(c)) = j(u) by injectivity of ψ, and h(j(u)) = j(g ⋆ u). The dihedral relation says that
+κ⁻¹hκ = `conjGal τ h` restricts to σ_g⁻¹ on K[f], so κ⁻¹hκ(j(c)) = j(g⁻¹ ⋆ c); applying ψ gives
+conj j(g ⋆ u) = j(g⁻¹ ⋆ c). In `isHeegnerPoint_J_smul`: j(−τ̄) = conj j(c) = j(u) and
+j_N(−τ̄) = conj j([𝔫]c) = j([𝔫]⁻¹u) = j([𝔫']u). Neither the root count of Φ_N nor the
+non-degeneracy enters.
+
+**The bridge-level input.** One new structure; `ModularBridge` is unchanged:
+
+```lean
+structure ModularBridge.FrickeRelation (B : ModularBridge N W) (ε : ℤ) where
+  T₀ : W.toAffine.Point
+  isOfFinAddOrder_T₀ : IsOfFinAddOrder T₀
+  pointC_fricke : ∀ τ : ℍ, B.pointC (fricke N τ) = ε • B.pointC τ + ratPointC W T₀
+```
+
+For the modular parametrisation φ of an optimal curve, φ(w_N τ) = −w·φ(τ) + φ(0) with w the
+Atkin–Lehner eigenvalue of the newform (from f|w_N = w·f and φ(τ) = ∫_τ^{i∞} 2πi f(z) dz), and φ(0),
+the image of the cusp 0, is a rational torsion point (Manin–Drinfeld; the cusp 0 of X₀(N) is
+rational). So the relation holds with ε = −w and T₀ = φ(0).
+
+**(S4).**
+
+```lean
+theorem mapPointCoeffToC_conjPoint (hτ : IsComplexConj σ₀ ψ τ) (P : (W⁄K).PointCoeff) :
+    mapPointCoeffToC W K ψ (conjPoint ℚ K σ₀ W τ P) = conjPointC W (mapPointCoeffToC W K ψ P)
+theorem ModularBridge.pointC_J_smul (τ : ℍ) : B.pointC (J • τ) = conjPointC W (B.pointC τ)
+theorem conj_systemPoint (hτc : IsComplexConj σ₀ ψ τc) (hτK : τc ∉ σ₀.fieldRange.fixingSubgroup)
+    (hmul : H.𝔫 * H.𝔫' = Ideal.span {(N : 𝓞 K)}) (F : B.FrickeRelation ε) (hN1) (hnd1) (s) :
+    conjPoint ℚ K σ₀ W τc ((abelianGaloisLevel (W⁄K) (ringClassFieldOf K (kolyvaginConductor s))).incl
+        (systemPoint hK hdiscr B ψ H hN1 hnd1 s)) =
+      (abelianGaloisLevel (W⁄K) (ringClassFieldOf K (kolyvaginConductor s))).incl
+        (ε • conjSigma hK ψ H s • systemPoint hK hdiscr B ψ H hN1 hnd1 s + conjTorsion F.T₀ s)
+```
+
+Here `conjClass hK ψ s` is the class u_s with conj j(1) = j(u_s), `conjSigma` the Artin element
+carrying 1 to [𝔫']u_s, `conjTorsion F.T₀ s` the image of T₀ in W(K[f_s]). Proof, in W(ℂ) through the
+injective `mapPointCoeffToC`: conj P(τ_s) = P(−τ̄_s) = ε • P(w_N(−τ̄_s)) + T₀, and w_N(−τ̄_s) is a
+Heegner point for (𝔫, [𝔫']u_s) (`isHeegnerPoint_J_smul`, then `isHeegnerPoint_fricke` for
+`H.swap`), whose point is σ'_s y_s.
+
+**The system.**
+
+```lean
+def ringClassHeegnerPointsOfFricke (σ₀) (hgood) (ε) (hN1) (hnd1) (hmul) (hHecke)
+    (F : B.FrickeRelation ε) (hfrob) :
+    RingClassHeegnerPoints hK hdiscr σ₀ W p B₁ hgood ε (heegnerYK hK hdiscr B ψ H p B₁ hN1 hnd1)
+```
+
+with τ₀ = `complexConj σ₀ ψ`. Its arguments: `hN1 : ¬ N ∣ 1` and `hnd1 : [𝔫] ≠ [𝔫']` in Cl(K)
+(non-degeneracy, §6), `hmul : 𝔫𝔫' = (N)`, `hHecke` (Eichler–Shimura at the Kolyvagin primes, §8),
+`F` (Fricke relation), and `hfrob`, the field `frob_cong` (S3) stated for `systemPoint`, which is the
+only argument taken from the structure's own fields. (S3) is task T007.
+
+**Searches (14 December 2026).** `grep -rn "j_J_smul\|J_smul\|negConj"` in TauCeti and
+`tau-track/TauTrack`: TauCeti `TauCeti.ModularForm.j_J_smul` (j only),
+`im_j_eq_zero_of_two_mul_re_eq_intCast`; the corpus has `negConj`, `X_negConj`, `Y_negConj`,
+`point11C_negConj` in `Heegner/Level11JMap.lean` (level 11, via a private lemma for modular forms
+with real q-expansion) and `Siegel/FundamentalDomain.lean` (Siegel space); no statement for
+functions of a class with Laurent expansions. `grep -rn "conjGal_apply"`: private
+`conjGal_apply_eq` in `Kolyvagin/RingClassDihedral.lean` only. `grep -rn "conjPoint"`:
+`Kolyvagin/DescentConj.lean` (definition), the private level-11 compatibility lemma.
+
+## 13. Background
 
 Gross, *Heegner points on X₀(N)* (recalled): Heegner points as triples (O, 𝔫, [𝔞]), the action
 of Gal(K[f]/K), of w_N and of the Hecke operators. Shimura reciprocity for modular functions with
