@@ -717,3 +717,195 @@ consistent with Tunnell's theorem.
   Waldspurger formula at a prime dividing level and discriminant was recalled from the
   literature and not re-derived.
 - The level-64 route (Section 7) has only its cycle computation.
+
+## 11. The coefficient side: construction sheet (14 Dec 2026)
+
+This section is the working sheet for `GenusCountS n`, `GenusCountU m` (Section 8.2). It records
+the objects, the maps, what exists in the corpus in general form, and the order of work. Numerical
+checks quoted here are exact and were run on 14 Dec 2026 (`scripts/numerics/tunnell_classes_hurwitz.py`
+once promoted; scratch runs before that).
+
+### 11.1 The interface (H): a count in the Hurwitz order
+
+Write `𝒪` for the Hurwitz order, `P = (1+i)𝒪`, `E(N)` for the pure elements of `𝒪` of reduced norm
+`N` (integer vectors of norm `N` in `ℤ³`). For `α, β ∈ E(N)` and `b ∈ 𝒪` put
+
+  `y₊ = αb + bβ`,  `y₋ = αb − bβ`,  `nrd y₊ + nrd y₋ = 4N·nrd b`,  `αy₊ = y₊β`,  `αy₋ = −y₋β`.
+
+**(H)** For `N = n ≡ 1 (mod 8)` squarefree, resp. `N = 2m'`, `m' ≡ 1 (mod 4)` squarefree, and
+every `m ≥ 0`:
+
+  `#{(α, β, b) : α, β ∈ E(N), b ∈ 𝒪, nrd b = m, 32 | nrd(αb − bβ)} = 576 · genusSum(m)`,
+
+with `genusSum = genusSumS n`, resp. `genusSumU m'`. The orders `S`, `U`, their ideal classes, the
+Gram matrices and the types are absent from (H). Checked for `n ∈ {1, 17, 33, 41}` and
+`m' ∈ {1, 5, 13, 17, 21, 29, 33, 37, 41}`, `m ≤ 5`. The fine form, also checked: for `n₁, n₂ ≥ 1`,
+
+  `#{(α, β, b) : nrd y₊ = 4n₁, nrd y₋ = 32n₂} = 576 · genusTermTw(8; n₁, n₂)`   (class `S`).
+
+The factor `576 = 24²` is `|𝒪ˣ|²`: `|E(N)| = 24·h/w`, and at `m = 0` (H) reads
+`|E(N)|² = 576·(h/w)²`, which is Gauss's three-squares theorem.
+
+### 11.2 Stage I: (H) implies `GenusCount` (local at 2, finite)
+
+* `E(n) = A ⊔ ωAω⁻¹ ⊔ ω²Aω⁻²`, `A` the vectors with odd first coordinate, `A ≅ embS n` by
+  `(x, p, r) ↦ x i + 2p(j+k) + 2r(j−k)`; `(α, β, b) ↦ (uαu⁻¹, vβv⁻¹, ubv⁻¹)` for units `u, v`
+  preserves the count, so the count over `E × E` is `9` times that over `A × A`. For `U`:
+  `E(2m') ` is `6` copies of `embU` (which coordinate is even; `a₁ ≡ ±a₂ (mod 4)`), factor `36`.
+* For `y ∈ 𝒪`: `32 | nrd y ⟺ y ∈ P⁵ ⟺` the doubled coordinates `Y = 2y` satisfy `8 | Y_i`,
+  `16 | ΣY_i`. Hence `L(α, β) = {b ∈ 𝒪 : αb − bβ ∈ P⁵}` is a lattice containing `4𝒪`, depending only
+  on `α, β` modulo the pure part of `P⁵`: on `(x mod 8, p mod 2, r mod 2)` for `S`
+  and `(y mod 4, b mod 2, c mod 4)` for `U`.
+* `S`: `128` compatible residue pairs, `8` lattices (the two-sided `S`-ideals of unit norm),
+  indexed by a group `ℤ/4 × ℤ/2`: `L(ρ, ρ') = L_{g(ρ') − g(ρ)}`. Each lattice has a `ℤ`-basis of
+  Lipschitz quaternions with Gram matrix **equal** to `gramS.G`, `gramSa.G` or `gramSab.G`
+  (two, four, two lattices), so the shells are those already in Lean. The Gram type is
+  `c(α) + c(β)` for the **refined type** `c(α) = (p, r) mod 2` if `x ≡ 1 (mod 4)` and `(r, p)` if
+  `x ≡ 3 (mod 4)`; the unrefined type fails (`n = 17`, `α = (3,−2,−2)`, `β = (−3,−2,−2)`). The
+  refined counts are `N'₀₀ = N₀₀`, `N'₁₁ = N₁₁`, `N'₀₁ = N'₁₀ = N₀₁` (Proposition 3.1), so
+  `Σ_{α,β ∈ A} r_{c(α)+c(β)}(m) = 2·sturmS(N; m)`.
+* `U`: `32` compatible residue pairs, `4` lattices, Gram matrices equal to `gramU.G` (two) or
+  `gramUJ.G` (two), type sum `c/2 mod 2`; `Σ_{α,β ∈ embU} r(m) = sturmU/2`.
+
+**Status (14 Dec 2026): Stage I is in Lean.** Files `TunnellClassesHurwitz.lean` (common part:
+`Glue`, `exists_nrd_iff_glue`, shift lemmas, `shell_lattice`, `commSet`, `hurwitzCount`, the
+rotation by `ω` and the reflection by `i`), `TunnellClassesHurwitzS.lean`,
+`TunnellClassesHurwitzU.lean`:
+
+* `classS_fin`, `classU_fin` (`decide +kernel`, light): for every compatible pair of residue
+  classes the lattice `Glue` is `{w : 4 ∣ N_k w}` for the tabulated `k` (`idxS`, `idxU`), and the
+  Gram type is the sum of the refined types. The lattice index is a lookup table (the labelling
+  by `ℤ/4 × ℤ/2` suggested above was not used).
+* `hurwitzCount_S : hurwitzCount n m = 18·sturmS(N₀₀, N₀₁, N₁₀, N₁₁; m)` (`n ≡ 1 (mod 8)`, `m < 9`);
+  `hurwitzCount_U : hurwitzCount (2m) k = 18·sturmU(N₀, N₂; k)` (`m ≡ 1 (mod 4)`, `k < 9`).
+* `HurwitzCountS n : ∀ m < 9, hurwitzCount n m = 576·genusSumS n m` and `HurwitzCountU m`;
+  `genusCountS_of_hurwitzCountS`, `genusCountU_of_hurwitzCountU`.
+
+**The reduction of (H) to intertwiner counts is in Lean** (`TunnellClassesHurwitzFine.lean`,
+`TunnellClassesHurwitzReduce.lean`): with `y± = αb ± bβ`,
+`fineCount N k₊ k₋ = #{(α, β, b) : nrd y₊ = k₊, nrd y₋ = k₋}`,
+
+* `nrd_add_nrd_sub : nrd y₊ + nrd y₋ = 4N·nrd b`; `hurwitzCount_eq_sum_fineCount :
+  hurwitzCount N m = Σ_j fineCount N (4Nm − 32j) (32j)`; `fineCount_swap` (`β ↦ −β`);
+* `hurwitzCount_zero_eq : hurwitzCount N 0 = 576·c₀²` (Gauss's theorem `S73.LegendreThreeSquares.
+  gauss'`, `H(N) = 0` for `N ≡ 1, 2 (mod 4)`, and the class number formula: `r₃(N) = 24c₀`);
+* `rK_two_mul : r_K(2m) = r_K(m)` for even `D`;
+* `hurwitzCount_of_fine`: the assembly in the shape of formula (F);
+* the two remaining statements, as named hypotheses:
+  - `FineBoundary N : ∀ m ≥ 1, fineCount N (4Nm) 0 = 576·c₀·r_K(m)` (the triples with `αb = bβ`);
+  - `FineInteriorS n : ∀ m, n₁, n₂ ≥ 1, n₁ + 8n₂ = mn → fineCount n (4n₁) (32n₂) =
+    576·genusTermTw 8 (χ₋₄) n₁ n₂`, and `FineInteriorU m : … n₁ + 4n₂ = km →
+    fineCount (2m) (8n₁) (32n₂) = 576·genusTermTw 4 (χ₋₈) n₁ n₂`;
+* `tunnell_central_value_mod8_eq_1_of_fine`, `tunnell_central_value_even_of_fine`: Tunnell's
+  formulas from `FineBoundary` and `FineInteriorS/U` alone.
+
+`scripts/numerics/tunnell_classes_hurwitz.py` asserts (Z), (B), (I), (H) and the Stage I identity
+(T) exactly as stated in Lean, for all squarefree `n ≡ 1 (mod 8)`, `n ≤ 220` and `n = 2m`,
+`m ≡ 1 (mod 4)`, `m ≤ 110`, `m = 1..8` (includes `n = 105, 165` with three odd primes).
+
+### 11.3 Stage II: the generic count (H)
+
+General `N` squarefree, `N ≡ 1, 2 (mod 4)`, `N > 1`, `D = −4N`, `K = ℚ(√D)`, `R = ℤ[√−N]`,
+`w = 2`. Corpus, in general form (S73 route B): `OptimalEmbeddingsPic` (the action of invertible
+fractional ideals on `𝒪ˣ`-classes of optimal embeddings, `𝒪φ(𝔞) = 𝒪a`, `[𝔞]φ = aφa⁻¹`, Lemma L
+`𝒪φ(𝔞) ∩ φ(K) = φ(𝔞)`, freeness), `HurwitzOrbitsQuadratic` (transitivity for `D ≡ 0 (mod 4)`:
+`card_orbits_ramified`), `GrossGenus`/`GrossGenusTheory` (genus characters on `Cl(K)`,
+`Σ_A χ_S(A)·ν(A, n) = r_{D₁,D₂}(n)`, squares = kernel of the genus characters, `|Cl[2]|`).
+
+1. **Intertwiners.** If `𝒪φ(𝔞) = 𝒪a` and `ψ = aφa⁻¹`, then
+   `{y ∈ 𝒪 : ψ(x)y = yφ(x)} = {aφ(s) : s ∈ 𝔞⁻¹}` (`aφ(s) ∈ 𝒪 ⟺ 𝒪φ(s𝔞) ⊆ 𝒪 ⟺ s𝔞 ⊆ R`), and
+   `nrd(aφ(s)) = N(s𝔞)`. So `#{y : nrd y = k} = w·ν([𝔞], k)`.
+2. **Norm of the generator.** `nrd a = N(𝔞)`: `N(𝔞) | nrd a` from `𝔞𝔞̄ = (N𝔞)` and integrality of
+   traces; `𝒪φ(𝔞𝔞̄) = 𝒪a'a` gives `nrd a · nrd a' = N(𝔞)²`.
+3. **The class of `−φ`.** `Hom⁻(α, β) = Hom⁺(α, −β)`, `cl_α(−β) = c_α·cl_α(β)⁻¹`,
+   `c_α = [J(z)]` for `z ⊥ α`; `χ_P(c_α) = χ_P(−1)` for odd `P` (norms `a₁² + a₂² ≡ −a₃² mod p`),
+   and `c_{[𝔞]α} = c_α[𝔞]⁻²`.
+4. **Gluing.** `b ∈ 𝒪 ⟺ α(y₊ + y₋) ∈ 2N𝒪`. At `2` this is automatic under the norm conditions.
+   For odd `p | N` and an integer `c`: say `(y₊, y₋)` is `c`-glued at `p` if `α(y₊ + c·y₋) ∈ p𝒪`.
+   * (i) If `p | nrd y₊ + nrd y₋`, the pair is glued for `c = 1` or `c = −1`; for both iff
+     `p | nrd y₊`. Proof without local matrix algebras: Lemma P (`w ∈ Hom^±`, `p | nrd w` ⟹
+     `αw ∈ p𝒪`, from 1. and `𝔭 | 𝔟`), the comparison pair `b₁ = e_i·y₊` with `p ∤ a_i`
+     (`y₊(b₁) = −2a_i y₊`, `y₋(b₁) = [α, e_i]y₊`), and `v·v̄₁ ∈ ℤ[α]` for `v, v₁ ∈ Hom⁻`.
+   * (ii) With `𝒪t = 𝒪p + 𝒪α`, `𝒪s = 𝒪p + 𝒪β` (`nrd t = nrd s = p`),
+     `Φ_p : (α, β, y₊, y₋) ↦ (tαt⁻¹, sβs⁻¹, ty₊s⁻¹, ty₋s⁻¹)` preserves integrality, norms, the
+     ideal classes, gluing at the other primes, and reverses the sign at `p`
+     (`βs̄ ∈ p𝒪`, `t·x ∈ p𝒪` when `αx ∈ p𝒪`). So the `2^{t_odd}` sign patterns are equidistributed
+     over `Σ_{α,β}`, and the glued pairs number `2^{|T|}/2^{t_odd}` of all pairs, `T` the odd
+     primes of `N` dividing `n₁`.
+5. **Assembly.** `Σ_{α,β} #Hom⁺_{k₊}·#Hom⁻_{k₋} = 12·2^{t_odd}·48·Σ_{C₁C₂c ∈ Cl²} ν(C₁,·)ν(C₂,·)`;
+   the powers of `𝔭₂` in `k₊ = 4n₁`, `k₋ = 32n₂` shift the class by `[𝔭₂]^5` (class `S`), which
+   is the twist `χ_{D₁}(−8)`; the twisted form of `grossTraceInterior_eq_sum_classPairs` (odd prime
+   discriminants only) turns the class-pair sum into `genusTermTw`.
+6. **Boundary.** `y₋ = 0`: `Σ_{α,β} #{b : αb = bβ, nrd b = m} = |E|·24·R(m) = 576·(h/w)·R(m)`;
+   `y₊ = 0` likewise with `R(m) = R(m/8)`; `m = 0`: `|E|² = (24h/w)²`.
+
+### 11.4 Status of Stage II in Lean (14 Dec 2026, branch `deep/tunnell-odd`)
+
+**Proved, no hypotheses.**
+
+* `fineBoundary` (`TunnellClassesHurwitzBoundary.lean`): `FineBoundary N` for every `N > 1`,
+  `N ≡ 1, 2 (mod 4)`, `D = −4N` fundamental. For fixed `β`, `α` is determined by `b`
+  (`sum_ncard_eq_interSet`); the intertwiners `b` of norm `m` are `u·g_𝔞` with `u ∈ 𝒪ˣ` and
+  `𝔞` running over the ideals of norm `m` (`interPair`, bijective), so the count is
+  `24·r_K(m)·|E(N)| = 576·c₀·r_K(m)`.
+* `genusCountS_of_fineInteriorS`, `tunnell_central_value_mod8_eq_1_of_fineInteriorS`,
+  `genusCountU_of_fineInteriorU`, `tunnell_central_value_even_of_fineInteriorU`
+  (`TunnellClassesHurwitzMain.lean`): Tunnell's formulas for the two classes from the interior
+  counts `FineInteriorS`/`FineInteriorU` alone.
+* Step 1 for a fixed pair (`TunnellClassesHurwitzHom.lean`): `exists_actsI`, `actsI_class_eq`
+  (the class `[a : c]` of `𝔦` with `[𝔦]φ_c = φ_a` exists and is unique), `exists_sigma`
+  (`y = gφ_c(σ)`, `σ𝔦` integral of norm `nrd y`), `ncard_homSet`:
+  `#{y ∈ 𝒪 : φ_a y = yφ_c, nrd y = k} = 2·ν([a : c], k)`.
+* The pair count (`TunnellClassesHurwitzPairs.lean`): `intertwinerPairCount N k₊ k₋ =
+  Σ_{a,c} #Hom⁺_{k₊}(a, c)·#Hom⁻_{k₋}(a, c)` with `Hom⁻(a, c) = Hom⁺(−a, c)`
+  (`mem_homSet_neg`), `intertwinerPairCount_eq` (`= Σ 4ν([a : c], k₊)ν([−a : c], k₋)`),
+  and the genus expansion `sum_classPairs_isSquare`:
+  `2^t·Σ_{XYW ∈ Cl²} ν(X, k₁)ν(Y, k₂) = Σ_S χ_S(W)·r_S(k₁)·r_S(k₂)`.
+* Step 3 (`TunnellClassesHurwitzClasses.lean`): `classOf_trans` (`[a : c] = [e : c]·[a : e]`),
+  `classOf_neg` (`[−a : −c] = [a : c]⁻¹`, from `φ_{−a} = φ_a ∘ σ` and `[𝔦̄] = [𝔦]⁻¹`),
+  `classOf_eq_classOf_iff` (equal classes ⟺ `𝒪ˣ`-conjugate embeddings),
+  `card_stabilizer_embV` (stabiliser `±1`), `card_orbit_embV` (orbits of size 12),
+  `card_fiber_classOf` and `sum_classOf`: `Σ_{a ∈ E(N)} f([a : c]) = 12·Σ_X f(X)`.
+* Assembly over the class group (`TunnellClassesHurwitzAssembly.lean`): `pairCount_eq_genus`:
+  for any base `c₀ ∈ E(N)` and `W = [−c₀ : c₀]`,
+  `Y(k₊, k₋) = 288·Σ_{S ⊆ P(D)} χ_S(W⁻¹)·r_S(k₊)·r_S(k₋)` (all prime discriminants of `D`),
+  from `[−a : c] = [−c : c][a : c]⁻¹`, `[−c : c] = W·[c : c₀]⁻²`, the two 12-to-one sums,
+  `sum_mul_self` (squaring is `|Cl[2]|`-to-one onto `Cl²`) and `2|Cl[2]| = 2^t`.
+
+* Genus characters of `W` (`TunnellClassesHurwitzGenusW.lean`): `genusChar_W_odd`:
+  `χ_P(W) = χ_P(−1)` for every odd prime discriminant `P | D`. For `z = c₀ × e_i` with
+  `p ∤ c₀,i`, `pureQ z` anticommutes with `pureQ c₀` (`pureQ_neg_mul_of_dot`), so by
+  `exists_sigma` the class `W` contains an integral ideal of norm `|z|² = N − c₀,i² ≡ −c₀,i²
+  (mod p)` (`exists_ideal_classOf_neg`), and `genusChar_mk0_eq_chiD` applies.
+* The conditional interior (`TunnellClassesHurwitzInterior.lean`): `fineCount_eq_of_glue_arith`,
+  `fineInteriorS_of_glue_arith`, `fineInteriorU_of_glue_arith`,
+  `tunnell_central_value_mod8_eq_1_of_glue_arith`, `tunnell_central_value_even_of_glue_arith`:
+  Tunnell's formulas for both classes from the two named hypotheses `GlueCount` (item 3 below)
+  and `GenusArith` (item 2 below, stated for every class `W` with `χ_P(W) = χ_P(−1)` at the odd
+  `P`).
+
+**What remains between `pairCount_eq_genus` and `FineInteriorS/U`.**
+
+1. (Done: `genusChar_W_odd`.)
+2. *Arithmetic* (`GenusArith`) (true, finite identities of divisor sums): the involution `S ↦ P(D) \ S` fixes
+   each term (`r_{D₁,D₂} = r_{D₂,D₁}`, `χ_{S^c}(W) = χ_S(W)`), so the sum is twice the sum over
+   `S` of odd prime discriminants; for such `S`,
+   `r_{D₁, D/D₁}(4n₁) = r̃_{D₁,D₂}(n₁)`, `r_{D₁, D/D₁}(32n₂) = χ_{D₁}(2)·r̃_{D₁,D₂}(n₂)` (class S,
+   `r̃ = rGenusTw` with `w = χ₋₄`), and `r(8n₁) = χ_{D₁}(2) r̃(n₁)` (class U, `w = χ₋₈`). This
+   gives (Q1): `Y(cn₁, 32n₂) = 576·Σ_{S ⊆ odd} χ_{D₁}(−L)·r̃(n₁)·r̃(n₂)`. Then (Q3): for `p ∤ n₁`,
+   the terms of `S` and `S ∪ {P}` agree (`p ∤ n₁n₂` and `χ_P(n₁) = χ_P(−L n₂)` from
+   `n₁ + L n₂ = m·Do`), so the sum is `2^{|T'|}·genusTermTw L (n₁, n₂)`, `T'` the odd primes
+   of `Do` not dividing `n₁`.
+3. *Gluing* (Q2, `GlueCount`), the one step without a Lean proof or a complete written proof here:
+   `fineCount N (cn₁) (32n₂)·2^{|T'|} = Y(cn₁, 32n₂)`. At `2` the gluing is automatic; at an odd
+   `p | N` exactly one sign `ε` glues `(y₊, εy₋)` when `p ∤ n₁` and both glue when `p | n₁`
+   (Lemma P / P', §11.3 step 4(i), proved on paper). Equidistribution of the sign over the
+   pairs needs the sign-reversing map `Φ_p` of §11.3 step 4(ii); the per-pair glued counts are not
+   constant in `β` (`n = 17, m = 1`: 24 or 48), so the equidistribution is a statement about the
+   sum over `(α, β)`, not about one pair.
+
+**Numerics.** `scripts/numerics/tunnell_classes_hurwitz.py 60 --pairs` asserts (Z), (B), (I),
+(H), (T) as before and, for `n = 17, 33, 41, 57, 65, 105` (class S) and `m = 5, 13, 17, 21, 33`
+(class U): (Q2) the gluing count, (QC) `Y = 288·Σ_{S ⊆ P(D)} χ_S(W)r_S r_S` with
+`χ_P(W) = χ_P(−1)` at odd `P` (the Lean statement `pairCount_eq_genus` together with step 1),
+(Q1) and (Q3).
