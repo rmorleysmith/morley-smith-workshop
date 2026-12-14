@@ -334,7 +334,7 @@ private theorem complexConjQ_not_mem_fixingSubgroup (hK : Module.finrank ℚ K =
   rw [embQ_complexConjQ, embQ_sigma0] at h
   exact h
 
-private lemma curve11a2_baseChange_K (K : Type*) [Field K] [Algebra ℚ K] :
+lemma curve11a2_baseChange_K (K : Type*) [Field K] [Algebra ℚ K] :
     (curve11a2⁄ℚ)⁄K = curve11a2⁄K := by
   simp only [WeierstrassCurve.baseChange, WeierstrassCurve.map_map]
   exact congrArg curve11a2.map (RingHom.ext_int _ _)
@@ -502,7 +502,7 @@ end ComplexEmbedding
 
 /-- Concrete arithmetic data for a class-number-one imaginary quadratic field `K` in which `11`
 splits, needed to construct the level-11 Heegner point system on `11a1`. -/
-private structure HeegnerBase11 (K : Type) [Field K] [NumberField K] [IsGalois ℚ K]
+structure HeegnerBase11 (K : Type) [Field K] [NumberField K] [IsGalois ℚ K]
     [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2) where
   hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3
   hCl : Nat.card (Pic (intAddMulOrder K 1)) = 1
@@ -5387,7 +5387,7 @@ private theorem trace_y_empty_yAtLevel (B : HeegnerBase11 K hK) (σ₀ : K →�
 open scoped Classical in
 /-- **Generic Level-11 Ring-Class Heegner Point System** for any class-number-one imaginary
 quadratic field `K` satisfying `HeegnerBase11 K hK`. -/
-private noncomputable def mkRingClassHeegnerPoints (B : HeegnerBase11 K hK)
+noncomputable def mkRingClassHeegnerPoints (B : HeegnerBase11 K hK)
     (σ₀ : K →ₐ[ℚ] SeparableClosure ℚ) (p : ℕ) [Fact p.Prime] :
     RingClassHeegnerPoints hK B.hdiscr σ₀ (curve11a2⁄ℚ) p badPrimes11
       hasGoodReductionAt_curve11a2_of_not_mem_badPrimes11 (-1) B.yK where
