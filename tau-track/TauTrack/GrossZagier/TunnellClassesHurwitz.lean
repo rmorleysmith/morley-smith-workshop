@@ -20,6 +20,10 @@ the two classes:
   representation numbers of the Gram matrix `G`.
 * `commSet α β m`, `ncard_commSet_conj`: the set `{b ∈ 𝒪 : nrd b = m, 32 ∣ nrd(αb − bβ)}` and its
   invariance under `(α, β) ↦ (uαu⁻¹, vβv⁻¹)` for units `u, v` of `𝒪`.
+* `hurwitzCount N m`: the sum of `#commSet α β m` over the pairs of vectors of norm `N`
+  (`vec3 N`); `hurwitzCount_eq_nine`: it is `9` times the sum over one vector in each orbit of
+  the rotation `(a₁, a₂, a₃) ↦ (a₃, a₁, a₂)` (conjugation by `ω = (1+i+j+k)/2`);
+  `pairCount_flip_left/right`: invariance under conjugation by `i`.
 
 The lattices `{b : αb − bβ ∈ P⁵}` are the two-sided ideals of unit norm of the orders `S`, `U` of
 `TunnellClassesOrders`; here they are handled in coordinates. No novelty is claimed.

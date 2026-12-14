@@ -4,7 +4,20 @@ import TauTrack.GrossZagier.TunnellClassesGenus
 /-!
 # Tunnell's class `n ≡ 1 (mod 8)`: from the Hurwitz count to `GenusCountS`
 
-PLACEHOLDER
+For `n ≡ 1 (mod 8)` the vectors `α = (a₁, a₂, a₃)` of norm `n` have exactly one odd coordinate;
+those with `a₁` odd are `x i + 2p(j+k) + 2r(j−k)`, the embeddings of `ℤ[√−n]` into
+`S = ℤ[i] + 4𝒪_H` (`embS n`).  For two of them the lattice `{b ∈ 𝒪_H : αb − bβ ∈ P⁵}`
+(`Glue`) depends only on `(x mod 8, p mod 2, r mod 2)` of both; it is one of eight lattices of
+index `16`, each with Gram matrix `gramS`, `gramSa` or `gramSab` according to the sum of the
+refined types (`classS_fin`, a finite check; `ncard_commSet_S`).
+
+Summing over all pairs (rotation by `ω = (1+i+j+k)/2`, a factor `9`; the swap `p ↔ r` for
+`x ≡ 3 (mod 4)`):
+
+* `hurwitzCount_S : hurwitzCount n m = 18 · sturmS (N₀₀, N₀₁, N₁₀, N₁₁; m)` for `m < 9`;
+* `HurwitzCountS n` : `hurwitzCount n m = 576 · genusSumS n m` for `m < 9`, the count (H) in the
+  maximal order;
+* `genusCountS_of_hurwitzCountS : HurwitzCountS n → GenusCountS n`.
 -/
 
 open Quaternion Matrix
