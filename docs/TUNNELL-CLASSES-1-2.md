@@ -7,7 +7,13 @@ Status, 14 December 2026. Companion files:
   (floating point, a sanity check);
 - `tau-track/TauTrack/GrossZagier/TunnellClassesOrders.lean` (algebraic layer),
   `TunnellClassesCentral.lean` (central values from the trace identity),
-  `TunnellClassesWitness.lean` (the trace identity at `n = 1`, `m = 1`; Sturm form; constants).
+  `TunnellClassesWitness.lean` (the trace identity at `n = 1`, `m = 1`; Sturm form; constants);
+- `TunnellClassesTwoPart.lean`, `TunnellClassesReduced.lean` (the trace over the `2`-part; the
+  hypotheses `TraceOddS`, `TraceOddU`);
+- `TunnellClassesLocal.lean`, `TunnellClassesOddCoeff.lean`, `TunnellClassesOddTrace.lean`,
+  `TunnellClassesGenus.lean` (the trace over the odd part: its coefficients are `32·`(F), in
+  Lean; Section 8.1) and `scripts/numerics/tunnell_classes_interface.py` (formula (F) in the
+  shape of the Lean definitions, against the embedding numbers; exact, asserting).
 
 The corpus proves Tunnell's criterion for squarefree `n ≡ 3 (mod 8)` by Gross's method on the
 orders `R₁ = ℤ[ω] + 4𝒪_H`, `R₂` of the Hamilton quaternions
@@ -33,7 +39,7 @@ Each statement carries one of three labels: **Lean** (proved in the files above)
 | counted objects | embeddings into `R₁`, `R₂` | embeddings into `S` by type `(ℤ/2)²` | embeddings into `U` by type `ℤ/2` |
 | Tunnell's count | `(e₁ − e₂)/2` | `a(n) = (N₀₀ − N₁₁)/2` | `b(n') = (N₀ − N₁)/2` |
 | identity | `√n·L·L = (π²/2)⟨f,f⟩ a(n)²` | `√n·L·L = (π²/2)⟨f,f⟩ a(n)²` | `√(2n')·L·L = π²⟨f,f⟩ b(n')²` |
-| status of the identity | Lean, unconditional | Lean from the trace identity `(T_S)`; `(T_S)` open | Lean from `(T_U)`; `(T_U)` open |
+| status of the identity | Lean, unconditional | Lean from `GenusCountS n` (Section 8.2), which is equivalent to `(T_S)`; open | Lean from `GenusCountU n'`, equivalent to `(T_U)`; open |
 
 Here `L·L = L(f₃₂, 1)·L(f₃₂ ⊗ χ_D, 1)`, `⟨f, f⟩` is the Petersson norm on `Γ₀(32)` in the
 normalisation of the corpus, and `L(f₃₂ ⊗ χ_D, s) = L(E_n, s)` for the congruent number curve
@@ -260,6 +266,12 @@ Evidence:
 
 By the Sturm bound, each of (T_S), (T_U) is the equality of the nine coefficients `q⁰, …, q⁸`.
 
+Since Section 8.1 the left sides are known in Lean: the `m`-th coefficient of the trace is
+`32·`(F) (`qExpansion_traceOddS_coeff`, `qExpansion_traceOddU_coeff`, all `m`). So (T_S), (T_U)
+are equivalent, in Lean, to the nine arithmetic identities `GenusCountS n`, `GenusCountU n'` of
+Section 8.2 (`traceOddS_iff_genusCountS`, `traceOddU_iff_genusCountU`), and these are computed
+exactly for all squarefree `n`, `n' ≤ 520` (`tunnell_classes_interface.py`).
+
 ### 5.3 The central value from the trace identity (Lean)
 
 `TunnellClassesCentral.lean` proves, with (T_U) resp. (T_S) as the single hypothesis
@@ -315,6 +327,33 @@ Compared with the corpus formula `grossTraceRHS` for `D` prime to `32`:
   after the substitution `k₁ ↦ |D|₂k₁` it is the sum that the definition `grossTraceInterior 32`
   gives when read at `2 | D`. So `32·`(F) is not `16·grossTraceRHS`; the boundary alone is
   halved. This is the form the factor `1/2` of Section 5.3 takes on the level of coefficients.
+
+**The interface, in the shape of the Lean definitions (Lean for the trace side; computed against
+the embedding numbers).** Write `D = D₂·D_o` with `D₂ ∈ {−4, −8}` the part at `2` and `D_o > 0`
+the odd part (`D_o = n` for `S`, `D_o = n'` for `U`; `D_o = 1` allowed), `ψ = χ_{D₂}`, `N' = 8`,
+resp. `4`. For a set `S` of prime discriminants of `D_o` put `D₁ = ∏S`, `D₂' = D_o/D₁`. Then
+
+    rGenusTw(D₁, D₂', ψ; k)   = Σ_{d | k} χ_{D₁}(d)·χ_{D₂'}(k/d)·ψ(k/d),
+    genusTermTw(N'; k₁, k₂)   = Σ_{S, p_P | k₁ for all P ∈ S} χ_{D₁}(−N')·rGenusTw(k₁)·rGenusTw(k₂),
+    genusInteriorTw(N'; M)    = Σ_{1 ≤ k₁ < M, N' | M − k₁} genusTermTw(N'; k₁, (M − k₁)/N'),
+    oddTraceRHS(m)            = c₀²                                                   (m = 0),
+                              = c₀·r_K(m) + [N' | m]·c₀·r_K(m/N') + genusInteriorTw(N'; m·D_o)  (m ≥ 1),
+
+with `c₀ = −B_{1,χ_D}/2` (`thetaKConstTerm`; it equals `h/(2u)` by Dirichlet's class number
+formula, `GrossGenus.classNumber_div_card_units_eq_rK_zero`) and `r_K(m) = Σ_{d | m} χ_D(d)`.
+The two instances are
+
+    genusSumS n m  = oddTraceRHS with (N', D, D_o, ψ) = (8, −4n, n, χ₋₄),
+    genusSumU n' m = oddTraceRHS with (N', D, D_o, ψ) = (4, −8n', n', χ₋₈),
+
+(`TunnellClassesLocal.lean`, `TunnellClassesOddTrace.lean`, `TunnellClassesGenus.lean`; `χ₋₄`,
+`χ₋₈` are the explicit `chi4Int`, `chi8Int` of `CentralValue32`). Since
+`χ_{D₂'}·ψ = χ_{D/D₁}`, this is (F) with the sum restricted to the `D₁` prime to `2`.
+`tunnell_classes_interface.py` asserts, for the 50 squarefree `n ≡ 1 (mod 8)` and the 105
+squarefree `n' ≡ 1 (mod 4)` up to `520` and `m = 0, …, 24`: `sturmS(N; m) = 32·genusSumS(n, m)`,
+`sturmU(N; m) = 32·genusSumU(n', m)` (representation numbers beyond `m = 8` from the Gram
+matrices), the agreement with (F) as implemented in `tunnell_classes_cycles.py`, the value of
+`c₀`, and `4(6F(1) − F(5)) = (N₀₀ − N₁₁)² + (N₀₁ − N₁₀)² = 4a(n)²`, resp. `= 2(N₀ − N₂)² = 8b(n')²`.
 
 ### 5.5 Witnesses, Sturm form, constants (Lean)
 
@@ -471,12 +510,14 @@ Order of work:
    the central values from them (the Petersson product with a trace taken in two steps is the
    product with the whole trace, `peterssonInnerCosetsMF_traceMF_traceMF`);
 2. the `q`-expansion of `tr^{32n₀}_{32}(Θ_K·V_{N'}Θ_K)` by the local sums at odd `q | D`
-   (statement: `32·`(F)); the cosets are `Γ₀(32)/Γ₀(32n₀) ≅ P¹(ℤ/n₀)`, and for `γ ∈ Γ₀(32)` the
-   matrix `γ⁻¹ mod |D|` is upper triangular modulo `q₂`, so `localF` factors as `χ₂(d)` times
-   the local sum at `n₀`;
+   (statement: `32·`(F)): **in Lean** (Section 8.1); the cosets are
+   `Γ₀(32)/Γ₀(32n₀) ≅ P¹(ℤ/n₀)`, and for `γ ∈ Γ₀(32)` the matrix `γ⁻¹ mod |D|` is upper
+   triangular modulo `q₂`, so `localF` factors as `χ₂(d)` times the local sum at `n₀`;
 3. the Brandt side: coefficient `m ≤ 8` of `grossThetaS(N₀₀, N₀₁, N₁₀, N₁₁)` and
-   `4·grossThetaU(N₀, N₁)` as the same genus sum; by the Sturm bound only `m ≤ 8` is needed;
-4. discharge `TraceOddS`, `TraceOddU`; the criterion for the two classes then follows as in
+   `4·grossThetaU(N₀, N₁)` as the same genus sum; by the Sturm bound only `m ≤ 8` is needed.
+   **Open**: this is the named hypothesis `GenusCountS n`, resp. `GenusCountU n'`
+   (Section 8.2);
+4. discharge `TraceOddS`, `TraceOddU` (after step 2 they are equivalent to step 3); the criterion for the two classes then follows as in
    `TunnellCongruentNumber` (non-vanishing ⟺ `a(n) ≠ 0`, resp. `b(n') ≠ 0`:
    `L_twist_eq_zero_iff_of_traceOddS`, `L_twist_eq_zero_iff_of_traceOddU` are in Lean, from the
    trace identities). The identification of `L(E_n, s)` with `L(f₃₂ ⊗ χ_{−4n}, s)` follows
@@ -485,6 +526,122 @@ Order of work:
    `LFunction_baseChange_prime_pow_succ_of_additive` does not apply at `p = 2`; minimality at `2`
    needs the direct argument (a change of variables with `u = 2` forces `4 | r`, `2 | s`,
    `4 | t`, and then `16 | 4m²`).
+
+### 8.1 The trace over the odd part (Lean)
+
+`TunnellClassesLocal.lean`, `TunnellClassesOddCoeff.lean`, `TunnellClassesOddTrace.lean`,
+`TunnellClassesGenus.lean`; no `sorry`, no `axiom`, no `native_decide`, no `decide +kernel`;
+`#print axioms` of the theorems below gives `propext`, `Classical.choice`, `Quot.sound`.
+
+Setting (`OddSplit`): fundamental discriminants `D = D₂·D_o < 0` with `gcd(D₂, D_o) = 1`,
+`|D₂| > 1`, `χ_D = χ_{D₂}·χ_{D_o}` on integers; a level `L = e·|D₂|` prime to `D_o`. The general
+statement is
+
+    qExpansion_traceMF_odd_coeff :
+      T = C·Θ_K(z)Θ_K(ez) on Γ₀(L·|D_o|)   ⟹
+      coeff_m( tr^{L|D_o|}_{L} T ) = C · oddTraceRHS e D D_o χ_{D₂} m        (all m),
+
+and its two instances at `L = 32`, composed with the trace over the `2`-part, are
+
+    qExpansion_traceOddS_coeff (n ≡ 1 mod 4) :
+      coeff_m( tr^{32n}_{32} tr^{32·4n}_{32n} (Θ_K·E₁^{(32,−4n)}) ) = 32·genusSumS n m,
+    qExpansion_traceOddU_coeff (n' ≡ 1 mod 4) :
+      coeff_m( tr^{32n'}_{32} tr^{32·8n'}_{32n'} (Θ_K·E₁^{(32,−8n')}) ) = 32·genusSumU n' m.
+
+The steps:
+
+1. `traceMF_apply_eq_avg`: for `gcd(L, b) = 1` the trace `Γ₀(Lb) → Γ₀(L)` is the average over
+   `SL₂(ℤ/b)` of the slashes by lifts in `Γ₀(L)` (surjectivity of `Γ₀(L) → SL₂(ℤ/b)`, the Borel
+   subgroup as stabiliser).
+2. `localF_map_of_dvd`: for `q = ab`, `gcd(a, b) = 1`, `χ = χ₁χ₂` and a matrix whose lower left
+   entry is divisible by `a`, the local sum `localF q χ` factors by the Chinese remainder theorem
+   into the Borel value at `a` (`localF_of_apply_one_zero`: a value of `χ₁` times its Gauss sum)
+   and the local sum at `b`. Applied to `Θ_K ∣ γ`, `γ ∈ Γ₀(L)`: `thetaKCoeff_map_eq_oddCoeff`,
+   the coefficients are those of a theta series of the odd modulus `|D_o|` twisted by `ψ = χ_{D₂}`.
+   No evaluation of a Gauss sum is used: the relation
+   `G(χ_D) = χ_{D₂}(|D_o|)χ_{D_o}(|D₂|)·G(χ_{D₂})G(χ_{D_o})` is the same factorisation at the
+   identity matrix (`OddSplit.gaussSum_eq`).
+3. `thetaKProd_slash_eq_conjScale`, `thetaKProd_slash_hasSum_odd`: the second factor `Θ_K(ez)`
+   slashed by `γ` is `Θ_K` slashed by the conjugate of `γ` by `diag(e, 1)`; the product has a
+   `q^{1/|D_o|}`-expansion whose coefficients are sums of products of the twisted coefficients.
+4. `oddAvg_of_eq_zero` (boundary), `oddAvg_mul_mul_eq_genusTermTw` (interior): the average over
+   `SL₂(ℤ/D_o)`. The interior uses the corpus evaluation of the local trace sums at the primes
+   of `D_o` (`localTraceSum_eq_prod_primeDiscrsOf`) with the weights `ψ`
+   (`sum_divisors_localTraceSum_twist`): this is where the genus characters of the odd part
+   appear, and why the weight `ψ(k/d)` sits on the factor `χ_{D₂'}`.
+5. `sum_oddAvg_eq_oddTraceRHS`, `qExpansion_traceMF_odd_coeff`: assembly.
+6. `traceMF_thetaKE1Prod_apply_eq_thetaKProd`: the trace over the `2`-part as a pointwise
+   identity, `tr^{N|D|}_{Nq₁}(Θ_K·E₁^{(N,D)}) = N·Θ_K(z)Θ_K(ez)`, including `q₁ = 1`; so the
+   instances hold at `n = 1`, `n' = 1` as well.
+
+Two features differ from the case of level prime to `D` (`grossTraceRHS`):
+
+- the boundary term is `c₀(r_K(m) + [N' | m]·r_K(m/N'))`, half of Gross's. `Θ_K ∣ γ` has a
+  constant term only if the lower left entry `c` of `γ` has `gcd(c, |D|) ∈ {|D|, 1}` (the cusps
+  `∞` and `0` of `Θ_K`); for level prime to `D` the cosets with `c` invertible modulo `|D|`
+  contribute a second copy of the boundary, and in `Γ₀(32)` they do not occur, `c` being `0`
+  modulo `|D₂|` (`oddAvg_of_eq_zero`: only the upper triangular classes of `SL₂(ℤ/D_o)`
+  contribute). This is the factor `1/2` of Section 5.3 on the level of the trace;
+- the genus characters are those of `D_o` only; the character at `2` enters as the fixed twist
+  `ψ`.
+
+### 8.2 What is left: the coefficient side
+
+With 8.1, each trace identity is equivalent to nine identities of complex numbers:
+
+    GenusCountS n  :  ∀ m < 9,  sturmS(N₀₀, N₀₁, N₁₀, N₁₁; m) = 32·genusSumS n m,
+    GenusCountU n' :  ∀ m < 9,  sturmU(N₀, N₂; m)             = 32·genusSumU n' m,
+
+`N_{st} = |embSType n s t|`, `N_r = |embUType (2n') r|` the embedding numbers by type at `2`
+(Section 3), `sturmS`, `sturmU` the polynomials of Section 5.5.
+
+- `traceOddS_iff_genusCountS`, `traceOddU_iff_genusCountU` (Lean): `TraceOddS n ⟺ GenusCountS n`,
+  `TraceOddU n' ⟺ GenusCountU n'`.
+- `genusCountS_one`, `genusCountU_one` (Lean): the identities hold at `n = 1`, `n' = 1`.
+- `tunnell_central_value_mod8_eq_1_of_genusCountS`, `tunnell_central_value_even_of_genusCountU`,
+  `L_twist_eq_zero_iff_of_genusCountS`, `L_twist_eq_zero_iff_of_genusCountU` (Lean): Tunnell's
+  formulas `L(f₃₂ ⊗ χ_{−4n}, 1) = a(n)²ϖ/(4√n)`, `L(f₃₂ ⊗ χ_{−8n'}, 1) = b(n')²ϖ/(2√(2n'))` and
+  the vanishing criteria, from `GenusCountS n`, resp. `GenusCountU n'`.
+- Computed: `GenusCountS n`, `GenusCountU n'` for all squarefree `n ≡ 1 (mod 8)`,
+  `n' ≡ 1 (mod 4)` up to `520`, and the same identities for `m ≤ 24`
+  (`tunnell_classes_interface.py`).
+
+The hypotheses name no modular form, no trace and no `L`-value: the left side counts
+representations by five quaternary and two ternary forms, the right side is a class number and
+divisor sums of quadratic characters. Their content is the analogue of Gross's Proposition 6.4
+(recalled) for the orders `S`, `U`: the number of triples `(α, β, b)`, `α`, `β` embeddings of
+`𝒪_K` of types `g`, `h` and `b` an element of reduced norm `m` of the ideal joining the classes
+`g`, `h`, counted through the decomposition `b = b₊ + b₋` of the bimodule `B = K ⊕ Kj` under
+`α ⊗ β`.
+
+Single identities contained in them:
+
+- `m = 0`: `(ΣN)² = 64c₀²`, that is `#{x² + 8p² + 8r² = n} = 4h(−4n)/u`, resp.
+  `#{y² + 4b² + 2c² = n'} = 2h(−8n')`. These are Gauss's three-squares theorem
+  `r₃(n) = 12h(−4n)`, `r₃(2n') = 12h(−8n')` for these classes (the corpus has it as
+  `S73.LegendreThreeSquares.gauss`, in terms of Hurwitz class numbers); the link to
+  `thetaKConstTerm` through the class number formula has not been written out.
+- `6·(m = 1) − (m = 5)`: `4(6F(1) − F(5)) = 4a(n)²`, resp. `8b(n')²`. This single identity
+  carries the central value.
+
+The inert-case development of the same step (`GrossHeightTunnellOrders`, `…ClK`, `…Fiber`,
+`GrossHeightTunnell`, about 12 000 lines) is written for the two orders `R₁`, `R₂`, for `2` inert
+in `K` and for `grossTraceRHS`; its ideal-theoretic part (ideal class counts against `r_K`,
+genus characters, the class number formula) is general, its local analysis at `2` and its fibre
+counts are not.
+
+### 8.3 The Hecke operator `T₅` does not shorten the route
+
+Only the `f₃₂`-component of the trace enters the central value, and on `M₂(Γ₀(32))` it is read
+off from two coefficients, `(6g₁ − g₅)/8` (Section 5.5). One could therefore hope to replace the
+nine identities by the single one `6F(1) − F(5) = a(n)²`. This needs
+`(T₅ − 6)·M₂(Γ₀(32)) ⊂ ℂ·f₃₂` for the trace itself, that is, either `dim M₂(Γ₀(32)) = 8` with a
+basis of eigenforms, or the identities `F(5m) + 5F(m/5) − 6F(m) = (F(5) − 6F(1))·a_{f₃₂}(m)`,
+`m < 9`. The corpus has the Sturm bound (nine coefficients; the form
+`η(32z)⁸/η(16z)⁴ = q⁸ + …` shows that eight do not suffice) and not the dimension; the second
+alternative is nine identities in the genus sums up to argument `40`, no smaller than
+`GenusCount`. Neither the trace side, which is uniform in `m`, nor the count of 8.2 becomes
+shorter. The route was not taken.
 
 ## 9. Tables
 
@@ -546,7 +703,12 @@ consistent with Tunnell's theorem.
 ## 10. Open points
 
 - (T_S), (T_U): the trace identities (Section 5.2). They are the only missing input for the two
-  central value formulas.
+  central value formulas. Their trace side is in Lean (Section 8.1); what is missing is the
+  coefficient side, `GenusCountS n`, `GenusCountU n'` (Section 8.2): nine identities each
+  between embedding numbers by type and formula (F).
+- Witnesses of `GenusCountS`, `GenusCountU` in Lean at a discriminant with non-trivial odd part
+  (`n = 17`, `n' = 5`): they need the values of `χ_{17}`, `χ_5`, the class numbers
+  `h(−68) = 4`, `h(−40) = 2` through `B_{1,χ}`, and `primeDiscrsOf` evaluated; not done.
 - (C_S), (C_U), (F): written proofs. They are not needed for the Lean route of Section 8, which
   works with embedding numbers by type and never forms the cycle; they are the conceptual
   content and identify the constant `1/2`.
