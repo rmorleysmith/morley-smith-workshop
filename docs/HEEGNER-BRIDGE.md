@@ -1,7 +1,6 @@
 # The Heegner bridge: Heegner points on X₀(N) without the level
 
-Lean folder: `tau-track/TauTrack/HeegnerBridge/` (seven files, 2102 lines, branch
-`deep/heegner-bridge`). Date of all searches recorded below: 14 December 2026.
+Lean folder: `tau-track/TauTrack/HeegnerBridge/` (nine files, branch `deep/heegner-bridge`). Date of all searches recorded below: 14 December 2026.
 
 The target is `TauTrack.Kolyvagin.RingClassHeegnerPoints` (`Kolyvagin/Main.lean`), the system of
 Heegner points over the ring class tower with conditions (S1)–(S5), which
@@ -48,14 +47,18 @@ functions (j(τ), j(Nτ)) and the modular polynomials at singular moduli.
 | (S2) in W(ℂ) | `ModularBridge.sum_pointC_fibre` | the above and the Hecke relation of the parametrisation |
 | w_N on Heegner points | `isHeegnerPoint_fricke` | `j_comp_fricke`, `jN_comp_fricke`, [𝔫][𝔫'] = 1 |
 
-### What is missing (details in §7)
+### Status against `RingClassHeegnerPoints` (details in §8 and §9)
 
-1. An instance of `ModularBridge` at a concrete level (fields `hx`, `hy`: the q-expansions of x, y
-   at both cusps).
-2. The passage from `ModularBridge.sum_pointC_fibre` (a statement in W(ℂ)) to the field `trace`
-   of `RingClassHeegnerPoints` (a statement in W(K[s]) with `groupRingAct` and `liftedNorm`).
-3. (S5), (S4), (S3).
-4. The degenerate conductors: f with [𝔫] = [𝔫'] in Pic(O_f).
+| Field | Status |
+|---|---|
+| `y` (S1) | `systemPoint`, level-free |
+| `trace` (S2) | `trace_systemPoint`, level-free, from the Hecke relation `hHecke` |
+| `trace_y_empty` (S5) | `exists_yK`, `heegnerYK`, level-free |
+| `frob_cong` (S3) | argument `hfrob` of `ringClassHeegnerPointsOf` |
+| `τ₀`, `σ'`, `t`, `conj_y` (S4) | arguments of `ringClassHeegnerPointsOf` |
+
+Also open: an instance of `ModularBridge` at a concrete level (task T005 for 19 and 17), and the
+degenerate conductors, f with [𝔫] = [𝔫'] in Pic(O_f).
 
 ## 1. The idea
 
@@ -254,7 +257,7 @@ folder. At level 11 the functions `X0Eleven.X`, `X0Eleven.Y` satisfy `mdiff`, `i
 by private lemmas of `Heegner/Level11Kronecker.lean` (`mdiff_X`, `X_smul`,
 `meromorphicAt_cuspFunction_X`, `map_XSeries` and the same for Y, over ℤ[1/30]); the fields
 `mer_fricke`, `coeff_fricke` (the expansions at the cusp 0) are not in the corpus in this form
-(grep `fricke` in `Heegner/Level11*.lean`: boundedness at the second cusp only, see §9).
+(grep `fricke` in `Heegner/Level11*.lean`: boundedness at the second cusp only, see §11).
 
 **Hypotheses of the theorems, each a true statement not containing the conclusion.**
 
@@ -287,6 +290,9 @@ f ≥ 13 and treats the conductor one by explicit data, `HeegnerBase11.τ₁`, `
 This bound is not yet a Lean lemma.
 
 ## 7. What remains for `RingClassHeegnerPoints`
+
+(Written before `Transport.lean` and `System.lean`; (S1), (S2), (S5) below are now done, see §8,
+and the plan for (S4) is refined in §9.)
 
 **(S1)** `y s hs` is `B.point` of the trivial class at the conductor `kolyvaginConductor s`; requires `hnd` at each of
 these conductors, hence [𝔫]² ≠ 1 in Cl(K) with the present lemmas, and the identification of
@@ -330,7 +336,137 @@ degenerate case at conductor one.
 (`LargeImage/`), the local condition (`Unramified/`), and y_K ∉ pE(K), which at level 11 came from
 `Index11/`.
 
-## 8. Restated corpus declarations
+## 8. The system over the Kolyvagin conductors (`Transport.lean`, `System.lean`)
+
+**Transport.** `mapPointToC W K L φ : ((W⁄K)⁄L)(L) →+ (W⁄ℂ)(ℂ)` applies a ring homomorphism
+φ : L →+* ℂ to the coordinates; it is `Affine.Point.mapAlong φ` followed by the cast along
+`((W⁄K)⁄L).map φ = W⁄ℂ` (a ring homomorphism out of ℚ is unique), so no ℚ-algebra structure on L
+enters and the map is the same term in every context. `mapPointCoeffToC W K ψ` is its form on
+`(W⁄K).PointCoeff`; both are injective, and `mapPointCoeffToC_incl` identifies the composite with
+the inclusion E(L) → E(Kˢ) of `abelianGaloisLevel`.
+
+```lean
+theorem mapPointToC_point (f : ℕ) [NeZero f] [DecidableEq (ringClassFieldOf K f)] (hNf) (hunit)
+    (hnd) (c : Pic (intAddMulOrder K f)) {τ : ℍ} (hτ : IsHeegnerPoint hK ψ H f hNf c τ) :
+    mapPointToC W K (ringClassFieldOf K f) (ψ.comp (ringClassFieldOf K f).val.toRingHom)
+      (B.point hK ψ H f hNf hunit hnd c) = B.pointC τ
+
+theorem sum_pow_smul_point (f q f_s : ℕ) [NeZero f] [NeZero f_s] [Fact q.Prime]
+    (hf_eq : f_s = f * q) (hqf : ¬ q ∣ f) (hinert) (hNf) (hNfs) (hunit) (hunit_s) (hnd) (hnd_s)
+    (a : ℤ) (hHecke : ∀ τ : ℍ, ∑ A ∈ primitiveReps (q : ℤ), B.pointC (toGLReal _ A • τ) =
+      a • B.pointC τ)
+    [DecidableEq (ringClassFieldOf K f_s)] (σ : AbelianGal K (ringClassFieldOf K f_s))
+    (hmem : σ ∈ (abelianGalProj (ringClassFieldOf_le hK (hf_eq ▸ dvd_mul_right f q))).ker)
+    (hord : orderOf σ = q + 1) :
+    ∑ i ∈ Finset.range (q + 1),
+      mapPointToC W K (ringClassFieldOf K f_s) (ψ.comp (ringClassFieldOf K f_s).val.toRingHom)
+        ((σ ^ (i + 1)) • B.point hK ψ H f_s hNfs hunit_s hnd_s 1) =
+      a • B.pointC (heegnerTau hK ψ H f hNf 1)
+```
+
+The powers σ, σ², …, σ^{q+1} correspond under the Artin map to the q + 1 elements of the kernel of
+Pic(O_{fq}) → Pic(O_f), and `ModularBridge.sum_pointC_fibre` evaluates the sum.
+
+**The system.** With `kolyvaginConductor s = ∏_{ℓ ∈ s} q_ℓ`:
+
+```lean
+theorem HeegnerPrime.not_isPrime_span (H : HeegnerPrime K N) (hK : Module.finrank ℚ K = 2) :
+    ¬ (Ideal.span {(N : 𝓞 K)}).IsPrime
+theorem not_dvd_kolyvaginConductor (H : HeegnerPrime K N)
+    (s : Finset (KolyvaginPlaceAway K W p B₁)) : ¬ N ∣ kolyvaginConductor s
+theorem cls_ne_cls'_of_one (hN1 : ¬ N ∣ 1) (hnd1 : H.cls hK 1 hN1 ≠ H.cls' hK 1 hN1) (f : ℕ)
+    [NeZero f] (hNf : ¬ N ∣ f) : H.cls hK f hNf ≠ H.cls' hK f hNf
+
+def systemPoint (hN1 : ¬ N ∣ 1) (hnd1 : H.cls hK 1 hN1 ≠ H.cls' hK 1 hN1)
+    (s : Finset (KolyvaginPlaceAway K W p B₁)) :
+    ((W⁄K)⁄(ringClassFieldOf K (kolyvaginConductor s))).toAffine.Point
+
+theorem trace_systemPoint (hN1) (hnd1)
+    (hgood : ∀ v : HeightOneSpectrum (𝓞 ℚ), v ∉ B₁ → HasGoodReductionAt W v)
+    (hHecke : ∀ (q : KolyvaginPlaceAway K W p B₁) (τ : ℍ),
+      ∑ A ∈ primitiveReps ((kolyvaginPrime K W p B₁ q : ℕ) : ℤ),
+        B.pointC (toGLReal (Nat.cast_ne_zero.mpr (kolyvaginPrime_prime q).ne_zero) A • τ) =
+          frobeniusTraceAt W q.1.v (hgood q.1.v q.2) • B.pointC τ)
+    (s) (q) (hq : q ∈ s) :
+    (abelianGaloisLevel (W⁄K) (ringClassFieldOf K (kolyvaginConductor s))).incl
+      (groupRingAct _ _ (liftedNorm ℤ (ringClassGen hK hdiscr … s q)
+          (kolyvaginPrime K W p B₁ q + 1)) (systemPoint hK hdiscr B ψ H hN1 hnd1 s)) =
+      frobeniusTraceAt W q.1.v (hgood q.1.v q.2) •
+        (abelianGaloisLevel (W⁄K) (ringClassFieldOf K (kolyvaginConductor (s.erase q)))).incl
+          (systemPoint hK hdiscr B ψ H hN1 hnd1 (s.erase q))
+
+theorem exists_basePointCoeff_eq_incl_sum (WK : WeierstrassCurve K)
+    (L : IntermediateField K (SeparableClosure K)) [FiniteDimensional K L] [IsAbelianGalois K L]
+    [Fintype (AbelianGal K L)] (P : (WK⁄L).toAffine.Point) :
+    ∃ yK : WK.toAffine.Point, WK.basePointCoeff yK =
+      (abelianGaloisLevel WK L).incl (∑ γ : AbelianGal K L, γ • P)
+
+def heegnerYK … : (W⁄K).toAffine.Point            -- chosen by `exists_yK`
+def ringClassHeegnerPointsOf (σ₀) (hgood) (ε : ℤ) (hN1) (hnd1) (hHecke) (hfrob) (τ₀) (hτ₀)
+    (σ') (t) (ht) (hconj) :
+    RingClassHeegnerPoints hK hdiscr σ₀ W p B₁ hgood ε (heegnerYK hK hdiscr B ψ H p B₁ hN1 hnd1)
+```
+
+`not_dvd_kolyvaginConductor` needs no hypothesis on the bad set: a Kolyvagin prime is inert and
+N, carrying an ideal of norm N, is not. (S5) is pure Galois descent: the trace of a point of
+E(L) is invariant, hence in the image of E(K) (TauCeti `mem_H0_pointCoeff_iff`). The arguments
+`hfrob`, `τ₀`, `hτ₀`, `σ'`, `t`, `ht`, `hconj` of `ringClassHeegnerPointsOf` are the fields
+`frob_cong`, `τ₀`, `τ₀_not_mem`, `σ'`, `t`, `isOfFinAddOrder_t`, `conj_y` stated for
+`systemPoint`; they are (S3) and (S4), not yet derived from the bridge.
+
+**The form of the Hecke relation asked of an instance.** For every Kolyvagin place q away from
+the bad set, with ℓ its rational prime:
+`∑ A ∈ primitiveReps (ℓ : ℤ), B.pointC (A • τ) = frobeniusTraceAt W q.1.v _ • B.pointC τ` for all
+τ ∈ ℍ. This is the Eichler–Shimura relation ∑_A P(Aτ) = a_ℓ(f)·P(τ) of the parametrisation
+combined with a_ℓ(f) = ℓ + 1 − #W(𝔽_ℓ).
+
+## 9. The remaining conditions
+
+**(S4), a route without lattices.** The field `conj_y` leaves σ'_s free, so only the following
+is needed. (a) j(−τ̄) = conj j(τ) and the same for j_N, hence conj F(τ) = F(−τ̄) for F ∈ 𝓕_N(ℚ)
+at points where D(j(τ)) ≠ 0, by `RatExpr.eq_value`. (b) The Hilbert class polynomial and Φ_N are
+rational, so for a Heegner point τ of the trivial class, j(−τ̄) = j(u) and j_N(−τ̄) = j(u') with
+Φ_N(j(u), j(u')) = 0; by the root count u' is [𝔫]u or [𝔫']u. (c) The dihedral relation
+τ₀σ_gτ₀⁻¹ = σ_{g⁻¹} on Gal(K[f]/K) (`Kolyvagin/RingClassDihedral.lean`) applied to
+j([𝔫]) = σ_{[𝔫]}^{±1} j(1) gives u' = [𝔫]⁻¹u = [𝔫']u: −τ̄ is a Heegner point for (𝔫', u).
+(d) `isHeegnerPoint_fricke` makes w_N(−τ̄) a Heegner point for (𝔫, [𝔫']u), whose point is
+σ'·y_s with σ' the Artin element of [𝔫']u. (e) A bridge relation P∘w_N = ε·P + T₀ with T₀ the
+image of a rational torsion point then gives conj y_s = ε·σ'y_s + t_s. Also needed is the
+restatement for W of the private §2 of the level-11 file: an embedding ψ of Kˢ compatible with σ₀
+and the element of G_ℚ inducing complex conjugation (`embQ`, `embK`, `complexConjQ`, about 150
+lines), and the compatibility of `conjPoint` with `mapPointCoeffToC`. Searches: `grep -rn` for
+`j.*conj`, `neg_conj`, `negConj` in TauCeti `NumberTheory/ModularForms` and in `TauTrack/Heegner`
+finds `negConj`, `X_negConj`, `Y_negConj` in `Level11JMap.lean` (level 11 only, through a private
+lemma on forms with real q-expansion) and no statement for j; `grep` for `jPic` with `starRingEnd`
+or `conj` in `MainTheoremCM.lean` finds nothing.
+
+**(S3).** As in §7: the Kronecker congruence for Φ_q transported through `RatExpr`, the
+integrality of the coordinates at primes above q, and the comparison with `ringClassRedAt`,
+`ringClassFrobRedAt`. This is the largest block and has not been started in level-free form.
+
+**Non-degeneracy for large conductors.** cls = cls' in Pic(O_f) means 𝔫² ∩ O_f is principal,
+generated by α ∈ O_f of norm N²; if α ∈ ℤ then α = ±N and 𝔫² = (N) = 𝔫𝔫', so 𝔫 = 𝔫'; otherwise
+α = a + fβ with β ∉ ℤ and N² = |α|² ≥ f²·Im(β)² ≥ f²|D|/4. A Lean proof needs the membership
+criterion of `intAddMulOrder K f` and a lower bound for the imaginary part of a non-rational
+integer of K (at level 11 this bound is the field `HeegnerBase11.hIm_lower`, supplied per field).
+
+**Degenerate conductor one.** For a field of class number one or two the two Heegner points of
+conductor one have the same (j, j_N); the root count cannot tell which of them a Hecke orbit of
+conductor q lies above, and `hecke_orbit_isHeegnerPoint` uses `hnd` at f exactly there. A system
+for such a field needs the base point as data, as at level 11 (a point τ₁ and y_K ∈ W(K)), and a
+statement tying the Hecke orbit of τ₁ to the class of 𝔫 in Pic(O_q) that does not go through
+conductor one: either the lattice description of the corpus, or a second function separating the
+two points.
+
+**The chain at level 11.** Recovering the existing system as an instance is not inexpensive:
+(i) `IsGamma0Fn 11 ℚ X0Eleven.X` and `…Y` need the private q-series of `Level11Kronecker.lean`
+restated over ℚ and the expansions of X∘w₁₁, Y∘w₁₁, which follow from the action of w₁₁ on the
+curve (a translation composed with −1) once quotients of Laurent expansions are available in the
+class (`IsGamma0Fn` has sums and products, not quotients); (ii) the fields ℚ(√−7), ℚ(√−2) of the
+existing system have class number one, so they fall under the degenerate conductor one;
+`ringClassHeegnerPointsOf` applies at level 11 to ℚ(√−39), ℚ(√−17) (D = −68), ℚ(√−79), ℚ(√−83).
+
+## 10. Restated corpus declarations
 
 The following private declarations were restated and re-proved in general form (no existing file
 was edited):
@@ -342,8 +478,10 @@ was edited):
 | `natCard_pic_mul_prime`, `natCard_ker_mapPic` | `natCard_ker_mapPic_mul` of `Level11HeegnerSystem.lean` (inert → any prime) |
 | `primitiveReps_eq_image_orbitMat`, `card_primitiveReps` | `primitiveReps_prime_eq`, `card_primitiveReps_prime` of `Level11Kronecker.lean`; here by counting roots of Φ_N instead of a classification of matrices |
 | `mem_integralIdealsPrimeTo_of_absNorm` | `N11_mem_primeTo` of `Level11HeegnerSystem.lean` (11 → N, generator → ideal of norm N) |
+| `mapPointToC`, `mapPointToC_some`, `mapPointToC_injective`, `mapPointCoeffToC`, `mapPointCoeffToC_injective`, `mapPointCoeffToC_incl` | same names in `Level11HeegnerSystem.lean` §2 (`curve11a2` over ℤ → any W over ℚ; `Affine.Point.map` → `mapAlong`) |
+| `sum_pow_smul_point`, `trace_systemPoint` | `sum_pow_smul_yHeegner`, `trace_yAtLevel` of `Level11HeegnerSystem.lean` §4.2: the same passage from a generator of order q + 1 to the kernel of Pic(O_{fq}) → Pic(O_f); the evaluation of the sum is `ModularBridge.sum_pointC_fibre` |
 
-## 9. Searches (14 December 2026)
+## 11. Searches (14 December 2026)
 
 * `grep -rn "j_surjective\|surjective_j"` in `tau-track/TauTrack` and
   `.lake/packages/TauCeti`: no hit. Surjectivity of j is not used; `exists_j_eq_jPic` obtains a
@@ -363,7 +501,7 @@ was edited):
   matrix identities and four boundedness statements at the second cusp; no q-expansion of X∘w₁₁
   or Y∘w₁₁.
 
-## 10. Background
+## 12. Background
 
 Gross, *Heegner points on X₀(N)* (recalled): Heegner points as triples (O, 𝔫, [𝔞]), the action
 of Gal(K[f]/K), of w_N and of the Hecke operators. Shimura reciprocity for modular functions with
