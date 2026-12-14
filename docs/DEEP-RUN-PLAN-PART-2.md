@@ -104,7 +104,7 @@ From the third scan. Line counts are estimates made by reading the code, not by 
 
 ### 7.3 Kohnen–Zagier beyond dimension one
 
-**Update (14 Dec 2026, later).** Steps (1) and (2) are done (STRUCTURES 1.271, `docs/KOHNEN-ZAGIER-DIMENSION-TWO.md`): the averaged formula in every dimension (both signs of `D`), and weight 24 individually for both eigenforms at `D = 1, 5`. The "real gap" (orthogonality) was closed by the frequency-4 coefficient of the adjoint lift instead of `T(p²)` on the plus space. Next: Kohnen's relation at every `D`.
+**Update (14 Dec 2026, later).** Steps (1) and (2) are done (STRUCTURES 1.271, `docs/KOHNEN-ZAGIER-DIMENSION-TWO.md`): the averaged formula in every dimension (both signs of `D`), and weight 24 individually for both eigenforms at `D = 1, 5`. The "real gap" (orthogonality) was closed by the frequency-4 coefficient of the adjoint lift instead of `T(p²)` on the plus space. Next: Kohnen's relation at every `D`. *Done (1.274): `T(4)` on the plus space and `T₂ ∘ Φ_D = Φ_D ∘ T(4)`; weight 24 holds for every fundamental `D > 0`.*
 
 **Update (14 Dec 2026, later).** The odd values are done: `L(Δ, n) > 0` for every integer `1 ≤ n ≤ 11` (`ShimuraKohnen/DeltaCriticalValuesPos.lean`, STRUCTURES 1.263).
 
@@ -171,6 +171,6 @@ With 1 and 3 in place, "analytic rank at most 1 implies the rank and finiteness 
 
 1. The odd-part trace for the classes `n ≡ 1, 2 (mod 8)` is done (STRUCTURES 1.269); in progress: the coefficient count `GenusCountS/U`. Earlier wording: the odd-part trace and coefficient count of the classes `n ≡ 1, 2`. Done: §2 (BSD for 11a1, `Ш = 0`), §7.2 (`J⁽³⁾ = 0`), §3 (norm and constant), §5 (levels 17, 19, 43, 53, 61 and 37b1).
 2. Small fills, done: §7.2 (`J⁽ⁿ⁾ ≠ 0`, `J⁽²⁾ = 0`), §7.3 (odd values of `L(Δ, s)`).
-3. Next large pieces, by value against cost: §7.1 (done, 1.270, 1.272; level 32 at the remaining cusps is task T004) and §7.3 (1)–(2) (done, 1.271; Kohnen's relation at every `D` in progress), branches `deep/siegel-level`, `deep/kz`; then §9.5: the level-free Heegner bridge (item 1), the derivative of `rsLambda` at 1 and the vocabulary bridge for 11a1 (items 3(a), 4).
+3. Next large pieces, by value against cost: §7.1 (done, 1.270, 1.272; level 32 at the remaining cusps is task T004) and §7.3 (1)–(2) (done, 1.271, 1.274: weight 24 at every fundamental `D > 0`; generalisation is task T006), branches `deep/siegel-level`, `deep/kz`; then §9.5: the level-free Heegner bridge (item 1), the derivative of `rsLambda` at 1 and the vocabulary bridge for 11a1 (items 3(a), 4).
 4. Promotion: §4.2 now; §4.3 batch by batch; §4.1 with its conversion script.
 5. §6: done.
