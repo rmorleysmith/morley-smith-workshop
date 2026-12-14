@@ -10,9 +10,11 @@ Reads the lattices `g 2 j = I_2⁻¹ I_j` (j = 0, 1, 2, 3) of
    checks that G = 4 x f² is the integral combination `cG` of the products θ_iθ_j;
 3. with F = (θ_2 − θ_3)² = 4f², φ = θ_2 − θ_3, h = F·θG − G·θF, I = 4G³ + 4G²F + F³, checks the
    weight-20 identity 4h² = φ²·F·I for the coefficients q⁰, …, q^NCHECK in exact integers;
-4. writes
-     tau-track/TauTrack/BSDLadder/Theta43.lean        (tables to q^73, packed histograms)
-     tau-track/TauTrack/BSDLadder/Coeffs43.lean       (the identity to q^73, Kronecker certificate)
+4. computes the Kronecker data of the identity at the base 2^136 (the evaluation of
+   S = 4h² − φ²·F·I is divisible by B^74 and its l¹ bound is below B), the two kernel checks of
+   tau-track/TauTrack/BSDLadder/X0FortyThreeShells.lean (`eS_mod`, `mS_lt`; that file is written
+   by hand and computes the same numbers from the tables);
+5. writes tau-track/TauTrack/BSDLadder/Theta43.lean (tables to q^73, packed histograms).
 
 Sturm's bound for weight 20 on Γ₀(43) (index 44) is ⌊20·44/12⌋ = 73.
 
