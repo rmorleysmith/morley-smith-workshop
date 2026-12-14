@@ -59,15 +59,19 @@ def Y3 (a1 a2 a3 c1 c2 c3 w0 w1 w2 w3 : ℤ) : ℤ :=
 def InP5 (y0 y1 y2 y3 : ℤ) : Prop :=
   (8 : ℤ) ∣ y0 ∧ (8 : ℤ) ∣ y1 ∧ (8 : ℤ) ∣ y2 ∧ (8 : ℤ) ∣ y3 ∧ (16 : ℤ) ∣ y0 + y1 + y2 + y3
 
-instance (y0 y1 y2 y3 : ℤ) : Decidable (InP5 y0 y1 y2 y3) := by unfold InP5; infer_instance
+instance (y0 y1 y2 y3 : ℤ) : Decidable (InP5 y0 y1 y2 y3) :=
+  inferInstanceAs (Decidable ((8 : ℤ) ∣ y0 ∧ (8 : ℤ) ∣ y1 ∧ (8 : ℤ) ∣ y2 ∧ (8 : ℤ) ∣ y3 ∧
+    (16 : ℤ) ∣ y0 + y1 + y2 + y3))
 
 /-- `αb − bβ ∈ P⁵`. -/
 def Glue (a1 a2 a3 c1 c2 c3 w0 w1 w2 w3 : ℤ) : Prop :=
   InP5 (Y0 a1 a2 a3 c1 c2 c3 w0 w1 w2 w3) (Y1 a1 a2 a3 c1 c2 c3 w0 w1 w2 w3)
     (Y2 a1 a2 a3 c1 c2 c3 w0 w1 w2 w3) (Y3 a1 a2 a3 c1 c2 c3 w0 w1 w2 w3)
 
-instance (a1 a2 a3 c1 c2 c3 w0 w1 w2 w3 : ℤ) : Decidable (Glue a1 a2 a3 c1 c2 c3 w0 w1 w2 w3) := by
-  unfold Glue; infer_instance
+instance (a1 a2 a3 c1 c2 c3 w0 w1 w2 w3 : ℤ) : Decidable (Glue a1 a2 a3 c1 c2 c3 w0 w1 w2 w3) :=
+  inferInstanceAs (Decidable (InP5 (Y0 a1 a2 a3 c1 c2 c3 w0 w1 w2 w3)
+    (Y1 a1 a2 a3 c1 c2 c3 w0 w1 w2 w3) (Y2 a1 a2 a3 c1 c2 c3 w0 w1 w2 w3)
+    (Y3 a1 a2 a3 c1 c2 c3 w0 w1 w2 w3)))
 
 theorem pureQ_mul_sub (a1 a2 a3 c1 c2 c3 : ℤ) (w : Fin 4 → ℤ) :
     pureQ a1 a2 a3 * ofCoord hurB w - ofCoord hurB w * pureQ c1 c2 c3 =
@@ -78,14 +82,15 @@ theorem pureQ_mul_sub (a1 a2 a3 c1 c2 c3 : ℤ) (w : Fin 4 → ℤ) :
   rw [ofCoord_hurB]
   ext <;> simp [pureQ, Y0, Y1, Y2, Y3] <;> ring
 
-private theorem sq_mod_eight (t : ℤ) :
-    (t % 2 = 0 ∧ (t ^ 2 % 8 = 0 ∨ t ^ 2 % 8 = 4)) ∨ (t % 2 = 1 ∧ t ^ 2 % 8 = 1) := by
+/-- Squares modulo `8`. -/
+theorem sq_mod_eight (t : ℤ) :
+    (t % 4 = 0 ∧ t ^ 2 % 8 = 0) ∨ (t % 4 = 2 ∧ t ^ 2 % 8 = 4) ∨ (t % 2 = 1 ∧ t ^ 2 % 8 = 1) := by
   have h : t % 8 = 0 ∨ t % 8 = 1 ∨ t % 8 = 2 ∨ t % 8 = 3 ∨ t % 8 = 4 ∨ t % 8 = 5 ∨ t % 8 = 6 ∨
       t % 8 = 7 := by omega
   have h2 : t ^ 2 % 8 = (t % 8) ^ 2 % 8 := by rw [pow_two, pow_two, Int.mul_emod]
   rcases h with h | h | h | h | h | h | h | h <;> rw [h] at h2 <;> norm_num at h2 <;> omega
 
-private theorem sq_mod_two (t : ℤ) : t ^ 2 % 2 = t % 2 := by
+theorem sq_mod_two (t : ℤ) : t ^ 2 % 2 = t % 2 := by
   rcases Int.emod_two_eq_zero_or_one t with h | h <;> rw [pow_two, Int.mul_emod, h] <;> norm_num
 
 /-- A sum of four squares divisible by `8` has all four terms even. -/
@@ -433,8 +438,12 @@ def lat (Nm : Matrix (Fin 4) (Fin 4) ℤ) (w0 w1 w2 w3 : ℤ) : Prop :=
   (4 : ℤ) ∣ Nm 2 0 * w0 + Nm 2 1 * w1 + Nm 2 2 * w2 + Nm 2 3 * w3 ∧
   (4 : ℤ) ∣ Nm 3 0 * w0 + Nm 3 1 * w1 + Nm 3 2 * w2 + Nm 3 3 * w3
 
-instance (Nm : Matrix (Fin 4) (Fin 4) ℤ) (w0 w1 w2 w3 : ℤ) : Decidable (lat Nm w0 w1 w2 w3) := by
-  unfold lat; infer_instance
+instance (Nm : Matrix (Fin 4) (Fin 4) ℤ) (w0 w1 w2 w3 : ℤ) : Decidable (lat Nm w0 w1 w2 w3) :=
+  inferInstanceAs (Decidable (
+    (4 : ℤ) ∣ Nm 0 0 * w0 + Nm 0 1 * w1 + Nm 0 2 * w2 + Nm 0 3 * w3 ∧
+    (4 : ℤ) ∣ Nm 1 0 * w0 + Nm 1 1 * w1 + Nm 1 2 * w2 + Nm 1 3 * w3 ∧
+    (4 : ℤ) ∣ Nm 2 0 * w0 + Nm 2 1 * w1 + Nm 2 2 * w2 + Nm 2 3 * w3 ∧
+    (4 : ℤ) ∣ Nm 3 0 * w0 + Nm 3 1 * w1 + Nm 3 2 * w2 + Nm 3 3 * w3))
 
 theorem lat_iff_mulVec (Nm : Matrix (Fin 4) (Fin 4) ℤ) (w : Fin 4 → ℤ) :
     lat Nm (w 0) (w 1) (w 2) (w 3) ↔ ∀ i, (4 : ℤ) ∣ (Nm *ᵥ w) i := by
@@ -489,5 +498,167 @@ the Hurwitz order of reduced norm `m`, and `32 ∣ nrd(αb − bβ)`. -/
 noncomputable def hurwitzCount (N m : ℕ) : ℕ :=
   ∑ a ∈ vec3 N, ∑ c ∈ vec3 N,
     (commSet (pureQ a.1 a.2.1 a.2.2) (pureQ c.1 c.2.1 c.2.2) m).ncard
+
+/-! ## Units of the Hurwitz order and the symmetries of the count -/
+
+/-- `ω = (1 + i + j + k)/2`. -/
+def omegaQ : B2 := ⟨1 / 2, 1 / 2, 1 / 2, 1 / 2⟩
+
+/-- `ω⁻¹ = (1 − i − j − k)/2`. -/
+def omegaQ' : B2 := ⟨1 / 2, -1 / 2, -1 / 2, -1 / 2⟩
+
+theorem omegaQ_mem : omegaQ ∈ hurwitz :=
+  ⟨![0, 0, 0, 1], by rw [ofCoord_hurB]; ext <;> simp [omegaQ]⟩
+
+theorem omegaQ'_mem : omegaQ' ∈ hurwitz :=
+  ⟨![1, 0, 0, -1], by rw [ofCoord_hurB]; ext <;> norm_num [omegaQ']⟩
+
+theorem omegaQ_mul : omegaQ * omegaQ' = 1 := by
+  ext <;> simp [omegaQ, omegaQ'] <;> norm_num
+
+theorem omegaQ'_mul : omegaQ' * omegaQ = 1 := by
+  ext <;> simp [omegaQ, omegaQ'] <;> norm_num
+
+theorem nrd_omegaQ : nrd omegaQ = 1 := by simp [nrd, omegaQ]; norm_num
+
+theorem nrd_omegaQ' : nrd omegaQ' = 1 := by simp [nrd, omegaQ']; norm_num
+
+theorem omegaQ_conj (a1 a2 a3 : ℤ) : omegaQ * pureQ a1 a2 a3 * omegaQ' = pureQ a3 a1 a2 := by
+  ext <;> simp [omegaQ, omegaQ', pureQ] <;> ring
+
+/-- `i` and `−i`. -/
+def iQ : B2 := ⟨0, 1, 0, 0⟩
+
+/-- `i⁻¹ = −i`. -/
+def iQ' : B2 := ⟨0, -1, 0, 0⟩
+
+theorem iQ_mem : iQ ∈ hurwitz := by simpa [iQ] using mem_hurwitz_of_int 0 1 0 0
+
+theorem iQ'_mem : iQ' ∈ hurwitz := by simpa [iQ'] using mem_hurwitz_of_int 0 (-1) 0 0
+
+theorem iQ_mul : iQ * iQ' = 1 := by ext <;> simp [iQ, iQ']
+
+theorem iQ'_mul : iQ' * iQ = 1 := by ext <;> simp [iQ, iQ']
+
+theorem nrd_iQ : nrd iQ = 1 := by simp [nrd, iQ]
+
+theorem nrd_iQ' : nrd iQ' = 1 := by simp [nrd, iQ']
+
+theorem iQ_conj (a1 a2 a3 : ℤ) : iQ * pureQ a1 a2 a3 * iQ' = pureQ a1 (-a2) (-a3) := by
+  ext <;> simp [iQ, iQ', pureQ]
+
+private theorem one_mem_h : (1 : B2) ∈ hurwitz := hurwitz.one_mem
+
+private theorem nrd_one' : nrd (1 : B2) = 1 := by simp [nrd]
+
+/-- The cyclic rotation `(a₁, a₂, a₃) ↦ (a₃, a₁, a₂)`: conjugation by `ω`. -/
+def rot : (ℤ × ℤ × ℤ) ≃ (ℤ × ℤ × ℤ) where
+  toFun a := (a.2.2, a.1, a.2.1)
+  invFun a := (a.2.1, a.2.2, a.1)
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+theorem rot_mem_vec3 {N : ℕ} (a : ℤ × ℤ × ℤ) : a ∈ vec3 N ↔ rot a ∈ vec3 N := by
+  simp only [mem_vec3, rot, Equiv.coe_fn_mk]
+  constructor <;> intro h <;> linarith
+
+/-- The count for one pair `(α, β)`. -/
+noncomputable def pairCount (m : ℕ) (a c : ℤ × ℤ × ℤ) : ℕ :=
+  (commSet (pureQ a.1 a.2.1 a.2.2) (pureQ c.1 c.2.1 c.2.2) m).ncard
+
+theorem pairCount_rot_left (m : ℕ) (a c : ℤ × ℤ × ℤ) :
+    pairCount m (rot a) c = pairCount m a c := by
+  have h := ncard_commSet_conj omegaQ_mem omegaQ'_mem one_mem_h one_mem_h omegaQ_mul omegaQ'_mul
+    (one_mul 1) (one_mul 1) nrd_omegaQ nrd_omegaQ' nrd_one' nrd_one' (pureQ a.1 a.2.1 a.2.2)
+    (pureQ c.1 c.2.1 c.2.2) m
+  rw [omegaQ_conj, one_mul, mul_one] at h
+  exact h
+
+theorem pairCount_rot_right (m : ℕ) (a c : ℤ × ℤ × ℤ) :
+    pairCount m a (rot c) = pairCount m a c := by
+  have h := ncard_commSet_conj one_mem_h one_mem_h omegaQ_mem omegaQ'_mem (one_mul 1) (one_mul 1)
+    omegaQ_mul omegaQ'_mul nrd_one' nrd_one' nrd_omegaQ nrd_omegaQ' (pureQ a.1 a.2.1 a.2.2)
+    (pureQ c.1 c.2.1 c.2.2) m
+  rw [omegaQ_conj, one_mul, mul_one] at h
+  exact h
+
+/-- The reflection `(a₁, a₂, a₃) ↦ (a₁, −a₂, −a₃)`: conjugation by `i`. -/
+def flipI : (ℤ × ℤ × ℤ) ≃ (ℤ × ℤ × ℤ) where
+  toFun a := (a.1, -a.2.1, -a.2.2)
+  invFun a := (a.1, -a.2.1, -a.2.2)
+  left_inv a := by simp
+  right_inv a := by simp
+
+theorem flipI_mem_vec3 {N : ℕ} (a : ℤ × ℤ × ℤ) : a ∈ vec3 N ↔ flipI a ∈ vec3 N := by
+  simp only [mem_vec3, flipI, Equiv.coe_fn_mk, neg_sq]
+
+theorem pairCount_flip_left (m : ℕ) (a c : ℤ × ℤ × ℤ) :
+    pairCount m (flipI a) c = pairCount m a c := by
+  have h := ncard_commSet_conj iQ_mem iQ'_mem one_mem_h one_mem_h iQ_mul iQ'_mul
+    (one_mul 1) (one_mul 1) nrd_iQ nrd_iQ' nrd_one' nrd_one' (pureQ a.1 a.2.1 a.2.2)
+    (pureQ c.1 c.2.1 c.2.2) m
+  rw [iQ_conj, one_mul, mul_one] at h
+  exact h
+
+theorem pairCount_flip_right (m : ℕ) (a c : ℤ × ℤ × ℤ) :
+    pairCount m a (flipI c) = pairCount m a c := by
+  have h := ncard_commSet_conj one_mem_h one_mem_h iQ_mem iQ'_mem (one_mul 1) (one_mul 1)
+    iQ_mul iQ'_mul nrd_one' nrd_one' nrd_iQ nrd_iQ' (pureQ a.1 a.2.1 a.2.2)
+    (pureQ c.1 c.2.1 c.2.2) m
+  rw [iQ_conj, one_mul, mul_one] at h
+  exact h
+
+/-- **A rotation-invariant sum over the vectors of norm `N`** is three times the sum over the
+vectors satisfying `P`, when exactly one of `a`, `rot a`, `rot (rot a)` satisfies `P`. -/
+theorem sum_vec3_rot {N : ℕ} (P : ℤ × ℤ × ℤ → Prop) [DecidablePred P]
+    (hP : ∀ a ∈ vec3 N, (if P a then 1 else 0) + (if P (rot a) then 1 else 0) +
+      (if P (rot (rot a)) then 1 else 0) = (1 : ℕ))
+    (g : ℤ × ℤ × ℤ → ℕ) (hg : ∀ a, g (rot a) = g a) :
+    ∑ a ∈ vec3 N, g a = 3 * ∑ a ∈ (vec3 N).filter P, g a := by
+  have h1 : ∑ a ∈ vec3 N, g a = ∑ a ∈ vec3 N, ((if P a then g a else 0) +
+      (if P (rot a) then g (rot a) else 0) +
+      (if P (rot (rot a)) then g (rot (rot a)) else 0)) := by
+    refine Finset.sum_congr rfl fun a ha ↦ ?_
+    have h := hP a ha
+    rw [hg (rot a), hg a]
+    by_cases p1 : P a <;> by_cases p2 : P (rot a) <;> by_cases p3 : P (rot (rot a)) <;>
+      simp [p1, p2, p3] at h ⊢
+  have h2 : ∑ a ∈ vec3 N, (if P (rot a) then g (rot a) else 0) =
+      ∑ a ∈ vec3 N, (if P a then g a else 0) :=
+    Finset.sum_equiv rot (fun a ↦ rot_mem_vec3 a) fun _ _ ↦ rfl
+  have h3 : ∑ a ∈ vec3 N, (if P (rot (rot a)) then g (rot (rot a)) else 0) =
+      ∑ a ∈ vec3 N, (if P a then g a else 0) :=
+    Finset.sum_equiv (rot.trans rot)
+      (fun a ↦ (rot_mem_vec3 a).trans (rot_mem_vec3 (rot a))) fun _ _ ↦ rfl
+  rw [h1, Finset.sum_add_distrib, Finset.sum_add_distrib, h2, h3, Finset.sum_filter]
+  ring
+
+/-- The count of (H) over the vectors satisfying `P`, for a predicate selecting one vector in
+each rotation orbit: a factor `9`. -/
+theorem hurwitzCount_eq_nine {N : ℕ} (P : ℤ × ℤ × ℤ → Prop) [DecidablePred P]
+    (hP : ∀ a ∈ vec3 N, (if P a then 1 else 0) + (if P (rot a) then 1 else 0) +
+      (if P (rot (rot a)) then 1 else 0) = (1 : ℕ)) (m : ℕ) :
+    hurwitzCount N m =
+      9 * ∑ a ∈ (vec3 N).filter P, ∑ c ∈ (vec3 N).filter P, pairCount m a c := by
+  have h1 : hurwitzCount N m = ∑ a ∈ vec3 N, ∑ c ∈ vec3 N, pairCount m a c := rfl
+  rw [h1, sum_vec3_rot P hP (fun a ↦ ∑ c ∈ vec3 N, pairCount m a c)
+    (fun a ↦ Finset.sum_congr rfl fun c _ ↦ pairCount_rot_left m a c)]
+  have h2 : ∀ a, ∑ c ∈ vec3 N, pairCount m a c = 3 * ∑ c ∈ (vec3 N).filter P, pairCount m a c :=
+    fun a ↦ sum_vec3_rot P hP (fun c ↦ pairCount m a c) (fun c ↦ pairCount_rot_right m a c)
+  simp only [h2, ← Finset.mul_sum]
+  ring
+
+/-- Sums of a function of a type: grouping by the value of the type. -/
+theorem sum_comp_fiber {ι : Type*} (s : Finset ι) (τ : ι → ℤ) (T : Finset ℤ)
+    (hτ : ∀ a ∈ s, τ a ∈ T) (f : ℤ → ℕ) :
+    ∑ a ∈ s, f (τ a) = ∑ t ∈ T, (s.filter fun a ↦ τ a = t).card * f t := by
+  calc ∑ a ∈ s, f (τ a) = ∑ a ∈ s, ∑ t ∈ T, if τ a = t then f t else 0 := by
+        refine Finset.sum_congr rfl fun a ha ↦ ?_
+        rw [Finset.sum_ite_eq T (τ a) f]
+        simp [hτ a ha]
+    _ = ∑ t ∈ T, ∑ a ∈ s, if τ a = t then f t else 0 := Finset.sum_comm
+    _ = ∑ t ∈ T, (s.filter fun a ↦ τ a = t).card * f t := by
+        refine Finset.sum_congr rfl fun t _ ↦ ?_
+        rw [← Finset.sum_filter, Finset.sum_const, smul_eq_mul]
 
 end TauTrack.GrossZagier.TunnellClasses
