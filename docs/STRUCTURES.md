@@ -8744,3 +8744,63 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Birch–Swinnerton-Dyer (1965) computed this value; the route here is the one of `S56/CentralValue27Final.lean` at conductor 27 (Mellin transform, a theta substitution, a beta integral), with Jacobi's quartic identity in the place of the cubic theta identity: the modular parametrisation of the Fermat quartic `X⁴ + Y⁴ = 1` by `X = φ(−w)/φ(w)`.
 - **Could parallel.** `L(E_n, 1)` for the twists (Tunnell's `c_n²`): `Theorem level32(d)` of the paper becomes an exact value `L(E_n, 1) = c_n²·Ω/(8·…√n)` once the ratio theorem is combined with this.
 - **Open.** `c₂ = 2` and `#E(ℚ)_tors = 4` as Lean statements about `E32Q`, giving the full BSD formula for `32a2` up to `Ш`.
+
+### 1.255 Kronecker certificates (`KroneckerCert`), `Coeffs389` by the kernel, and modularity and the rank clause of BSD for 389a1 without hypotheses
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only; the kernel computations are `decide +kernel`, each about 30 s and 11 GB for the theta tables, a few seconds for the identity):
+  - `TauTrack/BSDLadder/KroneckerCert.lean`:
+    - **Shells from a packed histogram.** `boxPow B N f b₀ b₁ b₂ b₃` is the sum of `B^{f(x)/2}` over a box; **`boxPow_eq_sum`**: it is `∑_{m ≤ N} shellCount(2m)·Bᵐ`; **`shellCount_eq_of_boxPow`**: when `B` exceeds the number of points of the box the shells are the base-`B` digits, so one kernel computation gives all `r(2m)`, `m ≤ N`; **`agree_of_boxPow`** for the theta series of a lattice of level 389.
+    - **Identities from one evaluation.** `ev B N A = ∑_{n ≤ N} aₙBⁿ`, `nu N A = ∑_{n ≤ N} |aₙ|`; **`ev_mul_modEq`** (multiplicative modulo `B^{N+1}`), **`nu_mul_le`** (submultiplicative), **`coeff_eq_zero_of_ev`**; `Cert B N A e m` closed under `+`, `−`, `·`, integer multiples (`Cert.add`, `Cert.sub`, `Cert.mul`, `Cert.C_mul`), **`Cert.coeff_eq_zero`**; `cert_of_agree`, `cert_theta_of_agree` for a series given by a table and for `q d/dq` of it.
+  - `TauTrack/BSDLadder/Coeffs389/Theta{0,1,2,4,5,6,8,9,11,13,14,15,17,20}.lean`: the theta series of the 14 lattices in the support of the eigenvector, to `q⁶⁵⁰` (`hist650_k`, `agree650_k`).
+  - `TauTrack/BSDLadder/Coeffs389/Proof.lean`: **`coeffs389 : Coeffs389`** (base `B = 2¹⁸⁷`; `eS_mod`: `B⁶⁵¹ ∣ eS`; `mS_lt`: the `ℓ¹` bound is below `B`), and without hypotheses **`rel389`**, **`traces389`** (Eichler–Shimura for 389a1), **`coeff_eq_LFunction_389a1`** (modularity: `aₙ(f) = aₙ(E)` for every `n`), **`analyticOrderNatAt_eq_finrank_389a1`** and **`analyticOrderNatAt_eq_two_389a1`** (every continuation of `L(E, s)` to an open set containing 1 vanishes there to order exactly `2 = rank E(ℚ)`).
+  - Generator: `scripts/numerics/coeffs389_lean.py` (also checks the identity in exact arithmetic).
+  - No named inputs. `Coeffs389` was the last hypothesis of the 389a1 strand (1.154, 1.161, 1.190 and `Traces389Feasibility.lean`).
+- **Statement.** The rank clause of the Birch–Swinnerton-Dyer conjecture for the curve of rank 2 and conductor 389, with modularity proved inside the corpus: the newform is a combination of theta series of 22 quaternary lattices, the parametrisation `X₀(389) → E` is a weight-20 identity among them, Sturm's bound reduces it to 651 coefficients, and the kernel checks those by one evaluation.
+- **Classical link.** Kronecker's substitution (1882) for polynomial identities; Sturm (1987); Eichler (1954), Shimura (1958), Honda (1968) for the passage from the parametrisation to the traces; the rank 2 and the vanishing of `L(389a1, s)` to order 2 go back to Mestre and to Buhler–Gross–Zagier (1985) for the method. The link made here: an `ℓ¹` bound in the place of a degree bound makes Kronecker's substitution sound for truncated power series, so a Sturm-bound check of any polynomial identity among theta series costs two integer facts.
+- **Could parallel.** Any hypothesis of the corpus that is a finite coefficient identity between products of theta series or eta quotients (modular parametrisations at other levels, Hecke eigenform checks, Sturm-bound comparisons at higher level or weight).
+- **Open.** The leading coefficient `L″(389a1, 1)/2` against regulator and periods; `Ш(389a1)`.
+
+### 1.256 `Ш(11a1/ℚ)[p] = 0` at every prime inert in `ℚ(√−7)` or `ℚ(√−2)`: the Heegner points are divisible by no `n ≥ 3`, by an explicit height bound and a kernel sieve for integral points
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only), `TauTrack/Index11/`:
+  - `HeightBound.lean`: for an integral Weierstrass equation, `H(2P)·gcd(F, G) = max(|F|, |G|)` with the homogenised duplication forms (`ptHeight_two_nsmul_some`); `DupBounds W ε n K` (three explicit inputs) gives `4h(P) − log(nε) ≤ h(2P) ≤ 4h(P) + log K`, hence **`naiveHeight_sub_le_canonicalHeight`**, **`canonicalHeight_le_naiveHeight_add`** (`|ĥ − h|` bounded by explicit constants, by the telescoping series for TauCeti's canonical height); `gcd_dvd_of_identities` (the gcd from two Bézout identities of degree 7); `DupBounds.pow_le_of_nsmul_eq`; `false_of_nsmul_eq_of_eq_or`.
+  - `HeightBoundTwists.lean`: `dupBounds_twistModel_neg7` (`ε = 2¹⁰·7⁶·11⁵`, `n = 32`, `K = 16391873`), `dupBounds_twistModel_neg8` (`ε = 2²⁸·11⁵`, `n = 36`, `K = 27217921`).
+  - `IntegralDescent.lean`: **`exists_intCast_eq_of_nsmul_eq_some`**: if `n • R` is an integral affine point then so is `R` (formal group at every prime).
+  - `IntegralPoints.lean`: the integral points with `|x| ≤ 112944` on `E^{(−7)}` have `x ∈ {−96, 21, 36, 168}`, and with `|x| ≤ 151295` on `E^{(−8)}` have `x ∈ {−28, 16, 49, 1424}` (a sieve over 20 moduli, 14 blocks of `decide +kernel`, peak 4.3 GB).
+  - `AllPrimes.lean`: **`nsmul_ne_twistPointNeg7`**, **`nsmul_ne_twistPointNeg8`**: `n • R ≠ T` for every `n ≥ 3` and every rational point `R`.
+  - `ShaInert.lean`: `heegnerPoint_not_mem_nsmul`, `heegnerPointNeg8_not_mem_nsmul`; **`torsionBy_sha_curve11a2_eq_bot_of_inert`** and **`torsionBy_sha_curve11a2_eq_bot_of_mod`** (`p ≡ 3, 5, 6 mod 7` or `p ≡ 5, 7 mod 8`); **`birchSwinnertonDyer_curve11a2_of_sha_split`**: the Birch–Swinnerton-Dyer formula for 11a1 follows from `Ш[p] = 0` at the primes split in both fields.
+  - Scripts: `scripts/numerics/height_bound_11a1_twists.py`, `scripts/numerics/integral_points_sieve.py`.
+  - No named inputs in the `Ш[p]` theorems. The one hypothesis of the BSD restatement is `Ш[p] = 0` at the primes with `(−7/p) = (−8/p) = 1`.
+- **Statement.** Kolyvagin's theorem in the corpus (`kolyvagin_11a1_Kneg7_unconditional` and its `−8` companion) needs, for each prime, that the Heegner point is not divisible by `p`. It was known for nine primes by separate certificates. It now holds for all primes at once, so `Ш(11a1/ℚ)[p]` vanishes on a set of primes of density 3/4.
+- **Classical link.** Kolyvagin (1988, 1990); Gross–Zagier (1986) for the index; Silverman (1990) for the difference between the canonical and the naive height. The link made here: no Mordell–Weil generator and no regulator are needed. Since `2T` is integral, integrality descends to `2R`; the height bound makes the search finite; the doubling formula and torsion-freeness finish. The explicit constants come from Bézout identities for the duplication forms, not from Silverman's general bounds.
+- **Could parallel.** The same four steps for the Heegner points of 37a1 and for any Heegner point with an integral multiple; the height comparison `DupBounds` is stated for every integral Weierstrass equation.
+- **Open.** The split primes (Mazur's control theorem, or a third imaginary quadratic field: each new field with a Kolyvagin theorem removes the primes inert in it); `p = 11` (Tate uniformisation).
+
+### 1.257 Level 43: the newform of 43a1 as a half-difference of theta series, modularity of 43a1, `L(43a1, 1) = 0`, and the orbital vanishing from the dual family
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only):
+  - `Siegel/EvenQuatGramCusp.lean`: **`EvenQuatGram.halfDiffCusp`**: for two even quaternary Gram matrices of prime level `N`, `(θ_c − θ_d)/2` is a cusp form of weight 2 on `Γ₀(N)`, with its `q`-expansion (`qExpansion_halfDiffCusp_coeff`).
+  - `BSDLadder/KroneckerTheta.lean`: `thetaZ`, `agree_thetaZ_of_boxPow`: the packed-histogram table of 1.255 for every `EvenQuatGram N`.
+  - `BSDLadder/Newform43.lean`: **`newform43 : Newform 43 2`** with underlying form `(θ_{2,2} − θ_{2,3})/2` in the notation of `PrimeLevelDuality/Level43.lean`; `frickeSign_newform43 = 1`, `odd_analyticRank_newform43`, **`L_newform43_one : L(f₄₃, 1) = 0`**.
+  - `BSDLadder/X0FortyThreeShells.lean`, `X0FortyThreeCurve.lean`: **`rel43`**, the weight-20 identity `4h² = φ²·F·(4G³ + 4G²F + F³)` in `ℤ⟦q⟧` (`x = G/F`, `y² + y = x³ + x²`), by a Kronecker certificate to `q⁷³` and Sturm's bound in `M₂₀(Γ₀(43))`.
+  - `BSDLadder/Curve43a1.lean`, `Traces43Honda.lean`: **`traces43`**, **`modularity_E43Q`** (`a_n(E) = a_n(f₄₃)` for all `n`), `LFunction_E43Q_eq_halfDiff`, `exists_isContinuationOn_univ_E43Q`.
+  - `BSDLadder/Analytic43.lean`: **`continuation_E43Q_one_eq_zero`**, `analyticOrder_odd_E43Q`: every continuation of `L(43a1, s)` vanishes at 1 to odd order.
+  - `GrossZagier/OrbitalBocherer43.lean`: **`orbitalBochererSum43a_eq_zero`** (the level-43 form of `orbitalBochererSum37a_eq_zero`), `orbitalSum_bilinear_eq_zero`.
+  - Generator: `scripts/numerics/level43_lean.py`. No named inputs.
+- **Statement.** The anti-invariant vector of the dual family at level 43 (1.253) is a newform: its theta combination is the eigenform of 43a1, the curve is parametrised by theta series of the same lattices, and the vanishing of the class-weighted orbital sums is a statement about that form.
+- **Classical link.** Eichler's basis problem at prime level; Honda (1968); Gross (1987) for the class-weighted sums. The link made here: the sign of the functional equation, the central zero and the orbital vanishing all come from the one permutation `w` of the classes.
+- **Could parallel.** Levels 53 and 61 (the dual families exist, 1.253); any prime level with a one-dimensional anti-invariant space.
+- **Open.** `rank 43a1(ℚ) = 1` and the order of vanishing exactly 1; the Siegel-form version of the orbital statement (at level 37 it uses lattices specific to that level).
+
+### 1.258 37b1: modularity by a theta parametrisation of `X₀(37) → 37b1`, `L(37b1, 1) > 0`, and the datum of the tower
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only):
+  - `BSDLadder/X0ThirtySevenBShells.lean`, `X0ThirtySevenBCurve.lean`: **`rel37b`**, the weight-20 identity `4h² = (θ_A − θ_B)²·F·(4G³ + 4G²F − 92GF² − 199F³)` in `ℤ⟦q⟧`, with `F`, `G` quadratic in the theta series of `gramA`, `gramB`, `gramC` and `x = G/F`; Kronecker certificate to `q⁶³`, Sturm in `M₂₀(Γ₀(37))`.
+  - `BSDLadder/EichlerShimura37b.lean`: `curve37b1 = [0, 1, 1, −23, −50]`, **`traces37b`** (every prime), **`modularity_37b1`**, `eq_L_cusp37b_one`, `exists_isContinuationOn_univ_E37bQ`.
+  - `BSDLadder/Rank37bValue.lean`: `frickeSign_newform37b = −1`; `f_b(it) > 0` for all `t > 0`; **`L_cusp37b_one_re_pos`**.
+  - `GrossZagier/SiegelMetaplecticBSD37b.lean`: **`datum37b1`**, `continuation_E37bQ_one`, **`analyticOrderAt_E37bQ`** (order 0 at `s = 1`), `matchesTateBSD_37b1_iff`.
+  - Generator: `scripts/numerics/x0_37b_lean.py`. No named inputs.
+- **Statement.** The second curve of conductor 37 is now attached to its newform inside the corpus, and the tower statement `siegelMetaplecticBSD_37b1` has a curve: the central value is real, positive, and equal to the value at 1 of every continuation of `L(37b1, s)`.
+- **Classical link.** Mazur–Swinnerton-Dyer (1974) for `X₀(37)` and its two quotients; Honda (1968). The link made here: `x·F` lies in the six-dimensional span of products of the three theta series although that span is a proper part of `M₄(Γ₀(37))`; positivity on the imaginary axis from the Fricke relation and `4π² > 37`.
+- **Could parallel.** Positivity of central values for other forms with Fricke sign `−1` and small level (the argument needs `4π² > N`).
+- **Open.** `rank 37b1(ℚ) = 0` by descent (the 3-isogeny), which would give the rank clause as for 11a1 and 37a1.
