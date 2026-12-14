@@ -15,12 +15,13 @@ and asserts the following for every squarefree n up to the bound (default 520).
 (S)  O = S = Z[i] + 4 O_H, f = f32, n = 1 (mod 8).  Write alpha = x i + 2p (j+k) + 2r (j-k)
      (so nrd(alpha) = x^2 + 8p^2 + 8r^2) and call (p mod 2, r mod 2) the type of alpha;
      N_t(n) = number of alpha of type t.
-       * c(alpha) depends only on the type, and c(alpha)_g = N_{t + phi(g)}(n) / (4u) for one
-         bijection phi : Cl(S) -> (Z/2)^2 independent of n;
+       * c(alpha) depends only on the type, and c(alpha)_g = u N_{t + phi(g)}(n) / 4 for one
+         bijection phi : Cl(S) -> (Z/2)^2 independent of n (every point of the cycle is the
+         image of #S^x / #O_K^x = 4/u embeddings);
        * N_(1,0) = N_(0,1), and Tunnell's a(n) = (N_(0,0) - N_(1,1)) / 2;
        * g(alpha) = a(n)^2 / 4   (for n = 1, where u = 2, g = 1 = u^2 a(1)^2 / 4).
 (U)  O = U = Z[i+j] + 4 O_H, f = f32, n = 2n', n' odd.  Write alpha = y (i+j) + 4b i + 2c k.
-       * n' = 1 (mod 4): c is even; type = c/2 mod 2; c(alpha)_g = N_{t+g}(n) / (2u);
+       * n' = 1 (mod 4): c is even; type = c/2 mod 2; c(alpha)_g = N_{t+g}(n) / 2;
          Tunnell's b(n') = (N_0 - N_1) / 2 and g(alpha) = b(n')^2 / 2;
        * n' = 3 (mod 4): g(alpha) = 0.
 (S1, S5)  O = Z[sqrt(-n')] + 4(1+i) O_H (level 64), f = f64, n' = 1 (mod 4):
@@ -172,6 +173,7 @@ def run_S(bound):
     phi = None
     cache = {}
     rows = []
+    checks = []
     for n in range(1, bound+1):
         if n % 8 != 1 or not squarefree(n):
             continue
@@ -196,14 +198,17 @@ def run_S(bound):
                                             for t in cyc)]
                 assert len(sols) == 1
                 phi[g] = sols[0]
-        if phi is not None:
-            for t, c in cyc.items():
-                assert all(Fr(N[((t[0]+phi[g][0]) % 2, (t[1]+phi[g][1]) % 2)], 4*u) == c[g]
-                           for g in range(4)), (n, t)
+        checks.append((n, u, dict(N), dict(cyc)))
         c = next(iter(cyc.values()))
         check_formula(reps, c, -4*n, 8, u, cache)
         t0 = min(cyc)
         rows.append((n, sum(c), a, N[(0, 0)], N[(1, 1)], N[(1, 0)], "%d%d" % t0, cyc[t0]))
+    for n, u, N, cyc in checks:
+        for t, c in cyc.items():
+            assert all(Fr(u*N[((t[0]+phi[g][0]) % 2, (t[1]+phi[g][1]) % 2)], 4) == c[g]
+                       for g in range(4)), (n, t)
+        if n > 1:        # the cycle is orthogonal to the character of Cl(S) trivial on {0, ab}
+            assert N[(0, 0)] + N[(1, 1)] == N[(0, 1)] + N[(1, 0)], n
     print("(S) n = 1 mod 8, order S = Z[i] + 4 O_H, f32: all assertions passed; phi =", phi)
     print("    n    h(-4n)  a(n)  N_00  N_11  N_10=N_01  a cycle (type: coordinates)")
     for r in rows:
@@ -246,7 +251,7 @@ def run_U(bound):
             c = cm_cycle(O, reps, al, n)
             assert cyc.setdefault(t, c) == c
             assert pr.norm(c) == b*b/2
-            assert all(Fr(N[(t+g) % 2], 2*u) == c[g] for g in range(2)), (n, t, N, c)
+            assert all(Fr(N[(t+g) % 2], 2) == c[g] for g in range(2)), (n, t, N, c)
         c = next(iter(cyc.values()))
         check_formula(reps, c, -4*n, 4, u, cache)
         rows.append((n, sum(c), b, N[0], N[1]))
