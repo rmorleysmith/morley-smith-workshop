@@ -12,11 +12,12 @@ V_f the eigenspace of the newform f in Q[Cl(O)], the script computes, exactly,
 
 and asserts the following for every squarefree n up to the bound (default 520).
 
-(S)  O = S = Z[i] + 4 O_H, f = f32, n = 1 (mod 8).  Write alpha = x i + 2y (j+k) + 4z j and call
-     (y mod 2, z mod 2) the type of alpha; N_t(n) = number of alpha of type t.
+(S)  O = S = Z[i] + 4 O_H, f = f32, n = 1 (mod 8).  Write alpha = x i + 2p (j+k) + 2r (j-k)
+     (so nrd(alpha) = x^2 + 8p^2 + 8r^2) and call (p mod 2, r mod 2) the type of alpha;
+     N_t(n) = number of alpha of type t.
        * c(alpha) depends only on the type, and c(alpha)_g = N_{t + phi(g)}(n) / (4u) for one
          bijection phi : Cl(S) -> (Z/2)^2 independent of n;
-       * N_(1,0) = N_(1,1), and Tunnell's a(n) = (N_(0,0) - N_(0,1)) / 2;
+       * N_(1,0) = N_(0,1), and Tunnell's a(n) = (N_(0,0) - N_(1,1)) / 2;
        * g(alpha) = a(n)^2 / 4   (for n = 1, where u = 2, g = 1 = u^2 a(1)^2 / 4).
 (U)  O = U = Z[i+j] + 4 O_H, f = f32, n = 2n', n' odd.  Write alpha = y (i+j) + 4b i + 2c k.
        * n' = 1 (mod 4): c is even; type = c/2 mod 2; c(alpha)_g = N_{t+g}(n) / (2u);
@@ -167,7 +168,7 @@ def run_S(bound):
     reps, us = class_set(O)
     pr = Proj(us, eigenspace(brandt_ops(reps, us), f32_coeffs(20)))
     vecs = tern_vectors(pure_basis(O), bound)
-    typ = lambda al: (int(al[3]//2) % 2, int((al[2] - al[3])//4) % 2)
+    typ = lambda al: (int((al[2] + al[3])//4) % 2, int((al[2] - al[3])//4) % 2)
     phi = None
     cache = {}
     rows = []
@@ -181,7 +182,7 @@ def run_S(bound):
             N[typ(al)] += 1
             rep.setdefault((typ(al), al[1] > 0), al)
         a = tunnell_odd(n)
-        assert N[(1, 0)] == N[(1, 1)] and 2*a == N[(0, 0)] - N[(0, 1)]
+        assert N[(1, 0)] == N[(0, 1)] and 2*a == N[(0, 0)] - N[(1, 1)]
         cyc = {}
         for (t, sgn), al in rep.items():
             c = cm_cycle(O, reps, al, n)
@@ -202,9 +203,9 @@ def run_S(bound):
         c = next(iter(cyc.values()))
         check_formula(reps, c, -4*n, 8, u, cache)
         t0 = min(cyc)
-        rows.append((n, sum(c), a, N[(0, 0)], N[(0, 1)], N[(1, 0)], "eo"[t0[0]] + "eo"[t0[1]], cyc[t0]))
+        rows.append((n, sum(c), a, N[(0, 0)], N[(1, 1)], N[(1, 0)], "%d%d" % t0, cyc[t0]))
     print("(S) n = 1 mod 8, order S = Z[i] + 4 O_H, f32: all assertions passed; phi =", phi)
-    print("    n    h(-4n)  a(n)  N_ee  N_eo  N_oe=N_oo  a cycle (type: coordinates)")
+    print("    n    h(-4n)  a(n)  N_00  N_11  N_10=N_01  a cycle (type: coordinates)")
     for r in rows:
         print("  %4d %6d %6s %5d %5d %6d      %s: %s" % r)
     return rows
