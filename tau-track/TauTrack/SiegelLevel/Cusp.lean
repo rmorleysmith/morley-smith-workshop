@@ -1,5 +1,7 @@
 import TauTrack.SiegelLevel.Klingen
 import TauTrack.SiegelLevel.Yoshida
+import TauTrack.S52.Hecke37
+import TauTrack.Siegel.SiegelPhiBridge
 
 /-!
 # Siegel's `Φ` at every cusp, and cusp forms with level
@@ -32,7 +34,14 @@ sums and scalar multiples. When `N` is prime, the decomposition of `Klingen.lean
   a non-zero cusp form of degree `2`, weight `2` on `Γ₀⁽²⁾(11)`;
 * `yoshidaCusp37bForm_isCuspForm`, `yoshidaCusp37bForm_ne_zero`: the same at level `37`;
 * `boundaryPair_yoshidaDiag37aForm`, `yoshidaDiag37aForm_fin_one`: the boundary values of
-  `yoshidaDiag37a` at every cusp are `cusp37a | q'` and `−(1/37) · cusp37a | J q'`.
+  `yoshidaDiag37a` at every cusp are `cusp37a | q'` and `−(1/37) · cusp37a | J q'`; it is not a
+  cusp form (`yoshidaDiag37aForm_not_isCuspForm`);
+* `SiegelLevelForm.IsCuspFormAlong e F`, for an index type identified with `n ⊕ Fin 1` by `e`:
+  the same statement after reindexing; `yoshidaCusp11Form_fin_two_isCuspForm` and
+  `yoshidaCusp37bForm_fin_two_isCuspForm` are the statements for the index type `Fin 2`;
+* `yoshidaCusp32Form`, `boundaryPair_yoshidaCusp32Form`, `tendsto_yoshidaCusp32Form_pinch_zero`:
+  the lift at level `32` as a form with level, with `Φ = 0` on the two double cosets
+  `Γ₀⁽²⁾(32)·P` and `Γ₀⁽²⁾(32)·J·P`.
 -/
 
 open Matrix Complex Module Filter Topology
@@ -44,6 +53,7 @@ open TauCeti FiniteQuadraticModule ZLattice
 open TauTrack.Braiding TauTrack.Braiding.SiegelMetaplecticTower
 open TauTrack.Siegel TauTrack.Siegel.LatticeCholesky
 open TauTrack.GrossZagier TauTrack.GrossZagier.YoshidaGenusTwo TauTrack.S52
+open TauTrack.GrossZagier.TunnellQuaternions (gramR1 gramR2 gramI12)
 
 set_option linter.unusedSectionVars false
 
@@ -401,6 +411,138 @@ theorem yoshidaCusp37bForm_ne_zero : yoshidaCusp37bForm (Fin 1 ⊕ Fin 1) ≠ 0 
   rw [← yoshidaCusp37bForm_apply, h]
   rfl
 
+/-- **`yoshidaDiag37a` is not a cusp form**: its boundary value at the standard cusp is the
+non-zero cusp form `cusp37a` of degree one. -/
+theorem yoshidaDiag37aForm_not_isCuspForm :
+    ¬ (yoshidaDiag37aForm (Fin 1 ⊕ Fin 1)).IsCuspForm := by
+  intro h
+  apply cusp37a_ne_zero
+  ext τ
+  have h1 := h 1 (DegreeOne.toSiegel τ)
+  simp only [map_one, slash_one, yoshidaDiag37aForm_apply] at h1
+  exact tendsto_nhds_unique (tendsto_yoshidaDiag37a_pinch_cusp37a (DegreeOne.toSiegel τ)) h1
+
+/-! ### Level `32` -/
+
+/-- **The Yoshida lift at level `32` as a Siegel modular form of degree `n`, weight `2`, level
+`32` and trivial character.** -/
+noncomputable def yoshidaCusp32Form (n : Type*) [Fintype n] [DecidableEq n] :
+    SiegelLevelForm n 2 32 1 :=
+  ((1 : ℂ) / 6) • (quatThetaForm gramR1 n + ((-3 : ℂ) • quatThetaForm gramR2 n +
+    (2 : ℂ) • quatThetaForm gramI12 n))
+
+theorem yoshidaCusp32Form_apply (Z : SiegelUpperHalfSpace n) :
+    yoshidaCusp32Form n Z = yoshidaCusp32 Z.1 := by
+  simp only [yoshidaCusp32Form, SiegelLevelForm.smul_apply, SiegelLevelForm.add_apply,
+    quatThetaForm_apply, yoshidaCusp32]
+  ring
+
+/-- **The Yoshida lifts at level `32` of consecutive degrees form a boundary pair**, with
+constant `−1/32`. -/
+theorem boundaryPair_yoshidaCusp32Form :
+    BoundaryPair (n := n) 2 32 (fun _ ↦ 1) (-(1 / ((32 : ℕ) : ℂ)))
+      (yoshidaCusp32Form (n ⊕ Fin 1)) (yoshidaCusp32Form n) :=
+  ((boundaryPair_quatThetaForm (n := n) gramR1).add
+    (((boundaryPair_quatThetaForm gramR2).smul (-3)).add
+      ((boundaryPair_quatThetaForm gramI12).smul 2))).smul (1 / 6)
+
+theorem yoshidaCusp32Form_fin_one : ⇑(yoshidaCusp32Form (Fin 1)) = 0 := by
+  funext Z
+  rw [yoshidaCusp32Form_apply, ← DegreeOne.toSiegel_ofSiegel Z, DegreeOne.toSiegel_val]
+  exact yoshidaCusp32_genus1 (DegreeOne.ofSiegel Z)
+
+/-- **`Φ` of the level-`32` lift vanishes on the double cosets `Γ₀⁽²⁾(32)·P` and
+`Γ₀⁽²⁾(32)·J·P`** of `Sp(4, ℤ)`. -/
+theorem tendsto_yoshidaCusp32Form_pinch_zero (γ₀ : Gamma0 (Fin 1 ⊕ Fin 1) 32)
+    {q : symplecticGroup (Fin 1 ⊕ Fin 1) ℤ} {q' : symplecticGroup (Fin 1) ℤ} (hK : KRel q q')
+    (Z : SiegelUpperHalfSpace (Fin 1)) :
+    Tendsto (fun t : ℝ ↦ slash 2 (ofInt ((γ₀ : symplecticGroup (Fin 1 ⊕ Fin 1) ℤ) * q))
+        (yoshidaCusp32Form (Fin 1 ⊕ Fin 1)) (pinch Z t)) atTop (𝓝 0) ∧
+      Tendsto (fun t : ℝ ↦ slash 2 (ofInt ((γ₀ : symplecticGroup (Fin 1 ⊕ Fin 1) ℤ) * gJ * q))
+        (yoshidaCusp32Form (Fin 1 ⊕ Fin 1)) (pinch Z t)) atTop (𝓝 0) := by
+  have h := boundaryPair_yoshidaCusp32Form (n := Fin 1)
+  rw [yoshidaCusp32Form_fin_one] at h
+  have h1 := h.tendsto γ₀ hK Z
+  have h2 := h.tendsto_gJ γ₀ hK Z
+  rw [BoundaryPair.slash_zero, Pi.zero_apply, mul_zero] at h1 h2
+  exact ⟨h1, h2⟩
+
+/-- The Yoshida lift at level `32` in degree `2` is not zero. -/
+theorem yoshidaCusp32Form_ne_zero : yoshidaCusp32Form (Fin 1 ⊕ Fin 1) ≠ 0 := by
+  obtain ⟨Z, hZ⟩ := exists_yoshidaCusp32_fin1Sum_ne_zero
+  intro h
+  apply hZ
+  rw [← yoshidaCusp32Form_apply, h]
+  rfl
+
 end Yoshida
+
+/-! ## Other index types -/
+
+section Reindex
+
+variable {m : Type*} [Fintype m] [DecidableEq m] {k : ℤ} {N : ℕ} {χ : DirichletCharacter ℂ N}
+
+/-- The slash action commutes with reindexing along `e : m ≃ n`. -/
+theorem slash_reindexPoint (e : m ≃ n) (k : ℤ) (M : symplecticGroup m ℝ)
+    (F : SiegelUpperHalfSpace m → ℂ) (W : SiegelUpperHalfSpace n) :
+    slash k M F (reindexPoint e.symm W) =
+      slash k (reindexSp e ℝ M) (fun W' ↦ F (reindexPoint e.symm W')) W := by
+  have hj : j (reindexSp e ℝ M).1 W.1 = j M.1 (reindexPoint e.symm W).1 := by
+    have h := j_reindex e M.1 (reindexPoint e.symm W).1
+    rw [← reindexPoint_val, reindexPoint_apply_symm] at h
+    exact h
+  have hp : reindexPoint e.symm (reindexSp e ℝ M • W) = M • reindexPoint e.symm W := by
+    have h := reindexPoint_smul e M (reindexPoint e.symm W)
+    rw [reindexPoint_apply_symm] at h
+    rw [← h, reindexPoint_symm_apply]
+  rw [slash_apply, slash_apply, hj, hp]
+
+/-- **A Siegel cusp form with level, for an index type identified with `n ⊕ Fin 1`**: Siegel's
+`Φ`, taken along the last index under `e`, vanishes on every slash of `F` by `Sp(2m, ℤ)`. -/
+def SiegelLevelForm.IsCuspFormAlong (e : m ≃ n ⊕ Fin 1) (F : SiegelLevelForm m k N χ) : Prop :=
+  ∀ (γ : symplecticGroup m ℤ) (Z : SiegelUpperHalfSpace n),
+    Tendsto (fun t : ℝ ↦ slash k (ofInt γ) F (reindexPoint e.symm (pinch Z t))) atTop (𝓝 0)
+
+theorem SiegelLevelForm.IsCuspForm.along (e : m ≃ n ⊕ Fin 1) {F : SiegelLevelForm m k N χ}
+    {G : SiegelLevelForm (n ⊕ Fin 1) k N χ} (hG : G.IsCuspForm)
+    (hFG : ∀ W : SiegelUpperHalfSpace (n ⊕ Fin 1), F (reindexPoint e.symm W) = G W) :
+    F.IsCuspFormAlong e := by
+  intro γ Z
+  have h := hG (reindexSp e ℤ γ) Z
+  have hfun : (fun W' : SiegelUpperHalfSpace (n ⊕ Fin 1) ↦ F (reindexPoint e.symm W')) = ⇑G :=
+    funext hFG
+  simp_rw [slash_reindexPoint e, ← ofInt_reindexSp, hfun]
+  exact h
+
+/-- **The Yoshida lift at level `11` on `ℍ₂` (index type `Fin 2`) is a cusp form.** -/
+theorem yoshidaCusp11Form_fin_two_isCuspForm :
+    (yoshidaCusp11Form (Fin 2)).IsCuspFormAlong fin2EquivSum :=
+  yoshidaCusp11Form_isCuspForm.along fin2EquivSum fun W ↦ by
+    rw [yoshidaCusp11Form_apply, yoshidaCusp11Form_apply]
+    exact yoshidaCusp11_submatrix_equiv fin2EquivSum W.1
+
+theorem yoshidaCusp11Form_fin_two_ne_zero : yoshidaCusp11Form (Fin 2) ≠ 0 := by
+  obtain ⟨Z, hZ⟩ := exists_yoshidaCusp11_genus2_ne_zero
+  intro h
+  apply hZ
+  rw [← yoshidaCusp11Form_apply, h]
+  rfl
+
+/-- **The Yoshida lift `yoshidaCusp37b` on `ℍ₂` (index type `Fin 2`) is a cusp form.** -/
+theorem yoshidaCusp37bForm_fin_two_isCuspForm :
+    (yoshidaCusp37bForm (Fin 2)).IsCuspFormAlong fin2EquivSum :=
+  yoshidaCusp37bForm_isCuspForm.along fin2EquivSum fun W ↦ by
+    rw [yoshidaCusp37bForm_apply, yoshidaCusp37bForm_apply]
+    exact yoshidaCusp37b_submatrix_equiv fin2EquivSum W.1
+
+theorem yoshidaCusp37bForm_fin_two_ne_zero : yoshidaCusp37bForm (Fin 2) ≠ 0 := by
+  obtain ⟨Z, hZ⟩ := exists_yoshidaCusp37b_genus2_ne_zero
+  intro h
+  apply hZ
+  rw [← yoshidaCusp37bForm_apply, h]
+  rfl
+
+end Reindex
 
 end TauTrack.SiegelLevel
