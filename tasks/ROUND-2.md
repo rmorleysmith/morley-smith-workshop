@@ -80,3 +80,7 @@ tasks once this round is in.
   record it in your report: a short paragraph saying what it would give and what it needs.
 - Memory cap on every build, as in `BRIEF.md`; this has no exceptions.
 - Hand back one pull request per task, or one for both with a report section for each.
+
+## Outcome (14 Dec 2026)
+
+T005 and T007 are done (PR 23, merged into `deep/2026-12-14-part2`; recorded as `docs/STRUCTURES.md` 1.279). `ringClassHeegnerPoints19` and `ringClassHeegnerPoints17` are in `HeegnerBridge/Instances/`, with excluded sets `{2, 19}` and `{2, 17}`.
