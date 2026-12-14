@@ -10,7 +10,7 @@ Written 14 December 2026, after part 1 (`docs/DEEP-RUN-2026-12-14.md`, workshop 
 | `Coeffs389`, modularity and rank clause of 389a1 | Done, no input (1.255). The bound is `q⁶⁵⁰`, not `q³²⁵` | promotion (§4.3) |
 | Full BSD for 11a1 | `Ш[p] = 0` at all primes inert in `ℚ(√−7)` or `ℚ(√−2)` (1.256). The hypothesis "`p` inert" is used once in the Kolyvagin chain, and the libraries hold the ingredients to remove it | §2 |
 | Tunnell's formula with its constant; classes `n ≡ 1, 2 (mod 8)` | `L(f₃₂, 1) = ϖ/4` (1.254). One number is missing, `⟨f₃₂, f₃₂⟩`; the corpus's Rankin–Selberg theorem gives it at `D = −4` | §3 |
-| Levels 17, 19, 43; curve 37b1 | 43a1 and 37b1 done (1.257, 1.258). 17, 19, 53, 61 in progress | §5 |
+| Levels 17, 19, 43; curve 37b1 | Done: 43a1, 37b1 (1.257, 1.258), 53a1, 61a1 (1.259), 17a1, 19a1 (1.260) | §5 |
 | `J⁽⁴⁾ ≠ 0` "needs a script input" | Already a theorem (`schottky_four_ne_zero`, `Hub/SchottkyCount.lean`); several documents and two docstrings still said `[script]` | corrected in the documents; docstrings in §6 |
 | Siegel modularity at level `N`; higher-genus witnesses; Kohnen–Zagier in several dimensions; H2 for 37a1 | not attempted in part 1 | §7 |
 
@@ -33,7 +33,8 @@ Sheet: `docs/CS-UNRAMIFIED-AT-P.md` (statement, steps, and a table of the librar
   (Sturm bound 9; checked on 40 coefficients, `docs/scans/decomp.py`). Hence `4⟨f₃₂, f₃₂⟩ = (8/π²)·(ϖ/4)²`, that is `⟨f₃₂, f₃₂⟩ = ϖ²/(8π²)` (also `= L(ψ², 2)/π²`, checked to 22 digits, and `= covolume/4π²` for the lattice `ℤϖ + ℤϖ(1+i)/2` of 32a1).
 - **Work.** Four-coset trace; the local sum at 4; one new orthogonality `⟨f₃₂, V₂e₄⟩ = 0` (by `T₅`: 6 against −2); the Sturm identity; assembly. Estimate 900–1100 lines, no new analysis. Branch `deep/norm32`.
 - **Result.** `L(E_n, 1) = c_n²·ϖ/(4√n)` for squarefree `n ≡ 3 (mod 8)`, from `tunnell_waldspurger_mod8_eq_3`.
-- **The classes `n ≡ 1, 2 (mod 8)`.** The same direct trace works whenever `2 ∣ D` (`χ_D(2) = 0`, so `E₁^{(32, D)} = 32·Θ_K(32z)`): at `D = −8` it gives `L(f₃₂ ⊗ χ₋₈, 1) = ϖ/(2√2)` (numerically confirmed). For `D = −4n`, `−8n` the trace is a product of two binary theta series at levels dividing 32, which is the input Gross's method lacked when 2 ramifies. Branch `deep/tunnell12` has been told.
+- **The classes `n ≡ 1, 2 (mod 8)`.** The same direct trace works whenever `2 ∣ D` (`χ_D(2) = 0`, so `E₁^{(32, D)} = 32·Θ_K(32z)`): at `D = −8` it gives `L(f₃₂ ⊗ χ₋₈, 1) = ϖ/(2√2)` (numerically confirmed). For `D = −4n`, `−8n` the trace is a product of two binary theta series at levels dividing 32, which is the input Gross's method lacked when 2 ramifies.
+  - **Update (14 Dec 2026, later).** Done up to one trace identity per class (STRUCTURES 1.261, `docs/TUNNELL-CLASSES-1-2.md`): the orders are `S = ℤ[i] + 4𝒪_H` for `n ≡ 1 (mod 8)` and `U = ℤ[i+j] + 4𝒪_H` for `n = 2m`; Tunnell's counts are differences of embedding numbers by type at 2; the central-value formulas are Lean theorems from the named inputs `TraceHeightS`, `TraceHeightU`. Remaining, in this order: the coefficients `m ≤ 8` of the weighted theta combination as a genus sum; the odd part of the trace by `localTraceSum`; the 2-part as for `D = −4`. Branch `deep/tunnell12` continues.
 
 ## 4. Promotion
 
@@ -61,8 +62,9 @@ Each is a pull request against `morley-smith-formal`; none is pushed without the
 
 ## 5. More prime levels
 
-- Done: 37 (both curves), 43. In progress: 53, 61 (`deep/lv53-61`, the level-43 template), 17, 19 (`deep/lv17-19`; sign `+1`, so `L(E, 1) > 0` by the 37b1 argument, valid because `4π² > N`).
-- Open after that: `rank 43a1(ℚ) = 1` and order of vanishing exactly 1 (a point of infinite order and a descent, or `L′(f, 1) ≠ 0` as for 37a1); `rank 37b1(ℚ) = 0` (3-isogeny descent), which gives its rank clause.
+- Done: 37 (both curves), 43, 53, 61 (sign `−1`: newform from the dual family, modularity, `L(E, 1) = 0` to odd order, orbital vanishing), 17, 19 (sign `+1`: modularity and `L(E, 1) > 0`). The general files `PrimeLevelNewform`, `ThetaParam`, `HondaParamGeneral`, `PrimeLevelCurve` (sign `−1`) and `NewformHalfDiff`, `GenusOneTheta`, `GenusOneHonda`, `GenusOnePositive` (genus one) reduce a further level to data.
+- Two versions of `frobeniusTrace_eq_of_param_gen` were written independently with the same statement; the one by change of variables is in the tree, the direct one is on branch `deep/lv17-19`.
+- Open after that: rank 1 and order of vanishing exactly 1 at 43, 53, 61 (a point of infinite order and a descent, or `L′(f, 1) ≠ 0` as for 37a1); rank 0 for 37b1 (3-isogeny descent), 17a1 and 19a1 (descent through the rational 4- and 3-torsion), which gives their rank clauses; further levels of sign `−1` with a one-dimensional anti-invariant space (67, 73, 79, 83, 89 are the next conductors with a curve of rank 1, to be checked against the family).
 
 ## 6. Docstrings to correct in Lean
 
@@ -103,7 +105,7 @@ From the third scan. Line counts are estimates made by reading the code, not by 
 
 ## 8. Order
 
-1. In progress: §2 stage 1, §3 (norm), §5 (levels), the classes `n ≡ 1, 2`.
+1. In progress: §2 stage 1, §3 (norm), the two trace identities of the classes `n ≡ 1, 2`. Done: §5 (levels 17, 19, 43, 53, 61 and 37b1).
 2. Small fills: §7.2 (`J⁽ⁿ⁾ ≠ 0`, `J⁽²⁾ = 0`), §7.3 (odd values of `L(Δ, s)`).
 3. Next large pieces, by value against cost: §2 stage 2 (BSD for 11a1 complete); §7.1 steps 1–3; §7.3 (1)–(2); §7.4 generic core.
 4. Promotion: §4.2 now; §4.3 batch by batch; §4.1 with its conversion script.
