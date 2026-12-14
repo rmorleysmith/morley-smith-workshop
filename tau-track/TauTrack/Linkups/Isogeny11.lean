@@ -10,7 +10,8 @@ elliptic curves over `ℚ`, the `L`-series agree (TauCeti `Isogeny.LFunction_eq`
 Euler factor) and so do the Mordell–Weil ranks (TauCeti `Hom.finrank_pointModTorsion_eq`: `φ` and
 `φ̂` are injective modulo torsion). So the statement `WeakBSD` of `formal-conjectures` holds for
 `E₁` if and only if it holds for `E₂`. This is the rank half of TauCeti's
-`birchSwinnertonDyer_iff_of_bsdQuotient_eq`, in the vocabulary of `BSDBridge`.
+`birchSwinnertonDyer_iff_of_bsdQuotient_eq`, in the vocabulary of `BSDBridge`; the full form,
+`strongBSD_iff_of_isogeny`, asks in addition for equal BSD quotients.
 
 **A Selmer criterion for `Ш = 0`** (`sha_eq_bot_of_card_selmerGroup_eq_index`). For an isogeny
 `φ : E₁ → E₂` over a number field `K` with `Ш(E₂/K) = 0`, if the `φ`-Selmer group has exactly the
@@ -57,6 +58,21 @@ theorem weakBSD_iff_of_isogeny {E₁ E₂ : WeierstrassCurve ℚ} [E₁.IsEllipt
     exact ⟨L, ⟨hm, fun s hs ↦ (hLs s hs).trans (congrFun hS s)⟩, hord.trans (by rw [hrank])⟩
   · rintro ⟨L, ⟨hm, hLs⟩, hord⟩
     exact ⟨L, ⟨hm, fun s hs ↦ (hLs s hs).trans (congrFun hS s).symm⟩, hord.trans (by rw [hrank])⟩
+
+/-- **Strong BSD along an isogeny over `ℚ`**: if `L(E₂, s)` is entire and the BSD quotients agree
+(whenever both `Ш` are finite), strong BSD holds for `E₁` if and only if it holds for `E₂`. With
+TauCeti's `birchSwinnertonDyer_iff_of_bsdQuotient_eq`, in the vocabulary of `formal-conjectures`. -/
+theorem strongBSD_iff_of_isogeny {E₁ E₂ : WeierstrassCurve ℚ} [E₁.IsElliptic] [E₂.IsElliptic]
+    (φ : Isogeny E₁.toAffine E₂.toAffine)
+    (hcont : ∃ F, LSeries.IsContinuationOn ((↑) ∘ E₂.LFunction) F Set.univ)
+    (h : ∀ [Finite E₁.sha] [Finite E₂.sha], E₁.bsdQuotient = E₂.bsdQuotient) :
+    StrongBSD E₁.toAffine ↔ StrongBSD E₂.toAffine := by
+  have hcont₁ : ∃ F, LSeries.IsContinuationOn ((↑) ∘ E₁.LFunction) F Set.univ := by
+    rwa [φ.LFunction_eq]
+  rw [strongBSD_iff_birchSwinnertonDyer_and_finite_sha E₁ hcont₁,
+    strongBSD_iff_birchSwinnertonDyer_and_finite_sha E₂ hcont,
+    birchSwinnertonDyer_iff_of_bsdQuotient_eq φ h,
+    (Hom.ofIsogeny φ).finite_sha_iff (Hom.ofIsogeny_ne_zero φ)]
 
 /-! ## A Selmer criterion for `Ш = 0` along an isogeny -/
 
