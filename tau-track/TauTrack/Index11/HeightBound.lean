@@ -21,6 +21,8 @@ For an integral Weierstrass equation `W` the duplication map on `x`-coordinates 
 * `naiveHeight_sub_le_canonicalHeight`, `canonicalHeight_le_naiveHeight_add` (any field with
   admissible absolute values): duplication bounds `4h(P) − C₁ ≤ h(2P) ≤ 4h(P) + C₂` give
   `h(P) − C₁/3 ≤ ĥ(P) ≤ h(P) + C₂/3`, by the telescoping series for `ĥ(P) = lim h(2ⁿP)/4ⁿ`.
+* `DupBounds.naiveHeight_sub_le_canonicalHeight`, `DupBounds.canonicalHeight_le_naiveHeight_add`:
+  hence `h(P) − log(nε)/3 ≤ ĥ(P) ≤ h(P) + log(K)/3` on `E(ℚ)`.
 * `gcd_dvd_of_identities`: the divisibility `gcd(u, v) ∣ ε` from two Bézout identities
   `A·u + B·v = ε a⁷`, `A′·u + B′·v = ε b⁷` at coprime `(a, b)`.
 
@@ -337,5 +339,19 @@ theorem canonicalHeight_le_naiveHeight_add {C : ℝ}
     _ ≤ P.naiveHeight + C / 3 := by nlinarith
 
 end Canonical
+
+/-- **`h(P) − log(nε)/3 ≤ ĥ(P)`** on `E(ℚ)`, from the duplication bounds. -/
+theorem DupBounds.naiveHeight_sub_le_canonicalHeight {W : WeierstrassCurve ℤ} {ε n K : ℕ}
+    (hW : DupBounds W ε n K) [(W.baseChange ℚ).IsElliptic]
+    (P : (W.baseChange ℚ).toAffine.Point) :
+    P.naiveHeight - Real.log (n * ε) / 3 ≤ P.canonicalHeight :=
+  Index11.naiveHeight_sub_le_canonicalHeight hW.four_mul_naiveHeight_le P
+
+/-- **`ĥ(P) ≤ h(P) + log(K)/3`** on `E(ℚ)`, from the duplication bounds. -/
+theorem DupBounds.canonicalHeight_le_naiveHeight_add {W : WeierstrassCurve ℤ} {ε n K : ℕ}
+    (hW : DupBounds W ε n K) [(W.baseChange ℚ).IsElliptic]
+    (P : (W.baseChange ℚ).toAffine.Point) :
+    P.canonicalHeight ≤ P.naiveHeight + Real.log K / 3 :=
+  Index11.canonicalHeight_le_naiveHeight_add hW.naiveHeight_two_nsmul_le P
 
 end TauTrack.Index11
