@@ -1,5 +1,7 @@
 # T003: Weak and strong BSD for 11a1 in the vocabulary of formal-conjectures
 
+Claimed: Antigravity, 14 Dec 2026, branch task/T003-strongbsd-bridge-11a1
+
 Base branch: `main` after pull request 21 is merged, otherwise `deep/2026-12-14-part2`.
 Folder for new files: `tau-track/TauTrack/BSDBridge/`. Existing files that may change: none.
 Size estimate: 400–1 500 lines. Written: 14 Dec 2026.
