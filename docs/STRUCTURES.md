@@ -9024,3 +9024,15 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Statement.** For any curve with a `ModularBridge`, a non-degenerate field and the Eichler–Shimura relation, the Heegner system satisfies (S1), (S2) and (S5) over all Kolyvagin conductors; (S3) and (S4) remain.
 - **Classical link.** Gross, *Kolyvagin's work on modular elliptic curves* (1991) §3 (recalled).
 - **Open.** (S4) by the dihedral route (`docs/HEEGNER-BRIDGE.md` §9); (S3) level-free (task T007); non-degeneracy for `f²|D| > 4N²`; conductor one for class numbers one and two; instances (task T005).
+
+### 1.276 Complex conjugation on the Heegner system of a modular bridge (S4); non-degeneracy for `f²|D| > 4N²`
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only), `TauTrack/HeegnerBridge/{ConjJ, CMConj, SystemConj, NonDegenerate}.lean`:
+  - **`IsGamma0Fn.apply_J_smul`**: `F(−τ̄) = conj F(τ)` for every function of the class over `ℚ` (rational expansions high in `ℍ`, then the identity theorem), so for `j`, `j(N·)` and the coordinates of every bridge; `jN_J_smul`.
+  - **`conj_jPic_star`**, **`isHeegnerPoint_J_smul`**: `−τ̄` of a Heegner point for `𝔫` is a Heegner point for `𝔫'`, located by the dihedral relation `res_conjGal_ringClassFieldOf` alone (no root count, no non-degeneracy); `complexConj_not_mem_fixingSubgroup`.
+  - `mapPointCoeffToC_conjPoint`, `ModularBridge.pointC_J_smul`; **`ModularBridge.FrickeRelation B ε`** (`P ∘ w_N = ε·P + T₀`, `T₀` a rational torsion point; for an optimal parametrisation `ε = −w_N`, `T₀ = φ(0)`, by Manin–Drinfeld); **`conj_systemPoint`**: the field `conj_y` for `systemPoint`.
+  - `ringClassHeegnerPointsOfFricke`: `RingClassHeegnerPoints` for `systemPoint` from the bridge, the Heegner data, the Eichler–Shimura relation and the Fricke relation, with one argument taken from the structure's own fields: `hfrob` (= `frob_cong`, (S3), task T007).
+  - **`abs_discr_le_four_mul_im_sq`**: `|D_K| ≤ 4 (Im ι y)²` for every non-rational integer `y` of an imaginary quadratic `K`; **`cls_ne_cls'_of_lt`**: `[𝔫] ≠ [𝔫']` in `Pic(O_f)` whenever `𝔫 ≠ 𝔫'` and `f²|D| > 4N²`.
+- **Statement.** Of the five conditions of a Heegner system, (S1), (S2), (S4), (S5) hold at every prime level for every curve with a modular bridge and a Fricke relation, over every imaginary quadratic `K` with `[𝔫] ≠ [𝔫']` in `Cl(K)` (automatic for `|D| > 4N²`). (S3) is the one condition left.
+- **Classical link.** Gross, *Kolyvagin's work on modular elliptic curves* (1991) Prop. 5.3 (recalled).
+- **Open.** (S3) (T007); instances with their Fricke relation (T005); fields with `[𝔫] = [𝔫']` in `Cl(K)` (class numbers one and two, `|D| ≤ 4N²`).

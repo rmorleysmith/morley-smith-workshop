@@ -12,7 +12,7 @@ Size estimate: 1 500–3 500 lines. Written: 14 Dec 2026.
 prime level: the Heegner point of conductor `n·ℓ` reduces, at the prime of `K[nℓ]` above the Kolyvagin prime `ℓ`, to
 the Frobenius image of the reduction of the point of conductor `n` (Gross 1991, Prop. 3.7). Read the field's exact
 statement in `RingClassHeegnerPoints` and the arguments `hfrob` of `ringClassHeegnerPointsOf` in
-`HeegnerBridge/System.lean`; the theorem to prove is that argument, for `systemPoint`.
+`HeegnerBridge/System.lean`; the theorem to prove is that argument, for `systemPoint`. Since STRUCTURES 1.276 it is the only argument of `ringClassHeegnerPointsOfFricke` (`HeegnerBridge/SystemConj.lean`) taken from the structure's fields; the final deliverable is a definition of `RingClassHeegnerPoints` from a bridge, a Fricke relation and the Eichler–Shimura relation alone.
 
 ## Target statements
 

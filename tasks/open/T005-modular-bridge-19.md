@@ -31,8 +31,11 @@ the instance at `N = 19` for 19a1, then at `N = 17` for 17a1, together with the 
    `trace_systemPoint`): for every Kolyvagin place `q` and every `τ`,
    `∑ A ∈ primitiveReps (ℓ : ℤ), B.pointC (A • τ) = frobeniusTraceAt W q.1.v _ • B.pointC τ`, `ℓ` the Kolyvagin prime.
    Prove it in that form (via `a_ℓ = ℓ + 1 − #W(𝔽_ℓ)` and the corpus's modularity at 19).
-3b. The Fricke relation `P ∘ w₁₉ = ε·P + T₀` on `W(ℂ)` for the point map `P = B.pointC`, with `ε = ±1` and a
-   rational torsion point `T₀`; it is the bridge-level input of (S4).
+3b. The Fricke relation as an instance of `ModularBridge.FrickeRelation bridge19 ε`
+   (`HeegnerBridge/SystemConj.lean`, STRUCTURES 1.276): `P ∘ w₁₉ = ε·P + T₀` on `W(ℂ)` with `T₀` rational torsion.
+   For an optimal parametrisation `ε = −w` (`w` the Atkin–Lehner eigenvalue of the newform) and `T₀ = φ(0)`.
+4'. With 3, 3a, 3b and a field `K` with `[𝔫] ≠ [𝔫']` in `Cl(K)` (`ℚ(√−31)` for 19, `ℚ(√−47)` for 17; or any
+   `|D| > 4N²` by `cls_ne_cls'_of_lt`), `ringClassHeegnerPointsOfFricke` gives the Heegner system up to `hfrob`.
 4. The same three for 17a1 (`BSDLadder/Curve17a1.lean`, `X0Seventeen.lean`, `Theta17.lean`).
 5. Stretch: 37a1, where `X₀(37)` has genus two and the parametrisation has degree two (`Heegner/Level37*.lean`:
    `X37`, `Y37`, `tauQ37`).
