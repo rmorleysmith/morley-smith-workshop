@@ -120,6 +120,6 @@ From the third scan. Line counts are estimates made by reading the code, not by 
 
 1. In progress: the odd-part trace and coefficient count for the classes `n ≡ 1, 2 (mod 8)` of the classes `n ≡ 1, 2`. Done: §2 (BSD for 11a1, `Ш = 0`), §7.2 (`J⁽³⁾ = 0`), §3 (norm and constant), §5 (levels 17, 19, 43, 53, 61 and 37b1).
 2. Small fills, done: §7.2 (`J⁽ⁿ⁾ ≠ 0`, `J⁽²⁾ = 0`), §7.3 (odd values of `L(Δ, s)`).
-3. Next large pieces, by value against cost: §2 stage 2 (BSD for 11a1 complete); §7.1 steps 1–3; §7.3 (1)–(2); §7.4 generic core.
+3. Next large pieces, by value against cost: §7.1 steps 1–3 and §7.3 (1)–(2), both started on 14 Dec 2026 (branches `deep/siegel-level`, `deep/kz`); then §7.4, the generic core of the Heegner system.
 4. Promotion: §4.2 now; §4.3 batch by batch; §4.1 with its conversion script.
-5. §6 when the builds are quiet.
+5. §6: done.
