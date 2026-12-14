@@ -295,7 +295,7 @@ end Main
 theorem LFunction_level_pow (e : ℕ) : (W.baseChange ℚ).LFunction (N ^ e) = 1 := by
   rw [LFunction_baseChange_prime_pow_of_dvd W N H.bad H.bad12 e, H.trace_level, one_pow]
 
-variable [(W.baseChange ℚ).IsElliptic]
+
 
 /-- **Modularity**: `aₙ(W) = aₙ(f)` for every `n`. The Dirichlet coefficients of `L(W, s)` are
 the Fourier coefficients of the newform `f = (θ_a − θ_b)/2` of level `N`. -/
