@@ -8826,3 +8826,27 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Eichler's basis problem; Honda (1968); Mestre's method of graphs for the tables. The link made here: at 43, 53 and 61, `G = x·F` lies with integer coefficients in the span of the products `θ_iθ_j` of a single row of the family, although that span is a proper part of `M₄(Γ₀(N))` (9 of 12, 12 of 15, 12 of 17 dimensions).
 - **Could parallel.** Every prime level whose curve of sign `−1` has an anti-invariant vector of dimension one; composite squarefree level once Eichler orders are in the family (the paper's Question 4).
 - **Open.** Order of vanishing exactly 1 and the ranks at 43, 53, 61; why `x·F` lies in the theta-product span.
+
+### 1.260 Levels 17 and 19: the newform as a half-difference of two theta series, modularity of 17a1 and 19a1, `L(E, 1) > 0`
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only), `TauTrack/BSDLadder/`:
+  - General: `NewformHalfDiff.lean` (`HalfDiffData N`, its `newform`, Fricke sign, Hecke relations); `GenusOneTheta.lean` (`Rel gA gB P`, the weight-28 identity `4h² = φ²·F·(4G³ + b₂G²F + 2b₄GF² + b₆F³)` with `F = φ³`, by a Kronecker certificate and Sturm); `GenusOneHonda.lean` (`GenusOneCurve`: traces, modularity, continuation); `GenusOnePositive.lean` (`HalfDiffPositive`: `f(it) > 0`, `L(f, 1)` real and positive); `GenusOneRankZero.lean`.
+  - Level 19 (`Theta19`, `X0Nineteen`, `Curve19a1`): **`newform19`**, `frickeSign_newform19 = −1`, **`rel19`**, **`traces19`**, **`modularity19`** for `19a1 = [0, 1, 1, −9, −15]`, **`L_cusp19_one_pos`**, `analyticOrderAt_E19Q` (order 0), `analyticRank_newform19 = 0`.
+  - Level 17 (`Theta17`, `X0Seventeen`, `Curve17a1`): the same for `17a1 = [1, −1, 1, −1, −14]`.
+  - Generator: `scripts/numerics/genus_one_theta_lean.py`. No named inputs.
+- **Statement.** At the two prime levels of genus one with class number 2, the cusp form is `(θ_A − θ_B)/2` for the two classes of a maximal order, and the curve is `X₀(p)` parametrised by `x = G/φ³`, where `G` uses the Rankin–Cohen bracket `W = θ_A·ϑθ_B − θ_B·ϑθ_A` in addition to products of the two theta series.
+- **Classical link.** Eichler; Ligozat (1975) for `X₀(17)`, `X₀(19)` as elliptic curves; Honda (1968). The link made here: two theta series do not span enough in weight 6, and the one missing direction is their bracket.
+- **Could parallel.** The remaining genus-one prime level, 11, by the same files (it is in the corpus by Fricke's coordinates); levels of genus one and composite level once Eichler orders are in the family.
+- **Open.** `rank E(ℚ) = 0` for 17a1 and 19a1 by descent (rational torsion `ℤ/4`, `ℤ/3`), which gives their rank clauses; the degree of the parametrisation is cited, not proved.
+
+### 1.261 Tunnell's classes `n ≡ 1 (mod 8)` and `n = 2m`, `m ≡ 1 (mod 4)`: the orders of level 32 when 2 ramifies, and the central values from one trace identity each
+
+- **Status.** Partly in Lean (14 Dec 2026; standard axioms only), `TauTrack/GrossZagier/`:
+  - `TunnellClassesOrders.lean`: the orders `S = ℤ[i] + 4𝒪_H` and `U = ℤ[i+j] + 4𝒪_H` of the Hurwitz quaternions (`ordS`, `ordU`), their class ideals and five `Gram32` structures; **`formS32_eq`** `(θ_S − θ_ab)/4 = η(4z)²η(8z)²`, **`formU32_eq`** `(θ_U − θ_J)/2 = η(4z)²η(8z)²`; the counts **`two_mul_coeff_tunnellSeries_one_eq_embS`** (`2a(n) = N₀₀ − N₁₁`) and **`two_mul_coeff_tunnellSeries_two_eq_embU`** (`2b(m) = N₀ − N₁`): Tunnell's ternary counts are differences of embedding numbers of one order by type at 2.
+  - `TunnellClassesCentral.lean`: **`tunnell_waldspurger_mod8_eq_1_of_traceHeight`** `√n·L(f₃₂, 1)·L(f₃₂ ⊗ χ_{−4n}, 1) = (π²/2)·⟨f₃₂, f₃₂⟩·a(n)²` and **`tunnell_waldspurger_even_of_traceHeight`** `√(2m)·L(f₃₂, 1)·L(f₃₂ ⊗ χ_{−8m}, 1) = π²·⟨f₃₂, f₃₂⟩·b(m)²`.
+  - **Named inputs, not proved:** `TraceHeightS n` and `TraceHeightU m`: the trace from `Γ₀(32|D|)` to `Γ₀(32)` of `Θ_K·E₁^{(32, D)}` equals an explicit combination of the theta series of the classes weighted by the embedding numbers. Each is an equality of two forms in `M₂(Γ₀(32))`; neither names an `L`-value or Tunnell's count. Checked in floating point at twelve discriminants (`scripts/numerics/tunnell_classes_trace.py`, deviation below `10⁻¹¹`); at `n = 1`, `m = 1` they are the cases `D = −4`, `−8`.
+  - Exact computations for all squarefree `n ≤ 520` (class sets, type numbers, Brandt eigenspaces, cycles): `scripts/numerics/tunnell_classes_*.py`. Account: `docs/TUNNELL-CLASSES-1-2.md`.
+- **Statement.** For `n ≡ 3 (mod 8)` Gross's method uses two orders exchanged by an involution. When 2 ramifies in `ℚ(√−n)` there is one order (type number 1), and Tunnell's count is the difference of its embedding numbers by local type at 2; the formula has the same shape, with the same constant for odd `n`.
+- **Classical link.** Tunnell (1983); Gross (1987); Waldspurger (1981); the factor `1/2` against Gross's formula is of the kind in Cai–Shu–Tian (2014) (recalled, not re-derived). The link made here: `petersson_trace_eq_central_L_product` has no coprimality hypothesis, and when `2 ∣ D` the Eisenstein factor is `32·Θ_K(32z)` with no Möbius term.
+- **Could parallel.** `f₆₄` over `ℚ(√−2n)` (the order `ℤ[√−m] + 4(1+i)𝒪_H` carries it with multiplicity 2).
+- **Open.** The two trace identities (the 2-part of the trace as for `D = −4`; the odd part by `localTraceSum`; the coefficients `m ≤ 8` as a genus sum); then the congruent-number criterion in these classes as in `TunnellCongruentNumber`.
