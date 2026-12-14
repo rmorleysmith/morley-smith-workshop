@@ -435,11 +435,11 @@ the corresponding inert-case development as a guide:
 
 - the coefficient side: the corpus analogue `coeff32_grossTheta32_eq_grossTraceRHS` rests on
   `GrossHeightTunnellOrders`, `…ClK`, `…Fiber`, `GrossHeightTunnell` (about 12 000 lines). For
-  `S`, `U` the boundary term is elementary: at `m = 1` the pairs `(α, ±α)` give
-  `ΣN_t² ⊇ 2·ΣN_t = 8h/u`, which is `16·c₀·r_K(1)`; the interior counts pairs `(α, β)` of
-  embeddings of the same type with `⟨α, β⟩ = n − 16k₂`, and by Lagrange's identity
-  `4k₁k₂ = (xp' − x'p)² + (xr' − x'r)² + 8(pr' − p'r)²` with `k₁ + 8k₂ = n`; the genus sum is the
-  count of the second component of `β` in `K ⊕ Kj`.
+  `S`, `U` the coefficient of `q^m` in `grossThetaS(N)` counts pairs `(α, b)`, `α` an embedding
+  and `b` an element of reduced norm `m` (suitably normalised) of the ideal joining the two
+  classes; writing `b = b₁ + b₂j` in `K ⊕ Kj`, the pairs with `b₂ = 0` give the boundary term of
+  (F) and the others the genus sum. This count has not been formalised for `S`, `U`; formula (F)
+  is checked by `tunnell_classes_cycles.py` for `m ≤ 8`.
 - the trace side: `GrossTraceLocal`, `GrossTraceAllD` (about 4 600 lines) assume the level prime
   to the modulus of the character. The `2`-part is the following local computation, which
   extends `CentralValue32.sum_localF_lowerUnip`: with `q = |D| = q₂n₀`, `γ_c = [1, 0; n₀c, 1]`,
