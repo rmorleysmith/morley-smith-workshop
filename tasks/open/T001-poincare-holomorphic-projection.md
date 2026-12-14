@@ -57,8 +57,8 @@ cusp form with computable coefficients.
 
 Suggested: cosets `Γ_∞∖Γ₀(N)` as coprime pairs `(c, d)` with `N | c`, up to sign, and a majorant by the
 non-holomorphic Eisenstein series of `S69/TwistFE.lean`; unfolding as in `PoincareUnfold.lean`; holomorphic
-projection as `Σ_m ⟨P_m, F⟩/⟨P_m, P_m⟩`-free, by defining `π_hol F` through its coefficients and checking the
-pairing against each `P_m`, then using spanning.
+projection by defining `π_hol F` through its coefficients, checking the pairing against each `P_m`, and
+concluding by spanning (no Gram matrix of the `P_m` is needed).
 
 ## Acceptance
 
