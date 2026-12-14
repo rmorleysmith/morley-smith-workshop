@@ -81,6 +81,17 @@ theorem natAbs_le_ratHeight_mul_gcd (u v : ℤ) (hv : v ≠ 0) :
   rw [ratHeight_intCast_div u v hv]
   exact le_max_left _ _
 
+/-- An odd integer is coprime to a power of `2`. -/
+theorem gcd_two_pow_eq_one_of_odd {a : ℤ} (ha : a % 2 = 1) (k : ℕ) : Int.gcd a (2 ^ k) = 1 := by
+  rw [← Int.isCoprime_iff_gcd_eq_one]
+  exact IsCoprime.pow_right ⟨1, -(a / 2), by omega⟩
+
+/-- `|a| ≤ H(a/2ᵏ)` for an odd integer `a`. -/
+theorem natAbs_le_ratHeight_of_odd {a : ℤ} (ha : a % 2 = 1) (k : ℕ) :
+    a.natAbs ≤ ratHeight ((a : ℚ) / ((2 ^ k : ℤ) : ℚ)) := by
+  have h := natAbs_le_ratHeight_mul_gcd a (2 ^ k) (by positivity)
+  rwa [gcd_two_pow_eq_one_of_odd ha, mul_one] at h
+
 /-! ### Divisibility in a torsion-free group -/
 
 /-- In a torsion-free abelian group, if `n • R = T ≠ 0` with `n ≥ 2`, then `R ≠ ±T`. -/
@@ -132,6 +143,15 @@ variables `C` carrying `W` to `M`. -/
 noncomputable def modelEquiv : M.toAffine.Point ≃+ W.toAffine.Point :=
   (AddEquiv.cast (M := fun V : WeierstrassCurve F ↦ V.toAffine.Point) hC.symm).trans
     (Affine.Point.addEquivVariableChange W C)
+
+/-- `modelEquiv` on an affine point: `(x, y) ↦ (u²x + r, u³y + u²sx + t)`. -/
+theorem exists_modelEquiv_some {x y : F} (h : M.toAffine.Nonsingular x y) :
+    ∃ h' : W.toAffine.Nonsingular ((C.u : F) ^ 2 * x + C.r)
+        ((C.u : F) ^ 3 * y + (C.u : F) ^ 2 * C.s * x + C.t),
+      modelEquiv C hC (.some x y h) = .some _ _ h' := by
+  rw [modelEquiv, AddEquiv.trans_apply, AddEquiv.cast_apply, Affine.Point.cast_some hC.symm,
+    Affine.Point.coe_addEquivVariableChange, Affine.Point.equivVariableChange_some]
+  exact ⟨_, rfl⟩
 
 /-- A point whose image under `modelEquiv` is affine is affine, with the coordinates given by the
 change of variables. -/
