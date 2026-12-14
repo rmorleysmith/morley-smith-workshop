@@ -18,6 +18,8 @@ Written 14 December 2026, after part 1 (`docs/DEEP-RUN-2026-12-14.md`, workshop 
 
 Sheet: `docs/CS-UNRAMIFIED-AT-P.md` (statement, steps, and a table of the library declarations for each step).
 
+**Update (14 Dec 2026, later).** Stage 1 is done (STRUCTURES 1.264, 2 085 lines): `Ш(11a1/ℚ)[p] = 0` for every prime `p ≠ 11`, and `birchSwinnertonDyer_curve11a2_of_sha_eleven`. The fields `ℚ(√−19)`, `ℚ(√−43)` are done as well (1.265). Stage 2 is in progress on `deep/unramified`.
+
 - **Finding.** `kolyvagin_selmer_eq_span` uses "`p` inert in `K`" only for the local condition of the Kolyvagin classes at `w ∣ p`. It can be replaced by (U): `H¹(Gal(L_n/L), E(L_n)) = 0` for `L_n/L` unramified and `E` of good reduction. TauCeti has Lang's theorem for elliptic curves (`Hom.pointMap_surjective` on `1 − π`), Hensel surjectivity of reduction, the filtration of the kernel of reduction, and the vanishing of Tate cohomology of a cyclic group on a complete filtered module with trivial graded pieces. Nothing in any library searched has Mazur's control theorem or Kato's Euler system; the route needs neither.
 - **Stage 1.** (U); the lemma `pointRes_classQ_eq_zero_of_unramified_good`; the chain without (h1). Result: `Ш(11a1/ℚ)[p] = 0` for every `p ≠ 11` from the one field `ℚ(√−7)` (and `ℚ(√−2)` at `p = 7`). Estimate 900–1500 lines. Risk: passing between `v.adicCompletion K`, the local-field classes with `SeparableClosure`, and finite unramified layers.
 - **Stage 2, `p = 11`.** (U′): no 11-torsion in `H¹` at the place of split multiplicative reduction. TauCeti bounds the index `[E(L) : E⁰(L)] ≤ 5` for every unramified `L`, and identifies `E⁰/E₁` with `k_L^×`. Estimate 300–500 further lines. Result: `birchSwinnertonDyer_curve11a2` with no hypotheses.
@@ -111,7 +113,7 @@ From the third scan. Line counts are estimates made by reading the code, not by 
 
 ## 8. Order
 
-1. In progress: §2 stage 1, the two trace identities of the classes `n ≡ 1, 2`. Done: §3 (norm and constant), §5 (levels 17, 19, 43, 53, 61 and 37b1).
+1. In progress: §2 stage 2 (`p = 11`), the two trace identities of the classes `n ≡ 1, 2`. Done: §2 stage 1, §3 (norm and constant), §5 (levels 17, 19, 43, 53, 61 and 37b1).
 2. Small fills, done: §7.2 (`J⁽ⁿ⁾ ≠ 0`, `J⁽²⁾ = 0`), §7.3 (odd values of `L(Δ, s)`).
 3. Next large pieces, by value against cost: §2 stage 2 (BSD for 11a1 complete); §7.1 steps 1–3; §7.3 (1)–(2); §7.4 generic core.
 4. Promotion: §4.2 now; §4.3 batch by batch; §4.1 with its conversion script.
