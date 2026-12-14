@@ -73,6 +73,11 @@ gB = vec_mul(E6, h6)
 assert (gA[1], gA[4], gA[5]) == (1, 88, -96)
 assert (gB[1], gB[4], gB[5]) == (1, -56, -384)
 assert gA[1] * gB[4] - gA[4] * gB[1] == -144          # the 2 x 2 determinant
+# values proved in KohnenZagierWeight24Five.lean
+assert (h8[12], h8[16], h8[20]) == (6048, -13760, -115584)
+assert (h6[16], h6[20]) == (-704, 960)
+assert (gA[16], gB[16]) == (10012480, 10151872)
+assert (gA[20], gB[20]) == (36024576, 35752704)
 
 # S_24: basis Delta E4^3, Delta^2
 delta = mul(mul(mul(E4, E4), E4), [Fr(1)])
@@ -131,6 +136,12 @@ for sign in (1, -1):
     beta = ((88 - rho[0]) / 144, -rho[1] / 144)
     g = [qadd(qmul(alpha, (gA[N], Fr(0))), qmul(beta, (gB[N], Fr(0)))) for N in range(NN)]
     assert g[1] == (1, 0) and g[4] == rho
+    # c(5) = 2a - 4368, c(16) = -968a + 12080128, c(20) = 1888a + 31991808
+    assert g[5] == qadd(qmul((Fr(2), Fr(0)), a2), (Fr(-4368), Fr(0)))
+    assert g[16] == qadd(qmul((Fr(-968), Fr(0)), a2), (Fr(12080128), Fr(0)))
+    assert g[20] == qadd(qmul((Fr(1888), Fr(0)), a2), (Fr(31991808), Fr(0)))
+    # the eigenvalue equation a^2 = 1080 a + 20468736
+    assert qmul(a2, a2) == qadd(qmul((Fr(1080), Fr(0)), a2), (Fr(20468736), Fr(0)))
     # Kohnen's relation at p = 2 for fundamental D (and the full T(4) relation at n = 4)
     for D in (1, 5, 8, 12, 13, 17, 21, 24, 28, 29):
         chi2 = _kron(D, 2)
