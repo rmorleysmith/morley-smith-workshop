@@ -23,6 +23,12 @@ For an integral Weierstrass equation `W` the duplication map on `x`-coordinates 
   `h(P) − C₁/3 ≤ ĥ(P) ≤ h(P) + C₂/3`, by the telescoping series for `ĥ(P) = lim h(2ⁿP)/4ⁿ`.
 * `DupBounds.naiveHeight_sub_le_canonicalHeight`, `DupBounds.canonicalHeight_le_naiveHeight_add`:
   hence `h(P) − log(nε)/3 ≤ ĥ(P) ≤ h(P) + log(K)/3` on `E(ℚ)`.
+* `DupBounds.pow_le_of_nsmul_eq`: if `n • R = T` with `n ≥ 3`, `R = (X, y)` and `2T = (X₂, Y₂)`
+  with `X`, `X₂` integral, then `max(|X|, 1)¹⁰⁸ ≤ max(|X₂|, 1)³ · K · (nε)³⁶`.
+* `exists_two_nsmul_some_of_Y_ne`, `xCoord_two_nsmul_some`: the `x`-coordinate of `2P`, over any
+  field.
+* `false_of_nsmul_eq_of_eq_or`: in a torsion-free group, `n • R = T ≠ 0` with `n ≥ 3` excludes
+  `R = ±T` and `2R = ±T`.
 * `gcd_dvd_of_identities`: the divisibility `gcd(u, v) ∣ ε` from two Bézout identities
   `A·u + B·v = ε a⁷`, `A′·u + B′·v = ε b⁷` at coprime `(a, b)`.
 
@@ -353,5 +359,120 @@ theorem DupBounds.canonicalHeight_le_naiveHeight_add {W : WeierstrassCurve ℤ} 
     (P : (W.baseChange ℚ).toAffine.Point) :
     P.canonicalHeight ≤ P.naiveHeight + Real.log K / 3 :=
   Index11.canonicalHeight_le_naiveHeight_add hW.naiveHeight_two_nsmul_le P
+
+/-! ### The `x`-coordinate of `2P` -/
+
+section Double
+
+variable {F : Type*} [Field F] [DecidableEq F] {E : Affine F}
+
+/-- The double of an affine point that is not of order two is affine, with `x`-coordinate
+`φ(x) / ψ₂²(x)`. -/
+theorem exists_two_nsmul_some_of_Y_ne {x y : F} (h : E.Nonsingular x y) (hy : y ≠ E.negY x y) :
+    ∃ (y' : F) (h' : E.Nonsingular ((x ^ 4 - E.b₄ * x ^ 2 - 2 * E.b₆ * x - E.b₈) /
+        (4 * x ^ 3 + E.b₂ * x ^ 2 + 2 * E.b₄ * x + E.b₆)) y'),
+      2 • Point.some x y h = Point.some _ y' h' := by
+  have hrep := Point.xRep_add_self_of_Y_ne h hy
+  rw [Point.add_self_of_Y_ne hy, Point.xRep_some] at hrep
+  have hx := congrFun hrep 0
+  simp only [Matrix.cons_val_zero] at hx
+  have aux : ∀ (x₁ x₂ y' : F) (_ : x₁ = x₂) (h₁ : E.Nonsingular x₁ y'),
+      ∃ h₂ : E.Nonsingular x₂ y', Point.some x₁ y' h₁ = Point.some x₂ y' h₂ := by
+    rintro _ _ _ rfl h₁
+    exact ⟨h₁, rfl⟩
+  rw [two_nsmul, Point.add_self_of_Y_ne hy]
+  obtain ⟨h₂, e⟩ := aux _ _ _ hx (nonsingular_add h h fun hxy ↦ hy hxy.right)
+  exact ⟨_, h₂, e⟩
+
+/-- If `2P = (x', y')` for `P = (x, y)`, then `x' = φ(x) / ψ₂²(x)`. -/
+theorem xCoord_two_nsmul_some {x y x' y' : F} (h : E.Nonsingular x y) (h' : E.Nonsingular x' y')
+    (h2 : 2 • Point.some x y h = Point.some x' y' h') :
+    x' = (x ^ 4 - E.b₄ * x ^ 2 - 2 * E.b₆ * x - E.b₈) /
+      (4 * x ^ 3 + E.b₂ * x ^ 2 + 2 * E.b₄ * x + E.b₆) := by
+  by_cases hy : y = E.negY x y
+  · rw [two_nsmul, Point.add_self_of_Y_eq hy] at h2
+    exact absurd h2.symm (Point.some_ne_zero _)
+  · obtain ⟨y'', h'', e⟩ := exists_two_nsmul_some_of_Y_ne h hy
+    rw [e] at h2
+    exact ((Point.some.injEq ..).mp h2).1.symm
+
+end Double
+
+theorem ratHeight_intCast (X : ℤ) : ratHeight (X : ℚ) = max X.natAbs 1 := by
+  simp [ratHeight]
+
+/-- **The height bound for a divisor of a point.** Let `n • R = T` with `n ≥ 3`, `R = (X, y)` with
+`X` integral, and `2T = (X₂, Y₂)` with `X₂` integral. Then
+`max(|X|, 1)¹⁰⁸ ≤ max(|X₂|, 1)³ · K · (n₀ε)³⁶`: from
+`h(R) ≤ ĥ(R) + log(n₀ε)/3`, `ĥ(R) = ĥ(2T)/(4n²) ≤ ĥ(2T)/36` and `ĥ(2T) ≤ h(2T) + log(K)/3`. -/
+theorem DupBounds.pow_le_of_nsmul_eq {W : WeierstrassCurve ℤ} {ε n₀ K : ℕ}
+    (hW : DupBounds W ε n₀ K) [(W.baseChange ℚ).IsElliptic]
+    {T R : (W.baseChange ℚ).toAffine.Point} {X₂ X : ℤ} {Y₂ y : ℚ}
+    (h₂ : (W.baseChange ℚ).toAffine.Nonsingular (X₂ : ℚ) Y₂)
+    (h2T : 2 • T = Point.some (X₂ : ℚ) Y₂ h₂)
+    (h : (W.baseChange ℚ).toAffine.Nonsingular (X : ℚ) y) (hRX : R = Point.some (X : ℚ) y h)
+    {n : ℕ} (hn : 3 ≤ n) (hR : n • R = T) :
+    (max X.natAbs 1) ^ 108 ≤ (max X₂.natAbs 1) ^ 3 * K * (n₀ * ε) ^ 36 := by
+  have hlo := hW.naiveHeight_sub_le_canonicalHeight R
+  have hup := hW.canonicalHeight_le_naiveHeight_add (2 • T)
+  have h1 : T.canonicalHeight = (n : ℝ) ^ 2 * R.canonicalHeight := by
+    rw [← hR, Point.canonicalHeight_nsmul]
+  have h2 : (2 • T).canonicalHeight = 4 * T.canonicalHeight := Point.canonicalHeight_two_nsmul T
+  have h0 : 0 ≤ R.canonicalHeight := Point.canonicalHeight_nonneg R
+  have hn' : (9 : ℝ) ≤ (n : ℝ) ^ 2 := by
+    have : (3 : ℝ) ≤ n := by exact_mod_cast hn
+    nlinarith
+  have hhR : R.naiveHeight = Real.log ((max X.natAbs 1 : ℕ) : ℝ) := by
+    rw [naiveHeight_eq_log_ptHeight, hRX, ptHeight, ratHeight_intCast]
+  have hhT : (2 • T).naiveHeight = Real.log ((max X₂.natAbs 1 : ℕ) : ℝ) := by
+    rw [naiveHeight_eq_log_ptHeight, h2T, ptHeight, ratHeight_intCast]
+  rw [hhR] at hlo
+  rw [hhT, h2, h1] at hup
+  set m : ℕ := max X.natAbs 1
+  set M : ℕ := max X₂.natAbs 1
+  have hm : (0 : ℝ) < m := by exact_mod_cast (lt_of_lt_of_le one_pos (le_max_right _ _) : 0 < m)
+  have hM : (0 : ℝ) < M := by exact_mod_cast (lt_of_lt_of_le one_pos (le_max_right _ _) : 0 < M)
+  have hK : (0 : ℝ) < K := by exact_mod_cast hW.K_pos
+  have hne : (0 : ℝ) < (n₀ : ℝ) * ε := by exact_mod_cast Nat.mul_pos hW.n_pos hW.ε_pos
+  have key : 108 * Real.log m ≤ 3 * Real.log M + Real.log K + 36 * Real.log (n₀ * ε) := by
+    nlinarith [mul_nonneg (sub_nonneg.mpr hn') h0]
+  have hlog : Real.log ((m : ℝ) ^ 108) ≤ Real.log ((M : ℝ) ^ 3 * K * ((n₀ : ℝ) * ε) ^ 36) := by
+    rw [Real.log_pow, Real.log_mul (by positivity) (by positivity),
+      Real.log_mul (by positivity) hK.ne', Real.log_pow, Real.log_pow]
+    push_cast
+    linarith
+  have := (Real.log_le_log_iff (by positivity) (by positivity)).mp hlog
+  exact_mod_cast this
+
+/-! ### A divisibility obstruction in a torsion-free group -/
+
+/-- In a torsion-free abelian group, if `n • R = T ≠ 0` with `n ≥ 3`, then neither `R` nor `2R` is
+`±T`. -/
+theorem false_of_nsmul_eq_of_eq_or {A : Type*} [AddCommGroup A]
+    (htors : AddCommGroup.torsion A = ⊥) {T R : A} (hT : T ≠ 0) {n : ℕ} (hn : 3 ≤ n)
+    (hR : n • R = T) (h : R = T ∨ R = -T ∨ 2 • R = T ∨ 2 • R = -T) : False := by
+  have hfin : ∀ k : ℤ, k ≠ 0 → k • T = 0 → False := fun k hk h0 ↦ by
+    have hmem : T ∈ AddCommGroup.torsion A :=
+      (AddCommGroup.mem_torsion _).mpr (isOfFinAddOrder_iff_zsmul_eq_zero.mpr ⟨k, hk, h0⟩)
+    rw [htors, AddSubgroup.mem_bot] at hmem
+    exact hT hmem
+  have hn' : (3 : ℤ) ≤ n := by exact_mod_cast hn
+  have hR' : (n : ℤ) • R = T := by rw [natCast_zsmul, hR]
+  rcases h with h | h | h | h
+  · rw [h] at hR'
+    exact hfin ((n : ℤ) - 1) (by omega) (by rw [sub_smul, one_smul, hR', sub_self])
+  · rw [h, smul_neg] at hR'
+    exact hfin ((n : ℤ) + 1) (by omega)
+      (by rw [add_smul, one_smul, neg_eq_iff_eq_neg.mp hR', neg_add_cancel])
+  · have h' : (2 : ℤ) • R = T := by rw [two_zsmul, ← two_nsmul, h]
+    have e : (n : ℤ) • T = (2 : ℤ) • T := by
+      nth_rewrite 1 [← h']
+      rw [smul_comm, hR']
+    exact hfin ((n : ℤ) - 2) (by omega) (by rw [sub_smul, e, sub_self])
+  · have h' : (2 : ℤ) • R = -T := by rw [two_zsmul, ← two_nsmul, h]
+    have e : (2 : ℤ) • T = -((n : ℤ) • T) := by
+      nth_rewrite 1 [← hR']
+      rw [smul_comm, h', smul_neg]
+    exact hfin ((n : ℤ) + 2) (by omega) (by rw [add_smul, e, add_neg_cancel])
 
 end TauTrack.Index11
