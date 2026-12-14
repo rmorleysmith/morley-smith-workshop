@@ -30,6 +30,7 @@ in `docs/TUNNELL-CLASSES-1-2.md`; it contains no analytic statement.
 * **Section 4 (embeddings and Tunnell's counts)**: with `embS n = embSet basisS (−4n)` and
   `embU n = embSet basisU (−4n)`,
   - `ncard_embS_eq_tunnell8`: for `n ≡ 1 (mod 8)`, `#embS n = #{x² + 2y² + 8z² = n}`;
+  - `ncard_embSType_swap`: `#embSType n 1 0 = #embSType n 0 1`;
   - `two_mul_coeff_tunnellSeries_one_eq_embS`: for `n ≡ 1 (mod 8)`,
     `2·coeff n (tunnellSeries 1) = #embSType n 0 0 − #embSType n 1 1`, the two types being the
     parities of the coordinates on `2(j+k)`, `2(j−k)`;
@@ -40,8 +41,9 @@ in `docs/TUNNELL-CLASSES-1-2.md`; it contains no analytic statement.
 
 Tunnell's criterion for these classes is Tunnell's theorem (Invent. Math. 72 (1983)); the local
 orders are Gross's (*Local orders, root numbers, and modular curves*, Amer. J. Math. 110 (1988)).
-No novelty is claimed. The statements that the types are the orbits of `Cl(K)` on the Gross
-points, and the central-value identity, are not formalised here; see the document.
+No novelty is claimed. The statement that the types are the orbits of `Cl(K)` on the Gross
+points is not formalised; the central value identities are derived from one trace identity per
+class in `TunnellClassesCentral`.
 -/
 
 open Quaternion Module ModularForm UpperHalfPlane Matrix.SpecialLinearGroup CongruenceSubgroup
@@ -203,7 +205,8 @@ theorem two_mul_nrd_S (x : Fin 4 → ℤ) :
   simp [nrd, qf, gramS]
   ring
 
-private def shellsS : List ℕ := [1, 4, 4, 0, 4, 8, 0, 0, 8]
+/-- The representation numbers `r(2m)`, `m < 9`, of `gramS`. -/
+def shellsS : List ℕ := [1, 4, 4, 0, 4, 8, 0, 0, 8]
 
 private theorem shellCount_gramS : ∀ m : ℕ, m < 9 →
     shellCount gramS.G 2 2 1 1 (2 * (m : ℤ)) = shellsS.getD m 0 := by decide +kernel
@@ -283,7 +286,8 @@ theorem two_mul_nrd_Sa (x : Fin 4 → ℤ) :
   simp [nrd, qf, gramSa]
   ring
 
-private def shellsSa : List ℕ := [1, 0, 0, 8, 4, 0, 16, 16, 8]
+/-- The representation numbers `r(2m)`, `m < 9`, of `gramSa`. -/
+def shellsSa : List ℕ := [1, 0, 0, 8, 4, 0, 16, 16, 8]
 
 private theorem shellCount_gramSa : ∀ m : ℕ, m < 9 →
     shellCount gramSa.G 1 1 1 1 (2 * (m : ℤ)) = shellsSa.getD m 0 := by decide +kernel
@@ -369,7 +373,8 @@ theorem two_mul_nrd_Sab (x : Fin 4 → ℤ) :
   simp [nrd, qf, gramSab]
   ring
 
-private def shellsSab : List ℕ := [1, 0, 4, 0, 4, 16, 0, 0, 8]
+/-- The representation numbers `r(2m)`, `m < 9`, of `gramSab`. -/
+def shellsSab : List ℕ := [1, 0, 4, 0, 4, 16, 0, 0, 8]
 
 private theorem shellCount_gramSab : ∀ m : ℕ, m < 9 →
     shellCount gramSab.G 2 2 1 1 (2 * (m : ℤ)) = shellsSab.getD m 0 := by decide +kernel
@@ -405,7 +410,8 @@ theorem two_mul_nrd_U (x : Fin 4 → ℤ) :
   simp [nrd, qf, gramU]
   ring
 
-private def shellsU : List ℕ := [1, 2, 2, 4, 4, 4, 8, 8, 8]
+/-- The representation numbers `r(2m)`, `m < 9`, of `gramU`. -/
+def shellsU : List ℕ := [1, 2, 2, 4, 4, 4, 8, 8, 8]
 
 private theorem shellCount_gramU : ∀ m : ℕ, m < 9 →
     shellCount gramU.G 2 2 1 1 (2 * (m : ℤ)) = shellsU.getD m 0 := by decide +kernel
@@ -487,7 +493,8 @@ theorem two_mul_nrd_UJ (x : Fin 4 → ℤ) :
   simp [nrd, qf, gramUJ]
   ring
 
-private def shellsUJ : List ℕ := [1, 0, 2, 4, 4, 8, 8, 8, 8]
+/-- The representation numbers `r(2m)`, `m < 9`, of `gramUJ`. -/
+def shellsUJ : List ℕ := [1, 0, 2, 4, 4, 8, 8, 8, 8]
 
 private theorem shellCount_gramUJ : ∀ m : ℕ, m < 9 →
     shellCount gramUJ.G 2 2 1 1 (2 * (m : ℤ)) = shellsUJ.getD m 0 := by decide +kernel
@@ -823,6 +830,13 @@ private theorem ncard_eqS_swap (n : ℕ) :
   · rintro ⟨a, b, c⟩ ⟨⟨h, hc⟩, hb⟩
     simp only [eqS] at h
     exact ⟨(a, c, b), ⟨⟨by simp only [eqS]; linarith, hb⟩, hc⟩, rfl⟩
+
+/-- **The two mixed types are equinumerous** (conjugation by `j` exchanges the coordinates on
+`2(j+k)` and `2(j−k)` up to sign). -/
+theorem ncard_embSType_swap {n : ℕ} (hn : 0 < n) :
+    (embSType n 1 0).ncard = (embSType n 0 1).ncard := by
+  rw [ncard_embSType hn, ncard_embSType hn]
+  exact ncard_eqS_swap n
 
 /-- **`#Emb(ℤ[√−n], S) = #{x² + 2y² + 8z² = n}`** for `n ≡ 1 (mod 8)`. -/
 theorem ncard_embS_eq_tunnell8 {n : ℕ} (hn : n % 8 = 1) :
