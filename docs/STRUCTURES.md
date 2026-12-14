@@ -8811,3 +8811,18 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Mazur–Swinnerton-Dyer (1974) for `X₀(37)` and its two quotients; Honda (1968). The link made here: `x·F` lies in the six-dimensional span of products of the three theta series although that span is a proper part of `M₄(Γ₀(37))`; positivity on the imaginary axis from the Fricke relation and `4π² > 37`.
 - **Could parallel.** Positivity of central values for other forms with Fricke sign `−1` and small level (the argument needs `4π² > N`).
 - **Open.** `rank 37b1(ℚ) = 0` by descent (the 3-isogeny), which would give the rank clause as for 11a1 and 37a1.
+
+### 1.259 Prime level in general: newform, parametrisation, Honda's route and modularity from two tables; levels 53 and 61
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only):
+  - `BSDLadder/PrimeLevelNewform.lean`: `PrimeLevel.TableEigen N` (a cusp form on `Γ₀(N)`, a coefficient table, the Hecke relations below a Sturm cutoff) gives **`TableEigen.newform : Newform N 2`**, its Fricke sign, root number, odd analytic rank and `L(f, 1) = 0` when `a_N = −1`.
+  - `BSDLadder/ThetaParam.lean`: `ThetaParam.Table`, **`ThetaParam.rel`**: the weight-20 identity `4h² = φ²·F·(4G³ + b₂G²F + 2b₄GF² + b₆F³)` for any prime `N` from two kernel checks.
+  - `BSDLadder/HondaParamGeneral.lean`: **`HondaParam.frobeniusTrace_eq_of_param_gen`**, `frobeniusTrace_eq_of_rel`: Honda's route for an arbitrary Weierstrass equation over `ℤ` (the earlier lemma needed `a₁ = 0`, `a₃ = 1`), by a change of variables over `ℤ_p`.
+  - `BSDLadder/PrimeLevelCurve.lean`: **`PrimeLevel.modularity_of_rel`**, `frobeniusTrace_eq_coeff`, the continuation statements.
+  - Level 53 (`Theta53`, `Newform53`, `X0FiftyThree`, `Modularity53`, `GrossZagier/OrbitalBocherer53`): **`newform53`**, **`rel53`**, **`modularity_E53Q`** for `53a1 = [1, −1, 1, 0, 0]`, `continuation_E53Q_one_eq_zero` with odd order, **`orbitalBochererSum53a_eq_zero`**.
+  - Level 61 (`Theta61`, `Newform61`, `X0SixtyOne`, `Modularity61`, `GrossZagier/OrbitalBocherer61`): the same for `61a1 = [1, 0, 0, −2, 1]`.
+  - Generator: `scripts/numerics/level53_61_lean.py`. No named inputs.
+- **Statement.** With 1.257, the anti-invariant vector of the dual family is a newform in Lean at each of 43, 53, 61, and its curve is parametrised by theta series of the same lattices. After the general files, a new prime level is data: Gram matrices, the combination `G`, the curve.
+- **Classical link.** Eichler's basis problem; Honda (1968); Mestre's method of graphs for the tables. The link made here: `G = x·F` lies in the span of the products `θ_iθ_j` of one row with integer coefficients at every level tried (37, 43, 53, 61, 389), although that span is a proper part of `M₄(Γ₀(N))`.
+- **Could parallel.** Every prime level whose curve of sign `−1` has an anti-invariant vector of dimension one; composite squarefree level once Eichler orders are in the family (the paper's Question 4).
+- **Open.** Order of vanishing exactly 1 and the ranks at 43, 53, 61; why `x·F` lies in the theta-product span.
