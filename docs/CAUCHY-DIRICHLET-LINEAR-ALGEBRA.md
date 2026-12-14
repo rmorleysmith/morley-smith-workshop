@@ -60,7 +60,7 @@ The three files build with `lake build` (Lean `v4.37.0-rc1`) with no `sorry`, `a
   * the Hecke eigenvalues of `11a1`, `19a1`, `37a1`, `37b1` and `43a1`;
   * the `ℚ(√5)` relation at 23 (`brandt23_cusp_charpoly`) and the `ℚ(√2)` relation at 43 (`brandt43_sym_cusp_charpoly`).
 
-  Lean does not prove that these tables are the Brandt matrices of the orders. In `brandt37a1_ternary_vanishes` and `brandt43a1_ternary_vanishes`, the equality of the ternary theta series of conjugate classes is a hypothesis.
+  Lean does not prove that these tables are the Brandt matrices of the orders. In `brandt37a1_ternary_vanishes` and `brandt43a1_ternary_vanishes`, the equality of the ternary theta series of conjugate classes is a hypothesis. *Update (14 Dec 2026): at levels 11, 32, 37 the tables are proved to be the Brandt matrices (`GrossZagier/QuaternionBrandtSystem.lean`); the equality of orbital sums of exchanged classes is a theorem at 37, 43, 53, 61 (`GrossZagier/PrimeLevelDuality/`, STRUCTURES 1.253). The tables at 19, 23, 43 are still data.*
 * **Credits.** Brandt matrices are Brandt's and Eichler's, and the mass formula is Eichler's. The weight-3/2 forms and their relation to central values are Gross's (*Heights and special values of L-series*, 1987).
 
 ---

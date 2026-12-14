@@ -146,6 +146,10 @@ the value has. Steps F2, F3, F5, F7, F8 carry over unchanged; F4 and F6 need `φ
 `S56/HalfPlaneLifts.lean`: `phiFun`, `rep_phi`, `rep_thetaS_neg`) and the level-4 derivative identity
 (`thetaD_sigma_level_four` or `thetaD_phi`).
 
+*Update (14 Dec 2026): the rung at `i` is in Lean. `TauTrack/CentralValue32/`: Jacobi's quartic identity
+(`jacobi_quartic`), `centralValue32 : L(η(4z)²η(8z)², 1) = ϖ/4`, `realPeriod32 : Ω = 2ϖ`, `L_E32Q_one`
+(STRUCTURES 1.254). The `[script]` labels in the paragraph below are historical.*
+
 A uniform statement in the language of `LadderRing` (`S56/LadderMul.lean`), for the two instances in hand:
 
 > For `L = ladderRho` or `ladderGauss`, with `c_1(N) = Σ α` over the primary elements of norm `N`, the Dirichlet

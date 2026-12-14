@@ -4941,6 +4941,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Named inputs.** `Modularity389` (S52, existing) and `Traces389 f` (new): `a_p(f)` is the Frobenius trace of
   `E mod p` for every prime `p`. True (Wiles; Breuil–Conrad–Diamond–Taylor; Cremona's tables); neither contains the
   conclusion. No witness yet: it needs a `Newform 389 2`, see the construction sheet.
+- **Update (14 Dec 2026).** No input remains: `coeffs389` (to `q⁶⁵⁰`), `traces389`, `coeff_eq_LFunction_389a1` and `analyticOrderNatAt_eq_two_389a1` are theorems (`BSDLadder/Coeffs389/Proof.lean`; entry 1.255).
 - **Classical link.** The rapidly convergent series for `L^{(r)}(1)` (Buhler–Gross–Zagier 1985; Cremona, *Algorithms*,
   §2.13); BSD's rank clause for 389a1 given modularity. Our links: the Fricke sign from TauCeti giving the
   functional equation of `ψ`, the second-derivative extension of 1.149's `L′` method, and the certified lower bound
@@ -5189,6 +5190,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `f`. No novelty is claimed.
 - **Open.** `Traces389` at all `p > 61` (Eichler–Shimura for `X₀(389)`, absent from the libraries); `|a_p| ≤ 2√p` for
   `f` (Deligne/Hasse), no longer needed for the rank.
+- **Update (14 Dec 2026).** No input remains: `coeffs389` (to `q⁶⁵⁰`), `traces389`, `coeff_eq_LFunction_389a1` and `analyticOrderNatAt_eq_two_389a1` are theorems (`BSDLadder/Coeffs389/Proof.lean`; entry 1.255).
 - **Could parallel.** Fibre: one quaternion order per prime level, its ideal classes as lattices, and Brandt matrices as
   the Hecke algebra: the rank-0 (11), rank-1 (37) and rank-2 (389) rungs now share one construction.
 
@@ -6368,6 +6370,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   lattices at 37 to fourteen of the 22 at 389; TauCeti's Tate algorithm, regulator and `eq_of_sturm_bound`. No novelty is
   claimed.
 - **Open.** `Coeffs389` in the kernel. The four 37a1 pieces now belong to S79 (`docs/S79-HEEGNER-PLAN.md`, G and K).
+- **Update (14 Dec 2026).** No input remains: `coeffs389` (to `q⁶⁵⁰`), `traces389`, `coeff_eq_LFunction_389a1` and `analyticOrderNatAt_eq_two_389a1` are theorems (`BSDLadder/Coeffs389/Proof.lean`; entry 1.255).
 - **Literature, 8 Dec 2026** (`docs/LITERATURE-MODULARITY-ROUTES.md`). Route 1 is a known variant: Honda (1968)
   Theorem 3 is the last step, and Nart (1993) §3 proves `L(E, s) = L(f, s)` from a formal-group map out of
   `J₀(N)^new` by the same functional-equation lemma; the corpus uses an explicit curve parametrized in `q` instead.
@@ -8530,6 +8533,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - `TauTrack/Heegner/Level11HeegnerSystem.lean` (6,166 lines): 12-point fiber uniqueness for `f ≥ 13` (`|D_0| f² > 484`), discharging all five `RingClassHeegnerPoints` axioms `(S1)–(S5)` uniformly over `badPrimes11 = {2, 3, 5, 7, 11}` (`heegnerPoints_11a1_Kneg7`, `heegnerPoints_11a1_Kneg2`), yielding generic unconditional **`kolyvagin_11a1_Kneg7_unconditional`** / **`kolyvagin_11a1_Kneg2_unconditional`** and completely unconditional **`sha_11a1_three_eq_bot`**, **`sha_11a1_seven_eq_bot`**, **`sha_11a1_thirteen_eq_bot`**, **`sha_11a1_seventeen_eq_bot`**, and **`sha_11a1_nineteen_eq_bot`** (`rank 11a1(ℚ) = 0 ∧ Ш(11a1/ℚ)[p] = 0`).
   - No named inputs.
 - **Statement.** Constructs the genuine Heegner-point Euler system `(y_n ∈ 11a1(K[n]))` over ring class towers of `ℚ(√−7)` and `ℚ(√−2)` directly from our `Level11Identities` `J₁/J₂` map, Level-1 Complex Multiplication, and Level-11 smooth-coordinate Kronecker congruences, discharging H2 in `Kolyvagin/Main.lean` and proving unconditionally `Ш(11a1/ℚ)[p] = 0` for `p ∈ {3, 7, 13, 17, 19}` (combined with `p = 2` and `p = 5` already proved, `Ш(11a1/ℚ)[p] = 0` holds unconditionally for every prime `p ≤ 19` except `11`).
+- **Update (14 Dec 2026).** Superseded in scope by 1.256: `Ш(11a1/ℚ)[p] = 0` at every prime inert in `ℚ(√−7)` or `ℚ(√−2)` (`Index11/ShaInert.lean`), and the Heegner points are divisible by no `n ≥ 3` (`Index11/AllPrimes.lean`).
 - **Classical link.** M. Deuring / G. Shimura / D. A. Cox (*Primes of the Form x² + ny²*, §11) for Level-1 Complex Multiplication and Kronecker congruences; B. H. Gross (*Kolyvagin's work on modular elliptic curves*, 1991) and V. A. Kolyvagin (*Euler Systems*, 1990) for Heegner points and finiteness of `Ш(E/ℚ)`.
 - **Open.** Palomar promotion of `MainTheoremCM` and `Sha11a1Unconditional`; extending H2 to `37a1` (analytic rank 1); central-value bridge at level `N` (Tunnell / Gross–Kohnen–Zagier).
 
@@ -8694,6 +8698,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     - Defines `SiegelMetaplecticBSDDatum E`, `MatchesTateBSD`, **`SiegelMetaplecticBSDRealizationConjecture`**, and **`SiegelMetaplecticTateEquivalenceConjecture : Prop`**, proving **`matchesTateBSD_iff_birchSwinnertonDyer_and_finite_sha`** (`d.MatchesTateBSD ↔ (E.BirchSwinnertonDyer ∧ Finite E.sha)` for every `E/ℚ`), **`siegelMetaplecticTateEquivalence_implies_tauCetiBSD`**, and **`siegelMetaplecticTateEquivalence_iff_of_realization`**.
     - Constructs unconditional **`datum11a1`**, **`datum32a2`** (proving positivity of `ModularForm.L two_pos eta32FormGamma0 1` along the positive imaginary axis via `TauTrack.eta_I_mul_re`), and **`datum37a1`**, and proves the channel bridge theorems **`tateBridge_11a1`** (including `eichler_count_11_allD`), **`tateBridge_32a2_and_tunnell`** & **`tateBridge_congruentCurve_three`** (including `datum32a2.r_aut = rank E32Q`, `¬ IsCongruentNumber 3`, and `analyticOrderAt_eq_finrank_congruentCurve_three`), and **`tateBridge_37a1`**.
 - **Statement.** Consolidates all unconditional `11a1` BSD ingredients (`2`-descent, `5`-isogeny Greenberg–Wiles duality, `D = -7, -8` Heegner–Kolyvagin across 9 primes), packages our native Siegel–Metaplectic–Böcherer BSD invariants across `11a1`, `32a2`, `37b1`, and `37a1`, and formalizes the equivalence conjecture and proved bridge theorems between our `Φ`-tower datum and Tate's `WeierstrassCurve.BirchSwinnertonDyer`.
+- **Update (14 Dec 2026).** Superseded in scope by 1.256: `Ш(11a1/ℚ)[p] = 0` at every prime inert in `ℚ(√−7)` or `ℚ(√−2)` (`Index11/ShaInert.lean`), and the Heegner points are divisible by no `n ≥ 3` (`Index11/AllPrimes.lean`).
 - **Classical link.** B. J. Birch & H. P. F. Swinnerton-Dyer, *J. Reine Angew. Math.* 218 (1965), 79–108; J. Tate, *Séminaire Bourbaki* 306 (1966); V. A. Kolyvagin (1988, 1990); B. H. Gross (1987); S. Böcherer (1985, 1986).
 - **Open.** Effective Silverman `|ĥ − h| ≤ C` canonical-height bound in Mathlib/TauCeti (required to bound the Heegner index across infinitely many primes `p` simultaneously) and paramodular `GSp₄` `Φ`-tower channels in analytic rank `≥ 2`.
 
@@ -8719,6 +8724,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Statement.** Deduplicates the quaternary Gram/Cholesky/Klein/Gross-height proof infrastructure across `Siegel/`, `SiegelNoether/`, `S52/`, `S73/`, and `GrossZagier/`, generalizes the Klein-quadric orbital Böcherer cancellation theorem beyond level 37, and completes the unconditional `32a2` datum and `n = 3` (`288a1`) congruent-number BSD rank bridge.
 - **Classical link.** G. L. Dirichlet (1850) & C. F. Gauss (1831, Seeber review) for three squares; M. Eichler (1955) for optimal embedding counts; P. de Fermat / complete 2-descent for `n = 3` non-congruence.
 - **Open.** Extending `KleinOrbitalBocherer` beyond `37a1` to higher odd-sign rank-`1` prime levels (`N = 43, 53, 61, …`).
+- **Update (14 Dec 2026).** Done at `N = 43, 53, 61` as dual families (`GrossZagier/PrimeLevelDuality/`, 1.253), and at 43 in the form of level 37 (`OrbitalBocherer43.lean`, 1.257).
 
 ### 1.253 Duality along the ideal classes of a maximal order of prime level (`DualFamily`), and the vanishing of class-weighted sums for every newform of sign `−1`
 
@@ -8731,6 +8737,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** `B(p)` is a permutation matrix acting on the eigenvector of a newform `f` of level `p` by `a_p(f)`, the sign of the functional equation (Eichler; Pizer 1980; Gross 1987, §§1–2). The vanishing for lifts with `L(f, 1) = 0` also follows from Böcherer–Schulze-Pillot (1992). The link made here: the vanishing is a consequence of Jacobi's theorem on complementary minors (the Hodge star on `Λ² ℤ⁴`), with no `L`-function. At `p = 37, 43, 53, 61` the anti-invariant vector is an eigenvector of `B(2)` with eigenvalue `a_2` of `37a1`, `43a1`, `53a1`, `61a1`.
 - **Could parallel.** Eichler orders of squarefree level (one involution for each prime); non-hereditary orders (level 32, where every lattice is its own rescaled dual).
 - **Open.** The statement about the dual for every `p` in Lean (needs ideals of maximal orders); the Brandt matrices of these families in Lean (so that "`e` is the eigenvector of `43a1`" is a theorem, not a script check); a quantity on the pair of exchanged lattices that sees `L′(f, 1)`.
+- **Update (14 Dec 2026).** At level 43 the anti-invariant vector is a newform in Lean (`newform43`, 1.257); at 53 and 61 it is still a script check.
 
 ### 1.254 `L(E, 1) = Ω/8` for `E : y² = x³ − x` (`32a2`), by the lemniscate substitution
 
