@@ -27,6 +27,12 @@ the instance at `N = 19` for 19a1, then at `N = 17` for 17a1, together with the 
    `∑ A ∈ primitiveReps q, pointC (A • τ) = a_q • pointC τ` in `W(ℂ)`, with `a_q` the trace of Frobenius (the
    corpus proves `a_q` = the newform's coefficients at 19: grep `traces19`, `modularity19`). The level-11 analogue
    is in `Heegner/Level11Kronecker.lean`; read how it is done there.
+3a. The form the system needs (STRUCTURES 1.275, `HeegnerBridge/System.lean`, argument `hHecke` of
+   `trace_systemPoint`): for every Kolyvagin place `q` and every `τ`,
+   `∑ A ∈ primitiveReps (ℓ : ℤ), B.pointC (A • τ) = frobeniusTraceAt W q.1.v _ • B.pointC τ`, `ℓ` the Kolyvagin prime.
+   Prove it in that form (via `a_ℓ = ℓ + 1 − #W(𝔽_ℓ)` and the corpus's modularity at 19).
+3b. The Fricke relation `P ∘ w₁₉ = ε·P + T₀` on `W(ℂ)` for the point map `P = B.pointC`, with `ε = ±1` and a
+   rational torsion point `T₀`; it is the bridge-level input of (S4).
 4. The same three for 17a1 (`BSDLadder/Curve17a1.lean`, `X0Seventeen.lean`, `Theta17.lean`).
 5. Stretch: 37a1, where `X₀(37)` has genus two and the parametrisation has degree two (`Heegner/Level37*.lean`:
    `X37`, `Y37`, `tauQ37`).

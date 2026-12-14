@@ -9013,3 +9013,14 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Kohnen (1980) for `T(4)` and the plus space; Kohnen–Zagier (1981) (recalled). The link made here: in the vector-valued model `(h₀, h₁)` of the plus space, the plus condition is built into the two components, so `T(4)` preserving the space follows from six modular images at `−1/τ` and `i² = −1`, with no projection operator and no `Γ₀(4)`. Hecke equivariance of the lift, not orthogonality, is what makes each lift diagonal.
 - **Could parallel.** Weights 28 and 32 (`λ = 14, 16`) given the two-coefficient criterion there; `T(p²)` for odd `p` by the same method; self-adjointness of `T(4)` (task T006).
 - **Open.** Self-adjointness of `T(4)`; the generic dimension-two statement; odd `λ` (weights 30, 34, 38) on the Jacobi side.
+
+### 1.275 The Heegner system over Kolyvagin conductors from a modular bridge: (S1), (S2), (S5) at every prime level
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only), `TauTrack/HeegnerBridge/{Transport, System}.lean`, `N` prime, any imaginary quadratic `K`:
+  - **`mapPointToC_injective`**, `mapPointToC_point`: points over `K[f]` embed into `W(ℂ)`, and the Heegner point goes to the value of the parametrisation at the Heegner point of `ℍ`; **`sum_pow_smul_point`**: the norm relation (S2) along a generator of `Gal(K[fq]/K[f])`.
+  - **`not_dvd_kolyvaginConductor`**: `N` never divides a Kolyvagin conductor (Kolyvagin primes are inert, `N` splits), with no assumption on the bad set; `cls_ne_cls'_of_one`.
+  - `systemPoint`, **`trace_systemPoint`**: exactly the field `trace` of `RingClassHeegnerPoints`, from the Eichler–Shimura relation of the parametrisation at each Kolyvagin prime; **`exists_basePointCoeff_eq_incl_sum`**, `exists_yK`, `heegnerYK`: (S5) by Galois descent.
+  - `ringClassHeegnerPointsOf` assembles `RingClassHeegnerPoints` but takes the fields `frob_cong`, `τ₀`, `τ₀_not_mem`, `σ'`, `t`, `isOfFinAddOrder_t`, `conj_y` as arguments: it is an interface for the remaining work and is not cited as a theorem.
+- **Statement.** For any curve with a `ModularBridge`, a non-degenerate field and the Eichler–Shimura relation, the Heegner system satisfies (S1), (S2) and (S5) over all Kolyvagin conductors; (S3) and (S4) remain.
+- **Classical link.** Gross, *Kolyvagin's work on modular elliptic curves* (1991) §3 (recalled).
+- **Open.** (S4) by the dihedral route (`docs/HEEGNER-BRIDGE.md` §9); (S3) level-free (task T007); non-degeneracy for `f²|D| > 4N²`; conductor one for class numbers one and two; instances (task T005).
