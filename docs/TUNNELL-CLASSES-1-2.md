@@ -883,11 +883,22 @@ fractional ideals on `𝒪ˣ`-classes of optimal embeddings, `𝒪φ(𝔞) = �
   Tunnell's formulas for both classes from the two named hypotheses `GlueCount` (item 3 below)
   and `GenusArith` (item 2 below, stated for every class `W` with `χ_P(W) = χ_P(−1)` at the odd
   `P`).
+* The genus arithmetic (`TunnellClassesHurwitzGenusArith.lean`): `genusArith_of_split` proves
+  `GenusArith c L Do χ_E` for every splitting `D = E·Do` with `E` an even prime discriminant,
+  `Do` odd, `c = 2^j`, `cL = 32`; `genusArith_S` (`D = −4n`, `c = 4`, `L = 8`, `w = χ₋₄`) and
+  `genusArith_U` (`D = −8m`, `c = 8`, `L = 4`, `w = χ₋₈`) are the two instances Tunnell's
+  theorems use. Steps: `primeDiscrsOf_eq_insert` (`P(E·Do) = {E} ∪ P(Do)`, by uniqueness of the
+  factorisation into prime discriminants); the non-dependent forms `chiSet`, `rSet`, `rTw`,
+  `gChar` (`genusPairSum_eq`, `genusTermTw_eq`); `pairTerm_compl` (complement symmetry from the
+  product formula `prod_gChar_eq_one` and `rSet_comm`); `rSet_insert_two_pow`
+  (`r_{S, {E} ∪ T}(2^j n) = χ_S(2^j)·r̃_{S,T}(n)`, via `sum_divisors_two_pow_mul`: the codivisor
+  must be odd since `χ_E(2) = 0`); `oddTerm_insert` and `sum_powerset_eq_two_pow_mul` for (Q3).
 
 **What remains between `pairCount_eq_genus` and `FineInteriorS/U`.**
 
 1. (Done: `genusChar_W_odd`.)
-2. *Arithmetic* (`GenusArith`) (true, finite identities of divisor sums): the involution `S ↦ P(D) \ S` fixes
+2. (Done: `genusArith_S`, `genusArith_U`, general form `genusArith_of_split`.)
+   *Arithmetic* (`GenusArith`) (finite identities of divisor sums): the involution `S ↦ P(D) \ S` fixes
    each term (`r_{D₁,D₂} = r_{D₂,D₁}`, `χ_{S^c}(W) = χ_S(W)`), so the sum is twice the sum over
    `S` of odd prime discriminants; for such `S`,
    `r_{D₁, D/D₁}(4n₁) = r̃_{D₁,D₂}(n₁)`, `r_{D₁, D/D₁}(32n₂) = χ_{D₁}(2)·r̃_{D₁,D₂}(n₂)` (class S,
