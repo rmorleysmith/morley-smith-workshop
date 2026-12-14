@@ -129,8 +129,13 @@ So every inert `p < 50` for `ℚ(√−7)` except 5 (where `E(ℚ)[5] ≠ 0`) ha
 `#E(𝔽_ℓ)` runs over all `ℓ²` pairs. `ℓ = 131` (17161 pairs) peaks at 9.7 GB, so `ℓ ≥ 227` needs a cheaper count, for
 example Euler's criterion for each `x`, which takes `O(ℓ log ℓ)` steps.
 
-**Item 3, all `p` at once.** Not started in Lean. The missing pieces are those listed in §4, item 3. No named input was
-introduced.
+**Item 3, all `p` at once.** Done (14 Dec 2026, STRUCTURES 1.256): `Index11/HeightBound.lean`,
+`HeightBoundTwists.lean`, `IntegralDescent.lean`, `IntegralPoints.lean`, `AllPrimes.lean`, `ShaInert.lean`. The minus parts
+of both Heegner points are divisible by no `n ≥ 3` (`nsmul_ne_twistPointNeg7`, `nsmul_ne_twistPointNeg8`), hence
+`Ш(11a1/ℚ)[p] = 0` at every prime inert in `ℚ(√−7)` or `ℚ(√−2)` (`torsionBy_sha_curve11a2_eq_bot_of_inert`). No named
+input. The route: integrality of `x` descends along multiplication by `n`; explicit duplication bounds give
+`|ĥ − h| ≤ C`; the integral points up to the resulting bound are found by a kernel sieve; the doubling formula and
+torsion-freeness exclude each candidate. No generator of the Mordell–Weil group is used.
 
 ## 6. The 2-descent for `E^{−7}` (round of 8 Dec 2026, lane A)
 
@@ -208,3 +213,4 @@ K1. Numerics: `scripts/numerics/descent_11a1_twist_neg7.py` (integers and ration
 - `Index11/Descent/Model.lean` (254L), `Obstruction.lean` (1,125L, including `𝒪₂`/`𝒪₇` valuation-clearing local obstructions excluding `η, κ, ηκ` from `W7.toAffine.selmerGroup₂ (𝓞 ℚ) Loc` on both point and 2-torsion branches), `Count.lean` (964L, `#A(S154, 2) ≤ 128`, `#H ≤ 8`, `card_le_two_of_cosets`), and `Rank.lean` (343L).
 - Unconditional theorems proved: `card_selmerGroup₂_W7_eq_two`, `finrank_twistModel_neg7_eq_one`, `nonempty_addEquiv_twistModel_neg7` (`E^{(−7)}(ℚ) ≃+ ℤ`), `sha_twistModel_neg7_two_eq_bot` (`Ш(E^{(−7)}/ℚ)[2] = 0`), `finrank_curve11a1_QSqrtNegSeven_eq_one`, and `nonempty_addEquiv_curve11a1_QSqrtNegSeven` (`11a1(ℚ(√−7)) ≃+ ℤ × ZMod 5`).
 - Remaining open in K3: item 2 (Euler-criterion count for larger `p`, `D = −8` Heegner identification) and item 3 (explicit canonical height bound for all `p` simultaneously).
+- Item 3 was completed on 14 Dec 2026 (§5, STRUCTURES 1.256). Remaining for full BSD of 11a1: `Ш[p] = 0` at the primes split in both `ℚ(√−7)` and `ℚ(√−2)` (11, 43, 67, 107, 113, 137, …), `birchSwinnertonDyer_curve11a2_of_sha_split`.
