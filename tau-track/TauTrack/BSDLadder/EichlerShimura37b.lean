@@ -41,7 +41,7 @@ relations at `p` (`cb_prime_mul`, `cb_prime_mul_prime_mul`, from the newform `ne
   the two elliptic quotients of `X₀(37)`, B. Mazur and H. P. F. Swinnerton-Dyer, *Arithmetic of
   Weil curves*, Invent. Math. 25 (1974) (`[memory]`). The parametrization `X₀(37) → 37b1` has
   degree 2. The link reached here: the congruence relation for 37b1 through Honda's theorem on
-  formal groups (T. Honda, Osaka J. Math. 5 (1968), J. Math. Soc. Japan 22 (1970), `[memory]`),
+  formal groups (T. Honda, 1968 and 1970, `[memory]`),
   with the coordinate `x = G/F` written by theta series of the quaternary lattices of level 37.
 
 Templates: `EichlerShimura37.lean` (37a1), `Traces389Honda.lean` (389a1).
