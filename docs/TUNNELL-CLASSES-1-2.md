@@ -1,0 +1,486 @@
+# Tunnell's classes `n ≡ 1 (mod 8)` and `n = 2n'`: the quaternionic route
+
+Status, 14 December 2026. Companion files:
+
+- `scripts/numerics/tunnell_classes_lib.py`, `tunnell_classes_orders.py`,
+  `tunnell_classes_cycles.py` (exact arithmetic, asserting), `tunnell_classes_trace.py`
+  (floating point, a sanity check);
+- `tau-track/TauTrack/GrossZagier/TunnellClassesOrders.lean` (algebraic layer),
+  `tau-track/TauTrack/GrossZagier/TunnellClassesCentral.lean` (central values from the trace
+  identity).
+
+The corpus proves Tunnell's criterion for squarefree `n ≡ 3 (mod 8)` by Gross's method on the
+orders `R₁ = ℤ[ω] + 4𝒪_H`, `R₂` of the Hamilton quaternions
+(`TunnellQuaternions`, `GrossHeightTunnell*`, `TunnellWaldspurger`). This note records how the
+same route runs for the two remaining classes of root number `+1`, where `2` is ramified in
+`K = ℚ(√−n)`. Tunnell's theorem (1983) and Gross's local orders (1988) are the classical results;
+they are used here as checks.
+
+Each statement carries one of three labels: **Lean** (proved in the files above), **computed**
+(asserted by an exact script on the stated range), **open** (stated, not proved).
+
+## 0. Summary
+
+| | `n ≡ 3 (mod 8)` (corpus) | `n ≡ 1 (mod 8)` | `n = 2n'`, `n' ≡ 1 (mod 4)` |
+|---|---|---|---|
+| `D = disc K` | `−n` | `−4n` | `−8n'` |
+| `2` in `K` | inert | ramified, `K₂ = ℚ₂(i)` | ramified, `K₂ = ℚ₂(√−2n')` |
+| order | `R₁ = ℤ[ω] + 4𝒪_H`, `R₂` | `S = ℤ[i] + 4𝒪_H` | `U = ℤ[i+j] + 4𝒪_H` |
+| reduced discriminant | `32` | `32` | `32` |
+| class number, units `u_i` | `2`; `(6, 2)` | `4`; `(4, 4, 4, 4)` | `2`; `(2, 2)` |
+| type number | `2` | `1` | `1` |
+| `f₃₂`-eigenspace | `e₁ − e₂`-line | plane `⟨e₀ − e_ab, e_a − e_b⟩` | line `e₀ − e₁` |
+| counted objects | embeddings into `R₁`, `R₂` | embeddings into `S` by type `(ℤ/2)²` | embeddings into `U` by type `ℤ/2` |
+| Tunnell's count | `(e₁ − e₂)/2` | `a(n) = (N₀₀ − N₁₁)/2` | `b(n') = (N₀ − N₁)/2` |
+| identity | `√n·L·L = (π²/2)⟨f,f⟩ a(n)²` | `√n·L·L = (π²/2)⟨f,f⟩ a(n)²` | `√(2n')·L·L = π²⟨f,f⟩ b(n')²` |
+| status of the identity | Lean, unconditional | Lean from the trace identity `(T_S)`; `(T_S)` open | Lean from `(T_U)`; `(T_U)` open |
+
+Here `L·L = L(f₃₂, 1)·L(f₃₂ ⊗ χ_D, 1)`, `⟨f, f⟩` is the Petersson norm on `Γ₀(32)` in the
+normalisation of the corpus, and `L(f₃₂ ⊗ χ_D, s) = L(E_n, s)` for the congruent number curve
+`E_n : y² = x³ − n²x`. In both new classes the constant agrees with Tunnell's formulas
+`L(E_n, 1) = a(n)²β/(4√n)` and `L(E_{2n'}, 1) = b(n')²β/(2√(2n'))`, `β = ∫₁^∞ dx/√(x³ − x)`.
+
+The identity is again "Tunnell's count squared is proportional to `√n·L(E_n, 1)`". What changes
+is the meaning of the count: for `2` inert it is a difference of embedding numbers into two
+non-conjugate orders; for `2` ramified there is one order up to conjugacy, every right order
+receives the same number of embeddings, and the count is a difference of embedding numbers of
+one order by **local type at 2**.
+
+## 1. Notation
+
+`B = (−1, −1)_ℚ` is the Hamilton algebra, `𝒪_H` the Hurwitz order, `P = (1+i)𝒪_H` its prime
+above `2`. `f₃₂ = η(4z)²η(8z)² = q − 2q⁵ − 3q⁹ + …` is the newform of level `32`, the form of
+`E₁ : y² = x³ − x`; it has complex multiplication by `ℚ(i)` and `f₃₂ ⊗ χ₋₄ = f₃₂`.
+
+Tunnell's counts (`TauTrack.Siegel.Tunnell.tunnellSeries`):
+
+- `n` odd: `a(n) = coeff_n(η(8z)η(16z)θ(2z))`, `2a(n) = 2#{x² + 2y² + 32z² = n} − #{x² + 2y² + 8z² = n}`;
+- `n = 2n'`, `n'` odd: `b(n') = coeff_{n'}(η(8z)η(16z)θ(4z))`,
+  `2b(n') = 2#{x² + 4y² + 32z² = n'} − #{x² + 4y² + 8z² = n'}`.
+
+For an order `O ⊂ B` with class set `Cl(O) = {[I_g]}` of left ideal classes, `u_g = #O_g^×` for
+the right order `O_g` of `I_g`, the Brandt module is `ℚ[Cl(O)]` with `⟨e_g, e_h⟩ = w_g δ_gh`,
+`w_g = u_g/2`, and Brandt operators `T_m`; `Σ_m ⟨e_g, T_m e_h⟩ q^m = ½θ_{I_h⁻¹I_g}`. For `K = ℚ(√−n)` with `𝒪_K = ℤ[√−n]` (so
+`n ≡ 1, 2 (mod 4)`), `h = h(D)`, `u = #𝒪_K^×/2`, and an embedding `α ∈ O`, `α² = −n`, the
+**Gross cycle** is
+
+    c(α) = Σ_{[𝔞] ∈ Pic(𝒪_K)} e_{[O𝔞]} ∈ ℤ[Cl(O)].
+
+`𝒪_K` is the maximal order of `K`, so every embedding of `ℤ[√−n]` into an order of `B` is
+optimal; no conductor bookkeeping is needed in these two classes.
+
+## 2. The orders
+
+Gross's local orders in the division algebra `B₂` attached to a quadratic extension `K₂/ℚ₂` are
+`𝒪_{K₂} + P^{c−1}`, of reduced discriminant `2^c`. Level `32` is `c = 5`, `P⁴ = 4𝒪_H`:
+
+    S = ℤ[i] + 4𝒪_H     = ℤ⟨1, i, 2(j+k), 2(j−k)⟩ = ℤ[i] ⊕ (1+i)³ℤ[i]·j,
+    U = ℤ[i+j] + 4𝒪_H   = ℤ⟨1, i+j, 2(i−j), 2k⟩   = ℤ[√−2] ⊕ 2ℤ[√−2]·k,
+
+with `(i+j)² = −2`. For `n ≡ 1 (mod 8)`, `ℚ₂(√−n) = ℚ₂(i)` and `S` is the order of that field.
+`U` contains `i+j` of norm `2` and `3i − j` of norm `10`, hence both `ℤ₂[√−2]` and `ℤ₂[√−10]`,
+the two possibilities for `n' ≡ 1 (mod 4)`. The orders `R₁`, `R₂` of the corpus receive no
+embedding of `ℤ[√−n]` for `n ≡ 1, 2 (mod 4)`: a trace-zero element `z + 4h` of `R₁`
+(`z = x + yω`, `h ∈ 𝒪_H`) has `y ≡ 2x (mod 4)` and reduced norm `≡ x² − xy + y² ≡ 0` or
+`3 (mod 4)`, and `R₂` is locally isomorphic to `R₁`.
+
+**Lean** (`TunnellClassesOrders`, Section 1): `ordS`, `ordU` are `ℤ`-subalgebras of `B2`;
+`mem_ordS_iff_gauss_add_four_hurwitz` and `mem_ordU_iff_adjoin_add_four_hurwitz` are the
+equalities `S = ℤ[i] + 4𝒪_H`, `U = ℤ[i+j] + 4𝒪_H`.
+
+Exact data (**computed**, `tunnell_classes_orders.py`; class sets by `3`-neighbours, checked
+against the mass formula; type number by isometry of Gross's ternary lattices `{2x − tr x}`):
+
+| order | definition | level | `H` | units `u_g` | mass | types | `f₃₂` mult. | `f₆₄` mult. |
+|---|---|---|---|---|---|---|---|---|
+| `R₁` | `ℤ[ω] + 4𝒪_H` | 32 | 2 | 6, 2 | 2/3 | 2 | 1 | – |
+| `S` | `ℤ[i] + 4𝒪_H` | 32 | 4 | 4, 4, 4, 4 | 1 | 1 | 2 | – |
+| `U` | `ℤ[i+j] + 4𝒪_H` | 32 | 2 | 2, 2 | 1 | 1 | 1 | – |
+| `V₅` | `ℤ[i+2j] + 4𝒪_H` | 32 | 2 | 2, 2 | 1 | 1 | 0 | 0 |
+| `S₁` | `ℤ[i] + 4(1+i)𝒪_H = ℤ⟨1, i, 4j, 4k⟩` | 64 | 6 | 4, 2, 2, 4, 4, 4 | 2 | >1 | 2 | 2 |
+| `S₅` | `ℤ[i+2j] + 4(1+i)𝒪_H` | 64 | 4 | 2, 2, 2, 2 | 2 | 1 | 0 | 2 |
+
+`V₅` is the level-32 order for `n ≡ 5 (mod 8)`; its Brandt module has no cuspidal part, in
+agreement with root number `−1` in that class.
+
+### Class sets and theta series
+
+`Cl(S) = {0, a, b, ab} ≅ (ℤ/2)²`, with representatives `S`, `S(1+2j+2k) + 3S`,
+`S(1+2j−2k) + 3S`, `S(1+i+2j+2k) + 5S`; `Cl(U) = {0, J} ≅ ℤ/2` with `J = U(i+j+2k) + 3U`.
+All right orders are conjugate to `S`, resp. `U`, so the class set is a torsor under the group of
+two-sided ideal classes; the normaliser of `S₂` modulo `ℚ₂^×S₂^×` has order `16` and the global
+normaliser has image `⟨1+i, j⟩` of order `4`.
+
+Normalised norm forms `2·nrd/nrd(I)`:
+
+    G_0  = diag(2, 2, 16, 16),
+    G_a  = G_b = [[6,−2],[−2,6]] ⊕ [[6,−2],[−2,6]],
+    G_ab = [[4,0,2,2],[0,4,2,−2],[2,2,10,0],[2,−2,0,10]],
+    G_U  = diag(2, 4, 8, 16),
+    G_J  = [[4]] ⊕ [[6,4],[4,8]] ⊕ [[8]].
+
+Brandt operators: for `S`, `T₃ = 2·[[0,1,1,0],[1,0,0,1],[1,0,0,1],[0,1,1,0]]`,
+`T₅ = 2 + 4·(0 ab)(a b)`; for `U`, `T₅ = [[2,4],[4,2]]`. The Brandt module of `S` splits as
+
+    ℚ[Cl(S)] = ℚ(1,1,1,1) ⊕ ℚ(1,−1,−1,1) ⊕ V_f,   V_f = ⟨e₀ − e_ab, e_a − e_b⟩,
+
+with eigenvalues `σ(m)`, `χ₋₄(m)σ(m)` and `a_m(f₃₂)` for odd `m`. The multiplicity `2` of `f₃₂`
+is the dimension of the space of `S₂^×`-invariants in the local representation at `2`
+(`nrd(S₂^×) = 1 + 4ℤ₂`, which is where the twist `f ⊗ χ₋₄ = f` and the second Eisenstein line
+come from).
+
+**Lean** (`TunnellClassesOrders`, Sections 2–3): the ideals `idealSa`, `idealSab`, `idealUJ`
+with `mem_idealSa_iff` etc. (`I = S·g + ℓS`) and closure under the order; `gramS`, `gramSa`,
+`gramSab`, `gramU`, `gramUJ : Gram32` with `two_mul_nrd_*`; by the Sturm bound of `M₂(Γ₀(32))`
+
+    formS32_eq : (θ_S − θ_ab)/4 = η(4z)²η(8z)²,     formU32_eq : (θ_U − θ_J)/2 = η(4z)²η(8z)²,
+
+and the splittings of the height-pairing forms
+
+    grossThetaS c = ½(Σc)²·eisS + ½(c₀ − c_a − c_b + c_ab)²·eisSTwist + ((c₀ − c_ab)² + (c_a − c_b)²)·f₃₂,
+    grossThetaU c = ½(c₀ + c₁)²·eisU + ½(c₀ − c₁)²·f₃₂,
+
+where `grossThetaS c = ½Σ_{g,h} c_g c_h θ_{g+h} = Σ_m ⟨c, T_m c⟩q^m`,
+`eisS = (θ_S + 2θ_a + θ_ab)/4`, `eisSTwist = (θ_S − 2θ_a + θ_ab)/4`, `eisU = (θ_U + θ_J)/2`.
+
+## 3. Embeddings and their types at 2
+
+An embedding of `ℤ[√−n]` into `S` is a trace-zero element of norm `n`:
+
+    α = x·i + 2p(j+k) + 2r(j−k),      x² + 8p² + 8r² = n.
+
+Its **type** is `(p mod 2, r mod 2) ∈ (ℤ/2)²`; `N_{st}(n)` is the number of embeddings of type
+`(s, t)`. For `U` and `n = 2n'`:
+
+    α = y(i+j) + 2b(i−j) + 2c·k,      y² + 4b² + 2c² = n';
+
+for `n' ≡ 1 (mod 4)` the coordinate `c` is even, the type is `c/2 mod 2`, and `N₀`, `N₁` count
+the two types.
+
+**Proposition 3.1 (Lean).** For `n ≡ 1 (mod 8)`:
+`#Emb(ℤ[√−n], S) = #{x² + 2y² + 8z² = n}` (`ncard_embS_eq_tunnell8`), `N₁₀ = N₀₁`, and
+
+    2a(n) = N₀₀(n) − N₁₁(n)                (two_mul_coeff_tunnellSeries_one_eq_embS).
+
+For `n' ≡ 1 (mod 4)`: `#Emb(ℤ[√−2n'], U) = #{x² + 4y² + 8z² = n'}`
+(`ncard_embU_eq_tunnell8`) and
+
+    2b(n') = N₀(2n') − N₁(2n')              (two_mul_coeff_tunnellSeries_two_eq_embU).
+
+*Proof.* `x² + 2y² + 8z² = n ≡ 1 (mod 8)` forces `y` even, `y = 2p`, and the form becomes
+`x² + 8p² + 8z²` with `(p, z)` the coordinates on `2(j+k)`, `2(j−k)`. The form
+`x² + 2y² + 32z²` is the sublattice `z` even, so
+`2#{32} − #{8} = N₀₀ + N₁₀ − N₀₁ − N₁₁`, and conjugation by `j` exchanges `p` and `r`. The
+even case is the same with `x² + 4y² + 8z²`, `z = c/2`. ∎
+
+**Proposition 3.2 (computed, `n ≤ 520`).** For squarefree `n ≡ 1 (mod 8)`, `n > 1`:
+`N₀₀ + N₁₁ = N₀₁ + N₁₀`. Equivalently `#{x² + 16a² + 16b² = n} = ½#{x² + 8p² + 8r² = n}`. This
+is the vanishing of the pairing of the Gross cycle with the character `(1, −1, −1, 1)` of `Cl(S)`,
+a genus character of `K`; it fails at `n = 1`, where the class group is trivial. A proof is
+expected from a weight-3/2 identity whose difference is a unary theta series; it is not needed
+for the central value (Section 5).
+
+Local structure at `2`. For `2` inert, `R₁ ⊗ ℤ₂ = 𝒪_{K₂} + P⁴` is not a direct sum of
+`𝒪_{K₂}`-modules along `j`. For `2` ramified,
+
+    S₂ = 𝒪_{K₂} ⊕ 𝔭³·j,        U₂ = 𝒪_{K₂} ⊕ 𝔭²·k        (𝔭 the prime of K₂),
+
+a direct sum with no congruence linking the two coordinates. At odd `p | n` Gross's congruence
+`a ≡ εb` between the two coordinates of `S_p = 𝒪_{K_p} + 𝒪_{K_p}j` is unchanged.
+
+## 4. Gross cycles
+
+**Statement (C_S) (computed, squarefree `n ≡ 1 (mod 8)`, `n ≤ 520`).** There is a bijection
+`φ : Cl(S) → (ℤ/2)²`, `φ(0) = (0,0)`, `φ(a) = (0,1)`, `φ(b) = (1,0)`, `φ(ab) = (1,1)`, independent
+of `n`, such that for every embedding `α` of type `t`
+
+    c(α)_g = u·N_{t+φ(g)}(n)/4.
+
+In particular `c(α)` depends only on the type of `α`, `c(α) = c(−α)`, the four types give the
+four translates of one cycle under `Cl(S)`, and
+
+    ‖proj_{V_f} c(α)‖² = u²·a(n)²/4.
+
+**Statement (C_U) (computed, squarefree `n' ≡ 1 (mod 4)`, `2n' ≤ 520`).**
+`c(α)_g = N_{t+g}(2n')/2` and `‖proj_f c(α)‖² = b(n')²/2`. For `n' ≡ 3 (mod 4)` (root number
+`−1`) the cycle has `c₀ = c₁` and projection `0`.
+
+The factor `4/u = 2·[S^× : 𝒪_K^×]` (resp. `2 = 2·[U^× : 𝒪_K^×]`) is the number of embeddings
+above one point of the cycle: the conjugates under the unit group and the two orientations `±α`.
+Summing over `g`, `N₀₀ + N₀₁ + N₁₀ + N₁₁ = 4h/u` and `N₀ + N₁ = 2h`. A proof of (C_S), (C_U) from the decomposition `S₂ = 𝒪_{K₂} ⊕ 𝔭³j` is
+sketched as follows and is **open** as a written proof: the class of `S𝔞` is determined by the
+local classes at the primes of `S`'s level and at `2`; the type of `α` is the class of the pair
+(embedding, orientation) under `S₂^×`-conjugacy refined by the normaliser, and multiplication by
+`𝔞` moves it through the image of `Pic(𝒪_K)` in the two-sided class group.
+
+Because the type number is `1`, the sum over all embeddings
+`Σ_g (#Emb into O_g)/(2w_g)·e_g` is a multiple of `(1,1,1,1)` and pairs to zero with `f₃₂`; the
+cycle of a single `Pic(𝒪_K)`-orbit is the object that carries the information. In the inert case
+the two descriptions agree because the two right orders are not conjugate.
+
+## 5. The central value
+
+### 5.1 What the corpus already gives for `2 | D`
+
+`petersson_trace_eq_central_L_product` (`RankinSelbergOne`) has no coprimality hypothesis between
+the level and `D`: for every fundamental `D < 0` and the eigenform `f = f₃₂`,
+
+    ⟨f, tr^{32|D|}_{32}(Θ_K·E₁^{(32,D)})⟩ = (32/(8π²))·√|D|·L(f, 1)·L(f ⊗ χ_D, 1),
+
+with `Θ_K = h/(2u) + Σ r_K(m)q^m` and `E₁^{(32,D)} = Σ_{t | 32} μ(t)χ_D(t)(32/t)Θ_K((32/t)z)`.
+For `2 | D`, `χ_D(2) = 0` and `E₁^{(32,D)} = 32·Θ_K(32z)`: no Möbius correction and no oldform
+term (in the inert case `traceMF_thetaKE1Prod_eq_32` produces a term in `M₂(Γ₀(16))`).
+Coprimality enters the corpus only in the evaluation of the trace (`GrossTraceLocal`,
+`GrossTraceAllD`).
+
+### 5.2 The trace identity
+
+**Statement (T_S) (open; floating-point check).** For squarefree `n ≡ 1 (mod 8)`, `D = −4n`,
+
+    tr^{32|D|}_{32}(Θ_K·E₁^{(32,D)}) = grossThetaS(N₀₀, N₀₁, N₁₀, N₁₁) = ½ Σ_{g,h} N_g N_h θ_{g+h}.
+
+**Statement (T_U) (open; floating-point check).** For squarefree `n' ≡ 1 (mod 4)`, `D = −8n'`,
+
+    tr^{32|D|}_{32}(Θ_K·E₁^{(32,D)}) = 4·grossThetaU(N₀, N₁) = 2(N₀² + N₁²)θ_U + 4N₀N₁θ_J.
+
+Equivalently, with the cycle `c_D` of Section 4, both read
+`tr = 16·Σ_m ⟨c_D/u, T_m(c_D/u)⟩ q^m`.
+
+Evidence:
+
+- `n = 1`: `tr = 32·Θ_K(z)Θ_K(8z) = 2θ_S` and `N = (2, 0, 0, 0)`; `n' = 1`:
+  `tr = 32·Θ_K(z)Θ_K(4z) = 8θ_U` and `N = (2, 0)`. These two cases are exact (four, resp. eight,
+  cosets) and are being formalised separately (`TauTrack/CentralValue32/`, branch `deep/norm32`).
+- `tunnell_classes_trace.py` evaluates the trace as a sum over the `ψ(32|D|)/48` cosets at two
+  points of the upper half plane, for `n ∈ {1, 17, 33, 41, 57, 65}` and
+  `n' ∈ {1, 5, 13, 17, 21, 29}`: the two sides agree to relative error `< 10⁻¹¹`. This tests the
+  whole form, Eisenstein part included.
+- The `f₃₂`-component of the identity is equivalent to Tunnell's formula; mpmath confirms the
+  formulas for the 154 squarefree `n ≡ 1, 2, 3 (mod 8)` up to `520` to `5·10⁻¹⁷`.
+
+By the Sturm bound, each of (T_S), (T_U) is the equality of the nine coefficients `q⁰, …, q⁸`.
+
+### 5.3 The central value from the trace identity (Lean)
+
+`TunnellClassesCentral.lean` proves, with (T_U) resp. (T_S) as the single hypothesis
+(`TraceHeightU`, `TraceHeightS`):
+
+    √(2n')·L(f₃₂, 1)·L(f₃₂ ⊗ χ_{−8n'}, 1) = π²·⟨f₃₂, f₃₂⟩·b(n')²       (n' ≡ 1 mod 4),
+    √n·L(f₃₂, 1)·L(f₃₂ ⊗ χ_{−4n}, 1)    = (π²/2)·⟨f₃₂, f₃₂⟩·a(n)²     (n ≡ 1 mod 8).
+
+The hypothesis is an identity between two explicit modular forms of weight `2` on `Γ₀(32)`; it
+names neither an `L`-value nor Tunnell's count. The proof is Rankin–Selberg (5.1), the splitting
+of `grossTheta*` (Section 2), Proposition 3.1, and the orthogonality of `f₃₂` to the Eisenstein
+combinations. The derivation of the constants:
+
+    (32/(8π²))·√(8n')·L·L = 4·((N₀ − N₁)²/2)·⟨f,f⟩ = 8b²⟨f,f⟩,
+    (32/(8π²))·√(4n)·L·L  = ((N₀₀ − N₁₁)² + (N₀₁ − N₁₀)²)·⟨f,f⟩ = 4a²⟨f,f⟩.
+
+The second line does not use Proposition 3.2: the coefficient of `eisSTwist` is multiplied by
+`⟨f₃₂, eisSTwist⟩ = 0`.
+
+In terms of cycles the identity is Gross's formula with an extra factor `1/2`:
+
+    L(f, 1)·L(f ⊗ χ_D, 1) = (f, f)/(2u²√|D|)·‖proj_f c_D‖²,     (f, f) = 8π²⟨f, f⟩,
+
+against `(f, f)/(u²√|D|)·‖proj_f c_D‖²` for `D` prime to the level. The factor is the local
+factor at the prime dividing both the level and `D` in the formulas of Cai–Shu–Tian type
+(recalled, not re-derived here); in the present route it is the outcome of (T_S), (T_U), where it
+appears as `16 = 32/2`.
+
+### 5.4 The genus-sum formula
+
+**Statement (F) (computed: `S` for all squarefree `n ≡ 1 (mod 8)`, `U` for all squarefree even
+`n`, `n ≤ 520`, `m = 0, …, 8`).** With `N' = 32/|D|₂` (`8` for `S`, `4` for `U`),
+`n₀ = |D|/|D|₂`, `c₀ = h/(2u)`,
+
+    ½⟨c_D, T_m c_D⟩/u² = c₀·(r_K(m) + [N' | m]·r_K(m/N'))
+        + Σ_{k₁ + N'k₂ = n₀m, k₁, k₂ ≥ 1}  Σ_{D = D₁D₂, D₁ a product of odd prime discriminants dividing k₁}
+              χ_{D₁}(−N')·r_{D₁,D₂}(k₁)·r_{D₁,D₂}(k₂),
+
+`r_{D₁,D₂}(k) = Σ_{d | k} χ_{D₁}(d)χ_{D₂}(k/d)`, and constant term `c₀²` at `m = 0`. Since `m ≤ 8`
+is the Sturm range, (F) holds for all `m` once its right side is known to be the `q`-expansion of
+a form in `M₂(Γ₀(32))`; conversely (T) is the statement that `32·`(F) is the `q`-expansion of the
+trace.
+
+Compared with the corpus formula `grossTraceRHS` for `D` prime to `32`:
+
+- the interior runs over `k₁ + N'k₂ = n₀m` instead of `k₁ + 32k₂ = |D|m`: the `2`-part of the
+  level has been split between `D` and `N'`;
+- the genus characters are indexed by the odd prime discriminants only (`2^{ω(n₀)}` subsets
+  instead of `2^{ω(D)}`): the terms with `D₁` divisible by the prime discriminant at `2` carry
+  `χ_{D₁}(−N') = 0`;
+- the boundary term is `c₀(r_K(m) + [N' | m]·r_K(m/N'))`, against
+  `2c₀(r_K(m) + [32 | m]·r_K(m/32))` in `grossTraceRHS`, while the interior keeps its weight:
+  after the substitution `k₁ ↦ |D|₂k₁` it is the sum that the definition `grossTraceInterior 32`
+  gives when read at `2 | D`. So `32·`(F) is not `16·grossTraceRHS`; the boundary alone is
+  halved. This is the form the factor `1/2` of Section 5.3 takes on the level of coefficients.
+
+## 6. Where the route differs from the inert case
+
+1. **Orders.** `ℤ[ω] + 4𝒪_H` is replaced by `𝒪_{K₂} + 4𝒪_H` for the ramified `K₂`; the reduced
+   discriminant stays `32`. One order serves all `n` in a class because `K₂` takes one value
+   (`ℚ₂(i)`) for `n ≡ 1 (mod 8)` and `U` contains both `ℤ₂[√−2]` and `ℤ₂[√−10]`.
+2. **Type number.** It is `1` instead of `2`. The quantity `e₁(n) − e₂(n)` of the inert case has
+   no analogue; it is replaced by `N₀₀ − N₁₁`, resp. `N₀ − N₁`.
+3. **Local embedding data at 2.** The embeddings of `𝒪_{K₂}` into `S₂` fall into classes under
+   `S₂^×`; the class group acts on them through the normaliser, and the type `(p, r) mod 2` is
+   the invariant that the Gross cycle sees. For `2` inert the corresponding local count is `1`
+   per order and the two orders `R₁`, `R₂` separate the classes.
+4. **The two-sided ideal above 2.** The class set is a torsor under the two-sided class group
+   (`(ℤ/2)²` for `S`, `ℤ/2` for `U`), generated by normalising elements at `2`; translation by
+   it permutes the types by `φ`. The eigenvector of `f₃₂` is anti-invariant under the element
+   `ab` (resp. `J`).
+5. **Multiplicity.** `f₃₂` occurs twice in `ℚ[Cl(S)]`; the cycle of type `(0,0)` or `(1,1)` lies
+   on the line `e₀ − e_ab` up to Eisenstein parts, the cycles of the mixed types on `e_a − e_b`.
+6. **Genus theory.** The sum in (F) runs over the `2^{ω(n₀)}` subsets of the odd prime
+   discriminants of `D`; the prime discriminant at `2` (`−4`, `8` or `−8`) never enters `D₁`.
+   For `S` the genus character at `2` appears instead as the character `(1, −1, −1, 1)` of
+   `Cl(S)`, through `eisSTwist` and Proposition 3.2.
+7. **The constant.** The factor `1/2` of Section 5.3.
+8. **Analytic side.** `E₁^{(32,D)}` is a single term and there is no oldform correction; the
+   trace over the `2`-part of `Γ₀(32|D|)\Γ₀(32n₀)` has to be done directly (the Weil
+   representation argument of `GrossTraceLocal` needs the level prime to the modulus).
+
+## 7. Level 64
+
+For `n' ≡ 1 (mod 4)` the orders `S₁ = ℤ[i] + 4(1+i)𝒪_H` (`n' ≡ 1 mod 8`) and
+`S₅ = ℤ[i+2j] + 4(1+i)𝒪_H` (`n' ≡ 5 mod 8`) of reduced discriminant `64` carry the newform
+`f₆₄ = f₃₂ ⊗ χ₈` (the form of `E₂`) with multiplicity `2`, and the Gross cycle over
+`ℚ(√−n')` satisfies (**computed**, `n' < 520`)
+
+    ‖proj_{f₆₄} c(α)‖² = u²·b(n')²/4.
+
+This is a second route to the even class: the product is `L(f₆₄, 1)·L(f₆₄ ⊗ χ_{−4n'}, 1)` and
+`f₆₄ ⊗ χ_{−4n'} = f₃₂ ⊗ χ_{−8n'}`, the form of `E_{2n'}`. It needs the level-64 analogue of every step and `⟨f₆₄, f₆₄⟩_{Γ₀(64)} =
+2⟨f₃₂, f₃₂⟩_{Γ₀(32)}` (Rankin's residue; paper argument, not formalised). The level-32 route
+through `U` is shorter and is the one recommended. The route "`f₆₄` over `ℚ(√−2n)` for odd `n`"
+was not examined.
+
+## 8. Lean: what is formalised and what remains
+
+Formalised (no `sorry`, no `axiom`, no `native_decide`; `decide +kernel` for shell counts):
+
+- `TunnellClassesOrders.lean`: Sections 2–3 above (orders, ideals, Gram matrices, theta
+  identities, splittings, Proposition 3.1).
+- `TunnellClassesCentral.lean`: `eisU_eq`, `eisS_eq`
+  (`eisU = eisS = −E^{(2)}/48 + E^{(16)}/48 − E^{(32)}/24` in terms of `correctedE2AtLevel 32`);
+  `heckeTNat_three_eisSTwist` (`T₃ eisSTwist = −4·eisSTwist`: the form `T₃g + 4g` has trivial
+  nebentypus, so it lies in `M₂(Γ₀(32))`, and its first nine coefficients vanish; this uses the
+  shells `r(6m)`, `m < 9`, of the three Gram matrices); `T_p f₃₂ = a_p f₃₂` for odd `p`;
+  orthogonality of `f₃₂` to `eisU`, `eisS` (eigenvalues `−2 ≠ 6` at `5`) and to `eisSTwist`
+  (eigenvalues `0 ≠ −4` at `3`); and the two central value identities of Section 5.3,
+  `tunnell_waldspurger_even_of_traceHeight` and `tunnell_waldspurger_mod8_eq_1_of_traceHeight`,
+  from `TraceHeightU`, `TraceHeightS`. `#print axioms` gives `propext`, `Classical.choice`,
+  `Quot.sound`.
+
+Corpus lemmas that apply unchanged:
+
+- `petersson_trace_eq_central_L_product`, `twistChiD`, `thetaKE1Prod`, `traceMF`
+  (`RankinSelbergOne`);
+- `Gram32`, `thetaForm`, `coeff32_thetaForm`, `representationNumber_eq_shellCount`,
+  `modForm32_eq_zero_of_coeff`, `eta32FormGamma0`, `qExpansion_eta32FormGamma0_coeff`
+  (`TunnellQuaternions`);
+- `embSet`, `root_iff` (`Embeddings`), `hurwitz`, `ofCoord_hurB` (`S73/HurwitzClassOne`);
+- `two_mul_coeff_tunnellSeries` (`Siegel/TunnellSeries`), already stated for both theta factors;
+- `peterssonInnerCosetsMF_Gamma0_eq_zero_of_hecke_ne`, `heckeTNat_correctedE2AtLevel`
+  (`RankinSelbergOne`, `GrossProjections`);
+- `rGenus`, `rK`, `thetaKConstTerm` (`GrossGenus`, `GrossTraceLocal`) for the statement of (F).
+
+Corpus lemmas specific to `2` inert, to be replaced:
+
+- `coprime_32_of_mod8_eq_3`, `chiD_32_eq_neg_one_of_mod8_eq_3`,
+  `qExpansion_traceMF_thetaKProd_coeff … hcop hχ`, `traceMF_thetaKE1Prod_eq_32`
+  (`TunnellWaldspurger`, `GrossTraceAllD`): replaced by a direct trace over the `2`-part,
+  `tr^{32|D|}_{32n₀}(Θ_K(z)·32Θ_K(32z)) = 32·Θ_K(z)Θ_K(N'z)`, followed by the existing local
+  trace sums at the odd primes of `D` with level `N'·`(2-part) prime to them;
+- `conjN`, `localTraceSum`, `localTraceSum_mul` (`GrossTraceLocal`): they factor the trace over
+  the prime powers of `|D|` under `Nat.Coprime N q`; the factor at `2` has to be supplied
+  separately;
+- `coeff32_grossTheta32_eq_grossTraceRHS`, `grossTraceRHS`
+  (`GrossHeightTunnell`, `GrossTraceLocal`): the Brandt side for `R₁`, `R₂`; the replacement is
+  "coefficient `m` of `grossThetaS(N)` equals `32·`(F)", a count of pairs of embeddings by type;
+- `GrossHeightTunnellOrders`, `GrossHeightTunnellClK`, `GrossHeightTunnellFiber`: the fibre
+  counts over `Cl(K)` use the two orders with unit groups of order `12` and `4`; for `S`, `U`
+  the fibres are indexed by types and all unit groups are equal, which shortens the count.
+
+Proposed order of work:
+
+1. the trace over the `2`-part (four or eight cosets) for general `D`, extending the two cases
+   `D = −4`, `−8` of `CentralValue32`;
+2. the `q`-expansion of `tr^{32n₀}_{32}(Θ_K·V_{N'}Θ_K)` by the local sums at odd `q | D`
+   (statement: `32·`(F));
+3. the Brandt side: coefficient `m ≤ 8` of `grossThetaS(N₀₀, N₀₁, N₁₀, N₁₁)` and
+   `4·grossThetaU(N₀, N₁)` as the same genus sum; by the Sturm bound only `m ≤ 8` is needed;
+4. discharge `TraceHeightS`, `TraceHeightU`; the criterion for the two classes then follows as
+   in `TunnellCongruentNumber` (non-vanishing ⟺ `a(n) ≠ 0`, resp. `b(n') ≠ 0`).
+
+## 9. Tables
+
+`n ≡ 1 (mod 8)`, squarefree, `n ≤ 200` (`tunnell_classes_cycles.py`; the script covers `n ≤ 520`):
+
+| `n` | `h(−4n)` | `a(n)` | `N₀₀` | `N₁₁` | `N₁₀ = N₀₁` |
+|---|---|---|---|---|---|
+| 1 | 1 | 1 | 2 | 0 | 0 |
+| 17 | 4 | −4 | 0 | 8 | 4 |
+| 33 | 4 | 4 | 8 | 0 | 4 |
+| 41 | 8 | 0 | 8 | 8 | 8 |
+| 57 | 4 | 4 | 8 | 0 | 4 |
+| 65 | 8 | 0 | 8 | 8 | 8 |
+| 73 | 4 | 4 | 8 | 0 | 4 |
+| 89 | 12 | −4 | 8 | 16 | 12 |
+| 97 | 4 | −4 | 0 | 8 | 4 |
+| 105 | 8 | −8 | 0 | 16 | 8 |
+| 113 | 8 | 8 | 16 | 0 | 8 |
+| 129 | 12 | −4 | 8 | 16 | 12 |
+| 137 | 8 | 0 | 8 | 8 | 8 |
+| 145 | 8 | 0 | 8 | 8 | 8 |
+| 161 | 16 | 0 | 16 | 16 | 16 |
+| 177 | 4 | 4 | 8 | 0 | 4 |
+| 185 | 16 | 8 | 24 | 8 | 16 |
+| 193 | 4 | −4 | 0 | 8 | 4 |
+
+`n = 2n'`, `n' ≡ 1 (mod 4)`, squarefree, `n ≤ 210`:
+
+| `n` | `h(−4n)` | `b(n')` | `N₀` | `N₁` |
+|---|---|---|---|---|
+| 2 | 1 | 1 | 2 | 0 |
+| 10 | 2 | 2 | 4 | 0 |
+| 26 | 6 | −2 | 4 | 8 |
+| 34 | 4 | 0 | 4 | 4 |
+| 42 | 4 | −4 | 0 | 8 |
+| 58 | 2 | 2 | 4 | 0 |
+| 66 | 8 | −4 | 4 | 12 |
+| 74 | 10 | 2 | 12 | 8 |
+| 82 | 4 | 4 | 8 | 0 |
+| 106 | 6 | −2 | 4 | 8 |
+| 114 | 8 | 4 | 12 | 4 |
+| 122 | 10 | 2 | 12 | 8 |
+| 130 | 4 | 4 | 8 | 0 |
+| 138 | 8 | 0 | 8 | 8 |
+| 146 | 16 | −4 | 12 | 20 |
+| 154 | 8 | 0 | 8 | 8 |
+| 170 | 12 | 4 | 16 | 8 |
+| 178 | 8 | −4 | 4 | 12 |
+| 186 | 12 | −4 | 8 | 16 |
+| 194 | 20 | 0 | 20 | 20 |
+| 202 | 6 | −2 | 4 | 8 |
+| 210 | 8 | 0 | 8 | 8 |
+
+In every row `N₀₀ + 2N₁₀ + N₁₁ = 4h/u`, resp. `N₀ + N₁ = 2h`: the cycle has `h` points.
+The count vanishes at `n = 41, 65, 137, 145, 161` and at `n = 34, 138, 154, 194, 210`; these are
+congruent numbers (`41` is the area of the triangle with sides `40/3, 123/20, 881/60`),
+consistent with Tunnell's theorem.
+
+## 10. Open points
+
+- (T_S), (T_U): the trace identities (Section 5.2). They are the only missing input for the two
+  central value formulas.
+- (C_S), (C_U), (F): written proofs. They are not needed for the Lean route of Section 8, which
+  works with embedding numbers by type and never forms the cycle; they are the conceptual
+  content and identify the constant `1/2`.
+- Proposition 3.2 (`N₀₀ + N₁₁ = N₀₁ + N₁₀` for `n > 1`).
+- The identification of the factor `1/2` with the local factor of the general Gross–Zagier/
+  Waldspurger formula at a prime dividing level and discriminant was recalled from the
+  literature and not re-derived.
+- The level-64 route (Section 7) has only its cycle computation.
