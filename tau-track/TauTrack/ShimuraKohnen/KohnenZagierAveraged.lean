@@ -27,11 +27,10 @@ written as multiples of a generator. This file removes that step.
 * **The trace identity** (`averaged_kohnenZagier_pos`): for every basis `(H_i)` of the plus space
   that is orthogonal for the Petersson product,
   `Σ_i |c_{H_i}(D)|²/⟨H_i, H_i⟩ = ((2j−1)!/π^{2j}) D^{2j−1/2} Σ_f L(f ⊗ χ_D, 2j)/⟨f, f⟩`.
-  With a one-element basis this is `kohnenZagierPosAllD_of_dim_one`
-  (`kohnenZagierPosAllD_of_basis_unique`).
 * **The splitting criterion** (`kohnenZagierPos_of_orthogonal_splitting`): the individual formula
   for a pair `(g, f)` with `Φ_D(g) = C c_g(D) f` holds in any dimension as soon as the plus space
-  is `ℂ g ⊕ W` with `W ⊥ g` and `Φ_D(W) ⊥ f`.
+  is `ℂ g ⊕ W` with `W ⊥ g` and `Φ_D(W) ⊥ f`.  In dimension one `W = 0` and the criterion is the
+  existing `kohnenZagierPosAllD_of_dim_one` (`kohnenZagierPosAllD_of_dim_one'`).
 
 Sources: Kohnen–Zagier, *Invent. Math.* 64 (1981), Theorem 1 and its Corollary (recalled).
 No named inputs.
