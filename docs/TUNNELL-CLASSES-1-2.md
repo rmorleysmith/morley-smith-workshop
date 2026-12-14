@@ -872,15 +872,22 @@ fractional ideals on `𝒪ˣ`-classes of optimal embeddings, `𝒪φ(𝔞) = �
   from `[−a : c] = [−c : c][a : c]⁻¹`, `[−c : c] = W·[c : c₀]⁻²`, the two 12-to-one sums,
   `sum_mul_self` (squaring is `|Cl[2]|`-to-one onto `Cl²`) and `2|Cl[2]| = 2^t`.
 
+* Genus characters of `W` (`TunnellClassesHurwitzGenusW.lean`): `genusChar_W_odd`:
+  `χ_P(W) = χ_P(−1)` for every odd prime discriminant `P | D`. For `z = c₀ × e_i` with
+  `p ∤ c₀,i`, `pureQ z` anticommutes with `pureQ c₀` (`pureQ_neg_mul_of_dot`), so by
+  `exists_sigma` the class `W` contains an integral ideal of norm `|z|² = N − c₀,i² ≡ −c₀,i²
+  (mod p)` (`exists_ideal_classOf_neg`), and `genusChar_mk0_eq_chiD` applies.
+* The conditional interior (`TunnellClassesHurwitzInterior.lean`): `fineCount_eq_of_glue_arith`,
+  `fineInteriorS_of_glue_arith`, `fineInteriorU_of_glue_arith`,
+  `tunnell_central_value_mod8_eq_1_of_glue_arith`, `tunnell_central_value_even_of_glue_arith`:
+  Tunnell's formulas for both classes from the two named hypotheses `GlueCount` (item 3 below)
+  and `GenusArith` (item 2 below, stated for every class `W` with `χ_P(W) = χ_P(−1)` at the odd
+  `P`).
+
 **What remains between `pairCount_eq_genus` and `FineInteriorS/U`.**
 
-1. *Genus characters of `W`* (true, proof on paper): for odd `P | D`, `χ_P(W) = χ_P(−1)`.
-   Take `z ∈ ℤ³` with `z ⊥ c₀`, `z = c₀ × e_i` for a coordinate with `p ∤ c₀,i`. Then
-   `pureQ z ∈ Hom⁺(−c₀, c₀)` (pure orthogonal quaternions anticommute), so by `exists_sigma`
-   the class `W` contains an integral ideal of norm `|z|² = N − c₀,i² ≡ −c₀,i² (mod p)`, and
-   `genusChar_mk0_eq_chiD` gives `χ_P(W) = χ_P(−1)`. The even character is then fixed by
-   `prod_genusCharClassGroup_singleton_eq_one`.
-2. *Arithmetic* (true, finite identities of divisor sums): the involution `S ↦ P(D) \ S` fixes
+1. (Done: `genusChar_W_odd`.)
+2. *Arithmetic* (`GenusArith`) (true, finite identities of divisor sums): the involution `S ↦ P(D) \ S` fixes
    each term (`r_{D₁,D₂} = r_{D₂,D₁}`, `χ_{S^c}(W) = χ_S(W)`), so the sum is twice the sum over
    `S` of odd prime discriminants; for such `S`,
    `r_{D₁, D/D₁}(4n₁) = r̃_{D₁,D₂}(n₁)`, `r_{D₁, D/D₁}(32n₂) = χ_{D₁}(2)·r̃_{D₁,D₂}(n₂)` (class S,
@@ -889,7 +896,7 @@ fractional ideals on `𝒪ˣ`-classes of optimal embeddings, `𝒪φ(𝔞) = �
    the terms of `S` and `S ∪ {P}` agree (`p ∤ n₁n₂` and `χ_P(n₁) = χ_P(−L n₂)` from
    `n₁ + L n₂ = m·Do`), so the sum is `2^{|T'|}·genusTermTw L (n₁, n₂)`, `T'` the odd primes
    of `Do` not dividing `n₁`.
-3. *Gluing* (Q2), the one step without a Lean proof or a complete written proof here:
+3. *Gluing* (Q2, `GlueCount`), the one step without a Lean proof or a complete written proof here:
    `fineCount N (cn₁) (32n₂)·2^{|T'|} = Y(cn₁, 32n₂)`. At `2` the gluing is automatic; at an odd
    `p | N` exactly one sign `ε` glues `(y₊, εy₋)` when `p ∤ n₁` and both glue when `p | n₁`
    (Lemma P / P', §11.3 step 4(i), proved on paper). Equidistribution of the sign over the
