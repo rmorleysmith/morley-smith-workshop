@@ -113,15 +113,62 @@ From the third scan. Line counts are estimates made by reading the code, not by 
 
 ### 7.4 The Heegner system at level 37
 
+**Update (14 Dec 2026).** Superseded in route by §9.5 item 1: a level-free bridge through `MainTheoremCM` and Kronecker's congruence, with 17, 19 and 37 as instances, instead of a level-by-level copy of the level-11 file. The inventory below stays as the account of what is specific to 11.
+
 - **Exists.** `kolyvagin_37a1_of_heegnerPoints` and `rank_and_sha_37a1_three_of_heegnerPoints`, whose only hypothesis is the Heegner system; `X37`, `Y37`, `tauQ37`, `relZ37`, `traces37`, `newform37`.
 - **Level 11 file, by section.** Generic in the level: the conductor bound and sublattices, the trace relation, the Frobenius congruence, conjugation and the assembly (about 4 500 of 6 166 lines, plus 1 800 of the Kronecker file). Specific to 11: the bridge `j = J₁(X, Y)` and the 12-point fibre.
 - **Differences at 37.** `j` is not a function on `37a1 = X₀(37)/w`; it is replaced by `j + j∘w` and `j·(j∘w)` as polynomials in `x, y`, with a 38-point fibre. The identities have weight about 100 and Sturm bound about `q³¹⁷`, which is the size the Kronecker certificate was built for. The map `ℍ → E(ℂ)` must be defined as an integral.
 - **Route.** Factor the generic core out beside the untouched level-11 file; instantiate first at level 17 or 19 (genus 1, the level-11 architecture carries over); then 37. About 5 000–6 000 lines at 37 after the core.
 
+## 9. The road to weak and strong BSD: what is general already, and what separates us from the general statements
+
+Recorded 14 Dec 2026 from an inventory made in a side session and checked against the branch (names grepped at `6b6c461`; the absence statements are from `grep -rn` over `tau-track/TauTrack` and the TauCeti tree at the pin on that date).
+
+### 9.1 The target statements
+
+`google-deepmind/formal-conjectures`, `FormalConjectures/Millennium/BSD.lean` (read 14 Dec 2026), for an elliptic curve `E` over a number field:
+
+- `WeakBSD E := ∃ L, HasMeromorphicContinuation E L ∧ meromorphicOrderAt L 1 = finrank ℤ E.Point`;
+- `StrongBSD E` adds `Finite E.tateShafarevich` and `meromorphicTrailingCoeffAt L 1 = bsdQuotient E`.
+
+Their vocabulary (`tateShafarevich`, `bsdQuotient`, the continuation predicate) is their own. Ours is TauCeti's `BirchSwinnertonDyer`, `sha`, `bsdQuotient`. A bridge between the two is owed, first for 11a1, where every clause is a theorem here (1.264, 1.266, 1.267). In the corpus's own terms, the conjecture "every `E/ℚ` has a `SiegelMetaplecticBSDDatum` with `MatchesTateBSD`" implies the strong statement by `matchesTateBSD_iff_birchSwinnertonDyer_and_finite_sha` (`GrossZagier/SiegelMetaplecticBSD.lean`); the `ker Φ` filtration is the proposed mechanism in rank at least 2, with 389a1 as the rank-2 data point.
+
+### 9.2 General already
+
+- **Kolyvagin's theorem, for every curve.** `Kolyvagin/Main.lean`: `kolyvagin_rank_and_sha_over_K_of_local`, `kolyvagin_over_rat_of_sign_neg_one_of_local`, `kolyvagin_over_rat_of_sign_one_of_local`, for any `W/ℚ`, any imaginary quadratic `K`, any odd `p`, from: a system `RingClassHeegnerPoints`, surjectivity of `ρ̄_p` (`RhoBarSurjective`), the local condition `DescentClassesVanishAt` above `p`, and `y_K ∉ pE(K)`. The output is the rank and `Ш[p] = 0` over `K` and over `ℚ` for both signs.
+- **The local condition above `p`.** Generic at good reduction and at split multiplicative reduction for `p > max(4, v(Δ))` (`Unramified/`); `Unramified/H1Torsion.lean` turns `Ш[p] = 0` for all `p` into `Ш = 0`.
+- **Large image.** Any semistable `E/ℚ`, odd `p`, also over quadratic fields (`LargeImage/`, 13 files).
+- **Complex multiplication.** The first main theorem for `j`, for any `K` and any conductor (`Heegner/MainTheoremCM.lean`); `Φ_p ∈ ℤ[X, Y]` with Kronecker's congruence for any `p` (`Heegner/ModularPolynomialKronecker.lean`); integrality of the class polynomial and `End = ` the multiplier order (`Heegner/AlgebraicEndomorphism.lean`); Heegner forms, their roots and the Fricke involution at any level (`Heegner/CMPoints.lean`).
+- **The analytic side, uniform in the level.** `GrossZagier/RankinSelbergOne.lean`, for every `N`, `D`, `f`: `rsLambda hD_fund f φ s` is entire in `s` (`differentiable_rsLambda`), is the integral of `Θ_K·f̄·y·Λ_φ(·, s)` for all `s` (`rsLambda_eq_integral`), has the Dirichlet-series form for `Re s > 7/2` (`rsLambda_eq_dirichlet`), and at `s = 1` gives `petersson_trace_eq_central_L_product`. Under it, `S69/TwistFE.lean` has the non-holomorphic Eisenstein series of weight one with an arbitrary periodic weight on `(ℤ/N)²` (`completedTwist`), entire with its functional equation.
+- **The trace side.** `GrossTraceAllD` (every `N`, `D` coprime), `GrossTraceLocal`, and `TunnellClassesOddTrace` (level and `D` sharing 2, 1.269); `GrossGenusTheory` does not depend on the level.
+- **Twisted central values** by modular symbols at any level (`Heegner/BirchManin.lean`); Manin symbols at prime level (`Heegner/ManinPaths.lean`).
+- **Heights.** Explicit bounds between naive and canonical height for any integral model over `ℚ` (`Index11/HeightBound.lean`), on TauCeti's canonical height and regulator.
+- **Modularity criterion.** `HondaParam.frobeniusTrace_eq_of_param_gen`, with instances at 11, 17, 19, 32, 37a, 37b, 43, 53, 61, 389.
+
+### 9.3 Tied to one level
+
+- **The bridge `X₀(N) → E`.** At 11: `j` as a function on the curve with a 12-point fibre (`Heegner/Level11JMap.lean`, `Level11HeegnerSystem.lean` §3.3–§3.4). At 37: the point `τ_Q ↦ (0, 0)` only. The other sections of the 6 166-line level-11 system (sublattices, the Hecke–Picard bijection, the Frobenius congruence, the assembly) are level-free in argument and stated at 11.
+- **Gross's count** (Proposition 6.4): three instances (11, 37, 32 inert); the orders `S`, `U` in progress.
+- **The index of the Heegner point:** 11a1 only, by integral points on twists.
+
+### 9.4 A correction to earlier sheets
+
+`docs/CS-GROSS-ZAGIER-G1.md` and `docs/S79-HEEGNER-PLAN.md` say the weight-one non-holomorphic Eisenstein series is missing. It is in `S69/TwistFE.lean`, and `rsLambda` carries it through Rankin–Selberg for all `s`. The analytic half of the Gross–Zagier derivative formula is therefore one differentiation under the integral away from existing theorems, uniformly in `N` and `D`. Absent (grep of 14 Dec 2026; TauCeti's `holomorphicProjection` is the `(1, 0)`-projection of linear algebra, a different object): holomorphic projection for modular forms, and the height side (local heights of Heegner points at the infinite place through `Q_{s−1}`, at finite primes through quaternionic counts). TauCeti has `legendreQ`, canonical heights and the regulator; the bimodule counts of `GrossHeight*` are of the kind the finite places need; the Jacobi-form strand (`ShimuraKohnen/`) is a second route to heights through Gross–Kohnen–Zagier.
+
+### 9.5 Goals, by leverage
+
+1. **A level-free bridge.** The coordinates of the modular parametrisation are modular functions with rational `q`-expansion, so lie in `ℚ(j(τ), j(Nτ))`; at a Heegner point both are singular moduli of one order, so `MainTheoremCM` gives the field of definition and the Galois action, and Kronecker's congruence the Frobenius relation. Then `RingClassHeegnerPoints` for every modular `E` and every `K` with the Heegner hypothesis, by restating the level-free sections of the level-11 system in general. This replaces §7.4's "17 or 19, then 37" by one construction with 17, 19, 37 as instances.
+2. **Gross's count once, in general form** (in progress for `S`, `U`; the generic core factored out).
+3. **The derivative formula.** (a) differentiate `rsLambda` at 1, any `N` and `D`; (b) holomorphic projection, or pairing against the Hecke eigenbasis in its place (`GrossProjections`); (c) heights. First instance 37a1 over `ℚ(√−7)`, which with Kolyvagin and `BSDLadder/BSD37LeadingCoeff.lean` gives the leading coefficient in rank one.
+4. **The vocabulary bridge** to `StrongBSD` of formal-conjectures for 11a1.
+5. **Beyond present reach, stated openly:** modularity for every `E/ℚ`; the `p`-part at small and non-surjective `p` in general; rank at least 2 (next test: `Ш` and the leading coefficient for 389a1).
+
+With 1 and 3 in place, "analytic rank at most 1 implies the rank and finiteness of `Ш`" holds here for every modular curve; the Kolyvagin half of that statement is already a theorem for every curve.
+
 ## 8. Order
 
 1. The odd-part trace for the classes `n ≡ 1, 2 (mod 8)` is done (STRUCTURES 1.269); in progress: the coefficient count `GenusCountS/U`. Earlier wording: the odd-part trace and coefficient count of the classes `n ≡ 1, 2`. Done: §2 (BSD for 11a1, `Ш = 0`), §7.2 (`J⁽³⁾ = 0`), §3 (norm and constant), §5 (levels 17, 19, 43, 53, 61 and 37b1).
 2. Small fills, done: §7.2 (`J⁽ⁿ⁾ ≠ 0`, `J⁽²⁾ = 0`), §7.3 (odd values of `L(Δ, s)`).
-3. Next large pieces, by value against cost: §7.1 (done, 1.270; cuspidality of the lifts in progress) and §7.3 (1)–(2) (in progress), branches `deep/siegel-level`, `deep/kz`; then §7.4, the generic core of the Heegner system.
+3. Next large pieces, by value against cost: §7.1 (done, 1.270; cuspidality of the lifts in progress) and §7.3 (1)–(2) (in progress), branches `deep/siegel-level`, `deep/kz`; then §9.5: the level-free Heegner bridge (item 1), the derivative of `rsLambda` at 1 and the vocabulary bridge for 11a1 (items 3(a), 4).
 4. Promotion: §4.2 now; §4.3 batch by batch; §4.1 with its conversion script.
 5. §6: done.

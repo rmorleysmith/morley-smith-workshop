@@ -266,7 +266,7 @@ weight `3/2` item left open in S57.
   Gross's formula for 37b1 at all 23 fundamental `D ∈ [−120, 0)` with 37 inert, one constant `κ`, the vanishings at
   `m_D = 0` as theorems; Eichler's count `e₁ + 2e₂ = 2h(D)` row by row. G1 sheet `docs/CS-GROSS-ZAGIER-G1.md`: the
   route over `K = ℚ(√−7)`, a calibration script first; holomorphic projection and the weight-1 non-holomorphic
-  Eisenstein series are missing everywhere (to be built, not ported). `y_K` at `D = −4` is not needed.
+  Eisenstein series are missing everywhere (to be built, not ported). *Correction (14 Dec 2026): the weight-one Eisenstein series is in `S69/TwistFE.lean` and in `rsLambda` (`GrossZagier/RankinSelbergOne.lean`); see `docs/DEEP-RUN-PLAN-PART-2.md` §9.4.* `y_K` at `D = −4` is not needed.
 - **8 Dec 2026, lane E: Layer B first part (STRUCTURES 1.225).** An abstract Heegner system (S1)–(S2) as data;
   derivative points invariant mod `p` (B2, with TauCeti's derivative operators), descent classes by an explicit
   cocycle (B4), `κ_∅ ≠ 0 ⟺ y_K ∉ pE(K)` (B8, S5 proved). Next: B5 signs, B6 local conditions, B7 singular parts, B1.

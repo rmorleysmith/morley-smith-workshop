@@ -146,6 +146,8 @@
 
 ## 4. Inputs: what exists (listed 8 Dec 2026)
 
+**Correction (14 Dec 2026).** The weight-one non-holomorphic Eisenstein series with an arbitrary periodic weight is in the corpus: `S69/TwistFE.lean` (`completedTwist`, entire, with functional equation), and `GrossZagier/RankinSelbergOne.lean` carries it through Rankin–Selberg for every level and discriminant and all `s` (`rsLambda_eq_integral`). The search of 8 Dec missed them. Still absent: holomorphic projection for modular forms and the height side. See `docs/DEEP-RUN-PLAN-PART-2.md` §9.
+
 Octo (scope `everything`) was queried for: holomorphic projection; Legendre function of the second kind; weight-one
 Eisenstein series with character; Rankin–Selberg unfolding; derivative of Eisenstein series in `s`; theta series of
 an ideal class. It returned Mathlib hits only, none on target. Then `grep -rli` on the TauCeti and Mathlib trees,
