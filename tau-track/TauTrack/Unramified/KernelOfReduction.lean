@@ -142,7 +142,8 @@ the coefficients of `C`, acting on `E(L)` through the coordinates (`act`). Suppo
 congruent to `σ y - y` modulo `𝓂[L] ^ (k + 1)` for some `y ∈ 𝓂[L] ^ k`. Then every point `P`
 of `E(L)` which is zero or has a pole in its `x`-coordinate, and satisfies
 `∑ i < n, σ^i P = 0`, is `σ Q - Q` for some `Q ∈ E(L)`. -/
-theorem exists_eq_sub_of_pole (h2 : (2 : L) ≠ 0) {E : WeierstrassCurve L} [E.IsElliptic]
+theorem exists_eq_sub_of_pole_classical (h2 : (2 : L) ≠ 0) {E : WeierstrassCurve L}
+    [E.IsElliptic]
     (hC : C.baseChange L = E) (σ : L ≃ₐ[K] L)
     (hσC : C.map (MulSemiringAction.toRingHom (L ≃ₐ[K] L) 𝒪[L] σ) = C)
     (n : ℕ) (hn : σ ^ n = 1)
@@ -276,6 +277,22 @@ theorem exists_eq_sub_of_pole (h2 : (2 : L) ≠ 0) {E : WeierstrassCurve L} [E.I
       simp only [hΦi] at htr
       exact H90 k hk x hx htr) hNp
   exact ⟨fp q, by rw [hq, map_sub, hφ]⟩
+
+/-- **Points with a pole of norm zero under a cyclic group of automorphisms**, for any decidable
+equality on `L`; see `exists_eq_sub_of_pole_classical`. -/
+theorem exists_eq_sub_of_pole [inst : DecidableEq L] (h2 : (2 : L) ≠ 0) {E : WeierstrassCurve L}
+    [E.IsElliptic] (hC : C.baseChange L = E) (σ : L ≃ₐ[K] L)
+    (hσC : C.map (MulSemiringAction.toRingHom (L ≃ₐ[K] L) 𝒪[L] σ) = C)
+    (n : ℕ) (hn : σ ^ n = 1)
+    (H90 : ∀ k, k ≠ 0 → ∀ x ∈ 𝓂[L] ^ k,
+      ∑ i ∈ Finset.range n, (σ ^ i) • x ∈ 𝓂[L] ^ (k + 1) →
+        ∃ y ∈ 𝓂[L] ^ k, x - (σ • y - y) ∈ 𝓂[L] ^ (k + 1))
+    (act : E.toAffine.Point →+ E.toAffine.Point)
+    (hactx : ∀ P, (act P).xCoord = σ P.xCoord) (hacty : ∀ P, (act P).yCoord = σ P.yCoord)
+    {P : E.toAffine.Point} (hP : P = 0 ∨ 1 < valuation L P.xCoord)
+    (hN : cyclicNorm act n P = 0) : ∃ Q : E.toAffine.Point, P = act Q - Q := by
+  obtain rfl : inst = fun a b => Classical.propDecidable (a = b) := Subsingleton.elim _ _
+  exact exists_eq_sub_of_pole_classical C h2 hC σ hσC n hn H90 act hactx hacty hP hN
 
 end Cyclic
 
