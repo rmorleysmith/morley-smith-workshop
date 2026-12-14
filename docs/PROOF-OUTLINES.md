@@ -10983,7 +10983,13 @@ Entries of `STRUCTURES.md`: 1.257–1.265. Account: `DEEP-RUN-2026-12-14.md`; pl
 7. **Assembly.** Reduction is onto (Henselian) and Frobenius-equivariant, so 5 then 6 give 4. With 2–3, the
    chain runs for every `p ≠ 2, 5, 11` over the one field; `Ш[2]` (Vélu to 11a3) and `Ш[5]` were theorems.
 
-Done in Lean: 1–7. Open: `p = 11` (split multiplicative reduction; the component group has order 5).
+8. **`p = 11`.** At `w ∣ 11` the model is minimal with a split node. On `E₀` (non-singular reduction) steps 5–6 run with
+   `𝔽^×` in place of `Ẽ` (Hilbert 90 for `𝔽_{q^f}^×`), so a norm-zero point of `E₀(M)` is `φb − b`. The index
+   `m = [E(M) : E₀(M)]` is at most `max(4, v(Δ)) = 10`, so `m·a = φb − b` for every norm-zero `a`; the descent
+   cocycle has `11·c` a coboundary; Bézout gives `c` a coboundary.
+9. **BSD.** `Ш[p] = 0` for every prime, rank 0 and `L(E, 1) = Ω/5` give Tau Ceti's `BirchSwinnertonDyer` for 11a1.
+
+Done in Lean: 1–9 (1.264, 1.266). Open: `Ш = 0` as a group (torsion of `H¹`).
 
 ### Tunnell's formula with its constant, `n ≡ 3 (mod 8)` (1.262)
 

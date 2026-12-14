@@ -2,7 +2,7 @@
 
 Status: plan, 14 December 2026. Target: `Ш(11a1/ℚ)[p] = 0` for every prime `p`, hence the full Birch–Swinnerton-Dyer formula for 11a1 (`birchSwinnertonDyer_curve11a2_of_sha_split`, `Index11/ShaInert.lean`).
 
-**Update (14 Dec 2026, later).** Stage 1 is done (STRUCTURES 1.264): (U) is `Unramified.isCoboundary₁_of_unramified_of_good`, the lemma of §2 is `DescentDatum.pointRes_classQ_eq_zero_of_unramified_good` (with `2 ≠ 0` in `L` as its one side condition), the chain is `Kolyvagin/MainGood.lean`, and `Index11/ShaAllPrimes.lean` has `torsionBy_sha_curve11a2_eq_bot : p ≠ 11 → Ш[p] = 0` and BSD for 11a1 from `Ш[11] = 0`. Stage 2 (§4) is in progress: its target is the hypothesis of `torsionBy_sha_curve11a2_eleven_eq_bot_of_local`.
+**Update (14 Dec 2026, later).** Stage 1 is done (STRUCTURES 1.264): (U) is `Unramified.isCoboundary₁_of_unramified_of_good`, the lemma of §2 is `DescentDatum.pointRes_classQ_eq_zero_of_unramified_good` (with `2 ≠ 0` in `L` as its one side condition), the chain is `Kolyvagin/MainGood.lean`, and `Index11/ShaAllPrimes.lean` has `torsionBy_sha_curve11a2_eq_bot : p ≠ 11 → Ш[p] = 0` and BSD for 11a1 from `Ш[11] = 0`. Stage 2 (§4) is done as well (STRUCTURES 1.266): `Unramified/{Node, SplitNode, CohomologySplitNode}.lean`, `Kolyvagin/UnramifiedSplitNode.lean`, `Index11/ShaEleven.lean` with `torsionBy_sha_curve11a2_eq_bot_of_prime` and `birchSwinnertonDyer_curve11a2`. The proof uses the index bound `[E : E₀] ≤ max(4, v(Δ_min)) ≤ 10` rather than the exact value 5, and needs no splitting of 11 in `K`.
 
 ## 1. Where the hypothesis "`p` inert in `K`" is used
 
