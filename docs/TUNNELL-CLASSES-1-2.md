@@ -6,8 +6,8 @@ Status, 14 December 2026. Companion files:
   `tunnell_classes_cycles.py` (exact arithmetic, asserting), `tunnell_classes_trace.py`
   (floating point, a sanity check);
 - `tau-track/TauTrack/GrossZagier/TunnellClassesOrders.lean` (algebraic layer),
-  `tau-track/TauTrack/GrossZagier/TunnellClassesCentral.lean` (central values from the trace
-  identity).
+  `TunnellClassesCentral.lean` (central values from the trace identity),
+  `TunnellClassesWitness.lean` (the trace identity at `n = 1`, `m = 1`; Sturm form; constants).
 
 The corpus proves Tunnell's criterion for squarefree `n ≡ 3 (mod 8)` by Gross's method on the
 orders `R₁ = ℤ[ω] + 4𝒪_H`, `R₂` of the Hamilton quaternions
@@ -316,6 +316,32 @@ Compared with the corpus formula `grossTraceRHS` for `D` prime to `32`:
   gives when read at `2 | D`. So `32·`(F) is not `16·grossTraceRHS`; the boundary alone is
   halved. This is the form the factor `1/2` of Section 5.3 takes on the level of coefficients.
 
+### 5.5 Witnesses, Sturm form, constants (Lean)
+
+`TunnellClassesWitness.lean`, on top of `CentralValue32/ThetaTrace` (the trace when every prime
+of the level divides `D`), `PeterssonNorm`, `TwistEight`:
+
+- `traceHeightS_one`, `traceHeightU_one`: the hypotheses hold at `n = 1` and `m = 1`. The traces
+  are `32Θ(z)Θ(8z) = 2θ_S` and `32Θ(z)Θ(4z) = 8θ_U` (Sturm bound), and the embedding numbers by
+  type are `(2, 0, 0, 0)` and `(2, 0)`.
+- `traceHeightS_iff_coeff`, `traceHeightU_iff_coeff`: each hypothesis is equivalent to nine
+  identities of complex numbers, `coeff_m(tr) = sturmS(N₀₀, N₀₁, N₁₀, N₁₁; m)`, `m < 9`, with
+
+      sturmS(c; m) = ½(Σc_g²)·r_S(m) + (c₀ + c_ab)(c_a + c_b)·r_a(m) + (c₀c_ab + c_ac_b)·r_ab(m),
+      sturmU(c; m) = 2(c₀² + c₁²)·r_U(m) + 4c₀c₁·r_J(m),
+
+  `r_•(m)` the representation numbers of the class lattices (`shellsS`, …). For instance
+  `sturmS(c; 1) = 2Σc_g²` and `sturmS(c; 5) = 4Σc_g² + 16(c₀c_ab + c_ac_b)`, so
+  `6·sturmS(c; 1) − sturmS(c; 5) = 8((c₀ − c_ab)² + (c_a − c_b)²)`: the `f₃₂`-component of a
+  form `G ∈ M₂(Γ₀(32))` is `(6g₁ − g₅)/8`, and only the coefficients of `q` and `q⁵` of the
+  trace carry the central value.
+- With `L(f₃₂, 1) = ϖ/4` and `⟨f₃₂, f₃₂⟩ = ϖ²/(8π²)`:
+  `tunnell_central_value_mod8_eq_1_of_traceHeight : L(f₃₂ ⊗ χ_{−4n}, 1) = a(n)²ϖ/(4√n)`,
+  `tunnell_central_value_even_of_traceHeight : L(f₃₂ ⊗ χ_{−8m}, 1) = b(m)²ϖ/(2√(2m))`, from the
+  trace identities; and unconditionally `L(f₃₂ ⊗ χ₋₄, 1) = ϖ/4`, `L(f₃₂ ⊗ χ₋₈, 1) = ϖ/(2√2)`
+  as the cases `n = 1`, `m = 1` (`a(1) = b(1) = 1` from the embeddings), in agreement with
+  `CentralValue32`.
+
 ## 6. Where the route differs from the inert case
 
 1. **Orders.** `ℤ[ω] + 4𝒪_H` is replaced by `𝒪_{K₂} + 4𝒪_H` for the ramified `K₂`; the reduced
@@ -404,10 +430,33 @@ Corpus lemmas specific to `2` inert, to be replaced:
   counts over `Cl(K)` use the two orders with unit groups of order `12` and `4`; for `S`, `U`
   the fibres are indexed by types and all unit groups are equal, which shortens the count.
 
+What a discharge of `TraceHeightS`, `TraceHeightU` for general `n` requires, with the size of
+the corresponding inert-case development as a guide:
+
+- the coefficient side: the corpus analogue `coeff32_grossTheta32_eq_grossTraceRHS` rests on
+  `GrossHeightTunnellOrders`, `…ClK`, `…Fiber`, `GrossHeightTunnell` (about 12 000 lines). For
+  `S`, `U` the boundary term is elementary: at `m = 1` the pairs `(α, ±α)` give
+  `ΣN_t² ⊇ 2·ΣN_t = 8h/u`, which is `16·c₀·r_K(1)`; the interior counts pairs `(α, β)` of
+  embeddings of the same type with `⟨α, β⟩ = n − 16k₂`, and by Lagrange's identity
+  `4k₁k₂ = (xp' − x'p)² + (xr' − x'r)² + 8(pr' − p'r)²` with `k₁ + 8k₂ = n`; the genus sum is the
+  count of the second component of `β` in `K ⊕ Kj`.
+- the trace side: `GrossTraceLocal`, `GrossTraceAllD` (about 4 600 lines) assume the level prime
+  to the modulus of the character. The `2`-part is the following local computation, which
+  extends `CentralValue32.sum_localF_lowerUnip`: with `q = |D| = q₂n₀`, `γ_c = [1, 0; n₀c, 1]`,
+  `c mod q₂`, and `Θ_K ∣ γ` expanded by `thetaKCoeff` (`localF q χ A r k = Σ_j W₀((r, j)·A)·e(kj/q)`,
+  `W₀(v) = χ(v₂)[v₁ = 0]`), the condition `r + jn₀c ≡ 0 (mod q)` for a unit `j` has exactly one
+  solution `c mod q₂` when `n₀ | r` and none otherwise, so
+
+      Σ_{c mod q₂} (Θ_K ∣ γ_c)(w) = Σ_k r_K(k)·e(kw/q₂) = Θ_K(w/q₂),
+
+  and the trace `Γ₀(32|D|) → Γ₀(32n₀)` of `Θ_K(z)·32Θ_K(32z)` is `32·Θ_K(z)Θ_K(N'z)`,
+  `N' = 32/q₂`. By `peterssonInnerCosetsMF_traceMF_right` no transitivity of traces is needed for
+  the Petersson product. The odd part needs `localTraceSum` for a character `χ₂·χ_odd` whose
+  `2`-part has conductor dividing the level.
+
 Proposed order of work:
 
-1. the trace over the `2`-part (four or eight cosets) for general `D`, extending the two cases
-   `D = −4`, `−8` of `CentralValue32`;
+1. the trace over the `2`-part (four or eight cosets) for general `D`, as above;
 2. the `q`-expansion of `tr^{32n₀}_{32}(Θ_K·V_{N'}Θ_K)` by the local sums at odd `q | D`
    (statement: `32·`(F));
 3. the Brandt side: coefficient `m ≤ 8` of `grossThetaS(N₀₀, N₀₁, N₁₀, N₁₁)` and
