@@ -352,29 +352,35 @@ noncomputable def rGenusTw (D₁ D₂ : ℤ) [NeZero D₁.natAbs] [NeZero D₂.n
     (h₁ : Int.IsFundamentalDiscr D₁) (h₂ : Int.IsFundamentalDiscr D₂) (w : ℕ → ℂ) (n : ℕ) : ℂ :=
   ∑ d ∈ n.divisors, chiD h₁ d * (chiD h₂ (n / d) * w (n / d))
 
-/-- The interior term of formula (F): the sum over `n₁ + N n₂ = M`, `n₁, n₂ ≥ 1`, and over the
-splittings `D = D₁ D₂` into products of prime discriminants with every prime of `D₁` dividing
-`n₁`, of `χ_{D₁}(−N)·r_{D₁, D₂}(n₁)·r_{D₁, D₂}(n₂)`, the divisor sums `r` carrying the weight `w`
-on the codivisor. For `w = 1` and `M = m|D|` this is `GrossTraceLocal.grossTraceInterior N`. -/
+/-- One term of the genus sum of formula (F): the sum over the splittings `D = D₁ D₂` into
+products of prime discriminants with every prime of `D₁` dividing `n₁`, of
+`χ_{D₁}(−N)·r_{D₁, D₂}(n₁)·r_{D₁, D₂}(n₂)`, the divisor sums `r` carrying the weight `w` on the
+codivisor. -/
+noncomputable def genusTermTw (N : ℕ) {D : ℤ} [NeZero D.natAbs]
+    (hD_fund : Int.IsFundamentalDiscr D) (w : ℕ → ℂ) (n₁ n₂ : ℕ) : ℂ :=
+  ∑ S ∈ (primeDiscrsOf hD_fund).powerset.filter
+      (fun S ↦ ∀ P ∈ S, primeOfPrimeDiscr P ∣ n₁),
+    if hS : S ⊆ primeDiscrsOf hD_fund then
+      let D₁ := ∏ P ∈ S, P
+      let D₂ := ∏ Q ∈ primeDiscrsOf hD_fund \ S, Q
+      letI : NeZero D₁.natAbs :=
+        neZero_natAbs_of_isFundamentalDiscr (isFundamentalDiscr_prod_subset hD_fund hS)
+      letI : NeZero D₂.natAbs :=
+        neZero_natAbs_of_isFundamentalDiscr
+          (isFundamentalDiscr_prod_subset hD_fund Finset.sdiff_subset)
+      chiD (isFundamentalDiscr_prod_subset hD_fund hS) (-N : ℤ) *
+        rGenusTw D₁ D₂ (isFundamentalDiscr_prod_subset hD_fund hS)
+          (isFundamentalDiscr_prod_subset hD_fund Finset.sdiff_subset) w n₁ *
+        rGenusTw D₁ D₂ (isFundamentalDiscr_prod_subset hD_fund hS)
+          (isFundamentalDiscr_prod_subset hD_fund Finset.sdiff_subset) w n₂
+    else 0
+
+/-- The interior term of formula (F): the sum of `genusTermTw N n₁ n₂` over `n₁ + N n₂ = M`,
+`n₁, n₂ ≥ 1`. For `w = 1` and `M = m|D|` this is `GrossTraceLocal.grossTraceInterior N`. -/
 noncomputable def genusInteriorTw (N : ℕ) {D : ℤ} [NeZero D.natAbs]
     (hD_fund : Int.IsFundamentalDiscr D) (w : ℕ → ℂ) (M : ℕ) : ℂ :=
   ∑ n₁ ∈ (Finset.Icc 1 (M - 1)).filter (fun n₁ ↦ N ∣ M - n₁),
-    ∑ S ∈ (primeDiscrsOf hD_fund).powerset.filter
-        (fun S ↦ ∀ P ∈ S, primeOfPrimeDiscr P ∣ n₁),
-      if hS : S ⊆ primeDiscrsOf hD_fund then
-        let D₁ := ∏ P ∈ S, P
-        let D₂ := ∏ Q ∈ primeDiscrsOf hD_fund \ S, Q
-        letI : NeZero D₁.natAbs :=
-          neZero_natAbs_of_isFundamentalDiscr (isFundamentalDiscr_prod_subset hD_fund hS)
-        letI : NeZero D₂.natAbs :=
-          neZero_natAbs_of_isFundamentalDiscr
-            (isFundamentalDiscr_prod_subset hD_fund Finset.sdiff_subset)
-        chiD (isFundamentalDiscr_prod_subset hD_fund hS) (-N : ℤ) *
-          rGenusTw D₁ D₂ (isFundamentalDiscr_prod_subset hD_fund hS)
-            (isFundamentalDiscr_prod_subset hD_fund Finset.sdiff_subset) w n₁ *
-          rGenusTw D₁ D₂ (isFundamentalDiscr_prod_subset hD_fund hS)
-            (isFundamentalDiscr_prod_subset hD_fund Finset.sdiff_subset) w ((M - n₁) / N)
-      else 0
+    genusTermTw N hD_fund w n₁ ((M - n₁) / N)
 
 theorem chiPrime_prod_eq_chiD {D : ℤ} (hD_fund : Int.IsFundamentalDiscr D)
     {S : Finset ℤ} (hS : S ⊆ primeDiscrsOf hD_fund) (n : ℤ) :
@@ -404,22 +410,8 @@ theorem sum_divisors_localTraceSum_twist (N a : ℕ) {D : ℤ} [NeZero D.natAbs]
     ∑ r₁ ∈ n₁.divisors, ∑ r₂ ∈ n₂.divisors,
       w (n₁ / r₁) * w (n₂ / r₂) *
         localTraceSum D.natAbs (chiD hD_fund) N hND (a * r₁) (n₁ / r₁) (a * r₂) (n₂ / r₂) =
-      ∑ S ∈ (primeDiscrsOf hD_fund).powerset.filter
-          (fun S ↦ ∀ P ∈ S, primeOfPrimeDiscr P ∣ n₁),
-        if hS : S ⊆ primeDiscrsOf hD_fund then
-          let D₁ := ∏ P ∈ S, P
-          let D₂ := ∏ Q ∈ primeDiscrsOf hD_fund \ S, Q
-          letI : NeZero D₁.natAbs :=
-            neZero_natAbs_of_isFundamentalDiscr (isFundamentalDiscr_prod_subset hD_fund hS)
-          letI : NeZero D₂.natAbs :=
-            neZero_natAbs_of_isFundamentalDiscr
-              (isFundamentalDiscr_prod_subset hD_fund Finset.sdiff_subset)
-          chiD (isFundamentalDiscr_prod_subset hD_fund hS) (-N : ℤ) *
-            rGenusTw D₁ D₂ (isFundamentalDiscr_prod_subset hD_fund hS)
-              (isFundamentalDiscr_prod_subset hD_fund Finset.sdiff_subset) w n₁ *
-            rGenusTw D₁ D₂ (isFundamentalDiscr_prod_subset hD_fund hS)
-              (isFundamentalDiscr_prod_subset hD_fund Finset.sdiff_subset) w n₂
-        else 0 := by
+      genusTermTw N hD_fund w n₁ n₂ := by
+  rw [genusTermTw]
   have hspec := (primeDiscrsOf_spec hD_fund).1
   have hprod := primeDiscrsOf_prod hD_fund
   have hpt : ∀ r₁ ∈ n₁.divisors, ∀ r₂ ∈ n₂.divisors,
