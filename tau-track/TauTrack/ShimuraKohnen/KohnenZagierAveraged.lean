@@ -428,4 +428,212 @@ theorem averaged_kohnenZagier_pos {j : ℕ} (hj : 2 ≤ j) {D : ℤ}
         rw [h2]
         field_simp
 
+/-! ## The lift as a linear map -/
+
+theorem liftCoeffPos_add {D : ℤ} (hD : Int.IsFundamentalDiscr D) {lam : ℕ}
+    (F G : PosPlusCuspForm lam) (N : ℤ) :
+    liftCoeffPos D hD (F + G) N = liftCoeffPos D hD F N + liftCoeffPos D hD G N := by
+  unfold liftCoeffPos
+  split_ifs
+  · rw [← mul_add, ← Finset.sum_add_distrib]
+    congr 1
+    refine Finset.sum_congr rfl fun x _ ↦ ?_
+    rw [PosPlusCuspForm.add_coeff, mul_add]
+  · rw [add_zero]
+
+theorem liftCoeffPos_smul {D : ℤ} (hD : Int.IsFundamentalDiscr D) {lam : ℕ}
+    (a : ℂ) (F : PosPlusCuspForm lam) (N : ℤ) :
+    liftCoeffPos D hD (a • F) N = a * liftCoeffPos D hD F N := by
+  unfold liftCoeffPos
+  split_ifs
+  · rw [mul_left_comm a, Finset.mul_sum (a := a)]
+    congr 1
+    refine Finset.sum_congr rfl fun x _ ↦ ?_
+    rw [PosPlusCuspForm.smul_coeff]
+    ring
+  · rw [mul_zero]
+
+/-- **The `D`-th Shimura lift as a linear map** `S⁺_{λ+1/2} → S_{2λ}(SL₂(ℤ))`. -/
+noncomputable def shkLinPos {D : ℤ} (hD : Int.IsFundamentalDiscr D) (hDpos : 0 < D)
+    {lam : ℕ} (hlam : 2 ≤ lam) (he : Even lam) :
+    PosPlusCuspForm lam →ₗ[ℂ] CuspForm 𝒮ℒ ((2 * lam : ℕ) : ℤ) where
+  toFun H := shkCuspPosAllD hD hDpos H hlam he
+  map_add' F G := by
+    refine DFunLike.ext _ _ fun τ ↦ ?_
+    change shkCuspPosAllD hD hDpos (F + G) hlam he τ =
+      shkCuspPosAllD hD hDpos F hlam he τ + shkCuspPosAllD hD hDpos G hlam he τ
+    have h1 := hasSum_qParam_shkCuspPosAllD hD hDpos (F + G) hlam he τ
+    have h2 := (hasSum_qParam_shkCuspPosAllD hD hDpos F hlam he τ).add
+      (hasSum_qParam_shkCuspPosAllD hD hDpos G hlam he τ)
+    have h3 : (fun m : ℕ ↦ liftCoeffPos D hD (F + G) m • Function.Periodic.qParam 1 τ ^ m) =
+        fun m : ℕ ↦ liftCoeffPos D hD F m • Function.Periodic.qParam 1 τ ^ m +
+          liftCoeffPos D hD G m • Function.Periodic.qParam 1 τ ^ m := by
+      funext m
+      rw [liftCoeffPos_add, add_smul]
+    rw [h3] at h1
+    exact h1.unique h2
+  map_smul' a F := by
+    refine DFunLike.ext _ _ fun τ ↦ ?_
+    change shkCuspPosAllD hD hDpos (a • F) hlam he τ = a * shkCuspPosAllD hD hDpos F hlam he τ
+    have h1 := hasSum_qParam_shkCuspPosAllD hD hDpos (a • F) hlam he τ
+    have h2 := (hasSum_qParam_shkCuspPosAllD hD hDpos F hlam he τ).mul_left a
+    have h3 : (fun m : ℕ ↦ liftCoeffPos D hD (a • F) m • Function.Periodic.qParam 1 τ ^ m) =
+        fun m : ℕ ↦ a * liftCoeffPos D hD F m • Function.Periodic.qParam 1 τ ^ m := by
+      funext m
+      rw [liftCoeffPos_smul, smul_eq_mul, smul_eq_mul, mul_assoc]
+    rw [h3] at h1
+    exact h1.unique h2
+
+@[simp]
+theorem shkLinPos_apply {D : ℤ} (hD : Int.IsFundamentalDiscr D) (hDpos : 0 < D)
+    {lam : ℕ} (hlam : 2 ≤ lam) (he : Even lam) (H : PosPlusCuspForm lam) :
+    shkLinPos hD hDpos hlam he H = shkCuspPosAllD hD hDpos H hlam he := rfl
+
+theorem coeff_shkLinPos {D : ℤ} (hD : Int.IsFundamentalDiscr D) (hDpos : 0 < D)
+    {lam : ℕ} (hlam : 2 ≤ lam) (he : Even lam) (H : PosPlusCuspForm lam) (m : ℕ) :
+    (qExpansion 1 (shkLinPos hD hDpos hlam he H)).coeff m = liftCoeffPos D hD H m :=
+  qExpansion_coeff_shkCuspPosAllD hD hDpos H hlam he m
+
+/-! ## The splitting criterion: the individual formula in any dimension -/
+
+/-- **The individual Kohnen–Zagier formula from an orthogonal splitting.** Let `g` be a nonzero
+form of the plus space and `f` a nonzero cusp form of weight `4j` with real coefficients such
+that `Φ_D(g) = C_λ c_g(D) f` and such that `Φ_D` maps the orthogonal complement of `g` into the
+orthogonal complement of `f`. Then
+`|c_g(D)|²/⟨g, g⟩ = ((2j−1)!/π^{2j}) D^{2j−1/2} L(f ⊗ χ_D, 2j)/⟨f, f⟩`, whatever the dimension of
+the two spaces. -/
+theorem kohnenZagierPos_of_orthogonal_splitting {j : ℕ} (hj : 2 ≤ j) {D : ℤ}
+    (hD : Int.IsFundamentalDiscr D) (hDpos : 0 < D)
+    (g : PosPlusCuspForm (2 * j)) (hg : g ≠ 0)
+    (f : CuspForm 𝒮ℒ ((2 * (2 * j) : ℕ) : ℤ)) (hf : f ≠ 0)
+    (hfreal : ∀ n : ℕ, ((qExpansion 1 f).coeff n).im = 0)
+    (hlift : shkLinPos hD hDpos (by omega) (even_two_mul j) g =
+      (liftCDPos D.natAbs (2 * j) * g.coeff D.natAbs) • f)
+    (hperp : ∀ W : PosPlusCuspForm (2 * j), plusInnerPos W g = 0 →
+      CuspForm.peterssonInnerFd f (shkLinPos hD hDpos (by omega) (even_two_mul j) W) = 0) :
+    letI : NeZero D.natAbs := neZero_natAbs_of_pos hDpos
+    ((‖g.coeff D.natAbs‖ : ℂ) ^ 2) / (plusPetPosNorm g : ℂ) =
+      (((2 * j - 1).factorial : ℂ) / (π : ℂ) ^ (2 * j)) *
+        (((D.natAbs : ℝ) ^ (((2 * j : ℕ) : ℝ) - 1 / 2) : ℝ) : ℂ) *
+        ModularForm.L (by omega : (0 : ℤ) < ((2 * (2 * j) : ℕ) : ℤ))
+          (twistOne (chiD hD) f) ((2 * j : ℕ) : ℂ) / (petOne f : ℂ) := by
+  have : NeZero D.natAbs := neZero_natAbs_of_pos hDpos
+  have hDnat : 0 < D.natAbs := Int.natAbs_pos.mpr hDpos.ne'
+  set Φ := shkLinPos hD hDpos (by omega : 2 ≤ 2 * j) (even_two_mul j) with hΦ
+  set P := poincarePos (2 * j) (by omega) (even_two_mul j) D.natAbs (by omega)
+    (hmod_of_fund hD hDpos) with hP
+  have hpg : (plusPetPos g : ℂ) ≠ 0 :=
+    Complex.ofReal_ne_zero.mpr (plusPetPos_pos_of_ne_zero hg).ne'
+  have hpf : (petOne f : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (petOne_pos hf).ne'
+  have hkap : (kappaPos (2 * j) D.natAbs : ℂ) ≠ 0 :=
+    Complex.ofReal_ne_zero.mpr (kappaPos_pos (by omega) hDnat).ne'
+  -- the component of `P` along `g`
+  set x : ℂ := plusInnerPos P g / (plusPetPos g : ℂ) with hx
+  set W : PosPlusCuspForm (2 * j) := P - x • g with hW
+  have hPW : P = W + x • g := by rw [hW, sub_add_cancel]
+  have hWg : plusInnerPos W g = 0 := by
+    have h := plusInnerPos_add_left W (x • g) g
+    rw [← hPW, plusInnerPos_smul_left, plusInnerPos_self, hx, div_mul_cancel₀ _ hpg] at h
+    exact (add_eq_right.mp h.symm)
+  have hrep : plusInnerPos P g =
+      2 * conj (g.coeff D.natAbs) * (kappaPos (2 * j) D.natAbs : ℂ) :=
+    plusInnerPos_poincarePos (by omega) (even_two_mul j) hDnat (hmod_of_fund hD hDpos) g
+  -- pair `Φ P` with `f`
+  have hpair : CuspForm.peterssonInnerFd f (Φ P) =
+      2 * conj (bAdjPos j (by omega) D hD hDpos f) * (kappaPos (2 * j) D.natAbs : ℂ) :=
+    peterssonInnerFd_shkCusp_poincarePos hj hD hDpos f
+  have hsplit : CuspForm.peterssonInnerFd f (Φ P) =
+      x * (liftCDPos D.natAbs (2 * j) * g.coeff D.natAbs) * (petOne f : ℂ) := by
+    rw [hPW, map_add, map_smul, CuspForm.peterssonInnerFd_add_right, hperp W hWg, zero_add,
+      CuspForm.peterssonInnerFd_smul_right, hlift, CuspForm.peterssonInnerFd_smul_right,
+      ← petOne_eq_peterssonInnerFd]
+    ring
+  rw [hsplit, hx, hrep, conj_bAdjPos (by omega) hD hDpos f hfreal, bAdjPos, liftCDPos_even'] at hpair
+  have hnorm : conj (g.coeff D.natAbs) * g.coeff D.natAbs = (‖g.coeff D.natAbs‖ : ℂ) ^ 2 := by
+    rw [mul_comm, Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.ofReal_pow]
+  have hsqD : (Real.sqrt (D.natAbs : ℝ) : ℂ) ≠ 0 :=
+    Complex.ofReal_ne_zero.mpr (Real.sqrt_pos.mpr (Nat.cast_pos.mpr hDnat)).ne'
+  have hsign0 : (-1 : ℂ) ^ j ≠ 0 := pow_ne_zero j (by norm_num)
+  have h2 : (2 : ℂ) ^ (2 * j + 1) ≠ 0 := pow_ne_zero _ two_ne_zero
+  have h20 : (2 : ℂ) ^ (2 * j) ≠ 0 := pow_ne_zero _ two_ne_zero
+  have hDpow := rpow_sub_half_mul_sqrt' hDpos (2 * j)
+  have h2split : (2 : ℂ) ^ (2 * (2 * j) + 1) = (2 : ℂ) ^ (2 * j) * (2 : ℂ) ^ (2 * j + 1) := by
+    rw [← pow_add]; congr 1; omega
+  rw [plusPetPosNorm_cast, h2split, ← hnorm]
+  rw [div_pow] at hpair
+  have hpair' : conj (g.coeff D.natAbs) * g.coeff D.natAbs * ((-1 : ℂ) ^ j *
+      (2 : ℂ) ^ (2 * j + 1) * (Real.sqrt (D.natAbs : ℝ) : ℂ)) * (petOne f : ℂ) =
+      (-1 : ℂ) ^ j * ((D : ℂ) ^ (2 * j) / (2 : ℂ) ^ (2 * j)) *
+        (((2 * j - 1).factorial : ℂ) / (π : ℂ) ^ (2 * j)) *
+        ModularForm.L (by omega : (0 : ℤ) < ((2 * (2 * j) : ℕ) : ℤ))
+          (twistOne (chiD hD) f) ((2 * j : ℕ) : ℂ) * (plusPetPos g : ℂ) := by
+    have h := congrArg (fun t : ℂ ↦ t * (plusPetPos g : ℂ) / (2 * (kappaPos (2 * j) D.natAbs : ℂ)))
+      hpair
+    beta_reduce at h
+    field_simp at h ⊢
+    linear_combination h
+  rw [← hDpow] at hpair'
+  field_simp at hpair' ⊢
+  linear_combination hpair'
+
+/-! ## Dimension one: the existing theorem as a special case -/
+
+/-- **The existing one-dimensional theorem from the splitting criterion.** When both spaces are
+spanned by one form, the orthogonal complement of the generator is zero, the splitting is trivial,
+and the criterion gives `kohnenZagierPosAllD_of_dim_one`. -/
+theorem kohnenZagierPosAllD_of_dim_one' {j : ℕ} (hj : 2 ≤ j)
+    {D : ℤ} (hD : Int.IsFundamentalDiscr D) (hDpos : 0 < D)
+    (H₀ : PosPlusCuspForm (2 * j)) (hHpet : 0 < plusPetPos H₀)
+    (hHdim : ∀ F : PosPlusCuspForm (2 * j), F = F.coeff 1 • H₀)
+    (hHreal : ∀ N : ℕ, (H₀.coeff N).im = 0)
+    (f₀ : CuspForm 𝒮ℒ ((2 * (2 * j) : ℕ) : ℤ)) (hfpet : 0 < petOne f₀)
+    (hfdim : ∀ f : CuspForm 𝒮ℒ ((2 * (2 * j) : ℕ) : ℤ), f = (qExpansion 1 f).coeff 1 • f₀)
+    (hfreal : ∀ n : ℕ, ((qExpansion 1 f₀).coeff n).im = 0) :
+    letI : NeZero D.natAbs := neZero_natAbs_of_pos hDpos
+    H₀.coeff D.natAbs ^ 2 / (plusPetPosNorm H₀ : ℂ) =
+      (((2 * j - 1).factorial : ℂ) / (π : ℂ) ^ (2 * j)) *
+        (((D.natAbs : ℝ) ^ (((2 * j : ℕ) : ℝ) - 1 / 2) : ℝ) : ℂ) *
+        ModularForm.L (by omega : (0 : ℤ) < ((2 * (2 * j) : ℕ) : ℤ))
+          (twistOne (chiD hD) f₀) ((2 * j : ℕ) : ℂ) / (petOne f₀ : ℂ) := by
+  have : NeZero D.natAbs := neZero_natAbs_of_pos hDpos
+  have hH0 : H₀ ≠ 0 := by
+    rintro rfl
+    have h0 : plusPetPos (0 : PosPlusCuspForm (2 * j)) = 0 := by
+      have h := plusInnerPos_smul_left (0 : ℂ) (0 : PosPlusCuspForm (2 * j)) 0
+      rw [zero_smul, zero_mul, plusInnerPos_self] at h
+      exact_mod_cast h
+    rw [h0] at hHpet
+    exact lt_irrefl _ hHpet
+  have hf0 : f₀ ≠ 0 := by
+    rintro rfl
+    have h := petOne_eq_peterssonInnerFd (0 : CuspForm 𝒮ℒ ((2 * (2 * j) : ℕ) : ℤ))
+    have h' := CuspForm.peterssonInnerFd_smul_right (0 : ℂ)
+      (0 : CuspForm 𝒮ℒ ((2 * (2 * j) : ℕ) : ℤ)) 0
+    rw [zero_smul, zero_mul] at h'
+    rw [h'] at h
+    have h0 : petOne (0 : CuspForm 𝒮ℒ ((2 * (2 * j) : ℕ) : ℤ)) = 0 := by exact_mod_cast h
+    rw [h0] at hfpet
+    exact lt_irrefl _ hfpet
+  have hkz := kohnenZagierPos_of_orthogonal_splitting hj hD hDpos H₀ hH0 f₀ hf0 hfreal
+    (by
+      have h := hfdim (shkLinPos hD hDpos (by omega) (even_two_mul j) H₀)
+      rw [coeff_shkLinPos, Nat.cast_one, liftCoeffPos_one] at h
+      exact h)
+    (by
+      intro W hW
+      have hWeq := hHdim W
+      rw [hWeq, plusInnerPos_smul_left, plusInnerPos_self] at hW
+      have hc : W.coeff 1 = 0 := by
+        rcases mul_eq_zero.mp hW with h | h
+        · exact h
+        · exact absurd (by exact_mod_cast h) hHpet.ne'
+      rw [hWeq, hc, zero_smul, map_zero]
+      have h' := CuspForm.peterssonInnerFd_smul_right (0 : ℂ) f₀ 0
+      rwa [zero_smul, zero_mul] at h')
+  rw [← hkz]
+  congr 1
+  have hc : H₀.coeff D.natAbs = ((H₀.coeff D.natAbs).re : ℂ) :=
+    Complex.ext (by simp) (by simpa using hHreal D.natAbs)
+  rw [hc, Complex.norm_real, Real.norm_eq_abs, ← Complex.ofReal_pow, ← Complex.ofReal_pow, sq_abs]
+
 end TauTrack.ShimuraKohnen.Averaged
