@@ -121,6 +121,7 @@ theorem coeff_fχ_one :
   rw [D.coeff_fχ 1 (D.le_M (by have := D.two_lt; omega)), D.one]
   simp
 
+omit [NeZero N] in
 theorem fχ_ne_zero : (D.fχ : CuspForm ((Gamma1 N).map (mapGL ℝ)) 2) ≠ 0 := by
   intro h
   have h1 := D.coeff_fχ_one
