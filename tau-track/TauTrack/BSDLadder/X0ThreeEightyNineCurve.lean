@@ -22,14 +22,14 @@ So both sides of the identity `4h² = φ²·F·I` are `q`-expansions of forms in
 * `analyticOrderNatAt_eq_finrank_389a1_of_coeffs`: `Coeffs389 →` **the rank clause of BSD for
   389a1**: every continuation of `L(E, s)` vanishes at `s = 1` to order `rank E(ℚ) = 2`.
 
-## The named input
+## The hypothesis `Coeffs389`
 
 `Coeffs389` (`X0ThreeEightyNineShells.lean`): a finite identity between the coefficients
-`q⁰, …, q⁶⁵⁰` of products of theta series of 14 quaternary forms. True (checked up to `q⁷¹⁹` by
-exact arithmetic, `[script]`; and it is the equation of 389a1 pulled back to `X₀(389)`). It says
-nothing about Frobenius traces, `L`-values or `E(ℚ)`. Witness: `coeffs389_le_20` (the kernel
-checks `q⁰, …, q²⁰`). The remaining kernel computation is costed in
-`Traces389Feasibility.lean` §5.
+`q⁰, …, q⁶⁵⁰` of products of theta series of 14 quaternary forms; it is the equation of 389a1
+pulled back to `X₀(389)`. It is proved in `Coeffs389/Proof.lean` (`coeffs389`, 14 Dec 2026): the
+theta series by one packed histogram per lattice, the identity by a Kronecker certificate
+(`KroneckerCert.lean`). The theorems of this file are stated there without the hypothesis
+(`rel389`, `traces389`, `coeff_eq_LFunction_389a1`, `analyticOrderNatAt_eq_finrank_389a1`).
 
 Classical sources: J. Sturm, *On the congruence of modular forms* (1987); Eichler (1954) and
 Shimura (1958) for the congruence relation; D. Zagier (1985) for the parametrization of 389a1

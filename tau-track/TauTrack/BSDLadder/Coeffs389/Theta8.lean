@@ -53,7 +53,7 @@ def q389_8 (a b c d : ℤ) : ℤ :=
   (-8) * b * d + 10 * c * d
 
 theorem qf_L8 (a b c d : ℤ) : qf L8.G a b c d = q389_8 a b c d := by
-  simp [qf, q389_8, L8] <;> ring
+  simp [qf, q389_8, L8]
 
 set_option maxRecDepth 100000 in
 /-- **The packed histogram of `L8` for `Q ≤ 1300`.** -/

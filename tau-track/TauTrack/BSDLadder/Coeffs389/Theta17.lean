@@ -53,7 +53,7 @@ def q389_17 (a b c d : ℤ) : ℤ :=
   10 * b * c + (-4) * b * d + (-36) * c * d
 
 theorem qf_L17 (a b c d : ℤ) : qf L17.G a b c d = q389_17 a b c d := by
-  simp [qf, q389_17, L17] <;> ring
+  simp [qf, q389_17, L17]
 
 set_option maxRecDepth 100000 in
 /-- **The packed histogram of `L17` for `Q ≤ 1300`.** -/

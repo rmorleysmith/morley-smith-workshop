@@ -53,7 +53,7 @@ def q389_1 (a b c d : ℤ) : ℤ :=
   (-2) * b * d + (-34) * c * d
 
 theorem qf_L1 (a b c d : ℤ) : qf L1.G a b c d = q389_1 a b c d := by
-  simp [qf, q389_1, L1] <;> ring
+  simp [qf, q389_1, L1]
 
 set_option maxRecDepth 100000 in
 /-- **The packed histogram of `L1` for `Q ≤ 1300`.** -/

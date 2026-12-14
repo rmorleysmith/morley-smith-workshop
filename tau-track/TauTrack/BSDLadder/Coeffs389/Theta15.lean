@@ -53,7 +53,7 @@ def q389_15 (a b c d : ℤ) : ℤ :=
   (-16) * b * c + 2 * b * d + (-16) * c * d
 
 theorem qf_L15 (a b c d : ℤ) : qf L15.G a b c d = q389_15 a b c d := by
-  simp [qf, q389_15, L15] <;> ring
+  simp [qf, q389_15, L15]
 
 set_option maxRecDepth 100000 in
 /-- **The packed histogram of `L15` for `Q ≤ 1300`.** -/
