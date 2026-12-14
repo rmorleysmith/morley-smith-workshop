@@ -79,13 +79,13 @@ theorem norm_sg (k : ℤ) : ‖sg k‖ = 1 := norm_bitSgn _
 
 theorem one_add_sg (k : ℤ) : 1 + sg k = if k % 2 = 0 then 2 else 0 := by
   rcases Int.emod_two_eq_zero_or_one k with h | h
-  · rw [sg_even h, if_pos h]; norm_num
-  · rw [sg_odd h, if_neg (by omega)]; norm_num
+  · rw [sg_even h, ite_eq_left h]; norm_num
+  · rw [sg_odd h, ite_eq_right (by omega)]; norm_num
 
 theorem one_sub_sg (k : ℤ) : 1 - sg k = if k % 2 = 1 then 2 else 0 := by
   rcases Int.emod_two_eq_zero_or_one k with h | h
-  · rw [sg_even h, if_neg (by omega)]; norm_num
-  · rw [sg_odd h, if_pos h]; norm_num
+  · rw [sg_even h, ite_eq_right (by omega)]; norm_num
+  · rw [sg_odd h, ite_eq_left h]; norm_num
 
 /-! ## The fourfold term and its symmetries -/
 
@@ -185,7 +185,7 @@ def Bdd (w : Idx → ℂ) : Prop := ∃ C : ℝ, ∀ M, ‖w M‖ ≤ C
 
 theorem Bdd.const (c : ℂ) : Bdd fun _ => c := ⟨‖c‖, fun _ => le_rfl⟩
 
-theorem Bdd.sg (f : Idx → ℤ) : Bdd fun M => sg (f M) := ⟨1, fun M => (norm_sg _).le⟩
+theorem Bdd.sg (f : Idx → ℤ) : Bdd fun M => sg (f M) := ⟨1, fun _ => (norm_sg _).le⟩
 
 theorem Bdd.add {w w' : Idx → ℂ} (h : Bdd w) (h' : Bdd w') : Bdd fun M => w M + w' M := by
   obtain ⟨C, hC⟩ := h
@@ -469,7 +469,7 @@ theorem tsum_condE_eq_tsum_condO (Z : Matrix (Fin 3) (Fin 3) ℂ) :
   have hsupp : ∀ M : Idx, (if condO M then cw M else 0) * Fs Z ![1, 0, 0] M ≠ 0 → condO M :=
     fun M hM => by
       by_contra hc
-      exact hM (by rw [if_neg hc, zero_mul])
+      exact hM (by rw [ite_eq_right hc, zero_mul])
   refine tsum_eq_tsum_of_ne_zero_bij (fun M => psiInv M.1) ?_ ?_ ?_
   · intro M M' e
     exact Subtype.ext (psiInv_injOn (hsupp M.1 M.2) (hsupp M'.1 M'.2) e)
@@ -479,7 +479,7 @@ theorem tsum_condE_eq_tsum_condO (Z : Matrix (Fin 3) (Fin 3) ℂ) :
       exact hM (by simp [hc])
     have hO : condO (psi M) := condO_psi hE
     have hne : (if condO (psi M) then cw (psi M) else 0) * Fs Z ![1, 0, 0] (psi M) ≠ 0 := by
-      rw [if_pos hO]
+      rw [ite_eq_left hO]
       refine mul_ne_zero ?_ ?_
       · intro h0
         have := norm_sg (psi M 1 1 + psi M 3 1 + psi M 2 2 + psi M 3 2)
@@ -498,7 +498,7 @@ theorem tsum_condE_eq_tsum_condO (Z : Matrix (Fin 3) (Fin 3) ℂ) :
         funext j i
         fin_cases i <;> simp
       rw [h1, ← F_hd, hd_psiInv hO, Fs]
-    rw [if_pos (condE_psiInv hO), if_pos hO, cw_psiInv hO, hF]
+    rw [ite_eq_left (condE_psiInv hO), ite_eq_left hO, cw_psiInv hO, hF]
 
 /-! ## The relation -/
 

@@ -139,7 +139,7 @@ theorem thetaChar_sq {Z : Matrix n n ℂ} (hZ : (Z.map Complex.im).PosDef) (a b 
     intro w hw
     have hc : red w.1 = red w.2 + red a := by
       by_contra hc
-      exact hw (if_neg hc)
+      exact hw (ite_eq_right hc)
     have ht : ∀ i, ∃ t : ℤ, w.1 i - w.2 i - a i = 2 * t := fun i => by
       rw [← intCast_zmod2_eq_zero_iff]
       have := congrFun hc i
@@ -185,7 +185,7 @@ theorem thetaChar_sq {Z : Matrix n n ℂ} (hZ : (Z.map Complex.im).PosDef) (a b 
         simp only [φ]
         ring
     simp only [G]
-    rw [if_pos hc, ← hs, ← hq]
+    rw [ite_eq_left hc, ← hs, ← hq]
     ring
   have hind : ∀ β : n → ZMod 2,
       Summable fun p : n → ℤ => ‖if red p = β then halfTerm Z p else 0‖ := fun β =>
@@ -203,7 +203,7 @@ theorem thetaChar_sq {Z : Matrix n n ℂ} (hZ : (Z.map Complex.im).PosDef) (a b 
       (summable_mul_of_summable_norm (hind _) (hind _)).mul_left _]
     refine tsum_congr fun w => ?_
     rw [Finset.sum_eq_single (red w.2)]
-    · simp only [G, if_true]
+    · simp only [G, ite_true]
       have hsg : sgn (red b) (red w.2) = bitSgn ((∑ i, b i * w.2 i : ℤ) : ZMod 2) := by
         rw [sgn]
         congr 1
@@ -212,7 +212,7 @@ theorem thetaChar_sq {Z : Matrix n n ℂ} (hZ : (Z.map Complex.im).PosDef) (a b 
       rw [hsg]
       split_ifs <;> ring
     · intro α _ hα
-      rw [if_neg (Ne.symm hα), mul_zero, mul_zero]
+      rw [ite_eq_right (Ne.symm hα), mul_zero, mul_zero]
     · intro h
       exact absurd (Finset.mem_univ _) h
   rw [hL, hR]

@@ -16,9 +16,14 @@ A. (floating point, random Z in H_3, tolerance 1e-25 at 40 digits) the addition 
 B. (exact, integers) the polynomial identity in the eight variables X_a
        (sum_{e,s} Q^4)^2 - 8 sum_{e,s} Q^8 = c * (A^2 + B^2 + C^2 - 2AB - 2AC - 2BC)
    with the constant c printed. The right side vanishes when A = r1^2, B = r2^2, C = r3^2 and r1 = r2 + r3.
-C. (exact) the bijections of the Lean proof of r1 = r2 + r3 on a box: with H the 4 x 4 Hadamard matrix,
-   H maps {M in Z^4 : sum odd} onto {q odd, sum = 0 mod 4}, etc. (parity bookkeeping of
-   `Hub/SchottkyGenusThreeRelation.lean`), and the four sign-reversing involutions.
+C. (exact) the parity bookkeeping of the Hadamard matrix H of order 4 used in the Lean proof of r1 = r2 + r3
+   (`Hub/SchottkyGenusThreeRelation.lean`), on a box: (HM)^T (HM) = 4 M^T M, the range of H is
+   {q : all coordinates of one parity, sum = 0 mod 4}, q_0 is odd iff the sum of M is odd.
+D. (exact) the form of the identity B that Lean checks (`Hub/SchottkyGenusThreePoly.lean`, `poly_abw`): in the nine
+   variables a_i = U_i^2 + V_i^2, b_i = U_i^2 - V_i^2 (i = 0..3, U_i = X_{0i}, V_i = X_{1i}) and w = 16 prod U_i V_i,
+   with the nine Hadamard quadruples and their power sums F4, F8,
+       (sum F4)^2 - 8 sum F8 + 336 (A^2 + B^2 + C^2 - 2AB - 2AC - 2BC) = 473088 (w^2 - prod (a_i^2 - b_i^2)),
+   and the sizes (monomials) of the two sides are printed.
 """
 import sys
 from itertools import product
@@ -152,10 +157,89 @@ def hadamard_checks():
     print("C. Hadamard parity bookkeeping holds on the box |M_j| <=", R)
 
 
+def abw_identity():
+    from itertools import combinations
+    NV = 9  # a0..a3, b0..b3, w
+
+    def var(i):
+        m = [0] * NV
+        m[i] = 1
+        return {tuple(m): 1}
+
+    def add(*ps):
+        r = {}
+        for q in ps:
+            r = padd(r, q)
+        return r
+
+    def sub(p, q):
+        return padd(p, q, -1)
+
+    def mul(*ps):
+        r = {tuple([0] * NV): 1}
+        for q in ps:
+            r = pmul(r, q)
+        return r
+
+    a = [var(i) for i in range(4)]
+    b = [var(4 + i) for i in range(4)]
+    om = var(8)
+    pairs = list(combinations(range(4), 2))
+
+    def F4(g, pi):
+        s = add(*[pmul(x, x) for x in g])
+        e2 = add(*[pmul(g[i], g[j]) for i, j in pairs])
+        return pscale(add(s, pscale(e2, 6), pscale(pi, 24)), 4)
+
+    def F8(g, pi):
+        t = add(*[ppow(x, 4) for x in g])
+        t = add(t, pscale(add(*[pmul(ppow(g[i], 3), g[j]) for i in range(4) for j in range(4) if i != j]), 28))
+        t = add(t, pscale(add(*[pmul(ppow(g[i], 2), ppow(g[j], 2)) for i, j in pairs]), 70))
+        t = add(t, pscale(add(*[mul(ppow(g[i], 2), g[j], g[k]) for i in range(4)
+                                for j, k in combinations([x for x in range(4) if x != i], 2)]), 420))
+        t = add(t, pscale(mul(*g), 2520))
+        s2 = add(*[pmul(x, x) for x in g])
+        e2 = add(*[pmul(g[i], g[j]) for i, j in pairs])
+        t = add(t, pmul(pi, add(pscale(s2, 336), pscale(e2, 1120))))
+        return pscale(t, 4)
+
+    # F4, F8 are the power sums of a Hadamard quadruple (checked in the four variables h, as in Lean's quad4, quad8)
+    h = [var(i) for i in range(4)]
+    signs = [(1, 1, 1, 1), (1, -1, 1, -1), (1, 1, -1, -1), (1, -1, -1, 1)]
+    for k, Fk in ((4, F4), (8, F8)):
+        direct = add(*[ppow(add(*[pscale(h[i], sg[i]) for i in range(4)]), k) for sg in signs])
+        assert direct == Fk([pmul(x, x) for x in h], mul(*h))
+
+    p_ = [add(a[i], b[i]) for i in range(4)]
+    m_ = [sub(a[i], b[i]) for i in range(4)]
+    c2 = [sub(pmul(a[i], a[i]), pmul(b[i], b[i])) for i in range(4)]
+    quads = [([pmul(x, x) for x in a], mul(*a)), ([pmul(x, x) for x in b], mul(*b)), (c2, om)]
+    for (i, j, k, l) in [(0, 1, 2, 3), (0, 2, 1, 3), (0, 3, 1, 2)]:
+        quads.append(([pmul(p_[i], p_[j]), pmul(p_[k], p_[l]), pmul(m_[i], m_[j]), pmul(m_[k], m_[l])], om))
+        quads.append(([pmul(p_[i], m_[j]), pmul(p_[j], m_[i]), pmul(p_[k], m_[l]), pmul(p_[l], m_[k])], om))
+    S4 = add(*[F4(g, pi) for g, pi in quads])
+    S8 = add(*[F8(g, pi) for g, pi in quads])
+    P = sub(pmul(S4, S4), pscale(S8, 8))
+
+    def N(v):
+        return add(add(*[ppow(x, 4) for x in v]),
+                   pscale(add(*[pmul(pmul(v[i], v[i]), pmul(v[j], v[j])) for i, j in pairs]), -2),
+                   pscale(mul(*v), 8))
+
+    A, B = N(a), N(b)
+    C = add(add(*[pmul(x, x) for x in c2]), pscale(add(*[pmul(c2[i], c2[j]) for i, j in pairs]), -2), pscale(om, 8))
+    R = add(pmul(A, A), pmul(B, B), pmul(C, C), pscale(pmul(A, B), -2), pscale(pmul(A, C), -2), pscale(pmul(B, C), -2))
+    rel = sub(pmul(om, om), mul(*c2))
+    assert padd(P, pscale(R, 336)) == pscale(rel, 473088)
+    print("D. nine variables: (sum F4)^2 - 8 sum F8 + 336 R = 473088 (w^2 - prod(a_i^2 - b_i^2)); monomials:",
+          len(P), "and", len(R))
+
+
 def main():
     numeric_checks()
     polynomial_identity()
     hadamard_checks()
+    abw_identity()
     print("all assertions passed")
 
 
