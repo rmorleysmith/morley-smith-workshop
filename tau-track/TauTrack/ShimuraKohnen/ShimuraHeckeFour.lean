@@ -1,4 +1,5 @@
 import TauTrack.ShimuraKohnen.KohnenZagierAveraged
+import TauTrack.ShimuraKohnen.LiftHecke
 import TauTrack.ShimuraKohnen.PlusHeckeFour
 
 /-!
@@ -9,11 +10,9 @@ For `λ ≥ 2` even, a fundamental discriminant `D > 0`, the `D`-th Shimura lift
 
 * `heckeFourCoeff_fundamental_sq`: the coefficient of `T(4) F` at `D e²`,
   `c'(D e²) = c(D (2e)²) + [e odd] χ_D(2) 2^{λ-1} c(D e²) + [e even] 2^{2λ-1} c(D (e/2)²)`;
-* `sum_antidiagonal_two_mul`, `sum_antidiagonal_half`: the factorisations `d e = 2m` are those
-  of `m` with `e` doubled, and those of `m` with `e` odd and `d` doubled; the factorisations of
-  `m/2` are those of `m` with `e` even, halved;
 * `coeff_heckeT_two`: `a_m(T₂ X) = a_{2m}(X) + [2 ∣ m] 2^{k-1} a_{m/2}(X)`;
-* **`heckeT_two_shkLinPos`**: `T₂ (Φ_D H) = Φ_D (T(4) H)`;
+* **`heckeT_two_shkLinPos`**: `T₂ (Φ_D H) = Φ_D (T(4) H)`; the divisor-pair step is the corpus's
+  `conv_heckeStep` (`LiftHecke.lean`), written there for the `D = −4` lift of the odd-`λ` side;
 * `heckeT_two_shkLinPos_of_eigen`: a `T(4)`-eigenform is sent by every `Φ_D` to a
   `T₂`-eigenvector with the same eigenvalue.
 * `heckeFour_eq_smul_of_lift`: conversely, if one lift is injective and sends `H` to a multiple
@@ -104,118 +103,6 @@ theorem heckeFourCoeff_fundamental_sq {lam : ℕ} (F : PosPlusCuspForm lam) {D :
       push_cast
       ring
 
-/-! ### Factorisations of `2m` and of `m/2` -/
-
-theorem sum_antidiagonal_two_mul (W C : ℕ → ℂ) {m : ℕ} (hm : m ≠ 0) :
-    ∑ x ∈ (2 * m).divisorsAntidiagonal, W x.1 * C x.2 =
-      ∑ y ∈ m.divisorsAntidiagonal, W y.1 * C (2 * y.2) +
-        ∑ y ∈ m.divisorsAntidiagonal with y.2 % 2 = 1, W (2 * y.1) * C y.2 := by
-  rw [← Finset.sum_filter_add_sum_filter_not (2 * m).divisorsAntidiagonal (fun x ↦ x.2 % 2 = 0)]
-  congr 1
-  · refine Finset.sum_nbij' (fun x ↦ (x.1, x.2 / 2)) (fun y ↦ (y.1, 2 * y.2)) ?_ ?_ ?_ ?_ ?_
-    · intro x hx
-      simp only [Finset.mem_filter, Nat.mem_divisorsAntidiagonal] at hx ⊢
-      obtain ⟨⟨h1, -⟩, h3⟩ := hx
-      obtain ⟨e, he⟩ : ∃ e, x.2 = 2 * e := ⟨x.2 / 2, by omega⟩
-      refine ⟨?_, hm⟩
-      have h2 : 2 * e / 2 = e := by omega
-      rw [he] at h1 ⊢
-      rw [h2]
-      have h4 : 2 * (x.1 * e) = 2 * m := by rw [← h1]; ring
-      omega
-    · intro y hy
-      simp only [Finset.mem_filter, Nat.mem_divisorsAntidiagonal] at hy ⊢
-      refine ⟨⟨?_, by omega⟩, by omega⟩
-      rw [← hy.1]
-      ring
-    · intro x hx
-      simp only [Finset.mem_filter] at hx
-      have h2 : 2 * (x.2 / 2) = x.2 := by omega
-      simp only [h2]
-    · intro y _
-      have h2 : 2 * y.2 / 2 = y.2 := by omega
-      simp only [h2]
-    · intro x hx
-      simp only [Finset.mem_filter] at hx
-      have h2 : 2 * (x.2 / 2) = x.2 := by omega
-      simp only [h2]
-  · refine Finset.sum_nbij' (fun x ↦ (x.1 / 2, x.2)) (fun y ↦ (2 * y.1, y.2)) ?_ ?_ ?_ ?_ ?_
-    · intro x hx
-      simp only [Finset.mem_filter, Nat.mem_divisorsAntidiagonal] at hx ⊢
-      obtain ⟨⟨h1, -⟩, h3⟩ := hx
-      have h5 : x.1 % 2 = 0 := by
-        have h6 : (x.1 * x.2) % 2 = 0 := by rw [h1]; omega
-        rw [Nat.mul_mod] at h6
-        have h7 : x.2 % 2 = 1 := by omega
-        rw [h7, mul_one, Nat.mod_mod] at h6
-        exact h6
-      obtain ⟨d, hd⟩ : ∃ d, x.1 = 2 * d := ⟨x.1 / 2, by omega⟩
-      have h2 : 2 * d / 2 = d := by omega
-      rw [hd] at h1 ⊢
-      rw [h2]
-      have h4 : 2 * (d * x.2) = 2 * m := by rw [← h1]; ring
-      exact ⟨⟨by omega, hm⟩, by omega⟩
-    · intro y hy
-      simp only [Finset.mem_filter, Nat.mem_divisorsAntidiagonal] at hy ⊢
-      refine ⟨⟨?_, by omega⟩, by omega⟩
-      rw [← hy.1.1]
-      ring
-    · intro x hx
-      simp only [Finset.mem_filter, Nat.mem_divisorsAntidiagonal] at hx
-      obtain ⟨⟨h1, -⟩, h3⟩ := hx
-      have h5 : x.1 % 2 = 0 := by
-        have h6 : (x.1 * x.2) % 2 = 0 := by rw [h1]; omega
-        rw [Nat.mul_mod] at h6
-        have h7 : x.2 % 2 = 1 := by omega
-        rw [h7, mul_one, Nat.mod_mod] at h6
-        exact h6
-      have h2 : 2 * (x.1 / 2) = x.1 := by omega
-      simp only [h2]
-    · intro y _
-      have h2 : 2 * y.1 / 2 = y.1 := by omega
-      simp only [h2]
-    · intro x hx
-      simp only [Finset.mem_filter, Nat.mem_divisorsAntidiagonal] at hx
-      obtain ⟨⟨h1, -⟩, h3⟩ := hx
-      have h5 : x.1 % 2 = 0 := by
-        have h6 : (x.1 * x.2) % 2 = 0 := by rw [h1]; omega
-        rw [Nat.mul_mod] at h6
-        have h7 : x.2 % 2 = 1 := by omega
-        rw [h7, mul_one, Nat.mod_mod] at h6
-        exact h6
-      have h2 : 2 * (x.1 / 2) = x.1 := by omega
-      simp only [h2]
-
-theorem sum_antidiagonal_half (W C : ℕ → ℂ) {m : ℕ} (hm : m ≠ 0) (h2 : m % 2 = 0) :
-    ∑ x ∈ (m / 2).divisorsAntidiagonal, W x.1 * C x.2 =
-      ∑ y ∈ m.divisorsAntidiagonal with y.2 % 2 = 0, W y.1 * C (y.2 / 2) := by
-  refine Finset.sum_nbij' (fun x ↦ (x.1, 2 * x.2)) (fun y ↦ (y.1, y.2 / 2)) ?_ ?_ ?_ ?_ ?_
-  · intro x hx
-    simp only [Finset.mem_filter, Nat.mem_divisorsAntidiagonal] at hx ⊢
-    refine ⟨⟨?_, hm⟩, by omega⟩
-    have h4 : x.1 * (2 * x.2) = 2 * (x.1 * x.2) := by ring
-    rw [h4, hx.1]
-    omega
-  · intro y hy
-    simp only [Finset.mem_filter, Nat.mem_divisorsAntidiagonal] at hy ⊢
-    obtain ⟨⟨h1, -⟩, h3⟩ := hy
-    obtain ⟨e, he⟩ : ∃ e, y.2 = 2 * e := ⟨y.2 / 2, by omega⟩
-    have h5 : 2 * e / 2 = e := by omega
-    rw [he] at h1 ⊢
-    rw [h5]
-    have h4 : 2 * (y.1 * e) = m := by rw [← h1]; ring
-    exact ⟨by omega, by omega⟩
-  · intro x _
-    have h5 : 2 * x.2 / 2 = x.2 := by omega
-    simp only [h5]
-  · intro y hy
-    simp only [Finset.mem_filter] at hy
-    have h5 : 2 * (y.2 / 2) = y.2 := by omega
-    simp only [h5]
-  · intro x _
-    have h5 : 2 * x.2 / 2 = x.2 := by omega
-    simp only [h5]
-
 /-! ### The coefficients of `T₂ X` -/
 
 theorem coeff_heckeT_two {k : ℕ} (hk : 1 ≤ k) (X : CuspForm 𝒮ℒ ((k : ℕ) : ℤ)) (m : ℕ) :
@@ -274,9 +161,6 @@ theorem heckeT_two_shkLinPos {D : ℤ} (hD : Int.IsFundamentalDiscr D) (hDpos : 
   simp only
   rw [coeff_heckeT_two (by omega), coeff_shkLinPos, coeff_shkLinPos, coeff_shkLinPos,
     liftCoeffPos_natCast, liftCoeffPos_natCast, liftCoeffPos_natCast]
-  rcases Nat.eq_zero_or_pos m with rfl | hm
-  · simp
-  have hm0 : m ≠ 0 := hm.ne'
   set C := liftCDPos D.natAbs lam
   set chi : ℕ → ℂ := fun d ↦ (fundamentalDiscriminantChar D hD (d : ZMod D.natAbs) : ℂ)
   have hp1 : (2 : ℂ) ^ (lam - 1) = 2 ^ lam / 2 := by
@@ -289,51 +173,43 @@ theorem heckeT_two_shkLinPos {D : ℤ} (hD : Int.IsFundamentalDiscr D) (hDpos : 
     rw [map_mul]
     push_cast
     rfl
-  -- the three sums on the right
+  have hc2 : chi 2 = ((fundamentalDiscriminantChar D hD (2 : ZMod D.natAbs) : ℤ) : ℂ) := by
+    simp only [chi]
+    push_cast
+    rfl
+  have key := conv_heckeStep Nat.prime_two (tw := fun d ↦ chi d * (d : ℂ) ^ (lam - 1))
+    (fun d ↦ by
+      rw [hchi2]
+      push_cast
+      ring)
+    (fun e ↦ H.coeff (D.natAbs * e ^ 2)) (2 ^ (2 * lam) / 2) m
+  beta_reduce at key
   have hR : ∑ x ∈ m.divisorsAntidiagonal, chi x.1 * (x.1 : ℂ) ^ (lam - 1) *
         (heckeFour he H).coeff (D.natAbs * x.2 ^ 2) =
       ∑ x ∈ m.divisorsAntidiagonal, chi x.1 * (x.1 : ℂ) ^ (lam - 1) *
-          H.coeff (D.natAbs * (2 * x.2) ^ 2) +
-        ∑ x ∈ m.divisorsAntidiagonal with x.2 % 2 = 1,
-          chi (2 * x.1) * ((2 * x.1 : ℕ) : ℂ) ^ (lam - 1) * H.coeff (D.natAbs * x.2 ^ 2) +
-        ∑ x ∈ m.divisorsAntidiagonal with x.2 % 2 = 0,
-          2 ^ (2 * lam) / 2 * (chi x.1 * (x.1 : ℂ) ^ (lam - 1) *
-            H.coeff (D.natAbs * (x.2 / 2) ^ 2)) := by
-    rw [Finset.sum_filter, Finset.sum_filter, ← Finset.sum_add_distrib,
-      ← Finset.sum_add_distrib]
+        (H.coeff (D.natAbs * (2 * x.2) ^ 2) +
+          (if 2 ∣ x.2 then 0
+            else chi 2 * ((2 : ℕ) : ℂ) ^ (lam - 1) * H.coeff (D.natAbs * x.2 ^ 2)) +
+          (if 2 ∣ x.2 then 2 ^ (2 * lam) / 2 * H.coeff (D.natAbs * (x.2 / 2) ^ 2) else 0)) := by
     refine Finset.sum_congr rfl fun x _ ↦ ?_
-    rw [heckeFour_coeff, heckeFourCoeff_fundamental_sq H hD hDpos x.2, hchi2]
-    have hc2 : chi 2 = ((fundamentalDiscriminantChar D hD (2 : ZMod D.natAbs) : ℤ) : ℂ) := by
-      simp only [chi]
-      push_cast
-      rfl
-    rw [hc2]
+    rw [heckeFour_coeff, heckeFourCoeff_fundamental_sq H hD hDpos x.2, hc2]
     push_cast
-    rw [mul_pow (2 : ℂ) (x.1 : ℂ) (lam - 1), hp1]
-    split_ifs <;> ring
-  rw [hR]
-  have hL1 := sum_antidiagonal_two_mul (fun d ↦ chi d * (d : ℂ) ^ (lam - 1))
-    (fun e ↦ H.coeff (D.natAbs * e ^ 2)) hm0
-  beta_reduce at hL1
-  rw [hL1]
-  rcases Nat.mod_two_eq_zero_or_one m with h2 | h2
-  · have hL2 := sum_antidiagonal_half (fun d ↦ chi d * (d : ℂ) ^ (lam - 1))
-      (fun e ↦ H.coeff (D.natAbs * e ^ 2)) hm0 h2
-    beta_reduce at hL2
-    rw [ite_eq_left h2, hL2, hp2, ← Finset.mul_sum]
+    rw [hp1]
+    rcases Nat.mod_two_eq_zero_or_one x.2 with h | h
+    · have hd : 2 ∣ x.2 := Nat.dvd_of_mod_eq_zero h
+      have h1 : ¬ x.2 % 2 = 1 := by omega
+      rw [ite_eq_right h1, ite_eq_left h, ite_eq_left hd, ite_eq_left hd]
+    · have hd : ¬ 2 ∣ x.2 := fun hd ↦ by have := Nat.mod_eq_zero_of_dvd hd; omega
+      have h0 : ¬ x.2 % 2 = 0 := by omega
+      rw [ite_eq_left h, ite_eq_right h0, ite_eq_right hd, ite_eq_right hd]
+  rw [hR, key, hp2]
+  rcases Nat.mod_two_eq_zero_or_one m with h | h
+  · have hd : 2 ∣ m := Nat.dvd_of_mod_eq_zero h
+    rw [ite_eq_left h, ite_eq_left hd]
     ring
-  · have h0 : ¬ m % 2 = 0 := by omega
-    have hempty : ∑ x ∈ m.divisorsAntidiagonal with x.2 % 2 = 0,
-        2 ^ (2 * lam) / 2 * (chi x.1 * (x.1 : ℂ) ^ (lam - 1) *
-          H.coeff (D.natAbs * (x.2 / 2) ^ 2)) = 0 := by
-      refine Finset.sum_eq_zero fun x hx ↦ ?_
-      exfalso
-      simp only [Finset.mem_filter, Nat.mem_divisorsAntidiagonal] at hx
-      obtain ⟨⟨h1, -⟩, h3⟩ := hx
-      have h6 : (x.1 * x.2) % 2 = 1 := by rw [h1]; exact h2
-      rw [Nat.mul_mod, h3, mul_zero] at h6
-      simp at h6
-    rw [ite_eq_right h0, hempty]
+  · have hd : ¬ 2 ∣ m := fun hd ↦ by have := Nat.mod_eq_zero_of_dvd hd; omega
+    have h0 : ¬ m % 2 = 0 := by omega
+    rw [ite_eq_right h0, ite_eq_right hd]
     ring
 
 /-- A `T(4)`-eigenform of the plus space is sent by every Shimura lift `Φ_D` to a

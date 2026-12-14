@@ -243,8 +243,9 @@ With `A_c(n) = Σ_{de = n} χ_D(d) d^{λ−1} c(D e²)` the coefficients of `Φ_
 
 and the three sums match the three kinds of factorisation: `de' = 2m` with `e' = 2e` even; `de' = 2m`
 with `e'` odd, where `d = 2d'` and `χ_D(2d')(2d')^{λ−1} = χ_D(2) 2^{λ−1} χ_D(d') d'^{λ−1}`; and
-`d e'' = m/2` with `e = 2e''` (`sum_antidiagonal_two_mul`, `sum_antidiagonal_half`). Cusp forms of
-level one with the same `q`-expansion are equal.
+`d e'' = m/2` with `e = 2e''`. This divisor-pair step is the corpus's `conv_heckeStep`
+(`LiftHecke.lean`), written there for the `D = −4` lift of the odd-`λ` side and used here
+unchanged. Cusp forms of level one with the same `q`-expansion are equal.
 
 Consequences for any even `λ ≥ 2`: a `T(4)`-eigenform is sent by every `Φ_D` to a `T₂`-eigenvector
 with the same eigenvalue (`heckeT_two_shkLinPos_of_eigen`); and if one lift `Φ_D` is injective and
@@ -291,7 +292,7 @@ Folder `tau-track/TauTrack/ShimuraKohnen/`.
 | `AdjointFourierFour.lean` | `TauTrack.ShimuraKohnen.AdjointFourierFour` and `…Weight24` | `adjFourierFour_eq`, `integral_fdo_discrim_four_eq`, `cuspForm_add_shift_half`, `integral_rayG`, `adjFourierFour_cuspForm_nat`, `adjointFourierFour`; `kohnenForm_orthogonal`, `kohnenZagier_weight24_at_one`, `L_weight24_central_value_pos`, `kohnenZagier_weight24_of_relation` |
 | `KohnenZagierWeight24Five.lean` | `TauTrack.ShimuraKohnen.Weight24` | `a2_sq`, `kohnenForm_coeff_five/sixteen/twenty`, `kohnen_relation_five`, `kohnenZagier_weight24_five` |
 | `PlusHeckeFour.lean` | `TauTrack.ShimuraKohnen.PlusHeckeFour` | `halfPow_mul_halfPow`, `hMu0_image_sub_four/add_four/sub_two`, `hMu1_image_sub_two`, `hMu0_value_zero/one/two/three`, `hMu_value_four`, `hMu1_value_half`, `heckeFourCoeff`, `posComp_heckeFour_zero/one`, `heckeFourForm`, `heckeFour`, `heckeFour_coeff`, `heckeFour_coeff_fundamental` |
-| `ShimuraHeckeFour.lean` | same | `heckeFourCoeff_fundamental_sq`, `sum_antidiagonal_two_mul`, `sum_antidiagonal_half`, `coeff_heckeT_two`, `liftCoeffPos_natCast`, `heckeT_two_shkLinPos`, `heckeT_two_shkLinPos_of_eigen`, `heckeFour_eq_smul_of_lift`, `kohnen_relation_of_eigen` |
+| `ShimuraHeckeFour.lean` | same | `heckeFourCoeff_fundamental_sq`, `coeff_heckeT_two`, `liftCoeffPos_natCast`, `heckeT_two_shkLinPos`, `heckeT_two_shkLinPos_of_eigen`, `heckeFour_eq_smul_of_lift`, `kohnen_relation_of_eigen` |
 | `KohnenZagierWeight24All.lean` | `TauTrack.ShimuraKohnen.Weight24` | `heckeFour_kohnenForm`, `heckeFour_kohnenForm_of_lift`, `kohnen_relation`, `shkLinPos_kohnenForm`, `kohnenZagier_weight24_fundamental`, `L_weight24_twist_central_value`, `L_weight24_twist_central_value_nonneg`, `L_weight24_twist_central_value_eq_zero_iff` |
 
 Exact arithmetic and a floating comparison of the formula at `D = 5, 8, 12, 13` for both
@@ -316,8 +317,11 @@ a floating check of the six values and of the `S`-law of the image:
 * Kohnen's `T(4)` on the plus space is reached in the vector-valued model: the image is written
   through `h₀`, `h₁` at six arguments, and its `S`-law follows from the `S`- and `T`-laws alone;
   no projection operator and no group `Γ₀(4)` enter.
-* The relation `T₂ Φ_D = Φ_D T(4)` is reached from the coefficient formula of the lift and three
-  bijections between factorisations of `2m`, `m` and `m/2`.
+* The relation `T₂ Φ_D = Φ_D T(4)` is reached from the coefficient formula of the lift and the
+  divisor-pair step `conv_heckeStep` of the corpus. On the odd-`λ` side the corpus has Kohnen's
+  `T(p²)` at every prime (`plusHecke`, `HeckePlus.lean`, through the Siegel Hecke operator and the
+  Maass lift) and `T(p) Φ = Φ T(p²)` for the `D = −4` lift (`heckeT_shkCusp`); §5 is the
+  even-`λ` counterpart at `p = 2`, for every fundamental `D > 0`.
 * Kohnen's relation at every `D`, hence the individual Kohnen–Zagier formula at every fundamental
   `D > 0` in dimension two, is reached from `T(4) g = a g`; that eigen-equation is reached either
   from two coefficients and the quadratic equation of `a`, or from `T₂ Φ₁ = Φ₁ T(4)` and the
@@ -347,7 +351,8 @@ a floating check of the six values and of the `S`-law of the image:
    characteristic polynomial of `T₂` on `S₂₈` (`x² + 8280x − 195250176`) and on `S₃₂`
    (`x² − 39960x − 2235350016`).
 3. **Weights `30`, `34`, `38`** (`λ = 15, 17, 19` odd, `D < 0`): the Jacobi-side model, where the
-   plus space has no module structure in Lean yet; `kohnenT` and `plusHecke` exist there.
+   plus space has no module structure in Lean yet; `plusHecke` (every prime) and `heckeT_shkCusp`
+   (the `D = −4` lift) exist there.
 4. **Odd primes.** `T(p²)` on `PosPlusCuspForm` by the same method: the image is a combination of
    `h_μ` at `(τ + j)/p²`, `p² τ` and a twist, and the arguments at `−1/τ` are modular images of
    those at `τ`; the general Weil-representation matrices replace the three used here.
