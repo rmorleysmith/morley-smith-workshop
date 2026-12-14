@@ -8850,3 +8850,16 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Tunnell (1983); Gross (1987); Waldspurger (1981); the factor `1/2` against Gross's formula is of the kind in Cai–Shu–Tian (2014) (recalled, not re-derived). The link made here: `petersson_trace_eq_central_L_product` has no coprimality hypothesis, and when `2 ∣ D` the Eisenstein factor is `32·Θ_K(32z)` with no Möbius term.
 - **Could parallel.** `f₆₄` over `ℚ(√−2n)` (the order `ℤ[√−m] + 4(1+i)𝒪_H` carries it with multiplicity 2).
 - **Open.** The two trace identities (the 2-part of the trace as for `D = −4`; the odd part by `localTraceSum`; the coefficients `m ≤ 8` as a genus sum); then the congruent-number criterion in these classes as in `TunnellCongruentNumber`.
+
+### 1.262 The Petersson norm of `f₃₂` and Tunnell's formula with its constant: `L(E_n, 1) = a(n)²·ϖ/(4√n)` for squarefree `n ≡ 3 (mod 8)`
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only; no named inputs), `TauTrack/CentralValue32/`:
+  - `ThetaTrace.lean`: **`qExpansion_traceMF_thetaKE1Prod_coeff`**: for a fundamental `D < 0` and `N = e·|D|` whose primes all divide `D`, with `[Γ₀(N) : Γ₀(N|D|)] = |D|`, the trace of `Θ_K·E₁^{(N, D)}` to level `N` is `N·Θ_K(z)·Θ_K(ez)` (coefficientwise).
+  - `PeterssonNorm.lean`: **`peterssonNorm_eta32`** `⟨f₃₂, f₃₂⟩ = ϖ²/(8π²)`.
+  - `TunnellConstant.lean`: **`tunnell_central_value_mod8_eq_3`** `L(f₃₂ ⊗ χ_{−n}, 1) = a(n)²·ϖ/(4√n)`; **`L_congruentCurve_one`**: the same for any continuation of the `L`-series of `E_n : y² = x³ − n²x`; the period forms (`Ω = 2ϖ`, `⟨f, f⟩ = Ω²/(32π²)`); `L_twist_eta32_div_L_eta32`; the values `L(E₃, 1) = ϖ/√3`, `L(E₁₁, 1) = ϖ/√11`, `L(E₁₉, 1) = ϖ/√19`.
+  - `TwistEight.lean`: **`L_twistChiD_neg_eight_eta32`** `L(f₃₂ ⊗ χ₋₈, 1) = ϖ/(2√2)`.
+  - Script: `scripts/numerics/petersson_norm_32.py` (exact tables; `mpmath` checks of the values).
+- **Statement.** Tunnell's formula for `n ≡ 3 (mod 8)` (1.250, 1.256) was an identity between `√n·L(f, 1)·L(f ⊗ χ_{−n}, 1)` and `⟨f, f⟩·a(n)²`; with `L(f, 1) = ϖ/4` and the norm it is the classical formula with Tunnell's constant `β = ϖ`. The norm comes from the corpus's own Rankin–Selberg theorem at `D = −4`: there `f ⊗ χ₋₄ = f`, the Eisenstein factor is `32·Θ(32z)`, the trace is `32·Θ(z)Θ(8z)`, and `32·Θ(z)Θ(8z) − 4f₃₂` is a `T₅`-eigenform of eigenvalue 6 (Sturm, nine coefficients), hence orthogonal to `f₃₂`.
+- **Classical link.** Tunnell (1983), by Shimura's correspondence and Waldspurger; the value of the norm is also `L(ψ², 2)/π²` (Rankin, Shimura) for the Hecke character `ψ` of `ℤ[i]`. The links made here: the proof of the formula is Gross's method on a definite quaternion order together with Rankin–Selberg, with no half-integral weight; and `petersson_trace_eq_central_L_product` applies at `D = −4` because it has no coprimality hypothesis, so the self-twist turns it into an equation for the norm.
+- **Could parallel.** The same self-twist at 27 (`D = −3`) and 36, 49 for the other CM newforms; the classes `n ≡ 1, 2 (mod 8)` (1.261), where `qExpansion_traceMF_thetaKE1Prod_coeff` gives the cases `n = 1`, `m = 1` of the named trace identities.
+- **Open.** The curve form at `D = −8` (`y² = x³ − 4x`); Tunnell's criterion as an equivalence with the rank under BSD is already 1.250.

@@ -26,6 +26,8 @@ Sheet: `docs/CS-UNRAMIFIED-AT-P.md` (statement, steps, and a table of the librar
 
 ## 3. Level 32: the Petersson norm, Tunnell's constant, the other classes
 
+**Update (14 Dec 2026, later).** The norm and the constant are theorems (STRUCTURES 1.262): `peterssonNorm_eta32`, `tunnell_central_value_mod8_eq_3`, `L_congruentCurve_one`, and `L_twistChiD_neg_eight_eta32` at `D = −8`. The Lean proof replaces the explicit Eisenstein decomposition below by one `T₅` eigen-identity.
+
 - **Finding.** `petersson_trace_eq_central_L_product` (`GrossZagier/RankinSelbergOne.lean`) has no coprimality hypothesis between `N` and `D`; coprimality enters only in the evaluation of the trace. At `N = 32`, `D = −4`: `f₃₂ ⊗ χ₋₄ = f₃₂`, the trace from `Γ₀(128)` has four cosets and equals `32·Θ_K(z)·Θ_K(8z)`, and in `M₂(Γ₀(32))`
 
   `32·Θ_K(z)·Θ_K(8z) = 4f₃₂ − E₂/24 + E₁₆/24 − E₃₂/12 + 2e₄ + 4·V₂e₄`
@@ -105,7 +107,7 @@ From the third scan. Line counts are estimates made by reading the code, not by 
 
 ## 8. Order
 
-1. In progress: §2 stage 1, §3 (norm), the two trace identities of the classes `n ≡ 1, 2`. Done: §5 (levels 17, 19, 43, 53, 61 and 37b1).
+1. In progress: §2 stage 1, the two trace identities of the classes `n ≡ 1, 2`. Done: §3 (norm and constant), §5 (levels 17, 19, 43, 53, 61 and 37b1).
 2. Small fills: §7.2 (`J⁽ⁿ⁾ ≠ 0`, `J⁽²⁾ = 0`), §7.3 (odd values of `L(Δ, s)`).
 3. Next large pieces, by value against cost: §2 stage 2 (BSD for 11a1 complete); §7.1 steps 1–3; §7.3 (1)–(2); §7.4 generic core.
 4. Promotion: §4.2 now; §4.3 batch by batch; §4.1 with its conversion script.
