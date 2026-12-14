@@ -160,6 +160,134 @@ theorem classOf_eq_classOf_iff (hN4 : N % 4 = 1 ∨ N % 4 = 2) (hD : D = -(4 * N
     rw [← hφ] at h'
     rw [classOf_eq hN4 hD hfund ha hc h', e₀]
 
+/-! ## The fibres of `a ↦ [a : c]` -/
+
+/-- The units of `𝒪` commuting with `φ_a` are `±1`. -/
+theorem units_commute_phiV (hN1 : 1 < N) (hD : D = -(4 * N : ℤ))
+    (hfund : Int.IsFundamentalDiscr D) {a : ℤ × ℤ × ℤ} (ha : a ∈ vec3 N) (u : B2ˣ)
+    (hu : u ∈ hurwitz.toSubmonoid.units)
+    (hcomm : ∀ x : 𝕂, (u : B2) * phiV hD ha x = phiV hD ha x * u) :
+    (u : B2) = 1 ∨ (u : B2) = -1 := by
+  have hD0 : D < 0 := by omega
+  have hφ := isOptimal_phiV hD hfund ha
+  obtain ⟨y, hy⟩ := centraliser_quadratic hD0 (phiV hD ha) u hcomm
+  rw [Submonoid.mem_units_iff] at hu
+  have hy0 : y ≠ 0 := by
+    rintro rfl
+    rw [map_zero] at hy
+    exact u.ne_zero hy.symm
+  have hyi : phiV hD ha y⁻¹ = ↑u⁻¹ := by
+    have h1 : (u : B2) * phiV hD ha y⁻¹ = 1 := by
+      rw [← hy, ← map_mul, mul_inv_cancel₀ hy0, map_one]
+    calc phiV hD ha y⁻¹ = ↑u⁻¹ * ((u : B2) * phiV hD ha y⁻¹) := by
+          rw [← mul_assoc, Units.inv_mul, one_mul]
+      _ = ↑u⁻¹ := by rw [h1, mul_one]
+  obtain ⟨r, hr⟩ := (FractionalIdeal.mem_one_iff _).mp ((hφ y).mp (hy ▸ hu.1))
+  obtain ⟨r', hr'⟩ := (FractionalIdeal.mem_one_iff _).mp ((hφ y⁻¹).mp (hyi ▸ hu.2))
+  have hrr : r * r' = 1 := by
+    apply IsFractionRing.injective (𝓞 𝕂) 𝕂
+    rw [map_mul, hr, hr', mul_inv_cancel₀ hy0, map_one]
+  have hval : ∀ v : (𝓞 𝕂)ˣ, (v : 𝓞 𝕂) = r → v = 1 ∨ v = -1 → y = 1 ∨ y = -1 := by
+    rintro v hv (rfl | rfl)
+    · left; rw [← hr, ← hv]; simp
+    · right; rw [← hr, ← hv]; simp
+  rcases hval ⟨r, r', hrr, by rw [mul_comm]; exact hrr⟩ rfl
+      (units_eq_one_or_neg_one (by omega) hfund _) with h | h
+  · left; rw [← hy, h, map_one]
+  · right; rw [← hy, h, map_neg, map_one]
+
+/-- The embedding `φ_a` as an element of `Emb`. -/
+noncomputable def embV (hD : D = -(4 * N : ℤ)) (hfund : Int.IsFundamentalDiscr D)
+    {a : ℤ × ℤ × ℤ} (ha : a ∈ vec3 N) : Emb (𝓞 𝕂) 𝕂 hurwitz :=
+  ⟨phiV hD ha, isOptimal_phiV hD hfund ha⟩
+
+theorem neg_one_mem_units : (-1 : B2ˣ) ∈ hurwitz.toSubmonoid.units := by
+  rw [Submonoid.mem_units_iff]
+  simp only [Units.val_neg, Units.val_one, inv_neg, inv_one]
+  exact ⟨hurwitz.neg_mem hurwitz.one_mem, hurwitz.neg_mem hurwitz.one_mem⟩
+
+/-- **The stabiliser of `φ_a` in `𝒪ˣ` is `±1`.** -/
+theorem card_stabilizer_embV (hN1 : 1 < N) (hD : D = -(4 * N : ℤ))
+    (hfund : Int.IsFundamentalDiscr D) {a : ℤ × ℤ × ℤ} (ha : a ∈ vec3 N) :
+    Nat.card (MulAction.stabilizer hurwitz.toSubmonoid.units (embV hD hfund ha)) = 2 := by
+  let sm : MulAction.stabilizer hurwitz.toSubmonoid.units (embV hD hfund ha) :=
+    ⟨⟨-1, neg_one_mem_units⟩, (mem_stabilizer_iff_commute _ _).mpr fun x ↦ by simp⟩
+  rw [Nat.card_eq_two_iff]
+  refine ⟨1, sm, ?_, ?_⟩
+  · intro h
+    have h1 := congrArg (fun s : MulAction.stabilizer hurwitz.toSubmonoid.units
+      (embV hD hfund ha) ↦ ((((s : hurwitz.toSubmonoid.units) : B2ˣ) : B2)).re) h
+    simp [sm] at h1
+    norm_num at h1
+  · ext ⟨⟨u, hu⟩, hs⟩
+    simp only [Set.mem_insert_iff, Set.mem_singleton_iff, Set.mem_univ, iff_true]
+    rcases units_commute_phiV hN1 hD hfund ha u hu
+      ((mem_stabilizer_iff_commute (embV hD hfund ha) ⟨u, hu⟩).mp hs) with h | h
+    · left
+      exact Subtype.ext (Subtype.ext (Units.ext h))
+    · right
+      exact Subtype.ext (Subtype.ext (Units.ext (by simpa [sm] using h)))
+
+/-- **The `𝒪ˣ`-orbit of `φ_a` has `12` elements.** -/
+theorem card_orbit_embV (hN1 : 1 < N) (hD : D = -(4 * N : ℤ))
+    (hfund : Int.IsFundamentalDiscr D) {a : ℤ × ℤ × ℤ} (ha : a ∈ vec3 N) :
+    Nat.card (MulAction.orbit hurwitz.toSubmonoid.units (embV hD hfund ha)) = 12 := by
+  have h := Nat.card_congr (MulAction.orbitProdStabilizerEquivGroup hurwitz.toSubmonoid.units
+    (embV hD hfund ha))
+  rw [Nat.card_prod, card_stabilizer_embV hN1 hD hfund ha] at h
+  have h24 : Nat.card hurwitz.toSubmonoid.units = 24 := TauTrack.S73.HurwitzCount.card_units
+  omega
+
+/-- **The fibre of `a ↦ [a : c]` through `a₀` is the `𝒪ˣ`-orbit of `φ_{a₀}`.** -/
+noncomputable def fiberEquivOrbit (hN1 : 1 < N) (hN4 : N % 4 = 1 ∨ N % 4 = 2)
+    (hD : D = -(4 * N : ℤ)) (hfund : Int.IsFundamentalDiscr D) {a₀ c : ℤ × ℤ × ℤ}
+    (ha₀ : a₀ ∈ vec3 N) (hc : c ∈ vec3 N) :
+    {a : ℤ × ℤ × ℤ // a ∈ vec3 N ∧ classOf hN4 hD hfund a c = classOf hN4 hD hfund a₀ c} ≃
+      MulAction.orbit hurwitz.toSubmonoid.units (embV hD hfund ha₀) := by
+  refine Equiv.ofBijective (fun a ↦ ⟨embV hD hfund a.2.1, ?_⟩) ⟨?_, ?_⟩
+  · obtain ⟨u, hu, h⟩ := (classOf_eq_classOf_iff hN4 hD hfund a.2.1 ha₀ hc).mp a.2.2
+    exact MulAction.mem_orbit_iff.mpr ⟨⟨u, hu⟩, Subtype.ext (by rw [smul_val]; exact h.symm)⟩
+  · rintro ⟨a, ha, _⟩ ⟨a', ha', _⟩ h
+    have h1 := congrArg (fun e : MulAction.orbit hurwitz.toSubmonoid.units
+      (embV hD hfund ha₀) ↦ (e : Emb (𝓞 𝕂) 𝕂 hurwitz).1 ⟨0, 1 / 2⟩) h
+    simp only [embV, phiV_half] at h1
+    exact Subtype.ext (pureQ_injective h1)
+  · rintro ⟨ψ, hψ⟩
+    obtain ⟨⟨u, hu⟩, hgu⟩ := MulAction.mem_orbit_iff.mp hψ
+    obtain ⟨a, ha, hψa⟩ := exists_vec3_of_isOptimal (by omega) hD hfund ψ.2
+    refine ⟨⟨a, ha, (classOf_eq_classOf_iff hN4 hD hfund ha ha₀ hc).mpr ⟨u, hu, ?_⟩⟩, ?_⟩
+    · rw [← hψa, ← hgu, smul_val]
+      rfl
+    · exact Subtype.ext (Subtype.ext hψa.symm)
+
+open Classical in
+/-- **Every class is `[a : c]` for exactly `12` vectors `a`.** -/
+theorem card_fiber_classOf (hN1 : 1 < N) (hN4 : N % 4 = 1 ∨ N % 4 = 2)
+    (hD : D = -(4 * N : ℤ)) (hfund : Int.IsFundamentalDiscr D) {c : ℤ × ℤ × ℤ}
+    (hc : c ∈ vec3 N) (X : ClassGroup (𝓞 𝕂)) :
+    ((vec3 N).filter (fun a ↦ classOf hN4 hD hfund a c = X)).card = 12 := by
+  classical
+  obtain ⟨𝔦, rfl⟩ := ClassGroup.mk0_surjective X
+  obtain ⟨ψ, hψ, hψopt⟩ := Acts.exists (principalImages_of_classNumberOne classNumberOne)
+    (isOptimal_phiV hD hfund hc) (FractionalIdeal.mk0 𝕂 𝔦)
+  obtain ⟨a₀, ha₀, rfl⟩ := exists_vec3_of_isOptimal (by omega) hD hfund hψopt
+  have e₀ : classOf hN4 hD hfund a₀ c = ClassGroup.mk0 𝔦 := classOf_eq hN4 hD hfund ha₀ hc hψ
+  rw [← e₀, ← card_orbit_embV hN1 hD hfund ha₀,
+    ← Nat.card_congr (fiberEquivOrbit hN1 hN4 hD hfund ha₀ hc), ← Nat.card_eq_finsetCard]
+  exact Nat.card_congr (Equiv.subtypeEquivRight fun a ↦ by simp [Finset.mem_filter])
+
+/-- **`Σ_{a ∈ E(N)} f([a : c]) = 12·Σ_X f(X)`.** -/
+theorem sum_classOf {M : Type*} [AddCommMonoid M] (hN1 : 1 < N) (hN4 : N % 4 = 1 ∨ N % 4 = 2)
+    (hD : D = -(4 * N : ℤ)) (hfund : Int.IsFundamentalDiscr D) {c : ℤ × ℤ × ℤ}
+    (hc : c ∈ vec3 N) (f : ClassGroup (𝓞 𝕂) → M) :
+    ∑ a ∈ vec3 N, f (classOf hN4 hD hfund a c) = 12 • ∑ X, f X := by
+  classical
+  rw [← Finset.sum_fiberwise_of_maps_to (g := fun a ↦ classOf hN4 hD hfund a c)
+    (t := Finset.univ) (fun _ _ ↦ Finset.mem_univ _), Finset.smul_sum]
+  refine Finset.sum_congr rfl fun X _ ↦ ?_
+  rw [Finset.sum_congr rfl fun a ha ↦ by rw [(Finset.mem_filter.mp ha).2], Finset.sum_const,
+    card_fiber_classOf hN1 hN4 hD hfund hc X]
+
 end Field
 
 end TauTrack.GrossZagier.TunnellClasses
