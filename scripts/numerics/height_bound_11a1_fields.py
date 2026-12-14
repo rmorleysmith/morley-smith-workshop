@@ -2,8 +2,8 @@
 Q(sqrt(-19)) and Q(sqrt(-43)).
 
 Witness for tau-track/TauTrack/Index11/{MinusPartFields, HeightBoundFields, IntegralPointsNeg19,
-IntegralPointsNeg43*, AllPrimesFields}.lean. Exact integer/rational arithmetic; every claim is
-asserted.
+IntegralPointsNeg43, IntegralPointsNeg172, AllPrimesNeg19, AllPrimesNeg43}.lean. Exact
+integer/rational arithmetic; every claim is asserted.
 
 Models, for D = -19, -43 (D = 1 mod 4):
   W_D  : V^2 = U^3 - 4D U^2 - 160 D^2 U - 1264 D^3            (tau-track `twistModel D`),
@@ -24,6 +24,8 @@ Models, for D = -19, -43 (D = 1 mod 4):
 4. Sieve (the twenty moduli of Index11/IntegralPoints.lean): the integers A in the stated range
    at which the cubic of the model is a square modulo all moduli, each a true square:
      W_-19 on [lo, 4 B_19]:  {-171};   W_-43 on [lo, B_43]: none;   W_-172 on [lo, B_43]: {-2967}.
+   (The Lean files sieve the odd integers only for W_-43 and W_-172; the even residues of the
+   x-coordinate on W_-172 are excluded 2-adically, see AllPrimesNeg43.lean.)
 Run: ~/Math/.venv/bin/python height_bound_11a1_fields.py
 """
 from fractions import Fraction as Fr

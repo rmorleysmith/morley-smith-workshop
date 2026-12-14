@@ -8,7 +8,7 @@ import TauTrack.Index11.IntegralPoints
   `X = −171`.
 
 The sieve of `IntegralPoints.lean`, in blocks of `20000` integers; below `-330` the cubic is
-negative. The bound `466712 = 4 · 116678` is that of `AllPrimesFields.lean`; the list was found by
+negative. The bound `466712 = 4 · 116678` is that of `AllPrimesNeg19.lean`; the list was found by
 `scripts/numerics/height_bound_11a1_fields.py`.
 -/
 
