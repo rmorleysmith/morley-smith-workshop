@@ -1,6 +1,6 @@
 # The Heegner bridge: Heegner points on X₀(N) without the level
 
-Lean folder: `tau-track/TauTrack/HeegnerBridge/` (twelve files, branch `deep/heegner-bridge`). Date of all searches recorded below: 14 December 2026.
+Lean folder: `tau-track/TauTrack/HeegnerBridge/` (thirteen files, branch `deep/heegner-bridge`). Date of all searches recorded below: 14 December 2026.
 
 The target is `TauTrack.Kolyvagin.RingClassHeegnerPoints` (`Kolyvagin/Main.lean`), the system of
 Heegner points over the ring class tower with conditions (S1)–(S5), which
@@ -62,7 +62,8 @@ functions (j(τ), j(Nτ)) and the modular polynomials at singular moduli.
 | `τ₀`, `τ₀_not_mem`, `σ'`, `t`, `isOfFinAddOrder_t`, `conj_y` (S4) | `complexConj`, `conjSigma`, `conjTorsion`, `conj_systemPoint` (§12), from the Fricke relation `ModularBridge.FrickeRelation` |
 
 Also open: an instance of `ModularBridge` at a concrete level (task T005 for 19 and 17), with its
-Fricke relation, and the degenerate conductors, f with [𝔫] = [𝔫'] in Pic(O_f).
+Fricke relation, and the degenerate conductors, f with [𝔫] = [𝔫'] in Pic(O_f); these satisfy
+f²|D| ≤ 4N² (`cls_ne_cls'_of_lt`, §12), so there are finitely many.
 
 ## 1. The idea
 
@@ -610,6 +611,31 @@ with real q-expansion) and `Siegel/FundamentalDomain.lean` (Siegel space); no st
 functions of a class with Laurent expansions. `grep -rn "conjGal_apply"`: private
 `conjGal_apply_eq` in `Kolyvagin/RingClassDihedral.lean` only. `grep -rn "conjPoint"`:
 `Kolyvagin/DescentConj.lean` (definition), the private level-11 compatibility lemma.
+
+### Non-degeneracy of large conductors (`NonDegenerate.lean`)
+
+```lean
+theorem abs_discr_le_four_mul_im_sq (hK : finrank ℚ K = 2) (ι : K →+* ℂ) {y : 𝓞 K}
+    (hy : y ∉ Set.range ((↑) : ℤ → 𝓞 K)) : |(discr K : ℝ)| ≤ 4 * (ι (y : K)).im ^ 2
+theorem cls_ne_cls'_of_lt (hmul : H.𝔫 * H.𝔫' = Ideal.span {(N : 𝓞 K)}) (hne : H.𝔫 ≠ H.𝔫')
+    (hNf : ¬ N ∣ f) (hlt : 4 * (N : ℤ) ^ 2 < (f : ℤ) ^ 2 * |discr K|) :
+    H.cls hK f hNf ≠ H.cls' hK f hNf
+```
+
+(K imaginary quadratic, Galois over ℚ.) The bound: the discriminant of the pair (1, y) is
+Tr(1)Tr(y²) − Tr(y)² = −4 (Im ι y)², using Tr x = x + σx = 2 Re ι x for the complex conjugation
+automorphism σ (`exists_conjAut`); it is also det(P)²·D for the integer matrix P expressing (1, y)
+in an integral basis (Mathlib `Algebra.discr_of_matrix_mulVec`), and det P ≠ 0 because Im ι y ≠ 0
+(`mem_range_intCast_of_im_eq_zero`). The lemma: [𝔫] = [𝔫'] and [𝔫][𝔫'] = 1 give 𝔫² = (α) with
+α = a + fβ ∈ O_f (TauCeti `picClass_eq_one_iff`, `mem_toRingOfIntegers_intAddMulOrder`) and
+|N(α)| = N². If β ∈ ℤ then α = ±N and 𝔫² = 𝔫𝔫', so 𝔫 = 𝔫'; otherwise
+N² = |ια|² ≥ f²(Im ιβ)² ≥ f²|D|/4. The hypothesis 𝔫 ≠ 𝔫' is necessary: for N ramified in K the
+two classes coincide for every f. At f = 1 the lemma gives `hnd1` whenever |D| > 4N².
+
+Searches: `grep -rn "discr" | grep -i "im\b\|\.im"` over `TauTrack` and TauCeti NumberTheory;
+TauCeti `Quadratic/EmbeddingBound.lean` has bounds for the `QuadraticAlgebra` model only,
+`Quadratic/ChowlaSelberg.lean` the covolume `N(I)√|d_K| = 2|c|² Im τ` of an ideal lattice; no
+bound on Im ι y for integers of an abstract imaginary quadratic field was found.
 
 ## 13. Background
 
