@@ -18,7 +18,7 @@ Written 14 December 2026, after part 1 (`docs/DEEP-RUN-2026-12-14.md`, workshop 
 
 Sheet: `docs/CS-UNRAMIFIED-AT-P.md` (statement, steps, and a table of the library declarations for each step).
 
-**Update (14 Dec 2026, later).** Stage 1 is done (STRUCTURES 1.264, 2 085 lines): `Ш(11a1/ℚ)[p] = 0` for every prime `p ≠ 11`, and `birchSwinnertonDyer_curve11a2_of_sha_eleven`. The fields `ℚ(√−19)`, `ℚ(√−43)` are done as well (1.265). Stage 2 is done too (1.266, 758 lines): `birchSwinnertonDyer_curve11a2` with no hypotheses. Remaining: `Ш = 0` as a group (torsion of `H¹`), in progress.
+**Update (14 Dec 2026, later).** Stage 1 is done (STRUCTURES 1.264, 2 085 lines): `Ш(11a1/ℚ)[p] = 0` for every prime `p ≠ 11`, and `birchSwinnertonDyer_curve11a2_of_sha_eleven`. The fields `ℚ(√−19)`, `ℚ(√−43)` are done as well (1.265). Stage 2 is done too (1.266, 758 lines): `birchSwinnertonDyer_curve11a2` with no hypotheses. `Ш = 0` as a group and the leading-coefficient clause with no finiteness hypothesis followed (1.267). §2 is complete.
 
 - **Finding.** `kolyvagin_selmer_eq_span` uses "`p` inert in `K`" only for the local condition of the Kolyvagin classes at `w ∣ p`. It can be replaced by (U): `H¹(Gal(L_n/L), E(L_n)) = 0` for `L_n/L` unramified and `E` of good reduction. TauCeti has Lang's theorem for elliptic curves (`Hom.pointMap_surjective` on `1 − π`), Hensel surjectivity of reduction, the filtration of the kernel of reduction, and the vanishing of Tate cohomology of a cyclic group on a complete filtered module with trivial graded pieces. Nothing in any library searched has Mazur's control theorem or Kato's Euler system; the route needs neither.
 - **Stage 1.** (U); the lemma `pointRes_classQ_eq_zero_of_unramified_good`; the chain without (h1). Result: `Ш(11a1/ℚ)[p] = 0` for every `p ≠ 11` from the one field `ℚ(√−7)` (and `ℚ(√−2)` at `p = 7`). Estimate 900–1500 lines. Risk: passing between `v.adicCompletion K`, the local-field classes with `SeparableClosure`, and finite unramified layers.
@@ -90,6 +90,8 @@ From the third scan. Line counts are estimates made by reading the code, not by 
 
 **Update (14 Dec 2026, later).** Done (STRUCTURES 1.263): `J⁽ⁿ⁾ ≠ 0` for every `n ≥ 4`; `J⁽²⁾ = 0` with no hypothesis, by a power-sum identity valid in every degree (`four_pow_mul_schottkyForm`), with no enumeration of codewords. `J⁽³⁾ = 0` still needs `NoCuspForms (Deg 2) 8`; its exact polynomial expression in second-order theta constants is now a theorem, which is the starting point for the route by Riemann's relation below.
 
+**Update (after that).** `J⁽³⁾ = 0` is a theorem with no hypothesis (STRUCTURES 1.268, `docs/SCHOTTKY-GENUS-THREE.md`), by the addition formula, Riemann's three-term relation in degree 3 and a polynomial identity; `J⁽⁴⁾` is a non-zero cusp form unconditionally. What stays open in this section is genus `≥ 5`.
+
 - **Exists.** `ΦJ⁽ⁿ⁺¹⁾ = J⁽ⁿ⁾`, `J⁽¹⁾ = 0`, `J⁽⁴⁾ ≠ 0`, `χ₁₀` cuspidal. `J⁽²⁾ = 0` and `J⁽³⁾ = 0` are conditional on `S₈(Γ₂) = S₈(Γ₃) = 0` (Igusa), so "`J⁽⁴⁾` is a cusp form" is conditional.
 - **Small fills.** `J⁽ⁿ⁾ ≠ 0` for every `n ≥ 4` from `phi_schottky` (about 30 lines).
 - **`J⁽²⁾ = 0` without Igusa.** The genus-2 theta series of a Construction A lattice is the joint weight enumerator of its code (`Hub/CodeTheta.lean`, `tsum_code_factor`); the joint enumerators of `e₈ ⊕ e₈` and `d₁₆⁺` agree (checked by script). A kernel check over the pairs of codewords, 500–900 lines.
@@ -114,7 +116,7 @@ From the third scan. Line counts are estimates made by reading the code, not by 
 
 ## 8. Order
 
-1. In progress: `Ш(11a1) = 0` as a group, `J⁽³⁾ = 0`, the odd-part trace and coefficient count of the classes `n ≡ 1, 2`. Done: §2 (BSD for 11a1), §3 (norm and constant), §5 (levels 17, 19, 43, 53, 61 and 37b1).
+1. In progress: the odd-part trace and coefficient count for the classes `n ≡ 1, 2 (mod 8)` of the classes `n ≡ 1, 2`. Done: §2 (BSD for 11a1, `Ш = 0`), §7.2 (`J⁽³⁾ = 0`), §3 (norm and constant), §5 (levels 17, 19, 43, 53, 61 and 37b1).
 2. Small fills, done: §7.2 (`J⁽ⁿ⁾ ≠ 0`, `J⁽²⁾ = 0`), §7.3 (odd values of `L(Δ, s)`).
 3. Next large pieces, by value against cost: §2 stage 2 (BSD for 11a1 complete); §7.1 steps 1–3; §7.3 (1)–(2); §7.4 generic core.
 4. Promotion: §4.2 now; §4.3 batch by batch; §4.1 with its conversion script.

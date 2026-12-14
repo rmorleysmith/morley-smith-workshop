@@ -10989,7 +10989,11 @@ Entries of `STRUCTURES.md`: 1.257–1.265. Account: `DEEP-RUN-2026-12-14.md`; pl
    cocycle has `11·c` a coboundary; Bézout gives `c` a coboundary.
 9. **BSD.** `Ш[p] = 0` for every prime, rank 0 and `L(E, 1) = Ω/5` give Tau Ceti's `BirchSwinnertonDyer` for 11a1.
 
-Done in Lean: 1–9 (1.264, 1.266). Open: `Ш = 0` as a group (torsion of `H¹`).
+10. **`Ш = 0`.** A continuous cocycle into a discrete module vanishes on an open subgroup `U`; then
+    `[G : U]·c = d⁰(−Σ_{G/U} c)`. So `H¹` is torsion, a torsion group with no `p`-torsion for any `p` is trivial,
+    and the leading-coefficient clause needs no finiteness hypothesis: `L(E, 1) = Ω/5`.
+
+Done in Lean: 1–10 (1.264, 1.266, 1.267).
 
 ### Tunnell's formula with its constant, `n ≡ 3 (mod 8)` (1.262)
 
@@ -11049,4 +11053,13 @@ Done in Lean: 1–5 at 17, 19, 37 (both curves), 43, 53, 61, 389.
    right side is zero as a polynomial in four variables.
 5. **Degrees `≥ 4`.** `ΦJ⁽ⁿ⁺¹⁾ = J⁽ⁿ⁾` and `J⁽⁴⁾ ≠ 0` give `J⁽ⁿ⁾ ≠ 0`.
 
-Done in Lean: 1–5. Open: degree 3, where the polynomial of 4 is non-zero and vanishes on the theta constants.
+6. **Degree 3: squares.** `θ[a; b]² = Q_{a,b}(X)` by `(m, m′) ↦ (m + m′ + a, m − m′)`.
+7. **Degree 3: three terms.** `r₁ = r₂ + r₃` for three products of four thetanulls: on the fourfold lattice sum,
+   two row permutations kill the terms of odd column sums, and a Hadamard substitution maps the odd coset to
+   the even one (`(HM)ᵀ(HM) = 4MᵀM`).
+8. **Degree 3: the polynomial.** `(ΣQ⁴)² − 8ΣQ⁸ = −336·Π(r₁ ± r₂ ± r₃)`, written through the squares
+   `A, B, C = r_i²`. The 36 non-zero `Q` are nine Hadamard quadruples; in the variables `a_i, b_i, ω` with
+   `ω² = Π(a_i² − b_i²)` the identity is short.
+9. **Degree 4.** `ΦJ⁽⁴⁾ = J⁽³⁾ = 0` and `J⁽⁴⁾ ≠ 0`: a non-zero cusp form of weight 8.
+
+Done in Lean: 1–9 (1.263, 1.268).
