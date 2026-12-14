@@ -45,6 +45,7 @@ def lowerUnip {R : Type*} [CommRing R] (c : R) : SL(2, R) :=
 @[simp] theorem lowerUnip_apply_one_one {R : Type*} [CommRing R] (c : R) :
     lowerUnip c 1 1 = 1 := rfl
 
+/-- `[1, 0; c, 1]·[1, 0; d, 1] = [1, 0; c + d, 1]`. -/
 theorem lowerUnip_mul {R : Type*} [CommRing R] (c d : R) :
     lowerUnip c * lowerUnip d = lowerUnip (c + d) := by
   apply Subtype.ext
@@ -52,6 +53,7 @@ theorem lowerUnip_mul {R : Type*} [CommRing R] (c d : R) :
   rw [Matrix.mul_fin_two]
   simp [add_comm]
 
+/-- `[1, 0; c, 1]⁻¹ = [1, 0; −c, 1]`. -/
 theorem lowerUnip_inv {R : Type*} [CommRing R] (c : R) :
     (lowerUnip c)⁻¹ = lowerUnip (-c) := by
   rw [inv_eq_iff_mul_eq_one, lowerUnip_mul, add_neg_cancel]
@@ -59,6 +61,7 @@ theorem lowerUnip_inv {R : Type*} [CommRing R] (c : R) :
   change (!![1, 0; 0, 1] : Matrix (Fin 2) (Fin 2) R) = 1
   exact Matrix.one_fin_two.symm
 
+/-- `[1, 0; c, 1] ∈ Γ₀(M)` exactly when `M ∣ c`. -/
 theorem lowerUnip_mem_Gamma0_iff (M : ℕ) (c : ℤ) :
     lowerUnip c ∈ Gamma0 M ↔ (M : ℤ) ∣ c := by
   rw [Gamma0_mem, lowerUnip_apply_one_zero, ZMod.intCast_zmod_eq_zero_iff_dvd]
@@ -122,6 +125,8 @@ theorem traceMF_apply_of_relIndex {N q : ℕ} [NeZero N] [NeZero q] {k : ℤ}
 
 /-! ### The sum of `Θ_K ∣ [1, 0; c, 1]` over `c mod |D|` -/
 
+/-- The local factors `localF` at `[1, 0; c, 1]`, summed over `c mod q`, give the Gauss sum
+`Σ_l χ(l)·e(k l / q)`. -/
 theorem sum_localF_lowerUnip {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q) (r k : ℕ) :
     ∑ c : ZMod q, localF q χ (lowerUnip c) r k =
       ∑ l : ZMod q, χ l * ZMod.stdAddChar ((k : ZMod q) * l) := by
@@ -152,6 +157,7 @@ theorem sum_localF_lowerUnip {q : ℕ} [NeZero q] (χ : DirichletCharacter ℂ q
   · simp [MulChar.map_nonunit χ hl]
 
 
+/-- A ring homomorphism `f` sends `[1, 0; c, 1]` to `[1, 0; f c, 1]`. -/
 theorem map_lowerUnip {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S) (c : R) :
     Matrix.SpecialLinearGroup.map f (lowerUnip c) = lowerUnip (f c) := by
   apply Subtype.ext
@@ -164,6 +170,7 @@ section ThetaLocal
 variable {D : ℤ} [NeZero D.natAbs]
 
 omit [NeZero D.natAbs] in
+/-- `χ_D` is quadratic: `χ_D⁻¹ = χ_D`. -/
 theorem chiD_inv_eq_self (hD : Int.IsFundamentalDiscr D) : (chiD hD)⁻¹ = chiD hD := by
   ext x
   simp only [MulChar.inv_apply]
@@ -176,6 +183,7 @@ theorem chiD_inv_eq_self (hD : Int.IsFundamentalDiscr D) : (chiD hD)⁻¹ = chiD
   · simp [h1]
   · simp [hm1]
 
+/-- `χ_D ≠ 1` for a negative fundamental discriminant `D` (`χ_D(−1) = −1`). -/
 theorem chiD_ne_one (hD_neg : D < 0) (hD : Int.IsFundamentalDiscr D) : chiD hD ≠ 1 := by
   intro h
   have hodd := chiD_odd_of_neg hD_neg hD
@@ -215,6 +223,7 @@ theorem sum_thetaKCoeff_lowerUnip (hD_neg : D < 0) (hD : Int.IsFundamentalDiscr 
       mul_one]
     exact Nat.sum_div_divisors n fun d ↦ chiD hD (d : ZMod D.natAbs)
 
+/-- `Σ_{c mod |D|} Θ_K ∣ [1, 0; c, 1] (w) = Θ_K(w/|D|)`, as a `q`-series in `e(w/|D|)`. -/
 theorem hasSum_sum_thetaK_slash_lowerUnip (hD_neg : D < 0) (hD : Int.IsFundamentalDiscr D)
     (w : ℍ) :
     HasSum
@@ -240,6 +249,7 @@ section Trace
 
 variable {D : ℤ} [NeZero D.natAbs]
 
+/-- When every prime of `N` divides `D`, `Θ_K · E₁^{(N, D)} = N·Θ_K(z)·Θ_K(N z)`. -/
 theorem thetaKE1Prod_apply_of_radical {N : ℕ} [NeZero N] (hD : Int.IsFundamentalDiscr D)
     (hrad : ∀ p : ℕ, p.Prime → p ∣ N → p ∣ D.natAbs) (z : ℍ) :
     thetaKE1Prod N hD z = (N : ℂ) * (thetaK hD z * thetaK hD (TauCeti.scaleGL N • z)) := by
@@ -260,6 +270,8 @@ theorem thetaKE1Prod_apply_of_radical {N : ℕ} [NeZero N] (hD : Int.IsFundament
     simp
   · simp
 
+/-- The trace `Γ₀(N|D|) → Γ₀(N)` of `Θ_K(z)·Θ_K(N z)` is
+`Θ_K(z) · Σ_{c mod |D|} (Θ_K ∣ [1, 0; c, 1])(N z)`. -/
 theorem traceMF_thetaKProd_apply {N : ℕ} [NeZero N] (hD : Int.IsFundamentalDiscr D)
     (hDN : D.natAbs ∣ N)
     (hrel : (Gamma0 (N * D.natAbs)).relIndex (Gamma0 N) = D.natAbs) (z : ℍ) :
@@ -316,6 +328,7 @@ theorem traceMF_thetaKE1Prod_apply {N : ℕ} [NeZero N] (hD : Int.IsFundamentalD
   rw [hcoe, ModularForm.SL_smul_slash]
   rfl
 
+/-- The Fourier coefficients of `Θ_K` grow at most linearly. -/
 theorem norm_thetaK_coeff_le (hD_neg : D < 0) (hD : Int.IsFundamentalDiscr D) (n : ℕ) :
     ‖(qExpansion 1 (thetaK hD)).coeff n‖ ≤ ‖(qExpansion 1 (thetaK hD)).coeff 0‖ + n := by
   rcases eq_or_ne n 0 with rfl | hn
@@ -328,6 +341,7 @@ theorem norm_thetaK_coeff_le (hD_neg : D < 0) (hD : Int.IsFundamentalDiscr D) (n
     _ ≤ (n : ℝ) := by exact_mod_cast Nat.card_divisors_le_self n
     _ ≤ _ := le_add_of_nonneg_left (norm_nonneg _)
 
+/-- The `q`-series of `Θ_K` converges absolutely for `‖q‖ < 1`. -/
 theorem summable_norm_thetaK_coeff_mul_pow (hD_neg : D < 0) (hD : Int.IsFundamentalDiscr D)
     {q : ℂ} (hq : ‖q‖ < 1) :
     Summable fun n : ℕ ↦ ‖(qExpansion 1 (thetaK hD)).coeff n * q ^ n‖ := by
@@ -342,6 +356,7 @@ theorem summable_norm_thetaK_coeff_mul_pow (hD_neg : D < 0) (hD : Int.IsFundamen
   rw [norm_mul, norm_pow]
   exact mul_le_mul_of_nonneg_right (norm_thetaK_coeff_le hD_neg hD n) (pow_nonneg (norm_nonneg _) n)
 
+/-- The product of two absolutely convergent series, with terms collected along `n + e·j = k`. -/
 theorem hasSum_mul_scale (e : ℕ) [NeZero e] (a b : ℕ → ℂ)
     (ha : Summable fun n ↦ ‖a n‖) (hb : Summable fun n ↦ ‖b n‖)
     {L₁ L₂ : ℂ} (h₁ : HasSum a L₁) (h₂ : HasSum b L₂) :
@@ -379,6 +394,8 @@ theorem hasSum_mul_scale (e : ℕ) [NeZero e] (a b : ℕ → ℂ)
     exact hasSum_fintype _
   exact hprod_sigma.sigma hinner
 
+/-- `(Σ a_n qⁿ)·(Σ b_n q^{e n}) = Σ_k (Σ_j a_{k − e j} b_j) q^k` for absolutely convergent
+series. -/
 theorem hasSum_mul_scale_pow (e : ℕ) [NeZero e] (a b : ℕ → ℂ) (q : ℂ)
     (ha : Summable fun n ↦ ‖a n * q ^ n‖) (hb : Summable fun n ↦ ‖b n * q ^ (e * n)‖)
     {L₁ L₂ : ℂ} (h₁ : HasSum (fun n ↦ a n * q ^ n) L₁)
@@ -396,6 +413,7 @@ theorem hasSum_mul_scale_pow (e : ℕ) [NeZero e] (a b : ℕ → ℂ) (q : ℂ)
     rw [← pow_add, Nat.sub_add_cancel hle]
   linear_combination (-(a (k - e * j) * b j)) * hpow
 
+/-- For `N = e·|D|`: `e(N z / |D|) = e(z)^e`. -/
 theorem qParam_scaleGL_eq_pow {N e : ℕ} [NeZero N] (hNe : N = e * D.natAbs) (z : ℍ) :
     Function.Periodic.qParam (D.natAbs : ℝ) ((TauCeti.scaleGL N • z : ℍ) : ℂ) =
       Function.Periodic.qParam 1 (z : ℂ) ^ e := by
@@ -407,6 +425,7 @@ theorem qParam_scaleGL_eq_pow {N e : ℕ} [NeZero N] (hNe : N = e * D.natAbs) (z
   push_cast
   field_simp
 
+/-- `‖e(z)‖ < 1` on the upper half-plane. -/
 theorem qParam_one_norm_lt_one (z : ℍ) : ‖Function.Periodic.qParam 1 (z : ℂ)‖ < 1 := by
   simp only [Function.Periodic.qParam, Complex.norm_exp, Real.exp_lt_one_iff]
   have him : 0 < (z : ℂ).im := z.im_pos
