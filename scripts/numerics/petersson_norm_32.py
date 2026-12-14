@@ -1,4 +1,4 @@
-"""Checks for TauTrack/CentralValue32/{ThetaTrace,PeterssonNorm,TunnellConstant}.lean.
+"""Checks for TauTrack/CentralValue32/{ThetaTrace,PeterssonNorm,TunnellConstant,TwistEight}.lean.
 
 f = eta(4z)^2 eta(8z)^2, the newform of level 32 (32a2: y^2 = x^3 - x).
 
