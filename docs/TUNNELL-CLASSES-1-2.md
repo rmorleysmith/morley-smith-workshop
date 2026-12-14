@@ -767,6 +767,42 @@ The factor `576 = 24²` is `|𝒪ˣ|²`: `|E(N)| = 24·h/w`, and at `m = 0` (H) 
 * `U`: `32` compatible residue pairs, `4` lattices, Gram matrices equal to `gramU.G` (two) or
   `gramUJ.G` (two), type sum `c/2 mod 2`; `Σ_{α,β ∈ embU} r(m) = sturmU/2`.
 
+**Status (14 Dec 2026): Stage I is in Lean.** Files `TunnellClassesHurwitz.lean` (common part:
+`Glue`, `exists_nrd_iff_glue`, shift lemmas, `shell_lattice`, `commSet`, `hurwitzCount`, the
+rotation by `ω` and the reflection by `i`), `TunnellClassesHurwitzS.lean`,
+`TunnellClassesHurwitzU.lean`:
+
+* `classS_fin`, `classU_fin` (`decide +kernel`, light): for every compatible pair of residue
+  classes the lattice `Glue` is `{w : 4 ∣ N_k w}` for the tabulated `k` (`idxS`, `idxU`), and the
+  Gram type is the sum of the refined types. The lattice index is a lookup table (the labelling
+  by `ℤ/4 × ℤ/2` suggested above was not used).
+* `hurwitzCount_S : hurwitzCount n m = 18·sturmS(N₀₀, N₀₁, N₁₀, N₁₁; m)` (`n ≡ 1 (mod 8)`, `m < 9`);
+  `hurwitzCount_U : hurwitzCount (2m) k = 18·sturmU(N₀, N₂; k)` (`m ≡ 1 (mod 4)`, `k < 9`).
+* `HurwitzCountS n : ∀ m < 9, hurwitzCount n m = 576·genusSumS n m` and `HurwitzCountU m`;
+  `genusCountS_of_hurwitzCountS`, `genusCountU_of_hurwitzCountU`.
+
+**The reduction of (H) to intertwiner counts is in Lean** (`TunnellClassesHurwitzFine.lean`,
+`TunnellClassesHurwitzReduce.lean`): with `y± = αb ± bβ`,
+`fineCount N k₊ k₋ = #{(α, β, b) : nrd y₊ = k₊, nrd y₋ = k₋}`,
+
+* `nrd_add_nrd_sub : nrd y₊ + nrd y₋ = 4N·nrd b`; `hurwitzCount_eq_sum_fineCount :
+  hurwitzCount N m = Σ_j fineCount N (4Nm − 32j) (32j)`; `fineCount_swap` (`β ↦ −β`);
+* `hurwitzCount_zero_eq : hurwitzCount N 0 = 576·c₀²` (Gauss's theorem `S73.LegendreThreeSquares.
+  gauss'`, `H(N) = 0` for `N ≡ 1, 2 (mod 4)`, and the class number formula: `r₃(N) = 24c₀`);
+* `rK_two_mul : r_K(2m) = r_K(m)` for even `D`;
+* `hurwitzCount_of_fine`: the assembly in the shape of formula (F);
+* the two remaining statements, as named hypotheses:
+  - `FineBoundary N : ∀ m ≥ 1, fineCount N (4Nm) 0 = 576·c₀·r_K(m)` (the triples with `αb = bβ`);
+  - `FineInteriorS n : ∀ m, n₁, n₂ ≥ 1, n₁ + 8n₂ = mn → fineCount n (4n₁) (32n₂) =
+    576·genusTermTw 8 (χ₋₄) n₁ n₂`, and `FineInteriorU m : … n₁ + 4n₂ = km →
+    fineCount (2m) (8n₁) (32n₂) = 576·genusTermTw 4 (χ₋₈) n₁ n₂`;
+* `tunnell_central_value_mod8_eq_1_of_fine`, `tunnell_central_value_even_of_fine`: Tunnell's
+  formulas from `FineBoundary` and `FineInteriorS/U` alone.
+
+`scripts/numerics/tunnell_classes_hurwitz.py` asserts (Z), (B), (I), (H) and the Stage I identity
+(T) exactly as stated in Lean, for all squarefree `n ≡ 1 (mod 8)`, `n ≤ 220` and `n = 2m`,
+`m ≡ 1 (mod 4)`, `m ≤ 110`, `m = 1..8` (includes `n = 105, 165` with three odd primes).
+
 ### 11.3 Stage II: the generic count (H)
 
 General `N` squarefree, `N ≡ 1, 2 (mod 4)`, `N > 1`, `D = −4N`, `K = ℚ(√D)`, `R = ℤ[√−N]`,
