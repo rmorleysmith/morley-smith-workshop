@@ -26,6 +26,8 @@ generate `G_L` topologically, hence everywhere.
 * `TauTrack.Unramified.exists_frobenius_lift`,
   `TauTrack.Unramified.frobenius_lift_apply_unramifiedExtension`: a Frobenius lift in `Gal(Lˢ/L)`
   acts on the unramified extension of degree `f` in `Lˢ` as its Frobenius.
+* `TauTrack.Unramified.isCoboundary₁_of_unramified_of_norm`: the same argument with the norm-zero
+  property as a hypothesis, allowing a multiplier `m` prime to `p` when `p • c` is a coboundary.
 * `TauTrack.Unramified.isCoboundary₁_of_unramified_of_good`: the statement above.
 -/
 
@@ -89,18 +91,36 @@ end FrobeniusLift
 section Cocycle
 
 variable {L : Type} [Field L] [ValuativeRel L] [TopologicalSpace L] [IsNonarchimedeanLocalField L]
-  (E : WeierstrassCurve L) [IsIntegral 𝒪[L] E] [(integralModel 𝒪[L] E).IsElliptic]
+  (E : WeierstrassCurve L)
 
 open scoped Classical in
-/-- **Unramified cocycles at good reduction are coboundaries.** Let `L` be a nonarchimedean local
-field with `2 ≠ 0` and `E` an elliptic curve over `L` with good reduction. A continuous
-`1`-cocycle of `G_L` with values in `E(Lˢ)` which vanishes on an open normal subgroup containing
-the inertia subgroup is a coboundary. -/
-theorem isCoboundary₁_of_unramified_of_good (h2 : (2 : L) ≠ 0)
+/-- **Unramified cocycles killed by `p` are coboundaries, given the norm-zero property.** Let `E`
+be a Weierstrass curve over a nonarchimedean local field `L` and `p` a natural number. Suppose
+that for every `f ≠ 0`, with `M` the unramified extension of degree `f` in `Lˢ` and `τ` its
+Frobenius, there is `m` prime to `p` such that every `a ∈ E(M)` of norm zero satisfies
+`m • a = τ b - b` for some `b ∈ E(M)`. Then a continuous `1`-cocycle `c` of `G_L` with values in
+`E(Lˢ)` which vanishes on an open normal subgroup containing the inertia subgroup, and for which
+`p • c` is a coboundary, is a coboundary. -/
+theorem isCoboundary₁_of_unramified_of_norm (p : ℕ)
+    (hU : ∀ (f : ℕ), f ≠ 0 →
+      ∀ [ValuativeRel (unramifiedExtension L (SeparableClosure L) f)]
+        [TopologicalSpace (unramifiedExtension L (SeparableClosure L) f)]
+        [IsNonarchimedeanLocalField (unramifiedExtension L (SeparableClosure L) f)]
+        [ValuativeExtension L (unramifiedExtension L (SeparableClosure L) f)]
+        [IsUnramified L (unramifiedExtension L (SeparableClosure L) f)],
+      ∃ m : ℕ, m.Coprime p ∧
+        ∀ a : (E⁄(unramifiedExtension L (SeparableClosure L) f)).toAffine.Point,
+          cyclicNorm (Affine.Point.map (W' := E) (frobeniusAlgEquiv (K := L)
+            (L := unramifiedExtension L (SeparableClosure L) f)).toAlgHom)
+            (Module.finrank L (unramifiedExtension L (SeparableClosure L) f)) a = 0 →
+          ∃ b : (E⁄(unramifiedExtension L (SeparableClosure L) f)).toAffine.Point,
+            m • a = Affine.Point.map (W' := E) (frobeniusAlgEquiv (K := L)
+              (L := unramifiedExtension L (SeparableClosure L) f)).toAlgHom b - b)
     {c : AbsoluteGaloisGroup L → E.PointCoeff} (hc : groupCohomology.IsCocycle₁ c)
     (hcont : Continuous c) (N' : Subgroup (AbsoluteGaloisGroup L)) [N'.Normal]
     (hN'open : IsOpen (N' : Set (AbsoluteGaloisGroup L)))
-    (hI : separableClosureInertiaSubgroup L ≤ N') (hcN : ∀ g ∈ N', c g = 0) :
+    (hI : separableClosureInertiaSubgroup L ≤ N') (hcN : ∀ g ∈ N', c g = 0)
+    (hcp : groupCohomology.IsCoboundary₁ (p • c)) :
     groupCohomology.IsCoboundary₁ c := by
   set I := separableClosureInertiaSubgroup L with hIdef
   obtain ⟨φ, hφq, hφ⟩ := exists_frobenius_lift (L := L)
@@ -184,45 +204,87 @@ theorem isCoboundary₁_of_unramified_of_good (h2 : (2 : L) ≠ 0)
     rw [map_zero, cyclicNorm, map_sum]
     simp only [hcommi, haM, hPa, AddEquiv.apply_symm_apply]
     rw [← map_sum, finrank_unramifiedExtension hf, ← hcpow, hcf, map_zero]
-  have h2M : (2 : M) ≠ 0 := by
-    intro h
-    apply h2
-    have := congrArg (algebraMap M (SeparableClosure L)) h
-    rw [map_ofNat, map_zero] at this
-    exact (map_eq_zero_iff (algebraMap L (SeparableClosure L))
-      (algebraMap L (SeparableClosure L)).injective).1 (by rw [map_ofNat]; exact this)
-  obtain ⟨bM, hbM⟩ := exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_good (K := L) (L := M)
-    h2M E hnorm
+  obtain ⟨m, hmp, hUm⟩ := hU f hf
+  obtain ⟨bM, hbM⟩ := hUm aM hnorm
   -- the coboundary
   set b : E.PointCoeff := E.pointCoeffEquiv (Affine.Point.map (W' := E) M.val bM) with hb
-  have hφb : φ • b - b = c φ := by
-    rw [hb, smul_pointCoeffEquiv, hcomm, ← map_sub, ← map_sub, ← hbM, haM, hPa,
-      AddEquiv.apply_symm_apply]
+  have hφb : φ • b - b = m • c φ := by
+    rw [hb, smul_pointCoeffEquiv, hcomm, ← map_sub, ← map_sub, ← hbM, map_nsmul, map_nsmul, haM,
+      hPa, AddEquiv.apply_symm_apply]
   have hIb : ∀ i ∈ I, i • b = b := by
     intro i hi
     have hh : (i : SeparableClosure L ≃ₐ[L] SeparableClosure L).toAlgHom.comp M.val = M.val :=
       AlgHom.ext fun z => (mem_separableClosureInertiaSubgroup_iff.1 hi) z
         (unramifiedExtension_le_maximalUnramifiedExtension L (SeparableClosure L) f z.2)
     rw [hb, smul_pointCoeffEquiv, Affine.Point.map_map, hh]
-  refine ⟨b, fun g => ?_⟩
-  set c' : AbsoluteGaloisGroup L → E.PointCoeff := fun g => c g - (g • b - b) with hc'def
-  have hc' : groupCohomology.IsCocycle₁ c' := by
-    intro g h
-    simp only [hc'def, hc g h, mul_smul, smul_sub]
-    abel
-  have hcont' : Continuous c' :=
-    hcont.sub ((continuous_id.smul continuous_const).sub continuous_const)
-  have hzero : c' = 0 := by
-    refine groupCohomology.eq_zero_of_eqOn_zero_of_topologicalClosure_closure_eq_top hc' hcont'
-      (s := {φ} ∪ (I : Set (AbsoluteGaloisGroup L))) ?_ ?_
-    · rw [Subgroup.closure_union, ← Subgroup.zpowers_eq_closure, Subgroup.closure_eq]
-      exact TauTrack.Kolyvagin.topologicalClosure_zpowers_sup_separableClosureInertiaSubgroup hφq
-    · rintro g (rfl | hg)
-      · simp only [hc'def, hφb, sub_self, Pi.zero_apply]
-      · simp only [hc'def, hcN g (hI hg), hIb g hg, sub_self, Pi.zero_apply]
-  have := congrFun hzero g
-  simp only [hc'def, Pi.zero_apply, sub_eq_zero] at this
-  exact this.symm
+  -- `m • c` is the coboundary of `b`
+  have hmc : ∀ g, m • c g = g • b - b := by
+    intro g
+    set c' : AbsoluteGaloisGroup L → E.PointCoeff := fun g => m • c g - (g • b - b) with hc'def
+    have hc' : groupCohomology.IsCocycle₁ c' := by
+      intro g h
+      change m • c (g * h) - ((g * h) • b - b) =
+        g • (m • c h - (h • b - b)) + (m • c g - (g • b - b))
+      rw [hc g h, mul_smul, smul_sub, smul_sub, nsmul_add, smul_comm g m (c h)]
+      abel
+    have hcont' : Continuous c' :=
+      ((continuous_of_discreteTopology (f := fun x : E.PointCoeff => m • x)).comp hcont).sub
+        ((continuous_id.smul continuous_const).sub continuous_const)
+    have hzero : c' = 0 := by
+      refine groupCohomology.eq_zero_of_eqOn_zero_of_topologicalClosure_closure_eq_top hc' hcont'
+        (s := {φ} ∪ (I : Set (AbsoluteGaloisGroup L))) ?_ ?_
+      · rw [Subgroup.closure_union, ← Subgroup.zpowers_eq_closure, Subgroup.closure_eq]
+        exact TauTrack.Kolyvagin.topologicalClosure_zpowers_sup_separableClosureInertiaSubgroup hφq
+      · rintro g (rfl | hg)
+        · simp only [hc'def, hφb, sub_self, Pi.zero_apply]
+        · simp only [hc'def, hcN g (hI hg), hIb g hg, sub_self, smul_zero, Pi.zero_apply]
+    have := congrFun hzero g
+    simp only [hc'def, Pi.zero_apply, sub_eq_zero] at this
+    exact this
+  -- combine with `p • c` by Bézout
+  obtain ⟨x, hx⟩ := hcp
+  have hbez : (m : ℤ) * Nat.gcdA m p + (p : ℤ) * Nat.gcdB m p = 1 := by
+    rw [← Nat.gcd_eq_gcd_ab, hmp.gcd_eq_one, Nat.cast_one]
+  have hsmul : ∀ (g : AbsoluteGaloisGroup L) (z : ℤ) (y : E.PointCoeff),
+      g • (z • y) = z • (g • y) := fun g z y => smul_comm g z y
+  refine ⟨Nat.gcdA m p • b + Nat.gcdB m p • x, fun g => ?_⟩
+  have hxg : g • x - x = p • c g := hx g
+  calc g • (Nat.gcdA m p • b + Nat.gcdB m p • x) - (Nat.gcdA m p • b + Nat.gcdB m p • x)
+      = Nat.gcdA m p • (g • b - b) + Nat.gcdB m p • (g • x - x) := by
+        rw [smul_add, hsmul, hsmul, smul_sub, smul_sub]
+        abel
+    _ = ((m : ℤ) * Nat.gcdA m p + (p : ℤ) * Nat.gcdB m p) • c g := by
+        rw [← hmc, hxg, add_smul, mul_comm (m : ℤ), mul_comm (p : ℤ), mul_smul, mul_smul,
+          natCast_zsmul, natCast_zsmul]
+    _ = c g := by rw [hbez, one_smul]
+
+open scoped Classical in
+/-- **Unramified cocycles at good reduction are coboundaries.** Let `L` be a nonarchimedean local
+field with `2 ≠ 0` and `E` an elliptic curve over `L` with good reduction. A continuous
+`1`-cocycle of `G_L` with values in `E(Lˢ)` which vanishes on an open normal subgroup containing
+the inertia subgroup is a coboundary. -/
+theorem isCoboundary₁_of_unramified_of_good [IsIntegral 𝒪[L] E]
+    [(integralModel 𝒪[L] E).IsElliptic] (h2 : (2 : L) ≠ 0)
+    {c : AbsoluteGaloisGroup L → E.PointCoeff} (hc : groupCohomology.IsCocycle₁ c)
+    (hcont : Continuous c) (N' : Subgroup (AbsoluteGaloisGroup L)) [N'.Normal]
+    (hN'open : IsOpen (N' : Set (AbsoluteGaloisGroup L)))
+    (hI : separableClosureInertiaSubgroup L ≤ N') (hcN : ∀ g ∈ N', c g = 0) :
+    groupCohomology.IsCoboundary₁ c := by
+  refine isCoboundary₁_of_unramified_of_norm E 0 (fun f _ => ?_) hc hcont N' hN'open hI hcN
+    ⟨0, fun g => by simp⟩
+  intro _ _ _ _ _
+  refine ⟨1, Nat.coprime_zero_right 1 |>.2 rfl, fun a ha => ?_⟩
+  have h2M : (2 : unramifiedExtension L (SeparableClosure L) f) ≠ 0 := by
+    intro h
+    apply h2
+    have := congrArg (algebraMap (unramifiedExtension L (SeparableClosure L) f)
+      (SeparableClosure L)) h
+    rw [map_ofNat, map_zero] at this
+    exact (map_eq_zero_iff (algebraMap L (SeparableClosure L))
+      (algebraMap L (SeparableClosure L)).injective).1 (by rw [map_ofNat]; exact this)
+  rw [one_smul]
+  exact exists_eq_frobenius_sub_of_cyclicNorm_eq_zero_of_good (K := L)
+    (L := unramifiedExtension L (SeparableClosure L) f) h2M E ha
 
 end Cocycle
 
