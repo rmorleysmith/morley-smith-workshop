@@ -9,7 +9,18 @@ import TauCeti.NumberTheory.LocalField.Henselian
 /-!
 # The kernel of reduction under the Galois group of an unramified extension
 
-(to be completed)
+Let `L / K` be a finite extension of nonarchimedean local fields and `E` an elliptic curve over `L` with an
+integral Weierstrass equation `C` fixed by an automorphism `σ` of `L / K` of finite order `n`. The points of `E(L)`
+with a pole in the `x`-coordinate are the points of the formal group of `C` over `𝓂[L]`.
+
+* `exists_aux_formalGroupPoint`: such a point is the image of a point of the formal group.
+* `formalWEval_smul`: the parametrisation commutes with `σ`.
+* `exists_eq_sub_of_pole`: if on every graded piece `𝓂^k / 𝓂^(k+1)` an element of trace zero is `σy − y` (the
+  additive Hilbert 90 of `GradedHilbert90.lean`), then a point `P` with a pole and `∑ i < n, σ^i P = 0` is
+  `σQ − Q` (successive approximation, `Approximation.lean`, along the filtration of `FormalFiltration.lean`).
+
+Good reduction is not used here: the statement concerns the kernel of reduction of any integral model, which is why
+it serves both `GoodReduction.lean` and `SplitNode.lean`.
 -/
 
 namespace TauTrack.Unramified
