@@ -7,8 +7,10 @@ plus space to the central value of the Shimura lift `f` of `g` twisted by `χ_D`
     |c_g(|D|)|² / ⟨g, g⟩  =  ((k−1)! / π^k) · |D|^{k−1/2} · L(f ⊗ χ_D, k) / ⟨f, f⟩.
 
 The corpus had this for the six weights at which the space of cusp forms is a line. This note
-records the two extensions now in Lean (branch `deep/kz`): the averaged formula in every
-dimension, and the individual formula in the first space of dimension two, weight `24`.
+records the extensions now in Lean (branch `deep/kz`): the averaged formula in every dimension;
+Kohnen's operator `T(4)` on the plus space of every even `λ`, with the relation
+`T₂ Φ_D = Φ_D T(4)` for every Shimura lift; and the individual formula in the first space of
+dimension two, weight `24`, at every fundamental discriminant `D > 0`.
 
 Sources (recalled): W. Kohnen, *Modular forms of half-integral weight on Γ₀(4)*, Math. Ann. 248
 (1980); W. Kohnen and D. Zagier, *Values of L-series of modular forms at the center of the
@@ -162,7 +164,8 @@ Kohnen forms satisfy Kohnen's relation at `D`,
 
 Then `|c_g(D)|²/⟨g, g⟩ = (11!/π¹²) D^{23/2} L(f ⊗ χ_D, 12)/⟨f, f⟩` for both. The relation says
 `a₂(Φ_D g) = a_f(2) a₁(Φ_D g)`, which gives `Φ_D(g) = C_D c_g(D) f` because two coefficients
-decide in `S₂₄`. For a given `D` it is an identity between explicit algebraic numbers.
+decide in `S₂₄`. For a given `D` it is an identity between explicit algebraic numbers; §5 proves
+it for every `D`.
 
 **Theorem** (`kohnenZagier_weight24_five`). At `D = 5`: `c_g(5) = 2a − 4368`,
 `c_g(20) = 1888 a + 31991808`, `χ₅(2) = −1`, Kohnen's relation is `−2` times the eigenvalue
@@ -175,7 +178,107 @@ Normalisations: `⟨f, f⟩` is the Petersson norm on `SL₂(ℤ)\ℍ` (`petOne`
 dimension-one theorem.
 
 
-## 5. Lean index
+## 5. Kohnen's operator `T(4)` and every fundamental discriminant
+
+**The operator.** Let `λ` be even and `F ∈ S⁺_{λ+1/2}` with coefficients `c(N)` and components
+`h₀(τ) = Σ c(4m) e(mτ)`, `h₁(τ) = Σ c(4m+1) e((m + 1/4)τ)`. Kohnen's coefficient formula at the
+prime `2` (`heckeFourCoeff`) is
+
+    c'(N) = c(4N) + 2^{2λ−1} c(N/4)            (4 ∣ N),
+    c'(N) = c(4N) + (2/N) 2^{λ−1} c(N)          (N ≡ 1 mod 4),      c'(N) = 0 otherwise,
+
+with `(2/N) = (−1)^{(N−1)/4}`. The components of the new sequence are finite combinations of
+`h₀`, `h₁` at translated and scaled arguments (`posComp_heckeFour_zero`, `posComp_heckeFour_one`):
+
+    h₀'(τ) = ¼ Σ_{j mod 4} h₀((τ+j)/4) + 2^{2λ−1} (h₀(4τ) + h₁(4τ)),
+    h₁'(τ) = ¼ Σ_{j mod 4} (−i)^j h₀((τ+j)/4) + 2^{λ−1} e(−1/8) h₁(τ + 1/2).
+
+The first term is the root-of-unity filter on `h₀`; the second collects `c(N)` over all `N`, and
+the twist by `(2/N)` is the half-translate of `h₁`.
+
+**The `S`-law of the image.** Each of the six arguments that occur at `−1/τ` is a modular image
+of one of the arguments that occur at `τ`:
+
+    (−1/τ)/4 = S(4τ),                (−1/τ + 1)/4 = S(S w − 4),  w = (τ−1)/4,
+    (−1/τ + 2)/4 = S(S w − 2),  w = τ − 1/2,      (−1/τ + 3)/4 = S(S w + 4) + 1,  w = (τ+1)/4,
+    4(−1/τ) = S(τ/4),                −1/τ + 1/2 = S(S w − 2),  w = (τ−2)/4.
+
+The `S`- and `T`-laws of `(h₀, h₁)` give `h₀(S(Sw ∓ 4)) = −i (√u √w)^{2λ+1} h₀(w)` and
+`h₀(S(Sw − 2)) = −i (√u √w)^{2λ+1} h₁(w)`, `h₁(S(Sw − 2)) = −i (√u √w)^{2λ+1} h₀(w)`, with
+`u = Sw + n`. The product of the two principal square roots is the square root of `u w` with
+positive imaginary part (`halfPow_mul_halfPow`): `i√τ`, `i√2 √τ`, `√τ`, `i√τ/√2` in the four
+cases, and `i^{2λ+1} = i` for `λ` even. The six values (`hMu0_value_zero`, `…_one`, `…_two`,
+`…_three`, `hMu_value_four`, `hMu1_value_half`), with `J = (√τ)^{2λ+1}` and `κ = (1−i)/2`:
+
+    h₀(−1/(4τ))        = 2^{2λ+1} J κ (h₀(4τ) + h₁(4τ)),
+    h₀((−1/τ + 1)/4)   = J h₀((τ+3)/4),
+    h₀((−1/τ + 2)/4)   = 2^{λ+1} J κ e(−1/8) h₁(τ + 1/2),
+    h₀((−1/τ + 3)/4)   = −i J h₀((τ+1)/4),
+    2^{2λ−1} (h₀ + h₁)(−4/τ)            = ½ J κ h₀(τ/4),
+    2^{λ−1} e(−1/8) h₁(−1/τ + 1/2)      = ½ J κ h₀((τ+2)/4).
+
+Substituting, the two components of the `S`-law of `(h₀', h₁')` reduce to `i² = −1`.
+
+**Theorem** (`heckeFour`). For `λ` even, `heckeFour : PosPlusCuspForm λ →ₗ[ℂ] PosPlusCuspForm λ`
+is a linear endomorphism of the plus space with `c_{T(4)F}(N) = c'(N)`.
+
+**Theorem** (`heckeFour_coeff_fundamental`). At a fundamental discriminant `D > 0`:
+
+    c_{T(4)F}(D) = c_F(4D) + χ_D(2) 2^{λ−1} c_F(D).
+
+For `D ≡ 1 (mod 4)` the symbol `(2/D)` is `χ_D(2) = χ₈(D)`; for `D = 4m`, `m ≡ 2, 3 (mod 4)`,
+`χ_D(2) = 0` and `c_F(m) = 0`. Hence Kohnen's relation holds for every `T(4)`-eigenform
+(`kohnen_relation_of_eigen`).
+
+**Theorem** (`heckeT_two_shkLinPos`). For `λ ≥ 2` even, every fundamental `D > 0` and every
+`H ∈ S⁺_{λ+1/2}`:
+
+    T₂ (Φ_D H) = Φ_D (T(4) H).
+
+With `A_c(n) = Σ_{de = n} χ_D(d) d^{λ−1} c(D e²)` the coefficients of `Φ_D H`, the statement is
+`A_c(2m) + [2 ∣ m] 2^{2λ−1} A_c(m/2) = A_{c'}(m)`. The coefficient of `T(4)H` at `D e²` is
+(`heckeFourCoeff_fundamental_sq`)
+
+    c'(D e²) = c(D (2e)²) + [e odd] χ_D(2) 2^{λ−1} c(D e²) + [e even] 2^{2λ−1} c(D (e/2)²),
+
+and the three sums match the three kinds of factorisation: `de' = 2m` with `e' = 2e` even; `de' = 2m`
+with `e'` odd, where `d = 2d'` and `χ_D(2d')(2d')^{λ−1} = χ_D(2) 2^{λ−1} χ_D(d') d'^{λ−1}`; and
+`d e'' = m/2` with `e = 2e''` (`sum_antidiagonal_two_mul`, `sum_antidiagonal_half`). Cusp forms of
+level one with the same `q`-expansion are equal.
+
+Consequences for any even `λ ≥ 2`: a `T(4)`-eigenform is sent by every `Φ_D` to a `T₂`-eigenvector
+with the same eigenvalue (`heckeT_two_shkLinPos_of_eigen`); and if one lift `Φ_D` is injective and
+`Φ_D H = c f` with `T₂ f = a f`, then `T(4) H = a H` (`heckeFour_eq_smul_of_lift`).
+
+**Weight 24.** The space `S⁺_{25/2}` is decided by `c(1)`, `c(4)`; the two coefficients of
+`T(4) g_f` are `c_g(4) + 2¹¹ = a` and `c_g(16) + 2²³ = −968a + 20468736 = a (a − 2¹¹)`, the last
+equality being the quadratic equation of `a`.
+
+**Theorem** (`heckeFour_kohnenForm`). `T(4) g_f = a_f(2) g_f` for both eigenforms. A second
+derivation (`heckeFour_kohnenForm_of_lift`) uses `T₂ Φ₁ = Φ₁ T(4)`, `Φ₁ g_f = C f` and the
+injectivity of `Φ₁`, and no coefficient beyond `c(4)`.
+
+**Theorem** (`kohnen_relation`). For every fundamental `D > 0` and both eigenforms,
+`c_g(4D) + χ_D(2) 2¹¹ c_g(D) = a_f(2) c_g(D)`.
+
+**Theorem** (`shkLinPos_kohnenForm`). `Φ_D(g_f) = C_D c_{g_f}(D) f` for every fundamental `D > 0`.
+
+**Theorem** (`kohnenZagier_weight24_fundamental`). For every fundamental discriminant `D > 0` and
+each of the two normalised eigenforms `f` of weight `24`, with `g = g_f`:
+
+    |c_g(D)|² / ⟨g, g⟩ = (11!/π¹²) · D^{23/2} · L(f ⊗ χ_D, 12)/⟨f, f⟩.
+
+**Corollary** (`L_weight24_twist_central_value`, `…_nonneg`, `…_eq_zero_iff`). For every
+fundamental `D > 0`, `L(f ⊗ χ_D, 12) = (π¹²/11!) D^{−23/2} ⟨f, f⟩ |c_g(D)|²/⟨g, g⟩`; it is real and
+non-negative, and it vanishes exactly when `c_g(D) = 0`.
+
+In the basis `(E₄ h₈, E₆ h₆)` the operator is `T(4)(E₄ h₈) = 128616 E₄ h₈ − 126480 E₆ h₆`,
+`T(4)(E₆ h₆) = 129528 E₄ h₈ − 127536 E₆ h₆` (trace `1080`, determinant `−20468736`); on the lines
+`S⁺_{13/2}`, `S⁺_{17/2}` it is multiplication by `−24 = τ(2)` and `216`. These numbers are
+checked on coefficients by `scripts/numerics/plus_hecke_four.py` and are not Lean statements.
+
+
+## 6. Lean index
 
 Folder `tau-track/TauTrack/ShimuraKohnen/`.
 
@@ -187,43 +290,85 @@ Folder `tau-track/TauTrack/ShimuraKohnen/`.
 | `KohnenZagierWeight24.lean` | `TauTrack.ShimuraKohnen.Weight24` | `gA`, `gB`, `ofCoeffs`, `eq_ofCoeffs`, `finrank_posPlusCuspForm_twelve`, `S1`, `S1_injective`, `card_newform_twentyFour`, `coeff_two_injective`, `kohnenForm`, `S1_kohnenForm`, `AdjointFourierFour`, `integral_fdo_poincarePos_adjPos_of_fourier`, `plusInnerPos_kohnenForm_eq_zero`, `kohnenZagier_weight24`, `shkLinPos_kohnenForm_of_relation` |
 | `AdjointFourierFour.lean` | `TauTrack.ShimuraKohnen.AdjointFourierFour` and `…Weight24` | `adjFourierFour_eq`, `integral_fdo_discrim_four_eq`, `cuspForm_add_shift_half`, `integral_rayG`, `adjFourierFour_cuspForm_nat`, `adjointFourierFour`; `kohnenForm_orthogonal`, `kohnenZagier_weight24_at_one`, `L_weight24_central_value_pos`, `kohnenZagier_weight24_of_relation` |
 | `KohnenZagierWeight24Five.lean` | `TauTrack.ShimuraKohnen.Weight24` | `a2_sq`, `kohnenForm_coeff_five/sixteen/twenty`, `kohnen_relation_five`, `kohnenZagier_weight24_five` |
+| `PlusHeckeFour.lean` | `TauTrack.ShimuraKohnen.PlusHeckeFour` | `halfPow_mul_halfPow`, `hMu0_image_sub_four/add_four/sub_two`, `hMu1_image_sub_two`, `hMu0_value_zero/one/two/three`, `hMu_value_four`, `hMu1_value_half`, `heckeFourCoeff`, `posComp_heckeFour_zero/one`, `heckeFourForm`, `heckeFour`, `heckeFour_coeff`, `heckeFour_coeff_fundamental` |
+| `ShimuraHeckeFour.lean` | same | `heckeFourCoeff_fundamental_sq`, `sum_antidiagonal_two_mul`, `sum_antidiagonal_half`, `coeff_heckeT_two`, `liftCoeffPos_natCast`, `heckeT_two_shkLinPos`, `heckeT_two_shkLinPos_of_eigen`, `heckeFour_eq_smul_of_lift`, `kohnen_relation_of_eigen` |
+| `KohnenZagierWeight24All.lean` | `TauTrack.ShimuraKohnen.Weight24` | `heckeFour_kohnenForm`, `heckeFour_kohnenForm_of_lift`, `kohnen_relation`, `shkLinPos_kohnenForm`, `kohnenZagier_weight24_fundamental`, `L_weight24_twist_central_value`, `L_weight24_twist_central_value_nonneg`, `L_weight24_twist_central_value_eq_zero_iff` |
 
 Exact arithmetic and a floating comparison of the formula at `D = 5, 8, 12, 13` for both
 eigenforms: `scripts/numerics/kohnen_zagier_weight24.py` (assertions; the floats are evidence
-only).
+only). The coefficient formula of `T(4)`, its eigenvalues at weights `13/2`, `17/2`, its matrix
+at weight `25/2`, the relation `T₂ Φ_D = Φ_D T(4)` on coefficients for `D = 1, 5, 8, 12, 13`, and
+a floating check of the six values and of the `S`-law of the image:
+`scripts/numerics/plus_hecke_four.py`.
 
 
-## 6. Which links reached the classical results
+## 7. Which links reached the classical results
 
 * The averaged Kohnen–Zagier formula is reached from the reproducing property, the adjointness
   of the lift and the `D`-th Fourier coefficient of the adjoint, with Tau Ceti's orthogonal
   eigenbasis on the integral-weight side only.
 * Orthogonality of the Kohnen eigenforms of weight `25/2` is reached from two frequencies of the
-  adjoint lift `Φ₁*` and multiplicity one through `a(2)`; no Hecke operator is defined on the
-  plus space.
+  adjoint lift `Φ₁*` and multiplicity one through `a(2)`; the operator `T(4)` is not used there.
 * The identity `Φ₁*`-coefficient at `4` = `(a − 2^{k/2−1})` × coefficient at `1` is reached by
   unfolding over the two classes of forms of discriminant `4` and the `T₂`-relation on values.
 * The quadratic field `ℚ(√144169)` of the weight-24 eigenvalues is reached from the Shimura lift
   of the plus space, without the trace formula.
+* Kohnen's `T(4)` on the plus space is reached in the vector-valued model: the image is written
+  through `h₀`, `h₁` at six arguments, and its `S`-law follows from the `S`- and `T`-laws alone;
+  no projection operator and no group `Γ₀(4)` enter.
+* The relation `T₂ Φ_D = Φ_D T(4)` is reached from the coefficient formula of the lift and three
+  bijections between factorisations of `2m`, `m` and `m/2`.
+* Kohnen's relation at every `D`, hence the individual Kohnen–Zagier formula at every fundamental
+  `D > 0` in dimension two, is reached from `T(4) g = a g`; that eigen-equation is reached either
+  from two coefficients and the quadratic equation of `a`, or from `T₂ Φ₁ = Φ₁ T(4)` and the
+  injectivity of `Φ₁`.
+* Non-negativity of the twisted central values `L(f ⊗ χ_D, 12)`, `D > 0`, for the two eigenforms
+  of weight `24` is reached from that formula.
 
 
-## 7. Next
+## 8. Next
 
-1. **Kohnen's relation for every `D`.** `c_g(4D) + χ_D(2) 2¹¹ c_g(D) = a c_g(D)` for all
-   fundamental `D > 0` is the statement that `g` is an eigenform of `T(4)`. Within the present
-   method the route is the frequency-`4D` coefficient of `Φ_D* f` (forms of discriminant
-   `4D²` with the genus character; the shear sum is
-   `Σ_{c mod 2D} χ_D(c) f(w − c/2D) = √D [2a (f⊗χ_D)(2w) − 2^k χ_D(2) (f⊗χ_D)(4w)]`),
-   which yields the pairing of `f` with `Φ_D(P_{4D})`; together with orthogonality this gives two
-   relations per `D` on the matrix of `Φ_D` in the eigenbases. One further input is needed to
-   make that matrix diagonal; the frequencies `1` and `4` of `Φ_D*` (cycle integrals over
-   non-split forms of discriminant `D` and `4D`) would supply it.
-2. **Each further discriminant at weight 24** is a finite check: the coefficients `c(D)`, `c(4D)`
-   of `E₄ h₈` and `E₆ h₆`, then `linear_combination` against `a² = 1080 a + 20468736`.
-3. **Other spaces of dimension two** (weights `28`, `30`, `32`, `34`, `38`): the argument of §2–§4
-   uses only a two-coefficient criterion on both sides, the two frequencies `1` and `4`, and
-   `a₁(2) ≠ a₂(2)`. Weight `30` has `λ = 15` odd, hence `D < 0` and the Jacobi-side model, where
-   the plus space has no module structure in Lean yet.
-4. **Higher dimension**: with frequencies `1, 4, 9, …` (forms of discriminant `m²`, operator
-   `T_m`), the same elimination gives orthogonality whenever the eigenvalue vectors separate the
-   eigenforms.
+1. **Self-adjointness of `T(4)`** for the Petersson product of the plus space. With it, eigenforms
+   of distinct eigenvalues are orthogonal in every dimension, and the splitting criterion of §1
+   applies at every even `λ` for which `T₂` separates the eigenforms of `S_{2λ}`; the frequency-`4`
+   computation of §3 is then needed only at weights where it is the shorter route.
+2. **Weights `28` and `32`** (`λ = 14, 16`, dimension two). With §5 the inputs per weight are:
+   (a) two forms of the plus space with independent `(c(1), c(4))` — `E₄ h₁₀`, `E₆ h₈` at
+   `λ = 14` and `E₆ h₁₀`, `E₄² h₈` at `λ = 16` have `(c(1), c(4)) = (1, −56), (1, 88)`, determinant
+   `144`; (b) the two-coefficient criterion on the plus side, the analogue of
+   `eq_zero_of_coeff_one_four_eq_zero`, which is proved at `λ = 12` by pairing with the vectors of
+   `φ_{10,1}` and `φ_{12,1}` and remains to be proved at `λ = 14, 16`; (c) the criterion
+   `cuspForm_eq_zero_of_coeff_one_two` on the integral side (available for weights below `36`) and
+   `a₁(2) ≠ a₂(2)`. Then `Φ₁ g = C f` by two coefficients, `T(4) g = a g` by
+   `heckeFour_eq_smul_of_lift`, orthogonality by `adjointFourierFour j` (stated for every `j`),
+   and the formula at every fundamental `D > 0`. `KohnenZagierWeight24.lean` is written with
+   `2 * 6` throughout; the step is to restate it with `2 * j` and (a)–(c) as inputs. The script
+   `plus_hecke_four.py` confirms on coefficients that `T(4)` preserves the two spans and has the
+   characteristic polynomial of `T₂` on `S₂₈` (`x² + 8280x − 195250176`) and on `S₃₂`
+   (`x² − 39960x − 2235350016`).
+3. **Weights `30`, `34`, `38`** (`λ = 15, 17, 19` odd, `D < 0`): the Jacobi-side model, where the
+   plus space has no module structure in Lean yet; `kohnenT` and `plusHecke` exist there.
+4. **Odd primes.** `T(p²)` on `PosPlusCuspForm` by the same method: the image is a combination of
+   `h_μ` at `(τ + j)/p²`, `p² τ` and a twist, and the arguments at `−1/τ` are modular images of
+   those at `τ`; the general Weil-representation matrices replace the three used here.
+5. **Higher dimension**: with item 1, or with frequencies `1, 4, 9, …` (forms of discriminant
+   `m²`, operator `T_m`), the elimination of §4 gives orthogonality whenever the eigenvalue
+   vectors separate the eigenforms.
+
+
+## 9. Private lemmas reached by `open private`
+
+The new files reach the following private declarations of existing files through
+`open private … from …`; no existing file was edited for this. Making them public later is the
+finite task of removing `private` from these names.
+
+* From `TauTrack/ShimuraKohnen/AdjointPosAllD.lean` (used in `AdjointFourierFour.lean`):
+  `norm_twKerDPos_le_kerCv`, `continuous_kerTermPos`, `continuous_twKerVDPos_ptUV`,
+  `continuous_kerTermPos_ptUV`, `wPosAllD_smul`, `orbitAllD_injective_pos`,
+  `tsum_discrim_sq_eq_pos`, `tsum_orbitAllD_le_pos`, `exists_rayFD_bound_pos`.
+* From `TauTrack/ShimuraKohnen/PosPlusSpace.lean` (used in `KohnenZagierWeight24Five.lean`):
+  `hEightZ`, `hSixZ`, `hEightNum0Z`, `hSixNum0Z`, `convZ`, `convC`, `e2Z`, `e4Z`, `e6Z`,
+  `theta0Z`, `thetaDeriv0Z`, `e2Z_low`, `e4Z_low`, `e6Z_low`, `theta0Z_low`,
+  `nat_sqrt_eq_of_bounds`.
+* From `TauTrack/ShimuraKohnen/PosPlusSpace.lean` (used in `PlusHeckeFour.lean`):
+  `hasSum_posComp_zero`, `hasSum_posComp_one`.

@@ -7,6 +7,8 @@ KohnenZagierWeight24All.lean.
     (N = 0, 1 mod 4) maps h6, h8 to multiples of themselves (eigenvalues -24 and 216, the
     eigenvalues of T_2 on Delta and Delta E4) and preserves the span of E4 h8, E6 h6 at
     weight 25/2, with characteristic polynomial x^2 - 1080 x - 20468736;
+  * at weights 29/2 and 33/2 it preserves the span of (E4 h10, E6 h8) and of (E6 h10, E4^2 h8),
+    with the characteristic polynomial of T_2 on S_28 and S_32;
   * the S-law of the image, checked in floating point at one point of the upper half-plane for
     the two components of T(4) (E4 h8);
   * the six values of h0, h1 at the points (-1/tau + j)/4, -4/tau, -1/tau + 1/2;
@@ -99,6 +101,41 @@ assert all(tB[N] == TB[0] * gA[N] + TB[1] * gB[N] for N in range(B))
 tr = TA[0] + TB[1]
 det = TA[0] * TB[1] - TA[1] * TB[0]
 assert (tr, det) == (1080, -20468736)
+
+# weights 29/2 and 33/2: T(4) preserves the span of two explicit forms, and its characteristic
+# polynomial is that of T_2 on S_28, S_32 (computed here on the level-one side)
+E4sq = mul(E4, E4)
+delta = [(x - y) / 1728 for x, y in zip(mul(E4sq, E4), mul(E6, E6))]
+
+
+def t2_charpoly(k, F1, F2):
+    """trace and determinant of T_2 on the span of F1 = q + ..., F2 = q^2 + ... (weight k)."""
+    def hecke2(F):
+        return [F[2 * n] + (2 ** (k - 1) * F[n // 2] if n % 2 == 0 else 0) for n in range(3)]
+
+    def co(G):  # G = x F1 + y F2 from a_1, a_2
+        return (G[1], G[2] - G[1] * F1[2])
+    r1, r2 = co(hecke2(F1)), co(hecke2(F2))
+    return (r1[0] + r2[1], r1[0] * r2[1] - r1[1] * r2[0])
+
+
+h10 = vec_mul(E4, h6)
+for lam, X, Y, F1, F2 in (
+        (14, vec_mul(E4, h10), vec_mul(E6, h8), mul(delta, mul(E4sq, E4sq)), mul(mul(delta, delta), E4)),
+        (16, vec_mul(E6, h10), vec_mul(E4, vec_mul(E4, h8)),
+         mul(delta, mul(E4sq, mul(E4sq, E4))), mul(mul(delta, delta), E4sq))):
+    assert (X[1], X[4], Y[1], Y[4]) == (1, -56, 1, 88)
+    dd = X[1] * Y[4] - X[4] * Y[1]
+    tX, tY = hecke_four(X, lam, B), hecke_four(Y, lam, B)
+
+    def co2(F):
+        return ((F[1] * Y[4] - F[4] * Y[1]) / dd, (X[1] * F[4] - X[4] * F[1]) / dd)
+    ra, rb = co2(tX), co2(tY)
+    assert all(tX[N] == ra[0] * X[N] + ra[1] * Y[N] for N in range(B))
+    assert all(tY[N] == rb[0] * X[N] + rb[1] * Y[N] for N in range(B))
+    assert (F1[1], F2[1], F2[2]) == (1, 0, 1)
+    assert (ra[0] + rb[1], ra[0] * rb[1] - ra[1] * rb[0]) == t2_charpoly(2 * lam, F1, F2)
+assert t2_charpoly(24, mul(delta, mul(E4sq, E4)), mul(delta, delta)) == (tr, det)
 
 # ---- the intertwining relation on coefficients -------------------------------------------
 
