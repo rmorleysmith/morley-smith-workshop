@@ -14,7 +14,7 @@ y+ = alpha b + b beta, y- = alpha b - b beta, so that nrd y+ + nrd y- = 4N nrd b
 Asserted, for the N of each class below the bound and m = 0..8:
 
  (Z)  #E(N)^2 = 576 c0^2, c0 = h(-4N)/2                       (Lean: hurwitzCount_zero_eq)
- (B)  fine(N; 4Nm, 0) = 576 c0 r_K(m), m >= 1                 (Lean: FineBoundary, a hypothesis)
+ (B)  fine(N; 4Nm, 0) = 576 c0 r_K(m), m >= 1                 (Lean: fineBoundary, proved)
  (I)  class S (N = n, c = 4, L = 8, psi = chi_{-4}); class U (N = 2m', c = 8, L = 4,
       psi = chi_{-8}): for n1 + L n2 = m Do, n1, n2 >= 1,
       fine(N; c n1, 32 n2) = 576 genusTermTw(L; n1, n2)       (Lean: FineInteriorS/U, hypotheses)
@@ -23,7 +23,19 @@ Asserted, for the N of each class below the bound and m = 0..8:
  (T)  H(N; m) = 18 sturmS(N00, N01, N10, N11; m) resp. 18 sturmU(N0, N2; m)
                                     (Lean: hurwitzCount_S, hurwitzCount_U, proved)
 
-Usage: tunnell_classes_hurwitz.py [bound]   (default 60; classes S up to bound, U up to bound/2)
+The interior count through the pair count (docs Section 11.4), for the N of the --pairs list:
+
+  Y(k+, k-) = sum_{alpha, beta} #{y : alpha y = y beta, nrd y = k+} #{y : alpha y = -y beta, nrd y = k-}
+                                    (Lean: intertwinerPairCount, pairCount_eq)
+
+ (Q2) fine(N; c n1, 32 n2) 2^|T'| = Y(c n1, 32 n2), T' the odd primes of Do not dividing n1
+ (QC) Y(k+, k-) = 288 sum_{S subset all prime discriminants of D} chi_S(W) r_S(k+) r_S(k-),
+      chi_P(W) = chi_P(-1) for odd P, prod_P chi_P(W) = 1  (the class W = [-beta : beta])
+ (Q1) Y(c n1, 32 n2) = 576 sum_{S subset odd prime discriminants} chi_{D1}(-L) r~(n1) r~(n2)
+ (Q3) the sum in (Q1) = 2^|T'| genusTermTw(L; n1, n2)
+
+Usage: tunnell_classes_hurwitz.py [bound] [--pairs]   (default 60; classes S up to bound,
+       U up to bound/2; --pairs adds (Q2), (QC), (Q1), (Q3) for a fixed list of N)
 """
 import os
 import sys
@@ -146,6 +158,87 @@ def check(cls, N, Do, D2, c, L, maxm):
             assert tot == 18*sturm_U(Nt[0], Nt[2], m, (SHELLS_U, SHELLS_UJ)), ("T", cls, N, m)
 
 
+def qmul(a, b):
+    a0, a1, a2, a3 = [a[..., i] for i in range(4)]
+    b0, b1, b2, b3 = [b[..., i] for i in range(4)]
+    return np.stack([a0*b0 - a1*b1 - a2*b2 - a3*b3, a0*b1 + a1*b0 + a2*b3 - a3*b2,
+                     a0*b2 - a1*b3 + a2*b0 + a3*b1, a0*b3 + a1*b2 - a2*b1 + a3*b0], axis=-1)
+
+
+def hom_matrix(E, k, sign):
+    """M[i, j] = #{y in O : nrd y = k, E_i y = sign y E_j} (doubled coordinates)."""
+    A = np.concatenate([np.zeros((len(E), 1), dtype=np.int64), np.array(E, dtype=np.int64)], axis=1)
+    M = np.zeros((len(E), len(E)), dtype=np.int64)
+    for y in hurwitz_doubled(k):
+        lhs = qmul(A, y[None, :])
+        rhs = qmul(y[None, :], A)
+        M += (lhs[:, None, :] == sign*rhs[None, :, :]).all(axis=2)
+    return M
+
+
+def r_genus(D1, D2, k):
+    return sum(kron(D1, d)*kron(D2, k//d) for d in sp.divisors(k))
+
+
+def check_pairs(cls, N, Do, D2, c, L, maxm):
+    D = -4*N
+    E = vec3(N)
+    psi = lambda k: kron(D2, k)
+    odd = prime_discrs(Do)
+    even = D
+    for (d, _) in odd:
+        even //= d
+    allP = odd + [(even, 2)]
+    # genus characters of W: chi_P(-1) at odd P, the even one fixed by the product formula
+    chiW = {d: kron(d, -1) for (d, _) in odd}
+    chiW[even] = 1
+    for (d, _) in odd:
+        chiW[even] *= chiW[d]
+    for m in range(1, maxm + 1):
+        f = fine_counts(E, N, m)
+        for n2 in range(1, m*Do//L + 1):
+            n1 = m*Do - L*n2
+            if n1 <= 0:
+                continue
+            kp, km = c*n1, 32*n2
+            Y = int((hom_matrix(E, kp, 1)*hom_matrix(E, km, -1)).sum())
+            X = f.get(km, 0)
+            Tp = [p for (_, p) in odd if n1 % p]
+            assert X*2**len(Tp) == Y, ("Q2", cls, N, m, n1, n2, X, Y)
+            qc = 0
+            for mask in range(1 << len(allP)):
+                S = [allP[i][0] for i in range(len(allP)) if mask >> i & 1]
+                D1 = 1
+                w = 1
+                for d in S:
+                    D1 *= d
+                    w *= chiW[d]
+                qc += w*r_genus(D1, D//D1, kp)*r_genus(D1, D//D1, km)
+            assert Y == 288*qc, ("QC", cls, N, m, n1, n2, Y, 288*qc)
+            q1 = 0
+            for mask in range(1 << len(odd)):
+                S = [odd[i] for i in range(len(odd)) if mask >> i & 1]
+                D1 = 1
+                for (d, _) in S:
+                    D1 *= d
+                q1 += kron(D1, -L)*r_genus_tw(D1, Do//D1, psi, n1)*r_genus_tw(D1, Do//D1, psi, n2)
+            assert Y == 576*q1, ("Q1", cls, N, m, n1, n2, Y, 576*q1)
+            assert q1 == 2**len(Tp)*genus_term_tw(L, Do, psi, n1, n2), ("Q3", cls, N, m, n1, n2)
+
+
+PAIRS_S = [(17, 2), (33, 2), (41, 2), (57, 2), (65, 1), (105, 1)]
+PAIRS_U = [(5, 2), (13, 2), (17, 2), (21, 2), (33, 2)]
+
+
+def main_pairs():
+    for n, mm in PAIRS_S:
+        check_pairs("S", n, n, -4, 4, 8, mm)
+    for m1, mm in PAIRS_U:
+        check_pairs("U", 2*m1, m1, -8, 8, 4, mm)
+    print("(Q2), (QC), (Q1), (Q3) confirmed: n = " + ", ".join(str(n) for n, _ in PAIRS_S)
+          + "; n = 2m, m = " + ", ".join(str(m1) for m1, _ in PAIRS_U))
+
+
 def main(bound, maxm=8):
     nS = nU = 0
     for n in range(9, bound + 1, 8):
@@ -161,4 +254,7 @@ def main(bound, maxm=8):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]) if len(sys.argv) > 1 else 60)
+    args = [a for a in sys.argv[1:] if a != "--pairs"]
+    main(int(args[0]) if args else 60)
+    if "--pairs" in sys.argv:
+        main_pairs()
