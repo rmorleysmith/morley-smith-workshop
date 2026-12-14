@@ -10957,3 +10957,90 @@ Gauss's `r₃(n) = 12(H(4n) − 2H(n))`.
     every squarefree `n ≢ 7 (mod 8)` is a sum of three squares, and 17 holds with no hypothesis.
 
 Done in Lean: 1–19. Gauss's formula holds for every `n` with no named inputs (`LegendreThreeSquares.gauss`).
+
+## Deep run (14 Dec 2026): at-a-glance outlines
+
+Entries of `STRUCTURES.md`: 1.257–1.265. Account: `DEEP-RUN-2026-12-14.md`; plan: `DEEP-RUN-PLAN-PART-2.md`.
+
+### `Ш(11a1/ℚ)[p] = 0` for every prime `p ≠ 11` (1.264)
+
+1. **The chain.** Kolyvagin's descent over `K = ℚ(√−7)` gives `Sel_p(E/K) = ⟨κ(y_K)⟩` from four inputs: the
+   Heegner system, surjectivity of `ρ̄_p` (`p ≠ 5`), no `p`-torsion in `E(K_w)` at bad `w` (`p ≠ 11`), and the
+   local condition of the classes at `w ∣ p`. The last was proved only for `p` inert in `K`.
+2. **The local condition as a predicate.** `DescentClassesVanishAt W p w`: for every conductor `f` prime to
+   `w` and every descent datum over `K[f]`, the class of `D.Q` restricts to zero in `H¹(K_w, E)`. The chain is
+   proved from it (`…_of_local`); the inert case is one instance.
+3. **Good reduction.** `K[f]/K` is unramified at `w ∤ f`, so the restricted cocycle vanishes on an open normal
+   subgroup containing inertia. Claim (U): such a cocycle is a coboundary when `E` has good reduction at `w`.
+4. **(U), reduction to norm zero.** With a Frobenius lift `φ` and `a = c(φ)`: `a ∈ E(M)` for an unramified `M` of
+   degree `f` divisible by the index, `c(φ^f) = 0` is `N_{M/L}(a) = 0`, and if `a = φb − b` then `c − ∂b`
+   vanishes on `φ` and on inertia, hence everywhere.
+5. **Norm zero on the reduced curve.** Over `𝔽_q`, `1 − π` is a non-zero isogeny, onto on `Ẽ(𝔽̄_q)` (Lang,
+   Tau Ceti): `ā = πc − c`, and `N(ā) = 0` puts `c` in `Ẽ(𝔽_{q^f})`.
+6. **Norm zero in the kernel of reduction.** `E₁(M) = Ê(𝔪)` with the filtration `Ê(𝔪^k)`; graded pieces are
+   `𝔪^k/𝔪^{k+1} ≅ 𝔽_{q^f}`, where trace zero is `σy − y` (additive Hilbert 90, proved by counting roots of
+   `X^q − X` and of the trace polynomial); successive approximation in the complete group.
+7. **Assembly.** Reduction is onto (Henselian) and Frobenius-equivariant, so 5 then 6 give 4. With 2–3, the
+   chain runs for every `p ≠ 2, 5, 11` over the one field; `Ш[2]` (Vélu to 11a3) and `Ш[5]` were theorems.
+
+Done in Lean: 1–7. Open: `p = 11` (split multiplicative reduction; the component group has order 5).
+
+### Tunnell's formula with its constant, `n ≡ 3 (mod 8)` (1.262)
+
+1. **Before.** `√n·L(f, 1)·L(f ⊗ χ_{−n}, 1) = (π²/2)·⟨f, f⟩·a(n)²` (Gross's method on two orders of reduced
+   discriminant 32, 1.250/1.256), and `L(f, 1) = ϖ/4`.
+2. **Self-twist.** `f = f₃₂` has CM by `ℤ[i]`: `f ⊗ χ₋₄ = f`. The Rankin–Selberg theorem
+   `⟨f, tr(Θ_K·E₁)⟩ ∝ L(f, 1)·L(f ⊗ χ_D, 1)` has no coprimality hypothesis, so at `D = −4` its right side is
+   `L(f, 1)²`.
+3. **The trace.** When every prime of `N` divides `D`, `E₁^{(N, D)} = N·Θ_K(Nz)` and the trace over the cosets is
+   `N·Θ_K(z)·Θ_K(ez)`, `N = e|D|` (a sum of `Θ_K` over lower unipotent translates). Here `32·Θ(z)Θ(8z)`.
+4. **Projection.** `32·Θ(z)Θ(8z) − 4f` is a `T₅`-eigenform of eigenvalue `6` (nine coefficients, Sturm), and
+   `T₅f = −2f`, so it is orthogonal to `f`: `⟨f, 32ΘΘ(8·)⟩ = 4⟨f, f⟩`.
+5. **Norm.** 2–4 give `⟨f, f⟩ = ϖ²/(8π²)`; with 1, `L(E_n, 1) = a(n)²·ϖ/(4√n)`.
+
+Done in Lean: 1–5, and the same at `D = −8` (`L(f ⊗ χ₋₈, 1) = ϖ/(2√2)`).
+
+### The classes `n ≡ 1 (mod 8)` and `n = 2m`, `m ≡ 1 (mod 4)` (1.261)
+
+1. **Orders.** `S = ℤ[i] + 4𝒪_H`, `U = ℤ[i+j] + 4𝒪_H`: reduced discriminant 32, type number 1, class numbers 4
+   and 2; `(θ_S − θ_ab)/4 = (θ_U − θ_J)/2 = f₃₂`.
+2. **Counts.** Embeddings of `ℤ[√−n]` (resp. `ℤ[√−2m]`) are sorted by a type at 2; `2a(n) = N₀₀ − N₁₁`,
+   `2b(m) = N₀ − N₁`.
+3. **Analytic side.** As above, with the 2-part of the trace taken first: `tr_{32|D| → 32n₀} = 32·Θ_K(z)Θ_K(N′z)`,
+   `N′ = 8, 4`.
+4. **Named input.** The trace from `Γ₀(32n₀)` to `Γ₀(32)` of that product is the theta combination weighted by
+   the embedding numbers (`TraceOddS`, `TraceOddU`; true at `n = 1`, `m = 1`).
+5. **Conclusion from 4.** `L(f ⊗ χ_{−4n}, 1) = a(n)²·ϖ/(4√n)`, `L(f ⊗ χ_{−8m}, 1) = b(m)²·ϖ/(2√(2m))`.
+
+Done in Lean: 1–3, 5. Open: 4 (odd-part local trace with the level and the modulus sharing 2; the coefficients as
+a genus sum).
+
+### Modularity at prime level by theta series (1.257–1.260)
+
+1. **Newform.** Sign `−1` (37a, 43, 53, 61, 389): the anti-invariant vector `(θ_1 − θ_2)/2` of the dual family
+   of a maximal order; genus one (17, 19): `(θ_A − θ_B)/2` for the two classes. Hecke relations below the Sturm
+   bound make it a `Newform N 2`; the Fricke sign comes from the duality.
+2. **Functions.** `x = G/F` with `F` a power of `φ = 2f` and `G` in the products of the theta series (plus one
+   Rankin–Cohen bracket at 17, 19); `h = F·ϑG − G·ϑF`.
+3. **Identity.** `4h² = φ²·F·(4G³ + b₂G²F + 2b₄GF² + b₆F³)`: an identity of modular forms of one weight,
+   checked by a Kronecker certificate up to the Sturm bound.
+4. **Honda.** The identity says `q·dx/dq = f·(2y + a₁x + a₃)` on the curve; the formal logarithm is then
+   `Σ a_n qⁿ/n`, and its Hecke relations at `p` give `a_p(f) = a_p(E)` at every prime of good reduction.
+5. **Consequences.** `L(E, s) = L(f, s)`, continuation; odd order at 1 for sign `−1`, `L(E, 1) > 0` for sign `+1`
+   (a box bound on `f(it)`).
+
+Done in Lean: 1–5 at 17, 19, 37 (both curves), 43, 53, 61, 389.
+
+### The Schottky form by power sums (1.263)
+
+1. **One family of codes.** `E₈ = D₈⁺` and `D₁₆⁺` are Construction A of `d_{2k}⁺ = {(a₁, a₁+ε, …) : Σ aᵢ = 0}`,
+   `k = 4, 8`.
+2. **Theta series.** In degree `n`, `Θ_{D_{2k}⁺}(Z) = Σ_{c} Π_m X_{c_m}` over `k`-tuples in the code, `X_α` the
+   second-order theta constants.
+3. **Character sum.** Resolving `Σ aᵢ = 0` by characters of `(ℤ/2)ⁿ`: `2ⁿ·Θ = Σ_{e, s} Q_{e,s}^k`,
+   `Q_{e,s} = Σ_α (−1)^{s·α} X_α X_{α+e}`.
+4. **`J⁽ⁿ⁾`.** `4ⁿ·J⁽ⁿ⁾ = (Σ Q⁴)² − 2ⁿ·Σ Q⁸`. In degree 2 six of the sixteen `Q` vanish identically and the
+   right side is zero as a polynomial in four variables.
+5. **Degrees `≥ 4`.** `ΦJ⁽ⁿ⁺¹⁾ = J⁽ⁿ⁾` and `J⁽⁴⁾ ≠ 0` give `J⁽ⁿ⁾ ≠ 0`.
+
+Done in Lean: 1–5. Open: degree 3, where the polynomial of 4 is non-zero and vanishes on the theta constants.
