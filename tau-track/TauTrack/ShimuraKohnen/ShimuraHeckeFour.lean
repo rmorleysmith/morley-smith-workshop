@@ -16,6 +16,10 @@ For `λ ≥ 2` even, a fundamental discriminant `D > 0`, the `D`-th Shimura lift
 * **`heckeT_two_shkLinPos`**: `T₂ (Φ_D H) = Φ_D (T(4) H)`;
 * `heckeT_two_shkLinPos_of_eigen`: a `T(4)`-eigenform is sent by every `Φ_D` to a
   `T₂`-eigenvector with the same eigenvalue.
+* `heckeFour_eq_smul_of_lift`: conversely, if one lift is injective and sends `H` to a multiple
+  of a `T₂`-eigenvector of eigenvalue `a`, then `T(4) H = a H`;
+* `kohnen_relation_of_eigen`: Kohnen's relation at every fundamental `D > 0` for a
+  `T(4)`-eigenform.
 
 No hypotheses.
 -/
@@ -340,6 +344,17 @@ theorem heckeT_two_shkLinPos_of_eigen {D : ℤ} (hD : Int.IsFundamentalDiscr D) 
     heckeTCuspLevelOne ((2 * lam : ℕ) : ℤ) 2 (shkLinPos hD hDpos hlam he H) =
       a • shkLinPos hD hDpos hlam he H := by
   rw [heckeT_two_shkLinPos, hH, map_smul]
+
+/-- **Eigenforms of `T(4)` from an injective lift.**  If a Shimura lift `Φ_D` is injective and
+sends `H` to a multiple of a `T₂`-eigenvector of eigenvalue `a`, then `T(4) H = a H`. -/
+theorem heckeFour_eq_smul_of_lift {D : ℤ} (hD : Int.IsFundamentalDiscr D) (hDpos : 0 < D)
+    {lam : ℕ} (hlam : 2 ≤ lam) (he : Even lam) {H : PosPlusCuspForm lam}
+    {f : CuspForm 𝒮ℒ ((2 * lam : ℕ) : ℤ)} {a c : ℂ}
+    (hinj : Function.Injective (shkLinPos hD hDpos hlam he))
+    (hf : heckeTCuspLevelOne ((2 * lam : ℕ) : ℤ) 2 f = a • f)
+    (hH : shkLinPos hD hDpos hlam he H = c • f) : heckeFour he H = a • H := by
+  apply hinj
+  rw [← heckeT_two_shkLinPos, hH, map_smul, map_smul, hf, hH, smul_comm]
 
 /-- **Kohnen's relation for a `T(4)`-eigenform**: if `T(4) H = a H`, then
 `c_H(4D) + χ_D(2) 2^{λ-1} c_H(D) = a c_H(D)` at every fundamental discriminant `D > 0`. -/

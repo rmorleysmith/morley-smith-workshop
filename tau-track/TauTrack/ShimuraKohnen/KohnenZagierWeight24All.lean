@@ -1,5 +1,5 @@
 import TauTrack.ShimuraKohnen.KohnenZagierWeight24Five
-import TauTrack.ShimuraKohnen.PlusHeckeFour
+import TauTrack.ShimuraKohnen.ShimuraHeckeFour
 
 /-!
 # Kohnen–Zagier in dimension two at every fundamental discriminant `D > 0`
@@ -11,7 +11,8 @@ For the two normalised Hecke eigenforms `f` of weight `24` and their Kohnen form
 * `heckeFour_kohnenForm`: `T(4) g = a_f(2) g`.  The space is two-dimensional and a form in it is
   determined by `c(1)`, `c(4)`; the two coefficients of `T(4) g` are `c_g(4) + 2¹¹` and
   `c_g(16) + 2²³`, and the identities needed are `c_g(4) = a − 2¹¹` and the quadratic equation
-  of `a`;
+  of `a`; `heckeFour_kohnenForm_of_lift` is a second derivation, from `T₂ Φ₁ = Φ₁ T(4)` and the
+  injectivity of `Φ₁`;
 * `kohnen_relation`: Kohnen's relation `c_g(4D) + χ_D(2) 2¹¹ c_g(D) = a_f(2) c_g(D)` at every
   fundamental discriminant `D > 0` — the `D`-th coefficient of `T(4) g = a g`;
 * `shkLinPos_kohnenForm`: the `D`-th Shimura lift sends `g` to a multiple of `f`,
@@ -53,6 +54,13 @@ theorem heckeFour_kohnenForm (f : Newform 1 ((2 * (2 * 6) : ℕ) : ℤ)) :
       a2 f * (kohnenForm f).coeff 4
     rw [kohnenForm_coeff_sixteen, kohnenForm_coeff_four, kohnenForm_coeff_one]
     linear_combination (-1 : ℂ) * a2_sq f
+
+/-- The same eigenform property from the intertwining relation `T₂ Φ₁ = Φ₁ T(4)` and the
+injectivity of `Φ₁`; this derivation uses neither `c_g(16)` nor the quadratic equation of `a`. -/
+theorem heckeFour_kohnenForm_of_lift (f : Newform 1 ((2 * (2 * 6) : ℕ) : ℤ)) :
+    heckeFour (even_two_mul 6) (kohnenForm f) = a2 f • kohnenForm f :=
+  heckeFour_eq_smul_of_lift Int.isFundamentalDiscr_one zero_lt_one (by norm_num)
+    (even_two_mul 6) S1_injective (heckeT_two_nf f) (S1_kohnenForm f)
 
 /-- **Kohnen's relation at every fundamental discriminant `D > 0`**:
 `c_g(4D) + χ_D(2) 2¹¹ c_g(D) = a_f(2) c_g(D)`. -/
