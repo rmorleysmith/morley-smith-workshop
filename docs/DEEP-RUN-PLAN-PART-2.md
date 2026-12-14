@@ -70,4 +70,41 @@ Held until the build agents finish, because each edit rebuilds the file and what
 
 ## 7. The pieces not yet attempted
 
-Filled in from the third scan (Siegel forms at level `N`, higher genus, Kohnen–Zagier in several dimensions, the Heegner system at level 37).
+From the third scan. Line counts are estimates made by reading the code, not by writing it.
+
+### 7.1 Siegel modularity at level `N`
+
+- **Exists.** Scalar forms for `Sp(2n, ℤ)` only (`Siegel/Form.lean`); `Sp(2n, ℤ) = ⟨gJ, gT S, gU U⟩` (`standardSubgroup_eq_top`); the three generator laws for the vector-valued theta series on `ℂ[(L^∨/L)ⁿ]` (`siegelThetaVec_gT`, `_gU`, `_gJ`, `Braiding/SiegelMetaplecticTower.lean`); the block factorisation and Φ on components; the Fricke law for quaternary lattices; in genus 1, the Weil representation of `Mp₂(ℤ)` and TauCeti's Hecke–Schoeneberg theorem for `Γ₀(N)` (`thetaFormGamma0`). The lifts `yoshidaCusp11`, `yoshidaCusp37b`, `yoshidaDiag37a` are plain functions.
+- **Missing.** Any subgroup `Γ₀⁽ⁿ⁾(N)`; a form structure with level; the generator laws combined into one statement for every `γ`; the statement that `e₀` is an eigenvector of the level-`N` subgroup.
+- **Route.** (1) Heisenberg operators on `ℂ[Aⁿ]` with scalar commutant, and covariance of the three generator operators; (2) by closure induction every `γ` has an operator `R(γ)` covariant for `γ mod N`; (3) for `C ≡ 0 (mod N)` the explicit `weilTSiegel(ABᵀ) ∘ weilUSiegel(A)` has the same covariance and fixes `e₀`, so `Θ_L(γZ) = c(γ)·j(γ, Z)^k·Θ_L(Z)` with `c` a character; (4) `c = χ_L(det D)` by restriction to a block-diagonal point and the genus-1 theorem, which needs generators of `Γ₀⁽ⁿ⁾(N)`; (5) the form structure. About 2 200–2 800 lines. Risk: step 4, and the phases in `ℚ/ℤ`. Schur's lemma in step (2)–(3) replaces the genus-`n` Gauss sums.
+- **Stage.** Steps 1–3 give modularity up to an unidentified character, which is already a statement about `Γ₀⁽²⁾(N)`; that is the first target.
+
+### 7.2 Witnesses in `ker Φ`
+
+- **Exists.** `ΦJ⁽ⁿ⁺¹⁾ = J⁽ⁿ⁾`, `J⁽¹⁾ = 0`, `J⁽⁴⁾ ≠ 0`, `χ₁₀` cuspidal. `J⁽²⁾ = 0` and `J⁽³⁾ = 0` are conditional on `S₈(Γ₂) = S₈(Γ₃) = 0` (Igusa), so "`J⁽⁴⁾` is a cusp form" is conditional.
+- **Small fills.** `J⁽ⁿ⁾ ≠ 0` for every `n ≥ 4` from `phi_schottky` (about 30 lines).
+- **`J⁽²⁾ = 0` without Igusa.** The genus-2 theta series of a Construction A lattice is the joint weight enumerator of its code (`Hub/CodeTheta.lean`, `tsum_code_factor`); the joint enumerators of `e₈ ⊕ e₈` and `d₁₆⁺` agree (checked by script). A kernel check over the pairs of codewords, 500–900 lines.
+- **`J⁽³⁾ = 0`.** The genus-3 joint enumerators differ in 471 monomials, so the equality is not a polynomial identity of enumerators; it needs a relation among thetanulls or a bound on the coefficients that decide a form. Options: Siegel's reduction to `r(L, T)` with small trace (1 800–3 000 lines); the degree-16 relation from Riemann's quartic identity, checked by a Kronecker evaluation (2 500–3 500); Kneser's 1967 argument (to be read first). This is the step that would make "`J⁽⁴⁾` is a non-zero cusp form" unconditional.
+- **Genus `≥ 5`.** Nothing exists; theta series with pluriharmonic coefficients are the candidate.
+
+### 7.3 Kohnen–Zagier beyond dimension one
+
+- **Exists.** The formula in all six one-dimensional level-one spaces, every fundamental `D` of the right sign; Hecke equivariance at `D = −4` for all `n`, and for general `D` on eigenforms; `T(p²)` on the plus space, commuting, with a common eigenform; the adjoint of the lift; `dim J^cusp_{k,1} = dim S_{2k−2}`. Dimension one enters only in the last step.
+- **Missing.** Multiplicity one in the plus space; `T(p²)` Hermitian for the Petersson product there (the real gap).
+- **Route.** (1) the averaged formula `c_{P_D}(|D|) ∝ Σ_f L(f ⊗ χ_D, λ)/⟨f, f⟩` in every dimension (500–800 lines, low risk); (2) Kohnen's isomorphism at weight 30, the first two-dimensional case, by a 2×2 determinant (600–1 000); (3) orthogonality of the eigenbasis (1 500–2 500 per weight through the ray identity for the adjoint).
+- **Small fill.** `L(Δ, n) > 0` at odd `n` from `peterssonInner_discriminant` and `L_delta_two_pos` (under 100 lines); with it the positivity statement covers the whole critical strip.
+
+### 7.4 The Heegner system at level 37
+
+- **Exists.** `kolyvagin_37a1_of_heegnerPoints` and `rank_and_sha_37a1_three_of_heegnerPoints`, whose only hypothesis is the Heegner system; `X37`, `Y37`, `tauQ37`, `relZ37`, `traces37`, `newform37`.
+- **Level 11 file, by section.** Generic in the level: the conductor bound and sublattices, the trace relation, the Frobenius congruence, conjugation and the assembly (about 4 500 of 6 166 lines, plus 1 800 of the Kronecker file). Specific to 11: the bridge `j = J₁(X, Y)` and the 12-point fibre.
+- **Differences at 37.** `j` is not a function on `37a1 = X₀(37)/w`; it is replaced by `j + j∘w` and `j·(j∘w)` as polynomials in `x, y`, with a 38-point fibre. The identities have weight about 100 and Sturm bound about `q³¹⁷`, which is the size the Kronecker certificate was built for. The map `ℍ → E(ℂ)` must be defined as an integral.
+- **Route.** Factor the generic core out beside the untouched level-11 file; instantiate first at level 17 or 19 (genus 1, the level-11 architecture carries over); then 37. About 5 000–6 000 lines at 37 after the core.
+
+## 8. Order
+
+1. In progress: §2 stage 1, §3 (norm), §5 (levels), the classes `n ≡ 1, 2`.
+2. Small fills: §7.2 (`J⁽ⁿ⁾ ≠ 0`, `J⁽²⁾ = 0`), §7.3 (odd values of `L(Δ, s)`).
+3. Next large pieces, by value against cost: §2 stage 2 (BSD for 11a1 complete); §7.1 steps 1–3; §7.3 (1)–(2); §7.4 generic core.
+4. Promotion: §4.2 now; §4.3 batch by batch; §4.1 with its conversion script.
+5. §6 when the builds are quiet.
