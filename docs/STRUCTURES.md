@@ -8775,3 +8775,32 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Classical link.** Kolyvagin (1988, 1990); Gross–Zagier (1986) for the index; Silverman (1990) for the difference between the canonical and the naive height. The link made here: no Mordell–Weil generator and no regulator are needed. Since `2T` is integral, integrality descends to `2R`; the height bound makes the search finite; the doubling formula and torsion-freeness finish. The explicit constants come from Bézout identities for the duplication forms, not from Silverman's general bounds.
 - **Could parallel.** The same four steps for the Heegner points of 37a1 and for any Heegner point with an integral multiple; the height comparison `DupBounds` is stated for every integral Weierstrass equation.
 - **Open.** The split primes (Mazur's control theorem, or a third imaginary quadratic field: each new field with a Kolyvagin theorem removes the primes inert in it); `p = 11` (Tate uniformisation).
+
+### 1.257 Level 43: the newform of 43a1 as a half-difference of theta series, modularity of 43a1, `L(43a1, 1) = 0`, and the orbital vanishing from the dual family
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only):
+  - `Siegel/EvenQuatGramCusp.lean`: **`EvenQuatGram.halfDiffCusp`**: for two even quaternary Gram matrices of prime level `N`, `(θ_c − θ_d)/2` is a cusp form of weight 2 on `Γ₀(N)`, with its `q`-expansion (`qExpansion_halfDiffCusp_coeff`).
+  - `BSDLadder/KroneckerTheta.lean`: `thetaZ`, `agree_thetaZ_of_boxPow`: the packed-histogram table of 1.255 for every `EvenQuatGram N`.
+  - `BSDLadder/Newform43.lean`: **`newform43 : Newform 43 2`** with underlying form `(θ_{2,2} − θ_{2,3})/2` in the notation of `PrimeLevelDuality/Level43.lean`; `frickeSign_newform43 = 1`, `odd_analyticRank_newform43`, **`L_newform43_one : L(f₄₃, 1) = 0`**.
+  - `BSDLadder/X0FortyThreeShells.lean`, `X0FortyThreeCurve.lean`: **`rel43`**, the weight-20 identity `4h² = φ²·F·(4G³ + 4G²F + F³)` in `ℤ⟦q⟧` (`x = G/F`, `y² + y = x³ + x²`), by a Kronecker certificate to `q⁷³` and Sturm's bound in `M₂₀(Γ₀(43))`.
+  - `BSDLadder/Curve43a1.lean`, `Traces43Honda.lean`: **`traces43`**, **`modularity_E43Q`** (`a_n(E) = a_n(f₄₃)` for all `n`), `LFunction_E43Q_eq_halfDiff`, `exists_isContinuationOn_univ_E43Q`.
+  - `BSDLadder/Analytic43.lean`: **`continuation_E43Q_one_eq_zero`**, `analyticOrder_odd_E43Q`: every continuation of `L(43a1, s)` vanishes at 1 to odd order.
+  - `GrossZagier/OrbitalBocherer43.lean`: **`orbitalBochererSum43a_eq_zero`** (the level-43 form of `orbitalBochererSum37a_eq_zero`), `orbitalSum_bilinear_eq_zero`.
+  - Generator: `scripts/numerics/level43_lean.py`. No named inputs.
+- **Statement.** The anti-invariant vector of the dual family at level 43 (1.253) is a newform: its theta combination is the eigenform of 43a1, the curve is parametrised by theta series of the same lattices, and the vanishing of the class-weighted orbital sums is a statement about that form.
+- **Classical link.** Eichler's basis problem at prime level; Honda (1968); Gross (1987) for the class-weighted sums. The link made here: the sign of the functional equation, the central zero and the orbital vanishing all come from the one permutation `w` of the classes.
+- **Could parallel.** Levels 53 and 61 (the dual families exist, 1.253); any prime level with a one-dimensional anti-invariant space.
+- **Open.** `rank 43a1(ℚ) = 1` and the order of vanishing exactly 1; the Siegel-form version of the orbital statement (at level 37 it uses lattices specific to that level).
+
+### 1.258 37b1: modularity by a theta parametrisation of `X₀(37) → 37b1`, `L(37b1, 1) > 0`, and the datum of the tower
+
+- **Status.** Proved in Lean (14 Dec 2026; standard axioms only):
+  - `BSDLadder/X0ThirtySevenBShells.lean`, `X0ThirtySevenBCurve.lean`: **`rel37b`**, the weight-20 identity `4h² = (θ_A − θ_B)²·F·(4G³ + 4G²F − 92GF² − 199F³)` in `ℤ⟦q⟧`, with `F`, `G` quadratic in the theta series of `gramA`, `gramB`, `gramC` and `x = G/F`; Kronecker certificate to `q⁶³`, Sturm in `M₂₀(Γ₀(37))`.
+  - `BSDLadder/EichlerShimura37b.lean`: `curve37b1 = [0, 1, 1, −23, −50]`, **`traces37b`** (every prime), **`modularity_37b1`**, `eq_L_cusp37b_one`, `exists_isContinuationOn_univ_E37bQ`.
+  - `BSDLadder/Rank37bValue.lean`: `frickeSign_newform37b = −1`; `f_b(it) > 0` for all `t > 0`; **`L_cusp37b_one_re_pos`**.
+  - `GrossZagier/SiegelMetaplecticBSD37b.lean`: **`datum37b1`**, `continuation_E37bQ_one`, **`analyticOrderAt_E37bQ`** (order 0 at `s = 1`), `matchesTateBSD_37b1_iff`.
+  - Generator: `scripts/numerics/x0_37b_lean.py`. No named inputs.
+- **Statement.** The second curve of conductor 37 is now attached to its newform inside the corpus, and the tower statement `siegelMetaplecticBSD_37b1` has a curve: the central value is real, positive, and equal to the value at 1 of every continuation of `L(37b1, s)`.
+- **Classical link.** Mazur–Swinnerton-Dyer (1974) for `X₀(37)` and its two quotients; Honda (1968). The link made here: `x·F` lies in the six-dimensional span of products of the three theta series although that span is a proper part of `M₄(Γ₀(37))`; positivity on the imaginary axis from the Fricke relation and `4π² > 37`.
+- **Could parallel.** Positivity of central values for other forms with Fricke sign `−1` and small level (the argument needs `4π² > N`).
+- **Open.** `rank 37b1(ℚ) = 0` by descent (the 3-isogeny), which would give the rank clause as for 11a1 and 37a1.
