@@ -242,6 +242,15 @@ theorem tunnell_central_value_mod8_eq_1_of_genusCountS (hn : n % 8 = 1)
   tunnell_central_value_mod8_eq_1_of_traceOdd hn hD_fund ⟨4, by omega⟩
     ((traceOddS_iff_genusCountS (by omega) hD_fund ⟨4, by omega⟩ _).mpr hB)
 
+/-- The criterion for `n ≡ 1 (mod 8)` from (B): `L(f₃₂ ⊗ χ_{−4n}, 1) = 0 ⟺ a(n) = 0`. -/
+theorem L_twist_eq_zero_iff_of_genusCountS (hn : n % 8 = 1)
+    (hD_fund : Int.IsFundamentalDiscr (-(4 * n : ℤ))) [NeZero (-(4 * n : ℤ)).natAbs]
+    (hB : GenusCountS n hD_fund (isFundamentalDiscr_natCast_of_neg_four_mul (by omega) hD_fund)) :
+    ModularForm.L two_pos (twistChiD 32 hD_fund eta32FormGamma0) 1 = 0 ↔
+      (tunnellSeries 1).coeff n = 0 :=
+  L_twist_eq_zero_iff_of_traceOddS hn hD_fund ⟨4, by omega⟩
+    ((traceOddS_iff_genusCountS (by omega) hD_fund ⟨4, by omega⟩ _).mpr hB)
+
 end ClassS
 
 /-! ## The class `n = 2m`: `D = −8m` -/
@@ -348,6 +357,15 @@ theorem tunnell_central_value_even_of_genusCountU (hm : m % 4 = 1)
       (((tunnellSeries 2).coeff m : ℤ) : ℂ) ^ 2 *
         ((lemniscateConstant / (2 * Real.sqrt (2 * m : ℝ)) : ℝ) : ℂ) :=
   tunnell_central_value_even_of_traceOdd hm hD_fund ⟨8, by omega⟩
+    ((traceOddU_iff_genusCountU hm hD_fund ⟨8, by omega⟩ _).mpr hB)
+
+/-- The criterion for `n = 2m` from (B): `L(f₃₂ ⊗ χ_{−8m}, 1) = 0 ⟺ b(m) = 0`. -/
+theorem L_twist_eq_zero_iff_of_genusCountU (hm : m % 4 = 1)
+    (hD_fund : Int.IsFundamentalDiscr (-(8 * m : ℤ))) [NeZero (-(8 * m : ℤ)).natAbs]
+    (hB : GenusCountU m hD_fund (isFundamentalDiscr_natCast_of_neg_eight_mul hm hD_fund)) :
+    ModularForm.L two_pos (twistChiD 32 hD_fund eta32FormGamma0) 1 = 0 ↔
+      (tunnellSeries 2).coeff m = 0 :=
+  L_twist_eq_zero_iff_of_traceOddU hm hD_fund ⟨8, by omega⟩
     ((traceOddU_iff_genusCountU hm hD_fund ⟨8, by omega⟩ _).mpr hB)
 
 end ClassU

@@ -1,5 +1,8 @@
 """The interface (F) between the trace side and the coefficient side, in the shape of the Lean
-definitions `genusSumS`, `genusSumU` (TauTrack/GrossZagier/TunnellClassesGenus.lean).
+definitions `genusSumS`, `genusSumU` (TauTrack/GrossZagier/TunnellClassesGenus.lean; they unfold
+to `oddTraceRHS` of TunnellClassesOddTrace.lean and `genusInteriorTw`, `genusTermTw`, `rGenusTw`
+of TunnellClassesLocal.lean).  The identities (I2) for m = 0..8 are the Lean propositions
+`GenusCountS n`, `GenusCountU m'`.
 
 For a positive odd fundamental discriminant Do (Do = n for the class n = 1 mod 8, Do = m' for
 n = 2m', m' = 1 mod 4; Do = 1 allowed), a character psi (chi_{-4}, resp. chi_{-8}), N' (8, resp. 4)
@@ -13,7 +16,7 @@ and D = D2 * Do (D2 = -4, resp. -8):
     oddTraceRHS(m) = c0^2                                                      (m = 0),
                    = c0 r_K(m) + [N' | m] c0 r_K(m/N') + genusInteriorTw(m * Do)   (m >= 1),
 
-with c0 = h(D)/(2u) and r_K(m) = sum_{d | m} chi_D(d).  genusSumS(n, m) is oddTraceRHS for
+with c0 = h(D)/(2u) = -B_{1, chi_D}/2 (`thetaKConstTerm`) and r_K(m) = sum_{d | m} chi_D(d).  genusSumS(n, m) is oddTraceRHS for
 (N', Do, psi, D) = (8, n, chi_{-4}, -4n); genusSumU(m', m) is the one for (4, m', chi_{-8}, -8m').
 
 Asserted, in exact integer arithmetic, for every squarefree n = 1 (mod 8), n <= bound, and every
@@ -31,7 +34,9 @@ squarefree m' = 1 (mod 4), m' <= bound (default bound 520):
       the divisors D1 of D prime to 2), as implemented in tunnell_classes_cycles.gross_formula;
  (I5) the consequence used for the central value: with F = genusSum,
       4 * (6 F(1) - F(5)) = (N00 - N11)^2 + (N01 - N10)^2 = 4 a(n)^2            (class S),
-      4 * (6 F(1) - F(5)) = 2 (N0 - N2)^2 = 8 b(m')^2                           (class U).
+      4 * (6 F(1) - F(5)) = 2 (N0 - N2)^2 = 8 b(m')^2                           (class U);
+ (I6) the constant of the Lean definition: -B_{1, chi_D}/2 = h(D)/(2u), with
+      B_{1, chi} = (1/|D|) sum_{a = 1}^{|D|} chi(a) a.
 
 Run:  ~/Math/.venv/bin/python scripts/numerics/tunnell_classes_interface.py [bound] [maxm]
 """
@@ -139,11 +144,23 @@ def class_number(D):
     return h
 
 
+def const_term(D):
+    """c0 = h(D)/(2u), asserted equal to -B_{1, chi_D}/2 (I6)."""
+    u = {-4: 2, -3: 3}.get(D, 1)
+    c0 = Fr(class_number(D), 2*u)
+    assert c0 == -Fr(sum(kron(D, a)*a for a in range(1, -D + 1)), -D)/2, ("I6", D)
+    return c0
+
+
+_C0 = {}
+
+
 def odd_trace_rhs(Np, Do, D2, m):
     D = D2*Do
     psi = lambda k: kron(D2, k)
-    u = {-4: 2, -3: 3}.get(D, 1)
-    c0 = Fr(class_number(D), 2*u)
+    if D not in _C0:
+        _C0[D] = const_term(D)
+    c0 = _C0[D]
     if m == 0:
         return c0*c0
     rK = lambda k: sum(kron(D, d) for d in sp.divisors(k))
