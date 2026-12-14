@@ -454,15 +454,37 @@ the corresponding inert-case development as a guide:
   the Petersson product. The odd part needs `localTraceSum` for a character `χ₂·χ_odd` whose
   `2`-part has conductor dividing the level.
 
-Proposed order of work:
+Order of work:
 
-1. the trace over the `2`-part (four or eight cosets) for general `D`, as above;
+1. the trace over the `2`-part (four or eight cosets) for general `D`: **in Lean**
+   (`TunnellClassesTwoPart.lean`). For `|D| = q₁q₂`, `1 < q₁`, a level `N = e·q₂` every prime of
+   which divides `D`, and `[Γ₀(Nq₁) : Γ₀(N|D|)] = q₂`,
+   `qExpansion_traceMF_thetaKE1Prod_coeff_mul`: the trace `Γ₀(N|D|) → Γ₀(Nq₁)` of
+   `Θ_K·E₁^{(N,D)}` has `k`-th coefficient `N·Σ_j a(k − ej)a(j)`, that is, it is
+   `N·Θ_K(z)Θ_K(ez)`. The case `q₁ = 1` is `CentralValue32.qExpansion_traceMF_thetaKE1Prod_coeff`.
+   At level `32`: `qExpansion_traceTwo_S_coeff` (`D = −4n`, `n` odd: `32Θ_K(z)Θ_K(8z)` on
+   `Γ₀(32n)`), `qExpansion_traceTwo_U_coeff` (`D = −8m`, `m` odd: `32Θ_K(z)Θ_K(4z)` on
+   `Γ₀(32m)`). The hypotheses are reduced accordingly (`TunnellClassesReduced.lean`):
+   `TraceOddS n`, `TraceOddU m` are the identities for the trace `Γ₀(32n₀) → Γ₀(32)` of these two
+   forms, with witnesses `traceOddS_one`, `traceOddU_one`, and
+   `tunnell_central_value_mod8_eq_1_of_traceOdd`, `tunnell_central_value_even_of_traceOdd` give
+   the central values from them (the Petersson product with a trace taken in two steps is the
+   product with the whole trace, `peterssonInnerCosetsMF_traceMF_traceMF`);
 2. the `q`-expansion of `tr^{32n₀}_{32}(Θ_K·V_{N'}Θ_K)` by the local sums at odd `q | D`
-   (statement: `32·`(F));
+   (statement: `32·`(F)); the cosets are `Γ₀(32)/Γ₀(32n₀) ≅ P¹(ℤ/n₀)`, and for `γ ∈ Γ₀(32)` the
+   matrix `γ⁻¹ mod |D|` is upper triangular modulo `q₂`, so `localF` factors as `χ₂(d)` times
+   the local sum at `n₀`;
 3. the Brandt side: coefficient `m ≤ 8` of `grossThetaS(N₀₀, N₀₁, N₁₀, N₁₁)` and
    `4·grossThetaU(N₀, N₁)` as the same genus sum; by the Sturm bound only `m ≤ 8` is needed;
-4. discharge `TraceHeightS`, `TraceHeightU`; the criterion for the two classes then follows as
-   in `TunnellCongruentNumber` (non-vanishing ⟺ `a(n) ≠ 0`, resp. `b(n') ≠ 0`).
+4. discharge `TraceOddS`, `TraceOddU`; the criterion for the two classes then follows as in
+   `TunnellCongruentNumber` (non-vanishing ⟺ `a(n) ≠ 0`, resp. `b(n') ≠ 0`:
+   `L_twist_eq_zero_iff_of_traceOddS`, `L_twist_eq_zero_iff_of_traceOddU` are in Lean, from the
+   trace identities). The identification of `L(E_n, s)` with `L(f₃₂ ⊗ χ_{−4n}, s)` follows
+   `TunnellCongruentNumber.congruentCurve_LFunction_eq` for odd `n`. For even `n = 2m` the
+   equation `y² = x³ − 4m²x` has `Δ = 2¹²m⁶`, so the criterion `p¹² ∤ Δ` of
+   `LFunction_baseChange_prime_pow_succ_of_additive` does not apply at `p = 2`; minimality at `2`
+   needs the direct argument (a change of variables with `u = 2` forces `4 | r`, `2 | s`,
+   `4 | t`, and then `16 | 4m²`).
 
 ## 9. Tables
 
