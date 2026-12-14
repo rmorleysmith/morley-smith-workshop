@@ -83,6 +83,8 @@ From the third scan. Line counts are estimates made by reading the code, not by 
 
 ### 7.1 Siegel modularity at level `N`
 
+**Update (14 Dec 2026).** Steps 1–5 are done (STRUCTURES 1.270, `docs/SIEGEL-LEVEL.md`): `Γ₀⁽ⁿ⁾(N)`, its generators, the law `Θ_L(γZ) = χ_L(det D)·det(CZ + D)^k·Θ_L(Z)` in every degree, `SiegelLevelForm`, and the lifts at 11 and 37 as elements. The estimate below was 2 200–2 800 lines; it took 2 484. Next: Φ at every cusp and cuspidality of the lifts.
+
 - **Exists.** Scalar forms for `Sp(2n, ℤ)` only (`Siegel/Form.lean`); `Sp(2n, ℤ) = ⟨gJ, gT S, gU U⟩` (`standardSubgroup_eq_top`); the three generator laws for the vector-valued theta series on `ℂ[(L^∨/L)ⁿ]` (`siegelThetaVec_gT`, `_gU`, `_gJ`, `Braiding/SiegelMetaplecticTower.lean`); the block factorisation and Φ on components; the Fricke law for quaternary lattices; in genus 1, the Weil representation of `Mp₂(ℤ)` and TauCeti's Hecke–Schoeneberg theorem for `Γ₀(N)` (`thetaFormGamma0`). The lifts `yoshidaCusp11`, `yoshidaCusp37b`, `yoshidaDiag37a` are plain functions.
 - **Missing.** Any subgroup `Γ₀⁽ⁿ⁾(N)`; a form structure with level; the generator laws combined into one statement for every `γ`; the statement that `e₀` is an eigenvector of the level-`N` subgroup.
 - **Route.** (1) Heisenberg operators on `ℂ[Aⁿ]` with scalar commutant, and covariance of the three generator operators; (2) by closure induction every `γ` has an operator `R(γ)` covariant for `γ mod N`; (3) for `C ≡ 0 (mod N)` the explicit `weilTSiegel(ABᵀ) ∘ weilUSiegel(A)` has the same covariance and fixes `e₀`, so `Θ_L(γZ) = c(γ)·j(γ, Z)^k·Θ_L(Z)` with `c` a character; (4) `c = χ_L(det D)` by restriction to a block-diagonal point and the genus-1 theorem, which needs generators of `Γ₀⁽ⁿ⁾(N)`; (5) the form structure. About 2 200–2 800 lines. Risk: step 4, and the phases in `ℚ/ℤ`. Schur's lemma in step (2)–(3) replaces the genus-`n` Gauss sums.
@@ -120,6 +122,6 @@ From the third scan. Line counts are estimates made by reading the code, not by 
 
 1. The odd-part trace for the classes `n ≡ 1, 2 (mod 8)` is done (STRUCTURES 1.269); in progress: the coefficient count `GenusCountS/U`. Earlier wording: the odd-part trace and coefficient count of the classes `n ≡ 1, 2`. Done: §2 (BSD for 11a1, `Ш = 0`), §7.2 (`J⁽³⁾ = 0`), §3 (norm and constant), §5 (levels 17, 19, 43, 53, 61 and 37b1).
 2. Small fills, done: §7.2 (`J⁽ⁿ⁾ ≠ 0`, `J⁽²⁾ = 0`), §7.3 (odd values of `L(Δ, s)`).
-3. Next large pieces, by value against cost: §7.1 steps 1–3 and §7.3 (1)–(2), both started on 14 Dec 2026 (branches `deep/siegel-level`, `deep/kz`); then §7.4, the generic core of the Heegner system.
+3. Next large pieces, by value against cost: §7.1 (done, 1.270; cuspidality of the lifts in progress) and §7.3 (1)–(2) (in progress), branches `deep/siegel-level`, `deep/kz`; then §7.4, the generic core of the Heegner system.
 4. Promotion: §4.2 now; §4.3 batch by batch; §4.1 with its conversion script.
 5. §6: done.

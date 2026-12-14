@@ -11063,3 +11063,20 @@ Done in Lean: 1–5 at 17, 19, 37 (both curves), 43, 53, 61, 389.
 9. **Degree 4.** `ΦJ⁽⁴⁾ = J⁽³⁾ = 0` and `J⁽⁴⁾ ≠ 0`: a non-zero cusp form of weight 8.
 
 Done in Lean: 1–9 (1.263, 1.268).
+
+### Theta series on `Γ₀⁽ⁿ⁾(N)` (1.270)
+
+1. **Weyl operators.** On `ℂ[Aⁿ]`, `A = L^∨/L`: `W(p, t)f(a) = e^{−πi Σ⟪p_i, t_i⟫}·e(b(p, a))·f(a − t)`.
+2. **Intertwining.** The operators of `T(S)`, `U`, `J` on the vector-valued theta series satisfy
+   `R ∘ W(h) = W(γh) ∘ R` exactly. By generation of `Sp(2n, ℤ)`, every `γ` has such an `R` with
+   `Θ_vec(γZ) = j^k·R Θ_vec(Z)`.
+3. **Level.** If `C ≡ 0 (mod N)` then `W(Ap, Cp) = W(Ap, 0)`: `N` kills `A` and `N⟪x, x⟫ ∈ 2ℤ`. So
+   `f ↦ (Rf)(0)` is invariant under all multiplication operators, hence a multiple `c(γ)` of evaluation at 0,
+   and `Θ_L(γZ) = c(γ)·j^k·Θ_L(Z)`.
+4. **Generators.** `Γ₀⁽ⁿ⁾(N) = ⟨T(S), U, ᵗT(N·S), Γ₀(N)ⁿ⟩` by the frozen-set induction.
+5. **Character.** `c` and `χ_L(det D)` are homomorphisms; they agree on generators: `T` trivially, `ᵗT(N·S)`
+   acts as the identity, `U` by `χ_L(±1)`, and `Γ₀(N)ⁿ` by `Θ(diag τ) = ∏ϑ(τ_i)` and the degree-one law.
+6. **Forms.** Every slash of `Θ_L` is a linear form in `Θ_vec`, hence bounded: `Θ_L` and the lifts at 11, 37
+   are Siegel modular forms with level.
+
+Done in Lean: 1–6. Open: Φ at every cusp, cuspidality of the lifts.
