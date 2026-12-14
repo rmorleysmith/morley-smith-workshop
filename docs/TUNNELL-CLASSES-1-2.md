@@ -717,3 +717,88 @@ consistent with Tunnell's theorem.
   Waldspurger formula at a prime dividing level and discriminant was recalled from the
   literature and not re-derived.
 - The level-64 route (Section 7) has only its cycle computation.
+
+## 11. The coefficient side: construction sheet (14 Dec 2026)
+
+This section is the working sheet for `GenusCountS n`, `GenusCountU m` (Section 8.2). It records
+the objects, the maps, what exists in the corpus in general form, and the order of work. Numerical
+checks quoted here are exact and were run on 14 Dec 2026 (`scripts/numerics/tunnell_classes_hurwitz.py`
+once promoted; scratch runs before that).
+
+### 11.1 The interface (H): a count in the Hurwitz order
+
+Write `𝒪` for the Hurwitz order, `P = (1+i)𝒪`, `E(N)` for the pure elements of `𝒪` of reduced norm
+`N` (integer vectors of norm `N` in `ℤ³`). For `α, β ∈ E(N)` and `b ∈ 𝒪` put
+
+  `y₊ = αb + bβ`,  `y₋ = αb − bβ`,  `nrd y₊ + nrd y₋ = 4N·nrd b`,  `αy₊ = y₊β`,  `αy₋ = −y₋β`.
+
+**(H)** For `N = n ≡ 1 (mod 8)` squarefree, resp. `N = 2m'`, `m' ≡ 1 (mod 4)` squarefree, and
+every `m ≥ 0`:
+
+  `#{(α, β, b) : α, β ∈ E(N), b ∈ 𝒪, nrd b = m, 32 | nrd(αb − bβ)} = 576 · genusSum(m)`,
+
+with `genusSum = genusSumS n`, resp. `genusSumU m'`. The orders `S`, `U`, their ideal classes, the
+Gram matrices and the types are absent from (H). Checked for `n ∈ {1, 17, 33, 41}` and
+`m' ∈ {1, 5, 13, 17, 21, 29, 33, 37, 41}`, `m ≤ 5`. The fine form, also checked: for `n₁, n₂ ≥ 1`,
+
+  `#{(α, β, b) : nrd y₊ = 4n₁, nrd y₋ = 32n₂} = 576 · genusTermTw(8; n₁, n₂)`   (class `S`).
+
+The factor `576 = 24²` is `|𝒪ˣ|²`: `|E(N)| = 24·h/w`, and at `m = 0` (H) reads
+`|E(N)|² = 576·(h/w)²`, which is Gauss's three-squares theorem.
+
+### 11.2 Stage I: (H) implies `GenusCount` (local at 2, finite)
+
+* `E(n) = A ⊔ ωAω⁻¹ ⊔ ω²Aω⁻²`, `A` the vectors with odd first coordinate, `A ≅ embS n` by
+  `(x, p, r) ↦ x i + 2p(j+k) + 2r(j−k)`; `(α, β, b) ↦ (uαu⁻¹, vβv⁻¹, ubv⁻¹)` for units `u, v`
+  preserves the count, so the count over `E × E` is `9` times that over `A × A`. For `U`:
+  `E(2m') ` is `6` copies of `embU` (which coordinate is even; `a₁ ≡ ±a₂ (mod 4)`), factor `36`.
+* For `y ∈ 𝒪`: `32 | nrd y ⟺ y ∈ P⁵ ⟺` the doubled coordinates `Y = 2y` satisfy `8 | Y_i`,
+  `16 | ΣY_i`. Hence `L(α, β) = {b ∈ 𝒪 : αb − bβ ∈ P⁵}` is a lattice containing `4𝒪`, depending only
+  on `α, β` modulo the pure part of `P⁵`: on `(x mod 8, p mod 2, r mod 2)` for `S`
+  and `(y mod 4, b mod 2, c mod 4)` for `U`.
+* `S`: `128` compatible residue pairs, `8` lattices (the two-sided `S`-ideals of unit norm),
+  indexed by a group `ℤ/4 × ℤ/2`: `L(ρ, ρ') = L_{g(ρ') − g(ρ)}`. Each lattice has a `ℤ`-basis of
+  Lipschitz quaternions with Gram matrix **equal** to `gramS.G`, `gramSa.G` or `gramSab.G`
+  (two, four, two lattices), so the shells are those already in Lean. The Gram type is
+  `c(α) + c(β)` for the **refined type** `c(α) = (p, r) mod 2` if `x ≡ 1 (mod 4)` and `(r, p)` if
+  `x ≡ 3 (mod 4)`; the unrefined type fails (`n = 17`, `α = (3,−2,−2)`, `β = (−3,−2,−2)`). The
+  refined counts are `N'₀₀ = N₀₀`, `N'₁₁ = N₁₁`, `N'₀₁ = N'₁₀ = N₀₁` (Proposition 3.1), so
+  `Σ_{α,β ∈ A} r_{c(α)+c(β)}(m) = 2·sturmS(N; m)`.
+* `U`: `32` compatible residue pairs, `4` lattices, Gram matrices equal to `gramU.G` (two) or
+  `gramUJ.G` (two), type sum `c/2 mod 2`; `Σ_{α,β ∈ embU} r(m) = sturmU/2`.
+
+### 11.3 Stage II: the generic count (H)
+
+General `N` squarefree, `N ≡ 1, 2 (mod 4)`, `N > 1`, `D = −4N`, `K = ℚ(√D)`, `R = ℤ[√−N]`,
+`w = 2`. Corpus, in general form (S73 route B): `OptimalEmbeddingsPic` (the action of invertible
+fractional ideals on `𝒪ˣ`-classes of optimal embeddings, `𝒪φ(𝔞) = 𝒪a`, `[𝔞]φ = aφa⁻¹`, Lemma L
+`𝒪φ(𝔞) ∩ φ(K) = φ(𝔞)`, freeness), `HurwitzOrbitsQuadratic` (transitivity for `D ≡ 0 (mod 4)`:
+`card_orbits_ramified`), `GrossGenus`/`GrossGenusTheory` (genus characters on `Cl(K)`,
+`Σ_A χ_S(A)·ν(A, n) = r_{D₁,D₂}(n)`, squares = kernel of the genus characters, `|Cl[2]|`).
+
+1. **Intertwiners.** If `𝒪φ(𝔞) = 𝒪a` and `ψ = aφa⁻¹`, then
+   `{y ∈ 𝒪 : ψ(x)y = yφ(x)} = {aφ(s) : s ∈ 𝔞⁻¹}` (`aφ(s) ∈ 𝒪 ⟺ 𝒪φ(s𝔞) ⊆ 𝒪 ⟺ s𝔞 ⊆ R`), and
+   `nrd(aφ(s)) = N(s𝔞)`. So `#{y : nrd y = k} = w·ν([𝔞], k)`.
+2. **Norm of the generator.** `nrd a = N(𝔞)`: `N(𝔞) | nrd a` from `𝔞𝔞̄ = (N𝔞)` and integrality of
+   traces; `𝒪φ(𝔞𝔞̄) = 𝒪a'a` gives `nrd a · nrd a' = N(𝔞)²`.
+3. **The class of `−φ`.** `Hom⁻(α, β) = Hom⁺(α, −β)`, `cl_α(−β) = c_α·cl_α(β)⁻¹`,
+   `c_α = [J(z)]` for `z ⊥ α`; `χ_P(c_α) = χ_P(−1)` for odd `P` (norms `a₁² + a₂² ≡ −a₃² mod p`),
+   and `c_{[𝔞]α} = c_α[𝔞]⁻²`.
+4. **Gluing.** `b ∈ 𝒪 ⟺ α(y₊ + y₋) ∈ 2N𝒪`. At `2` this is automatic under the norm conditions.
+   For odd `p | N` and an integer `c`: say `(y₊, y₋)` is `c`-glued at `p` if `α(y₊ + c·y₋) ∈ p𝒪`.
+   * (i) If `p | nrd y₊ + nrd y₋`, the pair is glued for `c = 1` or `c = −1`; for both iff
+     `p | nrd y₊`. Proof without local matrix algebras: Lemma P (`w ∈ Hom^±`, `p | nrd w` ⟹
+     `αw ∈ p𝒪`, from 1. and `𝔭 | 𝔟`), the comparison pair `b₁ = e_i·y₊` with `p ∤ a_i`
+     (`y₊(b₁) = −2a_i y₊`, `y₋(b₁) = [α, e_i]y₊`), and `v·v̄₁ ∈ ℤ[α]` for `v, v₁ ∈ Hom⁻`.
+   * (ii) With `𝒪t = 𝒪p + 𝒪α`, `𝒪s = 𝒪p + 𝒪β` (`nrd t = nrd s = p`),
+     `Φ_p : (α, β, y₊, y₋) ↦ (tαt⁻¹, sβs⁻¹, ty₊s⁻¹, ty₋s⁻¹)` preserves integrality, norms, the
+     ideal classes, gluing at the other primes, and reverses the sign at `p`
+     (`βs̄ ∈ p𝒪`, `t·x ∈ p𝒪` when `αx ∈ p𝒪`). So the `2^{t_odd}` sign patterns are equidistributed
+     over `Σ_{α,β}`, and the glued pairs number `2^{|T|}/2^{t_odd}` of all pairs, `T` the odd
+     primes of `N` dividing `n₁`.
+5. **Assembly.** `Σ_{α,β} #Hom⁺_{k₊}·#Hom⁻_{k₋} = 12·2^{t_odd}·48·Σ_{C₁C₂c ∈ Cl²} ν(C₁,·)ν(C₂,·)`;
+   the powers of `𝔭₂` in `k₊ = 4n₁`, `k₋ = 32n₂` shift the class by `[𝔭₂]^5` (class `S`), which
+   is the twist `χ_{D₁}(−8)`; the twisted form of `grossTraceInterior_eq_sum_classPairs` (odd prime
+   discriminants only) turns the class-pair sum into `genusTermTw`.
+6. **Boundary.** `y₋ = 0`: `Σ_{α,β} #{b : αb = bβ, nrd b = m} = |E|·24·R(m) = 576·(h/w)·R(m)`;
+   `y₊ = 0` likewise with `R(m) = R(m/8)`; `m = 0`: `|E|² = (24h/w)²`.
