@@ -10,8 +10,8 @@ The one input of this file beyond the bridge is the **Fricke relation** of the p
 
   `P(w_N τ) = ε • P(τ) + T₀` for every `τ ∈ ℍ`, with `T₀` (the image of) a rational torsion point.
 
-For the modular parametrisation `φ : X₀(N) → E` of an optimal curve this holds with `ε = −w`, `w`
-the Atkin–Lehner eigenvalue of the newform, and `T₀ = φ(0)` the image of the cusp `0`, a rational
+For the modular parametrisation `φ : X₀(N) → E` of an optimal curve this holds with `ε = w`, `w`
+the Atkin–Lehner eigenvalue of the newform (`f ∣₂ W_N = w·f`), and `T₀ = φ(0)` the image of the cusp `0`, a rational
 torsion point (Manin–Drinfeld).
 
 **Complex conjugation on points.** For `τ_c ∈ G_ℚ` complex conjugation for `ψ`
@@ -187,7 +187,7 @@ theorem ModularBridge.pointC_J_smul (τ : ℍ) :
 
 /-- **The Fricke relation of a modular bridge**: `P(w_N τ) = ε • P(τ) + T₀` on `W(ℂ)`, with `T₀`
 the image of a rational torsion point. For the modular parametrisation of an optimal curve,
-`ε = −w` with `w` the Atkin–Lehner eigenvalue of the newform, and `T₀` is the image of the cusp
+`ε = w` with `w` the Atkin–Lehner eigenvalue of the newform, and `T₀` is the image of the cusp
 `0`. -/
 structure ModularBridge.FrickeRelation (ε : ℤ) where
   /-- The rational point `T₀`, image of the cusp `0`. -/

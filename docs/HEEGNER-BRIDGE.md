@@ -565,10 +565,11 @@ structure ModularBridge.FrickeRelation (B : ModularBridge N W) (ε : ℤ) where
   pointC_fricke : ∀ τ : ℍ, B.pointC (fricke N τ) = ε • B.pointC τ + ratPointC W T₀
 ```
 
-For the modular parametrisation φ of an optimal curve, φ(w_N τ) = −w·φ(τ) + φ(0) with w the
+For the modular parametrisation φ of an optimal curve, φ(w_N τ) = w·φ(τ) + φ(0) with w the
 Atkin–Lehner eigenvalue of the newform (from f|w_N = w·f and φ(τ) = ∫_τ^{i∞} 2πi f(z) dz), and φ(0),
 the image of the cusp 0, is a rational torsion point (Manin–Drinfeld; the cusp 0 of X₀(N) is
-rational). So the relation holds with ε = −w and T₀ = φ(0).
+rational). So the relation holds with ε = w and T₀ = φ(0). (Corrected 14 Dec 2026: an earlier version said ε = −w. Since
+f(w_N τ)·d(w_N τ) = w·f(τ) dτ, the sign is w itself; for 11a1, 17a1 and 19a1, w = −a_N = −1 and ε = −1.)
 
 **(S4).**
 

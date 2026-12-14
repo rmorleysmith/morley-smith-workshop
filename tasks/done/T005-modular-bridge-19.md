@@ -35,7 +35,8 @@ the instance at `N = 19` for 19a1, then at `N = 17` for 17a1, together with the 
    Prove it in that form (via `a_ℓ = ℓ + 1 − #W(𝔽_ℓ)` and the corpus's modularity at 19).
 3b. The Fricke relation as an instance of `ModularBridge.FrickeRelation bridge19 ε`
    (`HeegnerBridge/SystemConj.lean`, STRUCTURES 1.276): `P ∘ w₁₉ = ε·P + T₀` on `W(ℂ)` with `T₀` rational torsion.
-   For an optimal parametrisation `ε = −w` (`w` the Atkin–Lehner eigenvalue of the newform) and `T₀ = φ(0)`.
+   For an optimal parametrisation `ε = w` (`w` the Atkin–Lehner eigenvalue of the newform) and `T₀ = φ(0)`.
+   (Corrected 14 Dec 2026 at review: the spec first said `ε = −w`, which was wrong.)
 4'. With 3, 3a, 3b and a field `K` with `[𝔫] ≠ [𝔫']` in `Cl(K)` (`ℚ(√−31)` for 19, `ℚ(√−47)` for 17; or any
    `|D| > 4N²` by `cls_ne_cls'_of_lt`), `ringClassHeegnerPointsOfFricke` gives the Heegner system up to `hfrob`.
 4. The same three for 17a1 (`BSDLadder/Curve17a1.lean`, `X0Seventeen.lean`, `Theta17.lean`).
@@ -88,6 +89,9 @@ Exit status: `0`. Checks performed in exact integer/rational `q`-series arithmet
 - Weierstrass equation on `(x(q), y(q))` identically through `q^39` (`19a1`) and `q^35` (`17a1`);
 - rational torsion orders `T₁₉ = (5, −10)` (order `3` on `19a1`) and `T₁₇ = (7, −21)` (order `4` on `17a1`);
 - Fricke action `P(w_N τ) = −P(τ) + T₀` on `q`-expansions identically through `q^43`/`q^42` (`19a1`) and `q^39`/`q^38` (`17a1`), matching `ε = −1` (`w = +1`, since `a_N = −1` and the Atkin–Lehner sign of the theta difference is `−N τ²`).
+  *Review note (14 Dec 2026): the Lean result `ε = −1` is right; the parenthesis is not. For 19a1 and 17a1, `a_N = +1`
+  (split multiplicative reduction, `card19_19`, `card17_17`), so `w = −a_N = −1`, and `ε = w`. The spec's `ε = −w` was
+  the source of the slip.*
 
 ### 1. Generic genus-one machinery and concrete headline Lean statements proved
 
