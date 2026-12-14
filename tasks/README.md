@@ -1,5 +1,7 @@
 # Task queue for delegated Lean work
 
+New here? Read `BRIEF.md` first.
+
 Tasks in this folder are written for an implementing agent working on its own branch, and reviewed afterwards
 before anything is merged. They are the large, well-specified pieces: infrastructure in the dialect of the corpus,
 where the mathematics is settled and the work is in building it.
