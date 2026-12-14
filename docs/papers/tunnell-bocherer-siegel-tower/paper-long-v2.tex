@@ -1,0 +1,1052 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{tikz-cd}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[hidelinks,breaklinks=true]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue}
+
+\setlist{itemsep=2pt,topsep=4pt}
+
+% Number sets and standard operators
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\OO}{\mathrm{O}}
+\newcommand{\Aut}{\mathrm{Aut}}
+\newcommand{\Cl}{\mathrm{Cl}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\Gr}{\mathrm{Gr}}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\nrd}{\operatorname{nrd}}
+\newcommand{\pf}{\operatorname{pf}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\Sha}{\mathrm{III}}
+\newcommand{\pet}[2]{\langle #1,#2\rangle}
+
+% Pinned v1.1.0 GitHub commit links and paths
+\newcommand{\formalcommit}{9f5f08bbcc1b4985b6a2814e3b9ec88a11e6bde8}
+\newcommand{\formalbase}{https://github.com/rmorleysmith/morley-smith-formal/blob/\formalcommit}
+\newcommand{\workshopcommit}{33cb05cdd436844e9db6c0c4bf3d929135db6a18}
+\newcommand{\workshopbase}{https://github.com/rmorleysmith/morley-smith-workshop/blob/\workshopcommit}
+\newcommand{\formalrepo}{\href{https://github.com/rmorleysmith/morley-smith-formal}{\texttt{morley-smith-formal}}}
+\newcommand{\workshoprepo}{\href{https://github.com/rmorleysmith/morley-smith-workshop}{\texttt{morley-smith-workshop}}}
+\newcommand{\chall}[2]{\href{\formalbase/tau-track/TauTrack/TunnellBochererBSD/Challenge.lean\##1}{\texttt{#2}}}
+\newcommand{\formalfile}[2]{\href{\formalbase/#1}{\texttt{#2}}}
+\newcommand{\workshopfile}[2]{\href{\workshopbase/#1}{\texttt{#2}}}
+\newcommand{\leanpath}[1]{\nolinkurl{#1}}
+\newcommand{\lu}{\_\allowbreak}
+\newcommand{\ps}[2]{#1[\![#2]\!]}
+
+% Status-table grades (matching l-functions-and-physics house style)
+\newcommand{\gradeComp}{\textsc{lean-comparator}}
+\newcommand{\gradeLib}{\textsc{lean-library}}
+\newcommand{\gradeClassical}{\textsc{classical}}
+\newcommand{\gradeOpen}{\textsc{open}}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\title{\textbf{Cauchy--Dirichlet Transducers, the Siegel \texorpdfstring{$\Phi$}{Phi}-Tower,\\
+and Machine-Checked Central \texorpdfstring{$L$}{L}-Values for Congruent Numbers}\\[5pt]
+\large Formalized Proofs of Tunnell's Criterion (\texorpdfstring{$n \equiv 3 \bmod 8$}{n = 3 mod 8}),
+Quaternary Genus-Two Identities at Levels 32 and 37, and a Siegel--Metaplectic Bridge to BSD}
+\author{Richard Morley-Smith\\[3pt]
+\small \formalrepo{} (\texttt{v1.1.0}, DOI: \href{https://doi.org/10.5281/zenodo.24966373}{\texttt{10.5281/zenodo.24966373}})\\
+\small \workshoprepo{} (\texttt{v1.1.0}, DOI: \href{https://doi.org/10.5281/zenodo.24966434}{\texttt{10.5281/zenodo.24966434}})}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+An arithmetic sequence $(a_n)_{n \ge 1}$ admits two classical multiplications: the \emph{Cauchy
+product} on formal $q$-series $\sum a_n q^n$, governed by additive partitions, Euler's function
+$P(q) = \prod_{m \ge 1}(1-q^m)$, and lattice direct sums; and the \emph{Dirichlet product}
+$(f * g)(n) = \sum_{d \mid n} f(d) g(n/d)$, governed by prime factorizations, Euler products, and
+$L$-functions. Positive-definite quadratic lattices act as transducers between the two: in degree~$1$
+they convert multiplicative arithmetic (such as unique factorization in the class-number-one ring
+$\Z[i]$) into modular $q$-series ($\eta(4\tau)^2\eta(8\tau)^2$) whose Mellin transforms and
+Rankin--Selberg residues control central $L$-values; in arbitrary degree $g \ge 0$, replacing single
+vectors by $g$-tuples elevates them to Siegel theta series $\Theta_G^{(g)}(Z)$ on $\HH_g$, linked
+vertically by Siegel's boundary operator $\Phi$.
+
+This paper presents a self-contained mathematical exposition of the machine-checked Lean~4 package
+\formalfile{tau-track/TauTrack/TunnellBochererBSD/Challenge.lean}{TunnellBochererBSD}
+(registered in the Palomar Registry and verified by \texttt{Comparator} against pure \texttt{Mathlib}
+definitions using only Lean's three standard axioms), together with the formal conjectures built on
+top of it in \workshoprepo{}. At level~$32$, extending Gross's definite-quaternion height-pairing and
+Rankin--Selberg trace factorization to Pizer's two orders $R_1, R_2 \subset B_{2,\infty}$ of reduced
+discriminant~$32$ (index~$16$ in the Hurwitz maximal order $\mathcal{O}_H$) yields nine verified
+results: the torsion-and-rank dictionary for $E_n : y^2 = x^3 - n^2 x$; Fermat's fourth-power descent
+and the unconditional BSD rank clause for $E_1$; entire analytic continuation of $L(E_n, s)$ for all
+squarefree $n \equiv 3 \pmod{8}$ with central non-vanishing at $n = 3, 11, 19$; the unconditional
+Tunnell--Waldspurger central $L$-value ratio and ternary vanishing criterion; Tunnell's congruent-number
+equivalence from the BSD rank clause alone; unconditional congruence, positive Mordell--Weil rank,
+and central vanishing at $n = 219$; and genus-$2$ birth in $\ker\Phi$ plus the principal Gram-count
+central-value identity for the explicit quaternary theta combination
+$\Upsilon_{32} = \frac{1}{6}(\Theta_{R_1} - 3\Theta_{R_2} + 2\Theta_{I_{12}})$. At level~$37$, an
+explicit order-$4$, determinant-$-1$ signed-permutation isometry on the six-dimensional Klein quadric
+$\Lambda^2\Z^4 \cong \Z^6$ proves universal all-$D$ automorphism-weighted cancellation for the
+explicit genus-$2$ Gram-count difference $a_{37a}(T) = \frac{1}{2}(r_{G_C}^{(2)}(T) - r_{G_D}^{(2)}(T))$
+across every $D < 0$, contrasted with non-zero character-weighted sums at $D = -15$ and $D = -23$.
+We close by stating the formal Siegel--Metaplectic $\leftrightarrow$ Tate BSD equivalence conjectures
+and grading every claim by provenance.
+\end{abstract}
+
+\section{The Cauchy--Dirichlet Algebra and Its Lattice Correspondences}
+\label{sec:cauchy-dirichlet}
+
+Much of analytic number theory can be read as a prolonged negotiation between addition and
+multiplication. Given an arithmetic sequence $f : \N_{\ge 1} \to R$ over a commutative ring~$R$,
+there are two natural ways to turn sequences into a ring:
+\begin{enumerate}[label=(\roman*)]
+\item \textbf{The Cauchy algebra} $\ps{R}{q}$, where $F(q) = \sum_{n \ge 0} f(n) q^n$
+  multiplies by additive convolution, $(F \cdot G)_n = \sum_{i + j = n} f(i) g(j)$. Its canonical
+  building blocks are \emph{Euler's function} $P(q) := \prod_{m=1}^{\infty}(1 - q^m)$, Dedekind's eta
+  function $\eta(\tau) := q^{1/24} P(q)$ ($q = e^{2\pi i \tau}$ for $\tau \in \HH_1$), Jacobi's
+  theta function $\theta(\tau) := \sum_{t \in \Z} q^{t^2}$, and Ramanujan's cusp form
+  $\Delta(\tau) := \eta(\tau)^{24} = q\, P(q)^{24} = \sum_{n=1}^{\infty} \tau(n) q^n$.
+\item \textbf{The Dirichlet algebra} $\mathcal{A}(R)$, where $f$ multiplies by divisor convolution,
+  $(f * g)(n) := \sum_{d \mid n} f(d) g(n/d)$, corresponding formally to multiplying Dirichlet series
+  $L(f, s) := \sum_{n=1}^{\infty} f(n) n^{-s}$. Its canonical building blocks are the zeta function
+  $\mathbf{1}(n) = 1$ (giving $\zeta(s) = \sum n^{-s}$), Dirichlet characters $\chi$ (giving
+  $L(s, \chi)$), and the divisor sums $\sigma_k := \mathbf{1} * \mathrm{id}_k$
+  ($\sigma_k(n) = \sum_{d \mid n} d^k$).
+\end{enumerate}
+
+The two algebras are not merely parallel; they interact directly on formal series and are coupled
+prime-by-prime by the Bell map and geometrically by quadratic lattices. In \formalrepo{}
+(\leanpath{TauTrack/CauchyDirichlet/}), this coupling is built explicitly from elementary
+identities.
+
+\subsection{The Bell Map, Scaling Actions, and Hecke Recursions}
+
+At each prime~$p$, the \emph{Bell series}
+\[
+  \mathcal{B}_p(f) \;:=\; \sum_{e=0}^{\infty} f(p^e)\, X^e \;\in\; \ps{R}{X}
+\]
+is a ring homomorphism $\mathcal{A}(R) \to \ps{R}{X}$: it converts Dirichlet
+convolution directly into the Cauchy product of local power series,
+$\mathcal{B}_p(f * g) = \mathcal{B}_p(f)\cdot \mathcal{B}_p(g)$
+(\formalfile{tau-track/TauTrack/CauchyDirichlet/Bell.lean}{CauchyDirichlet/Bell.lean}).
+Restricted to multiplicative functions ($f(1) = 1$, $f(mn) = f(m)f(n)$ for $\gcd(m,n) = 1$), the
+product map $f \mapsto (\mathcal{B}_p(f))_p$ is an isomorphism onto the product over primes of power
+series with constant term~$1$ (big Witt vectors in
+\formalfile{tau-track/TauTrack/CauchyDirichlet/Witt.lean}{CauchyDirichlet/Witt.lean}). In this
+language, an Euler product with quadratic local factors is simply a two-term linear recurrence at
+every prime power:
+\begin{equation}
+\label{eq:bell-hecke}
+  \mathcal{B}_p(f)\cdot\bigl(1 - a_p X + c_p X^2\bigr) = 1
+  \;\Longleftrightarrow\;
+  f(1) = 1,\;\; f(p) = a_p,\;\; f(p^{e+2}) = a_p f(p^{e+1}) - c_p f(p^e).
+\end{equation}
+Conversely, the Dirichlet algebra acts on $q$-series without constant term via the Verschiebung
+substitutions $V_d(F)(q) := F(q^d)$: defining $(g \bullet F)(q) := \sum_{d \ge 1} g(d)\, V_d(F)(q)$
+gives $g \bullet \bigl(\sum f(n) q^n\bigr) = \sum (g * f)(n) q^n$, with Lambert series
+$n^k \bullet \frac{q}{1-q} = \sum_{n \ge 1} \sigma_k(n) q^n$ as its prototype
+(\formalfile{tau-track/TauTrack/CauchyDirichlet/Basic.lean}{CauchyDirichlet/Basic.lean}). Pairing
+$V_a$ with the decimation operator $U_d\bigl(\sum c_m q^m\bigr) := \sum c_{dm} q^m$ yields the
+weight-$k$ Hecke operators $T_n = \sum_{a \mid n} a^{k-1} V_a \circ U_{n/a}$
+(\formalfile{tau-track/TauTrack/CauchyDirichlet/Hecke.lean}{CauchyDirichlet/Hecke.lean}). Because
+$T_p T_{p^{e+1}} = T_{p^{e+2}} + p^{k-1} T_{p^e}$ holds as an operator identity on every $q$-series,
+the Fourier coefficients of any normalized eigenform automatically satisfy~\eqref{eq:bell-hecke} and
+factor into a formal Euler product (\formalfile{tau-track/TauTrack/CauchyDirichlet/EigenSeries.lean}{CauchyDirichlet/EigenSeries.lean}):
+for Ramanujan's $\Delta(\tau) = q P(q)^{24}$, for instance, the Cauchy product of $24$ copies of
+Euler's $P(q)$ is simultaneously the Euler product
+$\sum \tau(n) n^{-s} = \prod_p (1 - \tau(p) p^{-s} + p^{11-2s})^{-1}$ (Mordell, 1917).
+
+\subsection{Lattices as Transducers: Class Number One, Euler's \texorpdfstring{$P(q)$}{P(q)}, and \texorpdfstring{$E_1$}{E1}}
+
+How does a concrete $q$-series built from Euler's $P(q)$ end up carrying the exact arithmetic of an
+elliptic curve? Through a lattice. Let $(L, Q)$ be a positive-definite integral quadratic lattice,
+meaning $L \cong \Z^d$ with $Q(x) = \tfrac{1}{2} x^{\mathsf{T}} G x \in \Z_{\ge 0}$ for a symmetric
+even-diagonal integer Gram matrix~$G$. Its degree-$1$ theta series
+\[
+  \Theta_G^{(1)}(\tau) \;:=\; \sum_{x \in \Z^d} q^{\frac{1}{2} x^{\mathsf{T}} G x}
+  \;=\; \sum_{m=0}^{\infty} r_G(2m)\, q^m
+  \qquad \bigl(r_G(2m) := \#\{x \in \Z^d : x^{\mathsf{T}} G x = 2m\}\bigr)
+\]
+translates lattice geometry directly into the Cauchy algebra: orthogonal direct sums multiply
+theta series via the Cauchy product, $\Theta_{G_1 \oplus G_2}^{(1)} = \Theta_{G_1}^{(1)} \cdot \Theta_{G_2}^{(1)}$.
+When the lattice is also a ring of algebraic integers (or a quaternion order), its multiplicative
+structure simultaneously feeds the Dirichlet algebra. Three concrete instances carry the entire load
+of this paper:
+
+\begin{enumerate}[label=\textbf{(\arabic*)}]
+\item \textbf{The Gaussian lattice $\Z[i]$ (class number~$1$) and modularity of $E_1 : y^2 = x^3 - x$.}
+  Squaring Jacobi's theta series gives $\theta(\tau)^2 = \sum_{n \ge 0} r_2(n) q^n$, counting
+  representations $n = a^2 + b^2$ in $\Z[i]$. Because $\Z[i]$ has class number~$1$ (unique
+  factorization) and unit group $\{\pm 1, \pm i\}$ of order~$4$, one has
+  $r_2(n) = 4(\mathbf{1} * \chi_4)(n)$ for $n \ge 1$
+  (\formalfile{tau-track/TauTrack/CauchyDirichlet/IsogenyCycles.lean}{IsogenyCycles.lean}),
+  whose Dirichlet series is $4\,\zeta_{\Q(i)}(s) = 4\,\zeta(s) L(s, \chi_4)$. Weighting the same
+  lattice points by their own coordinates along the primary congruence class
+  $\alpha = -m + 2k i \equiv 1 \pmod{2 + 2i}$ ($m \equiv 2k - 1 \pmod{4}$) produces a weight-$2$
+  cusp form on $\Gamma_0(32)$ which is also a pure Cauchy product of Euler's $P(q)$:
+  \begin{equation}
+  \label{eq:f32-gauss}
+    f_{32}(\tau) := \eta(4\tau)^2 \eta(8\tau)^2
+    = q\, P(q^4)^2 P(q^8)^2
+    = \sum_{\substack{\alpha \in \Z[i] \\ \alpha \equiv 1 \bmod (2+2i)}} \alpha\, q^{N(\alpha)}
+    = \sum_{m=1}^{\infty} a_m(f_{32})\, q^m.
+  \end{equation}
+  In \formalfile{tau-track/TauTrack/LatticeLadder/AtI.lean}{LatticeLadder/AtI.lean} and
+  \formalfile{tau-track/TauTrack/BirchSwinnertonDyerCM/Modularity32All.lean}{Modularity32All.lean},
+  unique factorization in $\Z[i]$ proves directly that $a_m(f_{32})$ is multiplicative and obeys the
+  Hecke recursion~\eqref{eq:bell-hecke} with $c_p = p$ at every odd prime~$p$ (and vanishes on even
+  $m$), matching the Frobenius traces $a_p(E_1) = p + 1 - \#E_1(\mathbb{F}_p)$ of $E_1 : y^2 = x^3 - x$
+  for \emph{every} $m \in \N$. No appeal to Wiles's modularity theorem is needed: the modularity of
+  $E_1$ and of every quadratic twist $E_n : y^2 = x^3 - n^2 x$ ($n \equiv 3 \bmod 8$, squarefree) is
+  a consequence of unique factorization in $\Z[i]$.
+
+\item \textbf{Euler's $P(q)$ and Tunnell's weight-$3/2$ ternary lattice series.}
+  The exact same function $P(q)$ builds the weight-$3/2$ partner of $f_{32}$. Multiplying Gauss's two
+  classical identities $\psi(q)\,P(q) = P(q^2)^2$ (where
+  $\psi(q) = \sum_{m=0}^{\infty} q^{m(m+1)/2} = \sum_{k \in \Z} q^{k(2k-1)}$) and
+  $P(q)^2 = P(q^2)\,\theta(-q)$ yields $\psi(q)\,\theta(-q) = P(q)P(q^2)$. Separating even and odd
+  squares in $\theta(\tau) = \sum_{t \in \Z} q^{t^2}$ via $\theta(\tau) - \theta(4\tau) = \sum_{t\text{ odd}} q^{t^2}$
+  and $2\theta(4\tau) - \theta(\tau) = \theta(-\tau)$ turns the weight-$3/2$ eta--theta product into a
+  difference of two ternary lattice theta series
+  (\formalfile{tau-track/TauTrack/Siegel/TunnellSeries.lean}{Siegel/TunnellSeries.lean}):
+  \begin{equation}
+  \label{eq:tunnell-series}
+    g_1(\tau) \;:=\; \eta(8\tau)\,\eta(16\tau)\,\theta(2\tau)
+    \;=\; \sum_{n=1}^{\infty} c_n\, q^n,
+    \qquad
+    2 c_n \;=\; 2 B(n) - A(n) \quad (n \text{ odd}),
+  \end{equation}
+  where $A(n) := \#\{(x, y, z) \in \Z^3 : x^2 + 2y^2 + 8z^2 = n\}$ and
+  $B(n) := \#\{(x, y, z) \in \Z^3 : x^2 + 2y^2 + 32z^2 = n\}$.
+
+\item \textbf{Imaginary quadratic ideal norms, Mellin transforms, and Rankin--Selberg residues.}
+  For any imaginary quadratic field $K = \Q(\sqrt{D})$ of fundamental discriminant $D < 0$ with
+  ring of integers $\mathcal{O}_K$, class number $h_K$, and unit count $w_K = \#\mathcal{O}_K^\times$,
+  the theta series
+  $\Theta_K(\tau) := \frac{h_K}{w_K} + \sum_{m \ge 1} r_K(m) q^m$
+  (where $\frac{h_K}{w_K} = -\frac{1}{2} B_{1,\chi_D}$ by Dirichlet's class-number formula, and
+  $r_K(m) = \sum_{d \mid m} \chi_D(d) = \#\{\mathfrak{a} \subset \mathcal{O}_K : N\mathfrak{a} = m\}$)
+  has weight~$1$ and character $\chi_D$ on $\Gamma_0(|D|)$. When $K$ has class number~$1$ (the nine
+  Heegner discriminants $D \in \{-3, -4, -7, -8, -11, -19, -43, -67, -163\}$), $\Theta_K$ is the
+  theta series of a single binary quadratic form; for general $D < 0$, it averages across the class
+  group $\Cl(K)$.
+
+  Passing from the Cauchy $q$-series of a cusp form $f \in S_2(\Gamma_0(N))$ back to the Dirichlet
+  world is accomplished by the \emph{Mellin transform}
+  \[
+    \Lambda(f, s) \;:=\; (2\pi)^{-s}\Gamma(s)\, L(f, s)
+    \;=\; \int_0^{\infty} f(it)\, t^{s-1}\, \mathrm{d}t,
+  \]
+  which furnishes an entire analytic continuation of $L(f, s)$ to $\C$ whenever $f$ is a cusp form.
+  Furthermore, pairing $f$ against the product $\Theta_K(\tau)\, E_1^{(N,D)}(\tau)$ of $\Theta_K$
+  with a weight-$1$ Eisenstein series in the Petersson inner product $\pet{f}{\cdot}$ unfolds the
+  Dirichlet convolution $r_K(m)\, a_m(f)$ at the central point $s = 1$ (where the Eisenstein series
+  specializes without a pole) to produce the twisted product
+  $\sqrt{|D|}\, L(f, 1)\, L(f \otimes \chi_D, 1)$
+  (\formalfile{tau-track/TauTrack/GrossZagier/RankinSelbergOne.lean}{RankinSelbergOne.lean}).
+  This Rankin--Selberg specialization is the analytic hinge that ties the Cauchy algebra of
+  quaternary lattices directly to central $L$-values.
+\end{enumerate}
+
+\section{Climbing the Siegel \texorpdfstring{$\Phi$}{Phi}-Tower and the Klein Quadric}
+\label{sec:siegel-tower}
+
+Degree-$1$ theta series see only the \emph{lengths} of single lattice vectors. To capture higher
+arithmetic correlations—and in particular to read off central $L$-values and class-group orbital
+sums directly from a four-dimensional lattice—one replaces single vectors $x \in \Z^4$ by $g$-tuples
+of vectors $X = (x_1, \dots, x_g) \in (\Z^4)^g$ and records their entire $g \times g$ Gram matrix
+$T_{ij} = x_i^{\mathsf{T}} G x_j$.
+
+\subsection{Degree-\texorpdfstring{$g$}{g} Siegel Theta Series and Genus of Birth in \texorpdfstring{$\ker\Phi$}{ker Phi}}
+
+For any symmetric positive-definite even $4 \times 4$ integer matrix $G$ (meaning $G^{\mathsf{T}} = G$
+and $2 \mid G_{ii}$) and any finite index set of cardinality $g \ge 0$, let $\HH_g$ denote the
+degree-$g$ Siegel upper half-space of symmetric $g \times g$ complex matrices $Z$ with
+$\operatorname{Im} Z \succ 0$. The \emph{degree-$g$ Siegel theta series} of~$G$ is
+\begin{equation}
+\label{eq:siegel-theta}
+  \Theta_G^{(g)}(Z) \;:=\; \sum_{X \in (\Z^4)^g}
+    \exp\!\Bigl(\pi i \sum_{j,k=1}^g \bigl(x_j^{\mathsf{T}} G x_k\bigr)\, Z_{kj}\Bigr)
+  \;=\; \sum_{T \in \Sym_g(\Z)_{\ge 0}} r_G^{(g)}(T)\, e^{\pi i \tr(TZ)},
+\end{equation}
+where $r_G^{(g)}(T) := \#\{X \in (\Z^4)^g : x_j^{\mathsf{T}} G x_k = T_{jk}\text{ for all } j,k\}$
+(\chall{L162-L171}{quatRep2}, \chall{L167-L171}{quatSiegelTheta}). For even unimodular lattices,
+$\Theta_G^{(g)}$ is proved to transform as a Siegel modular form of degree~$g$ in the companion
+package \formalfile{tau-track/TauTrack/SiegelTheta/Challenge.lean}{SiegelTheta}; for our explicit
+quaternary Gram matrices in \texttt{TunnellBochererBSD}, convergence and Fourier expansions follow
+from a rational-Cholesky Euclidean embedding $G = U^{\mathsf{T}} \mathrm{diag}(d)\, U$
+(\formalfile{tau-track/TauTrack/GrossZagier/YoshidaGenusTwo.lean}{YoshidaGenusTwo.lean}).
+
+Adjacent floors of the tower $g = 0, 1, 2, \dots$ are linked by \emph{Siegel's boundary pinch
+operator} $\Phi$, which sends the last diagonal entry to $i\infty$:
+\[
+  (\Phi F)(Z) \;:=\; \lim_{t \to +\infty} F\!\begin{pmatrix} Z & 0 \\ 0 & it \end{pmatrix}
+  \qquad (Z \in \HH_g).
+\]
+In~\eqref{eq:siegel-theta}, any $(g+1)$-tuple with $x_{g+1} \neq 0$ has
+$x_{g+1}^{\mathsf{T}} G x_{g+1} \ge 2$ and therefore contributes an exponentially damped factor
+$e^{-\pi t\, x_{g+1}^{\mathsf{T}} G x_{g+1}} \to 0$ as $t \to +\infty$, leaving precisely the
+tuples with $x_{g+1} = 0$. Hence every lattice theta series descends cleanly down the tower:
+\[
+  \Phi\bigl(\Theta_G^{(g+1)}\bigr) \;=\; \Theta_G^{(g)} \qquad (g \ge 0).
+\]
+This creates a useful structural invariant. A linear combination
+$\Upsilon^{(g)} = \sum_i c_i \Theta_{G_i}^{(g)}$ of theta series is said to have \emph{exact genus
+of birth $g_0$} if $\Upsilon^{(g)} \equiv 0$ for all $g < g_0$ while $\Upsilon^{(g_0)} \not\equiv 0$
+on $\HH_{g_0}$; automatically, $\Phi(\Upsilon^{(g_0)}) = \Upsilon^{(g_0 - 1)} = 0$, so
+$\Upsilon^{(g_0)}$ is born inside $\ker\Phi$. (For comparison, in rank~$16$ the famous Schottky
+difference $\Theta_{E_8 \oplus E_8}^{(g)} - \Theta_{D_{16}^+}^{(g)}$ manages to imitate zero through
+genus~$3$ before waking up at genus~$4$; our level-$32$ quaternary combination below wakes up
+punctually at genus~$2$.)
+
+\subsection{Definite Quaternion Lattices at Levels 32 and 37}
+
+Given an elliptic curve $E/\Q$ of conductor~$N$, the Eichler--Brandt correspondence realizes the
+weight-$2$ space $M_2(\Gamma_0(N))$ via $4$-dimensional lattices inside a definite rational
+quaternion algebra $B$ whose reduced norm $\nrd$ is positive-definite. Choosing $\Z$-bases of orders
+and connecting ideals converts $2\nrd(q)$ into explicit $4 \times 4$ even positive-definite integer
+Gram matrices. Five explicit matrices appear verbatim in
+\formalfile{tau-track/TauTrack/TunnellBochererBSD/Challenge.lean}{Challenge.lean}:
+
+\begin{itemize}
+\item \textbf{Level $N = 32$} (Hamilton's quaternion algebra $B_{2,\infty} = (-1, -1/\Q)$, with
+  Hurwitz maximal order $\mathcal{O}_H = \Z\langle 1, \mathbf{i}, \mathbf{j}, \tfrac{1+\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}\rangle$
+  and $\omega = \tfrac{-1+\mathbf{i}+\mathbf{j}+\mathbf{k}}{2}$ satisfying $\omega^2 + \omega + 1 = 0$).
+  Pizer's two non-conjugate orders~\cite{Pizer1976} of \emph{reduced discriminant~$32$} and \emph{index~$16$ in $\mathcal{O}_H$}
+  are $R_1 := \Z[\omega] + 4\mathcal{O}_H = \Z\langle 1, \omega, 4\mathbf{i}, 4\mathbf{j}\rangle$
+  (unit group $R_1^\times = \{\pm 1, \pm \omega, \pm \omega^2\}$ of cardinality~$6$) and its conjugate
+  $R_2 := g^{-1} R_1 g \cap \mathcal{O}_H$ by $g = 1 + 2\mathbf{k}$ ($\nrd(g) = 5$, unit group
+  $R_2^\times = \{\pm 1\}$ of cardinality~$2$), joined by the non-principal connecting left-$R_2$,
+  right-$R_1$ ideal $I_{12} := g R_1 + 4\mathcal{O}_H$ (mass $\tfrac{1}{6} + \tfrac{1}{2} = \tfrac{2}{3}$,
+  \formalfile{tau-track/TauTrack/GrossZagier/TunnellQuaternions.lean}{TunnellQuaternions.lean}).
+  Under $2\nrd$, their reduced $\Z$-bases have Gram matrices (each of determinant $32^2 = 1024$):
+  \[
+    \setlength{\arraycolsep}{2.8pt}
+    G_{R_1} = \begin{pmatrix} 2 & -1 & 1 & 1 \\ -1 & 2 & -1 & -1 \\ 1 & -1 & 22 & -10 \\ 1 & -1 & -10 & 22 \end{pmatrix},\;\;
+    G_{R_2} = \begin{pmatrix} 2 & -1 & -1 & 0 \\ -1 & 6 & 1 & 1 \\ -1 & 1 & 18 & 3 \\ 0 & 1 & 3 & 6 \end{pmatrix},\;\;
+    G_{I_{12}} = \begin{pmatrix} 6 & 3 & 0 & -2 \\ 3 & 6 & -2 & 0 \\ 0 & -2 & 8 & -4 \\ -2 & 0 & -4 & 8 \end{pmatrix}.
+  \]
+  Their all-genera combination (\chall{L187-L191}{yoshida32}) and genus-$2$ Gram-count
+  (\chall{L181-L183}{yoshidaCoeff32}) are
+  \begin{align}
+  \label{eq:yoshida32}
+    \Upsilon_{32}^{(g)}(Z) &\;:=\; \frac{1}{6}\Bigl(\Theta_{G_{R_1}}^{(g)}(Z)
+      - 3\,\Theta_{G_{R_2}}^{(g)}(Z) + 2\,\Theta_{G_{I_{12}}}^{(g)}(Z)\Bigr), \\
+    a_{32}(T) &\;:=\; \frac{r_{G_{R_1}}^{(2)}(T) - 3\, r_{G_{R_2}}^{(2)}(T) + 2\, r_{G_{I_{12}}}^{(2)}(T)}{6}. \nonumber
+  \end{align}
+\item \textbf{Level $N = 37$} (background: $B_{37,\infty} = (-2, -37/\Q)$, maximal order $R_2$ and
+  connecting ideal $I_{23}$ associated with the rank-$1$ curve \texttt{37a1}: $y^2 + y = x^3 - x$).
+  The two explicit even Gram matrices (each of determinant $37^2 = 1369$) and their genus-$2$
+  Gram-count difference (\chall{L195-L196}{yoshidaCoeff37a}) are
+  \begin{gather}
+  \label{eq:gram37}
+    G_C = \begin{pmatrix} 2 & 1 & 0 & 1 \\ 1 & 8 & 1 & 4 \\ 0 & 1 & 10 & -2 \\ 1 & 4 & -2 & 12 \end{pmatrix},
+    \qquad
+    G_D = \begin{pmatrix} 4 & -1 & -1 & 0 \\ -1 & 4 & 2 & 1 \\ -1 & 2 & 6 & -2 \\ 0 & 1 & -2 & 20 \end{pmatrix}, \\
+    a_{37a}(T) \;:=\; \frac{r_{G_C}^{(2)}(T) - r_{G_D}^{(2)}(T)}{2}. \nonumber
+  \end{gather}
+\end{itemize}
+
+\subsection{Two Genus-Two Geometric Engines: Unit-Embeddings and the Klein Quadric}
+
+Two elementary algebraic lemmas make the genus-$2$ coefficients $a_{32}(T)$ and $a_{37a}(T)$
+completely transparent.
+
+\begin{lemma}[Principal unit-embedding factorization; \formalfile{tau-track/TauTrack/GrossZagier/BochererBridge.lean}{BochererBridge.lean}]
+\label{lem:unit-emb}
+For any negative integer $D < 0$ with $4 \mid D^2 - D$ (i.e.\ $D \equiv 0, 1 \pmod{4}$), set
+$b := |D| \bmod 2 \in \{0, 1\}$ and define the Gauss-reduced principal even matrix
+\[
+  T_{\mathrm{red}}(D) \;:=\; \begin{pmatrix} 2 & b \\ b & (|D| + b^2)/2 \end{pmatrix}
+  \qquad (\det T_{\mathrm{red}}(D) = -D).
+\]
+If $G$ is the Gram matrix of $2\nrd$ on a definite quaternion order $\mathcal{O}$, then every pair
+$(u, v) \in \mathcal{O}^2$ with Gram matrix $T_{\mathrm{red}}(D)$ has $\nrd(u) = 1$ (so $u \in \mathcal{O}^\times$)
+and $u^{-1} v \in \mathcal{O}$ generating an embedding of the quadratic order $\mathcal{O}_D$ into
+$\mathcal{O}$. Consequently, $(u, v) \mapsto (u, u^{-1} v)$ gives an exact bijection yielding
+\[
+  r_{\mathcal{O}}^{(2)}\bigl(T_{\mathrm{red}}(D)\bigr) \;=\; \#\mathcal{O}^\times \cdot e(\mathcal{O}_D, \mathcal{O}),
+\]
+where $e(\mathcal{O}_D, \mathcal{O}) := \#\{\alpha \in \mathcal{O} : \tr(\alpha) = b,\; \nrd(\alpha) = (|D|+b^2)/4\}$.
+By contrast, for any lattice $I$ containing no vectors of squared norm~$2$ (such as the non-principal
+connecting ideals $I_{12}$ and $G_D$), $r_I^{(2)}(T_{\mathrm{red}}(D)) = 0$ identically.
+\end{lemma}
+
+Applying Lemma~\ref{lem:unit-emb} to~\eqref{eq:yoshida32} immediately demystifies the weights
+$(1, -3, 2)/6$: because $\#R_1^\times = 6$, $\#R_2^\times = 2$, and $r_{I_{12}}(2) = 0$, the
+connecting ideal drops out and the unit counts cancel the denominator~$6$ identically:
+\begin{equation}
+\label{eq:a32-collapse}
+  a_{32}\bigl(T_{\mathrm{red}}(-n)\bigr)
+  \;=\; \frac{6\, e_1(n) - 3 \cdot 2\, e_2(n) + 2 \cdot 0}{6}
+  \;=\; e_1(n) - e_2(n)
+  \qquad (n \equiv 3 \bmod 8),
+\end{equation}
+where $e_j(n) := e(\mathcal{O}_{-n}, R_j)$ ($j = 1, 2$). At genus~$0$, $(1 - 3 + 2)/6 = 0$; at
+genus~$1$, $3\Theta_{R_2}^{(1)} = \Theta_{R_1}^{(1)} + 2\Theta_{I_{12}}^{(1)}$; at genus~$2$ on
+$T_{\mathrm{red}}(-n)$, the combination isolates $e_1(n) - e_2(n)$, which—as we see in
+\S\ref{sec:proofs}—equals Tunnell's weight-$3/2$ coefficient $c_n = (2 B(n) - A(n))/2$!
+
+The second engine replaces pairs of vectors in $\Z^4$ by single vectors in $\Lambda^2 \Z^4 \cong \Z^6$.
+
+\begin{lemma}[Cauchy--Binet on the Klein quadric; \formalfile{tau-track/TauTrack/GrossZagier/OrbitalBocherer37.lean}{OrbitalBocherer37.lean}]
+\label{lem:klein}
+For any pair $X = (x_1, x_2) \in (\Z^4)^2$, form its six Pl\"ucker coordinates
+$p = x_1 \wedge x_2 = (p_{01}, p_{02}, p_{03}, p_{12}, p_{13}, p_{23}) \in \Z^6$
+($p_{ab} := x_{1,a} x_{2,b} - x_{1,b} x_{2,a}$). Then:
+\begin{enumerate}[label=(\roman*)]
+\item $p$ is strictly $\SL_2(\Z)$-invariant under right action $X \mapsto X\gamma$ ($\gamma \in \SL_2(\Z)$);
+\item $p$ lies on the \emph{Klein quadric} $\pf(p) := p_{01} p_{23} - p_{02} p_{13} + p_{03} p_{12} = 0$;
+\item for every $4 \times 4$ matrix~$G$, the $2 \times 2$ Gram determinant equals the exterior
+  quadratic form of the $6 \times 6$ matrix of $2 \times 2$ minors $(\Lambda^2 G)_{(a,b),(c,d)} := G_{ac} G_{bd} - G_{ad} G_{bc}$:
+  \[
+    \det\!\bigl(X^{\mathsf{T}} G X\bigr) \;=\; p^{\mathsf{T}}\, (\Lambda^2 G)\, p.
+  \]
+\end{enumerate}
+\end{lemma}
+
+Figure~\ref{fig:architecture} summarizes how these degree-$1$ and degree-$2$ mechanisms assemble
+into the unconditional theorems of \S\ref{sec:theorems} and the open conjectures of
+\S\ref{sec:conjectures}.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzcd}[row sep=4.8em, column sep=7.4em]
+  \fbox{\parbox{4.15cm}{\centering \small \textbf{Degree-$1$ Transducer (\S\ref{sec:cauchy-dirichlet})}\\
+    Cauchy $P(q), \eta, \Theta_L^{(1)}$ $\longleftrightarrow$\\
+    Dirichlet $\zeta, L, \mathcal{B}_p$, $\Z[i]$}}
+  \arrow[d, line width=0.9pt,
+    "{\parbox{2.2cm}{\raggedleft\scriptsize $g$-tuples $X \in (\Z^4)^g$,\\[-1pt] Siegel pinch $\Phi$}}"']
+  \arrow[r, line width=0.9pt,
+    "{\parbox{2.4cm}{\centering\scriptsize Mellin transform +\\[-1pt] Rankin--Selberg}}"{yshift=2pt}]
+  & \fbox{\parbox{4.15cm}{\centering \small \textbf{Analytic World (\S\ref{sec:theorems})}\\
+    Entire $L(E_n, s)$ via $\Z[i]$;\\
+    Gross--Tunnell $L(E_n, 1)$}}
+  \arrow[d, leftrightarrow, dashed,
+    "{\parbox{2.35cm}{\raggedright\scriptsize Open in general:\\[-1pt] \texttt{BSDRankClause} /\\[-1pt] Conj.~\ref{conj:realization}--\ref{conj:filtration}}}"]
+  \\
+  \fbox{\parbox{4.15cm}{\centering \small \textbf{Siegel Tower \& $\Lambda^2\Z^4$ (\S\ref{sec:siegel-tower})}\\
+    $\Upsilon_{32}^{(2)} \in \ker\Phi$, $a_{32}(T_{\mathrm{red}}(-n))$;\\
+    Level-$37$ Klein isometry $\kappa$}}
+  \arrow[ur, leftrightarrow, line width=0.9pt,
+    "{\parbox{3.6cm}{\centering\scriptsize \textbf{Unconditional in Lean}\\[-1pt] (Thms.~\ref{thm:tunnell-ratio}, \ref{thm:yoshida32}, \ref{thm:37a})}}"{pos=0.5, sloped, above, yshift=2pt}]
+  \arrow[r, leftrightarrow, dotted,
+    "{\parbox{2.5cm}{\centering\scriptsize Tunnell (Cor.~\ref{cor:tunnell-bsd})\\[-1pt] from \texttt{BSDRankClause}}}"'{yshift=-2pt}]
+  & \fbox{\parbox{4.15cm}{\centering \small \textbf{Geometric World (BSD)}\\
+    Triangles $\Leftrightarrow \rk E_n(\Q) \ge 1$;\\
+    \textbf{proved:} $E_1$ (rk~$0$), $E_{219}$}}
+\end{tikzcd}
+\caption{Architecture of the construction and verified bridges in \formalrepo{} (\texttt{v1.1.0}).
+Solid arrows are proved unconditionally in Lean~4 from standard axioms; the dotted arrow is proved
+in Lean from \texttt{BSDRankClause} alone; the dashed arrow marks the open Birch--Swinnerton-Dyer
+bridge (discharged unconditionally for $E_1$ in Theorem~\ref{thm:fermat-E1} and partially for
+$E_{219}$ in Theorem~\ref{thm:219}, and formalized as an equivalence conjecture in
+\S\ref{sec:conjectures}).}
+\label{fig:architecture}
+\end{figure}
+
+\section{Complete Statements of the Nine Machine-Checked Theorems}
+\label{sec:theorems}
+
+We now state all nine declarations of
+\formalfile{tau-track/TauTrack/TunnellBochererBSD/Challenge.lean}{TunnellBochererBSD/Challenge.lean}
+($354$ lines, pinned at \texttt{v1.1.0} commit \texttt{9f5f08b}). Every definition in
+\texttt{Challenge.lean} uses only twelve standard \texttt{Mathlib} imports. For $n \in \N$, we call
+$n$ a \emph{congruent number} (\chall{L117-L118}{IsCongruentNumber}) if there exist
+$a, b, c \in \Q$ with $a^2 + b^2 = c^2$ and $\tfrac{1}{2} ab = n$, and attach the elliptic curve
+\[
+  E_n \;:\; y^2 = x^3 - n^2 x
+  \qquad (\chall{L121-L122}{congruentCurve}).
+\]
+A function $F : \C \to \C$ is an \emph{entire continuation} of $L(E_n, s)$
+(\chall{L126-L127}{IsEntireContinuation}) if $F$ is entire on~$\C$ and agrees with
+\texttt{Mathlib}'s \texttt{WeierstrassCurve.LSeries} on $\operatorname{Re} s > 2$. The
+\emph{BSD rank clause} (\chall{L131-L134}{BSDRankClause}) for $W/\Q$ asserts that $W.\texttt{LSeries}$
+admits an entire continuation and that every entire continuation~$F$ satisfies
+$\ord_{s=1} F = \rk_{\Z} W(\Q)$ (using \texttt{analyticOrderAt} and \texttt{Module.finrank}).
+
+\subsection{Torsion, Fermat's Descent, and Entire Continuation}
+
+\begin{theorem}[Torsion and Mordell--Weil rank equivalence]
+\label{thm:torsion-rank}
+\textup{(Lean: \chall{L220-L223}{torsion\lu{}and\lu{}congruent\allowbreak Number\lu{}iff\lu{}finrank}.)}
+For every integer $n \ge 1$, every torsion point $P \in E_n(\Q)$ satisfies $2P = \mathcal{O}$, and
+$n$ is a congruent number if and only if $\rk_{\Z} E_n(\Q) \neq 0$.
+\end{theorem}
+
+\begin{theorem}[Fermat's descent and unconditional BSD rank clause for $E_1$]
+\label{thm:fermat-E1}
+\textup{(Lean: \chall{L229-L235}{fermat\lu{}and\lu{}bsd\lu{}rank\lu{}clause\lu{}congruentCurve\lu{}one}.)}
+The following hold unconditionally:
+\begin{enumerate}[label=(\alph*)]
+\item no positive integers $u, v, w$ satisfy $u^4 - v^4 = w^2$;
+\item $1$ is not a congruent number, and $\rk_{\Z} E_1(\Q) = 0$;
+\item \texttt{BSDRankClause} holds for $E_1 : y^2 = x^3 - x$, and every entire continuation~$F$ of
+  $L(E_1, s)$ satisfies $F(1) \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Entire continuation for $n \equiv 3 \pmod{8}$ and central non-vanishing at $n = 3, 11, 19$]
+\label{thm:continuation}
+\textup{(Lean: \chall{L239-L245}{exists\lu{}entire\lu{}continuation\lu{}congruentCurve}.)}
+For every squarefree $n \equiv 3 \pmod{8}$, the Hasse--Weil $L$-series $L(E_n, s)$ admits an entire
+analytic continuation $F_n : \C \to \C$. Moreover, for $n \in \{3, 11, 19\}$, every entire
+continuation $F_n$ of $L(E_n, s)$ satisfies $F_n(1) \neq 0$.
+\end{theorem}
+
+\begin{remark}[Statement scope]
+In Theorem~\ref{thm:continuation}, identification of $L(E_n, s)$ with the modular twist
+$f_{32} \otimes \chi_{-n}$ is proved internally in \texttt{Solution.lean} to construct $F_n$, rather
+than exposed as part of the \texttt{Challenge.lean} signature; likewise, central non-vanishing
+$F_n(1) \neq 0$ establishes analytic rank~$0$ at $n = 3, 11, 19$ without stating exact algebraic
+ranks for those three curves in \texttt{Challenge.lean}.
+\end{remark}
+
+\subsection{Tunnell's Unconditional Central \texorpdfstring{$L$}{L}-Value Ratio and the \texorpdfstring{$n = 219$}{n = 219} Witness}
+
+Recall from~\eqref{eq:tunnell-series} the ternary ellipsoid counts
+\begin{align*}
+  A(n) &\;:=\; \#\bigl\{(x,y,z) \in \Z^3 : x^2 + 2y^2 + 8z^2 = n\bigr\}, \\
+  B(n) &\;:=\; \#\bigl\{(x,y,z) \in \Z^3 : x^2 + 2y^2 + 32z^2 = n\bigr\}.
+\end{align*}
+
+\begin{theorem}[Unconditional Tunnell--Waldspurger central $L$-value ratio]
+\label{thm:tunnell-ratio}
+\textup{(Lean: \chall{L250-L257}{tunnell\lu{}waldspurger\lu{}central\lu{}L\lu{}ratio},
+  \chall{L262-L267}{L\lu{}congruent\allowbreak Curve\lu{}one\lu{}eq\lu{}zero\lu{}iff\lu{}ternary}.)}
+Let $n$ be squarefree with $n \equiv 3 \pmod{8}$, and let $F_n, F_3 : \C \to \C$ be entire
+continuations of $L(E_n, s)$ and $L(E_3, s)$. Then unconditionally
+\begin{equation}
+\label{eq:tunnell-ratio}
+  \frac{\sqrt{n}\, F_n(1)}{\sqrt{3}\, F_3(1)} \;=\; \frac{\bigl(2 B(n) - A(n)\bigr)^2}{16}.
+\end{equation}
+Consequently, for every entire continuation $F$ of $L(E_n, s)$,
+\[
+  F(1) = 0 \quad\Longleftrightarrow\quad A(n) = 2 B(n).
+\]
+\end{theorem}
+
+\begin{corollary}[Tunnell's congruent-number criterion from the BSD rank clause alone]
+\label{cor:tunnell-bsd}
+\textup{(Lean: \chall{L272-L277}{tunnell\lu{}congruent\lu{}number\lu{}iff}.)}
+Let $n$ be squarefree with $n \equiv 3 \pmod{8}$. Assuming \texttt{BSDRankClause} for $E_n$ (with
+no hypothesis on finiteness of $\Sha(E_n/\Q)$ or the BSD leading-term formula), $n$ is a congruent
+number if and only if $A(n) = 2 B(n)$.
+\end{corollary}
+
+\begin{theorem}[Unconditional congruence, positive rank, and central zero at $n = 219$]
+\label{thm:219}
+\textup{(Lean: \chall{L282-L286}{congruent\lu{}number\lu{}219\lu{}central\lu{}zero}.)}
+Unconditionally, $219$ is a congruent number (witnessed by the right triangle
+$(55/4,\, 1752/55,\, 7633/220)$), $\rk_{\Z} E_{219}(\Q) \neq 0$, and every entire continuation $F$
+of $L(E_{219}, s)$ satisfies $F(1) = 0$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrrrl@{}}
+\toprule
+$n$ & $A(n)$ & $B(n)$ & $e_1(n)$ & $e_2(n)$ & $c_n$ & $\frac{(2B-A)^2}{16}$ & Status / Remark \\
+\midrule
+$3$   & $4$  & $4$  & $2$ & $0$ & $+2$ & $1$ & $F_3(1) \neq 0$ (Thm.~\ref{thm:continuation}, basepoint) \\
+$11$  & $12$ & $4$  & $0$ & $2$ & $-2$ & $1$ & $F_{11}(1) \neq 0$ (Thm.~\ref{thm:continuation}) \\
+$19$  & $12$ & $4$  & $0$ & $2$ & $-2$ & $1$ & $F_{19}(1) \neq 0$ (Thm.~\ref{thm:continuation}) \\
+$219$ & $48$ & $24$ & $6$ & $6$ & $0$  & $0$ & Congruent, $\rk \ge 1$, $F_{219}(1) = 0$ (Thm.~\ref{thm:219}) \\
+\midrule
+$27^{\dagger}$ & $16$ & $8$ & $2$ & $2$ & $0$ & $0$ & \emph{Non-squarefree} ($3^3$, $E_{27} \cong E_3$, $F_3(1) \neq 0$) \\
+\bottomrule
+\end{tabular}
+\caption{Explicit ternary shell counts $A(n), B(n)$, Pizer embedding counts $e_1(n), e_2(n)$
+(related by $A = 2e_1 + 6e_2$ and $B = 2e_1 + 2e_2$), weight-$3/2$ coefficient
+$c_n = a_{32}(T_{\mathrm{red}}(-n)) = (2B-A)/2$, and central $L$-value ratio for the four
+witnesses in \texttt{Challenge.lean}. The bottom row ($^{\dagger}$) illustrates why the
+\texttt{Squarefree} hypothesis in Theorem~\ref{thm:tunnell-ratio} is not decoration: $27 \equiv 3 \pmod{8}$
+satisfies $A(27) = 2 B(27)$, yet $E_{27}$ is isomorphic to $E_3$ over~$\Q$ and has $L(E_{27}, 1) \neq 0$.}
+\label{tab:level32-witnesses}
+\end{table}
+
+As cited classical background (not separately formalized in \texttt{Challenge.lean}), squarefree
+integers $n \equiv 3 \pmod{8}$ have global root number $+1$, forcing $\ord_{s=1} L(E_n, s)$ to be
+even; $219 = 3 \cdot 73$ is the smallest congruent number in this residue class and $E_{219}(\Q)$ has
+exact rank~$2$. Theorem~\ref{thm:219} states precisely what is established unconditionally in
+\texttt{Challenge.lean}: congruence, positive rank, and central vanishing ($A(219) = 48 = 2 \cdot 24 = 2 B(219)$,
+Table~\ref{tab:level32-witnesses}).
+
+\subsection{Level 32: Genus-Two Birth of \texorpdfstring{$\Upsilon_{32}$}{Upsilon32} and Principal Gram Counts}
+
+\begin{theorem}[All-genera vanishing, pinch limit, genus-$2$ birth, and principal central-value ratio for $\Upsilon_{32}$]
+\label{thm:yoshida32}
+\textup{(Lean: \chall{L297-L314}{yoshida\lu{}genus\lu{}two\lu{}birth\lu{}and\lu{}bocherer\lu{}32}.)}
+For the explicit quaternary theta combination $\Upsilon_{32}$ and genus-$2$ Gram-count combination
+$a_{32}$ of~\eqref{eq:yoshida32} built from $G_{R_1}, G_{R_2}, G_{I_{12}}$ (motivated by
+Yoshida~\cite{Yoshida1980} and B\"ocherer~\cite{Bocherer1986} as background, with no genus-$2$
+Siegel modular transformation law asserted in \texttt{Challenge.lean}):
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Vanishing in genera $0$ and $1$:} $\Upsilon_{32}^{(0)} = 0$ and
+  $\Upsilon_{32}^{(1)}(Z) = 0$ for all $Z \in \HH_1$;
+\item \textbf{All-genera boundary pinch limit:} for every finite index type $m$ and every
+  $Z \in \HH_m$, $\lim_{t \to +\infty} \Upsilon_{32}\bigl(\mathrm{diag}(Z, it)\bigr) = \Upsilon_{32}(Z)$;
+  in particular, the genus-$2$ boundary limit vanishes ($\Phi(\Upsilon_{32}^{(2)}) = 0$);
+\item \textbf{Exact genus of birth $= 2$:} there exists $Z \in \HH_2$ with $\Upsilon_{32}^{(2)}(Z) \neq 0$
+  (witnessed by the Fourier coefficient $a_{32}\bigl(\begin{smallmatrix} 2 & 1 \\ 1 & 2 \end{smallmatrix}\bigr) = 2$);
+\item \textbf{Principal Gram-count central-value identity:} for every squarefree $n \equiv 3 \pmod{8}$
+  and entire continuations $F_n, F_3$ of $L(E_n, s)$ and $L(E_3, s)$,
+  \[
+    \frac{\sqrt{n}\, F_n(1)}{\sqrt{3}\, F_3(1)} \;=\; \frac{a_{32}\bigl(T_{\mathrm{red}}(-n)\bigr)^2}{4},
+    \qquad\text{and}\qquad
+    F_n(1) = 0 \;\Longleftrightarrow\; a_{32}\bigl(T_{\mathrm{red}}(-n)\bigr) = 0.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\subsection{Level 37: Universal All-\texorpdfstring{$D$}{D} Cancellation and Character-Weighted Dichotomy}
+
+For any integer $D < 0$, let $\mathrm{Red}_{\mathrm{even}}(D)$ (\chall{L205-L207}{IsGaussReducedEvenMat2})
+be the set of \emph{all} Gauss-reduced positive-definite even symmetric $2 \times 2$ integer matrices
+$T = \bigl(\begin{smallmatrix} 2a & b \\ b & 2c \end{smallmatrix}\bigr)$ of discriminant
+$D = b^2 - 4ac$ (explicitly $|2b| \le 2a \le 2c$, excluding $b = -a$, and requiring $b \ge 0$ when
+$a = c$). Note that $\mathrm{Red}_{\mathrm{even}}(D)$ includes \emph{imprimitive} as well as
+primitive matrices: at $D = -12$, for instance, although the order of discriminant $-12$ has
+primitive class number~$1$, $\mathrm{Red}_{\mathrm{even}}(-12)$ contains both
+$\bigl(\begin{smallmatrix} 2 & 0 \\ 0 & 6 \end{smallmatrix}\bigr)$ and the imprimitive form
+$\bigl(\begin{smallmatrix} 4 & 2 \\ 2 & 4 \end{smallmatrix}\bigr)$. For each $T$, let
+$w(T) := \#\{\gamma \in \SL_2(\Z) : \gamma^{\mathsf{T}} T \gamma = T\} \in \{2, 4, 6\}$
+(\chall{L214-L215}{autSL2Card}).
+
+\begin{theorem}[Universal all-$D$ weighted cancellation, singleton and Heegner vanishing, and character-weighted evaluations for $a_{37a}$]
+\label{thm:37a}
+\textup{(Lean: \chall{L331-L352}{orbital\lu{}bocherer\lu{}dichotomy\lu{}37a}.)}
+For the explicit genus-$2$ Gram-count difference $a_{37a}(T) = \tfrac{1}{2}(r_{G_C}^{(2)}(T) - r_{G_D}^{(2)}(T))$
+of~\eqref{eq:gram37} (with the connection to \texttt{37a1}, Yoshida~\cite{Yoshida1980}, and
+B\"ocherer~\cite{Bocherer1986} as background):
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Universal untwisted cancellation:} for \emph{every} negative integer $D < 0$,
+  \[
+    \sum_{T \in \mathrm{Red}_{\mathrm{even}}(D)} \frac{a_{37a}(T)}{w(T)} \;=\; 0.
+  \]
+\item \textbf{Singleton reduced-set principal vanishing:} whenever $D < 0$ satisfies $4 \mid D^2 - D$
+  and the full reduced set $\mathrm{Red}_{\mathrm{even}}(D)$ (counting imprimitive forms) is a
+  singleton ($\#\mathrm{Red}_{\mathrm{even}}(D) = 1$), $a_{37a}(T_{\mathrm{red}}(D)) = 0$.
+\item \textbf{Nine Heegner discriminants:} separately, $a_{37a}(T_{\mathrm{red}}(D)) = 0$ for each
+  of the nine Heegner discriminants
+  $D \in \{-3, -4, -7, -8, -11, -19, -43, -67, -163\}$.
+\item \textbf{Non-vanishing character-weighted evaluation at $D = -15$:}
+  $\mathrm{Red}_{\mathrm{even}}(-15) = \bigl\{T_0 = \bigl(\begin{smallmatrix} 2 & 1 \\ 1 & 8 \end{smallmatrix}\bigr),\,
+  T_1 = \bigl(\begin{smallmatrix} 4 & 1 \\ 1 & 4 \end{smallmatrix}\bigr)\bigr\}$, and
+  \[
+    \frac{a_{37a}(T_0)}{w(T_0)} - \frac{a_{37a}(T_1)}{w(T_1)} \;=\; 2.
+  \]
+\item \textbf{Non-vanishing character-weighted evaluation at $D = -23$:}
+  $\mathrm{Red}_{\mathrm{even}}(-23) = \bigl\{T_0 = \bigl(\begin{smallmatrix} 2 & 1 \\ 1 & 12 \end{smallmatrix}\bigr),\,
+  T_1 = \bigl(\begin{smallmatrix} 4 & 1 \\ 1 & 6 \end{smallmatrix}\bigr),\,
+  T_2 = \bigl(\begin{smallmatrix} 4 & -1 \\ -1 & 6 \end{smallmatrix}\bigr)\bigr\}$, and for every
+  $\omega \in \C$ with $1 + \omega + \omega^2 = 0$,
+  \[
+    \frac{a_{37a}(T_0)}{w(T_0)} + \omega\,\frac{a_{37a}(T_1)}{w(T_1)} + \omega^2\,\frac{a_{37a}(T_2)}{w(T_2)}
+    \;=\; \frac{3}{2}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}lcrrrrrl@{}}
+\toprule
+$D$ & $T \in \mathrm{Red}_{\mathrm{even}}(D)$ & $r_{G_C}^{(2)}(T)$ & $r_{G_D}^{(2)}(T)$ & $a_{37a}(T)$ & $w(T)$ & $a_{37a}/w$ & Weighted sums \\
+\midrule
+$-15$ & $\bigl(\begin{smallmatrix} 2 & 1 \\ 1 & 8 \end{smallmatrix}\bigr)$ & $4$ & $0$ & $+2$ & $2$ & $+1$ & Untwisted: $+1 + (-1) = 0$ \\
+      & $\bigl(\begin{smallmatrix} 4 & 1 \\ 1 & 4 \end{smallmatrix}\bigr)$ & $0$ & $4$ & $-2$ & $2$ & $-1$ & $(+1, -1)$: $+1 - (-1) = 2$ \\
+\midrule
+$-23$ & $\bigl(\begin{smallmatrix} 2 & 1 \\ 1 & 12 \end{smallmatrix}\bigr)$ & $4$ & $0$ & $+2$ & $2$ & $+1$ & Untwisted: $1 - \tfrac{1}{2} - \tfrac{1}{2} = 0$ \\
+      & $\bigl(\begin{smallmatrix} 4 & 1 \\ 1 & 6 \end{smallmatrix}\bigr)$  & $0$ & $2$ & $-1$ & $2$ & $-\tfrac{1}{2}$ & $(1, \omega, \omega^2)$: $1 - \tfrac{\omega+\omega^2}{2} = \tfrac{3}{2}$ \\
+      & $\bigl(\begin{smallmatrix} 4 & -1 \\ -1 & 6 \end{smallmatrix}\bigr)$ & $0$ & $2$ & $-1$ & $2$ & $-\tfrac{1}{2}$ & \emph{(since $\omega + \omega^2 = -1$)} \\
+\bottomrule
+\end{tabular}
+\caption{Exact genus-$2$ Gram counts on $G_C$ and $G_D$ at $D = -15$ and $D = -23$
+(\formalfile{tau-track/TauTrack/GrossZagier/BochererBridge.lean}{BochererBridge.lean}). Notice that
+$G_C$ has no vectors of squared norm~$4$ ($r_{G_C}(4) = 0$), while $G_D$ has no vectors of squared
+norm~$2$ ($r_{G_D}(2) = 0$): the two lattices live in disjoint $2\times 2$ diagonal classes, yet
+their $\SL_2(\Z)$-orbit totals still balance to zero for every $D < 0$.}
+\label{tab:level37-witnesses}
+\end{table}
+
+\section{Architecture of the Formal Proofs}
+\label{sec:proofs}
+
+Rather than leaving the proofs inside \texttt{Solution.lean} as a black box, we record the three
+principal mathematical engines that make Theorems~\ref{thm:torsion-rank}--\ref{thm:37a} go through
+inside Lean~4 without invoking adele-group representation theory or global class field theory.
+
+\subsection{Composite-Level Gross Height Pairing at \texorpdfstring{$N = 32$}{N = 32}}
+
+Classically, Tunnell~\cite{Tunnell1983} deduced~\eqref{eq:tunnell-ratio} by applying
+Waldspurger's theorem~\cite{Waldspurger1981} to half-integral-weight Shimura lifts. Formalizing
+Waldspurger's full adelic theta correspondence is a formidable undertaking; instead, we adapted
+Gross's definite-quaternion height-pairing method~\cite{Gross1987} (Propositions~6.4 and~8.3) from
+prime levels to composite level $N = 32$ across \leanpath{TauTrack/GrossZagier/}
+(\formalfile{tau-track/TauTrack/GrossZagier/RankinSelbergOne.lean}{RankinSelbergOne},
+\formalfile{tau-track/TauTrack/GrossZagier/GrossTraceAllD.lean}{GrossTraceAllD},
+\formalfile{tau-track/TauTrack/GrossZagier/TunnellQuaternions.lean}{TunnellQuaternions},
+\formalfile{tau-track/TauTrack/GrossZagier/GrossHeightTunnell.lean}{GrossHeightTunnell} with its
+sub-$4{,}000$-line companions \texttt{Orders}, \texttt{ClK}, \texttt{Fiber}, and
+\formalfile{tau-track/TauTrack/GrossZagier/TunnellWaldspurger.lean}{TunnellWaldspurger}):
+
+\begin{enumerate}[label=\textbf{Step \arabic*.}, leftmargin=*, align=left]
+\item \textbf{Modularity from $\Z[i]$ and Rankin--Selberg unfolding.}
+  Using~\eqref{eq:f32-gauss}, $L(E_n, s)$ matches $L(f_{32} \otimes \chi_{-n}, s)$ for every
+  squarefree $n \equiv 3 \pmod{8}$ (since $D = -n$ is fundamental with $\gcd(32, n) = 1$ and
+  $\chi_{-n}(2) = -1$, hence $\chi_{-n}(32) = -1$). Unfolding the Rankin--Selberg integral at
+  $s = 1$ equates the central $L$-product to a Petersson inner product on $\Gamma_0(32)$:
+  \begin{align*}
+    \frac{32}{8\pi^2}\, \sqrt{n}\, L(f_{32}, 1)\, L(f_{32} \otimes \chi_{-n}, 1)
+    &\;=\; \pet{f_{32}}{\operatorname{tr}_{32n \to 32}\bigl(\Theta_K \cdot E_{1, 32, -n}\bigr)} \\
+    &\;=\; 32\, \pet{f_{32}}{\operatorname{tr}_{32n \to 32}\bigl(\Theta_K \cdot V_{32}\Theta_K\bigr)},
+  \end{align*}
+  where the difference $\operatorname{tr}(\Theta_K \cdot E_{1,32,-n}) - 32\operatorname{tr}(\Theta_K \cdot V_{32}\Theta_K)$
+  lands in oldforms $M_2(\Gamma_0(16))$, orthogonal to the newform $f_{32}$.
+\item \textbf{Strong approximation and Gross's trace-height match.}
+  Because $\gcd(32, n) = 1$, strong approximation $\Gamma_0(32) \twoheadrightarrow \SL_2(\Z/n\Z)$
+  factors the Fourier coefficients of $\operatorname{tr}_{32n \to 32}(\Theta_K \cdot V_{32}\Theta_K)$
+  by the Chinese Remainder Theorem into local character sums (Gross's Prop.~8.3). On the algebraic
+  side, the ideal class group $\Cl(\Q(\sqrt{-n}))$ acts via genus characters on optimal embeddings
+  of $\mathcal{O}_{-n}$ into the Pizer orders $R_1, R_2$ (Gross's Prop.~6.4), proving the modular
+  form identity in $M_2(\Gamma_0(32))$:
+  \[
+    \operatorname{tr}_{32n \to 32}\bigl(\Theta_K \cdot V_{32}\Theta_K\bigr)
+    \;=\; \frac{1}{2}\Bigl(\Bigl(\tfrac{e_1(n)}{6}\Bigr)^2 \theta_{R_1}
+      + 2\tfrac{e_1(n)}{6}\tfrac{e_2(n)}{2}\theta_{I_{12}}
+      + \Bigl(\tfrac{e_2(n)}{2}\Bigr)^2 \theta_{R_2}\Bigr).
+  \]
+\item \textbf{Sturm-bound splitting and ternary bijection.}
+  On $M_2(\Gamma_0(32))$ (Sturm bound through $q^8$), the three Brandt theta series satisfy
+  $3\theta_{R_2} = \theta_{R_1} + 2\theta_{I_{12}}$ (explaining $\Upsilon_{32}^{(1)} \equiv 0$ in
+  Theorem~\ref{thm:yoshida32}(a)!) and $(\theta_{R_1} - \theta_{I_{12}})/6 = f_{32}$, while
+  $\theta_{R_1}/6 + \theta_{I_{12}}/2$ is a pure Eisenstein combination orthogonal to $f_{32}$.
+  Projecting the height-pairing form onto $f_{32}$ leaves
+  $\tfrac{1}{16}(e_1(n) - e_2(n))^2 \pet{f_{32}}{f_{32}}$. Finally, an explicit linear bijection
+  $(x, y, z) \mapsto (y + 2z,\, y - 2z,\, x)$ on $\Z^3$ relates Gross's congruence-restricted
+  three-squares counts $e_1(n), e_2(n)$ to Tunnell's ternary counts via $B(n) = 2(e_1(n) + e_2(n))$
+  and $A(n) = 2 e_1(n) + 6 e_2(n)$, so $e_1(n) - e_2(n) = c_n = (2 B(n) - A(n))/2$, yielding
+  \[
+    \sqrt{n}\, L(f_{32}, 1)\, L(f_{32} \otimes \chi_{-n}, 1)
+    \;=\; \frac{\pi^2}{2}\, \pet{f_{32}}{f_{32}}\, c_n^2
+    \;=\; \frac{\pi^2}{2}\, \pet{f_{32}}{f_{32}}\, a_{32}\bigl(T_{\mathrm{red}}(-n)\bigr)^2.
+  \]
+  At $n = 3$, $c_3 = 2 \neq 0$ forces $L(f_{32}, 1) \neq 0$ and $L(E_3, 1) \neq 0$ simultaneously;
+  dividing the general formula by the $n = 3$ basepoint cancels the transcendental factor
+  $\pi^2 \pet{f_{32}}{f_{32}} / L(f_{32}, 1)$ completely and proves Theorems~\ref{thm:tunnell-ratio}
+  and~\ref{thm:yoshida32}(d).
+\end{enumerate}
+
+\subsection{Bypassing a \texorpdfstring{$33\text{ GiB}$}{33 GiB} Proof-Checker Wall with Gauss and Seeber (1831)}
+
+One entertaining lesson in formal proof engineering emerged while packaging the proof for
+independent replay by \texttt{Comparator}. To guarantee that the $\Cl(K)$-orbit of optimal embeddings
+into $R_1$ and $R_2$ is non-empty for every $n \equiv 3 \pmod{8}$, one needs the classical fact that
+every $n \equiv 3 \pmod{8}$ is a sum of three integer squares ($r_3(n) \neq 0$). Importing a general
+proof of Legendre's three-squares theorem pulled in the full Hasse--Minkowski local-to-global
+machinery (Brauer groups and global class field theory), causing the exported proof environment to
+demand over $33\text{ GiB}$ of RAM during independent kernel verification.
+
+Fortunately, nineteenth-century arithmetic is considerably lighter on memory. We replaced that
+import with a self-contained $750$-line proof
+(\formalfile{tau-track/TauTrack/HurwitzQuaternions/ThreeSquaresMod8.lean}{ThreeSquaresMod8.lean})
+combining Dirichlet's theorem on primes in arithmetic progressions, quadratic reciprocity, and
+Gauss's 1831 reduction of positive-definite unimodular $3 \times 3$ integer matrices (from his
+review of Seeber)~\cite{Dirichlet1850,Gauss1831}: every symmetric positive-definite $S \in \mathrm{M}_3(\Z)$ with $\det S = 1$ is
+$\GL_3(\Z)$-congruent to the identity matrix $I_3$, immediately delivering $(x, y, z) \in \Z^3$ with
+$x^2 + y^2 + z^2 = n$. Peak kernel-replay memory for all nine theorems then dropped from
+$>33\text{ GiB}$ to $2.71\text{ GiB}$ (completing in six minutes).
+
+\subsection{The Improper Klein-Quadric Isometry at Level 37}
+
+Why does the untwisted orbital sum $\sum_{T \in \mathrm{Red}_{\mathrm{even}}(D)} a_{37a}(T)/w(T)$
+vanish for \emph{every} negative integer $D < 0$ in Theorem~\ref{thm:37a}(a), even though $G_C$ and
+$G_D$ are genuinely non-isometric lattices (Table~\ref{tab:level37-witnesses})? The formal proof in
+\formalfile{tau-track/TauTrack/GrossZagier/OrbitalBocherer37.lean}{OrbitalBocherer37.lean} proceeds
+in three purely discrete steps without touching complex analysis:
+
+\begin{enumerate}[label=\textbf{Step \arabic*.}, leftmargin=*, align=left]
+\item \textbf{Free $\SL_2(\Z)$ orbit counting.}
+  For any positive-definite even $4 \times 4$ matrix~$G$ and $D < 0$, $\SL_2(\Z)$ acts freely on the
+  set $\mathcal{R}_G(D) := \{X \in (\Z^4)^2 : \det(X^{\mathsf{T}} G X) = -D\}$, and every
+  $X \in \mathcal{R}_G(D)$ reduces under $\SL_2(\Z)$ to a unique $T \in \mathrm{Red}_{\mathrm{even}}(D)$
+  with stabilizer of size $w(T)$. Hence
+  \[
+    \sum_{T \in \mathrm{Red}_{\mathrm{even}}(D)} \frac{r_G^{(2)}(T)}{w(T)}
+    \;=\; \#\bigl(\mathcal{R}_G(D) / \SL_2(\Z)\bigr).
+  \]
+\item \textbf{$\SL_4(\Z)$ Euclidean normal form on the Klein quadric.}
+  By Lemma~\ref{lem:klein}, the Pl\"ucker map $X \mapsto p = x_1 \wedge x_2$ descends to a map
+  $\mathcal{R}_G(D) / \SL_2(\Z) \to \mathcal{K}_G(D) := \{p \in \Z^6 : \pf(p) = 0,\; p^{\mathsf{T}}(\Lambda^2 G)p = -D\}$.
+  By Euclidean induction in $\SL_4(\Z)$ (\texttt{exists\lu{}sl4\lu{}actPlucker4\lu{}eq\lu{}gcd6}), every nonzero
+  $p \in \Z^6$ on the Klein quadric $\pf(p) = 0$ is $\SL_4(\Z)$-equivalent to
+  $(\gcd(p), 0, 0, 0, 0, 0)$, where $\gcd(p) := \gcd(|p_{01}|, \dots, |p_{23}|)$. Because $\SL_4(\Z)$
+  commutes with the right $\SL_2(\Z)$ action on $X$, the cardinality of the Pl\"ucker fiber
+  $\{X : x_1 \wedge x_2 = p\} / \SL_2(\Z)$ depends \emph{only} on $\gcd(p)$.
+\item \textbf{An explicit outer automorphism of the Klein quadric.}
+  Define the signed-permutation bijection $\kappa : \Z^6 \to \Z^6$ (\texttt{kleinIso37}) by
+  \begin{equation}
+  \label{eq:klein-iso}
+    \kappa(p_{01}, p_{02}, p_{03}, p_{12}, p_{13}, p_{23})
+    \;:=\; (p_{01},\, p_{03},\, -p_{13},\, p_{02},\, -p_{12},\, p_{23}).
+  \end{equation}
+  Direct polynomial verification shows that $\kappa$ preserves the Pfaffian $\pf(\kappa p) = \pf(p)$,
+  preserves the six-coordinate content $\gcd(\kappa p) = \gcd(p)$, and satisfies the exact $6 \times 6$
+  matrix isometry
+  \[
+    \kappa^{\mathsf{T}}\, (\Lambda^2 G_D)\, \kappa \;=\; \Lambda^2 G_C.
+  \]
+  Thus $\kappa$ induces a $\gcd$-preserving bijection
+  $\mathcal{K}_{G_C}(D) \xrightarrow{\sim} \mathcal{K}_{G_D}(D)$, equating
+  \[
+    \#\bigl(\mathcal{R}_{G_C}(D)/\SL_2(\Z)\bigr) \;=\; \#\bigl(\mathcal{R}_{G_D}(D)/\SL_2(\Z)\bigr)
+  \]
+  and proving $\sum_{T \in \mathrm{Red}_{\mathrm{even}}(D)} a_{37a}(T)/w(T) = 0$ for every $D < 0$
+  at once!
+\end{enumerate}
+
+\begin{remark}[Why $G_C$ and $G_D$ can cancel on $\Lambda^2\Z^4$ without being isometric on $\Z^4$]
+A pleasant geometric fact explains how $\kappa$ avoids collapsing $a_{37a}(T)$ to zero term-by-term.
+Every linear transformation $g \in \GL_4(\Z)$ acts on $\Lambda^2\Z^4$ with determinant $(\det g)^3$
+and scales the Pfaffian by $\det g$, so every element of the image of $\pm \Lambda^2 \GL_4(\Z)$
+satisfies $\det(M) = (\text{sign on }\pf)$. By contrast, $\kappa$ in~\eqref{eq:klein-iso} is an
+order-$4$ signed permutation with $\det(\kappa) = -1$ yet $\pf(\kappa p) = +\pf(p)$: it lies in the
+improper coset $\OO(3, 3; \Z) \setminus \SO(3, 3; \Z)$ (projective duality swapping the two rulings
+of $\Gr(2, 4)$) and therefore \emph{cannot} lift to any isometry $g \in \GL_4(\Z)$ between $G_C$ and
+$G_D$. Consequently, $\kappa$ preserves the \emph{sum} over all binary classes of discriminant~$D$
+while freely reshuffling individual classes whenever $\#\mathrm{Red}_{\mathrm{even}}(D) \ge 2$—allowing
+the character-weighted breakouts of Theorem~\ref{thm:37a}(d)--(e) to survive.
+\end{remark}
+
+\section{The Open Horizon: Siegel--Metaplectic \texorpdfstring{$\leftrightarrow$}{<->} Tate BSD Conjectures}
+\label{sec:conjectures}
+
+Stepping back from the nine theorems of \texttt{Challenge.lean}, our companion research repository
+\workshoprepo{} (\texttt{v1.1.0}, commit \texttt{33cb05c},
+\workshopfile{tau-track/TauTrack/GrossZagier/BSDAtHome.lean}{BSDAtHome.lean}) packages these rank-$0$
+and rank-$1$ Siegel-tower patterns into an intrinsic automorphic structure and connects it formally
+to Tate's Weierstrass formulation of the Birch and Swinnerton-Dyer conjecture.
+
+\subsection{Unconditional Realizations and the Formal Bridge Theorem}
+
+In \texttt{BSDAtHome.lean}, a weight-$2$ cusp form $f \in S_2(\Gamma_0(N))$ admits:
+\begin{itemize}
+\item a \emph{rank-$0$ Siegel--Metaplectic package} (\texttt{RankZeroSiegelMetaplecticBSD}) when it
+  has an all-genera quaternary lift born at genus~$2$ in $\ker\Phi$, a positive rational Brandt
+  constant $c_N > 0$, $L(f, 1) \neq 0$, and the principal central-value square identity
+  $\sqrt{|D|}\, L(f, 1)\, L(f \otimes \chi_D, 1) = c_N \pi^2 \pet{f}{f}\, a(T_{\mathrm{red}}(D))^2$
+  across an admissible family of negative fundamental discriminants. This package is proved
+  \emph{unconditionally} in \texttt{BSDAtHome.lean} for three conductors: \texttt{11a1} ($c_{11} = 2/5$),
+  \texttt{32a2} ($c_{32} = 1/2$), and \texttt{37b1} ($c_{37b} = 4/3$, together with unconditional
+  non-vanishing $L(f_{37b} \otimes \chi_D, 1) \neq 0$ across the four inert Heegner discriminants
+  $D \in \{-8, -19, -43, -163\}$);
+\item a \emph{rank-$1$ Siegel--Metaplectic package} (\texttt{RankOneSiegelMetaplecticBSD}) when its
+  trace-zero ternary theta difference vanishes identically in all genera, its diagonal quaternary
+  lift lowers under $\Phi$ to~$f$ at genus~$1$, its untwisted genus-$2$ orbital sum vanishes for all
+  $D < 0$ while a class-character twisted sum is non-zero, and $\ord_{s=1} L(f, s) = 1$ with
+  $\operatorname{Re} L'(f, 1) > 0$. This package is proved \emph{unconditionally} for \texttt{37a1}.
+\end{itemize}
+
+Define a \emph{Siegel--Metaplectic BSD datum} (\texttt{SiegelMetaplecticBSDDatum E}) on an elliptic
+curve $E/\Q$ to consist of a level~$N$, a cusp form $f \in S_2(\Gamma_0(N))$ matching $E$'s
+$L$-series coefficient-by-coefficient, an automorphic rank $r_{\mathrm{aut}} \in \N$ and positive
+leading invariant $Q_{\mathrm{aut}} = L^{(r_{\mathrm{aut}})}(f, 1) / r_{\mathrm{aut}}! > 0$, and the
+corresponding tower witness at rank $r_{\mathrm{aut}}$ (a rank-$0$ or rank-$1$ package as above when
+$r_{\mathrm{aut}} \in \{0, 1\}$, and $\ord_{s=1} L(f, s) = r_{\mathrm{aut}}$ for $r_{\mathrm{aut}} \ge 2$).
+Such a datum is said to \emph{match Tate's BSD invariants} (\texttt{d.MatchesTateBSD}) when
+\begin{gather*}
+  r_{\mathrm{aut}} \;=\; \rk_{\Z} E(\Q),
+  \qquad
+  \#\Sha(E/\Q) < \infty, \\
+  Q_{\mathrm{aut}} \;=\; Q_{\mathrm{Tate}}(E) \;:=\;
+    \frac{\Omega_+(E)\,\Reg(E/\Q)\,\#\Sha(E/\Q)\,\prod_p c_p(E)}{\bigl(\#E(\Q)_{\mathrm{tors}}\bigr)^2}.
+\end{gather*}
+In \texttt{BSDAtHome.lean}, the theorem
+\texttt{matchesTateBSD\lu{}iff\lu{}birchSwinnertonDyer\lu{}and\lu{}finite\lu{}sha} proves unconditionally for
+\emph{every} elliptic curve $E/\Q$ carrying a datum~$d$ that
+\begin{equation}
+\label{eq:matches-iff-bsd}
+  d.\texttt{MatchesTateBSD} \;\Longleftrightarrow\; \bigl(\mathrm{BSD}(E) \;\wedge\; \#\Sha(E/\Q) < \infty\bigr),
+\end{equation}
+and constructs unconditional data \texttt{datum11a1} (matching $\rk = 0$ and $\Sha[p] = 0$ across
+nine primes) and \texttt{datum37a1} (matching $\rk = 1$ and $\Sha[2] = 0$).
+
+\subsection{The Formal Conjectures and Higher-Rank Horizon}
+
+\begin{conjecture}[Siegel--Metaplectic $\Phi$-Tower Realization; \workshopfile{tau-track/TauTrack/GrossZagier/BSDAtHome.lean}{BSDAtHome.lean}, \texttt{L510-L511}]
+\label{conj:realization}
+Every elliptic curve $E/\Q$ admits a native \texttt{SiegelMetaplecticBSDDatum E} inside the
+Cauchy--Dirichlet $\times$ Siegel--Metaplectic $\Phi$-tower.
+\end{conjecture}
+
+\begin{conjecture}[Siegel--Metaplectic $\leftrightarrow$ Tate BSD Equivalence; \workshopfile{tau-track/TauTrack/GrossZagier/BSDAtHome.lean}{BSDAtHome.lean}, \texttt{L518-L520}]
+\label{conj:tate-bridge}
+Every elliptic curve $E/\Q$ admits a native datum $d : \texttt{SiegelMetaplecticBSDDatum E}$
+satisfying $d.\texttt{MatchesTateBSD}$.
+\end{conjecture}
+
+By~\eqref{eq:matches-iff-bsd} (proved formally as
+\texttt{siegelMetaplecticTateEquivalence\lu{}iff\lu{}of\lu{}realization}), Conjecture~\ref{conj:tate-bridge}
+always implies the full Birch--Swinnerton-Dyer conjecture together with finiteness of $\Sha(E/\Q)$
+for every $E/\Q$, and—conditional on Conjecture~\ref{conj:realization}—is \emph{logically equivalent}
+to it.
+
+Finally, looking beyond $r \in \{0, 1\}$, notice the structural analogy with Artin and Tate's
+geometric proof strategy over function fields $\mathbb{F}_q(C)$, where BSD for a fibered elliptic
+surface $\mathcal{E} \to C$ reduces to the Tate conjecture via self-products over $\mathbb{F}_q$.
+Over~$\Q$, there is no geometric base beneath $\Spec\Z$ on which to form $\Spec\Z \times \Spec\Z$;
+nevertheless, the $g$-fold tuple lattices $(L^g, G_g)$ and Siegel theta series $\Theta_L^{(g)}$ on
+$\HH_g$ furnish an automorphic counterpart of $g$-fold self-pairing, while on the Mordell--Weil
+side any $g$-tuple $\mathbf{P} = (P_1, \dots, P_g) \in E(\Q)^g$ carries the $g \times g$
+N\'eron--Tate height Gram matrix $H_g(\mathbf{P}) = (\pet{P_i}{P_j}_{\mathrm{NT}})_{1 \le i,j \le g}$,
+whose determinant vanishes identically for $g > r := \rk_{\Z} E(\Q)$ and equals $\Reg(E/\Q) > 0$ on
+a Mordell--Weil basis at the threshold $g = r$. This motivates a guiding higher-rank conjecture:
+
+\begin{conjecture}[All-genera higher-rank $\ker\Phi$ filtration]
+\label{conj:filtration}
+For every elliptic curve $E/\Q$ of conductor~$N$, modular newform $f_E \in S_2^{\mathrm{new}}(\Gamma_0(N))$,
+and Mordell--Weil rank $r = \rk_{\Z} E(\Q)$, the rank~$r$ and Tate's quotient $Q_{\mathrm{Tate}}(E)$
+are encoded natively within the all-genera vector-valued Siegel--metaplectic $\Phi$-tower attached
+to $f_E$: all untwisted $k$-fold central orbital functionals vanish identically across admissible
+discriminants for $0 \le k < r$, whereas at the threshold $k = r$ the $r$-fold multi-discriminant
+arithmetic-theta pairing is non-zero and recovers $Q_{\mathrm{Tate}}(E)$ with $\#\Sha(E/\Q) < \infty$.
+\end{conjecture}
+
+\section{Verification Standard, Provenance, and Status of the Statements}
+\label{sec:status}
+
+All code for the nine theorems of \S\ref{sec:theorems} lives in \formalrepo{} (tag \texttt{v1.1.0},
+commit \texttt{9f5f08b}, Lean~\texttt{v4.37.0-rc1}, \texttt{TauCeti} tag \texttt{main-2026-12-01},
+and \texttt{Mathlib}). Trust rests on Lean's \href{https://github.com/leanprover/comparator}{\texttt{Comparator}}
+and the \href{https://palomar-registry.org/}{Palomar Registry} Challenge/Solution barrier:
+\texttt{Challenge.lean} ($354$ lines, $12$ \texttt{Mathlib} imports) states the nine theorems in
+pure \texttt{Mathlib} vocabulary; \texttt{Solution.lean} supplies their proofs; and \texttt{Comparator}
+replays the complete proof graph in an isolated kernel process ($6$~minutes, $2.71$~GiB peak RSS),
+checking exact definitional equality and confirming that only Lean's three standard axioms
+(\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}) are used. AI assistants
+(Anthropic's Claude and Google DeepMind's Gemini, under the author's mathematical design and
+architectural direction) were used extensively in formalizing the supporting infrastructure and
+proofs, as recorded in
+\formalfile{tau-track/TauTrack/TunnellBochererBSD/formalization.yaml}{formalization.yaml}; the
+Challenge/Comparator barrier ensures that mathematical correctness is certified mechanically by
+Lean's kernel rather than by trust in any author, human or artificial.
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}p{0.66\textwidth}l@{}}
+\toprule
+Statement / Result & Grade \\
+\midrule
+Cauchy--Dirichlet Bell/Witt homomorphisms, Hecke recursion, $\Z[i]$ modularity of $E_1$ and $E_n$, and Euler-$P(q)$ identity for $g_1(\tau)$ (\S\ref{sec:cauchy-dirichlet}) & \gradeLib, \gradeClassical \\
+\addlinespace[2pt]
+Torsion $E_n(\Q)_{\mathrm{tors}} = E_n[2]$ and congruence $\Leftrightarrow \rk E_n(\Q) \neq 0$ (Thm.~\ref{thm:torsion-rank}) & \gradeComp, \gradeClassical \\
+\addlinespace[2pt]
+Fermat's $u^4 - v^4 \neq w^2$, $\rk E_1(\Q) = 0$, $F(1) \neq 0$, unconditional \texttt{BSDRankClause} on $E_1$ (Thm.~\ref{thm:fermat-E1}) & \gradeComp, \gradeClassical \\
+\addlinespace[2pt]
+Entire continuation of $L(E_n, s)$ ($n \equiv 3 \bmod 8$, squarefree) and $F_n(1) \neq 0$ for $n = 3, 11, 19$ (Thm.~\ref{thm:continuation}) & \gradeComp, \gradeClassical \\
+\addlinespace[2pt]
+Unconditional central $L$-value ratio, ternary vanishing criterion, and Tunnell's equivalence from \texttt{BSDRankClause} (Thm.~\ref{thm:tunnell-ratio}, Cor.~\ref{cor:tunnell-bsd}; proved via composite-level Gross height + Gauss--Seeber $3$-squares) & \gradeComp, \gradeClassical \\
+\addlinespace[2pt]
+Unconditional congruence, $\rk E_{219}(\Q) \neq 0$, and $F_{219}(1) = 0$ at $n = 219$ (Thm.~\ref{thm:219}; exact rank~$2$, minimality, and root number~$+1$ are cited background) & \gradeComp, \gradeClassical \\
+\addlinespace[2pt]
+Explicit level-$32$ theta combination $\Upsilon_{32}$ on Pizer orders $R_1, R_2$ (reduced disc.\ $32$, index~$16$ in $\mathcal{O}_H$): genus-$0/1$ vanishing, pinch limit, genus-$2$ birth, and principal Gram-count ratio (Thm.~\ref{thm:yoshida32}; Yoshida/B\"ocherer background; prior published status of the explicit Gram identity unknown) & \gradeComp \\
+\addlinespace[2pt]
+Explicit level-$37$ Gram-count difference $a_{37a}$: universal all-$D$ weighted cancellation via Klein-quadric outer isometry $\kappa$, singleton reduced-set vanishing (counting imprimitive forms), $9$ Heegner cases, and $D = -15, -23$ evaluations (Thm.~\ref{thm:37a}; prior published status of $\kappa$ and the closed-form identities unknown) & \gradeComp \\
+\addlinespace[2pt]
+Native \texttt{RankZero}/\texttt{RankOne} Siegel--Metaplectic packages (\texttt{11a1}, \texttt{32a2}, \texttt{37b1}, \texttt{37a1}) and equivalence \texttt{MatchesTateBSD} $\Leftrightarrow (\mathrm{BSD} \wedge \#\Sha < \infty)$ (\S\ref{sec:conjectures}, \texttt{BSDAtHome.lean}) & \gradeLib \\
+\addlinespace[2pt]
+Realization, Siegel--Metaplectic $\leftrightarrow$ Tate equivalence, and all-genera higher-rank filtration (Conjectures~\ref{conj:realization}, \ref{conj:tate-bridge}, \ref{conj:filtration}) & \gradeOpen \\
+\bottomrule
+\end{tabular}
+\end{center}
+\par\nopagebreak\smallskip\noindent
+\begin{minipage}{\textwidth}\footnotesize
+\textbf{Legend.}
+\gradeComp: proved in \formalrepo{} (\texttt{v1.1.0}, \leanpath{TunnellBochererBSD/Challenge.lean}), verified by \texttt{Comparator} against pure \texttt{Mathlib} definitions from Lean's three standard axioms, and accepted in the Palomar Registry.
+\gradeLib: proved in \formalrepo{} (\texttt{v1.1.0}, \leanpath{tau-track/}) or \workshoprepo{} (\texttt{v1.1.0}, \texttt{BSDAtHome.lean}) from Lean's three standard axioms, outside the nine-theorem \texttt{Challenge.lean} boundary.
+\gradeClassical: classical published mathematics (cited in the bibliography or given as context).
+\gradeOpen: open conjecture.
+\end{minipage}\par\medskip
+
+{\small
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1.5pt}
+
+\bibitem{Bocherer1986}
+S.~B\"ocherer,
+\emph{\"Uber die Fourier-Jacobi-Entwicklung Siegelscher Eisensteinreihen.~II},
+Math.\ Z.\ \textbf{189} (1985), 81--110; and
+\emph{Bemerkungen \"uber die Dirichletreihen von Koecher und Maa\ss},
+Math.\ Gottingensis \textbf{68} (1986), 1--36.
+
+\bibitem{Dirichlet1850}
+P.~G.~L.~Dirichlet,
+\emph{\"Uber die Zerlegbarkeit der Zahlen in drei Quadrate},
+J.\ Reine Angew.\ Math.\ \textbf{40} (1850), 228--232.
+
+\bibitem{Gauss1831}
+C.~F.~Gauss,
+Review of L.~A.~Seeber's \emph{Untersuchungen \"uber die Eigenschaften der positiven tern\"aren quadratischen Formen},
+G\"ottingische gelehrte Anzeigen (1831), Werke~II, 188--196.
+
+\bibitem{Gross1987}
+B.~H.~Gross,
+\emph{Heights and the special values of $L$-series},
+in \emph{Number Theory (Montreal, Que., 1985)}, CMS Conf.\ Proc.\ \textbf{7},
+Amer.\ Math.\ Soc., Providence, RI, 1987, pp.~115--187.
+
+\bibitem{Pizer1976}
+A.~Pizer,
+\emph{On the arithmetic of quaternion algebras~II},
+J.\ Math.\ Soc.\ Japan \textbf{28} (1976), no.~4, 676--688.
+
+\bibitem{Tunnell1983}
+J.~B.~Tunnell,
+\emph{A classical Diophantine problem and modular forms of weight $3/2$},
+Invent.\ Math.\ \textbf{72} (1983), no.~2, 323--334.
+
+\bibitem{Waldspurger1981}
+J.-L.~Waldspurger,
+\emph{Sur les coefficients de Fourier des formes modulaires de poids demi-entier},
+J.\ Math.\ Pures Appl.\ (9) \textbf{60} (1981), no.~4, 375--484.
+
+\bibitem{Yoshida1980}
+H.~Yoshida,
+\emph{Siegel's modular forms and the arithmetic of quadratic forms},
+Invent.\ Math.\ \textbf{60} (1980), no.~3, 193--248.
+
+\end{thebibliography}
+}
+
+\end{document}
