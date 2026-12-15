@@ -239,7 +239,7 @@ Level 3 is the target the levels-2 pieces assemble into.
    three restrictions of `strongBSD_of_prime_level_heegner`.
 3. **S1 at 37** (done: period bridge, central value and finite data, 1.292; the Heegner side and strong BSD for 37b1 with no hypotheses, T011, 1.297): a certified bridge `X₀(37) → 37b1` (rank 0, `Δ > 0`, torsion `ℤ/3`, the scan's
    T-C) and `X₀(37) → 37a1`. These are the first curves beyond genus one, testing the bridge variant of S1.
-4. **Twist families** (agent; rank 1, `Ш[p]` and `L(M, 1) = 0` done, 1.294; weak BSD for both twists with no hypotheses, `Ш(M17)[2] = 0` and the generator of `M17(ℚ)`, 1.296): rank 1 and `Ш[p]` for the twists by `−8` of 17a1 and 19a1, from Kolyvagin over
+4. **Twist families** (agent; rank 1, `Ш[p]` and `L(M, 1) = 0` done, 1.294; weak BSD for both twists with no hypotheses, `Ш(M17)[2] = 0` and the generator of `M17(ℚ)`, 1.296; `Ш(M19)[2] = 0`, 1.299): rank 1 and `Ш[p]` for the twists by `−8` of 17a1 and 19a1, from Kolyvagin over
    `ℚ(√−2)` (already proved) and `QuadTwist.lean`; then weak BSD through a certified `L′(E^D, 1) ≠ 0`.
 5. **S5**: Poitou–Tate equality and the Cassels–Tate image condition, which turn edge-by-edge isogeny work into one
    theorem. Tau Ceti is building the first upstream (§3, S5); wait for it and bump the pin.

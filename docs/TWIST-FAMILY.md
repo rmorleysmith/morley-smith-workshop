@@ -1,7 +1,7 @@
 # The twists of 17a1 and 19a1 by −8: rank one, Ш[p] and the analytic side of BSD
 
-Lean folder: `tau-track/TauTrack/TwistFamily/` (sixteen files; STRUCTURES 1.294 for the first
-seven, 1.296 for the other nine). Script: `scripts/numerics/twist_family_check.py` (75 exact checks). Date: 15 December 2026.
+Lean folder: `tau-track/TauTrack/TwistFamily/` (eighteen files; STRUCTURES 1.294 for the first
+seven, 1.296 for the next nine, 1.299 for `ShaTwo19` and `Deriv37`). Script: `scripts/numerics/twist_family_check.py` (108 exact checks). Date: 15 December 2026.
 
 Let `K = ℚ(√−2)`, `χ₋₈` its quadratic character, and `E = 17a1` or `19a1`. Both primes `17` and
 `19` split in `K`, so `K` satisfies the Heegner hypothesis for `E`, and the corpus has the Heegner
