@@ -1,4 +1,4 @@
-import TauTrack.Linkups.Curve11a2
+import TauTrack.Linkups.Selmer11a2
 import TauTrack.Linkups.BSD11a3
 
 /-!
@@ -18,6 +18,22 @@ of `E₂` in the image of `φ` (`range_pointMapHom_phi11a2Real_eq_top`). The rea
 the 5 points of `E₁(ℚ)` and at most `deg φ = 5` (`natCard_ker_phi11a2Real`). So the real Kummer
 ratio of `φ` is `1/5` and **`Ω(E₂) = Ω(E₁)/5`** (`minimalRealPeriod_cremona11a2`, TauCeti's
 `abs_mul_minimalRealPeriod_mul_realKummerRatio_of_isGlobalMinimal`).
+
+**The BSD quotient.** With `Ш(E₂) = 0` (`Selmer11a2.sha_cremona11a2_eq_bot`), `E₂(ℚ) = 0`, regulator
+`1` and Tamagawa product `1` (`Curve11a2`),
+`Ω(E₂)·Reg·#Ш·∏c_p/#E₂(ℚ)²_tors = Ω(E₁)/5`, which is the BSD quotient of `E₁`
+(`bsdQuotient_cremona11a2`). TauCeti's `birchSwinnertonDyer_iff_of_bsdQuotient_eq` carries the
+Birch–Swinnerton-Dyer formula of `E₁` (`Index11.birchSwinnertonDyer_curve11a2`) to `E₂`
+(`birchSwinnertonDyer_cremona11a2`); `L(E₂, s) = L(E₁, s)` is entire, so the strong form of
+`formal-conjectures` holds (`strongBSD_cremona11a2`). `strongBSD_isogenyClass_X₀_11` collects the
+three curves of the isogeny class of `X₀(11)`.
+
+## Classical links
+
+* Vélu's formulas (Vélu 1971) for `φ`; Cassels' local formula for the Kummer ratios of an isogeny
+  (Cassels 1965) at `ℝ` and at `5`; Tate's isogeny invariance of the BSD quotient (Tate 1966,
+  Cassels 1965) — here proved for this pair from the explicit local data, with `#Ш(E₂) = 1` from
+  the `ψ`-descent of `Selmer11a2`.
 -/
 
 open WeierstrassCurve TauCeti TauCeti.Isogeny
@@ -132,5 +148,69 @@ theorem minimalRealPeriod_cremona11a2 :
   linarith
 
 end Real
+
+/-! ## The Birch–Swinnerton-Dyer formula -/
+
+section BSD
+
+open TauTrack.Linkups.Selmer11a2
+
+/-- **The BSD quotients of 11a2 and 11a1 agree**: `Ω(11a2)·1·1·1/1² = Ω(11a1)/5`. -/
+theorem bsdQuotient_cremona11a2 :
+    (curve11a1.baseChange ℚ).bsdQuotient = (curve11a2.baseChange ℚ).bsdQuotient := by
+  have hreg : (curve11a1.baseChange ℚ).toAffine.regulator = 1 := by
+    refine Affine.regulator_eq_one_of_finrank_eq_zero
+      (W := (curve11a1.baseChange ℚ).toAffine) ?_
+    have hle := Submodule.finrank_quotient_le
+      (Submodule.torsion ℤ (curve11a1.baseChange ℚ).toAffine.Point)
+    rw [finrank_point_cremona11a2] at hle
+    exact Nat.le_zero.1 hle
+  rw [bsdQuotient_def, hreg, tamagawaProduct_cremona11a2, card_torsion_cremona11a2,
+    card_sha_cremona11a2, minimalRealPeriod_cremona11a2,
+    TauTrack.Index11.bsdQuotient_curve11a2_eq_period_div_five]
+  push_cast
+  ring
+
+/-- **The Birch–Swinnerton-Dyer conjecture for 11a2** (`y² + y = x³ − x² − 7820x − 263580`,
+TauCeti's `curve11a1`), in TauCeti's form, with no hypotheses. -/
+theorem birchSwinnertonDyer_cremona11a2 : (curve11a1.baseChange ℚ).BirchSwinnertonDyer :=
+  (birchSwinnertonDyer_iff_of_bsdQuotient_eq phi11a2
+    (by intros; exact bsdQuotient_cremona11a2.symm)).1
+    TauTrack.Index11.birchSwinnertonDyer_curve11a2
+
+/-- `L(11a2, s)` is entire: it is `L(11a1, s)`. -/
+theorem exists_isContinuationOn_univ_cremona11a2 :
+    ∃ F, LSeries.IsContinuationOn ((↑) ∘ (curve11a1.baseChange ℚ).LFunction) F Set.univ := by
+  obtain ⟨F, hF⟩ :=
+    TauTrack.BSDLadder.Level11BSDConsolidation.exists_isContinuationOn_univ_curve11a2
+  exact ⟨F, by rwa [← phi11a2.LFunction_eq]⟩
+
+/-- **Unconditional strong Birch–Swinnerton-Dyer conjecture for 11a2**
+(`y² + y = x³ − x² − 7820x − 263580`, TauCeti's `curve11a1`), in the vocabulary of
+`formal-conjectures`. -/
+theorem strongBSD_cremona11a2 :
+    TauTrack.BSDBridge.FormalConjectures.StrongBSD (curve11a1.baseChange ℚ).toAffine :=
+  TauTrack.BSDBridge.strongBSD_of_birchSwinnertonDyer (curve11a1.baseChange ℚ)
+    birchSwinnertonDyer_cremona11a2 exists_isContinuationOn_univ_cremona11a2
+
+open TauTrack.BSDBridge.FormalConjectures in
+/-- **Strong BSD for the isogeny class of `X₀(11)`**: Cremona's 11a1 (`X₀(11)`, TauCeti's
+`curve11a2`), 11a2 (TauCeti's `curve11a1`) and 11a3 (`X₁(11)`, TauCeti's `curve11a3`), in the
+vocabulary of `formal-conjectures`. -/
+theorem strongBSD_isogenyClass_X₀_11 :
+    StrongBSD (curve11a2.baseChange ℚ).toAffine ∧ StrongBSD (curve11a1.baseChange ℚ).toAffine ∧
+      StrongBSD (curve11a3.baseChange ℚ).toAffine :=
+  ⟨TauTrack.BSDBridge.strongBSD_curve11a1, strongBSD_cremona11a2,
+    TauTrack.Linkups.BSD11a3.strongBSD_curve11a3⟩
+
+/-- **The Birch–Swinnerton-Dyer formula for the isogeny class of `X₀(11)`**, in TauCeti's form:
+Cremona's 11a1, 11a2 and 11a3. -/
+theorem birchSwinnertonDyer_isogenyClass_X₀_11 :
+    (curve11a2.baseChange ℚ).BirchSwinnertonDyer ∧ (curve11a1.baseChange ℚ).BirchSwinnertonDyer ∧
+      (curve11a3.baseChange ℚ).BirchSwinnertonDyer :=
+  ⟨TauTrack.Index11.birchSwinnertonDyer_curve11a2, birchSwinnertonDyer_cremona11a2,
+    TauTrack.Linkups.BSD11a3.birchSwinnertonDyer_curve11a3⟩
+
+end BSD
 
 end TauTrack.Linkups.BSD11a2
