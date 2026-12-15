@@ -39,7 +39,7 @@ Each statement carries one of three labels: **Lean** (proved in the files above)
 | counted objects | embeddings into `R₁`, `R₂` | embeddings into `S` by type `(ℤ/2)²` | embeddings into `U` by type `ℤ/2` |
 | Tunnell's count | `(e₁ − e₂)/2` | `a(n) = (N₀₀ − N₁₁)/2` | `b(n') = (N₀ − N₁)/2` |
 | identity | `√n·L·L = (π²/2)⟨f,f⟩ a(n)²` | `√n·L·L = (π²/2)⟨f,f⟩ a(n)²` | `√(2n')·L·L = π²⟨f,f⟩ b(n')²` |
-| status of the identity | Lean, unconditional | Lean from `GenusCountS n` (Section 8.2), which is equivalent to `(T_S)`; open | Lean from `GenusCountU n'`, equivalent to `(T_U)`; open |
+| status of the identity | Lean, unconditional | Lean, unconditional (`tunnell_central_value_mod8_eq_1`, §11.4) | Lean, unconditional (`tunnell_central_value_even`, §11.4) |
 
 Here `L·L = L(f₃₂, 1)·L(f₃₂ ⊗ χ_D, 1)`, `⟨f, f⟩` is the Petersson norm on `Γ₀(32)` in the
 normalisation of the corpus, and `L(f₃₂ ⊗ χ_D, s) = L(E_n, s)` for the congruent number curve
@@ -702,10 +702,11 @@ consistent with Tunnell's theorem.
 
 ## 10. Open points
 
-- (T_S), (T_U): the trace identities (Section 5.2). They are the only missing input for the two
-  central value formulas. Their trace side is in Lean (Section 8.1); what is missing is the
-  coefficient side, `GenusCountS n`, `GenusCountU n'` (Section 8.2): nine identities each
-  between embedding numbers by type and formula (F).
+- (T_S), (T_U): closed in Lean on 15 Dec 2026 by the Hurwitz-order route of Section 11
+  (`FineBoundary`, `FineInteriorS/U` from `GlueCount` and `GenusArith`, both proved); the two
+  central value formulas are unconditional (§11.4). The coefficient side `GenusCountS n`,
+  `GenusCountU n'` (Section 8.2) follows from `FineInteriorS/U` (`genusCountS_of_fineInteriorS`,
+  `genusCountU_of_fineInteriorU`).
 - Witnesses of `GenusCountS`, `GenusCountU` in Lean at a discriminant with non-trivial odd part
   (`n = 17`, `n' = 5`): they need the values of `χ_{17}`, `χ_5`, the class numbers
   `h(−68) = 4`, `h(−40) = 2` through `B_{1,χ}`, and `primeDiscrsOf` evaluated; not done.
@@ -839,7 +840,7 @@ fractional ideals on `𝒪ˣ`-classes of optimal embeddings, `𝒪φ(𝔞) = �
 6. **Boundary.** `y₋ = 0`: `Σ_{α,β} #{b : αb = bβ, nrd b = m} = |E|·24·R(m) = 576·(h/w)·R(m)`;
    `y₊ = 0` likewise with `R(m) = R(m/8)`; `m = 0`: `|E|² = (24h/w)²`.
 
-### 11.4 Status of Stage II in Lean (14 Dec 2026, branch `deep/tunnell-odd`)
+### 11.4 Status of Stage II in Lean (14–15 Dec 2026, branches `deep/tunnell-odd`, `deep/tunnell-glue`)
 
 **Proved, no hypotheses.**
 
@@ -883,6 +884,41 @@ fractional ideals on `𝒪ˣ`-classes of optimal embeddings, `𝒪φ(𝔞) = �
   Tunnell's formulas for both classes from the two named hypotheses `GlueCount` (item 3 below)
   and `GenusArith` (item 2 below, stated for every class `W` with `χ_P(W) = χ_P(−1)` at the odd
   `P`).
+* **Tunnell's formulas for both classes, unconditional** (`TunnellClassesHurwitzGlue.lean`,
+  15 Dec 2026): `tunnell_central_value_mod8_eq_1` (`n ≡ 1 (mod 8)`, `n > 1`, `−4n`
+  fundamental: `L(f₃₂ ⊗ χ_{−4n}, 1) = a(n)²·ϖ/(4√n)`) and `tunnell_central_value_even`
+  (`m ≡ 1 (mod 4)`, `−8m` fundamental: `L(f₃₂ ⊗ χ_{−8m}, 1) = b(m)²·ϖ/(2√(2m))`), from
+  `glueCount_S`, `glueCount_U` and `genusArith_S`, `genusArith_U`; axioms `propext`,
+  `Classical.choice`, `Quot.sound`. Classical sources: Tunnell (1983); Gross (1987).
+* The gluing count (`TunnellClassesHurwitzGlueLocal.lean`, `TunnellClassesHurwitzGlueFlip.lean`,
+  `TunnellClassesHurwitzGlue.lean`). General form `glueCount_general`: for `2N = 2^e·Do`, `Do`
+  odd squarefree, `4^e ∣ N·k₊`, `4^e ∣ N·k₋`, `Do ∣ k₊ + k₋`,
+  `fineCount N k₊ k₋·2^{|T|} = intertwinerPairCount N k₊ k₋`, `T` the primes of `Do` not dividing
+  `k₊`; `glueCount_of` turns it into `GlueCount N c L Do` (`cL = 32`, `4^e ∣ N·c`,
+  `4^e ∣ 32N`), with `|T| = cardT'` by `card_filter_primeDiscrsOf`. Steps:
+  - `ncard_fineSet`: `b ↦ (αb + bβ, αb − bβ)` is a bijection from the fine set onto the pairs
+    `(y₊, y₋) ∈ Hom⁺_{k₊} × Hom⁻_{k₋}` with `α(y₊ + y₋) ∈ 2N𝒪` (`HDvd`), inverse
+    `−α(y₊ + y₋)/2N`; `ncard_XSet_sep` writes `Σ_{a,c}` as one count of quadruples
+    `(α, β, y₊, y₋)`.
+  - At `2` (`hdvd_two_pow_of_nrd`, `hdvd_two_pow_glue`): `4^e ∣ nrd y ⇒ y ∈ 2^e𝒪` in the Hurwitz
+    order. At the primes `p ∣ Do` dividing `k₊` (`glue_dvd`, Lemma P): `p ∣ nrd y ⇒ αy ∈ p𝒪`,
+    with an auxiliary intertwiner `αx − εxβ` (`x ∈ {1, i, j, k}`) of norm prime to `p`
+    (`exists_aux_hom`; otherwise `a_i c_i ≡ 0` for all `i`, impossible for two nonzero isotropic
+    vectors mod `p`, `isotropic_disjoint_support`); then `y ē` anticommutes with `α`, is pure,
+    orthogonal and isotropic mod `p`, hence parallel to `a` (`cross_eq_zero_of_isotropic`).
+    Assembly by `hdvd_of_squarefree` (`fine_iff`).
+  - Exactly one sign at `p ∤ k₊` (`glue_sign`): with `U = y₋ȳ₊`, `α(y₊ ± y₋)ȳ₊ = k₊a ± a × U`,
+    and of `k₊a ± a × U` exactly one vanishes mod `p` (`cross_sign_of_isotropic`).
+  - The flip (`TunnellClassesHurwitzGlueFlip.lean`): `V_p(α) = {t ∈ 𝒪 : nrd t = p, αt ∈ p𝒪} =
+    ḡ·𝒪ˣ` with `𝒪g = 𝒪α + 𝒪p` (`exists_gen_Vp`, class number one); the kernel lemma
+    `hdvd_star_mul` (`αt, αv ∈ p𝒪 ⇒ t̄v ∈ p𝒪`, from `α = w t̄`, `nrd w = N/p`); the involution
+    `iota` of the decorated quadruples `(α, β, y₊, y₋; t, s)`,
+    `(t̄αt/p, s̄βs/p, t̄y₊s/p, t̄y₋s/p; t̄, s̄)`, keeps `α(y₊ + y₋) ∈ q𝒪` for `q ≠ p`
+    (`sgn_iota_iff_of_coprime`) and exchanges it with its negation at `p` (`sgn_iota_iff_p`);
+    the decorations number `|𝒪ˣ|²` over each quadruple (`ncard_EBase`), so the two halves are
+    equinumerous (`ncard_flip`, `ncard_sgn_flip`).
+  - `two_pow_mul_ncard`: an even split at each `p ∈ T`, relative to every set of conditions at
+    the other primes of `T`, gives `2^{|T|}·#{glued} = #{all}`.
 * The genus arithmetic (`TunnellClassesHurwitzGenusArith.lean`): `genusArith_of_split` proves
   `GenusArith c L Do χ_E` for every splitting `D = E·Do` with `E` an even prime discriminant,
   `Do` odd, `c = 2^j`, `cL = 32`; `genusArith_S` (`D = −4n`, `c = 4`, `L = 8`, `w = χ₋₄`) and
@@ -894,7 +930,7 @@ fractional ideals on `𝒪ˣ`-classes of optimal embeddings, `𝒪φ(𝔞) = �
   (`r_{S, {E} ∪ T}(2^j n) = χ_S(2^j)·r̃_{S,T}(n)`, via `sum_divisors_two_pow_mul`: the codivisor
   must be odd since `χ_E(2) = 0`); `oddTerm_insert` and `sum_powerset_eq_two_pow_mul` for (Q3).
 
-**What remains between `pairCount_eq_genus` and `FineInteriorS/U`.**
+**Between `pairCount_eq_genus` and `FineInteriorS/U`** (all three items now proved).
 
 1. (Done: `genusChar_W_odd`.)
 2. (Done: `genusArith_S`, `genusArith_U`, general form `genusArith_of_split`.)
@@ -907,7 +943,8 @@ fractional ideals on `𝒪ˣ`-classes of optimal embeddings, `𝒪φ(𝔞) = �
    the terms of `S` and `S ∪ {P}` agree (`p ∤ n₁n₂` and `χ_P(n₁) = χ_P(−L n₂)` from
    `n₁ + L n₂ = m·Do`), so the sum is `2^{|T'|}·genusTermTw L (n₁, n₂)`, `T'` the odd primes
    of `Do` not dividing `n₁`.
-3. *Gluing* (Q2, `GlueCount`), the one step without a Lean proof or a complete written proof here:
+3. (Done: `glueCount_S`, `glueCount_U`, general form `glueCount_general`, `glueCount_of`.)
+   *Gluing* (Q2, `GlueCount`):
    `fineCount N (cn₁) (32n₂)·2^{|T'|} = Y(cn₁, 32n₂)`. At `2` the gluing is automatic; at an odd
    `p | N` exactly one sign `ε` glues `(y₊, εy₋)` when `p ∤ n₁` and both glue when `p | n₁`
    (Lemma P / P', §11.3 step 4(i), proved on paper). Equidistribution of the sign over the
