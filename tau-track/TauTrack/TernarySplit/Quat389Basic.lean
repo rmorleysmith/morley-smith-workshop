@@ -197,6 +197,19 @@ theorem qv_mem_latt {d e : ℤ} (hd : d ≠ 0) (he : e ≠ 0) {M : Matrix (Fin 4
     (qv e v : ℍ[ℚ, c₁, 0, c₃]) ∈ latt (fun r ↦ qv d (M r)) :=
   ⟨c, by rw [ofCoord_qv, qv_eq_qv hd he h]⟩
 
+/-- Integer form of `qv dN (N r) ∈ ⊕ ℤ qv dM (M s)` for every `r`. -/
+def LattLeCert (dM : ℤ) (M : Matrix (Fin 4) (Fin 4) ℤ) (dN : ℤ) (N : Matrix (Fin 4) (Fin 4) ℤ)
+    (C : Fin 4 → Fin 4 → ℤ) : Prop :=
+  ∀ r, dN • comb4 (C r) M = dM • N r
+
+instance (dM M dN N C) : Decidable (LattLeCert dM M dN N C) := by
+  unfold LattLeCert; infer_instance
+
+theorem latt_le_ofZ {dM dN : ℤ} (hM : dM ≠ 0) (hN : dN ≠ 0) {M N : Matrix (Fin 4) (Fin 4) ℤ}
+    {C : Fin 4 → Fin 4 → ℤ} (h : LattLeCert dM M dN N C) :
+    latt (fun r ↦ (qv dN (N r) : ℍ[ℚ, c₁, 0, c₃])) ≤ latt (fun r ↦ qv dM (M r)) :=
+  latt_le fun r ↦ qv_mem_latt hM hN (h r)
+
 /-- **The product certificate**: `qv dM (M r) · qv dN (N s) = Σₜ X r s t · qv dT (T t)` for all
 `r, s`, written as integer identities. -/
 def MulCert (a b : ℤ) (dM : ℤ) (M : Matrix (Fin 4) (Fin 4) ℤ) (dN : ℤ)
