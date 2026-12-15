@@ -1,7 +1,7 @@
 # The twists of 17a1 and 19a1 by −8: rank one, Ш[p] and the analytic side of BSD
 
-Lean folder: `tau-track/TauTrack/TwistFamily/` (seven files; STRUCTURES 1.294).
-Script: `scripts/numerics/twist_family_check.py` (56 exact checks). Date: 15 December 2026.
+Lean folder: `tau-track/TauTrack/TwistFamily/` (thirteen files; STRUCTURES 1.294 for the first
+seven). Script: `scripts/numerics/twist_family_check.py` (75 exact checks). Date: 15 December 2026.
 
 Let `K = ℚ(√−2)`, `χ₋₈` its quadratic character, and `E = 17a1` or `19a1`. Both primes `17` and
 `19` split in `K`, so `K` satisfies the Heegner hypothesis for `E`, and the corpus has the Heegner
@@ -37,6 +37,17 @@ and `w(M17) = w(M19) = −1` (script, items 3–6).
 | WeakBSD for `M19` from `L′(f₁₉ ⊗ χ₋₈, 1) ≠ 0` | `weakBSD_M19_of_deriv_ne_zero` | `LFunction19.lean` |
 | `a_p(M17) = (−8/p) a_p(17a1)` at every odd `p`; `L(f₁₇ ⊗ χ₋₈, 1) = 0` | `frobeniusTrace_M17_zmod`, `L_twist17_one_eq_zero` | `LFunction17.lean` |
 | WeakBSD for `M17` from `a_{2ᵏ}(M17) = 0` and `L′(f₁₇ ⊗ χ₋₈, 1) ≠ 0` | `weakBSD_M17_of_two_of_deriv_ne_zero` | `LFunction17.lean` |
+| `M17` is minimal at 2 | `isMinimal_M17_two` | `Minimal17.lean` |
+| `a_{2^{e+1}}(M17) = 0`; `aₙ(M17) = χ₋₈(n) aₙ(17a1)` for every `n` | `LFunction_M17_two_pow`, `LFunction_M17` | `Minimal17.lean` |
+| `L(M17, s)` entire, `= L(f₁₇ ⊗ χ₋₈, s)`, vanishing at 1 | `exists_isContinuationOn_univ_M17`, `continuation_M17_eq_L`, `continuation_M17_one_eq_zero` | `Minimal17.lean` |
+| WeakBSD for `M17` from `L′(f₁₇ ⊗ χ₋₈, 1) ≠ 0` | `weakBSD_M17_of_deriv_ne_zero` | `Minimal17.lean` |
+| `L′(F, 1) = 2x Σ aₘ J(m x)` for any `F ∈ S₂(Γ)` with `F ∣ W_N = F`, `|aₘ| ≤ C m²` | `DerivSeries.hasDerivAt_L_series` | `DerivSeries.lean` |
+| `L′(F, 1) ≠ 0` from a rational certificate | `DerivSeries.deriv_L_ne_zero_of_certificate` | `DerivSeries.lean` |
+| `(f ⊗ χ₋₈)(−1/(N′z)) = N′ z² (f ⊗ χ₋₈)(z)`, `N′ = 64N` | `twistEight_fricke` | `TwistDeriv.lean` |
+| `L′(f₁₉ ⊗ χ₋₈, 1) ≠ 0`; simple zero at 1 | `deriv_L_twist19_ne_zero`, `analyticOrderAt_L_twist19` | `Deriv19.lean` |
+| **WeakBSD for `M19`** | `weakBSD_M19` | `Deriv19.lean` |
+| `L′(f₁₇ ⊗ χ₋₈, 1) ≠ 0`; simple zero at 1 | `deriv_L_twist17_ne_zero`, `analyticOrderAt_L_twist17` | `Deriv17.lean` |
+| **WeakBSD for `M17`** | `weakBSD_M17` | `Deriv17.lean` |
 
 All of these have `#print axioms` equal to `[propext, Classical.choice, Quot.sound]`.
 
@@ -106,24 +117,58 @@ nose, and `Zeta12.RankTwistSum` gives `rank W(K) = rank W(ℚ) + rank W^K(ℚ)`.
 * **Weak BSD** (`weakBSD_of_twist`). With `rank M(ℚ) = 1`, the vanishing at `1`, and
   `L′(f ⊗ χ₋₈, 1) ≠ 0`, the order of vanishing is one and `FormalConjectures.WeakBSD` holds.
 
+**Minimality of `M17` at 2** (`AdditiveMinimal.lean`, `Minimal17.lean`). `v₂(Δ) = 18 ≥ 12`, so the
+corpus's additive criterion does not apply. TauCeti's Tate algorithm
+(`exists_variableChange_pow_dvd_a₁_a₂_a₃_a₄_a₆_of_not_isMinimal`) reduces non-minimality to a change
+of variables `(1, r, s, t)` after which `2 ∣ a₁`, `4 ∣ a₂`, `8 ∣ a₃`, `16 ∣ a₄`, `64 ∣ a₆`. For
+`M17` this needs `3r − s² ≡ 0 (mod 4)` and `3r² − 2st ≡ 44 (mod 16)`; modulo 8 the second forces
+`r ≡ 2 (mod 4)`, and then `s² ≡ 2 (mod 4)` (`M17_mod_eight`, `decide`). `AdditiveMinimal.lean` turns a
+minimal model with `p ∣ Δ`, `p ∣ c₄` into `a_{p^{e+1}} = 0` for any `v(Δ)`
+(`LFunction_baseChange_prime_pow_succ_of_isMinimal`).
+
+**The derivative** (`JBounds.lean`, `DerivSeries.lean`, `TwistDeriv.lean`, `Deriv19.lean`,
+`Deriv17.lean`). Normalisation: `twistEight D` is a cusp form on `Γ₁(N′)`, `N′ = N · 8²`
+(`1216 = 19 · 64`, `1088 = 17 · 64`), and Birch's lemma with `c₀ = −N`, `r = 8`, `χ₋₈(−N) = −1` gives
+
+  `F(−1/(N′z)) = N′ z² F(z)`,
+
+i.e. `F` is fixed by `W_{N′} = (0, −1; N′, 0)` acting by `F ∣₂ W = det^{1} (cz + d)^{−2} F(Wz)`
+(TauCeti's `normalizedFrickeOperatorCusp`, eigenvalue `+1`); the sign of the functional equation of
+`L(F, s)` is `−1`. For any `F ∈ S₂(Γ)` with this relation, `1` a strict period and real coefficients
+`|aₘ| ≤ C m²`, put `ψ(t) = F(it/√N′)`, so `ψ(1/t) = −t² ψ(t)` and
+`Λ(s) = ∫₀^∞ t^{s−1} ψ(t) dt` (TauCeti's `frickeCompletedL`). Folding `(0, 1]` onto `[1, ∞)`:
+
+  `Λ(1) = 0`,  `Λ′(1) = 2 ∫₁^∞ log t · ψ(t) dt = 2 Σ aₘ J(m x)`,  `x = 2π/√N′`,
+  `J(y) = ∫₁^∞ log t · e^{−yt} dt = E₁(y)/y`,
+
+and `L′(F, 1) = 2x Σ aₘ J(m x)` (`hasDerivAt_L_series`, through the corpus's
+`Rank389.hasDerivAt_L_one_of_eq_zero`). For `M`, `|aₘ| ≤ d(m)√m ≤ m²` is the corpus's Hasse bound
+(`abs_LFunction_le_card_divisors_mul_sqrt`). The certificate (`series_pos_of_certificate`) uses:
+
+* `J(x) ≥ ℓ`: `log` lies above its chords on `[2ᵏ, 2^{k+1}]`, `k = 0, …, 4` (`le_J_chords`), which
+  integrate to rational expressions in `1/x` and `e^{−x}` (`le_J_of_bounds`);
+* `J(m x) ≤ Uₘ` where `aₘ < 0`: `log t ≤ log a − 1 + t/a` (`J_mul_le_of_bounds`);
+* the tail `Σ_{m>K} m² J(m x) ≤ x^{−2} e^{−(K+1)x}/(1 − e^{−x})`;
+* `aₘ` for `m ≤ 25` from point counts over `𝔽_p`, `p ≤ 23` (`decide +kernel`, one prime per
+  declaration), the Hecke recursion, multiplicativity and `a_{2ᵏ} = 0`.
+
+| | `x` | `ℓ ≤ J(x)` | negative terms | tail (`m > 25`) | `L′(M, 1)` (PARI) |
+|---|---|---|---|---|---|
+| `M19` | `0.1801826…` | `7.0175` (true `7.2646`) | `≤ 3.398` (`m = 3, 5, 17, 21`) | `≤ 1.726` | `1.7390246…` |
+| `M17` | `0.1904870…` | `6.4138` (true `6.6290`) | `≤ 0.614` (`m = 7, 9, 19, 23, 25`) | `≤ 1.123` | `2.5250261…` |
+
+The enclosures use Mathlib's `π` and `log 2` bounds and the Taylor bound with remainder for `e^{−x}`;
+all inequalities are checked by `norm_num` in `ℚ` and again in the script (item 8).
+
 ## 4. What remains
 
-1. **`L′(f ⊗ χ₋₈, 1) ≠ 0` at conductors 1088 and 1216.** Numerically
-   `L′(M17, 1) = 2.52502615795744…` and `L′(M19, 1) = 1.73902464362729…` (PARI). The corpus's
-   certified derivative (`BSDLadder/Rank37Derivative.lean`) is written for `newform37`; at
-   `x = 2π/√1216 ≈ 0.18` the series `2Σ aₙ/n · E₁(2πn/√N)` needs about 150–200 terms and a
-   coefficient bound of Hasse type (`|aₙ| ≤ d(n)√n`) in place of the `(2m+1)⁴` bound used at 37.
-   This is the only input of `weakBSD_M19_of_deriv_ne_zero`.
-2. **The Euler factor of `M17` at 2.** `v₂(Δ) = 18`, `v₂(c₄) = 6`, `v₂(c₆) = 9`; the model is
-   minimal at 2 (type `I₈*`), but TauCeti's minimality criteria cover only `v(Δ) < 12` and
-   `v(c₄) = 0`. A proof of minimality at 2 (no change of variables with `u = 2` makes the model
-   integral: a finite congruence check modulo `2⁶` on `r, s, t`), together with TauCeti's
-   `localPolynomial_eq_one_of_hasAdditiveReduction`, would discharge the hypothesis
-   `∀ e, (M17⁄ℚ).LFunction (2^(e+1)) = 0` of `LFunction_M17_of_two` and the results after it.
-3. **`Ш[2]` and `Ш[3]`.** Kolyvagin's theorem in the corpus needs `p` odd and `ρ̄_{E,p}` surjective;
+1. **The full BSD formula.** PARI gives `L′(M, 1)/(Ω c R/T²) = 1` to 37 digits for both curves
+   (script), i.e. `#Ш_an = 1`. The Lean side has `Ш[p] = 0` for odd `p` (`M17`) and `p ≥ 5`
+   (`M19`); the regulator, the real period and `Ш[2]`, `Ш(M19)[3]` remain.
+2. **`Ш[2]` and `Ш[3]`.** Kolyvagin's theorem in the corpus needs `p` odd and `ρ̄_{E,p}` surjective;
    `Ш(M19/ℚ)[3]` is not covered because `19a1` has a rational 3-torsion point. PARI's analytic
    order `#Ш_an = 1` for both twists.
-4. **Exact generator of `M17(ℚ)`.** `M17(ℚ) = ℤ·Pm17 ⊕ ℤ/2·(−20, 0)` (PARI saturation). The Lean
+3. **Exact generator of `M17(ℚ)`.** `M17(ℚ) = ℤ·Pm17 ⊕ ℤ/2·(−20, 0)` (PARI saturation). The Lean
    statement proved is the finite index of `ℤ·Pm17`; the exact statement needs the torsion
    subgroup to be exactly `{0, (−20, 0)}` (the corpus proves `#torsion ∣ 4`) and the
    non-divisibility of `Pm17` and `Pm17 + T₂` by 2.
@@ -137,6 +182,10 @@ nose, and `Zeta12.RankTwistSum` gives `rank W(K) = rank W(ℚ) + rank W^K(ℚ)`.
   surjective `ρ̄_{E,p}` and the local conditions (`kolyvagin_rank_and_sha_over_K_of_good`). The
   class number of `K` and the discriminant condition `discr K ∉ {−3, −4}` enter only through that
   theorem.
+* `DerivSeries.lean` is general: any weight-2 cusp form on an arithmetic `Γ` with `1` a strict
+  period, `F(−1/(Nz)) = N z² F(z)`, real coefficients with `|aₘ| ≤ C m²`. `TwistDeriv.lean` is
+  general in `HalfDiffData N` with `χ₋₈(−N) = −1` and any curve with the twisted coefficients; a new
+  instance needs only `aₘ` for `m ≤ K` and the enclosures of `x`.
 * `TwistLFunction.lean` is general in the prime level `N` with `N ≡ 1, 3 (mod 8)` and in the curve
   `M`; the trace lemma `frobeniusTrace_eq_chi8_mul_of_smul` needs only a model identity over `𝔽_p`.
   The character `χ₋₈` enters through `chi8_natCast` and `fundamentalDiscriminantChar_neg_eight`;
@@ -152,4 +201,8 @@ nose, and `Zeta12.RankTwistSum` gives `rank W(K) = rank W(ℚ) + rank W^K(ℚ)`.
   pseudo-eigenvalues of W-operators* (1978): the root number of a twist,
   `w(f ⊗ χ) = w(f) χ(−N)` for `χ` primitive quadratic of conductor prime to `N`.
 * J. Tate, *Algorithm for determining the type of a singular fibre* (1975): the Kodaira types and
-  Tamagawa numbers in the table.
+  Tamagawa numbers in the table, and the minimality step for `M17` at 2.
+* B. J. Birch and H. P. F. Swinnerton-Dyer, *Notes on elliptic curves II* (1965), and
+  J. E. Cremona, *Algorithms for modular elliptic curves* (1997, §2.13): `L^{(r)}(f, 1)` as a series
+  in `aₙ` and the functions `G_r(2πn/√N)`; for `r = 1`, `G₁(y) = E₁(y)`, and `2x Σ aₘ J(m x)` is
+  `2 Σ (aₘ/m) E₁(2πm/√N)`.
