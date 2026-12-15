@@ -693,7 +693,496 @@ theorem order389_zero_eq_pizer : latt (ordB389 0) = latt pz389 :=
     return out
 
 
+
+# ---------------------------------------------------------------- pairs
+PI = [0, 0, 0, 1, 1, 2]
+PJ = [1, 2, 3, 2, 3, 3]
+
+
+def existing_pairs():
+    """{(i, j): module} for the lattices L389_i_j already in Level389*.lean."""
+    out = {}
+    for fn in sorted(_os.listdir(LEAN)):
+        if not (fn.startswith('Level389Pair') or fn.startswith('Level389Row0')) or \
+                fn.startswith('Level389All'):
+            continue
+        txt = open(_os.path.join(LEAN, fn)).read()
+        for m in re.finditer(r"def L389_(\d+)_(\d+) : EvenQuatGram 389", txt):
+            out[(int(m.group(1)), int(m.group(2)))] = fn[:-5]
+    return out
+
+
+def parse_existing(mod, i, j):
+    txt = open(_os.path.join(LEAN, mod + '.lean')).read()
+    X = f"389_{i}_{j}"
+    g = re.search(rf"def L{X} : EvenQuatGram 389 where\s*G := !!\[([^\]]*)\]", txt).group(1)
+    G = [[int(x) for x in r.split(',')] for r in g.split(';')]
+    io = re.search(rf"def iota{X} : Matrix \(Fin 6\) \(Fin 6\) ℤ :=\s*!!\[([^\]]*)\]", txt).group(1)
+    iota = [[int(x) for x in r.split(',')] for r in io.split(';')]
+    mu = [int(x) for x in re.search(rf"def mu{X} : Fin 6 → ℤ := !\[([^\]]*)\]", txt).group(1).split(',')]
+    c = int(re.search(rf"theorem sq₁{X} :\s*S389_{i} - \((-?\d+) : ℤ\)", txt).group(1))
+    return dict(G=G, iota=iota, mu=mu, c=c)
+
+
+def coords3(Sb, u):
+    assert u[0] == 0, u
+    Mt = pari.matrix(3, 3, [str(Sb[c][r + 1]) for r in range(3) for c in range(3)])
+    sol = pari.matsolve(Mt, pari.matrix(3, 1, [str(u[r + 1]) for r in range(3)]))
+    out = [Fr(str(sol[r, 0])) for r in range(3)]
+    assert all(x.denominator == 1 for x in out), (u, out)
+    return [int(x) for x in out]
+
+
+def rank1(Sm):
+    for k in range(3):
+        if Sm[k][k] % p:
+            c = Sm[k][k] % p
+            mu = [(Sm[k][l] * pow(c, -1, p)) % p for l in range(3)]
+            assert all((Sm[a][b] - c * mu[a] * mu[b]) % p == 0 for a in range(3) for b in range(3))
+            return mu, c
+    raise ValueError
+
+
+def ldl(G):
+    n = len(G)
+    Gf = [[Fr(x) for x in row] for row in G]
+    d = [Fr(0)] * n
+    L = [[Fr(0)] * n for _ in range(n)]
+    for k in range(n):
+        d[k] = Gf[k][k] - sum(L[j][k] ** 2 * d[j] for j in range(k))
+        assert d[k] > 0
+        for l in range(k + 1, n):
+            L[k][l] = (Gf[k][l] - sum(L[j][k] * L[j][l] * d[j] for j in range(k))) / d[k]
+    return d, L
+
+
+def pair_data(i, j):
+    M = Q.lattice(i, j)
+    n = Fr(qalg.lat_nrd(B, M))
+    assert qalg.lat_scale(qalg.lat_conj(M), Fr(Q.norms[i]) / Fr(Q.norms[j])) == Q.lattice(j, i)
+    basis, G = lll_basis(M, n)
+    assert int(pari.matdet(pmat(G))) == p * p
+    dP = denom(basis)
+    P = to_int(basis, dP)
+    nn, nd = n.numerator, n.denominator
+    for r in range(4):
+        for s_ in range(4):
+            assert G[r][s_] * dP**2 * nn == 2 * nd * polZ(P[r], P[s_])
+    # the gluing
+    cols = []
+    for k in range(6):
+        x, y = basis[PI[k]], basis[PJ[k]]
+        u = tuple(Fr(c) / n for c in (a - b for a, b in zip(B.mul(x, conj(y)), B.mul(y, conj(x)))))
+        v = tuple(Fr(c) / n for c in (a - b for a, b in zip(B.mul(conj(x), y), B.mul(conj(y), x))))
+        cols.append(coords3(Sbasis[i], u) + coords3(Sbasis[j], v))
+    iota = [[cols[k][r] for k in range(6)] for r in range(6)]
+    oi, oj = ORD[i], ORD[j]
+    for k in range(6):
+        uL = sub(mulZ(P[PI[k]], conjZ(P[PJ[k]])), mulZ(P[PJ[k]], conjZ(P[PI[k]])))
+        uR = sub(mulZ(conjZ(P[PI[k]]), P[PJ[k]]), mulZ(conjZ(P[PJ[k]]), P[PI[k]]))
+        rhsL = sc(dP * dP, sc(nn, add(add(sc(iota[0][k], oi['T'][0]), sc(iota[1][k], oi['T'][1])),
+                                      sc(iota[2][k], oi['T'][2]))))
+        rhsR = sc(dP * dP, sc(nn, add(add(sc(iota[3][k], oj['T'][0]), sc(iota[4][k], oj['T'][1])),
+                                      sc(iota[5][k], oj['T'][2]))))
+        assert sc(nd * oi['e'], uL) == rhsL
+        assert sc(nd * oj['e'], uR) == rhsR
+    # I_i^-1 I_j = conj(I_i) I_j / n_i
+    Ii, Ij = IDL[i], IDL[j]
+    PX = star_mul_table(1, Ii['n'], Ii['d'], Ii['M'], Ij['d'], Ij['M'], dP, P, basis, True)
+    gens, raw = [], []
+    for r in range(4):
+        for t in range(4):
+            w = mulZ(conjZ(Ii['M'][r]), Ij['M'][t])
+            raw.append(w)
+            gens.append(tuple(Fr(c, Ii['n'] * Ii['d'] * Ij['d']) for c in w))
+    ys = span_coeffs(gens, basis)
+    PY = [[[ys[u][4*r + t] for t in range(4)] for r in range(4)] for u in range(4)]
+    for u in range(4):
+        tot = (0, 0, 0, 0)
+        for g in range(16):
+            tot = add(tot, sc(ys[u][g], raw[g]))
+        assert sc(Ii['n'] * Ii['d'] * Ij['d'], P[u]) == sc(dP, tot)
+    # reduction mod 389
+    S1, S2 = S[i], S[j]
+    mu1, c1 = rank1(S1)
+    mu2, c2 = rank1(S2)
+    t = next(t for t in range(1, p) if (t * t * c1 - c2) % p == 0)
+    mu2 = [(t * x) % p for x in mu2]
+    c = c1
+    d, Ld = ldl(G)
+    A = [[Fr(str(x)) for x in r] for r in
+         [[pari.matadjoint(pmat(G))[a, b] * p / (p * p) for b in range(4)] for a in range(4)]]
+    assert all(x.denominator == 1 for r in A for x in r)
+    A = [[int(x) for x in r] for r in A]
+    assert all(A[k][k] % 2 == 0 for k in range(4))
+    odd = next(k for k in range(6) if [S1[0][0], S1[1][1], S1[2][2], S2[0][0], S2[1][1],
+                                         S2[2][2]][k] % 2)
+    return dict(i=i, j=j, G=G, A=A, d=d, L=Ld, n=n, nn=nn, nd=nd, dP=dP, P=P, basis=basis,
+                iota=iota, PX=PX, PY=PY, c=c, mu=mu1 + mu2, odd=odd)
+
+
+def quot(Sm, m_, c):
+    Qm = [[Sm[a][b] - c * m_[a] * m_[b] for b in range(3)] for a in range(3)]
+    assert all(x % p == 0 for r in Qm for x in r)
+    return [[x // p for x in r] for r in Qm]
+
+
+def m4n(A):
+    return "!![" + ";\n      ".join(", ".join(str(x) for x in row) for row in A) + "]"
+
+
+def m6(A):
+    return "!![" + ";\n    ".join(", ".join(str(x) for x in row) for row in A) + "]"
+
+
+def m3(A):
+    return "!![" + "; ".join(", ".join(str(x) for x in row) for row in A) + "]"
+
+
+def pair_lean(e, new):
+    i, j = e['i'], e['j']
+    X = f"389_{i}_{j}"
+    out = []
+    if new:
+        d, L = e['d'], e['L']
+        Q1 = quot(S[i], e['mu'][:3], e['c'])
+        Q2 = quot(S[j], e['mu'][3:], e['c'])
+        out.append(f"""
+/-! ### `I_{i}⁻¹ I_{j}` -/
+
+/-- **The lattice `I_{i}⁻¹ I_{j}`** with the form `2 nrd / nrd(I_{i}⁻¹ I_{j})`: level 389. -/
+def L{X} : EvenQuatGram 389 where
+  G := {m4n(e['G'])}
+  A := {m4n(e['A'])}
+  symm := Matrix.IsSymm.ext fun i j ↦ by fin_cases i <;> fin_cases j <;> rfl
+  even := by decide
+  evenA := by decide
+  mul := Matrix.ext fun i j ↦ by fin_cases i <;> fin_cases j <;> decide
+  det := by simp [Matrix.det_succ_row_zero, Fin.sum_univ_succ, Matrix.submatrix, Fin.succAbove]
+  pos := fun x hx ↦ by
+    refine lt_of_lt_of_eq (pos_of_squares x hx
+      (d0 := ({d[0]})) (d1 := ({d[1]})) (d2 := ({d[2]})) (d3 := ({d[3]}))
+      (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+      ({L[0][1]}) ({L[0][2]}) ({L[0][3]}) ({L[1][2]}) ({L[1][3]}) ({L[2][3]})) ?_
+    simp [Fin.sum_univ_four]
+    ring
+
+/-- The gluing map `Λ²(I_{i}⁻¹ I_{j}) → S_{i} ⊕ S_{j}`. -/
+def iota{X} : Matrix (Fin 6) (Fin 6) ℤ :=
+  {m6(e['iota'])}
+
+/-- The reduction vector `μ`. -/
+def mu{X} : Fin 6 → ℤ := {v4(e['mu'])}
+
+theorem sq₁{X} :
+    S389_{i} - ({e['c']} : ℤ) • vecMulVec (lo mu{X}) (lo mu{X}) = ((389 : ℕ) : ℤ) • {m3(Q1)} := by
+  decide +kernel
+
+theorem sq₂{X} :
+    S389_{j} - ({e['c']} : ℤ) • vecMulVec (hi mu{X}) (hi mu{X}) = ((389 : ℕ) : ℤ) • {m3(Q2)} := by
+  decide +kernel
+""")
+    else:
+        out.append(f"""
+/-! ### `I_{i}⁻¹ I_{j}` -/
+""")
+    out.append(f"""
+/-- `{e['dP']}·(basis of I_{i}⁻¹ I_{j})`, the basis behind `L{X}`; `nrd = {e['n']}`. -/
+def PM{X} : Matrix (Fin 4) (Fin 4) ℤ := {m44(e['P'])}
+
+/-- `Ī_{i} I_{j} / nrd(I_{i}) ⊆ I_{i}⁻¹ I_{j}`. -/
+def PX{X} : Fin 4 → Fin 4 → Fin 4 → ℤ :=
+  {t444(e['PX'])}
+
+/-- `I_{i}⁻¹ I_{j} ⊆ Ī_{i} I_{j} / nrd(I_{i})`. -/
+def PY{X} : Fin 4 → Fin 4 → Fin 4 → ℤ :=
+  {t444(e['PY'])}
+
+theorem gramQ{X} : GramCert (-2) (-389) {e['dP']} PM{X} {e['nn']} {e['nd']} L{X}.G := by
+  decide +kernel
+
+theorem leftQ{X} :
+    LeftCert (-2) (-389) {e['dP']} PM{X} {e['nn']} {e['nd']} (eT389 {i}) (T389 {i}) iota{X} := by
+  decide +kernel
+
+theorem rightQ{X} :
+    RightCert (-2) (-389) {e['dP']} PM{X} {e['nn']} {e['nd']} (eT389 {j}) (T389 {j}) iota{X} := by
+  decide +kernel
+
+theorem pairA{X} : StarMulCert (-2) (-389) 1 (nI389 {i}) (dI389 {i}) (IM389 {i}) (dI389 {j})
+    (IM389 {j}) {e['dP']} PM{X} PX{X} := by
+  decide +kernel
+
+theorem pairB{X} : SpanCert (-2) (-389) 1 (nI389 {i}) (dI389 {i}) (IM389 {i}) (dI389 {j})
+    (IM389 {j}) {e['dP']} PM{X} PY{X} := by
+  decide +kernel
+
+/-- **The quaternionic gluing of `I_{i}⁻¹ I_{j}`** (`QuatGlue.ofZ`). -/
+def qglue{X} : QuatGlue 389 (-2) (-389) :=
+  QuatGlue.ofZ (-2) (-389) c₁_389 c₃_389 {e['dP']} PM{X} {e['nn']} {e['nd']} (eT389 {i}) (T389 {i})
+    (eT389 {j}) (T389 {j}) L{X} S389_{i} S389_{j} iota{X} ({e['c']}) mu{X} prime_389 (by decide)
+    (by decide) (by decide) (by decide) (by decide) (by decide) (eT389_ne {i}) (eT389_ne {j})
+    gramQ{X} symm_S389_{i} symm_S389_{j} (norm389 {i}) (norm389 {j}) (det389 {i}) (det389 {j})
+    leftQ{X} rightQ{X} (by decide) (sq₁_of_cert sq₁{X}) (sq₂_of_cert sq₂{X})
+    ⟨{e['odd']}, by decide⟩
+
+/-- **`I_{i}⁻¹ I_{j} = Ī_{i} I_{j} / nrd(I_{i})`**: the lattice of `qglue{X}`. -/
+theorem latt_qglue{X} :
+    latt qglue{X}.b = prodLatt (((1 : ℤ) : ℚ) / ((nI389 {i} : ℕ) : ℤ)) (ideal389 {i}) (ideal389 {j}) :=
+  latt_eq_prodLatt_ofZ c₁_389 c₃_389 (nI389_ne {i}) (dI389_ne {i}) (dI389_ne {j}) (by decide)
+    pairA{X} pairB{X}
+""")
+    if not new:
+        out.append(f"""
+/-- **The gluing `glue{X}` of `Level389` is the quaternionic one**: same lattice, ternary forms
+and gluing matrix. -/
+theorem qglue{X}_eq : qglue{X}.toTernaryGlue.L = glue{X}.L ∧
+    qglue{X}.toTernaryGlue.S₁ = glue{X}.S₁ ∧ qglue{X}.toTernaryGlue.S₂ = glue{X}.S₂ ∧
+    qglue{X}.toTernaryGlue.ι = glue{X}.ι :=
+  ⟨rfl, rfl, rfl, rfl⟩
+""")
+    else:
+        out.append(f"""
+/-- **The ternary gluing of `I_{i}⁻¹ I_{j}`** into `(S389_{i}, S389_{j})`. -/
+noncomputable def glue{X} : TernaryGlue 389 := qglue{X}.toTernaryGlue
+""")
+    return "".join(out)
+
+
+PAIR_HDR = """open Quaternion Matrix
+
+namespace TauTrack.TernarySplit.Level389
+
+open TauTrack.Siegel TauTrack.Siegel.LatticeCholesky TauTrack.Siegel.KleinQuadric
+open TauTrack.GrossZagier TauTrack.TernarySplit TauTrack.TernarySplit.General
+open TauTrack.TernarySplit.QuatZ TauTrack.TernarySplit.Gross389 TauTrack.TernarySplit.Quat389
+open TauTrack.GrossZagier.KleinOrbitalBocherer
+"""
+
+
+def write_pairs(name, pairs):
+    ex = existing_pairs()
+    new = [pr for pr in pairs if pr not in ex]
+    old = [pr for pr in pairs if pr in ex]
+    assert not (new and old), "a module holds either existing or new pairs"
+    imports = sorted({ex[pr] for pr in old})
+    if old:
+        doc = f"""/-!
+# Level 389: the lattices `I_i⁻¹ I_j` of `{', '.join(imports)}` as quaternion lattices
+
+For each pair `(i, j)` below: `PM389_i_j`, the basis (over `ℤ`, in `B389 = ℍ[ℚ, −2, 0, −389]`)
+behind `L389_i_j`, and
+
+* `qglue389_i_j : QuatGlue 389 (-2) (-389)` (`QuatGlue.ofZ`): `L389_i_j.G = 2 nrd / n` on that
+  basis (`gramQ389_i_j`), and the gluing `x ∧ y ↦ ((x ȳ − y x̄)/n, (x̄ y − ȳ x)/n)` into Gross's
+  lattices of `O_i`, `O_j` has the matrix `iota389_i_j` (`leftQ389_i_j`, `rightQ389_i_j`);
+* `latt_qglue389_i_j`: **the lattice is `I_i⁻¹ I_j = Ī_i I_j / nrd(I_i)`**;
+* `qglue389_i_j_eq`: **`glue389_i_j` has the lattice, ternary forms and gluing matrix of
+  `qglue389_i_j.toTernaryGlue`.**
+
+Generated by `scripts/numerics/ternary_split/gen_quat389.py`, which recomputes the bases of
+`gen_level389_glue.py` and compares the Gram and gluing matrices with the Lean files.
+-/
+"""
+    else:
+        doc = f"""/-!
+# Level 389: the lattices `I_i⁻¹ I_j` and their quaternionic gluings ({name})
+
+For each pair `(i, j)` below (none of them in `Level389Pair*`/`Level389Row0*`):
+
+* `L389_i_j : EvenQuatGram 389`, the lattice `I_i⁻¹ I_j` with the form `2 nrd / nrd(I_i⁻¹ I_j)`
+  (LLL-reduced; `det = 389²`), and its basis `PM389_i_j` in `B389 = ℍ[ℚ, −2, 0, −389]`;
+* `qglue389_i_j : QuatGlue 389 (-2) (-389)` (`QuatGlue.ofZ`) and
+  `glue389_i_j = qglue389_i_j.toTernaryGlue`, the gluing into `(S389_i, S389_j)`;
+* `latt_qglue389_i_j`: **the lattice is `I_i⁻¹ I_j = Ī_i I_j / nrd(I_i)`**.
+
+Generated by `scripts/numerics/ternary_split/gen_quat389.py`.
+-/
+"""
+    F = ["import TauTrack.TernarySplit.Quat389Orders\n"]
+    for m in imports:
+        F.append(f"import TauTrack.TernarySplit.{m}\n")
+    F.append("\n" + doc + "\n" + PAIR_HDR)
+    for (i, j) in pairs:
+        e = pair_data(i, j)
+        if (i, j) in ex:
+            L = parse_existing(ex[(i, j)], i, j)
+            assert L['G'] == e['G'], (i, j)
+            assert L['iota'] == e['iota'], (i, j)
+            e['c'], e['mu'] = L['c'], L['mu']
+            S1, S2 = S[i], S[j]
+            quot(S1, e['mu'][:3], e['c'])
+            quot(S2, e['mu'][3:], e['c'])
+        F.append(pair_lean(e, (i, j) not in ex))
+        json.dump(dict(G=e['G'], P=e['P'], dP=e['dP'], nn=e['nn'], nd=e['nd']),
+                  open(_os.path.join(OUT, f'pair389_{i}_{j}.json'), 'w'))
+        say("pair", i, j)
+    F.append("\nend TauTrack.TernarySplit.Level389\n")
+    open(_os.path.join(OUT, f'{name}.lean'), 'w').write("".join(F))
+    say("wrote", name)
+
+
+
+# ---------------------------------------------------------------- theta series
+MTH = 65          # Sturm: 66 coefficients q^0 .. q^65 at weight 2, level 389
+
+
+def box_counts(G, A):
+    """Box radii b_k (2*MTH*A_kk < 389 (b_k+1)^2) and r(2m), m <= MTH, by enumerating the box."""
+    bs = []
+    for k in range(4):
+        b = 0
+        while not (2 * MTH * A[k][k] < p * (b + 1) ** 2):
+            b += 1
+        bs.append(b)
+    cnt = [0] * (MTH + 1)
+    R = [range(-b, b + 1) for b in bs]
+    for x0 in R[0]:
+        for x1 in R[1]:
+            for x2 in R[2]:
+                for x3 in R[3]:
+                    x = (x0, x1, x2, x3)
+                    q = sum(G[a][c] * x[a] * x[c] for a in range(4) for c in range(4))
+                    if q <= 2 * MTH:
+                        assert q % 2 == 0
+                        cnt[q // 2] += 1
+    npts = 1
+    for b in bs:
+        npts *= 2 * b + 1
+    return bs, cnt, npts
+
+
+def qform_text(G):
+    t = [f"{G[0][0]} * a * a", f"{G[1][1]} * b * b", f"{G[2][2]} * c * c", f"{G[3][3]} * d * d"]
+    nm = ['a', 'b', 'c', 'd']
+    for a in range(4):
+        for c in range(a + 1, 4):
+            t.append(f"({G[a][c] + G[c][a]}) * {nm[a]} * {nm[c]}")
+    return " + ".join(t)
+
+
+def lattice_GA(i, j):
+    """G, A of L389_i_j (i <= j) from the pair json written by `allpairs`."""
+    e = json.load(open(_os.path.join(OUT, f'pair389_{i}_{j}.json')))
+    G = e['G']
+    A = [[Fr(str(x)) for x in r] for r in
+         [[pari.matadjoint(pmat(G))[a, b] * p / (p * p) for b in range(4)] for a in range(4)]]
+    A = [[int(x) for x in r] for r in A]
+    return G, A
+
+
+def write_theta(name, src, pairs):
+    F = [f"""import TauTrack.TernarySplit.{src}
+import TauTrack.BSDLadder.KroneckerTheta
+
+/-!
+# Level 389: the theta series of the lattices of `{src}` up to `q⁶⁵`
+
+For each lattice `L389_i_j = I_i⁻¹ I_j` below:
+
+* `sh389_i_j`: the representation numbers `r(2m) = #{{x : 2 nrd(x)/n = 2m}}`, `0 ≤ m ≤ 65`;
+* `hist389_i_j`: one kernel computation: the packed histogram of the form over a box containing
+  every vector with `Q ≤ 130`;
+* `agree389_i_j`: `thetaZ L389_i_j` has the coefficients `sh389_i_j` up to `q⁶⁵`
+  (`Kronecker.agree_thetaZ_of_boxPow`).
+
+`65 = ⌊2·390/12⌋` is Sturm's bound for weight 2 on `Γ₀(389)`.
+Generated by `scripts/numerics/ternary_split/gen_quat389.py`.
+-/
+
+namespace TauTrack.TernarySplit.Level389
+
+open TauTrack.Siegel TauTrack.Siegel.LatticeCholesky TauTrack.BSDLadder.Kronecker
+open TauTrack.BSDLadder.X0ThirtySeven TauTrack.BSDLadder.X0ThreeEightyNine
+"""]
+    data = {}
+    for (i, j) in pairs:
+        G, A = lattice_GA(i, j)
+        bs, cnt, npts = box_counts(G, A)
+        ref = Q.theta_counts(i, j, MTH)
+        assert ref == cnt, (i, j)
+        Bk = 1
+        while 2 ** Bk <= max(npts, max(cnt)):
+            Bk += 1
+        X = f"389_{i}_{j}"
+        sh = ", ".join(str(x) for x in cnt)
+        F.append(f"""
+/-- `r(2m)`, `m ≤ 65`, for `I_{i}⁻¹ I_{j}`. -/
+def sh{X} : List ℕ := [{sh}]
+
+/-- The quadratic form of `L{X}` with explicit coefficients. -/
+def q{X} (a b c d : ℤ) : ℤ :=
+  {qform_text(G)}
+
+theorem qf{X} (a b c d : ℤ) : qf L{X}.G a b c d = q{X} a b c d := by
+  simp [qf, q{X}, L{X}]
+
+set_option maxRecDepth 100000 in
+/-- The packed histogram of `I_{i}⁻¹ I_{j}` for `Q ≤ 130`: the box
+`|x| ≤ ({bs[0]}, {bs[1]}, {bs[2]}, {bs[3]})` has {npts} points. -/
+theorem hist{X} :
+    boxPow (2 ^ {Bk}) 65 q{X} {bs[0]} {bs[1]} {bs[2]} {bs[3]} = pack (2 ^ {Bk}) sh{X} := by
+  decide +kernel
+
+set_option maxRecDepth 100000 in
+/-- **`θ` of `I_{i}⁻¹ I_{j}` up to `q⁶⁵`.** -/
+theorem agree{X} : AgreeTo 65 (thetaZ L{X}) (zN sh{X}) :=
+  agree_thetaZ_of_boxPow (by norm_num) L{X} q{X} qf{X} {bs[0]} {bs[1]} {bs[2]} {bs[3]} sh{X}
+    (by decide +kernel) (by decide +kernel) (by norm_num) (by decide) (by decide) (by decide)
+    (by decide) (by decide) hist{X}
+""")
+        data[f"{i},{j}"] = cnt
+        say("theta", i, j, npts)
+    F.append("\nend TauTrack.TernarySplit.Level389\n")
+    open(_os.path.join(OUT, f'{name}.lean'), 'w').write("".join(F))
+    return data
+
+
+def theta_name(mod):
+    if mod.startswith('Level389AllPair'):
+        return 'Brandt389ThetaA' + mod[len('Level389AllPair'):]
+    if mod.startswith('Level389Pair'):
+        return 'Brandt389ThetaP' + mod[len('Level389Pair'):]
+    if mod.startswith('Level389Row0'):
+        return 'Brandt389ThetaR' + mod[len('Level389Row0'):]
+    raise ValueError(mod)
+
+
+def write_all_theta():
+    mods = json.load(open(_os.path.join(OUT, 'pairs389_modules.json')))
+    bymod = {}
+    for k, m in list(mods['existing'].items()) + list(mods['new'].items()):
+        i, j = (int(t) for t in k.split(','))
+        bymod.setdefault(m, []).append((i, j))
+    allsh = {}
+    for m in sorted(bymod):
+        allsh.update(write_theta(theta_name(m), m, sorted(bymod[m])))
+        say("wrote", theta_name(m))
+    json.dump(allsh, open(_os.path.join(OUT, 'theta389.json'), 'w'))
+
+
 if __name__ == '__main__':
     cmd = sys.argv[1]
     if cmd == 'orders':
         write_orders()
+    elif cmd == 'allpairs':
+        ex = existing_pairs()
+        mods = {}
+        for pr, m in ex.items():
+            mods.setdefault(m, []).append(pr)
+        for m in sorted(mods):
+            write_pairs(m.replace('Level389', 'Quat389'), sorted(mods[m]))
+        new = [(i, j) for i in range(h) for j in range(i, h) if (i, j) not in ex]
+        assert len(ex) + len(new) == h * (h + 1) // 2
+        per = 12
+        groups = [new[k:k + per] for k in range(0, len(new), per)]
+        for g, prs in enumerate(groups):
+            write_pairs(f'Level389AllPair{g:02d}', prs)
+        json.dump(dict(existing={f'{i},{j}': m for (i, j), m in ex.items()},
+                       new={f'{i},{j}': f'Level389AllPair{k // per:02d}'
+                            for k, (i, j) in enumerate(new)}),
+                  open(_os.path.join(OUT, 'pairs389_modules.json'), 'w'), indent=0)
+    elif cmd == 'theta':
+        write_all_theta()
+    elif cmd == 'pairs':
+        write_pairs(sys.argv[2], [tuple(int(t) for t in a.split(',')) for a in sys.argv[3:]])
