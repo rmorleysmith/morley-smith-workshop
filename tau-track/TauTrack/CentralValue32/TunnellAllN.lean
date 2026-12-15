@@ -39,9 +39,11 @@ of the functional equation (Birch's twisting lemma, `TwistFrickeLevel.lean`).
   `..._ternary_even`): Tunnell's criterion for every squarefree `n`, from the rank clause of BSD;
   `isCongruentNumber_of_rankClause_of_mod8` (every squarefree `n ≡ 5, 6, 7 (mod 8)` is congruent
   under the rank clause); `L_congruentCurve_one_ne_zero_of_tunnellCoeff_ne_zero` (unconditional).
-* **Goal D** (`L_congruentCurve_two_one`, `L_congruentCurve_ten_one`, `L_congruentCurve_17_one`,
-  `L_congruentCurve_41_one`): `L(E₂, 1) = ϖ/(2√2)`, `L(E₁₀, 1) = 2ϖ/√10`, `L(E₁₇, 1) = 4ϖ/√17`,
-  `L(E₄₁, 1) = 0`.
+* **Goal D** (`L_congruentCurve_one_one`, `L_congruentCurve_two_one`, `L_congruentCurve_ten_one`,
+  `L_congruentCurve_17_one`, `L_congruentCurve_41_one_eq_zero`,
+  `L_congruentCurve_five_six_seven_one_eq_zero`): `L(E₁, 1) = ϖ/4`, `L(E₂, 1) = ϖ/(2√2)`,
+  `L(E₁₀, 1) = 2ϖ/√10`, `L(E₁₇, 1) = 4ϖ/√17`, `L(E₄₁, 1) = 0`, `L(E₅, 1) = L(E₆, 1) = L(E₇, 1) = 0`,
+  all unconditional.
 -/
 
 open Complex ModularForm UpperHalfPlane CongruenceSubgroup WeierstrassCurve TauCeti PowerSeries
@@ -571,5 +573,60 @@ theorem L_congruentCurve_17_one {F : ℂ → ℂ} {U : Set ℂ}
     Complex.ofReal_ne_zero.mpr (Real.sqrt_ne_zero'.mpr (by norm_num))
   push_cast
   field_simp
+
+/-- **`L(E₁, 1) = ϖ/4`** for `E₁ : y² = x³ − x` (`a(1) = 1`). -/
+theorem L_congruentCurve_one_one {F : ℂ → ℂ} {U : Set ℂ}
+    (hF : LSeries.IsContinuationOn ((↑) ∘ (congruentCurve 1).LFunction) F U)
+    (h₁ : (1 : ℂ) ∈ U) :
+    F 1 = ((lemniscateConstant / 4 : ℝ) : ℂ) := by
+  rw [L_congruentCurve_one_eq_tunnellCoeff one_pos squarefree_one hF h₁, tunnellCoeff,
+    tunnellKappa, ite_eq_left (by norm_num), ite_eq_left (by norm_num),
+    coeff_tunnellSeries_one_one]
+  norm_num
+
+/-- `a(41) = 0`: `#{x² + 2y² + 8z² = 41} = 32 = 2 · 16 = 2 #{x² + 2y² + 32z² = 41}`. -/
+theorem coeff_tunnellSeries_one_41 : (tunnellSeries 1).coeff 41 = 0 := by
+  have h := two_mul_coeff_tunnellSeries 1 (n := 41) ⟨20, rfl⟩
+  rw [finsum_ternary_eq_card (Bx := 6) (By := 4) (Bz := 1) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num),
+    finsum_ternary_eq_card (Bx := 6) (By := 4) (Bz := 2) (by norm_num) (by norm_num)
+      (by norm_num) (by norm_num) (by norm_num)] at h
+  have h32 : ((Finset.Icc (-((6 : ℕ) : ℤ)) (6 : ℕ) ×ˢ Finset.Icc (-((4 : ℕ) : ℤ)) (4 : ℕ) ×ˢ
+      Finset.Icc (-((1 : ℕ) : ℤ)) (1 : ℕ)).filter (fun v : ℤ × ℤ × ℤ ↦
+        v.1 ^ 2 + 2 * ((1 : ℕ) : ℤ) * v.2.1 ^ 2 + 32 * v.2.2 ^ 2 = ((41 : ℕ) : ℤ))).card = 16 := by
+    decide
+  have h8 : ((Finset.Icc (-((6 : ℕ) : ℤ)) (6 : ℕ) ×ˢ Finset.Icc (-((4 : ℕ) : ℤ)) (4 : ℕ) ×ˢ
+      Finset.Icc (-((2 : ℕ) : ℤ)) (2 : ℕ)).filter (fun v : ℤ × ℤ × ℤ ↦
+        v.1 ^ 2 + 2 * ((1 : ℕ) : ℤ) * v.2.1 ^ 2 + 8 * v.2.2 ^ 2 = ((41 : ℕ) : ℤ))).card = 32 := by
+    decide
+  rw [h32, h8] at h
+  push_cast at h
+  linarith
+
+/-- **`L(E₄₁, 1) = 0`**, unconditionally (`a(41) = 0`); `41` is congruent, with the right triangle
+`(40/3, 123/20, 881/60)`. -/
+theorem L_congruentCurve_41_one_eq_zero {F : ℂ → ℂ} {U : Set ℂ}
+    (hF : LSeries.IsContinuationOn ((↑) ∘ (congruentCurve 41).LFunction) F U)
+    (h₁ : (1 : ℂ) ∈ U) : F 1 = 0 :=
+  (L_congruentCurve_one_eq_zero_iff_tunnellCoeff (by norm_num)
+    (by decide : Nat.Prime 41).squarefree hF h₁).mpr (by
+      rw [tunnellCoeff, ite_eq_left (by norm_num)]
+      exact coeff_tunnellSeries_one_41)
+
+theorem isCongruentNumber_41 : IsCongruentNumber 41 :=
+  ⟨40 / 3, 123 / 20, 881 / 60, by norm_num, by norm_num⟩
+
+/-- **`L(E₅, 1) = L(E₆, 1) = L(E₇, 1) = 0`**, unconditionally, by the root numbers. -/
+theorem L_congruentCurve_five_six_seven_one_eq_zero {n : ℕ} (hn : n = 5 ∨ n = 6 ∨ n = 7)
+    {F : ℂ → ℂ} {U : Set ℂ}
+    (hF : LSeries.IsContinuationOn ((↑) ∘ (congruentCurve n).LFunction) F U)
+    (h₁ : (1 : ℂ) ∈ U) : F 1 = 0 := by
+  have hsq : Squarefree n := by
+    rcases hn with rfl | rfl | rfl
+    · exact Nat.prime_five.squarefree
+    · rw [show (6 : ℕ) = 2 * 3 by norm_num, Nat.squarefree_mul (by decide)]
+      exact ⟨Nat.prime_two.squarefree, Nat.prime_three.squarefree⟩
+    · exact (by decide : Nat.Prime 7).squarefree
+  exact L_congruentCurve_one_eq_zero_of_mod8 hsq (by omega) hF h₁
 
 end TauTrack.CentralValue32
