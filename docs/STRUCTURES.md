@@ -9606,3 +9606,52 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - Ideals joining different maximal orders at an arbitrary prime: `QuatGlue` accepts them once their bases are
     given, but there is no uniform construction yet.
   - The field `QuatGlue.odd` is checked per instance, not derived.
+
+### 1.308 Brandt traces and Ramanujan's `τ` read one vector of class numbers (15 Dec 2026)
+
+- **Status.** Numerical cross-check (Python and PARI, exact arithmetic). Nothing in this entry is in Lean beyond what
+  is cited. Script: `scripts/numerics/brandt_trace/brandt_trace_check.py`. It runs in 65 s under a 4 GB cap and makes
+  11,545 exact checks. Its last line is `ALL BRANDT TRACE CHECKS PASSED`.
+- **The vector.** For `m ≥ 1` and `t² ≤ 4m`, take the Hurwitz class numbers `H(4m − t²)`, and their refinement at a
+  prime `p`:
+  - `H_p(0) = (p − 1)/24`;
+  - `H_p(D) = ½ Σ_f h′(−D/f²)·(1 − {−D/f² / p})` for `D > 0`.
+
+  Here `h′ = 2h/w`, and the Eichler symbol `{d/p}` is `(d_K/p)` when `p` does not divide the conductor of `d`, and
+  `1` when it does. Both are summed against `P_k(t, m) = (ρ^{k−1} − ρ̄^{k−1})/(ρ − ρ̄)`, where `ρ + ρ̄ = t` and
+  `ρρ̄ = m`. `P_k(t, m)` is the character of `Sym^{k−2}` at an element of trace `t` and norm `m`.
+- **The checks.**
+  - **Level one, every `m < 60`:**
+    - `Σ_t H(4m − t²) = 2σ(m) − λ(m)` (Kronecker–Hurwitz);
+    - `Σ_t P₁₂(t, m)·H(4m − t²) = −2τ(m) − λ₁₁(m)` (Eichler–Selberg for `Δ`).
+
+    Here `λ_j(m) = Σ_{d | m} min(d, m/d)^j`, and `λ = λ₁`. The corpus proves the second for primes in Lean
+    (`Hub/TauTermByTerm`, `ramanujanTau_term_by_term`).
+  - **Level `p`, for `p ∈ {11, 19, 37, 43, 53, 61, 67, 109, 389}`, every `m ≤ 100` prime to `p`, and
+    `k ∈ {2, 4, 6, 8, 12}`.** Each trace is computed three ways:
+    1. from the lattice vectors of the `h` maximal orders `O_i` built by `scripts/numerics/bocherer389/qalg.py`:
+       `Σ_i Σ_{x ∈ O_i, nrd x = m} P_k(trd x, m)/|O_i^×|`;
+    2. from class numbers: `Σ_t P_k(t, m)·H_p(4m − t²)`;
+    3. from Hecke operators:
+       - for `k = 2`, `σ(m) + tr T_m | S₂(Γ₀(p))`. For `k = 2` the first way is also `tr B(m)`, the trace of the
+         Brandt matrix;
+       - for `k ≥ 4`, `tr T_m | S_k^new(Γ₀(p))` (Jacquet–Langlands; PARI's `mftraceform`).
+
+    All three agree.
+  - **Weight 12 at level `p`:** `tr T_m | S₁₂(Γ₀(p)) = Σ_t P₁₂(t, m)·H_p(4m − t²) + 2τ(m)`. The old part of
+    `S₁₂(Γ₀(p))` is spanned by `Δ(z)` and `Δ(pz)`.
+- **What it shows.**
+  - The weight-2 Brandt matrices behind 1.304–1.307, which also carry 389a1 at 389, and Ramanujan's `τ` are traces of
+    one construction on one vector of class numbers.
+  - The level is the local factor `1 − {d/p}`: whether `p` ramifies the order in the quaternion algebra, or not.
+  - The weight is the polynomial `P_k`, the representation `Sym^{k−2}`.
+  - In particular, `τ(m)` is half the gap between the full weight-12 trace at level `p` and its quaternionic part.
+- **Classical links (recalled).** Kronecker and Hurwitz; Eichler's trace formula for Brandt matrices (Eichler 1955,
+  1973) and its weight-`k` form (Hijikata; Pizer 1980, Gross 1987, Proposition 1.9); Eichler–Selberg; Jacquet and
+  Langlands.
+- **Open.**
+  - In Lean, the class-number side of `tr B(m)` needs Eichler's count of optimal embeddings, `h(d)·(1 − {d/p})`
+    summed over the classes, weighted by `1/|O_i^×|`. It is not in the corpus.
+  - The Brandt matrices themselves are being formalised at 389 (branch `deep/brandt389`). If they land,
+    `tr B(m) = Σ_t H_p(4m − t²)` at 389 is the weight-2 analogue of `ramanujanTau_term_by_term`, at a level where
+    one eigenvalue is 389a1's.
