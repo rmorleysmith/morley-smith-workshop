@@ -11253,3 +11253,17 @@ Done in Lean: 1–5 (1.293). Open: 2-descent without rational 2-torsion as a gen
    In the corpus's normalisation this gives `c(n) ≡ 2 (mod 4)` in F1 and F2 and `c(n) ≡ 4 (mod 8)` in F3, so
    `L(E_n, 1) ≠ 0`.
 4. Rank 0 and a nonzero central value: the analytic order and the rank are both 0, so weak BSD holds.
+
+### A certified `L′(f, 1) ≠ 0` and weak BSD for the twists (1.296)
+
+1. Let `F` have weight 2 and level `N`, real coefficients, and `F(−1/(Nz)) = Nz²F(z)`. Then `Λ(s) = N^{s/2}(2π)^{−s}Γ(s)L(F, s)`
+   is odd about `s = 1`, so `L(F, 1) = 0`. Splitting the Mellin integral at `t = 1/√N` and differentiating gives
+   `L′(F, 1) = 2x Σ_m c_m J(mx)`, with `x = 2π/√N` and `J(y) = ∫₁^∞ log t e^{−yt} dt`.
+2. `J` is positive and decreasing. Chords of `log` bound `J(x)` from below, and tangents bound `J(mx)` from above. The
+   tail `m > K` is bounded by `|c_m| ≤ Cm²` and a geometric series in `e^{−x}`.
+3. So `L′(F, 1) > 0` once `c₁J(x)` beats the negative terms with `m ≤ K` and the tail: a finite list of rational
+   inequalities.
+4. For the twist by `χ₋₈` of the newform of 17a1 or 19a1, Birch's lemma gives the Fricke relation at level `64N`.
+   The coefficients `a_m`, `m ≤ 25`, come from counting points over `𝔽_p` and the Hecke recursion, and the bound
+   `|a_m| ≤ m²` comes from Hasse. The certificate holds with room to spare.
+5. The analytic order is then `1`, the rank is `1` (1.294), and weak BSD holds.
