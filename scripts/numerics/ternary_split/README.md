@@ -13,5 +13,15 @@ Intermediate JSON and the generated Lean go to `out/` (or to `$TERNARY_OUT`).
   ternary certificates to `q⁷⁸⁰` (`Gross389Forms.lean`, `Gross389Cert.lean`).
 - `gen_level389_glue.py`, `gen_level389_bilinear.py`: the gluings of row 0 and of the 253 pairs over the support of
   `φ` (`Level389Row0*.lean`, `Level389Pair*.lean`, `Level389Bilinear.lean`).
+- A prime level `p` (`p ≠ 2`) in three steps, all modules `Q{p}*.lean` in namespace `TauTrack.TernarySplit.Q{p}`:
+  1. `gen_quat.py <p> [--out DIR] [--per-pair 12] [--per-row 11]`: the right ideal classes of Pizer's maximal order
+     (`qalg.maximal_order`, with the auxiliary prime when `p ≡ 1 mod 8`), the lattices `I_i⁻¹I_j` with their
+     quaternion identifications, theta tables to Sturm's bound, `#O_i^× = 2w_i`, the mass and `B(1) = 1`
+     (`Q{p}Orders`, `Q{p}Pair*`, `Q{p}Theta*`, `Q{p}Table`, `Q{p}Rows*`, `Q{p}ThetaTable`, `Q{p}Spec`, `Q{p}Brandt`).
+     `gen_quat.py 389 --compare389` compares the data with the 389 files of `gen_quat389.py` and writes nothing.
+  2. `gen_brandt_system.py <p> --scheme q [--m0 M0]`: the Brandt system `brandtTheta{p}` (`Q{p}System*`), from
+     `brandt_system_q_template.lean`. Take `--m0 3` when `B(2)` has no cyclic basis vector (at 113).
+  3. `gen_quat_eigen.py <p>`: the isogeny classes of conductor `p` by PARI, and for each the eigenline of the
+     Brandt matrices, the theta cusp form and, where the corpus has the newform, Eichler's identity (`Q{p}Eigen`).
 - `allp/`: checks for the every-prime split (`Pizer.lean`, `PizerAux.lean`, `Hurwitz.lean`). `pizer1t.py` checks the
   auxiliary-prime order symbolically, and `hur2.py` and `hur3.py` check the gluing at 2 and `ε₂`.
