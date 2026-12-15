@@ -8,7 +8,7 @@ Reads the theta table `sh{p}_i_j` (`Q{p}Theta*.lean`) and the weights `w{p}` (`Q
 finds with PARI (`ellinit`, `ellglobalred`, `ellminimalmodel`, `ellap`, `ellisomat`, `ellan`) the
 elliptic curves of conductor p among the models with `a1, a3 in {0, 1}`, `a2 in {-1, 0, 1}`,
 `|a4| <= B`, `|a6| <= 4B` (default `B = 60`), grouped into isogeny classes by their traces. Where
-`BSDLadder/` or `Level73/` hold a curve of conductor p, its model is used (`CORPUS`). For each class
+the corpus holds a curve of conductor p with its newform, its model is used (`CORPUS`). For each class
 with traces `a_l(E)`:
 
   * the smallest set of primes `l <= Sturm's bound` for which the common kernel of the integer
@@ -51,6 +51,14 @@ def say(*a):
 
 # The corpus curves and newforms of prime conductor (Lean names, fully qualified).
 CORPUS = {
+    11: dict(kind='eta11', imp='TauTrack.Szpiro.EichlerShimura11 TauTrack.RankinSelberg.SymSquare11',
+             curve='TauCeti.WorkedExamples.curve11a2', E='TauTrack.S48.E11Q',
+             cusp='TauTrack.eta11Form', coeff='TauTrack.newform11_spec', an=None, bound=None,
+             mod='TauTrack.Szpiro.EichlerShimura.modularity_E11Q',
+             tr='TauTrack.Szpiro.EichlerShimura.frobeniusTrace_curve11a2_eq_newform11',
+             at_p='TauTrack.RankinSelberg.newform11_eleven',
+             vals=['TauTrack.newform11_zero', 'TauTrack.newform11_one', 'TauTrack.newform11_two'],
+             coe=None, file='Szpiro/EichlerShimura11.lean'),
     17: dict(imp='TauTrack.BSDLadder.Curve17a1', curve='TauTrack.BSDLadder.Level17.curve17a1',
              E='TauTrack.BSDLadder.Level17.E17Q', cusp='TauTrack.BSDLadder.Level17.cusp17',
              coeff='TauTrack.BSDLadder.Level17.qExpansion_cusp17_coeff_eq', bound=42,
@@ -80,14 +88,25 @@ CORPUS = {
              an='TauTrack.BSDLadder.Level61.an61', mod='TauTrack.BSDLadder.Level61.modularity_E61Q',
              tr='TauTrack.BSDLadder.Level61.frobeniusTrace_curve61a1_eq',
              coe='TauTrack.BSDLadder.Level61.coe_newform61', file='BSDLadder/Modularity61.lean'),
+    67: dict(imp='TauTrack.Level67.Modularity67', curve='TauTrack.Level67.curve67a1',
+             E='TauTrack.Level67.E67Q', cusp='TauTrack.Level67.cusp67',
+             coeff='TauTrack.Level67.qExpansion_cusp67_coeff_eq', bound=328,
+             an='TauTrack.Level67.an67', mod='TauTrack.Level67.modularity_E67Q',
+             tr='TauTrack.Level67.traces67', coe=None, file='Level67/Modularity67.lean'),
     73: dict(imp='TauTrack.Level73.Modularity73', curve='TauTrack.Level73.curve73a1',
              E='TauTrack.Level73.E73Q', cusp='TauTrack.Level73.cusp73',
              coeff='TauTrack.Level73.qExpansion_cusp73_coeff_eq', bound=222,
              an='TauTrack.Level73.an73', mod='TauTrack.Level73.modularity_E73Q',
              tr='TauTrack.Level73.traces73', coe=None, file='Level73/Modularity73.lean'),
+    109: dict(imp='TauTrack.Level109.Modularity109', curve='TauTrack.Level109.curve109a1',
+              E='TauTrack.Level109.E109Q', cusp='TauTrack.Level109.cusp109',
+              coeff='TauTrack.Level109.qExpansion_cusp109_coeff_eq', bound=348,
+              an='TauTrack.Level109.an109', mod='TauTrack.Level109.modularity_E109Q',
+              tr='TauTrack.Level109.traces109', coe=None, file='Level109/Modularity109.lean'),
 }
-CORPUS_MODEL = {17: (1, -1, 1, -1, -14), 19: (0, 1, 1, -9, -15), 43: (0, 1, 1, 0, 0),
-                53: (1, -1, 1, 0, 0), 61: (1, 0, 0, -2, 1), 73: (1, -1, 0, 4, -3)}
+CORPUS_MODEL = {11: (0, -1, 1, -10, -20), 17: (1, -1, 1, -1, -14), 19: (0, 1, 1, -9, -15), 43: (0, 1, 1, 0, 0),
+                53: (1, -1, 1, 0, 0), 61: (1, 0, 0, -2, 1), 67: (0, 1, 1, -12, -21),
+                73: (1, -1, 0, 4, -3), 109: (1, -1, 0, -8, -7)}
 
 
 def is_prime(n):
@@ -233,6 +252,7 @@ def main():
         data.append(dict(c=c, rep=cl['rep'], curves=cl['curves'], iso=cl['iso'], rank=cl['rank'],
                          ells=ells, aps=[ap[l] for l in ells], psi=psi, a0=a0, C=C, d=d, an=an,
                          Delta=Dlt, traces={l: ap[l] for l in primes},
+                         traces_p=int(pari.ellap(E, p)),
                          corpus=corpus if (corpus and tuple(cl['rep']) == CORPUS_MODEL[p]) else None))
         say(f'  class {c}: {cl["rep"]} (+{len(cl["curves"]) - 1} found, isogeny class of '
             f'{cl["iso"]}, rank {cl["rank"]}); l = {ells}, a_l = {[ap[l] for l in ells]}, '
@@ -242,7 +262,7 @@ def main():
 
 def write(p, n, w, MTH, primes, data, out):
     H = f'Fin {n}'
-    imps = sorted({e['corpus']['imp'] for e in data if e['corpus']})
+    imps = sorted({m for e in data if e['corpus'] for m in e['corpus']['imp'].split()})
     F = [f"""import TauTrack.TernarySplit.Q{p}System
 import TauTrack.TernarySplit.BrandtEigenline
 import TauTrack.TernarySplit.BrandtCurveTrace
@@ -501,7 +521,9 @@ theorem theta_form{X} (i : {H}) (τ : ℍ) :
     ∑ j, ((phi{X} j : ℂ) / (2 * w{p} j)) * (latAll{p} i j).thetaForm τ = (phi{X} i : ℂ) * form{X} τ :=
   thetaData{p}.theta_eq_smul_eigenForm prime_{p} psi{X}_ne sum_psi{X} heig{X} hline{X} hcomm{X} i τ
 """)
-    if cp:
+    if cp and cp.get('kind') == 'eta11':
+        F.append(eta11_text(p, MTH, X, H, a0, cp, e))
+    elif cp:
         coe_rw = f"rw [{cp['coe']}] at h2\n  " if cp['coe'] else ''
         F.append(f"""
 theorem lamList{X}_corpus : ∀ m ≤ {MTH}, {cp['an']}.getD m 0 = lamList{X}.getD m 0 := by
@@ -548,6 +570,68 @@ theorem brandt{p}_mulVec_trace{X} (ℓ : ℕ) [Fact ℓ.Prime] :
   rw [brandt{p}_mulVec_phi{X}, e]
 """)
     return ''.join(F)
+
+
+def eta11_text(p, MTH, X, H, a0, cp, e):
+    """Level 11: the corpus newform is `η(z)²η(11z)²` with coefficients `newform11 n`, and
+    Eichler-Shimura is stated for `p ≠ 11`; `a_11 = 1` by counting points."""
+    vals = ', '.join(cp['vals'])
+    pts = p - e['traces_p']
+    return f"""
+theorem lamList{X}_corpus : ∀ m ≤ {MTH}, (TauTrack.newform11 m : ℤ) = lamList{X}.getD m 0 := by
+  intro m hm
+  interval_cases m <;> simp [{vals}, lamList{X}]
+
+/-- **Eichler's identity at level {p}**: `form{X}` is the corpus newform `η(z)²η({p}z)²`. -/
+theorem form{X}_eq : form{X} = {cp['cusp']} :=
+  thetaData{p}.eigenForm_eq_of_coeff prime_{p} psi{X}_ne sum_psi{X} heig{X} hline{X} hcomm{X} _
+    fun m hm ↦ by
+      have hm' : m ≤ {MTH} := by simp only [sturmN] at hm; omega
+      rw [{cp['coeff']} m, show thetaData{p}.lam psi{X} {a0} m = lam{X} m from rfl,
+        lam{X}_eq m hm', ← lamList{X}_corpus m hm']
+      norm_cast
+
+/-- **Eichler's theta identity**: `Σ_j (φ_j/2w_j) θ_{{L_ij}} = φ_i η(τ)²η({p}τ)²`, every row `i`. -/
+theorem eichler{X} (i : {H}) (τ : ℍ) :
+    ∑ j, ((phi{X} j : ℂ) / (2 * w{p} j)) * (latAll{p} i j).thetaForm τ =
+      (phi{X} i : ℂ) * {cp['cusp']} τ := by
+  rw [← form{X}_eq]
+  exact theta_form{X} i τ
+
+theorem lam{X}_newform (m : ℕ) : lam{X} m = TauTrack.newform11 m := by
+  have h1 := thetaData{p}.lam_eq_coeff prime_{p} psi{X}_ne sum_psi{X} heig{X} hline{X} hcomm{X}
+    form{X}_eq m
+  rw [{cp['coeff']} m] at h1
+  exact_mod_cast h1
+
+/-- `λ_m = a_m(E)`, the Dirichlet coefficients of `L(E, s)`, for every `m`. -/
+theorem lam{X}_LFunction (m : ℕ) : lam{X} m = ({cp['E']}.LFunction m : ℤ) := by
+  rw [lam{X}_newform, {cp['mod']} m]
+
+/-- **`B(m) φ = a_m(E) φ` for every `m`**: the Brandt matrices act on the eigenline of `curve{X}` by
+the coefficients of `L(E, s)`. -/
+theorem brandt{p}_mulVec_LFunction{X} (m : ℕ) :
+    brandt{p} m *ᵥ phi{X} = (({cp['E']}.LFunction m : ℤ) : ℚ) • phi{X} := by
+  rw [brandt{p}_mulVec_phi{X}, lam{X}_LFunction]
+
+/-- `a_{p}(E) = {e['traces_p']}`: split multiplicative reduction, {pts} affine points over `𝔽_{p}`. -/
+theorem trace{X}_{p} :
+    (curve{X}.map (Int.castRingHom (ZMod {p}))).frobeniusTrace = {e['traces_p']} := by
+  rw [frobeniusTrace_map_int, Nat.card_eq_fintype_card]
+  decide +kernel
+
+/-- **`B(ℓ) φ = a_ℓ(E) φ` for every prime `ℓ`** (`a_ℓ(E) = ℓ + 1 − #E(𝔽_ℓ)`). -/
+theorem brandt{p}_mulVec_trace{X} (ℓ : ℕ) [Fact ℓ.Prime] :
+    brandt{p} ℓ *ᵥ phi{X} =
+      ((curve{X}.map (Int.castRingHom (ZMod ℓ))).frobeniusTrace : ℚ) • phi{X} := by
+  have e : lam{X} ℓ = (curve{X}.map (Int.castRingHom (ZMod ℓ))).frobeniusTrace := by
+    rw [lam{X}_newform]
+    by_cases h : ℓ = {p}
+    · subst h
+      rw [trace{X}_{p}, {cp['at_p']}]
+    · rw [{cp['tr']} ℓ h]
+  rw [brandt{p}_mulVec_phi{X}, e]
+"""
 
 
 if __name__ == '__main__':
