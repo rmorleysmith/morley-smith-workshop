@@ -82,8 +82,8 @@ theorem monskyA_fin_one (p : ℕ) : monskyA ![p] = 0 := by
 
 theorem monskyA_fin_two (p q : ℕ) :
     monskyA ![p, q] = !![legAdd q p, legAdd q p; legAdd p q, legAdd p q] := by
-  have e0 : (Finset.univ.erase (0 : Fin 2)) = {1} := by decide
-  have e1 : (Finset.univ.erase (1 : Fin 2)) = {0} := by decide
+  have e0 : (Finset.univ.erase (0 : Fin 2)) = {1} := by ext i; fin_cases i <;> simp
+  have e1 : (Finset.univ.erase (1 : Fin 2)) = {0} := by ext i; fin_cases i <;> simp
   refine Matrix.ext fun i j => ?_
   fin_cases i <;> fin_cases j <;> simp [monskyA, e0, e1]
 
@@ -202,7 +202,7 @@ theorem monskyMatrix_det_ne_zero_two_mul_of_primes_five_mod_eight {p q : ℕ} (h
   rw [hba, det_fin_two]
   simp only [Matrix.add_apply, one_apply_eq, of_apply, cons_val', cons_val_zero, cons_val_one,
     empty_val', cons_val_fin_one, ne_eq, Fin.isValue]
-  rw [one_apply_ne (by decide), one_apply_ne (by decide)]
+  rw [one_apply_ne (by simp), one_apply_ne (by simp)]
   generalize legAdd q p = a
   revert a; decide
 

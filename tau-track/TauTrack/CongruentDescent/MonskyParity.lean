@@ -10,9 +10,12 @@ import TauTrack.CongruentDescent.RankParity
 
 For distinct odd primes `p₁, …, p_k` and `n = p₁ ⋯ p_k` or `n = 2 p₁ ⋯ p_k`, the corank
 `2k - rank M_n` of Monsky's matrix is even exactly when `n ≡ 1, 2, 3 (mod 8)`
-(`monskyCorank_mod_two_eq_zero_iff`; Monsky, appendix to Heath-Brown 1994, recalled). With
-`dim Sel₂(E_n) = 2 + 2k - rank M_n` (STRUCTURES 1.301) this is the `2`-parity of `E_n`: it agrees
-with the sign `ε(n)` of `RootNumber.lean`, Theorem 10.1.
+(`monskyCorank_mod_two_eq_zero_iff`; Monsky, appendix to Heath-Brown 1994, recalled). Together
+with Monsky's formula `dim Sel₂(E_n) = 2 + 2k - rank M_n` (recalled; checked against PARI in
+STRUCTURES 1.301, not formalised here) this is the `2`-parity of `E_n`, and it agrees with the sign
+`ε(n)` of `RootNumber.lean`, Theorem 10.1. Consequences: `M_n` is singular for
+`n ≡ 5, 6, 7 (mod 8)` (`monskyMatrix_det_eq_zero_of_mod_eight`), and an invertible `M_n` forces
+`n ≡ 1, 2, 3 (mod 8)` (`monskyN_mod_eight_of_det_ne_zero`).
 
 Write `u_i = [2/p_i]`, `v_i = [-1/p_i]`, `w_i = [-2/p_i] = u_i + v_i`. The proof reads the rank of
 `M_n` modulo `2` from `rank_cast_eq_diag_dotProduct` (`RankParity.lean`): a symmetric `S` over
@@ -231,5 +234,18 @@ theorem monskyCorank_mod_two_eq_one_iff (hps : OddPrimes ps) (even : Bool) :
     · rw [monskyN_true]; omega
   simp only [Finset.mem_insert, Finset.mem_singleton] at h ⊢
   omega
+
+/-- For `n ≡ 5, 6, 7 (mod 8)` the corank is odd, so `M_n` is singular. -/
+theorem monskyMatrix_det_eq_zero_of_mod_eight (hps : OddPrimes ps) (even : Bool)
+    (h : monskyN ps even % 8 ∈ ({5, 6, 7} : Finset ℕ)) : (monskyMatrix ps even).det = 0 := by
+  have h1 := (monskyCorank_mod_two_eq_one_iff ps hps even).mpr h
+  by_contra hdet
+  rw [(monskyCorank_eq_zero_iff ps even).mpr hdet] at h1
+  exact absurd h1 (by norm_num)
+
+/-- **An invertible `M_n` forces `n ≡ 1, 2, 3 (mod 8)`.** -/
+theorem monskyN_mod_eight_of_det_ne_zero (hps : OddPrimes ps) (even : Bool)
+    (hdet : (monskyMatrix ps even).det ≠ 0) : monskyN ps even % 8 ∈ ({1, 2, 3} : Finset ℕ) := by
+  rw [← monskyCorank_mod_two_eq_zero_iff ps hps even, (monskyCorank_eq_zero_iff ps even).mpr hdet]
 
 end TauTrack.CongruentDescent

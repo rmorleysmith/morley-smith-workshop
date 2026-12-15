@@ -114,8 +114,6 @@ theorem legAdd_add_legAdd {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hp2 : p ≠
   have hpo : Odd p := hp.odd_of_ne_two hp2
   have hqo : Odd q := hq.odd_of_ne_two hq2
   have hcop : Nat.Coprime p q := (Nat.coprime_primes hp hq).mpr hpq
-  have hJpq : jacobiSym p q = 1 ∨ jacobiSym p q = -1 :=
-    jacobiSym.eq_one_or_neg_one (by rw [Int.gcd_natCast_natCast]; exact hcop)
   have hJqp : jacobiSym q p = 1 ∨ jacobiSym q p = -1 :=
     jacobiSym.eq_one_or_neg_one (by rw [Int.gcd_natCast_natCast]; exact hcop.symm)
   have hp4 : p % 4 = 1 ∨ p % 4 = 3 := by
@@ -128,18 +126,18 @@ theorem legAdd_add_legAdd {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hp2 : p ≠
   · have hr := jacobiSym.quadratic_reciprocity_one_mod_four hp4 hqo
     rw [hr]
     simp only [hp4, ↓reduceIte, zero_mul]
-    split_ifs <;> decide
+    split_ifs <;> simp [zmod2_one_add_one]
   · rcases hq4 with hq4 | hq4
     · have hr := jacobiSym.quadratic_reciprocity_one_mod_four hq4 hpo
       rw [hr]
       simp only [hq4, ↓reduceIte, mul_zero]
-      split_ifs <;> decide
+      split_ifs <;> simp [zmod2_one_add_one]
     · have hr := jacobiSym.quadratic_reciprocity_three_mod_four hp4 hq4
       rw [hr]
       have h3p : ¬ p % 4 = 1 := by omega
       have h3q : ¬ q % 4 = 1 := by omega
       simp only [h3p, h3q, ↓reduceIte]
-      rcases hJqp with h | h <;> rw [h] <;> decide
+      rcases hJqp with h | h <;> rw [h] <;> norm_num
 
 /-- `b ↦ [a/b]` turns products into sums, when neither symbol vanishes. -/
 theorem legAdd_mul_right (a : ℤ) {b₁ b₂ : ℕ} (hb₁ : b₁ ≠ 0) (hb₂ : b₂ ≠ 0)
