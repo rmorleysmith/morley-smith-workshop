@@ -194,7 +194,10 @@ of all twists, including those at the bad primes.
 
 **Tunnell's converse** (`c(n) ≠ 0` ⇒ `n` not congruent) is Coates–Wiles for the CM curves `E_n`. It needs S7: additive
 reduction at 2, and Kolyvagin with a Cartan-normaliser image in place of surjectivity. The construction sheet is
-`docs/TUNNELL-ALL-N.md` §10.
+`docs/TUNNELL-ALL-N.md` §10. Short of Coates–Wiles, the 2-isogeny descent of 1.293 applies to every `E_n`
+(`a = 0`, `b = −n²`), and on Genocchi's four families (`n = p ≡ 3`, `2p` with `p ≡ 5`, `pq` with `p ≡ q ≡ 3`, `2pq`
+with `p ≡ q ≡ 5 (mod 8)`) it gives rank 0 by local obstructions alone; with Tunnell's formula and `c(n) ≠ 0` there,
+that is weak BSD on four infinite families (agent, started 15 Dec 2026, folder `CongruentDescent/`).
 
 ## 5. The shape of the scaled statements
 
@@ -221,7 +224,7 @@ Level 3 is the target the levels-2 pieces assemble into.
    three restrictions of `strongBSD_of_prime_level_heegner`.
 3. **S1 at 37** (period bridge, central value and finite data done, 1.292; the Heegner side is the next large task): a certified bridge `X₀(37) → 37b1` (rank 0, `Δ > 0`, torsion `ℤ/3`, the scan's
    T-C) and `X₀(37) → 37a1`. These are the first curves beyond genus one, testing the bridge variant of S1.
-4. **Twist families** (agent): rank 1 and `Ш[p]` for the twists by `−8` of 17a1 and 19a1, from Kolyvagin over
+4. **Twist families** (agent, started 15 Dec 2026, folder `TwistFamily/`): rank 1 and `Ш[p]` for the twists by `−8` of 17a1 and 19a1, from Kolyvagin over
    `ℚ(√−2)` (already proved) and `QuadTwist.lean`; then weak BSD through a certified `L′(E^D, 1) ≠ 0`.
 5. **S5** (Gemini, large): Poitou–Tate equality and the Cassels–Tate image condition, which turn edge-by-edge isogeny
    work into one theorem.

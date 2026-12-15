@@ -260,7 +260,9 @@ every squarefree `n < 120`.
      - (c) Kolyvagin via Heegner points on a twist of analytic rank `1` (S79 lanes D, E).
      - (d) Case by case, a complete 2-descent as for `n = 3`. This gives the classical
        non-congruence of primes `p ≡ 3 (mod 8)` but not the classes `1`, `2` in general (`41` and
-       `34` are congruent).
+       `34` are congruent). Since 1.293 the descent is general: `E_n` is `y² = x(x² + ax + b)` with
+       `a = 0`, `b = −n²`, so `mem_selmerGroup_twoIsogeny_iff` (`IsogenyBSD/TwoIsogenyDescent.lean`)
+       turns each Selmer class into a quartic `N² = dM⁴ − (n²/d)e⁴` and its local solubility.
    - *Next theorem.* The uniform 2-descent for primes `p ≡ 3 (mod 8)`. It is finite and local, and
      it is the first family where `c(n) ≠ 0 → n` not congruent can be proved without BSD.
 2. **The sign `+1` in the classes `1, 2, 3`** (no functional-equation statement for `E_n` in those

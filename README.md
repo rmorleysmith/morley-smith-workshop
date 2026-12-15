@@ -30,7 +30,8 @@ finished results are restated in short `Challenge.lean` files and checked by Lea
 | proof outlines at a glance | [`docs/PROOF-OUTLINES.md`](docs/PROOF-OUTLINES.md) |
 | the vocabulary | [`docs/DICTIONARY.md`](docs/DICTIONARY.md) |
 | the latest review of where things stand | [`docs/REVIEW-2026-12-07.md`](docs/REVIEW-2026-12-07.md) |
-| what changed on 14 December 2026 (389a1, 11a1, levels 32, 37, 43) | [`docs/DEEP-RUN-2026-12-14.md`](docs/DEEP-RUN-2026-12-14.md) |
+| what changed on 14–15 December 2026 (389a1; Tunnell's theorem for every `n`; strong BSD at conductors 11, 17, 19; 37b1) | [`docs/DEEP-RUN-2026-12-14.md`](docs/DEEP-RUN-2026-12-14.md) |
+| what the next curve costs, and the general theorems that remove the cost | [`docs/SCALING-UP.md`](docs/SCALING-UP.md) |
 | the Lean | [`tau-track/TauTrack/`](tau-track/TauTrack/), one folder per stage or topic |
 
 ## Conventions

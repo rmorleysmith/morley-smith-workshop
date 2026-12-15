@@ -60,3 +60,14 @@ T010 was merged on 15 Dec 2026 (STRUCTURES 1.293); the report is in `done/T010-i
 found no problems: the build stays under the cap with a peak of 6.9 GB, all 340 declarations of `IsogenyBSD/` depend
 only on the standard axioms, the script passes, and an independent PARI check matches the ten models to their
 isogeny classes. T011 can start now.
+
+## Running beside T011
+
+Two agents of the reviewer work from `a3da028`, in folders T011 does not use:
+- `tau-track/TauTrack/CongruentDescent/`: rank 0 and weak BSD for the congruent number curves `E_n` in the four
+  Genocchi families (`n = p`, `2p`, `pq`, `2pq` with fixed residues mod 8), through the 2-isogeny descent of 1.293
+  and Tunnell's formula (1.285);
+- `tau-track/TauTrack/TwistFamily/`: rank one and `Ш[p]` for the twists by `−8` of 17a1 and 19a1, from the
+  Heegner systems over `ℚ(√−2)` (1.287).
+
+Neither changes an existing file, so T011 can ignore them.
