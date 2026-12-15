@@ -25,7 +25,8 @@ data.
 divisibility `2 w_j ∣ r_ij(2m)` (`m ≠ 0`; from the units, `BrandtQuatUnits.lean`). With
 `bQ m i j = r_ij(2m)/(2 w_j)`:
 * `RowCheck`: `Σ_j bQ m i j = −(1/24) eisCoeffN N m` for `m < sturmN N` (the row is the Eisenstein
-  series; at `m = 0` this is Eichler's mass formula);
+  series; at `m = 0` it gives `Σ 1/w_i = (N − 1)/12`, the value of Eichler's mass formula for the listed
+  classes, whose completeness is not proved here);
 * `CommCheck m₀`: `Σ_k bQ m₀ i k r_kj(2m) = Σ_k bQ m₀ j k r_ki(2m)` for `m < sturmN N` (each entry
   of `B(m₀) Θ − Θ B(m₀)` is a combination of theta series);
 * `Cyclic m₀ e v`: the vectors `B(m₀)^{e(k)} v` span `ℚ^ι`.
@@ -189,10 +190,12 @@ theorem bZ_cast {m : ℕ} (hm : m ≠ 0) (i j : ι) : ((D.bZ m i j : ℤ) : ℚ)
   push_cast
   field_simp [D.w_cast_ne j]
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem bZ_map {m : ℕ} (hm : m ≠ 0) : (D.bZ m).map (Int.cast : ℤ → ℚ) = D.bQ m := by
   ext i j
   exact D.bZ_cast hm i j
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem bZ_map' (m : ℕ) :
     (D.bZ m).map (Int.cast : ℤ → ℚ) = if m = 0 then 0 else D.bQ m := by
   split_ifs with hm
@@ -240,6 +243,7 @@ theorem commCoeff (hN : N.Prime) {m₀ : ℕ} (hcomm : D.CommCheck m₀) (i j : 
   rw [e, zero_mul, sub_eq_zero] at h
   exact h
 
+omit [DecidableEq ι] in
 /-- **`B(m₀)` commutes with every `B(m)`.** -/
 theorem commute_bQ (hN : N.Prime) {m₀ : ℕ} (hcomm : D.CommCheck m₀) (m : ℕ) :
     Commute (D.bQ m₀) (D.bQ m) := by
@@ -281,6 +285,7 @@ theorem bZ_comm (hN : N.Prime) {m₀ : ℕ} (hcomm : D.CommCheck m₀) {κ : Typ
   rw [e1, e1]
   exact h.eq
 
+omit [DecidableEq ι] in
 theorem bZ_rowSum (hN : N.Prime) (hrow : D.RowCheck) (m : ℕ) (i : ι) :
     ∑ j, D.bZ m i j = sigmaN N m := by
   rcases eq_or_ne m 0 with rfl | hm
@@ -293,6 +298,7 @@ theorem bZ_rowSum (hN : N.Prime) (hrow : D.RowCheck) (m : ℕ) (i : ι) :
     ring
   exact_mod_cast this
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem bZ_balance (m : ℕ) (i j : ι) :
     (D.w j : ℤ) * D.bZ m i j = (D.w i : ℤ) * D.bZ m j i := by
   rcases eq_or_ne m 0 with rfl | hm
@@ -339,8 +345,8 @@ theorem toBrandtSystem_B_map {m : ℕ} (hm : m ≠ 0) :
 
 theorem toBrandtSystem_B_zero : (D.toBrandtSystem hN hrow hcomm hcyc).B 0 = 0 := D.bZ_zero
 
-/-- **Eichler's mass formula from the theta series**: `Σ_i 1/w_i = (N − 1)/12` (the constant term
-of one row). -/
+/-- **The mass of the listed classes**: `Σ_i 1/w_i = (N − 1)/12`, read from the constant term of one row.
+This is the value of Eichler's mass formula; that the classes are all the classes is not proved here. -/
 theorem toBrandtSystem_mass (i₀ : ι) :
     (D.toBrandtSystem hN hrow hcomm hcyc).mass = ((N : ℚ) - 1) / 12 := by
   have h := hrow i₀ 0 (by simp [sturmN])

@@ -33,7 +33,7 @@ theorem n_pos : 0 < Q.n := by
   have h := Q.two_qnrd (Pi.single 0 1)
   have hq : qf Q.L.G ((Pi.single 0 1 : Fin 4 → ℤ) 0) ((Pi.single 0 1 : Fin 4 → ℤ) 1)
       ((Pi.single 0 1 : Fin 4 → ℤ) 2) ((Pi.single 0 1 : Fin 4 → ℤ) 3) = Q.L.G 0 0 := by
-    simp [qf, Pi.single_apply]
+    simp [qf]
   have hG : (0 : ℚ) < Q.L.G 0 0 := by
     have := Q.L.pos (Pi.single 0 1) (by simp)
     simpa [Fin.sum_univ_four, Pi.single_apply] using this

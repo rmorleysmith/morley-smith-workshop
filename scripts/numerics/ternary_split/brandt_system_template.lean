@@ -232,7 +232,8 @@ theorem brandtTheta@t@_w : brandtTheta@t@.w = w@t@ := rfl
 
 theorem brandtTheta@t@_deg (m : ℕ) : brandtTheta@t@.deg m = sigmaN @t@ m := rfl
 
-/-- **Eichler's mass formula from the theta series**: `Σ_i 1/w_i = @mass@`. -/
+/-- **The mass of the listed classes**: `Σ_i 1/w_i = @mass@`, the value of Eichler's mass formula
+(completeness of the classes is not proved here). -/
 theorem brandtTheta@t@_mass : brandtTheta@t@.mass = @mass@ := by
   rw [brandtTheta@t@, ThetaBrandtData.toBrandtSystem_mass _ 0]
   norm_num

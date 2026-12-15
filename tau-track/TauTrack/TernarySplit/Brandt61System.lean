@@ -566,7 +566,8 @@ theorem brandtTheta61_B_two : brandtTheta61.B 2 = !![1, 1, 1, 0, 0; 1, 0, 1, 1, 
 
 theorem brandtTheta61_deg (m : ℕ) : brandtTheta61.deg m = sigmaN 61 m := rfl
 
-/-- **Eichler's mass formula from the theta series**: `Σ_i 1/w_i = 5`. -/
+/-- **The mass of the listed classes**: `Σ_i 1/w_i = 5`, the value of Eichler's mass formula
+(completeness of the classes is not proved here). -/
 theorem brandtTheta61_mass : brandtTheta61.mass = 5 := by
   rw [brandtTheta61, ThetaBrandtData.toBrandtSystem_mass _ 0]
   norm_num
