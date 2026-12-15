@@ -19,10 +19,16 @@ Exact assertions (integers, rationals, finite fields; PARI's exact algorithms):
  6. Points: Pm17 = (-3, 85) on M17 of infinite order; G19 = (9, 19) on M19, 2 G19 = (17/4, 19/8),
     3 G19 = (1, 9); #M19(F_3) = 6 and 3 (G19 mod 3) != 0, so G19 is not 2-divisible;
     PARI's ellsaturation confirms the saturation of <Pm17> and <G19>.
+ 7. Minimality of M17 at 2: the congruence check modulo 8 of Minimal17.lean (M17_mod_eight).
+ 8. The rational certificates of Deriv19.lean / Deriv17.lean, in the same exact arithmetic as Lean:
+    a_1..a_25 (ellan), enclosures of sqrt(N'), x = 2 pi/sqrt(N'), 1/x, e^{-x} (Taylor bound with
+    remainder, Mathlib's pi and log 2 bounds), the chord lower bound for J(x), the tangent upper
+    bounds for J(mx) where a_m < 0, and tail - negative terms < J(x).
 
 Printed, not asserted (floating point): analytic ranks and L'(M, 1), real periods, regulators,
 the BSD quotient.
 """
+import math
 from fractions import Fraction
 
 import cypari2
@@ -245,6 +251,74 @@ sat17 = pari.ellsaturation(M[17], [[-3, 85]], 100)
 sat19 = pari.ellsaturation(M[19], [[9, 19]], 100)
 check(list(sat17[0]) == [-3, 85], "<Pm17> saturated (PARI, primes < 100)")
 check(list(sat19[0]) == [9, 19], "<G19> saturated (PARI, primes < 100)")
+
+# 7. Minimality of M17 at 2 (Minimal17.lean): no (r, s, t) with u = 2 makes the model integral.
+#    With a1 = a3 = 0: a2' = 3r - s^2, a4' = -44 + 3r^2 - 2st; 4 | a2' and 16 | a4' are impossible,
+#    already modulo 8 (M17_mod_eight).
+check(all((-44 + 3 * r * r) % 8 != 0
+          for r in range(8) for s in range(8) if (3 * r - s * s) % 4 == 0), "M17_mod_eight")
+
+# 8. The certificates of Deriv19.lean / Deriv17.lean (exact rational arithmetic, as in Lean).
+#    x = 2 pi / sqrt(N'), N' = 64 N; J(y) = int_1^oo log t e^{-yt} dt; L'(M, 1) = 2x sum a_m J(mx).
+PI_LO, PI_HI = Fraction(3141592, 10 ** 6), Fraction(3141593, 10 ** 6)   # Real.pi_gt_d6, pi_lt_d6
+LOG2_LO, LOG2_HI = Fraction(6931471803, 10 ** 10), Fraction(6931471808, 10 ** 10)  # log_two_*_d9
+
+
+def exp_taylor(x, n=8):
+    """Real.exp_bound: |exp x - sum_{k<n} x^k/k!| <= |x|^n (n+1)/(n! n)."""
+    s = sum(x ** k / math.factorial(k) for k in range(n))
+    err = abs(x) ** n * Fraction(n + 1) / (math.factorial(n) * n)
+    return s - err, s + err
+
+
+def chord_low(u, u_, q, q_, k):
+    c = 2 ** k
+    return q ** c * (k * u + u * u / c) - q_ ** (2 * c) * ((k + 1) * u_ + u_ * u_ / c)
+
+
+A_TAN = {1: Fraction(0), 2: Fraction(193148, 10 ** 6), 4: Fraction(636295, 10 ** 6)}
+check(LOG2_HI - 1 + Fraction(1, 2) <= A_TAN[2] and 2 * LOG2_HI - 1 + Fraction(1, 4) <= A_TAN[4],
+      "A2, A4 bound log a - 1 + 1/a")
+L2 = Fraction(693147, 10 ** 6)
+check(L2 <= LOG2_LO, "l2 <= log 2")
+
+CERT = {
+    19: dict(v=[0, 1, 0, -2, 0, -3, 0, 1, 0, 1, 0, 3, 0, 4, 0, 6, 0, -3, 0, 1, 0, -2, 0, 0, 0, 4],
+             sq=(Fraction(3487119, 10 ** 5), Fraction(348712, 10 ** 4)),
+             x=(Fraction(1801826, 10 ** 7), Fraction(1801828, 10 ** 7)),
+             u=(Fraction(554991, 10 ** 5), Fraction(554993, 10 ** 5)),
+             q=(Fraction(835116, 10 ** 6), Fraction(835119, 10 ** 6)),
+             tan={3: 4, 5: 2, 17: 1, 21: 1}),
+    17: dict(v=[0, 1, 0, 0, 0, 2, 0, -4, 0, -3, 0, 0, 0, 2, 0, 0, 0, 1, 0, -4, 0, 0, 0, -4, 0, -1],
+             sq=(Fraction(3298484, 10 ** 5), Fraction(3298485, 10 ** 5)),
+             x=(Fraction(1904869, 10 ** 7), Fraction(1904871, 10 ** 7)),
+             u=(Fraction(524969, 10 ** 5), Fraction(524971, 10 ** 5)),
+             q=(Fraction(826555, 10 ** 6), Fraction(826558, 10 ** 6)),
+             tan={7: 2, 9: 2, 19: 1, 23: 1, 25: 1}),
+}
+K_CERT = 25
+for N, d in CERT.items():
+    Np = 64 * N
+    an_M = [int(a) for a in pari.ellan(M[N], K_CERT)]
+    check(d["v"][1:] == an_M, f"v{N} = a_1..a_25(M{N})")
+    s_lo, s_hi = d["sq"]
+    check(s_lo ** 2 < Np < s_hi ** 2, f"sqrt({Np}) enclosure")
+    x_lo, x_hi = d["x"]
+    check(x_lo * s_hi < 2 * PI_LO and 2 * PI_HI < x_hi * s_lo, f"x{N} enclosure")
+    u, u_ = d["u"]
+    check(u * x_hi <= 1 <= u_ * x_lo, f"1/x{N} enclosure")
+    q, q_ = d["q"]
+    check(q <= exp_taylor(-x_hi)[0] and exp_taylor(-x_lo)[1] <= q_ and q_ < 1, f"e^-x{N} enclosure")
+    S = sum(chord_low(u, u_, q, q_, k) for k in range(5))
+    check(S >= 0, f"chordLow{N} >= 0")
+    ell = L2 * S
+    U = {m: q_ ** m * (A_TAN[a] * u_ / m + u_ ** 2 / (a * m * m)) for m, a in d["tan"].items()}
+    check(all(m in U for m in range(2, K_CERT + 1) if d["v"][m] < 0), f"every a_m < 0 has a tangent ({N})")
+    neg = sum(min(d["v"][m], 0) * U.get(m, 0) for m in range(2, K_CERT + 1))
+    tail = u_ ** 2 * q_ ** (K_CERT + 1) / (1 - q_)
+    check(tail - neg < ell, f"cert{N}")
+    print(f"M{N}: N' = {Np}, J(x) >= {float(ell):.6f}, tail <= {float(tail):.6f}, "
+          f"negative terms <= {float(-neg):.6f}")
 
 print(f"{checks} exact checks")
 
