@@ -36,11 +36,12 @@ is nonzero for `ℓ = 2, …, 13`. T012's Stage 0 reports the remaining zeros of
    - `U, V ∈ ℚ[X]` and `m ≠ 0` with `U·D + V·R = m`, where `R(X) = Res_Y(Φ_ℓ(X, Y), D(Y))`;
    - the identity `R(j(τ)) = κ·∏_{A ∈ primitiveReps ℓ} D(j(A·τ))` on `ℍ`, from the Kronecker factorisation of `Φ_ℓ(j(τ), Y)` already in the corpus.
    - Consequence: at every CM point `c` and every prime `w` outside a finite set, either `d(c)` is a `w`-unit or every `d(A·c)` is.
-2. **(S3) with a multiplier** (general, `Kolyvagin/`).
-   - First read how `Kolyvagin/Main.lean` uses `frob_cong` (S3). If it uses it only modulo `p`, i.e. in `E(𝔽_w)/pE(𝔽_w)`, state (S3ₖ): `k • red(γ • y_s) = k • Fr(red(proj γ • y_{s \ q}))` with `p ∤ k`.
-   - Prove that the existing argument accepts (S3ₖ), using `k•δ = 0` and `p ∤ k` to give `δ ∈ pE(𝔽_w)`.
-   - Then `RingClassHeegnerPoints` with (S3) is the case `k = 1`.
-   - If (S3) is used in a stronger form, report exactly where and stop at this stage.
+2. **(S3) with a multiplier** (general, `Kolyvagin/`). The reviewer traced the use of (S3) on 15 Dec 2026.
+   - (S3) `frob_cong` has one consumer, `restrictedHeegnerSystem_sing` (`Kolyvagin/Main.lean`, ~line 1106). It lifts (S3) by group-ring linearity and discharges the hypothesis `hfrob_cong` of `HeegnerSystem.locAt_not_mem_unramifiedAt` (`Kolyvagin/HeegnerSingular.lean:680`).
+   - There the equation is used once. It gives `m'•Fr(red P₀) − a'•red P₀ = 0`, and `exists_nsmul_eq_of_quadFrob_combo` (`Kolyvagin/FiniteSingular.lean:479`) turns that into `red P₀ ∈ p·C(𝔽_{w²})`. So (S3) is used only modulo `p`.
+   - State (S3ₖ): `k • red(γ • y_s) = k • Fr(red(proj γ • y_{s \ q}))`, with `(k : ZMod p) ≠ 0`. Carry `k` through the linearity lift, and through `hfrob_cong` as `k • red(D'_F) = k • Fr(red P₀)`.
+   - Then `k•(m'•Fr(red P₀) − a'•red P₀) = 0`. Apply the lemma to `k • red P₀` (Frobenius is additive) to get `k • red P₀ = p • Y`. Bézout `uk + vp = 1` then gives `red P₀ = p • (u•Y + v•red P₀)`.
+   - Keep every existing statement: (S3) is the case `k = 1`. Expected size: a few hundred lines.
 3. **The Frobenius congruence in a Hecke chart** (general).
    - Hecke correspondences commute with reduction modulo `w ∤ ℓN`.
    - So the neighbours of `c_{nq}` reduce to the Frobenius images of the neighbours of `c_n`, and T011's coordinatewise argument applies to each neighbour in the good chart.
