@@ -74,6 +74,12 @@ CORPUS = {
              an='TauTrack.BSDLadder.Level53.an53', mod='TauTrack.BSDLadder.Level53.modularity_E53Q',
              tr='TauTrack.BSDLadder.Level53.frobeniusTrace_curve53a1_eq',
              coe='TauTrack.BSDLadder.Level53.coe_newform53', file='BSDLadder/Modularity53.lean'),
+    61: dict(imp='TauTrack.BSDLadder.Modularity61', curve='TauTrack.BSDLadder.Level61.curve61a1',
+             E='TauTrack.BSDLadder.Level61.E61Q', cusp='TauTrack.BSDLadder.Level61.cusp61',
+             coeff='TauTrack.BSDLadder.Level61.qExpansion_cusp61_coeff_eq', bound=103,
+             an='TauTrack.BSDLadder.Level61.an61', mod='TauTrack.BSDLadder.Level61.modularity_E61Q',
+             tr='TauTrack.BSDLadder.Level61.frobeniusTrace_curve61a1_eq',
+             coe='TauTrack.BSDLadder.Level61.coe_newform61', file='BSDLadder/Modularity61.lean'),
     73: dict(imp='TauTrack.Level73.Modularity73', curve='TauTrack.Level73.curve73a1',
              E='TauTrack.Level73.E73Q', cusp='TauTrack.Level73.cusp73',
              coeff='TauTrack.Level73.qExpansion_cusp73_coeff_eq', bound=222,
@@ -81,7 +87,7 @@ CORPUS = {
              tr='TauTrack.Level73.traces73', coe=None, file='Level73/Modularity73.lean'),
 }
 CORPUS_MODEL = {17: (1, -1, 1, -1, -14), 19: (0, 1, 1, -9, -15), 43: (0, 1, 1, 0, 0),
-                53: (1, -1, 1, 0, 0), 73: (1, -1, 0, 4, -3)}
+                53: (1, -1, 1, 0, 0), 61: (1, 0, 0, -2, 1), 73: (1, -1, 0, 4, -3)}
 
 
 def is_prime(n):
