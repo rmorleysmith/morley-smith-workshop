@@ -1,6 +1,6 @@
 # The twists of 17a1 and 19a1 by −8: rank one, Ш[p] and the analytic side of BSD
 
-Lean folder: `tau-track/TauTrack/TwistFamily/` (seven files, branch `deep/twist-family`).
+Lean folder: `tau-track/TauTrack/TwistFamily/` (seven files; STRUCTURES 1.294).
 Script: `scripts/numerics/twist_family_check.py` (56 exact checks). Date: 15 December 2026.
 
 Let `K = ℚ(√−2)`, `χ₋₈` its quadratic character, and `E = 17a1` or `19a1`. Both primes `17` and

@@ -11224,3 +11224,16 @@ Done in Lean: 1–7 (1.292). Open: the Heegner system (a bridge with denominator
    Selmer bound, then step 1.
 
 Done in Lean: 1–5 (1.293). Open: 2-descent without rational 2-torsion as a general theorem; composite level.
+
+### The twists by `−8` of 17a1 and 19a1 (1.294)
+
+1. Over `K = ℚ(√−2)` the curve `E` (17a1 or 19a1) has a Kolyvagin system (1.287), so `rank E(K) = 1` and
+   `Ш(E/K)[p] = 0` at every odd `p` with surjective mod-`p` image.
+2. The twist `M = E^{(−8)}` becomes isomorphic to `E` over `K`; transport gives `#Sel_p(M/K) = p`.
+3. For odd `p`, restriction `H¹(ℚ, M[p]) → H¹(K, M[p])` is injective (its kernel is killed by 2 and by `p`) and
+   sends Selmer classes to Selmer classes, so `#Sel_p(M/ℚ) ≤ p`.
+4. The minus part of the Heegner point is a point of infinite order on `M(ℚ)`. With `#Sel_p = p^r·#M(ℚ)[p]·#Ш[p]`
+   and `r ≥ 1`, this forces `r = 1` and `Ш(M/ℚ)[p] = 0`.
+5. On the analytic side, `aₙ(M) = χ₋₈(n)aₙ(E)` from the traces at odd primes, so `L(M, s) = L(f ⊗ χ₋₈, s)`. Birch's
+   twisting lemma at level `N` (1.285) gives the Fricke sign of `f ⊗ χ₋₈` as `−1` when `χ₋₈(−N) = −1`, which holds at
+   17 and 19. Hence `L(M, 1) = 0`, and the analytic order is 1 once `L′(M, 1) ≠ 0`.
