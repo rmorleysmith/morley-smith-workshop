@@ -17,7 +17,7 @@ trivial at every place prime to the conductor, and at a bad place the obstructio
 
 The proofs follow `Kolyvagin/Main.lean`, with the Selmer condition at a place `w` outside the
 Kolyvagin primes taken from the vanishing of the local class of `D.Q` in every case. The
-restricted Heegner systems of `Main.lean` are private there and are opened with `open private`.
+restricted Heegner systems of `Main.lean` (`restrictedHeegnerSystem`, `restrictedHeegnerConj`) are reused.
 
 ## Main results
 
@@ -37,9 +37,6 @@ open WeierstrassCurve TauCeti TauCeti.ContCohomology TauCeti.ClassFieldTheory
   TauCeti.GlobalNumberFields TauCeti.Multiquadratic MonoidAlgebra IsDedekindDomain
   IsLocalRing NumberField ValuativeRel TauTrack.Kolyvagin
 open scoped AdicCompletionExtension NumberField
-
-open private restrictedHeegnerSystem restrictedHeegnerConj basePointCoeff_yK_eq_empty_derivative
-  restrictedHeegnerSystem_kappa_eq restrictedHeegnerSystem_sing from TauTrack.Kolyvagin.Main
 
 section Selmer
 

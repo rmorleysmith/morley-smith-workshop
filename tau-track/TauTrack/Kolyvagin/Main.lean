@@ -733,7 +733,7 @@ private theorem conjPoint_transfer {K : Type} [Field K] [NumberField K] [IsGaloi
 
 /-- For a fixed `s₀` of size `≤ 2`, lift `RingClassHeegnerPoints` to a genuine `HeegnerSystem`
 indexed by the subtype `{q // q ∈ s₀}`. -/
-private noncomputable def restrictedHeegnerSystem {K : Type} [Field K] [NumberField K]
+noncomputable def restrictedHeegnerSystem {K : Type} [Field K] [NumberField K]
     [IsGalois ℚ K] [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
     (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
     {σ₀ : K →ₐ[ℚ] SeparableClosure ℚ} {W : WeierstrassCurve ℚ} [W.IsElliptic]
@@ -817,7 +817,7 @@ private noncomputable def restrictedHeegnerSystem {K : Type} [Field K] [NumberFi
         exact hval herase _ _ }
 
 /-- Conjugation data `HeegnerConj` on `restrictedHeegnerSystem` for any `τ ∈ G_ℚ \ G_K`. -/
-private noncomputable def restrictedHeegnerConj {K : Type} [Field K] [NumberField K]
+noncomputable def restrictedHeegnerConj {K : Type} [Field K] [NumberField K]
     [IsGalois ℚ K] [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
     (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
     {σ₀ : K →ₐ[ℚ] SeparableClosure ℚ} {W : WeierstrassCurve ℚ} [W.IsElliptic]
@@ -869,7 +869,7 @@ private noncomputable def restrictedHeegnerConj {K : Type} [Field K] [NumberFiel
 
 /-- Two `restrictedHeegnerSystem`s at subsets `t₁`, `t₂` with the same image in
 `KolyvaginPlaceAway` produce the exact same Kolyvagin class `κ`. -/
-private theorem restrictedHeegnerSystem_kappa_eq {K : Type} [Field K] [NumberField K]
+theorem restrictedHeegnerSystem_kappa_eq {K : Type} [Field K] [NumberField K]
     [IsGalois ℚ K] [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
     (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
     {σ₀ : K →ₐ[ℚ] SeparableClosure ℚ} {W : WeierstrassCurve ℚ} [W.IsElliptic]
@@ -971,7 +971,7 @@ private theorem restrictedHeegnerSystem_kappa_eq {K : Type} [Field K] [NumberFie
 
 /-- Linearity lift of (S3) `pts.frob_cong` from `y s` to `partialDerivativePoint s q` and
 `derivativePoint (s \ q)`, matching `HeegnerSystem.locAt_not_mem_unramifiedAt`. -/
-private theorem restrictedHeegnerSystem_sing {K : Type} [Field K] [NumberField K]
+theorem restrictedHeegnerSystem_sing {K : Type} [Field K] [NumberField K]
     [IsGalois ℚ K] [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
     (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
     {σ₀ : K →ₐ[ℚ] SeparableClosure ℚ} {W : WeierstrassCurve ℚ} [W.IsElliptic]
@@ -1172,7 +1172,7 @@ private theorem restrictedHeegnerSystem_sing {K : Type} [Field K] [NumberField K
   exact Finset.sum_congr rfl fun r _ => hterm r
 
 /-- Helper: `H₀.derivativePoint ∅ = ∑ γ : Gal(K[1]/K), γ • y ∅` in `E(Kˢ)`. -/
-private theorem basePointCoeff_yK_eq_empty_derivative {K : Type} [Field K] [NumberField K]
+theorem basePointCoeff_yK_eq_empty_derivative {K : Type} [Field K] [NumberField K]
     [IsGalois ℚ K] [IsTotallyComplex K] [DecidableEq K] (hK : Module.finrank ℚ K = 2)
     (hdiscr : NumberField.discr K ≠ -4 ∧ NumberField.discr K ≠ -3)
     {σ₀ : K →ₐ[ℚ] SeparableClosure ℚ} {W : WeierstrassCurve ℚ} [W.IsElliptic]
