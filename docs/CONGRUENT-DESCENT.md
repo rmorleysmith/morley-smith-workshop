@@ -374,6 +374,9 @@ of `E_n` is `ε(n)` and its conductor is `M` for the `243` squarefree `n < 400`.
    and the counts of §5 and §8. The class-group route of §8 reads the parity of `P₈(m)` for every
    squarefree `m ≡ 1 (mod 8)` as `h(−8m) mod 8` against `Z` and `Y₈`; the computed law at the end
    of §8 suggests the general statement.
+   For the rank side, the general rule is Monsky's matrix (STRUCTURES 1.301, task T015). For
+   `n ≡ 3 (mod 8)` with three or more primes, it needs the full 2-descent: for `n = 3·19·43`, the
+   isogeny of §1 leaves `Ш(E'_n)[2] ≅ (ℤ/2)²`.
 2. **`Ш` beyond `2`.** For the four families `Ш(E_n)[2] = 0`; the finiteness of `Ш(E_n)`
    (Rubin 1987 for curves with complex multiplication, or Kolyvagin 1988, from `L(E_n, 1) ≠ 0`, recalled) and the BSD formula for its order are not
    proved in this folder.
