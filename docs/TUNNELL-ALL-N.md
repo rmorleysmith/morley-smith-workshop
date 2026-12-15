@@ -236,8 +236,8 @@ every squarefree `n < 120`.
 - Tate's algorithm, step 11, at `p = 2` for `y² = x³ − 4m²x` (minimal, additive).
 - The classical root numbers of the congruent number curves: `w(E_n) = −1` iff
   `n ≡ 5, 6, 7 (mod 8)` (squarefree `n`). Only the direction "`−1` in the classes `5, 6, 7`" is
-  proved, through the vanishing; the sign `+1` in the classes `1, 2, 3` is not stated as a
-  theorem.
+  proved, through the vanishing; the sign `+1` in the classes `1, 2, 3` was stated as a
+  theorem on 15 Dec 2026 (1.298, `exists_cuspForm_congruentCurve_functional_equation`).
 
 ## 10. Open points
 
@@ -263,12 +263,13 @@ every squarefree `n < 120`.
        `34` are congruent). Since 1.293 the descent is general: `E_n` is `y² = x(x² + ax + b)` with
        `a = 0`, `b = −n²`, so `mem_selmerGroup_twoIsogeny_iff` (`IsogenyBSD/TwoIsogenyDescent.lean`)
        turns each Selmer class into a quartic `N² = dM⁴ − (n²/d)e⁴` and its local solubility.
-       Done for Genocchi's four families, with weak BSD for three of them (1.295,
+       Done for Genocchi's four families, with weak BSD and `Ш(E_n)[2] = 0` for all four (1.295, 1.298,
        `docs/CONGRUENT-DESCENT.md`).
    - *Next theorem.* The uniform 2-descent for primes `p ≡ 3 (mod 8)`. It is finite and local, and
      it is the first family where `c(n) ≠ 0 → n` not congruent can be proved without BSD.
-2. **The sign `+1` in the classes `1, 2, 3`** (no functional-equation statement for `E_n` in those
-   classes). It is the same computation: for `n ≡ 3`, Lemma §2 with `ψ = χ_{−n}`, `c₀ = −32`. For
+2. **The sign `+1` in the classes `1, 2, 3`.** Done 15 Dec 2026 (1.298, `CongruentDescent/RootNumber.lean`): the
+   functional equation of `L(E_n, s)` at level `32n²` or `16n²` with sign `+1` exactly in the classes `1, 2, 3`, by Birch's
+   lemma applied to `f₃₂ ⊗ χ_D` and `(f₃₂ ⊗ χ₈) ⊗ χ_D`. The original note follows. It is the same computation: for `n ≡ 3`, Lemma §2 with `ψ = χ_{−n}`, `c₀ = −32`. For
    `n ≡ 1, 2`, `χ_{−4n}` and `χ_{−8m}` are not prime to `32`, and the twist `g ⊗ χ_{−n}` (`n ≡ 1`)
    or `f₃₂ ⊗ χ_{−m}` composed with `χ₈`-twists would be needed.
 3. **The twist `f₃₂ ⊗ χ_D` with `2 | D` at its exact level.** The corpus works at level `32D²`;

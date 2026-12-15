@@ -212,7 +212,7 @@ reduction at 2, and Kolyvagin with a Cartan-normaliser image in place of surject
 (`a = 0`, `b = −n²`), and on Genocchi's four families (`n = p ≡ 3`, `2p` with `p ≡ 5`, `pq` with `p ≡ q ≡ 3`, `2pq`
 with `p ≡ q ≡ 5 (mod 8)`) it gives rank 0 by local obstructions alone. With Tunnell's formula, weak BSD follows wherever `c(n) ≠ 0`. On the
 first two families a sign-orbit count gives `c(n) ≡ 4 (mod 8)`; on the other two `c(n) ≡ 8 (mod 16)` for every `n`
-tested, which still needs a proof. Done for the first three families, with F4 reduced to the parity of one count (1.295).
+tested, which still needs a proof. Done for all four families (1.295, 1.298; F4 through `h(−8pq) ≡ 4 (mod 8)`, Rédei's criterion and Gauss's three-squares theorem).
 
 ## 5. The shape of the scaled statements
 

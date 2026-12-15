@@ -1,6 +1,6 @@
 # Congruent descent: four Genocchi families
 
-Status, 15 December 2026 (STRUCTURES 1.295; second round §8–§10, branch `deep/congruent-descent-2`).
+Status, 15 December 2026 (STRUCTURES 1.295; second round §8–§10, STRUCTURES 1.298).
 Companion files, all in
 `tau-track/TauTrack/CongruentDescent/`:
 
@@ -375,7 +375,7 @@ of `E_n` is `ε(n)` and its conductor is `M` for the `243` squarefree `n < 400`.
    squarefree `m ≡ 1 (mod 8)` as `h(−8m) mod 8` against `Z` and `Y₈`; the computed law at the end
    of §8 suggests the general statement.
 2. **`Ш` beyond `2`.** For the four families `Ш(E_n)[2] = 0`; the finiteness of `Ш(E_n)`
-   (Kolyvagin 1988, from `L(E_n, 1) ≠ 0`, recalled) and the BSD formula for its order are not
+   (Rubin 1987 for curves with complex multiplication, or Kolyvagin 1988, from `L(E_n, 1) ≠ 0`, recalled) and the BSD formula for its order are not
    proved in this folder.
 
 ## References (recalled)
