@@ -9399,7 +9399,17 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - `Reg = ĥ(b₀)ĥ(b₁) − ⟨b₀, b₁⟩² > 0` in rank two. In every rank, `Reg` is a value of the exterior power of the Néron–Tate form.
   - `det Gram(Q) = [E(ℚ)/tors : ⟨Q⟩]²·Reg` for independent families of full size.
   - For 389a1, `ĥ(P₁)ĥ(P₂) − ⟨P₁, P₂⟩² = [E(ℚ) : ⟨(0,0), (−1,1)⟩]²·Reg`, with the index finite. That the index is `1` (saturation) is not proved; it needs explicit height bounds.
-  - Experiments E1 and E2 are reported in `docs/RANK-AND-GENUS.md` §6.
+- **Update (15 Dec 2026, experiment E2).** Detail is in `RANK-AND-GENUS.md` §6. Script:
+  `scripts/numerics/triple_product_rho_forced_zero.py`.
+  - The forced zero `L(ψ_ρ³ ⊗ χ₋₄, 2) = 0` sits in a triple product of weight-2 forms:
+    `L(E′ × E′ × E′, s) = L(g, s)·L(E′, s − 1)³`, exactly, where `g` is the newform of weight 4 and level 144.
+  - The degree-3 object sees the same value and the same order (1) as degree 1. What the degree changes is the
+    variety: three weight-2 curves instead of a Kuga–Sato variety.
+  - Axis 2 is qualified. Degree equals codimension on the orthogonal Shimura variety, not on the variety that carries
+    the motive.
+  - A new link: the Koszul sign puts the piece outside `Λ³H¹(E′)`. On `X₀(432)³`, the oldform multiplicity 5 of `E_ρ`
+    gives 10 copies, so a Gross–Kudla–Schoen candidate needs no CM. This is a prediction.
+  - Experiment E1 will be reported in the same section.
 
 ### 1.303 Strong BSD for the isogeny class 73a; Bézout charts from any polynomial in an eta unit; one eta lemma for every level (15 Dec 2026)
 

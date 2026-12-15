@@ -60,6 +60,12 @@ So the quantity that governs the method is `T₀` (1.297, 1.300), not `g₀`.
    - Modularity: Borcherds for `g = 1`; W. Zhang and Bruinier–Raum for higher `g` (recalled).
    - First derivatives of degree-`g` Eisenstein series give arithmetic degrees of these cycles: Kudla–Rapoport, Li–Zhang (recalled).
    - The Gross–Kudla–Schoen cycle (degree 3, codimension 2 on `X³`; Yuan–Zhang–Zhang, recalled) is an instance. It is still a first derivative, i.e. Beilinson–Bloch rank one.
+   - *Qualification (E2, 15 Dec 2026).* "Degree `g` ↔ codimension `g`" holds on the orthogonal Shimura variety: on
+     `X × X`, three special divisors meet in codimension 3 on the arithmetic model (Gross–Keating, recalled). It does
+     not hold on the variety that carries the motive. There the codimension is fixed by the motivic weight `w`, as
+     `(w + 1)/2`. The diagonal cycle on `Xⁿ` has codimension `n − 1`, and for `n` weight-2 forms `w = n`, so the two
+     agree only at `n = 3`. What the degree does fix is the number of `H¹` factors: degree 3 is the first that builds a
+     weight-3 motive such as `Ind(ψ_ρ³χ)` from weight-2 forms alone.
 3. **The order of the `s`-jet is the rank.** `r = ord_{s=1} L(E, s)`, and the leading coefficient carries
    `Reg = det` of an `r × r` Gram matrix.
    - Over function fields the `r`-th derivative has a geometric meaning: Yun–Zhang (2017) show it is the
@@ -98,4 +104,41 @@ So the quantity that governs the method is `T₀` (1.297, 1.300), not `g₀`.
   - In rank two, `Reg = ĥ(b₀)ĥ(b₁) − ⟨b₀, b₁⟩²`. In every rank, `Reg` is the exterior-power value of the Néron–Tate form.
   - `det Gram(Q) = [E(ℚ)/tors : ⟨Q⟩]²·Reg`.
   - For 389a1 the Gram determinant of `(0,0)` and `(−1,1)` is `index²·Reg`, with finite index. Saturation is not proved.
-- **E1, E2.** Running; reported here when done.
+- **E2 (done; script `scripts/numerics/triple_product_rho_forced_zero.py`, about 100 s, every identity exact).**
+  - **Objects.**
+    - `E′ : y² = x³ − 16` is the `χ₋₄` twist of `E_ρ = 27a3`, with conductor 432.
+    - `ψ_ρ³ ⊗ χ₋₄` is the newform `g = η(3z)⁸ ⊗ χ₋₄` of weight 4 and level 144. It is the only newform of `S₄(144)`
+      with these coefficients. The `χ₁₂` row gives the same `g`.
+  - **Factorisation.** `L(E′ × E′ × E′, s) = L(E_ρ × E_ρ × E′, s) = L(g, s)·L(E′, s − 1)³`.
+    - Exact prime by prime: the `8 × 8` Kronecker characteristic polynomials agree for `5 ≤ p < 3000`.
+    - Exact on Dirichlet coefficients for `n ≤ 3000`.
+    - Also `Sym³V′ = Ind(ψ³χ′) ⊕ Ind(ψχ′)(−1)` and `Sym²V_ρ ⊗ V′ = Ind(ψ³χ′) ⊕ 2·Ind(ψχ′)(−1)`, where `χ′ = χ₋₄ ∘ N`.
+  - **Signs.**
+    - `g` has sign `−1`, exactly from its Atkin–Lehner eigenvalues; its central modular symbol is `0`.
+    - `L(E′, 1) ≠ 0`: the symbol `{0, ∞}` is `−1`.
+    - So the triple vanishes to order exactly 1 (numerically), with `L′(g, 2) = 2.22243207…`.
+    - The local signs of the triple are `ε_∞ = −1`, `ε₂ = +1` and `ε₃ = +1`. The places where `ε_v = −1` form the set
+      `{∞}`, which is incoherent; the nearby global algebra is `M₂(ℚ)`, i.e. modular curves.
+    - The untwisted triple has signs `−1` at `3` and at `∞`: coherent, a definite algebra ramified at `{3, ∞}`, with
+      `L ≠ 0`.
+    - The twist changes the sign at `3`, not at `2`. `χ₋₄` is unramified at 3 with `χ₋₄(3) = −1`, and the conductor
+      exponent of the triple at 3 is 11, which is odd.
+  - **The cycle.**
+    - `S₃` acts on `H¹(X)^{⊗3}` with the Koszul sign, so a symmetric cycle lands in `Λ³H¹(X)`. For `dim V = 2`,
+      `Λ³(V ⊗ M) = Sym³V ⊗ Λ³M ⊕ (V ⊗ det V) ⊗ S₂₁M` (exact).
+    - On `X₀(432)`, `E_ρ` occurs 5 times (oldforms from `d | 16`) and `E′` once.
+    - So the `(E′, E′, E′)` part of the Gross–Kudla–Schoen cycle has no copy of `Ind(ψ³χ′)`, and the
+      `(E_ρ, E_ρ, E′)` part has `dim Λ²M_ρ = 10` copies.
+    - On `E′³` the count is `0`, consistent with Gross–Schoen.
+    - The candidate is the image of `Δ_GKS` under `φ_ρ ∘ B_{d₁} × φ_ρ ∘ B_{d₂} × φ′` with `d₁ ≠ d₂`. It needs an
+      oldform multiplicity of at least 2, not CM endomorphisms. This is a prediction.
+  - **Reviewer's checks (PARI).** The rerun printed `ALL E2 CHECKS PASSED`. Independently: the conductor and the
+    signs of `E′`, the isomorphism of 27a3 with `y² = x³ + 16`, the twist match among the 7 newforms of `S₄(144)`,
+    sign `−1`, `L(g, 2) = 0` and `L′(g, 2)`.
+  - **Verdict on §4.**
+    - Axes 1 and 3: nothing new. The value is `L(g, 2)·L(E′, 1)³ = 0`, which degree 1 already sees, and the order is 1.
+    - Axis 2: degree 3 is the first Siegel degree that builds `Ind(ψ³χ′)` from weight-2 forms alone, without a
+      Kuga–Sato variety. This qualifies item 2 of §4.
+    - Garrett's integral at level one cannot reach a central value, since every balanced triple of level one has
+      sign `−1` (`GARRETT-PULLBACK-NOTE`). E2 needs level 432 and an incoherent section.
+- **E1.** Running; reported here when done.
