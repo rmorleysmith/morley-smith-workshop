@@ -11249,6 +11249,7 @@ Done in Lean: 1–5 (1.293). Open: 2-descent without rational 2-torsion as a gen
 3. Tunnell's formula (1.285) gives `L(E_n, 1) = c(n)²ϖ/(κ√n)`, and `c(n)` is a difference of counts of
    representations by ternary forms. The sign changes `(x, y, z) ↦ (±x, ±y, ±z)` have orbits of size 8 off the
    coordinate planes. The solutions on the planes are counted exactly: `x² + 2y² = p` has one positive solution
-   (Thue, Euler), and for `pq` the composition of `p = a² + 2b²` and `q = c² + 2d²` gives two. So
-   `c(n) ≢ 0 (mod 4 or 8)`, and `L(E_n, 1) ≠ 0`.
+   (Thue, Euler), and for `pq` the positive solutions are the two compositions of `p = a² + 2b²` and `q = c² + 2d²`.
+   In the corpus's normalisation this gives `c(n) ≡ 2 (mod 4)` in F1 and F2 and `c(n) ≡ 4 (mod 8)` in F3, so
+   `L(E_n, 1) ≠ 0`.
 4. Rank 0 and a nonzero central value: the analytic order and the rank are both 0, so weak BSD holds.

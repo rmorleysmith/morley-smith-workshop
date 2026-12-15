@@ -263,6 +263,8 @@ every squarefree `n < 120`.
        `34` are congruent). Since 1.293 the descent is general: `E_n` is `y² = x(x² + ax + b)` with
        `a = 0`, `b = −n²`, so `mem_selmerGroup_twoIsogeny_iff` (`IsogenyBSD/TwoIsogenyDescent.lean`)
        turns each Selmer class into a quartic `N² = dM⁴ − (n²/d)e⁴` and its local solubility.
+       Done for Genocchi's four families, with weak BSD for three of them (1.295,
+       `docs/CONGRUENT-DESCENT.md`).
    - *Next theorem.* The uniform 2-descent for primes `p ≡ 3 (mod 8)`. It is finite and local, and
      it is the first family where `c(n) ≠ 0 → n` not congruent can be proved without BSD.
 2. **The sign `+1` in the classes `1, 2, 3`** (no functional-equation statement for `E_n` in those
