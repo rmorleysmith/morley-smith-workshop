@@ -60,11 +60,11 @@ theorem qnrd_tau_R3 (y : Fin 3 → ℤ) : qnrd (tauOf basisR3 y) = tf SC (y 0) (
 
 theorem UL_A (p : Fin 6 → ℤ) : UL basisR1 (ratVec p) = tauOf basisR1 (fstHalf (iotaA *ᵥ p)) := by
   ext <;> simp [UL, uL, ratVec, tauOf, grossBasis, fstHalf, basisR1, iotaA, pI, pJ,
-    Matrix.mulVec, dotProduct, Fin.sum_univ_six, Fin.sum_univ_three] <;> ring_nf <;> simp
+    Matrix.mulVec, dotProduct, Fin.sum_univ_six, Fin.sum_univ_three] <;> first | ring1 | (ring_nf; simp)
 
 theorem UR_A (p : Fin 6 → ℤ) : UR basisR1 (ratVec p) = tauOf basisR1 (sndHalf (iotaA *ᵥ p)) := by
   ext <;> simp [UR, uR, ratVec, tauOf, grossBasis, sndHalf, basisR1, iotaA, pI, pJ,
-    Matrix.mulVec, dotProduct, Fin.sum_univ_six, Fin.sum_univ_three] <;> ring_nf <;> simp
+    Matrix.mulVec, dotProduct, Fin.sum_univ_six, Fin.sum_univ_three] <;> first | ring1 | (ring_nf; simp)
 
 theorem UL_B (p : Fin 6 → ℤ) :
     UL basisI12_37 (ratVec p) = (2 : ℚ) • tauOf basisR1 (fstHalf (iotaB *ᵥ p)) := by
