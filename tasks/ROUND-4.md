@@ -48,3 +48,10 @@ branch; it is not required to.
 - Every `lake build` runs under the memory cap (`BRIEF.md`). Keep each `decide +kernel` light, and split large
   checks into blocks.
 - One pull request against `deep/2026-12-14-part2`, with the report in the task file.
+
+## Next: T011
+
+`open/T011-heegner-beyond-genus-one-37b1.md` follows T010. It asks for the Heegner construction for a modular
+parametrisation whose coordinates have poles in the upper half-plane, and through it strong BSD for 37b1 with no
+hypotheses (STRUCTURES 1.292 has everything else). Start it once T010 is merged, so that its odd-degree descent is
+available for `Ш(37b1)[3]`.

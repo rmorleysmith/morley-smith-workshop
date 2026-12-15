@@ -107,10 +107,12 @@ zero (Serre). Routes:
   `X₀(37)` modulo `ℓ`;
 - (b) a Kolyvagin argument that excludes a set of primes of density zero, which changes `Kolyvagin/Main.lean` and
   needs Chebotarev with density;
-- (c) Kolyvagin primes at which `j₀` is ordinary, by an extra Chebotarev condition on an auxiliary torsion field
-  `ℚ(E₀[q])` of a curve `E₀` with `j(E₀) = j₀`. A Frobenius with trace `≢ 0 (mod q)` forces `a_ℓ(E₀) ≠ 0`, so `E₀`
-  is ordinary at `ℓ ≥ 5`. Complex conjugation itself has trace 0 on `E₀[q]`, so this needs `ℚ(E₀[q])` disjoint
-  enough from `K(E[p])` that the Kolyvagin class lifts to an element with nonzero trace.
+- (c) Kolyvagin primes with an extra Chebotarev condition: `Φ₂(j₀, Y)` irreducible modulo `ℓ` (density 1/3).
+  Then `j(c) ≢ j₀` modulo every `w | ℓ`, without supersingular reduction: for `𝔭 | 2` in `K = ℚ(√−7)`,
+  `j(𝔭 ⋆ c) ∈ K[f]` is a root of `Φ₂(j(c), Y)`, the residue field at `w` is `𝔽_{ℓ²}`, and an irreducible cubic over
+  `𝔽_ℓ` has no root there. The splitting field of `Φ₂(j₀, Y)` is `ℚ(E₀[2])` for `j(E₀) = j₀`, an `S₃` field over
+  `ℚ(√−5)`, so it is disjoint from the Kolyvagin field. Checked in PARI (`scripts/heegner_37b1_phi2_check.py`).
+  This is the route T011 recommends (`tasks/open/T011-heegner-beyond-genus-one-37b1.md`, written 15 Dec 2026).
 
 **S2. `L(E, 1)/Ω` at every prime level with Fricke sign `−1`.** Done 15 Dec 2026 (1.290), for the new structure
 `PeriodBridge N W`, with `k` fixed by two-sided bounds (`k = 2` in the `ω` form at 37b1). 1.286's proof uses the bridge at the Fricke fixed
