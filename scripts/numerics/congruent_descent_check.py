@@ -13,7 +13,8 @@ side) and {1} (second side) by one of four criteria:
 This script re-derives, for sample primes in each family, the hypotheses of the criterion the Lean proof uses for
 each d (exactly the case split of RankFamilies.lean and RankFamiliesPQ.lean), cross-checks local insolubility by
 brute force for small primes, checks the torsion classes are locally soluble, and checks Tunnell's coefficient
-modulo 4 (F1, F2: Lean) and modulo 8 (F3, F4: computed only). With cypari2 it also asserts the exact outputs of
+modulo 4 (F1, F2: Lean) and modulo 8 (F3: Lean; F4: Lean modulo the parity of P8, which is
+computed here), together with the counting identities those proofs use. With cypari2 it also asserts the exact outputs of
 PARI's 2-descent (ellrank upper bound 0) and root number +1.
 
 Integers only; no floating-point value is asserted.
@@ -258,6 +259,50 @@ def sign_count_identity(n, k, c):
     return count3(n, k, c) == 4 * r0 + 8 * r1
 
 
+def pos_reps2(n, k):
+    """#{x, y > 0 : x^2 + k y^2 = n}."""
+    return len(positive_reps(n, k))
+
+
+def pos_reps3(n, k, c):
+    """#{x, y, z > 0 : x^2 + k y^2 + c z^2 = n}."""
+    return sum(1 for z in range(1, isqrt(n // c) + 1) for _ in positive_reps(n - c * z * z, k)) if n > c else 0
+
+
+def count_identity_y0(n, k, c):
+    """#{x^2 + k y^2 + c z^2 = n} = 4Z + 4Y + 8P when x != 0 always and n is not a square (TunnellPQ.lean)."""
+    return count3(n, k, c) == 4 * pos_reps2(n, k) + 4 * pos_reps2(n, c) + 8 * pos_reps3(n, k, c)
+
+
+def check_F3_counts(p, q):
+    """c(pq) = 4 Y32 + 8 P32 - 4 P8, Y8 = Z, Y32 = 1, P8 even (involution (x, y, z) -> (x, 2z, y/2))."""
+    m = p * q
+    for c in (8, 32):
+        assert count_identity_y0(m, 2, c)
+    assert pos_reps2(m, 8) == pos_reps2(m, 2)
+    assert pos_reps2(m, 32) == 1
+    S = {(x, y, z) for z in range(1, isqrt(m // 8) + 1) for (x, y) in positive_reps(m - 8 * z * z, 2)}
+    for (x, y, z) in S:
+        assert y % 2 == 0 and (x, 2 * z, y // 2) in S and (x, 2 * z, y // 2) != (x, y, z)
+    assert len(S) % 2 == 0
+    c = tunnell_c(m)
+    assert c == 4 * pos_reps2(m, 32) + 8 * pos_reps3(m, 2, 32) - 4 * pos_reps3(m, 2, 8)
+
+
+def check_F4_counts(p, q):
+    """c(2pq) = 2Z - 2Y8 + 4Y32 + 8P32 - 4P8 with Z = 2, Y8 = Y32 = 0; P8 even (computed, not in Lean)."""
+    m = p * q
+    for c in (8, 32):
+        assert count_identity_y0(m, 4, c)
+    assert pos_reps2(m, 4) == 2 and pos_reps2(m, 8) == 0 and pos_reps2(m, 32) == 0
+    P8 = pos_reps3(m, 4, 8)
+    c = tunnell_c(2 * m)
+    assert c == 4 + 8 * pos_reps3(m, 4, 32) - 4 * P8
+    assert (c - 4 - 4 * P8) % 8 == 0  # tunnellCoeff_two_mul_mod_eight_of_primes_five_mod_eight
+    assert P8 % 2 == 0  # the open parity
+    return P8
+
+
 def main():
     P = primes_upto(400)
     F1 = [p for p in P if p % 8 == 3]
@@ -286,6 +331,14 @@ def main():
     for p, q in F4:
         count += check_family("F4", p, q, brute=p * q < 70)
         assert tunnell_c(2 * p * q) % 8 == 4, (p, q)
+    # the counting arguments, on a wider range of pairs
+    F3w = [(p, q) for p, q in combinations([p for p in F1 if p < 200], 2)]
+    F4w = [(p, q) for p, q in combinations([p for p in F2 if p < 200], 2)]
+    for p, q in F3w:
+        check_F3_counts(p, q)
+    P8s = [check_F4_counts(p, q) for p, q in F4w]
+    print(f"F3 counts (Y32 = 1, P8 even by the involution) on {len(F3w)} pairs;"
+          f" F4 counts (Z = 2, Y = 0, P8 even) on {len(F4w)} pairs, P8 up to {max(P8s)}")
     # both values of (p/q) occur in the F4 sample
     assert {is_sq_mod(q, p) for p, q in F4} == {True, False}
 
