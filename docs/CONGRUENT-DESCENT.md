@@ -1,6 +1,6 @@
 # Congruent descent: four Genocchi families
 
-Status, 15 December 2026 (branch `deep/congruent-descent`). Companion files, all in
+Status, 15 December 2026 (STRUCTURES 1.295). Companion files, all in
 `tau-track/TauTrack/CongruentDescent/`:
 
 - `KernelDescent.lean`: descent through any degree-2 isogeny out of `E_{a,b} : y² = x(x² + ax + b)`
@@ -213,6 +213,10 @@ with the parity of `P₈` as hypothesis
    recalled). A route inside the corpus
    is the order `U` of `TunnellClassesOrders.lean`, where `2c(m) = #emb₀ − #emb₂` counts
    embeddings, and an involution on embeddings would replace the missing one on `P₈`.
+   A second route: since `Y₈ = 0`, `x` is odd and `x² + (2y)² = pq − 8z²`, so
+   `P₈ = ½ Σ_{z ≥ 1} r′(pq − 8z²)` with `r′(m) = Σ_{d ∣ m} χ₋₄(d)`, the number of ideals of norm `m` in `ℤ[i]`.
+   The parity of `P₈` is then a statement about `Σ_z r′(pq − 8z²)` modulo 4. Computed again by the
+   reviewer: `P₈` is even, and the formula holds, for all 253 pairs `p < q < 450`.
 2. **`Ш(E_n)[φ]` and `Ш(E_n)[φ̂]`.** The sets `S₁ = {±1, ±n}`, `S₂ = {1}` of §4 are exactly the
    images of the `2`-torsion, so the two Selmer groups equal those images and
    `Ш[φ] = Ш[φ̂] = 0` in all four families (by hand, not in Lean).

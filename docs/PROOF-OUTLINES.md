@@ -11237,3 +11237,18 @@ Done in Lean: 1–5 (1.293). Open: 2-descent without rational 2-torsion as a gen
 5. On the analytic side, `aₙ(M) = χ₋₈(n)aₙ(E)` from the traces at odd primes, so `L(M, s) = L(f ⊗ χ₋₈, s)`. Birch's
    twisting lemma at level `N` (1.285) gives the Fricke sign of `f ⊗ χ₋₈` as `−1` when `χ₋₈(−N) = −1`, which holds at
    17 and 19. Hence `L(M, 1) = 0`, and the analytic order is 1 once `L′(M, 1) ≠ 0`.
+
+### Genocchi's families and weak BSD for `E_n` (1.295)
+
+1. `E_n : y² = x³ − n²x` is `y² = x(x² + ax + b)` with `a = 0`, `b = −n²`. The 2-isogeny to `y² = x³ + 4n²x` and its
+   dual give `2^{rank}·#E(ℚ)[2] ≤ #S₁·#S₂`, where `S₁`, `S₂` are the squarefree `d` whose quartics
+   `N² = dM⁴ − (n²/d)e⁴` and `N² = dM⁴ + (4n²/d)e⁴` are soluble at every place.
+2. Four local criteria (a unit or ramified obstruction at an odd prime of `n`, an obstruction modulo 16 at 2, and the
+   real place) leave exactly the torsion images: `S₁ = {±1, ±n}`, `S₂ = {1}`. With `#E(ℚ)[2] = 4`, the rank is 0, so
+   `n` is not congruent.
+3. Tunnell's formula (1.285) gives `L(E_n, 1) = c(n)²ϖ/(κ√n)`, and `c(n)` is a difference of counts of
+   representations by ternary forms. The sign changes `(x, y, z) ↦ (±x, ±y, ±z)` have orbits of size 8 off the
+   coordinate planes. The solutions on the planes are counted exactly: `x² + 2y² = p` has one positive solution
+   (Thue, Euler), and for `pq` the composition of `p = a² + 2b²` and `q = c² + 2d²` gives two. So
+   `c(n) ≢ 0 (mod 4 or 8)`, and `L(E_n, 1) ≠ 0`.
+4. Rank 0 and a nonzero central value: the analytic order and the rank are both 0, so weak BSD holds.
