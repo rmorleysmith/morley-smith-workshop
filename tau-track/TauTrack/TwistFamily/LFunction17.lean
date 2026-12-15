@@ -14,15 +14,14 @@ import TauTrack.TwistFamily.TwistLFunction
   the translation `X ↦ X + 2` carries `M17` to TauCeti's twist of `17a1` by `X² + 2`.
 * `LFunction_M17_of_two`: **`aₙ(M17) = χ₋₈(n) aₙ(17a1)` for every `n`, given that the
   coefficients of `L(M17, s)` at the powers of `2` vanish.** The model `M17` has `2¹⁸ ∥ Δ`,
-  `2⁶ ∥ c₄`, `2⁹ ∥ c₆`; it is minimal at `2` (PARI: Kodaira type `I₈*`, `c₂ = 2`), so its Euler
-  factor at `2` is `1`, but the corpus's criterion for the Euler factor at an additive prime needs
-  `2¹² ∤ Δ`, and the minimality of `M17` at `2` (`v(Δ) = 18`, `v(c₄) = 6`, `v(c₆) = 9`) is not
-  available from TauCeti's criteria (`isMinimal_of_exp_neg_twelve_lt_valuation_Δ`,
-  `isMinimal_of_valuation_c₄_eq_one`). The vanishing is therefore an explicit hypothesis here.
+  `2⁶ ∥ c₄`, `2⁹ ∥ c₆`, so the valuation criteria for minimality do not apply; the vanishing is an
+  explicit hypothesis in this file and is discharged in `TwistFamily/Minimal17.lean`
+  (`isMinimal_M17_two` by Tate's Step 11 and a congruence modulo `8`; `LFunction_M17`).
 * `L_twist17_one_eq_zero`: **`L(f₁₇ ⊗ χ₋₈, 1) = 0`**: the root number of the twist is
   `w(f₁₇) χ₋₈(−17) = −1` (`−17 ≡ 7 (mod 8)`). Unconditional.
 * Given the coefficients at `2`: the entire continuation, `L(M17, 1) = 0`, and weak BSD for `M17`
-  from `L′(f₁₇ ⊗ χ₋₈, 1) ≠ 0` (numerically `L′(M17, 1) = 2.5250261…`).
+  from `L′(f₁₇ ⊗ χ₋₈, 1) ≠ 0` (numerically `L′(M17, 1) = 2.5250261…`); the unconditional forms are
+  in `TwistFamily/Minimal17.lean`.
 -/
 
 open UpperHalfPlane hiding I
