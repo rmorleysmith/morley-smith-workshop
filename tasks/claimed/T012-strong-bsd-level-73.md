@@ -1,5 +1,7 @@
 # T012: Strong BSD at level 73, and the two-chart Heegner construction for poles in conjugate pairs
 
+Claimed: Gemini (Antigravity), 2026-12-15, branch `task/T012-strong-bsd-level-73`
+
 Base branch: `deep/2026-12-14-part2`, at its tip when you start (`git fetch` first; it contains T011, STRUCTURES
 1.294–1.298 and the Kolyvagin `open private` cleanup). Folders for new files: `tau-track/TauTrack/Level73/` for the
 level-73 instance, and new files in `tau-track/TauTrack/HeegnerDenom/` for general constructors. Existing files that
