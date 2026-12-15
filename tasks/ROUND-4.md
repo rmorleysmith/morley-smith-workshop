@@ -27,6 +27,16 @@ prime degree: a transfer theorem in rank 0, a 2-isogeny descent, and an odd-degr
 `open/T010-isogeny-classes-17-19.md`. Wherever an edge-specific argument could be a general one at modest cost,
 make it general, and say in the report what each general theorem needs as input.
 
+## Alongside this round
+
+`docs/SCALING-UP.md` describes the general theorems that would carry strong BSD to further prime levels. Two of them
+are being built on the maintainers' side at the same time, on branches `deep/s4-h3-tamagawa` and
+`deep/s2-period-bridge`:
+- S4, Kolyvagin's local condition at bad places through the Tamagawa number;
+- S2, `L(E, 1)/Ω` from any modular parametrisation with Fricke sign `−1`.
+
+To avoid overlap, T010 does not touch these. Its folder is `tau-track/TauTrack/IsogenyBSD/`.
+
 ## Notes
 
 - Named inputs must not contain the conclusion and must be true. Prefer discharging them; if one remains, give it a
