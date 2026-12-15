@@ -9722,7 +9722,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     - the pairwise inequivalence of the classes, which is proved only in Brandt's form `B(1) = 1`.
   - **Uniformity in `p`.** The generic modules already work at any prime. What remains tied to 389 is the generator's
     names and the newform object.
-  - **A full `BrandtSystem (Fin 33) ℕ` at 389** (in progress, 15 Dec 2026). The agent recorded this as needing
+  - **A full `BrandtSystem (Fin 33) ℕ` at 389:** done (1.310). It was in progress on 15 Dec 2026. The agent recorded this as needing
     Eisenstein and Hecke-algebra input. Review found each field reachable with tools already in hand:
     - **Row sums:** each row's theta series equals the Eisenstein series of `Γ₀(389)` (TauCeti's `E₂(z) − pE₂(pz)` at
       prime level), by Sturm, as `eis37_eq` does at 37.
@@ -9733,3 +9733,62 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
     Checked in PARI: the characteristic polynomial of `B(2)` is squarefree, with factors of degrees 1, 1, 2, 3, 6
     and 20; `e₃` is cyclic; 6 divides `r_{i,32}(2m)`; and `[B(2), B(m)] = 0` for `m ≤ 200`.
+
+### 1.310 Brandt systems from theta series at any prime level: 389 and 61 (15 Dec 2026)
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; no hypotheses). An agent did the work, and it was
+  reviewed. There are nine new modules in `TernarySplit/`: `BrandtCyclic`, `BrandtTheta`, `BrandtQuatUnits`,
+  `BrandtTables`, `Brandt389System*` and `Brandt61System`. The generators are
+  `scripts/numerics/ternary_split/gen_brandt_system.py N` and `gen_brandt_parity.py N`, and both regenerate their
+  modules byte for byte. A clean rebuild under a 12 GB cap exits 0 in under 3 minutes, with no warnings after review fixes, and peaks at 6.1 GB.
+- **Statement.**
+  - **`ThetaBrandtData.toBrandtSystem`** (any prime `N`). The inputs are:
+    - lattices `L_ij` of level `N` and weights `w_j`;
+    - `r_ij = r_ji` and `2w_j ∣ r_ij(2m)`;
+    - three finite checks to Sturm's bound: every row of `Θ = (θ_{L_ij}/2w_j)` against `−(1/24)(E₂(z) − NE₂(Nz))`
+      (TauCeti's `correctedE2`); the symmetry of `B(m₀)·R(m)`, which is `[B(m₀), B(m)] = 0`; and a cyclic vector of
+      `B(m₀)`.
+
+    From these it builds a `CauchyDirichlet.BrandtSystem ι ℕ` for **every** `m`, with degree `σ₁⁽ᴺ⁾(m)`. It also
+    proves that every `B(m)` is a polynomial in `B(m₀)`, and that `Σ 1/w_i = (N − 1)/12` (the constant term of one
+    row).
+  - **`commute_of_commute_of_cyclic`** (`BrandtCyclic`, any field). If `v` is a cyclic vector of `A`, any two
+    matrices that commute with `A` commute with each other. It uses TauCeti's `exists_eq_sum_smul_of_commute`.
+  - **`QuatGlue.card_units_dvd_rep`** (`BrandtQuatUnits`). The unit group of the right order acts freely on each
+    shell, so its order divides `r(2m)` for `m ≠ 0`.
+  - **Level 389: `brandtTheta389 : BrandtSystem (Fin 33) ℕ`.**
+    - `brandtTheta389_B`: its matrices are `brandt389 m` (1.309) for `m ≠ 0`.
+    - `brandtTheta389_deg`: the degree is `σ₁⁽³⁸⁹⁾(m)`.
+    - `brandtTheta389_mass`: `Σ 1/w_i = 97/3`.
+    - `brandtTheta389_mem_span`: every `B(m)` is a polynomial in `B(2)`.
+    - Integer entries come from the six units of `O₃₂`. The cyclic vector is `e₃`, with its certificate taken mod 11.
+  - **Level 61: `brandtTheta61 : BrandtSystem (Fin 5) ℕ`.** It is built from the corpus Gram matrices of
+    `PrimeLevelDuality/Level61`. Since `61 ≡ 1 (mod 12)`, every `w_j = 1`, and integrality is the parity of the
+    shells. The cyclic vector is `e₁`, taken mod 3.
+- **What it shows.**
+  - Commutation for every `m` needs no Hecke algebra. Sturm's bound gives `[B(2), B(m)] = 0` for every `m` from a
+    finite check, and a cyclic vector makes the commutant of `B(2)` commutative.
+  - Row sums need only the Eisenstein series of prime level.
+  - So a Brandt system at a new prime level is data: theta tables, a cyclic vector and the units.
+  - The corpus now has Brandt systems at 11, 32, 37, 61 and 389.
+- **Reviewer's checks.**
+  - PARI, independent of the agent's code: at 389, the characteristic polynomial of `B(2)` is squarefree, `e₃` is
+    cyclic, `6 ∣ r_{i,32}(2m)`, and `[B(2), B(m)] = 0` for `m ≤ 200`. At 61, the matrix `brandtTheta61_B_two` has
+    characteristic polynomial `(x − 3)·charpoly(T₂ | S₂(61))`, the same as `B(2)` from `qalg.py`'s orders.
+  - The generators' five output modules regenerate byte for byte.
+  - Review fixes (`d35649b`):
+    - six lint warnings cleared;
+    - the docstrings now call `Σ 1/w_i = (N − 1)/12` the mass of the listed classes, not Eichler's mass formula. It is
+      the value of that formula, and the completeness of the list is not proved.
+- **Classical links (recalled).** Brandt (1943); Eichler (1955); Pizer (1980); Gross (1987, §1–§2); Sturm (1987).
+- **Open.**
+  - **A new level with some `w_j > 1`** (for example 43 or 53) needs the quaternion modules of 1.309 at that level.
+    `gen_quat389.py` is fixed to 389, though `qalg.py` handles every `p ≡ 3 (mod 4)` and `p ≡ 5 (mod 8)`.
+    Generalising it is the next step.
+  - **At 61**, the claim that the corpus matrices are the Gram matrices of `I_i⁻¹I_j` rests on a script. The Brandt
+    system does not depend on it.
+  - **The Hecke relations** `B(m)B(n) = Σ_{d ∣ (m, n), N ∤ d} d·B(mn/d²)` are not a field of `BrandtSystem`.
+    - For each fixed `m` the relation is the modular-form identity `B(m)·Θ = T_m Θ`, with TauCeti's Hecke operators.
+      It therefore follows from a finite check to Sturm's bound.
+    - For all `m` at once it is Eichler's commutation relation, which is not proved.
+  - **The completeness of the class list** (Eichler's mass formula proper).
