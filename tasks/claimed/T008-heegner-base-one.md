@@ -96,8 +96,88 @@ for 19a1 and 17a1, and proves (h5).
 
 ## Report
 
-Field choice (from step 0, `scripts/numerics/heegner_base_19_17.py`): **`K = ℚ(√−2)` (`D = −8`, `Kneg2`)** for both curves:
-- **19a1**: `τ₁ = (−6 + √−2)/19`, `y_K = (−1 − √−2, −3 − 2√−2)`, `y_K + σ(y_K) = (5, −10) = T₁₉`; minus part maps to `P_m = (17/4, 19/8) = 2 · (9, 19)` on `M19 : Y² = X³ − 2X² − 36X + 118` (odd-prime index `1`, height sieve bound `|X| ≤ 138`).
-- **17a1**: `τ₁ = (−7 + √−2)/17`, `y_K = (−√−2, −1 − 2√−2)`, `y_K + σ(y_K) = (7, −21) = T₁₇`; minus part maps to `P_m = (−3, 85)` on `M17 : Y² = X³ − 44X + 7120` (index `1` modulo 2-torsion `(−20, 0)`, height sieve bound `|X| ≤ 5184`).
+All main targets of T008 (steps 0–4) are proved unconditionally in `tau-track/TauTrack/HeegnerBridge/BaseOne/` and `tau-track/TauTrack/HeegnerBridge/Instances/` with zero `sorry`, zero `axiom`, zero `native_decide`, and zero modifications to existing Lean files (`ModularBridge`, `FrickeRelation`, and `RingClassHeegnerPoints` are unchanged).
 
-(Full report to be completed upon finishing the Lean proof.)
+### Field choice and stages completed
+
+0. **Step 0 (`scripts/numerics/heegner_base_19_17.py`, committed at `37dbe59`)**:
+   - Chosen class-number-one Heegner field: **`K = Kneg2 = ℚ(√−2)` (`D = −8`)** for both curves (no fallback fields needed).
+   - **19a1**: `τ₁ = (−6 + √−2)/19 = (−12 + √−8)/38`, `y_K = (−1 − √−2, −3 − 2√−2)`, `y_K + σ(y_K) = (5, −10) = T₁₉`, minus part mapping to `P_m = (17/4, 19/8) = 2 · (9, 19)` on `M19 : Y² = X³ − 2X² − 36X + 118` (odd-prime index `1`, all integral points with `|X| ≤ 150` are `(1, 9) = 3G` and `(9, 19) = G`).
+   - **17a1**: `τ₁ = (−7 + √−2)/17 = (−14 + √−8)/34`, `y_K = (−√−2, −1 − 2√−2)`, `y_K + σ(y_K) = (7, −21) = T₁₇`, minus part mapping to `P_m = (−3, 85)` on `M17 : Y² = X³ − 44X + 7120` (index `1` modulo 2-torsion `(−20, 0)`, all integral points with `|X| ≤ 5300` are `(−20, 0)`, `(−3, 85)`, and `(48, 340) = −P_m + (−20, 0)`).
+   - Exact assertions verify the cleared modular identities (`u₁₉`, `u₁₇`, and `E₄(z)/E₄(Nz)` through Sturm bounds `33, 40` for `19a1` and `33, 39` for `17a1`), exact Bézout GCD root uniqueness over `ℚ(√−2)`, and all twist/integral-point data. High-precision `mpmath` evaluations agree to `> 30` digits (printed, not asserted).
+
+1. **Step 1 — General class-number-one Heegner bridge (`HeegnerBridge/BaseOne/`)**:
+   - `HeckeOrbitOne.lean`: defines `HeegnerBaseOne B F K hK` for any prime `N`, any `B : ModularBridge N W`, `F : B.FrickeRelation ε`, and class-number-one imaginary quadratic `K` in which `N` splits. Defines `baseOneSmallPrimes N K` (`p_v² |D| ≤ 4N²`, finite) and proves automatic non-degeneracy `cls_ne_cls'_of_nonempty` via `NonDegenerate.cls_ne_cls'_of_lt`. Proves the level-free conductor-1 Hecke-orbit theorem `hecke_orbit_isHeegnerPoint_one` via the coprime-ideal identity `(H.𝔫' ∩ O_q) * (q * I) = (H.𝔫' ∩ O_q) ⊓ (q * I)` and TauCeti's `isProperFractionalIdeal_iff_isUnit_of_finrank_eq_two` + `jPicOfEmbedding_mkPic_eq`, yielding `sum_hecke_one_eq_sum_heegnerTau` and `exists_primitiveRep_isHeegnerPoint_one_base`.
+   - `FrobCongOne.lean`: proves level-free Frobenius congruence `(S3)` without `hnd1` at both nonempty `s.erase q` (`frob_cong_nonempty_of_away`) and degenerate singleton `s = {q}` (`frob_cong_singleton_of_away`, lifting `kroneckerQuot` values via monic equations over `(AwayInt M)[j(τ₁)]` into `SeparableClosure K` and reducing in `AlgebraicClosure Kw` without requiring `D(j(τ₁)) ≠ 0`).
+   - `SystemOne.lean`: defines `baseSystemPoint` branching on `s.Nonempty`, verifies `(S1)–(S5)`, and exports both `ringClassHeegnerPointsOfBaseAway` (explicit denominator `M`) and `ringClassHeegnerPointsOfBase` (automatic denominator `bridgeDenomInt B`).
+
+2. **Steps 2 & 3 — CM evaluations and Heegner systems (`HeegnerBridge/Instances/`)**:
+   - `SplitNeg2.lean`: `hdiscr_Kneg2`, `hCl_Kneg2`, `ιKneg2`, `galConjKneg2`, integral basis `𝓞 Kneg2 = ℤ[ω]`, `E₄_tau0Neg2_ne_zero`, `E₆_tau0Neg2_ne_zero`, and splitting/lattice proofs `H19Neg2`, `H17Neg2`, `hlat_top_{19,17}`, `hlat_bot_{19,17}`.
+   - `BaseOneModularCert.lean`: reusable level-`N` Eisenstein forms (`e4Form`, `e4NForm`, `e6Form`, `e6NForm`), two-factor eta products (`etaTwoForm`), and Kronecker-certificate Sturm helpers (`modularForm_eq_of_cert`).
+   - `HeegnerBase19.lean`: Kronecker-certified Sturm identities on `Γ₀(19)` (weight 8 nonvanishing of `φ₁₉`, weight 20 `u₁₉ = 10 − 4x − y`, weight 24 `E₄(z)/E₄(19z)`), `SL₂(ℤ)` evaluation at `γ₁₉ = (−1, 0; 3, −1)`, Bézout elimination isolating `yK19 = (−1 − ω, −3 − 2ω)`, producing `heegnerBaseOne19` and `ringClassHeegnerPoints19Base`.
+   - `HeegnerBase17.lean`: Kronecker-certified Sturm identities on `Γ₀(17)` (weight 10 nonvanishing of `φ₁₇`, weight 22 `u₁₇ = x² + 22x + 8y − 35`, weight 26 linear-in-`(x, y)` `E₄(z)/E₄(17z)` relation), `SL₂(ℤ)` evaluation at `γ₁₇ = (−1, 1; 2, −3)`, Bézout elimination isolating `yK17 = (−ω, −1 − 2ω)`, producing `heegnerBaseOne17` and `ringClassHeegnerPoints17Base`.
+
+3. **Step 4 — `(h5)` saturation (`BaseOne/QuadTwist.lean`, `Instances/Saturation19.lean`, `Instances/Saturation17.lean`)**:
+   - `QuadTwist.lean`: general `quadTwist (W : WeierstrassCurve ℤ) (D : ℤ)` for arbitrary `W` (including `W.a₁ ≠ 0`), anti-equivariant `quadTwistEquiv`, torsion-free-independent `ne_nsmul_of_twistEquiv_sub`, and odd-`n` generator reduction `ne_nsmul_two_nsmul_of_odd`.
+   - `Saturation19.lean`: `M19 = ⟨0, −2, 0, −36, 118⟩`, `G19 = (9, 19)`, `2 • G19 = Pm19`, torsion-free via `#M19(𝔽₅) = 9`, `#M19(𝔽₇) = 7`, `DupBounds M19 109744 15 3257` giving height bound `|X| ≤ 140`, sieve leaving `[1, 9]` (`(1, 9) = 3 • G19`), proving `yK19_not_mem_nsmul` for every odd prime `p` (including `p = 3`).
+   - `Saturation17.lean`: `M17 = ⟨0, 0, 0, −44, 7120⟩`, `Pm17 = (−3, 85)`, `T2_M17 = (−20, 0)`, `#M17_tors ∣ 4` via `#M17(𝔽₃) = 4` + `4 • Pm17 ≠ 0` giving `¬ IsOfFinAddOrder Pm17`, `DupBounds M17 5473632256 10 58985` giving height bound `|X| ≤ 5020`, single-block sieve leaving `[−20, −3, 48]`, proving `yK17_not_mem_nsmul` (every odd prime `p`), `yK17_not_mem_two_nsmul` (mod 3), and `yK17_not_mem_prime_nsmul` (every prime `p`).
+
+4. **Step 5 (stretch — level 11 via `HeegnerBaseOne`)**: not implemented here, as `heegnerPoints_11a1_Kneg7` already exists and priority is the joint `StrongBSDCurves` assembly for `11a1`, `17a1`, and `19a1`. Constructing `heegnerBaseOne11` would take `bridge11` (`ModularBridge 11`), `fricke11`, and the existing `Level11.lean` / `Level11Neg8.lean` CM evaluation, then pass directly into `ringClassHeegnerPointsOfBaseAway`.
+
+### Headline Lean statements
+
+```lean
+-- TauTrack.HeegnerBridge.BaseOne (HeckeOrbitOne.lean, SystemOne.lean, QuadTwist.lean)
+structure HeegnerBaseOne {N : ℕ} [Fact N.Prime] [NeZero N] {W : WeierstrassCurve ℚ} [W.IsElliptic]
+    (B : ModularBridge N W) {ε : ℤ} (F : B.FrickeRelation ε)
+    (K : Type) [Field K] [NumberField K] [IsGalois ℚ K] [IsTotallyComplex K] [DecidableEq K]
+    (hK : Module.finrank ℚ K = 2)
+noncomputable def ringClassHeegnerPointsOfBaseAway ... :
+    RingClassHeegnerPoints hK base.hdiscr σ₀ W p B₁ hgood ε base.yK
+noncomputable def ringClassHeegnerPointsOfBase ... :
+    RingClassHeegnerPoints hK base.hdiscr σ₀ W p (baseOneBadPrimes B₀ N K B) ... ε base.yK
+
+-- TauTrack.HeegnerBridge.Instances (HeegnerBase19.lean, HeegnerBase17.lean, Saturation19.lean, Saturation17.lean)
+def yK19 : (Level19.E19Q.baseChange Kneg2).toAffine.Point
+def yK17 : (Level17.E17Q.baseChange Kneg2).toAffine.Point
+noncomputable def heegnerBaseOne19 : HeegnerBaseOne bridge19 fricke19 Kneg2 finrank_Kneg2
+noncomputable def heegnerBaseOne17 : HeegnerBaseOne bridge17 fricke17 Kneg2 finrank_Kneg2
+noncomputable def ringClassHeegnerPoints19Base (σ₀ : Kneg2 →ₐ[ℚ] SeparableClosure ℚ) (p : ℕ)
+    [Fact p.Prime] :
+    RingClassHeegnerPoints finrank_Kneg2 hdiscr_Kneg2 σ₀ Level19.E19Q p
+      badPrimes19Base hasGoodReductionAt_E19Q_of_not_mem_base (-1) yK19
+noncomputable def ringClassHeegnerPoints17Base (σ₀ : Kneg2 →ₐ[ℚ] SeparableClosure ℚ) (p : ℕ)
+    [Fact p.Prime] :
+    RingClassHeegnerPoints finrank_Kneg2 hdiscr_Kneg2 σ₀ Level17.E17Q p
+      badPrimes17Base hasGoodReductionAt_E17Q_of_not_mem_base (-1) yK17
+theorem yK19_not_mem_nsmul {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
+    (Q : (Level19.E19Q.baseChange Kneg2).toAffine.Point) : p • Q ≠ yK19
+theorem yK17_not_mem_nsmul {p : ℕ} (hp : p.Prime) (hp2 : p ≠ 2)
+    (Q : (Level17.E17Q.baseChange Kneg2).toAffine.Point) : p • Q ≠ yK17
+theorem yK17_not_mem_two_nsmul
+    (Q : (Level17.E17Q.baseChange Kneg2).toAffine.Point) : 2 • Q ≠ yK17
+theorem yK17_not_mem_prime_nsmul {p : ℕ} (hp : p.Prime)
+    (Q : (Level17.E17Q.baseChange Kneg2).toAffine.Point) : p • Q ≠ yK17
+```
+
+### Verification
+
+- **Builds** (all under `systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 env LEAN_NUM_THREADS=2 LEAN_MAIN_USE_THREAD=1 LEAN_STACK_SIZE_KB=2097152`):
+  - `lake build TauTrack.HeegnerBridge.BaseOne.SystemOne` — exit 0, 0 warnings.
+  - `lake build TauTrack.HeegnerBridge.Instances.HeegnerBase19` — exit 0, 0 warnings.
+  - `lake build TauTrack.HeegnerBridge.Instances.HeegnerBase17` — exit 0, 0 warnings.
+  - `lake build TauTrack.HeegnerBridge.Instances.Saturation19` — exit 0, 0 warnings.
+  - `lake build TauTrack.HeegnerBridge.Instances.Saturation17` — exit 0, 0 warnings.
+- **`#print axioms`** (under the 8 GiB cap): every one of `ringClassHeegnerPointsOfBaseAway`, `ringClassHeegnerPointsOfBase`, `heegnerBaseOne19`, `heegnerBaseOne17`, `ringClassHeegnerPoints19Base`, `ringClassHeegnerPoints17Base`, `yK19_not_mem_nsmul`, `yK17_not_mem_nsmul`, `yK17_not_mem_two_nsmul`, and `yK17_not_mem_prime_nsmul` depends strictly on `[propext, Classical.choice, Quot.sound]`.
+- **Forbidden tokens**: `grep -rnE "sorry|native_decide|\baxiom\b|\badmit\b"` across all 10 new Lean files — 0 hits.
+- **Numerical script**: `~/Math/.venv/bin/python scripts/numerics/heegner_base_19_17.py` — exit 0, all exact assertions pass and agree with Lean statements.
+- **Existing files changed**: none (only `git mv tasks/open/T008-heegner-base-one.md tasks/claimed/T008-heegner-base-one.md` + this report).
+
+### Files and commits
+
+- `8f379b3`: claim T008
+- `37dbe59`: `scripts/numerics/heegner_base_19_17.py` (564 lines) + field choice recorded
+- `9365603`: Step 1 — `HeckeOrbitOne.lean` (1209), `FrobCongOne.lean` (1050), `SystemOne.lean` (546)
+- `e481590`: Steps 2–3 — `SplitNeg2.lean` (636), `BaseOneModularCert.lean` (652), `HeegnerBase19.lean` (790), `HeegnerBase17.lean` (951)
+- `da99825`: Step 4 — `QuadTwist.lean` (242), `Saturation19.lean` (447), `Saturation17.lean` (481)
+- Report commit appended to `tasks/claimed/T008-heegner-base-one.md`.
