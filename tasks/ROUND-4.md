@@ -1,0 +1,36 @@
+# Round 4: the isogeny classes of `X₀(17)` and `X₀(19)` (task T010)
+
+Written 15 Dec 2026. Read `BRIEF.md` and `README.md` first if you have not.
+
+## Start here
+
+Fetch and base your work on `deep/2026-12-14-part2` at `afe1166` or later (or `main`, once pull request 21 is
+merged). Read `docs/STRUCTURES.md` 1.280, 1.284 and 1.286–1.288.
+
+## Round 3, briefly
+
+T008, T009 and the joint target are merged (pull requests 24–26; STRUCTURES 1.286–1.288). The review found no
+problems:
+- the build stays within the cap, with a peak of 5.8 GB;
+- 28 declarations depend only on the standard axioms;
+- both curve models check by `rfl`;
+- both scripts pass;
+- the Heegner points and twists agree with an independent PARI calculation.
+
+Its pattern (one invariant `n = num((N − 1)/12)` giving the torsion, the Tamagawa number at `N` and `L(E, 1)/Ω`) is
+Mazur's Eisenstein ideal (1977). STRUCTURES 1.286 records it, with the Hasse-bound reason for `3 − a₂ = n`.
+
+## The goal of this round
+
+Strong BSD for every curve isogenous to `X₀(17)` or `X₀(19)`, through general theorems for BSD along an isogeny of
+prime degree: a transfer theorem in rank 0, a 2-isogeny descent, and an odd-degree descent. The task is
+`open/T010-isogeny-classes-17-19.md`. Wherever an edge-specific argument could be a general one at modest cost,
+make it general, and say in the report what each general theorem needs as input.
+
+## Notes
+
+- Named inputs must not contain the conclusion and must be true. Prefer discharging them; if one remains, give it a
+  witness lemma.
+- Every `lake build` runs under the memory cap (`BRIEF.md`). Keep each `decide +kernel` light, and split large
+  checks into blocks.
+- One pull request against `deep/2026-12-14-part2`, with the report in the task file.

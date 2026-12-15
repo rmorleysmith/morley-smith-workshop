@@ -1,6 +1,6 @@
 # Task queue for delegated Lean work
 
-New here? Read `BRIEF.md` first. Current round: `ROUND-3.md` (previous: `ROUND-2.md`).
+New here? Read `BRIEF.md` first. Current round: `ROUND-4.md` (previous: `ROUND-3.md`).
 
 Tasks in this folder are written for an implementing agent working on its own branch, and reviewed afterwards
 before anything is merged. They are the large, well-specified pieces: infrastructure in the dialect of the corpus,
