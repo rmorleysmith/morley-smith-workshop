@@ -124,7 +124,7 @@ From the third scan. Line counts are estimates made by reading the code, not by 
 
 ## 9. The road to weak and strong BSD: what is general already, and what separates us from the general statements
 
-Recorded 14 Dec 2026 from an inventory made in a side session and checked against the branch (names grepped at `6b6c461`; the absence statements are from `grep -rn` over `tau-track/TauTrack` and the TauCeti tree at the pin on that date).
+(Update 15 Dec 2026: continued in `docs/SCALING-UP.md`, after strong BSD at the genus-one prime levels.) Recorded 14 Dec 2026 from an inventory made in a side session and checked against the branch (names grepped at `6b6c461`; the absence statements are from `grep -rn` over `tau-track/TauTrack` and the TauCeti tree at the pin on that date).
 
 ### 9.1 The target statements
 
