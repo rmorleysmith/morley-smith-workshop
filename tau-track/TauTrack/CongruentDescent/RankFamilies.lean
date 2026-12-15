@@ -93,6 +93,36 @@ theorem zmod16_of_mod_eight_eq_five {p : ℕ} (h : p % 8 = 5) :
   rw [← ZMod.natCast_mod p 16]
   rcases (by omega : p % 16 = 5 ∨ p % 16 = 13) with h' | h' <;> rw [h'] <;> simp
 
+/-! ### Divisors -/
+
+theorem nat_dvd_mul_prime {a m p : ℕ} (hp : p.Prime) (h : a ∣ m * p) :
+    ∃ b, b ∣ m ∧ (a = b ∨ a = b * p) := by
+  obtain ⟨b, c, hb, hc, rfl⟩ := Nat.dvd_mul.mp h
+  rcases hp.eq_one_or_self_of_dvd _ hc with rfl | rfl
+  · exact ⟨b, hb, Or.inl (mul_one b)⟩
+  · exact ⟨b, hb, Or.inr rfl⟩
+
+theorem nat_dvd_two_mul_prime {p a : ℕ} (hp : p.Prime) (h : a ∣ 2 * p) :
+    a = 1 ∨ a = 2 ∨ a = p ∨ a = 2 * p := by
+  obtain ⟨b, hb, hab⟩ := nat_dvd_mul_prime hp h
+  rcases Nat.prime_two.eq_one_or_self_of_dvd _ hb with rfl | rfl <;> omega
+
+theorem nat_dvd_prime_mul_prime {p q a : ℕ} (hp : p.Prime) (hq : q.Prime) (h : a ∣ p * q) :
+    a = 1 ∨ a = p ∨ a = q ∨ a = p * q := by
+  obtain ⟨b, hb, hab⟩ := nat_dvd_mul_prime hq h
+  rcases hp.eq_one_or_self_of_dvd _ hb with rfl | rfl <;> omega
+
+theorem nat_dvd_two_mul_prime_mul_prime {p q a : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (h : a ∣ 2 * p * q) : a = 1 ∨ a = 2 ∨ a = p ∨ a = q ∨ a = 2 * p ∨ a = 2 * q ∨ a = p * q ∨
+      a = 2 * p * q := by
+  obtain ⟨b, hb, hab⟩ := nat_dvd_mul_prime hq h
+  rcases nat_dvd_two_mul_prime hp hb with rfl | rfl | rfl | rfl <;> omega
+
+/-- `d ∣ m` in `ℤ` gives `|d| ∣ m` in `ℕ`. -/
+theorem natAbs_dvd_of_dvd {d : ℤ} {m : ℕ} (h : d ∣ (m : ℤ)) : d.natAbs ∣ m := by
+  have := Int.natAbs_dvd_natAbs.mpr h
+  simpa using this
+
 /-! ### F1: `n = p`, `p ≡ 3 (mod 8)` -/
 
 /-- **F1, rank zero**: `E_p` has rank `0` for a prime `p ≡ 3 (mod 8)`. -/
@@ -139,5 +169,69 @@ theorem not_isCongruentNumber_of_prime_three_mod_eight {p : ℕ} (hp : p.Prime) 
     ¬ IsCongruentNumber p := by
   rw [isCongruentNumber_iff_finrank_ne_zero hp.pos, not_not]
   exact finrank_point_congruentCurve_eq_zero_of_prime_three_mod_eight hp h8
+
+/-! ### F2: `n = 2p`, `p ≡ 5 (mod 8)` -/
+
+/-- **F2, rank zero**: `E_{2p}` has rank `0` for a prime `p ≡ 5 (mod 8)`. -/
+theorem finrank_point_congruentCurve_eq_zero_of_prime_five_mod_eight {p : ℕ} (hp : p.Prime)
+    (h8 : p % 8 = 5) : finrank ℤ (congruentCurve (2 * p)).toAffine.Point = 0 := by
+  have : Fact p.Prime := ⟨hp⟩
+  have hp2 : p ≠ 2 := by omega
+  have h2 : ¬ IsSquare (2 : ZMod p) := not_isSquare_two_of_mod_eight (Or.inr h8)
+  have hm2 : ¬ IsSquare (-2 : ZMod p) := not_isSquare_neg_two_of_mod_eight h8
+  have h2ne := two_ne_zero_zmod hp2
+  have h8' : ¬ IsSquare (8 : ZMod p) := by
+    have := not_isSquare_mul_sq h2 h2ne
+    rwa [show (2 : ZMod p) * 2 ^ 2 = 8 by norm_num] at this
+  have hp0 : (p : ℤ) ≠ 0 := by exact_mod_cast hp.ne_zero
+  have hn : 0 < 2 * p := by have := hp.pos; omega
+  refine finrank_congruentCurve_eq_zero_of_local hn ?_ ?_
+  · intro d _ hd hloc
+    rcases nat_dvd_two_mul_prime hp (natAbs_dvd_of_dvd hd) with h | h | h | h <;>
+      rcases Int.natAbs_eq d with hs | hs <;> rw [h] at hs <;> push_cast at hs <;> subst hs
+    · simp
+    · simp
+    · -- `d = 2`: unit at `p`
+      exact absurd hloc (not_quarticSoluble_unit p (C₀ := -2) (by push_cast; ring) (by norm_num)
+        (by exact_mod_cast h2) (by exact_mod_cast hm2))
+    · -- `d = -2`: unit at `p`
+      exact absurd hloc (not_quarticSoluble_unit p (C₀ := 2) (by push_cast; ring) (by norm_num)
+        (by exact_mod_cast hm2) (by exact_mod_cast h2))
+    · -- `d = p`: ramified at `p`, `x⁴ - 4y⁴`
+      refine absurd hloc (not_quarticSoluble_ramified p (A₀ := 1) (C₀ := -4) (by ring)
+        (by push_cast; ring) hp0 ?_)
+      exact quartic_trivial_of_mul_eq_neg_sq (c := 2) (by push_cast; exact one_ne_zero)
+        (by push_cast; ring) (by push_cast; simpa using h2) (by push_cast; simpa using hm2)
+    · -- `d = -p`: ramified at `p`, `-x⁴ + 4y⁴`
+      refine absurd hloc (not_quarticSoluble_ramified p (A₀ := -1) (C₀ := 4) (by ring)
+        (by push_cast; ring) (neg_ne_zero.mpr hp0) ?_)
+      exact quartic_trivial_of_mul_eq_neg_sq (c := 2) (by push_cast; exact neg_ne_zero.mpr one_ne_zero)
+        (by push_cast; ring) (by push_cast; simpa using hm2) (by push_cast; simpa using h2)
+    · push_cast; simp
+    · push_cast; simp
+  · intro d hsq hpos hdvd hloc
+    have hd' : d ∣ 2 * (p : ℤ) := (hsq.dvd_pow_iff_dvd two_ne_zero).mp
+      (dvd_trans hdvd ⟨p, by push_cast; ring⟩)
+    have hdabs : (d.natAbs : ℤ) = d := Int.natAbs_of_nonneg hpos.le
+    rcases nat_dvd_two_mul_prime hp (natAbs_dvd_of_dvd (by exact_mod_cast hd')) with
+      h | h | h | h <;> rw [h] at hdabs <;> push_cast at hdabs <;> subst hdabs
+    · rfl
+    · -- `d = 2`: unit at `p`
+      exact absurd hloc (not_quarticSoluble_unit p (C₀ := 8) (by push_cast; ring) (by norm_num)
+        (by exact_mod_cast h2) (by exact_mod_cast h8'))
+    · -- `d = p`: ramified at `p`, `x⁴ + 16y⁴`
+      refine absurd hloc (not_quarticSoluble_ramified p (A₀ := 1) (C₀ := 16) (by ring)
+        (by push_cast; ring) hp0 ?_)
+      exact fun x y h ↦ quartic_trivial_one_sixteen h2 x y (by push_cast at h; linear_combination h)
+    · -- `d = 2p`: at `2`
+      refine absurd hloc (not_quarticSoluble_two (C := 8 * p) (by push_cast; ring)
+        (mul_ne_zero two_ne_zero hp0) ?_ ?_ ?_) <;> push_cast <;>
+        rcases zmod16_of_mod_eight_eq_five h8 with h | h <;> rw [h] <;> decide
+
+/-- **F2**: `2p` is not a congruent number for a prime `p ≡ 5 (mod 8)`. -/
+theorem not_isCongruentNumber_two_mul_of_prime_five_mod_eight {p : ℕ} (hp : p.Prime)
+    (h8 : p % 8 = 5) : ¬ IsCongruentNumber (2 * p) := by
+  rw [isCongruentNumber_iff_finrank_ne_zero (by have := hp.pos; omega), not_not]
+  exact finrank_point_congruentCurve_eq_zero_of_prime_five_mod_eight hp h8
 
 end TauTrack.CongruentDescent

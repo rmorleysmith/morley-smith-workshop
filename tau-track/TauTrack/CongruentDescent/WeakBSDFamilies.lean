@@ -42,4 +42,14 @@ theorem weakBSD_congruentCurve_of_prime_three_mod_eight {p : ℕ} (hp : p.Prime)
     (tunnellCoeff_ne_zero_of_prime_three_mod_eight hp h8)
     (finrank_point_congruentCurve_eq_zero_of_prime_three_mod_eight hp h8)
 
+/-- **F2, weak BSD**: `FormalConjectures.WeakBSD` for `E_{2p}`, `p ≡ 5 (mod 8)` prime (both sides
+`0`). -/
+theorem weakBSD_congruentCurve_of_prime_five_mod_eight {p : ℕ} (hp : p.Prime) (h8 : p % 8 = 5) :
+    FormalConjectures.WeakBSD (congruentCurve (2 * p)).toAffine :=
+  weakBSD_congruentCurve_of_tunnellCoeff_ne_zero (by have := hp.pos; omega)
+    ((Nat.squarefree_mul ((Nat.coprime_primes Nat.prime_two hp).mpr (by omega))).mpr
+      ⟨Nat.prime_two.squarefree, hp.squarefree⟩)
+    (tunnellCoeff_two_mul_ne_zero_of_prime_five_mod_eight hp h8)
+    (finrank_point_congruentCurve_eq_zero_of_prime_five_mod_eight hp h8)
+
 end TauTrack.CongruentDescent
