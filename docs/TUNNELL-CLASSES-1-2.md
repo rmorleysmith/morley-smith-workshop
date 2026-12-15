@@ -702,6 +702,9 @@ consistent with Tunnell's theorem.
 
 ## 10. Open points
 
+- (15 Dec 2026) The curve form `L(E_n, 1) = a(n)²ϖ/(4√n)`, `b(m)²ϖ/(2√(2m))` for these two classes,
+  and Tunnell's formula and criterion for every squarefree `n`: `docs/TUNNELL-ALL-N.md`
+  (`TauTrack/CentralValue32/TunnellAllN.lean`).
 - (T_S), (T_U): closed in Lean on 15 Dec 2026 by the Hurwitz-order route of Section 11
   (`FineBoundary`, `FineInteriorS/U` from `GlueCount` and `GenusArith`, both proved); the two
   central value formulas are unconditional (§11.4). The coefficient side `GenusCountS n`,
