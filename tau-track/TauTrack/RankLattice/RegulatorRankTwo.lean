@@ -15,8 +15,9 @@ Let `E` be an elliptic curve over a field `K` with admissible absolute values (T
 `K = ℚ` and number fields in practice), `M = E(K)/E(K)_tors`, and `⟨·, ·⟩` the Néron–Tate pairing
 on `M` (Tau Ceti's `neronTatePairingModTorsion`, normalised so that `⟨P, P⟩ = ĥ(P)` with
 `ĥ(P) = lim h(x(2ⁿP))/4ⁿ`). Tau Ceti defines `Reg(E) = |det Gram(b)|` for any basis `b` of `M`
-(`regulator`, `regulator_eq_abs_det_neronTateGramMatrix`). Under Northcott finiteness for `ĥ`, which
-Tau Ceti derives for number fields, the Gram matrix of a basis is positive definite.
+(`regulator`, `regulator_eq_abs_det_neronTateGramMatrix`). Under Northcott finiteness for `ĥ` (an
+instance over `ℚ`, from Northcott for the naive height), the Gram matrix of a basis is positive
+definite (`posDef_neronTateGramMatrix`).
 
 * `ntGram_eq_transpose_mul_mul`, `det_ntGram_eq`: for any family `Q` and basis `c`, with `A` the
   integral matrix of `Q` in `c`, `Gram(Q) = Aᵀ Gram(c) A` and `det Gram(Q) = (det A)² det Gram(c)`.
