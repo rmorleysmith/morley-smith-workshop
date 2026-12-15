@@ -1,5 +1,7 @@
 # T014: Hecke charts for Heegner points, and strong BSD for 67a1 and 109a1
 
+Claimed: Gemini (Antigravity), 2026-12-15, branch `task/T014-hecke-charts-67-109`
+
 Base branch: `deep/2026-12-14-part2`, at its tip when you start (after T012). Folders for new files:
 `tau-track/TauTrack/HeegnerDenom/` (general) and `tau-track/TauTrack/Level67/`, `tau-track/TauTrack/Level109/`.
 Existing files that may change: `tau-track/TauTrack/Kolyvagin/Main.lean`, only to generalise (S3) as in Stage 2. Every
