@@ -176,7 +176,27 @@ def short_vectors(G, bound):
 
 # ---------------------------------------------------------------- maximal orders
 
+def _is_prime(n):
+    return n > 1 and all(n % d for d in range(2, int(n ** 0.5) + 1))
+
+
+def aux_prime(p):
+    """Pizer's auxiliary prime for p = 1 mod 4: the least prime l = 3 mod 4 with (p/l) = -1, and
+    the least c >= 0 with l | c^2 p + 1 (TernarySplit/PizerAux.lean: l = 4s + 3, c^2 p + 1 = l t)."""
+    assert p % 4 == 1
+    ell = 3
+    while not (_is_prime(ell) and pow(p, (ell - 1) // 2, ell) == ell - 1):
+        ell += 4
+    c = next(c for c in range(ell) if (c * c * p + 1) % ell == 0)
+    return ell, c
+
+
 def maximal_order(p):
+    """Pizer's maximal order of the algebra ramified at p and infinity (p odd):
+    p = 3 mod 4: B = (-1, -p), O = <(1 + j)/2, (i + k)/2, j, k>;
+    p = 5 mod 8: B = (-2, -p), O = <(1 + j + k)/2, (i + 2j + k)/4, j, k>;
+    p = 1 mod 8: B = (-p, -l) with the auxiliary prime l of `aux_prime`,
+                 O = <(1 + j)/2, (i + k)/2, (j + c k)/l, k> (PizerAux.lean)."""
     h = Fr(1, 2)
     if p % 4 == 3:
         B = Alg(1, p)
@@ -185,8 +205,12 @@ def maximal_order(p):
         B = Alg(2, p)
         q = Fr(1, 4)
         O = lat([(h, 0, h, h), (0, q, h, q), (0, 0, 1, 0), (0, 0, 0, 1)])
+    elif p % 8 == 1:
+        ell, c = aux_prime(p)
+        B = Alg(p, ell)
+        O = lat([(h, 0, h, 0), (0, h, 0, h), (0, 0, Fr(1, ell), Fr(c, ell)), (0, 0, 0, 1)])
     else:
-        raise NotImplementedError("p = 1 mod 8 or p = 2 not needed here")
+        raise NotImplementedError("p = 2 is not covered (Hurwitz order: TernarySplit/Hurwitz.lean)")
     return B, O
 
 
