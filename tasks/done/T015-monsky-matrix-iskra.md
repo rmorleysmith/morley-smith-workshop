@@ -87,3 +87,19 @@ Stretch:
 ## Report
 
 In this file. Then open a pull request against `deep/2026-12-14-part2`.
+
+## Report (reviewer, 15 Dec 2026)
+
+Done, with targets 1–4 and the parity-law stretch, in two branches merged into `deep/2026-12-14-part2`, plus
+`Iskra.lean`. Exact equality in target 1 (local solubility by Hensel's lemma) was not attempted.
+
+- `deep/monsky-descent`: `FullDescentLocal`, `FullDescent`, `MonskyRows` and `MonskyDescent` give
+  `natCard_selmerGroup_le` and `natCard_selmerGroup_le_pow` (target 1) and `monsky_criterion` (target 2). The route
+  is option (a) of Stage 0: the explicit `x − e` maps through `twoTorsionCharacter` at two points of order two.
+  Peak 6.0 GB, almost all of it imports.
+- `deep/monsky-matrix`: `MonskyBasic`, `MonskyIskra` (target 3, matrix side), `MonskyGenocchi` (target 4), `RankParity`
+  and `MonskyParity` (the parity law). Peak 2.5 GB.
+- `Iskra.lean` (reviewer): `iskra_criterion` and `iskra_2451`.
+- Review: clean capped rebuilds, exit 0, with no warnings in the new files. `#print axioms` gives `[propext,
+  Classical.choice, Quot.sound]` for every target. `decide` is used only on `ZMod 2`, `ZMod 8` and `Fin 3`. The six
+  determinants evaluated in Lean match PARI.

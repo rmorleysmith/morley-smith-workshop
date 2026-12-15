@@ -248,6 +248,6 @@ Level 3 is the target the levels-2 pieces assemble into.
    `ℚ(√−2)` (already proved) and `QuadTwist.lean`; then weak BSD through a certified `L′(E^D, 1) ≠ 0`.
 5. **S5**: Poitou–Tate equality and the Cassels–Tate image condition, which turn edge-by-edge isogeny work into one
    theorem. Tau Ceti is building the first upstream (§3, S5); wait for it and bump the pin.
-5a. **T012, then T014** (Gemini): the Fricke chart at level 73 (curves with `T₀ ≠ O`), then Hecke charts for 67a1 and
+5a. **T012 (done 15 Dec 2026, 1.303), then T014** (Gemini): the Fricke chart at level 73 (curves with `T₀ ≠ O`), then Hecke charts for 67a1 and
    109a1 (1.300). Together they aim at strong BSD for every rank-0 optimal curve of prime level from certified data.
 6. **S6, Gross–Zagier** (later): needed for every rank-one leading coefficient and for level 3 without certificates.

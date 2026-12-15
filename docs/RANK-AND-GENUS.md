@@ -90,3 +90,12 @@ So the quantity that governs the method is `T₀` (1.297, 1.300), not `g₀`.
     `Hub/NullCone`.
   - What remains is to link them. One option is a lemma stating the rank-two regulator as a `Λ²`-Gram value, plus
     entries in `DICTIONARY`.
+
+## 6. Results of the experiments (15 Dec 2026)
+
+- **E3 (done; `RankLattice/`; STRUCTURES 1.302, update).**
+  - Cauchy–Binet holds for two and for `r` vectors over any commutative ring, and the corpus's level-37 identity is its case `n = 4`.
+  - In rank two, `Reg = ĥ(b₀)ĥ(b₁) − ⟨b₀, b₁⟩²`. In every rank, `Reg` is the exterior-power value of the Néron–Tate form.
+  - `det Gram(Q) = [E(ℚ)/tors : ⟨Q⟩]²·Reg`.
+  - For 389a1 the Gram determinant of `(0,0)` and `(−1,1)` is `index²·Reg`, with finite index. Saturation is not proved.
+- **E1, E2.** Running; reported here when done.

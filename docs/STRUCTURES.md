@@ -9351,14 +9351,25 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Could parallel.** Heegner systems on Shimura curves, where there are no cusps and every coordinate has poles; higher-weight Heegner cycles.
 - **Open.** Everything beyond the identity: the Hecke–Bézout constructor, the Frobenius congruence in a Hecke chart, and the instances 67a1 and 109a1. (S3) with a multiplier prime to `p` is not an obstacle (traced 15 Dec 2026): the only use of (S3) ends in `exists_nsmul_eq_of_quadFrob_combo` (`Kolyvagin/FiniteSingular.lean:479`), a statement in `C(𝔽_{w²})/p`. Applying it to `k•P` and inverting `k` modulo `p` absorbs the multiplier.
 
-### 1.301 One matrix for every congruent number: Monsky's matrix (proposed)
+### 1.301 One matrix for every congruent number: Monsky's matrix, and Iskra's family (15 Dec 2026)
 
-- **Status.** Proposed, 15 Dec 2026; not proved. Task T015.
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; no named inputs). Task T015, built here by two agents and the reviewer (`tasks/done/T015-monsky-matrix-iskra.md`). All files are in `CongruentDescent/`:
+  - descent side: `MonskyMatrix`, `FullDescentLocal`, `FullDescent`, `MonskyRows`, `MonskyDescent`;
+  - matrix side: `MonskyBasic`, `MonskyIskra`, `MonskyGenocchi`, `RankParity`, `MonskyParity`;
+  - `Iskra`.
+
+  The main theorems:
+  - **`natCard_selmerGroup_le_pow`**: `#Sel₂(E_n) ≤ 2^{2 + 2k − rank M_n}` for every squarefree `n`, through the full 2-descent (Tau Ceti's `twoTorsionCharacter`, two characters of `E[2]`).
+  - **`monsky_criterion`**: `det M_n ≠ 0` gives rank `0`, `n` not congruent, and `Ш(E_n)[2] = 0`.
+  - **`iskra_criterion`**, for every `k`, and **`iskra_2451`**.
+  - Genocchi's F1–F4 as invertible matrices (`MonskyGenocchi`).
+  - **`monskyCorank_mod_two_eq_zero_iff`**: `2k − rank M_n` is even iff `n ≡ 1, 2, 3 (mod 8)`. Its proof uses the rank parity of symmetric matrices over `𝔽₂` and Tau Ceti's even rank of alternating forms.
+  - Not formalised: Monsky's equality (local solubility). Without it, the parity law is a statement about the matrix; with it, it becomes the 2-parity of `E_n`.
 - **Statement.** For squarefree `n` with odd part `p₁⋯p_k`, `dim Sel₂(E_n) = 2 + 2k − rank M_n`, where `M_n ∈ M_{2k}(𝔽₂)` is built from the additive Legendre symbols `[p_j/p_i]`, `[2/p_i]`, `[−1/p_i]` and `[−2/p_i]` (Monsky, appendix to Heath-Brown 1994, recalled; formula in T015). When `M_n` is invertible: rank `0`, `n` not congruent, `Ш(E_n)[2] = 0`.
 - **Checked (PARI, 15 Dec 2026).** `ell2cover` agrees for all 606 squarefree `n < 1000` (`scripts/monsky_matrix_check.py`). The parity of `2k − rank M_n` is even exactly for `n ≡ 1, 2, 3 (mod 8)`, with no exception below 2000; this is the sign of 1.298.
 - **What it changes.** Genocchi's four families (1.295) become four instances, and Iskra's family (any number of primes `≡ 3 (mod 8)` in a Legendre chain) is a fifth, infinite in the number of primes. A 2-isogeny descent cannot reach Iskra's family for odd `k ≥ 3`. For `n = 2451 = 3·19·43`, `Sel₂(E_n)` is minimal, but `Ш(E'_n)[2] ≅ (ℤ/2)²` on the isogenous curve `y² = x³ + 4n²x`. Only the full 2-descent sees the coupling between the two coordinates. This is the same pattern as 1.300: the rule appears once the right symmetry (here all of `E[2]`, not one kernel) is used.
 - **Classical link.** Heath-Brown's distribution of `Sel₂(E_n)` and Monsky's matrix; Iskra 1996; Tian–Yuan–Zhang read the same Legendre data as genus theory of `ℚ(√−n)` (recalled). The new link in the corpus: one `𝔽₂`-matrix governs 2-Selmer, rank zero and, with Theorem 10.1, the 2-parity of the whole family.
-- **Open.** All of it in Lean (T015). The analytic side for invertible `M_n` (`L(E_n, 1) ≠ 0`, i.e. `c(n) ≠ 0`) is not part of T015. The corpus has it for F1–F4 through `c(n) mod 8` (1.295, 1.298).
+- **Open.** Monsky's equality in Lean (Hensel's lemma at `p_i` and `2`), which turns the parity law into Selmer parity. The analytic side for invertible `M_n` (`c(n) ≠ 0`), done for F1–F4 through `c(n) mod 8` (1.295, 1.298). `n` with `Ш(E_n)[2] ≠ 0` (for example `41`) are beyond any 2-descent.
 
 ### 1.302 Siegel degree, diagonal jets and the order of vanishing are three separate axes (15 Dec 2026)
 
@@ -9383,3 +9394,37 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Open.**
   - Experiment E1: does the vanishing at 389 have a lattice explanation? The prediction is no, since the sign is `+1`.
   - Any construction over `ℚ` of the `r`-th derivative for `r ≥ 2`. No construction is known.
+- **Update (15 Dec 2026, experiment E3).** `RankLattice/` (four files):
+  - Cauchy–Binet for two and for `r` vectors over any commutative ring (`det_transpose_mul_mul_eq_sum_plucker`, `…_compound`), from Tau Ceti's `pairMinor_mul` and `compound_mul`. The corpus's integral identity of `OrbitalBocherer37` is the case `n = 4` (`det_gramMat2_eq_wedge2Gram_of_cauchyBinet`).
+  - `Reg = ĥ(b₀)ĥ(b₁) − ⟨b₀, b₁⟩² > 0` in rank two. In every rank, `Reg` is a value of the exterior power of the Néron–Tate form.
+  - `det Gram(Q) = [E(ℚ)/tors : ⟨Q⟩]²·Reg` for independent families of full size.
+  - For 389a1, `ĥ(P₁)ĥ(P₂) − ⟨P₁, P₂⟩² = [E(ℚ) : ⟨(0,0), (−1,1)⟩]²·Reg`, with the index finite. That the index is `1` (saturation) is not proved; it needs explicit height bounds.
+  - Experiments E1 and E2 are reported in `docs/RANK-AND-GENUS.md` §6.
+
+### 1.303 Strong BSD for the isogeny class 73a; Bézout charts from any polynomial in an eta unit; one eta lemma for every level (15 Dec 2026)
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; the curve theorems have no hypotheses). Task T012 (Gemini, pull request 29): `Level73/` (14 modules), `HeegnerDenom/EtaUnitPoly.lean`, `Check37bPoly.lean` and `Packaging.lean`; script `scripts/numerics/level73_check.py`.
+- **Statement.**
+  - **`strongBSD_curve73a1`**, **`strongBSD_curve73a2`** and **`strongBSD_isogenyClass_73a`**, with `Ш = 0` for both curves.
+  - For 73a1 `= [1, −1, 0, 4, −3]`:
+    - `X₀(73)` has genus 5, and the non-cuspidal poles of `φ` form a conjugate pair: `d = D(t)` with `D = t² + 15t + 64` (discriminant `−31`).
+    - `T₀ = (3/4, −3/8)` has order 2, and `L/Ω = 1/2`.
+    - `K = ℚ(√−2)`, with `y_K = ((1 + 3√−2)/2, (−2 + 3√−2)/4)`.
+    - `Ш[2] = 0` by 2-descent.
+  - 73a2 follows by the 2-isogeny transfer of 1.293.
+  - General results:
+    - **`FrickeBezout.ofEtaUnitPoly`**, for any `D ∈ ℚ[X]` with `IsCoprime D D*`.
+    - The eta unit `t_N = (η/η_N)^{2d}` for every `N > 1`, where `(N − 1)/12 = n/d`: its divisor is `n((0) − (∞))`, and `t_N·(t_N ∘ w_N) = N^d`.
+    - T011's constructor recovered (`frickeBezout37b_via_ofEtaUnitPoly`).
+    - **`strongBSD_of_prime_level_denom`**: at prime `N`, take `Δ = −N^m` with `m` prime, torsion = Tamagawa = `m`, and `T₀ ≠ 0`. Certified data then gives strong BSD: the Hecke relations, traces, a bound on `L(f, 1)`, `y_K` and its saturation, and `Ш[p]` for `p | 2m`.
+- **Checked (reviewer, PARI, 15 Dec 2026).**
+  - 73a1: conductor 73, `c₇₃ = 2`, torsion 2, rank 0, `L/Ω = 1/2`, modular degree 3.
+  - 73a2: `c = 1`, `Δ = 73`.
+  - `T₀` has order 2, and `y_K` has infinite order over `ℚ(√−2)`.
+  - The twist by `−8` has rank 1 and conductor 4672.
+  - The capped build of the 17 modules exits 0, with peak 9.6 GB in one module (a note for promotion).
+- **Classical link.** Gross–Zagier and Kolyvagin (recalled). As at 37b1, `y_K` is computed exactly, so Gross–Zagier is not used. The link named here: one Fricke–Bézout identity covers a conjugate pair of poles through a polynomial in the eta unit.
+- **Open.**
+  - 89b1 and 113a1, whose `T₀` has order 2, are within reach of the packaging theorem.
+  - 67a1 and 109a1 by Hecke charts (T014; T012's report gives the numbers).
+  - The packaging theorem's restriction to torsion = Tamagawa = `m` prime.

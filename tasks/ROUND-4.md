@@ -90,6 +90,18 @@ certificates. Start it from the tip of `deep/2026-12-14-part2` once the current 
 
 Queued after T012, in the reviewer's suggested order: `open/T014-hecke-charts-67-109.md` (Hecke charts, STRUCTURES
 1.300: strong BSD where the Fricke chart cannot reach) and `open/T013-twisted-odd-isogeny-descent.md` (`Ш(M19)[3]`).
-Also queued, then claimed here on 15 Dec 2026: `claimed/T015-monsky-matrix-iskra.md` (Monsky's matrix, STRUCTURES 1.301: rank zero and `Ш[2] = 0` for every
+Also queued, then claimed and done here on 15 Dec 2026: `done/T015-monsky-matrix-iskra.md` (Monsky's matrix, STRUCTURES 1.301: rank zero and `Ш[2] = 0` for every
 squarefree `n` with invertible matrix; Iskra's family for any number of primes). It touches only new files in `CongruentDescent/`,
 so it can run alongside T012/T014.
+
+## T012 merged; T015 done
+
+T012 (Gemini, pull request 29) was reviewed and merged on 15 Dec 2026. It gives strong BSD for the isogeny class 73a,
+`ofEtaUnitPoly`, the eta lemma for every level, and the prime-level packaging theorem (STRUCTURES 1.303). T015 was
+built here (1.301): Monsky's criterion, Iskra's family for every `k`, and the parity law of the matrix.
+
+## Next: T014
+
+`open/T014-hecke-charts-67-109.md`: Hecke charts for 67a1 and 109a1 (1.300). Its Stage 2 is settled: (S3) is used only
+modulo `p`. T012's report §2.4 holds the Stage 0 numbers. Start it from the tip of `deep/2026-12-14-part2`. T013
+(`Ш(M19)[3]`) follows.

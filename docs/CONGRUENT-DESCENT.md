@@ -381,6 +381,32 @@ of `E_n` is `ε(n)` and its conductor is `M` for the `243` squarefree `n < 400`.
    (Rubin 1987 for curves with complex multiplication, or Kolyvagin 1988, from `L(E_n, 1) ≠ 0`, recalled) and the BSD formula for its order are not
    proved in this folder.
 
+## 12. Monsky's matrix and Iskra's family (STRUCTURES 1.301, task T015)
+
+For squarefree `n` with odd part `p₁ ⋯ p_k`, Monsky's matrix `M_n ∈ M_{2k}(𝔽₂)` (`MonskyMatrix.lean`) bounds the
+2-Selmer group: `#Sel₂(E_n) ≤ 2^{2 + 2k − rank M_n}` (`natCard_selmerGroup_le_pow`).
+
+- The proof is the full 2-descent. It uses the coordinates `(x + n, x − n)` for odd `n` and `(x, x + n)` for even `n`, the two characters of `E[2]` (Tau Ceti's `twoTorsionCharacter`), and local insolubility at `∞`, at the `p_i` and at `2` (`FullDescentLocal.lean`).
+- At each `p_i`, two rows of `M_n` vanish on the class of a locally soluble element (`MonskyRows.lean`).
+- Normalisation by the four rational 2-torsion points then gives an injection `Sel₂ → Option (Fin 3) × ker M_n` (`MonskyDescent.lean`).
+
+**Theorem 12.1** (`monsky_criterion`). If `det M_n ≠ 0`, then `E_n` has rank `0`, `n` is not congruent and
+`Ш(E_n)[2] = 0`.
+
+**Theorem 12.2** (`iskra_criterion`, `Iskra.lean`). If `p₁, …, p_k ≡ 3 (mod 8)` are distinct with `(p_j/p_i) = −1`
+for `j < i`, the conclusions of 12.1 hold for `n = p₁ ⋯ p_k`, for every `k`. Here `D₂ = 1` and `D₋₂ = 0`, and reciprocity makes
+the Rédei block `A` lower triangular. Then `det M_n = det(A² + A + 1) = 1` (`MonskyIskra.lean`). The instance
+`iskra_2451` (`n = 3·19·43`) lies beyond §1. On the isogenous curve, `Ш(E'_n)[2] ≅ (ℤ/2)²`, so the bound of
+Theorem 1.2 is `rank ≤ 2`.
+
+**Theorem 12.3** (`monskyCorank_mod_two_eq_zero_iff`, `MonskyParity.lean`). `2k − rank M_n` is even exactly for
+`n ≡ 1, 2, 3 (mod 8)`. Monsky's equality `dim Sel₂ = 2 + 2k − rank M_n` (checked for 606 `n < 1000`,
+`scripts/monsky_matrix_check.py`) is not formalised. Together with it, 12.3 and §10 would give
+`(−1)^{dim Sel₂(E_n) − 2} = ε(E_n)` for every squarefree `n`.
+
+Genocchi's families are instances (`MonskyGenocchi.lean`): the matrices of `p`, `2p`, `pq` and `2pq` are invertible
+under his congruences.
+
 ## References (recalled)
 
 - A. Genocchi, *Note analitiche sopra tre scritti*, Annali di Scienze Matematiche e Fisiche (1855):
