@@ -11,9 +11,9 @@ import TauTrack.Bridge37b.StrongBSD
 # Unconditional Strong Birch–Swinnerton-Dyer for `37b1`
 
 Assembles the unconditional Strong Birch–Swinnerton-Dyer conjecture for Cremona's curve
-`37b1 : y² + y = x³ + x² − 23x − 50` (`E37bQ`, conductor `37`, `Δ = 37³`) — the first elliptic
-curve whose modular curve `X₀(37)` has genus `≥ 2` and whose modular parametrisation `X₀(37) → 37b1`
-has non-cuspidal poles in the upper half-plane — by feeding the four Stage 4–5 results into
+`37b1 : y² + y = x³ + x² − 23x − 50` (`E37bQ`, conductor `37`, `Δ = 37³`) — the first curve in the
+corpus whose modular parametrisation `X₀(37) → 37b1` has a non-cuspidal pole in the upper half-plane
+(`X₀(37)` has genus 2) — by feeding the four Stage 4–5 results into
 `Bridge37b.strongBSD_curve37b1_of_heegner` (STRUCTURES 1.292):
 
 1. `sha_torsionBy_two_E37bQ`: `Ш(37b1)[2] = ⊥` (`ShaTwo37b.lean`).

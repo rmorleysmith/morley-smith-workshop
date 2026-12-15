@@ -11267,3 +11267,18 @@ Done in Lean: 1–5 (1.293). Open: 2-descent without rational 2-torsion as a gen
    The coefficients `a_m`, `m ≤ 25`, come from counting points over `𝔽_p` and the Hecke recursion, and the bound
    `|a_m| ≤ m²` comes from Hasse. The certificate holds with room to spare.
 5. The analytic order is then `1`, the rank is `1` (1.294), and weak BSD holds.
+
+### Strong BSD for 37b1 through two charts (1.297)
+
+1. The parametrisation `φ : X₀(37) → 37b1` sends the cusp `∞` and one non-cuspidal point `P` to `O`, so `x ∘ φ` and
+   `y ∘ φ` have a pole at `P` in `ℍ`. Write `x = A/d²`, `y = C/d³` with `A`, `C`, `d` holomorphic and rational on `Γ₀(37)`,
+   and `d` vanishing at `P`: here `d = t + 1` with `t = (η(τ)/η(37τ))²`, since `t(P) = −1`.
+2. The Fricke involution sends `t` to `37/t`. So `(t ∘ w₃₇)·d − d ∘ w₃₇ = 36`, and no prime `ℓ ∤ 6` can divide both
+   `d(c)` and `d(w₃₇c)` at a CM point `c` (after clearing the finitely many denominators). At `c`, the first chart
+   reads `φ(c)` from `A, C, d`. At `w₃₇c`, the second reads it from the Fricke relation `φ(c) = ε·φ(w₃₇c) + T₀`.
+3. In either chart, Kronecker's congruence and Shimura reciprocity give the Frobenius congruence modulo `w | ℓ`, as at
+   genus one (1.275–1.279). The excluded set of primes is finite, so Kolyvagin's theorem applies as it stands.
+4. The base point over `ℚ(√−7)` is explicit. Its non-divisibility at odd primes comes from the twist by `−7` (rank 1,
+   generator `(16, −19)`) and the torsion part `y_K + ȳ_K = (8, 18)`.
+5. `Ш[2]` comes from a 2-descent on the 3-isogenous curve 37b3, and `Ш[3]` from the descent along `37b3 → 37b1` (1.293).
+   With `L(E, 1)/Ω = 1/3` (1.292), all of BSD follows.

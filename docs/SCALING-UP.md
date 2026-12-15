@@ -90,7 +90,7 @@ from Manin at `p = 2` and `E(ℝ)[3] = {O, ±(8, 18)}`. What remains after that 
 **Done at 37, 15 Dec 2026 (1.292):** `bridge37b`, `fricke37b` with `T₀ = (8, 18)`, `L(37b1, 1) = Ω/3`, and
 `strongBSD_curve37b1_of_heegner`, which needs only `Ш[2] = Ш[3] = 0` and a Heegner system.
 
-**The Heegner side beyond genus one (design, not started).** The fibre of `φ` over `O` is `{∞, P}`, where `P` is the
+**The Heegner side beyond genus one (done 15 Dec 2026, T011, 1.297, by route (d) below; the design is kept for the record).** The fibre of `φ` over `O` is `{∞, P}`, where `P` is the
 rational non-cuspidal point with `j(P) = j₀ = −7·137³·2083³`, so every function pulled back from 37b1 has poles in
 `ℍ` and no `ModularBridge` exists. The proposed structure is a bridge with denominator: `x = A/(j − j₀)²`,
 `y = C/(j − j₀)³` with `A, C` holomorphic on `ℍ` (`IsGamma0Fn 37 ℚ`), the weighted Weierstrass equation, and
@@ -112,7 +112,15 @@ zero (Serre). Routes:
   `j(𝔭 ⋆ c) ∈ K[f]` is a root of `Φ₂(j(c), Y)`, the residue field at `w` is `𝔽_{ℓ²}`, and an irreducible cubic over
   `𝔽_ℓ` has no root there. The splitting field of `Φ₂(j₀, Y)` is `ℚ(E₀[2])` for `j(E₀) = j₀`, an `S₃` field over
   `ℚ(√−5)`, so it is disjoint from the Kolyvagin field. Checked in PARI (`scripts/heegner_37b1_phi2_check.py`).
-  This is the route T011 recommends (`tasks/open/T011-heegner-beyond-genus-one-37b1.md`, written 15 Dec 2026).
+  This is the route T011 recommended (written 15 Dec 2026).
+- (d) **Done (T011, 1.297): two charts that the Fricke involution separates.** With `t = (η(τ)/η(37τ))²`,
+  `t·(t ∘ w₃₇) = 37` and the denominator `d = t + 1` (`t(P) = −1`), the identity `(t ∘ w₃₇)·d − d ∘ w₃₇ = 36` holds on
+  `ℍ`. So at every CM point `c` and every prime `w ∤ 6·(denominators)`, `d(c)` or `d(w₃₇c)` is a `w`-unit. The
+  first chart reads `φ(c)`, and the second reads `φ(c) = ε·φ(w₃₇c) + T₀` through the Fricke relation. The
+  excluded set of primes stays finite, so `Kolyvagin/` is used unchanged, and no density argument is needed.
+  The construction needs only that `w_N` move the non-cuspidal poles off themselves: at 73a1 it does
+  (`φ(w₇₃P) = T₀ ≠ O`); at 67a1 it does not, since the pole `P₋₆₇` is a CM point fixed by `w₆₇` (Gemini's PARI notes
+  in `tasks/done/T011-heegner-beyond-genus-one-37b1.md`).
 
 **S2. `L(E, 1)/Ω` at every prime level with Fricke sign `−1`.** Done 15 Dec 2026 (1.290), for the new structure
 `PeriodBridge N W`, with `k` fixed by two-sided bounds (`k = 2` in the `ω` form at 37b1). 1.286's proof uses the bridge at the Fricke fixed
@@ -229,7 +237,7 @@ Level 3 is the target the levels-2 pieces assemble into.
 2. **S4 and S2** (agents; done, 1.289 and 1.290): the refined (h3) at split multiplicative places, and `L(E, 1)/Ω` from any bridge with
    Fricke sign `−1`. Both are restatements of existing arguments in general form; together they remove two of the
    three restrictions of `strongBSD_of_prime_level_heegner`.
-3. **S1 at 37** (period bridge, central value and finite data done, 1.292; the Heegner side is the next large task): a certified bridge `X₀(37) → 37b1` (rank 0, `Δ > 0`, torsion `ℤ/3`, the scan's
+3. **S1 at 37** (done: period bridge, central value and finite data, 1.292; the Heegner side and strong BSD for 37b1 with no hypotheses, T011, 1.297): a certified bridge `X₀(37) → 37b1` (rank 0, `Δ > 0`, torsion `ℤ/3`, the scan's
    T-C) and `X₀(37) → 37a1`. These are the first curves beyond genus one, testing the bridge variant of S1.
 4. **Twist families** (agent; rank 1, `Ш[p]` and `L(M, 1) = 0` done, 1.294; weak BSD for both twists with no hypotheses, `Ш(M17)[2] = 0` and the generator of `M17(ℚ)`, 1.296): rank 1 and `Ш[p]` for the twists by `−8` of 17a1 and 19a1, from Kolyvagin over
    `ℚ(√−2)` (already proved) and `QuadTwist.lean`; then weak BSD through a certified `L′(E^D, 1) ≠ 0`.

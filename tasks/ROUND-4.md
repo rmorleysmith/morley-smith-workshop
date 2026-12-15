@@ -71,3 +71,12 @@ Two agents of the reviewer work from `a3da028`, in folders T011 does not use:
   Heegner systems over `ℚ(√−2)` (1.287).
 
 Neither changes an existing file, so T011 can ignore them.
+
+## T011 merged
+
+T011 was merged on 15 Dec 2026 (pull request 28; STRUCTURES 1.297); the report is in
+`done/T011-heegner-beyond-genus-one-37b1.md`. The review found no problems: the thirteen modules of
+`HeegnerDenom/` build under a 10 GB cap with a peak of 6.7 GB and no warnings, all 657 declarations depend only on
+the standard axioms, the script passes, and an independent PARI check confirms the BSD data of 37b1, the point
+`y_K` over `ℚ(√−7)` (`y_K + ȳ_K = (8, 18)`), the minimal twist by `−7` with its generator `(16, −19)`, and the
+Vélu isogeny `37b3 → 37b1`. The two agents above were merged as 1.294, 1.295 and 1.296.

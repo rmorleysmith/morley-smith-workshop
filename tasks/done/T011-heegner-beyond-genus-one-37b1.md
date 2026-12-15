@@ -213,7 +213,7 @@ Completed on branch `task/T011-heegner-beyond-genus-one-37b1` (base `a3da028`). 
 
 ### Headline result
 
-- `TauTrack.HeegnerDenom.strongBSD_curve37b1 : FormalConjectures.StrongBSD E37bQ.toAffine` (`StrongBSD37b.lean`), with no hypotheses, for `37b1 = [0, 1, 1, −23, −50]` (`Δ = 37³`, conductor 37) — the first elliptic curve beyond genus one (`g(X₀(37)) = 2`, non-cuspidal pole `P ∈ φ⁻¹(O)` in `ℍ`).
+- `TauTrack.HeegnerDenom.strongBSD_curve37b1 : FormalConjectures.StrongBSD E37bQ.toAffine` (`StrongBSD37b.lean`), with no hypotheses, for `37b1 = [0, 1, 1, −23, −50]` (`Δ = 37³`, conductor 37) — the first curve of the corpus beyond genus one (`g(X₀(37)) = 2`, non-cuspidal pole `P ∈ φ⁻¹(O)` in `ℍ`).
 - Accompanying declarations: `strongBSD_curve37b1_full`, `sha_E37bQ_eq_bot`, `birchSwinnertonDyer_E37bQ`, `finrank_point_E37bQ`, `sha_torsionBy_two_E37bQ`, `sha_torsionBy_three_E37bQ`, and `ringClassHeegnerPoints37b` (with `finite_badPrimes37b`).
 
 ### Route choice for Target 3 (finite `B₁` via Fricke–Bézout)
