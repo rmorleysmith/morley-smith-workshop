@@ -2,7 +2,10 @@
 
 Base branch: `deep/2026-12-14-part2`, at its tip when you start. Folder for new files:
 `tau-track/TauTrack/CongruentDescent/` (new files only; existing files stay unchanged). Size estimate: 3,000–6,000 lines.
-Written: 15 Dec 2026. Queued; its order among T013–T015 is the owner's call.
+Written: 15 Dec 2026. **Claimed 15 Dec 2026 by the reviewer's session (Claude), at the owner's request, while Gemini works on T012.**
+Shared definitions: `CongruentDescent/MonskyMatrix.lean` (`legAdd`, `monskyA`, `monskyD`, `monskyMatrix`, `monskyN`,
+`monskyCorank`, `OddPrimes`). Two branches: `deep/monsky-descent` (targets 1–2) and `deep/monsky-matrix` (targets 3–4 on the
+matrix side, and the parity law).
 
 ## Goal
 
