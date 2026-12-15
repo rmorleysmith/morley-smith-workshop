@@ -9457,7 +9457,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Geometric reading.**
   - A quaternary quadratic space has `SO(4) = (SL₂ × SL₂)/±1`, so its `Λ²` splits into self-dual and anti-self-dual
     halves. For `I_i⁻¹I_j` the halves are the trace-zero parts of the two orders it joins, the left order and the
-    right order. This is the split of `docs/STRUCTURES.md`'s key fact, now at the level of lattices.
+    right order. This is the Hodge-star splitting behind the Klein duality of 1.253, now at the level of lattices.
   - A genus-2 sum is therefore a product of two weight-`3/2` sums. It vanishes when either factor does:
     - **by symmetry when the sign is `−1`:** `S_i` depends only on the `w`-orbit, and `φ` is odd under `w`. This is the
       Klein isometry of 1.253 at 37.
