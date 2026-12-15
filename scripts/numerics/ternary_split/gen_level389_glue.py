@@ -14,6 +14,11 @@ checked exactly: iota^T (S_i + S_j) iota = 2 Lambda^2 G, iota^T (S_i - S_j) iota
 iota K = K iota = 2q, K = q a lam^T + 2 b mu^T + 2q C, lam^T iota = 2 l, mu^T iota = q l',
 S - c mu mu^T = q Q.
 
+The modules in the repository: Level389Row0a/b/c with the pairs (0, j), j = 0..10, 11..21, 22..32;
+Level389Pair00..22 with the 253 pairs (i, j), i <= j in the support of phi, in lexicographic
+order, eleven per module.  Level389Bilinear.lean is written by gen_level389_bilinear.py;
+Level389Row0.lean by hand.
+
 Usage:  gen_level389_glue.py <name> <i,j> <i,j> ...
 Writes $TERNARY_OUT/<name>.lean (one Lean module with the lattices and gluings) and, with the
 pseudo-name `base`, $TERNARY_OUT/Level389Base.lean (bounds and symmetry of the 33 lattices S_i).
@@ -163,6 +168,8 @@ def ldl(G):
 def glue(i, j):
     M = Q.lattice(i, j)
     n = qalg.lat_nrd(B, M)
+    # conjugation carries I_i^-1 I_j onto nrd(I_j)/nrd(I_i) * I_j^-1 I_i (used by TernaryGlue.swap)
+    assert qalg.lat_scale(qalg.lat_conj(M), Fr(Q.norms[i]) / Fr(Q.norms[j])) == Q.lattice(j, i)
     G0 = qalg.int_gram(B, M, 1 / n)
     G, U = qalg.lll_gram(G0)
     basis = [tuple(sum(Fr(U[l][k]) * M[l][c] for l in range(4)) for c in range(4))

@@ -182,4 +182,88 @@ def TernaryGlue.ofCert {N : ℕ} (L : EvenQuatGram N) (S₁ S₂ : Matrix (Fin 3
   bound₁ := bound₁
   bound₂ := bound₂
 
+/-! ## Swapping the two halves -/
+
+/-- The swap `(v₀, …, v₅) ↦ (v₃, v₄, v₅, v₀, v₁, v₂)` of the two halves of `ℤ⁶`. -/
+def swapVec (v : Fin 6 → ℤ) : Fin 6 → ℤ := ![v 3, v 4, v 5, v 0, v 1, v 2]
+
+/-- The matrix of `swapVec`. -/
+def swapMat : Matrix (Fin 6) (Fin 6) ℤ :=
+  !![0, 0, 0, 1, 0, 0; 0, 0, 0, 0, 1, 0; 0, 0, 0, 0, 0, 1;
+    1, 0, 0, 0, 0, 0; 0, 1, 0, 0, 0, 0; 0, 0, 1, 0, 0, 0]
+
+theorem swapMat_mulVec (v : Fin 6 → ℤ) : swapMat *ᵥ v = swapVec v := by
+  funext i
+  fin_cases i <;> simp [swapMat, swapVec, Matrix.mulVec, dotProduct, Fin.sum_univ_six]
+
+theorem swapVec_swapVec (v : Fin 6 → ℤ) : swapVec (swapVec v) = v := by
+  funext i
+  fin_cases i <;> rfl
+
+theorem N₁_swapVec (S : Matrix (Fin 3) (Fin 3) ℤ) (v : Fin 6 → ℤ) : N₁ S (swapVec v) = N₂ S v :=
+  rfl
+
+theorem N₂_swapVec (S : Matrix (Fin 3) (Fin 3) ℤ) (v : Fin 6 → ℤ) : N₂ S (swapVec v) = N₁ S v :=
+  rfl
+
+theorem swapVec_dotProduct (a v : Fin 6 → ℤ) : swapVec a ⬝ᵥ v = a ⬝ᵥ swapVec v := by
+  simp [swapVec, dotProduct, Fin.sum_univ_six]
+  ring
+
+theorem muL_swapVec (mu v : Fin 6 → ℤ) : muL (swapVec mu) v = muR mu (swapVec v) := rfl
+
+theorem muR_swapVec (mu v : Fin 6 → ℤ) : muR (swapVec mu) v = muL mu (swapVec v) := rfl
+
+/-- **The swapped gluing**: `L → S₂ ⊕ S₁`, with `κ` replaced by `−κ`. With the conjugation
+`x ↦ x̄`, which carries `I_i⁻¹ I_j` to a multiple of `I_j⁻¹ I_i` and preserves the normalised norm
+form, it is the gluing of `I_j⁻¹ I_i` from that of `I_i⁻¹ I_j`. -/
+def TernaryGlue.swap {N : ℕ} (g : TernaryGlue N) : TernaryGlue N where
+  L := g.L
+  S₁ := g.S₂
+  S₂ := g.S₁
+  ι := swapMat * g.ι
+  q := g.q
+  κ := -g.κ
+  c := g.c
+  lam := swapVec g.lam
+  mu := swapVec g.mu
+  hq := g.hq
+  hq2 := g.hq2
+  hκ := neg_ne_zero.mpr g.hκ
+  hc := g.hc
+  form_add p := by
+    rw [← Matrix.mulVec_mulVec, swapMat_mulVec, ← N₂_swapVec g.S₂, ← N₁_swapVec g.S₁,
+      swapVec_swapVec, add_comm, g.form_add]
+  form_sub p := by
+    rw [← Matrix.mulVec_mulVec, swapMat_mulVec, ← N₂_swapVec g.S₂, ← N₁_swapVec g.S₁,
+      swapVec_swapVec, neg_mul, ← g.form_sub]
+    ring
+  inj x y h := by
+    apply g.inj
+    have h' := congrArg swapVec h
+    simp only [← Matrix.mulVec_mulVec, swapMat_mulVec, swapVec_swapVec] at h'
+    exact h'
+  range_iff v := by
+    rw [swapVec_dotProduct, swapVec_dotProduct, ← g.range_iff]
+    constructor
+    · rintro ⟨p, hp⟩
+      refine ⟨p, ?_⟩
+      rw [← hp, ← Matrix.mulVec_mulVec, swapMat_mulVec, swapVec_swapVec]
+    · rintro ⟨p, hp⟩
+      refine ⟨p, ?_⟩
+      rw [← Matrix.mulVec_mulVec, hp, swapMat_mulVec, swapVec_swapVec]
+  par v := by
+    have := g.par (swapVec v)
+    rwa [N₁_swapVec, N₂_swapVec, add_comm, ← swapVec_dotProduct] at this
+  sq₁ v := by
+    have := g.sq₂ (swapVec v)
+    rwa [N₂_swapVec, ← muL_swapVec] at this
+  sq₂ v := by
+    have := g.sq₁ (swapVec v)
+    rwa [N₁_swapVec, ← muR_swapVec] at this
+  d₁ := g.d₂
+  d₂ := g.d₁
+  bound₁ := g.bound₂
+  bound₂ := g.bound₁
+
 end TauTrack.TernarySplit
