@@ -100,11 +100,23 @@ T012 (Gemini, pull request 29) was reviewed and merged on 15 Dec 2026. It gives 
 `ofEtaUnitPoly`, the eta lemma for every level, and the prime-level packaging theorem (STRUCTURES 1.303). T015 was
 built here (1.301): Monsky's criterion, Iskra's family for every `k`, and the parity law of the matrix.
 
-## Next: T014
+## Done: T014 (15 Dec 2026)
 
-`open/T014-hecke-charts-67-109.md`: Hecke charts for 67a1 and 109a1 (1.300). Its Stage 2 is settled: (S3) is used only
-modulo `p`. T012's report §2.4 holds the Stage 0 numbers. Start it from the tip of `deep/2026-12-14-part2`. T013
-(`Ш(M19)[3]`) follows.
+`done/T014-hecke-charts-67-109.md`, merged through pull request 30 (STRUCTURES 1.311). It proves strong BSD for 67a1 and
+109a1 through Hecke charts, and strong BSD at a prime level from one chart per prime (`HeckePackaging`).
+
+## Next: T017
+
+`open/T017-prime-level-batch.md` covers strong BSD for 89b, 113a, 233a, 139a and 179a, and a generator, with the
+Neumann–Setzer family `N = u² + 64` as the stretch goal. Start it from the tip of `deep/2026-12-14-part2`. Gemini's
+Stage 0 results (15 Dec) settle three points:
+- Weight-12 Bézout identities against `η(τ)¹²η(Nτ)¹²` remove the `M_A` and `M_C` Sturm certificates at all five
+  levels.
+- At 179, `ℓ = 2` alone separates the poles. The second chart named in the task is not needed, because Kolyvagin runs
+  at odd `p`, and `a₂ = 2` is a unit there.
+- The family has integral models `[1, k, 0, 4, 4k + 1]` and `[1, k, 0, −1, 0]` with `u = 4k + 1`.
+
+T013 (`Ш(M19)[3]`) follows.
 
 Queued after T014, then claimed and done here on 15 Dec 2026: `done/T016-gross-ternary-389.md` (1.306, 1.307). It proves Gross's ternary relation at 389 through weight 2 and
 Sturm's bound, and the ternary split at every prime (STRUCTURES 1.305).

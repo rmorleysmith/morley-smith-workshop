@@ -9792,3 +9792,49 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
       It therefore follows from a finite check to Sturm's bound.
     - For all `m` at once it is Eichler's commutation relation, which is not proved.
   - **The completeness of the class list** (Eichler's mass formula proper).
+
+### 1.311 Strong BSD for 67a1 and 109a1 through Hecke charts; strong BSD at prime level from per-prime chart data (15 Dec 2026)
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; no hypotheses). Task T014 was done by Gemini, pull
+  request 30, and reviewed. There are 70 new modules: `HeegnerDenom/` (16), `Level67/` (25) and `Level109/` (28).
+  The only change to an existing file adds 261 lines to `Kolyvagin/Main.lean` and removes nothing. Script:
+  `scripts/numerics/hecke_charts_67_109.py`. A full capped build of the merged library (12 GB cap) exits 0. It rebuilt 406 modules in 28 minutes with a peak of 8.9 GB, and T014's folders have no warnings.
+- **Statement.**
+  - **`strongBSD_curve67a1`** (`67a1 = [0, 1, 1, −12, −21]`) and **`strongBSD_curve109a1`**
+    (`109a1 = [1, −1, 0, −8, −7]`): `FormalConjectures.StrongBSD` with no hypotheses. The `_full` forms also give
+    rank 0, `Ш = 0` and `BirchSwinnertonDyer`.
+  - Each curve has `Δ = −N`, trivial torsion and `T₀ = O`, so no Fricke chart is available.
+  - The Hecke chart at `ℓ = 2` comes from `a₂ = 2` at 67 and `a₂ = 1` at 109. The pole polynomials are Hilbert class
+    polynomials: `D₁₀₉(j) = H₋₁₆(j)` and `D₆₇(j) = H₋₆₇(j)·H₋₂₈(j)`.
+  - Modularity (`modularity_E67Q`, `modularity_E109Q`, for every `n`) comes from quaternary theta lattices and a
+    Honda-type parametrisation relation (`HondaParam.frobeniusTrace_eq_of_rel`).
+  - **General results:**
+    - **`HeckeBezout.ofPolyJ`**: a Bézout certificate for `P(j)` against its Hecke resultant gives a chart at any
+      prime `ℓ ∤ N`. **`PhiTwo`** proves the explicit `Φ₂` once for all levels.
+    - **`(S3ₖ)`**: `RingClassHeegnerPointsMul`, Kolyvagin's axioms with a multiplier `k`, and `(k : 𝔽_p) ≠ 0` is
+      enough. `(S3)` is the case `k = 1` (`ofOne`), and every earlier statement in `Main.lean` is unchanged.
+    - **`SystemHecke`**: a Kolyvagin system in a Hecke chart at any prime level. Two charts whose `a_ℓ` are coprime
+      cover every `p` (`exists_ringClassHeegnerPointsMul_of_two_hecke`).
+    - **`BridgeOfA`**: when `T₀ = O`, the certificate `C` follows from `A` by Riemann's removable-singularity
+      theorem.
+    - **`HeckePackaging`**: `strongBSD_of_prime_level_chart_separation` gives strong BSD at a prime level from a
+      Fricke or Hecke chart per prime. Its specialisation `strongBSD_of_prime_level_hecke_trivial_torsion` covers
+      `Δ = −N` with trivial torsion.
+- **What it shows.** With T012 (1.303), strong BSD at a prime level comes down to per-curve data:
+  - modularity;
+  - a chart for each prime: Fricke when `T₀ ≠ O`, Hecke otherwise;
+  - the base Heegner point and its saturation;
+  - `Ш[p]` for `p ∣ 2m`.
+
+  Every general step is proved once. Task T017 applies this to the remaining prime conductors of rank 0 below 300.
+- **Reviewer's checks.**
+  - PARI, independent of Gemini's code. Both curves have conductor `N = |Δ|`, trivial torsion, Tamagawa number 1,
+    analytic rank 0, `L/Ω = 1` and root number `+1`; `a₂ = 2` at 67 and `a₂ = 1` at 109. `polclass` gives
+    `H₋₁₆ = x − 287496`, `H₋₆₇ = x + 147197952000` and `H₋₂₈ = x − 16581375`.
+  - Gemini's script reruns under a 4 GB cap and prints `ALL T014 STAGE 0 EXACT CHECKS PASSED`.
+  - Read in the diff: the change to `Main.lean` only adds lines, and `ofOne` gives back `(S3)`.
+- **Links.**
+  - Our Brandt systems (1.309, 1.310) are being generated at 67 and 109 (branch `deep/quat-any-prime`), next to
+    Gemini's theta lattices there.
+  - Heegner points reduce to supersingular points, so the chart data and the Brandt module meet through Gross's
+    formula. That link is classical and is not formalised.
