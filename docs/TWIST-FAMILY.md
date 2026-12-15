@@ -52,6 +52,9 @@ and `w(M17) = w(M19) = −1` (script, items 3–6).
 | **`M17(ℚ) = ℤ·(−3, 85) ⊕ ℤ/2·(−20, 0)`** | `zmultiples_Pm17_sup_zmultiples_T2_eq_top`, `zmultiples_Pm17_inf_zmultiples_T2_eq_bot`, `exists_eq_zsmul_Pm17`, `zsmul_Pm17_add_injective` | `Generator17.lean` |
 | `#Sel₂(M17/ℚ) = 4` | `ShaTwo17.card_selmerGroup₂_modelM17_eq_four` | `ShaTwo17.lean` |
 | **`Ш(M17/ℚ)[2] = 0`**; `Ш(M17/ℚ)[p] = 0` for every prime `p` | `sha_torsionBy_two_M17`, `sha_torsionBy_prime_M17` | `ShaTwo17.lean` |
+| `#Sel₂(M19/ℚ) = 2`; `M19(ℚ)[2] = 0` | `ShaTwo19.card_selmerGroup₂_M19_eq_two`, `card_ker_nsmul_two_modelM19` | `ShaTwo19.lean` |
+| **`Ш(M19/ℚ)[2] = 0`**; `Ш(M19/ℚ)[p] = 0` for every prime `p ≠ 3` | `sha_torsionBy_two_M19`, `sha_torsionBy_prime_M19` | `ShaTwo19.lean` |
+| `L′(f₃₇, 1) ≠ 0`, the simple zero and analytic rank one of `newform37`, from the general certificate | `Deriv37.deriv_L_newform37_ne_zero_cert`, `analyticOrderAt_L_newform37_cert`, `analyticRank_newform37_cert` | `Deriv37.lean` |
 
 All of these have `#print axioms` equal to `[propext, Classical.choice, Quot.sound]`.
 
@@ -184,28 +187,90 @@ the `K₁`-component of every local point to a square: `1 + i ↦ 5` (non-square
 (`S51.ShaTwo.sha_torsionBy_two_eq_bot`) gives `Ш[2] = 0`. No 2-adic condition is needed, in contrast
 to `17a1` (rank 0), where the 2-adic condition cuts `Sel₂` to order 2.
 
+**`Ш(M19)[2]`** (`ShaTwo19.lean`). `M19` is its own model `Y² = f(X)`,
+`f = X³ − 2X² − 36X + 118`, `disc f = −2²·19³`. The étale algebra `ℚ[T]/(f)` is the cubic field of
+`GenusOneBSD/Cubic76.lean` (`θ = (4T² + 9T − 120)/19`, `θ³ + 2θ² + 4θ + 2 = 0`, `T = −4θ² − 5θ − 8`):
+class number 1, unit rank 1, `(2) = (θ)³`. Since `v₁₉(disc f) = 3`, TauCeti's criterion gives even
+valuations only outside `{2, 19}`, and `(19) = 𝔭²𝔮` with `𝔭 = (θ + 3)`, `𝔮 = (4θ + 3)`,
+`(θ + 3)²(4θ + 3) = 19(θ + 1)²`. The prime `𝔮` is the completion `ev : T ↦ e`, `e ≡ 3 (mod 19)` the
+simple root of `f` in `ℤ₁₉` (Hensel from `θ_𝔮 ≡ 4`). On `M19(ℚ₁₉)` the valuation of `x − e` is even:
+`f = (X − e)h` with `h ≡ (X − 9)² (mod 19)` and `h(e) = f′(e)` a unit, so either `v(x) < 0` and
+`v(x) = v(x − e)` is even, or `x − e` is a unit, or `h(x)` is a unit and `v(x − e) = v(y²)`; at
+`x = e` the Kummer image is `f′(e)`. A lemma on additive functions vanishing off two principal
+primes (`additive_eq_of_two_primes`), applied to `v₁₉ ∘ N` and `v₁₉ ∘ ev`, turns square norm and even
+`ev`-valuation into even valuations at `𝔭` and `𝔮`; at `(θ)` square norm suffices. So
+`Sel₂ ⊆ A(∅, 2) = ⟨−1, θ + 1⟩` (order 4), and `N(−1) = −1` leaves `#Sel₂ ≤ 2`. Rank one gives
+`#Sel₂ = 2`, `M19(ℚ)[2] = 0` and `Ш(M19)[2] = 0`. As for `M17`, no condition at `ℚ₂` or `ℝ` is used.
+
+**37a1 from the general certificate** (`Deriv37.lean`). `newform37` has Fricke sign `+1`
+(`frickeSign_newform37`), i.e. `f(−1/(37z)) = 37z²f(z)` (`newform37_frickeGL_smul`), and its
+coefficients are those of 37a1 (`EichlerShimura37.modularity_E37Q`), so `|aₘ| ≤ m²` by Hasse. At
+level 37, `x = 2π/√37 = 1.0329…` is large, and the certificate needs only `a₁ = 1`, `a₂ = −2`:
+`J(x) ≥ 0.18721` (true `0.20102…`), `2J(2x) ≤ 0.0595`, tail `Σ_{m≥3} m² J(m x) ≤ 0.0657`. Since
+`x > 1`, `e^{−x}` is enclosed as `(e^{−x/2})²` (Taylor at `x/2`). The file gives the three
+statements of `BSDLadder/Rank37Derivative.lean` (`deriv_L_newform37_ne_zero`,
+`analyticOrderAt_L_newform37`, `analyticRank_newform37`) under the names `…_cert`; their types are
+equal by `rfl`. Line counts: `Rank37Derivative.lean` 496 lines (with `Rank37Integrals.lean`, 267
+lines, for `J`); `Deriv37.lean` 241 lines (header 41, Fricke relation and coefficients 41, enclosures, bounds and
+`cert37` 117, the three statements and the exact derivative 42), on top of the general `DerivSeries.lean` (534) and `JBounds.lean` (272),
+which also serve `M17` and `M19`. Retiring `Rank37Derivative.lean` needs two moves first:
+`DerivSeries.lean` imports it (through `Rank389Factor.lean`, for the generic
+`Rank389.hasDerivAt_L_one_of_eq_zero`, `levelFactor_one`, `L_eq_mul_levelFactor`, and directly for
+`Rank37.continuousOn_resToImagAxis`), and `modularity_E37Q` sits in `EichlerShimura37.lean`, which
+imports `Rank37Clause.lean`, which imports `Rank37Derivative.lean`. The generic lemmas and the
+modularity of 37a1 do not depend on the old certificate, so both moves are file splits.
+
 ## 4. What remains
 
 1. **The full BSD formula.** PARI gives `L′(M, 1)/(Ω c R/T²) = 1` to 37 digits for both curves
    (script), i.e. `#Ш_an = 1`. The Lean side has `Ш(M17)[p] = 0` for every prime `p` and
-   `Ш(M19)[p] = 0` for `p ≥ 5`; the regulator, the real period, the finiteness of `Ш` and
-   `Ш(M19)[2]`, `Ш(M19)[3]` remain.
-2. **`Ш(M19)[2]`.** `M19(ℚ)[2] = 0` and rank one, so `#Sel₂ ≤ 2` is needed. The étale algebra of
-   `x³ − 2x² − 36x + 118` is the cubic field of discriminant `−76` (`GenusOneBSD/Cubic76.lean`:
-   class number 1, unit rank 1, `(θ)` the only prime above 2). Two routes:
-   (a) directly: `v₁₉(disc) = 3`, so TauCeti's unramifiedness criterion (`v(disc) ≤ 1`) leaves the
-   primes `𝔭²𝔮 = (19)`; the prime `𝔮` (simple root `e ∈ ℤ₁₉`) is controlled by the 19-adic local
-   condition (`v(x − e)` is even on `M19(ℚ₁₉)`, `c₁₉ = 3` odd), `𝔭` by the norm, and then
-   `#A(∅, 2) = 4` with `N(−1) = −1` gives `#Sel₂ ≤ 2`;
-   (b) through the 3-isogenous curve `y² = x³ − 2x² + 4x − 2` (the twist of `19a3` by `−8`,
-   `Δ = −2⁶·19`, conductor 1216; PARI: same `aₙ`, 2-Selmer rank 1): there `v₁₉(disc) = 1` and
-   `−x` is a root of the `Cubic76` polynomial, so the computation of `GenusOneBSD/Selmer19a3.lean`
-   applies up to its last (2-adic) step and gives `#Sel₂ ≤ 2`; `Ш[2]` then passes to `M19` along
-   the 3-isogeny (`φ̂φ = [3]` is invertible on 2-torsion), which needs the functoriality of `Ш`
-   under isogenies.
+   `Ш(M19)[p] = 0` for every prime `p ≠ 3`; the regulator, the real period, the finiteness of `Ш`
+   and `Ш(M19)[3]` remain.
+2. **Retiring `Rank37Derivative.lean`.** The two file splits of §3 (the generic lemmas of
+   `Rank389Factor.lean` and `Rank37.continuousOn_resToImagAxis`; the modularity of 37a1 out of
+   `Rank37Clause.lean`), then `Rank37Clause.lean`, `Rank389Factor.lean` and
+   `GrossZagier/SiegelMetaplecticBSD.lean` read the `…_cert` statements of `Deriv37.lean`.
+   `Rank389Factor.deriv_L_newform37` (`L′ = 2x·S37`) has the analogue `deriv_L_newform37_eq_cert`
+   with the coefficients of 37a1 in place of those of the theta series.
 3. **`Ш(M19)[3]`.** Kolyvagin's theorem in the corpus needs `ρ̄_{E,3}` surjective, which fails for
-   `19a1` (rational 3-torsion). The 3-isogeny descent of `GenusOneBSD/ShaThree19.lean` is the
-   template.
+   `19a1` (rational 3-torsion). The odd-degree descent of 1.293 does not apply as it is: its
+   Direction A (`selmerGroup_dual_eq_bot_and_card_selmerGroup_le_of_odd_prime_isogeny`) needs a
+   rational kernel point `P₀ ∈ E₁(ℚ)` and `|Δᵢ| = N^{kᵢ}` with `N` prime. The class of `M19` is
+   `{M19, W₁, W₂}` (3-isogenies `M19 — W₁`, `M19 — W₂`, a 9-isogeny `W₁ — W₂`), the twists by `−8`
+   of `{19a1, 19a2, 19a3}`; no curve in it has a rational 3-torsion point, the levels are
+   `2⁶·19`, and both kernels are twisted: for `φ : W₂ → M19`, `W₂ : y² = x³ − 2x² + 4x − 2`
+   (`Δ = −2⁶·19`, `c₁₉ = 1`; the twist of 19a3), `ker φ = {O, (0, ±√−2)} ≅ ℤ/3 ⊗ χ₋₈ ≅ μ₃ ⊗ χ₂₄` and
+   `ker φ̂ ≅ μ₃ ⊗ χ₋₈`. In Cohen–Pazuki form `M19 : y² = X³ − 2(4X − 19)²` (`X = x + 10`). No
+   statement in 1.293 moves `Ш` across an isogeny either, and none would help, since no curve in
+   the class has a known `Ш[3]`. A twisted Direction A, with the numerical facts in the script
+   (item 11):
+   * **(P1) The isogeny over `ℚ`.** TauCeti's `veluIsogeny` needs a subgroup of `W(ℚ)`;
+     `Velu/Descent.lean` descends the quotient curve of a Galois-stable kernel, not the isogeny.
+     Needed: `φ : W₂ → M19` over `ℚ` (Vélu's `X`, `Y` are fixed by `Gal(ℚ(√−2)/ℚ)`,
+     `functionFieldGaloisAction_veluX/Y`), `deg φ = 3`, `φ*ω = ω` on the right model.
+   * **(P2) Twisted Kummer theory.** For a quadratic field `F` with character `ψ`, `√−3 ∉ F`:
+     restriction `H¹(ℚ, μ₃ ⊗ ψ) → H¹(F, μ₃) = Fˣ/Fˣ³` is injective (inflation–restriction,
+     `(μ₃ ⊗ ψ)^{G_F} = μ₃(F) = 1`; TauCeti's `ClassFieldTheory.kummerEquiv`), compatibly with the
+     completions. Over `F₂ = ℚ(√−2)` the Weil pairing with `(0, √−2)` identifies `ker φ̂` with `μ₃`;
+     over `F₁ = ℚ(√6)`, `ker φ ≅ μ₃` (`χ₋₈ = χ₋₃` on `G_{F₁}`). At 2 both `H¹(ℚ₂, ·)` vanish
+     (`√−2, √6 ∉ ℚ₂`), and `H¹(ℝ, ·) = 0`.
+   * **(P3) Arithmetic.** `h(ℚ(√−2)) = h(ℚ(√6)) = 1`; units `±1` and `±(5 + 2√6)^ℤ`;
+     `3 = (1 + √−2)(1 − √−2)`, `19 = (1 + 3√−2)(1 − 3√−2) = (5 + √6)(5 − √6)`, `2` and `3`
+     ramified in `ℚ(√6)`. Kummer classes unramified outside `{3, 19}` whose norm is a cube:
+     `⟨(1 + √−2)/(1 − √−2), (1 + 3√−2)/(1 − 3√−2)⟩` for `φ̂`, `⟨5 + 2√6, (5 + √6)/(5 − √6)⟩` for
+     `φ`, each of order 9 modulo cubes.
+   * **(P4) Local facts.** `Sel_φ̂(M19) = 0`: the local condition of `φ̂` at 19 is 0 (index product
+     formula with `c₁₉(M19)/c₁₉(W₂) = 3`, as in Direction A), and the first group injects into
+     `ℚ₁₉ˣ/ℚ₁₉ˣ³` (`v₁₉`, and `(1 + 6)/(1 − 6) ≡ 10` is not a cube mod 19). `#Sel_φ(W₂) ≤ 3`: the
+     second group injects into `ℚ₃(√6)ˣ/cubes` (PARI's `nfislocalpower`; in Lean a congruence
+     modulo `9` in `ℤ[√6]`), so the `φ`-Selmer group strict at 3 is 0, and TauCeti's orthogonality
+     bound at `S = {3}` with `[H¹(ℚ₃) : H¹_φ̂(ℚ₃)] ≤ 3` (Kummer ratio 1 at 3) gives `#Sel_φ ≤ 3`.
+   * **Assembly.** `#Sel₃(M19) ≤ #Sel_φ̂(M19)·#Sel_φ(W₂) ≤ 3` (`Szpiro.ShaFive`'s
+     `card_selmerGroup_degree_le`, as in `ShaThree19.lean`), and `#Sel₃ = 3^{rank}·#M19(ℚ)[3]·#Ш[3]`
+     with rank 1 gives `Ш(M19)[3] = 0`.
+   (P1) and (P2) are general (any Galois-stable kernel of prime order; any quadratic `ψ`), (P3) and
+   (P4) finite computations; the size is that of `GenusOneBSD/ShaThree19*.lean` (1856 lines) plus
+   (P1) and (P2), about 2000 lines in all.
 
 ## 5. What generalises
 
@@ -240,3 +305,6 @@ to `17a1` (rank 0), where the 2-adic condition cuts `Sel₂` to order 2.
   J. E. Cremona, *Algorithms for modular elliptic curves* (1997, §2.13): `L^{(r)}(f, 1)` as a series
   in `aₙ` and the functions `G_r(2πn/√N)`; for `r = 1`, `G₁(y) = E₁(y)`, and `2x Σ aₘ J(m x)` is
   `2 Σ (aₘ/m) E₁(2πm/√N)`.
+* H. Cohen and F. Pazuki, *Elementary 3-descent with a 3-isogeny*, Acta Arith. 140 (2009)
+  (recalled): the normal form `y² = x³ + D(ax + b)²` and the Selmer groups of a 3-isogeny with
+  kernel `{O, (0, ±b√D)}` inside `ℚ(√D)ˣ/cubes` and `ℚ(√−3D)ˣ/cubes`.
