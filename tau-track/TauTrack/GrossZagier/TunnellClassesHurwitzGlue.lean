@@ -64,7 +64,7 @@ theorem two_pow_mul_ncard {α : Type*} (X : Set α) (hX : X.Finite) (T : Finset 
       rw [← Set.ncard_union_eq hd h1 h2]
       congr 1
       ext x
-      simp only [Set.mem_union, Set.mem_setOf_eq]
+      simp only [Set.mem_union, Set.mem_ofPred_eq]
       tauto
     have hins : {x ∈ X | ∀ q ∈ insert p A, s q x} = {x ∈ X | s p x ∧ ∀ q ∈ A, s q x} := by
       ext x
@@ -117,7 +117,7 @@ theorem ncard_XSet_sep (N kp km : ℕ) (P : Q4 → Prop) :
   have hU : {x ∈ XSet N kp km | P x} =
       ⋃ i ∈ ((vec3 N ×ˢ vec3 N : Finset _) : Set _), f i '' pairSet kp km P i.1 i.2 := by
     ext ⟨α, β, yp, ym⟩
-    simp only [Set.mem_setOf_eq, Set.mem_iUnion, Set.mem_image, exists_prop]
+    simp only [Set.mem_ofPred_eq, Set.mem_iUnion, Set.mem_image, exists_prop]
     constructor
     · rintro ⟨⟨hα, hβ, hyp, hym⟩, hP⟩
       obtain ⟨a, ha, rfl⟩ := hα
@@ -162,7 +162,7 @@ theorem ncard_pairSet_true (kp km : ℕ) (a c : ℤ × ℤ × ℤ) :
 theorem intertwinerPairCount_eq_ncard (N kp km : ℕ) :
     intertwinerPairCount N kp km = (XSet N kp km).ncard := by
   have h := ncard_XSet_sep N kp km (fun _ ↦ True)
-  simp only [and_true, Set.setOf_mem_eq] at h
+  simp only [and_true, Set.ofPred_mem_eq] at h
   rw [h, intertwinerPairCount]
   exact Finset.sum_congr rfl fun a _ ↦ Finset.sum_congr rfl fun c _ ↦
     (ncard_pairSet_true kp km a c).symm
@@ -383,7 +383,7 @@ theorem glueCount_general {N Do e kp km : ℕ} (hDo_sq : Squarefree Do) (hDo_odd
     have h1 : {x ∈ XSet N kp km | ∀ q ∈ T, sgn q x} =
         {x ∈ XSet N kp km | HDvd (2 * N) (x.1 * (x.2.2.1 + x.2.2.2))} := by
       ext x
-      simp only [Set.mem_setOf_eq]
+      simp only [Set.mem_ofPred_eq]
       exact ⟨fun ⟨hx, h⟩ ↦ ⟨hx, (fine_iff hDo_sq hDo_odd hN2 h4p h4m hsum hx).mpr h⟩,
         fun ⟨hx, h⟩ ↦ ⟨hx, (fine_iff hDo_sq hDo_odd hN2 h4p h4m hsum hx).mp h⟩⟩
     rw [h1, ncard_XSet_sep, fineCount]
@@ -442,7 +442,10 @@ theorem card_filter_primeDiscrsOf {Do : ℕ} (hDo : Int.IsFundamentalDiscr (Do :
     intro h
     exact hDo.ne_zero (by rw [h]; rfl)
   have hnat : ∀ P ∈ primeDiscrsOf hDo, primeOfPrimeDiscr P = P.natAbs := fun P hP ↦ by
-    rw [primeOfPrimeDiscr, if_neg (not_two_dvd_of_mem_odd hDo hodd' hP)]
+    rw [primeOfPrimeDiscr]
+    split_ifs with h
+    · exact absurd h (not_two_dvd_of_mem_odd hDo hodd' hP)
+    · rfl
   refine Finset.card_bij (fun P _ ↦ primeOfPrimeDiscr P) ?_ ?_ ?_
   · intro P hP
     rw [Finset.mem_filter] at hP ⊢

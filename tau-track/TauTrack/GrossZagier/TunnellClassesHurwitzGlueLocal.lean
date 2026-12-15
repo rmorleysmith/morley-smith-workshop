@@ -258,7 +258,6 @@ theorem hdvd_two_pow_of_nrd (e : ℕ) {y : B2} (hy : y ∈ hurwitz) {k : ℤ}
         push_cast
         ring
       rw [this, hk]
-      push_cast
       ring
     have := (ih hy' hn).mul_of_div
     rw [pow_succ', ← mul_comm]

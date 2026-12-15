@@ -518,7 +518,8 @@ theorem gen_spec (hNM : (N : ℤ) = p * M) (hpM : ¬ (p : ℤ) ∣ M) {α : B2} 
         rw [pow_two, mul_dvd_mul_iff_left (by exact_mod_cast hp.out.ne_zero)] at h2
         exact h2))
     exact ⟨g, hg0, hgp, hg⟩
-  rw [gen, dif_pos hex]
+  unfold gen
+  split_ifs
   exact hex.choose_spec
 
 theorem cancel_star_mul {g u u' : B2} (hg : nrd g = p) (h : star g * u = star g * u') :
