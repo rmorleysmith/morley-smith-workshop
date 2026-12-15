@@ -11025,6 +11025,27 @@ Done in Lean: 1–5, and the same at `D = −8` (`L(f ⊗ χ₋₈, 1) = ϖ/(2�
 Done in Lean: 1–3, 5. Open: 4 (odd-part local trace with the level and the modulus sharing 2; the coefficients as
 a genus sum).
 
+### Tunnell's theorem for every squarefree `n` (15 Dec 2026, `docs/TUNNELL-ALL-N.md`)
+
+1. **Twist at the primes.** `a_p(f₃₂) = 0` for `p ≢ 1 (mod 4)`, and `a_p(E_n) = (−n/p)a_p(E₁)` at good `p`. So
+   any completely multiplicative `c` with `c(p) = (−n/p)` at `p ≡ 1 (mod 4)`, `c(p)² = 1` at good `p`, and
+   `c(p) = 0` at odd `p | n` gives `a_k(E_n) = c(k)a_k(E₁)`. At `2` both sides vanish: for `n = 2m`, Tate's
+   step 11 fails modulo 8, so `E_{2m}` is minimal and additive at `2`.
+2. **Characters.** `c = χ_D` with `D ∈ {−n, n, −4n}` fundamental. For `n = 2m`, `m ≡ 3 (mod 4)`, also
+   `c = χ_{−m}χ₈`. So `L(E_n, s) = L(f₃₂ ⊗ χ_D, s)`, which is entire.
+3. **Birch at level `N`.** For `f(−1/(Nz)) = c₀z²f(z)` and `ψ` primitive quadratic mod `r` prime to `N`, the
+   matrices `((Nuv+1)/r, u; Nv, r)` and the involution `u ↦ −(Nu)⁻¹` give
+   `W_{Nr²}(f ⊗ ψ) = (c₀ψ(−N)/N)(f ⊗ ψ)`. Hence `L(f ⊗ ψ, 1) = 0` when `c₀ψ(−N) = N`.
+4. **Classes 5, 7.** `c₀ = −32` for `f₃₂` and `χ_D(−2) = −1`, so `χ_D(−32) = −1`.
+5. **Class 6.** `g(z) = ζ₈⁻¹f₃₂(z + 1/8)` lies on `Γ₀(64)`, `g = f₃₂ ⊗ χ₈`, and `g(−1/(64z)) = −64z²g(z)` (from
+   `f₃₂(z + 1/4) = i f₃₂(z)`). Then `E_{2m} ↔ g ⊗ χ_{−m}` and `χ_{−m}(−64) = −1`.
+6. **Coefficients.** `x² + 2y²` misses `5, 7 (mod 8)` and `x² + 4y²` misses `3 (mod 4)`, so `c(n) = 0` in
+   classes 5, 6, 7.
+7. **Assembly.** With classes 1, 2 (1.283) and 3 (1.262), `L(E_n, 1) = c(n)²ϖ/(κ(n)√n)` for every squarefree
+   `n`. Under the rank clause, `n` is congruent iff `c(n) = 0`.
+
+Done in Lean: 1–7. Open: `c(n) ≠ 0 → n` not congruent without the rank clause (Coates–Wiles).
+
 ### Modularity at prime level by theta series (1.257–1.260)
 
 1. **Newform.** Sign `−1` (37a, 43, 53, 61, 389): the anti-invariant vector `(θ_1 − θ_2)/2` of the dual family
