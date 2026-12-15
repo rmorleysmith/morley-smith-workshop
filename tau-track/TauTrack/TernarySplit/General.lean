@@ -315,6 +315,205 @@ theorem cast_dotProduct_mulVec {n : ℕ} (M : Matrix (Fin n) (Fin n) ℤ) (w : F
 theorem cast_pfInt (w : Fin 6 → ℤ) : ((pfInt w : ℤ) : ℚ) = pf (toQ w) := by
   simp [pfInt, pf, toQ]
 
+/-! ## Positivity and the reduction mod `q` of a ternary form -/
+
+/-- The ternary form `tf S` as a dot product. -/
+theorem tf_eq_dotProduct (S : Matrix (Fin 3) (Fin 3) ℤ) (y : Fin 3 → ℤ) :
+    tf S (y 0) (y 1) (y 2) = y ⬝ᵥ (S *ᵥ y) := by
+  simp [LatticeCholesky.tf, dotProduct, Matrix.mulVec, Fin.sum_univ_three]
+  ring
+
+/-- **A positive definite ternary form is bounded below**: `|y|² ≤ tr(adj S)·yᵀ S y`, by
+Cauchy–Schwarz against the columns of `adj S`. -/
+theorem sum_sq_le_trace_adjugate_mul {S : Matrix (Fin 3) (Fin 3) ℤ} (hS : S.IsSymm)
+    (hdet : 0 < S.det) (hpos : ∀ y : Fin 3 → ℤ, y ≠ 0 → 0 < y ⬝ᵥ (S *ᵥ y)) (y : Fin 3 → ℤ) :
+    ∑ i, y i ^ 2 ≤ S.adjugate.trace * (y ⬝ᵥ (S *ᵥ y)) := by
+  have hnn : ∀ w : Fin 3 → ℤ, 0 ≤ w ⬝ᵥ (S *ᵥ w) := by
+    intro w
+    by_cases hw : w = 0
+    · simp [hw]
+    · exact (hpos w hw).le
+  have key : ∀ i, y i ^ 2 ≤ S.adjugate i i * (y ⬝ᵥ (S *ᵥ y)) := by
+    intro i
+    set v := S.adjugate *ᵥ Pi.single i 1 with hv
+    have hSv : S *ᵥ v = S.det • Pi.single i 1 := by
+      rw [hv, Matrix.mulVec_mulVec, Matrix.mul_adjugate, Matrix.smul_mulVec, Matrix.one_mulVec]
+    have hB : y ⬝ᵥ (S *ᵥ v) = S.det * y i := by
+      rw [hSv, dotProduct_smul, dotProduct_single, smul_eq_mul, mul_one]
+    have hB' : v ⬝ᵥ (S *ᵥ y) = S.det * y i := by
+      rw [dotProduct_mulVec_comm_of_isSymm hS, hB]
+    have hQv : v ⬝ᵥ (S *ᵥ v) = S.det * S.adjugate i i := by
+      rw [hSv, dotProduct_smul, dotProduct_single, smul_eq_mul, mul_one, hv,
+        Matrix.mulVec_single_one]
+      rfl
+    have hv0 : v ≠ 0 := by
+      intro h
+      rw [h, Matrix.mulVec_zero] at hSv
+      have := congrFun hSv i
+      simp at this
+      exact hdet.ne' this.symm
+    have hQvpos := hpos v hv0
+    have hadj : 0 < S.adjugate i i := by
+      rw [hQv] at hQvpos
+      exact pos_of_mul_pos_right hQvpos hdet.le
+    have hw := hnn ((v ⬝ᵥ (S *ᵥ v)) • y - (S.det * y i) • v)
+    simp only [Matrix.mulVec_sub, Matrix.mulVec_smul, dotProduct_sub, sub_dotProduct,
+      dotProduct_smul, smul_dotProduct, smul_eq_mul, hB, hB', hQv] at hw
+    have h1 : 0 ≤ S.det * S.adjugate i i *
+        (S.det * S.adjugate i i * (y ⬝ᵥ (S *ᵥ y)) - S.det ^ 2 * y i ^ 2) := by
+      linear_combination hw
+    have h2 : S.det ^ 2 * y i ^ 2 ≤ S.det * S.adjugate i i * (y ⬝ᵥ (S *ᵥ y)) := by
+      have := (mul_nonneg_iff_of_pos_left (mul_pos hdet hadj)).mp h1
+      linarith
+    have h3 : S.det * y i ^ 2 ≤ S.adjugate i i * (y ⬝ᵥ (S *ᵥ y)) := by
+      have h4 : S.det * (S.det * y i ^ 2) ≤ S.det * (S.adjugate i i * (y ⬝ᵥ (S *ᵥ y))) := by
+        linarith
+      exact le_of_mul_le_mul_left h4 hdet
+    nlinarith [sq_nonneg (y i)]
+  calc ∑ i, y i ^ 2 ≤ ∑ i, S.adjugate i i * (y ⬝ᵥ (S *ᵥ y)) := Finset.sum_le_sum fun i _ ↦ key i
+    _ = S.adjugate.trace * (y ⬝ᵥ (S *ᵥ y)) := by rw [← Finset.sum_mul]; rfl
+
+/-- The bound of `TernaryGlue`, with `d = tr(adj S)`. -/
+theorem bound_of_posDef {S : Matrix (Fin 3) (Fin 3) ℤ} (hS : S.IsSymm) (hdet : 0 < S.det)
+    (hpos : ∀ y : Fin 3 → ℤ, y ≠ 0 → 0 < y ⬝ᵥ (S *ᵥ y)) (a b e : ℤ) :
+    a ^ 2 + b ^ 2 + e ^ 2 ≤ ((S.adjugate.trace.toNat : ℕ) : ℤ) * tf S a b e := by
+  have htr : 0 ≤ S.adjugate.trace := by
+    have h := sum_sq_le_trace_adjugate_mul hS hdet hpos (Pi.single 0 1)
+    have hp := hpos (Pi.single 0 1) (by simp)
+    simp [Fin.sum_univ_three] at h
+    simp [single_dotProduct] at hp
+    by_contra hneg
+    push Not at hneg
+    nlinarith [mul_neg_of_neg_of_pos hneg hp]
+  rw [Int.toNat_of_nonneg htr]
+  have h := sum_sq_le_trace_adjugate_mul hS hdet hpos ![a, b, e]
+  rw [← tf_eq_dotProduct] at h
+  simpa [Fin.sum_univ_three, add_assoc] using h
+
+/-- In a definite algebra (`c₁, c₃ < 0`) the reduced norm is positive away from `0`. -/
+theorem qnrd_pos {c₁ c₃ : ℚ} (hc₁ : c₁ < 0) (hc₃ : c₃ < 0) {x : ℍ[ℚ, c₁, 0, c₃]} (hx : x ≠ 0) :
+    0 < qnrd x := by
+  have h13 : 0 < c₁ * c₃ := mul_pos_of_neg_of_neg hc₁ hc₃
+  have e0 := sq_nonneg x.re
+  have e1 := mul_nonneg (neg_nonneg.mpr hc₁.le) (sq_nonneg x.imI)
+  have e2 := mul_nonneg (neg_nonneg.mpr hc₃.le) (sq_nonneg x.imJ)
+  have e3 := mul_nonneg h13.le (sq_nonneg x.imK)
+  unfold qnrd
+  by_contra hle
+  push Not at hle
+  have z0 : x.re ^ 2 = 0 := by nlinarith
+  have z1 : -c₁ * x.imI ^ 2 = 0 := by nlinarith
+  have z2 : -c₃ * x.imJ ^ 2 = 0 := by nlinarith
+  have z3 : c₁ * c₃ * x.imK ^ 2 = 0 := by nlinarith
+  apply hx
+  ext
+  · simpa using z0
+  · simpa [hc₁.ne] using z1
+  · simpa [hc₃.ne] using z2
+  · simpa [h13.ne'] using z3
+
+/-- **Positive definiteness of a Gross lattice** from its quaternion realisation. -/
+theorem posDef_of_norm {c₁ c₃ : ℚ} (hc₁ : c₁ < 0) (hc₃ : c₃ < 0) {S : Matrix (Fin 3) (Fin 3) ℤ}
+    (hS : S.IsSymm) (hdet : S.det ≠ 0) {τ : Fin 3 → ℍ[ℚ, c₁, 0, c₃]}
+    (hnorm : ∀ y₀ y₁ y₂ : ℤ,
+      (tf S y₀ y₁ y₂ : ℚ) = qnrd ((y₀ : ℚ) • τ 0 + (y₁ : ℚ) • τ 1 + (y₂ : ℚ) • τ 2))
+    (y : Fin 3 → ℤ) (hy : y ≠ 0) : 0 < y ⬝ᵥ (S *ᵥ y) := by
+  set x : (Fin 3 → ℤ) → ℍ[ℚ, c₁, 0, c₃] :=
+    fun z ↦ ((z 0 : ℤ) : ℚ) • τ 0 + ((z 1 : ℤ) : ℚ) • τ 1 + ((z 2 : ℤ) : ℚ) • τ 2 with hx
+  have hQ : ∀ z, ((z ⬝ᵥ (S *ᵥ z) : ℤ) : ℚ) = qnrd (x z) := by
+    intro z
+    rw [← tf_eq_dotProduct, hnorm]
+  have hxadd : ∀ z z', x (z + z') = x z + x z' := by
+    intro z z'
+    simp only [hx, Pi.add_apply, Int.cast_add, add_smul]
+    abel
+  by_cases h0 : x y = 0
+  · exfalso
+    -- then `y` is in the radical: `S y = 0`
+    have hSy : S *ᵥ y = 0 := by
+      funext j
+      have h1 := hQ (y + Pi.single j 1)
+      have h2 := hQ y
+      have h3 := hQ (Pi.single j 1)
+      rw [hxadd, h0, zero_add] at h1
+      rw [h0] at h2
+      have hq0 : qnrd (0 : ℍ[ℚ, c₁, 0, c₃]) = 0 := by simp [qnrd]
+      rw [hq0] at h2
+      have e : (y + Pi.single j 1) ⬝ᵥ (S *ᵥ (y + Pi.single j 1)) =
+          y ⬝ᵥ (S *ᵥ y) + Pi.single j 1 ⬝ᵥ (S *ᵥ Pi.single j 1) + 2 * (S *ᵥ y) j := by
+        simp only [Matrix.mulVec_add, dotProduct_add, add_dotProduct]
+        rw [dotProduct_mulVec_comm_of_isSymm hS (Pi.single j 1) y, single_dotProduct,
+          single_dotProduct]
+        ring
+      have : (((S *ᵥ y) j : ℤ) : ℚ) = 0 := by
+        have := congrArg (fun t : ℤ ↦ (t : ℚ)) e
+        push_cast at this
+        linarith
+      simpa using this
+    apply hy
+    have := congrArg (S.adjugate *ᵥ ·) hSy
+    simp only [Matrix.mulVec_mulVec, Matrix.adjugate_mul, Matrix.smul_mulVec, Matrix.one_mulVec,
+      Matrix.mulVec_zero] at this
+    exact smul_right_injective _ hdet (this.trans (smul_zero _).symm)
+  · have := qnrd_pos hc₁ hc₃ h0
+    rw [← hQ] at this
+    exact_mod_cast this
+
+/-- **A form `≡ c·μ² mod q` with `det = 4q²` has `μ ≢ 0 mod q`**: otherwise `q ∣ S` and
+`q³ ∣ det S`. -/
+theorem exists_not_dvd_mu {q : ℕ} (hq : q.Prime) (hq2 : q ≠ 2) {S : Matrix (Fin 3) (Fin 3) ℤ}
+    (hS : S.IsSymm) (hdet : S.det = 4 * (q : ℤ) ^ 2) {c : ℤ} {μ : Fin 6 → ℤ}
+    (hsq : ∀ v, (q : ℤ) ∣ N₁ S v - c * muL μ v ^ 2) : ∃ i, ¬ (q : ℤ) ∣ μ i := by
+  by_contra h
+  push Not at h
+  have hpq : Prime (q : ℤ) := Nat.prime_iff_prime_int.mp hq
+  have hN : ∀ v, (q : ℤ) ∣ N₁ S v := by
+    intro v
+    have hmu : (q : ℤ) ∣ muL μ v := by
+      unfold muL
+      exact (((h 0).mul_right _).add ((h 1).mul_right _)).add ((h 2).mul_right _)
+    have := (hsq v).add ((dvd_pow hmu two_ne_zero).mul_left c)
+    simpa using this
+  have hq2' : ¬ (q : ℤ) ∣ 2 := by
+    intro hd
+    have := Int.le_of_dvd (by norm_num) hd
+    have h2 : (2 : ℤ) ≤ q := by exact_mod_cast hq.two_le
+    have : (q : ℤ) ≠ 2 := by exact_mod_cast hq2
+    omega
+  have hQ : ∀ w : Fin 3 → ℤ, (q : ℤ) ∣ w ⬝ᵥ (S *ᵥ w) := by
+    intro w
+    have e : N₁ S ![w 0, w 1, w 2, 0, 0, 0] = w ⬝ᵥ (S *ᵥ w) := by
+      rw [← tf_eq_dotProduct]
+      rfl
+    rw [← e]
+    exact hN _
+  have hsingle : ∀ i j, Pi.single i 1 ⬝ᵥ (S *ᵥ Pi.single j 1) = S i j := by
+    intro i j
+    simp [single_dotProduct]
+  have hoff : ∀ i j, (q : ℤ) ∣ S i j := by
+    intro i j
+    have hij : (q : ℤ) ∣ 2 * S i j := by
+      have h1 := hQ (Pi.single i 1 + Pi.single j 1)
+      simp only [Matrix.mulVec_add, dotProduct_add, add_dotProduct, hsingle] at h1
+      have := (h1.sub (hQ (Pi.single i 1))).sub (hQ (Pi.single j 1))
+      simp only [hsingle] at this
+      convert this using 1
+      rw [hS.apply i j]
+      ring
+    exact (hpq.dvd_or_dvd hij).resolve_left hq2'
+  set S' : Matrix (Fin 3) (Fin 3) ℤ := Matrix.of fun i j ↦ S i j / q
+  have hSS : S = (q : ℤ) • S' := by
+    ext i j
+    simp [S', Int.mul_ediv_cancel' (hoff i j)]
+  have hd := congrArg Matrix.det hSS
+  rw [Matrix.det_smul, Fintype.card_fin, hdet] at hd
+  have hq0 : (q : ℤ) ≠ 0 := by exact_mod_cast hq.ne_zero
+  have h4 : (q : ℤ) ∣ 4 := by
+    have : (q : ℤ) ^ 2 * 4 = (q : ℤ) ^ 2 * ((q : ℤ) * S'.det) := by linear_combination hd
+    exact ⟨S'.det, mul_left_cancel₀ (pow_ne_zero 2 hq0) this⟩
+  have : (q : ℤ) ∣ 2 * 2 := by norm_num; exact h4
+  rcases hpq.dvd_or_dvd this with h' | h' <;> exact hq2' h'
+
 /-- **A quaternion gluing** at the odd prime `q`: a lattice `I = ⊕ ℤ bᵢ` of `ℍ[ℚ, c₁, 0, c₃]`
 with norm form `tr (x ȳ)/n` an even quaternary lattice `L` of level `q`, bases `τ₁`, `τ₂` of
 Gross's lattices of its left and right orders (Gram matrices `S₁`, `S₂` of determinant `4q²`),
@@ -340,12 +539,10 @@ structure QuatGlue (q : ℕ) (c₁ c₃ : ℚ) where
   c : ℤ
   /-- The linear forms of the reduction mod `q`, `μ₁` on the first half and `μ₂` on the second. -/
   mu : Fin 6 → ℤ
-  /-- Positivity constant of `S₁`. -/
-  d₁ : ℕ
-  /-- Positivity constant of `S₂`. -/
-  d₂ : ℕ
   hq : q.Prime
   hq2 : q ≠ 2
+  hc₁ : c₁ < 0
+  hc₃ : c₃ < 0
   hn : n ≠ 0
   gram : ∀ i j, (L.G i j : ℚ) = 2 * qpolar (b i) (b j) / n
   symm₁ : S₁.IsSymm
@@ -364,9 +561,6 @@ structure QuatGlue (q : ℕ) (c₁ c₃ : ℚ) where
   sq₁ : ∀ v, (q : ℤ) ∣ N₁ S₁ v - c * muL mu v ^ 2
   sq₂ : ∀ v, (q : ℤ) ∣ N₂ S₂ v - c * muR mu v ^ 2
   odd : ∃ i, ¬ 2 ∣ diagLam S₁ S₂ i
-  mu_ne : ∃ i, ¬ (q : ℤ) ∣ mu i
-  bound₁ : ∀ a b e : ℤ, a ^ 2 + b ^ 2 + e ^ 2 ≤ d₁ * tf S₁ a b e
-  bound₂ : ∀ a b e : ℤ, a ^ 2 + b ^ 2 + e ^ 2 ≤ d₂ * tf S₂ a b e
 
 namespace QuatGlue
 
@@ -587,7 +781,7 @@ theorem range_iff (v : Fin 6 → ℤ) :
     simpa using this
   obtain ⟨i, hi⟩ := Q.odd
   have hj : ∃ j, ¬ (q : ℤ) ∣ Q.muS j := by
-    obtain ⟨j, hj⟩ := Q.mu_ne
+    obtain ⟨j, hj⟩ := exists_not_dvd_mu Q.hq Q.hq2 Q.symm₁ Q.det₁ Q.sq₁
     refine ⟨j, fun h ↦ hj ?_⟩
     unfold muS at h
     split_ifs at h
@@ -629,10 +823,12 @@ noncomputable def toTernaryGlue : TernaryGlue q where
   par := Q.par
   sq₁ := fun v ↦ by rw [Q.muL_muS]; exact Q.sq₁ v
   sq₂ := fun v ↦ by rw [Q.muR_muS_sq]; exact Q.sq₂ v
-  d₁ := Q.d₁
-  d₂ := Q.d₂
-  bound₁ := Q.bound₁
-  bound₂ := Q.bound₂
+  d₁ := Q.S₁.adjugate.trace.toNat
+  d₂ := Q.S₂.adjugate.trace.toNat
+  bound₁ := bound_of_posDef Q.symm₁ (by rw [Q.det₁]; have := Q.hq.pos; positivity)
+    (posDef_of_norm Q.hc₁ Q.hc₃ Q.symm₁ (by rw [Q.det₁]; have := Q.hq.pos; positivity) Q.norm₁)
+  bound₂ := bound_of_posDef Q.symm₂ (by rw [Q.det₂]; have := Q.hq.pos; positivity)
+    (posDef_of_norm Q.hc₁ Q.hc₃ Q.symm₂ (by rw [Q.det₂]; have := Q.hq.pos; positivity) Q.norm₂)
 
 /-- **The image of `ι` has index `2q`.** -/
 theorem index_range : (mulVecHom Q.ι).range.index = 2 * q := by

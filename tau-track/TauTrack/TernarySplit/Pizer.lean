@@ -132,12 +132,6 @@ theorem norm_S3 (y₀ y₁ y₂ : ℤ) :
   simp [LatticeCholesky.tf, S3, qnrd, τ3]
   ring
 
-theorem bound_S3 (a b e : ℤ) : a ^ 2 + b ^ 2 + e ^ 2 ≤ ((1 : ℕ) : ℤ) * tf (S3 k) a b e := by
-  simp only [LatticeCholesky.tf, S3]
-  simp
-  nlinarith [sq_nonneg (a + e), sq_nonneg b, sq_nonneg e, sq_nonneg a,
-    mul_nonneg (Int.natCast_nonneg k) (sq_nonneg b), mul_nonneg (Int.natCast_nonneg k) (sq_nonneg e)]
-
 /-- **Pizer's order at `p = 4k + 3` is a quaternion gluing.** -/
 def glue3 (hp : (4 * k + 3).Prime) : QuatGlue (4 * k + 3) (-1) (-(4 * (k : ℚ) + 3)) where
   b := b3 k
@@ -150,10 +144,10 @@ def glue3 (hp : (4 * k + 3).Prime) : QuatGlue (4 * k + 3) (-1) (-(4 * (k : ℚ) 
   ι := ι3 k
   c := 1
   mu := mu3
-  d₁ := 1
-  d₂ := 1
   hq := hp
   hq2 := by omega
+  hc₁ := by norm_num
+  hc₃ := neg_neg_of_pos (by positivity)
   hn := one_ne_zero
   gram := fun i j ↦ by
     fin_cases i <;> fin_cases j <;> simp [L3, G3, b3, qpolar] <;> ring
@@ -180,13 +174,6 @@ def glue3 (hp : (4 * k + 3).Prime) : QuatGlue (4 * k + 3) (-1) (-(4 * (k : ℚ) 
   sq₁ := fun v ↦ ⟨v 1 ^ 2 + v 2 ^ 2, by simp [N₁, LatticeCholesky.tf, S3, muL, mu3]; ring⟩
   sq₂ := fun v ↦ ⟨v 4 ^ 2 + v 5 ^ 2, by simp [N₂, LatticeCholesky.tf, S3, muR, mu3]; ring⟩
   odd := ⟨1, by simp [diagLam, S3]; omega⟩
-  mu_ne := ⟨0, by
-    simp only [mu3, Matrix.cons_val_zero]
-    intro h
-    have := Int.le_of_dvd two_pos h
-    omega⟩
-  bound₁ := bound_S3 k
-  bound₂ := bound_S3 k
 
 /-- **The ternary split at `p = 4k + 3`**: the orbital sums of the norm form of Pizer's order
 are `∑_{h² ∣ m} h·ε_p(m/h²)·R_{S(O)}(m/h²)²`. -/
@@ -344,23 +331,6 @@ theorem norm_S5 (y₀ y₁ y₂ : ℤ) :
   simp [LatticeCholesky.tf, S5, qnrd, τ5]
   ring
 
-theorem tf_S5 (a b e : ℤ) : 2 * tf (S5 k) a b e =
-    b ^ 2 + 2 * (8 * k + 5) * (a + b + 2 * e) ^ 2 + (8 * k + 5) * (2 * a + b) ^ 2 := by
-  simp [LatticeCholesky.tf, S5]
-  ring
-
-theorem bound_S5 (a b e : ℤ) : a ^ 2 + b ^ 2 + e ^ 2 ≤ ((8 : ℕ) : ℤ) * tf (S5 k) a b e := by
-  have h := tf_S5 k a b e
-  have hk : (0 : ℤ) ≤ k := Int.natCast_nonneg k
-  have hX := sq_nonneg (a + b + 2 * e)
-  have hY := sq_nonneg (2 * a + b)
-  have hXk := mul_nonneg hk hX
-  have hYk := mul_nonneg hk hY
-  push_cast
-  nlinarith [sq_nonneg (2 * a + b - b), sq_nonneg (a + b + 2 * e - a - b), sq_nonneg (a - b),
-    sq_nonneg (a + b), sq_nonneg (b + 2 * e), sq_nonneg (a + 2 * e), sq_nonneg b,
-    sq_nonneg (a + b + e), sq_nonneg (2 * e - a)]
-
 /-- **Pizer's order at `p = 8k + 5` is a quaternion gluing.** -/
 def glue5 (hp : (8 * k + 5).Prime) : QuatGlue (8 * k + 5) (-2) (-(8 * (k : ℚ) + 5)) where
   b := b5 k
@@ -373,10 +343,10 @@ def glue5 (hp : (8 * k + 5).Prime) : QuatGlue (8 * k + 5) (-2) (-(8 * (k : ℚ) 
   ι := ι5 k
   c := 12 * k + 8
   mu := mu5
-  d₁ := 8
-  d₂ := 8
   hq := hp
   hq2 := by omega
+  hc₁ := by norm_num
+  hc₃ := neg_neg_of_pos (by positivity)
   hn := one_ne_zero
   gram := fun i j ↦ by
     fin_cases i <;> fin_cases j <;> simp [L5, G5, b5, qpolar] <;> ring
@@ -411,13 +381,6 @@ def glue5 (hp : (8 * k + 5).Prime) : QuatGlue (8 * k + 5) (-2) (-(8 * (k : ℚ) 
   sq₂ := fun v ↦ ⟨3 * v 3 ^ 2 + 4 * v 3 * v 4 + 4 * v 3 * v 5 + 4 * v 4 * v 5 + 4 * v 5 ^ 2,
     by simp [N₂, LatticeCholesky.tf, S5, muR, mu5]; ring⟩
   odd := ⟨0, by simp [diagLam, S5]; omega⟩
-  mu_ne := ⟨1, by
-    simp only [mu5, Matrix.cons_val_one, Matrix.cons_val_zero]
-    intro h
-    have := Int.le_of_dvd one_pos h
-    omega⟩
-  bound₁ := bound_S5 k
-  bound₂ := bound_S5 k
 
 /-- **The ternary split at `p = 8k + 5`.** -/
 theorem orbitalSum_L5 (hp : (8 * k + 5).Prime) {m : ℕ} (hm : 0 < m) :
