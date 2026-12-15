@@ -3,7 +3,7 @@ import TauTrack.TernarySplit.General
 /-!
 # Pizer's maximal orders: the ternary split with the prime as a variable
 
-For a prime `p`, Pizer (1980, Prop. 5.2) gives an explicit maximal order `O` of the quaternion
+For a prime `p`, Pizer (1980) gives an explicit maximal order `O` of the quaternion
 algebra ramified at `p` and `∞`. For each congruence class this file writes `O`, Gross's lattice
 `S(O) = {2x − tr x : x ∈ O}` and the gluing `Λ²O → S(O) ⊕ S(O)` with `p` a variable, and proves
 that the data is a `QuatGlue` (`TernarySplit/General.lean`), hence a `TernaryGlue p`:

@@ -5,10 +5,11 @@ import Mathlib.NumberTheory.LegendreSymbol.QuadraticReciprocity
 /-!
 # Pizer's maximal orders with an auxiliary prime, and the ternary split at every odd prime
 
-For `p ≡ 1 mod 8` Pizer (1980, Prop. 5.2) takes a prime `ℓ ≡ 3 mod 4` with `(p/ℓ) = −1`, an
+For `p ≡ 1 mod 8` Pizer (1980) takes a prime `ℓ ≡ 3 mod 4` with `(p/ℓ) = −1`, an
 integer `c` with `ℓ ∣ c²p + 1`, and the order
 
-  `O = ℤ⟨(1 + j)/2, (i + k)/2, (j + c k)/ℓ, k⟩` in `B = (−p, −ℓ)`.
+  `O = ℤ⟨(1 + j)/2, (i + k)/2, (j + c k)/ℓ, k⟩` in `B = (−p, −ℓ)` (`bA_mul_mem`: closed under
+  multiplication).
 
 Here `ℓ = 4s + 3` and `c² p + 1 = ℓ t`, and everything is written with `p, s, c, t` as variables:
 the identities hold modulo the single relation `c² p + 1 = ℓ t` (`glueAux`). The order is a
@@ -98,6 +99,45 @@ theorem ht_of_rel (hrel : c ^ 2 * p + 1 = (4 * s + 3) * t) :
   field_simp
 
 theorem ell_ne_zero : (4 * (s : ℚ) + 3) ≠ 0 := by positivity
+
+/-- **`O` is an order** (modulo `c² p + 1 = ℓ t`): `bᵢ bⱼ` is an integer combination of the `bₗ`. -/
+theorem bA_mul_mem (hrel : c ^ 2 * p + 1 = (4 * s + 3) * t) (i j : Fin 4) :
+    ∃ x : Fin 4 → ℤ, bA p s c i * bA p s c j = ∑ l, (x l : ℚ) • bA p s c l := by
+  have ht := ht_of_rel hrel
+  have hℓ := ell_ne_zero (s := s)
+  fin_cases i <;> fin_cases j
+  · exact ⟨![-2 * (s : ℤ) - 1, 0, 4 * (s : ℤ) ^ 2 + 7 * (s : ℤ) + 3, -c * (s : ℤ) - c],
+      by ext <;> simp [bA, Fin.sum_univ_four] <;> first | ring1 | (field_simp; ring1)⟩
+  · exact ⟨![0, 2 * (s : ℤ) + 2, 0, -(s : ℤ) - 1],
+      by ext <;> simp [bA, Fin.sum_univ_four] <;> ring1⟩
+  · exact ⟨![-1, c, 2 * (s : ℤ) + 2, -c],
+      by ext <;> simp [bA, Fin.sum_univ_four] <;> (field_simp; ring1)⟩
+  · exact ⟨![0, 4 * (s : ℤ) + 3, 0, -2 * (s : ℤ) - 1],
+      by ext <;> simp [bA, Fin.sum_univ_four] <;> ring1⟩
+  · exact ⟨![0, -2 * (s : ℤ) - 1, 0, (s : ℤ) + 1],
+      by ext <;> simp [bA, Fin.sum_univ_four] <;> ring1⟩
+  · exact ⟨![-2 * (p : ℤ) * (s : ℤ) - 2 * (p : ℤ), 0, 4 * (p : ℤ) * (s : ℤ) ^ 2 + 7 * (p : ℤ) * (s : ℤ) + 3 * (p : ℤ), -c * (p : ℤ) * (s : ℤ) - c * (p : ℤ)],
+      by ext <;> simp [bA, Fin.sum_univ_four] <;> first | ring1 | (field_simp; ring1)⟩
+  · exact ⟨![-c * (p : ℤ), -1, 2 * c * (p : ℤ) * (s : ℤ) + c * (p : ℤ), -2 * (s : ℤ) * t - t + 1],
+      by ext <;> simp [bA, Fin.sum_univ_four, ht] <;> (field_simp; ring1)⟩
+  · exact ⟨![-4 * (p : ℤ) * (s : ℤ) - 3 * (p : ℤ), 0, 8 * (p : ℤ) * (s : ℤ) ^ 2 + 10 * (p : ℤ) * (s : ℤ) + 3 * (p : ℤ), -2 * c * (p : ℤ) * (s : ℤ) - c * (p : ℤ)],
+      by ext <;> simp [bA, Fin.sum_univ_four] <;> first | ring1 | (field_simp; ring1)⟩
+  · exact ⟨![-1, -c, 2 * (s : ℤ) + 2, 0],
+      by ext <;> simp [bA, Fin.sum_univ_four] <;> (field_simp; ring1)⟩
+  · exact ⟨![-c * (p : ℤ), 1, 2 * c * (p : ℤ) * (s : ℤ) + 2 * c * (p : ℤ), -2 * (s : ℤ) * t - 2 * t],
+      by ext <;> simp [bA, Fin.sum_univ_four, ht] <;> (field_simp; ring1)⟩
+  · exact ⟨![-2 * t, 0, 4 * (s : ℤ) * t + 3 * t, -c * t],
+      by ext <;> simp [bA, Fin.sum_univ_four, ht] <;> first | ring1 | (field_simp; ring1)⟩
+  · exact ⟨![-2 * c * (p : ℤ), 2, 4 * c * (p : ℤ) * (s : ℤ) + 3 * c * (p : ℤ), -4 * (s : ℤ) * t - 3 * t],
+      by ext <;> simp [bA, Fin.sum_univ_four, ht] <;> (field_simp; ring1)⟩
+  · exact ⟨![0, -4 * (s : ℤ) - 3, 0, 2 * (s : ℤ) + 2],
+      by ext <;> simp [bA, Fin.sum_univ_four] <;> ring1⟩
+  · exact ⟨![-4 * (p : ℤ) * (s : ℤ) - 3 * (p : ℤ), 0, 8 * (p : ℤ) * (s : ℤ) ^ 2 + 14 * (p : ℤ) * (s : ℤ) + 6 * (p : ℤ), -2 * c * (p : ℤ) * (s : ℤ) - 2 * c * (p : ℤ)],
+      by ext <;> simp [bA, Fin.sum_univ_four] <;> first | ring1 | (field_simp; ring1)⟩
+  · exact ⟨![-2 * c * (p : ℤ), -2, 4 * c * (p : ℤ) * (s : ℤ) + 3 * c * (p : ℤ), -4 * (s : ℤ) * t - 3 * t + 2],
+      by ext <;> simp [bA, Fin.sum_univ_four, ht] <;> (field_simp; ring1)⟩
+  · exact ⟨![-8 * (p : ℤ) * (s : ℤ) - 6 * (p : ℤ), 0, 16 * (p : ℤ) * (s : ℤ) ^ 2 + 24 * (p : ℤ) * (s : ℤ) + 9 * (p : ℤ), -4 * c * (p : ℤ) * (s : ℤ) - 3 * c * (p : ℤ)],
+      by ext <;> simp [bA, Fin.sum_univ_four] <;> first | ring1 | (field_simp; ring1)⟩
 
 /-- **The norm form of `O`**, an even quaternary lattice of level `p`. -/
 def LA (hp : 0 < p) (hrel : c ^ 2 * p + 1 = (4 * s + 3) * t) : EvenQuatGram p where
