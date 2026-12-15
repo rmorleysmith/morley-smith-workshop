@@ -659,4 +659,118 @@ theorem glue_dvd_of_aux (hp2 : p ≠ 2) {a1 a2 a3 : ℤ} (haN : (p : ℤ) ∣ a1
 
 end OddPrime
 
+/-! ## Automatic gluing at a prime dividing both norms -/
+
+section AutoGlue
+
+variable {p : ℕ} [hp : Fact p.Prime]
+
+omit hp in
+theorem not_dvd_all_of_not_sq_dvd {a1 a2 a3 N : ℤ} (ha : a1 ^ 2 + a2 ^ 2 + a3 ^ 2 = N)
+    (hN : ¬ (p : ℤ) ^ 2 ∣ N) : ¬ ((p : ℤ) ∣ a1 ∧ (p : ℤ) ∣ a2 ∧ (p : ℤ) ∣ a3) := by
+  rintro ⟨h1, h2, h3⟩
+  exact hN (ha ▸ dvd_add (dvd_add (pow_dvd_pow_of_dvd h1 2) (pow_dvd_pow_of_dvd h2 2))
+    (pow_dvd_pow_of_dvd h3 2))
+
+/-- `αx − ε xβ` intertwines `α` and `β` with the sign `−ε` when `|a|² = |c|²`, `ε² = 1`. -/
+theorem aux_hom {a1 a2 a3 c1 c2 c3 : ℤ}
+    (hac : a1 ^ 2 + a2 ^ 2 + a3 ^ 2 = c1 ^ 2 + c2 ^ 2 + c3 ^ 2) {ε : ℚ} (hε : ε * ε = 1)
+    (x : B2) :
+    pureQ a1 a2 a3 * (pureQ a1 a2 a3 * x - ε • (x * pureQ c1 c2 c3)) =
+      -(ε • ((pureQ a1 a2 a3 * x - ε • (x * pureQ c1 c2 c3)) * pureQ c1 c2 c3)) := by
+  have hac' : (a1 : ℚ) ^ 2 + (a2 : ℚ) ^ 2 + (a3 : ℚ) ^ 2 =
+      (c1 : ℚ) ^ 2 + (c2 : ℚ) ^ 2 + (c3 : ℚ) ^ 2 := by exact_mod_cast hac
+  ext <;> simp [pureQ]
+  · linear_combination x.re * (((c1 : ℚ) ^ 2 + (c2 : ℚ) ^ 2 + (c3 : ℚ) ^ 2) * hε - hac')
+  · linear_combination x.imI * (((c1 : ℚ) ^ 2 + (c2 : ℚ) ^ 2 + (c3 : ℚ) ^ 2) * hε - hac')
+  · linear_combination x.imJ * (((c1 : ℚ) ^ 2 + (c2 : ℚ) ^ 2 + (c3 : ℚ) ^ 2) * hε - hac')
+  · linear_combination x.imK * (((c1 : ℚ) ^ 2 + (c2 : ℚ) ^ 2 + (c3 : ℚ) ^ 2) * hε - hac')
+
+/-- **An auxiliary intertwiner of the other sign with norm prime to `p`**: one of `αx − ε xβ`,
+`x ∈ {1, i, j, k}`; otherwise `a_i c_i ≡ 0` for all `i` and one of `a, c` vanishes mod `p`. -/
+theorem exists_aux_hom (hp2 : p ≠ 2) {a1 a2 a3 c1 c2 c3 : ℤ}
+    (hac : a1 ^ 2 + a2 ^ 2 + a3 ^ 2 = c1 ^ 2 + c2 ^ 2 + c3 ^ 2)
+    (haN : (p : ℤ) ∣ a1 ^ 2 + a2 ^ 2 + a3 ^ 2)
+    (ha : ¬ ((p : ℤ) ∣ a1 ∧ (p : ℤ) ∣ a2 ∧ (p : ℤ) ∣ a3))
+    (hc : ¬ ((p : ℤ) ∣ c1 ∧ (p : ℤ) ∣ c2 ∧ (p : ℤ) ∣ c3)) {ε : ℤ} (hε : ε * ε = 1) :
+    ∃ e ∈ hurwitz, pureQ a1 a2 a3 * e = -((ε : ℚ) • (e * pureQ c1 c2 c3)) ∧
+      ∃ n : ℤ, nrd e = n ∧ ¬ (p : ℤ) ∣ n := by
+  have hε' : (ε : ℚ) * ε = 1 := by exact_mod_cast hε
+  have hεmem : ∀ z ∈ hurwitz, (ε : ℚ) • z ∈ hurwitz := fun z hz ↦ by
+    rw [Int.cast_smul_eq_zsmul ℚ ε z]; exact hurwitz.zsmul_mem hz ε
+  by_contra H
+  have hdiv : ∀ x : B2, x ∈ hurwitz → ∀ n : ℤ,
+      nrd (pureQ a1 a2 a3 * x - (ε : ℚ) • (x * pureQ c1 c2 c3)) = n → (p : ℤ) ∣ n := by
+    intro x hx n hn
+    by_contra hpn
+    exact H ⟨_, hurwitz.sub_mem (hurwitz.mul_mem (pureQ_mem _ _ _) hx)
+      (hεmem _ (hurwitz.mul_mem hx (pureQ_mem _ _ _))), aux_hom hac hε' x, n, hn, hpn⟩
+  have hA : (a1 : ZMod p) ^ 2 + (a2 : ZMod p) ^ 2 + (a3 : ZMod p) ^ 2 = 0 := by
+    have := (zmod_eq_zero_iff _).mpr haN
+    push_cast at this
+    exact this
+  have hC : (c1 : ZMod p) ^ 2 + (c2 : ZMod p) ^ 2 + (c3 : ZMod p) ^ 2 = 0 := by
+    have := (zmod_eq_zero_iff _).mpr (hac ▸ haN)
+    push_cast at this
+    exact this
+  have h0 := (zmod_eq_zero_iff _).mpr (hdiv ⟨1, 0, 0, 0⟩ (by simp)
+    (a1 ^ 2 + a2 ^ 2 + a3 ^ 2 + (c1 ^ 2 + c2 ^ 2 + c3 ^ 2) - 2 * ε * (a1 * c1 + a2 * c2 + a3 * c3))
+    (by
+      simp [nrd, pureQ]
+      linear_combination ((c1 : ℚ) ^ 2 + (c2 : ℚ) ^ 2 + (c3 : ℚ) ^ 2) * hε'))
+  have h1 := (zmod_eq_zero_iff _).mpr (hdiv ⟨0, 1, 0, 0⟩ (by simpa using mem_hurwitz_of_int 0 1 0 0)
+    (a1 ^ 2 + a2 ^ 2 + a3 ^ 2 + (c1 ^ 2 + c2 ^ 2 + c3 ^ 2) - 2 * ε * (a1 * c1 - a2 * c2 - a3 * c3))
+    (by
+      simp [nrd, pureQ]
+      linear_combination ((c1 : ℚ) ^ 2 + (c2 : ℚ) ^ 2 + (c3 : ℚ) ^ 2) * hε'))
+  have h2 := (zmod_eq_zero_iff _).mpr (hdiv ⟨0, 0, 1, 0⟩ (by simpa using mem_hurwitz_of_int 0 0 1 0)
+    (a1 ^ 2 + a2 ^ 2 + a3 ^ 2 + (c1 ^ 2 + c2 ^ 2 + c3 ^ 2) - 2 * ε * (-(a1 * c1) + a2 * c2 - a3 * c3))
+    (by
+      simp [nrd, pureQ]
+      linear_combination ((c1 : ℚ) ^ 2 + (c2 : ℚ) ^ 2 + (c3 : ℚ) ^ 2) * hε'))
+  have h3 := (zmod_eq_zero_iff _).mpr (hdiv ⟨0, 0, 0, 1⟩ (by simpa using mem_hurwitz_of_int 0 0 0 1)
+    (a1 ^ 2 + a2 ^ 2 + a3 ^ 2 + (c1 ^ 2 + c2 ^ 2 + c3 ^ 2) - 2 * ε * (-(a1 * c1) - a2 * c2 + a3 * c3))
+    (by
+      simp [nrd, pureQ]
+      linear_combination ((c1 : ℚ) ^ 2 + (c2 : ℚ) ^ 2 + (c3 : ℚ) ^ 2) * hε'))
+  push_cast at h0 h1 h2 h3
+  have hεz : (ε : ZMod p) * ε = 1 := by exact_mod_cast congrArg (fun x : ℤ ↦ (x : ZMod p)) hε
+  have hεne : (ε : ZMod p) ≠ 0 := by
+    intro h; rw [h, zero_mul] at hεz; exact zero_ne_one hεz
+  have h4 : (2 * 2 * (ε : ZMod p)) ≠ 0 :=
+    mul_ne_zero (mul_ne_zero (zmod_two_ne_zero hp2) (zmod_two_ne_zero hp2)) hεne
+  have g1 : (2 * 2 * (ε : ZMod p)) * ((a1 : ZMod p) * c1) = 0 := by
+    linear_combination -h0 - h1 + 2 * hA + 2 * hC
+  have g2 : (2 * 2 * (ε : ZMod p)) * ((a2 : ZMod p) * c2) = 0 := by
+    linear_combination -h0 - h2 + 2 * hA + 2 * hC
+  have g3 : (2 * 2 * (ε : ZMod p)) * ((a3 : ZMod p) * c3) = 0 := by
+    linear_combination -h0 - h3 + 2 * hA + 2 * hC
+  rcases isotropic_disjoint_support hA hC ((mul_eq_zero.mp g1).resolve_left h4)
+    ((mul_eq_zero.mp g2).resolve_left h4) ((mul_eq_zero.mp g3).resolve_left h4) with
+    ⟨z1, z2, z3⟩ | ⟨z1, z2, z3⟩
+  · rcases zmod_ne_zero_of_not_dvd ha with h | h | h
+    · exact h z1
+    · exact h z2
+    · exact h z3
+  · rcases zmod_ne_zero_of_not_dvd hc with h | h | h
+    · exact h z1
+    · exact h z2
+    · exact h z3
+
+/-- **Lemma P**: at an odd prime `p ∥ |a|² = |c|²`, an intertwiner `y` (either sign) with
+`p ∣ nrd y` has `αy ∈ p𝒪`. -/
+theorem glue_dvd (hp2 : p ≠ 2) {a1 a2 a3 c1 c2 c3 : ℤ}
+    (hac : a1 ^ 2 + a2 ^ 2 + a3 ^ 2 = c1 ^ 2 + c2 ^ 2 + c3 ^ 2)
+    (haN : (p : ℤ) ∣ a1 ^ 2 + a2 ^ 2 + a3 ^ 2) (hN : ¬ (p : ℤ) ^ 2 ∣ a1 ^ 2 + a2 ^ 2 + a3 ^ 2)
+    {ε : ℤ} (hε : ε * ε = 1) {y : B2} (hy0 : y ∈ hurwitz)
+    (hy : pureQ a1 a2 a3 * y = (ε : ℚ) • (y * pureQ c1 c2 c3)) {k : ℤ} (hk : nrd y = k)
+    (hpk : (p : ℤ) ∣ k) : HDvd p (pureQ a1 a2 a3 * y) := by
+  have ha := not_dvd_all_of_not_sq_dvd rfl hN
+  have hc := not_dvd_all_of_not_sq_dvd hac.symm hN
+  obtain ⟨e, he0, he, n, hn, hpn⟩ := exists_aux_hom hp2 hac haN ha hc hε
+  exact glue_dvd_of_aux hp2 haN ha (star_pureQ c1 c2 c3) (by exact_mod_cast hε) hy0 he0 hy he hk
+    hpk hn hpn
+
+end AutoGlue
+
 end TauTrack.GrossZagier.TunnellClasses
