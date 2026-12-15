@@ -9526,9 +9526,83 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   `Sp(4) ≅ Spin(3,2)`). The link named here: the explicit gluing reduces the duality proofs at four levels to one
   statement about pairs of ternary lattices.
 - **Open.**
-  - At 389: Gross's ternary relation, and with it the vanishing of every genus-2 sum there. There is a route through
-    weight 2: `S ⊕ ⟨1⟩` has level 3112, and Sturm's bound is 780. This is task T016.
-  - The general prime. The index needs `det(Λ²G) = det(G)³`, which is Tau Ceti's `Matrix.det_compound`
-    (Sylvester–Franke). Also T016.
-  - Tunnell's classes through the Hurwitz order: `p = 2` is outside `TernaryGlue`, which needs odd `q`.
+  - At 389, and at every prime: done on 15 Dec 2026, task T016 (1.306, 1.307).
+  - Tunnell's classes through the Hurwitz order are not an instance; see 1.307.
   - Whether `S73/GenusTwoSplit` and `AllGeneraUnification` are instances of the same lemma.
+
+### 1.306 Gross's ternary relation for 389a1, and the vanishing of its genus-2 Böcherer sums (15 Dec 2026)
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; no hypotheses). Task T016, goal 1 (an agent,
+  reviewed): `TernarySplit/Gross389*.lean` and `Level389*.lean`, 35 modules. A clean capped rebuild takes 6.5 minutes,
+  exits 0 with no warnings, and peaks at 6.1 GB. Generators are in `scripts/numerics/ternary_split/`.
+- **Statement.**
+  - **`grossRelation389`**: Gross's ternary relation for 389a1, as an identity of `q`-series. Seven ternary theta
+    series sum to seven others, among fourteen pairwise non-isometric lattices of determinant `4·389²`. In class form,
+    `grossRelation389_classes`: `Σ_{i<33} (φ_i/w_i)·R_{S_i}(n) = 0` for every `n`.
+  - **The route through weight 2** (`Gross389Weight2`, general in `S`):
+    - `θ_{S ⊕ 1} = θ_S·θ₁` (`thetaZ_eq_mul`), where `S ⊕ ⟨1⟩` is an even quaternary form of level 3112;
+    - `[SL₂(ℤ) : Γ₀(3112)] = 4680`, so Sturm's bound is 780;
+    - ternary certificates to `q⁷⁸⁰`, then division by `θ₁` in `ℤ⟦q⟧`.
+    No half-integral weight is needed.
+  - **The vanishing** (`Level389Row0`, `Level389Bilinear`). With 33 gluings in row 0 and 253 gluings over the support
+    of `φ`:
+    - **`bocherer389_row`**: for every class `s` in the support and every `D < 0`,
+      `Σ_t (φ_t/w_t)·S_{st}(D) = 0`;
+    - **`bocherer389_ideals`**: the same for row 0 over all 33 classes;
+    - **`bocherer389`**: the class-weighted sum of `f ⊗ f`, `Σ_{s,t} (φ_s/w_s)(φ_t/w_t)·S_{st}(D) = 0`.
+  - **General packages** (`Gross389Vanishing`, any level):
+    - `ternary_relation_of_sturm`;
+    - `orbitalSum_eq_zero_of_sturm`, and its row and bilinear forms. If coefficients vanish up to Sturm's bound,
+      every glued genus-2 sum vanishes.
+  - `TernaryGlue.ofCert` builds a gluing from small matrix identities, and `TernaryGlue.swap` gives the transposed
+    lattice.
+- **What it shows.** At 37, 43, 53 and 61 the sign is `−1`, and the vanishing is a symmetry: `φ ∘ w = −φ`, so terms
+  cancel in pairs. At 389 the sign is `+1` and the rank is 2. There `φ ∘ w = φ`, no terms cancel, and every genus-2
+  sum vanishes because one ternary factor is Gross's relation, which holds because `L(389a1, 1) = 0` (Gross,
+  recalled). Among the cases treated in the corpus, it is the first vanishing of this kind proved in Lean.
+- **Checked in Python only.** That the 33 matrices are the Gross lattices of the right orders at 389, that the pair
+  lattices are `I_i⁻¹I_j`, that the swap is conjugation, that `φ` spans the kernel of `B(2) + 2` (389a1), and the
+  weights `w_i`. Brandt matrices are not in Lean.
+- **Reviewer's checks (PARI, independent of the agent's code).**
+  - The 33 determinants are `4·389²`.
+  - `Σ (φ_i/w_i)·R_{S_i}(n) = 0` for `n ≤ 2000`.
+  - There are 22 isometry classes, and 14 of them carry weight `±2`: seven `+2` and seven `−2`.
+- **Classical links (recalled).** Gross (1987), Böcherer–Schulze-Pillot, Sturm.
+- **Open.**
+  - The statement over all `33 × 33` classes (561 gluings, mechanical with the generator).
+  - Other prime conductors of rank 2.
+  - Brandt matrices in Lean, which would make `φ` an eigenvector by proof rather than by script.
+
+### 1.307 The ternary split at every prime, including 2 (15 Dec 2026)
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only). Task T016, goal 2 (an agent, reviewed):
+  `TernarySplit/General`, `GeneralCyclic`, `GeneralPlane`, `Pizer`, `PizerAux` and `Hurwitz`. A clean capped
+  rebuild exits 0 with no warnings and peaks at 5.9 GB.
+- **Statement.**
+  - **`orbitalSum_eq_of_prime`**: for every prime `p` there are an even quaternary form `L` of level `p` and a
+    ternary `S` with `det S = 4p²` such that `S_L(−m) = Σ_{h² | m} h·ε_p(m/h²)·R_S(m/h²)²` for every `m ≥ 1`. The
+    witnesses are explicit:
+    - Pizer's orders with `p` symbolic: `glue3` for `p ≡ 3 (mod 4)` and `glue5` for `p ≡ 5 (mod 8)`;
+    - for `p ≡ 1 (mod 4)`, an auxiliary-prime order (`glueAux`), with the auxiliary prime found by Dirichlet's
+      theorem and quadratic reciprocity from Mathlib (`exists_aux`);
+    - the Hurwitz order at 2 (`glueH`).
+  - **`QuatGlue`** reduces a gluing to quaternion identities (Gram, norms, the expansions of `uL` and `uR`, and
+    `det S_i = 4q²`). Injectivity, the index `2q`, `κ = ±4q` and the bounds then follow. The index comes from
+    `det_sq_of_form_sub` (`64·det(ι)²·det S₁·det S₂ = κ⁶`), without Sylvester–Franke.
+  - **`CyclicGlue`** allows `q = 2`. At 2 the cokernel is `ℤ/4`, not `ℤ/2 × ℤ/2`, and the reduction is mod 8.
+    `TernaryGlue.toCyclicGlue` makes every gluing at 37, 43, 53, 61 and 389 an instance.
+  - The rule for `ε` is the same at every prime, 2 included: `1` when `p | m`, `1/2` otherwise.
+- **Classical links (recalled).** Pizer (1980), Gross (1987), Böcherer–Schulze-Pillot, Eichler–Zagier, and
+  `so(4) = so(3) ⊕ so(3)`.
+- **Not an instance.**
+  - Tunnell's gluing count (1.283) splits the order itself into two planes. This split takes `Λ²` into two
+    3-spaces. What they share is the rule "one sign glues when `q ∤ m`, both when `q | m`".
+    `GeneralPlane.uL_mul_add` proves that the plane of `x ∧ y` lies in Tunnell's `Hom(−u, u′)`.
+  - `S73/GenusTwoSplit` decomposes the same Klein quadric as `ℤω ⊥ ω^⊥` (`sp(4) ≅ so(3,2)`). The only shared step is
+    the discriminant–index identity.
+- **Open.**
+  - Maximality of the orders is not formalised. Proved: each lattice contains 1, is closed under multiplication, and
+    has an even norm form of determinant `p²` and level `p`.
+  - Ideals joining different maximal orders at an arbitrary prime: `QuatGlue` accepts them once their bases are
+    given, but there is no uniform construction yet.
+  - The field `QuatGlue.odd` is checked per instance, not derived.

@@ -106,5 +106,5 @@ built here (1.301): Monsky's criterion, Iskra's family for every `k`, and the pa
 modulo `p`. T012's report §2.4 holds the Stage 0 numbers. Start it from the tip of `deep/2026-12-14-part2`. T013
 (`Ш(M19)[3]`) follows.
 
-Queued after T014, then claimed here on 15 Dec 2026: `claimed/T016-gross-ternary-389.md`. It proves Gross's ternary relation at 389 through weight 2 and
+Queued after T014, then claimed and done here on 15 Dec 2026: `done/T016-gross-ternary-389.md` (1.306, 1.307). It proves Gross's ternary relation at 389 through weight 2 and
 Sturm's bound, and the ternary split at every prime (STRUCTURES 1.305).

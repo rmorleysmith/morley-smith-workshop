@@ -67,3 +67,16 @@ In this file, as for T012. Then open a pull request against `deep/2026-12-14-par
 ## Claim
 
 Claimed on 15 Dec 2026 by the reviewer's session, while Gemini works on T014. Two agents run in parallel: `deep/gross389` (goal 1, targets 1–5) and `deep/split-all-p` (goal 2, target 6, and the extension to `p = 2`). Both touch only new files in `TernarySplit/`.
+
+## Report (reviewer, 15 Dec 2026)
+
+Done: both goals, in two branches merged into `deep/2026-12-14-part2`.
+
+- `deep/gross389` (goal 1, targets 1–5): `grossRelation389` and `bocherer389`, with the row and bilinear forms
+  (STRUCTURES 1.306). Ternary certificates to `q⁷⁸⁰` and the convolution lemma replace quaternary certificates. The
+  sums run over the 22 classes in the support of `φ`; the full `33 × 33` form is mechanical.
+- `deep/split-all-p` (goal 2, target 6, and `p = 2`): `orbitalSum_eq_of_prime`, `QuatGlue` and `CyclicGlue`
+  (STRUCTURES 1.307). The index comes from the Pfaffian identity, without Sylvester–Franke.
+- Review: clean capped rebuilds exit 0, with no warnings in the new files. Peaks are 6.1 GB and 5.9 GB.
+  `#print axioms` gives the standard three for every headline theorem. Independent PARI checks of the 389 data are
+  recorded in 1.306.
