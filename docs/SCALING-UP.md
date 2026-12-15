@@ -23,7 +23,7 @@ tree and Mathlib at the pins of that date, with the pattern given.
 | Local condition at bad places | `descentClassesVanishAt_of_splitMultiplicative_of_tamagawa`, `descentClassesVanishAt_forall_of_prime_power_disc` | 1.289 | split multiplicative, `p ∤ c_w` (earlier: `E(K_w)[p] = 0`, 1.286) |
 | Local condition above `p` | `Unramified/`, `descentClassesVanishAt_of_splitNode` | 1.264, 1.266, 1.286 | good or split multiplicative |
 | `Ш = 0` from all `Ш[p] = 0` | `isAddTorsion_H1`, `eq_bot_of_torsionBy_prime_eq_bot` | 1.267 | none |
-| `L(E, 1)/Ω` | `L_cusp_one_eq_minimalRealPeriod_div_of_lt` | 1.286 | genus-one data (`GenusOneCurve`) |
+| `L(E, 1)/Ω` | `FrickeRelation.exists_int_mul_L_one_eq`, `mul_L_one_eq_of_bounds` | 1.290 (after 1.286) | a `PeriodBridge N W`: any level, poles in `ℍ` allowed |
 | Manin's relation at level `N` | `manin_relation`, `manin_mem_periodLattice` | `Manin/LevelN.lean` | none |
 | BSD quotient in rank 0 | `birchSwinnertonDyer_iff_of_rank_zero` | 1.286 | none |
 | Vocabulary of formal-conjectures | `strongBSD_iff_birchSwinnertonDyer_and_finite_sha`, `tateShafarevichEquivSha` | 1.278 | none |
@@ -44,11 +44,11 @@ inputs of `strongBSD_of_prime_level_heegner` are:
 | Heegner point `y_K` and `y_K ∉ pE(K)` | exact over a class-number-one `K`, then a twist sieve (1.287) | certificate per curve |
 | Local condition at `N` | `p ∤ c_N` (1.289) | done for `|Δ| = N^m` |
 | `Ш[p]` at `p ∣ 2m` | per-curve descents | T010 makes them general |
-| `L(E, 1)/Ω` | genus one | **general prime level missing** |
+| `L(E, 1)/Ω` | from any `PeriodBridge` (1.290) | done once the bridge exists |
 | Torsion, Tamagawa numbers, minimality | finite computations by `decide` | certificate |
 | The sign of `Δ` | `|Δ| = N^m` (1.289) | done |
 
-The two missing items in bold are what separates the base from the next six curves; a third, the local condition at `N`, was removed by S4 on 15 Dec 2026 (1.289). Their finite data already
+The missing item in bold, the bridge beyond genus one, is what separates the base from the next six curves. Two more, the local condition at `N` and `L(E, 1)/Ω`, were removed on 15 Dec 2026 by S4 (1.289) and S2 (1.290). Their finite data already
 has the shape the assembly theorem asks for (PARI, 15 Dec 2026):
 
 | curve | `[a₁, a₂, a₃, a₄, a₆]` | `Δ` | `#E(ℚ)_tors = c_N = m` | `a₂` | class-number-one `K` with `N` split | `p ∣ N − 1`, `p ∤ 2m` |
@@ -81,7 +81,14 @@ period lattice `Λ_f` (`Manin/LevelN.lean`) and the Weierstrass function: `x = �
 
 This removes the genus restriction from the Heegner system, the Fricke relation and `T₀`.
 
-**S2. `L(E, 1)/Ω` at every prime level with Fricke sign `−1`.** 1.286's proof uses the bridge at the Fricke fixed
+After S2 (1.290) the target is sharper. `PeriodBridge.ofLattice` builds the bridge from the single inclusion
+`2πi·Λ_f ⊆ Λ_W`, and `ofFrickeEigen` adds the Fricke relation once `exp_W(L(f, 1)) = T₀`. At 37b1 the inclusion
+comes from `x = G/F` on `{F ≠ 0, f ≠ 0}`, `rel37b` and the uniqueness argument of `pointC_eq_expCurve`; `T₀` comes
+from Manin at `p = 2` and `E(ℝ)[3] = {O, ±(8, 18)}`. What remains after that is a Heegner system from a
+`PeriodBridge`: the Heegner construction (1.273–1.279) reads the coordinates of a `ModularBridge`.
+
+**S2. `L(E, 1)/Ω` at every prime level with Fricke sign `−1`.** Done 15 Dec 2026 (1.290), for the new structure
+`PeriodBridge N W`, with `k` fixed by two-sided bounds (`k = 2` in the `ω` form at 37b1). 1.286's proof uses the bridge at the Fricke fixed
 point `i/√N` and the order of `T₀`. Its hypotheses are genus-one data only because the bridge was. Restated for
 `ModularBridge N W` and `FrickeRelation (−1)`, with `manin_mem_periodLattice` for rationality, it gives
 `L(E, 1)/Ω = k/n` with `k` prime to `n`, and a crude bound fixes `k`.
@@ -182,7 +189,7 @@ Level 3 is the target the levels-2 pieces assemble into.
 ## 6. Suggested order
 
 1. **T010** (Gemini): the isogeny classes of 17 and 19, and the general isogeny descents (S3).
-2. **S4 and S2** (agents; S4 done, 1.289): the refined (h3) at split multiplicative places, and `L(E, 1)/Ω` from any bridge with
+2. **S4 and S2** (agents; done, 1.289 and 1.290): the refined (h3) at split multiplicative places, and `L(E, 1)/Ω` from any bridge with
    Fricke sign `−1`. Both are restatements of existing arguments in general form; together they remove two of the
    three restrictions of `strongBSD_of_prime_level_heegner`.
 3. **S1 at 37** (Gemini, after T010): a certified bridge `X₀(37) → 37b1` (rank 0, `Δ > 0`, torsion `ℤ/3`, the scan's
