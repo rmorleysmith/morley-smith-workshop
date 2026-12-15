@@ -93,6 +93,53 @@ theorem finiteIndex_zmultiples_of_finrank_eq_one (hM : finrank ℤ M = 1) {x : M
   have : Finite (M ⧸ N.toAddSubgroup) := hfin
   exact AddSubgroup.finiteIndex_of_finite_quotient
 
+/-- **A generator in rank one.** If `M` is finitely generated of rank one and torsion-free, and
+`g` is divisible by no prime, then `g` generates `M`. (By Cauchy's theorem a proper subgroup of
+finite index has an element `x ∉ ℤg` with `qx = ag` for a prime `q`; if `q ∣ a` torsion-freeness
+puts `x` in `ℤg`, and otherwise Bézout makes `g` divisible by `q`.) -/
+theorem zmultiples_eq_top_of_forall_prime_nsmul_ne (hM : finrank ℤ M = 1)
+    (htf : ∀ x : M, IsOfFinAddOrder x → x = 0) {g : M}
+    (hg : ∀ q : ℕ, q.Prime → ∀ y : M, q • y ≠ g) : AddSubgroup.zmultiples g = ⊤ := by
+  have hg0 : g ≠ 0 := fun h ↦ hg 2 Nat.prime_two 0 (by rw [smul_zero, h])
+  have hgt : ¬ IsOfFinAddOrder g := fun h ↦ hg0 (htf g h)
+  have hfi := finiteIndex_zmultiples_of_finrank_eq_one hM hgt
+  by_contra hne
+  have h1 : (AddSubgroup.zmultiples g).index ≠ 1 :=
+    fun h ↦ hne (AddSubgroup.index_eq_one.mp h)
+  obtain ⟨q, hq, hqd⟩ := Nat.exists_prime_and_dvd h1
+  have : Fact q.Prime := ⟨hq⟩
+  obtain ⟨xbar, hx⟩ := exists_prime_addOrderOf_dvd_card' (G := M ⧸ AddSubgroup.zmultiples g) q hqd
+  induction xbar using QuotientAddGroup.induction_on with
+  | H x =>
+  have hqx : q • (x : M ⧸ AddSubgroup.zmultiples g) = 0 := by
+    rw [← hx]; exact addOrderOf_nsmul_eq_zero _
+  have hx0 : (x : M ⧸ AddSubgroup.zmultiples g) ≠ 0 := by
+    intro h
+    rw [h, addOrderOf_zero] at hx
+    exact hq.one_lt.ne hx
+  rw [← QuotientAddGroup.mk_nsmul, QuotientAddGroup.eq_zero_iff] at hqx
+  rw [Ne, QuotientAddGroup.eq_zero_iff] at hx0
+  obtain ⟨a, ha⟩ := AddSubgroup.mem_zmultiples_iff.mp hqx
+  by_cases hqa : (q : ℤ) ∣ a
+  · obtain ⟨b, rfl⟩ := hqa
+    have hzero : (q : ℤ) • (x - b • g) = 0 := by
+      rw [zsmul_sub, ← mul_zsmul, natCast_zsmul, ← ha, sub_self]
+    have htor : IsOfFinAddOrder (x - b • g) :=
+      isOfFinAddOrder_iff_zsmul_eq_zero.mpr ⟨q, by exact_mod_cast hq.ne_zero, hzero⟩
+    have hxb : x = b • g := sub_eq_zero.mp (htf _ htor)
+    exact hx0 (hxb ▸ AddSubgroup.zsmul_mem_zmultiples g b)
+  · have hcop : IsCoprime a (q : ℤ) := by
+      rw [Int.isCoprime_iff_gcd_eq_one, Int.gcd_comm]
+      have hnd : ¬ q ∣ a.natAbs := fun h ↦ hqa (Int.natCast_dvd.mpr h)
+      exact (Nat.Coprime.symm ((Nat.Prime.coprime_iff_not_dvd hq).mpr hnd)).symm
+    obtain ⟨u, v, huv⟩ := hcop
+    refine hg q hq (u • x + v • g) ?_
+    calc q • (u • x + v • g) = u • (q • x) + v • ((q : ℤ) • g) := by
+          rw [nsmul_add, ← natCast_zsmul, ← natCast_zsmul, ← natCast_zsmul, smul_comm (q : ℤ) u,
+            smul_comm (q : ℤ) v]
+      _ = (u * a + v * q) • g := by rw [← ha, add_zsmul, mul_zsmul, mul_zsmul]
+      _ = g := by rw [huv, one_zsmul]
+
 end Groups
 
 /-! ### Transport along an isomorphism of curves -/
