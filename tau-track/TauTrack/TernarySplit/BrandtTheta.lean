@@ -171,14 +171,17 @@ noncomputable def bQ (m : ℕ) : Matrix ι ι ℚ := fun i j ↦ (r2 (D.L i j) m
 /-- The integer Brandt matrix `B(m)_ij = r_ij(2m) / (2 w_j)` (natural division; `0` at `m = 0`). -/
 noncomputable def bZ (m : ℕ) : Matrix ι ι ℤ := fun i j ↦ ((r2 (D.L i j) m / (2 * D.w j) : ℕ) : ℤ)
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem w_cast_ne (j : ι) : (D.w j : ℚ) ≠ 0 := by exact_mod_cast (D.w_pos j).ne'
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem bZ_zero : D.bZ 0 = 0 := by
   ext i j
   have := D.w_pos j
   simp only [bZ, r2_zero, Matrix.zero_apply, Nat.cast_eq_zero]
   exact Nat.div_eq_of_lt (by omega)
 
+omit [Fintype ι] [DecidableEq ι] in
 theorem bZ_cast {m : ℕ} (hm : m ≠ 0) (i j : ι) : ((D.bZ m i j : ℤ) : ℚ) = D.bQ m i j := by
   obtain ⟨q, hq⟩ := D.dvd i j m hm
   have hw := D.w_pos j
@@ -211,6 +214,7 @@ def Cyclic {κ : Type*} (m₀ : ℕ) (e : κ → ℕ) (v : ι → ℚ) : Prop :=
 
 variable {D}
 
+omit [DecidableEq ι] in
 /-- **The row sums of `B(m)` for every `m`**: `Σ_j r_ij(2m)/(2 w_j) = −(1/24) eisCoeffN N m`. -/
 theorem rowSum (hN : N.Prime) (hrow : D.RowCheck) (i : ι) (m : ℕ) :
     ∑ j, D.bQ m i j = (-1 / 24 : ℚ) * eisCoeffN N m := by
@@ -220,6 +224,7 @@ theorem rowSum (hN : N.Prime) (hrow : D.RowCheck) (i : ι) (m : ℕ) :
   rw [e]
   exact thetaEis hN (D.L i) _ _ (fun m hm ↦ by rw [← e]; exact hrow i m hm) m
 
+omit [DecidableEq ι] in
 /-- **`B(m₀) Θ = Θ B(m₀)` coefficientwise, for every `m`.** -/
 theorem commCoeff (hN : N.Prime) {m₀ : ℕ} (hcomm : D.CommCheck m₀) (i j : ι) (m : ℕ) :
     ∑ k, D.bQ m₀ i k * (r2 (D.L k j) m : ℚ) = ∑ k, D.bQ m₀ j k * (r2 (D.L k i) m : ℚ) := by
