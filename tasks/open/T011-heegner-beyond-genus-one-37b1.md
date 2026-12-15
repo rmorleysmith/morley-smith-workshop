@@ -1,7 +1,6 @@
 # T011: Heegner points beyond genus one, and strong BSD for 37b1
 
-Base branch: `deep/2026-12-14-part2` at `58c006f` or later. Start after T010, and rebase onto the branch once T010
-is merged: its odd-degree descent serves stage 5. Folder for new files: `tau-track/TauTrack/HeegnerDenom/`.
+Base branch: `deep/2026-12-14-part2` at the commit that merges T010 or later (T010 is merged: STRUCTURES 1.293). Folder for new files: `tau-track/TauTrack/HeegnerDenom/`.
 Existing files that may change: none. Where an existing construction must be generalised, build the general form
 beside it in the new folder and keep every existing statement and name; STRUCTURES 1.289 did this for Kolyvagin's
 theorem. Size estimate: 5 000–7 000 lines. Written: 15 Dec 2026.
@@ -103,7 +102,10 @@ Names are suggestions.
    - `h5` for every `p ∤ 6`.
    - The assembled `RingClassHeegnerPoints` for every prime `p`, with `B₁` as in target 3.
 5. **`Ш(37b1)[3] = 0` and `Ш(37b1)[2] = 0`.**
-   - `Ш[3]`: descend along the 3-isogeny with kernel `⟨(8, 18)⟩`, through T010's odd-degree descent once merged.
+   - `Ш[3]`: `selmerGroup_dual_eq_bot_and_card_selmerGroup_le_of_odd_prime_isogeny` (1.293) for the 3-isogeny
+     `37b3 → 37b1`, with `37b3 = [0, 1, 1, −3, 1]`, `Δ = 37`, `c₃₇ = 1`, kernel `⟨(1, 0)⟩`, and `p = 3`, `N = 37`,
+     `3¹² ≡ 10 (mod 37)`. It gives `Sel_φ̂ = 0` and `#Sel_φ(37b3) ≤ 3`, so `#Sel_3(37b1) ≤ 3 = #E(ℚ)/3E(ℚ)`.
+     Compute `φ^*ω` first: the theorem asks for `φ^*ω₂ = ω₁`.
    - `Ш[2]`: a 2-descent over the cubic field of the 2-division polynomial, as `Cubic76.lean` and
      `Selmer19a3.lean` did for 19a3 (1.286), or on a curve 3-isogenous to 37b1, since an isogeny of odd degree
      preserves `Ш[2]`.

@@ -8,8 +8,8 @@ tree and Mathlib at the pins of that date, with the pattern given.
 ## 1. The base
 
 **Curves.**
-- **Strong BSD, no hypotheses:** 11a1, 11a2, 11a3, 17a1, 19a1 (1.278, 1.280, 1.284, 1.288). Task T010 adds 17a2,
-  17a3, 17a4, 19a2 and 19a3, which completes the ten curves of conductor 11, 17 and 19.
+- **Strong BSD, no hypotheses:** 11a1, 11a2, 11a3, 17a1, 19a1 (1.278, 1.280, 1.284, 1.288). T010 added 17a2,
+  17a3, 17a4, 19a2 and 19a3 (1.293), which completes the ten curves of conductor 11, 17 and 19.
 - **Weak BSD:** 27a3, 32a2, 37a1, 288a1, 389a1 (1.278).
 - **Tunnell's central value formula:** every squarefree `n` (1.285).
 
@@ -43,7 +43,7 @@ inputs of `strongBSD_of_prime_level_heegner` are:
 | Fricke relation, `T₀ = φ(0)` | genus one | follows from the bridge |
 | Heegner point `y_K` and `y_K ∉ pE(K)` | exact over a class-number-one `K`, then a twist sieve (1.287) | certificate per curve |
 | Local condition at `N` | `p ∤ c_N` (1.289) | done for `|Δ| = N^m` |
-| `Ш[p]` at `p ∣ 2m` | per-curve descents | T010 makes them general |
+| `Ш[p]` at `p ∣ 2m` | general descents (1.293) | 2-isogeny and odd prime-degree descents over `ℚ` |
 | `L(E, 1)/Ω` | from any `PeriodBridge` (1.290) | done once the bridge exists |
 | Torsion, Tamagawa numbers, minimality | finite computations by `decide` | certificate |
 | The sign of `Δ` | `|Δ| = N^m` (1.289) | done |
@@ -120,7 +120,7 @@ point `i/√N` and the order of `T₀`. Its hypotheses are genus-one data only b
 `ModularBridge N W` and `FrickeRelation (−1)`, with `manin_mem_periodLattice` for rationality, it gives
 `L(E, 1)/Ω = k/n` with `k` prime to `n`, and a crude bound fixes `k`.
 
-**S3. The primes dividing `2m`.** This is task T010: a 2-isogeny descent, an odd prime-degree descent for kernels
+**S3. The primes dividing `2m`.** Done 15 Dec 2026 (T010, 1.293): a 2-isogeny descent, an odd prime-degree descent for kernels
 `ℤ/p` and `μ_p`, and transfer along isogenies. The odd primes dividing `m` are those at which `E` has a rational
 point of order `p`, so `E[p]` is reducible and Kolyvagin's argument does not apply. The descent along the
 `p`-isogeny that this point defines is the general tool. At the genus-one levels `m = num((N − 1)/12)`, the order
@@ -140,8 +140,8 @@ for 3, at 89 for 11, at 109 for 3, and at 113 for 7.
 - equality, which is Poitou–Tate exactness for the isogeny Selmer groups;
 - the image equality, through the Cassels–Tate pairing.
 
-With both, BSD for one curve gives it for the whole isogeny class with no further computation. T010 does the classes
-of 17 and 19 edge by edge in the meantime. Size: large, infrastructure (a task for Gemini).
+With both, BSD for one curve gives it for the whole isogeny class with no further computation. T010 did the classes
+of 17 and 19 edge by edge (1.293). Size: large, infrastructure (a task for Gemini).
 
 **S6. The Heegner point beyond class number one.** Two routes:
 - **Certificate, per curve.** The imaginary quadratic fields of class number one, apart from discriminants −3 and
@@ -215,7 +215,7 @@ Level 3 is the target the levels-2 pieces assemble into.
 
 ## 6. Suggested order
 
-1. **T010** (Gemini): the isogeny classes of 17 and 19, and the general isogeny descents (S3).
+1. **T010** (Gemini; done, 1.293): the isogeny classes of 17 and 19, and the general isogeny descents (S3).
 2. **S4 and S2** (agents; done, 1.289 and 1.290): the refined (h3) at split multiplicative places, and `L(E, 1)/Ω` from any bridge with
    Fricke sign `−1`. Both are restatements of existing arguments in general form; together they remove two of the
    three restrictions of `strongBSD_of_prime_level_heegner`.

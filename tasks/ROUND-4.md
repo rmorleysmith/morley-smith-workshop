@@ -55,3 +55,8 @@ branch; it is not required to.
 parametrisation whose coordinates have poles in the upper half-plane, and through it strong BSD for 37b1 with no
 hypotheses (STRUCTURES 1.292 has everything else). Start it once T010 is merged, so that its odd-degree descent is
 available for `Ш(37b1)[3]`.
+
+T010 was merged on 15 Dec 2026 (STRUCTURES 1.293); the report is in `done/T010-isogeny-classes-17-19.md`. The review
+found no problems: the build stays under the cap with a peak of 6.9 GB, all 340 declarations of `IsogenyBSD/` depend
+only on the standard axioms, the script passes, and an independent PARI check matches the ten models to their
+isogeny classes. T011 can start now.
