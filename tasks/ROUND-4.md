@@ -80,3 +80,10 @@ T011 was merged on 15 Dec 2026 (pull request 28; STRUCTURES 1.297); the report i
 the standard axioms, the script passes, and an independent PARI check confirms the BSD data of 37b1, the point
 `y_K` over `ℚ(√−7)` (`y_K + ȳ_K = (8, 18)`), the minimal twist by `−7` with its generator `(16, −19)`, and the
 Vélu isogeny `37b3 → 37b1`. The two agents above were merged as 1.294, 1.295 and 1.296.
+
+## Next: T012
+
+`open/T012-strong-bsd-level-73.md` follows T011. It asks for strong BSD for 73a1 and 73a2. On the way it generalises
+T011's Bézout constructor from one rational pole to a polynomial in an eta unit, which covers poles that come in
+conjugate pairs. It starts with a scan of the corpus, upstream Tau Ceti and Mathlib for what replaces per-level
+certificates. Start it from the tip of `deep/2026-12-14-part2` once the current batch is merged.
