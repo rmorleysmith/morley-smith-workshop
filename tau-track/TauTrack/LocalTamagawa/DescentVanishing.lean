@@ -12,7 +12,7 @@ prime to `w` come from cocycles that are unramified at `w`
 split multiplicative place an unramified class killed by `p` is killed by the Tamagawa number
 `c_w = v_w(Δ_min)` (`isCoboundary₁_of_unramified_of_splitMultiplicative`), so it vanishes when
 `p ∤ c_w`. This is the local condition of Kolyvagin's theorem as Gross states it (*Kolyvagin's
-work on modular elliptic curves* §2, recalled), at every place of split multiplicative reduction,
+work on modular elliptic curves*, 1991, recalled), at every place of split multiplicative reduction,
 including the places above `p`.
 
 The two other cases of the classical condition also give `DescentClassesVanishAt`: good reduction

@@ -11,7 +11,7 @@ reduction or `E(K_w)[p] = 0`. Both alternatives are instances of `DescentClasses
 split multiplicative reduction with `p ∤ c_w` (`descentClassesVanishAt_of_splitMultiplicative`).
 This file states Kolyvagin's theorem with the single hypothesis `DescentClassesVanishAt W p w` at
 every finite place `w` of `K`, which is Kolyvagin's local condition in the form recalled by Gross
-(*Kolyvagin's work on modular elliptic curves*, Prop. 6.2 and §2): the descent classes are locally
+(*Kolyvagin's work on modular elliptic curves*, 1991): the descent classes are locally
 trivial at every place prime to the conductor, and at a bad place the obstruction is the
 `p`-part of the Tamagawa number.
 

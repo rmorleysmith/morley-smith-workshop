@@ -19,7 +19,7 @@ Tamagawa number `c_L` of `E`, which for a Tate curve is the order of `M^× / O_M
 `Unramified/CohomologySplitNode.lean` that an unramified cocycle killed by `p` is a coboundary
 when the index is prime to `p`, with the index bounded by `max 4 v(Δ_min)`. With the index
 computed exactly, the hypothesis becomes `p ∤ v(Δ_min)`, that is `p ∤ c_L`: Kolyvagin's
-condition at a bad place (Gross, *Kolyvagin's work on modular elliptic curves* §2, recalled).
+condition at a bad place (Gross, *Kolyvagin's work on modular elliptic curves*, 1991, recalled).
 Nothing relates `p` to the residue characteristic of `L`.
 
 ## Main results
