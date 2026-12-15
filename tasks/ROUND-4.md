@@ -87,3 +87,6 @@ Vélu isogeny `37b3 → 37b1`. The two agents above were merged as 1.294, 1.295 
 T011's Bézout constructor from one rational pole to a polynomial in an eta unit, which covers poles that come in
 conjugate pairs. It starts with a scan of the corpus, upstream Tau Ceti and Mathlib for what replaces per-level
 certificates. Start it from the tip of `deep/2026-12-14-part2` once the current batch is merged.
+
+Queued after T012, in the reviewer's suggested order: `open/T014-hecke-charts-67-109.md` (Hecke charts, STRUCTURES
+1.300: strong BSD where the Fricke chart cannot reach) and `open/T013-twisted-odd-isogeny-descent.md` (`Ш(M19)[3]`).

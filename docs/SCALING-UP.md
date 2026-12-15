@@ -121,6 +121,11 @@ zero (Serre). Routes:
   The construction needs only that `w_N` move the non-cuspidal poles off themselves: at 73a1 it does
   (`φ(w₇₃P) = T₀ ≠ O`); at 67a1 it does not, since the pole `P₋₆₇` is a CM point fixed by `w₆₇` (Gemini's PARI notes
   in `tasks/done/T011-heegner-beyond-genus-one-37b1.md`).
+- (e) **Proposed (1.300, task T014): Hecke charts.** Where `w_N` does not move the poles (`T₀ = O`: 67a1, 109a1), use
+  `Σ_A φ(A·c) = a_ℓ·φ(c)` over the `ℓ + 1` Hecke neighbours (`PeriodBridge.sum_param_primitiveReps_of_heckeT`, proved in
+  T011). A Bézout identity between `D(j)` and its norm `Res_Y(Φ_ℓ(j, Y), D(Y))` along `T_ℓ` separates the zeros of `d`
+  from their `ℓ`-neighbours, and (S3) then holds after multiplication by `a_ℓ`, which is enough modulo `p ∤ a_ℓ`.
+  `ℓ = 2` separates the CM pole at 67 (`Φ₂(j₋₆₇, j₋₆₇) ≠ 0`), and `a₂ = 2` at 67a1, `a₂ = 1` at 109a1.
 
 **S2. `L(E, 1)/Ω` at every prime level with Fricke sign `−1`.** Done 15 Dec 2026 (1.290), for the new structure
 `PeriodBridge N W`, with `k` fixed by two-sided bounds (`k = 2` in the `ω` form at 37b1). 1.286's proof uses the bridge at the Fricke fixed
@@ -243,4 +248,6 @@ Level 3 is the target the levels-2 pieces assemble into.
    `ℚ(√−2)` (already proved) and `QuadTwist.lean`; then weak BSD through a certified `L′(E^D, 1) ≠ 0`.
 5. **S5**: Poitou–Tate equality and the Cassels–Tate image condition, which turn edge-by-edge isogeny work into one
    theorem. Tau Ceti is building the first upstream (§3, S5); wait for it and bump the pin.
+5a. **T012, then T014** (Gemini): the Fricke chart at level 73 (curves with `T₀ ≠ O`), then Hecke charts for 67a1 and
+   109a1 (1.300). Together they aim at strong BSD for every rank-0 optimal curve of prime level from certified data.
 6. **S6, Gross–Zagier** (later): needed for every rank-one leading coefficient and for level 3 without certificates.

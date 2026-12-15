@@ -96,6 +96,11 @@ Names and signatures are suggestions; the content is the spec.
      - compute `T₀` (or its order, from `L(f, 1)` and the lattice);
      - mark the curves the two-chart route reaches (`T₀ ≠ O`).
      - Expected: 37b, 73a, 89b, 113a reached, with `ℓ = 3, 2, 2, 2`; 67a, 109a not reached (at 67, `ℓ = 11` belongs to another newform). The reviewer checked these six on 15 Dec 2026.
+     - For T014 (Hecke charts, STRUCTURES 1.300), at 67a1 and 109a1:
+       - compute every zero of the denominator `D(j)`, including the poles: their `τ`, their `j`-values, and `D`;
+       - for `ℓ = 2, 3, 5`, decide whether `Res_X(D(X), Res_Y(Φ_ℓ(X, Y), D(Y))) ≠ 0`;
+       - report `a_ℓ`.
+       - Numerics only, recorded in the report.
    - **Numerics.**
      - Find the newform `f₇₃` and its theta-series expression, and the Eichler integral.
      - Find the poles `P, P'` (as `τ ∈ ℍ`, and as values `t(P), t(P')`) and the quadratic `D`.
