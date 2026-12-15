@@ -9359,3 +9359,27 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **What it changes.** Genocchi's four families (1.295) become four instances, and Iskra's family (any number of primes `≡ 3 (mod 8)` in a Legendre chain) is a fifth, infinite in the number of primes. A 2-isogeny descent cannot reach Iskra's family for odd `k ≥ 3`. For `n = 2451 = 3·19·43`, `Sel₂(E_n)` is minimal, but `Ш(E'_n)[2] ≅ (ℤ/2)²` on the isogenous curve `y² = x³ + 4n²x`. Only the full 2-descent sees the coupling between the two coordinates. This is the same pattern as 1.300: the rule appears once the right symmetry (here all of `E[2]`, not one kernel) is used.
 - **Classical link.** Heath-Brown's distribution of `Sel₂(E_n)` and Monsky's matrix; Iskra 1996; Tian–Yuan–Zhang read the same Legendre data as genus theory of `ℚ(√−n)` (recalled). The new link in the corpus: one `𝔽₂`-matrix governs 2-Selmer, rank zero and, with Theorem 10.1, the 2-parity of the whole family.
 - **Open.** All of it in Lean (T015). The analytic side for invertible `M_n` (`L(E_n, 1) ≠ 0`, i.e. `c(n) ≠ 0`) is not part of T015. The corpus has it for F1–F4 through `c(n) mod 8` (1.295, 1.298).
+
+### 1.302 Siegel degree, diagonal jets and the order of vanishing are three separate axes (15 Dec 2026)
+
+- **Status.** A structure, read from known theorems (recalled) and from the corpus. Details in `docs/RANK-AND-GENUS.md`.
+- **Statement.**
+  - Restrictions of Siegel forms to diagonals, and their jets in the off-diagonal variable, give special
+    **values** (Böcherer, Ichino, Garrett, recalled). These see the sign and whether `L(E, 1) = 0`, but not the rank: 37a1 (sign `−1`) and 389a1
+    (sign `+1`, rank 2) both have vanishing Böcherer sums.
+  - The Siegel degree `g` matches the **codimension** of special cycles (Kudla's programme).
+  - The **rank** `r` is the order of the `s`-jet, with `Reg` an `r × r` Gram determinant.
+  - Over function fields both parameters appear separately: Feng–Yun–Zhang's higher Siegel–Weil formula reads
+    the `r`-th derivative of the degree-`n` Eisenstein series as cycles on shtukas with `r` legs; Yun–Zhang
+    treat `GL₂` (recalled).
+- **In the corpus.**
+  - The Klein/`Λ²` Cauchy–Binet identity of `OrbitalBocherer37.lean` is, over `ℝ`, the rank-two regulator
+    `Reg = ĥ_{Λ²}(P₁ ∧ P₂)`.
+  - The level-37 orbital vanishing is the lattice form of the sign `−1`.
+  - The poles of T011–T014 are `X₀(N) ∩ ker(J₀(N) → E)`, governed by `T₀` (1.297, 1.300), not by `g₀`.
+- **Classical link.** Kudla's programme, Gross–Kudla–Schoen and Yuan–Zhang–Zhang, Yun–Zhang, Feng–Yun–Zhang,
+  and Darmon–Lauder–Rotger (the `p`-adic route to `Λ² E(ℚ)`), all recalled. The link named here: the corpus's
+  level-37 `Λ²` machinery is already the language of rank-two regulators.
+- **Open.**
+  - Experiment E1: does the vanishing at 389 have a lattice explanation? The prediction is no, since the sign is `+1`.
+  - Any construction over `ℚ` of the `r`-th derivative for `r ≥ 2`. No construction is known.
