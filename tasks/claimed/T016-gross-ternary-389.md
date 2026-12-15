@@ -63,3 +63,7 @@ Sturm bound. So multiply by `θ₁ = Σ q^{n²}`:
 ## Report
 
 In this file, as for T012. Then open a pull request against `deep/2026-12-14-part2`.
+
+## Claim
+
+Claimed on 15 Dec 2026 by the reviewer's session, while Gemini works on T014. Two agents run in parallel: `deep/gross389` (goal 1, targets 1–5) and `deep/split-all-p` (goal 2, target 6, and the extension to `p = 2`). Both touch only new files in `TernarySplit/`.
