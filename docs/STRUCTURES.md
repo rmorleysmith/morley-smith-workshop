@@ -9409,7 +9409,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     the motive.
   - A new link: the Koszul sign puts the piece outside `Λ³H¹(E′)`. On `X₀(432)³`, the oldform multiplicity 5 of `E_ρ`
     gives 10 copies, so a Gross–Kudla–Schoen candidate needs no CM. This is a prediction.
-  - Experiment E1 will be reported in the same section.
+- **Update (15 Dec 2026, experiment E1).** See 1.304: the genus-2 sums factor through Gross's ternary lattices, so
+  the vanishing at 389 is inherited from Gross's ternary relation and has no isometry behind it. Axis 1 is sharpened.
 
 ### 1.303 Strong BSD for the isogeny class 73a; Bézout charts from any polynomial in an eta unit; one eta lemma for every level (15 Dec 2026)
 
@@ -9438,3 +9439,43 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - 89b1 and 113a1, whose `T₀` has order 2, are within reach of the packaging theorem.
   - 67a1 and 109a1 by Hecke charts (T014; T012's report gives the numbers).
   - The packaging theorem's restriction to torsion = Tamagawa = `m` prime.
+
+### 1.304 Böcherer sums factor through Gross's ternary lattices: `Λ²(I_i⁻¹I_j) ⊂ S_i ⊕ S_j` (15 Dec 2026)
+
+- **Status.**
+  - Exact computation: the mechanism for every pair at 389, and the identity in range at 37, 43, 53, 61 and 389.
+  - Not proved for every `D`, and not in Lean.
+  - Experiment E1, `scripts/numerics/bocherer389/` (`docs/RANK-AND-GENUS.md` §6).
+- **Statement (observed).** Let `p` be a prime and `I_1, …, I_h` the left ideal classes of a maximal order of the
+  quaternion algebra ramified at `p` and `∞`. Let `S_i` be Gross's ternary lattice of the right order of `I_i`.
+  - The map `x ∧ y ↦ ((xȳ − yx̄)/n, (x̄y − ȳx)/n)` embeds `Λ²(I_i⁻¹I_j)` in `S_i ⊕ S_j` with cyclic quotient of
+    order `2p`.
+  - Under it the `Λ²` form is `W = (N + N′)/2`, and the Pfaffian is `(N − N′)/4p`.
+  - The orbital Böcherer sums then satisfy `S_ij(D) = ε·Σ_{g² | D} σ₁(g)·Q_ij(|D|/g²)`, with `ε = 1/2`, or `1`
+    when `p | D`.
+  - At fundamental `D` prime to `p`: `S_ij(D) = ½·R_i(|D|)·R_j(|D|)`, a product of ternary representation numbers.
+- **Geometric reading.**
+  - A quaternary quadratic space has `SO(4) = (SL₂ × SL₂)/±1`, so its `Λ²` splits into self-dual and anti-self-dual
+    halves. For `I_i⁻¹I_j` the halves are the trace-zero parts of the two orders it joins, the left order and the
+    right order. This is the split of `docs/STRUCTURES.md`'s key fact, now at the level of lattices.
+  - A genus-2 sum is therefore a product of two weight-`3/2` sums. It vanishes when either factor does:
+    - **by symmetry when the sign is `−1`:** `S_i` depends only on the `w`-orbit, and `φ` is odd under `w`. This is the
+      Klein isometry of 1.253 at 37.
+    - **by arithmetic when `L(f, 1) = 0` with sign `+1`:** at 389a1, Gross's form `Σ (φ_i/w_i)·θ_{S_i}` vanishes as
+      a relation among 14 non-isometric ternary lattices.
+- **Classical links (recalled).**
+  - Böcherer–Schulze-Pillot: Fourier coefficients of Yoshida lifts as products of ternary representation numbers.
+  - Gross (1987): the weight-`3/2` form is non-zero iff `L(f, 1) ≠ 0`, and its `D`-th coefficient squared is
+    proportional to `L(f, 1)·L(f ⊗ χ_D, 1)`.
+  - Waldspurger.
+  - The links named here: the explicit index-`2p` embedding, and the reading of the two vanishing mechanisms as the
+    two causes of `g_f = 0`.
+- **Bearing on the paper's Question 3.** The genus-2 lattice sums see `L(f, 1)·L(f ⊗ χ_D, 1)` and no derivative. A
+  quantity proportional to `L′(f, 1)·L(f ⊗ χ_D, 1)` has to leave the lattice side: Gross–Zagier heights, or the
+  `p`-adic route of 1.302.
+- **Open.**
+  - A proof of the factorisation for every `D` and every prime level. It is explicit linear algebra on the embedding,
+    within reach in Lean.
+  - The `ε` rule when `p² | D`.
+  - With Sturm's bound, a Lean proof of Gross's ternary relation at 389 would give the vanishing of every genus-2 sum
+    there.

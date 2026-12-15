@@ -85,7 +85,7 @@ So the quantity that governs the method is `T₀` (1.297, 1.300), not `g₀`.
   - Prediction from §4: the `z`-jets see `L(E, 1) = 0` and the sign, not `r`. So 37a1 and 389a1 both vanish.
   - The sharp question is whether the vanishing at 389 has a lattice explanation like the Klein isometry at 37. The
     prediction is that it does not, because the sign is `+1`.
-  - Feasible script-first: the maximal orders of the quaternion algebra ramified at 389 have 33 classes.
+  - Feasible script-first: a maximal order of the quaternion algebra ramified at 389 has 33 left ideal classes. These fall into 22 types of maximal orders (correction, 15 Dec 2026: 33 counts ideal classes, not orders).
   - This calibrates 1.302 directly.
 - **E2 (degree-3 Garrett pullback and the forced zero `L(ψ_ρ³ ⊗ χ₋₄, 2) = 0` at `E_ρ`, `BSD-ALL-GENERA.md` §3).**
   - Classical in shape: Garrett's integral, with the derivative given by Gross–Kudla–Schoen heights.
@@ -141,4 +141,41 @@ So the quantity that governs the method is `T₀` (1.297, 1.300), not `g₀`.
       Kuga–Sato variety. This qualifies item 2 of §4.
     - Garrett's integral at level one cannot reach a central value, since every balanced triple of level one has
       sign `−1` (`GARRETT-PULLBACK-NOTE`). E2 needs level 432 and an incoherent section.
-- **E1.** Running; reported here when done.
+- **E1 (done; scripts `scripts/numerics/bocherer389/`, about 60 s, 20,710 exact checks; STRUCTURES 1.304).**
+  - **Answer: no.** The vanishing at 389 has no lattice explanation like the Klein isometry at 37.
+  - **Calibration.** The script reproduces the corpus exactly:
+    - the Gram matrices, orbital sums and genus-character sums at 37 (`2` and `3/2`);
+    - 37b1's `grossM`;
+    - the class orders and the Brandt matrices `B(2)` at 37, 43, 53 and 61;
+    - `kleinIso37`.
+  - **Level 389.**
+    - There are `h = 33` left ideal classes, with mass `97/3`: 32 classes with `w = 1` and one with `w = 3`.
+    - `B(2)` matches `T₂` on `S₂(389)`: newform orbits of dimension 1, 2, 3, 6 and 20, plus the Eisenstein factor.
+    - The 389a1 eigenvector satisfies `B(ℓ)φ = a_ℓφ` for `ℓ ≤ 13`, and its theta identity holds up to `q¹⁵⁰`.
+    - The orbits of dimension 2, 3 and 6 have sign `−1`. The 20-dimensional orbit has sign `+1` and `L(f, 1) ≠ 0`.
+  - **The test.**
+    - Partition the 33 lattices of a row by isometry of `(Λ², Pfaffian)`. The classes are exactly the 22 `w`-orbits, the
+      same as by `Λ²` alone or by the quaternary form, and this holds in every row.
+    - The 389a1 vector sums to `±2` on 14 of the 22 types, so no isometry cancels it.
+    - Over all 1,089 lattices there are 253 types, and the bilinear sum is non-zero on 105 of them.
+    - Isometries are explicit and checked exactly. Non-isometry is certified by distinct orbital-count functions.
+    - Positive control: the sign-`−1` vectors do cancel on every type.
+  - **What causes the vanishing instead.**
+    - For every pair `(i, j)` and `|D| ≤ 2000` (`|D| ≤ 1000` at 37, 43, 53 and 61),
+      `S_ij(D) = ε·Σ_{g² | D} σ₁(g)·Q_ij(|D|/g²)`.
+    - `Q_ij` counts pairs of elements of Gross's ternary lattices `S_i`, `S_j` with equal norm and coprime contents.
+      `ε = 1/2`, or `1` when `p | D`.
+    - At fundamental `D` prime to `p` this reads `S_ij(D) = ½·R_i(|D|)·R_j(|D|)`.
+    - The mechanism is exact for all 561 pairs at 389. The map `x ∧ y ↦ ((xȳ − yx̄)/n, (x̄y − ȳx)/n)` embeds
+      `Λ²(I_i⁻¹I_j)` in `S_i ⊕ S_j` with index `2p`. Under it, `W = (N + N′)/2` and `N − N′ = 4p·pf`.
+    - So the genus-2 sums inherit their vanishing from Gross's ternary form `Σ (φ_i/w_i)·θ_{S_i}`. For 389a1 it is `0`
+      up to `q²⁰⁰⁰`, past the Sturm bound: a relation in which 7 ternary theta series sum to 7 others, among 14
+      pairwise non-isometric lattices. For the 20-dimensional orbit it is non-zero.
+  - **Proved and observed.**
+    - Exact in range: the class, Brandt, sign and `L(f, 1)` data, the partition and the vanishing.
+    - The factorisation for every `D` is observed, not proved.
+  - **Verdict on §4.** Item 1 is sharpened. The genus-2 sums are products of two weight-`3/2` coefficients, so they see
+    `L(f, 1)·L(f ⊗ χ_D, 1)` and nothing of higher order. At sign `−1` the ternary form cancels by symmetry. At 389 it
+    vanishes by arithmetic.
+  - **Reviewer's checks.** The rerun from the repository printed `ALL E1 CHECKS PASSED`. Independently (PARI): the
+    `T₂` factors at 389, 389a1's sign and analytic rank and `a_p` for `p ≤ 13`, and `h = 33` by Eichler's formula.
