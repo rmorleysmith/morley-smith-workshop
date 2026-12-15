@@ -11125,3 +11125,34 @@ Write `n = num((N − 1)/12)`: 5, 4, 3. For these `N` the curve is `X₀(N)` and
    `BirchSwinnertonDyer` and formal-conjectures' `StrongBSD`, all from `strongBSD_of_prime_level_heegner`.
 
 Done in Lean: 1–8 (1.286–1.288).
+
+### Kolyvagin's local condition through the Tamagawa number (1.289)
+
+1. **Split reduction over unramified extensions.** Split multiplicative reduction persists in an unramified extension
+   `M/K_w`, and `[E(M) : E₀(M)] = v(Δ_min)` there (Tate's curve, TauCeti's index theorem).
+2. **Unramified classes.** A descent class over a ring class field of conductor prime to `w` is unramified at `w`.
+   An unramified cocycle `c` with `p·c` a coboundary has `v(Δ_min)·c` a coboundary through `E₀(M)` (the split-node
+   cohomology of 1.266), so `p ∤ v(Δ_min)` gives `c` a coboundary. No condition ties `p` to the residue
+   characteristic.
+3. **`c_w = v_w(Δ_min)`** at split reduction, so the condition reads `p ∤ c_w`.
+4. **Prime-power discriminant.** For `W/ℤ` with `|Δ| = N^k`, `c₄` prime to `Δ` and a split node mod `N`:
+   `v_w(Δ_min) = k·v_w(N)` with `v_w(N) ∈ {1, 2}`, so every odd `p ∤ k` satisfies the condition at every place above
+   `N`, whatever the splitting of `N` in `K`; elsewhere the reduction is good.
+5. **Kolyvagin and assembly.** Kolyvagin's argument with the local condition at every place gives rank 0 and
+   `Ш[p] = 0` for odd `p ∤ m`, `p = N` included; 1.288's assembly then runs with `|Δ| = N^m`.
+
+Done in Lean: 1–5 (1.289).
+
+### `L(E, 1)/Ω` from a period bridge (1.290)
+
+1. **Eichler integral.** `𝓔_f(γτ) = 𝓔_f(τ) + 2πi·period(γ)` on `Γ₀(N)`; under `w_N` with sign `−1`,
+   `𝓔_f(w_N τ) + 𝓔_f(τ)` is constant and equals `L(f, 1)` (evaluate at `i/√N`, where `L(f, 1) = 2𝓔_f(i/√N)`).
+2. **The bridge.** `φ = exp_W ∘ 𝓔_f` is `Γ₀(N)`-invariant exactly when `2πi·Λ_f ⊆ Λ_W`; no coordinates on `ℍ`.
+3. **`T₀`.** A Fricke relation `φ(w_N τ) = −φ(τ) + T₀` gives `exp_W(L(f, 1)) = T₀`, and conversely the Fricke sign of
+   `f` follows from the relation, by discreteness of `Λ_W`.
+4. **Central value.** `L(f, 1)` is real and `exp_W(L) = T₀` of order `m`, so `m·L = kω` with `k` prime to `m`;
+   `Ω = ω` or `2ω` by the sign of `Δ`; two-sided bounds fix `k`.
+5. **Without a bridge.** Manin's relation at `p ∤ N`: `(1 + p − a_p)·L(f, 1) ∈ 2πi·Λ_f`, so `L(f, 1)/Ω_f ∈ ℚ`; through a
+   bridge, `Ω_f = d·ω` and `ord T₀ ∣ 1 + p − a_p`.
+
+Done in Lean: 1–5 (1.290); genus-one instances 19a1, 17a1 re-derived.

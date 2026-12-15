@@ -37,6 +37,10 @@ are being built on the maintainers' side at the same time, on branches `deep/s4-
 
 To avoid overlap, T010 does not touch these. Its folder is `tau-track/TauTrack/IsogenyBSD/`.
 
+Both were merged into `deep/2026-12-14-part2` on 15 Dec 2026 (STRUCTURES 1.289 and 1.290), in the folders
+`tau-track/TauTrack/LocalTamagawa/` and `tau-track/TauTrack/PeriodBridge/`. T010 may use them after rebasing onto that
+branch; it is not required to.
+
 ## Notes
 
 - Named inputs must not contain the conclusion and must be true. Prefer discharging them; if one remains, give it a
