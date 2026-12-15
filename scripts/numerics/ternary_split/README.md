@@ -23,5 +23,7 @@ Intermediate JSON and the generated Lean go to `out/` (or to `$TERNARY_OUT`).
      `brandt_system_q_template.lean`. Take `--m0 3` when `B(2)` has no cyclic basis vector (at 113).
   3. `gen_quat_eigen.py <p>`: the isogeny classes of conductor `p` by PARI, and for each the eigenline of the
      Brandt matrices, the theta cusp form and, where the corpus has the newform, Eichler's identity (`Q{p}Eigen`).
+  4. `gen_quat_corpus.py <p>` (where the corpus has quaternary lattices with theta tables): each corpus lattice
+     has the theta series of a named `I_i⁻¹I_j` (`Q{p}Corpus`); PARI's `qfisom` isometries are recorded.
 - `allp/`: checks for the every-prime split (`Pizer.lean`, `PizerAux.lean`, `Hurwitz.lean`). `pizer1t.py` checks the
   auxiliary-prime order symbolically, and `hur2.py` and `hur3.py` check the gluing at 2 and `ε₂`.
