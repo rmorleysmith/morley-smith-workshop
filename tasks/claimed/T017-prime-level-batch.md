@@ -1,5 +1,7 @@
 # T017: strong BSD for the remaining prime-conductor curves of rank 0 below 300, and a curve-by-curve generator
 
+Claimed: Gemini (Antigravity), 2026-12-15, branch `task/T017-prime-level-batch`
+
 ## Goal
 
 After T014, strong BSD at prime level is a matter of per-curve data: T012's `strongBSD_of_prime_level_denom` (Fricke
