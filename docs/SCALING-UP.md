@@ -196,8 +196,9 @@ of all twists, including those at the bad primes.
 reduction at 2, and Kolyvagin with a Cartan-normaliser image in place of surjectivity. The construction sheet is
 `docs/TUNNELL-ALL-N.md` §10. Short of Coates–Wiles, the 2-isogeny descent of 1.293 applies to every `E_n`
 (`a = 0`, `b = −n²`), and on Genocchi's four families (`n = p ≡ 3`, `2p` with `p ≡ 5`, `pq` with `p ≡ q ≡ 3`, `2pq`
-with `p ≡ q ≡ 5 (mod 8)`) it gives rank 0 by local obstructions alone; with Tunnell's formula and `c(n) ≠ 0` there,
-that is weak BSD on four infinite families (agent, started 15 Dec 2026, folder `CongruentDescent/`).
+with `p ≡ q ≡ 5 (mod 8)`) it gives rank 0 by local obstructions alone. With Tunnell's formula, weak BSD follows wherever `c(n) ≠ 0`. On the
+first two families a sign-orbit count gives `c(n) ≡ 4 (mod 8)`; on the other two `c(n) ≡ 8 (mod 16)` for every `n`
+tested, which still needs a proof (agent, started 15 Dec 2026, folder `CongruentDescent/`).
 
 ## 5. The shape of the scaled statements
 
