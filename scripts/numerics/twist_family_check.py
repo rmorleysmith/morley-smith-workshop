@@ -24,6 +24,15 @@ Exact assertions (integers, rationals, finite fields; PARI's exact algorithms):
     a_1..a_25 (ellan), enclosures of sqrt(N'), x = 2 pi/sqrt(N'), 1/x, e^{-x} (Taylor bound with
     remainder, Mathlib's pi and log 2 bounds), the chord lower bound for J(x), the tangent upper
     bounds for J(mx) where a_m < 0, and tail - negative terms < J(x).
+ 9. ShaTwo19.lean: theta = (4T^2 + 9T - 120)/19 generates the cubic field of discriminant -76,
+    (theta + 3)^2 (4 theta + 3) = 19 (theta + 1)^2, the norms, the Hensel root theta_q = 4 mod 19,
+    f = (T - 3)(T - 9)^2 mod 19, v_19(ev(4 theta + 3)) = 1.
+10. Deriv37.lean: the certificate for L'(f_37, 1) != 0 (a_1 = 1, a_2 = -2, M = 2, e^{-x} as the
+    square of e^{-x/2}).
+11. The 3-isogeny class of M19 (docs/TWIST-FAMILY.md 4.3): W2 = twist of 19a3 by -8, kernel
+    fields Q(sqrt -2) and Q(sqrt 6), no rational 3-torsion in the class, Tamagawa numbers, the
+    Cohen-Pazuki form y^2 = X^3 - 2(4X - 19)^2, local squares, class numbers, and the
+    non-cube facts at 19 and at 3 used in the plan for Sha(M19)[3].
 
 Printed, not asserted (floating point): analytic ranks and L'(M, 1), real periods, regulators,
 the BSD quotient.
@@ -319,6 +328,89 @@ for N, d in CERT.items():
     check(tail - neg < ell, f"cert{N}")
     print(f"M{N}: N' = {Np}, J(x) >= {float(ell):.6f}, tail <= {float(tail):.6f}, "
           f"negative terms <= {float(-neg):.6f}")
+
+# 9. ShaTwo19.lean: the 2-Selmer group of M19 through the cubic field of discriminant -76.
+#    f = T^3 - 2T^2 - 36T + 118, g = X^3 + 2X^2 + 4X + 2 (Cubic76), theta = (4T^2 + 9T - 120)/19.
+Tq = pari("Mod(T, T^3 - 2*T^2 - 36*T + 118)")
+th = (4 * Tq ** 2 + 9 * Tq - 120) / 19
+check(th ** 3 + 2 * th ** 2 + 4 * th + 2 == 0, "g(theta) = 0 in Q[T]/(f)")
+check(-4 * th ** 2 - 5 * th - 8 == Tq, "T = -4 theta^2 - 5 theta - 8")
+check(int(pari.poldisc("T^3 - 2*T^2 - 36*T + 118")) == -(2 ** 2) * 19 ** 3, "disc f = -2^2 19^3")
+thx = pari("Mod(x, x^3 + 2*x^2 + 4*x + 2)")
+check((thx + 3) ** 2 * (4 * thx + 3) == 19 * (thx + 1) ** 2, "(theta + 3)^2 (4 theta + 3) = 19 (theta + 1)^2")
+check([int(pari.norm(e)) for e in (thx + 3, 4 * thx + 3, thx + 1, thx)] == [19, 19, 1, -2],
+      "N(theta + 3) = N(4 theta + 3) = 19, N(theta + 1) = 1, N(theta) = -2")
+check((4 ** 3 + 2 * 16 + 4 * 4 + 2) % 19 == 0 and (3 * 16 + 4 * 4 + 4) % 19 != 0,
+      "theta_q = 4 is a simple root of g mod 19 (Hensel)")
+tq = next(t for t in range(4, 361, 19) if (t ** 3 + 2 * t * t + 4 * t + 2) % 361 == 0)
+check(all((t ** 3 - 2 * t * t - 36 * t + 118 - (t - 3) * (t - 9) ** 2) % 19 == 0 for t in range(19))
+      and (3 * 9 - 4 * 3 - 36) % 19 != 0, "f = (T - 3)(T - 9)^2 mod 19, f'(3) a unit")
+check((4 * tq + 3) % 19 == 0 and (4 * tq + 3) % 361 != 0 and (tq + 3) % 19 != 0,
+      "v_19(ev(4 theta + 3)) = 1 and ev(theta + 3) is a unit (theta_q mod 361)")
+check(int(pari.ellrank(M[19])[1]) == 1, "2-Selmer bound of PARI's ellrank: rank <= 1 for M19")
+
+# 10. Deriv37.lean: the certificate for L'(f_37, 1) != 0 (37a1, root number -1, a_1 = 1, a_2 = -2).
+E37 = pari.ellinit([0, 0, 1, -1, 0])
+check(int(pari.ellrootno(E37)) == -1, "w(37a1) = -1")
+check([int(a) for a in pari.ellan(E37, 2)] == [1, -2], "a_1(37a1) = 1, a_2(37a1) = -2")
+s_lo, s_hi = Fraction(608276, 10 ** 5), Fraction(608277, 10 ** 5)
+check(s_lo ** 2 < 37 < s_hi ** 2, "sqrt 37 enclosure")
+x_lo, x_hi = Fraction(10329, 10 ** 4), Fraction(1033, 10 ** 3)
+check(x_lo * s_hi < 2 * PI_LO and 2 * PI_HI < x_hi * s_lo, "x37 enclosure")
+u, u_ = Fraction(968, 10 ** 3), Fraction(9682, 10 ** 4)
+check(u * x_hi <= 1 <= u_ * x_lo, "1/x37 enclosure")
+c0, c1 = Fraction(5966, 10 ** 4), Fraction(59664, 10 ** 5)
+check(c0 <= exp_taylor(-x_hi / 2)[0] and exp_taylor(-x_lo / 2)[1] <= c1, "e^{-x/2} enclosure")
+q, q_ = Fraction(3559, 10 ** 4), Fraction(356, 10 ** 3)
+check(q <= c0 ** 2 and c1 ** 2 <= q_, "e^{-x} = (e^{-x/2})^2 enclosure")
+S37 = sum(chord_low(u, u_, q, q_, k) for k in range(5))
+check(S37 >= 0, "chordLow37 >= 0")
+ell37 = L2 * S37
+U2 = q_ ** 2 * (u_ ** 2 / 4)
+tail37 = u_ ** 2 * q_ ** 3 / (1 - q_)
+check(tail37 + 2 * U2 < ell37, "cert37")
+print(f"37a1: J(x) >= {float(ell37):.6f}, tail <= {float(tail37):.6f}, 2 J(2x) <= {float(2 * U2):.6f}")
+
+# 11. The 3-isogeny class of M19 (docs/TWIST-FAMILY.md, 4.3). W2 : y^2 = x^3 - 2x^2 + 4x - 2.
+W2 = [0, -2, 0, 4, -2]
+EW2 = pari.ellinit(W2)
+E19a3 = pari.ellinit([0, 1, 1, 1, 0])
+check(pari.ellisisom(pari.elltwist(E19a3, -8), EW2) != 0, "W2 is the twist of 19a3 by -8")
+check(int(pari.ellglobalred(EW2)[0]) == 1216 and invariants(W2)["delta"] == -(2 ** 6) * 19,
+      "W2: conductor 1216, Delta = -2^6 19")
+check(int(pari.elllocalred(EW2, 19)[3]) == 1 and int(pari.elllocalred(EW2, 2)[3]) == 1, "c_19(W2) = c_2(W2) = 1")
+check(int(pari.elltors(EW2)[0]) == 1, "W2(Q)_tors = 0")
+iso = pari.ellisomat(M[19])
+check(sorted(int(d) for d in iso[1][0]) == [1, 3, 3] and sorted(int(d) for d in iso[1][1]) == [1, 3, 9],
+      "isogeny class of M19: two 3-isogenies, one 9-isogeny")
+check(all(int(pari.elltors(pari.ellinit(iso[0][i][0]))[0]) == 1 for i in range(3)),
+      "no curve in the class has rational 3-torsion")
+# M19 in Cohen-Pazuki form: X = x + 10 gives y^2 = X^3 - 2 (4X - 19)^2; kernel point (0, 19 sqrt -2).
+check(all((X - 10) ** 3 - 2 * (X - 10) ** 2 - 36 * (X - 10) + 118 == X ** 3 - 2 * (4 * X - 19) ** 2
+          for X in range(-5, 6)), "M19 : y^2 = X^3 - 2(4X - 19)^2, X = x + 10")
+check(0 ** 3 - 2 * 0 ** 2 + 4 * 0 - 2 == -2, "W2: x = 0 gives y^2 = -2, kernel point (0, sqrt -2)")
+check(pari.poldegree(pari.gcd(pari.elldivpol(EW2, 3), pari("x"))) == 1, "x = 0 is a root of psi_3(W2)")
+# Local squares: sqrt -2 in Q_3 and Q_19, not in Q_2; sqrt 6 in Q_19, not in Q_2, Q_3.
+check(pari.issquare(pari("Mod(-2, 3)")) and pari.issquare(pari("Mod(-2, 19)"))
+      and not pari.issquare(pari("Mod(-2, 8)")) and int(pari.kronecker(6, 19)) == 1,
+      "local squares of -2 and 6")
+# Arithmetic of Q(sqrt -2) and Q(sqrt 6).
+check(int(pari.qfbclassno(-8)) == 1 and int(pari.quadclassunit(24)[0]) == 1, "h(Q(sqrt -2)) = h(Q(sqrt 6)) = 1")
+check(1 + 2 == 3 and 1 + 2 * 9 == 19 and 25 - 6 == 19 and 25 - 24 == 1,
+      "3 = (1 + sqrt -2)(1 - sqrt -2), 19 = (1 + 3 sqrt -2)(1 - 3 sqrt -2) = (5 + sqrt 6)(5 - sqrt 6), N(5 + 2 sqrt 6) = 1")
+cubes19 = {pow(t, 3, 19) for t in range(1, 19)}
+s = 6  # 6^2 = 36 = -2 mod 19
+check(s * s % 19 == 17 and all((1 + e * s) * pow(1 - e * s, -1, 19) % 19 not in cubes19 for e in (1, -1)),
+      "(1 + sqrt -2)/(1 - sqrt -2) is not a cube in Q_19")
+r = 5  # 5^2 = 25 = 6 mod 19
+check(r * r % 19 == 6 and all((5 + 2 * e * r) % 19 not in cubes19 for e in (1, -1)),
+      "5 + 2 sqrt 6 is not a cube in Q_19")
+nf6 = pari.nfinit("y^2 - 6")
+pr3 = pari.idealprimedec(nf6, 3)[0]
+eps6, rho6 = pari("Mod(5 + 2*y, y^2 - 6)"), pari("Mod((5 + y)/(5 - y), y^2 - 6)")
+check(all(int(pari.nfislocalpower(nf6, pr3, pari.lift(eps6 ** a * rho6 ** b), 3)) == 0
+          for a in range(3) for b in range(3) if (a, b) != (0, 0)),
+      "<5 + 2 sqrt 6, (5 + sqrt 6)/(5 - sqrt 6)> injects into Q_3(sqrt 6)^x / cubes (PARI)")
 
 print(f"{checks} exact checks")
 
