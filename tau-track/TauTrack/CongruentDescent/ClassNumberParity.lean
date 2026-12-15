@@ -166,7 +166,8 @@ theorem card_classGroup_mod_eight_of_primes_five_mod_eight {p q : ℕ} (hp : p.P
     intro r hr hr8 hrmem
     apply units_int_eq_neg_one
     have h := GrossGenusTheory.genusChar_mk0_eq_chiD hD_neg hD hrmem 𝔭₂
-      (by rw [hN2, hprimeOdd (by omega)]; exact (Nat.coprime_primes Nat.prime_two hr).mpr (by omega))
+      (by rw [hN2, hprimeOdd (by omega)]
+          exact (Nat.coprime_primes Nat.prime_two hr).mpr (by omega))
     dsimp only at h
     rw [h, hN2]
     have h2 := (fundamentalDiscriminantChar_two_eq_neg_one_iff
