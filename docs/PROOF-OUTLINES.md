@@ -11101,3 +11101,27 @@ Done in Lean: 1–9 (1.263, 1.268).
    are Siegel modular forms with level.
 
 Done in Lean: 1–6. Open: Φ at every cusp, cuspidality of the lifts.
+
+### Strong BSD at the genus-one prime levels, `N = 11, 17, 19` (1.286–1.288)
+
+Write `n = num((N − 1)/12)`: 5, 4, 3. For these `N` the curve is `X₀(N)` and `v_N(Δ) = c_N = #E(ℚ)_tors = n`.
+
+1. **Heegner point.** Over `K = ℚ(√−2)` (class number one, `N` split) the base point `y_K` is computed exactly:
+   Sturm identities on `Γ₀(N)` certified by Kronecker substitution, `E₄`, `E₆` at `i√2` through `SL₂(ℤ)`,
+   Bézout elimination. The Kolyvagin system over the ring class fields follows from the level-free
+   `ringClassHeegnerPointsOfBase` (1.287).
+2. **`y_K ∉ pE(K)`.** The minus part of `y_K` is a point on the twist by `−8`; height bounds and a sieve over
+   integral points show it is not a `p`-th multiple for `p ∤ 2n`.
+3. **Kolyvagin's inputs.** Large image for odd `p ∤ n` from `Δ = −N^n` (a transvection at `N`) and
+   `a₂ ≢ 3 (mod p)`; the local input (h3) for `p ∤ n(N − 1)` from split `I_n` reduction; at `p = N` the
+   split node gives the local vanishing (1.286).
+4. **Kolyvagin at `p = N`.** Rank 0 and `Ш[N] = 0`. At every other `p ∤ 2n`: `Ш[p] = 0`.
+5. **Small primes.** `p ∣ 2n`: 2-descents (19a3 over the cubic field of discriminant −76, then `phi19`; 17a1 over
+   `ℚ × ℚ(i)`), and for 19a1 at 3 the descent along `phi19` with Greenberg–Wiles; for 11a1, 1.264–1.267.
+6. **`Ш = 0`.** `H¹` is torsion and has no `p`-torsion for any `p` (1.267).
+7. **The value.** `n·L(f, 1) = k·Ω` with `k` prime to `n` from the order of `φ(0)` and the parametrisation at the
+   Fricke fixed point `i/√N`; a crude bound gives `k = 1`.
+8. **Assembly.** `#Ш = 1`, rank 0, `c = #tors = n`, `L(E, 1) = Ω/n`: the BSD quotient matches, giving TauCeti's
+   `BirchSwinnertonDyer` and formal-conjectures' `StrongBSD`, all from `strongBSD_of_prime_level_heegner`.
+
+Done in Lean: 1–8 (1.286–1.288).

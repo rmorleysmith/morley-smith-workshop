@@ -2,6 +2,8 @@
 
 Written 14 Dec 2026. Read `BRIEF.md` and `README.md` first if you have not.
 
+**Done 15 Dec 2026.** T008 and T009 and the joint target are merged into `deep/2026-12-14-part2` (pull requests 24–26; `docs/STRUCTURES.md` 1.286–1.288). Both task files are in `tasks/done/`.
+
 ## Start here
 
 Fetch and base your work on `deep/2026-12-14-part2` at `f31e480` or later (or `main`, once pull request 21 is
