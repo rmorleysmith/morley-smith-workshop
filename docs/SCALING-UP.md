@@ -39,7 +39,7 @@ inputs of `strongBSD_of_prime_level_heegner` are:
 | Input | Today | Kind of work |
 |---|---|---|
 | Modularity, continuation | theta series and Honda parametrisation (`HondaParam`), per level: done at 11, 17, 19, 32, 37a, 37b, 43, 53, 61, 389; not yet at 67, 73, 89, 109, 113 | certificate per level |
-| `ModularBridge N W` | genus one only (theta difference and a Gram isometry, 1.279); `j`-map at 11 | **missing beyond genus one** |
+| `ModularBridge N W` / `PeriodBridge N W` | `ModularBridge` at genus one (1.279); `PeriodBridge` at 37 (1.292) | **Heegner side missing beyond genus one** |
 | Fricke relation, `T₀ = φ(0)` | genus one | follows from the bridge |
 | Heegner point `y_K` and `y_K ∉ pE(K)` | exact over a class-number-one `K`, then a twist sieve (1.287) | certificate per curve |
 | Local condition at `N` | `p ∤ c_N` (1.289) | done for `|Δ| = N^m` |
@@ -86,6 +86,31 @@ After S2 (1.290) the target is sharper. `PeriodBridge.ofLattice` builds the brid
 comes from `x = G/F` on `{F ≠ 0, f ≠ 0}`, `rel37b` and the uniqueness argument of `pointC_eq_expCurve`; `T₀` comes
 from Manin at `p = 2` and `E(ℝ)[3] = {O, ±(8, 18)}`. What remains after that is a Heegner system from a
 `PeriodBridge`: the Heegner construction (1.273–1.279) reads the coordinates of a `ModularBridge`.
+
+**Done at 37, 15 Dec 2026 (1.292):** `bridge37b`, `fricke37b` with `T₀ = (8, 18)`, `L(37b1, 1) = Ω/3`, and
+`strongBSD_curve37b1_of_heegner`, which needs only `Ш[2] = Ш[3] = 0` and a Heegner system.
+
+**The Heegner side beyond genus one (design, not started).** The fibre of `φ` over `O` is `{∞, P}`, where `P` is the
+rational non-cuspidal point with `j(P) = j₀ = −7·137³·2083³`, so every function pulled back from 37b1 has poles in
+`ℍ` and no `ModularBridge` exists. The proposed structure is a bridge with denominator: `x = A/(j − j₀)²`,
+`y = C/(j − j₀)³` with `A, C` holomorphic on `ℍ` (`IsGamma0Fn 37 ℚ`), the weighted Weierstrass equation, and
+`pointC := bridge37b.param`. Heegner values divide by `j(c) − j₀`, which is nonzero because `j₀` is not a CM value.
+The Heegner point over `ℚ(√−7)` is known exactly: `y_K = ((−27 − √−7)/8, (−31 + 3√−7)/16)`, `y_K + ȳ_K = T₀`.
+The agent's estimate is 4,500–5,500 lines in six layers (structure ~850; `IsGamma0Fn` for `A`, `C` by Sturm
+certificates ~1,100; exact `y_K` ~900; Hecke relation ~250; Frobenius congruence 1,000–1,500; saturation ~450).
+
+The hard layer is the Frobenius congruence at Kolyvagin primes `ℓ`. Heegner points reduce to supersingular points
+modulo `ℓ` (Deuring), so where `j₀` is ordinary modulo `ℓ`, `j(c) − j₀` is a unit and the existing coordinate
+argument applies. But `j₀` is supersingular at infinitely many `ℓ` (Elkies; for example `ℓ = 137`), a set of density
+zero (Serre). Routes:
+- (a) a reduction lemma in weighted coordinates covering `A ≡ C ≡ j − j₀ ≡ 0`, which needs the local geometry of
+  `X₀(37)` modulo `ℓ`;
+- (b) a Kolyvagin argument that excludes a set of primes of density zero, which changes `Kolyvagin/Main.lean` and
+  needs Chebotarev with density;
+- (c) Kolyvagin primes at which `j₀` is ordinary, by an extra Chebotarev condition on an auxiliary torsion field
+  `ℚ(E₀[q])` of a curve `E₀` with `j(E₀) = j₀`. A Frobenius with trace `≢ 0 (mod q)` forces `a_ℓ(E₀) ≠ 0`, so `E₀`
+  is ordinary at `ℓ ≥ 5`. Complex conjugation itself has trace 0 on `E₀[q]`, so this needs `ℚ(E₀[q])` disjoint
+  enough from `K(E[p])` that the Kolyvagin class lifts to an element with nonzero trace.
 
 **S2. `L(E, 1)/Ω` at every prime level with Fricke sign `−1`.** Done 15 Dec 2026 (1.290), for the new structure
 `PeriodBridge N W`, with `k` fixed by two-sided bounds (`k = 2` in the `ω` form at 37b1). 1.286's proof uses the bridge at the Fricke fixed
@@ -192,7 +217,7 @@ Level 3 is the target the levels-2 pieces assemble into.
 2. **S4 and S2** (agents; done, 1.289 and 1.290): the refined (h3) at split multiplicative places, and `L(E, 1)/Ω` from any bridge with
    Fricke sign `−1`. Both are restatements of existing arguments in general form; together they remove two of the
    three restrictions of `strongBSD_of_prime_level_heegner`.
-3. **S1 at 37** (Gemini, after T010): a certified bridge `X₀(37) → 37b1` (rank 0, `Δ > 0`, torsion `ℤ/3`, the scan's
+3. **S1 at 37** (period bridge, central value and finite data done, 1.292; the Heegner side is the next large task): a certified bridge `X₀(37) → 37b1` (rank 0, `Δ > 0`, torsion `ℤ/3`, the scan's
    T-C) and `X₀(37) → 37a1`. These are the first curves beyond genus one, testing the bridge variant of S1.
 4. **Twist families** (agent): rank 1 and `Ш[p]` for the twists by `−8` of 17a1 and 19a1, from Kolyvagin over
    `ℚ(√−2)` (already proved) and `QuadTwist.lean`; then weak BSD through a certified `L′(E^D, 1) ≠ 0`.

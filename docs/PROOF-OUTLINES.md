@@ -11156,3 +11156,20 @@ Done in Lean: 1–5 (1.289).
    bridge, `Ω_f = d·ω` and `ord T₀ ∣ 1 + p − a_p`.
 
 Done in Lean: 1–5 (1.290); genus-one instances 19a1, 17a1 re-derived.
+
+### The period bridge `X₀(37) → 37b1` (1.292)
+
+1. **Coordinates with poles.** `x = G/F + 1/3`, `y`-type `2h/(F²f_b)` from the forms of `X0ThirtySevenBCurve.lean`
+   satisfy the Weierstrass equation (`rel37b`) and `q·dx/dq = f_b·(2y + a₁x + a₃)` on `U = {F·f_b·h ≠ 0}`.
+2. **Connectedness.** `ℍ` minus the zeros of a nonzero analytic function is connected, so `U` is.
+3. **Elliptic logarithm.** On `U`, `(x, y) = (℘, ℘′)(𝓔_f + c)` (`CurveLift.exists_lift`, as at level 11 in 1.173).
+4. **Lattice.** `Γ₀(37)`-invariance of `x, y` at one point, with `𝓔_f(γτ) = 𝓔_f(τ) + 2πi·period(γ)`, puts
+   `2πi·period(γ)` in `Λ_W`; `PeriodBridge.ofLattice` gives the bridge.
+5. **`T₀`.** Manin at `p = 2`: `3·exp_W(L) = O`, and `L` real in `(0, ω)`, so `T₀` is a real 3-torsion point,
+   `±(8, 18)`; `℘′ < 0` on `(0, ω/2)` fixes `(8, 18)`.
+6. **Central value.** `1/2 < L < 41/50`, `5/6 ≤ ω ≤ 3/2`, `Ω = 2ω` fix `3L = 2ω`, so `L = Ω/3`.
+7. **Assembly.** Torsion 3, `c₃₇ = 3`, `|Δ| = 37³`, the split node `(8, 18)`; 1.289's theorem gives strong BSD from
+   `Ш[2] = Ш[3] = 0` and a Heegner system.
+
+Done in Lean: 1–7 (1.292). Open: the Heegner system (a bridge with denominator), `Ш[2]`, `Ш[3]`.
+
