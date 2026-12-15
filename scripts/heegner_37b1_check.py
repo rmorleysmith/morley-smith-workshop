@@ -11,7 +11,10 @@ print("height:", gp("ellheight(EK, P)"))
 print("rank E^(-7) (ellrank):", gp("ellrank(ellinit(elltwist(E, -7)))")[:2])
 print("D=-11 point on curve:", gp("K2=nfinit(y^2+11); s2=Mod(y,y^2+11); ellisoncurve(ellinit([0,1,1,-23,-50],K2), [(-65-5*s2)/18, (-95+10*s2)/27])"))
 # j-invariants of the rational non-cuspidal points of X0(37): the curves of conductor 1225 with a 37-isogeny
+CM_J = "[0,1728,-3375,8000,-32768,54000,287496,-884736,-12288000,16581375,-884736000,-147197952000,-262537412640768000]"
 for j in ["-7*11^3", "-7*137^3*2083^3"]:
-    Ej = gp(f"ellinit(ellfromj({j}))")
-    print(j, "factor of j:", gp(f"factor({j})"), "CM?", gp(f"ellisoncurve(ellinit([0,0,0,0,1]),[0,1])") and "")
-print("is j0 among CM j's:", gp("vecsearch(vecsort([0,1728,-3375,8000,-32768,54000,287496,-884736,-12288000,16581375,-884736000,-147197952000,-262537412640768000]), -7*137^3*2083^3)"))
+    print(j, "factor:", gp(f"factor({j})"), "a rational CM value:", gp(f"vecsearch(vecsort({CM_J}), {j})") != 0)
+    assert gp(f"vecsearch(vecsort({CM_J}), {j})") == 0
+assert gp("ellisoncurve(EK, P)") == 1 and gp("elladd(EK, P, Pb)") == gp("[Mod(8, y^2+7), Mod(18, y^2+7)]")
+assert gp("ellorder(EK, P)") == 0
+print("ALL CHECKS PASSED")
