@@ -255,4 +255,426 @@ theorem natCard_ker_dual_phi11a2_baseChange (τ : SeparableClosure ℚ →ₐ[�
 
 end Local
 
+/-! ## The place 5 -/
+
+section Five
+
+open TauTrack.Szpiro.Places TauTrack.Szpiro.Tamagawa Rat.HeightOneSpectrum
+
+/-- `v(5) = exp (−1)` in `ℚ₅`. -/
+theorem valued_five_placeFive : Valued.v (5 : placeFive.adicCompletion ℚ) = WithZero.exp (-1) := by
+  have h := valued_natCast_place primeFive
+  rwa [show ((primeFive : ℕ) : placeFive.adicCompletion ℚ) = 5 by norm_cast] at h
+
+/-- `v(11) = 1` in `ℚ₅`. -/
+theorem valued_eleven_placeFive : Valued.v (11 : placeFive.adicCompletion ℚ) = 1 := by
+  have h := valuation_natGenerator_of_ne (v := placeEleven) (w := placeFive)
+    placeFive_ne_placeEleven
+  rw [natGenerator_place] at h
+  have h11 := valued_natCast placeFive 11
+  rw [Nat.cast_ofNat, Nat.cast_ofNat] at h11
+  rw [h11]
+  exact h
+
+theorem five_ne_zero_placeFive : (5 : placeFive.adicCompletion ℚ) ≠ 0 := fun h ↦ by
+  have := valued_five_placeFive
+  rw [h, map_zero] at this
+  exact WithZero.zero_ne_coe this
+
+theorem eleven_ne_zero_placeFive : (11 : placeFive.adicCompletion ℚ) ≠ 0 := fun h ↦ by
+  have := valued_eleven_placeFive
+  rw [h, map_zero] at this
+  exact zero_ne_one this
+
+/-- **`5` is not a square in `ℚ₅`**: its valuation is `exp (−1)`. -/
+theorem sq_ne_five (s : placeFive.adicCompletion ℚ) : s ^ 2 ≠ 5 := by
+  intro h
+  have hv := congrArg Valued.v h
+  rw [map_pow, valued_five_placeFive] at hv
+  have hlog := congrArg WithZero.log hv
+  rw [WithZero.log_pow, WithZero.log_exp] at hlog
+  simp only [nsmul_eq_mul, Nat.cast_ofNat] at hlog
+  omega
+
+/-- **`μ₅(ℚ₅) = 1`**: a fifth root of unity `ζ ≠ 1` would give `(2ζ + 2ζ⁴ + 1)² = 5`. -/
+theorem rootsOfUnity_five_placeFive (ζ : rootsOfUnity 5 (placeFive.adicCompletion ℚ)) :
+    ζ = 1 := by
+  have h5 : (((ζ : (placeFive.adicCompletion ℚ)ˣ)) : placeFive.adicCompletion ℚ) ^ 5 = 1 := by
+    have h := ζ.2
+    rw [mem_rootsOfUnity] at h
+    have := congrArg Units.val h
+    simpa using this
+  by_contra hne
+  have hz1 : ((ζ : (placeFive.adicCompletion ℚ)ˣ) : placeFive.adicCompletion ℚ) ≠ 1 := fun h ↦
+    hne (Subtype.ext (Units.ext (by simpa using h)))
+  set z := ((ζ : (placeFive.adicCompletion ℚ)ˣ) : placeFive.adicCompletion ℚ)
+  have hΦ : z ^ 4 + z ^ 3 + z ^ 2 + z + 1 = 0 := by
+    have : (z - 1) * (z ^ 4 + z ^ 3 + z ^ 2 + z + 1) = 0 := by linear_combination h5
+    rcases mul_eq_zero.1 this with h | h
+    · exact absurd (sub_eq_zero.1 h) hz1
+    · exact h
+  exact sq_ne_five (2 * z + 2 * z ^ 4 + 1) (by linear_combination 4 * hΦ + (8 + 4 * z ^ 3) * h5)
+
+theorem rootsOfUnity_degree_placeFive :
+    ∀ ζ : rootsOfUnity phi11a2.degree (placeFive.adicCompletion ℚ), ζ = 1 := by
+  rw [degree_phi11a2]
+  exact rootsOfUnity_five_placeFive
+
+/-- **`E₂(ℚ₅)[ψ] = 0`**: `ker ψ ≅ μ₅` and `μ₅(ℚ₅) = 1`. -/
+theorem natCard_ker_dual_phi11a2_placeFive [DecidableEq (placeFive.adicCompletion ℚ)] :
+    Nat.card (Hom.ofIsogeny
+      (phi11a2.dual.baseChange (placeFive.adicCompletion ℚ))).pointMapHom.ker = 1 :=
+  natCard_ker_dual_phi11a2_baseChange IsSepClosed.lift rootsOfUnity_degree_placeFive
+
+/-- **`ψ^*ω₁ = 5·ω₂`**, from `φ ∘ ψ = [5]` and `φ^*ω₂ = ω₁`. -/
+theorem pullbackDifferential_dual_phi11a2 :
+    phi11a2.dual.pullbackDifferential (invariantDifferential W1) =
+      (5 : ℚ) • invariantDifferential W2 := by
+  have h := phi11a2.ofIsogeny_comp_ofIsogeny_dual
+  rw [degree_phi11a2, ← natCast_zsmul] at h
+  have h' := congrArg (fun f : Hom W2 W2 ↦ f.pullbackDifferential (invariantDifferential W2)) h
+  simp only [Hom.pullbackDifferential_comp, LinearMap.comp_apply,
+    Hom.pullbackDifferential_ofIsogeny, pullbackDifferential_phi11a2] at h'
+  rw [Hom.pullbackDifferential_zsmul_id_invariantDifferential] at h'
+  rw [h', ← Int.cast_smul_eq_zsmul ℚ]
+  norm_num
+
+theorem degree_dual_phi11a2 : phi11a2.dual.degree = 5 := by
+  rw [degree_dual, degree_phi11a2]
+
+theorem degree_dual_phi11a2_ne_zero : (phi11a2.dual.degree : 𝓞 ℚ) ≠ 0 := by
+  rw [degree_dual_phi11a2]
+  intro h
+  have := congrArg Rat.ringOfIntegersEquiv h
+  rw [map_natCast, map_zero] at this
+  norm_num at this
+
+theorem natCard_residueField_placeFive : Nat.card 𝓀[placeFive.adicCompletion ℚ] = 5 := by
+  rw [placeFive.natCard_residueField_adicCompletion_eq_absNorm, absNorm_asIdeal,
+    natGenerator_place]
+  rfl
+
+/-- `|5|₅ = 1/5`. -/
+theorem normalizedAbsoluteValue_five_placeFive :
+    TauCeti.normalizedAbsoluteValue (placeFive.adicCompletion ℚ)
+      (algebraMap ℚ (placeFive.adicCompletion ℚ) 5) = 5⁻¹ := by
+  have h := TauCeti.normalizedAbsoluteValue_irreducible irreducible_five_placeFive
+  have h5O : ((5 : 𝒪[placeFive.adicCompletion ℚ]) : placeFive.adicCompletion ℚ) = 5 :=
+    map_ofNat (SubringClass.subtype 𝒪[placeFive.adicCompletion ℚ]) 5
+  rw [natCard_residueField_placeFive, h5O] at h
+  rw [map_ofNat, h]
+  norm_num
+
+/-- **The local Kummer ratio of `ψ` at 5 is 5**: `|5|₅⁻¹ · c₅(E₁)/c₅(E₂) = 5 · 1/1`. -/
+theorem finiteKummerRatio_dual_phi11a2_placeFive :
+    phi11a2.dual.finiteKummerRatio placeFive = 5 := by
+  rw [Isogeny.finiteKummerRatio_eq_of_isMinimal phi11a2.dual pullbackDifferential_dual_phi11a2
+    placeFive (two_ne_zero_adicCompletion _) degree_dual_phi11a2_ne_zero,
+    tamagawaNumberAt_E11Q_placeFive, tamagawaNumberAt_cremona11a2_placeFive,
+    normalizedAbsoluteValue_five_placeFive]
+  norm_num
+
+/-- **`[E₁(ℚ₅) : ψE₂(ℚ₅)] = 5`.** -/
+theorem index_range_dual_phi11a2_placeFive [DecidableEq (placeFive.adicCompletion ℚ)] :
+    (Hom.ofIsogeny
+      (phi11a2.dual.baseChange (placeFive.adicCompletion ℚ))).pointMapHom.range.index = 5 := by
+  have h := Isogeny.kummerRatio_mul_card_ker
+    (phi11a2.dual.map (algebraMap ℚ (placeFive.adicCompletion ℚ)))
+  rw [← Isogeny.finiteKummerRatio_def phi11a2.dual placeFive,
+    finiteKummerRatio_dual_phi11a2_placeFive] at h
+  have hk : Nat.card (Hom.ofIsogeny (phi11a2.dual.map
+      (algebraMap ℚ (placeFive.adicCompletion ℚ)))).pointMapHom.ker = 1 :=
+    natCard_ker_dual_phi11a2_placeFive
+  rw [hk] at h
+  exact_mod_cast h.symm
+
+/-- **`#H¹_ψ(ℚ₅) = 5`**: the local Kummer image is `E₁(ℚ₅)/ψE₂(ℚ₅)`. -/
+theorem natCard_localKummerCondition_dual_phi11a2_placeFive :
+    Nat.card (phi11a2.dual.baseChange (placeFive.adicCompletion ℚ)).localKummerCondition = 5 := by
+  classical
+  rw [← Isogeny.range_kummerMap, natCard_range_kummerMap, index_range_dual_phi11a2_placeFive]
+
+theorem natCast_residueField_placeFive_eq_zero_iff {n : ℕ} :
+    (n : 𝓀[placeFive.adicCompletion ℚ]) = 0 ↔ 5 ∣ n := by
+  rw [placeFive.natCast_residueField_adicCompletion_eq_zero_iff (K := ℚ), five_mem_placeFive_iff]
+
+theorem eleven_eq_one_residueField : (11 : 𝓀[placeFive.adicCompletion ℚ]) = 1 := by
+  have h : ((11 - 1 : ℕ) : 𝓀[placeFive.adicCompletion ℚ]) = 0 :=
+    natCast_residueField_placeFive_eq_zero_iff.2 (by norm_num)
+  rw [Nat.cast_sub (by norm_num), sub_eq_zero, Nat.cast_ofNat, Nat.cast_one] at h
+  exact h
+
+/-- **`5^i 11^j` with `0 ≤ i, j < 5` is a fifth power in `ℚ₅` only for `i = j = 0`.** The
+valuation gives `5 ∣ i`. Then a fifth root `y` of `11^j` is a unit whose residue `r` satisfies
+`r = r⁵ = 1` in `𝔽₅`; so `y = 1 + 5z`, `y⁵ ≡ 1 (mod 25)`, while `11^j − 1 = 5u` with `5 ∤ u`
+for `0 < j < 5`. -/
+theorem eq_zero_of_pow_five_eq_placeFive {i j : ℕ} (hi : i < 5) (hj : j < 5)
+    {y : placeFive.adicCompletion ℚ} (hy : y ^ 5 = 5 ^ i * 11 ^ j) : i = 0 ∧ j = 0 := by
+  have hy0 : y ≠ 0 := by
+    rintro rfl
+    have : (5 : placeFive.adicCompletion ℚ) ^ i * 11 ^ j ≠ 0 :=
+      mul_ne_zero (pow_ne_zero _ five_ne_zero_placeFive) (pow_ne_zero _ eleven_ne_zero_placeFive)
+    exact this (by rw [← hy]; ring)
+  -- the valuation: `5·log v(y) = −i`
+  have hv : Valued.v y ^ 5 = WithZero.exp (-1 : ℤ) ^ i := by
+    rw [← map_pow, hy, map_mul, map_pow, map_pow, valued_five_placeFive,
+      valued_eleven_placeFive, one_pow, mul_one]
+  have hlog := congrArg WithZero.log hv
+  rw [WithZero.log_pow, WithZero.log_pow, WithZero.log_exp] at hlog
+  simp only [nsmul_eq_mul, Nat.cast_ofNat] at hlog
+  have hi0 : i = 0 := by omega
+  subst hi0
+  refine ⟨rfl, ?_⟩
+  rw [pow_zero, one_mul] at hy
+  -- `y` is a unit
+  have hv1 : Valued.v y = 1 := by
+    have hl : WithZero.log (Valued.v y) = 0 := by omega
+    have hv0 : Valued.v y ≠ 0 := (map_ne_zero _).2 hy0
+    rw [← WithZero.exp_log hv0, hl, WithZero.exp_zero]
+  have hzO : y ∈ 𝒪[placeFive.adicCompletion ℚ] := by
+    rw [placeFive.integer_eq_adicCompletionIntegers (K := ℚ), ValuationSubring.mem_toSubring,
+      HeightOneSpectrum.mem_adicCompletionIntegers]
+    exact hv1.le
+  let y' : 𝒪[placeFive.adicCompletion ℚ] := ⟨y, hzO⟩
+  have h11O : ((11 : 𝒪[placeFive.adicCompletion ℚ]) : placeFive.adicCompletion ℚ) = 11 :=
+    map_ofNat (SubringClass.subtype 𝒪[placeFive.adicCompletion ℚ]) 11
+  have hy' : y' ^ 5 = 11 ^ j := by
+    apply Subtype.ext
+    simp only [SubmonoidClass.coe_pow, h11O]
+    simpa using hy
+  -- the residue `r` of `y` is `1`: `r⁵ = 11^j = 1` and `r⁵ = r` in `𝔽₅`
+  let r := IsLocalRing.residue 𝒪[placeFive.adicCompletion ℚ] y'
+  have hr5 : r ^ 5 = 1 := by
+    show IsLocalRing.residue _ y' ^ 5 = 1
+    rw [← map_pow, hy', map_pow, map_ofNat, eleven_eq_one_residueField, one_pow]
+  have hcard := natCard_residueField_placeFive
+  have : Finite 𝓀[placeFive.adicCompletion ℚ] := Nat.finite_of_card_ne_zero (by rw [hcard]; norm_num)
+  let _ : Fintype 𝓀[placeFive.adicCompletion ℚ] := Fintype.ofFinite _
+  have h' : Fintype.card 𝓀[placeFive.adicCompletion ℚ] = 5 := by
+    rw [← Nat.card_eq_fintype_card, hcard]
+  have hfr := FiniteField.pow_card r
+  rw [h'] at hfr
+  have hr1 : r = 1 := hfr.symm.trans hr5
+  -- so `y = 1 + 5z`
+  have hmem : y' - 1 ∈ IsLocalRing.maximalIdeal 𝒪[placeFive.adicCompletion ℚ] := by
+    rw [← IsLocalRing.residue_eq_zero_iff, map_sub, map_one]
+    exact sub_eq_zero.2 hr1
+  rw [irreducible_five_placeFive.maximalIdeal_eq, Ideal.mem_span_singleton'] at hmem
+  obtain ⟨z, hz⟩ := hmem
+  have hy'' : (11 : 𝒪[placeFive.adicCompletion ℚ]) ^ j =
+      1 + 25 * (z + 10 * z ^ 2 + 50 * z ^ 3 + 125 * z ^ 4 + 125 * z ^ 5) := by
+    rw [← hy', show y' = 1 + z * 5 by rw [hz]; ring]
+    ring
+  -- `11^j − 1 = 5u` with `5 ∤ u` for `0 < j < 5`
+  by_contra hj0
+  obtain ⟨u, hu5, hu⟩ : ∃ u : ℕ, ¬ 5 ∣ u ∧
+      (11 : 𝒪[placeFive.adicCompletion ℚ]) ^ j = 1 + 5 * (u : 𝒪[placeFive.adicCompletion ℚ]) := by
+    interval_cases j
+    · exact absurd rfl hj0
+    · exact ⟨2, by norm_num, by norm_num⟩
+    · exact ⟨24, by norm_num, by norm_num⟩
+    · exact ⟨266, by norm_num, by norm_num⟩
+    · exact ⟨2928, by norm_num, by norm_num⟩
+  have h5ne : (5 : 𝒪[placeFive.adicCompletion ℚ]) ≠ 0 := irreducible_five_placeFive.ne_zero
+  have hu' : (u : 𝒪[placeFive.adicCompletion ℚ]) =
+      5 * (z + 10 * z ^ 2 + 50 * z ^ 3 + 125 * z ^ 4 + 125 * z ^ 5) := by
+    have h0 : (5 : 𝒪[placeFive.adicCompletion ℚ]) *
+        ((u : 𝒪[placeFive.adicCompletion ℚ]) -
+          5 * (z + 10 * z ^ 2 + 50 * z ^ 3 + 125 * z ^ 4 + 125 * z ^ 5)) = 0 := by
+      linear_combination hy'' - hu
+    rcases mul_eq_zero.1 h0 with h | h
+    · exact absurd h h5ne
+    · exact sub_eq_zero.1 h
+  have h5k : (5 : 𝓀[placeFive.adicCompletion ℚ]) = 0 := by
+    exact_mod_cast natCast_residueField_placeFive_eq_zero_iff.2 (dvd_refl 5)
+  have hres := congrArg (IsLocalRing.residue 𝒪[placeFive.adicCompletion ℚ]) hu'
+  rw [map_natCast, map_mul, map_ofNat, h5k, zero_mul,
+    natCast_residueField_placeFive_eq_zero_iff] at hres
+  exact hu5 hres
+
+end Five
+
+/-! ## The Selmer group of `ψ` -/
+
+section Selmer
+
+open TauTrack.Szpiro.Places TauTrack.Szpiro.Reduction
+
+variable (τ : ∀ v : GlobalNumberFields.Place ℚ,
+  SeparableClosure ℚ →ₐ[ℚ] SeparableClosure v.Completion)
+
+/-- **11a2 has good reduction at every `v ≠ 11`**: `Δ = −11`. -/
+theorem isElliptic_integralModel_cremona11a2 {v : HeightOneSpectrum (𝓞 ℚ)}
+    (hv : v ≠ placeEleven) :
+    letI := isIntegral_adicCompletion curve11a1 v
+    (integralModel 𝒪[v.adicCompletion ℚ]
+      ((curve11a1.baseChange ℚ).baseChange (v.adicCompletion ℚ))).IsElliptic :=
+  isElliptic_integralModel_of_notMem curve11a1 v 11
+    (by rw [TauCeti.WorkedExamples.Δ_curve11a1]; push_cast)
+    (natCast_notMem_of_ne_place primeEleven hv)
+
+/-- At `v ≠ 5`, `deg ψ = 5` is a unit in the residue field of `ℚ_v`. -/
+theorem degree_baseChange_dual_phi11a2_ne_zero_residueField {v : HeightOneSpectrum (𝓞 ℚ)}
+    (hv : v ≠ placeFive) :
+    ((phi11a2.dual.baseChange (v.adicCompletion ℚ)).degree : 𝓀[v.adicCompletion ℚ]) ≠ 0 := by
+  rw [degree_phi11a2_dual_baseChange, Ne, ringChar.spec,
+    v.ringChar_residueField_adicCompletion_dvd_iff]
+  exact natCast_notMem_of_ne_place primeFive hv
+
+/-- **A `ψ`-Selmer class is unramified outside `{5, 11}`**, and so is its image in
+`H¹(ℚ, μ₅)`. -/
+theorem h1WeilDual_mem_unramifiedOutsideKummerCohomology
+    {c : H1 (AbsoluteGaloisGroup ℚ) (Hom.ofIsogeny phi11a2.dual).KerCoeff}
+    (hc : c ∈ phi11a2.dual.selmerGroup τ) :
+    h1WeilDual c ∈ unramifiedOutsideKummerCohomology (R := 𝓞 ℚ) (fun v ↦ τ (.inl v))
+      Szpiro.SelmerDual.S511 phi11a2.degree := by
+  rw [mem_unramifiedOutsideKummerCohomology_iff]
+  intro v hv
+  have hloc := (phi11a2.dual.mem_selmerGroup_iff_forall_kerRes_mem_localKummerCondition τ).mp hc
+    (.inl v)
+  simp only [Szpiro.SelmerDual.S511, Set.mem_insert_iff, Set.mem_singleton_iff, not_or] at hv
+  let _ := isIntegral_adicCompletion curve11a1 v
+  have := isElliptic_integralModel_cremona11a2 hv.2
+  have hur := (phi11a2.dual.baseChange (v.adicCompletion ℚ)).localKummerCondition_le_unramifiedKerCohomology
+    (degree_baseChange_dual_phi11a2_ne_zero_residueField hv.1) hloc
+  rw [unramifiedKerCohomology_eq_unramifiedH1, kerRes_eq_explicitMap1] at hur
+  rw [h1WeilDual, S56.Sha27Three.h1WeilDualAt_apply]
+  exact S56.Sha27Three.explicitMap1_explicitCoeff1_mem_unramifiedH1 (v.adicCompletion ℚ)
+    (absoluteGaloisGroupMap (τ (.inl v))) (phi11a2.dual.kerCoeffBaseChange (τ (.inl v)))
+    (phi11a2.dual.kerCoeffBaseChange_smul (τ (.inl v)))
+    (kerCoeffBaseChange_dual_bijective (L := v.adicCompletion ℚ) (τ (.inl v)))
+    (kummerCoeffBaseChange phi11a2.degree (τ (.inl v)))
+    (kummerCoeffBaseChange_smul phi11a2.degree (τ (.inl v))) weilDual hur
+
+/-- **The Kummer element of a `ψ`-Selmer class lies in `ℚ({5, 11}, 5)`.** -/
+theorem exists_kummer_of_mem_selmerGroup
+    {c : H1 (AbsoluteGaloisGroup ℚ) (Hom.ofIsogeny phi11a2.dual).KerCoeff}
+    (hc : c ∈ phi11a2.dual.selmerGroup τ) :
+    ∃ a : ℚˣ, (QuotientGroup.mk a : ℚˣ ⧸ (powMonoidHom phi11a2.degree : ℚˣ →* ℚˣ).range) ∈
+        selmerGroup (R := 𝓞 ℚ) (K := ℚ) (S := Szpiro.SelmerDual.S511) (n := phi11a2.degree) ∧
+      (kummerMap ℚ phi11a2.degree isUnit_degree_phi11a2 a).toAdd = h1WeilDual c := by
+  refine (mem_unramifiedOutsideKummerCohomology_iff_exists isUnit_degree_phi11a2 ?_).1
+    (h1WeilDual_mem_unramifiedOutsideKummerCohomology τ hc)
+  intro v hv
+  rw [degree_phi11a2]
+  exact Szpiro.SelmerDual.five_notMem_of_notMem_S511 hv
+
+/-- **A `ψ`-Selmer class that vanishes at 5 is zero**: its Kummer element `5^i 11^j` is then a
+fifth power in `ℚ₅`, so `i = j = 0`. -/
+theorem eq_zero_of_mem_selmerGroup_of_kerRes_placeFive_eq_zero
+    {c : H1 (AbsoluteGaloisGroup ℚ) (Hom.ofIsogeny phi11a2.dual).KerCoeff}
+    (hc : c ∈ phi11a2.dual.selmerGroup τ)
+    (h0 : phi11a2.dual.kerRes (L := placeFive.adicCompletion ℚ) (τ (.inl placeFive)) c = 0) :
+    c = 0 := by
+  obtain ⟨a, ha, hac⟩ := exists_kummer_of_mem_selmerGroup τ hc
+  rw [degree_phi11a2] at ha
+  obtain ⟨i, hi, j, hj, d, hd⟩ := Szpiro.SelmerDual.exists_eq_mul_pow_of_mem_selmerGroup ha
+  have hres := h1LocalWeilDual_kerRes_eq_kummerMap (L := placeFive.adicCompletion ℚ)
+    (τ (.inl placeFive)) c a hac
+  rw [h0, map_zero] at hres
+  obtain ⟨b, hb⟩ := (kummerMap_eq_one_iff _ _).1 (toAdd_eq_zero.1 hres.symm)
+  rw [degree_phi11a2] at hb
+  have hb' : ((b : placeFive.adicCompletion ℚ) /
+      algebraMap ℚ (placeFive.adicCompletion ℚ) d) ^ 5 = 5 ^ i * 11 ^ j := by
+    have h1 : (b : placeFive.adicCompletion ℚ) ^ 5 =
+        algebraMap ℚ (placeFive.adicCompletion ℚ) a := by
+      have := congrArg Units.val hb
+      simpa using this
+    have hd0 : algebraMap ℚ (placeFive.adicCompletion ℚ) d ≠ 0 := by simp
+    rw [div_pow, h1, hd, map_mul, map_mul, map_pow, map_pow, map_pow, map_ofNat, map_ofNat]
+    field_simp
+  obtain ⟨rfl, rfl⟩ := eq_zero_of_pow_five_eq_placeFive hi hj hb'
+  have hka : kummerMap ℚ phi11a2.degree isUnit_degree_phi11a2 a = 1 := by
+    rw [kummerMap_eq_one_iff]
+    refine ⟨d, ?_⟩
+    rw [degree_phi11a2]
+    ext
+    simpa using hd.symm
+  rw [hka, toAdd_one] at hac
+  exact h1WeilDual.injective (by rw [← hac, map_zero])
+
+/-- Restriction to `ℚ₅`, from `Sel_ψ` to `H¹_ψ(ℚ₅)`. -/
+noncomputable def resFive : phi11a2.dual.selmerGroup τ →+
+    (phi11a2.dual.baseChange (placeFive.adicCompletion ℚ)).localKummerCondition where
+  toFun s := ⟨phi11a2.dual.kerRes (L := placeFive.adicCompletion ℚ) (τ (.inl placeFive)) s.1,
+    (phi11a2.dual.mem_selmerGroup_iff_forall_kerRes_mem_localKummerCondition τ).mp s.2
+      (.inl placeFive)⟩
+  map_zero' := Subtype.ext (by simp)
+  map_add' s t := Subtype.ext (by simp)
+
+theorem resFive_injective : Function.Injective (resFive τ) := by
+  rw [injective_iff_map_eq_zero]
+  intro s hs
+  exact Subtype.ext (eq_zero_of_mem_selmerGroup_of_kerRes_placeFive_eq_zero τ s.2
+    (congrArg Subtype.val hs))
+
+/-- **`#Sel_ψ ≤ 5`**: restriction to `ℚ₅` embeds `Sel_ψ` in `H¹_ψ(ℚ₅)`, of order 5. -/
+theorem natCard_selmerGroup_dual_phi11a2_le : Nat.card (phi11a2.dual.selmerGroup τ) ≤ 5 := by
+  have hcard := natCard_localKummerCondition_dual_phi11a2_placeFive
+  have : Finite (phi11a2.dual.baseChange (placeFive.adicCompletion ℚ)).localKummerCondition :=
+    Nat.finite_of_card_ne_zero (by rw [hcard]; norm_num)
+  exact (Nat.card_le_card_of_injective _ (resFive_injective τ)).trans hcard.le
+
+/-- **`[E₁(ℚ) : ψE₂(ℚ)] = 5`**: `E₂(ℚ) = 0` and `#E₁(ℚ) = 5`. -/
+theorem index_range_dual_phi11a2 :
+    (Hom.ofIsogeny phi11a2.dual).pointMapHom.range.index = 5 := by
+  have h : (Hom.ofIsogeny phi11a2.dual).pointMapHom.range = ⊥ := by
+    rw [eq_bot_iff]
+    rintro _ ⟨R, rfl⟩
+    rw [eq_zero_of_point_cremona11a2 R, map_zero]
+    exact zero_mem _
+  rw [h, AddSubgroup.index_bot]
+  exact card_point_curve11a2
+
+/-- **`#Sel_ψ(11a2) = 5 = [E₁(ℚ) : ψE₂(ℚ)]`.** -/
+theorem natCard_selmerGroup_dual_phi11a2 :
+    Nat.card (phi11a2.dual.selmerGroup τ) =
+      (Hom.ofIsogeny phi11a2.dual).pointMapHom.range.index := by
+  rw [index_range_dual_phi11a2]
+  refine le_antisymm (natCard_selmerGroup_dual_phi11a2_le τ) ?_
+  have h := phi11a2.dual.card_selmerGroup τ
+  rw [index_range_dual_phi11a2] at h
+  have : Finite (phi11a2.dual.selmerGroup τ) := phi11a2.dual.finite_selmerGroup_place τ
+  have hpos : 0 < Nat.card (phi11a2.dual.selmerGroup τ) := Nat.card_pos
+  rw [h] at hpos ⊢
+  have hk : 0 < Nat.card (phi11a2.dual.shafarevichTateGroupKer τ) := by
+    rcases Nat.eq_zero_or_pos (Nat.card (phi11a2.dual.shafarevichTateGroupKer τ)) with h0 | h0
+    · rw [h0, mul_zero] at hpos
+      exact absurd hpos (lt_irrefl 0)
+    · exact h0
+  omega
+
+end Selmer
+
+/-! ## `Ш(11a2) = 0` -/
+
+/-- **`Ш(11a2) = 0`**, from `Ш(11a1) = 0` and `#Sel_ψ(11a2) = 5 = #11a1(ℚ)`. -/
+theorem sha_cremona11a2_eq_bot : (curve11a1.baseChange ℚ).sha = ⊥ :=
+  Isogeny11.sha_eq_bot_of_card_selmerGroup_eq_index phi11a2.dual Szpiro.ShaFive.τ₀
+    (natCard_selmerGroup_dual_phi11a2 _) TauTrack.Index11.sha_curve11a2_eq_bot
+
+instance finite_sha_cremona11a2 : Finite (curve11a1.baseChange ℚ).sha := by
+  rw [sha_cremona11a2_eq_bot]
+  infer_instance
+
+theorem card_sha_cremona11a2 : Nat.card (curve11a1.baseChange ℚ).sha = 1 := by
+  rw [sha_cremona11a2_eq_bot]
+  exact AddSubgroup.card_bot
+
+open TauTrack.BSDBridge.FormalConjectures in
+/-- **`Ш(11a2) = 0`** for the Tate–Shafarevich group of `formal-conjectures`. -/
+theorem tateShafarevich_cremona11a2_eq_bot :
+    tateShafarevich (curve11a1.baseChange ℚ).toAffine = ⊥ := by
+  rw [AddSubgroup.eq_bot_iff_forall]
+  intro x hx
+  have h0 : TauTrack.BSDBridge.tateShafarevichEquivSha (curve11a1.baseChange ℚ) ⟨x, hx⟩ = 0 := by
+    apply Subtype.ext
+    set y := (TauTrack.BSDBridge.tateShafarevichEquivSha (curve11a1.baseChange ℚ) ⟨x, hx⟩).val
+    have hmem : y ∈ (curve11a1.baseChange ℚ).sha :=
+      (TauTrack.BSDBridge.tateShafarevichEquivSha (curve11a1.baseChange ℚ) ⟨x, hx⟩).property
+    rw [sha_cremona11a2_eq_bot, AddSubgroup.mem_bot] at hmem
+    exact hmem
+  exact congrArg Subtype.val
+    ((TauTrack.BSDBridge.tateShafarevichEquivSha (curve11a1.baseChange ℚ)).map_eq_zero_iff.mp h0)
+
 end TauTrack.Linkups.Selmer11a2
