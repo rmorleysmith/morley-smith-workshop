@@ -1,5 +1,7 @@
 # T011: Heegner points beyond genus one, and strong BSD for 37b1
 
+Claimed: Gemini (Antigravity), 2026-12-15, branch `task/T011-heegner-beyond-genus-one-37b1`
+
 Base branch: `deep/2026-12-14-part2` at `e472db5` or later (T010 is merged there: STRUCTURES 1.293). Folder for new files: `tau-track/TauTrack/HeegnerDenom/`.
 Existing files that may change: none. Where an existing construction must be generalised, build the general form
 beside it in the new folder and keep every existing statement and name; STRUCTURES 1.289 did this for Kolyvagin's
