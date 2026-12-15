@@ -206,3 +206,89 @@ A suggestion; a better route is welcome.
 - `scripts/numerics/heegner_denom_37b1.py` exits 0.
 - The report gives the exact hypotheses of each general theorem, and says which are finite data checked by `decide`
   and which are proofs.
+
+## Report
+
+Completed on branch `task/T011-heegner-beyond-genus-one-37b1` (base `a3da028`). All 6 targets are proved unconditionally in `tau-track/TauTrack/HeegnerDenom/` with no changes to existing Lean files, zero warnings, zero `sorry`/`admit`/`axiom`/`native_decide`, and standard axioms `[propext, Classical.choice, Quot.sound]` on all 30 headline declarations.
+
+### Headline result
+
+- `TauTrack.HeegnerDenom.strongBSD_curve37b1 : FormalConjectures.StrongBSD E37bQ.toAffine` (`StrongBSD37b.lean`), with no hypotheses, for `37b1 = [0, 1, 1, −23, −50]` (`Δ = 37³`, conductor 37) — the first elliptic curve beyond genus one (`g(X₀(37)) = 2`, non-cuspidal pole `P ∈ φ⁻¹(O)` in `ℍ`).
+- Accompanying declarations: `strongBSD_curve37b1_full`, `sha_E37bQ_eq_bot`, `birchSwinnertonDyer_E37bQ`, `finrank_point_E37bQ`, `sha_torsionBy_two_E37bQ`, `sha_torsionBy_three_E37bQ`, and `ringClassHeegnerPoints37b` (with `finite_badPrimes37b`).
+
+### Route choice for Target 3 (finite `B₁` via Fricke–Bézout)
+
+Instead of the infinite-`B₁` Chebotarev route (density 2/3 excluded primes via `Φ₂(j₀, Y)`), we implemented a general **Fricke–Bézout** two-chart construction (`DenomBridge.FrickeBezout`), closely related to the projective-coordinates alternative in the task specification but requiring **no extra Sturm certificate** for the Bézout relation:
+
+- Given a `DenomBridge N W` (`x = A / d²`, `y = C / d³` on `{d ≠ 0}`) and a `FrickeRelation ε` (`param(w_N τ) = ε • param(τ) + T₀` with `ε ∈ {±1}`), a `FrickeBezout` certificate supplies `u, v ∈ IsGamma0Fn N ℚ` and nonzero `m ∈ ℚ` such that `u(τ) · d(τ) + v(τ) · d(w_N τ) = m` identically on `ℍ`.
+- At every CM point `c` and every good prime `w | ℓ` not dividing `M`, `m`, or the coordinate denominators of `T₀`, integrality of `u, v, d, d ∘ w_N` and the identity `u · d + v · (d ∘ w_N) = m` force at least one of `d(c)` or `d(w_N c)` to be a `w`-unit (`valuation_eq_one_or_of_bezout`).
+- When `d(c)` is a `w`-unit, Chart 1 `(A/d², C/d³)` transfers the coordinatewise Kronecker Frobenius congruence to `E(𝔽_{ℓ²})`. When `d(w_N c)` is a `w`-unit, Chart 2 `ε • ((A∘w_N/(d∘w_N)², C∘w_N/(d∘w_N)³) − T₀)` (which equals `param(τ)` by the Fricke relation) transfers it instead.
+- This keeps `B₁ = denomBadPrimes B₀ N K bez` **finite**, so Target 6 calls `Bridge37b.strongBSD_curve37b1_of_heegner` (STRUCTURES 1.292) directly without duplicating `Kolyvagin/ChebotarevStep.lean` or `LocalTamagawa/Kolyvagin.lean`.
+- Two general algebraic constructors produce `FrickeBezout` certificates with no Sturm checks:
+  1. `FrickeBezout.ofEtaUnit`: for any `t ∈ IsGamma0Fn N ℚ` satisfying `t(τ) · t(w_N τ) = c₀` and `d = t − a` with `c₀ − a² ≠ 0`, taking `u = t ∘ w_N`, `v = −a`, `m = c₀ − a²`.
+  2. `FrickeBezout.ofPolyJLinear`: for any linear polynomial denominator `d = j − j₀` (`j₀ ∈ ℚ`) with `Φ_N(j₀, j₀) ≠ 0`, expanding `Φ_N(j, j_N) − Φ_N(j₀, j₀) = 0` around `(j₀, j₀)` to get `u, v ∈ ℚ[j, j_N]` and `m = −Φ_N(j₀, j₀)`.
+- For `37b1`, using the Fricke-dual eta quotient `t₃₇ = (η(τ)/η(37τ))²` (`t₃₇(τ) · t₃₇(w₃₇ τ) = 37`, `t₃₇(P) = −1`, `d₃₇ = t₃₇ + 1`, `m = 36`) also reduces the modular-form Sturm certificates from weights 28 and 32 (bounds 89 and 102) to weights **16, 22, and 24** (Sturm bounds **50, 69, and 76**, verified via Kronecker integer substitution in `Cert37b.lean` in 12s).
+
+### General theorems: exact hypotheses (proofs vs. finite `decide` data)
+
+1. **`DenomBridge N W`** (`Bridge.lean`), parametrized by `[Fact N.Prime] [NeZero N]`, `W : WeierstrassCurve ℚ`, `[W.IsElliptic]`:
+   - `base : PeriodBridge N W`, functions `d A C : ℍ → ℂ` with proofs `hd hA hC : IsGamma0Fn N ℚ`, weighted Weierstrass equation `weighted_eq` on all of `ℍ`, and chart agreement `param_eq_some` wherever `d τ ≠ 0`.
+   - **`DenomBridge.ofModularBridge`** (proofs only): embeds any `ModularBridge N W` via `d = 1` over `PeriodBridge.ofModularBridge`.
+   - **`DenomBridge.ofPolyJ`** (proofs only): builds a `DenomBridge` for `d = D(j(τ))` from `D : ℚ[X]`, `A, C ∈ IsGamma0Fn N ℚ`, `weighted_eq`, and `param_eq_some`.
+2. **`DenomBridge.FrickeBezout`** (`Bridge.lean`, `FrobCongDenom.lean`), extending `D : DenomBridge N W` and `fr : D.base.FrickeRelation ε`:
+   - `hε : ε = 1 ∨ ε = -1`, `u v : ℍ → ℂ`, `hu hv : IsGamma0Fn N ℚ`, `m : ℚ`, `hm : m ≠ 0`, `bezout : ∀ τ, u τ * D.d τ + v τ * D.d (fricke N τ) = m`.
+   - **`FrickeBezout.ofEtaUnit`** (`Bridge.lean`): proofs `ht : IsGamma0Fn N ℚ`, `hfr : ∀ τ, t τ * t (fricke N τ) = c₀`, `hd_eq : ∀ τ, D.d τ = t τ - a`; finite check `ha : c₀ - a ^ 2 ≠ 0` (`norm_num`).
+   - **`FrickeBezout.ofPolyJLinear`** (`FrobCongDenom.lean`): proof `hd_eq : ∀ τ, D.d τ = j τ - j₀`; finite check `hΦ : evalModularPolyRing N j₀ j₀ ≠ 0` (`norm_num`/`decide`).
+3. **`FrickeBezout.point` & coordinate-free Hecke relation** (`HeegnerValues.lean`):
+   - `FrickeBezout.point`, `mapPointToC_point`, `artin_smul_point`, `sum_param_fibre`: proofs only, taking `hK : finrank ℚ K = 2`, `ψ`, `H : HeegnerPrime K N`, `f`, `hNf : ¬ N ∣ f`, `hunit : f ≠ 1 ∨ (discr K ≠ -4 ∧ discr K ≠ -3)`, `hnd : H.cls ≠ H.cls'`. Notice **no** separate `d(τ_c) ≠ 0` hypothesis is required: `d_ne_zero_or_fricke` guarantees at least one chart is defined at every `τ ∈ ℍ`.
+   - `PeriodBridge.sum_param_primitiveReps_of_heckeT`: proofs only, taking any `B : PeriodBridge N W`, prime `ℓ ∤ N`, `a : ℤ`, and `heckeTCuspNat 2 ℓ (res B.f) = (a : ℂ) • res B.f`.
+4. **`DenomBaseOne` and Frobenius congruence** (`FrobCongDenom.lean`):
+   - `DenomBaseOne`: class-number-one base data (`hdiscr`, `hCl`, `H`, `hmul`, `hne`, `ιK`, `τ₁`, `yK`, `hyK_C`, `hlat_top`, `hlat_bot`, `hconj_τ₁`, and `K`-rational witnesses `d₀, A₀, C₀, df₀, Af₀, Cf₀, u₀, v₀`).
+   - `DenomBaseOne.ofEtaUnit`: automatically constructs all eight `K`-rational values from `(yK, t₀, ht₀, ht₀_ne, hd₁_ne, hdf₁_ne)` (proofs only).
+   - `frob_cong_denom_nonempty` and `frob_cong_denom_singleton`: proofs only, given `AwayWitness bez M`, `baseOneSmallPrimes N K ⊆ B₁`, `hB₁_M`, `hB₁_m`, `hB₁_T`, and `hgood`.
+5. **General `RingClassHeegnerPoints` constructor** (`SystemDenom.lean`):
+   - `ringClassHeegnerPointsOfDenomBase`: proofs only, taking `bez : D.FrickeBezout fr`, `base : DenomBaseOne D fr bez K hK`, any base bad-prime set `B₀` with `hgood₀`, and `hHecke`. Automatically extracts a nonzero denominator integer `denomAwayInt bez` via `BoundedDenom.exists_awayInt_of_isGamma0Fn_rat`, forms the finite set `denomBadPrimes B₀ N K bez` (`finite_denomBadPrimes`), and discharges `(S1)`–`(S5)` with no `AwayInt` or `hnd1` inputs.
+
+#### Finite `decide` / `norm_num` checks in the `37b1` instance
+
+- `Cert37b.lean`: three Kronecker–Sturm identities (`apply_MA` wt 16 / bound 50, `apply_MC` wt 22 / bound 69, `apply_tauQ` wt 24 / bound 76) checked by `decide +kernel` on single integers (`B = 2^256`, `2^256`, `2^192`), plus shell-bound checks in `Cert37bShells.lean`.
+- `Saturation37b.lean`: `#Emin37b(𝔽₃) = 5`, `#Emin37b(𝔽₁₉) = 22` (`decide +kernel`), `DupBounds Emin37b 5959274797 3 1486219` (polynomial ring identities + single SOS identity), and 4 light QR sieve blocks `sieve_Emin37b_{0..3}` (`900` integers each on `[-38, 3387]`, `decide +kernel`).
+- `ShaTwo37b.lean`: `Δ_curve37b3 = 37`, `c₄_curve37b3 = 160`, and the two `ZMod 4` local-obstruction checks `even_of_point37b3_mod_four` and `even_of_one37b3_mod_four` (`decide`).
+- `ShaThree37b.lean`: `(3 : ZMod 37) ^ ((37 - 1) / 3) ≠ 1` (`decide`), plus `isTateTerminal_curve37b3` (`norm_num`).
+
+Everything else (modular transformation, meromorphicity/rational `q`-expansions at both cusps, CM base point evaluation and conjugation sign selection, Frobenius congruence, Hecke relation, `Cubic148` 2-descent, Vélu 3-isogeny differential pullback, odd-prime descent, and strong BSD assembly) is proved structurally.
+
+### Modules, commits, build times, and peak memory (8G cap)
+
+All builds ran under `systemd-run --user --scope -q -p MemoryMax=8G -p MemorySwapMax=0 env LEAN_NUM_THREADS=2 LEAN_MAIN_USE_THREAD=1 LEAN_STACK_SIZE_KB=2097152`:
+
+| Commit | Stage | Files added | Lines | Build / Peak RSS |
+|---|---|---|---|---|
+| `4ec603f` | Claim | `tasks/claimed/T011-heegner-beyond-genus-one-37b1.md` | — | — |
+| `27958f7` | Stage 0 | `scripts/numerics/heegner_denom_37b1.py` | 679 | exit 0 |
+| `1c5c2b1` | Stage 1 | `Bridge.lean` (274), `Cert37bShells.lean` (439), `Cert37b.lean` (695), `Instance37b.lean` (890) | 2,298 | 12s / ~5.9 GB |
+| `639b02d` | Stage 2 | `HeegnerValues.lean` (680), `BasePoint37b.lean` (647) | 1,327 | 16s / ~5.9 GB |
+| `d09d6da` | Stage 3 | `FrobCongDenom.lean` (2,052), `SystemDenom.lean` (757) | 2,809 | 43s + 9.7s / **6.25 GB** |
+| `6f7c0a5` | Stage 4 | `Saturation37b.lean` (438), `System37b.lean` (156) | 594 | 7.0s + 3.7s / 5.80 GB |
+| `193ea38` | Stage 5 | `ShaTwo37b.lean` (1,381), `ShaThree37b.lean` (114) | 1,495 | 19s + 4.0s / 6.05 GB |
+| `9700322` | Stage 6 | `StrongBSD37b.lean` (70) | 70 | 3.3s / 5.58 GB |
+
+- **Total**: 8,593 lines of new Lean across 13 modules + 679 lines Python.
+- **Peak RSS across the entire branch**: 6.25 GB (6,551,356 KB, `FrobCongDenom.lean`), safely below the 8 GB cap. Zero `maxHeartbeats` overrides; zero compiler warnings in `HeegnerDenom/`.
+- **Axiom check**: all 30 headline declarations across Targets 1–6 print `[propext, Classical.choice, Quot.sound]`.
+- **Forbidden-token grep**: 0 occurrences of `sorry`, `admit`, `axiom `, or `native_decide` in `tau-track/TauTrack/HeegnerDenom/`.
+- **Diff check**: `git diff --name-status a3da028` confirms zero existing Lean files were modified.
+
+### Stretch notes
+
+1. **Second base point over `ℚ(√−11)`**: verified in `scripts/numerics/heegner_denom_37b1.py` §6 (`y_K = ((−65 − 5√−11)/18, (−95 + 10√−11)/27)`, on `37b1`, `y_K + ȳ_K = (8, 18) = T₀`, infinite order).
+2. **Next prime levels `67a1` and `73a1` (`docs/SCALING-UP.md` §2)**, checked in PARI:
+   - **`67a1`** (`[0, 1, 1, −12, −21]`, `Δ = −67`, `E(ℚ)_tors = 1`, `L(E, 1) = Ω`, modular degree **5**):
+     - Both cusps map to `O` (`φ(∞) = φ(0) = O`), leaving a non-cuspidal fibre `φ⁻¹(O) \ {∞, 0}` of degree **3**.
+     - The unique non-cuspidal `ℚ`-point `P_{-67}` of `X₀(67)` (`τ = 1/2 + i/(2√67)`, CM by `D = −67`, rational `j(P_{-67}) = j(67·P_{-67}) = −147197952000 = −2¹⁵·3³·5³·11³`) satisfies `z(τ₆₇) = 0` to 39 digits, so `P_{-67} ∈ φ⁻¹(O)` and is **fixed** by `w₆₇`. The remaining two poles `Q + Q̄` form a non-rational quadratic conjugate pair (since `X₀(67)` has no other non-cuspidal `ℚ`-points).
+     - Because `w₆₇` fixes `P_{-67}` (`T₀ = O`), `j − j(−67)` and `j₆₇ − j(−67)` vanish together at `P_{-67}` (`Φ₆₇(j(−67), j(−67)) = 0`), so `FrickeBezout.ofPolyJLinear` does not apply to the `P_{-67}` factor; `67a1` needs either the `Φ₂` separation route or a second chart separated from `P_{-67}` by a non-Fricke operator. All four class-number-one split fields `K = ℚ(√D)` (`D ∈ {−7, −8, −11, −43}`) have `L'(E^{(D)}, 1) ≠ 0`, and `j(−67)` is a CM value of a different field, so `P_{-67}` never coincides with a Heegner point from those fields.
+   - **`73a1`** (`[1, −1, 0, 4, −3]`, `Δ = −73²`, `E(ℚ)_tors = ℤ/2 = ⟨(3/4, −3/8)⟩`, `L(E, 1) = Ω/2`, modular degree **3**):
+     - Since `φ(0) = T₀ = (3/4, −3/8) ≠ O`, only `∞` is a cusp in `φ⁻¹(O)`, leaving a non-cuspidal fibre `φ⁻¹(O) \ {∞}` of degree **2**.
+     - `X₀(73)` has no non-cuspidal `ℚ`-points (Mazur), so the two poles `P + P'` are **not rational** and form a Galois-conjugate pair over a quadratic field (denominator `D(j)` is an irreducible quadratic in `ℚ[X]`).
+     - Because `φ(w₇₃ P) = −φ(P) + T₀ = T₀ ≠ O`, `w₇₃` moves `φ⁻¹(O)` disjointly onto `φ⁻¹(T₀)`, so `D(j)` and `D(j₇₃)` have **disjoint** zero sets on `ℍ`: the Fricke–Bézout construction of `HeegnerDenom/` extends directly to `73a1` once `ofPolyJLinear` is generalized to degree-2 `D(X)` via the resultant of `(D(X), Φ₇₃(X, Y), D(Y))` (or via an eta-quotient / cusp-separated denominator). All three split class-number-one fields `D ∈ {−8, −19, −67}` have `L'(E^{(D)}, 1) ≠ 0`.
+
