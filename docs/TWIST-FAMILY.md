@@ -226,7 +226,7 @@ modularity of 37a1 do not depend on the old certificate, so both moves are file 
    (script), i.e. `#Ш_an = 1`. The Lean side has `Ш(M17)[p] = 0` for every prime `p` and
    `Ш(M19)[p] = 0` for every prime `p ≠ 3`; the regulator, the real period, the finiteness of `Ш`
    and `Ш(M19)[3]` remain.
-2. **Retiring `Rank37Derivative.lean`.** The two file splits of §3 (the generic lemmas of
+2. **Retiring `Rank37Derivative.lean`** (reviewer's decision, 15 Dec 2026: not done; most of the file is general lemmas used by the 389 chain, 37b and `DerivSeries`, so only the level-37 certificate would go). The two file splits of §3 (the generic lemmas of
    `Rank389Factor.lean` and `Rank37.continuousOn_resToImagAxis`; the modularity of 37a1 out of
    `Rank37Clause.lean`), then `Rank37Clause.lean`, `Rank389Factor.lean` and
    `GrossZagier/SiegelMetaplecticBSD.lean` read the `…_cert` statements of `Deriv37.lean`.
