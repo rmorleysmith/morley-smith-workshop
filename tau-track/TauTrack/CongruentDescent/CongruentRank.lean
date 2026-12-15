@@ -66,6 +66,14 @@ theorem four_le_natCard_ker_two_congruentCurve {n : ℕ} (hn : 0 < n)
       | (have := hn0; contrapose! this; linarith)
   simpa using Nat.card_le_card_of_injective g hg
 
+/-- **The local conditions of the two descents on `E_n`**: the only squarefree `d ∣ n` with
+`N² = dM⁴ - (n²/d)e⁴` locally soluble everywhere are `±1, ±n`, and the only positive squarefree
+`d ∣ 2n` with `N² = dM⁴ + (4n²/d)e⁴` locally soluble everywhere is `1`. -/
+abbrev CongruentLocal (n : ℕ) : Prop :=
+  (∀ d : ℤ, Squarefree d → d ∣ n → QuarticSoluble 0 (-(n : ℤ) ^ 2) d →
+      d = 1 ∨ d = -1 ∨ d = n ∨ d = -n) ∧
+    (∀ d : ℤ, Squarefree d → 0 < d → d ∣ 2 * n → QuarticSoluble 0 (4 * (n : ℤ) ^ 2) d → d = 1)
+
 /-- **Rank zero from local obstructions on `E_n`.** If the only squarefree `d ∣ n` with
 `N² = dM⁴ - (n²/d)e⁴` locally soluble everywhere are `±1, ±n`, and the only positive squarefree
 `d ∣ 2n` with `N² = dM⁴ + (4n²/d)e⁴` locally soluble everywhere is `1`, then `E_n(ℚ)` has rank 0. -/

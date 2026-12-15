@@ -31,10 +31,10 @@ theorem isSquare_sq' {R : Type*} [Monoid R] (t : R) : IsSquare (t ^ 2) := ⟨t, 
 
 /-! ### F3: `n = pq`, `p ≡ q ≡ 3 (mod 8)` -/
 
-/-- **F3, rank zero**: `E_{pq}` has rank `0` for distinct primes `p ≡ q ≡ 3 (mod 8)`. -/
-theorem finrank_point_congruentCurve_eq_zero_of_primes_three_mod_eight {p q : ℕ} (hp : p.Prime)
-    (hq : q.Prime) (hp8 : p % 8 = 3) (hq8 : q % 8 = 3) (hpq : p ≠ q) :
-    finrank ℤ (congruentCurve (p * q)).toAffine.Point = 0 := by
+/-- **F3, local conditions**: the descent conditions of `CongruentLocal` hold for `E_{pq}`,
+`p ≡ q ≡ 3 (mod 8)` distinct primes. -/
+theorem congruentLocal_of_primes_three_mod_eight {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hp8 : p % 8 = 3) (hq8 : q % 8 = 3) (hpq : p ≠ q) : CongruentLocal (p * q) := by
   have : Fact p.Prime := ⟨hp⟩
   have : Fact q.Prime := ⟨hq⟩
   have hp2 : p ≠ 2 := by omega
@@ -55,7 +55,7 @@ theorem finrank_point_congruentCurve_eq_zero_of_primes_three_mod_eight {p q : �
     not_isSquare_of_eq_mul hm1p (isSquare_sq' _) (pow_ne_zero 2 (mul_ne_zero h2p0 hqp0)) hx
   have hram_q : ∀ x : ZMod q, x = -1 * (2 * (p : ZMod q)) ^ 2 → ¬ IsSquare x := fun x hx ↦
     not_isSquare_of_eq_mul hm1q (isSquare_sq' _) (pow_ne_zero 2 (mul_ne_zero h2q0 hpq0)) hx
-  refine finrank_congruentCurve_eq_zero_of_local (Nat.mul_pos hp.pos hq.pos) ?_ ?_
+  refine ⟨?_, ?_⟩
   · intro d _ hd hloc
     rcases nat_dvd_prime_mul_prime hp hq (natAbs_dvd_of_dvd hd) with h | h | h | h <;>
       rcases Int.natAbs_eq d with hs | hs <;> rw [h] at hs <;> push_cast at hs <;> subst hs
@@ -116,6 +116,14 @@ theorem finrank_point_congruentCurve_eq_zero_of_primes_three_mod_eight {p q : �
         (by push_cast; ring) (mul_ne_zero (mul_ne_zero two_ne_zero hp0) hq0) ?_)
       exact quartic_trivial_of_not_isSquare_neg_mul (hram_p _ (by push_cast; ring))
 
+/-- **F3, rank zero**: `E_{pq}` has rank `0` for distinct primes `p ≡ q ≡ 3 (mod 8)`. -/
+theorem finrank_point_congruentCurve_eq_zero_of_primes_three_mod_eight {p q : ℕ} (hp : p.Prime)
+    (hq : q.Prime) (hp8 : p % 8 = 3) (hq8 : q % 8 = 3) (hpq : p ≠ q) :
+    finrank ℤ (congruentCurve (p * q)).toAffine.Point = 0 :=
+  finrank_congruentCurve_eq_zero_of_local (Nat.mul_pos hp.pos hq.pos)
+    (congruentLocal_of_primes_three_mod_eight hp hq hp8 hq8 hpq).1
+    (congruentLocal_of_primes_three_mod_eight hp hq hp8 hq8 hpq).2
+
 /-- **F3**: `pq` is not a congruent number for distinct primes `p ≡ q ≡ 3 (mod 8)`. -/
 theorem not_isCongruentNumber_of_primes_three_mod_eight {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
     (hp8 : p % 8 = 3) (hq8 : q % 8 = 3) (hpq : p ≠ q) : ¬ IsCongruentNumber (p * q) := by
@@ -124,10 +132,10 @@ theorem not_isCongruentNumber_of_primes_three_mod_eight {p q : ℕ} (hp : p.Prim
 
 /-! ### F4: `n = 2pq`, `p ≡ q ≡ 5 (mod 8)` -/
 
-/-- **F4, rank zero**: `E_{2pq}` has rank `0` for distinct primes `p ≡ q ≡ 5 (mod 8)`. -/
-theorem finrank_point_congruentCurve_eq_zero_of_primes_five_mod_eight {p q : ℕ} (hp : p.Prime)
-    (hq : q.Prime) (hp8 : p % 8 = 5) (hq8 : q % 8 = 5) (hpq : p ≠ q) :
-    finrank ℤ (congruentCurve (2 * p * q)).toAffine.Point = 0 := by
+/-- **F4, local conditions**: the descent conditions of `CongruentLocal` hold for `E_{2pq}`,
+`p ≡ q ≡ 5 (mod 8)` distinct primes. -/
+theorem congruentLocal_of_primes_five_mod_eight {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
+    (hp8 : p % 8 = 5) (hq8 : q % 8 = 5) (hpq : p ≠ q) : CongruentLocal (2 * p * q) := by
   have : Fact p.Prime := ⟨hp⟩
   have : Fact q.Prime := ⟨hq⟩
   have hp2 : p ≠ 2 := by omega
@@ -154,8 +162,7 @@ theorem finrank_point_congruentCurve_eq_zero_of_primes_five_mod_eight {p q : ℕ
     have := mul_ne_zero h2p0 h2p0; rwa [show (2 : ZMod p) * 2 = 4 by norm_num] at this
   have h4q' : (4 : ZMod q) ≠ 0 := by
     have := mul_ne_zero h2q0 h2q0; rwa [show (2 : ZMod q) * 2 = 4 by norm_num] at this
-  refine finrank_congruentCurve_eq_zero_of_local (by have := hp.pos; have := hq.pos; positivity)
-    ?_ ?_
+  refine ⟨?_, ?_⟩
   · intro d _ hd hloc
     rcases nat_dvd_two_mul_prime_mul_prime hp hq (natAbs_dvd_of_dvd hd) with
       h | h | h | h | h | h | h | h <;>
@@ -371,6 +378,14 @@ theorem finrank_point_congruentCurve_eq_zero_of_primes_five_mod_eight {p q : ℕ
       refine absurd hloc (not_quarticSoluble_two (C := 8 * p * q) (by push_cast; ring)
         (mul_ne_zero (mul_ne_zero two_ne_zero hp0) hq0) ?_ ?_ ?_) <;> push_cast <;>
         rcases hp16 with h | h <;> rcases hq16 with h' | h' <;> simp only [h, h'] <;> decide
+
+/-- **F4, rank zero**: `E_{2pq}` has rank `0` for distinct primes `p ≡ q ≡ 5 (mod 8)`. -/
+theorem finrank_point_congruentCurve_eq_zero_of_primes_five_mod_eight {p q : ℕ} (hp : p.Prime)
+    (hq : q.Prime) (hp8 : p % 8 = 5) (hq8 : q % 8 = 5) (hpq : p ≠ q) :
+    finrank ℤ (congruentCurve (2 * p * q)).toAffine.Point = 0 :=
+  finrank_congruentCurve_eq_zero_of_local (by have := hp.pos; have := hq.pos; positivity)
+    (congruentLocal_of_primes_five_mod_eight hp hq hp8 hq8 hpq).1
+    (congruentLocal_of_primes_five_mod_eight hp hq hp8 hq8 hpq).2
 
 /-- **F4**: `2pq` is not a congruent number for distinct primes `p ≡ q ≡ 5 (mod 8)`. -/
 theorem not_isCongruentNumber_of_primes_five_mod_eight {p q : ℕ} (hp : p.Prime) (hq : q.Prime)
