@@ -11173,3 +11173,21 @@ Done in Lean: 1–5 (1.290); genus-one instances 19a1, 17a1 re-derived.
 
 Done in Lean: 1–7 (1.292). Open: the Heegner system (a bridge with denominator), `Ш[2]`, `Ш[3]`.
 
+
+### BSD along isogenies of prime degree (1.293)
+
+1. **Transfer.** With rank 0 and `Ш = 0` on both sides, each BSD quotient is `Ω·∏c_v/#tors²`. Cassels' product
+   formula gives `Ω(E₂) = |c|·r_ℝ(φ)·Ω(E₁)`, so the two quotients agree exactly when the finite identity holds.
+2. **Sharp Selmer bound.** If `#Sel_φ(E₁) ≤ [E₂(ℚ) : φE₁(ℚ)]`, then `Ш(E₁)[φ] = 0`, and with `Ш(E₂) = 0` the exact
+   sequences give `Ш(E₁) = 0`; step 1 then moves BSD and strong BSD across the edge.
+3. **2-isogeny descent.** `E(ℚ)/φ̂E′(ℚ) ↪ ℚ^×/ℚ^{×2}` by `x ↦ x`; the image of the Selmer group is the set of `d ∣ b`
+   whose quartic `N² = dM⁴ + aM²e² + (b/d)e⁴` is everywhere locally soluble; real and 2-adic obstructions remove
+   the rest.
+4. **Odd prime-degree descent.** The kernel is `ℤ/p` on one side and `μ_p` on the other. The orthogonality bound at
+   `S = {p, N}` compares the relaxed and strict Selmer groups; two independent cyclotomic characters unramified
+   outside `{p, N}`, `μ_p(ℚ_p) = 1` and `H¹(G_ℝ, ker φ) = 0` make the local terms explicit, and `c_N` together with
+   `p` not being a `p`-th power modulo `N` fix the sizes to `≤ p`.
+5. **Curves.** Each of the seven non-optimal curves of conductor 11, 17 and 19 takes one edge: steps 2–4 for the
+   Selmer bound, then step 1.
+
+Done in Lean: 1–5 (1.293). Open: 2-descent without rational 2-torsion as a general theorem; composite level.
