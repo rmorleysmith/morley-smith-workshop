@@ -34,10 +34,13 @@ TT = os.path.join(REPO, 'tau-track', 'TauTrack')
 
 # Corpus theta modules at prime levels (paths under tau-track/TauTrack).
 CORPUS_THETA = {
+    17: 'BSDLadder/Theta17.lean',
+    19: 'BSDLadder/Theta19.lean',
     43: 'BSDLadder/Theta43.lean',
     53: 'BSDLadder/Theta53.lean',
     61: 'BSDLadder/Theta61.lean',
     67: 'Level67/Theta67.lean',
+    73: 'Level73/Theta73.lean',
     109: 'Level109/Theta109.lean',
 }
 
@@ -63,6 +66,9 @@ def gram_defs(text, p):
 
 def find_gram(name, theta_text, p):
     """The Gram matrix and fully qualified name of the corpus lattice `name`."""
+    defs = gram_defs(theta_text, p)
+    if name in defs:
+        return defs[name], f'{namespace_of(theta_text)}.{name}', None
     for imp in re.findall(r'^import (TauTrack\.\S+)', theta_text, re.M):
         path = os.path.join(TT, *imp.split('.')[1:]) + '.lean'
         text = open(path).read()
