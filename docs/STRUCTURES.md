@@ -9444,7 +9444,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 
 - **Status.**
   - Exact computation: the mechanism for every pair at 389, and the identity in range at 37, 43, 53, 61 and 389.
-  - Not proved for every `D`, and not in Lean.
+  - *Update (15 Dec 2026):* proved in Lean for every `D` at 37, 43, 53 and 61, including the `ε` rule when `p² | D`. See 1.305.
   - Experiment E1, `scripts/numerics/bocherer389/` (`docs/RANK-AND-GENUS.md` §6).
 - **Statement (observed).** Let `p` be a prime and `I_1, …, I_h` the left ideal classes of a maximal order of the
   quaternion algebra ramified at `p` and `∞`. Let `S_i` be Gross's ternary lattice of the right order of `I_i`.
@@ -9479,3 +9479,56 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The `ε` rule when `p² | D`.
   - With Sturm's bound, a Lean proof of Gross's ternary relation at 389 would give the vanishing of every genus-2 sum
     there.
+
+### 1.305 The ternary split in Lean: one gluing mechanism behind five corpus theorems (15 Dec 2026)
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only).
+  - `TernarySplit/`, 11 files, 5,699 lines. It was built by an agent and reviewed: a clean capped rebuild exits 0,
+    with no warnings in the new files and a peak of 6.3 GB.
+  - No existing file was edited.
+  - Generators: `scripts/numerics/ternary_split/`. The level-37 gluing regenerates identically.
+- **Statement.**
+  - **The algebraic split** (`Algebra.lean`), in `ℍ[R, c₁, 0, c₃]` over any commutative ring:
+    - `nrd(xȳ − yx̄) = nrd(x̄y − ȳx) = 4(nrd x·nrd y − ⟨x, y⟩²)`;
+    - extended to `Λ²`, `N + N′ = 8·(Λ² Gram form)` and `N − N′ = 16c₁c₃·det·pf`;
+    - so `N = N′` exactly when `pf = 0`, in both directions.
+  - **Orbital sums as counts on the Klein quadric** (`FibreCount.lean`). The fibre of the Plücker map over a
+    primitive point of the quadric has `σ₁(gcd)` elements, by Hermite's count through Tau Ceti's
+    `FixedDetMatrices.ncard_reps`. So `S_G(−m) = Σ_{h² | m} h·#kleinShell(m/h²)`.
+  - **Gluings** (`Count.lean`, `Glue.lean`). A `TernaryGlue` is an injective `ι : ℤ⁶ → ℤ³ ⊕ ℤ³`. Its image is cut
+    out by one condition mod 2 and one mod `q`, so it has index `2q`, and the two forms are compatible. For any gluing:
+    - `orbitalSum_eq`: `S_G(−m) = Σ_{h² | m} h·ε_q(m/h²)·R_{S₁}(m/h²)·R_{S₂}(m/h²)` for every `m`, with
+      `ε = 1` if `q | m` and `1/2` otherwise;
+    - `sum_sum_orbitalSum_eq`: `Σ a_i b_j S_{ij} = Σ_h h·ε·(Σ a_i R_{1i})(Σ b_j R_{2j})`, the
+      Böcherer–Schulze-Pillot shape;
+    - the vanishing principle: if either ternary combination vanishes, so does the genus-2 sum.
+  - **Instances.**
+    - At 37: four gluings (`Glue37.lean`), identified with the quaternion maps (`Glue37Quat.lean`).
+    - At 43, 53 and 61: 8–10 gluings per level, with the corpus Gram matrices recomputed and checked.
+- **Re-proved corpus theorems** (same statements):
+  - `orbitalRepSum_gramC_eq_gramD` (37);
+  - `orbitalBochererSum37a_eq_zero`. The Yoshida combination is `Σ h·ε·(R_{S(R₂)} − R_{S(R₃)})²`, and the two
+    Gross lattices coincide;
+  - `PrimeLevelDuality` at 43, 53 and 61 (`orbitalSum_eq_2_3`, `orbitalSum_eq_1_2`).
+
+  The Klein isometry of 1.253 is the flip `(u, u′) ↦ (u, −u′)`. These proofs look alike because each lattice
+  `I_i⁻¹I_j` glues to the pair of Gross lattices of the orders it joins, and the orbital sums see only that pair.
+- **New theorems.**
+  - `orbitalBochererSum37b_eq`: the 37b orbital sum is `½ Σ h·ε·(R_{SA} − R_{SC})(R_{SA} + 2R_{SC})`. The
+    first factor is Gross's cusp-form combination and the second the Eisenstein (class-number) combination.
+  - `orbitalBochererSum37b_eq_classNumber`: at fundamental `D` inert at 37, the 37b orbital sum is
+    `ε·grossM(D)·h(ℚ(√D))`. This uses the corpus's `eichler_count_37_allD`.
+  - `orbitalBochererSum37b_eq_zero_iff_L`: it vanishes iff `L(f_{37b} ⊗ χ_D, 1) = 0`. This uses the corpus's
+    Gross formula `L_twist_cusp37b_one_eq_zero_iff`. It is the orbital form of Böcherer's conjecture for this
+    combination.
+- **Classical links (recalled).** Böcherer–Schulze-Pillot (Yoshida lifts), Gross 1987, Waldspurger, Eichler's
+  embedding count, Hermite's `σ₁` count, and the `so(4) = so(3) ⊕ so(3)` splitting (cf. `S73/GenusTwoSplit` for
+  `Sp(4) ≅ Spin(3,2)`). The link named here: the explicit gluing reduces the duality proofs at four levels to one
+  statement about pairs of ternary lattices.
+- **Open.**
+  - At 389: Gross's ternary relation, and with it the vanishing of every genus-2 sum there. There is a route through
+    weight 2: `S ⊕ ⟨1⟩` has level 3112, and Sturm's bound is 780. This is task T016.
+  - The general prime. The index needs `det(Λ²G) = det(G)³`, which is Tau Ceti's `Matrix.det_compound`
+    (Sylvester–Franke). Also T016.
+  - Tunnell's classes through the Hurwitz order: `p = 2` is outside `TernaryGlue`, which needs odd `q`.
+  - Whether `S73/GenusTwoSplit` and `AllGeneraUnification` are instances of the same lemma.

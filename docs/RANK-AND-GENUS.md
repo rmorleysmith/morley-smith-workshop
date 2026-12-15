@@ -177,5 +177,6 @@ So the quantity that governs the method is `T₀` (1.297, 1.300), not `g₀`.
   - **Verdict on §4.** Item 1 is sharpened. The genus-2 sums are products of two weight-`3/2` coefficients, so they see
     `L(f, 1)·L(f ⊗ χ_D, 1)` and nothing of higher order. At sign `−1` the ternary form cancels by symmetry. At 389 it
     vanishes by arithmetic.
+  - **In Lean (1.305).** The factorisation is proved for every `D` at 37, 43, 53 and 61 (`TernarySplit/`). At 389 it waits on Gross's ternary relation in Lean (task T016).
   - **Reviewer's checks.** The rerun from the repository printed `ALL E1 CHECKS PASSED`. Independently (PARI): the
     `T₂` factors at 389, 389a1's sign and analytic rank and `a_p` for `p ≤ 13`, and `h = 33` by Eichler's formula.
