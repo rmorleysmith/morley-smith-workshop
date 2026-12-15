@@ -296,27 +296,27 @@ def evEta73 (B : ℤ) (N r : ℕ) : ℤ :=
 
 def nuEta73 (N r : ℕ) : ℤ := mPent_N N ^ (24 - 2 * r) * mPent73_N N ^ (2 * r)
 
-private theorem cert_th73_N (B : ℤ) {N : ℕ} (hN : N ≤ 222) {k : ℕ} (hk : k < 5) :
+theorem cert_th73_N (B : ℤ) {N : ℕ} (hN : N ≤ 222) {k : ℕ} (hk : k < 5) :
     Cert B N (thetaZ (lat73 k)) (E73_N B N k) (M73_N N k) :=
   cert_of_agree B (agreeTo_takeN (agree73_full k hk) hN)
     (by rw [List.length_take, length_sh73_full k hk]; omega)
 
-private theorem cert_dth73_N (B : ℤ) {N : ℕ} (hN : N ≤ 222) {k : ℕ} (hk : k < 5) :
+theorem cert_dth73_N (B : ℤ) {N : ℕ} (hN : N ≤ 222) {k : ℕ} (hk : k < 5) :
     Cert B N (Szpiro.Cartier.theta (thetaZ (lat73 k))) (DE73_N B N k) (DM73_N N k) :=
   cert_theta_of_agree B (agreeTo_takeN (agree73_full k hk) hN)
     (by rw [List.length_take, length_sh73_full k hk]; omega)
 
-private theorem cert_e4_N (B : ℤ) (N : ℕ) : Cert B N e4Z (eE4_N B N) (mE4_N N) :=
+theorem cert_e4_N (B : ℤ) (N : ℕ) : Cert B N e4Z (eE4_N B N) (mE4_N N) :=
   cert_of_agreeZ B (agreeZ_e4 N) (length_e4List N)
 
-private theorem cert_e6_N (B : ℤ) (N : ℕ) : Cert B N e6Z (eE6_N B N) (mE6_N N) :=
+theorem cert_e6_N (B : ℤ) (N : ℕ) : Cert B N e6Z (eE6_N B N) (mE6_N N) :=
   cert_of_agreeZ B (agreeZ_e6 N) (length_e6List N)
 
-private theorem cert_cDiff_N (B : ℤ) {N : ℕ} (hN : N ≤ 222) {i : ℕ} (hi : i < 4) :
+theorem cert_cDiff_N (B : ℤ) {N : ℕ} (hN : N ≤ 222) {i : ℕ} (hi : i < 4) :
     Cert B N (cDiffZ i) (E73_N B N i - E73_N B N (i + 1)) (M73_N N i + M73_N N (i + 1)) :=
   (cert_th73_N B hN (by omega)).sub (cert_th73_N B hN (by omega))
 
-private theorem cert_eta73_N (B : ℤ) {N : ℕ} (hN : N ≤ 222) (r : ℕ) :
+theorem cert_eta73_N (B : ℤ) {N : ℕ} (hN : N ≤ 222) (r : ℕ) :
     Cert B N (eta73Z r) (evEta73 B N r) (nuEta73 N r) := by
   have hp : Cert B N (pentagonalSeries ℤ) (ePent_N B N) (mPent_N N) :=
     cert_of_agreeZ B (agreeTo_takeZ agreeZ_pent222 hN)
@@ -398,7 +398,7 @@ def pairDE73_N (B : ℤ) (N : ℕ) (l : List (ℕ × ℕ × ℤ)) : ℤ :=
 def pairDM73_N (N : ℕ) (l : List (ℕ × ℕ × ℤ)) : ℤ :=
   (l.map fun t ↦ |t.2.2| * (DM73_N N t.1 * M73_N N t.2.1 + M73_N N t.1 * DM73_N N t.2.1)).sum
 
-private theorem cert_pairSum73_N (B : ℤ) {N : ℕ} (hN : N ≤ 222) (l : List (ℕ × ℕ × ℤ))
+theorem cert_pairSum73_N (B : ℤ) {N : ℕ} (hN : N ≤ 222) (l : List (ℕ × ℕ × ℤ))
     (hl : ∀ t ∈ l, t.1 < 5 ∧ t.2.1 < 5) :
     Cert B N (pairSum lat73 l) (pairE73_N B N l) (pairM73_N N l) := by
   apply cert_emod73
@@ -412,7 +412,7 @@ private theorem cert_pairSum73_N (B : ℤ) {N : ℕ} (hN : N ≤ 222) (l : List 
       List.map_cons, List.sum_cons]
     exact h.add hr
 
-private theorem cert_theta_pairSum73_N (B : ℤ) {N : ℕ} (hN : N ≤ 222) (l : List (ℕ × ℕ × ℤ))
+theorem cert_theta_pairSum73_N (B : ℤ) {N : ℕ} (hN : N ≤ 222) (l : List (ℕ × ℕ × ℤ))
     (hl : ∀ t ∈ l, t.1 < 5 ∧ t.2.1 < 5) :
     Cert B N (Szpiro.Cartier.theta (pairSum lat73 l)) (pairDE73_N B N l) (pairDM73_N N l) := by
   apply cert_emod73
@@ -895,7 +895,7 @@ theorem sturm36_PXt73 : pxtSumMF cPXt73 cPXt73_bound = 0 := by
     eS36_73_mod mS36_73_lt
   rw [map_zero, qExpansion_eq_qExpansionAt, map_zero]
 
-private theorem mfPow73_apply {k : ℤ} (f : ModularForm (Γ 73) k) (n : ℕ) (τ : ℍ) :
+theorem mfPow73_apply {k : ℤ} (f : ModularForm (Γ 73) k) (n : ℕ) (τ : ℍ) :
     mfPow73 f n τ = f τ ^ n := by
   induction n with
   | zero => simp [mfPow73]
