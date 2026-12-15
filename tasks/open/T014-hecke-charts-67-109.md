@@ -26,9 +26,20 @@ hypotheses. Together with the Fricke chart, it aims at one theorem for every ran
 | split class-number-one `K` | `−7, −8, −11, −43` | `−7, −43` |
 | `a₂, a₃, a₅, a₇` | `2, −2, 2, −2` | `1, 0, 3, 2` |
 
-At 67, the pole fibre is `∞`, `0`, the CM point `P₋₆₇` (`j = −147197952000`, fixed by `w₆₇`) and a conjugate pair
-`Q, Q̄`. `Φ_ℓ(j₋₆₇, j₋₆₇) = 0` exactly for the primes `ℓ` that `x² + xy + 17y²` represents (17, 19, 23, 29, …); it
-is nonzero for `ℓ = 2, …, 13`. T012's Stage 0 reports the remaining zeros of `D` and the resultants at `ℓ = 2, 3, 5`.
+Pole fibres (T012's report, §2.4; exact checks in `scripts/numerics/level73_check.py`). Every non-cuspidal pole is a
+CM point:
+
+| | 67a1 | 109a1 |
+|---|---|---|
+| non-cuspidal poles | `P₋₆₇` (fixed by `w₆₇`; `j = −5280³`) and `P₋₂₈,±` (`j = 255³`) | `P₋₁₆,±` (`j = 66³`) |
+| denominator | `D₆₇(j) = (j + 147197952000)(j − 16581375)` | `D₁₀₉(j) = j − 287496` |
+| `ℓ` separating (resultant `≠ 0`) | 2, 3, 5 | 2, 3 (not 5: `5` is a norm from `ℤ[2i]`) |
+| `a₂, a₃, a₅` | `2, −2, 2` | `1, 0, 3` |
+
+So `ℓ = 2` serves every `p` at 109 (`a₂ = 1`), and every odd `p` at 67 (`a₂ = 2`). At 67, `p = 2` comes from
+descent, or from `ℓ = 3` or `ℓ = 5`, though `a₃ = −2` and `a₅ = 2` are even too. Why `P₋₆₇` is a pole: it is fixed by
+`w₆₇` and `T₀ = O`, so `2φ(P₋₆₇) = 0`, and `E(ℚ)[2] = 0`. Stage 2 is settled (see target 2): (S3) is used only
+modulo `p`.
 
 ## Target statements
 
@@ -55,7 +66,7 @@ is nonzero for `ℓ = 2, …, 13`. T012's Stage 0 reports the remaining zeros of
 
 ## Stages
 
-0. Read T012's Stage 0 numbers for 67 and 109 and complete them: zeros of `D`, a choice of `ℓ`, `U`, `V`, `m`, the weights of `A` and `C`, and `y_K`.
+0. Start from the table above. Complete it with `U`, `V`, `m` for `ℓ = 2`, the weights of `A` and `C`, the eta unit (the uniform lemma of T012: `(n, d) = (11, 2)` at 67 and `(9, 1)` at 109), and `y_K`.
 1. Hecke–Bézout (target 1).
 2. (S3ₖ) (target 2). This decides whether the route stands; report early if it does not.
 3. The Frobenius congruence in a Hecke chart (target 3).
