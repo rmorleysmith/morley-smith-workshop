@@ -1,6 +1,7 @@
 # Congruent descent: four Genocchi families
 
-Status, 15 December 2026 (STRUCTURES 1.295). Companion files, all in
+Status, 15 December 2026 (STRUCTURES 1.295; second round §8–§10, branch `deep/congruent-descent-2`).
+Companion files, all in
 `tau-track/TauTrack/CongruentDescent/`:
 
 - `KernelDescent.lean`: descent through any degree-2 isogeny out of `E_{a,b} : y² = x(x² + ax + b)`
@@ -13,6 +14,10 @@ Status, 15 December 2026 (STRUCTURES 1.295). Companion files, all in
 - `TernaryCount.lean`, `TunnellFamilies.lean`, `TunnellPQ.lean`, `TunnellPQFive.lean`: Tunnell's
   coefficient by counting;
 - `WeakBSDFamilies.lean`, `WeakBSDFamiliesPQ.lean`, `TunnellPQFive.lean`: weak BSD;
+- `ClassNumberParity.lean`, `ParityFive.lean`: `h(−8pq) ≡ 4 (mod 8)`, `r₃(2m) = 6·#{x² + 4y² + 8z² = m}`,
+  the parity of `P₈` and weak BSD for F4 (§8);
+- `ShaDescent.lean`, `ShaFamilies.lean`: `Ш[φ] = Ш[φ̂] = 0` and `Ш[2] = 0` (§9);
+- `RootNumber.lean`: the sign of the functional equation of `E_n` for every squarefree `n` (§10);
 - `scripts/numerics/congruent_descent_check.py` (exact assertions; `ALL CHECKS PASSED`).
 
 Every statement below is **Lean** (no `sorry`, `axiom` or `native_decide`; `#print axioms` gives
@@ -27,15 +32,19 @@ Let `p, q` be primes, `p ≠ q`. The four families (Genocchi 1855, recalled) are
 | F1 | `p`, `p ≡ 3 (8)` | `finrank_point_congruentCurve_eq_zero_of_prime_three_mod_eight` | `not_isCongruentNumber_of_prime_three_mod_eight` | `≡ 2 (mod 4)` | `weakBSD_congruentCurve_of_prime_three_mod_eight` |
 | F2 | `2p`, `p ≡ 5 (8)` | `finrank_point_congruentCurve_eq_zero_of_prime_five_mod_eight` | `not_isCongruentNumber_two_mul_of_prime_five_mod_eight` | `≡ 2 (mod 4)` | `weakBSD_congruentCurve_of_prime_five_mod_eight` |
 | F3 | `pq`, `p ≡ q ≡ 3 (8)` | `finrank_point_congruentCurve_eq_zero_of_primes_three_mod_eight` | `not_isCongruentNumber_of_primes_three_mod_eight` | `≡ 4 (mod 8)` | `weakBSD_congruentCurve_of_primes_three_mod_eight` |
-| F4 | `2pq`, `p ≡ q ≡ 5 (8)` | `finrank_point_congruentCurve_eq_zero_of_primes_five_mod_eight` | `not_isCongruentNumber_of_primes_five_mod_eight` | `≡ 4 + 4P₈ (mod 8)` | given `P₈` even |
+| F4 | `2pq`, `p ≡ q ≡ 5 (8)` | `finrank_point_congruentCurve_eq_zero_of_primes_five_mod_eight` | `not_isCongruentNumber_of_primes_five_mod_eight` | `≡ 4 (mod 8)` | `weakBSD_congruentCurve_of_primes_five_mod_eight` |
 
 Here `c(n)` is Tunnell's coefficient (`tunnellCoeff`, `TauTrack/CentralValue32/TunnellAllN.lean`),
 and `P₈ = #{x, y, z > 0 : x² + 4y² + 8z² = pq}`. The hypotheses of every theorem are the primality
 of `p, q`, their residues modulo `8` and `p ≠ q`; they enter as proofs. `decide` is used only inside
 proofs, for identities in the finite rings `ZMod 2`, `ZMod 8` and `ZMod 16`.
 
+In all four families `Ш(E_n)[φ] = Ш(E'_n)[φ̂] = 0` and `Ш(E_n)[2] = 0`
+(`sha_two_congruentCurve_of_prime_three_mod_eight` and its three companions, §9), and the sign of
+the functional equation of `E_n` is `+1` (§10).
+
 Weak BSD is `FormalConjectures.WeakBSD`: the order of vanishing at `s = 1` of every analytic
-continuation of `L(E_n, s)` equals the rank. In F1–F3 both sides are `0`. The rank side is the
+continuation of `L(E_n, s)` equals the rank. In all four families both sides are `0`. The rank side is the
 descent (§1–§4); the analytic side is `L(E_n, 1) ≠ 0`, which by Tunnell's formula
 (`L_congruentCurve_one_ne_zero_of_tunnellCoeff_ne_zero`) is `c(n) ≠ 0` (§5).
 
@@ -94,12 +103,17 @@ three lemmas: `¬IsSquare(−A₀C₀)`; or `A₀C₀ = −c²` with `cA₀`, `�
 `E_n = E_{0,−n²}` (`congruentCurve_eq_twoTorsionCurveQ`, by `rfl`), `E'_n = E_{0, 4n²}`, and
 `E_n(ℚ)[2] = {O, (0,0), (±n, 0)}` has `4` elements.
 
-**Theorem 3.1** (`finrank_congruentCurve_eq_zero_of_local`, `CongruentRank.lean:72`). Let `n ≥ 1`.
+**Theorem 3.1** (`finrank_congruentCurve_eq_zero_of_local`, `CongruentRank.lean:80`). Let `n ≥ 1`.
 Suppose every squarefree `d | n` with `QuarticSoluble 0 (−n²) d` is `±1` or `±n`, and every
 squarefree `d > 0`, `d | 2n`, with `QuarticSoluble 0 (4n²) d` is `1`. Then `rank E_n(ℚ) = 0`.
 
 *Proof.* Theorem 1.2 with `#S₁ = 4`, `#S₂ = 1` (negative `d` on the `E'_n` side fail at the real
 place) gives `2^r · 4 ≤ 4`.
+
+The two hypotheses together are `CongruentLocal n` (`CongruentRank.lean:72`); the families supply
+them as `congruentLocal_of_prime_three_mod_eight` (`RankFamilies.lean:130`),
+`congruentLocal_of_prime_five_mod_eight` (`:184`), `congruentLocal_of_primes_three_mod_eight`
+(`RankFamiliesPQ.lean:36`) and `congruentLocal_of_primes_five_mod_eight` (`:137`), used again in §9.
 
 The values `±1, ±n` on the `E_n` side are the images of the `2`-torsion; `1` on the `E'_n` side
 is the image of `T' = (0, 0)` under the map attached to `φ̂` (`4n²` is a square).
@@ -180,9 +194,10 @@ So `c(pq) ≡ 4 (mod 8)`.
   representations of `pq` by `x² + 4y²` are exactly `(|ac − 4bd|, ad + bc)` and
   `(|ac + 4bd|, |ad − bc|)`.
 
-So `c(2pq) ≡ 4 + 4P₈ (mod 8)`, `P₈ = #{x, y, z > 0 : x² + 4y² + 8z² = pq}`.
+So `c(2pq) ≡ 4 + 4P₈ (mod 8)`, `P₈ = #{x, y, z > 0 : x² + 4y² + 8z² = pq}`, and `P₈` is even by
+§8, so `c(2pq) ≡ 4 (mod 8)`.
 
-**Computed.** `P₈` is even for all `78` pairs `p < q < 200`, `p ≡ q ≡ 5 (8)` (largest `P₈ = 84`).
+**Computed** (before §8). `P₈` is even for all `78` pairs `p < q < 200`, `p ≡ q ≡ 5 (8)` (largest `P₈ = 84`).
 The F3 involution has no analogue here: `y = 2w` turns the form into `x² + 16w² + 8z²`, and the
 binary part `z² + 2w²` has only the automorphisms `±1`; the pairings in the data
 (`185 = 3² + 4·6² + 8·2² = 7² + 4·4² + 8·3²`) come from reflections whose integrality depends on
@@ -198,10 +213,14 @@ every continuation is analytic at `1` with value `c(n)²ϖ/(κ√n) ≠ 0`, so i
 (`weakBSD_of_analyticOrderAt_eq_finrank`, `TauTrack/BSDBridge`).
 
 Applied to F1, F2 (`WeakBSDFamilies.lean:39`, `:47`), F3 (`WeakBSDFamiliesPQ.lean:23`), and to F4
-with the parity of `P₈` as hypothesis
-(`weakBSD_congruentCurve_of_primes_five_mod_eight_of_even`, `TunnellPQFive.lean:201`).
+(`weakBSD_congruentCurve_of_primes_five_mod_eight`, `ParityFive.lean:323`, through
+`weakBSD_congruentCurve_of_primes_five_mod_eight_of_even`, `TunnellPQFive.lean:201`, and the parity
+of §8).
 
-## 7. Open points
+## 7. Points left open by the first round
+
+All three are settled in the second round: point 1 in §8, point 2 in §9, point 3 in §10. The text
+of the first round is kept.
 
 1. **The parity of `P₈` in F4.** For primes `p ≡ q ≡ 5 (mod 8)`, `p ≠ q`:
    `Even #{x, y, z > 0 : x² + 4y² + 8z² = pq}`. With it, `c(2pq) ≡ 4 (mod 8)` and weak BSD for
@@ -219,12 +238,145 @@ with the parity of `P₈` as hypothesis
    reviewer: `P₈` is even, and the formula holds, for all 253 pairs `p < q < 450`.
 2. **`Ш(E_n)[φ]` and `Ш(E_n)[φ̂]`.** The sets `S₁ = {±1, ±n}`, `S₂ = {1}` of §4 are exactly the
    images of the `2`-torsion, so the two Selmer groups equal those images and
-   `Ш[φ] = Ш[φ̂] = 0` in all four families (by hand, not in Lean).
-   The Lean statements give the rank bound; a statement about `Ш` needs the Selmer group as a
-   subgroup of `ℚ*/ℚ*²` with the torsion image identified, which Proposition 1.1 bounds but does not
-   name.
-3. **The sign `+1` in the classes `1, 2, 3 (mod 8)`** (`TUNNELL-ALL-N.md` §10, point 2): not
-   attempted here.
+   `Ш[φ] = Ш[φ̂] = 0` in all four families. Now in Lean (§9).
+3. **The sign `+1` in the classes `1, 2, 3 (mod 8)`** (`TUNNELL-ALL-N.md` §10, point 2). Now in
+   Lean (§10).
+
+## 8. The parity of `P₈` in F4
+
+The F3 involution has no analogue in F4 (§5), and the parity comes instead from the class group of
+`K = ℚ(√−2pq)`, discriminant `−8pq`, through Gauss's theorem on three squares.
+
+**Theorem 8.1** (`card_classGroup_mod_eight_of_primes_five_mod_eight`, `ClassNumberParity.lean:120`).
+For distinct primes `p ≡ q ≡ 5 (mod 8)`, `h(−8pq) ≡ 4 (mod 8)`.
+
+*Proof.* The prime discriminants of `−8pq` are `−8, p, q` (`primeDiscrsOf_eq_of_primes`, `:93`), so
+`#Cl(K)[2] = 4` (`card_clK_two_torsion`, `GrossGenusTheory.lean`), and a class is a square exactly
+when the three genus characters `χ₋₈, χ_p, χ_q` are trivial on it
+(`isSquare_iff_forall_genusChar_eq_one`). On an ideal prime to the character's prime, `χ_P` is
+`χ_P(N𝔞)` (`genusChar_mk0_eq_chiD`). Let `a`, `b` be the classes of the ramified primes above `2`
+and `p`; `a² = b² = 1`. Then `χ_p(a) = χ_p(2) = −1` and `χ_q(a) = −1` since `p, q ≡ 5 (mod 8)`; the
+product of the three characters is trivial (`prod_genusCharClassGroup_singleton_eq_one`), so
+`χ₋₈(a) = 1`; and `χ₋₈(b) = (−8/p) = (−2/p) = −1`, so `χ₋₈(ab) = −1`. Thus `a`, `b`, `ab` are not
+squares, `Cl(K)[2] = {1, a, b, ab}`, and `Cl(K)[2] ∩ Cl(K)² = 1`. A finite abelian group with
+`#G[2] = 4` and `G[2] ∩ G² = 1` has `#G ≡ 4 (mod 8)` (`card_mod_eight_eq_four_of_twoTorsion`,
+`:43`): `#G = #G[2] · #G²`, and an element of order `2` in `G²` would lie in `G[2] ∩ G²`.
+
+This is Rédei's criterion for the `4`-rank in the case at hand (Rédei 1934, recalled).
+
+**Theorem 8.2** (`card_vec3_eq_twelve_mul_classNumber`, `ClassNumberParity.lean:275`). For
+`N > 1`, `N ≡ 1, 2 (mod 4)` with `−4N` a fundamental discriminant, `r₃(N) = 12 h(−4N)`.
+
+*Proof.* The corpus has Gauss's formula `r₃(N) = 12(H(4N) − 2H(N))` in Hurwitz class numbers
+(`S73.LegendreThreeSquares.gauss'`), `H(N) = 0` for `N ≡ 1, 2 (mod 4)`, `H` at a fundamental
+discriminant as twice the number of reduced forms over `w`, and the class number as the number
+of reduced forms (`classNumber_eq_card_primitiveReducedForms_of_discr_eq`). With Theorem 8.1,
+`r₃(2pq) ≡ 48 (mod 96)` (`card_vec3_two_mul_mod_ninetysix`, `:305`).
+
+**Theorem 8.3** (`card_vec3_two_mul_eq`, `ParityFive.lean:228`). For `m ≡ 1 (mod 8)`,
+`r₃(2m) = 6 · #{x² + 4y² + 8z² = m}`.
+
+*Proof.* Three substitutions. A solution of `u² + v² + w² = 2m` has exactly one even coordinate
+(squares are `0, 4` or `1` modulo `8`), and swaps exchange the three positions, so
+`r₃(2m) = 3 · #{u, v odd}` (`ncard_sum_three_sq_eq_three_mul`, `:85`). The map
+`(a, b, c) ↦ (a + b, a − b, 2c)` is a bijection from `a² + b² + 2c² = m` onto the solutions with
+`u, v` odd (`ncard_odd_odd_eq`, `:140`). In `a² + b² + 2c² = m` exactly one of `a, b` is odd, and for
+odd `a` both `b` and `c` are even, since `m ≡ 1 (mod 8)`; so the count is `2 · #{x² + 4y² + 8z² = m}`
+(`ncard_one_one_two_eq`, `:174`).
+
+**Theorem 8.4** (`even_ncard_eight_of_primes_five_mod_eight`, `ParityFive.lean:301`). For distinct
+primes `p ≡ q ≡ 5 (mod 8)`, `P₈ = #{x, y, z > 0 : x² + 4y² + 8z² = pq}` is even.
+
+*Proof.* The count of §5 with `Z = 2`, `Y₈ = 0` gives `#{x² + 4y² + 8z² = pq} = 8 + 8P₈`
+(`ncard_ternary_four_eight_of_primes_five_mod_eight`, `:247`). By 8.2 and 8.3,
+`6(8 + 8P₈) = 12 h(−8pq)`, so `h(−8pq) = 4 + 4P₈`, and Theorem 8.1 gives `P₈` even.
+
+**Corollary 8.5.** `c(2pq) ≡ 4 (mod 8)` (`tunnellCoeff_two_mul_ne_zero_of_primes_five_mod_eight`,
+`:315`, records `c(2pq) ≠ 0`), and `E_{2pq}` satisfies weak BSD
+(`weakBSD_congruentCurve_of_primes_five_mod_eight`, `:323`). The hypotheses are the primality of
+`p, q`, `p % 8 = 5`, `q % 8 = 5` and `p ≠ q`.
+
+Combining 8.2 and 8.3, `#{x² + 4y² + 8z² = m} = 2h(−8m)` for squarefree `m ≡ 1 (mod 8)`; with the
+sign count `4Z + 4Y₈ + 8P₈` of §5, `P₈` is even exactly when `h(−8m) ≡ 2Z + 2Y₈ (mod 8)`. In F4,
+`Z = 2`, `Y₈ = 0`, and the condition is the vanishing `4`-rank of 8.1. **Computed** (`congruent_descent_check.py`): for all `500` values
+`m ≡ 1 (mod 8)` below `4000`, Theorem 8.3 holds; for the `78` F4 pairs `p < q < 200`,
+`h(−8pq) ≡ 4 (mod 8)`, `r₃(2pq) = 12h` and `#{x² + 4y² + 8z² = pq} = 2h = 8 + 8P₈`. Beyond F4,
+for the `1209` squarefree `m ≡ 1 (mod 8)` below `12000`,
+`P₈(m) ≡ #{x, y > 0 : x² + 64y² = m} + [m = pq, p ≡ q ≡ 3 or p ≡ q ≡ 5 (mod 8)] (mod 2)`; for a prime
+`m ≡ 1 (mod 8)` the right side is odd exactly when `2` is a fourth power modulo `m` (Gauss's
+criterion `m = x² + 64y²`, recalled).
+
+## 9. `Ш[φ]`, `Ш[φ̂]` and `Ш[2]`
+
+Tau Ceti defines the Selmer group `Sel_φ` and `Ш(E)[φ]` for an isogeny `φ` and a choice `τ` of
+embeddings `ℚ̄ → ℚ̄_v` at every place, with the exact sequence
+`0 → E'(ℚ)/φE(ℚ) → Sel_φ → Ш(E)[φ] → 0` (`kummerSelmerMap_injective`,
+`exact_kummerSelmerMap_selmerShaMap`, `selmerShaMap_surjective`).
+
+**Proposition 9.1** (`finite_selmerGroup_dual_of_quartic`, `ShaDescent.lean:70`). In the setting
+of Proposition 1.1, `Sel_ψ̂` is finite of order at most `#S`: every Selmer class has a squarefree
+representative `d ∈ S`.
+
+**Theorem 9.2** (`shafarevichTateGroupKer_twoIsogeny_eq_bot`, `ShaDescent.lean:154`). Let
+`E = E_{a,b}`, `b` not a square, `φ = twoIsogeny a b`. If the bound of Theorem 1.2 is attained,
+`#S₁ · #S₂ ≤ 2^{rank E(ℚ)} · #E(ℚ)[2]`, then `Ш(E)[φ] = 0` and `Ш(E')[φ̂] = 0` for every `τ`.
+
+*Proof.* Equality forces both Kummer images to have the sizes `#S₂` and `#S₁` of their bounds, so by
+9.1 they fill the Selmer groups (`shafarevichTateGroupKer_dual_eq_bot`, `:115`), and the exact
+sequence gives `Ш = 0`.
+
+**Proposition 9.3** (`eq_zero_of_two_nsmul_of_shafarevichTateGroupKer`, `ShaDescent.lean:41`). For
+`φ` of degree `2` with `Ш(E)[φ] = Ш(E')[φ̂] = 0`, `Ш(E)[2] = 0`: if `2c = 0` then
+`φ̂(φ(c)) = 0`, so `φ(c) = 0`, so `c = 0`.
+
+**Theorem 9.4** (`ShaFamilies.lean`). For `n ≥ 1` with `CongruentLocal n`, `Ш(E_n)[φ] = 0` and
+`Ш(E'_n)[φ̂] = 0` (`shafarevichTateGroupKer_congruentCurve_eq_bot`, `:41`) and `Ш(E_n)[2] = 0`, for
+every `τ` (`shafarevichTateGroup_congruentCurve_two_eq_zero_of_local`, `:96`) and for Tau Ceti's
+`sha` (`sha_congruentCurve_two_eq_zero_of_local`, `:107`). In the four families:
+
+| family | Lean |
+|---|---|
+| F1 | `sha_two_congruentCurve_of_prime_three_mod_eight` (`:117`) |
+| F2 | `sha_two_congruentCurve_of_prime_five_mod_eight` (`:122`) |
+| F3 | `sha_two_congruentCurve_of_primes_three_mod_eight` (`:128`) |
+| F4 | `sha_two_congruentCurve_of_primes_five_mod_eight` (`:135`) |
+
+each stating `∀ c ∈ (congruentCurve n).sha, 2 • c = 0 → c = 0`. *Proof.* In Theorem 3.1,
+`#S₁ · #S₂ = 4 = 2⁰ · #E_n(ℚ)[2]`, so Theorem 9.2 applies with rank `0`.
+
+## 10. The sign of the functional equation
+
+**Theorem 10.1** (`exists_cuspForm_congruentCurve_functional_equation`, `RootNumber.lean:181`). For
+squarefree `n` there is a cusp form `f` of weight `2` on `Γ₁(M)`, `M = 32n²` (`n` odd) or `16n²`
+(`n` even), whose `q`-expansion coefficients are those of `L(E_n, s)`, with
+`Λ(2 − s) = ε Λ(s)` for all `s`, where `Λ(s) = M^{s/2}(2π)^{−s}Γ(s)L(f, s)`
+(`CuspForm.frickeCompletedL`) and `ε = +1` for `n ≡ 1, 2, 3 (mod 8)`, `ε = −1` for
+`n ≡ 5, 6, 7 (mod 8)`. The classes `1, 2, 3` alone: `exists_cuspForm_congruentCurve_functional_equation_plus`
+(`:248`), `Λ(2 − s) = Λ(s)`.
+
+*Proof.* `f` is a quadratic twist with a character prime to the level, so Birch's lemma
+(`FrickeLevel.twistForm_functional_equation`) gives the sign `−c₀ψ(−N)/N`, with `c₀` the Fricke
+eigenvalue of the form twisted. For odd `n`, `f = f₃₂ ⊗ χ_D`, `D = ±n ≡ 1 (mod 4)`, `c₀ = −32`, sign
+`χ_D(−2)` (`twistChiD_eta32_functional_equation`, `:54`). For `n = 2m`, `f = g ⊗ χ_D` with
+`g = f₃₂ ⊗ χ₈` of level `64`, `D = ±m ≡ 1 (mod 4)`, `c₀ = −64`, sign `χ_D(−1)`
+(`twist_gForm_functional_equation`, `:74`; the coefficients
+`a_k(E_{2m}) = χ_m(k)χ₈(k)a_k(E₁)`, `congruentCurve_two_mul_LFunction_eq_of_pos`, `:95`). The values
+of `χ_D(−2)` and `χ_D(−1)` by `n mod 8` give `ε`.
+
+`TunnellAllN.lean` uses the sign `−1` in the classes `5, 6, 7` (a central zero); Theorem 10.1
+gives both signs in one statement. **Computed** (`congruent_descent_check.py`): PARI's root number
+of `E_n` is `ε(n)` and its conductor is `M` for the `243` squarefree `n < 400`.
+
+## 11. What remains
+
+1. **Beyond Genocchi's families.** The descent bound, the `Ш[2]` statement and the root number
+   are general (Theorems 1.2, 9.2, 10.1); the families enter only through the local facts of §4
+   and the counts of §5 and §8. The class-group route of §8 reads the parity of `P₈(m)` for every
+   squarefree `m ≡ 1 (mod 8)` as `h(−8m) mod 8` against `Z` and `Y₈`; the computed law at the end
+   of §8 suggests the general statement.
+2. **`Ш` beyond `2`.** For the four families `Ш(E_n)[2] = 0`; the finiteness of `Ш(E_n)`
+   (Kolyvagin 1988, from `L(E_n, 1) ≠ 0`, recalled) and the BSD formula for its order are not
+   proved in this folder.
 
 ## References (recalled)
 
@@ -238,3 +390,9 @@ with the parity of `P₈` as hypothesis
   `E_n` by matrices over `𝔽₂`.
 - Y. Tian, X. Yuan, S.-W. Zhang, *Genus periods, genus points and congruent number problem*, Asian J.
   Math. 21 (2017): the 2-adic valuation of `L(E_n, 1)` when the 2-Selmer group is minimal.
+- C. F. Gauss, *Disquisitiones Arithmeticae* (1801), art. 291–292: representations by three
+  squares and class numbers; the criterion `p = x² + 64y²` for `2` a biquadratic residue is in his
+  *Theoria residuorum biquadraticorum* (1828).
+- L. Rédei, *Arithmetischer Beweis des Satzes über die Anzahl der durch vier teilbaren Invarianten
+  der absoluten Klassengruppe im quadratischen Zahlkörper*, J. reine angew. Math. 171 (1934): the
+  `4`-rank of the class group.

@@ -290,7 +290,7 @@ def check_F3_counts(p, q):
 
 
 def check_F4_counts(p, q):
-    """c(2pq) = 2Z - 2Y8 + 4Y32 + 8P32 - 4P8 with Z = 2, Y8 = Y32 = 0; P8 even (computed, not in Lean)."""
+    """c(2pq) = 2Z - 2Y8 + 4Y32 + 8P32 - 4P8 with Z = 2, Y8 = Y32 = 0; P8 even (ParityFive.lean)."""
     m = p * q
     for c in (8, 32):
         assert count_identity_y0(m, 4, c)
@@ -299,8 +299,74 @@ def check_F4_counts(p, q):
     c = tunnell_c(2 * m)
     assert c == 4 + 8 * pos_reps3(m, 4, 32) - 4 * P8
     assert (c - 4 - 4 * P8) % 8 == 0  # tunnellCoeff_two_mul_mod_eight_of_primes_five_mod_eight
-    assert P8 % 2 == 0  # the open parity
+    assert P8 % 2 == 0  # even_ncard_eight_of_primes_five_mod_eight
     return P8
+
+
+def factor_residues(m):
+    """The residues mod 8 of the prime factors of a squarefree odd m, sorted; None if m is not squarefree."""
+    res, d = [], 3
+    while d * d <= m:
+        if m % d == 0:
+            m //= d
+            if m % d == 0:
+                return None
+            res.append(d % 8)
+        d += 2
+    if m > 1:
+        res.append(m % 8)
+    return tuple(sorted(res))
+
+
+def check_P8_parity_law(bound):
+    """For squarefree m = 1 (mod 8), m < bound: P8(m) = #{x, y > 0 : x^2 + 64 y^2 = m} + [m = pq with
+    p = q = 3 or p = q = 5 (mod 8)] (mod 2). Observed, not proved (docs/CONGRUENT-DESCENT.md section 7)."""
+    n = 0
+    for m in range(9, bound, 8):
+        pat = factor_residues(m)
+        if pat is None:
+            continue
+        eps = 1 if pat in ((3, 3), (5, 5)) else 0
+        assert (pos_reps3(m, 4, 8) - pos_reps2(m, 64) - eps) % 2 == 0, m
+        n += 1
+    return n
+
+
+def check_three_squares_reduction(bound):
+    """ParityFive.lean: r3(2m) = 6 #{x^2 + 4y^2 + 8z^2 = m} for m = 1 (mod 8), m < bound."""
+    n = 0
+    for m in range(1, bound, 8):
+        assert count3(2 * m, 1, 1) == 6 * count3(m, 4, 8), m
+        n += 1
+    return n
+
+
+def check_F4_class_numbers(pairs):
+    """ClassNumberParity.lean and ParityFive.lean: for F4 pairs, h(-8pq) = 4 (mod 8), r3(2pq) = 12 h(-8pq) and
+    #{x^2 + 4y^2 + 8z^2 = pq} = 2 h(-8pq) = 8 + 8 P8."""
+    for p, q in pairs:
+        m = p * q
+        h = int(PARI.qfbclassno(-8 * m))
+        assert h % 8 == 4, (p, q, h)
+        assert count3(2 * m, 1, 1) == 12 * h, (p, q)
+        assert count3(m, 4, 8) == 2 * h == 8 + 8 * pos_reps3(m, 4, 8), (p, q)
+    return len(pairs)
+
+
+def check_root_numbers(bound):
+    """RootNumber.lean: the sign of the functional equation of E_n is +1 exactly for n = 1, 2, 3 (mod 8), and the
+    level of the form used there (32 n^2 for odd n, 16 n^2 for even n) is PARI's conductor."""
+    n_checked = 0
+    for n in range(1, bound):
+        if any(n % (d * d) == 0 for d in range(2, isqrt(n) + 1)):
+            continue
+        E = PARI.ellinit([0, 0, 0, -n * n, 0])
+        sign = 1 if n % 8 in (1, 2, 3) else -1
+        assert int(PARI.ellrootno(E)) == sign, n
+        level = (32 if n % 2 == 1 else 16) * n * n
+        assert int(PARI.ellglobalred(E)[0]) == level, n
+        n_checked += 1
+    return n_checked
 
 
 def main():
@@ -339,6 +405,13 @@ def main():
     P8s = [check_F4_counts(p, q) for p, q in F4w]
     print(f"F3 counts (Y32 = 1, P8 even by the involution) on {len(F3w)} pairs;"
           f" F4 counts (Z = 2, Y = 0, P8 even) on {len(F4w)} pairs, P8 up to {max(P8s)}")
+    # F4: #{x, y > 0 : x^2 + 64 y^2 = pq} = 1 (exactly one of the two representations pq = x^2 + 16 w^2 has w even)
+    for p, q in F4w:
+        assert pos_reps2(p * q, 64) == 1, (p, q)
+    nred = check_three_squares_reduction(4000)
+    print(f"r3(2m) = 6 #{{x^2 + 4y^2 + 8z^2 = m}} for all {nred} m = 1 (mod 8) below 4000")
+    nlaw = check_P8_parity_law(12000)
+    print(f"P8 parity law on {nlaw} squarefree m = 1 (mod 8) below 12000; x^2 + 64y^2 = pq once on {len(F4w)} F4 pairs")
     # both values of (p/q) occur in the F4 sample
     assert {is_sq_mod(q, p) for p, q in F4} == {True, False}
 
@@ -350,6 +423,10 @@ def main():
             r = PARI.ellrank(E)
             assert int(r[1]) == 0, (n, r)  # PARI's 2-descent upper bound on the rank
         print(f"PARI: root number +1 and ellrank upper bound 0 for {len(ns)} values of n")
+        nrn = check_root_numbers(400)
+        print(f"PARI: root number (+1 iff n = 1, 2, 3 mod 8) and conductor (32n^2, 16n^2) for {nrn} squarefree n < 400")
+        nh = check_F4_class_numbers(F4w)
+        print(f"PARI: h(-8pq) = 4 (mod 8), r3(2pq) = 12h, #{{x^2 + 4y^2 + 8z^2 = pq}} = 2h = 8 + 8 P8 on {nh} F4 pairs")
 
     print(f"families: F1 {len(F1)} primes, F2 {len(F2)} primes, F3 {len(F3)} pairs, F4 {len(F4)} pairs;"
           f" {count} obstructed classes checked")
