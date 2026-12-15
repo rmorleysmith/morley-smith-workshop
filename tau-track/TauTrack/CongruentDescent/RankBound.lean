@@ -21,7 +21,8 @@ For `E = E_{a,b} : y² = x(x² + ax + b)` and `φ = twoIsogeny a b : E → E' = 
 isogenies killing `(0, 0)` — the second when `b` is not a square (`pointMap_dual_twoIsogeny_T0`) —
 so `natCard_range_kummerMap_dual_le` bounds both factors by sets of locally soluble quartics:
 
-* **`two_pow_finrank_mul_natCard_le`**: `2^{rank E(ℚ)} · #E(ℚ)[2] ≤ #S₁ · #S₂`, where `S₁` contains
+* **`two_pow_finrank_mul_natCard_le`**: `E(ℚ)[2]` is finite and
+  `2^{rank E(ℚ)} · #E(ℚ)[2] ≤ #S₁ · #S₂`, where `S₁` contains
   the squarefree `d ∣ b` with `N² = dM⁴ + aM²e² + (b/d)e⁴` everywhere locally soluble and `S₂` the
   squarefree `d ∣ a² - 4b` with `N² = dM⁴ - 2aM²e² + ((a² - 4b)/d)e⁴` everywhere locally soluble.
 
@@ -111,7 +112,7 @@ theorem pointMap_dual_twoIsogeny_T0 (a b : ℤ) (hb : b ≠ 0) (hd : a ^ 2 - 4 *
 /-! ### The rank bound for `E_{a,b}` -/
 
 /-- **The rank bound of descent via 2-isogeny**: for `E = E_{a,b}` with `b` not a square,
-`2^{rank E(ℚ)} · #E(ℚ)[2] ≤ #S₁ · #S₂` whenever `S₁` contains every squarefree `d ∣ b` whose
+`E(ℚ)[2]` is finite and `2^{rank E(ℚ)} · #E(ℚ)[2] ≤ #S₁ · #S₂` whenever `S₁` contains every squarefree `d ∣ b` whose
 quartic `N² = dM⁴ + aM²e² + (b/d)e⁴` is soluble in every completion of `ℚ`, and `S₂` every
 squarefree `d ∣ a² - 4b` whose quartic `N² = dM⁴ - 2aM²e² + ((a² - 4b)/d)e⁴` is. -/
 theorem two_pow_finrank_mul_natCard_le (a b : ℤ) (hb : b ≠ 0) (hd : a ^ 2 - 4 * b ≠ 0)
@@ -126,9 +127,10 @@ theorem two_pow_finrank_mul_natCard_le (a b : ℤ) (hb : b ≠ 0) (hd : a ^ 2 - 
           N ^ 2 = (d : v.Completion) * M ^ 4 + ((-2 * a : ℤ) : v.Completion) * M ^ 2 * e ^ 2 +
             (((a ^ 2 - 4 * b : ℤ) : v.Completion) / (d : v.Completion)) * e ^ 4) →
       d ∈ S₂) :
-    2 ^ finrank ℤ (twoTorsionCurveQ a b).toAffine.Point *
-        Nat.card (nsmulAddMonoidHom (α := (twoTorsionCurveQ a b).toAffine.Point) 2).ker ≤
-      S₁.card * S₂.card := by
+    0 < Nat.card (nsmulAddMonoidHom (α := (twoTorsionCurveQ a b).toAffine.Point) 2).ker ∧
+      2 ^ finrank ℤ (twoTorsionCurveQ a b).toAffine.Point *
+          Nat.card (nsmulAddMonoidHom (α := (twoTorsionCurveQ a b).toAffine.Point) 2).ker ≤
+        S₁.card * S₂.card := by
   have := isElliptic_twoTorsionCurveQ hb hd
   have := isElliptic_twoIsogenyTarget hb hd
   set φ := twoIsogeny a b hb hd
@@ -159,6 +161,7 @@ theorem two_pow_finrank_mul_natCard_le (a b : ℤ) (hb : b ≠ 0) (hd : a ^ 2 - 
   rw [AddSubgroup.index_range_nsmul_of_fg, hi₁, hi₂] at hdvd
   have hprod_pos : 0 < Nat.card φ.dual.kummerMap.range * Nat.card φ.dual.dual.kummerMap.range :=
     Nat.mul_pos h₁pos h₂pos
+  refine ⟨Nat.pos_of_mul_pos_left (Nat.pos_of_dvd_of_pos hdvd hprod_pos), ?_⟩
   calc 2 ^ finrank ℤ (twoTorsionCurveQ a b).toAffine.Point *
         Nat.card (nsmulAddMonoidHom (α := (twoTorsionCurveQ a b).toAffine.Point) 2).ker
       ≤ Nat.card φ.dual.kummerMap.range * Nat.card φ.dual.dual.kummerMap.range :=
