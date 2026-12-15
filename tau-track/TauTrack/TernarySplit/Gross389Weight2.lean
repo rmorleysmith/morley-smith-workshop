@@ -71,6 +71,20 @@ theorem theta1_ne_zero : theta1 ≠ 0 := by
 theorem eq_zero_of_mul_theta1_eq_zero {P : ℤ⟦X⟧} (h : P * theta1 = 0) : P = 0 :=
   (mul_eq_zero.mp h).resolve_right theta1_ne_zero
 
+/-- **Isometric ternary forms have the same counts**: if `U`, `V` are mutually inverse maps of
+`ℤ³` (in practice `y ↦ Uy` with `U ∈ GL₃(ℤ)`) and `S′(y) = S(Uy)`, then `R_{S′} = R_S`. -/
+theorem R_eq_of_iso (S' S : Matrix (Fin 3) (Fin 3) ℤ) (U V : ℤ × ℤ × ℤ → ℤ × ℤ × ℤ)
+    (hUV : ∀ y, U (V y) = y) (hVU : ∀ y, V (U y) = y)
+    (h : ∀ y : ℤ × ℤ × ℤ, tf S' y.1 y.2.1 y.2.2 = tf S (U y).1 (U y).2.1 (U y).2.2) (n : ℕ) :
+    R S' n = R S n := by
+  refine Set.ncard_congr (fun y _ ↦ U y) (fun y hy ↦ ?_) (fun y y' _ _ hyy ↦ ?_) (fun z hz ↦ ?_)
+  · simp only [ternSet, Set.mem_ofPred_eq] at hy ⊢
+    rw [← h, hy]
+  · rw [← hVU y, hyy, hVU]
+  · refine ⟨V z, ?_, hUV z⟩
+    simp only [ternSet, Set.mem_ofPred_eq] at hz ⊢
+    rw [h, hUV, hz]
+
 /-! ## Counting over boxes -/
 
 /-- The number of `d` with `|d| ≤ b` and `d² = j`. -/
@@ -366,6 +380,35 @@ theorem R_eq_of_ternPow [NeZero N] (c : EvenQuatGram N) (S : Matrix (Fin 3) (Fin
   have hfun : tf S = f := funext fun a ↦ funext fun b ↦ funext fun e ↦ hf a b e
   rw [R_eq_ternCount c S hqf hA h0 h1 h2 hn,
     ternCount_eq_of_ternPow hB S b0 b1 b2 sh hlen hsh hbox (hfun ▸ h) hn]
+
+/-- The number of points of the box `|yᵢ| ≤ bᵢ`. -/
+def boxCard (b : ℕ × ℕ × ℕ) : ℕ := (2 * b.1 + 1) * ((2 * b.2.1 + 1) * (2 * b.2.2 + 1))
+
+theorem sum_ternCount_lt {B : ℕ} {ι : Type*} [Fintype ι] (S : ι → Matrix (Fin 3) (Fin 3) ℤ)
+    (b : ι → ℕ × ℕ × ℕ) (hb : ∑ t, boxCard (b t) < B) (k : ℕ) :
+    ∑ t, ternCount (S t) (b t).1 (b t).2.1 (b t).2.2 k < B :=
+  (Finset.sum_le_sum fun t _ ↦ ternCount_le (S t) _ _ _ k).trans_lt hb
+
+/-- **Two families of ternary counts agree up to `q^M` when their packed histograms have equal
+sums**: if `ternPow B M (tf Sₜ) bₜ = pack B shₜ` for each form and
+`Σₜ pack B shₜ = Σₛ pack B sh′ₛ` (one comparison of two integers), then
+`Σₜ ternCountₜ(m) = Σₛ ternCount′ₛ(m)` for every `m ≤ M`, provided `B` exceeds the total number
+of box points on each side. -/
+theorem sum_ternCount_eq_of_pack {B M : ℕ} (hB : 1 < B) {ι κ : Type*} [Fintype ι] [Fintype κ]
+    (S : ι → Matrix (Fin 3) (Fin 3) ℤ) (b : ι → ℕ × ℕ × ℕ) (sh : ι → List ℕ)
+    (S' : κ → Matrix (Fin 3) (Fin 3) ℤ) (b' : κ → ℕ × ℕ × ℕ) (sh' : κ → List ℕ)
+    (h : ∀ t, ternPow B M (tf (S t)) (b t).1 (b t).2.1 (b t).2.2 = pack B (sh t))
+    (h' : ∀ t, ternPow B M (tf (S' t)) (b' t).1 (b' t).2.1 (b' t).2.2 = pack B (sh' t))
+    (hbox : ∑ t, boxCard (b t) < B) (hbox' : ∑ t, boxCard (b' t) < B)
+    (hpack : ∑ t, pack B (sh t) = ∑ t, pack B (sh' t)) {m : ℕ} (hm : m ≤ M) :
+    ∑ t, ternCount (S t) (b t).1 (b t).2.1 (b t).2.2 m =
+      ∑ t, ternCount (S' t) (b' t).1 (b' t).2.1 (b' t).2.2 m := by
+  refine digits_eq_of_sum_eq (x := fun k ↦ ∑ t, ternCount (S t) (b t).1 (b t).2.1 (b t).2.2 k)
+    (y := fun k ↦ ∑ t, ternCount (S' t) (b' t).1 (b' t).2.1 (b' t).2.2 k) hB
+    (fun k _ ↦ sum_ternCount_lt S b hbox k) (fun k _ ↦ sum_ternCount_lt S' b' hbox' k) ?_ hm
+  simp only [Finset.sum_mul]
+  rw [Finset.sum_comm, Finset.sum_comm (s := Finset.range (M + 1))]
+  simp only [← ternPow_eq_sum, h, h', hpack]
 
 /-! ## Sturm's bound for ternary relations -/
 
