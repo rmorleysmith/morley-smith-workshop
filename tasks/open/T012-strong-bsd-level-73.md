@@ -13,7 +13,8 @@ point. It did so with two charts that the Fricke involution separates (STRUCTURE
 `N = 73, 89, 113`. This task proves `FormalConjectures.StrongBSD` for `73a1 = [1, −1, 0, 4, −3]` with no hypotheses, and
 then for `73a2` by transfer along the 2-isogeny (1.293). Along the way it generalises T011's Bézout constructor from
 one rational pole to a polynomial `D(t)` in an eta unit. That makes the step from one level to the next a matter of
-data. Level 73 comes first because the eta unit is `t = (η(τ)/η(73τ))²`, the same exponent as at 37 (`N ≡ 1 (mod 12)`).
+data. Level 73 comes first because the eta unit is `t = (η(τ)/η(73τ))²`, the same exponent as at 37 (`(N − 1)/12` is an
+integer at both).
 
 ## The geometry
 
@@ -24,6 +25,11 @@ data. Level 73 comes first because the eta unit is `t = (η(τ)/η(73τ))²`, th
   transform have no common zero on `ℍ`.
 - The same holds at 89b1 and 113a1 (`T₀` of order 2). It fails at 67a1 and 109a1, where `T₀ = O` and `w_N` preserves
   `φ⁻¹(O)`. Those two are out of scope.
+- `T₀ = φ(0) − φ(∞)` is the image in `E` of the cuspidal class `(0) − (∞)` of `J₀(N)`. Its order `n = num((N − 1)/12)`
+  is Ogg's theorem (recalled; still open in Lean). So `T₀ ≠ O` means that `E` carries part of the cuspidal group. Then
+  `E(ℚ)` has a point of order `ℓ` for some prime `ℓ | n`, and `a_p ≡ 1 + p (mod ℓ)` for every prime `p ≠ N`. That
+  direction is elementary. The converse for the optimal curve is Mazur's theory of the Eisenstein ideal (recalled). It
+  is used here only as a predictor, not as a hypothesis.
 
 ## The data (PARI, 15 Dec 2026)
 
@@ -50,7 +56,11 @@ data. Level 73 comes first because the eta unit is `t = (η(τ)/η(73τ))²`, th
      - Hypotheses: `t ∈ IsGamma0Fn N ℚ` with `t(τ)·t(w_N τ) = c₀ ≠ 0`; `D ∈ ℚ[X]` with `d = D(t)`; `D* = X^{deg D}·D(c₀/X)`; `IsCoprime D D*` in `ℚ[X]`.
      - Conclusion: a `FrickeBezout` certificate, with `u = U(t)`, `v = V(t)·t^{deg D}` and `m = 1`, from `U·D + V·D* = 1`.
      - T011's `ofEtaUnit` is the case `deg D = 1`.
-   - A general eta lemma: for a prime `N ≡ 1 (mod 12)`, `t_N = (η(τ)/η(Nτ))² ∈ IsGamma0Fn N ℚ` and `t_N·(t_N ∘ w_N) = N`. Generalise `Instance37b.t37_fricke` and `isGamma0Fn_t37`. This covers 37, 73, 109, 157, ….
+   - A uniform eta lemma for every prime `N`. Write `(N − 1)/12 = (1 − N)ζ(−1) = n/d` in lowest terms. Then
+     `t_N = (η(τ)/η(Nτ))^{2d}` lies in `IsGamma0Fn N ℚ`, has divisor `n((0) − (∞))` (degree `n` on `X₀(N)`), and satisfies
+     `t_N·(t_N ∘ w_N) = N^d`. Generalise `Instance37b.t37_fricke` and `isGamma0Fn_t37`.
+     - Examples of `(n, d)`: 37 → (3, 1), 73 → (6, 1), 109 → (9, 1), 89 → (22, 3), 113 → (28, 3), 67 → (11, 2).
+     - The exponent `2d` is the least one allowed by Newman's conditions: `2d(N − 1) ≡ 0 (mod 24)`, and `N^{2d}` is a square.
 2. **Modularity at 73, `Level73/`.**
    - `modularity_E73Q`: `aₙ(73a1) = aₙ(f₇₃)` for every `n`, where `f₇₃` is a `Newform 73 2`.
    - `f₇₃` comes from `PrimeLevelNewform.TableEigen`, as a combination of quaternary theta series. `X₀(73)` has genus 5, so `S₂(Γ₀(73))` has dimension 5.
@@ -81,6 +91,11 @@ Names and signatures are suggestions; the content is the spec.
    - **Tau Ceti and Mathlib.**
      - Check upstream Tau Ceti (current main against our pin) for anything that replaces a per-level certificate: eta quotients on `Γ₀(N)` (Newman's criterion), Brandt matrices or quaternion theta series, Sturm bounds, and the Poitou–Tate equality for isogeny Selmer groups (S5 of `docs/SCALING-UP.md`).
      - Report each item with file and commit date. This is a report only: do not bump the pin in this task.
+   - **Reach.** For each prime `N < 200` with a rational newform of analytic rank 0:
+     - list `n = num((N − 1)/12)` and the primes `ℓ | n` with `a_p ≡ 1 + p (mod ℓ)` for all primes `p ≠ N` up to a bound;
+     - compute `T₀` (or its order, from `L(f, 1)` and the lattice);
+     - mark the curves the two-chart route reaches (`T₀ ≠ O`).
+     - Expected: 37b, 73a, 89b, 113a reached, with `ℓ = 3, 2, 2, 2`; 67a, 109a not reached (at 67, `ℓ = 11` belongs to another newform). The reviewer checked these six on 15 Dec 2026.
    - **Numerics.**
      - Find the newform `f₇₃` and its theta-series expression, and the Eichler integral.
      - Find the poles `P, P'` (as `τ ∈ ℍ`, and as values `t(P), t(P')`) and the quadratic `D`.
@@ -88,7 +103,7 @@ Names and signatures are suggestions; the content is the spec.
      - Choose `A` and `C` (weights and Sturm bounds), aiming at weights as low as the 16/22/24 of `Cert37b.lean`.
      - Find the CM point `τ_K` for `K = ℚ(√−2)`, the exact `y_K` and its image in the twist.
      - For `Ш[2]`, record the descent data.
-1. The general constructor `ofEtaUnitPoly` and the eta lemma for `N ≡ 1 (mod 12)`. Reprove T011's `frickeBezout37b` through them as a check, in a new file.
+1. The general constructor `ofEtaUnitPoly` and the uniform eta lemma. Reprove T011's `frickeBezout37b` through them as a check, in a new file.
 2. Modularity at 73 (target 2).
 3. The bridge and the central value (target 3).
 4. The Heegner system and saturation (target 4).
@@ -98,8 +113,10 @@ Names and signatures are suggestions; the content is the spec.
 Stretch:
 - **89b1 = `[1, 1, 0, 4, 5]`.** `Δ = −89²`; modular degree 5; split `K`: −8, −11, −67.
 - **113a1 = `[1, 1, 1, 3, −4]`.** `Δ = −113²`; modular degree 6; split `K`: −7, −8, −11, −163.
-- At both levels `N ≡ 5 (mod 12)`. The eta unit is then `(η(τ)/η(Nτ))⁶`, of degree 22 and 28 respectively, with `t·(t ∘ w_N) = N³`, so the eta lemma needs exponent 6.
+- The uniform eta lemma covers both levels: `(N − 1)/12 = 22/3` and `28/3`, so the exponent is 6, the degrees are 22 and 28, and `t·(t ∘ w_N) = N³`.
 - **A packaging theorem.** `strongBSD_of_prime_level_denom` takes the certified data of a curve at prime level, `T₀ ≠ O`, and concludes strong BSD.
+  - Take `T₀ ≠ O` as the hypothesis. It is finite data from the Fricke relation: `T₀ = exp_W(L(f, 1))`, so `T₀ ≠ O` iff `L(f, 1)` is not in the period lattice (1.290).
+  - Do not use the Eisenstein congruence as the hypothesis: it implies `T₀ ≠ O` only through Mazur's theory.
 
 ## What exists
 
