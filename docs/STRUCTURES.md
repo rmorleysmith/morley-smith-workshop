@@ -9563,6 +9563,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Checked in Python only.** That the 33 matrices are the Gross lattices of the right orders at 389, that the pair
   lattices are `I_i⁻¹I_j`, that the swap is conjugation, that `φ` spans the kernel of `B(2) + 2` (389a1), and the
   weights `w_i`. Brandt matrices are not in Lean.
+  - **Update, 15 Dec 2026:** all of these are now proved in Lean (1.309).
 - **Reviewer's checks (PARI, independent of the agent's code).**
   - The 33 determinants are `4·389²`.
   - `Σ (φ_i/w_i)·R_{S_i}(n) = 0` for `n ≤ 2000`.
@@ -9655,3 +9656,80 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The Brandt matrices themselves are being formalised at 389 (branch `deep/brandt389`). If they land,
     `tr B(m) = Σ_t H_p(4m − t²)` at 389 is the weight-2 analogue of `ramanujanTau_term_by_term`, at a level where
     one eigenvalue is 389a1's.
+
+### 1.309 The quaternion side of 389a1 in Lean: 33 maximal orders, Brandt matrices and Eichler's theta identity (15 Dec 2026)
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; no hypotheses). An agent did the work, and it was
+  reviewed. There are 112 new modules in `TernarySplit/` (`Quat389*`, `Level389All*`, `Brandt389*`), and the
+  generator is `scripts/numerics/ternary_split/gen_quat389.py`; 105 of the modules are generated and regenerate byte
+  for byte. A clean rebuild of the 112 modules under a 12 GB cap exits 0 in 9 minutes, with no warnings and a peak of 6.7 GB; no module exceeds 6.7 GB on its own. This closes the items of 1.306 that were checked in Python only.
+- **Statement.** The algebra is `B389 = ℍ[ℚ, −2, 0, −389]`, ramified at 389 and `∞` (`389 = 8·48 + 5`).
+  - **Orders and ideals** (`Quat389Orders`).
+    - `order389 i : Subring B389` for `i < 33`.
+    - `O_0` is Pizer's order (`order389_zero_eq_pizer`).
+    - The ideals `I_i` have left order `O_0` and right order `O_i`.
+    - Gross's lattice of `O_i` is `S389_i`, and its norm form is `qnrd`.
+    - `det S389_i = 4·389²`.
+  - **All 561 pair lattices** (`Level389AllSpec`).
+    - `latAll389 i j` is `I_i⁻¹I_j` with the form `2 nrd/n`. Its left order is `O_i` and its right order is `O_j`.
+    - Its gluing `glueAll389 i j` is the `QuatGlue` of that lattice.
+    - The 22 × 22 and row-0 tables of 1.306 are restrictions of these tables.
+  - **Units and mass** (`Brandt389`).
+    - `#O_i^× = 2w_i`.
+    - `Σ_i 1/w_i = (389 − 1)/12`. This is the value of Eichler's mass formula, computed, not the formula.
+  - **Brandt matrices.** `B(m)_ij = r_ij(2m)/(2w_j)`, the corpus convention, and `B(1) = 1`.
+    - **`eichler389`**: for every class `i`, `Σ_j (φ_j/2w_j)·θ_{I_i⁻¹I_j} = φ_i·f` on `ℍ`, where `f = newform389` is
+      the corpus's TauCeti newform of 389a1. The proof is a 55-term cusp form on `Γ₀(389)` and Sturm's bound.
+    - **`brandt389_mulVec`**: `B(m)φ = a_m(f)·φ` for every `m`. In particular `B(2)φ = −2φ`, `B(3)φ = −2φ`,
+      `B(5)φ = −3φ` and `B(7)φ = −5φ`.
+    - **`brandt389_two_eigen`**: `B(2)v = −2v` if and only if `v ∈ ℚφ`. So 389a1 is the only form whose eigenvalue
+      under `B(2)` is `a₂ = −2`.
+  - **All 33 × 33 classes** (`Level389All`).
+    - `bocherer389All_row`: for every row `i`, including those with `φ_i = 0`, and every `D < 0`,
+      `Σ_j (φ_j/w_j)·S_ij(D) = 0`.
+    - `bocherer389All`: the full `33 × 33` sum weighted by `(φ_i/w_i)(φ_j/w_j)` vanishes.
+  - **Any prime level** (`Brandt389PrimeLevel`).
+    - Sturm's bound on `Γ₀(N)`, for `N` prime.
+    - `thetaRelationN`: a relation among theta series of level `N` with weights summing to 0, true below the bound,
+      holds for every coefficient.
+  - **Any algebra `ℍ[ℚ, c₁, 0, c₃]`** (`Quat389Basic`, `Quat389Lemmas`). These are generic despite the file names:
+    `QuatGlue.ofZ` (gluings from integer certificates), the conjugate gluing, the left and right orders of
+    `s·Ī·J`, and `#Oˣ` as a representation number.
+- **What it shows.**
+  - The vanishing of 1.306 is now the quaternion statement: Eichler's identity puts 389a1's newform on the 33 classes.
+  - Gross's ternary relation then follows from `L(389a1, 1) = 0` by the route of 1.306, and the genus-2 sums vanish
+    on all `33 × 33` classes.
+  - What remains specific to 389 is data: the orders, the bases, and the theta tables to `q⁶⁵`.
+- **Reviewer's checks (PARI, independent of the agent's code).** From the 561 bases `PM389_i_j` read out of the Lean
+  files:
+  - every normalised Gram matrix is even, of determinant `389²`;
+  - `r_ii(2) = 2w_i`, the mass is `97/3`, and `B(1) = 1`;
+  - row sums are `σ(m)` for `389 ∤ m`;
+  - `B(m)φ = a_m(389a1)·φ` for every `m ≤ 200`, beyond the proved range of the theta tables, with `a_m` from
+    `ellan`;
+  - `ker(B(2) + 2) = ℚφ`;
+  - `charpoly B(2) = (x − 3)·charpoly(T₂ | S₂(389))`;
+  - `B(2)`, `B(3)` and `B(5)` commute, and `B(4) = B(2)² − 2`.
+
+  The generator's 105 files regenerate byte for byte, after a fix to a duplicated header template (`f073c51`).
+- **Classical links (recalled).** Brandt (1943) and Eichler (1955) for Brandt matrices and the theta identity;
+  Pizer (1980); Gross (1987) for the eigenvector and the mass; Sturm (1987); Böcherer and Schulze-Pillot. The
+  traces of these matrices are those of 1.308.
+- **Open.**
+  - **Completeness of the 33 classes.** Three pieces are missing:
+    - Eichler's mass formula, which is not in Mathlib, TauCeti or the corpus;
+    - the maximality of `O_0`;
+    - the pairwise inequivalence of the classes, which is proved only in Brandt's form `B(1) = 1`.
+  - **Uniformity in `p`.** The generic modules already work at any prime. What remains tied to 389 is the generator's
+    names and the newform object.
+  - **A full `BrandtSystem (Fin 33) ℕ` at 389** (in progress, 15 Dec 2026). The agent recorded this as needing
+    Eisenstein and Hecke-algebra input. Review found each field reachable with tools already in hand:
+    - **Row sums:** each row's theta series equals the Eisenstein series of `Γ₀(389)` (TauCeti's `E₂(z) − pE₂(pz)` at
+      prime level), by Sturm, as `eis37_eq` does at 37.
+    - **Detailed balance:** `I_i⁻¹I_j` and `I_j⁻¹I_i` are conjugate.
+    - **Integer entries:** a unit of order 3 in `O₃₂` acts without fixed points.
+    - **Commutation for all `m`, `n`:** `[B(2), B(m)] = 0` for every `m` by Sturm, and `B(2)` has a cyclic vector, so
+      its commutant is commutative.
+
+    Checked in PARI: the characteristic polynomial of `B(2)` is squarefree, with factors of degrees 1, 1, 2, 3, 6
+    and 20; `e₃` is cyclic; 6 divides `r_{i,32}(2m)`; and `[B(2), B(m)] = 0` for `m ≤ 200`.
