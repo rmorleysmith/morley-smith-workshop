@@ -1,6 +1,6 @@
 # Scaling up: the base, the cost of the next curve, and the general theorems that remove it
 
-Inventory of 15 Dec 2026, after round 3 (STRUCTURES 1.286–1.288) and with round 4 (task T010) written. It continues
+Inventory of 15 Dec 2026, after round 3 (STRUCTURES 1.286–1.288), updated after round 4 (task T010, 1.293). It continues
 `docs/DEEP-RUN-PLAN-PART-2.md` §9, which recorded the state of 14 Dec. Names were checked against
 `deep/2026-12-14-part2` at `449b05d`. Each absence below is from a `grep -rn` over `tau-track/TauTrack`, the Tau Ceti
 tree and Mathlib at the pins of that date, with the pattern given.
@@ -27,7 +27,7 @@ tree and Mathlib at the pins of that date, with the pattern given.
 | Manin's relation at level `N` | `manin_relation`, `manin_mem_periodLattice` | `Manin/LevelN.lean` | none |
 | BSD quotient in rank 0 | `birchSwinnertonDyer_iff_of_rank_zero` | 1.286 | none |
 | Vocabulary of formal-conjectures | `strongBSD_iff_birchSwinnertonDyer_and_finite_sha`, `tateShafarevichEquivSha` | 1.278 | none |
-| Along isogenies | `strongBSD_iff_of_isogeny`, `sha_eq_bot_of_card_selmerGroup_eq_index`; TauCeti's master identity and Cassels' product formula | 1.280, TauCeti | `bsdQuotient` equality is an input |
+| Along isogenies | `strongBSD_iff_of_isogeny`, `sha_eq_bot_of_card_selmerGroup_eq_index`; TauCeti's master identity and Cassels' product formula; `birchSwinnertonDyer_iff_of_isogeny_of_rank_zero`, `mem_selmerGroup_twoIsogeny_iff`, `selmerGroup_dual_eq_bot_and_card_selmerGroup_le_of_odd_prime_isogeny` | 1.280, 1.293, TauCeti | rank 0; the `bsdQuotient` equality reduces to one finite identity of periods, Tamagawa numbers and torsion (1.293) |
 | Assembly | `strongBSD_of_prime_level_heegner_tamagawa` | 1.289 (after 1.288) | `|Δ| = N^m`, split reduction at `N` |
 
 ## 2. What the next curve costs
