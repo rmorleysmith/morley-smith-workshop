@@ -11102,6 +11102,39 @@ Done in Lean: 1–9 (1.263, 1.268).
 
 Done in Lean: 1–6. Open: Φ at every cusp, cuspidality of the lifts.
 
+### Heegner systems at every prime level (1.273–1.279, 1.282, 1.287)
+
+Kolyvagin's argument takes a `RingClassHeegnerPoints` system: points `y_f` over the ring class fields `K[f]`, one for
+each squarefree product `f` of Kolyvagin primes, satisfying five conditions. (S1): `y_f` is defined over `K[f]`.
+(S2): for a Kolyvagin prime `q`, the trace of `y_{fq}` from `K[fq]` to `K[f]` is `a_q·y_f`. (S3): modulo a prime above `q`,
+`y_{fq} ≡ Frob(y_f)`. (S4): complex conjugation sends `y_f` to `ε` times a Galois conjugate of `y_f`, up to a rational torsion point. (S5): the base point
+`y_K` exists. The corpus builds the system once for every prime `N` and every imaginary quadratic `K`.
+
+1. *The bridge.* A `ModularBridge N W` holds the coordinates `x, y` of the parametrisation `X₀(N) → E` as functions
+   in the class `IsGamma0Fn N ℚ`: holomorphic on `ℍ`, `Γ₀(N)`-invariant, with rational `q`-expansions at both cusps.
+   Each such function is a rational expression in `j(τ)` and `j(Nτ)` (`exists_rational_expression`). So the value at
+   a CM point is algebraic, and Shimura reciprocity (`RatExpr.artin_value`) gives the Galois action on it. This is
+   (S1).
+2. *The Hecke orbit.* The roots of `Φ_q(j(c), Y)` are the `q + 1` lattices `q`-isogenous to `c`. They are counted
+   against the `q − χ_K(q)` classes of `Pic(O_{fq})` above `c` and the neighbours of `c`. That count makes the Hecke
+   orbit of a Heegner point equal to its Galois orbit (`sum_hecke_eq_sum_fibre`). Then the Eichler–Shimura relation
+   `T_q = a_q` on the parametrisation gives the trace (S2) (`trace_systemPoint`).
+3. *Conjugation.* `F(−τ̄) = conj F(τ)` for every function of the class, and `−τ̄` of a Heegner point for `𝔫` is a
+   Heegner point for `𝔫'`. With the Fricke relation `P ∘ w_N = ε·P + T₀` this gives (S4) (`conj_systemPoint`).
+   Non-degeneracy `[𝔫] ≠ [𝔫']` in `Pic(O_f)` is automatic once `f²|D| > 4N²` (`cls_ne_cls'_of_lt`).
+4. *The Frobenius congruence.* The coordinates have bounded denominators, so they lie in the class over `ℤ[1/M]`.
+   Kronecker's congruence `Φ_ℓ(X, Y) ≡ (X^ℓ − Y)(X − Y^ℓ) (mod ℓ)`, carried to `q`-expansions, gives `F̄₁ = F̄₀^ℓ`
+   for every such `F`, hence (S3) (`frob_cong_systemPoint`). No reduction of elliptic curves enters.
+5. *The base point.* Over a field of class number one in which `N` splits, `y_K` is data. It is computed exactly by
+   certified modular identities: Sturm's bound, Kronecker substitution, `E₄`, `E₆` at a CM point, and Bézout
+   elimination. Then `y_K ∉ pE(K)` reduces to the minus part on the quadratic twist, a finite sieve over integral
+   points (`QuadTwist.lean`, `Saturation17/19.lean`).
+
+Output: `ringClassHeegnerPointsOfBridge` (1.279) and `ringClassHeegnerPointsOfBase` (1.287), from a bridge, a
+Fricke relation and the Eichler–Shimura relation. A curve enters by supplying these three, and at genus one they
+come from a Gram isometry of two quaternary forms (`GenusOneBridge.lean`). Beyond genus one the coordinates have
+poles in `ℍ` (37b1, 1.292); building the system there is task T011.
+
 ### Strong BSD at the genus-one prime levels, `N = 11, 17, 19` (1.286–1.288)
 
 Write `n = num((N − 1)/12)`: 5, 4, 3. For these `N` the curve is `X₀(N)` and `v_N(Δ) = c_N = #E(ℚ)_tors = n`.
