@@ -1,6 +1,6 @@
 # The twists of 17a1 and 19a1 by −8: rank one, Ш[p] and the analytic side of BSD
 
-Lean folder: `tau-track/TauTrack/TwistFamily/` (thirteen files; STRUCTURES 1.294 for the first
+Lean folder: `tau-track/TauTrack/TwistFamily/` (fifteen files; STRUCTURES 1.294 for the first
 seven). Script: `scripts/numerics/twist_family_check.py` (75 exact checks). Date: 15 December 2026.
 
 Let `K = ℚ(√−2)`, `χ₋₈` its quadratic character, and `E = 17a1` or `19a1`. Both primes `17` and
@@ -48,6 +48,10 @@ and `w(M17) = w(M19) = −1` (script, items 3–6).
 | **WeakBSD for `M19`** | `weakBSD_M19` | `Deriv19.lean` |
 | `L′(f₁₇ ⊗ χ₋₈, 1) ≠ 0`; simple zero at 1 | `deriv_L_twist17_ne_zero`, `analyticOrderAt_L_twist17` | `Deriv17.lean` |
 | **WeakBSD for `M17`** | `weakBSD_M17` | `Deriv17.lean` |
+| `M17(ℚ)_tors = {0, (−20, 0)}` | `Generator17.torsion_M17`, `mem_torsion_M17_iff` | `Generator17.lean` |
+| **`M17(ℚ) = ℤ·(−3, 85) ⊕ ℤ/2·(−20, 0)`** | `zmultiples_Pm17_sup_zmultiples_T2_eq_top`, `zmultiples_Pm17_inf_zmultiples_T2_eq_bot`, `exists_eq_zsmul_Pm17`, `zsmul_Pm17_add_injective` | `Generator17.lean` |
+| `#Sel₂(M17/ℚ) = 4` | `ShaTwo17.card_selmerGroup₂_modelM17_eq_four` | `ShaTwo17.lean` |
+| **`Ш(M17/ℚ)[2] = 0`**; `Ш(M17/ℚ)[p] = 0` for every prime `p` | `sha_torsionBy_two_M17`, `sha_torsionBy_prime_M17` | `ShaTwo17.lean` |
 
 All of these have `#print axioms` equal to `[propext, Classical.choice, Quot.sound]`.
 
@@ -160,18 +164,48 @@ and `L′(F, 1) = 2x Σ aₘ J(m x)` (`hasDerivAt_L_series`, through the corpus'
 The enclosures use Mathlib's `π` and `log 2` bounds and the Taylor bound with remainder for `e^{−x}`;
 all inequalities are checked by `norm_num` in `ℚ` and again in the script (item 8).
 
+**The generator of `M17(ℚ)`** (`Generator17.lean`). `x³ − 44x + 7120 = (x + 20)((x − 10)² + 256)`,
+so the rational 2-torsion is `{0, T2}`. If `2Q = T2`, the tangent at `Q = (x, y)` passes through
+`T2`: `y = ℓ(x + 20)`, `ℓ² = 2x − 20`, whence `(x + 20)(x − 14)(x + 54) = 0` and `ℓ² ∈ {8, −128}`,
+neither a rational square. With `#M17(ℚ)_tors ∣ 4` (reduction mod 3) this gives
+`M17(ℚ)_tors = {0, T2}`. A rank-one criterion (`sup_torsion_eq_top_of_forall_prime_nsmul_ne`:
+`g` generates modulo torsion if `qy ≠ g + t` for all primes `q`, points `y`, torsion `t`) then
+needs `Pm17` and `Pm17 + T2 = (48, −340)` not 2-divisible (both have order 4 in `M17(𝔽₃) ≅ ℤ/4`)
+and `Pm17` not `q`-divisible for `q ≥ 3` (the corpus's height bound `nsmul_ne_Pm17`).
+
+**`Ш(M17)[2]`** (`ShaTwo17.lean`). On the model `Y² = X(X² − 60X + 1156)` (`x = X − 20`), the
+2-Selmer group lies in `ℚˣ/ℚˣ² × K₁ˣ/K₁ˣ²`, `K₁ = ℚ(i)`, `i = (T − 30)/16`, and the norm condition
+makes the `K₁`-component determine the class. The template is the corpus's 2-Selmer computation for
+`17a1` (`GenusOneBSD/Selmer17a1.lean`), transported by the field isomorphism `K₁ ≃ ℚ[T]/(T² + 30T + 289)`:
+classes unramified outside `{2, 17}` lie in `⟨i, 1 + i, 4 + i, 4 − i⟩`. Since `−2` is a square in
+`ℚ₁₇`, `M17 ≅ 17a1` over `ℚ₁₇`, and the embedding `i ↦ i₁₇` (`i₁₇² = −1`, `i₁₇ ≡ 4 mod 17`) sends
+the `K₁`-component of every local point to a square: `1 + i ↦ 5` (non-square) and `4 − i`
+(valuation 1) are excluded, so `#Sel₂ ≤ 4 = 2^{rank} · #M17(ℚ)[2]`, and the descent sequence
+(`S51.ShaTwo.sha_torsionBy_two_eq_bot`) gives `Ш[2] = 0`. No 2-adic condition is needed, in contrast
+to `17a1` (rank 0), where the 2-adic condition cuts `Sel₂` to order 2.
+
 ## 4. What remains
 
 1. **The full BSD formula.** PARI gives `L′(M, 1)/(Ω c R/T²) = 1` to 37 digits for both curves
-   (script), i.e. `#Ш_an = 1`. The Lean side has `Ш[p] = 0` for odd `p` (`M17`) and `p ≥ 5`
-   (`M19`); the regulator, the real period and `Ш[2]`, `Ш(M19)[3]` remain.
-2. **`Ш[2]` and `Ш[3]`.** Kolyvagin's theorem in the corpus needs `p` odd and `ρ̄_{E,p}` surjective;
-   `Ш(M19/ℚ)[3]` is not covered because `19a1` has a rational 3-torsion point. PARI's analytic
-   order `#Ш_an = 1` for both twists.
-3. **Exact generator of `M17(ℚ)`.** `M17(ℚ) = ℤ·Pm17 ⊕ ℤ/2·(−20, 0)` (PARI saturation). The Lean
-   statement proved is the finite index of `ℤ·Pm17`; the exact statement needs the torsion
-   subgroup to be exactly `{0, (−20, 0)}` (the corpus proves `#torsion ∣ 4`) and the
-   non-divisibility of `Pm17` and `Pm17 + T₂` by 2.
+   (script), i.e. `#Ш_an = 1`. The Lean side has `Ш(M17)[p] = 0` for every prime `p` and
+   `Ш(M19)[p] = 0` for `p ≥ 5`; the regulator, the real period, the finiteness of `Ш` and
+   `Ш(M19)[2]`, `Ш(M19)[3]` remain.
+2. **`Ш(M19)[2]`.** `M19(ℚ)[2] = 0` and rank one, so `#Sel₂ ≤ 2` is needed. The étale algebra of
+   `x³ − 2x² − 36x + 118` is the cubic field of discriminant `−76` (`GenusOneBSD/Cubic76.lean`:
+   class number 1, unit rank 1, `(θ)` the only prime above 2). Two routes:
+   (a) directly: `v₁₉(disc) = 3`, so TauCeti's unramifiedness criterion (`v(disc) ≤ 1`) leaves the
+   primes `𝔭²𝔮 = (19)`; the prime `𝔮` (simple root `e ∈ ℤ₁₉`) is controlled by the 19-adic local
+   condition (`v(x − e)` is even on `M19(ℚ₁₉)`, `c₁₉ = 3` odd), `𝔭` by the norm, and then
+   `#A(∅, 2) = 4` with `N(−1) = −1` gives `#Sel₂ ≤ 2`;
+   (b) through the 3-isogenous curve `y² = x³ − 2x² + 4x − 2` (the twist of `19a3` by `−8`,
+   `Δ = −2⁶·19`, conductor 1216; PARI: same `aₙ`, 2-Selmer rank 1): there `v₁₉(disc) = 1` and
+   `−x` is a root of the `Cubic76` polynomial, so the computation of `GenusOneBSD/Selmer19a3.lean`
+   applies up to its last (2-adic) step and gives `#Sel₂ ≤ 2`; `Ш[2]` then passes to `M19` along
+   the 3-isogeny (`φ̂φ = [3]` is invertible on 2-torsion), which needs the functoriality of `Ш`
+   under isogenies.
+3. **`Ш(M19)[3]`.** Kolyvagin's theorem in the corpus needs `ρ̄_{E,3}` surjective, which fails for
+   `19a1` (rational 3-torsion). The 3-isogeny descent of `GenusOneBSD/ShaThree19.lean` is the
+   template.
 
 ## 5. What generalises
 
