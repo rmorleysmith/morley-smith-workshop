@@ -18,9 +18,9 @@ tree and Mathlib at the pins of that date, with the pattern given.
 | Step | General theorem | Where | Restriction |
 |---|---|---|---|
 | Heegner system | `ringClassHeegnerPointsOfBridge`, `ringClassHeegnerPointsOfBase` | 1.273–1.279, 1.287 | needs a `ModularBridge N W` |
-| Kolyvagin over `K` and over `ℚ` | `kolyvagin_rank_and_sha_over_K_of_local`, `kolyvagin_over_rat_of_sign_neg_one_of_local` | `Kolyvagin/Main.lean` | inputs (h2), (h3), (h5) below |
+| Kolyvagin over `K` and over `ℚ` | `kolyvagin_rank_and_sha_over_K_of_vanishing`, `kolyvagin_over_rat_of_sign_neg_one_of_vanishing` | 1.289 (from `Kolyvagin/Main.lean`) | inputs (h2), the local condition, (h5) below |
 | (h2) large image | `LargeImage/` (semistable, odd `p`); `galRep_surjective_of_prime_power_disc` | 1.286 | semistable |
-| (h3) at bad places | `localCondition_of_split_Ik` | 1.286 | `E(K_w)[p] = 0`: fails for `p ∣ N − 1` at split `N` |
+| Local condition at bad places | `descentClassesVanishAt_of_splitMultiplicative_of_tamagawa`, `descentClassesVanishAt_forall_of_prime_power_disc` | 1.289 | split multiplicative, `p ∤ c_w` (earlier: `E(K_w)[p] = 0`, 1.286) |
 | Local condition above `p` | `Unramified/`, `descentClassesVanishAt_of_splitNode` | 1.264, 1.266, 1.286 | good or split multiplicative |
 | `Ш = 0` from all `Ш[p] = 0` | `isAddTorsion_H1`, `eq_bot_of_torsionBy_prime_eq_bot` | 1.267 | none |
 | `L(E, 1)/Ω` | `L_cusp_one_eq_minimalRealPeriod_div_of_lt` | 1.286 | genus-one data (`GenusOneCurve`) |
@@ -28,7 +28,7 @@ tree and Mathlib at the pins of that date, with the pattern given.
 | BSD quotient in rank 0 | `birchSwinnertonDyer_iff_of_rank_zero` | 1.286 | none |
 | Vocabulary of formal-conjectures | `strongBSD_iff_birchSwinnertonDyer_and_finite_sha`, `tateShafarevichEquivSha` | 1.278 | none |
 | Along isogenies | `strongBSD_iff_of_isogeny`, `sha_eq_bot_of_card_selmerGroup_eq_index`; TauCeti's master identity and Cassels' product formula | 1.280, TauCeti | `bsdQuotient` equality is an input |
-| Assembly | `strongBSD_of_prime_level_heegner` | 1.288 | `Δ = −N^m`, `p ∤ N − 1` for `p ∤ 2m` |
+| Assembly | `strongBSD_of_prime_level_heegner_tamagawa` | 1.289 (after 1.288) | `|Δ| = N^m`, split reduction at `N` |
 
 ## 2. What the next curve costs
 
@@ -42,13 +42,13 @@ inputs of `strongBSD_of_prime_level_heegner` are:
 | `ModularBridge N W` | genus one only (theta difference and a Gram isometry, 1.279); `j`-map at 11 | **missing beyond genus one** |
 | Fricke relation, `T₀ = φ(0)` | genus one | follows from the bridge |
 | Heegner point `y_K` and `y_K ∉ pE(K)` | exact over a class-number-one `K`, then a twist sieve (1.287) | certificate per curve |
-| (h3) at `N` | needs `p ∤ N − 1` | **general refinement missing** (fails at 67, 73, 89, 109, 113) |
+| Local condition at `N` | `p ∤ c_N` (1.289) | done for `|Δ| = N^m` |
 | `Ш[p]` at `p ∣ 2m` | per-curve descents | T010 makes them general |
 | `L(E, 1)/Ω` | genus one | **general prime level missing** |
 | Torsion, Tamagawa numbers, minimality | finite computations by `decide` | certificate |
-| The sign of `Δ` | `Δ = −N^m` | small change: 37b1 has `Δ > 0` |
+| The sign of `Δ` | `|Δ| = N^m` (1.289) | done |
 
-The three missing items in bold are what separates the base from the next six curves. Their finite data already
+The two missing items in bold are what separates the base from the next six curves; a third, the local condition at `N`, was removed by S4 on 15 Dec 2026 (1.289). Their finite data already
 has the shape the assembly theorem asks for (PARI, 15 Dec 2026):
 
 | curve | `[a₁, a₂, a₃, a₄, a₆]` | `Δ` | `#E(ℚ)_tors = c_N = m` | `a₂` | class-number-one `K` with `N` split | `p ∣ N − 1`, `p ∤ 2m` |
@@ -61,8 +61,8 @@ has the shape the assembly theorem asks for (PARI, 15 Dec 2026):
 | 113a1 | `[1, 1, 1, 3, −4]` | `−113²` | 2 | −1 | `−7, −8, −11, −163` | 7 |
 
 In each row, `L(E, 1)/Ω = 1/m` if `Ш = 0`, and `a₂ ≢ 3 (mod p)` for every `p ∤ 2m`. The levels 73, 89 and 113 are
-of the Neumann–Setzer form `N = u² + 64`, and these three curves have a rational point of order 2. The last column lists the primes at which the present
-(h3) fails, which S4 below removes.
+of the Neumann–Setzer form `N = u² + 64`, and these three curves have a rational point of order 2. The last column lists the primes at which the earlier
+(h3) failed; S4 removed that condition (1.289), and all six curves have split reduction at `N` with `c₄` prime to `Δ`.
 
 ## 3. The general theorems that remove those costs
 
@@ -92,8 +92,9 @@ point of order `p`, so `E[p]` is reducible and Kolyvagin's argument does not app
 `p`-isogeny that this point defines is the general tool. At the genus-one levels `m = num((N − 1)/12)`, the order
 of Mazur's Eisenstein ideal (1977, recalled).
 
-**S4. (h3) as Kolyvagin states it.** The corpus asks for `E(K_w)[p] = 0` at bad `w`. Classically the condition at a
-bad place is on the Tamagawa number (Gross, *Kolyvagin's work on modular elliptic curves* §2, recalled): `p ∤ c_w`.
+**S4. (h3) as Kolyvagin states it.** Done 15 Dec 2026 (1.289), at split multiplicative places in every residue
+characteristic. The corpus asked for `E(K_w)[p] = 0` at bad `w`. Classically the condition at a
+bad place is on the Tamagawa number (Gross, *Kolyvagin's work on modular elliptic curves*, recalled): `p ∤ c_w`.
 At a split multiplicative place this is a statement about `ℚ_N^× / q^ℤ` and the unramified classes. It is the same
 kind of argument as `Unramified/` at good places (1.264). This removes the condition `p ∤ N − 1`, which fails at five of the six curves of §2: at 67 for `p = 3, 11`, at 73
 for 3, at 89 for 11, at 109 for 3, and at 113 for 7.
@@ -181,7 +182,7 @@ Level 3 is the target the levels-2 pieces assemble into.
 ## 6. Suggested order
 
 1. **T010** (Gemini): the isogeny classes of 17 and 19, and the general isogeny descents (S3).
-2. **S4 and S2** (agents): the refined (h3) at split multiplicative places, and `L(E, 1)/Ω` from any bridge with
+2. **S4 and S2** (agents; S4 done, 1.289): the refined (h3) at split multiplicative places, and `L(E, 1)/Ω` from any bridge with
    Fricke sign `−1`. Both are restatements of existing arguments in general form; together they remove two of the
    three restrictions of `strongBSD_of_prime_level_heegner`.
 3. **S1 at 37** (Gemini, after T010): a certified bridge `X₀(37) → 37b1` (rank 0, `Δ > 0`, torsion `ℤ/3`, the scan's
