@@ -27,7 +27,9 @@ vector, `commute_bQ_of_cyclic`) and `Σ ψ_j = 0`, then **`B(m) φ = λ_m φ` fo
 * `coeff_eigenForm`: **its `m`-th coefficient is `λ_m`**;
 * `rowForm_eq_smul`: **`Σ_j (φ_j/2w_j) θ_{L_ij} = φ_i · eigenForm` for every row `i`**;
 * `eigenForm_eq_of_coeff`: a cusp form on `Γ₀(N)` with coefficients `λ_m` below Sturm's bound is
-  `eigenForm` (Eichler's identity once the cusp form is a newform).
+  `eigenForm` (Eichler's identity once the cusp form is a newform); `lam_eq_coeff`: then `λ_m` is
+  its `m`-th coefficient for every `m`.
+* `lam_eq_of_sum`: `λ_m` from one row of the theta table.
 
 Classical links (recalled): H. Brandt (1943) and M. Eichler, *Über die Darstellbarkeit von
 Modulformen durch Thetareihen* (1955): the theta series of a Brandt eigenvector is a Hecke
@@ -181,6 +183,26 @@ noncomputable def lam (ψ : Fin n → ℤ) (a₀ : Fin n) (m : ℕ) : ℚ :=
 theorem phiOf_ne {ψ : Fin n → ℤ} {a₀ : Fin n} (ha : ψ a₀ ≠ 0) : D.phiOf ψ a₀ ≠ 0 :=
   mul_ne_zero (D.w_cast_ne a₀) (by exact_mod_cast ha)
 
+/-- **`λ_m` from one row**: if `Σ_j r_{a₀j}(2m) ψ_j = 2 w_{a₀} ψ_{a₀} A`, then `λ_m = A`. -/
+theorem lam_eq_of_sum {ψ : Fin n → ℤ} {a₀ : Fin n} (ha : ψ a₀ ≠ 0) {m : ℕ} {A : ℤ}
+    (h : ∑ j, (r2 (D.L a₀ j) m : ℤ) * ψ j = 2 * (D.w a₀ : ℤ) * ψ a₀ * A) :
+    D.lam ψ a₀ m = A := by
+  have hne := D.phiOf_ne ha
+  have hq : ((∑ j, (r2 (D.L a₀ j) m : ℤ) * ψ j : ℤ) : ℚ) =
+      ((2 * (D.w a₀ : ℤ) * ψ a₀ * A : ℤ) : ℚ) := by rw [h]
+  push_cast at hq
+  have e : (D.bQ m *ᵥ D.phiOf ψ) a₀ = (∑ j, (r2 (D.L a₀ j) m : ℚ) * ψ j) / 2 := by
+    simp only [Matrix.mulVec, dotProduct, bQ, phiOf]
+    rw [Finset.sum_div]
+    refine Finset.sum_congr rfl fun j _ ↦ ?_
+    have := D.w_cast_ne j
+    field_simp
+  rw [lam, e, hq]
+  have hw := D.w_cast_ne a₀
+  have hψ' : (ψ a₀ : ℚ) ≠ 0 := by exact_mod_cast ha
+  simp only [phiOf]
+  field_simp
+
 /-- `B(0) φ = 0` when `Σ ψ_j = 0`. -/
 theorem bQ_zero_mulVec_phiOf {ψ : Fin n → ℤ} (hψ : ∑ j, ψ j = 0) : D.bQ 0 *ᵥ D.phiOf ψ = 0 := by
   funext i
@@ -304,6 +326,12 @@ theorem theta_eq_smul_eigenForm (i : Fin n) (τ : ℍ) :
       (D.phiOf ψ i : ℂ) * D.eigenForm hN ψ hψ a₀ τ := by
   rw [← D.rowForm_apply hN ψ hψ i τ, D.rowForm_eq_smul hN ha hψ heig hline hcomm i,
     FunLike.coe_smul, Pi.smul_apply, smul_eq_mul]
+
+/-- `λ_m` is the `m`-th coefficient of any cusp form equal to the eigenform. -/
+theorem lam_eq_coeff {g : CuspForm ((Gamma0 N).map (mapGL ℝ)) 2}
+    (hg : D.eigenForm hN ψ hψ a₀ = g) (m : ℕ) :
+    ((D.lam ψ a₀ m : ℚ) : ℂ) = (qExpansion 1 g).coeff m := by
+  rw [← hg, D.coeff_eigenForm hN ha hψ heig hline hcomm]
 
 /-- **A cusp form with the coefficients `λ_m` below Sturm's bound is the eigenform.** -/
 theorem eigenForm_eq_of_coeff (g : CuspForm ((Gamma0 N).map (mapGL ℝ)) 2)

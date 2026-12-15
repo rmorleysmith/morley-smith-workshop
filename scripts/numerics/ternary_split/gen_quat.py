@@ -28,7 +28,9 @@ Then `gen_brandt_system.py <p> --scheme q` writes the Brandt system (Q{p}System*
 Every identity is checked here in exact arithmetic before it is written.  At p = 389 the module
 names differ from the 389 files (`Quat389*`, `Level389All*`, `Brandt389*`, written by
 `gen_quat389.py` on top of the older `Gross389Forms.lean` and `Level389*.lean`); the data agree
-(`--compare389`: the Gross lattices and the theta tables are compared with those files).
+(`gen_quat.py 389 --compare389`: the Gross lattices, the weights and the theta tables to Sturm's
+bound are compared with `Gross389Forms.lean`, `w389` and `Brandt389Theta*.lean`; no module is
+written).
 
 Run:  systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 \
           ~/Math/.venv/bin/python -I gen_quat.py <p>
@@ -1528,9 +1530,31 @@ end TauTrack.TernarySplit.Q{p}
 """
 
 
+def compare389():
+    """The data of `Level(389)` against the 389 modules of `gen_quat389.py`."""
+    sys.path.insert(0, HERE)
+    import gen_brandt_system as gbs
+    L = Level(389)
+    forms = open(_os.path.join(LEAN, 'Gross389Forms.lean')).read()
+    for i in range(L.h):
+        m = re.search(rf"def S389_{i} : Matrix \(Fin 3\) \(Fin 3\) ℤ := !!\[([^\]]*)\]", forms)
+        assert [[int(x) for x in r.split(',')] for r in m.group(1).split(';')] == L.S[i], i
+    h, w = gbs.read_w(389)
+    assert (h, w) == (L.h, L.w)
+    tabs = gbs.read_tables(389)
+    for (i, j), sh in tabs.items():
+        assert L.Q.theta_counts(i, j, L.MTH) == sh, (i, j)
+    say(f"389: the {L.h} Gross lattices, the weights and the {len(tabs)} theta series to q^{L.MTH} "
+        "agree with Gross389Forms.lean, w389 and Brandt389Theta*.lean")
+
+
 def main():
     args = sys.argv[1:]
     p = int(args[0])
+    if '--compare389' in args:
+        assert p == 389
+        compare389()
+        return
     opt = {args[k]: args[k + 1] for k in range(1, len(args) - 1, 2) if args[k].startswith('--')}
     out = opt.get('--out', _os.environ.get('TERNARY_OUT', _os.path.join(HERE, 'out')))
     per_pair = int(opt.get('--per-pair', 12))
