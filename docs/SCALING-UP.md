@@ -141,7 +141,13 @@ for 3, at 89 for 11, at 109 for 3, and at 113 for 7.
 - the image equality, through the Cassels–Tate pairing.
 
 With both, BSD for one curve gives it for the whole isogeny class with no further computation. T010 did the classes
-of 17 and 19 edge by edge (1.293). Size: large, infrastructure (a task for Gemini).
+of 17 and 19 edge by edge (1.293). Size: large, infrastructure.
+
+Tau Ceti is building the equality upstream, after our pin of 1 Dec 2026 (`gh api`, 15 Dec 2026, commits touching
+`EllipticCurve/GaloisCohomology/Selmer/Isogeny/`): the global duality pairing on restricted products of local isogeny
+cohomology (5 Dec), discreteness of the global localisation images (5 Dec), and continuous characters and double
+annihilators for the global isogeny Tate pairing (14 Dec). So S5 is not a task for us now: when the Selmer ratio
+formula lands upstream, bump the pin (on a branch, measuring breakage) and rederive 1.293's class theorems from it.
 
 **S6. The Heegner point beyond class number one.** Two routes:
 - **Certificate, per curve.** The imaginary quadratic fields of class number one, apart from discriminants −3 and
@@ -227,6 +233,6 @@ Level 3 is the target the levels-2 pieces assemble into.
    T-C) and `X₀(37) → 37a1`. These are the first curves beyond genus one, testing the bridge variant of S1.
 4. **Twist families** (agent, started 15 Dec 2026, folder `TwistFamily/`): rank 1 and `Ш[p]` for the twists by `−8` of 17a1 and 19a1, from Kolyvagin over
    `ℚ(√−2)` (already proved) and `QuadTwist.lean`; then weak BSD through a certified `L′(E^D, 1) ≠ 0`.
-5. **S5** (Gemini, large): Poitou–Tate equality and the Cassels–Tate image condition, which turn edge-by-edge isogeny
-   work into one theorem.
+5. **S5**: Poitou–Tate equality and the Cassels–Tate image condition, which turn edge-by-edge isogeny work into one
+   theorem. Tau Ceti is building the first upstream (§3, S5); wait for it and bump the pin.
 6. **S6, Gross–Zagier** (later): needed for every rank-one leading coefficient and for level 3 without certificates.
