@@ -223,6 +223,37 @@ Mestre's identity (§1, item 5) is the `E`-isotypic part of the same statement: 
 - **V10.** In Lean, at the generated levels: the discriminant of `X` equals `num((p − 1)/12)`. This is immediate from
   `mass_units{p}` and the weights. The identification with the component group needs the geometry of the special
   fibre, and is not attempted.
-- **V11.** Find the source and definitions of "arithmetic tensor geometry", a term reported as OpenAI's. It is not yet
-  checked whether it comes from the preprints of 14–15 Dec 2026 behind their Lean proof of Beal's conjecture
-  (`openai/math`, family 385). Then compare it with this package.
+- **V11 (sources read 16 Dec 2026).** "Arithmetic tensor geometry" is the term of OpenAI's preprints in `openai/math`:
+  family 382 (*Arithmetic tensor geometry*, 11 Dec 2026, with periods and transcendence) and family 385 (*Simultaneous
+  adelic comparison and arithmetic tensor geometry*, 14 Dec 2026, behind the Beal paper). The abc/Vojta family (383)
+  and the ERH family (384) were released on 11 Dec. Read so far: the contents entries, the Lean guides, and the
+  introductions of the papers on arithmetic tensor geometry, simultaneous adelic comparison and ERH.
+  - **Definitions.** A placed tensor has each index at a point of the plane. A tensor functional
+    - adds under tensor products;
+    - does not increase under linear maps acting at one point;
+    - is a soft maximum on direct sums.
+
+    A shared index on a set `I` of points, of dimension `d`, has geometric value `Δ(I)·log d`, where `Δ(I)` is half
+    the perimeter of the convex hull of `I` (its mean width). This builds on Strassen's asymptotic spectrum of tensors
+    (1988), through OpenAI's November 2026 paper on its geometry.
+  - **The local functionals and the comparison.** The local functional at a prime `p` uses the valuation at a scale
+    `λ`. The comparison bounds the total expected local loss by `λ` times an archimedean height, so it is a product
+    formula for tensors. For an integer matrix with Smith factors `d_j` and rank `q` it reads
+    `Σ_p log(q / Σ_j |d_j|_p^λ) ≤ λ·log‖T‖_F`, and for a scalar it is the product formula.
+  - **The use.** The functionals replace the determinant, or the auxiliary polynomial, in a field-trace argument of
+    Liouville type: a nonzero integer divisible by `2^q` has size at least `2^q`. The ERH paper takes the
+    Stepanov–Bombieri method as its model, with a tensor in place of a determinant.
+  - **The overlap with this package** is the product formula and the Smith form.
+    - The volumes here are exact adelic identities (Tamagawa numbers, masses). Arithmetic tensor geometry gives
+      adelic inequalities for heights.
+    - On the supersingular lattice `X`, a matrix, its local measurements reduce to the Smith form. At all 13 levels
+      the Smith form is `diag(1, …, 1, num((p − 1)/12))`, so the discriminant group is cyclic, as Mazur's component
+      group is (`component_group_check.py`).
+    - The new content of the papers is for tensors with three or more indices, where there is no Smith form. The
+      sections read contain no theta series, Brandt matrices or buildings.
+  - **Status.** The preprints are unrefereed. OpenAI's Lean guides give comparator statements for:
+    - Schanuel's conjecture, abc and Vojta;
+    - ERH for Dedekind zeta functions, with RH and GRH for primitive Dirichlet characters;
+    - Beal and Fermat.
+
+    Guide 382 says the general tensor bounds of the paper on arithmetic tensor geometry are not formalised.
