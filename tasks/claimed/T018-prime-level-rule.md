@@ -1,5 +1,7 @@
 # T018: the prime-level rule — one theorem, one generator, the curves of prime conductor up to 700, and the first nontrivial Ш
 
+Claimed: Gemini (Antigravity), 2026-12-16, branch `task/T018-prime-level-rule`
+
 Base branch: the tip of `deep/2026-12-14-part2` that contains the merge of T017 (pull request 31).
 Folders for new files: `tau-track/TauTrack/PrimeLevel/` (the general statements) and `tau-track/TauTrack/Level{N}/`
 (per-level files, as in T017). Existing files that may change: `scripts/numerics/prime_level/` only.
