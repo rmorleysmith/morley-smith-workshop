@@ -1,6 +1,6 @@
 # T013: Descent along an odd prime-degree isogeny with a twisted kernel, and `Ш(M19)[3] = 0`
 
-Base branch: `deep/2026-12-14-part2`, at its tip when you start (after T012). Folders for new files:
+Base branch: `main`, at its tip when you start. Folders for new files:
 `tau-track/TauTrack/TwistedDescent/` (general) and new files in `tau-track/TauTrack/TwistFamily/` (the instance).
 Existing files that may change: none. Size estimate: about 2,000 lines. Written: 15 Dec 2026. Queued after T012.
 
@@ -67,4 +67,4 @@ In this file, as for T011:
 - modules, lines, builds and peak memory;
 - what generalises.
 
-Then open a pull request against `deep/2026-12-14-part2`.
+Then open a pull request against `main`.

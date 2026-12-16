@@ -1,6 +1,6 @@
 # T004: Siegel modular forms with composite level: Fourier expansion and the cusps of `Γ₀⁽²⁾(32)`
 
-Base branch: `main` after pull request 21 is merged, otherwise `deep/2026-12-14-part2`.
+Base branch: `main`.
 Folder for new files: `tau-track/TauTrack/SiegelLevel/` (new files only). Existing files that may change: none.
 Size estimate: 1 500–4 000 lines. Written: 14 Dec 2026.
 

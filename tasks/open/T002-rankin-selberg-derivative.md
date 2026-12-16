@@ -1,6 +1,6 @@
 # T002: The derivative of the Rankin–Selberg function at s = 1
 
-Base branch: `main` after pull request 21 is merged, otherwise `deep/2026-12-14-part2`.
+Base branch: `main`.
 Folder for new files: `tau-track/TauTrack/GrossZagier/Derivative/`. Existing files that may change: none.
 Size estimate: 800–2 500 lines. Written: 14 Dec 2026.
 

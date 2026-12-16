@@ -1,6 +1,6 @@
 # T001: Poincaré series on Γ₀(N) and holomorphic projection
 
-Base branch: `main` after the deep-run pull request (21) is merged, otherwise `deep/2026-12-14-part2`.
+Base branch: `main`.
 Folder for new files: `tau-track/TauTrack/HolProj/`. Existing files that may change: none.
 Size estimate: 3 000–6 000 lines. Written: 14 Dec 2026.
 

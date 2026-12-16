@@ -1,6 +1,6 @@
 # T021: the mirror at the ramified prime, mirror parity = root number, and Ramanujan isogeny graphs
 
-Base branch: `main` after pull request 21 is merged, otherwise `deep/2026-12-14-part2`. Folder for new files:
+Base branch: `main`. Folder for new files:
 `tau-track/TauTrack/Corners/Mirror/`. Existing files that may change: none.
 Size estimate: 1 500–4 000 lines. Written: 16 Dec 2026.
 

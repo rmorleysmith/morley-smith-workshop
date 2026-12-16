@@ -1,6 +1,6 @@
 # T020: Néron local heights on elliptic curves, and `ĥ = Σ_v n_v λ_v`
 
-Base branch: `main` after pull request 21 is merged, otherwise `deep/2026-12-14-part2`. Folder for new files:
+Base branch: `main`. Folder for new files:
 `tau-track/TauTrack/NeronHeight/`. Existing files that may change: none.
 Size estimate: 2 500–5 000 lines. Written: 16 Dec 2026.
 
