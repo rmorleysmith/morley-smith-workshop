@@ -158,6 +158,46 @@ theorem heckeThetaRel_of_check (hN : N.Prime) (D : ThetaBrandtData N ι) {ℓ : 
   rw [sub_eq_zero, ← hq]
   split_ifs <;> simp [Nat.mul_div_assoc]
 
+/-- The theta relation as a check on tables `sh i j = [r_ij(0), r_ij(2), …]` with natural division
+`B(ℓ)_jk = r_jk(2ℓ) / 2w_k`: decidable, and checked by one kernel evaluation per level. -/
+def HeckeTableCheck {n : ℕ} (sh : Fin n → Fin n → List ℕ) (w : Fin n → ℕ) (ℓ S : ℕ) : Prop :=
+  ∀ i j, ∀ m < S, (sh i j).getD (ℓ * m) 0 + (if ℓ ∣ m then ℓ * (sh i j).getD (m / ℓ) 0 else 0) =
+    ∑ k, (sh j k).getD ℓ 0 / (2 * w k) * (sh i k).getD m 0
+
+instance {n : ℕ} (sh : Fin n → Fin n → List ℕ) (w : Fin n → ℕ) (ℓ S : ℕ) :
+    Decidable (HeckeTableCheck sh w ℓ S) := by
+  unfold HeckeTableCheck; infer_instance
+
+/-- **The theta relation's check from a table** of representation numbers up to
+`q^M`, `M ≥ ℓ (sturmN N − 1)`. -/
+theorem heckeCheck_of_table {n : ℕ} (D : ThetaBrandtData N (Fin n)) {ℓ M : ℕ} (hℓ0 : ℓ ≠ 0)
+    (sh : Fin n → Fin n → List ℕ) (hrep : ∀ i j m, m ≤ M → r2 (D.L i j) m = (sh i j).getD m 0)
+    (hM : ℓ * (sturmN N - 1) ≤ M) (hℓM : ℓ ≤ M) (h : HeckeTableCheck sh D.w ℓ (sturmN N)) :
+    HeckeCheck D ℓ := by
+  intro i j m hm
+  have hm1 : m ≤ sturmN N - 1 := by omega
+  have hℓm : ℓ * m ≤ M := (Nat.mul_le_mul_left ℓ hm1).trans hM
+  have hmM : m ≤ M := (Nat.le_mul_of_pos_left m (Nat.pos_of_ne_zero hℓ0)).trans hℓm
+  have hdM : m / ℓ ≤ M := (Nat.div_le_self m ℓ).trans hmM
+  have hk : ∀ k, D.bQ ℓ j k = (((sh j k).getD ℓ 0 / (2 * D.w k) : ℕ) : ℚ) := by
+    intro k
+    have hd := D.dvd j k ℓ hℓ0
+    rw [hrep j k ℓ hℓM] at hd
+    have hw : ((2 * D.w k : ℕ) : ℚ) ≠ 0 := by
+      have := D.w_pos k
+      positivity
+    rw [ThetaBrandtData.bQ, hrep j k ℓ hℓM, Nat.cast_div hd hw]
+    push_cast
+    ring
+  have hq : ((((sh i j).getD (ℓ * m) 0 +
+      (if ℓ ∣ m then ℓ * (sh i j).getD (m / ℓ) 0 else 0) : ℕ) : ℚ)) =
+      ((∑ k, (sh j k).getD ℓ 0 / (2 * D.w k) * (sh i k).getD m 0 : ℕ) : ℚ) := by
+    rw [h i j m hm]
+  push_cast at hq
+  rw [hrep i j (ℓ * m) hℓm, hrep i j (m / ℓ) hdM]
+  rw [Finset.sum_congr rfl fun k _ ↦ by rw [hk k, hrep i k m hmM]]
+  exact hq
+
 /-- **The height form intertwines `t_ℓ = B(ℓ)ᵀ` with `T_ℓ`**:
 `T_ℓ (heightForm L u v) = heightForm L u (B(ℓ)ᵀ v)`. -/
 theorem heckeT0_heightForm (D : ThetaBrandtData N ι) {ℓ : ℕ} (hℓ : ℓ.Prime)

@@ -1,5 +1,6 @@
 import TauTrack.GrossPrime.Orthogonality
 import TauTrack.GrossZagier.GrossTraceAllD
+import TauCeti.NumberTheory.ModularForms.Newforms.FullEigenform
 
 /-!
 # Gross's formula at a prime level from Proposition 6.4
@@ -234,5 +235,17 @@ theorem gross_formula (hN : N.Prime) {n r : ℕ} {D : ℤ} [NeZero D.natAbs] (hD
   rw [h, wpair_grossPoint Θ.w_pos]
   push_cast
   ring
+
+/-- **A newform of trivial character is a normalised Hecke eigenform** (TauCeti's
+`Newform.toEigenform`), read on any cusp form on `Γ₀(N)` with the same function. -/
+theorem isWeightTwoHeckeSeq_of_newform {N : ℕ} [NeZero N] (nf : Newform N 2)
+    (f : CuspForm ((Gamma0 N).map (mapGL ℝ)) 2) (hcoe : ⇑nf.toCuspForm = ⇑f) (hχ : nf.χ = 1) :
+    IsWeightTwoHeckeSeq N (fun n ↦ (qExpansion 1 f).coeff n) := by
+  have h := isWeightTwoHeckeSeq_of_eigenform nf.toEigenform
+    (Newform.toEigenform_qExpansion_coeff_one nf) (by rw [Newform.toEigenform_χ, hχ])
+  have e : (⇑nf.toEigenform.toCuspForm : ℍ → ℂ) = ⇑f := by
+    rw [Newform.toEigenform_toCuspForm, hcoe]
+  rw [e] at h
+  exact h
 
 end TauTrack.GrossPrime
