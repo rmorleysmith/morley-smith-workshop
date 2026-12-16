@@ -9986,8 +9986,12 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     `691/277667181515243520000 = 1/|Aut(E₈ ⊕ E₈)| + 1/|Aut(D₁₆⁺)|`
     (`scripts/numerics/volumes/rank16_mass_check.py`).
   - The derivative floor (§5): Kudla's arithmetic Siegel–Weil formula as the setting for rank one.
+  - Buildings and torsion (§6). The Brandt matrices are the adjacency operators of quotients of Bruhat–Tits trees, and
+    the mass is an orbifold Euler characteristic. The discriminant of the degree-0 supersingular lattice is the order
+    of the component group `num((p − 1)/12)` (Grothendieck, Mazur); this is checked at 13 levels
+    (`scripts/numerics/volumes/component_group_check.py`).
 - **Open.**
-  - V1–V9 of `docs/VOLUMES-PACKAGE.md`.
+  - V1–V11 of `docs/VOLUMES-PACKAGE.md`.
   - The literature check (16 Dec 2026) found that theta lifts over `ℚ` do not reach weight one beyond the dihedral
     case. Langlands–Tunnell for octahedral images, and the modularity of semistable curves, are formalised in
     `anthropics/fermats-last-theorem` (a different Lean and Mathlib version). See `docs/VOLUMES-PACKAGE.md` §2.

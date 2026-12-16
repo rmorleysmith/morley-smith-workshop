@@ -178,3 +178,50 @@ has a derivative form: "a height is the derivative of a constant term".
   Rankin–Selberg derivative), compare that route with the derivative of the level-`N` Siegel–Weil Eisenstein series.
   The comparison should use the corpus's genus-2 Siegel Eisenstein work (S65), the Brandt module (1.312) and the
   Gross–Keating counts, and decide which route reuses more of the corpus.
+
+## 6. Buildings and torsion (added 16 Dec 2026)
+
+**The Brandt module is a quotient of a building.** For a prime `ℓ ≠ p`, the vertices of the Bruhat–Tits tree of
+`PGL₂(ℚ_ℓ)` are the maximal orders of `B ⊗ ℚ_ℓ`.
+- The `S`-arithmetic group `Γ` of norm-one units of `O[1/ℓ]` acts on the tree with finitely many orbits. The vertex
+  stabilisers are the unit groups `O_i^×`, and the Brandt matrix `B(ℓ)` is the adjacency operator of the quotient
+  graph. This graph is the supersingular `ℓ`-isogeny graph, a Ramanujan graph (Pizer 1990; Lubotzky–Phillips–Sarnak).
+- Kneser's `p`-neighbours in §4 are the same picture for the building of `SO(n)(ℚ_p)`. Gross's algebraic modular
+  forms on `G₂` (§4) live on the building of `G₂(ℚ_p)`.
+- **What the picture gives.**
+  - *The mass is a volume.* Serre's formula for groups acting on trees (*Trees*, 1980; with "Cohomologie des
+    groupes discrets", 1971, and Harder's Gauss–Bonnet theorem, 1971) gives the orbifold Euler characteristic
+    `χ(Γ) = Σ_v 1/#Γ_v − Σ_e 1/#Γ_e`. The quotient has `2h` vertices, `h` of each type, and every vertex has `ℓ + 1`
+    edges, so `χ(Γ) = (1 − ℓ)·Σ_i 1/#O_i^×`. This count is ours and is to be checked against Serre. The mass is
+    `Σ_i 1/#O_i^× = −ζ(−1)(p − 1)/2` (Eichler), so `χ(Γ)` is a value of `ζ` at −1, as Harder's theorem predicts.
+  - *Connectivity is strong approximation:* every class is reached from `O₀` by `ℓ`-neighbours. That is how the
+    generator enumerates classes, but proving that every class is reached needs strong approximation.
+  - *The spectral gap is the Hasse bound* `|a_ℓ| ≤ 2√ℓ` on the cuspidal part. It drives the equidistribution of
+    Gross points (Duke's theorem and its quaternion analogues), which is how one finds many `D` with
+    `⟨φ_E, c_D⟩ ≠ 0`.
+
+**Torsion from the same lattice (checked at 13 levels).** Let `X` be the degree-0 sublattice of `ℤ^h` with
+`⟨e_i, e_j⟩ = w_i δ_ij`. It is the character group of the toric part of the special fibre of `J₀(p)` at `p`, with
+Grothendieck's monodromy pairing (SGA 7; Deligne–Rapoport; Ribet 1990). Its discriminant group is the component group
+`Φ_p(J₀(p))`, whose order Mazur (1977) found to be the numerator of `(p − 1)/12`; Ogg's cuspidal group and the
+rational torsion of `J₀(p)` have the same order. With `disc(X) = (∏_i w_i)·Σ_i 1/w_i`, the check at all 13 generated
+levels (`scripts/numerics/volumes/component_group_check.py`) confirms `disc(X) = num((p − 1)/12)`, which is the mass
+formula again. Two examples: 89 gives 22 and 197 gives 49.
+
+Mestre's identity (§1, item 5) is the `E`-isotypic part of the same statement: the pairing restricted to the line
+`ℤψ_E` has `⟨ψ_E, ψ_E⟩ = deg φ_E·#E(ℚ)_tors`. So the torsion of a lattice built from the supersingular weights gives
+`#E(ℚ)_tors` and the component group, two of the BSD numbers.
+
+**Wider context, not ours to claim.**
+- Cheeger–Müller: Reidemeister torsion equals analytic torsion.
+- Bergeron–Venkatesh (2013): torsion homology of arithmetic groups grows like volume.
+- Calegari–Venkatesh: a torsion Jacquet–Langlands correspondence. Torsion classes in the homology of arithmetic
+  groups match between a group and its quaternion form, as the characteristic-0 forms do through Eichler's basis
+  problem.
+
+**Tests.**
+- **V10.** In Lean, at the generated levels: the discriminant of `X` equals `num((p − 1)/12)`. This is immediate from
+  `mass_units{p}` and the weights. The identification with the component group needs the geometry of the special
+  fibre, and is not attempted.
+- **V11.** Compare OpenAI's "arithmetic tensor geometry" (the preprints of 14 Dec 2026 behind their Beal proof) with
+  this package, after a careful reading of what the preprints define.
