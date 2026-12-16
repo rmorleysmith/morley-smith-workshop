@@ -36,6 +36,12 @@ import emit_chart  # noqa: E402
 import emit_modularity  # noqa: E402
 import emit_saturation  # noqa: E402
 import emit_sha_and_bsd  # noqa: E402
+import t018_emit_chart_cm  # noqa: E402
+import t018_emit_cubic_sha2  # noqa: E402
+import t018_emit_mod  # noqa: E402
+import t018_emit_sat_bsd  # noqa: E402
+import t018_registry as t018_reg  # noqa: E402
+import t018_solver  # noqa: E402
 
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -89,8 +95,76 @@ def generate_curve(spec: common.CurveSpec, out_root: Path, stages: List[str], ve
     return written
 
 
+def generate_t018_level(
+    N: int,
+    out_root: Path,
+    stages: List[str],
+    only_labels: List[str] | None = None,
+    verbose: bool = True,
+) -> List[Path]:
+    t0 = time.time()
+    all_specs = t018_reg.specs_for_level(N)
+    specs = [s for s in all_specs if not only_labels or s.label in only_labels or s.tag in only_labels]
+    assert specs, f"No specs matched {only_labels} at level N={N}"
+    out_dir = out_root / f"Level{N}"
+    print(f"=== Generating T018 Level {N} ({[s.label for s in specs]}) -> {out_dir} ===")
+
+    lv = t018_solver.solve_level_quaternions(N, all_specs, verbose=verbose)
+    mod_by_tag = {sp.tag: t018_solver.solve_curve_modular(lv, sp, verbose=verbose) for sp in all_specs}
+    br_by_tag = {sp.tag: t018_solver.solve_curve_bridge(lv, sp, mod_by_tag[sp.tag], verbose=verbose) for sp in all_specs}
+    written: List[Path] = []
+
+    if "all" in stages or "modularity" in stages:
+        ps = t018_emit_mod.emit_all_level_modularity(out_dir, lv, all_specs, mod_by_tag, br_by_tag)
+        written.extend(ps)
+        print(f"  [modularity] emitted {len(ps)} files")
+
+    for sp in specs:
+        md = mod_by_tag[sp.tag]
+        br = br_by_tag[sp.tag]
+        if "all" in stages or "chart" in stages:
+            ps = t018_emit_chart_cm.emit_bezout(out_dir, lv, sp, md)
+            written.extend(ps)
+            p_inst = t018_emit_chart_cm.emit_instance(out_dir, sp, md)
+            written.append(p_inst)
+            print(f"  [chart {sp.label}] emitted {len(ps) + 1} files")
+
+        if "all" in stages or "basepoint" in stages:
+            ps = t018_emit_chart_cm.emit_base_cert(out_dir, lv, sp, md)
+            written.extend(ps)
+            p_bp = t018_emit_chart_cm.emit_basepoint(out_dir, sp, md)
+            written.append(p_bp)
+            print(f"  [basepoint {sp.label}] emitted {len(ps) + 1} files")
+
+        if "all" in stages or "saturation" in stages:
+            sat = t018_solver.solve_curve_tight_sat(sp, md["cm"], md["cm_eval"], verbose=verbose)
+            p_sat = t018_emit_sat_bsd.emit_saturation(out_dir, sp, md, sat)
+            written.append(p_sat)
+            print(f"  [saturation {sp.label}] emitted 1 file")
+
+        if "all" in stages or "sha2" in stages or "bsd" in stages:
+            if sp.ns_k is None and sp.sha_card == 1:
+                sha_data = t018_emit_cubic_sha2.solve_cubic_2descent_full(sp)
+                p_cub = t018_emit_cubic_sha2.emit_cubic_file(out_dir, sha_data)
+                p_sha = t018_emit_cubic_sha2.emit_shatwo_file(out_dir, sha_data)
+                written.extend([p_cub, p_sha])
+                print(f"  [sha2 {sp.label}] emitted {p_cub.name} + {p_sha.name}")
+
+        if "all" in stages or "bsd" in stages:
+            if sp.ns_k is not None or sp.sha_card == 1:
+                p_bsd = t018_emit_sat_bsd.emit_strong_bsd(out_dir, sp, md, br)
+                written.append(p_bsd)
+                print(f"  [bsd {sp.label}] emitted 1 file")
+
+    dt = time.time() - t0
+    print(f"=== Finished T018 Level {N}: {len(written)} files in {dt:.1f}s ===\n")
+    return written
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Generate prime-level Strong BSD Lean 4 modules.")
+    ap.add_argument("prime_N", nargs="?", type=int, help="Prime conductor N for T018 end-to-end generation")
+    ap.add_argument("--only", nargs="+", help="Optional subset of curve labels/tags at level N")
     ap.add_argument("--curve", choices=sorted(common.CURVES.keys()), help="Built-in T017 curve label")
     ap.add_argument("--all", action="store_true", help="Generate all 5 T017 curves")
     ap.add_argument("--level", type=int, help="Custom prime conductor N")
@@ -102,12 +176,30 @@ def main() -> None:
     ap.add_argument(
         "--stages",
         nargs="+",
-        choices=["all", "modularity", "chart", "basepoint", "saturation", "bsd"],
+        choices=["all", "modularity", "chart", "basepoint", "saturation", "sha2", "bsd"],
         default=["all"],
     )
     ap.add_argument("--out-root", type=Path, default=DEFAULT_OUT_ROOT)
     ap.add_argument("--quiet", action="store_true")
     args = ap.parse_args()
+
+    if args.prime_N is not None:
+        if args.prime_N in t018_reg.T018_BY_LEVEL:
+            generate_t018_level(
+                args.prime_N,
+                args.out_root,
+                args.stages,
+                only_labels=args.only,
+                verbose=not args.quiet,
+            )
+            return
+        # Allow positional N for T017 primes too!
+        t017_matches = [sp for sp in common.CURVES.values() if sp.N == args.prime_N]
+        if t017_matches:
+            for sp in t017_matches:
+                generate_curve(sp, args.out_root, args.stages, verbose=not args.quiet)
+            return
+        ap.error(f"Prime conductor N={args.prime_N} is not registered (T018: {sorted(t018_reg.T018_BY_LEVEL)}, T017: {sorted({sp.N for sp in common.CURVES.values()})})")
 
     specs: List[common.CurveSpec] = []
     if args.all:
@@ -137,7 +229,7 @@ def main() -> None:
             )
         ]
     else:
-        ap.error("Specify --curve, --all, or (--level and --ainvs)")
+        ap.error("Specify N, --curve, --all, or (--level and --ainvs)")
 
     for sp in specs:
         generate_curve(sp, args.out_root, args.stages, verbose=not args.quiet)
