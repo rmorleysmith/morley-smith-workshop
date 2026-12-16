@@ -10085,10 +10085,25 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - This is V1 of `docs/VOLUMES-PACKAGE.md`.
   - The curve-side analogue `ModularCurve.sum_inv_placeWidth_eq_eichlerMass_of_ssPlaces` in
     `anthropics/fermats-last-theorem` is cited in a docstring and not used.
+- **Update (16 Dec 2026): the local count is proved, and the uniform theorem has no hypothesis.**
+  `ClassList.complete_unconditional` holds for every class list at every prime `p`. The class-list data includes
+  the row-sum identity `Σ_j r(L_{0j}, m)/(2w_j) = σ_p(m)`, a statement about the listed lattices only.
+  `Level{p}.complete{p}_uniform` re-derives the thirteen levels from it (`MassFormula/ResidueAlgebra.lean`,
+  `LocalCountUniform.lean`, `UniformComplete.lean`, `UniformLevels.lean`; 91 theorems, standard axioms).
+  - *Index `ℓ²`.* There are matrix units in `O/ℓO` for every `ℓ ≠ p`, including `ℓ = 2`:
+    - the Gram matrix gives a perfect trace pairing mod `ℓ`;
+    - Chevalley–Warning (`char_dvd_card_solutions`) gives an isotropic vector of the norm form mod `ℓ`;
+    - a Peirce decomposition then gives `e, u, v` with `uv ≡ e` and `vu ≡ 1 − e`.
+
+    Then `[K : L] = [L + eK : L]²`, and the over-modules of index `ℓ²` inject into the lines of a plane over
+    `𝔽_ℓ`. There are `ℓ + 1` of these (`Projectivization.card_of_finrank_two`).
+  - *Index `ℓ^{2a}`.* The descent `K ↦ O + ℓK` has steps of index `ℓ²` or `ℓ⁴`, so odd exponents do not occur. Each
+    vertex has at most `ℓ` children outside `ℓ⁻¹O`, so the count is at most `σ(ℓ^a)`. These are the lattices of the
+    Bruhat–Tits tree of `PGL₂(ℚ_ℓ)` (Serre, *Trees*).
+  - *The two halves of completeness.* The theta shells of the listed classes (`row_sum`) show that the listed
+    ideals of norm `m` already number `σ(m)`. The local count shows that no more exist. This is the
+    shells-and-classes pattern of `Hub/LiouvilleTwelve.lean`, applied to ideals.
 - **Open.**
-  - The local count without per-level data. This needs `O/ℓO ≅ M₂(𝔽_ℓ)` for `ℓ ≠ p`, so that the left ideals of
-    index `ℓ²` are the `ℓ + 1` lines of `𝔽_ℓ²`, and an induction on `a`. Mathlib has Wedderburn–Artin and Wedderburn's
-    little theorem.
   - Levels above 316, where index `2⁸` first falls below the Minkowski bound.
   - Siegel–Weil and the Tamagawa number beyond the identity of constant terms.
 - **Credits.** Eichler (1938, 1955, 1958), Deuring (1950), Pizer (1980), Gross (1987, §1), Voight, *Quaternion
