@@ -368,4 +368,122 @@ theorem exists_mem_sq_le (hc₁ : c₁ < 0) (hc₃ : c₃ < 0) {q : ℕ} (Q : Qu
     calc ‖ellE hc₁ hc₃ (toR y)‖ ^ (2 * 2) ≤ r ^ 4 := pow_le_pow_left₀ h0 hle' 4
       _ = 8 * q / Real.pi ^ 2 * N := by rw [hr4]; ring
 
+/-! ## Small co-integral representatives -/
+
+theorem qnrd_natCast (t : ℕ) :
+    qnrd ((((t : ℚ)) : ℍ[ℚ, c₁, 0, c₃])) = (t : ℚ) ^ 2 := by
+  simp [qnrd]
+
+/-- **Every left `O`-lattice class has a co-integral representative of index `≤ 8q/π²`.** -/
+theorem exists_small_overModule (hc₁ : c₁ < 0) (hc₃ : c₃ < 0) {q : ℕ} (Q : QuatGlue q c₁ c₃)
+    (hn : Q.n = 1) {O : Subring ℍ[ℚ, c₁, 0, c₃]} (hQ : latt Q.b = O.toAddSubgroup)
+    {I : AddSubgroup ℍ[ℚ, c₁, 0, c₃]} (hI : IsLeftLattice O I) :
+    ∃ α, qnrd α ≠ 0 ∧ ∃ T : ℕ, 0 < T ∧ (T : ℝ) ≤ 8 * q / Real.pi ^ 2 ∧
+      rmul I α ∈ overModules O T := by
+  obtain ⟨α₀, hα₀, T₀, hT₀, hK₀, hK₀O, hK₀T⟩ := exists_overModule hc₁ hc₃ ⟨Q, hQ⟩ hI
+  set K₀ := rmul I α₀
+  set t : ℍ[ℚ, c₁, 0, c₃] := (((T₀ : ℚ)) : ℍ[ℚ, c₁, 0, c₃])
+  have ht : qnrd t ≠ 0 := by
+    rw [qnrd_natCast]
+    exact pow_ne_zero 2 (by exact_mod_cast hT₀.ne')
+  have ht0 : t ≠ 0 := fun h0 ↦ ht (by rw [h0]; simp [qnrd])
+  have htmul : ∀ x : ℍ[ℚ, c₁, 0, c₃], x * t = T₀ • x := fun x ↦ by
+    rw [QuaternionAlgebra.mul_coe_eq_smul, Nat.cast_smul_eq_nsmul]
+  set J := rmul K₀ t
+  have hJO : J ≤ O.toAddSubgroup := by
+    intro z hz
+    obtain ⟨k, hk, rfl⟩ := mem_rmul.mp hz
+    have := AddSubgroup.nsmul_relIndex_mem O.toAddSubgroup hk
+    rw [hK₀T] at this
+    rw [htmul]
+    exact this
+  have hJmod : ∀ o ∈ O, ∀ y ∈ J, o * y ∈ J := rmul_left_mul hK₀O t
+  have htO : rmul O.toAddSubgroup t ≤ J := AddSubgroup.map_mono hK₀
+  have hidx := relIndex_rmul_glue hc₁ hc₃ Q Q ht0 (by
+    rw [hQ]
+    intro z hz
+    obtain ⟨x, hx, rfl⟩ := mem_rmul.mp hz
+    exact hJO (htO (mul_mem_rmul hx t)))
+  rw [hQ] at hidx
+  have hN : J.relIndex O.toAddSubgroup ≠ 0 := by
+    intro h0
+    have := AddSubgroup.relIndex_mul_relIndex _ _ _ htO hJO
+    rw [h0, mul_zero] at this
+    have h1 : (((O.toAddSubgroup.map (AddMonoidHom.mulRight t)).relIndex O.toAddSubgroup : ℕ) :
+        ℚ) = 0 := by
+      norm_cast
+      exact this.symm
+    rw [h1] at hidx
+    exact (div_ne_zero (mul_ne_zero ht Q.n_pos.ne') Q.n_pos.ne') (pow_eq_zero_iff two_ne_zero |>.mp
+      hidx.symm)
+  obtain ⟨y, hyJ, hy0, hyle⟩ := exists_mem_sq_le hc₁ hc₃ Q hn (J := J) (by rw [hQ]; exact hJO)
+    (by rw [hQ]; exact hN)
+  rw [hQ] at hyle
+  have hy : qnrd y ≠ 0 := qnrd_ne_zero hc₁ hc₃ hy0
+  have hyO : y ∈ O := hJO hyJ
+  set K := rmul J (qinv y)
+  have hKI : rmul I (α₀ * t * qinv y) = K := by
+    rw [← rmul_rmul, ← rmul_rmul]
+  have hOK : O.toAddSubgroup ≤ K := by
+    intro o ho
+    refine mem_rmul.mpr ⟨o * y, hJmod o ho y hyJ, ?_⟩
+    rw [mul_assoc, mul_qinv hy, mul_one]
+  have hKy : rmul K y = J := by
+    rw [rmul_rmul, qinv_mul hy, rmul_one]
+  -- `[K : O] = [J : O y]`
+  have hmap := AddSubgroup.relIndex_map_map_of_injective O.toAddSubgroup K (mulRight_injective hy)
+  rw [← rmul, ← rmul, hKy] at hmap
+  have hOy : rmul O.toAddSubgroup y ≤ J := by
+    intro z hz
+    obtain ⟨o, ho, rfl⟩ := mem_rmul.mp hz
+    exact hJmod o ho y hyJ
+  have hidy := relIndex_rmul_glue hc₁ hc₃ Q Q hy0 (by
+    rw [hQ]
+    intro z hz
+    obtain ⟨x, hx, rfl⟩ := mem_rmul.mp hz
+    exact O.mul_mem hx hyO)
+  rw [hQ, mul_div_assoc, div_self Q.n_pos.ne', mul_one] at hidy
+  have hprod := AddSubgroup.relIndex_mul_relIndex _ _ _ hOy hJO
+  set T := O.toAddSubgroup.relIndex K
+  have hTN : (T : ℚ) * J.relIndex O.toAddSubgroup = qnrd y ^ 2 := by
+    rw [← hidy]
+    norm_cast
+    rw [← hmap]
+    exact hprod
+  have hTpos : 0 < T := by
+    rcases Nat.eq_zero_or_pos T with h0 | h0
+    · rw [h0, Nat.cast_zero, zero_mul] at hTN
+      exact absurd hTN.symm (pow_ne_zero 2 hy)
+    · exact h0
+  refine ⟨α₀ * t * qinv y, ?_, T, hTpos, ?_, ?_⟩
+  · rw [qnrd_mul, qnrd_mul, qnrd_qinv]
+    exact mul_ne_zero (mul_ne_zero hα₀ ht) (inv_ne_zero hy)
+  · have hNr : (0 : ℝ) < J.relIndex O.toAddSubgroup := by exact_mod_cast Nat.pos_of_ne_zero hN
+    have hTN' : (T : ℝ) * J.relIndex O.toAddSubgroup = ((qnrd y : ℚ) : ℝ) ^ 2 := by
+      exact_mod_cast congrArg (Rat.cast : ℚ → ℝ) hTN
+    rw [← hTN'] at hyle
+    exact le_of_mul_le_mul_right hyle hNr
+  · rw [hKI]
+    exact ⟨hOK, rmul_left_mul hJmod (qinv y), rfl⟩
+
+namespace ClassList
+
+variable {p h : ℕ} [NeZero h] (C : ClassList p c₁ c₃ h)
+
+/-- **Completeness from the local count at indices `T ≤ 8p/π²`** (Minkowski). -/
+theorem classOf_surjective_minkowski
+    (hloc : ∀ T : ℕ, 0 < T → (T : ℝ) ≤ 8 * p / Real.pi ^ 2 →
+      (overModules (C.O 0) T).encard ≤ localBound p T) :
+    Function.Surjective C.classOf := by
+  have hQ : latt (C.glue 0 0).b = (C.O 0).toAddSubgroup := C.latt_glue_diag 0
+  refine C.classOf_surjective_of_bounded ⌊8 * (p : ℝ) / Real.pi ^ 2⌋₊ (fun I hI ↦ ?_)
+    (fun T hT hTM ↦ hloc T hT ?_)
+  · obtain ⟨α, hα, T, hT, hTM, hK⟩ :=
+      exists_small_overModule C.hc₁ C.hc₃ (C.glue 0 0) (C.n_glue_diag 0) hQ hI
+    exact ⟨α, hα, T, hT, Nat.le_floor hTM, hK⟩
+  · have h0 : (0 : ℝ) ≤ 8 * p / Real.pi ^ 2 := by positivity
+    exact (Nat.le_floor_iff h0).mp hTM
+
+end ClassList
+
 end TauTrack.MassFormula
