@@ -186,6 +186,1101 @@ def _monomial_mf(tup: Tuple, N: int, target_wt: int) -> str:
     return f"ModularForm.mcast (by norm_num) ({acc})"
 
 
+def _add_t(a: Sequence[int], b: Sequence[int], K: int) -> List[int]:
+    return [(a[i] if i < len(a) else 0) + (b[i] if i < len(b) else 0) for i in range(K)]
+
+
+def _sub_t(a: Sequence[int], b: Sequence[int], K: int) -> List[int]:
+    return [(a[i] if i < len(a) else 0) - (b[i] if i < len(b) else 0) for i in range(K)]
+
+
+def _scale_t(c: int, a: Sequence[int], K: int) -> List[int]:
+    return [c * (a[i] if i < len(a) else 0) for i in range(K)]
+
+
+def _mul_t(a: Sequence[int], b: Sequence[int], K: int) -> List[int]:
+    out = [0] * K
+    la, lb = min(len(a), K), min(len(b), K)
+    for i in range(la):
+        ai = a[i]
+        if ai == 0:
+            continue
+        lim = min(lb, K - i)
+        for j in range(lim):
+            out[i + j] += ai * b[j]
+    return out
+
+
+def _pow_t(a: Sequence[int], e: int, K: int) -> List[int]:
+    res = [1] + [0] * (K - 1) if K > 0 else []
+    for _ in range(e):
+        res = _mul_t(res, a, K)
+    return res
+
+
+def _shift_t(a: Sequence[int], d: int, K: int) -> List[int]:
+    if K <= d:
+        return [0] * K
+    return [0] * d + [a[i] if i < len(a) else 0 for i in range(K - d)]
+
+
+def _gen_tabC_val(g: Tuple, N: int) -> str:
+    if g[0] == "th":
+        return f"thC_val_{N}_{g[1]}"
+    if g[0] == "e4":
+        return f"e4C_val_{N}"
+    if g[0] == "e4N":
+        return f"e4NC_val_{N}"
+    if g[0] == "e6":
+        return f"e6C_val_{N}"
+    if g[0] == "e6N":
+        return f"e6NC_val_{N}"
+    raise ValueError(g)
+
+
+def _monomial_tabC(tup: Tuple, N: int, K: int) -> str:
+    if isinstance(tup[0], str):
+        tup = (tup,)
+    acc = _gen_tabC_val(tup[0], N)
+    for g in tup[1:]:
+        acc = f"mulT {K} ({acc}) {_gen_tabC_val(g, N)}"
+    return acc
+
+
+def _gen_tcertC(g: Tuple, N: int) -> str:
+    if g[0] == "th":
+        return f"tcert_thC_{N}_{g[1]}"
+    if g[0] == "e4":
+        return f"tcert_e4C_{N}"
+    if g[0] == "e4N":
+        return f"tcert_e4NC_{N}"
+    if g[0] == "e6":
+        return f"tcert_e6C_{N}"
+    if g[0] == "e6N":
+        return f"tcert_e6NC_{N}"
+    raise ValueError(g)
+
+
+def _monomial_tcertC(tup: Tuple, N: int) -> str:
+    if isinstance(tup[0], str):
+        tup = (tup,)
+    acc = _gen_tcertC(tup[0], N)
+    for g in tup[1:]:
+        acc = f"({acc}).mul {_gen_tcertC(g, N)}"
+    return acc
+
+
+def _emit_base_cert_polytrunc(
+    out_dir: Path,
+    data: Dict,
+    fg: Dict,
+    cm: Dict,
+    cm14: Dict,
+    act10: List[int],
+    act8: List[int],
+    act2: List[int],
+    f_nz: List[Tuple[int, int]],
+    g_nz: List[Tuple[int, int]],
+    active_fg: List[int],
+    th_c: List[List[int]],
+    e4_c: List[int],
+    e4N_c: List[int],
+    e6_c: List[int],
+    e6N_c: List[int],
+    pent_c: List[int],
+    de4_c: List[int],
+    de4N_c: List[int],
+) -> List[Path]:
+    """Emit per-target split `PolyTruncPure`/`PolyTruncBridge` weight-14 CM certificates.
+
+    Emits:
+      - BaseCert<N>_Mon_Raw.lean  (shared literals & monomial defs)
+      - BaseCert<N>_{F,G,phi,H}_Raw.lean  (per-target factored `allZeroT` kernel checks)
+      - BaseCert<N>_Mon.lean      (shared `TCert`s & `qExpansion` maps)
+      - BaseCert<N>_{F,G,phi,H}.lean  (per-target Sturm & `cm_eval_<N>_<k>`)
+      - BaseCert<N>.lean          (umbrella importing all 4 targets)
+    """
+    spec = data["spec"]
+    N = data["N"]
+    M_cm = data["M_cm"]
+    K_cm = M_cm + 1
+    wt = fg["wt"]
+    d_K, t_K, j0 = cm["d_K"], cm["t_K"], cm["j0"]
+    p40, p41 = cm["pi4"]
+    p60, p61 = cm["pi6"]
+    dp41 = d_K * p41
+    dp61 = d_K * p61
+    p4_im = p40 + t_K * p41
+    p6_im = p60 + t_K * p61
+    b10_tags = cm14["b10_tags"]
+    b8_tags = cm14["b8_tags"]
+    b2_tags = cm14["b2_tags"]
+    decomps = cm14["decomps"]
+    nf_terms = data["nf_terms"]
+    t_names = ["F", "G", "phi", "H"]
+    uses_de4 = (wt == 4) and any(fg["basis_tags"][bi][0] == "e4" for bi in active_fg)
+    uses_de4N = (wt == 4) and any(fg["basis_tags"][bi][0] == "e4N" for bi in active_fg)
+
+    # Collect used lattices and differentiated lattices
+    used_cm_lats = set()
+    diff_cm_lats = set()
+    for bi in active_fg:
+        tag = fg["basis_tags"][bi]
+        if tag[0] == "th":
+            used_cm_lats.add(tag[1])
+            diff_cm_lats.add(tag[1])
+        elif tag[0] == "pair":
+            used_cm_lats.add(tag[1])
+            used_cm_lats.add(tag[2])
+            diff_cm_lats.add(tag[1])
+            diff_cm_lats.add(tag[2])
+    for idx, _ in nf_terms:
+        used_cm_lats.add(idx)
+    for act_list, tags in [(act10, b10_tags), (act8, b8_tags), (act2, b2_tags)]:
+        for i in act_list:
+            tup = tags[i]
+            gtup = (tup,) if isinstance(tup[0], str) else tup
+            for g in gtup:
+                if g[0] == "th":
+                    used_cm_lats.add(g[1])
+
+    # Compute all truncated power series in Python & verify all 8 identities!
+    dth_c = {k: [i * th_c[k][i] for i in range(K_cm)] for k in sorted(diff_cm_lats)}
+    e4_2_c = _mul_t(e4_c, e4_c, K_cm)
+    e4_3_c = _mul_t(e4_2_c, e4_c, K_cm)
+    e4e6_c = _mul_t(e4_c, e6_c, K_cm)
+    e42e6_c = _mul_t(e4_2_c, e6_c, K_cm)
+    p2_c = _mul_t(pent_c, pent_c, K_cm)
+    p4_c = _mul_t(p2_c, p2_c, K_cm)
+    p8_c = _mul_t(p4_c, p4_c, K_cm)
+    p12_c = _mul_t(p8_c, p4_c, K_cm)
+    p24_c = _mul_t(p12_c, p12_c, K_cm)
+    del_c = _shift_t(p24_c, 1, K_cm)
+    zdel_c = _sub_t(e4_3_c, _scale_t(j0, del_c, K_cm), K_cm)
+
+    e4_sub_p40_c = _sub_t(e4_c, _scale_t(p40, e4N_c, K_cm), K_cm)
+    dp41_e4N_c = _scale_t(dp41, e4N_c, K_cm)
+    e6_sub_p60_c = _sub_t(e6_c, _scale_t(p60, e6N_c, K_cm), K_cm)
+    dp61_e6N_c = _scale_t(dp61, e6N_c, K_cm)
+    e4_sub_p4im_c = _sub_t(e4_c, _scale_t(p4_im, e4N_c, K_cm), K_cm)
+    p41_e4N_c = _scale_t(p41, e4N_c, K_cm)
+    e6_sub_p6im_c = _sub_t(e6_c, _scale_t(p6_im, e6N_c, K_cm), K_cm)
+    p61_e6N_c = _scale_t(p61, e6N_c, K_cm)
+
+    fg_b_c: Dict[int, List[int]] = {}
+    dfg_b_c: Dict[int, List[int]] = {}
+    for bi in active_fg:
+        tag = fg["basis_tags"][bi]
+        if tag[0] == "th":
+            fg_b_c[bi] = th_c[tag[1]]
+            dfg_b_c[bi] = dth_c[tag[1]]
+        elif tag[0] == "e4":
+            fg_b_c[bi] = e4_c
+            dfg_b_c[bi] = de4_c
+        elif tag[0] == "e4N":
+            fg_b_c[bi] = e4N_c
+            dfg_b_c[bi] = de4N_c
+        else:
+            i, j = tag[1], tag[2]
+            fg_b_c[bi] = _mul_t(th_c[i], th_c[j], K_cm)
+            dfg_b_c[bi] = _add_t(_mul_t(dth_c[i], th_c[j], K_cm), _mul_t(th_c[i], dth_c[j], K_cm), K_cm)
+
+    def _lin_fg(pairs, tbl) -> List[int]:
+        acc = [0] * K_cm
+        for c, bi in pairs:
+            acc = _add_t(acc, _scale_t(c, tbl[bi], K_cm), K_cm)
+        return acc
+
+    F_c = _lin_fg(f_nz, fg_b_c)
+    G_c = _lin_fg(g_nz, fg_b_c)
+    dF_c = _lin_fg(f_nz, dfg_b_c)
+    dG_c = _lin_fg(g_nz, dfg_b_c)
+    Phi_c = [0] * K_cm
+    for idx, c in nf_terms:
+        Phi_c = _add_t(Phi_c, _scale_t(c, th_c[idx], K_cm), K_cm)
+    H_c = _sub_t(_mul_t(F_c, dG_c, K_cm), _mul_t(G_c, dF_c, K_cm), K_cm)
+    targ_c = {
+        "F": _mul_t(F_c, e4e6_c if wt == 4 else e4_3_c, K_cm),
+        "G": _mul_t(G_c, e4e6_c if wt == 4 else e4_3_c, K_cm),
+        "phi": _mul_t(Phi_c, e4_3_c, K_cm),
+        "H": _mul_t(H_c, e4_c if wt == 4 else e4_2_c, K_cm),
+    }
+
+    def _t_gen_c(g: Tuple) -> List[int]:
+        if g[0] == "th":
+            return th_c[g[1]]
+        if g[0] == "e4":
+            return e4_c
+        if g[0] == "e4N":
+            return e4N_c
+        if g[0] == "e6":
+            return e6_c
+        if g[0] == "e6N":
+            return e6N_c
+        raise ValueError(g)
+
+    def _t_mon_c(tup: Tuple) -> List[int]:
+        if isinstance(tup[0], str):
+            tup = (tup,)
+        res = _t_gen_c(tup[0])
+        for g in tup[1:]:
+            res = _mul_t(res, _t_gen_c(g), K_cm)
+        return res
+
+    mon10_c = {i: _t_mon_c(b10_tags[i]) for i in act10}
+    mon8_c = {i: _t_mon_c(b8_tags[i]) for i in act8}
+    mon2_c = {i: _t_mon_c(b2_tags[i]) for i in act2}
+
+    def _comb_mon_c(pairs, tbl) -> List[int]:
+        acc = [0] * K_cm
+        for i, v in pairs:
+            acc = _add_t(acc, _scale_t(v, tbl[i], K_cm), K_cm)
+        return acc
+
+    for k in t_names:
+        d = decomps[k]
+        a10 = _comb_mon_c(d["A10"], mon10_c)
+        a11 = _comb_mon_c(d["A11"], mon10_c)
+        a20 = _comb_mon_c(d["A20"], mon8_c)
+        a21 = _comb_mon_c(d["A21"], mon8_c)
+        a30 = _comb_mon_c(d["A30"], mon2_c)
+        a31 = _comb_mon_c(d["A31"], mon2_c)
+        re_v = _sub_t(
+            _scale_t(d["D"], targ_c[k], K_cm),
+            _add_t(
+                _add_t(
+                    _add_t(
+                        _scale_t(d["c0"], e42e6_c, K_cm),
+                        _sub_t(_mul_t(a10, e4_sub_p40_c, K_cm), _mul_t(a11, dp41_e4N_c, K_cm), K_cm),
+                        K_cm,
+                    ),
+                    _sub_t(_mul_t(a20, e6_sub_p60_c, K_cm), _mul_t(a21, dp61_e6N_c, K_cm), K_cm),
+                    K_cm,
+                ),
+                _mul_t(a30, zdel_c, K_cm),
+                K_cm,
+            ),
+            K_cm,
+        )
+        im_v = _add_t(
+            _add_t(
+                _add_t(
+                    _scale_t(d["c1"], e42e6_c, K_cm),
+                    _sub_t(_mul_t(a11, e4_sub_p4im_c, K_cm), _mul_t(a10, p41_e4N_c, K_cm), K_cm),
+                    K_cm,
+                ),
+                _sub_t(_mul_t(a21, e6_sub_p6im_c, K_cm), _mul_t(a20, p61_e6N_c, K_cm), K_cm),
+                K_cm,
+            ),
+            _mul_t(a31, zdel_c, K_cm),
+            K_cm,
+        )
+        assert all(x == 0 for x in re_v), f"PolyTrunc CM Re check FAILED for N={N} {k}"
+        assert all(x == 0 for x in im_v), f"PolyTrunc CM Im check FAILED for N={N} {k}"
+
+    written: List[Path] = []
+
+    # --- 1. Emit BaseCert<N>_Mon_Raw.lean ---
+    mrlines = [
+        HEADER,
+        "import TauTrack.HeegnerDenom.PolyTruncPure",
+        f"import TauTrack.Level{N}.Theta{N}_Facts_Raw",
+        f"import TauTrack.Level{N}.EtaCert{N}_Raw",
+        "",
+        "/-!",
+        f"# Shared zero-import `PolyTruncPure` tables for weight-14 CM ideal of `{spec.label}` (Sturm {M_cm})",
+        "-/",
+        "",
+        f"namespace TauTrack.Level{N}",
+        "",
+        "open TauTrack.HeegnerDenom.PolyTruncPure",
+        "",
+        f"def shC_{N} (k : Nat) : List Nat := (sh{N} k).take {K_cm}",
+        "",
+    ]
+    for k in sorted(used_cm_lats):
+        mrlines.append(f"def thC_val_{N}_{k} : List Int := {common.fmt_list_int(th_c[k])}")
+        mrlines.append(f"theorem thC_{N}_{k}_eq : eqTruncT {K_cm} (ofNatList (shC_{N} {k})) thC_val_{N}_{k} = true := by decide +kernel")
+    for k in sorted(diff_cm_lats):
+        mrlines.append(f"def dthC_val_{N}_{k} : List Int := {common.fmt_list_int(dth_c[k])}")
+        mrlines.append(f"theorem dthC_{N}_{k}_eq : eqTruncT {K_cm} (thetaT {K_cm} thC_val_{N}_{k}) dthC_val_{N}_{k} = true := by decide +kernel")
+    mrlines.append("")
+    base_tabs = [
+        ("e4C", e4_c, f"e4Tab{N}"),
+        ("e4NC", e4N_c, f"e4NTab{N}"),
+        ("e6C", e6_c, f"e6Tab{N}"),
+        ("e6NC", e6N_c, f"e6NTab{N}"),
+        ("pentC", pent_c, f"pentTab{N}"),
+    ]
+    if uses_de4:
+        base_tabs.append(("de4C", de4_c, f"de4Tab{N}"))
+    if uses_de4N:
+        base_tabs.append(("de4NC", de4N_c, f"de4NTab{N}"))
+    for nm, arr, tab in base_tabs:
+        mrlines.append(f"def {nm}_val_{N} : List Int := {common.fmt_list_int(arr)}")
+        mrlines.append(f"theorem {nm}_{N}_eq : eqTruncT {K_cm} ({tab}.take {K_cm}) {nm}_val_{N} = true := by decide +kernel")
+
+    mrlines.extend([
+        "",
+        f"def tabE4_2C_val_{N} : List Int := {common.fmt_list_int(e4_2_c)}",
+        f"theorem tabE4_2C_{N}_eq : eqTruncT {K_cm} (mulT {K_cm} e4C_val_{N} e4C_val_{N}) tabE4_2C_val_{N} = true := by decide +kernel",
+        f"def tabE4_3C_val_{N} : List Int := {common.fmt_list_int(e4_3_c)}",
+        f"theorem tabE4_3C_{N}_eq : eqTruncT {K_cm} (mulT {K_cm} tabE4_2C_val_{N} e4C_val_{N}) tabE4_3C_val_{N} = true := by decide +kernel",
+        f"def tabE4E6C_val_{N} : List Int := {common.fmt_list_int(e4e6_c)}",
+        f"theorem tabE4E6C_{N}_eq : eqTruncT {K_cm} (mulT {K_cm} e4C_val_{N} e6C_val_{N}) tabE4E6C_val_{N} = true := by decide +kernel",
+        f"def tabE42E6C_val_{N} : List Int := {common.fmt_list_int(e42e6_c)}",
+        f"theorem tabE42E6C_{N}_eq : eqTruncT {K_cm} (mulT {K_cm} tabE4_2C_val_{N} e6C_val_{N}) tabE42E6C_val_{N} = true := by decide +kernel",
+        f"def tabP2C_val_{N} : List Int := {common.fmt_list_int(p2_c)}",
+        f"theorem tabP2C_{N}_eq : eqTruncT {K_cm} (mulT {K_cm} pentC_val_{N} pentC_val_{N}) tabP2C_val_{N} = true := by decide +kernel",
+        f"def tabP4C_val_{N} : List Int := {common.fmt_list_int(p4_c)}",
+        f"theorem tabP4C_{N}_eq : eqTruncT {K_cm} (mulT {K_cm} tabP2C_val_{N} tabP2C_val_{N}) tabP4C_val_{N} = true := by decide +kernel",
+        f"def tabP8C_val_{N} : List Int := {common.fmt_list_int(p8_c)}",
+        f"theorem tabP8C_{N}_eq : eqTruncT {K_cm} (mulT {K_cm} tabP4C_val_{N} tabP4C_val_{N}) tabP8C_val_{N} = true := by decide +kernel",
+        f"def tabP12C_val_{N} : List Int := {common.fmt_list_int(p12_c)}",
+        f"theorem tabP12C_{N}_eq : eqTruncT {K_cm} (mulT {K_cm} tabP8C_val_{N} tabP4C_val_{N}) tabP12C_val_{N} = true := by decide +kernel",
+        f"def tabP24C_val_{N} : List Int := {common.fmt_list_int(p24_c)}",
+        f"theorem tabP24C_{N}_eq : eqTruncT {K_cm} (mulT {K_cm} tabP12C_val_{N} tabP12C_val_{N}) tabP24C_val_{N} = true := by decide +kernel",
+        f"def tabDelC_val_{N} : List Int := {common.fmt_list_int(del_c)}",
+        f"theorem tabDelC_{N}_eq : eqTruncT {K_cm} (shiftT {K_cm} 1 tabP24C_val_{N}) tabDelC_val_{N} = true := by decide +kernel",
+        f"def tabZDelC_val_{N} : List Int := {common.fmt_list_int(zdel_c)}",
+        f"theorem tabZDelC_{N}_eq : eqTruncT {K_cm} (subT {K_cm} tabE4_3C_val_{N} (scaleT ({j0}) {K_cm} tabDelC_val_{N})) tabZDelC_val_{N} = true := by decide +kernel",
+        "",
+        "-- Pre-factored right-operand concrete tables so each A_{ij} is evaluated ONCE",
+        f"def tabE4SubP40_{N} : List Int := {common.fmt_list_int(e4_sub_p40_c)}",
+        f"theorem tabE4SubP40_{N}_eq : eqTruncT {K_cm} (subT {K_cm} e4C_val_{N} (scaleT ({p40}) {K_cm} e4NC_val_{N})) tabE4SubP40_{N} = true := by decide +kernel",
+        f"def tabDp41E4N_{N} : List Int := {common.fmt_list_int(dp41_e4N_c)}",
+        f"theorem tabDp41E4N_{N}_eq : eqTruncT {K_cm} (scaleT ({dp41}) {K_cm} e4NC_val_{N}) tabDp41E4N_{N} = true := by decide +kernel",
+        f"def tabE6SubP60_{N} : List Int := {common.fmt_list_int(e6_sub_p60_c)}",
+        f"theorem tabE6SubP60_{N}_eq : eqTruncT {K_cm} (subT {K_cm} e6C_val_{N} (scaleT ({p60}) {K_cm} e6NC_val_{N})) tabE6SubP60_{N} = true := by decide +kernel",
+        f"def tabDp61E6N_{N} : List Int := {common.fmt_list_int(dp61_e6N_c)}",
+        f"theorem tabDp61E6N_{N}_eq : eqTruncT {K_cm} (scaleT ({dp61}) {K_cm} e6NC_val_{N}) tabDp61E6N_{N} = true := by decide +kernel",
+        f"def tabE4SubP4im_{N} : List Int := {common.fmt_list_int(e4_sub_p4im_c)}",
+        f"theorem tabE4SubP4im_{N}_eq : eqTruncT {K_cm} (subT {K_cm} e4C_val_{N} (scaleT ({p4_im}) {K_cm} e4NC_val_{N})) tabE4SubP4im_{N} = true := by decide +kernel",
+        f"def tabP41E4N_{N} : List Int := {common.fmt_list_int(p41_e4N_c)}",
+        f"theorem tabP41E4N_{N}_eq : eqTruncT {K_cm} (scaleT ({p41}) {K_cm} e4NC_val_{N}) tabP41E4N_{N} = true := by decide +kernel",
+        f"def tabE6SubP6im_{N} : List Int := {common.fmt_list_int(e6_sub_p6im_c)}",
+        f"theorem tabE6SubP6im_{N}_eq : eqTruncT {K_cm} (subT {K_cm} e6C_val_{N} (scaleT ({p6_im}) {K_cm} e6NC_val_{N})) tabE6SubP6im_{N} = true := by decide +kernel",
+        f"def tabP61E6N_{N} : List Int := {common.fmt_list_int(p61_e6N_c)}",
+        f"theorem tabP61E6N_{N}_eq : eqTruncT {K_cm} (scaleT ({p61}) {K_cm} e6NC_val_{N}) tabP61E6N_{N} = true := by decide +kernel",
+        "",
+    ])
+
+    for bi in active_fg:
+        tag = fg["basis_tags"][bi]
+        if tag[0] == "th":
+            i = tag[1]
+            mrlines.append(f"def tabFgC_{N}_{bi} : List Int := thC_val_{N}_{i}")
+            mrlines.append(f"def tabDFgC_{N}_{bi} : List Int := dthC_val_{N}_{i}")
+        elif tag[0] == "e4":
+            mrlines.append(f"def tabFgC_{N}_{bi} : List Int := e4C_val_{N}")
+            mrlines.append(f"def tabDFgC_{N}_{bi} : List Int := de4C_val_{N}")
+        elif tag[0] == "e4N":
+            mrlines.append(f"def tabFgC_{N}_{bi} : List Int := e4NC_val_{N}")
+            mrlines.append(f"def tabDFgC_{N}_{bi} : List Int := de4NC_val_{N}")
+        else:
+            i, j = tag[1], tag[2]
+            mrlines.append(f"def tabFgC_{N}_{bi} : List Int := {common.fmt_list_int(fg_b_c[bi])}")
+            mrlines.append(f"theorem tabFgC_{N}_{bi}_eq : eqTruncT {K_cm} (mulT {K_cm} thC_val_{N}_{i} thC_val_{N}_{j}) tabFgC_{N}_{bi} = true := by decide +kernel")
+            mrlines.append(f"def tabDFgC_{N}_{bi} : List Int := {common.fmt_list_int(dfg_b_c[bi])}")
+            mrlines.append(f"theorem tabDFgC_{N}_{bi}_eq : eqTruncT {K_cm} (addT {K_cm} (mulT {K_cm} dthC_val_{N}_{i} thC_val_{N}_{j}) (mulT {K_cm} thC_val_{N}_{i} dthC_val_{N}_{j})) tabDFgC_{N}_{bi} = true := by decide +kernel")
+
+    def _fold_addT_cm(ps: Sequence[str]) -> str:
+        acc = ps[0]
+        for p in ps[1:]:
+            acc = f"addT {K_cm} ({acc}) ({p})"
+        return acc
+
+    mrlines.extend([
+        "",
+        f"def tabFc_expr_{N} : List Int := {_fold_addT_cm([f'scaleT ({c}) {K_cm} tabFgC_{N}_{bi}' for c, bi in f_nz])}",
+        f"def tabFc_val_{N} : List Int := {common.fmt_list_int(F_c)}",
+        f"theorem tabFc_{N}_eq : eqTruncT {K_cm} tabFc_expr_{N} tabFc_val_{N} = true := by decide +kernel",
+        f"def tabGc_expr_{N} : List Int := {_fold_addT_cm([f'scaleT ({c}) {K_cm} tabFgC_{N}_{bi}' for c, bi in g_nz])}",
+        f"def tabGc_val_{N} : List Int := {common.fmt_list_int(G_c)}",
+        f"theorem tabGc_{N}_eq : eqTruncT {K_cm} tabGc_expr_{N} tabGc_val_{N} = true := by decide +kernel",
+        f"def tabDFc_expr_{N} : List Int := {_fold_addT_cm([f'scaleT ({c}) {K_cm} tabDFgC_{N}_{bi}' for c, bi in f_nz])}",
+        f"def tabDFc_val_{N} : List Int := {common.fmt_list_int(dF_c)}",
+        f"theorem tabDFc_{N}_eq : eqTruncT {K_cm} tabDFc_expr_{N} tabDFc_val_{N} = true := by decide +kernel",
+        f"def tabDGc_expr_{N} : List Int := {_fold_addT_cm([f'scaleT ({c}) {K_cm} tabDFgC_{N}_{bi}' for c, bi in g_nz])}",
+        f"def tabDGc_val_{N} : List Int := {common.fmt_list_int(dG_c)}",
+        f"theorem tabDGc_{N}_eq : eqTruncT {K_cm} tabDGc_expr_{N} tabDGc_val_{N} = true := by decide +kernel",
+        f"def tabPhic_expr_{N} : List Int := {_fold_addT_cm([f'scaleT ({c}) {K_cm} thC_val_{N}_{idx}' for idx, c in nf_terms])}",
+        f"def tabPhic_val_{N} : List Int := {common.fmt_list_int(Phi_c)}",
+        f"theorem tabPhic_{N}_eq : eqTruncT {K_cm} tabPhic_expr_{N} tabPhic_val_{N} = true := by decide +kernel",
+        f"def tabHc_val_{N} : List Int := {common.fmt_list_int(H_c)}",
+        f"theorem tabHc_{N}_eq : eqTruncT {K_cm} (subT {K_cm} (mulT {K_cm} tabFc_val_{N} tabDGc_val_{N}) (mulT {K_cm} tabGc_val_{N} tabDFc_val_{N})) tabHc_val_{N} = true := by decide +kernel",
+        "",
+    ])
+    targ_mul_rhs = {
+        "F": (f"tabFc_val_{N}", f"tabE4E6C_val_{N}" if wt == 4 else f"tabE4_3C_val_{N}"),
+        "G": (f"tabGc_val_{N}", f"tabE4E6C_val_{N}" if wt == 4 else f"tabE4_3C_val_{N}"),
+        "phi": (f"tabPhic_val_{N}", f"tabE4_3C_val_{N}"),
+        "H": (f"tabHc_val_{N}", f"e4C_val_{N}" if wt == 4 else f"tabE4_2C_val_{N}"),
+    }
+    for k in t_names:
+        lhs_t, rhs_t = targ_mul_rhs[k]
+        mrlines.append(f"def tabTarg_{N}_{k}_val : List Int := {common.fmt_list_int(targ_c[k])}")
+        mrlines.append(f"theorem tabTarg_{N}_{k}_eq : eqTruncT {K_cm} (mulT {K_cm} {lhs_t} {rhs_t}) tabTarg_{N}_{k}_val = true := by decide +kernel")
+    mrlines.extend(["", f"end TauTrack.Level{N}", ""])
+    p_base_raw = out_dir / f"BaseCert{N}_Base_Raw.lean"
+    _write(p_base_raw, "\n".join(mrlines))
+    written.append(p_base_raw)
+
+    # --- 1b. Emit chunked monomial checkpoint files BaseCert<N>_{M10,M8}_<c>_Raw.lean ---
+    chunk_sz = 40
+    mon_raw_imports: List[str] = [f"TauTrack.Level{N}.BaseCert{N}_Base_Raw"]
+    for wpref, act_list, tags, mon_tbl in [
+        ("M10", act10, b10_tags, mon10_c),
+        ("M8", act8, b8_tags, mon8_c),
+    ]:
+        chunks = [act_list[pos : pos + chunk_sz] for pos in range(0, len(act_list), chunk_sz)]
+        for ci, idxs in enumerate(chunks):
+            cl = [
+                HEADER,
+                f"import TauTrack.Level{N}.BaseCert{N}_Base_Raw",
+                "",
+                "/-!",
+                f"# Zero-import `PolyTruncPure` {wpref} monomials (chunk {ci}) for `{spec.label}`",
+                "-/",
+                "",
+                f"namespace TauTrack.Level{N}",
+                "",
+                "open TauTrack.HeegnerDenom.PolyTruncPure",
+                "",
+            ]
+            for i in idxs:
+                cl.append(f"def tab{wpref}_expr_{N}_{i} : List Int := {_monomial_tabC(tags[i], N, K_cm)}")
+                cl.append(f"def tab{wpref}_{N}_{i} : List Int := {common.fmt_list_int(mon_tbl[i])}")
+                cl.append(f"theorem tab{wpref}_{N}_{i}_eq : eqTruncT {K_cm} tab{wpref}_expr_{N}_{i} tab{wpref}_{N}_{i} = true := by decide +kernel")
+            cl.extend(["", f"end TauTrack.Level{N}", ""])
+            p_mc = out_dir / f"BaseCert{N}_{wpref}_{ci}_Raw.lean"
+            _write(p_mc, "\n".join(cl))
+            written.append(p_mc)
+            mon_raw_imports.append(f"TauTrack.Level{N}.BaseCert{N}_{wpref}_{ci}_Raw")
+
+    # --- 1c. Emit umbrella BaseCert<N>_Mon_Raw.lean (imports Base + M10/M8 chunks + M2 aliases) ---
+    u_mon_raw = [
+        HEADER,
+        *[f"import {imp}" for imp in mon_raw_imports],
+        "",
+        "/-!",
+        f"# Shared zero-import `PolyTruncPure` monomial tables for `{spec.label}` (Sturm {M_cm})",
+        "-/",
+        "",
+        f"namespace TauTrack.Level{N}",
+        "",
+        "open TauTrack.HeegnerDenom.PolyTruncPure",
+        "",
+    ]
+    for i in act2:
+        u_mon_raw.append(f"def tabM2_{N}_{i} : List Int := {_monomial_tabC(b2_tags[i], N, K_cm)}")
+    u_mon_raw.extend(["", f"end TauTrack.Level{N}", ""])
+    p_mon_raw = out_dir / f"BaseCert{N}_Mon_Raw.lean"
+    _write(p_mon_raw, "\n".join(u_mon_raw))
+    written.append(p_mon_raw)
+
+    # --- 2. Emit BaseCert<N>_{F,G,phi,H}_Raw.lean ---
+    def _tree_a_tab(pairs, wpref: str) -> str:
+        if not pairs:
+            return "[]"
+        parts = [f"scaleT ({v}) {K_cm} tab{wpref}_{N}_{i}" for i, v in pairs]
+        return _fold_tree(parts, lambda a, b: f"addT {K_cm} ({a}) ({b})")
+
+    for k in t_names:
+        d = decomps[k]
+        krlines = [
+            HEADER,
+            f"import TauTrack.Level{N}.BaseCert{N}_Mon_Raw",
+            "",
+            "/-!",
+            f"# Zero-import `PolyTruncPure` weight-14 CM check for `{spec.label}` target `{k}` (Sturm {M_cm})",
+            "-/",
+            "",
+            f"namespace TauTrack.Level{N}",
+            "",
+            "open TauTrack.HeegnerDenom.PolyTruncPure",
+            "",
+        ]
+        for fld, wpref, mon_tbl in [
+            ("A10", "M10", mon10_c),
+            ("A11", "M10", mon10_c),
+            ("A20", "M8", mon8_c),
+            ("A21", "M8", mon8_c),
+        ]:
+            if d[fld]:
+                val = _comb_mon_c(d[fld], mon_tbl)
+                krlines.append(f"def tab{fld}_expr_{N}_{k} : List Int := {_tree_a_tab(d[fld], wpref)}")
+                krlines.append(f"def tab{fld}_{N}_{k} : List Int := {common.fmt_list_int(val)}")
+                krlines.append("set_option maxRecDepth 200000 in")
+                krlines.append(
+                    f"theorem tab{fld}_{N}_{k}_eq : eqTruncT {K_cm} tab{fld}_expr_{N}_{k} tab{fld}_{N}_{k} = true := by decide +kernel"
+                )
+            else:
+                krlines.append(f"def tab{fld}_{N}_{k} : List Int := []")
+        for fld, wpref in [("A30", "M2"), ("A31", "M2")]:
+            krlines.append(f"def tab{fld}_{N}_{k} : List Int := {_tree_a_tab(d[fld], wpref)}")
+        krlines.extend([
+            "",
+            f"def tabRe_{N}_{k} : List Int :=",
+            f"  subT {K_cm} (scaleT ({d['D']}) {K_cm} tabTarg_{N}_{k}_val)",
+            f"    (addT {K_cm} (addT {K_cm} (addT {K_cm}",
+            f"      (scaleT ({d['c0']}) {K_cm} tabE42E6C_val_{N})",
+            f"      (subT {K_cm} (mulT {K_cm} tabA10_{N}_{k} tabE4SubP40_{N}) (mulT {K_cm} tabA11_{N}_{k} tabDp41E4N_{N})))",
+            f"      (subT {K_cm} (mulT {K_cm} tabA20_{N}_{k} tabE6SubP60_{N}) (mulT {K_cm} tabA21_{N}_{k} tabDp61E6N_{N})))",
+            f"      (mulT {K_cm} tabA30_{N}_{k} tabZDelC_val_{N}))",
+            "",
+            f"def tabIm_{N}_{k} : List Int :=",
+            f"  addT {K_cm} (addT {K_cm} (addT {K_cm}",
+            f"    (scaleT ({d['c1']}) {K_cm} tabE42E6C_val_{N})",
+            f"    (subT {K_cm} (mulT {K_cm} tabA11_{N}_{k} tabE4SubP4im_{N}) (mulT {K_cm} tabA10_{N}_{k} tabP41E4N_{N})))",
+            f"    (subT {K_cm} (mulT {K_cm} tabA21_{N}_{k} tabE6SubP6im_{N}) (mulT {K_cm} tabA20_{N}_{k} tabP61E6N_{N})))",
+            f"    (mulT {K_cm} tabA31_{N}_{k} tabZDelC_val_{N})",
+            "",
+            "set_option maxRecDepth 200000 in",
+            f"theorem re_{N}_{k}_zero : allZeroT {K_cm} tabRe_{N}_{k} = true := by decide +kernel",
+            "",
+            "set_option maxRecDepth 200000 in",
+            f"theorem im_{N}_{k}_zero : allZeroT {K_cm} tabIm_{N}_{k} = true := by decide +kernel",
+            "",
+            f"end TauTrack.Level{N}",
+            "",
+        ])
+        pk_raw = out_dir / f"BaseCert{N}_{k}_Raw.lean"
+        _write(pk_raw, "\n".join(krlines))
+        written.append(pk_raw)
+
+    # --- 3. Emit BaseCert<N>_Mon.lean ---
+    mlines = [
+        HEADER,
+        f"import TauTrack.Level{N}.X0{N}",
+        f"import TauTrack.Level{N}.EtaCert{N}",
+        f"import TauTrack.Level{N}.BaseCert{N}_Mon_Raw",
+        "import TauTrack.HeegnerDenom.PolyTruncBridge",
+        "import TauTrack.HeegnerDenom.CmIdealFourteen",
+        "",
+        "/-!",
+        f"# Shared `TCert` certificates and `q`-expansion maps for weight-14 CM ideal of `{spec.label}`",
+        "-/",
+        "",
+        "open UpperHalfPlane hiding I",
+        "open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup",
+        "open PowerSeries",
+        "open scoped MatrixGroups",
+        "",
+        "noncomputable section",
+        "",
+        f"namespace TauTrack.Level{N}",
+        "",
+        "open TauTrack.Siegel TauTrack.BSDLadder.Kronecker TauTrack.BSDLadder.ThetaParam",
+        "open TauTrack.BSDLadder.X0ThirtySeven (zN zT)",
+        "open TauTrack.BSDLadder.X0ThreeEightyNine (AgreeTo)",
+        "open TauTrack.HeegnerDenom.PolyTruncPure TauTrack.HeegnerDenom.PolyTruncBridge",
+        "open TauTrack.HeegnerDenom.DeltaFormN TauTrack.HeegnerDenom.CmIdealFourteen",
+        "open TauTrack.HeegnerBridge.Instances",
+        "",
+        f"private theorem fact_prime_{N}_cm_mon : Fact (Nat.Prime {N}) := ⟨prime_{N}⟩",
+        f"attribute [local instance] fact_prime_{N}_cm_mon",
+        "",
+        f"private theorem agree_thC_{N} {{k : ℕ}} (hk : k < {data['nlat']}) :",
+        f"    AgreeTo {M_cm} (thetaZ (lat{N} k)) (zN (shC_{N} k)) := fun n hn ↦ by",
+        f"  have htake (l : List ℕ) : zN (l.take {K_cm}) n = zN l n := by",
+        f"    simp only [zN, List.getD_eq_getElem?_getD, List.getElem?_take_of_lt (by omega : n < {K_cm})]",
+        f"  simpa [shC_{N}, htake] using agree{N}_sturm k hk n (by omega)",
+        "",
+    ]
+    for k in sorted(used_cm_lats):
+        mlines.append(
+            f"theorem tcert_thC_{N}_{k} : TCert {M_cm} (thetaZ g{N}_{k}) thC_val_{N}_{k} := "
+            f"(TCert.of_agreeTo_zN (agree_thC_{N} (k := {k}) (by decide))).congr thC_{N}_{k}_eq"
+        )
+    for k in sorted(diff_cm_lats):
+        mlines.append(
+            f"theorem tcert_dthC_{N}_{k} : TCert {M_cm} (Szpiro.Cartier.theta (thetaZ g{N}_{k})) dthC_val_{N}_{k} := "
+            f"(tcert_thC_{N}_{k}.theta).congr dthC_{N}_{k}_eq"
+        )
+    mlines.append("")
+
+    base_certs = [
+        ("e4", "e4Z", f"agreeZ_e4_{N}", f"e4Tab{N}"),
+        ("e4N", f"e4NZ {N}", f"agreeZ_e4N_{N}", f"e4NTab{N}"),
+        ("e6", "e6Z", f"agreeZ_e6_{N}", f"e6Tab{N}"),
+        ("e6N", f"e6NZ {N}", f"agreeZ_e6N_{N}", f"e6NTab{N}"),
+        ("pent", "PowerSeries.pentagonalSeries ℤ", f"agreeZ_pent{N}", f"pentTab{N}"),
+    ]
+    if uses_de4:
+        base_certs.append(("de4", "Szpiro.Cartier.theta e4Z", f"agreeZ_de4_{N}", f"de4Tab{N}"))
+    if uses_de4N:
+        base_certs.append(("de4N", f"Szpiro.Cartier.theta (e4NZ {N})", f"agreeZ_de4N_{N}", f"de4NTab{N}"))
+    for nm, ser, agree_thm, tab in base_certs:
+        mlines.extend([
+            f"theorem tcert_{nm}C_{N} : TCert {M_cm} ({ser}) {nm}C_val_{N} :=",
+            f"  (TCert.of_agreeTo_zT (fun n hn ↦ by",
+            f"    have htake : zT ({tab}.take {K_cm}) n = zT {tab} n := by",
+            f"      simp only [zT, List.getD_eq_getElem?_getD, List.getElem?_take_of_lt (by omega : n < {K_cm})]",
+            f"    simpa [htake] using {agree_thm} n (by omega))).congr {nm}C_{N}_eq",
+        ])
+
+    mlines.extend([
+        "",
+        f"def E4_2Z_{N} : ℤ⟦X⟧ := e4Z * e4Z",
+        f"def E4_3Z_{N} : ℤ⟦X⟧ := E4_2Z_{N} * e4Z",
+        f"def E4E6Z_{N} : ℤ⟦X⟧ := e4Z * e6Z",
+        f"def E42E6Z_{N} : ℤ⟦X⟧ := E4_2Z_{N} * e6Z",
+        f"def ZDelZ_{N} : ℤ⟦X⟧ := E4_3Z_{N} - C {_fmt_int_paren(j0)} * deltaZ",
+        "",
+        f"def E4_2MF_{N} : ModularForm (Γ {N}) 8 := ModularForm.mcast (by norm_num) ((e4Form {N}).mul (e4Form {N}))",
+        f"def E4_3MF_{N} : ModularForm (Γ {N}) 12 := ModularForm.mcast (by norm_num) (E4_2MF_{N}.mul (e4Form {N}))",
+        f"def E4E6MF_{N} : ModularForm (Γ {N}) 10 := ModularForm.mcast (by norm_num) ((e4Form {N}).mul (e6Form {N}))",
+        f"def E42E6MF_{N} : ModularForm (Γ {N}) 14 := ModularForm.mcast (by norm_num) (E4_2MF_{N}.mul (e6Form {N}))",
+        f"def ZDelMF_{N} : ModularForm (Γ {N}) 12 := E4_3MF_{N} - ({_fmt_int_paren(j0)} : ℂ) • deltaFormN {N}",
+        "",
+        f"theorem tcert_E4_2C_{N} : TCert {M_cm} E4_2Z_{N} tabE4_2C_val_{N} := (tcert_e4C_{N}.mul tcert_e4C_{N}).congr tabE4_2C_{N}_eq",
+        f"theorem tcert_E4_3C_{N} : TCert {M_cm} E4_3Z_{N} tabE4_3C_val_{N} := (tcert_E4_2C_{N}.mul tcert_e4C_{N}).congr tabE4_3C_{N}_eq",
+        f"theorem tcert_E4E6C_{N} : TCert {M_cm} E4E6Z_{N} tabE4E6C_val_{N} := (tcert_e4C_{N}.mul tcert_e6C_{N}).congr tabE4E6C_{N}_eq",
+        f"theorem tcert_E42E6C_{N} : TCert {M_cm} E42E6Z_{N} tabE42E6C_val_{N} := (tcert_E4_2C_{N}.mul tcert_e6C_{N}).congr tabE42E6C_{N}_eq",
+        f"theorem tcert_DelC_{N} : TCert {M_cm} deltaZ tabDelC_val_{N} := by",
+        f"  have hp2 : TCert {M_cm} (PowerSeries.pentagonalSeries ℤ ^ 2) tabP2C_val_{N} := by",
+        f"    rw [sq]; exact (tcert_pentC_{N}.mul tcert_pentC_{N}).congr tabP2C_{N}_eq",
+        f"  have hp4 : TCert {M_cm} (PowerSeries.pentagonalSeries ℤ ^ 4) tabP4C_val_{N} := by",
+        f"    rw [show (4 : ℕ) = 2 + 2 by rfl, pow_add]; exact (hp2.mul hp2).congr tabP4C_{N}_eq",
+        f"  have hp8 : TCert {M_cm} (PowerSeries.pentagonalSeries ℤ ^ 8) tabP8C_val_{N} := by",
+        f"    rw [show (8 : ℕ) = 4 + 4 by rfl, pow_add]; exact (hp4.mul hp4).congr tabP8C_{N}_eq",
+        f"  have hp12 : TCert {M_cm} (PowerSeries.pentagonalSeries ℤ ^ 12) tabP12C_val_{N} := by",
+        f"    rw [show (12 : ℕ) = 8 + 4 by rfl, pow_add]; exact (hp8.mul hp4).congr tabP12C_{N}_eq",
+        f"  have hp24 : TCert {M_cm} (PowerSeries.pentagonalSeries ℤ ^ 24) tabP24C_val_{N} := by",
+        f"    rw [show (24 : ℕ) = 12 + 12 by rfl, pow_add]; exact (hp12.mul hp12).congr tabP24C_{N}_eq",
+        "  have hdel : deltaZ = PowerSeries.X ^ 1 * PowerSeries.pentagonalSeries ℤ ^ 24 := by simp [deltaZ]",
+        f"  rw [hdel]; exact (hp24.X_pow_mul).congr tabDelC_{N}_eq",
+        f"theorem tcert_ZDelC_{N} : TCert {M_cm} ZDelZ_{N} tabZDelC_val_{N} :=",
+        f"  (tcert_E4_3C_{N}.sub (TCert.C_mul ({j0}) tcert_DelC_{N})).congr tabZDelC_{N}_eq",
+        "",
+        f"theorem tcert_E4SubP40_{N} : TCert {M_cm} (e4Z - C ({p40}) * e4NZ {N}) tabE4SubP40_{N} :=",
+        f"  (tcert_e4C_{N}.sub (TCert.C_mul ({p40}) tcert_e4NC_{N})).congr tabE4SubP40_{N}_eq",
+        f"theorem tcert_Dp41E4N_{N} : TCert {M_cm} (C ({dp41}) * e4NZ {N}) tabDp41E4N_{N} :=",
+        f"  (TCert.C_mul ({dp41}) tcert_e4NC_{N}).congr tabDp41E4N_{N}_eq",
+        f"theorem tcert_E6SubP60_{N} : TCert {M_cm} (e6Z - C ({p60}) * e6NZ {N}) tabE6SubP60_{N} :=",
+        f"  (tcert_e6C_{N}.sub (TCert.C_mul ({p60}) tcert_e6NC_{N})).congr tabE6SubP60_{N}_eq",
+        f"theorem tcert_Dp61E6N_{N} : TCert {M_cm} (C ({dp61}) * e6NZ {N}) tabDp61E6N_{N} :=",
+        f"  (TCert.C_mul ({dp61}) tcert_e6NC_{N}).congr tabDp61E6N_{N}_eq",
+        f"theorem tcert_E4SubP4im_{N} : TCert {M_cm} (e4Z - C ({p4_im}) * e4NZ {N}) tabE4SubP4im_{N} :=",
+        f"  (tcert_e4C_{N}.sub (TCert.C_mul ({p4_im}) tcert_e4NC_{N})).congr tabE4SubP4im_{N}_eq",
+        f"theorem tcert_P41E4N_{N} : TCert {M_cm} (C ({p41}) * e4NZ {N}) tabP41E4N_{N} :=",
+        f"  (TCert.C_mul ({p41}) tcert_e4NC_{N}).congr tabP41E4N_{N}_eq",
+        f"theorem tcert_E6SubP6im_{N} : TCert {M_cm} (e6Z - C ({p6_im}) * e6NZ {N}) tabE6SubP6im_{N} :=",
+        f"  (tcert_e6C_{N}.sub (TCert.C_mul ({p6_im}) tcert_e6NC_{N})).congr tabE6SubP6im_{N}_eq",
+        f"theorem tcert_P61E6N_{N} : TCert {M_cm} (C ({p61}) * e6NZ {N}) tabP61E6N_{N} :=",
+        f"  (TCert.C_mul ({p61}) tcert_e6NC_{N}).congr tabP61E6N_{N}_eq",
+        "",
+        f"theorem map_E4_2Z_{N} : PowerSeries.map (Int.castRingHom ℂ) E4_2Z_{N} = qExpansion 1 E4_2MF_{N} := by",
+        f"  rw [E4_2Z_{N}, map_mul, map_e4Z {N}, E4_2MF_{N}, ModularForm.qExpansion_mcast, qExpansion_mul']",
+        f"theorem map_E4_3Z_{N} : PowerSeries.map (Int.castRingHom ℂ) E4_3Z_{N} = qExpansion 1 E4_3MF_{N} := by",
+        f"  rw [E4_3Z_{N}, map_mul, map_E4_2Z_{N}, map_e4Z {N}, E4_3MF_{N}, ModularForm.qExpansion_mcast, qExpansion_mul']",
+        f"theorem map_E4E6Z_{N} : PowerSeries.map (Int.castRingHom ℂ) E4E6Z_{N} = qExpansion 1 E4E6MF_{N} := by",
+        f"  rw [E4E6Z_{N}, map_mul, map_e4Z {N}, map_e6Z {N}, E4E6MF_{N}, ModularForm.qExpansion_mcast, qExpansion_mul']",
+        f"theorem map_E42E6Z_{N} : PowerSeries.map (Int.castRingHom ℂ) E42E6Z_{N} = qExpansion 1 E42E6MF_{N} := by",
+        f"  rw [E42E6Z_{N}, map_mul, map_E4_2Z_{N}, map_e6Z {N}, E42E6MF_{N}, ModularForm.qExpansion_mcast, qExpansion_mul']",
+        f"theorem qExp_mf_add_{N} {{w : ℤ}} (A B : ModularForm (Γ {N}) w) :",
+        "    qExpansion 1 (⇑(A + B)) = qExpansion 1 (⇑A) + qExpansion 1 (⇑B) := by",
+        f"  have hA := ModularFormClass.analyticAt_cuspFunction_zero A one_pos (one_mem_strictPeriods_Gamma0_map {N})",
+        f"  have hB := ModularFormClass.analyticAt_cuspFunction_zero B one_pos (one_mem_strictPeriods_Gamma0_map {N})",
+        "  exact UpperHalfPlane.qExpansion_add hA hB",
+        "",
+        f"theorem qExp_mf_sub_{N} {{w : ℤ}} (A B : ModularForm (Γ {N}) w) :",
+        "    qExpansion 1 (⇑(A - B)) = qExpansion 1 (⇑A) - qExpansion 1 (⇑B) := by",
+        f"  have hA := ModularFormClass.analyticAt_cuspFunction_zero A one_pos (one_mem_strictPeriods_Gamma0_map {N})",
+        f"  have hB := ModularFormClass.analyticAt_cuspFunction_zero B one_pos (one_mem_strictPeriods_Gamma0_map {N})",
+        "  exact UpperHalfPlane.qExpansion_sub hA hB",
+        "",
+        f"theorem qExp_mf_smul_{N} {{w : ℤ}} (c : ℂ) (A : ModularForm (Γ {N}) w) :",
+        "    qExpansion 1 (⇑(c • A)) = c • qExpansion 1 (⇑A) := by",
+        f"  have hA := ModularFormClass.analyticAt_cuspFunction_zero A one_pos (one_mem_strictPeriods_Gamma0_map {N})",
+        "  exact UpperHalfPlane.qExpansion_smul hA c",
+        "",
+        f"theorem qExp_mf_zero_{N} {{w : ℤ}} :",
+        f"    qExpansion 1 (⇑(0 : ModularForm (Γ {N}) w)) = 0 := by",
+        f"  rw [qExpansion_eq_qExpansionAt (0 : ModularForm (Γ {N}) w), map_zero]",
+        "",
+        f"theorem map_ZDelZ_{N} : PowerSeries.map (Int.castRingHom ℂ) ZDelZ_{N} = qExpansion 1 ZDelMF_{N} := by",
+        f"  rw [ZDelZ_{N}, ZDelMF_{N}, qExp_mf_sub_{N}, qExp_mf_smul_{N}, map_sub, map_mul, map_C, map_E4_3Z_{N}, map_deltaZ {N}, smul_eq_C_mul]",
+        "  simp only [eq_intCast, Int.cast_ofNat]" if j0 >= 0 else "  simp only [eq_intCast, Int.cast_neg, Int.cast_ofNat]",
+        "",
+    ])
+
+    for bi in active_fg:
+        tag = fg["basis_tags"][bi]
+        if tag[0] == "th":
+            i = tag[1]
+            mlines.append(f"private theorem tcert_fgC_{N}_{bi} : TCert {M_cm} bZ_{N}_{bi} tabFgC_{N}_{bi} := tcert_thC_{N}_{i}")
+            mlines.append(f"private theorem tcert_dfgC_{N}_{bi} : TCert {M_cm} (Szpiro.Cartier.theta bZ_{N}_{bi}) tabDFgC_{N}_{bi} := tcert_dthC_{N}_{i}")
+        elif tag[0] == "e4":
+            mlines.append(f"private theorem tcert_fgC_{N}_{bi} : TCert {M_cm} bZ_{N}_{bi} tabFgC_{N}_{bi} := tcert_e4C_{N}")
+            mlines.append(f"private theorem tcert_dfgC_{N}_{bi} : TCert {M_cm} (Szpiro.Cartier.theta bZ_{N}_{bi}) tabDFgC_{N}_{bi} := tcert_de4C_{N}")
+        elif tag[0] == "e4N":
+            mlines.append(f"private theorem tcert_fgC_{N}_{bi} : TCert {M_cm} bZ_{N}_{bi} tabFgC_{N}_{bi} := tcert_e4NC_{N}")
+            mlines.append(f"private theorem tcert_dfgC_{N}_{bi} : TCert {M_cm} (Szpiro.Cartier.theta bZ_{N}_{bi}) tabDFgC_{N}_{bi} := tcert_de4NC_{N}")
+        else:
+            i, j = tag[1], tag[2]
+            mlines.append(f"private theorem tcert_fgC_{N}_{bi} : TCert {M_cm} bZ_{N}_{bi} tabFgC_{N}_{bi} := (tcert_thC_{N}_{i}.mul tcert_thC_{N}_{j}).congr tabFgC_{N}_{bi}_eq")
+            mlines.append(f"private theorem tcert_dfgC_{N}_{bi} : TCert {M_cm} (Szpiro.Cartier.theta bZ_{N}_{bi}) tabDFgC_{N}_{bi} := by")
+            mlines.append(f"  rw [bZ_{N}_{bi}, Szpiro.Cartier.theta_mul]")
+            mlines.append(f"  exact ((tcert_dthC_{N}_{i}.mul tcert_thC_{N}_{j}).add (tcert_thC_{N}_{i}.mul tcert_dthC_{N}_{j})).congr tabDFgC_{N}_{bi}_eq")
+
+    def _tcert_fg_sum(pairs, cpref: str) -> str:
+        parts = [f"(TCert.C_mul ({c}) {cpref}_{N}_{bi})" for c, bi in pairs]
+        acc = parts[0]
+        for p in parts[1:]:
+            acc = f"({acc}).add {p}"
+        return acc
+
+    def _tcert_nf_sum() -> str:
+        parts = [f"(TCert.C_mul ({c}) tcert_thC_{N}_{idx})" for idx, c in nf_terms]
+        acc = parts[0]
+        for p in parts[1:]:
+            acc = f"({acc}).add {p}"
+        return acc
+
+    mlines.extend([
+        f"theorem tcert_Fc_{N} : TCert {M_cm} F{N} tabFc_val_{N} := ({_tcert_fg_sum(f_nz, 'tcert_fgC')}).congr tabFc_{N}_eq",
+        f"theorem tcert_Gc_{N} : TCert {M_cm} G{N} tabGc_val_{N} := ({_tcert_fg_sum(g_nz, 'tcert_fgC')}).congr tabGc_{N}_eq",
+        f"theorem tcert_dFc_{N} : TCert {M_cm} (Szpiro.Cartier.theta F{N}) tabDFc_val_{N} := by",
+        f"  rw [F{N}]; simp only [Szpiro.Cartier.theta_add, Szpiro.Cartier.theta_C_mul]",
+        f"  exact ({_tcert_fg_sum(f_nz, 'tcert_dfgC')}).congr tabDFc_{N}_eq",
+        f"theorem tcert_dGc_{N} : TCert {M_cm} (Szpiro.Cartier.theta G{N}) tabDGc_val_{N} := by",
+        f"  rw [G{N}]; simp only [Szpiro.Cartier.theta_add, Szpiro.Cartier.theta_C_mul]",
+        f"  exact ({_tcert_fg_sum(g_nz, 'tcert_dfgC')}).congr tabDGc_{N}_eq",
+        f"theorem tcert_Phic_{N} : TCert {M_cm} phi{N} tabPhic_val_{N} := ({_tcert_nf_sum()}).congr tabPhic_{N}_eq",
+        f"theorem tcert_Hc_{N} : TCert {M_cm} h{N} tabHc_val_{N} := ((tcert_Fc_{N}.mul tcert_dGc_{N}).sub (tcert_Gc_{N}.mul tcert_dFc_{N})).congr tabHc_{N}_eq",
+        "",
+    ])
+
+    if wt == 4:
+        targ_spec = {
+            "F": (f"F{N} * E4E6Z_{N}", f"ModularForm.mcast (by norm_num) (F{N}MF.mul E4E6MF_{N})", f"(tcert_Fc_{N}.mul tcert_E4E6C_{N}).congr tabTarg_{N}_F_eq", f"map_F{N}", f"map_E4E6Z_{N}"),
+            "G": (f"G{N} * E4E6Z_{N}", f"ModularForm.mcast (by norm_num) (G{N}MF.mul E4E6MF_{N})", f"(tcert_Gc_{N}.mul tcert_E4E6C_{N}).congr tabTarg_{N}_G_eq", f"map_G{N}", f"map_E4E6Z_{N}"),
+            "phi": (f"phi{N} * E4_3Z_{N}", f"ModularForm.mcast (by norm_num) (phi{N}MF.mul E4_3MF_{N})", f"(tcert_Phic_{N}.mul tcert_E4_3C_{N}).congr tabTarg_{N}_phi_eq", f"map_phi{N}", f"map_E4_3Z_{N}"),
+            "H": (f"h{N} * e4Z", f"ModularForm.mcast (by norm_num) (h{N}MF.mul (e4Form {N}))", f"(tcert_Hc_{N}.mul tcert_e4C_{N}).congr tabTarg_{N}_H_eq", f"map_h{N}", f"map_e4Z {N}"),
+        }
+    else:
+        targ_spec = {
+            "F": (f"F{N} * E4_3Z_{N}", f"ModularForm.mcast (by norm_num) (F{N}MF.mul E4_3MF_{N})", f"(tcert_Fc_{N}.mul tcert_E4_3C_{N}).congr tabTarg_{N}_F_eq", f"map_F{N}", f"map_E4_3Z_{N}"),
+            "G": (f"G{N} * E4_3Z_{N}", f"ModularForm.mcast (by norm_num) (G{N}MF.mul E4_3MF_{N})", f"(tcert_Gc_{N}.mul tcert_E4_3C_{N}).congr tabTarg_{N}_G_eq", f"map_G{N}", f"map_E4_3Z_{N}"),
+            "phi": (f"phi{N} * E4_3Z_{N}", f"ModularForm.mcast (by norm_num) (phi{N}MF.mul E4_3MF_{N})", f"(tcert_Phic_{N}.mul tcert_E4_3C_{N}).congr tabTarg_{N}_phi_eq", f"map_phi{N}", f"map_E4_3Z_{N}"),
+            "H": (f"h{N} * E4_2Z_{N}", f"ModularForm.mcast (by norm_num) (h{N}MF.mul E4_2MF_{N})", f"(tcert_Hc_{N}.mul tcert_E4_2C_{N}).congr tabTarg_{N}_H_eq", f"map_h{N}", f"map_E4_2Z_{N}"),
+        }
+    for k in t_names:
+        tz, tmf, tcert, m1, m2 = targ_spec[k]
+        mlines.append(f"def targZ_{N}_{k} : ℤ⟦X⟧ := {tz}")
+        mlines.append(f"def targMF_{N}_{k} : ModularForm (Γ {N}) 14 := {tmf}")
+        mlines.append(f"theorem tcert_targ_{N}_{k} : TCert {M_cm} targZ_{N}_{k} tabTarg_{N}_{k}_val := {tcert}")
+        mlines.append(f"theorem map_targ_{N}_{k} : PowerSeries.map (Int.castRingHom ℂ) targZ_{N}_{k} = qExpansion 1 targMF_{N}_{k} := by")
+        mlines.append(f"  rw [targZ_{N}_{k}, map_mul, {m1}, {m2}, targMF_{N}_{k}, ModularForm.qExpansion_mcast, qExpansion_mul']")
+    mlines.append("")
+
+    for wpref, w_int, act_list, tags in [
+        ("M10", 10, act10, b10_tags),
+        ("M8", 8, act8, b8_tags),
+        ("M2", 2, act2, b2_tags),
+    ]:
+        for i in act_list:
+            tup = tags[i]
+            mlines.append(f"def {wpref}Z_{N}_{i} : ℤ⟦X⟧ := {_monomial_z(tup, N)}")
+            mlines.append(f"def {wpref}MF_{N}_{i} : ModularForm (Γ {N}) {w_int} := {_monomial_mf(tup, N, w_int)}")
+            mlines.append(
+                f"theorem tcert_{wpref}_{N}_{i} : TCert {M_cm} {wpref}Z_{N}_{i} tab{wpref}_{N}_{i} := "
+                + (f"({_monomial_tcertC(tup, N)}).congr tab{wpref}_{N}_{i}_eq" if wpref in ("M10", "M8") else _monomial_tcertC(tup, N))
+            )
+            mlines.append(f"theorem map_{wpref}_{N}_{i} : PowerSeries.map (Int.castRingHom ℂ) {wpref}Z_{N}_{i} = qExpansion 1 {wpref}MF_{N}_{i} := by")
+            mlines.append(f"  rw [{wpref}Z_{N}_{i}, {wpref}MF_{N}_{i}]")
+            gtup = (tup,) if isinstance(tup[0], str) else tup
+            mlems = []
+            if len(gtup) > 1:
+                mlems.extend(["map_mul", "ModularForm.qExpansion_mcast", "qExpansion_mul'"])
+            tkinds = {g[0] for g in gtup}
+            if "th" in tkinds:
+                mlems.append("map_thetaZ")
+            if "e4" in tkinds:
+                mlems.append(f"map_e4Z {N}")
+            if "e4N" in tkinds:
+                mlems.append(f"map_e4NZ {N}")
+            if "e6" in tkinds:
+                mlems.append(f"map_e6Z {N}")
+            if "e6N" in tkinds:
+                mlems.append(f"map_e6NZ {N}")
+            mlines.append(f"  simp only [{', '.join(mlems)}]")
+    mlines.extend(["", f"end TauTrack.Level{N}", ""])
+    p_mon = out_dir / f"BaseCert{N}_Mon.lean"
+    _write(p_mon, "\n".join(mlines))
+    written.append(p_mon)
+
+    # --- 4. Emit BaseCert<N>_{F,G,phi,H}.lean ---
+    def _a_z_expr(pairs, wpref: str) -> str:
+        if not pairs:
+            return "0"
+        parts = [f"C {_fmt_int_paren(v)} * {wpref}Z_{N}_{i}" for i, v in pairs]
+        return _fold_tree(parts, lambda a, b: f"({a} + {b})")
+
+    def _a_mf_expr(pairs, wpref: str) -> str:
+        if not pairs:
+            return "0"
+        parts = [f"({_fmt_int_paren(v)} : ℂ) • {wpref}MF_{N}_{i}" for i, v in pairs]
+        return _fold_tree(parts, lambda a, b: f"({a} + {b})")
+
+    def _a_tcert_expr(pairs, wpref: str) -> str:
+        if not pairs:
+            return f"TCert.zero {M_cm}"
+        parts = [f"(TCert.C_mul ({v}) tcert_{wpref}_{N}_{i})" for i, v in pairs]
+        return _fold_tree(parts, lambda a, b: f"(({a}).add ({b}))")
+
+    eval_specs = (
+        {
+            "F": (f"F{N}MF τ₁", "val * ModularForm.E₄ τ₁"),
+            "G": (f"G{N}MF τ₁", "val * ModularForm.E₄ τ₁"),
+            "phi": (f"phi{N}MF τ₁ * ModularForm.E₄ τ₁", "val * ModularForm.E₆ τ₁"),
+            "H": (f"h{N}MF τ₁", "val * (ModularForm.E₄ τ₁ * ModularForm.E₆ τ₁)"),
+        }
+        if wt == 4
+        else {
+            "F": (f"F{N}MF τ₁ * ModularForm.E₄ τ₁", "val * ModularForm.E₆ τ₁"),
+            "G": (f"G{N}MF τ₁ * ModularForm.E₄ τ₁", "val * ModularForm.E₆ τ₁"),
+            "phi": (f"phi{N}MF τ₁ * ModularForm.E₄ τ₁", "val * ModularForm.E₆ τ₁"),
+            "H": (f"h{N}MF τ₁", "val * ModularForm.E₆ τ₁"),
+        }
+    )
+
+    for k in t_names:
+        d = decomps[k]
+        klines = [
+            HEADER,
+            f"import TauTrack.Level{N}.BaseCert{N}_Mon",
+            f"import TauTrack.Level{N}.BaseCert{N}_{k}_Raw",
+            "",
+            "/-!",
+            f"# Weight-14 CM evaluation of `{k}` for `{spec.label}` (Sturm {M_cm})",
+            "-/",
+            "",
+            "open UpperHalfPlane hiding I",
+            "open ModularForm TauCeti TauCeti.ModularForm CongruenceSubgroup Matrix.SpecialLinearGroup",
+            "open PowerSeries",
+            "open scoped MatrixGroups",
+            "",
+            "noncomputable section",
+            "",
+            f"namespace TauTrack.Level{N}",
+            "",
+            "open TauTrack.Siegel TauTrack.BSDLadder.Kronecker TauTrack.BSDLadder.ThetaParam",
+            "open TauTrack.HeegnerDenom.PolyTruncPure TauTrack.HeegnerDenom.PolyTruncBridge",
+            "open TauTrack.HeegnerDenom.DeltaFormN TauTrack.HeegnerDenom.CmIdealFourteen",
+            "open TauTrack.HeegnerBridge.Instances",
+            "",
+            f"private theorem fact_prime_{N}_cm_{k} : Fact (Nat.Prime {N}) := ⟨prime_{N}⟩",
+            f"attribute [local instance] fact_prime_{N}_cm_{k}",
+            "",
+        ]
+        for fld, wpref, w_int in [("A10", "M10", 10), ("A11", "M10", 10), ("A20", "M8", 8), ("A21", "M8", 8), ("A30", "M2", 2), ("A31", "M2", 2)]:
+            klines.append(f"private def {fld}Z_{N}_{k} : ℤ⟦X⟧ := {_a_z_expr(d[fld], wpref)}")
+            klines.append(f"private def {fld}MF_{N}_{k} : ModularForm (Γ {N}) {w_int} := {_a_mf_expr(d[fld], wpref)}")
+            tcert_rhs = _a_tcert_expr(d[fld], wpref)
+            if fld in ("A10", "A11", "A20", "A21") and d[fld]:
+                tcert_rhs = f"({tcert_rhs}).congr tab{fld}_{N}_{k}_eq"
+            klines.append(f"private theorem tcert_{fld}_{N}_{k} : TCert {M_cm} {fld}Z_{N}_{k} tab{fld}_{N}_{k} := {tcert_rhs}")
+            map_rws = ", ".join(f"map_{wpref}_{N}_{i}" for i, _ in d[fld])
+            klines.append(f"private theorem map_{fld}_{N}_{k} : PowerSeries.map (Int.castRingHom ℂ) {fld}Z_{N}_{k} = qExpansion 1 {fld}MF_{N}_{k} := by")
+            if d[fld]:
+                klines.append(f"  rw [{fld}Z_{N}_{k}, {fld}MF_{N}_{k}]")
+                alems = [f"qExp_mf_smul_{N}", "map_mul", "map_C", "smul_eq_C_mul"]
+                if len(d[fld]) > 1:
+                    alems = [f"qExp_mf_add_{N}", "map_add"] + alems
+                klines.append(f"  simp only [{', '.join(alems)}, {map_rws}]")
+                has_neg_fld = any(v < 0 for _, v in d[fld])
+                cast_lems = "eq_intCast, Int.cast_neg, Int.cast_ofNat" if has_neg_fld else "eq_intCast, Int.cast_ofNat"
+                klines.append(f"  simp only [{cast_lems}]")
+            else:
+                klines.append(f"  rw [{fld}Z_{N}_{k}, {fld}MF_{N}_{k}, map_zero, qExp_mf_zero_{N}]")
+
+        re_has_neg = any(v < 0 for v in (d["c0"], p40, dp41, p60, dp61))
+        im_has_neg = any(v < 0 for v in (d["c1"], p41, p4_im, p61, p6_im))
+        re_cast = "eq_intCast, Int.cast_neg, Int.cast_ofNat" if re_has_neg else "eq_intCast, Int.cast_ofNat"
+        im_cast = "eq_intCast, Int.cast_neg, Int.cast_ofNat" if im_has_neg else "eq_intCast, Int.cast_ofNat"
+        klines.extend([
+            "",
+            f"private def rhsReMF_{N}_{k} : ModularForm (Γ {N}) 14 :=",
+            f"  (({_fmt_int_paren(d['c0'])} : ℂ) • E42E6MF_{N} +",
+            f"    (ModularForm.mcast (by norm_num) (A10MF_{N}_{k}.mul (e4Form {N})) -",
+            f"      ModularForm.mcast (by norm_num) ((({_fmt_int_paren(p40)} : ℂ) • A10MF_{N}_{k} + ({_fmt_int_paren(dp41)} : ℂ) • A11MF_{N}_{k}).mul (e4NForm {N})))) +",
+            f"    (ModularForm.mcast (by norm_num) (A20MF_{N}_{k}.mul (e6Form {N})) -",
+            f"      ModularForm.mcast (by norm_num) ((({_fmt_int_paren(p60)} : ℂ) • A20MF_{N}_{k} + ({_fmt_int_paren(dp61)} : ℂ) • A21MF_{N}_{k}).mul (e6NForm {N}))) +",
+            f"    ModularForm.mcast (by norm_num) (A30MF_{N}_{k}.mul ZDelMF_{N})",
+            f"private def rhsImMF_{N}_{k} : ModularForm (Γ {N}) 14 :=",
+            f"  (({_fmt_int_paren(d['c1'])} : ℂ) • E42E6MF_{N} +",
+            f"    (ModularForm.mcast (by norm_num) (A11MF_{N}_{k}.mul (e4Form {N})) -",
+            f"      ModularForm.mcast (by norm_num) ((({_fmt_int_paren(p41)} : ℂ) • A10MF_{N}_{k} + ({_fmt_int_paren(p4_im)} : ℂ) • A11MF_{N}_{k}).mul (e4NForm {N})))) +",
+            f"    (ModularForm.mcast (by norm_num) (A21MF_{N}_{k}.mul (e6Form {N})) -",
+            f"      ModularForm.mcast (by norm_num) ((({_fmt_int_paren(p61)} : ℂ) • A20MF_{N}_{k} + ({_fmt_int_paren(p6_im)} : ℂ) • A21MF_{N}_{k}).mul (e6NForm {N}))) +",
+            f"    ModularForm.mcast (by norm_num) (A31MF_{N}_{k}.mul ZDelMF_{N})",
+            "",
+            f"private theorem sturm_re_{N}_{k} : ({_fmt_int_paren(d['D'])} : ℂ) • targMF_{N}_{k} = rhsReMF_{N}_{k} := by",
+            f"  have hcert :=",
+            f"    (TCert.C_mul ({d['D']}) tcert_targ_{N}_{k}).sub",
+            f"      ((((TCert.C_mul ({d['c0']}) tcert_E42E6C_{N}).add",
+            f"        ((tcert_A10_{N}_{k}.mul tcert_E4SubP40_{N}).sub (tcert_A11_{N}_{k}.mul tcert_Dp41E4N_{N}))).add",
+            f"        ((tcert_A20_{N}_{k}.mul tcert_E6SubP60_{N}).sub (tcert_A21_{N}_{k}.mul tcert_Dp61E6N_{N}))).add",
+            f"        (tcert_A30_{N}_{k}.mul tcert_ZDelC_{N}))",
+            f"  have hring :",
+            f"      C {_fmt_int_paren(d['D'])} * targZ_{N}_{k} - (((C {_fmt_int_paren(d['c0'])} * E42E6Z_{N} +",
+            f"        (A10Z_{N}_{k} * (e4Z - C ({p40}) * e4NZ {N}) - A11Z_{N}_{k} * (C ({dp41}) * e4NZ {N}))) +",
+            f"        (A20Z_{N}_{k} * (e6Z - C ({p60}) * e6NZ {N}) - A21Z_{N}_{k} * (C ({dp61}) * e6NZ {N}))) +",
+            f"        A30Z_{N}_{k} * ZDelZ_{N}) =",
+            f"      C {_fmt_int_paren(d['D'])} * targZ_{N}_{k} - (((C {_fmt_int_paren(d['c0'])} * E42E6Z_{N} +",
+            f"        (A10Z_{N}_{k} * e4Z - (C {_fmt_int_paren(p40)} * A10Z_{N}_{k} + C {_fmt_int_paren(dp41)} * A11Z_{N}_{k}) * e4NZ {N})) +",
+            f"        (A20Z_{N}_{k} * e6Z - (C {_fmt_int_paren(p60)} * A20Z_{N}_{k} + C {_fmt_int_paren(dp61)} * A21Z_{N}_{k}) * e6NZ {N})) +",
+            f"        A30Z_{N}_{k} * ZDelZ_{N}) := by ring",
+            f"  have hL : qExpansion 1 (⇑(({_fmt_int_paren(d['D'])} : ℂ) • targMF_{N}_{k})) =",
+            f"      PowerSeries.map (Int.castRingHom ℂ) (C {_fmt_int_paren(d['D'])} * targZ_{N}_{k}) := by",
+            f"    rw [qExp_mf_smul_{N}, ← map_targ_{N}_{k}, smul_eq_C_mul, map_mul, map_C]",
+            "    simp only [eq_intCast, Int.cast_ofNat]",
+            f"  have hR : qExpansion 1 (⇑rhsReMF_{N}_{k}) =",
+            f"      PowerSeries.map (Int.castRingHom ℂ) (((C {_fmt_int_paren(d['c0'])} * E42E6Z_{N} +",
+            f"        (A10Z_{N}_{k} * e4Z - (C {_fmt_int_paren(p40)} * A10Z_{N}_{k} + C {_fmt_int_paren(dp41)} * A11Z_{N}_{k}) * e4NZ {N})) +",
+            f"        (A20Z_{N}_{k} * e6Z - (C {_fmt_int_paren(p60)} * A20Z_{N}_{k} + C {_fmt_int_paren(dp61)} * A21Z_{N}_{k}) * e6NZ {N})) +",
+            f"        A30Z_{N}_{k} * ZDelZ_{N}) := by",
+            f"    rw [rhsReMF_{N}_{k}]",
+            f"    simp only [qExp_mf_add_{N}, qExp_mf_sub_{N}, qExp_mf_smul_{N}, ModularForm.qExpansion_mcast, qExpansion_mul',",
+            f"      ← map_E42E6Z_{N}, ← map_A10_{N}_{k}, ← map_A11_{N}_{k}, ← map_A20_{N}_{k}, ← map_A21_{N}_{k},",
+            f"      ← map_A30_{N}_{k}, ← map_e4Z {N}, ← map_e4NZ {N}, ← map_e6Z {N}, ← map_e6NZ {N}, ← map_ZDelZ_{N},",
+            "      smul_eq_C_mul, map_add, map_sub, map_mul, map_C]",
+            f"    simp only [{re_cast}]",
+            f"  have hw : (Γ {N}).strictWidthInfty = 1 := CongruenceSubgroup.strictWidthInfty_Gamma0 {N}",
+            "  refine ModularForm.eq_of_sturm_bound _ _ fun i hi ↦ ?_",
+            f"  rw [card_quotient_Γ prime_{N}] at hi",
+            f"  have hiM : i ≤ {M_cm} := by simpa using hi",
+            "  rw [hw, hL, hR, PowerSeries.coeff_map, PowerSeries.coeff_map]",
+            f"  have h0 := hcert.coeff_eq_zero re_{N}_{k}_zero i hiM",
+            "  rw [hring, map_sub, sub_eq_zero] at h0",
+            "  exact congrArg (Int.castRingHom ℂ) h0",
+            "",
+            f"private theorem sturm_im_{N}_{k} : (0 : ModularForm (Γ {N}) 14) = rhsImMF_{N}_{k} := by",
+            f"  have hcert :=",
+            f"    (((TCert.C_mul ({d['c1']}) tcert_E42E6C_{N}).add",
+            f"      ((tcert_A11_{N}_{k}.mul tcert_E4SubP4im_{N}).sub (tcert_A10_{N}_{k}.mul tcert_P41E4N_{N}))).add",
+            f"      ((tcert_A21_{N}_{k}.mul tcert_E6SubP6im_{N}).sub (tcert_A20_{N}_{k}.mul tcert_P61E6N_{N}))).add",
+            f"      (tcert_A31_{N}_{k}.mul tcert_ZDelC_{N})",
+            f"  have hring :",
+            f"      (((C {_fmt_int_paren(d['c1'])} * E42E6Z_{N} +",
+            f"        (A11Z_{N}_{k} * (e4Z - C ({p4_im}) * e4NZ {N}) - A10Z_{N}_{k} * (C ({p41}) * e4NZ {N}))) +",
+            f"        (A21Z_{N}_{k} * (e6Z - C ({p6_im}) * e6NZ {N}) - A20Z_{N}_{k} * (C ({p61}) * e6NZ {N}))) +",
+            f"        A31Z_{N}_{k} * ZDelZ_{N}) =",
+            f"      (((C {_fmt_int_paren(d['c1'])} * E42E6Z_{N} +",
+            f"        (A11Z_{N}_{k} * e4Z - (C {_fmt_int_paren(p41)} * A10Z_{N}_{k} + C {_fmt_int_paren(p4_im)} * A11Z_{N}_{k}) * e4NZ {N})) +",
+            f"        (A21Z_{N}_{k} * e6Z - (C {_fmt_int_paren(p61)} * A20Z_{N}_{k} + C {_fmt_int_paren(p6_im)} * A21Z_{N}_{k}) * e6NZ {N})) +",
+            f"        A31Z_{N}_{k} * ZDelZ_{N}) := by ring",
+            f"  have hR : qExpansion 1 (⇑rhsImMF_{N}_{k}) =",
+            f"      PowerSeries.map (Int.castRingHom ℂ) (((C {_fmt_int_paren(d['c1'])} * E42E6Z_{N} +",
+            f"        (A11Z_{N}_{k} * e4Z - (C {_fmt_int_paren(p41)} * A10Z_{N}_{k} + C {_fmt_int_paren(p4_im)} * A11Z_{N}_{k}) * e4NZ {N})) +",
+            f"        (A21Z_{N}_{k} * e6Z - (C {_fmt_int_paren(p61)} * A20Z_{N}_{k} + C {_fmt_int_paren(p6_im)} * A21Z_{N}_{k}) * e6NZ {N})) +",
+            f"        A31Z_{N}_{k} * ZDelZ_{N}) := by",
+            f"    rw [rhsImMF_{N}_{k}]",
+            f"    simp only [qExp_mf_add_{N}, qExp_mf_sub_{N}, qExp_mf_smul_{N}, ModularForm.qExpansion_mcast, qExpansion_mul',",
+            f"      ← map_E42E6Z_{N}, ← map_A10_{N}_{k}, ← map_A11_{N}_{k}, ← map_A20_{N}_{k}, ← map_A21_{N}_{k},",
+            f"      ← map_A31_{N}_{k}, ← map_e4Z {N}, ← map_e4NZ {N}, ← map_e6Z {N}, ← map_e6NZ {N}, ← map_ZDelZ_{N},",
+            "      smul_eq_C_mul, map_add, map_sub, map_mul, map_C]",
+            f"    simp only [{im_cast}]",
+            f"  have hw : (Γ {N}).strictWidthInfty = 1 := CongruenceSubgroup.strictWidthInfty_Gamma0 {N}",
+            "  refine ModularForm.eq_of_sturm_bound _ _ fun i hi ↦ ?_",
+            f"  rw [card_quotient_Γ prime_{N}] at hi",
+            f"  have hiM : i ≤ {M_cm} := by simpa using hi",
+            f"  rw [hw, qExp_mf_zero_{N}, hR, map_zero, PowerSeries.coeff_map]",
+            f"  have h0 := hcert.coeff_eq_zero im_{N}_{k}_zero i hiM",
+            "  rw [hring] at h0",
+            "  rw [h0, map_zero]",
+            "",
+            f"theorem eval_{N}_{k} {{τ₀ τ₁ : ℍ}} {{γ₁ γ_N : SL(2, ℤ)}}",
+            f"    (h1 : τ₁ = γ₁ • τ₀) (hN : scaleGL {N} • τ₁ = γ_N • τ₀)",
+            f"    {{πC ωC : ℂ}} (hπ : denom γ₁ τ₀ = πC * denom γ_N τ₀)",
+            f"    (hπ4 : πC ^ 4 = ({_fmt_int_paren(p40)} : ℂ) + ({_fmt_int_paren(p41)} : ℂ) * ωC)",
+            f"    (hπ6 : πC ^ 6 = ({_fmt_int_paren(p60)} : ℂ) + ({_fmt_int_paren(p61)} : ℂ) * ωC)",
+            f"    (hω_sq : ωC ^ 2 = ({_fmt_int_paren(d_K)} : ℂ) + ({_fmt_int_paren(t_K)} : ℂ) * ωC)",
+            f"    (hj : j τ₁ = ({_fmt_int_paren(j0)} : ℂ)) :",
+            f"    targMF_{N}_{k} τ₁ = (((({_fmt_int_paren(d['c0'])} : ℂ) + ({_fmt_int_paren(d['c1'])} : ℂ) * ωC) / ({_fmt_int_paren(d['D'])} : ℂ)) * (ModularForm.E₄ τ₁ ^ 2 * ModularForm.E₆ τ₁)) := by",
+            f"  have hre := congrFun (congrArg DFunLike.coe sturm_re_{N}_{k}) τ₁",
+            f"  have him := congrFun (congrArg DFunLike.coe sturm_im_{N}_{k}) τ₁",
+            f"  refine eval_of_cm_ideal_fourteen h1 hN (by norm_num : ({_fmt_int_paren(d['D'])} : ℂ) ≠ 0) hπ hπ4 hπ6 hω_sq hj",
+            f"    (A₁₀ := A10MF_{N}_{k} τ₁) (A₁₁ := A11MF_{N}_{k} τ₁)",
+            f"    (A₂₀ := A20MF_{N}_{k} τ₁) (A₂₁ := A21MF_{N}_{k} τ₁)",
+            f"    (A₃₀ := A30MF_{N}_{k} τ₁) (A₃₁ := A31MF_{N}_{k} τ₁) ?_ ?_",
+            "  · convert hre using 1",
+            f"    simp only [rhsReMF_{N}_{k}, E42E6MF_{N}, E4_2MF_{N}, ZDelMF_{N}, E4_3MF_{N},",
+            "      FunLike.coe_add, FunLike.coe_sub, FunLike.coe_smul, ModularForm.coe_mul,",
+            "      ModularForm.mcast_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.mul_apply,",
+            "      smul_eq_mul, e4Form_apply, e4NForm_apply, e6Form_apply, e6NForm_apply, deltaFormN_apply]",
+            "    ring",
+            "  · convert him using 1",
+            f"    simp only [rhsImMF_{N}_{k}, E42E6MF_{N}, E4_2MF_{N}, ZDelMF_{N}, E4_3MF_{N},",
+            "      FunLike.coe_add, FunLike.coe_sub, FunLike.coe_smul, ModularForm.coe_mul,",
+            "      ModularForm.mcast_apply, Pi.add_apply, Pi.sub_apply, Pi.smul_apply, Pi.mul_apply,",
+            "      smul_eq_mul, e4Form_apply, e4NForm_apply, e6Form_apply, e6NForm_apply, deltaFormN_apply]",
+            "    ring",
+            "",
+        ])
+        fn_name, rhs_fmt = eval_specs[k]
+        val_str = f"((({_fmt_int_paren(d['c0'])} : ℂ) + ({_fmt_int_paren(d['c1'])} : ℂ) * ωC) / ({_fmt_int_paren(d['D'])} : ℂ))"
+        rhs_s = rhs_fmt.replace("val", val_str)
+        klines.extend([
+            f"theorem cm_eval_{N}_{k} {{τ₀ τ₁ : ℍ}} {{γ₁ γ_N : SL(2, ℤ)}}",
+            f"    (h1 : τ₁ = γ₁ • τ₀) (hN : scaleGL {N} • τ₁ = γ_N • τ₀)",
+            f"    {{πC ωC : ℂ}} (hπ : denom γ₁ τ₀ = πC * denom γ_N τ₀)",
+            f"    (hπ4 : πC ^ 4 = ({_fmt_int_paren(p40)} : ℂ) + ({_fmt_int_paren(p41)} : ℂ) * ωC)",
+            f"    (hπ6 : πC ^ 6 = ({_fmt_int_paren(p60)} : ℂ) + ({_fmt_int_paren(p61)} : ℂ) * ωC)",
+            f"    (hω_sq : ωC ^ 2 = ({_fmt_int_paren(d_K)} : ℂ) + ({_fmt_int_paren(t_K)} : ℂ) * ωC)",
+            f"    (hj : j τ₁ = ({_fmt_int_paren(j0)} : ℂ)) :",
+            f"    {fn_name} = {rhs_s} := by",
+            f"  have h := eval_{N}_{k} h1 hN hπ hπ4 hπ6 hω_sq hj",
+            f"  have hE4 : ModularForm.E₄ τ₁ ≠ 0 := E4_ne_zero_of_j_eq hj (by norm_num)",
+        ])
+        if wt == 4 and k in ("F", "G"):
+            klines.extend([
+                f"  have hE6 : ModularForm.E₆ τ₁ ≠ 0 := E6_ne_zero_of_j_eq hj (by norm_num)",
+                f"  simp only [targMF_{N}_{k}, E4E6MF_{N}, ModularForm.mcast_apply, ModularForm.coe_mul, Pi.mul_apply, e4Form_apply, e6Form_apply] at h",
+                "  apply mul_right_cancel₀ (mul_ne_zero hE4 hE6); linear_combination h",
+            ])
+        elif wt == 4 and k == "H":
+            klines.extend([
+                f"  simp only [targMF_{N}_{k}, ModularForm.mcast_apply, ModularForm.coe_mul, Pi.mul_apply, e4Form_apply] at h",
+                "  apply mul_right_cancel₀ hE4; linear_combination h",
+            ])
+        elif wt == 2 and k == "H":
+            klines.extend([
+                f"  simp only [targMF_{N}_{k}, E4_2MF_{N}, ModularForm.mcast_apply, ModularForm.coe_mul, Pi.mul_apply, e4Form_apply] at h",
+                "  apply mul_right_cancel₀ (pow_ne_zero 2 hE4); linear_combination h",
+            ])
+        else:
+            klines.extend([
+                f"  simp only [targMF_{N}_{k}, E4_3MF_{N}, E4_2MF_{N}, ModularForm.mcast_apply, ModularForm.coe_mul, Pi.mul_apply, e4Form_apply] at h",
+                "  apply mul_right_cancel₀ (pow_ne_zero 2 hE4); linear_combination h",
+            ])
+        klines.extend(["", f"end TauTrack.Level{N}", ""])
+        pk = out_dir / f"BaseCert{N}_{k}.lean"
+        _write(pk, "\n".join(klines))
+        written.append(pk)
+
+    # --- 5. Emit umbrella BaseCert<N>.lean ---
+    ulines = [
+        HEADER,
+        f"import TauTrack.Level{N}.BaseCert{N}_F",
+        f"import TauTrack.Level{N}.BaseCert{N}_G",
+        f"import TauTrack.Level{N}.BaseCert{N}_phi",
+        f"import TauTrack.Level{N}.BaseCert{N}_H",
+        "",
+        "/-!",
+        f"# Weight-14 CM ideal evaluations of `F, G, φ, h` for `{spec.label}` (Sturm {M_cm})",
+        "-/",
+        "",
+    ]
+    pc = out_dir / f"BaseCert{N}.lean"
+    _write(pc, "\n".join(ulines))
+    written.append(pc)
+    return written
+
+
 def emit_base_cert(out_dir: Path, data: Dict, fg: Dict, cm: Dict, cm14: Dict) -> List[Path]:
     spec = data["spec"]
     N = data["N"]
@@ -314,6 +1409,12 @@ def emit_base_cert(out_dir: Path, data: Dict, fg: Dict, cm: Dict, cm14: Dict) ->
             + mA31 * mZDel
         )
         m_max = max(m_max, m_re, m_im)
+
+    if m_max.bit_length() > 1200:
+        return _emit_base_cert_polytrunc(
+            out_dir, data, fg, cm, cm14, act10, act8, act2, f_nz, g_nz, active_fg,
+            th_c, e4_c, e4N_c, e6_c, e6N_c, pent_c, de4_c, de4N_c,
+        )
 
     bits = ((m_max.bit_length() + 16 + 63) // 64) * 64
     BB = 1 << bits

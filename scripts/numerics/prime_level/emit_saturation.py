@@ -707,7 +707,8 @@ def emit_saturation(out_dir: Path, data: Dict, cm: Dict, cm14: Dict, sat: Dict) 
         slope_K = common.quad_mul(num_l, common.quad_inv(den_l, d_K, t_K), d_K, t_K)
         lines.extend([
             f"  have hx1 : 4 * (({d_tw} : ℤ) : {K}) * {_fmt_K(xK, K)} = {_fmt_K(qx1, K)} := by",
-            "    ext <;> simp <;> norm_num",
+            "    ext <;> (simp only [QuadraticAlgebra.re_mul, QuadraticAlgebra.im_mul, QuadraticAlgebra.re_intCast,",
+            "      QuadraticAlgebra.im_intCast, QuadraticAlgebra.re_ofNat, QuadraticAlgebra.im_ofNat]; norm_num)",
             f"  have hy1 : 4 * (({d_tw} : ℤ) : {K}) * {sqrt_sym} *",
             f"      (2 * {_fmt_K(yK, K)} + (curve{N}.a₁ : {K}) * {_fmt_K(xK, K)} + (curve{N}.a₃ : {K})) =",
             f"      {_fmt_K(qy1, K)} := by",
@@ -730,7 +731,8 @@ def emit_saturation(out_dir: Path, data: Dict, cm: Dict, cm14: Dict, sat: Dict) 
             f"        Point.some (W' := (E{N}Q⁄{K}).toAffine) {_fmt_K(xKc, K)} {_fmt_K(yKc, K)} hs :=",
             f"    ⟨_, (Affine.Point.map_some _ nonsingular_yK{N}).trans (some_eq_some hxs hys)⟩",
             f"  have hx2 : 4 * (({d_tw} : ℤ) : {K}) * {_fmt_K(xKc, K)} = {_fmt_K(qx2, K)} := by",
-            "    ext <;> simp <;> norm_num",
+            "    ext <;> (simp only [QuadraticAlgebra.re_mul, QuadraticAlgebra.im_mul, QuadraticAlgebra.re_intCast,",
+            "      QuadraticAlgebra.im_intCast, QuadraticAlgebra.re_ofNat, QuadraticAlgebra.im_ofNat]; norm_num)",
             f"  have hy2 : 4 * (({d_tw} : ℤ) : {K}) * {sqrt_sym} *",
             f"      (2 * {_fmt_K(yKc, K)} + (curve{N}.a₁ : {K}) * {_fmt_K(xKc, K)} + (curve{N}.a₃ : {K})) =",
             f"      {_fmt_K(qy2, K)} := by",
