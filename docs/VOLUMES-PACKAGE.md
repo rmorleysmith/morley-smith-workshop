@@ -1,0 +1,180 @@
+# Volumes: masses, class numbers, Tamagawa numbers and the BSD constants as one package
+
+Written 16 Dec 2026. Proposed structure: STRUCTURES 1.314. Status: a plan, with one new numerical check.
+
+## Purpose
+
+Several invariants in the corpus are the same kind of object: a volume of an adelic quotient, or the constant term of
+an Eisenstein series. These are masses of genera, class numbers, the Tamagawa numbers of groups, the Tamagawa numbers
+`c_p` in the BSD formula, Petersson norms and modular degrees. This note collects the classical identities between
+them, what the corpus has of each, and how far the package can stand in for the theory of automorphic representations
+in two goals:
+
+- **G1.** Strong BSD at prime level as one rule (task T018).
+- **G2.** Modularity beyond per-curve certificates. Wiles's route needs residual modularity (Langlands–Tunnell) and
+  modularity lifting.
+
+## 1. The identities
+
+1. **The mass is a constant term.** `Σ_j 1/#O_j^× = (p − 1)/24` for the maximal orders of the quaternion algebra
+   ramified at `p` and `∞`. The genus average `Σ_j θ_{L_ij}/(2w_j)` of the quaternary theta series agrees with the
+   level-`p` Eisenstein series in every coefficient of index ≥ 1; the constant terms then agree too, because a nonzero
+   constant is not a modular form of weight 2. This is Eichler's argument, and Siegel–Weil in this case.
+   *Corpus:*
+   - the row sums of every Brandt matrix, proved against the Eisenstein series at 14 levels (1.310, 1.312);
+   - `EvenQuatGram.thetaForm`, a weight-2 modular form on `Γ₀(N)` for every even quaternary lattice of determinant
+     `N²`.
+   - The uniform proof is in progress (branch `deep/mass-formula`).
+2. **Siegel–Weil and Tamagawa numbers.** The mass of a genus is a Tamagawa number times a product of local densities.
+   `τ(SL₁(B)) = 1` gives Eichler's formula, and `τ(SO(n)) = 2` gives the Smith–Minkowski–Siegel formula (Weil).
+   *Corpus:* `Siegel/Volume.lean`, the volume of the Siegel domain; it notes that the mass formula and
+   `τ(Sp₂ₙ) = 1` are not formalised. TauCeti has `vol(O(n))`.
+3. **Class numbers are Eisenstein coefficients.** The Hurwitz class numbers `H(n)` are the coefficients of Zagier's
+   Eisenstein series of weight 3/2. Gauss's `r₃(n) = 12H(4n) − 24H(n)` is Siegel–Weil for the genus of `x² + y² + z²`,
+   which has one class. *Corpus:*
+   - Hurwitz class numbers in Tunnell's classes (`GrossZagier/TunnellClassesHurwitz*`);
+   - the traces of Brandt matrices and `τ` from one class-number vector (1.308, numerical).
+   - Modularity in weight 3/2 is open (S57).
+4. **BSD is a Tamagawa-number statement** (Bloch, 1980; Bloch–Kato in general). The BSD constant of `E` is the
+   Tamagawa number of an extension of `E` by `G_m`, and the `c_p` are its local volume factors. *Corpus:* Bloch is
+   cited in `S51/GeneralisedBSD.lean` and `S73/GroupExt.lean`. The Tamagawa numbers `c_p` come from Tate's algorithm
+   (TauCeti).
+5. **The Brandt self-pairing** (checked numerically, 1.314). For a prime `N`, an optimal curve `E` of conductor `N`,
+   its primitive Brandt eigenvector `ψ` and the weights `w_j = #O_j^×/2`:
+
+   `Σ_j w_j ψ_j² = deg(φ_E)·c_N(E)`.
+
+   This holds at all 14 curves of the generated levels 11 to 197
+   (`scripts/numerics/brandt_degree/brandt_degree_check.py`). With Zagier's `deg φ_E = 4π²‖f‖²/vol(E)` and
+   Rankin–Selberg (`‖f‖²` is a multiple of `L(Sym² f, 1)`), it gives one chain:
+
+   the supersingular weights → the modular degree times a BSD Tamagawa number → the Petersson norm → the adjoint
+   `L`-value.
+
+   The adjoint `L`-value also measures the congruences of `f` with other forms (Ribet, Zagier). That is the invariant
+   `η` of Wiles's numerical criterion.
+
+   *Source.* The identity is Mestre's ("La méthode des graphes", Katata 1986, Theorem 3.3(5), stated there without
+   proof), in the form `n·δ = Σ ω_E λ_E²`. Here `n` is the modular degree of the optimal curve, `λ` is the primitive
+   eigenvector, and `δ = ord_N(Δ_min)`. Mestre and Oesterlé (Crelle 400, 1989, §5) prove `δ = #E(ℚ)_tors` for an
+   optimal curve of prime conductor. Emerton ("Optimal quotients", Math. Ann. 2003, Theorem B) generalises this:
+   the torsion maps isomorphically onto the component group, so `c_N = #E(ℚ)_tors`. Kazalicki–Kohen state the identity
+   as `⟨v_E, v_E⟩ = t·D_E`, with `D_E` the congruence number; `D_E = deg φ_E` at prime level. So the identity reads
+   equally `Σ_j w_j ψ_j² = deg(φ_E)·#E(ℚ)_tors`.
+
+   In the BSD formula `c_N` sits in the numerator and `#E(ℚ)_tors²` in the denominator. At prime level they partly
+   cancel, so `L(E, 1)/Ω = #Ш/#E(ℚ)_tors`; for example, `L(11a1, 1)/Ω = 1/5`.
+
+## 2. What the goals need, and where the package can stand in
+
+**G1 does not need Langlands–Tunnell.** Each curve's modularity is a certificate: the modular parametrisation,
+checked to Sturm's bound, plus Honda's formal groups. The package can supply per-curve inputs from the quaternion side,
+uniformly in `p`:
+- completeness of the class lists, from identity 1;
+- `c_N` and `deg φ_E`, from identity 5;
+- `L(E, 1)/Ω`, from Gross's formula `L(E, 1)·L(E^D, 1) ∝ ⟨φ_E, e_D⟩²/⟨φ_E, φ_E⟩`. The corpus has it at 11 and 37, and
+  its two uniform inputs at every level: `RankinSelbergOne` and `GrossTraceAllD`. Only Gross's height-pairing step
+  (Proposition 6.4, `GrossHeightPrime`) is written per level.
+
+**G2 needs two things.**
+- **Modularity lifting.** In Wiles's numerical-criterion form, lifting compares two invariants: the order of the
+  Selmer group of `Ad⁰ρ`, and the congruence module `η`, which is governed by `L(Ad f, 1)` over a period. That is the
+  shape of a Tamagawa-number statement for the adjoint (Diamond–Flach–Guo). Identity 5 computes the modular-degree side
+  of `η` from the Brandt module.
+- **Residual modularity.**
+  - *What Langlands–Tunnell uses.* Cyclic cubic base change through the trace formula. The Gelbart–Jacquet lift is
+    already needed in the tetrahedral case, to pin down the descent. The octahedral case adds quadratic base change and
+    the non-normal cubic base change of Jacquet–Piatetski-Shapiro–Shalika.
+  - *Where the theta correspondence stops (literature check, 16 Dec 2026).* A positive-definite theta series in `r`
+    variables has weight `r/2`, so weight one means binary forms, which give only dihedral forms. The Jacquet–Langlands
+    correspondence from quaternion algebras over `ℚ` reaches weight ≥ 2 only. Shimura–Waldspurger pairs weight `k + ½`
+    with weight `2k`, so it never lands in weight one. The inclusion `S₄ ⊂ SO(3)` concerns `Ad ρ` on `GL₃`, which is the
+    Gelbart–Jacquet side; Shimura's metaplectic theta integral enters there, together with the converse theorem for
+    `GL₃`. No published route proves the tetrahedral or octahedral case through Siegel–Weil or ternary lifts.
+  - *The quaternion reformulation.* Serre's letter to Tate (7 Aug 1987; Israel J. Math. 95, 1996): mod-`p` Hecke
+    eigensystems of every weight are those of `𝔽̄_p`-valued functions on the quaternion algebra ramified at `{p, ∞}`.
+    So residual modularity of `ρ̄_{E,3}` is equivalent to a mod-3 Brandt eigenvector, with eigenvalues `a_ℓ(E) mod 3`,
+    for Eichler orders of level `N` in the algebra ramified at `{3, ∞}`. That is our language, but it restates the
+    problem; it does not supply the eigenvector.
+  - *Formalised elsewhere.* `anthropics/fermats-last-theorem` (Lean 4.33.1, Mathlib `v4.33.0`; September 2026; checked
+    with comparator and the independent kernel nanoda) proves the octahedral case Wiles needs. The theorem is
+    `LanglandsTunnell.exists_isWeightOneChiNegThreeRealized_eq_trace_lift`. It also proves the modularity of every
+    semistable integral Weierstrass model in the sense that the `a_ℓ` match at good primes
+    (`WeierstrassCurve.modularity_of_semistableModel`). Every curve of prime conductor is semistable. The Imperial
+    College FLT project avoids Langlands–Tunnell: it uses potential modularity from a dihedral (theta-series) start, via
+    Moret-Bailly.
+
+## 3. Tests, in order
+
+- **V1.** Eichler's mass formula, uniform in `p`, and completeness at the generated levels (agent, in progress).
+- **V2.** Gross's formula at every prime level, from the generated quaternion data plus a general height-pairing
+  step. It would replace the per-curve period bridges for `L(E, 1)/Ω` in G1.
+- **V3.** Identity 5 numerically at every prime `N < 700`. Then decide what a Lean statement can carry: `c_N` is in
+  Lean through Tate's algorithm, and `deg φ_E` needs the parametrisation.
+- **V4.** Gauss's three-squares theorem as Siegel–Weil, as the first case of identity 3 in Lean.
+- **V5.** Settled by the literature check (§2): theta lifts over `ℚ` do not reach weight one beyond the dihedral
+  case. The live questions are now:
+  - the mod-3 Brandt reformulation (Serre's letter), and whether it gives anything for families of curves;
+  - connecting our prime-level curves to the external semistable modularity theorem. That theorem gives `a_ℓ`
+    matching at good primes for a form on some `Γ₀(M)`. From there, newform theory, the level `N` and our Brandt
+    eigenline remain.
+
+## 4. Octonions, `G₂` and rank 16 (added 16 Dec 2026)
+
+**The octonion algebras over `ℚ`.** An octonion algebra is classified by its norm form, a 3-fold Pfister form. Every
+such form is hyperbolic over `ℚ_p`: an 8-dimensional form is isotropic there, and an isotropic Pfister form is
+hyperbolic. By Hasse–Minkowski there are therefore exactly two octonion algebras over `ℚ`, the definite one and the
+split one (Springer–Veldkamp). So, unlike the quaternions, there is no family ramified at `p`, and no octonion Brandt
+module indexed by primes.
+- **Coxeter's integral octonions** (Coxeter 1946; Dickson) are a maximal order with 240 units. Its norm form is the
+  `E₈` lattice, so its theta series is `E₄`, and its class number is one.
+- **The prime-by-prime arithmetic moves to the automorphism group `G₂`.**
+  - Gross ("Groups over ℤ", Invent. Math. 1996) makes `G₂` a group over `ℤ` through Coxeter's order, and his
+    algebraic modular forms ("Algebraic modular forms", Israel J. Math. 1999) on the compact form with level are the
+    successor of the Brandt module. Lansky and Pollack computed Hecke operators there.
+  - On split `G₂`, Pollack's quaternionic modular forms have Fourier coefficients indexed by binary cubic forms, so by
+    cubic rings (Gan–Gross–Savin, Duke 2002).
+  - The relation of `G₂` forms to Siegel forms of genus 2, named in the side discussion, is to be checked before use.
+- **Corpus.** `E₈` and its theta series, for example `thetaE8E8_eq` and `e8Char_eq_theta` (`Braiding/`) and
+  `S55/EisensteinTable`. Octonions as an algebra are not formalised here; only `S73/ZetaBridge.lean` mentions them.
+
+**Rank 16.** The even unimodular lattices of rank 16 form one genus of two classes, `E₈ ⊕ E₈` and `D₁₆⁺`. Their theta
+series are equal, `E₄² = E₈` (Milnor's isospectral tori). The corpus has this as `E₄_sq_eq_d16` (`Braiding/WorkedGluing`).
+- **The mass (checked exactly, `scripts/numerics/volumes/rank16_mass_check.py`).** The Minkowski–Siegel mass of rank
+  16 is `691/277667181515243520000 = 1/|Aut(E₈ ⊕ E₈)| + 1/|Aut(D₁₆⁺)|`, with `|Aut(E₈ ⊕ E₈)| = 2·|W(E₈)|²` and
+  `|Aut(D₁₆⁺)| = 2¹⁵·16!`. In rank 8 the mass is `1/|W(E₈)|`. The numerator 691 comes from `B₁₂ = −691/2730`, that is
+  from `ζ(−11)`. The same prime gives Ramanujan's congruence `τ(n) ≡ σ₁₁(n) (mod 691)` (classical).
+- **The quaternion proof does not carry over directly.** At level 1 every theta series has constant term 1 and
+  `M₈(SL₂(ℤ))` is one-dimensional, so comparing theta series with the Eisenstein series says nothing about the mass.
+  The quaternion proof works because the representation numbers of `I_i⁻¹I_j` count ideals of norm `m` from a fixed
+  class, which is a local count (Eichler's commutation). Here the analogue of the Brandt matrices is Kneser's
+  `p`-neighbours, the Hecke operators of the orthogonal genus. Their row sums are local counts, and their detailed
+  balance gives the ratio `|Aut(D₁₆⁺)| : |Aut(E₈ ⊕ E₈)|`, but not the total. The total is Siegel's computation with
+  local densities, with `τ(SO) = 2`.
+- **The difference of the two theta series** vanishes in genus 1, 2 and 3, and in genus 4 it is the Schottky form
+  (Igusa; the corpus has `schottkyVanishes_E8_D16_one` and the S44 Schottky files). Chenevier–Lannes (*Automorphic
+  forms and even unimodular lattices*, 2019) treat Kneser neighbours in ranks 8, 16 and 24 through automorphic forms.
+
+**Tests.** Rank 24 stays out, as decided earlier.
+- **V6.** The rank-16 mass: exact numerics are done. In Lean, the first piece is the 2-neighbour relation between
+  `E₈ ⊕ E₈` and `D₁₆⁺`: detailed balance, as in a Brandt system, and the ratio of the automorphism groups. Siegel's
+  local densities give the total.
+- **V7.** Coxeter's integral octonions as a ring in Lean: the 240 units, the norm form equal to `E₈`, and the theta
+  series equal to `E₄`, against the corpus's `E₈` work. First check with octo whether Mathlib has octonions or a
+  Cayley–Dickson construction.
+- **V8, later.** Gross's algebraic modular forms on `G₂` at small prime levels: the octonion successor of the Brandt
+  module, compared with the class numbers tabulated in the literature.
+
+## 5. The derivative: rank one (added 16 Dec 2026)
+
+Kudla's programme reads the Gross–Zagier formula as the *derivative* of a Siegel–Weil Eisenstein series, an
+incoherent one, at its centre: the arithmetic Siegel–Weil formula. The Fourier coefficients of the derivative are
+heights of Heegner (special) cycles, that is, arithmetic intersection numbers (Kudla, Annals 1997; Kudla–Rapoport–Yang,
+*Modular forms and special cycles on Shimura curves*, 2006). The local intersection numbers at supersingular points
+are again counts on quaternion orders (Gross–Keating). So the package's principle, "a volume is a constant term",
+has a derivative form: "a height is the derivative of a constant term".
+
+- **V9.** Before the analytic half of Gross–Zagier goes to Gemini (T001, holomorphic projection; T002, the
+  Rankin–Selberg derivative), compare that route with the derivative of the level-`N` Siegel–Weil Eisenstein series.
+  The comparison should use the corpus's genus-2 Siegel Eisenstein work (S65), the Brandt module (1.312) and the
+  Gross–Keating counts, and decide which route reuses more of the corpus.

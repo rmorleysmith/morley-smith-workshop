@@ -105,18 +105,22 @@ built here (1.301): Monsky's criterion, Iskra's family for every `k`, and the pa
 `done/T014-hecke-charts-67-109.md`, merged through pull request 30 (STRUCTURES 1.311). It proves strong BSD for 67a1 and
 109a1 through Hecke charts, and strong BSD at a prime level from one chart per prime (`HeckePackaging`).
 
-## Next: T017
+## Done: T017 (16 Dec 2026)
 
-`open/T017-prime-level-batch.md` covers strong BSD for 89b, 113a, 233a, 139a and 179a, and a generator, with the
-Neumann–Setzer family `N = u² + 64` as the stretch goal. Start it from the tip of `deep/2026-12-14-part2`. Gemini's
-Stage 0 results (15 Dec) settle three points:
-- Weight-12 Bézout identities against `η(τ)¹²η(Nτ)¹²` remove the `M_A` and `M_C` Sturm certificates at all five
-  levels.
-- At 179, `ℓ = 2` alone separates the poles. The second chart named in the task is not needed, because Kolyvagin runs
-  at odd `p`, and `a₂ = 2` is a unit there.
-- The family has integral models `[1, k, 0, 4, 4k + 1]` and `[1, k, 0, −1, 0]` with `u = 4k + 1`.
+`done/T017-prime-level-batch.md`, merged through pull request 31 (STRUCTURES 1.313). It gives strong BSD with no
+hypotheses for 89b, 113a, 233a, 139a and 179a, so every rank-0 isogeny class of prime conductor below 300 is done. It
+also adds the Neumann–Setzer family symbolic in `k`, weight-12 charts, and `scripts/numerics/prime_level/`.
 
-T013 (`Ш(M19)[3]`) follows.
+## Next: T018 (claimed by Gemini, 16 Dec 2026)
+
+`open/T018-prime-level-rule.md` asks for:
+- one general theorem with decidable per-curve certificates;
+- modularity from the quaternion side (1.312);
+- the sweep of the 13 rank-0 classes of prime conductor between 300 and 700;
+- stretch: 571a1, whose Ш has order 4.
+
+T013 (`Ш(M19)[3]`) follows. T001 and T002 (the analytic half of Gross–Zagier) wait for the comparison V9 in
+`docs/VOLUMES-PACKAGE.md`.
 
 Queued after T014, then claimed and done here on 15 Dec 2026: `done/T016-gross-ternary-389.md` (1.306, 1.307). It proves Gross's ternary relation at 389 through weight 2 and
 Sturm's bound, and the ternary split at every prime (STRUCTURES 1.305).

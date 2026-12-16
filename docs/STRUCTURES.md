@@ -9910,3 +9910,84 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     newforms at 89 and 113.
   - **Lattices with the same theta series that are not isometric** (PARI): two pairs at each of 61, 73 and 109. The Lean
     comparisons use only isometric pairs.
+
+### 1.313 Strong BSD for the rank-0 classes of prime conductor below 300; the Neumann–Setzer family in `k`; weight-12 charts (T017, 16 Dec 2026)
+
+- **Status.** Proved in Lean, by Gemini (T017, pull request 31), and reviewed. Standard axioms only; no hypotheses in
+  the curve theorems. There are 425 new modules in `Level89/`, `Level113/`, `Level139/`, `Level179/`, `Level233/`,
+  `NeumannSetzer/` and `HeegnerDenom/` (11 general modules), and a generator in `scripts/numerics/prime_level/`.
+- **Curve theorems.** `FormalConjectures.StrongBSD`, with no hypotheses, for:
+  - 89b1 `[1, 1, 0, 4, 5]` and 89b2 `[1, 1, 0, −1, 0]`;
+  - 113a1 `[1, 1, 1, 3, −4]` and 113a2 `[1, 1, 1, −2, −2]`;
+  - 233a1 `[1, 0, 1, 0, 11]` and 233a2 `[1, 0, 1, −5, 3]`;
+  - 139a1 `[1, 1, 0, −3, −4]` and 179a1 `[0, 0, 1, −1, −1]`.
+
+  Modularity is proved at all five levels (`modularity_E{N}Q`), and `Ш = 0` at 139 and 179. With T012 (73), T014 (67,
+  109), T011 (37b) and the earlier 11, 17 and 19, **every isogeny class of rank 0 and prime conductor below 300** now
+  has strong BSD in Lean with no hypotheses. That is twelve classes.
+- **The Neumann–Setzer family, symbolic in `k`.** `N = (4k + 1)² + 64`, with `nsCurve1 k = [1, k, 0, 4, 4k + 1]`
+  (`Δ = −N²`) and `nsCurve2 k = [1, k, 0, −1, 0]` (`Δ = N`).
+  - Proved uniformly in `k`: the 2-isogeny; the 2-descent (`Ш[2] = 0` on both curves); torsion of order 2; the
+    Tamagawa numbers `(2, 1)`; and the transfer `strongBSD_nsE2_of_nsE1`.
+  - `strongBSD_neumannSetzer_family` takes the per-curve analytic data as hypotheses: the modular bridge, a Fricke
+    chart, the Hecke and trace identities, and bounds on `L(f, 1)`.
+  - It is instantiated at 89, 113 and 233 (and fits 73).
+- **General modules.**
+  - Weight-12 Fricke and Hecke Bézout charts against `η(τ)¹²η(Nτ)¹²`. These remove the high-weight Sturm certificates
+    `M_A` and `M_C`.
+  - `PrimeLevelBridge`, `CmIdealFourteen`, `ScaledIntegralDescent` and `HondaUnit`.
+  - Zero-import kernels for theta enumeration (`FastThetaPure`) and truncated series arithmetic (`PolyTruncPure`). They
+    keep `N = 233`, with a 7541-bit Bézout integer, under the memory cap.
+- **Reviewer's checks.**
+  - **Build.** The full library builds under a 12 GB cap: exit 0 in 74 minutes, peak 7.3 GB, no errors, and no
+    warnings in the new folders. There is no `sorry`, `admit`, `axiom` or `native_decide`.
+  - **Axioms.** 51 headline theorems were checked: every curve theorem and its `_full` form, modularity at five
+    levels, the Ш theorems, the seven family theorems and the general chart constructors. All use exactly
+    `[propext, Classical.choice, Quot.sound]`.
+  - **PARI, independent of the generator.** All eight curves have conductor `N`, rank 0, root number +1 and analytic
+    Ш equal to 1. The isogeny pairs have equal coefficients up to 1000. The family models are isomorphic to 73a1,
+    89b1, 113a1 and 233a1 at `k = −1, 1, −2, 3`, and the discriminants are `−N²` and `N` symbolically.
+  - **Script.** `stage0_check.py --all` passes in 57 s under 4 GB.
+  - **Link to 1.312.** Gemini's newforms at 89 and 113 are signed sums of theta series whose signs are the Brandt
+    eigenvectors `ψ89_0` and `−ψ113_0` of 1.312. 89b2 and 113a2 are exactly the generator's eigenline models.
+- **Classical links (recalled).** Neumann (1971) and Setzer (1975) for the family. Kolyvagin; Gross–Zagier is not used.
+  The Bézout identities are the T012/T014 chart method.
+- **Next.** T018 (Gemini): one general theorem with decidable per-curve certificates, the sweep to 700, and 571a1,
+  whose Ш has order 4.
+
+### 1.314 Volumes: masses, class numbers, Tamagawa numbers and the BSD constants as one package; the Brandt self-pairing (16 Dec 2026)
+
+- **Status.** A proposed structure (`docs/VOLUMES-PACKAGE.md`), with one numerical check. Nothing new in Lean.
+- **Statement.** Five classical identities make these invariants one kind of object: a volume, or the constant term of
+  an Eisenstein series.
+  1. The quaternion mass is the constant term of the level-`p` Eisenstein series (Eichler; Siegel–Weil).
+  2. Masses of genera are Tamagawa numbers times local densities (Weil). `τ(SL₁(B)) = 1` and `τ(SO(n)) = 2`.
+  3. Hurwitz class numbers are the coefficients of Zagier's weight-3/2 Eisenstein series. Gauss's
+     `r₃ = 12H(4n) − 24H(n)` is the one-class case.
+  4. BSD is a Tamagawa-number statement (Bloch 1980; Bloch–Kato), and the `c_p` are its local volume factors.
+  5. **The Brandt self-pairing.** For prime `N` and an optimal curve `E` of conductor `N`, with primitive Brandt
+     eigenvector `ψ` and weights `w_j = #O_j^×/2`: `Σ_j w_j ψ_j² = deg(φ_E)·c_N(E)`. Together with Zagier's
+     `deg φ_E = 4π²‖f‖²/vol(E)` and Rankin–Selberg, this links the supersingular weights, the modular degree, a BSD
+     Tamagawa number, the Petersson norm and `L(Sym² f, 1)`.
+- **Checked.** Identity 5 holds at all 14 eigenlines of the 13 generated levels, 11 to 197
+  (`scripts/numerics/brandt_degree/brandt_degree_check.py`, integers only). `ψ` and `w` are read from the Lean modules,
+  `deg` and `c_N` come from PARI, and the eigenvalues in Lean are checked to be the `a_ℓ` of the named optimal curve.
+  For example, 11a1 gives `5 = 1·5`, 73a1 `6 = 3·2`, 89b1 `10 = 5·2` and 113a1 `12 = 6·2`.
+  Source: Mestre (Katata 1986, Theorem 3.3(5), stated there without proof), with `c_N = ord_N(Δ_min) = #E(ℚ)_tors`
+  for optimal curves of prime conductor (Mestre–Oesterlé 1989; Emerton 2003). Equivalently,
+  `Σ_j w_j ψ_j² = deg(φ_E)·#E(ℚ)_tors`.
+- **Interactions.**
+  - The mass-formula agent (V1) proves identity 1.
+  - Gross's formula at every prime level (V2) would give `L(E, 1)/Ω` from the Brandt module.
+  - Identity 5 gives `c_N` and `deg φ_E` from the quaternion side, and it touches Wiles's numerical criterion through
+    the congruence module `η` and `L(Ad f, 1)`.
+- **Added the same day.**
+  - Octonions, `G₂` and rank 16 (§4). The rank-16 mass is checked exactly:
+    `691/277667181515243520000 = 1/|Aut(E₈ ⊕ E₈)| + 1/|Aut(D₁₆⁺)|`
+    (`scripts/numerics/volumes/rank16_mass_check.py`).
+  - The derivative floor (§5): Kudla's arithmetic Siegel–Weil formula as the setting for rank one.
+- **Open.**
+  - V1–V9 of `docs/VOLUMES-PACKAGE.md`.
+  - The literature check (16 Dec 2026) found that theta lifts over `ℚ` do not reach weight one beyond the dihedral
+    case. Langlands–Tunnell for octahedral images, and the modularity of semistable curves, are formalised in
+    `anthropics/fermats-last-theorem` (a different Lean and Mathlib version). See `docs/VOLUMES-PACKAGE.md` §2.
