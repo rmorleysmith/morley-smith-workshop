@@ -58,6 +58,7 @@ def GrossProp64 (N : ℕ) [NeZero N] {ι : Type*} [Fintype ι] (L : ι → ι �
     {D : ℤ} [NeZero D.natAbs] (hD_fund : Int.IsFundamentalDiscr D) (c : ι → ℚ) : Prop :=
   ∀ m : ℕ, (qExpansion 1 (heightForm L c c)).coeff m = grossTraceRHS N hD_fund m
 
+omit [NeZero N] in
 /-- If `χ_D(N) = −1` then `gcd(N, |D|) = 1`. -/
 theorem coprime_of_chiD {D : ℤ} [NeZero D.natAbs] (hD_fund : Int.IsFundamentalDiscr D)
     (hχN : chiD hD_fund (N : ZMod D.natAbs) = -1) : Nat.Coprime N D.natAbs := by
@@ -111,14 +112,15 @@ theorem heckeTCuspNat_eq_smul_of_heckeSeq (f : CuspForm ((Gamma0 N).map (mapGL �
   rw [show ℓ * (ℓ ^ e * m') = ℓ ^ (e + 1) * m' by ring, hmul, hmul]
   rcases e with _ | e
   · simp only [zero_add, pow_one, pow_zero, one_mul]
-    rw [if_neg hm', hhecke.one]
+    rw [ite_eq_right hm', hhecke.one]
     ring
   · have hd : ℓ ∣ ℓ ^ (e + 1) * m' := dvd_mul_of_dvd_left (dvd_pow_self ℓ (Nat.succ_ne_zero e)) m'
-    rw [if_pos hd, show ℓ ^ (e + 1) * m' / ℓ = ℓ ^ e * m' by
+    rw [ite_eq_left hd, show ℓ ^ (e + 1) * m' / ℓ = ℓ ^ e * m' by
       rw [pow_succ, mul_comm (ℓ ^ e) ℓ, mul_assoc, Nat.mul_div_cancel_left _ hℓ.pos], hmul,
-      hhecke.prime_pow_add_two ℓ hℓ e, if_neg hℓN']
+      hhecke.prime_pow_add_two ℓ hℓ e, ite_eq_right hℓN']
     ring
 
+omit [NeZero N] in
 theorem sum_apply_modularForm {κ : Type*} (s : Finset κ)
     (g : κ → ModularForm ((Gamma0 N).map (mapGL ℝ)) 2) (τ : ℍ) :
     (∑ k ∈ s, g k) τ = ∑ k ∈ s, g k τ := by
@@ -138,7 +140,7 @@ theorem eichler_smul_of_pointwise {n : ℕ} (D : ThetaBrandtData N (Fin n)) (ψ 
       (((D.w i : ℚ) * (ψ i : ℚ) : ℚ) : ℂ) • CuspForm.toModularFormₗ f := by
   ext τ
   have h := hE i τ
-  simp only [sum_apply_modularForm, ModularForm.coe_smul, Pi.smul_apply,
+  simp only [sum_apply_modularForm, FunLike.coe_smul, Pi.smul_apply,
     smul_eq_mul, CuspForm.toModularFormₗ_apply]
   have e : (((D.w i : ℚ) * (ψ i : ℚ) : ℚ) : ℂ) = ((D.phiOf ψ i : ℚ) : ℂ) := by
     simp [ThetaBrandtData.phiOf]

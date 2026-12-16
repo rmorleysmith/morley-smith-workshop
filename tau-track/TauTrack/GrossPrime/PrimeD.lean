@@ -50,7 +50,7 @@ theorem primeDiscrsOf_eq_singleton {D : ℤ} (hD : Int.IsFundamentalDiscr D)
 theorem chiD_of_eq_one {D₁ : ℤ} (h₁ : Int.IsFundamentalDiscr D₁) (e : D₁ = 1)
     (x : ZMod D₁.natAbs) : chiD h₁ x = 1 := by
   subst e
-  haveI : Subsingleton (ZMod (1 : ℤ).natAbs) := ZMod.subsingleton_iff.mpr rfl
+  have : Subsingleton (ZMod (1 : ℤ).natAbs) := ZMod.subsingleton_iff.mpr rfl
   rw [Subsingleton.elim x 1, map_one]
 
 /-- The `S = ∅` term of the genus sum. -/
@@ -118,21 +118,21 @@ theorem grossTraceInterior_of_primeDiscr (N : ℕ) {D : ℤ} [NeZero D.natAbs]
           exact ⟨Or.inl rfl, by simp⟩
     rw [hset]
     split_ifs with h
-    · rw [Finset.sum_pair (Finset.singleton_ne_empty D).symm, if_pos rfl,
-        if_neg (Finset.singleton_ne_empty D)]
+    · rw [Finset.sum_pair ((Finset.singleton_nonempty D).ne_empty).symm, ite_eq_left rfl,
+        ite_eq_right ((Finset.singleton_nonempty D).ne_empty)]
       ring
-    · rw [Finset.sum_singleton, if_pos rfl]
+    · rw [Finset.sum_singleton, ite_eq_left rfl]
       ring
   · intro S hS'
     rw [Finset.mem_filter, Finset.mem_powerset] at hS'
     have hsub := hS'.1
-    rw [dif_pos hsub]
+    rw [dite_eq_left hsub]
     have hsub' : S ⊆ {D} := hS ▸ hsub
     rcases Finset.subset_singleton_iff.mp hsub' with rfl | rfl
-    · rw [if_pos rfl]
+    · rw [ite_eq_left rfl]
       exact genus_term_empty _ _ hD_fund Finset.prod_empty
         (by rw [Finset.sdiff_empty, primeDiscrsOf_prod]) _ _ _
-    · rw [if_neg (Finset.singleton_ne_empty D)]
+    · rw [ite_eq_right ((Finset.singleton_nonempty D).ne_empty)]
       exact genus_term_single _ _ hD_fund (Finset.prod_singleton _ _)
         (by rw [hS, Finset.sdiff_self, Finset.prod_empty]) _ _ _
 
@@ -187,7 +187,7 @@ theorem grossProp64_of_primeDCheck (hN : N.Prime) {n : ℕ} {D : ℤ} [NeZero D.
   rw [coeff_heightForm_of_table L sh hrep c c (by omega), hc m hm]
   by_cases hm0 : m = 0
   · subst hm0
-    rw [if_pos rfl, grossTraceRHS, if_pos rfl, hT]
+    rw [ite_eq_left rfl, grossTraceRHS, ite_eq_left rfl, hT]
     push_cast
     ring
   · have hI : ((interiorInt χ N D.natAbs (primeOfPrimeDiscr D) m : ℤ) : ℂ) =
@@ -198,7 +198,7 @@ theorem grossProp64_of_primeDCheck (hN : N.Prime) {n : ℕ} {D : ℤ} [NeZero D.
       push_cast
       refine Finset.sum_congr rfl fun n₁ _ ↦ ?_
       split_ifs <;> simp
-    rw [if_neg hm0, grossTraceRHS, if_neg hm0, grossTraceInterior_of_primeDiscr N hD_fund hP,
+    rw [ite_eq_right hm0, grossTraceRHS, ite_eq_right hm0, grossTraceInterior_of_primeDiscr N hD_fund hP,
       chiD_neg_natCast hD_neg hD_fund hχ, hT]
     simp only [hrK]
     push_cast
@@ -214,8 +214,8 @@ def eulerChi (q n : ℕ) : ℤ :=
 /-- **Euler's criterion**: `legendreSym q n = eulerChi q n`. -/
 theorem legendreSym_eq_eulerChi {q : ℕ} [hq : Fact q.Prime] (hq2 : q ≠ 2) (n : ℕ) :
     legendreSym q n = eulerChi q n := by
-  haveI : Fact (2 < q) := ⟨lt_of_le_of_ne hq.out.two_le (Ne.symm hq2)⟩
-  haveI : Fact (1 < q) := ⟨hq.out.one_lt⟩
+  have : Fact (2 < q) := ⟨lt_of_le_of_ne hq.out.two_le (Ne.symm hq2)⟩
+  have : Fact (1 < q) := ⟨hq.out.one_lt⟩
   have hpow := legendreSym.eq_pow q (n : ℤ)
   have e : ((n : ℤ) : ZMod q) ^ (q / 2) = (((n % q) ^ (q / 2) % q : ℕ) : ZMod q) := by
     simp only [Int.cast_natCast, ZMod.natCast_mod, Nat.cast_pow]
@@ -251,7 +251,7 @@ theorem isPrimeDiscriminant_neg_prime {q : ℕ} (hq : q.Prime) (hq4 : q % 4 = 3)
     (hDq : D = -(q : ℤ)) : IsPrimeDiscriminant D := by
   have hodd : Odd q := hq.odd_of_ne_two (by omega)
   have e : D = oddPrimeDiscriminant q := by
-    rw [hDq, oddPrimeDiscriminant_def, if_neg (by omega)]
+    rw [hDq, oddPrimeDiscriminant_def, ite_eq_right (by omega)]
   rw [e]
   exact isPrimeDiscriminant_oddPrimeDiscriminant hq hodd
 
@@ -259,10 +259,10 @@ theorem isPrimeDiscriminant_neg_prime {q : ℕ} (hq : q.Prime) (hq4 : q % 4 = 3)
 theorem chiD_natCast_of_neg_prime {q : ℕ} (hq : q.Prime) (hq4 : q % 4 = 3) {D : ℤ}
     (hDq : D = -(q : ℤ)) (hD : Int.IsFundamentalDiscr D) (n : ℕ) :
     chiD hD ((n : ℕ) : ZMod D.natAbs) = (eulerChi q n : ℂ) := by
-  haveI := Fact.mk hq
+  have := Fact.mk hq
   have hodd : Odd q := hq.odd_of_ne_two (by omega)
   have e : D = oddPrimeDiscriminant q := by
-    rw [hDq, oddPrimeDiscriminant_def, if_neg (by omega)]
+    rw [hDq, oddPrimeDiscriminant_def, ite_eq_right (by omega)]
   subst e
   rw [chiD, fundamentalDiscriminantCharCast_apply,
     show ((n : ℕ) : ZMod (oddPrimeDiscriminant q).natAbs) = ((n : ℤ) : ZMod _) by push_cast; rfl,
@@ -300,7 +300,6 @@ theorem generalizedBernoulli_one_eq_sum {D : ℤ} [NeZero D.natAbs] (hD_neg : D 
     have ha : chiD hD a = (χ a.val : ℂ) := by
       rw [← hχ a.val, ZMod.natCast_zmod_val]
     rw [ha]
-    push_cast
     ring
 
 end TauTrack.GrossPrime

@@ -124,6 +124,7 @@ theorem grossProp64_of_sturm (hN : N.Prime) {ι : Type*} [Fintype ι] {D : ℤ} 
   intro m
   rw [← heq, hT m]
 
+omit [NeZero N] in
 /-- **The interior sum of the trace vanishes when `m|D| ≤ N`.** -/
 theorem grossTraceInterior_eq_zero_of_le {D : ℤ} [NeZero D.natAbs]
     (hD_fund : Int.IsFundamentalDiscr D) {m : ℕ} (h : m * D.natAbs ≤ N) :
@@ -137,6 +138,7 @@ theorem grossTraceInterior_eq_zero_of_le {D : ℤ} [NeZero D.natAbs]
   have := Nat.le_of_dvd hpos hdvd
   omega
 
+omit [NeZero N] in
 /-- **The trace's coefficients for `0 < m`, `m|D| ≤ N`**: `2 T r_K(m)`. -/
 theorem grossTraceRHS_of_small {D : ℤ} [NeZero D.natAbs] (hD_fund : Int.IsFundamentalDiscr D)
     (hD2 : 2 ≤ D.natAbs) {m : ℕ} (hm0 : m ≠ 0) (h : m * D.natAbs ≤ N) :
@@ -145,7 +147,7 @@ theorem grossTraceRHS_of_small {D : ℤ} [NeZero D.natAbs] (hD_fund : Int.IsFund
     have := Nat.le_of_dvd (Nat.pos_of_ne_zero hm0) hd
     have : m * 2 ≤ m * D.natAbs := Nat.mul_le_mul_left m hD2
     omega
-  rw [grossTraceRHS, if_neg hm0, if_neg hNm, grossTraceInterior_eq_zero_of_le hD_fund h]
+  rw [grossTraceRHS, ite_eq_right hm0, ite_eq_right hNm, grossTraceInterior_eq_zero_of_le hD_fund h]
   ring
 
 /-! ## The table check -/
@@ -189,10 +191,10 @@ theorem grossProp64_of_smallDCheck (hN : N.Prime) {n : ℕ} {D : ℤ} [NeZero D.
   rw [coeff_heightForm_of_table L sh hrep c c (by omega), hc m hm]
   by_cases hm0 : m = 0
   · subst hm0
-    rw [if_pos rfl, grossTraceRHS, if_pos rfl, hT]
+    rw [ite_eq_left rfl, grossTraceRHS, ite_eq_left rfl, hT]
     push_cast
     ring
-  · rw [if_neg hm0, grossTraceRHS_of_small hD_fund hD2 hm0
+  · rw [ite_eq_right hm0, grossTraceRHS_of_small hD_fund hD2 hm0
       ((Nat.mul_le_mul_right _ (by omega : m ≤ sturmN N - 1)).trans hS), hT, hrK]
     push_cast
     ring
@@ -219,7 +221,7 @@ open TauTrack.CentralValue32 in
 /-- `χ₋₄(N) = −1` for `N ≡ 3 (mod 4)`. -/
 theorem chiD_neg_four_of_mod {M : ℕ} (hM4 : M % 4 = 3) :
     chiD TauTrack.CentralValue32.isFundamentalDiscr_neg_four (M : ZMod (-4 : ℤ).natAbs) = -1 := by
-  rw [chiD_neg_four_natCast, chi4Int, if_neg (by omega), if_pos hM4]
+  rw [chiD_neg_four_natCast, chi4Int, ite_eq_right (by omega), ite_eq_left hM4]
   norm_num
 
 open TauTrack.CentralValue32 in
@@ -272,7 +274,7 @@ theorem chiD_neg_three_natCast (d : ℕ) :
 /-- `χ₋₃(N) = −1` for `N ≡ 2 (mod 3)`. -/
 theorem chiD_neg_three_of_mod {M : ℕ} (hM3 : M % 3 = 2) :
     chiD isFundamentalDiscr_neg_three (M : ZMod (-3 : ℤ).natAbs) = -1 := by
-  rw [chiD_neg_three_natCast, chi3Int, if_neg (by omega), if_pos hM3]
+  rw [chiD_neg_three_natCast, chi3Int, ite_eq_right (by omega), ite_eq_left hM3]
   norm_num
 
 /-- `B_{1, χ₋₃} = −1/3`. -/
@@ -318,6 +320,7 @@ theorem grossProp64_neg_three (hN : N.Prime) (hN3 : N % 3 = 2) (hS : (sturmN N -
 
 /-! ## Nonvanishing -/
 
+omit [NeZero N] in
 /-- A normalised eigenform is nonzero. -/
 theorem ne_zero_of_heckeSeq {f : CuspForm ((Gamma0 N).map (mapGL ℝ)) 2}
     (hh : IsWeightTwoHeckeSeq N (fun m ↦ (qExpansion 1 f).coeff m)) : f ≠ 0 := by

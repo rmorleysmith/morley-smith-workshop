@@ -62,7 +62,7 @@ theorem coe_heckeT0 {ℓ : ℕ} (hℓ : ℓ.Prime) (g : ModularForm ((Gamma0 N).
     ⇑(heckeT0 hℓ g) = ⇑(heckeTNat (N := N) 2 ℓ (_hn := ⟨hℓ.ne_zero⟩)
       (ModularForm.restrict (Gamma1_map_le_Gamma0_map N) g)) := by
   simp only [heckeT0, LinearEquiv.conj_apply, LinearMap.comp_apply, LinearEquiv.coe_coe,
-    coe_modFormCharSpaceOneEquiv_apply, LinearMap.restrict_coe_apply,
+    coe_modFormCharSpaceOneEquiv_apply, LinearMap.coe_restrict_apply,
     coe_modFormCharSpaceOneEquiv_symm_apply]
 
 /-- The restriction of `T_ℓ g` to `Γ₁(N)` is `T_ℓ` of the restriction. -/
@@ -143,6 +143,7 @@ def HeckeCheck (D : ThetaBrandtData N ι) (ℓ : ℕ) : Prop :=
     (r2 (D.L i j) (ℓ * n) : ℚ) + (if ℓ ∣ n then (ℓ : ℚ) * r2 (D.L i j) (n / ℓ) else 0) =
       ∑ k, D.bQ ℓ j k * r2 (D.L i k) n
 
+omit [DecidableEq ι] in
 /-- **The theta relation from the finite check**, by Sturm's bound. -/
 theorem heckeThetaRel_of_check (hN : N.Prime) (D : ThetaBrandtData N ι) {ℓ : ℕ}
     (hℓ : ℓ.Prime) (hℓN : ℓ.Coprime N) (h : HeckeCheck D ℓ) : HeckeThetaRel D hℓ := by
@@ -156,7 +157,7 @@ theorem heckeThetaRel_of_check (hN : N.Prime) (D : ThetaBrandtData N ι) {ℓ : 
   simp only [r2] at hq
   push_cast at hq
   rw [sub_eq_zero, ← hq]
-  split_ifs <;> simp [Nat.mul_div_assoc]
+  split_ifs <;> simp
 
 /-- The theta relation as a check on tables `sh i j = [r_ij(0), r_ij(2), …]` with natural division
 `B(ℓ)_jk = r_jk(2ℓ) / 2w_k`: decidable, and checked by one kernel evaluation per level. -/
@@ -168,6 +169,7 @@ instance {n : ℕ} (sh : Fin n → Fin n → List ℕ) (w : Fin n → ℕ) (ℓ 
     Decidable (HeckeTableCheck sh w ℓ S) := by
   unfold HeckeTableCheck; infer_instance
 
+omit [NeZero N] in
 /-- **The theta relation's check from a table** of representation numbers up to
 `q^M`, `M ≥ ℓ (sturmN N − 1)`. -/
 theorem heckeCheck_of_table {n : ℕ} (D : ThetaBrandtData N (Fin n)) {ℓ M : ℕ} (hℓ0 : ℓ ≠ 0)
@@ -198,6 +200,7 @@ theorem heckeCheck_of_table {n : ℕ} (D : ThetaBrandtData N (Fin n)) {ℓ M : �
   rw [Finset.sum_congr rfl fun k _ ↦ by rw [hk k, hrep i k m hmM]]
   exact hq
 
+omit [DecidableEq ι] in
 /-- **The height form intertwines `t_ℓ = B(ℓ)ᵀ` with `T_ℓ`**:
 `T_ℓ (heightForm L u v) = heightForm L u (B(ℓ)ᵀ v)`. -/
 theorem heckeT0_heightForm (D : ThetaBrandtData N ι) {ℓ : ℕ} (hℓ : ℓ.Prime)

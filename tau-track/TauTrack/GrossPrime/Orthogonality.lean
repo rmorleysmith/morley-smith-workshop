@@ -42,6 +42,7 @@ noncomputable def lineVec (D : ThetaBrandtData N (Fin n)) (Cs : Fin r → Matrix
     (d : ℤ) (ψ : Fin n → ℤ) (a₀ : Fin n) (x : Fin n → ℚ) (k : Fin r) : Fin n → ℚ :=
   fun j ↦ (∑ l, (Cs k l j : ℚ) * (2 * D.w l * x l)) / (d * ψ a₀)
 
+omit [NeZero N] in
 /-- `(t_ℓ − a) y = (eigN ℓ a)ᵀ y / (2 w)`, entrywise. -/
 theorem transpose_mulVec_sub_eq (D : ThetaBrandtData N (Fin n)) (ℓ : ℕ) (a : ℤ)
     (y : Fin n → ℚ) (i : Fin n) :
@@ -52,12 +53,13 @@ theorem transpose_mulVec_sub_eq (D : ThetaBrandtData N (Fin n)) (ℓ : ℕ) (a :
     Matrix.transpose_apply, ThetaBrandtData.bQ, ThetaBrandtData.eigN]
   push_cast
   simp_rw [sub_mul, Finset.sum_sub_distrib, ite_mul, zero_mul, Finset.sum_ite_eq',
-    Finset.mem_univ, if_true]
+    Finset.mem_univ, ite_true]
   rw [sub_div, Finset.sum_div]
   congr 1
   · exact Finset.sum_congr rfl fun j _ ↦ by field_simp
   · field_simp
 
+omit [NeZero N] in
 /-- **The orthogonal complement of the eigenline is `Σ_k (t_{ℓ_k} − a_k)(ℚ^n)`**, from the line
 certificate. -/
 theorem eq_sum_of_lineCert (D : ThetaBrandtData N (Fin n)) {ℓ : Fin r → ℕ} {a : Fin r → ℤ}
@@ -101,7 +103,7 @@ theorem eq_sum_of_lineCert (D : ThetaBrandtData N (Fin n)) {ℓ : Fin r → ℕ}
     intro l
     split_ifs <;> subst_vars <;> ring
   rw [Finset.sum_congr rfl fun l _ ↦ hterm l, Finset.sum_sub_distrib, Finset.sum_ite_eq',
-    if_pos (Finset.mem_univ _), ← Finset.mul_sum, hψz, mul_zero, sub_zero, hz]
+    ite_eq_left (Finset.mem_univ _), ← Finset.mul_sum, hψz, mul_zero, sub_zero, hz]
   field_simp
 
 /-! ## Orthogonality -/
