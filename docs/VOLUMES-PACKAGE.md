@@ -297,7 +297,12 @@ The numerator `n` of `(p − 1)/12` appears in:
 - the component group, as the discriminant of the supersingular lattice (§6);
 - the torsion of `J₀(p)`, which bounds `#E(ℚ)_tors` in the BSD formula.
 
-**V12.** At the generated levels, check exactly that the Brandt matrices act on the discriminant group `ℤ/n` of the
-supersingular lattice `X` (§6) as multiplication by `1 + ℓ`. This is Mazur's Eisenstein ideal in lattice form. Then
-ask whether Mestre's identity (§1, item 5) and Emerton's `c_p = #E(ℚ)_tors` can supply the torsion and Tamagawa
-certificates of T018 uniformly, instead of curve by curve.
+**V12 (checked exactly, 16 Dec 2026).** At all 13 generated levels, and for every prime `ℓ ≤ 37` with `ℓ ≠ p`,
+the Brandt matrix `B(ℓ)` acts on the discriminant group `ℤ/n` of the supersingular lattice `X` as multiplication by
+`1 + ℓ`. That makes 921 checks, in `scripts/numerics/volumes/eisenstein_lattice_check.py`. It reads the Gram matrices
+from the Lean modules and computes representation numbers with PARI. A negative control with `2 + ℓ` fails at once.
+This is Mazur's Eisenstein ideal in lattice form: `X^#/X` is the Eisenstein quotient, of order `n`.
+- **What it does not give.** It does not give `#E(ℚ)_tors` on its own: passing from the lattice to rational points
+  needs Mazur's identification of the cuspidal group with `J₀(p)(ℚ)_tors`, which is not formalised.
+- **For T018.** Per-curve torsion certificates are already cheap, so this is structure, not a shortcut. In Lean the
+  statement is decidable at each level from the generated data.
