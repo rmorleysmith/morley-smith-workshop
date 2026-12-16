@@ -9613,6 +9613,8 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
 - **Status.** Numerical cross-check (Python and PARI, exact arithmetic). Nothing in this entry is in Lean beyond what
   is cited. Script: `scripts/numerics/brandt_trace/brandt_trace_check.py`. It runs in 65 s under a 4 GB cap and makes
   11,545 exact checks. Its last line is `ALL BRANDT TRACE CHECKS PASSED`.
+  - **Update, 16 Dec 2026:** the default levels now include 17, 73, 89 and 113 (`p ≡ 1 (mod 8)`, 1.312). There are
+    16,654 checks, and all pass.
 - **The vector.** For `m ≥ 1` and `t² ≤ 4m`, take the Hurwitz class numbers `H(4m − t²)`, and their refinement at a
   prime `p`:
   - `H_p(0) = (p − 1)/24`;
