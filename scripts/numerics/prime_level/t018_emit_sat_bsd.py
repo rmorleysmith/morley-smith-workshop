@@ -827,12 +827,12 @@ def emit_saturation(
         lines.extend([
             f"  have hxs : {gal_conj}.toAlgHom {_fmt_K(xK, K)} = {_fmt_K(xKc, K)} := by",
             "    ext",
-            f"    · simp [{gal_conj}]; try norm_num [QuadraticAlgebra.norm_def]",
-            f"    · simp [{gal_conj}]; try norm_num",
+            f"    · simp [{gal_conj}]" + ("" if is_k2 else "; norm_num [QuadraticAlgebra.norm_def]"),
+            f"    · simp [{gal_conj}]; norm_num",
             f"  have hys : {gal_conj}.toAlgHom {_fmt_K(yK, K)} = {_fmt_K(yKc, K)} := by",
             "    ext",
-            f"    · simp [{gal_conj}]; try norm_num [QuadraticAlgebra.norm_def]",
-            f"    · simp [{gal_conj}]; try norm_num",
+            f"    · simp [{gal_conj}]" + ("" if is_k2 else "; norm_num [QuadraticAlgebra.norm_def]"),
+            f"    · simp [{gal_conj}]; norm_num",
             f"  have hgal_neg : Affine.Point.map {gal_conj}.toAlgHom yK{tag} = -yK{tag} := by",
             f"    rw [yK{tag}, Affine.Point.map_some, Affine.Point.neg_some]",
             "    refine some_eq_some ?_ ?_",
@@ -872,12 +872,12 @@ def emit_saturation(
             f"      nonsingular_yK{tag}).trans (some_eq_some hx1 hy1)⟩",
             f"  have hxs : {gal_conj}.toAlgHom {_fmt_K(xK, K)} = {_fmt_K(xKc, K)} := by",
             "    ext",
-            f"    · simp [{gal_conj}]; try norm_num [QuadraticAlgebra.norm_def]",
-            f"    · simp [{gal_conj}]; try norm_num",
+            f"    · simp [{gal_conj}]" + ("" if is_k2 else "; norm_num [QuadraticAlgebra.norm_def]"),
+            f"    · simp [{gal_conj}]; norm_num",
             f"  have hys : {gal_conj}.toAlgHom {_fmt_K(yK, K)} = {_fmt_K(yKc, K)} := by",
             "    ext",
-            f"    · simp [{gal_conj}]; try norm_num [QuadraticAlgebra.norm_def]",
-            f"    · simp [{gal_conj}]; try norm_num",
+            f"    · simp [{gal_conj}]" + ("" if is_k2 else "; norm_num [QuadraticAlgebra.norm_def]"),
+            f"    · simp [{gal_conj}]; norm_num",
             "  obtain ⟨hs, es⟩ : ∃ hs,",
             f"      Affine.Point.map {gal_conj}.toAlgHom yK{tag} =",
             f"        Point.some (W' := (E{tag}Q⁄{K}).toAffine) {_fmt_K(xKc, K)} {_fmt_K(yKc, K)} hs :=",
@@ -902,10 +902,10 @@ def emit_saturation(
             f"    obtain ⟨h3', e3'⟩ := bcK_some (K := {K}) nonsingular_equivEmin{tag}_Pmin",
             "    refine ⟨_, e3'.trans (some_eq_some ?_ ?_)⟩",
             "    · ext",
-            "      · simp; try norm_num [QuadraticAlgebra.norm_def]",
+            "      · simp; norm_num [QuadraticAlgebra.norm_def]",
             "      · simp",
             "    · ext",
-            "      · simp; try norm_num [QuadraticAlgebra.norm_def]",
+            "      · simp; norm_num [QuadraticAlgebra.norm_def]",
             "      · simp",
             "  rw [map_sub, e1, es, e2, e3]",
             f"  refine some_sub_some _ _ _ ?_ (ℓ := {_fmt_K(slope_K, K)}) ?_ ?_ ?_",
@@ -915,9 +915,9 @@ def emit_saturation(
             "  · simp [QuadraticAlgebra.ext_iff, Affine.negY, WeierstrassCurve.baseChange];",
             "      norm_num [QuadraticAlgebra.norm_def]",
             "  · simp [QuadraticAlgebra.ext_iff, Affine.addX, WeierstrassCurve.baseChange,",
-            "      WeierstrassCurve.b₂]; norm_num",
+            "      WeierstrassCurve.b₂]; norm_num [QuadraticAlgebra.norm_def]",
             "  · simp [QuadraticAlgebra.ext_iff, Affine.addY, Affine.negAddY, Affine.addX, Affine.negY,",
-            "      WeierstrassCurve.baseChange, WeierstrassCurve.b₂]; norm_num",
+            "      WeierstrassCurve.baseChange, WeierstrassCurve.b₂]; norm_num [QuadraticAlgebra.norm_def]",
         ])
 
     # 4. Infinite order of G_min
@@ -1150,7 +1150,7 @@ def emit_saturation(
             f"      (by norm_num) (by norm_num) liftRoots_Emin{tag}_{pf} hab",
             f"    have hg{idx_peel} : Int.gcd (dupNum Emin{tag} a b) (dupDen Emin{tag} a b) ∣ {next_eps} :=",
             f"      dvd_of_dvd_mul_pow_of_not_dvd (p := {pf}) (e := {e_peel}) (k := {cap_e})",
-            f"        (by norm_num) (by norm_num) (by norm_num) (by convert {cur_h} using 1; norm_num) hnot_{pf}",
+            f"        (by norm_num) (by norm_num) (by norm_num) (by rwa [show ({next_eps} : ℕ) * {pf} ^ {e_peel} = {cur_eps} by norm_num]) hnot_{pf}",
         ])
         cur_eps = next_eps
         cur_h = f"hg{idx_peel}"
@@ -1174,6 +1174,7 @@ def emit_saturation(
         "      push_cast; nlinarith",
         "    exact_mod_cast hZ",
         "  max_le a b := by",
+        "    push_cast",
         f"    set u : ℤ := ({S} : ℤ) * b",
         f"    have hu : |u| = ({S} : ℤ) * |b| := by",
         f"      rw [show u = ({S} : ℤ) * b from rfl, abs_mul, abs_of_nonneg (by norm_num : (0 : ℤ) ≤ {S})]",
@@ -1192,7 +1193,9 @@ def emit_saturation(
         f"    have hG_bd : -({S4 * dup['K']} * max |a| (({S} : ℤ) * |b|) ^ 4) ≤ ({S5} : ℤ) * dupDen Emin{tag} a b ∧",
         f"        ({S5} : ℤ) * dupDen Emin{tag} a b ≤ {S4 * dup['K']} * max |a| (({S} : ℤ) * |b|) ^ 4 := ⟨by linarith, by linarith⟩",
         "    refine max_le (abs_le.mpr ⟨by linarith, by linarith⟩) ?_",
-        f"    rw [← abs_of_nonneg (by norm_num : (0 : ℤ) ≤ {S}), ← abs_mul, abs_le]",
+        f"    have hS_abs : |({S} : ℤ) * dupDen Emin{tag} a b| = ({S} : ℤ) * |dupDen Emin{tag} a b| := by",
+        f"      rw [abs_mul, abs_of_nonneg (by norm_num : (0 : ℤ) ≤ {S})]",
+        "    rw [← hS_abs, abs_le]",
         "    constructor <;> linarith",
         "",
         f"/-! ## 6. Completed-square `sieveB` on `|X| ≤ {B_opt}` for active divisors `d ∈ {active_divs}` -/",
@@ -1269,7 +1272,7 @@ def emit_saturation(
     d_max = math.isqrt(B_opt // S)
     adivs_str = "[" + ", ".join(str(d) for d in active_divs) + "]"
     lines.extend([
-        f"private theorem active_divs_Emin{tag} : ∀ d : ℕ, d ≤ {d_max} → 0 < d → d ∣ {q_den} → {S} * d ^ 2 ≤ {B_opt} → d ∈ ({adivs_str} : List ℕ) := by",
+        f"private theorem active_divs_Emin{tag} : ∀ d ∈ List.range {d_max + 1}, 0 < d → d ∣ {q_den} → {S} * d ^ 2 ≤ {B_opt} → d ∈ ({adivs_str} : List ℕ) := by",
         "  decide",
         "",
         f"theorem nsmul_ne_G{tag} {{n : ℕ}} (hn : 3 ≤ n) (R : (Emin{tag}⁄ℚ).toAffine.Point) : n • R ≠ G{tag}_min := by",
@@ -1288,7 +1291,7 @@ def emit_saturation(
         "  have hR_eq : n • R = _ := hR.trans hG_eq",
         f"  obtain ⟨d, hd_dvd, hd_pos, hSd2, X, y, h, rfl, hcop, hXle, hsq⟩ :=",
         f"    exists_divisor_sq_of_nsmul_eq Emin{tag} (q := {q_den}) (by norm_num) _ R hR_eq hptR_le",
-        f"  have hd_mem := active_divs_Emin{tag} d (by nlinarith) hd_pos hd_dvd hSd2",
+        f"  have hd_mem := active_divs_Emin{tag} d (List.mem_range.mpr (by nlinarith)) hd_pos hd_dvd hSd2",
         "  simp only [List.mem_cons, List.not_mem_nil, or_false] at hd_mem",
     ])
 
@@ -1312,7 +1315,7 @@ def emit_saturation(
                 out.append(f"{ind}rcases le_or_gt |k| {r_lo} with hle | hgt <;> nlinarith [abs_nonneg k]")
             return out
         kind, m = surv_ident[(d, X_v)]
-        p_term = f"Point.some ((({X_v} : ℤ) : ℚ) / (({d} : ℚ) ^ 2)) y h"
+        p_term = f"Point.some ((({X_v} : ℤ) : ℚ) / ((({d} : ℕ) : ℚ) ^ 2)) y h"
         if kind == "T2":
             out.append(
                 f"{ind}have hx_eq : ({p_term}).xRep = T2_{tag}.xRep := by rw [T2_{tag}]; dsimp only [Point.xRep]; congr 1; norm_num"
@@ -1382,7 +1385,7 @@ def emit_saturation(
         out.append(f"{ind}  convert hsq using 2 <;> simp [WeierstrassCurve.b₂, WeierstrassCurve.b₄, WeierstrassCurve.b₆]")
         out.append(f"{ind}have hmem := mem_of_isSquare_Emin{tag}_d{d} hsq' hXle")
         out.append(f"{ind}simp only [List.mem_cons, List.not_mem_nil, or_false] at hmem")
-        out.append(f"{ind}have hS' : (n : ℤ) • Point.some ((X : ℚ) / (({d} : ℚ) ^ 2)) y h = G{tag}_min := by rw [natCast_zsmul, hR]")
+        out.append(f"{ind}have hS' : (n : ℤ) • Point.some ((X : ℚ) / ((({d} : ℕ) : ℚ) ^ 2)) y h = G{tag}_min := by rw [natCast_zsmul, hR]")
         surv_all = sd["surv_all"]
         if len(surv_all) == 0:
             out.append(f"{ind}exact hmem.elim")
@@ -1639,10 +1642,10 @@ def emit_strong_bsd(
             f"    strongBSD_curve{lbl1}_full.1 strongBSD_curve{lbl1}_full.2.1",
             f"    strongBSD_curve{lbl1}_full.2.2.1 strongBSD_curve{lbl1}_full.2.2.2.1",
             f"    ((TauTrack.IsogenyBSD.exists_isContinuationOn_univ_iff_of_isogeny",
-            f"      (TauTrack.IsogenyBSD.variableChangeIsogeny (⟨{vc_tuple}⟩ : VariableChange ℚ) vc_{lbl1})).mp",
+            f"      (TauCeti.Isogeny.variableChangeIsogeny (⟨{vc_tuple}⟩ : VariableChange ℚ) (congrArg WeierstrassCurve.toAffine vc_{lbl1}))).mp",
             f"      denom{tag}.base.exists_isContinuationOn_univ)",
             f"  have hbot : (nsE1 {k_str}).sha = ⊥ := by",
-            "    haveI := h1.2.1",
+            "    have := h1.2.1",
             "    have hcard1 := h1.2.2.1",
             "    refine (AddSubgroup.eq_bot_iff_forall _).mpr fun x hx ↦ ?_",
             "    have : Subsingleton (nsE1 " + k_str + ").sha := (Nat.card_eq_one_iff_unique.mp hcard1).1",

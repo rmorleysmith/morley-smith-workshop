@@ -1863,8 +1863,131 @@ def emit_base_cert(
         else:
             targPexpr = f"PolyExpr.leaf {targTab}"
 
-        def _re_pexpr(use_bexpr: bool) -> str:
-            ref = (lambda a: f"cm{a}_{tag}_{tname}_bexpr") if use_bexpr else (lambda a: f"PolyExpr.leaf cm{a}_{tag}_{tname}_tab")
+        # 2b) Chunked exact literal evaluation of each cmA* (`<= 3` chunks = `<= 75` terms per decide!)
+        #     Each leaf group `G{gi}_Raw` takes ~1.2 GB / 3s; combiner `A{nm}_Raw` takes ~0.1s;
+        #     then `Re_Raw` and `Im_Raw` check `checkPolyZeroKron_sound` on just 5 leaf literals (~1 GB / 1.5s)!
+        a_raw_imps: List[str] = []
+        rest_lines = [
+            HEADER,
+            "import TauTrack.HeegnerDenom.PolyTruncPure",
+            "import TauTrack.PrimeLevel.PolyTruncExtraPure",
+            f"import TauTrack.Level{N}.BaseCert{tag}_{tname}_Tabs_Raw",
+            "",
+            "open TauTrack.HeegnerDenom.PolyTruncPure",
+            "open TauTrack.PrimeLevel.PolyTruncExtraPure",
+            "",
+            f"namespace TauTrack.Level{N}",
+            "",
+        ]
+        MAX_LEAF_CH = 3
+        for anm, _, tgs, _ in a_specs:
+            chs = ch_by_a[anm]
+            if not chs:
+                rest_lines.append(f"def cm{anm}_{tag}_{tname}_lit : List Int := []")
+                rest_lines.append(
+                    f"theorem cm{anm}_{tag}_{tname}_lit_ok : eqTruncT {K_ev} cm{anm}_{tag}_{tname}_tab cm{anm}_{tag}_{tname}_lit = true := eqTruncT_refl {K_ev} []"
+                )
+                rest_lines.append("")
+                continue
+
+            ch_sers: List[List[int]] = []
+            for _, sub in chs:
+                acc = [0] * K_ev
+                for _, c, bi in sub:
+                    ms = mon_sers[mon_idx[_norm_tag(tgs[bi])]]
+                    for m in range(K_ev):
+                        acc[m] += c * ms[m]
+                ch_sers.append(acc)
+
+            if len(chs) <= MAX_LEAF_CH:
+                tot = [sum(s[m] for s in ch_sers) for m in range(K_ev)]
+                rest_lines.append(f"def cm{anm}_{tag}_{tname}_lit : List Int := {common.fmt_list_int(tot)}")
+                rest_lines.append("set_option maxRecDepth 200000 in")
+                rest_lines.append(
+                    f"theorem cm{anm}_{tag}_{tname}_lit_ok : eqTruncT {K_ev} cm{anm}_{tag}_{tname}_tab cm{anm}_{tag}_{tname}_lit = true := by decide +kernel"
+                )
+                rest_lines.append("")
+            else:
+                leaf_imps: List[str] = []
+                leaf_counter = [0]
+
+                def _build_tree_ok(lo: int, hi: int, is_root: bool) -> Tuple[str, List[int]]:
+                    sz = hi - lo
+                    if sz <= MAX_LEAF_CH:
+                        gi = leaf_counter[0]
+                        leaf_counter[0] += 1
+                        gname = f"cm{anm}_{tag}_{tname}_g{gi}"
+                        sub_names = [f"{chs[idx][0]}_tab" for idx in range(lo, hi)]
+                        sub_expr = _fold_tree(sub_names, lambda a, b: f"addT {K_ev} ({a}) ({b})")
+                        g_ser = [sum(ch_sers[idx][m] for idx in range(lo, hi)) for m in range(K_ev)]
+                        glines = [
+                            HEADER,
+                            "import TauTrack.HeegnerDenom.PolyTruncPure",
+                            "import TauTrack.PrimeLevel.PolyTruncExtraPure",
+                            f"import TauTrack.Level{N}.BaseCert{tag}_{tname}_Tabs_Raw",
+                            "",
+                            "open TauTrack.HeegnerDenom.PolyTruncPure",
+                            "open TauTrack.PrimeLevel.PolyTruncExtraPure",
+                            "",
+                            f"namespace TauTrack.Level{N}",
+                            "",
+                            f"def {gname}_lit : List Int := {common.fmt_list_int(g_ser)}",
+                            "set_option maxRecDepth 200000 in",
+                            f"theorem {gname}_lit_ok : eqTruncT {K_ev} ({sub_expr}) {gname}_lit = true := by decide +kernel",
+                            "",
+                            f"end TauTrack.Level{N}",
+                            "",
+                        ]
+                        pg = out_dir / f"BaseCert{tag}_{tname}_{anm}_G{gi}_Raw.lean"
+                        _write(pg, "\n".join(glines))
+                        written.append(pg)
+                        leaf_imps.append(f"TauTrack.Level{N}.BaseCert{tag}_{tname}_{anm}_G{gi}_Raw")
+                        return (f"{gname}_lit_ok", g_ser)
+                    mid = lo + sz // 2
+                    l_pf, l_ser = _build_tree_ok(lo, mid, False)
+                    r_pf, r_ser = _build_tree_ok(mid, hi, False)
+                    s_ser = [l_ser[m] + r_ser[m] for m in range(K_ev)]
+                    if is_root:
+                        return (f"eqTruncT_addT_congr ({l_pf}) ({r_pf}) (by decide +kernel)", s_ser)
+                    return (f"eqTruncT_addT_congr ({l_pf}) ({r_pf}) (eqTruncT_refl {K_ev} _)", s_ser)
+
+                root_pf, tot_ser = _build_tree_ok(0, len(chs), True)
+                alines = [
+                    HEADER,
+                    "import TauTrack.HeegnerDenom.PolyTruncPure",
+                    "import TauTrack.PrimeLevel.PolyTruncExtraPure",
+                    f"import TauTrack.Level{N}.BaseCert{tag}_{tname}_Tabs_Raw",
+                ]
+                for imp in leaf_imps:
+                    alines.append(f"import {imp}")
+                alines.extend([
+                    "",
+                    "open TauTrack.HeegnerDenom.PolyTruncPure",
+                    "open TauTrack.PrimeLevel.PolyTruncExtraPure",
+                    "",
+                    f"namespace TauTrack.Level{N}",
+                    "",
+                    f"def cm{anm}_{tag}_{tname}_lit : List Int := {common.fmt_list_int(tot_ser)}",
+                    "set_option maxRecDepth 200000 in",
+                    f"theorem cm{anm}_{tag}_{tname}_lit_ok : eqTruncT {K_ev} cm{anm}_{tag}_{tname}_tab cm{anm}_{tag}_{tname}_lit = true :=",
+                    f"  {root_pf}",
+                    "",
+                    f"end TauTrack.Level{N}",
+                    "",
+                ])
+                pa = out_dir / f"BaseCert{tag}_{tname}_{anm}_Raw.lean"
+                _write(pa, "\n".join(alines))
+                written.append(pa)
+                a_raw_imps.append(f"TauTrack.Level{N}.BaseCert{tag}_{tname}_{anm}_Raw")
+
+        rest_lines.extend([f"end TauTrack.Level{N}", ""])
+        p_rest = out_dir / f"BaseCert{tag}_{tname}_ARest_Raw.lean"
+        _write(p_rest, "\n".join(rest_lines))
+        written.append(p_rest)
+        a_raw_imps.append(f"TauTrack.Level{N}.BaseCert{tag}_{tname}_ARest_Raw")
+
+        def _re_pexpr_lit() -> str:
+            ref = lambda a: f"PolyExpr.leaf cm{a}_{tag}_{tname}_lit"
             return (
                 f"PolyExpr.sub (PolyExpr.scale Dcm{tag}_{tname} ({targPexpr})) "
                 f"(PolyExpr.add (PolyExpr.add (PolyExpr.add (PolyExpr.scale c0cm{tag}_{tname} (PolyExpr.leaf {T_tab})) "
@@ -1875,8 +1998,8 @@ def emit_base_cert(
                 f"(PolyExpr.mul ({ref('A30')}) (PolyExpr.leaf cmZDel_{tag}_tab)))"
             )
 
-        def _im_pexpr(use_bexpr: bool) -> str:
-            ref = (lambda a: f"cm{a}_{tag}_{tname}_bexpr") if use_bexpr else (lambda a: f"PolyExpr.leaf cm{a}_{tag}_{tname}_tab")
+        def _im_pexpr_lit() -> str:
+            ref = lambda a: f"PolyExpr.leaf cm{a}_{tag}_{tname}_lit"
             return (
                 f"PolyExpr.add (PolyExpr.add (PolyExpr.add (PolyExpr.scale c1cm{tag}_{tname} (PolyExpr.leaf {T_tab})) "
                 f"(PolyExpr.sub (PolyExpr.mul ({ref('A11')}) ({e4_im_p})) "
@@ -1890,24 +2013,42 @@ def emit_base_cert(
             HEADER,
             "import TauTrack.HeegnerDenom.PolyTruncPure",
             "import TauTrack.PrimeLevel.PolyTruncExtraPure",
-            "import TauTrack.PrimeLevel.PolyTruncFast",
             f"import TauTrack.Level{N}.BaseCert{tag}_{tname}_Tabs_Raw",
+        ]
+        for imp in a_raw_imps:
+            re_rl.append(f"import {imp}")
+        re_rl.extend([
             "",
             "open TauTrack.HeegnerDenom.PolyTruncPure",
             "open TauTrack.PrimeLevel.PolyTruncExtraPure",
-            "open TauTrack.PrimeLevel.PolyTruncFast",
             "",
             f"namespace TauTrack.Level{N}",
             "",
             "set_option maxRecDepth 200000 in",
             f"theorem cm_{tag}_{tname}_re_zero : allZeroT {K_ev} (subT {K_ev} (scaleT Dcm{tag}_{tname} {K_ev} ({targTab})) ({re_rhs})) = true :=",
-            f"  checkPolyZeroKronFast_sound ({_re_pexpr(True)}) ({_re_pexpr(False)})",
-            f"    (by simp only [evalPolyT, cmA10_{tag}_{tname}_bexpr_eq, cmA11_{tag}_{tname}_bexpr_eq, cmA20_{tag}_{tname}_bexpr_eq, cmA21_{tag}_{tname}_bexpr_eq, cmA30_{tag}_{tname}_bexpr_eq])",
-            "    (by decide +kernel)",
+            f"  allZeroT_of_eqTruncT_congr",
+            f"    (eqTruncT_subT_congr (eqTruncT_refl {K_ev} _)",
+            f"      (eqTruncT_addT_congr",
+            f"        (eqTruncT_addT_congr",
+            f"          (eqTruncT_addT_congr (eqTruncT_refl {K_ev} _)",
+            f"            (eqTruncT_subT_congr",
+            f"              (eqTruncT_mulT_left cmA10_{tag}_{tname}_lit_ok (eqTruncT_refl {K_ev} _))",
+            f"              (eqTruncT_scaleT_congr (eqTruncT_mulT_left cmA11_{tag}_{tname}_lit_ok (eqTruncT_refl {K_ev} _)) (eqTruncT_refl {K_ev} _))",
+            f"              (eqTruncT_refl {K_ev} _))",
+            f"            (eqTruncT_refl {K_ev} _))",
+            f"          (eqTruncT_subT_congr",
+            f"            (eqTruncT_mulT_left cmA20_{tag}_{tname}_lit_ok (eqTruncT_refl {K_ev} _))",
+            f"            (eqTruncT_scaleT_congr (eqTruncT_mulT_left cmA21_{tag}_{tname}_lit_ok (eqTruncT_refl {K_ev} _)) (eqTruncT_refl {K_ev} _))",
+            f"            (eqTruncT_refl {K_ev} _))",
+            f"          (eqTruncT_refl {K_ev} _))",
+            f"        (eqTruncT_mulT_left cmA30_{tag}_{tname}_lit_ok (eqTruncT_refl {K_ev} _))",
+            f"        (eqTruncT_refl {K_ev} _))",
+            f"      (eqTruncT_refl {K_ev} _))",
+            f"    (checkPolyZeroKron_sound ({_re_pexpr_lit()}) (by decide +kernel))",
             "",
             f"end TauTrack.Level{N}",
             "",
-        ]
+        ])
         p_re = out_dir / f"BaseCert{tag}_{tname}_Re_Raw.lean"
         _write(p_re, "\n".join(re_rl))
         written.append(p_re)
@@ -1916,24 +2057,40 @@ def emit_base_cert(
             HEADER,
             "import TauTrack.HeegnerDenom.PolyTruncPure",
             "import TauTrack.PrimeLevel.PolyTruncExtraPure",
-            "import TauTrack.PrimeLevel.PolyTruncFast",
             f"import TauTrack.Level{N}.BaseCert{tag}_{tname}_Tabs_Raw",
+        ]
+        for imp in a_raw_imps:
+            im_rl.append(f"import {imp}")
+        im_rl.extend([
             "",
             "open TauTrack.HeegnerDenom.PolyTruncPure",
             "open TauTrack.PrimeLevel.PolyTruncExtraPure",
-            "open TauTrack.PrimeLevel.PolyTruncFast",
             "",
             f"namespace TauTrack.Level{N}",
             "",
             "set_option maxRecDepth 200000 in",
             f"theorem cm_{tag}_{tname}_im_zero : allZeroT {K_ev} ({im_rhs}) = true :=",
-            f"  checkPolyZeroKronFast_sound ({_im_pexpr(True)}) ({_im_pexpr(False)})",
-            f"    (by simp only [evalPolyT, cmA10_{tag}_{tname}_bexpr_eq, cmA11_{tag}_{tname}_bexpr_eq, cmA20_{tag}_{tname}_bexpr_eq, cmA21_{tag}_{tname}_bexpr_eq, cmA31_{tag}_{tname}_bexpr_eq])",
-            "    (by decide +kernel)",
+            f"  allZeroT_of_eqTruncT_congr",
+            f"    (eqTruncT_addT_congr",
+            f"      (eqTruncT_addT_congr",
+            f"        (eqTruncT_addT_congr (eqTruncT_refl {K_ev} _)",
+            f"          (eqTruncT_subT_congr",
+            f"            (eqTruncT_mulT_left cmA11_{tag}_{tname}_lit_ok (eqTruncT_refl {K_ev} _))",
+            f"            (eqTruncT_scaleT_congr (eqTruncT_mulT_left cmA10_{tag}_{tname}_lit_ok (eqTruncT_refl {K_ev} _)) (eqTruncT_refl {K_ev} _))",
+            f"            (eqTruncT_refl {K_ev} _))",
+            f"          (eqTruncT_refl {K_ev} _))",
+            f"        (eqTruncT_subT_congr",
+            f"          (eqTruncT_mulT_left cmA21_{tag}_{tname}_lit_ok (eqTruncT_refl {K_ev} _))",
+            f"          (eqTruncT_scaleT_congr (eqTruncT_mulT_left cmA20_{tag}_{tname}_lit_ok (eqTruncT_refl {K_ev} _)) (eqTruncT_refl {K_ev} _))",
+            f"          (eqTruncT_refl {K_ev} _))",
+            f"        (eqTruncT_refl {K_ev} _))",
+            f"      (eqTruncT_mulT_left cmA31_{tag}_{tname}_lit_ok (eqTruncT_refl {K_ev} _))",
+            f"      (eqTruncT_refl {K_ev} _))",
+            f"    (checkPolyZeroKron_sound ({_im_pexpr_lit()}) (by decide +kernel))",
             "",
             f"end TauTrack.Level{N}",
             "",
-        ]
+        ])
         p_im = out_dir / f"BaseCert{tag}_{tname}_Im_Raw.lean"
         _write(p_im, "\n".join(im_rl))
         written.append(p_im)
@@ -1970,7 +2127,7 @@ def emit_base_cert(
                 tl.extend([
                     f"private def cm{anm}Z_{tag}_{tname} : ℤ⟦X⟧ := 0",
                     f"private def cm{anm}MF_{tag}_{tname} : ModularForm (Γ {N}) {wt_a} := 0",
-                    f"private theorem map_cm{anm}Z_{tag}_{tname} : PowerSeries.map (Int.castRingHom ℂ) cm{anm}Z_{tag}_{tname} = qExpansion 1 cm{anm}MF_{tag}_{tname} := by simp [cm{anm}Z_{tag}_{tname}, cm{anm}MF_{tag}_{tname}]",
+                    f"private theorem map_cm{anm}Z_{tag}_{tname} : PowerSeries.map (Int.castRingHom ℂ) cm{anm}Z_{tag}_{tname} = qExpansion 1 cm{anm}MF_{tag}_{tname} := by simp only [cm{anm}Z_{tag}_{tname}, cm{anm}MF_{tag}_{tname}, map_zero]; rw [qExpansion_eq_qExpansionAt (0 : ModularForm (Γ {N}) {wt_a}), map_zero]",
                     f"private theorem tcert_cm{anm}Z_{tag}_{tname} : TCert {M_ev} cm{anm}Z_{tag}_{tname} cm{anm}_{tag}_{tname}_tab := TCert.zero {M_ev}",
                     "",
                 ])
@@ -2000,7 +2157,7 @@ def emit_base_cert(
                         sargs = [zn, fn, "map_add", "map_mul", "map_C_int", "qExpansion_addN", "qExpansion_smulN", "add_zero"]
                     sargs.extend(f"map_cmMonZ{tag}_{mi}" for mi in sorted({mon_idx[_norm_tag(tgs[bi])] for _, _, bi in sub}))
                     tl.append("  simp only [" + ", ".join(sargs) + "]")
-                    if len(sub) > 1:
+                    if len(sub) > 3:
                         tl.append("  abel")
                     tl.append(f"private theorem tcert_{zn} : TCert {M_ev} {zn} {cname}_tab := {tce}")
                     tl.append("")
@@ -2097,7 +2254,7 @@ def emit_base_cert(
             f"      map_add, map_sub, map_mul, map_C_int,",
             f"      {T_map}, map_cmA10Z_{tag}_{tname}, map_cmA11Z_{tag}_{tname}, map_cmA20Z_{tag}_{tname}, map_cmA21Z_{tag}_{tname}, map_cmA31Z_{tag}_{tname},",
             f"      map_e4Z {N}, map_e4NZ {N}, map_e6Z {N}, map_e6NZ {N}, map_cmZDelZ_{tag}]",
-            "  rw [hw, hR, PowerSeries.coeff_map, hz]; simp",
+            f"  rw [hw, qExpansion_eq_qExpansionAt (0 : ModularForm (Γ {N}) {W_cm}), map_zero, hR, map_zero, PowerSeries.coeff_map, hz]; simp",
             "",
         ])
 
@@ -2123,6 +2280,7 @@ def emit_base_cert(
             f"  have hre0 := congrFun (congrArg DFunLike.coe re_sturm_{tag}_{tname}) τ₁",
             f"  have him0 := congrFun (congrArg DFunLike.coe im_sturm_{tag}_{tname}) τ₁",
             f"  have hev := eval_of_cm_ideal_wt h1 hN hDne hπ hπ4 hπ6 hω_sq hj",
+            f"    (c₀ := ((c0cm{tag}_{tname} : ℤ) : ℂ)) (c₁ := ((c1cm{tag}_{tname} : ℤ) : ℂ))",
             f"    (M := targMF_{tag}_{tname} τ₁) (T := {T_mf} τ₁)",
             f"    (A₁₀ := cmA10MF_{tag}_{tname} τ₁) (A₁₁ := cmA11MF_{tag}_{tname} τ₁)",
             f"    (A₂₀ := cmA20MF_{tag}_{tname} τ₁) (A₂₁ := cmA21MF_{tag}_{tname} τ₁)",
@@ -2649,8 +2807,12 @@ def emit_basepoint(
         f"    (by intro h; have := congrArg QuadraticAlgebra.{hphi_proj} h; norm_num at this)",
         f"    cm_{tag}_D cm_{tag}_A cm_{tag}_phi cm_{tag}_H",
         f"    {_fmt_K(xK, K)} {_fmt_K(yK, K)} nonsingular_yK{tag}",
-        "    (by simp only [pow_succ, pow_zero, mul_one, one_mul]; simp [QuadraticAlgebra.ext_iff]; norm_num [QuadraticAlgebra.norm_def])",
-        "    (by simp only [pow_succ, pow_zero, mul_one, one_mul, WeierstrassCurve.baseChange, map_a₁, map_a₃]; simp [QuadraticAlgebra.ext_iff]; norm_num [QuadraticAlgebra.norm_def])",
+        "    (by simp only [pow_succ, pow_zero, mul_one, one_mul]; simp [QuadraticAlgebra.ext_iff]; norm_num [QuadraticAlgebra.norm_def])"
+        if is_sqrt else
+        "    (by simp [QuadraticAlgebra.ext_iff]; norm_num [QuadraticAlgebra.norm_def])",
+        "    (by simp only [pow_succ, pow_zero, mul_one, one_mul, WeierstrassCurve.baseChange, map_a₁, map_a₃]; simp [QuadraticAlgebra.ext_iff]; norm_num [QuadraticAlgebra.norm_def])"
+        if is_sqrt else
+        "    (by simp only [WeierstrassCurve.baseChange, map_a₁, map_a₃]; simp [QuadraticAlgebra.ext_iff]; norm_num [QuadraticAlgebra.norm_def])",
         "",
         f"@[simp] theorem heckeBaseOne{tag}_yK : heckeBaseOne{tag}.yK = yK{tag} := rfl",
         "",
