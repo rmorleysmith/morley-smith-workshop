@@ -4,6 +4,8 @@ Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import TauTrack.PrimeLevel.BrandtModularity
 import TauTrack.HeegnerDenom.WeightTwelveChart
+import TauCeti.AlgebraicGeometry.EllipticCurve.CharacterSum
+import Mathlib.NumberTheory.LegendreSymbol.QuadraticChar.Basic
 
 /-!
 # Fricke involution on `BrandtPlaneEigen`: `a_N(f) = 1` without `q^N` shell counting
@@ -122,3 +124,66 @@ theorem two_mul_d_dvd_R_of_dual
   rw [hRZ]
 
 end TauTrack.PrimeLevel.BrandtPlaneEigen
+
+end
+
+/-! ## `O(p)` Frobenius-trace computation via Legendre character sums -/
+
+namespace TauTrack.PrimeLevel
+
+/-- Computable Legendre symbol `χ₂(y) ∈ {-1, 0, 1}` in `ZMod p` for odd prime `p`. -/
+def legendreZMod (p : ℕ) (y : ZMod p) : ℤ :=
+  if y = 0 then 0 else if y ^ (p / 2) = 1 then 1 else -1
+
+/-- Computable `O(p)` Frobenius trace `-∑_{x ∈ 𝔽_p} χ₂(4x³ + b₂x² + 2b₄x + b₆)` for odd prime `p`. -/
+def legendreTraceZMod (b₂ b₄ b₆ : ℤ) (p : ℕ) [NeZero p] : ℤ :=
+  - ∑ x : ZMod p, legendreZMod p
+      (((4 * x + (b₂ : ZMod p)) * x + ((2 * b₄ : ℤ) : ZMod p)) * x + (b₆ : ZMod p))
+
+private theorem legendreZMod_eq_quadraticChar (p : ℕ) [hp : Fact p.Prime] (hp2 : p ≠ 2)
+    (y : ZMod p) : legendreZMod p y = quadraticChar (ZMod p) y := by
+  have hchar : ringChar (ZMod p) ≠ 2 := by rw [ZMod.ringChar_zmod_n]; exact hp2
+  unfold legendreZMod
+  by_cases hy : y = 0
+  · subst hy; simp
+  · simp only [hy, ↓reduceIte]
+    have hpow : ((quadraticChar (ZMod p) y : ℤ) : ZMod p) = y ^ (p / 2) := by
+      simpa [ZMod.card] using quadraticChar_eq_pow_of_char_ne_two' hchar y
+    have hcases : quadraticChar (ZMod p) y = 1 ∨ quadraticChar (ZMod p) y = -1 := by
+      rw [quadraticChar_apply, quadraticCharFun]
+      simp only [hy, ↓reduceIte]
+      split_ifs <;> simp
+    rcases hcases with h1 | hm1
+    · rw [h1] at hpow ⊢
+      have hy1 : y ^ (p / 2) = 1 := by simpa using hpow.symm
+      simp [hy1]
+    · rw [hm1] at hpow ⊢
+      have hym1 : y ^ (p / 2) = -1 := by simpa using hpow.symm
+      have hne : (-1 : ZMod p) ≠ 1 := by
+        intro heq
+        have h2 : ((2 : ℕ) : ZMod p) = 0 := by
+          have : (2 : ZMod p) = 0 := by linear_combination -heq
+          simpa using this
+        exact hp2 ((Nat.prime_dvd_prime_iff_eq hp.out Nat.prime_two).mp
+          ((ZMod.natCast_eq_zero_iff 2 p).mp h2))
+      simp [hym1, hne]
+
+/-- **Compute `(W.map (Int.castRingHom (ZMod p))).frobeniusTrace = a` in `O(p)` kernel steps**
+(versus `O(p²)` for `frobeniusTrace_eq_of_card`) for any odd prime `p`. -/
+theorem frobeniusTrace_eq_of_legendre (W : WeierstrassCurve ℤ) (p : ℕ) [hp : Fact p.Prime]
+    (hp2 : p ≠ 2) (a : ℤ) (h : legendreTraceZMod W.b₂ W.b₄ W.b₆ p = a) :
+    (W.map (Int.castRingHom (ZMod p))).frobeniusTrace = a := by
+  have hchar : ringChar (ZMod p) ≠ 2 := by rw [ZMod.ringChar_zmod_n]; exact hp2
+  rw [(W.map (Int.castRingHom (ZMod p))).frobeniusTrace_eq_neg_sum_quadraticChar hchar, ← h,
+    legendreTraceZMod]
+  congr 1
+  refine Finset.sum_congr rfl fun x _ ↦ ?_
+  rw [← legendreZMod_eq_quadraticChar p hp2]
+  congr 1
+  simp only [WeierstrassCurve.Ψ₂Sq, WeierstrassCurve.map_b₂, WeierstrassCurve.map_b₄,
+    WeierstrassCurve.map_b₆, Polynomial.eval_add, Polynomial.eval_mul, Polynomial.eval_pow,
+    Polynomial.eval_C, Polynomial.eval_X, eq_intCast]
+  push_cast
+  ring
+
+end TauTrack.PrimeLevel
