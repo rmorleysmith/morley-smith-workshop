@@ -20,11 +20,16 @@ Every curve is proved through the weight-12 Bézout and weight-14 CM-ideal pipel
      decompositions for `F, G, φ, h` yielding exact `K`-rational `y_K`.
    - Fricke `L(f, 1)` bounds, real period `Ω` lower bounds, minimal quadratic twist `Emin`,
      `DupBounds` cofactors & piecewise Bernstein positivity certificates, and quadratic-residue sieve.
-2. **`emit_modularity.py`**: emits `Lattices<N>`, `Theta<N>_<k>_Raw`, `Theta<N>_Facts_Raw`,
-   `Theta<N>`, `Newform<N>`, `EtaCert<N>_Raw`, `EtaCert<N>`, `X0<N>_Raw`, `X0<N>`, `Modularity<N>`,
-   `Bridge<N>`.
-3. **`emit_chart.py`**: emits `Bezout<N>_Raw`, `Bezout<N>`, `Instance<N>`.
-4. **`emit_basepoint.py`**: emits `BaseCert<N>_Raw`, `BaseCert<N>`, `BasePoint<N>`.
+2. **`emit_modularity.py`**: emits `Lattices<N>`, `Theta<N>_<k>_Raw` (automatically using
+   Cholesky-pruned 64-way `FastThetaPure` slice splits when `M > 600` to keep every module under
+   ~3.5 GB), `Theta<N>_Facts_Raw`, `Theta<N>`, `Newform<N>`, `EtaCert<N>_Raw`, `EtaCert<N>`,
+   `X0<N>_Raw`, `X0<N>`, `Modularity<N>`, `Bridge<N>`.
+3. **`emit_chart.py`**: emits `Bezout<N>_Raw` (automatically switching from `BoxSlicePure`
+   Kronecker integers to chunked `PolyTruncPure` `List Int` arithmetic when the Bézout integer
+   `D_bez` exceeds 1024 bits), `Bezout<N>`, `Instance<N>`.
+4. **`emit_basepoint.py`**: emits `BaseCert<N>_Raw` (with the same automatic `PolyTruncPure`
+   chunked monomial + `A10`/`A11`/`A20`/`A21` checkpoint path when the CM scaling denominator
+   exceeds 1200 bits), `BaseCert<N>`, `BasePoint<N>`.
 5. **`emit_saturation.py`**: emits `Saturation<N>` (integral and `q²`-denominator descent via
    `ScaledIntegralDescent.lean`).
 6. **`emit_sha_and_bsd.py`**: emits `StrongBSD<N>` (via `NeumannSetzer/Family.lean` for
