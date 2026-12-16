@@ -10218,3 +10218,26 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     non-ordinary at `ℓ`.
   - In Lean: item 1 at one level for all `m` (the Brandt system modules already prove commutation, see
     `Q{p}SystemComm*`), and items 2 and 3 at one `k` and one `ℓ`.
+
+### 1.321 Non-ordinary primes: Leech minus `E₈³`, `M₂₄` cycle shapes, Hida's balance, the mirror (16 Dec 2026)
+
+- **Status.** Numerical, all asserted (`docs/VOLUMES-PACKAGE.md` §11; `nonordinary_leech_check.gp`,
+  `nonordinary_mirror_search.py`). Classical ingredients: Mason, Ogg, Hida, Jochnowitz, Swinnerton-Dyer, Venkov.
+- **Statement.**
+  1. `τ = (r_{E₈³} − r_Λ)/720`. So `Δ` is non-ordinary at `ℓ ≥ 7` exactly when the Leech and `E₈³` shells of
+     norm `2ℓ` agree mod `ℓ` (7 and 2411 for `ℓ ≤ 10⁵`). Equivalently `ℓ ∣ Σ_{E₈ shell 2ℓ}⟨r, x⟩⁸`.
+  2. The non-ordinary primes 2, 3, 5, 7 of `Δ` are the `M₂₄` primes whose cycle-shape form `η(z)^aη(ℓz)^a` has
+     weight `a ≥ 3`. The `M₂₄` primes 11 and 23 have weight 2 and 1 and are ordinary.
+  3. `Σ_{4≤k≤ℓ+1} dim S_k(SL₂(ℤ)) = (g₀(ℓ) + g₁(ℓ))/2` (primes `5 ≤ ℓ ≤ 3000`). With Hida's periodicity, each
+     non-ordinary level-one form of weight `≤ ℓ + 1` is one missing ordinary slot in weight 2 on `Γ₁(ℓ)`.
+  4. Non-ordinary weights are palindromic, `k ↔ ℓ + 3 − k` with equal multiplicity, at all 27 primes `ℓ ≤ 600`
+     that have any. Central gaps (`ℓ = 229, 257`) have multiplicity 2.
+  5. All supersingular `j` lie in `𝔽_p` exactly for the Monster primes (`p ≤ 400`).
+- **Interactions.**
+  - 1.320, where the partition congruences are `T_ℓ ≡ 0` on `η^s`; 1.318 (Eisenstein congruences); our Brandt class
+    numbers `h` (item 5).
+  - The Leech congruence in Lean (`S47/LatticeCongruence`).
+- **Open.**
+  - A rule for 2411. None is expected: the image of `ρ̄_{Δ,2411}` contains `SL₂(𝔽₂₄₁₁)`, and the count fits the
+    `1/ℓ` heuristic.
+  - The multiplicity 2 at the centre of the palindrome (`ℓ ≡ 1 mod 4`): is it always 2?

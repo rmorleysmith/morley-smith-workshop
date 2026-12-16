@@ -501,3 +501,82 @@ So there are three pieces of the picture:
   `τ`, torsion for `E`.
 - The partition congruences sit on the other eigenvalues: they hold exactly where `T_ℓ` is 0 mod `ℓ`.
 - The lattices `ℤ[ρ]` and `ℤ[i]` supply the forms whose `T_ℓ` vanishes at a whole half of the primes.
+
+## 11. Non-ordinary primes: Leech, `E₈`, `M₂₄`, and the gaps (added 16 Dec 2026)
+
+`Δ` is non-ordinary at `ℓ` (`τ(ℓ) ≡ 0 (mod ℓ)`) for `ℓ = 2, 3, 5, 7, 2411` and `7758337633` (the last found by
+Lygeros and Rozier, 2010), and at no other prime below about 10¹⁰. The owner asked whether our corpus makes sense of
+these primes, whether they are "exactly missing", and whether the Leech lattice is the structure to use. Checks:
+`scripts/numerics/volumes/nonordinary_leech_check.gp` (parts 1–7, all asserted) and `nonordinary_mirror_search.py`
+(asserted).
+
+**1. Leech and `E₈³`: `Δ` is the difference of two lattices of one genus.**
+- `θ_Λ = E₄³ − 720Δ = E₁₂ − (65520/691)Δ`, checked to `q¹⁵⁰⁰`. The shells have sizes 0, 196560, 16773120 and
+  398034000, and every shell size is divisible by 65520.
+- For any Niemeier lattice `N` with `R_N` roots, `θ_N = E₄³ + (R_N − 720)Δ`. So `τ(n) = (r_{E₈³}(n) − r_Λ(n))/720`:
+  `Δ` counts how the Leech lattice, which has no roots, differs from `E₈³`, which has 720.
+- The congruence `τ ≡ σ₁₁ (mod 691)` is the integrality of the Leech shells. It is already a Lean theorem
+  (`S47/LatticeCongruence`, `ramanujanTau_modEq_of_leech`).
+- For `ℓ ≥ 7`, `Δ` is non-ordinary at `ℓ` exactly when `r_Λ(ℓ) ≡ r_{E₈³}(ℓ) (mod ℓ)`: the two lattices have equally
+  many vectors of norm `2ℓ` modulo `ℓ`. For `ℓ ≤ 10⁵` this happens at 7 and 2411 only.
+- `τ(2411) = 2411·1883882662835292`, and the cofactor is `150 (mod 2411)`.
+
+**2. `E₈`: non-ordinary means an 8-design modulo `ℓ`.** For a root `r`, the eighth moment over the shell of norm `2n` is
+
+`S₈(n) = Σ_{x·x = 2n} ⟨r, x⟩⁸ = 480 n⁴σ₃(n) + 144 τ(n)`.
+
+It is checked by enumerating the `E₈` shells for `n ≤ 11`. So for `ℓ ≥ 5`, `Δ` is non-ordinary at `ℓ` exactly when
+`ℓ ∣ S₈(ℓ)`: the shell of norm `2ℓ` is an 8-design modulo `ℓ`. The observed residues are `S₈(5) ≡ 0`, `S₈(7) ≡ 0`
+and `S₈(11) ≡ 1`. (`τ(n) = 0` would make the shell an exact 8-design; Lehmer's question in this form is
+Venkov's and de la Harpe–Pache's.)
+
+**3. `M₂₄` explains 2, 3, 5 and 7.**
+- The primes with `(ℓ + 1) ∣ 24` are 2, 3, 5, 7, 11 and 23, the primes of `|M₂₄|`. Each has an element of order `ℓ`
+  with cycle shape `1^a ℓ^a`, `a = 24/(ℓ + 1)`.
+- `Δ ≡ η(z)^aη(ℓz)^a (mod ℓ)` (Frobenius on `(1 − x)^ℓ`; PHYSICS-LINKS, S50). That form is a newform of level `ℓ`
+  and weight `a`, so `|a_ℓ| = ℓ^{(a−2)/2}` or `ℓ^{(a−1)/2}`, and `τ(ℓ) ≡ a_ℓ (mod ℓ)`.
+- Hence `Δ` is non-ordinary at `ℓ` exactly when the weight is at least 3:
+  - `ℓ` = 2, 3, 5, 7, with weights 8, 6, 4, 3 and `a_ℓ` = −8, 9, −5, −7;
+  - ordinary at 11 (weight 2, 11a1, `a₁₁ = 1`) and at 23 (weight 1, `a₂₃ = 1`).
+- So the four small non-ordinary primes are the primes of `M₂₄` whose cycle-shape form has weight at least 3. This
+  is the Leech-lattice structure, which carries `Co₀ ⊃ M₂₄`.
+
+**4. The gaps: Hida's balance.**
+- For each prime `ℓ`, the number of `ℓ`-ordinary eigenforms in `S_k(SL₂(ℤ))` (over `𝔽̄_ℓ`) depends only on `k mod (ℓ − 1)`.
+  This is Hida's theory, checked for `ℓ ≤ 31` and `k ≤ 140`.
+- Over one period of weights it sums to `(g₀(ℓ) + g₁(ℓ))/2`, where `g₀` and `g₁` are the genera of `X₀(ℓ)` and
+  `X₁(ℓ)`. Checked for `ℓ ≤ 31`.
+- For `ℓ = 2, 3, 5, 7` both genera are 0. There is no weight-2 cusp form of level `ℓ` at all, so every level-one
+  form of every weight is non-ordinary there: these gaps are exactly empty spaces.
+- **The balance identity.** `Σ_{4 ≤ k ≤ ℓ+1, k even} dim S_k(SL₂(ℤ)) = (g₀(ℓ) + g₁(ℓ))/2` for every prime
+  `5 ≤ ℓ ≤ 3000`. With the periodicity, it reads:
+  - the number of non-ordinary level-one forms of weight `≤ ℓ + 1` equals the number of ordinary slots in weight 2
+    on `Γ₁(ℓ)` that are missing;
+  - the count is perfectly balanced, and a non-ordinary prime is precisely a place where one slot is empty.
+- At 2411 the empty slot is the character `ω^{±10}` of `S₂(Γ₁(2411))`.
+
+**5. The palindrome: gaps come in mirror pairs** (`nonordinary_mirror_search.py`, all primes `11 ≤ ℓ ≤ 600`, exact
+mod `ℓ`).
+- There are 56 non-ordinary pairs `(ℓ, k)` with `12 ≤ k ≤ ℓ + 1`. The `1/ℓ` heuristic gives 47.4.
+- At every one of the 27 primes, each non-ordinary weight `k` has its mirror `ℓ + 3 − k`, with the same
+  multiplicity. Examples: 59 → 16 and 46; 79 → 38 and 44; 107 → 28 and 82.
+- At `ℓ = 229` and `257` a gap sits at the centre `k = (ℓ + 3)/2` and has multiplicity 2.
+- This is Jochnowitz's theta cycle: a non-ordinary form of weight `k` is `θ^{k−1}` of a form of weight
+  `ℓ + 3 − k` modulo `ℓ`. For `Δ` at 2411 it predicts a non-ordinary level-one form of weight 2402.
+
+**6. Ogg's primes.** Every supersingular `j`-invariant of characteristic `p` lies in `𝔽_p` exactly for
+`p ∈ {5, 7, 11, 13, 17, 19, 23, 29, 31, 41, 47, 59, 71}` (checked for `p ≤ 400`), the primes ≥ 5 of the Monster
+(Ogg, 1975). The number of supersingular `j` is the class number `h` of our Brandt modules. So of our 13 generated
+levels, 11, 17 and 19 are Monster primes and the others are not.
+
+**What this says about 2411.**
+- The small non-ordinary primes have structure: 2, 3, 5 and 7 are explained three ways (`M₂₄` cycle shapes of weight
+  ≥ 3, empty weight-2 spaces, Eisenstein congruences `τ ≡ n^aσ_b`).
+- 2411 is not explained by any lattice of the `ℤ[i]` or `ℤ[ρ]` kind. For `ℓ ∉ {2, 3, 5, 7, 23, 691}` the image
+  of `ρ̄_{Δ,ℓ}` contains `SL₂(𝔽_ℓ)` (Swinnerton-Dyer), so `Δ` is congruent to no CM form modulo 2411.
+- What 2411 is, in our terms:
+  - an equality of Leech and `E₈³` shell sizes mod 2411;
+  - an `E₈` shell that is an 8-design mod 2411;
+  - one empty ordinary slot in `S₂(Γ₁(2411))`, mirrored at weight 2402.
+- Its position is consistent with chance: 56 events against 47.4 expected up to 600, and the `1/ℓ` heuristic
+  expects about 2.3 non-ordinary primes for `Δ` between 11 and 10¹⁰, where 2 are known.
