@@ -164,7 +164,8 @@ theorem epsM_notMem_selmerGroup₂ {ι : Type*} (Loc : ι → Type*)
 noncomputable def mod2 : Multiplicative ℤ →* Multiplicative (ZMod 2) :=
   (Int.castAddHom (ZMod 2)).toMultiplicative
 
-/-- The valuations at `w₁ = (−3θ² + 4θ + 1)` and `w₃ = (3θ² − 2θ − 1)` of the component of a unit, mod 2. -/
+/-- The valuations at `w₁ = (−3θ² + 4θ + 1)` and `w₃ = (3θ² − 2θ − 1)` of the component of a
+unit, mod 2. -/
 noncomputable def parityUnits :
     modelW.toAffine.Aˣ →* Multiplicative (ZMod 2) × Multiplicative (ZMod 2) :=
   MonoidHom.prod
@@ -180,7 +181,8 @@ theorem sq_eq_one_zmod2 (a : Multiplicative (ZMod 2) × Multiplicative (ZMod 2))
   have h : ∀ c : Multiplicative (ZMod 2), c ^ 2 = 1 := by decide
   exact Prod.ext (h a) (h b)
 
-/-- `Φ : M → (ℤ/2)²`, the parities of the valuations at `w₁ = (−3θ² + 4θ + 1)` and `w₃ = (3θ² − 2θ − 1)`. -/
+/-- `Φ : M → (ℤ/2)²`, the parities of the valuations at `w₁ = (−3θ² + 4θ + 1)` and
+`w₃ = (3θ² − 2θ − 1)`. -/
 noncomputable def parityMap :
     modelW.toAffine.M →* Multiplicative (ZMod 2) × Multiplicative (ZMod 2) :=
   QuotientGroup.lift _ parityUnits (by

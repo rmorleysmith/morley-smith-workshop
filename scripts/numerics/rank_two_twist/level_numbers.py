@@ -276,10 +276,74 @@ def descent_data(key):
     return out
 
 
+def two_adic_data(key):
+    """The numbers of P<key>/Descent2.lean (level 11, (2) = (θ)³): in the base change of A to a
+    2-adic field, β = q(T) satisfies β³ − 2β² + 2 = 0, T = Tβ(β), T² in the basis 1, β, β², and the
+    inverse relations den·β, den·β² in the basis 1, T, T²; the point system of η = 1 − β reads
+    A₁ = −t1, A₂ = −t2 with Tβ = t1 β + t2 β²."""
+    import math
+    N, q = int(key.split("m")[0]), int(key.split("m")[1])
+    assert N == 11
+    L = LEVEL[N]
+    m = monic(L["m"])
+    d = -q
+    fW = [d ** 3 * monic(L["f0"])[0], d * d * monic(L["f0"])[1], d * monic(L["f0"])[2], 1]
+    R = run(key)
+    A, den = R["A"], R["den"]
+    Tb = pscale(L["X0"], d)          # T as a polynomial in β
+    # T^2 reduced modulo m(β)
+    kq, T2 = pdivmod(pmul(Tb, Tb), m)
+    T2 = [int(x) for x in T2] + [0] * (3 - len(T2))
+    print(f"[{key}] Tβ = {show(Tb, 'β')};  T² = {show(T2, 'β')} + ({show([int(x) for x in kq], 'β')}) m(β)")
+    # den·β = A(T) (given); β² in terms of 1, T, T²: solve x0 + x1 T + x2 T² = β² over Q
+    from fractions import Fraction as F
+    cols = [[F(1), F(0), F(0)], [F(Tb[0]), F(Tb[1]), F(Tb[2]) if len(Tb) > 2 else F(0)],
+            [F(T2[0]), F(T2[1]), F(T2[2])]]
+    # matrix M with columns = β-coordinates of 1, T, T^2; solve M x = e2 (β²)
+    Mx = [[cols[j][i] for j in range(3)] + [F(1 if i == 2 else 0)] for i in range(3)]
+    for c in range(3):
+        pr = next(r_ for r_ in range(c, 3) if Mx[r_][c] != 0)
+        Mx[c], Mx[pr] = Mx[pr], Mx[c]
+        for r_ in range(3):
+            if r_ != c and Mx[r_][c] != 0:
+                fct = Mx[r_][c] / Mx[c][c]
+                Mx[r_] = [x - fct * y for x, y in zip(Mx[r_], Mx[c])]
+    x = [Mx[i][3] / Mx[i][i] for i in range(3)]
+    den2 = 1
+    for v in x:
+        den2 = den2 * v.denominator // math.gcd(den2, v.denominator)
+    B = [int(v * den2) for v in x]
+    print(f"[{key}] {den}·β = {show(A, 'T')};  {den2}·β² = {show(B, 'T')}")
+    D = den * den2 // math.gcd(den, den2)
+    a = [D // den * c for c in A]
+    b = [D // den2 * c for c in B]
+    print(f"[{key}] common: {D}·β = {show(a, 'T')};  {D}·β² = {show(b, 'T')}")
+    # coordinates: D (c0 + c1 β + c2 β²) = D c0 + c1 a(T) + c2 b(T)
+    print(f"[{key}] T-coords: const = {D} c0 + {a[0]} c1 + {b[0]} c2; T: {a[1]} c1 + {b[1]} c2;"
+          f" T²: {a[2]} c1 + {b[2]} c2")
+    det = a[1] * b[2] - a[2] * b[1]
+    print(f"[{key}] det = {det}")
+    print(f"[{key}] point system of η: A₁ = {-Tb[1]}, A₂ = {-Tb[2]}  (mod 4: {(-Tb[1]) % 4}, {(-Tb[2]) % 4})")
+    # the identities with c = 1/den in A: P³ − 2 den P² + 2 den³ = Q f and
+    # t2 P² + t1 den P + den² T = Q2 f, where P = A(T) and Tβ = t1 β + t2 β² (so T = t1 c P + t2 c² P²)
+    P = A
+    lhs = padd(padd(pmul(pmul(P, P), P), pscale(pmul(P, P), -2 * den)), [2 * den ** 3])
+    Q, r = pdivmod(lhs, fW)
+    assert r == [0]
+    print(f"[{key}] P³ − 2·{den}·P² + 2·{den}³ = ({show([int(x) for x in Q], 'T')}) f")
+    t1, t2 = Tb[1], Tb[2]
+    lhs2 = padd(padd(pscale(pmul(P, P), -t2), pscale(P, -t1 * den)), [0, den * den])
+    Q2, r2 = pdivmod(lhs2, fW)
+    assert r2 == [0]
+    print(f"[{key}] {-t2}·P² − {t1}·{den}·P + {den}²·T = ({show([int(x) for x in Q2], 'T')}) f")
+
+
 if __name__ == "__main__":
     for key in sys.argv[1:]:
         if key.startswith("L"):
             level_data(int(key[1:]))
+        elif key.startswith("two:"):
+            two_adic_data(key[4:])
         else:
             run(key)
             descent_data(key)
