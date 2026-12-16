@@ -14,6 +14,8 @@ criterion, and `T = −B_{1,χ}/2` is a finite sum.
 * `D = -23` (`T = h/w = 3/2`): `e = (4, 4)`, `Σ ψ_i e_i = 0`, so `√23 L(f,1) L(f ⊗ χ_{-23},1) = 2π²⟨f,f⟩·0`.
 * `D = -43` (`T = h/w = 1/2`): `e = (0, 2)`, `Σ ψ_i e_i = -2`, so `√43 L(f,1) L(f ⊗ χ_{-43},1) = 2π²⟨f,f⟩·4/3`.
 * `D = -47` (`T = h/w = 5/2`): `e = (8, 6)`, `Σ ψ_i e_i = 2`, so `√47 L(f,1) L(f ⊗ χ_{-47},1) = 2π²⟨f,f⟩·4/3`.
+* `D = -83` (`T = h/w = 3/2`): `e = (4, 4)`, `Σ ψ_i e_i = 0`, so `√83 L(f,1) L(f ⊗ χ_{-83},1) = 2π²⟨f,f⟩·0`.
+* `D = -131` (`T = h/w = 5/2`): `e = (8, 6)`, `Σ ψ_i e_i = 2`, so `√131 L(f,1) L(f ⊗ χ_{-131},1) = 2π²⟨f,f⟩·4/3`.
 
 Classical links (recalled): B. Gross (1987), Prop. 6.4 and Prop. 11.2; M. Eichler (1955);
 J. Sturm (1987). No novelty is claimed.
@@ -459,10 +461,191 @@ theorem central_values_ne_zero_19_m47 :
   central_values_ne_zero (ne_zero_of_heckeSeq isWeightTwoHeckeSeq19) (by norm_num)
     gross_formula_19_m47
 
+/-! ### `D = -83` -/
+
+instance instNeZero_m83 : NeZero (-83 : ℤ).natAbs := ⟨by decide⟩
+
+theorem hDq_m83 : (-83 : ℤ) = -((83 : ℕ) : ℤ) := by norm_num
+
+theorem isPrimeDiscr_m83 : TauCeti.Multiquadratic.IsPrimeDiscriminant (-83) :=
+  isPrimeDiscriminant_neg_prime (q := 83) (by norm_num) (by norm_num) hDq_m83
+
+theorem fund_m83 : Int.IsFundamentalDiscr (-83) := isPrimeDiscr_m83.isFundamentalDiscr
+
+theorem chiNat_m83 (n : ℕ) : chiD fund_m83 ((n : ℕ) : ZMod (-83 : ℤ).natAbs) = (eulerChi 83 n : ℂ) :=
+  chiD_natCast_of_neg_prime (q := 83) (by norm_num) (by norm_num) hDq_m83 fund_m83 n
+
+/-- `χ_{-83}(19) = −1`. -/
+theorem chi19_m83 : chiD fund_m83 ((19 : ℕ) : ZMod (-83 : ℤ).natAbs) = -1 := by
+  rw [chiNat_m83, show eulerChi 83 19 = -1 by decide]
+  push_cast
+  rfl
+
+/-- `T = −B_{1,χ}/2 = 3 / 2` (`B_{1,χ} = -3`). -/
+theorem T_m83 : thetaKConstTerm fund_m83 = ((3 / 2 : ℚ) : ℂ) := by
+  rw [thetaKConstTerm, generalizedBernoulli_one_eq_sum (by norm_num) fund_m83 chiNat_m83]
+  have hB : ((∑ a ∈ Finset.range (-83 : ℤ).natAbs, (eulerChi 83 a : ℚ) * a) /
+      (-83 : ℤ).natAbs : ℚ) = -3 := by
+    decide +kernel
+  rw [hB]
+  push_cast
+  ring
+
+/-- `e_0(-83) = 4`: the box `|y| ≤ (4, 2, 2)`. -/
+theorem emb19_m83_0 : (ternSet (S19 0) 83).ncard = 4 := by
+  rw [ncard_ternSet_eq (S19 0) 83 4 2 2 (tf_box (S19 0) 83 4 2 2
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_1(-83) = 4`: the box `|y| ≤ (3, 2, 2)`. -/
+theorem emb19_m83_1 : (ternSet (S19 1) 83).ncard = 4 := by
+  rw [ncard_ternSet_eq (S19 1) 83 3 2 2 (tf_box (S19 1) 83 3 2 2
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- **The embedding numbers at `D = -83`**: `e(-83) = (4, 4)`. -/
+theorem emb19_m83 : emb19 (-83) = ![4, 4] := by
+  funext i
+  fin_cases i
+  · rw [emb19, neg_neg]; exact emb19_m83_0
+  · rw [emb19, neg_neg]; exact emb19_m83_1
+
+/-- The height form of `c_{-83}` below Sturm's bound is Gross's trace (`PrimeDCheck`). -/
+theorem primeD19_m83 :
+    PrimeDCheck shAll19 (grossPoint w19 ![4, 4]) (3 / 2) (eulerChi 83) 19 (-83 : ℤ).natAbs
+      (primeOfPrimeDiscr (-83)) (sturmN 19) := by
+  decide +kernel
+
+/-- **Gross's Prop. 6.4 at level 19 for `D = -83`.** -/
+theorem prop64_19_m83 :
+    GrossProp64 19 latAll19 fund_m83 (grossPoint w19 (emb19 (-83))) := by
+  rw [emb19_m83]
+  exact grossProp64_of_primeDCheck (by norm_num) (by norm_num) fund_m83 isPrimeDiscr_m83 chi19_m83
+    T_m83 (rK_of_neg_prime (q := 83) (by norm_num) (by norm_num) hDq_m83 fund_m83) latAll19
+    shAll19 (fun i j _ hm ↦ rep_latAll19 i j hm) (by decide) _ primeD19_m83
+
+/-- **Gross's formula at level 19 for `D = -83`**, unconditionally:
+`√83 · L(f, 1) · L(f ⊗ χ_{-83}, 1) = 2π² ⟨f, f⟩ · (0)² / 3`. -/
+theorem gross_formula_19_m83 :
+    (Real.sqrt ((-83 : ℤ).natAbs : ℝ) : ℂ) * ModularForm.L two_pos cusp19 1 *
+        ModularForm.L two_pos (twistChiD 19 fund_m83 cusp19) 1 =
+      2 * (Real.pi : ℂ) ^ 2 * peterssonInnerCosetsMF cusp19 (CuspForm.toModularFormₗ cusp19) *
+        (((0 : ℚ) ^ 2 / 3 : ℚ) : ℂ) := by
+  have h := gross_formula_19 (D := -83) (by norm_num) fund_m83 chi19_m83 prop64_19_m83
+  have hs : (∑ i, (psi19_0 i : ℚ) * ((emb19 (-83) i : ℕ) : ℚ)) = 0 := by
+    rw [emb19_m83]
+    decide +kernel
+  rw [hs] at h
+  exact h
+
+/-- **`L(f, 1) · L(f ⊗ χ_{-83}, 1) = 0`**: `Σ_i ψ_i e_i(-83) = 0`. -/
+theorem central_values_mul_eq_zero_19_m83 :
+    ModularForm.L two_pos cusp19 1 * ModularForm.L two_pos (twistChiD 19 fund_m83 cusp19) 1 = 0 := by
+  have h := gross_formula_19_m83
+  have h2 : (Real.sqrt ((-83 : ℤ).natAbs : ℝ) : ℂ) ≠ 0 := by
+    rw [Complex.ofReal_ne_zero]
+    exact Real.sqrt_ne_zero'.mpr (by norm_num)
+  have h0 : (Real.sqrt ((-83 : ℤ).natAbs : ℝ) : ℂ) * (ModularForm.L two_pos cusp19 1 *
+      ModularForm.L two_pos (twistChiD 19 fund_m83 cusp19) 1) = 0 := by
+    rw [← mul_assoc, h]
+    push_cast
+    ring
+  exact (mul_eq_zero.mp h0).resolve_left h2
+
+/-! ### `D = -131` -/
+
+instance instNeZero_m131 : NeZero (-131 : ℤ).natAbs := ⟨by decide⟩
+
+theorem hDq_m131 : (-131 : ℤ) = -((131 : ℕ) : ℤ) := by norm_num
+
+theorem isPrimeDiscr_m131 : TauCeti.Multiquadratic.IsPrimeDiscriminant (-131) :=
+  isPrimeDiscriminant_neg_prime (q := 131) (by norm_num) (by norm_num) hDq_m131
+
+theorem fund_m131 : Int.IsFundamentalDiscr (-131) := isPrimeDiscr_m131.isFundamentalDiscr
+
+theorem chiNat_m131 (n : ℕ) : chiD fund_m131 ((n : ℕ) : ZMod (-131 : ℤ).natAbs) = (eulerChi 131 n : ℂ) :=
+  chiD_natCast_of_neg_prime (q := 131) (by norm_num) (by norm_num) hDq_m131 fund_m131 n
+
+/-- `χ_{-131}(19) = −1`. -/
+theorem chi19_m131 : chiD fund_m131 ((19 : ℕ) : ZMod (-131 : ℤ).natAbs) = -1 := by
+  rw [chiNat_m131, show eulerChi 131 19 = -1 by decide]
+  push_cast
+  rfl
+
+/-- `T = −B_{1,χ}/2 = 5 / 2` (`B_{1,χ} = -5`). -/
+theorem T_m131 : thetaKConstTerm fund_m131 = ((5 / 2 : ℚ) : ℂ) := by
+  rw [thetaKConstTerm, generalizedBernoulli_one_eq_sum (by norm_num) fund_m131 chiNat_m131]
+  have hB : ((∑ a ∈ Finset.range (-131 : ℤ).natAbs, (eulerChi 131 a : ℚ) * a) /
+      (-131 : ℤ).natAbs : ℚ) = -5 := by
+    decide +kernel
+  rw [hB]
+  push_cast
+  ring
+
+/-- `e_0(-131) = 8`: the box `|y| ≤ (5, 2, 2)`. -/
+theorem emb19_m131_0 : (ternSet (S19 0) 131).ncard = 8 := by
+  rw [ncard_ternSet_eq (S19 0) 131 5 2 2 (tf_box (S19 0) 131 5 2 2
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_1(-131) = 6`: the box `|y| ≤ (4, 3, 2)`. -/
+theorem emb19_m131_1 : (ternSet (S19 1) 131).ncard = 6 := by
+  rw [ncard_ternSet_eq (S19 1) 131 4 3 2 (tf_box (S19 1) 131 4 3 2
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- **The embedding numbers at `D = -131`**: `e(-131) = (8, 6)`. -/
+theorem emb19_m131 : emb19 (-131) = ![8, 6] := by
+  funext i
+  fin_cases i
+  · rw [emb19, neg_neg]; exact emb19_m131_0
+  · rw [emb19, neg_neg]; exact emb19_m131_1
+
+/-- The height form of `c_{-131}` below Sturm's bound is Gross's trace (`PrimeDCheck`). -/
+theorem primeD19_m131 :
+    PrimeDCheck shAll19 (grossPoint w19 ![8, 6]) (5 / 2) (eulerChi 131) 19 (-131 : ℤ).natAbs
+      (primeOfPrimeDiscr (-131)) (sturmN 19) := by
+  decide +kernel
+
+/-- **Gross's Prop. 6.4 at level 19 for `D = -131`.** -/
+theorem prop64_19_m131 :
+    GrossProp64 19 latAll19 fund_m131 (grossPoint w19 (emb19 (-131))) := by
+  rw [emb19_m131]
+  exact grossProp64_of_primeDCheck (by norm_num) (by norm_num) fund_m131 isPrimeDiscr_m131 chi19_m131
+    T_m131 (rK_of_neg_prime (q := 131) (by norm_num) (by norm_num) hDq_m131 fund_m131) latAll19
+    shAll19 (fun i j _ hm ↦ rep_latAll19 i j hm) (by decide) _ primeD19_m131
+
+/-- **Gross's formula at level 19 for `D = -131`**, unconditionally:
+`√131 · L(f, 1) · L(f ⊗ χ_{-131}, 1) = 2π² ⟨f, f⟩ · (2)² / 3`. -/
+theorem gross_formula_19_m131 :
+    (Real.sqrt ((-131 : ℤ).natAbs : ℝ) : ℂ) * ModularForm.L two_pos cusp19 1 *
+        ModularForm.L two_pos (twistChiD 19 fund_m131 cusp19) 1 =
+      2 * (Real.pi : ℂ) ^ 2 * peterssonInnerCosetsMF cusp19 (CuspForm.toModularFormₗ cusp19) *
+        (((2 : ℚ) ^ 2 / 3 : ℚ) : ℂ) := by
+  have h := gross_formula_19 (D := -131) (by norm_num) fund_m131 chi19_m131 prop64_19_m131
+  have hs : (∑ i, (psi19_0 i : ℚ) * ((emb19 (-131) i : ℕ) : ℚ)) = 2 := by
+    rw [emb19_m131]
+    decide +kernel
+  rw [hs] at h
+  exact h
+
+/-- **`L(f, 1) ≠ 0` and `L(f ⊗ χ_{-131}, 1) ≠ 0`**: `Σ_i ψ_i e_i(-131) = 2 ≠ 0`. -/
+theorem central_values_ne_zero_19_m131 :
+    ModularForm.L two_pos cusp19 1 ≠ 0 ∧
+      ModularForm.L two_pos (twistChiD 19 fund_m131 cusp19) 1 ≠ 0 :=
+  central_values_ne_zero (ne_zero_of_heckeSeq isWeightTwoHeckeSeq19) (by norm_num)
+    gross_formula_19_m131
+
 /-- **`L(f ⊗ χ_{-23}, 1) = 0`**: `L(f, 1) ≠ 0` (`D = -7`) and `L(f, 1) L(f ⊗ χ_{-23}, 1) = 0`. -/
 theorem twist_central_value_eq_zero_19_m23 :
     ModularForm.L two_pos (twistChiD 19 fund_m23 cusp19) 1 = 0 :=
   (mul_eq_zero.mp central_values_mul_eq_zero_19_m23).resolve_left
+    (central_values_ne_zero_19_m7).1
+
+/-- **`L(f ⊗ χ_{-83}, 1) = 0`**: `L(f, 1) ≠ 0` (`D = -7`) and `L(f, 1) L(f ⊗ χ_{-83}, 1) = 0`. -/
+theorem twist_central_value_eq_zero_19_m83 :
+    ModularForm.L two_pos (twistChiD 19 fund_m83 cusp19) 1 = 0 :=
+  (mul_eq_zero.mp central_values_mul_eq_zero_19_m83).resolve_left
     (central_values_ne_zero_19_m7).1
 
 end TauTrack.GrossPrime.Q19

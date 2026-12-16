@@ -12,6 +12,10 @@ criterion, and `T = −B_{1,χ}/2` is a finite sum.
 * `D = -23` (`T = h/w = 3/2`): `e = (8, 6)`, `Σ ψ_i e_i = 2`, so `√23 L(f,1) L(f ⊗ χ_{-23},1) = 2π²⟨f,f⟩·4/5`.
 * `D = -31` (`T = h/w = 3/2`): `e = (8, 6)`, `Σ ψ_i e_i = 2`, so `√31 L(f,1) L(f ⊗ χ_{-31},1) = 2π²⟨f,f⟩·4/5`.
 * `D = -47` (`T = h/w = 5/2`): `e = (12, 12)`, `Σ ψ_i e_i = 0`, so `√47 L(f,1) L(f ⊗ χ_{-47},1) = 2π²⟨f,f⟩·0`.
+* `D = -59` (`T = h/w = 3/2`): `e = (8, 6)`, `Σ ψ_i e_i = 2`, so `√59 L(f,1) L(f ⊗ χ_{-59},1) = 2π²⟨f,f⟩·4/5`.
+* `D = -67` (`T = h/w = 1/2`): `e = (0, 6)`, `Σ ψ_i e_i = -6`, so `√67 L(f,1) L(f ⊗ χ_{-67},1) = 2π²⟨f,f⟩·36/5`.
+* `D = -71` (`T = h/w = 7/2`): `e = (16, 18)`, `Σ ψ_i e_i = -2`, so `√71 L(f,1) L(f ⊗ χ_{-71},1) = 2π²⟨f,f⟩·4/5`.
+* `D = -103` (`T = h/w = 5/2`): `e = (12, 12)`, `Σ ψ_i e_i = 0`, so `√103 L(f,1) L(f ⊗ χ_{-103},1) = 2π²⟨f,f⟩·0`.
 
 Classical links (recalled): B. Gross (1987), Prop. 6.4 and Prop. 11.2; M. Eichler (1955);
 J. Sturm (1987). No novelty is claimed.
@@ -289,10 +293,359 @@ theorem central_values_mul_eq_zero_11_m47 :
     ring
   exact (mul_eq_zero.mp h0).resolve_left h2
 
+/-! ### `D = -59` -/
+
+instance instNeZero_m59 : NeZero (-59 : ℤ).natAbs := ⟨by decide⟩
+
+theorem hDq_m59 : (-59 : ℤ) = -((59 : ℕ) : ℤ) := by norm_num
+
+theorem isPrimeDiscr_m59 : TauCeti.Multiquadratic.IsPrimeDiscriminant (-59) :=
+  isPrimeDiscriminant_neg_prime (q := 59) (by norm_num) (by norm_num) hDq_m59
+
+theorem fund_m59 : Int.IsFundamentalDiscr (-59) := isPrimeDiscr_m59.isFundamentalDiscr
+
+theorem chiNat_m59 (n : ℕ) : chiD fund_m59 ((n : ℕ) : ZMod (-59 : ℤ).natAbs) = (eulerChi 59 n : ℂ) :=
+  chiD_natCast_of_neg_prime (q := 59) (by norm_num) (by norm_num) hDq_m59 fund_m59 n
+
+/-- `χ_{-59}(11) = −1`. -/
+theorem chi11_m59 : chiD fund_m59 ((11 : ℕ) : ZMod (-59 : ℤ).natAbs) = -1 := by
+  rw [chiNat_m59, show eulerChi 59 11 = -1 by decide]
+  push_cast
+  rfl
+
+/-- `T = −B_{1,χ}/2 = 3 / 2` (`B_{1,χ} = -3`). -/
+theorem T_m59 : thetaKConstTerm fund_m59 = ((3 / 2 : ℚ) : ℂ) := by
+  rw [thetaKConstTerm, generalizedBernoulli_one_eq_sum (by norm_num) fund_m59 chiNat_m59]
+  have hB : ((∑ a ∈ Finset.range (-59 : ℤ).natAbs, (eulerChi 59 a : ℚ) * a) /
+      (-59 : ℤ).natAbs : ℚ) = -3 := by
+    decide +kernel
+  rw [hB]
+  push_cast
+  ring
+
+/-- `e_0(-59) = 8`: the box `|y| ≤ (4, 2, 2)`. -/
+theorem emb11_m59_0 : (ternSet (S11 0) 59).ncard = 8 := by
+  rw [ncard_ternSet_eq (S11 0) 59 4 2 2 (tf_box (S11 0) 59 4 2 2
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_1(-59) = 6`: the box `|y| ≤ (4, 2, 2)`. -/
+theorem emb11_m59_1 : (ternSet (S11 1) 59).ncard = 6 := by
+  rw [ncard_ternSet_eq (S11 1) 59 4 2 2 (tf_box (S11 1) 59 4 2 2
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- **The embedding numbers at `D = -59`**: `e(-59) = (8, 6)`. -/
+theorem emb11_m59 : emb11 (-59) = ![8, 6] := by
+  funext i
+  fin_cases i
+  · rw [emb11, neg_neg]; exact emb11_m59_0
+  · rw [emb11, neg_neg]; exact emb11_m59_1
+
+/-- The height form of `c_{-59}` below Sturm's bound is Gross's trace (`PrimeDCheck`). -/
+theorem primeD11_m59 :
+    PrimeDCheck shAll11 (grossPoint w11 ![8, 6]) (3 / 2) (eulerChi 59) 11 (-59 : ℤ).natAbs
+      (primeOfPrimeDiscr (-59)) (sturmN 11) := by
+  decide +kernel
+
+/-- **Gross's Prop. 6.4 at level 11 for `D = -59`.** -/
+theorem prop64_11_m59 :
+    GrossProp64 11 latAll11 fund_m59 (grossPoint w11 (emb11 (-59))) := by
+  rw [emb11_m59]
+  exact grossProp64_of_primeDCheck (by norm_num) (by norm_num) fund_m59 isPrimeDiscr_m59 chi11_m59
+    T_m59 (rK_of_neg_prime (q := 59) (by norm_num) (by norm_num) hDq_m59 fund_m59) latAll11
+    shAll11 (fun i j _ hm ↦ rep_latAll11 i j hm) (by decide) _ primeD11_m59
+
+/-- **Gross's formula at level 11 for `D = -59`**, unconditionally:
+`√59 · L(f, 1) · L(f ⊗ χ_{-59}, 1) = 2π² ⟨f, f⟩ · (2)² / 5`. -/
+theorem gross_formula_11_m59 :
+    (Real.sqrt ((-59 : ℤ).natAbs : ℝ) : ℂ) * ModularForm.L two_pos eta11Form 1 *
+        ModularForm.L two_pos (twistChiD 11 fund_m59 eta11Form) 1 =
+      2 * (Real.pi : ℂ) ^ 2 * peterssonInnerCosetsMF eta11Form (CuspForm.toModularFormₗ eta11Form) *
+        (((2 : ℚ) ^ 2 / 5 : ℚ) : ℂ) := by
+  have h := gross_formula_11 (D := -59) (by norm_num) fund_m59 chi11_m59 prop64_11_m59
+  have hs : (∑ i, (psi11_0 i : ℚ) * ((emb11 (-59) i : ℕ) : ℚ)) = 2 := by
+    rw [emb11_m59]
+    decide +kernel
+  rw [hs] at h
+  exact h
+
+/-- **`L(f, 1) ≠ 0` and `L(f ⊗ χ_{-59}, 1) ≠ 0`**: `Σ_i ψ_i e_i(-59) = 2 ≠ 0`. -/
+theorem central_values_ne_zero_11_m59 :
+    ModularForm.L two_pos eta11Form 1 ≠ 0 ∧
+      ModularForm.L two_pos (twistChiD 11 fund_m59 eta11Form) 1 ≠ 0 :=
+  central_values_ne_zero (ne_zero_of_heckeSeq isWeightTwoHeckeSeq11) (by norm_num)
+    gross_formula_11_m59
+
+/-! ### `D = -67` -/
+
+instance instNeZero_m67 : NeZero (-67 : ℤ).natAbs := ⟨by decide⟩
+
+theorem hDq_m67 : (-67 : ℤ) = -((67 : ℕ) : ℤ) := by norm_num
+
+theorem isPrimeDiscr_m67 : TauCeti.Multiquadratic.IsPrimeDiscriminant (-67) :=
+  isPrimeDiscriminant_neg_prime (q := 67) (by norm_num) (by norm_num) hDq_m67
+
+theorem fund_m67 : Int.IsFundamentalDiscr (-67) := isPrimeDiscr_m67.isFundamentalDiscr
+
+theorem chiNat_m67 (n : ℕ) : chiD fund_m67 ((n : ℕ) : ZMod (-67 : ℤ).natAbs) = (eulerChi 67 n : ℂ) :=
+  chiD_natCast_of_neg_prime (q := 67) (by norm_num) (by norm_num) hDq_m67 fund_m67 n
+
+/-- `χ_{-67}(11) = −1`. -/
+theorem chi11_m67 : chiD fund_m67 ((11 : ℕ) : ZMod (-67 : ℤ).natAbs) = -1 := by
+  rw [chiNat_m67, show eulerChi 67 11 = -1 by decide]
+  push_cast
+  rfl
+
+/-- `T = −B_{1,χ}/2 = 1 / 2` (`B_{1,χ} = -1`). -/
+theorem T_m67 : thetaKConstTerm fund_m67 = ((1 / 2 : ℚ) : ℂ) := by
+  rw [thetaKConstTerm, generalizedBernoulli_one_eq_sum (by norm_num) fund_m67 chiNat_m67]
+  have hB : ((∑ a ∈ Finset.range (-67 : ℤ).natAbs, (eulerChi 67 a : ℚ) * a) /
+      (-67 : ℤ).natAbs : ℚ) = -1 := by
+    decide +kernel
+  rw [hB]
+  push_cast
+  ring
+
+/-- `e_0(-67) = 0`: the box `|y| ≤ (4, 2, 2)`. -/
+theorem emb11_m67_0 : (ternSet (S11 0) 67).ncard = 0 := by
+  rw [ncard_ternSet_eq (S11 0) 67 4 2 2 (tf_box (S11 0) 67 4 2 2
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_1(-67) = 6`: the box `|y| ≤ (4, 2, 2)`. -/
+theorem emb11_m67_1 : (ternSet (S11 1) 67).ncard = 6 := by
+  rw [ncard_ternSet_eq (S11 1) 67 4 2 2 (tf_box (S11 1) 67 4 2 2
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- **The embedding numbers at `D = -67`**: `e(-67) = (0, 6)`. -/
+theorem emb11_m67 : emb11 (-67) = ![0, 6] := by
+  funext i
+  fin_cases i
+  · rw [emb11, neg_neg]; exact emb11_m67_0
+  · rw [emb11, neg_neg]; exact emb11_m67_1
+
+/-- The height form of `c_{-67}` below Sturm's bound is Gross's trace (`PrimeDCheck`). -/
+theorem primeD11_m67 :
+    PrimeDCheck shAll11 (grossPoint w11 ![0, 6]) (1 / 2) (eulerChi 67) 11 (-67 : ℤ).natAbs
+      (primeOfPrimeDiscr (-67)) (sturmN 11) := by
+  decide +kernel
+
+/-- **Gross's Prop. 6.4 at level 11 for `D = -67`.** -/
+theorem prop64_11_m67 :
+    GrossProp64 11 latAll11 fund_m67 (grossPoint w11 (emb11 (-67))) := by
+  rw [emb11_m67]
+  exact grossProp64_of_primeDCheck (by norm_num) (by norm_num) fund_m67 isPrimeDiscr_m67 chi11_m67
+    T_m67 (rK_of_neg_prime (q := 67) (by norm_num) (by norm_num) hDq_m67 fund_m67) latAll11
+    shAll11 (fun i j _ hm ↦ rep_latAll11 i j hm) (by decide) _ primeD11_m67
+
+/-- **Gross's formula at level 11 for `D = -67`**, unconditionally:
+`√67 · L(f, 1) · L(f ⊗ χ_{-67}, 1) = 2π² ⟨f, f⟩ · (-6)² / 5`. -/
+theorem gross_formula_11_m67 :
+    (Real.sqrt ((-67 : ℤ).natAbs : ℝ) : ℂ) * ModularForm.L two_pos eta11Form 1 *
+        ModularForm.L two_pos (twistChiD 11 fund_m67 eta11Form) 1 =
+      2 * (Real.pi : ℂ) ^ 2 * peterssonInnerCosetsMF eta11Form (CuspForm.toModularFormₗ eta11Form) *
+        (((-6 : ℚ) ^ 2 / 5 : ℚ) : ℂ) := by
+  have h := gross_formula_11 (D := -67) (by norm_num) fund_m67 chi11_m67 prop64_11_m67
+  have hs : (∑ i, (psi11_0 i : ℚ) * ((emb11 (-67) i : ℕ) : ℚ)) = -6 := by
+    rw [emb11_m67]
+    decide +kernel
+  rw [hs] at h
+  exact h
+
+/-- **`L(f, 1) ≠ 0` and `L(f ⊗ χ_{-67}, 1) ≠ 0`**: `Σ_i ψ_i e_i(-67) = -6 ≠ 0`. -/
+theorem central_values_ne_zero_11_m67 :
+    ModularForm.L two_pos eta11Form 1 ≠ 0 ∧
+      ModularForm.L two_pos (twistChiD 11 fund_m67 eta11Form) 1 ≠ 0 :=
+  central_values_ne_zero (ne_zero_of_heckeSeq isWeightTwoHeckeSeq11) (by norm_num)
+    gross_formula_11_m67
+
+/-! ### `D = -71` -/
+
+instance instNeZero_m71 : NeZero (-71 : ℤ).natAbs := ⟨by decide⟩
+
+theorem hDq_m71 : (-71 : ℤ) = -((71 : ℕ) : ℤ) := by norm_num
+
+theorem isPrimeDiscr_m71 : TauCeti.Multiquadratic.IsPrimeDiscriminant (-71) :=
+  isPrimeDiscriminant_neg_prime (q := 71) (by norm_num) (by norm_num) hDq_m71
+
+theorem fund_m71 : Int.IsFundamentalDiscr (-71) := isPrimeDiscr_m71.isFundamentalDiscr
+
+theorem chiNat_m71 (n : ℕ) : chiD fund_m71 ((n : ℕ) : ZMod (-71 : ℤ).natAbs) = (eulerChi 71 n : ℂ) :=
+  chiD_natCast_of_neg_prime (q := 71) (by norm_num) (by norm_num) hDq_m71 fund_m71 n
+
+/-- `χ_{-71}(11) = −1`. -/
+theorem chi11_m71 : chiD fund_m71 ((11 : ℕ) : ZMod (-71 : ℤ).natAbs) = -1 := by
+  rw [chiNat_m71, show eulerChi 71 11 = -1 by decide]
+  push_cast
+  rfl
+
+/-- `T = −B_{1,χ}/2 = 7 / 2` (`B_{1,χ} = -7`). -/
+theorem T_m71 : thetaKConstTerm fund_m71 = ((7 / 2 : ℚ) : ℂ) := by
+  rw [thetaKConstTerm, generalizedBernoulli_one_eq_sum (by norm_num) fund_m71 chiNat_m71]
+  have hB : ((∑ a ∈ Finset.range (-71 : ℤ).natAbs, (eulerChi 71 a : ℚ) * a) /
+      (-71 : ℤ).natAbs : ℚ) = -7 := by
+    decide +kernel
+  rw [hB]
+  push_cast
+  ring
+
+/-- `e_0(-71) = 16`: the box `|y| ≤ (4, 2, 2)`. -/
+theorem emb11_m71_0 : (ternSet (S11 0) 71).ncard = 16 := by
+  rw [ncard_ternSet_eq (S11 0) 71 4 2 2 (tf_box (S11 0) 71 4 2 2
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_1(-71) = 18`: the box `|y| ≤ (5, 2, 2)`. -/
+theorem emb11_m71_1 : (ternSet (S11 1) 71).ncard = 18 := by
+  rw [ncard_ternSet_eq (S11 1) 71 5 2 2 (tf_box (S11 1) 71 5 2 2
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- **The embedding numbers at `D = -71`**: `e(-71) = (16, 18)`. -/
+theorem emb11_m71 : emb11 (-71) = ![16, 18] := by
+  funext i
+  fin_cases i
+  · rw [emb11, neg_neg]; exact emb11_m71_0
+  · rw [emb11, neg_neg]; exact emb11_m71_1
+
+/-- The height form of `c_{-71}` below Sturm's bound is Gross's trace (`PrimeDCheck`). -/
+theorem primeD11_m71 :
+    PrimeDCheck shAll11 (grossPoint w11 ![16, 18]) (7 / 2) (eulerChi 71) 11 (-71 : ℤ).natAbs
+      (primeOfPrimeDiscr (-71)) (sturmN 11) := by
+  decide +kernel
+
+/-- **Gross's Prop. 6.4 at level 11 for `D = -71`.** -/
+theorem prop64_11_m71 :
+    GrossProp64 11 latAll11 fund_m71 (grossPoint w11 (emb11 (-71))) := by
+  rw [emb11_m71]
+  exact grossProp64_of_primeDCheck (by norm_num) (by norm_num) fund_m71 isPrimeDiscr_m71 chi11_m71
+    T_m71 (rK_of_neg_prime (q := 71) (by norm_num) (by norm_num) hDq_m71 fund_m71) latAll11
+    shAll11 (fun i j _ hm ↦ rep_latAll11 i j hm) (by decide) _ primeD11_m71
+
+/-- **Gross's formula at level 11 for `D = -71`**, unconditionally:
+`√71 · L(f, 1) · L(f ⊗ χ_{-71}, 1) = 2π² ⟨f, f⟩ · (-2)² / 5`. -/
+theorem gross_formula_11_m71 :
+    (Real.sqrt ((-71 : ℤ).natAbs : ℝ) : ℂ) * ModularForm.L two_pos eta11Form 1 *
+        ModularForm.L two_pos (twistChiD 11 fund_m71 eta11Form) 1 =
+      2 * (Real.pi : ℂ) ^ 2 * peterssonInnerCosetsMF eta11Form (CuspForm.toModularFormₗ eta11Form) *
+        (((-2 : ℚ) ^ 2 / 5 : ℚ) : ℂ) := by
+  have h := gross_formula_11 (D := -71) (by norm_num) fund_m71 chi11_m71 prop64_11_m71
+  have hs : (∑ i, (psi11_0 i : ℚ) * ((emb11 (-71) i : ℕ) : ℚ)) = -2 := by
+    rw [emb11_m71]
+    decide +kernel
+  rw [hs] at h
+  exact h
+
+/-- **`L(f, 1) ≠ 0` and `L(f ⊗ χ_{-71}, 1) ≠ 0`**: `Σ_i ψ_i e_i(-71) = -2 ≠ 0`. -/
+theorem central_values_ne_zero_11_m71 :
+    ModularForm.L two_pos eta11Form 1 ≠ 0 ∧
+      ModularForm.L two_pos (twistChiD 11 fund_m71 eta11Form) 1 ≠ 0 :=
+  central_values_ne_zero (ne_zero_of_heckeSeq isWeightTwoHeckeSeq11) (by norm_num)
+    gross_formula_11_m71
+
+/-! ### `D = -103` -/
+
+instance instNeZero_m103 : NeZero (-103 : ℤ).natAbs := ⟨by decide⟩
+
+theorem hDq_m103 : (-103 : ℤ) = -((103 : ℕ) : ℤ) := by norm_num
+
+theorem isPrimeDiscr_m103 : TauCeti.Multiquadratic.IsPrimeDiscriminant (-103) :=
+  isPrimeDiscriminant_neg_prime (q := 103) (by norm_num) (by norm_num) hDq_m103
+
+theorem fund_m103 : Int.IsFundamentalDiscr (-103) := isPrimeDiscr_m103.isFundamentalDiscr
+
+theorem chiNat_m103 (n : ℕ) : chiD fund_m103 ((n : ℕ) : ZMod (-103 : ℤ).natAbs) = (eulerChi 103 n : ℂ) :=
+  chiD_natCast_of_neg_prime (q := 103) (by norm_num) (by norm_num) hDq_m103 fund_m103 n
+
+/-- `χ_{-103}(11) = −1`. -/
+theorem chi11_m103 : chiD fund_m103 ((11 : ℕ) : ZMod (-103 : ℤ).natAbs) = -1 := by
+  rw [chiNat_m103, show eulerChi 103 11 = -1 by decide]
+  push_cast
+  rfl
+
+/-- `T = −B_{1,χ}/2 = 5 / 2` (`B_{1,χ} = -5`). -/
+theorem T_m103 : thetaKConstTerm fund_m103 = ((5 / 2 : ℚ) : ℂ) := by
+  rw [thetaKConstTerm, generalizedBernoulli_one_eq_sum (by norm_num) fund_m103 chiNat_m103]
+  have hB : ((∑ a ∈ Finset.range (-103 : ℤ).natAbs, (eulerChi 103 a : ℚ) * a) /
+      (-103 : ℤ).natAbs : ℚ) = -5 := by
+    decide +kernel
+  rw [hB]
+  push_cast
+  ring
+
+/-- `e_0(-103) = 12`: the box `|y| ≤ (5, 3, 3)`. -/
+theorem emb11_m103_0 : (ternSet (S11 0) 103).ncard = 12 := by
+  rw [ncard_ternSet_eq (S11 0) 103 5 3 3 (tf_box (S11 0) 103 5 3 3
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_1(-103) = 12`: the box `|y| ≤ (6, 3, 3)`. -/
+theorem emb11_m103_1 : (ternSet (S11 1) 103).ncard = 12 := by
+  rw [ncard_ternSet_eq (S11 1) 103 6 3 3 (tf_box (S11 1) 103 6 3 3
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- **The embedding numbers at `D = -103`**: `e(-103) = (12, 12)`. -/
+theorem emb11_m103 : emb11 (-103) = ![12, 12] := by
+  funext i
+  fin_cases i
+  · rw [emb11, neg_neg]; exact emb11_m103_0
+  · rw [emb11, neg_neg]; exact emb11_m103_1
+
+/-- The height form of `c_{-103}` below Sturm's bound is Gross's trace (`PrimeDCheck`). -/
+theorem primeD11_m103 :
+    PrimeDCheck shAll11 (grossPoint w11 ![12, 12]) (5 / 2) (eulerChi 103) 11 (-103 : ℤ).natAbs
+      (primeOfPrimeDiscr (-103)) (sturmN 11) := by
+  decide +kernel
+
+/-- **Gross's Prop. 6.4 at level 11 for `D = -103`.** -/
+theorem prop64_11_m103 :
+    GrossProp64 11 latAll11 fund_m103 (grossPoint w11 (emb11 (-103))) := by
+  rw [emb11_m103]
+  exact grossProp64_of_primeDCheck (by norm_num) (by norm_num) fund_m103 isPrimeDiscr_m103 chi11_m103
+    T_m103 (rK_of_neg_prime (q := 103) (by norm_num) (by norm_num) hDq_m103 fund_m103) latAll11
+    shAll11 (fun i j _ hm ↦ rep_latAll11 i j hm) (by decide) _ primeD11_m103
+
+/-- **Gross's formula at level 11 for `D = -103`**, unconditionally:
+`√103 · L(f, 1) · L(f ⊗ χ_{-103}, 1) = 2π² ⟨f, f⟩ · (0)² / 5`. -/
+theorem gross_formula_11_m103 :
+    (Real.sqrt ((-103 : ℤ).natAbs : ℝ) : ℂ) * ModularForm.L two_pos eta11Form 1 *
+        ModularForm.L two_pos (twistChiD 11 fund_m103 eta11Form) 1 =
+      2 * (Real.pi : ℂ) ^ 2 * peterssonInnerCosetsMF eta11Form (CuspForm.toModularFormₗ eta11Form) *
+        (((0 : ℚ) ^ 2 / 5 : ℚ) : ℂ) := by
+  have h := gross_formula_11 (D := -103) (by norm_num) fund_m103 chi11_m103 prop64_11_m103
+  have hs : (∑ i, (psi11_0 i : ℚ) * ((emb11 (-103) i : ℕ) : ℚ)) = 0 := by
+    rw [emb11_m103]
+    decide +kernel
+  rw [hs] at h
+  exact h
+
+/-- **`L(f, 1) · L(f ⊗ χ_{-103}, 1) = 0`**: `Σ_i ψ_i e_i(-103) = 0`. -/
+theorem central_values_mul_eq_zero_11_m103 :
+    ModularForm.L two_pos eta11Form 1 * ModularForm.L two_pos (twistChiD 11 fund_m103 eta11Form) 1 = 0 := by
+  have h := gross_formula_11_m103
+  have h2 : (Real.sqrt ((-103 : ℤ).natAbs : ℝ) : ℂ) ≠ 0 := by
+    rw [Complex.ofReal_ne_zero]
+    exact Real.sqrt_ne_zero'.mpr (by norm_num)
+  have h0 : (Real.sqrt ((-103 : ℤ).natAbs : ℝ) : ℂ) * (ModularForm.L two_pos eta11Form 1 *
+      ModularForm.L two_pos (twistChiD 11 fund_m103 eta11Form) 1) = 0 := by
+    rw [← mul_assoc, h]
+    push_cast
+    ring
+  exact (mul_eq_zero.mp h0).resolve_left h2
+
 /-- **`L(f ⊗ χ_{-47}, 1) = 0`**: `L(f, 1) ≠ 0` (`D = -23`) and `L(f, 1) L(f ⊗ χ_{-47}, 1) = 0`. -/
 theorem twist_central_value_eq_zero_11_m47 :
     ModularForm.L two_pos (twistChiD 11 fund_m47 eta11Form) 1 = 0 :=
   (mul_eq_zero.mp central_values_mul_eq_zero_11_m47).resolve_left
+    (central_values_ne_zero_11_m23).1
+
+/-- **`L(f ⊗ χ_{-103}, 1) = 0`**: `L(f, 1) ≠ 0` (`D = -23`) and `L(f, 1) L(f ⊗ χ_{-103}, 1) = 0`. -/
+theorem twist_central_value_eq_zero_11_m103 :
+    ModularForm.L two_pos (twistChiD 11 fund_m103 eta11Form) 1 = 0 :=
+  (mul_eq_zero.mp central_values_mul_eq_zero_11_m103).resolve_left
     (central_values_ne_zero_11_m23).1
 
 end TauTrack.GrossPrime.Q11

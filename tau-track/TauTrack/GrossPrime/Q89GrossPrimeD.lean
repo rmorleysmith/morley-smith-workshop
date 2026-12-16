@@ -14,6 +14,10 @@ criterion, and `T = −B_{1,χ}/2` is a finite sum.
 * `D = -23` (`T = h/w = 3/2`): `e = (0, 0, 2, 2, 2, 0, 0, 0)`, `Σ ψ_i e_i = -6`, so `√23 L(f,1) L(f ⊗ χ_{-23},1) = 2π²⟨f,f⟩·18/5`.
 * `D = -31` (`T = h/w = 3/2`): `e = (0, 2, 2, 2, 0, 0, 0, 0)`, `Σ ψ_i e_i = -2`, so `√31 L(f,1) L(f ⊗ χ_{-31},1) = 2π²⟨f,f⟩·2/5`.
 * `D = -43` (`T = h/w = 1/2`): `e = (0, 0, 0, 0, 0, 2, 0, 0)`, `Σ ψ_i e_i = 2`, so `√43 L(f,1) L(f ⊗ χ_{-43},1) = 2π²⟨f,f⟩·2/5`.
+* `D = -59` (`T = h/w = 3/2`): `e = (0, 0, 2, 2, 0, 0, 2, 0)`, `Σ ψ_i e_i = -2`, so `√59 L(f,1) L(f ⊗ χ_{-59},1) = 2π²⟨f,f⟩·2/5`.
+* `D = -83` (`T = h/w = 3/2`): `e = (0, 0, 2, 2, 0, 0, 0, 2)`, `Σ ψ_i e_i = -6`, so `√83 L(f,1) L(f ⊗ χ_{-83},1) = 2π²⟨f,f⟩·18/5`.
+* `D = -103` (`T = h/w = 5/2`): `e = (0, 0, 0, 0, 0, 2, 4, 4)`, `Σ ψ_i e_i = 2`, so `√103 L(f,1) L(f ⊗ χ_{-103},1) = 2π²⟨f,f⟩·2/5`.
+* `D = -127` (`T = h/w = 5/2`): `e = (6, 4, 2, 2, 0, 0, 0, 0)`, `Σ ψ_i e_i = 6`, so `√127 L(f,1) L(f ⊗ χ_{-127},1) = 2π²⟨f,f⟩·18/5`.
 
 Classical links (recalled): B. Gross (1987), Prop. 6.4 and Prop. 11.2; M. Eichler (1955);
 J. Sturm (1987). No novelty is claimed.
@@ -661,5 +665,509 @@ theorem central_values_ne_zero_89_m43 :
       ModularForm.L two_pos (twistChiD 89 fund_m43 cusp89) 1 ≠ 0 :=
   central_values_ne_zero (ne_zero_of_heckeSeq isWeightTwoHeckeSeq89) (by norm_num)
     gross_formula_89_m43
+
+/-! ### `D = -59` -/
+
+instance instNeZero_m59 : NeZero (-59 : ℤ).natAbs := ⟨by decide⟩
+
+theorem hDq_m59 : (-59 : ℤ) = -((59 : ℕ) : ℤ) := by norm_num
+
+theorem isPrimeDiscr_m59 : TauCeti.Multiquadratic.IsPrimeDiscriminant (-59) :=
+  isPrimeDiscriminant_neg_prime (q := 59) (by norm_num) (by norm_num) hDq_m59
+
+theorem fund_m59 : Int.IsFundamentalDiscr (-59) := isPrimeDiscr_m59.isFundamentalDiscr
+
+theorem chiNat_m59 (n : ℕ) : chiD fund_m59 ((n : ℕ) : ZMod (-59 : ℤ).natAbs) = (eulerChi 59 n : ℂ) :=
+  chiD_natCast_of_neg_prime (q := 59) (by norm_num) (by norm_num) hDq_m59 fund_m59 n
+
+/-- `χ_{-59}(89) = −1`. -/
+theorem chi89_m59 : chiD fund_m59 ((89 : ℕ) : ZMod (-59 : ℤ).natAbs) = -1 := by
+  rw [chiNat_m59, show eulerChi 59 89 = -1 by decide]
+  push_cast
+  rfl
+
+/-- `T = −B_{1,χ}/2 = 3 / 2` (`B_{1,χ} = -3`). -/
+theorem T_m59 : thetaKConstTerm fund_m59 = ((3 / 2 : ℚ) : ℂ) := by
+  rw [thetaKConstTerm, generalizedBernoulli_one_eq_sum (by norm_num) fund_m59 chiNat_m59]
+  have hB : ((∑ a ∈ Finset.range (-59 : ℤ).natAbs, (eulerChi 59 a : ℚ) * a) /
+      (-59 : ℤ).natAbs : ℚ) = -3 := by
+    decide +kernel
+  rw [hB]
+  push_cast
+  ring
+
+/-- `e_0(-59) = 0`: the box `|y| ≤ (4, 0, 0)`. -/
+theorem emb89_m59_0 : (ternSet (S89 0) 59).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 0) 59 4 0 0 (tf_box (S89 0) 59 4 0 0
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_1(-59) = 0`: the box `|y| ≤ (2, 1, 0)`. -/
+theorem emb89_m59_1 : (ternSet (S89 1) 59).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 1) 59 2 1 0 (tf_box (S89 1) 59 2 1 0
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_2(-59) = 2`: the box `|y| ≤ (1, 1, 1)`. -/
+theorem emb89_m59_2 : (ternSet (S89 2) 59).ncard = 2 := by
+  rw [ncard_ternSet_eq (S89 2) 59 1 1 1 (tf_box (S89 2) 59 1 1 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_3(-59) = 2`: the box `|y| ≤ (1, 1, 1)`. -/
+theorem emb89_m59_3 : (ternSet (S89 3) 59).ncard = 2 := by
+  rw [ncard_ternSet_eq (S89 3) 59 1 1 1 (tf_box (S89 3) 59 1 1 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_4(-59) = 0`: the box `|y| ≤ (1, 1, 0)`. -/
+theorem emb89_m59_4 : (ternSet (S89 4) 59).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 4) 59 1 1 0 (tf_box (S89 4) 59 1 1 0
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_5(-59) = 0`: the box `|y| ≤ (1, 1, 0)`. -/
+theorem emb89_m59_5 : (ternSet (S89 5) 59).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 5) 59 1 1 0 (tf_box (S89 5) 59 1 1 0
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_6(-59) = 2`: the box `|y| ≤ (2, 1, 0)`. -/
+theorem emb89_m59_6 : (ternSet (S89 6) 59).ncard = 2 := by
+  rw [ncard_ternSet_eq (S89 6) 59 2 1 0 (tf_box (S89 6) 59 2 1 0
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_7(-59) = 0`: the box `|y| ≤ (2, 1, 0)`. -/
+theorem emb89_m59_7 : (ternSet (S89 7) 59).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 7) 59 2 1 0 (tf_box (S89 7) 59 2 1 0
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- **The embedding numbers at `D = -59`**: `e(-59) = (0, 0, 2, 2, 0, 0, 2, 0)`. -/
+theorem emb89_m59 : emb89 (-59) = ![0, 0, 2, 2, 0, 0, 2, 0] := by
+  funext i
+  fin_cases i
+  · rw [emb89, neg_neg]; exact emb89_m59_0
+  · rw [emb89, neg_neg]; exact emb89_m59_1
+  · rw [emb89, neg_neg]; exact emb89_m59_2
+  · rw [emb89, neg_neg]; exact emb89_m59_3
+  · rw [emb89, neg_neg]; exact emb89_m59_4
+  · rw [emb89, neg_neg]; exact emb89_m59_5
+  · rw [emb89, neg_neg]; exact emb89_m59_6
+  · rw [emb89, neg_neg]; exact emb89_m59_7
+
+/-- The height form of `c_{-59}` below Sturm's bound is Gross's trace (`PrimeDCheck`). -/
+theorem primeD89_m59 :
+    PrimeDCheck shAll89 (grossPoint w89 ![0, 0, 2, 2, 0, 0, 2, 0]) (3 / 2) (eulerChi 59) 89 (-59 : ℤ).natAbs
+      (primeOfPrimeDiscr (-59)) (sturmN 89) := by
+  decide +kernel
+
+/-- **Gross's Prop. 6.4 at level 89 for `D = -59`.** -/
+theorem prop64_89_m59 :
+    GrossProp64 89 latAll89 fund_m59 (grossPoint w89 (emb89 (-59))) := by
+  rw [emb89_m59]
+  exact grossProp64_of_primeDCheck (by norm_num) (by norm_num) fund_m59 isPrimeDiscr_m59 chi89_m59
+    T_m59 (rK_of_neg_prime (q := 59) (by norm_num) (by norm_num) hDq_m59 fund_m59) latAll89
+    shAll89 (fun i j _ hm ↦ rep_latAll89 i j hm) (by decide) _ primeD89_m59
+
+/-- **Gross's formula at level 89 for `D = -59`**, unconditionally:
+`√59 · L(f, 1) · L(f ⊗ χ_{-59}, 1) = 2π² ⟨f, f⟩ · (-2)² / 10`. -/
+theorem gross_formula_89_m59 :
+    (Real.sqrt ((-59 : ℤ).natAbs : ℝ) : ℂ) * ModularForm.L two_pos cusp89 1 *
+        ModularForm.L two_pos (twistChiD 89 fund_m59 cusp89) 1 =
+      2 * (Real.pi : ℂ) ^ 2 * peterssonInnerCosetsMF cusp89 (CuspForm.toModularFormₗ cusp89) *
+        (((-2 : ℚ) ^ 2 / 10 : ℚ) : ℂ) := by
+  have h := gross_formula_89 (D := -59) (by norm_num) fund_m59 chi89_m59 prop64_89_m59
+  have hs : (∑ i, (psi89_0 i : ℚ) * ((emb89 (-59) i : ℕ) : ℚ)) = -2 := by
+    rw [emb89_m59]
+    decide +kernel
+  rw [hs] at h
+  exact h
+
+/-- **`L(f, 1) ≠ 0` and `L(f ⊗ χ_{-59}, 1) ≠ 0`**: `Σ_i ψ_i e_i(-59) = -2 ≠ 0`. -/
+theorem central_values_ne_zero_89_m59 :
+    ModularForm.L two_pos cusp89 1 ≠ 0 ∧
+      ModularForm.L two_pos (twistChiD 89 fund_m59 cusp89) 1 ≠ 0 :=
+  central_values_ne_zero (ne_zero_of_heckeSeq isWeightTwoHeckeSeq89) (by norm_num)
+    gross_formula_89_m59
+
+/-! ### `D = -83` -/
+
+instance instNeZero_m83 : NeZero (-83 : ℤ).natAbs := ⟨by decide⟩
+
+theorem hDq_m83 : (-83 : ℤ) = -((83 : ℕ) : ℤ) := by norm_num
+
+theorem isPrimeDiscr_m83 : TauCeti.Multiquadratic.IsPrimeDiscriminant (-83) :=
+  isPrimeDiscriminant_neg_prime (q := 83) (by norm_num) (by norm_num) hDq_m83
+
+theorem fund_m83 : Int.IsFundamentalDiscr (-83) := isPrimeDiscr_m83.isFundamentalDiscr
+
+theorem chiNat_m83 (n : ℕ) : chiD fund_m83 ((n : ℕ) : ZMod (-83 : ℤ).natAbs) = (eulerChi 83 n : ℂ) :=
+  chiD_natCast_of_neg_prime (q := 83) (by norm_num) (by norm_num) hDq_m83 fund_m83 n
+
+/-- `χ_{-83}(89) = −1`. -/
+theorem chi89_m83 : chiD fund_m83 ((89 : ℕ) : ZMod (-83 : ℤ).natAbs) = -1 := by
+  rw [chiNat_m83, show eulerChi 83 89 = -1 by decide]
+  push_cast
+  rfl
+
+/-- `T = −B_{1,χ}/2 = 3 / 2` (`B_{1,χ} = -3`). -/
+theorem T_m83 : thetaKConstTerm fund_m83 = ((3 / 2 : ℚ) : ℂ) := by
+  rw [thetaKConstTerm, generalizedBernoulli_one_eq_sum (by norm_num) fund_m83 chiNat_m83]
+  have hB : ((∑ a ∈ Finset.range (-83 : ℤ).natAbs, (eulerChi 83 a : ℚ) * a) /
+      (-83 : ℤ).natAbs : ℚ) = -3 := by
+    decide +kernel
+  rw [hB]
+  push_cast
+  ring
+
+/-- `e_0(-83) = 0`: the box `|y| ≤ (5, 0, 0)`. -/
+theorem emb89_m83_0 : (ternSet (S89 0) 83).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 0) 83 5 0 0 (tf_box (S89 0) 83 5 0 0
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_1(-83) = 0`: the box `|y| ≤ (2, 1, 0)`. -/
+theorem emb89_m83_1 : (ternSet (S89 1) 83).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 1) 83 2 1 0 (tf_box (S89 1) 83 2 1 0
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_2(-83) = 2`: the box `|y| ≤ (1, 1, 1)`. -/
+theorem emb89_m83_2 : (ternSet (S89 2) 83).ncard = 2 := by
+  rw [ncard_ternSet_eq (S89 2) 83 1 1 1 (tf_box (S89 2) 83 1 1 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_3(-83) = 2`: the box `|y| ≤ (1, 1, 1)`. -/
+theorem emb89_m83_3 : (ternSet (S89 3) 83).ncard = 2 := by
+  rw [ncard_ternSet_eq (S89 3) 83 1 1 1 (tf_box (S89 3) 83 1 1 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_4(-83) = 0`: the box `|y| ≤ (2, 2, 0)`. -/
+theorem emb89_m83_4 : (ternSet (S89 4) 83).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 4) 83 2 2 0 (tf_box (S89 4) 83 2 2 0
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_5(-83) = 0`: the box `|y| ≤ (2, 1, 0)`. -/
+theorem emb89_m83_5 : (ternSet (S89 5) 83).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 5) 83 2 1 0 (tf_box (S89 5) 83 2 1 0
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_6(-83) = 0`: the box `|y| ≤ (2, 1, 0)`. -/
+theorem emb89_m83_6 : (ternSet (S89 6) 83).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 6) 83 2 1 0 (tf_box (S89 6) 83 2 1 0
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_7(-83) = 2`: the box `|y| ≤ (3, 1, 0)`. -/
+theorem emb89_m83_7 : (ternSet (S89 7) 83).ncard = 2 := by
+  rw [ncard_ternSet_eq (S89 7) 83 3 1 0 (tf_box (S89 7) 83 3 1 0
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- **The embedding numbers at `D = -83`**: `e(-83) = (0, 0, 2, 2, 0, 0, 0, 2)`. -/
+theorem emb89_m83 : emb89 (-83) = ![0, 0, 2, 2, 0, 0, 0, 2] := by
+  funext i
+  fin_cases i
+  · rw [emb89, neg_neg]; exact emb89_m83_0
+  · rw [emb89, neg_neg]; exact emb89_m83_1
+  · rw [emb89, neg_neg]; exact emb89_m83_2
+  · rw [emb89, neg_neg]; exact emb89_m83_3
+  · rw [emb89, neg_neg]; exact emb89_m83_4
+  · rw [emb89, neg_neg]; exact emb89_m83_5
+  · rw [emb89, neg_neg]; exact emb89_m83_6
+  · rw [emb89, neg_neg]; exact emb89_m83_7
+
+/-- The height form of `c_{-83}` below Sturm's bound is Gross's trace (`PrimeDCheck`). -/
+theorem primeD89_m83 :
+    PrimeDCheck shAll89 (grossPoint w89 ![0, 0, 2, 2, 0, 0, 0, 2]) (3 / 2) (eulerChi 83) 89 (-83 : ℤ).natAbs
+      (primeOfPrimeDiscr (-83)) (sturmN 89) := by
+  decide +kernel
+
+/-- **Gross's Prop. 6.4 at level 89 for `D = -83`.** -/
+theorem prop64_89_m83 :
+    GrossProp64 89 latAll89 fund_m83 (grossPoint w89 (emb89 (-83))) := by
+  rw [emb89_m83]
+  exact grossProp64_of_primeDCheck (by norm_num) (by norm_num) fund_m83 isPrimeDiscr_m83 chi89_m83
+    T_m83 (rK_of_neg_prime (q := 83) (by norm_num) (by norm_num) hDq_m83 fund_m83) latAll89
+    shAll89 (fun i j _ hm ↦ rep_latAll89 i j hm) (by decide) _ primeD89_m83
+
+/-- **Gross's formula at level 89 for `D = -83`**, unconditionally:
+`√83 · L(f, 1) · L(f ⊗ χ_{-83}, 1) = 2π² ⟨f, f⟩ · (-6)² / 10`. -/
+theorem gross_formula_89_m83 :
+    (Real.sqrt ((-83 : ℤ).natAbs : ℝ) : ℂ) * ModularForm.L two_pos cusp89 1 *
+        ModularForm.L two_pos (twistChiD 89 fund_m83 cusp89) 1 =
+      2 * (Real.pi : ℂ) ^ 2 * peterssonInnerCosetsMF cusp89 (CuspForm.toModularFormₗ cusp89) *
+        (((-6 : ℚ) ^ 2 / 10 : ℚ) : ℂ) := by
+  have h := gross_formula_89 (D := -83) (by norm_num) fund_m83 chi89_m83 prop64_89_m83
+  have hs : (∑ i, (psi89_0 i : ℚ) * ((emb89 (-83) i : ℕ) : ℚ)) = -6 := by
+    rw [emb89_m83]
+    decide +kernel
+  rw [hs] at h
+  exact h
+
+/-- **`L(f, 1) ≠ 0` and `L(f ⊗ χ_{-83}, 1) ≠ 0`**: `Σ_i ψ_i e_i(-83) = -6 ≠ 0`. -/
+theorem central_values_ne_zero_89_m83 :
+    ModularForm.L two_pos cusp89 1 ≠ 0 ∧
+      ModularForm.L two_pos (twistChiD 89 fund_m83 cusp89) 1 ≠ 0 :=
+  central_values_ne_zero (ne_zero_of_heckeSeq isWeightTwoHeckeSeq89) (by norm_num)
+    gross_formula_89_m83
+
+/-! ### `D = -103` -/
+
+instance instNeZero_m103 : NeZero (-103 : ℤ).natAbs := ⟨by decide⟩
+
+theorem hDq_m103 : (-103 : ℤ) = -((103 : ℕ) : ℤ) := by norm_num
+
+theorem isPrimeDiscr_m103 : TauCeti.Multiquadratic.IsPrimeDiscriminant (-103) :=
+  isPrimeDiscriminant_neg_prime (q := 103) (by norm_num) (by norm_num) hDq_m103
+
+theorem fund_m103 : Int.IsFundamentalDiscr (-103) := isPrimeDiscr_m103.isFundamentalDiscr
+
+theorem chiNat_m103 (n : ℕ) : chiD fund_m103 ((n : ℕ) : ZMod (-103 : ℤ).natAbs) = (eulerChi 103 n : ℂ) :=
+  chiD_natCast_of_neg_prime (q := 103) (by norm_num) (by norm_num) hDq_m103 fund_m103 n
+
+/-- `χ_{-103}(89) = −1`. -/
+theorem chi89_m103 : chiD fund_m103 ((89 : ℕ) : ZMod (-103 : ℤ).natAbs) = -1 := by
+  rw [chiNat_m103, show eulerChi 103 89 = -1 by decide]
+  push_cast
+  rfl
+
+/-- `T = −B_{1,χ}/2 = 5 / 2` (`B_{1,χ} = -5`). -/
+theorem T_m103 : thetaKConstTerm fund_m103 = ((5 / 2 : ℚ) : ℂ) := by
+  rw [thetaKConstTerm, generalizedBernoulli_one_eq_sum (by norm_num) fund_m103 chiNat_m103]
+  have hB : ((∑ a ∈ Finset.range (-103 : ℤ).natAbs, (eulerChi 103 a : ℚ) * a) /
+      (-103 : ℤ).natAbs : ℚ) = -5 := by
+    decide +kernel
+  rw [hB]
+  push_cast
+  ring
+
+/-- `e_0(-103) = 0`: the box `|y| ≤ (5, 1, 1)`. -/
+theorem emb89_m103_0 : (ternSet (S89 0) 103).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 0) 103 5 1 1 (tf_box (S89 0) 103 5 1 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_1(-103) = 0`: the box `|y| ≤ (3, 1, 1)`. -/
+theorem emb89_m103_1 : (ternSet (S89 1) 103).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 1) 103 3 1 1 (tf_box (S89 1) 103 3 1 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_2(-103) = 0`: the box `|y| ≤ (2, 1, 1)`. -/
+theorem emb89_m103_2 : (ternSet (S89 2) 103).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 2) 103 2 1 1 (tf_box (S89 2) 103 2 1 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_3(-103) = 0`: the box `|y| ≤ (2, 1, 1)`. -/
+theorem emb89_m103_3 : (ternSet (S89 3) 103).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 3) 103 2 1 1 (tf_box (S89 3) 103 2 1 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_4(-103) = 0`: the box `|y| ≤ (2, 2, 1)`. -/
+theorem emb89_m103_4 : (ternSet (S89 4) 103).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 4) 103 2 2 1 (tf_box (S89 4) 103 2 2 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_5(-103) = 2`: the box `|y| ≤ (2, 2, 1)`. -/
+theorem emb89_m103_5 : (ternSet (S89 5) 103).ncard = 2 := by
+  rw [ncard_ternSet_eq (S89 5) 103 2 2 1 (tf_box (S89 5) 103 2 2 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_6(-103) = 4`: the box `|y| ≤ (2, 2, 1)`. -/
+theorem emb89_m103_6 : (ternSet (S89 6) 103).ncard = 4 := by
+  rw [ncard_ternSet_eq (S89 6) 103 2 2 1 (tf_box (S89 6) 103 2 2 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_7(-103) = 4`: the box `|y| ≤ (3, 1, 1)`. -/
+theorem emb89_m103_7 : (ternSet (S89 7) 103).ncard = 4 := by
+  rw [ncard_ternSet_eq (S89 7) 103 3 1 1 (tf_box (S89 7) 103 3 1 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- **The embedding numbers at `D = -103`**: `e(-103) = (0, 0, 0, 0, 0, 2, 4, 4)`. -/
+theorem emb89_m103 : emb89 (-103) = ![0, 0, 0, 0, 0, 2, 4, 4] := by
+  funext i
+  fin_cases i
+  · rw [emb89, neg_neg]; exact emb89_m103_0
+  · rw [emb89, neg_neg]; exact emb89_m103_1
+  · rw [emb89, neg_neg]; exact emb89_m103_2
+  · rw [emb89, neg_neg]; exact emb89_m103_3
+  · rw [emb89, neg_neg]; exact emb89_m103_4
+  · rw [emb89, neg_neg]; exact emb89_m103_5
+  · rw [emb89, neg_neg]; exact emb89_m103_6
+  · rw [emb89, neg_neg]; exact emb89_m103_7
+
+/-- The height form of `c_{-103}` below Sturm's bound is Gross's trace (`PrimeDCheck`). -/
+theorem primeD89_m103 :
+    PrimeDCheck shAll89 (grossPoint w89 ![0, 0, 0, 0, 0, 2, 4, 4]) (5 / 2) (eulerChi 103) 89 (-103 : ℤ).natAbs
+      (primeOfPrimeDiscr (-103)) (sturmN 89) := by
+  decide +kernel
+
+/-- **Gross's Prop. 6.4 at level 89 for `D = -103`.** -/
+theorem prop64_89_m103 :
+    GrossProp64 89 latAll89 fund_m103 (grossPoint w89 (emb89 (-103))) := by
+  rw [emb89_m103]
+  exact grossProp64_of_primeDCheck (by norm_num) (by norm_num) fund_m103 isPrimeDiscr_m103 chi89_m103
+    T_m103 (rK_of_neg_prime (q := 103) (by norm_num) (by norm_num) hDq_m103 fund_m103) latAll89
+    shAll89 (fun i j _ hm ↦ rep_latAll89 i j hm) (by decide) _ primeD89_m103
+
+/-- **Gross's formula at level 89 for `D = -103`**, unconditionally:
+`√103 · L(f, 1) · L(f ⊗ χ_{-103}, 1) = 2π² ⟨f, f⟩ · (2)² / 10`. -/
+theorem gross_formula_89_m103 :
+    (Real.sqrt ((-103 : ℤ).natAbs : ℝ) : ℂ) * ModularForm.L two_pos cusp89 1 *
+        ModularForm.L two_pos (twistChiD 89 fund_m103 cusp89) 1 =
+      2 * (Real.pi : ℂ) ^ 2 * peterssonInnerCosetsMF cusp89 (CuspForm.toModularFormₗ cusp89) *
+        (((2 : ℚ) ^ 2 / 10 : ℚ) : ℂ) := by
+  have h := gross_formula_89 (D := -103) (by norm_num) fund_m103 chi89_m103 prop64_89_m103
+  have hs : (∑ i, (psi89_0 i : ℚ) * ((emb89 (-103) i : ℕ) : ℚ)) = 2 := by
+    rw [emb89_m103]
+    decide +kernel
+  rw [hs] at h
+  exact h
+
+/-- **`L(f, 1) ≠ 0` and `L(f ⊗ χ_{-103}, 1) ≠ 0`**: `Σ_i ψ_i e_i(-103) = 2 ≠ 0`. -/
+theorem central_values_ne_zero_89_m103 :
+    ModularForm.L two_pos cusp89 1 ≠ 0 ∧
+      ModularForm.L two_pos (twistChiD 89 fund_m103 cusp89) 1 ≠ 0 :=
+  central_values_ne_zero (ne_zero_of_heckeSeq isWeightTwoHeckeSeq89) (by norm_num)
+    gross_formula_89_m103
+
+/-! ### `D = -127` -/
+
+instance instNeZero_m127 : NeZero (-127 : ℤ).natAbs := ⟨by decide⟩
+
+theorem hDq_m127 : (-127 : ℤ) = -((127 : ℕ) : ℤ) := by norm_num
+
+theorem isPrimeDiscr_m127 : TauCeti.Multiquadratic.IsPrimeDiscriminant (-127) :=
+  isPrimeDiscriminant_neg_prime (q := 127) (by norm_num) (by norm_num) hDq_m127
+
+theorem fund_m127 : Int.IsFundamentalDiscr (-127) := isPrimeDiscr_m127.isFundamentalDiscr
+
+theorem chiNat_m127 (n : ℕ) : chiD fund_m127 ((n : ℕ) : ZMod (-127 : ℤ).natAbs) = (eulerChi 127 n : ℂ) :=
+  chiD_natCast_of_neg_prime (q := 127) (by norm_num) (by norm_num) hDq_m127 fund_m127 n
+
+/-- `χ_{-127}(89) = −1`. -/
+theorem chi89_m127 : chiD fund_m127 ((89 : ℕ) : ZMod (-127 : ℤ).natAbs) = -1 := by
+  rw [chiNat_m127, show eulerChi 127 89 = -1 by decide]
+  push_cast
+  rfl
+
+/-- `T = −B_{1,χ}/2 = 5 / 2` (`B_{1,χ} = -5`). -/
+theorem T_m127 : thetaKConstTerm fund_m127 = ((5 / 2 : ℚ) : ℂ) := by
+  rw [thetaKConstTerm, generalizedBernoulli_one_eq_sum (by norm_num) fund_m127 chiNat_m127]
+  have hB : ((∑ a ∈ Finset.range (-127 : ℤ).natAbs, (eulerChi 127 a : ℚ) * a) /
+      (-127 : ℤ).natAbs : ℚ) = -5 := by
+    decide +kernel
+  rw [hB]
+  push_cast
+  ring
+
+/-- `e_0(-127) = 6`: the box `|y| ≤ (6, 1, 1)`. -/
+theorem emb89_m127_0 : (ternSet (S89 0) 127).ncard = 6 := by
+  rw [ncard_ternSet_eq (S89 0) 127 6 1 1 (tf_box (S89 0) 127 6 1 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_1(-127) = 4`: the box `|y| ≤ (3, 2, 1)`. -/
+theorem emb89_m127_1 : (ternSet (S89 1) 127).ncard = 4 := by
+  rw [ncard_ternSet_eq (S89 1) 127 3 2 1 (tf_box (S89 1) 127 3 2 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_2(-127) = 2`: the box `|y| ≤ (2, 2, 1)`. -/
+theorem emb89_m127_2 : (ternSet (S89 2) 127).ncard = 2 := by
+  rw [ncard_ternSet_eq (S89 2) 127 2 2 1 (tf_box (S89 2) 127 2 2 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_3(-127) = 2`: the box `|y| ≤ (2, 2, 1)`. -/
+theorem emb89_m127_3 : (ternSet (S89 3) 127).ncard = 2 := by
+  rw [ncard_ternSet_eq (S89 3) 127 2 2 1 (tf_box (S89 3) 127 2 2 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_4(-127) = 0`: the box `|y| ≤ (2, 2, 1)`. -/
+theorem emb89_m127_4 : (ternSet (S89 4) 127).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 4) 127 2 2 1 (tf_box (S89 4) 127 2 2 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_5(-127) = 0`: the box `|y| ≤ (2, 2, 1)`. -/
+theorem emb89_m127_5 : (ternSet (S89 5) 127).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 5) 127 2 2 1 (tf_box (S89 5) 127 2 2 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_6(-127) = 0`: the box `|y| ≤ (3, 2, 1)`. -/
+theorem emb89_m127_6 : (ternSet (S89 6) 127).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 6) 127 3 2 1 (tf_box (S89 6) 127 3 2 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- `e_7(-127) = 0`: the box `|y| ≤ (4, 1, 1)`. -/
+theorem emb89_m127_7 : (ternSet (S89 7) 127).ncard = 0 := by
+  rw [ncard_ternSet_eq (S89 7) 127 4 1 1 (tf_box (S89 7) 127 4 1 1
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+
+/-- **The embedding numbers at `D = -127`**: `e(-127) = (6, 4, 2, 2, 0, 0, 0, 0)`. -/
+theorem emb89_m127 : emb89 (-127) = ![6, 4, 2, 2, 0, 0, 0, 0] := by
+  funext i
+  fin_cases i
+  · rw [emb89, neg_neg]; exact emb89_m127_0
+  · rw [emb89, neg_neg]; exact emb89_m127_1
+  · rw [emb89, neg_neg]; exact emb89_m127_2
+  · rw [emb89, neg_neg]; exact emb89_m127_3
+  · rw [emb89, neg_neg]; exact emb89_m127_4
+  · rw [emb89, neg_neg]; exact emb89_m127_5
+  · rw [emb89, neg_neg]; exact emb89_m127_6
+  · rw [emb89, neg_neg]; exact emb89_m127_7
+
+/-- The height form of `c_{-127}` below Sturm's bound is Gross's trace (`PrimeDCheck`). -/
+theorem primeD89_m127 :
+    PrimeDCheck shAll89 (grossPoint w89 ![6, 4, 2, 2, 0, 0, 0, 0]) (5 / 2) (eulerChi 127) 89 (-127 : ℤ).natAbs
+      (primeOfPrimeDiscr (-127)) (sturmN 89) := by
+  decide +kernel
+
+/-- **Gross's Prop. 6.4 at level 89 for `D = -127`.** -/
+theorem prop64_89_m127 :
+    GrossProp64 89 latAll89 fund_m127 (grossPoint w89 (emb89 (-127))) := by
+  rw [emb89_m127]
+  exact grossProp64_of_primeDCheck (by norm_num) (by norm_num) fund_m127 isPrimeDiscr_m127 chi89_m127
+    T_m127 (rK_of_neg_prime (q := 127) (by norm_num) (by norm_num) hDq_m127 fund_m127) latAll89
+    shAll89 (fun i j _ hm ↦ rep_latAll89 i j hm) (by decide) _ primeD89_m127
+
+/-- **Gross's formula at level 89 for `D = -127`**, unconditionally:
+`√127 · L(f, 1) · L(f ⊗ χ_{-127}, 1) = 2π² ⟨f, f⟩ · (6)² / 10`. -/
+theorem gross_formula_89_m127 :
+    (Real.sqrt ((-127 : ℤ).natAbs : ℝ) : ℂ) * ModularForm.L two_pos cusp89 1 *
+        ModularForm.L two_pos (twistChiD 89 fund_m127 cusp89) 1 =
+      2 * (Real.pi : ℂ) ^ 2 * peterssonInnerCosetsMF cusp89 (CuspForm.toModularFormₗ cusp89) *
+        (((6 : ℚ) ^ 2 / 10 : ℚ) : ℂ) := by
+  have h := gross_formula_89 (D := -127) (by norm_num) fund_m127 chi89_m127 prop64_89_m127
+  have hs : (∑ i, (psi89_0 i : ℚ) * ((emb89 (-127) i : ℕ) : ℚ)) = 6 := by
+    rw [emb89_m127]
+    decide +kernel
+  rw [hs] at h
+  exact h
+
+/-- **`L(f, 1) ≠ 0` and `L(f ⊗ χ_{-127}, 1) ≠ 0`**: `Σ_i ψ_i e_i(-127) = 6 ≠ 0`. -/
+theorem central_values_ne_zero_89_m127 :
+    ModularForm.L two_pos cusp89 1 ≠ 0 ∧
+      ModularForm.L two_pos (twistChiD 89 fund_m127 cusp89) 1 ≠ 0 :=
+  central_values_ne_zero (ne_zero_of_heckeSeq isWeightTwoHeckeSeq89) (by norm_num)
+    gross_formula_89_m127
 
 end TauTrack.GrossPrime.Q89
