@@ -57,11 +57,17 @@ each rank-3 case `y_D = 0` in `ℂ/Λ_E`.
 **The four rank-three twists.** All have sign `−1`, `ellrank = [3, 3]`, and `#Ш_an = 1` to 38 digits (generators
 saturated at primes up to 100).
 
+*Correction (16 Dec 2026).* The generators first listed for `11a1 ⊗ χ₋₁₀₀₇`, `(−937, 180680)`, `(−512, 169944)` and
+`(31553, 5577269)`, span a subgroup of index 3. Their regulator `43.457955` is exactly `9` times the true one, so with
+it the quotient gave `1/9`. The row now has a saturated basis (`ellsaturation` to 200), with `Reg = 4.828662` and
+`#Ш_an = 1` to 38 digits. Found by `scripts/numerics/convex_hulls/mordell_weil_cells.py` (branch
+`probe/convex-hulls`) and checked independently in PARI. The other three rows are unchanged.
+
 | twist | minimal model | conductor | tors | `∏c_p` | `Reg` | `L‴(1)/6` | generators |
 |---|---|---|---|---|---|---|---|
 | `37b1 ⊗ χ₋₁₃₉` | `[0,−1,1,−450823,112971139]` | 714877 = 37·139² | 1 | 12 | 5.121788 | 18.429437 | (1901/4, 19317/8), (649, 9660), (−5279/9, 357425/27) |
 | `11a1 ⊗ χ₋₈₂₄` | `[0,−1,0,−438505,202583963]` | 7468736 | 1 | 20 | 9.638331 | 39.185818 | (2438, 116699), (−28931/36, 1283689/216), (6566/25, 1283689/125) |
-| `11a1 ⊗ χ₋₁₀₀₇` | `[0,−1,1,−10478506,23650617880]` | 11154539 | 1 | 40 | 43.457955 | 17.758355 | (−937, 180680), (−512, 169944), (31553, 5577269) |
+| `11a1 ⊗ χ₋₁₀₀₇` | `[0,−1,1,−10478506,23650617880]` | 11154539 | 1 | 40 | 4.828662 | 17.758355 | (3463, 169944), (−2950, 169944), (35248/9, 5577256/27) |
 | `17a1 ⊗ χ₋₁₁₃₁` | `[1,−1,0,−879423,20118824090]` | 21745737 | 2 | 128 | 20.286089 | 53.000050 | (−1718, 129532), (−94, 142176), (787082, 697886236) |
 
 5077a1 also has `#Ш_an = 1`.
