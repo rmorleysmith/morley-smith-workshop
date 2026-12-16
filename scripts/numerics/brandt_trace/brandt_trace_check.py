@@ -34,7 +34,7 @@ import qalg  # noqa: E402
 from qalg import pari  # noqa: E402
 
 MMAX = int(sys.argv[1]) if len(sys.argv) > 1 else 100
-LEVELS = [11, 19, 37, 43, 53, 61, 67, 109, 389]
+LEVELS = [11, 17, 19, 37, 43, 53, 61, 67, 73, 89, 109, 113, 389]
 NCHECK = 0
 
 

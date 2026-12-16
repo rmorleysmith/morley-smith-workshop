@@ -9838,3 +9838,73 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     Gemini's theta lattices there.
   - Heegner points reduce to supersingular points, so the chart data and the Brandt module meet through Gross's
     formula. That link is classical and is not formalised.
+
+### 1.312 The Brandt module at any prime level, by generator: thirteen levels and their curves as eigenlines (15 Dec 2026)
+
+- **Status.** Proved in Lean (15 Dec 2026; standard axioms only; no hypotheses). An agent did the work, and it was
+  reviewed. There are 245 generated modules `TernarySplit/Q{p}*` at thirteen levels, plus three generic modules:
+  `BrandtEigenline`, `BrandtCurveTrace` and `BrandtThetaCompare`. The generators are in `scripts/numerics/ternary_split/`:
+  `gen_quat.py p`, `gen_brandt_system.py p --scheme q`, `gen_quat_eigen.py p` and `gen_quat_corpus.py p`. A new level
+  takes four script runs and one build. `qalg.maximal_order` now covers `p ≡ 1 (mod 8)` with Pizer's auxiliary prime,
+  matching `PizerAux.lean`. A clean rebuild of the 248 new modules under a 12 GB cap exits 0 in 9 minutes, with no warnings and a peak of 5.9 GB. All 198 headline theorems checked use only the standard axioms.
+- **The levels.** 11, 17, 19, 43, 53, 61, 67, 73, 89, 109, 113, 163 and 197. These cover Pizer's three cases
+  (`p ≡ 3 (mod 4)`, `p ≡ 5 (mod 8)` and `p ≡ 1 (mod 8)`) and both residues of `p` mod 3, so every case of the unit
+  groups (`w_j ∈ {1, 2, 3}`). No level is `≡ 7 (mod 8)`, which falls under the case `p ≡ 3 (mod 4)`.
+- **Statement at each level `p`.**
+  - The `h` maximal orders and ideals, with `O₀` equal to Pizer's order. At 17, 73, 89 and 113 that is the
+    auxiliary-prime order.
+  - Every lattice `I_i⁻¹I_j` is identified as a quaternion lattice, with its left and right orders.
+  - `#O_i^× = 2w_i` and `Σ 2/#O_i^× = (p − 1)/12`.
+  - `brandt{p} m` with `B(1) = 1`.
+  - `brandtTheta{p} : BrandtSystem (Fin h) ℕ` for every `m`, through `ThetaBrandtData.toBrandtSystem` (1.310). At 113
+    the cyclic vector is taken for `B(3)`, because `B(2)` has no cyclic basis vector there.
+- **Eigenlines.** For each elliptic curve `E` of conductor `p` at these levels, and `φ_E = (w_j ψ_j)`:
+  - `eigenline{p}_c`: `B(2)v = a₂(E)·v` if and only if `v ∈ ℚφ_E`. Here `a₂(E)` is defined by counting points mod 2
+    (`BrandtCurveTrace`).
+  - `B(m)φ_E = λ(m)·φ_E` for every `m`, from commutation. The theta series `Σ_j (φ_j/2w_j)θ_{L_ij} = φ_i·form` define
+    a cusp form on `Γ₀(p)` whose coefficients are the `λ(m)`. `λ(ℓ) = a_ℓ(E)` is proved for primes `ℓ` up to Sturm's
+    bound.
+  - **Where the corpus has the newform** (11, 17, 19, 43, 53, 61, 73, and 67 and 109 from T014):
+    - Eichler's identity `Σ_j (φ_j/2w_j)·θ_{L_ij} = φ_i·f`;
+    - `B(m)φ_E = L(E)_m·φ_E` for every `m`, where `L(E)_m` is the `m`-th coefficient of `E.LFunction`;
+    - `B(ℓ)φ_E = a_ℓ(E)·φ_E` for every prime `ℓ`.
+
+    At 67 and 109 these are T014's curves, so the curves with strong BSD (1.311) are proved to be eigenlines of the
+    Brandt module.
+  - The corpus and T014 quaternary lattices at 17, 19, 43, 53, 61, 67, 73 and 109 (38 lattices) have the same theta
+    series as the named `I_i⁻¹I_j`, by Sturm's bound (`BrandtThetaCompare`). PARI's `qfisom` finds them isometric,
+    but that is not in Lean.
+- **Uniform in `p`, proved once.**
+  - `BrandtTheta`: from certificates to a Brandt system.
+  - `BrandtEigenline`: a line certificate, commutation preserving the line, the eigenform, and Eichler's identity
+    from coefficients up to Sturm's bound.
+  - `BrandtCurveTrace`: `a_ℓ` by counting points.
+  - `BrandtThetaCompare`.
+  - `Pizer`, `PizerAux` and `General`.
+
+  Per level, only split `decide +kernel` certificates remain: ideal products, theta tables to about `p/6`, and the row,
+  commutation, cyclic and line checks. The number of pairs grows like `p²/288`. At 197 that is 153 pairs in 38 files.
+- **Reviewer's checks.**
+  - **PARI, independent of the agent's code**, reading the bases `PM{p}_i_j`, the weights and `ψ` out of the Lean files
+    at all thirteen levels:
+    - every normalised Gram matrix has determinant `p²`;
+    - `r_ii(2) = 2w_i`, the mass is `(p − 1)/12`, `B(1) = 1`, and the row sums are `σ(m)`;
+    - `charpoly B(2) = (x − 3)·charpoly(T₂ | S₂(p))`;
+    - the number of eigenlines equals the number of rational newforms of level `p` (from `mfsplit`), two at 89;
+    - `B(m)φ_E = a_m(E)·φ_E` for every `m ≤ 150`, with `a_m` from `ellan`;
+    - `ker(B(2) − a₂)` is a line.
+  - **The trace cross-check of 1.308**, rerun with the extended `qalg.py` at 17, 73, 89, 113, 163 and 197 (8,568
+    checks). Lattice counts, the class-number traces `H_p(4m − t²)` and Hecke traces agree for weights 2 to 12. This
+    supports the maximality and completeness of the new `p ≡ 1 (mod 8)` class lists, which Lean does not prove.
+  - **Scripts.** All four generators reproduce the 106 modules of levels 43, 67, 89, 113 and 197 byte for byte.
+    `e1_main.py` still prints `ALL E1 CHECKS PASSED`.
+  - **A correction to the agent's report.** It gave 266 generated files; there are 245.
+- **Classical links (recalled).** Brandt (1943), Eichler (1955), Pizer (1980), Gross (1987), Sturm (1987). The
+  eigenline is Gross's vector `e_E` of the supersingular module.
+- **Open.**
+  - **Completeness and distinctness of the classes in Lean** (Eichler's mass formula, and the maximality of `O_i` for
+    `i > 0`). The agent searched Mathlib, TauCeti, the corpus and `morley-smith-formal` and found none.
+  - **Eichler's identity at 89, 113, 163 and 197.** The corpus has no newform at these levels. T017 builds the
+    newforms at 89 and 113.
+  - **Lattices with the same theta series that are not isometric** (PARI): two pairs at each of 61, 73 and 109. The Lean
+    comparisons use only isometric pairs.
