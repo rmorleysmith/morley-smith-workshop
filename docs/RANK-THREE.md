@@ -130,3 +130,65 @@ All but the last are corpus patterns: a certificate, a descent, and exact Heegne
 - **`17a1 ⊗ χ₋₁₁₃₁` and `11a1 ⊗ χ₋₈₂₄`.** Genus one: `X₀(N) = E`, so heights are taken on `E` itself. The
   Heegner systems of 11a1 and 17a1 are unconditional in Lean. Here `h = 8` and `h = 20`.
 - **5077a1.** Also needs modularity at level 5077 (`docs/RANK-TWO.md`, N2).
+
+## 5. In Lean (16 Dec 2026): the rule, and `37b1 ⊗ χ₋₁₃₉`
+
+`tau-track/TauTrack/RankThree/` (STRUCTURES 1.325). Only the three standard axioms are used. A clean rebuild of
+16 modules peaks at 8.6 GB.
+
+**The third derivative.** For `F` with `F|W_N = −F` (sign `−1`):
+- `L(F, 1) = 0` and `L″(F, 1) = 0` (`L_one_eq_zero`, `deriv_deriv_L_eq_zero`);
+- `L‴(F, 1) = 2x·Σ aₘ K₃(m x)`, where `x = 2π/√N` and `K₃(y) = ∫₁^∞ log³t · e^{−yt} dt`
+  (`deriv_deriv_deriv_L_eq_series`);
+- when that series is positive, `ord_{s=1} L(F, s) = 3` (`analyticOrderAt_L_eq_three`).
+
+The series is certified positive from exact rational data in two ways:
+- by chord bounds on `K₃` (`seriesK3_pos_of_certificate`);
+- by a grid of piecewise cubic quadratures (`Grid3.seriesK3_pos_of_grid`).
+
+**The Gross–Zagier hypothesis** (`GrossZagier B`, for a period bridge `B` of `f`). Take:
+- a fundamental `D < 0` prime to `N`, and `β` with `β² ≡ D (mod 4N)`;
+- one form `[a, b, c]` per class, with `N ∣ a` and `b ≡ β (mod 2N)`.
+
+The statement: if the sum of `param(τ_Q)` over these forms has finite order in `W(ℂ)`, then
+`d/ds [L(f, s)·L(f ⊗ χ_D, s)]` vanishes at `s = 1`.
+- **Why it is true.** For fixed `β` these points form one Galois orbit over the Hilbert class field, so the sum is
+  the trace `y_K`. Gross–Zagier (1986; all `D` by Yuan–Zhang–Zhang, 2013) gives `L′(E/K, 1) = c·ĥ(y_K)`.
+- **Why it is not the conclusion.** It says nothing about the order of `L(f ⊗ χ_D)` beyond the vanishing of one
+  derivative of a product.
+- **Why β is fixed.** The corpus `IsHeegnerPoint` cannot tell `𝔫` from `𝔫̄` when `[𝔫]` has order at most 2. At
+  `N = 37`, `D = −139` the ideal `𝔫` is principal, so the hypothesis fixes `β` instead.
+
+**The rule** (`weakBSD_of_heegnerTwistCertificate`). A `HeegnerTwistCertificate` holds:
+- `f` of level `N` with its period bridge, and `D` with `χ_D(−N) = −1`, so that the twist has sign `−1`;
+- `L(f, 1) ≠ 0`;
+- the twisted curve `E` with `a_n(E) = χ_D(n)·a_n(f)`;
+- the `K₃` certificate;
+- `rank E(ℚ) = 3`;
+- a Heegner system whose trace has finite order.
+
+With `GrossZagier B` these give weak BSD for `E`. The chain:
+1. The sign gives `L(f ⊗ χ_D, 1) = L″(f ⊗ χ_D, 1) = 0`.
+2. Gross–Zagier gives `L′(f ⊗ χ_D, 1) = 0`, since `L(f, 1) ≠ 0`.
+3. The certificate gives `L‴ ≠ 0`.
+
+**The instance** (`Neg139.weakBSD_EQ_of`): `E = [0, −1, 1, −450823, 112971139]`, of conductor
+`714877 = 37·139²`. Proved:
+- the twist identity `a_n(E) = χ₋₁₃₉(n)·a_n(37b1)`, with the table of `a_n(37b1)` to `n = 900`;
+- `L‴(E, 1)/(2x)` has certified lower bound `7422`, against a tail bound of `405`;
+- `rank E(ℚ) ≥ 3`: three explicit points, independent modulo 2, with trivial torsion from reduction at 3 and 19;
+- the Heegner system `[37, 3, 1]`, `[185, −71, 7]`, `[185, 151, 31]`, whose class number 3 is checked by the kernel;
+- `L(37b1, 1) ≠ 0`, from the corpus.
+
+The data regenerate byte for byte from `scripts/numerics/rank_three/gen_neg139.py`; PARI confirms the coefficient
+table and the conductor.
+
+**Open in the instance.**
+- **`rank E(ℚ) ≤ 3`.** A 2-descent over the cubic field of discriminant 148. Twisting does not change the 2-division
+  field, so this is the field of `37b1`, already used in `S51.Rank37` and `HeegnerDenom/ShaTwo37b`.
+- **The trace has finite order.** Numerically `y_K = 0` to 30 digits. Exactly, the three Heegner points over the
+  cubic Hilbert class field of `ℚ(√−139)` (as at 11a1, `D = −7`).
+- **`GrossZagier bridge37b`.** The Gross–Zagier programme: T002, T020, T001 (`tasks/ROUND-4.md`).
+
+The corners of 1.324 are the cases `D = −3, −4` of the same hypothesis. The statement covers them, since it asks only
+that `D` be fundamental and prime to `N`.

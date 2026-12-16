@@ -10313,7 +10313,7 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   (Ann. of Math. 172 (2010)); Buhler–Gross–Zagier 1985 for 5077a1.
 - **Open.**
   - The Gross–Zagier formula in Lean (T001, T002, and Néron local heights).
-  - The rank-three rule as a Lean theorem with `y_D` torsion as a certificate field.
+  - The rank-three rule as a Lean theorem with `y_D` torsion as a certificate field: done, 1.325.
   - Rank 4, which needs `L″ = 0` where `c_D = 0` (C3).
 
 ### 1.324 The corners of the modular triangle decide the twists by `−3` and `−4`; integers as area plus corners (16 Dec 2026)
@@ -10340,3 +10340,24 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
     for `u = 1`.
   - The Heegner point at an elliptic point is a single CM value, so its torsion is a small exact computation: the
     natural first instance of the split side.
+
+### 1.325 The rank-three rule in Lean, with Gross–Zagier as a named hypothesis; `37b1 ⊗ χ₋₁₃₉` (16 Dec 2026)
+
+- **Status.** Lean, standard axioms only (`tau-track/TauTrack/RankThree/`; `docs/RANK-THREE.md` §5).
+  Gross–Zagier is a hypothesis (`GrossZagier B`), stated for a period bridge and true by Gross–Zagier 1986 and
+  Yuan–Zhang–Zhang 2013.
+- **Statement.**
+  - For a newform `f` of sign `−1`: `L(f, 1) = L″(f, 1) = 0` and `L‴(f, 1) = 2x·Σ aₘ K₃(m x)`, with
+    `K₃(y) = ∫₁^∞ log³t·e^{−yt} dt`. A positive certified series gives `ord = 3`.
+  - `weakBSD_of_heegnerTwistCertificate`: from `L(f, 1) ≠ 0`, a Heegner system whose trace has finite order, the
+    `K₃` certificate and `rank = 3`, with `GrossZagier`, weak BSD holds for `f ⊗ χ_D`.
+- **Instance.** `E = 37b1 ⊗ χ₋₁₃₉`, of conductor `714877`.
+  - Proved: the twist identity, `L‴ > 0` (certified bound `7422`), `rank ≥ 3`, the Heegner system of class number 3,
+    and `L(37b1, 1) ≠ 0`.
+  - Open: `rank ≤ 3` (2-descent over the cubic field of discriminant 148), the trace having finite order (exact
+    Heegner points over the cubic Hilbert class field), and `GrossZagier bridge37b`.
+- **Interactions.**
+  - 1.322: the rank-two rule, which has the same shape with Gross's formula in place of Gross–Zagier.
+  - 1.323: the numerics.
+  - 1.324: the corners `D = −3, −4`.
+  - T020, T002, T001: the Gross–Zagier programme.
