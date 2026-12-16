@@ -178,7 +178,7 @@ theorem sqw_pos (hc₁ : c₁ < 0) (hc₃ : c₃ < 0) (i : Fin 4) : 0 < sqw c₁
 
 /-- The scaling `v ↦ (√wt_i v_i)` as a linear equivalence. -/
 noncomputable def scaleE (hc₁ : c₁ < 0) (hc₃ : c₃ < 0) : (Fin 4 → ℝ) ≃ₗ[ℝ] (Fin 4 → ℝ) :=
-  LinearEquiv.ofLinear (scaleL (sqw c₁ c₃)) (scaleL (sqw c₁ c₃)⁻¹)
+  LinearEquiv.ofLinearMap (scaleL (sqw c₁ c₃)) (scaleL (sqw c₁ c₃)⁻¹)
     (LinearMap.ext fun v ↦ by
       ext i
       simp only [LinearMap.comp_apply, scaleL_apply, Pi.inv_apply, LinearMap.id_apply]
@@ -262,7 +262,6 @@ theorem volume_ellipsoid (hc₁ : c₁ < 0) (hc₃ : c₃ < 0) {r : ℝ} (hr : 0
   congr 1
   have hπ : √Real.pi ^ 4 = Real.pi ^ 2 := by
     rw [show (4 : ℕ) = 2 * 2 by rfl, pow_mul, Real.sq_sqrt Real.pi_pos.le]
-  push_cast
   rw [hπ]
   field_simp
 
