@@ -53,7 +53,17 @@ The readable edition's `GUIDE.md` names the steps below. The parameters are a CM
 
 ## 4. Options
 
-- **A, the map.** Read the readable edition step by step against the corpus. For each step, record whether the
+- **A, the map. Done 16 Dec 2026, with BSD as the lens: `docs/THETA-CHAIN-BSD-MAP.md`.** The readable edition has
+  nothing on elliptic curves, Heegner points or derivatives. For BSD it offers:
+  - a depth-`n` Kolyvagin system template (cyclotomic, after Rubin);
+  - Chebotarev descent on Selmer lengths;
+  - Greenberg–Wiles-type cocycle counts;
+  - the following, already in TauCeti at our pin: lengths and Fitting ideals of finite modules (`KernelLength`,
+    `MatlisDual`, `FittingIdeal/Length`, `cocycleSelmerModule`), "most Frobenii", Ribet polynomials and Sah's
+    lemma.
+
+  The original option text follows.
+- **A, the map (original option).** Read the readable edition step by step against the corpus. For each step, record whether the
   corpus has the step, a special case of it (for example rank one, or a quaternion algebra in place of a hermitian
   space), or nothing. This is reading only. It tells us how much of route 1 is already ours, and which pieces are
   worth building as our own constructions, with attribution to Alpöge and the edition's authors.
