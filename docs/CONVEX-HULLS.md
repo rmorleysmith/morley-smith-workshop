@@ -182,8 +182,8 @@ discriminants per level).
     deepest at `D = −27883`).
   - The hull grows slowly toward the missing corners.
 - **Is every class a vertex?** No undoubled class is ever a vertex by itself, since `μ_D` is mirror-symmetric. The
-  candidate vertex is the midpoint of the pair. Every doubled class, and every mirror pair, is a vertex at 11 levels
-  and fails to be one at 89 and 197 within the range.
+  candidate vertex is the midpoint of the pair. At 11 levels every doubled class and every mirror pair is a vertex. At
+  89 and 197 the orbits named above are not vertices within the range; all the others are.
 - **Pure points are finite in number.** `[reading]`
   - A pure point lies at a fixed positive distance from `μ_0`, so equidistribution leaves only finitely many at each
     level.
