@@ -125,3 +125,19 @@ classical route, and T002 starts from the identity already proved inside `peters
 
 Queued after T014, then claimed and done here on 15 Dec 2026: `done/T016-gross-ternary-389.md` (1.306, 1.307). It proves Gross's ternary relation at 389 through weight 2 and
 Sturm's bound, and the ternary split at every prime (STRUCTURES 1.305).
+
+## After T019: the Gross–Zagier programme (16 Dec 2026)
+
+Rank three needs one input that no library has: the Gross–Zagier formula `L′(E/K, 1) = c·ĥ(y_K)`. See
+`docs/RANK-THREE.md` and STRUCTURES 1.323. The rank-three rule is being written with this formula as its one hypothesis.
+The tasks that build the formula, in order:
+
+1. `open/T002-rankin-selberg-derivative.md`: the analytic half, starting from the Rankin–Selberg identity already
+   proved inside `GrossZagier/RankinSelbergOne.lean` (V9 §7, items 1–3).
+2. `open/T020-neron-local-heights.md`: Néron local heights on elliptic curves and `ĥ = Σ_v n_v λ_v`. The algebraic
+   half takes heights on `E`, not on `J₀(N)` (V9 §2.2, A11).
+3. `open/T001-poincare-holomorphic-projection.md`: holomorphic projection in weight 2 with Hecke's trick, restricted
+   to the coefficients the first instance needs.
+
+The first instance is `37b1 ⊗ χ₋₁₃₉`: conductor 714877, `h(−139) = 3`, analytic rank 3, and its Heegner point is 0 in
+`ℂ/Λ`. The archimedean identity (V9 A14) and the finite local symbols (A13) come after these three.
