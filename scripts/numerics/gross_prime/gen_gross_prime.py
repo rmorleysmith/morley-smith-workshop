@@ -56,6 +56,8 @@ def load(p, c=0):
     src = "".join(open(f).read() for f in files)
     w = [int(x) for x in re.search(rf"def w{p} : Fin \d+ → ℕ := !\[(.*?)\]", src).group(1).split(",")]
     h = len(w)
+    S = [mat(re.search(rf"def S{p}_{i} : Matrix \(Fin 3\) \(Fin 3\) ℤ := !!\[(.*?)\]", src, re.S).group(1))
+         for i in range(h)]
     G, A = {}, {}
     for i in range(h):
         for j in range(i, h):
@@ -73,7 +75,7 @@ def load(p, c=0):
     m = re.search(rf"theorem kerCert{p}_{c} : LineCert kerN{p}_{c} kerC{p}_{c} (\d+) psi{p}_{c} (\d+)", src)
     d, a0 = int(m.group(1)), int(m.group(2))
     lam = [int(x) for x in re.search(rf"def lamList{p}_{c} : List ℤ := \[(.*?)\]", src).group(1).split(",")]
-    return dict(p=p, c=c, h=h, w=w, G=G, A=A, sh=sh, psi=psi, ells=ells, aps=aps, d=d, a0=a0, lam=lam)
+    return dict(p=p, c=c, h=h, w=w, S=S, G=G, A=A, sh=sh, psi=psi, ells=ells, aps=aps, d=d, a0=a0, lam=lam)
 
 
 def box_counts(G, A, p, M):
@@ -357,6 +359,169 @@ end TauTrack.GrossPrime.Q{p}
     return "".join(F)
 
 
+def tdet(S):
+    return (S[0][0] * (S[1][1] * S[2][2] - S[1][2] ** 2) - S[0][1] * (S[0][1] * S[2][2] - S[1][2] * S[0][2])
+            + S[0][2] * (S[0][1] * S[1][2] - S[1][1] * S[0][2]))
+
+
+def tern_count(S, n):
+    """#{y : y^T S y = n} over the box |y_k| <= b_k, b_k minimal with A_kk n < det (b_k + 1)^2."""
+    d = tdet(S)
+    A = [S[1][1] * S[2][2] - S[1][2] ** 2, S[0][0] * S[2][2] - S[0][2] ** 2, S[0][0] * S[1][1] - S[0][1] ** 2]
+    assert d > 0 and min(A) > 0 and S[1][1] > 0 and S[2][2] > 0
+    assert all(S[a][b] == S[b][a] for a in range(3) for b in range(3))
+    bs = []
+    for k in range(3):
+        b = 0
+        while not (A[k] * n < d * (b + 1) ** 2):
+            b += 1
+        bs.append(b)
+    cnt = 0
+    for x in range(-bs[0], bs[0] + 1):
+        for y in range(-bs[1], bs[1] + 1):
+            for z in range(-bs[2], bs[2] + 1):
+                v = (x, y, z)
+                if sum(S[a][b] * v[a] * v[b] for a in range(3) for b in range(3)) == n:
+                    cnt += 1
+    return bs, cnt
+
+
+def chi4(d):
+    return 1 if d % 4 == 1 else (-1 if d % 4 == 3 else 0)
+
+
+def chi3(d):
+    return 1 if d % 3 == 1 else (-1 if d % 3 == 2 else 0)
+
+
+SMALL = {-4: dict(tag="neg_four", chi=chi4, chiL="chi4Int", T=Fr(1, 4), T_L="1 / 4",
+                  hD="TauTrack.CentralValue32.isFundamentalDiscr_neg_four", prop="grossProp64_neg_four",
+                  hchi="chiD_neg_four_of_mod", mod=(4, 3)),
+         -3: dict(tag="neg_three", chi=chi3, chiL="chi3Int", T=Fr(1, 6), T_L="1 / 6",
+                  hD="isFundamentalDiscr_neg_three", prop="grossProp64_neg_three",
+                  hchi="chiD_neg_three_of_mod", mod=(3, 2))}
+
+
+def small_ds(p):
+    S = sturmN(p)
+    return [D for D in (-4, -3) if p % SMALL[D]["mod"][0] == SMALL[D]["mod"][1] and (S - 1) * abs(D) <= p]
+
+
+def small_module(Lv):
+    p, h, c = Lv["p"], Lv["h"], Lv["c"]
+    ns, cusp, nf, coe, chi = NEWFORM[p]
+    psi, w = Lv["psi"], Lv["w"]
+    pp = sum(w[i] * psi[i] ** 2 for i in range(h))
+    St = sturmN(p)
+    T = lambda i, j: Lv["sh"][(min(i, j), max(i, j))]
+    blocks, summary = [], []
+    for D in small_ds(p):
+        X = SMALL[D]
+        n = abs(D)
+        boxes = [tern_count(Lv["S"][i], n) for i in range(h)]
+        e = [cnt for _, cnt in boxes]
+        cD = [Fr(e[i], 2 * w[i]) for i in range(h)]
+        for m in range(St):
+            lhs = sum(cD[i] * cD[j] * T(i, j)[m] for i in range(h) for j in range(h)) / 2
+            rhs = 2 * X["T"] ** 2 if m == 0 else 2 * X["T"] * sum(X["chi"](d) for d in range(1, m + 1) if m % d == 0)
+            assert lhs == rhs, (p, D, m, lhs, rhs)
+        Ssum = sum(psi[i] * e[i] for i in range(h))
+        ratio = Fr(Ssum ** 2, pp)
+        summary.append((D, e, Ssum, ratio))
+        tag = X["tag"]
+        ev = ", ".join(str(x) for x in e)
+        B = [f"""
+/-! ### `D = {D}` -/
+"""]
+        for i, (bs, cnt) in enumerate(boxes):
+            B.append(f"""
+/-- `e_{i}({D}) = {cnt}`: the vectors of `S{p} {i}` with `yᵀ S y = {n}` lie in the box
+`|y| ≤ ({bs[0]}, {bs[1]}, {bs[2]})`. -/
+theorem emb{p}_{tag}_{i} : (ternSet (S{p} {i}) {n}).ncard = {cnt} := by
+  rw [ncard_ternSet_eq (S{p} {i}) {n} {bs[0]} {bs[1]} {bs[2]} (tf_box (S{p} {i}) {n} {bs[0]} {bs[1]} {bs[2]}
+    (by decide) (by decide) (by decide) (by decide) (by decide) (by decide))]
+  decide +kernel
+""")
+        B.append(f"""
+/-- **The embedding numbers at `D = {D}`**: `e({D}) = ({ev})`. -/
+theorem emb{p}_{tag} : emb{p} ({D}) = ![{ev}] := by
+  funext i
+  fin_cases i
+""" + "\n".join(f"  · rw [emb{p}, neg_neg]; exact emb{p}_{tag}_{i}" for i in range(h)) + f"""
+
+/-- The height form of `c_{{{D}}}` below Sturm's bound: `2T²` at `0` and `2T r_K(m)` at `m`,
+`T = {X['T_L']}`. -/
+theorem smallD{p}_{tag} :
+    SmallDCheck shAll{p} (grossPoint w{p} ![{ev}]) ({X['T_L']}) {X['chiL']} (sturmN {p}) := by
+  decide +kernel
+
+/-- **Gross's Prop. 6.4 at level {p} for `D = {D}`.** -/
+theorem prop64_{p}_{tag} :
+    GrossProp64 {p} latAll{p} {X['hD']} (grossPoint w{p} (emb{p} ({D}))) := by
+  rw [emb{p}_{tag}]
+  exact {X['prop']} (by norm_num) (by norm_num) (by decide) latAll{p} shAll{p}
+    (fun i j _ hm ↦ rep_latAll{p} i j hm) (by decide) _ smallD{p}_{tag}
+
+/-- **Gross's formula at level {p} for `D = {D}`**, unconditionally:
+`√{n} · L(f, 1) · L(f ⊗ χ_{{{D}}}, 1) = 2π² ⟨f, f⟩ · ({Ssum})² / {pp}`. -/
+theorem gross_formula_{p}_{tag} :
+    (Real.sqrt (({D} : ℤ).natAbs : ℝ) : ℂ) * ModularForm.L two_pos {cusp} 1 *
+        ModularForm.L two_pos (twistChiD {p} {X['hD']} {cusp}) 1 =
+      2 * (Real.pi : ℂ) ^ 2 * peterssonInnerCosetsMF {cusp} (CuspForm.toModularFormₗ {cusp}) *
+        ((({Ssum} : ℚ) ^ 2 / {pp} : ℚ) : ℂ) := by
+  have h := gross_formula_{p} (D := {D}) (by norm_num) {X['hD']} ({X['hchi']} (M := {p}) (by norm_num))
+    prop64_{p}_{tag}
+  have hs : (∑ i, (psi{p}_{c} i : ℚ) * ((emb{p} ({D}) i : ℕ) : ℚ)) = {Ssum} := by
+    rw [emb{p}_{tag}]
+    decide +kernel
+  rw [hs] at h
+  exact h
+""")
+        if Ssum != 0:
+            B.append(f"""
+/-- **`L(f, 1) ≠ 0` and `L(f ⊗ χ_{{{D}}}, 1) ≠ 0`**, from Gross's formula at `D = {D}`:
+`Σ_i ψ_i e_i({D}) = {Ssum} ≠ 0`. -/
+theorem central_values_ne_zero_{p}_{tag} :
+    ModularForm.L two_pos {cusp} 1 ≠ 0 ∧
+      ModularForm.L two_pos (twistChiD {p} {X['hD']} {cusp}) 1 ≠ 0 :=
+  central_values_ne_zero (ne_zero_of_heckeSeq isWeightTwoHeckeSeq{p}) (by norm_num)
+    gross_formula_{p}_{tag}
+""")
+        blocks.append("".join(B))
+    if not blocks:
+        return None, summary
+    body = "\n".join(f"* `D = {D}`: `e = ({', '.join(map(str, e))})`, `Σ ψ_i e_i = {S}`, so "
+                     f"`√{abs(D)} L(f,1) L(f ⊗ χ_{{{D}}},1) = 2π²⟨f,f⟩·{r}`."
+                     for D, e, S, r in summary)
+    F = [header(p, f"Gross's formula at level {p} for `D = {', '.join(str(D) for D, *_ in summary)}`, unconditionally",
+                f"""For `D = −3, −4` and the level {p}, `m|D| ≤ {p}` below Sturm's bound `{St}`, so Gross's
+Proposition 6.4 for the Gross point `c_D` is a finite check (`GrossPrime.SmallD`): the embedding
+numbers `e_i(D)` are kernel counts over the boxes of Gross's ternary forms (`tf_box`), and the
+height form's coefficients below Sturm's bound are `2T²` and `2T r_K(m)` (`SmallDCheck`).
+
+{body}
+
+Classical links (recalled): B. Gross (1987), Prop. 6.4 and Prop. 11.2; M. Eichler (1955);
+J. Sturm (1987). No novelty is claimed.
+""", [f"TauTrack.GrossPrime.Q{p}Gross", "TauTrack.GrossPrime.SmallD"])]
+    F.append(f"""
+open Complex ModularForm UpperHalfPlane CongruenceSubgroup Matrix.SpecialLinearGroup TauCeti
+open HeckeRing.GL2
+open scoped MatrixGroups ComplexConjugate
+
+namespace TauTrack.GrossPrime.Q{p}
+
+open TauTrack.Siegel.LatticeCholesky TauTrack.TernarySplit.ThetaBrandt TauTrack.TernarySplit.Q{p}
+open TauTrack.GrossZagier TauTrack.GrossZagier.RankinSelbergOne TauTrack.GrossZagier.GrossTraceLocal
+open TauTrack.S75.TwistFricke (chiD)
+open TauTrack.CentralValue32 (chi4Int)
+open {ns}
+""")
+    F.extend(blocks)
+    F.append(f"\nend TauTrack.GrossPrime.Q{p}\n")
+    return "".join(F), summary
+
+
 def main():
     args = sys.argv[1:]
     p = int(args[0])
@@ -387,6 +552,11 @@ def main():
     open(os.path.join(out, f"Q{p}Hecke.lean"), "w").write(hecke_module(Lv, parts, M2, ell))
     if p in NEWFORM:
         open(os.path.join(out, f"Q{p}Gross.lean"), "w").write(gross_module(Lv, ell))
+        txt, summary = small_module(Lv)
+        if txt:
+            open(os.path.join(out, f"Q{p}GrossSmall.lean"), "w").write(txt)
+        for D, e, S, r in summary:
+            say(f"{p}: D = {D}, e = {e}, sum psi e = {S}, ratio {r}")
     say("wrote", parts, f"Q{p}Hecke", f"Q{p}Gross" if p in NEWFORM else "")
 
 
