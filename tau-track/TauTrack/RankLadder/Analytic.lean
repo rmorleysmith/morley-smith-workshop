@@ -337,9 +337,11 @@ open scoped Classical in
 def ampBit (A : Amplitude hD f) : ℕ := if A.vanishes then 1 else 0
 
 /-- The classical input the datum needs: nothing beyond Gross's formula (already inside the inert
-datum), or the two directions of Gross–Zagier for the period bridge (split). -/
+datum); for the split datum, the direction of Gross–Zagier for the period bridge that applies:
+`RankThree.GrossZagier` if `y_D` is torsion, `GrossZagierNonTorsion` if not. -/
 def ClassicalInput (A : Amplitude hD f) : Prop :=
-  A.elim (fun _ ↦ True) (fun H ↦ GrossZagier H.B ∧ GrossZagierNonTorsion H.B)
+  A.elim (fun _ ↦ True) (fun H ↦ (H.IsTorsion → GrossZagier H.B) ∧
+    (¬ H.IsTorsion → GrossZagierNonTorsion H.B))
 
 theorem ampBit_le_one (A : Amplitude hD f) : A.ampBit ≤ 1 := by
   unfold ampBit
@@ -391,9 +393,9 @@ theorem analyticOrderAt_twist_eq_parity_add_two_mul (A : Amplitude hD f)
       rw [hπ, (Amplitude.ampBit_eq_one_iff (Sum.inr H : Amplitude hD f)).2 hv]
       have hS' := hS hv
       rw [hπ] at hS'
-      exact H.analyticOrderAt_eq_three hGZ hf hneg hcop hπ hL ht hc hb hS'
+      exact H.analyticOrderAt_eq_three (hGZ ht) hf hneg hcop hπ hL ht hc hb hS'
     · have hv : ¬ Amplitude.vanishes (Sum.inr H : Amplitude hD f) := ht
       rw [hπ, (Amplitude.ampBit_eq_zero_iff (Sum.inr H : Amplitude hD f)).2 hv]
-      exact H.analyticOrderAt_eq_one hGZ' hf hneg hcop hπ ht
+      exact H.analyticOrderAt_eq_one (hGZ' ht) hf hneg hcop hπ ht
 
 end TauTrack.RankLadder

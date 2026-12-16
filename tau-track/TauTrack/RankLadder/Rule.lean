@@ -77,6 +77,22 @@ theorem coeff_twist_real
   push_cast
   rfl
 
+omit [NeZero N] [NeZero D.natAbs] in
+/-- `a₁(f) = a₁(E) = 1`. -/
+theorem coeff_one_eq_one
+    (hcoeff : ∀ n : ℕ, (E.LFunction n : ℂ) = chiD hD n * (qExpansion 1 f).coeff n) :
+    (qExpansion 1 f).coeff 1 = 1 := by
+  have h := hcoeff 1
+  rw [E.isMultiplicative_LFunction.map_one, Nat.cast_one, map_one, one_mul] at h
+  exact_mod_cast h.symm
+
+omit [NeZero N] [NeZero D.natAbs] in
+theorem coeff_one_ne_zero
+    (hcoeff : ∀ n : ℕ, (E.LFunction n : ℂ) = chiD hD n * (qExpansion 1 f).coeff n) :
+    (qExpansion 1 f).coeff 1 ≠ 0 := by
+  rw [coeff_one_eq_one hcoeff]
+  exact one_ne_zero
+
 /-- **`L(E, s)` has an entire continuation.** -/
 theorem exists_isContinuationOn_univ_twist
     (hcoeff : ∀ n : ℕ, (E.LFunction n : ℂ) = chiD hD n * (qExpansion 1 f).coeff n) :
@@ -136,6 +152,15 @@ theorem weakBSD_of_rankOneTwist (hf : HasRootNumber f N 1) (hcop : Nat.Coprime N
     ⟨TauTrack.RankThree.L_one_eq_zero (hasRootNumber_neg_one_iff.1 h), hL'⟩
 
 end TwistCurve
+
+/-- **The parity bit from the sign**: if `χ_D(−N) = (−1)^p` with `p ≤ 1`, then `p = π_D`. -/
+theorem parityBit_eq_of_chi_neg {N : ℕ} {D : ℤ} (hD : Int.IsFundamentalDiscr D) (hneg : D < 0)
+    (hcop : Nat.Coprime N D.natAbs) {p : ℕ} (hp : p ≤ 1)
+    (h : fundamentalDiscriminantChar D hD (-((N : ℕ) : ZMod D.natAbs)) = (-1) ^ p) :
+    parityBit hD N = p := by
+  rw [chi_neg_eq_neg_one_pow_parityBit hD hneg hcop] at h
+  have h2 := parityBit_le_one (N := N) hD
+  interval_cases p <;> interval_cases hq : parityBit hD N <;> simp_all
 
 /-! ### 2. The ladder certificate, rungs `0` to `3` -/
 
@@ -218,12 +243,8 @@ noncomputable abbrev F : CuspForm ((Gamma1 (C.N * C.D.natAbs ^ 2)).map (mapGL �
   twistChiD C.N C.hD C.f
 
 /-- **The parity bit is `π_D`**: `p = [χ_D(N) = 1]`, i.e. `[N splits in ℚ(√D)]` for `N` prime. -/
-theorem parity_eq_parityBit : C.parity = parityBit C.hD C.N := by
-  have h := C.hχ
-  rw [chi_neg_eq_neg_one_pow_parityBit C.hD C.hneg C.hcop] at h
-  have h1 := C.hparity
-  have h2 := parityBit_le_one (N := C.N) C.hD
-  interval_cases hp : C.parity <;> interval_cases hq : parityBit C.hD C.N <;> simp_all
+theorem parity_eq_parityBit : C.parity = parityBit C.hD C.N :=
+  (parityBit_eq_of_chi_neg C.hD C.hneg C.hcop C.hparity C.hχ).symm
 
 /-- `f ⊗ χ_D` has root number `(−1)^p`. -/
 theorem hasRootNumber_F : HasRootNumber C.F (C.N * C.D.natAbs ^ 2) ((-1) ^ C.parity) := by
@@ -370,6 +391,47 @@ def ofHeegnerTwistCertificate (H : HeegnerTwistCertificate) (hGZ : GrossZagier H
   cert := rungCert_one_one.2 ⟨H.deriv_L_F_eq_zero hGZ, H.hseries⟩
   hrank := H.hrank
 
+/-- **Rung `2` from the corpus's `GrossTwistCertificate`.** -/
+def ofGrossTwistCertificate (C : GrossTwistCertificate) (hneg : C.D < 0) : LadderCertificate where
+  N := C.N
+  f := C.f
+  hf := hasRootNumber_one_iff.2 C.hf
+  hL := C.hL
+  D := C.D
+  hD := C.hD
+  hneg := hneg
+  hcop := C.hcop
+  E := C.E
+  hcoeff := C.hcoeff
+  parity := 0
+  hparity := zero_le_one
+  hχ := by rw [C.hχ, pow_zero]
+  amp := 1
+  hamp := le_rfl
+  cert := rungCert_zero_one.2 ⟨C.L_F_one, C.hseries⟩
+  hrank := C.hrank
+
+/-- **Rung `3` from the corpus's `RankThreeCertificate`**, with `D < 0` and `L(f, 1) ≠ 0`. -/
+def ofRankThreeCertificate (C : RankThreeCertificate) (hneg : C.D < 0)
+    (hL : ModularForm.L two_pos C.f 1 ≠ 0) : LadderCertificate where
+  N := C.N
+  f := C.f
+  hf := hasRootNumber_one_iff.2 C.hf
+  hL := hL
+  D := C.D
+  hD := C.hD
+  hneg := hneg
+  hcop := C.hcop
+  E := C.E
+  hcoeff := C.hcoeff
+  parity := 1
+  hparity := le_rfl
+  hχ := by rw [C.hχ, pow_one]
+  amp := 1
+  hamp := le_rfl
+  cert := rungCert_one_one.2 ⟨C.hL', C.hseries⟩
+  hrank := C.hrank
+
 variable {N : ℕ} [NeZero N] {D : ℤ} [NeZero D.natAbs] {hD : Int.IsFundamentalDiscr D}
   {f : CuspForm ((Gamma0 N).map (mapGL ℝ)) 2}
 
@@ -378,7 +440,7 @@ open scoped Classical in
 `N` is inert, a Heegner system with both directions of Gross–Zagier when `N` splits; the
 `L^{(π+2)}` series certificate when the amplitude vanishes; and `rank E(ℚ) = π_D + 2·[t_D = 0]`. -/
 def ofAmplitude (A : Amplitude hD f) (hA : A.ClassicalInput) (hf : HasRootNumber f N 1)
-    (ha1 : (qExpansion 1 f).coeff 1 ≠ 0) (hL : ModularForm.L two_pos f 1 ≠ 0) (hneg : D < 0)
+    (hL : ModularForm.L two_pos f 1 ≠ 0) (hneg : D < 0)
     (hcop : Nat.Coprime N D.natAbs) (hπ : parityBit hD N = A.parity) {E : WeierstrassCurve ℚ}
     (hcoeff : ∀ n : ℕ, (E.LFunction n : ℂ) = chiD hD n * (qExpansion 1 f).coeff n)
     (hS : A.vanishes →
@@ -413,7 +475,7 @@ def ofAmplitude (A : Amplitude hD f) (hA : A.ClassicalInput) (hf : HasRootNumber
       · have hv : ¬ Amplitude.vanishes (Sum.inl G : Amplitude hD f) := ht
         rw [hπ, (Amplitude.ampBit_eq_zero_iff (Sum.inl G : Amplitude hD f)).2 hv]
         exact rungCert_zero_zero.2
-          (G.central_values_ne_zero (ne_zero_of_coeff_one_ne_zero ha1) ht).2
+          (G.central_values_ne_zero (ne_zero_of_coeff_one_ne_zero (coeff_one_ne_zero hcoeff)) ht).2
     | inr H =>
       simp only [Amplitude.parity, Sum.elim_inr] at hπ
       obtain ⟨hGZ, hGZ'⟩ := hA
@@ -422,10 +484,10 @@ def ofAmplitude (A : Amplitude hD f) (hA : A.ClassicalInput) (hf : HasRootNumber
         rw [hπ, (Amplitude.ampBit_eq_one_iff (Sum.inr H : Amplitude hD f)).2 hv]
         have hS' := hS hv
         rw [hπ] at hS'
-        exact rungCert_one_one.2 ⟨H.deriv_L_twist_eq_zero hGZ hf hneg hcop hπ hL ht, hS'⟩
+        exact rungCert_one_one.2 ⟨H.deriv_L_twist_eq_zero (hGZ ht) hf hneg hcop hπ hL ht, hS'⟩
       · have hv : ¬ Amplitude.vanishes (Sum.inr H : Amplitude hD f) := ht
         rw [hπ, (Amplitude.ampBit_eq_zero_iff (Sum.inr H : Amplitude hD f)).2 hv]
-        exact rungCert_one_zero.2 (H.deriv_L_twist_ne_zero hGZ' hf hneg hcop hπ ht)
+        exact rungCert_one_zero.2 (H.deriv_L_twist_ne_zero (hGZ' ht) hf hneg hcop hπ ht)
   hrank := hrank
 
 end LadderCertificate
@@ -436,7 +498,7 @@ and `rank E(ℚ) = π_D + 2·[t_D = 0]`, weak BSD holds for `E`. -/
 theorem weakBSD_of_amplitude {N : ℕ} [NeZero N] {D : ℤ} [NeZero D.natAbs]
     {hD : Int.IsFundamentalDiscr D} {f : CuspForm ((Gamma0 N).map (mapGL ℝ)) 2}
     (A : Amplitude hD f) (hA : A.ClassicalInput) (hf : HasRootNumber f N 1)
-    (ha1 : (qExpansion 1 f).coeff 1 ≠ 0) (hL : ModularForm.L two_pos f 1 ≠ 0) (hneg : D < 0)
+    (hL : ModularForm.L two_pos f 1 ≠ 0) (hneg : D < 0)
     (hcop : Nat.Coprime N D.natAbs) (hπ : parityBit hD N = A.parity) {E : WeierstrassCurve ℚ}
     (hcoeff : ∀ n : ℕ, (E.LFunction n : ℂ) = chiD hD n * (qExpansion 1 f).coeff n)
     (hS : A.vanishes →
@@ -444,7 +506,43 @@ theorem weakBSD_of_amplitude {N : ℕ} [NeZero N] {D : ℤ} [NeZero D.natAbs]
     (hrank : Module.finrank ℤ E.toAffine.Point = parityBit hD N + 2 * A.ampBit) :
     TauTrack.BSDBridge.FormalConjectures.WeakBSD E.toAffine :=
   weakBSD_of_ladderCertificate
-    (LadderCertificate.ofAmplitude A hA hf ha1 hL hneg hcop hπ hcoeff hS hrank)
+    (LadderCertificate.ofAmplitude A hA hf hL hneg hcop hπ hcoeff hS hrank)
+
+/-- The Heegner datum of a `HeegnerTwistCertificate`. -/
+def _root_.TauTrack.RankThree.HeegnerTwistCertificate.toHeegnerDatum (C : HeegnerTwistCertificate) :
+    HeegnerDatum C.hD C.f where
+  W := C.W
+  B := C.B
+  hB := C.hB
+  β := C.β
+  hβ := C.hβ
+  h := C.h
+  Q := C.Q
+  hQ := C.hQ
+
+/-- **Rung `2` through the rule**: a `GrossTwistCertificate` whose vanishing comes from Gross's
+formula with amplitude `0` gives weak BSD by `weakBSD_of_amplitude` (inert, `t_D = 0`). -/
+theorem weakBSD_of_grossTwistCertificate_of_grossDatum (C : GrossTwistCertificate) (hneg : C.D < 0)
+    (G : GrossInertDatum C.hD C.f) (ht : G.t = 0) :
+    TauTrack.BSDBridge.FormalConjectures.WeakBSD C.E.toAffine := by
+  have hπ : parityBit C.hD C.N = 0 :=
+    parityBit_eq_of_chi_neg C.hD hneg C.hcop zero_le_one (by rw [C.hχ, pow_zero])
+  have hv : Amplitude.vanishes (Sum.inl G : Amplitude C.hD C.f) := ht
+  refine weakBSD_of_amplitude (Sum.inl G) trivial (hasRootNumber_one_iff.2 C.hf) C.hL hneg C.hcop
+    hπ C.hcoeff (fun _ ↦ by rw [hπ]; exact C.hseries) ?_
+  rw [hπ, (Amplitude.ampBit_eq_one_iff _).2 hv, C.hrank]
+
+/-- **Rung `3` through the rule**: a `HeegnerTwistCertificate` (torsion Heegner trace) and
+`RankThree.GrossZagier` give weak BSD by `weakBSD_of_amplitude` (split, `y_D` torsion). -/
+theorem weakBSD_of_heegnerTwistCertificate_of_rule (C : HeegnerTwistCertificate)
+    (hGZ : GrossZagier C.B) : TauTrack.BSDBridge.FormalConjectures.WeakBSD C.E.toAffine := by
+  have hπ : parityBit C.hD C.N = 1 :=
+    parityBit_eq_of_chi_neg C.hD C.hneg C.hcop le_rfl (by rw [C.hχ, pow_one])
+  have hv : Amplitude.vanishes (Sum.inr C.toHeegnerDatum : Amplitude C.hD C.f) := C.htors
+  refine weakBSD_of_amplitude (Sum.inr C.toHeegnerDatum)
+    ⟨fun _ ↦ hGZ, fun hnt ↦ absurd C.htors hnt⟩ (hasRootNumber_one_iff.2 C.hf) C.hL C.hneg
+    C.hcop hπ C.hcoeff (fun _ ↦ by rw [hπ]; exact C.hseries) ?_
+  rw [hπ, (Amplitude.ampBit_eq_one_iff _).2 hv, C.hrank]
 
 /-! ### 4. Every rung -/
 
