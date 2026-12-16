@@ -480,4 +480,108 @@ theorem le_of_predK_eq_univ (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) {K : AddSubg
   rw [hx', halfC_mem_iff b hOK, h]
   trivial
 
+/-! ## The closed residue sets -/
+
+/-- `∑ e_i · b_i u` on residues. -/
+def esum (m : Fin 4 → Fin 4 → Fin 4 → ℤ) (e : Fin 4 → ZMod 2) (u : Fin 4 → ZMod 2) :
+    Fin 4 → ZMod 2 :=
+  e 0 • mulV m 0 u + e 1 • mulV m 1 u + e 2 • mulV m 2 u + e 3 • mulV m 3 u
+
+/-- **Residue data**: the residue sets closed under `+` and the `b_i` are `0`, three planes
+`W k`, and everything (the left ideals of `O/2O ≅ M₂(𝔽₂)`). Each field is a finite check. -/
+structure ResidueData (m : Fin 4 → Fin 4 → Fin 4 → ℤ) where
+  W : Fin 3 → Finset (Fin 4 → ZMod 2)
+  zero_mem : ∀ k, (0 : Fin 4 → ZMod 2) ∈ W k
+  gen : ∀ u : Fin 4 → ZMod 2, u ≠ 0 →
+    (∃ k, u ∈ W k ∧ ∀ w ∈ W k, ∃ e : Fin 4 → ZMod 2, w = esum m e u) ∨
+      ∀ w : Fin 4 → ZMod 2, ∃ e : Fin 4 → ZMod 2, w = esum m e u
+  span : ∀ k k', k ≠ k' → ∀ w : Fin 4 → ZMod 2, ∃ a ∈ W k, ∃ b ∈ W k', w = a + b
+
+theorem classify {m : Fin 4 → Fin 4 → Fin 4 → ℤ} (D : ResidueData m)
+    {P : Set (Fin 4 → ZMod 2)} (h0 : 0 ∈ P) (hadd : ∀ u ∈ P, ∀ v ∈ P, u + v ∈ P)
+    (hmul : ∀ i, ∀ v ∈ P, mulV m i v ∈ P) :
+    P = {0} ∨ P = Set.univ ∨ ∃ k, P = (D.W k : Set (Fin 4 → ZMod 2)) := by
+  have hsmul : ∀ (e : ZMod 2) (v : Fin 4 → ZMod 2), v ∈ P → e • v ∈ P := by
+    intro e v hv
+    have he : e = 0 ∨ e = 1 := by revert e; decide
+    rcases he with rfl | rfl
+    · simpa using h0
+    · simpa using hv
+  have hesum : ∀ e u, u ∈ P → esum m e u ∈ P := fun e u hu ↦
+    hadd _ (hadd _ (hadd _ (hsmul _ _ (hmul 0 u hu)) _ (hsmul _ _ (hmul 1 u hu))) _
+      (hsmul _ _ (hmul 2 u hu))) _ (hsmul _ _ (hmul 3 u hu))
+  have hgen : ∀ u ∈ P, u ≠ 0 →
+      P = Set.univ ∨ ∃ k, u ∈ D.W k ∧ (D.W k : Set (Fin 4 → ZMod 2)) ⊆ P := by
+    intro u hu hu0
+    rcases D.gen u hu0 with ⟨k, huk, hk⟩ | hall
+    · refine Or.inr ⟨k, huk, fun w hw ↦ ?_⟩
+      obtain ⟨e, rfl⟩ := hk w hw
+      exact hesum e u hu
+    · refine Or.inl (Set.eq_univ_of_forall fun w ↦ ?_)
+      obtain ⟨e, rfl⟩ := hall w
+      exact hesum e u hu
+  by_cases hP : P ⊆ {0}
+  · exact Or.inl (Set.Subset.antisymm hP (Set.singleton_subset_iff.mpr h0))
+  obtain ⟨u, hu, hu0⟩ := Set.not_subset.mp hP
+  rcases hgen u hu hu0 with hU | ⟨k, -, hWk⟩
+  · exact Or.inr (Or.inl hU)
+  by_cases hPk : P ⊆ (D.W k : Set (Fin 4 → ZMod 2))
+  · exact Or.inr (Or.inr ⟨k, Set.Subset.antisymm hPk hWk⟩)
+  obtain ⟨v, hv, hvk⟩ := Set.not_subset.mp hPk
+  have hv0 : v ≠ 0 := by
+    rintro rfl
+    exact hvk (D.zero_mem k)
+  rcases hgen v hv hv0 with hU | ⟨k', hvk', hWk'⟩
+  · exact Or.inr (Or.inl hU)
+  have hkk : k ≠ k' := by
+    rintro rfl
+    exact hvk hvk'
+  refine Or.inr (Or.inl (Set.eq_univ_of_forall fun w ↦ ?_))
+  obtain ⟨a, ha, b, hb, rfl⟩ := D.span k k' hkk w
+  exact hadd a (hWk ha) b (hWk' hb)
+
+/-- **At most three `O`-stable over-lattices of index `4`** (`2 ∤ N`, `O/2O` as in `D`). -/
+theorem encard_overModules_four (c : Commutator O N) (hcop : IsCoprime N 2) (hc₁ : c₁ < 0)
+    (hc₃ : c₃ < 0) {q : ℕ} (Q : QuatGlue q c₁ c₃) (hQ : latt Q.b = O.toAddSubgroup)
+    (b : Fin 4 → ℍ[ℚ, c₁, 0, c₃]) (hb : latt b = O.toAddSubgroup)
+    (m : Fin 4 → Fin 4 → Fin 4 → ℤ) (hm : ∀ i r, b i * b r = ofCoord b (m i r))
+    (D : ResidueData m) : (overModules O 4).encard ≤ 3 := by
+  have hbO : ∀ i, b i ∈ O := fun i ↦ by
+    have := basis_mem_latt b i
+    rw [hb] at this
+    exact this
+  have hOK : ∀ {K}, K ∈ overModules O 4 → latt b ≤ K := fun hK ↦ by rw [hb]; exact hK.1
+  have hKH : ∀ {K}, K ∈ overModules O 4 → ∀ x ∈ K, 2 • x ∈ latt b := fun hK x hx ↦ by
+    rw [hb]; exact two_smul_mem_of_four c hcop hK x hx
+  have hmaps : Set.MapsTo (predK b) (overModules O 4)
+      (Set.range fun k ↦ (D.W k : Set (Fin 4 → ZMod 2))) := by
+    intro K hK
+    rcases classify D (zero_mem_predK b K) (fun u hu v hv ↦ add_mem_predK b (hOK hK) hu hv)
+      (fun i v hv ↦ mulV_mem_predK b m hm hbO (hOK hK) (isStable_of_mem_overModules hK) i hv)
+      with h | h | ⟨k, h⟩
+    · exfalso
+      have hle := le_of_predK_eq_zero b (hOK hK) (hKH hK) h
+      rw [hb] at hle
+      have := hK.2.2
+      rw [AddSubgroup.relIndex_eq_one.mpr hle] at this
+      norm_num at this
+    · exfalso
+      have hH : K = rmul O.toAddSubgroup halfQ := by
+        refine le_antisymm (fun x hx ↦ mem_rmul_half.mpr ?_) (fun x hx ↦ ?_)
+        · have := hKH hK x hx
+          rwa [hb] at this
+        · refine le_of_predK_eq_univ b (hOK hK) h ?_
+          rw [hb]
+          exact mem_rmul_half.mp hx
+      have := hK.2.2
+      rw [hH, relIndex_half hc₁ hc₃ Q hQ] at this
+      norm_num at this
+    · exact ⟨k, h.symm⟩
+  have hinj : Set.InjOn (predK b) (overModules O 4) := fun K hK K' hK' h ↦
+    eq_of_predK_eq b (hOK hK) (hOK hK') (hKH hK) (hKH hK') h
+  refine (Set.encard_le_encard_of_injOn hmaps hinj).trans ?_
+  rw [← Set.image_univ]
+  refine (Set.encard_image_le _ _).trans ?_
+  simp
+
 end TauTrack.MassFormula
