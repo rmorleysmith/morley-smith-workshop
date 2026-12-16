@@ -25,11 +25,13 @@ Let `O` be an order of `B = ℍ[ℚ, c₁, 0, c₃]` and `ℓ` a prime such that
   `#cyc a ≤ (ℓ + 1) ℓ^(a−1)`. In the language of the Bruhat–Tits tree of `PGL₂(ℚ_ℓ)` these are the
   vertices at distance `a` from the root (each has `ℓ` children), and `σ₁(ℓ^a)` counts the vertices
   at distance `a, a − 2, a − 4, …`.
+* `encard_overModules_sq_le_of_glue`, `overModules_odd_of_glue`: **for a maximal order of
+  `B_{q,∞}` given by a gluing (`QuatGlue`), at every prime `ℓ ≠ q` and every `a`,
+  `#{K ⊇ O stable : [K : O] = ℓ^(2a)} ≤ σ₁(ℓ^a)` and there is none of index `ℓ^(2a+1)`**, with no
+  per-level data.
 
-Classical (recalled): M. Eichler (1955); J.-P. Serre, *Trees* (1980), ch. II.1; J. Voight,
-*Quaternion Algebras*, §17.4, §41.2 and §42.2. Counting the residues of a lattice modulo `ℓ` by
-the classes they fall into parallels the corpus's shell counts (`Hub/LiouvilleTwelve.lean`,
-`Hub/HexSublattice.lean`). No novelty is claimed.
+Classical (recalled): M. Eichler (1955); F. Bruhat and J. Tits (1972); J.-P. Serre, *Trees*
+(1980), ch. II.1; J. Voight, *Quaternion Algebras*, §17.4, §41.2 and §42.2. No novelty is claimed.
 -/
 
 open Quaternion
@@ -115,7 +117,8 @@ variable {c₁ c₃ : ℚ} {O : Subring ℍ[ℚ, c₁, 0, c₃]} {ℓ : ℕ}
 /-- A congruence modulo `ℓO` acts trivially on `K/L` when `ℓK ⊆ L`. -/
 theorem mul_sub_mem_of_toRes_eq {a b : O} (h : toRes O ℓ a = toRes O ℓ b)
     {K L : AddSubgroup ℍ[ℚ, c₁, 0, c₃]} (hL : IsStable O L) (hKL : ∀ k ∈ K, ℓ • k ∈ L)
-    {k : ℍ[ℚ, c₁, 0, c₃]} (hk : k ∈ K) : (a : ℍ[ℚ, c₁, 0, c₃]) * k - (b : ℍ[ℚ, c₁, 0, c₃]) * k ∈ L := by
+    {k : ℍ[ℚ, c₁, 0, c₃]} (hk : k ∈ K) :
+    (a : ℍ[ℚ, c₁, 0, c₃]) * k - (b : ℍ[ℚ, c₁, 0, c₃]) * k ∈ L := by
   obtain ⟨y, hy⟩ := toRes_eq_iff.mp h
   have e : (a : ℍ[ℚ, c₁, 0, c₃]) * k - (b : ℍ[ℚ, c₁, 0, c₃]) * k =
       (y : ℍ[ℚ, c₁, 0, c₃]) * (ℓ • k) := by
@@ -149,7 +152,8 @@ include hL hkill
 
 /-- `k ≡ ek + v(uk)` modulo `L`. -/
 theorem decomp {k : ℍ[ℚ, c₁, 0, c₃]} (hk : k ∈ K) :
-    k - ((M.e : ℍ[ℚ, c₁, 0, c₃]) * k + (M.v : ℍ[ℚ, c₁, 0, c₃]) * ((M.u : ℍ[ℚ, c₁, 0, c₃]) * k)) ∈ L := by
+    k - ((M.e : ℍ[ℚ, c₁, 0, c₃]) * k +
+      (M.v : ℍ[ℚ, c₁, 0, c₃]) * ((M.u : ℍ[ℚ, c₁, 0, c₃]) * k)) ∈ L := by
   have h1 : toRes O ℓ 1 = toRes O ℓ (M.e + M.v * M.u) := by
     rw [map_add, M.vu, map_one]
     abel
@@ -219,7 +223,8 @@ theorem phi_le : M.phi L K ≤ K :=
 
 include hK hLK in
 /-- **`K = (L + eK) + v(L + eK)`**: `K` is determined by `L + eK`. -/
-theorem eq_sup_phi : K = M.phi L K ⊔ (M.phi L K).map (AddMonoidHom.mulLeft (M.v : ℍ[ℚ, c₁, 0, c₃])) := by
+theorem eq_sup_phi :
+    K = M.phi L K ⊔ (M.phi L K).map (AddMonoidHom.mulLeft (M.v : ℍ[ℚ, c₁, 0, c₃])) := by
   refine le_antisymm (fun k hk ↦ ?_) (sup_le (M.phi_le hK hLK) fun _ hz ↦ ?_)
   · have hd := M.decomp hL hkill hk
     have e : k = (k - ((M.e : ℍ[ℚ, c₁, 0, c₃]) * k + (M.v : ℍ[ℚ, c₁, 0, c₃]) *

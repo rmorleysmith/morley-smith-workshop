@@ -26,10 +26,18 @@ for `g = e` or `g = 1 − e`, the corner `g(O/ℓO)g` is the line through `g`, s
 `g y g = g (trd y − ȳ) g` and `g ȳ g = 0` for `y ∈ gOg` (`peirce`); the off-diagonal corners are
 paired perfectly by the trace form, which gives `u` and `v`.
 
+For a maximal order of `B_{q,∞}` given by a gluing (`QuatGlue`, with `Q.n = 1`) the three
+hypotheses hold at every prime `ℓ ≠ q` (`exists_matrixUnits_of_glue`): the Gram matrix `G` of the
+trace form satisfies `G A = q I` (`nondegMod_of_glue`); the norm form is a quadratic form in four
+variables over `𝔽_ℓ`, so it has a non-trivial zero by the Chevalley–Warning theorem
+(`exists_isotropic`, Mathlib's `char_dvd_card_solutions`); and `O/ℓO` has `ℓ⁴ > ℓ²` elements
+(`notTwoSpanned_of_glue`).
+
 This is the elementary form of `O/ℓO ≅ M₂(𝔽_ℓ)` for `ℓ` prime to the discriminant (Wedderburn's
 theorem for the split quaternion algebra over `𝔽_ℓ`). Classical (recalled): M. Eichler (1938,
-1955); J. H. M. Wedderburn (1905, 1908); J. Voight, *Quaternion Algebras*, ch. 10 (Wedderburn's
-structure theorem for quaternion algebras), §15.5 and ch. 42. No novelty is claimed.
+1955); M. Deuring (1950); J. H. M. Wedderburn (1905, 1908); C. Chevalley and E. Warning (1935);
+J. Voight, *Quaternion Algebras*, ch. 10 (Wedderburn's structure theorem for quaternion algebras),
+§15.5 and ch. 42. No novelty is claimed.
 -/
 
 open Quaternion
@@ -181,7 +189,8 @@ theorem trdZ_mul_comm (x y : O) : trdZ (x * y) = trdZ (y * x) := by
 theorem trdZ_sub (x y : O) : trdZ (x - y) = trdZ x - trdZ y := by
   have : ((trdZ (x - y) : ℤ) : ℚ) = ((trdZ x - trdZ y : ℤ) : ℚ) := by
     push_cast
-    rw [hO.trdZ_cast, hO.trdZ_cast, hO.trdZ_cast, AddSubgroupClass.coe_sub, QuaternionAlgebra.re_sub]
+    rw [hO.trdZ_cast, hO.trdZ_cast, hO.trdZ_cast, AddSubgroupClass.coe_sub,
+      QuaternionAlgebra.re_sub]
     ring
   exact_mod_cast this
 
@@ -494,7 +503,8 @@ theorem nondegMod_of_glue (hstar : ∀ x ∈ O, star x ∈ O) {ℓ : ℕ} (hℓ 
     have e : trdZ (x * hO.sr ⟨Q.b j, hbj⟩) = (w ᵥ* Q.L.G) j := by
       have : ((trdZ (x * hO.sr ⟨Q.b j, hbj⟩) : ℤ) : ℚ) = (((w ᵥ* Q.L.G) j : ℤ) : ℚ) := by
         rw [hO.trdZ_cast, Subring.coe_mul, IntOrder.coe_sr, ← hw]
-        rw [show 2 * (ofCoord Q.b w * star (Q.b j)).re = 2 * qpolar (ofCoord Q.b w) (Q.b j) from rfl,
+        rw [show 2 * (ofCoord Q.b w * star (Q.b j)).re =
+            2 * qpolar (ofCoord Q.b w) (Q.b j) from rfl,
           two_qpolar_ofCoord Q hn]
         simp [Matrix.vecMul, dotProduct]
       exact_mod_cast this
