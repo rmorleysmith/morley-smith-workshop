@@ -17,7 +17,8 @@ import TauTrack.GrossPrime.Q19GrossPrimeD
 * `analyticOrderAt_continuation_ETQ`: **every continuation of `L(E, s)` to an open set containing
   `1` vanishes there to order exactly two**, `E = 19a1 ⊗ χ₋₂₃` (`Twist.lean`).
 * `weakBSD_ETQ_of_finrank_eq_two`: weak BSD for `E` from `rank E(ℚ) = 2` (the rank is
-  `Rank.lean`; the lower bound `2 ≤ rank` is `Curve.lean`).
+  `DescentRank.lean`; the lower bound `2 ≤ rank` is `Curve.lean`). The unconditional statement is
+  `WeakBSD.weakBSD_ETQ`.
 -/
 
 open WeierstrassCurve ModularForm
