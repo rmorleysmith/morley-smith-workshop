@@ -10522,3 +10522,39 @@ Older key facts live in `DICTIONARY.md` and the stage documents; section 2 index
   - The NS signature `(1, 3)`.
   - The classification half of Shioda–Mitani, and the Shioda–Inose K3.
 - **Interactions.** 1.324 and VOLUMES §12.7 (the corner lattices); S43; S67 (`Zeta12`); the four-curves key fact.
+
+### 1.331 Integers from the triangle in Lean: genus as area minus corners, class number as mass plus corners, Klein's Platonic levels (16 Dec 2026, lane `deep/corners-integers`)
+
+- **Status.** Lean, 219 theorems, all printing only the standard axioms (meta-program over
+  `TauTrack/Corners/Integers/*`). Clean rebuild of the 5 modules. Script
+  `scripts/numerics/corners/integers/corner_integers.py` passes. Report: `docs/CORNERS-INTEGERS.md`.
+- **Build note.** The modules import about 370 TauCeti modules that are not yet built in the shared package
+  directory: the closure of `CongruenceSubgroups.Genus`, plus `TriangleGroup.Polyhedral` and the `SL₂`/`PSL₂`
+  cardinality files. The review built them against a private copy of TauCeti, using `lake --packages`.
+- **Statement.**
+  1. **Gauss–Bonnet for every finite-index `H ≤ SL₂(ℤ)`.**
+     - The area of `X(H)` is `2d·π/6`.
+     - `12g + 3ε₂ + 4ε₃ + 6ε∞ = 12 + d` (`twelve_mul_genus_add_corners`). This is independent of TauCeti's
+       Riemann–Hurwitz route, and agrees with it.
+  2. **Prime level** (`genus_X0_prime`).
+     - `g(X₀(p)) = (p + 1)/12 − (1 + χ₄(p))/4 − (1 + (p/3))/3` for every prime `p`.
+     - Genus 0 exactly at `{2, 3, 5, 7, 13}` and genus 1 exactly at `{11, 17, 19}`.
+  3. **Class number = mass + corner defects, for every class list.**
+     - `h = (p − 1)/12 + Σ(1 − 1/w_i)` (`ClassList.card_leftClass_eq_mass_add_defect`).
+     - At the 13 levels (`corners11` … `corners197`): the corner counts, and `h = g + 1`.
+  4. **Klein.**
+     - `Δ(2, 3, N) ≃* PSL₂(ℤ/N)`, which is `A₄`, `S₄`, `A₅` for `N = 3, 4, 5`.
+     - The regular maps `(V, E, F, g)` for `N = 3, …, 7`, including the torus `{3, 6}` at `N = 6` and Klein's quartic
+       at 7.
+     - `PSL₂(𝔽₇)` is a quotient of `Δ(2, 3, 7)`.
+     - The 24 Hurwitz units are `≃* SL₂(𝔽₃)`, and modulo the centre `≃* A₄`.
+  5. **Valence.** `k = 4a + 6b + 12·ord_∞` (cites TauCeti's `valence_formula_weighted`).
+- **Correction carried into the corpus.** TauCeti has the assembled genus formula (`CongruenceSubgroups/Genus.lean`).
+  CORNERS-MAP F4 has been corrected.
+- **Open.**
+  - Uniform corner counts for every class list (`#{w = 2} = [p ≡ 3 (4)]`, `#{w = 3} = [p ≡ 2 (3)]`). These need
+    Eichler's embedding numbers over a general `ClassList`; the congruences mod 2 and mod 3 are proved.
+  - `dim S₂(Γ₀(p)) = g` beyond `p = 11`.
+  - The orbit form of `E` and `F`.
+  - `PSL₂(𝔽₇)` as the full automorphism group of `X(7)`.
+- **Interactions.** 1.324 (now Lean at its integer layer); VOLUMES §12; CORNERS-KEY-FACTS K1–K3.

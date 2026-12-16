@@ -7,7 +7,7 @@ This file is the fixed reference for the corners programme. For each fact it giv
 - the classical result it reaches.
 
 The argument is in `docs/CORNERS-PROGRAMME.md` and the survey of earlier material is in `docs/CORNERS-MAP.md`. The
-entries are STRUCTURES 1.324–1.330, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
+entries are STRUCTURES 1.324–1.331, and the physics parallels are `docs/PHYSICS-LINKS.md` §C.
 
 **Status tags**
 
@@ -43,7 +43,7 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
   `π/6`.
 - `X₀(p)` is tiled by `2(p + 1)` such triangles.
 - Status:
-  - `[Lean, lane]` `covolume_map_sl2zToPSL2R` and `gaussBonnet_map_sl2zToPSL2R` (`Corners/Integers/GenusCorners`);
+  - `[Lean]` `covolume_map_sl2zToPSL2R` and `gaussBonnet_map_sl2zToPSL2R` (`Corners/Integers/GenusCorners`; 1.331);
   - `[script]` VOLUMES §12.
 - Classical: Gauss–Bonnet; Klein.
 
@@ -51,16 +51,16 @@ Fix a prime `p`, and let `B` be the quaternion algebra over `ℚ` ramified at `p
 - The genus is `g(X₀(p)) = (p + 1)/12 − ε₂/4 − ε₃/3`.
 - The class number is `h = (p − 1)/12 + ½[p ≡ 3 (4)] + ⅔[p ≡ 2 (3)] = g + 1`.
 - Status:
-  - `[Lean, lane]` `genus_X0_prime`;
-  - `[Lean, lane]` `ClassList.card_leftClass_eq_mass_add_defect`, which gives `h = mass + Σ(1 − 1/w_i)` at every prime;
-  - `[Lean, lane]` `corners11` … `corners197` at the 13 levels;
+  - `[Lean]` `genus_X0_prime`;
+  - `[Lean]` `ClassList.card_leftClass_eq_mass_add_defect`, which gives `h = mass + Σ(1 − 1/w_i)` at every prime;
+  - `[Lean]` `corners11` … `corners197` at the 13 levels (1.331);
   - `[script]` 1.324, `polyhedral_corners.py`.
 - Classical: Eichler's class-number formula; Deuring; Hurwitz.
 
 **K3. The Platonic levels.**
 - `(2, 3, N)` maps onto `PSL₂(ℤ/N)`, which is `A₄`, `S₄` and `A₅` for `N = 3, 4, 5`.
 - The 24 Hurwitz units are `SL₂(𝔽₃)`.
-- Status: `[Lean, lane]` `trianglePSLThree`/`Four`/`Five`, `hurwitzUnitsEquivSL3`, `platonic_maps`.
+- Status: `[Lean]` `trianglePSLThree`/`Four`/`Five`, `hurwitzUnitsEquivSL3`, `platonic_maps` (1.331).
 - Classical: Klein (1878–1884).
 
 **K4. `j` and the Monster.**

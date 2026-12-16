@@ -145,7 +145,7 @@ theorem for `B`.
 
 | Lane | Branch | Content | Status |
 |---|---|---|---|
-| Integers from the triangle | `deep/corners-integers` | genus of `X₀(N)` as a corner count; class number = mass + corners = genus + 1 at the `MassFormula` levels; `PSL₂(ℤ/N) ≅ (2,3,N)` for `N = 3, 4, 5`; `2T ≅ SL₂(𝔽₃)` | agent, running |
+| Integers from the triangle | `deep/corners-integers` | genus of `X₀(N)` as a corner count; class number = mass + corners = genus + 1 at the `MassFormula` levels; `PSL₂(ℤ/N) ≅ (2,3,N)` for `N = 3, 4, 5`; `2T ≅ SL₂(𝔽₃)` | merged (1.331) |
 | Four curves on the corners | `deep/corners-fourcurves` | `T(E_i × E_i) = ⟨2⟩²`, `T(E_ρ × E_ρ) = A₂` in Lean; Shioda–Mitani beyond the corners | merged (1.330) |
 | Corners decide the twists | `deep/corners-twists` | the inert corner rule from `SmallD`; weak and strong BSD for corner twists of rank 0; the vanishing cases; a split torsion instance | agent, running |
 | Equilibrium, shapes, torsion | this branch | §2–§4, numerics asserted | done here |
@@ -246,5 +246,5 @@ parts 7 and 8 assert the prime places at the 13 levels.
   - `N = ∞`: one vertex goes to infinity, giving the cusp of the modular triangle.
 
   The corner lattices are exactly the flat tilings between the finite and the infinite ones: `{3, 6}` for `ℤ[ρ]`, and
-  `{4, 4}` for `ℤ[i]`. Lean (lane `deep/corners-integers`): `platonic_maps`, `euler_regularMap_Gamma` for
+  `{4, 4}` for `ℤ[i]`. Lean (1.331): `platonic_maps`, `euler_regularMap_Gamma` for
   `N = 3, …, 7`.
