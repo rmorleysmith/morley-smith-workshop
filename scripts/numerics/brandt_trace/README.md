@@ -15,5 +15,5 @@ systemd-run --user --scope -q -p MemoryMax=4G -p MemorySwapMax=0 ~/Math/.venv/bi
 ```
 
 The argument is the largest `m` (default 100). The run takes about 65 s and prints `ALL BRANDT TRACE CHECKS PASSED`.
-Levels: 11, 19, 37, 43, 53, 61, 67, 109, 389 (`qalg.maximal_order` covers `p ≡ 3 (mod 4)` and `p ≡ 5 (mod 8)`).
+Levels: 11, 17, 19, 37, 43, 53, 61, 67, 73, 89, 109, 113, 389 (`qalg.maximal_order` covers every prime `p ≥ 5`; `p ≡ 1 (mod 8)` uses Pizer's auxiliary prime).
 Weights: 2, 4, 6, 8, 12.
