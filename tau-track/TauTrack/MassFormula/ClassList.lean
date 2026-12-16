@@ -96,7 +96,7 @@ structure ClassList (p : ℕ) (c₁ c₃ : ℚ) (h : ℕ) [NeZero h] where
   hc₁ : c₁ < 0
   hc₃ : c₃ < 0
   s_mul : ∀ i, s i * nI i = 1
-  I_zero : I 0 = (O 0).toAddSubgroup
+  one_mem_zero : (1 : ℍ[ℚ, c₁, 0, c₃]) ∈ I 0
   star_mem : ∀ i, ∀ x ∈ O i, star x ∈ O i
   left_mul : ∀ i, ∀ o ∈ O 0, ∀ y ∈ I i, o * y ∈ I i
   right_order : ∀ i, (O i : Set ℍ[ℚ, c₁, 0, c₃]) = {x | ∀ y ∈ I i, y * x ∈ I i}
@@ -138,6 +138,16 @@ theorem nI_zero : C.nI 0 = 1 := by
 theorem s_zero : C.s 0 = 1 := by
   have := C.s_mul 0
   rwa [C.nI_zero, Nat.cast_one, mul_one] at this
+
+/-- `I_0 = O_0`: `1 ∈ I_0`, `O_0 I_0 ⊆ I_0` and `I_0 Ī_0 ⊆ O_0`. -/
+theorem I_zero : C.I 0 = (C.O 0).toAddSubgroup := by
+  apply le_antisymm
+  · intro y hy
+    have := C.mul_star 0 y hy 1 C.one_mem_zero
+    rwa [star_one, mul_one, C.s_zero, one_smul] at this
+  · intro x hx
+    have := C.left_mul 0 x hx 1 C.one_mem_zero
+    rwa [mul_one] at this
 
 theorem right_mul (i : Fin h) : ∀ y ∈ C.I i, ∀ x ∈ C.O i, y * x ∈ C.I i := by
   intro y hy x hx
