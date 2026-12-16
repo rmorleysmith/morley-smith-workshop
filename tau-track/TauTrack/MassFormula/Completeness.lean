@@ -42,11 +42,15 @@ index `m²` (shared lemma, `ClassList.natCard_idealsOfNorm`) and none of non-squ
 * `ClassList.mass_all`: **Eichler's mass formula over all classes**:
   `∑ᶠ [I] ∈ Cls_L O_0, 1/#O_R(I)^× = (p − 1)/24`.
 
-The hypothesis `hloc` is discharged in later files: `Minkowski.lean` proves the bound
-`M = 8p/π²` (`ClassList.classOf_surjective_minkowski`), `LocalCount.lean` proves the local count
-at every `T ≤ M` with a prime `ℓ ∥ T`, at `T = 1`, `ℓ³` and (with finite residue checks) `ℓ²`,
-and `Complete{p}.lean` assembles these: unconditional at `p = 11, 17, 19`, and at the other listed
-levels conditional on the local count at the finitely many `T ≤ 8p/π²` left over.
+The hypothesis `hloc` is discharged level by level in later files: `Minkowski.lean` proves the
+bound `M = 8p/π²` (`ClassList.classOf_surjective_minkowski`); `LocalCount.lean` proves the local
+count at every `T` with a prime `ℓ ∥ T`, at `T = 1`, `ℓ³` and (with finite residue checks) `ℓ²`;
+`LocalCountFour.lean` at `ℓ^(2a+1)` (no modules) and `ℓ⁴` (at most `ℓ² + ℓ + 1`);
+`LocalCountSix.lean` at `ℓ⁶` (at most `ℓ³ + ℓ² + ℓ + 1`); `LocalCountWit.lean` proves that the
+count is submultiplicative in coprime factors of `T` and supplies witness tables for the residue
+checks at `ℓ ≥ 5`. `Complete{p}.lean` assembles these with no remaining hypothesis at the thirteen
+levels `p ∈ {11, 17, 19, 43, 53, 61, 67, 73, 89, 109, 113, 163, 197}`. For general `p` the local
+count stays the hypothesis `hloc` here.
 
 Classical (recalled): M. Eichler, *Über die Idealklassenzahl total definiter
 Quaternionenalgebren*, Math. Z. 43 (1938), and *Zur Zahlentheorie der Quaternionen-Algebren*,
